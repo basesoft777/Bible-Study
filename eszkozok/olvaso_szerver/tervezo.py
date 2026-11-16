@@ -93,6 +93,10 @@ def token_csoport(token):
 
 
 def token_letezik(token, adat):
+    # F-BETU: a Megjelenés választó minta-változói (--minta-…) a token-blokkban állnak, a betukeszlet és a szinsema csoportból
+    # származnak; a tervező nem állítja őket (nincsenek a regiszterben), de a stíluslap hivatkozhat rájuk
+    if token.startswith('minta-'):
+        return '--' + token in {v for v, _ in arculat_modul.minta_valtozok(adat, 'light')}
     csop, kulcs = token_csoport(token)
     return kulcs in adat.get(csop, {})
 

@@ -6,6 +6,29 @@
     "text": "\"Source Serif 4\", \"Noto Serif\", Georgia, serif",
     "ui": "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
   },
+  "betukeszlet": {
+    "a": {
+      "gr": "\"Literata\", \"Noto Serif\", \"SBL Greek\", \"Gentium Plus\", Georgia, serif",
+      "he": "\"Noto Serif Hebrew\", \"SBL Hebrew\", \"Ezra SIL\", \"Times New Roman\", serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
+      "text": "\"Literata\", \"Noto Serif\", Georgia, serif",
+      "ui": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "b": {
+      "gr": "\"Noto Serif\", \"SBL Greek\", \"Gentium Plus\", Georgia, serif",
+      "he": "\"Frank Ruhl Libre\", \"SBL Hebrew\", \"Ezra SIL\", \"Times New Roman\", serif",
+      "mono": "\"Geist Mono\", ui-monospace, Consolas, monospace",
+      "text": "\"Newsreader\", \"Noto Serif\", Georgia, serif",
+      "ui": "\"Geist\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "c": {
+      "gr": "\"Inter\", \"Noto Serif\", \"SBL Greek\", \"Gentium Plus\", Georgia, serif",
+      "he": "\"Noto Sans Hebrew\", \"SBL Hebrew\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
+      "text": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "ui": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    }
+  },
   "betumeret": {
     "adat-tabla": "13.5px",
     "alapjelentes": "1.25rem",
@@ -167,6 +190,242 @@
     "rule": {
       "dark": "#313936",
       "light": "#ddd7c9"
+    }
+  },
+  "szinsema": {
+    "olajzold": {
+      "accent": {
+        "dark": "#b3c77e",
+        "light": "#4a5a17"
+      },
+      "accent-soft": {
+        "dark": "#2c3420",
+        "light": "#e5e9d0"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#1d1f16"
+      },
+      "bg": {
+        "dark": "#161812",
+        "light": "#f1f1e7"
+      },
+      "fg": {
+        "dark": "#e6e8dc",
+        "light": "#1d1f16"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#8e6325"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3c6e8f"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#e8a865",
+        "light": "#8a4f12"
+      },
+      "gold-soft": {
+        "dark": "#3b2c1b",
+        "light": "#f5e6d0"
+      },
+      "low": {
+        "dark": "#c6aad9",
+        "light": "#6e5390"
+      },
+      "muted": {
+        "dark": "#a4a895",
+        "light": "#53574a"
+      },
+      "panel": {
+        "dark": "#1e211a",
+        "light": "#fbfbf4"
+      },
+      "rule": {
+        "dark": "#33372b",
+        "light": "#d8d9c7"
+      }
+    },
+    "pala": {
+      "accent": {
+        "dark": "#8fbbe3",
+        "light": "#2b5a86"
+      },
+      "accent-soft": {
+        "dark": "#1f3044",
+        "light": "#dfe8f2"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#18202a"
+      },
+      "bg": {
+        "dark": "#12161b",
+        "light": "#eef1f4"
+      },
+      "fg": {
+        "dark": "#e3e8ee",
+        "light": "#18202a"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#8e6325"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3c6e8f"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#e2b25a",
+        "light": "#7d5900"
+      },
+      "gold-soft": {
+        "dark": "#3a2f1a",
+        "light": "#f4ead0"
+      },
+      "low": {
+        "dark": "#c3a6d8",
+        "light": "#6a4f8e"
+      },
+      "muted": {
+        "dark": "#9ca8b5",
+        "light": "#4c5866"
+      },
+      "panel": {
+        "dark": "#1a2027",
+        "light": "#fafbfc"
+      },
+      "rule": {
+        "dark": "#2d3641",
+        "light": "#d2d9e1"
+      }
+    },
+    "papir": {
+      "accent": {
+        "dark": "#e8a07a",
+        "light": "#8a3a1c"
+      },
+      "accent-soft": {
+        "dark": "#3f2b20",
+        "light": "#f3e0d2"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#2a2118"
+      },
+      "bg": {
+        "dark": "#1c1814",
+        "light": "#f6efe0"
+      },
+      "fg": {
+        "dark": "#ede4d5",
+        "light": "#2a2118"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#8e6325"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3c6e8f"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#e2b25a",
+        "light": "#7a5800"
+      },
+      "gold-soft": {
+        "dark": "#3a2f1a",
+        "light": "#f2e6c4"
+      },
+      "low": {
+        "dark": "#c9aedb",
+        "light": "#6d4f8a"
+      },
+      "muted": {
+        "dark": "#b3a58f",
+        "light": "#5e5040"
+      },
+      "panel": {
+        "dark": "#25201a",
+        "light": "#fdf8ee"
+      },
+      "rule": {
+        "dark": "#3d3429",
+        "light": "#e2d5bc"
+      }
     }
   },
   "terkoz": {
