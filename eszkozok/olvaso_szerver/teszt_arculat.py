@@ -151,7 +151,7 @@ class TestStiluslapEsTokenBlokk(unittest.TestCase):
     def test_a_stiluslapban_nincs_token_definicio(self):
         css = css_szoveg()
         self.assertNotIn(':root', css)
-        self.assertNotIn('data-tema', css)
+        self.assertNotIn('data-mod', css)
         self.assertNotIn('prefers-color-scheme', css)
         self.assertIsNone(re.search(r'(?<![\w-])--[a-z0-9-]+\s*:', css), 'CSS-változó definíció az olvaso.css-ben')
         for hex_ in re.findall(r'#[0-9a-fA-F]{3,6}\b', css):
@@ -177,20 +177,23 @@ class TestStiluslapEsTokenBlokk(unittest.TestCase):
         b = a.css
         self.assertTrue(b.startswith('/* GENERÁLT: '))
         self.assertIn(':root {\n', b)
-        self.assertIn('@media (prefers-color-scheme: dark) {\n  :root:not([data-tema="light"]) {', b)
-        self.assertIn('\n:root[data-tema="dark"] {', b)
-        self.assertEqual(b.count('color-scheme: dark;'), 2)
+        # F-BETU: a sötét értékek a data-mod jelölőre (kifejezett sötét) és a rendszer mód sötét rendszer-beállítására; sémánként
+        self.assertIn('@media (prefers-color-scheme: dark) {\n  :root[data-mod="rendszer"] {', b)
+        self.assertIn('\n:root[data-mod="sotet"] {', b)
+        self.assertEqual(b.count('color-scheme: dark;'), 2 * len(arculat.SZINEK))
         gyoker = b[b.index(':root {'):b.index('}')]
+        sotet = b[b.index('\n:root[data-mod="sotet"] {'):]
+        sotet = sotet[:sotet.index('}')]
         for n in SZINEK:
             self.assertIn('--%s: %s;' % (n, a.adat['szin'][n]['light']), gyoker)
-            azonos = a.adat['szin'][n]['dark'] == a.adat['szin'][n]['light']                 # pl. arnyek: mindkét témában fekete
-            self.assertEqual(b.count('--%s: %s;' % (n, a.adat['szin'][n]['dark'])), 2 + azonos, n)    # mindkét sötét blokkban
+            self.assertIn('--%s: %s;' % (n, a.adat['szin'][n]['dark']), sotet)
         self.assertIn('--fs-karoli-folyo: 1.25rem;', gyoker)
         self.assertIn('--lh-csempe: 1.3;', gyoker)
         self.assertIn('--space-he-csempe-min: 72px;', gyoker)
         self.assertIn('--radius-pill: 999px;', gyoker)
         self.assertIn('--font-he: "Frank Ruhl Libre"', gyoker)
-        self.assertEqual(len(re.findall(r'^  --', b, re.M)), 19 + 5 + 54 + 19 + 35 + 6)
+        # a 138 token + a Megjelenés választó 20 minta-változója (4 betűkészlet + 4 séma × 4 szín)
+        self.assertEqual(len(re.findall(r'^  --', b, re.M)), 19 + 5 + 54 + 19 + 35 + 6 + 4 + 4 * 4)
 
     def test_a_token_blokk_determinisztikus(self):
         self.assertEqual(arculat.Arculat.betolt().css, arculat.Arculat.betolt().css)
@@ -230,10 +233,10 @@ class TestMufajszinekEsTema(unittest.TestCase):
     def test_a_temaszkript(self):
         with open(os.path.join(D, 'statikus', 'tema.js'), encoding='utf-8') as f:
             js = f.read()
+        # F-BETU: a süti (pardes_betu/szin/mod) alkalmazása, a régi pardes_tema egyszeri átvétele a pardes_mod sütibe
         self.assertIn("localStorage.getItem('pardes_tema')", js)
-        self.assertIn("setAttribute('data-tema', 'dark')", js)
-        self.assertIn("removeAttribute('data-tema')", js)                                  # Rendszer: attribútum nélkül
-        self.assertIn("setAttribute('data-tema', 'light')", js)                            # alap: világos
+        self.assertIn("h.setAttribute('data-' + k, v)", js)
+        self.assertIn("{ dark: 'sotet', light: 'vilagos', rendszer: 'rendszer' }", js)
         for tilos in ('innerHTML', 'eval(', 'document.write', '.cssText'):
             self.assertNotIn(tilos, js, tilos)
 
@@ -251,16 +254,16 @@ class TestArculatUtvonal(unittest.TestCase):
         cls.gyar = cls.app.extensions['pardes']['gyar']
 
     def test_a_lap_vilagos_alappal_es_a_temaszkripttel(self):
-        """#134 M3 (DT295, DT-F134i (a)): a szerver `data-tema="light"` alapot ad; a téma-szkript külső, nem halasztott, a `<head>`-ben a
-        stíluslapok előtt áll; a választóban a Világos az alap; inline szkript nincs."""
+        """#134 M3 (DT295), F-BETU: a szerver süti nélkül az alap megjelenést adja (mostani betű, klasszikus séma, világos); a téma-szkript
+        külső, nem halasztott, a `<head>`-ben a stíluslapok előtt áll; a választóban a Világos az alap; inline szkript nincs."""
         for ut in ('/', '/1Moz/1', '/szo/H0430', '/kereses'):
             t = self.c.get(ut).get_data(as_text=True)
-            self.assertIn('<html lang="hu" data-tema="light">', t, ut)
+            self.assertIn('<html lang="hu" data-betu="mostani" data-szin="klasszikus" data-mod="vilagos">', t, ut)
             i = t.index('<script src="/statikus/tema.js"></script>')
             self.assertLess(i, t.index('</head>'), ut)
             self.assertLess(i, t.index('<link rel="stylesheet"'), ut)
-            self.assertIn('<button type="button" data-tema="light" aria-pressed="true">Világos</button>', t, ut)
-            self.assertIn('<button type="button" data-tema="rendszer" aria-pressed="false">Rendszer</button>', t, ut)
+            self.assertIn('<button type="button" data-megj="mod" data-ertek="vilagos" aria-pressed="true">Világos</button>', t, ut)
+            self.assertIn('<button type="button" data-megj="mod" data-ertek="rendszer" aria-pressed="false">Rendszer szerint</button>', t, ut)
             self.assertIsNone(re.search(r'<script(?![^>]*\bsrc=)', t), ut)
         r = self.c.get('/statikus/tema.js')
         self.assertEqual(r.status_code, 200)

@@ -1283,7 +1283,7 @@ class TestNavigacio(unittest.TestCase):
         h = self.h('/Ez/37')
         fej = h[h.index('<header class="fejlec navlap" id="navigacio">'):h.index('</header>')]
         for resz in ('class="lap-gomb navlap-zar"', 'class="konyvvalaszto"', '<form class="ugras"', 'id="javaslat"', 'class="lepteto"',
-                     'id="aa"', 'id="beall"', 'class="retegvalto"', 'class="szintvalto"', 'class="tema"', 'class="kanon"',
+                     'id="aa"', 'id="beall"', 'class="retegvalto"', 'class="szintvalto"', 'class="megjelenes"', 'class="kanon"',
                      'id="jeloles"', 'id="legutobb"'):
             self.assertIn(resz, fej, resz)
         self.assertNotIn('Fejezet-kalauz', h)
@@ -1291,8 +1291,10 @@ class TestNavigacio(unittest.TestCase):
         self.assertIn('<h1><a class="navlap-nyito" href="#navigacio"', h)
         self.assertIn('<a class="lap-gomb navlap-gomb" href="#navigacio" aria-controls="navigacio" aria-expanded="false"', fej)
         self.assertNotIn('tajolo', h)
-        # az Aa (a mockup 4. változata): betűcsalád, sorszélesség, versenként új sor az alap (a szerver adja, JS nélkül is)
-        for resz in ('data-aa-betu="" aria-pressed="true">Source Serif', 'data-aa-betu="noto"', 'data-aa-betu="sans"',
+        # az Aa (a mockup 4. változata): sorszélesség, versenként új sor az alap (a szerver adja, JS nélkül is); F-BETU: a betűcsalád
+        # helyett a Megjelenés (betűkészlet, színséma, mód) az Aa panel elején
+        self.assertNotIn('data-aa-betu', fej)
+        for resz in ('data-megj="betu" data-ertek="a"', 'data-megj="szin" data-ertek="papir"', 'data-megj="mod" data-ertek="sotet"',
                      'data-aa-szel="keskeny"', 'data-aa-szel="kozepes"', 'data-aa-szel="szeles"',
                      'data-aa-szel="" aria-pressed="true">teljes', '<input type="checkbox" id="aa-versenkent" checked>'):
             self.assertIn(resz, fej, resz)
@@ -1323,9 +1325,10 @@ class TestNavigacio(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<rect class="kanon-konyv', fej)), 66)
         self.assertEqual(len(re.findall(r'<rect class="kanon-konyv itt" data-mufaj="prof"', fej)), 1)
         self.assertNotRegex(h, r'\sstyle=')
-        # a ⚙ menü sorrendje (a #98 őre is): réteg, szint, Tervező, téma
+        # a ⚙ menü sorrendje (a #98 őre is): réteg, szint, Tervező; F-BETU: a téma (mód) a fejezet-lapon az Aa Megjelenés részében
+        self.assertLess(fej.index('class="beall-menu"'), fej.index('class="retegvalto"'))
         self.assertLess(fej.index('class="retegvalto"'), fej.index('class="szintvalto"'))
-        self.assertLess(fej.index('class="tervezo-kapcsolo"'), fej.index('class="tema"'))
+        self.assertLess(fej.index('class="szintvalto"'), fej.index('class="tervezo-kapcsolo"'))
         # az első és az utolsó fejezet: a lépegető csak a létező irányba
         self.assertNotIn('aria-label="Előző fejezet"', self.h('/1Moz/1'))
         self.assertIn('aria-label="Következő fejezet"', self.h('/1Moz/1'))
@@ -1350,7 +1353,7 @@ class TestNavigacio(unittest.TestCase):
             js = f.read()
         for resz in ("'navlap-nyitva'", "'pointerdown'", "'pointerup'", "querySelectorAll('.konyvgomb[data-kk]')",
                      "'pardes_aa'", "'pardes_legutobb'", 'elozmenybeTesz(aktualis);\n        fulValt(uj);', "style.setProperty('font-size'",
-                     "classList.toggle('betu-noto'", "classList.toggle('szel-szeles'", 'versenkent: true', "a.matches('.navlap-gomb')",
+                     "'pardes_' + k + '='", "classList.toggle('szel-szeles'", 'versenkent: true', "a.matches('.navlap-gomb')",
                      "setProperty('scroll-padding-top'"):
             self.assertIn(resz, js, resz)
         self.assertNotIn('tajolo', js)

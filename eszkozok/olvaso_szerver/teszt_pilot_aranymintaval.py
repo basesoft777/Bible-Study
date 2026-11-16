@@ -420,21 +420,21 @@ class TestPilotAranymintaval(unittest.TestCase):
             if nezet != 'il':
                 self.assertIn('<span class="jelolo-hosszu">Strong számok</span>', h, nezet)   # DT-F134o: a felirat
                 self.assertIn('<input type="checkbox" id="jeloles" checked', h, nezet)
-            for t in ('rendszer', 'light', 'dark'):
-                self.assertIn('data-tema="%s"' % t, h, nezet)
+            for t in ('rendszer', 'vilagos', 'sotet'):                    # F-BETU: a mód a Megjelenés választóban
+                self.assertIn('data-megj="mod" data-ertek="%s"' % t, h, nezet)
             self.assertNotIn('<script>', h)
         with open(os.path.join(D, 'statikus', 'olvaso.js'), encoding='utf-8') as f:
             js = f.read()
         with open(os.path.join(D, 'statikus', 'olvaso.css'), encoding='utf-8') as f:
             css = f.read()
         self.assertIn("getElementById('jeloles')", js)
-        self.assertIn("setAttribute('data-tema'", js)
+        self.assertIn("setAttribute('data-' + k, v)", js)
         self.assertIn('.nincs-jeloles .szo', css)
         # a téma-blokkok a token-fájlból generált token-blokkban (#98 M1, DT-F98e; /arculat.css), nem az olvaso.css-ben
         import arculat
         blokk = arculat.Arculat.betolt().css
-        self.assertIn(':root[data-tema="dark"]', blokk)
-        self.assertIn(':root:not([data-tema="light"])', blokk)
+        self.assertIn(':root[data-mod="sotet"]', blokk)
+        self.assertIn(':root[data-mod="rendszer"]', blokk)
 
     def test_interlinearis_csempek_a_pilot_heber_csempei_szerint(self):
         """F76.30: az interlineáris réteg szavai csempék: magyar szó, alatta az eredeti, átírás, angol tükörfordítás, Strong (a pilot héber-csempe adata)."""
