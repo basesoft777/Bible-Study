@@ -70,9 +70,12 @@
   }
 
   // -- téma és előnézet --------------------------------------------------------------------------------------------------
+  // F-BETU: a mód a data-mod jelölőn (vilagos / sotet / rendszer). A tervező a Klasszikus séma tokenjeit (szin.*) állítja; más
+  // sémánál az előnézet a :root-on felülírja a séma értékét is (ismert korlát, a sémák szerkesztése külön tétel)
   function aktivTema() {
-    var t = gyoker.getAttribute('data-tema');
-    if (t === 'light' || t === 'dark') { return t; }
+    var t = gyoker.getAttribute('data-mod');
+    if (t === 'vilagos') { return 'light'; }
+    if (t === 'sotet') { return 'dark'; }
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
   function kulcs(token, tema) { return tema ? token + '|' + tema : token; }
@@ -585,7 +588,7 @@
   elonezet();
   kapcsolo.hidden = false;
   kapcsolo.addEventListener('click', function (ev) { ev.preventDefault(); if (be) { kikapcs(); } else { bekapcs(); } });
-  new MutationObserver(function () { elonezet(); if (be) { elemRajzol(); listaRajzol(); } }).observe(gyoker, { attributes: true, attributeFilter: ['data-tema'] });
+  new MutationObserver(function () { elonezet(); if (be) { elemRajzol(); listaRajzol(); } }).observe(gyoker, { attributes: true, attributeFilter: ['data-mod', 'data-szin'] });
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     var valt = function () { elonezet(); if (be) { elemRajzol(); } };

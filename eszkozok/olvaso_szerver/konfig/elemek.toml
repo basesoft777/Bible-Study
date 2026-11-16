@@ -1403,6 +1403,36 @@ tulajdonsag = [
   { nev = "Keret", token = "rule" },
 ]
 
+[[elem]]
+id = "megj-betu"
+nev = "Betűkészlet gombja (Megjelenés)"
+csoport = "Fejléc"
+szelektor = ".megj-betu"
+tulajdonsag = [
+  { nev = "Háttér", token = "panel" },
+  { nev = "Szöveg", token = "fg" },
+  { nev = "Keret", token = "rule" },
+  { nev = "Keret kiválasztva", token = "accent" },
+  { nev = "Háttér kiválasztva", token = "accent-soft" },
+  { nev = "Lekerekítés", token = "radius-csempe" },
+  { nev = "Név betűmérete", token = "fs-gomb-kis" },
+]
+
+[[elem]]
+id = "megj-szin"
+nev = "Színséma gombja (Megjelenés)"
+csoport = "Fejléc"
+szelektor = ".megj-szin"
+tulajdonsag = [
+  { nev = "Háttér", token = "panel" },
+  { nev = "Szöveg", token = "fg" },
+  { nev = "Keret", token = "rule" },
+  { nev = "Keret kiválasztva", token = "accent" },
+  { nev = "Háttér kiválasztva", token = "accent-soft" },
+  { nev = "Lekerekítés", token = "radius-csempe" },
+  { nev = "Betűméret", token = "fs-gomb" },
+]
+
 [kizart]
 # az olvasó elrendezése (#134 M1): a szöveg és a részletek lapja; elrendezés-szerkesztés nincs a hatókörben
 olvaso-elrendezes = "a fejezet-lap rács-tárolója (szöveg + részletek lapja, 900 px alatt egy oszlop); az oszlopköz (space-oszlopkoz) elrendezési érték, a tartalékon át állítható"
@@ -1532,10 +1562,7 @@ tabla-doboz = "a táblázatok burkolója (DT-F134p): a részletek lapján vízsz
 # #134 M3 javítókör (a felhasználó visszajelzése, 2026-10-23; DT-F134n): a tájoló pirula kikerült (elem és horgok); új horgok és
 # állapot-osztályok, a megjelenésük meglévő elemekből és tokenekből
 navlap-gomb = "a ragadós sáv ⌕ gombja (900 px alatt; DT-F134n): a sáv alatt nyitja a keresőt, a kánon-sávot és a „Legutóbb”-ot (a jelölés-chip a DT-F134o óta a sávban); a megjelenés a lap-gomb elem"
-aa-betu = "a betűcsalád választója (Source Serif / Noto Serif / IBM Plex Sans; a mockup 4. változata); a megjelenése a témaváltó (.tema) gombjaié"
 aa-szel = "a sorszélesség választója (keskeny / közepes / széles / teljes = az alap, DT-F134o); a megjelenése a témaváltó (.tema) gombjaié"
-betu-noto = "állapot-osztály a szövegoszlopon (Aa: Noto Serif; a JS adja); a betűcsalád a font-gr token (első tagja a Noto Serif)"
-betu-sans = "állapot-osztály a szövegoszlopon (Aa: IBM Plex Sans; a JS adja); a betűcsalád a font-ui token"
 szel-keskeny = "állapot-osztály a szövegoszlopon (Aa: keskeny sor, 48ch; a JS adja); literál, saját token nélkül"
 szel-kozepes = "állapot-osztály a szövegoszlopon (Aa: közepes sor, 60ch; a JS adja; DT-F134o: már nem az alap); literál, saját token nélkül"
 szel-szeles = "állapot-osztály a szövegoszlopon (Aa: széles sor, 80ch; a JS adja); literál, saját token nélkül"
@@ -1577,3 +1604,16 @@ glossza-sor = "az „Ebben a versben” glossza-sora (F213); a megjegyzés (megj
 torzs = "a BDB-szókártya törzs-tárolója (Qal, Nif'ál …; F213); JavaScript-horog a gyenge jelöléshez (odagörgetés); a cím a szk-torzsnev elem"
 angol-eredeti = "a szótári szócikk angol eredetije a magyar fordítás alatt (details; F213); a felirat a megjegyzés tokenjeit örökli"
 al = "a versszintű LXX-pár sorának alsora (a görög Strongok; a lxx_par blokk); a megjegyzés tokenjeit örökli, saját token nélkül"
+# F-BETU (2026-11-16): a Megjelenés választó szerkezeti részei; a gombok a megj-betu és a megj-szin elem, a mód a .tema gombjai
+megjelenes = "a Megjelenés választó tárolója (az Aa vagy a ⚙ panelben; rács, alsó vonal: rule)"
+megj-betuk = "a betűkészlet-gombok oszlopa (rács)"
+megj-betu-nev = "a betűkészlet jele és neve a gombon; fs-gomb-kis, muted"
+megj-minta = "a betűkészlet mintasora; a betűje a --minta-betu-<készlet> token (a token-blokkból, a betukeszlet csoportból), a méret fs-szocikk"
+megj-szinek = "a színséma-gombok rácsa (két oszlop)"
+megj-pottyok = "a színpöttyök tárolója a színséma gombján (flex)"
+megj-potty = "egy színpötty (kör); a mérete literál"
+megj-potty-lap = "a séma lapszíne a látott módban (--minta-<séma>-lap, kerete --minta-<séma>-vonal; a token-blokkból)"
+megj-potty-kiem = "a séma kiemelő színe a látott módban (--minta-<séma>-kiem)"
+megj-potty-arany = "a séma aranyszíne a látott módban (--minta-<séma>-arany)"
+megj-mod = "a mód választója (Világos / Sötét / Rendszer szerint); a megjelenése a témaváltó (.tema) gombjaié, három egyforma oszlopban"
+megj-megj = "a Megjelenés panel megjegyzése; fs-megjegyzes, muted"

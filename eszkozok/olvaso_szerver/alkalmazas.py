@@ -106,6 +106,22 @@ def letrehoz(db_ut=None, kiadas=None, konfig_dir=None, hozzaferes=None):
     def aktualis_ut():
         return request.path
 
+    # -- megjelenés (F-BETU): betűkészlet, színséma, mód a `pardes_betu`, `pardes_szin`, `pardes_mod` sütiből (a kliens írja, a
+    #    szerver csak olvassa); ismeretlen érték helyén az alap. A lap az alap jelölőkkel készül és kerül a gyorsítótárba; a válasz
+    #    előtt csak a `<html>` nyitócímkéje cserélődik a választottra (egy pontos, ismert szöveg; a lap többi része változatlan).
+    ALAP_NYITO = arculat_modul.html_nyito(arculat_modul.ALAP).encode('utf-8')
+
+    def megjelenes_kerese():
+        return arculat_modul.ervenyes(request.cookies.get('pardes_betu'), request.cookies.get('pardes_szin'), request.cookies.get('pardes_mod'))
+
+    def megjelenes_alkalmaz(html, m):
+        if m == arculat_modul.ALAP:
+            return html
+        b = html.encode('utf-8') if isinstance(html, str) else html
+        if ALAP_NYITO not in b[:200]:
+            return html                                  # töredék (nincs <html>): nincs mit cserélni
+        return b.replace(ALAP_NYITO, arculat_modul.html_nyito(m).encode('utf-8'), 1)
+
     def szint_kerese():
         """A kérés szintje (rang). CSAK a `belso` kiadásban választható (a `pardes_szint` süti); `nyilvanos` és `kereskedelmi` kiadásban a süti és
         minden paraméter (`?szint=`) figyelmen kívül marad: az alapértelmezett szint érvényes, azt semmi nem emelheti (F76.34)."""
@@ -121,7 +137,8 @@ def letrehoz(db_ut=None, kiadas=None, konfig_dir=None, hozzaferes=None):
         # az arculat hash-e külön tag (#98): a token-fájl változása után nincs 304 és nincs régi lap a gyorsítótárból
         kulcs = (request.path, tuple(sorted(kulcs_reszek.items())), reteg, szint, kiadas, gyar.kozos.adatbazis_kulcs, oldalak.SABLON_VERZIO, gyar.kod_verzio,
                  gyar.arculat.hash, fragment, gyar.lablec.kap().kulcs() if gyar.lablec else None)
-        etag = Gyorsitotar.etag(kulcs)
+        megj = megjelenes_kerese()
+        etag = Gyorsitotar.etag(kulcs + (tuple(sorted(megj.items())),))
         hit = cache.kap(kulcs)
         if hit is None:
             try:
@@ -135,7 +152,7 @@ def letrehoz(db_ut=None, kiadas=None, konfig_dir=None, hozzaferes=None):
         if request.headers.get('If-None-Match') == etag:
             r = make_response('', 304)
         else:
-            r = make_response(hit)
+            r = make_response(megjelenes_alkalmaz(hit, megj))
             r.headers['Content-Type'] = 'text/html; charset=utf-8'
         r.headers['ETag'] = etag
         r.headers['Cache-Control'] = 'public, max-age=300' if nyilvanos_mod else 'no-cache'
@@ -147,7 +164,7 @@ def letrehoz(db_ut=None, kiadas=None, konfig_dir=None, hozzaferes=None):
     def hiba(kod, uzenet):
         reteg = reteg_kerese()
         try:
-            html = gyar.hiba_lap(kod, uzenet, reteg, request.path, szint_kerese())
+            html = megjelenes_alkalmaz(gyar.hiba_lap(kod, uzenet, reteg, request.path, szint_kerese()), megjelenes_kerese())
         except Exception:
             html = '<!doctype html><title>%s</title><p>%s</p>' % (kod, 'hiba')
         r = make_response(html, kod)

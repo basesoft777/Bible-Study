@@ -23,7 +23,14 @@ import kereses as kereses_modul
 import lekerdezesek as q
 import tanulmany_oldal as oldal_megjelenito
 
-SABLON_VERZIO = 'f210'
+SABLON_VERZIO = 'f-betu'
+
+# F-BETU: a Megjelenés választó elemei (sablonok/_megjelenes.html), a választások sorrendjében
+MEGJ_VALASZTEK = {
+    'betuk': [{'kod': k, 'jel': arculat_modul.BETU_NEV[k][0], 'nev': arculat_modul.BETU_NEV[k][1]} for k in arculat_modul.BETUK],
+    'szinek': [{'kod': k, 'nev': arculat_modul.SZIN_NEV[k]} for k in arculat_modul.SZINEK],
+    'modok': [{'kod': k, 'nev': arculat_modul.MOD_NEV[k]} for k in arculat_modul.MODOK],
+}
 # nézetek helyett rétegek (#134, DT294, DT-F134f (b), DT-F134g (c)): egyetlen réteg, az interlineáris sor (`il`); az alap a folyó
 # Károli-szöveg réteg nélkül. A réteg-állapot szöveg: a bekapcsolt rétegek vesszővel, a RETEGEK sorrendjében ('' = nincs réteg).
 RETEGEK = ('il',)
@@ -220,6 +227,10 @@ class OldalGyar:
         ctx.setdefault('lap_nyitva', False)
         ctx.setdefault('nav', None)                 # a fejezet-lap navigációja (#134 M2); a többi lapon a fejléc a régi
         ctx.setdefault('arculat_hash', self.arculat.hash)
+        # F-BETU: a megjelenés jelölői a lapon mindig az alap választással; a szerver (alkalmazas.kiszolgal) a süti szerinti
+        # választásra a kész lap `<html>` nyitócímkéjét cseréli (arculat.html_nyito), így a lap-gyorsítótár választásonként nem szaporodik
+        ctx['megj'] = dict(arculat_modul.ALAP)
+        ctx['megj_valasztek'] = MEGJ_VALASZTEK
         ctx.setdefault('lablec', self.lablec.kap() if self.lablec else None)
         ctx['tervezo'] = bool(self.tervezo) and self.kiadas == 'belso'
         if ctx['tervezo']:

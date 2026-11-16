@@ -91,19 +91,26 @@
     tanJeloles.addEventListener('change', function () { tarol('pardes_tan_jeloles', tanJeloles.checked ? 'be' : 'ki'); tanAllit(); });
   }
 
-  // a színséma (#134 M3; DT295, DT-F134i (a)): az alap a világos; a tárolt választást az első rajzolás előtt a statikus/tema.js
-  // alkalmazza, itt csak a választó állapota és a váltás. „Rendszer”: attribútum nélkül a rendszer-beállítás.
-  var temaGombok = document.querySelectorAll('.tema button[data-tema]');
-  function temaAllit(tema) {
-    if (tema === 'dark') { document.documentElement.setAttribute('data-tema', 'dark'); }
-    else if (tema === 'rendszer') { document.documentElement.removeAttribute('data-tema'); }
-    else { document.documentElement.setAttribute('data-tema', 'light'); tema = 'light'; }
-    temaGombok.forEach(function (g) { g.setAttribute('aria-pressed', g.getAttribute('data-tema') === tema ? 'true' : 'false'); });
+  // a megjelenés (F-BETU, 2026-11-16): betűkészlet, színséma, mód a <html> jelölőin (data-betu, data-szin, data-mod). A választás
+  // azonnal hat, és sütiben marad (pardes_betu, pardes_szin, pardes_mod; egy év, SameSite=Lax), hogy a szerver a következő lapot már
+  // a választottal adja. Az első rajzolás előtti alkalmazás a statikus/tema.js-é; itt a gombok állapota és a váltás.
+  var megjGombok = document.querySelectorAll('[data-megj]');
+  function megjAllapot() {
+    megjGombok.forEach(function (g) {
+      var k = g.getAttribute('data-megj');
+      g.setAttribute('aria-pressed', document.documentElement.getAttribute('data-' + k) === g.getAttribute('data-ertek') ? 'true' : 'false');
+    });
   }
-  if (temaGombok.length) {
-    temaAllit(olvas('pardes_tema'));
-    temaGombok.forEach(function (g) {
-      g.addEventListener('click', function () { var t = g.getAttribute('data-tema'); tarol('pardes_tema', t); temaAllit(t); });
+  if (megjGombok.length) {
+    megjAllapot();
+    megjGombok.forEach(function (g) {
+      g.addEventListener('click', function () {
+        var k = g.getAttribute('data-megj'), v = g.getAttribute('data-ertek');
+        document.documentElement.setAttribute('data-' + k, v);
+        document.cookie = 'pardes_' + k + '=' + encodeURIComponent(v) + '; Path=/; Max-Age=31536000; SameSite=Lax';
+        megjAllapot();
+        if (typeof aaAlkalmaz === 'function') { aaAlkalmaz(false); }   // a betűkészlet a sormagasságot is változtatja
+      });
     });
   }
 
@@ -265,11 +272,11 @@
   // `v: 2` jelölése előtti (régi) tárolásból a versenkénti kapcsoló nem öröklődik, csak a kifejezett kikapcsolás.
   var AA_MERET = [0.85, 0.92, 1, 1.1, 1.2, 1.35, 1.5];
   var AA_SORKOZ = { szuk: 0.88, '': 1, tag: 1.15 };
-  var AA_BETU = { '': 1, noto: 1, sans: 1 };
   // DT-F134o (2026-10-23): a sorszélesség alapja ('') a „teljes” (kitölti a sávot), a 60ch-s közepes a 'kozepes'; a korábban tárolt ''
   // (a régi 60ch-s alap, kifejezett választás nélkül) így az új alapra vált.
   var AA_SZEL = { keskeny: 1, kozepes: 1, szeles: 1, '': 1 };
-  function aaAlap() { return { v: 2, meret: 2, sorkoz: '', betu: '', szel: '', versenkent: true }; }
+  // F-BETU: a „Betűcsalád” (aa.betu) kivezetve, a Megjelenés betűkészlete váltotta fel; a régi tárolt érték figyelmen kívül marad
+  function aaAlap() { return { v: 2, meret: 2, sorkoz: '', szel: '', versenkent: true }; }
   var aa = aaAlap();
   try {
     var aaT = JSON.parse(olvas('pardes_aa') || '{}');
@@ -282,10 +289,7 @@
     if (!oszlop) { return; }
     if (!(aa.meret >= 0 && aa.meret < AA_MERET.length)) { aa.meret = 2; }
     if (!(aa.sorkoz in AA_SORKOZ)) { aa.sorkoz = ''; }
-    if (!(aa.betu in AA_BETU)) { aa.betu = ''; }
     if (!(aa.szel in AA_SZEL)) { aa.szel = ''; }
-    oszlop.classList.toggle('betu-noto', aa.betu === 'noto');
-    oszlop.classList.toggle('betu-sans', aa.betu === 'sans');
     oszlop.classList.toggle('szel-keskeny', aa.szel === 'keskeny');
     oszlop.classList.toggle('szel-kozepes', aa.szel === 'kozepes');
     oszlop.classList.toggle('szel-szeles', aa.szel === 'szeles');
@@ -300,7 +304,6 @@
     var ertek = document.getElementById('aa-meret-ertek');
     if (ertek) { ertek.textContent = Math.round(f * 100) + '%'; }
     document.querySelectorAll('[data-aa-sorkoz]').forEach(function (g) { g.setAttribute('aria-pressed', g.getAttribute('data-aa-sorkoz') === aa.sorkoz ? 'true' : 'false'); });
-    document.querySelectorAll('[data-aa-betu]').forEach(function (g) { g.setAttribute('aria-pressed', g.getAttribute('data-aa-betu') === aa.betu ? 'true' : 'false'); });
     document.querySelectorAll('[data-aa-szel]').forEach(function (g) { g.setAttribute('aria-pressed', g.getAttribute('data-aa-szel') === aa.szel ? 'true' : 'false'); });
     var vk = document.getElementById('aa-versenkent');
     if (vk) { vk.checked = !!aa.versenkent; }
@@ -318,9 +321,6 @@
     });
     document.querySelectorAll('[data-aa-sorkoz]').forEach(function (g) {
       g.addEventListener('click', function () { aa.sorkoz = g.getAttribute('data-aa-sorkoz'); aaAlkalmaz(true); });
-    });
-    document.querySelectorAll('[data-aa-betu]').forEach(function (g) {
-      g.addEventListener('click', function () { aa.betu = g.getAttribute('data-aa-betu'); aaAlkalmaz(true); });
     });
     document.querySelectorAll('[data-aa-szel]').forEach(function (g) {
       g.addEventListener('click', function () { aa.szel = g.getAttribute('data-aa-szel'); aaAlkalmaz(true); });

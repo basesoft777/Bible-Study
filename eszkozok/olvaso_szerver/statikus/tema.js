@@ -1,14 +1,24 @@
-// A színséma alkalmazása az első rajzolás előtt (#134 M3; DT295, DT-F134i (a)). A szerver a `<html data-tema="light">` alapot adja
-// (az alapértelmezett téma a világos); ez a kis, nem halasztott külső szkript a `<head>`-ben a böngésző helyi tárolójában
-// (localStorage, `pardes_tema`) megőrzött választást alkalmazza: `dark` → sötét, `rendszer` → az attribútum nélkül a rendszer-
-// beállítás (a token-blokk `prefers-color-scheme` szabálya), minden más (nincs tárolt érték, `light`) → világos. A választót
-// (Rendszer / Világos / Sötét) az olvaso.js kezeli. Inline szkript nincs (CSP: script-src 'self').
+// A megjelenés alkalmazása az első rajzolás előtt (F-BETU, 2026-11-16; előtte #134 M3, DT295). A `<html>` elemen három jelölő:
+// `data-betu` (betűkészlet), `data-szin` (színséma), `data-mod` (vilagos / sotet / rendszer). A szerver a `pardes_betu`, `pardes_szin`,
+// `pardes_mod` sütiből már a választottat adja; ez a kis, nem halasztott külső szkript a `<head>`-ben a sütit újra alkalmazza (ha egy
+// közbenső gyorsítótár régi lapot adna), és a régi, localStorage-beli `pardes_tema` választást (light / dark / rendszer) egyszer átveszi
+// a `pardes_mod` sütibe. A választót (a Megjelenés menü) az olvaso.js kezeli. Inline szkript nincs (CSP: script-src 'self').
 (function () {
   'use strict';
-  var t = null;
-  try { t = window.localStorage.getItem('pardes_tema'); } catch (e) { /* tiltott tároló: az alap (világos) marad */ }
+  var ERTEK = { betu: ['mostani', 'a', 'b', 'c'], szin: ['klasszikus', 'papir', 'pala', 'olajzold'], mod: ['vilagos', 'sotet', 'rendszer'] };
   var h = document.documentElement;
-  if (t === 'dark') { h.setAttribute('data-tema', 'dark'); }
-  else if (t === 'rendszer') { h.removeAttribute('data-tema'); }
-  else { h.setAttribute('data-tema', 'light'); }
+  function suti(nev) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + nev + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  if (suti('pardes_mod') === null) {
+    var regi = null;
+    try { regi = window.localStorage.getItem('pardes_tema'); } catch (e) { /* tiltott tároló */ }
+    var atvett = { dark: 'sotet', light: 'vilagos', rendszer: 'rendszer' }[regi];
+    if (atvett) { document.cookie = 'pardes_mod=' + atvett + '; Path=/; Max-Age=31536000; SameSite=Lax'; }
+  }
+  Object.keys(ERTEK).forEach(function (k) {
+    var v = suti('pardes_' + k);
+    if (v !== null && ERTEK[k].indexOf(v) >= 0) { h.setAttribute('data-' + k, v); }
+  });
 })();

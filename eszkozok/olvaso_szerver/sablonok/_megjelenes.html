@@ -1,0 +1,18 @@
+{# F-BETU (2026-11-16; a jóváhagyott vászon Megjelenes_asztali és Megjelenes_mobil lapja): a Megjelenés választó. Betűkészlet mintasorral,
+   színséma színpöttyökkel (a pöttyök a séma lap-, kiemelés- és aranyszíne a látott módban), mód. A választás a <html> jelölőire hat
+   (data-betu, data-szin, data-mod), sütiben marad (pardes_betu, pardes_szin, pardes_mod), és a szerver az első kirajzolásnál
+   már a választottat adja. JS nélkül a gombok nem hatnak; a lap az alap megjelenéssel olvasható. A minta betűje és a pöttyök színe a
+   token-blokkból (--minta-…), inline stílus nincs (CSP). #}
+<section class="megjelenes" aria-label="Megjelenés">
+  <p class="menu-cim">Betűkészlet</p>
+  <div class="megj-betuk" role="group" aria-label="Betűkészlet">
+    {% for b in megj_valasztek.betuk %}<button type="button" class="megj-betu" data-megj="betu" data-ertek="{{ b.kod }}" aria-pressed="{{ 'true' if b.kod == megj.betu else 'false' }}"><span class="megj-betu-nev"><b>{{ b.jel }}</b> · {{ b.nev }}</span><span class="megj-minta">Kezdetben teremté Isten az eget és a földet.</span></button>{% endfor %}
+  </div>
+  <p class="menu-cim">Színséma</p>
+  <div class="megj-szinek" role="group" aria-label="Színséma">
+    {% for s in megj_valasztek.szinek %}<button type="button" class="megj-szin" data-megj="szin" data-ertek="{{ s.kod }}" aria-pressed="{{ 'true' if s.kod == megj.szin else 'false' }}"><span class="megj-pottyok" aria-hidden="true"><span class="megj-potty megj-potty-lap"></span><span class="megj-potty megj-potty-kiem"></span><span class="megj-potty megj-potty-arany"></span></span>{{ s.nev }}</button>{% endfor %}
+  </div>
+  <p class="menu-cim">Mód</p>
+  <div class="tema megj-mod" role="group" aria-label="Mód">{% for m in megj_valasztek.modok %}<button type="button" data-megj="mod" data-ertek="{{ m.kod }}" aria-pressed="{{ 'true' if m.kod == megj.mod else 'false' }}">{{ m.nev }}</button>{% endfor %}</div>
+  <p class="megj-megj">A választás azonnal hat, és megmarad. „Rendszer szerint”: a készülék világos vagy sötét beállítását követi.</p>
+</section>

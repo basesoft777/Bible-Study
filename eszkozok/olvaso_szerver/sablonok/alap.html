@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="hu" data-tema="light">
+<html lang="hu" data-betu="{{ megj.betu }}" data-szin="{{ megj.szin }}" data-mod="{{ megj.mod }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{{ cim }} – PaRDeS olvasó</title>
-{# #134 M3 (DT295, DT-F134i (a)): az alap a világos téma; a tárolt választást ez a nem halasztott külső szkript az első rajzolás előtt alkalmazza #}
+{# F-BETU: a megjelenés (betűkészlet, színséma, mód) a <html> jelölőin; a szerver a sütiből már a választottat adja, ez a nem halasztott külső
+   szkript az első rajzolás előtt a sütit újra alkalmazza (közbenső gyorsítótár ellen), és a régi pardes_tema választást egyszer átveszi #}
 <script src="/statikus/tema.js"></script>
 <link rel="stylesheet" href="/statikus/fonts.css">
 <link rel="stylesheet" href="/arculat.css?v={{ arculat_hash }}">
@@ -77,13 +78,12 @@
   <details class="aa" id="aa">
     <summary class="lap-gomb" aria-label="Szövegbeállítások" title="Szövegbeállítások">Aa</summary>
     <div class="aa-menu">
+      {% include '_megjelenes.html' %}
       <p class="menu-cim">Betűméret <output class="aa-ertek" id="aa-meret-ertek">100%</output></p>
       <div class="aa-sor"><button type="button" class="lap-gomb" data-aa="meret-" aria-label="Kisebb betű">A−</button><button type="button" class="lap-gomb" data-aa="meret+" aria-label="Nagyobb betű">A+</button></div>
       <p class="menu-cim">Sorköz</p>
       <div class="tema aa-sorkoz" role="group" aria-label="Sorköz"><button type="button" data-aa-sorkoz="szuk" aria-pressed="false">szűk</button><button type="button" data-aa-sorkoz="" aria-pressed="true">közepes</button><button type="button" data-aa-sorkoz="tag" aria-pressed="false">tág</button></div>
-      {# #134 M3 javítókör (a mockup 4. változatának Aa-ja): betűcsalád és sorszélesség; a három betű fájlja a statikus/fonts/ alatt #}
-      <p class="menu-cim">Betűcsalád</p>
-      <div class="tema aa-betu" role="group" aria-label="Betűcsalád"><button type="button" data-aa-betu="" aria-pressed="true">Source Serif</button><button type="button" data-aa-betu="noto" aria-pressed="false">Noto Serif</button><button type="button" data-aa-betu="sans" aria-pressed="false">IBM Plex Sans</button></div>
+      {# #134 M3 javítókör: sorszélesség. F-BETU: a „Betűcsalád” sort a Megjelenés betűkészlete váltotta fel #}
       <p class="menu-cim">Sorszélesség</p>
       <div class="tema aa-szel" role="group" aria-label="Sorszélesség"><button type="button" data-aa-szel="keskeny" aria-pressed="false">keskeny</button><button type="button" data-aa-szel="kozepes" aria-pressed="false">közepes</button><button type="button" data-aa-szel="szeles" aria-pressed="false">széles</button><button type="button" data-aa-szel="" aria-pressed="true">teljes</button></div>
       {# az alap: versenként új sor (a felhasználó, 2026-10-23); JS nélkül is (a szövegoszlop versenkent osztálya a szerverről) #}
@@ -115,12 +115,8 @@
       {% if tervezo %}
       <button type="button" class="tervezo-kapcsolo" id="tervezo-kapcsolo" aria-pressed="false" title="Tervező mód: elem kiválasztása, az arculat állítása (csak a belső kiadásban)" hidden>Tervező</button>
       {% endif %}
-      <p class="menu-cim">Téma</p>
-      <div class="tema" role="group" aria-label="Színséma">
-        <button type="button" data-tema="rendszer" aria-pressed="false">Rendszer</button>
-        <button type="button" data-tema="light" aria-pressed="true">Világos</button>
-        <button type="button" data-tema="dark" aria-pressed="false">Sötét</button>
-      </div>
+      {# F-BETU: a Megjelenés a fejezet-lapon az Aa panelben áll; a többi lapon (ahol nincs Aa) itt #}
+      {% if not nav %}{% include '_megjelenes.html' %}{% endif %}
     </div>
   </details>
   {% if nav %}

@@ -10,8 +10,8 @@
 
 .tz-ui { --tz-bg: #ffffff; --tz-bg2: #f6f8fa; --tz-fg: #1f2328; --tz-mut: #59636e; --tz-vonal: #d0d7de; --tz-fo: #b45309; --tz-hiba: #b42318; --tz-figy: #7048e8;
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tz-fg); letter-spacing: normal; text-transform: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-tema="light"]) .tz-ui { --tz-bg: #1c2128; --tz-bg2: #22272e; --tz-fg: #e6edf3; --tz-mut: #9da7b3; --tz-vonal: #444c56; --tz-fo: #f0883e; --tz-hiba: #ff7b72; --tz-figy: #b197fc; } }
-:root[data-tema="dark"] .tz-ui { --tz-bg: #1c2128; --tz-bg2: #22272e; --tz-fg: #e6edf3; --tz-mut: #9da7b3; --tz-vonal: #444c56; --tz-fo: #f0883e; --tz-hiba: #ff7b72; --tz-figy: #b197fc; }
+@media (prefers-color-scheme: dark) { :root[data-mod="rendszer"] .tz-ui { --tz-bg: #1c2128; --tz-bg2: #22272e; --tz-fg: #e6edf3; --tz-mut: #9da7b3; --tz-vonal: #444c56; --tz-fo: #f0883e; --tz-hiba: #ff7b72; --tz-figy: #b197fc; } }
+:root[data-mod="sotet"] .tz-ui { --tz-bg: #1c2128; --tz-bg2: #22272e; --tz-fg: #e6edf3; --tz-mut: #9da7b3; --tz-vonal: #444c56; --tz-fo: #f0883e; --tz-hiba: #ff7b72; --tz-figy: #b197fc; }
 
 .tz-cimke { position: fixed; z-index: 2147483001; pointer-events: none; background: #d9480f; color: #ffffff; font: 600 12px/1.3 system-ui, sans-serif; padding: 2px 6px; border-radius: 4px; max-width: 60vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tz-cimke.tz-nem { background: #7048e8; }

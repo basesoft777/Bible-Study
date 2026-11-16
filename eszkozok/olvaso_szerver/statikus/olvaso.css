@@ -507,8 +507,6 @@ details[open] > summary.morzsa { border-color: var(--accent); }
 }
 /* az Aa betűcsaládja és sorszélessége (a mockup 4. változata: Source Serif = az alap, Noto Serif, IBM Plex Sans; 48 / 60 / 80ch).
    DT-F134o: a sorszélesség alapja a „teljes” (korlát nélkül kitölti a sávot); a 48 / 60 / 80ch választható */
-.szoveg-oszlop.betu-noto { font-family: var(--font-gr); }
-.szoveg-oszlop.betu-sans { font-family: var(--font-ui); }
 .szoveg-oszlop.szel-keskeny { max-width: 48ch; }
 .szoveg-oszlop.szel-kozepes { max-width: 60ch; }
 .szoveg-oszlop.szel-szeles { max-width: 80ch; }
@@ -526,3 +524,47 @@ details[open] > summary.morzsa { border-color: var(--accent); }
 .tan-szoveg table.tan-tabla th, .tan-szoveg table.tan-tabla td { border: 1px solid var(--rule); padding: 3px 8px; vertical-align: top; }
 .tan-toc ul { list-style: none; padding-left: 0; }
 .tan-toc li.szint-3 { padding-left: 1.2em; }
+
+/* F-BETU (2026-11-16; a jóváhagyott vászon Megjelenes_asztali és Megjelenes_mobil lapja): a Megjelenés választó. Betűkészlet mintasorral
+   (a minta betűje a --minta-betu-<készlet> token), színséma színpöttyökkel (a séma lap-, kiemelés- és aranyszíne a látott módban:
+   --minta-<séma>-…), mód (a .tema gombjai, három egyforma oszlopban). Asztalon az Aa (a fejezet-lapon) vagy a ⚙ panelje szélesebb;
+   900 px alatt a panel alsó lap. */
+.aa-menu, .beall-menu:has(.megjelenes) { width: min(420px, calc(100vw - 32px)); }
+.megjelenes { display: grid; gap: 6px; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--rule); }
+.megj-betuk { display: grid; gap: 6px; }
+.megj-betu, .megj-szin { box-sizing: border-box; border: 2px solid var(--rule); border-radius: var(--radius-csempe); background: var(--panel); color: var(--fg); cursor: pointer; text-align: left; }
+.megj-betu[aria-pressed="true"], .megj-szin[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.megj-betu:focus-visible, .megj-szin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.megj-betu { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: var(--space-gomb-fugg) var(--space-gomb-vizsz); }
+.megj-betu-nev { font: var(--fs-gomb-kis) var(--font-ui); color: var(--muted); }
+.megj-betu-nev b { color: var(--fg); }
+.megj-minta { font-size: var(--fs-szocikk); line-height: var(--lh-alapjelentes); }
+.megj-betu[data-ertek="mostani"] .megj-minta { font-family: var(--minta-betu-mostani); }
+.megj-betu[data-ertek="a"] .megj-minta { font-family: var(--minta-betu-a); }
+.megj-betu[data-ertek="b"] .megj-minta { font-family: var(--minta-betu-b); }
+.megj-betu[data-ertek="c"] .megj-minta { font-family: var(--minta-betu-c); }
+.megj-szinek { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.megj-szin { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 var(--space-gomb-vizsz); font: var(--fs-gomb) var(--font-ui); }
+.megj-pottyok { display: inline-flex; gap: 3px; }
+.megj-potty { width: 14px; height: 14px; border-radius: var(--radius-pill); }
+.megj-szin[data-ertek="klasszikus"] .megj-potty-lap { background: var(--minta-klasszikus-lap); box-shadow: inset 0 0 0 1px var(--minta-klasszikus-vonal); }
+.megj-szin[data-ertek="klasszikus"] .megj-potty-kiem { background: var(--minta-klasszikus-kiem); }
+.megj-szin[data-ertek="klasszikus"] .megj-potty-arany { background: var(--minta-klasszikus-arany); }
+.megj-szin[data-ertek="papir"] .megj-potty-lap { background: var(--minta-papir-lap); box-shadow: inset 0 0 0 1px var(--minta-papir-vonal); }
+.megj-szin[data-ertek="papir"] .megj-potty-kiem { background: var(--minta-papir-kiem); }
+.megj-szin[data-ertek="papir"] .megj-potty-arany { background: var(--minta-papir-arany); }
+.megj-szin[data-ertek="pala"] .megj-potty-lap { background: var(--minta-pala-lap); box-shadow: inset 0 0 0 1px var(--minta-pala-vonal); }
+.megj-szin[data-ertek="pala"] .megj-potty-kiem { background: var(--minta-pala-kiem); }
+.megj-szin[data-ertek="pala"] .megj-potty-arany { background: var(--minta-pala-arany); }
+.megj-szin[data-ertek="olajzold"] .megj-potty-lap { background: var(--minta-olajzold-lap); box-shadow: inset 0 0 0 1px var(--minta-olajzold-vonal); }
+.megj-szin[data-ertek="olajzold"] .megj-potty-kiem { background: var(--minta-olajzold-kiem); }
+.megj-szin[data-ertek="olajzold"] .megj-potty-arany { background: var(--minta-olajzold-arany); }
+.megj-mod { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.megj-mod button, .megj-mod button:first-child, .megj-mod button:last-child { min-height: 36px; border-radius: var(--radius-csempe); }
+.megj-megj { margin: 0; font: var(--fs-megjegyzes) var(--font-ui); color: var(--muted); }
+@media (max-width: 899.98px) {
+  .fejlec .aa-menu, .fejlec .beall-menu:has(.megjelenes), .navlap .aa-menu { position: fixed; z-index: 47; left: 0; right: 0; top: auto; bottom: 0; width: auto;
+    max-height: 85dvh; overflow: auto; overscroll-behavior: contain; border-radius: var(--radius-panel) var(--radius-panel) 0 0; border-bottom: 0;
+    box-shadow: 0 -10px 30px color-mix(in srgb, var(--arnyek) 20%, transparent); }
+  .megj-mod button { min-height: 44px; }
+}
