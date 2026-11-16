@@ -1333,13 +1333,13 @@ class TestNavigacio(unittest.TestCase):
         self.assertNotIn('aria-label="Előző fejezet"', self.h('/1Moz/1'))
         self.assertIn('aria-label="Következő fejezet"', self.h('/1Moz/1'))
 
-    def test_a_tobbi_lap_fejlece_valtozatlan(self):
+    def test_a_teljes_fejlec_minden_lapon_azonos(self):
+        """F-BETU (a felhasználó, 2026-11-16): a teljes fejléc (könyvválasztó, Aa, ⚙, kánon-sáv) minden lapon ugyanaz."""
         for u in ('/', '/1Moz', '/kereses', '/szo/H0216'):
             h = self.h(u)
-            self.assertIn('<header class="fejlec" id="navigacio">', h, u)
-            for resz in ('class="konyvvalaszto"', 'class="kanon"', 'class="tajolo"', 'class="hatter"', 'id="aa"'):
-                self.assertNotIn(resz, h, u)
-            self.assertIn('id="beall"', h, u)                              # a ⚙ menü mindenhol
+            self.assertIn('<header class="fejlec navlap" id="navigacio">', h, u)
+            for resz in ('class="konyvvalaszto"', 'class="kanon"', 'class="hatter"', 'id="aa"', 'id="beall"', 'Logosz-lexikon'):
+                self.assertIn(resz, h, u)
 
     def test_interlinearis_retegben_nincs_jeloles(self):
         h = self.h('/Ez/37?reteg=il')

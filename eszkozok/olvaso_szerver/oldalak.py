@@ -225,7 +225,10 @@ class OldalGyar:
         ctx['reteg'] = reteg_ervenyes(ctx.get('reteg'))
         ctx['il'] = reteg_be(ctx['reteg'], 'il')
         ctx.setdefault('lap_nyitva', False)
-        ctx.setdefault('nav', None)                 # a fejezet-lap navigációja (#134 M2); a többi lapon a fejléc a régi
+        # a fejezet-lap navigációja (#134 M2); F-BETU (a felhasználó, 2026-11-16): a teljes fejléc minden lapon ugyanaz, ezért a
+        # többi lapon az alap navigáció (a kánon első könyvének 1. fejezete) áll
+        if ctx.get('nav') is None:
+            ctx['nav'] = self._alap_nav()
         ctx.setdefault('arculat_hash', self.arculat.hash)
         # F-BETU: a megjelenés jelölői a lapon mindig az alap választással; a szerver (alkalmazas.kiszolgal) a süti szerinti
         # választásra a kész lap `<html>` nyitócímkéjét cseréli (arculat.html_nyito), így a lap-gyorsítótár választásonként nem szaporodik
@@ -358,6 +361,13 @@ class OldalGyar:
             if gombok:
                 csop.append({'nev': cn, 'gombok': gombok})
         return csop
+
+    def _alap_nav(self):
+        if getattr(self, '_alap_nav_gyorsitotar', None) is None:
+            kk = self.kozos.konyvek[0][0]
+            nf = len(self.kozos.fejezet_szam[kk])
+            self._alap_nav_gyorsitotar = self.navigacio(kk, 1, None, 2 if nf > 1 else None, True, False, bibliak.ALAP)
+        return self._alap_nav_gyorsitotar
 
     def navigacio(self, kk, fej, elozo, kovetkezo, jeloles, tan_jeloles=False, biblia=bibliak.ALAP):
         """A fejezet-lap navigációja (#134 M2): 900 px alatt a fejezetcímre nyíló navigációs lap, fölötte a fejléc. A könyvválasztó

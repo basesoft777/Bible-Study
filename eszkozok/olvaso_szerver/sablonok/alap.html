@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{{ cim }} – PaRDeS olvasó</title>
+<title>{{ cim }} – Logosz-lexikon</title>
 {# F-BETU: a megjelenés (betűkészlet, színséma, mód) a <html> jelölőin; a szerver a sütiből már a választottat adja, ez a nem halasztott külső
    szkript az első rajzolás előtt a sütit újra alkalmazza (közbenső gyorsítótár ellen), és a régi pardes_tema választást egyszer átveszi #}
 <script src="/statikus/tema.js"></script>
@@ -37,7 +37,7 @@
   {% if nav %}
   <div class="navlap-fej"><b class="navlap-cim">Navigáció</b><a class="lap-gomb navlap-zar" href="#" aria-label="A navigáció bezárása" title="Bezárás">✕</a></div>
   {% endif %}
-  <a class="logo" href="/">PaRDeS olvasó</a>
+  <a class="logo" href="/">Logosz-lexikon</a>
   {% if nav %}
   {# F210 (a mockup Mk_08_Konyvvalaszto, Mk_01_Fejlec): a választó legfelső szintje a Biblia, alatta a könyvrács, majd a fejezet;
      a morzsa a választott Bibliát is mutatja. A választás a címben él (`?biblia=`, a Károli 1908 az alap, paraméter nélkül). #}
@@ -75,6 +75,8 @@
     {% if nav.elozo %}<a class="lap-gomb" href="/{{ nav.slug }}/{{ nav.elozo }}{{ nav.bq }}" aria-label="Előző fejezet" title="Előző fejezet ({{ nav.kk }} {{ nav.elozo }})">‹</a>{% endif %}
     {% if nav.kovetkezo %}<a class="lap-gomb" href="/{{ nav.slug }}/{{ nav.kovetkezo }}{{ nav.bq }}" aria-label="Következő fejezet" title="Következő fejezet ({{ nav.kk }} {{ nav.kovetkezo }})">›</a>{% endif %}
   </nav>
+  {% endif %}
+  {# F-BETU: az Aa (Megjelenés + szövegbeállítások) minden lapon ugyanaz #}
   <details class="aa" id="aa">
     <summary class="lap-gomb" aria-label="Szövegbeállítások" title="Szövegbeállítások">Aa</summary>
     <div class="aa-menu">
@@ -91,6 +93,7 @@
       <button type="button" class="lap-gomb aa-alap" data-aa="alap">Alapértékek</button>
     </div>
   </details>
+  {% if nav %}
   {# DT-F134o (a felhasználó, 2026-10-23): a Strong-számmal párosított szavak jelölésének kapcsolója a fő navigációs
      sorban (900 px-től a fejléc első sorában, 900 px alatt az egysoros sávban), „Strong számok” felirattal; a működése változatlan
      (a JS az id="jeloles"-t figyeli, a .szo szavak pontozott aláhúzását kapcsolja). A felhasználó döntése („A”): 900 px alatt a
@@ -115,8 +118,6 @@
       {% if tervezo %}
       <button type="button" class="tervezo-kapcsolo" id="tervezo-kapcsolo" aria-pressed="false" title="Tervező mód: elem kiválasztása, az arculat állítása (csak a belső kiadásban)" hidden>Tervező</button>
       {% endif %}
-      {# F-BETU: a Megjelenés a fejezet-lapon az Aa panelben áll; a többi lapon (ahol nincs Aa) itt #}
-      {% if not nav %}{% include '_megjelenes.html' %}{% endif %}
     </div>
   </details>
   {% if nav %}
