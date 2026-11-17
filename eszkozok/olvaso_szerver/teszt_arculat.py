@@ -71,7 +71,7 @@ class TestTokenFajl(unittest.TestCase):
 
     def test_a_mai_ertekek(self):
         a = arculat.Arculat.betolt().adat
-        self.assertEqual(a['szin']['bg'], {'light': '#f5f2ea', 'dark': '#151918'})
+        self.assertEqual(a['szin']['bg'], {'light': '#efece4', 'dark': '#151918'})   # a vászon erősebb lap–panel elválása
         self.assertEqual(a['szin']['accent'], {'light': '#1f5a49', 'dark': '#8cc4b1'})
         self.assertEqual((a['betumeret']['torzs'], a['sorkoz']['torzs']), ('15px', '1.6'))
         self.assertEqual((a['betumeret']['karoli-folyo'], a['sorkoz']['karoli-folyo']), ('1.25rem', '1.85'))
@@ -192,8 +192,8 @@ class TestStiluslapEsTokenBlokk(unittest.TestCase):
         self.assertIn('--space-he-csempe-min: 72px;', gyoker)
         self.assertIn('--radius-pill: 999px;', gyoker)
         self.assertIn('--font-he: "Frank Ruhl Libre"', gyoker)
-        # a 138 token + a Megjelenés választó 20 minta-változója (4 betűkészlet + 4 séma × 4 szín)
-        self.assertEqual(len(re.findall(r'^  --', b, re.M)), 19 + 5 + 54 + 19 + 35 + 6 + 4 + 4 * 4)
+        # a 138 token + a Megjelenés választó 20 minta-változója (4 betűkészlet + 10 séma × 4 szín)
+        self.assertEqual(len(re.findall(r'^  --', b, re.M)), 19 + 5 + 54 + 19 + 35 + 6 + 4 + 10 * 4)
 
     def test_a_token_blokk_determinisztikus(self):
         self.assertEqual(arculat.Arculat.betolt().css, arculat.Arculat.betolt().css)

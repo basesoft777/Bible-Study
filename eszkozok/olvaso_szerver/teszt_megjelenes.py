@@ -2,7 +2,7 @@
 
 Futtatás: `python eszkozok/teszt_futtat.py --fajl teszt_megjelenes` (a CLAUDE.md szerint csak a tesztfuttatóval).
 
-- a 8 téma (4 séma × világos/sötét) kontrasztja, gépi WCAG 2.1 AA mérés: a szöveg-párok ≥ 4,5:1, a vonal ≥ 3:1, a műfajszínek
+- a 20 téma (10 séma × világos/sötét) kontrasztja, gépi WCAG 2.1 AA mérés: a szöveg-párok ≥ 4,5:1, a vonal ≥ 3:1, a műfajszínek
   (a kánon-sáv és a könyvválasztó kiválasztott gombja, ahol a felirat a panel színével áll a műfajszínen) a három új sémában ≥ 4,5:1,
   a Klasszikusban (a mai tokenek változatlanul) ≥ 3:1;
 - CSP: a betűk csak saját fájlból (a `fonts.css` minden `url()`-je relatív, létező fájl a `statikus/fonts/` alatt; minden családnak
@@ -64,14 +64,14 @@ MUFAJ = ('g-apok', 'g-bolcs', 'g-ev', 'g-kis', 'g-lev', 'g-prof', 'g-tor', 'g-to
 
 
 class TestKontraszt(unittest.TestCase):
-    """Mind a 8 téma átmegy a WCAG 2.1 AA-n (gépi mérés a token-fájl értékein)."""
+    """Mind a 20 téma átmegy a WCAG 2.1 AA-n (gépi mérés a token-fájl értékein)."""
 
     @classmethod
     def setUpClass(cls):
         cls.adat = arculat.Arculat.betolt().adat
 
-    def test_nyolc_tema(self):
-        self.assertEqual(len(arculat.SZINEK) * len(arculat.TEMAK), 8)
+    def test_husz_tema(self):
+        self.assertEqual(len(arculat.SZINEK) * len(arculat.TEMAK), 20)
 
     def test_szoveg_parok(self):
         hibak = []
@@ -98,12 +98,14 @@ class TestKontraszt(unittest.TestCase):
         self.assertEqual(hibak, [])
 
     def test_a_klasszikus_a_mai_tokenek(self):
-        """A Klasszikus séma a `szin` csoport változatlanul: a séma-felülírások között nincs."""
+        """A Klasszikus séma a `szin` csoport: a séma-felülírások között nincs. A lap (világos) és a panel (sötét) a vászon erősebb
+        lap–panel elválású módosítása szerint (a sötét lap és a világos panel a mai)."""
         self.assertNotIn('klasszikus', self.adat['szinsema'])
-        self.assertEqual(self.adat['szin']['bg'], {'light': '#f5f2ea', 'dark': '#151918'})
+        self.assertEqual(self.adat['szin']['bg'], {'light': '#efece4', 'dark': '#151918'})
+        self.assertEqual(self.adat['szin']['panel'], {'light': '#fffdf8', 'dark': '#2b312f'})
 
     def test_az_arnyek_nem_vilagos(self):
-        """Az árnyék (color-mix az arnyek tokenből) minden témában sötét: sötét módban fekete, világosban a séma fg-je."""
+        """Az árnyék (color-mix az arnyek tokenből) minden témában sötét: sötét módban fekete, világosban a séma fg-je, szükség esetén sötétítve."""
         for sz in arculat.SZINEK:
             for t in arculat.TEMAK:
                 self.assertLess(fenyesseg(arculat.szinek(self.adat, sz, t)['arnyek']), 0.05, (sz, t))
@@ -218,7 +220,7 @@ class TestTokenBlokk(unittest.TestCase):
                         self.assertEqual(v['--minta-papir-lap'], arculat.szinek(self.a.adat, 'papir', tema)['bg'])
                         self.assertEqual(v['--fs-torzs'], self.a.adat['betumeret']['torzs'])
                         db += 1
-        self.assertEqual(db, 4 * 4 * 3 * 2)
+        self.assertEqual(db, 4 * 10 * 3 * 2)
 
     def test_jelolo_nelkul_az_alap(self):
         """Jelölő nélkül (régi, gyorsítótárazott lap) az alap: mostani betű, klasszikus séma, világos."""
@@ -281,7 +283,7 @@ class TestKirajzolas(unittest.TestCase):
                 c.set_cookie(n, v)
         return c
 
-    def test_mind_a_48_kombinacio(self):
+    def test_mind_a_120_kombinacio(self):
         etagek = set()
         for b in arculat.BETUK:
             for sz in arculat.SZINEK:
@@ -294,7 +296,7 @@ class TestKirajzolas(unittest.TestCase):
                     self.assertIn('class="megjelenes"', t)
                     etagek.add(r.headers['ETag'])
                     r.close()
-        self.assertEqual(len(etagek), 48)
+        self.assertEqual(len(etagek), 4 * 10 * 3)
 
     def test_ervenytelen_suti_az_alap(self):
         t = self.kliens('"><script>', 'x', 'y').get('/1Moz/1').get_data(as_text=True)

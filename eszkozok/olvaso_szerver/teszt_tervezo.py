@@ -762,7 +762,7 @@ class TestMentes(_Ideiglenes, unittest.TestCase):
         t = r.get_json()
         self.assertEqual(len(t['regiszter']), 83 + 18 + 5 + 2 + 26 - 12 + 2)  # a tájoló pirula kikerült (DT-F134n); F104: +5; F210: +2; F213: +26, −12
         self.assertEqual(t['arculat_hash'], self.gyar.arculat.hash)
-        self.assertEqual(t['tokenek']['bg'], {'csoport': 'szin', 'tipus': 'szin', 'ertek': {'light': '#f5f2ea', 'dark': '#151918'}, 'irhato': True})
+        self.assertEqual(t['tokenek']['bg'], {'csoport': 'szin', 'tipus': 'szin', 'ertek': {'light': '#efece4', 'dark': '#151918'}, 'irhato': True})
         self.assertFalse(t['tokenek']['fs-csempe-megj']['irhato'])                            # regiszteren kívüli: csak előnézet
         self.assertFalse(t['tokenek']['font-ui']['irhato'])
         self.assertEqual(t['tartomany']['terkoz']['px'], [0, 128])

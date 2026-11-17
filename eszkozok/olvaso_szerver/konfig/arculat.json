@@ -129,7 +129,7 @@
     },
     "bg": {
       "dark": "#151918",
-      "light": "#f5f2ea"
+      "light": "#efece4"
     },
     "fg": {
       "dark": "#e6e9e4",
@@ -184,7 +184,7 @@
       "light": "#58554d"
     },
     "panel": {
-      "dark": "#1d2321",
+      "dark": "#2b312f",
       "light": "#fffdf8"
     },
     "rule": {
@@ -193,6 +193,84 @@
     }
   },
   "szinsema": {
+    "felhofeher": {
+      "accent": {
+        "dark": "#a9c4d4",
+        "light": "#2f4f63"
+      },
+      "accent-soft": {
+        "dark": "#2a3338",
+        "light": "#e1e7ea"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#1f1f1d"
+      },
+      "bg": {
+        "dark": "#1a1a19",
+        "light": "#eae8e3"
+      },
+      "fg": {
+        "dark": "#ebe9e4",
+        "light": "#1f1f1d"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#865e23"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3b6c8c"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#e2b25a",
+        "light": "#865a00"
+      },
+      "gold-soft": {
+        "dark": "#3a2f1a",
+        "light": "#f2e7cf"
+      },
+      "low": {
+        "dark": "#c3a6d8",
+        "light": "#6e5390"
+      },
+      "muted": {
+        "dark": "#a9a6a0",
+        "light": "#56544f"
+      },
+      "panel": {
+        "dark": "#313130",
+        "light": "#faf9f6"
+      },
+      "rule": {
+        "dark": "#363533",
+        "light": "#dedbd3"
+      }
+    },
     "olajzold": {
       "accent": {
         "dark": "#b3c77e",
@@ -208,7 +286,7 @@
       },
       "bg": {
         "dark": "#161812",
-        "light": "#f1f1e7"
+        "light": "#eaeae0"
       },
       "fg": {
         "dark": "#e6e8dc",
@@ -228,11 +306,11 @@
       },
       "g-kis": {
         "dark": "#e8c487",
-        "light": "#8e6325"
+        "light": "#885f24"
       },
       "g-lev": {
         "dark": "#9cc3e0",
-        "light": "#3c6e8f"
+        "light": "#3b6c8c"
       },
       "g-prof": {
         "dark": "#e2b25a",
@@ -263,7 +341,7 @@
         "light": "#53574a"
       },
       "panel": {
-        "dark": "#1e211a",
+        "dark": "#2c2f28",
         "light": "#fbfbf4"
       },
       "rule": {
@@ -286,7 +364,7 @@
       },
       "bg": {
         "dark": "#12161b",
-        "light": "#eef1f4"
+        "light": "#e7eaed"
       },
       "fg": {
         "dark": "#e3e8ee",
@@ -306,11 +384,11 @@
       },
       "g-kis": {
         "dark": "#e8c487",
-        "light": "#8e6325"
+        "light": "#885f24"
       },
       "g-lev": {
         "dark": "#9cc3e0",
-        "light": "#3c6e8f"
+        "light": "#3b6c8c"
       },
       "g-prof": {
         "dark": "#e2b25a",
@@ -341,7 +419,7 @@
         "light": "#4c5866"
       },
       "panel": {
-        "dark": "#1a2027",
+        "dark": "#282e35",
         "light": "#fafbfc"
       },
       "rule": {
@@ -364,7 +442,7 @@
       },
       "bg": {
         "dark": "#1c1814",
-        "light": "#f6efe0"
+        "light": "#eee7d8"
       },
       "fg": {
         "dark": "#ede4d5",
@@ -376,7 +454,7 @@
       },
       "g-bolcs": {
         "dark": "#c3a6d8",
-        "light": "#7a5a93"
+        "light": "#785890"
       },
       "g-ev": {
         "dark": "#8cc4b1",
@@ -384,11 +462,11 @@
       },
       "g-kis": {
         "dark": "#e8c487",
-        "light": "#8e6325"
+        "light": "#855d23"
       },
       "g-lev": {
         "dark": "#9cc3e0",
-        "light": "#3c6e8f"
+        "light": "#3a6a89"
       },
       "g-prof": {
         "dark": "#e2b25a",
@@ -419,12 +497,402 @@
         "light": "#5e5040"
       },
       "panel": {
-        "dark": "#25201a",
+        "dark": "#332e28",
         "light": "#fdf8ee"
       },
       "rule": {
         "dark": "#3d3429",
         "light": "#e2d5bc"
+      }
+    },
+    "pasztell": {
+      "accent": {
+        "dark": "#cba6f7",
+        "light": "#7232c9"
+      },
+      "accent-soft": {
+        "dark": "#38304f",
+        "light": "#e8defa"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#35374a"
+      },
+      "bg": {
+        "dark": "#1e1e2e",
+        "light": "#e8eaee"
+      },
+      "fg": {
+        "dark": "#cdd6f4",
+        "light": "#4c4f69"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#8a6024"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3b6c8c"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#fab387",
+        "light": "#9a4a00"
+      },
+      "gold-soft": {
+        "dark": "#43342d",
+        "light": "#fbe6d6"
+      },
+      "low": {
+        "dark": "#89b4fa",
+        "light": "#1e66f5"
+      },
+      "muted": {
+        "dark": "#a6adc8",
+        "light": "#5c5f77"
+      },
+      "panel": {
+        "dark": "#323243",
+        "light": "#fafbfd"
+      },
+      "rule": {
+        "dark": "#3a3a52",
+        "light": "#dce0e8"
+      }
+    },
+    "retro": {
+      "accent": {
+        "dark": "#92afa2",
+        "light": "#076678"
+      },
+      "accent-soft": {
+        "dark": "#30332f",
+        "light": "#e3ecd6"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#363231"
+      },
+      "bg": {
+        "dark": "#282828",
+        "light": "#efe5bb"
+      },
+      "fg": {
+        "dark": "#ebdbb2",
+        "light": "#3c3836"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#785890"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#835c22"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3a6a89"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#fabd2f",
+        "light": "#855300"
+      },
+      "gold-soft": {
+        "dark": "#4a3f22",
+        "light": "#f5e2a8"
+      },
+      "low": {
+        "dark": "#d3869b",
+        "light": "#8f3f71"
+      },
+      "muted": {
+        "dark": "#b4a796",
+        "light": "#5f5650"
+      },
+      "panel": {
+        "dark": "#3e3c35",
+        "light": "#fdf6dc"
+      },
+      "rule": {
+        "dark": "#504945",
+        "light": "#e5d9a8"
+      }
+    },
+    "rozsakvarc": {
+      "accent": {
+        "dark": "#9ccfd8",
+        "light": "#286983"
+      },
+      "accent-soft": {
+        "dark": "#393552",
+        "light": "#e2ecee"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#343149"
+      },
+      "bg": {
+        "dark": "#232136",
+        "light": "#efe9e2"
+      },
+      "fg": {
+        "dark": "#e0def4",
+        "light": "#575279"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#8a6024"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3b6c8c"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#f6c177",
+        "light": "#955700"
+      },
+      "gold-soft": {
+        "dark": "#413a3a",
+        "light": "#f8e8d0"
+      },
+      "low": {
+        "dark": "#c4a7e7",
+        "light": "#907aa9"
+      },
+      "muted": {
+        "dark": "#a8a4c4",
+        "light": "#615d80"
+      },
+      "panel": {
+        "dark": "#38354d",
+        "light": "#fffaf3"
+      },
+      "rule": {
+        "dark": "#44415a",
+        "light": "#ece2d9"
+      }
+    },
+    "sarki": {
+      "accent": {
+        "dark": "#88c0d0",
+        "light": "#3b5f8a"
+      },
+      "accent-soft": {
+        "dark": "#354450",
+        "light": "#dde6f0"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#2e3440"
+      },
+      "bg": {
+        "dark": "#2e3440",
+        "light": "#e5e8ed"
+      },
+      "fg": {
+        "dark": "#eceff4",
+        "light": "#2e3440"
+      },
+      "g-apok": {
+        "dark": "#e6a6a6",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c7abda",
+        "light": "#7a5a93"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#865e23"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#3b6c8c"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d7af7c",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#8ebbdb",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#ebcb8b",
+        "light": "#875a00"
+      },
+      "gold-soft": {
+        "dark": "#4a4436",
+        "light": "#f3e8cf"
+      },
+      "low": {
+        "dark": "#c9a7d4",
+        "light": "#7a5a93"
+      },
+      "muted": {
+        "dark": "#c0c8d6",
+        "light": "#4c566a"
+      },
+      "panel": {
+        "dark": "#3f4656",
+        "light": "#f7f9fc"
+      },
+      "rule": {
+        "dark": "#4c566a",
+        "light": "#d8dee9"
+      }
+    },
+    "szepia": {
+      "accent": {
+        "dark": "#e0b27a",
+        "light": "#7a4a12"
+      },
+      "accent-soft": {
+        "dark": "#3d3020",
+        "light": "#eedfc0"
+      },
+      "arnyek": {
+        "dark": "#000000",
+        "light": "#3a2e1f"
+      },
+      "bg": {
+        "dark": "#1d1913",
+        "light": "#ebe3cf"
+      },
+      "fg": {
+        "dark": "#e8dcc4",
+        "light": "#3a2e1f"
+      },
+      "g-apok": {
+        "dark": "#e39a9a",
+        "light": "#8b3a3a"
+      },
+      "g-bolcs": {
+        "dark": "#c3a6d8",
+        "light": "#75568d"
+      },
+      "g-ev": {
+        "dark": "#8cc4b1",
+        "light": "#1f5a49"
+      },
+      "g-kis": {
+        "dark": "#e8c487",
+        "light": "#835c22"
+      },
+      "g-lev": {
+        "dark": "#9cc3e0",
+        "light": "#386786"
+      },
+      "g-prof": {
+        "dark": "#e2b25a",
+        "light": "#8a5a00"
+      },
+      "g-tor": {
+        "dark": "#d1a46a",
+        "light": "#6b4f2a"
+      },
+      "g-tort": {
+        "dark": "#7fb2d6",
+        "light": "#2f5d7c"
+      },
+      "gold": {
+        "dark": "#e8c070",
+        "light": "#7d5a00"
+      },
+      "gold-soft": {
+        "dark": "#3a301a",
+        "light": "#f0e2b8"
+      },
+      "low": {
+        "dark": "#c6aad9",
+        "light": "#6f5088"
+      },
+      "muted": {
+        "dark": "#b2a385",
+        "light": "#65553f"
+      },
+      "panel": {
+        "dark": "#342f28",
+        "light": "#faf4e6"
+      },
+      "rule": {
+        "dark": "#3b3328",
+        "light": "#e0d3b5"
       }
     }
   },

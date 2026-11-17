@@ -5,7 +5,7 @@
 // a `pardes_mod` sütibe. A választót (a Megjelenés menü) az olvaso.js kezeli. Inline szkript nincs (CSP: script-src 'self').
 (function () {
   'use strict';
-  var ERTEK = { betu: ['mostani', 'a', 'b', 'c'], szin: ['klasszikus', 'papir', 'pala', 'olajzold'], mod: ['vilagos', 'sotet', 'rendszer'] };
+  var ERTEK = { betu: ['mostani', 'a', 'b', 'c'], szin: ['klasszikus', 'papir', 'pala', 'olajzold', 'szepia', 'sarki', 'pasztell', 'retro', 'rozsakvarc', 'felhofeher'], mod: ['vilagos', 'sotet', 'rendszer'] };
   var h = document.documentElement;
   function suti(nev) {
     var m = document.cookie.match(new RegExp('(?:^|; )' + nev + '=([^;]*)'));

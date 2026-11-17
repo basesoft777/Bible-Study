@@ -9,7 +9,7 @@ A CSS-változó neve a csoportból és a kulcsból áll: `szin.bg` → `--bg`, `
 `betumeret.X` → `--fs-X`, `sorkoz.X` → `--lh-X`, `terkoz.X` → `--space-X`, `lekerekites.X` → `--radius-X`.
 
 **Megjelenés (F-BETU, 2026-11-16).** A lap három, egymástól független választást visel a `<html>` elemen: `data-betu`
-(betűkészlet: `mostani`, `a`, `b`, `c`), `data-szin` (színséma: `klasszikus`, `papir`, `pala`, `olajzold`) és `data-mod` (`vilagos`,
+(betűkészlet: `mostani`, `a`, `b`, `c`), `data-szin` (színséma: `klasszikus`, `papir`, `pala`, `olajzold`, `szepia`, `sarki`, `pasztell`, `retro`, `rozsakvarc`, `felhofeher`) és `data-mod` (`vilagos`,
 `sotet`, `rendszer`). A `mostani` készlet a `betucsalad` csoport, a többi a `betukeszlet` csoport felülírása; a `klasszikus` séma a `szin`
 csoport, a többi a `szinsema` csoport (minden színtoken mindkét módban). A token-blokk a `:root` alapjára (mostani, klasszikus,
 világos) teszi a felülírásokat; a sötét érték a `data-mod="sotet"`-re és a `rendszer` mód `prefers-color-scheme: dark` esetére jár.
@@ -37,13 +37,14 @@ TEMAK = ('light', 'dark')
 
 # a megjelenés választásai (a `<html>` jelölőinek értékei); az első az alap (a felhasználó jóváhagyásáig ideiglenes: F-BETU)
 BETUK = ('mostani', 'a', 'b', 'c')
-SZINEK = ('klasszikus', 'papir', 'pala', 'olajzold')
+SZINEK = ('klasszikus', 'papir', 'pala', 'olajzold', 'szepia', 'sarki', 'pasztell', 'retro', 'rozsakvarc', 'felhofeher')
 MODOK = ('vilagos', 'sotet', 'rendszer')
 ALAP = {'betu': BETUK[0], 'szin': SZINEK[0], 'mod': MODOK[0]}
 # a választások olvasói neve (a Megjelenés menü); a `jel` a betűkészlet rövid jele
 BETU_NEV = {'mostani': ('Mostani', 'Source Serif 4 + IBM Plex Sans'), 'a': ('A', 'Literata + Inter'),
             'b': ('B', 'Newsreader + Geist'), 'c': ('C', 'Inter')}
-SZIN_NEV = {'klasszikus': 'Klasszikus', 'papir': 'Papír', 'pala': 'Pala', 'olajzold': 'Olajzöld'}
+SZIN_NEV = {'klasszikus': 'Klasszikus', 'papir': 'Papír', 'pala': 'Pala', 'olajzold': 'Olajzöld',
+            'szepia': 'Szépia', 'sarki': 'Sarki', 'pasztell': 'Pasztell', 'retro': 'Retró', 'rozsakvarc': 'Rózsakvarc', 'felhofeher': 'Felhőfehér'}
 MOD_NEV = {'vilagos': 'Világos', 'sotet': 'Sötét', 'rendszer': 'Rendszer szerint'}
 
 NEV = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
