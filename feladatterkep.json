@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "5cae176a"
+   "commit": "b122857e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7611,6 +7611,18 @@
      "🟢"
     ],
     "sor": 916,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT976",
+    "feladat": "BDB-kiadvány (a teljes kötet mérése, #905; 2026-11-30)",
+    "kerdes": "Mi legyen a verssorrendes kötet terméke, és hogyan ismétlődjön a szó bejegyzése?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 917,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

@@ -1,9 +1,9 @@
 # F218.1: a régi lapgenerátor (general.py --cel lexikon --id HAMART-001) referencia-kimenete és ténylegesen olvasott bemenetei, a regressziós kapu alapjához. A sha256 és a meret sorvég-normalizált tartalomból számolt (minden CRLF → LF a bájtokban), hogy a Windows-os munkafa és a CI LF-es fájlja azonos hash-t adjon. scope=sys.addaudithook open-napló, HAMART-001, PARDES_DATUM=2026-11-13 | forras=5e4344f6 | ts=2026-11-13
 tipus	b_id	utvonal	sha256	meret
-bemenet	B17	adat/bdb_forras_javitas.tsv	1633a156fdb8d7aed736fbe62ca861cf3f3f76eda5251c35921893d0f15d1156	14243827
-bemenet	B18	adat/bdb_szakasz_hu.tsv	1e14e46d31da24ba32a38766d137df38c92ae7e075231a0bc77826b00503c09b	13997472
+bemenet	B17	adat/bdb_forras_javitas.tsv	923708dcc559686ec9986a49ca85c68fe9acaef2adc5ec14d18fe135ff0fa536	14249411
+bemenet	B18	adat/bdb_szakasz_hu.tsv	d153b20904fd62af1937c5072c556afaf5b5a1b72689388da2d7b5279deedc27	13997367
 bemenet	B17	adat/bdb_szakaszok.tsv	44362398134539235ac7929ba10b69d7067a528b2d48f44d27fe7c7a86216f07	12680601
-bemenet	B19	adat/bdb_vers_jelentes.tsv	83a5298b017b6126bc75d1698f55a2ed79c52bebfe04cb642d44467be810afe3	25778575
+bemenet	B19	adat/bdb_vers_jelentes.tsv	8efe58a2fd960c0a564203c2d368738f90bdedd17188c5963625b019068744b9	25775645
 bemenet	B03	adat/elofordulasok.tsv	41a7ab79f03e954ba00ca68304528214d340c7ae948121394a8f552bd419c95b	121913
 bemenet	B56	adat/elutasitasi_okok.tsv	6b147c459796f00b6cd16f55bfe32aa2cea2a7e003d533c5f815bdd4c8185b77	23549
 bemenet	B14	adat/forditasok.tsv	0f6b1727ea8ef73fe54ada62fdc999e96f997219d9df730acbba9b2bdb576bf4	15892155
@@ -93,7 +93,7 @@ bemenet	B38	adat/visszhang_megfelelok.tsv	20c3441096a04722cd62b9902f2bf83831a84c
 bemenet	B39	adat/visszhang_tanuk.tsv	ad3c2efa448ae0a058c9bdcbe75660540b95dbf2287192a99dcb73f2b2a66c7b	12240
 bemenet	B40	adat/vitatott_forrasok.tsv	c24c699f0f75f5a8f6eceb3b6c4f39abba28f93490019e996aebf9d50bb58878	6514
 bemenet	B24	konkordancia/BDB_rokon_irasok.tsv	f8c3fc400a3f318eee76c26073ceb0f2b12b28be867939caa770b295d2a018c0	2945
-bemenet	B22	konkordancia/BDB_teljes_unabridged.tsv	4bc0a37ec859a9f7c280bc1e774f44b72ce4bd5c2dc66b5f831b24a165363995	7441208
+bemenet	B22	konkordancia/BDB_teljes_unabridged.tsv	7fb4a982a1b2867c6aed51ae60f57835dd72467245609e642c95693472d83b57	7441117
 bemenet	B07	konkordancia/Karoli_1908.tsv	49335bbcc77d53bcbfe52b4c7939b6b041cdd276ced019b6bf4ee61872bd3236	4512383
 bemenet	B43	konkordancia/Karoli_KH_javitott.tsv	50a7ef9ac0475e2cd36efcdcdbd458fffd3686b6b800606eb32e8f5e48bd91b1	9657986
 bemenet	B43	konkordancia/Karoli_kereszthivatkozasok.tsv	4d9017b83bc12df9259589d1a2c8338770823c0b21a91fccc201c704290082f1	1049347
