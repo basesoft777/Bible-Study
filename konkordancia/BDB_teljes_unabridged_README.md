@@ -11,7 +11,7 @@
 - **Digitalizálás:** Tim Morton (Bible Analyzer) eredeti transzkripciója, BibleHub
   adataival kereszt-ellenőrizve; Eliran Wong JSON-formázása
 - **Licenc:** közkincs (public domain) — az eredeti BDB szövege és annak digitalizált
-  átirata is közkincs; **a státusz a repóban „tisztázatlan”** (`adat/licencek.tsv`: a `BDB` sor 7. és a `lexikonok_nyers` sor 43. sora; a forrásrepó README-jének állítása nem független igazolás). Ugyanez áll a `konkordancia/lexikonok_nyers/BDB.lexicon`-ra, amelyből az F57 pótlása készült.
+  átirata is közkincs; **a státusz a repóban `kozkincs`, tisztázott** (DT-F0a, szerkesztői döntés, 2026-11-30: a digitális réteg nem szerkesztett anyag; `adat/licencek.tsv` `BDB` sora; korábban „tisztázatlan”, mert a forrásrepó README-jének állítása nem független igazolás; a `lexikonok_nyers` gyűjtősor a többi modul miatt marad tisztázatlan). Ugyanez áll a `konkordancia/lexikonok_nyers/BDB.lexicon`-ra, amelyből az F57 pótlása készült.
 - **SHA-256** (`konkordancia/BDB_teljes_unabridged.tsv`, K7, F05b):
   `d4b15b2faea6a0f0f12a701c3905d10850c6877e138344a60f4dca3e9b6a7794` (aktuális: F72 utáni állapot, +6 arámi pótolt sor a végén, l. „Arámi beemelés (F72)”; előzmény, az F57 utáni állapot (+3 pótolt sor, l. „Pótlás”):
   `40d96e57b491457a712a0fc45ed84022a1d3929f480495472a11f66a445f3cf6`; előzmény, az F57 előtti F46-os állapot:
