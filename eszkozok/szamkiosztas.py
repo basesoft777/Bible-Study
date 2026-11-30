@@ -32,6 +32,7 @@ FELADATOK.md tablazatsorainak legnagyobb D<n> + 1. Kimaradt szamot nem
 hasznal ujra.
 
 Idempotens: helyorzo (definicios sor) nelkul nem valtoztat semmit.
+Ugyanaz a helyorzo tobb helyen definialva (F0.71): a kiosztas hibaval (2) megall, semmit nem ir.
 
 CLI:
     python eszkozok/szamkiosztas.py --proba            # csak kiirja
@@ -171,6 +172,26 @@ def beolvaszt(gyoker, ir):
     return felhasznalt
 
 
+def uj_fajl_utkozesek(gyoker):
+    """F0.71: ugyanaz a helyorzo tobb kis fajlban (dontesek/uj/, nyitott/uj/) vagy a fo fajlban is definialt:
+    a szamkiosztas az egesz repoban cserel, ezert ket kulonbozo dontes egy szamot kapna (2026-11-30, DT-F0a).
+    Visszaad: [(helyorzo, [definialo fajlok])]; ures, ha nincs utkozes."""
+    hol = {}
+    for kulcs, mappa in (('DT', DN.DONTES_MAPPA), ('N', DN.NYITOTT_MAPPA)):
+        for k in DN.uj_fajlok(gyoker, mappa):
+            for sor in _olvas(os.path.join(gyoker, k)).splitlines():
+                m = _DEF[kulcs].match(sor)
+                if m:
+                    hol.setdefault(m.group(1), []).append(k)
+        ut = os.path.join(gyoker, FAJL[kulcs])
+        if os.path.exists(ut) and DN.uj_fajlok(gyoker, mappa):
+            for sor in _olvas(ut).splitlines():
+                m = _DEF[kulcs].match(sor)
+                if m and m.group(1) in hol:
+                    hol[m.group(1)].append(FAJL[kulcs])
+    return [(h, f) for h, f in sorted(hol.items()) if len(f) > 1]
+
+
 def _definiciok(gyoker, fajl_kulcs):
     """Rendezett, egyedi lista: a helyorzok a definicios soruk fajlbeli sorrendjeben."""
     ut = os.path.join(gyoker, FAJL[fajl_kulcs])
@@ -201,7 +222,12 @@ def _kovetkezo_szam(gyoker, kulcs):
     ut = os.path.join(gyoker, FAJL[kulcs])
     if not os.path.exists(ut):
         return 1
-    szamok = [int(x) for x in _SZAM[kulcs].findall(_olvas(ut))]
+    szoveg = _olvas(ut)
+    if kulcs == 'N':       # F0.72: az archivalt lezart tetelek szamai is foglaltak
+        arch = os.path.join(gyoker, *DN.NYITOTT_ARCHIVUM.split('/'))
+        if os.path.exists(arch):
+            szoveg += '\n' + _olvas(arch)
+    szamok = [int(x) for x in _SZAM[kulcs].findall(szoveg)]
     return (max(szamok) if szamok else 0) + 1
 
 
@@ -283,6 +309,13 @@ def main():
     ap.add_argument('--uzenet-fajl', default=None,
                     help='--ir modban ide irja a commit-uzenetet (UTF-8), ha tortent csere')
     a = ap.parse_args()
+
+    utkozesek = uj_fajl_utkozesek(a.gyoker)
+    if utkozesek:
+        for h, f in utkozesek:
+            print('HIBA: a(z) %s helyorzo tobb helyen definialt (%s): a kiosztas megallt, semmi nem irodott. '
+                  'Nevezd at az egyiket (kulon PR-ban), majd futtasd ujra.' % (h, ', '.join(f)), file=sys.stderr)
+        return 2
 
     felhasznalt = beolvaszt(a.gyoker, ir=a.ir)
     if felhasznalt:

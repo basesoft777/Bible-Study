@@ -171,7 +171,7 @@ Amíg nem látjuk, mit adnak az új források, nem foglalkozunk rendereléssel (
 - A cikkírás új menete — szerepfájlok, kinyerés, bizonyítéklap, szabályhelyek és elfogadási próba (#224, CIKKIRAS_UJ_MENET): "A cikkírás új menete a szabályhelyein: állítás-ellenőr (Opus, DT879–c), bíráló, szűkített lektor, kinyerés (F224.4, .14–.15, .18), bizonyítéklap (SEMA 2.71), érvnapló (9_ sablon, DT882), mérőtábla (SEMA 2.72, két tábla kitöltve), MUNKAMENET C; elfogadási próba: bíráló ✓, F2 HAMART 83% (18-as halmaz), ISTENTISZT 70% (nem független), hamis riasztás 45–50% — a küszöb 80% marad, független mérés a következő új motívumon (DT881); független ellenőrzés: 1 kör, 7 ELTÉRÉS, 1 javítókör" (merge `82a88ef0`, 2026-11-16)
 <!-- GENERÁLT-VÉGE: feladatok.py --cel kesz -->
 
-*Régebbi lezárt tételek: `git log` és a `NYITOTT_FELADATOK.md` „Lezárva” szakasza.*
+*Régebbi lezárt tételek: `git log` és a `NYITOTT_FELADATOK.md` „Lezárva” szakasza és az `archivum/NYITOTT_FELADATOK_lezart.md`.*
 
 ## Korábbi, szám nélküli lezárt tételek
 

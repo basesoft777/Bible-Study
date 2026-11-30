@@ -92,6 +92,8 @@ def beolvaszt_dontesek(foszoveg, uj_szovegek):
 
 FRISSITES_ELOTAG = 'Utolsó frissítés:'
 LEZARVA_FEJLEC = '## Lezárva'
+# F0.72: a regi lezart tetelek archivuma (a `## Lezárva` szakasz torzse); a szamkiosztas es a kapuk is olvassak
+NYITOTT_ARCHIVUM = 'archivum/NYITOTT_FELADATOK_lezart.md'
 
 
 def _nyitott_reszek(szoveg):

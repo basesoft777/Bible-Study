@@ -1451,6 +1451,8 @@ def _letezo_tetelek(gyoker):
         with open(ut, encoding='utf-8') as f:
             return f.read()
     d, n = olvas('DONTESEK.md'), olvas('NYITOTT_FELADATOK.md')
+    if n is not None:      # F0.72: az archivalt lezart tetelek is leteznek
+        n += '\n' + (olvas('archivum/NYITOTT_FELADATOK_lezart.md') or '')
     return (None if d is None else set(re.findall(r'^\| DT(\d+) \|', d, re.M)),
             None if n is None else (set(re.findall(r'\*\*N(\d+)\b', n))
                                     | set(re.findall(r'^\s*\*\s+N(\d+)\s+—', n, re.M))))
