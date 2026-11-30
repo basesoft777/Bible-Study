@@ -57,4 +57,5 @@ BDB 70 (forrásban is 62, csak a fordításban 8), Thayer 14 (13 / 1). A lista a
 
 ## Teszt
 
-`teszt_szotar_javitas.py` 14/14 és `teszt_nyersjel_meres.py` 2/2 zöld; a teljes lapgen-tesztfutás eredménye a PR-ban.
+- `teszt_szotar_javitas.py` 14/14 és `teszt_nyersjel_meres.py` 2/2 zöld; `kis_kapuk.py --alap origin/main`: 0 hiba, 0 jelzés.
+- A lapgen teljes sora (492 teszt, 1 641 mp): 30 FAIL + 1 ERROR. Ebből 2 az enyém volt (`teszt_szotar_javitas` `Modok`: a G2532 sz12 páratlan zárójelére épült, amelyet a Batch javított); a tesztet a megmaradt G2476 sz2 esetre állítottam, azóta zöld. A többi 29 egyezik az integrátor által közölt 29 ismert main-bukással (elavult tesztelvárás a v2 szövegére); a tételes névegyezést a 218c-átadó „Záró lista” nem nevesíti, csak a számot és a két tesztfájlt.
