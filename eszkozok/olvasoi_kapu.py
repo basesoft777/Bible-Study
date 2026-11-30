@@ -442,12 +442,17 @@ FELHASZNALO_RX = re.compile(r'(?<!\w)[Ff]elhasználó\w*')
 SAJAT_ID_RX = re.compile(r'^#\s*📖\s*([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\b')
 
 
+# Az új generátor főcímében nincs azonosító (F241.5b D34, O1): ott a lap GENERÁLT-fejléce nevezi meg a forrását.
+SAJAT_ID_FEJLEC_RX = re.compile(r'^<!-- GENERÁLT:.*?\bmotivumok/([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\.md\b', re.M)
+_SAJAT_FEJLECBOL = None   # a lap_meres tölti a nyers szövegből (a megjegyzés a tagolt sorokból kimarad)
+
+
 def sajat_azonosito(sorok):
     for s in sorok:
         m = SAJAT_ID_RX.match(s.szoveg)
         if m:
             return m.group(1)
-    return None
+    return _SAJAT_FEJLECBOL
 
 
 def ell_belso(sorok):
@@ -1765,8 +1770,10 @@ def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
     """Egy lap szövegének mérése: (találatok, megjegyzések). Az új szerkezetű lapon kivétel nélkül (F178.4).
     `mentes`: a lapgen kész lapjának fajta-térképéből (sorszám, hely) → igaz, ha a névelő-kapu nem méri (D16 (c));
     a lapgen-lapon `lapgen.nevelo.mentes_fv(kesz_sorok)`."""
-    global KIVETEL_NELKUL, KIZART_SZAKASZ, _NEVELO_MENTES
+    global KIVETEL_NELKUL, KIZART_SZAKASZ, _NEVELO_MENTES, _SAJAT_FEJLECBOL
     KIVETEL_NELKUL = bool(UJ_SZERKEZET_RX.search(szoveg))
+    fejlec = SAJAT_ID_FEJLEC_RX.search(szoveg)
+    _SAJAT_FEJLECBOL = fejlec.group(1) if fejlec else None
     KIZART_SZAKASZ = () if KIVETEL_NELKUL else KIZART_SZAKASZ_REGI
     sorok = tagol(szoveg)
     ki = []

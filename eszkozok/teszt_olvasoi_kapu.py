@@ -216,6 +216,14 @@ class Negativ(unittest.TestCase):
         # a saját mellett álló idegen azonosító továbbra is jelez
         self.jelez(lap(tobbi='*Hogyan idézd:* Próba (X-001); vö. KIRALY-001.'), 'MOTIVUM_ID', K.FIGY)
 
+    def test_motivum_id_sajat_a_fejlecbol(self):
+        """F241.5b (D34, O1): az új generátor főcímében nincs azonosító; a saját azonosító a GENERÁLT-fejlécből jön."""
+        fej = '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/PROBA-001.md -->\n\n'
+        szoveg = fej + lap(tobbi='*Hogyan idézd:* Próba (PROBA-001), 1. kiadás.').replace('# 📖 X-001 — Próba',
+                                                                                         '# 📖 Próba')
+        self.assertNotIn('MOTIVUM_ID', azonositok(szoveg))
+        self.jelez(szoveg.replace('(PROBA-001), 1.', '(PROBA-001); vö. KIRALY-001, 1.'), 'MOTIVUM_ID', K.FIGY)
+
     def test_strong_a_szo_es_kiejtese_mellett(self):
         """F123.INDOKLAS: ISTENTISZT-001, a Minősítés jelölt-táblája (Róm 10:12) és az LXX-tábla alakja."""
         t = self.jelez(lap(kivonat='A versben ἐπικαλέομαι áll, de ὄνομα (G3686) nélkül.'), 'BELSO')
