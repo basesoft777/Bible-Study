@@ -1,0 +1,145 @@
+# scope=olvaso_lapok kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:46:24
+csoport	kulcs	db	nyers_bajt	gzip_bajt	megjegyzes
+fejezet_lap	1Moz	50	4332409	673747	konyv_egy_csomagban_gzip=653929
+fejezet_lap	2Moz	40	3445663	530881	konyv_egy_csomagban_gzip=515157
+fejezet_lap	3Moz	27	2461414	358808	konyv_egy_csomagban_gzip=348433
+fejezet_lap	4Moz	36	3374591	494347	konyv_egy_csomagban_gzip=480448
+fejezet_lap	5Moz	34	3024954	462479	konyv_egy_csomagban_gzip=449220
+fejezet_lap	Jozs	24	2087793	316948	konyv_egy_csomagban_gzip=307896
+fejezet_lap	Bir	21	1939830	294675	konyv_egy_csomagban_gzip=286942
+fejezet_lap	Ruth	4	305217	48645	konyv_egy_csomagban_gzip=47493
+fejezet_lap	1Sam	31	2750384	420846	konyv_egy_csomagban_gzip=408885
+fejezet_lap	2Sam	24	2209401	337266	konyv_egy_csomagban_gzip=328259
+fejezet_lap	1Kir	22	2381964	339565	konyv_egy_csomagban_gzip=331321
+fejezet_lap	2Kir	25	2390471	356099	konyv_egy_csomagban_gzip=346630
+fejezet_lap	1Kron	29	2412958	380072	konyv_egy_csomagban_gzip=368819
+fejezet_lap	2Kron	36	2998653	470248	konyv_egy_csomagban_gzip=456143
+fejezet_lap	Ezsd	10	817987	130435	konyv_egy_csomagban_gzip=126943
+fejezet_lap	Neh	13	1118924	176372	konyv_egy_csomagban_gzip=171669
+fejezet_lap	Eszt	10	717574	116127	konyv_egy_csomagban_gzip=112570
+fejezet_lap	Job	42	2764677	487340	konyv_egy_csomagban_gzip=469853
+fejezet_lap	Zsolt	150	9349484	1651491	konyv_egy_csomagban_gzip=1558088
+fejezet_lap	Peld	31	2199819	375226	konyv_egy_csomagban_gzip=362927
+fejezet_lap	Pred	12	816985	136814	konyv_egy_csomagban_gzip=132100
+fejezet_lap	En	8	467492	83624	konyv_egy_csomagban_gzip=80695
+fejezet_lap	Ezs	66	4708695	800937	konyv_egy_csomagban_gzip=773230
+fejezet_lap	Jer	52	4583788	716561	konyv_egy_csomagban_gzip=695934
+fejezet_lap	Sir	5	381583	64865	konyv_egy_csomagban_gzip=63370
+fejezet_lap	Ez	48	4067793	631865	konyv_egy_csomagban_gzip=612872
+fejezet_lap	Dan	12	1167292	173738	konyv_egy_csomagban_gzip=169541
+fejezet_lap	Hos	14	826138	148234	konyv_egy_csomagban_gzip=142407
+fejezet_lap	Joel	3	231351	38009	konyv_egy_csomagban_gzip=37266
+fejezet_lap	Amos	9	591654	101122	konyv_egy_csomagban_gzip=97832
+fejezet_lap	Abd	1	72639	12089	konyv_egy_csomagban_gzip=12089
+fejezet_lap	Jon	4	227463	40389	konyv_egy_csomagban_gzip=39067
+fejezet_lap	Mik	7	432455	76897	konyv_egy_csomagban_gzip=74395
+fejezet_lap	Nah	3	181542	32900	konyv_egy_csomagban_gzip=32022
+fejezet_lap	Hab	3	195835	34539	konyv_egy_csomagban_gzip=33698
+fejezet_lap	Sof	3	201952	34871	konyv_egy_csomagban_gzip=34041
+fejezet_lap	Hag	2	143076	23175	konyv_egy_csomagban_gzip=22735
+fejezet_lap	Zak	14	901853	152804	konyv_egy_csomagban_gzip=147459
+fejezet_lap	Mal	4	255066	43739	konyv_egy_csomagban_gzip=42570
+fejezet_lap	Mt	28	2551949	399358	konyv_egy_csomagban_gzip=388749
+fejezet_lap	Mk	16	1514922	236686	konyv_egy_csomagban_gzip=230927
+fejezet_lap	Luk	24	2483797	380735	konyv_egy_csomagban_gzip=371761
+fejezet_lap	Jan	21	2015213	301942	konyv_egy_csomagban_gzip=294025
+fejezet_lap	ApCsel	28	2629213	415769	konyv_egy_csomagban_gzip=405107
+fejezet_lap	Rom	16	1195029	196352	konyv_egy_csomagban_gzip=190165
+fejezet_lap	1Kor	16	1198302	194091	konyv_egy_csomagban_gzip=187854
+fejezet_lap	2Kor	13	848702	146009	konyv_egy_csomagban_gzip=140954
+fejezet_lap	Gal	6	414839	70536	konyv_egy_csomagban_gzip=68497
+fejezet_lap	Ef	6	418147	71473	konyv_egy_csomagban_gzip=69398
+fejezet_lap	Fil	4	286803	48659	konyv_egy_csomagban_gzip=47429
+fejezet_lap	Kol	4	278895	47604	konyv_egy_csomagban_gzip=46360
+fejezet_lap	1Thessz	5	314200	54622	konyv_egy_csomagban_gzip=52852
+fejezet_lap	2Thessz	3	180863	31679	konyv_egy_csomagban_gzip=30798
+fejezet_lap	1Tim	6	378740	66854	konyv_egy_csomagban_gzip=64742
+fejezet_lap	2Tim	4	257051	45496	konyv_egy_csomagban_gzip=44210
+fejezet_lap	Tit	3	172843	31523	konyv_egy_csomagban_gzip=30655
+fejezet_lap	Filem	1	64818	11273	konyv_egy_csomagban_gzip=11273
+fejezet_lap	Zsid	13	923921	157720	konyv_egy_csomagban_gzip=152726
+fejezet_lap	Jak	5	335664	57789	konyv_egy_csomagban_gzip=56183
+fejezet_lap	1Pet	5	337817	58359	konyv_egy_csomagban_gzip=56742
+fejezet_lap	2Pet	3	207375	35726	konyv_egy_csomagban_gzip=34916
+fejezet_lap	1Jan	5	345825	55394	konyv_egy_csomagban_gzip=53724
+fejezet_lap	2Jan	1	55351	9916	konyv_egy_csomagban_gzip=9916
+fejezet_lap	3Jan	1	56685	10060	konyv_egy_csomagban_gzip=10060
+fejezet_lap	Jud	1	76217	12972	konyv_egy_csomagban_gzip=12972
+fejezet_lap	Jel	22	1578872	258421	konyv_egy_csomagban_gzip=249966
+fejezet_lap	OSSZESEN	1189	94660872	15175807	konyvenkent_egyben_gzip=14687909
+szokartya_minta	H	300	6700391	1666332	strong_osszes=8718; becsult_osszes_nyers=194713362; becsult_osszes_gzip=48423607
+szokartya_blokk	H:szo.bdb_apparatus	300	3013995		becsult_osszes_nyers=87586694
+szokartya_blokk	H:szo.tw_h	300	496670		becsult_osszes_nyers=14433230
+szokartya_blokk	H:szo.ubs_dbh	300	461946		becsult_osszes_nyers=13424150
+szokartya_blokk	H:szo.tbesh	300	437575		becsult_osszes_nyers=12715929
+szokartya_blokk	H:szo.karoli_alakok	300	377545		becsult_osszes_nyers=10971457
+szokartya_blokk	H:szo.szotar	300	313546		becsult_osszes_nyers=9111646
+szokartya_blokk	H:szo.oshl_csalad	300	300364		becsult_osszes_nyers=8728577
+szokartya_blokk	H:szo.sdbh	300	299475		becsult_osszes_nyers=8702743
+szokartya_blokk	H:szo.oshl	300	267031		becsult_osszes_nyers=7759920
+szokartya_blokk	H:szo.sece_h	300	214417		becsult_osszes_nyers=6230958
+szokartya_blokk	H:szo.lxx_bridge	300	155292		becsult_osszes_nyers=4512785
+szokartya_blokk	H:szo.elofordulas	300	131974		becsult_osszes_nyers=3835164
+szokartya_blokk	H:szo.nyelvtani	2	1271		becsult_osszes_nyers=36935
+szokartya_minta	G	299	5869281	1686764	strong_osszes=5629; becsult_osszes_nyers=110495594; becsult_osszes_gzip=31755165
+szokartya_blokk	G:szo.magyar_gorog	299	1349870		becsult_osszes_nyers=25412770
+szokartya_blokk	G:szo.lsj	299	663534		becsult_osszes_nyers=12491748
+szokartya_blokk	G:szo.usz	299	493265		becsult_osszes_nyers=9286249
+szokartya_blokk	G:szo.tw_g	299	474958		becsult_osszes_nyers=8941600
+szokartya_blokk	G:szo.thayer	299	468339		becsult_osszes_nyers=8816990
+szokartya_blokk	G:szo.ubs_dntg	299	416660		becsult_osszes_nyers=7844077
+szokartya_blokk	G:szo.karoli_alakok	299	365169		becsult_osszes_nyers=6874703
+szokartya_blokk	G:szo.tbesg	299	353677		becsult_osszes_nyers=6658353
+szokartya_blokk	G:szo.sdgnt	299	260997		becsult_osszes_nyers=4913552
+szokartya_blokk	G:szo.szotar	299	260085		becsult_osszes_nyers=4896382
+szokartya_blokk	G:szo.sece_g	299	234167		becsult_osszes_nyers=4408448
+szokartya_blokk	G:szo.heber_hatter	299	167511		becsult_osszes_nyers=3153576
+szokartya_blokk	G:szo.elofordulas	299	131552		becsult_osszes_nyers=2476609
+verspanel_minta	mind	300	16662690	2421706	vers_osszes=31158; becsult_osszes_nyers=1730586983; becsult_osszes_gzip=251518385
+verspanel_blokk	vers.heber_csempe	300	2709518		becsult_osszes_nyers=281410539
+verspanel_blokk	vers.par	300	2315728		becsult_osszes_nyers=240511510
+verspanel_blokk	vers.eredeti	300	1631035		becsult_osszes_nyers=169399295
+verspanel_blokk	vers.lxx_csempe	300	1212104		becsult_osszes_nyers=125889121
+verspanel_blokk	vers.macula_morf	300	1136081		becsult_osszes_nyers=117993372
+verspanel_blokk	vers.lxx_szavak	300	1105195		becsult_osszes_nyers=114785552
+verspanel_blokk	vers.morf_hu	300	864536		becsult_osszes_nyers=89790708
+verspanel_blokk	vers.macula_gorog	300	845352		becsult_osszes_nyers=87798258
+verspanel_blokk	vers.ubs	300	786646		becsult_osszes_nyers=81701053
+verspanel_blokk	vers.nave	300	613362		becsult_osszes_nyers=63703777
+verspanel_blokk	vers.bsb	300	607191		becsult_osszes_nyers=63062857
+verspanel_blokk	vers.tsk	300	396628		becsult_osszes_nyers=41193784
+verspanel_blokk	vers.lxx_tobblet	300	256200		becsult_osszes_nyers=26608932
+verspanel_blokk	vers.lxx_par	300	236871		becsult_osszes_nyers=24601422
+verspanel_blokk	vers.versszamozas	300	234982		becsult_osszes_nyers=24405230
+verspanel_blokk	vers.tanulmany	300	219924		becsult_osszes_nyers=22841306
+verspanel_blokk	vers.lxx_versszam	300	212472		becsult_osszes_nyers=22067341
+verspanel_blokk	vers.tipnr	300	207606		becsult_osszes_nyers=21561959
+verspanel_blokk	vers.motivum	300	191100		becsult_osszes_nyers=19847646
+verspanel_blokk	vers.lxx_dontes	300	160800		becsult_osszes_nyers=16700688
+verspanel_blokk	vers.kh	300	156400		becsult_osszes_nyers=16243704
+verspanel_blokk	vers.karoli	300	147686		becsult_osszes_nyers=15338667
+verspanel_blokk	vers.kapcsolat	300	139500		becsult_osszes_nyers=14488470
+tanulmany_lap	1Moz_10v1-11v32	1	48947	17261	
+tanulmany_lap	1Moz_12v1-20	1	39578	14391	
+tanulmany_lap	1Moz_13v1-18	1	37065	13382	
+tanulmany_lap	1Moz_14	1	34763	13020	
+tanulmany_lap	1Moz_15	1	33246	12079	
+tanulmany_lap	1Moz_16	1	33724	12683	
+tanulmany_lap	1Moz_1v1	1	34749	12396	
+tanulmany_lap	1Moz_1v2-2v3	1	60291	19685	
+tanulmany_lap	1Moz_2v4-7	1	30288	10815	
+tanulmany_lap	1Moz_2v8-25	1	44442	14497	
+tanulmany_lap	1Moz_3v1-6	1	35257	12716	
+tanulmany_lap	1Moz_3v7-24	1	54511	18564	
+tanulmany_lap	1Moz_4v1-24	1	40927	15384	
+tanulmany_lap	1Moz_4v25-5v32	1	41732	14745	
+tanulmany_lap	1Moz_6v1-8	1	42048	14768	
+tanulmany_lap	1Moz_6v9-22	1	40614	13861	
+tanulmany_lap	1Moz_7v1-24	1	43644	14352	
+tanulmany_lap	1Moz_8v1-22	1	44151	14218	
+tanulmany_lap	1Moz_9v1-17	1	35009	11938	
+tanulmany_lap	1Moz_9v18-29	1	34964	12366	
+tanulmany_lap	1Mozes_14_18-20_Zsolt110_4_Zsid5-7	1	16110	6420	
+tanulmany_lap	1Thessz_5v23	1	16372	6325	
+tanulmany_lap	Rom_8v10	1	22376	8376	
+tanulmany_lap	Zsid_4v12	1	22322	8627	

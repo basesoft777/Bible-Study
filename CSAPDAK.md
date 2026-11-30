@@ -1,6 +1,20 @@
 # Csapdák — a CLAUDE.md szabályainak indoklása és részletei
 
-*A `CLAUDE.md` minden kérésben betöltődik, ezért ott csak a szabály áll, egy-két sorban. Az indoklás, a mért kár és a részletek itt vannak (F189, 2026-11-11). A szabály helye továbbra is a `CLAUDE.md`. Ha a kettő eltér, a `CLAUDE.md` az irányadó. Ezt a fájlt akkor nyisd meg, ha a szabály oka vagy a részlete kell.*
+*A `CLAUDE.md` minden kérésben betöltődik, ezért ott csak a szabály magja áll, egy-két sorban (F189, 2026-11-11; F243). Az indoklás, a mért kár és a részletek itt vannak; a feladathoz kötött szabály a „Hol áll egy szabály” szerinti célfájlban. Ha egy szabály a `CLAUDE.md`-ben és itt is áll, és a kettő eltér, a `CLAUDE.md` az irányadó. Ezt a fájlt akkor nyisd meg, ha a szabály oka vagy a részlete kell.*
+
+## Hol áll egy szabály
+
+*A `CLAUDE.md` „Ezt olvasd, ezt ne” táblájának utolsó sora mutat ide (egy szabály, egy hely; F184).*
+
+- lapszabály → `sablonok/6_PaRDeS_lexikon_oldal_sablon.md`;
+- forrás- és cikkszabály → `sablonok/9_PaRDeS_motivum_forras_sablon.md`, a próza promptja `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`;
+- adatszabály → `adat/SEMA.md` (a gépi kapuk listája: 3.11, generált);
+- munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
+- munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
+- döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
+- új dataset, licenc → `Rendszerfejlesztesi_playbook.md` 2. pont; rendszer-átalakítás → `ATALAKITASI_TERV.md.md` (fázisok: 6. szakasz).
+
+Máshol csak hivatkozás áll.
 
 ## Shell — miért fájlból fut a héber/görög/magyar kód
 
@@ -72,9 +86,16 @@ ahol keletkezik.
 
 Egyik mező sem tartalmaz tabot, tehát a szétvágás egyértelmű.
 
-## A TAHOT-kivonat mért állapota (F85)
+## Adatkorlátok
 
-*Szabály: `CLAUDE.md` „Adat-tár”.*
+*Szabály: `CLAUDE.md` „Adat-tár” (F243: a korlátok részlete onnan áthelyezve).*
+
+- **KJV:** a `KJV_Strongs_teljes.tsv` (eBible, #19) teljes; az ASV nem használható (a teljes fájl forráshibás, N29/D7). A régi `KJV_/ASV_Strongs_*.tsv` csak Genezis, Exodus, Példabeszédek — a #48 vezeti ki.
+- **SDBH / SDGNT** (szemantikai domének, **CC BY-SA 4.0**) az ÓSZ szókincsének kb. 90%-át fedik — **üres `domen`-eredmény nem negatív lelet**, és a domén támasz, nem a mező-hipotézis helyettesítője.
+- **STEPBible-alak:** a `Karoli_kereszthivatkozasok.tsv`, a `Karoli_Strong_kivonat.tsv` és a `TIPNR_kivonat.tsv` `Gen.1.1` alakú; köztük és a projekt alakja (`1Móz 3:16`) között a `konkordancia/Konyv_normalizalo_tabla.tsv` konvertál — normalizálás nélkül néma nem-találatot kapsz, nem hibát.
+- **TAHOT:** l. a következő szakaszt.
+
+## A TAHOT-kivonat mért állapota (F85)
 
 **`TAHOT_kivonat.tsv`: a mért állapot (F85, 2026.10.09).** Fejezet-szinten nincs hiány (`eszkozok/tahot_lefedettseg_ellenoriz.py`): a Zsolt 88/89/140/142-t, az 1Móz 32-t és a Jóel 3-at az F2 pótolta (2026.09.14), a Jób 41-et az F84 (332 sor, `naplok/F84_jelentes.md`); a Jób 40:1–5 nem hiányzik. Az `Igehely` kulcs az F85.6 óta (versszintű átkulcsolás, 337 vers, 6 330 sor) maga a **Károli-vers**, amelynek a héber szövegét a sor hordozza: a korábbi eltolások (Jób 40 +5, fejezethatáron és fejezeten belül Préd 2, Hós 2/12, Ézs 9, Dán 4, Én 6, 2Móz 36, 4Móz 30, Péld 12, …) megszűntek (`naplok/F85_jelentes.md`, `naplok/F85_igazolas.md`). A versszintű kulcs-összevetés (Károli-vers ↔ TAHOT-kulcs, teljes ÓSZ: 23 204 kulcs, 0 Károli-vers nélküli TAHOT-kulcs, 0 TAHOT-sor nélküli ÓSZ-Károli-vers) naplózva: `naplok/F85_kulcsosszevetes.md`. Két tudnivaló: ahol a Károli két TAHOT-verset egy versbe vont (9 hely), mindkét vers a közös Károli-kulcson áll (a vershatár: `f22/versosszevonas.tsv`); a fájlsorrend nem Károli-sorrend (áthelyezett blokkok), ezért kulcs szerint olvass.
 

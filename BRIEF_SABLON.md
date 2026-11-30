@@ -81,7 +81,7 @@ Közös koordinációs fájlok (`FELADATOK.md`, `DONTESEK.md`, `NYITOTT_FELADATO
 ## 5. Döntésnapló
 ```
 
-**Jelentés (F184 D4, F188 T1).** Feladatonként egy jelentésfájl: `naplok/F<nn>_jelentes.md`. Az első tartalmi sora (a cím után), ha a briefnek van `szerkeszto_szava` mezője: `**A szerkesztő szava:** „<idézet>” — a mért eredmény: <hogyan felel rá>`; a helyettesítő mérce eredménye csak utána jöhet (gépi ellenőrzés: `feladatok.py ellenoriz`). Benne, külön szakaszokban:
+**Jelentés (F184 D4, F188 T1).** Feladatonként egy jelentésfájl: `naplok/F<nn>_jelentes.md`. Az első tartalmi sora (a cím után), ha a briefnek van `szerkeszto_szava` mezője: `**A szerkesztő szava:** „<idézet>” — a mért eredmény: <hogyan felel rá>`; a helyettesítő mérce eredménye csak utána jöhet (gépi ellenőrzés: `feladatok.py ellenoriz`). `szerkeszto_szava` nélkül az első tartalmi sor a mért lelet, számmal (`**Mért lelet:** <szám> <egység> — <eredmény>`; F243, a `CLAUDE.md` „Munkamód” utáni sora; gépi ellenőrzése nincs); a nulla, a bukás és a kellemetlen eredmény sem kerülhet „mellékes” megjegyzésbe. Benne, külön szakaszokban:
 
 1. a menet szakaszai tételenként (proveniencia-sorral);
 2. **„Független ellenőrzés — <n>. ellenőrzés”**: a `fuggetlen-ellenor` jelentése szó szerint (első sora `TISZTA` / `ELTÉRÉS: <n> tétel` / `⛔ DÖNTÉS KELL: …`). Az ügynöknek nincs írási joga: a jelentést válaszként adja, és a hívó session menti a szakaszba, változtatás nélkül, külön commitban, `F<nn>.<t>: ellenőri jelentés (<n>. ellenőrzés: <első sor>)` címmel (ezt a címet méri az `eszkozok/ellenorzes/teher_meres.py`). A szövegéhez utána sem nyúlsz. Tanulmány-ellenőrzésnél tanulmányonként egy ilyen szakasz, a címben a tanulmány nevével. A `/elteres` `teves` válasza a szakasz alá kerül, „Válasz az <n>. ellenőrzéshez” alcímmel;
@@ -93,7 +93,7 @@ Külön `naplok/<feladat>_zaras.md` és `naplok/ELLENOR_<tétel>.md` nem készü
 
 *Korlát:* a CI a `naplok/ELLENOR_*` fájlokat kihagyja (D14, `eszkozok/ellenorzes/kozos.py`), a jelentésfájlt nem. Ha a mentett ellenőri szakasz egy idézett sora CI-találatot ad, a szöveghez nem nyúlsz: a találat a CI-javító körben jelentendő (N131).
 
-Az új döntés- és nyitott-tételek helye (`dontesek/uj/<ágnév>.md`, `nyitott/uj/<ágnév>.md`), a helyőrzők és a számkiosztás szabálya: `CLAUDE.md`, „Git” (F30, CI E26).
+**Új döntés és nyitott tétel (F30, CI E26; a `CLAUDE.md` „Git” sorának teljes szabálya, F243).** Új döntés vagy nyitott tétel az ágon csak helyőrzővel kerül be (`DT-F<nn>`, `N-F<nn>`, több esetén `a`, `b` betűvel), és nem a `DONTESEK.md`-be / `NYITOTT_FELADATOK.md`-be, hanem PR-onkénti fájlba. Az ág a saját új döntéseit a `dontesek/uj/<ágnév>.md` fájlba írja (`<ágnév>`: az ág neve a `claude/` nélkül, `/` helyett `_`; a `DONTESEK.md`-beli táblázatsorok, helyőrzővel), az új nyitott tételeit a `nyitott/uj/<ágnév>.md` fájlba (felsorolási tételek; a nyitott-fájl végén `Utolsó frissítés: …` sor és `### <dátum> (…)` lezárt-blokkok is állhatnak). **Két PR soha nem ír ugyanabba a fájlba**, ezért nincs ütközés; a `szamkiosztas` Action a main-en beolvasztja a kis fájlokat a `DONTESEK.md` / `NYITOTT_FELADATOK.md` megfelelő helyére, törli őket, és számot ad, egy commitban. Meglévő sort (pl. 🟡 → 🟢, N lezárása) továbbra is közvetlenül a fő fájlban szerkesztesz, a fájl végére viszont ne írj (`eszkozok/dontes_nezet.py`). Végleges számot a main-en a `szamkiosztas` Action ad merge után. Végleges `DT<n>`/`N<n>` számot ágon ne írj, a CI elutasítja.
 
 ## Nyitó prompt (csak ha a brief közvetlenül, parancs nélkül is futtatható)
 

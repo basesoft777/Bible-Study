@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-11-24",
-   "commit": "16391536"
+   "datum": "2026-11-30",
+   "commit": "ef6e5d4c"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -5996,6 +5996,26 @@
      "🟢"
     ],
     "sor": 905
+   },
+   {
+    "id": "DT963",
+    "feladat": "F0.59 (az olvasó offline elérése és jogosultsága, 2026-11-30)",
+    "kerdes": "Milyen előfizetésre épüljön az olvasó jogosultságkezelése és offline jegye?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 908
+   },
+   {
+    "id": "DT964",
+    "feladat": "F0.59 (az olvasó offline elérése és jogosultsága, 2026-11-30)",
+    "kerdes": "Megvehetők-e a modulok és a motívumcikkek egyenként is az előfizetés mellett?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 909
    }
   ],
   "javasolt": [],
