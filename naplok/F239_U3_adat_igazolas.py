@@ -1,7 +1,7 @@
 """F239 U3 — adat-igazolás a próza előtt.
 
 Összeveti a TEREMT-001 adatsorait a szerkesztő döntéseivel (DT-F239a–d,
-`dontesek/uj/nervous-kare-9d2361.md`). Csak olvas; eltérésnél nem javít,
+az F239 ágának döntésfájlja). Csak olvas; eltérésnél nem javít,
 hanem kiírja. Futtatás: python naplok/F239_U3_adat_igazolas.py
 """
 import sys
