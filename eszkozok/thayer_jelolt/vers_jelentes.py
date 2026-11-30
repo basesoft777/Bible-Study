@@ -61,7 +61,7 @@ FOLYT_FEJEZET = re.compile(r'\s*;\s*(\d{1,3}):(\d{1,3})' + _UTANA)
 FOLYT_TARTOMANY = re.compile(r'\s*[-–]\s*\d{1,3}' + _UTANA)
 
 
-# F0.71 A1: a Júdás-hivatkozások a forrásmodulban jelöletlen, sima szövegek („Jude 1:24”; bcv(65,…) egyszer sincs), a Filemon-
+# F0.81 A1: a Júdás-hivatkozások a forrásmodulban jelöletlen, sima szövegek („Jude 1:24”; bcv(65,…) egyszer sincs), a Filemon-
 # hivatkozások pedig tévesen Filippi 1:N-ként linkeltek (bcv(50,1,N), „Phi 1:20”; bcv(57,…) egyszer sincs). A Júdás-szöveg
 # a szócikk bcv-sorai UTÁN kap sort (a meglévő sorok `sorszam`-a, amelyre az aranyminta kulcsol, nem tolódik el); a Filemon
 # a TAGNT-tal dől el: ha a szócikk Strongja a Filemon N. versében áll és a Filippi 1:N-ben nem, a sor Filemon.
@@ -70,22 +70,43 @@ FILIPPI_K, FILEMON_K = 50, 57
 FILEMON_MAX_VERS = 25
 
 
+def _lemma_norm(sz):
+    """A görög szótő összevetési alakja: ékezet-, hehezet- és kisbetű-független."""
+    import unicodedata
+    t = unicodedata.normalize('NFD', sz or '')
+    return ''.join(c for c in t if not unicodedata.combining(c)).lower().replace('ς', 'σ')
+
+
+_LEMMA_RX = re.compile(r'entry="([^"]+)"')
+
+
 def tagnt_strongok(ut=TAGNT_UT):
-    """{(könyv, fejezet, vers): {Strong}} csak a Filippi és a Filemon verseire (a TAGNT `Igehely` kulcsa: „Filem 1:11”)."""
+    """{(könyv, fejezet, vers): {Strong és `L:<szótő>`}} csak a Filippi és a Filemon verseire (a TAGNT `Igehely` kulcsa:
+    „Filem 1:11”). A szótő a Strong-számtól független tartalék (más Strong-szám a TAGNT-ban: F0.81 A1 ellenőri lelet)."""
     ki = collections.defaultdict(set)
     for r in tsv_sorok(ut)[1:]:
         m = re.match(r'(Fil|Filem) (\d+):(\d+)$', r[0])
         if m:
-            ki[(m.group(1), int(m.group(2)), int(m.group(3)))].add(r[1])
+            k = (m.group(1), int(m.group(2)), int(m.group(3)))
+            ki[k].add(r[1])
+            if len(r) > 4 and r[4]:
+                ki[k].add('L:' + _lemma_norm(r[4]))
     return ki
 
 
-def filemon_dontes(tg, sp, fej, vers):
-    """'filemon' / 'filippi' / '' (nem eldönthető): a Strong melyik helyen áll a TAGNT-ban."""
+def szocikk_szoto(d):
+    """A szócikk címszavának görög alakja (az első `entry=` a fejsorban), összevetési alakban."""
+    m = _LEMMA_RX.search(d[:600])
+    return 'L:' + _lemma_norm(m.group(1)) if m else ''
+
+
+def filemon_dontes(tg, sp, fej, vers, szoto=''):
+    """'filemon' / 'filippi' / '' (nem eldönthető): a Strong (tartalékként a szótő) melyik helyen áll a TAGNT-ban."""
     if fej != 1 or vers > FILEMON_MAX_VERS:
         return ''
-    a = sp in tg.get(('Filem', 1, vers), ())
-    b = sp in tg.get(('Fil', 1, vers), ())
+    kulcsok = {sp, szoto} - {''}
+    a = bool(kulcsok & tg.get(('Filem', 1, vers), set()))
+    b = bool(kulcsok & tg.get(('Fil', 1, vers), set()))
     if a and not b:
         return 'filemon'
     if b and not a:
@@ -176,7 +197,9 @@ def general(ts):
         n = 0
         stat['ref_nem_bcv'] += len(REF.findall(d)) - len(BCV.findall(d))
         szerk = list(enumerate(bont.szerkezet(d), 1))
+        szoto = szocikk_szoto(d)
         for sz_i, x in szerk:
+            bek_dnt = ''  # a bekezdés-szintű öröklés elvetve: az aranyminta V189 (G1198) szerint nem megbízható (F0.81 A1)
             for m in BCV.finditer(x['raw']):
                 k, f0, v0 = (int(g) for g in m.groups())
                 nb = nem_bibliai(x['raw'], m.start())
@@ -187,8 +210,10 @@ def general(ts):
                     kk_szam = k
                     atkulcs = ''
                     if k == FILIPPI_K:
-                        dnt = filemon_dontes(tg, sp, f, v)
+                        dnt = filemon_dontes(tg, sp, f, v, szoto)
                         if i == 0:
+                            if not dnt and f == 1 and v <= FILEMON_MAX_VERS:
+                                dnt = bek_dnt
                             fej_dontes = dnt
                         elif not dnt:
                             dnt = fej_dontes
@@ -215,7 +240,7 @@ def general(ts):
                     if not konyv:
                         s[3] = str(kk_szam)
                     sorok.append(s)
-        # F0.71 A1: a jelöletlen Júdás-hivatkozások („Jude 1:24”) a szócikk bcv-sorai után
+        # F0.81 A1: a jelöletlen Júdás-hivatkozások („Jude 1:24”) a szócikk bcv-sorai után
         for sz_i, x in szerk:
             for m in JUDE_SZOVEG.finditer(x['raw']):
                 f0, v0 = int(m.group(1)), int(m.group(2))
@@ -239,7 +264,7 @@ def fajl_szoveg(sorok, ts):
            '# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@%s (a bcv-koordináta, a szerkezet és a `</ref>` utáni '
            'jelöletlen folytatás, DT384) + '
            'konkordancia/Konyv_normalizalo_tabla.tsv@%s + konkordancia/Karoli_1908.tsv@%s + konkordancia/TAGNT_kivonat.tsv@%s '
-           '(F0.71 A1: Filemon-átkulcsolás) + kód@%s'
+           '(F0.81 A1: Filemon-átkulcsolás) + kód@%s'
            % (bont.sha256_fajl(bont.LEX_UT)[:12], bont.sha256_fajl(KONYV_UT)[:12], bont.sha256_fajl(KAROLI_UT)[:12],
               bont.sha256_fajl(TAGNT_UT)[:12], kod_hash()[:12]),
            '\t'.join(FEJLEC)]
@@ -254,7 +279,7 @@ def main():
     a = ap.parse_args()
     ts = a.ts or (bont.fajl_ts(KI_UT) if a.ellenoriz and os.path.exists(KI_UT) else None) or datetime.date.today().isoformat()
     sorok, stat = general(ts)
-    print('F0.71 A1: %s' % dict((k, v) for k, v in sorted(stat.items()) if k.startswith(('filemon', 'jud', 'filippi'))))
+    print('F0.81 A1: %s' % dict((k, v) for k, v in sorted(stat.items()) if k.startswith(('filemon', 'jud', 'filippi'))))
     print('sor: %d (ebből jelöletlen folytatás %d); ÚSZ %d, ÓSZ %d; Károli-vers nélkül: ÚSZ %d, ÓSZ %d; ismeretlen könyv %d; '
           'nem bibliai mű %d; bcv nélküli <ref>: %d'
           % (stat['sor'], stat['folytatas'], stat['usz'], stat['osz'], stat['nincs_karoli_usz'], stat['nincs_karoli_osz'],

@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/thayer_jelolt/vers_jelentes.py --ts 2026-11-30 — kézzel nem szerkesztendő (F132; séma: adat/SEMA.md, thayer_vers_jelentes.tsv).
-# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.71 A1: Filemon-átkulcsolás) + kód@a93f4dbd25a4
+# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.81 A1: Filemon-átkulcsolás) + kód@1493f83ca7e5
 strong	sorszam	szakasz	konyv	fejezet	vers	karoli_vers	utvonal	proveniencia
 G0001	1	2	Jel	1	8	Jel 1:8	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G0001	2	2	Jel	1	11	Jel 1:11	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
@@ -4773,7 +4773,7 @@ G0565	60	6	Mt	4	24	Mt 4:24	-/2/-	scope=G0565 | forras=thayer_jelolt/vers_jelente
 G0565	61	5	Júd	1	7	Júd 1:7	-/1/b	scope=G0565 | forras=thayer_jelolt/vers_jelentes.py (fejléc, szoveg_hivatkozas) | ts=2026-11-30
 G0567	1	2	Mt	14	24	Mt 14:24	fej	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G0567	2	5	Fil	4	18	Fil 4:18	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G0567	3	5	Fil	1	15	Fil 1:15	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G0567	3	5	Filem	1	15	Filem 1:15	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs) | ts=2026-11-30
 G0567	4	5	Mt	6	2	Mt 6:2	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G0567	5	5	Mt	6	5	Mt 6:5	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G0567	6	5	Mt	6	16	Mt 6:16	-/1/b	scope=G0567 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
@@ -18528,7 +18528,7 @@ G1683	5	2	Ján	17	19	Ján 17:19	fej	scope=G1683 | forras=thayer_jelolt/vers_jele
 G1683	6	2	1Kor	4	3	1Kor 4:3	fej	scope=G1683 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1683	7	2	Ján	12	32	Ján 12:32	fej	scope=G1683 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1683	8	2	Ján	14	21	Ján 14:21	fej	scope=G1683 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G1683	9	2	Fil	1	13	Fil 1:13	fej	scope=G1683 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G1683	9	2	Filem	1	13	Filem 1:13	fej	scope=G1683 | forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs) | ts=2026-11-30
 G1684	1	2	Ján	5	4	Ján 5:4	fej	scope=G1684 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1684	2	2	Mt	8	23	Mt 8:23	fej	scope=G1684 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1685	1	2	Luk	12	5	Luk 12:5	fej	scope=G1685 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
@@ -18583,7 +18583,7 @@ G1699	1	3	Ján	4	34	Ján 4:34	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jele
 G1699	2	3	Ján	13	35	Ján 13:35	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1699	3	3	Ján	18	36	Ján 18:36	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1699	4	3	Róm	10	1	Róm 10:1	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G1699	5	3	Fil	1	12	Fil 1:12	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G1699	5	3	Filem	1	12	Filem 1:12	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs) | ts=2026-11-30
 G1699	6	3	1Kor	16	21	1Kor 16:21	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1699	7	3	Gal	6	11	Gal 6:11	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G1699	8	3	Kol	4	18	Kol 4:18	-/-/a	scope=G1699 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
@@ -55585,7 +55585,7 @@ G4674	14	2	ApCsel	5	4	ApCsel 5:4	fej	scope=G4674 | forras=thayer_jelolt/vers_jel
 G4674	15	2	ApCsel	24	2	ApCsel 24:2	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G4674	16	2	1Kor	8	11	1Kor 8:11	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G4674	17	2	1Kor	14	16	1Kor 14:16	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G4674	18	2	Fil	1	14	Fil 1:14	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G4674	18	2	Filem	1	14	Filem 1:14	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs) | ts=2026-11-30
 G4674	19	2	Luk	5	33	Luk 5:33	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G4674	20	2	Mk	5	19	Mk 5:19	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G4674	21	2	Mt	20	14	Mt 20:14	fej	scope=G4674 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30

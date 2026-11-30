@@ -40,7 +40,7 @@ def folytatas(r):
 
 
 def szoveg_ref(r):
-    # F0.71 A1: a jelöletlen szöveges (Júdás-)hivatkozás — nem bcv-sor, a szócikk bcv-sorai után áll
+    # F0.81 A1: a jelöletlen szöveges (Júdás-)hivatkozás — nem bcv-sor, a szócikk bcv-sorai után áll
     return 'szoveg_hivatkozas' in r['proveniencia']
 
 
@@ -72,7 +72,7 @@ class Tabla(unittest.TestCase):
         self.assertEqual(ossz, 63953)
         nf = sum(1 for r in a['sorok'] if folytatas(r))
         self.assertEqual(nf, 478)
-        # F0.71 A1: + a „Jude 1:N” szöveges hivatkozások (242 kezdőhely + láncuk) a bcv-sorok után
+        # F0.81 A1: + a „Jude 1:N” szöveges hivatkozások (242 kezdőhely + láncuk) a bcv-sorok után
         ns = sum(1 for r in a['sorok'] if szoveg_ref(r))
         self.assertEqual(ns, 248)
         self.assertEqual(len(a['sorok']), 63953 + 478 + 248)
@@ -83,7 +83,7 @@ class Tabla(unittest.TestCase):
         g = [(r['konyv'], r['fejezet'], r['vers']) for r in a['sorok'] if r['strong'] == 'G3685']
         self.assertIn(('Filem', '1', '20'), g)
         self.assertNotIn(('Fil', '1', '20'), g)
-        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 130)
+        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 134)
         for r in a['sorok']:
             if r['konyv'] == 'Filem':
                 self.assertIn('filemon_atkulcs', r['proveniencia'])
@@ -190,7 +190,7 @@ class Tabla(unittest.TestCase):
             self.assertIn(r['proveniencia'].split(' | ')[:2],
                           (['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc)'],
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas)'],
-                           # F0.71 A1: Filemon-átkulcsolás és jelöletlen Júdás-szöveg
+                           # F0.81 A1: Filemon-átkulcsolás és jelöletlen Júdás-szöveg
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs)'],
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas, filemon_atkulcs)'],
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, szoveg_hivatkozas)'],
