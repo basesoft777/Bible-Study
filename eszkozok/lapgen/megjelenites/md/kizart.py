@@ -120,10 +120,8 @@ def olvasoi(ny, m):
     kov = []
     if m.helyek:
         arany = vizsgalt / m.helyek
-        if round(arany) <= konfig.KIZART_ATLAG_HATAR:
-            raise ValueError('a 3. szakasz arány-mondata (legfeljebb %d-szeres arány) nincs leképezve'
-                             % konfig.KIZART_ATLAG_HATAR)
-        kov.append(ny.s('k3.kov.atlag', x=round(arany), v=vizsgalt, n=m.helyek))
+        if round(arany) > konfig.KIZART_ATLAG_HATAR:   # alatta nincs arány-mondat (D32, a szerkesztő: (B))
+            kov.append(ny.s('k3.kov.atlag', x=round(arany), v=vizsgalt, n=m.helyek))
     if m.okok and elutasitva:
         hatar = m.okok[0].versszam / elutasitva >= konfig.KIZART_HATAR_KUSZOB
         kulcs = 'k3.kov.hatar' if hatar else 'k3.kov.tobb'

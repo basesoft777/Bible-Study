@@ -8,6 +8,11 @@ import unittest
 
 import kozos
 from kozos import fa, forras, kodfajlok, szovegliteralok
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 # Adat-útvonal a kódban: csak a jegyzék saját útvonala és a regresszió két naplófájlja állhat literálként.
 _UTVONAL_RX = re.compile(r'(?:^|[^A-Za-z_])(adat|konkordancia|naplok|motivumok|lexikon|tematikus_lezart|sablonok|'
@@ -15,6 +20,8 @@ _UTVONAL_RX = re.compile(r'(?:^|[^A-Za-z_])(adat|konkordancia|naplok|motivumok|l
 UTVONAL_KIVETEL = {
     'bemenet/jegyzek.py': {'adat/lapgen_bemenetek.tsv'},
     'regresszio.py': {'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
+                      # a hash-őr szünettáblája (a 218c gyökérjavítása idejére; a regresszió saját naplója)
+                      'naplok/F218_hash_szunet.tsv',
                       # a 8.2/1 független számlálói (S9b): a regresszió a táblákat szándékosan a generátor
                       # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér)
                       'adat/elofordulasok.tsv', 'adat/jeloltek.tsv', 'naplok/F123_teljesseg_%s_blokkok.tsv',

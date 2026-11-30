@@ -157,10 +157,18 @@ class Negativ(unittest.TestCase):
                    '| Kereszthivatkozás-napló | — |\n| Sablon-megfelelőség |  |\n')
         uz = {t['uzenet'] for t in self.jelez(lap(kolofon=kolofon), 'KOLOFON')}
         self.assertIn('a Kolofonban nincs „Kiadás” sor', uz)
-        self.assertIn('a Kolofonban nincs „Próza modellje” sor', uz)
+        self.assertIn('a Kolofonban nincs „A szöveg készítéséhez használt modell” sor', uz)
         self.assertIn('a Kolofonban nincs Változásjegyzék', uz)
         self.assertIn('üres törzsadat-mező: Kereszthivatkozás-napló', uz)
         self.assertIn('üres törzsadat-mező: Sablon-megfelelőség', uz)
+
+    def test_kolofon_uj_modell_sor(self):
+        """A 218c 1. gyökere (sablon_dontes_v2) a „Próza modellje” sort átnevezte; a kapu mindkét nevet elfogadja."""
+        kolofon = KOLOFON_JO.replace('| Próza modellje |', '| A szöveg készítéséhez használt modell |')
+        uz = {t['uzenet'] for t in meres(lap(kolofon=kolofon)) if t['azonosito'] == 'KOLOFON'}
+        self.assertFalse(any('modell' in u for u in uz), uz)
+        self.assertTrue(any('modell' in u for u in {t['uzenet'] for t in meres(lap(kolofon=kolofon.replace(
+            '| A szöveg készítéséhez használt modell |', '| Valami más |'))) if t['azonosito'] == 'KOLOFON'}))
 
     def test_A21_G7_belso_id_a_prozaban(self):
         egy_a = ('**1Kir 18:25**\n*És monda Illés …*\nA Baál-próféták felszólítása. Kontraszt (DT476 K5): a besém után '
@@ -201,6 +209,20 @@ class Negativ(unittest.TestCase):
 
     def test_T14_motivum_id_link_nelkul(self):
         self.jelez(lap(kivonat='Precedens: KIRALY-001 2Móz 19:6 → 1Pét 2:9.'), 'MOTIVUM_ID', K.FIGY)
+
+    def test_motivum_id_a_lap_sajat_azonositoja_nem_jelez(self):
+        """F241.5b (D23): a „Hogyan idézd” sorában a lap saját azonosítója nem „más motívum azonosítója”."""
+        self.assertNotIn('MOTIVUM_ID', azonositok(lap(tobbi='*Hogyan idézd:* Biblialex, Próba (X-001), 1. kiadás.')))
+        # a saját mellett álló idegen azonosító továbbra is jelez
+        self.jelez(lap(tobbi='*Hogyan idézd:* Próba (X-001); vö. KIRALY-001.'), 'MOTIVUM_ID', K.FIGY)
+
+    def test_motivum_id_sajat_a_fejlecbol(self):
+        """F241.5b (D34, O1): az új generátor főcímében nincs azonosító; a saját azonosító a GENERÁLT-fejlécből jön."""
+        fej = '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/PROBA-001.md -->\n\n'
+        szoveg = fej + lap(tobbi='*Hogyan idézd:* Próba (PROBA-001), 1. kiadás.').replace('# 📖 X-001 — Próba',
+                                                                                         '# 📖 Próba')
+        self.assertNotIn('MOTIVUM_ID', azonositok(szoveg))
+        self.jelez(szoveg.replace('(PROBA-001), 1.', '(PROBA-001); vö. KIRALY-001, 1.'), 'MOTIVUM_ID', K.FIGY)
 
     def test_strong_a_szo_es_kiejtese_mellett(self):
         """F123.INDOKLAS: ISTENTISZT-001, a Minősítés jelölt-táblája (Róm 10:12) és az LXX-tábla alakja."""

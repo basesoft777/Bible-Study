@@ -18,6 +18,11 @@ from lapgen.megjelenites.md import eleje as MD
 from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import eleje as SZ
 from lapgen.szoveg import MotivumId, kiiras
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 import sys
 
@@ -80,7 +85,8 @@ class LapEleje(unittest.TestCase):
             MD.megjelenit_fej(iro, m, _keret(), None)
             cimsor = [s.szoveg for s in iro.kesz() if s.szoveg.startswith('# ')]
             self.assertEqual(len(cimsor), 1)
-            self.assertTrue(cimsor[0].endswith(' — ' + kiiras(m.cim).szoveg), cimsor[0])
+            # D34 (O1): a főcímben nincs azonosító, csak a motívumtábla címe
+            self.assertEqual(cimsor[0], '# 📖 ' + kiiras(m.cim).szoveg)
 
     def test_ism_a_lap_eleji_meghatarozas_horgonyt_kap(self):
         """DT872: a lap eleji meghatározás a `szakaszok.KRITERIUM_HORGONY` horgonyt kapja, a címe a `fej.hatar.cim`

@@ -144,13 +144,18 @@ def _bontas(ny, csoport):
         if csoport.genezis:
             return ny.s('d14.egy.gen')
         return ny.s('d14.egy.usz') if csoport.ujszovetseg else ny.s('d14.egy.osz')
-    reszek = []
+    reszek, helyek = [], []
     if csoport.genezis:
         reszek.append(ny.s('d14.resz.gen', n=csoport.genezis))
+        helyek.append('d14.hely.gen')
     if csoport.oszovetseg:
         reszek.append(ny.s('d14.resz.osz', n=csoport.oszovetseg))
+        helyek.append('d14.hely.osz')
     if csoport.ujszovetseg:
         reszek.append(ny.s('d14.resz.usz', n=csoport.ujszovetseg))
+        helyek.append('d14.hely.usz')
+    if len(helyek) == 1:   # egyetlen rész: a bontás önmagát mondaná („8 hely: 8 az Újszövetségben”; D34, O26)
+        return ny.s('d14.bontas.egy', n=len(csoport.helyek), hely=ny.s(helyek[0]))
     return ny.s('d14.bontas', n=len(csoport.helyek), reszek=tuple(reszek))
 
 
