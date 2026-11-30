@@ -26,6 +26,7 @@ sys.path.insert(0, _ESZKOZOK)
 sys.path.insert(0, os.path.dirname(_ITT))
 
 import szamkiosztas as SK
+import dontes_nezet as DN
 import kozos as K
 import szabalyok as SZ
 
@@ -104,6 +105,27 @@ class SzamkiosztasTeszt(unittest.TestCase):
             self.assertEqual(h2, {})
             self.assertEqual(SK.alkalmaz(gy, h2, ir=True), {})
 
+    def test_archivum_legnagyobb_n_szamit(self):
+        """F0.72: a lezart szakasz archivumba kerul; az ottani legnagyobb N-szam foglalt."""
+        with _Gyoker() as gy:
+            os.makedirs(os.path.join(gy, 'archivum'))
+            with open(os.path.join(gy, 'archivum', 'NYITOTT_FELADATOK_lezart.md'), 'wb') as f:
+                f.write('<!-- ARCHIV -->\n* N40 - lezart\n'.encode('utf-8'))
+            h, _, _ = SK.terv(gy)
+            self.assertEqual(h['N-F40a'], 'N41')
+            self.assertEqual(h['N-F40ab'], 'N42')
+
+    def test_nyitott_uj_beolvasztas_lezarva_pointerrel(self):
+        """F0.72: a `## Lezarva` fejlec (pointer-sorral) megmarad: a nyitott/uj tetelei a jelolesre, a lezart
+        blokkok a fejlec ala kerulnek."""
+        foszoveg = ('# Nyitott\n- **N7 -- regi.**\n<!-- NYITOTT-UJ-HELY -->\n\n## Lezárva\n'
+                    '*pointer: `archivum/NYITOTT_FELADATOK_lezart.md`.*\n')
+        uj = '- **N-F50a -- uj tetel**\n### 2026-11-30 (lezárt)\n- **N-F50b -- lezart**\n'
+        ki = DN.beolvaszt_nyitott(foszoveg, [uj])
+        self.assertLess(ki.index('N-F50a'), ki.index('<!-- NYITOTT-UJ-HELY -->'))
+        self.assertLess(ki.index('## Lezárva'), ki.index('### 2026-11-30'))
+        self.assertLess(ki.index('### 2026-11-30'), ki.index('N-F50b'))
+
     def test_proba_nem_ir(self):
         with _Gyoker() as gy:
             h, _, _ = SK.terv(gy)
@@ -181,6 +203,20 @@ class E26Teszt(unittest.TestCase):
             return SZ.e26_vegleges_szam_agon('HEAD~1', 'HEAD', uzenet, esemeny)
         finally:
             K.ROOT, SZ.ROOT = regi
+
+    def test_archivalt_n_szam_nem_uj_hivatkozas(self):
+        """F0.72: az archivumba mozgatott lezart tetel szama a base-ben van; ra hivatkozni nem hiba, az archivum
+        legnagyobb szamanal nagyobbra igen."""
+        gy = self._repo()
+        os.makedirs(os.path.join(gy, 'archivum'))
+        with open(os.path.join(gy, 'archivum', 'NYITOTT_FELADATOK_lezart.md'), 'wb') as f:
+            f.write('* N40 - lezart\n'.encode('utf-8'))
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '-m', 'archivum')
+        t = self._futtat(gy, {'naplo.md': 'l. N40\n'})
+        self.assertEqual(t, [])
+        t = self._futtat(gy, {'naplo2.md': 'l. N41\n'})
+        self.assertTrue(any('N41' in x.reszlet for x in t))
 
     def test_helyorzo_rendben(self):
         gy = self._repo()

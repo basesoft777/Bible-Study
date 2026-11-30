@@ -201,7 +201,12 @@ def _kovetkezo_szam(gyoker, kulcs):
     ut = os.path.join(gyoker, FAJL[kulcs])
     if not os.path.exists(ut):
         return 1
-    szamok = [int(x) for x in _SZAM[kulcs].findall(_olvas(ut))]
+    szoveg = _olvas(ut)
+    if kulcs == 'N':       # F0.72: az archivalt lezart tetelek szamai is foglaltak
+        arch = os.path.join(gyoker, *DN.NYITOTT_ARCHIVUM.split('/'))
+        if os.path.exists(arch):
+            szoveg += '\n' + _olvas(arch)
+    szamok = [int(x) for x in _SZAM[kulcs].findall(szoveg)]
     return (max(szamok) if szamok else 0) + 1
 
 
