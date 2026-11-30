@@ -2,12 +2,3 @@
 utvonal	ok
 adat/lapgen_sablonok.tsv	218c: a sablontábla átírása (F241.5b PR-C D23, 1. gyökér: sablon_dontes_v2)
 adat/lapgen_bemenetek.tsv	218c: a jegyzék a javítás közben bővül (F241.5b PR-C, 3. gyökér)
-adat/bdb_forras_javitas.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-adat/bdb_szakasz_hu.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-adat/bdb_vers_jelentes.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-adat/forditasok.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-adat/grammatikai_strongok.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-adat/lap_javitasok.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-konkordancia/BDB_teljes_unabridged.tsv	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-lexikon/HAMART-001_KIZARASOK.md	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
-lexikon/HAMART-001_TUDOMANYOS.md	218c: a main-en a #821 (F240) óta megváltozott bemenet, a referencia frissítése (#891, F0.50) a 218c végén okonként megy be (az integrátor döntése, 2026-11-30)
