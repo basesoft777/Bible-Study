@@ -602,6 +602,43 @@ class E16EsemenyTest(unittest.TestCase):
         self.assertEqual([t for t in eredmeny['E16'] if t.szint == 'HIBA'], [])
 
 
+class ElopPrCimTest(unittest.TestCase):
+    """F0.74: a PR cime futaskor az API-bol; hiba eseten a payload, kiirva."""
+
+    class _P:
+        def __init__(self, kod, ki, hiba=b''):
+            self.returncode, self.stdout, self.stderr = kod, ki, hiba
+
+    def _hivas(self, payload, esemeny, szam, gh):
+        import futtat as FU
+        naplo = []
+        return FU.elo_pr_cim(payload, esemeny, szam, futtat_gh=gh, uzenet=naplo.append), naplo
+
+    def test_api_cim_felulirja_a_payloadot(self):
+        cim, naplo = self._hivas('regi cim', 'pull_request', '12',
+                                 lambda sz: self._P(0, '[ELLENŐRZŐ] uj cim\n'.encode('utf-8')))
+        self.assertEqual(cim, '[ELLENŐRZŐ] uj cim')
+        self.assertEqual(len(naplo), 1)
+
+    def test_api_hiba_visszaesik_es_kiirja(self):
+        cim, naplo = self._hivas('payload cim', 'pull_request', '12', lambda sz: self._P(1, b'', b'nincs token'))
+        self.assertEqual(cim, 'payload cim')
+        self.assertIn('visszaeses', naplo[0])
+
+    def test_kivetel_visszaesik(self):
+        def rossz(sz):
+            raise OSError('nincs gh')
+        cim, naplo = self._hivas('payload cim', 'pull_request', '12', rossz)
+        self.assertEqual(cim, 'payload cim')
+        self.assertIn('visszaeses', naplo[0])
+
+    def test_nem_pr_esemeny_vagy_szam_nelkul_nem_hiv(self):
+        def tilos(sz):
+            raise AssertionError('nem hivhato')
+        self.assertEqual(self._hivas('p', 'push', '12', tilos)[0], 'p')
+        self.assertEqual(self._hivas('p', 'pull_request', '', tilos)[0], 'p')
+
+
 class BeerkezoKizarasTest(unittest.TestCase):
     """F20 B6: a beerkezo/ minden szabalybol kimarad."""
 
