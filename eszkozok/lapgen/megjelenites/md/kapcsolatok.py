@@ -144,7 +144,8 @@ def olvasoi_kapcsolodo(ny, m):
         if m.nyitott_ossz:
             return ny.s('s8.olvasoi.nincs.nyitott', nyitott=m.nyitott_ossz)
         return ny.s('s8.olvasoi.nincs')
-    motivumok = tuple(ny.s('s8.motivum_db', motivum=mot, n=db) for mot, db in m.motivumok)
+    nevek = dict(m.nevek)
+    motivumok = tuple(ny.s('s8.motivum_db', motivum=nevek[mot], n=db) for mot, db in m.motivumok)
     if len(m.tipusok) == 1:
         tipus = ny.s('s8.tipus.mind', tipus=ny.nev(_MK_TIPUS, m.tipusok[0]))
     else:
@@ -178,7 +179,7 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
     iro.ures()
     if m.nyitott:
         iro.sor(ny.s('s8.nyitott', n=m.nyitott_ossz,
-                     elemek=tuple(ny.s('s8.nyitott.elem', motivum=mot, n=db) for mot, db in m.nyitott)))
+                     elemek=tuple(ny.s('s8.nyitott.elem', motivum=dict(m.nevek)[mot], n=db) for mot, db in m.nyitott)))
         iro.ures()
     iro.sor(ny.s('s8.forras'), prov('eredeti: *Proveniencia: `scope=id:{} | forras={} | {}`*', keret.motivum,
                                      prov_fuz('+', forrasok.lista), keret.ts))

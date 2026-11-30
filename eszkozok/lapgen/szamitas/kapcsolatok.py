@@ -92,6 +92,7 @@ class KapcsolodoSzakasz:
     nyitott: Tuple[Tuple[MotivumId, int], ...]       # a döntésre váró motívumközi jelöltek motívumonként
     nyitott_ossz: int
     dontes_datum: datetime.date                     # a motívumközi kapcsolatok döntésének dátuma
+    nevek: Tuple[Tuple[MotivumId, Lathato], ...] = ()   # a másik motívumok olvasói neve (B02 `ui_cimke`; MOTIVUM_ID)
 
 
 def _proza(kezi):
@@ -208,11 +209,13 @@ def szamit_kapcsolodo(korny):
         db[r.masik] = db.get(r.masik, 0) + 1
     tipusok = tuple(sorted({r.tipus for r in sorok}, key=lambda t: t.value))
     nyitott = kapcsolat_be.motivumkozi_nyitott(b, korny.motivum)
+    masikak = sorted(set(db) | {mot for mot, _n in nyitott}, key=lambda x: x.kod)
     return KapcsolodoSzakasz(
         sorok=sorok, motivumok=tuple(sorted(db.items(), key=lambda x: x[0].kod)), tipusok=tipusok,
         csak_szomszedos=tipusok == (MotivumKapcsolatTipus.SZOMSZEDOS,), nyitott=nyitott,
         nyitott_ossz=sum(x for _m, x in nyitott),
-        dontes_datum=bemenet.b51_dontesek(b).datum(konfig.DONTES_MOTIVUMKOZI))
+        dontes_datum=bemenet.b51_dontesek(b).datum(konfig.DONTES_MOTIVUMKOZI),
+        nevek=tuple((mot, _motivum_nev(b, mot)) for mot in masikak))
 
 
 def kapu_kapcsolodo(m):
@@ -224,4 +227,9 @@ def kapu_kapcsolodo(m):
         raise KapuHiba('8.: egy motívumközi pár többször áll')
     if sum(x for _m, x in m.motivumok) != len(m.sorok) or sum(x for _m, x in m.nyitott) != m.nyitott_ossz:
         raise KapuHiba('8.: a motívumonkénti darabszámok összege nem egyezik')
+    nevek = dict(m.nevek)
+    hianyzo = [mot.kod for mot, _n in m.motivumok + m.nyitott if mot not in nevek]
+    if hianyzo:
+        raise KapuHiba('8.: a másik motívum olvasói neve hiányzik a modellből (az azonosító nem olvasói név): %r'
+                       % (hianyzo,))
     return m

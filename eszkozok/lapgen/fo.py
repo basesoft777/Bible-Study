@@ -12,7 +12,7 @@ import hashlib
 import os
 import sys
 
-from lapgen import alakosztaly, bemenet, ismetles, konfig, nevelo, szerkezet
+from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, nevelo, szerkezet
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.szotar_javitas import KAPU_UZENET
@@ -51,12 +51,13 @@ class Keret:
 class Eredmeny:
     """A generálás eredménye. A `figyelmeztetesek` az ismétlés-figyelő találatai a fő nézeten (nem BUKÁS); a
     `nyersjel` a szótári szöveg nyersjel-találatai munka módban (D43; kiadási módban ezek BUKÁS-t adnak)."""
-    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel')
+    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel', 'motivum_id')
 
-    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=()):
+    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=(), motivum_id=()):
         self.nezetek, self.naplo, self.festo = nezetek, naplo, festo
         self.figyelmeztetesek = figyelmeztetesek
         self.nyersjel = tuple(nyersjel)
+        self.motivum_id = tuple(motivum_id)   # más motívum azonosítója link nélkül (munka módban; kiadásban BUKÁS)
 
 
 def szakaszrend():
@@ -82,6 +83,16 @@ def nyersjel_dontes(talalatok, mod):
     talalatok = tuple(talalatok)
     if talalatok and mod is Mod.KIADAS:
         raise bemenet.BemenetHiba(KAPU_UZENET + '\n  ' + '\n  '.join(talalatok))
+    return talalatok
+
+
+def motivum_id_dontes(talalatok, mod):
+    """Más motívum azonosítója a kész lap látható szövegében ([(sor, azonosító, részlet)], `motivum_id.talalatok`):
+    kiadási módban BUKÁS (BemenetHiba), munka módban figyelmeztetés (a D43 mintájára)."""
+    talalatok = tuple(talalatok)
+    if talalatok and mod is Mod.KIADAS:
+        raise bemenet.BemenetHiba('a lapon más motívum azonosítója áll az olvasói neve helyett: '
+                                  + '; '.join('sor %d: %s' % (n, azon) for n, azon, _r in talalatok))
     return talalatok
 
 
@@ -123,6 +134,7 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
             leiro.megjelenit(iro, modell, keret, _forrasok(b, licencek, forrasok))
         nezetek[nezet] = iro.kesz()
     figyelmeztetesek = ()
+    mid = ()
     if not festek and konfig.NEZET_TUDOMANYOS in nezetek:
         # az ismétlés kapui a kész lap látható szövegén (festett futásban a szöveg helyén jelzőszó áll)
         lap = nezetek[konfig.NEZET_TUDOMANYOS]
@@ -132,8 +144,10 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
         # a lista- és táblaelem névelője a cella típusa szerint (D16 (c)): az idézet és a kézi próza nem mérődik
         nevelo.kapu(nezetek)
         szerkezet.kapu(nezetek)
+        # más motívum azonosítója az olvasói neve helyett (a MOTIVUM_ID tétele)
+        mid = motivum_id_dontes(motivum_id.talalatok(lap, motivum.kod), mod)
         figyelmeztetesek = tuple(ismetles.ismetlesek(lap))
-    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek, nyersjel)
+    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek, nyersjel, mid)
 
 
 class Forrasok:
@@ -221,6 +235,11 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
               'B78 javítótábla):' % (azonosito, len(eredmeny.nyersjel)), file=ki)
         for talalat in eredmeny.nyersjel:
             print('    %s' % talalat, file=ki)
+    if eredmeny.motivum_id:
+        print('  FIGYELMEZTETÉS (%s): %d helyen más motívum azonosítója áll az olvasói neve helyett (kiadási módban '
+              'BUKÁS):' % (azonosito, len(eredmeny.motivum_id)), file=ki)
+        for n, azon, reszlet in eredmeny.motivum_id:
+            print('    sor %d: %s — …%s…' % (n, azon, reszlet), file=ki)
     if eredmeny.figyelmeztetesek:
         print('  FIGYELMEZTETÉS (%s): %d ismétlődő szósor a látható lapon (legalább %d szó, idézeten kívül)'
               % (azonosito, len(eredmeny.figyelmeztetesek), konfig.ISMETLES_ABLAK), file=ki)
