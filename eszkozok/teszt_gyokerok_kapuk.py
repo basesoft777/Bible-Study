@@ -463,5 +463,69 @@ class BdbKonyvfeloldasKapu(unittest.TestCase):
         self.assertEqual(KF.hu_maradek('H9999', 'csak Jóel 4:13'), [])
 
 
+class BdbRokonKiesesKapu(unittest.TestCase):
+    """F240.L8: a kiesett arab/etióp/szír szó helyén jelölő; árva írásjel nem marad (50. szabály)."""
+
+    def test_angol(self):
+        import bdb_rokon_kieses as RK
+        j = lambda t: RK.en_jelol(t)[0]
+        self.assertEqual(j('Ethiopic Arabic , , , ; Aramaic שֵׁם'), 'Ethiopic […] Arabic […]; Aramaic שֵׁם')
+        self.assertEqual(j('Assyrian abu, Arabic , Sabean אב'), 'Assyrian abu, Arabic […], Sabean אב')
+        self.assertEqual(j('(Arabic be inhabited)'), '(Arabic […] be inhabited)')
+        self.assertEqual(j('Arabic () date-honey'), 'Arabic […] date-honey')
+        self.assertEqual(j('Ethiopic : when'), 'Ethiopic […]: when')
+        self.assertEqual(j('(Syriac )'), '(Syriac […])')
+        for t in ('Arabic, Aramaic, & Ethiopic have distinct forms', 'DHM^Epigr.Denkm.Arabic 232', 'Jacob^Arabic Dichter', 'Syriac אֲבָא', 'the Ethiopic usage Di', 'Arabic-speaking tribes',
+                  'as in Arabic with the subjunctive'):
+            self.assertEqual(j(t), t)                                     # nincs kiesett szó
+        # a csak árva írásjellel jelölt nyelvek (a szír írású arámi, szamaritánus, perzsa …): a glossza nem jel
+        self.assertEqual(j('Aramaic , סְרַק, all comb'), 'Aramaic […], סְרַק, all comb')
+        self.assertEqual(j('(Late Hebrew id., Aramaic ) — construct'), '(Late Hebrew id., Aramaic […]) — construct')
+        for t in ('Aramaic id.', 'Persian, Persia', 'Aramaic חֲפַר', 'Samaritan id.'):
+            self.assertEqual(j(t), t)
+        # a korábbi futás hamis jelölője lekerül; a kivételek szűkítése után a glossza jelölt
+        self.assertEqual(j('DHM^Epigr.Denkm.Arabic […] 232'), 'DHM^Epigr.Denkm.Arabic 232')
+        self.assertEqual(j('according to Arabic […] Lexicons'), 'according to Arabic Lexicons')
+        self.assertEqual(j('Arabic have pain'), 'Arabic […] have pain')
+        t = j('Ethiopic Arabic , , , ;')
+        self.assertEqual(j(t), t)                                         # idempotens (a kapu fixpontja)
+        self.assertEqual([h[3] for h in RK.en_helyek(t)], ['jelolt', 'jelolt'])
+
+    def test_magyar(self):
+        import bdb_rokon_kieses as RK
+        seq = [('etióp', True), ('arab', True), ('arámi', False)]
+        uj, _ = RK.hu_jelol('etióp arab , , , ; arámi שְׁמָא', [x for x in seq if x[0] != 'arámi'])
+        self.assertEqual(uj, 'etióp […] arab […]; arámi שְׁמָא')
+        self.assertEqual(RK.hu_arva(uj), [])
+        self.assertEqual(len(RK.hu_arva('szír akkor, arab , ,')), 1)
+        self.assertEqual(RK.hu_jelol('arab, arámi, etióp', [('arab', False), ('etióp', False)])[0], 'arab, arámi, etióp')
+        self.assertEqual(RK.hu_jelol('Arábia és Szíria', [])[0], 'Arábia és Szíria')
+        self.assertEqual(RK.hu_jelol('arámi , מְלֵיךְ; szamaritánus ;', [])[0], 'arámi […], מְלֵיךְ; szamaritánus […];')
+        self.assertEqual(RK.hu_jelol('arámi id., perzsa eredetű', [])[0], 'arámi id., perzsa eredetű')
+        self.assertEqual(RK.hu_jelol('arám , x; szíriai ;', [])[0], 'arám […], x; szíriai […];')
+        # a sziglumba tapadt hamis jelölő lekerül, a valódi hely jelölőt kap
+        self.assertEqual(RK.hu_jelol('Doughty^Arab […]. Des.; arab (sakál', [('arab', True)])[0],
+                         'Doughty^Arab. Des.; arab […] (sakál')
+
+    def test_kapu_a_teljes_tablan(self):
+        import tempfile
+        import bdb_rokon_kieses as RK
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'konkordancia'))
+            os.makedirs(os.path.join(d, 'adat'))
+            sorok_en = ['Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'], ['H0001', 'H1', 'Assyrian abu, Arabic , Sabean'], \
+                ['H0002', 'H2', 'Arabic […] be']
+            sorok_hu = (['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu', 'allapot'],
+                        ['BDB', 'H0001', 'H0001', 'teljes', 'forditas_hu', 'x', 'asszír abu, arab , szabeus', 'sonnet'],
+                        ['BDB', 'H0003', 'H0003', 'teljes', 'forditas_hu', 'x', 'arab , régi', 'elavult'])
+            for ut, sorok in ((os.path.join(d, 'konkordancia', 'BDB_teljes_unabridged.tsv'), sorok_en),
+                              (os.path.join(d, 'adat', 'forditasok.tsv'), sorok_hu)):
+                with open(ut, 'w', encoding='utf-8') as f:
+                    f.write(''.join('\t'.join(x) + '\n' for x in sorok))
+            en, hu = RK.maradek(d)
+            self.assertEqual([x[0] for x in en], ['H0001'])          # jelöletlen kiesés bukik, a jelölt nem
+            self.assertEqual([x[0] for x in hu], ['H0001'])          # az elavult sor nem számít
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

@@ -54,7 +54,39 @@ A #900 11 pontja (a teljes szöveg a fájl végén):
 | 10 | Intézményi licenc | Az első termék után |
 | 11 | Magyar versenytárs (Egeresi 2022) | Könyvtári adatból, külső megkeresés nélkül |
 
-A #902 nyitott pontjai (a VPS-döntés után): fizetés közvetlenül (Stripe) vagy viszonteladóval; belépés módja; számlázó (Számlázz.hu / Billingo); induló ár; a Revolut Business szerepe.
+A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (local_e2c29571, 2026-11-30 este):
+
+| # | Kérdés | Javaslat | Állás |
+|---|---|---|---|
+| F1 | Fizetés közvetlenül (Stripe) vagy viszonteladóval (Paddle) | Közvetlen Stripe; a Paddle csak az angol kiadás külföldi vevőinek jöhet szóba | nyitott |
+| F2 | A Revolut szerepe | Csak párhuzamos tisztázás (Business fiók egyéni vállalkozónak?); a döntés addig a Stripe | a Pro-n nincs előfizetés: a szerkesztő: „nem érhető el , ez már volt tisztázva” |
+| F3 | Belépés | Clerk ingyenes csomag (e-mail-link, 50 000 havi felhasználóig); alternatíva: saját e-mail-link a VPS-en | nyitott (a szerkesztő: „mi ez a clerk?”, megválaszolva) |
+| F4 | Számlázó | Számlázz.hu (kis forgalomnál olcsóbb, a NAV-bejelentést kifejezetten vállalja) | nyitott; a Billingót megnéztük (lent) |
+| F5 | Induló ár | Az első termékkel együtt | nyitott |
+
+**Billingo** (a szerkesztő: „népszerű, meg kellene nézni akkor mit tud”; webes felmérés, 2026-11-30, fiók nélkül): az API-s számlázás minden csomagban külön díjas kiegészítő; az API tud számlát, sztornót, kiküldést, PDF-et, külföldi partnert, 36 pénznemet, AAM-jelölést, díjbekérőt; NAV-szinkron minden csomagban (az API-számla automatikus bejelentését hivatalos szöveg nem mondja ki); webhook és beépített Stripe-összekötés nincs (a Számlázz.hu-nál sincs). Havi nettó, Basic + API-kiegészítő: 50 számla 4 080 Ft (Számlázz.hu Agent 2 690), 500 számla 7 680 Ft (Számlázz.hu 9 990). Forrás: billingo.hu/arak, billingo.hu/szolgaltatasok/api, api.swaggerhub.com/apis/Billingo/Billingo/3.0.14 (ts=2026-11-30). Ebből: 50 számla/hó alatt a Számlázz.hu olcsóbb, 51 fölött a Billingo [számítás, a sávhatárok szerint].
+
+**Külföldi vevők** (a szerkesztő kérdése: „mi a helyzet a külföldi vevőkkel?”; forrás: `naplok/kutatas_2026-10-27/jelentesek/Tamogatoi_es_elofizetesi_adoterhek.md` 51–55. sor): EU-s magánvevő 10 000 EUR/év együttes határ alatt a magyar szabály (az alanyi mentesség is), fölötte OSS; EU-s intézmény fordított adózás, közösségi adószám kell [könyvelő]; Szerbia az első eladástól regisztráció. EU-n kívül (UK, USA): a felmérés kész (#908, `naplok/KULFOLDI_ELADAS_UK_USA_TERV_2026-11-30.md`; a szerkesztő: „már most tervezzük be az amerikai / angol eladás - tehát a lehetőségnek / tervnek késznek kell lennie”).
+
+**Az angol/amerikai eladás nyitott döntései** (a #908 7. pontja; a szerkesztőé):
+
+| # | Kérdés | Javaslat | Állás |
+|---|---|---|---|
+| K1 | UK/US vevő: viszonteladó (MoR) vagy közvetlen eladás saját UK- és amerikai regisztrációval | MoR: Stripe Managed Payments, tartaléknak Paddle (kb. 8–12% összdíj; 15 USD-s kötet ≈ 1,26 USD, 6 USD/hó ≈ 0,70 USD) | nyitott |
+| K2 | Stripe-kérdés: elfogadja-e a mellékállású EV-t és a szótár-előfizetést; USD→HUF kifizetés | Igen, a fiók megnyitásakor; Paddle csak elutasítás után | nyitott (külső közlés) |
+| K3 | Magyar könyvelői vélemény a MoR-bevétel könyveléséről és NAV-jelentéséről | Igen, az első angol eladás előtt (hivatalos forrás nincs: a terv gyenge pontja) | nyitott |
+| K4 | Amerikai adótanácsadói vélemény (W-8BEN, forrásolás; a HU–US egyezmény 2024 óta nem él) | Igen, egyszer, az első amerikai eladás előtt | nyitott |
+| K5 | Az angol ár bruttó vagy adó felül | USA: adó felül; UK: áfával együtt | nyitott |
+| K6 | Az előfizetés UK-besorolása a HMRC-től | Most nem; csak közvetlen útnál | nyitott |
+
+**Stripe a saját dokumentációja szerint** (a szerkesztő: „a stripe infónak te keress utánna”; webes felmérés fiók nélkül, ts=2026-11-30):
+- **Fióknyitás:** magyar egyéni vállalkozó nyithat fiókot („businesses (including sole proprietors)”, https://stripe.com/legal/ssa/hu 1.1); csak a magáncélú használat kizárt, a mellékállás nem.
+- **Managed Payments (MP):** Magyarország, az e-könyv (`txcd_10302000`) és a csak megtekinthető, előfizetéses digitális könyv/szótár (`txcd_10302003`) támogatott; díj +3,5% (https://docs.stripe.com/payments/managed-payments/eligibility, https://stripe.com/hu/pricing). Egyéni elbírálás dönt; csak Checkout/Payment Links mellett működik.
+- **Az MP jogi szerkezete:** a szerződő fél a Sold through Link, LLC (amerikai); MoR, de nem könyveli a bevételt, rejtett ügynökként a saját nevében számláz a vevőnek; ahol a jog engedi, **önszámlázás**: a kereskedő nem állít ki számlát neki (https://stripe.com/legal/managed-payments 2.1(a), 4.1(e), 4.5). Az MP-díjról a Link ad számlát.
+- **Adóűrlap:** W-8BEN csak amerikai bankszámla vagy cím esetén; 1099-K magyar fióknak nem jár; DAC7-jelentésről a NAV felé állítás nincs [nem találtam].
+- **Kifizetés:** az átváltás 2%; devizás elszámolás az EU-ban legfeljebb 18 devizában, azonos devizájú bankszámlával; hogy Wise- vagy Revolut-számlát elfogad-e: [nem találtam]. A Wise blogja (2025) is 2%-ot ír.
+- **Nyitva a könyvelőnél (K3):** a rejtett ügynöki szerkezet és az önszámlázás magyar áfa- és SZJA-kezelése alanyi mentességben; kell-e közösségi adószám az amerikai díjszámla miatt.
+- **Nyitva a fióknyitáskor (K2):** átmegy-e az EV az MP elbírálásán; a devizaszámla elfogadása és díja.
 
 ## 6. Munkaigény session-időben
 

@@ -499,6 +499,9 @@ F46_KEZI = os.path.join(GYOKER, 'naplok', 'BDB_KONYVFELOLDAS_kezi.tsv')
 F240_CSERE = os.path.join(GYOKER, 'naplok', 'LXXBDB_konyvketto_csere.tsv')   # F240 L3: a kettőzött könyvszó törlése
 F240_L7_CSERE = os.path.join(GYOKER, 'naplok', 'LXXBDB_konyvfeloldas_csere.tsv')   # F240.L7: a rossz könyvfeloldás
 TSV = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
+# F240.L8: a kiesett arab/etióp/szír szó jelölője (eszkozok/bdb_rokon_kieses.py); a TSV-ben, a JSON-ban nincs
+L8_JELOLO = '[…]'
+L8_FORRAS = 'F240.L8 (naplok/LXXBDB_rokon_kieses_csere.tsv)'
 
 
 def _ws(t):
@@ -607,6 +610,10 @@ def hivatkozas_sorok(stat, ts):
         for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
             if op == 'equal':
                 continue
+            # F240.L8: a kiesett rokon nyelvi szó jelölője („Arabic” → „Arabic […]”) tiszta beszúrás; a javítás az előtte
+            # álló tokenhez kötődik (a nézetben az azonosító token a forrás-alak)
+            if op == 'insert' and i1 > 0 and all(L8_JELOLO in t for t in b[j1:j2]):
+                i1, j1 = i1 - 1, j1 - 1
             x, y = ' '.join(a[i1:i2]), ' '.join(b[j1:j2])
             # hányadik előfordulás a JSON-szövegben (a nézetben ugyanannyiadik)
             elotte = ' '.join(a[:i1])
@@ -628,6 +635,8 @@ def hivatkozas_sorok(stat, ts):
                 uj_ref = y
             forras = idx.get((st, ref_kulcs(uj_ref))) or GIT_FORRAS.get((st, x, y))
             f240 = idx240.get((st, ref_kulcs(uj_ref)))
+            if L8_JELOLO in y and L8_JELOLO not in x:
+                f240 = L8_FORRAS
             if f240:
                 forras = '%s; %s' % (forras, f240) if forras else f240
             if sor is None:
