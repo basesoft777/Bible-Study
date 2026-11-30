@@ -30,6 +30,7 @@ diff-refekkel hivja, csak a helyi, kezi futtatashoz marad tartalek.
 
 import argparse
 import os
+import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -376,6 +377,30 @@ def _szint_diff_szerint(talalat, alap_szint, hozzaadott_cache, diff_alap, diff_f
     return 'JELENTES'
 
 
+def elo_pr_cim(payload_cim, esemeny='', pr_szam='', futtat_gh=None, uzenet=None):
+    """F0.74: a PR cime futaskor a GitHub API-bol (`gh pr view <szam> --json title`, a CI sajat GH_TOKEN-jevel), hogy a
+    cim javitasa utan egy sima ujrafuttatas elegendo legyen (az esemeny-payload az indulaskori cimet tartja).
+    Ha nem PR-esemeny, nincs szam, vagy az API nem erheto el: a payload cime, es ezt kiirja (stderr)."""
+    uzenet = uzenet or (lambda t: print(t, file=sys.stderr))
+    if esemeny != 'pull_request' or not str(pr_szam).strip():
+        return payload_cim
+    futtat_gh = futtat_gh or (lambda szam: subprocess.run(
+        ['gh', 'pr', 'view', str(szam), '--json', 'title', '--jq', '.title'],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60))
+    try:
+        p = futtat_gh(str(pr_szam).strip())
+        cim = p.stdout.decode('utf-8', 'replace').strip()
+        if p.returncode == 0 and cim:
+            if cim != payload_cim.strip():
+                uzenet('F0.74: a PR cime elo lekerdezesbol: %r (a payloadban: %r)' % (cim, payload_cim))
+            return cim
+        ok = 'kilepes=%s %s' % (p.returncode, p.stderr.decode('utf-8', 'replace').strip()[:200])
+    except (OSError, subprocess.SubprocessError) as exc:
+        ok = '%s' % exc
+    uzenet('F0.74: a PR cimet az API nem adta (%s); visszaeses az esemeny-payload cimere: %r' % (ok, payload_cim))
+    return payload_cim
+
+
 def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', commit_uzenet='', esemeny=''):
     """Visszaad: {szabaly: [Talalat, ...]} -- a Talalat.szint mar a vegleges
     (D8-cal leminositett) szint."""
@@ -394,7 +419,22 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
 
     nyers['E5'] = SZ.e5_tartalomvesztes_or(diff_alap, diff_fej, commit_uzenet)
     # E26 (F30): veglegesszam az agon; push-esemenynel (main) nem ertelmezett
-    nyers['E26'] = SZ.e26_vegleges_szam_agon(diff_alap, diff_fej, commit_uzenet, esemeny)
+    # F0.71: a helyorzo-utkozes a main hegyevel (helyben is) es -- CI-ben, E26_PR_SZAM + GH_TOKEN mellett -- a tobbi nyitott PR-ral
+    fo_ref, mas_prok, e26_hiba = None, None, []
+    if esemeny == 'pull_request' and diff_alap and diff_fej:
+        try:
+            fo_ref = 'origin/main' if subprocess.call(
+                ['git', 'rev-parse', '--verify', '-q', 'origin/main'], cwd=ROOT,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0 else None
+        except OSError:
+            fo_ref = None
+        if os.environ.get('E26_PR_SZAM'):
+            mas_prok, hiba = SZ.e26_nyitott_prok_helyorzoi(os.environ['E26_PR_SZAM'], fo_ref or 'origin/main', diff_fej)
+            if hiba:
+                e26_hiba.append(SZ.Talalat('E26', SZ.SZINT['E26'], '.github/workflows/ellenorzes.yml', 0,
+                                           'A helyőrző-ütközés nem ellenőrizhető: %s.' % hiba))
+    nyers['E26'] = SZ.e26_vegleges_szam_agon(diff_alap, diff_fej, commit_uzenet, esemeny,
+                                              fo_ref=fo_ref, mas_prok=mas_prok) + e26_hiba
     # E27 (F40): hivatkozas-ellenorzes; a diff-hatokort maga kezeli
     nyers['E27'] = SZ.e27_hivatkozas(diff_alap, diff_fej, esemeny)
     # E30 (F112): ekezet nelkuli magyar szo a PR commit-uzeneteiben; --teljes modban nincs base..head
@@ -518,7 +558,8 @@ def main():
         eredmeny = fut(
             valtozott_relativ, args.teljes,
             diff_alap=args.diff_alap, diff_fej=args.diff_fej,
-            pr_cim=args.pr_cim, commit_uzenet=commit_uzenet, esemeny=args.esemeny,
+            pr_cim=elo_pr_cim(args.pr_cim, args.esemeny, os.environ.get('E26_PR_SZAM', '')),
+            commit_uzenet=commit_uzenet, esemeny=args.esemeny,
         )
     szoveg, hiba_van = jelentes_szoveg(eredmeny, args.teljes, args.minta, args.esemeny)
     print(szoveg)

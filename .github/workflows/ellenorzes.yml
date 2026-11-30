@@ -96,8 +96,12 @@ jobs:
         env:
           DIFF_ALAP: ${{ steps.diff.outputs.base }}
           DIFF_FEJ: ${{ steps.diff.outputs.head }}
+          # F0.74: a futtat.py a cimet futaskor kerdezi le (gh pr view, GH_TOKEN + E26_PR_SZAM); ez csak a tartalek (az esemeny-payload indulaskori cime)
           PR_CIM: ${{ github.event.pull_request.title }}
           EVENT_NEV: ${{ github.event_name }}
+          # F0.71 (E26 helyorzo-utkozes): a tobbi nyitott PR uj dontes-/nyitott-fajljainak lekerese a CI sajat tokenjevel
+          GH_TOKEN: ${{ github.token }}
+          E26_PR_SZAM: ${{ github.event.pull_request.number }}
           # F217: a commitolt es az ujragenerált nezet elterese csak a gepi commit futasaban HIBA, mashol JELENTES
           PARDES_GENERALT_SZIGOR: ${{ (github.event_name == 'push' && endsWith(github.actor, '[bot]')) && '1' || '0' }}
         run: |

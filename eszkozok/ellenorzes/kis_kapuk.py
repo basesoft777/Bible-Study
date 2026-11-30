@@ -16,6 +16,9 @@ szövegben éljen. Hatókör: az `--alap` és a `--fej` (alap: HEAD) közti diff
   K3 proba   HIBA  -- a diff a `generalt_proba/` alatt fájlt töröl vagy onnan elmozgat (`CLAUDE.md` „Rétegek”: törölni tilos).
   K4 csomag  HIBA  -- a PR két vagy több brief `allapot` mezőjét viszi előre (csomag), és köztük van nem csomagolható
                       (`feladatok.py csomag`: `munka: ertelmezo`, vagy motívumfájlt író `folyamat`; KONTEXTUS K1).
+  K6 idezet  HIBA  -- a PR által új vagy módosított döntéssor (`dontesek/uj/*.md`, `DONTESEK.md` diffben hozzáadott sora),
+                      amely „szerkesztői döntés”-t mond, de nincs benne „…” (magyar idézőjeles) szó szerinti idézet
+                      (`BRIEF_SABLON.md` „Új döntés és nyitott tétel”; a régi, nem változott sorokat nem nézi).
   K5 szint   JELZÉS -- a PR-ban előre vitt briefek ellenőrzési szintje (`feladatok.py szint`), a CI-összegzésbe.
 
 Kivétel (K1, K2): a fájlban álló, önálló kommentsorként írt `# kis_kapuk: csv-kivetel <indok>` /
@@ -169,6 +172,34 @@ def _brief_allapot(szoveg):
     return m.group(1) if m else None
 
 
+DONTES_SOR = re.compile(r'^\|\s*(?:DT-?F?\d+[a-z]*)\s*\|')
+SZERKESZTOI = re.compile(r'szerkesztői\s+döntés(?!\s*\(az integrátor)', re.IGNORECASE)
+IDEZET = re.compile(r'„[^”]+”')
+
+
+def idezet_hibas(sor):
+    """K6: True, ha a döntéssor „szerkesztői döntés”-t mond, de a formula UTÁN nincs benne „…” idézet. Az integrátori
+    forrásformula („szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával)”) nem szerkesztői mondat."""
+    if not DONTES_SOR.match(sor):
+        return False
+    m = SZERKESZTOI.search(sor)
+    return bool(m) and not IDEZET.search(sor, m.end())
+
+
+def hozzaadott_dontessorok(bazis, fej, gyoker=None):
+    """[(fájl, sor szövege)]: a `dontesek/uj/*.md` és a `DONTESEK.md` diffben hozzáadott döntéssorai."""
+    diff = git('-c', 'core.quotePath=false', 'diff', '-U0', '--no-color', '--no-ext-diff',
+               '--src-prefix=a/', '--dst-prefix=b/', bazis, fej, '--', 'DONTESEK.md', 'dontesek/uj', gyoker=gyoker)
+    ki, fajl = [], None
+    for sor in diff.splitlines():
+        if sor.startswith('+++ '):
+            fajl = sor[4:].strip()
+            fajl = fajl[2:] if fajl.startswith('b/') else None
+        elif sor.startswith('+') and fajl and DONTES_SOR.match(sor[1:]):
+            ki.append((fajl, sor[1:]))
+    return ki
+
+
 def _git_show(ref, ut, gyoker=None):
     try:
         return git('show', '%s:%s' % (ref, ut), gyoker=gyoker)
@@ -216,6 +247,10 @@ def futtat(alap, fej='HEAD', gyoker=None):
                 hibak.append(('K2', uj, 'a szkriptből hiányzik az UTF-8 wrapper: a docstring és az importblokk után '
                                         '`sys.stdout.reconfigure(encoding=\'utf-8\')` és `sys.stderr.reconfigure(...)` '
                                         '(CLAUDE.md „Shell”, minta: CSAPDAK.md)'))
+    for fajl, sor in hozzaadott_dontessorok(bazis, fej, gyoker):
+        if idezet_hibas(sor):
+            hibak.append(('K6', fajl, 'a döntéssor „szerkesztői döntés”-t mond, de nincs benne „…” szó szerinti idézet: %s '
+                                      '(BRIEF_SABLON.md „Új döntés és nyitott tétel”)' % sor[:60].strip()))
     briefek = elore_vitt_briefek(bazis, fej, valt, gyoker)
     if briefek:
         sys.path.insert(0, os.path.join(gyoker, 'eszkozok'))
@@ -238,7 +273,7 @@ def futtat(alap, fej='HEAD', gyoker=None):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description='F243: négy kis kapu a PR diffjén')
+    p = argparse.ArgumentParser(description='F243: kis kapuk a PR diffjén')
     p.add_argument('--alap', required=True, help='az alap ref (PR-ban a main csúcsa); a merge-base-től mér')
     p.add_argument('--fej', default='HEAD')
     a = p.parse_args(argv)
