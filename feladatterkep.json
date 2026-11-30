@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "b122857e"
+   "commit": "1b190ab3"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7623,6 +7623,30 @@
      "🟢"
     ],
     "sor": 917,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT978",
+    "feladat": "BDB-kiadvány, fizetés (#902, #907; 2026-11-30)",
+    "kerdes": "Hogyan fizet a vevő, hogyan lép be, mi számláz, és mikor van ár (F1–F5)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 918,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT979",
+    "feladat": "BDB-kiadvány, angol/amerikai eladás (#908, #910, #911; 2026-11-30)",
+    "kerdes": "Hogyan adunk el UK- és amerikai vevőnek (K1–K6)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 919,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
