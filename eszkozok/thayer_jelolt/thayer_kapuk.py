@@ -86,6 +86,8 @@ def sigla_betolt(ut=None):
 # láncban (`N. T.`, `O. T.`, `A. V.`, `R. V.`, `G. L. Hahn`, `N.T.`) a betű a rövidítés tagja, nem kiadás-sigla. A szomszéd betű maga
 # is önálló kell legyen (`Gen. T` a `T`-t találja).
 _LANC_ELOTT = r'(?<!(?<!\w)[^\W\d_]\.\s)(?<!(?<!\w)[^\W\d_]\.)'
+# (c) a kiírt-előtagú `New T.` / `Old T.` (G3051: `like αἱ γραφαί of the New T.`) betűje is a Testament rövidítése, nem kiadás-sigla
+_LANC_ELOTT += r'(?<!\bNew\s)(?<!\bOld\s)'
 _LANC_UTAN = r'(?!\.\s?[^\W\d_]\.)'
 
 

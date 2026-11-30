@@ -247,6 +247,13 @@ def fej_felismer(raw, tagolas, zarojelben=0):
     return None, ''
 
 
+def angol_en_glossza(elozo_raw, plain):
+    """Igaz, ha a bekezdés egyedül egy `I.` romai-számú fej alakú szöveg, amely az angol „I” (én) glossza, nem fej: az előző bekezdés
+    vesszőre végződik, vagyis a mondata az `I.`-vel folytatódik (G1473: `…; personal pronoun, ` + `<span class="lexheading">I.</span>`;
+    a valódi egyedüli `I.` fej, G0907 és G4862, mondatzáró ponttal végződő bekezdés után áll). A korpuszon egyetlen találat: G1473."""
+    return plain == 'I.' and sima(elozo_raw).endswith(',')
+
+
 TOROL = {'nagy': ('romai', 'szam', 'betu'), 'romai': ('szam', 'betu'), 'szam': ('betu',), 'betu': ()}
 
 
@@ -368,6 +375,8 @@ def szerkezet(definition, osszevonas=True):
         if zarojel and not any(zar[bek - 1:bek - 1 + ZAROJEL_ZARAS_ABLAK]):
             zarojel = 0
         szint, jel = fej_felismer(raw, t, zarojel)
+        if szint == 'romai' and bek >= 2 and angol_en_glossza(szegm[bek - 2], plain):
+            szint, jel = None, ''
         # F203 K2d: a zárójel csak az első fej előtti (fej-) bekezdésekből hordozódik (zárójeles etimológia a szócikk elején)
         zarojel = zarojel_hordoz(_takar(raw), zarojel) if not szint and allapot != 'fejes' else 0
         if szint:
