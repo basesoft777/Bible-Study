@@ -31,7 +31,8 @@
 - Az állapot csak leírva él: ez a lap, a PR-ok első sora (Mérce · Állapot · Következő · Akadály), a DONTESEK. Az integrátor kb. 300 ezer tokennél vagy naponta cserél, és karcsún indul: ez a lap és egy rövid átadó jegyzet.
 
 ## Rád vár
-- **A JOHD-cikk validátorának megkeresése** (pénz, külső közlés; 568 tétel, ~5–6 óra, bruttó 60–100 ezer Ft): Susánszki Judit, tartalék Grüll Tiborné. Erre vár a két JOHD-PR (#762, #763), a kézirat végső köre és a decemberi beküldés.
+- **A JOHD-cikk validátorának megkeresése** (pénz, külső közlés; 568 tétel, ~5–6 óra, bruttó 60–100 ezer Ft): Susánszki Judit, tartalék Grüll Tiborné. Erre vár a két JOHD-PR (#762, #763), a kézirat végső köre és a decemberi beküldés. Kiküldésre kész (2026-11-27): az útmutató semleges (második ellenőr és kísérő levél említése nélkül), a felület újratelepítve, az E1-link új tokennel; a linkek a letétben (`linkek_kuldeshez.txt`); a cím még `logoszlexikon` aldomainen.
+- **Az olvasó architektúrája: az összegző vélemény jóváhagyása** (`naplok/OLVASO_ARCHITEKTURA_VELEMENY_2026-11-30.md`, három külső modell egybehangzó javaslata: statikus mag + vékony API, a blokk-jegyzék adatként, letisztult alapnézet): elfogadod-e kereteként az olvasó-újraépítésnek; a fizetőfal elve (Károli és alapszótár ingyenes?); a hiányzó magyar fordítás kezelése. Munkát nem indít, a generátor után jön.
 - STEPBible-modul: az 1.1-es vagy az 1.2-es adatverzióból; a levél Davidnek (a KJV-eltéréslista és a levéltervezet egy kártyán).
 - Fizetős fordítás, igen vagy elvetve: a görög szavak rövid magyar jelentése (~5 300 szó; N177, #24); a Thayer-szótár magyarja (354 / 5 426 kész; a következő adag kb. 10 USD; #23).
 - Külső lépések: a Biblialex domain, utána a nyílt adatmag és a CITATION.cff átnevezése (2026-11-24: „Várjon a domainig”); a BiblIndex-levél (a tervezetben még „Logosz”); az SzPA-levél; a KJV-licenc (csak fizetős megjelenítés előtt).
