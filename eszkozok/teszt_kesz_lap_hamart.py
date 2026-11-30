@@ -18,6 +18,11 @@ import lexikon_general as LG  # noqa: E402
 import olvasoi_kapu as K  # noqa: E402
 import olvasoi_kovetkeztetes as OK  # noqa: E402
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAP = os.path.join(GYOKER, 'lexikon', 'HAMART-001_TUDOMANYOS.md')
 MELLEKLET = os.path.join(GYOKER, 'lexikon', 'HAMART-001_KIZARASOK.md')
@@ -687,6 +692,20 @@ class Onreferencia(unittest.TestCase):
         self.assertTrue(kapu(uj_lap('## 2. Előfordulások\n\nAzt a lap nem dönti el.\n'), 'ONREF'))
         self.assertFalse(kapu(uj_lap('## 2. Előfordulások\n\nA HODIT-001 motívum lapján áll.\n'), 'ONREF'))
         self.assertFalse(kapu(uj_lap('## Kolofon\n\nA lap technikai adatai.\n'), 'ONREF'))
+
+    def test_kapu_ragozott_alakok(self):
+        """F241.5b (D23): a regex vakfoltja — a ragozott, a jelzős és a névelő nélküli „lap eleje” alak is jelez."""
+        import tablajegyzet as TJ
+        jelez = ('Ehhez a laphoz nincs adat.', 'Ennek a lapnak a célja más.', 'A teljes lapot átnézte.',
+                 'Ebben a lapban áll.', 'E lapon nem szerepel.', 'A keresés tárgyát lap eleje adja meg.',
+                 'A lap végén áll.', 'A laptól független.', 'a lappal együtt')
+        for mondat in jelez:
+            self.assertTrue(TJ.ONREF_RX.search(mondat), mondat)
+        nem = ('A lapok közt eltér.', 'A lapgenerátor írja.', 'A lexikonlapon áll.', 'Lapos a kő.',
+               'a laphámozás', 'a lapát', 'A meghatározás adja meg.')
+        for mondat in nem:
+            self.assertIsNone(TJ.ONREF_RX.search(mondat), mondat)
+        self.assertTrue(kapu(uj_lap('## 2. Előfordulások\n\nEhhez a laphoz nincs adat.\n'), 'ONREF'))
 
     def test_a_lapon(self):
         import tablajegyzet as TJ

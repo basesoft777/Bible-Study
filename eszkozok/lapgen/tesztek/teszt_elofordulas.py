@@ -17,6 +17,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szoveg import (Fajta, Forrasszoveg, Igehely, Kezi, MotivumId, SablonHiba, SablonSor, Strong, idezet,
                            kiiras, proza, sablon)
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _LAPOK = {}
 
@@ -24,7 +31,7 @@ _LAPOK = {}
 def lap(azonosito):
     """A mintalap kész sorai (nézet: TUDOMANYOS), futásonként egyszer generálva."""
     if azonosito not in _LAPOK:
-        _LAPOK[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=DATUM).nezetek['TUDOMANYOS']
+        _LAPOK[azonosito] = kozos.lap_keszit(azonosito, DATUM).nezetek['TUDOMANYOS']
     return _LAPOK[azonosito]
 
 

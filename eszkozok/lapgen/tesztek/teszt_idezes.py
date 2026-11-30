@@ -19,11 +19,49 @@ from lapgen.megjelenites.md import idezes as MD
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szamitas import idezes as SZ
 from lapgen.szoveg import MotivumId
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
-INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68')
+INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68', 'B76')
 NEM_VIZSGALT = ('B73', 'B75')   # fájl nélküli, nem vizsgált forrás: a listán nem áll (SEMA 2.66)
 KOLOFON_SAJAT = ('B48', 'B49', 'B50')   # a Kolofon saját metaadata (kiadás, lektor, közel-keleti határ; S8d)
+# Javítótábla (D36): nem önálló forrás, hanem egy listázott forrás javítása; a neve nem kerül az Irodalomba (az O113
+# hibafajtája: belső munkatábla neve forrásként). Kötelező mutató: a javított forrás B-azonosítója, amely a listán áll.
+JAVITOTABLA = {'B76': 'B04', 'B77': 'B26'}
+
+
+def javitotabla_hibak(jegyzek, javito, unio=None, kapott=None):
+    """A javítótábla-kategória hibái (D36): minden „-” irodalmú, javítótáblaként felvett sornak van mutatója egy
+    létező, az Irodalom-listára kerülő forrásra; ha a lap a javítótáblát olvassa, a javított forrás fájlja a lap
+    listáján is áll."""
+    hibak = []
+    for b, cel in javito.items():
+        if b not in jegyzek:
+            hibak.append('%s: nincs a jegyzékben' % b)
+            continue
+        if jegyzek[b]['irodalom'] != '-':
+            hibak.append('%s: listázott forrás, nem javítótábla' % b)
+        if not cel or cel not in jegyzek:
+            hibak.append('%s: a javított forrás mutatója hiányzik vagy nem létező sorra mutat (%r)' % (b, cel))
+            continue
+        if jegyzek[cel]['irodalom'] == '-':
+            hibak.append('%s → %s: a javított forrás nincs az Irodalom-listán' % (b, cel))
+        if unio is not None and kapott is not None and b in unio:
+            fajlok = {u.strip() for u in jegyzek[cel]['utvonal'].split(';') if u.strip() != '-'}
+            if cel not in unio or not fajlok <= set(kapott):
+                hibak.append('%s → %s: a lap a javítótáblát olvassa, de a javított forrás nincs a listáján' % (b, cel))
+    return hibak
 
 
 def _tabla(rel):
@@ -79,10 +117,24 @@ class Forrashalmaz(_Alap):
             self.assertEqual(jegyzek[b]['irodalom'], '-', b)
         for b, sor in jegyzek.items():
             if sor['irodalom'] == '-':
-                self.assertIn(b, INFRASTRUKTURA + NEM_VIZSGALT + KOLOFON_SAJAT,
-                              'a `-` csak az infrastruktúráé, a nem vizsgált forrásé és a Kolofon metaadatáé')
+                self.assertIn(b, INFRASTRUKTURA + NEM_VIZSGALT + KOLOFON_SAJAT + tuple(JAVITOTABLA),
+                              'a `-` csak az infrastruktúráé, a nem vizsgált forrásé, a Kolofon metaadatáé és a '
+                              'javítótábláé')
+        self.assertEqual(javitotabla_hibak(jegyzek, JAVITOTABLA, self.unio, kapott), [])
         for b in ('B14', 'B15', 'B18'):
             self.assertEqual(jegyzek[b]['irodalom'], 'forditas', b)
+
+    def test_gk07_javitotabla_mutato_negativ(self):
+        """D36: a javítótábla mutatója nélkül, nem létező vagy nem listázott forrásra mutatva a kapu bukik."""
+        jegyzek = {s['id']: s for s in _tabla('adat/lapgen_bemenetek.tsv')}
+        self.assertEqual(javitotabla_hibak(jegyzek, JAVITOTABLA), [])
+        self.assertTrue(javitotabla_hibak(jegyzek, {'B76': None}))           # hiányzó mutató
+        self.assertTrue(javitotabla_hibak(jegyzek, {'B76': 'B999'}))         # nem létező sor
+        self.assertTrue(javitotabla_hibak(jegyzek, {'B76': 'B01'}))          # nem listázott forrás (infrastruktúra)
+        self.assertTrue(javitotabla_hibak(jegyzek, {'B04': 'B26'}))          # listázott forrás nem javítótábla
+        kapott = [f for f in (u.strip() for b in jegyzek if jegyzek[b]['irodalom'] != '-'
+                              for u in jegyzek[b]['utvonal'].split(';')) if f != '-' and f != 'adat/jeloltek.tsv']
+        self.assertTrue(javitotabla_hibak(jegyzek, {'B76': 'B04'}, {'B76', 'B04'}, kapott))   # a lap listáján nincs
 
     def test_gk07_a_licenc_a_leltarbol(self):
         """GK-07: a licencleltár alakú licenc a jegyzék licenckulcsának leltárbeli címkéje."""

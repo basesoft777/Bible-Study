@@ -169,7 +169,7 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
         iro.tabla_sor(tuple(ny.s(k) for k in _MK_FEJLEC))
         iro.tabla_elvalaszto(len(_MK_FEJLEC))
         for s in m.sorok:
-            link = (LINK_NYIT, ny.s('s8.motivum', motivum=s.masik), lap_link_zar(s.masik, konfig.NEZET_TUDOMANYOS))
+            link = (LINK_NYIT, ny.s('s8.motivum', nev=s.masik_nev), lap_link_zar(s.masik, konfig.NEZET_TUDOMANYOS))
             iro.tabla_sor((link, ny.s('s7.hely', hely=s.itt), ny.s('s7.hely', hely=s.ott), _nev(ny, _MK_TIPUS, s.tipus),
                            _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes),
                            _vagy_jel(ny, s.indok)))

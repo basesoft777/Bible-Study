@@ -255,10 +255,38 @@ class HashOrKapu(unittest.TestCase):
 
     def test_erintett_utvonalak(self):
         from lapgen import hash_or_kapu as H
-        self.assertEqual(H.erintett(['adat/motivumok.tsv', 'DONTESEK.md', 'eszkozok/lexikon_general.py']), [])
+        self.assertEqual(H.erintett(['DONTESEK.md', 'eszkozok/lexikon_general.py', 'naplok/F218_jelentes.md']), [])
         self.assertEqual(H.erintett(['eszkozok\\lapgen\\fo.py','adat/lapgen_sablonok.tsv',
                                      'naplok/F218_referencia.tsv', 'naplok/F218_jelentes.md']),
                          ['eszkozok/lapgen/fo.py', 'adat/lapgen_sablonok.tsv', 'naplok/F218_referencia.tsv'])
+
+    def test_referencia_bemenet_erinti(self):
+        from lapgen import hash_or_kapu as H
+        ref = H.referencia_utvonalak()
+        for u in ('adat/bdb_vers_jelentes.tsv', 'adat/licencek.tsv', 'lexikon/HAMART-001_TUDOMANYOS.md'):
+            self.assertIn(u, ref)
+            self.assertEqual(H.erintett([u]), [u])
+
+    def test_bdb_adat_elavult_merce_bukik(self):
+        # a #878/#904 esete: csak BDB-adatot módosító PR, a mércét nem frissíti → a hash-őr HIBA (1)
+        from lapgen import hash_or_kapu as H
+        d = tempfile.mkdtemp()
+        try:
+            gy = os.path.join(d, 'gyoker')
+            for rel in ('naplok/F218_referencia.tsv', 'adat/bdb_vers_jelentes.tsv'):
+                cel = os.path.join(gy, *rel.split('/'))
+                os.makedirs(os.path.dirname(cel), exist_ok=True)
+            with open(os.path.join(gy, 'adat', 'bdb_vers_jelentes.tsv'), 'wb') as f:
+                f.write(b'valtozott\n')
+            with open(os.path.join(gy, 'naplok', 'F218_referencia.tsv'), 'w', encoding='utf-8', newline='') as f:
+                f.write('\t'.join(('tipus', 'b_id', 'utvonal', 'sha256', 'meret')) + '\n')
+                f.write('\t'.join(('bemenet', 'B19', 'adat/bdb_vers_jelentes.tsv', '0' * 64, '1')) + '\n')
+            lista = os.path.join(d, 'lista.txt')
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('adat/bdb_vers_jelentes.tsv\n')
+            self.assertEqual(H.main(['--valtozott-lista', lista], gyoker=gy), 1)
+        finally:
+            shutil.rmtree(d)
 
     def test_nem_erinto_lista_nem_fut(self):
         from lapgen import hash_or_kapu as H
@@ -266,7 +294,7 @@ class HashOrKapu(unittest.TestCase):
         try:
             lista = os.path.join(d, 'lista.txt')
             with open(lista, 'w', encoding='utf-8') as f:
-                f.write('adat/motivumok.tsv\n')
+                f.write('DONTESEK.md\n')
             self.assertEqual(H.main(['--valtozott-lista', lista]), 0)
         finally:
             shutil.rmtree(d)
@@ -285,7 +313,7 @@ class Szamlalok(unittest.TestCase):
         from lapgen.szoveg import MotivumId
         cls.konyvtar = tempfile.mkdtemp()
         for azonosito in kozos.MINTALAPOK:
-            eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=datetime.date(2026, 11, 13))
+            eredmeny = kozos.lap_keszit(azonosito, datetime.date(2026, 11, 13))
             with open(os.path.join(cls.konyvtar, '%s_TUDOMANYOS.md' % azonosito), 'w', encoding='utf-8',
                       newline='\n') as f:
                 f.write(lap_szoveg(eredmeny.nezetek['TUDOMANYOS']))

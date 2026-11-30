@@ -437,8 +437,27 @@ def kornyezet(s, m, szel=50):
 FELHASZNALO_RX = re.compile(r'(?<!\w)[Ff]elhasználó\w*')
 
 
+# F241.5b (D23): a MOTIVUM_ID „más motívum azonosítója”; a lap saját azonosítója (a `# 📖 <ID> —` címben) nem az,
+# például a „Hogyan idézd” sorában: „(ISTENTISZT-001)”
+SAJAT_ID_RX = re.compile(r'^#\s*📖\s*([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\b')
+
+
+# Az új generátor főcímében nincs azonosító (F241.5b D34, O1): ott a lap GENERÁLT-fejléce nevezi meg a forrását.
+SAJAT_ID_FEJLEC_RX = re.compile(r'^<!-- GENERÁLT:.*?\bmotivumok/([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\.md\b', re.M)
+_SAJAT_FEJLECBOL = None   # a lap_meres tölti a nyers szövegből (a megjegyzés a tagolt sorokból kimarad)
+
+
+def sajat_azonosito(sorok):
+    for s in sorok:
+        m = SAJAT_ID_RX.match(s.szoveg)
+        if m:
+            return m.group(1)
+    return _SAJAT_FEJLECBOL
+
+
 def ell_belso(sorok):
     ki = []
+    sajat = sajat_azonosito(sorok)
     for s in sorok:
         if not s.olvasoi:
             continue
@@ -456,6 +475,8 @@ def ell_belso(sorok):
                                   nev + m.group(0)))
         if s.fajta != 'cim':
             for m in MOTIVUM_ID.finditer(s.szoveg):
+                if m.group(1) == sajat:
+                    continue
                 ki.append(talalat('MOTIVUM_ID', FIGY, s.n, kornyezet(s.szoveg, m),
                                   'motívum-azonosító link nélkül: ' + m.group(1), m.group(1)))
     ki += ell_belso_strong(sorok)
@@ -1262,7 +1283,9 @@ def ell_kivonat(sorok):
     return ki
 
 
-KOLOFON_KOTELEZO = ('Kiadás', 'Próza modellje')
+# Kötelező Kolofon-sorok: az első név a mai (a sablontábla `kolofon.mezo.*` sora), a többi a régi és a befagyasztott
+# lapoké. A 218c 1. gyökere (sablon_dontes_v2) a `kolofon.mezo.proza_modell` sort átírta.
+KOLOFON_KOTELEZO = (('Kiadás',), ('A szöveg készítéséhez használt modell', 'Próza modellje'))
 KOLOFON_NEM_URES = ('Státusz', 'Kereszthivatkozás-napló', 'Sablon-megfelelőség', 'Forrás-study')
 
 
@@ -1277,9 +1300,9 @@ def ell_kolofon(sorok):
             if len(c) >= 2:
                 mezok.setdefault(c[0], (s.n, c[1]))
     ki = []
-    for k in KOLOFON_KOTELEZO:
-        if k not in mezok:
-            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % k))
+    for nevek in KOLOFON_KOTELEZO:
+        if not any(k in mezok for k in nevek):
+            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % nevek[0]))
     if not any('Változásjegyzék' in s.szoveg for s in kol):
         ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs Változásjegyzék'))
     for k in KOLOFON_NEM_URES:
@@ -1747,8 +1770,10 @@ def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
     """Egy lap szövegének mérése: (találatok, megjegyzések). Az új szerkezetű lapon kivétel nélkül (F178.4).
     `mentes`: a lapgen kész lapjának fajta-térképéből (sorszám, hely) → igaz, ha a névelő-kapu nem méri (D16 (c));
     a lapgen-lapon `lapgen.nevelo.mentes_fv(kesz_sorok)`."""
-    global KIVETEL_NELKUL, KIZART_SZAKASZ, _NEVELO_MENTES
+    global KIVETEL_NELKUL, KIZART_SZAKASZ, _NEVELO_MENTES, _SAJAT_FEJLECBOL
     KIVETEL_NELKUL = bool(UJ_SZERKEZET_RX.search(szoveg))
+    fejlec = SAJAT_ID_FEJLEC_RX.search(szoveg)
+    _SAJAT_FEJLECBOL = fejlec.group(1) if fejlec else None
     KIZART_SZAKASZ = () if KIVETEL_NELKUL else KIZART_SZAKASZ_REGI
     sorok = tagol(szoveg)
     ki = []

@@ -18,6 +18,18 @@ from lapgen.megjelenites.md import eleje as MD
 from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import eleje as SZ
 from lapgen.szoveg import MotivumId, kiiras
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 _DATUM = datetime.date(2026, 11, 13)
@@ -54,8 +66,10 @@ def _hibas_linkek(sorok):
     return sorted({h for sor in sorok for h in _LINK_RX.findall(sor) if h not in celok})
 
 
-def _lap(azonosito):
-    eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM)
+def _lap(azonosito, friss=False):
+    """A lap sorai; `friss`: a közös gyorsítótár nélkül (a szakaszrendet átíró teszt, GK-10)."""
+    eredmeny = (fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM) if friss
+                else kozos.lap_keszit(azonosito, _DATUM))
     return [s.szoveg for s in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
 
 
@@ -71,7 +85,8 @@ class LapEleje(unittest.TestCase):
             MD.megjelenit_fej(iro, m, _keret(), None)
             cimsor = [s.szoveg for s in iro.kesz() if s.szoveg.startswith('# ')]
             self.assertEqual(len(cimsor), 1)
-            self.assertTrue(cimsor[0].endswith(' — ' + kiiras(m.cim).szoveg), cimsor[0])
+            # D34 (O1): a főcímben nincs azonosító, csak a motívumtábla címe
+            self.assertEqual(cimsor[0], '# 📖 ' + kiiras(m.cim).szoveg)
 
     def test_ism_a_lap_eleji_meghatarozas_horgonyt_kap(self):
         """DT872: a lap eleji meghatározás a `szakaszok.KRITERIUM_HORGONY` horgonyt kapja, a címe a `fej.hatar.cim`
@@ -161,7 +176,7 @@ class Szakaszrend(unittest.TestCase):
         eredeti_rend = szakaszok._rend
         szakaszok._rend = _cserelt_rend
         try:
-            uj = _lap(HAMART)
+            uj = _lap(HAMART, friss=True)   # a cserélt szakaszrenddel: nem a gyorsítótárból
         finally:
             szakaszok._rend = eredeti_rend
         for elem in ('- [3. Szótári háttér](#3-szótári-háttér)', '- [5. Kereszthivatkozások](#5-kereszthivatkozások)',
