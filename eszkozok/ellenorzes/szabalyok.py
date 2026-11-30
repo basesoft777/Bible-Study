@@ -1525,7 +1525,7 @@ _E26_HELYORZO_BARMELY = re.compile(r'(?<![A-Za-z0-9-])(?:DT|N|D)-F\d+[a-z]*(?![A
 _E26_KIHAGY = 'szamkiosztas-kihagy'
 E26_MAS_PR_UZENET = ('A helyőrző egy másik nyitott PR-ban (vagy a main még ki nem osztott fájljában) is definiált, '
                      'vagy arra hivatkozol: a számkiosztás az egész repóban cseréli, ezért a hivatkozás a másik '
-                     'döntés számát kapná. Adj a sajátodnak új helyőrzőt (pl. a következő szabad betűt), és csak '
+                     'döntés számát kapná (ha a másik PR közben merge-elt és a bot kiosztotta, frissítsd az ágat és futtasd újra a CI-t). Adj a sajátodnak új helyőrzőt (pl. a következő szabad betűt), és csak '
                      'a saját fájlodban definiált helyőrzőre hivatkozz.')
 
 
@@ -1537,6 +1537,44 @@ def e26_helyorzo_definiciok(ref):
         if kulcs in _E26_UJ_MAPPA:
             szoveg += '\n' + _e26_uj_szoveg(ref, _E26_UJ_MAPPA[kulcs])
         ki.update(_e26_definiciok(szoveg, _E26_HELYORZO_DEF[kulcs]))
+    return ki
+
+
+def e26_helyorzo_hasznalat(ref, helyorzo):
+    """A ref fa .md/.tsv fajljaiban hol all a helyorzo (barmilyen alakban; a KIZART fajlok, a kihagy-jeloles
+    sorok es a generalt/nyers mappak nelkul): [(fajl, sorszam)]. Ez az, amit a szamkiosztas atirna."""
+    try:
+        ki = subprocess.check_output(
+            ['git', 'grep', '-n', '-I', '-E', r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo),
+             ref, '--', '*.md', '*.tsv'], cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+    except (subprocess.CalledProcessError, OSError):
+        return []
+    talalat = []
+    for sor in ki.splitlines():
+        m = re.match(r'^[^:]*:(.+?):(\d+):(.*)$', sor)      # ref:fajl:sor:szoveg
+        if not m:
+            continue
+        fajl, szam, szoveg = m.group(1), int(m.group(2)), m.group(3)
+        if (fajl in _E26_KIZART_FAJL or _E26_KIHAGY in szoveg
+                or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
+            continue
+        talalat.append((fajl, szam))
+    return talalat
+
+
+def e26_helyorzo_fajlok(ref):
+    """{(fajl, helyorzo)} a ref PR-onkenti fajljaiban (dontesek/uj, nyitott/uj)."""
+    ki = set()
+    for kulcs, mappa in _E26_UJ_MAPPA.items():
+        try:
+            nevek = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', ref, '--', mappa],
+                                            cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace').split('\n')
+        except (subprocess.CalledProcessError, OSError):
+            continue
+        for n in (x.strip() for x in nevek):
+            if n.endswith('.md'):
+                for h in _e26_definiciok(_e26_git_fajl(ref, n), _E26_HELYORZO_DEF[kulcs]):
+                    ki.add((n, h))
     return ki
 
 
@@ -1555,10 +1593,16 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
     for pr, lista in sorted((mas_prok or {}).items(), key=lambda x: str(x[0])):
         for h in lista:
             mas.setdefault(h, 'a #%s nyitott PR-ban' % pr)
-    if not mas:
-        return talalatok
     sajat = e26_helyorzo_definiciok(head_ref)
     uj_sajat = sajat - e26_helyorzo_definiciok(base_ref)
+    # a valodi 2026-11-30-i sorrend: eloszor egy arva HIVATKOZAS kerult a main-re, utana egy masik PR definialta a nevet;
+    # ezert az uj definicio neve nem szerepelhet a main-en sehol (a szamkiosztas azt is atirna)
+    for h in sorted(uj_sajat):
+        hely = e26_helyorzo_hasznalat(fo_ref or base_ref, h)
+        if hely:
+            talalatok.append(Talalat('E26', SZINT['E26'], hely[0][0], hely[0][1],
+                                     'a(z) %s helyőrzőt a PR új definícióval veszi fel, de a main-en már áll (%d helyen, pl. itt), '
+                                     'és a számkiosztás azt is átírná. %s' % (h, len(hely), E26_MAS_PR_UZENET)))
     for h in sorted(uj_sajat & set(mas)):
         talalatok.append(Talalat('E26', SZINT['E26'], '%s' % ('dontesek/uj/ vagy nyitott/uj/'), 0,
                                  'a(z) %s helyőrző %s is definiált. %s' % (h, mas[h], E26_MAS_PR_UZENET)))
@@ -1586,7 +1630,13 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
         if _E26_KIHAGY not in sor:
             for m in _E26_HELYORZO_BARMELY.finditer(sor[1:]):
                 h = m.group(0)
-                if h in mas and h not in sajat and (fajl, h) not in jelentett:
+                if h not in sajat and h not in mas and (fajl, h) not in jelentett                         and not e26_helyorzo_hasznalat(fo_ref or base_ref, h):
+                    jelentett.add((fajl, h))
+                    talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
+                                             'hivatkozás a(z) %s helyőrzőre, amelynek nincs definíciója (sem ebben a PR-ban, '
+                                             'sem a main-en): a számkiosztás egy későbbi, azonos nevű definícióhoz kötné. %s'
+                                             % (h, E26_MAS_PR_UZENET)))
+                elif h in mas and h not in sajat and (fajl, h) not in jelentett:
                     jelentett.add((fajl, h))
                     talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
                                              'hivatkozás a(z) %s helyőrzőre, amelyet csak %s definiál. %s'
@@ -1595,7 +1645,7 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
     return talalatok
 
 
-def e26_nyitott_prok_helyorzoi(sajat_pr, fo_ref='origin/main'):
+def e26_nyitott_prok_helyorzoi(sajat_pr, fo_ref='origin/main', sajat_ref=None):
     """CI-ben (GH_TOKEN, `gh`, teljes klon): a TOBBI nyitott PR uj dontes-/nyitott-fajljainak helyorzoi.
     Visszaad: ({pr_szam: [helyorzo]}, hiba_szoveg_vagy_None). A token a CI sajat tokenje (nem kerul a repoba)."""
     import json
@@ -1624,6 +1674,10 @@ def e26_nyitott_prok_helyorzoi(sajat_pr, fo_ref='origin/main'):
             alap = None
         if alap:
             defek -= e26_helyorzo_definiciok(alap)
+        if sajat_ref:   # egymasra epulo PR-ok: ami a sajat fejben is ugyanabban a fajlban all, az nem idegen
+            sajat_parok = e26_helyorzo_fajlok(sajat_ref)
+            reszek = {h for (f, h) in e26_helyorzo_fajlok(ref) if (f, h) not in sajat_parok}
+            defek &= reszek
         if defek:
             ki[n] = sorted(defek)
     return ki, None
@@ -1633,6 +1687,7 @@ def e26_vegleges_szam_agon(base_ref, head_ref, commit_uzenet='', esemeny='', fo_
     talalatok = []
     if not base_ref or not head_ref or esemeny == 'push':
         return talalatok
+    talalatok.extend(e26_helyorzo_utkozes(base_ref, head_ref, fo_ref, mas_prok))   # a szandekos jeloles ezt nem oldja
     if E26_SZANDEKOS.search(commit_uzenet or ''):
         return talalatok
 
@@ -1663,7 +1718,6 @@ def e26_vegleges_szam_agon(base_ref, head_ref, commit_uzenet='', esemeny='', fo_
         legnagyobb[kulcs] = max(szamok) if szamok else 0
 
     talalatok.extend(_e26_rossz_helyu_helyorzo_fajlok(base_ref, head_ref))
-    talalatok.extend(e26_helyorzo_utkozes(base_ref, head_ref, fo_ref, mas_prok))
     try:
         kimenet = subprocess.check_output(
             ['git', 'diff', '--unified=0', '%s..%s' % (base_ref, head_ref), '--', '*.md', '*.tsv'],

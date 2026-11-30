@@ -293,8 +293,19 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
     def test_kihagy_jeloles_es_nincs_mas_helyorzo(self):
         t = self._agak({'naplo.md': 'pelda DT-F0a <!-- szamkiosztas-kihagy -->\n'}, self.A_UJ)
         self.assertEqual(t, [])
-        t = self._agak({'naplo.md': 'l. DT-F0a\n'}, {'x.md': 'x\n'})
+        # a main-en mar allo (regi, arva) nevre hivatkozni nem uj hiba
+        t = self._agak({'naplo.md': 'l. DT-F0a\n'}, {'x.md': 'regi DT-F0a hivatkozas\n'})
         self.assertEqual(t, [])
+
+    def test_valodi_sorrend_arva_hivatkozas_a_mainen_utana_definicio(self):
+        # #904 -> #913: eloszor egy arva `DT-F0a` hivatkozas kerult a main-re, utana egy masik PR definialta a nevet
+        t = self._agak({'dontesek/uj/b-pr.md': '| DT-F0a | a masik PR dontese |\n'}, {'licenc.md': 'DT-F0a dontese szerint\n'})
+        self.assertTrue(any('a main-en már áll' in x.reszlet and x.fajl == 'licenc.md' for x in t), t)
+
+    def test_valodi_sorrend_uj_arva_hivatkozas_definicio_nelkul(self):
+        # #904: a PR hozzaadott soraban a `DT-F0a` sehol nincs definialva
+        t = self._agak({'licenc.md': 'DT-F0a dontese szerint\n'}, {'x.md': 'x\n'})
+        self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
 
 
 class KiosztasUtkozesTeszt(unittest.TestCase):

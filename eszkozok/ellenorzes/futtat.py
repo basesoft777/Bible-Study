@@ -405,7 +405,7 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
         except OSError:
             fo_ref = None
         if os.environ.get('E26_PR_SZAM'):
-            mas_prok, hiba = SZ.e26_nyitott_prok_helyorzoi(os.environ['E26_PR_SZAM'], fo_ref or 'origin/main')
+            mas_prok, hiba = SZ.e26_nyitott_prok_helyorzoi(os.environ['E26_PR_SZAM'], fo_ref or 'origin/main', diff_fej)
             if hiba:
                 e26_hiba.append(SZ.Talalat('E26', SZ.SZINT['E26'], '.github/workflows/ellenorzes.yml', 0,
                                            'A helyőrző-ütközés nem ellenőrizhető: %s.' % hiba))
