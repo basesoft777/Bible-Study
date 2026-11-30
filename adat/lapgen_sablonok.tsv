@@ -674,7 +674,7 @@ s8.olvasoi.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	-	8	uj
 s8.olvasoi.nincs.nyitott	Ez a szócikk nem mutat be eldöntött kapcsolatot más motívummal; {nyitott} kapcsolat megítélése még nyitott.	nyitott:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.lelet	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.lelet.nyitott	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}; további {nyitott} kapcsolat megítélése nyitott.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato, nyitott:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s8.motivum_db	{motivum}: {n} kapcsolat	motivum:motivum, n:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s8.motivum_db	{motivum}: {n} kapcsolat	motivum:lathato, n:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.tipus.mind	mind „{tipus}”	tipus:nev(motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.tipus.tobb	típus szerint: {tipusok|, }	tipusok:lista(nev:motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.kov.szomszedos	a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva	-	8	olvasoi_kovetkeztetes.kapcsolodo	-
@@ -691,7 +691,7 @@ s8.fejlec.indoklas	Indoklás	-	8	kapcsolodo_torzs	-
 s8.motivum	{nev}	nev:lathato	8	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 s8.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	-	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.nyitott	*Más motívumokkal való, még eldöntetlen kapcsolatok: {n} ({elemek|, }).*	n:szam, elemek:lista(lathato)	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s8.nyitott.elem	{motivum}: {n}	motivum:motivum, n:szam	8	kapcsolodo_torzs	-
+s8.nyitott.elem	{motivum}: {n}	motivum:lathato, n:szam	8	kapcsolodo_torzs	-
 s8.forras	*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*	-	8	adatres_keret (a proveniencia-sor olvasói alakja)	-
 cim.s9.osz	Ókori fordítások: Ószövetség	-	9	HATAS_OSZ	-
 cim.s9.usz	Ókori fordítások: Újszövetség	-	9	HATAS_USZ	-

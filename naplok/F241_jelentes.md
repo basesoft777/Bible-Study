@@ -291,3 +291,15 @@ Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakas
 **Modell.** `claude-opus-5-5` (kért: Opus).
 
 **Döntések:** D39–D43. **Kiadott lapra szóló javítás** (E1–E7, ISTENTISZT-001 és HAMART-001): a PR-leírás régi/új táblájában; a `lexikon/` alatti lapok nem változnak.
+
+## F241.5c — 3. gyökér, PR2 (O40, GK-02) és a MOTIVUM_ID (2026-11-30)
+
+*scope=F241.5c | forras=meres_m.py (KULSO_ATNEZES, `--alap` nélkül) a TEREMT-001 lexikon2-lapján (az ág + #820 + a két helyi kerülő); visszaeses_kapu.py mindhárom lapon; a #919 előtti main (b88b44c2) lexikon2-lapjai összevetésként | ts=2026-11-30*
+
+**Mért lelet.** A TEREMT-001 83 ellenőrzött tételéből **51 megszűnt / 32 maradt** (a PR2-vel az O40 is megszűnt). A MOTIVUM_ID javítása után a TEREMT-001 visszaesés-kapuja **RENDBEN**: egyik kategóriában sincs több találat, mint a kiadott lapon. A MOTIVUM_ID a másik két lapon is csökken (HAMART-001 6 → 2, ISTENTISZT-001 5 → 0).
+
+**A MOTIVUM_ID.** A 8. szakasz két összegzője (a kapcsolatok és a nyitott jelöltek motívumonként) a másik motívum azonosítóját írta; most az olvasói nevét (B02 `ui_cimke`), ahogy a táblázat. Kapu: `lapgen/motivum_id.py` a kész lapon (kiadásban BUKÁS, munkában figyelmeztetés, a D43 mintájára). A HAMART-001 két maradék találata („(TEREMT-002)”, 6. szakasz) a döntésnapló kézi indoklásából jön: B76 olvasói alak kell hozzá (új szöveg, az integrátoré).
+
+**Talált, nem e tételből:** a HAMART-001 és az ISTENTISZT-001 új generátoros lapja a kiadott laphoz képest a 218c PR1-e előtt is visszaesést mutat: HAMART-001 MINTA BUKÁS 0 → 1, MI_HANG BUKÁS 0 → 2; ISTENTISZT-001 ANGOL_SOR FIGY 1 → 2 (a #919 előtti main lapjain mérve ugyanígy). A záró listára.
+
+**Modell.** `claude-opus-5-5` (kért: Opus).
