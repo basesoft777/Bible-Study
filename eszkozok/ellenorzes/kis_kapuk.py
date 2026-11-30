@@ -173,18 +173,23 @@ def _brief_allapot(szoveg):
 
 
 DONTES_SOR = re.compile(r'^\|\s*(?:DT-?F?\d+[a-z]*)\s*\|')
-SZERKESZTOI = re.compile(r'szerkesztői\s+döntés', re.IGNORECASE)
+SZERKESZTOI = re.compile(r'szerkesztői\s+döntés(?!\s*\(az integrátor)', re.IGNORECASE)
 IDEZET = re.compile(r'„[^”]+”')
 
 
 def idezet_hibas(sor):
-    """K6: True, ha a döntéssor „szerkesztői döntés”-t mond, de nincs benne „…” idézet."""
-    return bool(DONTES_SOR.match(sor)) and bool(SZERKESZTOI.search(sor)) and not IDEZET.search(sor)
+    """K6: True, ha a döntéssor „szerkesztői döntés”-t mond, de a formula UTÁN nincs benne „…” idézet. Az integrátori
+    forrásformula („szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával)”) nem szerkesztői mondat."""
+    if not DONTES_SOR.match(sor):
+        return False
+    m = SZERKESZTOI.search(sor)
+    return bool(m) and not IDEZET.search(sor, m.end())
 
 
 def hozzaadott_dontessorok(bazis, fej, gyoker=None):
     """[(fájl, sor szövege)]: a `dontesek/uj/*.md` és a `DONTESEK.md` diffben hozzáadott döntéssorai."""
-    diff = git('diff', '-U0', '--no-color', bazis, fej, '--', 'DONTESEK.md', 'dontesek/uj', gyoker=gyoker)
+    diff = git('-c', 'core.quotePath=false', 'diff', '-U0', '--no-color', '--no-ext-diff',
+               '--src-prefix=a/', '--dst-prefix=b/', bazis, fej, '--', 'DONTESEK.md', 'dontesek/uj', gyoker=gyoker)
     ki, fajl = [], None
     for sor in diff.splitlines():
         if sor.startswith('+++ '):

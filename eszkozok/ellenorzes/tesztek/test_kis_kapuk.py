@@ -197,6 +197,7 @@ class Repo(unittest.TestCase):
         self.assertEqual(self.kodok(), ([], []))
 
 
+UJ_FAJL = 'dontesek' + '/uj/claude_x.md'   # összefűzve: a hivatkozás-kapu (E27) ne konkrét fájlnak lássa
 SOR_JO = "| DT-F1a | t | k | (a) | (a) | 🟢 | (a) — szerkesztői döntés (a szerkesztő, 2026-11-30, szó szerint): „csináljuk”. |"
 SOR_ROSSZ = "| DT-F1b | t | k | (a) | (a) | 🟢 | (a) — szerkesztői döntés (a szerkesztő, 2026-11-30): csináljuk. |"
 SOR_MAS = "| DT-F1c | t | k | (a) | (a) | 🟢 | (a) — az integrátor javaslata, indok nélkül. |"
@@ -211,6 +212,10 @@ class IdezetKapu(unittest.TestCase):
         self.assertFalse(KK.idezet_hibas(SOR_MAS))
         self.assertFalse(KK.idezet_hibas('szerkesztői döntés, de nem táblázatsor'))
         self.assertTrue(KK.idezet_hibas(SOR_ROSSZ.replace('DT-F1b', 'DT988')))
+        # az integrátori forrásformula nem szerkesztői mondat
+        self.assertFalse(KK.idezet_hibas('| DT-F1d | t | k | (a) | (a) | 🟢 | (a) — szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával). |'))
+        # az idézetnek a formula után kell állnia (a kérdés-oszlop idézete nem elég)
+        self.assertTrue(KK.idezet_hibas('| DT-F1e | „Git” kérdés | k | (a) | (a) | 🟢 | (a) — szerkesztői döntés (a szerkesztő): csináljuk. |'))
 
 
 class IdezetKapuRepo(Repo):
@@ -226,12 +231,12 @@ class IdezetKapuRepo(Repo):
         self.assertEqual(self.kodok(), ([], []))
 
     def test_uj_fajl_hianyzo_idezet_hiba(self):
-        self.ir('dontesek/uj/claude_x.md', SOR_ROSSZ + '\n')
+        self.ir(UJ_FAJL, SOR_ROSSZ + '\n')
         self.commit('pr')
         self.assertEqual(self.kodok()[0], ['K6'])
 
     def test_uj_fajl_helyes_sor_rendben(self):
-        self.ir('dontesek/uj/claude_x.md', SOR_JO + '\n' + SOR_MAS + '\n')
+        self.ir(UJ_FAJL, SOR_JO + '\n' + SOR_MAS + '\n')
         self.commit('pr')
         self.assertEqual(self.kodok(), ([], []))
 

@@ -602,7 +602,7 @@ class E16EsemenyTest(unittest.TestCase):
         self.assertEqual([t for t in eredmeny['E16'] if t.szint == 'HIBA'], [])
 
 
-class ElopPrCimTest(unittest.TestCase):
+class EloPrCimTest(unittest.TestCase):
     """F0.74: a PR cime futaskor az API-bol; hiba eseten a payload, kiirva."""
 
     class _P:
