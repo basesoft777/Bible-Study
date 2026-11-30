@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "9a9a5fb3"
+   "commit": "092412a2"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7527,6 +7527,54 @@
      "✅"
     ],
     "sor": 891,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT966",
+    "feladat": "BDB-kiadvány (a BDB-eladhatósági felmérés, #895; 2026-11-30)",
+    "kerdes": "Tisztázott-e a BDB digitális forrásának (Eliran Wong `DictBDB.json`) licence egy fizetős kiadványhoz?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 910,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT967",
+    "feladat": "BDB-kiadvány (#895; 2026-11-30)",
+    "kerdes": "Jelöljük-e a fizetős BDB-kiadványon, hogy a magyar szöveg gépi fordítás?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 911,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT968",
+    "feladat": "BDB-kiadvány (#895; 2026-11-30)",
+    "kerdes": "Milyen jogi formában adjuk el a kiadványt?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 912,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT969",
+    "feladat": "BDB-kiadvány (#895; 2026-11-30)",
+    "kerdes": "Javítjuk-e a BDB-ből kiesett arab és etióp szavakat (F240.L8; a felmérés közelítése: legalább 79 sor / 72 Strong, csonka olvasói szöveg)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 913,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
