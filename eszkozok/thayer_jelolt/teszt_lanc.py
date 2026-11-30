@@ -5,6 +5,7 @@ thayer_bemenet.py (betöltő), szolista.py (DT-F132h), thayer_kapuk.py (16_sigla
 (prompt, szakaszsorok, beírás ideiglenes másolaton). Futtatás: python eszkozok/thayer_jelolt/teszt_lanc.py
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -71,7 +72,14 @@ class Szolista(unittest.TestCase):
         self.assertTrue(all(k.startswith('G') and len(k) == 5 for k in g))
         self.assertIn('G0012', g)
         # DT476 / F152.14 (K1–K5 átvezetés): az ISTENTISZT-001-ből szándékosan kikerült a Róm 10:12, 10:14, 2Tim 2:22, 1Pét 1:17 hely, így 10 helyett 6
-        self.assertEqual(g['G1941'], 6)
+        # F7.D3 (2026-11-30): az elofordulasok.tsv azóta a végleges ISTENTISZT-001 (DT-F194j) helyeit tartja: a G1941 4 helyen áll
+        # (1Kor 1:2, ApCsel 2:21, ApCsel 22:16, Róm 10:13); az elvárás a fájl független számlálásából jön, nem rögzített szám
+        hely = set()
+        for r in szolista.tsv_dict(szolista.ELOFORDULASOK_UT):
+            if 'G1941' in re.split(r'[+\s,;]+', r.get('strong', '')):
+                hely.add(r.get('igehely', ''))
+        self.assertEqual(g['G1941'], len(hely))
+        self.assertEqual(len(hely), 4)
 
     def test_dinamikus_es_kihagyas(self):
         elof = os.path.join(self.tmp, 'e.tsv')
