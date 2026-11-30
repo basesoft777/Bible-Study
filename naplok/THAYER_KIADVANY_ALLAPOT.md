@@ -91,7 +91,7 @@ Csak a repó korábbi, nyilvános forrásokból készült felméréséből (`nap
 - **Saját közelítő mérés** (más mintával, ezért a számok kissé eltérnek): a magyar szövegben 791 Strong (zárójel 564, `[ET]` 240, „,;” 39, tapadás 1); **ugyanez az angol forrásban (`Thayer_teljes.tsv`) 783 Strong** (zárójel 556, `[ET]` 240, „,;” 39, tapadás 1). Átfedés: a `[ET]` és a „,;” mind a 279 esetben, a páratlan zárójel **545 / 564** esetben az angol forrásban is ott van; **csak 19 a fordítás hibája** (pl. a 218c-lista E1: G2564 sz7 elhagyott záró zárójele).
 - **Ami ebből másképp:** a BDB-nél a hibák egy része a DictBDB kieséseiből jött (L8, Sefaria-visszaállítás); a Thayernél a nyers jel szinte mind **a formázási réteg maradványa** (az `[ET]` a modul belső jele; a „,;” a forrás írásjel-maradéka). A javítás helye ezért a forrás-javítás tábla (`adat/thayer_forras_javitas.tsv`, ma 17 sor) és a magyar szakasz ugyanazon a helyen.
 - **Terv:** (1) a `[ET]` (240) és a „,;” gépi szabállyal, 0 USD, forrás- és fordítássor egyszerre, regresszió a 218c-kapuval; (2) a páratlan zárójel (566): eszköz besorolja (a forrásban is páratlan / csak a fordításban), a forrásbeli esetek javítása szakaszonként kézzel vagy kis Batch-körrel, a 19 fordításbeli eset kézzel; (3) a tapadás (4) kézzel. A BDB 888 szócikkje ugyanazzal az eszközzel megy (a BDB-állapotfájl „Fut” pontja).
-- **Javítás (F0.70, 2026-11-30; mérés: `eszkozok/nyersjel_meres.py`, proveniencia: `scope=BDB+Thayer | forras=eszkozok/nyersjel_meres.py | ts=2026-11-30`):** hibás szócikk **849 → 14** / 5 426; `[ET]` 239 → **0**, „,;” 122 → **0**, tapadás 4 → **0**; páratlan zárójel 566 → **14** (a forrásban is 13, csak a fordításban 1). A gépi szabályokkal (0 USD) az `[ET]`, a „,;” és a tapadás megy; a páratlan zárójelet Batch-kör javította (a modell csak a beszúrás/törlés helyét mondta, a gép ellenőrizte; nem emberi olvasat). A javítás az `adat/szotar_hu_javitas.tsv`-ben (B78) áll, a forrásszöveg változatlan; a 14 maradék listája: `naplok/F070_nyersjel_maradek.tsv`. Kapu: `eszkozok/lapgen/tesztek/teszt_nyersjel_meres.py`.
+- **Javítás (F0.70, 2026-11-30; mérés: `eszkozok/nyersjel_meres.py`, proveniencia: `scope=BDB+Thayer | forras=eszkozok/nyersjel_meres.py | ts=2026-11-30`):** hibás szócikk **849 → 15** / 5 426; `[ET]` 239 → **0**, „,;” 122 → **0**, tapadás 4 → **0**; páratlan zárójel 566 → **15** (a forrásban is 14, csak a fordításban 1). A gépi szabályokkal (0 USD) az `[ET]`, a „,;” és a tapadás megy; a páratlan zárójelet Batch-kör javította (a modell csak a beszúrás/törlés helyét mondta, a gép ellenőrizte; nem emberi olvasat). A javítás az `adat/szotar_hu_javitas.tsv`-ben (B78) áll, a forrásszöveg változatlan; a 15 maradék listája: `naplok/F070_nyersjel_maradek.tsv`. Kapu: `eszkozok/lapgen/tesztek/teszt_nyersjel_meres.py`.
 - **Munkaigény:** 6. pont.
 
 ### (e) Amit a mérés még mutat
@@ -106,7 +106,7 @@ Csak a repó korábbi, nyilvános forrásokból készült felméréséből (`nap
 
 ## 4/A. Fut
 
-- **218c nyersjel-kapu / F0.70:** a Thayer 849 → 14 hibás szócikk, a BDB 888 → 70; a maradék (páratlan zárójel) listája a `naplok/F070_nyersjel_maradek.tsv`-ben (4. (d)).
+- **218c nyersjel-kapu / F0.70:** a Thayer 849 → 15 hibás szócikk, a BDB 888 → 70; a maradék (páratlan zárójel) listája a `naplok/F070_nyersjel_maradek.tsv`-ben (4. (d)).
 - **A fordítás költségplafonja** (#917 után): a mért 112,59 USD + a lemondott duplikált adag; a 120 USD-s keret túllépése a szerkesztőé.
 
 ## 4/B. A szerkesztő szava a felmérés után (2026-11-30, szó szerint)

@@ -28,7 +28,7 @@ sys.path.insert(0, ESZKOZOK)
 
 TABLA = os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv')
 TETEL = 'F0.70'
-DONTES_REF = ('F0.70 DT-F0n (a szerkesztő kérése és kerete, 2026-11-30; az „[ET]” a D41 O65 mintája; a szabály '
+DONTES_REF = ('F0.70 (a szerkesztő kérése és kerete, 2026-11-30; az „[ET]” a D41 O65 mintája; a szabály '
               'gépi, 0 USD)')
 RX = re.compile(r'\s?\[ET\]|\s*(?:,\s*)+;(?:\s*;)*')
 _NYERS_RX = re.compile(r'\[ET\]|,\s*;')

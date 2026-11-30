@@ -361,7 +361,7 @@ def tabla_ir(uj):
     sorok = []
     for szt, st, kulcs, hibas, javitott, cid, indok, be, torol in uj:
         akcio = 'törölt felesleges zárójel' if torol else ('beszúrt záró „)”' if be == ')' else 'beszúrt nyitó „(”')
-        ind = 'páratlan zárójel (a forrásban is): %s; %s' % (akcio, indok.replace('\t', ' ').replace('\n', ' ')[:160])
+        ind = 'páratlan zárójel: %s; %s' % (akcio, indok.replace('\t', ' ').replace('\n', ' ')[:160])
         prov = 'manual | scope=F0.70 páratlan zárójel | forras=eszkozok/nyersjel_zarojel.py (%s, %s) | ts=%s' % (
             cid, MODELL, ts)
         sorok.append('\t'.join((szt, st, kulcs, hibas, javitott, J.TETEL, ind, ref, prov)))
