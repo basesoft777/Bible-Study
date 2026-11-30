@@ -19,7 +19,7 @@ concurrency:
 
 
 jobs:
-  # E2-E37 + F217 (jelentessel, artefaktummal) + F218 hash-or + F216 egyezes; a jelentes-fajlokat az ellenorzes osszegzo job kommentezi
+  # E2-E37 + F217 (jelentessel, artefaktummal) + F218 hash-or + E41 + F216 egyezes; a jelentes-fajlokat az ellenorzes osszegzo job kommentezi
   e2_e37:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -31,7 +31,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -158,6 +157,21 @@ jobs:
           K1=$?
           if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA"; exit 1; fi
 
+      # F200.7 (N-F200d, DT-F200e; a felhasznalo: "ez menjen most"): a proza-allitas kapu gatlo. Az ELTÉR-sor (gepi iteleet) HIBA
+      # az uj formaju kezi forrasokon (motivumok/<ID>.md); a regi formaju forras kimarad, a kimenet kimondja. A kezi lista
+      # (jelzes) es a "kezi" sorok jelentes marad. A merese es oka: naplok/F200_HIBA_SZINT_MERES.md.
+      - name: E41 Proza-allitas kapu (ELTER = HIBA, F200.7)
+        if: always()
+        run: |
+          set +e
+          python eszkozok/proza_allitas.py --kapu > proza_allitas_kapu.md
+          K1=$?
+          {
+            echo "## Proza-allitas kapu (E41: $K1)"
+            echo ""
+            head -c 400000 proza_allitas_kapu.md
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ $K1 -ne 0 ]; then head -c 20000 proza_allitas_kapu.md; echo "E41 HIBA"; exit 1; fi
 
   # E1 (eszkozok/ellenoriz.py --study) -- a friss generalt nezeten
   e1:
@@ -169,10 +183,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
-          # a blobokat a diff es a `git show` igeny szerint tolti le
+          # teljes torteneth kell (merge-base, `git log`, a szamkiosztas-kereses az egesz HEAD-torteneten fut)
           fetch-depth: 0
-          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -229,7 +241,7 @@ jobs:
           if-no-files-found: ignore
 
 
-  # E38-E39 gyokerok-kapuk es E41 proza-allitas kapu -- a friss generalt nezeten
+  # E38-E39 gyokerok-kapuk -- a friss generalt nezeten
   gyokerok:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -237,10 +249,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
-          # a blobokat a diff es a `git show` igeny szerint tolti le
+          # teljes torteneth kell (merge-base, `git log`, a szamkiosztas-kereses az egesz HEAD-torteneten fut)
           fetch-depth: 0
-          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -287,24 +297,9 @@ jobs:
           if [ $K1 -ne 0 ] || [ $K2 -ne 0 ]; then head -c 20000 kovetelmeny_kapu.md; head -c 20000 allitas_adat.md; fi
           if [ $K1 -ne 0 ] || [ $K2 -ne 0 ]; then echo "E38/E39 HIBA (kovetelmeny: $K1, allitas-adat: $K2)"; exit 1; fi
 
-      # F200.7 (N-F200d, DT-F200e; a felhasznalo: "ez menjen most"): a proza-allitas kapu gatlo. Az ELTÉR-sor (gepi iteleet) HIBA
-      # az uj formaju kezi forrasokon (motivumok/<ID>.md); a regi formaju forras kimarad, a kimenet kimondja. A kezi lista
-      # (jelzes) es a "kezi" sorok jelentes marad. A merese es oka: naplok/F200_HIBA_SZINT_MERES.md.
-      - name: E41 Proza-allitas kapu (ELTER = HIBA, F200.7)
-        if: always()
-        run: |
-          set +e
-          python eszkozok/proza_allitas.py --kapu > proza_allitas_kapu.md
-          K1=$?
-          {
-            echo "## Proza-allitas kapu (E41: $K1)"
-            echo ""
-            head -c 400000 proza_allitas_kapu.md
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ $K1 -ne 0 ]; then head -c 20000 proza_allitas_kapu.md; echo "E41 HIBA"; exit 1; fi
 
 
-  # a szabalyok tesztjei, 1/2 (a friss generalt nezeten, mint a regi egyetlen jobban)
+  # a szabalyok tesztjei, 1/2 (a test_szabalyok.py egyedul ~100 mp; a tesztek a commitolt allapoton futnak, F217-et nem igenylik: l. a E29/E38/E39/E1 lemezt olvaso kapuk listajat)
   tesztek_1:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -314,10 +309,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
-          # a blobokat a diff es a `git show` igeny szerint tolti le
+          # teljes torteneth kell (merge-base, `git log`, a szamkiosztas-kereses az egesz HEAD-torteneten fut)
           fetch-depth: 0
-          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -328,20 +321,6 @@ jobs:
         id: diff
         uses: ./.github/actions/diff
 
-      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
-      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
-      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
-        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
-        env:
-          DIFF_ALAP: ${{ steps.diff.outputs.base }}
-          DIFF_FEJ: ${{ steps.diff.outputs.head }}
-        run: |
-          if [ -n "$DIFF_ALAP" ]; then
-            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
-          else
-            : > pr_modositott.txt
-          fi
-          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
 
       # F37 T3: a szabalyok pozitiv/negativ tesztjei (E2-E29, F37 tanulmany-szabalyok)
       - name: Szabaly-tesztek (1/2)
@@ -351,21 +330,7 @@ jobs:
           set +e
           python eszkozok/ellenorzes/tesztek/test_szabalyok.py
           K1=$?
-          python eszkozok/ellenorzes/tesztek/test_tanulmany.py
-          K2=$?
-          # DT-F174a: az ellenoriz.py 31. szabalya (adat nelkuli szerkezeti blokk) es a generator opcionalis rese
-          python eszkozok/teszt_ellenoriz_31.py
-          K3=$?
-          # F123.KIADVEG: az ellenoriz.py 32. szabalya (olvasoi kapu a kiadott lapokon)
-          python eszkozok/teszt_ellenoriz_32.py
-          K4=$?
-          # F123.TUD1B: az ellenoriz.py 33. szabalya (az osszesito jeloltsor versszama) es az 1/b. versszam-mondat
-          python eszkozok/teszt_ellenoriz_33.py
-          K5=$?
-          # F168: az ellenoriz.py 35. szabalya (kozlemeny-hivatkozasok a lapon) es a kolofon kozlemeny-szovege
-          python eszkozok/teszt_ellenoriz_35.py
-          K6=$?
-          if [ "$K1" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          if [ "$K1" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
@@ -380,10 +345,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
-          # a blobokat a diff es a `git show` igeny szerint tolti le
+          # teljes torteneth kell (merge-base, `git log`, a szamkiosztas-kereses az egesz HEAD-torteneten fut)
           fetch-depth: 0
-          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -394,20 +357,6 @@ jobs:
         id: diff
         uses: ./.github/actions/diff
 
-      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
-      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
-      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
-        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
-        env:
-          DIFF_ALAP: ${{ steps.diff.outputs.base }}
-          DIFF_FEJ: ${{ steps.diff.outputs.head }}
-        run: |
-          if [ -n "$DIFF_ALAP" ]; then
-            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
-          else
-            : > pr_modositott.txt
-          fi
-          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
 
       # F37 T3: a szabalyok pozitiv/negativ tesztjei (tovabbi tesztek)
       - name: Szabaly-tesztek (2/2)
@@ -415,6 +364,20 @@ jobs:
         if: always()
         run: |
           set +e
+          python eszkozok/ellenorzes/tesztek/test_tanulmany.py
+          K2=$?
+          # DT-F174a: az ellenoriz.py 31. szabalya (adat nelkuli szerkezeti blokk) es a generator opcionalis rese
+          python eszkozok/teszt_ellenoriz_31.py
+          K3=$?
+          # F123.KIADVEG: az ellenoriz.py 32. szabalya (olvasoi kapu a kiadott lapokon)
+          python eszkozok/teszt_ellenoriz_32.py
+          K4=$?
+          # F123.TUD1B: az ellenoriz.py 33. szabalya (az osszesito jeloltsor versszama) es az 1/b. versszam-mondat
+          python eszkozok/teszt_ellenoriz_33.py
+          K5=$?
+          # F168: az ellenoriz.py 35. szabalya (kozlemeny-hivatkozasok a lapon) es a kolofon kozlemeny-szovege
+          python eszkozok/teszt_ellenoriz_35.py
+          K6=$?
           # F196: az allitas-adat kapu es a kovetelmenylista-kapu tesztjei (a kapuk maguk jelentes modban futnak, fent)
           python eszkozok/teszt_gyokerok_kapuk.py
           K7=$?
@@ -449,7 +412,7 @@ jobs:
           # F241.5b (218c 1. gyokere): a sablontabla tartos kapuja (parameterhelyek, belso szo, ONREF, keszitoi szo)
           python eszkozok/lapgen/tesztek/teszt_sablontabla.py
           K18=$?
-          if [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          if [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
