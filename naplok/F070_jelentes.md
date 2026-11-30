@@ -69,3 +69,5 @@ BDB 70 (forrásban is 62, csak a fordításban 8), Thayer 15 (14 / 1). A lista a
 5. **`DT-F0n` helyőrző** csak a `dontesek/uj/` fájlban áll; a táblasorok `dontes_ref`-je „F0.70 (a szerkesztő kérése és kerete, 2026-11-30 …)”, az E32-kapu elkerülésére.
 6. **Modellnév:** a Batch-sorok provenienciájában a `claude-sonnet-5-5` áll; a begyűjtött 1 748 válasz `model` mezője mind `claude-sonnet-5-5`, tehát egyezik.
 7. **Maradék gazdája:** nyitott tétel `N-F0n` (a `nyitott/uj/` fájlban).
+
+8. **Olvasó-teszt (ismert, nem ebből a diffből):** a `teszt_pilot_aranymintaval` két bukása (H0398 „arab […]”, 202 != 201) a main-en helyben is megvan, a CI-ben zöld; valószínűleg a régi helyi olvasó-adatbázis (az IRÁNY 2. szálának „három olvasó-teszt mérése friss adatbázison” tétele rendezi). Az integrátor döntése: nem akadály.
