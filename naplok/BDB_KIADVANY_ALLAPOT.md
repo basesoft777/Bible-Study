@@ -1,0 +1,71 @@
+# A BDB-kiadvány — állás, a szerkesztő szavai, nyitott döntések
+
+*Élő állapotfájl; gazdája az integrátor (bármelyik). Indult 2026-11-30, az integrátor local_2802426e. A szerkesztő kérése (2026-11-30): „a bdb -val kapcsolatos felmérés is maradjon meg valahol ha ez az integrátor megszünne”. Az `IRANY.md` „Bevétel” sora ide mutat. Frissítés: minden új szerkesztői szó és döntés ugyanabban a menetben ide kerül.*
+
+## 1. A cél
+
+A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés nem baj, Mit értékesithetünk most? Szerkesztett bdb-t?”
+
+## 2. A felmérések (a repóban)
+
+| Fájl | PR | Mit mond |
+|---|---|---|
+| `naplok/BDB_ELADHATOSAG_FELMERES_2026-11-30.md` | #895 | A magyar BDB 8 099 Strong-száma mind lefordítva (29 902 sor); négy akadály: licenc, L7, L8, gépi fordítás; méret kb. 2 030 A4 / 3 600 A5 oldal; 6. pont: angol, könyvenkénti szelet. |
+| `naplok/BDB_KIADVANY_TOBBLET_2026-11-30.md` | #900 | Könyvenkénti BDB-szelet ma nincs; a 17% tagolatlan sor a BDB saját tagolatlansága (nincs mit javítani); a verssorrendes, ritka szavas (< 50) kötetben a mai adat a vers-szavak 93–97%-ához pontos jelentéspontot ad (Jónás 20 A5 oldal, szöveggel 27; Zsoltárok 368 / 591); a versszintű LXX-párok 89,8%-a zaj (a Macula szóillesztése kell); 15 ötletes rangsor; kirakat-jelöltek. A #895 Jónás-becslése (82 oldal) túl optimista volt. |
+| `naplok/TARHELY_ELOFIZETES_VPS_NELKUL_2026-11-30.md` | #902 | Tárhely és előfizetés VPS nélkül; a szerkesztő döntése után a VPS marad (lent). |
+
+## 3. Eldöntve (a szerkesztő szava szó szerint)
+
+| Döntés | Szám | A szerkesztő szava |
+|---|---|---|
+| A BDB közkincs, a Wong-féle digitális réteg nem szerkesztett anyag: a licenc tisztázott | DT966 | „Szerintem a BDB közkincs. Ezért a licensu tisztázot. A wong teljesebb de az sem plusz betoldás. Tehát nem szerkesztett anyag.” |
+| A gépi fordítást a kiadványon nem jelöljük | DT967 | „nem kell jelölni” |
+| Mellékállású egyéni vállalkozás, saját könyveléssel | DT968 | „mellékállás”; „mellékállásban nincs plusz költség ha a könyvelés magam végzem” |
+| A kiesett arab/etióp (és más sémi) szavak javítása most | DT969 | „javitsuk” |
+| Angol kiadvány is, olvasóbarát szeleteléssel | — (irány) | „szerintem angolnak is van alapja , olvasóbarát szeleteléssel” |
+| A rangsor két tengelye; előny a meglévő munkára épülőnek | — (irány) | „értéknövelés szerint rendezzük majd őket / de munkaigény szerint is - előnyben az ami már meglévő elvégzet munkára épül.” |
+| Külön digitális termék és az olvasó kiegészíti egymást | — (irány) | „persze lehet külön digitális termék / csak az interaktivitás elvész - de az előny jobban mutat / amit az olvasó adhat” |
+| A kirakat NEM a szó-lap; kiindulás a szakasz-nézet | DT971 (e fájl ága) | „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „igen, ilyesmire gondoltam, de jöhet más terv , de biztós nem a szó nézet a kirakat” |
+| A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT972 (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
+| A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | DT974 | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
+| A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT976 (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
+
+## 4. Fut
+
+- **F240.L8** (session local_22ec8a64, ág `claude/f240-l8-*`): a DictBDB.json-ból minden arab, szír és etióp írás hiányzik — 3 742 előfordulás 2 277 szócikkben, a magyarban 1 025 sor árva írásjellel; további 163 hely (arámi, szamaritánus, perzsa, mandeus, újszír). Integrátori döntés: most jelölő („arab […]”) gépi kapuval; utána visszaállítás a Sefariából, előbb 20 szócikkes pilot (elérés, illeszthetőség, költség). Ugyanitt a licencek.tsv BDB-sora a DT966 szerint.
+- **F240.L8 állapota:** PR #904 — angolul 3 627 jelöletlen hely → 0, a magyarban 918 árva írásjeles sor → 0; a kiadott HAMART-001 lapon lapjavításként (integrátori döntés, D3), a régi/új sor a szerkesztő végső átnézésére.
+- **Kész:** #902 (tárhely és előfizetés; VPS marad; Revolut Business: 1% + 80 Ft, van előfizetés-API, de egyéni vállalkozó Business-fiókja kérdéses; a Pro fiók a 11-04-i jegyzet szerint nem terhel automatikusan), #905 (a teljes kötet oldalszáma: Jónás 100 A5, Zsoltárok 1 068 egyszeri bejegyzéssel).
+
+## 5. Nyitott döntések (a szerkesztőé) és az integrátor javaslata
+
+A #900 11 pontja (a teljes szöveg a fájl végén):
+
+| # | Kérdés | Javaslat |
+|---|---|---|
+| 1 | Első termék | A teljes kötet a termék (DT976); nyitott: melyik könyv és nyelv elsőként — javaslat: magyar Jónás (kb. 100 A5) |
+| 2 | Kirakat | Szakasz-nézet, Jónás 1 ingyenes mintaoldal (a DT971 szerint) |
+| 3 | Statikus csomag vagy olvasó | Az olvasó része, a sorrend szerint (DT972) |
+| 4 | Ritka-szó küszöb | 50 |
+| 5 | Bibliaszöveg a kötetben | Magyarban héber + Károli; angolban BSB (CC0) a KJV helyett |
+| 6 | Ismétlés | ELDÖNTVE (DT976): köztes — teljes bejegyzés egyszer, a későbbi fejezetekben rövid visszautaló sor |
+| 7 | Közelítő bejegyzés | Igen, jelölve |
+| 8 | „Minden előfordulás jelentésponthoz” (110–150 USD) | A kötethez nem; a kirakat építésekor 1–2 USD-s próba |
+| 9 | További ötletek | Héber alapszókincs (300 szó, kb. 180 A5) elsőként |
+| 10 | Intézményi licenc | Az első termék után |
+| 11 | Magyar versenytárs (Egeresi 2022) | Könyvtári adatból, külső megkeresés nélkül |
+
+A #902 nyitott pontjai (a VPS-döntés után): fizetés közvetlenül (Stripe) vagy viszonteladóval; belépés módja; számlázó (Számlázz.hu / Billingo); induló ár; a Revolut Business szerepe.
+
+## 6. Munkaigény session-időben
+
+*A szerkesztő (2026-11-30): „ismét 13  nap / ha ezt egy session pár óra alatt elvégzi ne igy becsülj”. A régi, munkanapos becslés a #895/#900 fájlokban marad; itt session-idő áll, az emberi idő külön.*
+
+| Munka | Session-idő | Emberi idő |
+|---|---|---|
+| Verssorrendes generátor (a teljes kötethez) | 1 session, kb. 5 óra (#905, ×1,7-tel) | – |
+| PDF/EPUB-szedés (héber jobbról balra, betűkészlet), egyszer | 2–3 session (#905: kb. 14 óra ×1,7-tel); az integrátor szerint kevesebb | – |
+| Utána könyvenként | kb. 1 óra | mintaolvasás kb. 2 óra (a szerkesztő) |
+| LXX jelentéspontonként (Macula) | kevesebb mint 1 session | – |
+| Héber alapszókincs (300 szó) | kevesebb mint 1 session | átnézés kb. 1–2 nap |
+
+A teljes kötet méretei (#905, A5, szöveg nélkül / héber + Károli szöveggel): Jónás 100 / 107; Zsoltárok 1 068 / 1 290 (egyszeri bejegyzéssel; a köztes ismétlés ennél kicsit több). Károli-pár a kötet héber szavainak 97,8–99%-ánál; LXX a bejegyzések 55–72%-ánál.
