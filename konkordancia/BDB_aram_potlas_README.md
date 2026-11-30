@@ -5,7 +5,7 @@ Feladat: #66 (`F66_BDB_ARAM_POTLAS_BRIEF.md`); döntés: DT40 (az elvetett arám
 ## Forrás és szabály
 
 - **Forrás:** a `konkordancia/BDB_strong_alias_elvetett.tsv` 173 arámi (`nyelv=aram`) sora (a #57 kimenete; csak olvasva), és a hozzájuk tartozó szócikkek a `konkordancia/lexikonok_nyers/BDB.lexicon`-ból (`Topic=BDB<n>`; BDB9264–BDB10020). A lemma-ellenőrzéshez: `konkordancia/OSHL_lexikalis_index.tsv`.
-- **Licenc:** ugyanaz a BDB-kiadás, mint a `BDB_teljes_unabridged.tsv`-é (közkincs, a státusz a repóban „tisztázatlan”; `adat/licencek.tsv` `BDB` és `lexikonok_nyers` sora). Új licencsor nem kellett.
+- **Licenc:** ugyanaz a BDB-kiadás, mint a `BDB_teljes_unabridged.tsv`-é (közkincs, a `BDB` sor szerint tisztázott, DT-F0a, 2026-11-30; korábban „tisztázatlan”; `adat/licencek.tsv` `BDB` és `lexikonok_nyers` sora). Új licencsor nem kellett.
 - **Előállítás:** `python eszkozok/bdb_aram_potlas.py --m1` (a `--m0` a felmérést, a `--szurop` a szúrópróba-kivonatot adja). A `Teljes_szocikk` ugyanazzal a HTML-tisztítással készül, mint a `_convert_bdb.py`-ban, a #57 stílusigazításával (`bdb_strong_potlas.py`), és ugyanaz a fej áll az elején, mint a fő tábla soraiban: `H<n>. <egyszerűsített átírás> <szöveg>` (átírás: az OSHL `atiras` mezőjéből, a #57 `egyszerusitett_atiras` szabályával).
 - Csak a BDB.lexicon **saját szócikkének** szövege kerül a sorba. Ami nem állítható elő egyértelműen, jelölt marad (CLAUDE.md 3. szabály); azok `Teljes_szocikk` mezője üres, vagy a `csonk` esetén jelölt szöveg.
 - Oszlopok: `Strong_padded`, `bdb_id`, `cimszo`, `oshl_lemma`, `allapot`, `indok`, `Teljes_szocikk`, `proveniencia`. Olvasás `split('\t')`-tel (nem `csv`).

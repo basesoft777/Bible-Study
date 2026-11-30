@@ -11,7 +11,7 @@
 - **Digitalizálás:** Tim Morton (Bible Analyzer) eredeti transzkripciója, BibleHub
   adataival kereszt-ellenőrizve; Eliran Wong JSON-formázása
 - **Licenc:** közkincs (public domain) — az eredeti BDB szövege és annak digitalizált
-  átirata is közkincs; **a státusz a repóban „tisztázatlan”** (`adat/licencek.tsv`: a `BDB` sor 7. és a `lexikonok_nyers` sor 43. sora; a forrásrepó README-jének állítása nem független igazolás). Ugyanez áll a `konkordancia/lexikonok_nyers/BDB.lexicon`-ra, amelyből az F57 pótlása készült.
+  átirata is közkincs; **a státusz a repóban `kozkincs`, tisztázott** (DT-F0a, szerkesztői döntés, 2026-11-30: a digitális réteg nem szerkesztett anyag; `adat/licencek.tsv` `BDB` sora; korábban „tisztázatlan”, mert a forrásrepó README-jének állítása nem független igazolás; a `lexikonok_nyers` gyűjtősor a többi modul miatt marad tisztázatlan). A `konkordancia/lexikonok_nyers/BDB.lexicon` (ugyanez a BDB-kiadás, ebből készült az F57 pótlása) ugyanígy közkincs.
 - **SHA-256** (`konkordancia/BDB_teljes_unabridged.tsv`, K7, F05b):
   `d4b15b2faea6a0f0f12a701c3905d10850c6877e138344a60f4dca3e9b6a7794` (aktuális: F72 utáni állapot, +6 arámi pótolt sor a végén, l. „Arámi beemelés (F72)”; előzmény, az F57 utáni állapot (+3 pótolt sor, l. „Pótlás”):
   `40d96e57b491457a712a0fc45ed84022a1d3929f480495472a11f66a445f3cf6`; előzmény, az F57 előtti F46-os állapot:
@@ -166,7 +166,7 @@ A forrás a „ψ” jelet több száz helyen az előző könyvnévre oldotta fe
 
 ## Pótlás (F57, 2026.10.05): Strong-címke nélküli szócikkek
 
-**Mi történt.** A `DictBDB.json`-ból készült tábla minden szócikkhez egyetlen Strong-kulcsot ad. A BDB-azonosító szerint kulcsolt `konkordancia/lexikonok_nyers/BDB.lexicon` (ugyanaz a BDB-kiadás; a licencstátusz „tisztázatlan”, l. fent; új licencsor nem kellett) két osztályban mutatott eltérést (felmérés: `naplok/BDB_STRONG_POTLAS_M0.md`).
+**Mi történt.** A `DictBDB.json`-ból készült tábla minden szócikkhez egyetlen Strong-kulcsot ad. A BDB-azonosító szerint kulcsolt `konkordancia/lexikonok_nyers/BDB.lexicon` (ugyanaz a BDB-kiadás; a licencstátusz a `BDB` sor szerint tisztázott közkincs, DT-F0a, l. fent; új licencsor nem kellett) két osztályban mutatott eltérést (felmérés: `naplok/BDB_STRONG_POTLAS_M0.md`).
 
 **1. Címke nélküli szócikkek (a tábla +3 sora).** A BDB.lexicon 846 szócikkének fejlécében nincs Strong-címke. A párosítás szabálya (`naplok/BDB_STRONG_POTLAS_M1.md` 1. szakasz; `eszkozok/bdb_strong_potlas.py`): az OSHL-lemma és a BDB-címszó normalizált alakja egyezik (holem-waw egységesítve, kantilláció és meteg nélkül, magánhangzók megmaradnak); homonímiánál a glossza dönt, különben jelölt; ha a szócikknek van címkéje, vagy a Strongnak van sora a táblában, nem párosítható. Eredmény: 3 `egyertelmu`, 0 `tobb_jelolt`, 843 `nincs_par` (`konkordancia/BDB_strong_potlas.tsv`, minden sorban `indok` és proveniencia). A felhasználó a 3 párt jóváhagyta (DT-F57a, 2026-10-05): **H4725, H4123, H0747**. Ezek a sorok a tábla **végére** kerültek; a meglévő 8090 sor (és a fejléc) bájtra azonos (az `--m2` az írás előtt és után ellenőrzi). A sor fejében az átírás a meglévő sorok egyszerűsített, nem diakritikus átírását követi (K3 stílusegyezés): az OSHL `atiras` mezőjéből szabállyal származtatva (`egyszerusitett_atiras`): š → sh, az aleph/ajin jele (ʾ, ʿ) és minden kombináló diakritika (hosszúságjel, circumflex, breve, pont) elhagyva; **köznévnél kisbetű** (māqôm → `maqom`, mahătallôt → `mahatallot`), **tulajdonnévnél nagy kezdőbetű** (a meglévő tulajdonnév-fejek is nagybetűsek: Aryowk, Moab; ʾărîsay → `Arisay`; tulajdonnév: a BDB-szócikk szófaja „proper name”). A szöveg a BDB.lexicon HTML-jéből a `_convert_bdb.py` tisztításával készült, és a meglévő sorok stílusához igazítva (DT-F57c, ellenőri 2. tétel): a könyvnevek a meglévő alakok (1Kgs → 1Kin, 2Kgs → 2Kin, Ps → Psa, Hos → Hosea, Mic → Micah, Nah → Nahum, Esth → Est), nincs szóköz írásjel előtt, „(” és „^” után.
 
@@ -188,3 +188,14 @@ A forrás a „ψ” jelet több száz helyen az előző könyvnévre oldotta fe
 - Jelölt marad: H0004, H3769, H5013. A `BDB_strong_alias_elvetett.tsv` változatlan.
 
 **FIGYELEM.** A `bdb_strong_potlas.py --alias` a `BDB_strong_alias.tsv`-t és a `BDB_strong_alias_elvetett.tsv`-t **nulláról újragenerálja**, ezért újrafuttatva **letörölné a 164 új arámi alias-sort**. Amíg a szkript nem őrzi meg őket (N-F72a, nyitott tétel), az `--alias` futtatása után a `bdb_aram_beemeles.py --m2 --jovahagyva` újra kell hogy fusson (a szkript idempotens: a saját, `bdb_aram_beemeles.py` proveniencia-jelű sorokat újraépíti, a fő táblában a 6 sor már meglévő voltát felismeri).
+
+## Kiesett rokon nyelvi szavak jelölése (F240.L8, 2026-11-30; L8-D1)
+
+A BDB az arab, etióp és szír rokon szavakat saját írásukkal közli. A digitális forrásban (`DictBDB.json`) ezek a szavak
+**nincsenek meg**: a három írás Unicode-blokkjában egyetlen karakter sincs, a nyelvnév és a mögötte álló írásjel vagy glossza
+viszont megmaradt („Arabic , , ,”, „Arabic be inhabited”). A konverzió nem hibás, a hiány a forrásé. A szöveg a kiesett szó
+helyén `[…]` jelölőt kap („Ethiopic […] Arabic […];”, „Arabic […] be inhabited”); nincs jelölő, ahol héber betűs szó
+követi a nyelvnevet, ahol szóköz nélküli írásjel (nyelvfelsorolás: „Arabic, Aramaic”), és a jelzői vagy hivatkozó
+szerkezetekben („Ethiopic usage”, „in Arabic with the subjunctive”). A szabály és a mérés: `eszkozok/bdb_rokon_kieses.py`;
+a csere-napló: `naplok/LXXBDB_rokon_kieses_csere.tsv`; a magyar fordítás ugyanígy jelölt; kapu: `ellenoriz.py` 50. szabály.
+A szavak visszaállítása a Sefaria BDB-jéből külön tétel (N-F240c, a BDB-kiadvány előtt).

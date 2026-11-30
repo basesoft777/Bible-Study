@@ -12,6 +12,8 @@ __pycache__/
 !.claude/agents/
 !.claude/commands/
 !.claude/launch.json
+# F0.64: a kontextus-kapu hookja minden sessionre (a settings.local.json tovabbra sem verziozott)
+!.claude/settings.json
 
 # CREMER_OCR_BRIEF.md O0.1 -- archive.org nyers fajlok (kb. 1.85 GB), nem verziozzuk;
 # a SHA-256-ok a konkordancia/README.md-ben

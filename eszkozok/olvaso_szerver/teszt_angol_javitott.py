@@ -91,10 +91,15 @@ class TestAngolAdatbazis(unittest.TestCase):
         self.assertNotIn('Kt 2Sam 25:18', t)
 
     def test_bdb_hivatkozas_javitasok_az_angol_szovegben(self):
-        """Mind a 269 Strongon (F240 L3: +11 a kettőzött könyvszó törlésével; F240.L7: +11 a könyvfeloldás javításával): az angol szöveg könyvrövidítés-sora a javított nézetével egyezik (a szakasz-összefűzés szóköz-
+        """Mind a 271 Strongon (F240 L3: +11 a kettőzött könyvszó törlésével; F240.L7: +11 a könyvfeloldás javításával): az angol szöveg könyvrövidítés-sora a javított nézetével egyezik (a szakasz-összefűzés szóköz-
         zaját leszámítva), a nyers JSON-szakaszokétól viszont eltér."""
         import szakasz_bemenet
         tab, jav = szakasz_bemenet._betolt()
+        # F240.L8: a kiesett rokon nyelvi szó jelölője („[…]”) is `hivatkozas` sor, de könyvrövidítést nem érint; itt csak a
+        # hivatkozás-javítások Strongjai számítanak
+        l8 = {st for st, v in jav.items() if any('F240.L8' in d['indok'] for d in v)}
+        jav = {st: v for st, v in jav.items() if any('F240.L8' not in d['indok'] for d in v)}
+        self.assertGreater(len(l8), 2000)
         eltero_javitott = eltero_nyers = 0
         for strong in jav:
             en = collections.Counter(_KONYV.findall(q.bdb_angol(self.con, strong)))
@@ -102,7 +107,7 @@ class TestAngolAdatbazis(unittest.TestCase):
             nyers = collections.Counter(_KONYV.findall(' '.join(x['szoveg'] for x in tab[strong])))
             eltero_javitott += en != javitott
             eltero_nyers += en != nyers
-        self.assertEqual(len(jav), 269)
+        self.assertEqual(len(jav), 271)   # F240.L8: a main (bf193740) javítótáblája 271-et ad (az L7 javítókörének +2-je)
         self.assertLessEqual(eltero_javitott, 2, 'a javított nézettől eltérő Strong (tokenhatár-zaj legfeljebb 1-2)')
         self.assertGreater(eltero_nyers, 200, 'a nyers nézettől a javítandó Strongok többségében el kell térnie')
 

@@ -262,6 +262,20 @@ def _strong_pad(st):
     return 'H%04d%s' % (int(m.group(1)), m.group(2)) if m else st
 
 
+def _jelolo_nelkul(t, jelolo=' […]'):
+    """(a szöveg a F240.L8 jelölői nélkül, térkép: a tiszta szöveg pozíciója → az eredeti pozíció; a hossz+1 elemű lista)."""
+    tiszta, terkep, i = [], [], 0
+    while i < len(t):
+        if t.startswith(jelolo, i):
+            i += len(jelolo)
+            continue
+        tiszta.append(t[i])
+        terkep.append(i)
+        i += 1
+    terkep.append(len(t))
+    return ''.join(tiszta), terkep
+
+
 class HivatkozottVers:
     def __init__(self, bdb_ut, vj_ut, lapit):
         self.flat = {}
@@ -281,7 +295,8 @@ class HivatkozottVers:
 
     @staticmethod
     def _rx(szoveg):
-        return r'\s*'.join(re.escape(x) for x in szoveg.split()) if szoveg.strip() else ''
+        # F240.L8: a különálló vessző (a kiesett rokon nyelvi szavak közötti „, ,”) a TSV-ben a jelölőbe olvadhatott
+        return r'\s*'.join(',?' if x == ',' else re.escape(x) for x in szoveg.split()) if szoveg.strip() else ''
 
     def vers(self, strong, szoveg, poz, alak):
         """A `szoveg` `poz` helyén álló `alak` után hivatkozott vers Károli-kulcsa, vagy None."""
@@ -290,9 +305,16 @@ class HivatkozottVers:
         if not flat:
             return None
         e = poz + len(alak)
-        rx = re.compile(self._rx(szoveg[max(0, poz - 30):poz]) + r'\s*(' + re.escape(alak) + r')\s*' +
-                        self._rx(szoveg[e:e + 30]))
-        talal = [m.end(1) for m in rx.finditer(flat)]
+        rx = re.compile(self._rx(szoveg[max(0, poz - 30):poz].replace(' […]', '')) + r'\s*(' + re.escape(alak) + r')\s*' +
+                        self._rx(szoveg[e:e + 30].replace(' […]', '')))
+        # F240.L8: a TSV a kiesett rokon nyelvi szó helyén „ […]” jelölőt hordoz, a JSON-környezet nem; a keresés a jelölő
+        # nélküli szövegen fut, a találat a jelölős szöveg pozíciójára képeződik vissza (a 2.29 `poz`-a ahhoz tartozik)
+        if not hasattr(self, '_tiszta'):
+            self._tiszta = {}
+        if st not in self._tiszta:
+            self._tiszta[st] = _jelolo_nelkul(flat)
+        tiszta, terkep = self._tiszta[st]
+        talal = [terkep[m.end(1)] for m in rx.finditer(tiszta)]
         if len(talal) != 1:
             return None
         for hp, kar, szurt in self.hiv.get(st, []):

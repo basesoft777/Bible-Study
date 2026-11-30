@@ -2792,6 +2792,20 @@ def szabaly49_bdb_konyvfeloldas(adat_dir):
                megjegyzes='javítás: eszkozok/bdb_konyvfeloldas_javit.py (CSERE, KIVETEL); napló: naplok/LXXBDB_konyvfeloldas_csere.tsv')
 
 
+# 50. szabály (F240.L8): a DictBDB.json-ból kiesett arab/etióp/szír szó helyén a BDB-szövegben jelölő („[…]”) áll, és a
+# nyelvnév után nem marad árva írásjel („Arabic , , ;”), angolul és magyarul (naplok/F240_dontesek.md L8-D1).
+def szabaly50_bdb_rokon_kieses(adat_dir):
+    cim = '50. A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8)'
+    gyoker = os.path.dirname(os.path.abspath(adat_dir))
+    if not os.path.exists(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='nincs konkordancia/')
+    import bdb_rokon_kieses as RK
+    en, hu = RK.maradek(gyoker)
+    sertes = ['angol forrás: %s %s „%s”' % x for x in en] + ['fordítás: %s %s „%s”' % x for x in hu]
+    return Sor(cim, _verdikt(sertes, []), len(sertes) or None, sertes,
+               megjegyzes='javítás: python eszkozok/bdb_rokon_kieses.py --ir; napló: naplok/LXXBDB_rokon_kieses_csere.tsv')
+
+
 # 41. szabály (F178.6): a munkafolyamat szereplője (felhasználó, orkesztrátor) nem áll a közleményben; a kapu jelez
 # (JELENTÉS), a szöveg a közlemény javítókörében javul (a lapon: olvasói kapu, a nyílt magban: SZERKESZTO).
 def szabaly41_kozlemeny_szerkeszto(adat_dir):
@@ -2925,6 +2939,7 @@ def main():
         tabla_sorok.append(szabaly47_bdb_konyvketto(args.adat))
         tabla_sorok.append(szabaly48_vj_beragadt(args.adat))
         tabla_sorok.append(szabaly49_bdb_konyvfeloldas(args.adat))
+        tabla_sorok.append(szabaly50_bdb_rokon_kieses(args.adat))
     except Exception as exc:
         print('HIBA: %s' % exc, file=sys.stderr)
         sys.exit(2)
