@@ -4,9 +4,9 @@ Mért lelet (2026-11-30, A4): a Thayer hibás szócikkei (páratlan zárójel) 1
 
 Proveniencia: `scope=Thayer | forras=eszkozok/nyersjel_meres.py | ts=2026-11-30`. A javítás az `adat/szotar_hu_javitas.tsv`-ben (B78), a forrás- és a fordítássor változatlan.
 
-Javítva (9 szócikk; a gépi mérés 15 → 6): G0021 sz4 (a „(ῶ,” digitalizálási maradék), G0467 sz4 („(…]” → „[…]”), G2225 sz5 (az üres „()” helyén záró), G2775 sz4 és G4277 sz4 és G4750 sz2 (a görög szó légzőjel-maradéka „(”), G3720 sz2 (elveszett záró), G5259 sz7 (egy felesleges záró csak a fordításban), G5456 sz4 (elveszett záró).
+Javítva (9 szócikk, 10 B78-sor; a gépi mérés 15 → 6): G0021 sz4 (a „(ῶ,” digitalizálási maradék), G0467 sz4 („(…]” → „[…]”), G2225 sz5 (az üres „()” helyén záró), G2775 sz4 és G4277 sz4 és G4750 sz2 (a görög szó légzőjel-maradéka „(”), G3720 sz2 (az elveszett záró a „πρωϊνός” után: a független ellenőr javítása szerint, nem a „25))” után), G5259 sz7 és G2476 sz2 (két helyen egy felesleges záró csak a fordításban; a G2476-ot a független ellenőr mutatta meg).
 
-Nem javítva, indokkal (6 szócikk): G2758 sz3 (a forrás maga csonkol: „… bővebb kifejtését ebben” — a hiányzó hivatkozást nem töltöm ki); G4551 sz2 és G1967 sz2 (a „)” egy szír szó átírásának betűje: „)rYPS”, „)NYM” — az L8 árva-írásjel-feladat része, B); G1909 sz16 (a forrásban is egy nyitó nélküli „))”, a hiányzó nyitó helye nem eldönthető); G2476 sz2 (négyes záró-sorozat „(41))))” a forrásban is; az elveszett nyitók helye nem eldönthető); G3788 sz2 (a „επι( (vagy απο()” légzőjel-maradékának javítása a lapgenerátor megjelenítés előtti zárójel-javításával ütközne: „téve))”; külön vizsgálat kell). Kapu: `teszt_nyersjel_meres` plafon Thayer 15 → 6.
+Nem javítva, indokkal (6 szócikk): G2758 sz3 (a forrás maga csonkol: „… bővebb kifejtését ebben” — a hiányzó hivatkozást nem töltöm ki); G4551 sz2 és G1967 sz2 (a „)” egy szír szó átírásának betűje: „)rYPS”, „)NYM” — az L8 árva-írásjel-feladat része, B); G1909 sz16 (a forrásban is egy nyitó nélküli „))”, a hiányzó nyitó helye nem eldönthető); G5456 sz4 (az elveszett záró helye nem eldönthető: a „II. 3)” után vagy a szakasz végén; a független ellenőr szerint a korábbi javítás a hivatkozásokat a közbevetésbe vonta, ezért visszavontam); G3788 sz2 (a „επι( (vagy απο()” légzőjel-maradékának javítása a lapgenerátor megjelenítés előtti zárójel-javításával ütközne: „téve))”; külön vizsgálat kell). Kapu: `teszt_nyersjel_meres` plafon Thayer 15 → 6.
 
 # F0.71 — A2: terminológia-egységesítés (v1–v5 sorok)
 
@@ -18,3 +18,8 @@ Mért lelet: a Thayer élő `sz<N>` sorai közül 2 714 hordoz régebbi `termino
 - **Üres `modell` (1 sor):** a G1941 `teljes` kézi pilot-sor; a modellnevet nem találom ki (üres marad, kézi sor).
 - **114 TAGNT-Strong külön szócikk nélkül:** a kötetgenerátor feladata (a fő címszóra utal), most adatjavítás nincs.
 - **`licencek.tsv` BDB sor DT978→DT966:** már javítva a main-en.
+
+## A független ellenőr (fuggetlen-ellenor) körének ELTÉRÉS-listája és átvezetése
+1. G2476 sz2: a „nem javítva” indok hamis volt (az angolban „(41)))”, „(38)))”, a magyarban négy záró) → javítva két sorral. 2. G3720 sz2: a beszúrt záró a „πρωϊνός” után kell → a sor átírva. 3. G5456 sz4 (azonos bizonytalanság, mint a G1909): a javítás visszavonva, a szócikk a forrás állapotában marad. Az indok „légzőjel-maradék” szava (G2775, G4277) nem igazolható — csak az `indok` mezőt érinti, a javítás tartalma helyes.
+**Az A2 21 sora (szakasz, kulcs, term):** G5590 sz5 soul; G4151 sz6 the Spirit; G1510 sz22, sz24 see; G1510 sz64 the Spirit; G3778 sz20 see; G3361 sz20 Sept.; G0575 sz27 marginal reading; G2443 sz21 etc.; G1492 sz2, sz13, sz15 see; G4198 sz4 etc.; G2476 sz14 etc.; G4561 sz4 Sept.; G4396 sz12 the Spirit; G0165 sz8 etc.; G2288 sz4 soul; G5457 sz4 see; G3398 sz8 etc.; G2596 sz11 accusative. Parancs: az 5. kapu (`forditas_kapuk.ellenoriz_terminologia`) a `thayer_szakaszok.tsv` angol szövegével és a `forditasok.tsv` magyar sorával.
+Új mérés: Thayer hibás szócikk 6 / 5 426 (G1909, G1967, G2758, G3788, G4551, G5456).
