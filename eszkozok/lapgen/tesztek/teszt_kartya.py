@@ -13,6 +13,13 @@ from lapgen.bemenet.jelolt import JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliS
 from lapgen.megjelenites.md.iro import JELOLES
 from lapgen.szoveg import Fajta, Igehely, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 
 def _jelolt(szoveg):
     return Jelolt(szoveg, 'B18', 'szoveg_hu', 'H0000')
@@ -92,7 +99,7 @@ class ALapon(unittest.TestCase):
     @classmethod
     def lap(cls, azonosito):
         if azonosito not in cls._lapok:
-            cls._lapok[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
+            cls._lapok[azonosito] = kozos.lap_keszit(azonosito)
         return cls._lapok[azonosito]
 
     def _kartya_sorai(self, azonosito):

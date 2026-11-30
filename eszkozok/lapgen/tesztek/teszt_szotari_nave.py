@@ -13,12 +13,19 @@ from lapgen.szamitas import szotari_nave
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 _LAPOK = {}
 
 
 def lap(azonosito):
     if azonosito not in _LAPOK:
-        _LAPOK[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
+        _LAPOK[azonosito] = kozos.lap_keszit(azonosito)
     return _LAPOK[azonosito]
 
 

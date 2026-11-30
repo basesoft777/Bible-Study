@@ -13,6 +13,13 @@ from lapgen import fo
 from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szoveg import Fajta, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 S2, S3, S4, S5, S6, S7, S8, S9 = ('S2 (F218.5)', 'S3 (F218.6)', 'S4 (F218.7)', 'S5 (F218.8)', 'S6 (F218.9)',
                                   'S7 (F218.10)', 'S8 (F218.11)', 'S9 (F218.12)')
 # a T6 mondata (a párosítás mért pontossága egyszer, a Módszertanban) nyitott, döntéssel elhalasztva: a
@@ -61,7 +68,7 @@ def _lathato_szoveg(azonosito):
     """A mintalap kész szakaszainak látható szövege (a megjegyzések és a link-célpontok nélkül: a horgony a
     Markdown-link célja, az olvasó nem látja; a Tartalomjegyzék „#10-értelmezés” horgonya nem tételszám), nézetenként
     összefűzve."""
-    eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM)
+    eredmeny = kozos.lap_keszit(azonosito, _DATUM)
     return '\n'.join(''.join(sor.szoveg[k:v] for k, v, f in sor.tartomanyok if f not in (MEGJEGYZES, Fajta.HORGONY))
                      for sorok in eredmeny.nezetek.values() for sor in sorok)
 
