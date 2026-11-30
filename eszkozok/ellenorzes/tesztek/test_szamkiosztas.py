@@ -241,5 +241,86 @@ class E26Teszt(unittest.TestCase):
         self.assertTrue(any('kétszer' in x.reszlet for x in t))
 
 
+class E26HelyorzoUtkozesTeszt(E26Teszt):
+    """F0.71: a 2026-11-30-i eset (DT-F0a: ket PR ugyanazt a helyorzot hasznalta, a szamkiosztas egy szamot adott)."""
+
+    def _agak(self, ag_valtozas, fo_valtozas, mas_prok=None):
+        """Alap commit; az `ag` ebbol agazik (ag_valtozas), a `main` kozben tovabblep (fo_valtozas)."""
+        gy = self._repo()
+        _git(gy, 'branch', '-M', 'main')
+        _git(gy, 'checkout', '-q', '-b', 'ag')
+        regi = K.ROOT, SZ.ROOT
+        K.ROOT = SZ.ROOT = gy
+        try:
+            def ir(valtozas, uzenet):
+                for nev, szoveg in valtozas.items():
+                    os.makedirs(os.path.dirname(os.path.join(gy, nev)), exist_ok=True)
+                    with open(os.path.join(gy, nev), 'ab') as f:
+                        f.write(szoveg.encode('utf-8'))
+                _git(gy, 'add', '-A')
+                _git(gy, 'commit', '-q', '-m', uzenet)
+            ir(ag_valtozas, 'ag')
+            _git(gy, 'checkout', '-q', 'main')
+            ir(fo_valtozas, 'main tovabblep')
+            alap = subprocess.check_output(['git', 'merge-base', 'main', 'ag'], cwd=gy).decode().strip()
+            return SZ.e26_vegleges_szam_agon(alap, 'ag', '', 'pull_request', fo_ref='main', mas_prok=mas_prok)
+        finally:
+            K.ROOT, SZ.ROOT = regi
+
+    A_UJ = {'dontesek/uj/a-pr.md': '| DT-F0a | az A PR dontese |\n'}
+
+    def test_ugyanaz_a_helyorzo_a_main_ki_nem_osztott_fajljaban(self):
+        t = self._agak({'dontesek/uj/b-pr.md': '| DT-F0a | a B PR dontese |\n'}, self.A_UJ)
+        self.assertTrue(any('ki nem osztott' in x.reszlet and 'DT-F0a' in x.reszlet for x in t), t)
+        self.assertTrue(all(x.szint == 'HIBA' for x in t))
+
+    def test_hivatkozas_masik_pr_helyorzojere_a_921_eset(self):
+        # F240.L8: a licenctabla sora a `DT-F0a`-ra hivatkozott, de a definicio masik PR-ban volt
+        t = self._agak({'naplo.md': 'a licenc: DT-F0a dontese\n'}, self.A_UJ)
+        self.assertTrue(any('hivatkozás' in x.reszlet and 'DT-F0a' in x.reszlet for x in t), t)
+
+    def test_masik_nyitott_pr_helyorzoje(self):
+        t = self._agak({'dontesek/uj/b-pr.md': '| DT-F0a | b |\n'}, {'x.md': 'x\n'}, mas_prok={898: ['DT-F0a']})
+        self.assertTrue(any('#898 nyitott PR' in x.reszlet for x in t), t)
+        t = self._agak({'naplo.md': 'l. DT-F0a\n'}, {'x.md': 'x\n'}, mas_prok={898: ['DT-F0a']})
+        self.assertTrue(any('hivatkozás' in x.reszlet for x in t), t)
+
+    def test_kulonbozo_helyorzo_es_sajat_hivatkozas_rendben(self):
+        t = self._agak({'dontesek/uj/b-pr.md': '| DT-F0b | b |\n', 'naplo.md': 'l. DT-F0b\n'}, self.A_UJ,
+                       mas_prok={5: ['DT-F0c']})
+        self.assertEqual(t, [])
+
+    def test_kihagy_jeloles_es_nincs_mas_helyorzo(self):
+        t = self._agak({'naplo.md': 'pelda DT-F0a <!-- szamkiosztas-kihagy -->\n'}, self.A_UJ)
+        self.assertEqual(t, [])
+        t = self._agak({'naplo.md': 'l. DT-F0a\n'}, {'x.md': 'x\n'})
+        self.assertEqual(t, [])
+
+
+class KiosztasUtkozesTeszt(unittest.TestCase):
+    def _kis_fajl(self, gy, nev, szoveg):
+        os.makedirs(os.path.join(gy, 'dontesek', 'uj'), exist_ok=True)
+        with open(os.path.join(gy, 'dontesek', 'uj', nev), 'wb') as f:
+            f.write(szoveg.encode('utf-8'))
+
+    def test_ketszer_definialt_helyorzo_megall_es_nem_ir(self):
+        with _Gyoker() as gy:
+            self._kis_fajl(gy, 'a.md', '| DT-F77a | egy |\n')
+            self._kis_fajl(gy, 'b.md', '| DT-F77a | ketto |\n')
+            elotte = _olvas(gy, 'DONTESEK.md')
+            self.assertEqual(SK.uj_fajl_utkozesek(gy), [('DT-F77a', ['dontesek/uj/a.md', 'dontesek/uj/b.md'])])
+            ki = subprocess.run([sys.executable, os.path.join(_ESZKOZOK, 'szamkiosztas.py'), '--ir', '--gyoker', gy],
+                                capture_output=True)
+            self.assertEqual(ki.returncode, 2)
+            self.assertIn('DT-F77a', ki.stderr.decode('utf-8'))
+            self.assertEqual(_olvas(gy, 'DONTESEK.md'), elotte)
+            self.assertTrue(os.path.exists(os.path.join(gy, 'dontesek', 'uj', 'a.md')))
+
+    def test_egy_definicio_nem_utkozes(self):
+        with _Gyoker() as gy:
+            self._kis_fajl(gy, 'a.md', '| DT-F77a | egy |\n')
+            self.assertEqual(SK.uj_fajl_utkozesek(gy), [])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
