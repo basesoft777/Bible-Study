@@ -1,0 +1,95 @@
+csomag	kulcs	db	nyers_bajt	gzip9_bajt	xz9_bajt	megjegyzes	proveniencia
+karoli_szoveg	1Móz	1533	211259	71130	62508		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Móz	1213	168915	54701	47636		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	3Móz	859	128140	35863	32248		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	4Móz	1287	178886	51860	45224		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	5Móz	959	152981	49890	44060		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Józs	658	104602	33553	30328		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Bír	618	103455	36161	32884		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ruth	85	13637	5531	5412		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Sám	811	138567	47374	42324		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Sám	695	115294	41097	37040		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Kir	817	138344	45818	40884		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Kir	719	128655	41506	37288		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Krón	942	116180	40803	36648		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Krón	822	148046	49091	43608		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ezsd	280	40379	14491	13600		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Neh	406	59151	21593	19944		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Eszt	167	31163	10610	10068		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jób	1068	100341	40351	36532		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Zsolt	2527	240602	87354	75048		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Péld	914	87427	32128	29256		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Préd	221	32296	12040	11408		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Én	117	15485	6341	6132		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ézs	1290	185271	69695	61972		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jer	1364	229068	77135	66444		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Sir	154	17814	7845	7544		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ez	1273	201811	63711	55932		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Dán	357	62869	21578	20192		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Hós	195	27310	11304	10796		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jóel	73	10545	4608	4544		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ámós	146	21869	8726	8380		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Abd	21	3134	1634	1732		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jón	48	6850	3019	3036		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Mik	105	15490	6982	6784		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Náh	47	6249	3216	3228		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Hab	56	7653	3753	3752		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Sof	53	8162	3723	3712		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Hag	38	5828	2311	2352		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Zak	211	32657	12152	11528		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Mal	55	9550	3982	3960		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Mt	1071	135210	47218	41816		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Mk	678	84548	30477	27904		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Luk	1151	144946	52137	46556		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ján	879	108863	36569	32916		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	ApCsel	1006	143742	52168	46456		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Róm	431	56107	20056	18584		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Kor	436	54214	19610	18232		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Kor	256	34735	13229	12488		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Gal	149	17919	7255	7004		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Ef	155	18950	7427	7160		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Fil	104	13689	5648	5504		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Kol	95	12968	5385	5252		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Thessz	89	11955	4898	4780		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Thessz	47	6469	2833	2840		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Tim	113	14329	6104	5936		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Tim	83	10154	4642	4572		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Tit	46	5878	2727	2768		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Filem	25	2713	1378	1468		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Zsid	303	40003	15561	14640		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jak	108	13764	5954	5788		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Pét	105	14662	6157	5984		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Pét	61	9368	4152	4124		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	1Ján	105	14206	4868	4712		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	2Ján	13	1708	899	996		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	3Ján	15	1799	937	1036		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Júd	25	3908	1955	2020		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	Jel	405	66491	22224	20460		scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_szoveg	EGESZ	31158	4349233	1453201	1112712	konyvenkent_gzip_min=899 (2Ján); max=87354 (Zsolt); median=12096	scope=karoli_szoveg | forras=vers.karoli_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+karoli_strong_tokenek	EGESZ	599367	7639085	2203308	1510676	szo|strong versenként; a sima szöveg helyett, nem mellette	scope=karoli_strong_tokenek | forras=token_karoli (oldal=hu) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+modern_karoli_szoveg	EGESZ		4146105	1350428	1033064		scope=modern_karoli_szoveg | forras=szoveg_modern (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+eredeti_tokenek	H	469300	11158172	2680141	1294760	alak|strong|kiejtés versenként	scope=eredeti_tokenek | forras=token_eredeti (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+eredeti_tokenek	G	142056	3539356	845035	442880	alak|strong|kiejtés versenként	scope=eredeti_tokenek | forras=token_eredeti (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+alap_szotar	EGESZ	14347	929304	310996	241152	szótő, kiejtés, szófaj, angol rövid jelentés, magyar glossza	scope=alap_szotar | forras=strong_szotar + glosszak_heber_hu + forditasok(TBESG) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+bdb	angol_szakaszok		7793463	2995896	2191152		scope=bdb | forras=bdb_szakaszok (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+bdb	magyar_szakaszok		8426889	3160063	2287336		scope=bdb | forras=bdb_szakasz_hu (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+bdb	vers_jelentes		4331592	914640	694400		scope=bdb | forras=bdb_vers_jelentes (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+thayer	angol_szakaszok		5286450	1969229	1367804		scope=thayer | forras=thayer_szakaszok (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+thayer	magyar		1735500	619076	457584		scope=thayer | forras=forditasok(Thayer) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+lsj	teljes		8186575	3228240	2233608		scope=lsj | forras=lsj (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+ubs	dbh+dntg		4869150	1172549	697928		scope=ubs | forras=ubs_dbh_jelentesek+ubs_dntg_jelentesek (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	ALVIL-001_TUDOMANYOS.md	1	201178	49287	40396		scope=motivumcikk | forras=lexikon/ALVIL-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	ANTROP-001_TUDOMANYOS.md	1	162064	47588	40204		scope=motivumcikk | forras=lexikon/ANTROP-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	HAMART-001_TUDOMANYOS.md	1	490106	108199	79928		scope=motivumcikk | forras=lexikon/HAMART-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	HODIT-001_TUDOMANYOS.md	1	66879	19818	17868		scope=motivumcikk | forras=lexikon/HODIT-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	ISTENTISZT-001_TUDOMANYOS.md	1	244803	59419	48260		scope=motivumcikk | forras=lexikon/ISTENTISZT-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	KIRALY-001_TUDOMANYOS.md	1	74710	26556	23880		scope=motivumcikk | forras=lexikon/KIRALY-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	MENNY-001_TUDOMANYOS.md	1	47876	16222	15020		scope=motivumcikk | forras=lexikon/MENNY-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	TEREMT-001_TUDOMANYOS.md	1	77310	22809	20332		scope=motivumcikk | forras=lexikon/TEREMT-001_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	TEREMT-002_TUDOMANYOS.md	1	115532	30129	25048		scope=motivumcikk | forras=lexikon/TEREMT-002_TUDOMANYOS.md (a repó mai állapota) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+motivumcikk	EGESZ	9	1480458	370148	229368		scope=motivumcikk | forras=lexikon/*_TUDOMANYOS.md (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+igeszakasz_tanulmany	EGESZ	24	605278	202594	162500		scope=igeszakasz_tanulmany | forras=tanulmany_szoveg (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+kereso_index	fts5_karoli_szoveg_tartalommal		7127040	3288486	2628732	SQLite-fájl a szöveggel együtt (a csomagban a szöveg helyett állhat)	scope=kereso_index | forras=FTS5 unicode61 remove_diacritics=2 a vers.karoli_szoveg-re (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+kereso_index	fts5_karoli_csak_index		2543616	1594289	1350952	csak az index, a szöveg külön csomagban	scope=kereso_index | forras=FTS5 contentless a vers.karoli_szoveg-re (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+kereso_index	strong_versek	36671	2670774	1093394	669552	Strong → versek sorszáma (Strong-keresés offline)	scope=kereso_index | forras=token_karoli (oldal=hu) (pardes.db epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T08:47:46
+referencia	pardes.db		1180102656			a teljes olvasói adatbázis (minden forrás, minden index)	scope=fajlmeret | forras=C:/Users/bases/Desktop/Bible-Study/pardes.db | ts=2026-11-30T08:47:46

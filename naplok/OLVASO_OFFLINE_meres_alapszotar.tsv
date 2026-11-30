@@ -1,0 +1,42 @@
+nyelv	halmaz	mezo	van	osszes	szazalek	proveniencia
+H	strong_szotar	szoto	8718	8718	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	kiejtes	8718	8718	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	szofaj	8674	8718	99.5	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	angol_rovid_jelentes (Strong-szótár)	8693	8718	99.7	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	magyar_glossza	8718	8718	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	bdb_angol	8089	8718	92.8	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	bdb_magyar	8089	8718	92.8	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	szoto	8557	8557	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	kiejtes	8557	8557	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	szofaj	8513	8557	99.5	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	angol_rovid_jelentes (Strong-szótár)	8534	8557	99.7	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	magyar_glossza	8557	8557	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	bdb_angol	8014	8557	93.7	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	bdb_magyar	8014	8557	93.7	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	strong_szotar	fejsor_alapjelentes=hu/glossza	8718	8718	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+H	szovegben	fejsor_alapjelentes=hu/glossza	8557	8557	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	szoto	5629	5629	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	kiejtes	5438	5629	96.6	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	szofaj	4274	5629	75.9	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	angol_rovid_jelentes (Strong-szótár)	5629	5629	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	magyar_glossza	269	5629	4.8	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	angol_glossza (TBESG)	5603	5629	99.5	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	thayer_angol	5426	5629	96.4	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	thayer_magyar	354	5629	6.3	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	szoto	5420	5420	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	kiejtes	5412	5420	99.9	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	szofaj	4207	5420	77.6	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	angol_rovid_jelentes (Strong-szótár)	5420	5420	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	magyar_glossza	267	5420	4.9	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	angol_glossza (TBESG)	5420	5420	100.0	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	thayer_angol	5306	5420	97.9	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	thayer_magyar	352	5420	6.5	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	fejsor_alapjelentes=en/angol	5334	5629	94.8	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	fejsor_alapjelentes=hu/glossza	269	5629	4.8	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	strong_szotar	fejsor_alapjelentes=nincs	26	5629	0.5	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	fejsor_alapjelentes=en/angol	5153	5420	95.1	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+G	szovegben	fejsor_alapjelentes=hu/glossza	267	5420	4.9	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+*	csomag	alapszotar_fejsor (szótő, kiejtés, szófaj, alapjelentés + nyelve)	848837	258226	nyers/gzip bájt	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+*	csomag	bdb_rovid_magyar (fejsor + felső jelentéspontok, 120 kar.)	1951162	735207	nyers/gzip bájt; 8090 szó	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+*	csomag	bdb_rovid_angol (fejsor + felső jelentéspontok, 120 kar.)	1855888	705593	nyers/gzip bájt; 8090 szó	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
+*	csomag	thayer_rovid_angol (fejsor + felső jelentéspontok, 120 kar.)	1041545	393641	nyers/gzip bájt; 5423 szó	scope=alapszotar_lefedettseg kiadas=kereskedelmi | forras=/home/basesoft/pardes/pardes.db (meta.epites_ts=2026-11-22T17:57:40Z) | ts=2026-11-30T09:08:29
