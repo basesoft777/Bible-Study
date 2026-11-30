@@ -71,3 +71,28 @@ A frontend-design bővítményt a 2. lépés előtt kell bekapcsolni: egy kattin
 3. **A navigáció kiindulópontja.** Mi a legnagyobb baj a maival? Mondd el néhány szóval; a 3. lépés ebből indul.
 4. **A design system neve.** Javaslat: a „PaRDeS olvasó” a 2. lépésben „Biblialex olvasó” lesz, ugyanabban az artifactban.
 5. **A tervezőtábla kitöltése.** Mehet-e már most, a generátorral párhuzamosan? Csak a te időd kell hozzá, kódot nem érint; ha a generátor után kezded, a 2. lépés addig vár.
+
+## 5. Felmérési jegyzet — ne kelljen újra kutatni
+
+*A szerkesztő (2026-11-30): „de mindezeket jegyzeteljük is, ne kelljen újra kutatni”. Ami 2026-11-30-án kiderült, forrással; új kutatás előtt ezt olvasd.*
+
+**A design-skillek** (a `design:` bővítmény, Anthropic, be van kapcsolva; a hivatalos katalógusból, ts=2026-11-30):
+
+| Skill | Mire való | Nálunk |
+|---|---|---|
+| `design:accessibility-review` | WCAG 2.1 AA: kontraszt, billentyűzet, érintési cél, képernyőolvasó | 3. és 4. lépés (fent) |
+| `design:design-system` | a design system átnézése: égetett értékek, elnevezés, komponensváltozatok leírása | 2. lépés |
+| `design:design-critique` | szerkezetes bírálat képernyőképen vagy mockupon: használhatóság, hierarchia, következetesség | 3. lépés |
+| `design:design-handoff` | fejlesztői specifikáció a kész tervből: tokenek, állapotok, töréspontok, szélső esetek | 3. lépés vége |
+| `design:ux-copy` | feliratok, hibaüzenetek, üres állapotok, gombfeliratok | 3. lépés |
+| `design:user-research`, `design:research-synthesis` | felhasználói kutatás tervezése és összegzése | később, a te döntéseddel |
+
+A bővítmény Figma-, Notion- és egyéb összekötői nincsenek hitelesítve, de egyik skillhez sem kellenek.
+
+**Más design-skillek** (a szerkesztő kérdése: „ezek :frontend-design, Impeccable, Taste, Ui Ux Pro Max?”):
+- **frontend-design:** az Anthropic hivatalos bővítménye a katalógusban (plugin „frontend-design”, upstream `anthropics/claude-plugins-official`, `plugins/frontend-design`; ts=2026-11-30). Kész felületet ír kódban, kidolgozott tipográfiával és térközökkel; nem bírál, hanem épít. Nincs bekapcsolva; a 2. lépés előtt kell. A saját ízlése helyett a design system tokenjeit kell használnia.
+- **Impeccable, Taste, UI UX Pro Max:** a bővítmény-katalógusban nincsenek (keresés 2026-11-30). Közösségi GitHub-repókban terjednek; a leírásuk emlékezetből, nem ellenőrizve: design-nyelv és csiszoló parancsok; a gépies megjelenés elkerülése; kereshető stílus-, paletta- és betűpár-gyűjtemény. **Nem használjuk:** ellenőrizetlen külső forrásból kellene letölteni őket, és nálunk az ízlést a jóváhagyott design system és az `arculat.json` adja.
+
+**A meglévő design-anyag** helye és állapota: az 1. pont táblája (A–E). Az artifactok listája (`Artifact list`) további régi olvasó-mockupokat is mutat (2026-10-13 – 10-22: párhuzamos, interlineáris, vers-elemző, névkártyás olvasó stb.). Ezek a régi olvasó előtti ötletek, a mai irányhoz nem kötelezők.
+
+**Statikus lapgyártók és statikus keresés:** `naplok/OLVASO_STATIKUS_GENERATOR_FELMERES_2026-11-30.md` (2026-11-30). Röviden: a Biblialex-lapjainkat egyetlen kész eszköz sem gyártja le; a legkisebb saját kód a meglévő Python-generátor + Jinja2-sablonok + Pagefind Python-API + szűk service worker (kb. 8–12 session-óra). Tartalék út: Hugo (kb. 49 ezer lap 111 s alatt, 2023-as fórummérés). A Pagefind magyarra és görögre tövez, héberre nem. Mintának jó: a Free Use Bible API fejezetenkénti statikus JSON-ja és a SermonIndex Hugo-esete. Nyitott: a Python-építés ideje 15–50 ezer lapra nem mért (egy 5000 lapos próbaépítés dönt), a héber keresés próbát kér, és a fizetős blokk nem kerülhet a statikus lapba.
