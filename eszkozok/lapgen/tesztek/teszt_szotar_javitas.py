@@ -114,8 +114,8 @@ class NyersjelKapu(unittest.TestCase):
 
 
 class Modok(unittest.TestCase):
-    """D43: a nyersjel-találat kiadási módban BUKÁS, munka módban figyelmeztetés. A G2532 Thayer-szócikk (καί) a mai
-    adatban nyitva maradt zárójelet hordoz (sz12), és egyik kiadott lapon sem áll: a valós próba."""
+    """D43: a nyersjel-találat kiadási módban BUKÁS, munka módban figyelmeztetés. A G2476 Thayer-szócikk a mai
+    adatban nyitva maradt zárójelet hordoz (sz2; F0.70 maradék), és egyik kiadott lapon sem áll: a valós próba."""
 
     @classmethod
     def setUpClass(cls):
@@ -125,20 +125,20 @@ class Modok(unittest.TestCase):
         from lapgen.szoveg import MotivumId
         b = bemenet.Bemenet(kozos.GYOKER)
         cls.g = gerinc_be.gerinc(b)
-        cls.g.thayer_fa('G2532', SZ._Forrasok(b, MotivumId('ISTENTISZT-001')).forditasok)   # nem áll meg
+        cls.g.thayer_fa('G2476', SZ._Forrasok(b, MotivumId('ISTENTISZT-001')).forditasok)   # nem áll meg
         cls.talalatok = cls.g.nyersjel_talalatok()
 
     def test_munka_modban_figyelmeztetes(self):
         from lapgen import fo
-        self.assertTrue(any(t.startswith('Thayer G2532 sz12: ZAROJEL') for t in self.talalatok), self.talalatok)
+        self.assertTrue(any(t.startswith('Thayer G2476 sz2: ZAROJEL') for t in self.talalatok), self.talalatok)
         self.assertEqual(fo.nyersjel_dontes(self.talalatok, fo.Mod.MUNKA), tuple(self.talalatok))
-        self.assertTrue(all('javasolt sor' in t for t in self.talalatok if 'G2532 sz' in t))
+        self.assertTrue(all('javasolt sor' in t for t in self.talalatok if 'G2476 sz' in t))
 
     def test_kiadasi_modban_bukas(self):
         from lapgen import fo
         with self.assertRaises(BemenetHiba) as cm:
             fo.nyersjel_dontes(self.talalatok, fo.Mod.KIADAS)
-        self.assertIn('Thayer G2532 sz12', str(cm.exception))
+        self.assertIn('Thayer G2476 sz2', str(cm.exception))
 
     def test_talalat_nelkul_mindket_modban_atmegy(self):
         from lapgen import fo

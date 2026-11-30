@@ -280,9 +280,22 @@ class E26Teszt(unittest.TestCase):
 class E26HelyorzoUtkozesTeszt(E26Teszt):
     """F0.71: a 2026-11-30-i eset (DT-F0a: ket PR ugyanazt a helyorzot hasznalta, a szamkiosztas egy szamot adott)."""
 
-    def _agak(self, ag_valtozas, fo_valtozas, mas_prok=None):
-        """Alap commit; az `ag` ebbol agazik (ag_valtozas), a `main` kozben tovabblep (fo_valtozas)."""
+    def _agak(self, ag_valtozas, fo_valtozas, mas_prok=None, fo_elobb=None, beolvaszt=False):
+        """Alap commit; az `ag` ebbol agazik (ag_valtozas), a `main` kozben tovabblep (fo_valtozas).
+        `fo_elobb`: a main EZ a valtozasa mar az agazas elott megvolt (az `ag` leagazasa elott)."""
         gy = self._repo()
+        if fo_elobb:
+            regi_gy = K.ROOT, SZ.ROOT
+            K.ROOT = SZ.ROOT = gy
+            try:
+                for nev, szoveg in fo_elobb.items():
+                    os.makedirs(os.path.dirname(os.path.join(gy, nev)), exist_ok=True)
+                    with open(os.path.join(gy, nev), 'ab') as f:
+                        f.write(szoveg.encode('utf-8'))
+                _git(gy, 'add', '-A')
+                _git(gy, 'commit', '-q', '-m', 'main az agazas elott')
+            finally:
+                K.ROOT, SZ.ROOT = regi_gy
         _git(gy, 'branch', '-M', 'main')
         _git(gy, 'checkout', '-q', '-b', 'ag')
         regi = K.ROOT, SZ.ROOT
@@ -299,6 +312,10 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
             _git(gy, 'checkout', '-q', 'main')
             ir(fo_valtozas, 'main tovabblep')
             alap = subprocess.check_output(['git', 'merge-base', 'main', 'ag'], cwd=gy).decode().strip()
+            if beolvaszt:       # a PR kozben beolvasztja a main-t: a fej merge-base-e a main hegye
+                _git(gy, 'checkout', '-q', 'ag')
+                _git(gy, 'merge', '-q', '--no-edit', 'main')
+                _git(gy, 'checkout', '-q', 'main')
             return SZ.e26_vegleges_szam_agon(alap, 'ag', '', 'pull_request', fo_ref='main', mas_prok=mas_prok)
         finally:
             K.ROOT, SZ.ROOT = regi
@@ -333,10 +350,41 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
         t = self._agak({'naplo.md': 'l. DT-F0a\n'}, {'x.md': 'regi DT-F0a hivatkozas\n'})
         self.assertEqual(t, [])
 
-    def test_valodi_sorrend_arva_hivatkozas_a_mainen_utana_definicio(self):
-        # #904 -> #913: eloszor egy arva `DT-F0a` hivatkozas kerult a main-re, utana egy masik PR definialta a nevet
-        t = self._agak({'dontesek/uj/b-pr.md': '| DT-F0a | a masik PR dontese |\n'}, {'licenc.md': 'DT-F0a dontese szerint\n'})
-        self.assertTrue(any('a main-en már áll' in x.reszlet and x.fajl == 'licenc.md' for x in t), t)
+    # D49 (A): a main-beli hivatkozas jogos, ha a nyitott PR-ra mutat (a #820 / DT-F239a eset). A korabbi
+    # `test_valodi_sorrend_arva_hivatkozas_a_mainen_utana_definicio` (az agazas utan a main-re kerult hivatkozas, a PR
+    # sajat fajljaban definicio) EZT az esetet bukatta; a D49 szerint mostantol jogos (a #904 -> #913 kozos nevu
+    # esete a masik nyitott PR-ral es az agazaskor mar allo hivatkozassal szemben marad HIBA).
+    B_UJ = {'dontesek/uj/b-pr.md': '| DT-F0a | a B PR dontese |\n'}
+    FO_HIV = {'licenc.md': 'DT-F0a dontese szerint\n'}
+
+    def test_d49_main_hivatkozas_a_nyitott_pr_helyorzojere_rendben(self):
+        self.assertEqual(self._agak(self.B_UJ, self.FO_HIV), [])
+        # nyitott/uj es N-helyorzo is
+        self.assertEqual(self._agak({'nyitott/uj/b-pr.md': '- **N-F0a -- x**\n'}, {'licenc.md': 'l. N-F0a\n'}), [])
+
+    def test_d49_main_beolvasztasa_utan_is_rendben(self):
+        self.assertEqual(self._agak(self.B_UJ, self.FO_HIV, beolvaszt=True), [])
+
+    def test_d49_az_agazaskor_mar_allo_hivatkozas_hiba(self):
+        t = self._agak(self.B_UJ, {'x.md': 'x\n'}, fo_elobb=self.FO_HIV)
+        self.assertTrue(any('a main-en már áll' in x.reszlet for x in t), t)
+
+    def test_d49_a_main_ki_nem_osztott_definicioja_tovabbra_hiba(self):
+        t = self._agak(self.B_UJ, {**self.A_UJ, **self.FO_HIV})
+        self.assertTrue(any('ki nem osztott' in x.reszlet and 'DT-F0a' in x.reszlet for x in t), t)
+
+    def test_d49_masik_nyitott_pr_helyorzoje_tovabbra_hiba(self):
+        t = self._agak(self.B_UJ, self.FO_HIV, mas_prok={898: ['DT-F0a']})
+        self.assertTrue(any('#898 nyitott PR' in x.reszlet for x in t), t)
+
+    def test_d49_a_definicio_a_vegleges_main_fajlban_nem_sajat_pr_fajl(self):
+        # a PR a helyorzot a fo DONTESEK.md-ben definialja (nem `dontesek/uj/`): a kivetel nem vonatkozik ra
+        t = self._agak({'DONTESEK.md': '| DT-F0a | b |\n'}, self.FO_HIV)
+        self.assertTrue(any('a main-en már áll' in x.reszlet for x in t), t)
+
+    def test_d49_vegleges_szam_agon_tovabbra_hiba(self):
+        t = self._agak({'DONTESEK.md': '| DT6 | #50 |\n'}, self.FO_HIV)
+        self.assertTrue(any('új végleges azonosító: DT6' in x.reszlet for x in t), t)
 
     def test_valodi_sorrend_uj_arva_hivatkozas_definicio_nelkul(self):
         # #904: a PR hozzaadott soraban a `DT-F0a` sehol nincs definialva

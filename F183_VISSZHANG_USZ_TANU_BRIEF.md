@@ -36,7 +36,7 @@ nem_fugg: [123, 151, 178, 179]
 ## Előzmény
 - A #176 behozta az adatréteget (Targum PD, Vulgata Clementina, SBLGNT-apparátus, TAGNT-változatok, BDB rokon írások), a #178 a lapra tette az ÓSZ-ágat (4.11: lánc-szavanként n/N, alapvonal-szabály, BDB-háttér; DT-F178a és kiegészítése).
 - Kimaradt (2. fázis): az **ÚSZ-ág** és a **tanúréteg**; nyitva N-F176a (Vulgata-kiadás, Glossa Ordinaria), N-F176b (BDB-hézag H6093, H1863), N-F176c (teszt_visszhang a CI-ben).
-- Licenc (2026-11-08, `forraskutatas_osszegzes` + jogi kör): mérce „kimenetbe tehető”; NC kizárt; Sefaria links CC BY (`manual` proveniencia); sermonindex/early-church-fathers: igazítás CC BY 4.0, csak index (a quote mező nem); NuBerea: hozzáférés kérve, a szerzők jóváhagyására vár; Peshitta: nincs szabad forrás; IxTheo/WiBiLex/Biblindex: eszközből nem elérhető.
+- Licenc (2026-11-08, `forraskutatas_osszegzes` + jogi kör): mérce „kimenetbe tehető”; NC kizárt; Sefaria links CC BY (`manual` proveniencia); sermonindex/early-church-fathers: igazítás CC BY 4.0, csak index (a quote mező nem); NuBerea: hozzáférés kérve, 2026-11-30-án elutasítva, kizárva (`adat/kulso/LICENC.md` „Forráspolitika”); Peshitta: nincs szabad forrás; IxTheo/WiBiLex/Biblindex: eszközből nem elérhető.
 
 ## Tételek
 **V0 — Modell-ellenőrzés, előfeltétel:** a #178 a main-ben.
