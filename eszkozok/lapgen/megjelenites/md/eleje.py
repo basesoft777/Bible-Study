@@ -73,7 +73,7 @@ def megjelenit_fej(iro, m, keret, forrasok):
     ny = keret.ny
     iro.sor(prov('GENERÁLT: {} | rések: {}', konfig.GENERATOR_JELOLO, m.forras_study))
     iro.ures()
-    iro.cimsor(1, ny.s('fej.cim', motivum=keret.motivum, cim=m.cim))
+    iro.cimsor(1, ny.s('fej.cim', cim=m.cim))
     iro.ures()
     if m.meghatarozas is not None and m.azonossag is not None:
         motivum = ny.s('fej.motivum', megh=m.meghatarozas, azon=ny.nev('azonossag', m.azonossag))

@@ -123,20 +123,20 @@ class Glossza(unittest.TestCase):
         self.assertEqual(kiadas.forditas_allapot, m.forditas_allapot)
 
     def test_gk15_a_jeloles_a_megjelenitoben(self):
-        """A hiányzó fordítás „fordításra vár”, az elavult „a fordítás felülvizsgálat alatt” jelölést kap; a jelölés
+        """A hiányzó fordítás „magyar fordítása itt még nem szerepel” (a v2 szövege; korábban „fordításra vár”), az elavult „a magyar fordítás itt még nem végleges” jelölést kap; a jelölés
         sablonszöveg, a forrásszöveg változatlan."""
         m, b = modell('HAMART-001')
         ny = bemenet.nyelv(b)
         alap = m.attekintes[0].jelentes.magyar
         var = md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, True))
-        self.assertEqual(szoveg(var), szoveg(alap) + ' *(fordításra vár)*')
+        self.assertEqual(szoveg(var), szoveg(alap) + ' *(magyar fordítása itt még nem szerepel)*')
         elavult = md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, False, True))
-        self.assertEqual(szoveg(elavult), szoveg(alap) + ' *(a fordítás felülvizsgálat alatt)*')
+        self.assertEqual(szoveg(elavult), szoveg(alap) + ' *(a magyar fordítás itt még nem végleges)*')
         self.assertIs(md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, False)), alap)
         self.assertEqual(szoveg(md_szocikkek.jelentes(ny, sz.Jelentes(None, None))),
-                         'a szótár nem ad magyar rövid jelentést')
+                         'Itt nem szerepel magyar rövid jelentés.')
         self.assertEqual(szoveg(md_szocikkek.jelentes(ny, sz.Jelentes(None, alap))),
-                         szoveg(alap) + ' *(fordításra vár)*')
+                         szoveg(alap) + ' *(magyar fordítása itt még nem szerepel)*')
 
 
 class SeptuagintaMegfelelo(unittest.TestCase):
@@ -257,7 +257,7 @@ class MasikNyelv(unittest.TestCase):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
             self.assertFalse([s for s in sorok if 'még nincs' in s and 'glossza' in s], azonosito)
-            jegyzet = [s for s in sorok if s.startswith('*A szólista és a sorrend a SECE-é')]
+            jegyzet = [s for s in sorok if s.startswith('*A szavak és sorrendjük a Strong-féle bővített szólistát követik')]
             self.assertEqual(len(jegyzet), 2, azonosito)
             self.assertTrue(all('görögül a lexikon fordítástáblája' in s for s in jegyzet))
             self.assertIn('B14', {o.b_id for o in eredmeny.naplo})
@@ -328,7 +328,7 @@ class NyelviHatterGorog(unittest.TestCase):
                                   ('ISTENTISZT-001', 'a rokon szavak közül ezekhez van LSJ-szócikk')):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
-            gorog = next(i for i, s in enumerate(sorok) if s.startswith('### Görög szavak'))
+            gorog = next(i for i, s in enumerate(sorok) if s.startswith(('### Görög szavak', '### Görög szó')))
             cimek = [i for i, s in enumerate(sorok) if s.startswith('#### 4.8.')]
             self.assertEqual(len(cimek), 2, azonosito)   # a görög és a héber nyelvrészben
             eleje = next(i for i in cimek if i > gorog)
