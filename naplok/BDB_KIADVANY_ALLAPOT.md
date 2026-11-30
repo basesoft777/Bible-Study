@@ -54,7 +54,19 @@ A #900 11 pontja (a teljes szöveg a fájl végén):
 | 10 | Intézményi licenc | Az első termék után |
 | 11 | Magyar versenytárs (Egeresi 2022) | Könyvtári adatból, külső megkeresés nélkül |
 
-A #902 nyitott pontjai (a VPS-döntés után): fizetés közvetlenül (Stripe) vagy viszonteladóval; belépés módja; számlázó (Számlázz.hu / Billingo); induló ár; a Revolut Business szerepe.
+A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (local_e2c29571, 2026-11-30 este):
+
+| # | Kérdés | Javaslat | Állás |
+|---|---|---|---|
+| F1 | Fizetés közvetlenül (Stripe) vagy viszonteladóval (Paddle) | Közvetlen Stripe; a Paddle csak az angol kiadás külföldi vevőinek jöhet szóba | nyitott |
+| F2 | A Revolut szerepe | Csak párhuzamos tisztázás (Business fiók egyéni vállalkozónak?); a döntés addig a Stripe | a Pro-n nincs előfizetés: a szerkesztő: „nem érhető el , ez már volt tisztázva” |
+| F3 | Belépés | Clerk ingyenes csomag (e-mail-link, 50 000 havi felhasználóig); alternatíva: saját e-mail-link a VPS-en | nyitott (a szerkesztő: „mi ez a clerk?”, megválaszolva) |
+| F4 | Számlázó | Számlázz.hu (kis forgalomnál olcsóbb, a NAV-bejelentést kifejezetten vállalja) | nyitott; a Billingót megnéztük (lent) |
+| F5 | Induló ár | Az első termékkel együtt | nyitott |
+
+**Billingo** (a szerkesztő: „népszerű, meg kellene nézni akkor mit tud”; webes felmérés, 2026-11-30, fiók nélkül): az API-s számlázás minden csomagban külön díjas kiegészítő; az API tud számlát, sztornót, kiküldést, PDF-et, külföldi partnert, 36 pénznemet, AAM-jelölést, díjbekérőt; NAV-szinkron minden csomagban (az API-számla automatikus bejelentését hivatalos szöveg nem mondja ki); webhook és beépített Stripe-összekötés nincs (a Számlázz.hu-nál sincs). Havi nettó, Basic + API-kiegészítő: 50 számla 4 080 Ft (Számlázz.hu Agent 2 690), 500 számla 7 680 Ft (Számlázz.hu 9 990). Forrás: billingo.hu/arak, billingo.hu/szolgaltatasok/api, api.swaggerhub.com/apis/Billingo/Billingo/3.0.14 (ts=2026-11-30). Ebből: 50 számla/hó alatt a Számlázz.hu olcsóbb, 51 fölött a Billingo [számítás, a sávhatárok szerint].
+
+**Külföldi vevők** (a szerkesztő kérdése: „mi a helyzet a külföldi vevőkkel?”; forrás: `naplok/kutatas_2026-10-27/jelentesek/Tamogatoi_es_elofizetesi_adoterhek.md` 51–55. sor): EU-s magánvevő 10 000 EUR/év együttes határ alatt a magyar szabály (az alanyi mentesség is), fölötte OSS; EU-s intézmény fordított adózás, közösségi adószám kell [könyvelő]; Szerbia az első eladástól regisztráció. EU-n kívül (UK, USA) a repóban nincs anyag [manual, nem ellenőrzött]: az angol kiadás előtt külön felmérés; ott a viszonteladó (Paddle) lehet a jobb út.
 
 ## 6. Munkaigény session-időben
 
