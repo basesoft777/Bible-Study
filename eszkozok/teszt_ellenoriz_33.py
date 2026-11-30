@@ -21,6 +21,7 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+raise SystemExit(1)  # PROBA: szandekos bukas (visszavonando)
 
 import ellenoriz as E  # noqa: E402
 from teszt_szerep_kizart import TestVersszam  # noqa: E402,F401  (a CI-ben is fusson)
@@ -80,5 +81,3 @@ class Szabaly33(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
-
-raise SystemExit(1)  # PROBA: szandekos bukas (visszavonando)
