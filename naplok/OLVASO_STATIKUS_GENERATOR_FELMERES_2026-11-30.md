@@ -63,6 +63,8 @@ Proskomma-alapú statikus generátort nem találtam, olyan kész eszközt sem, a
 
 ## Kockázatok és nyitott kérdések
 
+- **Megjegyzés az integrátortól (2026-11-30):** a felmérés nem tudott a meglévő keresőről. Az olvasónak van működő, SQLite-alapú keresője (`eszkozok/olvaso_szerver/kereses.py`, F76); ez marad a vékony API keresője. A Pagefind csak kiegészítés az API nélküli vagy offline útra, nem csere.
+
 - **A Python-építés ideje 15–50 ezer lapra nem mért.** Egy 5000 lapos próbaépítés dönti el, kell-e a tartalék út (a gépen egyszerre egy nehéz futás mehet).
 - **Héber keresés:** a Pagefind héberre nem tövez, a nikkud-egységesítés nem igazolt; lehet, hogy Strong-szám vagy lemma szerinti egyedi rekordokkal (`add_custom_record`) kell indexelni. Próba kell.
 - **A Hugo memóriaigénye** kb. 50 ezer lapnál több fórumszálban 16–64 GB-on is gond volt; a tartalék csak szegmensekkel végzett építéssel jó.
