@@ -60,8 +60,11 @@ class CsvWrapper(unittest.TestCase):
         self.assertFalse(KK.wrapper_hiba(WRAPPER + "if __name__ == '__main__':\n    print(1)\n"))
 
     def test_wrapper_hasattr_es_textiowrapper(self):
-        s1 = "import sys\nif hasattr(sys.stdout, 'reconfigure'):\n    sys.stdout.reconfigure(encoding='utf-8')\nif __name__ == '__main__':\n    pass\n"
-        s2 = "import io, sys\nsys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')\nif __name__ == '__main__':\n    pass\n"
+        s1 = ("import sys\nif hasattr(sys.stdout, 'reconfigure'):\n    sys.stdout.reconfigure(encoding='utf-8')\n"
+              "if hasattr(sys.stderr, 'reconfigure'):\n    sys.stderr.reconfigure(encoding='utf-8')\n"
+              "if __name__ == '__main__':\n    pass\n")
+        s2 = ("import io, sys\nsys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')\n"
+              "sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')\nif __name__ == '__main__':\n    pass\n")
         self.assertFalse(KK.wrapper_hiba(s1))
         self.assertFalse(KK.wrapper_hiba(s2))
 
@@ -71,6 +74,34 @@ class CsvWrapper(unittest.TestCase):
 
     def test_modul_main_nelkul_nem_kell(self):
         self.assertFalse(KK.wrapper_hiba("def f():\n    return 1\n"))
+
+    # F243.8 (a külső átnézés 6–7. lelete)
+    def test_wrapper_stderr_nelkul_hiba(self):
+        s = "import sys\nsys.stdout.reconfigure(encoding='utf-8')\nif __name__ == '__main__':\n    pass\n"
+        self.assertTrue(KK.wrapper_hiba(s))
+
+    def test_main_csak_kommentben_nem_szkript(self):
+        self.assertFalse(KK.wrapper_hiba("# a __main__ blokk máshol van\ndef f():\n    return 1\n"))
+
+    def test_main_forditott_osszevetes_is_szkript(self):
+        self.assertTrue(KK.wrapper_hiba("if '__main__' == __name__:\n    print(1)\n"))
+
+    def test_csv_modul_alias(self):
+        self.assertEqual(KK.csv_hibak("import csv as c\nr = c.reader(f)\n"), [2])
+
+    def test_csv_fuggveny_alias(self):
+        self.assertEqual(KK.csv_hibak("from csv import reader as olvaso\nr = olvaso(f)\n"), [2])
+
+    def test_sajat_reader_nem_csv(self):
+        self.assertEqual(KK.csv_hibak("import csv\ndef reader(f):\n    return f\nx = reader(1)\n"), [])
+
+    def test_kivetel_sztringben_nem_er(self):
+        s = "import csv\nM = '# kis_kapuk: csv-kivetel ez nem komment'\nr = csv.reader(f)\n"
+        self.assertEqual(KK.csv_hibak(s), [3])
+
+    def test_kivetel_sor_vegen_nem_er(self):
+        s = "import csv\nr = csv.reader(f)  # kis_kapuk: csv-kivetel sor végén\n"
+        self.assertEqual(KK.csv_hibak(s), [2])
 
 
 class Repo(unittest.TestCase):

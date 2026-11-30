@@ -658,6 +658,7 @@ def kapu(args):
             pass
     print('push_elott: alap %s, fej %s, %d változott fájl, PR-cím: %s' % (alap[:8], fej[:8], len(fajlok), pr_cim or '(nincs)'))
     gyors_ut = None
+    ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:
         pont, gyors_ut = gyors_pont(fej)
         if pont == fej:
@@ -755,7 +756,7 @@ def kapu(args):
 
     # 1/c. F243: a négy kis kapu a diffen (csv/UTF-8 wrapper, `generalt_proba/` törlése, csomag; a szint jelzés) és a
     # `CLAUDE.md` méretkapuja (mindig fut, gyors)
-    fut.lepes('F243 kis kapuk (kis_kapuk.py)', [PY, 'eszkozok/ellenorzes/kis_kapuk.py', '--alap', alap, '--fej', fej])
+    fut.lepes('F243 kis kapuk (kis_kapuk.py)', [PY, 'eszkozok/ellenorzes/kis_kapuk.py', '--alap', ag_alap, '--fej', fej])
     fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
 
     # 2. E1

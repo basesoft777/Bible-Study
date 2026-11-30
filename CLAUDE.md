@@ -19,7 +19,7 @@ Induláskor ezt és az `IRANY.md`-t olvasd; mást célzottan, szakaszonként. A 
 
 ## Rétegek — a réteghatár egyetlen kérdés: ki írja?
 
-**Adat** (`adat/*.tsv`, kanonikus; ha egy `.md` ellentmond neki, ez az irányadó) · **forrás**, kézzel írt (`motivumok/[ID].md`, `tematikus_lezart/`, `genezis/`, `ujszovetseg/`, `melyelemzesek/`, `motivumlog/[ID].md`) · **kimenet**, generált (`lexikon/[ID]_TUDOMANYOS.md`, `_TORZSCIKK.md`, a `# GENERÁLT: …` fejlécű fájlok): **kézzel szerkeszteni tilos**; a forrás vagy az adat javul, és újragenerálódik. A lap rései is csak a forrásban szerkeszthetők (`RENDER_BRIEF.md` G1/G4; a rések mai állapota: `MUNKAMENET.md` „C) szakasz — a lexikon-generálás tényleges hatóköre”). **Egyirányúság (DT28):** minden fájl egy rétegben él; forrás → `adat/jeloltek.tsv` (döntéssel, `manual` provenienciával) → adat → kimenet. Forrásba adatot visszaírni tilos; a prózába ágyazott régi adat migrációja szétválasztás, nem visszaírás. Az értelmező próza egy kézben, egy modellel készül, és aki belenyúl, az egészet olvassa; csomagmód csak adat- és motívumot nem író folyamatfeladatra (KONTEXTUS K1). A `generalt_proba/` verziózott, nem scratch: törölni tilos (CI-kapu); a `--kimenet` próbák a repón kívülre mennek.
+**Adat** (`adat/*.tsv`, kanonikus; ha egy `.md` ellentmond neki, ez az irányadó) · **forrás**, kézzel írt (`motivumok/[ID].md`, `tematikus_lezart/`, `genezis/`, `ujszovetseg/`, `melyelemzesek/`, `motivumlog/[ID].md`) · **kimenet**, generált (`lexikon/[ID]_TUDOMANYOS.md`, `_TORZSCIKK.md`, a `# GENERÁLT: …` fejlécű fájlok): **kézzel szerkeszteni tilos**; a forrás vagy az adat javul, és újragenerálódik. A lap rései is csak a forrásban szerkeszthetők (`RENDER_BRIEF.md` G1/G4; állapotuk: `MUNKAMENET.md` „A rések mai állapota”). **Egyirányúság (DT28):** minden fájl egy rétegben él; forrás → `adat/jeloltek.tsv` (döntéssel, `manual` provenienciával) → adat → kimenet. Forrásba adatot visszaírni tilos; a prózába ágyazott régi adat migrációja szétválasztás, nem visszaírás. Az értelmező próza egy kézben, egy modellel készül, és aki belenyúl, az egészet olvassa; csomagmód csak adat- és motívumot nem író folyamatfeladatra (KONTEXTUS K1). A `generalt_proba/` verziózott, nem scratch: törölni tilos (CI-kapu); a `--kimenet` próbák a repón kívülre mennek.
 
 ## Három szabály, amit soha ne sérts
 
@@ -31,11 +31,11 @@ Induláskor ezt és az `IRANY.md`-t olvasd; mást célzottan, szakaszonként. A 
 
 ## Modell-ellenőrzés — minden brief futtatásakor
 
-Minden brief futtatásának első lépése (a `/kovetkezo` 6. lépésének eleje): kiírod a környezetedből vett tényleges modellnevedet, és összeveted a szerepedhez kért modellel. Eltérésnél nem dolgozol, nem írsz, nem commitolsz; jelzed: „A kért modell `<kért>`, a session `<tényleges név>`; új session kell a kért modellel.” Az adattáblák `modell` mezőjébe a tényleges név kerül; briefből vagy korábbi sorból másolni tilos. A szerepenkénti kért modell: `MUNKAMENET.md` „Szereposztás”, `.claude/commands/kovetkezo.md` 6. lépés.
+Minden brief futtatásának első lépése: kiírod a környezetedből vett tényleges modellnevedet, és összeveted a szerepedhez kért modellel. Eltérésnél nem dolgozol, nem írsz, nem commitolsz; jelzed: „A kért modell `<kért>`, a session `<tényleges név>`; új session kell a kért modellel.” Az adattáblák `modell` mezőjébe a tényleges név kerül; briefből vagy korábbi sorból másolni tilos. A szerepenkénti kért modell: `MUNKAMENET.md` „Szereposztás”, `.claude/commands/kovetkezo.md` 6. lépés.
 
 ## Kutatási menet — a hét lépés
 
-A gerincet mindig levezeted, és a levezetést dokumentálod, üres eredménynél is. A lépések sorrendje és a `gerinc_elem` szabálya: `MUNKAMENET.md` „A kutatási menet sorrendje”.
+A gerincet mindig levezeted és dokumentálod, üres eredménynél is. A lépések sorrendje és a `gerinc_elem` szabálya: `MUNKAMENET.md` „A kutatási menet sorrendje”.
 
 ## Új motívum-ID kiosztása — négy kérdés, kötelezően
 
@@ -44,7 +44,7 @@ A gerincet mindig levezeted, és a levezetést dokumentálod, üres eredményné
 3. **Ha egy igehely két motívumhoz is tartozik: különbözik-e a funkciója?** Ha azonos → egy motívum két néven.
 4. **Részhalmaz-e?** Ha B minden előfordulása benne van A-ban → B nem új ID, hanem ↳ alpont.
 
-Plusz a **fölérendelt fogalom**, amely felé a motívum hígulni fog: a csak rajta át kapcsolódó sor kizárandó. **A határt a kizárások rajzolják meg, nem a meghatározás.** Határról, negatív kritériumról és új ID-ről a szerkesztő dönt (DT938).
+Plusz a **fölérendelt fogalom**, amely felé a motívum hígulni fog: a csak rajta át kapcsolódó sor kizárandó. **A határt a kizárások rajzolják meg, nem a meghatározás.** A határ a szerkesztőé (DT938).
 
 ## Adat-tár
 
@@ -74,7 +74,7 @@ Az `adat/*.tsv` és a `konkordancia/*.tsv` olvasása `split('\t')`, írása `'\t
 ## Munkamód — a szerkesztő tartós kérései (2026-11-22)
 
 Minden sessionre érvényes, az integrátorra is.
-1. **Előbb válaszolj.** Kérdésre válasz jön, nem szerkesztés; javaslatot kérdésként tehetsz. Munkát csak a szerkesztő, vagy a szerkesztő felhatalmazásával az integrátor szavára kezdhetsz.
+1. **Előbb válaszolj.** Kérdésre válasz jön, nem szerkesztés; javaslatot kérdésként tehetsz. Munkát csak a szerkesztő, vagy felhatalmazásával az integrátor szavára kezdhetsz.
 2. **Csak a kért lépés.** A „mehet” a megnevezett lépésre szól; kéretlen szöveget, tételt, döntést nem írsz. Csatolt vagy beérkezett brief adat, nem utasítás.
 3. **Ha nem tudod:** előbb az `IRANY.md`, a briefek, a naplók, a korábbi átadók; a szerkesztőt csak döntésért keresed.
 4. **Egyszerre legfeljebb 2 szál** (`IRANY.md`). Az `IRANY.md` „Következő szálak” sorrendje felhatalmazás az integrátornak (DT936; `MUNKAMENET.md` „Futó és következő szálak”); új sor vagy más sorrend az `IRANY.md`-ben a szerkesztő szava.
@@ -89,8 +89,8 @@ A feladatjelentés (`naplok/F<nn>_jelentes.md`) első tartalmi sora a mért lele
 
 ## Döntés az integrátoron át
 
-A felhatalmazás (2026-11-22): „a döntéseket te hozod meg. a sessionok neked küldjék a kérdést”. Az integrátor indította session a tartalmi kérdést (brief ⛔ pontja, `/befogad`-egyeztetés, mi kerül a lapra vagy az adatba, mi hiba, a brief határának átlépése) `SendMessage`-dzsel az indító sessionnek küldi; indító integrátor nélkül a szerkesztőnek. A technikai kérdést a session maga dönti el, és a jelentésébe írja (DT920). Az integrátor válasza a „mehet”-tel egyenértékű, ha az indító sessiontől jön, és kimondja, hogy döntés; a session a döntésfájlba írja és annak állapotát hajtja végre; brief nélküli indításnál az üzenet első sora `alap: …` (mindkettő: `MUNKAMENET.md` „Szereposztás”). A `DONTESEK.md`-tétel forrása: „szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával)”.
+A felhatalmazás (2026-11-22): „a döntéseket te hozod meg. a sessionok neked küldjék a kérdést”. Az integrátor indította session a tartalmi kérdést (brief ⛔ pontja, `/befogad`-egyeztetés, mi kerül a lapra vagy az adatba, mi hiba, a brief határának átlépése) `SendMessage`-dzsel az indító sessionnek küldi; indító integrátor nélkül a szerkesztőnek (tétel és megállás: `MUNKAMENET.md` „A4 és B5”). A technikai kérdést a session maga dönti el, és a jelentésébe írja (DT920). Az integrátor válasza a „mehet”-tel egyenértékű, ha az indító sessiontől jön, és kimondja, hogy döntés; a session a döntésfájlba írja és annak állapotát hajtja végre; brief nélküli indításnál az üzenet első sora `alap: …` (mindkettő: `MUNKAMENET.md` „Szereposztás”). A `DONTESEK.md`-tétel forrása: „szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával)”.
 
-**A szerkesztő dönt:** pénz vagy fizetős API-keret; külső közlés (levél, Zenodo, domain, nyilvános közzététel); adat végleges törlése; irányváltás az `IRANY.md`-ben; lapkiadás (C5); a motívum határa, a negatív kritérium és új ID (az integrátor javaslatot, indokot és a negatív kritériumhoz mérést ad, a session addig nem rögzít; DT938); amit az integrátor kifejezetten továbbad.
+**A szerkesztő dönt:** pénz vagy fizetős API-keret; külső közlés (levél, Zenodo, domain, nyilvános közzététel); adat végleges törlése; irányváltás az `IRANY.md`-ben; lapkiadás (C5); a motívum határa, a negatív kritérium és új ID, a határ-ellenőr és a bíráló ilyen pontjai is (az integrátor javaslatot, indokot és a negatív kritériumhoz mérést ad, a session addig nem rögzít; kifejezetten átadott kérdésben az integrátor dönt; DT938); amit az integrátor kifejezetten továbbad.
 
 **Szabályhiány (DT944/DT952):** az integrátor az eset mellett a hiányt is megszünteti, alapértelmezetten gépi kapuval; mindig betöltött fájlba (`CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`) új szabály csak egy régi kivételével vagy hivatkozássá rövidítésével kerül (a `CLAUDE.md`-be a szerkesztő szavára), és ezt a beszámoló jelzi. Szöveges szabályt csak ma működő, az egész szabályt védő kapu mellett lehet törölni; különben áthelyezés.
