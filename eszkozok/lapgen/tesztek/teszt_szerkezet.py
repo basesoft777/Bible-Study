@@ -29,7 +29,7 @@ UTVONAL_KIVETEL = {
                       # az LXX-összesítés független számlálója (N238, S9c): ugyanígy saját olvasás
                       'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv'},
     # a mérce hash-őre (a regresszió része, a push előtti kapuban és a CI-ben): a generátor saját tábláinak előtagja
-    'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv'},
+    'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'},
 }
 # GK-05 kivétele: a regresszió `ISMERT_ELTERES` listája (N238) a független számláló ismert, döntésre váró eltérését
 # motívumhoz és értékpárhoz köti; ma üres (az N196 döntve, 2026-11-23), így kivétel sincs. A generátor kódjában

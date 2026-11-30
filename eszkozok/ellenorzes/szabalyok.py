@@ -4010,6 +4010,8 @@ def e44_kapu_modok(fajlok=None, root=None):
                     hiba(E44_TABLA, 'a kapcsoló kétszer áll: %s' % d['kapcsolo'])
                 if d['mod'] not in E44_MODOK:
                     hiba(E44_TABLA, '%s: érvénytelen mód (%r; figyelmeztet vagy bukik)' % (d['kapcsolo'], d['mod']))
+                if d['datum'].strip() and not re.match(r'^\d{4}-\d{2}-\d{2}$', d['datum'].strip()):
+                    hiba(E44_TABLA, '%s: a `datum` nem ÉÉÉÉ-HH-NN: %r' % (d['kapcsolo'], d['datum']))
                 for oszlop in ('meddig', 'szerkeszto_szava', 'datum'):
                     if not d[oszlop].strip():
                         hiba(E44_TABLA, '%s: az `%s` mező üres' % (d['kapcsolo'], oszlop))

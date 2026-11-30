@@ -12,8 +12,9 @@ Mit ellenőriz:
    **Mód (F0.76).** A hash-őr módját a központi kapcsolótábla (`adat/kapu_modok.tsv`, `hash_or` sor) adja:
    `figyelmeztet` (munka mód, a 218c lezárásáig): a megváltozott bemenet kiírt FIGYELMEZTETÉS, nem HIBA; `bukik`
    (kiadási mód): HIBA. Csak a hash-őrre hat (push előtti kapu, CI); a regresszió futtatása (`meres`) és az olvasási
-   napló összevetése ettől függetlenül megáll. A lapkiadás (a diff `adat/kiadasok.tsv`-t ír) vagy `--mod kiadas`
-   mindig kiadási mód.
+   napló összevetése ettől függetlenül megáll (a `meres` hash-lépése is a táblát követi: munka módban figyelmeztet,
+   megállást a `naplo_or` ad). A lapkiadás (a diff `adat/kiadasok.tsv`-t vagy `adat/lap_javitasok.tsv`-t ír) vagy
+   `--mod kiadas` mindig kiadási mód, a kifejezett `--mod munka` sem puhítja.
 2. **Szakasz-diff.** A lap a 2. szintű címsoroknál szakaszokra bomlik; az új lap minden szakasza
    soronként összevetődik a referencia azonos című szakaszával. `--teljes` nélkül a hiányzó szakasz
    „nincs kész” (részleges lap), `--teljes` mellett BUKÁS.
@@ -91,6 +92,8 @@ def _olvas(utvonal):
 
 def _tsv(utvonal, oszlopok):
     sorok = [s for s in _olvas(utvonal).decode('utf-8').split('\n') if s and not s.startswith('#')]
+    if not sorok:
+        raise MerceHiba('%s: nincs fejlécsor' % utvonal)
     fejlec = tuple(sorok[0].split('\t'))
     if fejlec != oszlopok:
         raise MerceHiba('%s: a fejléc eltér a várttól: %r' % (utvonal, fejlec))

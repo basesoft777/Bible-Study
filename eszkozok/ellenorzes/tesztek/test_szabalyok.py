@@ -2906,6 +2906,16 @@ class E44Teszt(unittest.TestCase):
         self.assertTrue(any('érvénytelen mód' in x for x in t), t)
         self.assertTrue(any('`meddig` mező üres' in x for x in t), t)
 
+    def test_ketszer_allo_kapcsolo_fejlec_datum_es_hianyzo_tabla(self):
+        t = self._fut(self.SOR + self.SOR, 'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('kétszer áll' in x for x in t), t)
+        t = self._fut('hash_or\tfigyelmeztet\tx\t„y”\n2026.11.24\n'.replace('\n2026.11.24', '\t2026.11.24'),
+                      'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('nem ÉÉÉÉ-HH-NN' in x for x in t), t)
+        t = self._fut(None, 'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('nincs a(z)' in x for x in t), t)
+        self.assertTrue(any('hiányzik a kapuk módjának' in x for x in t), t)
+
     def test_nem_ennek_a_reponak_a_szerkezete(self):
         self.assertEqual(self._fut(None, None), [])
 

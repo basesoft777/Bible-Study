@@ -28,7 +28,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 # a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-KIADAS_TABLA = 'adat/kiadasok.tsv'   # a kiadás sora: ha a diff írja, a hash-őr kiadási módban fut
+# a kiadás jelei: ha a diff bármelyiket írja, a hash-őr kiadási módban fut (a kifejezett --mod munka sem puhítja)
+KIADAS_JELEK = ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv')
 ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.KAPU_MODOK_TSV)
 
 
@@ -73,7 +74,7 @@ def main(argv=None, gyoker=None):
         with open(args.valtozott_lista, encoding='utf-8') as f:
             utvonalak = [s.strip() for s in f if s.strip()]
         # a lapkiadás (adat/kiadasok.tsv változik) gépileg kiadási mód: a kapcsoló nem puhíthatja (F0.76)
-        if not args.mod and KIADAS_TABLA in [u.replace('\\', '/') for u in utvonalak]:
+        if any(u.replace('\\', '/') in KIADAS_JELEK for u in utvonalak):
             mod = regresszio.MOD_KIADAS
             utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
     elif mod == regresszio.MOD_KIADAS:

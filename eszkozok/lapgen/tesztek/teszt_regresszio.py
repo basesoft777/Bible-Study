@@ -292,6 +292,36 @@ class Regresszio(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(K.main(['--valtozott-lista', lista], gyoker=repo.gyoker), kod)
 
+    def test_hash_or_kiadas_jel_a_kifejezett_munka_modot_is_felulirja(self):
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        lista = os.path.join(self.uj, 'lista.txt')
+        for jel in ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'):
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('adat/be.tsv\n' + jel + '\n')
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1, jel)
+
+    def test_kapu_mod_ketszer_allo_kapcsolo_es_fejlec_nelkuli_tabla(self):
+        repo = _repo()
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        sor = ('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24')
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, sor, sor))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('kétszer áll', '%s' % hiba.exception)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write('# csak megjegyzés\n')
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('nincs fejlécsor', '%s' % hiba.exception)
+
     def test_hash_or_munka_modban_a_hiany_hiba(self):
         """A hiányzó bemenetfájl munka módban is hiba (nem hash-eltérés)."""
         repo = _repo()
