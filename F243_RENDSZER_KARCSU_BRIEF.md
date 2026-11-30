@@ -6,8 +6,8 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: nem_indult
-alap: bd878146
+allapot: fut
+alap: b016009f
 ad: minden session kisebb, mindig betöltött szabálytesttel indul (a CLAUDE.md legfeljebb 12 000 bájt, a memória egy legfeljebb 4 000 bájtos tanulságfájl), a lezárt tételek és a régi memória archívumban, a méretet gépi kapu őrzi
 kovetkezo: "Indul a kis adatjavítás (F240) lezárása után, az IRANY „Következő szálak” sorrendje szerint; utána jön a push előtti kapu kettévágása"
 munka: folyamat
