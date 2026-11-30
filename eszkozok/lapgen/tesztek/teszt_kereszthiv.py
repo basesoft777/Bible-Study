@@ -16,6 +16,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kereszthiv as KH
 from lapgen.szoveg import MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
 

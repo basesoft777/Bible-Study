@@ -34,6 +34,13 @@ from lapgen.szamitas import szocikkek as szocikkek_sz
 from lapgen.szamitas.szotari_tipusok import Szo
 from lapgen.szoveg import MotivumId, Strong, kiiras
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'

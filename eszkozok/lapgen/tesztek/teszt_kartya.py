@@ -13,6 +13,13 @@ from lapgen.bemenet.jelolt import JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliS
 from lapgen.megjelenites.md.iro import JELOLES
 from lapgen.szoveg import Fajta, Igehely, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 
 def _jelolt(szoveg):
     return Jelolt(szoveg, 'B18', 'szoveg_hu', 'H0000')

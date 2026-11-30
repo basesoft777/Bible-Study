@@ -20,6 +20,13 @@ from lapgen.szakaszok import KRITERIUM_HORGONY
 from lapgen.szamitas import dontesi_ut, kizarasok, vizsgalat
 from lapgen.szoveg import Igehely, Kezi, MotivumId, Strong
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _LAPOK, _MODELLEK = {}, {}
 _J = ('igen', '-', '-', 'aktiv', '-', '-', 'manual')

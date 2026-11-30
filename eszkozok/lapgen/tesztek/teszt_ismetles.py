@@ -14,6 +14,13 @@ from lapgen.szakaszok import KRITERIUM_HORGONY
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Igehely, MotivumId, Proveniencia, idezet, prov, proza
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 KRITERIUM = ('A versben a lánc egy szava áll, és a hely ezen a szón át a láncra utal vissza: az átkot a földön '
              'mondja ki, ismétli vagy fordítja meg. Nem tartozik ide a hely, amelyben a szó általános használatban áll.')
 

@@ -14,6 +14,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizarasok, vizsgalat
 from lapgen.szoveg import Belso, Horgony, Igehely, MotivumId, SablonHiba, SablonSor, cim_horgony, kiiras, sablon
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _MODELLEK, _LAPOK = {}, {}
 _J = ('igen', '-', '-', 'aktiv', '-', '-', 'manual')

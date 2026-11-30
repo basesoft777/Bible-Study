@@ -17,6 +17,13 @@ from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, Lapiro
 from lapgen.szamitas import kapcsolatok as KS
 from lapgen.szoveg import MotivumId, kiiras
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
 

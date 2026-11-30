@@ -21,6 +21,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizart as SZ
 from lapgen.szoveg import Fajta, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _LAPOK = {}
 
