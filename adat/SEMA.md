@@ -2819,6 +2819,8 @@ betű+szám+görög tapadás, és a szócikk kész szövegében (a tagolás és 
 kimenetben (D43: a próbalap így mutatja meg, hány javítósor kell). Teszt:
 `eszkozok/lapgen/tesztek/teszt_szotar_javitas.py`.
 
+**F0.70 (2026-11-30):** a tábla egy része géppel írt sor (`eszkozok/nyersjel_javit.py`: az „[ET]” és a „,;” szabálya, `tetel` = `F0.70`, `proveniencia` = `manual | scope=F0.70 …`); a mérő: `eszkozok/nyersjel_meres.py`, a regressziós próba: `eszkozok/lapgen/tesztek/teszt_nyersjel_meres.py`. A páratlan zárójel soraihoz a `eszkozok/nyersjel_zarojel.py` készít sort (Batch-válasz horgonya, géppel ellenőrizve).
+
 ### 2.78 `kapu_modok.tsv` — a kapuk munka/kiadás módjának központi kapcsolótáblája (F0.76, 2026-11-30)
 
 Kézi tábla. Egy sor egy kapcsoló: egy kapu (ma a `hash_or`, a lapgenerátor mércéjének hash-őre) módja, a szerkesztő
