@@ -3087,7 +3087,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | 47 | Nincs kettőzött könyvszó a BDB-hivatkozás előtt, angolul és magyarul (F240 L3) |
 | 48 | A BDB vers → jelentés táblában nincs beragadt kurzor (F240 L5, a tehóm „örvény · 5” esete) |
 | 49 | A BDB-hivatkozás előtt nem áll más könyv szava, angolul és magyarul (F240.L7) |
-| 50 | A BDB-ből kiesett arab/etióp/szír szó helye jelölt („[…]”), a nyelvnév után nincs árva írásjel, angolul és magyarul (F240.L8) |
+| 50 | A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8) |
 
 **CI-szabályok** (`.github/workflows/ellenorzes.yml`)
 
