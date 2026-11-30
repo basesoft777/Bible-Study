@@ -19,6 +19,11 @@ from lapgen.megjelenites.md import idezes as MD
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szamitas import idezes as SZ
 from lapgen.szoveg import MotivumId
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68')

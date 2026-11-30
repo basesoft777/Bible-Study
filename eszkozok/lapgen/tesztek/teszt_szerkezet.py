@@ -8,6 +8,11 @@ import unittest
 
 import kozos
 from kozos import fa, forras, kodfajlok, szovegliteralok
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 # Adat-útvonal a kódban: csak a jegyzék saját útvonala és a regresszió két naplófájlja állhat literálként.
 _UTVONAL_RX = re.compile(r'(?:^|[^A-Za-z_])(adat|konkordancia|naplok|motivumok|lexikon|tematikus_lezart|sablonok|'

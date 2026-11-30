@@ -18,6 +18,11 @@ from lapgen.megjelenites.md import eleje as MD
 from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import eleje as SZ
 from lapgen.szoveg import MotivumId, kiiras
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 _DATUM = datetime.date(2026, 11, 13)
