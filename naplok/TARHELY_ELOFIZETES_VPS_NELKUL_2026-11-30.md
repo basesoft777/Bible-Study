@@ -189,6 +189,7 @@ A Számla Agent hívása szerver nélkül elvégezhető: HTTP POST `https://www.
 | **összesen** | **0 Ft** | **≈ 27 400 Ft** | **≈ 143 500 Ft** |
 | a bevétel | 0 | 200 000 | 2 000 000 |
 | a költség a bevétel %-a | — | ≈ 13,7% | ≈ 7,2% |
+| *összevetésül: ugyanez Revolut Business-szel* (1% + 80 Ft = 100 Ft/fizetés; Basic ≈ 3 800 Ft/hó [nem ellenőrzött]; a többi sor változatlan) | 0 | ≈ 28 300 | ≈ 118 300 |
 
 Megjegyzések: (1) 50 vagy kevesebb számlánál a Számla Agent 2 690 + áfa = 3 416 Ft; a sávhatár ≈ 50 előfizető. (2) 1 000 előfizetőnél az éves bevétel (24 M Ft) az alanyi mentesség határa fölött van: **a táblában áfa nincs**, mert a 20 M Ft átlépése utáni adózás a #895 és a könyvelő kérdése. (3) Vitatott fizetés 7 000 Ft/db. (4) Nem-EEA kártyáknál a díj 3,15% + 85 Ft.
 
@@ -214,6 +215,7 @@ Megjegyzések: (1) 50 vagy kevesebb számlánál a Számla Agent 2 690 + áfa = 
 
 ## A szerkesztő döntései
 
+0. **Te döntesz (Revolut): kérjünk-e a Revolut felől írásos megerősítést arról, hogy a mellékállású egyéni vállalkozásod Business (vagy Pro) fiókot nyithat, és hogy azon elérhető-e a Subscriptions API?** A díj kedvezőbb a Stripe-nál (100 Ft a 129 Ft-tal szemben egy 2 000 Ft-os fizetésen), de nincs kész vevői portál, és a fióktípus kérdése nyitott; levélváltás külső közlés, én nem küldök. (Javaslat: igen, párhuzamosan a Stripe-pal; a döntés addig a Stripe-on marad.)
 1. **Te döntesz: VPS helyett Cloudflare-re tegyük-e a statikus olvasót?** Ha igen, a mai olvasó (Flask + 1 GB SQLite) nem a nyilvános kiszolgáló lesz, hanem a generátor forrása; a kész lapok mennek fel. (Javaslat: igen. A DT127/DT129 VPS-döntés ezzel módosul.)
 2. **Te döntesz: közvetlen Stripe-pal értékesítünk, vagy kérjünk megerősítést egy MoR-tól (Paddle, Stripe Managed Payments), hogy elfogad-e mellékállású egyéni vállalkozót és tartalom-előfizetést?** A közvetlen mód alanyi mentesen olcsóbb, de a számlát és az áfa-határt te viseled; a MoR ≈ 14%-ba kerül, de leveszi a számlát és az áfát. A megkeresés külső közlés, én nem küldök. (Javaslat: közvetlen Stripe; a MoR csak tartalék.)
 3. **Te döntesz: vállaljuk-e az 5 USD/hó Cloudflare Workers Paid csomagot az első fizetős kiadástól?** Az ingyenes csomag 10 ms CPU-korlátja a jegyellenőrzésnél kockázat. (Javaslat: igen.)
