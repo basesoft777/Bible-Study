@@ -3,6 +3,7 @@
 GK-15 (fordítás-állapot), GK-16 (egy glossza-út), a szótári pontok rendje a táblából, a Septuaginta-megfelelő
 egy mércéje, a nagy bemenetek naplózása, a regresszió részleges módja.
 """
+import sys
 import dataclasses
 import unittest
 
@@ -15,6 +16,11 @@ from lapgen.megjelenites.md import szocikkek as md_szocikkek
 from lapgen.szamitas import szocikkek as sz
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import MotivumId, Strong, kiiras, prov
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 _MODELLEK = {}
 

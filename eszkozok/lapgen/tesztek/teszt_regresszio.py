@@ -1,4 +1,5 @@
 """A regresszió tesztjei (F218a brief 8.1): szakasz-diff, engedély-összevetés darabszámmal, bemenet-hash őr."""
+import sys
 import hashlib
 import os
 import shutil
@@ -7,6 +8,11 @@ import unittest
 
 from kozos import MiniRepo, tsv
 from lapgen import regresszio as R
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 REFERENCIA = '\n'.join([
     '# Cím', '',
