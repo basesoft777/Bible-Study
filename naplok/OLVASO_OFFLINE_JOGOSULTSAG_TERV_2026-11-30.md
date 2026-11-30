@@ -32,7 +32,9 @@ Az olvasó egy héber vagy görög szóra koppint, és egy kártyát kap. Az **a
 
 Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva. A „Te döntesz” jelű pont a szerkesztőé; a többi technikai, azt a megvalósító session dönti el, ha nincs ellenvetés.
 
-### D1. Mit visz magával az olvasó net nélkül? (három fokozat) — **eldöntve, a javaslat szerint** (DT-F0oa; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D1. Mit visz magával az olvasó net nélkül? (három fokozat) — **Te döntesz**
+
+**Eldöntve, a javaslat szerint** (DT-F0oa; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Amit egyszer kinyitottam, az a vonaton is megnyílik. Ha akarom, egy gombbal letöltöm az egész Károlit a szókártyákkal. Ha előfizető vagyok, az előfizetés mélységét is.”
 
@@ -56,7 +58,9 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 **Indok:** egy renderelő, eltérő megjelenés kockázata nélkül; a 80 MB a tárhelyhez képest kicsi (2.3), a letöltési idő viszont 2 Mbit/s-on kb. 5 perc, ezért a csomag modulonként és darabonként tölthető. A verspanel 250 MB-ja nem fér a „néhány tíz MB” keretbe.
 **Alternatíva:** nyers adat (TSV/SQLite) + kliensoldali sablon: a legkisebb (≈ 25 MB minden együtt, 2.1), a verspanel is offline mehetne, de két renderelő kell, az eltérő megjelenés kockázatával. Ha az első próbán a 80 MB letöltése soknak bizonyul, erre lehet váltani a szókártyánál.
 
-### D3. Honnan tudja az olvasó gépe offline, mihez van joga? — **eldöntve** (30 napos, mindent tartalmazó, automatikusan megújuló előfizetés); a türelmi idő **eldöntve, a javaslat szerint: 7 nap** (DT-F0ob; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D3. Honnan tudja az olvasó gépe offline, mihez van joga? — **eldöntve** (30 napos, mindent tartalmazó, automatikusan megújuló előfizetés); **Te döntesz** a türelmi idő hosszáról
+
+**A türelmi idő eldöntve, a javaslat szerint: 7 nap** (DT-F0ob; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Előfizettem: harminc napig mindent látok, net nélkül is, és ha nem mondom le, magától megújul. Ha közben nem volt netem, az első kapcsolódáskor a gépem megtudja, hogy megújult.”
 
@@ -68,7 +72,9 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 **Indok:** a szerveroldali kiadás elve (fizetős blokk csak jogosultsággal) online így marad; offline a jegy a szerver „aláírt mondata” arról, mit adott ki, és meddig. Folyamatos net és titok a kliensen nem kell (csak nyilvános kulcs). A 30 napos időszakhoz igazított jegy azt is jelenti, hogy lemondás után legfeljebb az időszak végéig + türelmi időig olvasható offline, amit az olvasó amúgy is kifizetett. Az ECDSA P-256 a Web Crypto része (MDN); az Ed25519 is szerepel a `verify` leírásában, de a böngészős támogatását nem ellenőriztem, ezért **bizonytalan**, nem erre építek.
 **Alternatíva (a türelmi időre):** 3 nap (szigorúbb, de egy hosszú hétvégi tábor kieshet) vagy 14 nap (kényelmesebb, de a sikertelen terhelés után két hétig ingyenes).
 
-### D4. Mennyire védjük a letöltött fizetős tartalmat? — **eldöntve, a javaslat szerint** (DT-F0oc; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D4. Mennyire védjük a letöltött fizetős tartalmat? — **Te döntesz**
+
+**Eldöntve, a javaslat szerint** (DT-F0oc; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „A letöltött cikk az én eszközömön van; a lap lábában ott a fiókom azonosítója, és a feltételekben áll, hogy nem adhatom tovább.”
 
@@ -81,13 +87,17 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 **Indok:** a titkosítás itt sokba kerül (kulcskezelés, eszközönkénti újracsomagolás vagy kulcscsere, lassabb mobil-megnyitás, hibakeresés), és a fenti tény miatt csak az alkalmi másolást nehezíti, amit a vízjel és a feltétel is visszatart. Ezen felül: a BY-SA licencű források (LSJ, SDBH, SDGNT, UBS DBH/DNTG, tW; `licencek` tábla) **nem tehetők technikai korlátozás mögé** (DT-F86c javaslata; jogi megerősítése a DT-F33j jogászi kérdés része). A titkosítás tehát csak a zárt saját rétegre (javított BDB, magyar Thayer, motívumcikkek) állhatna, ami külön csomagolást kívánna amúgy is.
 **Alternatíva:** az F86 DT-F86b javaslata: titkosított gyorsítótár, nem exportálható kulcs, bérleti idő, előfizetőnkénti vízjel. A vízjel és a bérleti idő (D3 jegy) e terv része is; csak a titkosítás marad ki. Ha a szerkesztő a titkosítást kéri, a 2.5 szerint beilleszthető a zárt rétegre, a BY-SA réteget nem érintve.
 
-### D5. Hány eszközön lehet offline? — **eldöntve, a javaslat szerint: 3 eszköz** (DT-F0od; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D5. Hány eszközön lehet offline? — **Te döntesz**
+
+**Eldöntve, a javaslat szerint: 3 eszköz** (DT-F0od; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 **Javaslat:** fiókonként **3 eszköz** egyidejűleg tart offline fizetős csomagot; a negyediknél az olvasó a fiókjában leválaszt egyet (önkiszolgáló, nincs ügyfélszolgálat). Online olvasásra nincs eszközkorlát.
 **Indok:** a jellemző olvasó telefon + tablet/laptop + asztali gép; a korlát a fiókmegosztást fékezi, az önkiszolgáló leválasztás a gépcserét nem bünteti. Az eszköz-azonosító a telepítéskor generált véletlen azonosító (nem ujjlenyomat, nincs személyes adat).
 **Alternatíva:** 2 eszköz (szigorúbb), vagy korlát nélkül, csak vízjellel (egyszerűbb, a megosztás ellen gyengébb).
 
-### D6. Mi történik lejáratkor a letöltött fizetős tartalommal? — **eldöntve, a javaslat szerint** (DT-F0oe; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D6. Mi történik lejáratkor a letöltött fizetős tartalommal? — **Te döntesz**
+
+**Eldöntve, a javaslat szerint** (DT-F0oe; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Lemondtam (vagy nem sikerült a terhelés). A kifizetett 30 nap végéig minden megy; utána a Károli, az alapszótár és a keresés marad, az előfizetéses mélység lezárul, és a gép szól, hogy a letöltött előfizetői csomag 30 nap múlva törlődik, hacsak újra elő nem fizetek.”
 
@@ -117,7 +127,9 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 A szabály: egy blokk offline-fokozata nem lehet „lazább”, mint a jogosultsága (`modul`-os blokk nem lehet `letoltheto`), és BY-SA licencű blokk nem lehet `modulcsomag`. Ezt gépi kapu ellenőrzi a jegyzéken (a licenc a `licencek` táblából jön).
 **Alternatíva (a csomag-egységekre):** az előfizetés egyetlen letöltendő csomag. Egyszerűbb, de egy hibajavítás az egészet újratölti (D9 ezt darabolással kerüli), és a BY-SA rész nem válik el a zárt résztől (DT-F86c).
 
-### D8. Kell-e szinkron az első változatba (olvasási hely, könyvjelző, jegyzet)? — **eldöntve, a javaslat szerint** (DT-F0of; a szerkesztő, 2026-11-30: „1-6 rendben”)
+### D8. Kell-e szinkron az első változatba (olvasási hely, könyvjelző, jegyzet)? — **Te döntesz**
+
+**Eldöntve, a javaslat szerint** (DT-F0of; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 **Javaslat:** **az első változatban nincs szinkron**: az olvasási hely és a könyvjelző a készüléken marad (helyi tár). A második változatban belépett olvasónak az olvasási hely és a könyvjelző szinkronizál (kicsi adat, az utolsó írás nyer). Jegyzet csak igazolt olvasói igény után (a három külső vélemény közül kettő így javasolta).
 **Indok:** a szinkronhoz fiók kell az ingyenes olvasónak is, ez adatvédelmi és üzemeltetési teher; az offline olvasás szinkron nélkül teljes értékű. A jogosultság-jegy (D3) a fiókot már kezeli, így a 2. változat szinkronja erre épülhet.
