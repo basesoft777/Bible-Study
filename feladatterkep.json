@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "41be1b09"
+   "commit": "35f5b606"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7755,6 +7755,18 @@
      "🟢"
     ],
     "sor": 928,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT993",
+    "feladat": "BDB- és Thayer-javítások, Batch-keret (F0.70; 2026-11-30)",
+    "kerdes": "Mennyi lehet a BDB- és a Thayer-javítások összes Batch-költsége?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 929,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

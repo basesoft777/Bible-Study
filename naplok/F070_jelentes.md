@@ -66,8 +66,8 @@ BDB 70 (forrásban is 62, csak a fordításban 8), Thayer 15 (14 / 1). A lista a
 2. **Eltérés a tervtől:** a terv (Thayer 4. (d)) a `thayer_forras_javitas.tsv`-t jelölte; a javítás helye a B78 tábla (technikai döntés, lásd fent), a forrás- és a fordítássor nem íródik át.
 3. **Keret:** a döntésfájl eredetileg 10 USD-t szánt erre a sessionre; a mért 11,05 USD ezt meghaladja. Az integrátor utólag a teljes 25 USD-t szabadította fel a BDB- és Thayer-javításokra együtt (11,05 USD elhasználva, 13,95 USD marad a másik két sessionnek); a döntésfájl ennek megfelelően pontosítva.
 4. **Indok-mező:** a Batch-sorok `indok`-ja korábban fixen „(a forrásban is)” szöveget hordozott; ez a ~25 csak fordításban páratlan szócikknél hamis volt, ezért eltávolítottam. A modell válasza 71 sorban nem adott indokot, ott az `indok` a művelet leírására szorítkozik.
-5. **`DT-F0n` helyőrző** csak a `dontesek/uj/` fájlban áll; a táblasorok `dontes_ref`-je „F0.70 (a szerkesztő kérése és kerete, 2026-11-30 …)”, az E32-kapu elkerülésére.
+5. **`DT993` helyőrző** csak a `dontesek/uj/` fájlban áll; a táblasorok `dontes_ref`-je „F0.70 (a szerkesztő kérése és kerete, 2026-11-30 …)”, az E32-kapu elkerülésére.
 6. **Modellnév:** a Batch-sorok provenienciájában a `claude-sonnet-5-5` áll; a begyűjtött 1 748 válasz `model` mezője mind `claude-sonnet-5-5`, tehát egyezik.
-7. **Maradék gazdája:** nyitott tétel `N-F0n` (a `nyitott/uj/` fájlban).
+7. **Maradék gazdája:** nyitott tétel `N253` (a `nyitott/uj/` fájlban).
 
 8. **Olvasó-teszt (ismert, nem ebből a diffből):** a `teszt_pilot_aranymintaval` két bukása (H0398 „arab […]”, 202 != 201) a main-en helyben is megvan, a CI-ben zöld; valószínűleg a régi helyi olvasó-adatbázis (az IRÁNY 2. szálának „három olvasó-teszt mérése friss adatbázison” tétele rendezi). Az integrátor döntése: nem akadály.
