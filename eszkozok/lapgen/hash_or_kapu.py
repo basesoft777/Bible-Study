@@ -6,7 +6,8 @@ A `<fájl>` a változott fájlok listája, soronként egy útvonal (a CI `valtoz
 `push_elott.py` saját listája). Ha a lista az új lapgenerátort vagy a mércéjét érinti (`ERINTO_ELOTAGOK`,
 `ERINTO_FAJLOK`), vagy a `naplok/F218_referencia.tsv` bármely útvonalát (a mérce bármely bemenetét: BDB-adat,
 licenc, referencialap, …; a #878, #904 szabályhiánya, DT944), a `naplok/F218_referencia.tsv` minden sorának hash-e összevetődik a fájl mai tartalmával
-(`regresszio.hash_or`); eltérésnél HIBA (kilépési kód 1), a megváltozott bemenetek listájával. Így a mérce bemenetének
+(`regresszio.hash_or`); eltérésnél kiadási módban HIBA (kilépési kód 1), munka módban FIGYELMEZTETÉS (0), a megváltozott bemenetek
+listájával; a mód egy kapcsolója `regresszio.HASH_OR_MOD` (218c: munka mód a lezárásig), a kiadás `--mod kiadas`. Így a mérce bemenetének
 változása nem maradhat rejtve addig, amíg valaki a regressziót le nem futtatja. Ha a lista nem érinti a generátort,
 a kapu nem fut (0).
 
@@ -27,7 +28,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 # a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.SZUNET_TSV)
+ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV)
 
 
 def referencia_utvonalak(gyoker=None):
@@ -55,12 +56,25 @@ def erintett(utvonalak, referencia=None):
 
 def main(argv=None, gyoker=None):
     p = argparse.ArgumentParser(description='A regressziós mérce hash-őre (csak ha a változás a lapgenerátort vagy a mérce bemenetét érinti)')
-    p.add_argument('--valtozott-lista', required=True, help='a változott fájlok listája, soronként egy útvonal')
+    p.add_argument('--valtozott-lista', help='a változott fájlok listája, soronként egy útvonal (kiadási módban elhagyható: '
+                                             'az őr akkor mindig fut)')
+    p.add_argument('--mod', choices=(regresszio.MOD_MUNKA, regresszio.MOD_KIADAS), default=None,
+                   help='alap: a regresszio.HASH_OR_MOD kapcsoló; munka módban az eltérés FIGYELMEZTETÉS (0), '
+                        'kiadási módban BUKÁS (a /kiadas és a lapkiadás útja)')
     args = p.parse_args(argv)
-    with open(args.valtozott_lista, encoding='utf-8') as f:
-        utvonalak = [s.strip() for s in f if s.strip()]
+    mod = args.mod or regresszio.HASH_OR_MOD
+    if args.valtozott_lista:
+        with open(args.valtozott_lista, encoding='utf-8') as f:
+            utvonalak = [s.strip() for s in f if s.strip()]
+    elif mod == regresszio.MOD_KIADAS:
+        utvonalak = None
+    else:
+        p.error('--valtozott-lista kötelező (csak kiadási módban hagyható el)')
     gyoker = gyoker or regresszio.GYOKER
-    talalat = erintett(utvonalak, referencia_utvonalak(gyoker))
+    if utvonalak is None:
+        talalat = ['(kiadási mód: mindig fut)']
+    else:
+        talalat = erintett(utvonalak, referencia_utvonalak(gyoker))
     if not talalat:
         print('RENDBEN  F218 mérce hash-őr: a változás nem érinti sem a lapgenerátort, sem a mérce bemenetét, nem fut')
         return 0
@@ -69,17 +83,17 @@ def main(argv=None, gyoker=None):
               % (talalat[0], regresszio.REFERENCIA_TSV))
         return 1
     try:
-        db, szunetelo = regresszio.hash_or_reszletes(gyoker)
+        db, megvaltozott = regresszio.hash_or_reszletes(gyoker, mod)
     except regresszio.MerceHiba as exc:
-        print('HIBA     F218 mérce hash-őr: %s' % exc)
+        print('HIBA     F218 mérce hash-őr (%s mód): %s' % (mod, exc))
         print('         Javítás: a regresszió futtatása, majd bájtra egyező lapnál a hash-sorok frissítése külön '
               'commitban (a brief 8.1 pontja).')
         return 1
-    for b_id, utvonal, ok in szunetelo:
-        print('SZÜNET   F218 mérce hash-őr: %s %s eltér, nem mérve (%s; %s)'
-              % (b_id, utvonal, ok, regresszio.SZUNET_TSV))
-    print('RENDBEN  F218 mérce hash-őr: %d sor egyezik, %d szünetel (érintett: %d változott fájl)'
-          % (db, len(szunetelo), len(talalat)))
+    for b_id, utvonal, ok in megvaltozott:
+        print('FIGYELMEZTETÉS  F218 mérce hash-őr (munka mód, 218c): %s %s eltér (%s); kiadási módban BUKÁS'
+              % (b_id, utvonal, ok))
+    print('RENDBEN  F218 mérce hash-őr (%s mód): %d sor egyezik, %d eltér (figyelmeztetés) (érintett: %d változott fájl)'
+          % (mod, db, len(megvaltozott), len(talalat)))
     return 0
 
 
