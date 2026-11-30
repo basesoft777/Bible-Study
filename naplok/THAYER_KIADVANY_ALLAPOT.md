@@ -108,6 +108,12 @@ Csak a repó korábbi, nyilvános forrásokból készült felméréséből (`nap
 - **218c nyersjel-kapu** (az integrátor szálán): a Thayer 849 és a BDB 888 nyers jeles szócikke; a kötet előtt javítandó (4. (d)).
 - **A fordítás költségplafonja** (#917 után): a mért 112,59 USD + a lemondott duplikált adag; a 120 USD-s keret túllépése a szerkesztőé.
 
+## 4/B. A szerkesztő szava a felmérés után (2026-11-30, szó szerint)
+
+- A licencről: „mos mi formázzuk”; pontosítva: „de meg vannak ennek a részletei mint a bdb-nél , azt hogy nem most nem a tervezésre vonatkozott”. Az integrátor értelmezése: a mai láncban a formázás (szakaszolás, fordítás, megjelenítés) már a saját munkánk; a Morton-féle formázás a kiadványba nem kerül.
+- Az irányról: „fussunk neki újra. ha jól gondlom ugyanúgy van rá szakaszoló, ugyanúgy könyv szerinti kötetett fel tudunk rá épiteni”; „de online-ra terveztük a bdb -s is”. Az integrátor értelmezése: a Thayer a BDB-terv szerint megy, elsősorban online, az olvasó szakasz-nézetében, teljes szócikkekkel (DT971, DT972, DT976); a kötet mellékág.
+- Ebből: az 5. pont 1. kérdése (rövidítés) elvetve, mert ütközik a DT976-tal („a teljes a termék”, „ne legyen két változat”); a 2. (első könyv) online termékben nem kérdés, csak egy esetleges PDF-kötetnél. A 4–7. pont a BDB-terv technikai alapértelmezése. Döntésszám nincs: a szerkesztő szava itt rögzítve, a végleges döntés (licenc) a szerkesztő kifejezett igenjével kerül a `DONTESEK.md`-be.
+
 ## 5. Nyitott döntések (a szerkesztőé) és javaslat
 
 | # | Kérdés (olvasói mondattal) | Javaslat |
