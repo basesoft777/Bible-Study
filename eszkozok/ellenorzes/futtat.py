@@ -30,6 +30,7 @@ diff-refekkel hivja, csak a helyi, kezi futtatashoz marad tartalek.
 
 import argparse
 import os
+import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -394,7 +395,22 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
 
     nyers['E5'] = SZ.e5_tartalomvesztes_or(diff_alap, diff_fej, commit_uzenet)
     # E26 (F30): veglegesszam az agon; push-esemenynel (main) nem ertelmezett
-    nyers['E26'] = SZ.e26_vegleges_szam_agon(diff_alap, diff_fej, commit_uzenet, esemeny)
+    # F0.71: a helyorzo-utkozes a main hegyevel (helyben is) es -- CI-ben, E26_PR_SZAM + GH_TOKEN mellett -- a tobbi nyitott PR-ral
+    fo_ref, mas_prok, e26_hiba = None, None, []
+    if esemeny == 'pull_request' and diff_alap and diff_fej:
+        try:
+            fo_ref = 'origin/main' if subprocess.call(
+                ['git', 'rev-parse', '--verify', '-q', 'origin/main'], cwd=ROOT,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0 else None
+        except OSError:
+            fo_ref = None
+        if os.environ.get('E26_PR_SZAM'):
+            mas_prok, hiba = SZ.e26_nyitott_prok_helyorzoi(os.environ['E26_PR_SZAM'], fo_ref or 'origin/main', diff_fej)
+            if hiba:
+                e26_hiba.append(SZ.Talalat('E26', SZ.SZINT['E26'], '.github/workflows/ellenorzes.yml', 0,
+                                           'A helyőrző-ütközés nem ellenőrizhető: %s.' % hiba))
+    nyers['E26'] = SZ.e26_vegleges_szam_agon(diff_alap, diff_fej, commit_uzenet, esemeny,
+                                              fo_ref=fo_ref, mas_prok=mas_prok) + e26_hiba
     # E27 (F40): hivatkozas-ellenorzes; a diff-hatokort maga kezeli
     nyers['E27'] = SZ.e27_hivatkozas(diff_alap, diff_fej, esemeny)
     # E30 (F112): ekezet nelkuli magyar szo a PR commit-uzeneteiben; --teljes modban nincs base..head
