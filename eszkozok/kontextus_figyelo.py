@@ -7,9 +7,8 @@ Claude Code PostToolUse-hook. Az asztali app a projekt `.claude/settings.json` h
 ezért a felhasználói `~/.claude/settings.json` hívja egy indítón át (`~/.claude/hooks/kontextus_figyelo_indito.py`), amely
 a hook-bemenet `cwd` mezőjéből megkeresi ezt a szkriptet a worktree-ben. A hook bemenete (stdin, JSON) megadja a session átiratát
 (`transcript_path`); a szkript az átirat végéről kiolvassa az utolsó asszisztens-üzenet `usage` mezőjét, és ebből a
-mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átlép egy küszöböt (150 ezer, 200 ezer, utána
-minden további 50 ezer; az integrátornál 250 ezer, 300 ezer, utána 50 ezrenként), egyszer figyelmeztet. Integrátor az a
-session, amelynek munkakönyvtára (`cwd`) nevében az `integrator` szó áll (a szerkesztő, 2026-11-30: „300 ezernél”): a figyelmeztetés `additionalContext`-ként a modellhez jut. Küszöb alatt
+mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átlép egy küszöböt (250 ezer, 300 ezer, utána
+minden további 50 ezer; minden sessionben, az integrátorban is (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”)), egyszer figyelmeztet: a figyelmeztetés `additionalContext`-ként a modellhez jut. Küszöb alatt
 és ismételt lépésnél nem ír semmit.
 
 A szkript soha nem állítja meg a munkát: hiba esetén csendben kilép 0-val. A nyers átiratot nem írja ki.
@@ -26,10 +25,8 @@ import tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-ELSO_KUSZOB = 150000
-CSERE_KUSZOB = 200000
-INTEGRATOR_ELSO_KUSZOB = 250000
-INTEGRATOR_CSERE_KUSZOB = 300000
+ELSO_KUSZOB = 250000
+CSERE_KUSZOB = 300000
 LEPES = 50000
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
 
@@ -62,32 +59,18 @@ def utolso_kontextus(atirat):
     return None
 
 
-def integrator_e(mappa):
-    """Integrátor-session-e: a munkakönyvtár utolsó tagjában az `integrator` szó áll."""
-    if not mappa:
-        return False
-    return 'integrator' in os.path.basename(os.path.normpath(str(mappa))).lower()
-
-
-def kuszobok(integrator=False):
-    if integrator:
-        return INTEGRATOR_ELSO_KUSZOB, INTEGRATOR_CSERE_KUSZOB
-    return ELSO_KUSZOB, CSERE_KUSZOB
-
-
-def kuszob_szint(tokenek, integrator=False):
+def kuszob_szint(tokenek):
     """0 = küszöb alatt; különben a legutóbb átlépett küszöb."""
-    elso, csere = kuszobok(integrator)
-    if tokenek < elso:
+    if tokenek < ELSO_KUSZOB:
         return 0
-    if tokenek < csere:
-        return elso
-    return csere + ((tokenek - csere) // LEPES) * LEPES
+    if tokenek < CSERE_KUSZOB:
+        return ELSO_KUSZOB
+    return CSERE_KUSZOB + ((tokenek - CSERE_KUSZOB) // LEPES) * LEPES
 
 
-def uzenet(tokenek, szint, integrator=False):
+def uzenet(tokenek, szint):
     ezer = tokenek // 1000
-    elso, csere = kuszobok(integrator)
+    elso, csere = ELSO_KUSZOB, CSERE_KUSZOB
     if szint == elso:
         return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token (küszöb: %d ezer). A következő lépéshatárra készítsd elő '
                 'a cserét: döntések fájlba, átadó jegyzet a közös jegyzetmappába (MUNKAMENET.md „Lépéshatári átadás”).'
@@ -119,8 +102,7 @@ def futtat(bemenet):
     tokenek = utolso_kontextus(atirat)
     if not tokenek:
         return None
-    integrator = integrator_e(bemenet.get('cwd'))
-    szint = kuszob_szint(tokenek, integrator)
+    szint = kuszob_szint(tokenek)
     fajl = allapot_fajl(bemenet.get('session_id') or atirat)
     if szint == 0 or szint <= mar_szolt(fajl):
         return None
@@ -131,7 +113,7 @@ def futtat(bemenet):
         pass
     return json.dumps({'hookSpecificOutput': {
         'hookEventName': bemenet.get('hook_event_name') or 'PostToolUse',
-        'additionalContext': uzenet(tokenek, szint, integrator)}}, ensure_ascii=False)
+        'additionalContext': uzenet(tokenek, szint)}}, ensure_ascii=False)
 
 
 def main(argv):

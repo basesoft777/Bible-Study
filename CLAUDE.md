@@ -83,7 +83,7 @@ Minden sessionre érvényes, az integrátorra is.
 7. **Egyszerre egy lapgen-tesztfutás** a gépen (3–4 GB; a gép sora: `MUNKAMENET.md` „Menet-ellenőrzés” 5.); más session folyamatát soha nem állítod le.
 8. **Magyarul minden**, a kérdésdoboz és a gombok is.
 9. **Titok, kulcs, token** soha nem jelenik meg (CI: titokkeresés); levél, Zenodo, domain, fiókművelet és végleges törlés csak a szerkesztőtől.
-10. **Kontextus-plafon:** kb. 150–200 ezer tokennél csere teljes átadó jegyzettel, a lépéshatáron (az integrátornál kb. 300 ezer, vagy naponta). Részlet: `MUNKAMENET.md` „Lépéshatári átadás”.
+10. **Kontextus-plafon:** kb. 300 ezer tokennél csere teljes átadó jegyzettel, a lépéshatáron (figyelmeztetés 250 ezernél; az integrátornál naponta is). Részlet: `MUNKAMENET.md` „Lépéshatári átadás”.
 
 A feladatjelentés (`naplok/F<nn>_jelentes.md`) első tartalmi sora a mért lelet, számmal; a kellemetlen eredmény sem mellékes (alak és gépi ellenőrzés: `BRIEF_SABLON.md` „Jelentés”). A szerkesztő mondata szó szerint, idézőjelben jut el a sessionhöz.
 
