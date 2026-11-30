@@ -22,13 +22,13 @@
 - Az olvasó maradék lassúságának javítása (első megnyitás 1–3 s, 23 lassú lekérdezés; F235 2. rész, N230–N233): csak a mérés fut (2026-11-30), a javítás az újraépítésben. Fizetős fordítás: a görög rövid jelentések a te döntésedig nem (lent).
 
 ## Így dolgozunk
-- Egyszerre legfeljebb 2 szál; egy szál = egy ág + egy PR, a session cserélhető (150–200 ezer token kontextusnál csere átadó jegyzettel; cikkírásnál a lépéshatáron, a prózát egy modell egy menetben írja; minden döntés indoklással azonnal fájlba).
+- Egyszerre legfeljebb 2 szál; egy szál = egy ág + egy PR, a session cserélhető (300 ezer token kontextusnál csere átadó jegyzettel, a te szavad, 2026-11-30: „Igen, mindenkinél”; cikkírásnál a lépéshatáron, a prózát egy modell egy menetben írja; minden döntés indoklással azonnal fájlba).
 - A hibának három kimenete van: javítva / elvetve egy sor indokkal / rád vár; hamis tartalmat mutató hiba nem vethető el.
 - Csak olvasó-kód: gyors sáv. Adat, generátor, próza: nehéz kör, független ellenőrrel (DT919).
 - Új szabály helyett gépi kapu; az elvárt kimenetet ember írja vagy hagyja jóvá. Egy lépés = egy kis PR, és kész lépés rögtön a main-be megy; a menet közben talált hiba külön tétel, nem bővíti a futó lépést, kivéve a pár soros javítást (a te szavad, 2026-11-24: „Igen, így”).
 - Technikai kérdésben a session dönt; tartalmi kérdés az integrátorhoz, a döntés a session döntésfájljába (DT920).
 - A te mondatodat a sessionök szó szerint, idézőjelben kapják: a célhűség-próbán így a terv 13% helyett 77%-ban a mondatodat méri, de nem mindig, ezért a válasz az eredményt mérő kapu és a gyors visszajelzés, nem új nyilvántartás (2026-11-24, `naplok/CELHUSEG_PROBA_2026-11-24.md`).
-- Az állapot csak leírva él: ez a lap, a PR-ok első sora (Mérce · Állapot · Következő · Akadály), a DONTESEK. Az integrátor kb. 150–200 ezer tokennél vagy naponta cserél (a te szavad, 2026-11-30: „Integrátor 150–200 ezer”), és karcsún indul: ez a lap és egy rövid átadó jegyzet.
+- Az állapot csak leírva él: ez a lap, a PR-ok első sora (Mérce · Állapot · Következő · Akadály), a DONTESEK. Az integrátor is kb. 300 ezer tokennél, vagy naponta cserél (a te szavad, 2026-11-30: „300 ezernél”, mert 150 ezernél „nagyon kevés munka fér bele”), és karcsún indul: ez a lap és egy rövid átadó jegyzet.
 
 ## Rád vár
 - **A JOHD-cikk validátorának megkeresése** (pénz, külső közlés; 568 tétel, ~5–6 óra, bruttó 60–100 ezer Ft): Susánszki Judit, tartalék Grüll Tiborné. Erre vár a két JOHD-PR (#762, #763), a kézirat végső köre és a decemberi beküldés. Kiküldésre kész (2026-11-27): az útmutató semleges (második ellenőr és kísérő levél említése nélkül), a felület újratelepítve, az E1-link új tokennel; a linkek a letétben (`linkek_kuldeshez.txt`); a cím még `logoszlexikon` aldomainen.
