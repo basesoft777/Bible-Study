@@ -377,6 +377,30 @@ def _szint_diff_szerint(talalat, alap_szint, hozzaadott_cache, diff_alap, diff_f
     return 'JELENTES'
 
 
+def elo_pr_cim(payload_cim, esemeny='', pr_szam='', futtat_gh=None, uzenet=None):
+    """F0.74: a PR cime futaskor a GitHub API-bol (`gh pr view <szam> --json title`, a CI sajat GH_TOKEN-jevel), hogy a
+    cim javitasa utan egy sima ujrafuttatas elegendo legyen (az esemeny-payload az indulaskori cimet tartja).
+    Ha nem PR-esemeny, nincs szam, vagy az API nem erheto el: a payload cime, es ezt kiirja (stderr)."""
+    uzenet = uzenet or (lambda t: print(t, file=sys.stderr))
+    if esemeny != 'pull_request' or not str(pr_szam).strip():
+        return payload_cim
+    futtat_gh = futtat_gh or (lambda szam: subprocess.run(
+        ['gh', 'pr', 'view', str(szam), '--json', 'title', '--jq', '.title'],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60))
+    try:
+        p = futtat_gh(str(pr_szam).strip())
+        cim = p.stdout.decode('utf-8', 'replace').strip()
+        if p.returncode == 0 and cim:
+            if cim != payload_cim.strip():
+                uzenet('F0.74: a PR cime elo lekerdezesbol: %r (a payloadban: %r)' % (cim, payload_cim))
+            return cim
+        ok = 'kilepes=%s %s' % (p.returncode, p.stderr.decode('utf-8', 'replace').strip()[:200])
+    except (OSError, subprocess.SubprocessError) as exc:
+        ok = '%s' % exc
+    uzenet('F0.74: a PR cimet az API nem adta (%s); visszaeses az esemeny-payload cimere: %r' % (ok, payload_cim))
+    return payload_cim
+
+
 def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', commit_uzenet='', esemeny=''):
     """Visszaad: {szabaly: [Talalat, ...]} -- a Talalat.szint mar a vegleges
     (D8-cal leminositett) szint."""
@@ -534,7 +558,8 @@ def main():
         eredmeny = fut(
             valtozott_relativ, args.teljes,
             diff_alap=args.diff_alap, diff_fej=args.diff_fej,
-            pr_cim=args.pr_cim, commit_uzenet=commit_uzenet, esemeny=args.esemeny,
+            pr_cim=elo_pr_cim(args.pr_cim, args.esemeny, os.environ.get('E26_PR_SZAM', '')),
+            commit_uzenet=commit_uzenet, esemeny=args.esemeny,
         )
     szoveg, hiba_van = jelentes_szoveg(eredmeny, args.teljes, args.minta, args.esemeny)
     print(szoveg)
