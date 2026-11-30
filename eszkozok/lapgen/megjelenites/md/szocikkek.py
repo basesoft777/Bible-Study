@@ -404,7 +404,11 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
         K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv, 'ures')))
         _bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv, 'ures', 'megjegyzes')))
         return
-    iro.cimsor(3, ny.s(ny.kulcs('cim.szocikkek.nyelv', nyelv), strongok=tuple(szo.strong for szo in resz.szavak)))
+    if len(resz.szavak) == 1:
+        iro.cimsor(3, ny.s(ny.kulcs('cim.szocikkek.nyelv', nyelv, 'egy'), szo=szo_iras(ny, resz.szavak[0])))
+    else:
+        iro.cimsor(3, ny.s(ny.kulcs('cim.szocikkek.nyelv', nyelv),
+                           szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak)))
     iro.ures()
     K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
                                  szakasz=szakasz, elso=min(resz.pontok), utolso=max(resz.pontok)))

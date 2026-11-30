@@ -161,8 +161,14 @@ def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
     if not hid_modell.mondatok:
         sz = m.szamlalo
         szavak = tuple(szo_iras(ny, szo) for szo in hid_modell.szavak)
-        bekezdes(iro, ny.s('s4.p6.gorog', szavak=szavak, n=sz.osszes(), e=sz.egyezo, c=sz.szocsalad) if sz.szocsalad
-                 else ny.s('s4.p6.gorog.csalad_nelkul', szavak=szavak, n=sz.osszes(), e=sz.egyezo))
+        if len(szavak) == 1:   # egy szónál egyes szám, kettős zárójel nélkül (D34, O58)
+            bekezdes(iro, ny.s('s4.p6.gorog.egy', szo=szavak[0], n=sz.osszes(), e=sz.egyezo, c=sz.szocsalad)
+                     if sz.szocsalad else ny.s('s4.p6.gorog.egy.csalad_nelkul', szo=szavak[0], n=sz.osszes(),
+                                                e=sz.egyezo))
+        else:
+            bekezdes(iro, ny.s('s4.p6.gorog', szavak=szavak, n=sz.osszes(), e=sz.egyezo, c=sz.szocsalad)
+                     if sz.szocsalad else ny.s('s4.p6.gorog.csalad_nelkul', szavak=szavak, n=sz.osszes(),
+                                                e=sz.egyezo))
         return
     for mondat in hid_modell.mondatok:
         bekezdes(iro, _szo_mondat(ny, mondat, szo_nagy))

@@ -20,6 +20,8 @@ SZERZOSEG_RX = re.compile(r'\s*\*\((?:kézi|generált)\)\*\s*$')
 # A cím → azonosító térkép kiegészítése az új szakaszrendben nem létező, régi szakaszokkal és alrészekkel.
 REGI_CIMEK = {
     'Alkalmazás és tanítói egyezés': 'alkalmazas',   # a régi 6/b. (DT756: kivezetve)
+    # a 218c 1. gyökere (sablon_dontes_v2) átírta a `cim.lxx` sort; a régi és a befagyasztott lapok a régi címet hordozzák
+    'LXX-fordítói döntések': 'lxx',
 }
 # Az alrészek sablonkulcsai, amelyeket a kapuk azonosítanak (az azonosító a kulcs `cim.` utáni része).
 ALRESZ_KULCSOK = ('cim.elofordulasok.szoveg',)
