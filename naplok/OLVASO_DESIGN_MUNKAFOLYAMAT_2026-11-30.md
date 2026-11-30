@@ -22,35 +22,37 @@
 - **API:** élő kérés (keresés, belépés, jogosultság, fizetős blokk, jegyzet).
 Az ingyenes út (Károli, navigáció, alapszótár, DT983) API nélkül is működik.
 
-## 2. A munkafolyamat
+## 2. A munkafolyamat: kevés kör, hosszú tervezés az ágas előnézeten
 
-Minden lépés a generátor lezárása után indul (`IRANY.md` 1. szál), kivéve a 0. lépést. Egy lépés = egy session, egy kis PR. A design-skillek a `design:` csomagból jönnek; a frontend-design az Anthropic hivatalos bővítménye, az 5. lépésnél kell bekapcsolni.
+A szerkesztő (2026-11-30): „nem akarok sok kört futni ebben , inkább legyen hosszab a tervezés egy gyors ágas nézeten + hogyan tervezzük meg a blokokat erre már van valahol egy artifact felmérés - ez is a láncba be kell rakni”.
 
-| Lépés | Mi történik | Eszköz | Ki dönt | Session-idő |
+Ezért nincs külön mockup-, bírálati és specifikációs kör. A tervezés **egyetlen hosszú menet**, rögtön kódban, az ágas előnézeten (8775–8779; `MUNKAMENET.md` „Rövid sávok”). Te élőben nézed és igazíttatod, ahogy a rövid design-sávban. Amit jóváhagysz, az már maga a statikus szelet, nem kell külön lefordítani kódra. A design-skillek a menet **belsejében** futnak, alügynökként vagy a session saját lépéseként, és nem kérnek tőled külön nézést. Minden lépés a generátor lezárása után indul (`IRANY.md` 1. szál), kivéve a 0. lépést.
+
+| Lánc | Mi történik | Eszköz | A te részed | Session-idő |
 |---|---|---|---|---|
-| **0. Mentés — kész** | A C ág fent van a távoli tárolóban, PR nélkül, csak mentésként (`cd14c899`, 2026-11-30; a szerkesztő: „Igen, töltsd fel”). A main-en semmi nem változott. | `git push` | te (megvolt) | — |
-| **1. Leltár és a design system frissítése** | Háromirányú összevetés: A (design system) ↔ B (elfogadott vászon) ↔ C (az ág tokenjei). A különbséglista alapján az A frissül: betűkészlet- és színséma-tokencsoport, a Biblialex név, a megszűnt elemek ki. **Minden komponens forrásjelölést kap: statikus / kliens / API.** A tokenek továbbra is gépi úton jönnek: az `arculat.json` az egyetlen forrás, a szinkron egyirányú. | `design:design-system` | technikai: a session; a név és a kimaradó elemek: te | 1 session, kb. 3 óra |
-| **2. Elrendezés** | A tervezőtáblán (D) jóváhagyod a blokk-elrendezést. Utána mockup a Design-vásznon, a frissített design systemmel: **a bibliai navigáció, nulláról** (könyv, fejezet, vers, ugrás igehelyre, előre-hátra, mobilon is), alapnézet (Károli), **szakasz-nézet (a kirakat, DT971)**, szókártya, mobil, offline és „nincs megvéve” állapot. Minden blokkon látszik a forrásjelölés. **A navigáció API nélkül működik:** könyvenként, fejezetenként és versenként stabil URL, a könyv- és fejezetlista statikus fájl, az „ugrás igehelyre” a böngészőben értelmeződik; szervert csak a szabad szöveges keresés kér, vagy azt is statikus index (pl. Pagefind) váltja ki. Offline: az app-héj és a legutóbb olvasott fejezetek (PWA, szűken). | Design-vászon | **te**: az elrendezés | 1 session, kb. 4 óra; a te időd: 1 nézés |
-| **3. Bírálat, utána a te nézésed** | Friss kontextusú bírálat a mockupon (hierarchia, következetesség, használhatóság), a javítás a vásznon. Utána egy nézés eléd, a döntések táblájával. | `design:design-critique` | **te**: a végső mockup | < 1 session; a te időd: 1 nézés |
-| **4. Specifikáció** | A jóváhagyott mockupból fejlesztői specifikáció: tokenek, blokkok, állapotok, töréspontok és szélső esetek (nincs magyar, jobbról balra írt héber, offline, nincs megvéve), valamint blokkonként **az adatforrás (statikus / kliens / API), az URL-séma és a gyorsítótár-szabály**. Ebből lesz az újraírás briefje (`/befogad`). | `design:design-handoff` | integrátor: a brief | < 1 session |
-| **5. Építés** | **Előbb egy szelet:** egy fejezet, egy szó-lap és egy motívumcikk a generátor kimenetéből, statikusan, mélységváltóval, stabil URL-lel (a vélemény 2. lépése); csak ha ez beválik, jön a teljes mag a specifikáció szerint. **Itt lép be a C:** a betűfájlok, a tokencsoportok, a „Megjelenés” menü logikája és a tesztek átültetése. A választott séma ma sütiből, szerveroldalon rajzolódik ki elsőre; a statikus magban ez a böngészőben dől el, a lap elején futó rövid szkripttel (különben az első pillanatban rossz színnel villan fel a lap). Utána a C ág a te szavadra törölhető. | frontend-design (bekapcsolva), a C ág | a session; a brief határa | a brief szerint (az újraírás része) |
-| **6. Kapuk** | Akadálymentességi ellenőrzés: kontraszt mind a 10 séma világos és sötét változatán, a 4 betűkészlettel, valamint billentyűzet, érintési célok, jobbról balra írt szöveg. A lelet **gépi kapuvá** válik (kontrasztmérés az `arculat.json`-ból, CI-ben), nem szabálylistává. **Új gépi kapu: az ingyenes út (Károli, navigáció, alapszótár) kikapcsolt API-val is betölt.** A feliratok szövegeinek átnézése: üres állapot, „angol eredeti”, előfizetés. | `design:accessibility-review`, `design:ux-copy` | a feliratok végső szövege: te | 1 session |
-| **7. Telefonos próba** | F134, a kész felületen. | — | te | a te időd |
+| **0. Mentés — kész** | A C ág fent van a távoli tárolóban, PR nélkül (`cd14c899`, 2026-11-30; a szerkesztő: „Igen, töltsd fel”). | `git push` | megvolt | — |
+| **1. Blokkok: a tervezőtábla** | A blokkokat a meglévő felmérésen tervezzük: **„Biblialex blokk-tervezőtábla”** (D; artifact `TLL6q6XUeSRyLis2Qu1r9o`, kiinduló állapot `olvaso-alapvonal-2026-11-23`, `a3405522`). Hat oszlop (versnézet, szónézet héber, szónézet görög, keresés, lexikoncikk, nem kell); kártyánként magyar és angol cím, HU/EN láthatóság, mélység, jogosultság, adatminta, forrás, licenc. **Saját időbeosztásod szerint** töltöd ki: a 7 általános kérdés (a mélységi fokozatok, a jogosultság általános szabálya, a modulok, a KJV-címkék, az angol alapszöveg, kell-e külön fejezetlap oszlop, a mélységi tartalom) és a kártyák. A „JSON másolása” gomb kimenete a repóba kerül adatként: ez a **blokk-jegyzék** (az olvasó ebből renderel). A tervezőtábla `jog` mezőjét az offline terv két új mezővel bővíti (`naplok/OLVASO_OFFLINE_JOGOSULTSAG_TERV_2026-11-30.md`); ez a kitöltés előtt kerül a táblára. | a tervezőtábla | a kitöltés (aszinkron, nem kör) | a JSON átvétele < 1 óra |
+| **2. Előkészítés, nézés nélkül** | Egy session előkészíti a hosszú menetet. A design system (A) frissítése: a B elfogadott betűi és színei, a C tokenjei, a Biblialex név, forrásjelölés (statikus / kliens / API). A statikus szelet váza a generátor kimenetéből: egy fejezet, egy szó-lap, egy motívumcikk, a blokk-jegyzékből renderelve, stabil URL-lel. **Itt lép be a C:** a betűfájlok a licencekkel, a tokencsoportok, a választó logikája (a lap elején futó szkripttel, nem sütiből) és a tesztek. Az ágas előnézet indítható állapotban várja a következő lépést. | `design:design-system`, frontend-design (bekapcsolva), a C ág | — | 1 session, kb. 4–5 óra |
+| **3. A hosszú tervezés az ágas előnézeten** | **Egy ülés, ameddig kell.** Élőben, a valódi adaton: **a bibliai navigáció nulláról** (könyv, fejezet, vers, ugrás igehelyre, előre-hátra, mobilon; stabil URL, statikus könyv- és fejezetlista, API nélkül), alapnézet (Károli), **szakasz-nézet (a kirakat, DT971)**, szókártya, mélységváltó, offline és „nincs megvéve” állapot, betű és szín. Közben, kérés nélkül: bírálat friss kontextusú alügynökkel (`design:design-critique`), kontraszt- és billentyűzet-ellenőrzés (`design:accessibility-review`), feliratjavaslatok (`design:ux-copy`); ezek javaslatként jönnek eléd. A végén a session leírja a jóváhagyott állapotot (blokkok, adatforrás, URL-séma, gyorsítótár-szabály, szélső esetek; `design:design-handoff`), és ebből lesz az építés briefje. | ágas előnézet, a `design:` skillek | **egy hosszú nézés**; a nézett hash a PR feje (DT886) | 1 hosszú session (Opus, high); a te időd egy ülés |
+| **4. Építés és kapuk** | A teljes mag a brief szerint, a jóváhagyott szeletre építve. Gépi kapuk: kontrasztmérés az `arculat.json`-ból mind a 10 sémára világosban és sötétben, a 4 betűkészlettel; az ingyenes út (Károli, navigáció, alapszótár) kikapcsolt API-val is betölt; a jóváhagyott szelet nem romlik (visszaesés-kapu). | frontend-design, a kapuk | csak ha a kapu vagy a brief határa kérdést vet fel | a brief szerint |
+| **5. Telefonos próba** | F134, a kész felületen. | — | te | a te időd |
+
+**A te köreid:** a tervezőtábla kitöltése (aszinkron), egy hosszú élő nézés, és a telefonos próba. A korábbi két nézés és a külön feliratkör beolvad a 3. lépésbe.
 
 **Később, nem ebben a körben:** `design:user-research` és `design:research-synthesis` a fizetős réteg előtt, néhány próbaolvasóval. Ez külső közlés, a te döntésed.
 
-**Összesen** a 0. lépésen és az építésen túl kb. 4–5 session, 12–15 óra [becslés, ×1,7 nélkül]. A te időd: az elrendezés, két nézés és a feliratok.
+**Munkaigény** (a 0. lépésen és az építésen túl): kb. 2 session, a hosszú tervezőmenettel együtt 8–12 óra [becslés, ×1,7 nélkül].
 
 ## 3. Mikor lép be a C (a be nem olvasztott designok)
 
 - **Most csak a 0. lépés** (mentés; kész). Merge most nem lehet. Az ág a régi szerverre készült, és 876 commitnyira lemaradt; a régi olvasóra az IRÁNY szerint nem költünk. A tartalma ráadásul nem fér a rövid design-sávba sem, mert JS-t, teszteket és szervert is érint.
-- **Az 1. lépésben** a tokenjei a különbséglista egyik oldalát adják (mi van kódban, ami a design systemből hiányzik).
-- **Az 5. lépésben** átültetve lép be az új magba; ott a licenc-README és a tesztek is jönnek.
+- **A 2. lépésben** átültetve lép be: a tokenjei a design system frissítésének egyik bemenetei, a kódja pedig a statikus szeletbe kerül. A betűket és a színeket így a 3. lépésben már élőben, a valódi lapon nézed.
 - **Utána** az ág és a worktree a te szavadra törlődik. Addig rögzített és védett.
 
 ## 4. Döntésre (a tiéd)
 
-1. **A javaslat sorrendje.** Elfogadod-e a 0–7. lépést, a generátor után?
+1. **A lánc.** Elfogadod-e a 0–5. lépést, a generátor után?
 2. ~~**Mentés most.**~~ Eldöntve: „Igen, töltsd fel” (2026-11-30); kész.
-3. **A navigáció kiindulópontja.** Mi a legnagyobb baj a maival? Mondd el néhány szóval; a mockup ebből indul.
-4. **A design system neve.** Javaslat: a „PaRDeS olvasó” az 1. lépésben „Biblialex olvasó” lesz, ugyanabban az artifactban.
+3. **A navigáció kiindulópontja.** Mi a legnagyobb baj a maival? Mondd el néhány szóval; a 3. lépés ebből indul.
+4. **A design system neve.** Javaslat: a „PaRDeS olvasó” a 2. lépésben „Biblialex olvasó” lesz, ugyanabban az artifactban.
+5. **A tervezőtábla kitöltése.** Mehet-e már most, a generátorral párhuzamosan? Csak a te időd kell hozzá, kódot nem érint; ha a generátor után kezded, a 2. lépés addig vár.
