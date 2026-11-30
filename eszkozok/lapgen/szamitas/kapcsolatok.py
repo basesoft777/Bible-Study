@@ -15,6 +15,7 @@ from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
 from lapgen.bemenet import kapcsolat as kapcsolat_be
+from lapgen.bemenet import motivum as motivum_be
 from lapgen.ertekek import (KapcsolatBiztossag, KapcsolatSzerkezet, KapcsolatTipus, Megbizhatosag,
                             MotivumKapcsolatTipus)
 from lapgen.szamitas.vizsgalat import KapuHiba
@@ -72,6 +73,7 @@ class KapcsolatSzakasz:
 @dataclasses.dataclass(frozen=True)
 class MotivumKapcsolatSor:
     masik: MotivumId
+    masik_nev: Lathato   # a másik motívum olvasói neve (B02 `ui_cimke`; D34, O95)
     itt: Igehely
     ott: Igehely
     tipus: MotivumKapcsolatTipus
@@ -187,10 +189,18 @@ def kapu(m):
     return m
 
 
+def _motivum_nev(b, motivum):
+    """A motívum olvasói neve (B02 `ui_cimke`, kézi mező); ha nincs, a lap megáll (az azonosító nem olvasói név)."""
+    sor = motivum_be.b02_motivum(b, motivum)
+    if 'ui_cimke' not in sor.kolofon:
+        raise KapuHiba('8.: a(z) %s motívumnak nincs olvasói neve (B02 `ui_cimke`)' % motivum.kod)
+    return proza(sor.kolofon['ui_cimke'])
+
+
 def szamit_kapcsolodo(korny):
     """A 8. szakasz modellje."""
     b = korny.b
-    sorok = tuple(MotivumKapcsolatSor(r.masik, r.itt, r.ott, r.tipus, _proza(r.funkcio), r.bizonyossag, r.pardes,
+    sorok = tuple(MotivumKapcsolatSor(r.masik, _motivum_nev(b, r.masik), r.itt, r.ott, r.tipus, _proza(r.funkcio), r.bizonyossag, r.pardes,
                                       _proza(r.indok))
                   for r in kapcsolat_be.b46_motivum_kapcsolatok(b, korny.motivum))
     db = {}
