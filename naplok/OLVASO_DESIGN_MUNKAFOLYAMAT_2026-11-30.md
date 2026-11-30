@@ -37,6 +37,21 @@ Ezért nincs külön mockup-, bírálati és specifikációs kör. A tervezés *
 | **4. Építés és kapuk** | A teljes mag a brief szerint, a jóváhagyott szeletre építve. Gépi kapuk: kontrasztmérés az `arculat.json`-ból mind a 10 sémára világosban és sötétben, a 4 betűkészlettel; az ingyenes út (Károli, navigáció, alapszótár) kikapcsolt API-val is betölt; a jóváhagyott szelet nem romlik (visszaesés-kapu). | frontend-design, a kapuk | csak ha a kapu vagy a brief határa kérdést vet fel | a brief szerint |
 | **5. Telefonos próba** | F134, a kész felületen. | — | te | a te időd |
 
+### A skillek lépésenként
+
+| Skill | Lépés | Mit csinál nálunk | Kimenet | Ki futtatja, mikor |
+|---|---|---|---|---|
+| — | 1. Blokkok | Skill nincs: a blokk-döntés a tiéd, a tervezőtáblán. | blokk-jegyzék (JSON → repó) | te, aszinkron |
+| `design:design-system` | 2. Előkészítés | A design system (A) összevetése az elfogadott vászonnal (B) és a C ág tokenjeivel; a frissítés: betűkészlet- és színséma-csoport, Biblialex név, forrásjelölés (statikus / kliens / API) komponensenként, a megszűnt elemek ki. | frissített design system + a különbséglista a naplóban | az előkészítő session, az elején |
+| frontend-design (bekapcsolandó bővítmény) | 2. Előkészítés és 4. Építés | A statikus szelet és a teljes mag kódja **a design system tokenjeivel** (nem a saját ízlésével); a választott betű és szín a lap elején futó szkripttel. | kód az ágon | az előkészítő és az építő session |
+| `design:design-critique` | 3. Tervezőülés | Minden nagyobb nézetváltozat (navigáció, szakasz-nézet, szókártya, mobil) után egy friss kontextusú alügynök nézi a képernyőképet és a kódot: hierarchia, következetesség, használhatóság. | rövid javaslatlista, eléd, élőben döntesz | a tervező session, kérés nélkül, az ülés közben |
+| `design:accessibility-review` | 3. Tervezőülés és 4. Kapuk | Az ülésen: kontraszt a választott sémákon, billentyűzet, érintési cél (≥ 44 px), jobbról balra írt héber. Az építésnél a leletből gépi kapu lesz: kontrasztmérés az `arculat.json`-ból mind a 10 sémára, világosban és sötétben, a 4 betűkészlettel. | élő javítás; CI-kapu | a tervező session; a kaput az építő session írja |
+| `design:ux-copy` | 3. Tervezőülés | A feliratok javaslata a `feliratok.tsv`-be: üres állapot („ehhez a vershez nincs adat”), „angol eredeti”, „nincs megvéve”, offline, hibaüzenetek, HU és EN. | javaslat, te hagyod jóvá | a tervező session, az ülés végén egyben |
+| `design:design-handoff` | 3. Tervezőülés vége | A jóváhagyott állapot leírása: blokkok, adatforrás, URL-séma, gyorsítótár-szabály, állapotok, töréspontok, szélső esetek. | az építés briefje (`/befogad`) | a tervező session, zárásként |
+| `design:user-research`, `design:research-synthesis` | később | Próbaolvasói teszt a fizetős réteg előtt. | — | a te döntésed (külső közlés) |
+
+A frontend-design bővítményt a 2. lépés előtt kell bekapcsolni: egy kattintás, ingyenes. A többi `design:` skill már elérhető.
+
 **A te köreid:** a tervezőtábla kitöltése (aszinkron), egy hosszú élő nézés, és a telefonos próba. A korábbi két nézés és a külön feliratkör beolvad a 3. lépésbe.
 
 **Később, nem ebben a körben:** `design:user-research` és `design:research-synthesis` a fizetős réteg előtt, néhány próbaolvasóval. Ez külső közlés, a te döntésed.
