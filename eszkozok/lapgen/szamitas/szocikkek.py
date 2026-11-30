@@ -36,7 +36,7 @@ from lapgen.szamitas.szotari_nave import Tematikus
 from lapgen.szamitas.szotari_sece import Sece
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo, Szoveg
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, prov
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, proza, prov
 
 
 class Nyelv(enum.Enum):
@@ -148,7 +148,7 @@ class HatterFajta(enum.Enum):
 class LsjSzulo:
     """A szó, amelynek az LSJ-ben önálló szócikke nincs, és a jelzés-mondata (a szerkesztő jóváhagyott mondata, B77)."""
     szo: Szo
-    jelzes: object
+    jelzes: Lathato
 
 
 @dataclasses.dataclass(frozen=True)
@@ -436,7 +436,7 @@ def _gorog_hatter(f, sajat, szavak):
     for s in sajat:
         jelzes = lsj.szulo(s)
         if jelzes is not None:
-            szulok.append(LsjSzulo(f.szo(s), jelzes))
+            szulok.append(LsjSzulo(f.szo(s), proza(jelzes)))
     rokon = tuple(f.szo(s) for s in _rokon_szavak(f, szavak, hiv) if konfig.SZOTAR_LSJ in hiv.szotarai(s))
     if szulok and len(szulok) == len(sajat):
         fajta = HatterFajta.SZULO

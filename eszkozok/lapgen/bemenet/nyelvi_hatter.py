@@ -79,10 +79,16 @@ class Lsj:
 
 
 def b26_lsj(b):
-    """B26 és B77 — az LSJ teljes szövege Strong-szám szerint és a forrás-javítás döntései (l. a modul leírását)."""
+    """B26 (és a B77-en át a forrás-javítás döntései) — az LSJ teljes szövege Strong-szám szerint (l. a modul
+    leírását)."""
     tabla = b._tabla('B26', oszlopok=_LSJ_OSZLOPOK)
     s, sz = tabla.oszlop('Strong_padded'), tabla.oszlop('Teljes_szocikk')
     szocikkek = {sor[s]: sor[sz] for sor in tabla.sorok}
+    return Lsj(b, szocikkek, b77_lsj_forras_javitas(b))
+
+
+def b77_lsj_forras_javitas(b):
+    """B77 — az LSJ forrás-javításának döntései Strong-szám szerint (a sor teljes szótára)."""
     javitasok = {}
     for sor in b._tabla('B77', oszlopok=_LSJ_JAV_OSZLOPOK).szotarak():
         if sor['tipus'] not in _LSJ_JAV_TIPUSOK:
@@ -92,7 +98,7 @@ def b26_lsj(b):
         if sor['strong'] in javitasok:
             raise BemenetHiba('B77: kétszer szereplő Strong-szám (%s)' % sor['strong'])
         javitasok[sor['strong']] = sor
-    return Lsj(b, szocikkek, javitasok)
+    return javitasok
 
 
 class LxxDontesek:
