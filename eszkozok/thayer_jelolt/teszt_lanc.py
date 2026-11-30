@@ -490,7 +490,19 @@ class Lanc(unittest.TestCase):
 
     def test_beir_opus_regi_elavul(self):
         mu = self._munka('G0813')
-        ut, eredeti = self._forditasok()
+        # F7.D3: állapot-független — a G0813 szakaszsorai nélküli másolaton (az A8 óta a valódi táblában már vannak)
+        ut, eredeti = self._forditasok(torol='Thayer\tG0813\tG813\tsz')
+        # a valódi táblában a régi `teljes` sor az A8 beírása óta már `elavult`: a másolatban visszaállítjuk az eredeti `opus` állapotot
+        i_all = F.FEJLEC.index('allapot')
+        sorok = eredeti.split('\n')
+        for i, s in enumerate(sorok):
+            if s.startswith('Thayer\tG0813\tG813\tteljes\t'):
+                c = s.split('\t')
+                c[i_all] = 'opus'
+                sorok[i] = '\t'.join(c)
+        eredeti = '\n'.join(sorok)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(eredeti)
         with self.assertRaises(SystemExit):        # --regi-elavult nélkül megáll (DT-F132c (i))
             F.beir(['G0813'], 'sonnet', '2026.10.25', munka_ut=mu, forditasok_ut=ut)
         n = F.beir(['G0813'], 'sonnet', '2026.10.25', regi_elavult=True, munka_ut=mu, forditasok_ut=ut)
@@ -519,6 +531,24 @@ class Lanc(unittest.TestCase):
         self.assertTrue(uj.startswith(eredeti))         # a régi sorok bájtra azonosak, csak hozzáfűzés
         sorok = [dict(zip(F.FEJLEC, s.split('\t'))) for s in uj.split('\n') if s.startswith('Thayer\tG1941\t')]
         self.assertEqual(TB.strong_magyar(sorok)[1], 'teljes')   # a kezi teljes sor az érvényes
+
+    def test_beir_potol_az_ervenyes_sor_marad(self):
+        """F7 A10 (--potol): az érvényes, azonos forrású szakaszsor marad, a lánc nem fordítja újra (F31); --potol nélkül megáll."""
+        mu = self._munka('G1941')
+        ut, _ = self._forditasok(torol='Thayer\tG1941\tG1941\tsz')
+        F.beir(['G1941'], 'sonnet', '2026.10.25', kezi_marad=True, munka_ut=mu, forditasok_ut=ut)
+        with open(ut, encoding='utf-8', newline='') as f:
+            elso = f.read()
+        sz = TB.szakaszok('G1941')
+        masik = ' '.join('%s MÁS%d' % (TB.token(x['sorszam']), x['sorszam']) for x in sz)
+        mu2 = os.path.join(self.tmp, 'munka2.tsv')
+        tsv_ir(mu2, F.FEJLEC, F.szakasz_sorok('G1941', sz, masik, 'sonnet', 'claude-sonnet-x', '2026.11.30', 'v6', ''), 'munka')
+        with self.assertRaises(SystemExit):
+            F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut)
+        n = F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut, potol=True)
+        with open(ut, encoding='utf-8', newline='') as f:
+            self.assertEqual(f.read(), elso)
+        self.assertEqual(n, 0)
 
 
 class TesztKaroliUjraellenoriz(unittest.TestCase):
