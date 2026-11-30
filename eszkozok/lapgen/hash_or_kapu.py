@@ -38,7 +38,7 @@ def referencia_utvonalak(gyoker=None):
     if not os.path.isfile(ut):
         return frozenset()
     try:
-        sorok = regresszio._tsv(ut, regresszio.REFERENCIA_OSZLOPOK)
+        sorok = regresszio.tsv_sorok(ut, regresszio.REFERENCIA_OSZLOPOK)
     except regresszio.MerceHiba:
         return frozenset()
     return frozenset(s['utvonal'] for s in sorok)
