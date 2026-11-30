@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "b122857e"
+   "commit": "9c6fd4c6"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -196,7 +196,7 @@
    "fazis": "1",
    "allapot": "stop",
    "brief_allapot": "megallt",
-   "most": "Áll. Kész: M0 és A1–A9 (a sorrendtábla elfogyott; 5 303 Strong az A1–A9-ben + 59 az M0-ban; mért összköltség 98,7886 USD). Hátra: 19 kétszer bukott Strong (bukottak-tábla, kézi ítélet) és 83 hiányos szakaszú Strong (F186 óta; külön adag, ~8–11 USD becsléssel) — az integrátor dönt (naplok/THAYER_ELES_naplo.md A9 5.).",
+   "most": "Kész: A1–A10 és a D2 kézi pótlás; a lista mind az 5 426 Strongra kesz; mért összköltség 112,5903 USD. Figyelem: egy másik session duplikált adag710-indítása (lemondva) a becslés szerint további 8,3–10,3 USD-t költött (kumulatív ~120,9–122,9 USD, a 120 USD-s összplafon fölött; a szerkesztőnek jelezve, plafon-döntés az övé). Hátra: Mz (független ellenőr: naplok/ELLENOR_F07_A10_D2.md; javítókör kész) — az integrátor dönt.",
    "fugg": "#3 (kész), #5 (kész), #14 (kész), #154*, #159 (kész), #240*, #241*",
    "tervezett": false,
    "reszletes": "",
@@ -7623,6 +7623,30 @@
      "🟢"
     ],
     "sor": 917,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT978",
+    "feladat": "BDB-kiadvány, fizetés (#902, #907; 2026-11-30)",
+    "kerdes": "Hogyan fizet a vevő, hogyan lép be, mi számláz, és mikor van ár (F1–F5)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 918,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT979",
+    "feladat": "BDB-kiadvány, angol/amerikai eladás (#908, #910, #911; 2026-11-30)",
+    "kerdes": "Hogyan adunk el UK- és amerikai vevőnek (K1–K6)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 919,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

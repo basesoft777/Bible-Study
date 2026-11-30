@@ -181,7 +181,7 @@ def cmd_rogzit(a):
 
 
 def beir(strongok, allapot, datum=None, megjegyzes=None, regi_elavult=False, kezi_felulir=False, kezi_marad=False,
-         munka_ut=None, forditasok_ut=None):
+         munka_ut=None, forditasok_ut=None, potol=False):
     """A munkatábla szakaszsorainak beírása (l. a modul docstringjét). -> a változott/új sorok száma."""
     munka_ut, forditasok_ut = munka_ut or MUNKA_UT, forditasok_ut or FORDITASOK_UT
     munka = list(E.tsv_dict_sorok(munka_ut))
@@ -227,6 +227,8 @@ def beir(strongok, allapot, datum=None, megjegyzes=None, regi_elavult=False, kez
             uj = '\t'.join(r.get(m, '') for m in FEJLEC)
             k = tuple(uj.split('\t')[:5])
             if k in idx:
+                if potol and FV.ervenyes_ujraforditas(sorok[idx[k]].split('\t'), uj.split('\t'), FEJLEC):
+                    continue    # pótlás (F7 A10): az érvényes, ugyanarra a forrásra készült sor marad; csak a hiányzó/elavult sor íródik
                 if sorok[idx[k]].split('\t')[i_all] == 'kezi' and not kezi_felulir:
                     raise SystemExit('védett kezi sor: %s' % (k,))
                 FV.ellenoriz(sorok[idx[k]].split('\t'), uj.split('\t'), FEJLEC, k)   # F182 (F31)
@@ -247,7 +249,8 @@ def beir(strongok, allapot, datum=None, megjegyzes=None, regi_elavult=False, kez
 
 
 def cmd_beir(a):
-    n = beir(a.strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad)
+    n = beir(a.strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad,
+             potol=getattr(a, 'potol', False))
     print('adat/forditasok.tsv: %d sor változott/új (%s)' % (n, ', '.join(a.strongok)))
 
 
@@ -286,6 +289,7 @@ def parser():
     p.add_argument('--regi-elavult', action='store_true')
     p.add_argument('--kezi-felulir', action='store_true')
     p.add_argument('--kezi-marad', action='store_true')
+    p.add_argument('--potol', action='store_true', help='az érvényes, azonos forrású sor marad; csak a hiányzó/elavult íródik (F31)')
     p.set_defaults(fv=cmd_beir)
     return ap
 

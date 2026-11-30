@@ -1052,6 +1052,7 @@ def main(argv=None):
     ap.add_argument('--regi-elavult', action='store_true')
     ap.add_argument('--kezi-felulir', action='store_true')
     ap.add_argument('--kezi-marad', action='store_true')
+    ap.add_argument('--potol', action='store_true', help='beir: az érvényes, azonos forrású sor marad, csak a hiányzó/elavult íródik (F31, A10)')
     ap.add_argument('--eredet', default='', help='rogzit: az eredet szövege a megjegyzésben (pl. a #159 mérő batchéből, újrakapuzva, adag1591)')
     ap.add_argument('--commit', action='store_true', help='bekuld/begyujt/javit/rogzit után a munkamappa commitja és pusholása (api_koteg.git_mentes)')
     ap.add_argument('--onteszt', action='store_true')
@@ -1114,7 +1115,7 @@ def futtat_parancs(a, strongok, cimke):
     if not a.allapot:
         print('HIBA: beir --allapot kell', file=sys.stderr)
         return 2
-    n = beir(strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad)
+    n = beir(strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad, potol=a.potol)
     print('adat/forditasok.tsv: %d sor változott/új (%d Strong)' % (n, len(strongok)))
     return 0
 

@@ -27,7 +27,7 @@ Módszer: a szerepem csak olvasó parancsokat enged, ezért saját szkriptet nem
 | 4. állítás: vers → jelentés tábla | OK | `adat/bdb_vers_jelentes.tsv` | A 77 396 változott sor a `poz` és a proveniencia oszlop nélkül rendezve azonos (`diff` üres); az okkód-megoszlás előtte és utána egyezik. A kézi kulcsok az új pozíción ugyanarra a sorra esnek: H1802/519 „2:6”, H3051/2298 „, 6”, H7804/535 „3:13”, H7585/2805 „Psa 16:10”. A `general()` új megállása hiányzó kulcsnál jó irányú védelem. |
 | 4. állítás: `--ellenoriz` egyezés | NEM ELLENŐRIZHETŐ | `adat/bdb_szakasz_hu.tsv` | A `bdb_szakasz_hu.tsv` (15 004 sor) és a `bdb_vers_jelentes.tsv` újragenerálási egyezését nem futtattam. A CI erre külön HIBA-sort nem adott. |
 | 5. állítás: kapu és teszt | ELTÉRÉS (APRÓ) | `eszkozok/teszt_gyokerok_kapuk.py:466` | `python eszkozok/teszt_gyokerok_kapuk.py BdbRokonKiesesKapu`: 2 teszt, OK. A teszt csak az `en_jelol` / `hu_jelol` függvényt próbálja; a `maradek()` és a `szabaly50…` bukását fixture nem igazolja. Kódolvasás szerint az angol oldal bukna új jelöletlen helyre. A magyar oldal csak árva írásjelet néz, és csak az ismert névalakok után; a hiányzó magyar glossza-jelölőt semmi nem kapuzza. |
-| 6. állítás: licenc-commit | ELTÉRÉS (APRÓ) | `adat/licencek.tsv:7`; `konkordancia/BDB_aram_potlas_README.md:8`; `konkordancia/BDB_teljes_unabridged_README.md:14, 169` | A BDB-sor előtte és utána 10 mező, `allapot=kozkincs`; külön commitokban áll (120a2c9f, 6dcc8e38). Maradék: a `BDB_aram_potlas_README.md` 8. és a fő README 169. sora ma is „tisztázatlan” státuszt állít. A 14. sor „Ugyanez áll a BDB.lexicon-ra” mondata az új szöveg után kétértelmű. A `megjegyzes` mező végén megmaradt az „addig tisztazatlan” (történetinek jelölve). A hivatkozott DT-F0a a `DONTESEK.md`-ben nincs (Grep: 0), és a diff nem hoz `dontesek/uj/` fájlt. |
+| 6. állítás: licenc-commit | ELTÉRÉS (APRÓ) | `adat/licencek.tsv:7`; `konkordancia/BDB_aram_potlas_README.md:8`; `konkordancia/BDB_teljes_unabridged_README.md:14, 169` | A BDB-sor előtte és utána 10 mező, `allapot=kozkincs`; külön commitokban áll (120a2c9f, 6dcc8e38). Maradék: a `BDB_aram_potlas_README.md` 8. és a fő README 169. sora ma is „tisztázatlan” státuszt állít. A 14. sor „Ugyanez áll a BDB.lexicon-ra” mondata az új szöveg után kétértelmű. A `megjegyzes` mező végén megmaradt az „addig tisztazatlan” (történetinek jelölve). A hivatkozott DT978 a `DONTESEK.md`-ben nincs (Grep: 0), és a diff nem hoz `dontesek/uj/` fájlt. |
 | 7. állítás: `forras_javit.py` beszúrás-kezelés | OK | `eszkozok/bdb_jelolt/forras_javit.py:615` | Az új ág csak akkor él, ha a beszúrt tokenek mindegyike tartalmazza a `[…]`-t. A base TSV-ben ilyen token nem volt (a törölt sorokban 0), más diffet nem érint. A `szakasz_bemenet.py` a cseréket az eredeti pozíciókon, hátulról alkalmazza, így az azonos tokenű sorok nem csúsznak egymásra. |
 | 7. állítás: `teszt_angol_javitott` 269 → 271 | NEM ELLENŐRIZHETŐ | `eszkozok/olvaso_szerver/teszt_angol_javitott.py:110-111` | `python eszkozok/teszt_futtat.py --fajl teszt_angol_javitott`: 1 bukás, `25 not less than or equal to 2`. A `len(jav) == 271` és a `len(l8) &gt; 2000` állítás átment. A helyi adatbázis 2026-11-22-i, az L7 és az L8 előtti, ezért a bukás nem ítélhető meg; friss adatbázist nem építhettem. A `teszt_szintek.py`-t (a diff érinti, a CI nem futtatja) a foglalt gép miatt nem indítottam el. |
 | proveniencia | ELTÉRÉS (APRÓ) | `adat/bdb_forras_javitas.tsv` (3 626 új sor) | Az új F240.L8 sorok proveniencia-sora `ts=2026-10-18`, holott 2026-11-30-án keletkeztek (a `KK.FJ_ARGS` rögzített ts-e). |
@@ -49,7 +49,7 @@ Módszer: a szerepem csak olvasó parancsokat enged, ezért saját szkriptet nem
 3. **KÖZEPES: 19 megjelenő magyar sorban maradt árva írásjel** („arám ,”, „szíriai ;”), és a kapu ezt nem látja.
 4. **KÖZEPES: hamis jelölők irodalmi címekben**: legalább 15 az angolban, 6 a magyarban; a magyarban a jelölő közben a valódi helyről hiányzik.
 5. **KÖZEPES: kimaradt angol jelölések** a `NEM_SZO` kivételek miatt (`have` 7, `as loan-word` 9, továbbiak), és a nem közvetlenül a nyelvnév után maradt árva írásjelek.
-6. **APRÓ:** az elavult sorok hash-e változott, és 16 sor hash-e magyar jelölő nélkül frissült; a jelölt sorok száma 2 375, nem 2 483; a licencszöveg maradékai és a rögzítetlen DT-F0a; a kapu-teszt nem próbálja a `maradek()`-ot; a proveniencia `ts` régi dátumot visel.
+6. **APRÓ:** az elavult sorok hash-e változott, és 16 sor hash-e magyar jelölő nélkül frissült; a jelölt sorok száma 2 375, nem 2 483; a licencszöveg maradékai és a rögzítetlen DT978; a kapu-teszt nem próbálja a `maradek()`-ot; a proveniencia `ts` régi dátumot visel.
 
 Nem ellenőrizhető maradt: a `teszt_angol_javitott` (elavult helyi adatbázis), a `teszt_szintek.py`, a két `--ellenoriz` egyezés, és a valódi véletlen minta.
 
@@ -57,7 +57,7 @@ Nem ellenőrizhető maradt: a `teszt_angol_javitott` (elavult helyi adatbázis),
 
 *proveniencia: scope=DictBDB.json, BDB_teljes_unabridged.tsv, forditasok.tsv (szotar=BDB) | forras=eszkozok/bdb_rokon_kieses.py (mérés: argumentum nélkül; javítás: --ir) | ts=2026-11-30*
 
-**Modell:** claude-opus-5-5 (kért: Opus). **Döntések:** `naplok/F240_dontesek.md` L8-D1–L8-D4; licenc: DT-F0a (a `dontesek/uj/bdb-kiadvany-dontesek.md`-ben, PR #898).
+**Modell:** claude-opus-5-5 (kért: Opus). **Döntések:** `naplok/F240_dontesek.md` L8-D1–L8-D4; licenc: DT978 (a `dontesek/uj/bdb-kiadvany-dontesek.md`-ben, PR #898).
 
 1. **Mit tudtunk:** a D14 (2026-11-24) nevezte meg a hibaosztályt; mérés a repóban nem volt; a felmérés (#895) becslése 79 sor / 72 Strong (a látható árva írásjel).
 2. **A hiba helye a láncban:** a nyers forrásban (`DictBDB.json`) az arab (U+0600–06FF stb.), a szír (U+0700–074F) és az etióp (U+1200–139F) blokk egyetlen karaktere sincs; a nyelvnév és a mögötte álló írásjel vagy glossza megvan. A `_convert_bdb.py` csak a HTML-címkéket bontja, nem ejt ki semmit: a hiány a digitalizálásé (Tim Morton / Eliran Wong), onnan öröklődik a TSV-be, a fordításba és a lapra. A nyers forrásból tehát nem állítható vissza (L8-D1: jelölés most, visszaállítás a Sefariából külön, N252).
@@ -77,7 +77,7 @@ Nem ellenőrizhető maradt: a `teszt_angol_javitott` (elavult helyi adatbázis),
    | 4.8, אֲדָמָה (adámá) | „gyök (√): דם vö. arab bekenni” | „gyök (√): דם vö. arab […] bekenni” |
 
    Az ISTENTISZT-001 és a TEREMT-001 lap nem változik (repón kívüli próbagenerálás, 2026-11-30); a többi kiadott lapot a CI méri.
-7. **Licenc (DT-F0a, külön commitok):** az `adat/licencek.tsv` BDB-sorából kikerült a „— tisztázatlan (…)” rész, a megjegyzés a döntést idézi. Az `allapot` (`kozkincs`) és a `cimke` (`közkincs`) eddig is így állt, ezért a generált nézet nem változik. A `BDB_teljes_unabridged_README.md` és a `BDB_aram_potlas_README.md` licencmondata ugyanígy javult.
+7. **Licenc (DT978, külön commitok):** az `adat/licencek.tsv` BDB-sorából kikerült a „— tisztázatlan (…)” rész, a megjegyzés a döntést idézi. Az `allapot` (`kozkincs`) és a `cimke` (`közkincs`) eddig is így állt, ezért a generált nézet nem változik. A `BDB_teljes_unabridged_README.md` és a `BDB_aram_potlas_README.md` licencmondata ugyanígy javult.
 
 ## A javítókör (az 1. ellenőrzés tételei)
 
@@ -90,7 +90,7 @@ Nem ellenőrizhető maradt: a `teszt_angol_javitott` (elavult helyi adatbázis),
 | 5 | KÖZEPES | kimaradt jelölés (`have`, `as loan-word`, `according`) | **javítva:** a kivétel csak „have distinct”; 19 új hely. **Marad (N252):** a nem közvetlenül a nyelvnév után álló árva írásjel („Arabic & ;”, „in Arabic is , but”, „Aramaic סְאָה,, , ,”); az ellenőr felső becslése 98 TSV-sor, gépi jelölése a szó nélkül nem biztos |
 | 6 | APRÓ | elavult sorok hash-e; 16 sor hash-e magyar jelölő nélkül | **javítva:** a 65 elavult sor visszaállt, a hash-ciklus kihagyja őket. **Marad, jelölve:** 25 sorban kevesebb a magyar jelölő, mint az angol (ebből 5-ben nincs egy sem; a fordító ott elhagyta vagy összevonta a nyelvnevet, pl. H4116, H6327, H8040 sz3). Gépi találgatással nem jelöltem; a Sefaria-kör (N252) ezeket a szó beírásával rendezi. |
 | 6 | APRÓ | a jelölt sorok száma 2 483 helyett | **javítva a számban:** 2 389 nem elavult sor szövege változott (fent) |
-| 6 | APRÓ | licenc-maradékok, DT-F0a | **javítva:** a két README; a DT-F0a a PR #898 döntésfájljában áll (a `szamkiosztas` ott ad számot) |
+| 6 | APRÓ | licenc-maradékok, DT978 | **javítva:** a két README; a DT978 a PR #898 döntésfájljában áll (a `szamkiosztas` ott ad számot) |
 | 6 | APRÓ | a kapu-teszt nem próbálja a `maradek()`-ot | **javítva:** fixture-teszt |
 | 6 | APRÓ | a proveniencia `ts=2026-10-18` az új javítótábla-sorokon | **elvetve:** a `forras_javit.py` rögzített `--ts`-e a tábla minden `hivatkozas` során ugyanaz (az L3 és az L7 sorai is ezt viselik); a sor forrását az `indok` mező nevezi meg (`F240.L8`) |
 | 7 | — | `teszt_angol_javitott` | **nem ellenőrizhető helyben:** a teszt a régi `pardes.db`-ből olvas (a D18 szerint olvasó-építés nem indul); a `len(jav) == 271` és a `len(l8) > 2000` átmegy, a 25-ös eltérés a régi adatbázisé |
@@ -99,7 +99,7 @@ Saját lelet a javítókörben: a sziglumszűrő első változata az „NSyriac�
 
 ## Zárás
 
-- **Kész:** a kiesett rokon nyelvi szavak helye jelölt az angol forrásban (3 631) és a magyarban (2 389 sor), árva írásjel 0, kapu (50) és teszt; a HAMART-001 lapjavítása (3 sor); a licencsor (DT-F0a).
+- **Kész:** a kiesett rokon nyelvi szavak helye jelölt az angol forrásban (3 631) és a magyarban (2 389 sor), árva írásjel 0, kapu (50) és teszt; a HAMART-001 lapjavítása (3 sor); a licencsor (DT978).
 - **Ellenőrzés:** `ellenoriz.py` 0 SÉRTÉS (RENDBEN 35, JELENTÉS 15, KÉZI 2); `hu_illeszt.py --ellenoriz` és `bdb_vers_jelentes.py --ellenoriz` bájtra azonos; a nem elavult BDB-sorok `forras_hash`-e mind friss (29 896); `teszt_gyokerok_kapuk.py` OK.
 - **Nyitott:** N252 (Sefaria-visszaállítás, pilot 20 szócikken, L8-D2); a #904 után az L8-D4 (a `bdb_szakaszok.tsv` 283 hibás angol könyvneve); a 25 hiányos magyar sor és a nem közvetlen árva írásjelek (N252).
 - **PR:** #904.

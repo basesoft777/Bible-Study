@@ -5,6 +5,7 @@ thayer_bemenet.py (betöltő), szolista.py (DT-F132h), thayer_kapuk.py (16_sigla
 (prompt, szakaszsorok, beírás ideiglenes másolaton). Futtatás: python eszkozok/thayer_jelolt/teszt_lanc.py
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -71,7 +72,14 @@ class Szolista(unittest.TestCase):
         self.assertTrue(all(k.startswith('G') and len(k) == 5 for k in g))
         self.assertIn('G0012', g)
         # DT476 / F152.14 (K1–K5 átvezetés): az ISTENTISZT-001-ből szándékosan kikerült a Róm 10:12, 10:14, 2Tim 2:22, 1Pét 1:17 hely, így 10 helyett 6
-        self.assertEqual(g['G1941'], 6)
+        # F7.D3 (2026-11-30): az elofordulasok.tsv azóta a végleges ISTENTISZT-001 (DT-F194j) helyeit tartja: a G1941 4 helyen áll
+        # (1Kor 1:2, ApCsel 2:21, ApCsel 22:16, Róm 10:13); az elvárás a fájl független számlálásából jön, nem rögzített szám
+        hely = set()
+        for r in szolista.tsv_dict(szolista.ELOFORDULASOK_UT):
+            if 'G1941' in re.split(r'[+\s,;]+', r.get('strong', '')):
+                hely.add(r.get('igehely', ''))
+        self.assertEqual(g['G1941'], len(hely))
+        self.assertEqual(len(hely), 4)
 
     def test_dinamikus_es_kihagyas(self):
         elof = os.path.join(self.tmp, 'e.tsv')
@@ -482,7 +490,19 @@ class Lanc(unittest.TestCase):
 
     def test_beir_opus_regi_elavul(self):
         mu = self._munka('G0813')
-        ut, eredeti = self._forditasok()
+        # F7.D3: állapot-független — a G0813 szakaszsorai nélküli másolaton (az A8 óta a valódi táblában már vannak)
+        ut, eredeti = self._forditasok(torol='Thayer\tG0813\tG813\tsz')
+        # a valódi táblában a régi `teljes` sor az A8 beírása óta már `elavult`: a másolatban visszaállítjuk az eredeti `opus` állapotot
+        i_all = F.FEJLEC.index('allapot')
+        sorok = eredeti.split('\n')
+        for i, s in enumerate(sorok):
+            if s.startswith('Thayer\tG0813\tG813\tteljes\t'):
+                c = s.split('\t')
+                c[i_all] = 'opus'
+                sorok[i] = '\t'.join(c)
+        eredeti = '\n'.join(sorok)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(eredeti)
         with self.assertRaises(SystemExit):        # --regi-elavult nélkül megáll (DT-F132c (i))
             F.beir(['G0813'], 'sonnet', '2026.10.25', munka_ut=mu, forditasok_ut=ut)
         n = F.beir(['G0813'], 'sonnet', '2026.10.25', regi_elavult=True, munka_ut=mu, forditasok_ut=ut)
@@ -511,6 +531,40 @@ class Lanc(unittest.TestCase):
         self.assertTrue(uj.startswith(eredeti))         # a régi sorok bájtra azonosak, csak hozzáfűzés
         sorok = [dict(zip(F.FEJLEC, s.split('\t'))) for s in uj.split('\n') if s.startswith('Thayer\tG1941\t')]
         self.assertEqual(TB.strong_magyar(sorok)[1], 'teljes')   # a kezi teljes sor az érvényes
+
+    def test_beir_potol_az_ervenyes_sor_marad(self):
+        """F7 A10 (--potol): az érvényes, azonos forrású szakaszsor marad, a lánc nem fordítja újra (F31); --potol nélkül megáll."""
+        mu = self._munka('G1941')
+        ut, _ = self._forditasok(torol='Thayer\tG1941\tG1941\tsz')
+        F.beir(['G1941'], 'sonnet', '2026.10.25', kezi_marad=True, munka_ut=mu, forditasok_ut=ut)
+        with open(ut, encoding='utf-8', newline='') as f:
+            elso = f.read()
+        sz = TB.szakaszok('G1941')
+        masik = ' '.join('%s MÁS%d' % (TB.token(x['sorszam']), x['sorszam']) for x in sz)
+        mu2 = os.path.join(self.tmp, 'munka2.tsv')
+        tsv_ir(mu2, F.FEJLEC, F.szakasz_sorok('G1941', sz, masik, 'sonnet', 'claude-sonnet-x', '2026.11.30', 'v6', ''), 'munka')
+        with self.assertRaises(SystemExit):
+            F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut)
+        n = F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut, potol=True)
+        with open(ut, encoding='utf-8', newline='') as f:
+            self.assertEqual(f.read(), elso)
+        self.assertEqual(n, 0)
+        # vegyes eset (az A10 tényleges esete): az egyik sor `elavult` — csak az íródik újra, a többi érvényes sor marad
+        i_all, i_hu = F.FEJLEC.index('allapot'), F.FEJLEC.index('forditas_hu')
+        sorok = elso.split('\n')
+        celok = [i for i, s in enumerate(sorok) if s.startswith('Thayer\tG1941\tG1941\tsz2\t')]
+        self.assertEqual(len(celok), 1)
+        c = sorok[celok[0]].split('\t')
+        c[i_all] = 'elavult'
+        sorok[celok[0]] = '\t'.join(c)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write('\n'.join(sorok))
+        n = F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut, potol=True)
+        self.assertEqual(n, 1)
+        with open(ut, encoding='utf-8', newline='') as f:
+            uj = f.read().split('\n')
+        self.assertEqual([i for i, (a, b2) in enumerate(zip(sorok, uj)) if a != b2], celok)
+        self.assertIn('MÁS2', uj[celok[0]].split('\t')[i_hu])
 
 
 class TesztKaroliUjraellenoriz(unittest.TestCase):
