@@ -2787,6 +2787,38 @@ vagy nem növekvő darabszámon, az üres `ok` / `dontes_ref` / `proveniencia` m
 és a kétszer szereplő kulcson; a kapu `ELAVULT ELFOGADÁS`-t ír, ha egy sor a mai mérésre már nem illik. Teszt:
 `eszkozok/ellenorzes/tesztek/test_szabalyok.py` `VisszaesesKapuTeszt`.
 
+### 2.77 `szotar_hu_javitas.tsv` — a szótári magyar szöveg javítótáblája (F241, 218c 3. gyökér, 2026-11-30)
+
+Kézi tábla. A 4.2 szótári kártya magyar szövege (és a belőle vett glosszák, a 2.1 tábla Jelentés-cellája is) a BDB
+szakaszfordításából (`bdb_szakasz_hu.tsv`, B18) és a Thayer szakaszfordításából (`forditasok.tsv` `sz<n>` sorai, B14)
+jön. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
+betű+szám+görög tapadás, nyitva maradt zárójel, a következő szócikk átcsúszott utalója). A forrástáblák nem íródnak át
+(DT28); a javítás ennek a táblának a pontos egyezésű cseréje, amelyet a lapgenerátor a szöveg betöltésekor
+kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` és `thayer_fa`
+függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
+
+| Oszlop | Tartalom |
+|---|---|
+| `szotar` | `BDB` · `Thayer` |
+| `strong` | `G####` / `H####` |
+| `kulcs` | a forrássor kulcsa: a BDB-nél a `bdb_szakasz_hu.tsv` `sorszam`-a, a Thayernél a `forditasok.tsv` `jelentes_szam`-a (`sz<n>`) |
+| `hibas_alak` | a forrásszöveg szó szerinti részlete; a sor szövegében pontosan egyszer áll |
+| `javitott_alak` | a helyére kerülő szöveg; üres: a részlet törlődik (pl. a következő szócikk átcsúszott utalója) |
+| `tetel` | a hibatétel azonosítója (pl. `O63`), vagy a kapu találatának leírása |
+| `indok` | egy mondat: mi a hiba, és mi igazolja a javítást (az angol forrás, az LSJ, a BDB rövidítésjegyzéke) |
+| `dontes_ref` | a szöveg jóváhagyása (a lapon megjelenő új szöveg: integrátori jóváhagyás, F241 D-szám) |
+| `proveniencia` | `PROVENIENCIA` (1.5): `manual` vagy `scope=…` |
+
+**Kulcs:** `szotar` + `strong` + `kulcs` + `hibas_alak`; egy forrássorra több csere is állhat, a tábla rendjében
+alkalmazva. **Kapuk (`szotar_javitas.py`):** a betöltő megáll az ismeretlen szótáron, a rossz Strongon vagy kulcson,
+az üres hibás alakon, az üres `tetel` / `indok` / `dontes_ref` mezőn, a nem `manual`/`scope=` provenienciánál, a
+kétszer álló soron és a nyers jelet hordozó javított alakon; a generálás megáll, ha a hibás alak a forrássorban nem
+pontosan egyszer áll (elavult sor). **Nyersjel-kapu:** a javítás utáni szótári szövegben nem állhat „[ET]”, „,;”,
+betű+szám+görög tapadás, és a szócikk kész szövegében (a tagolás és a zárójel-javítás után) a zárójeleknek párban kell
+állniuk; a találat a hellyel és a javasolt javítósorral kiadási módban BUKÁS, munka módban figyelmeztetés a
+kimenetben (D43: a próbalap így mutatja meg, hány javítósor kell). Teszt:
+`eszkozok/lapgen/tesztek/teszt_szotar_javitas.py`.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

@@ -38,7 +38,8 @@ NEM_VIZSGALT = ('B73', 'B75')   # fájl nélküli, nem vizsgált forrás: a list
 KOLOFON_SAJAT = ('B48', 'B49', 'B50')   # a Kolofon saját metaadata (kiadás, lektor, közel-keleti határ; S8d)
 # Javítótábla (D36): nem önálló forrás, hanem egy listázott forrás javítása; a neve nem kerül az Irodalomba (az O113
 # hibafajtája: belső munkatábla neve forrásként). Kötelező mutató: a javított forrás B-azonosítója, amely a listán áll.
-JAVITOTABLA = {'B76': 'B04', 'B77': 'B26'}
+# A B78 a szótári magyar szöveget javítja (B18 BDB és B14 Thayer); a mutató a B14, mert azt minden lap olvassa.
+JAVITOTABLA = {'B76': 'B04', 'B77': 'B26', 'B78': 'B14'}
 
 
 def javitotabla_hibak(jegyzek, javito, unio=None, kapott=None):
