@@ -90,3 +90,9 @@ Alaplap 5 BUKÁS / 21 FIGY · kontroll 6 / 25 · #899-cel 6 / 21 (az 5d9573d2 KO
 
 ## Javaslat: a `kizart.py` arány-ága (generátorhiány; a szöveget a szerkesztő hagyja jóvá)
 Ha a vizsgált/hely arány kerekítve legfeljebb 10, a generátor ValueError-ral megáll; a régi TEREMT-001 lapon itt nincs arány-mondat. (A) `k3.kov.szorzo`: „{szorzo} vers került vizsgálat alá, mint ahány hely a motívumhoz tartozik ({v}, illetve {n})”, a szorzó fokozatonként saját sorral (a régi `_szorzo`). (B) 10-szeres arány alatt nincs arány-mondat.
+
+## A D32–D36 utáni mérés (2026-11-30, ugyanazzal a mérőépítéssel: #899 70676f48 + #820 + a B46/B19 kerülő; a `kizart.py` kerülője megszűnt, a D32 (B) a kódban)
+**Lelet: a 83 ellenőrzött tételből 43 szűnt meg és 40 maradt meg (előtte 25/58). Visszatérő tétel nincs. Az 1. gyökér 30 maradékából 13 maradt meg: (a) 7 · (d) 3 · elvetve 2 · (e) 1.**
+- Megszűnt a jóváhagyott 18-ból 17: O1 O9 O11 O16 O17 O26 O39 O58 O59 O85 O95 O96 O99 O103 O108 O109 O116. A 30-on kívül is megszűnt egy: O10.
+- Megmaradt: (a) O2 O14 O29 O33 O37 O86 O113 · (d) O90 O119 és **O101**: a minta „40% alatt” része a D35-ben jóváhagyott szövegben szándékosan áll, az „(n/N)” része megszűnt · elvetve (D34) O110 O117 · (e) O3.
+- 0. kapu (mindegyik lapon a mai ágbeli kapukóddal): alaplap 7 BUKÁS / 11 FIGY · kontroll 8/11 · 1. gyökér 8/7 · D34 után 8/7. A régi laphoz képest egyetlen nőtt kategória a LISTA_NEVELO (1 → 3); ez a kontrollon is így van, a besorolását az integrátor végzi. A D34 egyik kategóriát sem növelte. A főcím változása (O1) miatt a MOTIVUM_ID 2 → 3 lett volna (a „Hogyan idézd” saját azonosítója); a kapu ezért a saját azonosítót a GENERÁLT-fejlécből is olvassa (c29a52cc).

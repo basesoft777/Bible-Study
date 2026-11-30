@@ -123,7 +123,7 @@ class Glossza(unittest.TestCase):
         self.assertEqual(kiadas.forditas_allapot, m.forditas_allapot)
 
     def test_gk15_a_jeloles_a_megjelenitoben(self):
-        """A hiányzó fordítás „magyar fordítása itt még nem szerepel” (a v2 szövege; korábban „fordításra vár”), az elavult „a fordítás felülvizsgálat alatt” jelölést kap; a jelölés
+        """A hiányzó fordítás „magyar fordítása itt még nem szerepel” (a v2 szövege; korábban „fordításra vár”), az elavult „a magyar fordítás itt még nem végleges” jelölést kap; a jelölés
         sablonszöveg, a forrásszöveg változatlan."""
         m, b = modell('HAMART-001')
         ny = bemenet.nyelv(b)
@@ -131,10 +131,10 @@ class Glossza(unittest.TestCase):
         var = md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, True))
         self.assertEqual(szoveg(var), szoveg(alap) + ' *(magyar fordítása itt még nem szerepel)*')
         elavult = md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, False, True))
-        self.assertEqual(szoveg(elavult), szoveg(alap) + ' *(a fordítás felülvizsgálat alatt)*')
+        self.assertEqual(szoveg(elavult), szoveg(alap) + ' *(a magyar fordítás itt még nem végleges)*')
         self.assertIs(md_szocikkek.szoveg_allapottal(ny, sz.Szoveg(alap, False)), alap)
         self.assertEqual(szoveg(md_szocikkek.jelentes(ny, sz.Jelentes(None, None))),
-                         'a szótár nem ad magyar rövid jelentést')
+                         'Itt nem szerepel magyar rövid jelentés.')
         self.assertEqual(szoveg(md_szocikkek.jelentes(ny, sz.Jelentes(None, alap))),
                          szoveg(alap) + ' *(magyar fordítása itt még nem szerepel)*')
 
@@ -328,7 +328,7 @@ class NyelviHatterGorog(unittest.TestCase):
                                   ('ISTENTISZT-001', 'a rokon szavak közül ezekhez van LSJ-szócikk')):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
-            gorog = next(i for i, s in enumerate(sorok) if s.startswith('### Görög szavak'))
+            gorog = next(i for i, s in enumerate(sorok) if s.startswith(('### Görög szavak', '### Görög szó')))
             cimek = [i for i, s in enumerate(sorok) if s.startswith('#### 4.8.')]
             self.assertEqual(len(cimek), 2, azonosito)   # a görög és a héber nyelvrészben
             eleje = next(i for i in cimek if i > gorog)

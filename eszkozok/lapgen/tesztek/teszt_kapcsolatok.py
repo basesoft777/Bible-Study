@@ -176,8 +176,10 @@ class Megjelenites(unittest.TestCase):
         self.assertIn('    n3 -->|Kontraszt| n42', graf)
 
     def test_a_link_a_masik_motivum_lapjara_mutat_a_cel_jeloles(self):
-        sor = next(s for s in szakasz_sorai('HAMART-001') if s.szoveg.startswith('| [ISTENTISZT-001]'))
-        self.assertTrue(sor.szoveg.startswith('| [ISTENTISZT-001](ISTENTISZT-001_TUDOMANYOS.md) | 1Móz 12:3 |'))
+        # D34 (O95): a link felirata a másik motívum olvasói neve (B02 `ui_cimke`), nem az azonosítója
+        sor = next(s for s in szakasz_sorai('HAMART-001') if s.szoveg.startswith('| [Névbe vetett segítségülhívás]'))
+        self.assertTrue(sor.szoveg.startswith('| [Névbe vetett segítségülhívás](ISTENTISZT-001_TUDOMANYOS.md) | '
+                                              '1Móz 12:3 |'))
         szoveg_resz = ''.join(sor.szoveg[k:v] for k, v, f in sor.tartomanyok if f not in (MEGJEGYZES, JELOLES))
         self.assertNotIn('TUDOMANYOS', szoveg_resz)
 

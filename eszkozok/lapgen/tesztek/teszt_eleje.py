@@ -71,7 +71,8 @@ class LapEleje(unittest.TestCase):
             MD.megjelenit_fej(iro, m, _keret(), None)
             cimsor = [s.szoveg for s in iro.kesz() if s.szoveg.startswith('# ')]
             self.assertEqual(len(cimsor), 1)
-            self.assertTrue(cimsor[0].endswith(' — ' + kiiras(m.cim).szoveg), cimsor[0])
+            # D34 (O1): a főcímben nincs azonosító, csak a motívumtábla címe
+            self.assertEqual(cimsor[0], '# 📖 ' + kiiras(m.cim).szoveg)
 
     def test_ism_a_lap_eleji_meghatarozas_horgonyt_kap(self):
         """DT872: a lap eleji meghatározás a `szakaszok.KRITERIUM_HORGONY` horgonyt kapja, a címe a `fej.hatar.cim`
