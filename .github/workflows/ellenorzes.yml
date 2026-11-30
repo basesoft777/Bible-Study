@@ -326,6 +326,25 @@ jobs:
           fi
           echo "Minden ellenorzes RENDBEN."
 
+  # F243: titokkereses a PR commitjain (a szerkeszto, 2026-11-26: „menjen”). A gitleaks hivatalos Actionje, rogzitett
+  # commit-hash-sel (v3.0.0); szemelyes fiokon licenckulcs nem kell, a GitHubon fut. PR-komment es SARIF-artefakt nincs
+  # (a talalat ne keruljon ujabb helyre); a talalat a job osszegzeseben latszik, es a job bukik.
+  titokkereses:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks (a PR commitjai)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
   # F20 B6: a feladatkovetes szabalya (E18) -- kulon job, a fenti lepeseket
   # nem modositja (D6). A beerkezo/ mappa nincs a hatokoren.
   feladatkovetes:
@@ -357,6 +376,24 @@ jobs:
           else
             python eszkozok/feladatok.py ellenoriz
           fi
+
+      # F243: negy kis kapu a PR diffjen (csv es UTF-8 wrapper a valtozott eszkozok/**/*.py-ban, generalt_proba/ torlese,
+      # nem csomagolhato csomag; a brief ellenorzesi szintje jelzes) es a CLAUDE.md meretkapuja (12 600 bajt)
+      - name: F243 -- kis kapuk es a CLAUDE.md merete
+        env:
+          EVENT_NEV: ${{ github.event_name }}
+          PR_ALAP_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python eszkozok/indulo_teher.py --kapu
+          if [ "$EVENT_NEV" = "pull_request" ]; then
+            PR_ALAP_SHA=$(git rev-parse --verify -q HEAD^2 >/dev/null && git rev-parse HEAD^1 || echo "$PR_ALAP_SHA")
+            python eszkozok/ellenorzes/kis_kapuk.py --alap "$PR_ALAP_SHA"
+          fi
+
+      - name: F243 -- a kis kapuk es a meretkapu tesztjei
+        run: |
+          python eszkozok/ellenorzes/tesztek/test_kis_kapuk.py
+          python eszkozok/teszt_indulo_teher.py
 
       - name: feladatok.py tesztek
         run: python eszkozok/teszt_feladatok.py

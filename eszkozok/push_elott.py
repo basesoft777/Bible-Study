@@ -93,6 +93,8 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_push_elott.py',
     'eszkozok/teszt_gepsor.py',
     'eszkozok/ellenorzes/tesztek/test_zar.py',
+    'eszkozok/ellenorzes/tesztek/test_kis_kapuk.py',
+    'eszkozok/teszt_indulo_teher.py',
     'eszkozok/teszt_brief_lezaras.py',
     'eszkozok/teszt_lepes_jelzes.py',
     'eszkozok/teszt_generalt_nezetek.py',
@@ -106,6 +108,7 @@ STATIKUS_HIVASOK = [
     'eszkozok/visszhang/tanu_kinyer.py ellenoriz',
     'eszkozok/szakirodalom_kinyer.py ellenoriz',
     'eszkozok/teszt_feladatok.py',
+    'eszkozok/indulo_teher.py --kapu',
 ] + STATIKUS_TESZTEK
 # Futási adattól függő hívások (a workflow-ban változókkal): a szkript-útvonal egyezik.
 DINAMIKUS_SZKRIPTEK = [
@@ -115,6 +118,7 @@ DINAMIKUS_SZKRIPTEK = [
     'eszkozok/feladatok.py',
     'eszkozok/generalt_nezetek.py',
     'eszkozok/lapgen/hash_or_kapu.py',
+    'eszkozok/ellenorzes/kis_kapuk.py',
 ]
 # A futási adattól függő hívások kötelező argumentumai (a hívásaik egyikében szerepelniük kell).
 DINAMIKUS_ARGUMENTUMOK = {
@@ -124,6 +128,7 @@ DINAMIKUS_ARGUMENTUMOK = {
     'eszkozok/feladatok.py': ['ellenoriz', '--pr-alap'],
     'eszkozok/generalt_nezetek.py': ['--ir', '--pr-modositott'],
     'eszkozok/lapgen/hash_or_kapu.py': ['--valtozott-lista'],
+    'eszkozok/ellenorzes/kis_kapuk.py': ['--alap'],
 }
 # Csak a CI-ben futó, nem bukó jelentés-lépések.
 EGYEZES_KIVETEL = [
@@ -747,6 +752,11 @@ def kapu(args):
     with open(lista_fajl, 'w', encoding='utf-8') as f:
         f.write('\n'.join(fajlok) + '\n')
     fut.lepes('F218 mérce hash-őr (hash_or_kapu.py)', [PY, 'eszkozok/lapgen/hash_or_kapu.py', '--valtozott-lista', lista_fajl])
+
+    # 1/c. F243: a négy kis kapu a diffen (csv/UTF-8 wrapper, `generalt_proba/` törlése, csomag; a szint jelzés) és a
+    # `CLAUDE.md` méretkapuja (mindig fut, gyors)
+    fut.lepes('F243 kis kapuk (kis_kapuk.py)', [PY, 'eszkozok/ellenorzes/kis_kapuk.py', '--alap', alap, '--fej', fej])
+    fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
 
     # 2. E1
     rc, study = kihagyhato(L_E1, 'E1 szűrés (study_fajlok_szurese.py)',
