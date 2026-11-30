@@ -16,7 +16,7 @@
 - Új lexikonlap: csak a TEREMT-001 (2026-11-12: „ez a következő a többi fagyasztva”). Befagyasztva: KIRALY, ALVIL, MENNY, ANTROP, HODIT, TEREMT-002.
 - Új olvasó-felmérés és javítókör a régi olvasón. Az olvasó-szerverre csak nagyon indokolt esetben költünk (a te szavad, 2026-11-24: „olvasai serverre ne költsünk csak ha nagyon indokolt”): a kiadási minimum olvasói határa a 218c sorában áll; az LSJ-kártyák javítótáblája (PR-A, PR-B) az olvasó újraépítésére vár.
 - Új motívumcikk, amíg nincs homonima-jelzés a jelöltlistán; kivétel a TEREMT-001 (DT914).
-- A BDB-lektor többi javaslata a lapon: csak egy jövőbeli kiadásban (N228).
+- A BDB-lektor többi javaslata a lapon: csak egy jövőbeli kiadásban (DT914).
 - Az olvasó átkötése az új generátor számításaira (#236) és a szókártyák motívum nélküli belépési pontjai (#237): nincsenek a sorban.
 - Az olvasó maradék lassúságának javítása (első megnyitás 1–3 s, 23 lassú lekérdezés; F235 2. rész, N230–N233): csak a mérés fut (2026-11-30), a javítás az újraépítésben. Fizetős fordítás: a görög rövid jelentések a te döntésedig nem (lent).
 
