@@ -1,6 +1,6 @@
 # A BDB magyar fordítása mint fizetős kiadvány — eladhatósági felmérés (2026-11-30)
 
-**Fő lelet:** a kiadványhoz **8 099 Strong-szám mind lefedett** (0 üres, 0 hiányzó fordítás; 29 902 élő sor, 6 490 419 karakter, 1 011 709 szó), de **négy akadály** áll az eladás előtt: (1) a digitális forrás (DictBDB.json) licence „tisztázatlan” a repó szerint; (2) a #878 (F240.L7: 19 → 0 rosszul feloldott könyvhivatkozás) még **nyitott**, a main-en a hiba bent van; (3) az F240.L8 (kiesett arab/etióp szavak) még nincs megmérve, a saját közelítő számlálásom legalább **79 sor / 72 Strong** (hamis, csonka olvasói szöveg); (4) a szöveg gépi fordítás (29 968 Sonnet + 30 Opus sor, 2 üres modell-mezővel), a szerzői jogi védettsége jogászi kérdés (DT116). Az angol, könyvenként szeletelt kiadvány (6. pont) fordítási költség nélkül indulhat; egy kis könyv (Jónás) szelete becslés szerint 46–82 oldal. A fix havi költség egyéni vállalkozóként (mellékállás) **13 600–37 500 Ft/hó** [becslés a repó jelentéseiből]; 4 990 Ft-os áron ez havi **3–8** eladással fedezett közvetlen értékesítésnél.
+**Fő lelet:** a kiadványhoz **8 099 Strong-szám mind lefedett** (0 üres, 0 hiányzó fordítás; 29 902 élő sor, 6 490 419 karakter, 1 011 709 szó), de **négy akadály** áll az eladás előtt: (1) a digitális forrás (DictBDB.json) licence „tisztázatlan” a repó szerint; (2) a #878 (F240.L7: 19 → 0 rosszul feloldott könyvhivatkozás) még **nyitott**, a main-en a hiba bent van; (3) az F240.L8 (kiesett arab/etióp szavak) még nincs megmérve, a saját közelítő számlálásom legalább **79 sor / 72 Strong** (hamis, csonka olvasói szöveg); (4) a szöveg gépi fordítás (29 968 Sonnet + 30 Opus sor, 2 üres modell-mezővel), a szerzői jogi védettsége jogászi kérdés (DT116). Az angol, könyvenként szeletelt kiadvány (6. pont) a 4. akadályt kikerüli (nincs gépi fordítás), az 1–2. akadály érinti; fordítási költség nélkül indulhat; egy kis könyv (Jónás) szelete becslés szerint 46–82 oldal. A fix havi költség egyéni vállalkozóként (mellékállás) **13 600–37 500 Ft/hó** [becslés a repó jelentéseiből]; 4 990 Ft-os áron ez havi **3–8** eladással fedezett közvetlen értékesítésnél.
 
 *Proveniencia: scope=BDB-eladhatóság | forras=a repó (adat/forditasok.tsv, adat/licencek.tsv, naplok/, DONTESEK.md, NYITOTT_FELADATOK.md, IRANY.md) és `gh pr view` | ts=2026-11-30 | modell=claude-sonnet-5-5. A számok szkripttel számoltak (`split('\t')`), a nyers tábla a kontextusba nem került. Új webes kutatás nem történt.*
 
@@ -126,7 +126,7 @@ Előfeltételek a fentiekhez, külön: az L7 merge (kész, csak a merge), az L8 
 
 **Jogi korlát az értékesítési formára:** `Elofizetes_es_tamogatoi_modell.md` 49–58. sor: fizetőfal mögé csak olyan tartalom kerülhet, amelyhez a projektnek kizárólagos joga van; BY-SA-eredetű tartalom (Louw–Nida, SDBH, LSJ) zárt rétegben nem lehet. A BDB-fordítás az `BDB_forditas` sor szerint „minden jog fenntartva”, és a DT-F86c a saját fordítást kifejezetten nem engedi a freemium csomagba — tehát a jelenlegi döntések szerint a fordítás **fizetős rétegbe való**, de egy letölthető fájl nem „zárt réteg”: aki megveszi, másolatot kap; a licenc (EULA/felhasználási feltétel) és a vízjelezés a szerkesztő és a jogász kérdése. A jelentés a CC 4.0 2(a)(5)(C) pontját említi a technikai védelemről, emlékezetből idézve, nem igazolva.
 
-## 6. Angol nyelvű, olvasóbarát szeletelésű kiadvány (kiegészítés, a szerkesztő szavára)
+## 6. Angol kiadvány, olvasóbarát szeleteléssel (kiegészítés, a szerkesztő szavára)
 
 *A szerkesztő (2026-11-30): „szerintem angolnak is van alapja , olvasóbarát szeleteléssel”. Proveniencia: scope=BDB-angol-szelet | forras=konkordancia/TAHOT_kivonat.tsv, konkordancia/BDB_teljes_unabridged.tsv, adat/bdb_vers_jelentes.tsv, adat/bdb_szakaszok.tsv, konkordancia/LXX_versszintu_parok.tsv, adat/licencek.tsv; ingyenes elérés: élő oldalak 2026-11-30 | modell=claude-sonnet-5-5. Szkripttel számolva; a „becslés” jelzésű oldalszámok feltevésesek.*
 
@@ -195,7 +195,16 @@ Megnézve 2026-11-30, nem a repóból:
 
 **Mitől lenne más a miénk** (tény, nem ítélet): az ingyenes elérés Strong-számonként, egy-egy teljes szócikkel adja a szöveget; nem tartalmaz könyvenkénti vagy szakaszonkénti szókészlet-szeletet, a BDB hivatkozásainak javítását, verszintű LXX-megfelelést a repó adataival, és nincs kötetként letölthető, szerkesztett nyitó- és kísérőszöveggel. Hogy ezt a vevő megveszi-e, e-könyv-eladási adat nélkül nem mérhető.
 
-### 6.5 Munka (becslés ×1,7)
+### 6.5 Az 1–4. akadályból mi érinti az angolt?
+
+| Akadály | Az angolt is érinti? |
+|---|---|
+| 1. Digitális forrás licence | **igen** (ugyanaz a `DictBDB.json`) |
+| 2. #878 (L7) könyvhivatkozások | **igen** (a javítás a közös forrásfájlon fut; merge előtt hamis hivatkozás van a szövegben) |
+| 3. L8 kiesett arab/etióp szavak | **valószínűleg igen**: a hiány a nyers forrás átalakításából/fordításból ered; hogy az angol `Teljes_szocikk`-ben is kiesett-e, nem mértem |
+| 4. Gépi fordítás védettsége (DT116) | **nem** (az angol nem fordítás) |
+
+### 6.6 Munka (becslés ×1,7)
 
 A magyarral közös renderelő (4. pont) angolra is jó; a szeletgenerátor (könyv → Strong-lista → szócikk/jelentéspont-kivonat → LXX-sor) új, becslés 4 nyers nap (×1,7 ≈ 7 munkanap) az első kötetre, a további könyvek már csak generálás és mintaolvasás. Az angolnál nincs fordítási költség és nincs a gépi fordítás védettségének kérdése (DT116); marad a digitális réteg licence és a hivatkozás-/héberbetű-javítás.
 
