@@ -72,18 +72,23 @@ NYELV_EN = {'Arabic': 'arab', 'Ethiopic': 'etióp', 'Syriac': 'szír'}
 CSAK_ARVA_EN = {'Aramaic': 'arámi', 'Samaritan': 'szamaritánus', 'Mandean': 'mandeus', 'Mandaean': 'mandeus',
                 'NSyriac': 'újszír', 'Persian': 'perzsa'}
 NYERS_RX = re.compile(r'\b(Arabic|Ethiopic|Syriac)\b(?!\s*<heb>)')
-EN_NEV = re.compile(r'(?<![\w-])(Arabic|Ethiopic|Syriac|%s)(?![\w-])' % '|'.join(CSAK_ARVA_EN))
+# a sziglumba tapadt név („DHM^Epigr.Denkm.Arabic 232”, „Jacob^Arabic Dichter”) irodalmi cím, nem nyelvnév
+EN_NEV = re.compile(r'(?<![\w^.-])(Arabic|Ethiopic|Syriac|%s)(?![\w-])' % '|'.join(CSAK_ARVA_EN))
+EN_TAPADT_JELOLT = re.compile(r'(?<=[a-z^.-])(Arabic|Ethiopic|Syriac) \[…\]')   # kisbetű: az „NSyriac” önálló név
 HEBER = re.compile(r'\s*[֐-׿]')
 ARVA_EN = re.compile(r'\s+[,;:.)]|\s*\(\s*\)')
-# a nyelvnév nem kiesett szót vezet be (jelzőként, hivatkozásként áll): utána / előtte
-NEM_SZO_UTANA = re.compile(r'\s*(?:usage|tribes?\b|have\b|with the subjunctive|as loan-word|literally|according\b|'
-                           r'in derivatives|in compounds|verb flee|dialect|the ordinary|&\s|and (?:Arabic|Ethiopic|Syriac)\b)')
-NEM_SZO_ELOTTE = re.compile(r'(?:\bin|\bthe|\bvulgar|\bnorth\.)\s+$')
+# a nyelvnév nem kiesett szót vezet be (jelzőként, hivatkozásként, irodalmi címben áll): utána / előtte
+NEM_SZO_UTANA = re.compile(r'\s*(?:usage|tribes?\b|have distinct|with the subjunctive|literally|in derivatives|in compounds|'
+                           r'verb flee|dialect|the ordinary|&\s|and (?:Arabic|Ethiopic|Syriac)\b|\d+(?![\d.])|Versions|'
+                           r'Lexicons?\b|Dichter|Heid\b)')
+NEM_SZO_ELOTTE = re.compile(r'(?:\bin|\bthe|\bvulgar|\bnorth\.|\bClass\.|\bGeogr\.|\bReste)\s+$')
 ZARO = ';:.)'
 
-HU_NEV = re.compile(r'(?<![\w-])(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
-HU_CSAK_ARVA = re.compile(r'(?<![\w-])(arámi|szamaritánus|samaritánus|mandeus|mandeai|újszír|perzsa)([a-záéíóöőúüű]*)'
-                          r'(?![\w-])', re.I)
+# a sziglumba tapadt („Doughty^Arab. Des.”) és a pontos rövidítés („Arab.”) nem nyelvnév
+HU_NEV = re.compile(r'(?<![\w^.-])(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
+HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(Arab|arab) \[…\]')
+HU_CSAK_ARVA = re.compile(r'(?<![\w^.-])(arám|szíriai|szamaritánus|samaritánus|mandeus|mandeai|újszír|perzsa)'
+                          r'([a-záéíóöőúüű]*)(?![\w-])', re.I)
 ARVA_HU = ARVA_EN
 NEM_HU_TOLDALEK = ('ia', 'iai', 'iá', 'ián', 'iába', 'iából', 'ic')   # Arábia, Szíria: nem nyelvnév
 
@@ -124,7 +129,11 @@ def en_helyek(t):
             ki.append((m.start(), m.end(), CSAK_ARVA_EN[m.group(1)], mod))
             continue
         if utana.startswith(' ' + JELOLO):
-            mod = 'jelolt'
+            # a korábbi futás glossza-jelölője, amely a mai szabály szerint hamis (a jelölő után szöveg, és az kivétel)
+            utana2 = utana[len(JELOLO) + 1:]
+            hamis = utana2[:1] == ' ' and (HEBER.match(utana2) or NEM_SZO_UTANA.match(utana2)
+                                           or NEM_SZO_ELOTTE.search(t[:m.start()]))
+            mod = 'hamis_jelolt' if hamis else 'jelolt'
         elif HEBER.match(utana):
             mod = 'heber'
         elif utana[:1] and utana[0] in ',;:.)':
@@ -142,10 +151,15 @@ def en_helyek(t):
 def en_jelol(t):
     """(új szöveg, Counter a módokról). Idempotens."""
     stat = collections.Counter()
+    t, n_tapadt = EN_TAPADT_JELOLT.subn(r'\1', t)      # a sziglumba tapadt névről a korábbi jelölő le
+    stat['hamis_jelolt'] += n_tapadt
     darabok, p = [], 0
     for s, e, _ny, mod in en_helyek(t):
         stat[mod] += 1
-        if mod == 'arva':
+        if mod == 'hamis_jelolt':
+            darabok += [t[p:e]]
+            p = e + len(JELOLO) + 1
+        elif mod == 'arva':
             n, be = _arva_csere(t[e:])
             darabok += [t[p:e], be.rstrip(' ') if t[e + n:e + n + 1] in ('',) else be]
             p = e + n
@@ -161,17 +175,22 @@ def en_jelol(t):
 def hu_nevek(t, csak_arva=False):
     if csak_arva:
         return list(HU_CSAK_ARVA.finditer(t))
-    return [m for m in HU_NEV.finditer(t) if not m.group(2).lower().startswith(NEM_HU_TOLDALEK)]
+    return [m for m in HU_NEV.finditer(t) if not m.group(2).lower().startswith(NEM_HU_TOLDALEK)
+            and not (m.group(0) == 'Arab' and t[m.end():m.end() + 1] == '.')]
 
 
 def hu_jelol(hu, en_seq):
     """A magyar sor jelölése. `en_seq`: [(nyelv, jelölt-e)] az angol pár nyelvnevei sorrendben.
     (új szöveg, {'illesztett': n, 'arva': n, 'nem_illesztett_jelolt_en': n})."""
+    stat = collections.Counter()
+    # a korábbi futás hamis jelölői: a sziglumba tapadt név („Doughty^Arab […]. Des.”) és a rövidítés („Arab […].”)
+    hu, n1 = HU_TAPADT_JELOLT.subn(r'\1', hu)
+    hu, n2 = re.subn(r'(?<![\w^.-])Arab \[…\]\.', 'Arab.', hu)
+    stat['hamis_jelolt'] += n1 + n2
     nevek = hu_nevek(hu)
     a = [x for x, _ in en_seq]
     b = [m.group(1).lower() for m in nevek]
     jelolendo = set()
-    stat = collections.Counter()
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     illesztett_en = set()
     for blk in sm.get_matching_blocks():
@@ -184,7 +203,13 @@ def hu_jelol(hu, en_seq):
     for i, m in enumerate(nevek):
         utana = hu[m.end():]
         if utana.startswith(' ' + JELOLO):
-            stat['mar_jelolt'] += 1
+            # a jelölő után szöveg, és az angol pár ezen a helyen nem jelölt: a korábbi futás hamis jelölője
+            if utana[len(JELOLO) + 1:len(JELOLO) + 2] == ' ' and i not in jelolendo:
+                darabok += [hu[p:m.end()]]
+                p = m.end() + len(JELOLO) + 1
+                stat['hamis_jelolt'] += 1
+            else:
+                stat['mar_jelolt'] += 1
             continue
         arva = ARVA_HU.match(utana)
         if arva:
@@ -239,11 +264,13 @@ def maradek(gyoker=GYOKER):
             if len(p) < 3:
                 continue
             for h in en_helyek(p[-1]):
-                if h[3] in ('arva', 'glossza'):
+                if h[3] in ('arva', 'glossza', 'hamis_jelolt'):
                     en.append((p[0], h[3], p[-1][max(0, h[0] - 25):h[1] + 20]))
+            for m in EN_TAPADT_JELOLT.finditer(p[-1]):
+                en.append((p[0], 'hamis_jelolt', p[-1][max(0, m.start() - 25):m.end() + 20]))
     with open(os.path.join(gyoker, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
         sorok = f.read().split('\n')
-    fej = next(s for s in sorok if s.startswith('szotar\t')).split('\t')
+    fej = next(s for s in sorok if s.startswith('szotar\t')).rstrip('\r').split('\t')
     ix = {n: i for i, n in enumerate(fej)}
     for s in sorok:
         if s.startswith('BDB\t'):
@@ -320,6 +347,28 @@ def meres():
 
 
 # ----------------------------------------------------------------------------------------------------------------- írás
+def naplo_ir(f_sorok):
+    """A csere-napló a TSV mai jelölőiből (állapot, nem történet: újrafuttatva ugyanaz). `mod`: `arva`, ha a jelölőt írásjel
+    követi (a kiesett szavak közötti vesszők és az üres zárójel helyén áll), különben `glossza`."""
+    with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# GENERÁLT: eszkozok/bdb_rokon_kieses.py --ir (F240.L8) — a BDB-ből kiesett rokon nyelvi szavak helyének '
+                'jelölői („[…]”) a konkordancia/BDB_teljes_unabridged.tsv-ben; a forrásban (DictBDB.json) a szó nincs meg. '
+                'Döntés: naplok/F240_dontesek.md L8-D1.\n')
+        f.write('\t'.join(['strong', 'sorszam', 'nyelv', 'mod', 'kornyezet']) + '\n')
+        for s in f_sorok:
+            p = s.split('\t')
+            if len(p) < 3 or p[0] == 'Strong_padded':
+                continue
+            k = 0
+            for hs, he, ny, mod in en_helyek(p[2]):
+                if mod != 'jelolt':
+                    continue
+                k += 1
+                utana = p[2][he + len(JELOLO) + 1:he + len(JELOLO) + 2]
+                f.write('\t'.join([p[0], str(k), ny, 'glossza' if utana in ('', ' ') else 'arva',
+                                   p[2][max(0, hs - 30):he + 35].replace('\t', ' ')]) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--strong', help='egy Strong helyei és a jelölt szöveg')
@@ -358,15 +407,6 @@ def main():
             p, uj = en_uj[i]
             print(' ', p[0], uj[:300])
         return
-    if os.path.exists(NAPLO):     # újrafuttatás (bővített nyelvlista): a korábbi sorok maradnak
-        with open(NAPLO, encoding='utf-8') as f:
-            napl = [s.rstrip('\n').split('\t') for s in f if s.strip() and not s.startswith(('#', 'strong\t'))] + napl
-    with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: eszkozok/bdb_rokon_kieses.py --ir (F240.L8) — a BDB-ből kiesett arab/etióp/szír szavak helyének '
-                'jelölése („[…]”); a forrásban (DictBDB.json) a szó nincs meg. Döntés: naplok/F240_dontesek.md L8-D1.\n')
-        f.write('\t'.join(['strong', 'sorszam', 'nyelv', 'mod', 'kornyezet_regi']) + '\n')
-        for r in napl:
-            f.write('\t'.join(x.replace('\t', ' ') for x in r) + '\n')
     erintett = {p[0] for p, _ in en_uj.values()}
     regi_sz = KK.szakasz_hashek(erintett)
     regi_en = {f_sorok[i].split('\t')[0]: KK.sha1(f_sorok[i].split('\t')[-1]) for i in en_uj}
@@ -374,6 +414,7 @@ def main():
         f_sorok[i] = '\t'.join(p[:-1] + [t])
     with open(FORRAS, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(f_sorok))
+    naplo_ir(f_sorok)
     import bdb_konyvfeloldas_javit as L7
     for _kor in range(4):
         for parancs in (['olvaso_szerver/bdb_vers_jelentes.py', '--ts', L7.VJ_TS], ['bdb_jelolt/forras_javit.py'] + KK.FJ_ARGS):
@@ -426,6 +467,8 @@ def main():
             continue
         p = s.split('\t')
         st, jsz, h = p[ix['strong']], p[ix['jelentes_szam']], p[ix['forras_hash']]
+        if p[ix['allapot']] == 'elavult':
+            continue          # az elavult sor nem változik (a hash-e sem)
         if jsz == 'teljes' and st in regi_en and h == regi_en[st]:
             p[ix['forras_hash']] = uj_en[st]
             hash_db += 1
