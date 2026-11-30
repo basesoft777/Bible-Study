@@ -12,6 +12,8 @@
 | D | **Blokk-tervezőtábla** | artifact `TLL6q6XUeSRyLis2Qu1r9o` (2026-11-23) | Nézet × nyelv × mélység × jogosultság; **az elrendezésed vár** (`IRANY.md` „Utána”). |
 | E | **Keret** | `naplok/OLVASO_ARCHITEKTURA_VELEMENY_2026-11-30.md`, DT990, DT991; `naplok/OLVASO_OFFLINE_JOGOSULTSAG_TERV_2026-11-30.md`, DT983–DT988 | Statikus mag + vékony API, a blokk-jegyzék adatként, letisztult alapnézet; „angol eredeti” jelölés; offline és előfizetés. Sorrend: generátor → alap olvasó → szakasz-nézet → fizetős réteg (DT972). |
 
+**A bibliai navigáció** (a szerkesztő, 2026-11-30: „a biblia navigációt teljes mértékben újra kell irni”): a mai navigációs elemek (bibliaválasztó, F210; könyvválasztó; kánon-sáv; a navigációs alsó lap) a design systemben megmaradnak a régi olvasó leírásaként, de az újraírás **nem ezekből indul**. A navigáció saját mockupot és saját specifikációt kap a 2–4. lépésben.
+
 **Ebből:** a design systemet **nem kell újraírni**. A token-rétege gépi, a szerkezete jó. Hiányzik belőle a B (az elfogadott betűk és színek), a D-ből jövő új blokkok, a szakasz-nézet és a Biblialex név. Ez frissítés, nem újraírás. A C kódja a **régi** szerverre készült. Az újraíráskor nem merge-elni kell, hanem a hasznos részét **átültetni** az új statikus magba: a betűfájlokat a licencekkel, a tokencsoportokat, a választó logikáját és a teszteket.
 
 ## 2. A munkafolyamat
@@ -22,7 +24,7 @@ Minden lépés a generátor lezárása után indul (`IRANY.md` 1. szál), kivév
 |---|---|---|---|---|
 | **0. Mentés — most** | A C ág feltöltése a távoli tárolóba, PR nélkül, csak mentésként (ma egyetlen lemezen él). Semmi nem változik a main-en. | `git push` | **te** (a feltöltés a te szavad) | perc |
 | **1. Leltár és a design system frissítése** | Háromirányú összevetés: A (design system) ↔ B (elfogadott vászon) ↔ C (az ág tokenjei). A különbséglista alapján az A frissül: betűkészlet- és színséma-tokencsoport, a Biblialex név, a megszűnt elemek ki. A tokenek továbbra is gépi úton jönnek: az `arculat.json` az egyetlen forrás, a szinkron egyirányú. | `design:design-system` | technikai: a session; a név és a kimaradó elemek: te | 1 session, kb. 3 óra |
-| **2. Elrendezés** | A tervezőtáblán (D) jóváhagyod a blokk-elrendezést. Utána mockup a Design-vásznon, a frissített design systemmel: alapnézet (Károli), **szakasz-nézet (a kirakat, DT971)**, szókártya, mobil, offline és „nincs megvéve” állapot. | Design-vászon | **te**: az elrendezés | 1 session, kb. 4 óra; a te időd: 1 nézés |
+| **2. Elrendezés** | A tervezőtáblán (D) jóváhagyod a blokk-elrendezést. Utána mockup a Design-vásznon, a frissített design systemmel: **a bibliai navigáció, nulláról** (könyv, fejezet, vers, ugrás igehelyre, előre-hátra, mobilon is), alapnézet (Károli), **szakasz-nézet (a kirakat, DT971)**, szókártya, mobil, offline és „nincs megvéve” állapot. | Design-vászon | **te**: az elrendezés | 1 session, kb. 4 óra; a te időd: 1 nézés |
 | **3. Bírálat, utána a te nézésed** | Friss kontextusú bírálat a mockupon (hierarchia, következetesség, használhatóság), a javítás a vásznon. Utána egy nézés eléd, a döntések táblájával. | `design:design-critique` | **te**: a végső mockup | < 1 session; a te időd: 1 nézés |
 | **4. Specifikáció** | A jóváhagyott mockupból fejlesztői specifikáció: tokenek, blokkok, állapotok, töréspontok és szélső esetek (nincs magyar, jobbról balra írt héber, offline, nincs megvéve). Ebből lesz az újraírás briefje (`/befogad`). | `design:design-handoff` | integrátor: a brief | < 1 session |
 | **5. Építés** | Az új statikus mag a specifikáció szerint. **Itt lép be a C:** a betűfájlok, a tokencsoportok, a „Megjelenés” menü logikája és a tesztek átültetése. Utána a C ág a te szavadra törölhető. | frontend-design (bekapcsolva), a C ág | a session; a brief határa | a brief szerint (az újraírás része) |
@@ -44,4 +46,5 @@ Minden lépés a generátor lezárása után indul (`IRANY.md` 1. szál), kivév
 
 1. **A javaslat sorrendje.** Elfogadod-e a 0–7. lépést, a generátor után?
 2. **Mentés most.** Feltöltsük-e a C ágat a távoli tárolóba PR nélkül? Ma csak ezen a gépen él.
-3. **A design system neve.** Javaslat: a „PaRDeS olvasó” az 1. lépésben „Biblialex olvasó” lesz, ugyanabban az artifactban.
+3. **A navigáció kiindulópontja.** Mi a legnagyobb baj a maival? Mondd el néhány szóval; a mockup ebből indul.
+4. **A design system neve.** Javaslat: a „PaRDeS olvasó” az 1. lépésben „Biblialex olvasó” lesz, ugyanabban az artifactban.
