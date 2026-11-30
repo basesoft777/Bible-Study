@@ -71,8 +71,8 @@ def uzenet(tokenek, szint):
     if szint == ELSO_KUSZOB:
         return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token (küszöb: 150 ezer). A következő lépéshatárra készítsd elő '
                 'a cserét: döntések fájlba, átadó jegyzet a közös jegyzetmappába (MUNKAMENET.md „Lépéshatári átadás”). '
-                'Az integrátornál a csere kb. 300 ezernél esedékes.' % ezer)
-    return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a 200 ezres cserehatár fölött (integrátornál 300 ezer). '
+                'Ez az integrátorra is érvényes.' % ezer)
+    return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a 200 ezres cserehatár fölött (az integrátornál is). '
             'A mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd a cserét az '
             'indító sessionnek vagy a szerkesztőnek. Minden további lépés a teljes kontextust újraolvassa.' % ezer)
 

@@ -29,11 +29,12 @@ A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés n
 | A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT972 (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
 | A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | DT974 | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
 | A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT976 (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
+| Fizetés (F1–F5) és angol/amerikai eladás (K1–K6): a javaslat szerint (5. pont); a K2–K4 külső lépése és fizetős tanácsadása előtt külön szó kell | DT-F0a, DT-F0b (e fájl ága) | „Igen, javaslat szerint” (mindkettőre, a kérdésdobozban) |
 
 ## 4. Fut
 
 - **F240.L8** (session local_22ec8a64, ág `claude/f240-l8-*`): a DictBDB.json-ból minden arab, szír és etióp írás hiányzik — 3 742 előfordulás 2 277 szócikkben, a magyarban 1 025 sor árva írásjellel; további 163 hely (arámi, szamaritánus, perzsa, mandeus, újszír). Integrátori döntés: most jelölő („arab […]”) gépi kapuval; utána visszaállítás a Sefariából, előbb 20 szócikkes pilot (elérés, illeszthetőség, költség). Ugyanitt a licencek.tsv BDB-sora a DT966 szerint.
-- **F240.L8 állapota:** PR #904 — angolul 3 627 jelöletlen hely → 0, a magyarban 918 árva írásjeles sor → 0; a kiadott HAMART-001 lapon lapjavításként (integrátori döntés, D3), a régi/új sor a szerkesztő végső átnézésére.
+- **F240.L8 állapota:** PR #904 — angolul 3 627 jelöletlen hely → 0, a magyarban 918 árva írásjeles sor → 0; a kiadott HAMART-001 lapon lapjavításként (integrátori döntés, D3), a régi/új sor a szerkesztő végső átnézésére. **Bent (2026-11-30):** a szerkesztő kérdése: „de ezeket most javaitjuk nem?”; a válasz: most jelölő, a szavak visszaállítása a Sefaria-pilot után; a szerkesztő szava: „Igen, most mehet”.
 - **Kész:** #902 (tárhely és előfizetés; VPS marad; Revolut Business: 1% + 80 Ft, van előfizetés-API, de egyéni vállalkozó Business-fiókja kérdéses; a Pro fiók a 11-04-i jegyzet szerint nem terhel automatikusan), #905 (a teljes kötet oldalszáma: Jónás 100 A5, Zsoltárok 1 068 egyszeri bejegyzéssel).
 
 ## 5. Nyitott döntések (a szerkesztőé) és az integrátor javaslata
@@ -58,11 +59,11 @@ A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (loca
 
 | # | Kérdés | Javaslat | Állás |
 |---|---|---|---|
-| F1 | Fizetés közvetlenül (Stripe) vagy viszonteladóval (Paddle) | Közvetlen Stripe; a Paddle csak az angol kiadás külföldi vevőinek jöhet szóba | nyitott |
-| F2 | A Revolut szerepe | Csak párhuzamos tisztázás (Business fiók egyéni vállalkozónak?); a döntés addig a Stripe | a Pro-n nincs előfizetés: a szerkesztő: „nem érhető el , ez már volt tisztázva” |
-| F3 | Belépés | Clerk ingyenes csomag (e-mail-link, 50 000 havi felhasználóig); alternatíva: saját e-mail-link a VPS-en | nyitott (a szerkesztő: „mi ez a clerk?”, megválaszolva) |
-| F4 | Számlázó | Számlázz.hu (kis forgalomnál olcsóbb, a NAV-bejelentést kifejezetten vállalja) | nyitott; a Billingót megnéztük (lent) |
-| F5 | Induló ár | Az első termékkel együtt | nyitott |
+| F1 | Fizetés közvetlenül (Stripe) vagy viszonteladóval (Paddle) | Közvetlen Stripe; a Paddle csak az angol kiadás külföldi vevőinek jöhet szóba | **eldöntve, javaslat szerint** (DT-F0a, 2026-11-30: „Igen, javaslat szerint”) |
+| F2 | A Revolut szerepe | Csak párhuzamos tisztázás (Business fiók egyéni vállalkozónak?); a döntés addig a Stripe | **eldöntve, javaslat szerint** (DT-F0a, 2026-11-30: „Igen, javaslat szerint”); a Pro-n nincs előfizetés: a szerkesztő: „nem érhető el , ez már volt tisztázva” |
+| F3 | Belépés | Clerk ingyenes csomag (e-mail-link, 50 000 havi felhasználóig); alternatíva: saját e-mail-link a VPS-en | **eldöntve, javaslat szerint** (DT-F0a, 2026-11-30: „Igen, javaslat szerint”); korábban: a szerkesztő: „mi ez a clerk?”, megválaszolva |
+| F4 | Számlázó | Számlázz.hu (kis forgalomnál olcsóbb, a NAV-bejelentést kifejezetten vállalja) | **eldöntve, javaslat szerint** (DT-F0a, 2026-11-30: „Igen, javaslat szerint”); a Billingót megnéztük (lent) |
+| F5 | Induló ár | Az első termékkel együtt | **eldöntve, javaslat szerint** (DT-F0a, 2026-11-30: „Igen, javaslat szerint”) |
 
 **Billingo** (a szerkesztő: „népszerű, meg kellene nézni akkor mit tud”; webes felmérés, 2026-11-30, fiók nélkül): az API-s számlázás minden csomagban külön díjas kiegészítő; az API tud számlát, sztornót, kiküldést, PDF-et, külföldi partnert, 36 pénznemet, AAM-jelölést, díjbekérőt; NAV-szinkron minden csomagban (az API-számla automatikus bejelentését hivatalos szöveg nem mondja ki); webhook és beépített Stripe-összekötés nincs (a Számlázz.hu-nál sincs). Havi nettó, Basic + API-kiegészítő: 50 számla 4 080 Ft (Számlázz.hu Agent 2 690), 500 számla 7 680 Ft (Számlázz.hu 9 990). Forrás: billingo.hu/arak, billingo.hu/szolgaltatasok/api, api.swaggerhub.com/apis/Billingo/Billingo/3.0.14 (ts=2026-11-30). Ebből: 50 számla/hó alatt a Számlázz.hu olcsóbb, 51 fölött a Billingo [számítás, a sávhatárok szerint].
 
@@ -72,12 +73,12 @@ A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (loca
 
 | # | Kérdés | Javaslat | Állás |
 |---|---|---|---|
-| K1 | UK/US vevő: viszonteladó (MoR) vagy közvetlen eladás saját UK- és amerikai regisztrációval | MoR: Stripe Managed Payments, tartaléknak Paddle (kb. 8–12% összdíj; 15 USD-s kötet ≈ 1,26 USD, 6 USD/hó ≈ 0,70 USD) | nyitott |
-| K2 | Stripe-kérdés: elfogadja-e a mellékállású EV-t és a szótár-előfizetést; USD→HUF kifizetés | Igen, a fiók megnyitásakor; Paddle csak elutasítás után | nyitott (külső közlés) |
-| K3 | Magyar könyvelői vélemény a MoR-bevétel könyveléséről és NAV-jelentéséről | Igen, az első angol eladás előtt (hivatalos forrás nincs: a terv gyenge pontja) | nyitott |
-| K4 | Amerikai adótanácsadói vélemény (W-8BEN, forrásolás; a HU–US egyezmény 2024 óta nem él) | Igen, egyszer, az első amerikai eladás előtt | nyitott |
-| K5 | Az angol ár bruttó vagy adó felül | USA: adó felül; UK: áfával együtt | nyitott |
-| K6 | Az előfizetés UK-besorolása a HMRC-től | Most nem; csak közvetlen útnál | nyitott |
+| K1 | UK/US vevő: viszonteladó (MoR) vagy közvetlen eladás saját UK- és amerikai regisztrációval | MoR: Stripe Managed Payments, tartaléknak Paddle (kb. 8–12% összdíj; 15 USD-s kötet ≈ 1,26 USD, 6 USD/hó ≈ 0,70 USD) | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”) |
+| K2 | Stripe-kérdés: elfogadja-e a mellékállású EV-t és a szótár-előfizetést; USD→HUF kifizetés | Igen, a fiók megnyitásakor; Paddle csak elutasítás után | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”); a fióknyitás külső közlés: előtte a szerkesztő külön szava |
+| K3 | Magyar könyvelői vélemény a MoR-bevétel könyveléséről és NAV-jelentéséről | Igen, az első angol eladás előtt (hivatalos forrás nincs: a terv gyenge pontja) | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”) |
+| K4 | Amerikai adótanácsadói vélemény (W-8BEN, forrásolás; a HU–US egyezmény 2024 óta nem él) | Igen, egyszer, az első amerikai eladás előtt | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”) |
+| K5 | Az angol ár bruttó vagy adó felül | USA: adó felül; UK: áfával együtt | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”) |
+| K6 | Az előfizetés UK-besorolása a HMRC-től | Most nem; csak közvetlen útnál | **eldöntve, javaslat szerint** (DT-F0b, 2026-11-30: „Igen, javaslat szerint”) |
 
 **Stripe a saját dokumentációja szerint** (a szerkesztő: „a stripe infónak te keress utánna”; webes felmérés fiók nélkül, ts=2026-11-30):
 - **Fióknyitás:** magyar egyéni vállalkozó nyithat fiókot („businesses (including sole proprietors)”, https://stripe.com/legal/ssa/hu 1.1); csak a magáncélú használat kizárt, a mellékállás nem.
