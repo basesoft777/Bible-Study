@@ -1,4 +1,4 @@
-**Fő lelet:** könyvenkénti BDB-szeletet ma **senki nem kínál** (8 célzott keresés; a legközelebbi, BDB-alapú Armstrong–Busby–Carr csak glosszát adott, és nem kapható); a verssorrendes, ritka szavas (teljes ÓSZ-ben < 50) szeletben **a mai adat a vers-szavak 96%-ához pontos BDB-jelentéspontot ad** (Jónás 125 / 130, Zsoltárok 3 962 / 4 096), egy Jónás-kötet **20 A5 oldal** (héber + Károli szöveggel 27); a vers–jelentéspont tábla „17%”-a (27 232 sor) **mind olyan szócikk (4 977 Strong), amelyet a BDB maga nem tagol — nincs mit javítani**; minden előfordulás jelentésponthoz rendelése finomításként **kb. 110–150 USD** (Sonnet 5.5, Batch, ×1,7), előfeltételként nem kell.
+**Fő lelet:** könyvenkénti BDB-szeletet ma **senki nem kínál** (8 célzott keresés; a legközelebbi, BDB-alapú Armstrong–Busby–Carr csak glosszát adott, és nem kapható); a verssorrendes, ritka szavas (teljes ÓSZ-ben < 50) szeletben **a mai adat a vers-szavak 93–97%-ához pontos BDB-jelentéspontot ad** (Jónás 125 / 130, Ruth 231 / 242, 1Móz 1–11 661 / 712, Zsoltárok 3 962 / 4 096), egy Jónás-kötet **20 A5 oldal** (héber + Károli szöveggel 27); a vers–jelentéspont tábla „17%”-a (27 232 sor) **mind olyan szócikk (4 977 Strong), amelyet a BDB maga nem tagol — nincs mit javítani**; minden előfordulás jelentésponthoz rendelése finomításként **kb. 110–150 USD** (Sonnet 5.5, Batch, ×1,7), előfeltételként nem kell. A 15 ötlet kéttengelyes rangsorában (7. pont) a gyors nyerő a verssorrendes kísérőkötet és a teljes magyar BDB kötetekben (a meglévő adat 95–100%-a kész), a kirakat a szakasz-nézet (Jónás 1 mintaoldal; nem a szó-lap).
 
 # A BDB-kiadvány többlete — versenytársak, egyszerű és verssorrendes szeletek, jelentéspont-lefedés (2026-11-30)
 
@@ -108,7 +108,7 @@ Amazon KDP, fekete-fehér, normál méret (`kdp.amazon.com/en_US/help/topic/G201
 
 **Ez a változat magában nem olvasóbarát:** a könyvben előforduló gyakori szavaknál a BDB ritkán idézi épp ezt a könyvet, ezért a hatalmas szócikkek (H1961, H5414, H0559 …) egészben maradnak; egy Jónás-kötet így 485 A5 oldal (a #895 6.2 átlagos szakaszhosszal becsült 82 oldala tehát túl optimista volt: a pontos számolás a teljes szócikket a tényleges hosszal veszi). **A ritka-szó szűréssel (2) együtt** viszont a (3) a (2)-n belül finomít: a ritka szavak többsége egyjelentésű vagy a BDB idézi a helyét (lásd 2.3). **Munka:** 2 nap ×1,7 ≈ 3,4 nap + renderelő. **Többlet:** a T1 (jelentéspont-szűrés), amit sehol nem kínálnak.
 
-### 2.3 A verssorrendes változat (Jónás, Zsoltárok)
+### 2.3 A verssorrendes változat (Jónás, Ruth, 1Mózes 1–11, Zsoltárok)
 
 *Ugyanaz a proveniencia, mint 2.2. Szabály [definíció]: versenként (versfej 10 karakter) a vers szavai (mind, vagy csak a teljes ÓSZ-ben < 100, ill. < 50-szer előfordulók); egy szó (Strong, jelentéspont) párja **az első előfordulásánál** kap bejegyzést (a további előfordulás nem ismétel — az Armstrong–Busby–Carr gyakorlatát a kiadói lap nem mondja ki, 2.1), igehely-jellel (12 karakter). A bejegyzés: **pontos** — a BDB a verset idézi: 60 karakteres fejsor + az idézett jelentéspont szövege; **triviális** — a Strongnak 0 vagy 1 jelentéspontja van: a teljes (rövid) szócikk; **közelítő** — egyébként: fejsor + az első jelentéspont első 300 karaktere, „közelítő” jelöléssel (egyszer Strongonként). Bibliaszöveg: héber a TAHOT szóalakjaiból, a Károli a `Karoli_1908.tsv`-ből (magyar kiadás), a KJV a `KJV_teljes_szoveg.tsv`-ből (angol kiadás).*
 
@@ -117,11 +117,17 @@ Amazon KDP, fekete-fehér, normál méret (`kdp.amazon.com/en_US/help/topic/G201
 | Jónás, minden szó | 636 | 227 + 96 = **323 (50,8%)** | 313 | 277 | 164 953 kar — 92 A5 / 52 A4 | 178 224 — 99 / 56 | 167 726 — 93 / 52 | 180 384 — 100 / 56 |
 | Jónás, < 100 | 165 | 81 + 78 = **159 (96,4%)** | 6 | 101 | 47 753 — 27 / 15 | 61 024 — 34 / 19 | 48 122 — 27 / 15 | 60 780 — 34 / 19 |
 | Jónás, < 50 | 130 | 50 + 75 = **125 (96,2%)** | 5 | 75 | 35 434 — **20 / 11** | 48 705 — 27 / 15 | 35 960 — **20 / 11** | 48 618 — 27 / 15 |
+| Ruth, minden szó | 1 216 | 416 + 191 = **607 (49,9%)** | 609 | 387 | 224 042 — 124 / 70 | +25 457 (héber + KJV) | 226 671 — 126 / 71 | +24 501 (héber + Károli) |
+| Ruth, < 100 | 316 | 153 + 138 = **291 (92,1%)** | 25 | 141 | 61 766 — 34 / 19 | 87 223 — 48 / 27 | 62 483 — 35 / 20 | 86 984 — 48 / 27 |
+| Ruth, < 50 | 242 | 109 + 122 = **231 (95,5%)** | 11 | 108 | 46 567 — **26 / 15** | 72 024 — 40 / 23 | 47 204 — **26 / 15** | 71 705 — 40 / 22 |
+| 1Móz 1–11, minden szó | 3 648 | 1 671 + 567 = **2 238 (61,3%)** | 1 410 | 859 | 523 539 — 291 / 164 | +70 157 | 532 568 — 296 / 166 | +67 044 |
+| 1Móz 1–11, < 100 | 895 | 387 + 425 = **812 (90,7%)** | 83 | 369 | 158 046 — 88 / 49 | 228 203 — 127 / 71 | 159 628 — 89 / 50 | 226 672 — 126 / 71 |
+| 1Móz 1–11, < 50 | 712 | 253 + 408 = **661 (92,8%)** | 51 | 297 | 129 672 — **72 / 41** | 199 829 — 111 / 62 | 131 234 — **73 / 41** | 198 278 — 110 / 62 |
 | Zsoltárok, minden szó | 18 574 | 9 403 + 2 298 = **11 701 (63,0%)** | 6 873 | 3 400 | 1 733 143 — 963 / 542 | 2 156 885 — 1 198 / 674 | 1 765 421 — 981 / 552 | 2 166 535 — 1 204 / 677 |
 | Zsoltárok, < 100 | 6 199 | 4 021 + 1 805 = **5 826 (94,0%)** | 373 | 1 993 | 822 853 — 457 / 257 | 1 246 595 — 693 / 390 | 836 550 — 465 / 261 | 1 237 664 — 688 / 387 |
 | Zsoltárok, < 50 | 4 096 | 2 555 + 1 407 = **3 962 (96,7%)** | 134 | 1 619 | 650 349 — **361 / 203** | 1 074 091 — 597 / 336 | 663 064 — **368 / 207** | 1 064 178 — 591 / 333 |
 
-**A fő lelet:** a ritka szavaknál (< 50 / < 100) **a mai adat a vers-szavak 94–97%-ához pontos jelentéspontot ad** (a BDB idézi a helyet, vagy a szónak egy jelentése van); a „minden előfordulás jelentésponthoz” (3.2) csak a gyakori szavaknál számít, tehát **finomítás, nem előfeltétel**. A közelítő bejegyzés (Jónás < 50: 5 vers-szó, Zsoltárok < 50: 134) jelölve áll.
+**A fő lelet:** a ritka szavaknál (< 50 / < 100) **a mai adat a vers-szavak 91–97%-ához pontos jelentéspontot ad** (négy könyvön mérve) (a BDB idézi a helyet, vagy a szónak egy jelentése van); a „minden előfordulás jelentésponthoz” (3.2) csak a gyakori szavaknál számít, tehát **finomítás, nem előfeltétel**. A közelítő bejegyzés (< 50: Jónás 5, Ruth 11, 1Móz 1–11 51, Zsoltárok 134 vers-szó) jelölve áll. A bibliaszöveg Ruth: héber 12 444 + Károli 12 057 (KJV 13 013); 1Móz 1–11: héber 35 319 + Károli 31 725 (KJV 34 838) karakter.
 
 **A bibliaszöveg mennyivel növel:** Jónás héber 6 642 + Károli 6 016 = **12 658 karakter (+7 A5 / +4 A4 oldal)**, angolul héber + KJV 13 271 (+7 / +4); Zsoltárok héber 194 636 + Károli 206 478 = **401 114 karakter (+223 A5 / +125 A4)**, angolul + KJV 229 106 → 423 742 (+235 / +132). A kis könyvnél a szöveg elhanyagolható, a Zsoltároknál a < 50-es kötetet kb. 60%-kal növeli.
 
@@ -129,15 +135,9 @@ Amazon KDP, fekete-fehér, normál méret (`kdp.amazon.com/en_US/help/topic/G201
 
 **A szövegek licence** (`adat/licencek.tsv`): a héber szöveg a TAHOT-ból (20. sor: CC BY 4.0, megjelölés kötelező, kereskedelmi használat engedett); a Károli 1908 közkincs a mű kora miatt (9. sor, DT-F33e; a digitális forrás licence „tisztázatlan” jelzésű); **a KJV szövege (58. sor) közkincs és szabadon másolható, de az Egyesült Királyságban nyomtatásához és nyomtatott példány behozatalához a Korona szabadalma (letters patent) miatt engedély kell — print-on-demandnál, ahol az Amazon.co.uk az Egyesült Királyságban nyomtat, a KJV-s nyomtatott kiadást az ottani piacról ki kell zárni, vagy KJV nélkül kell kiadni** [értelmezés a licencsorból, nem jogi vélemény].
 
-### 2.4 Rangsor — a legerősebb kiadvány-ötletek
+### 2.4 Rangsor
 
-*[értelmezés; a számok a 2.2–2.3 mérései, a kereslet nem mért]*
-
-1. **Magyar BDB-olvasószótár könyvenként, verssorrendben (ritka szavak, < 50 vagy < 100).** *Teológushallgatónak és lelkésznek, aki héberül olvassa Jónást: versről versre a ritka szavak teljes BDB-jelentéspontja magyarul, a Károli versszámával és szavával, a héber és a Károli szöveggel — Jónás kb. 27 A5 oldal, PDF/EPUB és nyomtatás.* Ilyen magyarul nincs (1.4); a T3, T4, T7 itt mind számít. Kockázat: gépi fordítás (DT116, #895 7. döntés).
-2. **Angol „BDB Reader's Lexicon” könyvenként, verssorrendben (< 50).** *Aki BDB-vel olvas héberül: az Armstrong–Busby–Carr (nem kapható) helyén, glossza helyett a BDB teljes jelentéspontja a versre — Jónás kb. 20 A5 oldal szöveg nélkül, a Zsoltárok 361; PDF és POD.* Megkülönböztet (1.3), de az angol piacon a Logos/Accordance funkcióként tudja (1.1).
-3. **Magyar teljes BDB betűnkénti kötetekben (EPUB/PDF).** *Akinek a teljes héber–magyar szótár kell: hat kb. 600 oldalas kötet, a magyar fordítással.* A #895 terméke; a többlet maga a fordítás.
-4. **Könyvszelet ábécérendben (2): ritka szavak teljes szócikkel + szójegyzék.** *Kézikönyvként egy könyv mellé (Jónás 44–81 A5 oldal).* Kevesebb munka, mint az 1–2., de a verssorrend olvasóbarátabb; az 1–2. mellékleteként is kijöhet.
-5. **Finomítás később: minden előfordulás jelentésponthoz** (3.2), a gyakori szavak verssorrendes kiadásához; kb. 110–150 USD (Sonnet 5.5, Batch, ×1,7) + kb. 5 munkanap.
+Az összes ötlet (az itteni szeletek, a 5. pont hét további ötlete, a webes tanulmányozó) együtt, két tengelyen: 7. pont.
 
 ---
 
@@ -207,12 +207,124 @@ Batch nélkül a duplája. Javaslat [értelmezés]: Sonnet 5.5 (a repó fordít�
 
 ---
 
+## 5. További ötletek a BDB-hez (a szerkesztő: „várok további ötleteket is a bdb-hez”; „Igen, mindet”)
+
+*Proveniencia: scope=BDB-ötletek 1–7 és a webes tanulmányozó | forras=a 2. pont fájljai + `adat/karoli_strong/parok_*.tsv` (39 ÓSZ-fájl), `adat/szoto/karoli_szotari_alak.tsv`, `adat/elofordulasok.tsv`, `adat/motivumok.tsv`, `adat/morf_nyelv_aramai.tsv` + `konkordancia/Macula_heber_*.tsv`, `konkordancia/LXX_versszintu_parok.tsv`, `adat/licencek.tsv` 53. sor; az olvasó-szerver kódja (`eszkozok/olvaso_szerver/`, egy kódolvasó alügynök jelentése fájl:sor hivatkozással) és a `naplok/OLVASO_*_2026-11-30.md` naplók; webes adat: 5.7 | ts=2026-11-30 | modell=claude-opus-5-5. Fizetős API nem futott, külső féllel nem léptem kapcsolatba.*
+
+### 5.1 Héber alapszókincs magyarul, tanulóknak
+
+**Kész adat:** a magyar BDB (`adat/forditasok.tsv`, `adat/bdb_szakasz_hu.tsv` jelentéspontonként) és a gyakoriság (`TAHOT_kivonat.tsv`). A leggyakoribb (H9xxx előtag nélkül):
+
+| N | A héber szövegtokenek hányadát fedi | Legritkább szó gyakorisága | Rövidített magyar kivonat [definíció: 60 kar + jelentéspontonként az első 120 kar, legfeljebb 1 500] | Teljes magyar szócikk |
+|---|---|---|---|---|
+| 300 | 66,7% | 145 | 322 600 kar — **179 A5 / 101 A4** | 1 894 056 — 1 052 / 592 |
+| 500 | 73,9% | 78 | 483 089 — **268 / 151** | 2 452 199 — 1 362 / 766 |
+| 1 000 | 82,5% | 35 | 770 200 — 428 / 241 | 3 321 767 — 1 845 / 1 038 |
+
+**Munka:** a kivonat-szabály és a gyakorisági sorrend 1,5 nap ×1,7 ≈ 2,5 nap + a közös renderelő; **a kivonatot egy emberi olvasónak át kell néznie** (a gépi vágás a jelentéspont közepén is vághat) [becslés: 300 szóra 2–3 nap]. **Kinek ér pénzt:** héberül tanuló hallgató (teológiai karok, 5.7). **Piac:** angolul van: Van Pelt–Pratico *Vocabulary Guide to Biblical Hebrew* (≥ 10 előfordulás, 336 oldal, 16,99 USD listaár; `zondervanacademic.com/products/the-vocabulary-guide-to-biblical-hebrew`), Landes *Building Your Biblical Hebrew Vocabulary* (SBL, 25 USD), Mitchel *A Student's Vocabulary* (16,99 USD), Moster szókártya (1 600 szó, 14,95 USD) — mind glosszás, egyik sem BDB-jelentéspontos; **magyarul önálló héber alapszókincs-kiadványt nem találtunk** (Egeresi tankönyvéről, Kálvin, 2020, nem derült ki, van-e szójegyzéke). **Olvasói mondat:** *A héberül tanuló a 300 leggyakoribb héber szót kapja (a szöveg kétharmada) a BDB jelentéspontjainak rövid magyar kivonatával, gyakorisági sorrendben, kb. 180 A5 oldalon.*
+
+### 5.2 Károliból a héberhez — fordított mutató
+
+**Kész adat:** a Károli–Strong párosítás (`adat/karoli_strong/parok_*.tsv`, 39 ÓSZ-fájl) és a szótári alak (`adat/szoto/karoli_szotari_alak.tsv`). **Lefedettség:** a párosított ÓSZ-ben **372 458 Károli-token, ebből 291 404 (78,2%)** kap tartalmas héber Strongot (a többi névelő, kötőszó, előtag vagy párosítatlan); **26 150 különböző magyar szótári alak** mutat 60 872 (alak × Strong) héber szóra; az alakok **64,3%-a egyetlen héber szóra** mutat. **Méret** [definíció: soronként az alak, és héber szavanként Strong + magyar glossza + előfordulásszám]: 1 575 675 kar — **875 A5 / 492 A4**. **Munka:** összesítés és szerkesztés 2 nap ×1,7 ≈ 3,4 nap + renderelő. **Licenc:** a párosítás saját része **CC BY 4.0** (`licencek.tsv` 53. sor, DT623): a mutató adata nyílt, bárki újraépítheti; eladni a szerkesztett formát lehet, kizárólagos értéke nincs [értelmezés]. **Piac:** magyarul a szeroczei On-line Biblia Strong-számra keres a Károli-szövegben, egy tanulmány szerint a találat a görög Strong-lexikon magyar fordítása (`biblia.szeroczei.hu`; M. Pintér 2021, `real.mtak.hu/240592/`); Árpádffy Károli-konkordanciája magyar szóból igehelyre visz, héber kapcsolat nélkül; **héber szótári értelmezést adó magyar fordított mutatót nem találtunk.** **Olvasói mondat:** *Aki a Károlit olvassa, a magyar szóból (pl. „irgalmasság”) megtudja, mely héber szavak állnak mögötte, hányszor, és a BDB mit mond róluk.*
+
+### 5.3 Témakötetek a motívumokhoz
+
+**Kész adat:** `adat/motivumok.tsv` 9 motívum; `adat/elofordulasok.tsv` 250 sor. **Motívumonként a héber fő-Strong** (a `strong` mező) ma kevés: HAMART-001 10 Strong (19 A5 oldal magyarul), HODIT-001 3, KIRALY-001 és MENNY-001 2–2, a többi 1–1; mind a 9 motívumhoz van szólista, de a 8 közül csak a HAMART-001-é ad egy vékony füzetnyi anyagot. **Munka:** kevés (1 nap ×1,7), de a tartalom kicsi. **Kinek:** a lexikon olvasója. **Piac:** BDB-alapú magyar témakötet nincs (1.4) [a keresés nem célzott témakötetre]. **Értékelés** [értelmezés]: kiadványnak ma kicsi; a motívumcikk mellékleteként vagy az olvasóban, a cikkből kattintva van értelme. **Olvasói mondat:** *A bűn-motívum olvasója a cikk tíz héber szavának teljes BDB-szócikkét kapja magyarul, a cikk helyeire utalva.*
+
+### 5.4 Az arámi rész külön
+
+**Kész adat:** `adat/morf_nyelv_aramai.tsv` (a Macula `lang="A"` szavai, 7 549) + a Macula Strongja: **4 663 Stronggal jelölt arámi token** (Dániel 3 462, Ezsdrás 1 186, Jeremiás 15 — a Jer 10:11), **680 Strong, ebből 496-nak van BDB-szócikke** (184 nincs: a Strong-szám a BDB-ben nem önálló szócikk; nem vizsgáltam). **Méret:** angol 166 312 kar — **92 A5 / 52 A4**; magyar 170 011 — **94 / 53**. **Munka:** 1 nap ×1,7 ≈ 1,7 nap + renderelő. **Kinek:** az arámi szakaszokat olvasó haladó hallgató; kis réteg. **Piac:** a BDB arámi része a nyomtatott BDB-ben benne van, a Sefaria külön „BDB Aramaic Dictionary”-ként adja ingyen (#895 6.4) — angolul nincs többlet, magyarul a fordítás az. **Olvasói mondat:** *Dániel és Ezsdrás arámi szakaszainak minden szava egy kb. 95 oldalas füzetben, a BDB arámi szócikkeivel magyarul.*
+
+### 5.5 Népszerű könyvek szeletei elsőként
+
+A 2.3 verssorrendes számításával (ritka szavak, < 50, magyar; szöveg nélkül → héber + Károli szöveggel): **Jónás 20 → 27 A5**, **Ruth 26 → 40**, **1Mózes 1–11 73 → 110**, **Zsoltárok 368 → 591**; pontos jelentéspont a vers-szavak 96,2 / 95,5 / 92,8 / 96,7%-ánál. **Munka:** az első kötet a generátorral és a renderelővel (2.3), a többi kötetenként kb. 1 nap generálás és mintaolvasás ×1,7 ≈ 1,7 nap. **Piac:** angolul a GlossaHouse Jónás-olvasója és a Baylor Jónás-kézikönyv (1.2) — glosszás, ill. nyelvtani; magyarul nincs. **Olvasói mondat:** *Négy kis kötet a legolvasottabb szakaszokhoz, Jónástól a Zsoltárokig, versről versre a ritka szavak BDB-jelentésével.*
+
+### 5.6 Angol BDB a görög (LXX) megfelelőkkel jelentéspontonként
+
+**A mai versszintű LXX-párok nem használhatók erre:** a `konkordancia/LXX_versszintu_parok.tsv` 104 518 sorából (27 Strong) a Macula szóillesztésével ellenőrizhető 90 135 sor közül **80 968 (89,8%) zaj** (a görög szó a versben van, de nem a héber szó megfelelője); egy (héber Strong, vers) párra átlagosan **9,6 görög jelölt** jut. **Kiadható út:** a Macula tokenszintű illesztése (373 897 token görög mezővel, 78,6%; 2. pont), jelentéspontonként a BDB-hivatkozott versek görög megfelelőiből összesítve; a többpontos, `biztos` BDB-hivatkozások 51,8%-ánál (55 148 / 106 497) van ilyen. Az olvasó ma a szókártyán jelentéspontonként már mutatja a leggyakoribb görög párokat a Maculából (`blokkok.py` `_szk_lxx`, 1722–1735. sor) — a kód tehát van. **Ami kell:** a 2.2/2.3 szeletbe jelentéspontonként a 2–3 leggyakoribb görög Strong a közkincs lemmával (az LSJ-alapú görög szótári réteg BY-SA, zárt kiadványba nem kerülhet), és egy kapu a kis mintaszámú pontokra (pl. < 3 hivatkozott vers: nem jelenik meg). **Munka:** 2 nap ×1,7 ≈ 3,4 nap. **Kinek:** az LXX–ÚSZ kapcsolatot kutató haladó olvasó. **Piac:** a Logos/Accordance héber–görög megfelelést funkcióként ad (1.1), jelentéspontonként a BDB-ben nyomtatva nem láttunk [nem célzott keresés]. **Olvasói mondat:** *A BDB minden jelentéspontja mellett ott áll, hogy a Septuaginta ebben az értelemben milyen görög szóval fordítja — az Újszövetség szóhasználatához hidat adva.*
+
+### 5.7 Intézményi licenc a teljes magyar BDB-re
+
+**Kész adat:** a termék a teljes magyar BDB (2.2 (1), 100% kész); fejlesztés nem kell, csak értékesítési forma. **Hány intézmény jöhet szóba:** **26 egyházi felsőoktatási intézmény** (6 egyetem, 1 alkalmazott tudományok egyeteme, 19 főiskola; Eurydice, a lap 2026-11-16-i: `eurydice.eacea.ec.europa.eu/hu/national-education-systems/hungary/felsooktatasi-intezmenyek-tipusai`), ebből a héberre épülő bibliaoktatással kb. **22–24** [értelmezés: a buddhista és a Bhaktivedanta főiskola nélkül]; plusz az **ELTE BTK** (hebraisztika BA, MA, doktori) és az **OR-ZSE**. Az EISZ (nemzeti e-forrás-konzorcium) 2019-ben 247 tagintézményt szolgált ki (`eisz.mtak.hu`, 2020-as indoklás); friss számot nem találtunk. **Szokásos forma:** a referencia-kiadók (Brill — köztük a HALOT —, De Gruyter, Oxford Reference) **egyszeri vásárlást tartós hozzáféréssel** és **éves előfizetést** is kínálnak, az árat mind egyedi ajánlatban adják (nyilvános intézményi ár nincs); a Logos és az Accordance oktatási/többfelhasználós licence is árajánlatos. **Kinek ér pénzt:** a karok könyvtárának és a héber oktatásnak (teológushallgatók). **Munka** [×1,7]: a termék az 5. (betűnkénti kötetek) vagy az olvasóbeli hozzáférés; az intézményi forma (IP-alapú vagy fiókos hozzáférés, számla, szerződésminta) kb. 2 nap → 3,4 nap, az olvasóban a jogosultság-réteg után (offline-terv). **Kockázat:** a gépi fordítás jelölése intézményi vevőnél döntő lehet (#895 7.). **Olvasói mondat:** *A teológiai kar könyvtára egyszer megveszi (vagy évente előfizeti) a teljes héber–magyar BDB-t, és minden hallgatója eléri.*
+
+### 5.8 Egyszerű interaktív webes tanulmányozó (és a szakasz-nézet)
+
+**Mit tud ma az olvasó-szerver** (a kódolvasó jelentése, fájl:sor): a fejezet-lap (`/<könyv>/<fejezet>`) a Károli-szöveget adja, a szavak a Strong-ra linkelnek, az „interlineáris” réteggel minden magyar szó alatt héber szó, átírás, angol tükörfordítás és Strong áll (`oldalak.py` 466–472); a versmód paneljén van szószintű LXX-csempe (`blokkok.py` 2708–2715); a szókártya a vers ismeretében **kiemeli a BDB versre érvényes pontját** a `bdb_vers_jelentes`-ből („A BDB besorolása” doboz, `blokkok.py` 1368–1400, 1654, 2141), és jelentéspontonként a leggyakoribb görög párokat. **Ami nincs:** olyan lap, amely versenként, szavanként együtt mutatja a jelentéspontot, a Károli-párt és az LXX-et (ez a szakasz-nézet); bejelentkezés és fizetős réteg (`hozzaferes.py`: „Belépés nincs”, az alapszint a `kutato`, mindenki mindent lát); a statikus export (`export.py`) csak váz: egy könyv fejezet-lapjai réteg és szómód nélkül, szerver-abszolút hivatkozásokkal.
+
+**Minimális fizetős változat a teljes újraépítés előtt** [javaslat]: a szakasz-nézet **statikus HTML-ként** egy-két könyvre (Jónás, Ruth) — a 2.3 verssorrendes generátorának HTML-kimenete, versenként a szavak, jelentéspont magyarul/angolul, Károli-pár, LXX, a teljes szócikk lenyitható blokkban; a teljes szócikkek ugyanabban a csomagban. Eladható (a) letölthető, offline megnyitható HTML-csomagként (nincs szerver, nincs jelszó), vagy (b) egy statikus tárhelyen jelszó mögött. **Munka** [×1,7]: a 2.3 generátor után a HTML-sablon (lenyitható szócikk, RTL) 2,5 nap, hivatkozás- és csomagkezelés 1 nap, tárhely/jelszó 1 nap = 4,5 nap → **kb. 7,5 munkanap** (a generátor 5 napja nélkül). **IRANY-ütközés — jelölöm, nem döntöm el:** az `IRANY.md` szerint az olvasó-szerverre „csak nagyon indokolt esetben” költünk, és az újraépítés a generátor után jön (17., 12. sor). A statikus csomag **nem az olvasó-szerver kódja**, hanem a kiadvány-generátor HTML-kimenete; de ha a szakasz-nézet az olvasóba kerül (prémium élményként), az az újraépítés része, és a blokk-jegyzék/jogosultság döntéseire (offline-terv, DT963/DT964) épül.
+
+---
+
+## 6. Kirakat — mi a mi BDB-nk előnye, és hol látszik, mielőtt fizet
+
+*A szerkesztő (2026-11-30): „igy a bdb mintha elszeletelődne:) mert eddig is volt bdb a szó / és nincs kirakatban hogy nálunk mi az előny”; „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „biztós nem a szó nézet a kirakat”. Rögzített keret: a kirakat és a prémium élmény NEM a szó-lap. Kirakat-oldal nem készült, csak terv és szám.*
+
+### 6.1 Egy mondatban és öt pontban
+
+**Egy mondatban:** *a mi BDB-nk megmondja, hogy a szócikk melyik jelentése érvényes abban a versben, amit éppen olvasol — magyarul, a Károli szavával és versszámával, a Septuaginta szavával, javított szöveggel.*
+
+1. **A versre érvényes jelentéspont:** 124 511 BDB-hivatkozás jelentésponthoz kötve (vak mintán 94,0%); a ritka szavaknál a vers-szavak **91–97%-a** pontos ponttal (2.3). Sehol máshol nincs (1.3).
+2. **Magyarul, teljes szócikkel:** 8 099 szócikk, 29 902 sor, 6,49 millió karakter magyar fordítás (#895); teljes héber–magyar BDB nincs (1.4). *Gépi fordítás.*
+3. **A magyar Biblia felől:** 9 083 hivatkozás a Károli versszámára átkulcsolva; 291 404 Károli-szó (78,2%) a mögötte álló héber szóhoz párosítva (5.2).
+4. **Javított szöveg:** 21 477 javított hely a forrásban (héber szórend, pe/mem, rés/dálet, hivatkozás; 2. pont T2), és a #821/#878 könyvhivatkozás-javításai.
+5. **A Septuaginta szava:** 373 897 héber szóhoz szóillesztett görög megfelelő (Macula, 78,6%); jelentéspontonként összesíthető (5.6).
+
+### 6.2 Hol látszik az olvasónak, mielőtt fizet — a kirakat-nézet jelöltjei
+
+| Kirakat-nézet | Mit lát az olvasó | Kész adat ma | Munka [×1,7] | Mennyire mutatja az előnyt | Mennyire aprózza szét a BDB-t |
+|---|---|---|---|---|---|
+| **K-A: szakasz-nézet** (az integrátor javaslata, a szerkesztő kiindulásnak elfogadta): Jónás 1 kinyitva, versenként a szavak, mindegyiknél az ott érvényes jelentéspont magyarul, Károli-pár, LXX; a teljes szócikk egy kattintásra | a verssorrendes kísérőkötet, interaktívan | jelentéspont: ritka szavaknál 91–97%, minden szóra 50–63% (a többi közelítő, jelölve); Károli-pár 78,2%; LXX 78,6% — **kb. 90%** | a 2.3 generátor (5 nap) + statikus HTML (7,5 nap) ≈ **12,5 nap** | **erősen**: mind az öt pont egy képernyőn | **keveset**: a szöveg egésze marad a középpontban, a szócikk egy kattintásra egészben |
+| **K-B: fejezet-összefoglaló kulcsszavakkal** [alternatíva]: egy fejezet elején a 10–20 kulcsszó (ritka vagy a fejezetben gyakori), mindegyik a fejezetben érvényes jelentésponttal és a versekkel | „miről szól héberül ez a fejezet” | ugyanaz, mint K-A; a kulcsszó-választás szabálya új (gyakoriság a fejezetben ÷ ÓSZ-gyakoriság) — **kb. 85%** | kulcsszó-szabály + nézet 3 nap ≈ **5 nap** (a 2.3 generátorra építve) | közepesen: az 1., 2., 3. pont látszik, az LXX és a szavanként teljes kép nem | **jobban**: válogatott szavak, a többi kimarad |
+| **K-C: motívum-vezetett szakasz-nézet** [alternatíva]: egy motívum (pl. HAMART-001) helyeiről nyílik a szakasz, a motívum szava kiemelve, a jelentéspont és a cikk értelmezése egymás mellett | a lexikon és a BDB együtt | 9 motívum, 250 előfordulás, motívumonként 1–10 héber Strong (5.3) — az adat kész, de **kevés** | 3 nap ≈ **5 nap** (a K-A nézetére építve) | a lexikon egyedi előnyét mutatja (a BDB-ét kevésbé) | keveset (a szakasz egész), de csak 9 motívum helyein |
+
+**Javaslat a kirakatra** [értelmezés]: **ingyenes mintaoldal Jónás 1-ről K-A szakasz-nézetben**, ahol egy szónál kinyitva egymás mellett látszik a sima szócikk (ahogy ma ingyen bárhol olvasható) és a mi többletünk (a versre érvényes pont kiemelve, magyarul, Károli-szóval, LXX-szel); a fizetős rész a könyv többi fejezete és a többi könyv. A **szó-lap nem kirakat** (a szerkesztő keretje), de az ingyenes szókártyán egy sor jelezheti: „A teljes változatban: a versre érvényes jelentés magyarul, a szakasz összes szavával.”
+
+### 6.3 A két forma: külön digitális termék vagy az olvasóban
+
+*A szerkesztő: „persze lehet külön digitális termék / csak az interaktivitás elvész - de az előny jobban mutat / amit az olvasó adhat”.*
+
+- **(a) Külön digitális termék (PDF/EPUB, nyomtatás):** egész, azonnal eladható, offline, nem interaktív; a verssorrendes kötet (2.3) olvasható és teljes, de a „melyik pont érvényes itt” csak szövegként látszik.
+- **(b) Az olvasóban (interaktív szakasz-nézet):** vers → szó → jelentéspont → teljes szócikk, Károli, LXX; itt látszik legjobban az előny, de fizetős réteg, bejelentkezés kell hozzá (ma nincs, 5.8), és az újraépítéshez kötött.
+- **Hogyan erősítik egymást** [értelmezés]: az olvasó a **kirakat és a prémium élmény** (a minta ingyen, a többi előfizetéssel, DT963), a PDF/EPUB az **egész, offline, megvehető példány** (DT964: a modul külön is megvehető); ugyanaz a generátor állítja elő mindkettőt, így a munka egyszer van.
+
+---
+
+## 7. Összesített rangsor — értéknövelés és munkaigény szerint
+
+*A szerkesztő (2026-11-30): „értéknövelés szerint rendezzük majd őket / de munkaigény szerint is - előnyben az ami már meglévő elvégzet munkára épül”. Érték [értelmezés]: mit kap az olvasó a ma ingyen elérhetőhöz képest, és kinek ér pénzt (3 = nagy, 1 = kicsi). Munka: munkanap ×1,7, a közös renderelő (#895 4. pont, kb. 13 nap, egyszer) nélkül; „+R” jelzi, ha a renderelő kell. Kész adat: a szükséges adat hány százaléka van ma a repóban [becslés a mért lefedettségből]. **Gyors nyerő** = érték ≥ 2, munka ≤ 5 nap, kész adat ≥ 90%.*
+
+| # | Ötlet | Érték | Munka | Kész adat | Kirakat: mutatja az előnyt? | Szétaprózza a BDB-t? | Melyik formában ér többet | Gyors nyerő |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Verssorrendes kísérőkötet, magyar, ritka szavak** (2.3, 5.5) | 3 | 5 + 2,5 (szöveg) +R | 95% (pont 91–97%, Károli, szöveg kész) | erősen (1–3. pont) | keveset (könyv egésze, kötetenként) | (a) PDF egész + (b) ugyanez interaktívan | **igen** (a renderelő után) |
+| 2 | **Szakasz-nézet statikus HTML-ben, 1–2 könyv** (5.8, K-A) | 3 | 5 + 7,5 | 90% | **legjobban** (mind az öt pont) | keveset | (b) | nem (munka) — de ez a kirakat |
+| 3 | Verssorrendes kísérőkötet, angol, ritka szavak (2.3) | 2 | ugyanaz, mint 1 (közös generátor) | 95% | közepesen (1., 4., 5. pont; magyar nélkül) | keveset | (a) | **igen**, az 1-gyel együtt |
+| 4 | Népszerű könyvek elsőként: Jónás, Ruth, 1Móz 1–11, Zsoltárok (5.5) | 3 | az 1. után kötetenként 1,7 | 95% | erősen | közepesen (négy kötet, nem a teljes szótár) | (a) + (b) | **igen** (az 1. után) |
+| 5 | Teljes magyar BDB betűnkénti kötetekben (2.2 (1), #895) | 2 | 1 +R | 100% (fordítás kész; a pe/mem bontás a javított alakon) | gyengén (csak a 2. pont) | **nem** (egész) | (a); intézményi licenc alapja (5.7) | igen (a renderelő után) |
+| 6 | Héber alapszókincs magyarul, 300/500 szó (5.1) | 2 | 2,5 + emberi átnézés 2–3 +R | 90% | gyengén–közepesen | erősen (kivonat) | (a) | igen |
+| 7 | Károli→héber fordított mutató (5.2) | 2 | 3,4 +R | 100% (78,2% lefedés) | közepesen (3. pont) | közepesen | (b) jobban (kattintható) — az adat CC BY | igen |
+| 8 | Könyvszelet ábécérendben, ritka szavak teljes szócikkel (2.2 (2)) | 2 | 4 +R | 100% | gyengén–közepesen | közepesen | (a) | igen |
+| 9 | Fejezet-összefoglaló kulcsszavakkal (6.2 K-B) | 2 | 5 (az 1. generátorára) | 85% | közepesen | jobban | (b) | határon |
+| 10 | LXX jelentéspontonként, angol (5.6) | 2 | 3,4 | 52% (a hivatkozott pontok fele) | közepesen (5. pont) | keveset (a szócikkbe épül) | (a) és (b) | nem (kész adat) |
+| 11 | Arámi rész külön (5.4) | 1 | 1,7 +R | 100% (184 Strong szócikk nélkül) | gyengén | közepesen | (a) | nem (érték) |
+| 12 | Intézményi licenc, teljes magyar BDB (5.7) | 2 (kb. 24 + 2 vevő, egyedi ár) | értékesítés, nem fejlesztés; a termék az 5. | 100% | gyengén | nem | (a) + (b) intézményi hozzáférés | — |
+| 13 | Motívum-témakötetek (5.3) / motívum-vezetett nézet (6.2 K-C) | 1 | 1,7 / 5 | 100%, de kevés (1–10 Strong / motívum) | a lexikonét igen, a BDB-ét kevéssé | keveset | (b) | nem (érték) |
+| 14 | Könyvszelet a mai vers–jelentéspont adattal, minden szóra (2.2 (3)) | 1 | 3,4 +R | 100% | közepesen | **erősen** (Jónás 485 A5 oldal, gyakori szavak egészben) | — | nem |
+| 15 | Finomítás: minden előfordulás jelentésponthoz (3.2) | 2 (a 9., 14. és a „minden szó” változat minősége) | 5 + **110–150 USD** | 42% (ma fedett) | erősen (a közelítő bejegyzések eltűnnek) | — | (a) + (b) | nem (fizetős) |
+
+**A gyors nyerő sáv** [értelmezés]: a közös renderelő (kb. 13 nap, egyszer) után az **1 + 3 + 4** (verssorrendes kísérőkötetek magyarul és angolul, Jónással kezdve) és az **5** (teljes magyar BDB kötetekben) a meglévő munkára épül a legjobban: a fordítás, a vers–jelentéspont tábla, a Károli-párosítás és a javítások mind készek, új adat nem kell. **A kirakat** a **2** (szakasz-nézet), amely ugyanarra a generátorra épül; a 2 és az 1 együtt adja a „mutatja az előnyt” és az „egész, megvehető példány” párost (6.3).
+
+---
+
 ## A szerkesztő döntései
 
-1. **Melyik kiadvány legyen az első?** A rangsor (2.4) első helyén a magyar, verssorrendes olvasószótár áll (Jónás kb. 27 A5 oldal héber és Károli szöveggel), a másodikon ugyanez angolul (kb. 20 oldal szöveg nélkül); melyikkel induljunk, vagy a teljes magyar BDB betűnkénti köteteivel (#895)?
-2. **Milyen ritka-szó küszöböt használjunk?** A reader's lexiconok 50-et, 70-et vagy 100-at használnak (2.1); Jónásnál az 50-es küszöb 130 vers-szót, a 100-as 165-öt ad (2.3), a pontosság mindkettőnél 96% körüli — melyiket választod?
-3. **Kerüljön-e a kötetbe a bibliaszöveg?** Jónásnál ez csak +7 A5 oldal, a Zsoltároknál +223 (2.3); az angol kiadásban a KJV az Egyesült Királyságban nyomtatva engedélyköteles, ezért ott a szöveg nélküli vagy KJV nélküli változat a biztonságos — kéred-e a szöveget, és melyik nyelven?
-4. **Megismételjük-e a bejegyzést, ha a szó újra előfordul?** A számítás csak az első előfordulásnál ad bejegyzést (2.3); a BHS Reader's Edition minden lapon újra glosszál; az ismétlés a kötetet növeli, de lapozás nélkül olvasható — melyiket szeretnéd?
-5. **Kérjük-e a „minden előfordulás jelentésponthoz” finomítást?** Kb. 110–150 USD fizetős API-keret (Sonnet 5.5, Batch, ×1,7) és kb. 5 munkanap, előtte egy 1–2 USD-s próbakör a pontosság mérésére (3.2–3.4); a ritka szavas kiadványhoz nem kell, a „minden szó” változathoz igen. Ez pénzkérdés, a te döntésed.
-6. **Megnézzük-e a magyar versenytársat?** Egeresi László Sándor *Bibliai héber–magyar szótára* (2022) a legközelebbi magyar mű, de bolti lapját és árát nem találtuk (1.4); szeretnéd, hogy könyvtári vagy kiadói adatból (külső megkeresés nélkül) tovább kutassam, mit ad?
-7. **Elfogadod-e a közelítő bejegyzést jelölve?** Ahol a mai adat nem adja meg a versre a jelentéspontot, ott a szócikk első jelentése áll „közelítő” jelöléssel (Jónás < 50: 5 vers-szó, Zsoltárok < 50: 134); vagy az ilyen szónál inkább a teljes szócikk álljon?
+1. **Melyik legyen az első termék?** A rangsor (7. pont) gyors nyerő sávjában a verssorrendes kísérőkötet áll (magyarul és angolul, Jónással kezdve; Jónás magyarul 20 A5 oldal, a szöveggel 27), mellette a teljes magyar BDB betűnkénti kötetekben; elfogadod-e, hogy ezekkel induljunk, és melyik nyelven elsőként?
+2. **A kirakat a szakasz-nézet legyen?** Jónás 1 ingyenes mintaoldalként, versenként a szavakkal, a versre érvényes jelentésponttal magyarul, Károli-párral és LXX-szel, a teljes szócikk egy kattintásra (6.2 K-A, kb. 12,5 munkanap a generátorral); vagy a fejezet-összefoglaló (K-B, kb. 5 nap) vagy a motívum-vezetett nézet (K-C) legyen a kiindulás?
+3. **Statikus csomagként vagy az olvasóban?** A szakasz-nézet a teljes olvasó-újraépítés előtt kiadható statikus, letölthető HTML-csomagként (kb. 7,5 munkanap a generátor után); az `IRANY.md` szerint az olvasó-szerverre csak nagyon indokolt esetben költünk és az újraépítés a generátor után jön — szerinted ez indokolt eset, vagy várjon az újraépítésre?
+4. **Milyen ritka-szó küszöböt használjunk?** A reader's lexiconok 50-et, 70-et vagy 100-at használnak (2.1); a pontosság mindkét mért küszöbnél 91–97% (2.3) — az 50-es vagy a 100-as legyen?
+5. **Kerüljön-e a kötetbe a bibliaszöveg?** A kis könyveknél csak +7–14 A5 oldal, a Zsoltároknál +223 (2.3); az angol kiadásban a KJV az Egyesült Királyságban nyomtatva engedélyköteles — kéred-e a szöveget, és melyik nyelven?
+6. **Ismételjük-e a bejegyzést, ha a szó újra előfordul?** A számítás csak az első előfordulásnál ad bejegyzést; a BHS Reader's Edition minden lapon újra glosszál — melyik legyen?
+7. **Elfogadod-e a közelítő bejegyzést jelölve?** Ahol a mai adat nem adja meg a versre a jelentéspontot, ott a szócikk első jelentése áll „közelítő” jelöléssel (a ritka szavaknál a vers-szavak 3–9%-a); vagy ott inkább a teljes szócikk álljon?
+8. **Kérjük-e a „minden előfordulás jelentésponthoz” finomítást?** Kb. 110–150 USD fizetős API-keret (Sonnet 5.5, Batch, ×1,7) és kb. 5 munkanap, előtte egy 1–2 USD-s próbakör (3.2–3.4); a ritka szavas kötethez nem kell, a „minden szó” változathoz és a kirakat közelítő bejegyzéseinek eltüntetéséhez igen. Ez pénzkérdés.
+9. **Mely további ötleteket vegyük sorba?** A 7. pont szerint a héber alapszókincs (300 szó, kb. 180 A5 oldal, emberi átnézéssel) és a Károli→héber fordított mutató (875 A5 oldal; az adat CC BY, tehát nyílt) a meglévő munkára épül; az arámi füzet és a motívum-témakötetek ma kis értékűek; az LXX jelentéspontonként csak a Macula szóillesztésével adható ki (a versszintű párok 89,8%-a zaj). Melyiket kéred?
+10. **Intézményi licenc:** kb. 22–24 hittudományi intézmény, az ELTE BTK és az OR-ZSE jöhet szóba (5.7); a szokásos forma egyszeri tartós vásárlás vagy éves előfizetés, egyedi áron — érdekel-e ez az út, és ha igen, előbb a gépi fordítás jelölésének kérdését (#895 7.) kell eldönteni?
+11. **Megnézzük-e a magyar versenytársat?** Egeresi László Sándor *Bibliai héber–magyar szótára* (2022) a legközelebbi magyar mű, bolti lapját nem találtuk (1.4); kéred-e, hogy könyvtári adatból (külső megkeresés nélkül) tovább kutassam?
