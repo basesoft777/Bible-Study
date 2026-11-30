@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "fa8fb23c"
+   "commit": "edeb50d5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7575,6 +7575,30 @@
      "🟢"
     ],
     "sor": 913,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT971",
+    "feladat": "BDB-kiadvány (a többlet-kutatás, #900; 2026-11-30)",
+    "kerdes": "Mi legyen a kirakat, ahol az olvasó fizetés előtt látja a mi BDB-nk előnyét?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 914,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT972",
+    "feladat": "BDB-kiadvány (#900; 2026-11-30)",
+    "kerdes": "Külön webes tanulmányozó készüljön, vagy a tanulmányozó az olvasó része, és milyen sorrendben?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 915,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

@@ -25,8 +25,8 @@ A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés n
 | Angol kiadvány is, olvasóbarát szeleteléssel | — (irány) | „szerintem angolnak is van alapja , olvasóbarát szeleteléssel” |
 | A rangsor két tengelye; előny a meglévő munkára épülőnek | — (irány) | „értéknövelés szerint rendezzük majd őket / de munkaigény szerint is - előnyben az ami már meglévő elvégzet munkára épül.” |
 | Külön digitális termék és az olvasó kiegészíti egymást | — (irány) | „persze lehet külön digitális termék / csak az interaktivitás elvész - de az előny jobban mutat / amit az olvasó adhat” |
-| A kirakat NEM a szó-lap; kiindulás a szakasz-nézet | DT-F0a (e fájl ága) | „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „igen, ilyesmire gondoltam, de jöhet más terv , de biztós nem a szó nézet a kirakat” |
-| A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT-F0b (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
+| A kirakat NEM a szó-lap; kiindulás a szakasz-nézet | DT971 (e fájl ága) | „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „igen, ilyesmire gondoltam, de jöhet más terv , de biztós nem a szó nézet a kirakat” |
+| A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT972 (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
 | A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | a #902 ágán (helyőrző) | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
 
 ## 4. Fut
@@ -41,8 +41,8 @@ A #900 11 pontja (a teljes szöveg a fájl végén):
 | # | Kérdés | Javaslat |
 |---|---|---|
 | 1 | Első termék | Verssorrendes kísérőkötet magyarul, Jónással; az angol második |
-| 2 | Kirakat | Szakasz-nézet, Jónás 1 ingyenes mintaoldal (a DT-F0a szerint) |
-| 3 | Statikus csomag vagy olvasó | Az olvasó része, a sorrend szerint (DT-F0b) |
+| 2 | Kirakat | Szakasz-nézet, Jónás 1 ingyenes mintaoldal (a DT971 szerint) |
+| 3 | Statikus csomag vagy olvasó | Az olvasó része, a sorrend szerint (DT972) |
 | 4 | Ritka-szó küszöb | 50 |
 | 5 | Bibliaszöveg a kötetben | Magyarban héber + Károli; angolban BSB (CC0) a KJV helyett |
 | 6 | Ismétlés | Fejezetenként az első előfordulásnál |
@@ -58,7 +58,7 @@ A #902 nyitott pontjai (a VPS-döntés után): fizetés közvetlenül (Stripe) v
 
 - Közös PDF/EPUB-renderelő: kb. 13 munkanap, egyszer.
 - Verssorrendes generátor: kb. 5 munkanap; szöveges változat +2,5.
-- Szakasz-nézet statikus HTML 1–2 könyvre: kb. 7,5 munkanap a generátor után (együtt kb. 12,5) — a DT-F0b szerint az alap olvasó után.
+- Szakasz-nézet statikus HTML 1–2 könyvre: kb. 7,5 munkanap a generátor után (együtt kb. 12,5) — a DT972 szerint az alap olvasó után.
 - LXX jelentéspontonként a Maculából: kb. 3,4 munkanap, API-költség nincs.
 - Héber alapszókincs (300 szó): kb. 2,5 munkanap + emberi átnézés 2–3 nap; API-költség nincs.
 - A becslések a szerkesztő szerint soknak tűnnek („máshol játékokat irnak egy nap alatt”); a szorzó és a minőségi kapuk teszik ki a nagyobb részüket.
