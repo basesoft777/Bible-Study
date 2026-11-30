@@ -18,6 +18,13 @@ from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.megjelenites.md.iro import KeszSor, MEGJEGYZES, lap_szoveg
 from lapgen.szoveg import Fajta, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 FUTASIDO_HATAR = 60.0   # a brief 5. pontja: egy lap generálása legfeljebb 60 s (a régi 46,5 s; 1,5-szeres túllépés megállás)
 _LAPOK = {}
@@ -25,7 +32,7 @@ _LAPOK = {}
 
 def _lap(azonosito):
     if azonosito not in _LAPOK:
-        _LAPOK[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=DATUM)
+        _LAPOK[azonosito] = kozos.lap_keszit(azonosito, DATUM)
     return _LAPOK[azonosito]
 
 
