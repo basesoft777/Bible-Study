@@ -1702,6 +1702,8 @@ def e26_vegleges_szam_agon(base_ref, head_ref, commit_uzenet='', esemeny='', fo_
             base_sz += '\n' + _e26_uj_szoveg(base_ref, _E26_UJ_MAPPA[kulcs])
             head_sz += '\n' + _e26_uj_szoveg(head_ref, _E26_UJ_MAPPA[kulcs])
         base_def = set(_e26_definiciok(base_sz, _E26_VEGLEGES_DEF[kulcs]))
+        if kulcs == 'N':        # F0.72: az archivalt lezart tetelek szamai a legnagyobb szam szamitasakor is szamitanak
+            base_sz += '\n' + _e26_git_fajl(base_ref, 'archivum/NYITOTT_FELADATOK_lezart.md')
         for az in _e26_definiciok(head_sz, _E26_VEGLEGES_DEF[kulcs]):
             if az not in base_def:
                 hiba(relut, 0, 'új végleges azonosító: %s.' % az)
