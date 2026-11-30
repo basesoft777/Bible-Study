@@ -28,7 +28,7 @@ A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés n
 | A kirakat NEM a szó-lap; kiindulás a szakasz-nézet | DT971 (e fájl ága) | „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „igen, ilyesmire gondoltam, de jöhet más terv , de biztós nem a szó nézet a kirakat” |
 | A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT972 (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
 | A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | DT974 | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
-| A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT-F0a (e fájl ága) | „legyen a köztes megoldás, a teljes a termék” — az integrátor kérdésére („A teljes kötet legyen a termék, a tömör ingyenes minta?”) és a köztes megoldás leírására. A tömör változat szerepe (ingyenes minta?) nincs kimondva: nyitott. |
+| A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT-F0a (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
 
 ## 4. Fut
 
