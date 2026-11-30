@@ -188,3 +188,14 @@ A forrás a „ψ” jelet több száz helyen az előző könyvnévre oldotta fe
 - Jelölt marad: H0004, H3769, H5013. A `BDB_strong_alias_elvetett.tsv` változatlan.
 
 **FIGYELEM.** A `bdb_strong_potlas.py --alias` a `BDB_strong_alias.tsv`-t és a `BDB_strong_alias_elvetett.tsv`-t **nulláról újragenerálja**, ezért újrafuttatva **letörölné a 164 új arámi alias-sort**. Amíg a szkript nem őrzi meg őket (N-F72a, nyitott tétel), az `--alias` futtatása után a `bdb_aram_beemeles.py --m2 --jovahagyva` újra kell hogy fusson (a szkript idempotens: a saját, `bdb_aram_beemeles.py` proveniencia-jelű sorokat újraépíti, a fő táblában a 6 sor már meglévő voltát felismeri).
+
+## Kiesett rokon nyelvi szavak jelölése (F240.L8, 2026-11-30; L8-D1)
+
+A BDB az arab, etióp és szír rokon szavakat saját írásukkal közli. A digitális forrásban (`DictBDB.json`) ezek a szavak
+**nincsenek meg**: a három írás Unicode-blokkjában egyetlen karakter sincs, a nyelvnév és a mögötte álló írásjel vagy glossza
+viszont megmaradt („Arabic , , ,”, „Arabic be inhabited”). A konverzió nem hibás, a hiány a forrásé. A szöveg a kiesett szó
+helyén `[…]` jelölőt kap („Ethiopic […] Arabic […];”, „Arabic […] be inhabited”); nincs jelölő, ahol héber betűs szó
+követi a nyelvnevet, ahol szóköz nélküli írásjel (nyelvfelsorolás: „Arabic, Aramaic”), és a jelzői vagy hivatkozó
+szerkezetekben („Ethiopic usage”, „in Arabic with the subjunctive”). A szabály és a mérés: `eszkozok/bdb_rokon_kieses.py`;
+a csere-napló: `naplok/LXXBDB_rokon_kieses_csere.tsv`; a magyar fordítás ugyanígy jelölt; kapu: `ellenoriz.py` 50. szabály.
+A szavak visszaállítása a Sefaria BDB-jéből külön tétel (N-F240c, a BDB-kiadvány előtt).
