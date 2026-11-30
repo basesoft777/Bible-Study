@@ -8,8 +8,9 @@
 3. **A push előtti ellenőrzés kettévágása** (harmadik szálként, a te szavadra, 2026-11-24: „Igen, induljon”): munka közben gyors próba, a teljes csak a végén; a gépi sor és a gyors mód bent (#861, #866, #868, #870, #871), hátra a lapgen-tesztek közös gyorsítótára (kb. 36 → 17 perc).
 - **Szünetel: a TEREMT-001 (tehóm) cikk** (a te szavad: „a TEREMT-001 legyen az első”): a javítókör a 29 döntéseddel elkészült, a PR-ba kerülése folyamatban (2026-11-24); kiadni az átállás után lehet.
 - **Következő szálak**, ebben a sorrendben (2026-11-23):
-  - a rendszer karcsúsítása: rövid tanulságfájl a teljes memória helyett; a lezárt tételek és memóriafájlok archiválása (nem törlés); a CLAUDE.md rövidítése. A brief kész (#243), a CLAUDE.md-tervre a „Mehet így”-ed megvan (2026-11-24); a kettévágás után indul, a diff merge előtt eléd kerül; mérce: a CLAUDE.md 192 sor → legfeljebb 110, az induló kontextus kb. 91 600 → 86 000 token.
-- **Utána** (2026-11-11 és 2026-11-23): az olvasó újraépítése a generátor után: blokk-jegyzék adatként, a te jóváhagyásoddal (nézet × nyelv HU/EN × mélység három fokozatban × jogosultság; a tervezőtábla kész, az elrendezésed vár); egy névtábla, a forrássor a névtáblából; az olvasó a jegyzékből renderel, a kapuk mérik. Benne a motívumok megjelenítése: ez az „alap” olvasó.
+  - a rendszer karcsúsítása: rövid tanulságfájl a teljes memória helyett; a lezárt tételek és memóriafájlok archiválása (nem törlés); a CLAUDE.md rövidítése. A brief kész (#243), a CLAUDE.md-tervre a „Mehet így”-ed megvan (2026-11-24); fut (#887, 2026-11-30); a diffet az integrátor nézi át és merge-eli (a te szavad, 2026-11-30: „én egy diffen mit ellenőrizzek. Te feledatod.”), a generátor-gazda a merge után indul; mérce: a CLAUDE.md 192 sor → legfeljebb 110, az induló kontextus kb. 91 600 → 86 000 token.
+- **Párhuzamosan, a generátortól független része** (a te szavad, 2026-11-30: „ami párhuzamosan mehet induljon”): az olvasó offline elérése az előfizetés és a megvásárolt modulok kezelésével, ez a legfontosabb (a te szavad: „Ez a legfontosabb. Ráadásul kezelnie kell az előfizetést, vagy a megvásárolt modulokat.”) — előbb terv mért méretekkel; a mai olvasó lassúságának szétmérése; az irány a `naplok/OLVASO_ARCHITEKTURA_VELEMENY_2026-11-30.md` szerint.
+- **Utána** (2026-11-11 és 2026-11-23): az olvasó újraépítésének többi része a generátor után: blokk-jegyzék adatként, a te jóváhagyásoddal (nézet × nyelv HU/EN × mélység három fokozatban × jogosultság; a tervezőtábla kész, az elrendezésed vár); egy névtábla, a forrássor a névtáblából; az olvasó a jegyzékből renderel, a kapuk mérik. Benne a motívumok megjelenítése: ez az „alap” olvasó.
 - **Az ISTENTISZT-001 2. kiadása** után a cikk a lexikonban kész (a kézi prózára és adatra adott jóváhagyásod érvényes, DT933; az új generátoros lapra 2026-11-23-án adott jóváhagyás olvasói átolvasás nélkül született, ezért feltételes: az F241.7 és az F241.10 nézése rendezi); az olvasóban előbb csak adatként frissül, cikként az átkötés (#236) után látszik, addig minden lapjavítás az olvasóba is kell.
 
 ## Most NEM csináljuk
@@ -18,8 +19,7 @@
 - Új motívumcikk, amíg nincs homonima-jelzés a jelöltlistán; kivétel a TEREMT-001 (DT914).
 - A BDB-lektor többi javaslata a lapon: csak egy jövőbeli kiadásban (N228).
 - Az olvasó átkötése az új generátor számításaira (#236) és a szókártyák motívum nélküli belépési pontjai (#237): nincsenek a sorban.
-- Az olvasó maradék lassúsága (első megnyitás 1–3 s, 23 lassú lekérdezés; F235 2. rész, N230–N233): a te szavadig nem indul.
-- Fizetős fordítás: a te döntésedig nem (lent).
+- Az olvasó maradék lassúságának javítása (első megnyitás 1–3 s, 23 lassú lekérdezés; F235 2. rész, N230–N233): csak a mérés fut (2026-11-30), a javítás az újraépítésben. Fizetős fordítás: a görög rövid jelentések a te döntésedig nem (lent).
 
 ## Így dolgozunk
 - Egyszerre legfeljebb 2 szál; egy szál = egy ág + egy PR, a session cserélhető (150–200 ezer token kontextusnál csere átadó jegyzettel; cikkírásnál a lépéshatáron, a prózát egy modell egy menetben írja; minden döntés indoklással azonnal fájlba).
@@ -34,7 +34,7 @@
 - **A JOHD-cikk validátorának megkeresése** (pénz, külső közlés; 568 tétel, ~5–6 óra, bruttó 60–100 ezer Ft): Susánszki Judit, tartalék Grüll Tiborné. Erre vár a két JOHD-PR (#762, #763), a kézirat végső köre és a decemberi beküldés. Kiküldésre kész (2026-11-27): az útmutató semleges (második ellenőr és kísérő levél említése nélkül), a felület újratelepítve, az E1-link új tokennel; a linkek a letétben (`linkek_kuldeshez.txt`); a cím még `logoszlexikon` aldomainen.
 - **Az olvasó architektúrája: az összegző vélemény jóváhagyása** (`naplok/OLVASO_ARCHITEKTURA_VELEMENY_2026-11-30.md`, három külső modell egybehangzó javaslata: statikus mag + vékony API, a blokk-jegyzék adatként, letisztult alapnézet): elfogadod-e kereteként az olvasó-újraépítésnek; a fizetőfal elve (Károli és alapszótár ingyenes?); a hiányzó magyar fordítás kezelése. Munkát nem indít, a generátor után jön.
 - STEPBible-modul: az 1.1-es vagy az 1.2-es adatverzióból; a levél Davidnek (a KJV-eltéréslista és a levéltervezet egy kártyán).
-- Fizetős fordítás, igen vagy elvetve: a görög szavak rövid magyar jelentése (~5 300 szó; N177, #24); a Thayer-szótár magyarja (354 / 5 426 kész; a következő adag kb. 10 USD; #23).
+- Fizetős fordítás, igen vagy elvetve: a görög szavak rövid magyar jelentése (~5 300 szó; N177, #24). A Thayer-szótár magyarja fut (a te szavad, 2026-11-30: „Folytasd a Thayer fordítást batch apival”; #7, PR #888, 120 USD összplafon).
 - Külső lépések: a Biblialex domain, utána a nyílt adatmag és a CITATION.cff átnevezése (2026-11-24: „Várjon a domainig”); a BiblIndex-levél (a tervezetben még „Logosz”); az SzPA-levél; a KJV-licenc (csak fizetős megjelenítés előtt).
 - Az olvasó telefonos próbája (F134).
 *Frissítés: amit a szerkesztő irányként kimond, azt az integrátor ugyanabban a válaszában beírja ide; az állapotot kötegelve frissíti. Minden sor egy olvasói mondattal mondja meg, miről szól; azonosító csak zárójelben. Legfeljebb 40 sor.*
