@@ -79,6 +79,15 @@ A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (loca
 | K5 | Az angol ár bruttó vagy adó felül | USA: adó felül; UK: áfával együtt | nyitott |
 | K6 | Az előfizetés UK-besorolása a HMRC-től | Most nem; csak közvetlen útnál | nyitott |
 
+**Stripe a saját dokumentációja szerint** (a szerkesztő: „a stripe infónak te keress utánna”; webes felmérés fiók nélkül, ts=2026-11-30):
+- **Fióknyitás:** magyar egyéni vállalkozó nyithat fiókot („businesses (including sole proprietors)”, https://stripe.com/legal/ssa/hu 1.1); csak a magáncélú használat kizárt, a mellékállás nem.
+- **Managed Payments (MP):** Magyarország, az e-könyv (`txcd_10302000`) és a csak megtekinthető, előfizetéses digitális könyv/szótár (`txcd_10302003`) támogatott; díj +3,5% (https://docs.stripe.com/payments/managed-payments/eligibility, https://stripe.com/hu/pricing). Egyéni elbírálás dönt; csak Checkout/Payment Links mellett működik.
+- **Az MP jogi szerkezete:** a szerződő fél a Sold through Link, LLC (amerikai); MoR, de nem könyveli a bevételt, rejtett ügynökként a saját nevében számláz a vevőnek; ahol a jog engedi, **önszámlázás**: a kereskedő nem állít ki számlát neki (https://stripe.com/legal/managed-payments 2.1(a), 4.1(e), 4.5). Az MP-díjról a Link ad számlát.
+- **Adóűrlap:** W-8BEN csak amerikai bankszámla vagy cím esetén; 1099-K magyar fióknak nem jár; DAC7-jelentésről a NAV felé állítás nincs [nem találtam].
+- **Kifizetés:** az átváltás 2%; devizás elszámolás az EU-ban legfeljebb 18 devizában, azonos devizájú bankszámlával; hogy Wise- vagy Revolut-számlát elfogad-e: [nem találtam]. A Wise blogja (2025) is 2%-ot ír.
+- **Nyitva a könyvelőnél (K3):** a rejtett ügynöki szerkezet és az önszámlázás magyar áfa- és SZJA-kezelése alanyi mentességben; kell-e közösségi adószám az amerikai díjszámla miatt.
+- **Nyitva a fióknyitáskor (K2):** átmegy-e az EV az MP elbírálásán; a devizaszámla elfogadása és díja.
+
 ## 6. Munkaigény session-időben
 
 *A szerkesztő (2026-11-30): „ismét 13  nap / ha ezt egy session pár óra alatt elvégzi ne igy becsülj”. A régi, munkanapos becslés a #895/#900 fájlokban marad; itt session-idő áll, az emberi idő külön.*
