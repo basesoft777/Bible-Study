@@ -15,6 +15,11 @@ from lapgen.tesztek import kozos  # noqa: E402
 from lapgen.bemenet import szotar_javitas as SJ  # noqa: E402
 from lapgen.bemenet.jegyzek import BemenetHiba  # noqa: E402
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 
 class _Tabla:
     def __init__(self, sorok):
