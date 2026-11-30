@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "9c6fd4c6"
+   "commit": "d9c2fb83"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7647,6 +7647,18 @@
      "🟢"
     ],
     "sor": 919,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT981",
+    "feladat": "Thayer-kiadvány, licenc és irány (#920, #924; 2026-11-30)",
+    "kerdes": "Rendben van-e a Thayer-kiadvány licence, és milyen formában jelenik meg?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 920,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

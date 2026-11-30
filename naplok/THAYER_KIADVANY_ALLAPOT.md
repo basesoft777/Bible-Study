@@ -112,7 +112,7 @@ Csak a repó korábbi, nyilvános forrásokból készült felméréséből (`nap
 
 - A licencről: „mos mi formázzuk”; pontosítva: „de meg vannak ennek a részletei mint a bdb-nél , azt hogy nem most nem a tervezésre vonatkozott”. Az integrátor értelmezése: a mai láncban a formázás (szakaszolás, fordítás, megjelenítés) már a saját munkánk; a Morton-féle formázás a kiadványba nem kerül.
 - Az irányról: „fussunk neki újra. ha jól gondlom ugyanúgy van rá szakaszoló, ugyanúgy könyv szerinti kötetett fel tudunk rá épiteni”; „de online-ra terveztük a bdb -s is”. Az integrátor értelmezése: a Thayer a BDB-terv szerint megy, elsősorban online, az olvasó szakasz-nézetében, teljes szócikkekkel (DT971, DT972, DT976); a kötet mellékág.
-- Ebből: az 5. pont 1. kérdése (rövidítés) elvetve, mert ütközik a DT976-tal („a teljes a termék”, „ne legyen két változat”); a 2. (első könyv) online termékben nem kérdés, csak egy esetleges PDF-kötetnél. A 4–7. pont a BDB-terv technikai alapértelmezése. A licenc és az irány döntésként rögzítve (DT-F0t, a szerkesztő 2026-11-30-i kifejezett igenjével: „igen, rögzítsd”); a végleges számot a main-en a számkiosztás adja.
+- Ebből: az 5. pont 1. kérdése (rövidítés) elvetve, mert ütközik a DT976-tal („a teljes a termék”, „ne legyen két változat”); a 2. (első könyv) online termékben nem kérdés, csak egy esetleges PDF-kötetnél. A 4–7. pont a BDB-terv technikai alapértelmezése. A licenc és az irány döntésként rögzítve (DT981, a szerkesztő 2026-11-30-i kifejezett igenjével: „igen, rögzítsd”); a végleges számot a main-en a számkiosztás adja.
 
 ## 5. Nyitott döntések (a szerkesztőé) és javaslat
 
