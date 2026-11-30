@@ -210,6 +210,34 @@ class Regresszio(unittest.TestCase):
             f.write(REFERENCIA.replace('\n', '\r\n'))
         self.assertEqual(R.hash_or(repo.gyoker), 2)
 
+    def test_hash_szunet(self):
+        """A szünettáblában okkal álló útvonal eltérése nem HIBA, hanem kiírt szünet; más útvonal eltérése HIBA
+        marad; ok nélküli vagy a referenciában nem álló szünetsor HIBA; a regresszió (`naplo_or`) nem szünetel."""
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or(repo.gyoker)
+        ut = os.path.join(repo.gyoker, *R.SZUNET_TSV.split('/'))
+
+        def szunet(*sorok):
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write(tsv('# teszt', R.SZUNET_OSZLOPOK, *sorok))
+
+        szunet(('adat/be.tsv', '218c 1. gyökér'))
+        self.assertEqual(R.hash_or_reszletes(repo.gyoker), (1, [('B03', 'adat/be.tsv', '218c 1. gyökér')]))
+        self.assertEqual(R.hash_or(repo.gyoker), 1)
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.naplo_or('PROBA-001', self.uj, repo.gyoker)
+        self.assertIn('hiányzik az új generátor olvasási naplója', '%s' % hiba.exception)
+        szunet(('adat/be.tsv', ' '))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(repo.gyoker)
+        self.assertIn('oka üres', '%s' % hiba.exception)
+        szunet(('adat/mas.tsv', 'ok'))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(repo.gyoker)
+        self.assertIn('nem álló útvonal: adat/mas.tsv', '%s' % hiba.exception)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

@@ -24,9 +24,9 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-# a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce két naplófájlja
+# a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV)
+ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.SZUNET_TSV)
 
 
 def erintett(utvonalak):
@@ -50,13 +50,17 @@ def main(argv=None):
               % (talalat[0], regresszio.REFERENCIA_TSV))
         return 1
     try:
-        db = regresszio.hash_or()
+        db, szunetelo = regresszio.hash_or_reszletes()
     except regresszio.MerceHiba as exc:
         print('HIBA     F218 mérce hash-őr: %s' % exc)
         print('         Javítás: a regresszió futtatása, majd bájtra egyező lapnál a hash-sorok frissítése külön '
               'commitban (a brief 8.1 pontja).')
         return 1
-    print('RENDBEN  F218 mérce hash-őr: %d sor egyezik (érintett: %d változott fájl)' % (db, len(talalat)))
+    for b_id, utvonal, ok in szunetelo:
+        print('SZÜNET   F218 mérce hash-őr: %s %s eltér, nem mérve (%s; %s)'
+              % (b_id, utvonal, ok, regresszio.SZUNET_TSV))
+    print('RENDBEN  F218 mérce hash-őr: %d sor egyezik, %d szünetel (érintett: %d változott fájl)'
+          % (db, len(szunetelo), len(talalat)))
     return 0
 
 
