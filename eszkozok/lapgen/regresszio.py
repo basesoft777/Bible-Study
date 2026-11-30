@@ -9,10 +9,11 @@ Mit ellenőriz:
    mellett) is összevetődik a táblával: ha az új generátor olyan fájlt olvasott, amely nincs a táblában,
    vagy más tartalommal olvasta, a mérés megáll. Kivétel a `HASH_OR_KIVETEL` (a B51, N240): a lapon használt
    része a szakasz-diffben mérődik.
-   **Szünet (a 218c gyökérjavítása, a szerkesztő szava).** A `naplok/F218_hash_szunet.tsv` soronként egy útvonalat
-   és az okát nevezi meg: ennek a sornak az eltérése a hash-őrben nem HIBA, hanem kiírt SZÜNET. Csak a hash-őrre
-   (push előtti kapu, CI) hat; a regresszió futtatása (`meres`) és az olvasási napló összevetése ettől függetlenül
-   megáll. A tábla a 218c végén kiürül, a hash-sorok okonként frissülnek.
+   **Mód (F0.76).** A hash-őr módját a központi kapcsolótábla (`adat/kapu_modok.tsv`, `hash_or` sor) adja:
+   `figyelmeztet` (munka mód, a 218c lezárásáig): a megváltozott bemenet kiírt FIGYELMEZTETÉS, nem HIBA; `bukik`
+   (kiadási mód): HIBA. Csak a hash-őrre hat (push előtti kapu, CI); a regresszió futtatása (`meres`) és az olvasási
+   napló összevetése ettől függetlenül megáll. A lapkiadás (a diff `adat/kiadasok.tsv`-t ír) vagy `--mod kiadas`
+   mindig kiadási mód.
 2. **Szakasz-diff.** A lap a 2. szintű címsoroknál szakaszokra bomlik; az új lap minden szakasza
    soronként összevetődik a referencia azonos című szakaszával. `--teljes` nélkül a hiányzó szakasz
    „nincs kész” (részleges lap), `--teljes` mellett BUKÁS.
@@ -65,16 +66,18 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
-# A hash-őr módja (az F0.76; a nyersjel-kapu munka/kiadás mintájára, D43). EGY kapcsoló, egy hely.
-# 218c: munka mód a lezárásig: a hash-őr munka módban figyelmeztet a 218c lezárásáig (a te szavad, 2026-11-24:
-# „mérci kikapcsolhatok”; 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Munka módban a
-# megváltozott bemenet FIGYELMEZTETÉS (kiírt fájl és ok, kilépési kód 0), kiadási módban BUKÁS. A kiadás
-# (`/kiadas`, lapkiadás) `--mod kiadas`-szal futtatja, az mindig bukik. A visszaesés-kapu (`meres`, a régi laphoz
-# mért kategóriák) és az olvasási napló összevetése (`naplo_or`) a módtól függetlenül megállít.
-# VISSZAÁLLÍTÁS: a 218c lezárásakor (a próbalap és a független ellenőrzés után) ez az érték 'kiadas',
-# és a naplok/F218_referencia.tsv hash-sorai egyszer, okonként frissülnek (IRANY.md 1. szál).
-HASH_OR_MOD = 'munka'
+# A hash-őr módja (F0.76; a nyersjel-kapu munka/kiadás mintájára, D43): a központi kapcsolótáblából jön
+# (`adat/kapu_modok.tsv`, `kapcsolo` = `hash_or`; `figyelmeztet` = munka mód, `bukik` = kiadási mód), nem a kódból. A
+# hiányzó tábla vagy sor kiadási mód (a biztonságos alap). Munka módban a megváltozott bemenet FIGYELMEZTETÉS (kiírt
+# fájl és ok, kilépési kód 0), kiadási módban BUKÁS; a kiadás (`/kiadas`, lapkiadás) `--mod kiadas`-szal futtatja, az
+# mindig bukik. A visszaesés-kapu (`meres`, a régi laphoz mért kategóriák) és az olvasási napló összevetése (`naplo_or`)
+# a módtól függetlenül megállít. VISSZAÁLLÍTÁS: a 218c lezárásakor a tábla `hash_or` sora `bukik`-re vált (és az
+# IRANY.md 1. szál jelölője vele; az E44 kapu a kettőt egyezteti), a hash-sorok egyszer, okonként frissülnek.
+KAPU_MODOK_TSV = 'adat/kapu_modok.tsv'
+KAPU_MODOK_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
+HASH_OR_KAPCSOLO = 'hash_or'
 MOD_MUNKA, MOD_KIADAS = 'munka', 'kiadas'
+KAPU_MOD_ALAK = {'figyelmeztet': MOD_MUNKA, 'bukik': MOD_KIADAS}
 
 
 class MerceHiba(Exception):
@@ -109,6 +112,22 @@ def sor_hash(sor):
     return hashlib.sha256(sor.encode('utf-8')).hexdigest()[:16]
 
 
+def kapu_mod(kapcsolo=HASH_OR_KAPCSOLO, gyoker=GYOKER):
+    """Egy kapu módja a `adat/kapu_modok.tsv` szerint: `MOD_MUNKA` (`figyelmeztet`) vagy `MOD_KIADAS` (`bukik`).
+    Hiányzó tábla vagy sor: kiadási mód. Ismeretlen mód érték vagy kétszer álló kapcsoló MerceHiba."""
+    ut = os.path.join(gyoker, *KAPU_MODOK_TSV.split('/'))
+    if not os.path.isfile(ut):
+        return MOD_KIADAS
+    talalt = [sor for sor in _tsv(ut, KAPU_MODOK_OSZLOPOK) if sor['kapcsolo'] == kapcsolo]
+    if not talalt:
+        return MOD_KIADAS
+    if len(talalt) > 1:
+        raise MerceHiba('%s: a kapcsoló kétszer áll (%s)' % (KAPU_MODOK_TSV, kapcsolo))
+    if talalt[0]['mod'] not in KAPU_MOD_ALAK:
+        raise MerceHiba('%s: ismeretlen mód (%s: %r)' % (KAPU_MODOK_TSV, kapcsolo, talalt[0]['mod']))
+    return KAPU_MOD_ALAK[talalt[0]['mod']]
+
+
 def hash_or(gyoker=GYOKER, mod=None):
     """A referencia és a mérce bemeneteinek hash-ellenőrzése. Kiadási módban eltérésnél MerceHiba a fájlok
     listájával; munka módban az eltérés nem hiba (l. `hash_or_reszletes`). Visszaadja az egyező sorok számát."""
@@ -117,9 +136,9 @@ def hash_or(gyoker=GYOKER, mod=None):
 
 def hash_or_reszletes(gyoker=GYOKER, mod=None):
     """(egyező sorok száma, [(b_id, útvonal, ok)] a megváltozott bemenetekről). `mod`: `MOD_MUNKA` / `MOD_KIADAS`;
-    elhagyva a `HASH_OR_MOD` kapcsoló. Kiadási módban a megváltozott bemenet MerceHiba; munka módban a lista
+    elhagyva a `kapu_mod` (a `adat/kapu_modok.tsv` `hash_or` sora). Kiadási módban a megváltozott bemenet MerceHiba; munka módban a lista
     nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba."""
-    mod = HASH_OR_MOD if mod is None else mod
+    mod = kapu_mod(HASH_OR_KAPCSOLO, gyoker) if mod is None else mod
     if mod not in (MOD_MUNKA, MOD_KIADAS):
         raise MerceHiba('ismeretlen hash-őr mód: %r' % (mod,))
     elteres, megvaltozott = [], []
@@ -617,7 +636,7 @@ def main(argv=None):
     p.add_argument('--teljes', action='store_true', help='a hiányzó szakasz is BUKÁS (teljes lap)')
     p.add_argument('--reszletes', help='az engedély nélküli diff-sorok ebbe a fájlba kerülnek')
     p.add_argument('--hash-mod', choices=(MOD_MUNKA, MOD_KIADAS), default=None,
-                   help='a hash-őr módja (alap: a HASH_OR_MOD kapcsoló); munka módban az eltérés figyelmeztetés')
+                   help='a hash-őr módja (alap: a kapcsolótábla hash_or sora); munka módban az eltérés figyelmeztetés')
     p.add_argument('--hash-or-nelkul', action='store_true', help='csak fejlesztés közben: a hash-őr kihagyása')
     p.add_argument('--szamlalok', action='store_true',
                    help='csak a 8.2/1 független számlálói (a referencia-diff nélkül; a második mintalap mércéje)')

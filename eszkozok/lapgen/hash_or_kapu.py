@@ -7,7 +7,7 @@ A `<fájl>` a változott fájlok listája, soronként egy útvonal (a CI `valtoz
 `ERINTO_FAJLOK`), vagy a `naplok/F218_referencia.tsv` bármely útvonalát (a mérce bármely bemenetét: BDB-adat,
 licenc, referencialap, …; a #878, #904 szabályhiánya, DT944), a `naplok/F218_referencia.tsv` minden sorának hash-e összevetődik a fájl mai tartalmával
 (`regresszio.hash_or`); eltérésnél kiadási módban HIBA (kilépési kód 1), munka módban FIGYELMEZTETÉS (0), a megváltozott bemenetek
-listájával; a mód egy kapcsolója `regresszio.HASH_OR_MOD` (218c: munka mód a lezárásig), a kiadás `--mod kiadas`. Így a mérce bemenetének
+listájával; a mód egy kapcsolója a `adat/kapu_modok.tsv` `hash_or` sora (218c: figyelmeztet a lezárásig), a kiadás `--mod kiadas`. Így a mérce bemenetének
 változása nem maradhat rejtve addig, amíg valaki a regressziót le nem futtatja. Ha a lista nem érinti a generátort,
 a kapu nem fut (0).
 
@@ -28,7 +28,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 # a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV)
+KIADAS_TABLA = 'adat/kiadasok.tsv'   # a kiadás sora: ha a diff írja, a hash-őr kiadási módban fut
+ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.KAPU_MODOK_TSV)
 
 
 def referencia_utvonalak(gyoker=None):
@@ -59,18 +60,26 @@ def main(argv=None, gyoker=None):
     p.add_argument('--valtozott-lista', help='a változott fájlok listája, soronként egy útvonal (kiadási módban elhagyható: '
                                              'az őr akkor mindig fut)')
     p.add_argument('--mod', choices=(regresszio.MOD_MUNKA, regresszio.MOD_KIADAS), default=None,
-                   help='alap: a regresszio.HASH_OR_MOD kapcsoló; munka módban az eltérés FIGYELMEZTETÉS (0), '
+                   help='alap: a kapcsolótábla hash_or sora; munka módban az eltérés FIGYELMEZTETÉS (0), '
                         'kiadási módban BUKÁS (a /kiadas és a lapkiadás útja)')
     args = p.parse_args(argv)
-    mod = args.mod or regresszio.HASH_OR_MOD
+    gyoker = gyoker or regresszio.GYOKER
+    try:
+        mod = args.mod or regresszio.kapu_mod(regresszio.HASH_OR_KAPCSOLO, gyoker)
+    except regresszio.MerceHiba as exc:
+        print('HIBA     F218 mérce hash-őr: %s' % exc)
+        return 1
     if args.valtozott_lista:
         with open(args.valtozott_lista, encoding='utf-8') as f:
             utvonalak = [s.strip() for s in f if s.strip()]
+        # a lapkiadás (adat/kiadasok.tsv változik) gépileg kiadási mód: a kapcsoló nem puhíthatja (F0.76)
+        if not args.mod and KIADAS_TABLA in [u.replace('\\', '/') for u in utvonalak]:
+            mod = regresszio.MOD_KIADAS
+            utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
     elif mod == regresszio.MOD_KIADAS:
         utvonalak = None
     else:
         p.error('--valtozott-lista kötelező (csak kiadási módban hagyható el)')
-    gyoker = gyoker or regresszio.GYOKER
     if utvonalak is None:
         talalat = ['(kiadási mód: mindig fut)']
     else:

@@ -217,15 +217,44 @@ class Regresszio(unittest.TestCase):
             f.write(REFERENCIA.replace('\n', '\r\n'))
         self.assertEqual(R.hash_or(repo.gyoker), 2)
 
-    def test_hash_or_mod_kapcsolo(self):
-        """F0.76: a mód egy kapcsoló (218c: munka mód a lezárásig); a szünettábla megszűnt."""
-        self.assertEqual(R.HASH_OR_MOD, R.MOD_MUNKA)
+    def test_hash_or_mod_a_kapcsolotablabol(self):
+        """F0.76: a mód a központi kapcsolótáblából (adat/kapu_modok.tsv) jön; hiányzó tábla/sor: kiadási mód;
+        ismeretlen mód érték hiba; a szünettábla megszűnt."""
         self.assertFalse(hasattr(R, 'SZUNET_TSV'))
+        self.assertFalse(hasattr(R, 'HASH_OR_MOD'))
         repo = _repo(rogzitett_bemenet='régi tartalom\n')
         self.repok.append(repo)
-        self.assertEqual(R.hash_or_reszletes(repo.gyoker)[0], 1)   # alapértelmezés: a kapcsoló (munka)
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_KIADAS)   # nincs tábla
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or_reszletes(repo.gyoker)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+
+        def tabla(*sorok):
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, *sorok))
+
+        tabla(('masik', 'figyelmeztet', 'x', 'x', '2026-11-24'))
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_KIADAS)   # nincs sor
+        tabla(('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24'))
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_MUNKA)
+        self.assertEqual(R.hash_or_reszletes(repo.gyoker)[0], 1)   # alap: a tábla (munka)
+        tabla(('hash_or', 'bukik', 'x', 'x', '2026-11-24'))
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or_reszletes(repo.gyoker)
+        tabla(('hash_or', 'talan', 'x', 'x', '2026-11-24'))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('ismeretlen mód', '%s' % hiba.exception)
         with self.assertRaises(R.MerceHiba):
             R.hash_or_reszletes(repo.gyoker, 'ismeretlen')
+
+    def test_a_valodi_kapcsolotabla_hash_or_sora(self):
+        """A repó táblájában a hash_or sor áll, meddig és a szerkesztő szava kitöltve."""
+        sorok = R.tsv_sorok(os.path.join(R.GYOKER, *R.KAPU_MODOK_TSV.split('/')), R.KAPU_MODOK_OSZLOPOK)
+        sor = [x for x in sorok if x['kapcsolo'] == 'hash_or']
+        self.assertEqual(len(sor), 1)
+        self.assertTrue(sor[0]['meddig'].strip() and sor[0]['szerkeszto_szava'].strip() and sor[0]['datum'].strip())
 
     def test_hash_or_munka_mod_figyelmeztet(self):
         """Munka módban a megváltozott bemenet figyelmeztetés (nincs kivétel), kiadási módban BUKÁS."""
@@ -237,6 +266,31 @@ class Regresszio(unittest.TestCase):
         with self.assertRaises(R.MerceHiba) as hiba:
             R.hash_or(repo.gyoker, R.MOD_KIADAS)
         self.assertIn('a mérce bemenete megváltozott: B03 adat/be.tsv', '%s' % hiba.exception)
+
+    def test_hash_or_kiadasi_modban_a_hiany_es_a_b51_hiba(self):
+        repo = _repo()
+        self.repok.append(repo)
+        os.remove(os.path.join(repo.gyoker, 'adat', 'be.tsv'))
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or(repo.gyoker, R.MOD_KIADAS)
+
+    def test_hash_or_kapu_kiadas_jelzes_a_diffben(self):
+        """Ha a diff az adat/kiadasok.tsv-t írja, a hash-őr kiadási módban fut (a tábla munka módja ellenére)."""
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, ('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24')))
+        lista = os.path.join(self.uj, 'lista.txt')
+        for tartalom, kod in (('adat/be.tsv\n', 0), ('adat/be.tsv\nadat/kiadasok.tsv\n', 1)):
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write(tartalom)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(K.main(['--valtozott-lista', lista], gyoker=repo.gyoker), kod)
 
     def test_hash_or_munka_modban_a_hiany_hiba(self):
         """A hiányzó bemenetfájl munka módban is hiba (nem hash-eltérés)."""
@@ -286,8 +340,8 @@ class Regresszio(unittest.TestCase):
         self.assertIn('HIBA', ki)
         kod, _ki = fut('--mod', 'kiadas')
         self.assertEqual(kod, 1)
-        kod, ki = fut('--valtozott-lista', lista)   # alap: a kapcsoló
-        self.assertEqual(kod, 0 if R.HASH_OR_MOD == R.MOD_MUNKA else 1)
+        kod, ki = fut('--valtozott-lista', lista)   # alap: a tábla (itt nincs tábla: kiadási mód)
+        self.assertEqual(kod, 1)
 
 
 if __name__ == '__main__':

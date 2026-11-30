@@ -19,9 +19,7 @@ _UTVONAL_RX = re.compile(r'(?:^|[^A-Za-z_])(adat|konkordancia|naplok|motivumok|l
                          r'motivumlog|genezis|ujszovetseg|melyelemzesek)/')
 UTVONAL_KIVETEL = {
     'bemenet/jegyzek.py': {'adat/lapgen_bemenetek.tsv'},
-    'regresszio.py': {'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
-                      # a hash-őr szünettáblája (a 218c gyökérjavítása idejére; a regresszió saját naplója)
-                      'naplok/F218_hash_szunet.tsv',
+    'regresszio.py': {'adat/kapu_modok.tsv', 'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
                       # a 8.2/1 független számlálói (S9b): a regresszió a táblákat szándékosan a generátor
                       # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér)
                       'adat/elofordulasok.tsv', 'adat/jeloltek.tsv', 'naplok/F123_teljesseg_%s_blokkok.tsv',
@@ -31,7 +29,7 @@ UTVONAL_KIVETEL = {
                       # az LXX-összesítés független számlálója (N238, S9c): ugyanígy saját olvasás
                       'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv'},
     # a mérce hash-őre (a regresszió része, a push előtti kapuban és a CI-ben): a generátor saját tábláinak előtagja
-    'hash_or_kapu.py': {'adat/lapgen_'},
+    'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv'},
 }
 # GK-05 kivétele: a regresszió `ISMERT_ELTERES` listája (N238) a független számláló ismert, döntésre váró eltérését
 # motívumhoz és értékpárhoz köti; ma üres (az N196 döntve, 2026-11-23), így kivétel sincs. A generátor kódjában

@@ -3968,6 +3968,76 @@ SZABALY_LEIRAS['E43'] = ('az U3 előfeltétele: a nem kiadott motívum kézi for
                          'érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940)')
 
 
+# ---------------------------------------------------------------------------
+# E44 -- a kapuk módjának kapcsolótáblája és az IRANY.md jelölője egyezik (F0.76; a szerkesztő, 2026-11-30: „kapu kell
+# erre nem átadó jegyzet”)
+# ---------------------------------------------------------------------------
+# Ismétlődő hiba: a szerkesztő szava („mérci kikapcsolhatok”, 2026-11-24) hat napig csak IRANY-mondat volt, gépi kapcsoló
+# nélkül. A kapu módja az `adat/kapu_modok.tsv`-ben áll (`figyelmeztet` / `bukik`); az `IRANY.md` mondata, amely a kapu
+# módját kimondja, `kapcsoló: <név> (<mód>)` jelölőt kap. HIBA: a jelölt kapcsoló nincs a táblában, vagy más a módja;
+# a táblasornak nincs jelölője az `IRANY.md`-ben; érvénytelen mód, üres `meddig` / `szerkeszto_szava` / `datum`, kétszer álló kapcsoló.
+E44_TABLA = 'adat/kapu_modok.tsv'
+E44_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
+E44_MODOK = ('figyelmeztet', 'bukik')
+E44_JELOLO = re.compile(r'kapcsoló:\s*([A-Za-z0-9_]+)\s*\(\s*([A-Za-z]+)\s*\)')
+
+
+def e44_kapu_modok(fajlok=None, root=None):
+    root = root or ROOT
+    tabla_ut = os.path.join(root, *E44_TABLA.split('/'))
+    irany_ut = os.path.join(root, 'IRANY.md')
+    if not os.path.isfile(tabla_ut) and not os.path.isfile(irany_ut):
+        return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
+    ki = []
+
+    def hiba(fajl, uzenet):
+        ki.append(Talalat('E44', SZINT['E44'], fajl, 0, uzenet))
+
+    tabla = {}
+    if not os.path.isfile(tabla_ut):
+        hiba(E44_TABLA, 'hiányzik a kapuk módjának kapcsolótáblája')
+    else:
+        with open(tabla_ut, encoding='utf-8', newline='') as f:
+            sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+        if not sorok or tuple(sorok[0].split('\t')) != E44_OSZLOPOK:
+            hiba(E44_TABLA, 'a fejléc eltér a várttól: %s' % ', '.join(E44_OSZLOPOK))
+        else:
+            for sor in sorok[1:]:
+                m = sor.split('\t')
+                m += [''] * (len(E44_OSZLOPOK) - len(m))
+                d = dict(zip(E44_OSZLOPOK, m))
+                if d['kapcsolo'] in tabla:
+                    hiba(E44_TABLA, 'a kapcsoló kétszer áll: %s' % d['kapcsolo'])
+                if d['mod'] not in E44_MODOK:
+                    hiba(E44_TABLA, '%s: érvénytelen mód (%r; figyelmeztet vagy bukik)' % (d['kapcsolo'], d['mod']))
+                for oszlop in ('meddig', 'szerkeszto_szava', 'datum'):
+                    if not d[oszlop].strip():
+                        hiba(E44_TABLA, '%s: az `%s` mező üres' % (d['kapcsolo'], oszlop))
+                tabla[d['kapcsolo']] = d['mod']
+    jelolok = {}
+    if os.path.isfile(irany_ut):
+        with open(irany_ut, encoding='utf-8', newline='') as f:
+            for kapcsolo, mod in E44_JELOLO.findall(f.read()):
+                jelolok.setdefault(kapcsolo, []).append(mod)
+    for kapcsolo, modok in sorted(jelolok.items()):
+        if kapcsolo not in tabla:
+            hiba('IRANY.md', 'a `kapcsoló: %s` jelölő kapcsolója nincs a(z) %s táblában' % (kapcsolo, E44_TABLA))
+            continue
+        for mod in modok:
+            if mod != tabla[kapcsolo]:
+                hiba('IRANY.md', 'a `kapcsoló: %s (%s)` jelölő módja eltér a táblától (%s)' % (kapcsolo, mod, tabla[kapcsolo]))
+    for kapcsolo in sorted(set(tabla) - set(jelolok)):
+        hiba(E44_TABLA, 'a `%s` kapcsolónak nincs `kapcsoló: %s (<mód>)` jelölője az IRANY.md-ben' % (kapcsolo, kapcsolo))
+    return ki
+
+
+SZINT['E44'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E44')
+SZABALYOK_FUGGVENYEI['E44'] = e44_kapu_modok
+SZABALY_LEIRAS['E44'] = ('a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője '
+                         'egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

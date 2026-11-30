@@ -1,0 +1,3 @@
+# A kapuk munka/kiadás módjának központi kapcsolótáblája (F0.76; a szerkesztő 2026-11-30: „kapu kell erre nem átadó jegyzet”). Egy sor egy kapcsoló; a kapu innen olvassa a módját (`figyelmeztet` = munka mód, `bukik` = kiadási mód). Az IRANY.md-ben a kapu módját kimondó mondat `kapcsoló: <név> (<mód>)` jelölőt kap; az E44 kapu a két helyet egyezteti. Séma: adat/SEMA.md 2.78.
+kapcsolo	mod	meddig	szerkeszto_szava	datum
+hash_or	figyelmeztet	a 218c lezárásáig (ANTROP-001 próbalap és független ellenőrzés)	„mérci kikapcsolhatok”	2026-11-24
