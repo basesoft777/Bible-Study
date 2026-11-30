@@ -254,8 +254,8 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 csere teljes átadó jegyzettel (vagy tömörítés), a végrehajtó subagenteknél is, mert minden lépés a teljes kontextust
 újraolvassa. Cikkírásnál a plafon a lépéshatáron érvényes, prózaírás közben nem: az U3 a prózát egy menetben végigírja,
 csak utána cserél. Minden lépéshatáron átadó jegyzet készül, minden döntés indoklással azonnal fájlba kerül. Az „egy kéz”
-(K1) egy modell, amely az egész prózát olvassa, nem egy session. Kivétel az integrátor: kb. 300 ezer tokennél vagy naponta
-cserél, amelyik előbb jön (a fix induló teher kb. 140 ezer), és karcsún indul: csak az `IRANY.md` és egy rövid átadó
+(K1) egy modell, amely az egész prózát olvassa, nem egy session. Az integrátor is kb. 150–200 ezer tokennél vagy naponta
+cserél, amelyik előbb jön (a szerkesztő, 2026-11-30: „Integrátor 150–200 ezer”) (a fix induló teher kb. 140 ezer), és karcsún indul: csak az `IRANY.md` és egy rövid átadó
 jegyzet; memóriát és régi átadót csak akkor olvas, ha egy kérdés arról szól.
 
 ## Rövid sávok
