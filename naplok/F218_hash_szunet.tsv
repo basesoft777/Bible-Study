@@ -4,3 +4,4 @@ adat/lapgen_sablonok.tsv	218c: a sablontábla átírása (F241.5b PR-C D23, 1. g
 adat/lapgen_bemenetek.tsv	218c: a jegyzék a javítás közben bővül (F241.5b PR-C, 3. gyökér)
 adat/forditasok.tsv	218c: a #888 (F7.A4–A9, Thayer-fordítások) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
 adat/szotar_szakasz_cimke.tsv	218c: a 3. gyökér (PR1) a tagolatlan Thayer-szócikk címkéjét veszi fel (O62); a hash a 218c végén okonként frissül
+adat/thayer_vers_jelentes.tsv	F0.81: A1 a Filemon- és Júdás-sorokkal bővítette a táblát; a HAMART-001 mérce (regresszio.py) a main többi bemenetének változása miatt (B14, B16, B66, B68, B77, B78) már nem futtatható, a hash a 218c végén okonként frissül
