@@ -187,8 +187,13 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             behuz = 1
         if not sz['szakaszok']:
             fej_hu = sz['fej'][2] if sz['fej'] else ''
-            gl = szotari_glossza.thayer_fej_glossza(fej_hu or '') if thayer else gerinc_be._fej_glossza(fej_hu or '')
-            gl = _forras_ertek(k, szotar, strong, gl, fej_hu, _fv(sz, sz['fej'])) if gl else None
+            cimke = g.cimke(szotar, strong.kod, (sz['bdb_id'], _FEJ))
+            if cimke is not None:            # a tagolatlan szócikk jóváhagyott meghatározása (B16; O62)
+                gl = Glossza((cimke,))
+            else:
+                gl = (szotari_glossza.thayer_fej_glossza(fej_hu or '') if thayer
+                      else gerinc_be._fej_glossza(fej_hu or ''))
+                gl = _forras_ertek(k, szotar, strong, gl, fej_hu, _fv(sz, sz['fej'])) if gl else None
             kk = (sz['bdb_id'], _TAGOLATLAN)
             nevek[kk] = PontNev('tagolatlan', szocikk=szocikk, glossza=gl)
             if sz['fej'] and sz['fej'][2]:

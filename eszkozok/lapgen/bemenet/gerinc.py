@@ -25,6 +25,7 @@ from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.bemenet.nyelv import cimke_cellaalakok
 from lapgen.bemenet.szavak import b08_tahot
+from lapgen.bemenet.szotar_javitas import b78_szotar_hu_javitas, nyersjel_kapu
 
 SZOTAR_BDB = 'BDB'
 SZOTAR_THAYER = 'Thayer'
@@ -497,13 +498,19 @@ class Gerinc:
                                     pontos_jel(jel) if prozai else jel, strong)
 
     def _szocikk_fa(self, strong):
-        if strong not in self._fa:
-            hu = {r['sorszam']: self._bdb_hu[(strong, r['sorszam'])] for r in self._bdb_sz.get(strong, [])
-                  if (strong, r['sorszam']) in self._bdb_hu}
-            self._fa[strong] = bdb_tagolas.szocikkek(
-                self._bdb_sz.get(strong, []), hu, szakasz_jel,
-                lambda t: bdb_rovidites.zarojel_javit(t, strong, self._zarojel))[0]
-        return self._fa[strong]
+        return self.kartya_fa(strong)[0]
+
+    def _bdb_hu_javitott(self, strong_kod):
+        """A Strong BDB-szakaszainak magyar sorai ({sorszám: sor}) a javítótábla (B78) cseréivel."""
+        jav = b78_szotar_hu_javitas(self._b)
+        hu = {}
+        for r in self._bdb_sz.get(strong_kod, []):
+            sor = self._bdb_hu.get((strong_kod, r['sorszam']))
+            if sor is None:
+                continue
+            szoveg = jav.javit('BDB', strong_kod, r['sorszam'], sor.get('szoveg_hu') or '')
+            hu[r['sorszam']] = dict(sor, szoveg_hu=szoveg) if szoveg != (sor.get('szoveg_hu') or '') else sor
+        return hu
 
     def szakasz_glossza(self, strong, jel):
         """A BDB-szakasz olvasói glosszája a jele szerint (a kártya szabályával); None, ha nincs."""
@@ -580,12 +587,18 @@ class Gerinc:
     def kartya_fa(self, strong_kod):
         """A Strong BDB-szócikkei és az elnyelt szakaszok (a régi `bdb_gerinc_szocikkek`): ([{'bdb_id', 'fej',
         'szakaszok'}], {kulcs: a szövegét hordozó kulcs}); a szakasz (kulcs, jel, magyar szöveg, angol szöveg,
-        kategória), a megjelenítés előtti zárójel-javítással. A szövegek a bemeneti rétegen belül maradnak: a kártya
-        szövegét a `bemenet.kartya` szegmentált idézetként adja tovább."""
-        hu = {r['sorszam']: self._bdb_hu[(strong_kod, r['sorszam'])] for r in self._bdb_sz.get(strong_kod, [])
-              if (strong_kod, r['sorszam']) in self._bdb_hu}
-        return bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel,
-                                     lambda t: bdb_rovidites.zarojel_javit(t, strong_kod, self._zarojel))
+        kategória), a javítótábla (B78) cseréivel és a megjelenítés előtti zárójel-javítással, a nyersjel-kapuval. A
+        szövegek a bemeneti rétegen belül maradnak: a kártya szövegét a `bemenet.kartya` szegmentált idézetként adja
+        tovább."""
+        if strong_kod not in self._fa:
+            hu = self._bdb_hu_javitott(strong_kod)
+            fa = bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel,
+                                       lambda t: bdb_rovidites.zarojel_javit(t, strong_kod, self._zarojel))
+            sorok = sorted(((k, r.get('szoveg_hu') or '') for k, r in hu.items()), key=lambda x: int(x[0]))
+            nyersjel_kapu('BDB', strong_kod, sorok,
+                          [[sz['fej'][2] if sz['fej'] else None] + [s[2] for s in sz['szakaszok']] for sz in fa[0]])
+            self._fa[strong_kod] = fa
+        return self._fa[strong_kod]
 
     def cimke_nyers(self, szotar, strong_kod, kulcs):
         """A szakasz címkéje (B16) a bemeneti rétegen belüli összevetéshez; a lapra a `cimke` kézi értéke kerül."""
@@ -623,6 +636,7 @@ class Gerinc:
         írja, a fordítás-állapot ELAVULT tételt kap (kiadási módban BUKÁS). A régi generátor az elavult sort üresnek
         vette."""
         szakaszok, elavult = [], set()
+        jav = b78_szotar_hu_javitas(self._b)
         for r in sorted(self._thayer_szakaszok().get(strong_kod, []), key=lambda x: int(x['sorszam'])):
             if r['utvonal'] == _UT_CIM:
                 continue
@@ -630,11 +644,12 @@ class Gerinc:
             f = (forditasok.nyers('Thayer', strong_kod, strong_kod, kulcs, 'forditas_hu')
                  or forditasok.nyers('Thayer', strong_kod, strong_kod[0] + str(int(strong_kod[1:])), kulcs,
                                      'forditas_hu'))
-            hu = f[0] if f and f[0] else None
+            hu = jav.javit('Thayer', strong_kod, kulcs, f[0]) if f and f[0] else None
             if hu and f[1] == 'elavult':
                 elavult.add(kulcs)
             angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()
             szakaszok.append((('', r['utvonal']), szakasz_jel(r['utvonal']), hu, angol, kulcs))
+        nyersjel_kapu('Thayer', strong_kod, [(s[4], s[2]) for s in szakaszok if s[2]], [[s[2] for s in szakaszok]])
         fej = next((s for s in szakaszok if s[0][1] == _UT_FEJ), None)
         return [{'bdb_id': '', 'fej': fej, 'szakaszok': [s for s in szakaszok if s[0][1] != _UT_FEJ],
                  'elavult': frozenset(elavult)}], {}
