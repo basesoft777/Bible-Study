@@ -9,6 +9,10 @@ Mit ellenőriz:
    mellett) is összevetődik a táblával: ha az új generátor olyan fájlt olvasott, amely nincs a táblában,
    vagy más tartalommal olvasta, a mérés megáll. Kivétel a `HASH_OR_KIVETEL` (a B51, N240): a lapon használt
    része a szakasz-diffben mérődik.
+   **Szünet (a 218c gyökérjavítása, a szerkesztő szava).** A `naplok/F218_hash_szunet.tsv` soronként egy útvonalat
+   és az okát nevezi meg: ennek a sornak az eltérése a hash-őrben nem HIBA, hanem kiírt SZÜNET. Csak a hash-őrre
+   (push előtti kapu, CI) hat; a regresszió futtatása (`meres`) és az olvasási napló összevetése ettől függetlenül
+   megáll. A tábla a 218c végén kiürül, a hash-sorok okonként frissülnek.
 2. **Szakasz-diff.** A lap a 2. szintű címsoroknál szakaszokra bomlik; az új lap minden szakasza
    soronként összevetődik a referencia azonos című szakaszával. `--teljes` nélkül a hiányzó szakasz
    „nincs kész” (részleges lap), `--teljes` mellett BUKÁS.
@@ -61,6 +65,11 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
+# A hash-őr szünettáblája (a 218c gyökérjavítása idejére; a szerkesztő 2026-11-24: „mérci kikapcsolhatok”,
+# 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Egy sor: a referencia-tábla egy útvonala
+# és a szünet oka. A hiányzó vagy üres tábla a teljes hash-őrt jelenti.
+SZUNET_TSV = 'naplok/F218_hash_szunet.tsv'
+SZUNET_OSZLOPOK = ('utvonal', 'ok')
 
 
 class MerceHiba(Exception):
@@ -89,10 +98,35 @@ def sor_hash(sor):
     return hashlib.sha256(sor.encode('utf-8')).hexdigest()[:16]
 
 
+def hash_szunet(gyoker=GYOKER):
+    """A szünettábla: útvonal → ok. Hiányzó tábla: üres szótár. Üres ok vagy kétszer álló útvonal MerceHiba."""
+    ut = os.path.join(gyoker, *SZUNET_TSV.split('/'))
+    if not os.path.isfile(ut):
+        return {}
+    ki = {}
+    for sor in _tsv(ut, SZUNET_OSZLOPOK):
+        if not sor['ok'].strip():
+            raise MerceHiba('%s: a szünetsor oka üres (%s)' % (SZUNET_TSV, sor['utvonal']))
+        if sor['utvonal'] in ki:
+            raise MerceHiba('%s: az útvonal kétszer áll (%s)' % (SZUNET_TSV, sor['utvonal']))
+        ki[sor['utvonal']] = sor['ok']
+    return ki
+
+
 def hash_or(gyoker=GYOKER):
     """A referencia és a mérce bemeneteinek hash-ellenőrzése. Eltérésnél MerceHiba a fájlok listájával."""
-    elteres = []
+    return hash_or_reszletes(gyoker)[0]
+
+
+def hash_or_reszletes(gyoker=GYOKER):
+    """Mint a `hash_or`, de a szünettábla szerint eltérő sorokat is visszaadja: (egyező sorok száma,
+    [(b_id, útvonal, ok)]). A szünettáblában álló, de a referenciában nem szereplő útvonal MerceHiba."""
+    elteres, szunetelo = [], []
+    szunet = hash_szunet(gyoker)
     sorok = _tsv(os.path.join(gyoker, *REFERENCIA_TSV.split('/')), REFERENCIA_OSZLOPOK)
+    ismeretlen = sorted(set(szunet) - {s['utvonal'] for s in sorok})
+    if ismeretlen:
+        raise MerceHiba('%s: a referencia-táblában nem álló útvonal: %s' % (SZUNET_TSV, '; '.join(ismeretlen)))
     for sor in sorok:
         if sor['b_id'] in HASH_OR_KIVETEL:
             raise MerceHiba('a referencia-táblában a hash-őr kivétele áll (%s %s): a sor törlendő (N240)'
@@ -102,10 +136,13 @@ def hash_or(gyoker=GYOKER):
             elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
             continue
         if hashlib.sha256(_olvas(teljes)).hexdigest() != sor['sha256']:
-            elteres.append('%s %s' % (sor['b_id'], sor['utvonal']))
+            if sor['utvonal'] in szunet:
+                szunetelo.append((sor['b_id'], sor['utvonal'], szunet[sor['utvonal']]))
+            else:
+                elteres.append('%s %s' % (sor['b_id'], sor['utvonal']))
     if elteres:
         raise MerceHiba('a mérce bemenete megváltozott: ' + '; '.join(elteres))
-    return len(sorok)
+    return len(sorok) - len(szunetelo), szunetelo
 
 
 def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):
