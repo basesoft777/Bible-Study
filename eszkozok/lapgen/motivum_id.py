@@ -14,13 +14,16 @@ _MEGJEGYZES_RX = re.compile(r'<!--.*?-->')
 
 
 def talalatok(sorok, sajat):
-    """[(sorszám, azonosító, részlet)] a kész sorok látható szövegében; `sajat`: a lap saját azonosítója."""
+    """[(sorszám, azonosító, részlet)] a kész sorok látható szövegében; `sajat`: a lap saját azonosítója. Csak mér:
+    a HTML-megjegyzésbe eső találatot a tartománya alapján hagyja ki, a szöveget nem írja át (#859)."""
     ki = []
     for n, sor in enumerate(sorok, start=1):
-        szoveg = _MEGJEGYZES_RX.sub('', sor.szoveg)
+        szoveg = sor.szoveg
         if szoveg.lstrip().startswith('#'):
             continue
+        megjegyzes = [(m.start(), m.end()) for m in _MEGJEGYZES_RX.finditer(szoveg)]
         for m in olvasoi_kapu.MOTIVUM_ID.finditer(szoveg):
-            if m.group(1) != sajat:
-                ki.append((n, m.group(1), szoveg[max(0, m.start() - 40):m.end() + 20]))
+            if m.group(1) == sajat or any(a <= m.start() < b for a, b in megjegyzes):
+                continue
+            ki.append((n, m.group(1), szoveg[max(0, m.start() - 40):m.end() + 20]))
     return ki
