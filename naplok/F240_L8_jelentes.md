@@ -52,3 +52,54 @@ Módszer: a szerepem csak olvasó parancsokat enged, ezért saját szkriptet nem
 6. **APRÓ:** az elavult sorok hash-e változott, és 16 sor hash-e magyar jelölő nélkül frissült; a jelölt sorok száma 2 375, nem 2 483; a licencszöveg maradékai és a rögzítetlen DT-F0a; a kapu-teszt nem próbálja a `maradek()`-ot; a proveniencia `ts` régi dátumot visel.
 
 Nem ellenőrizhető maradt: a `teszt_angol_javitott` (elavult helyi adatbázis), a `teszt_szintek.py`, a két `--ellenoriz` egyezés, és a valódi véletlen minta.
+
+## A menet
+
+*proveniencia: scope=DictBDB.json, BDB_teljes_unabridged.tsv, forditasok.tsv (szotar=BDB) | forras=eszkozok/bdb_rokon_kieses.py (mérés: argumentum nélkül; javítás: --ir) | ts=2026-11-30*
+
+**Modell:** claude-opus-5-5 (kért: Opus). **Döntések:** `naplok/F240_dontesek.md` L8-D1–L8-D4; licenc: DT-F0a (a `dontesek/uj/bdb-kiadvany-dontesek.md`-ben, PR #898).
+
+1. **Mit tudtunk:** a D14 (2026-11-24) nevezte meg a hibaosztályt; mérés a repóban nem volt; a felmérés (#895) becslése 79 sor / 72 Strong (a látható árva írásjel).
+2. **A hiba helye a láncban:** a nyers forrásban (`DictBDB.json`) az arab (U+0600–06FF stb.), a szír (U+0700–074F) és az etióp (U+1200–139F) blokk egyetlen karaktere sincs; a nyelvnév és a mögötte álló írásjel vagy glossza megvan. A `_convert_bdb.py` csak a HTML-címkéket bontja, nem ejt ki semmit: a hiány a digitalizálásé (Tim Morton / Eliran Wong), onnan öröklődik a TSV-be, a fordításba és a lapra. A nyers forrásból tehát nem állítható vissza (L8-D1: jelölés most, visszaállítás a Sefariából külön, N-F240c).
+3. **Mérés (előtte):** a forrásban a nyelvnév után nem héber szó 3 742 helyen (arab 2 284, etióp 611, szír 847), 2 277 szócikkben; ebből a szabály szerint kiesés 3 631 hely (2 183 szócikk), nem kiesés 281 (nyelvfelsorolás 178, jelzői/hivatkozó szerkezet 93, héber betűs szó 10). A szír írású arámi, a szamaritánus, a mandeus, az újszír és a perzsa szó is kiesett; ezeknél csak az árva írásjel biztos jel: 163 hely. Magyar: 918 nem elavult sorban (888 Strong) árva írásjel a nyelvnév után.
+4. **Javítás:** `[…]` jelölő a kiesett szó helyén.
+   - Angol forrás: 3 631 hely, 2 183 szócikk. Napló: `naplok/LXXBDB_rokon_kieses_csere.tsv`; arab 2 191, etióp 587, szír 690, arámi 142, szamaritánus 12, perzsa 7, mandeus 1, újszír 1; árva típusú 1 113, glossza előtti 2 518.
+   - Javítótábla: 3 626 `hivatkozas` sor, `F240.L8` forrással; a szakasz-nézetben 3 630 jelölő (a H6433-nak nincs szakasz-táblája).
+   - Magyar fordítás: 2 389 nem elavult sor szövege változott (2 179 Strong), 3 616 új jelölővel; 5 sorban csak a `forras_hash`. Fizetős újrafordítás nincs, a `modell` és a `datum` változatlan.
+   - Újragenerálva: `bdb_szakasz_hu.tsv` és `bdb_vers_jelentes.tsv`. Ez utóbbi `poz`-a a jelölő miatt csúszik; a négy kézi kulcs az új pozíción áll, és a generátor megáll, ha kézi kulcs sort nem talál.
+5. **Kapu:** `ellenoriz.py` 50. szabály, a teljes táblán. Az angol szöveg jelölése fixpont: jelöletlen kiesés, árva írásjel, hamis vagy sziglumba tapadt jelölő nem maradhat. A magyarban árva írásjel nem lehet a nyelvnév (arab, etióp, szír, arám/arámi, szíriai, szamaritánus, mandeus, újszír, perzsa) után. A javítás előtti adaton angolul 3 631, magyarul 918 sor sértés, utána 0 / 0. Teszt: `teszt_gyokerok_kapuk.py BdbRokonKiesesKapu` (3 teszt, a `maradek()` fixture-rel).
+6. **Lap (L8-D3):** a kiadott HAMART-001 lapon három sor változik, lapjavításként (`adat/lap_javitasok.tsv`, 3 sor), új kiadás nélkül, a szerkesztő végső átnézésére:
+
+   | hely | régi | új |
+   |---|---|---|
+   | 4.2, H0127 (adámá) feje | „vö. arab, bőr, mint ami simán befed …; √ דם vö. arab bekenni” | „vö. arab […], bőr, mint ami simán befed …; √ דם vö. arab […] bekenni” |
+   | 4.2, H7843 (sáchat) feje | „romlottan cselekedni; arab kiirtani; etióp megsérteni, megszegni” | „romlottan cselekedni; arab […] kiirtani; etióp […] megsérteni, megszegni” |
+   | 4.8, אֲדָמָה (adámá) | „gyök (√): דם vö. arab bekenni” | „gyök (√): דם vö. arab […] bekenni” |
+
+   Az ISTENTISZT-001 és a TEREMT-001 lap nem változik (repón kívüli próbagenerálás, 2026-11-30); a többi kiadott lapot a CI méri.
+7. **Licenc (DT-F0a, külön commitok):** az `adat/licencek.tsv` BDB-sorából kikerült a „— tisztázatlan (…)” rész, a megjegyzés a döntést idézi. Az `allapot` (`kozkincs`) és a `cimke` (`közkincs`) eddig is így állt, ezért a generált nézet nem változik. A `BDB_teljes_unabridged_README.md` és a `BDB_aram_potlas_README.md` licencmondata ugyanígy javult.
+
+## A javítókör (az 1. ellenőrzés tételei)
+
+| # | Súly | Eltérés | Kimenet |
+|---|---|---|---|
+| 1 | BLOKKOLÓ | CI piros: HAMART-001, SEMA 3.11, `[ELLENŐRZŐ]` cím | **javítva:** L8-D3 lapjavítás (3 sor); `szabalyok.py --kapulista --ir`; a PR címe `[ELLENŐRZŐ] …` |
+| 2 | KÖZEPES | három héber szórend-javítás visszaesett (H0660, H1079, H6490) | **javítva:** a hivatkozott-vers-próba (`heber_sorrend.py`) a jelölő nélküli szövegen keres, és a különálló vessző opcionális; a nem-L8 javítótábla-sorok az alappal soronként azonosak (16 827 / 19 271 / 222) |
+| 3 | KÖZEPES | 19 magyar árva írásjel („arám”, „szíriai”) | **javítva:** a két alak a szabályban; 0 sor |
+| 4 | KÖZEPES | hamis jelölő irodalmi címben (angol ≥ 15, magyar 6) | **javítva:** a sziglumba tapadt név, valamint a szám, a „Versions/Lexicons/Dichter/Heid” és a „Class./Geogr./Reste” utáni név nem nyelvnév; a korábbi hamis jelölőt a szabály leveszi (angol 12 + tapadt, magyar 6); a H2061 és a H2922 magyar jelölője a valódi helyre került |
+| 5 | KÖZEPES | kimaradt jelölés (`have`, `as loan-word`, `according`) | **javítva:** a kivétel csak „have distinct”; 19 új hely. **Marad (N-F240c):** a nem közvetlenül a nyelvnév után álló árva írásjel („Arabic & ;”, „in Arabic is , but”, „Aramaic סְאָה,, , ,”); az ellenőr felső becslése 98 TSV-sor, gépi jelölése a szó nélkül nem biztos |
+| 6 | APRÓ | elavult sorok hash-e; 16 sor hash-e magyar jelölő nélkül | **javítva:** a 65 elavult sor visszaállt, a hash-ciklus kihagyja őket. **Marad, jelölve:** 25 sorban kevesebb a magyar jelölő, mint az angol (ebből 5-ben nincs egy sem; a fordító ott elhagyta vagy összevonta a nyelvnevet, pl. H4116, H6327, H8040 sz3). Gépi találgatással nem jelöltem; a Sefaria-kör (N-F240c) ezeket a szó beírásával rendezi. |
+| 6 | APRÓ | a jelölt sorok száma 2 483 helyett | **javítva a számban:** 2 389 nem elavult sor szövege változott (fent) |
+| 6 | APRÓ | licenc-maradékok, DT-F0a | **javítva:** a két README; a DT-F0a a PR #898 döntésfájljában áll (a `szamkiosztas` ott ad számot) |
+| 6 | APRÓ | a kapu-teszt nem próbálja a `maradek()`-ot | **javítva:** fixture-teszt |
+| 6 | APRÓ | a proveniencia `ts=2026-10-18` az új javítótábla-sorokon | **elvetve:** a `forras_javit.py` rögzített `--ts`-e a tábla minden `hivatkozas` során ugyanaz (az L3 és az L7 sorai is ezt viselik); a sor forrását az `indok` mező nevezi meg (`F240.L8`) |
+| 7 | — | `teszt_angol_javitott` | **nem ellenőrizhető helyben:** a teszt a régi `pardes.db`-ből olvas (a D18 szerint olvasó-építés nem indul); a `len(jav) == 271` és a `len(l8) > 2000` átmegy, a 25-ös eltérés a régi adatbázisé |
+
+Saját lelet a javítókörben: a sziglumszűrő első változata az „NSyriac”-ot is tapadtnak vette, és leszedte a jelölőjét (H2263); a szűrő kisbetűre szűkült, a hely újra jelölt.
+
+## Zárás
+
+- **Kész:** a kiesett rokon nyelvi szavak helye jelölt az angol forrásban (3 631) és a magyarban (2 389 sor), árva írásjel 0, kapu (50) és teszt; a HAMART-001 lapjavítása (3 sor); a licencsor (DT-F0a).
+- **Ellenőrzés:** `ellenoriz.py` 0 SÉRTÉS (RENDBEN 35, JELENTÉS 15, KÉZI 2); `hu_illeszt.py --ellenoriz` és `bdb_vers_jelentes.py --ellenoriz` bájtra azonos; a nem elavult BDB-sorok `forras_hash`-e mind friss (29 896); `teszt_gyokerok_kapuk.py` OK.
+- **Nyitott:** N-F240c (Sefaria-visszaállítás, pilot 20 szócikken, L8-D2); a #904 után az L8-D4 (a `bdb_szakaszok.tsv` 283 hibás angol könyvneve); a 25 hiányos magyar sor és a nem közvetlen árva írásjelek (N-F240c).
+- **PR:** #904.
