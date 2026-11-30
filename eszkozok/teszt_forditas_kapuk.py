@@ -935,5 +935,59 @@ class TagolasUtalas(unittest.TestCase):
         self.assertEqual(len(K.utalas_maszk(szoveg, True)), len(szoveg))
 
 
+class TagolasUtalasHuTukor(unittest.TestCase):
+    """F07 A10 (d): a magyar oldali utalás-maszk a forrás-oldali lezárás tükre (az A10/D2 hat mért esete: G1607, G0101, G1437, G2532,
+    G3361, G3778; a hetedik, G4183, szakasz-összevonás, nem maszk-eset). Pozitív: a gépi fordítás átmegy; negatív: az utalás
+    melletti valódi jelölő elhagyása bukik."""
+
+    def _e(self, forras, forditas):
+        return K.ellenoriz_tagolas(forras, forditas)[0]
+
+    def _par(self, f, h, hianyos_h):
+        self.assertEqual(self._e(f, h), 'RENDBEN')
+        self.assertEqual(self._e(f, hianyos_h), 'SERTES')
+
+    def test_g1607_utalas_utan_valodi_alpont(self):
+        self._par('1. x (on Act 9:28 see εἰσπορεύομαι, 1 a. demons, when expelled, go out): y; 2. z',
+                  '1. x (az ApCsel 9:28 helyre l. εἰσπορεύομαι, 1 a. démonokról, amikor kiűzik őket, kimennek): y; 2. z',
+                  '1. x (az ApCsel 9:28 helyre l. εἰσπορεύομαι, 1 démonokról, amikor kiűzik őket, kimennek): y; 2. z')
+
+    def test_g0101_utalas_utan_vo_kozbevetes(self):
+        self._par('b. x (see παρά, I. b. cf. Field, Otium Norv.); c. y',
+                  'b. x (l. παρά, I. b. vö. Field, Otium Norv.); c. y',
+                  'b. x (l. παρά, I. vö. Field, Otium Norv.); c. y')
+
+    def test_g1437_nagybetus_see(self):
+        self._par('c. x, at the passages cited. See εἰ, III. 8 c. β.) y; e. z',
+                  'c. x, az idézett helyeken; l. εἰ, III. 8 c. β.) y; e. z',
+                  'c. x, az idézett helyeken; l. εἰ, III. 8 c. β.) y; z')
+
+    def test_g2532_nevelo_utan_szabad_szo(self):
+        self._par('a. x see αὐτός, I. 1 a. preceded by an adverb; b. y',
+                  'a. x l. αὐτός, I. 1 a. a mondat előtagjában összehasonlító határozószó áll; b. y',
+                  'a. x l. αὐτός, I. 1 a mondat előtagjában összehasonlító határozószó áll; b. y')
+
+    def test_g3361_examples_in(self):
+        self._par('3. x: unless, see examples in ἐάν, I. 3 c. ἐάν etc. y; 4. z',
+                  '3. x: hacsak nem, példákat lásd ἐάν, I. 3 c. ἐάν stb. y; 4. z',
+                  '3. x: hacsak nem, példákat lásd ἐάν, I. 3 c. ἐάν stb. y; z')
+
+    def test_g3778_alabb_2_a_b_stb(self):
+        self._par('f. x, on the neuter see below, 2 a. b. etc.; g. y',
+                  'f. x, a semleges nemről l. alább, 2 a. b. stb.; g. y',
+                  'f. x, a semleges nemről l. alább, 2 a. stb.; g. y')
+
+    def test_a_vegen_es_es_tovabbra_is_maszkolt(self):
+        # a forrás-oldali kivételek magyar megfelelői nem zárják le az utalást
+        for h in ('(l. τίθημι, 1 a. a végén (sub))', '(l. ἀπογράφω, b. és πρωτότοκος, a végén)', '(l. κατά, II. 3 a. γ., o. 328a)'):
+            self.assertEqual(K.tagolas_sorozat(K.utalas_maszk(h, False)), [], h)
+
+    def test_utalas_utan_szabad_szo_nem_nyel_el_jelolot_magyarul(self):
+        self.assertEqual(K.tagolas_sorozat(K.utalas_maszk('l. παρά, I. b. vö. Field', False)), ['b'])
+        self.assertEqual(K.tagolas_sorozat(K.utalas_maszk('l. alább, 2 a. b. stb.', False)), ['b'])
+        # bevezető nélkül továbbra sincs maszk
+        self.assertEqual(K.tagolas_sorozat(K.utalas_maszk('παρά, I. b. vö. Field', False)), ['I', 'b'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
