@@ -28,7 +28,7 @@ A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés n
 | A kirakat NEM a szó-lap; kiindulás a szakasz-nézet | DT971 (e fájl ága) | „látszik az előny / ha nem nagyon aprozódik szét - de szerintem ez nem a szó-lap”; „igen, ilyesmire gondoltam, de jöhet más terv , de biztós nem a szó nézet a kirakat” |
 | A tanulmányozó maga az olvasó; külön prototípus nincs; sorrend: generátor → alap olvasó (Károli-szöveggel) → szakasz-nézet → fizetős réteg | DT972 (e fájl ága) | „én a tanulmányozó alatt is az olvasót értem”; „akkor ez ismét plusz munka lenne, nem is tudom mire ülne rá ha nincs azt alap olvasó károli szöveggel” |
 | A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | DT974 | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
-| A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT-F0a (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
+| A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT976 (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
 
 ## 4. Fut
 
@@ -42,12 +42,12 @@ A #900 11 pontja (a teljes szöveg a fájl végén):
 
 | # | Kérdés | Javaslat |
 |---|---|---|
-| 1 | Első termék | A teljes kötet a termék (DT-F0a); nyitott: melyik könyv és nyelv elsőként — javaslat: magyar Jónás (kb. 100 A5) |
+| 1 | Első termék | A teljes kötet a termék (DT976); nyitott: melyik könyv és nyelv elsőként — javaslat: magyar Jónás (kb. 100 A5) |
 | 2 | Kirakat | Szakasz-nézet, Jónás 1 ingyenes mintaoldal (a DT971 szerint) |
 | 3 | Statikus csomag vagy olvasó | Az olvasó része, a sorrend szerint (DT972) |
 | 4 | Ritka-szó küszöb | 50 |
 | 5 | Bibliaszöveg a kötetben | Magyarban héber + Károli; angolban BSB (CC0) a KJV helyett |
-| 6 | Ismétlés | ELDÖNTVE (DT-F0a): köztes — teljes bejegyzés egyszer, a későbbi fejezetekben rövid visszautaló sor |
+| 6 | Ismétlés | ELDÖNTVE (DT976): köztes — teljes bejegyzés egyszer, a későbbi fejezetekben rövid visszautaló sor |
 | 7 | Közelítő bejegyzés | Igen, jelölve |
 | 8 | „Minden előfordulás jelentésponthoz” (110–150 USD) | A kötethez nem; a kirakat építésekor 1–2 USD-s próba |
 | 9 | További ötletek | Héber alapszókincs (300 szó, kb. 180 A5) elsőként |
