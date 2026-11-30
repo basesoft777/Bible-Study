@@ -467,7 +467,7 @@ class BUt(Alap):
         """A nagy / többcsoportos Strong javító köre egyenként, az előző válasz assistant-fordulóként."""
         r = {'strong': 'G4151', 'proba': 1, 'allapot': 'javitando', 'nyers': ['{"strong": "G4151"}', 'x', 'y'], 'hibak': ['8_idezojel: x']}
         kerelmek, tetelek, bj = T.javito_kerelmek([r], ['G4151'])
-        self.assertEqual([x['custom_id'] for x in kerelmek], ['G4151-c1-p2', 'G4151-c2-p2', 'G4151-c3-p2'])
+        self.assertEqual([x['custom_id'] for x in kerelmek], ['G4151-c1-p2', 'G4151-c2-p2', 'G4151-c3-p2', 'G4151-c4-p2'])
         self.assertEqual([m['role'] for m in kerelmek[0]['params']['messages']], ['user', 'assistant', 'user'])
         self.assertEqual(bj, {})
         self.assertEqual({t[0] for t in tetelek}, {'A'})
