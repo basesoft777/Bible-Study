@@ -9,6 +9,7 @@ csak generált változás; kézi próza vagy adat változása → BUKÁS); a kö
 (GK-28); a licenckapu (N223, D14): a lap adatát adó minden kötelező megjelölésű forrás minden megjelölés-mondata a
 Kolofonban, és minden forrás neve a forrástáblában, a tisztázatlan licencű a licencállapot mondatával. A táblákat a teszt maga olvassa (`split('\t')`), nem a generátor kódjával.
 """
+import sys
 import dataclasses
 import datetime
 import os
@@ -26,6 +27,11 @@ from lapgen.megjelenites.md import kolofon as MD
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szamitas import kolofon as SZ
 from lapgen.szoveg import MotivumId, SablonHiba, SablonSor, kiiras, sablon
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 DATUM = datetime.date(2026, 11, 13)
