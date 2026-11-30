@@ -22,7 +22,9 @@
 - **API:** élő kérés (keresés, belépés, jogosultság, fizetős blokk, jegyzet).
 Az ingyenes út (Károli, navigáció, alapszótár, DT983) API nélkül is működik.
 
-## 2. A munkafolyamat: kevés kör, hosszú tervezés az ágas előnézeten
+## 2. A munkafolyamat
+
+**Kevés kör, hosszú tervezés az ágas előnézeten.**
 
 A szerkesztő (2026-11-30): „nem akarok sok kört futni ebben , inkább legyen hosszab a tervezés egy gyors ágas nézeten + hogyan tervezzük meg a blokokat erre már van valahol egy artifact felmérés - ez is a láncba be kell rakni”.
 
