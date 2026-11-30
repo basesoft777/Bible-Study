@@ -244,4 +244,4 @@
 | # | jel | olvasói mondat | gazda |
 |---|---|---|---|
 | O35 | [2·4], [4·49] ↔ [4·54]… | A táblázat szinte minden helyet a BDB 5. jelentéséhez („örvény”) köt, a szótár és a próza öt jelentésre osztja őket. | #240 (BDB-versjelentés) |
-| O82 | [4·75], [5·4] ↔ [4·100] | A „tenger” (πόντος) a táblázatban Pontusz tartomány neveként áll. | N-F240a |
+| O82 | [4·75], [5·4] ↔ [4·100] | A „tenger” (πόντος) a táblázatban Pontusz tartomány neveként áll. | N249 |

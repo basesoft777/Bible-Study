@@ -23,7 +23,7 @@
 - A CI a fejen piros: F217 (a `nyilt_mag_export.py` kódkönyv-címkéi az új zárt értékekhez) és E41 (a 8 ELTÉR; 7 a `proza_allitas.py` hozzárendelési hibája).
 - A `tanu_kinyer.py` `ps` álneve (görög zsoltárszám Károli-alakban, „Zsolt 117:24”), a Vulgata-átvezetés teszt nélkül.
 - A generált index két hivatkozása a törölt `tematikus_lezart/Tehom_tematikus.md`-re.
-- A kiadás feltételei változatlanok: N-F239a (218c), N-F239b (218c), a BDB-versjelentés hibája (#240); a πόντος „Pontusz” címke (N-F240a).
+- A kiadás feltételei változatlanok: N-F239a (218c), N-F239b (218c), a BDB-versjelentés hibája (#240); a πόντος „Pontusz” címke (N249).
 
 ## Mit NEM kell elolvasni
 

@@ -18,7 +18,7 @@
 ## Nyitott, gazdával
 
 - A (c) csoport (N-F239c, 112 generátorhiba) a 218c-é (#241). Az olvasói kapu 7 bukása ennek része.
-- A kiadás feltételei változatlanok: N-F239a, N-F239b (218c), a BDB-versjelentés hibája (#240), N-F240a (πόντος → „Pontusz”).
+- A kiadás feltételei változatlanok: N-F239a, N-F239b (218c), a BDB-versjelentés hibája (#240), N249 (πόντος → „Pontusz”).
 - A döntésnapló fejlécében (az integrátor szövege, szó szerint átvéve) „A D24 és a D25 a motívum határának szövegéről szól” áll, a határ-döntés viszont a D26; az integrátornak jelezve.
 
 ## Mit NEM kell elolvasni
