@@ -12,8 +12,8 @@ Kapuk:
 - a javítósor `hibas_alak`-ja a forrásszövegben pontosan egyszer áll; ha nem (a forrás változott, a sor elavult), a
   generálás megáll (BemenetHiba);
 - nyersjel-kapu: a javítás utáni szótári szövegben nem lehet „[ET]”, „,;”, betű+szám+görög tapadás, és a szócikk
-  szövegében a zárójeleknek párban kell állniuk; találatnál a generálás megáll, a hely és a javasolt javítósor
-  kiírásával.
+  szövegében a zárójeleknek párban kell állniuk; a találat a hellyel és a javasolt javítósorral kiadási módban
+  BUKÁS, munka módban figyelmeztetés (D43: a próbalap így mutatja meg, hány javítósor kell).
 """
 import re
 
@@ -84,10 +84,22 @@ def zarojel_hibak(szoveg):
 
 
 def nyersjel_kapu(szotar, strong, sorok, szocikk_szovegek):
-    """A javítás utáni szótári szöveg kapuja egy Strongra. `sorok`: [(kulcs, a sor javított szövege)] (a forrás
-    sorai: a hely és a javasolt javítósor ezekre mutat); `szocikk_szovegek`: a szócikkek kész szövegei (a tagolás és
-    a zárójel-javítás után), szócikkenként egy-egy lista: a zárójelek párossága ezeken mérődik (a BDB szakasza több
-    forrássoron át folytatódhat). Találatnál BemenetHiba, a helyekkel és a javasolt javítósorokkal."""
+    """`nyersjel_hibak`, találatnál BemenetHiba (a kiadási mód kapuja egy Strongra)."""
+    hibak = nyersjel_hibak(szotar, strong, sorok, szocikk_szovegek)
+    if hibak:
+        raise BemenetHiba(KAPU_UZENET + '\n  ' + '\n  '.join(hibak))
+
+
+KAPU_UZENET = ('B78: a szótári szövegben nyers jel áll (kiadott lapra nem kerülhet; a javítás helye a B78 '
+               'javítótábla, SEMA 2.77):')
+
+
+def nyersjel_hibak(szotar, strong, sorok, szocikk_szovegek):
+    """A javítás utáni szótári szöveg nyers jelei egy Strongra (D43: kiadási módban BUKÁS, munka módban
+    figyelmeztetés). `sorok`: [(kulcs, a sor javított szövege)] (a forrás sorai: a hely és a javasolt javítósor
+    ezekre mutat); `szocikk_szovegek`: a szócikkek kész szövegei (a tagolás és a zárójel-javítás után),
+    szócikkenként egy-egy lista: a zárójelek párossága ezeken mérődik (a BDB szakasza több forrássoron át
+    folytatódhat). Kimenet: a találatok sorai, a helyekkel és a javasolt javítósorokkal."""
     hibak = []
     for kulcs, szoveg in sorok:
         for nev, reszlet in nyersjel_talalatok(szoveg):
@@ -104,9 +116,7 @@ def nyersjel_kapu(szotar, strong, sorok, szocikk_szovegek):
             if not any('ZAROJEL' in h for h in hibak):
                 hibak.append('%s %s: ZAROJEL — a szócikk szövegében a zárójelek nem állnak párban' % (szotar, strong))
             break
-    if hibak:
-        raise BemenetHiba('B78: a szótári szövegben nyers jel áll (a lapra nem kerülhet; a javítás helye a B78 '
-                          'javítótábla, SEMA 2.77):\n  ' + '\n  '.join(hibak))
+    return hibak
 
 
 def b78_szotar_hu_javitas(b):

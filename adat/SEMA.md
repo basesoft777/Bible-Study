@@ -2815,7 +2815,8 @@ az üres hibás alakon, az üres `tetel` / `indok` / `dontes_ref` mezőn, a nem 
 kétszer álló soron és a nyers jelet hordozó javított alakon; a generálás megáll, ha a hibás alak a forrássorban nem
 pontosan egyszer áll (elavult sor). **Nyersjel-kapu:** a javítás utáni szótári szövegben nem állhat „[ET]”, „,;”,
 betű+szám+görög tapadás, és a szócikk kész szövegében (a tagolás és a zárójel-javítás után) a zárójeleknek párban kell
-állniuk; találatnál a generálás megáll, a hely és a javasolt javítósor kiírásával. Teszt:
+állniuk; a találat a hellyel és a javasolt javítósorral kiadási módban BUKÁS, munka módban figyelmeztetés a
+kimenetben (D43: a próbalap így mutatja meg, hány javítósor kell). Teszt:
 `eszkozok/lapgen/tesztek/teszt_szotar_javitas.py`.
 
 ## 3. Integritási szabályok

@@ -254,6 +254,11 @@ class Bemenet:
             figyelo.update(olvasott)
         return ertek
 
+    def epitett(self, kulcs):
+        """Az `egyszer` már felépített értéke, vagy None (nem épít, nem jelez a figyelőknek)."""
+        ertek = self._epitett.get(kulcs)
+        return ertek[0] if ertek is not None else None
+
     def _van(self, b_id, motivum=None):
         """Létezik-e a bemenet minden fájlja (opcionális bemenet hiányának megállapítására)."""
         utvonalak = self._utvonalak(b_id, motivum)

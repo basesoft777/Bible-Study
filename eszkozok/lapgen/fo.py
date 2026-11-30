@@ -13,7 +13,9 @@ import os
 import sys
 
 from lapgen import alakosztaly, bemenet, ismetles, konfig, nevelo, szerkezet
+from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import motivum as motivum_be
+from lapgen.bemenet.szotar_javitas import KAPU_UZENET
 from lapgen.bemenet.jegyzek import NEM_FAJL
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szakaszok import Szakaszrend
@@ -47,12 +49,14 @@ class Keret:
 
 
 class Eredmeny:
-    """A generálás eredménye. A `figyelmeztetesek` az ismétlés-figyelő találatai a fő nézeten (nem BUKÁS)."""
-    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek')
+    """A generálás eredménye. A `figyelmeztetesek` az ismétlés-figyelő találatai a fő nézeten (nem BUKÁS); a
+    `nyersjel` a szótári szöveg nyersjel-találatai munka módban (D43; kiadási módban ezek BUKÁS-t adnak)."""
+    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel')
 
-    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=()):
+    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=()):
         self.nezetek, self.naplo, self.festo = nezetek, naplo, festo
         self.figyelmeztetesek = figyelmeztetesek
+        self.nyersjel = tuple(nyersjel)
 
 
 def szakaszrend():
@@ -70,6 +74,15 @@ def _ts(datum, naplo):
     for olvasas in sorted(naplo, key=lambda o: (o.b_id, o.utvonal)):
         h.update(('%s\t%s\t%s\n' % (olvasas.b_id, olvasas.utvonal, olvasas.sha256)).encode('utf-8'))
     return prov('ts=b:{}', h.hexdigest()[:konfig.TS_HASH_JEGY])
+
+
+def nyersjel_dontes(talalatok, mod):
+    """A szótári szöveg nyersjel-találatai a mód szerint (D43): kiadási módban BUKÁS (BemenetHiba), munka módban a
+    találatok változatlanul tovább, figyelmeztetésként (a próbalap így mutatja meg, hány javítósor kell)."""
+    talalatok = tuple(talalatok)
+    if talalatok and mod is Mod.KIADAS:
+        raise bemenet.BemenetHiba(KAPU_UZENET + '\n  ' + '\n  '.join(talalatok))
+    return talalatok
 
 
 def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
@@ -92,6 +105,9 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
             modellek[leiro.azonosito] = (modell, frozenset(forrasok))
         if leiro.nezet == konfig.NEZET_TUDOMANYOS and (leiro.szamozott or leiro.alresz) and not leiro.gyujto:
             tartalmi[leiro.azonosito] = modellek[leiro.azonosito][1]
+    # a szótári szöveg nyersjel-kapuja (D43): kiadási módban BUKÁS, munka módban figyelmeztetés a kimenetben
+    g = b.epitett(gerinc_be.GERINC_KULCS)
+    nyersjel = nyersjel_dontes(g.nyersjel_talalatok() if g is not None else (), mod)
     # a kritérium szövege a kapujához (a szakaszok forrásfigyelésén kívül: nem a szakasz olvasása)
     kriterium = motivum_be.kriterium_szoveg(b, motivum) if modellek and not festek else None
     keret = Keret(ny, motivum, rend, _ts(datum, b.olvasasi_naplo()), mod, b, datum)
@@ -117,7 +133,7 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
         nevelo.kapu(nezetek)
         szerkezet.kapu(nezetek)
         figyelmeztetesek = tuple(ismetles.ismetlesek(lap))
-    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek)
+    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek, nyersjel)
 
 
 class Forrasok:
@@ -200,6 +216,11 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
                 f.write('%s\t%s\t%s\n' % (olvasas.b_id, olvasas.utvonal, olvasas.sha256))
     if not eredmeny.nezetek:
         print('  %s: nincs kész szakasz, fájl nem készült' % azonosito, file=ki)
+    if eredmeny.nyersjel:
+        print('  FIGYELMEZTETÉS (%s): %d nyersjel-találat a szótári szövegben (kiadási módban BUKÁS; a javítás helye a '
+              'B78 javítótábla):' % (azonosito, len(eredmeny.nyersjel)), file=ki)
+        for talalat in eredmeny.nyersjel:
+            print('    %s' % talalat, file=ki)
     if eredmeny.figyelmeztetesek:
         print('  FIGYELMEZTETÉS (%s): %d ismétlődő szósor a látható lapon (legalább %d szó, idézeten kívül)'
               % (azonosito, len(eredmeny.figyelmeztetesek), konfig.ISMETLES_ABLAK), file=ki)

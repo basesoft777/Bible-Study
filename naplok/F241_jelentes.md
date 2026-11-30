@@ -279,3 +279,15 @@ Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakas
 - **Kapu (a hibaosztály második előfordulása ellen):** a tesztek (`teszt_szocikkek.NyelviHatterGorog`, 6/6) a két lapon az igaz mondatot rögzítik, és tiltják a „nem ad adatot”, az „alapigére utal”, a „laphoz” fordulatot és a nyers modul-szöveget; a döntés szerkezetileg csak a B77-ből jöhet.
 - **Mérve (gépsorral):** ISTENTISZT-001 4.8: „*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezekhez van LSJ-szócikk a lexikon adatai között: καλέω (kaleó).*”; HAMART-001: „*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel.*” HAMART-001 regresszió: a saját eltérés kettő (a 4.8 mondata: `S4-LSJ-D23`; a 4. szakasz forráslistája a B77-tel: az `S3-FORRAS` hash-e a mérce-frissítés után igazítandó); a hash-őr a main-en a ma bejött adatjavítások miatt piros (a kapu-session frissíti).
 - **Nem javítottam:** az ISTENTISZT-001 kézi prózájának 1140. sora („Az ἐπικαλέω LSJ-szócikke maga csak átirányít…”, `motivumlog/lexikon_pilot/ISTENTISZT-001_TUDOMANYOS.md`) jóváhagyott rész: az F241.7 nézési csomagjába kerül, javasolt mondattal: „Az ἐπικαλέω LSJ-szócikke önálló: elsőként a »megidéz egy istent (áldozathoz, eskü tanújául), segítségül hív« jelentést adja; a καλέω alapige szócikke a fenti.” A szülőszócikk-jelzés „a(z) X” névelője marad: a jelzés kézi adatmező, a lapon való feloldása kimeneti csere volna, és a három lapon nem jelenik meg.
+
+## F241.5c — 3. gyökér, PR1: a szótári szöveg javítótáblája és a nyersjel-kapu (2026-11-30)
+
+*scope=F241.5c PR1 | forras=meres_m.py (KULSO_ATNEZES, `--alap` nélkül) a TEREMT-001 lexikon2-lapján (az ág + #820 + a két helyi kerülő, a #917 utáni main-nel); visszaeses_kapu.py; a teljes adat bejárása a gerinc útján | ts=2026-11-30*
+
+**Mért lelet.** A TEREMT-001 83 ellenőrzött tételéből **50 megszűnt / 33 maradt** (előtte 43 / 40); a PR1 hét tétele (O62, O63, O64, O65, O68, O80, O81) megszűnt, az O78 egy találata („status constructus”) a D41 szerint elvetve. A visszaesés-kapu a kiadott laphoz képest egy növekedést mutat: MOTIVUM_ID FIGY 1 → 2 (külön tétel); a ZAROJEL 0 → 1, az ANGOL_SOR 1 → 2 és a FORDITASRA_VAR 0 → 1 megszűnt (az utóbbi oka a 2. szakasz sablonmondata volt, nem az O68: D42).
+
+**A nyersjel-kapu hatóköre (D43).** A teljes adaton (a gerinc útján, a B78 javításai után) a nyersjel-kapu 1737 szótári szócikket érint: Thayer 849 az 5426-ból (páratlan zárójel 566, „[ET]” 239, „,;” 122, tapadás 4), BDB 888 a 8090-ből (páratlan zárójel 723, „,;” 224); egy szócikk több fajtában is számít. A kapu ezért kiadási módban BUKÁS, munka módban figyelmeztetés.
+
+**Modell.** `claude-opus-5-5` (kért: Opus).
+
+**Döntések:** D39–D43. **Kiadott lapra szóló javítás** (E1–E7, ISTENTISZT-001 és HAMART-001): a PR-leírás régi/új táblájában; a `lexikon/` alatti lapok nem változnak.
