@@ -9,16 +9,14 @@ lépését rögzíti egy táblában, lépésenként: ki végzi, mi a kimenete, �
 mivel fut. Nem specifikáció-forrás — a lépések tartalmát és sorrendjét a terv
 7. pontja adja, ez a fájl csak a mai üzemi állapotot vetíti rá.
 
-**Ami itt NEM szerepel, csak hivatkozásként:**
-- a hét lépéses determinisztikus kutatási protokoll (gerinc-metszet →
-  szemantikai mező-hipotézis → teljes scan → kollokáció → igealak-ellenőrzés
-  → LXX-híd → nevesített tanító) — l. `CLAUDE.md`, „Kutatási menet — a hét
-  lépés";
-- a 4.6 motívum-gate négy kérdése (azonosság hordozója, negatív kritérium,
-  funkció-különbség, részhalmaz) — l. `CLAUDE.md`, „Új motívum-ID kiosztása —
-  négy kérdés, kötelezően".
+**Ami itt NEM szerepel, csak hivatkozásként:** a 4.6 motívum-gate négy kérdése
+(azonosság hordozója, negatív kritérium, funkció-különbség, részhalmaz) — l.
+`CLAUDE.md`, „Új motívum-ID kiosztása — négy kérdés, kötelezően"; ez a fájl nem
+másolja. A kutatási protokoll lépéseinek sorrendje viszont itt áll, a B) szakasz
+elején („A kutatási menet sorrendje”; F243: a `CLAUDE.md`-ből áthelyezve).
 
-Mindkettő egy igazság-forrásból él; ez a fájl nem másolja őket.
+*Szóhasználat (DT-F26a): a „tanulmány” az igeszakasz-tanulmány (kézi forrás), a
+„motívumcikk” a `motivumok/[ID].md`-ből generált nézet.*
 
 ## A „ma mivel fut" oszlop értékei
 
@@ -52,6 +50,20 @@ jelöléssel szerepel — futtathatóként sehol nem áll.
 
 ## B) szakasz — küszöbátlépés és tematikus study
 
+### A kutatási menet sorrendje
+
+*A `CLAUDE.md` „Kutatási menet” részlete (F243). A sorrend maga a védelem a hígulás ellen: a gerincet mindig le kell
+vezetni, és a levezetést dokumentálni kell — akkor is, ha üres az eredmény.*
+
+1. **gerinc-metszet** (közös Strong-halmaz, `adat/grammatikai_strongok.tsv` szűréssel) — B2;
+2. **szemantikai mező-hipotézis** — az egyetlen *generatív* lépés; a mező-szavak a naplóba kerülnek — B3;
+3. **teljes ÓSZ/ÚSZ scan** · 4. **kollokáció** (szópár egy versben) · 5. **igealak-ellenőrzés** · 6. **LXX-híd** — B4;
+7. *(kivezetve)* nevesített tanító — a B9 sor szerint új futása nincs.
+
+Az 1. és a 3–6. lépés determinisztikus: CLI-ből fut, tehát mindig lefut. Minden előfordulás-sornak meg kell tudnia
+nevezni, **melyik gerinc-elemen lóg** (`gerinc_elem`; az üres mezőt az `ellenoriz.py` gerinc-elem szabálya jelzi). Ha nem
+tudja, a `jeloltek.tsv`-ben marad; a jelöltből előfordulás csak a B5 döntése után lesz.
+
 | # | Lépés | Ki | Kimenet | Ma mivel fut | Megjegyzés |
 |---|---|---|---|---|---|
 | B1 | küszöbfigyelő jelzi a ⭐ 3+ átlépést | audit | jelentés | `eszkozok/kuszob.py` | a ⭐ számítás a `general.py`-ban marad, a `kuszob.py` importálja; átlépés = ≥ 3 és üres `forras_study`; kód 1 = van átlépés |
@@ -67,7 +79,7 @@ jelöléssel szerepel — futtathatóként sehol nem áll.
 
 ## C) szakasz — lexikon-oldal
 
-**A cikkírás menete (F224, 2026-11-15; a lépés szabálya a hivatkozott helyen, itt csak a sorrend):** A · igeszakasz-blokkok (C-ia) → B · bizonyítéklap (C-bl) → C · érvvázlat és érvnapló (C-ev) → D · bíráló (C-bi) → határ (C-h; az időzítése a C-h sorban és a 10-es sablon előfeltételében, l. N204) → E · próza (C-w) → F1 · a próza-állítás gépi része (C-a ELTÉR-sorai) → F2 · állítás-ellenőr (C-a) → gépi kapuk a generált lapon (C-g, C-o) → F3 · lektor (C-k, a `/kiadas` 3. lépése) → 3/b · olvasói átolvasás (C-k, a `/kiadas` 3/b. lépése) → a felhasználó (C-v) → 1 javítókör → 1. kiadás (C5). A mérés: C-sz.
+**A cikkírás menete (F224, 2026-11-15; a lépés szabálya a hivatkozott helyen, itt csak a sorrend):** A · igeszakasz-blokkok (C-ia) → B · bizonyítéklap (C-bl) → C · érvvázlat és érvnapló (C-ev) → D · bíráló (C-bi) → határ (C-h; az időzítése a C-h sorban és a 10-es sablon előfeltételében, l. N204) → a 9. Hatástörténet adata (C-vh; a lánc a határ után véglegesedik, ezért a határ után és a próza előtt fut) → E · próza (C-w) → F1 · a próza-állítás gépi része (C-a ELTÉR-sorai) → F2 · állítás-ellenőr (C-a) → gépi kapuk a generált lapon (C-g, C-o) → F3 · lektor (C-k, a `/kiadas` 3. lépése) → 3/b · olvasói átolvasás (C-k, a `/kiadas` 3/b. lépése) → a felhasználó (C-v) → 1 javítókör → 1. kiadás (C5). A mérés: C-sz.
 
 | # | Lépés | Ki | Kimenet | Ma mivel fut | Megjegyzés |
 |---|---|---|---|---|---|
@@ -83,25 +95,25 @@ jelöléssel szerepel — futtathatóként sehol nem áll.
 | C2 💎 | a rések megírása **a tanulmányban**, nem a lexikonoldalon | kutató | tanulmány-rés (a tematikus tanulmány vagy a kereszthivatkozás-napló `<!-- RÉS-KEZDET/VÉGE -->` jelölői között) | kézi | drága modell — a rések: `adat/SEMA.md` 2.12. **A lexikonoldal kézzel nem szerkeszthető** (RENDER_BRIEF.md G4); a `ellenoriz.py` 11. szakasza SÉRTÉSnek jelzi az eltérést |
 | C3 💎 | ~~lexikon OLVASHATÓ megírása~~ — MEGSZŰNT (2026.09.21, felhasználói döntés): a lexikon-oldal egyetlen változata a _TUDOMANYOS.md | kutató | kézi fájl | kézi | drága modell; az első (ISTENTISZT-001) átemelve a pilotból, a többi a célvonal-döntéstől függ |
 | C-z | a próza-lefedettségi lista átnézése a lezárás előtt | végrehajtó | napló | `python eszkozok/proza_lefedettseg.py <ID>` | A tanulmány vagy a lap lezárása előtt a végrehajtó lefuttatja a `python eszkozok/proza_lefedettseg.py <ID>` parancsot (lefedettség: a próza által meg nem nevezett előfordulás, kapcsolat, motívumközi kapcsolat, nyitott jelölt; egyenetlenség: blokkonként a karakter/elem, küszöb: 150 karakter alatt „kevés”, a blokk-medián 4×-ánál távolabb „egyenetlen”, legalább 3 elem; a gyűjtő mondat külön kategória; DT471). A kimenet a naplóba kerül; a „kész” állapot feltétele, hogy a lista üres vagy minden tétele indokolt. |
-| C-w | a próza gazdája | értelmező | prózafeladat | kézi | Ha a motívum adata érdemben változik (új előfordulás, új kapcsolat, új jelölt-döntés), a lezárás előtt **kötelező egy értelmező prózafeladat**: ő nézi át a C-z listáját, és a prózát kiegészíti. Az adatot író feladat nem zárhat le prózafeladat nélkül. **Új cikknél** (és 2. kiadásnál, ha a próza újraíródik) a próza nulláról, egy kézből, a `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md` promptjával készül (F178.3; a HAMART-001 mint arany). **U2/U3 szétválasztás** (F178.2): `sablonok/9_PaRDeS_motivum_forras_sablon.md` 4. pont, „A HAMART-001 mint arany”, 1. szabály. |
+| C-w | a próza gazdája | értelmező | prózafeladat | kézi | Ha a motívum adata érdemben változik (új előfordulás, új kapcsolat, új jelölt-döntés), a lezárás előtt **kötelező egy értelmező prózafeladat**: ő nézi át a C-z listáját, és a prózát kiegészíti. Az adatot író feladat nem zárhat le prózafeladat nélkül. **Új cikknél** (és 2. kiadásnál, ha a próza újraíródik) a próza nulláról, egy kézből, a `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md` promptjával készül (F178.3; a HAMART-001 mint arany). **U2/U3 szétválasztás** (F178.2): `sablonok/9_PaRDeS_motivum_forras_sablon.md` 4. pont, „A HAMART-001 mint arany”, 1. szabály. **Az U3 előfeltétele (DT940; minden új cikknél és minden integrátornál):** (1) a szerkesztőre tartozó pont (határ, negatív kritérium, új ID; a határ-ellenőr és a bíráló ilyen pontjai) nincs nyitva; (2) az átadó jegyzet a szerkesztő döntéseit szó szerint tartalmazza (a szava, dátum, igehelyek, indok, a bírálat fájlja), hivatkozás nem elég; (3) az U3 első lépése a beíró szkript újrafuttatása és összevetés: a jelölt-, kapcsolat- és Nave-sorok pontosan a döntéseket tükrözik, ez a jelentésbe kerül; prózát csak utána ír, egy Opus-menetben, mindent elolvasva (a plafon a menet végén, „Lépéshatári átadás”); (4) a próza előtti adat (a 9. Hatástörténet adata, C-vh: visszhang 1–2, két kézzel) kész és ellenőrzött; ha a brief U1-be sorolja, de a lánc a határ után véglegesedik, a határ után fut, és az U3 csak utána indul (DT942). **Gépi kapu: E43** (HIBA): a diff nem írhat prózai rést (`RÉS-KEZDET`…`RÉS-VÉGE`) a nem kiadott motívum `motivumok/<ID>.md` forrásában, amíg a motívumnak nincs ellenőrzött sora az `adat/visszhang_megfelelok.tsv`-ben és az `adat/visszhang_tanuk.tsv`-ben is; a kiadott motívum javítása (`/lap-javit`) kivétel. |
 | C-a | állítás-ellenőrzés a próza után (F1 gépi rész, F2 állítás-ellenőr) | F1: a próza gazdája (az ELTÉR-sorok javítása); F2: az `allitas-ellenor` subagent (Opus, DT879; a függetlenséget a friss kontextus és a vak bemenet adja, a modell-függetlenséget a lektor, DT880) minden K-tételt állításonként ítél (F224) | `naplok/ALLITAS_<ID>.md`; `naplok/ALLITAS_<ID>_itelet.md` (a hívó menti) | `python eszkozok/proza_allitas.py <ID>`; utána az `allitas-ellenor` subagent (`.claude/agents/allitas-ellenor.md`) | Az U3 (C-w) után, a lap újragenerálása és a gépi kapuk (C-g) előtt, **a lektor (C-k) előtt** (F200, DT785): a próza versre hivatkozó állításai a vers szövege és az adat mellett. A lépés és a javítás szabálya: `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`, „Állítás-ellenőrzés”. Kapu-szint: egy motívumra futtatva JELENTÉS (a kilépőkód 0); a CI-ben az **E41 HIBA**: az ELTÉR-sor (gépi ítélet) az új formájú kézi forrásokon (`python eszkozok/proza_allitas.py --kapu`), a kézi lista (⚑) jelentés marad (F200.7, DT853). Az ELTÉR-sor a forrásban javul, nem a lapon. Az F2 ítéletei közül a „hamis” a próza gazdájához megy, a „vitatott” és a „nem eldönthető” a lektorhoz (C-k; a vak minta: `.claude/commands/kiadas.md` 3. lépés). |
-| C-vh | a 9. Hatástörténet adata: a visszhang 1 (ÓSZ-ág, a korábbi 4.11) és a visszhang 2 (ÚSZ-ág, tanúréteg) kinyerő táblái | Targum, Vulgata, tanúsorok: modell (Sonnet) + **másik kéz** ellenőrzi; LXX: gépi | `adat/visszhang_megfelelok.tsv` (SEMA 2.53); a visszhang 2 táblái a #183 szerint (`adat/visszhang_tanuk.tsv`) | `python eszkozok/visszhang/megfelelo_kinyer.py beolvas <kinyert.tsv> --ellenor <a tényleges modellnév> --atnezes <átnézés.tsv>`; `… lxx --motivum [ID]`; `… ellenoriz` | F178.5 (DT639, DT645, DT646, DT648). A lánc (lánc-szavak, láncversek) a motívumadatból jön, a generátor vezeti le, nem a kinyerés választja; a szabály: `sablonok/6_PaRDeS_lexikon_oldal_sablon.md` „A 4.11 visszhang-blokk szabályai” 0. pont. A kinyerő ezekre a (lánc-szó, láncvers) párokra emeli ki a megfelelőt (a hiányzó párok: a visszhang-blokk „kinyerése még nem történt meg” cellái). A kinyerés és az ellenőrzés két kézzel, soronkénti átnézés-bemenettel: `adat/SEMA.md` 2.53 „Két kéz”. A LXX-oszlop és az alapvonal gépi; a BDB rokon nyelvi háttere (`forras=bdb`) ugyanebben a lépésben. **Hol történik:** új cikknél a próza (C-w) előtt, a motívum lezárásának menetében; a meglévő lapoknál a motívumonkénti lezárás (#10) lépése — addig a blokk kimondja, hogy a Targum- és a Vulgata-megfelelő kinyerése még nem történt meg (nem kitöltés). Kapu: olvasói kapu VISSZHANG (a V-alszabályok: `adat/SEMA.md` 3.11). **A visszhang 2** (DT766, DT767; mindkét rész az 1. kiadás feltétele): az ÚSZ-ág és a tanúréteg kinyerése ugyanebben a lépésben, két kézzel, mint a visszhang 1-nél; a források és a Glossa szabálya: `sablonok/6_PaRDeS_lexikon_oldal_sablon.md` „A 9. Hatástörténet szabályai” 2–5. pont. A visszhang 2 eszközei (F183): `eszkozok/visszhang/tanu_kinyer.py` (beolvas / cl / ellenoriz; a tanúsorok, SEMA 2.57), `eszkozok/visszhang/chain_lineage.py` (tényadat-lekérdezés), `eszkozok/visszhang/glossza_import.py` (a Glossa Ordinaria), `eszkozok/szakirodalom_kinyer.py` (a vitatott pontok szakirodalma, SEMA 2.58). |
+| C-vh | a 9. Hatástörténet adata: a visszhang 1 (ÓSZ-ág, a korábbi 4.11) és a visszhang 2 (ÚSZ-ág, tanúréteg) kinyerő táblái | Targum, Vulgata, tanúsorok: modell (Sonnet) + **másik kéz** ellenőrzi; LXX: gépi | `adat/visszhang_megfelelok.tsv` (SEMA 2.53); a visszhang 2 táblái a #183 szerint (`adat/visszhang_tanuk.tsv`) | `python eszkozok/visszhang/megfelelo_kinyer.py beolvas <kinyert.tsv> --ellenor <a tényleges modellnév> --atnezes <átnézés.tsv>`; `… lxx --motivum [ID]`; `… ellenoriz` | F178.5 (DT639, DT645, DT646, DT648). A lánc (lánc-szavak, láncversek) a motívumadatból jön, a generátor vezeti le, nem a kinyerés választja; a szabály: `sablonok/6_PaRDeS_lexikon_oldal_sablon.md` „A 4.11 visszhang-blokk szabályai” 0. pont. A kinyerő ezekre a (lánc-szó, láncvers) párokra emeli ki a megfelelőt (a hiányzó párok: a visszhang-blokk „kinyerése még nem történt meg” cellái). A kinyerés és az ellenőrzés két kézzel, soronkénti átnézés-bemenettel: `adat/SEMA.md` 2.53 „Két kéz”. A LXX-oszlop és az alapvonal gépi; a BDB rokon nyelvi háttere (`forras=bdb`) ugyanebben a lépésben. **Hol történik:** új cikknél a próza (C-w) előtt, a motívum lezárásának menetében; a meglévő lapoknál a motívumonkénti lezárás (#10) lépése — addig a blokk kimondja, hogy a Targum- és a Vulgata-megfelelő kinyerése még nem történt meg (nem kitöltés). Kapu: olvasói kapu VISSZHANG (a V-alszabályok: `adat/SEMA.md` 3.11). **A visszhang 2** (DT766, DT767; mindkét rész az 1. kiadás feltétele): az ÚSZ-ág és a tanúréteg kinyerése ugyanebben a lépésben, két kézzel, mint a visszhang 1-nél; a források és a Glossa szabálya: `sablonok/6_PaRDeS_lexikon_oldal_sablon.md` „A 9. Hatástörténet szabályai” 2–5. pont. A visszhang 2 eszközei (F183): `eszkozok/visszhang/tanu_kinyer.py` (beolvas / cl / ellenoriz; a tanúsorok, SEMA 2.57), `eszkozok/visszhang/chain_lineage.py` (tényadat-lekérdezés), `eszkozok/visszhang/glossza_import.py` (a Glossa Ordinaria), `eszkozok/szakirodalom_kinyer.py` (a vitatott pontok szakirodalma, SEMA 2.58). A sorrendet gépi kapu védi: **E43** (a C-w sor szerint a próza nem előzheti meg az ellenőrzött visszhang-sort). |
 | C-g | gépi kapuk a generált lapon | végrehajtó | napló; a kapuk kimenete | `python eszkozok/ellenoriz.py` (24. és 25. szabály); `python eszkozok/proza_1a.py [ID] --reszletes`; `python eszkozok/muhely_allapot.py --motivum [ID]` (6. kapu) | A próza (C-w) és a lap újragenerálása (C1) után, a lektor (C-k) előtt (B06; a határ-ellenőrzés helye: a C-h sor). Feltétel: a `sablonok/6_PaRDeS_lexikon_oldal_sablon.md` Minőségi kapujának L8 pontja (24. és 25. szabály, új cikknél a teljesség-mérés, olvasói kapu); a C-z listája üres vagy indokolt. Bukásnál a próza gazdája javít (C-w), nem a kapu-futtató; a C-h csak zöld gépi kapuk után indul (DT546). |
 | C-h ⛔ | határ-ellenőrzés a lezárás előtt | gépi rész: végrehajtó; modelles rész: `hatar-ellenor` subagent (Sonnet, F224.12), **a felhasználó indítja, minden futás előtt az ő jóváhagyásával** (kreditből fizetendő, a havi csomagba nem fér; DT546); döntés: **ember** | `naplok/HATAR_<ID>.md` (Gépi rész, Modelles rész) | `python eszkozok/motivum_hatar.py --motivum [ID]`; utána a `hatar-ellenor` subagent (`.claude/agents/hatar-ellenor.md`) | A motívum adatának és prózájának elkészülte (C-z, C-w) után, a lezárás (C5) előtt. A gépi rész determinisztikus (részhalmaz; negatív kritérium a beépített soron). A modelles rész friss kontextusú második vélemény (következetlen határ, hígulás). A `hatar-ellenor`-t a felhasználó indítja, a `/kiadas` lektorával (C-k) egy menetben is. Egyik sem javít, mindkettő kérdést ad; a kérdések a Kiadóba (felület) kerülnek (C-l). A határ-kérdés (`forras=hatar`) a lezárást blokkolja (Feed 5. kapu). **Kötelező, és minden sor-változás után újrafuttatandó** (F178.1): a frissesség szabálya és jele `sablonok/9_PaRDeS_motivum_forras_sablon.md` 4. pont, „A HAMART-001 mint arany”, 2. szabály (`ellenoriz.py` 39., Feed 5). Az U2/U3 szétválasztás miatt (C-w) a C-h a próza előtt is lefut, ha a határt és a prózát egy session viszi. |
 | C-l ⛔ | döntések a Kiadóban (felület) | **ember** | `naplok/LEKTOR_<ID>.tsv` (`valasz`, `allapot`) | `python eszkozok/lektor_kerdesek.py --motivum [ID]`; a felület: `python eszkozok/lektor_felulet/epit.py <kimenet.html> --motivum [ID]` | A motívum ellenőrző kérdései (határ, lektor, próza-lefedettség, próza-javaslat) egy sémában, motívumonként egy táblában; a döntések helye a Kiadó (felület; F157). A választ az átvezető feladat viszi az adatba (a `jeloltek.tsv`-n át) vagy a prózába (C-w). A megválaszolt határ-kérdés nem nyitott (Feed 5. és 7. kapu). |
 | C-o | olvasói kapu (Feed 9) | végrehajtó | a kapu jelentése | `python eszkozok/olvasoi_kapu.py` (a Feed 9. kapuja: `python eszkozok/muhely_allapot.py --motivum [ID]`) | A gépi kapuk (C-g) után, a lektor (C-k) és a vizuális átnézés (C-v) előtt; a közös javítókör után újra (B06, DT738). A lektor Kiadó-tételei (C-l) a C-v-ben dőlnek el, a javítókör vezeti át őket. A 2026-11-02-i lap-átvilágítás gépesíthető olvasói hibaosztályait méri (belső jelölés és régi pontszám az olvasói prózában, egyenes idézőjel, átírás- és rövidítés-egység, BDB-szövegtisztaság, Kivonat ↔ adat számszerű egyezés, kolofon-teljesség stb.). Feltétel: 0 BUKÁS. A DT497 (3) visszavonásával (DT547) ez a Feed 9. kapuja; bukásnál vissza a C-w-re. |
-| C-v ⛔ | a felhasználó vizuális átnézése | **ember** | a jóváhagyás rögzítve (a #123-ban: `naplok/F123_atnezes_<ID>.md`: dátum, szó szerinti idézet, a nézet azonosítója), és egy sor az `adat/lap_atnezesek.tsv`-ben (SEMA 2.48, DT554: `ki` = felhasználó, `idezet` szó szerint, `lap_commit` a lap mai commitja, `forras` a naplóra mutat) — a Feed 9. kapuja ezt a sort olvassa | a renderelt lap friss nézete (a mai generátorral, a kolofonnal együtt), mellette a lektor listája (C-k, a lektor-felületen) | A lektor listája (C-k) után, a közös javítókör előtt (B06, DT738): a felhasználó maga nézi át a renderelt lapot, nem a markdownt és nem egy session jelentését (DT547: „lap megnyitása merge előtt”), a lektor tételeivel együtt, és tételenként dönt. A jóváhagyás nélkül nincs 1. kiadás; kifogásnál vissza a C-w-re, utána újra C-g és C-o. Lapot érintő PR „mergelhető” jelzése is csak a renderelt lap átnézése után adható. |
-| C5 ⛔ | lezárás: Feed 9/9, 1. kiadás, verzió-emelés | végrehajtó + **ember** (jóváhagyás) | `adat/kiadasok.tsv` 1. kiadás sora; `adat/motivumok.tsv` `statusz_verzio` + `statusz_datum`; a lap újragenerálva | `python eszkozok/muhely_allapot.py --motivum [ID]`; a két tábla sora kézzel (SEMA 2.46, 2.1); a lapot a merge után a main-en az Action generálja (`eszkozok/generalt_nezetek.py --ir`, F217); átnézéshez helyben `generalt_nezetek.py --ir --id [ID]` (nem commitolandó) | **Kész** = a Feed (`muhely_allapot.py`, F156) mind a 9 kapuja zöld (a 9. az olvasói kapu, C-o; DT547), és a felhasználó vizuális átnézése (C-v) rögzítve; a kapuk pontosítása: DT-F156b (`naplok/MUHELY_FEED_STASH_naplo.md`). **Lezárás** = az 1. kiadás sora az `adat/kiadasok.tsv`-ben (`kiadas=1`; a `proza_modell` a tényleges modellnév vagy `manual`, DT492) és a `motivumok.tsv` verzió-emelése (`statusz_verzio` +1, `statusz_datum` a lezárás napja; az állapot `publikálható` marad; minta: ISTENTISZT-001 v4, DT486). Mindkét tábla írása előtt soronkénti összevetés az eredetivel. Utána a lap újragenerálódik, hogy a kolofon a kiadás sorát mutassa: F217 óta a merge után a main-en az Action generálja és commitolja (a kiadott lap az új `kiadasok.tsv`-sorral változhat, E28 (4)), a PR nem. A lezárás feltétele a lektor listája (C-k, a `/kiadas` 1–3. lépése) és az egy közös javítókör („A lezárás menete motívumonként”, B06); a lektor tételei közül a javítókörben meg nem oldottak nem akasztják, a 2. kiadás bemenetei. **A tanítói rés kivezetése (DT643, lépcsős):** a motívum `tanitoi` sora az `adat/res_forras.tsv`-ből és a tanítói fájlja (`motivumok/naplok/<ID>_tanitoi_kereses.md`, ha van: `git mv` az `archivum/<ID>/` alá, ARCHÍV fejléccel, a NYITOTT_FELADATOK.md és a briefek `olvas` mezőjének hivatkozásaival együtt) a lap e lépésbeli újragenerálásával **egy commitban** kerül ki; a régi lap a teljes folyamaton kívül nem változik. Az utolsó motívum után a CLAUDE.md és a SEMA 2.12 „kilenc rés” mondata „nyolc rés”. |
-| C-k | `/kiadas` — a lektor az 1. kiadás előtt, utána a 2. kiadás bemenete | a felhasználó indítja | `naplok/KIADAS_<ID>_lista.md`, `naplok/KIADAS_<ID>_lektor.md`; a Kiadó (felület) `forras=lektor` kérdései | `/kiadas [ID]` (`.claude/commands/kiadas.md`) | **Az 1. kiadás előtt** (B06, DT738) a gépi kapuk (C-g, C-o) után fut: az 1–3. lépése adja a lektor listáját az átnézéshez (C-v), a 4. a közös javítókör, az 5. az 1. kiadás sora (C5); „A lezárás menete motívumonként”. Ami a javítókörben nem oldódik meg, a lezárást nem akasztja (DT486; DT-F156i): a kimenetéből jövő kérdések (`forras=lektor`, `forras=proza_lefedettseg`) a következő kiadás bemenetei, a Feed 7. kapuja nem számolja őket blokkolónak, és „2. kiadáshoz: N kérdés”-ként mutatja. A 2. kiadásban a próza gazdája (C-w) javít, a `/kiadas` 5. lépése új `kiadasok.tsv`-sort ír; a kisebb, helyi javítás útja a C-j (`/lap-javit`). |
+| C-v ⛔ | a szerkesztő nézése: a próza és a nyitott döntések | **ember** | a jóváhagyás rögzítve (`naplok/F123_atnezes_<ID>.md` vagy a feladat naplója: dátum, szó szerinti idézet, a nézési csomag azonosítója) és egy sor az `adat/lap_atnezesek.tsv`-ben (SEMA 2.48, DT554); a jóváhagyás tárgya a próza és a döntések (a kézi rész, DT933), nem a lap bájtjai — a GK-27/T9 kapu ezt a sort olvassa | a nézési csomag: a próza (Kivonat, Értelmezés, Vitatott pontok, az igehelyek alatti mondatok és funkciók), a nyitott döntések rövid, tételes listája (határ, negatív kritérium, új ID, és amit a lektor vagy a 3/b nyitva hagyott), és a változáslista arról, mi lett javítva | A szerepek (a szerkesztő 2026-11-23: „nem elvárható hogy 200 oldalt elolvassak / a próza minőségét tudom megítélni, mást nem nagyon”, majd „küldd”): a **szerkesztő** a prózát és a nyitott döntéseket nézi, szúrópróbát a generált blokkokból csak ha akar; a számokat, hivatkozásokat, darabszámokat, a szerkezetet és a lap–adat egyezést a **gépi kapuk** (C-g, C-o) mérik; a generált részeket olvasóként a **3/b** (friss olvasó-ágens) nézi, a listája a javítókörhöz megy, a szerkesztőhöz csak a tartalmi döntést kívánó tétel; a **lektor** (C-k) listája a próza mellett. A jóváhagyás nélkül nincs 1. kiadás; kifogásnál vissza a C-w-re, utána újra C-g és C-o. |
+| C5 ⛔ | lezárás: Feed 9/9, 1. kiadás, verzió-emelés | végrehajtó + **ember** (jóváhagyás) | `adat/kiadasok.tsv` 1. kiadás sora; `adat/motivumok.tsv` `statusz_verzio` + `statusz_datum`; a lap újragenerálva | `python eszkozok/muhely_allapot.py --motivum [ID]`; a két tábla sora kézzel (SEMA 2.46, 2.1); a lapot a merge után a main-en az Action generálja (`eszkozok/generalt_nezetek.py --ir`, F217); átnézéshez helyben `generalt_nezetek.py --ir --id [ID]` (nem commitolandó) | **Kész** = a Feed (`muhely_allapot.py`, F156) mind a 9 kapuja zöld (a 9. az olvasói kapu, C-o; DT547), és a felhasználó vizuális átnézése (C-v) rögzítve; a kapuk pontosítása: DT-F156b (`naplok/MUHELY_FEED_STASH_naplo.md`). **Lezárás** = az 1. kiadás sora az `adat/kiadasok.tsv`-ben (`kiadas=1`; a `proza_modell` a tényleges modellnév vagy `manual`, DT492) és a `motivumok.tsv` verzió-emelése (`statusz_verzio` +1, `statusz_datum` a lezárás napja; az állapot `publikálható` marad; minta: ISTENTISZT-001 v4, DT486). Mindkét tábla írása előtt soronkénti összevetés az eredetivel. Utána a lap újragenerálódik, hogy a kolofon a kiadás sorát mutassa: F217 óta a merge után a main-en az Action generálja és commitolja (a kiadott lap az új `kiadasok.tsv`-sorral változhat, E28 (4)), a PR nem. A lezárás feltétele a lektor listája (C-k, a `/kiadas` 1–3. lépése) és az egy közös javítókör („A lezárás menete motívumonként”, B06); a lektor tételei közül a javítókörben meg nem oldottak nem akasztják, a 2. kiadás bemenetei. **A tanítói rés kivezetése (DT643, lépcsős):** a motívum `tanitoi` sora az `adat/res_forras.tsv`-ből és a tanítói fájlja (`motivumok/naplok/<ID>_tanitoi_kereses.md`, ha van: `git mv` az `archivum/<ID>/` alá, ARCHÍV fejléccel, a NYITOTT_FELADATOK.md és a briefek `olvas` mezőjének hivatkozásaival együtt) a lap e lépésbeli újragenerálásával **egy commitban** kerül ki; a régi lap a teljes folyamaton kívül nem változik. Az utolsó motívum után e fájl C) szakaszának rés-sora („A rések mai állapota”) és a SEMA 2.12 „kilenc rés” mondata „nyolc rés”. |
+| C-k | `/kiadas` — a lektor az 1. kiadás előtt, utána a 2. kiadás bemenete | a felhasználó indítja | `naplok/KIADAS_<ID>_lista.md`, `naplok/KIADAS_<ID>_lektor.md`; a Kiadó (felület) `forras=lektor` kérdései | `/kiadas [ID]` (`.claude/commands/kiadas.md`) | **Az 1. kiadás előtt** (B06, DT738) a gépi kapuk (C-g, C-o) után fut: az 1–3/b. lépése adja a lektor listáját az átnézéshez (C-v; a 3/b olvasói átolvasás is, DT824), a 4. a közös javítókör, az 5. az 1. kiadás sora (C5); „A lezárás menete motívumonként”. Ami a javítókörben nem oldódik meg, a lezárást nem akasztja (DT486; DT-F156i): a kimenetéből jövő kérdések (`forras=lektor`, `forras=proza_lefedettseg`) a következő kiadás bemenetei, a Feed 7. kapuja nem számolja őket blokkolónak, és „2. kiadáshoz: N kérdés”-ként mutatja. A 2. kiadásban a próza gazdája (C-w) javít, a `/kiadas` 5. lépése új `kiadasok.tsv`-sort ír; a kisebb, helyi javítás útja a C-j (`/lap-javit`). |
 | C-j | `/lap-javit` — interaktív lapjavítás, emberi lektorálás | a felhasználó indítja; a parancs (Opus) javasol, **a felhasználó hagy jóvá** | `adat/lap_javitasok.tsv` (SEMA 2.49); a javított forrás; a kolofon „Emberi lektorálás” sora | `/lap-javit [ID]` (`.claude/commands/lap-javit.md`); előnézet: `python eszkozok/lap_javit_proba.py --id [ID] --csere <tmp>/csere.tsv --kimenet <tmp>/proba` | Bármikor, kiadott és nem kiadott lapon (DT599). A felhasználó idézettel rámutat egy helyre; a parancs osztályoz: **próza** (helyben javaslat, írás a forrásba csak jóváhagyás után), **adat** (a `jeloltek.tsv`-n át), **forrás** (a BDB/Thayer javítótábláján át), **generátor** (`N-F…` tétel, külön session). A `gond` zárt: homályos, pontatlan, szakszó, ellentmond az adatnak. A végén újragenerálás, olvasói kapu, `ellenoriz.py` és régi/új lista; kiadott lapnál új `kiadasok.tsv`-sor és új átnézés (C-v), mindkettő csak a felhasználó szavával. A parancs nem commitol. |
-| C4 | commit/push, `main` merge | végrehajtó + ember | — | kézi | git-parancsok a `CLAUDE.md` szabálya szerint; nincs önálló script |
+| C4 | commit/push, `main` merge | végrehajtó + ember | — | kézi | git-parancsok a `CLAUDE.md` „Git” szabálya szerint; nincs önálló script |
 
 💎 = a kilenc, drága modellt igénylő lépés (A1, A2, A4, A5 — a kutatói rész, A6, B3, B8, C2, C3). ⛔ = kötelező emberi megállási pont.
 
 **A lezárás menete motívumonként** (2026-11-02, DT546, DT547; a sorrend 2026-11-11 óta a követelménylista B06 döntése szerint, DT738 — a felhasználó, 2026-11-10: „pedig jó lenne látni a lektor által találtakat”, a sorrendről: „mindegyik véthető”). A lezárás előtti lépések sorrendje kötött:
 
 1. **gépi kapuk — feltétel** (C-g): C-x, C-y → C-vh (a 9. Hatástörténet adata) → C1 → C-z, C-w → C-a (állítás-ellenőrzés, a lektor előtt) → 24. és 25. szabály, Feed 6, új cikknél a teljesség-mérés; **olvasói kapu** (C-o, Feed 9): 0 BUKÁS. A **határ-ellenőrzés** (C-h ⛔, Feed 5) e pont végére kész, a mai beépített sorokon; ha a határt és a prózát egy session viszi, a próza (C-w) előtt fut (a C-h sor);
-2. **a lektor előbb fut** (C-k, a `/kiadas` 1–3. lépése: lefedettség, egyenetlenség, a `lektor` subagent a prózát író modelltől eltérő modellel), és **csak listát ad**, nem javít; a lista a lektor-felületre (Kiadó, C-l) kerül;
+2. **a lektor előbb fut** (C-k, a `/kiadas` 1–3/b. lépése: lefedettség, egyenetlenség, a `lektor` subagent a prózát író modelltől eltérő modellel, **és a 3/b olvasói átolvasás** (DT824): minta-kapu és friss kontextusú olvasó a teljes renderelt lapon, a generált blokkokkal együtt; 1. kiadásnál teljes lap, későbbinél a változott blokkok), és **csak listát ad**, nem javít; a lista a lektor-felületre (Kiadó, C-l) kerül. A cikkbrief ellenőrző lépése (U4) mindkettőt felsorolja;
 3. **a felhasználó átnézése a lektor listájával együtt** (C-v ⛔): a renderelt lapot (lapnézet, privát artifact, világos téma) és a lektor tételeit egy felületen nézi, és tételenként dönt; rögzítve;
 4. **egy közös javítókör** (a `/kiadas` 4. lépése) a prózát író sessionben, ugyanazzal a kézzel (C-w; a helyi javítás útja a C-j `/lap-javit`); utána a gépi kapuk újra zöldek;
 5. **változáslista**: a felhasználó a javított lapon a javítókör változásait nézi (nem új, teljes átnézés). Mivel a lap változott, a jóváhagyása új `adat/lap_atnezesek.tsv`-sorba kerül a javított lap commitjával (`adat/SEMA.md` 2.48 „Érvényesség”); enélkül a Feed 9. kapuja piros. Utána az orkesztrátor kérdése: „Kiadható-e az 1. kiadás?”;
@@ -114,6 +126,9 @@ A lépésszám cikkenként rögzített (DT566, a felhasználó jóváhagyásáva
 5. **A régi lektori kártyák** (a Kiadón az elavult prózáról feltett kérdések) a Kiadó-lépésben „az újraírás okafogyottá tette” jelöléssel zárulnak, az orkesztrátorral egyeztetve; a **határkártyákra** (`forras=hatar`) a felhasználó dönt, ezeket nem zárja le a menet.
 6. **A lapnézet** a C-v-hez: `python C:\Users\bases\pardes_eszkozok\epit_nezet.py lexikon/<ID>_TUDOMANYOS.md <scratchpad>\x.html <commit>`, **privát** artifactként, mindig világos témával; a link az `eszkozok/lektor_felulet/lapnezetek.tsv`-be kerül. A menet a renderelt lapot maga is megnyitja és átnézi, mielőtt kész-nek jelzi.
 7. **Átnézés és kiadás csak a felhasználó szavával.** Az `adat/lap_atnezesek.tsv` sora és az 1. kiadás (`adat/kiadasok.tsv`) csak a felhasználó szó szerinti jóváhagyásával íródik. Hogy egy későbbi lapváltozás érvényteleníti-e az átnézést: `adat/SEMA.md` 2.48 „Érvényesség” (DT665).
+8. **A cikk-session kontextusa** (a memóriából, F243). Mintának kivonat, a scan- és hálókimenet fájlba (a fő szálba csak összesítő); az U1 olcsóbb modellel. A menet előtt a forma és a döntések megvannak; futás közben nem bővítünk, a leletet gyűjtjük; lépésenként mérjük az időt és a keretet. (cikk-session-kontextus-takarekos, kovetkezo-cikk-menetrend)
+9. **A prózát író session a kiadásig megmarad**, takarításkor sem archiváljuk; döntései indoklással fájlban élnek, hogy elvesztése után új session átvehesse. Régi lapot nem generálunk újra régi hibával: motívumonként a teljes folyamaton megy át; a beavatkozás szintjét (cikk, egy kéz, generátor) az integrátor dönti. Lapot érintő diff jóváhagyása előtt három kérdés: érvényes-e minden hivatkozott döntés, aktuális-e a szám, olvasói-e a szöveg; az „adatból jön” csak a származást igazolja. Mintához (aranylaphoz) mérés előtt a minta teljességét ellenőrizd. (lezaras-rogzitett-lepesszam, lap-menet-szintje, lap-jovahagyas-elott, aranyminta-elobb)
+10. **Fordítás.** Fordítási hibát elvként kezelünk: a héber–görög pár ugyanazt a magyar szót kapja (rangsor: terminológiatábla, Károli, BDB-fordítás, szótár). Új cikk hiányzó szótári fordítása a cikk menetében, előfizetői keretből, `vegrehajto-sonnet`-tel, változatlan prompttal. (forditas-nyelvkozi-egyseg, forditas-keret-es-menet)
 
 ## A4 és B5 — kötelező megállási pont
 
@@ -124,7 +139,7 @@ motívumnapló 5:29-re vonatkozó döntését, az Opus-ág némán felülírta �
 sem kérdezett (`ATALAKITASI_TERV.md.md` 520. sor). A menet ezen a két ponton
 **megáll és kérdez**, akkor is, ha a válasz nyilvánvalónak látszik.
 
-**Hogyan készítsd elő a döntést (bármely ⛔ pontnál).** A megálló feladat a `DONTESEK.md`-be (az ágon: a `dontesek/uj/<ágnév>.md` PR-fájlba, `CLAUDE.md`) tételt nyit; a döntést a felhasználó hozza. Ha a döntés előkészítéséhez erősebb modell kell (például Opus), azt egy **külön sessionben vagy a chatben** végezd, a [`DONTES_KERDES_SABLON.md`](DONTES_KERDES_SABLON.md) kérdéssablonjával: az Opus javaslatot ad, nem dönt, és a végrehajtó/orkesztrátor modellje (a brief `modell:` sora) ettől nem változik. A döntés egy mondat és az opció száma a tétel „Döntés” oszlopában (🟡 → 🟢); a következő `/kovetkezo` a 2. lépésben onnan folytatja.
+**Hogyan készítsd elő a döntést (bármely ⛔ pontnál).** A megálló feladat a `DONTESEK.md`-be (az ágon: a `dontesek/uj/<ágnév>.md` PR-fájlba, `BRIEF_SABLON.md` „Új döntés és nyitott tétel”) tételt nyit; a döntést a felhasználó hozza. Ha a döntés előkészítéséhez erősebb modell kell (például Opus), azt egy **külön sessionben vagy a chatben** végezd, a [`DONTES_KERDES_SABLON.md`](DONTES_KERDES_SABLON.md) kérdéssablonjával: az Opus javaslatot ad, nem dönt, és a végrehajtó/orkesztrátor modellje (a brief `modell:` sora) ettől nem változik. A döntés egy mondat és az opció száma a tétel „Döntés” oszlopában (🟡 → 🟢); a következő `/kovetkezo` a 2. lépésben onnan folytatja.
 
 ## Szereposztás — a mai valóság
 
@@ -147,6 +162,49 @@ nem F8-tárgy (`F8_BRIEF.md` §3). A négy érintett szerep ma:
   subagent csak eltérő modellnél (ha a felhasználó nem kér új sessiont), csomagmódban és `külső:<név>`
   briefnél fut; a szabály: `.claude/commands/kovetkezo.md` 6. lépés. A `fuggetlen-ellenor` mindig subagent
   (friss kontextus kell hozzá).
+- **Modell-ellenőrzés szerepenként** (a `CLAUDE.md` „Modell-ellenőrzés” részlete, F243). A kért modell: a briefet
+  végrehajtó session és a végrehajtó subagent esetén a brief fejlécének `modell` mezője; a független ellenőrnél a saját
+  subagent-fájlja `model` mezője (nem a briefé). `külső:<név>` brief esetén a végrehajtó subagent (`vegrehajto-sonnet`) a
+  burkoló végrehajtó, ezért számára a kért modell a `sonnet`; a külső modell nevét a briefben megadott szkript naplózza, és
+  az adattábla `modell` mezőjébe a szkript kimenetéből a ténylegesen futott külső modell neve kerül. Eltérésnél a `/kovetkezo`
+  sessionje végrehajtó subagentet is felajánlhat (`.claude/commands/kovetkezo.md` 6. lépés, DT736).
+
+- **Az integrátor döntése a sessionnek fájlban él, nem üzenetben** (2026-11-23; a szerkesztő: „mehet”). Az integrátor a futó
+  sessionnek szóló döntést (tartalmi döntés, lépésrend, egy korábbi döntés visszavonása) teljes szövegével és sorszámmal (`D1`, `D2`, …)
+  küldi; a session első lépésként szó szerint beírja az ág döntésfájljába: `naplok/<tétel>_dontesek.md` (briefes menetben
+  `F<nn>`, gyors sávon az ág neve a `claude/` nélkül). Egy sor: sorszám, dátum, kérdés – döntés – indok, a szerkesztő szava,
+  ha van, és a visszavont sor sorszáma („visszavonja: D<n>”). A session **a fájl aktuális állapotát hajtja végre**, nem az
+  üzenetek érkezési sorrendjét: végrehajtás előtt megnézi, jött-e újabb integrátori üzenet, és ha igen, előbb azt is beírja;
+  a visszavont sort nem hajtja végre. Lépéshatáron és commit előtt újraolvassa; az átadó jegyzet hivatkozik rá, így session-
+  és integrátor-cserénél sem vész el. A `DONTESEK.md`-be menő döntés ezen felül a `dontesek/uj/<ágnév>.md`-be is kerül
+  (`BRIEF_SABLON.md` „Új döntés és nyitott tétel”). Az előre látható lépésrend a briefbe kerül, nem menet közbeni üzenetbe. *(Eset: a TEREMT-001 U2-je, #820:
+  a sorrenden kívül érkező döntések miatt a seól-kapcsolat és a Nave-sorok be-, majd kikerültek; a #810 F231.19-e: egy később
+  visszavont sémadöntés végrehajtva, 2026-11-23.)*
+- **Kiinduló állapot:** a brief `alap:` mezője (`feladatok.py ellenoriz` kéri, `feladatok.py alap <n>` összeveti a mai
+  main-nel); brief nélkül, üzenettel indított sessionnél az indító üzenet első sora `alap: …` (DT952; eset: a tervezőtábla).
+
+### Futó és következő szálak
+
+*A `CLAUDE.md` „Munkamód” 4. pontjának részlete (DT936; F243).* Egyszerre legfeljebb 2 szál fut (`IRANY.md`); új szál csak
+egy lezárása után. **Az `IRANY.md` „Következő szálak” sorrendje felhatalmazás:** ha egy szál lezárul, az integrátor kérdés
+nélkül indítja a sorban következőt (session indítása, a `/befogad` egyeztetése), és a beszámolójában utólag megmondja, mit
+indított és miért. A szerkesztő szava csak irányváltáshoz (új sor vagy más sorrend az `IRANY.md`-ben), pénzhez, külső
+közléshez és végleges törléshez kell. A `CLAUDE.md` „Munkamód” 1., 2. és 6. pontja a kéretlen tartalomra vonatkozik
+(szöveg, tétel, döntés, új ötletből munka), nem az `IRANY.md`-ben már szereplő munka továbbvitelére. Új feladat a
+`/befogad`-dal kerül be; a jóváhagyás az `IRANY.md`-ben szereplő munkánál az integrátoré, új irányú munkánál a
+felhasználóé. Tartalmi döntésnél tétel a `DONTESEK.md`-be (ágon: a `dontesek/uj/<ágnév>.md`-be), majd megállás („A4 és B5”).
+
+### Az integrátor munkarendje
+
+*A memóriából áthelyezve (F243, 2026-11-30); a szerkesztő korábbi szavai a memória-archívum nevezett fájljaiban. A döntési jogkör: `CLAUDE.md` „Döntés az integrátoron át”.*
+
+- **Helye.** Az integrátor felső szintű, rögzített session (detach, pin); cserénél az új első lépése ez, és az azonosítóját megírja a futó munkasessionöknek. Nem hajt végre: munkát saját worktree-ben induló sessionnek ad, a szerkesztő szavát szó szerint idézi. Felmérés és folyamatkérdés rövid, külön sessionben fut, az eredmény fájlba kerül, az integrátor a fájlt olvassa; közvetítő session nincs. (integrator-fo-session, feladatkozpontu-orkesztracio, szerepek-szetvalasztva)
+- **Sessionindítás.** Minden indításnál kifejezett modell és effort (alap: medium; high csak értelmező prózához, határhoz, tervezéshez; gépi munka Sonnet); a kártyás indítás az integrátor modelljét örökli, ezért utána `set_session_model` és effort. A befogadás és az új adag új sessionbe megy. Indítás előtt: ír-e közös fájlt futó ággal, hoz-e új adatot (a fogyasztók átkötése egy sessionben), hány átnézést szül; párhuzamosítás csak független munkánál. Üzenet-indította fordulóban az alkalmazás csak kártyát enged: az előre látható következő lépés sessionjét a szerkesztő fordulójában indítod, készenlétben, jelre üzenettel. (session-inditas, session-bontas-kockazat, keszenleti-session)
+- **Keret** (a szerkesztő, 2026-11-30: „csináljuk meg”). A kontextus-plafont a `eszkozok/kontextus_figyelo.py` hook jelzi minden sessionben; az integrátor minden merge-kérésnél `get_usage`-dzsel nézi a küldőt, és naponta egyszer a `keret_meres.py`-t futtatja (becslés helyett). CI-re és batch-re háttérfigyelő vár, nem lekérdező forduló. Egyszerre legfeljebb 2 munkasession fut, a felmérés is annak számít. PR-frissítés, CI-javítás, batch-kezelés: Sonnet vagy Haiku.
+- **Figyelés.** Válasz előtt a main CI-je, a nyitott PR-ok CI-je és a futó menetek utolsó commitja; egy órája nem commitoló, tétlen sessiont megkérdezel. Előfeltétel-térkép előre; fázisváltáskor a teljes következő kört magadtól ajánlod. Köztes „fut/vár” jelzésre egysoros válasz, eszközhívás nélkül; a munkasession csak végeredményt, döntést vagy elakadást jelez; nagy naplót nem olvasol. Ha egy session átadásra jelöli magát, a folytató még aznap elindul. (proaktiv-elofeltetel-es-figyeles, orkesztrator-keret-takarekossag, irany-ritkan-roviden)
+- **Merge.** Zöld CI a pusholt fejen (`--match-head-commit`), a PR nyitott pontjai elolvasva; draft vagy ellenőrzésre váró PR nem megy be; közös fájlú PR-ok sorrendben; lapot újrageneráló második PR előtt újragenerálás; merge után a main CI-je, piros main-re azonnal zöldítő PR. (dontes-tovabbitas-ablak, feladatkozpontu-orkesztracio)
+- **Döntés és közlés.** Az átvett döntést a chatben is kiírod (kérdés, döntés, ok, melyik session). Munkánként egy végső átnézés kerül a szerkesztő elé, benne az addigi döntések táblában. Az `IRANY.md`-sor és a kész-mérce pontos azonosítóval, móddal és a döntés dátumával áll; fejből írt sort előbb az eredeti döntéssel veted össze. A „Rád vár” sort csak élő ellenőrzés (repó, `gh`, fájl) után írod; elé vitt tételnél előbb: mi ez, miért kell. Állapotért a PR első sorát olvasod, a sessiont nem kérdezed. (dontes-tovabbitas-ablak, feladatkozpontu-orkesztracio, irany-pontos-megnevezes, integrator-ne-magyaraztass, allapot-a-pr-ban)
+- **Eszköz és keret.** Workflow (ultracode) csak nagy, szétosztható olvasó átnézésre, prózára soha; előtte keretbecslés és írásban, miért nem elég egy szkript; 60% heti keret fölött nincs workflow; az összegző bemenetét nem csonkolod. Egy 5+ lépéses vagy hibából kilábaló eljárás harmadik előfordulásánál skill vagy parancs lesz belőle, előbb a szerkesztőnek mutatva. (feladatkozpontu-orkesztracio, workflow-koltseg, skill-factory)
 
 ## Kontextus-őrzés (F32, KONTEXTUS)
 
@@ -185,14 +243,64 @@ A fejléc `munka` mezője (`BRIEF_SABLON.md`) jelöli; a négy szabály:
 4. **A lánc próbája megelőzi a szerkezet véglegesítését.** A B-szerkezet forrássablonja
    (#23 M1) csak akkor véglegesíthető, ha (a) egy motívum teljes értelmező rétege a fenti
    szabályok szerint elkészült, és (b) az eredmény hozza az ISTENTISZT-001 mércéjét
-   (L1–L7 + a DT2 két rés-szabálya, a #10 szerint; DT68 (2), DT74 (5)). A próba helyéről a `DONTESEK.md` DT-F32a tétele döntött (🟢, 2026.10.04): a #12 kettéválik, a **#12a próza-próba** a #23 M0 és M1 közé esik, éles render nélkül (csak `generalt_proba/`); a #12b élesítés az eredeti helyén marad.
+   (L1–L7 + a DT2 két rés-szabálya, a #10 szerint; DT68 (2), DT74 (5)). A próba helye: `DONTESEK.md` DT-F32a.
 
 A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi; a
 `/kovetkezo` csomagjavaslat előtt kötelezően futtatja.
 
+### Lépéshatári átadás
+
+*A `CLAUDE.md` „Munkamód” 10. pontjának részlete (a szerkesztő, 2026-11-23; F243).* Kb. 150–200 ezer token kontextusnál
+csere teljes átadó jegyzettel (vagy tömörítés), a végrehajtó subagenteknél is, mert minden lépés a teljes kontextust
+újraolvassa. Cikkírásnál a plafon a lépéshatáron érvényes, prózaírás közben nem: az U3 a prózát egy menetben végigírja,
+csak utána cserél. Minden lépéshatáron átadó jegyzet készül, minden döntés indoklással azonnal fájlba kerül. Az „egy kéz”
+(K1) egy modell, amely az egész prózát olvassa, nem egy session. Az integrátor is kb. 150–200 ezer tokennél vagy naponta
+cserél, amelyik előbb jön (a szerkesztő, 2026-11-30: „Integrátor 150–200 ezer”) (a fix induló teher kb. 140 ezer), és karcsún indul: csak az `IRANY.md` és egy rövid átadó
+jegyzet; memóriát és régi átadót csak akkor olvas, ha egy kérdés arról szól.
+
+## Rövid sávok
+
+*A `CLAUDE.md` „Git” rövid-sáv sorának teljes szabálya (DT886, DT919; F243: a `CLAUDE.md`-ből áthelyezve). A nehéz kör
+(brief, `/befogad`, független ellenőr, javítókör, teljes push előtti kapu) ott kötelező, ahol tartalmat véd; a látható
+olvasóhibát nem ez a kör javítja. Ez a szabály lépést vesz el, nem ad hozzá.*
+
+- **Design (DT886)** — két fokozat, mindkettő az ágas előnézetben (8775–8779) jóváhagyott lappal; a 8765 a `main` tükre, oda
+  meg nem nézett változás nem kerül.
+  - *Apró igazítás* (`DESIGN-APRO`): a diff csak az `eszkozok/olvaso_szerver/statikus/*.css` és az
+    `eszkozok/olvaso_szerver/konfig/arculat.json` fájlt érinti. Brief, `/befogad` és független ellenőr nélkül megy: ág →
+    előnézet → a felhasználó élőben igazíttat → commit `DESIGN-APRO: …` előtaggal → PR → zöld CI → merge. A PR leírásában
+    áll a felhasználó által nézett commit hash-e; merge csak akkor, ha ez a PR feje (a jóváhagyás utáni commit új nézést
+    kér). Ha a diff más fájlt is érint, a menet nem `DESIGN-APRO`, hanem új funkció.
+  - *Új funkció*: vászon csak változatok közti döntéshez; a brief a vászon-döntésből előre készül, egy `/befogad`-dal, a
+    letöltési engedéllyel együtt; a független ellenőr csak a kódot nézi (a kinézetet a felhasználó hagyta jóvá az
+    előnézetben); a nézett hash szabálya itt is áll. A merge után a tükör újraindítása az orkesztrátor lépése.
+- **Gyors sáv az olvasóra (`OLVASO-GYORS`, DT919):** a diff csak az `eszkozok/olvaso_szerver/` alatti fájlokat érinti (kód,
+  sablon, statikus fájl, mérce); adatot (`adat/`, `konkordancia/`, `lexikon/`), generátort (`eszkozok/lapgen/`,
+  `eszkozok/lexikon_general.py`) és adatbázis-építést (`eszkozok/sqlite_epit.py`) nem. Brief, `/befogad`, független ellenőr
+  és javítókör nélkül megy: ág → javítás → `python eszkozok/push_elott.py --reszleges` (az olvasó gyors tesztjeivel) →
+  ágas előnézet → a felhasználó megnézi → commit `OLVASO-GYORS: …` előtaggal → PR → zöld CI → merge. A nézett hash
+  szabálya (DT886) itt is áll. Ha a diff más fájlt is érint, a menet nem gyors sáv. Az újonnan észlelt olvasóhiba nem
+  N-tétel, hanem gyors sávos javítás; N-tétel csak akkor lesz belőle, ha a javítás nem fér a gyors sávba.
+- **A nehéz kör helye (DT919):** a független ellenőr, a javítókör és a teljes push előtti kapu az adatot, a generátort, a
+  lapon megjelenő prózát vagy az adatbázis-építést érintő menetben kötelező. Briefes menetben is elmarad a független
+  ellenőr és a javítókör, ha a diff (a brief fejlécén, a jelentésen és a `naplok/` fájljain túl) a gyors sáv határán belül
+  marad; az ágas előnézet és a felhasználó nézése nem marad el (`.claude/commands/kovetkezo.md` 9. lépés).
+
 ## Menet-ellenőrzés: előjavítás, ellenőrzési szint, lassú tesztek, helyi zár (F188)
 
 *A brief-menetek (`/kovetkezo`, `/elteres`) ellenőrzési lépései. Ez a kanonikus helyük (DT722); a parancsok és az ügynökök csak hivatkoznak ide. A gépi részletek a hivatkozott szkriptek docstringjében állnak.*
+
+### Talált hiba
+
+*A `CLAUDE.md` „Munkamód” 5. pontjának részlete (DT935; F243).* Minden talált hiba sorsa: javítva / elvetve egy sor
+indokkal / a szerkesztőre vár; „majd egyszer” tétel nincs. Ami helyben javítható, és nem kell hozzá tartalmi döntés, azt
+ugyanabban a menetben javítod; a brief fájllistája ebben nem határ. A brief határán kívüli gépies, apró javítást (nincs
+tartalmi döntés, néhány sor, más futó ág fájljához nem nyúl) kérdés nélkül elvégzed, külön commitban, és a jelentésben
+„A brief határán túl javítva” alatt felsorolod. Ami ennél nagyobb, arról azonnal kérdezel, nem csak a jelentésbe írod; a
+jelentés „nem javítottam” tételének az integrátor még aznap gazdát ad, vagy kijavíttatja. Hamis vagy félrevezető olvasói
+tartalom nem vethető el.
+
+### Az ellenőrzés lépései
 
 1. **Előjavítás a commit előtt (T3).** A végrehajtó minden commit előtt futtatja: `python eszkozok/ellenorzes/elojavit.py --ir`. A szkript a diff által érintett fájlokon dolgozik. Gépiesen javítja az E32 zárójeles helyőrzőjét és az E8 adatidézet-formázását, a többit jelzi, és a jelzést a végrehajtó javítja. Az E5-nél jelzett törlésnél a végrehajtó dönt a szándékról. Ha a törlés szándékos: `--e5-jelol --ir --commit-uzenet-fajl <üzenetfájl>`. Hogy mit javít és mit jelez, azt a szkript docstringje írja le.
 2. **Ellenőrzési szint (T5).** A szint a brief meglévő `munka` és `ir` mezőjéből jön, új fejlécmező nincs. Levezetés: `python eszkozok/feladatok.py szint <nn>` (befogadáskor `--extra <fejlécfájl>`).
@@ -204,6 +312,10 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
    | `gyors` | nem brief-feladat: a lexikonlap szövegszintű javítása, amely a `/lap-javit` 7. pontjának mind a négy feltételét teljesíti (F209) | nincs | nincs (piros CI: rendes útra) |
 
    A `gyors` szint szabálya és menete a `/lap-javit` 7. pontjában áll (`.claude/commands/lap-javit.md`); a PR-on a CI teljes egészében kötelező. A `feladatok.py szint` ezt nem vezeti le (N159).
+
+   **Kivétel: a rövid sávok.** A `teljes` sor olvasóikód-feltétele (`eszkozok/olvaso_szerver/`) a rövid sávra nem
+   vonatkozik: a `DESIGN-APRO` és az `OLVASO-GYORS` diff, valamint az a briefes menet, amelynek diffje a gyors sáv határán
+   belül marad, független ellenőr és javítókör nélkül megy (DT886, DT919; „Rövid sávok”, `/kovetkezo` 9. lépés).
 
    - **Minden szinten megmarad:**
      - a PR teljes CI-je (E1–E37; a szint egyetlen szabályt sem kapcsol ki);
@@ -218,13 +330,8 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
    - **A formai tétel nem nyit új kört.** Akkor nincs újraellenőrzés, ha egy javítókör minden tétele `mechanikus` és formai: CI-szabály szerinti formai hiba, amelyet az előjavító javított, vagy amelyet a CI zöldje igazol. Ilyenkor a zöld CI zárja a kört, és a körszámláló nem nő. Tartalmi vagy adatot érintő tétel mindig újraellenőrzést kap.
 3. **Lassú tesztek csak érintettség esetén (T4).** Futtatás: `python eszkozok/teszt_futtat.py --diff origin/main`. A lassú olvasó-szerver tesztek (`teszt_arculat.py`, `teszt_szintek.py`) csak akkor futnak, ha a diff a lefedett fájljaikat érinti; a lista egy helyen áll: `eszkozok/teszt_futtat.py` `LASSU_LEFEDETT` (az olvasó-szerver és importfüggései, köztük az `eszkozok/olvaso_pilot/`; a `teszt_szintek`-nél az `adat/` és a `konkordancia/` is). A CI ezeket a teszteket nem futtatja, ezért ha a diff érinti őket, helyben kötelező futtatni; ha nem érinti, a futás kiírja, melyik tesztet nem futtatta, és miért. A szabály a végrehajtóra és a független ellenőrre is vonatkozik.
    - **3a. A független ellenőr a generált kimenetet nem olvassa (DT742).** A hatóköre a kód-, adat- és szabályváltozás; a generált lapot (`lexikon/*_TUDOMANYOS.md`, `*_TORZSCIKK.md`, `*_KIZARASOK.md`, `nyilt_mag/`, `generalt*/`, `# GENERÁLT` fejlécű fájl) a CI kapui (E28, E29, olvasói kapuk) és a lektor fedik le; az ellenőr csak a generátor lefutását és a kapuk zöldjét nézi, kódváltozásnál a lap érintett blokkját célzottan. A szabály helye: `.claude/agents/fuggetlen-ellenor.md` „Hatókör”.
-4. **Egyszerre egy helyi teljes ellenőrzés (zár).** Az `eszkozok/ellenorzes/futtat.py` és az `eszkozok/teszt_futtat.py` helyi futása közös fájlzárat vesz. A zár helye a repón kívül van, a worktree-k között közösen: `~/.pardes/ellenorzes.zar`.
-   - Windowson ez a `%USERPROFILE%\.pardes\` mappa, WSL-ben a WSL saját home-ja. A `teszt_futtat.py` a Windows-oldalon veszi a zárat, mielőtt a WSL-be lép.
-   - A hely a `PARDES_ZAR_KONYVTAR` változóval felülírható.
-   - Ha a zár foglalt, a futás kiírja, ki tartja, és vár.
-   - Feloldja magát, ha a zárat tartó folyamat már nem él, vagy ha a zár a korlátnál régebbi (alapból 120 perc, `PARDES_ZAR_KORLAT_PERC`).
-   - Az elavult zárat csak egy átvevő törölheti: az átvételt egy OS-szintű zár védi (`~/.pardes/ellenorzes.zar.atvetel`, Windowson `msvcrt.locking`, WSL-ben `fcntl.flock`), amelyet a rendszer összeomláskor magától felold (DT723).
-   - A GitHub-futás (`GITHUB_ACTIONS`) nem vesz zárat.
+4. **Egyszerre egy helyi teljes ellenőrzés (zár).** Az `eszkozok/ellenorzes/futtat.py` és az `eszkozok/teszt_futtat.py` helyi futása közös fájlzárat vesz (`~/.pardes/ellenorzes.zar`, a worktree-k között közös); foglalt zárnál vár, a halott vagy 120 percnél régebbi zárat átveszi (DT723). A részletek egy helyen: `futtat.py` `HelyiZar`.
+5. **A gép sora a nehéz futásokra.** A lapgen-futás és a teljes push előtti kapu a gép közös FIFO-sorában fut (`eszkozok/gepsor.py`, `~/.pardes/gepsor/`); kézi „szabad” jelre nem kell várni. A teljes `push_elott.py` magától beáll; a lapgen tesztjei és minden más kézi lapgen-futás így: `python eszkozok/gepsor.py futtat --leiras "<mi fut>" -- python eszkozok/lapgen/tesztek/futtat.py`. Diagnosztika és mérés `futtat --hatul`-lal: csak akkor indul, ha senki nem vár. Ki fut, ki vár: `python eszkozok/gepsor.py allapot`. A sor a halott folyamat helyét felszabadítja, élőt soha nem töröl, más folyamatot nem állít le. A sort mindig a zár előtt veszed, soha nem a zár alatt.
 
 ## Generátor-tények
 
@@ -267,6 +374,13 @@ v3, `eszkozok/lexikon_general.py`):
   a lexikonoldalból renderel, önálló kézi rész nélkül (G7); a törzscikk
   a 【NAPLO...】 folyamat-jelölő blokkokat és a fájl-szintű GENERÁLT-sort
   is eltávolítja (K9: egyik sem jelenhet meg a törzscikkben).
+- **A rések mai állapota** (a `CLAUDE.md`-ből áthelyezve, F243; a fenti „hét rés” a RENDER_BRIEF 2. menetének állapota):
+  a `lexikon/[ID]_TUDOMANYOS.md` nyolc rése `kivonat`, `2b`, `miert_fontos`, `minosites`, `alatamasztas`, `ertelmezes`,
+  `tanitoi`, `modszertan` (a `tanitoi` a DT276 óta, kivezetés alatt, DT643: motívumonként, a teljes folyamat
+  lapgenerálásával; az `alkalmazas` rést kivezettük, DT756). A fejlécsoruk az `adat/res_forras.tsv`-ből, a törzsük a
+  motívum tematikus tanulmányából (migrált motívumnál a forrásából), a tanítói fájljából vagy a kereszthivatkozás-naplójából
+  (`<!-- RÉS-KEZDET: [rés] --> … <!-- RÉS-VÉGE: [rés] -->` jelölők közül) generálódik — csak ott szerkeszthetők, a
+  lexikonoldalon nem (RENDER_BRIEF.md G1/G4). A `2b` opcionális: adat nélkül nem áll a lapon (DT597).
 
 ## Mi hiányzik az üzemmenetből ma
 

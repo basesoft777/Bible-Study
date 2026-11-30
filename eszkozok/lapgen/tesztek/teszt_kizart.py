@@ -21,13 +21,20 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizart as SZ
 from lapgen.szoveg import Fajta, MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _LAPOK = {}
 
 
 def _lap(azonosito):
     if azonosito not in _LAPOK:
-        _LAPOK[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=DATUM).nezetek['TUDOMANYOS']
+        _LAPOK[azonosito] = kozos.lap_keszit(azonosito, DATUM).nezetek['TUDOMANYOS']
     return _LAPOK[azonosito]
 
 
@@ -152,6 +159,17 @@ class Lap(unittest.TestCase):
             okok = [i for i, (l, _t) in enumerate(sorok) if l.startswith('**Az elutasítás okai:**')]
             self.assertEqual(len(utalas), 1, azonosito)
             self.assertLess(utalas[0], okok[0], azonosito)
+
+    def test_a_kereszthivatkozasos_tabla_egyszer_all(self):
+        """D15 (2): a kereszthivatkozásból vizsgált sorok táblája a 6. szakasz Minősítésében áll; a 3. szakaszban
+        nincs TSK- vagy Károli-csoporttábla, helyette egy mondat hivatkozik a 6. szakaszra."""
+        for azonosito in MINTALAPOK:
+            sorok = _szakasz(azonosito)
+            self.assertFalse([l for l, _t in sorok if l.startswith(('**TSK-ajánlás**', '**Károli-kereszthivatkozás**'))],
+                             azonosito)
+            hivatkozo = [t for l, t in sorok if l.startswith('A kereszthivatkozásból vizsgált ')]
+            self.assertEqual(len(hivatkozo), 1, azonosito)
+            self.assertIn('](#6-kereszthivatkozások)', hivatkozo[0], azonosito)
 
     def test_nincs_belso_szoveg_a_lathato_lapon(self):
         """A döntésnapló belső jelölése nem kerül a látható szövegbe: az összesítő sor nyers eleje, a szerkesztői

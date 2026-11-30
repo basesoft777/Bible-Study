@@ -17,6 +17,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szoveg import (Fajta, Forrasszoveg, Igehely, Kezi, MotivumId, SablonHiba, SablonSor, Strong, idezet,
                            kiiras, proza, sablon)
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 DATUM = datetime.date(2026, 11, 13)
 _LAPOK = {}
 
@@ -24,7 +31,7 @@ _LAPOK = {}
 def lap(azonosito):
     """A mintalap kész sorai (nézet: TUDOMANYOS), futásonként egyszer generálva."""
     if azonosito not in _LAPOK:
-        _LAPOK[azonosito] = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=DATUM).nezetek['TUDOMANYOS']
+        _LAPOK[azonosito] = kozos.lap_keszit(azonosito, DATUM).nezetek['TUDOMANYOS']
     return _LAPOK[azonosito]
 
 
@@ -128,6 +135,16 @@ class Kiejtes(unittest.TestCase):
         self.assertEqual(self._szo('1Móz 4:7', 'H2403').kiejtes.ertek, 'chattát')
         gorog = self._szo('Gal 3:13', 'G1944')
         self.assertEqual((nfc(gorog.alak.ertek), gorog.kiejtes.ertek), (nfc('ἐπικατάρατος'), 'epikataratosz'))
+
+    def test_o40_a_gorog_alak_zaro_irasjel_nelkul(self):
+        """O40 (218c 3. gyökér): a Kulcsszó-cella görög alakjához nem tapad záró írásjel. A TAGNT a görög kérdőjelet
+        (U+037E) és a felső pontot (U+0387) írja; a Róm 10:7 és a Jel 9:11 ἄβυσσος-alakja ezt hordozza."""
+        for jel in (';', ';', '·', '·', ',', '.'):
+            self.assertEqual(szavak.ZARO_IRASJEL_RX.sub('', 'ἄβυσσον' + jel), 'ἄβυσσον', repr(jel))
+        for vers, alak in (('Róm 10:7', 'ἄβυσσον'), ('Jel 9:11', 'ἀβύσσου')):
+            kapott = self._szo(vers, 'G0012').alak.ertek
+            self.assertEqual(nfc(kapott), nfc(alak), vers)
+            self.assertIsNone(szavak.ZARO_IRASJEL_RX.search(kapott), vers)
 
     def test_gk14_ismetlodesnel_a_karoli_szohoz_kotott_alak(self):
         """GK-14 (T4, a módosított döntés): ha a Strong-szám többször áll a versben, az az alak számít, amelyhez

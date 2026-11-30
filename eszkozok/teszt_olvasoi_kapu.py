@@ -157,10 +157,18 @@ class Negativ(unittest.TestCase):
                    '| Kereszthivatkozás-napló | — |\n| Sablon-megfelelőség |  |\n')
         uz = {t['uzenet'] for t in self.jelez(lap(kolofon=kolofon), 'KOLOFON')}
         self.assertIn('a Kolofonban nincs „Kiadás” sor', uz)
-        self.assertIn('a Kolofonban nincs „Próza modellje” sor', uz)
+        self.assertIn('a Kolofonban nincs „A szöveg készítéséhez használt modell” sor', uz)
         self.assertIn('a Kolofonban nincs Változásjegyzék', uz)
         self.assertIn('üres törzsadat-mező: Kereszthivatkozás-napló', uz)
         self.assertIn('üres törzsadat-mező: Sablon-megfelelőség', uz)
+
+    def test_kolofon_uj_modell_sor(self):
+        """A 218c 1. gyökere (sablon_dontes_v2) a „Próza modellje” sort átnevezte; a kapu mindkét nevet elfogadja."""
+        kolofon = KOLOFON_JO.replace('| Próza modellje |', '| A szöveg készítéséhez használt modell |')
+        uz = {t['uzenet'] for t in meres(lap(kolofon=kolofon)) if t['azonosito'] == 'KOLOFON'}
+        self.assertFalse(any('modell' in u for u in uz), uz)
+        self.assertTrue(any('modell' in u for u in {t['uzenet'] for t in meres(lap(kolofon=kolofon.replace(
+            '| A szöveg készítéséhez használt modell |', '| Valami más |'))) if t['azonosito'] == 'KOLOFON'}))
 
     def test_A21_G7_belso_id_a_prozaban(self):
         egy_a = ('**1Kir 18:25**\n*És monda Illés …*\nA Baál-próféták felszólítása. Kontraszt (DT476 K5): a besém után '
@@ -201,6 +209,20 @@ class Negativ(unittest.TestCase):
 
     def test_T14_motivum_id_link_nelkul(self):
         self.jelez(lap(kivonat='Precedens: KIRALY-001 2Móz 19:6 → 1Pét 2:9.'), 'MOTIVUM_ID', K.FIGY)
+
+    def test_motivum_id_a_lap_sajat_azonositoja_nem_jelez(self):
+        """F241.5b (D23): a „Hogyan idézd” sorában a lap saját azonosítója nem „más motívum azonosítója”."""
+        self.assertNotIn('MOTIVUM_ID', azonositok(lap(tobbi='*Hogyan idézd:* Biblialex, Próba (X-001), 1. kiadás.')))
+        # a saját mellett álló idegen azonosító továbbra is jelez
+        self.jelez(lap(tobbi='*Hogyan idézd:* Próba (X-001); vö. KIRALY-001.'), 'MOTIVUM_ID', K.FIGY)
+
+    def test_motivum_id_sajat_a_fejlecbol(self):
+        """F241.5b (D34, O1): az új generátor főcímében nincs azonosító; a saját azonosító a GENERÁLT-fejlécből jön."""
+        fej = '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/PROBA-001.md -->\n\n'
+        szoveg = fej + lap(tobbi='*Hogyan idézd:* Próba (PROBA-001), 1. kiadás.').replace('# 📖 X-001 — Próba',
+                                                                                         '# 📖 Próba')
+        self.assertNotIn('MOTIVUM_ID', azonositok(szoveg))
+        self.jelez(szoveg.replace('(PROBA-001), 1.', '(PROBA-001); vö. KIRALY-001, 1.'), 'MOTIVUM_ID', K.FIGY)
 
     def test_strong_a_szo_es_kiejtese_mellett(self):
         """F123.INDOKLAS: ISTENTISZT-001, a Minősítés jelölt-táblája (Róm 10:12) és az LXX-tábla alakja."""
@@ -537,6 +559,102 @@ class HamartLapMunkaszo(unittest.TestCase):
             '## Kivonat\n\n', '## Kivonat\n\nA lap próba, a forrás ellenőrzendő. ', 1)
         self.assertTrue([t for t in talalatok(rontott, 'MUNKASZO') if t['sulyossag'] == K.BUKAS])
         self.assertTrue(talalatok(rontott, 'SZAKASZ_HIV'))
+
+
+def modell_lap(kivonat='', szoveg_21='', tobbi=''):
+    """Az új generátor szakaszrendje szerinti minimális lap: 1. Döntési út, 2. Előfordulások (2.1), 5. LXX, 12. Irodalom."""
+    return '\n'.join(['# 📖 X-001 — Minta', '', '## Kivonat', '', kivonat, '', '## 1. Döntési út', '', 'Semmi.', '',
+                      TABLA_FEJ.replace('## 1. Előfordulások', '## 2. Előfordulások') +
+                      '| [1Móz 4:26](#ige) | segítségül hívni | hívni | 🌱 alap-előfordulás | Drash |',
+                      '', '#### 2.1. Az igehelyek szövege', '', szoveg_21, '', tobbi, '', KOLOFON_JO])
+
+
+class ModellSzakasz(unittest.TestCase):
+    """F241.3 (N243 (3)): a kapu a szakaszt a lapmodell azonosítójával nevezi meg, nem a számával; az új generátor
+    szakaszrendjén (5. LXX, 2.1., 12. Irodalom) ugyanúgy mér, mint a régin (3. LXX, 1/a., 8. Irodalom)."""
+
+    def test_azonosito_regi_es_uj_cimre(self):
+        for cim, az in (('3. LXX-fordítói döntések', 'lxx'), ('5. LXX-fordítói döntések', 'lxx'),
+                        ('1/a. Az igehelyek szövege', 'elofordulasok.szoveg'),
+                        ('2.1. Az igehelyek szövege', 'elofordulasok.szoveg'),
+                        ('8. Irodalom és idézés', 'idezes'), ('12. Irodalom és idézés', 'idezes'),
+                        ('6. Értelmezés *(kézi)*', 'ertelmezes'), ('1/b. Kizárt és vizsgált helyek', 'kizart'),
+                        ('6/b. Alkalmazás és tanítói egyezés', 'alkalmazas'), ('Kolofon', 'kolofon'),
+                        ('7. Valami más', '')):
+            self.assertEqual(K.szakasz_az(cim), az, cim)
+
+    def test_HN17_lxx_osszesites_az_uj_szakaszrendben(self):
+        """HN-17: a „3. LXX” előtagú kapu az új lapon (5. LXX) vak volt; most a Kivonat LXX-számát ott is méri."""
+        szoveg = modell_lap(kivonat='A Septuaginta a párt mindhárom helyen másként fordítja.',
+                        tobbi='## 5. LXX-fordítói döntések\n\n*Összesítés: egyező=0, eltérő=2, LXX-minusz=0, '
+                              'kutatói azonosítás függőben=1, szamozas_elteres=0.*\n')
+        self.assertIsNotNone(K.lxx_osszesites(K.tagol(szoveg)))
+        self.assertIn('KIVONAT_SZAM', azonositok(szoveg, K.FIGY))
+
+    def test_idezet_a_21_blokkban(self):
+        """Az 1/a idézet-ellenőrzés az új „2.1.” blokkon is mér (korábban 0 blokkot látott)."""
+        jo = ('<a id="ige-1móz-4-26"></a>\n**1Móz 4:26**\n*Séthnek is született fia, és nevezé annak nevét Énósnak. '
+              'Akkor kezdték segítségül hívni az Úrnak nevét.*\nA formula első előfordulása — Séth fia, Énós '
+              'nemzedéke; a Kain-vonal önerős civilizációépítése utáni korszakváltás jele.\nFunkció: a motívum '
+              'legelső megjelenése a kánonban, minden későbbi eset erre vezethető vissza')
+        self.assertEqual(len(K.blokkok_1a(K.tagol(modell_lap(szoveg_21=jo)))), 1)
+        self.assertNotIn('IDEZET', azonositok(modell_lap(szoveg_21=jo)))
+        rossz = ('<a id="ige-1móz-37-35"></a>\n**1Móz 37:35**\n*Felkelének pedig minden ő fiai … hanem monda: Sírva '
+                 'megyek fiamhoz a sírba; és siratá őt az atyja.*\nJákób gyásza: „leszállok fiamhoz a Seolba, gyászolva”.')
+        self.assertIn('IDEZET', azonositok(modell_lap(szoveg_21=rossz), K.BUKAS))
+
+    def test_NF239b_szakirodalmi_mucim(self):
+        """N-F239b: a Szakirodalom-sor forrás-táblabeli eredeti műcíme nem angol maradék és nem munkaszó; ugyanaz a szó
+        a címen kívül továbbra is BUKÁS."""
+        cim = 'The Word is Near You: A Study of Deuteronomy 30:12-14'
+        regi = K._SZAKIRODALOM
+        K._SZAKIRODALOM = ('*%s*' % cim, 'In: Paul’s Use of the Old Testament. Walter de Gruyter')
+        try:
+            sor = '- Paul S. Bekken, 2007: *%s*. In: Paul’s Use of the Old Testament. Walter de Gruyter.' % cim
+            irod = '## 12. Irodalom és idézés\n\n**Szakirodalom (a vitatott pontokhoz):**\n\n' + sor + '\n'
+            self.assertFalse({'ANGOL', 'MUNKASZO'} & azonositok(modell_lap(tobbi=irod), K.BUKAS))
+            kivul = irod + '\nA study eredménye szerint.\n'
+            self.assertTrue({'ANGOL', 'MUNKASZO'} <= azonositok(modell_lap(tobbi=kivul), K.BUKAS))
+            ismeretlen = irod.replace(cim, 'Another Study of Romans')
+            self.assertIn('ANGOL', azonositok(modell_lap(tobbi=ismeretlen), K.BUKAS))
+        finally:
+            K._SZAKIRODALOM = regi
+
+
+class ForrasblokkEsVersszam(unittest.TestCase):
+    """F0.48 (DT952, a visszaesés-kapu mérése, 2026-11-24): két téves szabálytalálat javítása.
+    (1) ANGOL_SOR: a forrás- és licencblokk (Kolofon, 12. Irodalom) előírt, szó szerinti angol szövege (D20 (1)) nem
+    figyelmeztetés; a kivétel szakasz szerinti, más szakasz angol sora mérve marad. (2) KIVONAT_SZAM: a versszám nem
+    helyszám (egy hely több verset is átfoghat), ezért a versre szóló darabszámot a kapu nem veti össze."""
+    LICENC = '*(You MAY make changes yourself, but you should include a note of changes that can be viewed by those who use your new data)*'
+    FORRAS = '- BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906) (a BDB-szótár, közkincs)'
+
+    def test_licencsor_a_kolofonban_nem_angol_sor(self):
+        szoveg = modell_lap() + '\n' + self.LICENC + '\n'
+        self.assertNotIn('ANGOL_SOR', azonositok(szoveg))
+
+    def test_forrascim_az_irodalomban_nem_angol_sor(self):
+        szoveg = modell_lap(tobbi='## 12. Irodalom és idézés\n\n**Felhasznált szótárak:**\n' + self.FORRAS + '\n')
+        self.assertNotIn('ANGOL_SOR', azonositok(szoveg))
+
+    def test_ugyanez_mas_szakaszban_mert(self):
+        szoveg = modell_lap(tobbi='## 9. Hatástörténet\n\n' + self.LICENC + '\n')
+        self.assertIn('ANGOL_SOR', azonositok(szoveg, K.FIGY))
+
+    def test_versszam_nem_helyszam(self):
+        sorok = ['| [1Móz %d:1](#ige) | x | y | f | Peshat |' % i for i in range(1, 21)]
+        for kivonat in ('A Királyok könyveiben a Kármel-hegyi jelenet három verse áll.',
+                        'A motívum 20 helyen, 56 versben áll.',
+                        'Az Ószövetségben három ószövetségi vers mondja ki.'):
+            szoveg = modell_lap(kivonat=kivonat).replace(
+                '| [1Móz 4:26](#ige) | segítségül hívni | hívni | 🌱 alap-előfordulás | Drash |', '\n'.join(sorok))
+            self.assertNotIn('KIVONAT_SZAM', azonositok(szoveg), kivonat)
+
+    def test_helyszam_tovabbra_is_mert(self):
+        sorok = ['| [Mt %d:1](#ige) | hádész | alvilág | f | Remez |' % i for i in range(1, 9)]
+        szoveg = lap(kivonat='A motívum tizenkét igehelyen áll.', tabla_sorok=sorok)
+        self.assertIn('KIVONAT_SZAM', azonositok(szoveg, K.FIGY))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

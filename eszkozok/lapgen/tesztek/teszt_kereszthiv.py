@@ -16,6 +16,13 @@ from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kereszthiv as KH
 from lapgen.szoveg import MotivumId
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
 
@@ -34,7 +41,7 @@ def modell(azonosito):
 def szakasz_sorai(azonosito):
     """A kész lap 6. szakaszának sorai (a címsortól a 7. szakaszig) KeszSor alakban."""
     if azonosito not in _LAP:
-        lap = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM).nezetek['TUDOMANYOS']
+        lap = kozos.lap_keszit(azonosito, _DATUM).nezetek['TUDOMANYOS']
         eleje = next(i for i, s in enumerate(lap) if s.szoveg.startswith('## ') and 'Kereszthivatkozások' in s.szoveg)
         vege = next((i for i in range(eleje + 1, len(lap)) if lap[i].szoveg.startswith('## ')), len(lap))
         _LAP[azonosito] = lap[eleje:vege]
@@ -150,6 +157,12 @@ class Ajanlas(unittest.TestCase):
         self.assertEqual(self.a('TSK Zak 13:9 (46 találat)').talalat, 46)
         self.assertIs(self.a('Károli-KH Ézs 12:4').fajta, KB.AjanlasFajta.KAROLI)
         self.assertIs(self.a('TSK/Károli-KH ApCsel 9:14').fajta, KB.AjanlasFajta.TSK_KAROLI)
+
+    def test_a_forrasalak_a_tabla_rovidítesere_csereldik(self):
+        # F241.5b (D13 (d), N195): a döntésnapló „Zef” alakja a lapon „Sof” (a normalizáló tábla Forrás-alakok oszlopa)
+        self.assertEqual(self.a('Károli-KH Zef 3:9').forrasok[0].kod, 'Sof 3:9')
+        with self.assertRaises(bemenet.BemenetHiba):
+            self.a('Károli-KH Xyz 3:9')
 
     def test_a_szokatlan_szavazatalak_megall(self):
         with self.assertRaises(bemenet.BemenetHiba):

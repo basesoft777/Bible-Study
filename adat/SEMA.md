@@ -30,6 +30,7 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `lap_atnezesek.tsv` | `id` + `lap_commit` | kézzel, a felhasználó szavával (2.48) |
 | `lap_javitasok.tsv` | `id` + `hely` + `datum` | a `/lap-javit` parancs, a jóváhagyó szavával (2.49) |
 | `lap_befagyasztas.tsv` | `id` | kézzel, a felhasználó döntésével (2.59) |
+| `visszaeses_elfogadas.tsv` | `id` + `kategoria` | kézzel, az integrátor vagy a szerkesztő döntésével (2.76) |
 
 ---
 
@@ -819,7 +820,7 @@ magyar szótári fordítás egyetlen helye — a `lexikon_hivatkozasok.tsv`
 
 **A görög rövid jelentés (F121, DT428).** `szotar = TBESG`, `entry_id` = `strong` = a Strong (`G0071`), `jelentes_szam = rovid`, `mezo = glosszak_hu`: a 7. szerep (SECE) görög szavainak rövid magyar jelentése. Forrása a `TBESG.txt` sor 7. oszlopa (Strongonként az első sor; `forras_hash` = ennek SHA-1-e; feloldó: `glossza_lexikon_forditas.tovabbi_forras`). A generátor (`lexikon_general.rovid_jelentes`) ezt keresi; ahol nincs, az angol glossza + `fordításra vár`. Az `allapot` = `sonnet`. A héber párja az `adat/glosszak_heber_hu.tsv` (2.39).
 
-**A tW-szócikk címe és a szemantikai domén neve (F182, A11, A12).** `szotar = tW_szocikkek`, `strong` = a cikk `strong` oszlopának első eleme, `entry_id` = `tw_id`, `jelentes_szam = cim`, `mezo = glosszak_hu`: a `tW_szocikkek.tsv` `cim` oszlopa (a 3. szerep magyar címe, az azonosító helyett). `szotar = SDBH` / `SDGNT`, `strong` = a szó Strongja, `entry_id` = a `domen_kod`, `jelentes_szam = domen`, `mezo = glosszak_hu`: a `SDBH_domenek.tsv` / `SDGNT_domenek.tsv` `domen` oszlopa (a 4. szerep doménneve). A `forras_hash` a forrásszöveg SHA-1-e; feloldó: `glossza_lexikon_forditas.tovabbi_forras`. A generátor (`lexikon_general.tw_cim_magyar`, `domen_magyar`) az új szerkezetű lapon ezt keresi; ahol nincs, az angol név + `fordításra vár`. Az `allapot` = `sonnet`.
+**A tW-szócikk címe és a szemantikai domén neve (F182, A11, A12).** `szotar = tW_szocikkek`, `strong` = a cikk `strong` oszlopának első eleme, `entry_id` = `tw_id`, `jelentes_szam = cim`, `mezo = glosszak_hu`: a `tW_szocikkek.tsv` `cim` oszlopa (a 3. szerep magyar címe, az azonosító helyett). `szotar = SDBH` / `SDGNT`, `strong` = a szó Strongja, `entry_id` = a `domen_kod`, `jelentes_szam = domen`, `mezo = glosszak_hu`: a `SDBH_domenek.tsv` / `SDGNT_domenek.tsv` `domen` oszlopa (a 4. szerep doménneve). A `forras_hash` a forrásszöveg SHA-1-e; feloldó: `glossza_lexikon_forditas.tovabbi_forras`. A generátor (`lexikon_general.tw_cim_magyar`, `domen_magyar`) az új szerkezetű lapon ezt keresi; ahol nincs, az angol név + `fordításra vár`. Az `allapot` = `sonnet`; az F241.5 (N244) 32 sora (az ISTENTISZT-001 hiányzó tW-címei és doménnevei) `opus`, a végrehajtó session fordítása, a `modell` mezőben a tényleges modellel.
 
 **Szakaszonkénti BDB-sorok (F128; DT181 (b), DT269 (1), DT285–g).** A #38 a 7. adag előtti újrafordító adagtól
 (DT289: a 98 N-F107b Strong) szakaszonként fordít: a bemenet a `szakasz_bemenet.py` tokenes szövege (minden szakasz előtt
@@ -1084,7 +1085,7 @@ licenc-szövegen túli feltételt jelöl (pl. védjegy-szabály, UK Crown-jog).
 - Leképezés: `tisztazott` és `kozkincs` állapotú sor: nincs tisztázatlan-jelölés; `tisztazatlan` állapotú sor: van jelölés (a generátor motívumonkénti összegző sora, `tisztázatlan licencű forrás érintett-e`, a `szocikkek` blokk szótárkulcsaira).
 - A `cimke` csak a nézetek rövid címkéje; a kötelező forrásmegjelölések szó szerinti szövege a `kotelezo_megjeloles` mezőben áll (a Mounce- és LSJ-megjelölést a generátor ma is saját mondatként írja, az LSJ-mondat licencneve a táblából jön).
 - A mai kód és tábla eltérései, amelyek a bevezetéskor megszűntek: az `UBS` kulcs (a táblában `UBS_DBH` és `UBS_DNTG`), a `projekt-adat` / `projekt_adat` névkülönbség, az LSJ címkéje (CC BY-SA 3.0 → 4.0, Perseus nyilatkozata szerint).
-- A tábla és a generátor együttes helyességét a `python eszkozok/general.py --cel lexikon --ellenoriz` futása mutatja (hiányzó sor = hiba).
+- A tábla és a generátor együttes helyességét a `python eszkozok/general.py --cel lexikon_regi --ellenoriz` futása mutatja (hiányzó sor = hiba; a régi generátor, F241.2).
 
 ### 2.20 `adat/karoli_strong/parok_<könyv>.tsv` és `szavak_<könyv>.tsv` — Károli–Strong párosítás könyvenként
 
@@ -2694,6 +2695,130 @@ a futás naplójában (`naplok/ALLITAS_<ID>_itelet.md`), nem ebben a táblában.
 `hol` azt a lépést nevezi, amely a próbán megfogta; amit a próba nem mért (a 3/b, a lektor), az a próba naplójában
 „nem mérve”, és a tételt a lektor fogta meg (`F3`).
 
+### 2.73 `lxx_strong_javitas.tsv` — a Macula LXX-párok hibás görög Strongjának javítótáblája (F240 L1, FELADATOK #240, 2026-11-24)
+
+Kézi tábla (`manual` proveniencia). A `konkordancia/Macula_heber_*.tsv` `gorog_strong` oszlopa (és belőle az `adat/kulso/lxx_bridge.tsv`)
+néhány alakon más lemmára mutat (pl. „πρωὶ” → G5459 φωσφόρος a G4404 πρωΐ helyett). A nyers fájlok változatlanok; a javítást
+egyetlen segéd alkalmazza (`eszkozok/lxx_strong_javitas.py`), és minden fogyasztó azon át olvas (`sqlite_epit.py`: `token_macula`,
+`lxx_bridge`; `bdb_adatblokk.py`). Őre: `ellenoriz.py` 44. szabály.
+
+| Oszlop | Érték |
+|---|---|
+| `alak_norm` | a görög szóalak ékezet, lehelet és írásjel nélkül, kisbetűvel, végső szigma nélkül (`lxx_strong_javitas.alak_norm`) |
+| `hibas_strong` | a Macula címkéje (`G####`) |
+| `helyes_strong` | a helyes Strong (`G####`), vagy **üres**: a helyes lemmának nincs Strong-száma, a pár „megfelelő nélkül” (DT957) |
+| `ok` | `masik_lemma` · `nincs_strong` |
+| `indok` | egy mondat: mi a szó, mit visel, mi a helyes, és mi igazolja (LXX_OS, héber pár) |
+| `proveniencia` | `manual \| scope=F240 L1 \| forras=… \| ts=…` |
+
+Kulcs: (`alak_norm`, `hibas_strong`), egyedi. A jelöltek és ítéletük (`konvencio` · `macula_hiba` · `lxx_os_hiba` ·
+`illesztesi_zaj` · `nem_eldontheto`): `naplok/LXXBDB_lxx_jeloltek.tsv` (`python eszkozok/lxx_strong_javitas.py --ir`).
+
+### 2.74 `olvasoi_indoklasok.tsv` — a döntésnapló indoklásának olvasói alakja (F241.5b, D15, 2026-11-24)
+
+A döntésnapló (`jeloltek.tsv`, 2.4) `indoklas` mezője döntési nyom: olvasói célból nem íródik át (D13 (b)). Ahol a
+lapra kerülő indoklás belső szót hordoz (a szókincs-kapu listája: `eszkozok/lapgen/szokincs.py`), a lap 3. és 6.
+szakaszának Indok cellájában ennek a táblának a kézzel írt mondata áll (B76). Kimeneti csere nincs.
+
+| Oszlop | Tartalom |
+|---|---|
+| `id` | a motívum azonosítója |
+| `indoklas_hash` | a lapra kerülő indoklás-szöveg SHA-1-e, 12 kisbetűs hexa jegy (`lapgen.bemenet.olvasoi_indok.indok_hash`): az `indoklas` első ` \| ` előtti része, a 3. szakaszban az összesítő eleje és a szerkesztői záró mondat nélkül, két végén levágva |
+| `olvasoi_indoklas` | az olvasói mondat; a döntésnapló szövegétől csak a belső szóban tér el |
+| `proveniencia` | `PROVENIENCIA` (1.5) |
+| `dontes_ref` | a döntés, amely a mondatot jóváhagyta |
+
+**Kulcs:** `id` + `indoklas_hash`. **Kapuk (betöltéskor, `bemenet/olvasoi_indok.py`):** az olvasói mondat átmegy a
+szókincs-kapun; a fölérendelt fogalomra csak a lap fejének neve áll („tágabb kör”, a sablontábla `fej.tagabb`
+sora); minden sor hash-e a motívum egy élő döntésnapló-indoklására mutat (árva sor: hiba — az indoklás változott,
+az olvasói alak elavult). Ha a lapra kerülő indoklásnak nincs olvasói alakja, és belső szót hordoz, a generálás
+megáll. A tábla a szerzői jóváhagyás tárgya (`konfig.JOVAHAGYAS_BEMENETEK`); a mondatai az első kiadásuk nézési
+csomagjának változáslistájába kerülnek.
+
+### 2.75 `lsj_forras_javitas.tsv` — az LSJ pótszöveg-soraihoz rendelt döntés (F0.43, 2026-11-24)
+
+A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik; a mérés (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`) szerint
+942 sora nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani megjegyzés). A nyers
+tábla érintetlen marad (kimeneti csere nincs); ez a tábla Strong-számonként döntést rögzít, az `lsj` tábla építésekor
+(`eszkozok/sqlite_epit.py`) alkalmazódik (a `nincs_szocikk` sor üres szöveggel marad az `lsj` táblában: az olvasó így tudja, hogy döntött sor), külön db-tábla nem lesz belőle. A tábla a `eszkozok/lsj_forras_javit.py --keszit`
+kimenete, a kézi kizárásokat a szkript `KEZI_KIZART` és `KEZI_ELFOGADOTT` listája rögzíti.
+
+| Oszlop | Tartalom |
+|---|---|
+| `strong` | `G####` (a nyers tábla `Strong_padded` oszlopa); kulcs |
+| `tipus` | `perseus_csere`: a Strong lemmájával azonos kulcsú Perseus-LSJ-szócikk szövege kerül a szócikk helyére; `perseus_szulo`: a szónak (határozó, ragozott vagy összetett alak) nincs önálló szócikke, a szülőszócikk szövege kerül a helyére, a `jelzes` mondattal elöl; `nincs_szocikk`: az olvasó nem mutat szöveget, hanem azt mondja, hogy az LSJ-ben nincs megfelelő szócikk |
+| `osztaly` | a #864 mérés osztálya (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24_strongok.tsv`): `A1_…`–`A5_…` (pótszöveg, F0.43), `B1_…`–`B3_…`, `V_vizsgalando` (téves kötés, F0.44) |
+| `modul_hash` | a nyers modul-szöveg SHA-256-jának első 16 jegye: ha a nyers sor megváltozik, az építés megáll |
+| `perseus_kulcs`, `perseus_azonosito` | a Perseus-szócikk kulcsa és `fájl#azonosító`-ja (a `perseus_*` sorokban); homográfoknál `;`-vel |
+| `modszer` | `gepi_lemma_egyezes` (pontos, ékezettel egyező lemma), `kezi_lemma_valtozat` (kézzel elfogadott írásmód-változat), `gepi_nincs_lemma_egyezes`, `gepi_csonka_szocikk` (a Perseus-forrás csonka), `kezi_kizaras` (a lemma egyezik, de más szó vagy más személy szócikke); a 2. osztály soraiban a szerkesztői döntés (`naplok/LSJ_B_DONTESEK_2026-11-24.tsv`): `dontes_pontos`, `dontes_szulo`, `dontes_nincs` |
+| `szoveg` | a Perseus-szöveg (`perseus_csere`, `perseus_szulo`): CC BY-SA 4.0, Perseus Digital Library; módosítás: a jelölés eltávolítása és a szóközök az írásjelek körül |
+| `jelzes` | csak `perseus_szulo`: az olvasói mondat, amely a szöveg elé kerül: „Az LSJ-ben önálló szócikke nincs; a(z) ⟨szülőszó⟩ szócikke, amely ezt az alakot tárgyalja.” (szerkesztői döntés, 2026-11-24); a kártya így nem állít másik szó szócikkéről a szóról |
+| `indoklas` | a döntés oka egy mondatban |
+| `proveniencia` | `PROVENIENCIA` (1.5): `scope=… \| forras=PerseusDL/lexica@1c34cdf… \| ts=` |
+
+**Kulcs:** `strong`. **Kapuk:** a betöltő (`lsj_forras_javit.betolt`) elutasítja az ismeretlen típust és módszert, a kétszer
+szereplő Strong-számot, a szöveg nélküli `perseus_*` és a szöveges `nincs_szocikk` sort, a jelzés nélküli `perseus_szulo` és a jelzéses más sort, a proveniencia vagy indoklás
+nélküli sort; az építés (`alkalmaz`) megáll, ha a `modul_hash` nem egyezik vagy a Strong-szám nincs a nyers táblában;
+`python eszkozok/lsj_forras_javit.py --ellenoriz` és `eszkozok/teszt_lsj_forras_javit.py` ellenőrzi.
+
+**A lapgenerátorban (B77, PR-C, F241 D23):** a 4.8 pont görög része az LSJ-szócikk helyzetét csak ebből a táblából veszi (a modul Strong-mondatából nem következtet): a `perseus_szulo` sor jelzése a lapra kerül, a többi típus nem; a `modul_hash` itt is őr (`lapgen/bemenet/nyelvi_hatter.py`).
+
+### 2.76 `visszaeses_elfogadas.tsv` — a visszaesés-kapu elfogadott növekedései (F0.47, DT952, 2026-11-24)
+
+A visszaesés-kapu (`eszkozok/visszaeses_kapu.py`, a `/kiadas` 5/b. lépése) az új lapot a main-en kiadott lappal veti
+össze az olvasói kapuk kategóriái szerint, és BUKÁS-t ad, ha bármely kategóriában több a találat (a figyelmeztetés-
+kategóriákban is: a szerkesztő célja bármilyen visszaesés kizárása, „ne legyen visszaesés a régi laphoz képest”). Ez a
+tábla az egyetlen kivétel: lapra és kategóriára szóló, indokolt, döntéshez kötött sor, a pontos régi → új darabszámmal
+(az F218 okonkénti engedélyének, D19, mintájára). A kapu az egyező növekedést átengedi, és `ELFOGADVA` sorként kiírja:
+így a nézési csomagba kerül. **Téves szabálytalálatnál nem elfogadás jár, hanem a szabály javítása** (az integrátor
+döntése, 2026-11-24). A tábla üresen indul.
+
+| Oszlop | Tartalom |
+|---|---|
+| `id` | motívum-azonosító (`HAMART-001`) |
+| `kategoria` | a kapu kategóriája szó szerint, ahogy a kimenet írja: `<azonosító> <súlyosság>` (pl. `ANGOL_SOR FIGYELMEZTETÉS`) vagy `FORDITASRA_VAR` |
+| `regi`, `uj` | a mért darabszám a régi és az új lapon; `uj > regi`. Más mért szám esetén a sor nem enged át |
+| `ok` | miért nem visszaesés ez a növekedés, olvasói mondatban |
+| `dontes_ref` | a döntés helye (`DT<n>`, ágon `DT-F<nn>`, vagy a jóváhagyó szava dátummal) |
+| `proveniencia` | a mérő futás sora: `scope=visszaeses_kapu <ID> \| forras=<az új lap commitja> \| ts=…`, vagy `manual` (1.5) |
+
+**Kulcs:** `id` + `kategoria`. **Kapuk:** a betöltő (`visszaeses_kapu.elfogadasok`) megáll a rossz fejlécen, a nem egész
+vagy nem növekvő darabszámon, az üres `ok` / `dontes_ref` / `proveniencia` mezőn, a nem `scope=`/`manual` provenienciánál
+és a kétszer szereplő kulcson; a kapu `ELAVULT ELFOGADÁS`-t ír, ha egy sor a mai mérésre már nem illik. Teszt:
+`eszkozok/ellenorzes/tesztek/test_szabalyok.py` `VisszaesesKapuTeszt`.
+
+### 2.77 `szotar_hu_javitas.tsv` — a szótári magyar szöveg javítótáblája (F241, 218c 3. gyökér, 2026-11-30)
+
+Kézi tábla. A 4.2 szótári kártya magyar szövege (és a belőle vett glosszák, a 2.1 tábla Jelentés-cellája is) a BDB
+szakaszfordításából (`bdb_szakasz_hu.tsv`, B18) és a Thayer szakaszfordításából (`forditasok.tsv` `sz<n>` sorai, B14)
+jön. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
+betű+szám+görög tapadás, nyitva maradt zárójel, a következő szócikk átcsúszott utalója). A forrástáblák nem íródnak át
+(DT28); a javítás ennek a táblának a pontos egyezésű cseréje, amelyet a lapgenerátor a szöveg betöltésekor
+kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` és `thayer_fa`
+függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
+
+| Oszlop | Tartalom |
+|---|---|
+| `szotar` | `BDB` · `Thayer` |
+| `strong` | `G####` / `H####` |
+| `kulcs` | a forrássor kulcsa: a BDB-nél a `bdb_szakasz_hu.tsv` `sorszam`-a, a Thayernél a `forditasok.tsv` `jelentes_szam`-a (`sz<n>`) |
+| `hibas_alak` | a forrásszöveg szó szerinti részlete; a sor szövegében pontosan egyszer áll |
+| `javitott_alak` | a helyére kerülő szöveg; üres: a részlet törlődik (pl. a következő szócikk átcsúszott utalója) |
+| `tetel` | a hibatétel azonosítója (pl. `O63`), vagy a kapu találatának leírása |
+| `indok` | egy mondat: mi a hiba, és mi igazolja a javítást (az angol forrás, az LSJ, a BDB rövidítésjegyzéke) |
+| `dontes_ref` | a szöveg jóváhagyása (a lapon megjelenő új szöveg: integrátori jóváhagyás, F241 D-szám) |
+| `proveniencia` | `PROVENIENCIA` (1.5): `manual` vagy `scope=…` |
+
+**Kulcs:** `szotar` + `strong` + `kulcs` + `hibas_alak`; egy forrássorra több csere is állhat, a tábla rendjében
+alkalmazva. **Kapuk (`szotar_javitas.py`):** a betöltő megáll az ismeretlen szótáron, a rossz Strongon vagy kulcson,
+az üres hibás alakon, az üres `tetel` / `indok` / `dontes_ref` mezőn, a nem `manual`/`scope=` provenienciánál, a
+kétszer álló soron és a nyers jelet hordozó javított alakon; a generálás megáll, ha a hibás alak a forrássorban nem
+pontosan egyszer áll (elavult sor). **Nyersjel-kapu:** a javítás utáni szótári szövegben nem állhat „[ET]”, „,;”,
+betű+szám+görög tapadás, és a szócikk kész szövegében (a tagolás és a zárójel-javítás után) a zárójeleknek párban kell
+állniuk; a találat a hellyel és a javasolt javítósorral kiadási módban BUKÁS, munka módban figyelmeztetés a
+kimenetben (D43: a próbalap így mutatja meg, hány javítósor kell). Teszt:
+`eszkozok/lapgen/tesztek/teszt_szotar_javitas.py`.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -2897,7 +3022,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | `ONREF` | FIGYELMEZTETÉS | önreferáló „a lap” fordulat az új szerkezetű lap látható szövegében (a lap az oldal önmagára utalva: helyette a valódi alany, a motívum, a vizsgálat, a keresés vagy a szócikk); kivétel a Kolofon és a más motívum lapjára utaló fordulat (a felhasználó v8-átnézése, 4.) |
 | `PONT` | BUKÁS | „N. pont” hivatkozás: nem létező szakaszra vagy rossz névvel BUKÁS, egyébként FIGYELMEZTETÉS |
 | `ANGOL` | BUKÁS | angol maradék és munkazsargon a szólistából |
-| `ANGOL_SOR` | FIGYELMEZTETÉS | ≥3 angol funkciószó egy sorban |
+| `ANGOL_SOR` | FIGYELMEZTETÉS | ≥3 angol funkciószó egy sorban (a forrás- és licencblokkon, a Kolofonon és a 12. Irodalom szakaszán kívül: ott a források címe és a licenc előírt szövege eredeti nyelvű, D20 (1)) |
 | `IDEZOJEL` | BUKÁS | egyenes " a magyar szövegben |
 | `ATIRAS` | BUKÁS | ugyanaz a héber/görög szó két kiejtéssel |
 | `ATIRAS_VALT` | FIGYELMEZTETÉS | a lapon álló kiejtés ékezet-eltérő változata dőlt/zárójeles helyen |
@@ -2906,7 +3031,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | `ZAROJEL` | BUKÁS | nyitva maradt zárójel (a 2. Szótári háttérben BUKÁS, máshol FIGYELMEZTETÉS) |
 | `FUNKCIO_URES` | BUKÁS | az 1. tábla „Funkció” oszlopában üres cella |
 | `IDEZET` | BUKÁS | az 1/a jegyzet idézete nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés |
-| `KIVONAT_SZAM` | FIGYELMEZTETÉS | a Kivonat darabszáma eltér a tábla összesítőjétől |
+| `KIVONAT_SZAM` | FIGYELMEZTETÉS | a Kivonat hely-darabszáma eltér a tábla összesítőjétől (a versszám nem helyszám: a versre szóló darabszámot a kapu nem veti össze) |
 | `KOLOFON` | BUKÁS | hiányzó Kiadás / Változásjegyzék / Próza modellje, üres törzsadat-mező |
 | `HIANYJEL` | FIGYELMEZTETÉS | belső hiányjelzés az olvasói cellában („(nincs …)”) |
 | `SZINT_ALATT` | FIGYELMEZTETÉS | üres vagy az arany laphoz mérve szint alatti blokk |
@@ -2990,6 +3115,13 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | 41 | „Felhasználó” / „orkesztrátor” a közleményben (F178.6) |
 | 42 | A lapon szereplő Strong érvényes fordítása a lapon is áll (F182, F31) |
 | 43 | A szótári szöveg hivatkozása létező Károli-versre mutat (F182, F32) |
+| 44 | A Macula LXX-párok görög Strongja: minden eltérés ítélve, a nyers forrás csak a segéden át (F240 L1) |
+| 45 | Nyelvtani szó nem LXX-megfelelő: az alakszám a nyelvtani listán (F240 L2) |
+| 46 | Az LXX_OS homográf- és tulajdonnév-címkéi a plafon alatt; a Macula kisbetűs szava nem tulajdonnév (F240 L6; az LXX_OS homográf-tétele) |
+| 47 | Nincs kettőzött könyvszó a BDB-hivatkozás előtt, angolul és magyarul (F240 L3) |
+| 48 | A BDB vers → jelentés táblában nincs beragadt kurzor (F240 L5, a tehóm „örvény · 5” esete) |
+| 49 | A BDB-hivatkozás előtt nem áll más könyv szava, angolul és magyarul (F240.L7) |
+| 50 | A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8) |
 
 **CI-szabályok** (`.github/workflows/ellenorzes.yml`)
 
@@ -3032,6 +3164,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E40 | HIBA | a nyers `Karoli_kereszthivatkozasok.tsv`-t csak a KH-modulok nyitják meg; minden más fogyasztó a `karoli_kh_szuro` hozzáférési pontját hívja (a Károli-KH döntés) | `eszkozok/ellenorzes/szabalyok.py` |
 | E41 | HIBA | próza-állítás kapu: a kézi forrás versre hivatkozó állításainak gépi ítélete (ELTÉR-sor) HIBA az új formájú forrásokon; a régi formájú forrás kimarad, és ezt a kimenet kimondja (`--kapu`) | `eszkozok/proza_allitas.py` |
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
+| E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

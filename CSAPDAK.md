@@ -1,6 +1,20 @@
 # Csapdák — a CLAUDE.md szabályainak indoklása és részletei
 
-*A `CLAUDE.md` minden kérésben betöltődik, ezért ott csak a szabály áll, egy-két sorban. Az indoklás, a mért kár és a részletek itt vannak (F189, 2026-11-11). A szabály helye továbbra is a `CLAUDE.md`. Ha a kettő eltér, a `CLAUDE.md` az irányadó. Ezt a fájlt akkor nyisd meg, ha a szabály oka vagy a részlete kell.*
+*A `CLAUDE.md` minden kérésben betöltődik, ezért ott csak a szabály magja áll, egy-két sorban (F189, 2026-11-11; F243). Az indoklás, a mért kár és a részletek itt vannak; a feladathoz kötött szabály a „Hol áll egy szabály” szerinti célfájlban. Ha egy szabály a `CLAUDE.md`-ben és itt is áll, és a kettő eltér, a `CLAUDE.md` az irányadó. Ezt a fájlt akkor nyisd meg, ha a szabály oka vagy a részlete kell.*
+
+## Hol áll egy szabály
+
+*A `CLAUDE.md` „Ezt olvasd, ezt ne” táblájának utolsó sora mutat ide (egy szabály, egy hely; F184).*
+
+- lapszabály → `sablonok/6_PaRDeS_lexikon_oldal_sablon.md`;
+- forrás- és cikkszabály → `sablonok/9_PaRDeS_motivum_forras_sablon.md`, a próza promptja `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`;
+- adatszabály → `adat/SEMA.md` (a gépi kapuk listája: 3.11, generált);
+- munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
+- munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
+- döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
+- új dataset, licenc → `Rendszerfejlesztesi_playbook.md` 2. pont; rendszer-átalakítás → `ATALAKITASI_TERV.md.md` (fázisok: 6. szakasz).
+
+Máshol csak hivatkozás áll.
 
 ## Shell — miért fájlból fut a héber/görög/magyar kód
 
@@ -46,6 +60,25 @@ lefutna. Dokumentált eset: `lekerdez.py`, `grammatikai_strongok_general.py`,
 
 Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python eszkozok/teszt_futtat.py` hívással futnak (Windowsról és WSL-ből is, `--gyors`: a lassú `teszt_szintek.py` nélkül): a WSL venv-jét és a WSL-natív `~/pardes/pardes.db`-t választja, kiírja, melyik adatbázist nyitotta meg, és figyelmeztet, ha az a `/mnt/c` alatt van; `PARDES_DB` nélküli kézi futtatás a `/mnt/c`-ről 45+ perc (#100, DT160).
 
+## Párhuzamos futások — a más session folyamata és a zárfájl
+
+*Szabály: `CLAUDE.md` „Munkamód” 7. (egyszerre egy lapgen-tesztfutás; más session folyamatát soha nem állítod le).*
+
+**A nehéz futás és a más session folyamata.** Egy lapgen-tesztfutás (`eszkozok/lapgen/tesztek/futtat.py`, a HAMART-regresszió, a push előtti kapu lapgen-része) 3–4 GB, ezért a gép sorában fut (`eszkozok/gepsor.py`, `MUNKAMENET.md` „Az ellenőrzés lépései” 5.); a korábbi kézi `python.exe`-lista helyett ez. Csak a saját, név szerint ismert pid-et állítod le; a `TaskStop` a `push_elott.py` gyermekfolyamatait nem öli meg, ezért a saját gyermeket pid és parancssor szerint azonosítod. Memóriahiánynál sem állítasz le más folyamatot: az integrátornak szólsz. *Mért kár (2026-11-22): a párhuzamos teljes tesztkör és push előtti kapu `MemoryError`-t adott; a tömeges `python.exe`-leállítás egy másik session (F235) tesztfutását is megszakította.*
+
+**A zárfájl (`~/.pardes/ellenorzes.zar`) törlése.** Elavult zárat csak akkor törölsz, ha a törlés pillanatában benne álló pid nem él. Egy hívásban kiolvasod a pid-et és megnézed, él-e (`Get-Process -Id`); a törlés a következő hívásban jön, közvetlenül előtte újraolvasva. Élő pidnél a törlés tilos, várni kell; ha mégis törlés történt, jelezd. *Mért kár (2026-11-21, F218a): a saját árva futás leállítása után azonnali törlés; közben a független ellenőr `futtat.py`-ja átvette a zárat, így az ő élő zárja tűnt el, és a futása egy ideig zár nélkül ment.*
+
+## WSL-indítás — a szerver és a tesztek
+
+*Szabály: `CLAUDE.md` „Shell” (az olvasó-szerver tesztjei csak `teszt_futtat.py`-val).*
+
+Az olvasó-szerver és a tesztjei a WSL `pardes` disztribúcióban futnak (ott van a projekt venv-je). Két csapda, mindkettő élesben okozott hibát (2026-10-14/15):
+
+1. **`PARDES_DB` mindig a natív példányra** (`~/pardes/pardes.db`). Nélküle a teszt a `/mnt/c/…/pardes.db`-t olvassa véletlen hozzáféréssel: 45+ perc a natív ~2 perc helyett (l. „Az olvasó-szerver tesztjei”). A kód és a `konkordancia/` a `/mnt/c`-ről olvasva gyors (#100, DT-F100a (c)).
+2. **`wsl -d pardes -e bash -lc "…"`, nem `wsl … -- bash -lc`**: a `--` a WSL alapértelmezett shelljén át adja tovább a parancsot, amely a `$VALTOZO`-kat előre, üresre fejti ki.
+
+Az asztali parancsikonok (belső 8765, nyilvános 8766, kereskedelmi 8768) az `eszkozok/olvaso_szerver/indit.sh`-t hívják (#100: régi példány leállítása, DB-szinkron `meta.epites_ts` szerint, `--ujratolt`). Feltétel: a fő checkout a `main`-en álljon, különben a régi indításra esnek vissza; merge után ezt ellenőrizd.
+
 ## TSV-olvasás — miért nem használható a `csv` modul
 
 *Szabály: `CLAUDE.md` „TSV-olvasás”.*
@@ -72,9 +105,16 @@ ahol keletkezik.
 
 Egyik mező sem tartalmaz tabot, tehát a szétvágás egyértelmű.
 
-## A TAHOT-kivonat mért állapota (F85)
+## Adatkorlátok
 
-*Szabály: `CLAUDE.md` „Adat-tár”.*
+*Szabály: `CLAUDE.md` „Adat-tár” (F243: a korlátok részlete onnan áthelyezve).*
+
+- **KJV:** a `KJV_Strongs_teljes.tsv` (eBible, #19) teljes; az ASV nem használható (a teljes fájl forráshibás, N29/D7). A régi `KJV_/ASV_Strongs_*.tsv` csak Genezis, Exodus, Példabeszédek — a #48 vezeti ki.
+- **SDBH / SDGNT** (szemantikai domének, **CC BY-SA 4.0**) az ÓSZ szókincsének kb. 90%-át fedik — **üres `domen`-eredmény nem negatív lelet**, és a domén támasz, nem a mező-hipotézis helyettesítője.
+- **STEPBible-alak:** a `Karoli_kereszthivatkozasok.tsv`, a `Karoli_Strong_kivonat.tsv` és a `TIPNR_kivonat.tsv` `Gen.1.1` alakú; köztük és a projekt alakja (`1Móz 3:16`) között a `konkordancia/Konyv_normalizalo_tabla.tsv` konvertál — normalizálás nélkül néma nem-találatot kapsz, nem hibát.
+- **TAHOT:** l. a következő szakaszt.
+
+## A TAHOT-kivonat mért állapota (F85)
 
 **`TAHOT_kivonat.tsv`: a mért állapot (F85, 2026.10.09).** Fejezet-szinten nincs hiány (`eszkozok/tahot_lefedettseg_ellenoriz.py`): a Zsolt 88/89/140/142-t, az 1Móz 32-t és a Jóel 3-at az F2 pótolta (2026.09.14), a Jób 41-et az F84 (332 sor, `naplok/F84_jelentes.md`); a Jób 40:1–5 nem hiányzik. Az `Igehely` kulcs az F85.6 óta (versszintű átkulcsolás, 337 vers, 6 330 sor) maga a **Károli-vers**, amelynek a héber szövegét a sor hordozza: a korábbi eltolások (Jób 40 +5, fejezethatáron és fejezeten belül Préd 2, Hós 2/12, Ézs 9, Dán 4, Én 6, 2Móz 36, 4Móz 30, Péld 12, …) megszűntek (`naplok/F85_jelentes.md`, `naplok/F85_igazolas.md`). A versszintű kulcs-összevetés (Károli-vers ↔ TAHOT-kulcs, teljes ÓSZ: 23 204 kulcs, 0 Károli-vers nélküli TAHOT-kulcs, 0 TAHOT-sor nélküli ÓSZ-Károli-vers) naplózva: `naplok/F85_kulcsosszevetes.md`. Két tudnivaló: ahol a Károli két TAHOT-verset egy versbe vont (9 hely), mindkét vers a közös Károli-kulcson áll (a vershatár: `f22/versosszevonas.tsv`); a fájlsorrend nem Károli-sorrend (áthelyezett blokkok), ezért kulcs szerint olvass.
 

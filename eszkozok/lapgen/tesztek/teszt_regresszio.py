@@ -1,4 +1,5 @@
 """A regresszió tesztjei (F218a brief 8.1): szakasz-diff, engedély-összevetés darabszámmal, bemenet-hash őr."""
+import sys
 import hashlib
 import os
 import shutil
@@ -7,6 +8,11 @@ import unittest
 
 from kozos import MiniRepo, tsv
 from lapgen import regresszio as R
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 REFERENCIA = '\n'.join([
     '# Cím', '',
@@ -120,6 +126,38 @@ class Regresszio(unittest.TestCase):
         self.assertEqual(sorted(e['hasznalat'].items()), [('E1', 1), ('E2', 1)])
         self.assertFalse(e['bukas'])
 
+    def test_ok_kotes_egy_sor_egy_okra_darabszammal(self):
+        """D19: egy szándékos eltérés okonként egy sorban: a törölt és a beszúrt sorok egy engedélyre, pontos számmal."""
+        eng = [('O1', 'TUDOMANYOS', '2. Második', 'D19', 'ok', '*', '*', '3', 'D-teszt: a tábla helyett mondat')]
+        e = self._meres('## 2. Második\n\nA sor\núj mondat\n\n', engedelyek=eng)
+        self.assertFalse(e['bukas'])
+        self.assertEqual(e['hasznalat'], {'O1': 3})
+
+    def test_ok_kotes_a_nem_okhoz_kotott_elterest_jelzi(self):
+        """Egy további, nem okhoz kötött eltérés a darabszámot elrontja: BUKÁS; más szakaszban engedély nélküli."""
+        eng = [('O1', 'TUDOMANYOS', '2. Második', 'D19', 'ok', '*', '*', '3', 'D-teszt')]
+        e = self._meres('## 2. Második\n\nA más\núj mondat\n\n', engedelyek=eng)
+        self.assertTrue(e['bukas'])
+        self.assertEqual(len(e['engedely_hiba']), 1)
+        self.assertNotEqual(e['engedely_hiba'][0][2], 3)
+        e = self._meres('## 1. Első\n\nelső sor\nmásik\n\n## 2. Második\n\nA sor\núj mondat\n\n',
+                        engedelyek=eng)
+        self.assertTrue(e['bukas'])
+
+    def test_ok_kotes_oldalmintaja(self):
+        """A `-` oldal hiányt kér, a reguláris kifejezés az oldal sorára illik."""
+        eng = [('O1', 'TUDOMANYOS', '2. Második', 'D19', 'ok', r'^[BC] sor$', '-', '2', 'D-teszt: törlés')]
+        self.assertFalse(self._meres('## 2. Második\n\nA sor\n\n', engedelyek=eng)['bukas'])
+        self.assertTrue(self._meres('## 2. Második\n\nA sor\nB más\n\n', engedelyek=eng)['bukas'])
+
+    def test_a_soronkenti_engedely_elobb_az_ok_utana(self):
+        """Ha egy diff-sorra soronkénti és okonkénti engedély is illik, a soronkénti viszi; nem kettős illés."""
+        eng = [('E1', 'TUDOMANYOS', '2. Második', 'T', 'sor', R.sor_hash('C sor'), '-', '1', 'ok'),
+               ('O1', 'TUDOMANYOS', '2. Második', 'D19', 'ok', '*', '*', '2', 'D-teszt')]
+        e = self._meres('## 2. Második\n\nA sor\nB más\n\n', engedelyek=eng)
+        self.assertFalse(e['bukas'])
+        self.assertEqual(sorted(e['hasznalat'].items()), [('E1', 1), ('O1', 2)])
+
     def test_a_meg_nem_kesz_szakasz_engedelye_nem_szamit(self):
         """Részleges lapnál a még el nem készült szakasz engedélysora nem BUKÁS."""
         eng = [('E9', 'TUDOMANYOS', '1. Első', 'T', 'sor', R.sor_hash('első sor'), R.sor_hash('x'), '1', 'ok')]
@@ -178,6 +216,34 @@ class Regresszio(unittest.TestCase):
             f.write(REFERENCIA.replace('\n', '\r\n'))
         self.assertEqual(R.hash_or(repo.gyoker), 2)
 
+    def test_hash_szunet(self):
+        """A szünettáblában okkal álló útvonal eltérése nem HIBA, hanem kiírt szünet; más útvonal eltérése HIBA
+        marad; ok nélküli vagy a referenciában nem álló szünetsor HIBA; a regresszió (`naplo_or`) nem szünetel."""
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or(repo.gyoker)
+        ut = os.path.join(repo.gyoker, *R.SZUNET_TSV.split('/'))
+
+        def szunet(*sorok):
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write(tsv('# teszt', R.SZUNET_OSZLOPOK, *sorok))
+
+        szunet(('adat/be.tsv', '218c 1. gyökér'))
+        self.assertEqual(R.hash_or_reszletes(repo.gyoker), (1, [('B03', 'adat/be.tsv', '218c 1. gyökér')]))
+        self.assertEqual(R.hash_or(repo.gyoker), 1)
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.naplo_or('PROBA-001', self.uj, repo.gyoker)
+        self.assertIn('hiányzik az új generátor olvasási naplója', '%s' % hiba.exception)
+        szunet(('adat/be.tsv', ' '))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(repo.gyoker)
+        self.assertIn('oka üres', '%s' % hiba.exception)
+        szunet(('adat/mas.tsv', 'ok'))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(repo.gyoker)
+        self.assertIn('nem álló útvonal: adat/mas.tsv', '%s' % hiba.exception)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
@@ -189,10 +255,38 @@ class HashOrKapu(unittest.TestCase):
 
     def test_erintett_utvonalak(self):
         from lapgen import hash_or_kapu as H
-        self.assertEqual(H.erintett(['adat/motivumok.tsv', 'DONTESEK.md', 'eszkozok/lexikon_general.py']), [])
+        self.assertEqual(H.erintett(['DONTESEK.md', 'eszkozok/lexikon_general.py', 'naplok/F218_jelentes.md']), [])
         self.assertEqual(H.erintett(['eszkozok\\lapgen\\fo.py','adat/lapgen_sablonok.tsv',
                                      'naplok/F218_referencia.tsv', 'naplok/F218_jelentes.md']),
                          ['eszkozok/lapgen/fo.py', 'adat/lapgen_sablonok.tsv', 'naplok/F218_referencia.tsv'])
+
+    def test_referencia_bemenet_erinti(self):
+        from lapgen import hash_or_kapu as H
+        ref = H.referencia_utvonalak()
+        for u in ('adat/bdb_vers_jelentes.tsv', 'adat/licencek.tsv', 'lexikon/HAMART-001_TUDOMANYOS.md'):
+            self.assertIn(u, ref)
+            self.assertEqual(H.erintett([u]), [u])
+
+    def test_bdb_adat_elavult_merce_bukik(self):
+        # a #878/#904 esete: csak BDB-adatot módosító PR, a mércét nem frissíti → a hash-őr HIBA (1)
+        from lapgen import hash_or_kapu as H
+        d = tempfile.mkdtemp()
+        try:
+            gy = os.path.join(d, 'gyoker')
+            for rel in ('naplok/F218_referencia.tsv', 'adat/bdb_vers_jelentes.tsv'):
+                cel = os.path.join(gy, *rel.split('/'))
+                os.makedirs(os.path.dirname(cel), exist_ok=True)
+            with open(os.path.join(gy, 'adat', 'bdb_vers_jelentes.tsv'), 'wb') as f:
+                f.write(b'valtozott\n')
+            with open(os.path.join(gy, 'naplok', 'F218_referencia.tsv'), 'w', encoding='utf-8', newline='') as f:
+                f.write('\t'.join(('tipus', 'b_id', 'utvonal', 'sha256', 'meret')) + '\n')
+                f.write('\t'.join(('bemenet', 'B19', 'adat/bdb_vers_jelentes.tsv', '0' * 64, '1')) + '\n')
+            lista = os.path.join(d, 'lista.txt')
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('adat/bdb_vers_jelentes.tsv\n')
+            self.assertEqual(H.main(['--valtozott-lista', lista], gyoker=gy), 1)
+        finally:
+            shutil.rmtree(d)
 
     def test_nem_erinto_lista_nem_fut(self):
         from lapgen import hash_or_kapu as H
@@ -200,7 +294,7 @@ class HashOrKapu(unittest.TestCase):
         try:
             lista = os.path.join(d, 'lista.txt')
             with open(lista, 'w', encoding='utf-8') as f:
-                f.write('adat/motivumok.tsv\n')
+                f.write('DONTESEK.md\n')
             self.assertEqual(H.main(['--valtozott-lista', lista]), 0)
         finally:
             shutil.rmtree(d)
@@ -219,7 +313,7 @@ class Szamlalok(unittest.TestCase):
         from lapgen.szoveg import MotivumId
         cls.konyvtar = tempfile.mkdtemp()
         for azonosito in kozos.MINTALAPOK:
-            eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=datetime.date(2026, 11, 13))
+            eredmeny = kozos.lap_keszit(azonosito, datetime.date(2026, 11, 13))
             with open(os.path.join(cls.konyvtar, '%s_TUDOMANYOS.md' % azonosito), 'w', encoding='utf-8',
                       newline='\n') as f:
                 f.write(lap_szoveg(eredmeny.nezetek['TUDOMANYOS']))

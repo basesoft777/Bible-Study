@@ -21,7 +21,10 @@ from lapgen import konfig
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.szoveg import Strong
 
-_ZARO_IRASJEL_RX = re.compile(r'[,.;·]+$')
+# A szóalakhoz tapadt záró írásjel nem a szó része. A TAGNT a görög kérdőjelet (U+037E „;”) és a felső pontot
+# (U+0387 „·”) írja, nem a latin „;”-t és a középső pontot (U+00B7): mindkét alak itt áll (O40).
+ZARO_IRASJEL_RX = re.compile('[,.;;··]+$')
+_ZARO_IRASJEL_RX = ZARO_IRASJEL_RX
 _TAHOT_OSZLOPOK = ('Igehely', 'Strong-szám', 'Ragozott alak', 'Kiejtés')
 _HEBER_ELOTAG = 'H'
 _PAR_OSZLOPOK = ('vers', 'hu_sorszam', 'hu_szo', 'er_sorszam', 'er_szo', 'strong')

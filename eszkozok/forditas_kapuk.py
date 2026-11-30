@@ -193,7 +193,8 @@ _UTAL_SOR = r'(?:%s[\s,]*(?:(?:and|és)\s+)?){1,4}' % _UTAL_TOK
 # az utalás vége: nem folytatódhat szabad kisbetűs szóval (and/at/under/below/above/the/p kivétel) — különben az utána álló valódi
 # jelölő is elnyelődne (`cf. below, 2. a. of persons`: az `a.` jelölő marad)
 _UTAL_LEZAR = r'(?!\s*(?!(?:and|at|under|below|above|the|pp?|sub)\b)[a-zá-űα-ω]{2,}\b)'
-_UTAL_E_CUE = r'\b(?:cf|see|compare|vide|and see|differently)\.?\s+'
+# F07 A10 (d): mondatkezdő nagybetű is (`. See εἰ, III. 8 c. β.)`, G1437)
+_UTAL_E_CUE = r'\b(?:[Cc]f|[Ss]ee|compare|vide|and see|differently)\.?\s+'
 _UTAL_E_IRANY = r'(?:below|above)'
 _UTAL_FORRAS = re.compile('|'.join([
     # `see b. below`, `differently in II. 9 below`, `but see under II. 9 below`
@@ -203,7 +204,8 @@ _UTAL_FORRAS = re.compile('|'.join([
     # `see αἰών, 1 b.`, `see ἕως, II. 2 c.`
     # F07 A3 (DT-F07m): `see more at length in πιστεύω, 1 b. γ.`, `see in ἀπογράφω, b. and …` -- a bevezető és a szó között
     # legfeljebb négy kitöltő szó; bevezető nélkül soha
-    _UTAL_E_CUE + r'(?:(?:more|at|length|in|under|also)\s+){0,4}[^\W\d_]+,?\s*' + _UTAL_SOR + _UTAL_LEZAR,
+    # F07 A10 (d): `see examples in ἐάν, I. 3 c.` (G3361) -- az `examples` is kitöltő szó
+    _UTAL_E_CUE + r'(?:(?:more|at|length|in|under|also|examples)\s+){0,4}[^\W\d_]+,?\s*' + _UTAL_SOR + _UTAL_LEZAR,
     # `see 5 d.γ.` (csak zarójel-/mondatvégen)
     r'\b(?:cf|see)\.?\s+' + _UTAL_SOR + _UTAL_LEZAR,
 ]))
@@ -211,15 +213,21 @@ _UTAL_IRANY = r'(?:alább|fent|lent|feljebb|lejjebb)'
 _UTAL_PONT = r'(?:pontot|pontban|pont|alatt|szakaszt|szakaszban)'
 _UTAL_H_CUE = r'\b(?:vö|l|lásd|másként|másképp|eltérően)\.?\s+'
 _UTAL_H_DET = r'(?:(?:a|az)\s+)?'
+# F07 A10 (d) (DT620 N-tétele; az A10/D2 mért esetei: G1607, G0101, G1437, G2532, G3361, G3778): a magyar oldal maszkja a forrás-oldali
+# `_UTAL_LEZAR` tükre -- az utalás a végén álló szabad szóval (`l. παρά, I. b. vö. Field`, `l. alább, 2 a. b. stb.`) nem nyeli el a
+# következő valódi jelölőt; a forrás-oldali kivételek (and/at/under/below/above/the/p/sub) magyar megfelelői: és/alatt/alább,lent,fent/
+# a,az/o/sub/végén,elején. A névelő (`a`/`az`) után álló szabad szó is szabad szó (`l. αὐτός, I. 1 a. a mondat előtagjában`).
+_UTAL_H_LEZAR = (r'(?!\s*(?:(?:a|az)\s+)?(?!(?:és|a|az|alatt|alább|lent|fent|feljebb|lejjebb|sub|végén|elején)\b)'
+                 r'[a-zá-űα-ω]{2,}\b)')
 _UTAL_HU = re.compile('|'.join([
     # `l. alább III. 2`, `másképp alább, a II. 9 alatt`
-    _UTAL_H_CUE + _UTAL_IRANY + r',?\s+' + _UTAL_H_DET + _UTAL_SOR + r'(?:' + _UTAL_PONT + r'\b)?',
+    _UTAL_H_CUE + _UTAL_IRANY + r',?\s+' + _UTAL_H_DET + _UTAL_SOR + r'(?:' + _UTAL_PONT + r'\b)?' + _UTAL_H_LEZAR,
     # `vö. 6 b. lent`, `l. II. 1 lent`
     _UTAL_H_CUE + _UTAL_H_DET + _UTAL_SOR + _UTAL_IRANY + r'\b',
     # `l. a II. 9 pontot`
     _UTAL_H_CUE + _UTAL_H_DET + _UTAL_SOR + _UTAL_PONT + r'\b',
     # `l. αἰών, 1 b.`
-    _UTAL_H_CUE + r'[^\W\d_]+,\s*' + _UTAL_SOR,
+    _UTAL_H_CUE + r'[^\W\d_]+,\s*' + _UTAL_SOR + _UTAL_H_LEZAR,
     # a puszta `l. 3 d.` nincs maszkolva: a `l.` itt `sor` is lehet (`Winer's Grammar, § 49, l. 3 d.`), a forras jeloloje marad
 ]))
 

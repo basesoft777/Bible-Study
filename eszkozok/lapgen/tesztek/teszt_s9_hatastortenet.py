@@ -11,8 +11,8 @@ A `teszt_f194_szopar.py` esetei az új generátoron (GK-SZOPAR): `SzoparLanc` �
 `TobbLemma` — itt (`test_tobb_lemmas_tarsitas`); `PontozatlanRokonAlak` (a táblarész) — a `teszt_szocikkek.py`
 `test_istentiszt_szopar_ut` tesztje; `SzoparJegyzet` — a 2. tábla jegyzete a szópáros lapon, a `teszt_elofordulas.py`
 jegyzet-tesztjei; a régi lapszöveg-kapuk esetei (`PontozatlanRokonAlak` kapurésze, `Szabaly42Cimke`, `NyersJelKapu`,
-`MintaKapu`) a régi `olvasoi_kapu.py`-t és `ellenoriz.py`-t mérik: a brief O6 pontja szerint a 218c-ben kerülnek a
-modellre.
+`MintaKapu`) az `olvasoi_kapu.py`-t és az `ellenoriz.py`-t mérik, a `teszt_f194_szopar.py`-ban maradnak; a 218c
+(F241.3) óta ezek a kapuk a szakaszt a lapmodell azonosítójával nevezik meg (`lapgen/lapszakasz.py`).
 """
 import datetime
 import os
@@ -33,6 +33,13 @@ from lapgen.szamitas import nyelvi_hatter as nyelvi_hatter_sz
 from lapgen.szamitas import szocikkek as szocikkek_sz
 from lapgen.szamitas.szotari_tipusok import Szo
 from lapgen.szoveg import MotivumId, Strong, kiiras
+
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
@@ -65,7 +72,7 @@ def lathato(sor):
 def szakasz_sorai(azonosito):
     """A kész lap 9. szakaszának sorai (a 9. címsortól a következő szakaszig, illetve a nézet végéig)."""
     if azonosito not in _LAP:
-        lap = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM).nezetek[konfig.NEZET_TUDOMANYOS]
+        lap = kozos.lap_keszit(azonosito, _DATUM).nezetek[konfig.NEZET_TUDOMANYOS]
         eleje = next(i for i, s in enumerate(lap) if s.szoveg.startswith('## ') and 'Hatástörténet' in s.szoveg)
         vege = next((i for i in range(eleje + 1, len(lap)) if lap[i].szoveg.startswith('## ')), len(lap))
         _LAP[azonosito] = lap[eleje:vege]

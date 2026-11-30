@@ -14,6 +14,13 @@ from lapgen.szakaszok import KRITERIUM_HORGONY
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Igehely, MotivumId, Proveniencia, idezet, prov, proza
 
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 KRITERIUM = ('A versben a lánc egy szava áll, és a hely ezen a szón át a láncra utal vissza: az átkot a földön '
              'mondja ki, ismétli vagy fordítja meg. Nem tartozik ide a hely, amelyben a szó általános használatban áll.')
 
@@ -142,7 +149,7 @@ class AMintalapokon(unittest.TestCase):
         egyszer, a kapu megfogja. A részleges lapon a kritérium még nem áll (a lap eleje később készül el)."""
         for azonosito in MINTALAPOK:
             motivum = MotivumId(azonosito)
-            eredmeny = fo.lap_keszit(kozos.GYOKER, motivum)
+            eredmeny = kozos.lap_keszit(azonosito)
             lap = eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]
             kriterium = motivum_be.kriterium_szoveg(bemenet.Bemenet(kozos.GYOKER), motivum)
             self.assertTrue(kriterium, azonosito)
@@ -155,7 +162,7 @@ class AMintalapokon(unittest.TestCase):
         mindegyikének látható szavai között, a megnevezett helyen, betűre ott áll. (Azt, hogy a találat az olvasó
         számára zavaró-e, a teszt nem méri: az a lap olvasójának ítélete.)"""
         for azonosito in MINTALAPOK:
-            eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
+            eredmeny = kozos.lap_keszit(azonosito)
             sorok = eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]
             for talalat in eredmeny.figyelmeztetesek:
                 self.assertGreaterEqual(len(talalat.helyek), 2, azonosito)

@@ -54,7 +54,8 @@ KAPUK = (
                     'más motívum lapjára utaló fordulat (a felhasználó v8-átnézése, 4.)'),
     ('PONT', BUKAS, '„N. pont” hivatkozás: nem létező szakaszra vagy rossz névvel BUKÁS, egyébként FIGYELMEZTETÉS'),
     ('ANGOL', BUKAS, 'angol maradék és munkazsargon a szólistából'),
-    ('ANGOL_SOR', FIGY, '≥3 angol funkciószó egy sorban'),
+    ('ANGOL_SOR', FIGY, '≥3 angol funkciószó egy sorban (a forrás- és licencblokkon, a Kolofonon és a 12. Irodalom '
+                        'szakaszán kívül: ott a források címe és a licenc előírt szövege eredeti nyelvű, D20 (1))'),
     ('IDEZOJEL', BUKAS, 'egyenes " a magyar szövegben'),
     ('ATIRAS', BUKAS, 'ugyanaz a héber/görög szó két kiejtéssel'),
     ('ATIRAS_VALT', FIGY, 'a lapon álló kiejtés ékezet-eltérő változata dőlt/zárójeles helyen'),
@@ -64,7 +65,8 @@ KAPUK = (
     ('ZAROJEL', BUKAS, 'nyitva maradt zárójel (a 2. Szótári háttérben BUKÁS, máshol FIGYELMEZTETÉS)'),
     ('FUNKCIO_URES', BUKAS, 'az 1. tábla „Funkció” oszlopában üres cella'),
     ('IDEZET', BUKAS, 'az 1/a jegyzet idézete nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés'),
-    ('KIVONAT_SZAM', FIGY, 'a Kivonat darabszáma eltér a tábla összesítőjétől'),
+    ('KIVONAT_SZAM', FIGY, 'a Kivonat hely-darabszáma eltér a tábla összesítőjétől (a versszám nem helyszám: a versre '
+                           'szóló darabszámot a kapu nem veti össze)'),
     ('KOLOFON', BUKAS, 'hiányzó Kiadás / Változásjegyzék / Próza modellje, üres törzsadat-mező'),
     ('HIANYJEL', FIGY, 'belső hiányjelzés az olvasói cellában („(nincs …)”)'),
     ('SZINT_ALATT', FIGY, 'üres vagy az arany laphoz mérve szint alatti blokk'),
@@ -133,17 +135,22 @@ VISSZHANG_ALSZABALYOK = (
 )
 ARANY = 'ISTENTISZT-001'
 
-KIZART_SZAKASZ_REGI = ('Tartalomjegyzék', 'Jelmagyarázat', 'Kolofon')
+# F241.3 (N243 (3), HN-17): a szakaszt a lapmodell azonosítója nevezi meg (`lapgen.lapszakasz`), nem a száma: a régi
+# generátor lapján az LXX a 3., az Irodalom a 8., az igehelyek szövege az „1/a.”, az új generátorén az 5., a 12. és a
+# „2.1.”. A `Sor.az` a szakasz, a `Sor.alaz` az alszakasz azonosítója ('' ha ismeretlen).
+KIZART_SZAKASZ_REGI = ('tartalom', 'jelmagyarazat', 'kolofon')
 KIZART_SZAKASZ = KIZART_SZAKASZ_REGI
-IRODALOM = '8. Irodalom'
+IRODALOM = 'idezes'
 # F178.4: az új szerkezetű lapon (1. Döntési út … 12. Irodalom) az olvasói kapu kivétel nélkül mér: a Tartalomjegyzék,
 # a Jelmagyarázat, a Kolofon és az Irodalom is olvasói szöveg, a technikai dőlt sor és a lábjegyzet is (a nyers
 # proveniencia-sor a lap forrásában HTML-megjegyzésben áll). A régi szerkezetű lapon a régi mérce, amíg a lap az új
 # körben újra nem generálódik (a felhasználó: „Előbb csak a hamart”, 2026-11-08).
 UJ_SZERKEZET_RX = re.compile(r'(?m)^## 1\. Döntési út[ \t]*$')
 KIVETEL_NELKUL = False
-ELOFORDULAS_SZAKASZ = ('1. Előfordulások', '2. Előfordulások')
-SZOTARI_SZAKASZ = ('2. Szótári', '4. Szótári')
+ELOFORDULAS_SZAKASZ = 'elofordulasok'
+SZOTARI_SZAKASZ = 'szocikkek'
+IGEHELY_SZOVEG = 'elofordulasok.szoveg'   # a régi „1/a.”, az új „2.1. Az igehelyek szövege”
+LXX_SZAKASZ = 'lxx'
 
 # --- BELSO: belső jelölések (az átvilágítás A4, A21, T3, T14, G4, G5, G7)
 BELSO = [
@@ -169,6 +176,10 @@ ANGOL_SZO = re.compile(r'\bgap\b|\bstudy\b|\bwas called\b|\bhaving been\b|\bscan
 ANGOL_FUNKCIO = re.compile(r'\b(the|and|of|with|which|from|that|this|are|was|were|by|to|in|for|not|or|as|an|it|'
                            r'its|his|her|their|who|whom|into|upon|unto)\b')
 ANGOL_SOR_MIN = 3
+# A forrás- és licencblokk (a Kolofon és a 12. Irodalom szakasza) a források eredeti nyelvű címét és a licenc előírt,
+# szó szerinti angol szövegét hordozza (D20 (1), 2026-11-24): az ANGOL_SOR itt nem mér. Blokk szerinti kivétel, nem
+# szövegminta szerinti; az ANGOL (zsargon) ott is mér, a többi szakasz angol címe és `title`-je mérve marad.
+ANGOL_SOR_FORRASBLOKK = ('kolofon', 'idezes')
 
 # --- BDB_JEL (A12, A23, T8)
 BDB_JEL = [
@@ -246,11 +257,12 @@ def kod_nelkul(s):
 
 
 class Sor:
-    __slots__ = ('n', 'nyers', 'szoveg', 'fajta', 'szakasz', 'alszakasz')
+    __slots__ = ('n', 'nyers', 'szoveg', 'fajta', 'szakasz', 'alszakasz', 'az', 'alaz')
 
-    def __init__(self, n, nyers, szoveg, fajta, szakasz, alszakasz):
+    def __init__(self, n, nyers, szoveg, fajta, szakasz, alszakasz, az='', alaz=''):
         self.n, self.nyers, self.szoveg, self.fajta = n, nyers, szoveg, fajta
         self.szakasz, self.alszakasz = szakasz, alszakasz
+        self.az, self.alaz = az, alaz   # a szakasz és az alszakasz azonosítója a lapmodell szerint (F241.3)
 
     @property
     def olvasoi(self):
@@ -259,7 +271,38 @@ class Sor:
             return self.fajta in ('proza', 'tabla', 'cim', 'labjegyzet', 'dolt', 'proveniencia')
         if self.fajta not in ('proza', 'tabla', 'cim', 'labjegyzet'):
             return False
-        return not self.szakasz.startswith(KIZART_SZAKASZ)
+        return self.az not in KIZART_SZAKASZ
+
+
+def szakasz_az(cim):
+    """A címsor szakaszazonosítója a lapmodell szerint (F241.3); ismeretlen címre ''."""
+    from lapgen import lapszakasz
+    return lapszakasz.azonosito(cim, GYOKER)
+
+
+_SZAKIRODALOM = None
+
+
+def szakirodalom_cimek():
+    """N-F239b: a vitatott pontok szakirodalmának eredeti nyelvű műcímei és megjelenési adatai (`adat/vitatott_forrasok.tsv`).
+    Az Irodalom szakirodalom-sorában ezek bibliográfiai adatok, nem olvasói szöveg: az angol- és munkaszó-kapu nem méri őket."""
+    global _SZAKIRODALOM
+    if _SZAKIRODALOM is None:
+        ut = os.path.join(GYOKER, 'adat', 'vitatott_forrasok.tsv')
+        _SZAKIRODALOM = ()
+        if os.path.exists(ut):
+            sorok = tsv('adat/vitatott_forrasok.tsv')
+            _SZAKIRODALOM = tuple(sorted({x for r in sorok for x in ('*%s*' % r['cim'] if r.get('cim') else '',
+                                                                         r.get('megjelenes', '')) if x.strip('* ')},
+                                         key=len, reverse=True))
+    return _SZAKIRODALOM
+
+
+def szakirodalom_nelkul(t):
+    """A sor a szakirodalom forrás-táblájában álló műcímek és megjelenési adatok nélkül (N-F239b)."""
+    for x in szakirodalom_cimek():
+        t = t.replace(x, ' ')
+    return t
 
 
 def tagol(szoveg):
@@ -267,6 +310,7 @@ def tagol(szoveg):
     ki = []
     komment = kod = False
     szakasz = alszakasz = ''
+    az = alaz = ''
     elozo = ''
     tabla_fej = None
     for n, nyers in enumerate(szoveg.replace('\r', '').split('\n'), 1):
@@ -274,18 +318,18 @@ def tagol(szoveg):
         if kod:
             if s.strip().startswith('```'):
                 kod = False
-            ki.append(Sor(n, nyers, '', 'kod', szakasz, alszakasz))
+            ki.append(Sor(n, nyers, '', 'kod', szakasz, alszakasz, az, alaz))
             continue
         if s.strip().startswith('```'):
             kod = True
-            ki.append(Sor(n, nyers, '', 'kod', szakasz, alszakasz))
+            ki.append(Sor(n, nyers, '', 'kod', szakasz, alszakasz, az, alaz))
             continue
         if komment:
             if '-->' in s:
                 komment = False
                 s = s.split('-->', 1)[1]
             else:
-                ki.append(Sor(n, nyers, '', 'komment', szakasz, alszakasz))
+                ki.append(Sor(n, nyers, '', 'komment', szakasz, alszakasz, az, alaz))
                 continue
         if '<!--' in s and '-->' not in s.split('<!--', 1)[1]:
             komment = True
@@ -296,8 +340,10 @@ def tagol(szoveg):
         if m:
             if len(m.group(1)) <= 2:
                 szakasz, alszakasz = m.group(2).strip(), ''
+                az, alaz = szakasz_az(szakasz), ''
             else:
                 alszakasz = m.group(2).strip()
+                alaz = szakasz_az(alszakasz)
             fajta = 'cim'
         elif not t:
             fajta = 'ures'
@@ -322,7 +368,9 @@ def tagol(szoveg):
             fajta = 'proza'
         if fajta != 'tabla':
             tabla_fej = None
-        ki.append(Sor(n, nyers, lat, fajta, szakasz, alszakasz))
+        if az == IRODALOM and t.startswith('- '):
+            lat = szakirodalom_nelkul(lat)   # N-F239b: a szakirodalmi mű eredeti címe bibliográfiai adat
+        ki.append(Sor(n, nyers, lat, fajta, szakasz, alszakasz, az, alaz))
         if fajta != 'ures':
             elozo = lat
     return ki
@@ -389,8 +437,27 @@ def kornyezet(s, m, szel=50):
 FELHASZNALO_RX = re.compile(r'(?<!\w)[Ff]elhasználó\w*')
 
 
+# F241.5b (D23): a MOTIVUM_ID „más motívum azonosítója”; a lap saját azonosítója (a `# 📖 <ID> —` címben) nem az,
+# például a „Hogyan idézd” sorában: „(ISTENTISZT-001)”
+SAJAT_ID_RX = re.compile(r'^#\s*📖\s*([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\b')
+
+
+# Az új generátor főcímében nincs azonosító (F241.5b D34, O1): ott a lap GENERÁLT-fejléce nevezi meg a forrását.
+SAJAT_ID_FEJLEC_RX = re.compile(r'^<!-- GENERÁLT:.*?\bmotivumok/([A-ZÁÉÍÓÖŐÚÜŰ]{3,}-\d{3})\.md\b', re.M)
+_SAJAT_FEJLECBOL = None   # a lap_meres tölti a nyers szövegből (a megjegyzés a tagolt sorokból kimarad)
+
+
+def sajat_azonosito(sorok):
+    for s in sorok:
+        m = SAJAT_ID_RX.match(s.szoveg)
+        if m:
+            return m.group(1)
+    return _SAJAT_FEJLECBOL
+
+
 def ell_belso(sorok):
     ki = []
+    sajat = sajat_azonosito(sorok)
     for s in sorok:
         if not s.olvasoi:
             continue
@@ -400,7 +467,7 @@ def ell_belso(sorok):
                 ki.append(talalat('BELSO', BUKAS, s.n, kornyezet(s.szoveg, m), 'munkafolyamat-szereplő: ' + m.group(0),
                                   'felhasznalo'))
         for rx, nev in BELSO:
-            if nev == 'belső fájl' and s.szakasz.startswith(IRODALOM) and not KIVETEL_NELKUL:
+            if nev == 'belső fájl' and s.az == IRODALOM and not KIVETEL_NELKUL:
                 continue  # az Irodalom a lapot és a forrásfájlt idézhetőként nevezi meg
             m = rx.search(s.szoveg)
             if m:
@@ -408,6 +475,8 @@ def ell_belso(sorok):
                                   nev + m.group(0)))
         if s.fajta != 'cim':
             for m in MOTIVUM_ID.finditer(s.szoveg):
+                if m.group(1) == sajat:
+                    continue
                 ki.append(talalat('MOTIVUM_ID', FIGY, s.n, kornyezet(s.szoveg, m),
                                   'motívum-azonosító link nélkül: ' + m.group(1), m.group(1)))
     ki += ell_belso_strong(sorok)
@@ -423,7 +492,7 @@ SZERZOSEG_JEL = re.compile(r'\((?:kézi|generált)(?:, ha van)?\)')
 def ell_belso_szerzoseg(sorok):
     ki = []
     for s in sorok:
-        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.szakasz.startswith('Kolofon'):
+        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.az == 'kolofon':
             continue
         m = SZERZOSEG_JEL.search(kod_nelkul(s.szoveg))
         if m:
@@ -760,8 +829,13 @@ def ell_helyorzo(sorok):
 # megjelöltük” — második előfordulás; LISTA_NEVELO): a forrásnév a listában és a táblacellában névelő nélkül áll („BDB-szótár
 # (közkincs)”, nem „a BDB-szótár (közkincs)”); a névelőt csak a folyó szöveg teszi elé. A kisbetűs „a”/„az” a
 # névtöredék jele; a nagybetűs „A”/„Az” mondatkezdő listaelem (pl. a Nyitott kérdések pontjai), az megengedett.
-NEVELO_ELEM_RX = re.compile(r'^(?:\*\*|\*|\[|`)?(?:a|az)\s')
-NEVELO_LISTA_RX = re.compile(r'^\s*(?:[-*]|\d+\.)\s+(.*)$')
+# A szabály és az elembontás egy helyen áll (`lapgen/nevelo.py`, F241.5b, D16 (c)); a lapgen a cella típusa szerint
+# méri (az idézet és a jóváhagyott kézi kifejezés nem mérődik). Itt, a Markdown-szövegen a cella típusa nem látszik:
+# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik.
+from lapgen import nevelo as _nevelo  # noqa: E402
+NEVELO_ELEM_RX = _nevelo.NEVELO_ELEM_RX
+# a kész lap fajta-térképéből: (sorszám, a névelő helye a sorban) → igaz, ha a kapu nem méri; None: mindent mér
+_NEVELO_MENTES = None
 
 
 def ell_lista_nevelo(sorok):
@@ -771,18 +845,8 @@ def ell_lista_nevelo(sorok):
     for s in sorok:
         if s.fajta in ('komment', 'kod', 'ures', 'cim'):
             continue
-        t = re.sub(r'<!--.*?-->', '', s.nyers).strip()
-        elemek = []
-        if t.startswith('|'):
-            if re.match(r'^\|[\s:|-]+\|$', t):
-                continue
-            elemek = [c.strip() for c in re.split(r'(?<!\\)\|', t.strip('|'))]
-        else:
-            m = NEVELO_LISTA_RX.match(t)
-            if m:
-                elemek = [m.group(1).strip()]
-        for e in elemek:
-            if NEVELO_ELEM_RX.match(e):
+        for e, kezdet in _nevelo.elemek(s.nyers):
+            if _nevelo.nevelos(e) and not (_NEVELO_MENTES and _NEVELO_MENTES(s.n, _nevelo.nevelo_helye(e, kezdet))):
                 ki.append(talalat('LISTA_NEVELO', BUKAS, s.n, e[:80], 'a lista- vagy táblaelem névelővel kezdődik: a név '
                                   'névelő nélkül álljon, a névelőt csak a folyó szöveg teszi elé'))
     return ki
@@ -811,7 +875,7 @@ def ell_meghatarozas(sorok):
                 or marad.rstrip('.') == cim.rstrip('.'):
             ki.append(talalat('MEGHATAROZAS', BUKAS, bek.n, t[:80], '„A motívum.” bekezdés üres, a címet ismétli, vagy '
                               'csak az azonosság típusát mondja: a motívum meghatározása hiányzik'))
-    kol = [s for s in sorok if s.szakasz.startswith('Kolofon') and re.match(r'^\|\s*Meghatározás\s*\|', s.nyers.strip())]
+    kol = [s for s in sorok if s.az == 'kolofon' and re.match(r'^\|\s*Meghatározás\s*\|', s.nyers.strip())]
     if not kol or not re.sub(r'[\s|—-]', '', kol[0].nyers.strip()[len('| Meghatározás'):]):
         ki.append(talalat('MEGHATAROZAS', BUKAS, kol[0].n if kol else 1, '', 'a Kolofonban nincs „Meghatározás” sor értékkel'))
     return ki
@@ -853,7 +917,7 @@ def ell_szakasz_hiv(sorok):
 def ell_angol(sorok):
     ki = []
     for s in sorok:
-        if not s.olvasoi or s.szakasz.startswith(IRODALOM):
+        if not s.olvasoi or (s.az == IRODALOM and not KIVETEL_NELKUL):
             continue
         t = kod_nelkul(s.szoveg)
         m = ANGOL_SZO.search(t)
@@ -861,7 +925,7 @@ def ell_angol(sorok):
             ki.append(talalat('ANGOL', BUKAS, s.n, kornyezet(t, m), 'angol maradék / zsargon: ' + m.group(0),
                               m.group(0).lower()))
         fsz = ANGOL_FUNKCIO.findall(t)
-        if len(fsz) >= ANGOL_SOR_MIN:
+        if len(fsz) >= ANGOL_SOR_MIN and s.az not in ANGOL_SOR_FORRASBLOKK:
             ki.append(talalat('ANGOL_SOR', FIGY, s.n, t[:140], '%d angol funkciószó (%s)' % (
                 len(fsz), ', '.join(sorted(set(fsz))))))
     return ki
@@ -949,7 +1013,7 @@ def ell_atiras(sorok):
         if len(ekezet_nelkul(k)) >= 4 and k != ekezet_nelkul(k):
             ismert.setdefault(ekezet_nelkul(k), set()).add(k)
     for s in sorok:
-        if s.fajta in ('komment', 'kod', 'ures', 'karoli') or s.szakasz.startswith(KIZART_SZAKASZ):
+        if s.fajta in ('komment', 'kod', 'ures', 'karoli') or s.az in KIZART_SZAKASZ:
             continue  # a Károli-vers alakja („Seol”) nem a lap kiejtése
         if s.alszakasz.startswith('Háttér: rokon nyelvek'):
             continue  # F182 (A22): a rokon nyelvi alak (arab, arámi) más szó, saját kiejtéssel; nem a héber szó változata
@@ -980,12 +1044,12 @@ def ell_konyv(sorok):
     for s in sorok:
         if not s.olvasoi and s.fajta != 'dolt':
             continue
-        if s.szakasz.startswith(KIZART_SZAKASZ):
+        if s.az in KIZART_SZAKASZ:
             continue
         t = kod_nelkul(s.szoveg)
         # F183 (K67f): a szakirodalom bibliográfiai címe az eredeti alakjában áll (pl. „(Gen 6:5–9:17)”), nem olvasói
         # igehely-hivatkozás; a 12. Irodalom „Szakirodalom” listájának DOI-s sorai kivételek
-        if s.szakasz.startswith('12. Irodalom') and 'DOI: 10.' in t:
+        if s.az == IRODALOM and KIVETEL_NELKUL and 'DOI: 10.' in t:
             continue
         for m in KONYV_RX.finditer(t):
             if m.group(1) not in hu and not SZOTAR_ALAK.search(t[max(0, m.start() - 20):m.start()]):
@@ -997,7 +1061,7 @@ def ell_konyv(sorok):
 def ell_bdb(sorok):
     ki = []
     for s in sorok:
-        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.szakasz.startswith(KIZART_SZAKASZ):
+        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.az in KIZART_SZAKASZ:
             continue
         t = kod_nelkul(s.szoveg)
         for rx, nev in BDB_JEL:
@@ -1010,7 +1074,7 @@ def ell_bdb(sorok):
                     ki.append(zarojel_talalat(s, r))
                     break
     for s, b in bekezdesek(sorok):
-        if not s.szakasz.startswith(KIZART_SZAKASZ) and zarojel_nyitva(kod_nelkul(b)):
+        if s.az not in KIZART_SZAKASZ and zarojel_nyitva(kod_nelkul(b)):
             ki.append(zarojel_talalat(s, kod_nelkul(b)))
     return ki
 
@@ -1021,15 +1085,15 @@ def zarojel_nyitva(r):
 
 def zarojel_talalat(s, r):
     i = r.rfind('(')
-    szotar = s.szakasz.startswith(SZOTARI_SZAKASZ)
+    szotar = s.az == SZOTARI_SZAKASZ
     return talalat('ZAROJEL', BUKAS if szotar else FIGY, s.n, r[max(0, i - 60):i + 60], 'nyitva maradt zárójel')
 
 
-def elso_tabla(sorok, szakasz_kezd):
-    """Az adott szakasz első táblája: (fejléc-cellák, [(sor, cellák)])."""
+def elso_tabla(sorok, szakasz):
+    """Az adott azonosítójú szakasz első táblája: (fejléc-cellák, [(sor, cellák)])."""
     fej, ki = None, []
     for s in sorok:
-        if not s.szakasz.startswith(szakasz_kezd):
+        if s.az != szakasz:
             if fej:
                 break
             continue
@@ -1065,7 +1129,7 @@ def blokkok_1a(sorok):
     """[(igehely, sor, Károli-vers, [prózasorok])] az 1/a részből."""
     ki, akt = [], None
     for s in sorok:
-        if not s.alszakasz.startswith('1/a') and not s.szakasz.startswith('1/a'):
+        if s.alaz != IGEHELY_SZOVEG and s.az != IGEHELY_SZOVEG:
             if akt:
                 ki.append(akt)
                 akt = None
@@ -1161,7 +1225,7 @@ def elofordulas_szamok(sorok):
 
 def lxx_osszesites(sorok):
     for s in sorok:
-        if s.szakasz.startswith('3. LXX') and 'Összesítés:' in s.szoveg:
+        if s.az == LXX_SZAKASZ and 'Összesítés:' in s.szoveg:
             return {k.strip(): int(v) for k, v in re.findall(r'([\wáéíóöőúüű -]+)=(\d+)', s.szoveg)}
     return None
 
@@ -1181,7 +1245,7 @@ def ell_kivonat(sorok):
     ki = []
     szam = r'(\d+|%s)' % '|'.join(sorted((re.escape(k) for k in SZAMNEV), key=len, reverse=True))
     for s in sorok:
-        if not s.szakasz.startswith('Kivonat') or s.fajta != 'proza' or s.nyers.rstrip().endswith('<!-- olvasói -->'):
+        if s.az != 'kivonat' or s.fajta != 'proza' or s.nyers.rstrip().endswith('<!-- olvasói -->'):
             continue
         for mondat in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ„])', s.szoveg):
             lxx_m = re.search(r'Septuaginta|LXX|görög fordítás', mondat)
@@ -1190,6 +1254,10 @@ def ell_kivonat(sorok):
                 if n is None:
                     continue
                 fonev = m.group(0).lower()
+                # a versszám nem helyszám: az 1. tábla helyeket számol, egy hely több verset is átfoghat („56 versben”,
+                # „három vers”, „három ószövetségi vers”), ezért a versre szóló darabszám nem vethető össze vele
+                if 'vers' in fonev or re.match(r'\s*vers', mondat[m.end():], re.I):
+                    continue
                 # a testamentum: a darabszó saját jelzője, vagy a mondatban előtte álló utolsó testamentum-szó
                 # csak a főnév („az Újszövetségben”); a jelzői „újszövetségi folytatás” nem szűkít
                 elotte = re.findall(r'Újszövetség(?!i)|Ószövetség(?!i)', mondat[:m.start()])
@@ -1215,12 +1283,14 @@ def ell_kivonat(sorok):
     return ki
 
 
-KOLOFON_KOTELEZO = ('Kiadás', 'Próza modellje')
+# Kötelező Kolofon-sorok: az első név a mai (a sablontábla `kolofon.mezo.*` sora), a többi a régi és a befagyasztott
+# lapoké. A 218c 1. gyökere (sablon_dontes_v2) a `kolofon.mezo.proza_modell` sort átírta.
+KOLOFON_KOTELEZO = (('Kiadás',), ('A szöveg készítéséhez használt modell', 'Próza modellje'))
 KOLOFON_NEM_URES = ('Státusz', 'Kereszthivatkozás-napló', 'Sablon-megfelelőség', 'Forrás-study')
 
 
 def ell_kolofon(sorok):
-    kol = [s for s in sorok if s.szakasz.startswith('Kolofon')]
+    kol = [s for s in sorok if s.az == 'kolofon']
     if not kol:
         return [talalat('KOLOFON', BUKAS, 0, '', 'a lapon nincs Kolofon')]
     mezok = {}
@@ -1230,9 +1300,9 @@ def ell_kolofon(sorok):
             if len(c) >= 2:
                 mezok.setdefault(c[0], (s.n, c[1]))
     ki = []
-    for k in KOLOFON_KOTELEZO:
-        if k not in mezok:
-            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % k))
+    for nevek in KOLOFON_KOTELEZO:
+        if not any(k in mezok for k in nevek):
+            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % nevek[0]))
     if not any('Változásjegyzék' in s.szoveg for s in kol):
         ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs Változásjegyzék'))
     for k in KOLOFON_NEM_URES:
@@ -1248,7 +1318,7 @@ HIANYJEL_RX = re.compile(r'\*\((nincs [^)]*)\)\*|nincs a szakasztáblában')
 def ell_hianyjel(sorok):
     ki = []
     for s in sorok:
-        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.szakasz.startswith(KIZART_SZAKASZ):
+        if s.fajta in ('komment', 'kod', 'ures', 'proveniencia') or s.az in KIZART_SZAKASZ:
             continue
         for m in HIANYJEL_RX.finditer(s.szoveg):
             ki.append(talalat('HIANYJEL', FIGY, s.n, kornyezet(s.szoveg, m, 30),
@@ -1262,16 +1332,16 @@ SZINT_ALATT_RX = re.compile(r'ennél a motívumnál még nincs|nem futott|üres 
 SZINT_ARANY = 0.25      # a szakasz szószáma az arany lap azonos szakaszáénak ennyi része alatt: figyelmeztetés
 SZINT_MIN_ARANY = 150   # csak az arany lapon legalább ennyi szavas szakaszokat mérjük
 # csak az értelmező (kézi) és a kapcsolati szakaszokat: az 1., 1/b., 2–4. hossza az előfordulások számával arányos
-SZINT_SZAKASZ = ('5. Kapcsolatok', '5/b.', '6. Értelmezés', '6/b.', '7. Módszertan',
-                 '7. Kapcsolatok', '8. Kapcsolódó', '9. Értelmezés', '10. Alkalmazás', '11. Módszertan',
-                 '10. Módszertan', '10. Értelmezés')   # F182 (A21); F183: a 9. a Hatástörténet, az Értelmezés a 10.
+# F182 (A21): a kézi prózás szakaszok; F241.3: a lapmodell azonosítójával, így a régi és az új szakaszrend azonos
+# szakaszát veti össze az arany lappal (a szám szerint a két szerkezet nem volt összevethető)
+SZINT_SZAKASZ = ('kapcsolatok', 'kapcsolodo', 'ertelmezes', 'alkalmazas', 'modszertan')
 
 
 def szakasz_szoszam(sorok):
     ki = {}
     for s in sorok:
         if s.fajta in ('proza', 'tabla', 'dolt', 'karoli', 'labjegyzet') and s.szakasz:
-            kulcs = re.sub(r'\s*\*\(.*\)\*\s*$', '', s.szakasz)
+            kulcs = s.az or re.sub(r'\s*\*\(.*\)\*\s*$', '', s.szakasz)
             ki[kulcs] = ki.get(kulcs, 0) + len(s.szoveg.split())
     return ki
 
@@ -1290,9 +1360,9 @@ def ell_szint(sorok, arany_szoszam=None):
         elso = {}
         for s in sorok:
             if s.fajta == 'cim' and s.szoveg.startswith('## '):
-                elso.setdefault(re.sub(r'\s*\*\(.*\)\*\s*$', '', s.szakasz), s.n)
+                elso.setdefault(s.az or re.sub(r'\s*\*\(.*\)\*\s*$', '', s.szakasz), s.n)
         for k, a in arany_szoszam.items():
-            if a < SZINT_MIN_ARANY or not k.startswith(SZINT_SZAKASZ) or k not in elso:
+            if a < SZINT_MIN_ARANY or k not in SZINT_SZAKASZ or k not in elso:
                 continue
             if sajat.get(k, 0) < SZINT_ARANY * a:
                 ki.append(talalat('SZINT_ALATT', FIGY, elso[k], k, 'a szakasz %d szó, az arany lapon %d (< %d%%)' % (
@@ -1462,7 +1532,7 @@ def ell_visszhang(sorok):
                 if szo and _niqqud_nelkul(szo[0]) in vh_nem_azonositott():
                     ki.append(talalat('VISSZHANG', BUKAS, s.n, t, 'V3 „nincs rokon nyelvi adat”, holott a BDB-szócikk '
                                                                   'nem azonosított (nem azonosítható ≠ nincs)'))
-        elif s.alszakasz.startswith('4.11.') and len(c) == 5 and c[0] != 'Lánc-szó · versek' \
+        elif s.alszakasz.startswith(('4.11.', 'Ókori fordítások: Ószövetség')) and len(c) == 5 and c[0] != 'Lánc-szó · versek' \
                 and not set(c[0]) <= set('-: '):
             mit = c[4]
             for i, nev in VH_FORDITASOK:
@@ -1639,8 +1709,10 @@ def arany_szoszam():
 # látható szöveg olvasói mintái. A szkript heurisztikus; az álpozitívok szűrése: a link célja (`](#…)`), a „Forrás:”
 # sor és jegyzet, az Irodalom szakasz (forrásnév-felsorolás), a BDB saját szövegének héber szó utáni „,;” jele, a négy
 # szónál rövidebb cella (szótári glossza: „gonosz/kár: gonosz”).
-MINTA_SZAKSZO = ('fölérendelt fogalom', 'invokáló szerkezet', 'gerinc', 'token', 'kutatói hozzárendelés',
-                 'Szövegigazolás nélkül', 'proveniencia', 'jelölt')
+# a szakszó-lista egy helyen áll (F241.5b, D15, D17): a lapgen szókincs-kapuja a forrásnál ugyanezt méri; a tiltólista
+# csak a magyarázatlan belső eljárásra utaló szavakat tartja (D17 (1)), egy fogalom második neve névazonossági hiba (D17 (2))
+from lapgen import szokincs as _szokincs  # noqa: E402
+from lapgen.szokincs import SZAKSZO as MINTA_SZAKSZO  # noqa: E402
 MINTA_SZAKSZO_RX = re.compile(r'(?<!\w)(?:%s)' % '|'.join(re.escape(x) for x in MINTA_SZAKSZO), re.I)
 MINTA_FORRASNEV_RX = re.compile(r'\((?:a BDB-szótár|a STEPBible[^)]*\)?|TAHOT|TAGNT|a Thayer[^)]*)\)\s*[,;]')
 MINTA_BELSO_RX = re.compile(r'\b[a-z]+_[a-z_]+\b|:,|\(,|,;|\bN-F\d|\bDT-?F?\d|\bF\d{2,3}\b|#\d{2,3}\b')
@@ -1659,7 +1731,7 @@ def ell_minta(szoveg):
         if kod:
             continue
         if s.startswith('## '):
-            szakasz = s[3:].strip()
+            szakasz = szakasz_az(s[3:].strip()) or s[3:].strip()
         t = re.sub(r'<[^>]+>', '', s)
         t = re.sub(r'\]\([^)]*\)', ']', t)                     # a link célja nem olvasói szöveg
         mj = re.match(r'- <span class="lj-szam" id="j-[\d-]+">[\d.]+</span>(.*)', s)
@@ -1674,7 +1746,7 @@ def ell_minta(szoveg):
                 if m and SZKZ.cimke_ismetles(m.group(1), m.group(2)):
                     ki.append(talalat('MINTA', BUKAS, n, c2[:120], 'címke-ismétlés a cellában'))
         forras_sor = re.match(r'^\W*(?:Forrás|forrás)\s*:', jegyzet if jegyzet is not None else t)
-        if not forras_sor and not szakasz.startswith('12. Irodalom'):
+        if not forras_sor and szakasz != IRODALOM:
             for m in MINTA_FORRASNEV_RX.finditer(t):
                 ki.append(talalat('MINTA', BUKAS, n, kornyezet(t, m), 'forrásnév zárójelben a mondat közepén'))
         for m in MINTA_BELSO_RX.finditer(t):
@@ -1683,6 +1755,9 @@ def ell_minta(szoveg):
             ki.append(talalat('MINTA', BUKAS, n, kornyezet(t, m), 'belső név vagy tört írásjel: ' + m.group(0)))
         for m in MINTA_SZAKSZO_RX.finditer(t):
             ki.append(talalat('MINTA', BUKAS, n, kornyezet(t, m), 'szakszó: ' + m.group(0)))
+        for m in _szokincs.MASODIK_RX.finditer(t):
+            ki.append(talalat('MINTA', BUKAS, n, kornyezet(t, m), 'egy fogalom második neve: %s (a lapon: %s)'
+                              % (m.group(0), _szokincs.bevezetett(m.group(0)))))
     for n, sz, jt in jegyzetek:
         mag = re.sub(r'^(?:Forrás|Szövegigazolás nélkül|A héber szöveg \(TAHOT\) igazolja)[:;.]?\s*', '', jt).strip(' .')
         kulcs = re.findall(r'\d?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]*\.? ?\d+:\d+', mag)
@@ -1691,17 +1766,25 @@ def ell_minta(szoveg):
     return ki
 
 
-def lap_meres(szoveg, kh=True, atvett=True, arany=True):
-    """Egy lap szövegének mérése: (találatok, megjegyzések). Az új szerkezetű lapon kivétel nélkül (F178.4)."""
-    global KIVETEL_NELKUL, KIZART_SZAKASZ
+def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
+    """Egy lap szövegének mérése: (találatok, megjegyzések). Az új szerkezetű lapon kivétel nélkül (F178.4).
+    `mentes`: a lapgen kész lapjának fajta-térképéből (sorszám, hely) → igaz, ha a névelő-kapu nem méri (D16 (c));
+    a lapgen-lapon `lapgen.nevelo.mentes_fv(kesz_sorok)`."""
+    global KIVETEL_NELKUL, KIZART_SZAKASZ, _NEVELO_MENTES, _SAJAT_FEJLECBOL
     KIVETEL_NELKUL = bool(UJ_SZERKEZET_RX.search(szoveg))
+    fejlec = SAJAT_ID_FEJLEC_RX.search(szoveg)
+    _SAJAT_FEJLECBOL = fejlec.group(1) if fejlec else None
     KIZART_SZAKASZ = () if KIVETEL_NELKUL else KIZART_SZAKASZ_REGI
     sorok = tagol(szoveg)
     ki = []
-    for f in ELLENORZESEK:
-        if f is ell_kh and not kh:
-            continue
-        ki += f(sorok)
+    _NEVELO_MENTES = mentes
+    try:
+        for f in ELLENORZESEK:
+            if f is ell_kh and not kh:
+                continue
+            ki += f(sorok)
+    finally:
+        _NEVELO_MENTES = None
     ki += ell_szint(sorok, arany_szoszam() if arany else None)
     if KIVETEL_NELKUL:
         import tablajegyzet as TJ

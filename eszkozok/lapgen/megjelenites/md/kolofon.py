@@ -46,7 +46,8 @@ def _szerzoseg(ny, m):
             else:
                 kezdet = ny.s('kolofon.szerzoseg.kezi', resek=resek)
             torzs = ny.s('kolofon.szerzoseg.kiadott', kezdet=kezdet,
-                         jovahagyas=ny.s('kolofon.jovahagyas.korabbi', datum=m.jovahagyas))
+                         jovahagyas=(ny.s('kolofon.jovahagyas.friss') if m.kiadas   # a kapu igazolta
+                                     else ny.s('kolofon.jovahagyas.korabbi', datum=m.jovahagyas)))
     return ny.s('kolofon.szerzoseg', torzs=torzs)
 
 
@@ -159,7 +160,10 @@ def _megjelolesek(iro, ny, m):
             iro.sor(ny.s('kolofon.megjeloles', szoveg=mj.szoveg))
         else:
             kulcs = ny.kulcs('kolofon.megjeloles', mj.sablon.value)
-            parameterek = {'cimke': mj.cimke} if 'cimke' in ny.s.sor(kulcs).parameterek else {}
+            # D20 (1): a saját mondat a leltár előírt szövegét hordozza; a sablonsor `{megjeloles}` nélkül nem állhat
+            parameterek = {'megjeloles': mj.szoveg}
+            if 'cimke' in ny.s.sor(kulcs).parameterek:
+                parameterek['cimke'] = mj.cimke
             iro.sor(ny.s(kulcs, **parameterek))
         iro.ures()
 

@@ -189,6 +189,9 @@ ARANY = os.path.join(GYOKER, 'adat', 'thayer_aranyminta.tsv')
 # javítva (naplok/F203_jelentes.md).
 NEM_JAVITOTT = {'K3', 'K4', 'K1e', 'K5'}
 NEM_JAVITOTT_SOR = {'U014'}
+# F07 A10 (b): G1473 — az egyedüli `I.` az angol „I” glossza, nem romai fej (bont.py angol_en_glossza): a seed-201 T127 (Luk 1:43)
+# útvonala `I/2/-` helyett `-/2/-`; a kézi aranyminta-tábla érintetlen, a mai elvárás itt áll
+ARANY_FELULIR = {'T127': '-/2/-'}
 
 
 def arany():
@@ -250,7 +253,7 @@ class Aranyminta(unittest.TestCase):
             s = self.sor(r)
             if '%s %s:%s' % (s['konyv'], s['fejezet'], s['vers']) != r['arany_konyv_vers']:
                 rossz.append((r['azon'], 'könyv/vers'))
-            if r['osztaly'] not in NEM_JAVITOTT and r['azon'] not in NEM_JAVITOTT_SOR and jp(s['utvonal']) != r['arany_utvonal']:
+            if r['osztaly'] not in NEM_JAVITOTT and r['azon'] not in NEM_JAVITOTT_SOR and jp(s['utvonal']) != ARANY_FELULIR.get(r['azon'], r['arany_utvonal']):
                 rossz.append((r['azon'], s['utvonal'], r['arany_utvonal']))
         self.assertEqual(rossz, [])
 

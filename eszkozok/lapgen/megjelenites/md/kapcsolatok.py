@@ -144,7 +144,8 @@ def olvasoi_kapcsolodo(ny, m):
         if m.nyitott_ossz:
             return ny.s('s8.olvasoi.nincs.nyitott', nyitott=m.nyitott_ossz)
         return ny.s('s8.olvasoi.nincs')
-    motivumok = tuple(ny.s('s8.motivum_db', motivum=mot, n=db) for mot, db in m.motivumok)
+    nevek = dict(m.nevek)
+    motivumok = tuple(ny.s('s8.motivum_db', motivum=nevek[mot], n=db) for mot, db in m.motivumok)
     if len(m.tipusok) == 1:
         tipus = ny.s('s8.tipus.mind', tipus=ny.nev(_MK_TIPUS, m.tipusok[0]))
     else:
@@ -169,7 +170,7 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
         iro.tabla_sor(tuple(ny.s(k) for k in _MK_FEJLEC))
         iro.tabla_elvalaszto(len(_MK_FEJLEC))
         for s in m.sorok:
-            link = (LINK_NYIT, ny.s('s8.motivum', motivum=s.masik), lap_link_zar(s.masik, konfig.NEZET_TUDOMANYOS))
+            link = (LINK_NYIT, ny.s('s8.motivum', nev=s.masik_nev), lap_link_zar(s.masik, konfig.NEZET_TUDOMANYOS))
             iro.tabla_sor((link, ny.s('s7.hely', hely=s.itt), ny.s('s7.hely', hely=s.ott), _nev(ny, _MK_TIPUS, s.tipus),
                            _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes),
                            _vagy_jel(ny, s.indok)))
@@ -178,7 +179,7 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
     iro.ures()
     if m.nyitott:
         iro.sor(ny.s('s8.nyitott', n=m.nyitott_ossz,
-                     elemek=tuple(ny.s('s8.nyitott.elem', motivum=mot, n=db) for mot, db in m.nyitott)))
+                     elemek=tuple(ny.s('s8.nyitott.elem', motivum=dict(m.nevek)[mot], n=db) for mot, db in m.nyitott)))
         iro.ures()
     iro.sor(ny.s('s8.forras'), prov('eredeti: *Proveniencia: `scope=id:{} | forras={} | {}`*', keret.motivum,
                                      prov_fuz('+', forrasok.lista), keret.ts))

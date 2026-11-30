@@ -9,6 +9,10 @@ Mit ellenőriz:
    mellett) is összevetődik a táblával: ha az új generátor olyan fájlt olvasott, amely nincs a táblában,
    vagy más tartalommal olvasta, a mérés megáll. Kivétel a `HASH_OR_KIVETEL` (a B51, N240): a lapon használt
    része a szakasz-diffben mérődik.
+   **Szünet (a 218c gyökérjavítása, a szerkesztő szava).** A `naplok/F218_hash_szunet.tsv` soronként egy útvonalat
+   és az okát nevezi meg: ennek a sornak az eltérése a hash-őrben nem HIBA, hanem kiírt SZÜNET. Csak a hash-őrre
+   (push előtti kapu, CI) hat; a regresszió futtatása (`meres`) és az olvasási napló összevetése ettől függetlenül
+   megáll. A tábla a 218c végén kiürül, a hash-sorok okonként frissülnek.
 2. **Szakasz-diff.** A lap a 2. szintű címsoroknál szakaszokra bomlik; az új lap minden szakasza
    soronként összevetődik a referencia azonos című szakaszával. `--teljes` nélkül a hiányzó szakasz
    „nincs kész” (részleges lap), `--teljes` mellett BUKÁS.
@@ -20,10 +24,15 @@ Mit ellenőriz:
    (`naplok/F218_elteres_engedely.tsv`); az engedélysor tényleges darabszáma egyezzen az elvárttal.
    A fel nem használt és a túlhasznált engedélysor is BUKÁS.
 
-Az engedélyfájl oszlopai: `id` · `fajl` · `szakasz` · `mechanizmus` · `kotes` (`sor` | `minta`) · `regi` · `uj`
-· `elvart_db` · `ok`. `sor` kötésnél a `regi` és az `uj` a sor sha256-ának első 16 jegye (`-`: nincs ilyen
+Az engedélyfájl oszlopai: `id` · `fajl` · `szakasz` · `mechanizmus` · `kotes` (`sor` | `minta` | `ok`) · `regi` ·
+`uj` · `elvart_db` · `ok`. `sor` kötésnél a `regi` és az `uj` a sor sha256-ának első 16 jegye (`-`: nincs ilyen
 oldal, azaz tiszta beszúrás vagy törlés); `minta` kötésnél a `regi` reguláris kifejezés, az `uj` a csere:
 a diff-sor akkor illik, ha a minta illik a régi sorra, és a cserével épp az új sort adja.
+`ok` kötés (D19, a szerkesztő 2026-11-24): egy szándékos eltérés egy sorban, okonként (az `ok` mezőben a döntés vagy
+a tétel azonosítója), soronkénti engedély nélkül. A `regi` és az `uj` oldalanként: `*` bármi (a sor állhat vagy
+hiányozhat), `-` nincs ilyen oldal, egyéb reguláris kifejezés, amelynek az adott oldal sorára illenie kell. Az `ok`
+sor csak arra a diff-sorra illik, amelyre `sor` vagy `minta` kötésű sor nem; a nem okhoz kötött eltérést a pontos
+darabszám (`elvart_db`) és a szakasz jelzi.
 
 Kilépési kód: 0 rendben, 1 BUKÁS, 2 a mérce nem futtatható (hash-őr, hiányzó fájl).
 """
@@ -56,6 +65,11 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
+# A hash-őr szünettáblája (a 218c gyökérjavítása idejére; a szerkesztő 2026-11-24: „mérci kikapcsolhatok”,
+# 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Egy sor: a referencia-tábla egy útvonala
+# és a szünet oka. A hiányzó vagy üres tábla a teljes hash-őrt jelenti.
+SZUNET_TSV = 'naplok/F218_hash_szunet.tsv'
+SZUNET_OSZLOPOK = ('utvonal', 'ok')
 
 
 class MerceHiba(Exception):
@@ -80,14 +94,45 @@ def _tsv(utvonal, oszlopok):
     return ki
 
 
+def tsv_sorok(utvonal, oszlopok):
+    """A mérce egy naplótáblája sorszótárakként (a fejléc kötelezően `oszlopok`; eltérésnél MerceHiba). A modulon
+    kívüli hívók (a hash-őr) ezt hívják, nem a belső `_tsv`-t (GK-02)."""
+    return _tsv(utvonal, oszlopok)
+
+
 def sor_hash(sor):
     return hashlib.sha256(sor.encode('utf-8')).hexdigest()[:16]
 
 
+def hash_szunet(gyoker=GYOKER):
+    """A szünettábla: útvonal → ok. Hiányzó tábla: üres szótár. Üres ok vagy kétszer álló útvonal MerceHiba."""
+    ut = os.path.join(gyoker, *SZUNET_TSV.split('/'))
+    if not os.path.isfile(ut):
+        return {}
+    ki = {}
+    for sor in _tsv(ut, SZUNET_OSZLOPOK):
+        if not sor['ok'].strip():
+            raise MerceHiba('%s: a szünetsor oka üres (%s)' % (SZUNET_TSV, sor['utvonal']))
+        if sor['utvonal'] in ki:
+            raise MerceHiba('%s: az útvonal kétszer áll (%s)' % (SZUNET_TSV, sor['utvonal']))
+        ki[sor['utvonal']] = sor['ok']
+    return ki
+
+
 def hash_or(gyoker=GYOKER):
     """A referencia és a mérce bemeneteinek hash-ellenőrzése. Eltérésnél MerceHiba a fájlok listájával."""
-    elteres = []
+    return hash_or_reszletes(gyoker)[0]
+
+
+def hash_or_reszletes(gyoker=GYOKER):
+    """Mint a `hash_or`, de a szünettábla szerint eltérő sorokat is visszaadja: (egyező sorok száma,
+    [(b_id, útvonal, ok)]). A szünettáblában álló, de a referenciában nem szereplő útvonal MerceHiba."""
+    elteres, szunetelo = [], []
+    szunet = hash_szunet(gyoker)
     sorok = _tsv(os.path.join(gyoker, *REFERENCIA_TSV.split('/')), REFERENCIA_OSZLOPOK)
+    ismeretlen = sorted(set(szunet) - {s['utvonal'] for s in sorok})
+    if ismeretlen:
+        raise MerceHiba('%s: a referencia-táblában nem álló útvonal: %s' % (SZUNET_TSV, '; '.join(ismeretlen)))
     for sor in sorok:
         if sor['b_id'] in HASH_OR_KIVETEL:
             raise MerceHiba('a referencia-táblában a hash-őr kivétele áll (%s %s): a sor törlendő (N240)'
@@ -97,10 +142,13 @@ def hash_or(gyoker=GYOKER):
             elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
             continue
         if hashlib.sha256(_olvas(teljes)).hexdigest() != sor['sha256']:
-            elteres.append('%s %s' % (sor['b_id'], sor['utvonal']))
+            if sor['utvonal'] in szunet:
+                szunetelo.append((sor['b_id'], sor['utvonal'], szunet[sor['utvonal']]))
+            else:
+                elteres.append('%s %s' % (sor['b_id'], sor['utvonal']))
     if elteres:
         raise MerceHiba('a mérce bemenete megváltozott: ' + '; '.join(elteres))
-    return len(sorok)
+    return len(sorok) - len(szunetelo), szunetelo
 
 
 def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):
@@ -178,6 +226,18 @@ def sor_diff(regi, uj):
     return ki
 
 
+OK_KOTES = 'ok'
+
+
+def _oldal_illik(minta, sor):
+    """Az `ok` kötés egy oldala: `*` bármi, `-` nincs ilyen oldal, egyéb reguláris kifejezés a sorra."""
+    if minta == '*':
+        return True
+    if minta == '-':
+        return sor is None
+    return sor is not None and bool(re.search(minta, sor))
+
+
 def _illik(engedely, regi, uj):
     if engedely['kotes'] == 'sor':
         return (engedely['regi'] == (sor_hash(regi) if regi is not None else '-')
@@ -187,6 +247,8 @@ def _illik(engedely, regi, uj):
             return False
         minta = re.compile(engedely['regi'])
         return bool(minta.search(regi)) and minta.sub(engedely['uj'], regi) == uj
+    if engedely['kotes'] == OK_KOTES:
+        return _oldal_illik(engedely['regi'], regi) and _oldal_illik(engedely['uj'], uj)
     raise MerceHiba('ismeretlen kötés az engedélyfájlban: %r (%s)' % (engedely['kotes'], engedely['id']))
 
 
@@ -217,8 +279,10 @@ def osszevet(fajl, referencia_szoveg, uj_szoveg, engedelyek, teljes=False):
         diff = sor_diff(regi_sorok, uj[cim])
         kint = 0
         for regi_sor, uj_sor in diff:
-            illok = [e for e in engedelyek
-                     if e['fajl'] == fajl and e['szakasz'] in (cim, '*') and _illik(e, regi_sor, uj_sor)]
+            jeloltek = [e for e in engedelyek
+                        if e['fajl'] == fajl and e['szakasz'] in (cim, '*') and _illik(e, regi_sor, uj_sor)]
+            # a soronkénti (`sor`, `minta`) kötés előbb; az okonkénti (`ok`) csak a többire (D19)
+            illok = [e for e in jeloltek if e['kotes'] != OK_KOTES] or jeloltek
             if len(illok) == 1:
                 hasznalat[illok[0]['id']] += 1
             else:

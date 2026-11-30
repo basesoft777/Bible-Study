@@ -75,13 +75,15 @@ SIGLA_MINDIG_SZURT = {'sigla_tapadt', 'sigla_lista'}
 # F99 M2 (felhasználó, 2026-10-15, seed-100 M006, M064, M079): a BDB forrásszövegének hibás igehelye. A tábla a forrás szövegét rögzíti
 # (könyv, vers, jelentéspont változatlan), az okkód `forras_hiba`; nem szűrt. Kulcs: (Strong, poz); érték: a forrással igazolt ok (kézi,
 # a felhasználó döntése; a vak ellenőr megjegyzése a TAHOT-tal egyezik).
+# F240.L8 (2026-11-30): a TSV-be írt „[…]” jelölő (a kiesett arab/etióp/szír szó helye) a pozíciókat eltolta; a H1802, H3051,
+# H7804 és a lenti H7585 kulcsa az új `poz`. A general() megáll, ha egy kézi kulcs nem talál sort (a csúszás nem lehet néma).
 FORRAS_HIBA = {
     ('H5591', 422): 'Joel 1:4, 12 — a סַעַר a Jón 1:4, 12-ben áll (könyvnév-hiba a forrásban)',
     ('H7913', 185): 'Psa 9:8 — a שְׁכֵחֵי אֱלֹהִים a Zsolt 9:18-ban áll (számhiba a forrásban)',
-    ('H3051', 2292): 'Ezra 7:4, 6 — a יְהִיב Pe`il-alak a Dán 7:4, 6-ban áll (könyvnév-hiba a forrásban)',
+    ('H3051', 2298): 'Ezra 7:4, 6 — a יְהִיב Pe`il-alak a Dán 7:4, 6-ban áll (könyvnév-hiba a forrásban)',
     # seed-101 (felhasználó, 2026-10-15): M049, M121
-    ('H1802', 512): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
-    ('H7804', 532): 'Dan 3:13 — a שֵׁיזִב suffixumos alakja a Dán 3:15-ben áll (számhiba a forrásban; TAHOT)',
+    ('H1802', 519): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
+    ('H7804', 535): 'Dan 3:13 — a שֵׁיזִב suffixumos alakja a Dán 3:15-ben áll (számhiba a forrásban; TAHOT)',
 }
 # DT381 (a) (felhasználó, 2026-10-28): a `bdb_forras_javitas.tsv` (2.31) `hivatkozas_kezi` sorai a forrás létező, de hibás versét
 # javítják: a Strong `elofordulas`-adik olyan hivatkozása, amelynek fejezet:verse a `forras_alak`, a `javitott_alak` versére oldódik
@@ -115,7 +117,7 @@ SEFARIA_TABLA = os.path.join(REPO, 'adat', 'bdb_jp_sefaria.tsv')
 # (a hibaosztály: N-F185d). Kulcs: (Strong, poz); érték: (szakasz, rész, útvonal, indok idézettel). A sor okkódja `jp_kezi`, a
 # bizonyossága `biztos` (a pont kézzel, a forrás idézetével igazolt). Csak itt; a TSV-t kézzel nem szerkesztjük.
 JELENTESPONT_KEZI = {
-    ('H7585', 2802): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
+    ('H7585', 2805): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
                                        'Psa 16:10 (|| שַׁחַת q. v. …)” — a „b.” a sor közepén, félkövér nélkül, „27” után áll (a '
                                        'sorbelső fej szabálya írásjelet vár), a hely a 2.b-ben'),
     # F182 (2. fázis, 6. tétel; DT-F182f): a HAMART-001 lapján álló kétes pont (`ketes:jp_tanu_elter`), a forrással igazolva
@@ -259,10 +261,15 @@ def osszegzo_sorok(sorok):
 TABLA_JAVITASOK = {'osszegzo', 'egyenlo', 'torzsfej', 'egyes'}      # mérési kapcsoló (N212); alapból mind
 
 
+VART_TAV = 200   # F240 L5: ennél messzebb a várt pozíciótól a kurzor utáni találat gyanús (karakter)
+TAVOL_HATAR = 600  # F240 L5 (javítókör): ennél messzebb a választott hely a várttól: kétes illesztés (`jp_tavol`)
+
+
 class TablaPont:
     """Egy Strong táblaszövege és a hivatkozások leképezése rá."""
 
-    def __init__(self, sorok):
+    def __init__(self, sorok, en_hossz=None):
+        self.en_hossz = en_hossz               # F240 L5: az angol szócikk hossza (a várt táblapozícióhoz)
         self.darabok, self.fejek = [], []      # (kezdet, vég, sor, szakasz) ; (abszolút eltolás, útvonal, szakasz, rész)
         p, alcim, fo = 0, '', ''
         szoveg = []
@@ -361,9 +368,39 @@ class TablaPont:
                 self.utolso = m.start()
                 self.kurzor = m.end()
                 return m.start(), True
+        # F240 L5 (a tehóm „örvény · 5” esete): a tábla szövege (a nyers JSON) a hivatkozás könyvét néha másként írja
+        # („Isa 71:20” a „Psa 71:20” helyett); a csak előre kereső kurzor ilyenkor a szöveg egy későbbi, azonos
+        # hivatkozására ugrott (H8415: az 5. jelentés „Psa 71:20”-ára), és onnan minden további hivatkozás a beragadt
+        # pozíciót örökölte. Javítás: több előfordulás közül a várt pozícióhoz (az angol pozíció arányos képe) legközelebbi,
+        # ha a kurzor utáni első messze esik; nem talált hivatkozás a várt pozíciót kapja, nem a legutóbbi ugrást.
+        vart = int(h['poz'] * len(self.t) / self.en_hossz) if self.en_hossz and h.get('poz') is not None else None
         k = self.t.find(nyers, self.kurzor)
+        if vart is not None:
+            jeloltek, i = [], self.t.find(nyers)
+            while i >= 0:
+                jeloltek.append(i)
+                i = self.t.find(nyers, i + 1)
+            if jeloltek:
+                legjobb = min(jeloltek, key=lambda x: abs(x - vart))
+                if k < 0 or (abs(k - vart) > VART_TAV and abs(legjobb - vart) < abs(k - vart)):
+                    k = legjobb
+        if k < 0 and vart is not None:
+            # F240.L7 (javítókör): a tábla nyers szövege a hivatkozás könyvét néha másként írja, mint a javított forrás
+            # („Isa 4:3” a „Josh 4:3” helyett); ilyenkor a fejezet:vers a várt pozíció közelében is azonosít.
+            cv = re.search(r'\d+:\d+$', nyers)
+            if cv:
+                jelolt = [m.start() for m in re.finditer(r'(?<![\d:])%s(?![\d])' % re.escape(cv.group(0)), self.t)]
+                # a kurzor utáni előfordulás előnyben (ugyanaz a vers a szócikkben többször is állhat: fej és jelentés)
+                elore = [x for x in jelolt if x >= self.kurzor and abs(x - vart) <= VART_TAV]
+                if elore or jelolt:
+                    legjobb = min(elore or jelolt, key=lambda x: abs(x - vart))
+                    if abs(legjobb - vart) <= VART_TAV:
+                        k = legjobb
+                        nyers = cv.group(0)
         if k < 0:
-            return self.utolso, False
+            return (vart if vart is not None else self.utolso), False
+        # a választott hely messze esik a várttól: az illesztés gyanús (a sor `ketes:jp_tavol`), a 48. kapu méri
+        self.tavol = vart is not None and abs(k - vart) > TAVOL_HATAR
         self.kurzor = k + len(nyers)
         self.utolso = k
         return k, True
@@ -580,6 +617,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
     javitasok = kezi_hivatkozas_javitasok()
     tabla = tabla_betolt()
     sorok = []
+    hasznalt_kulcs = set()
     for strong in sorted(strongok if strongok is not None else en):
         szoveg = en[strong]
         r = B.szeletel(szoveg, lem.get(strong, ''))
@@ -591,7 +629,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
         csav = B.csoport_savok(szoveg, B.csoport_bont(r, 'en'))
         # DT-F99g (felhasználó, 2026-10-15): a kód-hash csak a fájl fejlécében áll; a sor a forrásra és a generátorra hivatkozik
         prov = 'scope=%s | forras=bdb_vers_jelentes.py (fejléc) | ts=%s' % (strong, ts)
-        tp = TablaPont(tabla.get(strong, []))
+        tp = TablaPont(tabla.get(strong, []), len(szoveg))
         for n, h in enumerate(hivatkozas_javit(strong, B.hivatkozasok(szoveg), javitasok.get(strong, [])), 1):
             # a szeletelő pontja: csak tanú (P2), a döntés a tábláé (DT-F185a)
             t_cimke, t_ut = B.jelentespont(h['poz'], savok, szsav)
@@ -599,6 +637,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
             if t_ut == '-/-':
                 tag = next((t for a, b, c, t in szsav if a <= h['poz'] < b), True)
                 t_ut = 'fej' if tag else 'tagolatlan'
+            tp.tavol = False
             tpoz, illeszt = tp.keres(h)
             szak, resz, ut, hatar = tp.pont(tpoz)
             if not tabla.get(strong):
@@ -611,7 +650,10 @@ def general(ts, strongok=None, sefaria_tanu=None):
                 ketes.append('jp_tanu_elter')
             elif hatar:
                 ketes.append('jp_hatar')
+            elif getattr(tp, 'tavol', False):
+                ketes.append('jp_tavol')
             kezi = JELENTESPONT_KEZI.get((strong, h['poz']))
+            hasznalt_kulcs.add((strong, h['poz']))
             if kezi:
                 szak, resz, ut = kezi[:3]
                 ketes = []
@@ -701,6 +743,9 @@ def general(ts, strongok=None, sefaria_tanu=None):
             sorok.append([strong, ','.join(bdb_id.get(strong, [])), str(n), str(h['poz']), h['nyers'], kmod, mt, kar, vmod,
                           szak, resz, ut, ok, '1' if szurt else '0', cs[3].rsplit('/', 1)[1] if cs else '', cs[5] if cs else '', prov,
                           ('ketes:' + ketes[0]) if ketes else 'biztos'])
+    hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
+    if strongok is None and hianyzo:
+        raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
     return sorok, modhash
 
 

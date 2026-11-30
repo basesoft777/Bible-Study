@@ -17,6 +17,7 @@ vagy
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -500,6 +501,48 @@ class E5CimAtszamozasTeszt(unittest.TestCase):
             ['## 3. Döntés (DT-F124a)'])
 
 
+class SzamkiosztasTorlesTeszt(unittest.TestCase):
+    """A szamkiosztas Action a beolvasztott kis fajlt torli (main-CI ketszer piros):
+    az E5 ezt nem nezi adatvesztesnek, az E27 a ket gyujtokonyvtarat ures allapotban is letezonek veszi;
+    a valodi, jeloletlen cimsor-torles tovabbra is talalat."""
+
+    def _git(self, gy, *arg):
+        subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
+                              + list(arg), cwd=gy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _e5(self, torolt_fajl, marad_fajl=None):
+        """Ket commit egy ideiglenes repoban: az elsoben mindket fajl, a masodikban `torolt_fajl` torlodik."""
+        with _IdeiglenesGyoker() as gy:
+            self._git(gy, 'init', '-q')
+            tartalom = '### 2026-11-23 (lezárt, N1)\n\n- tétel\n'
+            _ir(gy, torolt_fajl, tartalom)
+            if marad_fajl:
+                _ir(gy, marad_fajl, tartalom)
+            self._git(gy, 'add', '-A')
+            self._git(gy, 'commit', '-q', '-m', 'alap')
+            self._git(gy, 'rm', '-q', torolt_fajl)
+            self._git(gy, 'commit', '-q', '-m', 'szamkiosztas')
+            return SZ.e5_tartalomvesztes_or('HEAD~1', 'HEAD', 'szamkiosztas')
+
+    def test_beolvasztott_kis_fajl_torlese_nem_hiba(self):
+        self.assertEqual(self._e5('nyitott/uj/ag_x.md'), [])
+        self.assertEqual(self._e5('dontesek/uj/ag_x.md'), [])
+
+    def test_valodi_jeloletlen_cimsor_torles_tovabbra_hiba(self):
+        t = self._e5('DONTESEK_proba.md')
+        self.assertEqual(len(t), 1)
+        self.assertIn('jeloles nelkul', t[0].reszlet)
+
+    def test_nem_gyujtokonyvtar_alatti_torles_hiba(self):
+        self.assertEqual(len(self._e5('nyitott/masik/ag_x.md')), 1)
+
+    def test_gyujtokonyvtar_e27_ures_allapotban_letezik(self):
+        with _IdeiglenesGyoker():
+            self.assertTrue(SZ._e27_van_ut('dontesek/uj/'))
+            self.assertTrue(SZ._e27_van_ut('nyitott/uj'))
+            self.assertFalse(SZ._e27_van_ut('dontesek/masik/'))
+
+
 class D8DiffHatokorTeszt(unittest.TestCase):
     """D8: a HIBA csak a diff altal hozzaadott sorra vonatkozik, a fajl
     regi sorai csak JELENTES-t kapnak."""
@@ -955,7 +998,10 @@ class E27Teszt(unittest.TestCase):
             with _IdeiglenesGyoker() as gy:
                 self._fixture(gy, feladatok, extra)
                 FU.ROOT = gy
-                sys.argv = ['futtat.py', '--valtozott', 'FELADATOK.md', '--esemeny', 'push']
+                # F0.30: a változott fájl az ideiglenes gyökér alatti teljes útvonal, nem a cwd-relatív név: a
+                # futtat.py a ROOT-hoz relpath-ol, és a cwd (pl. E:) más meghajtón lehet, mint a temp-gyökér (C:)
+                # (`ValueError: path is on mount`)
+                sys.argv = ['futtat.py', '--valtozott', os.path.join(gy, 'FELADATOK.md'), '--esemeny', 'push']
                 if diff:
                     sys.argv += ['--diff-alap', 'A', '--diff-fej', 'B']
                 with contextlib.redirect_stdout(io.StringIO()):
@@ -2431,6 +2477,351 @@ class E28CsakTeszt(unittest.TestCase):
             SZ.E28_MARKER_CELOK = regi_celok
         self.assertEqual([t.fajl for t in talalatok], ['lexikon/B-001_TUDOMANYOS.md'])
         self.assertTrue(any('szűkítve' in j and 'kihagyva: A-001' in j for j in SZ.E28_JEGYZETEK), SZ.E28_JEGYZETEK)
+
+
+class E43Teszt(unittest.TestCase):
+    """E43: az U3 előfeltétele -- a próza (RÉS-blokk) nem előzheti meg az ellenőrzött visszhang-sort (TEREMT-001, #239)."""
+
+    FEJ_MF = 'motivum\tstrong\tellenorzes\n'
+    FEJ_TANU = 'motivum\tigehely\tellenorzes\n'
+    KIADASOK = '# kiadasok\nid\tkiadas\nHAMART-001\t1\n'
+    FORRAS_ELOTT = '# Cím\n\n<!-- RÉS-KEZDET: kivonat -->\nrégi\n<!-- RÉS-VÉGE: kivonat -->\n\n## Más\n'
+    FORRAS_UTAN = '# Cím\n\n<!-- RÉS-KEZDET: kivonat -->\núj próza\n<!-- RÉS-VÉGE: kivonat -->\n\n## Más\n'
+
+    def _git(self, gyoker, *a):
+        subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                              cwd=gyoker, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _iras(self, gyoker, relut, szoveg):
+        ut = os.path.join(gyoker, *relut.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def _repo(self, az, forras_utan, megfelelo_sor='', tanu_sor='', alap_forras=None):
+        """(gyoker, alap, fej): az alap a próza előtti állapot, a fej a próza + a megadott visszhang-sorok."""
+        gyoker = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gyoker, True)
+        self._git(gyoker, 'init', '-q')
+        self._iras(gyoker, 'adat/kiadasok.tsv', self.KIADASOK)
+        self._iras(gyoker, 'adat/visszhang_megfelelok.tsv', self.FEJ_MF)
+        self._iras(gyoker, 'adat/visszhang_tanuk.tsv', self.FEJ_TANU)
+        if alap_forras is not None:
+            self._iras(gyoker, 'motivumok/%s.md' % az, alap_forras)
+        self._git(gyoker, 'add', '-A')
+        self._git(gyoker, 'commit', '-q', '-m', 'alap')
+        alap = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=gyoker).decode().strip()
+        self._iras(gyoker, 'motivumok/%s.md' % az, forras_utan)
+        self._iras(gyoker, 'adat/visszhang_megfelelok.tsv', self.FEJ_MF + megfelelo_sor)
+        self._iras(gyoker, 'adat/visszhang_tanuk.tsv', self.FEJ_TANU + tanu_sor)
+        self._git(gyoker, 'add', '-A')
+        self._git(gyoker, 'commit', '-q', '-m', 'fej')
+        fej = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=gyoker).decode().strip()
+        return gyoker, alap, fej
+
+    def test_proza_ures_visszhanggal_hiba(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, alap_forras=self.FORRAS_ELOTT)
+        t = SZ.e43_u3_elofeltetel(alap, fej, root=gy)
+        self.assertEqual([(x.szabaly, x.szint, x.fajl) for x in t], [('E43', 'HIBA', 'motivumok/TEREMT-001.md')])
+        self.assertEqual(t[0].sor, 4)
+
+    def test_uj_fajl_proza_hiba(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN)
+        self.assertEqual(len(SZ.e43_u3_elofeltetel(alap, fej, root=gy)), 1)
+
+    def test_ellenorizetlen_sor_nem_eleg(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, megfelelo_sor='TEREMT-001\tH8415\t\n',
+                                   alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(len(SZ.e43_u3_elofeltetel(alap, fej, root=gy)), 1)
+
+    def test_mindket_tablaban_ellenorzott_sor_nincs_hiba(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, 'TEREMT-001\tH8415\tclaude-opus-5-5, kézi\n',
+                                   'TEREMT-001\t1Móz 1:2\tkézi\n', alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(SZ.e43_u3_elofeltetel(alap, fej, root=gy), [])
+
+    def test_csak_az_egyik_tabla_hiba(self):
+        for megf, tanu, hianyzik in (('TEREMT-001\tH8415\tkézi\n', '', 'visszhang_tanuk'),
+                                     ('', 'TEREMT-001\t1Móz 1:2\tkézi\n', 'visszhang_megfelelok')):
+            gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, megf, tanu, alap_forras=self.FORRAS_ELOTT)
+            t = SZ.e43_u3_elofeltetel(alap, fej, root=gy)
+            self.assertEqual(len(t), 1)
+            self.assertIn(hianyzik, t[0].reszlet)
+
+    def test_mas_motivum_visszhangja_nem_szamit(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, 'HAMART-001\tH0127\tkézi\n', alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(len(SZ.e43_u3_elofeltetel(alap, fej, root=gy)), 1)
+
+    def test_kiadott_motivum_javitasa_kivetel(self):
+        gy, alap, fej = self._repo('HAMART-001', self.FORRAS_UTAN, alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(SZ.e43_u3_elofeltetel(alap, fej, root=gy), [])
+
+    def test_res_kivuli_valtozas_nem_proza(self):
+        utan = self.FORRAS_ELOTT.replace('## Más', '## Más\nújabb sor a rés kívül\n')
+        gy, alap, fej = self._repo('TEREMT-001', utan, alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(SZ.e43_u3_elofeltetel(alap, fej, root=gy), [])
+
+    def test_push_es_hianyzo_ref_nem_fut(self):
+        gy, alap, fej = self._repo('TEREMT-001', self.FORRAS_UTAN, alap_forras=self.FORRAS_ELOTT)
+        self.assertEqual(SZ.e43_u3_elofeltetel(alap, fej, 'push', root=gy), [])
+        self.assertEqual(SZ.e43_u3_elofeltetel(None, None, root=gy), [])
+
+
+class NincsAgFajlHivatkozasTeszt(unittest.TestCase):
+    """F0.31: kód, teszt vagy CI nem hivatkozhat a `nyitott/uj/` és a `dontesek/uj/` mappa konkrét fájljára.
+
+    Ok: a PR-onkénti kis fájlt a `szamkiosztas` Action a merge után a `NYITOTT_FELADATOK.md` / `DONTESEK.md` megfelelő helyére olvasztja, és törli
+    (számot ad). Egy teszt, amely a kis fájlt olvassa, a merge után bukik a main-en (mért: a `teszt_tetelmerce` `_kulon_14`-e az N247 kis fájlját
+    olvasta; előtte a #824 szamkiosztó-commitja). A tartalom a fő fájlban áll, tartalom alapján keresendő (nem helyőrzővel vagy számmal).
+
+    Nem hiba: a mappa neve (glob, `<ágnév>`, `%s` mintával), és az a fájl, amely a számkiosztás saját működését vizsgálja ideiglenes gyökérben
+    (`IDEIGLENES_GYOKER_TESZTEK`: ott a konkrét fájlnév fixture, nem a valódi repó fájlja). Az ide felvett fájlnak ténylegesen tartalmaznia kell
+    ilyen hivatkozást (a lista nem hízhat el)."""
+
+    # a számkiosztás/döntésnézet/teher/kapu eszközök tesztjei: a `nyitott/uj/x.md` itt ideiglenes gyökérbe írt fixture
+    IDEIGLENES_GYOKER_TESZTEK = (
+        'eszkozok/ellenorzes/tesztek/test_dontes_nezet.py',
+        'eszkozok/ellenorzes/tesztek/test_szabalyok.py',
+        'eszkozok/ellenorzes/tesztek/test_szamkiosztas.py',
+        'eszkozok/ellenorzes/tesztek/test_teher_meres.py',
+        'eszkozok/teszt_feladatok.py',
+        'eszkozok/teszt_push_elott.py',
+    )
+    KIT = ('.py', '.yml', '.yaml', '.sh')
+    # konkrét fájl: `nyitott/uj/valami.md` szövegben, vagy `'nyitott', 'uj', 'valami.md'` os.path.join-alakban
+    _SZOVEG = re.compile(r'(?:nyitott|dontesek)/uj/[A-Za-z0-9_.-]+\.md')
+    _JOIN = re.compile(r'''['"](?:nyitott|dontesek)['"]\s*,\s*['"]uj['"]\s*,\s*['"][A-Za-z0-9_.-]+\.md['"]''')
+
+    @classmethod
+    def hivatkozas(cls, szoveg):
+        return bool(cls._SZOVEG.search(szoveg) or cls._JOIN.search(szoveg))
+
+    def _fajlok(self):
+        try:
+            ki = subprocess.run(['git', 'ls-files', '-z'], cwd=K.ROOT, capture_output=True, timeout=120, check=True).stdout
+        except (OSError, subprocess.SubprocessError):
+            self.skipTest('nem git-munkafa: a követett fájlok nem listázhatók')
+        return sorted(f for f in ki.decode('utf-8').split('\0') if f.endswith(self.KIT) and os.path.isfile(os.path.join(K.ROOT, f)))
+
+    def test_nincs_konkret_fajlra_hivatkozas(self):
+        rossz = []
+        for f in self._fajlok():
+            if f in self.IDEIGLENES_GYOKER_TESZTEK:
+                continue
+            with open(os.path.join(K.ROOT, f), encoding='utf-8', errors='replace') as fh:
+                for n, sor in enumerate(fh, 1):
+                    if self.hivatkozas(sor):
+                        rossz.append('%s:%d: %s' % (f, n, sor.strip()[:120]))
+        self.assertEqual(rossz, [], 'konkrét `nyitott/uj/` vagy `dontesek/uj/` fájlra hivatkozik (a számkiosztás merge után törli): a tartalmat a '
+                                    'NYITOTT_FELADATOK.md / DONTESEK.md-ben keresd, tartalom alapján')
+
+    def test_az_engedelyezett_fajl_valoban_hivatkozik(self):
+        felesleges = []
+        for f in self.IDEIGLENES_GYOKER_TESZTEK:
+            with open(os.path.join(K.ROOT, f), encoding='utf-8', errors='replace') as fh:
+                if not self.hivatkozas(fh.read()):
+                    felesleges.append(f)
+        self.assertEqual(felesleges, [], 'az IDEIGLENES_GYOKER_TESZTEK-ben szerepel, de nincs benne konkrét fájlra hivatkozás: töröld a listáról')
+
+    def test_a_minta_felismeri_a_hibas_alakot_es_nem_a_mappanevet(self):
+        H = self.hivatkozas
+        self.assertTrue(H("NYITOTT_AG = os.path.join(GY, 'nyitott', 'uj', 'olvaso-egyben-3464e1.md')"))
+        self.assertTrue(H('open("nyitott/uj/x.md")'))
+        self.assertTrue(H("p = 'dontesek/uj/ag_x.md'"))
+        self.assertFalse(H("fnmatch.fnmatch(ut, 'nyitott/uj/*')"))
+        self.assertFalse(H("# a PR-onkénti kis fájl: nyitott/uj/<ágnév>.md"))
+        self.assertFalse(H("ADMIN_KONYVTARAK = ('naplok/', 'dontesek/uj/', 'nyitott/uj/')"))
+        self.assertFalse(H("'dontesek/uj/%s.md' % ag"))
+        self.assertFalse(H("re.compile(r'^nyitott/uj/[^/]+\\.md$')"))
+
+
+class KimenetiCsereTilalomTeszt(unittest.TestCase):
+    """DT952 (a 218c esete): a lapgenerátor a kész lapszövegen nem cserél szöveget utólag.
+
+    Ok: a régi generátor a kapuk kizöldítésére a kimeneti szövegen végzett cserékkel foltozott, a forrás javítása helyett;
+    a hiba így a forrásban maradt, és a szerkesztő nem látta. A javítás helye a forrás (kézi próza, adat, sablonmondat), a
+    bemeneti rétegben a megnevezett forrásjavítás.
+
+    A teszt a `eszkozok/lapgen/` minden kódfájlján (a `KIVETT` könyvtárak és fájlok kivételével) bukik, ha egy függvény `.sub`,
+    `.subn`, `.replace` vagy `.translate` hívást tartalmaz, vagy a `re` modulból `sub`/`subn` nevet importál, és a függvény nincs
+    a `MEGENGEDETT` listán. A listán csak egyetlen értéket formázó vagy a lapot nem író (mérő) függvény állhat, indokkal; az ide
+    felvett függvénynek ténylegesen tartalmaznia kell ilyen hívást (a lista nem hízhat el).
+
+    Mérés a bevezetéskor (c23d4ebe): a renderelő és a számító réteg (`megjelenites/`, `szamitas/`, `fo.py`) 0 találat; a többi
+    11 találat egyetlen érték formázása vagy mérőeszköz, ezek állnak lent; a 218c futó ágain még két mérő függvény (a kapuk
+    címazonosítása és a névelő-kapu elembontása), szintén lent."""
+
+    LAPGEN = os.path.join('eszkozok', 'lapgen')
+    HIVASOK = ('sub', 'subn', 'replace', 'translate')
+    KIVETT = {
+        'bemenet/': 'bemeneti réteg: a forrásadat beolvasása és tisztítása, még a lap összerakása előtt; a kártya kódba írt '
+                    'forrásjavításait a `teszt_kartya.KodbeliForrasjavitas` jegyzéke őrzi (DT-F218q)',
+        'tesztek/': 'tesztek: nem állítanak elő lapot',
+        'regresszio.py': 'mérőeszköz: a régi és az új lapot veti össze (az okonkénti engedélyt is), a lapot nem írja',
+        'hash_or_kapu.py': 'mérőeszköz: a változott fájlok útvonalát normalizálja, a lapot nem írja',
+    }
+    MEGENGEDETT = {
+        ('ismetles.py', '_jeloles_nelkul'): 'mérés: a szószámláláshoz a jelölést azonos hosszú szóközre takarja; a kiírt lap nem '
+                                            'változik',
+        ('szoveg.py', '_tizedes'): 'egyetlen szám formázása: tizedesvessző',
+        ('szoveg.py', '_skalar_szegmensek'): 'egyetlen szám formázása: az ezres tagolás jele',
+        ('szoveg.py', 'horgony'): 'egyetlen érték horgony-azonosítója (nem látható szöveg)',
+        ('szoveg.py', 'cim_horgony'): 'egy cím horgony-azonosítója (nem látható szöveg)',
+        ('lapszakasz.py', 'cim_alap'): 'mérés: a kész lap címsorát a kapu szakasz-azonosításához számozás nélkül olvassa; '
+                                       'a lap nem változik (F241.3)',
+        ('nevelo.py', 'elemek'): 'mérés: a névelő-kapu a lista- és táblaelemeket a megjegyzés kitakarásával bontja; a lap '
+                                 'nem változik (F241.5b)',
+    }
+    # a 218c futó ágain készülő fájlok (F241.3, F241.5b): a merge-ükig a main-en nincsenek, a hiányuk nem hiba
+    FUTO_AGON = ('lapszakasz.py', 'nevelo.py')
+
+    def _hivasok(self, rel):
+        return self.csere_hivasok(os.path.join(K.ROOT, self.LAPGEN, *rel.split('/')))
+
+    @classmethod
+    def csere_hivasok(cls, ut):
+        """{függvénynév: [sorszám, …]} a fájl csere-hívásaival; a modulszintű hívás neve `<modul>`."""
+        import ast
+        with open(ut, encoding='utf-8') as f:
+            fa = ast.parse(f.read(), filename=ut)
+        ki = {}
+
+        def bejar(csomopont, nev):
+            for gyerek in ast.iter_child_nodes(csomopont):
+                if isinstance(gyerek, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    bejar(gyerek, gyerek.name)
+                    continue
+                if (isinstance(gyerek, ast.Call) and isinstance(gyerek.func, ast.Attribute)
+                        and gyerek.func.attr in cls.HIVASOK):
+                    ki.setdefault(nev, []).append(gyerek.lineno)
+                if (isinstance(gyerek, ast.ImportFrom) and gyerek.module == 're'
+                        and any(a.name in ('sub', 'subn') for a in gyerek.names)):
+                    ki.setdefault(nev, []).append(gyerek.lineno)
+                bejar(gyerek, nev)
+        bejar(fa, '<modul>')
+        return ki
+
+    def _fajlok(self):
+        gyoker = os.path.join(K.ROOT, self.LAPGEN)
+        ki = []
+        for dir_, konyvtarak, fajlok in os.walk(gyoker):
+            konyvtarak[:] = sorted(k for k in konyvtarak if k != '__pycache__')
+            for f in sorted(fajlok):
+                if f.endswith('.py'):
+                    rel = os.path.relpath(os.path.join(dir_, f), gyoker).replace(os.sep, '/')
+                    if not any(rel == k or (k.endswith('/') and rel.startswith(k)) for k in self.KIVETT):
+                        ki.append(rel)
+        return ki
+
+    def test_a_kivett_ut_letezik(self):
+        if not os.path.isdir(os.path.join(K.ROOT, self.LAPGEN)):
+            self.skipTest('nincs lapgenerátor')
+        hianyzik = [k for k in self.KIVETT if not os.path.exists(os.path.join(K.ROOT, self.LAPGEN, *k.rstrip('/').split('/')))]
+        self.assertEqual(hianyzik, [], 'a KIVETT listán nem létező út áll: töröld a listáról')
+
+    def test_nincs_kimeneti_csere(self):
+        if not os.path.isdir(os.path.join(K.ROOT, self.LAPGEN)):
+            self.skipTest('nincs lapgenerátor')
+        rossz = []
+        for rel in self._fajlok():
+            for nev, sorok in sorted(self._hivasok(rel).items()):
+                if (rel, nev) not in self.MEGENGEDETT:
+                    rossz.append('%s:%s (%s. sor)' % (rel, nev, ', '.join(str(s) for s in sorok)))
+        self.assertEqual(rossz, [], 'szövegcsere a lapgenerátor kimeneti oldalán: a hibát a forrásban (próza, adat, sablonmondat) '
+                                    'vagy a bemeneti rétegben megnevezett forrásjavításként javítsd, ne a kész szövegen')
+
+    def test_a_megengedett_fuggveny_valoban_cserel(self):
+        if not os.path.isdir(os.path.join(K.ROOT, self.LAPGEN)):
+            self.skipTest('nincs lapgenerátor')
+        felesleges = [k for k in self.MEGENGEDETT
+                      if not (k[0] in self.FUTO_AGON
+                              and not os.path.isfile(os.path.join(K.ROOT, self.LAPGEN, *k[0].split('/'))))
+                      and k[1] not in self._hivasok(k[0])]
+        self.assertEqual(felesleges, [], 'a MEGENGEDETT listán áll, de nincs benne csere-hívás: töröld a listáról')
+
+    def test_a_minta_felismeri_a_cseret(self):
+        minta = ('import re\nfrom re import sub\ndef kesz(lap):\n    return lap.replace("x", "y")\n'
+                 'def jo(lap):\n    return lap.upper()\n')
+        ut = os.path.join(tempfile.mkdtemp(), 'm.py')
+        with open(ut, 'w', encoding='utf-8') as f:
+            f.write(minta)
+        try:
+            self.assertEqual(self.csere_hivasok(ut), {'<modul>': [2], 'kesz': [4]})
+        finally:
+            shutil.rmtree(os.path.dirname(ut), ignore_errors=True)
+
+
+class VisszaesesKapuTeszt(unittest.TestCase):
+    """DT952, 0. kapu (`eszkozok/visszaeses_kapu.py`): az új lap egyik olvasói kategóriában sem hozhat több találatot,
+    mint a régi (a main-en kiadott) lap; a régi lap hibáit nem kell megőrizni, az egyezés nem cél."""
+
+    REGI = '# X\n\n## 1. Döntési út\n\nA motívum a bűn útja; a szöveg „idézett” szót tartalmaz.\n'
+    UJ_ROSSZABB = REGI + '\nItt "egyenes" idézőjel áll, és fordításra vár a szó.\n'
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.dirname(_ELLENORZES))
+        import visszaeses_kapu
+        cls.V = visszaeses_kapu
+
+    def test_tobb_talalat_visszaeses(self):
+        rossz = self.V.visszaesesek(self.V.osszevet(self.REGI, self.UJ_ROSSZABB))
+        self.assertEqual([k for k, _r, _u in rossz], ['FORDITASRA_VAR', 'IDEZOJEL BUKÁS'])
+
+    def test_kevesebb_talalat_nem_visszaeses(self):
+        # a régi lap hibáit nem kell lemásolni: ha az új lapon kevesebb a hiba, az rendben van
+        self.assertEqual(self.V.visszaesesek(self.V.osszevet(self.UJ_ROSSZABB, self.REGI)), [])
+
+    def test_azonos_lap_rendben(self):
+        self.assertEqual(self.V.visszaesesek(self.V.osszevet(self.REGI, self.REGI)), [])
+
+    def test_mindket_lap_szigoru_szaballyal(self):
+        # a régi szerkezetű lapot sem méri enyhébben: az új szerkezet jele nélkül is a kivétel nélküli szabály fut
+        self.assertNotRegex(self.REGI.replace('## 1. Döntési út', '## 1. Más'), self.V.OK.UJ_SZERKEZET_RX)
+        eredeti = self.V.OK.UJ_SZERKEZET_RX
+        self.V.kategoriak(self.REGI.replace('## 1. Döntési út', '## 1. Más'))
+        self.assertIs(self.V.OK.UJ_SZERKEZET_RX, eredeti)
+
+    # --- az elfogadási tábla (SEMA 2.76; az integrátor döntése, 2026-11-24) ---------------------------------------------
+    FEJ = 'id\tkategoria\tregi\tuj\tok\tdontes_ref\tproveniencia\n'
+    SOR = 'X-001\tIDEZOJEL BUKÁS\t0\t1\ta forrásidézet egyenes idézőjele\tDT-F00a\tmanual\n'
+
+    def _tabla(self, *sorok):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        ut = os.path.join(d, 'visszaeses_elfogadas.tsv')
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(self.FEJ + ''.join(sorok))
+        return ut
+
+    def test_pontosan_egyezo_elfogadas_atenged(self):
+        rossz = [('IDEZOJEL BUKÁS', 0, 1), ('FORDITASRA_VAR', 0, 1)]
+        elf, mar = self.V.szetvalaszt('X-001', rossz, self.V.elfogadasok(self._tabla(self.SOR)))
+        self.assertEqual([e[0] for e in elf], [('IDEZOJEL BUKÁS', 0, 1)])
+        self.assertEqual(mar, [('FORDITASRA_VAR', 0, 1)])
+
+    def test_mas_szam_vagy_mas_lap_nem_enged_at(self):
+        tabla = self.V.elfogadasok(self._tabla(self.SOR))
+        self.assertEqual(self.V.szetvalaszt('X-001', [('IDEZOJEL BUKÁS', 0, 2)], tabla)[1], [('IDEZOJEL BUKÁS', 0, 2)])
+        self.assertEqual(self.V.szetvalaszt('Y-001', [('IDEZOJEL BUKÁS', 0, 1)], tabla)[1], [('IDEZOJEL BUKÁS', 0, 1)])
+
+    def test_hibas_sor_megallit(self):
+        for sor in ('X-001\tIDEZOJEL BUKÁS\t1\t1\tok\tDT-F00a\tmanual\n',        # nem növekedés
+                    'X-001\tIDEZOJEL BUKÁS\t0\t1\t\tDT-F00a\tmanual\n',          # nincs ok
+                    'X-001\tIDEZOJEL BUKÁS\t0\t1\tok\t\tmanual\n',               # nincs döntés
+                    'X-001\tIDEZOJEL BUKÁS\t0\t1\tok\tDT-F00a\tellenőrizve\n',   # rossz proveniencia
+                    'X-001\tIDEZOJEL BUKÁS\t0\tegy\tok\tDT-F00a\tmanual\n'):     # nem szám
+            with self.assertRaises(ValueError, msg=sor):
+                self.V.elfogadasok(self._tabla(sor))
+        with self.assertRaises(ValueError):
+            self.V.elfogadasok(self._tabla(self.SOR, self.SOR))                 # kétszer ugyanaz
+
+    def test_elavult_elfogadas_jelzett(self):
+        tabla = self.V.elfogadasok(self._tabla(self.SOR))
+        self.assertEqual(self.V.elavult_elfogadasok('X-001', [('IDEZOJEL BUKÁS', 0, 0)], tabla), tabla)
+        self.assertEqual(self.V.elavult_elfogadasok('X-001', [('IDEZOJEL BUKÁS', 0, 1)], tabla), [])
+
+    def test_a_repo_elfogadasi_tablaja_ervenyes(self):
+        self.V.elfogadasok(os.path.join(K.ROOT, *self.V.ELFOGADAS_TSV.split('/')))
 
 
 if __name__ == '__main__':

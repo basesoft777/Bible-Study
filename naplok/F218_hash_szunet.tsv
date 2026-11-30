@@ -1,0 +1,6 @@
+# A hash-őr szünettáblája (eszkozok/lapgen/regresszio.py SZUNET_TSV): a 218c gyökérjavítása idejére ezeknek a fájloknak a hash-ét a hash-őr nem méri (a szerkesztő 2026-11-24: „mérci kikapcsolhatok”; 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Helyette mér: a TEREMT-001 112 generátorhibájának maradéka és a 0. kapu kategóriái (belső szó, ANGOL_SOR, ONREF, MOTIVUM_ID nem nőhet a régi laphoz képest). A 218c végén a tábla kiürül, a hash-sorok okonként frissülnek. Napló, nem adattábla.
+utvonal	ok
+adat/lapgen_sablonok.tsv	218c: a sablontábla átírása (F241.5b PR-C D23, 1. gyökér: sablon_dontes_v2)
+adat/lapgen_bemenetek.tsv	218c: a jegyzék a javítás közben bővül (F241.5b PR-C, 3. gyökér)
+adat/forditasok.tsv	218c: a #888 (F7.A4–A9, Thayer-fordítások) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
+adat/szotar_szakasz_cimke.tsv	218c: a 3. gyökér (PR1) a tagolatlan Thayer-szócikk címkéjét veszi fel (O62); a hash a 218c végén okonként frissül

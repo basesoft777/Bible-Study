@@ -91,7 +91,7 @@ B_BE_ALLANDO = 0.684               # bemeneti token / állandó karakter a szűk
 B_BE_KAR = 3.178                   # bemeneti token / forráskarakter a B-kérésben (4 pont, átl. |hiba| 7,5%)
 B_KI_KAR = {'high': 1.959, 'medium': 1.5207}     # kimeneti (gondolkodással) token / forráskarakter a B-kérésben, effortonként (4-4 pont)
 A_KI_EFFORT = {'high': 1.0, 'medium': 0.51}  # az egy Strongos kimenet effort-szorzója (F07 M0 (e): medium/high kimenet 33 660 / 66 300 token az 5 nagy kérésen)
-JAVITO_ARANY = {'A': 0.65, 'B': 0.21}           # javító kör költsége / 1. kör költsége. A = nagy: pooled A1-ig 10,11 / 11,37 USD = 0,890 (A2-vel 0,73, l. lent) azokban a futásokban, ahol a javító kör az összes bukott
+JAVITO_ARANY = {'A': 0.61, 'B': 0.12}           # javító kör költsége / 1. kör költsége. A = nagy: pooled A1-ig 10,11 / 11,37 USD = 0,890 (A2-vel 0,73, l. lent) azokban a futásokban, ahol a javító kör az összes bukott
 #                                                  Strongra lefutott (adag1 0,867, adag99 0,883, adag7902 0,84, adag7903 0,95, adag701 0,899 [6,5247 / 7,2575]); az adag7901 részleges javító köre kimarad.
 #                                                  B = kicsi/közepes B-javító: az adag701 mért J001 kérése 0,0174 USD / a B-kérés 0,0471 USD = 0,37 (3 Strong, mind kapun bukott az 1. körben:
 #                                                  8_idezojel, 16_sigla; az M0 J001: 0,0233 USD, 2 Strong); kis minta, manual — a B-rész az adag költségének ~0,6%-a (F07 A1)
@@ -101,6 +101,7 @@ JAVITO_ARANY = {'A': 0.65, 'B': 0.21}           # javító kör költsége / 1. 
 #                                                  F07 A3 újraillesztés (adag703, 145 Strong, első körös bukás 56/145 = 39%): nagy 2,5507 / 6,3344 = 0,403; B-javító 0,4824 / 2,0633 = 0,234 (68 Strong, 9 B-kérés).
 #                                                  Pooled (A1 + A2 + A3 + a korábbi futások): A (10,11 + 4,722 + 2,5507) / (11,37 + 8,970 + 6,3344) = 0,652; B (0,0174 + 0,0877 + 0,4824) / (0,0471 + 0,6333 + 2,0633) = 0,214 (manual).
 # B-út (csoportos): a kicsi (< KICSI_HATAR) és a közepes (< NAGY_HATAR) Strongok n Strongonként egy kérésben, a nagyok egyenként
+#                                                  F07 A4 újraillesztés (adag704, 268 Strong, első körös bukás 27/268): nagy javító 0,3707 / 2,5193 = 0,147; B-javító 0,5097 / 6,1253 = 0,083. Pooled (A1–A4): A 17,7534 / 29,1937 = 0,61; B 1,0972 / 8,869 = 0,12 (manual).
 KICSI_HATAR, NAGY_HATAR = 500, 3000
 B_DB = 20                          # Strong / B-kérés (15–25; a mérés tárgya, --b-db)
 B_KAR = 16000                      # forráskarakter / B-kérés felső határa (a kimenet ne lépje át a max_tokens-t)
@@ -1051,6 +1052,7 @@ def main(argv=None):
     ap.add_argument('--regi-elavult', action='store_true')
     ap.add_argument('--kezi-felulir', action='store_true')
     ap.add_argument('--kezi-marad', action='store_true')
+    ap.add_argument('--potol', action='store_true', help='beir: az érvényes, azonos forrású sor marad, csak a hiányzó/elavult íródik (F31, A10)')
     ap.add_argument('--eredet', default='', help='rogzit: az eredet szövege a megjegyzésben (pl. a #159 mérő batchéből, újrakapuzva, adag1591)')
     ap.add_argument('--commit', action='store_true', help='bekuld/begyujt/javit/rogzit után a munkamappa commitja és pusholása (api_koteg.git_mentes)')
     ap.add_argument('--onteszt', action='store_true')
@@ -1113,7 +1115,7 @@ def futtat_parancs(a, strongok, cimke):
     if not a.allapot:
         print('HIBA: beir --allapot kell', file=sys.stderr)
         return 2
-    n = beir(strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad)
+    n = beir(strongok, a.allapot, a.datum, a.megjegyzes, a.regi_elavult, a.kezi_felulir, a.kezi_marad, potol=a.potol)
     print('adat/forditasok.tsv: %d sor változott/új (%d Strong)' % (n, len(strongok)))
     return 0
 

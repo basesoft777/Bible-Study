@@ -16,6 +16,18 @@ from lapgen.megjelenites.md import kapcsolatok as MD
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, Lapiro
 from lapgen.szamitas import kapcsolatok as KS
 from lapgen.szoveg import MotivumId, kiiras
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 _MODELL, _LAP = {}, {}
 _DATUM = datetime.date(2026, 11, 13)
@@ -45,7 +57,7 @@ def szoveg(lathato):
 def szakasz_sorai(azonosito):
     """A kész lap 7. és 8. szakaszának sorai (a 7. címsortól a 9. szakaszig)."""
     if azonosito not in _LAP:
-        lap = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito), datum=_DATUM).nezetek['TUDOMANYOS']
+        lap = kozos.lap_keszit(azonosito, _DATUM).nezetek['TUDOMANYOS']
         eleje = next(i for i, s in enumerate(lap) if s.szoveg.startswith('## ') and 'Kapcsolatok' in s.szoveg)
         kapcsolodo = next(i for i in range(eleje + 1, len(lap)) if lap[i].szoveg.startswith('## '))
         vege = next((i for i in range(kapcsolodo + 1, len(lap)) if lap[i].szoveg.startswith('## ')), len(lap))
@@ -176,8 +188,10 @@ class Megjelenites(unittest.TestCase):
         self.assertIn('    n3 -->|Kontraszt| n42', graf)
 
     def test_a_link_a_masik_motivum_lapjara_mutat_a_cel_jeloles(self):
-        sor = next(s for s in szakasz_sorai('HAMART-001') if s.szoveg.startswith('| [ISTENTISZT-001]'))
-        self.assertTrue(sor.szoveg.startswith('| [ISTENTISZT-001](ISTENTISZT-001_TUDOMANYOS.md) | 1Móz 12:3 |'))
+        # D34 (O95): a link felirata a másik motívum olvasói neve (B02 `ui_cimke`), nem az azonosítója
+        sor = next(s for s in szakasz_sorai('HAMART-001') if s.szoveg.startswith('| [Névbe vetett segítségülhívás]'))
+        self.assertTrue(sor.szoveg.startswith('| [Névbe vetett segítségülhívás](ISTENTISZT-001_TUDOMANYOS.md) | '
+                                              '1Móz 12:3 |'))
         szoveg_resz = ''.join(sor.szoveg[k:v] for k, v, f in sor.tartomanyok if f not in (MEGJEGYZES, JELOLES))
         self.assertNotIn('TUDOMANYOS', szoveg_resz)
 
