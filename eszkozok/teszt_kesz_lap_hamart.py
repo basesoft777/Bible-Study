@@ -18,6 +18,11 @@ import lexikon_general as LG  # noqa: E402
 import olvasoi_kapu as K  # noqa: E402
 import olvasoi_kovetkeztetes as OK  # noqa: E402
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAP = os.path.join(GYOKER, 'lexikon', 'HAMART-001_TUDOMANYOS.md')
 MELLEKLET = os.path.join(GYOKER, 'lexikon', 'HAMART-001_KIZARASOK.md')
