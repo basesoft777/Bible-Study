@@ -17,15 +17,21 @@ concurrency:
   group: ellenorzes-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 
+
 jobs:
-  ellenorzes:
+  # E2-E37 + F217 (jelentessel, artefaktummal) + F218 hash-or + F216 egyezes; a jelentes-fajlokat az ellenorzes osszegzo job kommentezi
+  e2_e37:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    outputs:
+      e2e16_kilepes: ${{ steps.e2e16.outputs.kilepes }}
+      generalt_kilepes: ${{ steps.generalt.outputs.kilepes || '0' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none
 
       - name: Python telepitese
         uses: actions/setup-python@v5
@@ -36,52 +42,9 @@ jobs:
       - name: F216 -- a push_elott.py lepeslistaja egyezik a workflow-val
         run: python eszkozok/push_elott.py --ci-egyezes
 
-      - name: Alap es fej meghatarozasa, valtozott fajlok listaja
+      - name: Alap es fej, valtozott fajlok
         id: diff
-        env:
-          EVENT_NEV: ${{ github.event_name }}
-          PR_ALAP_SHA: ${{ github.event.pull_request.base.sha }}
-          PR_FEJ_SHA: ${{ github.event.pull_request.head.sha }}
-          PUSH_ELOTTE: ${{ github.event.before }}
-          PUSH_SHA: ${{ github.sha }}
-        run: |
-          if [ "$EVENT_NEV" = "pull_request" ]; then
-            # CI.PRALAP.1: a kicsekkolt refs/pull/N/merge elso szuloje a main
-            # TENYLEGES csucsa; a base.sha elavulhat (a main kozben tovabblep, pl.
-            # bot-committal), es a main sajat commitja a PR-t terhelne. Ha a HEAD
-            # nem merge commit, marad a base.sha.
-            PR_ALAP_SHA=$(git rev-parse --verify -q HEAD^2 >/dev/null && git rev-parse HEAD^1 || echo "$PR_ALAP_SHA")
-            # Az alap a ket ag kozos ose, nem a main aktualis csucsa: a base.sha
-            # a main csucsa, es ahhoz kepest minden, ami a fork ota a main-re
-            # kerult, az agon forditott valtozasnak (torolt cimsor: E5,
-            # ellenorzo-modositas: E16) latszott (PR #195). A fetch-depth: 0
-            # miatt a merge-base elerheto; ha megsem, marad a base.sha.
-            HEAD="$PR_FEJ_SHA"
-            BASE=$(git merge-base "$PR_ALAP_SHA" "$HEAD" 2>/dev/null || echo "$PR_ALAP_SHA")
-          else
-            BASE="$PUSH_ELOTTE"
-            HEAD="$PUSH_SHA"
-          fi
-          # push-esemenynel az elso commit "elotte"-je csupa nulla lehet --
-          # ilyenkor nincs ertelmes alap, a diff-hatokor (D8/D3) nem
-          # ertelmezheto, HIBA helyett mindenki JELENTES-t kap.
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            BASE=""
-          fi
-          echo "base=$BASE" >> "$GITHUB_OUTPUT"
-          echo "head=$HEAD" >> "$GITHUB_OUTPUT"
-          if [ -n "$BASE" ]; then
-            git diff --name-only "$BASE" "$HEAD" > valtozott_fajlok.txt
-            # E5: a PR/push osszes commit-uzenete, osszefuzve, fajlba --
-            # ekezetes/idezojeles szoveg miatt fajlon at, nem shell-argumentumkent
-            # (CLAUDE.md "Shell" szakasz).
-            git log --format=%B "$BASE".."$HEAD" > commit_uzenetek.txt
-          else
-            : > valtozott_fajlok.txt
-            : > commit_uzenetek.txt
-          fi
-          echo "Valtozott fajlok:"
-          cat valtozott_fajlok.txt
+        uses: ./.github/actions/diff
 
       # F217: a generalt nezeteket (lap, marker-blokkok, nyilt mag) a main-en az Action irja; itt a runner munkapeldanyan
       # ideiglenesen generalodnak (nem commitol), es a lemezt olvaso kapuk (E29, E38, E39, E1) mar a friss nezeten futnak.
@@ -161,6 +124,80 @@ jobs:
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
+      - name: Jelentes artefaktkent (e2e16-jelentes)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e16-jelentes
+          path: e2e16_jelentes.md
+          if-no-files-found: ignore
+
+      # F37 T3: a tanulmany-szabalyok (E20; E8/E9/E12/E13 tanulmanyra bovitve)
+      # kotelezo modja a fenti futtat.py-ban fut (csak az uj/modositott
+      # tanulmanyfajl, D8). Ez a lepes a jelentes mod: MINDEN tanulmanyfajl,
+      # nem bukik (a helyi, verziozott pillanatkep: naplok/TANULMANY_AUDIT.md).
+      - name: Tanulmany-audit (jelentes mod, nem bukik)
+        if: always()
+        continue-on-error: true
+        run: |
+          python eszkozok/ellenorzes/tanulmany_audit.py > tanulmany_audit.md || true
+          {
+            echo "## Tanulmany-audit (jelentes mod, nem bukik)"
+            echo ""
+            head -c 900000 tanulmany_audit.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # F218a (6. ellenorzes E1): az uj lapgenerator regresszios mercejenek hash-ore. Csak akkor fut, ha a valtozas a mercenek
+      # bemenetet (a naplok/F218_referencia.tsv bármely utvonalat), a lapgeneratort vagy a merceje fajljait erinti (hash_or_kapu.py).
+      # Csak PR-on: a main-re futo push-esemenyen a merce a szamkiosztas utan elavulhat (DONTESEK.md), ott nem bukhat.
+      - name: F218 merce hash-or (az uj lapgenerator regresszios mercejenek bemenetei)
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          set +e
+          python eszkozok/lapgen/hash_or_kapu.py --valtozott-lista valtozott_fajlok.txt
+          K1=$?
+          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA"; exit 1; fi
+
+
+  # E1 (eszkozok/ellenoriz.py --study) -- a friss generalt nezeten
+  e1:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    outputs:
+      kilepes: ${{ steps.e1.outputs.kilepes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
+          # a blobokat a diff es a `git show` igeny szerint tolti le
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Alap es fej, valtozott fajlok
+        id: diff
+        uses: ./.github/actions/diff
+
+      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
+      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
+      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
+        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
+        env:
+          DIFF_ALAP: ${{ steps.diff.outputs.base }}
+          DIFF_FEJ: ${{ steps.diff.outputs.head }}
+        run: |
+          if [ -n "$DIFF_ALAP" ]; then
+            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
+          else
+            : > pr_modositott.txt
+          fi
+          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
+
       - name: E1 (eszkozok/ellenoriz.py --study, mindig fut)
         id: e1
         if: always()
@@ -183,20 +220,51 @@ jobs:
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
-      # F37 T3: a tanulmany-szabalyok (E20; E8/E9/E12/E13 tanulmanyra bovitve)
-      # kotelezo modja a fenti futtat.py-ban fut (csak az uj/modositott
-      # tanulmanyfajl, D8). Ez a lepes a jelentes mod: MINDEN tanulmanyfajl,
-      # nem bukik (a helyi, verziozott pillanatkep: naplok/TANULMANY_AUDIT.md).
-      - name: Tanulmany-audit (jelentes mod, nem bukik)
+      - name: Jelentes artefaktkent (e1-jelentes)
         if: always()
-        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: e1-jelentes
+          path: e1_jelentes.md
+          if-no-files-found: ignore
+
+
+  # E38-E39 gyokerok-kapuk es E41 proza-allitas kapu -- a friss generalt nezeten
+  gyokerok:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
+          # a blobokat a diff es a `git show` igeny szerint tolti le
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Alap es fej, valtozott fajlok
+        id: diff
+        uses: ./.github/actions/diff
+
+      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
+      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
+      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
+        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
+        env:
+          DIFF_ALAP: ${{ steps.diff.outputs.base }}
+          DIFF_FEJ: ${{ steps.diff.outputs.head }}
         run: |
-          python eszkozok/ellenorzes/tanulmany_audit.py > tanulmany_audit.md || true
-          {
-            echo "## Tanulmany-audit (jelentes mod, nem bukik)"
-            echo ""
-            head -c 900000 tanulmany_audit.md
-          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$DIFF_ALAP" ]; then
+            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
+          else
+            : > pr_modositott.txt
+          fi
+          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
 
       # F196, F212 (a kapuemelési döntés; a felhasznalo: "Igen, a CS3 utan", "mehet"): a gyokerok-kapuk gatloak. E38: az allitas-adat
       # kapu minden nem befagyasztott lapon, minden elteres HIBA; E39: a kovetelmenylista-kapu a HAMART-001-en, csak a
@@ -235,19 +303,48 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           if [ $K1 -ne 0 ]; then head -c 20000 proza_allitas_kapu.md; echo "E41 HIBA"; exit 1; fi
 
-      # F218a (6. ellenorzes E1): az uj lapgenerator regresszios mercejenek hash-ore. Csak akkor fut, ha a valtozas a mercenek
-      # bemenetet (a naplok/F218_referencia.tsv bármely utvonalat), a lapgeneratort vagy a merceje fajljait erinti (hash_or_kapu.py).
-      # Csak PR-on: a main-re futo push-esemenyen a merce a szamkiosztas utan elavulhat (DONTESEK.md), ott nem bukhat.
-      - name: F218 merce hash-or (az uj lapgenerator regresszios mercejenek bemenetei)
-        if: always() && github.event_name == 'pull_request'
+
+  # a szabalyok tesztjei, 1/2 (a friss generalt nezeten, mint a regi egyetlen jobban)
+  tesztek_1:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    outputs:
+      kilepes: ${{ steps.tesztek.outputs.kilepes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
+          # a blobokat a diff es a `git show` igeny szerint tolti le
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Alap es fej, valtozott fajlok
+        id: diff
+        uses: ./.github/actions/diff
+
+      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
+      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
+      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
+        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
+        env:
+          DIFF_ALAP: ${{ steps.diff.outputs.base }}
+          DIFF_FEJ: ${{ steps.diff.outputs.head }}
         run: |
-          set +e
-          python eszkozok/lapgen/hash_or_kapu.py --valtozott-lista valtozott_fajlok.txt
-          K1=$?
-          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA"; exit 1; fi
+          if [ -n "$DIFF_ALAP" ]; then
+            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
+          else
+            : > pr_modositott.txt
+          fi
+          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
 
       # F37 T3: a szabalyok pozitiv/negativ tesztjei (E2-E29, F37 tanulmany-szabalyok)
-      - name: Szabaly-tesztek
+      - name: Szabaly-tesztek (1/2)
         id: tesztek
         if: always()
         run: |
@@ -268,6 +365,56 @@ jobs:
           # F168: az ellenoriz.py 35. szabalya (kozlemeny-hivatkozasok a lapon) es a kolofon kozlemeny-szovege
           python eszkozok/teszt_ellenoriz_35.py
           K6=$?
+          if [ "$K1" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
+          exit $KILEPES
+
+
+  # a szabalyok tesztjei, 2/2
+  tesztek_2:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    outputs:
+      kilepes: ${{ steps.tesztek.outputs.kilepes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # teljes commit-graf (merge-base, `git log`, szamkiosztas-kereses kell), de blobok nelkul: a tarolo 400+ MB,
+          # a blobokat a diff es a `git show` igeny szerint tolti le
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Alap es fej, valtozott fajlok
+        id: diff
+        uses: ./.github/actions/diff
+
+      # F217 (reszletek: az e2_e37 jobban): a lemezt olvaso kapuk a friss generalt nezeten futnak. Itt csak ujragenerál; a
+      # jelentest, az artefaktot es a 2-es kilepesi kod (orzott lap) bukasat az e2_e37 job vegzi (a generalas determinisztikus).
+      - name: F217 -- generalt nezetek ideiglenes ujragenerálasa (nem commitol)
+        if: ${{ !(github.event_name == 'push' && endsWith(github.actor, '[bot]')) }}
+        env:
+          DIFF_ALAP: ${{ steps.diff.outputs.base }}
+          DIFF_FEJ: ${{ steps.diff.outputs.head }}
+        run: |
+          if [ -n "$DIFF_ALAP" ]; then
+            git diff --name-only --diff-filter=M "$DIFF_ALAP" "$DIFF_FEJ" > pr_modositott.txt
+          else
+            : > pr_modositott.txt
+          fi
+          python eszkozok/generalt_nezetek.py --ir --jelentes generalt_jelentes.md --pr-modositott pr_modositott.txt || [ $? -eq 2 ]
+
+      # F37 T3: a szabalyok pozitiv/negativ tesztjei (tovabbi tesztek)
+      - name: Szabaly-tesztek (2/2)
+        id: tesztek
+        if: always()
+        run: |
+          set +e
           # F196: az allitas-adat kapu es a kovetelmenylista-kapu tesztjei (a kapuk maguk jelentes modban futnak, fent)
           python eszkozok/teszt_gyokerok_kapuk.py
           K7=$?
@@ -299,9 +446,36 @@ jobs:
           # F188: a helyi ellenorzes-zar es a lassu tesztek lefedett fajljai (a teszt_futtat.py _OLVASO_KOD listaja; csendben piros volt)
           python eszkozok/ellenorzes/tesztek/test_zar.py
           K17=$?
-          if [ "$K1" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          if [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
+
+
+  # A kotelezo check-nev (branch-vedelem / ruleset: `ellenorzes`, `feladatkovetes`) ez az osszegzo job: megvarja a parhuzamos
+  # jobokat, kommentezi a jelentest, es ugyanugy bukik, mint a regi egyetlen job (HIBA, bukott teszt, F217 generalas, bukott lepes).
+  ellenorzes:
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
+    needs: [e2_e37, e1, gyokerok, tesztek_1, tesztek_2]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: eszkozok
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Jelentes-fajlok letoltese
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-jelentes'
+          merge-multiple: true
+          path: .
 
       - name: Jelentes PR-kommentkent
         if: always() && github.event_name == 'pull_request'
@@ -312,16 +486,19 @@ jobs:
         run: |
           python eszkozok/ellenorzes/pr_komment.py e2e16_jelentes.md e1_jelentes.md
 
-      - name: Bukas, ha E1 vagy E2-E29 HIBA-t jelzett, vagy a szabaly-teszt bukott
+      - name: Bukas, ha E1 vagy E2-E29 HIBA-t jelzett, vagy a szabaly-teszt bukott, vagy egy parhuzamos job bukott
         if: always()
         env:
-          E2E16_KILEPES: ${{ steps.e2e16.outputs.kilepes }}
-          E1_KILEPES: ${{ steps.e1.outputs.kilepes }}
-          TESZT_KILEPES: ${{ steps.tesztek.outputs.kilepes }}
-          GENERALT_KILEPES: ${{ steps.generalt.outputs.kilepes || '0' }}
+          E2E16_KILEPES: ${{ needs.e2_e37.outputs.e2e16_kilepes }}
+          E1_KILEPES: ${{ needs.e1.outputs.kilepes }}
+          TESZT_KILEPES: ${{ (needs.tesztek_1.outputs.kilepes == '0' && needs.tesztek_2.outputs.kilepes == '0') && '0' || '1' }}
+          GENERALT_KILEPES: ${{ needs.e2_e37.outputs.generalt_kilepes || '0' }}
+          JOB_EREDMENYEK: ${{ join(needs.*.result, ',') }}
         run: |
-          if [ "$E2E16_KILEPES" != "0" ] || [ "$E1_KILEPES" != "0" ] || [ "$TESZT_KILEPES" != "0" ] || [ "$GENERALT_KILEPES" != "0" ]; then
-            echo "Van HIBA-szintu talalat vagy bukott teszt (E2-E29 kilepes: $E2E16_KILEPES, E1 kilepes: $E1_KILEPES, tesztek: $TESZT_KILEPES, F217 generalas: $GENERALT_KILEPES)."
+          JOBOK_RENDBEN=1
+          if echo "$JOB_EREDMENYEK" | grep -Eq 'failure|cancelled|skipped'; then JOBOK_RENDBEN=0; fi
+          if [ "$E2E16_KILEPES" != "0" ] || [ "$E1_KILEPES" != "0" ] || [ "$TESZT_KILEPES" != "0" ] || [ "$GENERALT_KILEPES" != "0" ] || [ "$JOBOK_RENDBEN" != "1" ]; then
+            echo "Van HIBA-szintu talalat, bukott teszt vagy bukott parhuzamos job (E2-E29 kilepes: $E2E16_KILEPES, E1 kilepes: $E1_KILEPES, tesztek: $TESZT_KILEPES, F217 generalas: $GENERALT_KILEPES, jobok: $JOB_EREDMENYEK)."
             exit 1
           fi
           echo "Minden ellenorzes RENDBEN."
