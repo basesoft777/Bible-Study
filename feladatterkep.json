@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "77410692"
+   "commit": "dceb8975"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -196,7 +196,7 @@
    "fazis": "1",
    "allapot": "stop",
    "brief_allapot": "megallt",
-   "most": "Áll (nem fut). Kész: M0 és az A1–A3 (248 Strong az A1–A3-ban, mért 43,9775 USD). Hátra: A4–A9 (A4: adag704 = naplok/THAYER_ELES_sorrend.tsv adag=4, 265 Strong, --effort high, prompt v5.2; becslés 10,12 USD, adagplafon 13,16, --plafon 57,14, --elozo-kiadas 43.9775; naplok/THAYER_ELES_naplo.md A3 8.); új session indításra vár, a felhasználó jóváhagyásával; a `beir --megjegyzes` rögzítse a prompt v5.2-t és az adag-, batch-azonosítót.",
+   "most": "Áll. Kész: M0 és A1–A9 (a sorrendtábla elfogyott; 5 303 Strong az A1–A9-ben + 59 az M0-ban; mért összköltség 98,7886 USD). Hátra: 19 kétszer bukott Strong (bukottak-tábla, kézi ítélet) és 83 hiányos szakaszú Strong (F186 óta; külön adag, ~8–11 USD becsléssel) — az integrátor dönt (naplok/THAYER_ELES_naplo.md A9 5.).",
    "fugg": "#3 (kész), #5 (kész), #14 (kész), #154*, #159 (kész), #240*, #241*",
    "tervezett": false,
    "reszletes": "",
