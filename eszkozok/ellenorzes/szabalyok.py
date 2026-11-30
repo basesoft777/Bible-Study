@@ -1578,6 +1578,38 @@ def e26_helyorzo_fajlok(ref):
     return ki
 
 
+def e26_main_hivatkozas_erre_a_pr_re_mutat(fo_ref, head_ref, helyorzo):
+    """D49 (A): a main-beli `helyorzo`-hivatkozas jogos, ha a vizsgalt PR-ra mutat. Gepi jel, mind kell:
+    (1) a PR a helyorzot SAJAT `dontesek/uj/`, `nyitott/uj/` fajljaban definialja, a main-en nincs definicioja;
+    (2) a main-beli hivatkozasok mind a PR agazasi pontja UTAN kerultek a main-re (ami az agazaskor
+        is allt, azt a PR nem hivatkozhatta meg jogosan).
+    Nem kell (es nem is vizsgaljuk), hogy a definicio vagy a hivatkozas commitja a korabbi: a valodi #820 / DT-F239a
+    esetben a main-beli brief a definialo commit ELOTT hivatkozott (a gazda a tervet latta), ezert az
+    idorend a jogos esetet is bukatna. Marad, ami a #904 -> #913 eset kozeli valtozata: egy arva hivatkozas, amelyet
+    egy KESOBBI, azonos nevu definicio kot ki -- ezt a CI a tobbi nyitott PR helyorzoival vet ossze (`mas_prok`), es
+    a ket PR kozos neve tovabbra is HIBA.
+    A main-beli definicio, a masik nyitott PR helyorzoja, a definicio nelkuli hivatkozas es a vegleges szam kulon
+    agon marad HIBA."""
+    if not any(h == helyorzo for (_f, h) in e26_helyorzo_fajlok(head_ref)):
+        return False
+    if helyorzo in e26_helyorzo_definiciok(fo_ref):
+        return False
+    # az agazasi pont a PR sajat definicios commitjabol szamolodik (nem a fejbol): ha a PR kozben a main-t
+    # beolvasztotta, a fej merge-base-e a main hegyere ugrana, a definicios commit viszont az agon marad
+    try:
+        def_commitok = subprocess.check_output(
+            ['git', 'log', '--no-merges', '--reverse', '--format=%H', '-S' + helyorzo,
+             '%s..%s' % (fo_ref, head_ref), '--', 'dontesek/uj', 'nyitott/uj'],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8').split()
+        if not def_commitok:
+            return False
+        agazas = subprocess.check_output(['git', 'merge-base', fo_ref, def_commitok[0]], cwd=ROOT,
+                                         stderr=subprocess.DEVNULL).decode('utf-8').strip()
+    except (subprocess.CalledProcessError, OSError):
+        return False
+    return bool(agazas) and not e26_helyorzo_hasznalat(agazas, helyorzo)
+
+
 def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
     """F0.71: ket PR (vagy egy PR es a main ki nem osztott fajlja) nem hasznalhatja ugyanazt a helyorzot.
     `fo_ref`: a main hegye (a base-nel ujabb lehet); `mas_prok`: {pr_szam: [helyorzo, ...]} a NYITOTT tobbi PR
@@ -1599,6 +1631,8 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
     # ezert az uj definicio neve nem szerepelhet a main-en sehol (a szamkiosztas azt is atirna)
     for h in sorted(uj_sajat):
         hely = e26_helyorzo_hasznalat(fo_ref or base_ref, h)
+        if hely and fo_ref and e26_main_hivatkozas_erre_a_pr_re_mutat(fo_ref, head_ref, h):
+            continue
         if hely:
             talalatok.append(Talalat('E26', SZINT['E26'], hely[0][0], hely[0][1],
                                      'a(z) %s helyőrzőt a PR új definícióval veszi fel, de a main-en már áll (%d helyen, pl. itt), '
