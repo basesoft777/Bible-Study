@@ -9,6 +9,6 @@
 **D3 (2026-11-30)** A `thayer_jelolt/teszt_lanc.py` 2 hibája – döntés: javítva, külön commitban ugyanebben az ágban (a teszt elvárása az adathoz, ha az adat a helyes; ha az adat hibás, szólsz) – indok: talált hiba nem maradhat „majd egyszer”.
 
 ## Állapot (végrehajtás)
-- D1: **végrehajtva** (2026-11-30): az A10 79 Strongja gépi úton, 4 kézi úton kész; mért 13,8017 USD, kumulatív 112,5903 USD (< 115 kemény határ, < 120). A `lista`: mind az 5 426 Strong `kesz`. Napló: `THAYER_ELES_naplo.md` A10.
+- D1: **végrehajtva** (2026-11-30): az A10 79 Strongja gépi úton, 4 kézi úton kész; mért 13,8017 USD, kumulatív 112,5903 USD (< 115 kemény határ; a másik session duplikált, lemondott adag710-indításával a becslés szerint ~120,9–122,9 USD, ez az integrátor szerint a szerkesztő 120 USD-s keretét valószínűleg meghaladja; a plafon-döntés a szerkesztőé). A `lista`: mind az 5 426 Strong `kesz`. Napló: `THAYER_ELES_naplo.md` A10.
 - D2: **végrehajtva**: a 19 kétszer bukott Strong + az A10 4 bukottja kézzel kész (23/23), üres 0; `manual` proveniencia a `megjegyzes`-ben, `modell` = `claude-sonnet-5-5`. Napló: D2.
 - D3: **végrehajtva**, külön commitban: a sigla-tábla számoszlopai gépi frissítve, a Szolista-teszt elvárása az adathoz igazítva (az adat a helyes). Napló: D3.

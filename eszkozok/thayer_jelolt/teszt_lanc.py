@@ -549,6 +549,22 @@ class Lanc(unittest.TestCase):
         with open(ut, encoding='utf-8', newline='') as f:
             self.assertEqual(f.read(), elso)
         self.assertEqual(n, 0)
+        # vegyes eset (az A10 tényleges esete): az egyik sor `elavult` — csak az íródik újra, a többi érvényes sor marad
+        i_all, i_hu = F.FEJLEC.index('allapot'), F.FEJLEC.index('forditas_hu')
+        sorok = elso.split('\n')
+        celok = [i for i, s in enumerate(sorok) if s.startswith('Thayer\tG1941\tG1941\tsz2\t')]
+        self.assertEqual(len(celok), 1)
+        c = sorok[celok[0]].split('\t')
+        c[i_all] = 'elavult'
+        sorok[celok[0]] = '\t'.join(c)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write('\n'.join(sorok))
+        n = F.beir(['G1941'], 'sonnet', '2026.11.30', kezi_marad=True, munka_ut=mu2, forditasok_ut=ut, potol=True)
+        self.assertEqual(n, 1)
+        with open(ut, encoding='utf-8', newline='') as f:
+            uj = f.read().split('\n')
+        self.assertEqual([i for i, (a, b2) in enumerate(zip(sorok, uj)) if a != b2], celok)
+        self.assertIn('MÁS2', uj[celok[0]].split('\t')[i_hu])
 
 
 class TesztKaroliUjraellenoriz(unittest.TestCase):
