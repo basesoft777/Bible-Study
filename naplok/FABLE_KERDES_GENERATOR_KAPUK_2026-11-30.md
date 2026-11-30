@@ -55,7 +55,7 @@ Ma: a TEREMT-001 visszaesés-kapuja a kiadott laphoz **RENDBEN** a #923-mal (`GA
 10. Több BDB-útvonal egy helyen (B19, Zsolt 135:6 H8415): a generátor megáll; B46: döntésszám a kapcsolat indoklásában (D45/D46).
 11. Elavult tesztelvárás: kb. 14 lapgen-elvárás a v2 szövegére; a teljes sorban 29 bukás, mind a main-en is (`GAZDA4_atado` Záró lista; D31: 4 bukás a #876/#877 után).
 12. A mérce bemenetének módosítása hash-eltérést okoz másik PR-on (#904 a main-en referencia-frissítés nélkül; `GAZDA_atado_…_este.md` Akadály).
-13. Helyőrző-ütközés: két ág ugyanazt a `DT-F0a`-t használta (`INTEGRATOR_ATADO_ce865397…` Lelet; a #927 óta kapu).
+13. Helyőrző-ütközés: két ág ugyanazt a döntés-helyőrzőt használta (`INTEGRATOR_ATADO_ce865397…` Lelet; a #927 óta kapu).
 
 **2.5 A régi hibaleltár** (F218, a régi generátor hibái): 357 tétel: magas 24, közepes 272, alacsony 61; osztályok (magas+közepes): csere/regex 77, több út 4, nyers a javított mellett 87, HAMART-ág 80, kódba írt szöveg/küszöb 27, néma hiány 6, egyéb 15 (`naplok/F218_GENERATOR_HIBALELTAR_SULYOSSAG_2026-11-13.md` „Összesítés”).
 
@@ -73,7 +73,7 @@ Ma: a TEREMT-001 visszaesés-kapuja a kiadott laphoz **RENDBEN** a #923-mal (`GA
 
 | Kapu | Mit fog meg | Hol fut | Ismert vakfolt |
 |---|---|---|---|
-| `eszkozok/olvasoi_kapu.py` (adat/SEMA.md 3.11: kb. 38 azonosító: BELSO, MINTA, MI_HANG, ANGOL_SOR, ZAROJEL, LISTA_NEVELO, NYERS_JEL, BDB_OLVASOI …) | a kész lap látható szövegének hibái | kész lapon: `ellenoriz.py` 32. szabály (kiadott lapok, CI); a lapgen mérésben; push előtt | csak a kimenetet látja; régi laphoz nem mér; az „ANGOL_SOR” és a „MUNKASZO” hamis találatot adott a műcímekre (N-F239b) |
+| `eszkozok/olvasoi_kapu.py` (adat/SEMA.md 3.11: kb. 38 azonosító: BELSO, MINTA, MI_HANG, ANGOL_SOR, ZAROJEL, LISTA_NEVELO, NYERS_JEL, BDB_OLVASOI …) | a kész lap látható szövegének hibái | kész lapon: `ellenoriz.py` 32. szabály (kiadott lapok, CI); a lapgen mérésben; push előtt | csak a kimenetet látja; régi laphoz nem mér; az „ANGOL_SOR” és a „MUNKASZO” hamis találatot adott a műcímekre (a #820 egyik nyitott tétele) |
 | `eszkozok/visszaeses_kapu.py` (0. kapu, DT952) | az új lap kategóriánként több találat, mint a kiadott lapon | a `/kiadas` 5/b lépése; a gazda kézzel a lapgen-mérésnél; **CI-ben nem** | csak az olvasói kapu kategóriáit számolja; a fajta-térkép nélkül mér (LISTA_NEVELO, D39); az elfogadás táblasora (`adat/visszaeses_elfogadas.tsv`) |
 | `eszkozok/lapgen/hash_or_kapu.py` + `regresszio.py` (hash-őr) | a mérce bemeneteinek (212 referenciasor) változása, rejtve maradása | push előtt (`push_elott.py` 1/b) és CI (`ellenorzes.yml`), ha a diff a generátort vagy a mérce bemenetét érinti | a gyökérjavítás alatt `naplok/F218_hash_szunet.tsv` 4 útvonalát nem méri; a szünet és az IRÁNY mondata eltért (lásd 5.) |
 | `lapgen/regresszio.py` szakasz-diff + engedélysorok (D19) | a régi (HAMART-001) laptól eltérő sorok; okonként egy engedély | push előtt / a gazda kézzel | a régi lap hibáját őrzi, ezért a D19 óta okonkénti |
