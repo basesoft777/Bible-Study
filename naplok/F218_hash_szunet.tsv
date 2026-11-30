@@ -3,7 +3,3 @@ utvonal	ok
 adat/lapgen_sablonok.tsv	218c: a sablontábla átírása (F241.5b PR-C D23, 1. gyökér: sablon_dontes_v2)
 adat/lapgen_bemenetek.tsv	218c: a jegyzék a javítás közben bővül (F241.5b PR-C, 3. gyökér)
 adat/forditasok.tsv	218c: a #888 (F7.A4–A9, Thayer-fordítások) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
-adat/bdb_forras_javitas.tsv	218c: a #878 (F240.L7, a BDB könyvhivatkozásainak feloldása) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
-adat/bdb_szakasz_hu.tsv	218c: a #878 (F240.L7, a BDB könyvhivatkozásainak feloldása) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
-adat/bdb_vers_jelentes.tsv	218c: a #878 (F240.L7, a BDB könyvhivatkozásainak feloldása) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
-konkordancia/BDB_teljes_unabridged.tsv	218c: a #878 (F240.L7, a BDB könyvhivatkozásainak feloldása) a #891 referenciája után változtatta; a hash a 218c végén okonként frissül
