@@ -94,6 +94,12 @@ def _tsv(utvonal, oszlopok):
     return ki
 
 
+def tsv_sorok(utvonal, oszlopok):
+    """A mérce egy naplótáblája sorszótárakként (a fejléc kötelezően `oszlopok`; eltérésnél MerceHiba). A modulon
+    kívüli hívók (a hash-őr) ezt hívják, nem a belső `_tsv`-t (GK-02)."""
+    return _tsv(utvonal, oszlopok)
+
+
 def sor_hash(sor):
     return hashlib.sha256(sor.encode('utf-8')).hexdigest()[:16]
 
