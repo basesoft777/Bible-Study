@@ -80,3 +80,5 @@ class Szabaly33(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+raise SystemExit(1)  # PROBA: szandekos bukas (visszavonando)
