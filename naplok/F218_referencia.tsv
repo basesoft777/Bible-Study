@@ -1,7 +1,7 @@
 # F218.1: a régi lapgenerátor (general.py --cel lexikon --id HAMART-001) referencia-kimenete és ténylegesen olvasott bemenetei, a regressziós kapu alapjához. A sha256 és a meret sorvég-normalizált tartalomból számolt (minden CRLF → LF a bájtokban), hogy a Windows-os munkafa és a CI LF-es fájlja azonos hash-t adjon. scope=sys.addaudithook open-napló, HAMART-001, PARDES_DATUM=2026-11-13 | forras=5e4344f6 | ts=2026-11-13
 tipus	b_id	utvonal	sha256	meret
 bemenet	B17	adat/bdb_forras_javitas.tsv	c278e004ac3a15400d3aa738541a427004bbb2ca090ba7e3f58c2cd93b547195	15321174
-bemenet	B18	adat/bdb_szakasz_hu.tsv	9cbe9c9a10aff0249c2998bd9cc7ebf785837331b08bf5a4401a8be718d14fee	14017695
+bemenet	B18	adat/bdb_szakasz_hu.tsv	dcdec445dc81137261a76a77d9b70dd92d03aa13164ca1e5d72547f8eba61aad	14017684
 bemenet	B17	adat/bdb_szakaszok.tsv	44362398134539235ac7929ba10b69d7067a528b2d48f44d27fe7c7a86216f07	12680601
 bemenet	B19	adat/bdb_vers_jelentes.tsv	34446858eee3120fbb2d4de9afd163fffd8031a4dae517a717b3ccdfae287926	25775792
 bemenet	B03	adat/elofordulasok.tsv	41a7ab79f03e954ba00ca68304528214d340c7ae948121394a8f552bd419c95b	121913
@@ -86,8 +86,8 @@ bemenet	B16	adat/szotar_szakasz_cimke.tsv	ec483107b3945c696e6de59b47bdbce60c1f77
 bemenet	B52	adat/szotar_szerepek.tsv	77a3d340c02009d31760900be8af198da5e168985704709f7a8c756c4a6426a8	4650
 bemenet	B55	adat/szoto/karoli_szotari_alak.tsv	2a9c4b80441b66147b6980f5853065046e74ed0ba249e772ff66217de092b286	3160043
 bemenet	B57	adat/tematikus_temak.tsv	6f1d4caa30e523e011918d233efd742518e853cddb3e18d7b38c61a07ad66fa3	37871
-bemenet	B20	adat/thayer_szakaszok.tsv	4154b76c34b5c1dff84cd08dd131a8ae3cabbd769610df1768d9b83867b7ff80	7329595
-bemenet	B21	adat/thayer_vers_jelentes.tsv	bad7f43e3bc14a32df986dbd4aeb47bc0ffe2ea193c4919d5fa1418731396963	7372991
+bemenet	B20	adat/thayer_szakaszok.tsv	70744d5007e7360d44b01f31273e4fc17980abad9ff13a194133a0810398e176	7329463
+bemenet	B21	adat/thayer_vers_jelentes.tsv	319fa336fc6adb810e7bac26c8aa339c60d40678f53740b6efdb0036228cd81a	7372991
 bemenet	B58	adat/tiltott_fordulatok.tsv	4640bed1a73774c0c08405ced15447eacd2c13887795106f9c7e77d586b933f9	1840
 bemenet	B38	adat/visszhang_megfelelok.tsv	20c3441096a04722cd62b9902f2bf83831a84cfbbf4487a6cdc57d2c90b1a115	81281
 bemenet	B39	adat/visszhang_tanuk.tsv	ad3c2efa448ae0a058c9bdcbe75660540b95dbf2287192a99dcb73f2b2a66c7b	12240
@@ -209,5 +209,5 @@ uj_bemenet	B68	adat/lapgen_bemenetek.tsv	790cd5d9bcb905f4372e95d89e209329d1c859f
 uj_bemenet	B47	motivumok/ISTENTISZT-001.md	283e546b4ebe6ff4671671e21dfd10087d69e779e72957d3433de68cce74c1f5	27867
 uj_bemenet	B64	konkordancia/Targum_PD.tsv	ef320a5fc30d02a59ae0cdd5f00142eaec7d272501c95872278206afa7f396c8	4998505
 uj_bemenet	B49	naplok/KIADAS_ISTENTISZT-001_lektor.md	8f4fbbccab28b32e9ef0dc70c4a1f5e3d1000f85ff809b66929dc6c45c7e4a74	6041
-uj_bemenet	B20	adat/thayer_forras_javitas.tsv	968a81ecd346360fb6acbf83234ef35ecfc912d0ea1845f9630cf81b59494bec	10301
+uj_bemenet	B20	adat/thayer_forras_javitas.tsv	5b02fcb2dcf512d95ba920062c5b499c5af9a3c8464d820253eb5fb9f04653a7	10301
 uj_bemenet	B76	adat/olvasoi_indoklasok.tsv	e4f7be9b59c78138d86d7363e3c9fe03e3029d9c50a0887a25a001d7dc852363	4705

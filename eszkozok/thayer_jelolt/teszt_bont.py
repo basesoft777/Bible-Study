@@ -275,6 +275,34 @@ class F203Fejek(unittest.TestCase):
         self.assertEqual([x[0] for x in sz], ['cim', '-/2/-', '-/2/a', '-/2/b'])
 
 
+class AngolEnGlossza(unittest.TestCase):
+    """F07 A10 (b): G1473 — a vesszőre végződő bekezdés után álló egyedüli `I.` az angol „I” (én) glossza, nem romai fej
+    (az ELLENOR_F07_A10_D2 lelete: az „I.” üres szövegű jelölőnek tűnt, sz3)."""
+
+    def test_g1473_i_glossza_nem_fej(self):
+        sz = _ut('<p>personal pronoun, </p><p><span class="lexheading">I.</span> </p><p><b>1.</b> The nominatives ἐγώ</p>')
+        # az `I.` a fej-bekezdéssel egy szakasz (azonos útvonal); a számfej útvonalában nincs romai tag
+        self.assertEqual([x[0] for x in sz], ['cim', 'fej', '-/1/-'])
+        self.assertEqual(sz[1][2], 'personal prono')
+        teljes = bont.szerkezet('<div><p><b>G9 — x</b></p><p>personal pronoun, </p><p><span class="lexheading">I.</span> </p></div>')
+        self.assertEqual(teljes[1]['plain'], 'personal pronoun, I.')
+
+    def test_valodi_egyedul_allo_i_fej_marad(self):
+        # G0907, G4862: a mondatzáró ponttal végződő bekezdés után az egyedüli `I.` romai fej (jelölő)
+        sz = _ut('<p>to dip, others.</p><p><span class="lexheading">I.</span> </p><p><b>1.</b> properly</p>')
+        self.assertEqual([(x[0], x[1]) for x in sz], [('cim', ''), ('fej', ''), ('I/-/-', 'I.'), ('I/1/-', '1.')])
+
+    def test_i_nem_egyedul_vesszo_utan_fej_marad(self):
+        # a vessző utáni `I.` csak akkor glossza, ha egyedül áll a bekezdésben (szöveggel együtt valódi fej)
+        sz = _ut('<p>foo, </p><p><span class="lexheading">I.</span> bar</p>')
+        self.assertEqual([x[0] for x in sz], ['cim', 'fej', 'I/-/-'])
+
+    def test_a_mai_tabla_g1473(self):
+        sz = bont.szerkezet(bont.lexikon_beolvas()['G1473'][1])
+        self.assertTrue(all(not x['utvonal'].startswith('I') for x in sz))
+        self.assertTrue(sz[1]['plain'].endswith('personal pronoun, I.'))
+
+
 class Tabla(unittest.TestCase):
     def test_fejlec(self):
         with open(TABLA, encoding='utf-8') as f:

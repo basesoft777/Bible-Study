@@ -57,7 +57,7 @@ class Betolto(unittest.TestCase):
     def test_ellenoriz(self):
         hibak, stat, _ = TB.ellenoriz()
         self.assertEqual(hibak, [])
-        self.assertEqual(stat['szakasz'], 17220)  # F186: + a bekezdésen belüli fejnél nyíló, − az összevont azonos útvonalú szakaszok; F203: − a K2c/K2d hamis fejek (összevonva), + a K1d belső fejek
+        self.assertEqual(stat['szakasz'], 17219)  # F07 A10 (b): − G1473 sz3 (az I. glossza a fej-bekezdéssel egy szakasz); F186: + a bekezdésen belüli fejnél nyíló, − az összevont azonos útvonalú szakaszok; F203: − a K2c/K2d hamis fejek (összevonva), + a K1d belső fejek
 
 
 class Szolista(unittest.TestCase):
@@ -186,6 +186,19 @@ class Sigla(unittest.TestCase):
         # pozitív: az önálló sigla továbbra is ellenőrzött, a fordítás láncbeli betűje nem pótolja
         self.assertEqual(TK.ellenoriz_sigla('G L T Tr WH', 'G L T Tr WH', s), ('RENDBEN', '3 besorolt sigla rendben'))
         self.assertEqual(TK.ellenoriz_sigla('T WH; N. T.', 'WH; N. T.', s)[0], 'SERTES')
+
+    def test_kapu_new_t_old_t_nem_sigla(self):
+        # a G3051 gyökéroka: `of the New T.` (kiírt előtag) -> a `T` a Testament rövidítése, nem a Tischendorf-sigla
+        for szoveg in ('like αἱ γραφαί of the New T. in the Epistle', 'the Old T. use', 'New T. usage'):
+            self.assertIsNone(TK._re('T').search(szoveg), szoveg)
+        # pozitív: az önálló és a más szó utáni T továbbra is sigla
+        for szoveg in ('(L T Tr WH)', 'Gen. T', 'Newton T', 'the new T. is', 'T WH; New T.'):
+            self.assertIsNotNone(TK._re('T').search(szoveg), szoveg)
+        s = [{'forrasalak': 'T', 'allapot': 'besorolt', 'magyar_alak': TK.VALTOZATLAN}]
+        # a forrás egyetlen T-je a New T.-ben áll: nincs mit ellenőrizni; a fordításban nem kell `T`
+        self.assertEqual(TK.ellenoriz_sigla('of the New T. in', 'az Újszövetségben', s), ('RENDBEN', '0 besorolt sigla rendben'))
+        # negatív: ha az önálló T a New T. mellett is áll, a hiánya SERTES
+        self.assertEqual(TK.ellenoriz_sigla('T WH; the New T.', 'WH; az Újszövetség', s)[0], 'SERTES')
 
     # --- F145: a 16. kapu három tűrése (DT-F142b/c) -------------------------------------------------------------------------
     PHILO = [{'forrasalak': 'Philo', 'tipus': 'antik szerző', 'allapot': 'besorolt', 'magyar_alak': 'Philón'}]
