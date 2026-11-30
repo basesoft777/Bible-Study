@@ -199,19 +199,29 @@ def meres(ts=None):
 
 def parok_linkek(strong, mappa=PAROK_MAPPA):
     """[(vers, kisbetűs Károli-alak)] a Strong összes linkjére."""
-    cel = strong_kulcs(strong)
-    ki = []
-    for fn in sorted(os.listdir(mappa)):
-        if not re.match(r'^parok_.+\.tsv$', fn):
-            continue
-        with open(os.path.join(mappa, fn), encoding='utf-8', newline='') as f:
-            for l in f.read().split('\n'):
-                if not l or l.startswith('#') or l.startswith('vers\t'):
-                    continue
-                m = l.rstrip('\r').split('\t')
-                if len(m) > 5 and len(m[5]) >= 5 and m[5][1:5].isdigit() and m[5][0] + str(int(m[5][1:5])) == cel:
-                    ki.append((m[0], m[2].lower()))
-    return ki
+    return list(_parok_index(mappa).get(strong_kulcs(strong), []))
+
+
+_PAROK_INDEX = {}
+
+
+def _parok_index(mappa):
+    """Egyszeri átfutás: {Strong-kulcs: [(vers, kisbetűs Károli-alak)]} a mappa összes `parok_*.tsv` fájljából (F7 A10: a Thayer
+    5 426 Strongjára a Strongonkénti újraolvasás órákig tartott). A sorrend a fájlok és a sorok sorrendje, mint korábban."""
+    if mappa not in _PAROK_INDEX:
+        idx = {}
+        for fn in sorted(os.listdir(mappa)):
+            if not re.match(r'^parok_.+\.tsv$', fn):
+                continue
+            with open(os.path.join(mappa, fn), encoding='utf-8', newline='') as f:
+                for l in f.read().split('\n'):
+                    if not l or l.startswith('#') or l.startswith('vers\t'):
+                        continue
+                    m = l.rstrip('\r').split('\t')
+                    if len(m) > 5 and len(m[5]) >= 5 and m[5][1:5].isdigit():
+                        idx.setdefault(m[5][0] + str(int(m[5][1:5])), []).append((m[0], m[2].lower()))
+        _PAROK_INDEX[mappa] = idx
+    return _PAROK_INDEX[mappa]
 
 
 def strong_pad(s):
