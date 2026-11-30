@@ -60,6 +60,25 @@ lefutna. Dokumentált eset: `lekerdez.py`, `grammatikai_strongok_general.py`,
 
 Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python eszkozok/teszt_futtat.py` hívással futnak (Windowsról és WSL-ből is, `--gyors`: a lassú `teszt_szintek.py` nélkül): a WSL venv-jét és a WSL-natív `~/pardes/pardes.db`-t választja, kiírja, melyik adatbázist nyitotta meg, és figyelmeztet, ha az a `/mnt/c` alatt van; `PARDES_DB` nélküli kézi futtatás a `/mnt/c`-ről 45+ perc (#100, DT160).
 
+## Párhuzamos futások — a más session folyamata és a zárfájl
+
+*Szabály: `CLAUDE.md` „Munkamód” 7. (egyszerre egy lapgen-tesztfutás; más session folyamatát soha nem állítod le).*
+
+**A nehéz futás és a más session folyamata.** Egy lapgen-tesztfutás (`eszkozok/lapgen/tesztek/futtat.py`, a HAMART-regresszió, a push előtti kapu lapgen-része) 3–4 GB, ezért a gép sorában fut (`eszkozok/gepsor.py`, `MUNKAMENET.md` „Az ellenőrzés lépései” 5.); a korábbi kézi `python.exe`-lista helyett ez. Csak a saját, név szerint ismert pid-et állítod le; a `TaskStop` a `push_elott.py` gyermekfolyamatait nem öli meg, ezért a saját gyermeket pid és parancssor szerint azonosítod. Memóriahiánynál sem állítasz le más folyamatot: az integrátornak szólsz. *Mért kár (2026-11-22): a párhuzamos teljes tesztkör és push előtti kapu `MemoryError`-t adott; a tömeges `python.exe`-leállítás egy másik session (F235) tesztfutását is megszakította.*
+
+**A zárfájl (`~/.pardes/ellenorzes.zar`) törlése.** Elavult zárat csak akkor törölsz, ha a törlés pillanatában benne álló pid nem él. Egy hívásban kiolvasod a pid-et és megnézed, él-e (`Get-Process -Id`); a törlés a következő hívásban jön, közvetlenül előtte újraolvasva. Élő pidnél a törlés tilos, várni kell; ha mégis törlés történt, jelezd. *Mért kár (2026-11-21, F218a): a saját árva futás leállítása után azonnali törlés; közben a független ellenőr `futtat.py`-ja átvette a zárat, így az ő élő zárja tűnt el, és a futása egy ideig zár nélkül ment.*
+
+## WSL-indítás — a szerver és a tesztek
+
+*Szabály: `CLAUDE.md` „Shell” (az olvasó-szerver tesztjei csak `teszt_futtat.py`-val).*
+
+Az olvasó-szerver és a tesztjei a WSL `pardes` disztribúcióban futnak (ott van a projekt venv-je). Két csapda, mindkettő élesben okozott hibát (2026-10-14/15):
+
+1. **`PARDES_DB` mindig a natív példányra** (`~/pardes/pardes.db`). Nélküle a teszt a `/mnt/c/…/pardes.db`-t olvassa véletlen hozzáféréssel: 45+ perc a natív ~2 perc helyett (l. „Az olvasó-szerver tesztjei”). A kód és a `konkordancia/` a `/mnt/c`-ről olvasva gyors (#100, DT-F100a (c)).
+2. **`wsl -d pardes -e bash -lc "…"`, nem `wsl … -- bash -lc`**: a `--` a WSL alapértelmezett shelljén át adja tovább a parancsot, amely a `$VALTOZO`-kat előre, üresre fejti ki.
+
+Az asztali parancsikonok (belső 8765, nyilvános 8766, kereskedelmi 8768) az `eszkozok/olvaso_szerver/indit.sh`-t hívják (#100: régi példány leállítása, DB-szinkron `meta.epites_ts` szerint, `--ujratolt`). Feltétel: a fő checkout a `main`-en álljon, különben a régi indításra esnek vissza; merge után ezt ellenőrizd.
+
 ## TSV-olvasás — miért nem használható a `csv` modul
 
 *Szabály: `CLAUDE.md` „TSV-olvasás”.*
