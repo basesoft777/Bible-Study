@@ -34,7 +34,7 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 
 ### D1. Mit visz magával az olvasó net nélkül? (három fokozat) — **Te döntesz**
 
-**Eldöntve, a javaslat szerint** (DT-F0oa; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**Eldöntve, a javaslat szerint** (DT983; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Amit egyszer kinyitottam, az a vonaton is megnyílik. Ha akarom, egy gombbal letöltöm az egész Károlit a szókártyákkal. Ha előfizető vagyok, az előfizetés mélységét is.”
 
@@ -60,7 +60,7 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 
 ### D3. Honnan tudja az olvasó gépe offline, mihez van joga? — **eldöntve** (30 napos, mindent tartalmazó, automatikusan megújuló előfizetés); **Te döntesz** a türelmi idő hosszáról
 
-**A türelmi idő eldöntve, a javaslat szerint: 7 nap** (DT-F0ob; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**A türelmi idő eldöntve, a javaslat szerint: 7 nap** (DT984; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Előfizettem: harminc napig mindent látok, net nélkül is, és ha nem mondom le, magától megújul. Ha közben nem volt netem, az első kapcsolódáskor a gépem megtudja, hogy megújult.”
 
@@ -74,7 +74,7 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 
 ### D4. Mennyire védjük a letöltött fizetős tartalmat? — **Te döntesz**
 
-**Eldöntve, a javaslat szerint** (DT-F0oc; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**Eldöntve, a javaslat szerint** (DT985; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „A letöltött cikk az én eszközömön van; a lap lábában ott a fiókom azonosítója, és a feltételekben áll, hogy nem adhatom tovább.”
 
@@ -89,7 +89,7 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 
 ### D5. Hány eszközön lehet offline? — **Te döntesz**
 
-**Eldöntve, a javaslat szerint: 3 eszköz** (DT-F0od; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**Eldöntve, a javaslat szerint: 3 eszköz** (DT986; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 **Javaslat:** fiókonként **3 eszköz** egyidejűleg tart offline fizetős csomagot; a negyediknél az olvasó a fiókjában leválaszt egyet (önkiszolgáló, nincs ügyfélszolgálat). Online olvasásra nincs eszközkorlát.
 **Indok:** a jellemző olvasó telefon + tablet/laptop + asztali gép; a korlát a fiókmegosztást fékezi, az önkiszolgáló leválasztás a gépcserét nem bünteti. Az eszköz-azonosító a telepítéskor generált véletlen azonosító (nem ujjlenyomat, nincs személyes adat).
@@ -97,7 +97,7 @@ Mindegyiknél: mit tapasztal az olvasó → javaslat → indok → alternatíva.
 
 ### D6. Mi történik lejáratkor a letöltött fizetős tartalommal? — **Te döntesz**
 
-**Eldöntve, a javaslat szerint** (DT-F0oe; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**Eldöntve, a javaslat szerint** (DT987; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 *Az olvasó szemével:* „Lemondtam (vagy nem sikerült a terhelés). A kifizetett 30 nap végéig minden megy; utána a Károli, az alapszótár és a keresés marad, az előfizetéses mélység lezárul, és a gép szól, hogy a letöltött előfizetői csomag 30 nap múlva törlődik, hacsak újra elő nem fizetek.”
 
@@ -129,7 +129,7 @@ A szabály: egy blokk offline-fokozata nem lehet „lazább”, mint a jogosults
 
 ### D8. Kell-e szinkron az első változatba (olvasási hely, könyvjelző, jegyzet)? — **Te döntesz**
 
-**Eldöntve, a javaslat szerint** (DT-F0of; a szerkesztő, 2026-11-30: „1-6 rendben”).
+**Eldöntve, a javaslat szerint** (DT988; a szerkesztő, 2026-11-30: „1-6 rendben”).
 
 **Javaslat:** **az első változatban nincs szinkron**: az olvasási hely és a könyvjelző a készüléken marad (helyi tár). A második változatban belépett olvasónak az olvasási hely és a könyvjelző szinkronizál (kicsi adat, az utolsó írás nyer). Jegyzet csak igazolt olvasói igény után (a három külső vélemény közül kettő így javasolta).
 **Indok:** a szinkronhoz fiók kell az ingyenes olvasónak is, ez adatvédelmi és üzemeltetési teher; az offline olvasás szinkron nélkül teljes értékű. A jogosultság-jegy (D3) a fiókot már kezeli, így a 2. változat szinkronja erre épülhet.

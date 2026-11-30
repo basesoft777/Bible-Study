@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-11-30",
-   "commit": "d9c2fb83"
+   "commit": "5d9a52cf"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7659,6 +7659,78 @@
      "🟢"
     ],
     "sor": 920,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT983",
+    "feladat": "Olvasó offline, D1 (#890; 2026-11-30)",
+    "kerdes": "Mit visz magával az olvasó net nélkül?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 921,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT984",
+    "feladat": "Olvasó offline, D3 türelmi idő (#890; 2026-11-30)",
+    "kerdes": "Meddig nyílik offline a fizetős tartalom a 30 napos időszak vége után?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 922,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT985",
+    "feladat": "Olvasó offline, D4 tartalomvédelem (#890; 2026-11-30)",
+    "kerdes": "Mennyire védjük a letöltött fizetős tartalmat?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 923,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT986",
+    "feladat": "Olvasó offline, D5 eszközszám (#890; 2026-11-30)",
+    "kerdes": "Hány eszközön lehet offline fizetős csomag?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 924,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT987",
+    "feladat": "Olvasó offline, D6 lejárat (#890; 2026-11-30)",
+    "kerdes": "Mi történik lejáratkor a letöltött fizetős tartalommal?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 925,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT988",
+    "feladat": "Olvasó offline, D8 szinkron (#890; 2026-11-30)",
+    "kerdes": "Kell-e szinkron az első változatba?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 926,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
