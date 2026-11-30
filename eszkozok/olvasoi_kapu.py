@@ -1268,7 +1268,9 @@ def ell_kivonat(sorok):
     return ki
 
 
-KOLOFON_KOTELEZO = ('Kiadás', 'Próza modellje')
+# Kötelező Kolofon-sorok: az első név a mai (a sablontábla `kolofon.mezo.*` sora), a többi a régi és a befagyasztott
+# lapoké. A 218c 1. gyökere (sablon_dontes_v2) a `kolofon.mezo.proza_modell` sort átírta.
+KOLOFON_KOTELEZO = (('Kiadás',), ('A szöveg készítéséhez használt modell', 'Próza modellje'))
 KOLOFON_NEM_URES = ('Státusz', 'Kereszthivatkozás-napló', 'Sablon-megfelelőség', 'Forrás-study')
 
 
@@ -1283,9 +1285,9 @@ def ell_kolofon(sorok):
             if len(c) >= 2:
                 mezok.setdefault(c[0], (s.n, c[1]))
     ki = []
-    for k in KOLOFON_KOTELEZO:
-        if k not in mezok:
-            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % k))
+    for nevek in KOLOFON_KOTELEZO:
+        if not any(k in mezok for k in nevek):
+            ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs „%s” sor' % nevek[0]))
     if not any('Változásjegyzék' in s.szoveg for s in kol):
         ki.append(talalat('KOLOFON', BUKAS, kol[0].n, '', 'a Kolofonban nincs Változásjegyzék'))
     for k in KOLOFON_NEM_URES:
