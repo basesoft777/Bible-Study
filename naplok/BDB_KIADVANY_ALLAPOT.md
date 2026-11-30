@@ -66,7 +66,18 @@ A #902 nyitott pontjai (a VPS-döntés után) és az integrátor javaslata (loca
 
 **Billingo** (a szerkesztő: „népszerű, meg kellene nézni akkor mit tud”; webes felmérés, 2026-11-30, fiók nélkül): az API-s számlázás minden csomagban külön díjas kiegészítő; az API tud számlát, sztornót, kiküldést, PDF-et, külföldi partnert, 36 pénznemet, AAM-jelölést, díjbekérőt; NAV-szinkron minden csomagban (az API-számla automatikus bejelentését hivatalos szöveg nem mondja ki); webhook és beépített Stripe-összekötés nincs (a Számlázz.hu-nál sincs). Havi nettó, Basic + API-kiegészítő: 50 számla 4 080 Ft (Számlázz.hu Agent 2 690), 500 számla 7 680 Ft (Számlázz.hu 9 990). Forrás: billingo.hu/arak, billingo.hu/szolgaltatasok/api, api.swaggerhub.com/apis/Billingo/Billingo/3.0.14 (ts=2026-11-30). Ebből: 50 számla/hó alatt a Számlázz.hu olcsóbb, 51 fölött a Billingo [számítás, a sávhatárok szerint].
 
-**Külföldi vevők** (a szerkesztő kérdése: „mi a helyzet a külföldi vevőkkel?”; forrás: `naplok/kutatas_2026-10-27/jelentesek/Tamogatoi_es_elofizetesi_adoterhek.md` 51–55. sor): EU-s magánvevő 10 000 EUR/év együttes határ alatt a magyar szabály (az alanyi mentesség is), fölötte OSS; EU-s intézmény fordított adózás, közösségi adószám kell [könyvelő]; Szerbia az első eladástól regisztráció. EU-n kívül (UK, USA) a repóban nincs anyag [manual, nem ellenőrzött]: az angol kiadás előtt külön felmérés; ott a viszonteladó (Paddle) lehet a jobb út.
+**Külföldi vevők** (a szerkesztő kérdése: „mi a helyzet a külföldi vevőkkel?”; forrás: `naplok/kutatas_2026-10-27/jelentesek/Tamogatoi_es_elofizetesi_adoterhek.md` 51–55. sor): EU-s magánvevő 10 000 EUR/év együttes határ alatt a magyar szabály (az alanyi mentesség is), fölötte OSS; EU-s intézmény fordított adózás, közösségi adószám kell [könyvelő]; Szerbia az első eladástól regisztráció. EU-n kívül (UK, USA): a felmérés kész (#908, `naplok/KULFOLDI_ELADAS_UK_USA_TERV_2026-11-30.md`; a szerkesztő: „már most tervezzük be az amerikai / angol eladás - tehát a lehetőségnek / tervnek késznek kell lennie”).
+
+**Az angol/amerikai eladás nyitott döntései** (a #908 7. pontja; a szerkesztőé):
+
+| # | Kérdés | Javaslat | Állás |
+|---|---|---|---|
+| K1 | UK/US vevő: viszonteladó (MoR) vagy közvetlen eladás saját UK- és amerikai regisztrációval | MoR: Stripe Managed Payments, tartaléknak Paddle (kb. 8–12% összdíj; 15 USD-s kötet ≈ 1,26 USD, 6 USD/hó ≈ 0,70 USD) | nyitott |
+| K2 | Stripe-kérdés: elfogadja-e a mellékállású EV-t és a szótár-előfizetést; USD→HUF kifizetés | Igen, a fiók megnyitásakor; Paddle csak elutasítás után | nyitott (külső közlés) |
+| K3 | Magyar könyvelői vélemény a MoR-bevétel könyveléséről és NAV-jelentéséről | Igen, az első angol eladás előtt (hivatalos forrás nincs: a terv gyenge pontja) | nyitott |
+| K4 | Amerikai adótanácsadói vélemény (W-8BEN, forrásolás; a HU–US egyezmény 2024 óta nem él) | Igen, egyszer, az első amerikai eladás előtt | nyitott |
+| K5 | Az angol ár bruttó vagy adó felül | USA: adó felül; UK: áfával együtt | nyitott |
+| K6 | Az előfizetés UK-besorolása a HMRC-től | Most nem; csak közvetlen útnál | nyitott |
 
 ## 6. Munkaigény session-időben
 
