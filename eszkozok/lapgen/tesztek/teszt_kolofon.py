@@ -9,6 +9,7 @@ csak generált változás; kézi próza vagy adat változása → BUKÁS); a kö
 (GK-28); a licenckapu (N223, D14): a lap adatát adó minden kötelező megjelölésű forrás minden megjelölés-mondata a
 Kolofonban, és minden forrás neve a forrástáblában, a tisztázatlan licencű a licencállapot mondatával. A táblákat a teszt maga olvassa (`split('\t')`), nem a generátor kódjával.
 """
+import sys
 import dataclasses
 import datetime
 import os
@@ -26,6 +27,11 @@ from lapgen.megjelenites.md import kolofon as MD
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szamitas import kolofon as SZ
 from lapgen.szoveg import MotivumId, SablonHiba, SablonSor, kiiras, sablon
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 DATUM = datetime.date(2026, 11, 13)
@@ -330,6 +336,20 @@ class Frissesseg(unittest.TestCase):
         sor = next(s for s in kapcs.split('\n') if ISTENTISZT in s.split('\t'))
         j = self._f(_HamisGit('f' * 40, {'adat/kapcsolatok.tsv': kapcs.replace(sor, sor + 'x', 1)}))
         self.assertIs(j.allapot, jovahagyas_be.Frissesseg.ELAVULT)
+
+    def test_minden_motivumra_szolo_sor_valtozasa(self):
+        """Az elutasítási okok `*` sora (a lapra kerülő kézi címke és megjegyzés) a jóváhagyás tárgya: a változása új
+        nézést kér (D20 (2)); más motívum saját sora nem."""
+        ut = 'adat/elutasitasi_okok.tsv'
+        with open(os.path.join(kozos.GYOKER, *ut.split('/')), encoding='utf-8') as f:
+            okok = f.read().replace('\r\n', '\n')
+        sorok = [s for s in okok.split('\n') if s and not s.startswith('#')][1:]
+        csillag = next(s for s in sorok if s.split('\t')[1] == '*')
+        j = self._f(_HamisGit('f' * 40, {ut: okok.replace(csillag, csillag + 'x', 1)}))
+        self.assertIs(j.allapot, jovahagyas_be.Frissesseg.ELAVULT)
+        mas = next(s for s in sorok if s.split('\t')[1] not in ('*', ISTENTISZT))
+        j = self._f(_HamisGit('f' * 40, {ut: okok.replace(mas, mas + 'x', 1)}))
+        self.assertIs(j.allapot, jovahagyas_be.Frissesseg.CSAK_GENERALT)
 
     def test_nincs_lap_es_nincs_atnezes(self):
         self.assertIs(self._f(_HamisGit(None)).allapot, jovahagyas_be.Frissesseg.NINCS_LAP)

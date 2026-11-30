@@ -1,0 +1,6 @@
+# F243 — az integrátor döntései (MUNKAMENET „Szereposztás”: a döntés fájlban él)
+
+| # | Dátum | Kérdés – döntés – indok | A szerkesztő szava | Visszavonja |
+|---|---|---|---|---|
+| D1 | 2026-11-30 | Mehet-e a memória-archiválás? – Jóváhagyva a brief 5. szakasza szerint, feltétellel: egyetlen ma érvényes szabály sem vész el; minden archivált fájl szabálya grep-igazoltan a tanulságfájlban (MEMORY.md) vagy repóbeli szabályhelyen áll, a táblában soronként. A `NYITOTT_FELADATOK.md` „Lezárva” archiválása nem a #887-be: később külön, kis PR. A memória-lépést utód session viszi, saját ágon, saját PR-ban. – Indok: a brief 4. szakasz 2. ⛔ pontja. | „Folytassuk a munkát a tervek szerint” (2026-11-30) | — |
+| D2 | 2026-11-30 | Mehet-e a tanulság-tervezet (24 soros MEMORY.md; az integrátori munkarend és a cikk-/lapmenet tapasztalati szabályai a `MUNKAMENET.md`-be; két új `CSAPDAK.md`-szakasz)? – Mehet, két javítással: a Fable-sorban a plafon 50% (a 99% a heti keret megállási küszöbe, mindkettő áll); a takarékossági sorba vissza a fő szabály (egy ellenőrzés + egy javítókör). Feltétel: a táblában soronként igazolt szabályhely; a `MUNKAMENET.md` növekedése bájtban a PR leírásába. – Indok: áthelyezés, nem új szabály; a 30 sor / 4000 bájt nem fér el mást. | — (az integrátor, a szerkesztő felhatalmazásával) | — |
