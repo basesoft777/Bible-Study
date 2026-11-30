@@ -1,6 +1,6 @@
 # A BDB magyar fordítása mint fizetős kiadvány — eladhatósági felmérés (2026-11-30)
 
-**Fő lelet:** a kiadványhoz **8 099 Strong-szám mind lefedett** (0 üres, 0 hiányzó fordítás; 29 902 élő sor, 6 490 419 karakter, 1 011 709 szó), de **négy akadály** áll az eladás előtt: (1) a digitális forrás (DictBDB.json) licence „tisztázatlan” a repó szerint; (2) a #878 (F240.L7: 19 → 0 rosszul feloldott könyvhivatkozás) még **nyitott**, a main-en a hiba bent van; (3) az F240.L8 (kiesett arab/etióp szavak) még nincs megmérve, a saját közelítő számlálásom legalább **79 sor / 72 Strong** (hamis, csonka olvasói szöveg); (4) a szöveg gépi fordítás (29 968 Sonnet + 30 Opus sor, 2 üres modell-mezővel), a szerzői jogi védettsége jogászi kérdés (DT116). A fix havi költség egyéni vállalkozóként (mellékállás) **13 600–37 500 Ft/hó** [becslés a repó jelentéseiből]; 4 990 Ft-os áron ez havi **3–8** eladással fedezett közvetlen értékesítésnél.
+**Fő lelet:** a kiadványhoz **8 099 Strong-szám mind lefedett** (0 üres, 0 hiányzó fordítás; 29 902 élő sor, 6 490 419 karakter, 1 011 709 szó), de **négy akadály** áll az eladás előtt: (1) a digitális forrás (DictBDB.json) licence „tisztázatlan” a repó szerint; (2) a #878 (F240.L7: 19 → 0 rosszul feloldott könyvhivatkozás) még **nyitott**, a main-en a hiba bent van; (3) az F240.L8 (kiesett arab/etióp szavak) még nincs megmérve, a saját közelítő számlálásom legalább **79 sor / 72 Strong** (hamis, csonka olvasói szöveg); (4) a szöveg gépi fordítás (29 968 Sonnet + 30 Opus sor, 2 üres modell-mezővel), a szerzői jogi védettsége jogászi kérdés (DT116). Az angol, könyvenként szeletelt kiadvány (6. pont) fordítási költség nélkül indulhat; egy kis könyv (Jónás) szelete becslés szerint 46–82 oldal. A fix havi költség egyéni vállalkozóként (mellékállás) **13 600–37 500 Ft/hó** [becslés a repó jelentéseiből]; 4 990 Ft-os áron ez havi **3–8** eladással fedezett közvetlen értékesítésnél.
 
 *Proveniencia: scope=BDB-eladhatóság | forras=a repó (adat/forditasok.tsv, adat/licencek.tsv, naplok/, DONTESEK.md, NYITOTT_FELADATOK.md, IRANY.md) és `gh pr view` | ts=2026-11-30 | modell=claude-sonnet-5-5. A számok szkripttel számoltak (`split('\t')`), a nyers tábla a kontextusba nem került. Új webes kutatás nem történt.*
 
@@ -126,6 +126,79 @@ Előfeltételek a fentiekhez, külön: az L7 merge (kész, csak a merge), az L8 
 
 **Jogi korlát az értékesítési formára:** `Elofizetes_es_tamogatoi_modell.md` 49–58. sor: fizetőfal mögé csak olyan tartalom kerülhet, amelyhez a projektnek kizárólagos joga van; BY-SA-eredetű tartalom (Louw–Nida, SDBH, LSJ) zárt rétegben nem lehet. A BDB-fordítás az `BDB_forditas` sor szerint „minden jog fenntartva”, és a DT-F86c a saját fordítást kifejezetten nem engedi a freemium csomagba — tehát a jelenlegi döntések szerint a fordítás **fizetős rétegbe való**, de egy letölthető fájl nem „zárt réteg”: aki megveszi, másolatot kap; a licenc (EULA/felhasználási feltétel) és a vízjelezés a szerkesztő és a jogász kérdése. A jelentés a CC 4.0 2(a)(5)(C) pontját említi a technikai védelemről, emlékezetből idézve, nem igazolva.
 
+## 6. Angol nyelvű, olvasóbarát szeletelésű kiadvány (kiegészítés, a szerkesztő szavára)
+
+*A szerkesztő (2026-11-30): „szerintem angolnak is van alapja , olvasóbarát szeleteléssel”. Proveniencia: scope=BDB-angol-szelet | forras=konkordancia/TAHOT_kivonat.tsv, konkordancia/BDB_teljes_unabridged.tsv, adat/bdb_vers_jelentes.tsv, adat/bdb_szakaszok.tsv, konkordancia/LXX_versszintu_parok.tsv, adat/licencek.tsv; ingyenes elérés: élő oldalak 2026-11-30 | modell=claude-sonnet-5-5. Szkripttel számolva; a „becslés” jelzésű oldalszámok feltevésesek.*
+
+**Alap:** az angol BDB-szöveg maga a repóban van: `konkordancia/BDB_teljes_unabridged.tsv`, 8 099 szócikk, 6 332 581 karakter (a `DictBDB.json` származéka; licence: ugyanaz a „közkincs, de a digitális réteg tisztázatlan”, mint az 3. pontban). Ehhez kellene a szeletelés és a hozzákapcsolt saját adat.
+
+### 6.1 Milyen szeletelésekhez van ma kész adat?
+
+| Szeletelés | Kész adat | Mennyi |
+|---|---|---|
+| **Bibliai könyv szerint** (a könyvben ténylegesen előforduló szavak) | `TAHOT_kivonat.tsv`: szóalakonkénti Strong-számok, 39 könyv | 469 300 sor, 8 557 különböző Strong, ebből 8 023-hoz van BDB-szócikk (534 szám — főleg H9xxx nyelvtani toldalék — nincs); 76 BDB-szócikk a TAHOT-ban nem fordul elő |
+| **Vers → BDB-jelentéspont** (a BDB maga mely helyet mely jelentéspont alá sorolja) | `bdb_vers_jelentes.tsv` | 162 053 sor (145 383 „biztos”, 16 670 „kétes”), 721 sorhoz nincs könyv-kulcs; **csak a BDB saját hivatkozásait fedi, nem minden előfordulást** (pl. Jónás: 197 Strong a BDB-hivatkozásokban, 246 BDB-szócikkes Strong a TAHOT-ban) |
+| **Szócikk-szakaszok** (jelentéspont-bontás) | `bdb_szakaszok.tsv` | 36 621 szakasz, ebből 15 189 jelentéspont (átlag 233 karakter, medián 134); 17%-nyi (27 232 vers-sor) „tagolatlan”: ott csak a teljes szócikk adható |
+| **LXX-megfelelő** | `LXX_versszintu_parok.tsv` | 104 518 sor; **verszintű együttelőfordulás, nem szó-illesztés** (a fájl fejléce szerint); könyvenként pl. 1Móz 9 090, Zsolt 6 244, Jónás 492 |
+| **Károli-párosítás** (magyar, az angol kiadványban nem kell) | `bdb_karoli.tsv` | 62 526 sor |
+| Strong-glossza angolul | `glosszak_heber_hu.tsv` (`glossza_en`) | 11 677 sor |
+
+Nincs kész adat: szakaszonkénti (pl. fejezet- vagy perikópa-szintű) szókészlet-lista (a TAHOT versszintű, tehát a szakasz = versek összege kiszámítható, de nincs előállítva); szó-illesztett LXX-megfelelés; a szeletek szerkesztett nyitó- és kísérőszövege.
+
+### 6.2 Mekkora egy szelet?
+
+**A teljes szócikkekkel a szelet óriási, mert a gyakori szavak szócikkei hatalmasak** (H9005 47 280 karakter a magyar fordításban, H1961 25 870, H5414 24 802; az angol szócikkek hasonlók). Könyvenként (a könyvben előforduló BDB-szócikkes Strongok teljes angol szócikke, 1 800 / 3 200 karakter/oldal feltevéssel):
+
+| Könyv | Strong (BDB-szócikkel) | Angol karakter | A5 oldal [becslés] | A4 oldal [becslés] |
+|---|---|---|---|---|
+| Abdiás | 161 | 853 926 | 474 | 267 |
+| Jónás | 246 | 1 358 232 | 755 | 424 |
+| Ruth | 306 | 1 468 320 | 816 | 459 |
+| Példabeszédek | 1 301 | 3 141 301 | 1 745 | 982 |
+| 1Mózes | 1 734 | 3 471 815 | 1 929 | 1 085 |
+| Zsoltárok | 2 109 | 4 060 090 | 2 256 | 1 269 |
+| Ézsaiás | 2 381 | 4 159 947 | 2 311 | 1 300 |
+
+A 39 könyvszelet összege 98 169 443 karakter, vagyis **15,5-szerese** az egész szótárnak (6 332 581): a szeletek tartalma többnyire ugyanaz a szócikk. Egy kis könyv szelete is a teljes szótár kb. 13–23%-a (Abdiás 13,5%, Jónás 21,4%).
+
+**Olvasóbarát méret csak szűkítéssel jön ki:** ha egy szelet csak a könyvben a BDB által hivatkozott jelentéspontokat, plusz a szócikk fejlécét hozza (az átlagos jelentéspont 233, a fej+cím 269 karakter), a becslés: Abdiás 75 755 karakter (kb. 42 A5 / 24 A4 oldal), Jónás 147 626 (82 / 46), Ruth 206 174 (115 / 64), Példabeszédek 1 046 230 (581 / 327), 1Mózes 1 581 783 (879 / 494), Zsoltárok 1 966 665 (1 093 / 615), Ézsaiás 2 159 001 (1 199 / 675). **Ez durva becslés** (átlagos szakaszhosszal; a 17%-nyi tagolatlan Strongnál a teljes szócikk van beleszámolva; a szűkítés szabálya és a „mit hagyunk ki” szerkesztői döntés). A kis prófétai könyvek (Abdiás, Jónás, Náhum, Habakuk, Haggeus: 161–386 Strong) tehát egy száz oldal alatti, kézbe vehető kötet méretét adják; a nagy könyvek ezer oldal körüliek.
+
+### 6.3 Mi a saját („minden jog fenntartva”) és mi a nyílt?
+
+(`adat/licencek.tsv`; leltár, nem jogi vélemény)
+
+| Réteg | Licenc a táblában |
+|---|---|
+| Angol BDB-szöveg (1906) | közkincs a mű korából (DT-F33g); a digitális réteg (`DictBDB.json`) tisztázatlan (lásd 3. pont) |
+| TAHOT (szóalakonkénti Strong, a „mely szavak fordulnak elő”) | CC BY 4.0 (STEPBible; kötelező megjelölés, kereskedelmi használat engedett) |
+| OSHL / OSHL_BDB (igehely-kivonat) | CC BY 4.0 |
+| LXX_OS (LXX-szöveg és -morfológia) | CC BY 4.0 (a Rahlfs-szöveg közkincs) |
+| **`LXX_versszintu_parok`: a mi párosításunk** | **minden jog fenntartva** (saját rész) + CC BY 4.0 (LXX_OS, TAHOT) |
+| **`BDB_forditas`** (magyar; az angol kiadványba nem kerül) | minden jog fenntartva |
+| **`bdb_vers_jelentes`, `bdb_szakaszok`, `bdb_forras_javitas` (javított hivatkozások)** | külön sor nincs; a `projekt_adat` általános sora („minden jog fenntartva … a repó saját adat- és prózarétege; a harmadik fél adatára nem terjed ki”) alá esnek [következtetés, nem ellenőrzött; a vers→jelentés tábla a BDB szövegéből és a TAHOT-ból generált] |
+| Strong_szotar | CC BY 4.0 (a szövegek közkincsek) |
+| KJV-szöveg | közkincs, de az Egyesült Királyságban nyomtatásra/importra külön feltétel; a Strong-címkék tisztázatlanok (ne kerüljön bele) |
+| Károli-párosítás (`Karoli_Strong_parok`) | CC BY 4.0 (saját rész; magyar, az angol kiadványban nem kell) |
+
+Következmény: a **nyílt** rész (angol BDB-szöveg, TAHOT-alapú szókészlet, OSHL) bárkié, aki letölti; a **mi hozzáadott értékünk** zárt oldalon a verszintű LXX-párosítás, a vers → jelentéspont megfeleltetés és a hivatkozás-javítások (#821, #878; az utóbbi még nyitott). Ezek a rétegek ma `minden jog fenntartva` sorra támaszkodnak, de a CC BY-es forrásokból származtatottak, ezért megjelölés kell. Az `LXX_kivonat` (studybible.info) és az `LXX_lexicon` (CC BY-SA, LSJ-alapú) tisztázatlan/BY-SA: a kiadványba nem kerülhet (BY-SA zárt rétegben nem lehet, `Elofizetes_es_tamogatoi_modell.md` 49–58. sor).
+
+**Minőségi előfeltétel az angolnál is:** az angol szöveg a `DictBDB.json`-ból jön, ahol a héber szó dagesses pe-je dagesses memként áll (DT228: 0 dagesses pe a JSON-ban, 4 106 a lexikonban); a javítás sorsát nem ellenőriztem. Az L7 (#878) nyitott könyvhivatkozás-hibái az angol szövegben is megvannak (a javítás a közös forrásfájlon fut).
+
+### 6.4 Milyen ingyenes angol BDB-elérés létezik ma? (elsődleges forrás, ítélet nélkül)
+
+Megnézve 2026-11-30, nem a repóból:
+- **Bible Hub**, `biblehub.com/hebrew/<Strong>.htm` (pl. `/hebrew/1.htm`): a szócikk oldalán „Brown-Driver-Briggs” fejezet a teljes BDB-szöveggel, héberrel, hivatkozásokkal; a lap szövegében licencnyilatkozatot nem találtam (a lekérés HTTP 200).
+- **marvel.bible**, `marvel.bible/resource.php`: felsorolja a „Brown-Driver-Briggs Hebrew and English Lexicon [unabridged]”-et, „License: Public domain; Github repository.” (a repó `eliranwong/unabridged-BDB-Hebrew-lexicon` forrása; ez a mi `DictBDB.json`-unk is).
+- **Open Scriptures HebrewLexicon** (GitHub): `BrownDriverBriggs.xml`, CC BY 4.0 (`licencek.tsv` 50. sor).
+- **Sefaria** `/api/words` (BDB Dictionary, BDB Aramaic Dictionary): a repó 2026-11-08-án lekérte (`licencek.tsv` `BDB_rokon_irasok` sor; a Sefaria lexikon-adatán nincs licencmező). Ma egy automatikus lekérés HTTP 403-at kapott (a böngészős elérést nem néztem).
+- Blue Letter Bible lexikon-oldal (`/lexicon/h1/…`): a lekért lap szövegében BDB-t nem találtam; nem állítom, hogy nincs.
+
+**Mitől lenne más a miénk** (tény, nem ítélet): az ingyenes elérés Strong-számonként, egy-egy teljes szócikkel adja a szöveget; nem tartalmaz könyvenkénti vagy szakaszonkénti szókészlet-szeletet, a BDB hivatkozásainak javítását, verszintű LXX-megfelelést a repó adataival, és nincs kötetként letölthető, szerkesztett nyitó- és kísérőszöveggel. Hogy ezt a vevő megveszi-e, e-könyv-eladási adat nélkül nem mérhető.
+
+### 6.5 Munka (becslés ×1,7)
+
+A magyarral közös renderelő (4. pont) angolra is jó; a szeletgenerátor (könyv → Strong-lista → szócikk/jelentéspont-kivonat → LXX-sor) új, becslés 4 nyers nap (×1,7 ≈ 7 munkanap) az első kötetre, a további könyvek már csak generálás és mintaolvasás. Az angolnál nincs fordítási költség és nincs a gépi fordítás védettségének kérdése (DT116); marad a digitális réteg licence és a hivatkozás-/héberbetű-javítás.
+
 ---
 
 ## A szerkesztő döntései
@@ -138,3 +211,5 @@ Előfeltételek a fentiekhez, külön: az L7 merge (kész, csak a merge), az L8 
 6. **Mit adunk el és milyen áron?** Egyetlen nagy kötetet (kb. 2 000–3 600 oldal), vagy Strong-tartományonként bontva? Milyen ársávban gondolkodsz — a fenti táblában 2 990–9 990 Ft szerepel, a repóban e-könyv-árra nincs adat?
 7. **Elfogadod-e a „gépi fordítás” jelölést a kiadványon?** A 29 968 sor Sonnet-, 30 Opus-fordítás, kb. 21 sor emberi jóváhagyású; vállalod-e, hogy ezt a kiadványban kimondjuk (és a v3/v4 terminológia-eltérést is), vagy előbb lektori kört kérsz egy mintára?
 8. **Indulhat-e a kiadvány-előkészítés (kb. 13 munkanap)?** Ez pénzt nem költ, de munkát igen; csak az 1–4. döntés után javaslom.
+9. **Angol kiadvány is indulhat-e első termékként?** Mivel nincs fordítási költség és nincs a gépi fordítás védettségének kérdése, csak a digitális réteg licence és a javítások akadnak: szeretnéd, hogy az angol, könyvenkénti szeletű kötet legyen az első, kis próbakötettel (pl. Jónás, kb. 46–82 oldal becslés), és a magyar utána jöjjön?
+10. **Mit hagyjunk ki egy szeletből?** A teljes szócikk a gyakori szavaknál tízezres karakterszám: elfogadod-e, hogy egy szelet csak a könyvben a BDB által hivatkozott jelentéspontokat hozza (a méret ettől lesz olvasóbarát), a teljes szócikk pedig külön, kereshető mellékletben vagy a nyílt forrásra való hivatkozással?
