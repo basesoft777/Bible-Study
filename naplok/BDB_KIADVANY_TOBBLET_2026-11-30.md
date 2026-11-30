@@ -315,6 +315,29 @@ A 2.3 verssorrendes számításával (ritka szavak, < 50, magyar; szöveg nélk�
 
 ---
 
+## 8. A verssorrendes kötet teljes változata — Jónás és Zsoltárok (a szerkesztő: „számold”)
+
+*Proveniencia: scope=verssorrend-teljes, Jónás és Zsoltárok, magyar | forras=`adat/forditasok.tsv` (BDB, nem `elavult`), `adat/bdb_szakaszok.tsv` + `adat/bdb_szakasz_hu.tsv`, `adat/bdb_vers_jelentes.tsv` (a Károli-vers kulcsán; a görög összesítéshez csak a `biztos` sorok), `adat/karoli_strong/parok_Jon.tsv`, `parok_Zsolt.tsv`, `konkordancia/Macula_heber_*.tsv` (`gorog_strong`), `konkordancia/Strong_szotar.tsv` (görög lemma, CC BY 4.0, a szöveg közkincs; az LSJ-réteg nélkül), `konkordancia/TAHOT_kivonat.tsv`, `konkordancia/Karoli_1908.tsv` | ts=2026-11-30 | modell=claude-opus-5-5. Oldal = karakter / 1 800 (A5) vagy / 3 200 (A4), szedés nélkül (4. pont).*
+
+**Szabály** [definíció]: minden szó a versek sorrendjében (a H9xxx nyelvtani előtagok — névelő, kötőszó, elöljárószó-előtag — nélkül; ez a #900 2.3 „minden szó” köre). Bejegyzés a (Strong, jelentés) első előfordulásánál, kétféle ismétléssel: **egyszer a könyvben**, vagy **fejezetenként egyszer** (a javasolt ismétlés). Egy bejegyzés: fejsor és igehely (72 karakter) + **jelentés magyarul**: *pontos* (a BDB a verset idézi: az idézett jelentéspont), *triviális* (a szónak legfeljebb egy pontja van: a teljes, rövid szócikk) vagy *közelítő* (az első jelentéspont első 300 karaktere, jelölve) + **Károli-pár** („Károli: ” + a versben a héber szó mögött álló magyar szavak) + **LXX** („LXX: ” + legfeljebb 3 görög lemma Strong-számmal). Az LXX forrása: pontos bejegyzésnél a jelentéspont BDB által idézett (`biztos`) verseinek Macula-megfelelőiből a leggyakoribb, legalább kétszer előforduló görög szavak; triviálisnál a Strong összes Macula-megfelelőjéből ugyanígy; közelítőnél az adott vers Macula-megfelelője. Versfej: 10 karakter.
+
+| | Jónás, egyszer a könyvben | Jónás, fejezetenként | Zsoltárok, egyszer a könyvben | Zsoltárok, fejezetenként |
+|---|---|---|---|---|
+| Vers / vers-szó | 48 / 636 | 48 / 636 | 2 527 / 18 574 | 2 527 / 18 574 |
+| Bejegyzés (pontos + triviális + közelítő) | 277 (78 + 44 + 155) | 364 (82 + 57 + 225) | 3 400 (1 404 + 744 + 1 252) | 13 556 (3 517 + 1 863 + 8 176) |
+| Ebből a jelentés karaktere | 149 942 | 187 512 | 1 539 991 | 6 417 131 |
+| Károli-pár + LXX karaktere | 4 923 + 4 757 | 6 302 + 6 301 | 64 532 + 47 003 | 248 242 + 223 300 |
+| **Szöveg nélkül** | **180 046 kar — 100 A5 / 56 A4** | **226 803 — 126 / 71** | **1 921 596 — 1 068 / 600** | **7 889 975 — 4 383 / 2 466** |
+| **Héber + Károli szöveggel** | **192 704 — 107 / 60** | **239 461 — 133 / 75** | **2 322 710 — 1 290 / 726** | **8 291 089 — 4 606 / 2 591** |
+| Károli-pár a bejegyzések %-án | 99,6% | 98,9% | 99,9% | 99,4% |
+| LXX-megfelelő a bejegyzések %-án | 69,7% | 72,0% | 54,6% | 68,9% |
+
+**Lefedettség:** a vers-szavak **97,8%-ánál (Jónás, 622 / 636) és 99,0%-ánál (Zsoltárok, 18 392 / 18 574)** van Károli-pár (a héber szó felől nézve; a #900 5.2 78,2%-a a másik irány: a Károli-szavak közül hánynak van tartalmas héber párja). Az LXX-megfelelő a bejegyzések 55–72%-án áll: ahol hiányzik, ott a BDB-nek kevés idézett verse van a pontra (a kapu legalább két egyező verset kér), vagy a Macula a szónak nem ad görög megfelelőt (a Zsoltárokban gyakoribb).
+
+**Ami a méretet adja:** a teljes változatban a jelentés-szöveg a kötet 80–83%-a; a Károli-pár és az LXX együtt csak 5–6%. A **fejezetenkénti ismétlés a Zsoltároknál négyszeres méretet ad** (150 fejezet; a gyakori szavak közelítő bejegyzése fejezetenként újra megjelenik: 8 176 közelítő bejegyzés), Jónásnál csak +26%. [értelmezés] A Zsoltárokhoz a fejezetenkénti ismétlés csak rövidített közelítő bejegyzéssel (pl. a gyakori szónál a fejsor + egy sor) vagy kötetekre bontva (pl. öt könyv szerint, 5 × kb. 900 A5 oldal) kezelhető; Jónáshoz mindkét szabály egy vékony kötet. A közelítő bejegyzések aránya itt nagy (Jónás 155 / 277, Zsoltárok 1 252 / 3 400): ez a teljes változatnál a 3.2 „minden előfordulás jelentésponthoz” finomítását teszi értelmessé.
+
+**Munka, session-időben** [becslés ×1,7]: a teljes verssorrendes generátor (vers-iterátor, a három bejegyzés-típus, a két ismétlési szabály, Károli-pár, LXX-összesítés a kapuval) **1 session, kb. 3 óra → kb. 5 óra**; a kimenet szedése PDF/EPUB-ba (új eszköz, héber jobbról balra) **2–3 session, kb. 8 óra → kb. 14 óra**, egyszer, minden kötethez közös; könyvenként a generálás és a gépi ellenőrzés kb. 0,5 óra → 1 óra. **Emberi idő külön:** a Jónás-kötet mintaolvasása a szerkesztőnek kb. 2 óra.
+
 ## A szerkesztő döntései
 
 1. **Melyik legyen az első termék?** A rangsor (7. pont) gyors nyerő sávjában a verssorrendes kísérőkötet áll (magyarul és angolul, Jónással kezdve; Jónás magyarul 20 A5 oldal, a szöveggel 27), mellette a teljes magyar BDB betűnkénti kötetekben; elfogadod-e, hogy ezekkel induljunk, és melyik nyelven elsőként?
@@ -328,3 +351,4 @@ A 2.3 verssorrendes számításával (ritka szavak, < 50, magyar; szöveg nélk�
 9. **Mely további ötleteket vegyük sorba?** A 7. pont szerint a héber alapszókincs (300 szó, kb. 180 A5 oldal, emberi átnézéssel) és a Károli→héber fordított mutató (875 A5 oldal; az adat CC BY, tehát nyílt) a meglévő munkára épül; az arámi füzet és a motívum-témakötetek ma kis értékűek; az LXX jelentéspontonként csak a Macula szóillesztésével adható ki (a versszintű párok 89,8%-a zaj). Melyiket kéred?
 10. **Intézményi licenc:** kb. 22–24 hittudományi intézmény, az ELTE BTK és az OR-ZSE jöhet szóba (5.7); a szokásos forma egyszeri tartós vásárlás vagy éves előfizetés, egyedi áron — érdekel-e ez az út, és ha igen, előbb a gépi fordítás jelölésének kérdését (#895 7.) kell eldönteni?
 11. **Megnézzük-e a magyar versenytársat?** Egeresi László Sándor *Bibliai héber–magyar szótára* (2022) a legközelebbi magyar mű, bolti lapját nem találtuk (1.4); kéred-e, hogy könyvtári adatból (külső megkeresés nélkül) tovább kutassam?
+12. **A teljes verssorrendes kötetben hogyan ismétlődjön a bejegyzés?** Jónásnál a fejezetenkénti ismétlés 100 helyett 126 A5 oldal (szöveg nélkül), a Zsoltároknál viszont 1 068 helyett 4 383 (8. pont); a Zsoltárokhoz a fejezetenkénti ismétlést rövidített bejegyzéssel vagy öt kötetre bontva javaslom — melyiket kéred, vagy elég a könyvenként egyszeri bejegyzés?
