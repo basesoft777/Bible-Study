@@ -13,6 +13,9 @@
 ## (d) `9_tagolas` utalás-maszk (DT620 feltételei)
 `forditas_kapuk.py`: `_UTAL_H_LEZAR` (a magyar oldal lezárása, a `_UTAL_LEZAR` tükre: és/alatt/alább,lent,fent/a,az/sub/végén,elején kivétel; a névelő utáni szabad szó is szabad szó); a forrás-oldali bevezető nagybetűs `See`/`Cf` is; az `examples` kitöltő szó (G3361). Tesztek: `teszt_forditas_kapuk.py` `TagolasUtalasHuTukor` (6 mért eset pozitív + az utalás melletti valódi jelölő elhagyása negatív; maszk-határesetek).
 
+## CI-javítások (az integrátor jelzésére)
+- **F218 hash-őr:** a mérce három bemenete szándékosan változott; a `naplok/F218_referencia.tsv` négy sora frissítve (sha256 és méret, LF-normalizált bájtokon), okonként: B20 `adat/thayer_szakaszok.tsv` és B20 `adat/thayer_forras_javitas.tsv` (#917 (b): a G1473 újrabontása, ill. a bontó kódhash-e a fejlécben), B21 `adat/thayer_vers_jelentes.tsv` (ugyanaz, a G1473 sorszámai), B18 `adat/bdb_szakasz_hu.tsv` (lent). A HAMART-001 lap regressziós futását **nem** futtattam (a #914 mintáját követtem: csak a megnevezett sorok változnak); ha a lap Thayer-bemenete érintett, a regresszió az integrátor kapuja.
+- **E1 26. szabály (4 BDB-sor):** a `hu_illeszt.py` importálja a `forditas_kapuk.py`-t (a magyar oldali jelölőfelismerés), ezért a (d) maszk-változás jogosan érinti; `hu_illeszt.py --ts 2026-11-11` újragenerálta a `bdb_szakasz_hu.tsv`-t: 5 sor változott (H3427 sz18, H3782 sz19, H3956 sz7, H9009 sz11: `horgonnyal` → `illeszkedik`; csak a besorolás és a jelölőmező). `ellenoriz.py`: SÉRTÉS 0.
+
 ## Nem e tétel
-- `ellenoriz.py` 26. szabály SÉRTÉS (4 BDB-Strong: H3427, H3782, H3956, H9009; `hu_illeszt.py`): a diff BDB-adatot nem érint; régebbi.
 - `teszt_forditas_vedelem.py` `LaponAll.test_rontott_masolat_jelez` (G1311): régebbi (az ellenőri jelentés is jelezte).
