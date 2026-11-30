@@ -102,6 +102,20 @@ class Sablontabla(unittest.TestCase):
         hibak = ['%s: %s' % (s['kulcs'], t) for s in self.sorok for t in onref(s)]
         self.assertEqual(hibak, [])
 
+    def test_forditasra_var_jelolo_egyezik(self):
+        """A hiányzó fordítás jelölőjét magyarázó mondat (`e2.ubs_magyarazat`) betűre azt a jelölést idézi, amelyet a
+        lap kiír (`s4.forditasra_var`, `s4.p3.cim.var`); a régi „fordításra vár” nem áll benne (F241 D42)."""
+        mondat = {s['kulcs']: s['mondat'] for s in self.sorok}
+        jelolok = set()
+        for kulcs in ('s4.forditasra_var', 's4.p3.cim.var'):
+            m = re.search(r'\*\(([^)]*)\)\*', mondat[kulcs])
+            self.assertIsNotNone(m, kulcs)
+            jelolok.add(m.group(1))
+        self.assertEqual(len(jelolok), 1, jelolok)
+        magyarazat = mondat['e2.ubs_magyarazat']
+        self.assertIn('»%s«' % jelolok.pop(), magyarazat)
+        self.assertNotIn('fordításra vár', magyarazat)
+
     def test_motivum_id(self):
         hibak = ['%s: %s' % (s['kulcs'], m.group(1)) for s in self.sorok
                  for m in olvasoi_kapu.MOTIVUM_ID.finditer(lathato(s['mondat']))]
