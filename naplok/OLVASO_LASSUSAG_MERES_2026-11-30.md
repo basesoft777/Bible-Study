@@ -4,6 +4,12 @@
 
 *Proveniencia: scope=a mai olvasó-szerver (`main` 158af1df) 20 URL-lel, oldaltípusonként 2–6 URL, kérésenként ≥5 ismétlés (meleg n=7, hideg n=5) | forras=a repó `meres/lassusag_meres.py`, a WSL `pardes` disztribúció (8 mag, 7,9 GB, ext4 a vhdx-en), `~/pardes/pardes.db` (1,18 GB, `epites_ts` 2026-11-22T17:57:40Z), Python 3.12, SQLite 3.45.1, Flask 3.1.3, gunicorn 26.2.0 | ts=2026-11-30T08:40Z–09:47Z.*
 
+## Viszony az F235-höz (rövid)
+
+Az F235 (`naplok/F235_jelentes.md`, N230–N233) a kiinduló első/meleg-miss időket, a lekérdezésszámot és a hideg-DB kérdést már mérte (11-12-i DB, `/1Moz/1` 884 ms, `/Zsolt/119` 2965 ms az F235 előtt). **Új ebben a naplóban:** a válaszidő megoszlása adatbázis / Python / sablon / Flask / méret szerint oldaltípusonként, a 11-22-i DB-n és a 11-30-i kódon (az F235 óta a `/1Moz/1` meleg-miss 884 → 79 ms), továbbá az, hogy a hideg lemezolvasás maradt a fő baj. Új mérés nem indul; a kész számok maradnak.
+
+**Statikus előgenerálás oldaltípusonként** (a mért meleg és hideg számokból kiolvasható; a fájlkiszolgálás idejét nem mértem): fejezet és szó-lap nyer a legtöbbet (a hideg 1–14 s és a meleg 25–275 ms helyett egy fájl), a motívumcikk keveset (13–20 ms meleg, 0,2–0,7 s hideg), a keresés nem előállítható, élő marad.
+
 ## Lelet (a kérdés: mennyit nyer a statikus előgenerálás, és mi marad élő)
 
 1. **A mai olvasó melegen nem lassú.** Lapelőállítás, lap-LRU nélkül (a szerverbeli idő): Károli-fejezet 25–91 ms (Zsolt 119, a leghosszabb: 273 ms), szó-lap 92–275 ms (`/r/szo/H0430` töredék 234 ms), motívumcikk 13–20 ms, keresés 7–38 ms. Lap-LRU-találatnál a teljes HTTP-idő 1,5–2,4 ms (loopback).
