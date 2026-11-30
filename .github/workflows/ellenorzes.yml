@@ -2,6 +2,9 @@ name: ellenorzes
 
 on:
   pull_request:
+    # CI-fogyás csökkentése (a szerkesztő, 2026-11-25: „Igen, előbb csökkentsük”): draft PR-on nem fut,
+    # a ready_for_review indítja; az azonos PR korábbi futását az újabb commit leállítja (concurrency).
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -9,8 +12,14 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  # PR-onként egy élő futás; a main-en az újabb merge leállítja a régebbi, még futó ellenőrzést (a legfrissebb main számít).
+  group: ellenorzes-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+
 jobs:
   ellenorzes:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -287,7 +296,10 @@ jobs:
           # F0.43: az LSJ pótszöveg-soraihoz rendelt döntés (adat/lsj_forras_javitas.tsv) és az építésbe olvasztása
           python eszkozok/teszt_lsj_forras_javit.py
           K16=$?
-          if [ "$K1" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # F188: a helyi ellenorzes-zar es a lassu tesztek lefedett fajljai (a teszt_futtat.py _OLVASO_KOD listaja; csendben piros volt)
+          python eszkozok/ellenorzes/tesztek/test_zar.py
+          K17=$?
+          if [ "$K1" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
@@ -317,6 +329,7 @@ jobs:
   # F20 B6: a feladatkovetes szabalya (E18) -- kulon job, a fenti lepeseket
   # nem modositja (D6). A beerkezo/ mappa nincs a hatokoren.
   feladatkovetes:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
