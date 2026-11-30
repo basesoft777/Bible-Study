@@ -129,12 +129,12 @@ szócikk, magyarul 20 fordítássor javítva, 20 `forras_hash` frissítve, fizet
 utána: 158). A szakasz-javítótábla (`bdb_forras_javitas.tsv`) új sorai az L7 naplójára hivatkoznak (`forras_javit.f240_index`),
 „nem azonosított” sor 0; a vers → jelentés tábla és a javítótábla a nyugalmi pontig felváltva generálódik (a héber
 szórend-javítások száma változatlan: 16 827). A vers → jelentés táblában 15 hivatkozás kap helyes Károli-verset, 3 sor
-jelentéspontja változik (H2505 és H4161 kétes jelöléssel; H4673: N-F240b).
+jelentéspontja változik (H2505 és H4161 kétes jelöléssel; H4673: N251).
 
 **Kivétel (a minta nem hiba-előfordulásai, indokkal; `KIVETEL`):** személy- és helynevek (Dán törzse és területe 10 hely,
 Jónás próféta, Ezsdrás és Nehémiás kortársai, Józsué főpap), közszó („all numbers”, „in Exodus”), a darabszám-összegzés
 („3t. Jeremiah Lev 26:42”), a Jeruzsálemi targum jele (ᵑ7^Jer), a H5439 hivatkozás nélküli „Psalms,” jele. A H2518 „Neh 4:8”
-számcsere-gyanúja más hibaosztály: N-F240b (a H6981 „22Chr 31:4”-ével és a H4673 egy jelentéspontjával együtt).
+számcsere-gyanúja más hibaosztály: N251 (a H6981 „22Chr 31:4”-ével és a H4673 egy jelentéspontjával együtt).
 
 **Kapu:** `ellenoriz.py` 49. szabály (a javítás előtti állapoton 27 sértés; a javítókör óta a „Hos”, a magyar tapadás és az
 ékezet nélküli „Joel” is a mintában); teszt: `teszt_gyokerok_kapuk.BdbKonyvfeloldasKapu`. A vers → jelentés generátorban
