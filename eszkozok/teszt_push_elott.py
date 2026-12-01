@@ -36,6 +36,83 @@ def valos_workflow():
         return f.read()
 
 
+def gyors_alap_teszt():
+    """Ideiglenes repó: a gyors pont után beolvasztott main-változás nem kerül az ág fájljai közé."""
+    import tempfile
+    regi_root = P.ROOT
+    with tempfile.TemporaryDirectory(prefix='gyors_alap_') as d:
+        def g(*a):
+            r = subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                               cwd=d, capture_output=True, encoding='utf-8')
+            if r.returncode != 0:
+                raise RuntimeError('git %s: %s' % (' '.join(a), r.stderr.strip()))
+            return r.stdout.strip()
+
+        def commit(fajl, uzenet):
+            with open(os.path.join(d, fajl), 'w', encoding='utf-8') as f:
+                f.write(uzenet)
+            g('add', fajl)
+            g('commit', '-q', '-m', uzenet)
+            return g('rev-parse', 'HEAD')
+
+        g('init', '-q', '-b', 'main')
+        commit('alap.txt', 'alap')
+        g('checkout', '-q', '-b', 'ag')
+        commit('ag1.txt', 'ag egy')
+        pont = commit('ag2.txt', 'ag ketto')       # az utolsó zöld gyors próba feje
+        P.ROOT = d
+        try:
+            # a) a main előrehaladt, de nincs beolvasztva: a pont marad az alap (a gyors próba csak az újat méri)
+            g('checkout', '-q', 'main')
+            m1 = commit('main1.txt', 'main egy')
+            g('checkout', '-q', 'ag')
+            commit('ag3.txt', 'ag harom')
+            alap = g('merge-base', 'main', 'HEAD')
+            ellenoriz(P.gyors_alap(pont, alap) == pont, 'gyors alap: a main előrehaladt, de nincs beolvasztva: a pont marad az alap')
+            ellenoriz(alap == g('merge-base', 'main', pont), 'gyors alap: a merge-base az elágazás')
+            # b) main-beolvasztás a pont után
+            g('merge', '-q', '--no-edit', 'main')
+            g('checkout', '-q', 'main')
+            commit('main2.txt', 'main ketto')
+            g('checkout', '-q', 'ag')
+            g('merge', '-q', '--no-edit', 'main')
+            fej = g('rev-parse', 'HEAD')
+            alap = g('merge-base', 'main', fej)
+            hibas = g('diff', '--name-only', pont, fej).splitlines()
+            ellenoriz('main1.txt' in hibas and 'main2.txt' in hibas,
+                      'gyors alap (előfeltétel): a régi módszer (pont..fej) a main változását is hozná')
+            kapott = P.gyors_alap(pont, alap)
+            ellenoriz(kapott is None, 'gyors alap: main-beolvasztás a pont után: nincs gyors alap, az ág alapja marad')
+            jo = g('diff', '--name-only', (kapott or alap), fej).splitlines()
+            ellenoriz('main1.txt' not in jo and 'main2.txt' not in jo,
+                      'gyors alap: a main beolvasztott változása nem jelenik meg az ág fájljai között')
+            ellenoriz('ag3.txt' in jo and 'ag1.txt' in jo, 'gyors alap: az ág saját változása megmarad a mérésben')
+            # c) a pont a beolvasztás után frissül: a következő gyors próba ismét a ponttól mér
+            uj_pont = commit('ag4.txt', 'ag negy')
+            alap = g('merge-base', 'main', 'HEAD')
+            ellenoriz(P.gyors_alap(g('rev-parse', 'HEAD~1'), alap) == g('rev-parse', 'HEAD~1'),
+                      'gyors alap: a beolvasztás utáni zöld pont már használható')
+            ellenoriz(g('diff', '--name-only', uj_pont + '~1', uj_pont).splitlines() == ['ag4.txt'],
+                      'gyors alap: az új pont óta csak az új változás látszik')
+            # d) a kapu() bekötése (gyors_pont_alapja): a jegyzőfájl a .git alatt
+            import json
+            jegyzo = os.path.join(d, '.git', P.GYORS_FAJL)
+            fej = g('rev-parse', 'HEAD')
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] is None, 'gyors bekötés: nincs jegyzőfájl: az ág alapja')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': pont}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] is None, 'gyors bekötés: main-beolvasztás a pont után: az ág alapja')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': fej}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] == fej, 'gyors bekötés: pont == fej: nincs mit futtatni')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': g('rev-parse', 'HEAD~1')}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] == g('rev-parse', 'HEAD~1'),
+                      'gyors bekötés: a beolvasztás utáni zöld pont az alap')
+        finally:
+            P.ROOT = regi_root
+
+
 def main():
     wf = valos_workflow()
 
@@ -198,6 +275,9 @@ def main():
     ellenoriz(P.lap_erintes(['motivumok/TEREMT-001.md']) == (True, ['TEREMT-001']), 'gyors: motivumok/<ID>.md: csak az a lap')
     ellenoriz(P.lap_erintes(['naplok/KIADAS_HAMART-001_lektor.md', 'motivumok/TEREMT-001.md']) == (True, ['HAMART-001', 'TEREMT-001']),
               'gyors: két <ID>-s bemenet: két lap')
+
+    # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
+    gyors_alap_teszt()
 
     print()
     if HIBAK:
