@@ -505,5 +505,19 @@ class Thayer(unittest.TestCase):
         self.assertGreater(mert, 0)
 
 
+class KetesPont(unittest.TestCase):
+    """Z13, O36 (D55 7.): a kétes jelentéspont egy predikátum; a kártya gyenge jelölése és a 2. tábla jegyzete is ezt
+    olvassa, a jegyzet két ága az ok szerint."""
+
+    def test_a_ket_ag_es_a_biztos_sor(self):
+        from lapgen.ertekek import PontKetesseg
+        self.assertIsNone(K.ketes_pont({'bizonyossag': 'biztos'}))
+        self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:jp_tanu_elter'}), PontKetesseg.TANU)
+        self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:jp_tanu_sefaria'}), PontKetesseg.TANU)
+        for ok in ('jp_illesztes', 'jp_hatar', 'jp_tavol'):
+            self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:' + ok}), PontKetesseg.ILLESZTES)
+        self.assertEqual(K.bizonytalan_kodok({'bizonyossag': 'ketes:jp_hatar'}), [K.BIZONYTALAN_PONT])
+
+
 if __name__ == '__main__':
     unittest.main()

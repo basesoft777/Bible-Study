@@ -1030,3 +1030,6 @@ k3.jegyzet.teljesseg_egyenkent	Forrás: a motívum szavainak teljes bibliai kere
 k3.jegyzet.naplo	Forrás: a motívum korábbi kereszthivatkozás-naplója.	-	3	tablajegyzet.olvasoi_jegyzet	-
 k3.indok.osszesito	Az indok {n} versre vonatkozik; közülük az első szerepel itt: {indok}	n:szam, indok:lathato	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.indok.szerkesztoi_zaro	{indok} A szerkesztő ezeket a verseket együtt zárta ki.	indok:lathato	3	lexikon_general (F194: a szerkesztői döntés záró mondata)	-
+e2.jm.ketes.tanu	*A jelölt sor jelentéspontja bizonytalan: a szótár két független tagolása más pontot ad.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
+e2.jm.ketes.illesztes	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)
+e2.jegyzet.ketes	{igazolas} {ketes}	igazolas:lathato, ketes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)

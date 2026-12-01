@@ -22,6 +22,7 @@ from thayer_jelolt import thayer_bemenet
 
 from lapgen.bemenet import frissesseg
 from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.bemenet.kartya import ketes_pont
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.bemenet.nyelv import cimke_cellaalakok
 from lapgen.bemenet.szavak import b08_tahot
@@ -209,11 +210,12 @@ class Peldahely:
     """A BDB egy saját példahelye egy versre. `kulcs`: a példahely szakaszkulcsa, vagy None, ha nem
     azonosítható, melyik szócikk idézi a helyet (az `ok` ilyenkor a belső magyarázat); `idezett`: a hely a
     forrás saját alakjában (idézhető); `sorszam`, `karoli_vers`: belső mezők (csak megjegyzésbe kerülhetnek)."""
-    __slots__ = ('kulcs', 'sorszam', 'idezett', 'karoli_vers', 'forras_javitott', 'ok')
+    __slots__ = ('kulcs', 'sorszam', 'idezett', 'karoli_vers', 'forras_javitott', 'ok', 'ketes')
 
-    def __init__(self, kulcs, sorszam, idezett, karoli_vers, forras_javitott, ok):
+    def __init__(self, kulcs, sorszam, idezett, karoli_vers, forras_javitott, ok, ketes=None):
         self.kulcs, self.sorszam, self.idezett = kulcs, sorszam, idezett
         self.karoli_vers, self.forras_javitott, self.ok = karoli_vers, forras_javitott, ok
+        self.ketes = ketes      # a jelentéspont kétessége (`kartya.ketes_pont`; Z13, O36), None: biztos
 
 
 class ThayerPelda:
@@ -409,7 +411,8 @@ class Gerinc:
                 idezett=self._b.forrasszoveg('B19', 'nyers', r['nyers'], vers),
                 karoli_vers=self._b.belso('B19', 'karoli_vers', r['karoli_vers']),
                 forras_javitott=forras_javitott(r),
-                ok=self._b.belso('B19', 'szocikk_azonositas', ok)))
+                ok=self._b.belso('B19', 'szocikk_azonositas', ok),
+                ketes=ketes_pont(r)))
         return ki
 
     def _sor_utvonal(self, strong, bdb_id, vag_ut):

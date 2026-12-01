@@ -61,6 +61,12 @@ class IndokFajta(enum.Enum):
     NINCS_HOZZARENDELES = 'nincs_hozzarendeles'   # nincs hozzárendelés és szótári példahely
 
 
+class PontKetesseg(enum.Enum):
+    """A BDB-jelentéspont kétessége (SEMA 2.29 `bizonyossag`; Z13, O36, D55 7.)."""
+    TANU = 'tanu'                                 # független tanú más pontot ad (jp_tanu_elter, jp_tanu_sefaria)
+    ILLESZTES = 'illesztes'                       # a hely gépileg nem rendelhető biztosan ponthoz (a többi ok)
+
+
 class JegyzetFajta(enum.Enum):
     SZOKASOS = 'szokasos'                         # igazolás és jelentés
     TEMATIKUS = 'tematikus'                       # tematikus hely a lánc szava nélkül

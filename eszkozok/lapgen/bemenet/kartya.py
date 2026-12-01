@@ -20,6 +20,7 @@ import bdb_rovidites
 import bdb_vj_szabaly
 
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.ertekek import PontKetesseg
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 
 # --- hivatkozások a szövegben (a régi `hivatkozasok_a_szovegben`, a kiemelés mércéje) --------------------------------
@@ -504,9 +505,22 @@ def bizonytalan_kodok(r):
     kodok = [o for o in (r.get('okkod') or '').split(',') if o in bdb_vj_szabaly.BIZONYTALAN_OK]
     if r.get('vers_feloldas') in bdb_vj_szabaly.BIZONYTALAN_VERS:
         kodok.append(r['vers_feloldas'])
-    if (r.get('bizonyossag') or '').startswith('ketes'):
+    if ketes_pont(r) is not None:
         kodok.append(BIZONYTALAN_PONT)
     return kodok
+
+
+_TANU_OKOK = ('ketes:jp_tanu_elter', 'ketes:jp_tanu_sefaria')
+
+
+def ketes_pont(r):
+    """A jelentéspont kétessége (SEMA 2.29 `bizonyossag`): egy predikátum minden blokknak (Z13, O36, D55 7.).
+    None: biztos; `PontKetesseg.TANU`: független tanú más pontot ad; `PontKetesseg.ILLESZTES`: a hely gépileg nem
+    rendelhető biztosan ponthoz (`jp_illesztes`, `jp_hatar`, `jp_tavol`)."""
+    b = (r.get('bizonyossag') or '').strip()
+    if not b.startswith('ketes'):
+        return None
+    return PontKetesseg.TANU if b in _TANU_OKOK else PontKetesseg.ILLESZTES
 
 
 BIZONYTALAN_PONT = 'ketes_pont'

@@ -4,7 +4,7 @@ Minden látható mondat a sablontáblából jön (`e2.*`, `e21.*` kulcsok); itt 
 A tábla alatti jegyzet rövid, egysoros mondat a sor igazolásáról és a jelentéscímke indokáról; az azonos
 szövegű jegyzet egyszer áll, több sor is mutathat rá. A teljes belső leírás megjegyzésben marad.
 """
-from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, SzovetsegKod, UbsForras
+from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, PontKetesseg, SzovetsegKod, UbsForras
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel, lj_fej, lj_hivatkozas
 from lapgen.szoveg import prov
@@ -292,6 +292,16 @@ def _tomor(ny, token):
     return None
 
 
+def _ketes_mondat(ny, sor):
+    """Ha a sor valamelyik szavának címkéje kétes jelentéspontú BDB-példán áll (`kartya.ketes_pont`), a jegyzet
+    bizonytalansági mondata; különben None."""
+    okok = {i.ketes for token in sor.jelentes for i in token.indokok
+            if i.fajta is IndokFajta.BDB_PELDA and i.ketes is not None}
+    if not okok:
+        return None
+    return ny.s('e2.jm.ketes.tanu' if PontKetesseg.TANU in okok else 'e2.jm.ketes.illesztes')
+
+
 def _jegyzet(ny, sor, szopar):
     """A sor jegyzetének látható mondata."""
     jegyzet = sor.jegyzet
@@ -304,6 +314,10 @@ def _jegyzet(ny, sor, szopar):
             return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv), szo=alak.alak, kiejtes=alak.kiejtes)
         return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv, 'kiejtes_nelkul'), szo=alak.alak)
     igazolas = _igazolas(ny, jegyzet)
+    ketes = _ketes_mondat(ny, sor)
+    if ketes is not None:
+        # a kétes jelentéspontú BDB-példát a jegyzet nem mondja igazoltnak (Z13, O36, D55 7.)
+        return ny.s('e2.jegyzet.ketes', igazolas=igazolas, ketes=ketes) if igazolas is not None else ketes
     if szopar or len(sor.jelentes) > 1:
         mondatok = [igazolas] if igazolas is not None else []
         for token in sor.jelentes:
