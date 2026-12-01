@@ -6,7 +6,7 @@ A minta a `adat/karoli_modern/fedettseg_alakok.tsv` LLM-jelölt osztályaiból (
 regies_gyanu, nem_elotag) jön, kisbetűs alakonként egyszer, rögzített maggal (20261024),
 osztályonként arányosan rétegezve. Minden alakhoz az első Károli-vers, amelyben pontosan így áll
 (a szövegkörnyezet). A kérések az Anthropic Messages API-n mennek (REST, `requests`; a kulcs a
-`PARDES_API_KEY` környezeti változóból, csak a fejlécbe kerül, nem naplózódik). A tényleges
+`PARDES_API` környezeti változóból, csak a fejlécbe kerül, nem naplózódik). A tényleges
 token-felhasználás a válasz `usage` mezőjéből jön; a becslés a teljes maradékra ebből vetít.
 
 A modell válasza mérési melléktermék (modell_ellenorizetlen), nem a kiadott réteg, és nem
@@ -46,7 +46,7 @@ KOTEG = 50
 MODELL = 'claude-sonnet-5-5'
 MAX_TOKENS = 16000
 BASE = 'https://api.anthropic.com'
-KULCS_VALTOZO = 'PARDES_API_KEY'
+KULCS_VALTOZO = tokenek.KULCS_VALTOZO   # egy helyen definiálva (karoli_strong/tokenek.py)
 
 UTASITAS = """A Károli-biblia 1908-as szövegének szóalakjait modernizáljuk. A modernizálás szintje: csak a helyesírás és az igealak változik; a szókincs, a szórend és az írásjelek NEM.
 
@@ -119,9 +119,7 @@ def prompt(koteg, eltolas):
 
 def hivas(szoveg):
     import requests
-    kulcs = os.environ.get(KULCS_VALTOZO)
-    if not kulcs:
-        raise SystemExit('nincs %s' % KULCS_VALTOZO)
+    kulcs = tokenek.api_kulcs()
     fej = {'x-api-key': kulcs, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}
     torzs = {'model': MODELL, 'max_tokens': MAX_TOKENS, 'thinking': {'type': 'adaptive'},
              'output_config': {'effort': 'low'}, 'messages': [{'role': 'user', 'content': szoveg}]}

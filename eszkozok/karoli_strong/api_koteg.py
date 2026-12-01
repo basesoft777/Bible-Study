@@ -4,7 +4,7 @@
 
 A prompt ugyanabból a kódból jön, mint a subagentes futásnál (`sonnet_koteg.prompt_ir`,
 a `prompt_v3` hash-ellenőrzésével). Az SDK helyett REST (`requests`): a pypi.org a
-környezetben tiltott (egyeztetett eltérés). A kulcs a `PARDES_API_KEY` környezeti
+környezetben tiltott (egyeztetett eltérés). A kulcs a `PARDES_API` környezeti
 változóból jön és explicit megy a fejlécbe; nem íródik ki, nem naplózódik, fájlba nem kerül.
 Minden kimenet az `f22/vakproba/` alá kerül; a kész adat (`f22/valaszok/`) nem módosul.
 
@@ -52,7 +52,7 @@ BASE = 'https://api.anthropic.com'
 MODELL = 'claude-sonnet-5-5'
 MAX_TOKENS = 32000
 PLAFON_USD = 141.53    # F22 DT-F22i (2026.11.01): az evangéliumok + ApCsel külön 38 USD-s kerete; 103,5308 + 38 = 141,5308, lefelé kerekítve (előtte 104,36: az ÚSZ-levelek D45-kerete)
-KULCS_VALTOZO = 'PARDES_API_KEY'
+KULCS_VALTOZO = tokenek.KULCS_VALTOZO   # egy helyen definiálva (tokenek.py)
 USD_VERS = 0.0074       # `high` szint, Józsué-próba (0,00736 USD/vers, Batch-ár); a könyvplafon alapja
 KONYV_SZORZO = 1.5      # a könyvplafon tartaléka
 KONYV_MIN_USD = 1.00
@@ -119,10 +119,7 @@ def felso_becsles(bemenet_token, kerelmek):
 
 
 def kulcs():
-    k = os.environ.get(KULCS_VALTOZO)
-    if not k:
-        raise SystemExit('HIBA: a %s környezeti változó nincs beállítva' % KULCS_VALTOZO)
-    return k
+    return tokenek.api_kulcs()
 
 
 def kredit_hiba(status, szoveg):

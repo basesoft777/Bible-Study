@@ -6,7 +6,7 @@ A modell csak a beszúrás/törlés helyét mondja (egy horgony-szöveggel); a g
 beszúrása vagy törlése, és hogy a szócikk páratlan jeleinek száma csökken. A forrásszöveg nem íródik át (DT28).
 
   szaraz   --munka D           egysegek.jsonl + keresek.jsonl hálózat nélkül; kérésszám, token- és költségbecslés (manual)
-  kuld     --munka D --plafon USD   a kérések beküldése a Batch API-ra (PARDES_API_KEY; plafon nélkül tilos)
+  kuld     --munka D --plafon USD   a kérések beküldése a Batch API-ra (PARDES_API; plafon nélkül tilos)
   allapot  --munka D           a batch állapota
   begyujt  --munka D           a kész batch válaszai a valaszok.jsonl-be + futasnaplo.tsv (mért költség)
   alkalmaz --munka D [--ir]    a válaszokból B78-sorok; --ir nélkül száraz (darabszám, elutasítások a munkamappába)
