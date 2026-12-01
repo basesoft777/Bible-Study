@@ -104,6 +104,8 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_lsj_forras_javit.py',
     'eszkozok/lapgen/tesztek/teszt_sablontabla.py',
     'eszkozok/teszt_kontextus_figyelo.py',
+    'eszkozok/teszt_dontes_figyelo.py',
+    'eszkozok/teszt_akadaly_szemle.py',
     'eszkozok/teszt_helyorzo_atiras.py',
 ]
 STATIKUS_HIVASOK = [
