@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "85c300d4"
+   "commit": "75c31615"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6211,6 +6211,16 @@
      "🟢"
     ],
     "sor": 944
+   },
+   {
+    "id": "DT1019",
+    "feladat": "Az integrátor akadály-szemléje (2026-12-01)",
+    "kerdes": "A szerkesztő hiányolja a haladásban a proaktív elemet (a `/code-review` és az Explore a sessionök eszközlistájában végig ott volt, de senki nem javasolta). Vezessünk-e be állandó akadály-szemlét: cserénként és naponta a mért lassítók mindegyikére egy javaslat döntésre, kész eszközzel összevetve vagy saját skill, parancs írásával?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 947
    }
   ],
   "javasolt": [],

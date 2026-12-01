@@ -12,7 +12,7 @@
 3. **Gép sora (`eszkozok/gepsor.py`, FIFO, prioritás nélkül), 20:45-kor:** 1 fut + 5 vár; a generátor gazdájának két futása a 2. és a 4. helyen, három F251-kapufutás és egy integrátori push-kapu (csak egy MUNKAMENET-szövegváltozás) között. A teljes push előtti kapu a lapgen-tesztsorral kb. 18–21 perc; a lapgen-tesztsor teljes futása 501 teszt, kb. 18 perc. A tesztek közös gyorsítótára (mért becslés: kb. 36 → 17 perc) az IRANY 3. szálán parkol, az integrátor javaslatára tettük hátrébb.
 4. **Ismétlődő hibafajták ma:** öröklött lapgen-tesztbukás 3× (a lapgen-tesztek nincsenek a CI-ben; a main-en 29 bukás); az integrátor üzenete nem jut el a dolgozó gazdához 3× (az üzenet a futó fordulóig sorban áll; ma kézi megoldás: döntésfájl a jegyzetmappában, a gazda lépéshatáron nézi); a C: meghajtó megtelt (ideiglenes worktree-k a scratchpadekben, kb. 1,4 GB-onként).
 5. **Az integrátor napja:** kb. 15 bejövő kérdésre válaszolt (sablonszöveg-döntések, merge, kártyák), gyorsító javaslat a szerkesztő kérdéséig nem volt. Üzenet-indította fordulóban új sessiont csak kártyán lehet ajánlani; a szerkesztőnek kell rákattintania (ma 5×).
-6. **A ma bevezetett válasz:** akadály-szemle az integrátor munkarendjében (DT-F01): cserénként és naponta a mért lassítók mindegyikére egy javaslat, kész eszközzel összevetve vagy saját skill/parancs írásával.
+6. **A ma bevezetett válasz:** akadály-szemle az integrátor munkarendjében (DT1019): cserénként és naponta a mért lassítók mindegyikére egy javaslat, kész eszközzel összevetve vagy saját skill/parancs írásával.
 
 ## A három javaslat, amelyre a szerkesztő azt kérdezte: „hogyan javitanánk?”
 - (A) A lapgen-tesztsor közös gyorsítótára (36 → 17 perc) ötödik kivételként most.

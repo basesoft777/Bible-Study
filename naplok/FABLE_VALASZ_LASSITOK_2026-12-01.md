@@ -36,7 +36,7 @@ Közös minta [K]: a „csak a generátor fut” kivételei ugyanazt a gépi er�
 A 2., 3., 5. és 6. egy PR-ban, egy sessionnel, egy teljes kapuval: kb. 3 session-óra, ×1,7 ≈ 5 [K].
 
 ## 3. Miért lett az integrátor diszpécser
-- **Eseményvezérelt, nincs saját üteme** [K]: a munkarend minden pontja bejövő eseményhez kötött (MUNKAMENET:204–206); az akadály-szemle (DT-F01) is szöveg, amelyet semmi nem indít el.
+- **Eseményvezérelt, nincs saját üteme** [K]: a munkarend minden pontja bejövő eseményhez kötött (MUNKAMENET:204–206); az akadály-szemle (DT1019) is szöveg, amelyet semmi nem indít el.
 - **Nem lát mért adatot a lassítókról** [I]: a gép sorának nincs naplója (`218C_HALADAS_OKOK`:40, 62), a cserék okát csak az átadók prózája őrzi.
 - **Az alkalmazás korlátja** [I]: üzenet-indította fordulóban csak kártya (MUNKAMENET:202); ma 5 kattintás.
 - **A csere felejt** [I]: egy hét alatt 11 integrátor-session (`218C_HALADAS_OKOK`:57); [K] a mintázat több nap alatt látszik.
