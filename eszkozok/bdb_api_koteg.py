@@ -3,7 +3,7 @@
 """F38 — a BDB-fordítás adagjai az Anthropic Message Batches API-n (a 13. adagtól; DT-F38y).
 
 Az `eszkozok/karoli_strong/api_koteg.py` mintájára: ugyanaz a REST-hívó, költségszámítás, napló és git-mentés
-(import, nem másolat); a `PARDES_API_KEY` környezeti változóból jön a kulcs, nem íródik ki, fájlba nem kerül.
+(import, nem másolat); a `PARDES_API` környezeti változóból jön a kulcs, nem íródik ki, fájlba nem kerül.
 A prompt a meglévő kódból épül (`emeles.prompt_epit`, prompt v5, a szakaszok `szakasz_bemenet.csoportok`
 szerinti csoportjai; a `szakasz_promptok` párja azzal a különbséggel, hogy a héber–görög szakaszok a
 `helyorzo_bont` ⟦n⟧ helyőrzőit kapják, mint a Code-os úton a `_szakasz_hely.txt`; a visszaállítás betűhű).
