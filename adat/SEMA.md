@@ -2310,7 +2310,7 @@ nem a lap sora: a lapra csak e tábla ellenőrzött sora kerül (CLAUDE.md 2. sz
 | `tanu_hely` | ahol a tanú a kapcsolatot teszi: a tárgyalt vers(ek), Károli-alakban, `; `-vel |
 | `hagyomany` | `gorog` \| `latin` \| `szir` \| `rabbinikus`; helyenként hagyományonként legfeljebb egy ellenőrzött sor |
 | `tanu` | a szerző (magyar névalak, ahol van) vagy a rabbinikus mű |
-| `mu` | a mű címe (a forrás alakjában) |
+| `mu` | a mű címe (a forrás alakjában); szerkesztői döntéssel olvasói (magyar) alakban is állhat (D44 (2), P5), ekkor a `proveniencia` és az `ellenorzes` a forrás alakjára szól |
 | `kor` | a forrás szerinti kor (`N. sz.`; a HCF éve zárójelben); a forrás nélkül üres — emlékezetből nem tölthető |
 | `kapcsolat` | egy mondat, **saját szavakkal, idézet nélkül**: mit lát a tanú; a `gepi` sornál a lánc magversei |
 | `forras` | `hcf` (HistoricalChristianFaith metaadat + a helyi szöveg olvasása) \| `sefaria` (Sefaria-szöveg olvasása) \| `glossa` (a Glossa Ordinaria jegyzete, `konkordancia/Glossa_Ordinaria.tsv`) \| `chain_lineage` (tényadat) |
@@ -2725,7 +2725,7 @@ szakaszának Indok cellájában ennek a táblának a kézzel írt mondata áll (
 |---|---|
 | `id` | a motívum azonosítója |
 | `indoklas_hash` | a lapra kerülő indoklás-szöveg SHA-1-e, 12 kisbetűs hexa jegy (`lapgen.bemenet.olvasoi_indok.indok_hash`): az `indoklas` első ` \| ` előtti része, a 3. szakaszban az összesítő eleje és a szerkesztői záró mondat nélkül, két végén levágva |
-| `olvasoi_indoklas` | az olvasói mondat; a döntésnapló szövegétől csak a belső szóban tér el |
+| `olvasoi_indoklas` | az olvasói mondat; a döntésnapló szövegétől csak a belső szóban, vagy a `dontes_ref` döntése szerinti szócserében tér el (D50: „hoz” → „ír”) |
 | `proveniencia` | `PROVENIENCIA` (1.5) |
 | `dontes_ref` | a döntés, amely a mondatot jóváhagyta |
 
