@@ -118,6 +118,16 @@ class NaploTeszt(unittest.TestCase):
             self.assertRegex(v, r'^(DT|N|D)\d+$')
 
 
+class KihagyDefinicioTeszt(unittest.TestCase):
+    def test_kihagy_jelolesu_definicios_sor_nem_kap_szamot(self):
+        gy = tempfile.mkdtemp(prefix='ha_kihagy_')
+        self.addCleanup(shutil.rmtree, gy, True)
+        _ir(gy, 'DONTESEK.md', ('# D\n\n| # | F |\n|---|---|\n| DT5 | x |\n'
+                                '| DT-F9a | peldat idez, szamkiosztas-kihagy |\n| DT-F9b | valodi |\n'), 'wb')
+        hozz, _figy, _arvak = SK.terv(gy)
+        self.assertEqual(hozz, {'DT-F9b': 'DT6'})
+
+
 class AtiroTeszt(_Repo):
     def _terv(self, gy):
         return HA.terv(gy, 'main', 'HEAD', None)

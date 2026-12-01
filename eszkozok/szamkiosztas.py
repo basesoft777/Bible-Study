@@ -206,6 +206,10 @@ def _definiciok(gyoker, fajl_kulcs):
         m = _DEF[fajl_kulcs].match(sor)
         if not m:
             continue
+        if KIHAGY_JELOLES in sor:
+            # F244: a kihagy-jelolesu sor sosem cserelodik (a csere kihagyja), ezert nem is kap szamot:
+            # a DT-F141a sora minden futasban "kiosztodott", szamok egtek el es az uzenet felrevezeto volt
+            continue
         if m.group(1) in lista:
             if fajl_kulcs != 'N' and m.group(1) not in ketszer:
                 ketszer.append(m.group(1))
