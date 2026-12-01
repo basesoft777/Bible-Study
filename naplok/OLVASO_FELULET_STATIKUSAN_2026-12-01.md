@@ -54,7 +54,7 @@ A mockup-források: a 9. változat és a nyolc régi változat (M0 §2.1; v1–v
 | M32 | Kereszthivatkozás-előnézet hoverre/koppintásra (v2) | K | a célvers szövege kell: Károli csomag 2,2 MB, vagy a generátor a célvers szövegét a lapba teszi | v2; OFF:44 |
 | M33 | Vers-elemző táblázat (v6) | S | a vers-töredék táblázatai | v6 |
 | M34 | Személy- és helykártya (v7, TIPNR) | S | szólap/töredék | v7 |
-| M35 | Párhuzamos oszlopok és szinkron görgetés (v8) | K | fordításonként külön fejezetfájl, a kliens a vers-horgony szerint párosít; **nincs a blokk-jegyzékben és a tervben** | v8; TT |
+| M35 | Párhuzamos oszlopok és szinkron görgetés (v8) | K | fordításonként külön fejezetfájl, a kliens a vers-horgony szerint párosít; ~~nincs a blokk-jegyzékben~~ **döntés (DT-F990c): „Igen, később” — a blokk-jegyzékbe bekerül, de nem az első kiadásba; előtte költségbecslés** | v8; TT |
 | M36 | Bibliaválasztó (Modern Károli, TAHOT, TAGNT, LXX, KJV) | S | fordításonként/rétegenként fejezetfájl; a KJV-címkék licence tisztázatlan | TT `biblia.*`; TT globális kérdés 4 |
 | M37 | Konkordancia: „egy pillantásra” sáv, eloszlás könyvenként (SVG) | S | építéskor | KONK:166, 168 |
 | M38 | Konkordancia: a panelek egymást szűrik (könyvre kattintás) | K | a szó KWIC-adata szólaponként JSON; gyakori szónál (pl. H3068) mérete **nem mért** | KONK:140–142 |
@@ -145,14 +145,14 @@ A fizetős határ a kártyák zömén **üres**: csak a BDB, a Thayer és a Stro
 |---|---|---|---|
 | M22, M23 | szókártya vers-kontextussal; BDB vers-jelölés | kis töredék vagy a verspanelből szűrés; K-megoldás (0,91 MB `bdb_vers_jelentes`); PRE „D3”, N259 | technikai |
 | M7 | magyar és héber frázis | a mai végpont az API-ban; offline csak magyar frázis (FTS5), héber csak online | technikai; ha az offline hiányt jelezni kell: szerkesztő |
-| F12 | szabad morfológiai szűrés (BLB, Accordance) | tervbe nincs; opció: előre gyártott lapok rögzített kombinációkra, kutatói réteg, szerveres szűrő | **szerkesztő** (kell-e ilyen funkció, és fizetős-e) |
-| F13 | szerkezeti keresés (Accordance Construct) | egyik meglévő tervbe sem fér; javaslat: nem vállaljuk | **szerkesztő** |
-| F24 | olvasási terv | a terv-adat S, a haladás U; mi nincs a tervben | **szerkesztő** |
-| F25, F26 | hang, kvíz | nincs adat, nincs terv; javaslat: nem vállaljuk | **szerkesztő** |
+| F12 | szabad morfológiai szűrés (BLB, Accordance) | tervbe nincs; opció: előre gyártott lapok rögzített kombinációkra, kutatói réteg, szerveres szűrő | **szerkesztő** — eldöntve (DT-F990d): „Később, fizetősen” — kutatói rétegként, szerveren, a fizetős csomagban; most csak feljegyzés |
+| F13 | szerkezeti keresés (Accordance Construct) | egyik meglévő tervbe sem fér | **szerkesztő** — eldöntve (DT-F990d): „Később, fizetősen” |
+| F24 | olvasási terv | a terv-adat S, a haladás U | **szerkesztő** — eldöntve (DT-F990e): „Olvasási terv igen” — feljegyzésbe kerül későbbre |
+| F25, F26 | hang, kvíz | nincs adat, nincs terv | **szerkesztő** — eldöntve (DT-F990e): a hang és a kvíz nem |
 
 ### Kliensindex, de a tervben nincs (K)
 
-M35 (párhuzamos oszlopok és szinkron görgetés) és F2: megoldható, de nincs a blokk-jegyzékben és nincs költségbecslés. **Szerkesztő dönt**, kell-e (a v8 mockup Bible Gateway/Accordance mintájú). M38–M40 (KWIC): a szólaponkénti adat mérete mérésre vár.
+M35 (párhuzamos oszlopok és szinkron görgetés) és F2: megoldható, de nincs a blokk-jegyzékben és nincs költségbecslés. Eldöntve (DT-F990c): „Igen, később” — a blokk-jegyzékbe bekerül, de nem az első kiadásba; előtte költségbecslés (a v8 mockup Bible Gateway/Accordance mintájú). M38–M40 (KWIC): a szólaponkénti adat mérete mérésre vár.
 
 ## 6. Amit nem ellenőriztem, és ellentmondások
 
