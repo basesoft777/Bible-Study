@@ -549,6 +549,12 @@ jobs:
       - name: helyorzo_atiras tesztek
         run: python eszkozok/teszt_helyorzo_atiras.py
 
+      # F245: az ismert helyi tesztbukasok listaja (adat/ismert_helyi_bukasok.tsv) csak csokkenhet; a kapu es tesztje
+      - name: F245 -- ismert helyi bukasok listaja
+        run: |
+          python eszkozok/ismert_helyi_kapu.py --kapu
+          python eszkozok/teszt_ismert_helyi.py
+
       - name: feladatok.py tesztek
         run: python eszkozok/teszt_feladatok.py
 

@@ -2886,6 +2886,25 @@ végleges) pár egyszer áll. **Fantom-párok kizárva:** a `szamkiosztas-kihagy
 számot, de régi commit-üzenetekben `→ DT…` párként áll; a feltöltő csak olyan párt vesz fel, amelynek végleges száma ma létezik
 (`DONTESEK.md` / `FELADATOK.md` tábla-sorai, `NYITOTT_FELADATOK.md` és archívuma).
 
+### 2.81 `ismert_helyi_bukasok.tsv` — az ismert helyi tesztbukások listája (F245, FELADATOK #245, 2026-12-01)
+
+Azok a tesztbukások, amelyek a helyi futásban (`python eszkozok/teszt_futtat.py`, a push előtti kapu is ezt hívja) a `main`-en is
+buknak, és nem a diff okozza őket (régi `pardes.db`, WSL-másolat, hiányzó modul). A `teszt_futtat.py` a listán szereplő bukást
+`ISMERT HELYI` jelöléssel jelenti, és nem számítja bukásnak (kilépési kód 0); minden más bukás, a vegyes fájl is, változatlanul HIBA.
+A lista csak csökkenhet: az `eszkozok/ismert_helyi_kapu.py --kapu` (CI és `push_elott.py`) új sort csak olyan `megmert` commitra enged,
+amely az `origin/main` történetében áll. Kézi tábla, nem generált; a kapu hívja a `teszt_ismert_helyi.py`-t.
+
+| Oszlop | Tartalom |
+|---|---|
+| `tesztfajl` | az olvasó-szerver tesztfájlja (`eszkozok/olvaso_szerver/teszt_*.py`) |
+| `teszt` | `Osztály.metódus` (a unittest `FAIL:`/`ERROR:` sor zárójeles azonosítójának utolsó két tagja), vagy `*`: az egész fájl elbukik (pl. importhiba) |
+| `minta` | reguláris kifejezés a fájl kimenetére; `*` soron kötelező (legalább 12 karakter, a pontos kivételüzenet), egyébként üres lehet; kitöltve a nevesített soron is érvényesül (a bukás kimenetének illeszkednie kell) |
+| `ok` | miért bukik a `main`-en (kötelező) |
+| `feltetel` | mikor áll fenn és mikor szűnik meg (kötelező) |
+| `megmert` | `ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték (kötelező) |
+
+**Kulcs:** `tesztfajl` + `teszt`. Törölni szabad (a lista csökken); a kitöltetlen, ismétlődő vagy ismeretlen tesztfájlra mutató sor HIBA.
+**Kapu:** minden új vagy módosított sor `megmert` commitja létezik, az `origin/main` története, és azon a tesztfájl és a tesztmetódus már állt. **Mit nem mér:** hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok; ezt csak a kitöltött `minta` szűkíti); hogy a bukás a `megmert` commiton valóban előállt.
 
 ## 3. Integritási szabályok
 
