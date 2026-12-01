@@ -4112,19 +4112,22 @@ E45_TABLA = 'adat/terv_lepesek.tsv'
 E45_OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend')
 E45_ALLAPOTOK = ('nyitott', 'kesz', 'elvetve')
 E45_SORRENDEK = ('', 'utana')   # `utana`: a próbalap (ANTROP-001) után; üres: a próbalap előtt vagy nem releváns
+E45B_TABLA = 'adat/terv_bemenetek.tsv'   # F249: a lépés előkészített bemenete (terv, helylista, mérési lista)
+E45B_OSZLOPOK = ('szal', 'lepes', 'bemenet', 'leiras')
 E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 
-def _e45_sorok(szoveg):
+def _e45_sorok(szoveg, oszlopok=None):
     """[(sorszám, {oszlop: érték})] az adatsorokból; split('\\t'), nem csv. Hibás fejléc: None."""
+    oszlopok = oszlopok or E45_OSZLOPOK
     sorok = [(n, x) for n, x in enumerate((szoveg or '').replace('\r\n', '\n').split('\n'), 1) if x and not x.startswith('#')]
-    if not sorok or tuple(sorok[0][1].split('\t')) != E45_OSZLOPOK:
+    if not sorok or tuple(sorok[0][1].split('\t')) != oszlopok:
         return None
     ki = []
     for n, x in sorok[1:]:
         m = x.split('\t')
-        m += [''] * (len(E45_OSZLOPOK) - len(m))
-        ki.append((n, dict(zip(E45_OSZLOPOK, m))))
+        m += [''] * (len(oszlopok) - len(m))
+        ki.append((n, dict(zip(oszlopok, m))))
     return ki
 
 
@@ -4138,6 +4141,70 @@ def _e45_brief_allapot(root, szal):
     fej = szoveg.split('\n---', 2)[0] if szoveg.startswith('---') else ''
     m = re.search(r'^allapot:\s*(\S+)', fej, re.M)
     return m.group(1) if m else ''
+
+
+def _e45b_bemenet_hiba(root, bemenet):
+    """None, ha a bemenet repón belüli, létező útvonal; különben a hiba szövege."""
+    b = bemenet.strip()
+    if not b:
+        return 'a `bemenet` üres'
+    if b.startswith(('/', '\\', '~')) or re.match(r'^[A-Za-z]:', b) or os.path.isabs(b) or 'appdata' in b.lower():
+        return 'a `bemenet` (%s) abszolút vagy repón kívüli útvonal; a fájlt a repóba kell tenni' % b
+    reszek = [x for x in re.split(r'[\\/]+', b) if x]
+    if '..' in reszek:
+        return 'a `bemenet` (%s) kilép a repóból (`..`)' % b
+    if not os.path.exists(os.path.join(root, *reszek)):
+        return 'a `bemenet` (%s) nem létezik a repóban' % b
+    return None
+
+
+def _e45b_darab(sorok):
+    """{(szal, lepes): a nem üres bemenet-sorok száma}"""
+    d = {}
+    for _, x in sorok or []:
+        if x['bemenet'].strip():
+            k = (x['szal'].strip(), x['lepes'].strip())
+            d[k] = d.get(k, 0) + 1
+    return d
+
+
+def e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki):
+    """F249: az `adat/terv_bemenetek.tsv` kapuja. `lepes_allapot`: {(szal, lepes): allapot} a terv_lepesek.tsv-ből."""
+    def hiba(sor, uzenet):
+        ki.append(Talalat('E45', SZINT['E45'], E45B_TABLA, sor, uzenet))
+
+    ut = os.path.join(root, *E45B_TABLA.split('/'))
+    sorok = None
+    if os.path.isfile(ut):
+        with open(ut, encoding='utf-8', newline='') as f:
+            sorok = _e45_sorok(f.read(), E45B_OSZLOPOK)
+        if sorok is None:
+            hiba(0, 'a fejléc eltér a várttól: %s' % ', '.join(E45B_OSZLOPOK))
+            return
+        for n, d in sorok:
+            kulcs = (d['szal'].strip(), d['lepes'].strip())
+            if kulcs not in lepes_allapot:
+                hiba(n, '%s/%s: a (szal, lepes) nincs az adat/terv_lepesek.tsv-ben' % kulcs)
+            if not d['leiras'].strip():
+                hiba(n, '%s/%s: a `leiras` üres' % kulcs)
+            r = _e45b_bemenet_hiba(root, d['bemenet'])
+            if r:
+                hiba(n, '%s/%s: %s' % (kulcs + (r,)))
+    if base_ref and esemeny != 'push':
+        regi = _e43_git(root, 'show', '%s:%s' % (base_ref, E45B_TABLA))
+        if regi is None:
+            return   # az alapon még nincs tábla
+        regi_sorok = _e45_sorok(regi, E45B_OSZLOPOK)
+        if regi_sorok is None:
+            hiba(0, 'az alap (%s) bemenet-táblájának fejléce eltér a várttól: az eltűnt bemenetek ellenőrzése nem futhatott' % base_ref)
+            return
+        ma = _e45b_darab(sorok)
+        for kulcs, db in sorted(_e45b_darab(regi_sorok).items()):
+            if lepes_allapot.get(kulcs, 'nyitott') in ('kesz', 'elvetve'):
+                continue
+            if ma.get(kulcs, 0) < db:
+                hiba(0, '%s/%s: a lépés bemenete a mainhez képest eltűnt vagy üres (%d helyett %d sor); a lépés nem `kesz`/`elvetve`, '
+                        'a bemenet nem törölhető' % (kulcs + (db, ma.get(kulcs, 0))))
 
 
 def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
@@ -4158,6 +4225,7 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
         hiba(0, 'a fejléc eltér a várttól: %s' % ', '.join(E45_OSZLOPOK))
         return ki
     latott, szalak = set(), {}
+    lepes_allapot = {(d['szal'].strip(), d['lepes'].strip()): d['allapot'] for _, d in sorok}
     for n, d in sorok:
         kulcs = (d['szal'].strip(), d['lepes'].strip())
         cim = '%s/%s' % kulcs
@@ -4198,6 +4266,7 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
             kulcs = (d['szal'].strip(), d['lepes'].strip())
             if kulcs not in latott:
                 hiba(0, '%s/%s: a lépés a mainhez képest törölve; nem törölhető, `elvetve`-re kell állítani döntés-hivatkozással' % kulcs)
+    e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki)
     return ki
 
 
@@ -4205,7 +4274,8 @@ SZINT['E45'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E45')
 SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, '
                          'hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának '
-                         '`nyitott` lépése HIBA')
+                         '`nyitott` lépése HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
+                         'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA')
 
 
 if __name__ == '__main__':

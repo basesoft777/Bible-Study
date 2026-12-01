@@ -1,0 +1,3 @@
+# A tervlépések előkészített bemenete (F249, E45; SEMA 2.82). A (szal, lepes) a terv_lepesek.tsv-ben áll; a bemenet repón belüli, létező útvonal.
+szal	lepes	bemenet	leiras
+241	P3	naplok/218C_GYOKER2_SOL_TERV_2026-11-25.md	A 2. gyökér kódszintű terve (GPT-6 Sol, 10 hely: hely, gyökér, javaslat, érintett kód, kockázat, gépi ellenőrzés), kész 2026-11-25; a Z13 ebből indul, nem méri fel újra

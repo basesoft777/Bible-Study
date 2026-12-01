@@ -3026,6 +3026,66 @@ class E45Teszt(unittest.TestCase):
         self.assertEqual(len(t), 1)
         self.assertIn('nem oldható fel', t[0])
 
+    # --- F249: az adat/terv_bemenetek.tsv kapuja ---
+    BFEJ = 'szal\tlepes\tbemenet\tleiras\n'
+    BJO = '7\tP2\tnaplok/terv.md\tkódszintű terv\n'
+
+    def _bgyoker(self, lepesek, bemenetek):
+        gy = self._gyoker(lepesek)
+        self._iras(gy, 'naplok/terv.md', 'terv\n')
+        if bemenetek is not None:
+            self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ + bemenetek)
+        return gy
+
+    def _balap(self, gy):
+        self._git(gy, 'init', '-q')
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'alap')
+        return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=gy).decode().strip()
+
+    def test_bemenet_rendben(self):
+        gy = self._bgyoker(self.KESZ + self.NYITOTT, self.BJO)
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy), [])
+        self.assertEqual(SZ.e45_terv_lepesek(root=self._bgyoker(self.KESZ + self.NYITOTT, None)), [])   # nincs tábla: nincs kötelezés
+
+    def test_bemenet_lepes_nincs_a_lepes_tablaban(self):
+        gy = self._bgyoker(self.KESZ, self.BJO)
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy)]
+        self.assertTrue(any('nincs az adat/terv_lepesek.tsv-ben' in x for x in t), t)
+
+    def test_bemenet_nem_repon_beluli_vagy_nem_letezo(self):
+        for ut in ('C:/Users/x/AppData/Local/terv.txt', 'C:\\Users\\x\\terv.txt', '/tmp/terv.md', '../terv.md', 'naplok/nincs.md', ''):
+            gy = self._bgyoker(self.NYITOTT, '7\tP2\t%s\tx\n' % ut)
+            t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy)]
+            self.assertEqual(len(t), 1, (ut, t))
+            self.assertIn('`bemenet`', t[0])
+
+    def test_bemenet_eltunese_nyitott_lepesnel_bukik(self):
+        gy = self._bgyoker(self.KESZ + self.NYITOTT, self.BJO)
+        alap = self._balap(gy)
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap), [])
+        # a sor törölve
+        self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ)
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy, base_ref=alap)]
+        self.assertTrue(any('7/P2' in x and 'eltűnt vagy üres' in x for x in t), t)
+        # a bemenet üresre váltott
+        self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ + '7\tP2\t\tkódszintű terv\n')
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy, base_ref=alap)]
+        self.assertTrue(any('eltűnt vagy üres' in x for x in t), t)
+        # áthelyezett (másik létező útvonal) nem bukik
+        self._iras(gy, 'naplok/uj.md', 'x\n')
+        self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ + '7\tP2\tnaplok/uj.md\tkódszintű terv\n')
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap), [])
+        # push-eseménynél nincs base-összevetés
+        self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ)
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap, esemeny='push'), [])
+
+    def test_bemenet_eltunese_kesz_lepesnel_nem_bukik(self):
+        gy = self._bgyoker(self.KESZ + '7\tP2\tx\tkesz\tPR 901\n', self.BJO)
+        alap = self._balap(gy)
+        self._iras(gy, 'adat/terv_bemenetek.tsv', '# teszt\n' + self.BFEJ)
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap), [])
+
     def test_a_valodi_repo_egyezik(self):
         self.assertEqual([x.reszlet for x in SZ.e45_terv_lepesek()], [])
 
