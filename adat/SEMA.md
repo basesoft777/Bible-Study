@@ -2852,7 +2852,7 @@ commitjából). A tábla a számkiosztás és az E26 kizárt fájlja: sem a cser
 
 | Oszlop | Tartalom |
 |---|---|
-| `helyorzo` | a helyőrző (`DT-F141a`, `N-F081c`, `D-F30`) |
+| `helyorzo` | a helyőrző (`DT-F<nn>`, `N-F<nn>`, `D-F<nn>` alak) |
 | `vegleges` | a kiosztott végleges szám (`DT996`, `N256`, `D12`) |
 | `datum` | a kiosztás napja (`ÉÉÉÉ-HH-NN`) |
 | `forras` | `git:<sha8>` (visszamenőleges sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
