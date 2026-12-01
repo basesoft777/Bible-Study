@@ -1,6 +1,6 @@
 # F247 jelentés — a terv-lépések kapuja
 
-**Mért lelet:** a 218c szál (241) lépéslistája eddig csak repón kívüli jegyzetfájlokban élt; most 18 sor áll a repóban (P1–P5 az ütemterv lépései, Z1–Z13 a gazda záró listájának tételei): 1 `kesz` (P1, #899), 17 `nyitott`, 0 `elvetve`. A kiesett 2. gyökér (34 tétel) két sorban van: P3 és Z13.
+**A szerkesztő szava:** „csináljunk kaput” (2026-12-01, chat; az integrátor javaslatára: „a terv egy pontja menet közben kiesett … gépi kapu fogja meg”) — a mért eredmény: a 218c szál (241) lépéslistája eddig csak repón kívüli jegyzetfájlokban élt; most 18 sor áll a repóban (P1–P5 az ütemterv lépései, Z1–Z13 a gazda záró listájának tételei): 1 `kesz` (P1, #899), 17 `nyitott`, 0 `elvetve`. A kiesett 2. gyökér (34 tétel) két sorban van: P3 és Z13.
 
 ## Mi készült
 - `adat/terv_lepesek.tsv` (SEMA 2.79) és az **E45** kapu (`eszkozok/ellenorzes/szabalyok.py`, bekötve a `futtat.py`-ba): HIBA a mainhez képest törölt lépés, a hivatkozás nélküli `kesz`/`elvetve`, a DT-hivatkozás vagy idézett szerkesztői mondat nélküli `elvetve`, a briefje nélküli szál és a lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése.
