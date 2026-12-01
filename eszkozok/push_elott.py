@@ -30,7 +30,8 @@ olvasható, a teljes kapu fut. A jegyzés a `git rev-parse --git-dir` alatti `pu
 (nem `--lepes`) futás után frissül, a bukott lépésé törlődik.
 
 Gyors próba (`--gyors`; munka közben, a push előtti kapu helyett soha): csak a változáshoz kötött ellenőrzések. A változás az utolsó zöld
-gyors próba óta (a `.git` alatti `push_elott_gyors.json`; nincs, vagy nem őse a fejnek: az ág teljes diffje). Fut: az E2–E39 a változott
+gyors próba óta (a `.git` alatti `push_elott_gyors.json`; nincs, nem őse a fejnek, vagy az ág alapja (merge-base) nem őse a pontnak, mert a pont után a main-t beolvasztották: az ág teljes
+diffje, `gyors_alap`). Fut: az E2–E39 a változott
 fájlokra (a diff alapja a gyors pont), a hash-őr, és a `GYORS_LEKEPEZES` szerint érintett lépés (E1, E38–E39, kinyerő-ellenőrzés, E18); a
 tesztfájl csak akkor, ha maga változott, vagy a forrása név szerint hivatkozik egy változott `eszkozok/` modulra (`gyors_tesztek`). A
 lapgenerálás (F217) csak akkor, ha a diff a generátort vagy a lap bemenetét érinti (`lap_erintes`: a bemeneti jegyzék útvonalai), és
@@ -378,6 +379,25 @@ def gyors_pont(fej):
     return sha, ut
 
 
+def gyors_alap(pont, alap):
+    """A gyors próba alapja: a zöld pont, ha az ág alapja (merge-base) a pont őse; különben None (az alap marad).
+
+    Ha a pont után a main-t beolvasztották, az új merge-base nincs a pontban, és a pont..fej tartomány a main
+    változásait is hozná: azokat a gyors próba a PR-nak tulajdonítaná (hamis E26/E18). Ilyenkor a mérés az ág
+    alapjától megy, amíg egy zöld gyors próba új pontot nem ment."""
+    if not pont:
+        return None
+    return pont if git('merge-base', '--is-ancestor', alap, pont)[0] == 0 else None
+
+
+def gyors_pont_alapja(fej, alap):
+    """A --gyors mérés pontja: (pont, a jegyzőfájl útja); pont None, ha az ág alapjától kell mérni."""
+    pont, ut = gyors_pont(fej)
+    if pont != fej:
+        pont = gyors_alap(pont, alap)   # main-beolvasztás a pont után: az ág alapjától mérünk
+    return pont, ut
+
+
 def zold_utvonal():
     rc, gitdir, _ = git('rev-parse', '--git-dir')
     if rc != 0 or not gitdir:
@@ -663,7 +683,7 @@ def kapu(args):
     gyors_ut = None
     ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:
-        pont, gyors_ut = gyors_pont(fej)
+        pont, gyors_ut = gyors_pont_alapja(fej, alap)
         if pont == fej:
             print('push_elott --gyors: a fej (%s) az utolsó zöld gyors próba óta nem változott; nincs mit futtatni.' % fej[:8])
             return 0
