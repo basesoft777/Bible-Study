@@ -11,7 +11,7 @@ Szerkesztői szó (2026-12-01): „csináljuk meg ezt a javitást” — kivéte
 Az ág alapjától mérés a szűrés helyett: egyszerű, és csak a következő zöld gyors próbáig tart (az új pont már tartalmazza a beolvasztott mainet).
 
 ## Független ellenőr, első kör
-ELTÉRÉS 5: (1) a bekötés nem tesztelt → `gyors_pont_alapja` + 4 teszt; (2) a Napló-hivatkozás hiányzott → ez a fájl; (3) `DT-F990` a tesztkommentben → `DT-F248a`; (4) a modul fejléce → bővítve; (5) a teszt `g()` segédje nem nézte a git kilépési kódját → hibát dob.
+ELTÉRÉS 5: (1) a bekötés nem tesztelt → `gyors_pont_alapja` + 4 teszt; (2) a Napló-hivatkozás hiányzott → ez a fájl; (3) a régi döntéshelyőrző a tesztkommentben → `DT-F248a`; (4) a modul fejléce → bővítve; (5) a teszt `g()` segédje nem nézte a git kilépési kódját → hibát dob.
 
 ## Más hiba (egy sor)
 Az F248 nincs a `FELADATOK.md`-ben (a foglalás az originen van); a main Action írja.
