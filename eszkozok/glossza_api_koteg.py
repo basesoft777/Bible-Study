@@ -49,7 +49,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-import api_koteg as AK  # noqa: E402  (REST-hívó, kulcs: PARDES_API_KEY, tsv_olvas / tsv_hozzaad, eredmeny_sorok)
+import api_koteg as AK  # noqa: E402  (REST-hívó, kulcs: PARDES_API, tsv_olvas / tsv_hozzaad, eredmeny_sorok)
 import bdb_api_koteg as B  # noqa: E402  (csak a tiszta segédek: koltseg, jsonl, modell_allapot, NAPLO/BATCH_FEJLEC)
 import emeles as E  # noqa: E402  (helyőrzők, terminológia, kötelező alakok, a forditasok.tsv fejléce)
 import forditas_kapuk as K  # noqa: E402  (a meglévő fordítási kapuk, módosítás nélkül)

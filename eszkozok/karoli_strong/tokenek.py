@@ -30,6 +30,22 @@ if hasattr(sys.stderr, 'reconfigure'):
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KONK = os.path.join(ROOT, 'konkordancia')
 
+# Az Anthropic API-kulcs környezeti változójának EGYETLEN neve (az `api_koteg` és a `karoli_modern/token_minta`
+# innen veszi). Tartalék név nincs: a régi `PARDES_API_KEY` nem működik, a kód a teendőt kiírva megáll.
+KULCS_VALTOZO = 'PARDES_API'
+KULCS_REGI_NEV = 'PARDES_API_KEY'   # csak a hibaüzenethez; az értéket nem olvassuk
+
+
+def api_kulcs():
+    """A kulcs a `PARDES_API` környezeti változóból; hiányában a kilépés a teendővel. Az érték soha nem íródik ki."""
+    k = os.environ.get(KULCS_VALTOZO)
+    if k:
+        return k
+    if os.environ.get(KULCS_REGI_NEV):
+        raise SystemExit('HIBA: csak a régi %s van beállítva; nevezd át %s-ra a környezetben (a kód a régi nevet nem olvassa)'
+                         % (KULCS_REGI_NEV, KULCS_VALTOZO))
+    raise SystemExit('HIBA: a %s környezeti változó nincs beállítva' % KULCS_VALTOZO)
+
 KAROLI = os.path.join(KONK, 'Karoli_1908.tsv')
 TAHOT = os.path.join(KONK, 'TAHOT_kivonat.tsv')
 TAGNT = os.path.join(KONK, 'TAGNT_kivonat.tsv')
