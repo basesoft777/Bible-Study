@@ -377,6 +377,17 @@ def gyors_pont(fej):
     return sha, ut
 
 
+def gyors_alap(pont, alap):
+    """A gyors próba alapja: a zöld pont, ha az ág alapja (merge-base) a pont őse; különben None (az alap marad).
+
+    Ha a pont után a main-t beolvasztották, az új merge-base nincs a pontban, és a pont..fej tartomány a main
+    változásait is hozná: azokat a gyors próba a PR-nak tulajdonítaná (hamis E26/E18). Ilyenkor a mérés az ág
+    alapjától megy, amíg egy zöld gyors próba új pontot nem ment."""
+    if not pont:
+        return None
+    return pont if git('merge-base', '--is-ancestor', alap, pont)[0] == 0 else None
+
+
 def zold_utvonal():
     rc, gitdir, _ = git('rev-parse', '--git-dir')
     if rc != 0 or not gitdir:
@@ -663,6 +674,8 @@ def kapu(args):
     ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:
         pont, gyors_ut = gyors_pont(fej)
+        if pont != fej:
+            pont = gyors_alap(pont, alap)   # main-beolvasztás a pont után: az ág alapjától mérünk
         if pont == fej:
             print('push_elott --gyors: a fej (%s) az utolsó zöld gyors próba óta nem változott; nincs mit futtatni.' % fej[:8])
             return 0
