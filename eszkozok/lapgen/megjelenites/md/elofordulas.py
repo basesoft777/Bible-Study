@@ -17,7 +17,6 @@ FEJLEC = ('e2.fejlec.igehely', 'e2.fejlec.kulcsszo', 'e2.fejlec.jelentes', 'e2.f
 _SZOVETSEG_SABLON = {
     SzovetsegKod.FOKENT_OSZ: 'e2.kov.fokent_osz',
     SzovetsegKod.FOKENT_USZ: 'e2.kov.fokent_usz',
-    SzovetsegKod.MINDKETTO: 'e2.kov.mindketto',
     SzovetsegKod.CSAK_OSZ: 'e2.kov.csak_osz',
     SzovetsegKod.CSAK_USZ: 'e2.kov.csak_usz',
 }
@@ -46,20 +45,15 @@ def _osszegzo(ny, o):
         megb = ny.s('e2.megb.vegyes', magas=o.magas, tobbi=o.helyek - o.magas)
     else:
         megb = ny.s('e2.megb.mind', magas=o.magas)
+    # a minősítés önálló mondat, „Következtetés:” címke nélkül; a lelet számait nem mondja újra (Z13 O32, D55 6.)
     kov = []
     if o.sulypont_konyv is not None:
-        kov.append(ny.s('e2.kov.sulypont', konyv=o.sulypont_konyv, n=o.helyek, db=o.sulypont_db))
-    if o.szovetseg is SzovetsegKod.FOKENT_OSZ:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], usz=o.usz))
-    elif o.szovetseg is SzovetsegKod.FOKENT_USZ:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], osz=o.osz))
-    elif o.szovetseg is SzovetsegKod.MINDKETTO:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], osz=o.osz, usz=o.usz))
-    else:
+        kov.append(ny.s('e2.kov.sulypont', konyv=o.sulypont_konyv, db=o.sulypont_db))
+    if o.szovetseg in _SZOVETSEG_SABLON:   # MINDKETTO: a két szám a lelet mondatában áll, nincs mit hozzátenni
         kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg]))
     if o.bizonytalan:
         kov.append(ny.s('e2.kov.bizonytalan'))
-    return ny.s('e2.osszegzo', lelet=lelet, megb=megb, kov=tuple(kov))
+    return ny.s('e2.osszegzo', mondatok=(lelet, megb) + tuple(kov))
 
 
 # --- a tábla cellái ---------------------------------------------------------------------------------------------

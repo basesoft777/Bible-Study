@@ -404,9 +404,8 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
     K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
                                  szakasz=szakasz, elso=min(resz.pontok), utolso=max(resz.pontok)))
     for pont in resz.pontok:
-        if pont not in _PONTOK or (pont == konfig.PONT_NYELVI_HATTER and resz.gorog_hatter is None and resz.heber_hatter is None) \
-                or (pont == konfig.PONT_MELYSEGI and not resz.kartyak) or (pont == konfig.PONT_LXX_HID and resz.lxx is None):
-            continue   # a pont megjelenítője még nem készült el (részleges lap)
+        if pont not in _PONTOK:
+            continue   # a pont megjelenítője még nem készült el (részleges lap); a láthatóságot a modell adja (O70)
         _pont_cim(iro, ny, szakasz, pont)
         _PONTOK[pont](iro, ny, szakasz, resz, keret)
 
@@ -415,10 +414,7 @@ def _kozos(iro, ny, szakasz, modell, keret):
     iro.cimsor(3, ny.s('cim.szocikkek.kozos'))
     iro.ures()
     K.olvasoi_bekezdes(iro, ny.s('s4.kozos.bevezeto'))
-    # a visszhang pontja egysoros mutató a Hatástörténet szakaszára; a címe és a horgonya a szakaszrendből jön
-    _pont_cim(iro, ny, szakasz, konfig.PONT_VISSZHANG,
-              ny.s('s4.p11.cim', szam=keret.rend.sorszam(HATASTORTENET), nev=ny.s('cim.hatastortenet.rovid'),
-                   horgony=K.szakasz_horgony(keret, HATASTORTENET)))
+    # a visszhang pontja (csak cím volt) elmaradt: a Hatástörténet a tartalomjegyzékből érhető el (Z13 O70)
     # a tematikus index pontja csak akkor áll, ha a motívumnak van döntése a témákról (a lapmodell mondja meg)
     if modell.tematikus is not None:
         _pont_cim(iro, ny, szakasz, konfig.PONT_TEMATIKUS)

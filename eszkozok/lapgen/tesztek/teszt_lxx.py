@@ -134,15 +134,6 @@ class Kuszobok(unittest.TestCase):
         self.assertIs(LX.hid_fok(_sz(szocsalad=reszleges, eltero=n - reszleges)), LX.HidFok.RESZLEGES)
         self.assertIs(LX.hid_fok(_sz(szocsalad=reszleges - 1, eltero=n - reszleges + 1)), LX.HidFok.GYENGE)
 
-    def test_szavankenti_kovetkeztetes_a_konfig_kuszobeivel(self):
-        from lapgen import konfig
-        n = konfig.LXX_SZO_MIN
-        a = -(-konfig.LXX_SZO_ARANY * n // 1)   # felfelé kerekítve: a küszöböt épp elérő szám
-        self.assertTrue(LX.szo_kovetkeztetes(_sz(egyezo=int(a), eltero=n - int(a)), True))
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=int(a), eltero=n - int(a)), False))      # pár nélkül nincs
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=n - 1), True))                          # kevés vers
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=int(a) - 1, eltero=n - int(a) + 1), True))
-
     def test_a_fokozatok_kulonboznek(self):
         """A célzott újraellenőrzés U1 tétele: az enum tagjai nem egyenlők egymással (nincs dataclass-dekorátor)."""
         self.assertNotEqual(LX.HidFok.EROS, LX.HidFok.GYENGE)

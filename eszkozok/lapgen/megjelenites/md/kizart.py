@@ -107,10 +107,13 @@ def olvasoi(ny, m, keret):
         if round(arany) > konfig.KIZART_ATLAG_HATAR:   # alatta nincs arány-mondat (D32, a szerkesztő: (B))
             reszek.append(ny.s('k3.kov.atlag', x=round(arany)))
     if m.okok and elutasitva:
-        if m.okok[0].versszam / elutasitva >= konfig.KIZART_HATAR_KUSZOB:
-            reszek.append(ny.s('k3.kov.hatar', ok=m.okok[0].ok))
+        # tényállító alak, értelmezés („a határt húzza meg”) nélkül; holtversenynél minden legnagyobb ok (D55 6., O32)
+        csucs = max(o.versszam for o in m.okok)
+        elsok = tuple(o.ok for o in m.okok if o.versszam == csucs)
+        if len(elsok) == 1:
+            reszek.append(ny.s('k3.kov.hatar', ok=elsok[0]))
         else:
-            reszek.append(ny.s('k3.kov.tobb'))
+            reszek.append(ny.s('k3.kov.tobb', okok=elsok))
     return ny.s('k3.olvasoi', reszek=tuple(reszek))
 
 

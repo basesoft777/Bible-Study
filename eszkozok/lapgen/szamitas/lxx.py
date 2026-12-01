@@ -362,19 +362,11 @@ def szamit(korny):
 # --- a 4.6 (LXX-híd): a két nyelvrész pontja ugyanabból az összevetésből -------------------------------------------
 @dataclasses.dataclass(frozen=True)
 class SzoMondat:
-    """A héber szó 4.6-os mondatának adatai: a szó, a számlálója, van-e a motívumban újszövetségi párja, és jár-e
-    a mondathoz következtetés (párral bíró szónál legalább `konfig.LXX_SZO_MIN` vers, és a szócsaládos egyezés aránya
-    legalább `konfig.LXX_SZO_ARANY`)."""
+    """A héber szó 4.6-os mondatának adatai: a szó, a számlálója, és van-e a motívumban újszövetségi párja. A régi
+    szavankénti következtetés a lelet számait mondta újra, elmaradt (Z13 O32, D55 6.)."""
     szo: Szo
     szamlalo: Szamlalo
     van_par: bool
-    kovetkeztetes: bool = False
-
-
-def szo_kovetkeztetes(szamlalo, van_par):
-    """A 4.6 szavankénti mondatának következtetése (a régi `lxx_szo_uj` küszöbe)."""
-    n = szamlalo.osszes()
-    return van_par and n >= konfig.LXX_SZO_MIN and (szamlalo.egyezo + szamlalo.szocsalad) / n >= konfig.LXX_SZO_ARANY
 
 
 @dataclasses.dataclass(frozen=True)
@@ -416,7 +408,7 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
         if s not in szamlalok or not szamlalok[s].osszes():
             raise KapuHiba('4.6: a(z) %s szónak nincs sora az 5. szakaszban: az ág nincs portolva' % s.kod)
         van_par = s in osszevetes_modell.par_szavak
-        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, szo_kovetkeztetes(szamlalok[s], van_par)))
+        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par))
         versek = tarsulas.parok_versek(s)
         if versek is None:
             tarslistak.append(Tarslista(f.szo(s), None, 0, ()))

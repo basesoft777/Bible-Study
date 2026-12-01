@@ -44,7 +44,6 @@ MINOSITES_FELE = (45, 55)  # ebben a százalék-sávban „a fele (p%)”, egyé
 CSOPORT_PELDA_DB = 5            # a csoportos ok alatt ennyi példavers áll a Károli-szöveggel
 KIZART_TABLA_OK_DB = 10         # a 3. szakasz okainak táblájában ennyi ok áll, a többi alatta egy mondatban (TABLA_OK_MAX)
 KIZART_ATLAG_HATAR = 10         # a 3. szakasz olvasói mondata e vizsgált/motívumhely arány fölött átlagot mond (a régi `kizart`)
-KIZART_HATAR_KUSZOB = 0.40      # a leggyakoribb ok ennyi része felett „ez az ok húzza meg” (a régi `HATAR_KUSZOB`)
 KIZART_PELDA_DB = 2             # a 3. szakasz okainak táblájában okonként ennyi példahely áll (a régi `szerep_kizart`)
 KIZARASOK_NYITVA_HATAR = 10     # a melléklet verslistája ennyi versig nyitva áll, fölötte lenyíló
 
@@ -96,8 +95,6 @@ FO_SZOTAR_HEBER, FO_SZOTAR_GOROG = 'BDB', 'Thayer'   # a fő szótár nyelvenké
 # A Septuaginta-megfelelő: a versszintű társulás (Dice-mérték) küszöbe és a társlista hossza
 LXX_TARS_KUSZOB = 0.05
 LXX_PAROK_TOP = 10
-LXX_SZO_MIN = 5          # a 4.6 szavankénti mondata: ennyi vers alatt nincs következtetés (F182 A13, K10)
-LXX_SZO_ARANY = 0.67     # a 4.6 szavankénti következtetés küszöbe (a szócsaládos egyezés aránya)
 LXX_HID_EROS = 0.67      # a híd erőssége (5. és 4.6): ettől az aránytól „erős” (a régi `lxx_hid_jelzo`)
 LXX_HID_RESZLEGES = 0.34  # ettől az aránytól „részleges”, alatta „gyenge”
 

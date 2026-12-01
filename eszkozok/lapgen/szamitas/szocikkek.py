@@ -527,7 +527,10 @@ def szamit(korny):
     szavak = motivum_szavai(f.sorok)
     szerepek = szotari_be.b52_szerepek(korny.b)
     attekintes = _attekintes(f, szavak)
+    tematikus = szotari_nave.szamit(f, korny.motivum)
+    karoli = szotari_karoli.szamit(f, korny.motivum)
     nyelvek = tuple(_nyelvresz(f, nyelv, szavak, szerepek) for nyelv in (Nyelv.GOROG, Nyelv.HEBER))
+    nyelvek = _lathato_pontok(nyelvek)
     elso = next((i for i, r in enumerate(nyelvek) if r.sece.tablak), None)
     if elso is not None:
         nyelvek = tuple(dataclasses.replace(r, sece_labjegyzet=True) if i == elso else r for i, r in enumerate(nyelvek))
@@ -536,10 +539,44 @@ def szamit(korny):
         szavak=tuple(f.szo(s) for s in szavak),
         attekintes=attekintes,
         nyelvek=nyelvek,
-        kozos_pontok=szerepek.kozos(),
-        tematikus=szotari_nave.szamit(f, korny.motivum),
-        karoli=szotari_karoli.szamit(f, korny.motivum),
+        kozos_pontok=_kozos_lathato(szerepek.kozos(), tematikus, karoli),
+        tematikus=tematikus,
+        karoli=karoli,
         forditas_allapot=f.allapot.tetelek())
+
+
+# Saját tartalom nélküli pontok: a 4.5 csak hivatkozásokat ad, a 4.10 kiejtése a címben áll, a 4.11 csak cím
+# (Z13 O70, D55 10.).
+_TARTALOM_NELKULI = (konfig.PONT_TOMOR, konfig.PONT_KIEJTES, konfig.PONT_VISSZHANG)
+
+
+def _lathato(r, heber_lxx):
+    """A nyelvrész pontjai közül azok, amelyeknek a lapon saját tartalmuk van (Z13 O70/O71, D55 10–11.)."""
+    for pont in r.pontok:
+        if pont in _TARTALOM_NELKULI:
+            continue
+        if pont == konfig.PONT_MELYSEGI and not r.kartyak:
+            continue
+        if pont == konfig.PONT_LXX_HID and (r.lxx is None or (r.nyelv is Nyelv.GOROG and heber_lxx)):
+            continue   # a görög 4.6 a héber 4.6 ismétlése volna, ha van héber LXX-híd (O71)
+        if pont == konfig.PONT_NYELVI_HATTER and (
+                (r.gorog_hatter is None and r.heber_hatter is None)
+                or (r.heber_hatter is not None and not any(
+                    rs.sorok or rs.to_sorok for rs in r.heber_hatter.rokon or ()))):
+            continue   # a héber 4.8 rokon nyelvi adat nélkül csak a 4.1-et ismételné
+        yield pont
+
+
+def _lathato_pontok(nyelvek):
+    heber_lxx = any(r.nyelv is Nyelv.HEBER and r.szavak and r.lxx is not None for r in nyelvek)
+    return tuple(dataclasses.replace(r, pontok=tuple(_lathato(r, heber_lxx))) for r in nyelvek)
+
+
+def _kozos_lathato(pontok, tematikus, karoli):
+    """A közös pontok közül a lapon állók (a 4.11 csak cím volt; Z13 O70)."""
+    van = {konfig.PONT_TEMATIKUS: tematikus is not None, konfig.PONT_KAROLI: karoli.megfelelok is not None,
+           konfig.PONT_PARHUZAM: karoli.parhuzam is not None}
+    return tuple(p for p in pontok if p not in _TARTALOM_NELKULI and van.get(p, True))
 
 
 def kapu(modell):

@@ -11,6 +11,9 @@ from lapgen.szoveg import Horgony
 # A lap elején álló meghatározás („Mi tartozik ide, és mi nem”) horgonya: a kritérium egyetlen teljes helye a lap
 # eleje, a többi szakasz erre hivatkozik (DT-F218n). A `fej` szakasz ezt a horgonyt írja ki, a hivatkozók ezt célozzák.
 KRITERIUM_HORGONY = Horgony('mi-tartozik-ide')
+# A lap eleji meghatározás és a tágabb kör horgonya: a Kolofon tábla ezekre hivatkozik (Z13 O115, D55 17.).
+MEGHATAROZAS_HORGONY = Horgony('a-motivum')
+TAGABB_HORGONY = Horgony('a-tagabb-kor')
 
 
 class SzakaszLeiro:

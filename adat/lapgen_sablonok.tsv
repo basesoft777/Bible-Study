@@ -4,19 +4,18 @@ cim.szamozott	{sorszam}. {cim}	sorszam:szam, cim:lathato	keret	uj_cimek_alkalmaz
 cim.alpont	{szakasz}.{alpont}. {cim}	szakasz:szam, alpont:szam, cim:lathato	keret	uj_cimek_alkalmaz	-
 cim.elofordulasok	Előfordulások	-	2	UJ_SZAKASZOK	-
 cim.elofordulasok.szoveg	Az igehelyek szövege	-	2.1	blokk_elofordulasok	-
-e2.osszegzo	{lelet} {megb} **Következtetés:** {kov|; }.	lelet:lathato, megb:lathato, kov:lista(lathato)	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
+e2.osszegzo	{mondatok| }	mondatok:lista(lathato)	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 e2.lelet.ket_szovetseg	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi, {usz} újszövetségi hely).	n:szam, konyvek:szam, osz:szam, usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
 e2.lelet.csak_osz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi hely).	n:szam, konyvek:szam, osz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
 e2.lelet.csak_usz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({usz} újszövetségi hely).	n:szam, konyvek:szam, usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
 e2.megb.vegyes	{magas} hely azonosítása biztosabb, {tobbi} helyé kevésbé biztos.	magas:szam, tobbi:szam	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.megb.mind	{magas} hely azonosítása biztos.	magas:szam	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.kov.sulypont	a motívum súlypontja {konyv} ({n} helyből {db})	konyv:nev(konyv), n:szam, db:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.fokent_osz	főként ószövetségi; az Újszövetségben {usz} hely	usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.fokent_usz	főként újszövetségi; az Ószövetségben {osz} hely	osz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.mindketto	az Ószövetségben {osz}, az Újszövetségben {usz} hely	osz:szam, usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.csak_osz	csak az Ószövetségben	-	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.csak_usz	csak az Újszövetségben	-	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.kov.bizonytalan	sok a bizonytalan azonosítás	-	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
+e2.kov.sulypont	A motívum súlypontja {konyv} ({db} hely).	konyv:nev(konyv), db:szam	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+e2.kov.fokent_osz	A motívum főként ószövetségi.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+e2.kov.fokent_usz	A motívum főként újszövetségi.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+e2.kov.csak_osz	A motívum csak az Ószövetségben fordul elő.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+e2.kov.csak_usz	A motívum csak az Újszövetségben fordul elő.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+e2.kov.bizonytalan	Sok a bizonytalan azonosítás.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 e2.hatokor	*A táblázat a motívum {n} igehelyét sorolja fel (forrás: {tabla}), kanonikus sorrendben, a Károli-szöveggel ({szakasz}.{alpont}) és az UBS-jelentéssel. A „Jelentés (a szó)” oszlop a szó jelentését a szótár tagolásában adja, a „Funkció (a motívumban)” a hely motívumbeli funkcióját (szerkesztői döntés, {datum}). A jelentés forrása: {cimketabla}, {bdb} és {thayer}; a címke forrása a sor lábjegyzetében.*	n:szam, tabla:nev(forras), szakasz:szam, alpont:szam, cimketabla:nev(forras), bdb:nev(forras), thayer:nev(forras), datum:datum	2	uj	var
 e21.bevezeto	A fenti táblázat igehelyeinek teljes szövege a Károli-fordításban, a motívumot hordozó szavakkal.	-	2.1	OLVASOI_SABLON[1a]	-
 e21.igehely	**{hely}**	hely:igehely	2.1	blokk_elofordulasok	-
@@ -81,10 +80,10 @@ e2.jelentes.tokenenkent	{strong}: {tartalom}	strong:strong, tartalom:lathato	2	j
 e2.igazolas.heber	A STEPBible héber szövege igazolja.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.igazolas.gorog	A STEPBible görög szövege igazolja.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.igazolas.nincs	Az eredeti nyelvű szövegből itt nem szerepel igazolás.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.igazolas.ujszovetsegi	Újszövetségi hely: a szó a görög szövegben áll	-	2	tablajegyzet.olvasoi_jegyzet	-
+e2.igazolas.ujszovetsegi	Újszövetségi hely: a szó a görög szövegben áll.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásjel)
 e2.igazolas.nem_alkalmazhato	A héber szöveggel való igazolás itt nem alkalmazható.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.jegyzet	{igazolas}; a jelentés: {jelentes}.	igazolas:lathato, jelentes:lathato	2	tablajegyzet.olvasoi_jegyzet	-
-e2.jegyzet.csak_igazolas	{igazolas}.	igazolas:lathato	2	tablajegyzet.olvasoi_jegyzet	-
+e2.jegyzet	{igazolas} A jelentés: {jelentes}.	igazolas:lathato, jelentes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásjel)
+e2.jegyzet.csak_igazolas	{igazolas}	igazolas:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásjel)
 e2.jegyzet.csak_jelentes	A jelentés: {jelentes}.	jelentes:lathato	2	tablajegyzet.olvasoi_jegyzet	-
 e2.jegyzet.ures	Forrás: a motívum adattáblái.	-	2	tablajegyzet.alkalmaz	-
 e2.jegyzet.mondatok	{mondatok|. }.	mondatok:lista(lathato)	2	tablajegyzet._szopar_jegyzet	-
@@ -170,8 +169,8 @@ d13.bent.miert	{helyek} igehely; egyes hivatkozások több verset fognak át.	he
 d13.nyitva.nev	**Döntésre vár**	-	1	blokk_dontesi_ut	-
 d13.ok.blokk	<details><summary><strong>{ok}</strong> — {fej}</summary>{torzs|}</details>	ok:lathato, fej:lathato, torzs:lista(lathato)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)
 d13.ok.fej	{n} vers (ebből csoportosan {cs}, egyenként {e})	n:szam(ezres), cs:szam(ezres), e:szam(ezres)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)
-d13.ok.fej.csoport	{n} vers, mind csoportosan	n:szam(ezres)	1	uj	javaslat (gazda 9, 2026-12-01; D55 3., Z13 O25): az integrátor jóváhagyására vár
-d13.ok.fej.egyen	{n} vers, mind egyenként	n:szam(ezres)	1	uj	javaslat (gazda 9, 2026-12-01; D55 3., Z13 O25): az integrátor jóváhagyására vár
+d13.ok.fej.csoport	{n} vers, mind csoportosan	n:szam(ezres)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)
+d13.ok.fej.egyen	{n} vers, mind egyenként	n:szam(ezres)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)
 d13.peldak	<p>Így olvasható a Károli-fordításban:</p><ul>{peldak|}</ul>	peldak:lista(lathato)	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.pelda	<li>{hely}: <em>{szoveg}</em></li>	hely:igehely, szoveg:lathato	1	blokk_dontesi_ut	-
 d13.melleklet.mind	<p>A csoport mind a {n} verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	n:szam(ezres), motivum:motivum, horgony:horgony	1	blokk_dontesi_ut	-
@@ -520,7 +519,7 @@ s5.hid.tobbi	{elemek|, | és }.	elemek:lista(lathato)	5	olvasoi_kovetkeztetes.lx
 s5.hid.fuggoben	{n} vers görög megfelelőjét ez a szócikk nem állapítja meg.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.szamozas	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.minusz	{n} versben a szónak nincs görög megfelelője.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s5.hid.kov	**Következtetés:** a Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál {jelzo}: az egyező szócsalád {a}/{b} versben szerepel.	szamnev:lathato, jelzo:lathato, a:szam, b:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s5.hid.kov	Ez a kapcsolat {jelzo}.	jelzo:lathato	5	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 s5.jelzo.eros	erős	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo (0,67)	-
 s5.jelzo.reszleges	részleges	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo (0,34)	-
 s5.jelzo.gyenge	gyenge	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo	-
@@ -560,7 +559,6 @@ s4.p6.szo.nincs_par	{nev} a motívum {n} ószövetségi versében áll; a szóna
 s4.p6.szo.nincs_par.ures	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja. Ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, n:szam	4.6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p6.szo	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	nev:lathato, n:szam, reszek:lista(lathato)	4.6	olvasoi_kovetkeztetes.lxx_szo_uj	-
 s4.p6.szo.ures	{nev} a motívum {n} ószövetségi versében áll; ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, n:szam	4.6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p6.szo.kovetkeztetes	{lelet} **Következtetés:** ennél a szónál a Septuaginta az újszövetségi szót vagy annak szócsaládját használja ({a}/{n} vers).	lelet:lathato, a:szam, n:szam	4.6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p6.resz.mas	{n} versben más görög szó áll	n:szam	4.6	olvasoi_kovetkeztetes.lxx_szo_uj	-
 s4.p6.resz.egyezo	{n} versben ugyanaz a görög szó áll, mint az Újszövetségben	n:szam	4.6	olvasoi_kovetkeztetes.lxx_szo_uj	-
 s4.p6.resz.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagja áll	n:szam	4.6	olvasoi_kovetkeztetes.lxx_szo_uj	-
@@ -585,7 +583,7 @@ s6.ures	A két gyűjtemény a motívum egyik helyéről sem ad utalást.	-	6	uj 
 s6.hely	{hely}	hely:igehely	6	blokk_kereszthivatkozasok	-
 s6.utalas.tsk	- Treasury of Scripture Knowledge: {cel} ({n} olvasói szavazat)	cel:igehely, n:szam	6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.utalas.karoli	- Károli-fordítás kereszthivatkozása: {cel}	cel:igehely	6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s6.min.olvasoi	{lelet} **Következtetés:** a motívum helyeinek {resz} a régi kereszthivatkozás-gyűjteményekben is összetartozik; ez {fok} külső megerősítés.	lelet:lathato, resz:lathato, fok:lathato	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s6.min.olvasoi	{lelet} Ez a motívum helyeinek {resz}; {fok} külső megerősítés.	lelet:lathato, resz:lathato, fok:lathato	6 Minősítés	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 s6.min.lelet.bol	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez {n|a} hely közül {erintett} helyet érint.	osszes:szam, parok:szam, erintett:szam, n:szam	6 Minősítés	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a meglévő mechanizmussal)
 s6.min.lelet.bol2	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez {n|a} hely közül {erintett} helyet érint.	osszes:szam, parok:szam, erintett:szam, n:szam	6 Minősítés	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a meglévő mechanizmussal)
 s6.min.resz	{p|a}%-a	p:szam	6 Minősítés	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a meglévő mechanizmussal)
@@ -808,6 +806,7 @@ s9.tanu.fejlec.hely	Hely	-	9	blokk_hatas_tanuk	-
 s9.tanu.fejlec.tanu	Tanú · hagyomány · kor	-	9	blokk_hatas_tanuk	-
 s9.tanu.fejlec.mit	Mit lát	-	9	blokk_hatas_tanuk	-
 s9.tanu.fejlec.forras	Forrás	-	9	blokk_hatas_tanuk	-
+s9.tanu.helyek	{helyek|, }	helyek:lista(lathato)	9	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 15., Z13 O104)
 s9.tanu.ki	{tanu}, *{mu}* · {hagyomany}	tanu:lathato, mu:lathato, hagyomany:nev(tanu_hagyomany)	9	blokk_hatas_tanuk	-
 s9.tanu.ki.kor	{tanu}, *{mu}* · {hagyomany} · {kor}	tanu:lathato, mu:lathato, hagyomany:nev(tanu_hagyomany), kor:lathato	9	blokk_hatas_tanuk	-
 s9.tanu.mu.hely	{mu} {fejezet}.{resz}	mu:lathato, fejezet:szam, resz:szam	9	blokk_hatas_tanuk (a rabbinikus hivatkozás „fejezet.szakasz” alakja)	-
@@ -888,23 +887,17 @@ res.forras	*Forrás: {nevek|; }.*	nevek:lista(nev)	rések	olvasoi_atiras (_prov_
 res.szakirodalom	*Szakirodalom:* {osszefoglalo} ({szerzo}, {ev}; a teljes hivatkozás {szakasz|a}. szakaszban.)	osszefoglalo:lathato, szerzo:lathato, ev:szam, szakasz:szam	10	szakirodalom_beszur	-
 res.szakirodalom.hiany	*Szakirodalom:* {osszefoglalo} *(A keresés az OpenAlex és a Crossref adatbázisában történt, {datum}.)*	osszefoglalo:lathato, datum:datum	10	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 irod.olvasoi	Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.	-	12	OLVASOI_BLOKK (a kész lapon)	-
-irod.hatokor	*Az idézési adatok után a felhasznált szótárak és egyéb források következnek.*	-	12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 irod.hogyan	**Hogyan hivatkozz:** az idézési forma a [{kolofon}](#{horgony}) „Hogyan idézd” bekezdésében áll.	kolofon:lathato, horgony:horgony	12	blokk_idezes	-
-irod.szotarak	**Felhasznált szótárak:**	-	12	blokk_idezes	-
-irod.szotar	- {nev}; forrás: {forrasok|, }; felhasználási feltételek: {licencek|, }	nev:nev(irod_szotar), forrasok:lista(nev:irod_szotar_forras), licencek:lista(lathato)	12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+irod.forrasok	**Felhasznált források:** a szócikk forrásait licencükkel a [{kolofon}](#{horgony}) forrástáblája sorolja fel.	kolofon:lathato, horgony:horgony	12	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 16., Z13 O112; „a lap” → „a szócikk” az önreferencia-kapu miatt)
 irod.szakirodalom	**Szakirodalom (a vitatott pontokhoz):**	-	12	szakirodalom_beszur	-
 irod.szakirodalom.doi	- {szerzo}, {ev}: *{cim}*. {megjelenes}. DOI: {doi}	szerzo:lathato, ev:szam, cim:lathato, megjelenes:lathato, doi:lathato	12	_szakirodalom_hivatkozas	-
 irod.szakirodalom.url	- {szerzo}, {ev}: *{cim}*. {megjelenes}. {url}	szerzo:lathato, ev:szam, cim:lathato, megjelenes:lathato, url:lathato	12	_szakirodalom_hivatkozas	-
-irod.adatforrasok	**Adatforrások:**	-	12	blokk_idezes	-
-irod.adat	- {nev}; felhasználási feltételek: {licencek|, }	nev:nev(irod_adat), licencek:lista(lathato)	12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-irod.kulso	- {nev}; felhasználási feltételek: {licencek|, }	nev:nev(irod_kulso), licencek:lista(lathato)	12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 irod.licenc.nyilt_mag	CC BY 4.0, a nyílt adatmagban	-	12	NYILT_MAG_LICENC	-
 irod.licenc.elofordulas	adatoszlopok: CC BY 4.0, a nyílt adatmagban; igehelyenkénti magyarázat: {cimke}	cimke:lathato	12	ELOFORDULAS_LICENC	-
 irod.licenc.forditas	magyar fordítás: {cimke}; a lefordított szótárszöveg licence a szótár saját soránál áll	cimke:lathato	12	FORDITAS_LICENC	-
 irod.licenc.doi	{cimke}, https://doi.org/{doi}	cimke:lathato, doi:nev(kiadasi_adat)	12	olvasoi_licencek (KAROLI_STRONG_DOI)	-
 irod.licenc.chain_lineage	licenc nincs megadva; csak tényadatként, forrásmegjelöléssel használva	-	12	CHAIN_LINEAGE_LICENC_OLVASOI	-
 kolofon.olvasoi	A motívum azonosítója, kiadási állapota és felhasznált forrásai.	-	Kolofon	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-kolofon.hatokor_blokk	*Ez a rész a motívum azonosító adatait, a lap kiadási állapotát és a lap minden forrását, licencével együtt, sorolja fel.*	-	Kolofon	blokk_kolofon (a kész lapon, az önreferencia javítva)	-
 kolofon.szerzoseg	**Szerzőség.** {torzs} A mesterséges intelligencia szerepét, az ellenőrzés menetét és azt, amit az ellenőrzés nem állít, a [Nyilatkozat a mesterséges intelligencia használatáról](../kozlemeny/MI_NYILATKOZAT.md) írja le.	torzs:lathato	Kolofon	blokk_kolofon; kolofon_kozlemenyek	-
 kolofon.szerzoseg.generalt	A lap minden szakasza az adattáblákból generált.	-	Kolofon	kolofon_szerzoseg	-
 kolofon.szerzoseg.kiadatlan	Az értelmező szakaszok ({resek|, }) még nincsenek kiadva: a szerző nem hagyta jóvá őket. A többi szakasz az adattáblákból generált.	resek:lista(lathato)	Kolofon	kolofon_szerzoseg	-
@@ -941,6 +934,9 @@ kolofon.mezo.szerkesztoi	Szerkesztői átnézés és javítás	-	Kolofon	kolofon
 kolofon.mezo.lektor	Mesterséges intelligenciával végzett ellenőrzés ({modell})	modell:lathato	Kolofon	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 kolofon.ertek.motivum	{motivum}	motivum:motivum	Kolofon	blokk_kolofon	-
 kolofon.ertek.kriterium	A meghatározásnál olvasható: [{cim}](#{horgony}).	cim:lathato, horgony:horgony	Kolofon	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+kolofon.ertek.lap_eleje	A lap elején olvasható: [{cim}](#{horgony}).	cim:lathato, horgony:horgony	Kolofon	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)
+kolofon.cim.motivum	A motívum	-	Kolofon	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)
+kolofon.cim.tagabb	A tágabb kör	-	Kolofon	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)
 kolofon.ertek.datum	{datum}	datum:datum	Kolofon	blokk_kolofon (G.TS)	-
 kolofon.ertek.szam	{n}	n:szam	Kolofon	kolofon_kiadas_sorok	-
 kolofon.ures	—	-	Kolofon	EM_DASH	-
@@ -969,11 +965,11 @@ kolofon.megjeloles.lsj	*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Librar
 kolofon.ertek.nev	{nev}	nev:nev	Kolofon	blokk_kolofon (a forrás és az azonosság típusa a cellában)	-
 k3.olvasoi	{reszek|}	reszek:lista(lathato)	3	olvasoi_kovetkeztetes.kizart_uj (a mondat részei)	-
 k3.olvasoi.ures	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.olv.hivatkozas	A vizsgált versek számát és megoszlását [{szakasz|a}.{alpont}. pont](#{horgony}) adja; ez a szakasz az elutasítás okait és a vizsgált eseteket sorolja fel.	szakasz:szam, alpont:szam, horgony:horgony	3	uj	javaslat (gazda 9, 2026-12-01; D55 2., Z13 O20): az integrátor jóváhagyására vár
+k3.olv.hivatkozas	A vizsgált versek számát és megoszlását [{szakasz|a}.{alpont}. pont](#{horgony}) adja; ez a szakasz az elutasítás okait és a vizsgált eseteket sorolja fel.	szakasz:szam, alpont:szam, horgony:horgony	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 2., Z13 O20)
 k3.ures	Ehhez a motívumhoz a szócikk nem tart nyilván kizárt vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.kov.atlag	 A motívum minden helyére átlagosan {x} vizsgált vers jut.	x:szam	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
-k3.kov.hatar	 A határt leginkább ez az ok húzza meg: „{ok}”.	ok:lathato	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
-k3.kov.tobb	 A határt több ok együtt húzza meg.	-	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
+k3.kov.atlag	 A motívum minden helyére átlagosan {x} vizsgált vers jut.	x:szam	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+k3.kov.hatar	 A leggyakoribb elutasítási ok: „{ok}”.	ok:lathato	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+k3.kov.tobb	 A leggyakoribb elutasítási okok: „{okok|”, „}”.	okok:lista(lathato)	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 k3.forras.elem	{csoport}: {n}	csoport:nev(vizsgalt_csoport), n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.hatokor	*A táblázat {n} elutasított vagy még eldöntetlen vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	n:szam, tabla:nev(forras)	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.hatokor.elutasitott	*A táblázat {n} elutasított vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	n:szam, tabla:nev(forras)	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 8., Z13 O47)
