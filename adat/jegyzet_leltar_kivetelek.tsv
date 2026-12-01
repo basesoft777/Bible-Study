@@ -1,11 +1,12 @@
 fajl	ok
-TEREMT-001_TUDOMANYOS_gy1.md	generált lap-pillanatkép (200 KB) az 1. gyökér méréséből; a mérés eredménye és a kódállapot (commitok) a naplok/218c_meres_gy1/JELENTES.md-ben áll, a lap abból újraépíthető
-TEREMT-001_TUDOMANYOS_kontroll.md	generált lap-pillanatkép (200 KB), a kontroll-építés; a mérés eredménye a naplok/218c_meres_gy1/JELENTES.md-ben
-ADATVAGYON_LEKERDEZESEK_STATIKUSAN_2026-12-01.md	azonos tartalommal a repóban: naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md (összevetve, 2026-12-01)
-f243_kesz_diff_fej.txt	egy commit-hash (42 bájt), a f243_kesz_diff_dontesek.md bemenetének feje; a döntésfájl idézi
-naplo.tsv	a külső átnézés futásainak költségnaplója (batch-azonosítók, tokenszám); a leletek és döntések a naplok/f243_kesz_diff_dontesek.md-ben
-leltar.txt	a jegyzet-leltár egy korábbi kimenete (gazda 11); a leltár ma az eszkozok/jegyzet_leltar.py-ból bármikor újra előáll
-t_main.txt	nyers lapgen-tesztkimenet (800 KB, main 089a9ab7, célzott sor); a teljes alapvonal az adat/lapgen_ismert_bukasok.tsv-ben (F251)
-t_main_f.txt	a t_main.txt bukáslistája; az F251 teljes alapvonala (adat/lapgen_ismert_bukasok.tsv) felváltja
-218c_g11_t3.txt	nyers lapgen-tesztkimenet (790 KB, a gazda 11 ága); a kivonata a naplok/218c_g11_t3_kivonat.txt
-218c_g11_t3f.txt	a 218c_g11_t3.txt bukáslistája; a kivonat (naplok/218c_g11_t3_kivonat.txt) tartalmazza
+local_2802426e-a365-4c30-b2ec-4f2fb563e48b/218c_meres_gy1/TEREMT-001_TUDOMANYOS_gy1.md	generált lap-pillanatkép (200 KB) az 1. gyökér méréséből; a mérés eredménye és a kódállapot (commitok) a naplok/218c_meres_gy1/JELENTES.md-ben áll, a lap abból újraépíthető
+local_2802426e-a365-4c30-b2ec-4f2fb563e48b/218c_meres_gy1/TEREMT-001_TUDOMANYOS_kontroll.md	generált lap-pillanatkép (200 KB), a kontroll-építés; a mérés eredménye a naplok/218c_meres_gy1/JELENTES.md-ben
+local_535ed8af-3af2-4b58-a998-60b3647f28e2/ADATVAGYON_LEKERDEZESEK_STATIKUSAN_2026-12-01.md	azonos tartalommal a repóban: naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md (összevetve, 2026-12-01)
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/f243_kesz_diff_fej.txt	egy commit-hash (42 bájt), a f243_kesz_diff_dontesek.md bemenetének feje; a döntésfájl idézi
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/naplo.tsv	a külső átnézés futásainak költségnaplója (batch-azonosítók, tokenszám); a leletek és döntések a naplok/f243_kesz_diff_dontesek.md-ben
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/leltar.txt	a jegyzet-leltár egy korábbi kimenete (gazda 11); a leltár ma az eszkozok/jegyzet_leltar.py-ból bármikor újra előáll
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/t_main.txt	nyers lapgen-tesztkimenet (800 KB, main 089a9ab7, célzott sor); a teljes alapvonal az adat/lapgen_ismert_bukasok.tsv-ben (F251)
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/t_main_f.txt	a t_main.txt bukáslistája; az F251 teljes alapvonala (adat/lapgen_ismert_bukasok.tsv) felváltja
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/218c_g11_t3.txt	nyers lapgen-tesztkimenet (790 KB, a gazda 11 ága); a kivonata a naplok/218c_g11_t3_kivonat.txt
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/218c_g11_t3f.txt	a 218c_g11_t3.txt bukáslistája; a kivonat (naplok/218c_g11_t3_kivonat.txt) tartalmazza
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/batchek.tsv	a külső átnézés batch-azonosítói és állapotai (futásnapló, mint a naplo.tsv); a leletek és döntések a naplok/f243_kesz_diff_dontesek.md-ben

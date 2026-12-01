@@ -9,10 +9,10 @@ gazdacserénél fut (MUNKAMENET „Lépéshatári átadás”), és jelzi, ha eg
 
 Mit néz: a jegyzetmappák (`side-session-notes/*/…`) `--tol` óta módosult `.md`, `.txt`, `.tsv`, `.json`, `.html` fájljait.
 Minden fájl egy osztályba kerül:
-  * `repoban`  -- azonos nevű fájl áll az alap (`origin/main`) fáján;
+  * `repoban`  -- azonos nevű fájl áll az alap (`origin/main`) fáján, a `naplok/` alatt (oda kerül a másolat);
   * `atado`    -- átadó vagy koordinációs jegyzet (név szerint: `*atado*`, `INTEGRATOR_*`, `*_SOR.md`): ezek a
                   jegyzetmappában maradnak, a tartalmuk a repóba a tervlépés-táblán (`adat/terv_lepesek.tsv`, `terv_bemenetek.tsv`) megy;
-  * `kivetel`  -- az `adat/jegyzet_leltar_kivetelek.tsv` sora (fájlnév, indok): szándékosan kint marad;
+  * `kivetel`  -- az `adat/jegyzet_leltar_kivetelek.tsv` sora (a jegyzetgyökérhez képesti útvonal, indok): szándékosan kint marad;
   * `kint`     -- minden más: tartalmi fájl, amely nincs a repóban. Ezt kell a `naplok/`-ba másolni (törlés nélkül), vagy a
                   kivétel-táblába venni indokkal.
 
@@ -21,7 +21,9 @@ másolás előtt a CI titokkeresése és kézi átnézés kell).
 
 CLI:
     python eszkozok/jegyzet_leltar.py [--gyoker <side-session-notes>] [--tol ÉÉÉÉ-HH-NN] [--alap origin/main] [--kapu] [--tsv]
-A jegyzetgyökér alapból a `PARDES_JEGYZET_GYOKER` környezeti változó, különben az első `~/AppData/Local/Claude-Data/*/side-session-notes`.
+A jegyzetgyökér alapból a `PARDES_JEGYZET_GYOKER` környezeti változó, különben a legutóbb módosult
+`~/AppData/Local/Claude-Data/*/side-session-notes` (több találatnál kiírja, melyiket használja).
+A még nem mergelt ágon `--alap HEAD`: a `naplok/`-ba már commitolt másolat ott számít.
 Kilépési kód: 0 rendben (`--kapu` nélkül mindig), 1 `--kapu`-val, ha van `kint` fájl, 2 hívási hiba.
 """
 import argparse
@@ -49,12 +51,17 @@ def jegyzet_gyoker():
     k = os.environ.get('PARDES_JEGYZET_GYOKER')
     if k:
         return k
-    talalat = sorted(glob.glob(os.path.join(os.path.expanduser('~'), 'AppData', 'Local', 'Claude-Data', '*', 'side-session-notes')))
-    return talalat[0] if talalat else None
+    talalat = glob.glob(os.path.join(os.path.expanduser('~'), 'AppData', 'Local', 'Claude-Data', '*', 'side-session-notes'))
+    if not talalat:
+        return None
+    valasztott = max(talalat, key=os.path.getmtime)
+    if len(talalat) > 1:
+        print('jegyzetgyökér (%d közül a legutóbb módosult): %s' % (len(talalat), valasztott), file=sys.stderr)
+    return valasztott
 
 
 def kivetelek(gyoker=None):
-    """{fájlnév: ok} az `adat/jegyzet_leltar_kivetelek.tsv`-ből; hibás fejléc vagy sor: ValueError."""
+    """{relatív útvonal: ok} az `adat/jegyzet_leltar_kivetelek.tsv`-ből; hibás fejléc vagy sor: ValueError."""
     ut = os.path.join(gyoker or ROOT, KIVETEL_UT)
     if not os.path.isfile(ut):
         return {}
@@ -71,21 +78,28 @@ def kivetelek(gyoker=None):
                 continue
             if len(mezok) != 2 or not mezok[0].strip() or not mezok[1].strip():
                 raise ValueError('%s %d. sor: két kitöltött mező kell (fajl, ok)' % (KIVETEL_UT, i))
+            if '/' not in mezok[0]:
+                raise ValueError('%s %d. sor: a `fajl` a jegyzetgyökérhez képesti útvonal (mappa/fájlnév), nem puszta név'
+                                 % (KIVETEL_UT, i))
             ki[mezok[0]] = mezok[1]
     return ki
 
 
 def repo_nevek(alap):
-    p = subprocess.run(['git', 'ls-tree', '-r', '--name-only', alap], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    """Az alap fáján a `naplok/` alatti fájlnevek (útvonal nélkül): a jegyzet másolata oda kerül; a repó más részén álló
+    azonos nevű fájl (pl. egy `README.md`) nem számít."""
+    p = subprocess.run(['git', 'ls-tree', '-r', '--name-only', alap, '--', 'naplok/'], cwd=ROOT, stdout=subprocess.PIPE,
+                       stderr=subprocess.PIPE)
     if p.returncode != 0:
         raise RuntimeError('git ls-tree %s: %s' % (alap, p.stderr.decode('utf-8', 'replace').strip()))
     return {os.path.basename(s) for s in p.stdout.decode('utf-8', 'replace').splitlines()}
 
 
-def osztalyoz(fajlnev, repoban, kivetel):
+def osztalyoz(relut, repoban, kivetel):
+    fajlnev = relut.rsplit('/', 1)[-1]
     if fajlnev in repoban:
         return 'repoban'
-    if fajlnev in kivetel:
+    if relut in kivetel:
         return 'kivetel'
     if ATADO_MINTA.search(fajlnev):
         return 'atado'
@@ -104,7 +118,8 @@ def leltar(gyoker, tol, repoban, kivetel):
             st = os.stat(ut)
             if st.st_mtime < hatar:
                 continue
-            ki.append((osztalyoz(f, repoban, kivetel), st.st_size, os.path.relpath(ut, gyoker).replace('\\', '/')))
+            rel = os.path.relpath(ut, gyoker).replace('\\', '/')
+            ki.append((osztalyoz(rel, repoban, kivetel), st.st_size, rel))
     return sorted(ki, key=lambda s: s[2])
 
 
