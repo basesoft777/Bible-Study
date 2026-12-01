@@ -4282,6 +4282,44 @@ SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`ada
                          'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA')
 
 
+
+# ---------------------------------------------------------------------------
+# E46 -- a lapgenerátor modultérképe naprakész (F250)
+# ---------------------------------------------------------------------------
+# A generátor-gazda induláskor a gépi modultérképet olvassa (`eszkozok/lapgen/TERKEP.md`), nem a kódot; a térkép
+# akkor ér valamit, ha nem avul el átadáskor. A kapu minden futásban újragenerálja (`eszkozok/lapgen_terkep.py`, csak
+# AST és a sablontábla, gyors) és összeveti a commitolt fájllal; eltérésnél HIBA a javító paranccsal. Nem méri, hogy
+# a térkép elég-e az eligazodáshoz (a tartalma gépi, ítélet nincs benne).
+
+def _lapgen_terkep_modul():
+    """A lapgen_terkep modul (a kód mellől, nem a -- tesztben átállított -- ROOT-ból)."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import lapgen_terkep
+    return lapgen_terkep
+
+
+def e46_lapgen_terkep(fajlok=None, root=None):
+    root = root or ROOT
+    T = _lapgen_terkep_modul()
+    if not os.path.isfile(os.path.join(root, *T.SABLONOK.split('/'))):
+        return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
+    try:
+        hiba = T.ellenoriz(root)
+    except (SyntaxError, OSError, ValueError) as e:
+        hiba = 'a térkép nem generálható (%s: %s); javítsd, majd futtasd: %s' % (type(e).__name__, e, T.PARANCS)
+    return [Talalat('E46', SZINT['E46'], T.KIMENET, 0, hiba)] if hiba else []
+
+
+SZINT['E46'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E46')
+SZABALYOK_FUGGVENYEI['E46'] = e46_lapgen_terkep
+SZABALY_LEIRAS['E46'] = ('a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a '
+                         '`python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet '
+                         'a javító parancsot adja (`--ir`)')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')
