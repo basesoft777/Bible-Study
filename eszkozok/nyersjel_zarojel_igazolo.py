@@ -37,7 +37,8 @@ def bizonyit(szt, st, k, h, j, t, EN):
     elo = uj[:p].rstrip().split(' ')[-1] if uj[:p].strip() else ''
     if len(elo) < 2 or not INV.search(elo):
         return False, 'nincs nyelvfüggetlen horgony'
-    if uj.count(elo + ')') != 1 or uj.count(elo) != 1 or en.count(elo) != 1:
+    szo = lambda x: len(re.findall(r'(?<!\w)' + re.escape(elo) + r'(?!\w)', x))   # szóhatáros számlálás
+    if uj.count(elo + ')') != 1 or szo(uj) != 1 or szo(en) != 1:
         return False, 'a horgony nem egyedi'
     return (elo + ')' in en), ('igazolt' if elo + ')' in en else 'az angol forrásban nincs „)” a horgony után')
 

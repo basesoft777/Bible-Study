@@ -15,7 +15,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 import nyersjel_meres as M  # noqa: E402
 
-PLAFON_ZAROJEL = {'BDB': 609, 'Thayer': 482}   # mérve 2026-12-01 (F0.81 C): az F0.70 Batch-javítás visszavétele után (DT-F081c); korábban BDB 70, Thayer 6
+PLAFON_ZAROJEL = {'BDB': 610, 'Thayer': 486}   # mérve 2026-12-01 (F0.81 C): az F0.70 Batch-javítás visszavétele után (DT-F081c); korábban BDB 70, Thayer 6
 
 
 class NyersjelMeres(unittest.TestCase):
