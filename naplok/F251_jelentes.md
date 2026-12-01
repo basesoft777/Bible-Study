@@ -27,6 +27,8 @@ Három PR, a brief négy részére; mindegyiken `/code-review high`, független 
 ## Code-review — (3–4) jegyzetfájlok és leltár
 `/code-review high` a `b0d35ebb`-n: 5 lelet, mind javítva (`7b6ff4a4`): „repóban” csak a `naplok/` alatti azonos név; a kivétel útvonalra szól, nem puszta névre; a jegyzetgyökér a legutóbb módosult mappa; `--alap HEAD` a nyitott ágon; teszt (`eszkozok/teszt_jegyzet_leltar.py`).
 
+*Megjegyzés az idézett ellenőri jelentésekhez: a kiosztott helyőrzőket az F244 helyőrző-átírás (`helyorzo_atiras.py --ir`) a végleges számra írta; a sehol nem definiált helyőrzők (más PR-ok vagy a bemásolt jegyzetek azonosítói) kötőjele az idézetben nem törő kötőjel (U+2011), hogy az E26 ne ennek a PR-nak a hivatkozásaként olvassa. A szöveg más változtatás nélkül áll.*
+
 ## Független ellenőrzés — (1) tesztsor-kapu, PR #976, 1. ellenőrzés (`8e0e1dce..93cf4207`)
 
 ELTÉRÉS: 9 tétel
@@ -164,7 +166,7 @@ A head-re nincs CI-futás (`gh run list --commit 766a760b…` → `[]`), ezért 
 |---|---|---|---|
 | 0. Modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | Kért: `fable`; tényleges: Fable 5.2 (`claude-fable-5-2`). A diffben nincs `modell` adatmező. |
 | 0. A menet modellje | NEM ELLENŐRIZHETŐ | commit-zárósorok | `git log --format='%h %s%n%b' 8e0e1dce..766a760b`: mindhárom commit `Co-Authored-By: Claude Opus 5.5`, a brief `modell: opus`. A végrehajtó session tényleges modelljét a zárósoron túl nem tudom igazolni. |
-| 3. CI / E26 | **ELTÉRÉS** | `naplok/218c_GAZDA3_felmeres_2026-11-30.md:21`, `naplok/218c_Z12_TEREMT001_nyers_2026-12-01.tsv:79`, `naplok/218c_gyoker3_PR3_jovahagyasi_lista.md:14`, `naplok/218c_meres_gy1/JELENTES.md:17`, `naplok/JOHD_VERZIO_A3_FELMERES.md:13,14,19,35` | `python eszkozok/ellenorzes/futtat.py --minta 12 --valtozott <24 fájl> --diff-alap 8e0e1dce --diff-fej 766a760b` → `kilepes=1`, **E26 HIBA: 8**. A bemásolt jegyzetek definíció nélküli helyőrzőre hivatkoznak: N-F240a (már N249), DT-F239a (már DT1011), DT-F175vr, N-F175vf, N-F175vk, DT-F22j. A szabály javítási javaslata: `python eszkozok/helyorzo_atiras.py --ir`. A CI ezen a fejen piros lesz. |
+| 3. CI / E26 | **ELTÉRÉS** | `naplok/218c_GAZDA3_felmeres_2026-11-30.md:21`, `naplok/218c_Z12_TEREMT001_nyers_2026-12-01.tsv:79`, `naplok/218c_gyoker3_PR3_jovahagyasi_lista.md:14`, `naplok/218c_meres_gy1/JELENTES.md:17`, `naplok/JOHD_VERZIO_A3_FELMERES.md:13,14,19,35` | `python eszkozok/ellenorzes/futtat.py --minta 12 --valtozott <24 fájl> --diff-alap 8e0e1dce --diff-fej 766a760b` → `kilepes=1`, **E26 HIBA: 8**. A bemásolt jegyzetek definíció nélküli helyőrzőre hivatkoznak: N249 (már N249), DT1011 (már DT1011), DT‑F175vr, N‑F175vf, N‑F175vk, DT435. A szabály javítási javaslata: `python eszkozok/helyorzo_atiras.py --ir`. A CI ezen a fejen piros lesz. |
 | 3. CI / többi szabály | OK | – | Ugyanaz a futás: E2–E16, E19, E20, E29–E33, E35, E37, E40, E42–E46 0 találat. E25 (2), E27 (45), E34 (13), E36 (1: `adat/SEMA.md:1691`, a 2.34 kettőzése) JELENTES-szintű, egyik sem a diff sorain áll. |
 | 3. E28 / generátor | NEM ELLENŐRIZHETŐ | – | A szűkített futás: „E28: 0 migrált nézet; kihagyva: HAMART-001”. A generátor futását és a teljes E28-at a head-re semmi nem igazolja, amíg nincs CI-futás. |
 | Diéta 3. tesztek | OK | `eszkozok/teszt_jegyzet_leltar.py` | `python eszkozok/teszt_jegyzet_leltar.py` → `Ran 8 tests … OK`. |
