@@ -96,6 +96,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/ellenorzes/tesztek/test_zar.py',
     'eszkozok/ellenorzes/tesztek/test_kis_kapuk.py',
     'eszkozok/teszt_indulo_teher.py',
+    'eszkozok/teszt_ismert_helyi.py',
     'eszkozok/teszt_brief_lezaras.py',
     'eszkozok/teszt_lepes_jelzes.py',
     'eszkozok/teszt_generalt_nezetek.py',
@@ -103,6 +104,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_lsj_forras_javit.py',
     'eszkozok/lapgen/tesztek/teszt_sablontabla.py',
     'eszkozok/teszt_kontextus_figyelo.py',
+    'eszkozok/teszt_helyorzo_atiras.py',
 ]
 STATIKUS_HIVASOK = [
     'eszkozok/ellenorzes/kovetelmeny_kapu.py HAMART-001 --szigoru',
@@ -112,6 +114,7 @@ STATIKUS_HIVASOK = [
     'eszkozok/szakirodalom_kinyer.py ellenoriz',
     'eszkozok/teszt_feladatok.py',
     'eszkozok/indulo_teher.py --kapu',
+    'eszkozok/ismert_helyi_kapu.py --kapu',
 ] + STATIKUS_TESZTEK
 # Futási adattól függő hívások (a workflow-ban változókkal): a szkript-útvonal egyezik.
 DINAMIKUS_SZKRIPTEK = [
@@ -735,6 +738,12 @@ def kapu(args):
         fut.hibas.append(('CI-egyezés', 1))
         fut.hiba_sorok.append(h)
 
+    # 0a. F244: a mar kiosztott helyorzo gepi atirasa az agon (a tabla: adat/szamkiosztas_naplo.tsv). Atirja a munkafaban a
+    # hozzaadott sorokat es jelenti, mit irt at; HIBA (1), amig az atiras nincs commitolva. A CI megfeleloje az E26 (a hivatkozast
+    # megbuktatja, uzenete megnevezi a veglegest es ezt a parancsot): ez a javito lepes helyi, a workflow-ban nincs parja.
+    fut.lepes('F244 helyőrző-átírás (helyorzo_atiras.py --ir)', [
+        PY, 'eszkozok/helyorzo_atiras.py', '--ir', '--alap', ag_alap, '--fej', fej, '--tabla-ref', alap_ref])
+
     # 0b. F217: a generált nézetek ideiglenes újragenerálása (mint a CI-ben): a lemezt olvasó kapuk a friss nézeten
     # futnak. A munkapéldány generált fájljai a futás végén visszaállnak (a PR nem commitol generált nézetet).
     sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
@@ -780,6 +789,8 @@ def kapu(args):
     # `CLAUDE.md` méretkapuja (mindig fut, gyors)
     fut.lepes('F243 kis kapuk (kis_kapuk.py)', [PY, 'eszkozok/ellenorzes/kis_kapuk.py', '--alap', ag_alap, '--fej', fej])
     fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
+    # F245: az ismert helyi bukások listája csak csökkenhet (új sor csak a main-en mért bukással; mindig fut, gyors)
+    fut.lepes('F245 ismert helyi bukások listája (ismert_helyi_kapu.py --kapu)', [PY, 'eszkozok/ismert_helyi_kapu.py', '--kapu', '--alap', ag_alap])
 
     # 2. E1
     rc, study = kihagyhato(L_E1, 'E1 szűrés (study_fajlok_szurese.py)',
