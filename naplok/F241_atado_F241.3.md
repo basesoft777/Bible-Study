@@ -5,7 +5,7 @@
 ## Állapot
 
 - **D9–D12 a döntésfájlban** (`a894f9af`, `ce69c7fb`). A D11 új lépést ad: **F241.5b** (a TEREMT-001 forrásmérésének gépi kapui és generátor-javításai) az F241.5 után, az F241.6 előtt; a D12 szerint a kapuk az `adat/lapgen_sablonok.tsv` és az `adat/olvasoi_nevtabla.tsv` minden során futnak. A D10: a szerkesztői nézés formája (C-v, #847) az F241.7-ben és az F241.10-ben.
-- **F241.3 kész** (`57ba097f`, `88e6caa5`): a lapszöveg-kapuk a lapmodell szakaszazonosítóján (`lapgen/lapszakasz.py`; `olvasoi_kapu.py`, `proza_1a.py`); HN-17 és N-F239b zárva, gépi teszttel. Közben az F241.1 Kolofon-kapujának három szerkezeti tesztbukása (GK-01, GK-08a) javítva. Részletek, mérés: `naplok/F241_jelentes.md`, „F241.3”.
+- **F241.3 kész** (`57ba097f`, `88e6caa5`): a lapszöveg-kapuk a lapmodell szakaszazonosítóján (`lapgen/lapszakasz.py`; `olvasoi_kapu.py`, `proza_1a.py`); HN-17 és N261 zárva, gépi teszttel. Közben az F241.1 Kolofon-kapujának három szerkezeti tesztbukása (GK-01, GK-08a) javítva. Részletek, mérés: `naplok/F241_jelentes.md`, „F241.3”.
 - Push: `88e6caa5` (és ez az átadó). A PR első sora frissítve.
 
 ## Nyitott, a jelentésben kimondva

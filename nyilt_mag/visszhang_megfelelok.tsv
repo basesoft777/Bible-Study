@@ -144,3 +144,90 @@ ISTENTISZT-001	H7121	Zsolt 116:17	Ps.116.17	lxx	Septuagint						nem	no	hiány: a
 ISTENTISZT-001	H7121	Zsolt 116:17	Ps.116.17	targum	Targum						nem	no	a Zsoltárok Targuma nincs a szabad forrásban (Targum_PD: Onkelos és Jonatan), a megfelelő nem azonosítható		Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-12	nincs fordítás
 ISTENTISZT-001	H7121	Zsolt 116:4	Ps.116.4	lxx	Septuagint	ἐπεκαλεσάμην	ἐπικαλέω	epikaleó	segítségül hív		nem	no	a görög számozás szerint Zsolt 114:4; a zsoltáros első személyben hívja segítségül az Úr nevét		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-12	nincs fordítás
 ISTENTISZT-001	H7121	Zsolt 116:4	Ps.116.4	targum	Targum						nem	no	a Zsoltárok Targuma nincs a szabad forrásban (Targum_PD: Onkelos és Jonatan), a megfelelő nem azonosítható		Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-12	nincs fordítás
+TEREMT-001	G0012	Jel 11:7	Rev.11.7	vulgata	Vulgate	abysso	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 17:8	Rev.17.8	vulgata	Vulgate	abysso	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 20:1	Rev.20.1	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 20:3	Rev.20.3	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 9:1	Rev.9.1	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 9:11	Rev.9.11	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Jel 9:2	Rev.9.2	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Luk 8:31	Luke.8.31	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	G0012	Róm 10:7	Rom.10.7	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 1:2	Gen.1.2	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 1:2	Gen.1.2	targum	Targum	תְהוֹמָא	תְּהוֹמָא	tehómá	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 1:2	Gen.1.2	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 49:25	Gen.49.25	lxx	Septuagint						nem	no	a görög a „lent heverő mélység” kifejezést a „mindent bíró föld áldásaival” (εὐλογίαν γῆς ἐχούσης πάντα) adja vissza: a mélység szava nincs a versben		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 49:25	Gen.49.25	targum	Targum	מִמַעֲמַקֵי	מַעֲמַק	mimaamaké	mélységek		nem	no	a héber „lent heverő mélység” helyén a Targum a „föld mélységei alulról” kifejezést írja (מִמַעֲמַקֵי אַרְעָא מִלְרָע): a tehóm szava nincs a versben		Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 49:25	Gen.49.25	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 7:11	Gen.7.11	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 7:11	Gen.7.11	targum	Targum	תְּהוֹמָא	תְּהוֹמָא	tehómá	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 7:11	Gen.7.11	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 8:2	Gen.8.2	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 8:2	Gen.8.2	targum	Targum	תְהוֹמָא	תְּהוֹמָא	tehómá	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	1Móz 8:2	Gen.8.2	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:5	Exod.15.5	lxx	Septuagint	πόντῳ	πόντος	pontosz	tenger		nem	no	a héber „mélységek” helyén a „tenger” (πόντος) áll; a következő félvers βυθόν-ja (βυθός) a מְצוֹלֹת (mecólót) megfelelője		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:5	Exod.15.5	targum	Targum	תְּהוֹמַיָא	תְּהוֹמָא	tehómajá	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:5	Exod.15.5	vulgata	Vulgate	Abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:8	Exod.15.8	lxx	Septuagint	κύματα	κῦμα	küma	hullám		nem	no	a héber „mélységek” helyén „hullámok” (κύματα) áll		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:8	Exod.15.8	targum	Targum	תְהוֹמִין	תְּהוֹמָא	tehómín	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	2Móz 15:8	Exod.15.8	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 33:13	Deut.33.13	lxx	Septuagint	ἀβύσσων	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 33:13	Deut.33.13	targum	Targum	וּתְהוֹמִין	תְּהוֹמָא	útehómín	mélység		nem	no	a mondat a forrásokat és a mélységeket együtt említi; a „mélységek” (תְּהוֹמִין) mellett a „föld mélységei alulról” kifejezés is áll (מִמַעֲמַקֵי אַרְעָא מִלְרָע)		Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 33:13	Deut.33.13	vulgata	Vulgate	abysso	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 8:7	Deut.8.7	lxx	Septuagint	ἀβύσσων	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 8:7	Deut.8.7	targum	Targum	וּתְהוֹמִין	תְּהוֹמָא	útehómín	mélység		nem	no			Targum (Onkelos és Jonatán, Sefaria-kiadás)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	5Móz 8:7	Deut.8.7	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 26:19	Ezek.26.19	lxx	Septuagint	ἄβυσσον	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 26:19	Ezek.26.19	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 31:15	Ezek.31.15	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 31:15	Ezek.31.15	vulgata	Vulgate	abysso	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 31:4	Ezek.31.4	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ez 31:4	Ezek.31.4	vulgata	Vulgate	abyssus	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Hab 3:10	Hab.3.10	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Hab 3:10	Hab.3.10	vulgata	Vulgate	abyssus	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 28:14	Job.28.14	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 28:14	Job.28.14	vulgata	Vulgate	Abyssus	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 38:16	Job.38.16	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 38:16	Job.38.16	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 38:30	Job.38.30	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 38:30	Job.38.30	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 41:32	Job.41.32	lxx	Septuagint	ἀβύσσου · ἄβυσσον	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jób 41:32	Job.41.32	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Jób 41:23) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jón 2:6	Jonah.2.6	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Jón 2:6	Jonah.2.6	vulgata	Vulgate	abyssus	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 3:20	Prov.3.20	lxx	Septuagint	ἄβυσσοι	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 3:20	Prov.3.20	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:24	Prov.8.24	lxx	Septuagint	ἀβύσσους	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:24	Prov.8.24	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:27	Prov.8.27	lxx	Septuagint						nem	no	a „mélységek színén” (עַל־פְּנֵי תְהוֹם) helyén a görög azt írja, hogy „kijelölte a maga trónját a szeleken” (ἀφώριζεν τὸν ἑαυτοῦ θρόνον ἐπ᾿ ἀνέμων): a mélység szava nincs a versben		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:27	Prov.8.27	vulgata	Vulgate	abyssos	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:28	Prov.8.28	lxx	Septuagint						nem	no	a „mélység forrásai” (עִינוֹת תְהוֹם) helyén a görög „az ég alatti források” (πηγὰς τῆς ὑπ᾿ οὐρανόν) kifejezést írja: a mélység szava nincs a versben		Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Péld 8:28	Prov.8.28	vulgata	Vulgate						nem	no	a „mélység forrásai” (עִינוֹת תְּהוֹם) helyén a latin csak „fontes aquarum”-ot (a vizek forrásait) ír: a mélység szava nincs a versben		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 104:6	Ps.104.6	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 104:6	Ps.104.6	vulgata	Vulgate	Abyssus	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 103:6) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 106:9	Ps.106.9	lxx	Septuagint	ἀβύσσῳ	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 106:9	Ps.106.9	vulgata	Vulgate	abyssis	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 105:9) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 107:26	Ps.107.26	lxx	Septuagint	ἀβύσσων	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 107:26	Ps.107.26	vulgata	Vulgate	abyssos	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 106:26) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 135:6	Ps.135.6	lxx	Septuagint	ἀβύσσοις	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 135:6	Ps.135.6	vulgata	Vulgate	abyssis	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 134:6) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 148:7	Ps.148.7	lxx	Septuagint	ἄβυσσοι	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 148:7	Ps.148.7	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 33:7	Ps.33.7	lxx	Septuagint	ἀβύσσους	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 33:7	Ps.33.7	vulgata	Vulgate	abyssos	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 32:7) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 36:7	Ps.36.7	lxx	Septuagint	ἄβυσσος	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 36:7	Ps.36.7	vulgata	Vulgate	abyssus	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 35:7) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 42:8	Ps.42.8	lxx	Septuagint	ἄβυσσος · ἄβυσσον	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 42:8	Ps.42.8	vulgata	Vulgate	Abyssus · abyssum	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 41:8) áll; a két tehóm két latin alakban		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 71:20	Ps.71.20	lxx	Septuagint	ἀβύσσων	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 71:20	Ps.71.20	vulgata	Vulgate	abyssis	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 70:20) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 77:17	Ps.77.17	lxx	Septuagint	ἄβυσσοι	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 77:17	Ps.77.17	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 76:17) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 78:15	Ps.78.15	lxx	Septuagint	ἀβύσσῳ	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Zsolt 78:15	Ps.78.15	vulgata	Vulgate	abysso	abyssus		mélység		nem	no	a forrásban a Vulgata számozása szerint (Zsolt 77:15) áll		Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ámós 7:4	Amos.7.4	lxx	Septuagint	ἄβυσσον	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ámós 7:4	Amos.7.4	vulgata	Vulgate	abyssum	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ézs 51:10	Isa.51.10	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ézs 51:10	Isa.51.10	vulgata	Vulgate	abyssi	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ézs 63:13	Isa.63.13	lxx	Septuagint	ἀβύσσου	ἄβυσσος	abüsszosz	mélység		nem	no			Septuaginta (Rahlfs; LXX-morph adat)	CC BY 4.0	CC BY 4.0	2026-11-23	nincs fordítás
+TEREMT-001	H8415	Ézs 63:13	Isa.63.13	vulgata	Vulgate	abyssos	abyssus		mélység		nem	no			Vulgata (Clementina, 1598)	közkincs	public domain	2026-11-23	nincs fordítás

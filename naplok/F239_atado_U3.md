@@ -21,18 +21,18 @@
 
 ## Nyitott, az U1b után — célzott ellenőrzés (a következő session feladata)
 
-- Az U1b lezárult (F239.15 `0645c1cf`, F239.16 `b9064dc0`; átadó: `naplok/F239_atado_U1b.md`): a lánc az 1Móz 1–8 (DT-F239e), a 9. blokk ószövetségi táblája 3 vers (1Móz 1:2, 7:11, 8:2); a tanúréteg 28 sor, köztük 5 saját szavas atyai tanú (Jeromos: Hab 3:10, 1Móz 1:2, Zsolt 77:17, Jón 2:6; Órigenész: Luk 8:31).
+- Az U1b lezárult (F239.15 `0645c1cf`, F239.16 `b9064dc0`; átadó: `naplok/F239_atado_U1b.md`): a lánc az 1Móz 1–8 (DT1015), a 9. blokk ószövetségi táblája 3 vers (1Móz 1:2, 7:11, 8:2); a tanúréteg 28 sor, köztük 5 saját szavas atyai tanú (Jeromos: Hab 3:10, 1Móz 1:2, Zsolt 77:17, Jón 2:6; Órigenész: Luk 8:31).
 - A Kivonat és a 10. Értelmezés minden mondata, amely a fordítókról, a recepcióról vagy a tanúkról szól, összevetve a kész 9. Hatástörténettel (6-os sablon, „A 9. Hatástörténet szabályai” 6. pont: a 10. nem állít többet a 9.-nél); ahol a 9. többet vagy mást mond, egy kéz igazít. A próza érintett helyei: a Kivonat 1. bekezdésének zárómondata (a görög fordítás); a Miért fontos „A Septuaginta hídja” rése; a Remez „az Újszövetség” bekezdése (a görög Ószövetség igéi); a Vitatott pontok V1 (Gunkel a BDB-ből; „a kommentárirodalomban”), V2 (a görög 1Móz 8:2 igéje), V3, V4 (a görög zsoltárok).
 - A lánc változása: a próza „a Genezis négy helye” (Remez) és a funkció-csoportok a motívum helyeiről szólnak, nem a 9. blokk láncáról; megnézendő, hogy a 9. blokk 3 verses ÓSZ-táblája mellett a próza nem mond-e róla mást.
 
 ## Az előnézet előállítása
 
-`python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívüli könyvtár>` (előtte `python.exe`-lista, egyszerre egy nehéz futás). Két akadály miatt ma csak ideiglenes, nem commitolt kerülőúttal fut (l. a Generátor-hiányok 1. és 2. pontját): a `adat/motivum_kapcsolatok.tsv`-ben a `DT-F239a` helyőrző ideiglenesen egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`), és az `eszkozok/lapgen/megjelenites/md/kizart.py` 10-szeresnél kisebb arány-mondatának hibája kikapcsolva; futás után mindkettő visszaáll.
+`python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívüli könyvtár>` (előtte `python.exe`-lista, egyszerre egy nehéz futás). Két akadály miatt ma csak ideiglenes, nem commitolt kerülőúttal fut (l. a Generátor-hiányok 1. és 2. pontját): a `adat/motivum_kapcsolatok.tsv`-ben a `DT1011` helyőrző ideiglenesen egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`), és az `eszkozok/lapgen/megjelenites/md/kizart.py` 10-szeresnél kisebb arány-mondatának hibája kikapcsolva; futás után mindkettő visszaáll.
 
 ## Generátor-hiányok (nem az U3 hatásköre; az integrátornál)
 
-1. **A 3. szakasz arány-mondata** (`lapgen/megjelenites/md/kizart.py`; N-F239a, `nyitott/uj/nervous-kare-9d2361.md`, a 218c-re): ha a vizsgált versek és a motívumhelyek aránya legfeljebb 10-szeres, a generátor `ValueError`-ral megáll („nincs leképezve”). A TEREMT-001 aránya kb. 3. Kell egy nyelvi mondat (vagy a mondat elhagyása) — generátor-változás, nehéz kör.
-2. **A döntés-helyőrző a kapcsolatsorban**: az ágon a `DT-F239a` helyőrző a B46 olvasói kapuján megáll; a merge utáni számkiosztás után magától rendeződik.
+1. **A 3. szakasz arány-mondata** (`lapgen/megjelenites/md/kizart.py`; N260, `nyitott/uj/nervous-kare-9d2361.md`, a 218c-re): ha a vizsgált versek és a motívumhelyek aránya legfeljebb 10-szeres, a generátor `ValueError`-ral megáll („nincs leképezve”). A TEREMT-001 aránya kb. 3. Kell egy nyelvi mondat (vagy a mondat elhagyása) — generátor-változás, nehéz kör.
+2. **A döntés-helyőrző a kapcsolatsorban**: az ágon a `DT1011` helyőrző a B46 olvasói kapuján megáll; a merge utáni számkiosztás után magától rendeződik.
 3. **A BDB-versjelentés tábla (B19, `adat/bdb_vers_jelentes.tsv`, gyártója: `eszkozok/olvaso_szerver/bdb_vers_jelentes.py`)** — *az integrátor döntése: a #240 (PR #821) bővül vele, a gyökérok minden szóra, gépi kapuval; a lapon kézzel nem kerüljük meg; a #239 kiadása addig vár.*: a tehóm (H8415) szócikkében a „(but see 5 infra)” utalást az 5. jelentés kezdetének olvassa, ezért a szócikk 22. pozíciója utáni minden igehely az 5. jelentést („abyss = Seol”, magyarul „örvény”) kapja. A lap 1. táblájának „Jelentés (a szó)” oszlopa így minden ószövetségi soron „örvény · 5”, a lábjegyzet pedig azt mondja, hogy „a BDB az 5. szakaszban maga idézi a helyet” — ez az 1Móz 49:25-re, a 7:11-re stb. hamis. Olvasói hiba, kiadás előtt javítandó; a gyártó szkript és a tábla újragenerálása más szavakat is érinthet. **Az integrátornak elküldve; döntés: #240.**
 4. **A teljesség-mérés rögzített útvonala** (B05/B06 `naplok/F123_teljesseg_<ID>…`): a nem F123-as motívum mérését is ott keresi; a TEREMT-001-nél másolattal megoldva (F239.14).
 
@@ -49,6 +49,6 @@ Az archivált régi fájlokat; az U1 nyers kimeneteit; a két bírálat teljes s
 
 ## Nyitott döntések
 
-- A B19 BDB-hiba → #240 (PR #821); a 3. szakasz arány-mondata → N-F239a (218c). Mindkettő kiadás előtt kell.
+- A B19 BDB-hiba → #240 (PR #821); a 3. szakasz arány-mondata → N260 (218c). Mindkettő kiadás előtt kell.
 - A célzott ellenőrzés az U1b után (fent): nyitott, a következő Opus-sessioné.
 - A tartalmi döntések (határ, kizárási szabály) változatlanok; új határkérdés nem merült fel.

@@ -2,7 +2,7 @@
 
 *A `biralo` subagent kimenete (friss kontextus, `claude-sonnet-5-5`, 2026-11-23T13:25Z), a hívó (F239 U3, `claude-opus-5-5`) mentette változatlanul. Az U3 a bírálatot abban a hiszemben indította, hogy az U2 bírálója nem futott le; közben az U2 a saját bírálatát (`naplok/BIRALAT_TEREMT-001.md`) és válaszait (érvnapló v2, D) feltolta. Ez a második, független vélemény; a többletére adott válaszok: `naplok/ERVNAPLO_TEREMT-001.md` D2. Az alábbi szövegben a „D. szakasz” és az „ervnapló” sorszámai a v1-re (82d5267f) utalnak.*
 
-Modell-ellenőrzés: a tényleges modell Sonnet 5.5 (`claude-sonnet-5-5`), a kért `sonnet`, egyezik. A határt (K1–K6) és a DT-F239a–d döntéseket nem bíráltam újra. Ahol egy pont a tagságot vagy a kizárást érinti, `HATÁRKÉRDÉS` címke jelzi, ítélet nélkül.
+Modell-ellenőrzés: a tényleges modell Sonnet 5.5 (`claude-sonnet-5-5`), a kért `sonnet`, egyezik. A határt (K1–K6) és a DT1011–d döntéseket nem bíráltam újra. Ahol egy pont a tagságot vagy a kizárást érinti, `HATÁRKÉRDÉS` címke jelzi, ítélet nélkül.
 
 ## Vitatott pont: V1 (tehóm és Tiámat) és a hozzá kapcsolódó A6, A7, B1
 
@@ -121,7 +121,7 @@ Modell-ellenőrzés: a tényleges modell Sonnet 5.5 (`claude-sonnet-5-5`), a ké
 - **B6 és V5 szintjei keverednek (4., 5. kérdés).**
   - A B6 „a halál mélye” szerepbe teszi az Ez 31:15-öt és a Zsolt 107:26-ot. Az Ez 31:15-ben a tehóm vize gyászol, a seól a hely, ahová a cédrus száll. A Zsolt 107:26 szövegében nincs halál-szó. A B6 „eldöntve”, a V5 „a tehóm nem azonos a seóllal”. A két hely nem mondja ugyanazt: a B6 szerepét az értelmezés adja, nem a vers.
   - A Jón 2:3 (seól, 11. lekérdezés) és 2:6 (tehóm) ugyanabban a fohászban áll. A „nem azonos” hiány-érv („egyik vers sem mondja, hogy a holtak lakóhelye a tehóm”) a párhuzamos olvasattal is összefér (a Jón 2:7, Károli: „A hegyek alapjáig sülyedtem alá; bezáródtak a föld závárjai felettem”, 12. lekérdezés). Nem megkülönböztető.
-- **HATÁRKÉRDÉS (ítélet nélkül): „az ÚSZ ἄβυσσος-a közeledik a hádészhez” (V5).** Ez az állítás a TEREMT-001 és az ALVIL-001 viszonyát érinti, és a DT-F239a csak az Ez 31:15-öt döntötte el adatsorként. A Róm 10:7 „halottak” szava a mélység jelentésére utal, de a viszony döntése nem az enyém.
+- **HATÁRKÉRDÉS (ítélet nélkül): „az ÚSZ ἄβυσσος-a közeledik a hádészhez” (V5).** Ez az állítás a TEREMT-001 és az ALVIL-001 viszonyát érinti, és a DT1011 csak az Ez 31:15-öt döntötte el adatsorként. A Róm 10:7 „halottak” szava a mélység jelentésére utal, de a viszony döntése nem az enyém.
 
 ### 2. Elutasított tételek (V5)
 

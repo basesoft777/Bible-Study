@@ -1,6 +1,6 @@
 # KIADAS TEREMT-001 — lektori kérdéslista és olvasói átolvasás (U4, F239)
 
-*2026-11-23 · a hívó: `claude-opus-5-5` (U4) · a lap: az új generátor előnézete (`python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívül>`, az N-F239a nem commitolt kerülőújtával, a `e1484e2d` fej adatán), mert a repó `lexikon/TEREMT-001_TUDOMANYOS.md` lapja befagyasztott régi lap. **Minden tétel nyitott**, és a lapnézettel együtt kerül az U5-ben a szerkesztő elé; lezárt tétel innen nem megy vissza hozzá. A javítás a próza gazdájáé (U6, `/lap-javit`), illetve a generátoré (a 3/b generált tételei).*
+*2026-11-23 · a hívó: `claude-opus-5-5` (U4) · a lap: az új generátor előnézete (`python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívül>`, az N260 nem commitolt kerülőújtával, a `e1484e2d` fej adatán), mert a repó `lexikon/TEREMT-001_TUDOMANYOS.md` lapja befagyasztott régi lap. **Minden tétel nyitott**, és a lapnézettel együtt kerül az U5-ben a szerkesztő elé; lezárt tétel innen nem megy vissza hozzá. A javítás a próza gazdájáé (U6, `/lap-javit`), illetve a generátoré (a 3/b generált tételei).*
 
 ## Összegzés
 
@@ -167,7 +167,7 @@
 **40.** (a 2Móz 15:5 1/a-ja) — rendben. `elofordulasok.tsv:34`: „a versbeli »mélység« viszont más szót, a tenger mélyét jelentő mecólát fordítja, így a magyar »mélység« itt nem a motívum szava”. TAHOT 2Móz 15:5: H8415 (te.ho.Mot) és H4688 (m.tzo.Lot); Károli: „Elborították őket a hullámok, kő módjára merültek a mélységbe.”
 
 **41.** (TEREMT-001.md:131; Jel 20:1-3) — a számok rendben, egy **kérdés (2).**
-   - Rendben: `adat/jeloltek.tsv`, a Jel 20:1 és a 20:3 sora: „a Jel 20:1-3 sor kettéválasztása: szerkesztői döntés”, DT-F239d. A Károli Jel 20:2-ben a mélység szava nem áll. Számolás: 35 + 9 = 44 vers; a 20:1-3 három versével 45.
+   - Rendben: `adat/jeloltek.tsv`, a Jel 20:1 és a 20:3 sora: „a Jel 20:1-3 sor kettéválasztása: szerkesztői döntés”, DT1014. A Károli Jel 20:2-ben a mélység szava nem áll. Számolás: 35 + 9 = 44 vers; a 20:1-3 három versével 45.
    - „Hely nem került ki és nem került be. Két dolog változott. … egy hely volt … két hely lett”. A helyek száma így 42-ről 43-ra nőtt, miközben az előző mondat szerint hely nem került be. Érti-e az olvasó, hogy bontásról van szó, nem új helyről?
 
 **42.** (TEREMT-001.md:15) — rendben. A kilenc G0012-sor kiadás-oszlopa mind `NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz` (`TAGNT_kivonat.tsv:37558, 90397, 135464, 135470, 135681, 136400, 139129, 140581, 140618`). Ez magára a szóra áll; a Jel 20:3 környező szövegében van TR-eltérés (l. 18. tétel).
@@ -191,7 +191,7 @@
 
 ### (a) Minta-kapu a renderelt lapon
 
-`python eszkozok/olvasoi_kapu.py TEREMT-001 --reszletes --lexikon-konyvtar <előnézet>/lexikon`: a MINTA-szabály **1 BUKÁS** (cél: 0): 1059. sor, „szakszó: jelölt — **Kereszthivatkozásból minősített jelölt:** ehhez a motívumhoz nincs.” — generált szöveg. A kapu összesen 7 BUKÁS-t ad, mind generált részben (ZAROJEL 663, MINTA 1059, ANGOL és MUNKASZO 1248 — a Bekken-cím, N-F239b —, MUNKASZO 1290, MI_HANG 1312, LISTA_NEVELO 1324), a prózában 0; 23 FIGYELMEZTETÉS.
+`python eszkozok/olvasoi_kapu.py TEREMT-001 --reszletes --lexikon-konyvtar <előnézet>/lexikon`: a MINTA-szabály **1 BUKÁS** (cél: 0): 1059. sor, „szakszó: jelölt — **Kereszthivatkozásból minősített jelölt:** ehhez a motívumhoz nincs.” — generált szöveg. A kapu összesen 7 BUKÁS-t ad, mind generált részben (ZAROJEL 663, MINTA 1059, ANGOL és MUNKASZO 1248 — a Bekken-cím, N261 —, MUNKASZO 1290, MI_HANG 1312, LISTA_NEVELO 1324), a prózában 0; 23 FIGYELMEZTETÉS.
 
 ### (b) Friss olvasó a teljes lapon (szó szerint)
 

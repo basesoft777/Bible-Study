@@ -33,7 +33,7 @@ Ez a fájl a projektben készült PaRDeS-tanulmányok ismétlődő témáit/mot�
 - Segítségül hívni az Úr nevét `[ID: ISTENTISZT-001]` — 5 fő előfordulás / 20 igehely-sor — publikálható (v4, 2026.11.02)
 
 **Teremtéstan**
-- Tehóm (תְּהוֹם) — Abüsszosz (ἄβυσσος): a mélység motívuma `[ID: TEREMT-001]` — 5 fő előfordulás / 42 igehely-sor — publikálható (v4, 2026.09.10)
+- Tehóm (תְּהוֹם) — Abüsszosz (ἄβυσσος): a mélység motívuma `[ID: TEREMT-001]` — 5 fő előfordulás / 43 igehely-sor — publikálható (v4, 2026.09.10)
 - Rafeusok/óriás-népek `[ID: HODIT-001]` — 1 fő előfordulás / 33 igehely-sor — publikálható (v3, 2026.09.10)
 
 **Teremtéstan + Eszkatológia**
@@ -491,7 +491,7 @@ Ez a fájl a projektben készült PaRDeS-tanulmányok ismétlődő témáit/mot�
 
 <!-- GENERÁLT-KEZDET: general.py --cel naplo#konyv_index | forrás: adat/elofordulasok.tsv | ts=2026-09-15 -->
 
-*Ez a blokk az elofordulasok.tsv mind a 250 sorát könyv szerint bontja, a táblában betöltött motívum-ID-kre korlátozva; a könyvek és az igehelyek kanonikus sorrendben állnak (K13).*
+*Ez a blokk az elofordulasok.tsv mind a 251 sorát könyv szerint bontja, a táblában betöltött motívum-ID-kre korlátozva; a könyvek és az igehelyek kanonikus sorrendben állnak (K13).*
 
 | Könyv | Igehely-sor | Tételek |
 |---|---|---|
@@ -531,7 +531,7 @@ Ez a fájl a projektben készült PaRDeS-tanulmányok ismétlődő témáit/mot�
 | Zsid | 6 | Zsid 4:12 [ANTROP-001], Zsid 5:6 [KIRALY-001], Zsid 5:10 [KIRALY-001], Zsid 6:7-8 [HAMART-001], Zsid 6:20 [KIRALY-001], Zsid 7:1-28 [KIRALY-001] |
 | 2Pét | 1 | 2Pét 2:4-5 [MENNY-001] |
 | Júd | 3 | Júd 1:6 [MENNY-001], Júd 1:14-15 [MENNY-001], Júd 1:19 [ANTROP-001] |
-| Jel | 11 | Jel 1:18 [ALVIL-001], Jel 6:8 [ALVIL-001], Jel 9:1-2 [TEREMT-001], Jel 9:11 [TEREMT-001], Jel 11:7 [TEREMT-001], Jel 11:18 [HAMART-001], Jel 17:8 [TEREMT-001], Jel 19:2 [HAMART-001], Jel 20:1-3 [TEREMT-001], Jel 20:13-14 [ALVIL-001], Jel 22:3 [HAMART-001] |
+| Jel | 12 | Jel 1:18 [ALVIL-001], Jel 6:8 [ALVIL-001], Jel 9:1-2 [TEREMT-001], Jel 9:11 [TEREMT-001], Jel 11:7 [TEREMT-001], Jel 11:18 [HAMART-001], Jel 17:8 [TEREMT-001], Jel 19:2 [HAMART-001], Jel 20:1 [TEREMT-001], Jel 20:3 [TEREMT-001], Jel 20:13-14 [ALVIL-001], Jel 22:3 [HAMART-001] |
 
 <!-- GENERÁLT-VÉGE: naplo#konyv_index -->
 

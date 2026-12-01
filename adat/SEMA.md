@@ -2310,7 +2310,7 @@ nem a lap sora: a lapra csak e tábla ellenőrzött sora kerül (CLAUDE.md 2. sz
 | `tanu_hely` | ahol a tanú a kapcsolatot teszi: a tárgyalt vers(ek), Károli-alakban, `; `-vel |
 | `hagyomany` | `gorog` \| `latin` \| `szir` \| `rabbinikus`; helyenként hagyományonként legfeljebb egy ellenőrzött sor |
 | `tanu` | a szerző (magyar névalak, ahol van) vagy a rabbinikus mű |
-| `mu` | a mű címe (a forrás alakjában) |
+| `mu` | a mű címe (a forrás alakjában); szerkesztői döntéssel olvasói (magyar) alakban is állhat (D44 (2), P5), ekkor a `proveniencia` és az `ellenorzes` a forrás alakjára szól |
 | `kor` | a forrás szerinti kor (`N. sz.`; a HCF éve zárójelben); a forrás nélkül üres — emlékezetből nem tölthető |
 | `kapcsolat` | egy mondat, **saját szavakkal, idézet nélkül**: mit lát a tanú; a `gepi` sornál a lánc magversei |
 | `forras` | `hcf` (HistoricalChristianFaith metaadat + a helyi szöveg olvasása) \| `sefaria` (Sefaria-szöveg olvasása) \| `glossa` (a Glossa Ordinaria jegyzete, `konkordancia/Glossa_Ordinaria.tsv`) \| `chain_lineage` (tényadat) |
@@ -2725,7 +2725,7 @@ szakaszának Indok cellájában ennek a táblának a kézzel írt mondata áll (
 |---|---|
 | `id` | a motívum azonosítója |
 | `indoklas_hash` | a lapra kerülő indoklás-szöveg SHA-1-e, 12 kisbetűs hexa jegy (`lapgen.bemenet.olvasoi_indok.indok_hash`): az `indoklas` első ` \| ` előtti része, a 3. szakaszban az összesítő eleje és a szerkesztői záró mondat nélkül, két végén levágva |
-| `olvasoi_indoklas` | az olvasói mondat; a döntésnapló szövegétől csak a belső szóban tér el |
+| `olvasoi_indoklas` | az olvasói mondat; a döntésnapló szövegétől csak a belső szóban, vagy a `dontes_ref` döntése szerinti szócserében tér el (D50: „hoz” → „ír”) |
 | `proveniencia` | `PROVENIENCIA` (1.5) |
 | `dontes_ref` | a döntés, amely a mondatot jóváhagyta |
 
@@ -2841,6 +2841,70 @@ hiányzó tábla vagy sor kiadási mód (bukik). Oka: a szerkesztő szava („m�
 jelölőt kap; a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője;
 érvénytelen mód, üres `meddig` / `szerkeszto_szava` / `datum` és kétszer álló kapcsoló HIBA. A nyersjel- és a
 motívum-azonosító kapu munka/kiadás módja nem ebből jön (futási paraméter: `general.py --mod`), egyelőre nincs a táblában.
+
+### 2.79 `terv_lepesek.tsv` — a futó szálak terv- és záró-lista-lépései (F247, 2026-12-01)
+
+Kézi tábla. Egy sor egy lépés egy szál tervéből vagy záró listájából (a 218c: az ütemterv 1–5. lépése, a gazda záró
+listájának Z1–Z13 tétele). Oka: a 218c ütemterv 2. lépése („2. gyökér — egy mennyiség, egy hely”, 34 tétel) döntés
+nélkül kiesett a gazda-átadókból és a záró listából, mert a lépéslista a repón kívüli jegyzetfájlban élt, átadóról
+átadóra másolva (a szerkesztő, 2026-12-01: „csináljunk kaput”).
+
+| Oszlop | Tartalom |
+|---|---|
+| `szal` | a szál briefjének száma (`241` = a 218c; létező `F<szal>_*_BRIEF.md` kell) |
+| `lepes` | a lépés azonosítója a szálon belül (`P1`–`P5` az ütemterv lépései, `Z1`–`Z13` a záró lista tételei) |
+| `leiras` | olvasói mondat: mi a lépés, mit ad (kötelező) |
+| `allapot` | `nyitott` · `kesz` · `elvetve` |
+| `hivatkozas` | `kesz`-nél a bizonyíték (PR, commit, napló); `elvetve`-nél a döntés (`DT<n>` / `DT-F<nn>` vagy a szerkesztő idézőjeles mondata); `nyitott`-nál elhagyható |
+| `sorrend` | üres, vagy `utana`: a tétel a próbalap (ANTROP-001) utánra kerül (a szerkesztő, 2026-12-01: „Igen, utána”); a kapu csak az értéket ellenőrzi |
+
+**Kulcs:** `(szal, lepes)`. **Kapu (E45, 3.11):** HIBA a hibás fejléc, az érvénytelen `allapot`, a kétszer álló kulcs, az
+üres `leiras`, a hivatkozás nélküli `kesz` / `elvetve`, a döntés-hivatkozás nélküli `elvetve`, a briefje nélküli `szal`, a
+mainhez képest törölt lépés (a lépés nem törölhető, csak `elvetve`-re állítható) és a lezárt (`allapot: lezarva`) brief
+szálának `nyitott` lépése. A szál lezárását a repó gépileg a brief `allapot: lezarva` fejlécéből látja (a
+`eszkozok/brief_lezaras.py` állítja be); az `IRANY.md`-ben a „Futó szálak” sor próza, azt a kapu nem olvassa.
+
+### 2.80 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
+
+Gépi tábla: az `eszkozok/szamkiosztas.py` (a main-en, a `feladatok.yml` Action-ben) minden kiosztott `DT-F…` / `N-F…` / `D-F…` párt ide
+is felír, hozzáfűzéssel; minden futásban a git log számkiosztó commitjaiból a még hiányzó **valódi** párokat is pótolja (önjavító: a
+visszamenőleges feltöltés és egy ág merge-e között kiosztott pár sem marad ki). A párosítás addig csak a számkiosztó commit üzenetében
+élt; innen olvassa az ágon az `eszkozok/helyorzo_atiras.py` (a már kiosztott helyőrzőre mutató hivatkozás átírása) és az E26
+(hibaüzenete a végleges számot nevezi meg). A táblát **kézzel nem szerkesztjük**; az újrafeltöltés: `python eszkozok/szamkiosztas.py
+--naplo-feltolt`. A tábla a számkiosztás és az E26 kizárt fájlja: sem a csere, sem a hivatkozás-vizsgálat nem látja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `helyorzo` | a helyőrző (`DT-F<nn>`, `N-F<nn>`, `D-F<nn>` alak) |
+| `vegleges` | a kiosztott végleges szám (`DT<n>`, `N<n>`, `D<n>`) |
+| `datum` | a kiosztás napja (`ÉÉÉÉ-HH-NN`) |
+| `forras` | `git:<sha8>` (visszamenőleges vagy pótolt sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
+
+**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (egy név később másik döntést jelölhet), ezért egy helyőrzőhöz több
+sor tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) helyőrzőt írja át, a többértelműt jelenti. Az azonos (helyőrző,
+végleges) pár egyszer áll. **Fantom-párok kizárva:** a `szamkiosztas-kihagy` jelölésű definíciós sor (`DT-F141a`) sosem kapott
+számot, de régi commit-üzenetekben `→ DT…` párként áll; a feltöltő csak olyan párt vesz fel, amelynek végleges száma ma létezik
+(`DONTESEK.md` / `FELADATOK.md` tábla-sorai, `NYITOTT_FELADATOK.md` és archívuma).
+
+### 2.81 `ismert_helyi_bukasok.tsv` — az ismert helyi tesztbukások listája (F245, FELADATOK #245, 2026-12-01)
+
+Azok a tesztbukások, amelyek a helyi futásban (`python eszkozok/teszt_futtat.py`, a push előtti kapu is ezt hívja) a `main`-en is
+buknak, és nem a diff okozza őket (régi `pardes.db`, WSL-másolat, hiányzó modul). A `teszt_futtat.py` a listán szereplő bukást
+`ISMERT HELYI` jelöléssel jelenti, és nem számítja bukásnak (kilépési kód 0); minden más bukás, a vegyes fájl is, változatlanul HIBA.
+A lista csak csökkenhet: az `eszkozok/ismert_helyi_kapu.py --kapu` (CI és `push_elott.py`) új sort csak olyan `megmert` commitra enged,
+amely az `origin/main` történetében áll. Kézi tábla, nem generált; a kapu hívja a `teszt_ismert_helyi.py`-t.
+
+| Oszlop | Tartalom |
+|---|---|
+| `tesztfajl` | az olvasó-szerver tesztfájlja (`eszkozok/olvaso_szerver/teszt_*.py`) |
+| `teszt` | `Osztály.metódus` (a unittest `FAIL:`/`ERROR:` sor zárójeles azonosítójának utolsó két tagja), vagy `*`: az egész fájl elbukik (pl. importhiba) |
+| `minta` | reguláris kifejezés a fájl kimenetére; `*` soron kötelező (legalább 12 karakter, a pontos kivételüzenet), egyébként üres lehet; kitöltve a nevesített soron is érvényesül (a bukás kimenetének illeszkednie kell) |
+| `ok` | miért bukik a `main`-en (kötelező) |
+| `feltetel` | mikor áll fenn és mikor szűnik meg (kötelező) |
+| `megmert` | `ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték (kötelező) |
+
+**Kulcs:** `tesztfajl` + `teszt`. Törölni szabad (a lista csökken); a kitöltetlen, ismétlődő vagy ismeretlen tesztfájlra mutató sor HIBA.
+**Kapu:** minden új vagy módosított sor `megmert` commitja létezik, az `origin/main` története, és azon a tesztfájl és a tesztmetódus már állt. **Mit nem mér:** hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok; ezt csak a kitöltött `minta` szűkíti); hogy a bukás a `megmert` commiton valóban előállt.
 
 ## 3. Integritási szabályok
 
@@ -3189,6 +3253,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

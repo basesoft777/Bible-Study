@@ -1,0 +1,20 @@
+# A futó szálak terv- és záró-lista-lépései (F247, E45; SEMA 2.79). A szál a brief száma; a lépés nem törölhető, csak `elvetve`-re állítható döntés-hivatkozással.
+szal	lepes	leiras	allapot	hivatkozas	sorrend
+241	P1	Az 1. gyökér: a sablontábla szövege egyben olvasói mondattá írva, a szerkesztő egy nézetben jóváhagyta	kesz	PR #899 (sablontábla v2, merge-elve)	
+241	P2	A 3. gyökér: a 19 tétel (nyers bemenet: BDB, Thayer, tanú-adat) javítótáblán át kerül a lapra, a nyers nem kerülhet a lapra (egy PR)	kesz	PR1 #919, PR2 #922, MOTIVUM_ID #923; PR3 #966 (O22, O23, O97, O106; D50), a #820 után (2026-12-01)	
+241	P3	A 2. gyökér, egy mennyiség, egy hely: 34 tétel (ismétlődő tartalom, kétforrású összesítés), egy számítás egy modulban, a blokkok hivatkoznak rá (egy PR; a záró listán Z13)	nyitott		
+241	P4	Az ANTROP-001 próbalap javítás nélkül, a szerkesztő olvassa, az integrátor mechanizmus szerint számol; ez dönti el, jó-e a generátor	nyitott		
+241	P5	A 218c hátralévő része: független ellenőrzés, az ISTENTISZT-001 2. kiadása, a HAMART-001 és a TEREMT-001 kiadása, a hash-mérce egyszeri frissítése (a záró lista)	nyitott		
+241	Z1	A HAMART-001 „(TEREMT-002)” B76 olvasói alakja (a szöveg jóváhagyásra az integrátorhoz)	nyitott		utana
+241	Z2	A HAMART-001 (MINTA, MI_HANG) és az ISTENTISZT-001 (ANGOL_SOR) regressziója tételenként mérve; a generátorhiba a generátorban javul	nyitott		
+241	Z3	A visszaesés-kapu fajta-térképe (B), ha visszatér	nyitott		utana
+241	Z4	Mérőminták: O35, O90, O119, O101	nyitott		utana
+241	Z5	Az elavult lapgen-tesztek rendbetétele (hn16 stb., kb. 29)	nyitott		utana
+241	Z6	A szünettábla (B14, B16, B66, B68)	nyitott		utana
+241	Z7	A teljes kapu	nyitott		utana
+241	Z8	MASUTT_IS (szotari_gerinc.py): „a BDB a helyet az 1. is idézi” mondatból hiányzik a „szakaszban”	nyitott		
+241	Z9	O82: a TEREMT-001 lapján a πόντος hamis „Pontosz” feloldása	nyitott		
+241	Z10	A D48 kapui kis PR-okban: 1. visszaesés-kapu push előtt, 2. lapgen-tesztsor (nincs új bukás), 3. ismeretlen kódérték = BUKÁS, 5. sablonkulcsra hivatkozó kapuk (a D52 a próbalap utánra tette)	nyitott		utana
+241	Z11	A D51 feltétele: ha a #243 a KESZ_LAP_KOVETELMENY.md-t a TEREMT-001 kiadása előtt átírja, a kiadás előtt újragenerálás	nyitott		utana
+241	Z12	Mérés a TEREMT-001-en mechanizmusonként a PR3 után: a 112 tételből mennyi maradt; nyers tábla az integrátornak	nyitott		
+241	Z13	A 2. gyökér, egy PR: egy mennyiség, egy hely (M-RÁRAKÓDÁS 21 + M-KÉTFORRÁS 13 = 34 tétel); a Z12 után, a záró lista előtt	nyitott		
