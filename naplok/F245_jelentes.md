@@ -1,6 +1,6 @@
 # F245 jelentés — ismert helyi tesztbukások
 
-**A szerkesztő szava:** „mehet , de mára ennyi” — a mért eredmény: a `main`-en (b2bc1371) helyben mért 8 bukó teszt (4 fájl, `--gyors`) és 1 a lassú `teszt_arculat.py`-ból, összesen **9 ismert helyi bukás** került a listára; ebből **3 a régi `pardes.db` miatt** (2026-11-23-i építés; friss, a mai main-ből épített adatbázison zöld), **0 a WSL és 0 a `markupsafe` miatt** (ilyen bukás ezen a gépen nem állt elő; a WSL `python3`-ban a `markupsafe` importálható), **6 más ok** (friss adatbázison is buknak: 4 a `teszt_bdb_vers_jelentes.py`-ban, 1 a `teszt_blokkfej.py`-ban, 1 a `teszt_arculat.py`-ban; N-F245a).
+**A szerkesztő szava:** „mehet , de mára ennyi” — a mért eredmény: a `main`-en (b2bc1371) helyben mért 8 bukó teszt (4 fájl, `--gyors`) és 1 a lassú `teszt_arculat.py`-ból, összesen **9 ismert helyi bukás** került a listára; ebből **3 a régi `pardes.db` miatt** (2026-11-23-i építés; friss, a mai main-ből épített adatbázison zöld), **0 a WSL és 0 a `markupsafe` miatt** (ilyen bukás ezen a gépen nem állt elő; a WSL `python3`-ban a `markupsafe` importálható), **6 más ok** (friss adatbázison is buknak: 4 a `teszt_bdb_vers_jelentes.py`-ban, 1 a `teszt_blokkfej.py`-ban, 1 a `teszt_arculat.py`-ban; N263).
 
 **Mért lelet:** 9 sor a `adat/ismert_helyi_bukasok.tsv`-ben; 3 + 0 + 0 + 6.
 
@@ -40,4 +40,4 @@ Az ELTÉRÉS-ek súlyossági sorrendben:
 
 ## Válasz az 1. ellenőrzéshez
 
-A 2–9. tétel javítva az F245.5 commitban (a 9 → viselkedési teszt a `fut()`-ra; a 2–3 → a kapu a `megmert` commiton a fájlt és a `def`-et is nézi, a módosított sor új sorként ellenőrzött; 5, 6, 7, 8 → `Osztály.metódus` azonosítás, érvényesülő `minta`, szűk `*` minta kilépési kód 1-gyel, `unexpected successes`). Az 1. és 4. tétel: N-F245a (`nyitott/uj/ismert-helyi-bukasok-f50af7.md`), a tartalmi döntés az integrátoré.
+A 2–9. tétel javítva az F245.5 commitban (a 9 → viselkedési teszt a `fut()`-ra; a 2–3 → a kapu a `megmert` commiton a fájlt és a `def`-et is nézi, a módosított sor új sorként ellenőrzött; 5, 6, 7, 8 → `Osztály.metódus` azonosítás, érvényesülő `minta`, szűk `*` minta kilépési kód 1-gyel, `unexpected successes`). Az 1. és 4. tétel: N263 (`nyitott/uj/ismert-helyi-bukasok-f50af7.md`), a tartalmi döntés az integrátoré.
