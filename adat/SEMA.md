@@ -2857,7 +2857,7 @@ commitjából). A tábla a számkiosztás és az E26 kizárt fájlja: sem a cser
 | `datum` | a kiosztás napja (`ÉÉÉÉ-HH-NN`) |
 | `forras` | `git:<sha8>` (visszamenőleges sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
 
-**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (`DT-F141a`, `DT-F0a` sok számot kapott), ezért egy helyőrzőhöz több sor
+**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (egy-egy név sok számot kapott, pl. a `DT-F141a`), ezért egy helyőrzőhöz több sor
 tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) helyőrzőt írja át, a többértelműt jelenti. Az azonos (helyőrző, végleges)
 pár nem kerül be kétszer.
 
