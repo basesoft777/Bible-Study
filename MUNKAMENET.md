@@ -333,7 +333,7 @@ tartalom nem vethető el.
    - **3a.** A független ellenőr a generált kimenetet nem olvassa (DT742); hatókör és kivétel: `.claude/agents/fuggetlen-ellenor.md` „Hatókör”.
 4. **Egyszerre egy helyi teljes ellenőrzés (zár).** Az `eszkozok/ellenorzes/futtat.py` és az `eszkozok/teszt_futtat.py` helyi futása közös fájlzárat vesz (`~/.pardes/ellenorzes.zar`, a worktree-k között közös); foglalt zárnál vár, a halott vagy 120 percnél régebbi zárat átveszi (DT723). A részletek egy helyen: `futtat.py` `HelyiZar`.
 5. **A gép sora a nehéz futásokra.** A lapgen-futás és a teljes push előtti kapu a gép közös FIFO-sorában fut (`eszkozok/gepsor.py`, `~/.pardes/gepsor/`); kézi „szabad” jelre nem kell várni. A teljes `push_elott.py` magától beáll; a lapgen tesztjei és minden más kézi lapgen-futás így: `python eszkozok/gepsor.py futtat --leiras "<mi fut>" -- python eszkozok/lapgen/tesztek/futtat.py`. Diagnosztika és mérés `futtat --hatul`-lal: csak akkor indul, ha senki nem vár. Ki fut, ki vár: `python eszkozok/gepsor.py allapot`. A sor a halott folyamat helyét felszabadítja, élőt soha nem töröl, más folyamatot nem állít le. A sort mindig a zár előtt veszed, soha nem a zár alatt.
-6. **`/code-review high` a nehéz kör PR-ján (F251).** A `fuggetlen-ellenor` előtt fut; minden lelet javítva vagy egy sor indokkal elvetve, és a jelentésben az ellenőri szakasz előtt „Code-review” szakasz áll (gépi: `feladatok.py ellenoriz`, a 251-es feladattól).
+6. **`/code-review high` a nehéz kör PR-ján (F251).** A levezetett `teljes` szinten, a `fuggetlen-ellenor` előtt fut; minden lelet javítva vagy egy sor indokkal elvetve, és a jelentésben az ellenőri szakasz előtt „Code-review” szakasz áll (gépi: `feladatok.py ellenoriz`, a 251-es feladattól).
 
 ## Generátor-tények
 

@@ -265,9 +265,17 @@ class CodeReviewTest(Alap):
     def test_fejminta_kotojel_nelkul_kisbetuvel(self):
         self.assertEqual(self.jelentes('## code review (high)\nx\n\n## Független ellenőrzés — 1.\nTISZTA\n'), [])
 
-    def test_eszkalalt_konnyitett_szint_bukik(self):
-        self.assertTrue(self.jelentes('## Független ellenőrzés — 1.\nSZINT-ESZKALÁCIÓ: konnyitett → teljes\n',
-                                      szam=252, ir='naplok/x.md'))
+    def test_eszkalalt_konnyitett_szint_nem_merve(self):
+        # a szabály a levezetett szintre szól (MUNKAMENET „Az ellenőrzés lépései” 6.)
+        self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\nSZINT-ESZKALÁCIÓ: konnyitett → teljes\n',
+                                       szam=252, ir='naplok/x.md'), [])
+
+    def test_szot_csak_emlito_menetfej_nem_eleg(self):
+        self.assertTrue(self.jelentes('## (2) Explore és /code-review a folyamatban\nx\n\n'
+                                      '## Független ellenőrzés — 1.\nTISZTA\n'))
+
+    def test_eloutagos_fej(self):
+        self.assertEqual(self.jelentes('## (1) Code-review (high)\nx\n\n## Független ellenőrzés — 1.\nTISZTA\n'), [])
 
     def test_regi_ellenor_fajl(self):
         os.makedirs(os.path.join(self.g.ut, 'naplok'), exist_ok=True)

@@ -547,14 +547,16 @@ def szerkeszto_szava_naplohibak(b, gyoker=REPO):
 # PR-ján a független ellenőr előtt `/code-review high` fut; a jelentésben a független ellenőrzés szakasza előtt egy
 # „Code-review” szakasz áll (a leletek sorsa: javítva / elvetve egy sor indokkal). A 251-es feladattól mért.
 CODE_REVIEW_KUSZOB = 251
-CODE_REVIEW_FEJ = re.compile(r'^#{2,4} .*code[- ]review', re.MULTILINE | re.IGNORECASE)
+# A fej a „Code-review” szóval kezdődik (sorszám vagy „(1)” előtag megengedett); a szót csak említő menet-fej nem elég.
+CODE_REVIEW_FEJ = re.compile(r'^#{2,4} +(?:[\w.()]+ +)?code[- ]review\b', re.MULTILINE | re.IGNORECASE)
 FUGGETLEN_FEJ = re.compile(r'^#{2,4} .*Független ellenőrzés', re.MULTILINE)
 
 
 def code_review_hibak(b, gyoker=REPO):
-    """A `teljes` szintű (vagy oda eszkalált), 251-es vagy újabb feladat jelentésében a független ellenőrzés szakasza előtt
+    """A levezetett `teljes` szintű, 251-es vagy újabb feladat jelentésében az első független ellenőrzés szakasza előtt
     áll-e „Code-review” szakasz (F251). Csak akkor mér, ha már van független ellenőrzés (a jelentésben vagy régi
-    `naplok/ELLENOR_F<nn>*.md` fájlban); a félkész jelentés nem bukik."""
+    `naplok/ELLENOR_F<nn>*.md` fájlban); a félkész jelentés nem bukik. Nem méri: az eszkalált könnyített feladatot (a
+    szabály a levezetett szintre szól), és többrészes feladatnál (egy jelentés, több PR) csak az első ellenőrzést."""
     if b.szam is None or b.szam < CODE_REVIEW_KUSZOB:
         return []
     jel = os.path.join(gyoker, 'naplok', 'F%d_jelentes.md' % b.szam)
@@ -562,7 +564,7 @@ def code_review_hibak(b, gyoker=REPO):
     if os.path.isfile(jel):
         with open(jel, encoding='utf-8', errors='replace') as f:
             szoveg = f.read()
-    if ellenorzesi_szint(b)[0] != 'teljes' and not eszkalacio(szoveg):
+    if ellenorzesi_szint(b)[0] != 'teljes':
         return []
     cr = CODE_REVIEW_FEJ.search(szoveg)
     fe = FUGGETLEN_FEJ.search(szoveg)
