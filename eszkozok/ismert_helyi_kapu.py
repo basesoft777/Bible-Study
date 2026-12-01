@@ -11,12 +11,12 @@ Két feladat egy modulban:
   * `minosit(fajl, kimenet, kilepes)` -- a `teszt_futtat.py` hívja: egy bukott tesztfájl minden bukása szerepel-e a listán;
   * `kapu(alap)` / CLI `--kapu` -- a lista csak csökkenhet: új sort csak teljes, indokolt, a `main`-en mért bukással enged.
 
-Egy sor: `tesztfajl` (pl. `teszt_arculat.py`) · `teszt` (a unittest metódus neve, vagy `*`: az egész fájl elbukik, pl. importhiba) ·
+Egy sor: `tesztfajl` (pl. `teszt_arculat.py`) · `teszt` (`Osztály.metódus`, vagy `*`: az egész fájl elbukik, pl. importhiba) ·
 `minta` (reguláris kifejezés a fájl kimenetére; `*` soron kötelező, egyébként nem) · `ok` · `feltetel` (mikor áll fenn, mikor
 szűnik meg) · `megmert` (`ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték).
 
 Mit NEM mér: azt, hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok); azt, hogy a sor `ok` mezője igaz.
-A `*` soron a `minta` ezért szűk legyen (a pontos kivételüzenet).
+A `*` soron a `minta` ezért szűk legyen (a pontos kivételüzenet; a kapu legalább 12 karaktert kér). A nevesített soron a kitöltött `minta` is érvényesül (a bukás kimenetének illeszkednie kell). Új vagy módosított sor `megmert` commitján a tesztfájlnak és a tesztmetódusnak léteznie kell; azt, hogy a bukás akkor tényleg előállt, a kapu nem méri.
 
 CLI:
     python eszkozok/ismert_helyi_kapu.py --kapu [--alap origin/main]
@@ -37,8 +37,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTA_UT = 'adat/ismert_helyi_bukasok.tsv'
 OSZLOPOK = ['tesztfajl', 'teszt', 'minta', 'ok', 'feltetel', 'megmert']
 MEGMERT_MINTA = re.compile(r'^\d{4}-\d{2}-\d{2} main@[0-9a-f]{7,40}$')
-BUKAS_SOR = re.compile(r'^(?:FAIL|ERROR): (\w+) \(')
+BUKAS_SOR = re.compile(r'^(?:FAIL|ERROR): \w+ \(([\w.]+)\)')
 OSSZEGZO = re.compile(r'^FAILED \((.*)\)\s*$', re.MULTILINE)
+MIN_MINTA_HOSSZ = 12   # a `*` sor mintája legalább ennyi karakter (a pontos kivételüzenet; `.` vagy `.*` nem elég)
 
 
 def sorok_szovegbol(szoveg):
@@ -81,6 +82,10 @@ def sor_hibai(sor, tesztfajlok=None):
     if sor['teszt'] == '*':
         if not sor['minta'].strip():
             h.append('`*` soron a `minta` kötelező')
+        elif len(sor['minta'].strip()) < MIN_MINTA_HOSSZ or re.search(sor['minta'], ''):
+            h.append('`*` soron a `minta` legalább %d karakteres, nem üres szövegre illeszkedő kifejezés (a pontos kivételüzenet)' % MIN_MINTA_HOSSZ)
+    elif tesztfajlok is not None and not re.match(r'^\w+\.\w+$', sor['teszt']):
+        h.append('a `teszt` alakja `Osztály.metódus` (vagy `*`)')
     if sor['minta'].strip():
         try:
             re.compile(sor['minta'])
@@ -90,12 +95,16 @@ def sor_hibai(sor, tesztfajlok=None):
 
 
 def bukasok(kimenet):
-    """A unittest-kimenet bukott tesztjei (metódusnevek) és az összegző sorban jelzett bukásszám (None: nincs összegző sor)."""
-    nevek = [m.group(1) for m in (BUKAS_SOR.match(s) for s in kimenet.splitlines()) if m]
+    """A unittest-kimenet bukott tesztjei (`Osztály.metódus`; a `(modul.Osztály.metódus)` zárójeles azonosító utolsó két tagja) és az
+    összegző sorban jelzett bukásszám (None: nincs összegző sor). Az `unexpected successes` is bukásnak számít."""
+    nevek = []
+    for m in (BUKAS_SOR.match(sor) for sor in kimenet.splitlines()):
+        if m:
+            nevek.append('.'.join(m.group(1).split('.')[-2:]))
     szam = None
-    m = OSSZEGZO.search(kimenet)
-    if m:
-        szam = sum(int(x) for x in re.findall(r'(?:failures|errors)=(\d+)', m.group(1)))
+    osszegzok = OSSZEGZO.findall(kimenet)
+    if osszegzok:
+        szam = sum(int(x) for x in re.findall(r'(?:failures|errors|unexpected successes)=(\d+)', osszegzok[-1]))
     return nevek, szam
 
 
@@ -113,16 +122,22 @@ def minosit(fajl, kimenet, kilepes, sorok=None):
     if not sajat:
         return 'bukas', []
     nevek, szam = bukasok(kimenet)
-    # egész fájl elbukik (importhiba stb.): csak ha egyetlen unittest-bukás sincs azonosítva, és egy `*` sor mintája illeszkedik
+    # egész fájl elbukik (importhiba stb.): csak ha egyetlen unittest-bukás sincs azonosítva, a kilépési kód 1, és egy `*` sor mintája illeszkedik
     if not nevek:
-        for s in sajat:
-            if s['teszt'] == '*' and re.search(s['minta'], kimenet):
-                return 'ismert', ['*']
+        if kilepes == 1:
+            for s in sajat:
+                if s['teszt'] == '*' and s['minta'].strip() and re.search(s['minta'], kimenet):
+                    return 'ismert', ['*']
         return 'bukas', []
     if kilepes != 1 or szam is None or szam != len(nevek):
         return 'bukas', []
-    listas = {s['teszt'] for s in sajat if s['teszt'] != '*'}
-    ismertek = [n for n in nevek if n in listas]
+    listas = {s['teszt']: s for s in sajat if s['teszt'] != '*'}
+    ismertek = []
+    for n in nevek:
+        s = listas.get(n)
+        # a kitöltött `minta` a nevesített soron is érvényesül: a bukás kimenetének illeszkednie kell (más ok → bukás)
+        if s is not None and (not s['minta'].strip() or re.search(s['minta'], kimenet)):
+            ismertek.append(n)
     return ('ismert' if len(ismertek) == len(nevek) else 'bukas'), ismertek
 
 
@@ -158,24 +173,31 @@ def kapu(alap, kiad=print):
         if rc != 0:
             regi = ''      # az alapon még nincs lista: minden sor új
         try:
-            regi_kulcsok = {(s['tesztfajl'], s['teszt']) for _, s in sorok_szovegbol(regi)} if regi.strip() else set()
+            regi_sorok = {(x['tesztfajl'], x['teszt']): x for _, x in sorok_szovegbol(regi)} if regi.strip() else {}
         except ValueError:
-            regi_kulcsok = set()
+            regi_sorok = {}
         for i, s in mai:
-            if (s['tesztfajl'], s['teszt']) in regi_kulcsok:
-                continue
+            if regi_sorok.get((s['tesztfajl'], s['teszt'])) == s:
+                continue                       # változatlan sor; módosított (ok, megmert, minta ...) sor új sorként ellenőrzött
             m = re.search(r'main@([0-9a-f]{7,40})$', s['megmert'])
             if not m:
                 continue                       # a sor alakhibáját már jelentettük
             sha = m.group(1)
             rc1, _, _ = git('cat-file', '-e', sha + '^{commit}')
             if rc1 != 0:
-                hibak.append('%s %d. sor: új sor, de a `megmert` commitja nem létezik: %s' % (LISTA_UT, i, sha))
+                hibak.append('%s %d. sor: új vagy módosított sor, de a `megmert` commitja nem létezik: %s' % (LISTA_UT, i, sha))
                 continue
             rc2, _, _ = git('merge-base', '--is-ancestor', sha, 'origin/main')
             if rc2 != 0:
-                hibak.append('%s %d. sor: új sor, de a `megmert` commitja (%s) nem az origin/main története; a lista csak a `main`-en '
-                             'mért bukással bővülhet' % (LISTA_UT, i, sha))
+                hibak.append('%s %d. sor: új vagy módosított sor, de a `megmert` commitja (%s) nem az origin/main története; a lista csak a '
+                             '`main`-en mért bukással bővülhet' % (LISTA_UT, i, sha))
+                continue
+            # a main-en mért bukás tesztjének létezni kell azon a commiton (az ágon írt új teszt nem listázható régi SHA-val)
+            rc3, tartalom, _ = git('show', '%s:eszkozok/olvaso_szerver/%s' % (sha, s['tesztfajl']))
+            if rc3 != 0:
+                hibak.append('%s %d. sor: a(z) %s nem állt a `megmert` commitján (%s)' % (LISTA_UT, i, s['tesztfajl'], sha))
+            elif s['teszt'] != '*' and not re.search(r'def %s\(' % re.escape(s['teszt'].split('.')[-1]), tartalom):
+                hibak.append('%s %d. sor: a(z) %s tesztnév nem állt a `megmert` commitján (%s)' % (LISTA_UT, i, s['teszt'], sha))
     return hibak
 
 

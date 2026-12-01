@@ -2897,14 +2897,14 @@ amely az `origin/main` történetében áll. Kézi tábla, nem generált; a kapu
 | Oszlop | Tartalom |
 |---|---|
 | `tesztfajl` | az olvasó-szerver tesztfájlja (`eszkozok/olvaso_szerver/teszt_*.py`) |
-| `teszt` | a bukó unittest-metódus neve, vagy `*`: az egész fájl elbukik (pl. importhiba) |
-| `minta` | reguláris kifejezés a fájl kimenetére; `*` soron kötelező (szűk: a pontos kivételüzenet), egyébként üres lehet |
+| `teszt` | `Osztály.metódus` (a unittest `FAIL:`/`ERROR:` sor zárójeles azonosítójának utolsó két tagja), vagy `*`: az egész fájl elbukik (pl. importhiba) |
+| `minta` | reguláris kifejezés a fájl kimenetére; `*` soron kötelező (legalább 12 karakter, a pontos kivételüzenet), egyébként üres lehet; kitöltve a nevesített soron is érvényesül (a bukás kimenetének illeszkednie kell) |
 | `ok` | miért bukik a `main`-en (kötelező) |
 | `feltetel` | mikor áll fenn és mikor szűnik meg (kötelező) |
 | `megmert` | `ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték (kötelező) |
 
 **Kulcs:** `tesztfajl` + `teszt`. Törölni szabad (a lista csökken); a kitöltetlen, ismétlődő vagy ismeretlen tesztfájlra mutató sor HIBA.
-**Mit nem mér:** hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok).
+**Kapu:** minden új vagy módosított sor `megmert` commitja létezik, az `origin/main` története, és azon a tesztfájl és a tesztmetódus már állt. **Mit nem mér:** hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok; ezt csak a kitöltött `minta` szűkíti); hogy a bukás a `megmert` commiton valóban előállt.
 
 ## 3. Integritási szabályok
 
