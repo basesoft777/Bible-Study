@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "91e072ab"
+   "commit": "f292e0e9"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6050,6 +6050,16 @@
      "🟢"
     ],
     "sor": 909
+   },
+   {
+    "id": "DT997",
+    "feladat": "JOHD-cikk: melyik Károli–Strong adatverziót írja le (2026-12-01)",
+    "kerdes": "Melyik adatot írja le a JOHD-cikk (Károli 1908 – Strong data paper): a mért 1.0-t (598 715 pár, a main `adat/karoli_strong/`) vagy az adat-1.1-et (594 199 pár, névelő- és ʾet-párok nélkül, a #762 ágon álló validációs döntés szerint; ma csak a #762 ágon, `adat/karoli_strong_11/`)? *(forrás: `JOHD_VERZIO_A3_FELMERES.md`, side-session-notes, local_535ed8af)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 931
    }
   ],
   "javasolt": [],
