@@ -2844,22 +2844,25 @@ motívum-azonosító kapu munka/kiadás módja nem ebből jön (futási paramét
 
 ### 2.79 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
 
-Gépi tábla: a `eszkozok/szamkiosztas.py` (a main-en, a `feladatok.yml` Action-ben) minden kiosztott `DT-F…` / `N-F…` / `D-F…` párt ide
-is felír, hozzáfűzéssel. A párosítás addig csak a számkiosztó commit üzenetében élt; innen olvassa az ágon a `eszkozok/helyorzo_atiras.py`
-(a már kiosztott helyőrzőre mutató hivatkozás átírása) és az E26 (hibaüzenete a végleges számot nevezi meg). A táblát **kézzel nem
-szerkesztjük**; az egyszeri visszamenőleges feltöltés: `python eszkozok/szamkiosztas.py --naplo-feltolt` (a git log összes számkiosztó
-commitjából). A tábla a számkiosztás és az E26 kizárt fájlja: sem a csere, sem a hivatkozás-vizsgálat nem látja.
+Gépi tábla: az `eszkozok/szamkiosztas.py` (a main-en, a `feladatok.yml` Action-ben) minden kiosztott `DT-F…` / `N-F…` / `D-F…` párt ide
+is felír, hozzáfűzéssel; minden futásban a git log számkiosztó commitjaiból a még hiányzó **valódi** párokat is pótolja (önjavító: a
+visszamenőleges feltöltés és egy ág merge-e között kiosztott pár sem marad ki). A párosítás addig csak a számkiosztó commit üzenetében
+élt; innen olvassa az ágon az `eszkozok/helyorzo_atiras.py` (a már kiosztott helyőrzőre mutató hivatkozás átírása) és az E26
+(hibaüzenete a végleges számot nevezi meg). A táblát **kézzel nem szerkesztjük**; az újrafeltöltés: `python eszkozok/szamkiosztas.py
+--naplo-feltolt`. A tábla a számkiosztás és az E26 kizárt fájlja: sem a csere, sem a hivatkozás-vizsgálat nem látja.
 
 | Oszlop | Tartalom |
 |---|---|
 | `helyorzo` | a helyőrző (`DT-F<nn>`, `N-F<nn>`, `D-F<nn>` alak) |
-| `vegleges` | a kiosztott végleges szám (`DT996`, `N256`, `D12`) |
+| `vegleges` | a kiosztott végleges szám (`DT<n>`, `N<n>`, `D<n>`) |
 | `datum` | a kiosztás napja (`ÉÉÉÉ-HH-NN`) |
-| `forras` | `git:<sha8>` (visszamenőleges sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
+| `forras` | `git:<sha8>` (visszamenőleges vagy pótolt sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
 
-**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (egy-egy név sok számot kapott, pl. a `DT-F141a`), ezért egy helyőrzőhöz több sor
-tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) helyőrzőt írja át, a többértelműt jelenti. Az azonos (helyőrző, végleges)
-pár nem kerül be kétszer.
+**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (egy név később másik döntést jelölhet), ezért egy helyőrzőhöz több
+sor tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) helyőrzőt írja át, a többértelműt jelenti. Az azonos (helyőrző,
+végleges) pár egyszer áll. **Fantom-párok kizárva:** a `szamkiosztas-kihagy` jelölésű definíciós sor (`DT-F141a`) sosem kapott
+számot, de régi commit-üzenetekben `→ DT…` párként áll; a feltöltő csak olyan párt vesz fel, amelynek végleges száma ma létezik
+(`DONTESEK.md` / `FELADATOK.md` tábla-sorai, `NYITOTT_FELADATOK.md` és archívuma).
 
 ## 3. Integritási szabályok
 

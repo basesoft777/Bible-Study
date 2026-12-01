@@ -205,6 +205,74 @@ class AtiroTeszt(_Repo):
         self.assertEqual(subprocess.run(argv + ['--ir'], capture_output=True).returncode, 0)
 
 
+class AtiroKorTeszt(_Repo):
+    """F244 ellenori kor: ujradefinialt nev, uj-mappak, onjavito tabla."""
+
+    def test_a_main_ki_nem_osztott_fajljaban_ujradefinialt_nev_nem_irodik_at(self):
+        gy = self._repo()
+        _git(gy, 'checkout', '-q', 'main')
+        _ir(gy, 'dontesek/uj/masik.md', '| DT-F77a | ujrahasznalt nev, mas dontes |\n')
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '-m', 'main: ujradefinialas')
+        _git(gy, 'checkout', '-q', 'ag')
+        self._agon(gy, 'naplok/x.md', 'hivatkozas: DT-F77a\n')
+        self.assertEqual(HA.terv(gy, 'main~1', 'HEAD', None)[0], {'DT-F77a': 'DT100'})
+        self.assertEqual(HA.terv(gy, 'main~1', 'HEAD', 'main')[0], {})
+
+    def test_az_ag_uj_fajljaban_levo_hivatkozas_is_atirodik(self):
+        gy = self._repo()
+        self._agon(gy, 'dontesek/uj/sajat.md', '| DT-F66a | sajat dontes | l. N-F77a |\n')
+        csere, _k, sorok = self._terv_(gy)
+        self.assertEqual(csere, {'N-F77a': 'N200'})
+        HA.atir(gy, csere, sorok, ir=True)
+        self.assertEqual(_olvas(gy, 'dontesek/uj/sajat.md'), '| DT-F66a | sajat dontes | l. N200 |\n')
+
+    def _terv_(self, gy):
+        return HA.terv(gy, 'main', 'HEAD', None)
+
+    def test_beerkezo_nem_irodik_at(self):
+        gy = self._repo()
+        self._agon(gy, 'beerkezo/b.md', 'DT-F77a\n')
+        self.assertEqual(self._terv_(gy)[0], {})
+
+
+class NaploPotlasTeszt(unittest.TestCase):
+    def _gy(self):
+        gy = tempfile.mkdtemp(prefix='ha_potol_')
+        self.addCleanup(shutil.rmtree, gy, True)
+        _git(gy, 'init', '-q', '-b', 'main')
+        _ir(gy, 'DONTESEK.md', '# D\n\n| # | F |\n|---|---|\n| DT5 | x |\n', 'wb')
+        _ir(gy, 'NYITOTT_FELADATOK.md', NYITOTT, 'wb')
+        _ir(gy, 'FELADATOK.md', FELADATOK, 'wb')
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '-m', 'alap')
+        return gy
+
+    def _kiosztas(self, gy, uzenet, uj_sor):
+        _ir(gy, 'DONTESEK.md', uj_sor)
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '--allow-empty', '-m', uzenet)
+
+    def test_fantom_pár_nem_kerul_be_es_a_potlas_idempotens(self):
+        gy = self._gy()
+        self._kiosztas(gy, 'szamkiosztas: DT-F9a → DT6', '| DT6 | valodi |\n')
+        # DT-F141a-szeru fantom: a szam sehol nem all
+        self._kiosztas(gy, 'szamkiosztas: DT-F141a → DT999', '')
+        sorok = SK.naplo_visszamenoleges(gy)
+        self.assertEqual([x[:2] for x in sorok], [('DT-F9a', 'DT6')])
+        self.assertEqual(SK.naplo_potol(gy), 1)
+        self.assertEqual(SK.naplo_potol(gy), 0)
+        self.assertEqual([x[:2] for x in SK.naplo_sorok(gy)], [('DT-F9a', 'DT6')])
+
+    def test_potlas_csak_a_hianyzot_irja(self):
+        gy = self._gy()
+        self._kiosztas(gy, 'szamkiosztas: DT-F9a → DT6', '| DT6 | valodi |\n')
+        SK.naplo_potol(gy)
+        self._kiosztas(gy, 'szamkiosztas: DT-F9b → DT7', '| DT7 | masodik |\n')
+        self.assertEqual(SK.naplo_potol(gy), 1)
+        self.assertEqual([x[:2] for x in SK.naplo_sorok(gy)], [('DT-F9a', 'DT6'), ('DT-F9b', 'DT7')])
+
+
 class E26UzenetTeszt(_Repo):
     def _e26(self, gy):
         regi = K.ROOT, SZ.ROOT

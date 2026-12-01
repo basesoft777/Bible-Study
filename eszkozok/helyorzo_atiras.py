@@ -11,7 +11,8 @@ a veglegesre irja at, es jelenti, mit irt at.
 Mit ir at: az `alap..fej` diff HOZZAADOTT soraiban a helyorzot, ha
   - a tablaban pontosan EGY vegleges szam all hozza (a nev ujrahasznalt, tobb szamu helyorzot -- DT-F0a, DT-F141a --
     nem talalgatunk: jelenti a jeloltjeit, nem ir at);
-  - az agon (a fejben) nincs definicios sora (az ag sajat helyorzoja marad helyorzo);
+  - az agon (a fejben) es a `--tabla-ref` fan (a main ki nem osztott fajljaiban) nincs definicios sora (az uj, ujrahasznalt
+    nev nem a regi szamot jelenti; a tobbi nyitott PR definiciojat ez az eszkoz nem latja: azt az E26 fogja);
   - a sor nem `szamkiosztas-kihagy` jelolesu, a fajl .md/.tsv, es nem kizart (mint a szamkiosztasnal).
 Csak a hozzaadott sorokat irja at (a munkafaban az azonos szovegu sorokat): a main mar kiosztott tartalmat nem erinti.
 
@@ -39,6 +40,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import szamkiosztas as SK  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Mint az E26 (`szabalyok.py`): a `dontesek/uj/` es `nyitott/uj/` hozzaadott sorai is szamitanak (ott is bukik az E26),
+# a `beerkezo/` nem.
+_KIZART_MAPPA = tuple(m for m in SK.KIZART_MAPPA if m not in (SK.DN.DONTES_MAPPA + '/', SK.DN.NYITOTT_MAPPA + '/')) + ('beerkezo/',)
 _HUNK = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@')
 
 
@@ -99,7 +103,7 @@ def hozzaadott_sorok(gyoker, alap, fej):
         if sor.startswith('diff --git'):
             m = re.search(r' b/(\S+)$', sor)
             fajl = m.group(1) if m else None
-            if fajl and (fajl in SK.KIZART or fajl.startswith(SK.KIZART_MAPPA)):
+            if fajl and (fajl in SK.KIZART or fajl.startswith(_KIZART_MAPPA)):
                 fajl = None
             continue
         if fajl is None or not sor.startswith('+') or sor.startswith('+++'):
@@ -115,6 +119,9 @@ def terv(gyoker, alap, fej, tabla_ref=None):
     `sorok`: az atirando hivatkozast tartalmazo hozzaadott sorok."""
     t = tabla(gyoker, tabla_ref)
     sajat = definiciok(gyoker, fej)
+    if tabla_ref:
+        # a main hegyen (meg ki nem osztott fajlban) vagy ujra definialt nev mar nem a regi dontest jelenti: nem irjuk at
+        sajat |= definiciok(gyoker, tabla_ref)
     csere, ketertelmu, sorok = {}, {}, {}
     for fajl, lista in hozzaadott_sorok(gyoker, alap, fej).items():
         for sor in lista:

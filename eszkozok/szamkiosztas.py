@@ -334,13 +334,35 @@ _NAPLO_UZENET = re.compile(r'^szamkiosztas:\s*(.+)$')
 _NAPLO_PAR = re.compile(r'^((?:DT|N|D)-F\d+[a-z]*)\s*→\s*((?:DT|N|D)\d+)$')
 
 
+def _letezo_veglegesek(gyoker):
+    """F244: a mar letezo veglegesszamok halmaza (DT: a DONTESEK.md tablazatsorai; N: a NYITOTT_FELADATOK.md es az
+    archivuma barmely `N<n>` elofordulasa; D: a FELADATOK.md tablazatsorai). A kihagy-jelolesu definicios sor
+    (DT-F141a) sosem kapott szamot, a commit-uzenetbeli `DT-F141a → DT996` fantom: a szam sehol nem all."""
+    ki = set()
+    ut = os.path.join(gyoker, FAJL['DT'])
+    if os.path.exists(ut):
+        ki |= {m.group(1) for m in re.finditer(r'^\|\s*(DT\d+)\s*\|', _olvas(ut), re.M)}
+    ut = os.path.join(gyoker, FAJL['D'])
+    if os.path.exists(ut):
+        ki |= {m.group(1) for m in re.finditer(r'^\|\s*(D\d+)\s*\|', _olvas(ut), re.M)}
+    szoveg = ''
+    for rel in (FAJL['N'], DN.NYITOTT_ARCHIVUM):
+        ut = os.path.join(gyoker, *rel.split('/'))
+        if os.path.exists(ut):
+            szoveg += '\n' + _olvas(ut)
+    ki |= {'N' + n for n in re.findall(r'(?<![A-Za-z0-9-])N(\d{1,3})(?![A-Za-z0-9])', szoveg)}
+    return ki
+
+
 def naplo_visszamenoleges(gyoker=ROOT):
-    """F244: a tabla egyszeri feltoltese a git log szamkiosztas-commitjaibol (a commit-uzenet `A → B, C → D`
-    alakjabol). Visszaad: [(helyorzo, vegleges, datum, forras)] a tortenelmi sorrendben."""
+    """F244: a tabla feltoltese a git log szamkiosztas-commitjaibol (a commit-uzenet `A → B, C → D` alakjabol).
+    Csak a VALODI kiosztas kerul be (a vegleges szam letezik, l. _letezo_veglegesek), parok egyszer.
+    Visszaad: [(helyorzo, vegleges, datum, forras)] a tortenelmi sorrendben."""
     ki = subprocess.check_output(
         ['git', 'log', '--reverse', '--format=%H%x09%cs%x09%s', '--grep=^szamkiosztas:'],
         cwd=gyoker).decode('utf-8')
-    sorok = []
+    letezo = _letezo_veglegesek(gyoker)
+    sorok, lattam = [], set()
     for sor in ki.splitlines():
         reszek = sor.split('\t', 2)
         if len(reszek) != 3:
@@ -350,9 +372,28 @@ def naplo_visszamenoleges(gyoker=ROOT):
             continue
         for par in m.group(1).split(', '):
             pm = _NAPLO_PAR.match(par.strip())
-            if pm:
+            if pm and pm.group(2) in letezo and (pm.group(1), pm.group(2)) not in lattam:
+                lattam.add((pm.group(1), pm.group(2)))
                 sorok.append((pm.group(1), pm.group(2), reszek[1], 'git:' + reszek[0][:8]))
     return sorok
+
+
+def naplo_potol(gyoker=ROOT):
+    """F244: a tablabol hianyzo, a git logban szereplo valodi parok hozzaadasa (onjavito: a feltoltes es egy ag
+    merge-e kozott kiosztott parok sem maradnak ki). Visszaad: az irt sorok szama."""
+    letezo = {(h, v) for h, v, _d, _f in naplo_sorok(gyoker)}
+    hianyzo = [x for x in naplo_visszamenoleges(gyoker) if x[:2] not in letezo]
+    if not hianyzo:
+        return 0
+    ut = os.path.join(gyoker, *NAPLO_FAJL.split('/'))
+    szoveg = _olvas(ut) if os.path.exists(ut) else NAPLO_FEJLEC + '\n'
+    if not szoveg.endswith('\n'):
+        szoveg += '\n'
+    szoveg += ''.join('\t'.join(x) + '\n' for x in hianyzo)
+    os.makedirs(os.path.dirname(ut), exist_ok=True)
+    with open(ut, 'wb') as fh:
+        fh.write(szoveg.encode('utf-8'))
+    return len(hianyzo)
 
 
 def uzenet(hozzarendeles):
@@ -406,6 +447,7 @@ def main():
     eredmeny = alkalmaz(a.gyoker, hozzarendeles, ir=a.ir)
     if a.ir:
         db = naplo_hozzaad(a.gyoker, hozzarendeles, datetime.date.today().isoformat())
+        db += naplo_potol(a.gyoker)
         print('%s: %d uj par' % (NAPLO_FAJL, db))
     print('%s %d fajlt, osszesen %d cserevel:' %
           ('Erintene' if a.proba else 'Erintett', len(eredmeny), sum(eredmeny.values())))
