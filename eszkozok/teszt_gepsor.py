@@ -373,6 +373,34 @@ class GepsorTeszt(unittest.TestCase):
         self.assertEqual(gepsor.jegyek(self.kv), [varo, nev])   # nem a már induló elé
         self.assertTrue(nev.startswith('00000000000000002001_'))
 
+    def test_hatul_var_a_turelmi_idoben_az_elore_vege_utan(self):
+        gepsor.naplo_ir(self.kv, 'vege', 'g1', 'elore', 'gazda lapgen', vart=0, futott=60)
+        korok = []
+
+        def alvas(_mp):
+            korok.append(1)
+            if len(korok) == 2:
+                os.environ[gepsor.ELORE_TURELEM_VALTOZO] = '0'   # a türelmi idő letelt
+
+        try:
+            with self._sor(hatul=True, alvas=alvas) as s:
+                self.assertTrue(s.jegy.endswith(gepsor.JEGY_UTOTAG))
+        finally:
+            os.environ.pop(gepsor.ELORE_TURELEM_VALTOZO, None)
+        self.assertEqual(len(korok), 2)
+        self.assertTrue(any('türelmi idő' in u for u in self.uzenetek), self.uzenetek)
+
+    def test_turelmi_ido_csak_elore_vegere(self):
+        gepsor.naplo_ir(self.kv, 'vege', 'g1', 'rendes', 'más futás', vart=0, futott=60)
+        self.assertEqual(self._sor(hatul=True)._elore_turelem(), [])
+        gepsor.naplo_ir(self.kv, 'vege', 'g2', 'elore', 'gazda', vart=0, futott=60)
+        self.assertEqual(len(self._sor(hatul=True)._elore_turelem()), 1)
+        os.environ[gepsor.ELORE_TURELEM_VALTOZO] = 'x'   # hibás érték: az alap
+        try:
+            self.assertEqual(len(self._sor(hatul=True)._elore_turelem()), 1)
+        finally:
+            os.environ.pop(gepsor.ELORE_TURELEM_VALTOZO, None)
+
     def test_hatul_es_elore_egyutt_hiba(self):
         with self.assertRaises(ValueError):
             self._sor(hatul=True, elore=True)

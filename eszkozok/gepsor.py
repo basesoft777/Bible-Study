@@ -39,11 +39,13 @@ Működés:
     magát (atomi `os.replace`, a név, így a helye is marad): onnan rendes futónak látszik, és aki közben beáll, mögötte vár; a futó
     hátsó munka nem áll le. Az átnevezés után újranéz: ha közben rendes jegy állt be, visszanevezi magát, és tovább vár. A régi
     (a `.hatul`-t nem ismerő) kód a várakozó hátsó jegyet nem látja, így nem várhat rá (nincs holtpont).
-  * Elsőbbség (`--elore`, `Sor(..., elore=True)`; F252, DT-F01: csak a 218c-gazda lapgen- és kapufutása, a próbalapig): a jegy neve
+  * Elsőbbség (`--elore`, `Sor(..., elore=True)`; F252, DT1020: csak a 218c-gazda lapgen- és kapufutása, a próbalapig): a jegy neve
     a sor elején álló (futó) jegy ideje + 1 ns (ha mögötte már elsőbbségi jegyek állnak, az utolsóé + 1 ns): a futó mögé, minden
     rendes váró elé kerül, futót nem szakít meg. A sorrend a fájlnév, ezért a régi kódú példányok is így látják (a régi kód
     mögötte vár). Kiírás után újranéz: ha a futó jegye közben eltűnt (a mögötte álló már indulhatott), a saját jegyét törli, és
-    újra beáll (nem fut a már induló mellett). Üres sorban rendes jegyként áll be.
+    újra beáll (nem fut a már induló mellett). Üres sorban rendes jegyként áll be. Az elsőbbségi jegy vége után
+    `PARDES_SOR_ELORE_TURELEM_MP` (alap 180) másodpercig hátsó (`--hatul`) jegy nem indul (a napló szerint): a gazda egymás utáni
+    futásai közé ne csússzon be.
   * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
     mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul/elore), pid, worktree,
     leírás, várt mp, futott mp. A naplóírás hibája csendes (a sort nem állítja meg). A régi kódú példányok nem naplóznak.
@@ -76,6 +78,8 @@ SOR_NEV = 'gepsor'
 JEGY_UTOTAG = '.jegy'
 HATUL_UTOTAG = '.hatul'
 NAPLO_NEV = 'gepsor_naplo.tsv'
+ELORE_TURELEM_VALTOZO = 'PARDES_SOR_ELORE_TURELEM_MP'
+ALAP_ELORE_TURELEM_MP = 180
 NAPLO_FEJ = ['ts', 'esemeny', 'jegy', 'mod', 'pid', 'worktree', 'leiras', 'vart_mp', 'futott_mp']
 ALAP_JELZES_PERC = 90
 VARAKOZAS_MP = 2.0
@@ -421,7 +425,7 @@ class Sor(object):
         while True:
             elotte = self.elottem()
             if not elotte and self.hatul:
-                elotte = self._hatul_indul()
+                elotte = self._elore_turelem() or self._hatul_indul()
             if not elotte:
                 break
             if self.jegy not in jegyek(self.konyvtar, HATUL_UTOTAG if self.jegy.endswith(HATUL_UTOTAG) else JEGY_UTOTAG):
@@ -447,6 +451,26 @@ class Sor(object):
         self._indult = time.time()
         naplo_ir(self.konyvtar, 'indul', self._naplo_jegy, self.mod, self.leiras, vart=self.vart)
         return self
+
+    def _elore_turelem(self):
+        """F252: az elsőbbségi (`elore`) jegy vége után `PARDES_SOR_ELORE_TURELEM_MP` (alap 180) másodpercig hátsó jegy nem indul: a
+        gazda egymás utáni két futása közé ne csússzon be. A várakozási napló utolsó `elore`-végéből számol; ha a napló nem olvasható,
+        nem vár. Visszaad: [] (indulhat) vagy egy ál-váró [(név, adat)] a kiíráshoz."""
+        try:
+            turelem = float(os.environ.get(ELORE_TURELEM_VALTOZO, ALAP_ELORE_TURELEM_MP))
+        except ValueError:
+            turelem = ALAP_ELORE_TURELEM_MP
+        if turelem <= 0:
+            return []
+        hatar = time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(time.time() - turelem))
+        for sor in reversed(naplo_olvas(naplo_utvonal(self.konyvtar))):
+            if sor['esemeny'] == 'vege' and sor['mod'] == 'elore':
+                if sor['ts'] >= hatar:
+                    return [('elore-turelem', {'pid': sor['pid'], 'munkakonyvtar': sor['worktree'], 'kezdet': sor['ts'],
+                                               'leiras': 'türelmi idő az elsőbbségi futás után (%s): %s' % (sor['ts'], sor['leiras']),
+                                               'ts': time.time()})]
+                break
+        return []
 
     def _hatul_indul(self):
         """A hátsó jegy indulása: `.jegy`-gé nevezi át magát (a helye marad), majd újranéz. Ha közben rendes jegy állt be, visszanevezi
