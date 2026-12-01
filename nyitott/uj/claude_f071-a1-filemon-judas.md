@@ -1,1 +1,0 @@
-- N-F081a: A Thayer vers→jelentéspont táblában 51 `Fil 1:N` sor valószínűleg Filemon-hivatkozás (a forrásmodul a Filemont Filippi 1:N-ként linkeli, a TAGNT-egyezés nem dönti el); az olvasóban hamis vershivatkozásként jelenhetnek meg. Javítás: a szócikkek szövegkörnyezetének átnézése vagy kézi jegyzék. Forrás: `naplok/F0.81_jelentes.md` (A1).
