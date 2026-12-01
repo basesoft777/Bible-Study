@@ -667,7 +667,6 @@ s7.par	{a} → {b}	a:igehely, b:igehely	7 Alátámasztás	_kapcsolat_par	-
 s7.alat.modszer	*Az egyezéseket a héber és a görög szöveg, a Septuaginta és a két kereszthivatkozás-gyűjtemény (TSK, Károli) méri; az indoklás a szerkesztőé.*	-	7 Alátámasztás	adatres_alatamasztas	-
 s7.alat.indoklas_nelkul	*Az itt bemutatott kapcsolatok közül {n} esetében ez a szócikk nem közöl indoklást: {parok|; }.*	n:szam, parok:lista(lathato)	7 Alátámasztás	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s7.alat.nincs_indoklas	A motívum {n} bemutatott kapcsolatához ez a szócikk nem közöl indoklást.	n:szam	7 Alátámasztás	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s7.alat.nincs	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	-	7 Alátámasztás	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s7.alat.forras	*Forrás: a kapcsolat-tábla.*	-	7 Alátámasztás	adatres_keret (a proveniencia-sor olvasói alakja, F212 M5)	-
 s8.olvasoi	{lelet} **Következtetés:** {kov}.	lelet:lathato, kov:lathato	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.olvasoi.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	-	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1033,3 +1032,4 @@ k3.indok.szerkesztoi_zaro	{indok} A szerkesztő ezeket a verseket együtt zárta
 e2.jm.ketes.tanu	*A jelölt sor jelentéspontja bizonytalan: a szótár két független tagolása más pontot ad.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
 e2.jm.ketes.illesztes	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)
 e2.jegyzet.ketes	{igazolas} {ketes}	igazolas:lathato, ketes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
+s7.olvasoi.ures.kereszthiv	A kapcsolattábla ennél a motívumnál nem rögzít értelmezett kapcsolatot; a helyek közti kereszthivatkozásokat a {szakasz}. szakasz sorolja fel.	szakasz:szam	7	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 13., Z13 O94)
