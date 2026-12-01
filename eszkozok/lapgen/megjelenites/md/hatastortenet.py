@@ -196,8 +196,10 @@ def _osz(iro, ny, o, keret):
     link = ny.s('s9.szakasz_link', sz=keret.rend.sorszam(LXX), horgony=K.szakasz_horgony(keret, LXX))
     iro.sor(ny.s('s9.osz.meres', link=link))
     iro.ures()
-    iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=konfig.PONT_NYELVI_HATTER))
-    iro.ures()
+    rokon = keret.pontok.get(('heber', konfig.PONT_NYELVI_HATTER))   # a héber 4.8 lapon álló száma (Z13 O70)
+    if rokon is not None:
+        iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=rokon))
+        iro.ures()
 
 
 _PESHITTA = {ForrasAllapot.NEM_VIZSGALT: 's9.peshitta.nem_vizsgalt'}

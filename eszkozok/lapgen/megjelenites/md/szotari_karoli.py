@@ -70,13 +70,13 @@ def megfelelok(iro, ny, modell, keret, szo_iras, szo_nevelovel):
     forrassor(iro, ny, keret, FORRASOK_MEGFELELOK, m.eredeti)
 
 
-def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel):
+def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
     mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
                      nevek=tuple(ny.s('s4.p14.kulcs', szo=nevelovel(k.szavak),
                                       kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
                                  for k in m.kulcsok),
-                     szakasz=szakasz, pont=konfig.PONT_KAROLI)]
+                     szakasz=szakasz, pont=pont)]
     if m.rejtett:
         mondatok.append(ny.s('s4.p14.rejtett.lelet', n=len(m.rejtett), peldak=tuple(
             ny.s('s4.p14.rejtett.pelda', hely=r.igehely, szo=r.karoli_szo)
@@ -110,7 +110,8 @@ def parhuzam(iro, ny, szakasz, modell, keret, szo_iras, szo_nevelovel):
     if not m.kulcsok:
         K.olvasoi_bekezdes(iro, ny.s('s4.p14.nincs_kulcsszo'))
         return
-    K.olvasoi_bekezdes(iro, _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel))
+    K.olvasoi_bekezdes(iro, _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel,
+                                           keret.pontok[('kozos', konfig.PONT_KAROLI)]))   # a lapon álló szám (O70)
     _bekezdes(iro, ny.s('s4.p14.kulcsszavak', kulcsok=tuple(
         ny.s('s4.p14.kulcs', szo=_kombo(ny, szo_iras, k.szavak),
              kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak)) for k in m.kulcsok)))

@@ -36,7 +36,7 @@ from lapgen.szamitas.szotari_nave import Tematikus
 from lapgen.szamitas.szotari_sece import Sece
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo, Szoveg
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, proza, prov
+from lapgen.szoveg import Horgony, Igehely, Lathato, Proveniencia, Strong, idezet, proza, prov
 
 
 class Nyelv(enum.Enum):
@@ -547,13 +547,15 @@ def szamit(korny):
 
 # Saját tartalom nélküli pontok: a 4.5 csak hivatkozásokat ad, a 4.10 kiejtése a címben áll, a 4.11 csak cím
 # (Z13 O70, D55 10.).
-_TARTALOM_NELKULI = (konfig.PONT_TOMOR, konfig.PONT_KIEJTES, konfig.PONT_VISSZHANG)
+TARTALOM_NELKULI = (konfig.PONT_TOMOR, konfig.PONT_KIEJTES, konfig.PONT_VISSZHANG)
 
 
 def _lathato(r, heber_lxx):
     """A nyelvrész pontjai közül azok, amelyeknek a lapon saját tartalmuk van (Z13 O70/O71, D55 10–11.)."""
+    if not r.szavak:
+        return
     for pont in r.pontok:
-        if pont in _TARTALOM_NELKULI:
+        if pont in TARTALOM_NELKULI:
             continue
         if pont == konfig.PONT_MELYSEGI and not r.kartyak:
             continue
@@ -572,11 +574,32 @@ def _lathato_pontok(nyelvek):
     return tuple(dataclasses.replace(r, pontok=tuple(_lathato(r, heber_lxx))) for r in nyelvek)
 
 
+KOZOS = 'kozos'   # a közös pontok kulcsa a számozásban (a nyelvrészeké a nyelv értéke)
+
+
+def pont_szamozas(modell):
+    """A pontok lapon álló száma: nyelvrészenként 1-től folytonos, a közös pontok a leghosszabb nyelvrész után
+    következnek (Z13 O70, D55 10.). Kulcs: (nyelv értéke vagy KOZOS, a pont táblabeli sorszáma)."""
+    szam = {}
+    for r in modell.nyelvek:
+        for i, p in enumerate(r.pontok, 1):
+            szam[(r.nyelv.value, p)] = i
+    tovabb = max((len(r.pontok) for r in modell.nyelvek), default=0)
+    for i, p in enumerate(modell.kozos_pontok, tovabb + 1):
+        szam[(KOZOS, p)] = i
+    return szam
+
+
+def pont_horgony(nyelv, pont):
+    """A pont címsora előtt álló horgony: a táblabeli sorszámból, így a lapon látható szám változása nem mozdítja."""
+    return Horgony('szotari-%s-%d' % (nyelv, pont))
+
+
 def _kozos_lathato(pontok, tematikus, karoli):
     """A közös pontok közül a lapon állók (a 4.11 csak cím volt; Z13 O70)."""
     van = {konfig.PONT_TEMATIKUS: tematikus is not None, konfig.PONT_KAROLI: karoli.megfelelok is not None,
            konfig.PONT_PARHUZAM: karoli.parhuzam is not None}
-    return tuple(p for p in pontok if p not in _TARTALOM_NELKULI and van.get(p, True))
+    return tuple(p for p in pontok if p not in TARTALOM_NELKULI and van.get(p, True))
 
 
 def kapu(modell):

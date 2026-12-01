@@ -202,7 +202,7 @@ d15.nincs	A vizsgált helyek között nem szerepel határeset vagy nyitott kérd
 cim.szocikkek	Szótári háttér	-	keret	UJ_SZAKASZOK	-
 cim.hatastortenet	Hatástörténet: ókori fordítások és értelmezők	-	keret	UJ_SZAKASZOK	-
 cim.hatastortenet.rovid	Hatástörténet	-	keret	visszhang_beszur (a szakasz rövid neve a hivatkozásban)	-
-s4.bevezeto	A motívumot {darabok| és } hordozza: {listak|; }. A szavak szótári jelentéseit {szakasz}.{pont}. pont tárgyalja részletesen, elsősorban {foszotarak|, } alapján.	darabok:lista(lathato), listak:lista(lathato), szakasz:szam, pont:szam, foszotarak:lista(lathato)	4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.bevezeto	A motívumot {darabok| és } hordozza: {listak|; }. A szavak szótári jelentéseit [{szakasz}.{pont}. pont](#{horgony}) tárgyalja részletesen, elsősorban {foszotarak|, } alapján.	darabok:lista(lathato), listak:lista(lathato), szakasz:szam, pont:szam, foszotarak:lista(lathato), horgony:horgony	4	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivatkozás)
 s4.bevezeto.darab.heber	{n} héber szó	n:szam	4	blokk_szocikkek	-
 s4.bevezeto.darab.gorog	{n} görög szó	n:szam	4	blokk_szocikkek	-
 s4.bevezeto.lista.heber	héberül: {szavak|, | és }	szavak:lista(lathato)	4	blokk_szocikkek	-
@@ -222,8 +222,8 @@ s4.att.fejlec.lxx	Görög szó a Septuaginta megfelelő verseiben	-	4 Áttekint�
 s4.att.fejlec.helyek	Helyek a motívumban	-	4 Áttekintés	attekinto_tabla	-
 s4.att.tars	{szo} · {n} vers	szo:lathato, n:szam	4 Áttekintés	_lxx_tars	-
 s4.att.tars.heberul	héber megfelelője: {szo} · {n} vers	szo:lathato, n:szam	4 Áttekintés	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
-s4.att.labjegyzet	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja {szakasz}.{pont}. pont; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet.*	szakasz:szam, pont:szam, hat:szam, hat_nev:lathato	4 Áttekintés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.att.labjegyzet.hiany	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja {szakasz}.{pont}. pont; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet. A gondolatjel azt jelzi, hogy itt még nem szerepel rövid magyar alapjelentés.*	szakasz:szam, pont:szam, hat:szam, hat_nev:lathato	4 Áttekintés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.att.labjegyzet	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja [{szakasz}.{pont}. pont](#{horgony}); a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet.*	szakasz:szam, pont:szam, hat:szam, hat_nev:lathato, horgony:horgony	4 Áttekintés	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivatkozás)
+s4.att.labjegyzet.hiany	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja [{szakasz}.{pont}. pont](#{horgony}); a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet. A gondolatjel azt jelzi, hogy itt még nem szerepel rövid magyar alapjelentés.*	szakasz:szam, pont:szam, hat:szam, hat_nev:lathato, horgony:horgony	4 Áttekintés	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivatkozás)
 cim.szocikkek.nyelv.gorog	Görög szavak: {szavak|, }	szavak:lista(lathato)	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 cim.szocikkek.nyelv.gorog.egy	Görög szó: {szo}	szo:lathato	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 cim.szocikkek.nyelv.heber	Héber szavak: {szavak|, }	szavak:lista(lathato)	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
@@ -253,14 +253,8 @@ s4.p4.bevezeto	A szó helye a jelentéstani mezők rendszerében: milyen rokon j
 s4.p4.sor	**{szo}** · **Jelentésköre:** {domenek|; }	szo:lathato, domenek:lista(lathato)	4.4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p4.sor.nincs	**{szo}** · **Jelentésköre:** itt nincs megadva.	szo:lathato	4.4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p4.elemzetlen	*Ehhez a szóhoz {n} olyan szótári bejegyzés is tartozik, amelynek jelentésköre itt nincs megadva.*	n:szam	4.4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p5.bevezeto	A szó jelentései tömören, vagy a hivatkozás arra, ahol a jelentések teljes listája olvasható.	-	4.5	OLVASOI_SZEREP[5]	-
-s4.p5.gorog	A görög szavak teljes szótári jelentései a következő hivatkozásoknál olvashatók: {szavak|, }. A jelentésköröket {szakasz}.{pont}. pont tárgyalja. Forrás: {forras}.	szavak:lista(lathato), szakasz:szam, pont:szam, forras:nev(forras)	4.5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p5.heber	A héber szavak teljes szótári jelentései a következő hivatkozásoknál olvashatók: {szavak|, }. Forrás: {forras}.	szavak:lista(lathato), forras:nev(forras)	4.5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p10.bevezeto	A szó magyaros kiejtése.	-	4.10	OLVASOI_SZEREP[10]	-
-s4.p10.sor	**{szo}** · Strong-szótári szám: {strong}	szo:lathato, strong:strong	4.10	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 cim.szocikkek.kozos	A motívum egészére vonatkozó adatok	-	4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.kozos.bevezeto	A motívum egészéhez kapcsolódó témák, a Károli-fordítás magyar szavai, valamint a látszólagos párhuzamok következnek.	-	4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p11.cim	Visszhang: ókori fordítások (lásd [{szam}. {nev}](#{horgony}))	szam:szam, nev:lathato, horgony:horgony	4.11	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.szo.nevelovel	{alak|a:kiejtes} ({kiejtes})	alak:lathato, kiejtes:lathato	4	_szo_irassal_nevelovel	-
 s4.szo.nevelovel.kiejtes_nelkul	{alak|a}	alak:lathato	4	_szo_irassal_nevelovel	-
 s4.p9.bevezeto.ures	Hogy az egyes versekben a szó melyik jelentésében áll.	-	4.9	OLVASOI_SZEREP[9]	-
@@ -366,8 +360,8 @@ s4.p8.heber.sor.ures	**{szo}** · —	szo:lathato	4.8	_gerinc_bdb_fej_rovid	-
 s4.p8.heber.alap	alapjelentés: {alap}	alap:lathato	4.8	_gerinc_bdb_fej_rovid	-
 s4.p8.heber.alap.rovid	alapjelentés: {jelentes} · forrás: a STEPBible rövid szótára	jelentes:lathato	4.8	uj	var
 s4.p8.heber.gyok	gyök (√): {gyok}	gyok:lathato	4.8	_gerinc_bdb_fej_rovid	-
-s4.p8.heber.nincs_fej	**{szo}** · A BDB-szócikk nyelvi bevezetője itt nem olvasható magyarul; a teljes szócikk a {szakasz}.{pont} pontban található.	szo:lathato, szakasz:szam, pont:szam	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p8.heber.teljes_fej	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a {szakasz}.{pont} pontban áll.	szakasz:szam, pont:szam	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p8.heber.nincs_fej	**{szo}** · A BDB-szócikk nyelvi bevezetője itt nem olvasható magyarul; a teljes szócikk a [{szakasz}.{pont} pontban](#{horgony}) található.	szo:lathato, szakasz:szam, pont:szam, horgony:horgony	4.8	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivatkozás)
+s4.p8.heber.teljes_fej	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a [{szakasz}.{pont} pontban](#{horgony}) áll.	szakasz:szam, pont:szam, horgony:horgony	4.8	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivatkozás)
 cim.s4.p8.rokon	Háttér: rokon nyelvek a BDB-szótárban	-	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p8.rokon.bevezeto	A héber szavak rokon nyelvi alakjai a BDB-szótár szerint, kiejtéssel és magyar jelentéssel. A rokon nyelvi adatok a szavak eredetét világítják meg, nem a motívumban betöltött szerepüket.	-	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p8.rokon.fejlec.szo	Szó	-	4.8	rokon_tabla_48 (a „Lánc-szó” fejléc cseréje)	-
@@ -840,9 +834,7 @@ tartalom.hatokor	*A szócikk szakaszainak száma: {n}.*	n:szam	Tartalomjegyzék	
 tartalom.elem	- [{cim}](#{horgony})	cim:lathato, horgony:horgony	Tartalomjegyzék	blokk_tartalom	-
 jm.olvasoi	A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.	-	Jelmagyarázat	OLVASOI_BLOKK (a kész lapon)	-
 jm.hatokor	*Az alábbi jelek és rövidítések a szócikk egészében ugyanazt jelentik.*	-	Jelmagyarázat	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-jm.szotari_pontok	**A szótári kérdések** ({cim}): a számozott pontok ezekkel foglalkoznak: {pontok|; }. A {szakasz}.{elso}–{szakasz}.{utolso_szo} pont nyelvenként és szavanként, a {szakasz}.{elso_kozos}–{szakasz}.{utolso} pont a motívum egészéről szól.	cim:lathato, pontok:lista(lathato), szakasz:szam, elso:szam, utolso_szo:szam, elso_kozos:szam, utolso:szam	Jelmagyarázat	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-jm.szotari_pont	{szakasz}.{pont} {nev}	szakasz:szam, pont:szam, nev:nev(szotari_pont_mondatkozi)	Jelmagyarázat	szotari_pontok_jelmagyarazat	-
-jm.szotari_pont.visszhang	{szakasz}.{pont} {nev} ({hatas|a}. szakaszban)	szakasz:szam, pont:szam, nev:nev(szotari_pont_mondatkozi), hatas:szam	Jelmagyarázat	szotari_pontok_jelmagyarazat	-
+jm.szotari_pontok	**A szótári kérdések** ({cim}): nyelvenként és szavanként {szavankenti|; }; a motívum egészéről {kozos|; }. A lapon csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik.	cim:lathato, szavankenti:lista(nev:szotari_pont_mondatkozi), kozos:lista(nev:szotari_pont_mondatkozi)	Jelmagyarázat	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70)
 jm.t01	**PaRDeS-szintek:**	-	Jelmagyarázat	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 jm.t02	- **Peshat** — a szöveg szerinti, szó szerinti értelem.	-	Jelmagyarázat	JELMAGYARAZAT_TORZS (a kész lapon, az olvasói utófeldolgozás után)	-
 jm.t03	- **Remez** — csak felismerés/azonosítás, következtetés nélkül.	-	Jelmagyarázat	JELMAGYARAZAT_TORZS (a kész lapon, az olvasói utófeldolgozás után)	-

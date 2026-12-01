@@ -9,6 +9,7 @@ a szakaszrend), a Jelmagyarázat két szakaszhivatkozása (a szótári pontok, a
 from lapgen import konfig
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel
+from lapgen.szamitas.szocikkek import TARTALOM_NELKULI
 from lapgen.szakaszok import KRITERIUM_HORGONY, MEGHATAROZAS_HORGONY, TAGABB_HORGONY
 from lapgen.szoveg import cim_horgony, prov
 
@@ -141,20 +142,14 @@ def megjelenit_tartalom(iro, m, keret, forrasok):
 
 
 def _szotari_pontok(keret):
-    """A 4. szakasz pontrendszerének magyarázata: a szavankénti pontok (4.1–4.10) és a motívum egészére vonatkozók
-    (4.11–4.14); a 4.11 a Hatástörténet szakaszára mutat (a régi `szotari_pontok_jelmagyarazat`)."""
-    ny, szakasz = keret.ny, keret.rend.sorszam(SZOCIKKEK)
-    pontok = []
-    for n in range(konfig.PONT_ALAPJELENTES, konfig.PONT_PARHUZAM + 1):
-        nev = ny.nev('szotari_pont_mondatkozi', str(n))
-        if n == konfig.PONT_VISSZHANG:
-            pontok.append(ny.s('jm.szotari_pont.visszhang', szakasz=szakasz, pont=n, nev=nev,
-                               hatas=keret.rend.sorszam(HATASTORTENET)))
-        else:
-            pontok.append(ny.s('jm.szotari_pont', szakasz=szakasz, pont=n, nev=nev))
-    return ny.s(SZOTARI_PONTOK, cim=K.szamozott_cim(keret, SZOCIKKEK), pontok=pontok, szakasz=szakasz,
-                elso=konfig.PONT_ALAPJELENTES, utolso_szo=konfig.PONT_KIEJTES, elso_kozos=konfig.PONT_VISSZHANG,
-                utolso=konfig.PONT_PARHUZAM)
+    """A 4. szakasz pontrendszerének magyarázata számok nélkül: a szavankénti és a motívum egészére vonatkozó pontok
+    neve. A lapon csak a tartalommal bíró pont áll, a számozás ehhez igazodik (Z13 O70, D55 10.)."""
+    ny = keret.ny
+    lathato = [n for n in range(konfig.PONT_ALAPJELENTES, konfig.PONT_PARHUZAM + 1) if n not in TARTALOM_NELKULI]
+    nev = lambda n: ny.nev('szotari_pont_mondatkozi', str(n))   # noqa: E731
+    return ny.s(SZOTARI_PONTOK, cim=K.szamozott_cim(keret, SZOCIKKEK),
+                szavankenti=[nev(n) for n in lathato if n <= konfig.PONT_KIEJTES],
+                kozos=[nev(n) for n in lathato if n > konfig.PONT_KIEJTES])
 
 
 def megjelenit_jelmagyarazat(iro, m, keret, forrasok):

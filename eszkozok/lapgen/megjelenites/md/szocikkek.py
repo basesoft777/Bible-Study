@@ -9,7 +9,8 @@ from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md import kartya as kartya_md
 from lapgen.megjelenites.md import szotari_karoli, szotari_nave
 from lapgen.szamitas.nyelvi_hatter import Hiany, Megjegyzes
-from lapgen.szamitas.szocikkek import HatterFajta, Nyelv
+from lapgen.megjelenites.md.iro import horgony_jel
+from lapgen.szamitas.szocikkek import KOZOS, HatterFajta, Nyelv, pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba
 
 AZONOSITO = 'szocikkek'
@@ -52,17 +53,35 @@ def jelentes(ny, j, tablaban=False):
     return ny.s('jel.nincs') if tablaban else ny.s('s4.jelentes.nincs')
 
 
-def _pont_cim(iro, ny, szakasz, pont, cim=None):
-    iro.cimsor(4, ny.s('cim.alpont', szakasz=szakasz, alpont=pont,
-                       cim=cim if cim is not None else ny.s('ertek.nev', n=ny.nev(PONT_NEV_TIPUS, pont))))
+def _pont_cim(iro, ny, szakasz, keret, nyelv, pont):
+    """A pont címsora a lapon álló számmal; előtte a táblabeli sorszámból képzett horgony (Z13 O70, D55 10.)."""
+    iro.sor(horgony_jel(pont_horgony(nyelv, pont)))
     iro.ures()
+    iro.cimsor(4, ny.s('cim.alpont', szakasz=szakasz, alpont=keret.pontok[(nyelv, pont)],
+                       cim=ny.s('ertek.nev', n=ny.nev(PONT_NEV_TIPUS, pont))))
+    iro.ures()
+
+
+_NYELVEK = (Nyelv.HEBER.value, Nyelv.GOROG.value)
+
+
+def _hiv(keret, pont, nyelvek=_NYELVEK):
+    """A hivatkozott pont lapon álló száma és horgonya: az első nyelvrész, amelyen a pont áll (Z13 O70)."""
+    for nyelv in nyelvek:
+        if (nyelv, pont) in keret.pontok:
+            return dict(pont=keret.pontok[(nyelv, pont)], horgony=pont_horgony(nyelv, pont))
+    raise KapuHiba('4.: a hivatkozott %d. pont a lapon nem áll' % pont)
+
+
+def _nyelvi_szamok(keret, nyelv=None):
+    return [sz for (ny_, _), sz in keret.pontok.items() if ny_ != KOZOS and (nyelv is None or ny_ == nyelv)]
 
 
 # --- az áttekintő tábla ------------------------------------------------------------------------------------------
 
 
 def _attekintes(iro, ny, szakasz, modell, keret):
-    nyelvi = [p for resz in modell.nyelvek for p in resz.pontok]
+    nyelvi = _nyelvi_szamok(keret)
     iro.cimsor(3, ny.s('cim.szocikkek.attekintes'))
     iro.ures()
     K.olvasoi_bekezdes(iro, ny.s('s4.att.bevezeto', n=len(modell.attekintes), szakasz=szakasz, elso=min(nyelvi),
@@ -81,7 +100,7 @@ def _attekintes(iro, ny, szakasz, modell, keret):
                        else ny.s('jel.nincs'), tars, ny.s('s4.szam', n=sor.helyek)))
     iro.ures()
     _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz,
-                        pont=konfig.PONT_LXX_HID, hat=keret.rend.sorszam(HATASTORTENET),
+                        **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(HATASTORTENET),
                         hat_nev=ny.s('cim.hatastortenet.rovid')))
 
 
@@ -324,13 +343,14 @@ def _rokon_tabla(iro, ny, rokon):
     iro.ures()
 
 
-def _heber_hatter(iro, ny, szakasz, h):
+def _heber_hatter(iro, ny, szakasz, h, keret):
     """A 4.8 pont héber része: szavanként a BDB-fej rövid alakja, a mutató a teljes fejre, és a rokon nyelvi tábla."""
     K.olvasoi_bekezdes(iro, ny.s('s4.p8.heber.bevezeto'))
     for s in h.szavak:
         szo = szo_iras(ny, s.szo)
         if not s.van_fej:
-            _bekezdes(iro, ny.s('s4.p8.heber.nincs_fej', szo=szo, szakasz=szakasz, pont=konfig.PONT_MELYSEGI))
+            _bekezdes(iro, ny.s('s4.p8.heber.nincs_fej', szo=szo, szakasz=szakasz,
+                                **_hiv(keret, konfig.PONT_MELYSEGI, (Nyelv.HEBER.value,))))
             continue
         reszek = []
         if s.alap is not None:
@@ -341,7 +361,8 @@ def _heber_hatter(iro, ny, szakasz, h):
             reszek.append(ny.s('s4.p8.heber.gyok', gyok=s.gyok))
         _bekezdes(iro, ny.s('s4.p8.heber.sor', szo=szo, reszek=tuple(reszek)) if reszek
                   else ny.s('s4.p8.heber.sor.ures', szo=szo))
-    _bekezdes(iro, ny.s('s4.p8.heber.teljes_fej', szakasz=szakasz, pont=konfig.PONT_MELYSEGI))
+    _bekezdes(iro, ny.s('s4.p8.heber.teljes_fej', szakasz=szakasz,
+                        **_hiv(keret, konfig.PONT_MELYSEGI, (Nyelv.HEBER.value,))))
     if h.rokon is not None:
         _rokon_tabla(iro, ny, h.rokon)
 
@@ -351,7 +372,7 @@ def _nyelvi_hatter(iro, ny, szakasz, resz, keret):
     jelzése (a forrás-javítás szerint).
     Héberül: a BDB-fej rövid alakja és a rokon nyelvi tábla."""
     if resz.heber_hatter is not None:
-        _heber_hatter(iro, ny, szakasz, resz.heber_hatter)
+        _heber_hatter(iro, ny, szakasz, resz.heber_hatter, keret)
         return
     h = resz.gorog_hatter
     K.olvasoi_bekezdes(iro, ny.s('s4.p8.gorog.bevezeto'))
@@ -402,11 +423,12 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
                            szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak)))
     iro.ures()
     K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
-                                 szakasz=szakasz, elso=min(resz.pontok), utolso=max(resz.pontok)))
+                                 szakasz=szakasz, elso=min(_nyelvi_szamok(keret, nyelv)),
+                                 utolso=max(_nyelvi_szamok(keret, nyelv))))
     for pont in resz.pontok:
         if pont not in _PONTOK:
             continue   # a pont megjelenítője még nem készült el (részleges lap); a láthatóságot a modell adja (O70)
-        _pont_cim(iro, ny, szakasz, pont)
+        _pont_cim(iro, ny, szakasz, keret, nyelv, pont)
         _PONTOK[pont](iro, ny, szakasz, resz, keret)
 
 
@@ -417,14 +439,14 @@ def _kozos(iro, ny, szakasz, modell, keret):
     # a visszhang pontja (csak cím volt) elmaradt: a Hatástörténet a tartalomjegyzékből érhető el (Z13 O70)
     # a tematikus index pontja csak akkor áll, ha a motívumnak van döntése a témákról (a lapmodell mondja meg)
     if modell.tematikus is not None:
-        _pont_cim(iro, ny, szakasz, konfig.PONT_TEMATIKUS)
+        _pont_cim(iro, ny, szakasz, keret, KOZOS, konfig.PONT_TEMATIKUS)
         szotari_nave.tematikus(iro, ny, modell.tematikus, keret)
     # a Károli-megfelelők két pontja csak azon a motívumon áll, amelyen jóváhagyták (a lapmodell mondja meg)
     if modell.karoli.megfelelok is not None:
-        _pont_cim(iro, ny, szakasz, konfig.PONT_KAROLI)
+        _pont_cim(iro, ny, szakasz, keret, KOZOS, konfig.PONT_KAROLI)
         szotari_karoli.megfelelok(iro, ny, modell.karoli.megfelelok, keret, szo_iras, szo_nevelovel)
     if modell.karoli.parhuzam is not None:
-        _pont_cim(iro, ny, szakasz, konfig.PONT_PARHUZAM)
+        _pont_cim(iro, ny, szakasz, keret, KOZOS, konfig.PONT_PARHUZAM)
         szotari_karoli.parhuzam(iro, ny, szakasz, modell.karoli.parhuzam, keret, szo_iras, szo_nevelovel)
 
 
@@ -442,7 +464,7 @@ def megjelenit(iro, modell, keret, forrasok):
                                szavak=tuple(szo_iras(ny, szo) for szo in szavak)))
             foszotarak.append(ny.s(ny.kulcs('s4.bevezeto.fo', nyelv.value), szotar=ny.nev('szotar', szotar)))
     K.olvasoi_bekezdes(iro, ny.s('s4.bevezeto', darabok=tuple(darabok), listak=tuple(listak), szakasz=szakasz,
-                                 pont=konfig.PONT_MELYSEGI, foszotarak=tuple(foszotarak)))
+                                 **_hiv(keret, konfig.PONT_MELYSEGI), foszotarak=tuple(foszotarak)))
     _bekezdes(iro, ny.s('s4.hatokor', n=len(modell.szavak)))
     _attekintes(iro, ny, szakasz, modell, keret)
     for resz in modell.nyelvek:
