@@ -25,6 +25,10 @@ F188 (MUNKAMENET.md „Menet-ellenőrzés”, 3–4. pont):
     helyben futniuk kell (ELLENOR_F188 2.);
   * a futás a közös helyi ellenőrzés-zárat veszi (`eszkozok/ellenorzes/futtat.py` `HelyiZar`, `~/.pardes/ellenorzes.zar`);
     Windowsról a Windows-oldalon veszi, mielőtt a WSL-be lép, és a WSL-beli futás (`--zar-tartva`) már nem vesz újat.
+
+F245 (adat/ismert_helyi_bukasok.tsv, `eszkozok/ismert_helyi_kapu.py`): a fájl bukása, ha minden bukó tesztje szerepel az ismert helyi
+  bukások listáján (a `main`-en is bukik, nem a diff okozza), `ISMERT HELYI` jelölést kap, és nem számít bukásnak (kilépési kód 0,
+  a push előtti kapu sem áll meg rajta). Ami a listán nem szerepel, változatlanul HIBA; a vegyes fájl is HIBA.
 """
 import argparse
 import os
@@ -39,6 +43,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ismert_helyi_kapu  # noqa: E402  (F245)
 SZERVER = os.path.join(REPO, 'eszkozok', 'olvaso_szerver')
 LASSU = ('teszt_szintek.py', 'teszt_arculat.py')  # ~19 perc (#98, párhuzamos futás mellett); ~30 perc (#104 javítóköre)
 # F188 T4 (ELLENOR_F188 2.): a lassú tesztfájlok lefedett fájljai (repó-relatív; `/`-re végződő = könyvtár). Egy hely: ez.
@@ -115,13 +121,22 @@ def epites_ts(ut):
 
 
 def fut(fajl, kornyezet, reszletes):
-    """(kilépési kód, másodperc, utolsó összegző sorok)."""
+    """(kilépési kód, másodperc, utolsó összegző sorok, minősítés: `zold` / `ismert` / `bukas`)."""
     t0 = time.monotonic()
     p = subprocess.run([sys.executable, os.path.join(SZERVER, fajl)], cwd=REPO, env=kornyezet, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        text=True, encoding='utf-8', errors='replace')
     mp = time.monotonic() - t0
     kimenet = p.stdout or ''
-    if reszletes or p.returncode != 0:
+    try:
+        minosites, ismertek = ismert_helyi_kapu.minosit(fajl, kimenet, p.returncode)
+    except Exception as ex:                                              # hibás lista: a bukás marad bukás (a kapu jelzi)
+        print('[teszt_futtat] FIGYELEM: az ismert helyi lista nem olvasható (%s); minden bukás HIBA' % ex)
+        minosites, ismertek = ('zold' if p.returncode == 0 else 'bukas'), []
+    if minosites == 'ismert':
+        print('[teszt_futtat] ISMERT HELYI bukás (adat/ismert_helyi_bukasok.tsv): %s -- %s' % (fajl, ', '.join(ismertek)))
+    elif minosites == 'bukas' and ismertek:
+        print('[teszt_futtat] a fájlban ismert helyi bukás is van (%s), de más bukás is: HIBA' % ', '.join(ismertek))
+    if reszletes or minosites == 'bukas':
         print(kimenet, end='' if kimenet.endswith('\n') else '\n')
     else:
         # F232: a mérce eltérése figyelmeztetés (a futás zöld), de a diff a sikeres futásnál is látszik
@@ -130,7 +145,7 @@ def fut(fajl, kornyezet, reszletes):
             print('\n'.join(eltert_sorok))
     sorok = [s for s in kimenet.splitlines() if s.strip()]
     osszegzo = ' | '.join(s for s in sorok[-4:] if re.match(r'^(Ran |OK|FAILED|skipped)', s)) or (sorok[-1] if sorok else '(nincs kimenet)')
-    return p.returncode, mp, osszegzo
+    return p.returncode, mp, osszegzo, minosites
 
 
 def erintett_lassu(valtozott):
@@ -243,19 +258,22 @@ def _fut(a, argv):
     eredmenyek = []
     for f in fajlok:
         print('[teszt_futtat] fut: %s ...' % f, flush=True)
-        kod, mp, ossz = fut(f, kornyezet, a.reszletes)
-        eredmenyek.append((f, kod, mp, ossz))
-        print('[teszt_futtat] %s: %s, %.1f mp -- %s' % (f, 'ZÖLD' if kod == 0 else 'HIBA (%d)' % kod, mp, ossz), flush=True)
+        kod, mp, ossz, min_ = fut(f, kornyezet, a.reszletes)
+        eredmenyek.append((f, kod, mp, ossz, min_))
+        print('[teszt_futtat] %s: %s, %.1f mp -- %s' % (f, 'ZÖLD' if kod == 0 else ('ISMERT HELYI' if min_ == 'ismert' else 'HIBA (%d)' % kod), mp, ossz), flush=True)
 
     print('\n[teszt_futtat] összegzés')
-    for f, kod, mp, _ in eredmenyek:
-        print('  %-34s %8.1f mp  %s' % (f, mp, 'zöld' if kod == 0 else 'HIBA'))
-    gyors_mp = sum(mp for f, _, mp, _ in eredmenyek if f not in LASSU)
-    lassu_mp = sum(mp for f, _, mp, _ in eredmenyek if f in LASSU)
+    for f, kod, mp, _, min_ in eredmenyek:
+        print('  %-34s %8.1f mp  %s' % (f, mp, 'zöld' if kod == 0 else ('ismert helyi' if min_ == 'ismert' else 'HIBA')))
+    gyors_mp = sum(mp for f, _, mp, _, _ in eredmenyek if f not in LASSU)
+    lassu_mp = sum(mp for f, _, mp, _, _ in eredmenyek if f in LASSU)
     print('  %-34s %8.1f mp  (a lassú fájlok nélkül)' % ('együtt', gyors_mp))
     if lassu_mp:
         print('  %-34s %8.1f mp  (%s)' % ('lassú fájlok külön', lassu_mp, ', '.join(LASSU)))
-    return 0 if all(k == 0 for _, k, _, _ in eredmenyek) else 1
+    ismert_fajlok = [f for f, _, _, _, m in eredmenyek if m == 'ismert']
+    if ismert_fajlok:
+        print('[teszt_futtat] ISMERT HELYI bukás (nem a diff okozza, a main-en is bukik; nem számít bukásnak): %s' % ', '.join(ismert_fajlok))
+    return 0 if all(m != 'bukas' for _, _, _, _, m in eredmenyek) else 1
 
 
 if __name__ == '__main__':
