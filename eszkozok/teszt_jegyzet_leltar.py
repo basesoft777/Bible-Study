@@ -22,17 +22,31 @@ import jegyzet_leltar as J  # noqa: E402
 
 class OsztalyozTest(unittest.TestCase):
     def test_osztalyok(self):
-        repoban = {'meres.md'}
+        repoban = {'meres.md': {'x'}}
         kiv = {'local_a/naplo.tsv': 'ok'}
-        self.assertEqual(J.osztalyoz('local_a/meres.md', repoban, kiv), 'repoban')
+        self.assertEqual(J.osztalyoz('local_a/meres.md', repoban, kiv, True), 'repoban')
+        self.assertEqual(J.osztalyoz('local_a/meres.md', repoban, kiv, False), 'eltero')
         self.assertEqual(J.osztalyoz('local_a/naplo.tsv', repoban, kiv), 'kivetel')
         self.assertEqual(J.osztalyoz('local_a/F251_atado_2026-12-01.md', repoban, kiv), 'atado')
-        self.assertEqual(J.osztalyoz('local_a/INTEGRATOR_x.md', repoban, kiv), 'atado')
+        self.assertEqual(J.osztalyoz('local_a/X_SOR.md', repoban, kiv), 'atado')
+        # a döntésfájl nem átadó (az ellenőr lelete, F251)
+        self.assertEqual(J.osztalyoz('local_a/INTEGRATOR_DONTESEK_218c.md', repoban, kiv), 'kint')
         self.assertEqual(J.osztalyoz('local_a/felmeres.md', repoban, kiv), 'kint')
 
     def test_kivetel_utvonalra_szol(self):
         # másik session azonos nevű fájlját nem menti fel
-        self.assertEqual(J.osztalyoz('local_b/naplo.tsv', set(), {'local_a/naplo.tsv': 'ok'}), 'kint')
+        self.assertEqual(J.osztalyoz('local_b/naplo.tsv', {}, {'local_a/naplo.tsv': 'ok'}), 'kint')
+
+
+class NormalTest(unittest.TestCase):
+    def test_sorveg_es_azonosito_nem_szamit(self):
+        self.assertEqual(J.normal(b'a DT-F239a es N-F240a\r\n'), J.normal(b'a DT1011 es N249\n'))
+
+    def test_szoveg_elterese_szamit(self):
+        self.assertNotEqual(J.normal(b'a DT-F0a\n'), J.normal(b'a dontes-helyorzo\n'))
+
+    def test_mas_szo_nem_azonosito(self):
+        self.assertEqual(J.normal(b'DTX N-gram FN12\n'), b'DTX N-gram FN12\n')
 
 
 class KivetelTablaTest(unittest.TestCase):

@@ -18,4 +18,4 @@
 | adatmező belső szövege | O22, O23 (elutasítási ok, Jób 42:8 indoklás), O97 (jelölt „Mért: …”) | 3., 8. szakasz | `elutasitasi_okok.tsv`, kizárási adat, `jeloltek.tsv` |
 | görög tokenalak írásjellel | O40 („ἄβυσσον;”, „ἀβύσσου·”) | 2.1 tábla | TAGNT-alak |
 | tanú-műcím angolul | O106 („Homily 10, on Psalm 76”) | Ókori értelmezők | visszhang-tanúk |
-| hozzárendelés | O35 („örvény · 5”, Zsolt 71:20), O82 (πόντος → Pontosz, N-F240a) | 2.1, 5. | BDB-hozzárendelés, LXX |
+| hozzárendelés | O35 („örvény · 5”, Zsolt 71:20), O82 (πόντος → Pontosz, N249) | 2.1, 5. | BDB-hozzárendelés, LXX |

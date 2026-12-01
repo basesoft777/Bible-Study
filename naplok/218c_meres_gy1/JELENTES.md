@@ -14,7 +14,7 @@
 Mindkét új lap: `general.py --cel lexikon2 --id TEREMT-001 --kimenet <scratch>`, a gép sorában.
 
 ## A három helyi kerülő (jelölve, csak a mérőépítésben; a szkriptek mellékelve)
-- **B46** (`kerulo_b46.py`): az Ez 31:15 kapcsolat `indoklas`-ából a „ Döntés: DT-F239a (a felhasználó, 2026-11-23).” mondat kivéve (1 sor). → a #820 tétele.
+- **B46** (`kerulo_b46.py`): az Ez 31:15 kapcsolat `indoklas`-ából a „ Döntés: DT1011 (a felhasználó, 2026-11-23).” mondat kivéve (1 sor). → a #820 tétele.
 - **B19** (`kerulo_b19.py`): H8415, Zsolt 135:6 (BDB sorszam 21 „-/1” és 35 „-/2, ketes:jp_tanu_elter”) — csak ezen a helyen nem áll meg a generátor, a BDB-példa nem kerül a tokenre; minden más többútvonalas hely továbbra is megáll. → a #820 tétele.
 - **kizart.py arány-ág** (`kerulo_kizart.py`, `kerulo_kizart2.py`): a ValueError helyett helyőrző sablonsor (`k3.kov.szorzo`) és fokozatonként egy szorzó-sor (itt csak a „több mint kétszer annyi”); a TEREMT-001-en 100 vizsgált vers / 43 hely.
 

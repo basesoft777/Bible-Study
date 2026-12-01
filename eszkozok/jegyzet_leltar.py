@@ -7,24 +7,28 @@ Miért: a 218c 2. gyökerének kész terve és több mérés a repón kívüli j
 negyedik kivétel; a szerkesztő, 2026-12-01: „menjen / de ezeket a folyamatainba épitsük be”). A leltár minden integrátor- és
 gazdacserénél fut (MUNKAMENET „Lépéshatári átadás”), és jelzi, ha egy tartalmi fájl kint maradt.
 
-Mit néz: a jegyzetmappák (`side-session-notes/*/…`) `--tol` óta módosult `.md`, `.txt`, `.tsv`, `.json`, `.html` fájljait.
+Mit néz: a jegyzetmappák (`side-session-notes/*/…`) `--tol` óta módosult `.md`, `.txt`, `.tsv`, `.json`, `.html`, `.py` fájljait.
 Minden fájl egy osztályba kerül:
-  * `repoban`  -- azonos nevű fájl áll az alap (`origin/main`) fáján, a `naplok/` alatt (oda kerül a másolat);
-  * `atado`    -- átadó vagy koordinációs jegyzet (név szerint: `*atado*`, `INTEGRATOR_*`, `*_SOR.md`): ezek a
-                  jegyzetmappában maradnak, a tartalmuk a repóba a tervlépés-táblán (`adat/terv_lepesek.tsv`, `terv_bemenetek.tsv`) megy;
+  * `repoban`  -- azonos nevű és azonos tartalmú (a sorvég és a döntés-/tételazonosító nem számít) fájl áll az alap (`origin/main`) fáján, a `naplok/`
+                  alatt (oda kerül a másolat);
+  * `eltero`   -- azonos nevű fájl áll ott, de a tartalma más (a jegyzet azóta változott, vagy csak a név általános):
+                  a friss másolat a `naplok/`-ba megy, vagy kivétel;
+  * `atado`    -- átadó vagy sorjegyzet (név szerint: `*atado*`, `*_SOR.md`): ezek a jegyzetmappában maradnak, a
+                  tartalmuk a repóba a tervlépés-táblán (`adat/terv_lepesek.tsv`, `terv_bemenetek.tsv`) megy; a döntés- és
+                  mérésfájl (pl. `INTEGRATOR_*_DONTESEK*`) nem átadó, az `kint`, ha nincs a repóban;
   * `kivetel`  -- az `adat/jegyzet_leltar_kivetelek.tsv` sora (a jegyzetgyökérhez képesti útvonal, indok): szándékosan kint marad;
   * `kint`     -- minden más: tartalmi fájl, amely nincs a repóban. Ezt kell a `naplok/`-ba másolni (törlés nélkül), vagy a
                   kivétel-táblába venni indokkal.
 
-Mit NEM mér: tartalmat (a név egyezése elég, a tartalom eltérését nem látja); a `--tol` előtt módosult fájlt; a titkot (a
-másolás előtt a CI titokkeresése és kézi átnézés kell).
+Mit NEM mér: a más néven bemásolt fájlt (név és tartalom együtt kell); a `--tol` előtt módosult fájlt; más kiterjesztést;
+a titkot (a másolás előtt a CI titokkeresése és kézi átnézés kell).
 
 CLI:
     python eszkozok/jegyzet_leltar.py [--gyoker <side-session-notes>] [--tol ÉÉÉÉ-HH-NN] [--alap origin/main] [--kapu] [--tsv]
 A jegyzetgyökér alapból a `PARDES_JEGYZET_GYOKER` környezeti változó, különben a legutóbb módosult
 `~/AppData/Local/Claude-Data/*/side-session-notes` (több találatnál kiírja, melyiket használja).
 A még nem mergelt ágon `--alap HEAD`: a `naplok/`-ba már commitolt másolat ott számít.
-Kilépési kód: 0 rendben (`--kapu` nélkül mindig), 1 `--kapu`-val, ha van `kint` fájl, 2 hívási hiba.
+Kilépési kód: 0 rendben (`--kapu` nélkül mindig), 1 `--kapu`-val, ha van `kint` vagy `eltero` fájl, 2 hívási hiba.
 """
 import argparse
 import datetime
@@ -42,8 +46,10 @@ if hasattr(sys.stderr, 'reconfigure'):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIVETEL_UT = 'adat/jegyzet_leltar_kivetelek.tsv'
 KIVETEL_OSZLOPOK = ['fajl', 'ok']
-KITERJESZTESEK = ('.md', '.txt', '.tsv', '.json', '.html')
-ATADO_MINTA = re.compile(r'(?i:atado)|^INTEGRATOR_|_SOR\.md$')
+KITERJESZTESEK = ('.md', '.txt', '.tsv', '.json', '.html', '.py')
+ATADO_MINTA = re.compile(r'(?i:atado)|_SOR\.md$')
+OSZTALYOK = ('repoban', 'atado', 'kivetel', 'eltero', 'kint')
+HIBAS_OSZTALYOK = ('kint', 'eltero')
 ALAP_TOL = '2026-11-29'
 
 
@@ -86,27 +92,52 @@ def kivetelek(gyoker=None):
 
 
 def repo_nevek(alap):
-    """Az alap fáján a `naplok/` alatti fájlnevek (útvonal nélkül): a jegyzet másolata oda kerül; a repó más részén álló
-    azonos nevű fájl (pl. egy `README.md`) nem számít."""
-    p = subprocess.run(['git', 'ls-tree', '-r', '--name-only', alap, '--', 'naplok/'], cwd=ROOT, stdout=subprocess.PIPE,
+    """{fájlnév: {blob-hash}} az alap fáján a `naplok/` alatt (oda kerül a jegyzet másolata; a repó más részén álló azonos
+    nevű fájl nem számít). `-z`: az ékezetes név idézőjel nélkül jön."""
+    p = subprocess.run(['git', 'ls-tree', '-r', '-z', alap, '--', 'naplok/'], cwd=ROOT, stdout=subprocess.PIPE,
                        stderr=subprocess.PIPE)
     if p.returncode != 0:
         raise RuntimeError('git ls-tree %s: %s' % (alap, p.stderr.decode('utf-8', 'replace').strip()))
-    return {os.path.basename(s) for s in p.stdout.decode('utf-8', 'replace').splitlines()}
+    ki = {}
+    for tetel in p.stdout.decode('utf-8', 'replace').split('\0'):
+        if '\t' not in tetel:
+            continue
+        meta, ut = tetel.split('\t', 1)
+        ki.setdefault(os.path.basename(ut), set()).add(meta.split()[2])
+    return ki
 
 
-def osztalyoz(relut, repoban, kivetel):
+# A repóba másolt jegyzetben a helyőrzőt a merge feloldja (E26, `helyorzo_atiras.py`): a döntés- és tételazonosító
+# (`DT-F239a` ↔ `DT1011`, `N-F240a` ↔ `N249`) az összevetésben nem eltérés.
+AZONOSITO = re.compile(rb'(?<![A-Za-z0-9-])(?:DT|N)(?:-F[0-9]+[A-Za-z]*|[0-9]+)(?![A-Za-z0-9])')
+
+
+def normal(tartalom):
+    """Az összevetés alakja: LF sorvég, az azonosítók egy jelre cserélve."""
+    return AZONOSITO.sub(b'#ID', tartalom.replace(b'\r\n', b'\n'))
+
+
+def blob_tartalom(sha, _tar={}):
+    if sha not in _tar:
+        p = subprocess.run(['git', 'cat-file', 'blob', sha], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        _tar[sha] = p.stdout if p.returncode == 0 else None
+    return _tar[sha]
+
+
+def osztalyoz(relut, repoban, kivetel, egyezik=None):
+    """`repoban`: {név: {blob-hash}}; `egyezik`: a tartalom egyezik-e a repóbeli azonos nevű fájl valamelyikével (None: csak
+    a név számít)."""
     fajlnev = relut.rsplit('/', 1)[-1]
-    if fajlnev in repoban:
-        return 'repoban'
     if relut in kivetel:
         return 'kivetel'
+    if fajlnev in repoban:
+        return 'eltero' if egyezik is False else 'repoban'
     if ATADO_MINTA.search(fajlnev):
         return 'atado'
     return 'kint'
 
 
-def leltar(gyoker, tol, repoban, kivetel):
+def leltar(gyoker, tol, repoban, kivetel, tartalom_szerint=True):
     """[(osztály, méret, relatív útvonal)] a `tol` (datetime) óta módosult jegyzetfájlokra, útvonal szerint rendezve."""
     hatar = tol.timestamp()
     ki = []
@@ -119,7 +150,12 @@ def leltar(gyoker, tol, repoban, kivetel):
             if st.st_mtime < hatar:
                 continue
             rel = os.path.relpath(ut, gyoker).replace('\\', '/')
-            ki.append((osztalyoz(rel, repoban, kivetel), st.st_size, rel))
+            egyezik = None
+            if tartalom_szerint and f in repoban and rel not in kivetel:
+                with open(ut, 'rb') as fb:
+                    sajat = normal(fb.read())
+                egyezik = any(blob_tartalom(sha) is not None and normal(blob_tartalom(sha)) == sajat for sha in repoban[f])
+            ki.append((osztalyoz(rel, repoban, kivetel, egyezik), st.st_size, rel))
     return sorted(ki, key=lambda s: s[2])
 
 
@@ -128,7 +164,7 @@ def main(argv=None):
     ap.add_argument('--gyoker', help='a jegyzetmappák gyökere (side-session-notes)')
     ap.add_argument('--tol', default=ALAP_TOL, help='csak az e nap óta módosult fájlok (ÉÉÉÉ-HH-NN)')
     ap.add_argument('--alap', default='origin/main', help='a repó fája, amelyben a fájlnevet keresi')
-    ap.add_argument('--kapu', action='store_true', help='1-es kilépés, ha van `kint` fájl')
+    ap.add_argument('--kapu', action='store_true', help='1-es kilépés, ha van `kint` vagy `eltero` fájl')
     ap.add_argument('--tsv', action='store_true', help='minden sor TSV-ben (osztaly, meret, utvonal)')
     a = ap.parse_args(argv)
     gyoker = a.gyoker or jegyzet_gyoker()
@@ -143,20 +179,22 @@ def main(argv=None):
         print('HIBA: %s' % ex, file=sys.stderr)
         return 2
     sorok = leltar(gyoker, tol, repoban, kiv)
-    db = {o: sum(1 for s in sorok if s[0] == o) for o in ('repoban', 'atado', 'kivetel', 'kint')}
+    db = {o: sum(1 for s in sorok if s[0] == o) for o in OSZTALYOK}
     if a.tsv:
         print('\t'.join(['osztaly', 'meret', 'utvonal']))
         for o, m, u in sorok:
             print('\t'.join([o, str(m), u]))
     else:
         for o, m, u in sorok:
-            if o == 'kint':
-                print('KINT  %8d  %s' % (m, u))
-    print('jegyzet-leltár (%s óta, %s): %d fájl — repóban %d, átadó %d, kivétel %d, kint %d'
-          % (a.tol, a.alap, len(sorok), db['repoban'], db['atado'], db['kivetel'], db['kint']))
-    if db['kint']:
-        print('A `kint` fájlt másold a `naplok/`-ba (törlés nélkül), vagy vedd fel indokkal: %s' % KIVETEL_UT)
-    return 1 if (a.kapu and db['kint']) else 0
+            if o in HIBAS_OSZTALYOK:
+                print('%-6s  %8d  %s' % (o.upper(), m, u))
+    print('jegyzet-leltár (%s óta, %s): %d fájl — repóban %d, átadó %d, kivétel %d, eltérő %d, kint %d'
+          % (a.tol, a.alap, len(sorok), db['repoban'], db['atado'], db['kivetel'], db['eltero'], db['kint']))
+    hibas = db['kint'] + db['eltero']
+    if hibas:
+        print('A `kint` vagy `eltero` fájlt másold (frissen) a `naplok/`-ba (törlés nélkül), vagy vedd fel indokkal: %s'
+              % KIVETEL_UT)
+    return 1 if (a.kapu and hibas) else 0
 
 
 if __name__ == '__main__':

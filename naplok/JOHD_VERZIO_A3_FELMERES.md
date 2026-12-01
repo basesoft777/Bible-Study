@@ -32,7 +32,7 @@ A repóban három, egymástól eltérő „1.1” él, és a szerkesztő kérdé
 
 ## 3. A mai main eltér-e az 1.1-től?
 
-- **A main Károli–Strong adata = 1.0, változatlan.** `git log -- adat/karoli_strong` utolsó commitja eba304a6 (2026-11-01), ugyanaz a nap, mint a csomag `data_state_date`-je. `git diff eba304a6 origin/main -- adat/karoli_strong f22` csak két fájlt érint: `f22/kezi_versek_Jan.tsv` és `kezi_versek_ApCsel.tsv`, 16–16 sor, egy-egy megjegyzés/ok-szövegben a `DT-F22j` → `DT436` helyőrző-átszámozás; **adatértéket nem változtat**. Páros-sorok száma a mainen: 598 715 (a csomag `parok/`-ja: 598 781 sor − 66 fejléc = 598 715; egyezik).
+- **A main Károli–Strong adata = 1.0, változatlan.** `git log -- adat/karoli_strong` utolsó commitja eba304a6 (2026-11-01), ugyanaz a nap, mint a csomag `data_state_date`-je. `git diff eba304a6 origin/main -- adat/karoli_strong f22` csak két fájlt érint: `f22/kezi_versek_Jan.tsv` és `kezi_versek_ApCsel.tsv`, 16–16 sor, egy-egy megjegyzés/ok-szövegben a `DT435` → `DT436` helyőrző-átszámozás; **adatértéket nem változtat**. Páros-sorok száma a mainen: 598 715 (a csomag `parok/`-ja: 598 781 sor − 66 fejléc = 598 715; egyezik).
 - **A `adat/karoli_strong_11/` a mainen nincs** (`git ls-tree`: 0 fájl); a #762 ágon áll (132 fájl). Megszámolva: **594 199 pár** (az 1.0-hoz képest −4 516; a DT-F175vr eredeti becslése 9 940 volt, a végleges módszer szűkebb), a `fuggoben` szavak változatlanul 794 magyar + 794 eredeti (1 588 sor). A három A3-vers az 1.1-ben is `fuggoben`.
 - Tehát a mai main az **1.0**. Az 1.1 még nem a mainen van, hanem a #762-n, és a cikk-számok (598 715 pár) a mainen levő 1.0-ra illenek, nem az 1.1-re (594 199).
 

@@ -66,7 +66,7 @@ Alap: a brief 5. szakasza; a 73 memóriafájl szabályonkénti grep-igazolása (
 
 Az olvasó-szerver és a tesztjei a WSL `pardes` disztribúcióban futnak (ott van a projekt venv-je). Két csapda, mindkettő élesben okozott hibát (2026-10-14/15):
 
-1. **`PARDES_DB` mindig a natív példányra** (`~/pardes/pardes.db`). Nélküle a teszt a `/mnt/c/…/pardes.db`-t olvassa véletlen hozzáféréssel: 45+ perc a natív ~2 perc helyett (l. „Az olvasó-szerver tesztjei”). A kód és a `konkordancia/` a `/mnt/c`-ről olvasva gyors (#100, DT-F100a (c)).
+1. **`PARDES_DB` mindig a natív példányra** (`~/pardes/pardes.db`). Nélküle a teszt a `/mnt/c/…/pardes.db`-t olvassa véletlen hozzáféréssel: 45+ perc a natív ~2 perc helyett (l. „Az olvasó-szerver tesztjei”). A kód és a `konkordancia/` a `/mnt/c`-ről olvasva gyors (#100, DT160 (c)).
 2. **`wsl -d pardes -e bash -lc "…"`, nem `wsl … -- bash -lc`**: a `--` a WSL alapértelmezett shelljén át adja tovább a parancsot, amely a `$VALTOZO`-kat előre, üresre fejti ki.
 
 Az asztali parancsikonok (belső 8765, nyilvános 8766, kereskedelmi 8768) az `eszkozok/olvaso_szerver/indit.sh`-t hívják (#100: régi példány leállítása, DB-szinkron `meta.epites_ts` szerint, `--ujratolt`). Feltétel: a fő checkout a `main`-en álljon, különben a régi indításra esnek vissza; merge után ezt ellenőrizd.
