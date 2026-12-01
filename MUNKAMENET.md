@@ -256,7 +256,8 @@ csere teljes átadó jegyzettel (vagy tömörítés), a végrehajtó subagentekn
 csak utána cserél. Minden lépéshatáron átadó jegyzet készül, minden döntés indoklással azonnal fájlba kerül. Az „egy kéz”
 (K1) egy modell, amely az egész prózát olvassa, nem egy session. Az integrátor is kb. 300 ezer tokennél vagy naponta
 cserél, amelyik előbb jön (az induló teher minden sessionben kb. 100–120 ezer, mérve 2026-11-30), és karcsún indul: csak az `IRANY.md` és egy rövid átadó
-jegyzet; memóriát és régi átadót csak akkor olvas, ha egy kérdés arról szól.
+jegyzet; memóriát és régi átadót csak akkor olvas, ha egy kérdés arról szól. A tervlépés előkészített bemenete (terv,
+helylista, mérési lista) az `adat/terv_bemenetek.tsv`-ben áll (SEMA 2.82; E45), nem az átadóban: az átadó a táblára hivatkozik.
 
 ## Rövid sávok
 
@@ -335,6 +336,8 @@ tartalom nem vethető el.
 
 ## Generátor-tények
 
+- Az új lapgenerátor (`eszkozok/lapgen/`) gazdája induláskor a `python eszkozok/lapgen_terkep.py` kimenetét
+  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan.
 - `ELESITHETO = {naplo, index, nyitott, lexikon, torzscikk}` — ez az öt
   `general.py --cel` érték írható közvetlenül éles fájlba (`--ir`).
 - A `naplok` és a `study` cél **nem élesíthető** ebben a fázisban — csak a

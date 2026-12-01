@@ -2906,6 +2906,26 @@ amely az `origin/main` történetében áll. Kézi tábla, nem generált; a kapu
 **Kulcs:** `tesztfajl` + `teszt`. Törölni szabad (a lista csökken); a kitöltetlen, ismétlődő vagy ismeretlen tesztfájlra mutató sor HIBA.
 **Kapu:** minden új vagy módosított sor `megmert` commitja létezik, az `origin/main` története, és azon a tesztfájl és a tesztmetódus már állt. **Mit nem mér:** hogy a listás teszt a diff miatt rosszabbul bukik-e a `main`-nél (ugyanaz a név, más ok; ezt csak a kitöltött `minta` szűkíti); hogy a bukás a `megmert` commiton valóban előállt.
 
+### 2.82 `terv_bemenetek.tsv` — a tervlépések előkészített bemenete (F249, 2026-12-01)
+
+Kézi tábla. Egy sor egy előkészített bemenet egy tervlépéshez (terv, helylista, mérési lista), amelyet a lépés végrehajtója
+a repóból olvas, nem az átadóból. Oka: a 218c 2. gyökerére 2026-11-25-én kódszintű terv készült (GPT-6 Sol, 10 hely), de a
+fájl a repón kívüli jegyzetmappában állt, és a 11-30 utáni gazda-átadókból kiesett; a Z13 elölről mérte fel ugyanazt
+(a szerkesztő, 2026-12-01: „javitsunk ezen”).
+
+| Oszlop | Tartalom |
+|---|---|
+| `szal` | a szál briefjének száma, mint a `terv_lepesek.tsv`-ben |
+| `lepes` | a lépés azonosítója; a `(szal, lepes)` pár a `terv_lepesek.tsv`-ben áll (kötelező) |
+| `bemenet` | repón belüli, a gyökértől számított, létező útvonal (`/` szeparátorral); abszolút vagy AppData-útvonal tilos |
+| `leiras` | olvasói mondat: mi a bemenet, mikor és mivel készült (kötelező) |
+
+**Kulcs:** nincs egyedi kulcs; egy lépéshez több bemenet is tartozhat. **Kapu (E45, 3.11):** HIBA a hibás fejléc, a
+`terv_lepesek.tsv`-ben nem álló `(szal, lepes)`, az üres `leiras`, a nem repón belüli vagy nem létező `bemenet`, és az, ha egy
+nem `kesz`/`elvetve` lépés nem üres bemenet-sorainak száma a mainhez képest csökken (törölt sor, üresre váltott `bemenet`; az
+útvonal átírása nem csökkenés). **Mit nem mér:** hogy a bemenet tartalma jó vagy teljes, és azt sem, hogy egy lépéshez egyáltalán
+felvesznek bemenetet; ez az előkészítést megrendelő integrátor dolga.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3253,7 +3273,8 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
-| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
+| E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

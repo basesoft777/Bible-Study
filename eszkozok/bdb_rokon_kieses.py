@@ -75,7 +75,9 @@ NYERS_RX = re.compile(r'\b(Arabic|Ethiopic|Syriac)\b(?!\s*<heb>)')
 # a sziglumba tapadt név („DHM^Epigr.Denkm.Arabic 232”, „Jacob^Arabic Dichter”) irodalmi cím, nem nyelvnév
 EN_NEV = re.compile(r'(?<![\w^.-])(Arabic|Ethiopic|Syriac|%s)(?![\w-])' % '|'.join(CSAK_ARVA_EN))
 EN_TAPADT_JELOLT = re.compile(r'(?<=[a-z^.-])(Arabic|Ethiopic|Syriac) \[…\]')   # kisbetű: az „NSyriac” önálló név
-HEBER = re.compile(r'\s*[֐-׿]')
+HEBER = re.compile(r'\s*[֐-׿؀-ۿ܀-ݏݐ-ݿࡠ-࡯ࢠ-ࣿሀ-᎟'
+                   r'ⶀ-⷟꬀-꬯ﭐ-﷿ﹰ-﻿]')   # héber vagy rokon írás betűje (a Sefaria-csere után is „van szó”)
+TOKEN_RX = re.compile(r'\s+([^\s,;:.()\[\]]+)')
 ARVA_EN = re.compile(r'\s+[,;:.)]|\s*\(\s*\)')
 # a nyelvnév nem kiesett szót vezet be (jelzőként, hivatkozásként, irodalmi címben áll): utána / előtte
 NEM_SZO_UTANA = re.compile(r'\s*(?:usage|tribes?\b|have distinct|with the subjunctive|literally|in derivatives|in compounds|'
@@ -86,11 +88,12 @@ ZARO = ';:.)'
 
 # a sziglumba tapadt („Doughty^Arab. Des.”) és a pontos rövidítés („Arab.”) nem nyelvnév
 HU_NEV = re.compile(r'(?<![\w^.-])(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
-HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(Arab|arab) \[…\]')
+# az „újarab” és az „észak-arab” összetett melléknév, nem sziglumba tapadt név: a jelölője marad (F0.81 B6)
+HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(?<!új)(?<!észak-)(Arab|arab) \[…\]')
 HU_CSAK_ARVA = re.compile(r'(?<![\w^.-])(arám|szíriai|szamaritánus|samaritánus|mandeus|mandeai|újszír|perzsa)'
                           r'([a-záéíóöőúüű]*)(?![\w-])', re.I)
 ARVA_HU = ARVA_EN
-NEM_HU_TOLDALEK = ('ia', 'iai', 'iá', 'ián', 'iába', 'iából', 'ic')   # Arábia, Szíria: nem nyelvnév
+NEM_HU_TOLDALEK = ('ia', 'iai', 'iá', 'ián', 'iába', 'iából', 'ic', 'ah')   # Arábia, Szíria, arabah (héber átírás): nem nyelvnév
 
 
 def iras(ch):
@@ -179,7 +182,7 @@ def hu_nevek(t, csak_arva=False):
             and not (m.group(0) == 'Arab' and t[m.end():m.end() + 1] == '.')]
 
 
-def hu_jelol(hu, en_seq):
+def hu_jelol(hu, en_seq, en_tokenek=None, torol=True):
     """A magyar sor jelölése. `en_seq`: [(nyelv, jelölt-e)] az angol pár nyelvnevei sorrendben.
     (új szöveg, {'illesztett': n, 'arva': n, 'nem_illesztett_jelolt_en': n})."""
     stat = collections.Counter()
@@ -191,6 +194,7 @@ def hu_jelol(hu, en_seq):
     a = [x for x, _ in en_seq]
     b = [m.group(1).lower() for m in nevek]
     jelolendo = set()
+    tokenek_b = {}
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     illesztett_en = set()
     for blk in sm.get_matching_blocks():
@@ -198,13 +202,19 @@ def hu_jelol(hu, en_seq):
             illesztett_en.add(blk.a + k)
             if en_seq[blk.a + k][1]:
                 jelolendo.add(blk.b + k)
+            elif en_tokenek and en_tokenek[blk.a + k]:
+                tokenek_b[blk.b + k] = en_tokenek[blk.a + k]
     stat['en_jelolt_illesztetlen'] = sum(1 for i, (_, j) in enumerate(en_seq) if j and i not in illesztett_en)
     darabok, p = [], 0
     for i, m in enumerate(nevek):
         utana = hu[m.end():]
-        if utana.startswith(' ' + JELOLO):
+        if utana.startswith(' ' + JELOLO) and i in tokenek_b:
+            darabok += [hu[p:m.end()], ' ' + tokenek_b[i]]       # az angol pár helyén a Sefaria-szó áll: ugyanaz a magyarban
+            p = m.end() + 1 + len(JELOLO)
+            stat['sefaria_csere'] += 1
+        elif utana.startswith(' ' + JELOLO):
             # a jelölő után szöveg, és az angol pár ezen a helyen nem jelölt: a korábbi futás hamis jelölője
-            if utana[len(JELOLO) + 1:len(JELOLO) + 2] == ' ' and i not in jelolendo:
+            if torol and utana[len(JELOLO) + 1:len(JELOLO) + 2] == ' ' and i not in jelolendo:
                 darabok += [hu[p:m.end()]]
                 p = m.end() + len(JELOLO) + 1
                 stat['hamis_jelolt'] += 1
@@ -242,6 +252,18 @@ def hu_jelol(hu, en_seq):
 def en_seq(t):
     """A három fő nyelv (az illesztés alapja) nyelvnevei: [(nyelv, jelölt-e)]."""
     return [(ny, mod == 'jelolt') for _s, _e, ny, mod in en_helyek(t) if ny in ('arab', 'etióp', 'szír')]
+
+
+def en_tok(t):
+    """Az `en_seq` mellé: a három fő nyelvnév utáni rokon írású szó (a Sefaria-csere eredménye) vagy None."""
+    ki = []
+    for _s, e, ny, _mod in en_helyek(t):
+        if ny not in ('arab', 'etióp', 'szír'):
+            continue
+        m = TOKEN_RX.match(t[e:])
+        tok = m.group(1) if m else None
+        ki.append(tok if tok and any(iras(c) == ny for c in tok) else None)
+    return ki
 
 
 def hu_arva(hu):
@@ -373,6 +395,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--strong', help='egy Strong helyei és a jelölt szöveg')
     ap.add_argument('--ir', action='store_true')
+    ap.add_argument('--sefaria', action='store_true',
+                    help='a szigorúan illeszkedő jelölők helyére a Sefaria-szó (eszkozok/bdb_sefaria_csere.py)')
     a = ap.parse_args()
     if a.strong:
         s = strong_pad(a.strong)
@@ -386,6 +410,8 @@ def main():
     meres()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import bdb_konyvketto_javit as KK
+    import bdb_sefaria_csere as SC
+    sefaria_sor = SC.sefaria_sorok() if a.sefaria else {}
     f_sorok = tsv_sorok()
     en_uj, napl, stat = {}, [], collections.Counter()
     for i, s in enumerate(f_sorok):
@@ -393,6 +419,9 @@ def main():
             continue
         p = s.split('\t')
         uj, st = en_jelol(p[2])
+        if a.sefaria:
+            uj, _cs, st2 = SC.csere(p[0], uj, sefaria_sor.get(p[0], []))
+            stat['sefaria_csere'] += st2['cserelve']
         stat.update(st)
         if uj != p[2]:
             en_uj[i] = (p, uj)
@@ -453,7 +482,10 @@ def main():
             en = szak[st].get(jsz, '')
         else:
             en = tsv_uj.get(st, '')
-        uj, hst = hu_jelol(p[ix['forditas_hu']], en_seq(en))
+        uj, hst = hu_jelol(p[ix['forditas_hu']], en_seq(en), en_tok(en), torol=not a.sefaria)
+        if a.sefaria:     # az árva írásjel előbb jelölőt kap, a második menet a Sefaria-szót is beírja
+            uj, hst2 = hu_jelol(uj, en_seq(en), en_tok(en), torol=False)
+            hst = hst + hst2
         hu_stat.update(hst)
         if uj != p[ix['forditas_hu']]:
             p[ix['forditas_hu']] = uj

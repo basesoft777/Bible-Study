@@ -502,6 +502,10 @@ TSV = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
 # F240.L8: a kiesett arab/etióp/szír szó jelölője (eszkozok/bdb_rokon_kieses.py); a TSV-ben, a JSON-ban nincs
 L8_JELOLO = '[…]'
 L8_FORRAS = 'F240.L8 (naplok/LXXBDB_rokon_kieses_csere.tsv)'
+# F0.81 B6: a `[…]` helyére került Sefaria-token (arab/szír/etióp írás; `eszkozok/bdb_sefaria_csere.py`): ugyanúgy az előtte álló
+# nyelvnév-tokenhez kötődik, mint a jelölő
+SEF_TOKEN_RX = re.compile(r'[؀-ۿ܀-ݏݐ-ݿሀ-᎟]')
+SEF_FORRAS = 'F0.81.B6 (konkordancia/BDB_rokon_irasok.tsv, Sefaria /api/words; eszkozok/bdb_sefaria_csere.py)'
 
 
 def _ws(t):
@@ -612,7 +616,7 @@ def hivatkozas_sorok(stat, ts):
                 continue
             # F240.L8: a kiesett rokon nyelvi szó jelölője („Arabic” → „Arabic […]”) tiszta beszúrás; a javítás az előtte
             # álló tokenhez kötődik (a nézetben az azonosító token a forrás-alak)
-            if op == 'insert' and i1 > 0 and all(L8_JELOLO in t for t in b[j1:j2]):
+            if op == 'insert' and i1 > 0 and all(L8_JELOLO in t or SEF_TOKEN_RX.search(t) for t in b[j1:j2]):
                 i1, j1 = i1 - 1, j1 - 1
             x, y = ' '.join(a[i1:i2]), ' '.join(b[j1:j2])
             # hányadik előfordulás a JSON-szövegben (a nézetben ugyanannyiadik)
@@ -637,6 +641,8 @@ def hivatkozas_sorok(stat, ts):
             f240 = idx240.get((st, ref_kulcs(uj_ref)))
             if L8_JELOLO in y and L8_JELOLO not in x:
                 f240 = L8_FORRAS
+            elif SEF_TOKEN_RX.search(y) and not SEF_TOKEN_RX.search(x):
+                f240 = SEF_FORRAS
             if f240:
                 forras = '%s; %s' % (forras, f240) if forras else f240
             if sor is None:

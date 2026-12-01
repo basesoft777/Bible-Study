@@ -97,8 +97,8 @@ class TestAngolAdatbazis(unittest.TestCase):
         tab, jav = szakasz_bemenet._betolt()
         # F240.L8: a kiesett rokon nyelvi szó jelölője („[…]”) is `hivatkozas` sor, de könyvrövidítést nem érint; itt csak a
         # hivatkozás-javítások Strongjai számítanak
-        l8 = {st for st, v in jav.items() if any('F240.L8' in d['indok'] for d in v)}
-        jav = {st: v for st, v in jav.items() if any('F240.L8' not in d['indok'] for d in v)}
+        l8 = {st for st, v in jav.items() if any('F240.L8' in d['indok'] or 'F0.81.B6' in d['indok'] for d in v)}
+        jav = {st: v for st, v in jav.items() if any('F240.L8' not in d['indok'] and 'F0.81.B6' not in d['indok'] for d in v)}
         self.assertGreater(len(l8), 2000)
         eltero_javitott = eltero_nyers = 0
         for strong in jav:
