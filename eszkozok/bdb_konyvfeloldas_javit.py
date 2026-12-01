@@ -83,6 +83,11 @@ CSERE = [
      'OpenScriptures-kivonat (OSHL_BDB_igehelyek: H1962 Jób 6:2); a szócikk saját szövege („הַיָּתִי Job 6:2 Kt”); TAHOT: H1942 a Jób 6:2-ben (javítókör)'),
     ('H5920', 'Psalm 1Sam 2:10', '1Sam 2:10', [('Zsolt 1Sám 2:10', '1Sám 2:10')],
      'TAHOT: H5921 (az עַל ragozott alakja) az 1Sám 2:10-ben; a „Psalm” fölös könyvszó (javítókör)'),
+    # F0.81 B (N251): a vers → jelentés tábla és az olvasó hamis helyei; csak a TAHOT egyértelmű tanúja mellett
+    ('H2518', 'Ezra Neh 4:8', 'Ezra Neh 8:4', [('Neh 4:8', 'Neh 8:4')],
+     'TAHOT: H2518 a Neh 8:4, 12:7, 12:21-ben áll (a szócikk „Neh 4:8; 12:7, 21” sora számcsere), a Neh 4:8-ban nem (N251 (1))'),
+    ('H6981', '(קֹרֵא); 22Chr 31:4', '(קֹרֵא); 2 2Chr 31:14', [('2 2Krón 31:4', '2 2Krón 31:14')],
+     'TAHOT: H6981 a 2Krón 31:14-ben áll, a 31:4-ben nem; a jelentésszám („2”) a hivatkozáshoz tapadt, az 1 számjegy a versből kiesett (N251 (2))'),
 ]
 
 # A minta nem hiba-előfordulásai: (Strong, fejezet:vers) → indok
@@ -98,7 +103,7 @@ KIVETEL = {
     ('H3494', '19:42'): 'helynév: „a location in (Southern) Dan”',
     ('H5175', '49:17'): 'személynév: „figurative of Dan”',
     ('H5905', '19:41'): 'helynév: „assigned to Dan”',
-    ('H2518', '4:8'): 'személynév: „contemp. of Ezra”; a „Neh 4:8” maga számcsere-gyanús (TAHOT: H2518 a Neh 8:4-ben) — más hibaosztály, nyitott tétel',
+    ('H2518', '8:4'): 'személynév: „contemp. of Ezra” (a „Neh 4:8” számcseréje a CSERE-ben javítva, N251 (1))',
     ('H3226', '8:7'): 'személynév: „time of Ezra” (Neh 8:7: Jámin)',
     ('H0223', '8:33'): 'személynév: „priest in time of Nehemiah” (Ezsd 8:33)',
     ('H0520', '3:3'): 'közszó: „all numbers” (számok), nem Numbers könyve',
