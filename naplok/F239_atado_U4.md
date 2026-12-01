@@ -6,7 +6,7 @@
 
 1. **A lapnézet** az új generátor előnézetéből, nem a repó `lexikon/` lapjából (az befagyasztott régi lap). Előállítása:
    - `python.exe`-lista (egyszerre egy lapgen-futás);
-   - ideiglenes, nem commitolt kerülőút: az `adat/motivum_kapcsolatok.tsv`-ben `DT-F239a` → egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`), az `eszkozok/lapgen/megjelenites/md/kizart.py`-ban a `round(arany) <= KIZART_ATLAG_HATAR` ág `ValueError` helyett kihagyja az arány-mondatot (N-F239a);
+   - ideiglenes, nem commitolt kerülőút: az `adat/motivum_kapcsolatok.tsv`-ben `DT1011` → egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`), az `eszkozok/lapgen/megjelenites/md/kizart.py`-ban a `round(arany) <= KIZART_ATLAG_HATAR` ág `ValueError` helyett kihagyja az arány-mondatot (N260);
    - `python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívül>` (kb. 35 mp), utána a két fájl visszaállítva (`git status` tiszta);
    - lapnézet: a `eszkozok/lektor_felulet/lapnezet.py` `epit()`-je, a `_fajl` olvasást a `lexikon/<ID>_TUDOMANYOS.md` útvonalon az előnézetre irányítva (egy kis burkoló szkripttel; a kimenet a repón kívül, a brief szerint privát artifact, világos téma).
 2. **A szerkesztő elé kerülő lista** (minden tétel nyitott): `naplok/KIADAS_TEREMT-001_lektor.md` — a lektor 23 kérdése (44 tételből) és a 3/b 119 olvasói kérdése, a blokkjelekkel (a jelek a fenti lapnézet jelei: `<szakasz>·<n>`). A tételek eredete: `naplok/F239_U4_lektor_munkafajl.md`.
@@ -23,7 +23,7 @@
 - A CI a fejen piros: F217 (a `nyilt_mag_export.py` kódkönyv-címkéi az új zárt értékekhez) és E41 (a 8 ELTÉR; 7 a `proza_allitas.py` hozzárendelési hibája).
 - A `tanu_kinyer.py` `ps` álneve (görög zsoltárszám Károli-alakban, „Zsolt 117:24”), a Vulgata-átvezetés teszt nélkül.
 - A generált index két hivatkozása a törölt `tematikus_lezart/Tehom_tematikus.md`-re.
-- A kiadás feltételei változatlanok: N-F239a (218c), N-F239b (218c), a BDB-versjelentés hibája (#240); a πόντος „Pontusz” címke (N249).
+- A kiadás feltételei változatlanok: N260 (218c), N261 (218c), a BDB-versjelentés hibája (#240); a πόντος „Pontusz” címke (N249).
 
 ## Mit NEM kell elolvasni
 

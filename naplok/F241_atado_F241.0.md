@@ -4,7 +4,7 @@
 
 ## Állapot
 
-- Az F241.0 kész: az előfeltételek igazolva (#809, #810, #839 a main-en; az integrátor jele: D8), a #820 N-tételei beolvasva (N-F239a → F241.8, N-F239b → F241.3; az N-F239c a #820 U5-csomagjából még jön), a függések változatlanok (nincs `KOR`), a `lexikon_general` 40 importáló fogyasztója mind az `ir`-ben. Részletek: `naplok/F241_jelentes.md`, „F241.0”.
+- Az F241.0 kész: az előfeltételek igazolva (#809, #810, #839 a main-en; az integrátor jele: D8), a #820 N-tételei beolvasva (N260 → F241.8, N261 → F241.3; az N262 a #820 U5-csomagjából még jön), a függések változatlanok (nincs `KOR`), a `lexikon_general` 40 importáló fogyasztója mind az `ir`-ben. Részletek: `naplok/F241_jelentes.md`, „F241.0”.
 - A fejléc: `allapot: fut`, `ag: claude/f241a-kiadasi-ut`; a `pr` mezőt az A szelet draft PR-ja tölti ki.
 - Nyitott ⛔ nincs. Az integrátornak jelezve: a #231 briefje a #810 merge-e után is `fut`, ezért a 241-gyel kizárás-listán áll (`teszt_olvasoi_merce.py`).
 

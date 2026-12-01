@@ -5,7 +5,7 @@
 ## A lapnézet
 
 - **Fájl (a repón kívül, nem publikálva):** `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_911d4923-53b0-4b46-9fc5-ccdde3608420\F239_U5_TEREMT-001_lapnezet.html` (373 blokkjel, mint a 3/b átolvasásban; a jelek a lenti lista jelei). A megjelenítés az integrátoré.
-- **Előállítás:** `python.exe`-lista előtte (nem futott lapgen); a két ideiglenes kerülőút (`adat/motivum_kapcsolatok.tsv`: `DT-F239a` → egy végleges alakú, a main-en nem létező DT-szám (a `DT` előtag után `9991`); `kizart.py`: a 10-szeresnél kisebb arány-mondat kihagyva, N-F239a); `python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <közös jegyzetmappa>/F239_U5_elonezet` (47 mp, 0-s kilépés; a generátor 68 ismétlődő szósort jelez a látható lapon); utána mindkét fájl visszaállítva, a `git status` tiszta. A nézet a `lapnezet.epit()`-jével készült, a `lexikon/TEREMT-001_TUDOMANYOS.md` olvasását egy burkoló az előnézetre irányította (a fejlécben: „előnézet @ e9e2a136”).
+- **Előállítás:** `python.exe`-lista előtte (nem futott lapgen); a két ideiglenes kerülőút (`adat/motivum_kapcsolatok.tsv`: `DT1011` → egy végleges alakú, a main-en nem létező DT-szám (a `DT` előtag után `9991`); `kizart.py`: a 10-szeresnél kisebb arány-mondat kihagyva, N260); `python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <közös jegyzetmappa>/F239_U5_elonezet` (47 mp, 0-s kilépés; a generátor 68 ismétlődő szósort jelez a látható lapon); utána mindkét fájl visszaállítva, a `git status` tiszta. A nézet a `lapnezet.epit()`-jével készült, a `lexikon/TEREMT-001_TUDOMANYOS.md` olvasását egy burkoló az előnézetre irányította (a fejlécben: „előnézet @ e9e2a136”).
 
 ## Összegzés
 
@@ -91,7 +91,7 @@
 
 ## (c) Generátorhiba — gazda: a lapgenerátor (218c) — 112
 
-*Mind a 3/b-ből (a jelek a lapnézet jelei). Mechanizmusonként, a `naplok/HIBA_MECHANIZMUSOK.md` szerint: M-CSERE (belső szöveg, kód, munkaszó a látható lapon), M-NYERS (nyers forrásszöveg: angol maradék, feloldatlan rövidítés, más versszámozás), M-RÁRAKÓDÁS (ugyanaz több helyen, egymástól eltérő példányokkal). A naplóban nincs megfelelője két csoportnak; ezek **mechanizmus-jelöltek**, a naplóba nem írtam be őket: J1 (sablon-illesztés: az adatérték mondatba vagy cellába kerül nyelvtani és megjelenítési igazítás nélkül), J2 (rögzített utalás: szakaszszám, pontszám, fájlnév vagy beharangozott pont a tényleges szerkezettől függetlenül). Az N-tétel: N-F239c (`nyitott/uj/nervous-kare-9d2361.md`).*
+*Mind a 3/b-ből (a jelek a lapnézet jelei). Mechanizmusonként, a `naplok/HIBA_MECHANIZMUSOK.md` szerint: M-CSERE (belső szöveg, kód, munkaszó a látható lapon), M-NYERS (nyers forrásszöveg: angol maradék, feloldatlan rövidítés, más versszámozás), M-RÁRAKÓDÁS (ugyanaz több helyen, egymástól eltérő példányokkal). A naplóban nincs megfelelője két csoportnak; ezek **mechanizmus-jelöltek**, a naplóba nem írtam be őket: J1 (sablon-illesztés: az adatérték mondatba vagy cellába kerül nyelvtani és megjelenítési igazítás nélkül), J2 (rögzített utalás: szakaszszám, pontszám, fájlnév vagy beharangozott pont a tényleges szerkezettől függetlenül). Az N-tétel: N262 (`nyitott/uj/nervous-kare-9d2361.md`).*
 
 | mechanizmus | tétel |
 |---|---:|

@@ -936,9 +936,12 @@ A kizárás oka szöveges besorolásban.
 
 *The reason for exclusion, as a textual category.*
 
+- `kizaras_oka` = `a Károli mélység-szava más szót fordít (összesítő sor)` (en: `the Károli word for “deep” renders another word (summary row)`): Kizárási ok: a Károli mélység-szava más szót fordít (összesítő sor). / Reason for exclusion: the Károli word for “deep” renders another word (summary row).
 - `kizaras_oka` = `a Károli-szó itt más szót fordít` (en: `the Károli word translates a different word here`): Kizárási ok: a Károli-szó itt más szót fordít. / Reason for exclusion: the Károli word translates a different word here.
 - `kizaras_oka` = `a Károli-szó más szót fordít (összesítő sor)` (en: `the Károli word translates a different word (summary row)`): Kizárási ok: a Károli-szó más szót fordít (összesítő sor). / Reason for exclusion: the Károli word translates a different word (summary row).
 - `kizaras_oka` = `a Septuaginta többlete, a héberben nincs seól` (en: `a Septuagint plus; sheol is absent from the Hebrew`): Kizárási ok: a Septuaginta többlete, a héberben nincs seól. / Reason for exclusion: a Septuagint plus; sheol is absent from the Hebrew.
+- `kizaras_oka` = `a Septuaginta többlete, a héberben nincs tehóm` (en: `a Septuagint plus; tehom is absent from the Hebrew`): Kizárási ok: a Septuaginta többlete, a héberben nincs tehóm. / Reason for exclusion: a Septuagint plus; tehom is absent from the Hebrew.
+- `kizaras_oka` = `a Septuaginta többlete, a héberben nincs tehóm (összesítő sor)` (en: `a Septuagint plus; tehom is absent from the Hebrew (summary row)`): Kizárási ok: a Septuaginta többlete, a héberben nincs tehóm (összesítő sor). / Reason for exclusion: a Septuagint plus; tehom is absent from the Hebrew (summary row).
 - `kizaras_oka` = `a Septuaginta többlete, az eredetiben nincs a szópár` (en: `a Septuagint plus; the word pair is absent from the original`): Kizárási ok: a Septuaginta többlete, az eredetiben nincs a szópár. / Reason for exclusion: a Septuagint plus; the word pair is absent from the original.
 - `kizaras_oka` = `a besorolás nincs rögzítve` (en: `classification not recorded`): Kizárási ok: a besorolás nincs rögzítve. / Reason for exclusion: classification not recorded.
 - `kizaras_oka` = `a fejezet más témája, nem a motívum` (en: `another theme of the chapter, not the motif`): Kizárási ok: a fejezet más témája, nem a motívum. / Reason for exclusion: another theme of the chapter, not the motif.
@@ -958,6 +961,7 @@ A kizárás oka szöveges besorolásban.
 - `kizaras_oka` = `a szó nem ebben a versben áll, hanem a tartomány másikában` (en: `the word is not in this verse but in another verse of the range`): Kizárási ok: a szó nem ebben a versben áll, hanem a tartomány másikában. / Reason for exclusion: the word is not in this verse but in another verse of the range.
 - `kizaras_oka` = `a szó áll, de általános használatban, a lánc nélkül (összesítő sor)` (en: `the word occurs, but in general usage, without the chain (summary row)`): Kizárási ok: a szó áll, de általános használatban, a lánc nélkül (összesítő sor). / Reason for exclusion: the word occurs, but in general usage, without the chain (summary row).
 - `kizaras_oka` = `a szócsalád más használata, nem a romlás szerkezete` (en: `other use of the word family, not the structure of corruption`): Kizárási ok: a szócsalád más használata, nem a romlás szerkezete. / Reason for exclusion: other use of the word family, not the structure of corruption.
+- `kizaras_oka` = `a szótár hivatkozása hibás, a versben a szó nem áll (összesítő sor)` (en: `faulty lexicon reference; the word does not occur in the verse (summary row)`): Kizárási ok: a szótár hivatkozása hibás, a versben a szó nem áll (összesítő sor). / Reason for exclusion: the lexicon reference is faulty; the word does not occur in the verse (summary row).
 - `kizaras_oka` = `a szótár idézi, de a Károli-versben a szó nem áll (összesítő sor)` (en: `cited by the lexicon, but the word is absent from the Károli verse (summary row)`): Kizárási ok: a szótár idézi, de a Károli-versben a szó nem áll (összesítő sor). / Reason for exclusion: cited by the lexicon, but the word is absent from the Károli verse (summary row).
 - `kizaras_oka` = `a tohu és bohu szópár nincs a versben` (en: `the word pair tohu and bohu is not in the verse`): Kizárási ok: a tohu és bohu szópár nincs a versben. / Reason for exclusion: the word pair tohu and bohu is not in the verse.
 - `kizaras_oka` = `a „vég” formulája, más kulcsszóval` (en: `the formula of "the end", with another key word`): Kizárási ok: a „vég” formulája, más kulcsszóval. / Reason for exclusion: the formula of "the end", with another key word.
@@ -1106,6 +1110,7 @@ A kapcsolat bizonyossága.
 *The certainty of the link.*
 
 - `bizonyossag` = `közepes` (en: `medium`): valószínű, de nem biztos kapcsolat / probable but not certain link
+- `bizonyossag` = `magas` (en: `high`): biztos kapcsolat / secure link
 
 ### `bizonyossag_en`
 
@@ -1135,7 +1140,9 @@ A forrás olvasói neve.
 *The reader-facing name of the source.*
 
 - `forras_megnevezes` = `Karoli_1908 (közkincs)` (en: `Karoli_1908 (public domain)`): A sor forrásának megnevezése: Karoli_1908 (közkincs). / Name of the source of the row: Karoli_1908 (public domain).
+- `forras_megnevezes` = `TAHOT (CC BY 4.0)` (en: `TAHOT (CC BY 4.0)`): A sor forrásának megnevezése: TAHOT (CC BY 4.0). / Name of the source of the row: TAHOT (CC BY 4.0).
 - `forras_megnevezes` = `a projekt saját mérése és naplója` (en: `the project's own measurement and log`): A sor forrásának megnevezése: a projekt saját mérése és naplója. / Name of the source of the row: the project's own measurement and log.
+- `forras_megnevezes` = `szerkesztői döntés` (en: `editorial decision`): A sor forrásának megnevezése: szerkesztői döntés. / Name of the source of the row: editorial decision.
 
 ### `forras_megnevezes_en`
 
@@ -1207,6 +1214,7 @@ A kapcsolat PaRDeS-szintje.
 
 *The PaRDeS level of the link.*
 
+- `pardes_szint` = `Peshat` (en: `Peshat`): a szó szerinti, történeti-nyelvtani jelentés szintje / the literal, historical-grammatical meaning
 - `pardes_szint` = `Remez` (en: `Remez`): az utalás szintje: kereszthivatkozás, párhuzam / the level of allusion: cross-reference, parallel
 
 ### `pardes_szint_en`
@@ -1222,6 +1230,7 @@ A motívumközi kapcsolat típusa.
 
 *The type of the link between motifs.*
 
+- `tipus` = `közös_igehely` (en: `shared passage`): a két motívum ugyanabban a versben áll, mindkettő saját szavával (mért közös vers) / both motifs occur in the same verse, each with its own word (a measured shared verse)
 - `tipus` = `szomszédos` (en: `adjacent`): a két motívum egy-egy előfordulása közel áll egymáshoz (mért távolsággal), de a közelség önmagában nem bizonyít szándékos utalást / one occurrence of each motif lie close together (with a measured distance), but proximity alone does not prove deliberate allusion
 
 ### `tipus_en`

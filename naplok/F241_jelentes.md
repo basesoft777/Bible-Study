@@ -20,10 +20,10 @@
 Az A szelet ága: `claude/f241a-kiadasi-ut`, az `origin/main` `a3405522`-ből.
 
 **A #820 N-tételei (bemenet, brief 6. pont).** A PR #820 (`claude/nervous-kare-9d2361`, nyitott, fej `e9e2a136`) `nyitott/uj/nervous-kare-9d2361.md` fájljában két tétel áll:
-- **N-F239a**: a 3. szakasz arány-mondata a legfeljebb 10-szeres arányra (`lapgen/megjelenites/md/kizart.py`, `konfig.KIZART_ATLAG_HATAR`) → F241.8.
-- **N-F239b**: az olvasói kapu a szakirodalmi mű eredeti angol címét `ANGOL`- és `MUNKASZO`-bukásnak olvassa (`olvasoi_kapu.py`) → F241.3.
+- **N260**: a 3. szakasz arány-mondata a legfeljebb 10-szeres arányra (`lapgen/megjelenites/md/kizart.py`, `konfig.KIZART_ATLAG_HATAR`) → F241.8.
+- **N261**: az olvasói kapu a szakirodalmi mű eredeti angol címét `ANGOL`- és `MUNKASZO`-bukásnak olvassa (`olvasoi_kapu.py`) → F241.3.
 
-**N-F239c még nincs fent.** A #820 U5-csomagja (az átadó `naplok/F239_atado_U4b.md` 2. (c) pontja szerint) a 3/b generált tételeit (M-CSERE, M-NYERS, M-RÁRAKÓDÁS …) mechanizmusonként egy N-tételbe gyűjti, a következő betűvel. Amikor megjelenik, az F241.8 bemenete; addig helyőrző.
+**N262 még nincs fent.** A #820 U5-csomagja (az átadó `naplok/F239_atado_U4b.md` 2. (c) pontja szerint) a 3/b generált tételeit (M-CSERE, M-NYERS, M-RÁRAKÓDÁS …) mechanizmusonként egy N-tételbe gyűjti, a következő betűvel. Amikor megjelenik, az F241.8 bemenete; addig helyőrző.
 
 **Függések** (`feladatok.py fuggesek`, a main `a3405522`-n): `KOR` nincs. `FUGGES 241 217`, `241 218` (kézi). A 241-et várja (levezetve): #7, #10, #75, #81, #86, #106, #123, #129, #133, #138, #153, #154, #156, #157, #205, #229, #231, #234, #236, #237. Kizárás (közös írt fájl): #7, #122, #123, #133, #153, #154, #157, #171, #205, #231 (`eszkozok/olvaso_szerver/teszt_olvasoi_merce.py`), #237 (`eszkozok/lapgen/`). A fejléc függései nem változtak.
 
@@ -82,7 +82,7 @@ A Workflow-fájlok (`.github/workflows/*.yml`) a `lexikon_general`-t név szerin
 
 *Proveniencia: `scope=futtat.py futas; teszt_generalt_nezetek.py; generalt_nezetek.py --ellenoriz; generalt_nezetek.py --gyoker <tmp> --id HAMART-001 | forras=a munkafa a commit előtt | ts=2026-11-23`.*
 
-## F241.3 — Lapszöveg-kapuk a modellre (N243 (3), HN-17, N-F239b)
+## F241.3 — Lapszöveg-kapuk a modellre (N243 (3), HN-17, N261)
 
 *Végrehajtó: `claude-opus-5-5` (kért: `opus`, egyezik) · 2026-11-23/24. A döntésfájlba beírva: D9 (2026-11-23, a GK-27 tárgya), D10–D12 (az integrátor éjjeli üzenete szerint, szó szerint).*
 
@@ -93,11 +93,11 @@ A Workflow-fájlok (`.github/workflows/*.yml`) a `lexikon_general`-t név szerin
 **Megvalósítás (technikai döntések, DT920).**
 - Új modul: `eszkozok/lapgen/lapszakasz.py` — a címsor szakaszazonosítója a lapmodell szerint: az azonosító a szakaszrendé (`szakaszok.py`), a cím a B66 `cim.<azonosító>` sora (alrész: `cim.elofordulasok.szoveg`); a régi generátor lapjainak csak ott létező szakasza (6/b. Alkalmazás) a `REGI_CIMEK` táblában. A szám és a „*(kézi)*” jelölés nem része a kulcsnak. Mind a 9 commitolt és a 2 új lap minden `##` címe és az igehely-szöveg alcíme azonosítóra képződik.
 - `olvasoi_kapu.py`: a `Sor` az `az`/`alaz` mezőt kapja (a `tagol` tölti); minden szakaszfüggő ellenőrzés az azonosítón dönt (IDEZET, KIVONAT_SZAM LXX-része, ZAROJEL, FUNKCIO_URES, KOLOFON, MEGHATAROZAS, a kizárt szakaszok, az Irodalom-kivételek, SZINT_ALATT, MINTA). A régi lapon a régi mérce megmarad (az Irodalom ANGOL- és DOI-kivétele továbbra is csak a régi, illetve csak az új szerkezeten él, mint eddig). `proza_1a.py`: az igehely-szöveg címét az azonosító adja.
-- **N-F239b:** a 12. Irodalom felsoroláselemében az `adat/vitatott_forrasok.tsv` műcíme (`*cím*`) és megjelenési adata bibliográfiai adat, nem olvasói szöveg (a forrás-tábla szerint, nem általános kivétel): az ANGOL, az ANGOL_SOR és a MUNKASZO nem méri; ugyanaz a szó a címen kívül, vagy a táblában nem szereplő címben továbbra is BUKÁS.
+- **N261:** a 12. Irodalom felsoroláselemében az `adat/vitatott_forrasok.tsv` műcíme (`*cím*`) és megjelenési adata bibliográfiai adat, nem olvasói szöveg (a forrás-tábla szerint, nem általános kivétel): az ANGOL, az ANGOL_SOR és a MUNKASZO nem méri; ugyanaz a szó a címen kívül, vagy a táblában nem szereplő címben továbbra is BUKÁS.
 
 **Regresszió** (a 9 commitolt lap + a 2 új lap, a módosítás előtt és után, minden találat és a `proza_1a` blokkjai): egyetlen eltérés, a várt: a HAMART-001 Carr-műcímének ANGOL_SOR-figyelmeztetése eltűnt (mindkét lapváltozaton). A most aktív ellenőrzések (IDEZET 49/20 blokk, LXX-összesítés, SZINT kulcsai) az új lapokon új találatot nem adnak.
 
-**Teszt.** `teszt_olvasoi_kapu.py` `ModellSzakasz` (4): azonosító régi és új címre; HN-17 (az 5. LXX összesítése mér, KIVONAT_SZAM jelez); IDEZET a „2.1.” blokkon (jó: 0, rossz: BUKÁS); N-F239b (táblabeli cím: 0 ANGOL/MUNKASZO; címen kívül és ismeretlen címben BUKÁS). A fogyasztók tesztjei: l. a commit üzenetét.
+**Teszt.** `teszt_olvasoi_kapu.py` `ModellSzakasz` (4): azonosító régi és új címre; HN-17 (az 5. LXX összesítése mér, KIVONAT_SZAM jelez); IDEZET a „2.1.” blokkon (jó: 0, rossz: BUKÁS); N261 (táblabeli cím: 0 ANGOL/MUNKASZO; címen kívül és ismeretlen címben BUKÁS). A fogyasztók tesztjei: l. a commit üzenetét.
 
 **A brief határán belül javítva (az F241.1 hibája, külön commit `57ba097f`).** A `lapgen/tesztek/teszt_szerkezet.py` három bukása (GK-01: `'lexikon/'` literál; GK-08a: szöveg-összefűzés és a Kolofon-modell bemeneti típusú mezője) az F241.1 óta: a `Frissesseg`/`Jovahagyas` a `lapgen/ertekek.py`-ba költözött (a bemenet re-exportálja), a kapu üzenete a `_KAPU_OK` táblából. `futtat.py szerkezet kolofon`: 34/34.
 
@@ -193,7 +193,7 @@ A Workflow-fájlok (`.github/workflows/*.yml`) a `lexikon_general`-t név szerin
 | 8 | D13 (d): a döntés „teljes könyvnév”, a megvalósítás a normalizáló tábla rövidítése („Sof 3:9”) (kicsi) | `lapgen/bemenet/konyvek.py:21-33` | **az integrátor döntése (D20):** a „Sof” helyes; nincs teendő |
 | 9 | A brief fejléce: `ag`/`pr` a #841-é; az `ir`-ből hiányzik a `licencek.tsv`, a `Konyv_normalizalo_tabla.tsv`, a `proza_1a.py`, a `muhely_allapot.py` és a két `naplok/F218_*` tábla (kicsi) | `F241_GENERATOR_UJ_C_BRIEF.md:11-16` | **az integrátor döntése (D20):** az `ir` bővül, a #841 írja (a fejlécet és a döntésfájlt a #841 ága írja, az A1 nem nyúl hozzájuk) |
 
-Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakaszának „a Workflow-fájlok csak a `general.py --cel lexikon`-t hívják” mondata pontatlan, a `.github` a `generalt_nezetek.py`-t hívja; az N-F239b a műcímet a sor szövegéből törli, így az Irodalom felsorolás-soraiban egyetlen sor-alapú ellenőrzés sem látja. Az ellenőr egy elrontott parancsával a repón kívül (`%TEMP%`) létrehozott egy ideiglenes fájlt; a session törölte.
+Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakaszának „a Workflow-fájlok csak a `general.py --cel lexikon`-t hívják” mondata pontatlan, a `.github` a `generalt_nezetek.py`-t hívja; az N261 a műcímet a sor szövegéből törli, így az Irodalom felsorolás-soraiban egyetlen sor-alapú ellenőrzés sem látja. Az ellenőr egy elrontott parancsával a repón kívül (`%TEMP%`) létrehozott egy ideiglenes fájlt; a session törölte.
 
 **Javítókör (egy):** a technikai pontok (1, 2, a 4. második fele, 6, 7) javítva, külön commitokban (`790d2abc`, `80278c3d`, `9d07dfdb`, `cffd117c`); a négy tartalmi pont (3, 5, 8, 9) az integrátor 2026-11-24-i döntése szerint (D20) nem az A1-ben, hanem a #841-ben hajtódik végre — az A1 a main lapjait nem változtatja (a commitolt lapok a régi generátorral készülnek, `ATALLT_MOTIVUMOK` üres). A 4. pont első fele (kapu az átállás jelzőjére) az F241.7 bemenete. Az ellenőrzés után: `teszt_olvasoi_kapu.py` 80/80; a lapgen-tesztek és a teljes `push_elott` eredménye a PR leírásában.
 

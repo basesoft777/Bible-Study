@@ -9,7 +9,7 @@ Modell-ellenőrzés: a session `claude-opus-5-5`, a brief `modell` mezője `opus
 | lépés | eredmény | hol |
 |---|---|---|
 | az integrátor javítási döntése | a `visszhang_megfelelok.tsv` 2Móz 15:8 lxx-sora: `kiejtes` „kümata” → „küma” (a κῦμα lemmáé); ugyanazzal a mechanizmussal a 15:5 „pontó” → „pontosz” (a tábla többi lxx-sora is a lemma kiejtését hordozza); az előnézeten az ATIRAS-bukás megszűnt | F239.22 |
-| N-tétel | N-F239b: az olvasói kapu a Bekken-könyv eredeti angol címét ANGOL- és MUNKASZO-bukásnak olvassa; a kapunak kivétel kell (a 218c-re) | `nyitott/uj/nervous-kare-9d2361.md`, F239.22 |
+| N-tétel | N261: az olvasói kapu a Bekken-könyv eredeti angol címét ANGOL- és MUNKASZO-bukásnak olvassa; a kapunak kivétel kell (a 218c-re) | `nyitott/uj/nervous-kare-9d2361.md`, F239.22 |
 | F1 | `proza_allitas.py TEREMT-001`: 78 gépi sor, **ELTÉR 8**, egyezik 70; 128 kézi K-tétel. A 8 ELTÉR-ből 7 a kinyerő hozzárendelési hibája (könyv nélküli versszám: „a 41:32-ben”; glossza idézetnek olvasva: „a tenger mélye”; résszám az összeshez mérve: 35, „két”; a mondat másik verséhez rendelt idézet: „mély vizek”, „minden mélységben”), **1 valódi**: a 79. sor „mélység, mely alant terül” idézete az 5Móz 33:13-ra nem szó szerinti (az 1Móz 49:25 szövege). Az E41 a CI-ben ezért piros. | `naplok/ALLITAS_TEREMT-001.md` |
 | F2 (független mérés, DT881) | három friss `allitas-ellenor` (Opus), szeletenként: **102 igazolt, 9 hamis, 16 vitatott, 1 nem eldönthető (0,8%)**; hamis: K2, K9, K19, K20, K36, K47, K69, K70, K99 | `naplok/ALLITAS_TEREMT-001_itelet.md`, F239.23 |
 | gépi kapuk az előnézeten | 1/a **43/43 kerek** + Funkció (`proza_1a.lap_meres(gyoker=<előnézet>)`); olvasói kapu **7 BUKÁS**, mind generált részben (a prózában 0; az U3b 8-ából az ATIRAS a kiejtés-javítással megszűnt); `ellenoriz.py` SÉRTÉS 0 (a 24. RENDBEN; a 25. a befagyasztott régi lapot méri, ott a TEREMT-001 41/41 nem arany — az új lapra a fenti 43/43 áll); próza-lefedettség üres (43/43 előfordulás, 1/1 motívumközi kapcsolat) | előnézet a repón kívül |
@@ -18,7 +18,7 @@ Modell-ellenőrzés: a session `claude-opus-5-5`, a brief `modell` mezője `opus
 | 3/b (az integrátor döntése) | minta-kapu 1 találat (generált); friss olvasó a teljes lapon **119 kérdés** (idegen 36, ismétlődő 25, érthetetlen 23, ellentmondás 23, tört 12); mechanizmusok: M-CSERE, M-NYERS, M-RÁRAKÓDÁS a lapon nyitott | ugyanott, F239.25 |
 | mérőtábla | `naplok/SZIVARGAS_TEREMT-001.tsv`: 21 sor (F1 1, F2 17, F3 3) | F239.25 |
 
-**Ismert, nem a próza hatáskörébe tartozó kapubukások** (generátor-szöveg, az U3b átadója szerint): ZAROJEL 663 (Thayer-zárójel), MINTA 1059 („jelölt”), MUNKASZO 1290 („teljesség-mérése”), MI_HANG 1312 („ellenőriztük”), LISTA_NEVELO 1324 („a lap elején áll”); ANGOL + MUNKASZO 1248 (a Bekken-cím, N-F239b).
+**Ismert, nem a próza hatáskörébe tartozó kapubukások** (generátor-szöveg, az U3b átadója szerint): ZAROJEL 663 (Thayer-zárójel), MINTA 1059 („jelölt”), MUNKASZO 1290 („teljesség-mérése”), MI_HANG 1312 („ellenőriztük”), LISTA_NEVELO 1324 („a lap elején áll”); ANGOL + MUNKASZO 1248 (a Bekken-cím, N261).
 
 **Nem javítottam, gazdát kér (az integrátornak):**
 - a CI két bukása a fejen: az F217 (`nyilt_mag_export.py` G07: az új zárt értékek — négy `kizaras_oka`, a `motivum_kapcsolatok.tsv` új sorának értékei — angol kódkönyv-címke nélkül), emiatt az E2–E37 nem fut; és az E41 (a 8 ELTÉR: 7 eszközhiba + 1 prózahiba);
@@ -42,7 +42,7 @@ Modell-ellenőrzés: a session `claude-opus-5-5`, a brief `modell` mezője `opus
 | mérőtábla | az U1b–U4 sora hiányzott | `naplok/F239_meres.md` +5 sor a commitokból; a keret- és tokenadat nem pótolható, jelölve | F239.31 |
 | `ir` lista, `kovetkezo` | a menet az `ir`-en kívül is írt | a brief fejléce a ténylegesen írt fájlokkal | F239.31 |
 
-**A független ellenőr többi ELTÉRÉS-e:** az 1Móz 7:11 „csak itt és a 8:2-ben” (`elofordulasok.tsv` kapcsolodás, F2 K99) és a Kivonat „95” száma (F2 K9/K70) prózai → U6. Az U1b sorrendje (dokumentált, integrátori döntés), az előnézet kerülőútja és az olvasói kapu generátor-bukásai (N-F239a, N-F239b, 218c) már gazdával állnak. Az `F239.11` kétszeres tételszáma történeti; nem írható át.
+**A független ellenőr többi ELTÉRÉS-e:** az 1Móz 7:11 „csak itt és a 8:2-ben” (`elofordulasok.tsv` kapcsolodás, F2 K99) és a Kivonat „95” száma (F2 K9/K70) prózai → U6. Az U1b sorrendje (dokumentált, integrátori döntés), az előnézet kerülőútja és az olvasói kapu generátor-bukásai (N260, N261, 218c) már gazdával állnak. Az `F239.11` kétszeres tételszáma történeti; nem írható át.
 
 **Az integrátor döntése (D1, `naplok/F239_dontesek.md`):** az U3b-ben megfogott pontossági hiba (2Móz 15:5 βυθός → πόντος) az S022 sor, új `hol` értékkel (`visszhang`); szabályhely: SEMA 2.72 és MUNKAMENET C-sz (F239.33). Gépi kapu az értékkészletet nem ellenőrzi.
 
@@ -54,7 +54,7 @@ Modell-ellenőrzés: a session `claude-opus-5-5`, a brief `modell` mezője `opus
 
 ### U6 — egy javítókör (2026-11-23, `claude-opus-5-5`)
 
-*A próza gazdája (kért: `opus`, egyezik), a teljes próza (négy rés, 43 × 1/a) újraolvasva (K1). Bemenet: a szerkesztő U5-döntései (`naplok/F239_dontesek.md` D2–D26), az U5-csomag (b) csoportja (F2: K2, K9, K19, K20, K36, K47, K69, K70, K99; az F1 79. sora; a független ellenőr két prózai eltérése). A (c) csoport (N-F239c) nem e kör része. A lekérdezések: `naplok/F239_U6_lekerdezesek.py`.*
+*A próza gazdája (kért: `opus`, egyezik), a teljes próza (négy rés, 43 × 1/a) újraolvasva (K1). Bemenet: a szerkesztő U5-döntései (`naplok/F239_dontesek.md` D2–D26), az U5-csomag (b) csoportja (F2: K2, K9, K19, K20, K36, K47, K69, K70, K99; az F1 79. sora; a független ellenőr két prózai eltérése). A (c) csoport (N262) nem e kör része. A lekérdezések: `naplok/F239_U6_lekerdezesek.py`.*
 
 **Hibahely-tábla.** A diff-kapu (brief 2. pont): a `motivumok/TEREMT-001.md` minden változott sora és az `adat/elofordulasok.tsv` négy változott sora az alábbi tételek egyikéhez tartozik; ezen kívül a forrásban nem változott sor (a NAPLÓ-sorok a menet bejegyzései).
 
@@ -157,7 +157,7 @@ Brief: `F239_TEREMT001_CIKK_BRIEF.md` · tartomány: `fe37880b13657b018e8505b56e
 | Adat: tanúsorok igehelye | ELTÉRÉS | `adat/visszhang_tanuk.tsv` (TEREMT-001, Jel 20:3, Hippolütosz-sor) | A sor idézett helyei között „Zsolt 117:24” áll; `lekerdez.py karoli "Zsolt 117:24"` → „Nincs Károli-szöveg ehhez”. Ez görög számozás (Károli: Zsolt 118:24). A `tanu_kinyer.py` új `ps` álneve a zsoltárhelyet számozás-átvezetés nélkül írja Károli-alakba, és a mondat az olvasói összefoglalóban is áll. Az Oikumeniosz-sor „Zsolt 28:7” helye ugyanezért kétes; ezt nem tudtam eldönteni. |
 | Adat: külső források tartalma | NEM ELLENŐRIZHETŐ | `adat/visszhang_tanuk.tsv`, `adat/vitatott_forrasok.tsv` | A HCF-, Chain Lineage-, OpenAlex- és Crossref-tartalmat a megengedett parancsokkal nem lehet lekérdezni. |
 | A1 memória és lekérdezés | OK | `motivumok/TEREMT-001.md:93, 101` | A Tiámat-rokonítás és a két olvasat `scope=manual … ellenőrzött szakirodalmi lekérdezés nélkül` jelöléssel áll. A számok proveniencia-sorral állnak; két pontatlanság külön sorban fent. |
-| A2 nyitott tételek | OK | `NYITOTT_FELADATOK.md:796`, `nyitott/uj/nervous-kare-9d2361.md` | N58 lezárása: a régi tanulmány az archívumban van ARCHÍV fejléccel, az új számok a scannel egyeznek. N-F239a valóban nyitott: `eszkozok/lapgen/megjelenites/md/kizart.py:122-124` ma is `ValueError`-t dob. N-F239b-t nem futtattam. |
+| A2 nyitott tételek | OK | `NYITOTT_FELADATOK.md:796`, `nyitott/uj/nervous-kare-9d2361.md` | N58 lezárása: a régi tanulmány az archívumban van ARCHÍV fejléccel, az új számok a scannel egyeznek. N260 valóban nyitott: `eszkozok/lapgen/megjelenites/md/kizart.py:122-124` ma is `ValueError`-t dob. N-F239b-t nem futtattam. |
 | A2 maradék hivatkozás | ELTÉRÉS | `Lezart_tematikus_tanulmanyok_index.md:24`, `NYITOTT_FELADATOK.md:1149` | `git grep "Tehom_tematikus" e1484e2d -- …` → mindkét sor a törölt `tematikus_lezart/Tehom_tematikus.md`-re mutat („42 sor” számmal). Az index a brief `ir` listáján áll, de a diff nem érinti. Az E27 nem futott. |
 | A3 tematikus és lexikai párhuzam | OK | `motivumok/TEREMT-001.md:17, 79, 140` | A tenger szörnyei, az Ézs 51:9 és a Jón 2:3 „más szavakkal” jelöléssel, saját helyként nem. Az Ez 31:15 kapcsolat lexikai együttállás (n=1, fent). |
 | A4 Remez és Sod | OK | `motivumok/TEREMT-001.md:79-87` | A Remez leíró, az eldöntetlen kérdést a Vitatott pontokra utalja. A Sod három állítása: a kívülről szabott határt a Peshat hordozza (73., 75. sor), a kulcs helyét a Remez (81. sor). Az „időre szól” (Jel 20:3) az értelmező résben csak a Sodban áll; az 1/a Jel 20:3 sora hordozza, és a vers szó szerinti idézete. |
@@ -166,10 +166,10 @@ Brief: `F239_TEREMT001_CIKK_BRIEF.md` · tartomány: `fe37880b13657b018e8505b56e
 | Elfogadás 1 (U1, tíz pont) | OK | `naplok/F239_U1_TEREMT-001.md` | Mind a tíz szakasz megvan (a 8. „KIHAGYVA”, a brief megengedi). A 28 háló-eltérés és a két LXX-többlet a `jeloltek.tsv`-ben döntéssel áll. |
 | Elfogadás 2 (határ a próza előtt) | OK | `naplok/F239_hatar.md`, `naplok/HATAR_TEREMT-001.md` | Négy kérdés és kizárások megvannak; a határ-ellenőr a `65753e88` állapoton futott, a próza (`48da20ca`) előtt. |
 | Brief U1b: sorrend | ELTÉRÉS | `naplok/F239_naplo.md:54, 59` | A brief szerint a visszhang 1–2 a próza előtt készül; a próza előbb készült. Dokumentált, az integrátor döntésével és célzott utóellenőrzéssel (U3b) kezelt. |
-| Elfogadás 3–4 (1/a arany, olvasói kapu) | ELTÉRÉS | `naplok/F239_atado_U3b.md:22`, `naplok/F239_atado_U3.md` | Az előnézet a head-en csak két nem commitolt kerülőúttal áll elő (N-F239a, a döntés-helyőrző cseréje). A menet saját mérése szerint az olvasói kapu 8 BUKÁS (cél: 0), mind generált részben. Az 1/a 43/43 állítást nem tudtam megismételni. Mindkettő nyitott tételként dokumentált. |
+| Elfogadás 3–4 (1/a arany, olvasói kapu) | ELTÉRÉS | `naplok/F239_atado_U3b.md:22`, `naplok/F239_atado_U3.md` | Az előnézet a head-en csak két nem commitolt kerülőúttal áll elő (N260, a döntés-helyőrző cseréje). A menet saját mérése szerint az olvasói kapu 8 BUKÁS (cél: 0), mind generált részben. Az 1/a 43/43 állítást nem tudtam megismételni. Mindkettő nyitott tételként dokumentált. |
 | Elfogadás 5 (mérés) | ELTÉRÉS | `naplok/F239_meres.md:7-9` | A tábla csak S0, U1 és U2 sort tartalmaz; U1b, U3 és U3b hiányzik. `naplok/SZIVARGAS_TEREMT-001.tsv` nem létezik, pedig az U3b pontossági hibát javított (2Móz 15:5 βυθός → πόντος). |
 | Elfogadás 7 (átadók, egy kéz) | OK | `naplok/F239_atado_U1.md` … `U3b.md` | Öt átadó megvan; a próza commitjai (F239.17, F239.20) Opus 5.5 társszerzővel. |
-| Döntésnapló | OK | `dontesek/uj/nervous-kare-9d2361.md:1-5` | DT-F239a–e helyőrzővel, PR-onkénti fájlban. A szerkesztő idézett szavait nem tudom igazolni. A lánc megnevezése a negatív kritériumban a 6-os sablon 0. pontja szerinti alak. |
+| Döntésnapló | OK | `dontesek/uj/nervous-kare-9d2361.md:1-5` | DT1011–e helyőrzővel, PR-onkénti fájlban. A szerkesztő idézett szavait nem tudom igazolni. A lánc megnevezése a negatív kritériumban a 6-os sablon 0. pontja szerinti alak. |
 | `ir` lista és fejléc | ELTÉRÉS | `F239_TEREMT001_CIKK_BRIEF.md:12, 14` | A diff az `ir` listán kívül ír: `adat/motivum_kapcsolatok.tsv`, `adat/nave_tema_hu.tsv`, `adat/olvasoi_nevtabla.tsv`, `adat/vitatott_forrasok.tsv`, `adat/elutasitasi_okok.tsv`, `konkordancia/BDB_rokon_irasok.tsv`, a két `eszkozok/visszhang/*.py`, `naplok/F123_teljesseg_TEREMT-001*.tsv`. A kódváltozások nem külön commitban állnak (F239.11, F239.15). A fejléc `kovetkezo` mezője a head-en még az U1-et nevezi következőnek. |
 | Lista 1: törölt és kiszűrt sorok | OK | – | `git diff --numstat base..head`. `elofordulasok.tsv` −42 / +43: 42 sor újraírva (`kapcsolodas`, `funkcio`, `karoli_szo`, proveniencia), a Jel 20:1-3 kettéválasztva. `jeloltek.tsv` −2 / +34: Jel 20:1-3 → két sor, 2Pét 2:4 írásjavítás, 27 Károli-blokk, 1 szótár, 2 LXX-többlet, 1 motívumközi. `res_forras.tsv` −8 / +6: hat sor átkötve, `alkalmazas` és `tanitoi` kivezetve (a HAMART-001 mintája). Megjegyzés: a Jób 41:32 sor lekérdezés-provenienciája `scope=manual` lett; a scan-proveniencia a `jeloltek.tsv`-ben megmaradt. |
 | Lista 2: kulcstartomány | OK | – | A 44 scan-vers mind beépített sorban áll; a megfelelő-tábla 35 LXX-, 44 Vulgata- és 8 Targum-sora lefedi a verseket (a Targum csak a Tórára, jelölve). |
@@ -183,7 +183,7 @@ Az ELTÉRÉS-ek súlyossági sorrendben:
 2. **Az E41 piros, 8 ELTÉR-sorral.** A forrás vagy az eszköz javítandó; a 79. sor idézete tartalmilag sem szó szerinti.
 3. **Nem létező igehely az olvasói tanúsorban.** A „Zsolt 117:24” görög számozás; a gyökérok a `ps` álnév számozás-átvezetés nélkül, így más zsoltárhely is érintett lehet.
 4. **Két kódváltozás teszt nélkül.** A Vulgata-átvezetés a Jób 41:1–9 és a Zsolt 147:1–9 kulcsán más vers szövegét adja.
-5. **Az előnézet csak nem commitolt kerülőúttal készül, az olvasói kapu 8 BUKÁS** (dokumentált: N-F239a, N-F239b).
+5. **Az előnézet csak nem commitolt kerülőúttal készül, az olvasói kapu 8 BUKÁS** (dokumentált: N260, N261).
 6. **Két adatállítás pontatlan:** az 1Móz 7:11 „csak itt és a 8:2-ben” mondata és a Kivonat „95” száma.
 7. **Két hivatkozás a törölt tanulmányfájlra mutat** (`Lezart_tematikus_tanulmanyok_index.md:24`, `NYITOTT_FELADATOK.md:1149`).
 8. **A mérőtábla hiányos** (U1b, U3, U3b), és a szivárgás-tábla nem készült el.
