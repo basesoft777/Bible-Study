@@ -113,6 +113,9 @@ DOMEN_KULCS = 'domen'
 LICENC_ROVID_SZOTAR = {'gorog': 'TBESG', 'heber': 'TBESH'}
 LICENC_TW = 'tW_szocikkek'
 
+# A Jelmagyarázat rövidítésfeloldásában a névtáblából (`irod_szotar`) jövő szótárak, sorrendben (O12, F241 D54)
+JM_SZOTARAK = ('konkordancia/TBESH.txt', 'konkordancia/TBESG.txt')
+
 # 4.8 (Nyelvi háttér), görög rész (a régi `_hivatkozas_szoveg`, `rokon_szavak_strongok`, `lxx_dontesek_index`): a
 # klasszikus nagyszótár kulcsa a hivatkozástáblában; a kiegészítő szótárak (a rokon szó csak az ezeken kívüli
 # szócikkel számít); az LXX-döntések közül a megjelenő bizonyosság és típus
@@ -135,15 +138,12 @@ NEM_QAL_TORZSEK = ("Pi'el", "Niph'al", "Hiph'il", "Hithpa'el", "Pu'al", "Hoph'al
 
 # 9. Hatástörténet (S7; a régi `blokk_visszhang`, `blokk_hatas_usz`, `blokk_hatas_tanuk`): a forrás-kulcsok a
 # visszhang-táblában; a LXX-alapvonal sávjai (DT-F178d: a láncon kívüli versek legalább 80%-ában ugyanaz a szócsalád:
-# szokásos fordítás; 40% alatt a láncban választott szó, kiemelt); a láncbeli jelentés szűrője (a TAHOT angol
-# tükörfordításának szótövei: négy betű, a töltelékszavak nélkül); a latin szócsalád (a lemma első öt betűje); a görög
+# szokásos fordítás; 40% alatt a láncban választott szó, kiemelt; a halmaz jelentésszűrő
+# nélküli, Z13 O100); a latin szócsalád (a lemma első öt betűje); a görög
 # alak augmentum előtti igekötői; a tanúk hagyományai a lap rendjében és a tanúk helyének PaRDeS-szintje.
 FORRAS_TARGUM, FORRAS_VULGATA, FORRAS_LXX = VISSZHANG_FORDITASOK
 ALAPVONAL_SZOKASOS = 0.80
 ALAPVONAL_RITKA = 0.40
-GLOSSZA_TO_HOSSZ = 4
-GLOSSZA_STOP = frozenset(('they', 'were', 'will', 'shall', 'have', 'that', 'with', 'from', 'your', 'them', 'their',
-                          'this', 'there', 'which', 'been', 'what', 'when', 'also', 'into', 'upon', 'unto'))
 LATIN_CSALAD_HOSSZ = 5
 GOROG_AUGMENTUM_ELOTAGOK = ('', 'δι', 'κατ', 'επ', 'απ', 'εξ', 'συν', 'προ')
 TANU_HAGYOMANYOK = ('gorog', 'latin', 'szir', 'rabbinikus')

@@ -23,7 +23,8 @@ from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 
 # --- hivatkozások a szövegben (a régi `hivatkozasok_a_szovegben`, a kiemelés mércéje) --------------------------------
-_KONYV_RE = re.compile(r'((?:[1-3])?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüűÁÉÍÓÖŐÚÜŰ]*)\s+$')
+# a könyvnév számelőtagja 1–5 (5Móz; Z13, O66): a számjegy utáni betűtől nem kezdődhet könyvnév
+_KONYV_RE = re.compile(r'((?<!\d)(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüűÁÉÍÓÖŐÚÜŰ]*)\s+$')
 _FV_RE = re.compile(r'(?<![\w:^])(\d+):(\d+)(?![\d])')
 _FOLYT_RE = re.compile(r'(?:\s*[-–]\s*\d+(?![\d:]))?\s*,\s*(\d+)(?![\d:\w])(?!\s+[A-ZÁÉÍÓÖŐÚÜŰ])')
 

@@ -233,30 +233,21 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
 
 
 def _versenkenti_bevezeto(ny, nyelv, v):
-    """A versenkénti pont összegző mondata: lelet (mely szavak jelentése egyértelmű a helyén), és ahol az elemszám
-    engedi, következtetés."""
-    vannak = [s for s in v.szavak if s.helyek]
-    if not vannak:
+    """A versenkénti pont olvasói mondata: csak a következtetés, a helyszintű számhoz igazodva; a szószintű lelet és
+    a „Következtetés:” újramondás elmarad (Z13, O75, O32; F241 D55). A helyszintű szám egyedül a szósorokban áll.
+    None: nincs mit következtetni (nincs hely, vagy kis az elemszám)."""
+    if not any(s.helyek for s in v.szavak):
         return ny.s('s4.p9.bevezeto.ures')
-    egy = [s for s in vannak if s.egy == s.helyek]
-    tobb = [s for s in vannak if s.egy < s.helyek]
-    if not tobb:
-        lelet = ny.s(ny.kulcs('s4.p9.lelet.mind', nyelv), n=v.hely_szam)
-    else:
-        kivetelek = tuple(ny.s('s4.p9.kivetel', szo=szo_nevelovel(ny, s.szo), helyek=s.nem_egy) for s in tobb)
-        if egy:
-            lelet = ny.s(ny.kulcs('s4.p9.lelet.vegyes', nyelv), egy=tuple(szo_nevelovel(ny, s.szo) for s in egy),
-                         tobb=kivetelek, n=len({hely for s in tobb for hely in s.nem_egy}), ossz=v.hely_szam)
-        else:
-            lelet = ny.s(ny.kulcs('s4.p9.lelet.egyik_sem', nyelv), tobb=kivetelek)
     if v.fok is None:
-        return lelet
-    return ny.s('s4.p9.kovetkeztetessel', lelet=lelet, kov=ny.s(ny.kulcs('s4.p9.kov', v.fok.value)))
+        return None
+    return ny.s(ny.kulcs('s4.p9.kov', v.fok.value))
 
 
 def _versenkent(iro, ny, szakasz, resz, keret):
     nyelv, v = resz.nyelv.value, resz.versenkent
-    K.olvasoi_bekezdes(iro, _versenkenti_bevezeto(ny, nyelv, v))
+    bevezeto = _versenkenti_bevezeto(ny, nyelv, v)
+    if bevezeto is not None:
+        K.olvasoi_bekezdes(iro, bevezeto)
     _bekezdes(iro, ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK),
                         cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)),
                         horgony=K.szakasz_horgony(keret, ELOFORDULASOK),

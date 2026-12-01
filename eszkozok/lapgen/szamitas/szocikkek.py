@@ -118,8 +118,8 @@ class DomenSor:
 @dataclasses.dataclass(frozen=True)
 class VersenkentiSzo:
     """A versenkénti jelentés pontjának egy sora: a szó helyei a nyelve szövetségében, és ebből hány helyen áll a
-    szótár egy jelentésében, hány helyen több lehetségesben, hány helyen nincs hozzárendelés. A `nem_egy` a nem egy
-    jelentésű helyek igehelye."""
+    szótár egy jelentésében, hány helyen több lehetségesben, hány helyen nincs hozzárendelés. A `nem_egy` a több
+    jelentésű helyek igehelye (a hozzárendelés nélküli hely nem kétértelmű; Z13, O76)."""
     szo: Szo
     helyek: int
     egy: int
@@ -394,8 +394,8 @@ def _versenkenti(f, nyelv, sajat):
             helyek += 1
             jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
-                nem_egy.append(sor.igehely)
-            elif len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
+                continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+            if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
                 tobb += 1
                 nem_egy.append(sor.igehely)
             else:
@@ -404,8 +404,11 @@ def _versenkenti(f, nyelv, sajat):
     hely_szam = len({sor.igehely for sor, _c in cellak if any(s in sajat for s in sor.strongok)})
     vannak = [s for s in szavak if s.helyek]
     kovetkeztetes = None
-    if vannak and max(s.helyek for s in vannak) > konfig.VERSENKENTI_KIS:
-        kovetkeztetes = fok(sum(s.egy for s in vannak) / sum(s.helyek for s in vannak))
+    # a következtetés a helyszintű számhoz igazodik: az egy és a több jelentésű helyek aránya, a hozzárendelés
+    # nélküliek nélkül (Z13, O75/O76; F241 D55)
+    hozzarendelt = sum(s.egy + s.tobb for s in vannak)
+    if vannak and hozzarendelt and max(s.helyek for s in vannak) > konfig.VERSENKENTI_KIS:
+        kovetkeztetes = fok(sum(s.egy for s in vannak) / hozzarendelt)
     return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes)
 
 

@@ -17,6 +17,7 @@ SZOCIKKEK, HATASTORTENET = 'szocikkek', 'hatastortenet'
 NEM_LISTAZOTT = (FEJ, TARTALOM)   # a Tartalomjegyzék önmagát és a lap elejét nem sorolja
 SZOTARI_PONTOK = 'jm.szotari_pontok'
 HATAS_KULCSOK = ('jm.t10',)       # a Hatástörténet sorszámát kérő sor(ok)
+SZOTAR_KULCSOK = ('jm.t15',)      # a szótárak nevét a névtáblából (`irod_szotar`) kérő sor(ok) (O12)
 
 # A Jelmagyarázat törzsének sorai a sablontábla kulcsaival, sorrendben; az üres karakterlánc üres sor.
 TORZS = (
@@ -171,6 +172,8 @@ def megjelenit_jelmagyarazat(iro, m, keret, forrasok):
             iro.sor(_szotari_pontok(keret))
         elif kulcs in HATAS_KULCSOK:
             iro.sor(ny.s(kulcs, hatas=keret.rend.sorszam(HATASTORTENET)))
+        elif kulcs in SZOTAR_KULCSOK:
+            iro.sor(ny.s(kulcs, szotarak=[ny.nev('irod_szotar', k) for k in konfig.JM_SZOTARAK]))
         else:
             iro.sor(ny.s(kulcs))
     iro.ures()

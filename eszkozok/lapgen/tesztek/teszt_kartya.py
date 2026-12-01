@@ -40,6 +40,13 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
                          [Igehely('1Móz 3:17'), Igehely('1Móz 3:23')])
 
+    def test_az_5moz_konyvnev_is_kiemelheto(self):
+        """O66 (Z13): a 4. és 5. számelőtagú könyvnév (5Móz) is könyvnév; a motívum helye kiemelt."""
+        j = _jelolt('1Móz 7:11; 5Móz 8:7; 4Móz 20:11')
+        K.kiemel(j, [], {'5Móz 8:7', '4Móz 20:11'}, _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
+                         [Igehely('5Móz 8:7'), Igehely('4Móz 20:11')])
+
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))

@@ -207,6 +207,19 @@ class Szakaszrend(unittest.TestCase):
             self.assertIn('olvasatát a %d. szakasz mutatja' % s9, szoveg)
             self.assertIn('licenc: minden jog fenntartva', szoveg)
 
+    def test_jelmagyarazat_szotarnevei_a_nevtablabol(self):
+        """O12 (F241 D54): a TBESH/TBESG feloldása a névtábla `irod_szotar` sora, nem saját szöveg; a régi hamis
+        „Tyndale …” alak nem áll a lapon."""
+        keret = _keret(None)
+        iro = Lapiro()
+        MD.megjelenit_jelmagyarazat(iro, SZ.Ures(), keret, fo._forrasok(keret.b, bemenet.b01_licencek(keret.b), ()))
+        szoveg = '\n'.join(s.szoveg for s in iro.kesz())
+        for kulcs in konfig.JM_SZOTARAK:
+            self.assertIn(keret.ny.nev('irod_szotar', kulcs)._nev, szoveg)
+        self.assertIn('TBESH (Translators Brief lexicon of Extended Strongs for Hebrew), TBESG (Translators Brief '
+                      'lexicon of Extended Strongs for Greek),', szoveg)
+        self.assertNotIn('Tyndale', szoveg)
+
 
 _CSEREK = (('kizart', 'szocikkek'), ('lxx', 'kereszthivatkozasok'), ('kapcsolatok', 'hatastortenet'))
 

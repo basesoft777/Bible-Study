@@ -12,6 +12,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet import kereszthiv as kh_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.nyelv import ok_cellaalakok
@@ -153,16 +154,23 @@ def _kozos(jeloltek):
 def _minosites(b, motivum, sorok, utalasok, osszes):
     """A Minősítés: a motívum két saját helyét összekötő utalások (a motívum sorainak rendjében, a TSK a forrás
     sorrendjében, utána a Károli), és a kereszthivatkozásból vizsgált helyek."""
-    halmaz = frozenset(sor.igehely for sor in sorok)
-    parok, latott = [], set()
+    # helyillesztés tartomány-átfedéssel (Z13, O91): a cél versei közül bármelyik a motívum helye (1Móz 49:22-26
+    # a motívum 1Móz 49:25-ét fedi); az érintett hely a motívum helye, nem a tartomány
+    versbol = {}
+    for sor in sorok:
+        for v in dontes_be.tartomany_versei(sor.igehely.kod):
+            versbol.setdefault(v, set()).add(sor.igehely)
+    parok, latott, erintett = [], set(), set()
     for sor in sorok:
         a = sor.igehely
         for u in utalasok.get(a, ()):
             kulcs = (a, u.cel, u.gyujtemeny, u.szavazat)
-            if u.cel in halmaz and u.cel != a and kulcs not in latott:
+            fedett = {h for v in dontes_be.tartomany_versei(u.cel.kod) for h in versbol.get(v, ())} - {a}
+            if fedett and kulcs not in latott:
                 latott.add(kulcs)
                 parok.append(MinPar(a, u.cel, u.gyujtemeny, u.szavazat))
-    erintett = frozenset(x for p in parok for x in (p.forras, p.cel))
+                erintett.add(a)
+                erintett.update(fedett)
     jeloltek_be = kh_be.kereszthiv_jeloltek(b, motivum)
     cella = ok_cellaalakok(b)
     rovid = motivum_be.rovid_jelentes(b)

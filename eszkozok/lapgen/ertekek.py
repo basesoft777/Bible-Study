@@ -124,6 +124,7 @@ class AjanlasFajta(enum.Enum):
     TSK_ALACSONY = 'tsk_alacsony'
     TSK_KAROLI = 'tsk_karoli'
     KAROLI = 'karoli'
+    NAPLO = 'naplo'                    # a motívum korábbi kereszthivatkozás-naplójának minősítése (O55)
 
 
 class MegerositesFok(enum.Enum):

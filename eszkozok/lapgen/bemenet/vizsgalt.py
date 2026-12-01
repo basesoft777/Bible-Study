@@ -113,7 +113,7 @@ def _strongok(fo, igehely):
 def _jeloles(b, fo, forras, konyvek, igehely):
     """(csoport, jelölés, jegyzet) a forrás-mező első részéből (a régi `jeloles_oka` ágai, a lapon előforduló
     fajtákra). Ismeretlen fajta BemenetHiba: a lap nem találgat."""
-    if fo.startswith(kh._ELOTAG_TSK_KAROLI) or fo.startswith(kh._ELOTAG_TSK) or fo.startswith(kh._ELOTAG_KAROLI):
+    if kh.ajanlasbol(fo):
         a = kh._ajanlas(fo, konyvek)
         csoport = VizsgaltCsoport.TSK if a.fajta in (AjanlasFajta.TSK, AjanlasFajta.TSK_ALACSONY) \
             else VizsgaltCsoport.KAROLI
@@ -143,7 +143,7 @@ def _jeloles(b, fo, forras, konyvek, igehely):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.SZOPAR, strongok=_strongok(fo, igehely)), None
     if _TEMATIKUS_RX.match(fo):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TEMATIKUS), None
-    if fo.startswith('napló:') or (not fo and 'napló:' in forras):
+    if kh.naplobol(fo, forras):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.NAPLO), None
     if fo.startswith('négyforrásos audit'):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.AUDIT), Jegyzet(VizsgaltJegyzetFajta.NAPLO)
