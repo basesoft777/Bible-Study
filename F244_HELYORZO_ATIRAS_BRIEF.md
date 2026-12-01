@@ -8,6 +8,8 @@ munka: folyamat
 modell: sonnet
 sav: SYSTEMS
 allapot: lezarva
+pr: 967
+lezarva_osszegzes: "A számkiosztó táblába írja a helyőrző → végleges szám párt; a push előtti kapu az ágon átírja a kiosztott helyőrzőt; az E26 megnevezi a végleges számot (1036 pár, 925 helyőrző)."
 ag: claude/helyorzo-atiras
 alap: 14b60828
 merce_vakfolt: a gépi átírás nem veszi észre, ha a helyőrző szövege olyan hivatkozásban áll, amelyet nem a számkiosztó vitt át
