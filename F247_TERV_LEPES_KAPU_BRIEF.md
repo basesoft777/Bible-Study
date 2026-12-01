@@ -7,13 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: origin/main
 ag: claude/tervlepes-kapu-e963b5
 merce_vakfolt: a kapu azt védi, hogy a táblában álló lépés nem tűnik el és a lezárt szálon nincs nyitott; azt nem, hogy egy lépés egyáltalán bekerül a táblába (aki új lépést nem vesz fel, azt nem fogja meg)
 szerkeszto_szava: „csináljunk kaput” (2026-12-01, chat; az integrátor javaslatára: „a terv egy pontja menet közben kiesett … gépi kapu fogja meg”)
 ad: a futó szálak terv- és záró-lista-lépései a repóban állnak adatként (`adat/terv_lepesek.tsv`); a mainhez képest törölt lépés, a döntés nélküli `elvetve` és a lezárt szál nyitott lépése a CI-n és a push előtti kapun bukik
-kovetkezo: Te: a PR áttekintése, a merge-kérés az integrátornak
+kovetkezo: "lezárva: a PR #961 mergelve (2026-12-01, gépi lezárás: eszkozok/brief_lezaras.py)"
 olvas: [adat/kapu_modok.tsv]
 ir: [adat/terv_lepesek.tsv, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/futtat.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py, adat/SEMA.md, naplok/F247_jelentes.md]
 fugg: []
