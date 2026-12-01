@@ -2842,6 +2842,25 @@ jelölőt kap; a jelölt kapcsolónak a táblában kell állnia ugyanazzal a mó
 érvénytelen mód, üres `meddig` / `szerkeszto_szava` / `datum` és kétszer álló kapcsoló HIBA. A nyersjel- és a
 motívum-azonosító kapu munka/kiadás módja nem ebből jön (futási paraméter: `general.py --mod`), egyelőre nincs a táblában.
 
+### 2.79 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
+
+Gépi tábla: a `eszkozok/szamkiosztas.py` (a main-en, a `feladatok.yml` Action-ben) minden kiosztott `DT-F…` / `N-F…` / `D-F…` párt ide
+is felír, hozzáfűzéssel. A párosítás addig csak a számkiosztó commit üzenetében élt; innen olvassa az ágon a `eszkozok/helyorzo_atiras.py`
+(a már kiosztott helyőrzőre mutató hivatkozás átírása) és az E26 (hibaüzenete a végleges számot nevezi meg). A táblát **kézzel nem
+szerkesztjük**; az egyszeri visszamenőleges feltöltés: `python eszkozok/szamkiosztas.py --naplo-feltolt` (a git log összes számkiosztó
+commitjából). A tábla a számkiosztás és az E26 kizárt fájlja: sem a csere, sem a hivatkozás-vizsgálat nem látja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `helyorzo` | a helyőrző (`DT-F141a`, `N-F081c`, `D-F30`) |
+| `vegleges` | a kiosztott végleges szám (`DT996`, `N256`, `D12`) |
+| `datum` | a kiosztás napja (`ÉÉÉÉ-HH-NN`) |
+| `forras` | `git:<sha8>` (visszamenőleges sor: a számkiosztó commit) · `szamkiosztas.py` (élő kiosztás) |
+
+**Kulcs:** nincs egyedi kulcs: a helyőrző neve **újrahasználódik** (`DT-F141a`, `DT-F0a` sok számot kapott), ezért egy helyőrzőhöz több sor
+tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) helyőrzőt írja át, a többértelműt jelenti. Az azonos (helyőrző, végleges)
+pár nem kerül be kétszer.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

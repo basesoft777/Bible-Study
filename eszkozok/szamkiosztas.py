@@ -46,6 +46,7 @@ cserelodjenek.
 """
 
 import argparse
+import datetime
 import os
 import re
 import subprocess
@@ -97,7 +98,10 @@ KIHAGY_JELOLES = 'szamkiosztas-kihagy'
 # igy nem ir at tobb szaz sort tomegesen). A fajl torlese (vagy egy sor
 # torlese) a kovetkezo futasra kiosztja a szamot. Egy sor = egy helyorzo.
 OROKLOTT_FAJL = 'eszkozok/szamkiosztas_oroklott.txt'
+NAPLO_FAJL = 'adat/szamkiosztas_naplo.tsv'
+NAPLO_FEJLEC = 'helyorzo	vegleges	datum	forras'
 KIZART = {
+    NAPLO_FAJL,     # F244: a tabla a helyorzot es a veglegeset egymas mellett tartalmazza, nem cserelheto
     'F30_SZAMOZAS_BRIEF.md',
     'eszkozok/szamkiosztas.py',
     'eszkozok/ellenorzes/szabalyok.py',
@@ -296,6 +300,57 @@ def alkalmaz(gyoker, hozzarendeles, ir):
     return eredmeny
 
 
+def naplo_sorok(gyoker=ROOT):
+    """A tabla adatsorai: [(helyorzo, vegleges, datum, forras)]. Hianyzo tabla: ures lista."""
+    ut = os.path.join(gyoker, *NAPLO_FAJL.split('/'))
+    if not os.path.exists(ut):
+        return []
+    sorok = _olvas(ut).splitlines()
+    return [tuple(s.split('\t')) for s in sorok[1:] if s.strip() and len(s.split('\t')) == 4]
+
+
+def naplo_hozzaad(gyoker, hozzarendeles, datum, forras='szamkiosztas.py'):
+    """F244: a helyorzo -> vegleges parok hozzairasa a tablahoz (idempotens: a mar szereplo par nem kerul be ketszer).
+    Visszaad: az ujonnan irt sorok szama. A fajl hianyakor a fejleccel jon letre."""
+    ut = os.path.join(gyoker, *NAPLO_FAJL.split('/'))
+    letezo = {(h, v) for h, v, _d, _f in naplo_sorok(gyoker)}
+    uj = [(h, v) for h, v in hozzarendeles.items() if (h, v) not in letezo]
+    if not uj:
+        return 0
+    szoveg = _olvas(ut) if os.path.exists(ut) else NAPLO_FEJLEC + '\n'
+    if not szoveg.endswith('\n'):
+        szoveg += '\n'
+    szoveg += ''.join('%s\t%s\t%s\t%s\n' % (h, v, datum, forras) for h, v in uj)
+    with open(ut, 'wb') as fh:
+        fh.write(szoveg.encode('utf-8'))
+    return len(uj)
+
+
+_NAPLO_UZENET = re.compile(r'^szamkiosztas:\s*(.+)$')
+_NAPLO_PAR = re.compile(r'^((?:DT|N|D)-F\d+[a-z]*)\s*→\s*((?:DT|N|D)\d+)$')
+
+
+def naplo_visszamenoleges(gyoker=ROOT):
+    """F244: a tabla egyszeri feltoltese a git log szamkiosztas-commitjaibol (a commit-uzenet `A → B, C → D`
+    alakjabol). Visszaad: [(helyorzo, vegleges, datum, forras)] a tortenelmi sorrendben."""
+    ki = subprocess.check_output(
+        ['git', 'log', '--reverse', '--format=%H%x09%cs%x09%s', '--grep=^szamkiosztas:'],
+        cwd=gyoker).decode('utf-8')
+    sorok = []
+    for sor in ki.splitlines():
+        reszek = sor.split('\t', 2)
+        if len(reszek) != 3:
+            continue
+        m = _NAPLO_UZENET.match(reszek[2])
+        if not m:
+            continue
+        for par in m.group(1).split(', '):
+            pm = _NAPLO_PAR.match(par.strip())
+            if pm:
+                sorok.append((pm.group(1), pm.group(2), reszek[1], 'git:' + reszek[0][:8]))
+    return sorok
+
+
 def uzenet(hozzarendeles):
     return 'szamkiosztas: ' + ', '.join('%s → %s' % (h, v) for h, v in hozzarendeles.items())
 
@@ -303,12 +358,22 @@ def uzenet(hozzarendeles):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
     g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument('--naplo-feltolt', action='store_true',
+                   help='egyszeri (F244): a %s feltoltese a git log szamkiosztas-commitjaibol' % NAPLO_FAJL)
     g.add_argument('--proba', action='store_true', help='csak kiirja, mit cserelne')
     g.add_argument('--ir', action='store_true', help='kiosztja a szamokat es irja a fajlokat')
     ap.add_argument('--gyoker', default=ROOT, help='a repo gyokere (alapertelmezes: ez a repo)')
     ap.add_argument('--uzenet-fajl', default=None,
                     help='--ir modban ide irja a commit-uzenetet (UTF-8), ha tortent csere')
     a = ap.parse_args()
+
+    if a.naplo_feltolt:
+        sorok = naplo_visszamenoleges(a.gyoker)
+        ut = os.path.join(a.gyoker, *NAPLO_FAJL.split('/'))
+        with open(ut, 'wb') as fh:
+            fh.write((NAPLO_FEJLEC + '\n' + ''.join('\t'.join(x) + '\n' for x in sorok)).encode('utf-8'))
+        print('%s: %d par (%d helyorzo)' % (NAPLO_FAJL, len(sorok), len({x[0] for x in sorok})))
+        return 0
 
     utkozesek = uj_fajl_utkozesek(a.gyoker)
     if utkozesek:
@@ -335,6 +400,9 @@ def main():
     for h, v in hozzarendeles.items():
         print('  %s → %s' % (h, v))
     eredmeny = alkalmaz(a.gyoker, hozzarendeles, ir=a.ir)
+    if a.ir:
+        db = naplo_hozzaad(a.gyoker, hozzarendeles, datetime.date.today().isoformat())
+        print('%s: %d uj par' % (NAPLO_FAJL, db))
     print('%s %d fajlt, osszesen %d cserevel:' %
           ('Erintene' if a.proba else 'Erintett', len(eredmeny), sum(eredmeny.values())))
     for f, db in sorted(eredmeny.items()):
