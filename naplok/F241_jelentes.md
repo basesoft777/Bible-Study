@@ -303,3 +303,18 @@ Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakas
 **Talált, nem e tételből:** a HAMART-001 és az ISTENTISZT-001 új generátoros lapja a kiadott laphoz képest a 218c PR1-e előtt is visszaesést mutat: HAMART-001 MINTA BUKÁS 0 → 1, MI_HANG BUKÁS 0 → 2; ISTENTISZT-001 ANGOL_SOR FIGY 1 → 2 (a #919 előtti main lapjain mérve ugyanígy). A záró listára.
 
 **Modell.** `claude-opus-5-5` (kért: Opus).
+
+## F241.5c — 3. gyökér, PR3 (#966): független ellenőrzés és javítókör (2026-12-01)
+
+**Lelet: a `fuggetlen-ellenor` (Fable 5.2, `9537fabc..17ce61a9`, teljes szint) 4 ELTÉRÉST adott; mind a négy javítva egy körben.** A jóváhagyott P1–P5 szövegek és a D50 betűre egyeznek, a TSV-k épek (törölt adatsor 0, új 4), a D49 számcseréje a 428158b1 szerint helyes, a CI zöld; a lapon az öt új szöveg megvan, a régiek 0 találat.
+
+| ELTÉRÉS | javítás |
+|---|---|
+| SEMA 2.57: a `mu` „a forrás alakjában”, a P5 magyar címet ír | a SEMA 2.57 `mu` sora: szerkesztői döntéssel olvasói alak is állhat (D44 (2)), a proveniencia és az `ellenorzes` ekkor a forrás alakjára szól |
+| a `terv_lepesek.tsv` P2 `kesz` bizonyítéka ágnév | a hivatkozás „PR3 #966”; a `kesz` a merge-dzsel igaz |
+| SEMA 2.74: a B76 „csak a belső szóban tér el”, a D50 igecsere | a 2.74 `olvasoi_indoklas` sora: a `dontes_ref` döntése szerinti szócsere is (D50) |
+| a brief `ir` listájából öt adatfájl hiányzott | felvéve: `elutasitasi_okok`, `motivum_kapcsolatok`, `olvasoi_indoklasok`, `terv_lepesek`, `visszhang_tanuk` |
+
+Megjegyzés (nem ELTÉRÉS, a szerkesztőhöz az integrátoron át): a P1 jóváhagyott szövegében „többször hozza a szót” áll, a D50 indoka szerint a görög fordítás nem „hozza” a szót; a `visszhang_tanuk.tsv`-ben a Jeromos más műcímei angolul maradtak (pl. 17. sor).
+
+**Modell.** `claude-opus-5-5` (kért: Opus); az ellenőr `claude-fable-5-2`.
