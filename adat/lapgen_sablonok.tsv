@@ -454,7 +454,7 @@ s4.p2.jel.nincs_karoli	 *(a Károli-fordításban nincs ilyen vers; a hivatkozá
 s4.p2.jel.kiejtes	 ({kiejtes})	kiejtes:lathato	4.2	kiejtes_potol (a kiejtés-szabály)	-
 s4.p2.jel.csonk	 …	-	4.2	_elso_tagmondat (csonkit_jel)	-
 s4.p2.jel.csonk.tapadt	…	-	4.2	_elso_tagmondat	-
-s4.p2.jel.felulvizsgalat	 *(a magyar fordítás ellenőrzésre szorul)*	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.jel.felulvizsgalat	 *(a magyar fordítás itt még nem végleges)*	-	4.2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13, talált hiba)
 s4.p2.glossza.kihagyas	{elotte} {utana}	elotte:lathato, utana:lathato	4.2	olvasoi_glossza (a héber kifejezés utáni zárójeles magyarázat kihagyása; az 5. ellenőrzés E2 tétele)	-
 s4.p2.glossza.csonk	{glossza}…	glossza:lathato	4.2	olvasoi_glossza (a 70 karakteres csonkolás; az 5. ellenőrzés E2 tétele)	-
 s4.p2.szocikk.1	első szócikk	-	4.2	_szocikk_olvasoi_nev	-
@@ -734,8 +734,8 @@ s9.lxx.nincs_szo	{n} versben nincs megfelelő szó	n:szam	9	_visszhang_mondat_lx
 s9.lxx.hianyzo.egy	egy vershez itt nincs ellenőrzött adat	-	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.lxx.hianyzo	{n} vershez itt nincs ellenőrzött adat	n:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.lxx.nem_merheto	Septuaginta: a héber szó az összevetett verseken kívül nem fordul elő, így nem ítélhető meg, hogy ez-e a szokásos fordítása.	-	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s9.lxx.szokasos	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szó szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	nn:szam, x:szam, p:szam	9	_alapvonal_mondat	-
-s9.lxx.szokasos.szocsalad	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szócsalád szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	nn:szam, x:szam, p:szam	9	_alapvonal_mondat	-
+s9.lxx.szokasos	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll; ez a szokásos fordítás, ezért önmagában nem lelet.	nn:szam, x:szam, p:szam	9	integrátori jóváhagyás 2026-12-01, a jóváhagyott átírásból kimaradt sor	szerkesztői döntés (az integrátor, 2026-12-01; Z13, talált hiba)
+s9.lxx.szokasos.szocsalad	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szócsalád szerepel; ez a szokásos fordítás, ezért önmagában nem lelet.	nn:szam, x:szam, p:szam	9	integrátori jóváhagyás 2026-12-01, a jóváhagyott átírásból kimaradt sor	szerkesztői döntés (az integrátor, 2026-12-01; Z13, talált hiba)
 s9.lxx.gyakori	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll; gyakori, de nem kizárólagos fordítás.	nn:szam, x:szam, p:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.lxx.gyakori.szocsalad	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szócsalád szerepel; gyakori, de nem kizárólagos fordítás.	nn:szam, x:szam, p:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.lxx.ritka	**Septuaginta: az összevetett verseken kívüli {nn} versből csak {x} versben ({p}%) áll ez a szó; itt tehát a máshol szokásostól eltérő szóválasztás figyelhető meg.**	nn:szam, x:szam, p:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)

@@ -249,7 +249,7 @@ class ElavultThayer(unittest.TestCase):
         iro = Lapiro()
         iro.sor(*md_kartya.darabok(self.ny, darabok, None))
         sor = iro.kesz()[0]
-        self.assertEqual(sor.szoveg, 'régi szöveg *(a magyar fordítás ellenőrzésre szorul)*')   # s4.p2.jel.felulvizsgalat
+        self.assertEqual(sor.szoveg, 'régi szöveg *(a magyar fordítás itt még nem végleges)*')   # s4.p2.jel.felulvizsgalat
         self.assertEqual([f for _k, _v, f in sor.tartomanyok], [Fajta.IDEZET, Fajta.SABLON])
         gl = KL.Glossza((self.b.forrasszoveg('B14', 'forditas_hu', 'régi', Strong('G2532')),), False, True)
         iro = Lapiro()
