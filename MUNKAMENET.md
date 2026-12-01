@@ -330,21 +330,18 @@ tartalom nem vethető el.
    - **Eszkaláció.** Ha az ellenőr könnyített szinten tartalmi réteget vagy olvasói kimenetet talál, a teljes listára vált, és ezt a jelentésben egy önálló, sor eleji sor gépileg jelzi (`SZINT-ESZKALÁCIÓ: konnyitett → teljes`), bárhol a jelentésben. A `/elteres` a javítókör-korlátot a levezetett szint és az eszkaláció nagyobbikából veszi (K = 2); gépi olvasás: `python eszkozok/feladatok.py szint <nn> --jelentes <fájl>`.
    - **A formai tétel nem nyit új kört.** Akkor nincs újraellenőrzés, ha egy javítókör minden tétele `mechanikus` és formai: CI-szabály szerinti formai hiba, amelyet az előjavító javított, vagy amelyet a CI zöldje igazol. Ilyenkor a zöld CI zárja a kört, és a körszámláló nem nő. Tartalmi vagy adatot érintő tétel mindig újraellenőrzést kap.
 3. **Lassú tesztek csak érintettség esetén (T4).** Futtatás: `python eszkozok/teszt_futtat.py --diff origin/main`. A lassú olvasó-szerver tesztek (`teszt_arculat.py`, `teszt_szintek.py`) csak akkor futnak, ha a diff a lefedett fájljaikat érinti; a lista egy helyen áll: `eszkozok/teszt_futtat.py` `LASSU_LEFEDETT` (az olvasó-szerver és importfüggései, köztük az `eszkozok/olvaso_pilot/`; a `teszt_szintek`-nél az `adat/` és a `konkordancia/` is). A CI ezeket a teszteket nem futtatja, ezért ha a diff érinti őket, helyben kötelező futtatni; ha nem érinti, a futás kiírja, melyik tesztet nem futtatta, és miért. A szabály a végrehajtóra és a független ellenőrre is vonatkozik.
-   - **3a. A független ellenőr a generált kimenetet nem olvassa (DT742).** A hatóköre a kód-, adat- és szabályváltozás; a generált lapot (`lexikon/*_TUDOMANYOS.md`, `*_TORZSCIKK.md`, `*_KIZARASOK.md`, `nyilt_mag/`, `generalt*/`, `# GENERÁLT` fejlécű fájl) a CI kapui (E28, E29, olvasói kapuk) és a lektor fedik le; az ellenőr csak a generátor lefutását és a kapuk zöldjét nézi, kódváltozásnál a lap érintett blokkját célzottan. A szabály helye: `.claude/agents/fuggetlen-ellenor.md` „Hatókör”.
+   - **3a.** A független ellenőr a generált kimenetet nem olvassa (DT742); hatókör és kivétel: `.claude/agents/fuggetlen-ellenor.md` „Hatókör”.
 4. **Egyszerre egy helyi teljes ellenőrzés (zár).** Az `eszkozok/ellenorzes/futtat.py` és az `eszkozok/teszt_futtat.py` helyi futása közös fájlzárat vesz (`~/.pardes/ellenorzes.zar`, a worktree-k között közös); foglalt zárnál vár, a halott vagy 120 percnél régebbi zárat átveszi (DT723). A részletek egy helyen: `futtat.py` `HelyiZar`.
 5. **A gép sora a nehéz futásokra.** A lapgen-futás és a teljes push előtti kapu a gép közös FIFO-sorában fut (`eszkozok/gepsor.py`, `~/.pardes/gepsor/`); kézi „szabad” jelre nem kell várni. A teljes `push_elott.py` magától beáll; a lapgen tesztjei és minden más kézi lapgen-futás így: `python eszkozok/gepsor.py futtat --leiras "<mi fut>" -- python eszkozok/lapgen/tesztek/futtat.py`. Diagnosztika és mérés `futtat --hatul`-lal: csak akkor indul, ha senki nem vár. Ki fut, ki vár: `python eszkozok/gepsor.py allapot`. A sor a halott folyamat helyét felszabadítja, élőt soha nem töröl, más folyamatot nem állít le. A sort mindig a zár előtt veszed, soha nem a zár alatt.
+6. **`/code-review high` a nehéz kör PR-ján (F251).** A `fuggetlen-ellenor` előtt fut; minden lelet javítva vagy egy sor indokkal elvetve, és a jelentésben az ellenőri szakasz előtt „Code-review” szakasz áll (gépi: `feladatok.py ellenoriz`, a 251-es feladattól).
 
 ## Generátor-tények
 
 - Az új lapgenerátor (`eszkozok/lapgen/`) gazdája induláskor a `python eszkozok/lapgen_terkep.py` kimenetét
   (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan.
-- `ELESITHETO = {naplo, index, nyitott, lexikon, torzscikk}` — ez az öt
-  `general.py --cel` érték írható közvetlenül éles fájlba (`--ir`).
-- A `naplok` és a `study` cél **nem élesíthető** ebben a fázisban — csak a
-  `--kimenet` könyvtár alá termel próbát, `--ellenoriz`-nél PIROS marad.
-- A ⭐ 3+ küszöb-számítás a `general.py`-ban él (`fo_elofordulas_csoportok()`
-  + `render_naplo_kuszob()`), nem a `gate.py`-ban és nem a `lekerdez.py`-ban.
-  A küszöb-összevetést és a kilépési kódot a `kuszob.py` adja (F8.4).
+- A kódot az `Explore` alágenssel olvassa, pontos kérdéssel (melyik függvény, melyik kulcs, melyik lapszakasz); a teljes
+  fájlt csak a szerkesztendő részre nyitja meg (F251).
+- A régi `general.py` tényei (élesíthető célok, a ⭐ 3+ küszöb helye): `CSAPDAK.md` „A régi generátor tényei”.
 
 ## C) szakasz — a lexikon-generálás tényleges hatóköre
 

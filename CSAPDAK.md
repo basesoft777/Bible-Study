@@ -138,3 +138,13 @@ fontosabb: a fájlba írt üzenet szem előtt van íráskor, tehát az ékezetek
 múlik a gépelési kényelmen. Az ékezetlen üzenet ugyanis nem kozmetikai kérdés — kiüti a
 `GitHub_feltoltesi_workflow.md`-ben rögzített célt, a `git log --grep` tartalmi
 kereshetőségét: a `--grep="betöltés"` nem találja meg a „betoltes"-t.
+
+## A régi generátor tényei (`general.py`)
+
+*Áthelyezve a `MUNKAMENET.md` „Generátor-tények” szakaszából (F251, DT944 ellentételezés); az `ELESITHETO` listája a kód szerint javítva.*
+
+- `ELESITHETO = {naplo, index, nyitott, lexikon, lexikon_regi, torzscikk}` (`eszkozok/general.py`): ezek a `general.py --cel`
+  értékek írhatók közvetlenül éles fájlba (`--ir`).
+- A `naplok` és a `study` cél **nem élesíthető**: csak a `--kimenet` könyvtár alá termel próbát, `--ellenoriz`-nél PIROS marad.
+- A ⭐ 3+ küszöb-számítás a `general.py`-ban él (`fo_elofordulas_csoportok()` + `render_naplo_kuszob()`), nem a `gate.py`-ban
+  és nem a `lekerdez.py`-ban. A küszöb-összevetést és a kilépési kódot a `kuszob.py` adja (F8.4).

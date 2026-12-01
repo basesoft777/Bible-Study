@@ -543,6 +543,35 @@ def szerkeszto_szava_naplohibak(b, gyoker=REPO):
     return hibak
 
 
+# F251 (IRANY negyedik kivétel; a szerkesztő, 2026-12-01: „de ezeket a folyamatainba épitsük be”): a nehéz kör (`teljes` szint)
+# PR-ján a független ellenőr előtt `/code-review high` fut; a jelentésben a független ellenőrzés szakasza előtt egy
+# „Code-review” szakasz áll (a leletek sorsa: javítva / elvetve egy sor indokkal). A 251-es feladattól mért.
+CODE_REVIEW_KUSZOB = 251
+CODE_REVIEW_FEJ = re.compile(r'^#{2,4} .*Code-review', re.MULTILINE)
+FUGGETLEN_FEJ = re.compile(r'^#{2,4} .*Független ellenőrzés', re.MULTILINE)
+
+
+def code_review_hibak(b, gyoker=REPO):
+    """A `teljes` szintű, 251-es vagy újabb feladat jelentésében a független ellenőrzés szakasza előtt áll-e „Code-review”
+    szakasz (F251). Csak akkor mér, ha a jelentésben már van független ellenőrzés (a félkész jelentés nem bukik)."""
+    if b.szam is None or b.szam < CODE_REVIEW_KUSZOB or ellenorzesi_szint(b)[0] != 'teljes':
+        return []
+    jel = os.path.join(gyoker, 'naplok', 'F%d_jelentes.md' % b.szam)
+    if not os.path.isfile(jel):
+        return []
+    with open(jel, encoding='utf-8', errors='replace') as f:
+        szoveg = f.read()
+    fe = FUGGETLEN_FEJ.search(szoveg)
+    if not fe:
+        return []
+    cr = CODE_REVIEW_FEJ.search(szoveg)
+    if cr and cr.start() < fe.start():
+        return []
+    return ['a jelentés (naplok/F%d_jelentes.md): a nehéz kör (`teljes` szint) független ellenőrzése előtt „Code-review” szakasz '
+            'kell (`/code-review high` a PR-on, minden lelet javítva vagy egy sor indokkal elvetve; MUNKAMENET „Az ellenőrzés '
+            'lépései” 6.)' % b.szam]
+
+
 def ellenoriz(briefek, gyoker=REPO):
     """Hibak listaja: (fajl, uzenet)."""
     hibak = []
@@ -603,6 +632,8 @@ def ellenoriz(briefek, gyoker=REPO):
         if fej.get('szerkeszto_szava'):
             for uzenet in szerkeszto_szava_naplohibak(b, gyoker):
                 hibak.append((b.fajl, uzenet))
+        for uzenet in code_review_hibak(b, gyoker):
+            hibak.append((b.fajl, uzenet))
         for azon in fej.get('lezar', []):
             if not LEZAR_AZON.match(azon):
                 hibak.append((b.fajl, 'lezar: N-tétel azonosítók (`N12` vagy `N-F219a`), kapott: %r' % azon))
