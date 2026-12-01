@@ -46,6 +46,9 @@ A mérce eltérése figyelmeztetés (a diff a futás kimenetében). Ez a lépés
 Gép sora (`eszkozok/gepsor.py`; MUNKAMENET „Menet-ellenőrzés”, 5. pont): a teljes kapu (nem `--reszleges`, nem `--lepes`) egészében a gép
 közös FIFO-sorában fut; a részleges és a `--lepes` futás csak a lapot generáló lépéseket (F217 generált nézetek, E2–E39: az E28 is generál)
 futtatja a sorban. A sor mindig a helyi ellenőrzés-zár (`ellenorzes.zar`) előtt veendő, soha nem utána.
+Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`) vagy a kapu fájljai változtak, a teljes kapu a gép sorában
+lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, kb. 8 perc); új bukás (az `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy
+más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
 
@@ -97,6 +100,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/ellenorzes/tesztek/test_kis_kapuk.py',
     'eszkozok/teszt_indulo_teher.py',
     'eszkozok/teszt_ismert_helyi.py',
+    'eszkozok/teszt_lapgen_teszt_kapu.py',
     'eszkozok/teszt_brief_lezaras.py',
     'eszkozok/teszt_lepes_jelzes.py',
     'eszkozok/teszt_generalt_nezetek.py',
@@ -115,6 +119,7 @@ STATIKUS_HIVASOK = [
     'eszkozok/teszt_feladatok.py',
     'eszkozok/indulo_teher.py --kapu',
     'eszkozok/ismert_helyi_kapu.py --kapu',
+    'eszkozok/lapgen_teszt_kapu.py --kapu',
 ] + STATIKUS_TESZTEK
 # Futási adattól függő hívások (a workflow-ban változókkal): a szkript-útvonal egyezik.
 DINAMIKUS_SZKRIPTEK = [
@@ -791,6 +796,8 @@ def kapu(args):
     fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
     # F245: az ismert helyi bukások listája csak csökkenhet (új sor csak a main-en mért bukással; mindig fut, gyors)
     fut.lepes('F245 ismert helyi bukások listája (ismert_helyi_kapu.py --kapu)', [PY, 'eszkozok/ismert_helyi_kapu.py', '--kapu', '--alap', ag_alap])
+    # F251: a lapgen ismert bukásainak listája csak a main-en mért bukással bővülhet (mindig fut, gyors)
+    fut.lepes('F251 lapgen ismert bukások listája (lapgen_teszt_kapu.py --kapu)', [PY, 'eszkozok/lapgen_teszt_kapu.py', '--kapu', '--alap', ag_alap])
 
     # 2. E1
     rc, study = kihagyhato(L_E1, 'E1 szűrés (study_fajlok_szurese.py)',
@@ -860,6 +867,19 @@ def kapu(args):
     if any(f.replace('\\', '/').startswith('eszkozok/olvaso_szerver/merce/') for f in fajlok):
         print('FIGYELEM: az olvasói mérce fájljai változtak (eszkozok/olvaso_szerver/merce/): a PR leírása hivatkozzon a felhasználó '
               'jóváhagyására (F232 2.2).')
+
+    # 7. F251 (D48 2. kapu): a lapgen-tesztsorban nem lehet új bukás. Akkor fut, ha az ág a lapot érinti (a generátor kódja, tesztjei
+    # vagy a lap bemenete: `lap_erintes`), vagy a kapu maga változott; az alapvonal az `adat/lapgen_ismert_bukasok.tsv`. A lapgen-futás
+    # (kb. 8 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában
+    # nem fut (a teljes kapu futtatja). Nem része a részleges módnak: a saját feltétele a teljes alap..fej diff.
+    lapgen_kapu_fajlok = ('eszkozok/lapgen_teszt_kapu.py', 'adat/lapgen_ismert_bukasok.tsv')
+    lapgen_teszt_kell = lap_erintes(fajlok)[0] or any(f in lapgen_kapu_fajlok for f in fajlok)
+    if lapgen_teszt_kell and args.gyors:
+        print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
+    elif lapgen_teszt_kell:
+        with lap_sor('F251 lapgen-tesztsor'):
+            fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
+                      [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
 
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad

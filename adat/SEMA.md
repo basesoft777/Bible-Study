@@ -2926,6 +2926,28 @@ nem `kesz`/`elvetve` lépés nem üres bemenet-sorainak száma a mainhez képest
 útvonal átírása nem csökkenés). **Mit nem mér:** hogy a bemenet tartalma jó vagy teljes, és azt sem, hogy egy lépéshez egyáltalán
 felvesznek bemenetet; ez az előkészítést megrendelő integrátor dolga.
 
+### 2.83 `lapgen_ismert_bukasok.tsv` — a lapgen-tesztsor ismert bukásai, a kapu alapvonala (F251, 2026-12-01)
+
+Kézi tábla. A lapgen-tesztsor (`eszkozok/lapgen/tesztek/futtat.py`) azon bukásai, amelyek a `main`-en is buknak (elavult teszt,
+a generátor gazdájának nyitott lépése). Oka: 2026-12-01-én háromszor jött öröklött lapgen-tesztbukás, amely a PR-nak tűnt
+(a szerkesztő, 2026-12-01: „menjen”; D48 2. kapu: „a lapgen-tesztsorban nem lehet új bukás”). Az `eszkozok/lapgen_teszt_kapu.py
+--futtat` (a `push_elott.py` teljes kapuja, lapot érintő diffnél) a listás és a mintájára illeszkedő bukást ismertnek veszi, minden
+más bukás (a listán nem álló, a más okból bukó, az importhiba) HIBA. A listás, de zöld vagy eltűnt teszt csak jelzés: a sor kivehető.
+
+| Oszlop | Tartalom |
+|---|---|
+| `tesztfajl` | a lapgen tesztfájlja (`teszt_<név>.py`, az `eszkozok/lapgen/tesztek/` alatt) |
+| `teszt` | `Osztály.metódus` (a unittest `FAIL:`/`ERROR:` sor zárójeles azonosítójának utolsó két tagja) |
+| `minta` | reguláris kifejezés a bukás saját blokkjára (a `FAIL:` sortól a következő bukásig), kötelező, legalább 12 karakter: a mért assert-üzenet jellemző része |
+| `ok` | miért bukik a `main`-en (kötelező) |
+| `feltetel` | mikor szűnik meg (kötelező; pl. a gazda melyik lépése rendezi) |
+| `megmert` | `ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték (kötelező) |
+
+**Kulcs:** `tesztfajl` + `teszt`. Törölni szabad (a lista csökken). **Kapu (`lapgen_teszt_kapu.py --kapu`, CI és `push_elott.py`):**
+HIBA a hibás fejléc, az üres vagy rossz alakú mező, az ismétlődő kulcs; új vagy módosított sor `megmert` commitja létezik, az
+`origin/main` története, és azon a tesztfájl és a tesztmetódus már állt. **Mit nem mér:** hogy a listás teszt a mintán belül
+rosszabbul bukik-e (ugyanaz az üzenet, más szám); a CI-ben a tesztsor nem fut (csak helyben, a `push_elott.py` teljes kapujában).
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
