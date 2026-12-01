@@ -2929,5 +2929,111 @@ class E44Teszt(unittest.TestCase):
         self.assertIs(SZ.SZABALYOK_FUGGVENYEI['E44'], SZ.e44_kapu_modok)
 
 
+class E45Teszt(unittest.TestCase):
+    """E45: a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el némán."""
+
+    FEJ = 'szal\tlepes\tleiras\tallapot\thivatkozas\tsorrend\n'
+
+    def _git(self, gyoker, *a):
+        subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                              cwd=gyoker, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _iras(self, gyoker, relut, szoveg):
+        ut = os.path.join(gyoker, *relut.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def _gyoker(self, tabla, brief_allapot='fut'):
+        gyoker = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gyoker, True)
+        self._iras(gyoker, 'IRANY.md', 'x\n')
+        if tabla is not None:
+            self._iras(gyoker, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + tabla)
+        if brief_allapot is not None:
+            self._iras(gyoker, 'F7_TESZT_BRIEF.md', '---\nfeladat: 7\nallapot: %s\n---\n\n# brief\n' % brief_allapot)
+        return gyoker
+
+    def _fut(self, tabla, brief_allapot='fut'):
+        return [x.reszlet for x in SZ.e45_terv_lepesek(root=self._gyoker(tabla, brief_allapot))]
+
+    NYITOTT = '7\tP2\tegy mennyiség, egy hely\tnyitott\t\n'
+    KESZ = '7\tP1\tsablontábla\tkesz\tPR 900\n'
+
+    def test_rendben(self):
+        self.assertEqual(self._fut(self.KESZ + self.NYITOTT), [])
+
+    def test_hiba_esetek(self):
+        t = self._fut('7\tP1\tx\ttalan\t\n')
+        self.assertTrue(any('érvénytelen állapot' in x for x in t), t)
+        t = self._fut(self.KESZ + self.KESZ)
+        self.assertTrue(any('kétszer áll' in x for x in t), t)
+        t = self._fut('7\tP1\t\tkesz\tPR 900\n')
+        self.assertTrue(any('`leiras` üres' in x for x in t), t)
+        t = self._fut('7\tP1\tx\tkesz\t\n')
+        self.assertTrue(any('hivatkozás nélkül' in x for x in t), t)
+
+    def test_elvetve_dontes_hivatkozassal(self):
+        self.assertTrue(any('elvetve' in x for x in self._fut('7\tP1\tx\telvetve\tmajd egyszer\n')))
+        self.assertEqual(self._fut('7\tP1\tx\telvetve\tDT1001\n'), [])
+        self.assertEqual(self._fut('7\tP1\tx\telvetve\t„ezt nem csináljuk meg” (2026-12-01)\n'), [])
+
+    def test_fejlec_es_hianyzo_tabla(self):
+        gy = self._gyoker(None)
+        self.assertTrue(any('hiányzik' in x.reszlet for x in SZ.e45_terv_lepesek(root=gy)))
+        gy = self._gyoker(None)
+        self._iras(gy, 'adat/terv_lepesek.tsv', 'szal\tlepes\n7\tP1\n')
+        self.assertTrue(any('fejléc eltér' in x.reszlet for x in SZ.e45_terv_lepesek(root=gy)))
+        self.assertEqual(SZ.e45_terv_lepesek(root=tempfile.mkdtemp()), [])
+
+    def test_sorrend_mezo(self):
+        self.assertEqual(self._fut('7\tP1\tx\tnyitott\t\tutana\n'), [])
+        self.assertTrue(any('érvénytelen `sorrend`' in x for x in self._fut('7\tP1\tx\tnyitott\t\tkesobb\n')))
+
+    def test_a_szalnak_van_briefje(self):
+        t = self._fut(self.KESZ, brief_allapot=None)
+        self.assertTrue(any('nincs briefje' in x for x in t), t)
+
+    def test_lezart_szal_nyitott_lepessel_bukik(self):
+        t = self._fut(self.KESZ + self.NYITOTT, brief_allapot='lezarva')
+        self.assertEqual(len(t), 1)
+        self.assertIn('le van zárva', t[0])
+        self.assertEqual(self._fut(self.KESZ, brief_allapot='lezarva'), [])
+
+    def test_a_mainhez_kepest_torolt_lepes_bukik(self):
+        gy = self._gyoker(self.KESZ + self.NYITOTT)
+        self._git(gy, 'init', '-q')
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'alap')
+        alap = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=gy).decode().strip()
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap), [])
+        self._iras(gy, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + self.KESZ)
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy, base_ref=alap)]
+        self.assertEqual(len(t), 1)
+        self.assertIn('7/P2', t[0])
+        self.assertIn('törölve', t[0])
+        # elvetve-re állítva a lépés nem törlés
+        self._iras(gy, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + self.KESZ + '7\tP2\tx\telvetve\tDT1001\n')
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap), [])
+        # push-eseménynél nincs base-összevetés
+        self._iras(gy, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + self.KESZ)
+        self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap, esemeny='push'), [])
+
+    def test_feloldhatatlan_alap_hiba(self):
+        gy = self._gyoker(self.KESZ)
+        self._git(gy, 'init', '-q')
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy, base_ref='nincs-ilyen-ref')]
+        self.assertEqual(len(t), 1)
+        self.assertIn('nem oldható fel', t[0])
+
+    def test_a_valodi_repo_egyezik(self):
+        self.assertEqual([x.reszlet for x in SZ.e45_terv_lepesek()], [])
+
+    def test_regisztralva(self):
+        self.assertEqual(SZ.SZINT['E45'], 'HIBA')
+        self.assertIn('E45', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E45', SZ.SZABALY_LEIRAS)
+
+
 if __name__ == '__main__':
     unittest.main()

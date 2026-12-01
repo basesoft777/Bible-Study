@@ -441,6 +441,8 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E30'] = [] if teljes else SZ.e30_ascii_commit(diff_alap, diff_fej, commit_uzenet, esemeny)
     # E43: az U3 előfeltétele (a visszhang a próza előtt); base..head kell, --teljes módban nincs
     nyers['E43'] = [] if teljes else SZ.e43_u3_elofeltetel(diff_alap, diff_fej, esemeny)
+    # E45: a terv-lépések nem tűnhetnek el; a mainhez képest törölt lépéshez base kell, --teljes módban nincs
+    nyers['E45'] = SZ.e45_terv_lepesek(root=None, base_ref=None if teljes else diff_alap, esemeny=esemeny)
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja
     nyers['E35'] = SZ.e35_nyilt_mag_naprakesz(valtozott_fajlok, teljes)
     # E16: push-esemenynel nincs PR-cim, ezert nem ertelmezett (a PR-en fut)

@@ -8,7 +8,7 @@
 
 ## 1. Mit épít a tétel
 
-1. **Tábla:** `szamkiosztas.py --ir` minden kiosztott párt az `adat/szamkiosztas_naplo.tsv`-be ír (SEMA 2.79); minden futásban a git logból a hiányzó valódi párokat is pótolja (`naplo_potol`). Újrafeltöltés: `--naplo-feltolt`. A tábla a számkiosztás és az E26 kizárt fájlja.
+1. **Tábla:** `szamkiosztas.py --ir` minden kiosztott párt az `adat/szamkiosztas_naplo.tsv`-be ír (SEMA 2.80); minden futásban a git logból a hiányzó valódi párokat is pótolja (`naplo_potol`). Újrafeltöltés: `--naplo-feltolt`. A tábla a számkiosztás és az E26 kizárt fájlja.
 2. **Átíró:** `eszkozok/helyorzo_atiras.py` — az `alap..fej` hozzáadott soraiban az egyértelmű, már kiosztott helyőrzőt a végleges számra írja át (a `dontesek/uj/`, `nyitott/uj/` sorait is; a `beerkezo/`-t nem), jelenti, mit írt át; a többértelmű nevet, az ág vagy a main ki nem osztott fájljának saját definícióját nem írja át. A `push_elott.py` 0a lépése futtatja (`--ir`), kilépési kód 1, amíg az átírás nincs commitolva.
 3. **E26:** a „nincs definíciója” üzenet kiosztott helyőrzőnél megnevezi a végleges számot és a `helyorzo_atiras.py --ir` parancsot; többértelmű névnél felsorolja a jelölteket.
 4. **Kapu:** `eszkozok/teszt_helyorzo_atiras.py` (20 teszt) a workflow-ban és a `push_elott.py` listáján (a `--ci-egyezes` zöld).
@@ -17,7 +17,7 @@
 ## 2. A menet közben talált hibák
 
 - A saját SEMA-példámban egy éles, már kiosztott helyőrző állt példaként: az első teljes kapu át is írta a végleges számára (F244.3). Ez az átíró első éles bizonyítéka.
-- A SEMA 2.79 szövegében egy szó szerinti, többször kiosztott helyőrző-példa az E26-ot buktatta (F244.5).
+- A SEMA 2.80 szövegében egy szó szerinti, többször kiosztott helyőrző-példa az E26-ot buktatta (F244.5).
 
 ## 3. Független ellenőrzés — 1. ellenőrzés (összegzés; a teljes jelentés: az ellenőr válasza)
 

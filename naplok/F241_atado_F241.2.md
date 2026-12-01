@@ -16,9 +16,9 @@
 - Az ISTENTISZT-001 kiadási commitjában: `ATALLT_MOTIVUMOK` += ISTENTISZT-001; a befagyasztás feloldása; az átnézés-sor (`lap_atnezesek.tsv`) a szerkesztő szavával a 2. kiadás lapváltozatára.
 - A G02 `bemenetek` listája (`B03;B04;B05;B06;B07;B56`) a régi generátor KIZARASOK-olvasásai; az átálláskor az új generátor olvasási naplójával összevetni.
 
-## Következő: F241.3 — lapszöveg-kapuk a modellre (N243 (3)) + N-F239b
+## Következő: F241.3 — lapszöveg-kapuk a modellre (N243 (3)) + N261
 
-A brief 4. pontja szerint: `olvasoi_kapu.py`, az `ellenoriz.py` lapszöveg-szabályai, E38, E39, HN-17 („3. LXX” előtag) a modellen; a fogyasztóikkal egy commitban. Az N-F239b (a „Szakirodalom” sor dőlt, eredeti nyelvű műcíme ne legyen ANGOL/MUNKASZO-bukás) ugyanitt. Az `ellenoriz.py` javítási megjegyzéseit (`--cel lexikon --id <ID> --ir`) itt nézd újra. Nagy lépés: valószínűleg F241.3a/b alszeletekre bontandó.
+A brief 4. pontja szerint: `olvasoi_kapu.py`, az `ellenoriz.py` lapszöveg-szabályai, E38, E39, HN-17 („3. LXX” előtag) a modellen; a fogyasztóikkal egy commitban. Az N261 (a „Szakirodalom” sor dőlt, eredeti nyelvű műcíme ne legyen ANGOL/MUNKASZO-bukás) ugyanitt. Az `ellenoriz.py` javítási megjegyzéseit (`--cel lexikon --id <ID> --ir`) itt nézd újra. Nagy lépés: valószínűleg F241.3a/b alszeletekre bontandó.
 
 ## Szabályok, amelyek ezen a szeleten élnek
 

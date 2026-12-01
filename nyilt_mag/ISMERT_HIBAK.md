@@ -2,7 +2,7 @@
 
 <!-- GENERÁLT: a Logosz-lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
 
-*Logosz-lexikon — nyílt adatmag · adatállapot: 2026-11-12*
+*Logosz-lexikon — nyílt adatmag · adatállapot: 2026-11-23*
 
 Itt mondjuk ki azokat a forráshibákat, amelyeket a saját méréseink kimutattak, és azt, hogyan kezeli őket a csomag. A hiányt nem töltjük ki: ahol a forrás hibás vagy hiányos, az üres eredmény nem negatív lelet. A módszer korlátait a `MODSZER.md` 12. pontja sorolja fel.
 

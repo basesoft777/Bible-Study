@@ -18,6 +18,7 @@ felett dolgoznak.
 """
 
 import os
+import glob
 import datetime
 import re
 import subprocess
@@ -4095,6 +4096,116 @@ FAJLSZINTU_SZABALYOK.add('E44')
 SZABALYOK_FUGGVENYEI['E44'] = e44_kapu_modok
 SZABALY_LEIRAS['E44'] = ('a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője '
                          'egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője')
+
+
+# ---------------------------------------------------------------------------
+# E45 -- a futó szálak terv- és záró-lista-lépései adatként állnak, és nem tűnhetnek el némán (a szerkesztő, 2026-12-01:
+# „csináljunk kaput”)
+# ---------------------------------------------------------------------------
+# Ismétlődő hiba: a 218c ütemterv 2. lépése („2. gyökér — egy mennyiség, egy hely”, 34 tétel) döntés nélkül kiesett a
+# gazda-átadókból és a záró listából, mert a lépéslista a repón kívüli jegyzetfájlban élt, átadóról átadóra másolva.
+# A lépések az `adat/terv_lepesek.tsv`-ben állnak (`szal` = a szál briefjének száma). HIBA: eltérő fejléc; érvénytelen
+# állapot; kétszer álló (szal, lepes); üres leírás; `kesz`/`elvetve` hivatkozás nélkül; `elvetve` DT-szám vagy a szerkesztő
+# idézőjeles mondata nélkül; a `szal`-nak nincs briefje; a mainhez képest törölt lépés; lezárt (`allapot: lezarva`) brief
+# szálának `nyitott` lépése.
+E45_TABLA = 'adat/terv_lepesek.tsv'
+E45_OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend')
+E45_ALLAPOTOK = ('nyitott', 'kesz', 'elvetve')
+E45_SORRENDEK = ('', 'utana')   # `utana`: a próbalap (ANTROP-001) után; üres: a próbalap előtt vagy nem releváns
+E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
+
+
+def _e45_sorok(szoveg):
+    """[(sorszám, {oszlop: érték})] az adatsorokból; split('\\t'), nem csv. Hibás fejléc: None."""
+    sorok = [(n, x) for n, x in enumerate((szoveg or '').replace('\r\n', '\n').split('\n'), 1) if x and not x.startswith('#')]
+    if not sorok or tuple(sorok[0][1].split('\t')) != E45_OSZLOPOK:
+        return None
+    ki = []
+    for n, x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(E45_OSZLOPOK) - len(m))
+        ki.append((n, dict(zip(E45_OSZLOPOK, m))))
+    return ki
+
+
+def _e45_brief_allapot(root, szal):
+    """A szál briefjének `allapot` fejlécmezője; None, ha nincs brief."""
+    fajlok = sorted(glob.glob(os.path.join(root, 'F%s_*_BRIEF.md' % szal)))
+    if not fajlok:
+        return None
+    with open(fajlok[0], encoding='utf-8', newline='') as f:
+        szoveg = f.read().replace('\r\n', '\n')
+    fej = szoveg.split('\n---', 2)[0] if szoveg.startswith('---') else ''
+    m = re.search(r'^allapot:\s*(\S+)', fej, re.M)
+    return m.group(1) if m else ''
+
+
+def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
+    root = root or ROOT
+    tabla_ut = os.path.join(root, *E45_TABLA.split('/'))
+    if not os.path.isfile(tabla_ut):
+        if os.path.isfile(os.path.join(root, 'IRANY.md')):
+            return [Talalat('E45', SZINT['E45'], E45_TABLA, 0, 'hiányzik a terv-lépések táblája')]
+        return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
+    ki = []
+
+    def hiba(sor, uzenet):
+        ki.append(Talalat('E45', SZINT['E45'], E45_TABLA, sor, uzenet))
+
+    with open(tabla_ut, encoding='utf-8', newline='') as f:
+        sorok = _e45_sorok(f.read())
+    if sorok is None:
+        hiba(0, 'a fejléc eltér a várttól: %s' % ', '.join(E45_OSZLOPOK))
+        return ki
+    latott, szalak = set(), {}
+    for n, d in sorok:
+        kulcs = (d['szal'].strip(), d['lepes'].strip())
+        cim = '%s/%s' % kulcs
+        if not kulcs[0] or not kulcs[1]:
+            hiba(n, 'üres `szal` vagy `lepes`')
+            continue
+        if kulcs in latott:
+            hiba(n, '%s: a (szal, lepes) kétszer áll' % cim)
+        latott.add(kulcs)
+        if d['allapot'] not in E45_ALLAPOTOK:
+            hiba(n, '%s: érvénytelen állapot (%r; %s)' % (cim, d['allapot'], ', '.join(E45_ALLAPOTOK)))
+        if not d['leiras'].strip():
+            hiba(n, '%s: a `leiras` üres' % cim)
+        if d['sorrend'].strip() not in E45_SORRENDEK:
+            hiba(n, '%s: érvénytelen `sorrend` (%r; üres vagy utana)' % (cim, d['sorrend']))
+        if d['allapot'] in ('kesz', 'elvetve') and not d['hivatkozas'].strip():
+            hiba(n, '%s: `%s` hivatkozás nélkül (PR, commit, napló vagy döntés)' % (cim, d['allapot']))
+        if d['allapot'] == 'elvetve' and not E45_DONTES.search(d['hivatkozas']):
+            hiba(n, '%s: az `elvetve` DT-számot vagy a szerkesztő idézőjeles mondatát kéri a `hivatkozas`-ban' % cim)
+        szalak.setdefault(kulcs[0], []).append((n, kulcs[1], d['allapot']))
+    for szal, lepesek in sorted(szalak.items()):
+        brief = _e45_brief_allapot(root, szal)
+        if brief is None:
+            hiba(lepesek[0][0], 'a `%s` szálnak nincs briefje (F%s_*_BRIEF.md): a `szal` a brief száma' % (szal, szal))
+        elif brief == 'lezarva':
+            for n, lepes, allapot in lepesek:
+                if allapot == 'nyitott':
+                    hiba(n, 'a(z) F%s szál le van zárva (`allapot: lezarva`), de a `%s` lépés még nyitott' % (szal, lepes))
+    if base_ref and esemeny != 'push':
+        if _e43_git(root, 'rev-parse', '--verify', '-q', '%s^{commit}' % base_ref) is None:
+            hiba(0, 'a(z) %s alap nem oldható fel: a törölt lépések ellenőrzése nem futhatott' % base_ref)
+            return ki
+        regi = _e43_git(root, 'show', '%s:%s' % (base_ref, E45_TABLA))
+        regi_sorok = _e45_sorok(regi) if regi is not None else None
+        if regi is not None and regi_sorok is None:
+            hiba(0, 'az alap (%s) táblájának fejléce eltér a várttól: a törölt lépések ellenőrzése nem futhatott' % base_ref)
+        for _, d in regi_sorok or []:
+            kulcs = (d['szal'].strip(), d['lepes'].strip())
+            if kulcs not in latott:
+                hiba(0, '%s/%s: a lépés a mainhez képest törölve; nem törölhető, `elvetve`-re kell állítani döntés-hivatkozással' % kulcs)
+    return ki
+
+
+SZINT['E45'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E45')
+SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, '
+                         'hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának '
+                         '`nyitott` lépése HIBA')
 
 
 if __name__ == '__main__':

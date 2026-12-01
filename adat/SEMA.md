@@ -2681,7 +2681,7 @@ darabszáma. Kézi tábla; a sorokat a lépés gazdája írja, amikor a hiba el�
 | `hely` | a hiba helye: `<forrás-fájl>:<sor>`, `K<n>` (a kézi lista tétele, a lista dátumával a `forras`-ban), vagy a lap szakasza |
 | `allitas` | a hibás állítás rövid idézete (legfeljebb 200 karakter) |
 | `mechanizmus` | a `naplok/HIBA_MECHANIZMUSOK.md` kódja (`M-…`); versállítás-hibánál az állítás-ellenőr kérdése: `K-KI`, `K-MIT`, `K-SORREND`, `K-HANY`, `K-KVANTOR`, `K-CSOPORT`, `K-MASIK`; a kinyerés hézaga: `KINYERES`; érvelési hiba (a bíráló kérdései): `ERVELES` |
-| `hol` | melyik lépés fogta meg: `F1` / `F2` / `D` / `hatar` / `F3` / `3b` / `felhasznalo` / `kiadas_utan` |
+| `hol` | melyik lépés fogta meg: `F1` / `F2` / `D` / `hatar` / `visszhang` (a visszhang-réteg összevetése a prózával, `MUNKAMENET.md` C-vh; F239 D1) / `F3` / `3b` / `felhasznalo` / `kiadas_utan` |
 | `sulyos` | `igen` / `nem` / `jeloletlen` (a megtaláló nem minősítette) |
 | `generalt` | `igen` (a hiba generált blokkban áll) / `nem` |
 | `meres` | `menet` (a cikkírás rendes menete) / `visszajatszas` (elfogadási próba, a megnevezett futás) |
@@ -2842,7 +2842,29 @@ jelölőt kap; a jelölt kapcsolónak a táblában kell állnia ugyanazzal a mó
 érvénytelen mód, üres `meddig` / `szerkeszto_szava` / `datum` és kétszer álló kapcsoló HIBA. A nyersjel- és a
 motívum-azonosító kapu munka/kiadás módja nem ebből jön (futási paraméter: `general.py --mod`), egyelőre nincs a táblában.
 
-### 2.79 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
+### 2.79 `terv_lepesek.tsv` — a futó szálak terv- és záró-lista-lépései (F247, 2026-12-01)
+
+Kézi tábla. Egy sor egy lépés egy szál tervéből vagy záró listájából (a 218c: az ütemterv 1–5. lépése, a gazda záró
+listájának Z1–Z13 tétele). Oka: a 218c ütemterv 2. lépése („2. gyökér — egy mennyiség, egy hely”, 34 tétel) döntés
+nélkül kiesett a gazda-átadókból és a záró listából, mert a lépéslista a repón kívüli jegyzetfájlban élt, átadóról
+átadóra másolva (a szerkesztő, 2026-12-01: „csináljunk kaput”).
+
+| Oszlop | Tartalom |
+|---|---|
+| `szal` | a szál briefjének száma (`241` = a 218c; létező `F<szal>_*_BRIEF.md` kell) |
+| `lepes` | a lépés azonosítója a szálon belül (`P1`–`P5` az ütemterv lépései, `Z1`–`Z13` a záró lista tételei) |
+| `leiras` | olvasói mondat: mi a lépés, mit ad (kötelező) |
+| `allapot` | `nyitott` · `kesz` · `elvetve` |
+| `hivatkozas` | `kesz`-nél a bizonyíték (PR, commit, napló); `elvetve`-nél a döntés (`DT<n>` / `DT-F<nn>` vagy a szerkesztő idézőjeles mondata); `nyitott`-nál elhagyható |
+| `sorrend` | üres, vagy `utana`: a tétel a próbalap (ANTROP-001) utánra kerül (a szerkesztő, 2026-12-01: „Igen, utána”); a kapu csak az értéket ellenőrzi |
+
+**Kulcs:** `(szal, lepes)`. **Kapu (E45, 3.11):** HIBA a hibás fejléc, az érvénytelen `allapot`, a kétszer álló kulcs, az
+üres `leiras`, a hivatkozás nélküli `kesz` / `elvetve`, a döntés-hivatkozás nélküli `elvetve`, a briefje nélküli `szal`, a
+mainhez képest törölt lépés (a lépés nem törölhető, csak `elvetve`-re állítható) és a lezárt (`allapot: lezarva`) brief
+szálának `nyitott` lépése. A szál lezárását a repó gépileg a brief `allapot: lezarva` fejlécéből látja (a
+`eszkozok/brief_lezaras.py` állítja be); az `IRANY.md`-ben a „Futó szálak” sor próza, azt a kapu nem olvassa.
+
+### 2.80 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
 
 Gépi tábla: az `eszkozok/szamkiosztas.py` (a main-en, a `feladatok.yml` Action-ben) minden kiosztott `DT-F…` / `N-F…` / `D-F…` párt ide
 is felír, hozzáfűzéssel; minden futásban a git log számkiosztó commitjaiból a még hiányzó **valódi** párokat is pótolja (önjavító: a
@@ -2863,6 +2885,7 @@ sor tartozhat; az átíró csak az **egyértelmű** (egy végleges számú) hely
 végleges) pár egyszer áll. **Fantom-párok kizárva:** a `szamkiosztas-kihagy` jelölésű definíciós sor (`DT-F141a`) sosem kapott
 számot, de régi commit-üzenetekben `→ DT…` párként áll; a feltöltő csak olyan párt vesz fel, amelynek végleges száma ma létezik
 (`DONTESEK.md` / `FELADATOK.md` tábla-sorai, `NYITOTT_FELADATOK.md` és archívuma).
+
 
 ## 3. Integritási szabályok
 
@@ -3211,6 +3234,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---
