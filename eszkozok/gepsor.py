@@ -8,7 +8,9 @@ indít, beáll a sorba, és a sor engedi tovább, ha az előtte állók végezte
 Használat (a repó gyökeréből, bármelyik worktree-ből; a sor a worktree-k között közös):
     python eszkozok/gepsor.py futtat --leiras "lapgen-tesztek" -- python eszkozok/lapgen/tesztek/futtat.py
     python eszkozok/gepsor.py futtat --hatul --leiras "mérés" -- <parancs>   # alacsony elsőbbség: csak ha senki nem vár
+    python eszkozok/gepsor.py futtat --elore --leiras "218c lapgen" -- <parancs>   # elsőbbség: a futó mögé, minden váró elé
     python eszkozok/gepsor.py allapot          # ki fut, ki vár (sorrendben); a halott jegyeket nem törli
+    python eszkozok/gepsor.py naplo [--nap N]  # a várakozási napló összesítése (jegyenként: várt és futott perc)
 Kódból:
     import gepsor
     with gepsor.Sor('push_elott.py teljes kapu'):
@@ -37,6 +39,14 @@ Működés:
     magát (atomi `os.replace`, a név, így a helye is marad): onnan rendes futónak látszik, és aki közben beáll, mögötte vár; a futó
     hátsó munka nem áll le. Az átnevezés után újranéz: ha közben rendes jegy állt be, visszanevezi magát, és tovább vár. A régi
     (a `.hatul`-t nem ismerő) kód a várakozó hátsó jegyet nem látja, így nem várhat rá (nincs holtpont).
+  * Elsőbbség (`--elore`, `Sor(..., elore=True)`; F252, DT-F01: csak a 218c-gazda lapgen- és kapufutása, a próbalapig): a jegy neve
+    a sor elején álló (futó) jegy ideje + 1 ns (ha mögötte már elsőbbségi jegyek állnak, az utolsóé + 1 ns): a futó mögé, minden
+    rendes váró elé kerül, futót nem szakít meg. A sorrend a fájlnév, ezért a régi kódú példányok is így látják (a régi kód
+    mögötte vár). Kiírás után újranéz: ha a futó jegye közben eltűnt (a mögötte álló már indulhatott), a saját jegyét törli, és
+    újra beáll (nem fut a már induló mellett). Üres sorban rendes jegyként áll be.
+  * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
+    mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul/elore), pid, worktree,
+    leírás, várt mp, futott mp. A naplóírás hibája csendes (a sort nem állítja meg). A régi kódú példányok nem naplóznak.
   * Holtpont-védelem: a helyi ellenőrzés-zár alatt futó folyamat (`PARDES_ZAR_TARTVA`, a `HelyiZar` állítja) nem áll sorba, csak jelzi.
     Különben az E28 (a zár alatt lapot generál) a sorra várna, a sor eleje pedig (pl. egy teljes kapu) a zárra.
 A helyi ellenőrzés-zár (`ellenorzes.zar`, `eszkozok/ellenorzes/futtat.py` `HelyiZar`) mellette marad: az az E2–E39-et és az olvasó
@@ -65,6 +75,8 @@ JELZES_VALTOZO = 'PARDES_SOR_JELZES_PERC'
 SOR_NEV = 'gepsor'
 JEGY_UTOTAG = '.jegy'
 HATUL_UTOTAG = '.hatul'
+NAPLO_NEV = 'gepsor_naplo.tsv'
+NAPLO_FEJ = ['ts', 'esemeny', 'jegy', 'mod', 'pid', 'worktree', 'leiras', 'vart_mp', 'futott_mp']
 ALAP_JELZES_PERC = 90
 VARAKOZAS_MP = 2.0
 
@@ -72,6 +84,61 @@ VARAKOZAS_MP = 2.0
 def sor_konyvtar():
     alap = os.environ.get(KONYVTAR_VALTOZO) or os.path.join(os.path.expanduser('~'), '.pardes')
     return os.path.join(alap, SOR_NEV)
+
+
+def naplo_utvonal(konyvtar=None):
+    """A várakozási napló a sorkönyvtár mellett (nem benne: a sor csak a jegyfájlokat látja)."""
+    return os.path.join(os.path.dirname(os.path.abspath(konyvtar or sor_konyvtar())), NAPLO_NEV)
+
+
+def _naplo_mezo(x):
+    return str('' if x is None else x).replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
+
+
+def naplo_ir(konyvtar, esemeny, jegy, mod, leiras, vart=None, futott=None):
+    """Egy sor a várakozási naplóba (TSV, `'\\t'.join`); hibánál csendes."""
+    ut = naplo_utvonal(konyvtar)
+    sor = [time.strftime('%Y-%m-%dT%H:%M:%S'), esemeny, jegy, mod, os.getpid(), os.getcwd(), leiras,
+           '' if vart is None else '%.0f' % vart, '' if futott is None else '%.0f' % futott]
+    try:
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        uj = not os.path.exists(ut)
+        with open(ut, 'a', encoding='utf-8', newline='\n') as f:
+            if uj:
+                f.write('\t'.join(NAPLO_FEJ) + '\n')
+            f.write('\t'.join(_naplo_mezo(x) for x in sor) + '\n')
+    except OSError:
+        pass
+
+
+def naplo_olvas(ut):
+    """A napló sorai dict-ként (a fejléc szerint); hiányzó fájl: []."""
+    try:
+        with open(ut, encoding='utf-8') as f:
+            sorok = f.read().split('\n')
+    except OSError:
+        return []
+    if not sorok or sorok[0].split('\t') != NAPLO_FEJ:
+        return []
+    return [dict(zip(NAPLO_FEJ, s.split('\t'))) for s in sorok[1:] if s.strip() and len(s.split('\t')) == len(NAPLO_FEJ)]
+
+
+def naplo_osszesit(sorok):
+    """Jegyenként: {jegy: {mod, worktree, leiras, belep, indul, vege, vart_mp, futott_mp}} (a `vege` sor számai az irányadók;
+    vég nélküli jegy: megszakadt vagy még fut)."""
+    ki = {}
+    for s in sorok:
+        j = ki.setdefault(s['jegy'], {'mod': s['mod'], 'worktree': s['worktree'], 'leiras': s['leiras'], 'belep': None,
+                                       'indul': None, 'vege': None, 'vart_mp': None, 'futott_mp': None})
+        if s['esemeny'] in ('belep', 'indul', 'vege'):
+            j[s['esemeny']] = s['ts']
+        for k in ('vart_mp', 'futott_mp'):
+            if s.get(k):
+                try:
+                    j[k] = float(s[k])
+                except ValueError:
+                    pass
+    return ki
 
 
 def platform_jel():
@@ -221,9 +288,13 @@ class Sor(object):
     """Context manager: beáll a gép közös sorába, és akkor tér vissza, ha ő a sor eleje. Kilépéskor törli a saját jegyét.
     `konyvtar`, `kiir`, `alvas`, `folyamat_fn`, `varakozas` a tesztekhez cserélhető."""
 
-    def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False):
+    def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False,
+                 elore=False):
+        if hatul and elore:
+            raise ValueError('a --hatul és az --elore egyszerre nem adható meg')
         self.leiras = leiras
         self.hatul = hatul
+        self.elore = elore
         self.konyvtar = konyvtar or sor_konyvtar()
         self.kiir = kiir or (lambda s: print(s, file=sys.stderr, flush=True))
         self.alvas = alvas or time.sleep
@@ -236,17 +307,71 @@ class Sor(object):
         self.jegy = None
         self.vart = 0.0
         self._regi_tartva = None
+        self._indult = None
+        self._naplo_jegy = None
+
+    @property
+    def mod(self):
+        return 'hatul' if self.hatul else ('elore' if self.elore else 'rendes')
+
+    def _elore_ido(self):
+        """Az elsőbbségi jegy ideje: a sor eleje (+ a mögötte álló elsőbbségi jegyek) + 1 ns; (idő, a sor eleje) vagy (None, None),
+        ha a sor üres. A sor elején álló halott jegyeket közben törli."""
+        elol = None
+        utolso = None
+        for n in jegyek(self.konyvtar):
+            if halott_torol(self.konyvtar, n, self.folyamat_fn, kiir=self.kiir):
+                continue
+            adat = jegy_olvas(self.konyvtar, n)
+            if adat == 'nincs':
+                continue
+            if elol is None:
+                elol, utolso = n, n
+                continue
+            if isinstance(adat, dict) and adat.get('elore'):
+                utolso = n
+                continue
+            break
+        if elol is None:
+            return None, None
+        try:
+            return int(utolso.split('_', 1)[0]) + 1, elol
+        except ValueError:
+            return None, None
 
     def beall(self):
-        """A saját jegy kiírása (atomi átnevezéssel). Visszaad: a jegy neve."""
+        """A saját jegy kiírása (atomi átnevezéssel). Visszaad: a jegy neve. Elsőbbségi jegynél (`elore`) a futó mögé áll; ha a
+        futó jegye a kiírás közben eltűnt, a saját jegyét törli, és újra beáll."""
         os.makedirs(self.konyvtar, exist_ok=True)
+        for _ in range(50):
+            nev = self._beall_egyszer()
+            if not self.elore or self._elore_elol is None:
+                return nev
+            if os.path.exists(os.path.join(self.konyvtar, self._elore_elol)):
+                return nev
+            try:
+                os.remove(os.path.join(self.konyvtar, nev))
+            except OSError:
+                pass
+            self.jegy = None
+        self.elore_kiesett = True
+        self.kiir('[sor] az elsőbbségi beállás 50-szer ütközött: rendes jegyként áll be (%s)' % self.leiras)
+        elore, self.elore = self.elore, False
+        try:
+            return self._beall_egyszer()
+        finally:
+            self.elore = elore
+
+    def _beall_egyszer(self):
         pid = os.getpid()
         _, indulas = self.folyamat_fn(pid)
-        nev = '%020d_%d_%s%s' % (time.time_ns(), pid, uuid.uuid4().hex[:12], HATUL_UTOTAG if self.hatul else JEGY_UTOTAG)
+        ido, self._elore_elol = (self._elore_ido() if self.elore else (None, None))
+        nev = '%020d_%d_%s%s' % (ido or time.time_ns(), pid, uuid.uuid4().hex[:12], HATUL_UTOTAG if self.hatul else JEGY_UTOTAG)
         tmp = os.path.join(self.konyvtar, '.%s.tmp' % uuid.uuid4().hex)
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump({'pid': pid, 'indulas': indulas, 'gep': socket.gethostname(), 'platform': platform_jel(),
                        'leiras': self.leiras, 'munkakonyvtar': os.getcwd(), 'ts': time.time(), 'hatul': self.hatul,
+                       'elore': self.elore,
                        'kezdet': time.strftime('%Y-%m-%d %H:%M:%S')}, f, ensure_ascii=False)
         os.replace(tmp, os.path.join(self.konyvtar, nev))
         self.jegy = nev
@@ -286,6 +411,10 @@ class Sor(object):
         if not self.aktiv:
             return self
         self.beall()
+        self._naplo_jegy = self.jegy.rsplit('.', 1)[0]
+        naplo_ir(self.konyvtar, 'belep', self._naplo_jegy, self.mod, self.leiras)
+        if self.elore and self._elore_elol is not None:
+            self.kiir('[sor] ELSŐBBSÉG (--elore): a futó mögé, minden váró elé állt (%s)' % self.leiras)
         jelzes_perc = float(os.environ.get(JELZES_VALTOZO, ALAP_JELZES_PERC) or ALAP_JELZES_PERC)
         utolso = None
         jelzett_regi = set()
@@ -315,6 +444,8 @@ class Sor(object):
             self.kiir('[sor] sorra került %.0f mp várakozás után: %s' % (self.vart, self.leiras))
         self._regi_tartva = os.environ.get(TARTVA_VALTOZO)
         os.environ[TARTVA_VALTOZO] = self.jegy
+        self._indult = time.time()
+        naplo_ir(self.konyvtar, 'indul', self._naplo_jegy, self.mod, self.leiras, vart=self.vart)
         return self
 
     def _hatul_indul(self):
@@ -343,6 +474,8 @@ class Sor(object):
         except OSError:
             pass
         self.jegy = None
+        naplo_ir(self.konyvtar, 'vege', self._naplo_jegy, self.mod, self.leiras, vart=self.vart,
+                 futott=(time.time() - self._indult) if self._indult else None)
         return False
 
 
@@ -352,8 +485,12 @@ def main(argv=None):
     f = al.add_parser('futtat', help='beáll a sorba, és sorra kerülve futtatja a parancsot (a -- után)')
     f.add_argument('--leiras', default=None, help='mi fut (a többi váró ezt látja)')
     f.add_argument('--hatul', action='store_true', help='alacsony elsőbbség: csak akkor indul, ha senki nem vár (diagnosztika, mérés)')
+    f.add_argument('--elore', action='store_true',
+                   help='elsőbbség (F252, csak a 218c-gazdáé a próbalapig): a futó mögé, minden váró elé; futót nem szakít meg')
     f.add_argument('cmd', nargs=argparse.REMAINDER)
     al.add_parser('allapot', help='a sor jegyei érkezési sorrendben')
+    nf = al.add_parser('naplo', help='a várakozási napló összesítése jegyenként')
+    nf.add_argument('--nap', type=float, default=None, help='csak az utolsó N nap belépései')
     a = ap.parse_args(argv)
     if a.parancs == 'allapot':
         sor = allapot()
@@ -367,14 +504,33 @@ def main(argv=None):
             else:
                 rendes += 1
                 allas = 'fut' if rendes == 1 else '%d. vár' % rendes
-            print('%-7s %s%s' % (allas, _jegy_leiras(adat), '' if el else '  [HALOTT: %s; a következő váró törli]' % ok))
+            jel = ' [ELSŐBBSÉG: --elore]' if isinstance(adat, dict) and adat.get('elore') else ''
+            print('%-7s %s%s%s' % (allas, _jegy_leiras(adat), jel, '' if el else '  [HALOTT: %s; a következő váró törli]' % ok))
+        return 0
+    if a.parancs == 'naplo':
+        ut = naplo_utvonal()
+        ossz = naplo_osszesit(naplo_olvas(ut))
+        if a.nap is not None:
+            hatar = time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(time.time() - a.nap * 86400))
+            ossz = {k: v for k, v in ossz.items() if (v['belep'] or '') >= hatar}
+        if not ossz:
+            print('A várakozási napló üres (%s).' % ut)
+            return 0
+        print('\t'.join(['belep', 'mod', 'vart_perc', 'futott_perc', 'worktree', 'leiras']))
+        for _k, v in sorted(ossz.items(), key=lambda kv: kv[1]['belep'] or ''):
+            perc = lambda x: '' if x is None else '%.1f' % (x / 60.0)
+            print('\t'.join(_naplo_mezo(x) for x in [v['belep'], v['mod'], perc(v['vart_mp']), perc(v['futott_mp']),
+                                                       os.path.basename(v['worktree'] or ''), v['leiras']]))
         return 0
     if a.parancs == 'futtat':
         cmd = a.cmd[1:] if a.cmd[:1] == ['--'] else a.cmd
         if not cmd:
             print('HIBA: a futtatandó parancs hiányzik (… futtat --leiras "…" -- <parancs>)', file=sys.stderr)
             return 2
-        with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul):
+        if a.hatul and a.elore:
+            print('HIBA: a --hatul és az --elore egyszerre nem adható meg', file=sys.stderr)
+            return 2
+        with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul, elore=a.elore):
             return subprocess.call(cmd)
     ap.print_help()
     return 2
