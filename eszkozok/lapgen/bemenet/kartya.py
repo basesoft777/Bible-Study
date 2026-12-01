@@ -266,7 +266,7 @@ MARK_ZAR = Jeloles(JelFajta.MARK_ZAR, None, '</mark>')
 ABBR_ZAR = Jeloles(JelFajta.ABBR_ZAR, None, '</abbr>')
 LRM = Jeloles(JelFajta.LRM, None, bdb_rovidites.LRM)
 # árnyékmondatok (az 5. ellenőrzés E1 tétele; összevetés a sablontáblával: `teszt_kartya.Arnyekmondat`):
-NINCS_KAROLI_BELSO = ' *(a Károliban nincs ilyen vers: a szótár hivatkozása)*'     # s4.p2.jel.nincs_karoli
+NINCS_KAROLI_BELSO = ' *(a Károli-fordításban nincs ilyen vers; a hivatkozás a szótárból származik)*'   # s4.p2.jel.nincs_karoli
 KAROLI_BELSO = ' (héber számozás: %s)'                                             # s4.p2.jel.karoli.*
 
 
@@ -441,8 +441,8 @@ def takaritas(bek):
             bek.sub(rx, uj, vedett=_OLV_VEDETT, soronkent=True)
 
 
-FEJ_KERET = '**A szócikk feje (nyelvi háttér).** '         # árnyék: s4.p2.app.fej.eleje
-_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk feje \(nyelvi háttér\)\.\*\* )[HG]\d{1,4}[a-z]?\. [^֐-׿יִ-ﭏ\[\n]*?'
+FEJ_KERET = '**A szócikk nyelvi bevezetője.** '         # árnyék: s4.p2.app.fej.eleje
+_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk (?:nyelvi bevezetője|feje \(nyelvi háttér\))\.\*\* )[HG]\d{1,4}[a-z]?\. [^֐-׿יִ-ﭏ\[\n]*?'
                            r'(?=(?:[IV]+\. )?\[?[֐-׿יִ-ﭏ])')
 _SZAMLALO_RX = re.compile(r'(?:(?<=[֐-׿יִ-ﭏ\]‎])‎?|(?<=Qal)|(?<=[`\']al)|(?<=[`\']el)|(?<=[`\']il)|'
                           r'(?<=Hiphil)|(?<=Hophal)|(?<=Niphal))_\d+(?=[\s,;.)\]])')

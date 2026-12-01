@@ -81,11 +81,13 @@ class ALapon(unittest.TestCase):
         from lapgen import fo, konfig
         sorok = [s.szoveg for s in kozos.lap_keszit('ISTENTISZT-001').nezetek[
             konfig.NEZET_TUDOMANYOS]]
-        self.assertIn('| Zsolt 116:17 | Zsolt(LXX) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő a görögben (LXX-minusz) '
-                      '| LXX-minusz |', sorok)
+        # s5.lxx.elter, s5.gorog.minusz, s5.itelet.minusz, s5.osszesites (a mai sablontábla)
+        self.assertIn('| Zsolt 116:17 | Zsolt (Septuaginta) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő szó a görög '
+                      'fordításban | nincs megfelelő szó a görög fordításban |', sorok)
         # N196 (b), szerkesztői döntés (2026-11-23): az 1Kir 18:24 a több lemmás társítás részenkénti szűrésével egyező
-        self.assertIn('*Összesítés: egyező=13, ugyanaz a szócsalád=2, eltérő=0, nincs újszövetségi pár=0, LXX-minusz=1, '
-                      'a megfelelő nincs megállapítva=0, versszámozás miatt nem párosítva=0.*', sorok)
+        self.assertIn('*Összesen: 13 egyező, 2 azonos szócsaládba tartozó, 0 eltérő, 0 újszövetségi pár nélküli és 1 '
+                      'görög megfelelő nélküli eset; 0 esetben a megfelelő nincs megállapítva, 0 esetben a versszámozás '
+                      'miatt nincs párosítás.*', sorok)
         # egy hely (Z13 O71): héber LXX-híd mellett a görög 4.6 elmarad; a pont száma a lapon folytonos (O70)
         self.assertEqual(sum(1 for s in sorok if re.match(r'#### 4\.\d+\. LXX-híd$', s)), 1)
 

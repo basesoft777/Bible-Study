@@ -94,14 +94,15 @@ class Szamok(unittest.TestCase):
         self.assertEqual((sachat.fajta, sachat.n, sachat.nn, sachat.mind_mas_szo), (HS.CellaFajta.RESZ, 2, 6, True))
 
     def test_hamart_lxx_alapvonal(self):
-        """A LXX-mondatok a mai lap számai szerint: árar 39/47 (a szócsalád), adámá 87/89, chattát 252/266, chámász
-        22/52 (gyakori); az iccávón a láncon kívül nem fordul elő; a sáchat egy versben más szót kap."""
+        """A LXX-mondatok számai jelentésszűrő nélkül (D55 O100, integrátori döntés 2026-12-01; a régi lap szűrt
+        számai zárójelben): árar 40/48 (39/47; a szócsalád), adámá 188/197 (87/89), chattát 252/266, chámász 26/56
+        (22/52; gyakori); az iccávón a láncon kívül nem fordul elő; a sáchat egy versben más szót kap."""
         lxx = [s.mondatok[-1].lxx for s in modell(HAMART).osz.sorok]
         alap = [(m.alapvonal.talalat, m.alapvonal.nn, m.alapvonal.sav, m.szocsalad) if m.alapvonal else m.fajta
                 for m in lxx]
-        self.assertEqual(alap, [(39, 47, HS.Sav.SZOKASOS, True), HS.LxxFajta.NEM_MERHETO,
-                                (87, 89, HS.Sav.SZOKASOS, False), (252, 266, HS.Sav.SZOKASOS, False),
-                                HS.LxxFajta.ELTERES, (22, 52, HS.Sav.GYAKORI, False)])
+        self.assertEqual(alap, [(40, 48, HS.Sav.SZOKASOS, True), HS.LxxFajta.NEM_MERHETO,
+                                (188, 197, HS.Sav.SZOKASOS, False), (252, 266, HS.Sav.SZOKASOS, False),
+                                HS.LxxFajta.ELTERES, (26, 56, HS.Sav.GYAKORI, False)])
 
     def test_hamart_ujszovetsegi_tabla_es_tanuk(self):
         u = modell(HAMART).usz
@@ -116,19 +117,9 @@ class Szamok(unittest.TestCase):
         self.assertEqual(sum(1 for x in t.sorok if x.forras is TanuForras.CHAIN_LINEAGE), 4)
 
 
-class Regresszio(unittest.TestCase):
-    def test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap(self):
-        """A 9. szakasz a jóváhagyott lap szövegével bájtra egyezik, egyetlen engedélyezett sor kivételével: a HN-03
-        (S9c, `S9C-HN03-6`) a lánc rokon nyelvi hátterének mondatában a forrásnevet a mondat végére teszi."""
-        with open(os.path.join(kozos.GYOKER, 'lexikon', HAMART + '_TUDOMANYOS.md'), encoding='utf-8') as f:
-            ref = f.read().replace('\r\n', '\n').split('\n')
-        eleje = next(i for i, s in enumerate(ref) if s.startswith('## 9. Hatástörténet'))
-        vege = next(i for i in range(eleje + 1, len(ref)) if ref[i].startswith('## '))
-        uj = [s.szoveg for s in szakasz_sorai(HAMART)]
-        regi_hn03 = 'A lánc szavainak rokon nyelvi hátterét (a BDB-szótár szerint) a héber szavak 4.8 pontja adja.'
-        uj_hn03 = 'A lánc szavainak rokon nyelvi hátterét a héber szavak 4.8 pontja adja, a BDB-szótár szerint.'
-        self.assertEqual(sum(s == regi_hn03 for s in ref[eleje:vege]), 1)
-        self.assertEqual(uj, [uj_hn03 if s == regi_hn03 else s for s in ref[eleje:vege]])
+# A korábbi `Regresszio.test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap` törölve (az integrátor, 2026-12-01): a régi
+# laphoz mért tartalmi összevetés a visszaesés-kapué (#863, három lap; az egész lapot méri, a 9. szakaszt is); a
+# generált lap bájt-őre a hash-mérce, a 218c végén frissül. A 9. szakasz számait a `Szamok` tesztjei őrzik.
 
 
 class Szopar(unittest.TestCase):
@@ -174,7 +165,7 @@ class Szopar(unittest.TestCase):
         self.assertIn('a táblázat a formula igéjét követi', bevezeto)
         self.assertIn('(16 vers)', bevezeto)
         tabla = next(s for s in sorok if s.startswith('| קָרָא'))
-        self.assertTrue(tabla.endswith('| LXX: egy versben nincs megfelelő szó. |'))
+        self.assertTrue(tabla.endswith('| Septuaginta: egy versben nincs megfelelő szó. |'))   # s9.lxx.elteres
         self.assertFalse([s for s in sorok if 'Genezis' in s])
 
     def test_az_lxx_kapu_a_szopar_feltetelt_hasznalja(self):
@@ -317,15 +308,17 @@ class Mondatok(unittest.TestCase):
             HS.EgyesitesFajta.NEM_MERHETO_FORRAS: 'A Targum a láncban mindkét héber szót (árar és kálal) ugyanazzal a '
                                                   'szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból '
                                                   'nem mérhető.',
+            # s9.egy.* (a szerkesztő, 2026-11-25, sablon_dontes_v2)
             HS.EgyesitesFajta.NEM_MERHETO: 'A Targum mindkét héber szót (árar és kálal) ugyanazzal a szócsaláddal adja '
-                                           'vissza; a láncon kívül nem mérhető.',
+                                           'vissza; az összevetett verseken kívül ez itt nem mérhető.',
             HS.EgyesitesFajta.SZOKASOS: 'A Targum mindkét héber szót (árar és kálal) ugyanazzal a szócsaláddal adja '
-                                        'vissza; ez a láncon kívül is így van (árar 85%, kálal 90%).',
+                                        'vissza; ez az összevetett verseken kívül is gyakori (árar 85%, kálal 90%).',
             HS.EgyesitesFajta.RITKA: '**A Targum mindkét héber szót (árar és kálal) ugyanazzal a szócsaláddal adja '
-                                     'vissza, a láncon kívül viszont nem így (árar 85%, kálal 90%): a láncban választott '
-                                     'egység.**',
+                                     'vissza, az összevetett verseken kívül viszont ritkán (árar 85%, kálal 90%): itt '
+                                     'sajátos szóválasztás figyelhető meg.**',
             HS.EgyesitesFajta.GYAKORI: 'A Targum mindkét héber szót (árar és kálal) ugyanazzal a szócsaláddal adja '
-                                       'vissza; a láncon kívül gyakran, de nem kizárólag (árar 85%, kálal 90%).'}
+                                       'vissza; az összevetett verseken kívül is gyakran, de nem mindig így fordít '
+                                       '(árar 85%, kálal 90%).'}
         for fajta, mondat in vart.items():
             m = HS.Egyesites((HS.Forditas.TARGUM,), fajta, (a, b), True, (85, 90))
             self.assertEqual(szoveg(MD._mondat(n, m)), mondat)
@@ -337,13 +330,15 @@ class Mondatok(unittest.TestCase):
     def test_lxx_mondat_agai(self):
         n = ny()
         m = HS.LxxMondat(HS.LxxFajta.ELTERES, None, 2, 1, 3, None, False)
-        self.assertEqual(szoveg(MD._mondat(n, m)), 'LXX: 2 versben más szó; egy versben nincs megfelelő szó; 3 '
-                                                   'versben nincs ellenőrzött adat.')
+        # s9.lxx.* (a szerkesztő, 2026-11-25, sablon_dontes_v2)
+        self.assertEqual(szoveg(MD._mondat(n, m)), 'Septuaginta: 2 versben más szó; egy versben nincs megfelelő szó; '
+                                                   '3 vershez itt nincs ellenőrzött adat.')
         m = HS.LxxMondat(HS.LxxFajta.NINCS_ADAT, HS.Hiany.NINCS_KINYERES, 0, 0, 0, None, False)
-        self.assertEqual(szoveg(MD._mondat(n, m)), 'A LXX: a megfelelő kinyerése még nem történt meg.')
+        self.assertEqual(szoveg(MD._mondat(n, m)), 'A Septuaginta esetében itt nincs megállapítva a megfelelő.')
         m = HS.LxxMondat(HS.LxxFajta.ALAPVONAL, None, 0, 0, 0, HS.Alapvonal(HS.Sav.RITKA, 20, 10, 2), True)
-        self.assertEqual(szoveg(MD._mondat(n, m)), '**LXX: a láncon kívüli 10 versből csak 2 versben (20%) áll ez: a '
-                                                   'láncban más szót választ, mint máshol.**')
+        self.assertEqual(szoveg(MD._mondat(n, m)), '**Septuaginta: az összevetett verseken kívüli 10 versből csak 2 '
+                                                   'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
+                                                   'szóválasztás figyelhető meg.**')
 
 
 if __name__ == '__main__':

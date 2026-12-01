@@ -73,7 +73,9 @@ class Szamok(unittest.TestCase):
         self.assertEqual([h.kod for h, _db in m.kihagyott], ['Jer 6:7', 'Jer 51:46', 'Ez 12:19', 'Mik 6:12', 'Sof 1:9'])
         self.assertEqual((len(m.kihagyott), sum(db for _h, db in m.kihagyott)), (5, 8))
         mi = m.minosites
-        self.assertEqual((len(mi.parok), mi.erintett, mi.n, len(mi.jeloltek)), (5, 6, 49, 99))
+        # O91 (integrátori döntés, 2026-12-01): a pár tartomány-átfedéssel illeszt; a régi lap 5 pár / 6 érintett
+        # helye alulszámolt, a mai 6 / 8 az elfogadott érték (nem visszaesés).
+        self.assertEqual((len(mi.parok), mi.erintett, mi.n, len(mi.jeloltek)), (6, 8, 49, 99))
         self.assertEqual(mi.dontesek, ((KH.Dontes.ELUTASITVA, 99),))
         KH.kapu(m)
 

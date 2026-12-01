@@ -180,7 +180,8 @@ class Szakaszrend(unittest.TestCase):
         finally:
             szakaszok._rend = eredeti_rend
         for elem in ('- [3. Szótári háttér](#3-szótári-háttér)', '- [5. Kereszthivatkozások](#5-kereszthivatkozások)',
-                     '- [6. LXX-fordítói döntések](#6-lxx-fordítói-döntések)',
+                     '- [6. A görög Ószövetség fordításának szóválasztásai]'
+                     '(#6-a-görög-ószövetség-fordításának-szóválasztásai)',   # cim.lxx (sablontábla)
                      '- [7. Hatástörténet: ókori fordítások és értelmezők](#7-hatástörténet-ókori-fordítások-és-értelmezők)',
                      '- [9. Kapcsolatok](#9-kapcsolatok)'):
             self.assertIn(elem, uj)

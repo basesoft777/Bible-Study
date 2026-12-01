@@ -191,7 +191,8 @@ class Kriterium(_Alap):
         """DT-F218n, DT874 9. tétel: a „Negatív kritérium” sor a lap elejére hivatkozik, a kritériumot nem ismétli."""
         krit = [s['negativ_kriterium'] for s in _tabla('adat/motivumok.tsv') if s['id'] == HAMART][0]
         self.assertNotIn(krit[:60], self.lap)
-        self.assertIn('| Negatív kritérium | A lap elején áll ([Mi tartozik ide, és mi nem](#mi-tartozik-ide)). |',
+        # kolofon.mezo.kriterium, kolofon.ertek.kriterium (a mai sablontábla)
+        self.assertIn('| Kizárás feltétele | A meghatározásnál olvasható: [Mi tartozik ide, és mi nem](#mi-tartozik-ide). |',
                       self.lap)
 
 
@@ -203,7 +204,8 @@ class Jovahagyas(_Alap):
         atnezes = sorted(s['datum'] for s in _tabla('adat/lap_atnezesek.tsv')
                          if s['id'] == HAMART and s['ki'] == 'felhasználó')
         datum = (atnezes or [kiadasok[-1]['datum']])[-1]
-        self.assertIn('; a szerző a lap korábbi változatát hagyta jóvá (%s). A többi szakasz' % datum, self.lap)
+        # kolofon.jovahagyas.korabbi (a mai sablontábla)
+        self.assertIn('; a szerző a szócikk korábbi változatát hagyta jóvá (%s). A többi szakasz' % datum, self.lap)
         self.assertNotIn('a szerző jóváhagyta', self.lap)
         self.assertIs(SZ.kapu(self.modell), self.modell)
 
@@ -243,7 +245,7 @@ class Jovahagyas(_Alap):
         elso, utolso = adatok.javitasok[0], adatok.javitasok[-1]
         if (elso.year, elso.month) == (utolso.year, utolso.month):
             vart = elso.strftime('%Y.%m.%d') + ('' if elso == utolso else '–' + utolso.strftime('%d'))
-            self.assertIn('vetette el (%s) |' % vart, self.lap)
+            self.assertIn('döntött az ellenőrzés során jelzett helyekről (%s). |' % vart, self.lap)   # kolofon.szerkesztoi
         else:
             self.assertIn(elso.strftime('%Y.%m.%d'), self.lap)
             self.assertIn(utolso.strftime('%Y.%m.%d'), self.lap)
@@ -477,8 +479,8 @@ class Istentiszt(_Alap):
     AZONOSITO = ISTENTISZT
 
     def test_a_lap_elkeszul(self):
-        self.assertIn('| Negatív kritérium | A lap elején áll', self.lap)
-        self.assertIn('| ID | ISTENTISZT-001 |', self.lap)
+        self.assertIn('| Kizárás feltétele | A meghatározásnál olvasható', self.lap)   # kolofon.mezo/ertek.kriterium
+        self.assertIn('| A motívum azonosítója | ISTENTISZT-001 |', self.lap)        # kolofon.mezo.id
 
     def test_n223_licenckapu(self):
         self.assertEqual(SZ.licenc_hianyok(SZ.licenc_meres(self.korny, self.elozo)), [])

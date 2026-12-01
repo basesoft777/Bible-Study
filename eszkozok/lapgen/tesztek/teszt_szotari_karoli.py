@@ -105,7 +105,9 @@ class ALapon(unittest.TestCase):
             sorok14 = pont(azonosito, 'Rejtett / hamis párhuzam')
             konyvsorok = [s for s in sorok14 if s.startswith('- ') and s.endswith(' vers')]
             osszeg = sum(int(s.rsplit(' — ', 1)[1].split(' ')[0]) for s in konyvsorok)
-            self.assertIn('— %d vers, könyvenként' % osszeg, '\n'.join(sorok14), azonosito)
+            if konyvsorok:   # a mai s4.p14.hamis.cim (a szerkesztő, 2026-11-25)
+                self.assertIn('**Hamis párhuzam:** %d olyan Károli-vers következik könyvenként' % osszeg,
+                              '\n'.join(sorok14), azonosito)
             self.assertIn('<summary>A %d vers</summary>' % osszeg, '\n'.join(sorok14), azonosito)
             self.assertTrue(modell.nezetek)
 
