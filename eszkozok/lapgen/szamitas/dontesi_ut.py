@@ -11,7 +11,7 @@ from typing import Optional, Tuple
 from lapgen import bemenet
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
-from lapgen.ertekek import MaradtFajta, Megbizhatosag
+from lapgen.ertekek import KerdesRes, MaradtFajta, Megbizhatosag
 from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
 from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
@@ -72,7 +72,7 @@ class DontesiUt:
     szavak: Tuple[LancSzo, ...]
     maradt: Tuple[MaradtCsoport, ...]
     hataresetek: Tuple[Hatareset, ...]
-    kerdesek: Tuple[Tuple[str, Lathato], ...]   # (a tárgyaló szakasz azonosítója: ertelmezes / modszertan, a cím)
+    kerdesek: Tuple[Tuple[KerdesRes, Lathato], ...]   # (a tárgyaló szakasz: ertelmezes / modszertan, a cím)
 
 
 def _opcionalis(kezi):
@@ -146,7 +146,7 @@ def szamit(korny):
         maradt=tuple(maradt),
         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok
                           if s.megbizhatosag is not None and s.megbizhatosag is not Megbizhatosag.MAGAS),
-        kerdesek=tuple((res, proza(k)) for res, k in motivum_be.nyitott_kerdesek(b, motivum)))
+        kerdesek=tuple((KerdesRes(res), proza(k)) for res, k in motivum_be.nyitott_kerdesek(b, motivum)))
 
 
 def kapu(modell):

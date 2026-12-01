@@ -602,6 +602,15 @@ def kiiras(lathato):
 _CIM_HORGONY_TILTOTT_RX = re.compile(r'[^\w\- ]')
 
 
+def osszetett_horgony(*reszek):
+    """Szerkezeti horgony kötőjellel összefűzött részekből (`szotari-heber-3`); a részek szövegek vagy egész számok.
+    Nem látható szöveg: a horgony a lapon csak azonosító."""
+    for r in reszek:
+        if isinstance(r, bool) or not isinstance(r, (str, int)) or r == '':
+            raise SzovegHiba('osszetett_horgony(): a rész nem üres szöveg vagy egész szám legyen: %r' % (r,))
+    return Horgony('-'.join('%s' % r for r in reszek))
+
+
 def cim_horgony(cim):
     """Egy címsor horgonya a címből, ahogy a megjelenítők képzik: kisbetű, az írásjelek nélkül, a szóköz helyén
     kötőjel. A cím szövege nem változik: a horgony szerkezeti azonosító (ahogy az igehely horgonya is itt

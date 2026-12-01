@@ -192,7 +192,7 @@ def _hatar(iro, ny, szakasz, modell, keret):
             for h in modell.hataresetek)))
     if modell.kerdesek:
         for res, kerdes in modell.kerdesek:   # csak a cím és a horgony; az első mondat a 10./11. szakaszé (Z13 O31)
-            iro.sor(ny.s('d15.kerdes', kerdes=kerdes, horgony=K.szakasz_horgony(keret, res)))
+            iro.sor(ny.s('d15.kerdes', kerdes=kerdes, horgony=K.szakasz_horgony(keret, res.value)))
         iro.ures()
         _bekezdes(iro, ny.s('d15.kifejtes', e_szam=keret.rend.sorszam(ERTELMEZES),
                             e_cim=ny.s(keret.rend.cim_kulcs(ERTELMEZES)), m_szam=keret.rend.sorszam(MODSZERTAN),

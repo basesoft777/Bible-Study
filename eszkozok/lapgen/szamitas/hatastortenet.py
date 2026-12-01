@@ -12,6 +12,7 @@ Targum-forrás; a régi kód ezt kódba írt könyvlistából vette, és a forr�
 mondott. A Peshitta mondata a forrás állapotából (B73) jön.
 """
 import dataclasses
+from dataclasses import replace as _felulir
 import datetime
 import enum
 from typing import Optional, Tuple
@@ -653,13 +654,13 @@ def _osszevon(tanuk):
     egymás alatt állnak, a szerző első helye szerinti sorrendben (Z13 O104, D55 15.)."""
     csoport = {}
     for t in tanuk:
-        kulcs = dataclasses.replace(t, helyek=())
+        kulcs = _felulir(t, helyek=())
         csoport.setdefault(kulcs, []).extend(t.helyek)
     szerzo = {}
     for i, k in enumerate(csoport):
         szerzo.setdefault(k.tanu, i)
     sorrend = sorted(enumerate(csoport.items()), key=lambda x: (szerzo[x[1][0].tanu], x[0]))
-    return tuple(dataclasses.replace(k, helyek=tuple(h)) for _, (k, h) in sorrend)
+    return tuple(_felulir(k, helyek=tuple(h)) for _, (k, h) in sorrend)
 
 
 def szamit(korny):

@@ -9,6 +9,7 @@ Fordítás-állapot (GK-15, T5): ahol a magyar szöveg hiányzik (az angol erede
 azt a modell tételesen felsorolja (`forditas_allapot`); kiadási módban a kapu ilyen tétellel megáll.
 """
 import dataclasses
+from dataclasses import replace as _felulir
 import enum
 from typing import Optional, Tuple
 
@@ -36,7 +37,7 @@ from lapgen.szamitas.szotari_nave import Tematikus
 from lapgen.szamitas.szotari_sece import Sece
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo, Szoveg
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Horgony, Igehely, Lathato, Proveniencia, Strong, idezet, proza, prov
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, osszetett_horgony, proza, prov
 
 
 class Nyelv(enum.Enum):
@@ -533,7 +534,7 @@ def szamit(korny):
     nyelvek = _lathato_pontok(nyelvek)
     elso = next((i for i, r in enumerate(nyelvek) if r.sece.tablak), None)
     if elso is not None:
-        nyelvek = tuple(dataclasses.replace(r, sece_labjegyzet=True) if i == elso else r for i, r in enumerate(nyelvek))
+        nyelvek = tuple(_felulir(r, sece_labjegyzet=True) if i == elso else r for i, r in enumerate(nyelvek))
     return Szocikkek(
         kiadas=korny.mod.value == konfig.MOD_KIADAS,
         szavak=tuple(f.szo(s) for s in szavak),
@@ -571,7 +572,7 @@ def _lathato(r, heber_lxx):
 
 def _lathato_pontok(nyelvek):
     heber_lxx = any(r.nyelv is Nyelv.HEBER and r.szavak and r.lxx is not None for r in nyelvek)
-    return tuple(dataclasses.replace(r, pontok=tuple(_lathato(r, heber_lxx))) for r in nyelvek)
+    return tuple(_felulir(r, pontok=tuple(_lathato(r, heber_lxx))) for r in nyelvek)
 
 
 KOZOS = 'kozos'   # a közös pontok kulcsa a számozásban (a nyelvrészeké a nyelv értéke)
@@ -592,7 +593,7 @@ def pont_szamozas(modell):
 
 def pont_horgony(nyelv, pont):
     """A pont címsora előtt álló horgony: a táblabeli sorszámból, így a lapon látható szám változása nem mozdítja."""
-    return Horgony('szotari-%s-%d' % (nyelv, pont))
+    return osszetett_horgony('szotari', nyelv, pont)
 
 
 def _kozos_lathato(pontok, tematikus, karoli):

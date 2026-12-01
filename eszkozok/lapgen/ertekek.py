@@ -172,6 +172,12 @@ class MotivumKapcsolatTipus(enum.Enum):
     KOZOS_IGEHELY = 'közös_igehely'
 
 
+class KerdesRes(enum.Enum):
+    """A nyitott kérdést tárgyaló rés, egyben a lap szakaszának azonosítója (a 15. szakasz kérdéslistája, Z13 O31)."""
+    ERTELMEZES = 'ertelmezes'
+    MODSZERTAN = 'modszertan'
+
+
 class ForrasAllapot(enum.Enum):
     """Egy forrás állapota a bemeneti jegyzékben (B68 `allapot`; T7, GK-28): ebből és az adat tényleges állapotából jön
     a forrás-állapot mondata."""
