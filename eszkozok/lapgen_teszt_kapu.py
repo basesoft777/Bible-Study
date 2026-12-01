@@ -19,10 +19,14 @@ Minősítés (egy bukás = a unittest `FAIL:`/`ERROR:` sora, a hozzá tartozó t
   * JELZÉS, nem bukás (az integrátor döntése, 2026-12-01): a listás teszt zöld lett vagy eltűnt -- a sor kivehető a listából.
 
 Egy sor: `tesztfajl` (`teszt_kartya.py`, az `eszkozok/lapgen/tesztek/` alatt) · `teszt` (`Osztály.metódus`) · `minta` (reguláris
-kifejezés a bukás blokkjára, kötelező, legalább 12 karakter: a mért assert-üzenet jellemző része) · `ok` · `feltetel` (mikor
-szűnik meg) · `megmert` (`ÉÉÉÉ-HH-NN main@<commit>`: a main commitja, amelyen a bukást mérték).
+kifejezés a bukás blokkjára a fejsor nélkül, kötelező, legalább 12 karakter: a mért assert-üzenet vagy a traceback forrássorának
+jellemző része; az általános szöveg -- `AssertionError`, `Traceback (most recent call last)`, `False is not true`, a kivétel
+osztályneve -- nem számít bele: nélküle is legalább 8 betű vagy számjegy kell) · `ok` · `feltetel` (mikor szűnik meg) · `megmert`
+(`ÉÉÉÉ-HH-NN main@<commit>`: a main commitja, amelyen a bukást mérték).
 
-Mit NEM mér: hogy a listás teszt a mintán belül rosszabbul bukik-e (ugyanaz az üzenet, más szám); a gyors (`--gyors`) push előtti
+Mit NEM mér: hogy a listás teszt a mintán belül rosszabbul bukik-e (ugyanaz az üzenet, más szám); hogy a minta a sajátos részén
+belül elég szűk-e (a kapu csak az általános szöveget szűri ki); mentett kimenetnél (`--kimenet`) hogy egy listás teszt futott-e (a
+nem bukott listás teszt ott nem „zöld”, csak „nem bukott a kimenetben”); a gyors (`--gyors`) push előtti
 próbában nem fut (a teljes kapu futtatja, lapgen-érintő diffnél); a CI-ben nem fut (nincs lapgen-futás a CI-ben).
 
 CLI:
@@ -47,6 +51,9 @@ TESZT_MAPPA = 'eszkozok/lapgen/tesztek'
 OSZLOPOK = ['tesztfajl', 'teszt', 'minta', 'ok', 'feltetel', 'megmert']
 MEGMERT_MINTA = re.compile(r'^\d{4}-\d{2}-\d{2} main@[0-9a-f]{7,40}$')
 MIN_MINTA_HOSSZ = 12
+MIN_SAJAT = 8   # a minta általános szöveg nélküli része: legalább ennyi betű vagy számjegy
+# a minta általános része (F251 ellenőr 1, 2.): ez minden bukásra illik, a tesztből semmit nem hordoz (a traceback kerete is: fájlút, sorszám, tesztnév)
+ALTALANOS = re.compile(r'Traceback|\(?most recent call last\)?|\(?most recent call|\(?most recent|False is not true|True is not false|\b\w*(?:Error|Exception)\b|File \"[^\"]*\"|\bline \d+|\btest_\w+|\bteszt_\w+(?:\.py)?')
 # `FAIL: test_x (teszt_kartya.Osztaly.test_x)`; importhibánál `ERROR: teszt_x (unittest.loader._FailedTest.teszt_x)`
 # subTest-bukásnál a zárójel után `[üzenet]` vagy `(param=…)` áll
 FEJ_SOR = re.compile(r'^(FAIL|ERROR): (\w+) \(([\w.]+)\)(?: \[.*\]| \(.*\))?\s*$')
@@ -124,8 +131,19 @@ def teszt_letezik(fajl, teszt, gyoker=None):
     return re.search(r'def %s\(' % re.escape(teszt.split('.')[-1]), tartalom) is not None
 
 
-def minosit(kimenet, sorok, letezik=teszt_letezik):
-    """(ujak, ismertek, jelzesek): ujak = [(fajl, teszt, ok)], ismertek = [(fajl, teszt)], jelzesek = [szöveg]."""
+def minta_terep(blokk):
+    """A blokk része, amelyre a minta illeszkedhet: a traceback-tól (ha nincs: a fejsor után), hogy a fejsor tesztneve ne
+    illeszkedjen."""
+    sorok = blokk.split('\n')
+    for i, s in enumerate(sorok):
+        if s.startswith('Traceback'):
+            return '\n'.join(sorok[i:])
+    return '\n'.join(sorok[1:])
+
+
+def minosit(kimenet, sorok, letezik=teszt_letezik, teljes=True):
+    """(ujak, ismertek, jelzesek): ujak = [(fajl, teszt, ok)], ismertek = [(fajl, teszt)], jelzesek = [szöveg]. `teljes=False`
+    (mentett kimenet): a nem bukott listás teszt csak „nem bukott a kimenetben”, mert a kimenet részleges futásé is lehet."""
     lista = {(s['tesztfajl'], s['teszt']): s for _, s in sorok}
     ujak, ismertek, jelzesek, bukott = [], [], [], set()
     for fajl, teszt, blokk in bukasok(kimenet):
@@ -133,7 +151,7 @@ def minosit(kimenet, sorok, letezik=teszt_letezik):
         s = lista.get((fajl, teszt))
         if s is None:
             ujak.append((fajl, teszt, 'nincs az ismert listán'))
-        elif not re.search(s['minta'], blokk):
+        elif not re.search(s['minta'], minta_terep(blokk)):
             ujak.append((fajl, teszt, 'a listán áll, de más okból bukik (a minta nem illeszkedik: %s)' % s['minta']))
         else:
             ismertek.append((fajl, teszt))
@@ -145,11 +163,23 @@ def minosit(kimenet, sorok, letezik=teszt_letezik):
             continue
         if fajl in kiesett_modul or (fajl, teszt.split('.')[0]) in kiesett_osztaly:
             jelzesek.append('a listás teszt nem futott (%s %s): a modul vagy az osztály előkészítése elbukott' % (fajl, teszt))
+        elif not teljes:
+            jelzesek.append('a listás teszt nem bukott a mentett kimenetben (%s %s): csak a teljes sor futásánál vehető ki a listából'
+                            % (fajl, teszt))
         elif not letezik(fajl, teszt):
             jelzesek.append('a listás teszt eltűnt (%s %s): a sor kivehető a listából' % (fajl, teszt))
         else:
             jelzesek.append('a listás teszt zöld (%s %s): a sor kivehető a listából' % (fajl, teszt))
     return ujak, ismertek, jelzesek
+
+
+def sajat_resz(minta):
+    """A minta betűi és számjegyei az általános szöveg nélkül (az escape-elt jel önmagát adja; a reguláris osztályjel -- szó,
+    számjegy, szóköz, szóhatár -- nem számít)."""
+    szoveg = re.sub(r'\\[wWdDsSbB]', ' ', minta)
+    szoveg = re.sub(r'\\(.)', r'\1', szoveg)
+    szoveg = ALTALANOS.sub(' ', szoveg)
+    return sum(1 for c in szoveg if c.isalnum())
 
 
 def sor_hibai(sor):
@@ -168,6 +198,10 @@ def sor_hibai(sor):
             if len(sor['minta'].strip()) < MIN_MINTA_HOSSZ or re.search(sor['minta'], ''):
                 h.append('a `minta` legalább %d karakteres, üres szövegre nem illeszkedő kifejezés (a mért assert-üzenet része)'
                          % MIN_MINTA_HOSSZ)
+            elif sajat_resz(sor['minta']) < MIN_SAJAT:
+                h.append('a `minta` általános szövegen (%s) kívül legalább %d betűt vagy számjegyet hordoz: a mért assert-üzenet '
+                         'vagy a traceback forrássorának sajátos része' % ('AssertionError, Traceback, False is not true, kivételnév',
+                                                                            MIN_SAJAT))
         except re.error as ex:
             h.append('a `minta` nem érvényes reguláris kifejezés: %s' % ex)
     return h
@@ -242,7 +276,7 @@ def futtat(kimenet_fajl=None):
         print('HIBA: a lapgen-tesztsor kimenetében nincs összegző sor (`Ran N tests`): a futás nem fejeződött be.')
         print('\n'.join(kimenet.splitlines()[-20:]))
         return 1
-    ujak, ismertek, jelzesek = minosit(kimenet, sorok)
+    ujak, ismertek, jelzesek = minosit(kimenet, sorok, teljes=not kimenet_fajl)
     futott, bukott = osz
     if bukott != len(ujak) + len(ismertek):
         print('HIBA: az összegző sor %d bukást mond, az azonosított bukás %d: a kimenet nem értelmezhető biztosan.'

@@ -104,6 +104,32 @@ class Minosites(unittest.TestCase):
         _, _, jelzes = K.minosit(kimenet(), [(2, lista_sor())], lambda f, t: False)
         self.assertIn('eltűnt', jelzes[0])
 
+    def test_mentett_kimenetnel_nem_zold(self):
+        # F251 ellenőr 1, 5.: a mentett (esetleg részleges) kimenetben nem bukott listás teszt nem „zöld: kivehető”
+        _, _, jelzes = K.minosit(kimenet(), [(2, lista_sor())], mind_letezik, teljes=False)
+        self.assertEqual(len(jelzes), 1)
+        self.assertNotIn('zöld', jelzes[0])
+        self.assertIn('nem bukott a mentett kimenetben', jelzes[0])
+
+    def test_a_minta_a_fejsorra_nem_illeszkedik(self):
+        # F251 ellenőr 1, 2.: a fejsor tesztneve nem menti fel a más okból bukó tesztet
+        ki = kimenet(bukas('teszt_kartya', 'Arnyekmondat', 'test_a_nyelvi_bevezeto', 'KeyError: sz9'))
+        sor = lista_sor(teszt='Arnyekmondat.test_a_nyelvi_bevezeto', minta='nyelvi_bevezeto \\(teszt_kartya')
+        ujak, _, _ = K.minosit(ki, [(2, sor)], mind_letezik)
+        self.assertEqual(len(ujak), 1)
+
+    def test_a_forrassorral_szukitett_minta_illeszkedik(self):
+        b = bukas('teszt_resek', 'Szakirodalom', 'test_b', 'False is not true')
+        b.insert(5, "    self.assertTrue(any(s.endswith('(Keresve: OpenAlex)') for s in sorok))")
+        sor = lista_sor('teszt_resek.py', 'Szakirodalom.test_b',
+                        r"s\.endswith\('\(Keresve: OpenAlex\)'\)[\s\S]*AssertionError: False is not true")
+        ujak, ismertek, _ = K.minosit(kimenet(b), [(2, sor)], mind_letezik)
+        self.assertEqual((ujak, len(ismertek)), ([], 1))
+        masik = bukas('teszt_resek', 'Szakirodalom', 'test_b', 'False is not true')   # ugyanaz az üzenet, másik assert
+        masik.insert(5, "    self.assertTrue(any(s.endswith('(Carr, 2020)') for s in sorok))")
+        ujak, _, _ = K.minosit(kimenet(masik), [(2, sor)], mind_letezik)
+        self.assertEqual(len(ujak), 1)
+
 
 class Sorszabaly(unittest.TestCase):
     def test_ervenyes_sor(self):
@@ -113,6 +139,16 @@ class Sorszabaly(unittest.TestCase):
         self.assertTrue(K.sor_hibai(lista_sor(minta='')))
         self.assertTrue(K.sor_hibai(lista_sor(minta='.*')))
         self.assertTrue(K.sor_hibai(lista_sor(minta='(?:x)?' * 3)))   # üres szövegre is illeszkedik
+
+    def test_altalanos_minta_hiba(self):
+        # F251 ellenőr 1, 2.: a csak általános szöveg (és a traceback kerete) nem minta
+        for m in ('AssertionError: False is not true', 'AssertionError: False is not true :', 'AssertionError: x',
+                  r'Traceback \(most recent call last\)', r'Traceback \(most recent', r'\w{12}[\s\S]*',
+                  r'File "x\.py", line 12, in test_a_vitatott', r'ValueError: TypeError: KeyError'):
+            self.assertTrue(K.sor_hibai(lista_sor(minta=m)), m)
+        for m in (r"s\.endswith\('\(Keresve: OpenAlex\)'\)[\s\S]*AssertionError: False is not true",
+                  r'AssertionError: 0 != 1 : HAMART\-001', 'nyelvi bevezetője'):
+            self.assertEqual(K.sor_hibai(lista_sor(minta=m)), [], m)
 
     def test_megmert_alak(self):
         self.assertTrue(K.sor_hibai(lista_sor(megmert='ma')))
