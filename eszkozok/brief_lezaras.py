@@ -175,6 +175,16 @@ def merge_a_brieffel(b, terkep, gyoker, ref='HEAD'):
     return None, 'a brief allapota a merge ota valtozott (a menet folytatodott)'
 
 
+def nyitott_lepesek(gyoker, szam):
+    """F247 (E45): a brief szalanak nyitott lepesei az `adat/terv_lepesek.tsv`-ben; a lezaras addig nem megy."""
+    ut = os.path.join(gyoker, 'adat', 'terv_lepesek.tsv')
+    if not os.path.isfile(ut):
+        return []
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x.strip() and not x.startswith('#')]
+    return [r[1] for r in sorok[1:] if len(r) > 3 and r[0] == str(szam) and r[3] == 'nyitott']
+
+
 def lezarando(gyoker=REPO, ref='HEAD'):
     """[(brief, pr_szam)] a lezarhato briefek, es [(brief, ok)] a nem lezarhatok (csak a merge-elt PR-uak)."""
     briefek = F.briefek_beolvas(gyoker)
@@ -184,6 +194,10 @@ def lezarando(gyoker=REPO, ref='HEAD'):
         if b.szam is None or b.allapot == 'lezarva' or hibak_akadaly(b):
             continue
         mehet, ok = csak_merge_hatra(b)
+        if mehet:
+            nyitott = nyitott_lepesek(gyoker, b.szam)
+            if nyitott:
+                mehet, ok = False, 'a szal nyitott lepese (adat/terv_lepesek.tsv): %s' % ', '.join(nyitott)
         mergelve, ok2 = merge_a_brieffel(b, terkep, gyoker, ref) if mehet else (None, None)
         if mehet and mergelve:
             lezar.append((b, mergelve[1]))
