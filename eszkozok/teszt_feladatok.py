@@ -262,6 +262,20 @@ class CodeReviewTest(Alap):
     def test_felkesz_jelentes_nem_bukik(self):
         self.assertEqual(self.jelentes('# F251\n\nmenet\n'), [])
 
+    def test_fejminta_kotojel_nelkul_kisbetuvel(self):
+        self.assertEqual(self.jelentes('## code review (high)\nx\n\n## Független ellenőrzés — 1.\nTISZTA\n'), [])
+
+    def test_eszkalalt_konnyitett_szint_bukik(self):
+        self.assertTrue(self.jelentes('## Független ellenőrzés — 1.\nSZINT-ESZKALÁCIÓ: konnyitett → teljes\n',
+                                      szam=252, ir='naplok/x.md'))
+
+    def test_regi_ellenor_fajl(self):
+        os.makedirs(os.path.join(self.g.ut, 'naplok'), exist_ok=True)
+        with open(os.path.join(self.g.ut, 'naplok', 'ELLENOR_F253_1.md'), 'w', encoding='utf-8') as f:
+            f.write('TISZTA\n')
+        self.assertTrue(self.jelentes('# F253\n\nmenet\n', szam=253))
+        self.assertEqual(self.jelentes('# F253\n\n## Code-review\nx\n', szam=253), [])
+
     def test_regi_feladat_es_konnyitett_szint_nem_bukik(self):
         self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\n', szam=250), [])
         self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\n', szam=252, ir='naplok/x.md'), [])
