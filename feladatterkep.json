@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "5480ebc2"
+   "commit": "f316365e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7993,6 +7993,18 @@
      "🟢"
     ],
     "sor": 945,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1018",
+    "feladat": "F0.81 B6 — a HAMART-001 kiadott lap és a Sefaria-csere",
+    "kerdes": "„A Sefaria-kör a BDB-szövegben a `[…]` jelölő helyére a rokon nyelvi szót írja; a kiadott HAMART-001 lap két szócikk (H0127, H7843) magyar BDB-fejét idézi `arab […]` alakban, és a kiadott lap tartalma új kiadás nélkül nem változhat (E28). Mi legyen a két szócikkel?” *(forrás: `naplok/F0.81_B_jelentes.md` 5. szakasz, a #956 CI-je)*",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 946,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
