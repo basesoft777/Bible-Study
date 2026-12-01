@@ -129,6 +129,8 @@ Minden kész motívumhoz egy „Károli-ujjlenyomat": Strong-készlet, magyar sz
 
 ## 2. Olvasói kimenet: HTML, tipográfia, keresés
 
+> *ELAVULT a hosting-út választásában (jelölve 2026-12-01, a szerkesztő: „Igen, jelöld”): az olvasó statikus mag + vékony API (DT990), a VPS-en, elé Cloudflare-gyorsítótár (DT974). A tipográfiai és keresési rész a #955 felmérésével együtt olvasandó (`naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md`).*
+
 A választható tipográfia/színséma és a keresés nem ugyanazt a kérdést dönti el. A tipográfia HTML-ben triviális: CSS-változók, egy kapcsoló, a választás a böngészőben megmarad. A keresésnél a kérdés nem az, hogy HTML-e, hanem hogy hol él az adat lekérdezéskor.
 
 | út | hogyan | mit ad | mit nem |
@@ -140,6 +142,8 @@ A választható tipográfia/színséma és a keresés nem ugyanazt a kérdést d
 A DT-F33f (2026-10-04) szerint a STEPBible-származék CC BY 4.0 alatt terjeszthető, így az 1. út sem esik ki; a választást a kereskedelmi/nem kereskedelmi kimenet (DT-F33j) és az offline-igény dönti el, nem a licenc. Mindhárom ugyanabból az SQLite-adatbázisból dolgozik. Az adatvagyon egy fájlba rendezése a sémával (vers, token, Strong, Károli-szó, motívum, kapcsolat, lexikon) bármelyik felületnél kell, és nem dönt el semmit korán. A felület-kérdés csak a védelem és az offline-igény függvénye. Előbb a keresési követelménylista (4. szakasz), abból a séma, abból az SQLite.
 
 ## 3. Serverless működés (Netlify)
+
+> *ELAVULT (jelölve 2026-12-01, a szerkesztő: „Igen, jelöld”): Netlify nem lesz; a tárhely a VPS, elé Cloudflare-gyorsítótár (DT974), az olvasó statikus mag + vékony API (DT990).*
 
 Nincs saját szerver: a lekérdező function csak kérésre fut, az ingyenes keret (125 ezer hívás/hó) bőven elég.
 
@@ -440,6 +444,8 @@ Igen, mind a 26 pontra.
 A mostani körben egyik sem áll fenn. Az SQLite marad, és bármelyik felület-út ugyanezt a fájlt viszi.
 
 ## 8. Hosting: Netlify Function vs. cPanel
+
+> *ELAVULT (jelölve 2026-12-01, a szerkesztő: „Igen, jelöld”): sem Netlify, sem cPanel; a tárhely a VPS, elé Cloudflare-gyorsítótár (DT974), az olvasó statikus mag + vékony API (DT990).*
 
 Ha van cPanel-tárhely, az egész (HTML + API + SQLite) menjen oda — a legkevesebb mozgó alkatrész a három út közül. A tárhely dönti el, hogy PHP vagy Python a lekérdező.
 
