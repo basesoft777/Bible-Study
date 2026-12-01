@@ -3096,5 +3096,147 @@ class E45Teszt(unittest.TestCase):
         self.assertIn('E45', SZ.SZABALY_LEIRAS)
 
 
+
+class E46Teszt(unittest.TestCase):
+    """E46: a lapgenerátor modultérképe (`eszkozok/lapgen/TERKEP.md`) egyezik a `lapgen_terkep.py` kimenetével (F250)."""
+
+    SABLON = ('# teszt\nkulcs\tmondat\tparameterek\tszakasz\teredet\tdontes\n'
+              'k3.okok.fej\tOk\t-\t3\t-\t-\nk3.miert.szo\tSzó\t-\t3\t-\t-\n')
+    MODUL = ('"""lapgen.megjelenites.md.kizart — a „3. Kizárt” szakasz. Második mondat."""\n'
+             'from lapgen import fo\n\nAZONOSITO = \'kizart\'\n_F = (\'k3.okok.fej\',)\n\n\n'
+             'def megjelenit(ny):\n    return ny.s(\'k3.miert.szo\')\n')
+
+    def _gyoker(self):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        os.makedirs(os.path.join(gy, 'adat'))
+        os.makedirs(os.path.join(gy, 'eszkozok', 'lapgen', 'megjelenites', 'md'))
+        with open(os.path.join(gy, 'adat', 'lapgen_sablonok.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(self.SABLON)
+        for rel, tart in (('fo.py', '"""lapgen.fo — belépés."""\n\n\ndef futtat():\n    pass\n'),
+                          ('megjelenites/md/kizart.py', self.MODUL)):
+            with open(os.path.join(gy, 'eszkozok', 'lapgen', *rel.split('/')), 'w', encoding='utf-8',
+                      newline='\n') as f:
+                f.write(tart)
+        return gy
+
+    def _ir(self, gy, szoveg):
+        with open(os.path.join(gy, 'eszkozok', 'lapgen', 'TERKEP.md'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def test_naprakesz_rendben(self):
+        gy = self._gyoker()
+        T = SZ._lapgen_terkep_modul()
+        friss = T.terkep(gy)
+        self.assertTrue(friss.startswith('# GENERÁLT:'))
+        self.assertIn('md/kizart:(modul)', friss)
+        self.assertIn('md/kizart:megjelenit', friss)
+        self.assertIn('ny: megjelenit() · imp: fo · kulcs: k3(2) · →sz 3', friss)
+        self.assertIn('a „3. Kizárt” szakasz.', friss)
+        self.assertNotIn('Második mondat', friss)
+        self._ir(gy, friss)
+        self.assertEqual(SZ.e46_lapgen_terkep(root=gy), [])
+        self._ir(gy, friss.replace('\n', '\r\n'))   # a CRLF-es munkapéldány nem bukik
+        self.assertEqual(SZ.e46_lapgen_terkep(root=gy), [])
+
+    def test_elavult_hiba_paranccsal(self):
+        gy = self._gyoker()
+        T = SZ._lapgen_terkep_modul()
+        self._ir(gy, T.terkep(gy))
+        with open(os.path.join(gy, 'eszkozok', 'lapgen', 'megjelenites', 'md', 'kizart.py'), 'a',
+                  encoding='utf-8') as f:
+            f.write('\n\ndef uj_fuggveny():\n    pass\n')
+        t = SZ.e46_lapgen_terkep(root=gy)
+        self.assertEqual(len(t), 1)
+        self.assertEqual(t[0].szint, 'HIBA')
+        self.assertIn('elavult', t[0].reszlet)
+        self.assertIn('python eszkozok/lapgen_terkep.py --ir', t[0].reszlet)
+
+    def test_sablontabla_valtozasa_is_elavit(self):
+        gy = self._gyoker()
+        T = SZ._lapgen_terkep_modul()
+        self._ir(gy, T.terkep(gy))
+        with open(os.path.join(gy, 'adat', 'lapgen_sablonok.tsv'), 'a', encoding='utf-8', newline='\n') as f:
+            f.write('k3.uj\tÚj\t-\t3\t-\t-\n')
+        self.assertEqual(len(SZ.e46_lapgen_terkep(root=gy)), 1)
+
+    def test_fuggvenytorzs_szerkesztese_nem_avit(self):
+        gy = self._gyoker()
+        T = SZ._lapgen_terkep_modul()
+        self._ir(gy, T.terkep(gy))
+        ut = os.path.join(gy, 'eszkozok', 'lapgen', 'fo.py')
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('"""lapgen.fo — belépés."""\n\n\ndef futtat():\n    x = 1\n    return x\n')
+        self.assertEqual(SZ.e46_lapgen_terkep(root=gy), [])
+
+    def test_helyorzo_nem_kerul_a_terkepre(self):
+        T = SZ._lapgen_terkep_modul()
+        self.assertEqual(T.elso_mondat('lapgen.x — kapuk (GK-03; DT-F218d (a), réteg). Más.'), 'kapuk.')
+        self.assertEqual(T.elso_mondat('kapu (GK-03) és N-F12a.'), 'kapu (GK-03) és ….')
+
+    def test_bekotes_importalt_azonositoval(self):
+        """A bekötés azonosítója importált névből is feloldódik (md/resek: `from ... import RES_X`)."""
+        gy = self._gyoker()
+        alap = os.path.join(gy, 'eszkozok', 'lapgen')
+        os.makedirs(os.path.join(alap, 'szamitas'))
+        fajlok = {
+            'szakaszok.py': 'def _rend():\n    return (SzakaszLeiro(\'fej\', False), SzakaszLeiro(\'ertelmezes\', True))\n',
+            'szamitas/resek.py': 'RES_E = \'ertelmezes\'\n\n\ndef szamit_e():\n    pass\n',
+            'megjelenites/md/resek.py': ('from lapgen.szamitas.resek import RES_E\n\nAZONOSITO_E, = RES_E,\n\n\n'
+                                         'def megjelenit_e():\n    pass\n'),
+            'bekotes.py': ('from lapgen.megjelenites.md import resek as md_resek\n'
+                           'from lapgen.szamitas import resek as sz_resek\n\n\ndef bekot(rend):\n'
+                           '    rend.bekot(md_resek.AZONOSITO_E, sz_resek.szamit_e, md_resek.megjelenit_e)\n'),
+        }
+        for rel, tart in fajlok.items():
+            with open(os.path.join(alap, *rel.split('/')), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(tart)
+        friss = SZ._lapgen_terkep_modul().terkep(gy)
+        self.assertIn('| 1 | ertelmezes | szamitas/resek.szamit_e | md/resek.megjelenit_e |  |', friss)
+
+    def test_pont_nelkuli_kulcs_csak_kulcshivasban(self):
+        gy = self._gyoker()
+        with open(os.path.join(gy, 'adat', 'lapgen_sablonok.tsv'), 'a', encoding='utf-8', newline='\n') as f:
+            f.write('szam\t{n}\t-\tkeret\t-\t-\nszamnev.1\tegy\t-\tkeret\t-\t-\n')
+        with open(os.path.join(gy, 'eszkozok', 'lapgen', 'szoveg.py'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('import re\n\n\ndef f(m):\n    return m.group(\'szam\')\n')
+        with open(os.path.join(gy, 'eszkozok', 'lapgen', 'megjelenites', 'md', 'lxx.py'), 'w', encoding='utf-8',
+                  newline='\n') as f:
+            f.write('def g(ny, n):\n    return ny.s(\'szam\', n=n) + ny.s(ny.kulcs(\'szamnev\', str(n)))\n')
+        friss = SZ._lapgen_terkep_modul().terkep(gy)
+        self.assertIn('`szam`(1): md/lxx:g', friss)
+        self.assertIn('`szamnev.*` (1): md/lxx:g', friss)
+        self.assertNotIn('szoveg:f', friss)
+
+    def test_atnevezett_sablontabla_nem_nema(self):
+        gy = self._gyoker()
+        os.remove(os.path.join(gy, 'adat', 'lapgen_sablonok.tsv'))
+        t = SZ.e46_lapgen_terkep(root=gy)
+        self.assertEqual(len(t), 1)
+        self.assertIn('hiányzik', t[0].reszlet)
+
+    def test_hianyzo_terkep_hiba(self):
+        t = SZ.e46_lapgen_terkep(root=self._gyoker())
+        self.assertEqual(len(t), 1)
+        self.assertIn('hiányzik', t[0].reszlet)
+        self.assertIn('--ir', t[0].reszlet)
+
+    def test_szintaktikai_hiba_nem_omlik_ossze(self):
+        gy = self._gyoker()
+        with open(os.path.join(gy, 'eszkozok', 'lapgen', 'fo.py'), 'w', encoding='utf-8') as f:
+            f.write('def (:\n')
+        t = SZ.e46_lapgen_terkep(root=gy)
+        self.assertEqual(len(t), 1)
+        self.assertIn('nem generálható', t[0].reszlet)
+
+    def test_a_valodi_repo_egyezik(self):
+        self.assertEqual([x.reszlet for x in SZ.e46_lapgen_terkep()], [])
+
+    def test_regisztralva(self):
+        self.assertEqual(SZ.SZINT['E46'], 'HIBA')
+        self.assertIn('E46', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E46', SZ.SZABALY_LEIRAS)
+        self.assertIn('E46', SZ.SZABALYOK_FUGGVENYEI)
+
 if __name__ == '__main__':
     unittest.main()

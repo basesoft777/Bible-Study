@@ -336,6 +336,8 @@ tartalom nem vethető el.
 
 ## Generátor-tények
 
+- Az új lapgenerátor (`eszkozok/lapgen/`) gazdája induláskor a `python eszkozok/lapgen_terkep.py` kimenetét
+  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan.
 - `ELESITHETO = {naplo, index, nyitott, lexikon, torzscikk}` — ez az öt
   `general.py --cel` érték írható közvetlenül éles fájlba (`--ir`).
 - A `naplok` és a `study` cél **nem élesíthető** ebben a fázisban — csak a
