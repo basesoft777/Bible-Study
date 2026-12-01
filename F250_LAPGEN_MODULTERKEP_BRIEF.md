@@ -35,4 +35,5 @@ PR a main-re zöld CI-vel; független ellenőri jelentés (`naplok/F250_jelentes
 
 ## 4. Döntésnapló
 - 2026-12-01 (integrátor, a felhasználó felhatalmazásával): a befogadás és a munka „mehet”-je; alap: a szerkesztő „Igen, most” szava.
+- 2026-12-01 (integrátor, a felhasználó felhatalmazásával): a vakfolt-mondat változatlanul jóváhagyva; a dinamikus kulcsok előtagja a térképen elég; a méret maradjon kb. 14,3 ezer token alatt.
 - 2026-12-01 (session, technikai): a térkép sorszámot nem ír, hogy a függvénytörzs szerkesztése ne avassa el (csak név, import, docstring, kulcs vagy sablontábla változása); a tokenszám becslés (karakter/3), a pontos tokenizáló a gépen nem érhető el.

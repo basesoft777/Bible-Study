@@ -4303,8 +4303,8 @@ def _lapgen_terkep_modul():
 def e46_lapgen_terkep(fajlok=None, root=None):
     root = root or ROOT
     T = _lapgen_terkep_modul()
-    if not os.path.isfile(os.path.join(root, *T.SABLONOK.split('/'))):
-        return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
+    # a csomag és a sablontábla közül egyik sincs: nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes
+    # gyökere), az ellenoriz() None-t ad; ha csak az egyik hiányzik (átnevezés), HIBA, nem néma zöld
     try:
         hiba = T.ellenoriz(root)
     except (SyntaxError, OSError, ValueError) as e:

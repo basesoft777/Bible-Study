@@ -181,18 +181,30 @@ def sajat_csomag(nev, letezo):
     return any(m.startswith(nev + '.') for m in letezo)
 
 
+KULCS_HIVASOK = ('s', 'kulcs')   # ny.s(kulcs, ...), ny.kulcs(elotag, ...)
+
+
 def _stringek(fa):
+    """(string, kulcshívás-e) párok: kulcshívás a `.s(...)` / `.kulcs(...)` első argumentuma."""
+    hivasban = set()
+    for n in ast.walk(fa):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in KULCS_HIVASOK and n.args \
+                and isinstance(n.args[0], ast.Constant):
+            hivasban.add(id(n.args[0]))
     for n in ast.walk(fa):
         if isinstance(n, ast.Constant) and isinstance(n.value, str):
-            yield n.value
+            yield n.value, id(n) in hivasban
 
 
-def _kulcs_jelolt(s, kulcsok, elotagok):
-    """A string sablonkulcs (teljes) vagy kulcs-előtag ('x.y' vagy 'x.y.'); különben None."""
+def _kulcs_jelolt(s, kulcsok, elotagok, hivasban=False):
+    """A string sablonkulcs (teljes) vagy kulcs-előtag ('x.y' vagy 'x.y.'); különben None. A pont nélküli string
+    (`szam`, `cim`) csak kulcshívás első argumentumaként számít: máshol hétköznapi szó (regex-csoport, paraméternév)."""
+    if not s or ' ' in s:
+        return None
+    if '.' not in s and not hivasban:
+        return None
     if s in kulcsok:
         return s
-    if '.' not in s or ' ' in s or not s:
-        return None
     e = s if s.endswith('.') else s + '.'
     if e in elotagok:
         return e + '*'
@@ -239,8 +251,8 @@ def elemez(gyoker, rel, letezo, kulcsok, elotagok):
         else:
             hely = [('(modul)', node)]
         for fnev, fa_resz in hely:
-            for s in _stringek(fa_resz):
-                k = _kulcs_jelolt(s, kulcsok, elotagok)
+            for s, hivasban in _stringek(fa_resz):
+                k = _kulcs_jelolt(s, kulcsok, elotagok, hivasban)
                 if k:
                     m.kulcsok.setdefault(k, set()).add(fnev)
     return m
@@ -278,12 +290,10 @@ def _konstans(mods, modnev, nev, mely=0):
     if isinstance(v, tuple):
         return _konstans(mods, modnev, v[1], mely + 1)
     if v is None and nev in m.aliasok:
-        return None
-    if v is None:
-        # importált név: from X import NEV
-        for alias, mod in m.aliasok.items():
-            if alias == nev and '.' in mod:
-                return _konstans(mods, mod.rsplit('.', 1)[0], nev, mely + 1)
+        # importált név: `from X import NEV` -> az aliasok szerint X (ha NEV nem modul)
+        mod = m.aliasok[nev]
+        if mod in mods and not mod.endswith('.' + nev):
+            return _konstans(mods, mod, nev, mely + 1)
     return v
 
 
@@ -508,8 +518,13 @@ def becsult_token(szoveg):
 def ellenoriz(gyoker=ROOT):
     """None, ha a commitolt térkép naprakész; különben a hibaüzenet (a javító paranccsal)."""
     ut = os.path.join(gyoker, *KIMENET.split('/'))
-    if not os.path.isfile(os.path.join(gyoker, *CSOMAG.split('/'), 'fo.py')):
-        return None
+    van_csomag = os.path.isdir(os.path.join(gyoker, *CSOMAG.split('/')))
+    van_tabla = os.path.isfile(os.path.join(gyoker, *SABLONOK.split('/')))
+    if not van_csomag and not van_tabla:
+        return None   # nem ennek a repónak a szerkezete
+    if not (van_csomag and van_tabla):
+        return ('a %s hiányzik (átnevezés?): a térkép nem generálható; igazítsd a `lapgen_terkep.py` útvonalait, majd '
+                'futtasd: %s' % (CSOMAG if not van_csomag else SABLONOK, PARANCS))
     friss = terkep(gyoker)
     if not os.path.isfile(ut):
         return 'hiányzik a %s; futtasd: %s, és commitold' % (KIMENET, PARANCS)
