@@ -4164,8 +4164,13 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
                 if allapot == 'nyitott':
                     hiba(n, 'a(z) F%s szál le van zárva (`allapot: lezarva`), de a `%s` lépés még nyitott' % (szal, lepes))
     if base_ref and esemeny != 'push':
+        if _e43_git(root, 'rev-parse', '--verify', '-q', '%s^{commit}' % base_ref) is None:
+            hiba(0, 'a(z) %s alap nem oldható fel: a törölt lépések ellenőrzése nem futhatott' % base_ref)
+            return ki
         regi = _e43_git(root, 'show', '%s:%s' % (base_ref, E45_TABLA))
         regi_sorok = _e45_sorok(regi) if regi is not None else None
+        if regi is not None and regi_sorok is None:
+            hiba(0, 'az alap (%s) táblájának fejléce eltér a várttól: a törölt lépések ellenőrzése nem futhatott' % base_ref)
         for _, d in regi_sorok or []:
             kulcs = (d['szal'].strip(), d['lepes'].strip())
             if kulcs not in latott:
