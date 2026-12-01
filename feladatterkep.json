@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "4fe8acad"
+   "commit": "6ee11d2d"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6090,6 +6090,16 @@
      "🟢"
     ],
     "sor": 937
+   },
+   {
+    "id": "DT1007",
+    "feladat": "Olvasó újraírása: a lapterv négy szabálya (2026-12-01)",
+    "kerdes": "Rögzítsük-e döntésként az olvasó-felülvizsgálat négy laptervi szabályát az olvasó újraírásához (a DT990 pontosítása)? *(forrás: `naplok/OLVASO_STATIKUS_UJRAVIZSGALAT_2026-12-01.md` 6. pont, „Végleges ajánlás”; a Fable véleménye: `naplok/FABLE_VALASZ_OLVASO_UJRAVIZSGALAT_2026-12-01.md`)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 938
    }
   ],
   "javasolt": [],
