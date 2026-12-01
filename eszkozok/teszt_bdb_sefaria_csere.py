@@ -38,3 +38,5 @@ assert hst['sefaria_csere'] == 2
 # a magyar, már cserélt sor újrafuttatva változatlan
 assert R.hu_jelol(hu, R.en_seq(uj), R.en_tok(uj))[0] == hu
 print('OK')
+# az „újarab […]” és az „észak-arab […]” jelölője nem hamis (a sziglumba tapadt „Doughty^Arab […]” az)
+assert R.hu_jelol('(újarab […]: fát) észak-arab […] Mas', [('arab', True), ('arab', True)], [None, None], torol=False)[0] == '(újarab […]: fát) észak-arab […] Mas'

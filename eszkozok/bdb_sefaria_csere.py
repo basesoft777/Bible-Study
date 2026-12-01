@@ -36,6 +36,13 @@ TABLA = os.path.join(R.GYOKER, 'konkordancia', 'BDB_rokon_irasok.tsv')
 HOSSZ = 12          # a jelölő utáni latin váz legkisebb hossza az illesztéshez
 KOZ = re.compile(r'^[\s,;:.()\[\]\-—]*')
 FOLYTAT = re.compile(r'[A-Za-z0-9]')
+# Kivétellista (DT-F081h, az integrátor döntése a szerkesztő felhatalmazásával, 2026-12-01): a kiadott HAMART-001 lap a két
+# szócikk magyar BDB-fejét idézi „arab […]” alakban; a lap tartalma új kiadás (C5) nélkül nem változhat (E28), ezért a két
+# szócikk `[…]` helyei nem cserélődnek. Feloldás: a HAMART-001 következő kiadásakor (218c; N-F081h).
+KIVETEL = {
+    'H0127': 'a HAMART-001 kiadott lap „A szócikk feje” (arab […], bőr; arab […] bekenni)',
+    'H7843': 'a HAMART-001 kiadott lap idézi a magyar BDB-fejet (arab […])',
+}
 
 
 def szkel(s):
@@ -110,6 +117,9 @@ def csere(strong, t, sorok):
     helyek = jelolt_helyek(t)
     stat = collections.Counter()
     stat['jelolt_hely'] = len(helyek)
+    if strong in KIVETEL:
+        stat['kivetel'] += len(helyek)
+        return t, [], stat
     if not helyek or not sorok:
         stat['nincs_sefaria'] += len(helyek)
         return t, [], stat

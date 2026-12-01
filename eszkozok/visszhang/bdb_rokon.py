@@ -249,7 +249,7 @@ def fut(strongok, ki=KIMENET, lekero=lekeres):
         jelentes.append((st, 'lekérve', len(uj)))
     sorok.sort(key=lambda r: (r[0], r[1], r[2], r[3]))
     fejlec = [
-        'GENERÁLT/GYORSÍTÓTÁR: eszkozok/visszhang/bdb_rokon.py (F176.3); a BDB_teljes_unabridged.tsv nem változik.',
+        'GENERÁLT/GYORSÍTÓTÁR: eszkozok/visszhang/bdb_rokon.py (F176.3); a BDB_teljes_unabridged.tsv-t az `eszkozok/bdb_sefaria_csere.py` szigorú illesztése módosítja (F0.81 B6; a Sefaria BDB-verziója: Public Domain).',
         'forras=Sefaria API /api/words (BDB Dictionary, BDB Aramaic Dictionary; Brown–Driver–Briggs, Oxford 1906; a szócikk-illesztés a strong_numbers mező szerint); csak arab/etióp/szír írású tokenek (Unicode-blokk szerint).',
     ]
     fejlec += ['lekérdezve: %s | %s' % (k, ' | '.join(v)) for k, v in sorted(lekerdezve.items())]

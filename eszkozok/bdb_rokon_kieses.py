@@ -88,7 +88,8 @@ ZARO = ';:.)'
 
 # a sziglumba tapadt („Doughty^Arab. Des.”) és a pontos rövidítés („Arab.”) nem nyelvnév
 HU_NEV = re.compile(r'(?<![\w^.-])(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
-HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(Arab|arab) \[…\]')
+# az „újarab” és az „észak-arab” összetett melléknév, nem sziglumba tapadt név: a jelölője marad (F0.81 B6)
+HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(?<!új)(?<!észak-)(Arab|arab) \[…\]')
 HU_CSAK_ARVA = re.compile(r'(?<![\w^.-])(arám|szíriai|szamaritánus|samaritánus|mandeus|mandeai|újszír|perzsa)'
                           r'([a-záéíóöőúüű]*)(?![\w-])', re.I)
 ARVA_HU = ARVA_EN
@@ -181,7 +182,7 @@ def hu_nevek(t, csak_arva=False):
             and not (m.group(0) == 'Arab' and t[m.end():m.end() + 1] == '.')]
 
 
-def hu_jelol(hu, en_seq, en_tokenek=None):
+def hu_jelol(hu, en_seq, en_tokenek=None, torol=True):
     """A magyar sor jelölése. `en_seq`: [(nyelv, jelölt-e)] az angol pár nyelvnevei sorrendben.
     (új szöveg, {'illesztett': n, 'arva': n, 'nem_illesztett_jelolt_en': n})."""
     stat = collections.Counter()
@@ -213,7 +214,7 @@ def hu_jelol(hu, en_seq, en_tokenek=None):
             stat['sefaria_csere'] += 1
         elif utana.startswith(' ' + JELOLO):
             # a jelölő után szöveg, és az angol pár ezen a helyen nem jelölt: a korábbi futás hamis jelölője
-            if utana[len(JELOLO) + 1:len(JELOLO) + 2] == ' ' and i not in jelolendo:
+            if torol and utana[len(JELOLO) + 1:len(JELOLO) + 2] == ' ' and i not in jelolendo:
                 darabok += [hu[p:m.end()]]
                 p = m.end() + len(JELOLO) + 1
                 stat['hamis_jelolt'] += 1
@@ -481,9 +482,9 @@ def main():
             en = szak[st].get(jsz, '')
         else:
             en = tsv_uj.get(st, '')
-        uj, hst = hu_jelol(p[ix['forditas_hu']], en_seq(en), en_tok(en))
+        uj, hst = hu_jelol(p[ix['forditas_hu']], en_seq(en), en_tok(en), torol=not a.sefaria)
         if a.sefaria:     # az árva írásjel előbb jelölőt kap, a második menet a Sefaria-szót is beírja
-            uj, hst2 = hu_jelol(uj, en_seq(en), en_tok(en))
+            uj, hst2 = hu_jelol(uj, en_seq(en), en_tok(en), torol=False)
             hst = hst + hst2
         hu_stat.update(hst)
         if uj != p[ix['forditas_hu']]:
