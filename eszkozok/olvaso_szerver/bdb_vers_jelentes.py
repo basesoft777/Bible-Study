@@ -82,7 +82,7 @@ FORRAS_HIBA = {
     ('H7913', 185): 'Psa 9:8 — a שְׁכֵחֵי אֱלֹהִים a Zsolt 9:18-ban áll (számhiba a forrásban)',
     ('H3051', 2298): 'Ezra 7:4, 6 — a יְהִיב Pe`il-alak a Dán 7:4, 6-ban áll (könyvnév-hiba a forrásban)',
     # seed-101 (felhasználó, 2026-10-15): M049, M121
-    ('H1802', 519): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
+    ('H1802', 521): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
     ('H7804', 535): 'Dan 3:13 — a שֵׁיזִב suffixumos alakja a Dán 3:15-ben áll (számhiba a forrásban; TAHOT)',
 }
 # DT381 (a) (felhasználó, 2026-10-28): a `bdb_forras_javitas.tsv` (2.31) `hivatkozas_kezi` sorai a forrás létező, de hibás versét
@@ -117,7 +117,7 @@ SEFARIA_TABLA = os.path.join(REPO, 'adat', 'bdb_jp_sefaria.tsv')
 # (a hibaosztály: N-F185d). Kulcs: (Strong, poz); érték: (szakasz, rész, útvonal, indok idézettel). A sor okkódja `jp_kezi`, a
 # bizonyossága `biztos` (a pont kézzel, a forrás idézetével igazolt). Csak itt; a TSV-t kézzel nem szerkesztjük.
 JELENTESPONT_KEZI = {
-    ('H7585', 2805): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
+    ('H7585', 2807): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
                                        'Psa 16:10 (|| שַׁחַת q. v. …)” — a „b.” a sor közepén, félkövér nélkül, „27” után áll (a '
                                        'sorbelső fej szabálya írásjelet vár), a hely a 2.b-ben'),
     # F182 (2. fázis, 6. tétel; DT-F182f): a HAMART-001 lapján álló kétes pont (`ketes:jp_tanu_elter`), a forrással igazolva
