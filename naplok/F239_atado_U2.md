@@ -29,7 +29,7 @@ A régi tanulmány egészét (`tematikus_lezart/Tehom_tematikus.md`: alapanyag, 
 
 - **A határ olvasói mondata** (a határ-ellenőr K2): a Kivonat vagy a Módszertan kimondja, hogy a Károli „mélység” szava nem jelzi a tehómot (a motívum verseiben „tenger”, „víz”, „örvény” is; 95 más versben a „mélység” más szót fordít), és a két szomszéd pár (Jón 2:4 és 2:6; Jób 41:31 és 41:32) példaként áll.
 - **A Septuaginta szerepe**: híd, nem hordozó; az ÚSZ ἄβυσσος-a tágabb a tehómnál (érvnapló A3–A4).
-- **A seól-motívum** kapcsolódó motívumként (DT-F239a; az Ez 31:15 a közös vers, adatsor); a tohu va-vohu (1Móz 1:2) csak a prózában.
+- **A seól-motívum** kapcsolódó motívumként (DT1011; az Ez 31:15 a közös vers, adatsor); a tohu va-vohu (1Móz 1:2) csak a prózában.
 - **Számok a mai adatból**: 35 héber vers, 36 előfordulás; 9 újszövetségi vers; a régi tanulmány számai (35-ször, 34 vers) elavultak (N58: a régi tanulmány archiválásával zárul, a régi szöveget nem javítjuk).
 - **Az érvnapló v2 (a bírálat után) a mérce**: a tehóm névelőtlenségét a próza nem mondja és nem használja érvnek; a Tiámat-rokonság nem „szótári tény”, hanem a vallástörténeti irodalom felvetése (név csak a Gunkelé); „a halál mélye” csak a Jón 2:6 és a Zsolt 71:20; a Péld 8:24 a megteremtett mélység, nem a teremtés előtti állapot; a „nagy mélység” 5 vers; a „mélység forrásai” csak az 1Móz 7:11 és 8:2; a Róm 10:7 és a két zsoltár azonos szótövei, nem „ugyanazok a szavak”; a szerep-nevek (kezdőpont, áldásforrás, keret) olvasatok, a próza így jelöli.
 - **Az U4 ellenőrzési listájába** (a bírálat 5. kérdése, a próza után): a Kivonat „a mélység nem cselekszik Isten ellen” mondata és a V1 Vitatott pontja egyezik-e; a Remez nem mondja-e, hogy a Jel 20 „megismétli” vagy „keretezi” a 8:2-t; a Sod és a Módszertan nem mondja-e „a halál mélyét” az Ez 31:15-re; a V4 ténye és nyitott kérdése külön mondatban áll-e.
@@ -50,16 +50,16 @@ Forrás mindegyiknél: **szerkesztői döntés (a felhasználó, 2026-11-23)**, 
 
 | pont | kérdés | döntés (szó szerint) | helyőrző | alkalmazva |
 |---|---|---|---|---|
-| 1 | mi dönt: héber szó, görög fordítás vagy magyar szó | „A javaslat (Recommended)”: ÓSZ héber, ÚSZ görög szó; a négy görög többlet-vers kint | DT-F239c | F239.3 (jelöltek) |
-| 2 | a kizárási szabály szövege | „Új szöveg (Recommended)” | DT-F239c | F239.7 (`adat/motivumok.tsv`) |
-| 3 | Róm 10:7 | „A javaslat (Recommended)”: bent | DT-F239c | változás nem kellett |
-| 4 | a Károli „mélység” nem jel; az olvasó felé | „Elfogadom (Recommended)”: a határ a héber szón, a próza kimondja | DT-F239c | az U3 kötelező eleme |
-| 5 | az öt tehóm-vers, ahol az LXX nem ἄβυσσος | „A javaslat (Recommended)”: bent | DT-F239c | változás nem kellett |
-| 6 | Jel 20:1–3 | „Két igehely (Recommended)” | DT-F239d | F239.7 (`elofordulasok.tsv`, `jeloltek.tsv`) |
-| 7 | seól (ALVIL-001) | „Adatsor is (Recommended)”: két motívum, kapcsolat az Ez 31:15-ön; tohu va-vohu csak próza | DT-F239a | F239.7, a szövegek a bírálat után: F239.8 |
-| 8 | Nave-témák | „A javaslat (Recommended)”: 4 kiválasztott, 7 kizárt | DT-F239b | F239.7 (`tematikus_temak.tsv`) |
-| 9 | Jób 41:32 | „A javaslat (Recommended)”: bent | DT-F239c | változás nem kellett |
-| K3, K5 | a határ-ellenőr kérdései | „Elfogadom (Recommended)” | DT-F239c | K3: F239.5; K5: nincs változás |
+| 1 | mi dönt: héber szó, görög fordítás vagy magyar szó | „A javaslat (Recommended)”: ÓSZ héber, ÚSZ görög szó; a négy görög többlet-vers kint | DT1013 | F239.3 (jelöltek) |
+| 2 | a kizárási szabály szövege | „Új szöveg (Recommended)” | DT1013 | F239.7 (`adat/motivumok.tsv`) |
+| 3 | Róm 10:7 | „A javaslat (Recommended)”: bent | DT1013 | változás nem kellett |
+| 4 | a Károli „mélység” nem jel; az olvasó felé | „Elfogadom (Recommended)”: a határ a héber szón, a próza kimondja | DT1013 | az U3 kötelező eleme |
+| 5 | az öt tehóm-vers, ahol az LXX nem ἄβυσσος | „A javaslat (Recommended)”: bent | DT1013 | változás nem kellett |
+| 6 | Jel 20:1–3 | „Két igehely (Recommended)” | DT1014 | F239.7 (`elofordulasok.tsv`, `jeloltek.tsv`) |
+| 7 | seól (ALVIL-001) | „Adatsor is (Recommended)”: két motívum, kapcsolat az Ez 31:15-ön; tohu va-vohu csak próza | DT1011 | F239.7, a szövegek a bírálat után: F239.8 |
+| 8 | Nave-témák | „A javaslat (Recommended)”: 4 kiválasztott, 7 kizárt | DT1012 | F239.7 (`tematikus_temak.tsv`) |
+| 9 | Jób 41:32 | „A javaslat (Recommended)”: bent | DT1013 | változás nem kellett |
+| K3, K5 | a határ-ellenőr kérdései | „Elfogadom (Recommended)” | DT1013 | K3: F239.5; K5: nincs változás |
 
 ## Mi kész, mi nincs
 
@@ -69,4 +69,4 @@ Forrás mindegyiknél: **szerkesztői döntés (a felhasználó, 2026-11-23)**, 
 
 ## Nyitott döntések
 
-Nincs: a szerkesztő 2026-11-23-án mind a kilenc pontban a javaslatot fogadta el (DT-F239a–d, `dontesek/uj/nervous-kare-9d2361.md`), és az F239.7 alkalmazta: a határ és a 28 jelölt döntése érvényes; a kizárási szabály új szövege az `adat/motivumok.tsv`-ben; a Jel 20:1–3 két igehely (Jel 20:1, 20:3; a motívum 44 verse); a seól-kapcsolat (Ez 31:15) és a 11 Nave-sor az adatban. Mostantól minden határt, kizárási szabályt vagy új ID-t érintő kérdés a szerkesztőé (az integrátoron át).
+Nincs: a szerkesztő 2026-11-23-án mind a kilenc pontban a javaslatot fogadta el (DT1011–d, `dontesek/uj/nervous-kare-9d2361.md`), és az F239.7 alkalmazta: a határ és a 28 jelölt döntése érvényes; a kizárási szabály új szövege az `adat/motivumok.tsv`-ben; a Jel 20:1–3 két igehely (Jel 20:1, 20:3; a motívum 44 verse); a seól-kapcsolat (Ez 31:15) és a 11 Nave-sor az adatban. Mostantól minden határt, kizárási szabályt vagy új ID-t érintő kérdés a szerkesztőé (az integrátoron át).

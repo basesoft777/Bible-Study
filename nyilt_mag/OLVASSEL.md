@@ -13,19 +13,19 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 | fájl | tartalom | sor |
 |---|---|---:|
 | `motivumok.tsv` | a motívumok: cím, meghatározás, az azonosság hordozója, kizáró jegy, fölérendelt fogalom, feldolgozási állapot | 9 |
-| `elofordulasok.tsv` | az előfordulások: igehely, a horgonyszó és Strong-száma, szótári jelentés, Károli-szó, eredetjelölés | 250 |
-| `beepitesi_dontesek.tsv` | a felvett helyek döntése, indoklással | 252 |
-| `kizarasok.tsv` | a vizsgált, de kizárt helyek, okkal és indoklással; az összesítő sor egy csoportot képvisel | 554 |
-| `kizaras_csoportok.tsv` | az összesítő sorok csoportjainak minden verse | 4 034 |
+| `elofordulasok.tsv` | az előfordulások: igehely, a horgonyszó és Strong-száma, szótári jelentés, Károli-szó, eredetjelölés | 251 |
+| `beepitesi_dontesek.tsv` | a felvett helyek döntése, indoklással | 254 |
+| `kizarasok.tsv` | a vizsgált, de kizárt helyek, okkal és indoklással; az összesítő sor egy csoportot képvisel | 584 |
+| `kizaras_csoportok.tsv` | az összesítő sorok csoportjainak minden verse | 4 139 |
 | `kapcsolatok.tsv` | igehely-kapcsolatok egy motívumon belül | 86 |
-| `motivum_kapcsolatok.tsv` | kapcsolatok két motívum között | 3 |
-| `dontesnaplo.tsv` | a hivatkozott szerkesztői döntések (`NYD-nnn`) | 17 |
-| `visszhang_megfelelok.tsv` | a horgonyszavak megfelelője a Targumban, a Vulgatában és a Septuagintában | 144 |
-| `visszhang_tanuk.tsv` | egyházatyai, rabbinikus és Glossa Ordinaria-tanúk, idézet nélkül | 8 |
-| `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 3 |
-| `sblgnt_apparatus.tsv` | az SBL Greek New Testament kritikai apparátusa az újszövetségi helyekhez | 60 |
+| `motivum_kapcsolatok.tsv` | kapcsolatok két motívum között | 4 |
+| `dontesnaplo.tsv` | a hivatkozott szerkesztői döntések (`NYD-nnn`) | 19 |
+| `visszhang_megfelelok.tsv` | a horgonyszavak megfelelője a Targumban, a Vulgatában és a Septuagintában | 231 |
+| `visszhang_tanuk.tsv` | egyházatyai, rabbinikus és Glossa Ordinaria-tanúk, idézet nélkül | 14 |
+| `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 7 |
+| `sblgnt_apparatus.tsv` | az SBL Greek New Testament kritikai apparátusa az újszövetségi helyekhez | 58 |
 | `forrasok_es_licencek.tsv` | a projekt forrásleltára: licenc és szerep a csomagban | 65 |
-| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 441 |
+| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 450 |
 | `KODKONYV.md` | ugyanez olvasható formában |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | szemantikai domének (UBS SDBH/SDGNT), **külön licenc: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | a külön réteg licence és forrásmegjelölése |  |
@@ -40,10 +40,10 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 ## Számokban
 
 - 9 motívum: 1 lezárt kiadás, 8 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
-- 250 előfordulás és 252 felvételi döntés.
-- 554 kizárás-sor 62 okkal: 454 egyenként eldöntött hely, és 100 összesítő sor, amely 4 034 verset képvisel.
-- 86 igehely-kapcsolat, 3 motívumközi kapcsolat, 17 nyilvános szerkesztői döntés.
-- A visszhang-rétegben 144 megfelelő, 8 tanú, 3 vitatott pont és 60 apparátus-jegyzet.
+- 251 előfordulás és 254 felvételi döntés.
+- 584 kizárás-sor 65 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 139 verset képvisel.
+- 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 19 nyilvános szerkesztői döntés.
+- A visszhang-rétegben 231 megfelelő, 14 tanú, 7 vitatott pont és 58 apparátus-jegyzet.
 
 **Ismert hibák:** `ISMERT_HIBAK.md` (angolul: `KNOWN_ISSUES.md`). **Módszer:** `MODSZER.md`.
 

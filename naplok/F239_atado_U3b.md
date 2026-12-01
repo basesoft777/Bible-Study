@@ -2,7 +2,7 @@
 
 *2026-11-23 · író: `claude-opus-5-5` (kért: `opus`, egyezik) · ág: `claude/nervous-kare-9d2361` (PR #820). A lépések indokkal: `naplok/F239_naplo.md`, „U3b”; az érvekben változó pontok: `naplok/ERVNAPLO_TEREMT-001.md` D3.*
 
-**A célzott ellenőrzés lezárult.** A próza (F239.17) az U1b előtt készült; az U3 átadójának „Nyitott, az U1b után” pontja szerinti összevetés kész, a próza a 9. blokknál és a vitatott pontok szakirodalmánál többet nem állít. A próza ezzel az U4-nek (állítás-ellenőrzés), utána a lektornak átadható; a kiadás továbbra is a 218c-re (N-F239a) és a #240-re (BDB) vár.
+**A célzott ellenőrzés lezárult.** A próza (F239.17) az U1b előtt készült; az U3 átadójának „Nyitott, az U1b után” pontja szerinti összevetés kész, a próza a 9. blokknál és a vitatott pontok szakirodalmánál többet nem állít. A próza ezzel az U4-nek (állítás-ellenőrzés), utána a lektornak átadható; a kiadás továbbra is a 218c-re (N260) és a #240-re (BDB) vár.
 
 ## Mi változott (F239.19, F239.20)
 
@@ -19,7 +19,7 @@ Változatlan, indokkal (napló 8–11. pont): a Kivonat (a zárómondat a 9. LXX
 
 ## Mérve (az előnézeten, repón kívül)
 
-Az előnézet: `python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívül>`, az N-F239a ideiglenes kerülőútjával (a `adat/motivum_kapcsolatok.tsv` `DT-F239a` → egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`); a `lapgen/megjelenites/md/kizart.py` arány-mondatának hibája kikapcsolva), futás után visszaállítva; előtte `python.exe`-lista, egyszerre egy futás. Eredmény: az 1/a 43/43 kerek; az olvasói kapu 8 BUKÁS, mind generált részben, a prózában 0; `ellenoriz.py` SÉRTÉS 0; `feladatok.py ellenoriz` 0 hiba.
+Az előnézet: `python eszkozok/general.py --cel lexikon2 --id TEREMT-001 --kimenet <repón kívül>`, az N260 ideiglenes kerülőútjával (a `adat/motivum_kapcsolatok.tsv` `DT1011` → egy végleges alakú, a main-en nem létező DT-számra (a `DT` előtag után `9991`); a `lapgen/megjelenites/md/kizart.py` arány-mondatának hibája kikapcsolva), futás után visszaállítva; előtte `python.exe`-lista, egyszerre egy futás. Eredmény: az 1/a 43/43 kerek; az olvasói kapu 8 BUKÁS, mind generált részben, a prózában 0; `ellenoriz.py` SÉRTÉS 0; `feladatok.py ellenoriz` 0 hiba.
 
 ## Talált olvasói hibák, nem a próza hatáskörében (az integrátornak jelentve)
 
@@ -34,4 +34,4 @@ Az U3 átadójának U4-listája változatlanul áll (`naplok/F239_atado_U3.md`, 
 
 ## Nyitott döntések
 
-Új tartalmi vagy határkérdés nem merült fel. A kiadás feltételei változatlanok: N-F239a (218c) és a B19 BDB-hiba (#240).
+Új tartalmi vagy határkérdés nem merült fel. A kiadás feltételei változatlanok: N260 (218c) és a B19 BDB-hiba (#240).

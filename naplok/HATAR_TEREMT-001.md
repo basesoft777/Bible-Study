@@ -73,6 +73,6 @@ Az összevetés teljes táblája (nem kérdés; a küszöb alatti sorok is láts
 
 *A jel frissítve a próza után (F239 U3, 2026-11-23): az előfordulás-sorokban csak határon kívüli mező változott (funkcio, jelentes_szam, kapcsolodas, karoli_szo, lexikon_entry_id, lexikon_szotar, proveniencia; `naplok/F239_U3_hatarjel_frissit.py`); az igehelyek és a döntések azonosak.*
 
-<!-- HATÁRDÖNTÉS: n=43 ujjd=0a017634e94d | DT-F239a, DT-F239b, DT-F239c, DT-F239d -->
+<!-- HATÁRDÖNTÉS: n=43 ujjd=0a017634e94d | DT1011, DT1012, DT1013, DT1014 -->
 
 <!-- MODELLES-VEGE -->
