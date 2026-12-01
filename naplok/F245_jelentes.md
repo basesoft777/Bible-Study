@@ -17,4 +17,26 @@ A `minta` hatodik oszlop; a lista kulcsa `Osztály.metódus`. A `markupsafe`-, i
 
 ## Független ellenőrzés — 1. ellenőrzés
 
-(A `fuggetlen-ellenor` jelentése szó szerint a következő commitban kerül ide; első sora: `ELTÉRÉS: 9 tétel`. A javítókör az F245.5 commitban: Osztály.metódus azonosítás, `unexpected successes`, szűk `*` minta, érvényesülő `minta`, a `megmert` commit tartalmi ellenőrzése, módosított sor újraellenőrzése, viselkedési teszt a `fut()`-ra, N-F245a a hat main-hibáról. Nyitva marad: a 8 sor oka a mérés szerint, de nincs külön diagnózis; az `ok` mezők a mérés tényét rögzítik.)
+ELTÉRÉS: 9 tétel
+
+Brief: `F245_ISMERT_HELYI_BUKASOK_BRIEF.md` · tartomány: `origin/main...HEAD` = `ae3a77ba..f2235584` (3 commit) · szint: `teljes`.
+
+A head-re nincs CI-futás, és a tiltásod miatt a `futtat.py`-t, a `teszt_futtat.py --diff`-et és a lassú teszteket nem futtattam. Egyedül a `python eszkozok/teszt_ismert_helyi.py` futott: 31 teszt, OK.
+
+Az ELTÉRÉS-ek súlyossági sorrendben:
+
+1. **A2 / „Talált hiba”:** a 9 sorból 6 a main valódi hibáját parkolja a listán, tétel nélkül; a `teszt_blokkfej` soránál olvasói visszaesés sem zárható ki. Ez tartalmi kérdés, az integrátor dönt róla.
+2. **(2a):** a kapu „main-en mért” feltétele bármely main-SHA-val teljesül. Gépileg szűkíthető: a fájl és a `def <teszt>` létezzen a `megmert` commiton.
+3. **(2b):** meglévő sor `megmert`, `ok` és `minta` mezője ellenőrzés nélkül átírható.
+4. **(4) ellentmondás:** az F240 jelentés „zöld” állítása és a lista 5 sora nem lehet egyszerre igaz.
+5. **(1a):** azonos metódusnév másik osztályban átcsúszik; ma nincs ütközés.
+6. **(1d):** a `minta` oszlop a nevesített soron hatástalan, az ismert fájl kimenete pedig rejtve marad.
+7. **(1c):** a `*` sor mintájának szűkségét semmi nem kényszeríti ki, és a `*` ágban nincs kilépésikód-feltétel; ma nincs `*` sor.
+8. **(1b):** az `unexpected successes` kimarad a bukásszámból; ma nem él.
+9. **F245.4:** a `teszt_futtat.py` bekötését csak szövegegyezés teszteli.
+
+(A jelentés részletes táblázata — pontonként OK / ELTÉRÉS / NEM ELLENŐRIZHETŐ, fájl:sor hivatkozásokkal — a session átiratában áll; itt a lezáró, súlyossági sorrendű lista szó szerint. Nem ellenőrizhető maradt: a CI-futás a headre, a 8 sor oka futtatás nélkül, a lassú tesztek.)
+
+## Válasz az 1. ellenőrzéshez
+
+A 2–9. tétel javítva az F245.5 commitban (a 9 → viselkedési teszt a `fut()`-ra; a 2–3 → a kapu a `megmert` commiton a fájlt és a `def`-et is nézi, a módosított sor új sorként ellenőrzött; 5, 6, 7, 8 → `Osztály.metódus` azonosítás, érvényesülő `minta`, szűk `*` minta kilépési kód 1-gyel, `unexpected successes`). Az 1. és 4. tétel: N-F245a (`nyitott/uj/ismert-helyi-bukasok-f50af7.md`), a tartalmi döntés az integrátoré.
