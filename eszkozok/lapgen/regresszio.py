@@ -9,10 +9,12 @@ Mit ellenőriz:
    mellett) is összevetődik a táblával: ha az új generátor olyan fájlt olvasott, amely nincs a táblában,
    vagy más tartalommal olvasta, a mérés megáll. Kivétel a `HASH_OR_KIVETEL` (a B51, N240): a lapon használt
    része a szakasz-diffben mérődik.
-   **Szünet (a 218c gyökérjavítása, a szerkesztő szava).** A `naplok/F218_hash_szunet.tsv` soronként egy útvonalat
-   és az okát nevezi meg: ennek a sornak az eltérése a hash-őrben nem HIBA, hanem kiírt SZÜNET. Csak a hash-őrre
-   (push előtti kapu, CI) hat; a regresszió futtatása (`meres`) és az olvasási napló összevetése ettől függetlenül
-   megáll. A tábla a 218c végén kiürül, a hash-sorok okonként frissülnek.
+   **Mód (F0.76).** A hash-őr módját a központi kapcsolótábla (`adat/kapu_modok.tsv`, `hash_or` sor) adja:
+   `figyelmeztet` (munka mód, a 218c lezárásáig): a megváltozott bemenet kiírt FIGYELMEZTETÉS, nem HIBA; `bukik`
+   (kiadási mód): HIBA. Csak a hash-őrre hat (push előtti kapu, CI); a regresszió futtatása (`meres`) és az olvasási
+   napló összevetése ettől függetlenül megáll (a `meres` hash-lépése is a táblát követi: munka módban figyelmeztet,
+   megállást a `naplo_or` ad). A lapkiadás (a diff `adat/kiadasok.tsv`-t vagy `adat/lap_javitasok.tsv`-t ír) vagy
+   `--mod kiadas` mindig kiadási mód, a kifejezett `--mod munka` sem puhítja.
 2. **Szakasz-diff.** A lap a 2. szintű címsoroknál szakaszokra bomlik; az új lap minden szakasza
    soronként összevetődik a referencia azonos című szakaszával. `--teljes` nélkül a hiányzó szakasz
    „nincs kész” (részleges lap), `--teljes` mellett BUKÁS.
@@ -65,11 +67,18 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
-# A hash-őr szünettáblája (a 218c gyökérjavítása idejére; a szerkesztő 2026-11-24: „mérci kikapcsolhatok”,
-# 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Egy sor: a referencia-tábla egy útvonala
-# és a szünet oka. A hiányzó vagy üres tábla a teljes hash-őrt jelenti.
-SZUNET_TSV = 'naplok/F218_hash_szunet.tsv'
-SZUNET_OSZLOPOK = ('utvonal', 'ok')
+# A hash-őr módja (F0.76; a nyersjel-kapu munka/kiadás mintájára, D43): a központi kapcsolótáblából jön
+# (`adat/kapu_modok.tsv`, `kapcsolo` = `hash_or`; `figyelmeztet` = munka mód, `bukik` = kiadási mód), nem a kódból. A
+# hiányzó tábla vagy sor kiadási mód (a biztonságos alap). Munka módban a megváltozott bemenet FIGYELMEZTETÉS (kiírt
+# fájl és ok, kilépési kód 0), kiadási módban BUKÁS; a kiadás (`/kiadas`, lapkiadás) `--mod kiadas`-szal futtatja, az
+# mindig bukik. A visszaesés-kapu (`meres`, a régi laphoz mért kategóriák) és az olvasási napló összevetése (`naplo_or`)
+# a módtól függetlenül megállít. VISSZAÁLLÍTÁS: a 218c lezárásakor a tábla `hash_or` sora `bukik`-re vált (és az
+# IRANY.md 1. szál jelölője vele; az E44 kapu a kettőt egyezteti), a hash-sorok egyszer, okonként frissülnek.
+KAPU_MODOK_TSV = 'adat/kapu_modok.tsv'
+KAPU_MODOK_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
+HASH_OR_KAPCSOLO = 'hash_or'
+MOD_MUNKA, MOD_KIADAS = 'munka', 'kiadas'
+KAPU_MOD_ALAK = {'figyelmeztet': MOD_MUNKA, 'bukik': MOD_KIADAS}
 
 
 class MerceHiba(Exception):
@@ -83,6 +92,8 @@ def _olvas(utvonal):
 
 def _tsv(utvonal, oszlopok):
     sorok = [s for s in _olvas(utvonal).decode('utf-8').split('\n') if s and not s.startswith('#')]
+    if not sorok:
+        raise MerceHiba('%s: nincs fejlécsor' % utvonal)
     fejlec = tuple(sorok[0].split('\t'))
     if fejlec != oszlopok:
         raise MerceHiba('%s: a fejléc eltér a várttól: %r' % (utvonal, fejlec))
@@ -104,35 +115,37 @@ def sor_hash(sor):
     return hashlib.sha256(sor.encode('utf-8')).hexdigest()[:16]
 
 
-def hash_szunet(gyoker=GYOKER):
-    """A szünettábla: útvonal → ok. Hiányzó tábla: üres szótár. Üres ok vagy kétszer álló útvonal MerceHiba."""
-    ut = os.path.join(gyoker, *SZUNET_TSV.split('/'))
+def kapu_mod(kapcsolo=HASH_OR_KAPCSOLO, gyoker=GYOKER):
+    """Egy kapu módja a `adat/kapu_modok.tsv` szerint: `MOD_MUNKA` (`figyelmeztet`) vagy `MOD_KIADAS` (`bukik`).
+    Hiányzó tábla vagy sor: kiadási mód. Ismeretlen mód érték vagy kétszer álló kapcsoló MerceHiba."""
+    ut = os.path.join(gyoker, *KAPU_MODOK_TSV.split('/'))
     if not os.path.isfile(ut):
-        return {}
-    ki = {}
-    for sor in _tsv(ut, SZUNET_OSZLOPOK):
-        if not sor['ok'].strip():
-            raise MerceHiba('%s: a szünetsor oka üres (%s)' % (SZUNET_TSV, sor['utvonal']))
-        if sor['utvonal'] in ki:
-            raise MerceHiba('%s: az útvonal kétszer áll (%s)' % (SZUNET_TSV, sor['utvonal']))
-        ki[sor['utvonal']] = sor['ok']
-    return ki
+        return MOD_KIADAS
+    talalt = [sor for sor in _tsv(ut, KAPU_MODOK_OSZLOPOK) if sor['kapcsolo'] == kapcsolo]
+    if not talalt:
+        return MOD_KIADAS
+    if len(talalt) > 1:
+        raise MerceHiba('%s: a kapcsoló kétszer áll (%s)' % (KAPU_MODOK_TSV, kapcsolo))
+    if talalt[0]['mod'] not in KAPU_MOD_ALAK:
+        raise MerceHiba('%s: ismeretlen mód (%s: %r)' % (KAPU_MODOK_TSV, kapcsolo, talalt[0]['mod']))
+    return KAPU_MOD_ALAK[talalt[0]['mod']]
 
 
-def hash_or(gyoker=GYOKER):
-    """A referencia és a mérce bemeneteinek hash-ellenőrzése. Eltérésnél MerceHiba a fájlok listájával."""
-    return hash_or_reszletes(gyoker)[0]
+def hash_or(gyoker=GYOKER, mod=None):
+    """A referencia és a mérce bemeneteinek hash-ellenőrzése. Kiadási módban eltérésnél MerceHiba a fájlok
+    listájával; munka módban az eltérés nem hiba (l. `hash_or_reszletes`). Visszaadja az egyező sorok számát."""
+    return hash_or_reszletes(gyoker, mod)[0]
 
 
-def hash_or_reszletes(gyoker=GYOKER):
-    """Mint a `hash_or`, de a szünettábla szerint eltérő sorokat is visszaadja: (egyező sorok száma,
-    [(b_id, útvonal, ok)]). A szünettáblában álló, de a referenciában nem szereplő útvonal MerceHiba."""
-    elteres, szunetelo = [], []
-    szunet = hash_szunet(gyoker)
+def hash_or_reszletes(gyoker=GYOKER, mod=None):
+    """(egyező sorok száma, [(b_id, útvonal, ok)] a megváltozott bemenetekről). `mod`: `MOD_MUNKA` / `MOD_KIADAS`;
+    elhagyva a `kapu_mod` (a `adat/kapu_modok.tsv` `hash_or` sora). Kiadási módban a megváltozott bemenet MerceHiba; munka módban a lista
+    nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba."""
+    mod = kapu_mod(HASH_OR_KAPCSOLO, gyoker) if mod is None else mod
+    if mod not in (MOD_MUNKA, MOD_KIADAS):
+        raise MerceHiba('ismeretlen hash-őr mód: %r' % (mod,))
+    elteres, megvaltozott = [], []
     sorok = _tsv(os.path.join(gyoker, *REFERENCIA_TSV.split('/')), REFERENCIA_OSZLOPOK)
-    ismeretlen = sorted(set(szunet) - {s['utvonal'] for s in sorok})
-    if ismeretlen:
-        raise MerceHiba('%s: a referencia-táblában nem álló útvonal: %s' % (SZUNET_TSV, '; '.join(ismeretlen)))
     for sor in sorok:
         if sor['b_id'] in HASH_OR_KIVETEL:
             raise MerceHiba('a referencia-táblában a hash-őr kivétele áll (%s %s): a sor törlendő (N240)'
@@ -142,13 +155,13 @@ def hash_or_reszletes(gyoker=GYOKER):
             elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
             continue
         if hashlib.sha256(_olvas(teljes)).hexdigest() != sor['sha256']:
-            if sor['utvonal'] in szunet:
-                szunetelo.append((sor['b_id'], sor['utvonal'], szunet[sor['utvonal']]))
+            if mod == MOD_MUNKA:
+                megvaltozott.append((sor['b_id'], sor['utvonal'], 'a hash eltér a referencia-táblától'))
             else:
                 elteres.append('%s %s' % (sor['b_id'], sor['utvonal']))
     if elteres:
         raise MerceHiba('a mérce bemenete megváltozott: ' + '; '.join(elteres))
-    return len(sorok) - len(szunetelo), szunetelo
+    return len(sorok) - len(megvaltozott), megvaltozott
 
 
 def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):
@@ -309,10 +322,11 @@ def engedelyek_betolt(gyoker=GYOKER):
     return sorok
 
 
-def meres(motivum, uj_konyvtar, gyoker=GYOKER, teljes=False, hash_ellenorzes=True):
+def meres(motivum, uj_konyvtar, gyoker=GYOKER, teljes=False, hash_ellenorzes=True, hash_mod=None):
     """A teljes mérés egy motívumra. Visszaad egy szótárt a jelentéshez; a `bukas` kulcs a végeredmény."""
+    figyelmeztetes = []
     if hash_ellenorzes:
-        hash_or(gyoker)
+        figyelmeztetes = hash_or_reszletes(gyoker, hash_mod)[1]
         naplo_or(motivum, uj_konyvtar, gyoker)
     engedelyek = engedelyek_betolt(gyoker)
     hasznalat = {e['id']: 0 for e in engedelyek}
@@ -347,11 +361,13 @@ def meres(motivum, uj_konyvtar, gyoker=GYOKER, teljes=False, hash_ellenorzes=Tru
         'hasznalat': hasznalat,
         'engedely_hiba': engedely_hiba,
         'bukas': bool(engedely_nelkul or engedely_hiba),
+        'hash_figyelmeztetes': figyelmeztetes,
     }
 
 
 def jelentes_szoveg(eredmeny):
-    sorok = []
+    sorok = ['FIGYELMEZTETÉS (munka mód, 218c): %s eltér (%s %s)' % (u, b, ok)
+             for b, u, ok in eredmeny.get('hash_figyelmeztetes', ())]
     for nezet, jel in eredmeny['jelentesek'].items():
         sorok.append('== %s' % nezet)
         for cim, allapot, diff_db, kint in jel:
@@ -622,6 +638,8 @@ def main(argv=None):
     p.add_argument('--uj', required=True, help='az új generátor kimeneti könyvtára')
     p.add_argument('--teljes', action='store_true', help='a hiányzó szakasz is BUKÁS (teljes lap)')
     p.add_argument('--reszletes', help='az engedély nélküli diff-sorok ebbe a fájlba kerülnek')
+    p.add_argument('--hash-mod', choices=(MOD_MUNKA, MOD_KIADAS), default=None,
+                   help='a hash-őr módja (alap: a kapcsolótábla hash_or sora); munka módban az eltérés figyelmeztetés')
     p.add_argument('--hash-or-nelkul', action='store_true', help='csak fejlesztés közben: a hash-őr kihagyása')
     p.add_argument('--szamlalok', action='store_true',
                    help='csak a 8.2/1 független számlálói (a referencia-diff nélkül; a második mintalap mércéje)')
@@ -631,7 +649,7 @@ def main(argv=None):
         print(szoveg)
         return 1 if hiba else 0
     try:
-        eredmeny = meres(a.id, a.uj, teljes=a.teljes, hash_ellenorzes=not a.hash_or_nelkul)
+        eredmeny = meres(a.id, a.uj, teljes=a.teljes, hash_ellenorzes=not a.hash_or_nelkul, hash_mod=a.hash_mod)
     except MerceHiba as hiba:
         print('A MÉRCE NEM FUTTATHATÓ: %s' % hiba)
         return 2
