@@ -161,8 +161,9 @@ class Lap(unittest.TestCase):
         for azonosito in MINTALAPOK:
             blokkok = [s.szoveg for s in szakasz(azonosito) if s.szoveg.startswith('<details')]
             m = modell(azonosito)
-            self.assertEqual(len(blokkok), len(m.vizsgalat.csoport_okok) + len(m.vizsgalat.egyen_okok)
-                             + len(m.maradt), azonosito)
+            # okonként egy blokk, a csoportos és az egyenkénti rész együtt (Z13 O25)
+            okok = {o.ok for o in m.vizsgalat.csoport_okok + m.vizsgalat.egyen_okok}
+            self.assertEqual(len(blokkok), len(okok) + len(m.maradt), azonosito)
             for blokk in blokkok:
                 self.assertTrue(blokk.endswith('</details>'), blokk[:80])
                 for jel in ('details', 'summary', 'strong', 'p', 'ul', 'li', 'em', 'a'):
@@ -176,14 +177,14 @@ class Lap(unittest.TestCase):
         for azonosito in MINTALAPOK:
             motivum = MotivumId(azonosito)
             szoveg = '\n'.join(lathato(s) for s in szakasz(azonosito))
-            for sor in bemenet.b03_elofordulasok(b, motivum):
-                self.assertIn('>%s</a>: %s.</li>' % (sor.igehely.kod, sor.funkcio_magyarazat.ertek), szoveg)
+            for sor in bemenet.b03_elofordulasok(b, motivum):   # az 1.4-ben a rövid címke (Z13 O27)
+                self.assertIn('>%s</a>: %s.</li>' % (sor.igehely.kod, sor.funkcio_cimke.ertek), szoveg)
+                if sor.funkcio_magyarazat is not None and sor.funkcio_magyarazat.ertek != sor.funkcio_cimke.ertek:
+                    self.assertNotIn(sor.funkcio_magyarazat.ertek, szoveg, azonosito)
             kerdesek = motivum_be.nyitott_kerdesek(b, motivum)
             self.assertTrue(kerdesek, azonosito)
-            for kerdes in kerdesek:
-                self.assertIn('- %s' % kerdes.ertek, szoveg)
-        self.assertIn('>1Móz 3:14</a>: az átok első kimondása, a kígyóra;',
-                      '\n'.join(lathato(s) for s in szakasz('HAMART-001')))
+            for res, kerdes in kerdesek:   # csak a cím, horgonnyal (Z13 O31)
+                self.assertIn('- [%s](#' % kerdes.ertek, szoveg)
 
     def test_a_kereses_targya_hivatkozik_es_szamol(self):
         """Az 1.1 nem ismétli a kritériumot és a tágabb kört (egyetlen teljes helyük a lap eleje, DT-F218n): a lap
@@ -204,9 +205,10 @@ class Lap(unittest.TestCase):
             hol = sorok.index('### 1.1. A keresés tárgya')
             mondat = sorok[hol + 2]
             self.assertEqual(sorok[hol + 4], '### 1.2. A keresés forrásai', azonosito)
-            self.assertIn('([Mi tartozik ide, és mi nem](#%s))' % KRITERIUM_HORGONY.kod, mondat)
+            # a mai jóváhagyott d11.targy alak (zárójel nélkül, új mondat a mutatóval)
+            self.assertIn('[Mi tartozik ide, és mi nem](#%s)' % KRITERIUM_HORGONY.kod, mondat)
             self.assertIn('A keresés %s terjedt ki' % varhato[azonosito], mondat)
-            self.assertIn('a szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont', mondat)
+            self.assertIn('A szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont', mondat)
             modell = kozos.lap_keszit(azonosito)   # a számok a modellből: a lánc szavai és a csoportok
             self.assertTrue(modell.nezetek)
 
@@ -320,14 +322,14 @@ class Bemenetek(unittest.TestCase):
         repo = self._repo(sor, forras, resek)
         try:
             kerdesek = motivum_be.nyitott_kerdesek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
-            self.assertEqual([k.ertek for k in kerdesek],
-                             ['**Első pont.** Az első mondat áll itt.', '**Második pont.** Kérdés-e ez?'])
+            self.assertEqual([(r, k.ertek) for r, k in kerdesek],   # csak a cím (Z13 O31)
+                             [('ertelmezes', '**Első pont.**'), ('modszertan', '**Második pont.**')])
         finally:
             repo.torol()
         repo = self._repo(sor, forras, [resek[0][:3] + ('adat', ''), resek[1]])
         try:
             kerdesek = motivum_be.nyitott_kerdesek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
-            self.assertEqual([k.ertek for k in kerdesek], ['**Második pont.** Kérdés-e ez?'])
+            self.assertEqual([k.ertek for _r, k in kerdesek], ['**Második pont.**'])
         finally:
             repo.torol()
         repo = self._repo(sor, forras, [resek[0][:4] + ('tematikus_lezart/MAS.md',)])

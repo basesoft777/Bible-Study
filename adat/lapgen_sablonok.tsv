@@ -168,15 +168,15 @@ d13.egyen.miert	Egyenként megvizsgált versek, külön-külön indokkal ({okok}
 d13.bent.nev	**A motívumhoz tartozik**	-	1	blokk_dontesi_ut	-
 d13.bent.miert	{helyek} igehely; egyes hivatkozások több verset fognak át.	helyek:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.nyitva.nev	**Döntésre vár**	-	1	blokk_dontesi_ut	-
-d13.osszeadas	**Összesen:** {bent} a motívumhoz tartozó + {csoport} csoportosan kizárt + {egyen} egyenként elutasított = {osszes} megvizsgált vers. Döntésre vár: {nyitva} vers.	bent:szam(ezres), csoport:szam(ezres), egyen:szam(ezres), osszes:szam(ezres), nyitva:szam(ezres)	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-d13.osszeadas.nyitva	**Összesen:** {bent} a motívumhoz tartozó + {csoport} csoportosan kizárt + {egyen} egyenként elutasított + {nyitva} döntésre váró = {osszes} megvizsgált vers. Döntésre vár: {nyitva} vers.	bent:szam(ezres), csoport:szam(ezres), egyen:szam(ezres), osszes:szam(ezres), nyitva:szam(ezres)	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-d13.csoport.blokk	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{peldak}{melleklet}</details>	ok:lathato, n:szam(ezres), leiras:lathato, peldak:lathato, melleklet:lathato	1	_reszletek	-
-d13.csoport.blokk.pelda_nelkul	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{melleklet}</details>	ok:lathato, n:szam(ezres), leiras:lathato, melleklet:lathato	1	_reszletek	-
+d13.ok.blokk	<details><summary><strong>{ok}</strong> — {fej}</summary>{torzs|}</details>	ok:lathato, fej:lathato, torzs:lista(lathato)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)
+d13.ok.fej	{n} vers (ebből csoportosan {cs}, egyenként {e})	n:szam(ezres), cs:szam(ezres), e:szam(ezres)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)
+d13.ok.fej.csoport	{n} vers, mind csoportosan	n:szam(ezres)	1	uj	javaslat (gazda 9, 2026-12-01; D55 3., Z13 O25): az integrátor jóváhagyására vár
+d13.ok.fej.egyen	{n} vers, mind egyenként	n:szam(ezres)	1	uj	javaslat (gazda 9, 2026-12-01; D55 3., Z13 O25): az integrátor jóváhagyására vár
 d13.peldak	<p>Így olvasható a Károli-fordításban:</p><ul>{peldak|}</ul>	peldak:lista(lathato)	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.pelda	<li>{hely}: <em>{szoveg}</em></li>	hely:igehely, szoveg:lathato	1	blokk_dontesi_ut	-
 d13.melleklet.mind	<p>A csoport mind a {n} verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	n:szam(ezres), motivum:motivum, horgony:horgony	1	blokk_dontesi_ut	-
 d13.melleklet.egy	<p>A csoport egyetlen verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	motivum:motivum, horgony:horgony	1	blokk_dontesi_ut	-
-d13.egyen.blokk	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p><p>Versek: {versek|, }.</p><p>A <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> is.</p></details>	ok:lathato, n:szam(ezres), leiras:lathato, versek:lista(igehely), motivum:motivum, horgony:horgony	1	_reszletek	-
+d13.egyen.torzs	<p>Versek: {versek|, }.</p><p>A <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> is.</p>	versek:lista(igehely), motivum:motivum, horgony:horgony	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 9., Z13 O48): a régi d13.egyen.blokk törzse, az ok leírása nélkül
 d14.blokk	<details open><summary><strong>{nev}</strong> — {n} hely</summary><p>{bontas}.</p><ul>{helyek|}</ul></details>	nev:lathato, n:szam, bontas:lathato, helyek:lista(lathato)	1	blokk_dontesi_ut	-
 d14.nev.szavak	{szavak| + }	szavak:lista(lathato)	1	_lanc_szo_nev	-
 d14.nev.jelentessel	{szo} — {jelentes}	szo:lathato, jelentes:lathato	1	_lanc_szo_nev	-
@@ -197,7 +197,7 @@ d14.hely	<li><a href="#{horgony}">{hely}</a>: {magyarazat}.</li>	horgony:horgony
 d14.hely.magyarazat_nelkul	<li><a href="#{horgony}">{hely}</a></li>	horgony:horgony, hely:igehely	1	uj	var
 d15.hataresetek	**Határesetek** (nem magas megbízhatóságú azonosítás): {helyek|, }.	helyek:lista(lathato)	1	blokk_dontesi_ut	-
 d15.hatareset	[{hely}](#{horgony}) ({megb})	hely:igehely, horgony:horgony, megb:nev(megbizhatosag)	1	blokk_dontesi_ut	-
-d15.kerdes	- {kerdes}	kerdes:lathato	1	_modszertan_nyitott	-
+d15.kerdes	- [{kerdes}](#{horgony})	kerdes:lathato, horgony:horgony	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 5., Z13 O31): csak a kérdéscím és a horgony
 d15.kifejtes	A kérdéseket {e_szam|a}. szakasz ({e_cim}) és {m_szam|a}. szakasz ({m_cim}) tárgyalja.	e_szam:szam, e_cim:lathato, m_szam:szam, m_cim:lathato	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d15.nincs	A vizsgált helyek között nem szerepel határeset vagy nyitott kérdés.	-	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 cim.szocikkek	Szótári háttér	-	keret	UJ_SZAKASZOK	-
@@ -969,28 +969,14 @@ kolofon.megjeloles.lsj	*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Librar
 kolofon.ertek.nev	{nev}	nev:nev	Kolofon	blokk_kolofon (a forrás és az azonosság típusa a cellában)	-
 k3.olvasoi	{reszek|}	reszek:lista(lathato)	3	olvasoi_kovetkeztetes.kizart_uj (a mondat részei)	-
 k3.olvasoi.ures	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+k3.olv.hivatkozas	A vizsgált versek számát és megoszlását [{szakasz|a}.{alpont}. pont](#{horgony}) adja; ez a szakasz az elutasítás okait és a vizsgált eseteket sorolja fel.	szakasz:szam, alpont:szam, horgony:horgony	3	uj	javaslat (gazda 9, 2026-12-01; D55 2., Z13 O20): az integrátor jóváhagyására vár
 k3.ures	Ehhez a motívumhoz a szócikk nem tart nyilván kizárt vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.olv.eleje.motivummal	A motívum {n} helyén túl további {v} vers került vizsgálat alá	n:szam(ezres), v:szam(ezres)	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.eleje	{v} vers került vizsgálat alá	v:szam(ezres)	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.kereses.ajanlas	: a motívum szavait a teljes Ó- és Újszövetségben kerestük, és a kereszthivatkozások által javasolt helyeket is megvizsgáltuk.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.olv.kereses	: a motívum szavainak keresése a teljes Ó- és Újszövetségre kiterjedt.	-	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.jeloltkent	, jelöltként.	-	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.nyitott	 Ezek közül {e} nem tartozik a motívumhoz, {ny} döntésre vár.	e:szam(ezres), ny:szam(ezres)	3	olvasoi_kovetkeztetes.kizart	-
-k3.olv.egyik_sem	 Egyik sem tartozik a motívumhoz	-	3	olvasoi_kovetkeztetes.kizart	-
-k3.olv.bontas	: {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	e:szam(ezres), c:szam(ezres)	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.bontas.kozulük	 Közülük {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	e:szam(ezres), c:szam(ezres)	3	olvasoi_kovetkeztetes.kizart_uj	-
-k3.olv.pont	.	-	3	olvasoi_kovetkeztetes.kizart	-
-k3.olv.ok2	 A leggyakoribb ok: „{a}” ({n} vers), utána „{b}” ({m} vers).	a:lathato, n:szam, b:lathato, m:szam	3	olvasoi_kovetkeztetes.kizart	-
-k3.olv.ok1	 A leggyakoribb ok: „{a}” ({n} vers).	a:lathato, n:szam	3	olvasoi_kovetkeztetes.kizart	-
-k3.olv.forrasok	 A vizsgált helyek megoszlása a felvetés forrása szerint: {elemek|, }.	elemek:lista(lathato)	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.olv.kov	 **Következtetés:** {elemek|. }.	elemek:lista(lathato)	3	olvasoi_kovetkeztetes.kizart (KOVETKEZTETES)	-
-k3.kov.atlag	a motívum minden helyére átlagosan {x} vizsgált vers jut ({v} vizsgált vers, {n} motívumhely)	x:szam, v:szam, n:szam	3	olvasoi_kovetkeztetes.kizart	-
-k3.kov.hatar	A határt leginkább ez az ok húzza meg: „{ok}”	ok:lathato	3	olvasoi_kovetkeztetes.kizart (a második elem nagy kezdőbetűvel)	-
-k3.kov.hatar.elso	a határt leginkább ez az ok húzza meg: „{ok}”	ok:lathato	3	olvasoi_kovetkeztetes.kizart	-
-k3.kov.tobb	A határt több ok együtt húzza meg	-	3	olvasoi_kovetkeztetes.kizart (a második elem nagy kezdőbetűvel)	-
-k3.kov.tobb.elso	a határt több ok együtt húzza meg	-	3	olvasoi_kovetkeztetes.kizart	-
+k3.kov.atlag	 A motívum minden helyére átlagosan {x} vizsgált vers jut.	x:szam	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
+k3.kov.hatar	 A határt leginkább ez az ok húzza meg: „{ok}”.	ok:lathato	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
+k3.kov.tobb	 A határt több ok együtt húzza meg.	-	3	uj	javaslat (gazda 9, 2026-12-01; D55 6., Z13 O32): az integrátor jóváhagyására vár
 k3.forras.elem	{csoport}: {n}	csoport:nev(vizsgalt_csoport), n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.hatokor	*A táblázat {n} elutasított vagy még eldöntetlen vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	n:szam, tabla:nev(forras)	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+k3.hatokor.elutasitott	*A táblázat {n} elutasított vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	n:szam, tabla:nev(forras)	3	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 8., Z13 O47)
 k3.kriterium	*A kizárás mércéje a meghatározásnál olvasható: [{cim}](#{horgony}).*	cim:lathato, horgony:horgony	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.okok.cim	**Az elutasítás okai:**	-	3	szerep_kizart.osszesito_sor	-
 k3.okok.nincs	**Az elutasítás okai:** —	-	3	szerep_kizart.osszesito_sor	-

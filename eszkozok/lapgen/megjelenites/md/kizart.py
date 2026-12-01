@@ -10,9 +10,10 @@ from lapgen import konfig
 from lapgen.ertekek import Dontes, JelolesFajta, VizsgaltJegyzetFajta
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md import kereszthiv as md_kh
+from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
 from lapgen.szakaszok import KRITERIUM_HORGONY
-from lapgen.szoveg import prov
+from lapgen.szoveg import cim_horgony, prov
 
 AZONOSITO = 'kizart'
 _OKOK_FEJLEC = ('k3.okok.fejlec.ok', 'k3.okok.fejlec.vers', 'k3.okok.fejlec.leiras', 'k3.okok.fejlec.pelda')
@@ -91,44 +92,25 @@ def _hely(ny, s):
     return ny.s('s6.hely', hely=s.igehely)
 
 
-def olvasoi(ny, m):
-    """A szakasz olvasói bekezdése (a régi `olvasoi_kovetkeztetes.kizart_uj`)."""
+def olvasoi(ny, m, keret):
+    """A szakasz olvasói bekezdése. A vizsgált versek számai és bontása az 1.3 pont táblájában állnak, ide hivatkozás
+    kerül (Z13 O20); a leggyakoribb okok a lent álló ok-táblában, a felvetés forrásai „A jelölés forrása” sorban.
+    A leleten túli minősítés (átlag, határ) önálló mondat, „Következtetés:” címke nélkül (Z13 O32, D55 6.)."""
     vizsgalt = m.egyen + m.csoport + m.nyitva
     elutasitva = m.egyen + m.csoport
-    reszek = [ny.s('k3.olv.eleje.motivummal', n=m.helyek, v=vizsgalt) if m.helyek
-              else ny.s('k3.olv.eleje', v=vizsgalt)]
-    if m.csoport:
-        reszek.append(ny.s('k3.olv.kereses.ajanlas' if m.ajanlas else 'k3.olv.kereses'))
-    else:
-        reszek.append(ny.s('k3.olv.jeloltkent'))
-    if m.nyitva:
-        reszek.append(ny.s('k3.olv.nyitott', e=elutasitva, ny=m.nyitva))
-    else:
-        reszek.append(ny.s('k3.olv.egyik_sem'))
-    if m.csoport:
-        reszek.append(ny.s('k3.olv.bontas.kozulük' if m.nyitva else 'k3.olv.bontas', e=m.egyen, c=m.csoport))
-    elif not m.nyitva:
-        reszek.append(ny.s('k3.olv.pont'))
-    if len(m.okok) > 1:
-        reszek.append(ny.s('k3.olv.ok2', a=m.okok[0].ok, n=m.okok[0].versszam, b=m.okok[1].ok, m=m.okok[1].versszam))
-    elif m.okok:
-        reszek.append(ny.s('k3.olv.ok1', a=m.okok[0].ok, n=m.okok[0].versszam))
-    if m.forrasok:
-        reszek.append(ny.s('k3.olv.forrasok', elemek=tuple(
-            ny.s('k3.forras.elem', csoport=ny.nev('vizsgalt_csoport', c), n=n)
-            for c, n in sorted(m.forrasok, key=lambda x: -x[1]) if n)))
-    kov = []
+    szakasz = keret.rend.sorszam(dontesi_ut.AZONOSITO)
+    horgony = cim_horgony(ny.s('cim.alpont', szakasz=szakasz, alpont=dontesi_ut.ALPONT_KIESETT,
+                               cim=ny.s('cim.dontesi_ut.kiesett')))
+    reszek = [ny.s('k3.olv.hivatkozas', szakasz=szakasz, alpont=dontesi_ut.ALPONT_KIESETT, horgony=horgony)]
     if m.helyek:
         arany = vizsgalt / m.helyek
         if round(arany) > konfig.KIZART_ATLAG_HATAR:   # alatta nincs arány-mondat (D32, a szerkesztő: (B))
-            kov.append(ny.s('k3.kov.atlag', x=round(arany), v=vizsgalt, n=m.helyek))
+            reszek.append(ny.s('k3.kov.atlag', x=round(arany)))
     if m.okok and elutasitva:
-        hatar = m.okok[0].versszam / elutasitva >= konfig.KIZART_HATAR_KUSZOB
-        kulcs = 'k3.kov.hatar' if hatar else 'k3.kov.tobb'
-        kulcs += '.elso' if not kov else ''
-        kov.append(ny.s(kulcs, ok=m.okok[0].ok) if hatar else ny.s(kulcs))
-    if kov:
-        reszek.append(ny.s('k3.olv.kov', elemek=tuple(kov)))
+        if m.okok[0].versszam / elutasitva >= konfig.KIZART_HATAR_KUSZOB:
+            reszek.append(ny.s('k3.kov.hatar', ok=m.okok[0].ok))
+        else:
+            reszek.append(ny.s('k3.kov.tobb'))
     return ny.s('k3.olvasoi', reszek=tuple(reszek))
 
 
@@ -196,8 +178,9 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.sor(ny.s('k3.ures'))
         iro.ures()
     else:
-        K.olvasoi_bekezdes(iro, olvasoi(ny, modell))
-        iro.sor(ny.s('k3.hatokor', n=modell.sorok_szama, tabla=ny.nev('forras', 'B04')))
+        K.olvasoi_bekezdes(iro, olvasoi(ny, modell, keret))
+        iro.sor(ny.s('k3.hatokor' if modell.nyitva else 'k3.hatokor.elutasitott', n=modell.sorok_szama,
+                    tabla=ny.nev('forras', 'B04')))   # nyitott eset nélkül nincs „eldöntetlen” (Z13 O47)
         iro.ures()
         iro.sor(ny.s('k3.kriterium', cim=ny.s('fej.hatar.cim'), horgony=KRITERIUM_HORGONY))
         iro.ures()

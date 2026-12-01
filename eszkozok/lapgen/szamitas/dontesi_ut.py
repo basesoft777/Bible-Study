@@ -72,7 +72,7 @@ class DontesiUt:
     szavak: Tuple[LancSzo, ...]
     maradt: Tuple[MaradtCsoport, ...]
     hataresetek: Tuple[Hatareset, ...]
-    kerdesek: Tuple[Lathato, ...]
+    kerdesek: Tuple[Tuple[str, Lathato], ...]   # (a tárgyaló szakasz azonosítója: ertelmezes / modszertan, a cím)
 
 
 def _opcionalis(kezi):
@@ -132,7 +132,8 @@ def szamit(korny):
             szavak=tuple(lancszo(strong) for strong in strongok) if fajta is MaradtFajta.SZO else (),
             nevek=tuple(proza(html_ben(r)) for r in reszek) if fajta is MaradtFajta.NEVES_SZOPAR else (),
             helyek=tuple(MaradtHely(t.igehely, t.igehely.horgony(),
-                                    _opcionalis(html_ben(t.funkcio_magyarazat or t.funkcio_cimke or None)))
+                                    # rövid címke és horgony; a teljes funkciómondat csak a 2.1-ben (Z13 O27, D55 4.)
+                                    _opcionalis(html_ben(t.funkcio_cimke or None)))
                          for t in tagok),
             genezis=genezis, oszovetseg=len(tagok) - genezis - ujszov, ujszovetseg=ujszov))
 
@@ -145,7 +146,7 @@ def szamit(korny):
         maradt=tuple(maradt),
         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok
                           if s.megbizhatosag is not None and s.megbizhatosag is not Megbizhatosag.MAGAS),
-        kerdesek=tuple(proza(k) for k in motivum_be.nyitott_kerdesek(b, motivum)))
+        kerdesek=tuple((res, proza(k)) for res, k in motivum_be.nyitott_kerdesek(b, motivum)))
 
 
 def kapu(modell):

@@ -167,7 +167,7 @@ class Lap(unittest.TestCase):
             sorok = _szakasz(azonosito)
             self.assertFalse([l for l, _t in sorok if l.startswith(('**TSK-ajánlás**', '**Károli-kereszthivatkozás**'))],
                              azonosito)
-            hivatkozo = [t for l, t in sorok if l.startswith('A kereszthivatkozásból vizsgált ')]
+            hivatkozo = [t for l, t in sorok if l.startswith('A kereszthivatkozások alapján vizsgált ')]   # k3.kh_masutt
             self.assertEqual(len(hivatkozo), 1, azonosito)
             self.assertIn('](#6-kereszthivatkozások)', hivatkozo[0], azonosito)
 
