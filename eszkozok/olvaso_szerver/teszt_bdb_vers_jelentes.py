@@ -407,7 +407,7 @@ class Tabla(unittest.TestCase):
         self.assertEqual((x[i['karoli_vers']], x[i['vers_feloldas']], x[i['okkod']]), ('Ézs 3:2', 'atkulcsolt_karoli_szoveg', ''))
         self.assertFalse(any(y[i['vers_feloldas']] == 'atkulcsolt_f85' and y[i['mt_vers']].startswith('Ézs 3:') for y in self.sorok))
         # seed-101 M049: forras_hiba
-        x = sor(self.sorok, strong='H1802', poz='512')[0]
+        x = sor(self.sorok, strong='H1802', poz='521')[0]
         self.assertIn('forras_hiba', x[i['okkod']].split(','))
 
     def test_ket_romai_szint(self):
@@ -636,7 +636,7 @@ class CsoportOszlop(unittest.TestCase):
     # F240 L3/L5: a kettőzött könyvnév törlése a forrásban (pozíció-eltolás 26 szócikkben) és a beragadt kurzor javítása
     # (1186 sor / 79 Strong jelentéspontja; naplok/LXXBDB_vers_jelentes_diff.tsv): új érték
     # F240.L7: a 19 könyvfeloldás-javítás és a fejezet:vers-fallback (a vers → jelentés tábla): új érték
-    # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 449 sorban; más oszlop nem változott): új érték
+    # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
     REGI_OSZLOPOK_SHA256 = '1ba8a6568c93950ba9aef62c85268c916617aa62f336218757044c62a6b86fa0'
 
     @classmethod

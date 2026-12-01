@@ -93,7 +93,7 @@ HU_TAPADT_JELOLT = re.compile(r'(?<=[\w^.-])(?<!új)(?<!észak-)(Arab|arab) \[�
 HU_CSAK_ARVA = re.compile(r'(?<![\w^.-])(arám|szíriai|szamaritánus|samaritánus|mandeus|mandeai|újszír|perzsa)'
                           r'([a-záéíóöőúüű]*)(?![\w-])', re.I)
 ARVA_HU = ARVA_EN
-NEM_HU_TOLDALEK = ('ia', 'iai', 'iá', 'ián', 'iába', 'iából', 'ic')   # Arábia, Szíria: nem nyelvnév
+NEM_HU_TOLDALEK = ('ia', 'iai', 'iá', 'ián', 'iába', 'iából', 'ic', 'ah')   # Arábia, Szíria, arabah (héber átírás): nem nyelvnév
 
 
 def iras(ch):
