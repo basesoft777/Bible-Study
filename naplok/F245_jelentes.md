@@ -10,6 +10,7 @@
 - Friss adatbázis: `sqlite_epit.py --mod teljes` a worktree-ből, WSL-natív úton (6 p 51 mp), `PARDES_DB`-vel újrafuttatva: `teszt_angol_javitott` és `teszt_pilot_aranymintaval` zöld (3 sor: régi `pardes.db`), a másik három fájl változatlanul bukik (6 sor).
 - A CI az olvasó-tesztekből csak a `teszt_tervor.py`-t futtatja, ezért a CI-zöld nem mond semmit ezekről.
 - Az F240 jelentés szerint az olvasó gyors tesztsora az ágból épített adatbázison zöld; a mérés ennek ellentmond (4 teszt az F240.L8 adatváltozása után). Ez az N-F245a-ban szerepel.
+- A `teszt_blokkfej.py` sora (`BlokkfejKapu.test_main_elemei_az_agon`) **olvasói visszaesés lehet**: a rögzített leltár a G0264 „Magyar fordítás nincs · az angol eredeti áll.” sort láthatónak várja (`/szo/G0264`, `/Rom/3/23?szo=G0264`), a mai main nem adja. Az olvasó a próbalapig szünetel (integrátor, 2026-12-01); a tétel az N-F245a-ban marad.
 
 ## Eltérés a brieftől
 
