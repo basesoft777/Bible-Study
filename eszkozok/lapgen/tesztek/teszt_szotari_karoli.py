@@ -114,8 +114,7 @@ class ALapon(unittest.TestCase):
         a bevezető „… nincs” mondata pontosan akkor áll, amikor a törzs 0-t mondó címe elmarad; a kulcsszólista
         egyszer áll; „Következtetés:” címke nincs."""
         for azonosito in MINTALAPOK:
-            szoveg = '
-'.join(pont(azonosito, 'Rejtett / hamis párhuzam'))
+            szoveg = '\n'.join(pont(azonosito, 'Rejtett / hamis párhuzam'))
             van_rejtett = '**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) —' in szoveg
             self.assertNotEqual(van_rejtett, '**Rejtett párhuzam** nincs' in szoveg, azonosito)
             van_hamis = 'olyan Károli-vers következik könyvenként' in szoveg

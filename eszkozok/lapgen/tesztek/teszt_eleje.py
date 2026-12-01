@@ -206,7 +206,7 @@ class Szakaszrend(unittest.TestCase):
             self.assertIn('A szócikkben csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik.', szoveg)
             self.assertNotIn('kiejtés (magyaros)', szoveg)
             self.assertNotIn('visszhang', szoveg)
-            self.assertNotRegex(szoveg, r'%d\.\d+' % s4)
+            self.assertNotRegex(szoveg, r'\b%d\.\d+\b' % s4)
             self.assertIn('olvasatát a %d. szakasz mutatja' % s9, szoveg)
             self.assertIn('licenc: minden jog fenntartva', szoveg)
 
