@@ -4148,11 +4148,15 @@ def _e45b_bemenet_hiba(root, bemenet):
     b = bemenet.strip()
     if not b:
         return 'a `bemenet` üres'
-    if b.startswith(('/', '\\', '~')) or re.match(r'^[A-Za-z]:', b) or os.path.isabs(b) or 'appdata' in b.lower():
+    if b.startswith(('/', '\\', '~')) or re.match(r'^[A-Za-z]:', b) or os.path.isabs(b) or re.search(r'(^|[\\/])appdata([\\/]|$)', b.lower()):
         return 'a `bemenet` (%s) abszolút vagy repón kívüli útvonal; a fájlt a repóba kell tenni' % b
-    reszek = [x for x in re.split(r'[\\/]+', b) if x]
+    if '\\' in b:
+        return 'a `bemenet` (%s) visszaperjelet tartalmaz; a szeparátor `/`' % b
+    reszek = [x for x in b.split('/') if x]
     if '..' in reszek:
         return 'a `bemenet` (%s) kilép a repóból (`..`)' % b
+    if not reszek or reszek[0] in ('.', '.git'):
+        return 'a `bemenet` (%s) nem a repó tartalmára mutat (`.`, `.git`)' % b
     if not os.path.exists(os.path.join(root, *reszek)):
         return 'a `bemenet` (%s) nem létezik a repóban' % b
     return None

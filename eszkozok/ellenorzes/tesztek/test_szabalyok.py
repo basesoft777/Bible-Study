@@ -3054,7 +3054,8 @@ class E45Teszt(unittest.TestCase):
         self.assertTrue(any('nincs az adat/terv_lepesek.tsv-ben' in x for x in t), t)
 
     def test_bemenet_nem_repon_beluli_vagy_nem_letezo(self):
-        for ut in ('C:/Users/x/AppData/Local/terv.txt', 'C:\\Users\\x\\terv.txt', '/tmp/terv.md', '../terv.md', 'naplok/nincs.md', ''):
+        for ut in ('C:/Users/x/AppData/Local/terv.txt', 'C:\\Users\\x\\terv.txt', '/tmp/terv.md', '../terv.md', 'naplok/nincs.md', '',
+                   '\\\\srv\\x\\terv.md', '~/terv.md', 'naplok\\terv.md', '.', '.git/config'):
             gy = self._bgyoker(self.NYITOTT, '7\tP2\t%s\tx\n' % ut)
             t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy)]
             self.assertEqual(len(t), 1, (ut, t))
