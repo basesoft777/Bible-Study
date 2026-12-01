@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "730ee21a"
+   "commit": "e4809a0d"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6060,6 +6060,36 @@
      "🟢"
     ],
     "sor": 931
+   },
+   {
+    "id": "DT1003",
+    "feladat": "Olvasó újraírása: keresés a motívumcikkekben a nem fizető olvasónak (2026-12-01)",
+    "kerdes": "Mit kereshet a nem fizető olvasó a motívumcikkekben az új (statikus) olvasóban? A fizetős cikk teljes szövege nem kerülhet nyilvános keresőindexbe. *(forrás: `naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md` 2. pont; N259 (2))*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 935
+   },
+   {
+    "id": "DT1004",
+    "feladat": "218c: párhuzamos munka a próbalapig (2026-12-01)",
+    "kerdes": "A lassú haladás második legerősebb oka a generátor melletti párhuzamos munka (11-30 óta 76 PR-ból 7 a 218c-é; a keretből a gazdák 16,5%-a; `naplok/218C_HALADAS_OKOK_2026-12-01.md`). Álljon-e meg minden más munka az ANTROP-001 próbalapig, kivéve ami már PR-ban kész?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 936
+   },
+   {
+    "id": "DT1005",
+    "feladat": "218c: a záró lista sorrendje (2026-12-01)",
+    "kerdes": "A generátor záró listája 13 tételre nőtt (közte a 11-30-i négy kapu), mind a próbalap előtt. Átkerülhet-e a próbalap utánra, ami a próbalapot nem befolyásolja?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 937
    }
   ],
   "javasolt": [],
