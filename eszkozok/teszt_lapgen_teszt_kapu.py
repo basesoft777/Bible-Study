@@ -55,6 +55,23 @@ class Ertelmezes(unittest.TestCase):
                         'Ran 1 test in 0.1s', '', 'FAILED (errors=1)'])
         self.assertEqual([(f, t) for f, t, _ in K.bukasok(ki)], [('teszt_uj.py', '*')])
 
+    def test_subtest_bukas(self):
+        b = bukas('teszt_kartya', 'AtvettTetelek', 'test_a10', 'x')
+        b[1] += ' [H0127]'
+        c = bukas('teszt_kartya', 'AtvettTetelek', 'test_a10', 'y')
+        c[1] += ' (i=3)'
+        ki = kimenet(b, c)
+        self.assertEqual([(f, t) for f, t, _ in K.bukasok(ki)], [('teszt_kartya.py', 'AtvettTetelek.test_a10')] * 2)
+        self.assertEqual(K.osszegzo(ki), (10, 2))
+
+    def test_osztalyszintu_hiba_a_modul_fajljara(self):
+        ki = '\n'.join([SEP, 'ERROR: setUpClass (teszt_kartya.Arnyekmondat)', VONAL, 'RuntimeError: nincs lap', VONAL,
+                        'Ran 3 tests in 0.1s', '', 'FAILED (errors=1)'])
+        self.assertEqual([(f, t) for f, t, _ in K.bukasok(ki)], [('teszt_kartya.py', 'Arnyekmondat.setUpClass')])
+        ujak, _, jelzes = K.minosit(ki, [(2, lista_sor())], mind_letezik)
+        self.assertEqual(len(ujak), 1)
+        self.assertIn('nem futott', jelzes[0])                 # nem „zöld”: a teszt nem futott
+
     def test_nincs_osszegzo(self):
         self.assertIsNone(K.osszegzo('....\n'))
 

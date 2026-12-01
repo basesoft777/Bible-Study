@@ -47,7 +47,7 @@ Gép sora (`eszkozok/gepsor.py`; MUNKAMENET „Menet-ellenőrzés”, 5. pont): 
 közös FIFO-sorában fut; a részleges és a `--lepes` futás csak a lapot generáló lépéseket (F217 generált nézetek, E2–E39: az E28 is generál)
 futtatja a sorban. A sor mindig a helyi ellenőrzés-zár (`ellenorzes.zar`) előtt veendő, soha nem utána.
 Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`) vagy a kapu fájljai változtak, a teljes kapu a gép sorában
-lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, kb. 8 perc); új bukás (az `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy
+lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, 501 teszt, mérve kb. 18 perc); új bukás (az `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy
 más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
@@ -870,7 +870,7 @@ def kapu(args):
 
     # 7. F251 (D48 2. kapu): a lapgen-tesztsorban nem lehet új bukás. Akkor fut, ha az ág a lapot érinti (a generátor kódja, tesztjei
     # vagy a lap bemenete: `lap_erintes`), vagy a kapu maga változott; az alapvonal az `adat/lapgen_ismert_bukasok.tsv`. A lapgen-futás
-    # (kb. 8 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában
+    # (501 teszt, mérve kb. 18 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában
     # nem fut (a teljes kapu futtatja). Nem része a részleges módnak: a saját feltétele a teljes alap..fej diff.
     lapgen_kapu_fajlok = ('eszkozok/lapgen_teszt_kapu.py', 'adat/lapgen_ismert_bukasok.tsv')
     lapgen_teszt_kell = lap_erintes(fajlok)[0] or any(f in lapgen_kapu_fajlok for f in fajlok)

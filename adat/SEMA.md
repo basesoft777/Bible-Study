@@ -2938,7 +2938,7 @@ más bukás (a listán nem álló, a más okból bukó, az importhiba) HIBA. A l
 |---|---|
 | `tesztfajl` | a lapgen tesztfájlja (`teszt_<név>.py`, az `eszkozok/lapgen/tesztek/` alatt) |
 | `teszt` | `Osztály.metódus` (a unittest `FAIL:`/`ERROR:` sor zárójeles azonosítójának utolsó két tagja) |
-| `minta` | reguláris kifejezés a bukás saját blokkjára (a `FAIL:` sortól a következő bukásig), kötelező, legalább 12 karakter: a mért assert-üzenet jellemző része |
+| `minta` | reguláris kifejezés a bukás saját blokkjára (a `FAIL:` sortól a következő bukásig), kötelező, legalább 12 karakter: a mért hibaüzenet első számjegye előtti része (ha az 25 karakternél rövidebb, az első 70 karakter), hogy az adatfüggő szám és a halmaz-kiírás változó sorrendje ne tegye a régi bukást újjá |
 | `ok` | miért bukik a `main`-en (kötelező) |
 | `feltetel` | mikor szűnik meg (kötelező; pl. a gazda melyik lépése rendezi) |
 | `megmert` | `ÉÉÉÉ-HH-NN main@<commit>`: a `main` commitja, amelyen a bukást mérték (kötelező) |

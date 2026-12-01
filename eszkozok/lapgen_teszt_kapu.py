@@ -9,8 +9,8 @@ push-t, minden más bukás igen.
 
 Két feladat:
   * `--futtat` -- lefuttatja a lapgen-tesztsort (`eszkozok/lapgen/tesztek/futtat.py`; az a gép közös sorában fut, `gepsor.py`:
-    egyszerre egy lapgen-futás a gépen, 3–4 GB), és a bukásokat az alapvonallal veti össze. `--kimenet <fájl>`: futás helyett egy
-    mentett kimenetet minősít (pl. a gazda saját futását, hogy a 8 perces futás ne ismétlődjön).
+    egyszerre egy lapgen-futás a gépen, 3–4 GB; a teljes sor 501 teszt, mérve kb. 18 perc), és a bukásokat az alapvonallal veti össze. `--kimenet <fájl>`: futás helyett egy
+    mentett kimenetet minősít (pl. a gazda saját futását, hogy a 18 perces futás ne ismétlődjön).
   * `--kapu [--alap origin/main]` -- a lista érvényes, és csak a `main`-en mért bukással bővülhet (gyors, futás nélkül; CI és push előtt).
 
 Minősítés (egy bukás = a unittest `FAIL:`/`ERROR:` sora, a hozzá tartozó traceback-blokkal):
@@ -48,7 +48,8 @@ OSZLOPOK = ['tesztfajl', 'teszt', 'minta', 'ok', 'feltetel', 'megmert']
 MEGMERT_MINTA = re.compile(r'^\d{4}-\d{2}-\d{2} main@[0-9a-f]{7,40}$')
 MIN_MINTA_HOSSZ = 12
 # `FAIL: test_x (teszt_kartya.Osztaly.test_x)`; importhibánál `ERROR: teszt_x (unittest.loader._FailedTest.teszt_x)`
-FEJ_SOR = re.compile(r'^(FAIL|ERROR): (\w+) \(([\w.]+)\)\s*$')
+# subTest-bukásnál a zárójel után `[üzenet]` vagy `(param=…)` áll
+FEJ_SOR = re.compile(r'^(FAIL|ERROR): (\w+) \(([\w.]+)\)(?: \[.*\]| \(.*\))?\s*$')
 ELVALASZTO = re.compile(r'^(?:=|-){20,}\s*$')
 
 
@@ -93,8 +94,12 @@ def bukasok(kimenet):
             j += 1
         blokk = '\n'.join(sorok[i:j])
         tagok = m.group(3).split('.')
-        if tagok[0] == 'unittest' or len(tagok) < 3:
+        if tagok[0] == 'unittest':                       # a modul nem tölthető be: `unittest.loader._FailedTest.<modul>`
             ki.append((m.group(2) + '.py', '*', blokk))
+        elif len(tagok) == 2:                            # osztályszintű hiba: `setUpClass (modul.Osztály)`
+            ki.append((tagok[0] + '.py', '%s.%s' % (tagok[1], m.group(2)), blokk))
+        elif len(tagok) == 1:                            # modulszintű hiba: `setUpModule (modul)`
+            ki.append((tagok[0] + '.py', m.group(2), blokk))
         else:
             ki.append((tagok[-3] + '.py', '.'.join(tagok[-2:]), blokk))
     return ki
@@ -132,10 +137,15 @@ def minosit(kimenet, sorok, letezik=teszt_letezik):
             ujak.append((fajl, teszt, 'a listán áll, de más okból bukik (a minta nem illeszkedik: %s)' % s['minta']))
         else:
             ismertek.append((fajl, teszt))
+    # a nem futott tesztek: a modul nem tölthető be (`*`) vagy a modul (`setUpModule`), ill. az osztály (`Osztály.setUpClass`) előkészítése bukott
+    kiesett_modul = {f for f, t in bukott if t == '*' or '.' not in t}
+    kiesett_osztaly = {(f, t.split('.')[0]) for f, t in bukott if '.' in t and t.split('.')[-1].startswith(('setUp', 'tearDown'))}
     for (fajl, teszt) in sorted(lista):
         if (fajl, teszt) in bukott:
             continue
-        if not letezik(fajl, teszt):
+        if fajl in kiesett_modul or (fajl, teszt.split('.')[0]) in kiesett_osztaly:
+            jelzesek.append('a listás teszt nem futott (%s %s): a modul vagy az osztály előkészítése elbukott' % (fajl, teszt))
+        elif not letezik(fajl, teszt):
             jelzesek.append('a listás teszt eltűnt (%s %s): a sor kivehető a listából' % (fajl, teszt))
         else:
             jelzesek.append('a listás teszt zöld (%s %s): a sor kivehető a listából' % (fajl, teszt))
