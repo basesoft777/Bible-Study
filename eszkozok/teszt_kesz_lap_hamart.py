@@ -438,6 +438,12 @@ class Kapuk(unittest.TestCase):
                       '**A motívum.** Szerkezeti motívum: azonosságát nem egyetlen szó adja, hanem egy szerkezet.'):
             self.assertTrue(kapu(lap(rossz), 'MEGHATAROZAS'), rossz)
         self.assertTrue(kapu(lap(jo, kol='| Azonosság típusa | x |'), 'MEGHATAROZAS'))
+        # O115: a sor eleji horgony nem tartalom; horgonnyal is ugyanúgy mér, a hiányzó bekezdést továbbra is jelzi
+        horgony = '<a id="a-motivum"></a>'
+        self.assertEqual(kapu(lap(horgony + jo), 'MEGHATAROZAS'), [])
+        self.assertTrue(kapu(lap(horgony + '**A motívum.** Minta.'), 'MEGHATAROZAS'))
+        self.assertTrue(kapu(lap(horgony + 'Más bekezdés, nem a meghatározás.'), 'MEGHATAROZAS'))
+        self.assertTrue(kapu(lap('Más bekezdés, nem a meghatározás.'), 'MEGHATAROZAS'))
         self.assertIn('**Meghatározás**', self.lap.replace('| Meghatározás |', '**Meghatározás**')
                       if hasattr(self, 'lap') else _olvas(LAP).replace('| Meghatározás |', '**Meghatározás**'))
 

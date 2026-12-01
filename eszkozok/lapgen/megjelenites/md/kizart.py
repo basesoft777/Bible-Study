@@ -13,7 +13,7 @@ from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
 from lapgen.szakaszok import KRITERIUM_HORGONY
-from lapgen.szoveg import cim_horgony, prov
+from lapgen.szoveg import cim_horgony, mondatkezdo, prov
 
 AZONOSITO = 'kizart'
 _OKOK_FEJLEC = ('k3.okok.fejlec.ok', 'k3.okok.fejlec.vers', 'k3.okok.fejlec.leiras', 'k3.okok.fejlec.pelda')
@@ -41,7 +41,7 @@ def miert(ny, j):
         return ny.s(_SZAVAS[j.fajta], szavak=tuple(_szo(ny, sz) for sz in j.szavak))
     if j.fajta is JelolesFajta.TELJESSEG:
         halok = tuple(ny.nev('halo_kereses', h) for h in j.halok)
-        if j.csoport_versszam is not None:
+        if j.csoport_versszam is not None and j.csoport_versszam > 1:   # egy versnél nincs „közülük az első” (O53)
             if halok:
                 return ny.s('k3.miert.teljesseg.halo.csoport', halok=halok, n=j.csoport_versszam)
             return ny.s('k3.miert.teljesseg.csoport', n=j.csoport_versszam)
@@ -81,8 +81,8 @@ def indok_cella(ny, s):
         eleje = ny.s('s6.min.dontes.nyitva')
     else:
         eleje = s.ok
-    if eleje is None:
-        return indok
+    if eleje is None:   # az indoklás maga kezdi a cellát: mondatkezdő alakban (Z13, O53)
+        return mondatkezdo(indok) if indok is not None else None
     return ny.s('s6.min.cella', eleje=eleje, indok=indok) if indok is not None else eleje
 
 

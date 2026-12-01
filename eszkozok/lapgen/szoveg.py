@@ -542,6 +542,28 @@ def sablon(sor, **parameterek):
     return Lathato(_osszevon(szegmensek), _ENGEDELY)
 
 
+def mondatkezdo(lathato):
+    """A látható szöveg mondatkezdő alakja: az első betű nagybetű, minden más (a szegmensek fajtája is) változatlan.
+    Ott kell, ahol egy kisbetűvel kezdődő darab (pl. a kézi indoklás) önállóan kerül cella vagy mondat elejére
+    (Z13, O53: az „Indok” cella)."""
+    if not isinstance(lathato, Lathato):
+        raise SzovegHiba('mondatkezdo(): Lathato kell, nem ez: %s' % type(lathato).__name__)
+    szegmensek = list(lathato._szegmensek)
+    for i, (fajta, szoveg) in enumerate(szegmensek):
+        if fajta is Fajta.HORGONY:
+            continue
+        j = next((k for k, c in enumerate(szoveg) if c.isalpha()), None)
+        if j is None:
+            if szoveg.strip():
+                break   # nem betűvel kezdődik (szám, írásjel): nincs mit nagybetűsíteni
+            continue
+        if szoveg[:j].strip() and not set(szoveg[:j].strip()) <= set('*_'):
+            break       # a betű előtt jelölésen kívüli más jel áll
+        szegmensek[i] = (fajta, szoveg[:j] + szoveg[j].upper() + szoveg[j + 1:])
+        break
+    return Lathato(szegmensek, _ENGEDELY)
+
+
 def _osszevon(szegmensek):
     """Az egymást követő azonos fajtájú szegmensek összevonása (a kiírt szöveg nem változik)."""
     ki = []
