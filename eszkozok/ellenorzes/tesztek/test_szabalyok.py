@@ -3169,6 +3169,11 @@ class E46Teszt(unittest.TestCase):
             f.write('"""lapgen.fo — belépés."""\n\n\ndef futtat():\n    x = 1\n    return x\n')
         self.assertEqual(SZ.e46_lapgen_terkep(root=gy), [])
 
+    def test_helyorzo_nem_kerul_a_terkepre(self):
+        T = SZ._lapgen_terkep_modul()
+        self.assertEqual(T.elso_mondat('lapgen.x — kapuk (GK-03; DT-F218d (a), réteg). Más.'), 'kapuk.')
+        self.assertEqual(T.elso_mondat('kapu (GK-03) és N-F12a.'), 'kapu (GK-03) és ….')
+
     def test_hianyzo_terkep_hiba(self):
         t = SZ.e46_lapgen_terkep(root=self._gyoker())
         self.assertEqual(len(t), 1)

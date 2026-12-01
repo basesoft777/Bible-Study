@@ -29,6 +29,7 @@ CLI (a repó gyökeréből):
 import argparse
 import ast
 import os
+import re
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -44,6 +45,7 @@ PARANCS = 'python eszkozok/lapgen_terkep.py --ir'
 RETEGEK = (('bemenet', 'bemenet'), ('szamitas', 'számítás'), ('megjelenites', 'megjelenítés'))
 TESZTEK = 'tesztek'
 DOCSTRING_MAX = 170
+HELYORZO = re.compile(r'\b(?:DT|N)-F\d+[a-z]*\b')
 
 
 # ---------------------------------------------------------------------------
@@ -92,6 +94,32 @@ def rovid(modnev):
     return r[len('megjelenites/'):] if r.startswith('megjelenites/md') else r
 
 
+def _helyorzo_nelkul(s):
+    """A döntés- és tétel-helyőrzőt (`DT-F218d`, `N-F12a`) hordozó zárójeles rész kimarad: a térkép nem hivatkozhat
+    helyőrzőre (E26; a számkiosztó a térképet nem frissítené a kóddal együtt). A zárójelen kívüli helyőrző `…`-ra vált."""
+    ki, i = [], 0
+    while i < len(s):
+        if s[i] == '(':
+            mely, j = 0, i
+            while j < len(s):
+                mely += {'(': 1, ')': -1}.get(s[j], 0)
+                if mely == 0:
+                    break
+                j += 1
+            resz = s[i:j + 1]
+            if HELYORZO.search(resz):
+                while ki and ki[-1] == ' ':
+                    ki.pop()
+                i = j + 1
+                continue
+            ki.append(resz)
+            i = j + 1
+            continue
+        ki.append(s[i])
+        i += 1
+    return HELYORZO.sub('…', ''.join(ki))
+
+
 def elso_mondat(doc):
     if not doc:
         return ''
@@ -104,6 +132,7 @@ def elso_mondat(doc):
                 and (i + 2 >= len(bek) or bek[i + 2].isupper() or bek[i + 2] in '(„`*'):
             bek = bek[:i + 1]
             break
+    bek = _helyorzo_nelkul(bek)
     if len(bek) > DOCSTRING_MAX:
         bek = bek[:DOCSTRING_MAX - 1].rstrip() + '…'
     return bek

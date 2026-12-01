@@ -43,7 +43,7 @@
   ny: Mod, Kornyezet, Keret, Eredmeny, szakaszrend(), nyersjel_dontes(), motivum_id_dontes(), lap_keszit(), Forrasok, futtat() · imp: alakosztaly, bekotes, bemenet, bemenet/gerinc, bemenet/jegyzek, bemenet/motivum, bemenet/szotar_javitas, ismetles, konfig, md/iro, motivum_id, nevelo, szakaszok, szerkezet, szoveg
 - **hash_or_kapu** — a regressziós mérce hash-őre a push előtti kapuban és a CI-ben (F218a, 6. ellenőrzés E1).
   ny: referencia_utvonalak(), erintett(), main() · imp: regresszio
-- **ismetles** — az ismétlés két kapuja a kész lap látható szövegén (DT-F218n).
+- **ismetles** — az ismétlés két kapuja a kész lap látható szövegén.
   ny: Szo, szavak(), sor_szavai(), KriteriumIsmetles, kriterium_egyszer(), kriterium_hiba_szoveg(), kriterium_kapu(), Ismetles, ismetlesek() · imp: konfig, szamitas/vizsgalat, szoveg
 - **konfig** — a generátor küszöbei, szűrő-halmazai és kiadási azonosítói egy helyen.
 - **lapszakasz** — egy kész lap címsorának szakaszazonosítója a lapmodell szerint (F241.3, N243 (3)).
@@ -73,7 +73,7 @@
   ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, ertekek, szokincs, szoveg
 - **bemenet/elofordulas** — a motívum előfordulás-sorai (B03) és a Károli-szöveg (B07).
   ny: ProvResz, ElofordulasBe, szopar_motivum(), b67_sajat_szavak(), b03_elofordulasok(), Karoli, b07_karoli() · imp: bemenet/jegyzek, bemenet/konyvek, ertekek, szoveg
-- **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui (GK-03, S9c; DT-F218d (a), a lapgen bemeneti rétegében).
+- **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
   ny: fejlec_hashek(), fejlec_ellenoriz(), fejlec_kapu(), lefedettseg_b36(), lefedettseg_b38() · imp: bemenet/jegyzek
 - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
   ny: GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas · kulcs: szam(1) · →sz keret
