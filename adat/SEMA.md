@@ -2822,6 +2822,26 @@ kimenetben (D43: a próbalap így mutatja meg, hány javítósor kell). Teszt:
 
 **F0.70 (2026-11-30):** a tábla egy része géppel írt sor (`eszkozok/nyersjel_javit.py`: az „[ET]” és a „,;” szabálya, `tetel` = `F0.70`, `proveniencia` = `manual | scope=F0.70 …`); a mérő: `eszkozok/nyersjel_meres.py`, a regressziós próba: `eszkozok/lapgen/tesztek/teszt_nyersjel_meres.py`. A páratlan zárójel soraihoz a `eszkozok/nyersjel_zarojel.py` készít sort (Batch-válasz horgonya, géppel ellenőrizve).
 
+### 2.78 `kapu_modok.tsv` — a kapuk munka/kiadás módjának központi kapcsolótáblája (F0.76, 2026-11-30)
+
+Kézi tábla. Egy sor egy kapcsoló: egy kapu (ma a `hash_or`, a lapgenerátor mércéjének hash-őre) módja, a szerkesztő
+szavával és a határidővel. A kapu a módját innen olvassa (`eszkozok/lapgen/regresszio.py` `kapu_mod`), nem a kódból; a
+hiányzó tábla vagy sor kiadási mód (bukik). Oka: a szerkesztő szava („mérci kikapcsolhatok”, 2026-11-24) hat napig csak
+`IRANY.md`-mondat volt, gépi kapcsoló nélkül („kapu kell erre nem átadó jegyzet”, 2026-11-30).
+
+| Oszlop | Tartalom |
+|---|---|
+| `kapcsolo` | a kapu azonosítója (`hash_or`) |
+| `mod` | `figyelmeztet` (munka mód: az eltérés FIGYELMEZTETÉS, kilépési kód 0) · `bukik` (kiadási mód: BUKÁS) |
+| `meddig` | a feltétel, amikor a sor `bukik`-re vált (szabad szöveg, kötelező) |
+| `szerkeszto_szava` | a szerkesztő szava szó szerint, idézőjelben (kötelező) |
+| `datum` | a szerkesztő szavának napja (`ÉÉÉÉ-HH-NN`, kötelező) |
+
+**Kulcs:** `kapcsolo`. **Kapu (E44, 3.11):** az `IRANY.md`-ben a kapu módját kimondó mondat `kapcsoló: <név> (<mód>)`
+jelölőt kap; a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője;
+érvénytelen mód, üres `meddig` / `szerkeszto_szava` / `datum` és kétszer álló kapcsoló HIBA. A nyersjel- és a
+motívum-azonosító kapu munka/kiadás módja nem ebből jön (futási paraméter: `general.py --mod`), egyelőre nincs a táblában.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3168,6 +3188,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E41 | HIBA | próza-állítás kapu: a kézi forrás versre hivatkozó állításainak gépi ítélete (ELTÉR-sor) HIBA az új formájú forrásokon; a régi formájú forrás kimarad, és ezt a kimenet kimondja (`--kapu`) | `eszkozok/proza_allitas.py` |
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
+| E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

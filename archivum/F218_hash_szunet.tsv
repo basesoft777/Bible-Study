@@ -1,3 +1,4 @@
+# ARCHÍV (F0.76): a fájlonkénti szünettábla megszűnt; helyette egy kapcsoló: eszkozok/lapgen/regresszio.py HASH_OR_MOD (218c: munka mód a lezárásig). Az alábbi sorok az eredeti tartalom.
 # A hash-őr szünettáblája (eszkozok/lapgen/regresszio.py SZUNET_TSV): a 218c gyökérjavítása idejére ezeknek a fájloknak a hash-ét a hash-őr nem méri (a szerkesztő 2026-11-24: „mérci kikapcsolhatok”; 2026-11-30: „a hosszú ellenőrzéseket kikapcsoljuk a javitás idejére”). Helyette mér: a TEREMT-001 112 generátorhibájának maradéka és a 0. kapu kategóriái (belső szó, ANGOL_SOR, ONREF, MOTIVUM_ID nem nőhet a régi laphoz képest). A 218c végén a tábla kiürül, a hash-sorok okonként frissülnek. Napló, nem adattábla.
 utvonal	ok
 adat/lapgen_sablonok.tsv	218c: a sablontábla átírása (F241.5b PR-C D23, 1. gyökér: sablon_dontes_v2)

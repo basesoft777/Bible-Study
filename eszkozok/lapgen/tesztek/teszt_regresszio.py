@@ -52,6 +52,7 @@ class Regresszio(unittest.TestCase):
 
     def _meres(self, uj_szoveg, **kw):
         teljes = kw.pop('teljes', False)
+        hash_mod = kw.pop('hash_mod', R.MOD_KIADAS)
         naplo = kw.pop('naplo', (('B03', 'adat/be.tsv', _sha(kw.get('bemenet', 'x\ty\n'))),
                                   ('B13', '-', '')))
         repo = _repo(**kw)
@@ -64,7 +65,7 @@ class Regresszio(unittest.TestCase):
                 f.write(tsv(R.NAPLO_OSZLOPOK, *naplo))
         elif os.path.isfile(naplo_ut):
             os.remove(naplo_ut)
-        return R.meres('PROBA-001', self.uj, gyoker=repo.gyoker, teljes=teljes)
+        return R.meres('PROBA-001', self.uj, gyoker=repo.gyoker, teljes=teljes, hash_mod=hash_mod)
 
     def test_szakaszol(self):
         szakaszok = R.szakaszol(REFERENCIA)
@@ -216,33 +217,161 @@ class Regresszio(unittest.TestCase):
             f.write(REFERENCIA.replace('\n', '\r\n'))
         self.assertEqual(R.hash_or(repo.gyoker), 2)
 
-    def test_hash_szunet(self):
-        """A szünettáblában okkal álló útvonal eltérése nem HIBA, hanem kiírt szünet; más útvonal eltérése HIBA
-        marad; ok nélküli vagy a referenciában nem álló szünetsor HIBA; a regresszió (`naplo_or`) nem szünetel."""
+    def test_hash_or_mod_a_kapcsolotablabol(self):
+        """F0.76: a mód a központi kapcsolótáblából (adat/kapu_modok.tsv) jön; hiányzó tábla/sor: kiadási mód;
+        ismeretlen mód érték hiba; a szünettábla megszűnt."""
+        self.assertFalse(hasattr(R, 'SZUNET_TSV'))
+        self.assertFalse(hasattr(R, 'HASH_OR_MOD'))
         repo = _repo(rogzitett_bemenet='régi tartalom\n')
         self.repok.append(repo)
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_KIADAS)   # nincs tábla
         with self.assertRaises(R.MerceHiba):
-            R.hash_or(repo.gyoker)
-        ut = os.path.join(repo.gyoker, *R.SZUNET_TSV.split('/'))
+            R.hash_or_reszletes(repo.gyoker)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
 
-        def szunet(*sorok):
+        def tabla(*sorok):
             with open(ut, 'w', encoding='utf-8', newline='') as f:
-                f.write(tsv('# teszt', R.SZUNET_OSZLOPOK, *sorok))
+                f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, *sorok))
 
-        szunet(('adat/be.tsv', '218c 1. gyökér'))
-        self.assertEqual(R.hash_or_reszletes(repo.gyoker), (1, [('B03', 'adat/be.tsv', '218c 1. gyökér')]))
-        self.assertEqual(R.hash_or(repo.gyoker), 1)
+        tabla(('masik', 'figyelmeztet', 'x', 'x', '2026-11-24'))
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_KIADAS)   # nincs sor
+        tabla(('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24'))
+        self.assertEqual(R.kapu_mod('hash_or', repo.gyoker), R.MOD_MUNKA)
+        self.assertEqual(R.hash_or_reszletes(repo.gyoker)[0], 1)   # alap: a tábla (munka)
+        tabla(('hash_or', 'bukik', 'x', 'x', '2026-11-24'))
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or_reszletes(repo.gyoker)
+        tabla(('hash_or', 'talan', 'x', 'x', '2026-11-24'))
         with self.assertRaises(R.MerceHiba) as hiba:
-            R.naplo_or('PROBA-001', self.uj, repo.gyoker)
-        self.assertIn('hiányzik az új generátor olvasási naplója', '%s' % hiba.exception)
-        szunet(('adat/be.tsv', ' '))
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('ismeretlen mód', '%s' % hiba.exception)
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or_reszletes(repo.gyoker, 'ismeretlen')
+
+    def test_a_valodi_kapcsolotabla_hash_or_sora(self):
+        """A repó táblájában a hash_or sor áll, meddig és a szerkesztő szava kitöltve."""
+        sorok = R.tsv_sorok(os.path.join(R.GYOKER, *R.KAPU_MODOK_TSV.split('/')), R.KAPU_MODOK_OSZLOPOK)
+        sor = [x for x in sorok if x['kapcsolo'] == 'hash_or']
+        self.assertEqual(len(sor), 1)
+        self.assertTrue(sor[0]['meddig'].strip() and sor[0]['szerkeszto_szava'].strip() and sor[0]['datum'].strip())
+
+    def test_hash_or_munka_mod_figyelmeztet(self):
+        """Munka módban a megváltozott bemenet figyelmeztetés (nincs kivétel), kiadási módban BUKÁS."""
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        db, megvaltozott = R.hash_or_reszletes(repo.gyoker, R.MOD_MUNKA)
+        self.assertEqual((db, [(b, u) for b, u, _ok in megvaltozott]), (1, [('B03', 'adat/be.tsv')]))
+        self.assertEqual(R.hash_or(repo.gyoker, R.MOD_MUNKA), 1)
         with self.assertRaises(R.MerceHiba) as hiba:
-            R.hash_or(repo.gyoker)
-        self.assertIn('oka üres', '%s' % hiba.exception)
-        szunet(('adat/mas.tsv', 'ok'))
+            R.hash_or(repo.gyoker, R.MOD_KIADAS)
+        self.assertIn('a mérce bemenete megváltozott: B03 adat/be.tsv', '%s' % hiba.exception)
+
+    def test_hash_or_kiadasi_modban_a_hiany_es_a_b51_hiba(self):
+        repo = _repo()
+        self.repok.append(repo)
+        os.remove(os.path.join(repo.gyoker, 'adat', 'be.tsv'))
+        with self.assertRaises(R.MerceHiba):
+            R.hash_or(repo.gyoker, R.MOD_KIADAS)
+
+    def test_hash_or_kapu_kiadas_jelzes_a_diffben(self):
+        """Ha a diff az adat/kiadasok.tsv-t írja, a hash-őr kiadási módban fut (a tábla munka módja ellenére)."""
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, ('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24')))
+        lista = os.path.join(self.uj, 'lista.txt')
+        for tartalom, kod in (('adat/be.tsv\n', 0), ('adat/be.tsv\nadat/kiadasok.tsv\n', 1)):
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write(tartalom)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(K.main(['--valtozott-lista', lista], gyoker=repo.gyoker), kod)
+
+    def test_hash_or_kiadas_jel_a_kifejezett_munka_modot_is_felulirja(self):
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        lista = os.path.join(self.uj, 'lista.txt')
+        for jel in ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'):
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('adat/be.tsv\n' + jel + '\n')
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1, jel)
+
+    def test_kapu_mod_ketszer_allo_kapcsolo_es_fejlec_nelkuli_tabla(self):
+        repo = _repo()
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        sor = ('hash_or', 'figyelmeztet', 'x', 'x', '2026-11-24')
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, sor, sor))
         with self.assertRaises(R.MerceHiba) as hiba:
-            R.hash_or(repo.gyoker)
-        self.assertIn('nem álló útvonal: adat/mas.tsv', '%s' % hiba.exception)
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('kétszer áll', '%s' % hiba.exception)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write('# csak megjegyzés\n')
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.kapu_mod('hash_or', repo.gyoker)
+        self.assertIn('nincs fejlécsor', '%s' % hiba.exception)
+
+    def test_hash_or_munka_modban_a_hiany_hiba(self):
+        """A hiányzó bemenetfájl munka módban is hiba (nem hash-eltérés)."""
+        repo = _repo()
+        self.repok.append(repo)
+        os.remove(os.path.join(repo.gyoker, 'adat', 'be.tsv'))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(repo.gyoker, R.MOD_MUNKA)
+        self.assertIn('hiányzik', '%s' % hiba.exception)
+
+    def test_meres_munka_modban_a_hash_figyelmeztet_a_visszaesesi_kapu_bukik(self):
+        """A visszaesés-kapu (a régi laphoz mért kategóriák) munka módban is megállít; a hash-eltérés csak
+        figyelmeztetés a jelentésben."""
+        jo = '## 2. Második\n\nA sor\nB sor\nC sor\n\n'
+        regi = {'rogzitett_bemenet': 'régi tartalom\n', 'hash_mod': R.MOD_MUNKA}
+        naplo = (('B03', 'adat/be.tsv', _sha('régi tartalom\n')), ('B13', '-', ''))
+        eredmeny = self._meres(jo, naplo=naplo, **regi)
+        self.assertFalse(eredmeny['bukas'])
+        self.assertEqual([u for _b, u, _o in eredmeny['hash_figyelmeztetes']], ['adat/be.tsv'])
+        self.assertIn('FIGYELMEZTETÉS (munka mód', R.jelentes_szoveg(eredmeny))
+        rossz = self._meres('## 2. Második\n\nA sor\nÚJ sor\nC sor\n\n', naplo=naplo, **regi)
+        self.assertTrue(rossz['bukas'])
+
+    def test_hash_or_kapu_cli_modok(self):
+        """A hash-őr CLI: munka módban eltérés → figyelmeztetés, 0; kiadási módban → HIBA, 1 (lista nélkül is fut)."""
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        lista = os.path.join(self.uj, 'lista.txt')
+        with open(lista, 'w', encoding='utf-8') as f:
+            f.write('adat/be.tsv\n')
+
+        def fut(*arg):
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki):
+                kod = K.main(list(arg), gyoker=repo.gyoker)
+            return kod, ki.getvalue()
+
+        kod, ki = fut('--valtozott-lista', lista, '--mod', 'munka')
+        self.assertEqual(kod, 0)
+        self.assertIn('FIGYELMEZTETÉS', ki)
+        self.assertIn('adat/be.tsv', ki)
+        kod, ki = fut('--valtozott-lista', lista, '--mod', 'kiadas')
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
+        kod, _ki = fut('--mod', 'kiadas')
+        self.assertEqual(kod, 1)
+        kod, ki = fut('--valtozott-lista', lista)   # alap: a tábla (itt nincs tábla: kiadási mód)
+        self.assertEqual(kod, 1)
 
 
 if __name__ == '__main__':
@@ -268,7 +397,7 @@ class HashOrKapu(unittest.TestCase):
             self.assertEqual(H.erintett([u]), [u])
 
     def test_bdb_adat_elavult_merce_bukik(self):
-        # a #878/#904 esete: csak BDB-adatot módosító PR, a mércét nem frissíti → a hash-őr HIBA (1)
+        # a #878/#904 esete: csak BDB-adatot módosító PR, a mércét nem frissíti → kiadási módban a hash-őr HIBA (1); munka módban figyelmeztetés (0)
         from lapgen import hash_or_kapu as H
         d = tempfile.mkdtemp()
         try:
@@ -284,7 +413,8 @@ class HashOrKapu(unittest.TestCase):
             lista = os.path.join(d, 'lista.txt')
             with open(lista, 'w', encoding='utf-8') as f:
                 f.write('adat/bdb_vers_jelentes.tsv\n')
-            self.assertEqual(H.main(['--valtozott-lista', lista], gyoker=gy), 1)
+            self.assertEqual(H.main(['--valtozott-lista', lista, '--mod', 'kiadas'], gyoker=gy), 1)
+            self.assertEqual(H.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=gy), 0)
         finally:
             shutil.rmtree(d)
 
