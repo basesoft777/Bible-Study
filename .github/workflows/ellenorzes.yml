@@ -545,6 +545,10 @@ jobs:
           python eszkozok/ellenorzes/tesztek/test_kis_kapuk.py
           python eszkozok/teszt_indulo_teher.py
 
+      # F244: a helyorzo -> vegleges szam tabla, a gepi atiro es az E26 uzenete
+      - name: helyorzo_atiras tesztek
+        run: python eszkozok/teszt_helyorzo_atiras.py
+
       - name: feladatok.py tesztek
         run: python eszkozok/teszt_feladatok.py
 

@@ -1453,6 +1453,7 @@ _E26_DT_HIVATKOZAS = re.compile(r'(?<![A-Za-z0-9-])DT(\d+)(?![A-Za-z0-9])')
 _E26_N_HIVATKOZAS = re.compile(r'(?<![A-Za-z0-9-])N(\d{1,3})(?![A-Za-z0-9])')
 _E26_HUNK_FEJLEC = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@')
 _E26_KIZART_FAJL = {
+    'adat/szamkiosztas_naplo.tsv',   # F244: a helyorzo -> vegleges parok tablaja (nem hivatkozas, nem definicio)
     'F30_SZAMOZAS_BRIEF.md',
     'eszkozok/szamkiosztas.py',
     'eszkozok/ellenorzes/szabalyok.py',
@@ -1528,6 +1529,28 @@ E26_MAS_PR_UZENET = ('A helyőrző egy másik nyitott PR-ban (vagy a main még k
                      'vagy arra hivatkozol: a számkiosztás az egész repóban cseréli, ezért a hivatkozás a másik '
                      'döntés számát kapná (ha a másik PR közben merge-elt és a bot kiosztotta, frissítsd az ágat és futtasd újra a CI-t). Adj a sajátodnak új helyőrzőt (pl. a következő szabad betűt), és csak '
                      'a saját fájlodban definiált helyőrzőre hivatkozz.')
+
+
+def e26_kiosztott_szamok(ref, helyorzo):
+    """F244: a mar kiosztott helyorzo vegleges szamai a ref `adat/szamkiosztas_naplo.tsv` tablajabol (egyedi lista)."""
+    ki = []
+    for sor in _e26_git_fajl(ref, 'adat/szamkiosztas_naplo.tsv').splitlines()[1:]:
+        r = sor.split('	')
+        if len(r) == 4 and r[0] == helyorzo and r[1] not in ki:
+            ki.append(r[1])
+    return ki
+
+
+def e26_kiosztott_uzenet(ref, helyorzo):
+    """F244: ures, ha a helyorzot nem osztotta ki a szamkiosztas; kulonben a vegleges szam(ok) es a javito parancs."""
+    szamok = e26_kiosztott_szamok(ref, helyorzo)
+    if not szamok:
+        return ''
+    if len(szamok) == 1:
+        return (' A számkiosztás ezt a helyőrzőt már kiosztotta: %s (adat/szamkiosztas_naplo.tsv). Javítás: '
+                '`python eszkozok/helyorzo_atiras.py --ir`, majd commit (a hivatkozás a végleges számra íródik át).' % szamok[0])
+    return (' A számkiosztás ezt a helyőrzőt többször kiosztotta (%s; adat/szamkiosztas_naplo.tsv): melyikre hivatkozol, az '
+            'átíró nem dönti el; írd át kézzel a megfelelő végleges számra.' % ', '.join(szamok))
 
 
 def e26_helyorzo_definiciok(ref):
@@ -1669,8 +1692,8 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
                     jelentett.add((fajl, h))
                     talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
                                              'hivatkozás a(z) %s helyőrzőre, amelynek nincs definíciója (sem ebben a PR-ban, '
-                                             'sem a main-en): a számkiosztás egy későbbi, azonos nevű definícióhoz kötné. %s'
-                                             % (h, E26_MAS_PR_UZENET)))
+                                             'sem a main-en): a számkiosztás egy későbbi, azonos nevű definícióhoz kötné. %s%s'
+                                             % (h, E26_MAS_PR_UZENET, e26_kiosztott_uzenet(fo_ref or base_ref, h))))
                 elif h in mas and h not in sajat and (fajl, h) not in jelentett:
                     jelentett.add((fajl, h))
                     talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
