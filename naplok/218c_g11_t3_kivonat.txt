@@ -1,0 +1,40 @@
+FAIL: test_gk10_szakaszszam_es_horgony_a_modellbol (teszt_eleje.Szakaszrend.test_gk10_szakaszszam_es_horgony_a_modellbol
+     | AssertionError: '- [6. LXX-fordítói döntések](#6-lxx-fordítói-döntések)' not found in ['<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/HAMART-001.md -->', '', '# 📖 A bűn következményeinek gyűrűzése — átok, föld és romlás', '', '<a id="a-motivum"></a>**A motívum.** A bűn következménye az 1Mózes 3–9. fejezetében nem ma
+FAIL: test_a_jelolesek_belso_alakja (teszt_kartya.Arnyekmondat.test_a_jelolesek_belso_alakja)
+     | AssertionError: '**A szócikk feje (nyelvi háttér).** ' != '**A szócikk nyelvi bevezetője.** '
+FAIL: test_az_apparatus_keretei (teszt_kartya.Arnyekmondat.test_az_apparatus_keretei)
+     | AssertionError: '**BDB 7. szócikk · ' != '**A BDB-szótár 7. szócikke · '
+FAIL: test_gk_a10_nincs_csupasz_zarojeles_strong_szam (teszt_kartya.AtvettTetelek.test_gk_a10_nincs_csupasz_zarojeles_st
+     | AssertionError: Lists differ: ['(H0127)', '(H0779)', '(H2403)', '(H2555)[41 chars]43)'] != []
+FAIL: test_gk_a12_nem_letezo_karoli_vers_jellel_link_nelkul (teszt_kartya.AtvettTetelek.test_gk_a12_nem_letezo_karoli_ve
+     | AssertionError: False is not true : 1Sám 3:26
+FAIL: test_a_jel_a_lapmodellben_es_a_lapon (teszt_kartya.ElavultThayer.test_a_jel_a_lapmodellben_es_a_lapon)
+     | AssertionError: 'régi szöveg *(a magyar fordítás ellenőrzésre szorul)*' != 'régi szöveg *(a fordítás felülvizsgálat alatt)*'
+FAIL: test_a_thayer_fa_az_elavult_sor_regi_szoveget_adja_jelolve (teszt_kartya.ElavultThayer.test_a_thayer_fa_az_elavult
+     | AssertionError: 'sz9' not found in frozenset()
+FAIL: test_a_hamart_szamai_a_regi_lappal_egyeznek (teszt_kereszthiv.Szamok.test_a_hamart_szamai_a_regi_lappal_egyeznek)
+     | AssertionError: Tuples differ: (6, 8, 49, 99) != (5, 6, 49, 99)
+FAIL: test_egyesites_agai (teszt_s9_hatastortenet.Mondatok.test_egyesites_agai)
+     | AssertionError: 'A Ta[66 chars]adja vissza; az összevetett verseken kívül ez itt nem mérhető.' != 'A Ta[66 chars]adja vissza; a láncon kívül nem mérhető.'
+FAIL: test_lxx_mondat_agai (teszt_s9_hatastortenet.Mondatok.test_lxx_mondat_agai)
+     | AssertionError: 'Septuaginta: 2 versben más szó; egy versb[57 chars]dat.' != 'LXX: 2 versben más szó; egy versben nincs[45 chars]dat.'
+FAIL: test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap (teszt_s9_hatastortenet.Regresszio.test_a_hamart_kilencedik_sza
+     | AssertionError: Lists differ: ['## [53 chars], 'A legkorábbi fordítók és értelmezők szóvála[11286 chars], ''] != ['## [53 chars], 'A szakasz azt mutatja, hogyan olvasták a mo[11406 chars], '']
+FAIL: test_hamart_lxx_alapvonal (teszt_s9_hatastortenet.Szamok.test_hamart_lxx_alapvonal)
+     | AssertionError: Lists differ: [(40, 48, <Sav.SZOKASOS: 'szokasos'>, True)[203 chars]lse)] != [(39, 47, <Sav.SZOKASOS: 'szokasos'>, True)[201 chars]lse)]
+FAIL: test_a_szakasz_szovege (teszt_s9_hatastortenet.Szopar.test_a_szakasz_szovege)
+     | AssertionError: False is not true
+FAIL: test_az_istentisztelet_lap_otodik_szakasza (teszt_lxx.ALapon.test_az_istentisztelet_lap_otodik_szakasza)
+     | AssertionError: '| Zsolt 116:17 | Zsolt(LXX) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő a görögben (LXX-minusz) | LXX-minusz |' not found in ['<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/ISTENTISZT-001.md;motivumlog/lexikon_pilot/ISTENTISZT-001_TUDOMANYOS.md -->', '', '# 📖 Segítségül hívni az Úr nevét', '', '<a id=
+FAIL: test_hn16_a_tematikus_hely_sajat_szava_adatbol_jon (teszt_elofordulas.Szerkezet.test_hn16_a_tematikus_hely_sajat_s
+     | AssertionError: 'Tematikus kapcsolat: a motívum jellegzetes szava nélkül.' != 'tematikus hely: a lánc szava nélkül'
+FAIL: test_a_lap_elkeszul (teszt_kolofon.Istentiszt.test_a_lap_elkeszul)
+     | AssertionError: '| Negatív kritérium | A lap elején áll' not found in '## Kolofon\n\n<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kolofon | forrás:  | licenc: minden jog fenntartva | ts=2026-11-13 -->\n\nA motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olvasói -->\n\n**Szerzőség.** Az értelme
+FAIL: test_gk27_munka_modban_a_korabbi_valtozat (teszt_kolofon.Jovahagyas.test_gk27_munka_modban_a_korabbi_valtozat)
+     | AssertionError: '; a szerző a lap korábbi változatát hagyta jóvá (2026.11.12). A többi szakasz' not found in '## Kolofon\n\n<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kolofon | forrás:  | licenc: minden jog fenntartva | ts=2026-11-13 -->\n\nA motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olvas
+FAIL: test_kiadasi_adatok (teszt_kolofon.Jovahagyas.test_kiadasi_adatok)
+     | AssertionError: 'vetette el (2026.11.11–30) |' not found in '## Kolofon\n\n<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kolofon | forrás:  | licenc: minden jog fenntartva | ts=2026-11-13 -->\n\nA motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olvasói -->\n\n**Szerzőség.** Az értelmező szakaszokat
+FAIL: test_ism_a_kolofon_nem_ismetli_a_kriteriumot (teszt_kolofon.Kriterium.test_ism_a_kolofon_nem_ismetli_a_kriteriumot
+     | AssertionError: '| Negatív kritérium | A lap elején áll ([Mi tartozik ide, és mi nem](#mi-tartozik-ide)). |' not found in '## Kolofon\n\n<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kolofon | forrás:  | licenc: minden jog fenntartva | ts=2026-11-13 -->\n\nA motívum azonosítója, kiadási állapota és felhasznált forrás
+FAIL: test_a_szamok_osszeadodnak (teszt_szotari_karoli.ALapon.test_a_szamok_osszeadodnak)
+     | AssertionError: '— 2310 vers, könyvenként' not found in '#### 4.11. Rejtett / hamis párhuzam\n\nA rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető: azzal a magyar szóval, amely a szó motívumhelyeinek legalább felében ugyanabban a szótári alakban áll (legalább 3 helyen álló szónál). Ilyen kulcsszava a mot

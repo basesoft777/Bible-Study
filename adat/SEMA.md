@@ -2951,6 +2951,19 @@ HIBA a hibás fejléc, az üres vagy rossz alakú mező, az ismétlődő kulcs; 
 hogy a listás teszt a `megmert` commiton tényleg bukott-e (a mért kimenet kivonata: `naplok/F251_alapvonal_e0624ed1.md`); a fájlútról
 betöltött modult a futtatási feltétel nem látja; a CI-ben a tesztsor nem fut (csak helyben, a `push_elott.py` kapujában).
 
+### 2.84 `jegyzet_leltar_kivetelek.tsv` — a jegyzetmappákban szándékosan kint hagyott fájlok (F251, 2026-12-01)
+
+Kézi tábla. Az `eszkozok/jegyzet_leltar.py` (a session-jegyzetmappák leltára; integrátor- és gazdacserénként fut, MUNKAMENET
+„Lépéshatári átadás”) a tartalmi fájlt `kint`-nek jelzi, ha azonos nevű fájl nincs a repóban; az itt álló fájlnév `kivetel`.
+Oka: a 218c tervei és mérései a repón kívüli jegyzetmappában maradtak, és az átadókból kiestek (IRANY negyedik kivétel).
+
+| Oszlop | Tartalom |
+|---|---|
+| `fajl` | a jegyzetfájl neve (útvonal nélkül) |
+| `ok` | miért marad kint, és hol áll a tartalma a repóban (kötelező) |
+
+**Kulcs:** `fajl`. **Mit nem mér:** a név szerinti egyezés nem tartalmi egyezés; a táblát a szkript olvassa, kapu nem védi.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
