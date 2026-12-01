@@ -7,7 +7,7 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 ag: claude/helyorzo-atiras
 alap: 14b60828
 merce_vakfolt: a gépi átírás nem veszi észre, ha a helyőrző szövege olyan hivatkozásban áll, amelyet nem a számkiosztó vitt át

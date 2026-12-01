@@ -1,5 +1,7 @@
 # F244 — helyőrző → végleges szám gépi átírás: jelentés
 
+**A szerkesztő szava:** „ne ajánlottad magadtól , pedig sokadjára gond” / „Igen, vedd fel” / „igen, vedd előre” (2026-12-01) — a mért eredmény: a gép most gépi táblából írja át az ágon a már kiosztott helyőrzőt (1036 valódi pár, 925 helyőrző), és az E26 megnevezi a végleges számot.
+
 **Mért lelet:** az `adat/szamkiosztas_naplo.tsv` 1036 valódi (helyőrző, végleges) párt tartalmaz, 925 helyőrzőre (`python eszkozok/szamkiosztas.py --naplo-feltolt`); a git log számkiosztó commitjaiból kiesett a `DT-F141a` 190 fantom-sora (a `szamkiosztas-kihagy` jelölésű sor sosem kapott számot, a `→ DT…` pár sehol nem létezik) és az ismétlődések. A 925 névből 85 többértelmű (több végleges szám, az ellenőr mérése: 85 a 919-ből): ezeket az átíró nem írja át.
 
 *Végrehajtó: `claude-sonnet-5-5` (a kért modell: sonnet). Alap: `e495b35d`, majd az `origin/main` többszöri behozása.*
@@ -14,8 +16,8 @@
 
 ## 2. A menet közben talált hibák
 
-- A saját SEMA-példámban szereplő `N-F081c` éles, kiosztott helyőrző volt: az első teljes kapu át is írta (F244.3). Ez az átíró első éles bizonyítéka.
-- A SEMA 2.79 szövegében a `DT-F0a` példa az E26-ot buktatta (F244.5).
+- A saját SEMA-példámban egy éles, már kiosztott helyőrző állt példaként: az első teljes kapu át is írta a végleges számára (F244.3). Ez az átíró első éles bizonyítéka.
+- A SEMA 2.79 szövegében egy szó szerinti, többször kiosztott helyőrző-példa az E26-ot buktatta (F244.5).
 
 ## 3. Független ellenőrzés — 1. ellenőrzés (összegzés; a teljes jelentés: az ellenőr válasza)
 
