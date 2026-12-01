@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-01",
-   "commit": "75c31615"
+   "commit": "b3c01c17"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6221,6 +6221,16 @@
      "🟢"
     ],
     "sor": 947
+   },
+   {
+    "id": "DT1020",
+    "feladat": "Ötödik kivétel a „csak a generátor fut” alól: a gép sora a generátoré (2026-12-01)",
+    "kerdes": "A Fable-tanácsadó szerint a próbalapig a fő lassító a gép közös sora (a gazda futásai 40–80 percet várnak), mellette a 250 ezres hook-üzenet miatti korai cserék és a mért adat hiánya. Induljon-e most egy session a javasolt csomaggal (csak dokumentumot érintő push sor nélkül; `gepsor.py --elore` a 218c-gazdának; a 250 ezres üzenet: munka 300-ig; a sor várakozási naplója), és a három kiegészítővel (döntésfájl-jelzés hookkal, kontextus-bontó szkript, gépi akadály-jelentés napi kétszeri ütemezett integrátori futással)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 948
    }
   ],
   "javasolt": [],
