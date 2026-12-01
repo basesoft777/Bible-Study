@@ -230,8 +230,8 @@ def vizsgalt_sorok(b, motivum):
         v.versek = dontes_be.tartomany_versei(igehely_kod)
         v.dontes, v.csoport, v.jeloles, v.jegyzet, v.indok = dontes, csoport, jeloles, jegyzet, indok
         v.osszesito, v.szerkesztoi_zaro, v.ok = osszesito, zaro, ok
-        v.ok_ismetles = bool(ok is not None and indok and osszesito is None
-                             and kh.cimke_ismetles(ok.cimke.ertek, lathato))
+        # az összesítő sornál is (Z13, O53): ott az ok különben a cellában kétszer állt
+        v.ok_ismetles = bool(ok is not None and indok and kh.cimke_ismetles(ok.cimke.ertek, lathato))
         nyom = nyom_lapra(sor[idx['dontes_ref']])
         lj = 'forrás: `%s`' % forras
         if sep:

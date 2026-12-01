@@ -177,6 +177,7 @@ class Nyelvresz:
     heber_hatter: Optional[HeberHatter]
     kartyak: Tuple[Kartya, ...] = ()        # a 4.2 kártyái (S3b: BDB a héber, Thayer a görög nyelvrészen)
     lxx: Optional[LxxHid] = None            # a 4.6 (LXX-híd; S4)
+    sece_labjegyzet: bool = False           # a 4.7 közös lábjegyzete: csak az első táblás nyelvrészen (Z13, O73)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -524,6 +525,9 @@ def szamit(korny):
     szerepek = szotari_be.b52_szerepek(korny.b)
     attekintes = _attekintes(f, szavak)
     nyelvek = tuple(_nyelvresz(f, nyelv, szavak, szerepek) for nyelv in (Nyelv.GOROG, Nyelv.HEBER))
+    elso = next((i for i, r in enumerate(nyelvek) if r.sece.tablak), None)
+    if elso is not None:
+        nyelvek = tuple(dataclasses.replace(r, sece_labjegyzet=True) if i == elso else r for i, r in enumerate(nyelvek))
     return Szocikkek(
         kiadas=korny.mod.value == konfig.MOD_KIADAS,
         szavak=tuple(f.szo(s) for s in szavak),

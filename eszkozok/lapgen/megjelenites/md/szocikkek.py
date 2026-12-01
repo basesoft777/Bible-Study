@@ -228,7 +228,7 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
         for sor in tabla.sorok:
             iro.tabla_sor(_sece_sor(ny, sor))
         iro.ures()
-    if resz.sece.tablak:
+    if resz.sece_labjegyzet:
         _bekezdes(iro, ny.s('s4.p7.labjegyzet', heber=ny.nev('forras', 'B15'), gorog=ny.nev('forras', 'B14')))
 
 

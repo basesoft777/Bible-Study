@@ -190,7 +190,6 @@ def _cella(ny, tartalom, *jelek):
 
 def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
     jel = (lj_hivatkozas(szakasz, jegyzetszam),) if jegyzetszam else ()
-    tematikus = sor.tematikus_szo_nelkul or sor.sajat_szo
     if sor.tematikus_szo_nelkul:
         strong = ny.s('e2.strong.nincs_lanc')
     else:
@@ -198,7 +197,7 @@ def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
     iro.tabla_sor((
         _cella(ny, ny.s('e2.igehely_link', hely=sor.igehely, horgony=sor.horgony)),
         _cella(ny, _kulcsszo(ny, sor)),
-        _cella(ny, _jelentes(ny, sor), *(() if tematikus else jel)),
+        _cella(ny, _jelentes(ny, sor)),   # a jegyzetjel egyszer, a Bizonyosság cellában (Z13, O41)
         _cella(ny, sor.funkcio_cimke if sor.funkcio_cimke is not None else ny.s('jel.nincs')),
         _cella(ny, ny.s('e2.pardes', szintek=tuple(ny.nev('pardes_szint', sz) for sz in sor.pardes_szintek))
                if sor.pardes_szintek else ny.s('jel.nincs')),

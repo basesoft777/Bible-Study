@@ -86,7 +86,8 @@ def _alatamasztas(iro, ny, m, keret, forrasok):
     a = m.alatamasztas
     iro.cimsor(3, ny.s('cim.alatamasztas'))
     iro.ures()
-    K.olvasoi_bekezdes(iro, ny.s('s7.alat.olvasoi'))
+    if m.n:   # kapcsolat nélkül nincs mit indokolni (Z13, O93)
+        K.olvasoi_bekezdes(iro, ny.s('s7.alat.olvasoi'))
     iro.sor(prov('GENERÁLT-RÉS: alatamasztas | {} | forrás: {}', konfig.GENERATOR_JELOLO, forrasok.utvonalak))
     iro.ures()
     if not m.n:
@@ -129,9 +130,7 @@ def megjelenit(iro, modell, keret, forrasok):
                            _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes)))
         iro.ures()
         _graf(iro, ny, m)
-    else:
-        iro.sor(ny.s('s7.ures'))
-        iro.ures()
+    # üres kapcsolattáblánál a „nincs” egyszer áll, az olvasói bekezdésben (Z13, O93)
     K.blokk_zar(iro, keret, AZONOSITO)
     _alatamasztas(iro, ny, m, keret, forrasok)
 

@@ -388,7 +388,7 @@ def _osz(f, motivum):
     if not okori or not lanc:
         return None
     targum = ht_be.b64_targum(f.b)
-    mag = lanc_mag(f.b, motivum, sorted(f.sorok, key=lambda s: s.fajl_sorszam), bemenet.b07_karoli(f.b))
+    mag = lanc_mag(f.b, motivum, f.sorok, bemenet.b07_karoli(f.b))
     szopar = mag is None
     szavak = tuple(g for g, _v in lanc)
     lanc_versek = dict(lanc)
@@ -496,7 +496,7 @@ def _osz(f, motivum):
 
 def _par(f, motivum):
     """A szópáros formula másik szava (a régi `par_nev`): a formula-elem második tagja."""
-    for s in sorted(f.sorok, key=lambda x: x.fajl_sorszam):
+    for s in f.sorok:
         reszek = s.gerinc_reszek
         if len(reszek) == 2 and all(isinstance(r, Strong) and r.heber for r in reszek):
             return f.szo(reszek[1])

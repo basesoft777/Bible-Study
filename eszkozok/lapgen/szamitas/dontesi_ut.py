@@ -80,10 +80,10 @@ def _opcionalis(kezi):
 
 
 def szamit(korny):
-    """A szakasz lapmodellje. A helyek a tábla rendjében állnak (a csoportok az első helyük rendjében)."""
+    """A szakasz lapmodellje. A helyek kánoni rendben állnak, a b03 egyetlen sorrendjében (Z13, O28; a csoportok az első helyük rendjében)."""
     b, motivum = korny.b, korny.motivum
     v = vizsgalat.szamit(korny)
-    sorok = sorted(bemenet.b03_elofordulasok(b, motivum), key=lambda s: s.fajl_sorszam)
+    sorok = bemenet.b03_elofordulasok(b, motivum)
     konyvek = bemenet.b63_konyvek(b)
     kiejtes = szavak.kiejtes(b)
     karoli = bemenet.b07_karoli(b)

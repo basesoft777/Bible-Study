@@ -72,7 +72,7 @@ def indok_cella(ny, s):
     """Az „Indok” cella: az ok (a névtábla cellakezdő alakjában; elhagyva, ha az indoklás eleje maga mondja ki),
     nyitott sornál a döntés jele, utána az indoklás az összesítő sor elejével és a szerkesztői záró mondattal."""
     indok = ny.s('s6.indok', darabok=tuple(md_kh.indok_darab(ny, d) for d in s.indok)) if s.indok else None
-    if indok is not None and s.osszesito is not None:
+    if indok is not None and s.osszesito is not None and s.osszesito > 1:   # egy versnél nincs „közülük az első” (Z13, O53)
         indok = ny.s('k3.indok.osszesito', n=s.osszesito, indok=indok)
     if indok is not None and s.szerkesztoi_zaro:
         indok = ny.s('k3.indok.szerkesztoi_zaro', indok=indok)

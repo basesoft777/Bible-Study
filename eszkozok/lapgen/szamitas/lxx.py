@@ -288,13 +288,13 @@ def _ujraminosit(szamito, sor, tokenek, nyers):
 
 
 def osszevetes(f):
-    """Az összevetés a motívum ószövetségi sorain (a tábla rendjében), versenként."""
+    """Az összevetés a motívum ószövetségi sorain (a helyek kánoni rendjében, Z13, O28), versenként."""
     szamito = _Szamito(f)
     if not szamito.gorog:
         raise bemenet.BemenetHiba('5.: a motívumnak nincs görög szava; a régi lánc erre más mondatot írt (`lxx_olvasoi`, '
                                   'görög szó nélkül): az ág nincs portolva')
     sorok, szamolt, nyers_gorog = [], [], []
-    for s in sorted(f.sorok, key=lambda x: x.fajl_sorszam):
+    for s in f.sorok:
         if f.konyvek.ujszovetsegi(s.igehely.konyv):
             continue
         sor_tokenek = tuple(st for st in s.strongok if st.heber)
