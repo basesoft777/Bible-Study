@@ -5,7 +5,7 @@
 ## Mi készült
 - `adat/terv_lepesek.tsv` (SEMA 2.79) és az **E45** kapu (`eszkozok/ellenorzes/szabalyok.py`, bekötve a `futtat.py`-ba): HIBA a mainhez képest törölt lépés, a hivatkozás nélküli `kesz`/`elvetve`, a DT-hivatkozás vagy idézett szerkesztői mondat nélküli `elvetve`, a briefje nélküli szál és a lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése.
 - Teszt: `E45Teszt` a `test_szabalyok.py`-ban (a törlés-kapu valódi git-tárral).
-- A kapu a CI-ben és a `push_elott.py` E2–E45 lépésében fut a `futtat.py`-n át; a `push_elott.py` és a workflow nem változott (így az F244 és a #953 sorrendje nem érinti).
+- A kapu a CI-ben és a `push_elott.py` E2-E39 (futtat.py) lépésében fut a `futtat.py`-n át; a `push_elott.py` és a workflow nem változott (így az F244 és a #953 sorrendje nem érinti).
 
 ## A szál lezárása
 A repó a szál lezárását gépileg a brief `allapot: lezarva` mezőjéből látja (`brief_lezaras.py`); az `IRANY.md` „Futó szálak” sora próza. Ezért a tábla `szal` oszlopa a brief száma (a 218c: 241).

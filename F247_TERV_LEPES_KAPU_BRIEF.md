@@ -27,7 +27,7 @@ fugg: []
 A 218c ütemterv 2. lépése („2. gyökér — egy mennyiség, egy hely”, 34 tétel) döntés nélkül kiesett a generátor-gazda átadóiból és záró listájából: a lépéslista a repón kívüli jegyzetfájlban élt, átadóról átadóra másolva. A cél gépi kapu, nem szöveges szabály.
 
 ## 2. Hatókör
-Benne: (1) az `adat/terv_lepesek.tsv` tábla és SEMA-bejegyzése (2.79), első tartalma a 218c ütemterv 1–5. lépése és a záró lista Z1–Z13 tétele; (2) az E45 kapu (`szabalyok.py`, bekötve a `futtat.py`-ba, így a CI-ben és a `push_elott.py` E2–E45 lépésében fut); (3) teszt a `test_szabalyok.py`-ban.
+Benne: (1) az `adat/terv_lepesek.tsv` tábla és SEMA-bejegyzése (2.79), első tartalma a 218c ütemterv 1–5. lépése és a záró lista Z1–Z13 tétele; (2) az E45 kapu (`szabalyok.py`, bekötve a `futtat.py`-ba, így a CI-ben és a `push_elott.py` E2-E39 (futtat.py) lépésében fut); (3) teszt a `test_szabalyok.py`-ban.
 Nincs benne: a 218c tartalma, a generátor; a `push_elott.py` és a workflow nem változik (az E-szabályok a `futtat.py`-n át futnak).
 
 ## 3. Elfogadási feltételek

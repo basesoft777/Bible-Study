@@ -3018,6 +3018,13 @@ class E45Teszt(unittest.TestCase):
         self._iras(gy, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + self.KESZ)
         self.assertEqual(SZ.e45_terv_lepesek(root=gy, base_ref=alap, esemeny='push'), [])
 
+    def test_feloldhatatlan_alap_hiba(self):
+        gy = self._gyoker(self.KESZ)
+        self._git(gy, 'init', '-q')
+        t = [x.reszlet for x in SZ.e45_terv_lepesek(root=gy, base_ref='nincs-ilyen-ref')]
+        self.assertEqual(len(t), 1)
+        self.assertIn('nem oldható fel', t[0])
+
     def test_a_valodi_repo_egyezik(self):
         self.assertEqual([x.reszlet for x in SZ.e45_terv_lepesek()], [])
 

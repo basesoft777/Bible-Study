@@ -89,6 +89,14 @@ class Feltetel(Alap):
         self.assertEqual([(b.szam, pr) for b, pr in lezar], [(900, 701)])
         self.assertEqual(kihagy, [])
 
+    def test_nyitott_tervlepes_nem_zar(self):
+        os.makedirs(os.path.join(self.r, 'adat'), exist_ok=True)
+        self.pr_merge('claude/proba-t', 720, {'F900_PROBA_BRIEF.md': brief(ag='claude/proba-t'),
+                       'adat/terv_lepesek.tsv': 'szal\tlepes\tleiras\tallapot\thivatkozas\tsorrend\n900\tP1\tx\tnyitott\t\t\n'})
+        lezar, kihagy = B.lezarando(self.r)
+        self.assertEqual(lezar, [])
+        self.assertIn('nyitott lepese', kihagy[0][1])
+
     def test_mas_teendo_nem_zar(self):
         for i, kov in enumerate(['Te: draft PR; utána a második lépés; merge a felhasználóé',
                                  'Te: a merge a felhasználóé; döntés DT500',
