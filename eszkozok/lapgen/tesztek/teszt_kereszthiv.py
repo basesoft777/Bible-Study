@@ -52,6 +52,18 @@ def lathato(sor):
     return ''.join(sor.szoveg[k:v] for k, v, f in sor.tartomanyok if f != MEGJEGYZES)
 
 
+class EgyMennyiseg(unittest.TestCase):
+    """Sol 2. gyökér 1. hely (Z13 ellenőrzőlista): a motívum helyeinek száma a 2. szakasz összegzésében, a 6.
+    szakaszban és a Minősítés nevezőjében ugyanaz a szám (a B03 sorai)."""
+
+    def test_a_helyek_szama_minden_szakaszban_azonos(self):
+        from lapgen.szamitas import elofordulas as EL
+        for azonosito in kozos.MINTALAPOK:
+            kh = modell(azonosito)
+            elof = EL.szamit(_Korny(azonosito))
+            self.assertEqual((elof.osszegzes.helyek, kh.minosites.n), (kh.n, kh.n), azonosito)
+
+
 class Szamok(unittest.TestCase):
     def test_a_hamart_szamai_a_regi_lappal_egyeznek(self):
         m = modell('HAMART-001')

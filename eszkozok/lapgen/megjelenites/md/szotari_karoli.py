@@ -112,9 +112,7 @@ def parhuzam(iro, ny, szakasz, modell, keret, szo_iras, szo_nevelovel):
         return
     K.olvasoi_bekezdes(iro, _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel,
                                            keret.pontok[('kozos', konfig.PONT_KAROLI)]))   # a lapon álló szám (O70)
-    _bekezdes(iro, ny.s('s4.p14.kulcsszavak', kulcsok=tuple(
-        ny.s('s4.p14.kulcs', szo=_kombo(ny, szo_iras, k.szavak),
-             kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak)) for k in m.kulcsok)))
+    # a kulcsszavak listája egyszer, a módszer-mondatban áll (Sol 2. gyökér 7.; az integrátor, 2026-12-01)
     _bekezdes(iro, ny.s('s4.p14.rejtett.cim', n=len(m.rejtett)))
     if m.rejtett:
         for r in m.rejtett:
