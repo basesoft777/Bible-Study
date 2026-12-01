@@ -50,6 +50,10 @@ Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`: a
 importált `eszkozok/` modul, tranzitívan, `lapgen_fuggosegek`) vagy a kapu fájljai változtak (`lapgen_teszt_kell`), a teljes és a részleges
 kapu a gép sorában lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, 501 teszt, mérve kb. 18 perc); új bukás (az
 `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
+Csak dokumentumot érintő diff (F252, DT1020; `dokumentum_diff`): ha a diff minden fájlja hozzáadás/módosítás, és a `RESZLEGES_LEKEPEZES`
+üres vagy csak E18-as sorára esik, a lap bemenetét nem érinti (`lap_erintes`), és az E28-at sem indítaná (`szabalyok._e28_indul`), a teljes
+kapu sor nélkül fut, az F217 lapgenerálása kimarad (a változás nem érinti), az E2–E39 sor nélkül fut. Ha a kapu a fetch után már nem
+csak dokumentum-diffet lát, a lapot generáló lépések maguk állnak sorba: lapgenerálás soha nem indul sor nélkül. A CI mindig teljes.
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
 
@@ -406,6 +410,40 @@ def lapgen_teszt_kell(fajlok, gyoker=ROOT):
     return lap_erintes(fajlok, gyoker)[0] or any(f.replace('\\', '/') in LAPGEN_KAPU_FAJLOK for f in fajlok)
 
 
+def _e28_indulna(fajlok):
+    """Indítaná-e a változás az E28-at (a generált nézetet újragenerálja). Hibánál igen (a biztonságos irány: sorba áll)."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'eszkozok', 'ellenorzes'))
+        import szabalyok
+        return bool(szabalyok._e28_indul(list(fajlok)))
+    except Exception:
+        return True
+
+
+def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None):
+    """(csak dokumentum-e, ok). F252: a `[(státusz, útvonal)]` változás csak dokumentumot érint, ha nem üres, minden fájl hozzáadás vagy
+    módosítás, a `RESZLEGES_LEKEPEZES` szerint csak üres vagy E18-as sorra esik, a lap bemenetét nem érinti, és az E28-at nem indítaná.
+    Ilyenkor a kapu sor nélkül futhat (lapot nem generál)."""
+    lap_fn = lap_fn or lap_erintes
+    e28_fn = e28_fn or _e28_indulna
+    if valtozasok is None:
+        return False, 'a diff nem olvasható'
+    if not valtozasok:
+        return False, 'nincs változott fájl'
+    for st, fajl in valtozasok:
+        if st not in ('A', 'M'):
+            return False, '%s: állapot %s' % (fajl, st)
+        ln = fajl_lepesei(fajl, lekepezes)
+        if ln is None or not ln <= {L_E18}:
+            return False, '%s: nem csak dokumentum' % fajl
+    fajlok = [f for _, f in valtozasok]
+    if lap_fn(fajlok)[0]:
+        return False, 'a lap bemenetét érinti'
+    if e28_fn(fajlok):
+        return False, 'az E28-at indítaná'
+    return True, '%d dokumentumfájl' % len(fajlok)
+
+
 def lap_erintes(fajlok, gyoker=ROOT):
     """(érintett-e a lap, ID-lista vagy None = minden lap). A generátor kódja, az általa importált `eszkozok/` modul (`lapgen_fuggosegek`)
     és a közös bemenet minden lapot érint; a `motivumok/<ID>.md` és az `<ID>`-s bemenet csak a sajátját. A jegyzék olvashatatlan: minden
@@ -711,6 +749,11 @@ def sorban(args):
         return 2
     if args.reszleges or args.lepes or args.gyors:
         return kapu(args)
+    rc, alap, _ = git('merge-base', args.alap or 'origin/main', 'HEAD')
+    dok, ok = dokumentum_diff(valtozasok_git(alap, 'HEAD') if rc == 0 else None)
+    if dok:
+        print('push_elott: csak dokumentum-diff (%s): a teljes kapu a gép sora nélkül fut, lapot nem generál (F252).' % ok)
+        return kapu(args)
     import gepsor
     with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT):
         return kapu(args)
@@ -827,9 +870,11 @@ def kapu(args):
     modositott_fajl = os.path.join(tmp, 'pr_modositott.txt')
     with open(modositott_fajl, 'w', encoding='utf-8') as f:
         f.write(modositott + '\n')
-    lap_kell, lap_idk = lap_erintes(fajlok) if args.gyors else (True, None)
+    dok_diff = False if args.gyors else dokumentum_diff(valtozasok_git(alap, fej))[0]
+    lap_kell, lap_idk = lap_erintes(fajlok) if args.gyors else ((False, []) if dok_diff else (True, None))
     if not lap_kell:
-        print('KIHAGYVA F217 generált nézetek (gyors próba: a diff nem érinti a generátort és a lap bemenetét)')
+        print('KIHAGYVA F217 generált nézetek (%s: a diff nem érinti a generátort és a lap bemenetét)'
+              % ('gyors próba' if args.gyors else 'csak dokumentum-diff, F252'))
     else:
         id_arg = [x for i in (lap_idk or []) for x in ('--id', i)]
         with lap_sor('F217 generált nézetek'):
