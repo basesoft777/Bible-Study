@@ -36,7 +36,12 @@ _C = {}
 
 
 def folytatas(r):
-    return '(fejléc, folytatas)' in r['proveniencia']
+    return '(fejléc, folytatas)' in r['proveniencia'] or '(fejléc, folytatas, filemon_atkulcs)' in r['proveniencia']
+
+
+def szoveg_ref(r):
+    # F0.81 A1: a jelöletlen szöveges (Júdás-)hivatkozás — nem bcv-sor, a szócikk bcv-sorai után áll
+    return 'szoveg_hivatkozas' in r['proveniencia']
 
 
 def adat():
@@ -58,7 +63,7 @@ class Tabla(unittest.TestCase):
         # a bcv-sorok (folytatás nélkül) száma szócikkenként a nyers HTML bcv-száma; a folytatás-sorok külön számolva
         # (ELLENOR_SZOTARI_GERINC 2.: a jelöletlen folytatás felvétele)
         a = adat()
-        n = collections.Counter(r['strong'] for r in a['sorok'] if not folytatas(r))
+        n = collections.Counter(r['strong'] for r in a['sorok'] if not folytatas(r) and not szoveg_ref(r))
         ossz = 0
         for sp, (_, d) in a['lex'].items():
             db = len(V.BCV.findall(d))
@@ -67,7 +72,28 @@ class Tabla(unittest.TestCase):
         self.assertEqual(ossz, 63953)
         nf = sum(1 for r in a['sorok'] if folytatas(r))
         self.assertEqual(nf, 478)
-        self.assertEqual(len(a['sorok']), 63953 + 478)
+        # F0.81 A1: + a „Jude 1:N” szöveges hivatkozások (242 kezdőhely + láncuk) a bcv-sorok után
+        ns = sum(1 for r in a['sorok'] if szoveg_ref(r))
+        self.assertEqual(ns, 248)
+        self.assertEqual(len(a['sorok']), 63953 + 478 + 248)
+
+    def test_f071_a1_filemon_es_judas(self):
+        a = adat()
+        # a Filemon a TAGNT-tal dől el (a forrásmodul a Filemont Filippi 1:N-ként linkelte): az ὀνίνημι a Filemon 20-ban áll
+        g = [(r['konyv'], r['fejezet'], r['vers']) for r in a['sorok'] if r['strong'] == 'G3685']
+        self.assertIn(('Filem', '1', '20'), g)
+        self.assertNotIn(('Fil', '1', '20'), g)
+        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 134)
+        for r in a['sorok']:
+            if r['konyv'] == 'Filem':
+                self.assertIn('filemon_atkulcs', r['proveniencia'])
+                self.assertEqual(r['karoli_vers'], 'Filem 1:%s' % r['vers'])
+        # a Júdás: a szöveges hivatkozás a szócikk bcv-sorai után, a meglévő sorok sorszáma érintetlen
+        j = [r for r in a['sorok'] if r['konyv'] == 'Júd']
+        self.assertEqual(len(j), 248)
+        self.assertTrue(all(szoveg_ref(r) for r in j))
+        self.assertTrue(all(r['karoli_vers'] == 'Júd 1:%s' % r['vers'] for r in j if r['karoli_vers']))
+        self.assertEqual(sum(1 for r in j if not r['karoli_vers']), 0)
 
     def test_folytatas_kozvetlenul_a_bcv_utan(self):
         # minden folytatás-sor ugyanabban a szakaszban és könyvben áll, mint az előtte álló sor (a lánc a </ref> után)
@@ -164,6 +190,11 @@ class Tabla(unittest.TestCase):
             self.assertIn(r['proveniencia'].split(' | ')[:2],
                           (['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc)'],
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas)'],
+                           # F0.81 A1: Filemon-átkulcsolás és jelöletlen Júdás-szöveg
+                           ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, filemon_atkulcs)'],
+                           ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas, filemon_atkulcs)'],
+                           ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, szoveg_hivatkozas)'],
+                           ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, szoveg_hivatkozas, folytatas)'],
                    # F203 (N124): a nem bibliai mű hivatkozása
                    ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, nem_bibliai)'],
                    ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas, nem_bibliai)']))
