@@ -109,6 +109,23 @@ class ALapon(unittest.TestCase):
             self.assertIn('<summary>A %d vers</summary>' % osszeg, '\n'.join(sorok14), azonosito)
             self.assertTrue(modell.nezetek)
 
+    def test_egy_mennyiseg_egy_hely(self):
+        """4.14 (az integrátor, 2026-12-01, (A1); Sol 7.): a rejtett és a hamis párhuzam száma csak a törzsben áll;
+        a bevezető „… nincs” mondata pontosan akkor áll, amikor a törzs 0-t mondó címe elmarad; a kulcsszólista
+        egyszer áll; „Következtetés:” címke nincs."""
+        for azonosito in MINTALAPOK:
+            szoveg = '
+'.join(pont(azonosito, 'Rejtett / hamis párhuzam'))
+            van_rejtett = '**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) —' in szoveg
+            self.assertNotEqual(van_rejtett, '**Rejtett párhuzam** nincs' in szoveg, azonosito)
+            van_hamis = 'olyan Károli-vers következik könyvenként' in szoveg
+            self.assertNotEqual(van_hamis, '**Hamis párhuzam** nincs' in szoveg, azonosito)
+            self.assertNotIn('— 0 hely.', szoveg, azonosito)
+            self.assertNotIn('**Hamis párhuzam:** 0 olyan', szoveg, azonosito)
+            self.assertNotIn('Szavanként jellemző magyar megfelelő', szoveg, azonosito)
+            self.assertNotIn('Következtetés:', szoveg, azonosito)
+            self.assertNotRegex(szoveg, r'\): \d+ (hely|vers), ', azonosito)   # a bevezető nem ismétli a számot
+
     def test_gk19_nincs_bizonyossagi_cimke_es_paronkenti_jeloles(self):
         """GK-19: a két pont látható szövegében nincs bizonyossági címke, százalékos párosítási pontosság és
         páronkénti jelölés (a párosítás pontossága egyszer, a Módszertanban áll)."""

@@ -77,19 +77,15 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
                                       kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
                                  for k in m.kulcsok),
                      szakasz=szakasz, pont=pont)]
-    if m.rejtett:
-        mondatok.append(ny.s('s4.p14.rejtett.lelet', n=len(m.rejtett), peldak=tuple(
-            ny.s('s4.p14.rejtett.pelda', hely=r.igehely, szo=r.karoli_szo)
-            for r in m.rejtett[:konfig.KAROLI_REJTETT_PELDA])))
-    else:
+    # egy mennyiség, egy hely (az integrátor, 2026-12-01, 4.14 (A1)): a rejtett és a hamis párhuzam száma csak a
+    # törzsben áll; a bevezető a hiányt mondja ki, és a hamis párhuzamnál a csak itt álló mögött-adatot adja
+    if not m.rejtett:
         mondatok.append(ny.s('s4.p14.rejtett.nincs'))
     if m.hamis_szam and m.mogott:
-        mondatok.append(ny.s('s4.p14.hamis.lelet', n=m.hamis_szam, mogott=tuple(
+        mondatok.append(ny.s('s4.p14.hamis.lelet', mogott=tuple(
             ny.s('s4.p14.mogott', idezett=_idezett(ny, g.kulcsszo), eredeti=nevelovel((g.szo,)), db=g.versek)
             for g in m.mogott)))
-    elif m.hamis_szam:
-        mondatok.append(ny.s('s4.p14.hamis.lelet.par_nelkul', n=m.hamis_szam))
-    else:
+    elif not m.hamis_szam:
         mondatok.append(ny.s('s4.p14.hamis.nincs'))
     if not m.rejtett and not m.hamis_szam:
         mondatok.append(ny.s('s4.p14.kov.megbizhato'))
@@ -113,13 +109,15 @@ def parhuzam(iro, ny, szakasz, modell, keret, szo_iras, szo_nevelovel):
     K.olvasoi_bekezdes(iro, _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel,
                                            keret.pontok[('kozos', konfig.PONT_KAROLI)]))   # a lapon álló szám (O70)
     # a kulcsszavak listája egyszer, a módszer-mondatban áll (Sol 2. gyökér 7.; az integrátor, 2026-12-01)
-    _bekezdes(iro, ny.s('s4.p14.rejtett.cim', n=len(m.rejtett)))
+    # a 0-t mondó cím elmarad: a bevezető „… nincs” mondata már kimondta (D55; az integrátor, 2026-12-01)
     if m.rejtett:
+        _bekezdes(iro, ny.s('s4.p14.rejtett.cim', n=len(m.rejtett)))
         for r in m.rejtett:
             iro.sor(ny.s('s4.p14.rejtett.sor', hely=r.igehely, szo=r.karoli_szo, eredeti=_kombo(ny, szo_iras, r.szavak),
                          kulcsszavak=tuple(_idezett(ny, szo) for szo in r.hianyzo)))
         iro.ures()
-    _bekezdes(iro, ny.s('s4.p14.hamis.cim', n=m.hamis_szam))
+    if m.hamis_szam:
+        _bekezdes(iro, ny.s('s4.p14.hamis.cim', n=m.hamis_szam))
     if m.hamis:
         hosszu = m.hamis_szam > konfig.KAROLI_HAMIS_NYITVA
         if hosszu:
