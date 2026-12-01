@@ -24,7 +24,7 @@ fugg: []
 
 ## 1. Cél
 
-Az ágon írt új döntés és nyitott tétel helyőrzőt kap (`DT-F…`, `N-F…`); a végleges számot a main-en az `eszkozok/szamkiosztas.py` adja merge után, és csak a main-en írja át. Egy később vágott vagy átadóból dolgozó ág a már kiosztott helyőrzőre hivatkozik, az E26 jogosan buktatja, és egy kör elmegy (esetek: #945 `N-F081a` → N254; #820 `N-F240a` → N249). A párosítás ma csak a számkiosztó commit üzenetében él.
+Az ágon írt új döntés és nyitott tétel helyőrzőt kap (`DT-F…`, `N-F…`); a végleges számot a main-en az `eszkozok/szamkiosztas.py` adja merge után, és csak a main-en írja át. Egy később vágott vagy átadóból dolgozó ág a már kiosztott helyőrzőre hivatkozik, az E26 jogosan buktatja, és egy kör elmegy (esetek: #945 (a hivatkozás a kiosztás előtti helyőrzőre mutatott, a végleges szám N254), #820 (N249)). A párosítás ma csak a számkiosztó commit üzenetében él.
 
 ## 2. Hatókör
 
