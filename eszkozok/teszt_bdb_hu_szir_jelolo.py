@@ -14,8 +14,10 @@ import bdb_hu_szir_jelolo as J  # noqa: E402
 SEQ = [('arab', True), ('szír', True)]
 # a „szíriai” után hiányzó jelölő pótlódik, a meglévő marad
 assert J.jelol('arab […] ua.; szíriai származtat', SEQ) == ('arab […] ua.; szíriai […] származtat', 1)
-# az elütött „[]” javul
-assert J.jelol('arab […] ua.; szíriai [] ige', SEQ) == ('arab […] ua.; szíriai […] ige', 0)
+# a forrás üres „[]” zárójele érintetlen, a jelölő előtte áll
+assert J.jelol('arab […] ua.; szíriai [] ige', SEQ) == ('arab […] ua.; szíriai […] [] ige', 1)
+# összetett név (ó-szír) is nyelvnév
+assert J.jelol('ó-szír , nőnemű; arab […] ua.', [('szír', True), ('arab', True)]) == ('ó-szír […], nőnemű; arab […] ua.', 1)
 # az angol irodalmi cím („Arabic”) nem nyelvnév; ha a sorozat nem egyezik, nincs javítás
 assert J.jelol('Epigr. Arabic 6. sz.; szíriai x', SEQ) is None
 assert J.jelol('arab […] ua.', SEQ) is None

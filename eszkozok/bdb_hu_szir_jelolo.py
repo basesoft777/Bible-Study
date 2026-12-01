@@ -8,7 +8,7 @@ Az F240.L8 magyar illesztője (`bdb_rokon_kieses.hu_jelol`) a „szíriai” sz�
 Szabály (szigorú; hiányt nem találgat): egy BDB-sorban a magyar nyelvnév-sorozat (arab / etióp / szír + toldalék, az angolban
 szóként álló „Arabic”-féle alakok nélkül) csak akkor kap jelölőt, ha pontosan egyezik az angol pár jelölt-nyelvnév
 sorozatával (`bdb_rokon_kieses.en_seq`); ekkor minden nyelvnév után, ahol az angol jelölt és a magyar nem, „ […]” áll;
-az elütött „[]” helyére „[…]” kerül. Ahol a sorozat nem egyezik (a fordító a nyelvnevet is elhagyta), nincs javítás: a sor
+a forrás saját üres „[]” zárójele érintetlen marad. Ahol a sorozat nem egyezik (a fordító a nyelvnevet is elhagyta), nincs javítás: a sor
 a listán marad, a hely a Sefaria-körre vár.
 A `forras_hash` nem változik (az angol forrás ugyanaz), csak a `forditas_hu`.
 
@@ -31,13 +31,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bdb_jelolt'))
 import bdb_rokon_kieses as R  # noqa: E402
 
-NEV = re.compile(r'(?<![\w^.-])(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
+NEV = re.compile(r'(?<![\w^.-])(?:ó-|észak-|új)?(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
 NEM_NYELV = ('ic',)          # „Arabic” (angol irodalmi cím a magyar szövegben): nem nyelvnév
 
 
 def jelol(hu, en_seq):
     """(új magyar szöveg, beszúrás-darab) vagy None, ha a nyelvnév-sorozat nem egyezik az angollal."""
-    hu = hu.replace(' [] ', ' ' + R.JELOLO + ' ')
     nevek = [m for m in NEV.finditer(hu) if not m.group(2).lower().startswith(NEM_NYELV)]
     if [m.group(1).lower() for m in nevek] != [ny for ny, _ in en_seq]:
         return None
@@ -49,7 +48,7 @@ def jelol(hu, en_seq):
             db += 1
     ki.append(hu[p:])
     uj = ''.join(ki)
-    uj = re.sub(re.escape(R.JELOLO) + r' +([;:.)])', R.JELOLO + r'\1', uj)
+    uj = re.sub(re.escape(R.JELOLO) + r' +([;:.),])', R.JELOLO + r'\1', uj)
     return uj, db
 
 
@@ -71,6 +70,8 @@ def main():
         if p[ix['allapot']] == 'elavult':
             continue
         st, j = p[ix['strong']], p[ix['jelentes_szam']]
+        if not (j.startswith('sz') or j == 'teljes'):
+            continue          # jelentés-szintű sor (2.c, 3 …): az angol párja nem a teljes szócikk, a mérés műterméke
         if j.startswith('sz'):
             if st not in szak:
                 szak[st] = {'sz%d' % x['sorszam']: x['szoveg'] for x in (sb.szakaszok(st) or [])}
