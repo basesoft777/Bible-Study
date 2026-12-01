@@ -44,6 +44,8 @@ def gyors_alap_teszt():
         def g(*a):
             r = subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
                                cwd=d, capture_output=True, encoding='utf-8')
+            if r.returncode != 0:
+                raise RuntimeError('git %s: %s' % (' '.join(a), r.stderr.strip()))
             return r.stdout.strip()
 
         def commit(fajl, uzenet):
@@ -92,6 +94,21 @@ def gyors_alap_teszt():
                       'gyors alap: a beolvasztás utáni zöld pont már használható')
             ellenoriz(g('diff', '--name-only', uj_pont + '~1', uj_pont).splitlines() == ['ag4.txt'],
                       'gyors alap: az új pont óta csak az új változás látszik')
+            # d) a kapu() bekötése (gyors_pont_alapja): a jegyzőfájl a .git alatt
+            import json
+            jegyzo = os.path.join(d, '.git', P.GYORS_FAJL)
+            fej = g('rev-parse', 'HEAD')
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] is None, 'gyors bekötés: nincs jegyzőfájl: az ág alapja')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': pont}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] is None, 'gyors bekötés: main-beolvasztás a pont után: az ág alapja')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': fej}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] == fej, 'gyors bekötés: pont == fej: nincs mit futtatni')
+            with open(jegyzo, 'w', encoding='utf-8') as f:
+                json.dump({'fej': g('rev-parse', 'HEAD~1')}, f)
+            ellenoriz(P.gyors_pont_alapja(fej, alap)[0] == g('rev-parse', 'HEAD~1'),
+                      'gyors bekötés: a beolvasztás utáni zöld pont az alap')
         finally:
             P.ROOT = regi_root
 
@@ -259,7 +276,7 @@ def main():
     ellenoriz(P.lap_erintes(['naplok/KIADAS_HAMART-001_lektor.md', 'motivumok/TEREMT-001.md']) == (True, ['HAMART-001', 'TEREMT-001']),
               'gyors: két <ID>-s bemenet: két lap')
 
-    # DT-F990 (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
+    # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
     gyors_alap_teszt()
 
     print()
