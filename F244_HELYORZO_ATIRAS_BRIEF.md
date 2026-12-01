@@ -7,12 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: fut
+ag: claude/helyorzo-atiras
 alap: 14b60828
 merce_vakfolt: a gépi átírás nem veszi észre, ha a helyőrző szövege olyan hivatkozásban áll, amelyet nem a számkiosztó vitt át
 szerkeszto_szava: „ne ajánlottad magadtól , pedig sokadjára gond” / „Igen, vedd fel” / „igen, vedd előre” (2026-12-01, chat)
 ad: a számkiosztás párja állandó táblában él, az ágon a kiosztott helyőrzőt gép írja át, az E26 megnevezi a végleges számot és a javító parancsot
-kovetkezo: Te: a befogadó PR áttekintése, utána /kovetkezo
+kovetkezo: a független ellenőr köre
 olvas: [eszkozok/szamkiosztas.py, eszkozok/push_elott.py, eszkozok/ellenorzes/szabalyok.py, adat/SEMA.md]
 ir: [adat/szamkiosztas_naplo.tsv, eszkozok/szamkiosztas.py, eszkozok/helyorzo_atiras.py, eszkozok/push_elott.py, eszkozok/ellenorzes/szabalyok.py, adat/SEMA.md, .github/workflows/]
 fugg: []
