@@ -2861,5 +2861,72 @@ class VisszaesesKapuTeszt(unittest.TestCase):
         self.V.elfogadasok(os.path.join(K.ROOT, *self.V.ELFOGADAS_TSV.split('/')))
 
 
+class E44Teszt(unittest.TestCase):
+    """E44: a kapuk módjának kapcsolótáblája és az IRANY.md `kapcsoló: <név> (<mód>)` jelölője egyezik (F0.76)."""
+
+    FEJ = 'kapcsolo\tmod\tmeddig\tszerkeszto_szava\tdatum\n'
+
+    def _gyoker(self, tabla, irany):
+        gyoker = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gyoker, True)
+        os.makedirs(os.path.join(gyoker, 'adat'))
+        if tabla is not None:
+            with open(os.path.join(gyoker, 'adat', 'kapu_modok.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write('# teszt\n' + self.FEJ + tabla)
+        if irany is not None:
+            with open(os.path.join(gyoker, 'IRANY.md'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(irany)
+        return gyoker
+
+    def _fut(self, tabla, irany):
+        return [x.reszlet for x in SZ.e44_kapu_modok(root=self._gyoker(tabla, irany))]
+
+    SOR = 'hash_or\tfigyelmeztet\ta 218c lezárásáig\t„mérci kikapcsolhatok”\t2026-11-24\n'
+
+    def test_egyezo_rendben(self):
+        self.assertEqual(self._fut(self.SOR, 'A hash-őr (kapcsoló: hash_or (figyelmeztet)) munka módban figyel.\n'), [])
+
+    def test_mas_mod_hiba(self):
+        t = self._fut(self.SOR, 'kapcsoló: hash_or (bukik)\n')
+        self.assertEqual(len(t), 1)
+        self.assertIn('módja eltér a táblától', t[0])
+
+    def test_jelolt_kapcsolo_nincs_a_tablaban(self):
+        t = self._fut(self.SOR, 'kapcsoló: hash_or (figyelmeztet) és kapcsoló: nincs_ilyen (bukik)\n')
+        self.assertEqual(len(t), 1)
+        self.assertIn('nincs a(z)', t[0])
+
+    def test_tablasor_jelolo_nelkul_hiba(self):
+        t = self._fut(self.SOR, 'Nincs itt jelölő.\n')
+        self.assertEqual(len(t), 1)
+        self.assertIn('nincs `kapcsoló: hash_or', t[0])
+
+    def test_ervenytelen_mod_es_ures_mezo(self):
+        t = self._fut('hash_or\ttalan\t\t„x”\t2026-11-24\n', 'kapcsoló: hash_or (talan)\n')
+        self.assertTrue(any('érvénytelen mód' in x for x in t), t)
+        self.assertTrue(any('`meddig` mező üres' in x for x in t), t)
+
+    def test_ketszer_allo_kapcsolo_fejlec_datum_es_hianyzo_tabla(self):
+        t = self._fut(self.SOR + self.SOR, 'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('kétszer áll' in x for x in t), t)
+        t = self._fut('hash_or\tfigyelmeztet\tx\t„y”\n2026.11.24\n'.replace('\n2026.11.24', '\t2026.11.24'),
+                      'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('nem ÉÉÉÉ-HH-NN' in x for x in t), t)
+        t = self._fut(None, 'kapcsoló: hash_or (figyelmeztet)\n')
+        self.assertTrue(any('nincs a(z)' in x for x in t), t)
+        self.assertTrue(any('hiányzik a kapuk módjának' in x for x in t), t)
+
+    def test_nem_ennek_a_reponak_a_szerkezete(self):
+        self.assertEqual(self._fut(None, None), [])
+
+    def test_a_valodi_repo_egyezik(self):
+        self.assertEqual([x.reszlet for x in SZ.e44_kapu_modok()], [])
+
+    def test_regisztralva(self):
+        self.assertEqual(SZ.SZINT['E44'], 'HIBA')
+        self.assertIn('E44', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIs(SZ.SZABALYOK_FUGGVENYEI['E44'], SZ.e44_kapu_modok)
+
+
 if __name__ == '__main__':
     unittest.main()
