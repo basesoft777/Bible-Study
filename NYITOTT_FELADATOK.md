@@ -1087,6 +1087,7 @@ Korábbi frissítés: 2026.09.23 (RENDER_BRIEF.md v5, 2. menet — R2.1–R2.7: 
 - **N266** (#241 218c Z13 → a DT1005 záró listája, lapot érintő rész; 2026-12-02; az integrátor döntése, 2026-12-01, `naplok/F241_dontesek.md` D55 kiegészítés, visszaesés-kapu 5. pont): a HAMART-001 Nave-altémáinak angol `title` attribútuma (a main lapon is így van, ezért a Z13-ban elfogadási sor): magyar fordítás vagy „angol eredeti” jelölés (DT991).
 - **N267** (#241 218c Z13 → a DT1005 záró listája; 2026-12-02; a gazda 13 jelentése, `naplok/F241_jelentes.md` „F241.Z13”): a `teszt_kapuk.test_gk_a11_a14_a15_b5_b8` a Kolofon „Sablon-megfelelőség” sorát várja, amely a main és az ág lapján sincs; besorolás (elavult teszt vagy lelet) a 218c gazdájáé, a lista lapot érintő részében; addig az `adat/lapgen_ismert_bukasok.tsv`-ben áll.
 - **N268** (#241 218c Z13 → a DT1005 záró listája, próbalapot nem befolyásoló rész; 2026-12-02): a `teszt_kesz_lap_hamart.test_kolofon_datum` a main-en is bukik (nem a lapgen tesztsora); javítás vagy elvetés indokkal a próbalap után.
+- **N269** (push előtti kapu; 2026-12-02; az integrátor észlelte a #987 kapufutása után): a teljes `push_elott.py` futás a worktree-ben kiüríti a `nyilt_mag/KIADAS.txt`-t (a nyílt adatmag kiadási azonosítója, tartalmi hash-e és Zenodo-DOI-ja); commitba nem került, `git checkout --` visszaállította. Kockázat: a kapu utáni teljes commit üres kiadási fájlt vinne be. Az ok (melyik lépés vagy teszt írja) nincs megkeresve. A szerkesztő, 2026-12-02: „A próbalap után”.
 <!-- NYITOTT-UJ-HELY -->
 
 
