@@ -428,3 +428,27 @@ Négy lelet; 3 javítva, 1 elvetve. A javítás a három lapon nem változtat: a
 Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy rövid ASCII `python - <<EOF`-ja; a gazda 12 egy ASCII-only `python - <<EOF`-ja (csak `print("ok")`, véletlen); a gazda 13 kettő: egy `print("ok")`-maradék és egy ASCII-forrású kivonatoló, amely a magyar kimenet kiírásán UnicodeEncodeError-ral megállt; utána fájlból futott (`kivonat.py`). Héber, görög vagy magyar szöveg inline nem futott a gazda 13-ig. A gazda 14 egy inline `python - <<EOF` cserélőt futtatott, amelynek a megjegyzés-sorai magyar ékezetes szöveget tartalmaztak (a `CLAUDE.md` „Shell” szabályának megsértése); a csere sikeres, a kimenet ellenőrizve (`git diff`), utána fájlból fut.
 
 **Modell.** `claude-opus-5-5` (kért: Opus), a gazda 9–14.
+
+## F241.Z8 — a záró lista lapot érintő része: Z8, N266, N267 (gazda 15, 2026-12-02)
+
+**Mért lelet:** a DT1005 záró listájának 13 nyitott tételéből (10 `241`-es terv-sor és N266–N268) 2 érinti az ANTROP-001 próbalapot (Z8, N266), 1 már kész volt (Z2); mindkettő javítva. A visszaesés-kapu a három lapon (HAMART-001, ISTENTISZT-001, TEREMT-001) **RENDBEN** (új kategória-növekedés 0; az elfogadott sorok változatlanul illeszkednek). A lapgen-tesztek közül a `kapuk`, `szotari_nave` és `elofordulas` fájl 58 tesztjéből 1 hiba (`test_gk21_a_nave_blokk_nem_ures`, ismert bukás, nem e tételé), 0 bukás; az ismert bukások táblájából 2 sor kikerült (8 → 6).
+
+**Besorolás (D56, az integrátor jóváhagyásával).** Mérce a D52-é: módosítja-e a tétel, amit a generátor egy új lapra ír. Előtte: Z8, N266. Kész: Z2 (a #983 visszaesés-kapuja; e mérésben a HAMART MI_HANG és MINTA 0, az ISTENTISZT ANGOL_SOR elfogadási sorral), P3, Z13 (#983). Utána: Z9 (O82 „Pontosz”: az LXX_OS-import ékezet nélküli lemmakulcsa, N249/DT956, nem generátorlogika; a tervtáblában `utana`), N268, Z1, Z3–Z7, Z10, Z11, Z14. Az N267 egysoros tesztjavításként a Z8 PR-jában.
+
+| Tétel | Változás | Teszt |
+|---|---|---|
+| Z8 | `e2.jm.masutt_is`: „a BDB a helyet {szakaszok\|a} szakaszban is idézi” (D56 2.); a proveniencia-megjegyzés belső mondata is (`szamitas/szotari_gerinc.py`, „… {} szakaszban is idézi”) | `teszt_elofordulas.MasuttIs`: egy és két szakasz |
+| N266 | `s4.p12.nev`: `<span title="angol eredeti: {angol}">{magyar}</span>` (D56 3., DT991) | `teszt_szotari_nave.ALapon.test_az_angol_nev_csak_ramutatasra_latszik` |
+| N267 | elavult teszt: a Kolofon-címke 2026-11-25 óta „A szócikk formai ellenőrzése” (`kolofon.mezo.sablon_verzio`) | `teszt_kapuk.Leltar.test_gk_a11_a14_a15_b5_b8` |
+
+**A lapon (a három mintalap, 2026-12-02 generálva).** A Z8 látható mondata egy helyen áll: HAMART-001 2.5 („A jelentés: a BDB a helyet a 3. szakaszban is idézi.”); a TEREMT-001-en csak a proveniencia-megjegyzésben. Az „angol eredeti:” title: HAMART-001 22, ISTENTISZT-001 11, TEREMT-001 10 helyen. Az ANGOL_SOR száma a jelöléssel nem változott (HAMART 3, ISTENTISZT 3, TEREMT 2), az elfogadási sorok illeszkednek; a HAMART sorának indoka („záró-lista: magyar fordítás vagy »angol eredeti« jelölés”) most teljesült, a sor szövege nem változott.
+
+**Több szakasz (D56 2., technikai döntés).** A `{szakaszok|a}` a vesszős listát kapja, a névelő az első elem szerint áll: „az 1., 3. szakaszban is idézi”. Az „az 1. és a 3. szakaszban” alakhoz új, „és”-es listasablon kellene (a sablontáblában nincs ilyen); a vesszős alak a belső proveniencia-szöveg („a 3., 4.”) alakja is, és a három lapon több szakaszos eset nem fordul elő. Ezért marad, a teszt rögzíti.
+
+**Két további elavult elvárás (az integrátor útmutatása szerint, a sablontáblából).** A javított két tesztben az új hibajavítás után egy-egy régebbi elvárás is bukott: az A14 a „Nincs rokon nyelvi alak a BDB szócikkében” mondatot, a Nave-teszt a „7 motívumvers / 51 témavers” alakot várta. Mindkettő a 2026-11-25-i sablon_dontes_v2 előtti szöveg. Az elvárt szöveg most a jóváhagyott sablontábla kulcsából jön (`s4.p8.rokon.nincs_sor.to`, `s4.p12.tema`, `s4.p12.nev`, `kolofon.mezo.sablon_verzio`; új segédfüggvény: `tesztek/kozos.sablon_mondat`), nem a generált lapról. A sablontábla és a lap egyezik (a teszt zöld), ezért lelet nincs. A Nave-teszt sora is kikerült az ismert bukások közül.
+
+**Kontextusfigyelő (VPS).** Üzenete e sessionben eddig nem jelent meg (a kontextus a 250 ezres küszöb alatt maradt); az app a hookot ténylegesen meghívja: igazolva (integrátor, 2026-12-02 19:57).
+
+**Folyamatnyom.** Egy inline heredoc magyar szöveggel: a `naplok/F241_dontesek.md` D56-sorát `cat >> … <<'EOF'` fűzte hozzá (a CLAUDE.md „Shell” szabályának megsértése; a kódolás ellenőrizve ép). A többi szerkesztés fájlba írt szkriptből vagy ASCII-escape-es `python -`-ből ment.
+
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.

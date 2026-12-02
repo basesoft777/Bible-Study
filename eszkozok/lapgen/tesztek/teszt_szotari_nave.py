@@ -123,10 +123,14 @@ class ALapon(unittest.TestCase):
                     self.assertTrue(set(sor.rsplit(': ', 1)[1].split(', ')) <= tema_versek, sor[:60])
 
     def test_az_angol_nev_csak_ramutatasra_latszik(self):
-        """A téma angol neve a `title` attribútumban áll; a látható szövegben a magyar név."""
+        """A téma angol neve a `title` attribútumban áll, „angol eredeti:” jelöléssel (N266, DT991); a látható szövegben a magyar név."""
         sorok = pont('HAMART-001')
-        self.assertIn('- **<span title="CURSE">átok</span>** — 7 motívumvers / 51 témavers (13,7%): ', sorok[6])
-        self.assertTrue(any('title="Of Cain, to be “a fugitive and vagabond,”"' in s for s in sorok))
+        # az elvárt szöveg a jóváhagyott sablontáblából (`s4.p12.nev`, `s4.p12.tema`; D56), nem a generált lapról
+        nev = kozos.sablon_mondat('s4.p12.nev').format(angol='CURSE', magyar='átok')
+        self.assertEqual(nev, '<span title="angol eredeti: CURSE">átok</span>')
+        tema = kozos.sablon_mondat('s4.p12.tema').split('{versek')[0]
+        self.assertIn(tema.format(nev=nev, mv=7, tv=51, szazalek='13,7'), sorok[6])
+        self.assertTrue(any('title="angol eredeti: Of Cain, to be “a fugitive and vagabond,”"' in s for s in sorok))
 
 
 if __name__ == '__main__':
