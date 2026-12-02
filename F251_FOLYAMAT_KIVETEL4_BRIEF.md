@@ -7,7 +7,7 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: nem_indult
+allapot: fut
 alap: origin/main
 merce_vakfolt: a tesztsor-kapu csak a futás bukásneveit veti össze az ismert listával, azt nem, hogy egy listás teszt más okból bukik-e (a minta szűkíti); a code-review kapu a jelentés szakaszának meglétét méri, nem a lelet-kezelés minőségét; a leltár név szerint egyeztet, tartalom szerint nem
 szerkeszto_szava: „menjen” / „mehet!” / „de ezeket a folyamatainba épitsük be” (2026-12-01, chat; IRANY.md negyedik kivétel)
