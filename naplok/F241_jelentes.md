@@ -396,7 +396,25 @@ Jogalap: a szerkesztő, 2026-11-30: „a jóváhagyottból jött hiba : te hagyo
 
 *scope=F241.Z13 #983 | forras=`/code-review high 983` (a `gh pr diff 983` kódrésze: `eszkozok/**/*.py`, a tesztek és a sablontábla mellette) | ts=2026-12-02*
 
-Négy lelet; 3 javítva, 1 elvetve. A javítás a három lapon nem változtat (ellenőrizve a gazda 13 generált lapjain: a HAMART-on két, az ISTENTISZT-en két szónak van párja, a TEREMT-en nincs 4.6-os szavankénti mondat).
+Négy lelet; 3 javítva, 1 elvetve. A javítás a három lapon nem változtat: a 2052de4d-n generált HAMART-001 és ISTENTISZT-001 lap a `ts` mezőn kívül bájtra egyezik a gazda 13 (c50e784d-körüli) lapjával (diff: 0 sor); a TEREMT-001-nek egy héber szava van, ott a szavankénti mondat a régi és az új feltétellel is elmarad. A „több szó, legfeljebb egy pár” esetre teszt: `teszt_lxx.Szavankent`.
+
+*scope=general.py --cel lexikon2 --id HAMART-001, ISTENTISZT-001, TEREMT-001; visszaeses_kapu.py <ID> --uj <lap> | forras=2052de4d | ts=2026-12-02*
+
+**Visszaesés-kapu a fejen (2052de4d):** mindhárom lap **RENDBEN**; az elfogadott növekedések: HAMART-001 ANGOL_SOR 2 → 3, VISSZHANG 0 → 2; ISTENTISZT-001 ANGOL_SOR 1 → 3; TEREMT-001 ANGOL_SOR 1 → 2 (a 4 elfogadási sor, provenienciájuk most `scope=visszaeses_kapu <ID> | forras=2052de4d`). Minden más kategória kevesebb vagy egyenlő.
+
+### Független ellenőrzés (gazda 14, 2026-12-02)
+
+*scope=fuggetlen-ellenor, a `94c401e1..650027ac` és a `c50e784d..b8ef71e8` tartomány (a main-merge kiszűrve) | forras=b8ef71e8 | ts=2026-12-02; az ellenőr modellje `claude-fable-5-2`*
+
+**ELTÉRÉS: 5 tétel**, egy javítókör (2052de4d és a proveniencia-commit):
+
+| # | Eltérés | Javítás |
+|---|---|---|
+| 1 | a fej méretlen; a „nem változtat” állítás mögött nincs mérés, az új ágra nincs teszt | mérés fent (három lap, visszaesés-kapu, bájt-összevetés), `teszt_lxx.Szavankent` |
+| 2 | a visszaesés-kapu öt pontjának döntése nincs a döntésfájlban | `naplok/F241_dontesek.md` D55 kiegészítés az integrátor szövegével, az ANGOL_SOR elfogadásának indokával (SEMA 2.76: a találat nem téves) |
+| 3 | három „záró-listára” tétel nyom nélkül | N-F241l (Nave angol `title`), N-F241m (gk_a11), N-F241n (`test_kolofon_datum`) a `nyitott/uj/` fájlban |
+| 4 | „×9” a tesztbukások táblájában (a felsorolás 10) | ×10 |
+| 5 | az elfogadási sorok provenienciája nem a SEMA 2.76 alakja | `scope=visszaeses_kapu <ID> \| forras=2052de4d \| ts=2026-12-02` |
 
 | # | Lelet | Kimenet |
 |---|---|---|
