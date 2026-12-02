@@ -76,7 +76,7 @@ O78	M-NYERS	szamitas/szotari_gerinc.py (BDB szövege)	megmaradt	megmaradt	[1]	Fe
 O79	M-NYERS	szamitas/szotari_gerinc.py (BDB hivatkozás-levágás)	megszűnt	megszűnt	[0]	„(hivatkozás nélkül)” címke alatt vers áll, és a szöveg vers közepén megszakad („5Móz 33…”, „Pél…”).	minta	-
 O80	M-NYERS	szamitas/szotari_gerinc.py (BDB héber szöveg)	megmaradt	megszűnt	[0]	Torz héber, „,;”, és magyarázatlan jelek („\|\|”, „J”, „P”).	minta	-
 O81	M-NYERS	szamitas/szotari_gerinc.py (BDB 5. jelentés)	megmaradt	megszűnt	[0]	Kettős számozás, latin megjegyzés, más címszavak utalói a BDB-szövegből.	minta	-
-O82	M-HOZZÁRENDELÉS	bemenet LXX-megfelelő (πόντος) → szamitas/lxx.py	megmaradt	megmaradt	[1]	A „tenger” (πόντος) a táblázatban Pontusz tartomány neveként áll. | N-F240a	minta	-
+O82	M-HOZZÁRENDELÉS	bemenet LXX-megfelelő (πόντος) → szamitas/lxx.py	megmaradt	megmaradt	[1]	A „tenger” (πόντος) a táblázatban Pontusz tartomány neveként áll. | N249	minta	-
 O83	M-BELSŐSZÓ	lapgen_sablonok.tsv s4.p6.tars („görög tartalmi szóval”), s4.p6.* forrás-sor		nem ellenőrzött minta		„(ebből 35 vers görög tartalmi szóval)”, árva „· H8415”, „Forrás: a grammatikai szavak listája”: gépi kifejezések.	nem_mert	-
 O84	M-SABLON-ILLESZTÉS	lapgen_sablonok.tsv s4.p8.rokon.bevezeto (üres ág)		nem ellenőrzött minta		A bevezető rokon nyelvi adatot ígér, a táblázat üres, és a [9·6] is ide küld.	nem_mert	-
 O85	M-BELSŐSZÓ	lapgen_sablonok.tsv cim.szocikkek.kozos („Nyelvfüggetlen szerepek”), s9.* „lelet”	megmaradt	megszűnt	[0]	„Szerepek”, „lelet”, „nem negatív lelet”: belső munkaszavak címben és szövegben.	minta	-

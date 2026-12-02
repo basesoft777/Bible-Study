@@ -36,7 +36,7 @@
 - **bekotes** — a kész szakaszok bekötése a szakaszrendbe.
   ny: bekot() · imp: md/dontesi_ut, md/eleje, md/elofordulas, md/hatastortenet, md/idezes, md/kapcsolatok, md/kereszthiv, md/kizarasok, md/kizart, md/kolofon, md/lxx, md/resek, md/szocikkek, szamitas/dontesi_ut, szamitas/eleje, szamitas/elofordulas, szamitas/hatastortenet, szamitas/idezes, szamitas/kapcsolatok, szamitas/kereszthiv, szamitas/kizarasok, szamitas/kizart, szamitas/kolofon, szamitas/lxx, szamitas/resek, szamitas/szocikkek
 - **ertekek** — az adattáblák zárt értékkészletei felsorolásként.
-  ny: Megbizhatosag, Igazolas, UbsForras, DbhOk, JelentesFajta, IndokFajta, PontKetesseg, JegyzetFajta, SzovetsegKod, MaradtFajta, JelFajta, FeloldasFajta, Dontes, Gyujtemeny, AjanlasFajta, MegerositesFok, KapcsolatTipus, KapcsolatSzerkezet, KapcsolatBiztossag, MotivumKapcsolatTipus, ForrasAllapot, TanuForras, ResElemFajta, IrodLicenc, VizsgaltCsoport, JelolesFajta, VizsgaltJegyzetFajta, Frissesseg, Jovahagyas
+  ny: Megbizhatosag, Igazolas, UbsForras, DbhOk, JelentesFajta, IndokFajta, PontKetesseg, JegyzetFajta, SzovetsegKod, MaradtFajta, JelFajta, FeloldasFajta, Dontes, Gyujtemeny, AjanlasFajta, MegerositesFok, KapcsolatTipus, KapcsolatSzerkezet, KapcsolatBiztossag, MotivumKapcsolatTipus, KerdesRes, ForrasAllapot, TanuForras, ResElemFajta, IrodLicenc, VizsgaltCsoport, JelolesFajta, VizsgaltJegyzetFajta, Frissesseg, Jovahagyas
 - **festek** — a festékpróba (GK-08b): bizonyíték arra, hogy belső szöveg nem szivárog a lapra.
   ny: szivargasok(), proba(), main() · imp: fo, md/iro, szoveg
 - **fo** — az új lapgenerátor belépési pontja.
@@ -61,7 +61,7 @@
 - **szokincs** — a szókincs-kapu: a lapra kerülő kézi és sablonszöveg két hibája (F241.5b, D11 (1), D12, D15, D17).
   ny: talalatok(), bevezetett(), tagabb_nev()
 - **szoveg** — a lap szövegének típusai (alapszabály: DT823).
-  ny: SzovegHiba, SablonHiba, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Lathato, proza(), idezet(), SablonSor, sablon(), Kiirt, kiiras(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
+  ny: SzovegHiba, SablonHiba, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Lathato, proza(), idezet(), SablonSor, sablon(), mondatkezdo(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
 
 ## Réteg: bemenet
 
