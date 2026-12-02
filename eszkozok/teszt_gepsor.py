@@ -305,6 +305,154 @@ class GepsorTeszt(unittest.TestCase):
         self.assertEqual(sorok, ['be', '0', 'ki', '0', 'be', '1', 'ki', '1', 'be', '2', 'ki', '2'])
         self.assertEqual(gepsor.jegyek(self.kv), [])
 
+    # --- elsőbbség (--elore, F252) ----------------------------------------------------------------------------------------
+    def test_elore_a_futo_moge_minden_varo_ele_all(self):
+        futo = self._jegy('00000000000000001000_4242_aa.jegy')
+        varo1 = self._jegy('00000000000000002000_4243_bb.jegy')
+        varo2 = self._jegy('00000000000000003000_4244_cc.jegy')
+        s = self._sor(elore=True, folyamat_fn=lambda pid: (True, 1))
+        nev = s.beall()
+        self.assertEqual(gepsor.jegyek(self.kv), [futo, nev, varo1, varo2])
+        self.assertTrue(nev.startswith('00000000000000001001_'))
+        self.assertEqual([n for n, _ in s.elottem()], [futo])   # a futót nem szakítja meg
+        self.assertTrue(gepsor.jegy_olvas(self.kv, nev)['elore'])
+
+    def test_regi_kodu_varo_az_elsobbsegi_jegy_moge_kerul(self):
+        # a régi kód a fájlnév szerint rendez: a rendes váró az elsőbbségit maga előtt látja
+        self._jegy('00000000000000001000_4242_aa.jegy')
+        varo = self._sor(folyamat_fn=lambda pid: (True, 1))
+        varo.beall()
+        s = self._sor(elore=True, folyamat_fn=lambda pid: (True, 1))
+        s.beall()
+        self.assertIn(s.jegy, [n for n, _ in varo.elottem()])
+
+    def test_tobb_elsobbsegi_erkezesi_sorrendben(self):
+        futo = self._jegy('00000000000000001000_4242_aa.jegy')
+        varo = self._jegy('00000000000000005000_4243_bb.jegy')
+        s1 = self._sor(elore=True, folyamat_fn=lambda pid: (True, 1))
+        s1.beall()
+        s2 = self._sor(elore=True, folyamat_fn=lambda pid: (True, 1))
+        s2.beall()
+        self.assertEqual(gepsor.jegyek(self.kv), [futo, s1.jegy, s2.jegy, varo])
+
+    def test_elore_ures_sorban_azonnal_fut(self):
+        with self._sor(elore=True) as s:
+            self.assertEqual(gepsor.jegyek(self.kv), [s.jegy])
+        self.assertEqual(gepsor.jegyek(self.kv), [])
+
+    def test_elore_halott_futo_utan_a_kovetkezo_moge_all(self):
+        self._jegy('00000000000000001000_4242_aa.jegy')   # halott pid
+        varo = self._jegy('00000000000000002000_4243_bb.jegy', pid=4243)
+
+        def folyamat_fn(pid):
+            return (pid != 4242), 1
+
+        s = self._sor(elore=True, folyamat_fn=folyamat_fn)
+        nev = s.beall()
+        self.assertEqual(gepsor.jegyek(self.kv), [varo, nev])   # a halott futó után a váró már indulhat: mögé áll
+        self.assertTrue(nev.startswith('00000000000000002001_'))
+
+    def test_elore_ha_a_futo_kozben_vegzett_ujra_all(self):
+        futo = self._jegy('00000000000000001000_4242_aa.jegy')
+        varo = self._jegy('00000000000000002000_4243_bb.jegy')
+        teszt = self
+
+        class Sor2(gepsor.Sor):
+            elso = True
+
+            def _beall_egyszer(self):
+                nev = gepsor.Sor._beall_egyszer(self)
+                if Sor2.elso:   # a futó a kiírás közben végzett: a mögötte álló már indulhatott
+                    Sor2.elso = False
+                    os.remove(os.path.join(teszt.kv, futo))
+                return nev
+
+        s = Sor2('teszt', konyvtar=self.kv, kiir=self.uzenetek.append, alvas=lambda mp: None,
+                 folyamat_fn=lambda pid: (True, 1), elore=True)
+        nev = s.beall()
+        self.assertEqual(gepsor.jegyek(self.kv), [varo, nev])   # nem a már induló elé
+        self.assertTrue(nev.startswith('00000000000000002001_'))
+
+    def test_hatul_var_a_turelmi_idoben_az_elore_vege_utan(self):
+        gepsor.naplo_ir(self.kv, 'vege', 'g1', 'elore', 'gazda lapgen', vart=0, futott=60)
+        korok = []
+
+        def alvas(_mp):
+            korok.append(1)
+            if len(korok) == 2:
+                os.environ[gepsor.ELORE_TURELEM_VALTOZO] = '0'   # a türelmi idő letelt
+
+        try:
+            with self._sor(hatul=True, alvas=alvas) as s:
+                self.assertTrue(s.jegy.endswith(gepsor.JEGY_UTOTAG))
+        finally:
+            os.environ.pop(gepsor.ELORE_TURELEM_VALTOZO, None)
+        self.assertEqual(len(korok), 2)
+        self.assertTrue(any('türelmi idő' in u for u in self.uzenetek), self.uzenetek)
+
+    def test_turelmi_ido_csak_elore_vegere(self):
+        gepsor.naplo_ir(self.kv, 'vege', 'g1', 'rendes', 'más futás', vart=0, futott=60)
+        self.assertEqual(self._sor(hatul=True)._elore_turelem(), [])
+        gepsor.naplo_ir(self.kv, 'vege', 'g2', 'elore', 'gazda', vart=0, futott=60)
+        self.assertEqual(len(self._sor(hatul=True)._elore_turelem()), 1)
+        os.environ[gepsor.ELORE_TURELEM_VALTOZO] = 'x'   # hibás érték: az alap
+        try:
+            self.assertEqual(len(self._sor(hatul=True)._elore_turelem()), 1)
+        finally:
+            os.environ.pop(gepsor.ELORE_TURELEM_VALTOZO, None)
+
+    def test_hatul_es_elore_egyutt_hiba(self):
+        with self.assertRaises(ValueError):
+            self._sor(hatul=True, elore=True)
+        self.assertEqual(gepsor.main(['futtat', '--hatul', '--elore', '--', sys.executable, '-c', 'pass']), 2)
+
+    # --- várakozási napló (F252) ----------------------------------------------------------------------------------------
+    def test_naplo_belep_indul_vege(self):
+        elo = self._jegy('00000000000000000001_4242_aa.jegy')
+        korok = []
+
+        def alvas(_mp):
+            korok.append(1)
+            if len(korok) == 2:
+                os.remove(os.path.join(self.kv, elo))
+
+        with self._sor(alvas=alvas, folyamat_fn=lambda pid: (True, 1), elore=True) as s:
+            jegy = s.jegy.rsplit('.', 1)[0]
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([r['esemeny'] for r in sorok], ['belep', 'indul', 'vege'])
+        self.assertEqual({r['jegy'] for r in sorok}, {jegy})
+        self.assertEqual({r['mod'] for r in sorok}, {'elore'})
+        ossz = gepsor.naplo_osszesit(sorok)[jegy]
+        self.assertEqual(ossz['vart_mp'], 4.0)   # két kör, 2 mp-es várakozás
+        self.assertIsNotNone(ossz['futott_mp'])
+        self.assertEqual(ossz['worktree'], os.getcwd())
+        self.assertEqual(os.path.dirname(gepsor.naplo_utvonal(self.kv)), self.tmp)   # a sorkönyvtár mellett, nem benne
+
+    def test_naplo_tabulatort_es_sortorest_semlegesit(self):
+        gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'a\tb\nc')
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual(len(sorok), 1)
+        self.assertEqual(sorok[0]['leiras'], 'a b c')
+
+    def test_naplo_irasi_hiba_csendes(self):
+        with open(os.path.join(self.tmp, gepsor.NAPLO_NEV), 'w'):
+            pass
+        os.chmod(os.path.join(self.tmp, gepsor.NAPLO_NEV), 0o444)
+        try:
+            gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'x')   # nem dob kivételt
+        finally:
+            os.chmod(os.path.join(self.tmp, gepsor.NAPLO_NEV), 0o666)
+
+    def test_naplo_parancs(self):
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        try:
+            self.assertEqual(gepsor.main(['naplo']), 0)
+            self.assertEqual(gepsor.main(['futtat', '--elore', '--', sys.executable, '-c', 'pass']), 0)
+            self.assertEqual(gepsor.main(['naplo', '--nap', '1']), 0)
+        finally:
+            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+        self.assertEqual(len(gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))), 3)
+
     def test_futtat_parancs_kilepesi_kodja(self):
         os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
         try:

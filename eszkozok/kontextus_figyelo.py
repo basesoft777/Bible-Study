@@ -72,9 +72,10 @@ def uzenet(tokenek, szint):
     ezer = tokenek // 1000
     elso, csere = ELSO_KUSZOB, CSERE_KUSZOB
     if szint == elso:
-        return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token (küszöb: %d ezer). A következő lépéshatárra készítsd elő '
-                'a cserét: döntések fájlba, átadó jegyzet a közös jegyzetmappába (MUNKAMENET.md „Lépéshatári átadás”).'
-                % (ezer, elso // 1000))
+        # F252 (DT1020): a 250 ezres jelzés nem hív cserére (a sessionök korábban 250-nél cseréltek, 300 helyett)
+        return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token (küszöb: %d ezer). Döntések fájlba; a munka %d ezerig '
+                'folytatható, csere csak ott (MUNKAMENET.md „Lépéshatári átadás”).'
+                % (ezer, elso // 1000, csere // 1000))
     return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres cserehatár fölött. '
             'A mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd a cserét az '
             'indító sessionnek vagy a szerkesztőnek. Minden további lépés a teljes kontextust újraolvassa.'

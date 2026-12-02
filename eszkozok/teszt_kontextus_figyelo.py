@@ -58,6 +58,14 @@ class KuszobTeszt(unittest.TestCase):
                     except OSError:
                         pass
 
+    def test_250_nem_hiv_cserere(self):
+        # F252 (DT1020): a 250 ezres üzenet a 300 ezres cserehatárt mondja, és nem kéri a csere előkészítését
+        ki = kf.uzenet(260000, kf.ELSO_KUSZOB)
+        self.assertIn('Döntések fájlba', ki)
+        self.assertIn('a munka 300 ezerig folytatható, csere csak ott', ki)
+        self.assertNotIn('készítsd elő', ki)
+        self.assertNotIn('cserét', ki)
+
 
 if __name__ == '__main__':
     unittest.main()
