@@ -392,8 +392,21 @@ Jogalap: a szerkesztő, 2026-11-30: „a jóváhagyottból jött hiba : te hagyo
 | F250 után | `lapgen_terkep.py --ir` a merge után |
 | visszaesés-kapu 1–5. | a fenti tábla szerint |
 
+### Code-review (gazda 14, 2026-12-02)
+
+*scope=F241.Z13 #983 | forras=`/code-review high 983` (a `gh pr diff 983` kódrésze: `eszkozok/**/*.py`, a tesztek és a sablontábla mellette) | ts=2026-12-02*
+
+Négy lelet; 3 javítva, 1 elvetve. A javítás a három lapon nem változtat (ellenőrizve a gazda 13 generált lapjain: a HAMART-on két, az ISTENTISZT-en két szónak van párja, a TEREMT-en nincs 4.6-os szavankénti mondat).
+
+| # | Lelet | Kimenet |
+|---|---|---|
+| 1 | `megjelenites/md/lxx.py` `hid`: a szavankénti 4.6-mondatok feltétele a párosított szavakat számolta (`> 1`), így több szónál, ha legfeljebb egynek van újszövetségi párja, a pár nélküli szavak mondata (a görög fordítás szavankénti bontása) elmaradt volna (visszaesés a régi laphoz; a próbalap, ANTROP-001, ilyen lehet) | javítva: a feltétel a szavak száma (`len(mondatok) > 1`); az O71 egyszavas esete változatlan |
+| 2 | `megjelenites/md/szocikkek.py` `_hiv`: ha a hivatkozott pont (pl. a 4.2) egyik nyelvrészen sem áll, `KapuHiba` állítja meg a lapot | elvetve: szándékos kapu; a régi kód ilyenkor nem létező pontra mutató hivatkozást írt (hamis olvasói tartalom), a lap nem találgat |
+| 3 | `megjelenites/md/kapcsolatok.py` `megjelenit`: a 6. szakasz sorszámát feltétel nélkül kérte le (számozatlan szakasznál `KeyError` akkor is, ha a szám nem kell) | javítva: csak üres táblánál, kereszthivatkozással összekötött helyeknél |
+| 4 | `megjelenites/md/hatastortenet.py` `_tanuk`: szóköz-maradék a feltételes kifejezésben | javítva |
+
 ### Folyamatnyom
 
-Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy rövid ASCII `python - <<EOF`-ja; a gazda 12 egy ASCII-only `python - <<EOF`-ja (csak `print("ok")`, véletlen); a gazda 13 kettő: egy `print("ok")`-maradék és egy ASCII-forrású kivonatoló, amely a magyar kimenet kiírásán UnicodeEncodeError-ral megállt; utána fájlból futott (`kivonat.py`). Héber, görög vagy magyar szöveg inline nem futott.
+Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy rövid ASCII `python - <<EOF`-ja; a gazda 12 egy ASCII-only `python - <<EOF`-ja (csak `print("ok")`, véletlen); a gazda 13 kettő: egy `print("ok")`-maradék és egy ASCII-forrású kivonatoló, amely a magyar kimenet kiírásán UnicodeEncodeError-ral megállt; utána fájlból futott (`kivonat.py`). Héber, görög vagy magyar szöveg inline nem futott a gazda 13-ig. A gazda 14 egy inline `python - <<EOF` cserélőt futtatott, amelynek a megjegyzés-sorai magyar ékezetes szöveget tartalmaztak (a `CLAUDE.md` „Shell” szabályának megsértése); a csere sikeres, a kimenet ellenőrizve (`git diff`), utána fájlból fut.
 
-**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 9–13.
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 9–14.

@@ -166,8 +166,9 @@ def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
                      if sz.szocsalad else ny.s('s4.p6.gorog.csalad_nelkul', szavak=szavak, n=sz.osszes(),
                                                 e=sz.egyezo))
         return
-    # a szavankénti mondat csak több párosított szónál ad újat; egy szónál a rövid mondatot ismételné (Z13 O71)
-    if sum(1 for mondat in hid_modell.mondatok if mondat.van_par) > 1:
+    # a szavankénti mondat csak több szónál ad újat; egy szónál a rövid mondatot ismételné (Z13 O71). A pár nélküli
+    # szavak mondata (a görög fordítás szavankénti bontása) akkor is áll, ha csak egy szónak van párja (code-review)
+    if len(hid_modell.mondatok) > 1:
         for mondat in hid_modell.mondatok:
             bekezdes(iro, _szo_mondat(ny, mondat, szo_nagy))
     bekezdes(iro, ny.s('s4.p6.tars.bevezeto'))

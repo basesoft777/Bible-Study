@@ -119,7 +119,9 @@ def megjelenit(iro, modell, keret, forrasok):
     ny, m = keret.ny, modell
     K.szakasz_cim(iro, keret, AZONOSITO)
     K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
-    K.olvasoi_bekezdes(iro, olvasoi(ny, m, keret.rend.sorszam(KERESZTHIV)))
+    # a 6. szakasz sorszáma csak az üres, de kereszthivatkozással összekötött esetben kell (code-review)
+    kh_szakasz = keret.rend.sorszam(KERESZTHIV) if not m.n and m.kereszthiv_parok else None
+    K.olvasoi_bekezdes(iro, olvasoi(ny, m, kh_szakasz))
     if m.n:
         iro.sor(ny.s('s7.hatokor', n=m.n, cs=len(m.csomopontok), szakasz=keret.rend.sorszam(ELOFORDULASOK)))
         iro.ures()
