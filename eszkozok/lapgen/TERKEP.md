@@ -203,7 +203,7 @@
 - **md/kolofon** — a Kolofon (S8d).
   ny: megjelenit() · imp: md/idezes, md/iro, md/keret, szakaszok, szamitas/kolofon · kulcs: cim(2), cim.*, fej(1), kolofon(60), kolofon.mezo.* · →sz Kolofon, fej, keret
 - **md/lxx** — az „5. LXX-fordítói döntések” szakasz (S4).
-  ny: szamnev(), jelzo(), hid_bekezdes(), megjelenit(), rovid_mondat(), hid() · imp: md/keret, md/szocikkek, szamitas/lxx, szoveg · kulcs: d12(2), jel(1), s4(22), s5(32), s5.itelet.*, s5.jelzo.*, szam(1), szamnev.* · →sz 1, 4.6, 5, keret
+  ny: szamnev(), jelzo(), hid_bekezdes(), megjelenit(), rovid_mondat(), szavankent_all(), hid() · imp: md/keret, md/szocikkek, szamitas/lxx, szoveg · kulcs: d12(2), jel(1), s4(22), s5(32), s5.itelet.*, s5.jelzo.*, szam(1), szamnev.* · →sz 1, 4.6, 5, keret
 - **md/resek** — a kézi rések (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
   ny: megjelenit_miert_fontos(), megjelenit_ertelmezes(), megjelenit_modszertan() · imp: ertekek, md/keret, szamitas/resek · kulcs: cim(1), res(6) · →sz 4 Miért fontos, 10, 11, rések
 - **md/szocikkek** — a „Szótári háttér” szakasz: a váz, az áttekintő tábla és a szótári pontok.

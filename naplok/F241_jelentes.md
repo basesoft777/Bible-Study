@@ -350,7 +350,7 @@ Alap: a 598ad308-on 264 teszt, 20 bukás.
 | gk_a12 (1Sám 3:26) | main-ről | nem hiba: a H0056 BDB-szócikkéből jön, a teszt jele elavult |
 | Arnyekmondat ×2, ElavultThayer ×2 | main-ről | a kód árnyék-konstansai, ill. a szintetikus elavult sor igazítva; a lap nem változott |
 | s9 Regresszio (bájt a régi laphoz) | main-ről | törölve (integrátor): a régi laphoz mért összevetés a visszaesés-kapué, a 9. szakaszt is lefedi |
-| elavult tesztsztring ×9 (gk10, s9 ×3, lxx, hn16, kolofon ×4) | main-ről | a mai sablontáblához igazítva |
+| elavult tesztsztring ×10 (gk10, s9 ×3, lxx, hn16, kolofon ×4) | main-ről | a mai sablontáblához igazítva |
 | `teszt_szerkezet` GK-08a ×2, GK-01 (a gazda 12 futásában nem szerepelt) | ágról (a main-en zöld) | javítva: `dataclasses.replace` névvel importálva (a main mintája), a 4.x pont horgonya `szoveg.osszetett_horgony`, a `DontesiUt.kerdesek` rés-azonosítója `KerdesRes` felsorolás; a `konfig.JM_SZOTARAK` két eleme névtábla-kulcs, nem megnyitott útvonal: kivétel a tesztben, indokkal |
 | `teszt_kesz_lap_hamart.test_kolofon_datum` | main-ről (a main-en is bukik) | nem a lapgen tétele; nem javítva, a záró-listára |
 

@@ -147,6 +147,21 @@ class Kuszobok(unittest.TestCase):
         self.assertIs(modell('HAMART-001').fok, LX.HidFok.EROS)   # 13/14 a párral bíró versekben
 
 
+class Szavankent(unittest.TestCase):
+    """A 4.6 szavankénti mondatai (Z13 O71; code-review, gazda 14): egy szónál elmaradnak, több szónál állnak, akkor is,
+    ha legfeljebb egy szónak van újszövetségi párja (a pár nélküli szavak bontása nem eshet ki)."""
+
+    def test_a_szavak_szama_dont_nem_a_parok(self):
+        from lapgen.megjelenites.md import lxx as MD
+        def m(van_par):
+            return LX.SzoMondat(None, _sz(egyezo=1), van_par)
+        self.assertFalse(MD.szavankent_all(()))
+        self.assertFalse(MD.szavankent_all((m(True),)))
+        self.assertTrue(MD.szavankent_all((m(True), m(False), m(False))))   # egy pár, két pár nélküli szó
+        self.assertTrue(MD.szavankent_all((m(False), m(False))))
+        self.assertTrue(MD.szavankent_all((m(True), m(True))))
+
+
 class NemaAgak(unittest.TestCase):
     """A 6. ellenőrzés E7 tétele: a régi lánctól eltérő néma ágak kimondott hibával állnak meg."""
 

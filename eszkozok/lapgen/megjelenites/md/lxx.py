@@ -150,6 +150,13 @@ def _tars_elem(ny, elem):
     return ny.s('s4.p6.tars.elem', lemma=elem.szo.alak, hiv=hiv, n=elem.versek)
 
 
+def szavankent_all(mondatok):
+    """Állnak-e a 4.6 szavankénti mondatai: csak több szónál adnak újat, egy szónál a rövid mondatot ismételnék
+    (Z13 O71). A szavak számától függ, nem a párosított szavakétól: a pár nélküli szavak mondata (a görög fordítás
+    szavankénti bontása) akkor is áll, ha csak egy szónak van párja (code-review, gazda 14)."""
+    return len(mondatok) > 1
+
+
 def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
     """A 4.6 pont egy nyelvrészen."""
     m = hid_modell.osszevetes
@@ -166,9 +173,7 @@ def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
                      if sz.szocsalad else ny.s('s4.p6.gorog.csalad_nelkul', szavak=szavak, n=sz.osszes(),
                                                 e=sz.egyezo))
         return
-    # a szavankénti mondat csak több szónál ad újat; egy szónál a rövid mondatot ismételné (Z13 O71). A pár nélküli
-    # szavak mondata (a görög fordítás szavankénti bontása) akkor is áll, ha csak egy szónak van párja (code-review)
-    if len(hid_modell.mondatok) > 1:
+    if szavankent_all(hid_modell.mondatok):
         for mondat in hid_modell.mondatok:
             bekezdes(iro, _szo_mondat(ny, mondat, szo_nagy))
     bekezdes(iro, ny.s('s4.p6.tars.bevezeto'))
