@@ -412,7 +412,7 @@ Négy lelet; 3 javítva, 1 elvetve. A javítás a három lapon nem változtat: a
 |---|---|---|
 | 1 | a fej méretlen; a „nem változtat” állítás mögött nincs mérés, az új ágra nincs teszt | mérés fent (három lap, visszaesés-kapu, bájt-összevetés), `teszt_lxx.Szavankent` |
 | 2 | a visszaesés-kapu öt pontjának döntése nincs a döntésfájlban | `naplok/F241_dontesek.md` D55 kiegészítés az integrátor szövegével, az ANGOL_SOR elfogadásának indokával (SEMA 2.76: a találat nem téves) |
-| 3 | három „záró-listára” tétel nyom nélkül | N-F241l (Nave angol `title`), N-F241m (gk_a11), N-F241n (`test_kolofon_datum`) a `nyitott/uj/` fájlban |
+| 3 | három „záró-listára” tétel nyom nélkül | N266 (Nave angol `title`), N267 (gk_a11), N268 (`test_kolofon_datum`) a `nyitott/uj/` fájlban |
 | 4 | „×9” a tesztbukások táblájában (a felsorolás 10) | ×10 |
 | 5 | az elfogadási sorok provenienciája nem a SEMA 2.76 alakja | `scope=visszaeses_kapu <ID> \| forras=2052de4d \| ts=2026-12-02` |
 
