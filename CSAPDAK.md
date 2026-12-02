@@ -76,7 +76,7 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 
 **A kontextusfigyelő hook.** A helyi gépen a felhasználói `~/.claude/settings.json` hívja egy indítón át, mert a projekt-hookot az asztali app helyben nem futtatja (élő próba, 2026-11-30). A VPS-en a felhasználói indító fut (az app meghívja, igazolva 2026-12-02 19:57), és a `python-is-python3` óta a projekt-hook is.
 
-**Üzenet a VPS-ről.** A VPS-session `SendMessage`-ét az app a helyi integrátornál visszatartja (nem kapja meg a küldő jogosultsági módját). A VPS-session kérdése ezért a köre záró üzenetének első mondatába kerül (az app ennek első 400 karakterét hozza), a teljes szöveg a VPS-en a `~/jegyzetek/` fájljába. *Mért kár (2026-12-02): a gazda 15 besorolási javaslata visszatartva állt, az integrátor a naplóból olvasta ki.*
+**Üzenet a VPS-ről.** A VPS-session `SendMessage`-ét az app a helyi integrátornál visszatartja (nem kapja meg a küldő jogosultsági módját). A VPS-session kérdése ezért a köre záró üzenetének első mondatába kerül (az app ennek első 400 karakterét hozza), a teljes szöveg az ágára (átadó vagy jelentés a `naplok/`-ban), pusholva. A VPS `~/jegyzetek/` mappája (`scp`-vel másolt döntésfájl, 2026-12-02) átmenet, nem szabály. *Mért kár (2026-12-02): a gazda 15 besorolási javaslata visszatartva állt, az integrátor a naplóból olvasta ki.*
 
 ## WSL-indítás — a szerver és a tesztek
 
