@@ -108,13 +108,15 @@ def repo_nevek(alap):
 
 
 # A repóba másolt jegyzetben a helyőrzőt a merge feloldja (E26, `helyorzo_atiras.py`): a döntés- és tételazonosító
-# (`DT-F239a` ↔ `DT1011`, `N-F240a` ↔ `N249`) az összevetésben nem eltérés.
+# (`DT-F239a` ↔ `DT1011`, `N-F240a` ↔ `N249`) az összevetésben nem eltérés. A sehol nem definiált helyőrző kötőjele a
+# másolatban nem törő kötőjel (U+2011, E26), ez sem eltérés.
 AZONOSITO = re.compile(rb'(?<![A-Za-z0-9-])(?:DT|N)(?:-F[0-9]+[A-Za-z]*|[0-9]+)(?![A-Za-z0-9])')
+NEM_TORO = '‑'.encode('utf-8')
 
 
 def normal(tartalom):
-    """Az összevetés alakja: LF sorvég, az azonosítók egy jelre cserélve."""
-    return AZONOSITO.sub(b'#ID', tartalom.replace(b'\r\n', b'\n'))
+    """Az összevetés alakja: LF sorvég, nem törő kötőjel helyett kötőjel, az azonosítók egy jelre cserélve."""
+    return AZONOSITO.sub(b'#ID', tartalom.replace(b'\r\n', b'\n').replace(NEM_TORO, b'-'))
 
 
 def blob_tartalom(sha, _tar={}):

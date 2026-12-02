@@ -1,6 +1,6 @@
 # Integrátori döntések a 218c gazdának — minden lépéshatáron nézd meg
 
-**Az integrátor 2026-12-01 estétől: local_a7084142-0774-4d33-9f85-6158eb3f7cc1** (az előd, local_d1d3a081, átadott). Kérdést, merge-kérést ide küldj.
+**Az integrátor 2026-12-02 kb. 13:20-tól: local_f1cebe4c-d941-4b79-8435-4086def1cddb** (az előd, local_3209632e, 300 ezer tokennél átadott; előtte local_bd6a2240, local_a7084142, local_d1d3a081). Kérdést, merge-kérést ide küldj (`SendMessage`, `to`: local_f1cebe4c-d941-4b79-8435-4086def1cddb). Az elődök döntései érvényesek.
 
 *Ide kerül minden döntés, amelyet a gazdának üzenetben is elküldök, mert az üzenet sorban állhat, amíg a gazda dolgozik. Jogalap mindegyiknél: a szerkesztő, 2026-11-30: „a jóváhagyottból jött hiba : te hagyod jóvá!”. A korábbi döntések a 218c_GAZDA8/9/10 átadók végén.*
 
@@ -37,3 +37,7 @@
   5. ANGOL_SOR: elfogadási sor a műcímekre és rövidítésfeloldásokra („műcím/forrásnév, nem fordítandó szöveg”: jm.t15, e2.ubs_magyarazat, Órigenész műcím) — **mehet**. A HAMART Nave-altémák angol `title` attribútuma nem műcím, de a main lapon is így van (nem visszaesés): elfogadási sor „a main lapon is, nem új”, és **záró-lista tétel**: magyar fordítás vagy „angol eredeti” jelölés (DT991).
   Mindegyik a jelentésbe és a szerkesztő végső átnézési táblájába.
 - (a 4.14 folytatása) A törzs 0-t mondó címe („Rejtett párhuzam … — 0 hely.”, „Hamis párhuzam: 0 olyan Károli-vers…”) elmarad, ha a bevezető „… nincs” mondata már kimondta: **igen** (D55: a 0-t mondó tag elmarad). Feltétel: a bevezető „nincs” mondata minden ilyen esetben valóban megjelenik; erre legyen tesztsor.
+
+## 2026-12-02
+- **A gazda 14 a VPS-ig vár** (a szerkesztő, 2026-12-02, szó szerint: „Várjon a VPS-ig”). A gazda 13 a #983-at (Z13, fej f636a689) nyitva hagyta, 250 ezer token fölött átadott (`218c_GAZDA13_atado_2026-12-01.md`, FRISSÍTÉS 2). A gazda 14 a VPS beállítása után indul; első dolga: zöld CI, `/code-review` high, `fuggetlen-ellenor`, merge-kérés. A záró listára: a `gk_a11` a Kolofon „Sablon-megfelelőség” sorát várja, amely a main lapján sincs; elavult teszt vagy lelet, a gazda 14 sorolja be.
+- **A gazda 14 mégis most indul** (a szerkesztő, 2026-12-02, szó szerint: „folytassuk a generátort”; ez a gazdára felülírja a „Várjon a VPS-ig”-et). Gazda 14: local_96f63c91-99d7-4010-bc0d-d6bfd913e78e (Opus, medium), munkaág `claude/218c-z13-egy-hely-2-g14`, push a `claude/218c-z13-egy-hely-2`-re. Az F252 folytatója továbbra is a VPS-ig vár.

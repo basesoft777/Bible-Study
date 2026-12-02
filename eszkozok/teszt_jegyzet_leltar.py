@@ -42,6 +42,9 @@ class NormalTest(unittest.TestCase):
     def test_sorveg_es_azonosito_nem_szamit(self):
         self.assertEqual(J.normal(b'a DT-F239a es N-F240a\r\n'), J.normal(b'a DT1011 es N249\n'))
 
+    def test_nem_toro_kotojel_nem_szamit(self):
+        self.assertEqual(J.normal('a DT‑F175vr\n'.encode('utf-8')), J.normal(b'a DT-F175vr\n'))
+
     def test_szoveg_elterese_szamit(self):
         self.assertNotEqual(J.normal(b'a DT-F0a\n'), J.normal(b'a dontes-helyorzo\n'))
 
