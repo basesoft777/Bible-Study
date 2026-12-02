@@ -46,6 +46,10 @@ A mérce eltérése figyelmeztetés (a diff a futás kimenetében). Ez a lépés
 Gép sora (`eszkozok/gepsor.py`; MUNKAMENET „Menet-ellenőrzés”, 5. pont): a teljes kapu (nem `--reszleges`, nem `--lepes`) egészében a gép
 közös FIFO-sorában fut; a részleges és a `--lepes` futás csak a lapot generáló lépéseket (F217 generált nézetek, E2–E39: az E28 is generál)
 futtatja a sorban. A sor mindig a helyi ellenőrzés-zár (`ellenorzes.zar`) előtt veendő, soha nem utána.
+Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`: a generátor kódja és az általa vagy a tesztjei által
+importált `eszkozok/` modul, tranzitívan, `lapgen_fuggosegek`) vagy a kapu fájljai változtak (`lapgen_teszt_kell`), a teljes és a részleges
+kapu a gép sorában lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, 501 teszt, mérve kb. 18 perc); új bukás (az
+`adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
 
@@ -97,6 +101,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/ellenorzes/tesztek/test_kis_kapuk.py',
     'eszkozok/teszt_indulo_teher.py',
     'eszkozok/teszt_ismert_helyi.py',
+    'eszkozok/teszt_lapgen_teszt_kapu.py',
     'eszkozok/teszt_brief_lezaras.py',
     'eszkozok/teszt_lepes_jelzes.py',
     'eszkozok/teszt_generalt_nezetek.py',
@@ -115,6 +120,7 @@ STATIKUS_HIVASOK = [
     'eszkozok/teszt_feladatok.py',
     'eszkozok/indulo_teher.py --kapu',
     'eszkozok/ismert_helyi_kapu.py --kapu',
+    'eszkozok/lapgen_teszt_kapu.py --kapu',
 ] + STATIKUS_TESZTEK
 # Futási adattól függő hívások (a workflow-ban változókkal): a szkript-útvonal egyezik.
 DINAMIKUS_SZKRIPTEK = [
@@ -273,8 +279,12 @@ GYORS_LEKEPEZES = [
             r'|^eszkozok/(?:teszt_)?feladatok\.py$'),
 ]
 GYORS_FAJL = 'push_elott_gyors.json'
-# a lapgenerátor saját kódja és táblái; a többi bemenet a bemeneti jegyzékből (`adat/lapgen_bemenetek.tsv` `utvonal`)
-LAP_KOD = r'^eszkozok/(?:lapgen/|general\.py$|generalt_nezetek\.py$)|^adat/(?:lapgen_|generalt_nezetek\.tsv$)'
+# a lapgenerátor saját kódja és táblái (a tesztsor-kapu ismert bukásainak listája nem: az a lapot nem változtatja, `lapgen_teszt_kell`);
+# a többi bemenet a bemeneti jegyzékből (`adat/lapgen_bemenetek.tsv` `utvonal`), a generátor importált moduljai a `lapgen_fuggosegek`-ből
+LAP_KOD = r'^eszkozok/(?:lapgen/|general\.py$|generalt_nezetek\.py$)|^adat/(?:lapgen_(?!ismert_bukasok\.tsv$)|generalt_nezetek\.tsv$)'
+# a lapgen-tesztsor kapujának saját fájljai (F251): változásuk a tesztsort futtatja, a lapot nem generálja
+LAPGEN_KAPU_FAJLOK = ('eszkozok/lapgen_teszt_kapu.py', 'adat/lapgen_ismert_bukasok.tsv')
+_IMPORT_SOR = re.compile(r'^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w., ]+))', re.MULTILINE)
 
 
 def gyors_lepesek(fajlok):
@@ -340,15 +350,78 @@ def _bemenet_mintak(gyoker=ROOT):
     return mintak
 
 
+def lapgen_fuggosegek(gyoker=ROOT):
+    """F251 (ellenőr 1, 1.): a generátor (`eszkozok/lapgen/`, a tesztjeivel) által importált `eszkozok/` modulok útvonalai, tranzitívan
+    (set). Egy import akkor függőség, ha a neve első tagja `eszkozok/<név>.py` vagy `eszkozok/<név>/` csomag (ilyenkor a csomag minden
+    `.py`-ja); a függvényen belüli import is számít; a gép sora (`gepsor`) kimarad. Nem látja: a fájlútról vagy `importlib`-bel betöltött modult."""
+    esz = os.path.join(gyoker, 'eszkozok')
+
+    def py_fajlok(mappa):
+        for d, _, fs in os.walk(os.path.join(gyoker, mappa)):
+            if '__pycache__' in d:
+                continue
+            for f in fs:
+                if f.endswith('.py'):
+                    yield os.path.relpath(os.path.join(d, f), gyoker).replace('\\', '/')
+
+    def importalt(ut):
+        try:
+            with open(os.path.join(gyoker, ut), encoding='utf-8', errors='replace') as f:
+                forras = f.read()
+        except OSError:
+            return set()
+        nevek = set()
+        for m in _IMPORT_SOR.finditer(forras):
+            if m.group(1):
+                nevek.add(m.group(1).split('.')[0])
+            else:
+                for tag in m.group(2).split(','):
+                    tag = tag.strip().split(' ')[0]
+                    if tag:
+                        nevek.add(tag.split('.')[0])
+        ki = set()
+        for n in nevek:
+            if not n or n in ('lapgen', 'gepsor'):   # a gép sora (`gepsor`) a lapot és a tesztek eredményét nem változtatja
+                continue
+            if os.path.isfile(os.path.join(esz, n + '.py')):
+                ki.add('eszkozok/%s.py' % n)
+            elif os.path.isfile(os.path.join(esz, n, '__init__.py')):
+                ki.update(py_fajlok('eszkozok/' + n))
+        return ki
+
+    sor = list(py_fajlok('eszkozok/lapgen'))
+    latott, ki = set(sor), set()
+    while sor:
+        for f in importalt(sor.pop()):
+            if f not in latott:
+                latott.add(f)
+                ki.add(f)
+                sor.append(f)
+    return ki
+
+
+def lapgen_teszt_kell(fajlok, gyoker=ROOT):
+    """F251: fut-e a lapgen-tesztsor (a push előtti kapu 7. lépése): a lapot érintő diff, vagy a kapu saját fájljai."""
+    return lap_erintes(fajlok, gyoker)[0] or any(f.replace('\\', '/') in LAPGEN_KAPU_FAJLOK for f in fajlok)
+
+
 def lap_erintes(fajlok, gyoker=ROOT):
-    """(érintett-e a lap, ID-lista vagy None = minden lap). A generátor kódja és a közös bemenet minden lapot érint; a `motivumok/<ID>.md`
-    és az `<ID>`-s bemenet csak a sajátját. A jegyzék olvashatatlan: minden lap."""
+    """(érintett-e a lap, ID-lista vagy None = minden lap). A generátor kódja, az általa importált `eszkozok/` modul (`lapgen_fuggosegek`)
+    és a közös bemenet minden lapot érint; a `motivumok/<ID>.md` és az `<ID>`-s bemenet csak a sajátját. A jegyzék olvashatatlan: minden
+    lap."""
     mintak = _bemenet_mintak(gyoker)
     if mintak is None:
         return True, None
     idk, mind = set(), False
+    fuggo = None
     for f in fajlok:
         f = f.replace('\\', '/')
+        if f.startswith('eszkozok/') and f.endswith('.py') and not re.search(LAP_KOD, f):
+            if fuggo is None:
+                fuggo = lapgen_fuggosegek(gyoker)
+            if f in fuggo:
+                mind = True
+                continue
         if re.search(LAP_KOD, f):
             mind = True
             continue
@@ -791,6 +864,8 @@ def kapu(args):
     fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
     # F245: az ismert helyi bukások listája csak csökkenhet (új sor csak a main-en mért bukással; mindig fut, gyors)
     fut.lepes('F245 ismert helyi bukások listája (ismert_helyi_kapu.py --kapu)', [PY, 'eszkozok/ismert_helyi_kapu.py', '--kapu', '--alap', ag_alap])
+    # F251: a lapgen ismert bukásainak listája csak a main-en mért bukással bővülhet (mindig fut, gyors)
+    fut.lepes('F251 lapgen ismert bukások listája (lapgen_teszt_kapu.py --kapu)', [PY, 'eszkozok/lapgen_teszt_kapu.py', '--kapu', '--alap', ag_alap])
 
     # 2. E1
     rc, study = kihagyhato(L_E1, 'E1 szűrés (study_fajlok_szurese.py)',
@@ -860,6 +935,18 @@ def kapu(args):
     if any(f.replace('\\', '/').startswith('eszkozok/olvaso_szerver/merce/') for f in fajlok):
         print('FIGYELEM: az olvasói mérce fájljai változtak (eszkozok/olvaso_szerver/merce/): a PR leírása hivatkozzon a felhasználó '
               'jóváhagyására (F232 2.2).')
+
+    # 7. F251 (D48 2. kapu): a lapgen-tesztsorban nem lehet új bukás. Akkor fut, ha az ág a lapot érinti (a generátor kódja, tesztjei,
+    # importált moduljai vagy a lap bemenete: `lap_erintes`), vagy a kapu maga változott (`lapgen_teszt_kell`); az alapvonal az
+    # `adat/lapgen_ismert_bukasok.tsv`. A lapgen-futás (501 teszt, mérve kb. 18 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban
+    # áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában nem fut (a teljes kapu futtatja). A részleges módban is fut, zöld
+    # jegyzés nélkül (a saját feltétele a teljes alap..fej diff), tehát ott is minden futáskor.
+    if lapgen_teszt_kell(fajlok) and args.gyors:
+        print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
+    elif lapgen_teszt_kell(fajlok):
+        with lap_sor('F251 lapgen-tesztsor'):
+            fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
+                      [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
 
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad

@@ -276,6 +276,36 @@ def main():
     ellenoriz(P.lap_erintes(['naplok/KIADAS_HAMART-001_lektor.md', 'motivumok/TEREMT-001.md']) == (True, ['HAMART-001', 'TEREMT-001']),
               'gyors: két <ID>-s bemenet: két lap')
 
+    # F251 (ellenőr 1, 1. és 5.): a lapgen-tesztsor feltétele a generátor és tesztjei importált `eszkozok/` moduljait is látja (ideiglenes fa)
+    with tempfile.TemporaryDirectory(prefix='lapgen_fugg_') as td:
+        fa = {
+            'eszkozok/lapgen/__init__.py': '',
+            'eszkozok/lapgen/bemenet/gerinc.py': 'import os\nfrom szotari_glossza import x\nfrom lapgen import fo\n',
+            'eszkozok/lapgen/tesztek/teszt_a.py': 'class A:\n    def setUp(self):\n        import lexikon_general\n',
+            'eszkozok/lapgen/tesztek/futtat.py': 'import gepsor\n',
+            'eszkozok/szotari_glossza.py': 'import kiejtes, re\n',
+            'eszkozok/kiejtes.py': 'from csomag.al import y\n',
+            'eszkozok/lexikon_general.py': '',
+            'eszkozok/csomag/__init__.py': '', 'eszkozok/csomag/al.py': '',
+            'eszkozok/gepsor.py': '', 'eszkozok/fuggetlen.py': 'import szotari_glossza\n',
+            'adat/lapgen_bemenetek.tsv': 'kod\tutvonal\nB1\tadat/elofordulasok.tsv\n',
+        }
+        for ut, tart in fa.items():
+            os.makedirs(os.path.join(td, os.path.dirname(ut)), exist_ok=True)
+            with open(os.path.join(td, ut), 'w', encoding='utf-8') as f:
+                f.write(tart)
+        fugg = P.lapgen_fuggosegek(td)
+        ellenoriz(fugg == {'eszkozok/szotari_glossza.py', 'eszkozok/kiejtes.py', 'eszkozok/lexikon_general.py',
+                           'eszkozok/csomag/__init__.py', 'eszkozok/csomag/al.py'},
+                  'F251: a generátor és tesztjei importált moduljai tranzitívan, csomaggal; a futtató és a nem importált modul nem (%s)'
+                  % sorted(fugg))
+        ellenoriz(P.lap_erintes(['eszkozok/kiejtes.py'], td) == (True, None), 'F251: tranzitív függőség: minden lap')
+        ellenoriz(P.lapgen_teszt_kell(['eszkozok/lexikon_general.py'], td), 'F251: a teszt által importált modul: a tesztsor fut')
+        ellenoriz(not P.lapgen_teszt_kell(['eszkozok/fuggetlen.py', 'eszkozok/gepsor.py'], td), 'F251: nem függőség: a tesztsor nem fut')
+        ellenoriz(P.lap_erintes(['adat/lapgen_ismert_bukasok.tsv'], td) == (False, []) and P.lapgen_teszt_kell(
+            ['adat/lapgen_ismert_bukasok.tsv'], td), 'F251: az ismert lista: a tesztsor fut, a lap nem generálódik')
+        ellenoriz(P.lapgen_teszt_kell(['eszkozok\\lapgen_teszt_kapu.py'], td), 'F251: a kapu kódja (Windows-úttal is): a tesztsor fut')
+
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
     gyors_alap_teszt()
 
