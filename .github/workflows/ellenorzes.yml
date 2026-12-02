@@ -555,12 +555,13 @@ jobs:
           python eszkozok/ismert_helyi_kapu.py --kapu
           python eszkozok/teszt_ismert_helyi.py
 
-      # F251: a lapgen ismert bukasainak listaja (adat/lapgen_ismert_bukasok.tsv) csak a main-en mert bukassal bovulhet; a kapu es
+      # F251: (a jegyzet-leltar tesztje is itt fut) a lapgen ismert bukasainak listaja (adat/lapgen_ismert_bukasok.tsv) csak a main-en mert bukassal bovulhet; a kapu es
       # tesztje (a lapgen-tesztsor futasa csak helyi: push_elott.py, lapgen-erinto diffnel)
       - name: F251 -- lapgen ismert bukasok listaja
         run: |
           python eszkozok/lapgen_teszt_kapu.py --kapu
           python eszkozok/teszt_lapgen_teszt_kapu.py
+          python eszkozok/teszt_jegyzet_leltar.py
 
       - name: feladatok.py tesztek
         run: python eszkozok/teszt_feladatok.py

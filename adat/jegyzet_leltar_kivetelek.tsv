@@ -1,0 +1,18 @@
+fajl	ok
+local_2802426e-a365-4c30-b2ec-4f2fb563e48b/218c_meres_gy1/TEREMT-001_TUDOMANYOS_gy1.md	generált lap-pillanatkép (200 KB) az 1. gyökér méréséből; a mérés eredménye és a kódállapot (commitok) a naplok/218c_meres_gy1/JELENTES.md-ben, a négy kerülő mellette (naplok/218c_meres_gy1/kerulo_*.py), ezekkel a lap újraépíthető
+local_2802426e-a365-4c30-b2ec-4f2fb563e48b/218c_meres_gy1/TEREMT-001_TUDOMANYOS_kontroll.md	generált lap-pillanatkép (200 KB), a kontroll-építés (kerülő nélkül); a mérés eredménye a naplok/218c_meres_gy1/JELENTES.md-ben, a kódállapot ott
+local_535ed8af-3af2-4b58-a998-60b3647f28e2/ADATVAGYON_LEKERDEZESEK_STATIKUSAN_2026-12-01.md	azonos tartalommal a repóban: naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md (összevetve, 2026-12-01)
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/f243_kesz_diff_fej.txt	egy commit-hash (42 bájt), a f243_kesz_diff_dontesek.md bemenetének feje; a döntésfájl idézi
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/naplo.tsv	a külső átnézés batch-futásainak költség- és azonosítónaplója (11-25…11-30, 15 batch: batch-azonosító, modell, tokenszám); tartalmi lelet nincs benne, az egyes futások eredményei a saját feladatuk naplóiban (pl. naplok/f243_kesz_diff_dontesek.md)
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/leltar.txt	a jegyzet-leltár egy korábbi kimenete (gazda 11); a leltár ma az eszkozok/jegyzet_leltar.py-ból bármikor újra előáll
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/t_main.txt	nyers lapgen-tesztkimenet (800 KB, main 089a9ab7, célzott sor); a teljes alapvonal az adat/lapgen_ismert_bukasok.tsv-ben (F251)
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/t_main_f.txt	a t_main.txt bukáslistája; az F251 teljes alapvonala (adat/lapgen_ismert_bukasok.tsv) felváltja
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/218c_g11_t3.txt	nyers lapgen-tesztkimenet (790 KB, a gazda 11 ága); a kivonata a naplok/218c_g11_t3_kivonat.txt
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/218c_g11_t3f.txt	a 218c_g11_t3.txt bukáslistája; a kivonat (naplok/218c_g11_t3_kivonat.txt) tartalmazza
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/batchek.tsv	a külső átnézés batch-azonosítói és állapotai (17 futás, 11-25…11-30); tartalmi lelet nincs benne, az egyes futások eredményei a saját feladatuk naplóiban (pl. naplok/f243_kesz_diff_dontesek.md)
+local_d1d3a081-c224-49ec-bccd-8daac6efb3d4/jegyzet_leltar.py	a leltár-szkript korábbi vázlata (gazda 11); a végleges: eszkozok/jegyzet_leltar.py
+local_5140778b-1529-4b72-b4a8-b9b5a4c06e6c/KULSO_ATNEZES/f243_kesz_diff_batch_bWWPMzat/f243_kesz_diff_1.txt	az üres (válasz nélküli) batch-futás kimenete; a repóbeli naplok/f243_kesz_diff_1.txt a megismételt futásé, az üres futást a naplok/f243_kesz_diff_dontesek.md 6. sora rögzíti
+local_f8f7d3d3-34fe-4ebb-969e-b94f3e482696/FABLE_KERDES_GENERATOR_KAPUK_2026-11-30.md	a repóbeli naplok/FABLE_KERDES_GENERATOR_KAPUK_2026-11-30.md az újabb: két sorában a helyőrzőt névvel pontosították (DT‑F0a, N261); a jegyzetbeli a régebbi szövegállapot
+local_a7084142-0774-4d33-9f85-6158eb3f7cc1/F251_ellenor_1_2026-12-01.md	egy F251-ellenőri jelentés; a tartalma szó szerint a naplok/F251_jelentes.md „Független ellenőrzés” szakaszában áll (a definiálatlan helyőrzők U+2011-gyel)
+local_a7084142-0774-4d33-9f85-6158eb3f7cc1/F251_ellenor_2_2026-12-01.md	egy F251-ellenőri jelentés; a tartalma szó szerint a naplok/F251_jelentes.md „Független ellenőrzés” szakaszában áll (a definiálatlan helyőrzők U+2011-gyel)
+local_a7084142-0774-4d33-9f85-6158eb3f7cc1/F251_ellenor_3_2026-12-01.md	egy F251-ellenőri jelentés; a tartalma szó szerint a naplok/F251_jelentes.md „Független ellenőrzés” szakaszában áll (a definiálatlan helyőrzők U+2011-gyel)
