@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-02",
-   "commit": "5261cff2"
+   "commit": "a72fb815"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6258,6 +6258,16 @@
      "🟢"
     ],
     "sor": 949
+   },
+   {
+    "id": "DT1022",
+    "feladat": "Két gép: a munka elosztása a helyi gép és a VPS között (2026-12-02)",
+    "kerdes": "A VPS elkészült (#989), a gazda 15 rajta fut. Ki dönti el, melyik munka melyik gépen fut, és milyen szabály szerint? *(a VPS-en az egyben futó lapgen-tesztsor csúcsa 14,7 GB a 15-ből: `naplok/VPS_BEALLITAS_2026-12-02.md`)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 950
    }
   ],
   "javasolt": [],

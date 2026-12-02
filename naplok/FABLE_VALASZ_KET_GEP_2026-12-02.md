@@ -4,7 +4,7 @@
 
 ## 1. A legfontosabb javaslat
 
-A gépválasztás szabálya ne a pillanatnyi `free -h` legyen, hanem a munka fajtája és a már mért csúcsok. A VPS-en az egyben futó lapgen-tesztsor csúcsa 14,7 GB a 15-ből [I: `naplok/VPS_BEALLITAS_2026-12-02.md` 3.1], ezért a DT-F01 kérdésének „mellette szabad memória marad” állítása csak addig igaz, amíg a gazda tesztsora nem fut [I: `dontesek/uj/integrator-ket-gep.md`]. Az indításkor mért szabad memória nem mondja meg a 15 perccel későbbi csúcsot, tehát a „ha van hely, nem vársz” a helyi fagyást viheti át a VPS-re [K]. A két gép valódi nyeresége a két külön sor: gépenként egy nehéz futást fogyasztó session, így a gazda nem vár senkire [K]. A munkafajta szerinti alapértelmezés kód nélkül megadja ezt.
+A gépválasztás szabálya ne a pillanatnyi `free -h` legyen, hanem a munka fajtája és a már mért csúcsok. A VPS-en az egyben futó lapgen-tesztsor csúcsa 14,7 GB a 15-ből [I: `naplok/VPS_BEALLITAS_2026-12-02.md` 3.1], ezért a DT1022 kérdésének „mellette szabad memória marad” állítása csak addig igaz, amíg a gazda tesztsora nem fut [I: `dontesek/uj/integrator-ket-gep.md`]. Az indításkor mért szabad memória nem mondja meg a 15 perccel későbbi csúcsot, tehát a „ha van hely, nem vársz” a helyi fagyást viheti át a VPS-re [K]. A két gép valódi nyeresége a két külön sor: gépenként egy nehéz futást fogyasztó session, így a gazda nem vár senkire [K]. A munkafajta szerinti alapértelmezés kód nélkül megadja ezt.
 
 ## 2. A hat kérdés
 
@@ -21,7 +21,7 @@ A gépválasztás szabálya ne a pillanatnyi `free -h` legyen, hanem a munka faj
 
 ## 3. Javasolt szabályszöveg (a vázlat helyére)
 
-> - **Két gép** (DT-F01). A gépválasztás az integrátoré, munkafajta szerint: lapgent vagy teljes kaput futtató session a VPS-en indul; gépenként egyszerre legfeljebb egy ilyen session fut, a második a helyi gépre kerül, vagy a VPS-en minden nehéz futása `--hatul`. Nehéz futás nélküli session (dokumentum, felmérés, folyamat) a helyi gépen megy. Nehéz futás mindkét gépen csak a gép sorában indul; a VPS-en egyben futó lapgen-tesztsor (csúcs 14,7 GB a 15-ből) mellé sor nélkül semmi. A VPS-session lépéshatáronként pushol, átadója és döntésfájlja az ágon van (`naplok/`, `dontesek/uj/`); `scp` és repón kívüli jegyzet nincs. Ha a VPS 15 percig nem érhető el, a munka a pusholt fejről a helyi gépen folytatódik. A 2 szálas korlát (`IRANY.md`) változatlan. Tények: `CSAPDAK.md` „Két gép”.
+> - **Két gép** (DT1022). A gépválasztás az integrátoré, munkafajta szerint: lapgent vagy teljes kaput futtató session a VPS-en indul; gépenként egyszerre legfeljebb egy ilyen session fut, a második a helyi gépre kerül, vagy a VPS-en minden nehéz futása `--hatul`. Nehéz futás nélküli session (dokumentum, felmérés, folyamat) a helyi gépen megy. Nehéz futás mindkét gépen csak a gép sorában indul; a VPS-en egyben futó lapgen-tesztsor (csúcs 14,7 GB a 15-ből) mellé sor nélkül semmi. A VPS-session lépéshatáronként pushol, átadója és döntésfájlja az ágon van (`naplok/`, `dontesek/uj/`); `scp` és repón kívüli jegyzet nincs. Ha a VPS 15 percig nem érhető el, a munka a pusholt fejről a helyi gépen folytatódik. A 2 szálas korlát (`IRANY.md`) változatlan. Tények: `CSAPDAK.md` „Két gép”.
 
 A 15 perc az én becslésem, nem mért érték.
 

@@ -17,7 +17,7 @@
 - **CI:** GitHub Actions, gépfüggetlen; a merge az integrátoré.
 
 ## 3. Az integrátor vázlata (a mai ágon, 0f81a9ff)
-`MUNKAMENET.md` „Az integrátor munkarendje”, új pont: „**Két gép** (DT-F01). Munka a helyi gépen és a VPS-en fut; a gépválasztás az integrátoré. Indítás előtt mindkét gép szabad memóriáját és terhelését nézed (`free -h`, `uptime`), és oda teszed a munkát, ahol elfér: lapgen és teljes kapu elsősorban a VPS-re, a helyi gépen egyszerre legfeljebb egy nehéz futás. Ha a VPS-en van hely, nem vársz vele; a 2 szálas korlát (`IRANY.md`) változatlan.” Tények: `CSAPDAK.md` „Két gép”.
+`MUNKAMENET.md` „Az integrátor munkarendje”, új pont: „**Két gép** (DT1022). Munka a helyi gépen és a VPS-en fut; a gépválasztás az integrátoré. Indítás előtt mindkét gép szabad memóriáját és terhelését nézed (`free -h`, `uptime`), és oda teszed a munkát, ahol elfér: lapgen és teljes kapu elsősorban a VPS-re, a helyi gépen egyszerre legfeljebb egy nehéz futás. Ha a VPS-en van hely, nem vársz vele; a 2 szálas korlát (`IRANY.md`) változatlan.” Tények: `CSAPDAK.md` „Két gép”.
 
 ## 4. Kérdések
 1. Jó-e a vázlat elve (az integrátor gépet választ szabad erőforrás szerint), vagy legyen fix szereposztás (pl. minden munkasession a VPS-en, a helyi gépen csak az integrátor)? Mi a gépválasztás mérhető szabálya?
