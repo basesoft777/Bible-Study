@@ -318,3 +318,82 @@ Mellék-megjegyzések az ellenőrtől (nem eltérés): a jelentés F241.0 szakas
 Megjegyzés (nem ELTÉRÉS, a szerkesztőhöz az integrátoron át): a P1 jóváhagyott szövegében „többször hozza a szót” áll, a D50 indoka szerint a görög fordítás nem „hozza” a szót; a `visszhang_tanuk.tsv`-ben a Jeromos más műcímei angolul maradtak (pl. 17. sor).
 
 **Modell.** `claude-opus-5-5` (kért: Opus); az ellenőr `claude-fable-5-2`.
+
+## F241.Z13 — egy mennyiség egy helyen (2. gyökér): a tesztbukások, a visszaesés-kapu és a lezárás (2026-12-01)
+
+*scope=F241.Z13 | forras=`visszaeses_kapu.py <ID> --uj <lexikon2-lap>` és `olvasoi_kapu.py --reszletes` a három lapon (fej a852b2b9 kódjával generálva); `eszkozok/lapgen/tesztek/futtat.py`; `teszt_szerkezet` és `teszt_kesz_lap_hamart` a main-en (e0624ed1) is | ts=2026-12-01*
+
+**Mért lelet:** a visszaesés-kapu a három lapon (HAMART-001, ISTENTISZT-001, TEREMT-001) a gazda 12 lapjain 5 ponton bukott; a javítás után mindhárom **RENDBEN**: 3 pont kódjavítással megszűnt, 2 pont 4 elfogadási sorral (a döntés nevével és a régi → új számmal) áll. A 264 tesztből a 598ad308-on 20 bukott (17 a main-ről örökölt, 3 az ágról jött); ezen felül a `teszt_szerkezet` 3 tesztje az ágon bukott (a main-en zöld), ezek is javítva. A main-ről örökölt `teszt_kesz_lap_hamart.test_kolofon_datum` a main-en is bukik (nem a lapgené, nem javítva). A gazda 12 „263/263 zöld” futása célzott sor volt; a **teljes lapgen-tesztsor a 251f17f0-n: 510 teszt, 8 bukás (1 hiba, 7 bukás), mind main-ről örökölt** (ugyanez a 8 a main-en, 6988e642, és az alapon, 94c401e1, is bukik; mind a 8 az F251 `adat/lapgen_ismert_bukasok.tsv`-jében áll): `teszt_szotari_nave` ×2, `teszt_dontes.test_a_melleklet_szerkezete`, `teszt_kapcsolatok` ×2, `teszt_kapuk.test_gk_a11_a14_a15_b5_b8`, `teszt_regresszio.test_mindket_lapon_egyeznek`, `teszt_resek.test_a_vitatott_pont_bekezdese_utan`. Az F251 táblájának további sorait a Z13 rendezi (a gazda 12 javításai és a `teszt_kizart.Lap.test_a_kereszthivatkozasos_tabla_egyszer_all`); az F251 merge-e után ezek a sorok a Z13-ban kikerülnek a táblából.
+
+### A visszaesés-kapu öt pontja (a gazda 12 lapjain → most)
+
+| Pont | Lap, kategória | Régi → gazda 12 → most | Megoldás |
+|---|---|---|---|
+| 1. MEGHATAROZAS | HAMART BUKÁS | 0 → 1 → 0 | `olvasoi_kapu.ell_meghatarozas`: a sor eleji üres horgony (O115) a vizsgálat előtt lemarad; teszt: horgonnyal is mér, a hiányzó bekezdést továbbra is jelzi (`teszt_kesz_lap_hamart.test_meghatarozas_kapu`) |
+| 2. MINTA „jelölt” | HAMART BUKÁS | 0 → 1 → 0 | `s5.magyarazat`: „a külön jelölt sorok” → „a külön sorok” |
+| 3. LISTA_NEVELO | HAMART BUKÁS | 0 → 1 → 0 | 3. szakasz kizárt-tábla: n=1-nél a „Miért” cella a nem-csoportos `k3.miert.teljesseg[.halo]`; az önálló „Indok” cella mondatkezdő (`szoveg.mondatkezdo`); teszt n=1-re és n>1-re (`teszt_kizart.EgyVersesCsoport`, `Mondatkezdo`) |
+| 4. VISSZHANG V6 | HAMART BUKÁS | 0 → 2 → 2, elfogadva | a sáv a táblasorban máshol (oszlop, címke) nem látszik, csak a „Mit mutat” mondatban: a döntés szerint a szöveg marad, elfogadási sor („táblasoronkénti sávjellemzés; az ismétlés a táblában rejlik, D55 O100 után”) |
+| 5. ANGOL_SOR | HAMART 2 → 3, ISTENTISZT 1 → 3, TEREMT 1 → 2, elfogadva | — | mind műcím vagy forrásnév: jm.t15 Rövidítések (mindhárom lap), e2.ubs_magyarazat, Órigenész-műcím (ISTENTISZT); a HAMART Nave-altéma angol `title`-je a main lapon is így van (záró-lista: magyar fordítás vagy „angol eredeti” jelölés, DT991) |
+
+A visszaesés-kapu a gazda 12 két HAMART-számpárjára (O91, D55 O100) nem mér kategóriát, így elfogadási sor nem írható rá; a régi → új pár itt áll (lent). A 9. szakasz címkéjéből a „(a láncbeli jelentéssel)” kiesett (0 találat a lapon), ahogy a döntés feltétele kérte. Az ISTENTISZT 8 LISTA_NEVELO-találata (régi lap: 32) idézett Károli-formula és a 13. szakasz két mondata, nem e tétel hibája és nem visszaesés.
+
+### A tesztbukások besorolása
+
+Alap: a 598ad308-on 264 teszt, 20 bukás.
+
+| Bukás | Eredet | Rendezés |
+|---|---|---|
+| `teszt_kereszthiv` HAMART Minősítés (5,6,49,99) → (6,8,49,99) | ágról (O91, tartomány-átfedés) | elfogadva (integrátor), nem visszaesés |
+| `teszt_s9 test_hamart_lxx_alapvonal`: árar 39/47 → 40/48, adámá 87/89 → 188/197, chámász 22/52 → 26/56 (chattát 252/266 és a sávok változatlanok) | ágról (D55 O100) | elfogadva (integrátor) |
+| `teszt_szotari_karoli test_a_szamok_osszeadodnak` | ágról | a mai `s4.p14.hamis.cim` szövegéhez |
+| gk_a10, csupasz „(H0127)” | main-ről | valódi lapi hiba, javítva (`s4.p6.tars`, `.ures`, `.nincs` felső indexszel) |
+| gk_a12 (1Sám 3:26) | main-ről | nem hiba: a H0056 BDB-szócikkéből jön, a teszt jele elavult |
+| Arnyekmondat ×2, ElavultThayer ×2 | main-ről | a kód árnyék-konstansai, ill. a szintetikus elavult sor igazítva; a lap nem változott |
+| s9 Regresszio (bájt a régi laphoz) | main-ről | törölve (integrátor): a régi laphoz mért összevetés a visszaesés-kapué, a 9. szakaszt is lefedi |
+| elavult tesztsztring ×9 (gk10, s9 ×3, lxx, hn16, kolofon ×4) | main-ről | a mai sablontáblához igazítva |
+| `teszt_szerkezet` GK-08a ×2, GK-01 (a gazda 12 futásában nem szerepelt) | ágról (a main-en zöld) | javítva: `dataclasses.replace` névvel importálva (a main mintája), a 4.x pont horgonya `szoveg.osszetett_horgony`, a `DontesiUt.kerdesek` rés-azonosítója `KerdesRes` felsorolás; a `konfig.JM_SZOTARAK` két eleme névtábla-kulcs, nem megnyitott útvonal: kivétel a tesztben, indokkal |
+| `teszt_kesz_lap_hamart.test_kolofon_datum` | main-ről (a main-en is bukik) | nem a lapgen tétele; nem javítva, a záró-listára |
+
+### Talált hibák (a Z13-ban javítva)
+
+GK-A10 (csupasz Strong-szám), `s9.lxx.szokasos(.szocsalad)` (a jóváhagyott átírásból kimaradt sor), az egységes felülvizsgálat-jel („*(a magyar fordítás itt még nem végleges)*”), a visszaesés-kapu öt pontja, a `teszt_szerkezet` három bukása.
+
+### A külső átnézés (Sol) 10 pontja
+
+| # | Pont | Állapot |
+|---|---|---|
+| 1 | egy mennyiség, egy hely: modellteszt | `teszt_kereszthiv.EgyMennyiseg` (b896f71d) |
+| 2–3 | belső számítás-kettőzés | nem látható mennyiség, nem a Z13 tétele: a Z13 a lapon kétszer kimondott számot szünteti meg, a belső kettős számítás a lapon nem jelenik meg |
+| 4 | O27 | ecd08db1 |
+| 5 | O31 | ecd08db1 |
+| 6 | O71 (a görög 4.6 nem ismétli a hébert) | 4dca6a04, `teszt_lxx` |
+| 7 | 4.14 kulcsszólista kétszer | b896f71d (`s4.p14.kulcsszavak` elmarad) |
+| 8 | O41 | cf2db6bf |
+| 9 | O115 | 4dca6a04 |
+| 10 | O112 | 4dca6a04 |
+
+A commitok mind a fejben vannak (`merge-base --is-ancestor` ellenőrizve, gazda 12).
+
+### Integrátori döntések a Z13-ban (a szerkesztő végső átnézéséhez)
+
+Jogalap: a szerkesztő, 2026-11-30: „a jóváhagyottból jött hiba : te hagyod jóvá!”. Forrás: „szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával)”.
+
+| Döntés | Tartalom |
+|---|---|
+| O70 Jelmagyarázat | az A változat; „A szócikkben csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik.” |
+| Sol 7. (4.14) | az `s4.p14.kulcsszavak` bekezdés elmarad, a `s4.p14.modszer` marad |
+| 4.14 (A), (A1) | a bevezető két lelet-mondata elmarad; a `hamis.lelet` szám nélkül, a mögött-résszel marad; üres {mogott}-nál a mondat is elmarad; a törzs 0-t mondó címe elmarad, ha a bevezető „nincs” mondata kimondta |
+| O32 maradék | a „Következtetés:” címke elmarad (`s4.p14.kov`, `kov.rejtettel`, `kov.megbizhato`, `s6.min.olvasoi.nincs`) |
+| HAMART-számok | O91 (5 → 6 utalás, 6 → 8 saját hely) és D55 O100 (LXX-alapvonal) elfogadva, nem visszaesés |
+| GK-A10 | `s4.p6.tars`, `.ures`, `.nincs`: a Strong-szám felső indexben |
+| s9 bájt-teszt | törölve, a visszaesés-kapu méri |
+| `s9.lxx.szokasos(.szocsalad)` | „Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll [ez a szócsalád szerepel]; ez a szokásos fordítás, ezért önmagában nem lelet.” |
+| felülvizsgálat-jel | egységesen „*(a magyar fordítás itt még nem végleges)*” |
+| F250 után | `lapgen_terkep.py --ir` a merge után |
+| visszaesés-kapu 1–5. | a fenti tábla szerint |
+
+### Folyamatnyom
+
+Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy rövid ASCII `python - <<EOF`-ja; a gazda 12 egy ASCII-only `python - <<EOF`-ja (csak `print("ok")`, véletlen); a gazda 13 kettő: egy `print("ok")`-maradék és egy ASCII-forrású kivonatoló, amely a magyar kimenet kiírásán UnicodeEncodeError-ral megállt; utána fájlból futott (`kivonat.py`). Héber, görög vagy magyar szöveg inline nem futott.
+
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 9–13.
