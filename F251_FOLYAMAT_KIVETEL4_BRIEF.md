@@ -14,7 +14,7 @@ szerkeszto_szava: „menjen” / „mehet!” / „de ezeket a folyamatainba ép
 ad: a lapgen-tesztsorban új bukás megállítja a push-t (alapvonal: adat-lista); a gazda a kódot Explore alágenssel olvassa, a nehéz kör PR-ján a független ellenőr előtt `/code-review high` fut, a jelentésben gépileg mért szakasszal; a jegyzetmappákban maradt tartalmi fájlok a `naplok/`-ban; a leltár-szkript a cseréknél jelzi, ha valami kint maradt
 kovetkezo: három kis PR (1: tesztsor-kapu; 2: Explore + code-review a folyamatban; 3: jegyzetfájlok + leltár-szkript), mindegyiken /code-review high és független ellenőr, merge-kérés az integrátornak
 olvas: [IRANY.md, MUNKAMENET.md, eszkozok/ismert_helyi_kapu.py, eszkozok/push_elott.py, eszkozok/lapgen/tesztek/futtat.py, .claude/commands/kovetkezo.md, BRIEF_SABLON.md]
-ir: [eszkozok/lapgen_teszt_kapu.py, adat/lapgen_ismert_bukasok.tsv, adat/terv_lepesek.tsv, adat/SEMA.md, eszkozok/push_elott.py, eszkozok/ellenorzes/tesztek/test_lapgen_teszt_kapu.py, MUNKAMENET.md, .claude/commands/kovetkezo.md, BRIEF_SABLON.md, eszkozok/feladatok.py, eszkozok/jegyzet_leltar.py, naplok/, naplok/F251_jelentes.md]
+ir: [eszkozok/lapgen_teszt_kapu.py, eszkozok/teszt_lapgen_teszt_kapu.py, adat/lapgen_ismert_bukasok.tsv, adat/terv_lepesek.tsv, adat/SEMA.md, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, MUNKAMENET.md, CSAPDAK.md, .claude/commands/kovetkezo.md, BRIEF_SABLON.md, eszkozok/feladatok.py, eszkozok/teszt_feladatok.py, eszkozok/jegyzet_leltar.py, eszkozok/teszt_jegyzet_leltar.py, adat/jegyzet_leltar_kivetelek.tsv, naplok/, naplok/F251_jelentes.md]
 fugg: []
 ---
 

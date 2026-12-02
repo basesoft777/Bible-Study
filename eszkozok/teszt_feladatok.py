@@ -238,6 +238,57 @@ class FuggesTest(Alap):
         self.assertIn('FUGGES\t1\t3\tkezi', szoveg)
 
 
+class CodeReviewTest(Alap):
+    """F251: a nehéz kör jelentésében a független ellenőrzés előtt Code-review szakasz."""
+
+    def jelentes(self, szoveg, szam=251, ir='eszkozok/x.py'):
+        self.g.brief('F%d_X_BRIEF.md' % szam, brief_szoveg(szam, ir=[ir]))
+        os.makedirs(os.path.join(self.g.ut, 'naplok'), exist_ok=True)
+        with open(os.path.join(self.g.ut, 'naplok', 'F%d_jelentes.md' % szam), 'w', encoding='utf-8') as f:
+            f.write(szoveg)
+        b = [x for x in self.g.briefek() if x.szam == szam][0]
+        return F.code_review_hibak(b, self.g.ut)
+
+    def test_hianyzik(self):
+        self.assertTrue(self.jelentes('# F251\n\n## Független ellenőrzés — 1. ellenőrzés\nTISZTA\n'))
+
+    def test_megvan_elotte(self):
+        self.assertEqual(self.jelentes('# F251\n\n## Code-review (high)\n5 lelet, mind javítva\n\n'
+                                       '## Független ellenőrzés — 1. ellenőrzés\nTISZTA\n'), [])
+
+    def test_utana_nem_eleg(self):
+        self.assertTrue(self.jelentes('## Független ellenőrzés — 1. ellenőrzés\nTISZTA\n\n## Code-review\nx\n'))
+
+    def test_felkesz_jelentes_nem_bukik(self):
+        self.assertEqual(self.jelentes('# F251\n\nmenet\n'), [])
+
+    def test_fejminta_kotojel_nelkul_kisbetuvel(self):
+        self.assertEqual(self.jelentes('## code review (high)\nx\n\n## Független ellenőrzés — 1.\nTISZTA\n'), [])
+
+    def test_eszkalalt_konnyitett_szint_nem_merve(self):
+        # a szabály a levezetett szintre szól (MUNKAMENET „Az ellenőrzés lépései” 6.)
+        self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\nSZINT-ESZKALÁCIÓ: konnyitett → teljes\n',
+                                       szam=252, ir='naplok/x.md'), [])
+
+    def test_szot_csak_emlito_menetfej_nem_eleg(self):
+        self.assertTrue(self.jelentes('## (2) Explore és /code-review a folyamatban\nx\n\n'
+                                      '## Független ellenőrzés — 1.\nTISZTA\n'))
+
+    def test_eloutagos_fej(self):
+        self.assertEqual(self.jelentes('## (1) Code-review (high)\nx\n\n## Független ellenőrzés — 1.\nTISZTA\n'), [])
+
+    def test_regi_ellenor_fajl(self):
+        os.makedirs(os.path.join(self.g.ut, 'naplok'), exist_ok=True)
+        with open(os.path.join(self.g.ut, 'naplok', 'ELLENOR_F253_1.md'), 'w', encoding='utf-8') as f:
+            f.write('TISZTA\n')
+        self.assertTrue(self.jelentes('# F253\n\nmenet\n', szam=253))
+        self.assertEqual(self.jelentes('# F253\n\n## Code-review\nx\n', szam=253), [])
+
+    def test_regi_feladat_es_konnyitett_szint_nem_bukik(self):
+        self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\n', szam=250), [])
+        self.assertEqual(self.jelentes('## Független ellenőrzés — 1.\n', szam=252, ir='naplok/x.md'), [])
+
+
 class SzintTest(unittest.TestCase):
     """F188 T5: a kockázat szerinti ellenőrzési szint a `munka` és az `ir` mezőből."""
 

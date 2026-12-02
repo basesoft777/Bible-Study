@@ -543,6 +543,41 @@ def szerkeszto_szava_naplohibak(b, gyoker=REPO):
     return hibak
 
 
+# F251 (IRANY negyedik kivétel; a szerkesztő, 2026-12-01: „de ezeket a folyamatainba épitsük be”): a nehéz kör (`teljes` szint)
+# PR-ján a független ellenőr előtt `/code-review high` fut; a jelentésben a független ellenőrzés szakasza előtt egy
+# „Code-review” szakasz áll (a leletek sorsa: javítva / elvetve egy sor indokkal). A 251-es feladattól mért.
+CODE_REVIEW_KUSZOB = 251
+# A fej a „Code-review” szóval kezdődik (sorszám vagy „(1)” előtag megengedett); a szót csak említő menet-fej nem elég.
+CODE_REVIEW_FEJ = re.compile(r'^#{2,4} +(?:[\w.()]+ +)?code[- ]review\b', re.MULTILINE | re.IGNORECASE)
+FUGGETLEN_FEJ = re.compile(r'^#{2,4} .*Független ellenőrzés', re.MULTILINE)
+
+
+def code_review_hibak(b, gyoker=REPO):
+    """A levezetett `teljes` szintű, 251-es vagy újabb feladat jelentésében az első független ellenőrzés szakasza előtt
+    áll-e „Code-review” szakasz (F251). Csak akkor mér, ha már van független ellenőrzés (a jelentésben vagy régi
+    `naplok/ELLENOR_F<nn>*.md` fájlban); a félkész jelentés nem bukik. Nem méri: az eszkalált könnyített feladatot (a
+    szabály a levezetett szintre szól), és többrészes feladatnál (egy jelentés, több PR) csak az első ellenőrzést."""
+    if b.szam is None or b.szam < CODE_REVIEW_KUSZOB:
+        return []
+    jel = os.path.join(gyoker, 'naplok', 'F%d_jelentes.md' % b.szam)
+    szoveg = ''
+    if os.path.isfile(jel):
+        with open(jel, encoding='utf-8', errors='replace') as f:
+            szoveg = f.read()
+    if ellenorzesi_szint(b)[0] != 'teljes':
+        return []
+    cr = CODE_REVIEW_FEJ.search(szoveg)
+    fe = FUGGETLEN_FEJ.search(szoveg)
+    if fe:
+        if cr and cr.start() < fe.start():
+            return []
+    elif not glob.glob(os.path.join(gyoker, 'naplok', 'ELLENOR_F%d*.md' % b.szam)) or cr:
+        return []
+    return ['a jelentés (naplok/F%d_jelentes.md): a nehéz kör (`teljes` szint) független ellenőrzése előtt „Code-review” szakasz '
+            'kell (`/code-review high` a PR-on, minden lelet javítva vagy egy sor indokkal elvetve; MUNKAMENET „Az ellenőrzés '
+            'lépései” 6.)' % b.szam]
+
+
 def ellenoriz(briefek, gyoker=REPO):
     """Hibak listaja: (fajl, uzenet)."""
     hibak = []
@@ -603,6 +638,8 @@ def ellenoriz(briefek, gyoker=REPO):
         if fej.get('szerkeszto_szava'):
             for uzenet in szerkeszto_szava_naplohibak(b, gyoker):
                 hibak.append((b.fajl, uzenet))
+        for uzenet in code_review_hibak(b, gyoker):
+            hibak.append((b.fajl, uzenet))
         for azon in fej.get('lezar', []):
             if not LEZAR_AZON.match(azon):
                 hibak.append((b.fajl, 'lezar: N-tétel azonosítók (`N12` vagy `N-F219a`), kapott: %r' % azon))
