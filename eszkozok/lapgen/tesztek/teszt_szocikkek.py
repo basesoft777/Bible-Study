@@ -5,6 +5,7 @@ egy mércéje, a nagy bemenetek naplózása, a regresszió részleges módja.
 """
 import sys
 import dataclasses
+import re
 import unittest
 
 import kozos
@@ -258,7 +259,7 @@ class MasikNyelv(unittest.TestCase):
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
             self.assertFalse([s for s in sorok if 'még nincs' in s and 'glossza' in s], azonosito)
             jegyzet = [s for s in sorok if s.startswith('*A szavak és sorrendjük a Strong-féle bővített szólistát követik')]
-            self.assertEqual(len(jegyzet), 2, azonosito)
+            self.assertEqual(len(jegyzet), 1, azonosito)   # egy hely: csak az első SECE-tábla alatt (Z13)
             self.assertTrue(all('görögül a lexikon fordítástáblája' in s for s in jegyzet))
             self.assertIn('B14', {o.b_id for o in eredmeny.naplo})
             self.assertIn('B15', {o.b_id for o in eredmeny.naplo})
@@ -329,10 +330,11 @@ class NyelviHatterGorog(unittest.TestCase):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
             gorog = next(i for i, s in enumerate(sorok) if s.startswith(('### Görög szavak', '### Görög szó')))
-            cimek = [i for i, s in enumerate(sorok) if s.startswith('#### 4.8.')]
-            self.assertEqual(len(cimek), 2, azonosito)   # a görög és a héber nyelvrészben
+            # a pont száma a lapon álló pontok szerint folytonos (Z13 O70): a címet a neve azonosítja
+            cimek = [i for i, s in enumerate(sorok) if re.match(r'#### 4\.\d+\. Nyelvi háttér$', s)]
+            self.assertTrue(cimek, azonosito)
             eleje = next(i for i in cimek if i > gorog)
-            pont = sorok[eleje:sorok.index('#### 4.9. Versenkénti jelentés', eleje)]
+            pont = sorok[eleje:next(i for i in range(eleje + 1, len(sorok)) if sorok[i].startswith('#### '))]
             self.assertTrue(any(mondat in s for s in pont), azonosito)
             self.assertFalse([s for s in pont if 'LSJ_teljes' in s or 'Middle voice' in s or 'G2564' in s
                               or 'nem ad adatot' in s or 'alapigére utal' in s or 'laphoz' in s])

@@ -4,6 +4,7 @@ A HAMART-001 mai lapjának 5. szakasza 48 vers; az ítéletek és az összesít�
 `_lxx_ujraminosit` eredményével egyeznek (egyező 7, szócsalád 6, eltérő 1, nincs újszövetségi pár 20, a megfelelő
 nincs megállapítva 13, versszámozás miatt nem párosítva 1).
 """
+import re
 import unittest
 
 import kozos
@@ -80,12 +81,15 @@ class ALapon(unittest.TestCase):
         from lapgen import fo, konfig
         sorok = [s.szoveg for s in kozos.lap_keszit('ISTENTISZT-001').nezetek[
             konfig.NEZET_TUDOMANYOS]]
-        self.assertIn('| Zsolt 116:17 | Zsolt(LXX) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő a görögben (LXX-minusz) '
-                      '| LXX-minusz |', sorok)
+        # s5.lxx.elter, s5.gorog.minusz, s5.itelet.minusz, s5.osszesites (a mai sablontábla)
+        self.assertIn('| Zsolt 116:17 | Zsolt (Septuaginta) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő szó a görög '
+                      'fordításban | nincs megfelelő szó a görög fordításban |', sorok)
         # N196 (b), szerkesztői döntés (2026-11-23): az 1Kir 18:24 a több lemmás társítás részenkénti szűrésével egyező
-        self.assertIn('*Összesítés: egyező=13, ugyanaz a szócsalád=2, eltérő=0, nincs újszövetségi pár=0, LXX-minusz=1, '
-                      'a megfelelő nincs megállapítva=0, versszámozás miatt nem párosítva=0.*', sorok)
-        self.assertEqual(sum(1 for s in sorok if s == '#### 4.6. LXX-híd'), 2)
+        self.assertIn('*Összesen: 13 egyező, 2 azonos szócsaládba tartozó, 0 eltérő, 0 újszövetségi pár nélküli és 1 '
+                      'görög megfelelő nélküli eset; 0 esetben a megfelelő nincs megállapítva, 0 esetben a versszámozás '
+                      'miatt nincs párosítás.*', sorok)
+        # egy hely (Z13 O71): héber LXX-híd mellett a görög 4.6 elmarad; a pont száma a lapon folytonos (O70)
+        self.assertEqual(sum(1 for s in sorok if re.match(r'#### 4\.\d+\. LXX-híd$', s)), 1)
 
 
 class Gk04(unittest.TestCase):
@@ -134,15 +138,6 @@ class Kuszobok(unittest.TestCase):
         self.assertIs(LX.hid_fok(_sz(szocsalad=reszleges, eltero=n - reszleges)), LX.HidFok.RESZLEGES)
         self.assertIs(LX.hid_fok(_sz(szocsalad=reszleges - 1, eltero=n - reszleges + 1)), LX.HidFok.GYENGE)
 
-    def test_szavankenti_kovetkeztetes_a_konfig_kuszobeivel(self):
-        from lapgen import konfig
-        n = konfig.LXX_SZO_MIN
-        a = -(-konfig.LXX_SZO_ARANY * n // 1)   # felfelé kerekítve: a küszöböt épp elérő szám
-        self.assertTrue(LX.szo_kovetkeztetes(_sz(egyezo=int(a), eltero=n - int(a)), True))
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=int(a), eltero=n - int(a)), False))      # pár nélkül nincs
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=n - 1), True))                          # kevés vers
-        self.assertFalse(LX.szo_kovetkeztetes(_sz(egyezo=int(a) - 1, eltero=n - int(a) + 1), True))
-
     def test_a_fokozatok_kulonboznek(self):
         """A célzott újraellenőrzés U1 tétele: az enum tagjai nem egyenlők egymással (nincs dataclass-dekorátor)."""
         self.assertNotEqual(LX.HidFok.EROS, LX.HidFok.GYENGE)
@@ -150,6 +145,21 @@ class Kuszobok(unittest.TestCase):
 
     def test_a_hamart_lap_foka(self):
         self.assertIs(modell('HAMART-001').fok, LX.HidFok.EROS)   # 13/14 a párral bíró versekben
+
+
+class Szavankent(unittest.TestCase):
+    """A 4.6 szavankénti mondatai (Z13 O71; code-review, gazda 14): egy szónál elmaradnak, több szónál állnak, akkor is,
+    ha legfeljebb egy szónak van újszövetségi párja (a pár nélküli szavak bontása nem eshet ki)."""
+
+    def test_a_szavak_szama_dont_nem_a_parok(self):
+        from lapgen.megjelenites.md import lxx as MD
+        def m(van_par):
+            return LX.SzoMondat(None, _sz(egyezo=1), van_par)
+        self.assertFalse(MD.szavankent_all(()))
+        self.assertFalse(MD.szavankent_all((m(True),)))
+        self.assertTrue(MD.szavankent_all((m(True), m(False), m(False))))   # egy pár, két pár nélküli szó
+        self.assertTrue(MD.szavankent_all((m(False), m(False))))
+        self.assertTrue(MD.szavankent_all((m(True), m(True))))
 
 
 class NemaAgak(unittest.TestCase):

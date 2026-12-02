@@ -118,13 +118,14 @@ def _szonev(kiejtes, strong):
 
 def _ok_cella(ok, cella_alakok):
     """A táblacella eleji alak: névelővel kezdődő címkénél a névtábla `ok_cella` sora (lista- és táblaelem nem
-    kezdődik névelővel, a régi `nevelo_le` szabálya), különben a címke maga."""
-    if ok.cimke.ertek.startswith(_NEVELOK):
-        alak = cella_alakok.get(ok.cimke.ertek)
-        if alak is None:
-            raise bemenet.BemenetHiba('a névtáblában nincs `ok_cella` sor ehhez az elutasítási okhoz: %s'
-                                      % ok.cimke.ertek)
+    kezdődik névelővel, a régi `nevelo_le` szabálya). Ha a névtáblában van sor, a cellakezdő alak mindig onnan jön
+    (Z13 O48, D55 9.); névelő nélküli címkénél sor híján a címke maga."""
+    alak = cella_alakok.get(ok.cimke.ertek)
+    if alak is not None:
         return proza(alak)
+    if ok.cimke.ertek.startswith(_NEVELOK):
+        raise bemenet.BemenetHiba('a névtáblában nincs `ok_cella` sor ehhez az elutasítási okhoz: %s'
+                                  % ok.cimke.ertek)
     return proza(ok.cimke)
 
 

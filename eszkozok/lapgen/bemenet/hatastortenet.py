@@ -358,28 +358,17 @@ def b73_peshitta(b):
 # --- az LXX-alapvonal (B08, B35, B36) ---------------------------------------------------------------------------
 
 
-_GLOSSZA_SZO_RX = re.compile(r'[a-z]+')
-
-
-def _glossza_tovek(glosszak):
-    return {w[:konfig.GLOSSZA_TO_HOSSZ] for g in glosszak for w in _GLOSSZA_SZO_RX.findall(g.lower())
-            if len(w) >= konfig.GLOSSZA_TO_HOSSZ and w not in konfig.GLOSSZA_STOP}
-
-
 def lxx_alapvonal(b, heber, csalad, lanc_versek):
     """(arány, versszám) a régi `lxx_alapvonal` szerint: a héber szó láncon kívüli ószövetségi verseinek hány részében
-    áll a görög versben a szócsalád valamely lemmája (versszintű együtt-előfordulás, B36). Csak a láncbeli jelentés
-    előfordulásai számítanak: a vers TAHOT-tükörfordítása a láncversekével közös szótövet hordoz. (None, 0): nincs
-    láncon kívüli vers."""
+    áll a görög versben a szócsalád valamely lemmája (versszintű együtt-előfordulás, B36). A halmaz a versmodell minden
+    láncon kívüli verse, jelentésszűrő nélkül, ugyanaz, amelyből az 5. szakasz számol (Z13, O100; F241 D55: az angol
+    tőből számolt szűrő elmarad). (None, 0): nincs láncon kívüli vers."""
     versek = szotari_be.b36_lxx_parok(b).versek(heber)
     if not versek:
         return None, 0
     lemma = szotari_be.lxx_lemmak(b)
-    tg = szavak_be.b08_tahot(b).glosszak(heber.kod)
     lanc = {v.kod for v in lanc_versek}
-    lanc_tovek = _glossza_tovek(g for v in lanc for g in tg.get(v, ()))
-    kivul = [gs for v, gs in versek.items() if v not in lanc
-             and (not lanc_tovek or _glossza_tovek(tg.get(v, ())) & lanc_tovek)]
+    kivul = [gs for v, gs in versek.items() if v not in lanc]
     if not kivul:
         return None, 0
     van = sum(1 for gs in kivul if any(szavak_be.gorog_alak_tovek(lemma[g]) & csalad for g in gs if lemma.get(g)))

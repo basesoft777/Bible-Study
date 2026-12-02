@@ -95,36 +95,50 @@ def _kiesett(iro, ny, szakasz, modell, keret):
     if v.nyitva:
         iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva), ny.s('jel.nincs')))
     iro.ures()
-    if v.nyitva:
-        _bekezdes(iro, ny.s('d13.osszeadas.nyitva', bent=v.bent, csoport=v.csoport, egyen=v.egyen, nyitva=v.nyitva,
-                            osszes=v.osszes))
+    # Az összeadó mondat (d13.osszeadas) elmaradt: a tábla sorai ugyanazt adják, a döntésre váró sor is (Z13 O20).
+    # Okonként egy blokk, a fejlécben a csoportos és az egyenkénti bontással; az ok leírása csak a 3. szakasz
+    # táblájában áll, itt a szám, a példák és a melléklet horgonya (Z13 O25, O48; D55 3., 9.).
+    blokkok = _ok_blokkok(v)
+    for nev, cs, e in blokkok:
+        iro.sor(ny.s('d13.ok.blokk', ok=nev, fej=_ok_fej(ny, cs, e),
+                     torzs=_csoport_torzs(ny, cs, keret) + _egyen_torzs(ny, e, keret)))
+    if blokkok:
+        iro.ures()
+
+
+def _ok_blokkok(v):
+    """[(ok, csoportos OkCsoport vagy None, egyenkénti OkCsoport vagy None)], az összes versszám szerint csökkenő
+    sorrendben (egyezésnél a csoportos rend)."""
+    egyen = {ok.ok: ok for ok in v.egyen_okok}
+    ki = [(ok.ok, ok, egyen.pop(ok.ok, None)) for ok in v.csoport_okok]
+    ki += [(ok.ok, None, ok) for ok in v.egyen_okok if ok.ok in egyen]
+    return sorted(ki, key=lambda x: -sum(o.versszam for o in x[1:] if o is not None))
+
+
+def _ok_fej(ny, cs, e):
+    if cs is not None and e is not None:
+        return ny.s('d13.ok.fej', n=cs.versszam + e.versszam, cs=cs.versszam, e=e.versszam)
+    if cs is not None:
+        return ny.s('d13.ok.fej.csoport', n=cs.versszam)
+    return ny.s('d13.ok.fej.egyen', n=e.versszam)
+
+
+def _csoport_torzs(ny, ok, keret):
+    if ok is None:
+        return ()
+    horgony = _melleklet_horgony(ny, ok)
+    if ok.versszam == 1:
+        melleklet = ny.s('d13.melleklet.egy', motivum=keret.motivum, horgony=horgony)
     else:
-        _bekezdes(iro, ny.s('d13.osszeadas', bent=v.bent, csoport=v.csoport, egyen=v.egyen, osszes=v.osszes,
-                            nyitva=v.nyitva))
-    if v.csoport_okok:
-        iro.cimsor(4, ny.s('kz.cim.csoport'))
-        iro.ures()
-        for ok in v.csoport_okok:
-            horgony = _melleklet_horgony(ny, ok)
-            if ok.versszam == 1:
-                melleklet = ny.s('d13.melleklet.egy', motivum=keret.motivum, horgony=horgony)
-            else:
-                melleklet = ny.s('d13.melleklet.mind', n=ok.versszam, motivum=keret.motivum, horgony=horgony)
-            peldak = tuple(ny.s('d13.pelda', hely=p.igehely, szoveg=p.szoveg) for p in ok.peldak)
-            if peldak:
-                iro.sor(ny.s('d13.csoport.blokk', ok=ok.ok, n=ok.versszam, leiras=ok.leiras,
-                             peldak=ny.s('d13.peldak', peldak=peldak), melleklet=melleklet))
-            else:
-                iro.sor(ny.s('d13.csoport.blokk.pelda_nelkul', ok=ok.ok, n=ok.versszam, leiras=ok.leiras,
-                             melleklet=melleklet))
-        iro.ures()
-    if v.egyen_okok:
-        iro.cimsor(4, ny.s('kz.cim.egyen'))
-        iro.ures()
-        for ok in v.egyen_okok:
-            iro.sor(ny.s('d13.egyen.blokk', ok=ok.ok, n=ok.versszam, leiras=ok.leiras, versek=ok.versek,
-                         motivum=keret.motivum, horgony=_melleklet_horgony(ny, ok)))
-        iro.ures()
+        melleklet = ny.s('d13.melleklet.mind', n=ok.versszam, motivum=keret.motivum, horgony=horgony)
+    peldak = tuple(ny.s('d13.pelda', hely=p.igehely, szoveg=p.szoveg) for p in ok.peldak)
+    return ((ny.s('d13.peldak', peldak=peldak),) if peldak else ()) + (melleklet,)
+
+
+def _egyen_torzs(ny, ok, keret):
+    if ok is None:
+        return ()
+    return (ny.s('d13.egyen.torzs', versek=ok.versek, motivum=keret.motivum, horgony=_melleklet_horgony(ny, ok)),)
 
 
 def _csoport_nev(ny, csoport):
@@ -177,8 +191,8 @@ def _hatar(iro, ny, szakasz, modell, keret):
             ny.s('d15.hatareset', hely=h.igehely, horgony=h.horgony, megb=ny.nev('megbizhatosag', h.megbizhatosag))
             for h in modell.hataresetek)))
     if modell.kerdesek:
-        for kerdes in modell.kerdesek:
-            iro.sor(ny.s('d15.kerdes', kerdes=kerdes))
+        for res, kerdes in modell.kerdesek:   # csak a cím és a horgony; az első mondat a 10./11. szakaszé (Z13 O31)
+            iro.sor(ny.s('d15.kerdes', kerdes=kerdes, horgony=K.szakasz_horgony(keret, res.value)))
         iro.ures()
         _bekezdes(iro, ny.s('d15.kifejtes', e_szam=keret.rend.sorszam(ERTELMEZES),
                             e_cim=ny.s(keret.rend.cim_kulcs(ERTELMEZES)), m_szam=keret.rend.sorszam(MODSZERTAN),

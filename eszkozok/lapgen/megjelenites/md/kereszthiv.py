@@ -83,6 +83,9 @@ def miert(ny, a):
     végleges alakjában)."""
     if a.fajta is AjanlasFajta.TSK_ALACSONY:
         return ny.s('s6.miert.tsk.alacsony')
+    if a.fajta is AjanlasFajta.NAPLO:
+        # a 3. szakasz ugyanazon helyének cellaszövege (O55: egy predikátum, egy szöveg)
+        return ny.s('k3.miert.naplo')
     if a.fajta in _KAROLI_MIERT:
         helyrol, hely_nelkul = _KAROLI_MIERT[a.fajta]
         return ny.s(helyrol, hely=a.forrasok[0]) if a.forrasok else ny.s(hely_nelkul)

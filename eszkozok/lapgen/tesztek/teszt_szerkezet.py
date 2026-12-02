@@ -18,6 +18,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 _UTVONAL_RX = re.compile(r'(?:^|[^A-Za-z_])(adat|konkordancia|naplok|motivumok|lexikon|tematikus_lezart|sablonok|'
                          r'motivumlog|genezis|ujszovetseg|melyelemzesek)/')
 UTVONAL_KIVETEL = {
+    # a Jelmagyarázat rövidítésfeloldásának névtábla-kulcsa (`irod_szotar`), nem megnyitott útvonal (F241 D54, O12)
+    'konfig.py': {'konkordancia/TBESH.txt', 'konkordancia/TBESG.txt'},
     'bemenet/jegyzek.py': {'adat/lapgen_bemenetek.tsv'},
     'regresszio.py': {'adat/kapu_modok.tsv', 'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
                       # a 8.2/1 független számlálói (S9b): a regresszió a táblákat szándékosan a generátor

@@ -18,6 +18,7 @@ from lapgen.bemenet import kapcsolat as kapcsolat_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.ertekek import (KapcsolatBiztossag, KapcsolatSzerkezet, KapcsolatTipus, Megbizhatosag,
                             MotivumKapcsolatTipus)
+from lapgen.szamitas import kereszthiv as sz_kereszthiv
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Igehely, Kulcs, Lathato, MotivumId, Proveniencia, prov, prov_fuz, proza
 
@@ -68,6 +69,7 @@ class KapcsolatSzakasz:
     fo_tipus: Optional[KapcsolatTipus]
     biztossag: Optional[KapcsolatBiztossag]
     alatamasztas: Alatamasztas
+    kereszthiv_parok: int = 0   # üres táblánál: a 6. szakasz hány utalással köt össze motívumhelyeket (Z13, O94)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -168,7 +170,8 @@ def szamit(korny):
         tipusok=tipusok, magas=magas, kozepes=kozepes, alacsony=alacsony,
         szerkezet=_szerkezet(n, tipusok) if n else None, fo_tipus=tipusok[0][0] if n else None,
         biztossag=_biztossag(n, magas, kozepes) if n else None,
-        alatamasztas=_alatamasztas(b, kapcsolatok))
+        alatamasztas=_alatamasztas(b, kapcsolatok),
+        kereszthiv_parok=0 if n else len(sz_kereszthiv.osszekotott_parok(b, korny.motivum)))
 
 
 def kapu(m):

@@ -44,8 +44,7 @@ def hid_bekezdes(ny, m):
     if tobbi:
         mondatok.append(ny.s('s5.hid.tobbi', elemek=tobbi))
     if par_n:
-        mondatok.append(ny.s('s5.hid.kov', szamnev=szamnev(ny, len(nevek)),
-                             jelzo=jelzo(ny, m.fok), a=sz.egyezo + sz.szocsalad, b=par_n))
+        mondatok.append(ny.s('s5.hid.kov', jelzo=jelzo(ny, m.fok)))   # a számok a fenti mondatokban (Z13 O32)
     return ny.s('s5.hid', mondatok=tuple(mondatok))
 
 
@@ -138,10 +137,7 @@ def _szo_mondat(ny, mondat, szo_nagy):
         return (ny.s('s4.p6.szo.nincs_par', nev=nev, n=n, reszek=reszek) if reszek
                 else ny.s('s4.p6.szo.nincs_par.ures', nev=nev, n=n))
     reszek = tuple(ny.s(k, n=getattr(sz, m)) for k, m in _RESZ_PAR if getattr(sz, m))
-    lelet = ny.s('s4.p6.szo', nev=nev, n=n, reszek=reszek) if reszek else ny.s('s4.p6.szo.ures', nev=nev, n=n)
-    if mondat.kovetkeztetes:
-        return ny.s('s4.p6.szo.kovetkeztetes', lelet=lelet, a=sz.egyezo + sz.szocsalad, n=n)
-    return lelet
+    return ny.s('s4.p6.szo', nev=nev, n=n, reszek=reszek) if reszek else ny.s('s4.p6.szo.ures', nev=nev, n=n)
 
 
 def _tars_elem(ny, elem):
@@ -152,6 +148,13 @@ def _tars_elem(ny, elem):
     else:
         hiv = ny.s('s5.strong', kiejtes=elem.szo.kiejtes, strong=elem.szo.strong, glossza=elem.glossza)
     return ny.s('s4.p6.tars.elem', lemma=elem.szo.alak, hiv=hiv, n=elem.versek)
+
+
+def szavankent_all(mondatok):
+    """Állnak-e a 4.6 szavankénti mondatai: csak több szónál adnak újat, egy szónál a rövid mondatot ismételnék
+    (Z13 O71). A szavak számától függ, nem a párosított szavakétól: a pár nélküli szavak mondata (a görög fordítás
+    szavankénti bontása) akkor is áll, ha csak egy szónak van párja (code-review, gazda 14)."""
+    return len(mondatok) > 1
 
 
 def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
@@ -170,8 +173,9 @@ def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
                      if sz.szocsalad else ny.s('s4.p6.gorog.csalad_nelkul', szavak=szavak, n=sz.osszes(),
                                                 e=sz.egyezo))
         return
-    for mondat in hid_modell.mondatok:
-        bekezdes(iro, _szo_mondat(ny, mondat, szo_nagy))
+    if szavankent_all(hid_modell.mondatok):
+        for mondat in hid_modell.mondatok:
+            bekezdes(iro, _szo_mondat(ny, mondat, szo_nagy))
     bekezdes(iro, ny.s('s4.p6.tars.bevezeto'))
     for t in hid_modell.tarslistak:
         szo = szo_iras(ny, t.szo)

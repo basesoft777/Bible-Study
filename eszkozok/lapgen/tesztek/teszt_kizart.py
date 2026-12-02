@@ -148,6 +148,65 @@ class Jeloles(unittest.TestCase):
             vizsgalt_be._jeloles(b, 'scan: H7843 Piél-alakok', 'scan: H7843 Piél-alakok', None, 'Ter 1:1')
 
 
+class EgyVersesCsoport(unittest.TestCase):
+    """Z13, O53 (az integrátor, 2026-12-01, a visszaesés-kapu 3. pontja): n=1-nél a „Miért” cella a nem-csoportos
+    alak (nincs „kizárt 1 versből itt csak az első”), az önállóan álló „Indok” cella nagybetűvel kezdődik; n>1-nél
+    a csoportos alak marad."""
+
+    def _miert(self, j):
+        from lapgen.megjelenites.md import kizart as md_kizart
+        from lapgen.szoveg import kiiras
+        b = bemenet.Bemenet(kozos.GYOKER)
+        return kiiras(md_kizart.miert(bemenet.nyelv(b), j)).szoveg
+
+    def _sorok(self):
+        b = bemenet.Bemenet(kozos.GYOKER)
+        return [s for azonosito in MINTALAPOK for s in vizsgalt_be.vizsgalt_sorok(b, MotivumId(azonosito))
+                if s.jeloles.fajta is JelolesFajta.TELJESSEG and s.jeloles.csoport_versszam is not None]
+
+    def test_miert_n1_es_n_tobb(self):
+        sorok = self._sorok()
+        egy = [s for s in sorok if s.jeloles.csoport_versszam == 1]
+        tobb = [s for s in sorok if s.jeloles.csoport_versszam > 1]
+        self.assertTrue(egy and tobb, (len(egy), len(tobb)))
+        for s in egy:
+            szoveg = self._miert(s.jeloles)
+            self.assertNotIn('kizárt 1 versből', szoveg, s.igehely.kod)
+            self.assertNotIn('csak az első', szoveg, s.igehely.kod)
+        for s in tobb:
+            self.assertIn('kizárt %d versből itt csak az első' % s.jeloles.csoport_versszam,
+                          self._miert(s.jeloles), s.igehely.kod)
+
+    def test_hamart_2moz_21_27_sora(self):
+        """A HAMART egyverses csoportja (2Móz 21:27): nem-csoportos Miért, nagybetűs Indok."""
+        sor = [l for l, _ in _szakasz('HAMART-001') if l.startswith('| 2Móz 21:27 |')]
+        self.assertEqual(len(sor), 1, sor)
+        cellak = [c.strip() for c in sor[0].strip('|').split('|')]
+        self.assertEqual(cellak[1], 'Motívum szavainak teljes bibliai keresése')
+        self.assertTrue(cellak[2][:1].isupper(), cellak[2][:40])
+
+    def test_az_indok_cellak_nagybetuvel(self):
+        """A 3. szakasz tábláiban egy „Indok” cella sem kezdődik kisbetűvel (mintalapok)."""
+        for azonosito in MINTALAPOK:
+            for l, _ in _szakasz(azonosito):
+                if not l.startswith('| ') or l.startswith('|--') or l.startswith('| Igehely'):
+                    continue
+                cellak = [c.strip() for c in l.strip().strip('|').split('|')]
+                if len(cellak) == 3 and cellak[2]:
+                    eleje = cellak[2].lstrip('*_')
+                    self.assertFalse(eleje[:1].islower(), (azonosito, l[:80]))
+
+
+class Mondatkezdo(unittest.TestCase):
+    def test_csak_az_elso_betu(self):
+        from lapgen.szoveg import SablonSor, kiiras, mondatkezdo, sablon
+        sor = SablonSor('x.proba', '*a szó* és {n} vers', 'n:szam')
+        ki = kiiras(mondatkezdo(sablon(sor, n=3)))
+        self.assertEqual(ki.szoveg, '*A szó* és 3 vers')
+        sor2 = SablonSor('x.proba2', '3 vers, a szó', '-')
+        self.assertEqual(kiiras(mondatkezdo(sablon(sor2))).szoveg, '3 vers, a szó')
+
+
 class Lap(unittest.TestCase):
     def test_ism_a_3_szakasz_utal_nem_ismetel(self):
         """DT872: a „3. Kizárt és vizsgált helyek” szakasz végi „Negatív kritérium” bekezdése helyett utalás áll a
@@ -167,7 +226,7 @@ class Lap(unittest.TestCase):
             sorok = _szakasz(azonosito)
             self.assertFalse([l for l, _t in sorok if l.startswith(('**TSK-ajánlás**', '**Károli-kereszthivatkozás**'))],
                              azonosito)
-            hivatkozo = [t for l, t in sorok if l.startswith('A kereszthivatkozásból vizsgált ')]
+            hivatkozo = [t for l, t in sorok if l.startswith('A kereszthivatkozások alapján vizsgált ')]   # k3.kh_masutt
             self.assertEqual(len(hivatkozo), 1, azonosito)
             self.assertIn('](#6-kereszthivatkozások)', hivatkozo[0], azonosito)
 

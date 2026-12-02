@@ -12,7 +12,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen.bemenet import gerinc as G
-from lapgen.ertekek import IndokFajta, JelentesFajta
+from lapgen.ertekek import IndokFajta, JelentesFajta, PontKetesseg
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz, proza
 
 _TAGOLATLAN_KULCS = 'tagolatlan'
@@ -49,6 +49,15 @@ class Indok:
     kezdo_vers: Optional[Igehely] = None       # verstartomány kezdete
     veg: int = 0                               # verstartomány utolsó verse
     darab: int = 0                             # hányszor áll a szó a versben; a Thayer jelentésének száma
+    ketes: Optional[PontKetesseg] = None       # BDB-példa kétes jelentésponttal (Z13, O36); None: biztos
+
+
+def _ketesseg(peldak):
+    """A választott példahelyek kétessége: a tanú-ok előbb áll (az olvasónak az a pontosabb), None: mind biztos."""
+    okok = {r.ketes for _k, r in peldak if r.ketes is not None}
+    if not okok:
+        return None
+    return PontKetesseg.TANU if PontKetesseg.TANU in okok else PontKetesseg.ILLESZTES
 
 
 @dataclasses.dataclass(frozen=True)
@@ -156,13 +165,14 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
             valasztott = p_k
             indokok.append(Indok(IndokFajta.BDB_PELDA, prov(
                 'BDB-példa: a BDB {} szakaszban maga idézi a helyet (`{}` sorszam {})',
-                _belso_jelek([kjel(p_k)]), peldatabla, sorszamok), szakaszok=p_jel))
+                _belso_jelek([kjel(p_k)]), peldatabla, sorszamok), szakaszok=p_jel, ketes=_ketesseg(peldak)))
         elif G.kulcs_ala_esik(p_k, kut_k):
             valasztott = p_k
             indokok.append(Indok(IndokFajta.BDB_PELDA, prov(
                 'BDB-példa: a BDB {} szakaszban maga idézi a helyet (`{}` sorszam {}); ez a kutatói hozzárendelés '
                 '({} → {}) alá esik, a címke a finomabb útvonalé',
-                _belso_jelek([kjel(p_k)]), peldatabla, sorszamok, kulcs, kjel(kut_k)), szakaszok=p_jel))
+                _belso_jelek([kjel(p_k)]), peldatabla, sorszamok, kulcs, kjel(kut_k)), szakaszok=p_jel,
+                ketes=_ketesseg(peldak)))
         elif G.kulcs_ala_esik(kut_k, p_k):
             valasztott = kut_k
             indokok.append(Indok(IndokFajta.KUTATOI_TAGABB, prov(

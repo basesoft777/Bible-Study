@@ -44,7 +44,6 @@ MINOSITES_FELE = (45, 55)  # ebben a százalék-sávban „a fele (p%)”, egyé
 CSOPORT_PELDA_DB = 5            # a csoportos ok alatt ennyi példavers áll a Károli-szöveggel
 KIZART_TABLA_OK_DB = 10         # a 3. szakasz okainak táblájában ennyi ok áll, a többi alatta egy mondatban (TABLA_OK_MAX)
 KIZART_ATLAG_HATAR = 10         # a 3. szakasz olvasói mondata e vizsgált/motívumhely arány fölött átlagot mond (a régi `kizart`)
-KIZART_HATAR_KUSZOB = 0.40      # a leggyakoribb ok ennyi része felett „ez az ok húzza meg” (a régi `HATAR_KUSZOB`)
 KIZART_PELDA_DB = 2             # a 3. szakasz okainak táblájában okonként ennyi példahely áll (a régi `szerep_kizart`)
 KIZARASOK_NYITVA_HATAR = 10     # a melléklet verslistája ennyi versig nyitva áll, fölötte lenyíló
 
@@ -96,8 +95,6 @@ FO_SZOTAR_HEBER, FO_SZOTAR_GOROG = 'BDB', 'Thayer'   # a fő szótár nyelvenké
 # A Septuaginta-megfelelő: a versszintű társulás (Dice-mérték) küszöbe és a társlista hossza
 LXX_TARS_KUSZOB = 0.05
 LXX_PAROK_TOP = 10
-LXX_SZO_MIN = 5          # a 4.6 szavankénti mondata: ennyi vers alatt nincs következtetés (F182 A13, K10)
-LXX_SZO_ARANY = 0.67     # a 4.6 szavankénti következtetés küszöbe (a szócsaládos egyezés aránya)
 LXX_HID_EROS = 0.67      # a híd erőssége (5. és 4.6): ettől az aránytól „erős” (a régi `lxx_hid_jelzo`)
 LXX_HID_RESZLEGES = 0.34  # ettől az aránytól „részleges”, alatta „gyenge”
 
@@ -112,6 +109,9 @@ DOMEN_KULCS = 'domen'
 # A lapon megnevezett forrás licence a licencleltár kulcsa szerint (a licenc szövege a leltárból jön)
 LICENC_ROVID_SZOTAR = {'gorog': 'TBESG', 'heber': 'TBESH'}
 LICENC_TW = 'tW_szocikkek'
+
+# A Jelmagyarázat rövidítésfeloldásában a névtáblából (`irod_szotar`) jövő szótárak, sorrendben (O12, F241 D54)
+JM_SZOTARAK = ('konkordancia/TBESH.txt', 'konkordancia/TBESG.txt')
 
 # 4.8 (Nyelvi háttér), görög rész (a régi `_hivatkozas_szoveg`, `rokon_szavak_strongok`, `lxx_dontesek_index`): a
 # klasszikus nagyszótár kulcsa a hivatkozástáblában; a kiegészítő szótárak (a rokon szó csak az ezeken kívüli
@@ -135,15 +135,12 @@ NEM_QAL_TORZSEK = ("Pi'el", "Niph'al", "Hiph'il", "Hithpa'el", "Pu'al", "Hoph'al
 
 # 9. Hatástörténet (S7; a régi `blokk_visszhang`, `blokk_hatas_usz`, `blokk_hatas_tanuk`): a forrás-kulcsok a
 # visszhang-táblában; a LXX-alapvonal sávjai (DT-F178d: a láncon kívüli versek legalább 80%-ában ugyanaz a szócsalád:
-# szokásos fordítás; 40% alatt a láncban választott szó, kiemelt); a láncbeli jelentés szűrője (a TAHOT angol
-# tükörfordításának szótövei: négy betű, a töltelékszavak nélkül); a latin szócsalád (a lemma első öt betűje); a görög
+# szokásos fordítás; 40% alatt a láncban választott szó, kiemelt; a halmaz jelentésszűrő
+# nélküli, Z13 O100); a latin szócsalád (a lemma első öt betűje); a görög
 # alak augmentum előtti igekötői; a tanúk hagyományai a lap rendjében és a tanúk helyének PaRDeS-szintje.
 FORRAS_TARGUM, FORRAS_VULGATA, FORRAS_LXX = VISSZHANG_FORDITASOK
 ALAPVONAL_SZOKASOS = 0.80
 ALAPVONAL_RITKA = 0.40
-GLOSSZA_TO_HOSSZ = 4
-GLOSSZA_STOP = frozenset(('they', 'were', 'will', 'shall', 'have', 'that', 'with', 'from', 'your', 'them', 'their',
-                          'this', 'there', 'which', 'been', 'what', 'when', 'also', 'into', 'upon', 'unto'))
 LATIN_CSALAD_HOSSZ = 5
 GOROG_AUGMENTUM_ELOTAGOK = ('', 'δι', 'κατ', 'επ', 'απ', 'εξ', 'συν', 'προ')
 TANU_HAGYOMANYOK = ('gorog', 'latin', 'szir', 'rabbinikus')
@@ -166,7 +163,6 @@ KAROLI_KULCS_ARANY = 0.5       # a kulcsszó a szó helyeinek legalább ekkora h
 KAROLI_ELOTAG_MARADEK = 3      # a kulcsszóval kezdődő szóalak egyezik, ha utána legfeljebb ennyi betű áll
 KAROLI_OLVADAS_MIN = 3         # a ritkább szótári alak a legalább ennyi betűs gyakoribb alakba olvad
 KAROLI_CSALAD_MIN = 5          # a ragozott maradék a legalább ennyi betűs szótári alakba olvad (szócsalád)
-KAROLI_REJTETT_PELDA = 3       # a bevezető ennyi rejtett párhuzamot nevez meg példaként
 KAROLI_HAMIS_NYITVA = 10       # a hamis párhuzam listája ennyi versig nyitva áll, fölötte lenyíló
 
 # 4.7 (Megfelelők a másik nyelven): a híd mondatában ennyi igehely áll; a görög szócsalád előtagjai és a tő hossza

@@ -36,16 +36,11 @@ def megjelenit(iro, m, keret, forrasok):
     K.szakasz_cim(iro, keret, AZONOSITO)
     K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
     K.olvasoi_bekezdes(iro, ny.s('irod.olvasoi'))
-    iro.sor(ny.s('irod.hatokor'))
-    iro.ures()
     kolofon = ny.s('cim.kolofon')
     iro.sor(ny.s('irod.hogyan', kolofon=kolofon, horgony=cim_horgony(kolofon)))
     iro.ures()
-    iro.sor(ny.s('irod.szotarak'))
-    for sz in m.szotarak:
-        iro.sor(ny.s('irod.szotar', nev=ny.nev('irod_szotar', sz.nev),
-                     forrasok=[ny.nev('irod_szotar_forras', f) for f in sz.forrasok],
-                     licencek=[licenc_szoveg(ny, lic) for lic in sz.licencek]))
+    # a licences forráslista egyetlen helye a Kolofon forrástáblája; itt csak hivatkozás áll (Z13 O112, D55 16.)
+    iro.sor(ny.s('irod.forrasok', kolofon=kolofon, horgony=cim_horgony(kolofon)))
     iro.ures()
     if m.szakirodalom:
         iro.sor(ny.s('irod.szakirodalom'))
@@ -53,9 +48,4 @@ def megjelenit(iro, m, keret, forrasok):
         for h in m.szakirodalom:
             iro.sor(_hivatkozas(ny, h))
         iro.ures()
-    iro.sor(ny.s('irod.adatforrasok'))
-    for a in m.adatforrasok:
-        iro.sor(ny.s('irod.kulso' if a.kulso else 'irod.adat', nev=ny.nev('irod_kulso' if a.kulso else 'irod_adat', a.nev),
-                     licencek=[licenc_szoveg(ny, lic) for lic in a.licencek]))
-    iro.ures()
     K.blokk_zar(iro, keret, AZONOSITO)

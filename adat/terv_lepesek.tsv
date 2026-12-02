@@ -17,5 +17,6 @@ szal	lepes	leiras	allapot	hivatkozas	sorrend
 241	Z10	A D48 kapui kis PR-okban: 1. visszaesés-kapu push előtt, 2. lapgen-tesztsor (nincs új bukás; kiválva a Z10b-be, a negyedik kivétel szerint most), 3. ismeretlen kódérték = BUKÁS, 5. sablonkulcsra hivatkozó kapuk (a D52 a próbalap utánra tette)	nyitott		utana
 241	Z10b	A D48 2. kapuja: a lapgen-tesztsorban nem lehet új bukás (push előtt, lapot érintő diffnél; alapvonal: adat/lapgen_ismert_bukasok.tsv); a próbalap előtt, a szerkesztő „menjen” szavára (IRANY negyedik kivétel)	kesz	F251 (eszkozok/lapgen_teszt_kapu.py, naplok/F251_jelentes.md)	
 241	Z11	A D51 feltétele: ha a #243 a KESZ_LAP_KOVETELMENY.md-t a TEREMT-001 kiadása előtt átírja, a kiadás előtt újragenerálás	nyitott		utana
-241	Z12	Mérés a TEREMT-001-en mechanizmusonként a PR3 után: a 112 tételből mennyi maradt; nyers tábla az integrátornak	nyitott		
-241	Z13	A 2. gyökér, egy PR: egy mennyiség, egy hely (M-RÁRAKÓDÁS 21 + M-KÉTFORRÁS 13 = 34 tétel); a Z12 után, a záró lista előtt	nyitott		
+241	Z12	Mérés a TEREMT-001-en mechanizmusonként a PR3 után: a 112 tételből mennyi maradt; nyers tábla az integrátornak	kesz	naplok/F241_Z12_TEREMT001_meres.md (javított szám: D53)	
+241	Z13	A 2. gyökér, egy PR: egy mennyiség, egy hely (M-RÁRAKÓDÁS 21 + M-KÉTFORRÁS 13 = 34 tétel); a Z12 után, a záró lista előtt	nyitott	A-rész: PR (claude/218c-z13-egy-hely-2); bontás: naplok/F241_dontesek.md D53 (A a Z13-ban, B kérdésköteg az integrátornak, D a Z14-ben)	
+241	Z14	A 2. gyökér D-tételei (TEREMT-001-specifikus adat és kézi forrás): O49, O57, O74	nyitott	naplok/F241_dontesek.md D53 (3. pont)	utana

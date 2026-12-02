@@ -9,7 +9,7 @@ hivatkozás áll a lap elejére (DT874, 9. tétel; a kritérium egyetlen teljes 
 from lapgen.megjelenites.md import idezes as md_idezes
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import VIZSZINTES_VONAL
-from lapgen.szakaszok import KRITERIUM_HORGONY
+from lapgen.szakaszok import KRITERIUM_HORGONY, MEGHATAROZAS_HORGONY, TAGABB_HORGONY
 from lapgen.szamitas.kolofon import KolofonMezo, Szerzoseg
 
 AZONOSITO = 'kolofon'
@@ -86,12 +86,16 @@ def _tabla(iro, ny, m, keret):
     else:
         statusz = ny.s('kolofon.nincs_kiadva')
     sorok.append(('kolofon.mezo.statusz', statusz))
-    sorok.append(('kolofon.mezo.meghatarozas', _ertek(ny, m.meghatarozas)))
+    # a meghatározás és a tágabb kör egyetlen teljes helye a lap eleje; a tábla csak hivatkozik (Z13 O115, D55 17.)
+    sorok.append(('kolofon.mezo.meghatarozas', ny.s('kolofon.ertek.lap_eleje', cim=ny.s('kolofon.cim.motivum'),
+                                                    horgony=MEGHATAROZAS_HORGONY)
+                  if m.meghatarozas is not None else ny.s('kolofon.ures')))
     sorok.append(('kolofon.mezo.azonossag',
                   ny.s('kolofon.ertek.nev', nev=ny.nev('azonossag_tipus', m.azonossag)) if m.azonossag is not None else ny.s('kolofon.ures')))
     sorok.append(('kolofon.mezo.kriterium', ny.s('kolofon.ertek.kriterium', cim=ny.s('fej.hatar.cim'),
                                                  horgony=KRITERIUM_HORGONY)))
-    sorok.append(('kolofon.mezo.folerendelt', m.folerendelt))
+    sorok.append(('kolofon.mezo.folerendelt', ny.s('kolofon.ertek.lap_eleje', cim=ny.s('kolofon.cim.tagabb'),
+                                                   horgony=TAGABB_HORGONY)))
     sorok.append(('kolofon.mezo.sablon_verzio', mezok.get(KolofonMezo.SABLON_VERZIO) or ny.s('kolofon.nincs_rogzitve')))
     if keret.datum is not None:
         sorok.append(('kolofon.mezo.generalva', ny.s('kolofon.ertek.datum', datum=keret.datum)))
@@ -173,9 +177,7 @@ def megjelenit(iro, m, keret, forrasok):
     iro.cimsor(2, ny.s('cim.kolofon'))
     iro.ures()
     K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
-    K.olvasoi_bekezdes(iro, ny.s('kolofon.olvasoi'))
-    iro.sor(ny.s('kolofon.hatokor_blokk'))
-    iro.ures()
+    K.olvasoi_bekezdes(iro, ny.s('kolofon.olvasoi'))   # a dőlt hatókör-bevezető elmaradt (Z13 O118, D55 18.)
     iro.sor(_szerzoseg(ny, m))
     iro.ures()
     iro.sor(_hogyan(ny, m, keret))

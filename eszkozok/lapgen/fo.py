@@ -19,6 +19,7 @@ from lapgen.bemenet.szotar_javitas import KAPU_UZENET
 from lapgen.bemenet.jegyzek import NEM_FAJL
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szakaszok import Szakaszrend
+from lapgen.szamitas import szocikkek as szocikkek_sz
 from lapgen.szoveg import MotivumId, SzovegHiba, prov, prov_fuz
 
 
@@ -41,9 +42,10 @@ class Kornyezet:
 
 class Keret:
     """A megjelenítés kerete: a szókészlet, a motívum, a szakaszrend és a `ts` proveniencia."""
-    __slots__ = ('ny', 'motivum', 'rend', 'ts', 'mod', 'b', 'datum')
+    __slots__ = ('ny', 'motivum', 'rend', 'ts', 'mod', 'b', 'datum', 'pontok')
 
-    def __init__(self, ny, motivum, rend, ts, mod, b, datum=None):
+    def __init__(self, ny, motivum, rend, ts, mod, b, datum=None, pontok=None):
+        self.pontok = pontok or {}   # a 4. szakasz pontjainak lapon álló száma (szamitas.szocikkek.pont_szamozas)
         self.ny, self.motivum, self.rend, self.ts, self.mod, self.b = ny, motivum, rend, ts, mod, b
         self.datum = datum   # a generálás megadott dátuma; None, ha a `ts` a bemenetek hash-éből képződik
 
@@ -121,7 +123,8 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
     nyersjel = nyersjel_dontes(g.nyersjel_talalatok() if g is not None else (), mod)
     # a kritérium szövege a kapujához (a szakaszok forrásfigyelésén kívül: nem a szakasz olvasása)
     kriterium = motivum_be.kriterium_szoveg(b, motivum) if modellek and not festek else None
-    keret = Keret(ny, motivum, rend, _ts(datum, b.olvasasi_naplo()), mod, b, datum)
+    pontok = szocikkek_sz.pont_szamozas(modellek['szocikkek'][0]) if 'szocikkek' in modellek else {}
+    keret = Keret(ny, motivum, rend, _ts(datum, b.olvasasi_naplo()), mod, b, datum, pontok)
     licencek = bemenet.b01_licencek(b) if modellek else None
     nezetek = {}
     for nezet in (konfig.NEZET_TUDOMANYOS, konfig.NEZET_KIZARASOK):

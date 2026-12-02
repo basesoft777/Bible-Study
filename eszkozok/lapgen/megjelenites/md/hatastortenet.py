@@ -196,8 +196,10 @@ def _osz(iro, ny, o, keret):
     link = ny.s('s9.szakasz_link', sz=keret.rend.sorszam(LXX), horgony=K.szakasz_horgony(keret, LXX))
     iro.sor(ny.s('s9.osz.meres', link=link))
     iro.ures()
-    iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=konfig.PONT_NYELVI_HATTER))
-    iro.ures()
+    rokon = keret.pontok.get(('heber', konfig.PONT_NYELVI_HATTER))   # a héber 4.8 lapon álló száma (Z13 O70)
+    if rokon is not None:
+        iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=rokon))
+        iro.ures()
 
 
 _PESHITTA = {ForrasAllapot.NEM_VIZSGALT: 's9.peshitta.nem_vizsgalt'}
@@ -282,7 +284,7 @@ def _tanu_forras(ny, t):
 def _tanuk(iro, ny, tk):
     iro.cimsor(3, ny.s('cim.s9.tanu'))
     iro.ures()
-    zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len(tk.sorok)) if tk.sorok else ny.s('s9.tanu.nincs')
+    zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len({t.tanu for t in tk.sorok})) if tk.sorok else ny.s('s9.tanu.nincs')
     hagyomanyok = tuple(ny.nev('tanu_hagyomany', h) for h in konfig.TANU_HAGYOMANYOK)
     K.olvasoi_bekezdes(iro, ny.s('s9.tanu.bevezeto', hagyomanyok=hagyomanyok, zaro=zaro))
     if tk.sorok:
@@ -299,7 +301,8 @@ def _tanuk(iro, ny, tk):
                 mit = ny.s('s9.tanu.mit.targyalt', kapcsolat=t.kapcsolat, helyek=t.targyalt)
             else:
                 mit = t.kapcsolat
-            iro.tabla_sor((ny.s('e2.igehely_link', hely=t.hely, horgony=t.hely.horgony()), ki, mit,
+            helyek = tuple(ny.s('e2.igehely_link', hely=h, horgony=h.horgony()) for h in t.helyek)
+            iro.tabla_sor((ny.s('s9.tanu.helyek', helyek=helyek), ki, mit,
                            _tanu_forras(ny, t)))
         iro.ures()
     iro.sor(ny.s('s9.tanu.lab'))

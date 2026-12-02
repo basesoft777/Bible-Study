@@ -9,6 +9,7 @@ Fordítás-állapot (GK-15, T5): ahol a magyar szöveg hiányzik (az angol erede
 azt a modell tételesen felsorolja (`forditas_allapot`); kiadási módban a kapu ilyen tétellel megáll.
 """
 import dataclasses
+from dataclasses import replace as _felulir
 import enum
 from typing import Optional, Tuple
 
@@ -36,7 +37,7 @@ from lapgen.szamitas.szotari_nave import Tematikus
 from lapgen.szamitas.szotari_sece import Sece
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo, Szoveg
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, proza, prov
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, osszetett_horgony, proza, prov
 
 
 class Nyelv(enum.Enum):
@@ -118,8 +119,8 @@ class DomenSor:
 @dataclasses.dataclass(frozen=True)
 class VersenkentiSzo:
     """A versenkénti jelentés pontjának egy sora: a szó helyei a nyelve szövetségében, és ebből hány helyen áll a
-    szótár egy jelentésében, hány helyen több lehetségesben, hány helyen nincs hozzárendelés. A `nem_egy` a nem egy
-    jelentésű helyek igehelye."""
+    szótár egy jelentésében, hány helyen több lehetségesben, hány helyen nincs hozzárendelés. A `nem_egy` a több
+    jelentésű helyek igehelye (a hozzárendelés nélküli hely nem kétértelmű; Z13, O76)."""
     szo: Szo
     helyek: int
     egy: int
@@ -177,6 +178,7 @@ class Nyelvresz:
     heber_hatter: Optional[HeberHatter]
     kartyak: Tuple[Kartya, ...] = ()        # a 4.2 kártyái (S3b: BDB a héber, Thayer a görög nyelvrészen)
     lxx: Optional[LxxHid] = None            # a 4.6 (LXX-híd; S4)
+    sece_labjegyzet: bool = False           # a 4.7 közös lábjegyzete: csak az első táblás nyelvrészen (Z13, O73)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -393,8 +395,8 @@ def _versenkenti(f, nyelv, sajat):
             helyek += 1
             jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
-                nem_egy.append(sor.igehely)
-            elif len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
+                continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+            if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
                 tobb += 1
                 nem_egy.append(sor.igehely)
             else:
@@ -403,8 +405,11 @@ def _versenkenti(f, nyelv, sajat):
     hely_szam = len({sor.igehely for sor, _c in cellak if any(s in sajat for s in sor.strongok)})
     vannak = [s for s in szavak if s.helyek]
     kovetkeztetes = None
-    if vannak and max(s.helyek for s in vannak) > konfig.VERSENKENTI_KIS:
-        kovetkeztetes = fok(sum(s.egy for s in vannak) / sum(s.helyek for s in vannak))
+    # a következtetés a helyszintű számhoz igazodik: az egy és a több jelentésű helyek aránya, a hozzárendelés
+    # nélküliek nélkül (Z13, O75/O76; F241 D55)
+    hozzarendelt = sum(s.egy + s.tobb for s in vannak)
+    if vannak and hozzarendelt and max(s.helyek for s in vannak) > konfig.VERSENKENTI_KIS:
+        kovetkeztetes = fok(sum(s.egy for s in vannak) / hozzarendelt)
     return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes)
 
 
@@ -523,16 +528,79 @@ def szamit(korny):
     szavak = motivum_szavai(f.sorok)
     szerepek = szotari_be.b52_szerepek(korny.b)
     attekintes = _attekintes(f, szavak)
+    tematikus = szotari_nave.szamit(f, korny.motivum)
+    karoli = szotari_karoli.szamit(f, korny.motivum)
     nyelvek = tuple(_nyelvresz(f, nyelv, szavak, szerepek) for nyelv in (Nyelv.GOROG, Nyelv.HEBER))
+    nyelvek = _lathato_pontok(nyelvek)
+    elso = next((i for i, r in enumerate(nyelvek) if r.sece.tablak), None)
+    if elso is not None:
+        nyelvek = tuple(_felulir(r, sece_labjegyzet=True) if i == elso else r for i, r in enumerate(nyelvek))
     return Szocikkek(
         kiadas=korny.mod.value == konfig.MOD_KIADAS,
         szavak=tuple(f.szo(s) for s in szavak),
         attekintes=attekintes,
         nyelvek=nyelvek,
-        kozos_pontok=szerepek.kozos(),
-        tematikus=szotari_nave.szamit(f, korny.motivum),
-        karoli=szotari_karoli.szamit(f, korny.motivum),
+        kozos_pontok=_kozos_lathato(szerepek.kozos(), tematikus, karoli),
+        tematikus=tematikus,
+        karoli=karoli,
         forditas_allapot=f.allapot.tetelek())
+
+
+# Saját tartalom nélküli pontok: a 4.5 csak hivatkozásokat ad, a 4.10 kiejtése a címben áll, a 4.11 csak cím
+# (Z13 O70, D55 10.).
+TARTALOM_NELKULI = (konfig.PONT_TOMOR, konfig.PONT_KIEJTES, konfig.PONT_VISSZHANG)
+
+
+def _lathato(r, heber_lxx):
+    """A nyelvrész pontjai közül azok, amelyeknek a lapon saját tartalmuk van (Z13 O70/O71, D55 10–11.)."""
+    if not r.szavak:
+        return
+    for pont in r.pontok:
+        if pont in TARTALOM_NELKULI:
+            continue
+        if pont == konfig.PONT_MELYSEGI and not r.kartyak:
+            continue
+        if pont == konfig.PONT_LXX_HID and (r.lxx is None or (r.nyelv is Nyelv.GOROG and heber_lxx)):
+            continue   # a görög 4.6 a héber 4.6 ismétlése volna, ha van héber LXX-híd (O71)
+        if pont == konfig.PONT_NYELVI_HATTER and (
+                (r.gorog_hatter is None and r.heber_hatter is None)
+                or (r.heber_hatter is not None and not any(
+                    rs.sorok or rs.to_sorok for rs in r.heber_hatter.rokon or ()))):
+            continue   # a héber 4.8 rokon nyelvi adat nélkül csak a 4.1-et ismételné
+        yield pont
+
+
+def _lathato_pontok(nyelvek):
+    heber_lxx = any(r.nyelv is Nyelv.HEBER and r.szavak and r.lxx is not None for r in nyelvek)
+    return tuple(_felulir(r, pontok=tuple(_lathato(r, heber_lxx))) for r in nyelvek)
+
+
+KOZOS = 'kozos'   # a közös pontok kulcsa a számozásban (a nyelvrészeké a nyelv értéke)
+
+
+def pont_szamozas(modell):
+    """A pontok lapon álló száma: nyelvrészenként 1-től folytonos, a közös pontok a leghosszabb nyelvrész után
+    következnek (Z13 O70, D55 10.). Kulcs: (nyelv értéke vagy KOZOS, a pont táblabeli sorszáma)."""
+    szam = {}
+    for r in modell.nyelvek:
+        for i, p in enumerate(r.pontok, 1):
+            szam[(r.nyelv.value, p)] = i
+    tovabb = max((len(r.pontok) for r in modell.nyelvek), default=0)
+    for i, p in enumerate(modell.kozos_pontok, tovabb + 1):
+        szam[(KOZOS, p)] = i
+    return szam
+
+
+def pont_horgony(nyelv, pont):
+    """A pont címsora előtt álló horgony: a táblabeli sorszámból, így a lapon látható szám változása nem mozdítja."""
+    return osszetett_horgony('szotari', nyelv, pont)
+
+
+def _kozos_lathato(pontok, tematikus, karoli):
+    """A közös pontok közül a lapon állók (a 4.11 csak cím volt; Z13 O70)."""
+    van = {konfig.PONT_TEMATIKUS: tematikus is not None, konfig.PONT_KAROLI: karoli.megfelelok is not None,
+           konfig.PONT_PARHUZAM: karoli.parhuzam is not None}
+    return tuple(p for p in pontok if p not in TARTALOM_NELKULI and van.get(p, True))
 
 
 def kapu(modell):

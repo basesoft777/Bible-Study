@@ -857,6 +857,8 @@ def ell_lista_nevelo(sorok):
 # a Kolofonban „Meghatározás” sor áll, értékkel.
 AZONOSSAG_MONDAT_RX = re.compile(r'(?:Szavas|Fordulat-|Utalás-|Fogalmi|Szerkezeti) ?motívum: [^.]*\.')
 MEGHATAROZAS_MIN_SZO = 8
+# a bekezdés elején álló üres horgony (O115: `<a id="a-motivum"></a>`) nem tartalom, a vizsgálat előtt lemarad
+SOR_ELEJI_HORGONY_RX = re.compile(r'^(?:<a id="[^"]*"></a>\s*)+')
 
 
 def ell_meghatarozas(sorok):
@@ -865,11 +867,12 @@ def ell_meghatarozas(sorok):
     ki = []
     cim = next((re.sub(r'^#\s+(?:\S+\s+)?[\w-]+\s+—\s+', '', s.nyers.strip()) for s in sorok
                 if s.nyers.startswith('# ')), '')
-    bek = next((s for s in sorok if s.nyers.strip().startswith('**A motívum.**')), None)
+    bek = next((s for s in sorok
+                if SOR_ELEJI_HORGONY_RX.sub('', s.nyers.strip()).startswith('**A motívum.**')), None)
     if bek is None:
         ki.append(talalat('MEGHATAROZAS', BUKAS, 1, '', 'a lap elején nincs „A motívum.” bekezdés'))
     else:
-        t = bek.nyers.strip()[len('**A motívum.**'):].strip()
+        t = SOR_ELEJI_HORGONY_RX.sub('', bek.nyers.strip())[len('**A motívum.**'):].strip()
         marad = AZONOSSAG_MONDAT_RX.sub('', t).strip()
         if not t or t.rstrip('.') == cim.rstrip('.') or len(marad.split()) < MEGHATAROZAS_MIN_SZO \
                 or marad.rstrip('.') == cim.rstrip('.'):

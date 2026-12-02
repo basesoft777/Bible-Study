@@ -79,9 +79,9 @@ class _Szamolo:
         self.index = szotari_be.lemma_strong_index(f.b, f.kiejtes.lemmak())
         self.szarmazas = szotari_be.b42_szarmazas(f.b)
         self.sajat = frozenset(szavak)
-        # a motívum szavai az előfordulás-tábla rendjében (az első előfordulásuk szerint)
+        # a motívum szavai a helyek kánoni rendjében (az első előfordulásuk szerint; Z13, O28)
         self.rendben = []
-        for sor in sorted(f.sorok, key=lambda s: s.fajl_sorszam):
+        for sor in f.sorok:
             self.rendben.extend(st for st in sor.strongok if st not in self.rendben)
 
     def parosul(self, alak, masik_heber):
@@ -104,10 +104,10 @@ class _Szamolo:
         return bool(ta & tb) or self.szarmazas.get(a.kod) == b.kod or self.szarmazas.get(b.kod) == a.kod
 
     def helyek(self, strongok, ujszovetsegi):
-        """A szavak helyei a megnevezett szövetségben, a tábla rendjében, ismétlés nélkül."""
+        """A szavak helyei a megnevezett szövetségben, kánoni rendben, ismétlés nélkül."""
         ki = []
         for strong in strongok:
-            for sor in sorted(self.f.sorok, key=lambda s: s.fajl_sorszam):
+            for sor in self.f.sorok:
                 if strong in sor.strongok and self.f.konyvek.ujszovetsegi(sor.igehely.konyv) == ujszovetsegi \
                         and sor.igehely not in ki:
                     ki.append(sor.igehely)

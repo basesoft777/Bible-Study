@@ -93,9 +93,9 @@ def _szo(f, strong, versek):
 
 def _lanc_szavak(f, motivum):
     """[(Strong, láncversek)] a régi `lanc_szavak` szerint: a lánc-szó a sorok egyetlen héber Strong-számú hordozó
-    eleme (a tábla rendjében); a láncvers a Pesat-gerinc azon verse, amely a motívum saját verse, és amelyben a szó
+    eleme (a helyek kánoni rendjében); a láncvers a Pesat-gerinc azon verse, amely a motívum saját verse, és amelyben a szó
     a héber szövegben áll. Gerinc nélkül a szópáros motívum formulájának igéje, a motívum ószövetségi verseivel."""
-    sorok = sorted(f.sorok, key=lambda s: s.fajl_sorszam)
+    sorok = f.sorok
     karoli = bemenet.b07_karoli(f.b)
     tahot = szavak_be.b08_tahot(f.b)
     szavak = []

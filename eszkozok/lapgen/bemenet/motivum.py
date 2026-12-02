@@ -34,9 +34,9 @@ _RES_KEZI = 'tanulmany'
 _RES_ERTELMEZES, _RES_MODSZERTAN = 'ertelmezes', 'modszertan'
 _RES_RX = r'(?ms)^<!-- RÉS-KEZDET: %s -->\s*\n(.*?)^<!-- RÉS-VÉGE: %s -->'
 _VITATOTT_RX = re.compile(r'(?ms)^### ⚠️ Vitatott pontok\s*\n(.*?)(?=^### |\Z)')
-_VITATOTT_TETEL_RX = re.compile(r'(?m)^(\*\*[^*]+?\.?\*\*\s+[^.!?]+[.!?])')
+_VITATOTT_TETEL_RX = re.compile(r'(?m)^(\*\*[^*]+?\.?\*\*)\s+[^.!?]+[.!?]')
 _NYITOTT_RX = re.compile(r'(?ms)^### Nyitott kérdések[^\n]*\n(.*?)(?=^### |\Z)')
-_NYITOTT_TETEL_RX = re.compile(r'(?m)^\d+\.\s+(\*\*[^*]+?\.?\*\*\s+[^.!?]+[.!?])')
+_NYITOTT_TETEL_RX = re.compile(r'(?m)^\d+\.\s+(\*\*[^*]+?\.?\*\*)\s+[^.!?]+[.!?]')
 
 
 class MotivumSor:
@@ -211,9 +211,10 @@ def b47_resek(b, motivum):
 
 
 def nyitott_kerdesek(b, motivum):
-    """A motívum kézi forrásának vitatott pontjai és nyitott kérdései (a B47-ből): mindegyikből a félkövér cím és az első
-    mondat, szó szerinti részletként (kézi próza), a forrás rendjében: előbb az `ertelmezes` rés „Vitatott pontok”
-    pontjai, azután a `modszertan` rés „Nyitott kérdések” listája.
+    """A motívum kézi forrásának vitatott pontjai és nyitott kérdései (a B47-ből): (rés, félkövér cím) párok, a cím szó
+    szerinti részletként (kézi próza; az első mondat a 10. és a 11. szakaszban áll, Z13 O31), a forrás rendjében:
+    előbb az `ertelmezes` rés „Vitatott pontok” pontjai, azután a `modszertan` rés „Nyitott kérdések” listája. Pont
+    csak a címet követő mondattal együtt számít.
 
     A rések forrását a forrásjegyzék mondja meg (`b47_resek`). Hiányzó rés vagy pont nem hiba: üres eredmény."""
     resek = b47_resek(b, motivum)
@@ -223,7 +224,7 @@ def nyitott_kerdesek(b, motivum):
         torzs = resek.get(res)
         blokk = blokk_rx.search(torzs) if torzs is not None else None
         for reszlet in (tetel_rx.findall(blokk.group(1)) if blokk else ()):
-            ki.append(b.kezi('B47', 'nyitott_kerdes', reszlet.strip()))
+            ki.append((res, b.kezi('B47', 'nyitott_kerdes', reszlet.strip())))
     return tuple(ki)
 
 

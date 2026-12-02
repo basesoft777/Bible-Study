@@ -61,6 +61,12 @@ class IndokFajta(enum.Enum):
     NINCS_HOZZARENDELES = 'nincs_hozzarendeles'   # nincs hozzárendelés és szótári példahely
 
 
+class PontKetesseg(enum.Enum):
+    """A BDB-jelentéspont kétessége (SEMA 2.29 `bizonyossag`; Z13, O36, D55 7.)."""
+    TANU = 'tanu'                                 # független tanú más pontot ad (jp_tanu_elter, jp_tanu_sefaria)
+    ILLESZTES = 'illesztes'                       # a hely gépileg nem rendelhető biztosan ponthoz (a többi ok)
+
+
 class JegyzetFajta(enum.Enum):
     SZOKASOS = 'szokasos'                         # igazolás és jelentés
     TEMATIKUS = 'tematikus'                       # tematikus hely a lánc szava nélkül
@@ -124,6 +130,7 @@ class AjanlasFajta(enum.Enum):
     TSK_ALACSONY = 'tsk_alacsony'
     TSK_KAROLI = 'tsk_karoli'
     KAROLI = 'karoli'
+    NAPLO = 'naplo'                    # a motívum korábbi kereszthivatkozás-naplójának minősítése (O55)
 
 
 class MegerositesFok(enum.Enum):
@@ -163,6 +170,12 @@ class MotivumKapcsolatTipus(enum.Enum):
     """A motívumközi kapcsolat típusa (B46 `tipus`, SEMA 2.33; S6)."""
     SZOMSZEDOS = 'szomszédos'
     KOZOS_IGEHELY = 'közös_igehely'
+
+
+class KerdesRes(enum.Enum):
+    """A nyitott kérdést tárgyaló rés, egyben a lap szakaszának azonosítója (a 15. szakasz kérdéslistája, Z13 O31)."""
+    ERTELMEZES = 'ertelmezes'
+    MODSZERTAN = 'modszertan'
 
 
 class ForrasAllapot(enum.Enum):

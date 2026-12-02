@@ -317,7 +317,7 @@ class Szerkezet(unittest.TestCase):
                 tablasor = next(lathato(s) for s in lap(azonosito) if s.szoveg.startswith('| [%s](' % hely))
                 cellak = [c.strip() for c in tablasor.strip('|').split(' | ')]
                 self.assertEqual(cellak[5], strong.kod)
-                self.assertEqual(cellak[2], 'tematikus hely: a lánc szava nélkül')
+                self.assertEqual(cellak[2], 'Tematikus kapcsolat: a motívum jellegzetes szava nélkül.')   # e2.jelentes.tematikus
 
     def test_a_proveniencia_csak_megjegyzesben_all(self):
         """A 2. szakasz látható szövegében nincs proveniencia-hármas, közös forrásjel, fájlnév vagy döntésszám."""

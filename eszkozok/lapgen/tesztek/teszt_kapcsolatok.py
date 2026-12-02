@@ -228,5 +228,22 @@ class Iro(unittest.TestCase):
         self.assertEqual(iro.kesz()[0].szoveg, '](ISTENTISZT-001_TUDOMANYOS.md)')
 
 
+class UresTablaKereszthiv(unittest.TestCase):
+    """Z13, O94 (D55 13.): üres kapcsolattáblánál a 7. szakasz ugyanazt a párszámot látja, mint a 6. szakasz
+    Minősítése (egy mennyiség, egy hely), és ha van pár, a 6. szakaszra utal; az Alátámasztás nem készül."""
+
+    def test_a_teremt_parszama_a_minositesevel_egyezik(self):
+        from lapgen.szamitas import kereszthiv as KH
+        m = modell('TEREMT-001')
+        self.assertEqual(m.n, 0)
+        self.assertEqual(m.kereszthiv_parok, len(KH.szamit(_Korny('TEREMT-001')).minosites.parok))
+        self.assertGreater(m.kereszthiv_parok, 0)
+
+    def test_az_ures_ag_mondata(self):
+        m = modell('TEREMT-001')
+        self.assertIn('a 6. szakasz sorolja fel', szoveg(MD.olvasoi(ny(), m, 6)))
+        self.assertNotIn('kereszthivatkoz', szoveg(MD.olvasoi(ny(), dataclasses.replace(m, kereszthiv_parok=0), 6)))
+
+
 if __name__ == '__main__':
     unittest.main()

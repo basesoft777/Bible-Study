@@ -12,6 +12,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet import kereszthiv as kh_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.nyelv import ok_cellaalakok
@@ -150,19 +151,32 @@ def _kozos(jeloltek):
                 prov('‹M{}› = `{}` ({} sor)', i, peldany[k].harmas, szamlalo[k]) for i, k in enumerate(kozos, 1)])))
 
 
-def _minosites(b, motivum, sorok, utalasok, osszes):
-    """A Minősítés: a motívum két saját helyét összekötő utalások (a motívum sorainak rendjében, a TSK a forrás
-    sorrendjében, utána a Károli), és a kereszthivatkozásból vizsgált helyek."""
-    halmaz = frozenset(sor.igehely for sor in sorok)
-    parok, latott = [], set()
+def _parok(sorok, utalasok):
+    """A motívum két saját helyét összekötő utalások (a motívum sorainak rendjében, a TSK a forrás sorrendjében,
+    utána a Károli) és az érintett helyek halmaza. Egy hely: a Minősítés és a 7. szakasz is ezt olvassa (Z13, O94)."""
+    # helyillesztés tartomány-átfedéssel (Z13, O91): a cél versei közül bármelyik a motívum helye (1Móz 49:22-26
+    # a motívum 1Móz 49:25-ét fedi); az érintett hely a motívum helye, nem a tartomány
+    versbol = {}
+    for sor in sorok:
+        for v in dontes_be.tartomany_versei(sor.igehely.kod):
+            versbol.setdefault(v, set()).add(sor.igehely)
+    parok, latott, erintett = [], set(), set()
     for sor in sorok:
         a = sor.igehely
         for u in utalasok.get(a, ()):
             kulcs = (a, u.cel, u.gyujtemeny, u.szavazat)
-            if u.cel in halmaz and u.cel != a and kulcs not in latott:
+            fedett = {h for v in dontes_be.tartomany_versei(u.cel.kod) for h in versbol.get(v, ())} - {a}
+            if fedett and kulcs not in latott:
                 latott.add(kulcs)
                 parok.append(MinPar(a, u.cel, u.gyujtemeny, u.szavazat))
-    erintett = frozenset(x for p in parok for x in (p.forras, p.cel))
+                erintett.add(a)
+                erintett.update(fedett)
+    return parok, erintett
+
+
+def _minosites(b, motivum, sorok, utalasok, osszes):
+    """A Minősítés: a motívum két saját helyét összekötő utalások és a kereszthivatkozásból vizsgált helyek."""
+    parok, erintett = _parok(sorok, utalasok)
     jeloltek_be = kh_be.kereszthiv_jeloltek(b, motivum)
     cella = ok_cellaalakok(b)
     rovid = motivum_be.rovid_jelentes(b)
@@ -190,11 +204,15 @@ def _szazalek(a, b):
     return round(100 * a / b) if b else 0
 
 
-def szamit(korny):
-    b, motivum = korny.b, korny.motivum
+def osszekotott_parok(b, motivum):
+    """A motívum saját helyeit összekötő kereszthivatkozások (`MinPar`), ugyanazzal a számítással, mint a 6. szakasz
+    Minősítése (Z13, O94: a 7. szakasz ebből tudja, köt-e össze helyeket a lap máshol)."""
     sorok = bemenet.b03_elofordulasok(b, motivum)
-    if not sorok:
-        raise bemenet.BemenetHiba('B03: a motívumnak nincs előfordulás-sora')
+    return tuple(_parok(sorok, _gyujt(b, sorok)[3])[0]) if sorok else ()
+
+
+def _gyujt(b, sorok):
+    """A helyenkénti utalások: (helyek, nem vizsgálható, kihagyott, {hely: utalások a forrás sorrendjében})."""
     konyvek = bemenet.b63_konyvek(b)
     kuszob = konfig.TSK_SZAVAZAT_KUSZOB
     helyek, nem_vizsgalhato, kihagyott, utalasok = [], [], [], {}
@@ -211,6 +229,16 @@ def szamit(korny):
         mind = tuple(sorted(tsk, key=lambda u: -u.szavazat)) + kh   # a lapon csökkenő szavazatszám szerint
         if mind:
             helyek.append(KhHely(igehely, mind))
+    return helyek, nem_vizsgalhato, kihagyott, utalasok
+
+
+def szamit(korny):
+    b, motivum = korny.b, korny.motivum
+    sorok = bemenet.b03_elofordulasok(b, motivum)
+    if not sorok:
+        raise bemenet.BemenetHiba('B03: a motívumnak nincs előfordulás-sora')
+    kuszob = konfig.TSK_SZAVAZAT_KUSZOB
+    helyek, nem_vizsgalhato, kihagyott, utalasok = _gyujt(b, sorok)
     osszes = sum(len(h.utalasok) for h in helyek)
     return KhSzakasz(n=len(sorok), helyek=tuple(helyek), nem_vizsgalhato=tuple(nem_vizsgalhato),
                      kihagyott=tuple(kihagyott), osszes=osszes, kuszob=kuszob,

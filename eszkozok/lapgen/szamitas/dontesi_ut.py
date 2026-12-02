@@ -11,7 +11,7 @@ from typing import Optional, Tuple
 from lapgen import bemenet
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
-from lapgen.ertekek import MaradtFajta, Megbizhatosag
+from lapgen.ertekek import KerdesRes, MaradtFajta, Megbizhatosag
 from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
 from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
@@ -72,7 +72,7 @@ class DontesiUt:
     szavak: Tuple[LancSzo, ...]
     maradt: Tuple[MaradtCsoport, ...]
     hataresetek: Tuple[Hatareset, ...]
-    kerdesek: Tuple[Lathato, ...]
+    kerdesek: Tuple[Tuple[KerdesRes, Lathato], ...]   # (a tárgyaló szakasz: ertelmezes / modszertan, a cím)
 
 
 def _opcionalis(kezi):
@@ -80,10 +80,10 @@ def _opcionalis(kezi):
 
 
 def szamit(korny):
-    """A szakasz lapmodellje. A helyek a tábla rendjében állnak (a csoportok az első helyük rendjében)."""
+    """A szakasz lapmodellje. A helyek kánoni rendben állnak, a b03 egyetlen sorrendjében (Z13, O28; a csoportok az első helyük rendjében)."""
     b, motivum = korny.b, korny.motivum
     v = vizsgalat.szamit(korny)
-    sorok = sorted(bemenet.b03_elofordulasok(b, motivum), key=lambda s: s.fajl_sorszam)
+    sorok = bemenet.b03_elofordulasok(b, motivum)
     konyvek = bemenet.b63_konyvek(b)
     kiejtes = szavak.kiejtes(b)
     karoli = bemenet.b07_karoli(b)
@@ -132,7 +132,8 @@ def szamit(korny):
             szavak=tuple(lancszo(strong) for strong in strongok) if fajta is MaradtFajta.SZO else (),
             nevek=tuple(proza(html_ben(r)) for r in reszek) if fajta is MaradtFajta.NEVES_SZOPAR else (),
             helyek=tuple(MaradtHely(t.igehely, t.igehely.horgony(),
-                                    _opcionalis(html_ben(t.funkcio_magyarazat or t.funkcio_cimke or None)))
+                                    # rövid címke és horgony; a teljes funkciómondat csak a 2.1-ben (Z13 O27, D55 4.)
+                                    _opcionalis(html_ben(t.funkcio_cimke or None)))
                          for t in tagok),
             genezis=genezis, oszovetseg=len(tagok) - genezis - ujszov, ujszovetseg=ujszov))
 
@@ -145,7 +146,7 @@ def szamit(korny):
         maradt=tuple(maradt),
         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok
                           if s.megbizhatosag is not None and s.megbizhatosag is not Megbizhatosag.MAGAS),
-        kerdesek=tuple(proza(k) for k in motivum_be.nyitott_kerdesek(b, motivum)))
+        kerdesek=tuple((KerdesRes(res), proza(k)) for res, k in motivum_be.nyitott_kerdesek(b, motivum)))
 
 
 def kapu(modell):

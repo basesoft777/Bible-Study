@@ -180,7 +180,8 @@ class Szakaszrend(unittest.TestCase):
         finally:
             szakaszok._rend = eredeti_rend
         for elem in ('- [3. Szótári háttér](#3-szótári-háttér)', '- [5. Kereszthivatkozások](#5-kereszthivatkozások)',
-                     '- [6. LXX-fordítói döntések](#6-lxx-fordítói-döntések)',
+                     '- [6. A görög Ószövetség fordításának szóválasztásai]'
+                     '(#6-a-görög-ószövetség-fordításának-szóválasztásai)',   # cim.lxx (sablontábla)
                      '- [7. Hatástörténet: ókori fordítások és értelmezők](#7-hatástörténet-ókori-fordítások-és-értelmezők)',
                      '- [9. Kapcsolatok](#9-kapcsolatok)'):
             self.assertIn(elem, uj)
@@ -191,21 +192,37 @@ class Szakaszrend(unittest.TestCase):
         self.assertEqual(len(_hibas_linkek(uj)), len(_hibas_linkek(alap)))
 
     def test_jelmagyarazat_szakaszszamai_a_szakaszrendbol(self):
-        """A Jelmagyarázat szakaszszámai (a szótári pontok, a 4.11 mutatója, a Hatástörténet) a szakaszrend számát
-        viselik, látható szövegként is: az alaprenden (4 és 9) és a cserélt renden (3 és 7)."""
+        """A Jelmagyarázat szakaszszámai (a Szótári háttér és a Hatástörténet) a szakaszrend számát viselik, látható
+        szövegként is: az alaprenden (4 és 9) és a cserélt renden (3 és 7). A szótári pontok névvel, szám nélkül
+        állnak (Z13 O70, D55 10.)."""
         for rend, s4, s9 in ((None, 4, 9), (_cserelt_szakaszrend(), 3, 7)):
             keret = _keret(rend)
             self.assertEqual((keret.rend.sorszam(MD.SZOCIKKEK), keret.rend.sorszam(MD.HATASTORTENET)), (s4, s9))
             iro = Lapiro()
             MD.megjelenit_jelmagyarazat(iro, SZ.Ures(), keret, fo._forrasok(keret.b, bemenet.b01_licencek(keret.b), ()))
             szoveg = '\n'.join(s.szoveg for s in iro.kesz())
-            self.assertIn('**A szótári pontok** (%d. Szótári háttér)' % s4, szoveg)
-            self.assertIn('%d.10 kiejtés (magyaros); %d.11 visszhang: ókori fordítások (a %d. szakaszban)'
-                          % (s4, s4, s9), szoveg)
-            self.assertIn('A %d.1–%d.10 nyelvenként, szavanként áll, a %d.11–%d.14 a motívum egészére vonatkozik.'
-                          % (s4, s4, s4, s4), szoveg)
+            self.assertIn('**A szótári kérdések** (%d. Szótári háttér): nyelvenként és szavanként alapjelentés; '
+                          'mélységi szócikk; ' % s4, szoveg)
+            self.assertIn('versenkénti jelentés; a motívum egészéről tematikus index', szoveg)
+            self.assertIn('A szócikkben csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik.', szoveg)
+            self.assertNotIn('kiejtés (magyaros)', szoveg)
+            self.assertNotIn('visszhang', szoveg)
+            self.assertNotRegex(szoveg, r'\b%d\.\d+\b' % s4)
             self.assertIn('olvasatát a %d. szakasz mutatja' % s9, szoveg)
             self.assertIn('licenc: minden jog fenntartva', szoveg)
+
+    def test_jelmagyarazat_szotarnevei_a_nevtablabol(self):
+        """O12 (F241 D54): a TBESH/TBESG feloldása a névtábla `irod_szotar` sora, nem saját szöveg; a régi hamis
+        „Tyndale …” alak nem áll a lapon."""
+        keret = _keret(None)
+        iro = Lapiro()
+        MD.megjelenit_jelmagyarazat(iro, SZ.Ures(), keret, fo._forrasok(keret.b, bemenet.b01_licencek(keret.b), ()))
+        szoveg = '\n'.join(s.szoveg for s in iro.kesz())
+        for kulcs in konfig.JM_SZOTARAK:
+            self.assertIn(keret.ny.nev('irod_szotar', kulcs)._nev, szoveg)
+        self.assertIn('TBESH (Translators Brief lexicon of Extended Strongs for Hebrew), TBESG (Translators Brief '
+                      'lexicon of Extended Strongs for Greek),', szoveg)
+        self.assertNotIn('Tyndale', szoveg)
 
 
 _CSEREK = (('kizart', 'szocikkek'), ('lxx', 'kereszthivatkozasok'), ('kapcsolatok', 'hatastortenet'))

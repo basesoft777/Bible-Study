@@ -119,8 +119,8 @@ forras	B38	a visszhang-megfelelők táblája	olvasoi_forrasnev (a kézi forráss
 forras	B74	az SBL Greek New Testament apparátusa	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 kezi_forrasfajl	konkordancia/Vulgata_Clementina.tsv	a Vulgata (Clementina)	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 irod_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906)	FAJL_TELJES_NEV
-irod_szotar	konkordancia/TBESG.txt	TBESG (Tyndale Brief lexicon of Extended Strongs for Greek)	FAJL_TELJES_NEV
-irod_szotar	konkordancia/TBESH.txt	TBESH (Tyndale Brief lexicon of Extended Strongs for Hebrew)	FAJL_TELJES_NEV
+irod_szotar	konkordancia/TBESG.txt	TBESG (Translators Brief lexicon of Extended Strongs for Greek)	uj
+irod_szotar	konkordancia/TBESH.txt	TBESH (Translators Brief lexicon of Extended Strongs for Hebrew)	uj
 irod_szotar	konkordancia/UBS_DNTG_referenciak.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DNTG_jelentesek.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DBH_referenciak.tsv	UBS DBH (UBS Dictionary of Biblical Hebrew — Semantic Dictionary of Biblical Hebrew)	FAJL_TELJES_NEV

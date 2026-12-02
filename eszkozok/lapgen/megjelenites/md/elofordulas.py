@@ -4,7 +4,7 @@ Minden látható mondat a sablontáblából jön (`e2.*`, `e21.*` kulcsok); itt 
 A tábla alatti jegyzet rövid, egysoros mondat a sor igazolásáról és a jelentéscímke indokáról; az azonos
 szövegű jegyzet egyszer áll, több sor is mutathat rá. A teljes belső leírás megjegyzésben marad.
 """
-from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, SzovetsegKod, UbsForras
+from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, PontKetesseg, SzovetsegKod, UbsForras
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel, lj_fej, lj_hivatkozas
 from lapgen.szoveg import prov
@@ -17,7 +17,6 @@ FEJLEC = ('e2.fejlec.igehely', 'e2.fejlec.kulcsszo', 'e2.fejlec.jelentes', 'e2.f
 _SZOVETSEG_SABLON = {
     SzovetsegKod.FOKENT_OSZ: 'e2.kov.fokent_osz',
     SzovetsegKod.FOKENT_USZ: 'e2.kov.fokent_usz',
-    SzovetsegKod.MINDKETTO: 'e2.kov.mindketto',
     SzovetsegKod.CSAK_OSZ: 'e2.kov.csak_osz',
     SzovetsegKod.CSAK_USZ: 'e2.kov.csak_usz',
 }
@@ -46,20 +45,15 @@ def _osszegzo(ny, o):
         megb = ny.s('e2.megb.vegyes', magas=o.magas, tobbi=o.helyek - o.magas)
     else:
         megb = ny.s('e2.megb.mind', magas=o.magas)
+    # a minősítés önálló mondat, „Következtetés:” címke nélkül; a lelet számait nem mondja újra (Z13 O32, D55 6.)
     kov = []
     if o.sulypont_konyv is not None:
-        kov.append(ny.s('e2.kov.sulypont', konyv=o.sulypont_konyv, n=o.helyek, db=o.sulypont_db))
-    if o.szovetseg is SzovetsegKod.FOKENT_OSZ:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], usz=o.usz))
-    elif o.szovetseg is SzovetsegKod.FOKENT_USZ:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], osz=o.osz))
-    elif o.szovetseg is SzovetsegKod.MINDKETTO:
-        kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg], osz=o.osz, usz=o.usz))
-    else:
+        kov.append(ny.s('e2.kov.sulypont', konyv=o.sulypont_konyv, db=o.sulypont_db))
+    if o.szovetseg in _SZOVETSEG_SABLON:   # MINDKETTO: a két szám a lelet mondatában áll, nincs mit hozzátenni
         kov.append(ny.s(_SZOVETSEG_SABLON[o.szovetseg]))
     if o.bizonytalan:
         kov.append(ny.s('e2.kov.bizonytalan'))
-    return ny.s('e2.osszegzo', lelet=lelet, megb=megb, kov=tuple(kov))
+    return ny.s('e2.osszegzo', mondatok=(lelet, megb) + tuple(kov))
 
 
 # --- a tábla cellái ---------------------------------------------------------------------------------------------
@@ -190,7 +184,6 @@ def _cella(ny, tartalom, *jelek):
 
 def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
     jel = (lj_hivatkozas(szakasz, jegyzetszam),) if jegyzetszam else ()
-    tematikus = sor.tematikus_szo_nelkul or sor.sajat_szo
     if sor.tematikus_szo_nelkul:
         strong = ny.s('e2.strong.nincs_lanc')
     else:
@@ -198,7 +191,7 @@ def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
     iro.tabla_sor((
         _cella(ny, ny.s('e2.igehely_link', hely=sor.igehely, horgony=sor.horgony)),
         _cella(ny, _kulcsszo(ny, sor)),
-        _cella(ny, _jelentes(ny, sor), *(() if tematikus else jel)),
+        _cella(ny, _jelentes(ny, sor)),   # a jegyzetjel egyszer, a Bizonyosság cellában (Z13, O41)
         _cella(ny, sor.funkcio_cimke if sor.funkcio_cimke is not None else ny.s('jel.nincs')),
         _cella(ny, ny.s('e2.pardes', szintek=tuple(ny.nev('pardes_szint', sz) for sz in sor.pardes_szintek))
                if sor.pardes_szintek else ny.s('jel.nincs')),
@@ -293,6 +286,16 @@ def _tomor(ny, token):
     return None
 
 
+def _ketes_mondat(ny, sor):
+    """Ha a sor valamelyik szavának címkéje kétes jelentéspontú BDB-példán áll (`kartya.ketes_pont`), a jegyzet
+    bizonytalansági mondata; különben None."""
+    okok = {i.ketes for token in sor.jelentes for i in token.indokok
+            if i.fajta is IndokFajta.BDB_PELDA and i.ketes is not None}
+    if not okok:
+        return None
+    return ny.s('e2.jm.ketes.tanu' if PontKetesseg.TANU in okok else 'e2.jm.ketes.illesztes')
+
+
 def _jegyzet(ny, sor, szopar):
     """A sor jegyzetének látható mondata."""
     jegyzet = sor.jegyzet
@@ -305,6 +308,10 @@ def _jegyzet(ny, sor, szopar):
             return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv), szo=alak.alak, kiejtes=alak.kiejtes)
         return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv, 'kiejtes_nelkul'), szo=alak.alak)
     igazolas = _igazolas(ny, jegyzet)
+    ketes = _ketes_mondat(ny, sor)
+    if ketes is not None:
+        # a kétes jelentéspontú BDB-példát a jegyzet nem mondja igazoltnak (Z13, O36, D55 7.)
+        return ny.s('e2.jegyzet.ketes', igazolas=igazolas, ketes=ketes) if igazolas is not None else ketes
     if szopar or len(sor.jelentes) > 1:
         mondatok = [igazolas] if igazolas is not None else []
         for token in sor.jelentes:

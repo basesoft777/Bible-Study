@@ -12,6 +12,7 @@ Targum-forrás; a régi kód ezt kódba írt könyvlistából vette, és a forr�
 mondott. A Peshitta mondata a forrás állapotából (B73) jön.
 """
 import dataclasses
+from dataclasses import replace as _felulir
 import datetime
 import enum
 from typing import Optional, Tuple
@@ -241,7 +242,7 @@ class UszTabla:
 
 @dataclasses.dataclass(frozen=True)
 class Tanu:
-    hely: Igehely
+    helyek: Tuple[Igehely, ...]          # az azonos tanú-cellájú és idézetű sorok egy sorban (Z13 O104, D55 15.)
     tanu: Lathato
     mu: Lathato
     fejezet: Optional[int]
@@ -388,7 +389,7 @@ def _osz(f, motivum):
     if not okori or not lanc:
         return None
     targum = ht_be.b64_targum(f.b)
-    mag = lanc_mag(f.b, motivum, sorted(f.sorok, key=lambda s: s.fajl_sorszam), bemenet.b07_karoli(f.b))
+    mag = lanc_mag(f.b, motivum, f.sorok, bemenet.b07_karoli(f.b))
     szopar = mag is None
     szavak = tuple(g for g, _v in lanc)
     lanc_versek = dict(lanc)
@@ -496,7 +497,7 @@ def _osz(f, motivum):
 
 def _par(f, motivum):
     """A szópáros formula másik szava (a régi `par_nev`): a formula-elem második tagja."""
-    for s in sorted(f.sorok, key=lambda x: x.fajl_sorszam):
+    for s in f.sorok:
         reszek = s.gerinc_reszek
         if len(reszek) == 2 and all(isinstance(r, Strong) and r.heber for r in reszek):
             return f.szo(reszek[1])
@@ -638,13 +639,28 @@ def _tanuk(f, motivum):
         latott.add((r.igehely, r.hagyomany.ertek))
         targyalt = () if r.forras is TanuForras.CHAIN_LINEAGE or r.tanu_helyek in ((), (r.igehely,)) \
             else r.tanu_helyek
-        tanuk.append(Tanu(hely=r.igehely, tanu=proza(szocikkek_sz.tablaban(r.tanu)),
+        tanuk.append(Tanu(helyek=(r.igehely,), tanu=proza(szocikkek_sz.tablaban(r.tanu)),
                           mu=idezet(szocikkek_sz.tablaban(r.mu)), fejezet=r.fejezet, resz=r.resz,
                           hagyomany=r.hagyomany,
                           kor=proza(szocikkek_sz.tablaban(r.kor)) if r.kor is not None else None,
                           kapcsolat=proza(szocikkek_sz.tablaban(r.kapcsolat)), targyalt=targyalt, forras=r.forras,
                           lekerdezve=r.lekerdezve, biblindex=r.biblindex))
-    return Tanuk(tuple(tanuk), len({t.hely for t in tanuk}), any(t.forras is TanuForras.GLOSSA for t in tanuk))
+    return Tanuk(_osszevon(tanuk), len({h for t in tanuk for h in t.helyek}),
+                 any(t.forras is TanuForras.GLOSSA for t in tanuk))
+
+
+def _osszevon(tanuk):
+    """Az azonos tanú-cellájú és idézetű sorok egy sorba kerülnek, a helyek felsorolásával; az azonos szerző sorai
+    egymás alatt állnak, a szerző első helye szerinti sorrendben (Z13 O104, D55 15.)."""
+    csoport = {}
+    for t in tanuk:
+        kulcs = _felulir(t, helyek=())
+        csoport.setdefault(kulcs, []).extend(t.helyek)
+    szerzo = {}
+    for i, k in enumerate(csoport):
+        szerzo.setdefault(k.tanu, i)
+    sorrend = sorted(enumerate(csoport.items()), key=lambda x: (szerzo[x[1][0].tanu], x[0]))
+    return tuple(_felulir(k, helyek=tuple(h)) for _, (k, h) in sorrend)
 
 
 def szamit(korny):

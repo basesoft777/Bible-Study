@@ -40,6 +40,13 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
                          [Igehely('1Móz 3:17'), Igehely('1Móz 3:23')])
 
+    def test_az_5moz_konyvnev_is_kiemelheto(self):
+        """O66 (Z13): a 4. és 5. számelőtagú könyvnév (5Móz) is könyvnév; a motívum helye kiemelt."""
+        j = _jelolt('1Móz 7:11; 5Móz 8:7; 4Móz 20:11')
+        K.kiemel(j, [], {'5Móz 8:7', '4Móz 20:11'}, _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
+                         [Igehely('5Móz 8:7'), Igehely('4Móz 20:11')])
+
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))
@@ -214,7 +221,18 @@ class ElavultThayer(unittest.TestCase):
         from lapgen.bemenet import gerinc as gerinc_be
         from lapgen.szamitas import szocikkek as SZ
         f = SZ._Forrasok(self.b, MotivumId('ISTENTISZT-001'))
-        sz = gerinc_be.gerinc(self.b).thayer_fa('G2532', f.forditasok)[0][0]
+
+        class _ElavultSz9:
+            """Szintetikus elavult sor: a G2532 sz9-et a 94af702b (2026-11-30) újrafordította, a táblában ma nincs
+            `elavult` állapotú Thayer-sor; az ág működését a valódi sz9 szövegén, elavult állapottal mérjük."""
+            def __init__(self, alap):
+                self.alap = alap
+
+            def nyers(self, *k):
+                r = self.alap.nyers(*k)
+                return (r[0], 'elavult') + tuple(r[2:]) if k[3] == 'sz9' and r and r[0] else r
+
+        sz = gerinc_be.gerinc(self.b).thayer_fa('G2532', _ElavultSz9(f.forditasok))[0][0]
         self.assertIn('sz9', sz['elavult'])
         sor = next(x for x in sz['szakaszok'] if x[4] == 'sz9')
         self.assertTrue(sor[2])                         # a régi magyar szöveg áll, nem „fordításra vár”
@@ -231,12 +249,12 @@ class ElavultThayer(unittest.TestCase):
         iro = Lapiro()
         iro.sor(*md_kartya.darabok(self.ny, darabok, None))
         sor = iro.kesz()[0]
-        self.assertEqual(sor.szoveg, 'régi szöveg *(a fordítás felülvizsgálat alatt)*')
+        self.assertEqual(sor.szoveg, 'régi szöveg *(a magyar fordítás itt még nem végleges)*')   # s4.p2.jel.felulvizsgalat
         self.assertEqual([f for _k, _v, f in sor.tartomanyok], [Fajta.IDEZET, Fajta.SABLON])
         gl = KL.Glossza((self.b.forrasszoveg('B14', 'forditas_hu', 'régi', Strong('G2532')),), False, True)
         iro = Lapiro()
         iro.sor(md_kartya._gl(self.ny, kartya_sz._g(gl)))
-        self.assertEqual(iro.kesz()[0].szoveg, 'régi *(a fordítás felülvizsgálat alatt)*')
+        self.assertEqual(iro.kesz()[0].szoveg, 'régi *(a magyar fordítás itt még nem végleges)*')   # s4.felulvizsgalat
 
     def test_az_elavult_szakasz_a_forditas_allapotba_kerul(self):
         from lapgen.szamitas import szocikkek as SZ
@@ -444,7 +462,7 @@ class AtvettTetelek(unittest.TestCase):
         link. (A könyvnév-hiba javítása az N146 tétele.)"""
         import re
         szoveg = self.lap['HAMART-001']
-        jel = '*(a Károliban nincs ilyen vers'
+        jel = '*(a Károli-fordításban nincs ilyen vers'   # s4.p2.jel.nincs_karoli
         for vers in ('1Sám 3:26', '1Sám 26:29', 'Jób 14:23', 'Jer 12:18', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
             helyek = [m.end() for m in re.finditer(r'(?<![\w:])%s(?![\d])' % re.escape(vers), szoveg)]
             self.assertTrue(helyek, vers)
@@ -496,6 +514,20 @@ class Thayer(unittest.TestCase):
                         mert += 1
                         self.assertNotIn(angol[:40], lap, '%s %s#%s' % (azonosito, kod, r['sorszam']))
         self.assertGreater(mert, 0)
+
+
+class KetesPont(unittest.TestCase):
+    """Z13, O36 (D55 7.): a kétes jelentéspont egy predikátum; a kártya gyenge jelölése és a 2. tábla jegyzete is ezt
+    olvassa, a jegyzet két ága az ok szerint."""
+
+    def test_a_ket_ag_es_a_biztos_sor(self):
+        from lapgen.ertekek import PontKetesseg
+        self.assertIsNone(K.ketes_pont({'bizonyossag': 'biztos'}))
+        self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:jp_tanu_elter'}), PontKetesseg.TANU)
+        self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:jp_tanu_sefaria'}), PontKetesseg.TANU)
+        for ok in ('jp_illesztes', 'jp_hatar', 'jp_tavol'):
+            self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:' + ok}), PontKetesseg.ILLESZTES)
+        self.assertEqual(K.bizonytalan_kodok({'bizonyossag': 'ketes:jp_hatar'}), [K.BIZONYTALAN_PONT])
 
 
 if __name__ == '__main__':

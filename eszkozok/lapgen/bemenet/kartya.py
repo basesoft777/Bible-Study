@@ -20,10 +20,12 @@ import bdb_rovidites
 import bdb_vj_szabaly
 
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.ertekek import PontKetesseg
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 
 # --- hivatkozások a szövegben (a régi `hivatkozasok_a_szovegben`, a kiemelés mércéje) --------------------------------
-_KONYV_RE = re.compile(r'((?:[1-3])?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüűÁÉÍÓÖŐÚÜŰ]*)\s+$')
+# a könyvnév számelőtagja 1–5 (5Móz; Z13, O66): a számjegy utáni betűtől nem kezdődhet könyvnév
+_KONYV_RE = re.compile(r'((?<!\d)(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüűÁÉÍÓÖŐÚÜŰ]*)\s+$')
 _FV_RE = re.compile(r'(?<![\w:^])(\d+):(\d+)(?![\d])')
 _FOLYT_RE = re.compile(r'(?:\s*[-–]\s*\d+(?![\d:]))?\s*,\s*(\d+)(?![\d:\w])(?!\s+[A-ZÁÉÍÓÖŐÚÜŰ])')
 
@@ -264,7 +266,7 @@ MARK_ZAR = Jeloles(JelFajta.MARK_ZAR, None, '</mark>')
 ABBR_ZAR = Jeloles(JelFajta.ABBR_ZAR, None, '</abbr>')
 LRM = Jeloles(JelFajta.LRM, None, bdb_rovidites.LRM)
 # árnyékmondatok (az 5. ellenőrzés E1 tétele; összevetés a sablontáblával: `teszt_kartya.Arnyekmondat`):
-NINCS_KAROLI_BELSO = ' *(a Károliban nincs ilyen vers: a szótár hivatkozása)*'     # s4.p2.jel.nincs_karoli
+NINCS_KAROLI_BELSO = ' *(a Károli-fordításban nincs ilyen vers; a hivatkozás a szótárból származik)*'   # s4.p2.jel.nincs_karoli
 KAROLI_BELSO = ' (héber számozás: %s)'                                             # s4.p2.jel.karoli.*
 
 
@@ -439,8 +441,8 @@ def takaritas(bek):
             bek.sub(rx, uj, vedett=_OLV_VEDETT, soronkent=True)
 
 
-FEJ_KERET = '**A szócikk feje (nyelvi háttér).** '         # árnyék: s4.p2.app.fej.eleje
-_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk feje \(nyelvi háttér\)\.\*\* )[HG]\d{1,4}[a-z]?\. [^֐-׿יִ-ﭏ\[\n]*?'
+FEJ_KERET = '**A szócikk nyelvi bevezetője.** '         # árnyék: s4.p2.app.fej.eleje
+_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk (?:nyelvi bevezetője|feje \(nyelvi háttér\))\.\*\* )[HG]\d{1,4}[a-z]?\. [^֐-׿יִ-ﭏ\[\n]*?'
                            r'(?=(?:[IV]+\. )?\[?[֐-׿יִ-ﭏ])')
 _SZAMLALO_RX = re.compile(r'(?:(?<=[֐-׿יִ-ﭏ\]‎])‎?|(?<=Qal)|(?<=[`\']al)|(?<=[`\']el)|(?<=[`\']il)|'
                           r'(?<=Hiphil)|(?<=Hophal)|(?<=Niphal))_\d+(?=[\s,;.)\]])')
@@ -503,9 +505,22 @@ def bizonytalan_kodok(r):
     kodok = [o for o in (r.get('okkod') or '').split(',') if o in bdb_vj_szabaly.BIZONYTALAN_OK]
     if r.get('vers_feloldas') in bdb_vj_szabaly.BIZONYTALAN_VERS:
         kodok.append(r['vers_feloldas'])
-    if (r.get('bizonyossag') or '').startswith('ketes'):
+    if ketes_pont(r) is not None:
         kodok.append(BIZONYTALAN_PONT)
     return kodok
+
+
+_TANU_OKOK = ('ketes:jp_tanu_elter', 'ketes:jp_tanu_sefaria')
+
+
+def ketes_pont(r):
+    """A jelentéspont kétessége (SEMA 2.29 `bizonyossag`): egy predikátum minden blokknak (Z13, O36, D55 7.).
+    None: biztos; `PontKetesseg.TANU`: független tanú más pontot ad; `PontKetesseg.ILLESZTES`: a hely gépileg nem
+    rendelhető biztosan ponthoz (`jp_illesztes`, `jp_hatar`, `jp_tavol`)."""
+    b = (r.get('bizonyossag') or '').strip()
+    if not b.startswith('ketes'):
+        return None
+    return PontKetesseg.TANU if b in _TANU_OKOK else PontKetesseg.ILLESZTES
 
 
 BIZONYTALAN_PONT = 'ketes_pont'

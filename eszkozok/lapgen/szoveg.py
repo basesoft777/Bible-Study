@@ -542,6 +542,28 @@ def sablon(sor, **parameterek):
     return Lathato(_osszevon(szegmensek), _ENGEDELY)
 
 
+def mondatkezdo(lathato):
+    """A látható szöveg mondatkezdő alakja: az első betű nagybetű, minden más (a szegmensek fajtája is) változatlan.
+    Ott kell, ahol egy kisbetűvel kezdődő darab (pl. a kézi indoklás) önállóan kerül cella vagy mondat elejére
+    (Z13, O53: az „Indok” cella)."""
+    if not isinstance(lathato, Lathato):
+        raise SzovegHiba('mondatkezdo(): Lathato kell, nem ez: %s' % type(lathato).__name__)
+    szegmensek = list(lathato._szegmensek)
+    for i, (fajta, szoveg) in enumerate(szegmensek):
+        if fajta is Fajta.HORGONY:
+            continue
+        j = next((k for k, c in enumerate(szoveg) if c.isalpha()), None)
+        if j is None:
+            if szoveg.strip():
+                break   # nem betűvel kezdődik (szám, írásjel): nincs mit nagybetűsíteni
+            continue
+        if szoveg[:j].strip() and not set(szoveg[:j].strip()) <= set('*_'):
+            break       # a betű előtt jelölésen kívüli más jel áll
+        szegmensek[i] = (fajta, szoveg[:j] + szoveg[j].upper() + szoveg[j + 1:])
+        break
+    return Lathato(szegmensek, _ENGEDELY)
+
+
 def _osszevon(szegmensek):
     """Az egymást követő azonos fajtájú szegmensek összevonása (a kiírt szöveg nem változik)."""
     ki = []
@@ -578,6 +600,15 @@ def kiiras(lathato):
 
 
 _CIM_HORGONY_TILTOTT_RX = re.compile(r'[^\w\- ]')
+
+
+def osszetett_horgony(*reszek):
+    """Szerkezeti horgony kötőjellel összefűzött részekből (`szotari-heber-3`); a részek szövegek vagy egész számok.
+    Nem látható szöveg: a horgony a lapon csak azonosító."""
+    for r in reszek:
+        if isinstance(r, bool) or not isinstance(r, (str, int)) or r == '':
+            raise SzovegHiba('osszetett_horgony(): a rész nem üres szöveg vagy egész szám legyen: %r' % (r,))
+    return Horgony('-'.join('%s' % r for r in reszek))
 
 
 def cim_horgony(cim):

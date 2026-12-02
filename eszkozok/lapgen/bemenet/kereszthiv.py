@@ -322,8 +322,27 @@ def _szavazatok(szoveg):
     return tuple(elemek)
 
 
-def _ajanlas(fo, konyvek):
+def ajanlasbol(fo):
+    """Igaz, ha a jelölés forrása kereszthivatkozás-gyűjtemény ajánlása (TSK, Károli)."""
+    return fo.startswith((_ELOTAG_TSK_KAROLI, _ELOTAG_TSK, _ELOTAG_KAROLI))
+
+
+def naplobol(fo, forras):
+    """Igaz, ha a jelölés forrása a motívum korábbi kereszthivatkozás-naplójának minősítése."""
+    return fo.startswith('napló:') or (not fo and 'napló:' in forras)
+
+
+def kereszthivbol_vizsgalt(fo, forras):
+    """A „kereszthivatkozásból vizsgált” hely egyetlen predikátuma (Z13, O55): a 3. szakasz (`vizsgalt`) és a
+    6. szakasz Minősítése (`kereszthiv_jeloltek`) is ezt olvassa. `fo` a forrás-mező első része, a napló-farok
+    nélkül."""
+    return ajanlasbol(fo) or naplobol(fo, forras)
+
+
+def _ajanlas(fo, konyvek, forras=''):
     """A forrás-mező első részének szerkezete (a régi `jeloles_oka` kereszthivatkozásos ágai)."""
+    if not ajanlasbol(fo) and naplobol(fo, forras):
+        return Ajanlas(AjanlasFajta.NAPLO)
     helyek = _HELY_RX.findall(fo)
     elso = _igehely(helyek[0], konyvek) if helyek else None
     if fo.startswith(_ELOTAG_TSK_KAROLI):
@@ -407,16 +426,16 @@ def kereszthiv_jeloltek(b, motivum):
     ki = []
     for sor in tabla.sorok:
         forras = sor[idx['forras_kereses']]
+        reszek = forras.split(_MEZO_ELVALASZTO)
+        fo = _NAPLO_RX.split(reszek[0].strip())[0].strip()
         if (sor[idx['id']] != motivum.kod or sor[idx['jelolt_tipus']] != _ELOFORDULAS_JELOLT
-                or not forras.startswith((_ELOTAG_TSK, _ELOTAG_KAROLI))):
+                or not kereszthivbol_vizsgalt(fo, forras)):
             continue
         igehely = dontes_be.vers_igehely(sor[idx['igehely']])
         try:
             dontes = Dontes(sor[idx['dontes']])
         except ValueError:
             raise BemenetHiba('B04: ismeretlen döntés-érték: %r (%s)' % (sor[idx['dontes']], igehely.kod)) from None
-        reszek = forras.split(_MEZO_ELVALASZTO)
-        fo = _NAPLO_RX.split(reszek[0].strip())[0].strip()
         p = _PROV_RX.search(forras)
         indok_fo = sor[idx['indoklas']].partition(_MEZO_ELVALASZTO)[0]
         lathato, indok = '', ()
@@ -425,7 +444,7 @@ def kereszthiv_jeloltek(b, motivum):
             indok = _indok(b, lathato, igehely.kod, b_id, mezo)
         ok = okok.besorol(b.belso('B04', 'indoklas', indok_fo)) if dontes is Dontes.ELUTASITVA else None
         ki.append(KhJelolt(
-            igehely=igehely, dontes=dontes, ajanlas=_ajanlas(fo, konyvek), indok=indok, ok=ok,
+            igehely=igehely, dontes=dontes, ajanlas=_ajanlas(fo, konyvek, forras), indok=indok, ok=ok,
             ok_ismetles=bool(ok is not None and indok and cimke_ismetles(ok.cimke.ertek, lathato)),
             prov=ProvSor(p.group('scope'), p.group('forras'), p.group('ts')) if p else None))
     return tuple(ki)

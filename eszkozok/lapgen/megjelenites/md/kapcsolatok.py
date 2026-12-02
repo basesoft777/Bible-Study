@@ -16,6 +16,7 @@ from lapgen.szoveg import prov, prov_fuz
 AZONOSITO = 'kapcsolatok'
 AZONOSITO_KAPCSOLODO = 'kapcsolodo'
 ELOFORDULASOK = 'elofordulasok'   # a helyek saját PaRDeS-szintje itt áll (a hatókör-mondat hivatkozik rá)
+KERESZTHIV = 'kereszthivatkozasok'   # üres táblánál a helyek közti kereszthivatkozások helye (Z13, O94)
 _TIPUS, _TIPUS_MONDAT, _MK_TIPUS = 'kapcsolat_tipus', 'kapcsolat_tipus_mondat', 'motivumkozi_tipus'
 _FEJLEC = ('s7.fejlec.forras', 's7.fejlec.cel', 's7.fejlec.tipus', 's7.fejlec.funkcio', 's7.fejlec.bizonyossag',
            's7.fejlec.pardes')
@@ -43,9 +44,13 @@ def _nev(ny, tipus, kulcs):
     return ny.s('ertek.nev', n=ny.nev(tipus, kulcs))
 
 
-def olvasoi(ny, m):
-    """A 7. szakasz olvasói bekezdése (a régi `olvasoi_kovetkeztetes.kapcsolatok`, az új szerkezetű lap alakjában)."""
+def olvasoi(ny, m, kh_szakasz=None):
+    """A 7. szakasz olvasói bekezdése (a régi `olvasoi_kovetkeztetes.kapcsolatok`, az új szerkezetű lap alakjában).
+    Üres táblánál, ha a lap a 6. szakaszban helyeket köt össze, a mondat oda utal (Z13, O94; `kh_szakasz`: a
+    szakasz sorszáma)."""
     if not m.n:
+        if m.kereszthiv_parok and kh_szakasz is not None:
+            return ny.s('s7.olvasoi.ures.kereszthiv', szakasz=kh_szakasz)
         return ny.s('s7.olvasoi.ures')
     tipusok = tuple(ny.s('s7.tipus_db', n=db, tipus=ny.nev(_TIPUS_MONDAT, t)) for t, db in m.tipusok)
     if m.n == m.magas:
@@ -89,26 +94,22 @@ def _alatamasztas(iro, ny, m, keret, forrasok):
     K.olvasoi_bekezdes(iro, ny.s('s7.alat.olvasoi'))
     iro.sor(prov('GENERÁLT-RÉS: alatamasztas | {} | forrás: {}', konfig.GENERATOR_JELOLO, forrasok.utvonalak))
     iro.ures()
-    if not m.n:
-        iro.sor(ny.s('s7.alat.nincs'))
+    iro.sor(ny.s('s7.alat.bevezeto'))
+    iro.ures()
+    if a.sorok:
+        iro.tabla_sor(tuple(ny.s(k) for k in _ALAT_FEJLEC))
+        iro.tabla_elvalaszto(len(_ALAT_FEJLEC))
+        for s in a.sorok:
+            iro.tabla_sor((ny.s('s7.alat.parok', parok=tuple(_par(ny, p) for p in s.parok)), s.indok))
         iro.ures()
+        iro.sor(ny.s('s7.alat.modszer'), *a.megjegyzesek)
+        iro.ures()
+        if a.nelkul:
+            iro.sor(ny.s('s7.alat.indoklas_nelkul', n=len(a.nelkul), parok=tuple(_par(ny, p) for p in a.nelkul)))
+            iro.ures()
     else:
-        iro.sor(ny.s('s7.alat.bevezeto'))
+        iro.sor(ny.s('s7.alat.nincs_indoklas', n=m.n))
         iro.ures()
-        if a.sorok:
-            iro.tabla_sor(tuple(ny.s(k) for k in _ALAT_FEJLEC))
-            iro.tabla_elvalaszto(len(_ALAT_FEJLEC))
-            for s in a.sorok:
-                iro.tabla_sor((ny.s('s7.alat.parok', parok=tuple(_par(ny, p) for p in s.parok)), s.indok))
-            iro.ures()
-            iro.sor(ny.s('s7.alat.modszer'), *a.megjegyzesek)
-            iro.ures()
-            if a.nelkul:
-                iro.sor(ny.s('s7.alat.indoklas_nelkul', n=len(a.nelkul), parok=tuple(_par(ny, p) for p in a.nelkul)))
-                iro.ures()
-        else:
-            iro.sor(ny.s('s7.alat.nincs_indoklas', n=m.n))
-            iro.ures()
     iro.sor(ny.s('s7.alat.forras'), prov('eredeti: *Proveniencia: `scope=id:{} | forras={} | {}`*', keret.motivum,
                                           prov_fuz('+', forrasok.lista), keret.ts))
     iro.ures()
@@ -118,7 +119,9 @@ def megjelenit(iro, modell, keret, forrasok):
     ny, m = keret.ny, modell
     K.szakasz_cim(iro, keret, AZONOSITO)
     K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
-    K.olvasoi_bekezdes(iro, olvasoi(ny, m))
+    # a 6. szakasz sorszáma csak az üres, de kereszthivatkozással összekötött esetben kell (code-review)
+    kh_szakasz = keret.rend.sorszam(KERESZTHIV) if not m.n and m.kereszthiv_parok else None
+    K.olvasoi_bekezdes(iro, olvasoi(ny, m, kh_szakasz))
     if m.n:
         iro.sor(ny.s('s7.hatokor', n=m.n, cs=len(m.csomopontok), szakasz=keret.rend.sorszam(ELOFORDULASOK)))
         iro.ures()
@@ -129,11 +132,11 @@ def megjelenit(iro, modell, keret, forrasok):
                            _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes)))
         iro.ures()
         _graf(iro, ny, m)
-    else:
-        iro.sor(ny.s('s7.ures'))
-        iro.ures()
+    # üres kapcsolattáblánál a „nincs” egyszer áll, az olvasói bekezdésben, és az Alátámasztás nem készül:
+    # nincs mit indokolni (Z13, O93, O94)
     K.blokk_zar(iro, keret, AZONOSITO)
-    _alatamasztas(iro, ny, m, keret, forrasok)
+    if m.n:
+        _alatamasztas(iro, ny, m, keret, forrasok)
 
 
 # --- 8. Kapcsolódó motívumok ----------------------------------------------------------------------------------
