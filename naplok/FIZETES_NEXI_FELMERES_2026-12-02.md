@@ -51,3 +51,4 @@ Felmérés fiók nélkül (ts=2026-12-02): semmit nem regisztráltam, űrlapot n
 [K] Nexi nem előny: nincs MoR, nincs nyilvános magyar ár, bankszerződés kell, és a megadott oldal nem is kereskedői. A Stripe-döntést (DT978/DT979) nem ingatja meg.
 
 **Kérdés a szerkesztőnek (döntés):** Marad a Stripe (DT978), és a Nexit most elengedjük; ha mégis látni akarod, az árat egyetlen ajánlatkéréssel (külső közlés: csak a te szavadra; a Nexi Hungary +36 1 4212 200) lehetne megkérdezni. Javaslat: elengedjük. Elengedjük?
+**Döntés (a szerkesztő, 2026-12-02, szó szerint): „Igen, marad a Stripe”.** A Nexi elengedve; a DT978/DT979 változatlan.
