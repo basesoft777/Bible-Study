@@ -159,3 +159,5 @@ A (B) a 10 sor kihagyásával kódváltozás nélkül nem jut el a renderelésig
 - (A) **Itt zárul a próbalap:** a lelet a bemenet-réteg 10 bukó sora (B04 ×7, B47 ×3; a 87. sor az `ertelmezes` rés egyetlen forrássora) és az 5 hiányzó `ok_cella`-sor (B65). A megjelenítés kapui egy ANTROP-001-alapú lapon csak a bemenet-réteg javítása után mérhetők.
 
 Javaslatom az (A): a (B1) két kivett szakasz nélkül már nem a motívum lapját mérné, a (B2) pedig a lapot találgatná.
+
+**Döntés:** (A), itt zárul a próbalap (az integrátor, local_019b5cb6, 2026-12-03). A (B) a szerkesztő szavára leállt („igen áll”), a fenti leírás a leállás pillanatának állapota.
