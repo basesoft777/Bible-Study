@@ -42,7 +42,7 @@ BUKAS_RESZLET_KORLAT = 40   # ennyi bukott futás jobjait kérdezzük le (egy gh
 
 
 def ts_most():
-    return datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
+    return datetime.now().astimezone().isoformat(timespec='seconds')
 
 
 def prov(scope, forras):
@@ -145,21 +145,37 @@ def pr_szakasz(nap, repo=None, gh=gh_json, most=None):
     forras = 'gh pr list / gh run list' + (' --repo ' + repo if repo else '')
     most = most or datetime.now(timezone.utc)
     hatar = most - timedelta(days=nap)
-    # a `commits` mező miatt a gh csomópont-korlátja miatt a lekérdezés napi darabokban megy (limit PR_LAPMERET)
+    # a `commits` mező miatt a gh csomópont-korlátja miatt a lekérdezés napi darabokban megy (limit PR_LAPMERET);
+    # ha egy darab betelik, felezzük az időtartományt (legfeljebb 1 órás darabig; ott marad a csonkolás jelzése)
     prek = []
     csonkolt = []
-    ok = None
-    nap_db = int(nap) + (0 if float(nap).is_integer() else 1)
+    hiba = [None]
+
+    def darab(a, b):
+        d, o = gh(['pr', 'list', '--state', 'merged', '--limit', str(PR_LAPMERET), '--search',
+                   'merged:%s..%s' % (a.strftime('%Y-%m-%dT%H:%M:%SZ'), b.strftime('%Y-%m-%dT%H:%M:%SZ')),
+                   '--json', 'number,title,createdAt,mergedAt,commits'], repo)
+        if d is None:
+            hiba[0] = o
+            return None
+        if len(d) >= PR_LAPMERET:
+            if (b - a) > timedelta(hours=1):
+                k = a + (b - a) / 2
+                x = darab(a, k)
+                y = darab(k + timedelta(seconds=1), b)
+                return None if x is None or y is None else x + y
+            csonkolt.append(a.strftime('%Y-%m-%dT%H'))
+        return d
+
+    nap_db = int(-(-nap // 1)) + 1   # ceil(nap)+1: az ablak határának napja is benne van (a pontos szűrést a `hatar` végzi)
     for i in range(nap_db):
-        nap_ = (most - timedelta(days=i)).strftime('%Y-%m-%d')
-        d, ok = gh(['pr', 'list', '--state', 'merged', '--limit', str(PR_LAPMERET), '--search', 'merged:' + nap_,
-                    '--json', 'number,title,createdAt,mergedAt,commits'], repo)
+        nap0 = (most - timedelta(days=i)).replace(hour=0, minute=0, second=0, microsecond=0)
+        d = darab(nap0, nap0 + timedelta(hours=23, minutes=59, seconds=59))
         if d is None:
             prek = None
             break
-        if len(d) >= PR_LAPMERET:
-            csonkolt.append(nap_)
         prek += d
+    ok = hiba[0]
     if prek is None:
         return {'mert': False, 'ok': ok, 'proveniencia': prov(scope, forras)}
     egyedi = {}
@@ -177,13 +193,20 @@ def pr_szakasz(nap, repo=None, gh=gh_json, most=None):
     bukott = []
     jobnevek = {}
     reszlet_ok = None
+    ci_csonkolt = False
+    ci_legregebbi = None
+    jobnev_hiba = 0
     if futasok is None:
         reszlet_ok = ok2
     else:
+        ci_csonkolt = len(futasok) >= CI_LIMIT   # a nyers lista hossza dönt, nem az ablakra szűrté
+        ci_legregebbi = min((f['createdAt'] for f in futasok if f.get('createdAt')), default=None)
         futasok = [f for f in futasok if f.get('createdAt') and _idoparse(f['createdAt']) >= hatar]
         bukott = [f for f in futasok if f.get('conclusion') == 'failure']
         for f in bukott[:BUKAS_RESZLET_KORLAT]:
             r, _o = gh(['run', 'view', str(f['databaseId']), '--json', 'jobs'], repo)
+            if r is None:
+                jobnev_hiba += 1
             for jb in (r or {}).get('jobs', []):
                 if jb.get('conclusion') == 'failure':
                     jobnevek[jb['name']] = jobnevek.get(jb['name'], 0) + 1
@@ -199,7 +222,9 @@ def pr_szakasz(nap, repo=None, gh=gh_json, most=None):
         'legtobb_commit_prek': sorted(sorok, key=lambda s: -s['commit'])[:TOP_VARAKOZAS],
         'csonkolt_napok': csonkolt,
         'ci_futas': None if futasok is None else len(futasok),
-        'ci_csonkolt': futasok is not None and len(futasok) >= CI_LIMIT,
+        'ci_csonkolt': ci_csonkolt,
+        'ci_legregebbi_nyers_futas': ci_legregebbi,
+        'jobnev_lekeres_hiba': jobnev_hiba,
         'ci_bukott_futas': None if futasok is None else len(bukott),
         'bukott_job_reszlet_futasra': min(len(bukott), BUKAS_RESZLET_KORLAT),
         'ismetlodo_bukott_jobok': [{'job': n, 'db': c} for n, c in ismetlodo],
@@ -273,8 +298,10 @@ def markdown(j):
             s.append('CI-futások: **nem mért** — %s' % p['ci_nem_mert'])
         else:
             s.append('CI-futás: %d%s, ebből bukott: %d (jobnevek %d futásra lekérdezve).' %
-                     (p['ci_futas'], ' (CSONKOLT: a %d-es korlát betelt)' % CI_LIMIT if p['ci_csonkolt'] else '',
-                      p['ci_bukott_futas'], p['bukott_job_reszlet_futasra']))
+                     (p['ci_futas'], ' (CSONKOLT: a %d-es korlát betelt, a legrégebbi lekért futás %s: a tényleges lefedett időszak ennél rövidebb)' % (CI_LIMIT, p['ci_legregebbi_nyers_futas']) if p['ci_csonkolt'] else '',
+                      p['ci_bukott_futas'], p['bukott_job_reszlet_futasra'] - p['jobnev_lekeres_hiba']))
+            if p['jobnev_lekeres_hiba']:
+                s.append('FIGYELEM: %d futás jobnevei nem kérdezhetők le (gh hiba): az ismétlődő-lista hiányos.' % p['jobnev_lekeres_hiba'])
             if p['ismetlodo_bukott_jobok']:
                 s.append('Ismétlődő bukott jobok: ' + ', '.join('%s ×%d' % (x['job'], x['db']) for x in p['ismetlodo_bukott_jobok']))
             else:
