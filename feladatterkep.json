@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-03",
-   "commit": "a318ed00"
+   "commit": "4f0fdaff"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6288,6 +6288,26 @@
      "🟢"
     ],
     "sor": 952
+   },
+   {
+    "id": "DT1025",
+    "feladat": "A gépi akadály-jelentés előrehozása a próbalap elé (2026-12-03)",
+    "kerdes": "A DT1023 a három kiegészítőt (döntésfájl-jelzés, kontextus-bontás, gépi akadály-jelentés) a próbalap utánra halasztotta. Induljon-e most helyben csak a gépi akadály-jelentés, Sonnettel?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 953
+   },
+   {
+    "id": "DT1026",
+    "feladat": "A gép sora több futást enged (2026-12-03)",
+    "kerdes": "A VPS-en a gép sora egyszerre egy nehéz futást enged, és a gép nagy része üres (11:10-kor a 8 magból kb. 1,6 dolgozott). Mennyi futás mehet egyszerre, és melyik marad kizárólagos?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 954
    }
   ],
   "javasolt": [],

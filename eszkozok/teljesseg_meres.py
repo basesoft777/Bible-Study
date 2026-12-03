@@ -116,6 +116,24 @@ def rokon_terkep(szoveg):
     return t
 
 
+def szopar_strongok(par_lista, rokon):
+    """A szópár-mód Strong-halmaza: a párok tagjai és rokon alakjaik."""
+    return set().union(*[set(p) for p in par_lista], *[rokon.get(x, set()) for p in par_lista for x in p])
+
+
+def szopar_leiras(par_lista, rokon):
+    """'(G4151|G4152)+(G5590|G5591) | (H5315)+(H2416)'"""
+    return ' | '.join('+'.join('(%s)' % '|'.join(sorted(rokon.get(x, {x}))) for x in p) for p in par_lista)
+
+
+def strong_forrassor(strongok, n, most, szopar=None):
+    """A Strong-háló forrássora. A `strong=` mező mindkét módban a mért halmaz (rendezve, +-szal): a lapgen B05
+    frissességi kapuja ebből igazolja a pillanatképet (F241.P4a; szópár módban korábban hiányzott)."""
+    scope = 'TAHOT-teljes+TAGNT-teljes' + (': egy versben %s' % szopar if szopar else '')
+    return ('scope=%s | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | strong=%s | n=%d | ts=%s'
+            % (scope, '+'.join(sorted(strongok)), n, most))
+
+
 def vers_strongjai(strongok, tahot, tagnt):
     """{vers: {Strong, ...}} a megadott Strongokra (a 2. és 3. háló `reszlet`-kiegészítéséhez)."""
     v = defaultdict(set)
@@ -252,17 +270,15 @@ def main():
         if not par_lista:
             sys.exit('%s: --kollokacio, de nincs A+B alakú gerinc_elem' % mid)
         rokon = rokon_terkep(a.rokon)
-        strongok = set().union(*[set(p) for p in par_lista], *[rokon.get(x, set()) for p in par_lista for x in p])
+        strongok = szopar_strongok(par_lista, rokon)
         vs = vers_strongjai(strongok, L.load_tahot(), L.load_tagnt())
         halok['strong'] = halo_par(par_lista, rokon, vs)
-        leiras = ' | '.join('+'.join('(%s)' % '|'.join(sorted(rokon.get(x, {x}))) for x in p) for p in par_lista)
-        prov_strong = ('scope=TAHOT-teljes+TAGNT-teljes: egy versben %s | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv '
-                       '| n=%d | ts=%s' % (leiras, len(halok['strong']), most))
+        leiras = szopar_leiras(par_lista, rokon)
+        prov_strong = strong_forrassor(strongok, len(halok['strong']), most, szopar=leiras)
         print('# szópár-mód: %s; a szótár-háló Strongjai: %s' % (leiras, ', '.join(sorted(strongok))))
     else:
         halok['strong'] = halo_strong(strongok, L.load_tahot(), L.load_tagnt())
-        prov_strong = ('scope=TAHOT-teljes+TAGNT-teljes | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv '
-                       '| strong=%s | n=%d | ts=%s' % ('+'.join(sorted(strongok)), len(halok['strong']), most))
+        prov_strong = strong_forrassor(strongok, len(halok['strong']), most)
     prov_karoli = ''
     if lemmak:
         halok['karoli'] = halo_karoli(lemmak, L.load_karoli_1908(), tabla)
