@@ -22,6 +22,11 @@ Az új szabály szerint a jegy csak az előtte állókra vár, és a jegyek csak
 2. **Általános lapgen-lépések** (`general.py`, F217, E2–E39 a teljes kapun kívül): rendes jegy, 3–4 GB-os futások. Három ilyen egyszerre + egy kizárólagos tesztsor (14,7 GB csúcs) a 15 GB fölé vihet (lassulás, kill nem várható). A brief szerint csak a tesztsor és a teljes kapu kizárólagos; változtatás a szerkesztő szavára.
 3. **F241-brief 62. sora** a régi `gepsor.py futtat … futtat.py` alakot adja (kizárólagos jelölés nélkül): a belső jegy most FIGYELEM-sort ír; a brief igazítása a gazdáé.
 
+## Az integrátor döntése a két kérdésre (technikai, DT920; #999 bent, merge 4f0fdaff)
+1. A várakozó kizárólagos jegy marad a számlálásban (biztonságos, FIFO-hű); a kihasználás a gépsor-napló hatásmérésével a próbalap után dől el.
+2. A `general.py`, az F217 és az E2–E39 rendes jegy marad, a szerkesztő szava szerint: „nem kell mérni, engedjünk rá mást is a gépre, nem mutatkozik valós kockázat”; a 16 GB swap miatt lassulás jöhet, leállás nem; a próbalap utáni hatásmérés nézi. Az F241-brief 62. sorának igazítása a gazdáé (az integrátor továbbítja).
+A VPS-en a `~/.pardes/gepsor.json` `{"helyek": 3}`, a `gepsor.py allapot` első sora „Helyek száma: 3” (az integrátor jelzése).
+
 ## A VPS beállítófájlja (a PR-ban nincs; a merge után az integrátor hozza létre)
 `/home/biblialex/.pardes/gepsor.json`, tartalma:
 ```json
