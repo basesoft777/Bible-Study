@@ -10,6 +10,7 @@ Futtatás a repó gyökeréből:
 
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -36,7 +37,7 @@ class GepsorTeszt(unittest.TestCase):
         self.tmp = tempfile.mkdtemp(prefix='gepsor_teszt_')
         self.kv = os.path.join(self.tmp, 'gepsor')
         self.uzenetek = []
-        self._env = {k: os.environ.pop(k, None) for k in ('GITHUB_ACTIONS', gepsor.TARTVA_VALTOZO, gepsor.ZAR_TARTVA_VALTOZO)}
+        self._env = {k: os.environ.pop(k, None) for k in ('GITHUB_ACTIONS', gepsor.TARTVA_VALTOZO, gepsor.ZAR_TARTVA_VALTOZO, gepsor.HELYEK_VALTOZO)}
 
     def tearDown(self):
         for k, v in self._env.items():
@@ -58,6 +59,7 @@ class GepsorTeszt(unittest.TestCase):
     def _sor(self, **kw):
         kw.setdefault('kiir', self.uzenetek.append)
         kw.setdefault('alvas', lambda mp: None)
+        kw.setdefault('helyek', 1)
         return gepsor.Sor('teszt', konyvtar=self.kv, **kw)
 
     # --- alapeset -------------------------------------------------------------------------------------------------------
@@ -379,6 +381,232 @@ class GepsorTeszt(unittest.TestCase):
         finally:
             os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
         self.assertEqual(gepsor.jegyek(self.kv), [])
+
+    # --- helyek és kizárólagos futás (F254) ------------------------------------------------------------------------------
+    def _beall(self, **kw):
+        """Beállított (még nem váró) jegy; a sorrend az érkezésé."""
+        kw.setdefault('folyamat_fn', lambda pid: (True, None))
+        s = self._sor(**kw)
+        s.beall()
+        time.sleep(0.005)
+        return s
+
+    def test_helyek_szama_beallitasbol(self):
+        self.assertEqual(gepsor.helyek_szama(self.kv), 1)   # nincs beállítás: 1
+        os.makedirs(self.tmp, exist_ok=True)
+        ut = os.path.join(self.tmp, gepsor.BEALLITAS_NEV)   # a sorkönyvtár mellett
+        with open(ut, 'w', encoding='utf-8') as f:
+            json.dump({'helyek': 3}, f)
+        self.assertEqual(gepsor.helyek_szama(self.kv), 3)
+        for rossz in ('{nem json', '[]', '{"helyek": "x"}', '{"helyek": 0}', '{"helyek": -2}'):
+            with open(ut, 'w', encoding='utf-8') as f:
+                f.write(rossz)
+            self.assertEqual(gepsor.helyek_szama(self.kv), 1, rossz)
+        with open(ut, 'w', encoding='utf-8') as f:
+            json.dump({'helyek': 3}, f)
+        os.environ[gepsor.HELYEK_VALTOZO] = '2'              # a környezeti változó erősebb
+        try:
+            self.assertEqual(gepsor.helyek_szama(self.kv), 2)
+            os.environ[gepsor.HELYEK_VALTOZO] = 'sok'
+            self.assertEqual(gepsor.helyek_szama(self.kv), 1)
+        finally:
+            os.environ.pop(gepsor.HELYEK_VALTOZO, None)
+        self.assertEqual(gepsor.Sor('x', konyvtar=self.kv).helyek, 3)   # a Sor ebből veszi
+
+    def test_egy_hely_a_regi_viselkedes(self):
+        s1, s2 = self._beall(), self._beall()
+        self.assertEqual(s1.elottem(), [])
+        self.assertEqual([n for n, _ in s2.elottem()], [s1.jegy])
+
+    def test_harom_hely_harom_rendes_fut_a_negyedik_var(self):
+        sorok = [self._beall(helyek=3) for _ in range(4)]
+        for s in sorok[:3]:
+            self.assertEqual(s.elottem(), [])
+        self.assertEqual([n for n, _ in sorok[3].elottem()], [s.jegy for s in sorok[:3]])
+        os.remove(os.path.join(self.kv, sorok[1].jegy))   # a második végez: a negyedik a harmadik hely lesz
+        self.assertEqual(sorok[3].elottem(), [])
+
+    def test_kizarolagos_mellett_rendes_mehet(self):
+        k = self._beall(helyek=3, kizarolagos=True)
+        r1, r2 = self._beall(helyek=3), self._beall(helyek=3)
+        self.assertEqual(k.elottem(), [])
+        self.assertEqual(r1.elottem(), [])
+        self.assertEqual(r2.elottem(), [])
+        self.assertTrue(gepsor.jegy_olvas(self.kv, k.jegy)['kizarolagos'])
+        self.assertFalse(gepsor.jegy_olvas(self.kv, r1.jegy)['kizarolagos'])
+
+    def test_ket_kizarolagos_nem_fut_egyszerre(self):
+        k1 = self._beall(helyek=3, kizarolagos=True)
+        r = self._beall(helyek=3)
+        k2 = self._beall(helyek=3, kizarolagos=True)
+        self.assertEqual([n for n, _ in k2.elottem()], [k1.jegy])   # a rendes közte nem akadály, csak a kizárólagos
+        os.remove(os.path.join(self.kv, k1.jegy))
+        self.assertEqual(k2.elottem(), [])
+        self.assertEqual(r.elottem(), [])
+
+    def test_varakozo_kizarolagos_mogott_a_rendes_a_helyek_szerint_megy(self):
+        k1 = self._beall(helyek=3, kizarolagos=True)
+        k2 = self._beall(helyek=3, kizarolagos=True)   # vár k1-re
+        r3 = self._beall(helyek=3)
+        r4 = self._beall(helyek=3)
+        self.assertEqual(r3.elottem(), [])             # a harmadik hely: mehet a várakozó k2 mellett is
+        self.assertEqual([n for n, _ in r4.elottem()], [k1.jegy, k2.jegy, r3.jegy])   # nincs negyedik hely
+        os.remove(os.path.join(self.kv, k1.jegy))
+        self.assertEqual(k2.elottem(), [])
+        self.assertEqual(r4.elottem(), [])
+
+    def test_kizarolagos_egy_hellyel_is_fifo(self):
+        k1, k2 = self._beall(kizarolagos=True), self._beall(kizarolagos=True)
+        self.assertEqual(k1.elottem(), [])
+        self.assertEqual([n for n, _ in k2.elottem()], [k1.jegy])
+
+    def test_hatul_tobb_hellyel_szabad_helyre_indul(self):
+        r = self._beall(helyek=3)                       # fut egy rendes
+        h = self._beall(helyek=3, hatul=True)
+        self.assertEqual(h.elottem(), [])               # van szabad hely, és senki nem vár
+        self.assertEqual(h._hatul_indul(), [])
+        self.assertTrue(h.jegy.endswith(gepsor.JEGY_UTOTAG))
+        self.assertEqual(gepsor.jegyek(self.kv), sorted([r.jegy, h.jegy]))
+        uj = self._beall(helyek=3)                      # aki most áll be, mehet a harmadik helyen
+        self.assertEqual(uj.elottem(), [])
+
+    def test_hatul_nem_indul_ha_nincs_szabad_hely_vagy_valaki_var(self):
+        h = self._beall(helyek=2, hatul=True)
+        r1, r2 = self._beall(helyek=2), self._beall(helyek=2)
+        self.assertEqual([n for n, _ in h.elottem()], [r1.jegy, r2.jegy])   # tele a két hely
+        os.remove(os.path.join(self.kv, r2.jegy))
+        self.assertEqual(h.elottem(), [])
+        # várakozó kizárólagos: van szabad hely, de valaki vár -> a hátsó nem indul
+        k2 = self._beall(helyek=3, kizarolagos=True)
+        k3 = self._beall(helyek=3, kizarolagos=True)
+        os.remove(os.path.join(self.kv, r1.jegy))
+        os.remove(os.path.join(self.kv, h.jegy))   # az első hátsó végzett
+        h3 = self._beall(helyek=3, hatul=True)
+        self.assertEqual([n for n, _ in h3.elottem()], [k2.jegy, k3.jegy])
+        os.remove(os.path.join(self.kv, k3.jegy))
+        self.assertEqual(h3.elottem(), [])
+
+    def test_hatul_kizarolagos_nem_indul_kizarolagos_mellett(self):
+        k = self._beall(helyek=3, kizarolagos=True)
+        h = self._beall(helyek=3, hatul=True, kizarolagos=True)
+        self.assertEqual([n for n, _ in h.elottem()], [k.jegy])
+        hn = self._beall(helyek=3, hatul=True)           # a nem kizárólagos hátsó mehet a kizárólagos mellett
+        os.remove(os.path.join(self.kv, h.jegy))
+        self.assertEqual(hn.elottem(), [])
+
+    def test_hatul_indulaskor_helyek_miatt_visszaall(self):
+        h = self._beall(helyek=2, hatul=True)
+        self._jegy('00000000000000000001_4243_aa.jegy', kizarolagos=False)
+        self._jegy('00000000000000000002_4244_bb.jegy', kizarolagos=False)
+        self.assertEqual(len(h._hatul_indul()), 2)       # a hátsóval három jegy lenne két helyen
+        self.assertTrue(h.jegy.endswith(gepsor.HATUL_UTOTAG))
+
+    def test_regi_kodu_jegy_kizarolagosnak_szamit(self):
+        regi = self._jegy('00000000000000000001_4242_aa.jegy')   # nincs `kizarolagos` mező
+        self.assertTrue(gepsor._kizarolagos(gepsor.jegy_olvas(self.kv, regi)))
+        r = self._beall(helyek=3, folyamat_fn=lambda pid: (True, 1))
+        k = self._beall(helyek=3, kizarolagos=True, folyamat_fn=lambda pid: (True, 1))
+        self.assertEqual(r.elottem(), [])                       # a rendes mehet a régi jegy mellett (van hely)
+        self.assertEqual([n for n, _ in k.elottem()], [regi])   # a kizárólagos a régi futásra vár
+
+    def test_regi_kodu_jegy_a_masodik_helytol_varonak_szamit(self):
+        a = self._jegy('00000000000000000001_4242_aa.jegy', kizarolagos=False)
+        regi = self._jegy('00000000000000000002_4243_bb.jegy')
+        sor = [(n, gepsor.jegy_olvas(self.kv, n)) for n in (a, regi)]
+        self.assertEqual(gepsor.varakozok(sor, 3), {regi})
+        self.assertEqual(gepsor.varakozok(sor[1:], 3), set())
+
+    def test_holtpont_nincs_regi_es_uj_vegyesen(self):
+        """Véletlen érkezések és befejezések régi (csak az első jegyre váró), új rendes és új kizárólagos jegyekkel: minden állapotban
+        indulhat valaki (a sor elején álló mindig), soha nem fut több a helyeknél, és két kizárólagos (régi is) nem fut egyszerre."""
+        rnd = random.Random(254)
+        for helyek in (1, 2, 3, 5):
+            for _kor in range(60):
+                sor, futok, szam = [], [], 0   # sor: [(név, adat, típus)] érkezési sorrendben; futok: nevek
+                for _lepes in range(80):
+                    esemeny = rnd.random()
+                    if esemeny < 0.45 and szam < 25:
+                        tipus = rnd.choice(('regi', 'rendes', 'kizarolagos'))
+                        adat = {} if tipus == 'regi' else {'kizarolagos': tipus == 'kizarolagos'}
+                        szam += 1
+                        sor.append(('%04d' % szam, adat, tipus))
+                    elif futok and esemeny < 0.8:
+                        n = rnd.choice(futok)
+                        futok.remove(n)
+                        sor = [x for x in sor if x[0] != n]
+                    # aki indulhat, elindul (a kód szabálya)
+                    for i, (n, adat, tipus) in enumerate(sor):
+                        if n in futok:
+                            continue
+                        elotte = [(m, a) for m, a, _t in sor[:i]]
+                        if tipus == 'regi':
+                            indul = i == 0                                   # a régi kód: csak az első jegy fut
+                        else:
+                            indul = not gepsor.akadalyok(elotte, helyek, adat['kizarolagos'])
+                        if indul:
+                            futok.append(n)
+                    fut_tipusok = {n: t for n, _a, t in sor if n in futok}
+                    self.assertLessEqual(len(futok), max(helyek, 1) if all(t != 'regi' for t in fut_tipusok.values()) else helyek)
+                    self.assertLessEqual(sum(1 for t in fut_tipusok.values() if t != 'rendes'), 1, fut_tipusok)
+                    if sor:
+                        self.assertIn(sor[0][0], futok)                      # a sor eleje mindig fut: nincs holtpont
+
+    def test_valodi_folyamatok_ket_hellyel_atfedik_egymast(self):
+        self._valodi_folyamatok(helyek=2, kizarolagos=False, var_atfedes=True)
+
+    def test_valodi_folyamatok_ket_kizarolagos_nem_fedi_at_egymast(self):
+        self._valodi_folyamatok(helyek=2, kizarolagos=True, var_atfedes=False)
+
+    def _valodi_folyamatok(self, helyek, kizarolagos, var_atfedes):
+        naplo = os.path.join(self.tmp, 'idok.txt')
+        kod = ('import sys, time; sys.path.insert(0, %r); import gepsor\n'
+               'with gepsor.Sor(sys.argv[1], konyvtar=%r, varakozas=0.05, kizarolagos=%r):\n'
+               '    t0 = time.time(); time.sleep(0.8); t1 = time.time()\n'
+               '    open(%r, "a").write("%%s %%f %%f\\n" %% (sys.argv[1], t0, t1))\n') % (ITT, self.kv, kizarolagos, naplo)
+        env = dict(os.environ)
+        env[gepsor.HELYEK_VALTOZO] = str(helyek)
+        for k in (gepsor.TARTVA_VALTOZO, gepsor.ZAR_TARTVA_VALTOZO):
+            env.pop(k, None)
+        procok = [subprocess.Popen([sys.executable, '-c', kod, str(i)], env=env) for i in range(2)]
+        for p in procok:
+            self.assertEqual(p.wait(timeout=60), 0)
+        with open(naplo) as f:
+            idok = sorted((float(m[1]), float(m[2])) for m in (sor.split() for sor in f if sor.strip()))
+        self.assertEqual(len(idok), 2)
+        atfed = idok[1][0] < idok[0][1]
+        self.assertEqual(atfed, var_atfedes, idok)
+        self.assertEqual(gepsor.jegyek(self.kv), [])
+
+    def test_futtat_parancs_kizarolagos_kapcsolo(self):
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        try:
+            kod = ('import sys, os, json; sys.path.insert(0, %r); import gepsor; '
+                   'kv = gepsor.sor_konyvtar(); j = os.path.join(kv, os.environ[gepsor.TARTVA_VALTOZO]); '
+                   'sys.exit(0 if json.load(open(j))["kizarolagos"] else 5)') % ITT
+            self.assertEqual(gepsor.main(['futtat', '--kizarolagos', '--', sys.executable, '-c', kod]), 0)
+            self.assertEqual(gepsor.main(['futtat', '--', sys.executable, '-c', kod]), 5)
+            self.assertEqual(gepsor.main(['allapot']), 0)
+        finally:
+            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+
+    def test_allapot_kiirja_a_helyeket_es_a_varakozot(self):
+        self._jegy('00000000000000000001_4242_aa.jegy', kizarolagos=True)
+        self._jegy('00000000000000000002_4243_bb.jegy', kizarolagos=True)
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        os.environ[gepsor.HELYEK_VALTOZO] = '3'
+        try:
+            import io
+            import contextlib
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki):
+                gepsor.main(['allapot'])
+        finally:
+            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+            os.environ.pop(gepsor.HELYEK_VALTOZO, None)
+        szoveg = ki.getvalue()
+        self.assertIn('Helyek száma: 3', szoveg)
+        self.assertIn('2. vár', szoveg)
+        self.assertIn('[kizárólagos]', szoveg)
 
 
 if __name__ == '__main__':
