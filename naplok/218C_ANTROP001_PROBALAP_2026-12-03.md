@@ -63,3 +63,29 @@ Az (1) egysoros eszközjavítás, a kapu változatlan marad, és a mérés eredm
   5. A jelentésben az első lelet a B05-BUKÁS marad, változatlanul; a szótár-háló halmazváltozása (Fil 1:25 → Filem 1:25, Júd 1:19, 1:20) külön lelet, ellenőrizetlenként.
 - **Takarítás:** az ideiglenes P4a-worktree a merge után eltávolítandó: `git worktree remove /tmp/claude-1001/-home-biblialex-Bible-Study--claude-worktrees-218c-zaro-lista-111532/af885602-27fc-4bdc-8ae6-04faecbb13dc/scratchpad/p4a`.
 - **A VPS-üzenetek:** `~/jegyzetek/218c/GAZDA15_UZENETEK.md`.
+
+## A próbalap futása a P4a után (gazda 16, 2026-12-03)
+
+*Író: `claude-opus-5-5` (kért: Opus). Session: VPS, gazda 16. Az integrátor jele: local_eda3dad8, a #1001 merge-e (23918d14) után.*
+
+**Mért lelet:** a próbalap most sem készült el. A B05-öt az újramérés feloldotta, a generátor viszont 14 mp után a következő bemenet-kapun, a B04-en állt meg (kilépési kód 1, csúcs 1,9 GB). A jelöltnapló 22 elutasított vagy nyitott ANTROP-001-sorából 7-nek a jelölés-forrása nincs leképezve a 3. szakasz táblájára. A döntés szerint újabb bemenet-kapunál nincs javítás, ezért itt megálltam, és csak leírom a leletet.
+
+- **Az első lelet változatlan:** a B05-BUKÁS (fent). Az oka a mérőeszközé volt, a P4a javította.
+- **Az újramérés** a gépsorban futott, a fenti paraméterekkel (`--ki` a scratchpadbe). Csak a `.tsv` került a `naplok/F123_teljesseg_ANTROP-001.tsv` helyére (64325856). A forrássor most: `… | strong=G4151+G4152+G5590+G5591+H2416+H5315 | n=71 | ts=2026-12-03T11:51Z`.
+- **Versszám hálónként, régi (2026-11-03) → új:** strong 71 → 71, karoli 1072 → 1072, szotar 1357 → 1359. Ez betűre a gazda 15 mérése.
+- **Külön lelet, ellenőrizetlen:** a szótár-háló halmaza változott. Kiesett a Fil 1:25, új a Filem 1:25, a Júd 1:19 és a Júd 1:20.
+- **Generálás:** `gepsor.py futtat --kizarolagos -- ~/py311/bin/python eszkozok/general.py --cel lexikon2 --mod munka --id ANTROP-001 --kimenet <scratchpad>`. A kimenet:
+  > `BUKÁS (ANTROP-001): B04: Fil 1:27: a jelölés forrása nincs leképezve a 3. szakasz táblájára: döntési fájl 8. szakasz (migrálva F1.6-ban)`
+- **A B04 teljes köre** (csak olvasó próba, `naplok/218C_ANTROP001_B04_proba.py`; a generátor az első hibánál megáll, a próba soronként elkapja a hibát, a kódhoz nem nyúl). A 22 sorból 7 bukik, kétféle forrással; az indoklásbontáson egy sem bukik.
+  - `döntési fájl 8. szakasz (migrálva F1.6-ban)`: 1 sor, Fil 1:27. Régi, F1.6-os migrációs forrásleírás, keresési fajta nélkül.
+  - `rokon (G4151|G4152) × (G5590|G5591) ±1 vers`: 6 sor: Luk 9:55-56, ApCsel 4:31-32, ApCsel 20:23-24, 2Kor 1:22-23, 1Pét 3:19-20, Júd 1:19-20. A rokon szópár ±1 versen belüli keresése; ilyen jelölésfajtát a `vizsgalt._jeloles` nem ismer (a `kollokacio` egy versen belüli).
+- **Hogy generátorhiba-e:** a kapu a szándéka szerint működik, mert ismeretlen jelölésfajtából nem találgat lapot. A ±1 verses rokon keresés azonban a motívum valódi, dokumentált keresése, a generátor viszont nem ismeri. Ez a generátor hiánya, nem az adaté; a Fil 1:27-é az adat régi forrásleírásáé. Mindkét lelet ellenőrizetlen, és egyiket sem javítottam.
+- **Nem futott:** az `olvasoi_kapu.py` és a `visszaeses_kapu.py`, mert nincs lap, amit mérhetnének. A `generalt_proba/ANTROP-001_probalap/` sem készült el, mert nincs mit odatenni. A B04 utáni bemenet-kapuk (B06-tól) és a számítási réteg kapui továbbra sem látszanak.
+
+## Döntés kell (az integrátor)
+Két bemenet-kapu bukott eddig, mindkettő az első hibánál megállítja a lapot. A „javítás nélkül” szabály szerint a próbalap eredménye ma ez a két bemenet-lelet. A kérdés: kell-e a többi kapu leletéhez mérés?
+- (A) **A próbalap eredménye ez marad:** B05 (mérőeszköz, javítva), B04 (7 sor, két fajta). A generátor ítélete: egy befagyasztott motívum a bemenet-rétegen nem megy át.
+- (B) **Csak olvasó mérés a többi kapuról**, a kód változtatása nélkül: a B04 hibás sorait egy próba-gyökérben (a repón kívüli másolatban) ideiglenesen kihagyva a generátor továbbfut. Így látszik, hány további kapu és milyen lelet jön. A lap ebből nem lesz próbalap, csak a leletek listája.
+- (C) **A ±1 verses rokon keresés leképezése** a generátorban (új jelölésfajta), F241-tételként, a próbalap előtt. Ez generátorjavítás, ezért a próbalap utána már nem „javítás nélküli” erre a hibára.
+
+A (B)-t javaslom: a próbalap célja a generátor ítélete, és ma a leletek nagyobb része láthatatlan. A kézi forrás, az adat és a kód érintetlen marad.
