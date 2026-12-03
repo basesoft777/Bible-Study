@@ -41,10 +41,10 @@ def hid_bekezdes(ny, m):
                         else ny.s('s5.hid.par.ures', szamnev=szn, nevek=nevek, n=par_n))
     if sz.nincs_par:
         mondatok.append(ny.s('s5.hid.nincs_par.tobbi' if nevek else 's5.hid.nincs_par.mind', n=sz.nincs_par))
-    tobbi = tuple(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), ('s5.hid.szamozas', sz.szamozas),
-                                               ('s5.hid.minusz', sz.minusz)) if db)
-    if tobbi:
-        mondatok.append(ny.s('s5.hid.tobbi', elemek=tobbi))
+    # önálló, ponttal záródó mondatok: az `s5.hid` szóközzel fűzi őket (F241r; a régi `s5.hid.tobbi` vesszővel és
+    # „és”-sel fűzte, és pontot tett utánuk: „… nem állapítja meg. és 1 verset … nem párosít..”)
+    mondatok.extend(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), ('s5.hid.szamozas', sz.szamozas),
+                                                 ('s5.hid.minusz', sz.minusz)) if db)
     if par_n:
         mondatok.append(ny.s('s5.hid.kov', jelzo=jelzo(ny, m.fok)))   # a számok a fenti mondatokban (Z13 O32)
     return ny.s('s5.hid', mondatok=tuple(mondatok))

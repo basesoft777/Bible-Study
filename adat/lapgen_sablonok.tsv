@@ -529,7 +529,6 @@ s5.hid.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagját	n:sz
 s5.hid.eltero	{n} versben mást	n:szam	5	olvasoi_kovetkeztetes.lxx_hid	-
 s5.hid.nincs_par.tobbi	A többi szóhoz a motívum újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.nincs_par.mind	A motívum héber szavaihoz az újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s5.hid.tobbi	{elemek|, | és }.	elemek:lista(lathato)	5	olvasoi_kovetkeztetes.lxx_hid	-
 s5.hid.fuggoben	{n} vers görög megfelelőjét ez a szócikk nem állapítja meg.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.szamozas	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.minusz	{n} versben a szónak nincs görög megfelelője.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
