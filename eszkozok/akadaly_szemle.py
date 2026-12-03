@@ -21,6 +21,7 @@ Ha egy forrás nem érhető el (nincs napló, nincs `gh`), a szakasz „nem mér
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -47,6 +48,11 @@ def ts_most():
 
 def prov(scope, forras):
     return 'scope=%s | forras=%s | ts=%s' % (scope, forras, ts_most())
+
+
+def utolso_elem(ut):
+    """Az útvonal utolsó eleme, a Windows- és a POSIX-elválasztóra is (a naplók más gépről is jöhetnek)."""
+    return re.split(r'[\\/]', (ut or '').rstrip('\\/'))[-1]
 
 
 def perc(mp):
@@ -76,7 +82,7 @@ def gepsor_szakasz(utak, nap, most=None):
     jegyek = [j for j in jegyek if (j['belep'] or j['indul'] or j['vege'] or '') >= hatar_s]
     csoport = {}
     for j in jegyek:
-        kulcs = (os.path.basename((j['worktree'] or '').rstrip('\\/')) or '?', j['mod'] or '?')
+        kulcs = (utolso_elem(j['worktree']) or '?', j['mod'] or '?')
         c = csoport.setdefault(kulcs, {'worktree': kulcs[0], 'mod': kulcs[1], 'jegy': 0, 'vart_perc': 0.0,
                                        'futott_perc': 0.0, 'vege_nelkul': 0})
         c['jegy'] += 1
@@ -99,7 +105,7 @@ def gepsor_szakasz(utak, nap, most=None):
         'leghosszabb_varakozas': [
             {'belep': j['belep'], 'mod': j['mod'], 'vart_perc': perc(j['vart_mp']),
              'futott_perc': None if j['futott_mp'] is None else perc(j['futott_mp']),
-             'worktree': os.path.basename((j['worktree'] or '').rstrip('\\/')), 'leiras': j['leiras']}
+             'worktree': utolso_elem(j['worktree']), 'leiras': j['leiras']}
             for j in leghosszabb],
         'proveniencia': prov(scope, forras),
     }
