@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-03",
-   "commit": "2077a7f1"
+   "commit": "81624ee5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8206,8 +8206,20 @@
     "sor": 946,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1028",
+    "feladat": "Az ANTROP-001 próbalap bemenet-bukása után: mit javítunk, és mi a generátor próbája (2026-12-03)",
+    "kerdes": "A próbalap a bemenet-rétegen bukott. A mérés (`naplok/NORMALIZALAS_TERV_2026-12-03.md`, `naplok/NORMALIZALAS_C_FELMERES_2026-12-03.md`): a régi besoroló minden jelöltsort besorol, az új generátor portjából 8 ág és 1 aleset hiányzik; mind az 5 további parkoló motívum is bukik, a hibák nagyobb része a régi adatban van (idézőjeles indoklás, régi forráshely, nem olvasói mező), kisebb része a generátorban (hiányzó ágak, `referencia:` előtag, „nincs portolva” ágak).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 956,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
    }
   ],
-  "kesz_db": 269
+  "kesz_db": 270
  }
 }
