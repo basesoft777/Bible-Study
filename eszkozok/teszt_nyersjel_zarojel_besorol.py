@@ -20,6 +20,8 @@ class Besorol(unittest.TestCase):
     def test_szakaszhatar(self):
         self.assertEqual(B.osztaly('x (y', 'x (y')[0], 'szakaszhatar')           # az angol szakasz is páratlan
         self.assertEqual(B.osztaly('y) z', 'y) z')[0], 'szakaszhatar')
+        # az angol is páratlan, de a magyar más számú: nem szakaszhatár
+        self.assertEqual(B.osztaly('x (y (z', 'x (y z')[:2], ('eltero_a_forrastol', 'angol_is_paratlan'))
 
     def test_forditasi_hiba_altipusok(self):
         self.assertEqual(B.osztaly('a (b c', 'a (b c)')[:2], ('fordítási hiba', 'hianyzo_zaro'))
