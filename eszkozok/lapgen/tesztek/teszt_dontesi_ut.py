@@ -353,5 +353,68 @@ class Bemenetek(unittest.TestCase):
             repo.torol()
 
 
+class HordozoMondatok(unittest.TestCase):
+    """DT1028 (F241r): a `referencia:`, `idézet:` és `formula:` hordozó kapcsolatának jóváhagyott mondatai (a szerkesztő:
+    „mehetnek”) a 2. táblában és az 1.4-ben; az UBS-cellán és a 9. szakasz bevezetőjén a tematikus pár mechanikus
+    másolata nem jó magyar mondat, ott a megállás marad (kifejezett MondatHiany, nem a tematikus mondat)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.ny = bemenet.nyelv(cls.b)
+
+    def _s(self, lathato):
+        from lapgen.szoveg import kiiras
+        return kiiras(lathato).szoveg
+
+    def test_a_2_tabla_es_az_1_4_mondatai(self):
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, JegyzetFajta
+        from lapgen.megjelenites.md import dontesi_ut as md_d
+        from lapgen.megjelenites.md import elofordulas as md_e
+        from lapgen.szoveg import proza
+        cel = proza(self.b.kezi('B03', 'gerinc_elem', '1Énokh 1:9'))
+        for fajta, nev in ((HordozoFajta.HIVATKOZAS, 'Hivatkozás'), (HordozoFajta.IDEZET, 'Idézet'),
+                           (HordozoFajta.FORMULA, 'Formula')):
+            sor = SimpleNamespace(szo_nelkul=True, sajat_szo=False, kapcsolat=fajta, kapcsolat_cel=cel,
+                                  jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS))
+            self.assertEqual(self._s(md_e._jelentes(self.ny, sor)),
+                             '%s-kapcsolat (1Énokh 1:9): a motívum jellegzetes szava nélkül.' % nev)
+            self.assertEqual(self._s(md_e._jegyzet(self.ny, sor, False)),
+                             '%s-kapcsolat: a versben a motívum jellegzetes szava nem áll.' % nev)
+            csoport = SimpleNamespace(fajta=MaradtFajta.TEMATIKUS, kapcsolat=fajta)
+            self.assertEqual(self._s(md_d._csoport_nev(self.ny, csoport)),
+                             'A motívum jellegzetes szavai nélkül: %s-kapcsolat.' % nev.lower())
+        # a tematikus és a Strong-számos sor mondata változatlan
+        for kapcsolat in (HordozoFajta.TEMATIKUS, None):
+            sor = SimpleNamespace(szo_nelkul=kapcsolat is not None, sajat_szo=kapcsolat is None, kapcsolat=kapcsolat,
+                                  kapcsolat_cel=None, jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS))
+            self.assertEqual(md_e._jelentes(self.ny, sor), self.ny.s('e2.jelentes.tematikus'))
+            self.assertEqual(md_e._jegyzet(self.ny, sor, False), self.ny.s('e2.jegyzet.tematikus'))
+        self.assertEqual(md_d._csoport_nev(self.ny, SimpleNamespace(fajta=MaradtFajta.TEMATIKUS,
+                                                                    kapcsolat=HordozoFajta.TEMATIKUS)),
+                         self.ny.s('d14.nev.tematikus'))
+
+    def test_a_sajat_szo_jegyzete_a_kapcsolatfajtaval(self):
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, JegyzetFajta
+        from lapgen.megjelenites.md import elofordulas as md_e
+        from lapgen.szoveg import proza
+        alak = SimpleNamespace(alak=proza(self.b.kezi('B03', 'x', 'λόγος')), kiejtes=None, strong=Strong('G3056'))
+        sor = SimpleNamespace(kapcsolat=HordozoFajta.IDEZET, alakok=(alak,),
+                              jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS_SAJAT))
+        self.assertEqual(self._s(md_e._jegyzet(self.ny, sor, False)),
+                         'Idézet-kapcsolat: a versben szereplő görög szó, a λόγος, nem a motívum jellegzetes szava.')
+
+    def test_az_ubs_cella_es_a_9_szakasz_megall(self):
+        from lapgen.szamitas import elofordulas as sz_e
+        from lapgen.szoveg import MondatHiany
+        sorok = [s for s in bemenet.b03_elofordulasok(self.b, MotivumId('MENNY-001')) if s.hordozo is not None]
+        self.assertEqual(len(sorok), 3)
+        for s in sorok:
+            with self.assertRaisesRegex(MondatHiany, r'`e2\.ubs`'):
+                sz_e.ubs_cellak(self.b, (s,))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

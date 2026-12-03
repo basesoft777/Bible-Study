@@ -101,14 +101,21 @@ def b67_sajat_szavak(b, motivum):
     return ki
 
 
-def mondattal_e(sor):
-    """DT1028: a `referencia:`, `idézet:` és `formula:` hordozót a bemenet beolvassa, de a lapon kimondó mondatuk
-    (a 2. tábla, az 1.4 és a 9. szakasz tematikus mondatainak párja) még nincs jóváhagyva: a számítás ezen a soron
-    kifejezetten megáll (MondatHiany), nem a tematikus mondatot írja, és nem ejti ki csendben a sort."""
+# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `d14.nev.<x>`;
+# DT1028, a szerkesztő jóváhagyásával: „mehetnek”)
+KAPCSOLAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus', HordozoFajta.HIVATKOZAS: 'hivatkozas',
+                   HordozoFajta.IDEZET: 'idezet', HordozoFajta.FORMULA: 'formula'}
+
+
+def mondattal_e(sor, hol):
+    """DT1028: a `referencia:`, `idézet:` és `formula:` hordozó kapcsolatának a 2. tábla és az 1.4 mondata
+    jóváhagyott (`KAPCSOLAT_KULCS`); a `hol` helyen (az UBS-cella, a 9. szakasz bevezetője) a tematikus mondat
+    mechanikus párja nem jó magyar mondat, ezért ott a számítás kifejezetten megáll (MondatHiany), nem a tematikus
+    mondatot írja, és nem ejti ki csendben a sort."""
     if sor.hordozo not in (None, HordozoFajta.TEMATIKUS):
-        raise MondatHiany('B03: %s: a(z) `%s:` hordozó (%s) kapcsolatának nincs jóváhagyott sablonmondata (DT1028: '
-                          'az új mondatot a szerkesztő hagyja jóvá)'
-                          % (sor.igehely.kod, sor.hordozo.value, sor.hordozo_cel.ertek))
+        raise MondatHiany('B03: %s: a(z) `%s:` hordozó (%s) kapcsolatának a(z) %s helyen nincs jóváhagyott '
+                          'sablonmondata (DT1028: az új mondatot a szerkesztő hagyja jóvá)'
+                          % (sor.igehely.kod, sor.hordozo.value, sor.hordozo_cel.ertek, hol))
 
 
 def b03_elofordulasok(b, motivum):

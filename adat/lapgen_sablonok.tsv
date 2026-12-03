@@ -39,6 +39,9 @@ e2.kulcsszo.csak_alak	{alakok|; }	alakok:lista(lathato)	2	kulcsszo_cella	-
 e2.alak.kiejtessel	{alak} ({kiejtes})	alak:lathato, kiejtes:lathato	2	ragozott_kiejtessel	-
 e2.alak	{alak}	alak:lathato	2	ragozott_kiejtessel	-
 e2.jelentes.tematikus	Tematikus kapcsolat: a motívum jellegzetes szava nélkül.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+e2.jelentes.hivatkozas	Hivatkozás-kapcsolat ({cel}): a motívum jellegzetes szava nélkül.	cel:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+e2.jelentes.idezet	Idézet-kapcsolat ({cel}): a motívum jellegzetes szava nélkül.	cel:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+e2.jelentes.formula	Formula-kapcsolat ({cel}): a motívum jellegzetes szava nélkül.	cel:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 e2.pardes	{szintek|/}	szintek:lista(nev:pardes_szint)	2	blokk_elofordulasok	-
 e2.strong	{strongok|+}	strongok:lista(strong)	2	blokk_elofordulasok	-
 e2.strong.nincs_lanc	A motívum jellegzetes szava nem áll a versben.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -90,10 +93,25 @@ e2.jegyzet.mondatok	{mondatok|. }.	mondatok:lista(lathato)	2	tablajegyzet._szopa
 e2.jegyzet.szavankent	{strong}: {mondat}	strong:strong, mondat:lathato	2	tablajegyzet._szopar_jegyzet	-
 e2.jegyzet.a_jelentes	A jelentés: {mondat}	mondat:lathato	2	tablajegyzet._szopar_jegyzet	-
 e2.jegyzet.tematikus	Tematikus kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+e2.jegyzet.hivatkozas	Hivatkozás-kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.idezet	Idézet-kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.formula	Formula-kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
 e2.jegyzet.tematikus_sajat.gorog	Tematikus kapcsolat: a versben szereplő görög szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jegyzet.tematikus_sajat.gorog.kiejtes_nelkul	Tematikus kapcsolat: a versben szereplő görög szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jegyzet.tematikus_sajat.heber	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jegyzet.tematikus_sajat.heber.kiejtes_nelkul	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+e2.jegyzet.hivatkozas_sajat.gorog	Hivatkozás-kapcsolat: a versben szereplő görög szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.hivatkozas_sajat.gorog.kiejtes_nelkul	Hivatkozás-kapcsolat: a versben szereplő görög szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.hivatkozas_sajat.heber	Hivatkozás-kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.hivatkozas_sajat.heber.kiejtes_nelkul	Hivatkozás-kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.idezet_sajat.gorog	Idézet-kapcsolat: a versben szereplő görög szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.idezet_sajat.gorog.kiejtes_nelkul	Idézet-kapcsolat: a versben szereplő görög szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.idezet_sajat.heber	Idézet-kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.idezet_sajat.heber.kiejtes_nelkul	Idézet-kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.formula_sajat.gorog	Formula-kapcsolat: a versben szereplő görög szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.formula_sajat.gorog.kiejtes_nelkul	Formula-kapcsolat: a versben szereplő görög szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.formula_sajat.heber	Formula-kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+e2.jegyzet.formula_sajat.heber.kiejtes_nelkul	Formula-kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
 e2.jm.bdb_pelda	a BDB {szakasz|a} szakaszban maga idézi a helyet	szakasz:lathato	2	jelentes_cimke_token	-
 e2.jm.masutt_is	a BDB a helyet {szakaszok|a} szakaszban is idézi	szakaszok:lathato	2	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; D56, Z8)
 e2.jm.kutatoi	{szotar} szótárában {jel} jelöli a jelentést	szotar:nev(szotar), jel:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -181,6 +199,9 @@ d14.nev.szavak	{szavak| + }	szavak:lista(lathato)	1	_lanc_szo_nev	-
 d14.nev.jelentessel	{szo} — {jelentes}	szo:lathato, jelentes:lathato	1	_lanc_szo_nev	-
 d14.nev.szopar	szópár: {reszek| + }	reszek:lista(lathato)	1	_lanc_szo_nev	-
 d14.nev.tematikus	A motívum jellegzetes szavai nélkül: tematikus kapcsolat.	-	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+d14.nev.hivatkozas	A motívum jellegzetes szavai nélkül: hivatkozás-kapcsolat.	-	1	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+d14.nev.idezet	A motívum jellegzetes szavai nélkül: idézet-kapcsolat.	-	1	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
+d14.nev.formula	A motívum jellegzetes szavai nélkül: formula-kapcsolat.	-	1	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
 d14.bontas	{n} hely: {reszek|, | és }	n:szam, reszek:lista(lathato)	1	_hely_bontas	-
 d14.bontas.egy	Mind a {n} hely {hely}	n:szam, hely:lathato	1	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 d14.hely.gen	a Genezisben	-	1	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
@@ -510,6 +531,12 @@ s5.hid.fuggoben	{n} vers görög megfelelőjét ez a szócikk nem állapítja me
 s5.hid.szamozas	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.minusz	{n} versben a szónak nincs görög megfelelője.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.kov	Ez a kapcsolat {jelzo}.	jelzo:lathato	5	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
+s5.hid.nincs_gorog	A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem mérhető; a Septuaginta a motívum {n} ószövetségi helyéből {tobbi}.	n:szam, tobbi:lathato	5	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+s5.hid.nincs_gorog.tobbi	{elemek|, }	elemek:lista(lathato)	5	olvasoi_kovetkeztetes.lxx	-
+s5.hid.nincs_gorog.sajat	{n} helyen saját görög szóval adja vissza	n:szam	5	olvasoi_kovetkeztetes.lxx	-
+s5.hid.nincs_gorog.minusz	{n} helyen a görögből hiányzik	n:szam	5	olvasoi_kovetkeztetes.lxx	-
+s5.hid.nincs_gorog.egyeb	{n} helyen az azonosítás függőben	n:szam	5	olvasoi_kovetkeztetes.lxx	-
+s5.hid.nincs_gorog.egyik_sem	egyiket sem adja vissza	-	5	olvasoi_kovetkeztetes.lxx	-
 s5.jelzo.eros	erős	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo (0,67)	-
 s5.jelzo.reszleges	részleges	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo (0,34)	-
 s5.jelzo.gyenge	gyenge	-	5	olvasoi_kovetkeztetes.lxx_hid_jelzo	-
@@ -992,6 +1019,16 @@ k3.miert.teljesseg	Motívum szavainak teljes bibliai keresése	-	3	szerep_kizart
 k3.miert.teljesseg.halo	A motívum szavainak teljes bibliai keresése ({halok|, })	halok:lista(nev:halo_kereses)	3	szerep_kizart._teljesseg (a lap cseréje, _HALO_OLVASOI)	-
 k3.miert.teljesseg.csoport	A motívum szavainak teljes bibliai keresése; a közös ok alapján kizárt {n} versből itt csak az első szerepel	n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.miert.teljesseg.halo.csoport	A motívum szavainak teljes bibliai keresése ({halok|, }); a közös ok alapján kizárt {n} versből itt csak az első szerepel	halok:lista(nev:halo_kereses), n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+k3.miert.szo_tsk	Gépi Strong-keresés: {szavak|, }, egyben TSK-ajánlás	szavak:lista(lathato)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.motivumkozi	Motívumközi mérés: szomszédos vers egy másik motívumban	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.kornyezet	Gépi keresés a szó környezetében (±{ablak} vers, {korpuszok|; })	ablak:szam, korpuszok:lista(nev:korpusz)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.tanito	Nevesített tanító felvetése: {nev}	nev:lathato	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.szotar	Szótári felvetés (BDB)	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.tanulmany	A tanulmány felvetése	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.rokon	Gépi szópár-keresés: {csoport1} + {csoport2} (±{ablak} vers)	csoport1:lathato, csoport2:lathato, ablak:szam	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.rokon.csoport	{szavak|/}	szavak:lista(lathato)	3	szerep_kizart.jeloles_oka (a rokon-keresés szócsoportjának tagjai `/`-rel)	-
+k3.miert.szakasz	Gépi jelöltkeresés az igeszakasz szavaiban: {szakasz}	szakasz:igehely	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.gepi	Gépi keresés	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.jegyzet.szokereses	Forrás: szókeresés: {szavak|, } {megszoritas}.	szavak:lista(lathato), megszoritas:nev(kereses_megszoritas)	3	tablajegyzet.olvasoi_jegyzet	-
 k3.jegyzet.kereses	Forrás: keresés {strongok|, }; {korpuszok|; }.	strongok:lista(strong), korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	-
 k3.jegyzet.lanc	Forrás: lánc-keresés (két lánc-szó egy versben vagy a szomszédos versben); {korpuszok|; }.	korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	-

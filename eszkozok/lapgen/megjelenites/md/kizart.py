@@ -19,10 +19,12 @@ AZONOSITO = 'kizart'
 _OKOK_FEJLEC = ('k3.okok.fejlec.ok', 'k3.okok.fejlec.vers', 'k3.okok.fejlec.leiras', 'k3.okok.fejlec.pelda')
 _TABLA_FEJLEC = ('s6.min.fejlec.igehely', 's6.min.fejlec.miert', 's6.min.fejlec.indok')
 _SZAVAS = {JelolesFajta.SZO: 'k3.miert.szo', JelolesFajta.SZOCSALAD: 'k3.miert.szocsalad',
-           JelolesFajta.SZOPAR: 'k3.miert.szopar'}
+           JelolesFajta.SZOPAR: 'k3.miert.szopar', JelolesFajta.SZO_TSK: 'k3.miert.szo_tsk'}
 _EGYSZERU = {JelolesFajta.LANC: 'k3.miert.lanc', JelolesFajta.FRAZIS: 'k3.miert.frazis',
              JelolesFajta.AUDIT: 'k3.miert.audit', JelolesFajta.TEMATIKUS: 'k3.miert.tematikus',
-             JelolesFajta.NAPLO: 'k3.miert.naplo'}
+             JelolesFajta.NAPLO: 'k3.miert.naplo', JelolesFajta.MOTIVUMKOZI: 'k3.miert.motivumkozi',
+             JelolesFajta.SZOTAR: 'k3.miert.szotar', JelolesFajta.TANULMANY: 'k3.miert.tanulmany',
+             JelolesFajta.GEPI: 'k3.miert.gepi'}
 
 
 def _szo(ny, sz):
@@ -50,7 +52,19 @@ def miert(ny, j):
         return ny.s('k3.miert.teljesseg')
     if j.fajta in _EGYSZERU:
         return ny.s(_EGYSZERU[j.fajta])
-    # DT1028: a bemenet már besorolja (pl. rokon-keresés, nevesített tanító), de a mondata még nincs jóváhagyva
+    # DT1028, a szerkesztő jóváhagyásával („mehetnek”)
+    if j.fajta is JelolesFajta.KORNYEZET:
+        return ny.s('k3.miert.kornyezet', ablak=j.ablak, korpuszok=tuple(ny.nev('korpusz', k) for k in j.korpuszok))
+    if j.fajta is JelolesFajta.TANITO:
+        return ny.s('k3.miert.tanito', nev=j.nev)
+    if j.fajta is JelolesFajta.SZAKASZ:
+        return ny.s('k3.miert.szakasz', szakasz=j.szakasz)
+    if j.fajta is JelolesFajta.ROKON and len(j.szocsoportok) == 2:   # a mondat két szócsoportot nevez meg
+        csoport1, csoport2 = (ny.s('k3.miert.rokon.csoport', szavak=tuple(_szo(ny, sz) for sz in g))
+                              for g in j.szocsoportok)
+        return ny.s('k3.miert.rokon', csoport1=csoport1, csoport2=csoport2, ablak=j.ablak)
+    # a visszakeresés jóváhagyott mondata („a {korpuszok} szövegében”) a korpusz névelős olvasói nevével („a STEPBible
+    # héber szövege (TAHOT)”) nem jó magyar mondat: a megállás marad, a mondat a szerkesztőre vár (DT1028, F241r)
     raise MondatHiany('k3.miert: a(z) `%s` jelölésnek nincs jóváhagyott sablonmondata (DT1028: az új mondatot a '
                       'szerkesztő hagyja jóvá)' % j.fajta.value)
 

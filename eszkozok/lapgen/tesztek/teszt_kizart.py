@@ -244,16 +244,44 @@ class RegiAgak(unittest.TestCase):
             with self.assertRaises(BemenetHiba, msg=forras):
                 self._j(forras)
 
-    def test_a_megjelenites_kifejezetten_megall(self):
-        """Az új fajtáknak nincs jóváhagyott sablonmondata (DT1028: javaslatként a jelentésben): a „Miért” cella
-        kifejezett SablonHiba, nem KeyError; az ismeretlen jegyzetfajta nem esik csendben a napló-mondatra."""
+    def test_a_megjelenites_a_jovahagyott_mondatokkal(self):
+        """A jóváhagyott mondatok (DT1028, a szerkesztő: „mehetnek”): a próbasor a bemenettől a cella szövegéig. A
+        visszakeresésé a korpusz névelős olvasói nevével nem jó magyar mondat, ezért kifejezett MondatHiany marad; az
+        ismeretlen jegyzetfajta nem esik csendben a napló-mondatra."""
         from types import SimpleNamespace
+        from lapgen.bemenet import szavak as szavak_be
         from lapgen.megjelenites.md import kizart as md_kizart
-        from lapgen.szoveg import MondatHiany, SablonHiba
+        from lapgen.szoveg import MondatHiany, SablonHiba, Strong, kiiras
         ny = bemenet.nyelv(self.b)
-        for _f, _c, fajta in self.PROBASOROK:
-            with self.assertRaisesRegex(MondatHiany, 'nincs jóváhagyott sablonmondata'):
-                md_kizart.miert(ny, SZ.Jeloles(fajta=fajta))
+        kiejtes = szavak_be.kiejtes(self.b)
+
+        def szonevek(strongok):
+            return tuple(SZ._szonev(kiejtes, st) for st in strongok)
+
+        kapott = {}
+        for forras, _c, fajta in self.PROBASOROK:
+            m = SZ.jeloles_modell(self._j(forras)[1], szonevek)
+            if fajta is JelolesFajta.VISSZAKERESES:
+                with self.assertRaisesRegex(MondatHiany, 'nincs jóváhagyott sablonmondata'):
+                    md_kizart.miert(ny, m)
+                continue
+            kapott.setdefault(fajta, kiiras(md_kizart.miert(ny, m)).szoveg)
+        tohu = kiiras(ny.s('k3.szo', alak=SZ._szonev(kiejtes, Strong('H8414')).alak,
+                            kiejtes=SZ._szonev(kiejtes, Strong('H8414')).kiejtes)).szoveg
+        self.assertEqual(kapott[JelolesFajta.SZO_TSK], 'Gépi Strong-keresés: %s, egyben TSK-ajánlás' % tohu)
+        self.assertEqual(kapott[JelolesFajta.MOTIVUMKOZI], 'Motívumközi mérés: szomszédos vers egy másik motívumban')
+        self.assertEqual(kapott[JelolesFajta.KORNYEZET], 'Gépi keresés a szó környezetében (±2 vers, a STEPBible '
+                                                         'héber szövege (TAHOT))')
+        self.assertEqual(kapott[JelolesFajta.TANITO], 'Nevesített tanító felvetése: Kenneth Copeland')
+        self.assertEqual(kapott[JelolesFajta.SZOTAR], 'Szótári felvetés (BDB)')
+        self.assertEqual(kapott[JelolesFajta.TANULMANY], 'A tanulmány felvetése')
+        self.assertRegex(kapott[JelolesFajta.ROKON], r'^Gépi szópár-keresés: [^/+]+/[^/+]+ \+ [^/+]+/[^/+]+ '
+                                                     r'\(±1 vers\)$')
+        self.assertEqual(kapott[JelolesFajta.SZAKASZ], 'Gépi jelöltkeresés az igeszakasz szavaiban: 1Móz 7:1-24')
+        self.assertEqual(kapott[JelolesFajta.GEPI], 'Gépi keresés')
+        # a mondat két szócsoportot nevez meg; háromnál kimondott hiány, nem csonka mondat
+        with self.assertRaises(MondatHiany):
+            md_kizart.miert(ny, SZ.Jeloles(fajta=JelolesFajta.ROKON, szocsoportok=((), (), ()), ablak=1))
         with self.assertRaisesRegex(SablonHiba, 'nincs sablonmondata'):
             md_kizart.jegyzet(ny, SimpleNamespace(fajta=SimpleNamespace(value='ismeretlen'), korpuszok=(),
                                                   szavak=()))

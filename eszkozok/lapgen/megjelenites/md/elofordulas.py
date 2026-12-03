@@ -4,6 +4,7 @@ Minden látható mondat a sablontáblából jön (`e2.*`, `e21.*` kulcsok); itt 
 A tábla alatti jegyzet rövid, egysoros mondat a sor igazolásáról és a jelentéscímke indokáról; az azonos
 szövegű jegyzet egyszer áll, több sor is mutathat rá. A teljes belső leírás megjegyzésben marad.
 """
+from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, PontKetesseg, SzovetsegKod, UbsForras
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel, lj_fej, lj_hivatkozas
@@ -66,7 +67,7 @@ def _alak(ny, a):
 
 def _kulcsszo(ny, sor):
     alakok = tuple(_alak(ny, a) for a in sor.alakok)
-    if sor.tematikus_szo_nelkul:
+    if sor.szo_nelkul:
         return sor.karoli_szo if sor.karoli_szo is not None else ny.s('jel.nincs')
     if sor.karoli_szo is None:
         return ny.s('e2.kulcsszo.csak_alak', alakok=alakok) if alakok else ny.s('jel.nincs')
@@ -111,9 +112,17 @@ def _jelentes_token(ny, t, cellakezdo):
     return ny.s('e2.jelentes.nincs_hozzarendeles')
 
 
+def _kapcsolat_kulcs(sor):
+    """A szó nélküli kapcsolat kulcsrésze (DT1028); a Strong-számos sor üres jelentésének mondata a tematikusé marad."""
+    return elofordulas_be.KAPCSOLAT_KULCS[sor.kapcsolat] if sor.kapcsolat is not None else 'tematikus'
+
+
 def _jelentes(ny, sor):
-    if sor.tematikus_szo_nelkul or sor.sajat_szo:
-        return ny.s('e2.jelentes.tematikus')
+    if sor.szo_nelkul or sor.sajat_szo:
+        kulcs = _kapcsolat_kulcs(sor)
+        if kulcs == 'tematikus':
+            return ny.s('e2.jelentes.tematikus')
+        return ny.s(ny.kulcs('e2.jelentes', kulcs), cel=sor.kapcsolat_cel)
     if not sor.jelentes:
         return ny.s('jel.nincs')
     if len(sor.jelentes) == 1:
@@ -184,7 +193,7 @@ def _cella(ny, tartalom, *jelek):
 
 def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
     jel = (lj_hivatkozas(szakasz, jegyzetszam),) if jegyzetszam else ()
-    if sor.tematikus_szo_nelkul:
+    if sor.szo_nelkul:
         strong = ny.s('e2.strong.nincs_lanc')
     else:
         strong = ny.s('e2.strong', strongok=sor.strongok) if sor.strongok else ny.s('jel.nincs')
@@ -300,13 +309,14 @@ def _jegyzet(ny, sor, szopar):
     """A sor jegyzetének látható mondata."""
     jegyzet = sor.jegyzet
     if jegyzet.fajta is JegyzetFajta.TEMATIKUS:
-        return ny.s('e2.jegyzet.tematikus')
+        return ny.s(ny.kulcs('e2.jegyzet', _kapcsolat_kulcs(sor)))
     if jegyzet.fajta is JegyzetFajta.TEMATIKUS_SAJAT:
         alak = sor.alakok[0]
         nyelv = 'heber' if alak.strong.heber else 'gorog'
+        sajat = _kapcsolat_kulcs(sor) + '_sajat'
         if alak.kiejtes is not None:
-            return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv), szo=alak.alak, kiejtes=alak.kiejtes)
-        return ny.s(ny.kulcs('e2.jegyzet.tematikus_sajat', nyelv, 'kiejtes_nelkul'), szo=alak.alak)
+            return ny.s(ny.kulcs('e2.jegyzet', sajat, nyelv), szo=alak.alak, kiejtes=alak.kiejtes)
+        return ny.s(ny.kulcs('e2.jegyzet', sajat, nyelv, 'kiejtes_nelkul'), szo=alak.alak)
     igazolas = _igazolas(ny, jegyzet)
     ketes = _ketes_mondat(ny, sor)
     if ketes is not None:

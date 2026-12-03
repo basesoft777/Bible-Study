@@ -4,6 +4,7 @@ Minden látható mondat a sablontáblából jön (`d1.*` … `d15.*` kulcsok; a 
 itt csak a szerkezet áll. A lenyíló blokkok egy sorban állnak, a jelölésük a sablonmondat része. A kizárási ok
 címkéje és leírása, a funkció magyarázata és a nyitott kérdések kézi próza; a példavers idézet.
 """
+from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.ertekek import MaradtFajta
 from lapgen.megjelenites.md import keret as K
 from lapgen.szakaszok import KRITERIUM_HORGONY
@@ -142,8 +143,8 @@ def _egyen_torzs(ny, ok, keret):
 
 
 def _csoport_nev(ny, csoport):
-    if csoport.fajta is MaradtFajta.TEMATIKUS:
-        return ny.s('d14.nev.tematikus')
+    if csoport.fajta is MaradtFajta.TEMATIKUS:   # a kapcsolatfajta szerint (DT1028)
+        return ny.s(ny.kulcs('d14.nev', elofordulas_be.KAPCSOLAT_KULCS[csoport.kapcsolat]))
     if csoport.fajta is MaradtFajta.NEVES_SZOPAR:
         return ny.s('d14.nev.szopar', reszek=csoport.nevek)
     nev = ny.s('d14.nev.szavak', szavak=tuple(_szo(ny, szo) for szo in csoport.szavak))

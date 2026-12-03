@@ -610,7 +610,7 @@ def _usz(f, motivum, osz_tabla):
                             csaladon_belul=belul))
     for s in f.sorok:
         if konyvek.ujszovetsegi(s.igehely.konyv):
-            elofordulas_be.mondattal_e(s)
+            elofordulas_be.mondattal_e(s, 'a 9. szakasz bevezetője (`s9.usz.bevezeto`)')
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,

@@ -12,7 +12,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import szavak, ubs
-from lapgen.ertekek import DbhOk, Igazolas, JegyzetFajta, Megbizhatosag, SzovetsegKod, UbsForras
+from lapgen.ertekek import DbhOk, HordozoFajta, Igazolas, JegyzetFajta, Megbizhatosag, SzovetsegKod, UbsForras
 from lapgen.szamitas import szotari_gerinc
 from lapgen.szamitas.szotari_gerinc import TokenJelentes
 from lapgen.szoveg import (Horgony, Igehely, Kulcs, Lathato, Nev, Proveniencia, Strong, idezet, prov, prov_fuz,
@@ -99,12 +99,14 @@ class SorJegyzet:
 
 @dataclasses.dataclass(frozen=True)
 class ElofordulasSor:
-    """A 2. tábla egy sora."""
+    """A 2. tábla egy sora. `szo_nelkul`: a szó nélküli hordozó (tematikus, hivatkozás, idézet, formula) sora a
+    lánc szava és saját szó nélkül; `kapcsolat`: a szó nélküli hordozó fajtája (None: Strong-számos vagy szópáros
+    hordozó), `kapcsolat_cel`: a nem tematikus kapcsolat kézi célja (DT1028)."""
     igehely: Igehely
     horgony: Horgony
     karoli_szo: Optional[Lathato]
     alakok: Tuple[SzoAlak, ...]
-    tematikus_szo_nelkul: bool
+    szo_nelkul: bool
     sajat_szo: bool
     funkcio_cimke: Optional[Lathato]
     pardes_szintek: Tuple[Kulcs, ...]
@@ -114,6 +116,8 @@ class ElofordulasSor:
     azonositas_modja: Optional[Kulcs]
     jelentes: Tuple[TokenJelentes, ...]
     jegyzet: Optional[SorJegyzet]
+    kapcsolat: Optional[HordozoFajta] = None
+    kapcsolat_cel: Optional[Lathato] = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -255,8 +259,8 @@ def _ubs_dbh(igehely, strongok, versek, f):
 def _ubs_cella(sor, versek, f):
     """A sor „UBS-jelentés” cellája: újszövetségi sornál a görög, ószövetséginél a héber UBS-szótárból."""
     mutatott = (sor.sajat_szo,) if sor.sajat_szo is not None else sor.strongok
-    elofordulas_be.mondattal_e(sor)
-    if sor.tematikus and not sor.strongok and sor.sajat_szo is None:
+    if sor.hordozo is not None and not sor.strongok and sor.sajat_szo is None:
+        elofordulas_be.mondattal_e(sor, 'UBS-cella (`e2.ubs`)')
         return UbsCella(UbsForras.NEM_ALKALMAZHATO, ())
     usz_versek = ubs.usz_versek(sor.igehely, f.konyvek)
     if usz_versek is not None:
@@ -286,13 +290,13 @@ def ubs_cellak(b, sorok):
 def _sor(sor, f):
     versek = f.karoli.versek(sor.igehely)
     mutatott = (sor.sajat_szo,) if sor.sajat_szo is not None else sor.strongok
-    szo_nelkul = sor.tematikus and not sor.strongok and sor.sajat_szo is None
+    szo_nelkul = sor.hordozo is not None and not sor.strongok and sor.sajat_szo is None
     ubs_cella = _ubs_cella(sor, versek, f)
     return ElofordulasSor(
         igehely=sor.igehely, horgony=sor.igehely.horgony(),
         karoli_szo=idezet(sor.karoli_szo) if sor.karoli_szo else None,
         alakok=() if szo_nelkul else _alakok(mutatott, versek, sor.karoli_szo, f),
-        tematikus_szo_nelkul=szo_nelkul,
+        szo_nelkul=szo_nelkul,
         sajat_szo=sor.sajat_szo is not None,
         funkcio_cimke=proza(sor.funkcio_cimke) if sor.funkcio_cimke else None,
         pardes_szintek=sor.pardes_szintek,
@@ -301,7 +305,9 @@ def _sor(sor, f):
         megbizhatosag=sor.megbizhatosag_kulcs if sor.megbizhatosag_kulcs else None,
         azonositas_modja=sor.azonositas_modja if sor.azonositas_modja else None,
         jelentes=tuple(szotari_gerinc.token_jelentes(f.gerinc, f, sor, strong, versek) for strong in sor.strongok),
-        jegyzet=None)
+        jegyzet=None,
+        kapcsolat=sor.hordozo,
+        kapcsolat_cel=proza(sor.hordozo_cel) if sor.hordozo_cel is not None else None)
 
 
 def _jelentes_leiras(sor):
