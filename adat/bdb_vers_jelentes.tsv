@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts 2026-11-10 — kézzel nem szerkesztendő (F99 M2; séma: adat/SEMA.md 2.29).
-# forras: konkordancia/BDB_teljes_unabridged.tsv@c079cb33ad37 + Macula_heber_*.tsv (39 fájl)@cd5307d181c7 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@139d94c1abea + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_forras_javitas.tsv@16e01cc0aaf5 (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@443623981345 (a jelentéspont forrása: a szakasztábla, F185); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@e62d6fcb61a4+57a3e60d0805+a9c1bc357803+1af7d1c404f2+d264ac3d19f5 (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
+# forras: konkordancia/BDB_teljes_unabridged.tsv@5704746876ca + Macula_heber_*.tsv (39 fájl)@cd5307d181c7 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@139d94c1abea + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_forras_javitas.tsv@8cee58e5fa3a (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@443623981345 (a jelentéspont forrása: a szakasztábla, F185); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@e62d6fcb61a4+57a3e60d0805+a9c1bc357803+1af7d1c404f2+d264ac3d19f5 (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
 strong	bdb_id	sorszam	poz	nyers	konyv_feloldas	mt_vers	karoli_vers	vers_feloldas	szakasz	resz	utvonal	okkod	szurt	csoport	csoport_jel	proveniencia	bizonyossag
 H0001	a.ae.ab	1	165	Gen 44:19	kiirt	1Móz 44:19	1Móz 44:19	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0001	a.ae.ab	2	195	17:4	orokolt	1Móz 17:4	1Móz 17:4	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -41877,83 +41877,84 @@ H2205	g.cd.ad	101	2057	1Chr 11:3	kiirt	1Krón 11:3	1Krón 11:3	azonos			-/2/b		0
 H2205	g.cd.ad	102	2068	2Sam 17:4	kiirt	2Sám 17:4	2Sám 17:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2205	g.cd.ad	103	2079	, 15	folytatas	2Sám 17:15	2Sám 17:15	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2205	g.cd.ad	104	2083	1Kin 8:1	kiirt	1Kir 8:1	1Kir 8:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	105	2094	2Chronicles 5:2	kiirt						-/2/b	ismeretlen_alak	0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	106	2111	, 4	folytatas						-/2/b	ismeretlen_alak	0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	107	2119	1Chr 15:25	kiirt	1Krón 15:25	1Krón 15:25	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	108	2131	21:16	orokolt	1Krón 21:16	1Krón 21:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	109	2146	Isa 3:2	kiirt	Ézs 3:2	Ézs 3:3	atkulcsolt_karoli_szoveg			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	110	2213	9:14	orokolt	Ézs 9:14	Ézs 9:15	atkulcsolt_f85			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	111	2323	1Sam 30:26	kiirt	1Sám 30:26	1Sám 30:26	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	112	2335	2Sam 19:12	kiirt	2Sám 19:12	2Sám 19:11	atkulcsolt			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	113	2360	Judg 11:5	kiirt	Bír 11:5	Bír 11:5	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	114	2371	, 7	folytatas	Bír 11:7	Bír 11:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	115	2374	, 8	folytatas	Bír 11:8	Bír 11:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	116	2377	, 9	folytatas	Bír 11:9	Bír 11:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	117	2380	, 10	folytatas	Bír 11:10	Bír 11:10	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	118	2384	, 11	folytatas	Bír 11:11	Bír 11:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	119	2453	1Kin 20:7	kiirt	1Kir 20:7	1Kir 20:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	120	2471	20:8	orokolt	1Kir 20:8	1Kir 20:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	121	2482	2Kin 6:32	kiirt	2Kir 6:32	2Kir 6:32	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	122	2510	10:1	orokolt	2Kir 10:1	2Kir 10:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	123	2540	10:5	orokolt	2Kir 10:5	2Kir 10:5	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	124	2573	23:1	orokolt	2Kir 23:1	2Kir 23:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	125	2578	2Chr 34:29	kiirt	2Krón 34:29	2Krón 34:29	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	126	2607	Jer 26:17	kiirt	Jer 26:17	Jer 26:17	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	127	2635	Prov 31:23	kiirt	Péld 31:23	Péld 31:23	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	128	2655	Lam 1:19	kiirt	JSir 1:19	Sir 1:19	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	129	2665	2:10	orokolt	JSir 2:10	Sir 2:10	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	130	2671	4:16	orokolt	JSir 4:16	Sir 4:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	131	2677	5:12	orokolt	JSir 5:12	Sir 5:12	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	132	2683	, 14	folytatas	JSir 5:14	Sir 5:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	133	2722	Ezek 7:26	kiirt	Ez 7:26	Ez 7:26	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	134	2751	8:1	orokolt	Ez 8:1	Ez 8:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	135	2766	8:11	orokolt	Ez 8:11	Ez 8:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	136	2775	14:1	orokolt	Ez 14:1	Ez 14:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	137	2781	20:1	orokolt	Ez 20:1	Ez 20:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	138	2787	, 3	folytatas	Ez 20:3	Ez 20:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	139	2795	9:6	orokolt	Ez 9:6	Ez 9:6	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	140	2840	Jer 29:1	kiirt	Jer 29:1	Jer 29:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	141	2882	Ezra 10:8	kiirt	Ezsd 10:8	Ezsd 10:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	142	2917	Joel 1:14	kiirt	Jóel 1:14	Jóel 1:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	143	2941	Isa 24:23	kiirt	Ézs 24:23	Ézs 24:23	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	144	2960	Exod 24:1	kiirt	2Móz 24:1	2Móz 24:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	145	2971	, 9	folytatas	2Móz 24:9	2Móz 24:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	146	2995	2Kin 19:2	kiirt	2Kir 19:2	2Kir 19:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	147	3007	Isa 37:2	kiirt	Ézs 37:2	Ézs 37:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	148	3020	Jer 19:1	kiirt	Jer 19:1	Jer 19:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	149	3069	Num 22:4	kiirt	4Móz 22:4	4Móz 22:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	150	3079	, 7	folytatas	4Móz 22:7	4Móz 22:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	151	3087	22:7	orokolt	4Móz 22:7	4Móz 22:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	152	3107	Psa 105:22	kiirt	Zsolt 105:22	Zsolt 105:22	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	153	3138	Ezek 27:9	kiirt	Ez 27:9	Ez 27:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	154	3210	Deut 19:12	kiirt	5Móz 19:12	5Móz 19:12	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	155	3222	21:2	orokolt	5Móz 21:2	5Móz 21:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	156	3241	21:3	orokolt	5Móz 21:3	5Móz 21:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	157	3247	21:4	orokolt	5Móz 21:4	5Móz 21:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	158	3253	21:6	orokolt	5Móz 21:6	5Móz 21:6	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	159	3259	21:19	orokolt	5Móz 21:19	5Móz 21:19	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	160	3284	21:20	orokolt	5Móz 21:20	5Móz 21:20	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	161	3291	22:15	orokolt	5Móz 22:15	5Móz 22:15	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	162	3315	22:16	orokolt	5Móz 22:16	5Móz 22:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	163	3322	22:17	orokolt	5Móz 22:17	5Móz 22:17	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	164	3329	22:18	orokolt	5Móz 22:18	5Móz 22:18	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	165	3336	25:7	orokolt	5Móz 25:7	5Móz 25:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	166	3359	25:8	orokolt	5Móz 25:8	5Móz 25:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	167	3365	25:9	orokolt	5Móz 25:9	5Móz 25:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	168	3419	Ruth 4:2	kiirt	Ruth 4:2	Ruth 4:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	169	3429	, 4	folytatas	Ruth 4:4	Ruth 4:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	170	3432	, 9	folytatas	Ruth 4:9	Ruth 4:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	171	3435	, 11	folytatas	Ruth 4:11	Ruth 4:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	172	3453	4:1	orokolt	Ruth 4:1	Ruth 4:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	173	3458	4:11	orokolt	Ruth 4:11	Ruth 4:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	174	3481	Psa 107:32	kiirt	Zsolt 107:32	Zsolt 107:32	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	175	3509	Judg 8:14	kiirt	Bír 8:14	Bír 8:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	176	3530	8:16	orokolt	Bír 8:16	Bír 8:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	177	3536	1Sam 11:3	kiirt	1Sám 11:3	1Sám 11:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	178	3547	16:4	orokolt	1Sám 16:4	1Sám 16:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	179	3553	1Kin 21:8	kiirt	1Kir 21:8	1Kir 21:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	180	3564	, 11	folytatas	1Kir 21:11	1Kir 21:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2205	g.cd.ad	181	3568	Ezra 10:14	kiirt	Ezsd 10:14	Ezsd 10:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	105	2093	, 3	folytatas	1Kir 8:3	1Kir 8:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	106	2107	5:2	orokolt	1Kir 5:2	1Kir 4:22	atkulcsolt			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	107	2112	, 4	folytatas	1Kir 5:4	1Kir 4:24	atkulcsolt			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	108	2120	1Chr 15:25	kiirt	1Krón 15:25	1Krón 15:25	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	109	2132	21:16	orokolt	1Krón 21:16	1Krón 21:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	110	2147	Isa 3:2	kiirt	Ézs 3:2	Ézs 3:3	atkulcsolt_karoli_szoveg			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	111	2214	9:14	orokolt	Ézs 9:14	Ézs 9:15	atkulcsolt_f85			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	112	2324	1Sam 30:26	kiirt	1Sám 30:26	1Sám 30:26	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	113	2336	2Sam 19:12	kiirt	2Sám 19:12	2Sám 19:11	atkulcsolt			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	114	2361	Judg 11:5	kiirt	Bír 11:5	Bír 11:5	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	115	2372	, 7	folytatas	Bír 11:7	Bír 11:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	116	2375	, 8	folytatas	Bír 11:8	Bír 11:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	117	2378	, 9	folytatas	Bír 11:9	Bír 11:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	118	2381	, 10	folytatas	Bír 11:10	Bír 11:10	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	119	2385	, 11	folytatas	Bír 11:11	Bír 11:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	120	2454	1Kin 20:7	kiirt	1Kir 20:7	1Kir 20:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	121	2472	20:8	orokolt	1Kir 20:8	1Kir 20:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	122	2483	2Kin 6:32	kiirt	2Kir 6:32	2Kir 6:32	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	123	2511	10:1	orokolt	2Kir 10:1	2Kir 10:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	124	2541	10:5	orokolt	2Kir 10:5	2Kir 10:5	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	125	2574	23:1	orokolt	2Kir 23:1	2Kir 23:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	126	2579	2Chr 34:29	kiirt	2Krón 34:29	2Krón 34:29	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	127	2608	Jer 26:17	kiirt	Jer 26:17	Jer 26:17	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	128	2636	Prov 31:23	kiirt	Péld 31:23	Péld 31:23	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	129	2656	Lam 1:19	kiirt	JSir 1:19	Sir 1:19	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	130	2666	2:10	orokolt	JSir 2:10	Sir 2:10	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	131	2672	4:16	orokolt	JSir 4:16	Sir 4:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	132	2678	5:12	orokolt	JSir 5:12	Sir 5:12	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	133	2684	, 14	folytatas	JSir 5:14	Sir 5:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	134	2723	Ezek 7:26	kiirt	Ez 7:26	Ez 7:26	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	135	2752	8:1	orokolt	Ez 8:1	Ez 8:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	136	2767	8:11	orokolt	Ez 8:11	Ez 8:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	137	2776	14:1	orokolt	Ez 14:1	Ez 14:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	138	2782	20:1	orokolt	Ez 20:1	Ez 20:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	139	2788	, 3	folytatas	Ez 20:3	Ez 20:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	140	2796	9:6	orokolt	Ez 9:6	Ez 9:6	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	141	2841	Jer 29:1	kiirt	Jer 29:1	Jer 29:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	142	2883	Ezra 10:8	kiirt	Ezsd 10:8	Ezsd 10:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	143	2918	Joel 1:14	kiirt	Jóel 1:14	Jóel 1:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	144	2942	Isa 24:23	kiirt	Ézs 24:23	Ézs 24:23	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	145	2961	Exod 24:1	kiirt	2Móz 24:1	2Móz 24:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	146	2972	, 9	folytatas	2Móz 24:9	2Móz 24:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	147	2996	2Kin 19:2	kiirt	2Kir 19:2	2Kir 19:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	148	3008	Isa 37:2	kiirt	Ézs 37:2	Ézs 37:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	149	3021	Jer 19:1	kiirt	Jer 19:1	Jer 19:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	150	3070	Num 22:4	kiirt	4Móz 22:4	4Móz 22:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	151	3080	, 7	folytatas	4Móz 22:7	4Móz 22:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	152	3088	22:7	orokolt	4Móz 22:7	4Móz 22:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	153	3108	Psa 105:22	kiirt	Zsolt 105:22	Zsolt 105:22	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	154	3139	Ezek 27:9	kiirt	Ez 27:9	Ez 27:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	155	3211	Deut 19:12	kiirt	5Móz 19:12	5Móz 19:12	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	156	3223	21:2	orokolt	5Móz 21:2	5Móz 21:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	157	3242	21:3	orokolt	5Móz 21:3	5Móz 21:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	158	3248	21:4	orokolt	5Móz 21:4	5Móz 21:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	159	3254	21:6	orokolt	5Móz 21:6	5Móz 21:6	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	160	3260	21:19	orokolt	5Móz 21:19	5Móz 21:19	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	161	3285	21:20	orokolt	5Móz 21:20	5Móz 21:20	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	162	3292	22:15	orokolt	5Móz 22:15	5Móz 22:15	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	163	3316	22:16	orokolt	5Móz 22:16	5Móz 22:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	164	3323	22:17	orokolt	5Móz 22:17	5Móz 22:17	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	165	3330	22:18	orokolt	5Móz 22:18	5Móz 22:18	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	166	3337	25:7	orokolt	5Móz 25:7	5Móz 25:7	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	167	3360	25:8	orokolt	5Móz 25:8	5Móz 25:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	168	3366	25:9	orokolt	5Móz 25:9	5Móz 25:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	169	3420	Ruth 4:2	kiirt	Ruth 4:2	Ruth 4:2	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	170	3430	, 4	folytatas	Ruth 4:4	Ruth 4:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	171	3433	, 9	folytatas	Ruth 4:9	Ruth 4:9	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	172	3436	, 11	folytatas	Ruth 4:11	Ruth 4:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	173	3454	4:1	orokolt	Ruth 4:1	Ruth 4:1	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	174	3459	4:11	orokolt	Ruth 4:11	Ruth 4:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	175	3482	Psa 107:32	kiirt	Zsolt 107:32	Zsolt 107:32	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	176	3510	Judg 8:14	kiirt	Bír 8:14	Bír 8:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	177	3531	8:16	orokolt	Bír 8:16	Bír 8:16	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	178	3537	1Sam 11:3	kiirt	1Sám 11:3	1Sám 11:3	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	179	3548	16:4	orokolt	1Sám 16:4	1Sám 16:4	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	180	3554	1Kin 21:8	kiirt	1Kir 21:8	1Kir 21:8	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	181	3565	, 11	folytatas	1Kir 21:11	1Kir 21:11	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2205	g.cd.ad	182	3569	Ezra 10:14	kiirt	Ezsd 10:14	Ezsd 10:14	azonos			-/2/b		0	+5	opposed to	scope=H2205 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2206	g.cd.ab	1	34	2Sam 10:5	kiirt	2Sám 10:5	2Sám 10:5	azonos			fej		0			scope=H2206 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2206	g.cd.ab	2	59	Isa 15:2	kiirt	Ézs 15:2	Ézs 15:2	azonos			fej		0			scope=H2206 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2206	g.cd.ab	3	163	Lev 13:20	kiirt	3Móz 13:20	3Móz 13:20	azonos			fej		0			scope=H2206 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos

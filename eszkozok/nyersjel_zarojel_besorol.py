@@ -2,7 +2,7 @@
 
 A `nyersjel_meres.py` szócikk-szinten sorol (`forrasban_is` / `csak_forditasban`). Az „entry-szinten csak a fordításban páratlan” szócikkek
 nagy része valójában a szakaszhatár műterméke: a zárójel a szakasz-szeleten átnyúlik, az angol szakasz maga is páratlan. Ez az eszköz
-a hibás szakaszokat (szótár, Strong, kulcs) három osztályba teszi:
+a hibás szakaszokat (szótár, Strong, kulcs) négy osztályba teszi:
 
   szakaszhatar     az angol szakasz is páratlan, ugyanannyival ((nyitó, záró) párok egyeznek): a magyar a forrás állapotát követi
   eltero_a_forrastol  az angol szakasz is páratlan, de a magyar zárójelszáma más: a fordítás is vétett (a forrás hibája nem mentség)
