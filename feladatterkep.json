@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-03",
-   "commit": "a3760d01"
+   "commit": "76e21172"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6278,6 +6278,16 @@
      "🟢"
     ],
     "sor": 951
+   },
+   {
+    "id": "DT1024",
+    "feladat": "A BDB/Thayer-maradék újraindítása a próbalap előtt (2026-12-03)",
+    "kerdes": "A szál a DT1004 óta a próbalapig szünetelt. Induljon-e most, hol, és mekkora Batch-plafonnal (a Thayer-fordítás a 120 USD-s plafon körül jár)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 952
    }
   ],
   "javasolt": [],
