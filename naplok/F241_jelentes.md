@@ -458,3 +458,15 @@ Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy
 **Folyamatnyom.** Egy inline heredoc magyar szöveggel: a `naplok/F241_dontesek.md` D56-sorát `cat >> … <<'EOF'` fűzte hozzá (a CLAUDE.md „Shell” szabályának megsértése; a kódolás ellenőrizve ép). A többi szerkesztés fájlba írt szkriptből vagy ASCII-escape-es `python -`-ből ment.
 
 **Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
+
+
+## F241.Z8 utóélete — a `KOLOFON_NEM_URES` mai címkéje (gazda 15, 2026-12-03, D57)
+
+**Mért lelet:** a javítás előtt a lapgen lapjain a Kolofon sablonverzió-cellájának üresség-ellenőrzése 0 lapon futott (a kapu a régi „Sablon-megfelelőség” címkét kereste); utána a három mintalapon (HAMART-001, ISTENTISZT-001, TEREMT-001) mérődik, és **0 KOLOFON-találat** (a cellák: v14, v12, v14). A commitolt `lexikon/` lapokon (`--osszes`) is 0. Lelet a lapokon nincs; a kapu nem lazult.
+
+- **Kapu** (`eszkozok/olvasoi_kapu.py`): a `KOLOFON_NEM_URES` mai címkéi a jóváhagyott sablontáblából jönnek (`_sablon_cimke`: `kolofon.mezo.statusz`, `kolofon.mezo.sablon_verzio`), a régi lapok „Sablon-megfelelőség”, „Kereszthivatkozás-napló” és „Forrás-study” címkéje megmaradt (a `KOLOFON_KOTELEZO` mintája: a mai név és a régi együtt).
+- **Teszt** (`eszkozok/teszt_olvasoi_kapu.py` `test_kolofon_sablonverzio_cella_ures`): a címke a sablontáblából; kitöltött cellára nincs jelzés; üres, „—” és „`-`” cellára BUKÁS. A teszt a régi kódon bukna (a címke nincs a listában). `teszt_olvasoi_kapu.py`: 89 teszt OK.
+- **Ellenpróba valódi lapon:** a HAMART-001 generált lapjának másolatában a cella kiürítve → `KOLOFON BUKÁS 1` („üres törzsadat-mező: A szócikk formai ellenőrzése”, 3006. sor).
+- A lapok a 063190b9 kódjával készültek (3.11, scratchpad); a main azóta a generátort nem érintette (a #992 a sablontábla `eredet`/`dontes` mezőjét és teszteket, a többi commit dokumentációt).
+
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
