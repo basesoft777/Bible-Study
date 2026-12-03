@@ -50,3 +50,16 @@ A B05 szópár módban nem teljesíthető. A lehetőségek, mind kódváltozás,
 - (3) A próbalap eredménye ez a bemenet-BUKÁS marad.
 
 Az (1) egysoros eszközjavítás, a kapu változatlan marad, és a mérés eredménye nem változik, csak a forrássor. Ezt javaslom; külön kis PR-ban, a próbalap előtt.
+
+## A P4a állása és a gazda 16 átadója (2026-12-03, a gazda 15 kontextusa a 300 ezres határon)
+- **Döntés:** D58, az (1) változat (az integrátor, local_eda3dad8).
+- **Megvalósítás:** [PR #1001](https://github.com/basesoft777/Bible-Study/pull/1001), ág `claude/218c-p4a-strong`, fej `d27ef6470028226758f7479729a006d1c11ba9d6` (a main 78af4e0c-ről). A `push_elott` 0 HIBA (venv, `PARDES_DB=~/pardes/pardes.db`). A CI-t még nem néztem, merge-kérés még nincs.
+- **Tartalom:** a `teljesseg_meres.py` `strong_forrassor` függvénye mindkét módban írja a `strong=` mezőt. Új teszt: a valódi ANTROP-001 szópár-forrássor átmegy a `b05_teljesseg`-en. Eredmény: `futtat.py dontes.Pillanatkep` 4 OK, `teszt_teljesseg_meres.py` 11 OK.
+- **A gazda 16 lépései:**
+  1. A PR #1001 zöld CI-je, merge-kérés az integrátornak a fej SHA-jával.
+  2. A merge után a main behúzása erre az ágra (`claude/218c-antrop-probalap`).
+  3. Újramérés a gép sorában (a parancs fent, „Az (a) újramérés eredménye”). Csak a `.tsv` kerüljön a `naplok/F123_teljesseg_ANTROP-001.tsv` helyére, mert a `--ki` a kézzel írt `.md`-t is felülírná. Utána commit.
+  4. A próbalap javítás nélkül (`general.py --cel lexikon2 --mod munka --id ANTROP-001`, a gép sorában), utána a kapuk (`olvasoi_kapu.py`, `visszaeses_kapu.py`). A lap a `generalt_proba/ANTROP-001_probalap/` alá.
+  5. A jelentésben az első lelet a B05-BUKÁS marad, változatlanul; a szótár-háló halmazváltozása (Fil 1:25 → Filem 1:25, Júd 1:19, 1:20) külön lelet, ellenőrizetlenként.
+- **Takarítás:** az ideiglenes P4a-worktree a merge után eltávolítandó: `git worktree remove /tmp/claude-1001/-home-biblialex-Bible-Study--claude-worktrees-218c-zaro-lista-111532/af885602-27fc-4bdc-8ae6-04faecbb13dc/scratchpad/p4a`.
+- **A VPS-üzenetek:** `~/jegyzetek/218c/GAZDA15_UZENETEK.md`.
