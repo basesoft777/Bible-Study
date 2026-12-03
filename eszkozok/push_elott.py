@@ -103,6 +103,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_proza_allitas.py',
     'eszkozok/teszt_push_elott.py',
     'eszkozok/teszt_gepsor.py',
+    'eszkozok/teszt_akadaly_szemle.py',
     'eszkozok/ellenorzes/tesztek/test_zar.py',
     'eszkozok/ellenorzes/tesztek/test_kis_kapuk.py',
     'eszkozok/teszt_indulo_teher.py',
