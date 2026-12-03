@@ -6,7 +6,7 @@
 - `eszkozok/akadaly_szemle.py` (csak olvas; `--nap`, `--naplo` többször, `--ki`, `--json`, `--repo`, `--nincs-gh`) és `eszkozok/teszt_akadaly_szemle.py` (8 teszt, hamis `gh`-val és kézi naplóval; a CI-ben K20, a `push_elott.py` listáján).
 - A gépsor-szakasz a `gepsor.naplo_olvas`/`naplo_osszesit` függvényeket használja, nem duplikál.
 - Minden szakasz végén proveniencia-sor (`scope=… | forras=… | ts=…`); ahol a forrás nem érhető el, „nem mért” és az ok.
-- `MUNKAMENET.md` „Figyelés”: egy zárójeles hivatkozás az akadály-szemle mondatánál (új szabály nincs). Döntés: `dontesek/uj/f253-akadaly-szemle-d62145.md` (DT-F253, a szerkesztő „Igen, csak az” szavával).
+- `MUNKAMENET.md` „Figyelés”: egy zárójeles hivatkozás az akadály-szemle mondatánál (új szabály nincs). Döntés: `dontesek/uj/f253-akadaly-szemle-d62145.md` (DT1025, a szerkesztő „Igen, csak az” szavával).
 
 ## Ellenőrzések és javítókör
 - `/code-review medium`: 2 fontos lelet (a CI-csonkolás jelzése a szűrt listán számolt; az ablak szélső napja kimaradt) → javítva; 2 nit (átadó-számláló a git-hozzáadásokat számolja; napi csonkolás) → az utóbbi a javítókörben megoldva (időfelezés), az előbbi a szakasz szövegében kimondva.
