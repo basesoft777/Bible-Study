@@ -55,13 +55,16 @@ Javaslattabla (F255; a forma egyetlen leirasa itt all):
         <!-- /JAVASLAT-MUTATO -->
 
     Az ellenorzott oszlop alapbol az `állapot` (mas: `<!-- JAVASLAT-MUTATO oszlop=nev -->`).
-    Ervenyes allapot (egy cellaban tobb is allhat): letezo feladat (`#nn`) vagy kod; dontes
-    (`DTnnn`, `Dnn`, a `dontesek/uj/` `DT-F<nn>` helyorzoi is); nyitott tetel (`Nnnn`, a
-    `nyitott/uj/` `N-F<nn>` helyorzoi is); otlettar-sor (`OTnnn`, `adat/otlettar.tsv`);
-    elavult / feltételes / lezárva jeloles; vagy `elvetve: <indok>` (az indok nem ures).
-    A „rád vár” nem onallo allapot: dontes- vagy nyitott-tetel-azonosito mellett all, igy a
-    `/dontes` latja. Egy sor egy kulonallo javaslat, nem egy felsorolassor. A Fable-valaszban a
-    tabla kotelezo (hianya HIBA); mas `naplok/` fajlban nem kotelezo, de ha van, ugyanigy merjuk.
+    Ervenyes allapot (egy cellaban tobb is allhat): letezo feladat (`#nn`; a `PR #nn` nem) vagy
+    kod; dontes (`DTnnn`, a `dontesek/uj/` `DT-F<nn>` helyorzoi is; a csupasz `Dnn` nem, mert ket
+    nevterben el); nyitott tetel (`Nnnn`, a `nyitott/uj/` `N-F<nn>` helyorzoi is); otlettar-sor
+    (`OTnnn`, `adat/otlettar.tsv`); elavult / feltételes / lezárva jeloles (a „nem lezárva”
+    nem); vagy `elvetve: <indok>` (kettospont, kotojel vagy gondolatjel utan legalabb harom betu;
+    az indok nelkuli „elvetve” mas hivatkozas mellett is HIBA). A „részben” csak a maradek
+    helyevel (feladat, DT, N, OT) ervenyes. A „rád vár” / „szerkesztőre vár” nem onallo allapot:
+    DT- vagy N-azonosito mellett all, igy a `/dontes` latja. Egy sor egy kulonallo javaslat, nem
+    egy felsorolassor. A `naplok/` gyokerebeli Fable-valaszban a tabla kotelezo (hianya HIBA);
+    mas `naplok/` fajlban nem kotelezo, de ha van, ugyanigy merjuk.
 """
 
 import argparse
@@ -489,6 +492,9 @@ JAVASLAT_OT = re.compile(r'(?<![\w-])(OT\d+)(?![\w-])')
 JAVASLAT_RAD_VAR = re.compile(r'rád\s+vár|szerkesztőre\s+vár', re.IGNORECASE)
 JAVASLAT_ELVETVE = re.compile(r'\belvetve\b', re.IGNORECASE)
 JAVASLAT_ELVETVE_INDOK = re.compile(r'\belvetve\b\**\s*[:—–-]\s*\**\s*(.*)', re.IGNORECASE)
+JAVASLAT_FELADATSZAM = re.compile(r'(?<![\w&])(?<!PR )(?<!PR)#(\d+)')
+JAVASLAT_RESZBEN = re.compile(r'részben', re.IGNORECASE)
+JAVASLAT_TAGADAS = re.compile(r'\bnem\s+$', re.IGNORECASE)
 NYITOTT_TETEL = re.compile(r'^\s*[-*]\s+(?:\*\*)?(N\d+|N-F\d+[a-z]?)(?![\w-])', re.MULTILINE)
 
 
@@ -512,23 +518,31 @@ def javaslat_allapot_hiba(cella, ki):
     """F255: a javaslatsor allapotcellaja; None, ha ervenyes, kulonben az ok.
     `ki`: dict(szamok, kodok, dontesek, nyitott, otlet)."""
     c = cella.replace('\\_', '_').replace('\\#', '#')
-    dontes = any(t in ki['dontesek'] for t in MUTATO_DT.findall(c))
+    # a csupasz `Dnn` ket nevterben el (FELADATOK.md es a menetnaplok), ezert itt csak a DT szamit
+    dontes = any(t in ki['dontesek'] for t in MUTATO_DT.findall(c) if t.startswith('DT'))
     nyitott = any(t in ki['nyitott'] for t in JAVASLAT_N.findall(c))
+    # a `PR #nn` nem feladatszam
+    szam = any(int(n) in ki['szamok'] for n in JAVASLAT_FELADATSZAM.findall(c))
+    kod = any(re.search(r'(?<![A-Za-z0-9_])' + re.escape(k) + r'(?![A-Za-z0-9_])', c) for k in ki['kodok'])
+    otlet = any(t in ki['otlet'] for t in JAVASLAT_OT.findall(c))
+    hivatkozas = dontes or nyitott or szam or kod or otlet
     if JAVASLAT_RAD_VAR.search(c):
         if dontes or nyitott:
             return None
         return ('a „rád vár” nem önálló állapot: létező döntés- (DT…, DT-F<nn>) vagy nyitott '
                 'tétel (N…, N-F<nn>) azonosítóval áll, hogy a /dontes lássa')
-    if dontes or nyitott or mutato_cella_jo(c, ki['szamok'], ki['kodok'], set()):
-        return None
-    if any(t in ki['otlet'] for t in JAVASLAT_OT.findall(c)):
-        return None
     if JAVASLAT_ELVETVE.search(c):
         m = JAVASLAT_ELVETVE_INDOK.search(c)
-        if m and len(re.findall(r'\w', m.group(1))) >= 3:
-            return None
-        return 'az „elvetve” csak nem üres indokkal érvényes (`elvetve: <indok>`)'
-    return ('nincs érvényes állapota (létező #nn/kód, DT/D, N, OT, elavult/feltételes/lezárva, '
+        if not (m and len(re.findall(r'\w', m.group(1))) >= 3):
+            return 'az „elvetve” csak nem üres indokkal érvényes (`elvetve: <indok>`)'
+        return None
+    if JAVASLAT_RESZBEN.search(c) and not hivatkozas:
+        return 'a „részben” állapot mellé a maradék helye kell (feladat, DT, N vagy OT)'
+    if hivatkozas:
+        return None
+    if any(not JAVASLAT_TAGADAS.search(c[:m.start()][-6:]) for m in MUTATO_JELOLES.finditer(c)):
+        return None
+    return ('nincs érvényes állapota (létező #nn/kód, DT, N, OT, elavult/feltételes/lezárva, '
             'vagy `elvetve: <indok>`)')
 
 

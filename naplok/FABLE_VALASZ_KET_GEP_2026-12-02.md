@@ -57,7 +57,7 @@ A 15 perc az én becslésem, nem mért érték.
 | K11 | A függő újraindítást két session közé kell időzíteni. | N-F255a (K11) | nincs bizonyíték |
 | K12 | A szolgáltató webkonzolja legyen visszaút, egyszer kipróbálva. | N-F255a (K12) | nincs bizonyíték |
 | K13 | A tokent egy repóra szűkíteni, lejárattal, `chmod 600`-zal. | N-F255a (K13) | nincs bizonyíték |
-| K14 | A Python-eltérést bájtos összevetés mérje; addig a generált lap egy kijelölt gépről jöjjön. | lezárva, részben: 3a21e101, PR #992 | csak a két Python-verzió összevetve |
+| K14 | A Python-eltérést bájtos összevetés mérje; addig a generált lap egy kijelölt gépről jöjjön. | lezárva, részben: 3a21e101, PR #992; a maradék (bájtos összevetés a helyi géppel, kijelölt gép): N-F255a (K14) | csak a két Python-verzió összevetve |
 | K15 | A `MUNKAMENET.md` új szabálya egy régi rövidítésével kerüljön be. | lezárva: 0f81a9ff | a commit üzenete |
 | K16 | Most ne mérjék a generátor éles memóriáját. | DT1026 | DT1026: „nem kell mérni” |
 <!-- /JAVASLAT-MUTATO -->

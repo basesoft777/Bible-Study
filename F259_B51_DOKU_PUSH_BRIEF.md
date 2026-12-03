@@ -10,7 +10,7 @@ munka: folyamat
 allapot: brief_kell
 alap: PR #1002 merge-e után
 merce_vakfolt: a sor nélküli út csak a push idejét rövidíti, azt nem méri, hogy a lap a kihagyott döntéssorokból valóban nem olvas
-szerkeszto_szava: „most nem; a próbalap utánra feljegyezve” (2026-12-03, az integrátor naplója)
+szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” (2026-12-03, chat, az integrátoron át)
 ad: a csak `dontesek/uj/*.md`-t érintő doku-push sor nélkül megy (az F252 mérése szerint 100 PR-ból 3), mert a B51 lapbemenet csak azt olvassa, amiből a lapra dátum kerül
 kovetkezo: "Te: tartalmi kérdés, a lap bemenetét érinti, ezért az indításáról a szerkesztő vagy az integrátor dönt; ha indul, brief kell az ANTROP-001 próbalap után (PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
 olvas: [eszkozok/push_elott.py, adat/lapgen_bemenetek.tsv, naplok/F252_jelentes.md]

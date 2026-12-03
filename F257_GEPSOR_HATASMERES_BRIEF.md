@@ -10,7 +10,7 @@ munka: folyamat
 allapot: brief_kell
 alap: PR #1002 merge-e után
 merce_vakfolt: a napló a várakozást és a futásidőt méri, a swap miatti lassulást nem látja közvetlenül
-szerkeszto_szava: „nem kell mérni, engedjünk rá mást is a gépre, nem mutatkozik valós kockázat” (2026-12-03, IRANY, hatodik kivétel)
+szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” (2026-12-03, chat, az integrátoron át)
 ad: mérés a gépsor-naplóból: mennyit vár a kizárólagos jegy (a teljes lapgen-tesztsor) a rendes futásokra, és lassít-e a swap, ha egy tesztsor és két rendes futás egyszerre megy; ebből dől el, maradjon-e a várakozó kizárólagos jegy a számlálásban
 kovetkezo: "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
 olvas: [eszkozok/gepsor.py, eszkozok/akadaly_szemle.py, naplok/F254_jelentes.md, naplok/F252_jelentes.md]

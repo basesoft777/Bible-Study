@@ -130,7 +130,7 @@
 | O10 | Az iOS főképernyős offline próba most induljon. | DT1007 (a próbalap utánra) | IRANY „Rád vár” |
 | O11 | Ha app kell, vékony héj a webes olvasón saját app helyett. | N-F255a (O11) | bizonytalan: az IRANY csak a „saját app most nem”-et mondja |
 | O12 | További gépi kapuk: füstteszt Cloudflare-en át, atomi manifestcsere, 2×50 összevetés. | N-F255a (O12) | nincs bizonyíték |
-| O13 | UniqueBible-fork ne legyen. | elvetve: az IRANY olvasó-pontja: „UniqueBible-fork nem (GPL-3.0)” | külön DT-sor nincs |
+| O13 | UniqueBible-fork ne legyen. | lezárva: az IRANY olvasó-pontja követi („UniqueBible-fork nem (GPL-3.0)”) | külön DT-sor nincs |
 | O14 | A UniqueBible-modulexport most ne, csak feljegyzés. | DT1007 (nyitva; a próbalap után) | IRANY „Rád vár” |
 | O15 | A Cloudflare-ürítés elhagyható rövid HTML-lejárattal és ETag-gel. | N-F255a (O15) | nincs bizonyíték |
 <!-- /JAVASLAT-MUTATO -->

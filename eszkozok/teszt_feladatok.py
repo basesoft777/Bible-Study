@@ -1160,6 +1160,13 @@ class JavaslatMutatoTest(Alap):
         self.assertEqual(len(h), 3)
         self.assertTrue(all('nem önálló' in u for _, u in h))
 
+    def test_reszleges_tagadott_dnn_pr_nem_eleg(self):
+        self.naplo(self.tabla('| 1 | a | lezárva, részben: abc123 |', '| 2 | b | nem lezárva, senki nem viszi |',
+                              '| 3 | c | D5 |', '| 4 | d | PR #1-ben |', '| 5 | e | elvetve (#1) |',
+                              '| 6 | f | lezárva, részben; a maradék: N7 |', '| 7 | g | DT5 |'))
+        h = self.hibak()
+        self.assertEqual([u.split('„')[1].split('”')[0] for _, u in h], ['1', '2', '3', '4', '5'])
+
     def test_fable_valasz_tabla_nelkul_hiba(self):
         self.naplo('# Válasz\n\n1. tegyük ezt\n2. és azt\n', 'FABLE_VALASZ_X_2026-12-03.md')
         h = self.hibak()

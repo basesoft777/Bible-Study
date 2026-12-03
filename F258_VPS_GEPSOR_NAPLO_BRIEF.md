@@ -10,7 +10,7 @@ munka: folyamat
 allapot: brief_kell
 alap: PR #1002 merge-e után
 merce_vakfolt: a lehozott napló zónaeltérése az ablak szélét csúsztathatja, és a két gép egyidejű terhelését nem méri
-szerkeszto_szava: „A próbalap után” (2026-12-02, chat, az integrátor átadója szerint)
+szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” (2026-12-03, chat, az integrátoron át)
 ad: az integrátor napi akadály-szemléje (F253) a helyi gép mellett a VPS gépsor-naplóját is látja, így a két gép várakozásai egy jelentésben állnak
 kovetkezo: "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
 olvas: [eszkozok/akadaly_szemle.py, eszkozok/gepsor.py, naplok/F253_jelentes.md, MUNKAMENET.md]

@@ -34,6 +34,9 @@ Jelölés: S = STATIKUS_OLVASO, G = GENERATOR_KAPUK, L = LASSITOK, I = INTEGRATO
 25. K11: a VPS függő újraindítását két session közé kell időzíteni.
 26. K12–K13 (két sor): a webkonzol mint visszaút, egyszer kipróbálva; a gh token egy repóra szűkítve, lejárattal, `chmod 600`-zal (fiókművelet: a szerkesztőé).
 
+## Részben kész, a maradék nyitott
+- K14: a Python-eltérés bájtos összevetése a helyi géppel, és hogy a generált lap egy kijelölt gépről jöjjön; csak a két VPS-Python-verzió van összevetve (3a21e101, PR #992).
+
 ## Bizonytalan (19)
 - S3: a szóra koppintás statikus töredéke vagy élő útja; a DT1007 a panelt a kliensbe teszi, a töredék sorsa nyitott.
 - S7: teljes újraépítés új könyvtárba, atomi cserével; a DT1007 „építéskulcs”-a csak részben fedi.
