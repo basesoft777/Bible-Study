@@ -113,6 +113,38 @@ def gyors_alap_teszt():
             P.ROOT = regi_root
 
 
+def sorban_teszt():
+    """F252: a teljes kapu csak dokumentum-diffnél nem áll be a gép sorába; különben igen."""
+    import argparse
+    import gepsor
+    belepett = []
+
+    class Sor(object):
+        def __init__(self, *a, **k):
+            pass
+
+        def __enter__(self):
+            belepett.append(1)
+            return self
+
+        def __exit__(self, *e):
+            return False
+
+    regi = (P.kapu, P.dokumentum_diff, gepsor.Sor)
+    args = argparse.Namespace(reszleges=False, lepes=None, gyors=False, alap=None)
+    try:
+        P.kapu = lambda a: 0
+        gepsor.Sor = Sor
+        P.dokumentum_diff = lambda v: (True, 'teszt')
+        P.sorban(args)
+        ellenoriz(belepett == [], 'sorban: dokumentum-diff: a teljes kapu nem áll sorba')
+        P.dokumentum_diff = lambda v: (False, 'teszt')
+        P.sorban(args)
+        ellenoriz(belepett == [1], 'sorban: más diff: a teljes kapu sorba áll')
+    finally:
+        P.kapu, P.dokumentum_diff, gepsor.Sor = regi
+
+
 def main():
     wf = valos_workflow()
 
@@ -305,6 +337,33 @@ def main():
         ellenoriz(P.lap_erintes(['adat/lapgen_ismert_bukasok.tsv'], td) == (False, []) and P.lapgen_teszt_kell(
             ['adat/lapgen_ismert_bukasok.tsv'], td), 'F251: az ismert lista: a tesztsor fut, a lap nem generálódik')
         ellenoriz(P.lapgen_teszt_kell(['eszkozok\\lapgen_teszt_kapu.py'], td), 'F251: a kapu kódja (Windows-úttal is): a tesztsor fut')
+
+    # F252: a csak dokumentumot érintő diff sor nélkül fut; lapot generáló vagy E28-at indító diff soha
+    nem_lap = lambda f: (False, [])
+    nem_e28 = lambda f: False
+    ellenoriz(P.dokumentum_diff([('M', 'naplok/x.md'), ('A', '.claude/commands/a.md'), ('M', 'MUNKAMENET.md')], lap_fn=nem_lap,
+                                e28_fn=nem_e28)[0], 'dok-diff: napló, parancsfájl, szabályfájl (E18): sor nélkül')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/F252_jelentes.md'), ('A', 'dontesek/uj/a.md')])[0],
+              'dok-diff: a döntésfájl (dontesek/uj/*.md) a lap bemenete (B51): sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/x.md'), ('M', 'eszkozok/gepsor.py')], lap_fn=nem_lap, e28_fn=nem_e28)[0],
+              'dok-diff: kód is változott: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'DONTESEK.md')], lap_fn=nem_lap, e28_fn=nem_e28)[0], 'dok-diff: E1-et érintő fájl: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'ismeretlen.txt')], lap_fn=nem_lap, e28_fn=nem_e28)[0], 'dok-diff: ismeretlen út: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('D', 'naplok/x.md')], lap_fn=nem_lap, e28_fn=nem_e28)[0], 'dok-diff: törlés: sorba áll')
+    ellenoriz(not P.dokumentum_diff([], lap_fn=nem_lap, e28_fn=nem_e28)[0], 'dok-diff: üres diff: sorba áll')
+    ellenoriz(not P.dokumentum_diff(None)[0], 'dok-diff: olvashatatlan diff: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/x.md')], lap_fn=lambda f: (True, ['X']), e28_fn=nem_e28)[0],
+              'dok-diff: a lap bemenete: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/x.md')], lap_fn=nem_lap, e28_fn=lambda f: True)[0], 'dok-diff: E28-at indítaná: sorba áll')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/KIADAS_HAMART-001_lektor.md')])[0], 'dok-diff: valódi lapbemenet (naplok/KIADAS_*): sorba áll')
+    ellenoriz(P.dokumentum_diff([('M', 'naplok/F252_jelentes.md'), ('M', 'README.md')])[0], 'dok-diff: valódi jelentés és README: sor nélkül')
+    for forras in ('motivumok/X-001.md', 'tematikus_lezart/a.md', 'genezis/a.md', 'ujszovetseg/a.md', 'melyelemzesek/a.md', 'motivumlog/X-001.md'):
+        ellenoriz(not P.dokumentum_diff([('M', forras)], lap_fn=nem_lap, e28_fn=nem_e28)[0],
+                  'dok-diff: a forrásréteg .md-je (%s) soha nem csak dokumentum (integrátori feltétel)' % forras.split('/')[0])
+    ellenoriz(P._e28_indulna(['NYITOTT_FELADATOK.md']) and not P._e28_indulna(['naplok/F252_jelentes.md']),
+              'dok-diff: a valódi E28-indító (NYITOTT_FELADATOK.md) felismerve')
+
+    sorban_teszt()
 
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
     gyors_alap_teszt()
