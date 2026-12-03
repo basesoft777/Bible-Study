@@ -10,6 +10,17 @@ LAPGEN = os.path.dirname(ITT)
 ESZKOZOK = os.path.dirname(LAPGEN)
 GYOKER = os.path.dirname(ESZKOZOK)
 
+
+def sablon_mondat(kulcs):
+    """A jóváhagyott sablontábla (`adat/lapgen_sablonok.tsv`) egy sorának mondata, kulcs szerint: a teszt az
+    elvárt szöveget innen veszi, nem a generált lapról (D56)."""
+    with open(os.path.join(GYOKER, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as f:
+        for sor in f.read().split('\n'):
+            m = sor.split('\t')
+            if m[0] == kulcs:
+                return m[1]
+    raise KeyError(kulcs)
+
 if ESZKOZOK not in sys.path:
     sys.path.insert(0, ESZKOZOK)
 

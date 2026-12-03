@@ -145,7 +145,7 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
         mas = [(k, r) for k, r in peldak if k != ala[0]]
         kulcsok = _jel_szerint(kjel, [k for k, _r in mas])
         indokok.append(Indok(IndokFajta.MASUTT_IS, prov(
-            'a BDB a helyet {} is idézi (`{}` sorszam {}); a kutatói hozzárendelés ({} → {}, `{}`) dönt',
+            'a BDB a helyet {} szakaszban is idézi (`{}` sorszam {}); a kutatói hozzárendelés ({} → {}, `{}`) dönt',
             _belso_jelek([kjel(k) for k in kulcsok]), peldatabla, prov_fuz(', ', [r.sorszam for _k, r in mas]), kulcs,
             kjel(kut_k), cimketabla), szakaszok=_proza_jelek(g, szotar, strong, kulcsok)))
         peldak = [(k, r) for k, r in peldak if k == ala[0]]

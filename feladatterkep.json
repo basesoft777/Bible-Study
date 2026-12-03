@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-02",
-   "commit": "5261cff2"
+   "datum": "2026-12-03",
+   "commit": "a318ed00"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6258,6 +6258,36 @@
      "🟢"
     ],
     "sor": 949
+   },
+   {
+    "id": "DT1022",
+    "feladat": "Két gép: a munka elosztása a helyi gép és a VPS között (2026-12-02)",
+    "kerdes": "A VPS elkészült (#989), a gazda 15 rajta fut. Ki dönti el, melyik munka melyik gépen fut, és milyen szabály szerint? *(a VPS-en az egyben futó lapgen-tesztsor csúcsa 14,7 GB a 15-ből: `naplok/VPS_BEALLITAS_2026-12-02.md`)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 950
+   },
+   {
+    "id": "DT1023",
+    "feladat": "A gépsor-csomag (DT1020) szűkítése a próbalapig (2026-12-02)",
+    "kerdes": "A DT1020 csomagja (#980, #981) kész, de a független ellenőrzés és a merge még hátra van; a Fable szerint az elsőbbség (`--elore`) haszna kicsi, a várakozási napló adja a mérést. Mi menjen be most az F252 folytatójával?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 951
+   },
+   {
+    "id": "DT1024",
+    "feladat": "A BDB/Thayer-maradék újraindítása a próbalap előtt (2026-12-03)",
+    "kerdes": "A szál a DT1004 óta a próbalapig szünetelt. Induljon-e most, hol, és mekkora Batch-plafonnal (a Thayer-fordítás a 120 USD-s plafon körül jár)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 952
    }
   ],
   "javasolt": [],

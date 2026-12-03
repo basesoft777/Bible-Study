@@ -1289,7 +1289,23 @@ def ell_kivonat(sorok):
 # Kötelező Kolofon-sorok: az első név a mai (a sablontábla `kolofon.mezo.*` sora), a többi a régi és a befagyasztott
 # lapoké. A 218c 1. gyökere (sablon_dontes_v2) a `kolofon.mezo.proza_modell` sort átírta.
 KOLOFON_KOTELEZO = (('Kiadás',), ('A szöveg készítéséhez használt modell', 'Próza modellje'))
-KOLOFON_NEM_URES = ('Státusz', 'Kereszthivatkozás-napló', 'Sablon-megfelelőség', 'Forrás-study')
+
+
+def _sablon_cimke(kulcs):
+    """A jóváhagyott sablontábla (`adat/lapgen_sablonok.tsv`) egy sorának mondata kulcs szerint: a Kolofon-címke
+    innen jön, nem a generált lapról (F241.Z8 utóélete, integrátori döntés 2026-12-03)."""
+    with open(os.path.join(GYOKER, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as f:
+        for sor in f.read().split('\n'):
+            m = sor.split('\t')
+            if m[0] == kulcs:
+                return m[1]
+    raise KeyError('a sablontáblában nincs ilyen kulcs: %s' % kulcs)
+
+
+# Nem lehet üres: a mai címke a sablontábla `kolofon.mezo.*` sorából; a „Sablon-megfelelőség” a régi és a befagyasztott
+# lapoké (a sablon_dontes_v2 óta „A szócikk formai ellenőrzése”, ezért a lapgen lapjain ez a cella eddig nem mérődött).
+KOLOFON_NEM_URES = (_sablon_cimke('kolofon.mezo.statusz'), 'Kereszthivatkozás-napló',
+                    _sablon_cimke('kolofon.mezo.sablon_verzio'), 'Sablon-megfelelőség', 'Forrás-study')
 
 
 def ell_kolofon(sorok):

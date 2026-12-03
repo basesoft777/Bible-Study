@@ -85,7 +85,8 @@ class Negativ(unittest.TestCase):
         self.jelez(lap(tobbi=blokk + '- **átok (*CURSE*)** — 7 motívumvers / 51 témavers (13,7%): 1Móz 3:14'), 'NAVE_ANGOL')
         self.jelez(lap(tobbi=blokk + '  - Kainé, hogy „bujdosó” legyen (&#8220;a fugitive,&#8221): 1Móz 4:14'),
                    'NAVE_ANGOL')
-        jo = lap(tobbi=blokk + '- **<span title="CURSE">átok</span>** — 7 motívumvers / 51 témavers (13,7%): 1Móz 3:14')
+        jo = lap(tobbi=blokk + '- **<span title="angol eredeti: CURSE">átok</span>** — a motívum 7 verse a téma 51 verse '
+                 'közül (13,7%): 1Móz 3:14')   # a mai lapalak (s4.p12.nev, s4.p12.tema; N266)
         self.assertNotIn('NAVE_ANGOL', azonositok(jo))
 
     def test_A4_belso_jelolesek_az_1b_indokban(self):
@@ -161,6 +162,21 @@ class Negativ(unittest.TestCase):
         self.assertIn('a Kolofonban nincs Változásjegyzék', uz)
         self.assertIn('üres törzsadat-mező: Kereszthivatkozás-napló', uz)
         self.assertIn('üres törzsadat-mező: Sablon-megfelelőség', uz)
+
+    def test_kolofon_sablonverzio_cella_ures(self):
+        """A mai (lapgen) Kolofon sablonverzió-cellája: a címke a jóváhagyott sablontábla `kolofon.mezo.sablon_verzio`
+        sorából jön, nem a generált lapról; üres cellára BUKÁS, kitöltöttre nincs jelzés."""
+        cimke = K._sablon_cimke('kolofon.mezo.sablon_verzio')
+        self.assertEqual(cimke, 'A szócikk formai ellenőrzése')
+        self.assertIn(cimke, K.KOLOFON_NEM_URES)
+        jo = KOLOFON_JO.replace('| Sablon-megfelelőség |', '| %s |' % cimke)
+        uz = {t['uzenet'] for t in meres(lap(kolofon=jo)) if t['azonosito'] == 'KOLOFON'}
+        self.assertFalse(any('törzsadat' in u for u in uz), uz)
+        for ures in ('', '—', '`-`'):
+            kolofon = jo.replace('| %s | v12 |' % cimke, '| %s | %s |' % (cimke, ures))
+            self.assertNotEqual(kolofon, jo)
+            uz = {t['uzenet'] for t in self.jelez(lap(kolofon=kolofon), 'KOLOFON')}
+            self.assertIn('üres törzsadat-mező: %s' % cimke, uz)
 
     def test_kolofon_uj_modell_sor(self):
         """A 218c 1. gyökere (sablon_dontes_v2) a „Próza modellje” sort átnevezte; a kapu mindkét nevet elfogadja."""

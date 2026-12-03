@@ -103,6 +103,30 @@ class Modositok(unittest.TestCase):
                          'az ἐπικατάρατος (epikataratosz)')
 
 
+class MasuttIs(unittest.TestCase):
+    """Z8 (D56): a MASUTT_IS-jegyzet mondata a szakaszjel után kimondja a „szakaszban” szót, egy és több
+    szakasznál is (a testvérsor, `e2.jm.bdb_pelda` alakjában)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _mondat(self, *jelek):
+        import types
+        from lapgen.ertekek import IndokFajta
+        from lapgen.megjelenites.md import elofordulas as md
+        from lapgen.szamitas.szotari_gerinc import Indok, SzakaszJel
+        indok = Indok(IndokFajta.MASUTT_IS, None, szakaszok=tuple(SzakaszJel(proza(Kezi(j, 'jel'))) for j in jelek))
+        return kiiras(md._jelentes_mondat(self.ny, types.SimpleNamespace(indokok=[indok]))).szoveg
+
+    def test_egy_szakasz(self):
+        self.assertEqual(self._mondat('1.'), 'a BDB a helyet az 1. szakaszban is idézi')
+        self.assertEqual(self._mondat('Qal 2.'), 'a BDB a helyet a Qal 2. szakaszban is idézi')
+
+    def test_tobb_szakasz(self):
+        self.assertEqual(self._mondat('1.', '3.'), 'a BDB a helyet az 1., 3. szakaszban is idézi')
+
+
 class Kiejtes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

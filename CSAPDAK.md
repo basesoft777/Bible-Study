@@ -68,6 +68,16 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 
 **A zárfájl (`~/.pardes/ellenorzes.zar`) törlése.** Elavult zárat csak akkor törölsz, ha a törlés pillanatában benne álló pid nem él. Egy hívásban kiolvasod a pid-et és megnézed, él-e (`Get-Process -Id`); a törlés a következő hívásban jön, közvetlenül előtte újraolvasva. Élő pidnél a törlés tilos, várni kell; ha mégis törlés történt, jelezd. *Mért kár (2026-11-21, F218a): a saját árva futás leállítása után azonnali törlés; közben a független ellenőr `futtat.py`-ja átvette a zárat, így az ő élő zárja tűnt el, és a futása egy ideig zár nélkül ment.*
 
+## Két gép — a helyi gép és a VPS
+
+*Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Két gép”.*
+
+**A gépek.** A helyi Windows-gép: egy lapgen-futásra 3–4 GB jut; ha mellette más nehéz futás is ment, lefagyott. A VPS (`biblialex-vps`, az app `BibliaLex` környezete, `/home/biblialex/Bible-Study`): 8 vCPU, 15 GB RAM, 16 GB swap; a lapgen-tesztsor egyben 21,8 perc, csúcs 14,7 GB, fájlonként legfeljebb 6,66 GB (`naplok/VPS_BEALLITAS_2026-12-02.md`). Mindkét gépnek saját gépsora van (`~/.pardes/gepsor/`); a sor gépenként véd, a két gép között nem.
+
+**A kontextusfigyelő hook.** A helyi gépen a felhasználói `~/.claude/settings.json` hívja egy indítón át, mert a projekt-hookot az asztali app helyben nem futtatja (élő próba, 2026-11-30). A VPS-en a felhasználói indító fut (az app meghívja, igazolva 2026-12-02 19:57), és a `python-is-python3` óta a projekt-hook is.
+
+**Üzenet a VPS-ről.** A VPS-session `SendMessage`-ét az app a helyi integrátornál visszatartja (nem kapja meg a küldő jogosultsági módját). A VPS-session kérdése ezért a köre záró üzenetének első mondatába kerül (az app ennek első 400 karakterét hozza), a teljes szöveg az ágára (átadó vagy jelentés a `naplok/`-ban), pusholva. A VPS `~/jegyzetek/` mappája (`scp`-vel másolt döntésfájl, 2026-12-02) átmenet, nem szabály. *Mért kár (2026-12-02): a gazda 15 besorolási javaslata visszatartva állt, az integrátor a naplóból olvasta ki.*
+
 ## WSL-indítás — a szerver és a tesztek
 
 *Szabály: `CLAUDE.md` „Shell” (az olvasó-szerver tesztjei csak `teszt_futtat.py`-val).*

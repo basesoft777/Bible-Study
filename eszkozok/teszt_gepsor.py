@@ -305,6 +305,69 @@ class GepsorTeszt(unittest.TestCase):
         self.assertEqual(sorok, ['be', '0', 'ki', '0', 'be', '1', 'ki', '1', 'be', '2', 'ki', '2'])
         self.assertEqual(gepsor.jegyek(self.kv), [])
 
+    # --- várakozási napló (F252) ----------------------------------------------------------------------------------------
+    def test_naplo_belep_indul_vege(self):
+        elo = self._jegy('00000000000000000001_4242_aa.jegy')
+        korok = []
+
+        def alvas(_mp):
+            korok.append(1)
+            if len(korok) == 2:
+                os.remove(os.path.join(self.kv, elo))
+
+        with self._sor(alvas=alvas, folyamat_fn=lambda pid: (True, 1)) as s:
+            jegy = s.jegy.rsplit('.', 1)[0]
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([r['esemeny'] for r in sorok], ['belep', 'indul', 'vege'])
+        self.assertEqual({r['jegy'] for r in sorok}, {jegy})
+        self.assertEqual({r['mod'] for r in sorok}, {'rendes'})
+        ossz = gepsor.naplo_osszesit(sorok)[jegy]
+        self.assertEqual(ossz['vart_mp'], 4.0)   # két kör, 2 mp-es várakozás
+        self.assertIsNotNone(ossz['futott_mp'])
+        self.assertEqual(ossz['worktree'], os.getcwd())
+        self.assertEqual(os.path.dirname(gepsor.naplo_utvonal(self.kv)), self.tmp)   # a sorkönyvtár mellett, nem benne
+
+    def test_naplo_hatso_jegy_modja(self):
+        with self._sor(hatul=True):
+            pass
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([(r['esemeny'], r['mod']) for r in sorok], [('belep', 'hatul'), ('indul', 'hatul'), ('vege', 'hatul')])
+
+    def test_naplo_tabulatort_es_sortorest_semlegesit(self):
+        gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'a\tb\nc')
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual(len(sorok), 1)
+        self.assertEqual(sorok[0]['leiras'], 'a b c')
+
+    def test_naplo_irasi_hiba_csendes(self):
+        def hibas_open(*a, **k):
+            raise OSError('írási hiba (teszt)')
+
+        gepsor.open = hibas_open   # a modul `open`-je: a hiba platformtól és jogosultságtól függetlenül kikényszerítve
+        try:
+            gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'x')   # nem dob kivételt
+        finally:
+            del gepsor.open
+        self.assertFalse(os.path.exists(gepsor.naplo_utvonal(self.kv)))
+
+    def test_naplo_masodik_fejlec_nem_adatsor(self):
+        ut = gepsor.naplo_utvonal(self.kv)
+        gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'x')
+        with open(ut, 'a', encoding='utf-8', newline='\n') as f:
+            f.write('\t'.join(gepsor.NAPLO_FEJ) + '\n')   # egy másik első író fejléce
+        gepsor.naplo_ir(self.kv, 'vege', 'j1', 'rendes', 'x', vart=0, futott=1)
+        self.assertEqual([r['esemeny'] for r in gepsor.naplo_olvas(ut)], ['belep', 'vege'])
+
+    def test_naplo_parancs(self):
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        try:
+            self.assertEqual(gepsor.main(['naplo']), 0)
+            self.assertEqual(gepsor.main(['futtat', '--', sys.executable, '-c', 'pass']), 0)
+            self.assertEqual(gepsor.main(['naplo', '--nap', '1']), 0)
+        finally:
+            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+        self.assertEqual(len(gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))), 3)
+
     def test_futtat_parancs_kilepesi_kodja(self):
         os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
         try:

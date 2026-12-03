@@ -95,7 +95,7 @@ e2.jegyzet.tematikus_sajat.gorog.kiejtes_nelkul	Tematikus kapcsolat: a versben s
 e2.jegyzet.tematikus_sajat.heber	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	szo:lathato, kiejtes:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jegyzet.tematikus_sajat.heber.kiejtes_nelkul	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	szo:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jm.bdb_pelda	a BDB {szakasz|a} szakaszban maga idézi a helyet	szakasz:lathato	2	jelentes_cimke_token	-
-e2.jm.masutt_is	a BDB a helyet {szakaszok|a} is idézi	szakaszok:lathato	2	jelentes_cimke_token	-
+e2.jm.masutt_is	a BDB a helyet {szakaszok|a} szakaszban is idézi	szakaszok:lathato	2	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; D56, Z8)
 e2.jm.kutatoi	{szotar} szótárában {jel} jelöli a jelentést	szotar:nev(szotar), jel:lathato	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jm.kutatoi.fej	{szotar} szócikkének eleje	szotar:nev(szotar)	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jm.tagolatlan	a szócikk egésze (a szótár nem tagolja számozott jelentésekre)	-	2	tablajegyzet._jelentes_olvasoi	-
@@ -344,7 +344,7 @@ s4.p12.bevezeto.tagabb	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) 
 s4.p12.hatokor	*Nave bibliai tárgymutatójából (1897) {n} téma szerepel itt a {jelolt} vizsgált téma közül. Mindegyik legalább {minimum} motívumverset érint, és a hozzá tartozó versek legalább {szazalek}%-a a motívumhoz kapcsolódik. A tágabb témák közül {tiltott} nem szerepel; a témaválasztásról és a kimaradt témákról további tájékoztatást ad {dontesek}.*	minimum:szam, szazalek:szam, tiltott:szam, jelolt:szam, n:szam, dontesek:nev(forras)	4.12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p12.tema	- **{nev}** — a motívum {mv} verse a téma {tv} verse közül ({szazalek}%): {versek|, }	nev:lathato, mv:szam, tv:szam, szazalek:tizedes(1), versek:lista(igehely)	4.12	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p12.altetel	  - {nev}: {versek|, }	nev:lathato, versek:lista(igehely)	4.12	SZN.blokk_12 (az olvasói átírás utáni alak)	-
-s4.p12.nev	<span title="{angol}">{magyar}</span>	angol:lathato, magyar:lathato	4.12	SZN._hu	-
+s4.p12.nev	<span title="angol eredeti: {angol}">{magyar}</span>	angol:lathato, magyar:lathato	4.12	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; D56, N266, DT991)
 s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	-	4.8	SZEREP_BEVEZETO[gorog, 8]	-
 s4.p8.gorog.nincs	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel.*	-	4.8	PR-C: a régi mondat hamis volt (naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md 3–4. pont)	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.gorog.rokon	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezekhez van LSJ-szócikk a lexikon adatai között: {rokon|, }.*	rokon:lista(lathato)	4.8	PR-C: a régi mondat („a motívum szavaihoz nem ad adatot”) hamis volt	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
