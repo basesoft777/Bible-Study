@@ -624,6 +624,20 @@ def hivatkozas_sorok(stat, ts):
             k = len(token_elofordulas(elotte + ' ' + x, x)) if x else 0
             poz = token_elofordulas(nezet, x) if x else []
             sor = next((h[2] for h in hatar if poz and len(poz) >= k and h[0] <= poz[k - 1] < h[1]), None)
+            if sor is None and x:
+                # F0.81 N256/N258: a nyers JSON-ban a jelentésszám a hivatkozás könyvjeléhez tapadt („22Chr 31:4.”), a szakasztábla
+                # a számot a `jel` mezőbe bontja („2” + „2Chr 31:4.”), ezért a nézetben „2 2Chr 31:4.” áll: a javított alak első
+                # tokenje (a jelentésszám) a szétválasztás helye; csak egyetlen előfordulásnál horgonyzunk
+                szam = y.split(' ')[0] if y and ' ' in y else ''
+                if szam.isdigit() and x.startswith(szam) and x[len(szam):len(szam) + 1].isdigit():
+                    x2 = szam + ' ' + x[len(szam):]
+                    if x2 == y:
+                        continue          # a szakasztábla már a szétválasztott (jó) alakot mutatja: a nézeten nincs javítanivaló
+                    poz2 = token_elofordulas(nezet, x2)
+                    if len(poz2) == 1:
+                        sor = next((h[2] for h in hatar if h[0] <= poz2[0] < h[1]), None)
+                        if sor is not None:
+                            x, k = x2, 1
             # az új hivatkozás: ha a szakasz csak könyvnév, a fejezet:vers a TSV következő tokenje
             if not y:
                 # F240 L3: tiszta törlés („Joel Joel 4:14” → „Joel 4:14”, „Joel Dan 4:14” → „Joel 4:14”): a megmaradt hivatkozás
