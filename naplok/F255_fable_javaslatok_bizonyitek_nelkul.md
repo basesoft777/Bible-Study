@@ -46,7 +46,7 @@ Jelölés: S = STATIKUS_OLVASO, G = GENERATOR_KAPUK, L = LASSITOK, I = INTEGRATO
 - L1: az F251 PR-ok a Z13 mögé: a sorrend egyezik, döntés nincs.
 - L5: a 250 ezres hook-üzenet ne hívjon cserére: a DT1020 elfogadta, az F252 nem hozta át, a DT1023 név szerint nem halasztja (csak a #980-ban van meg).
 - I5: melyik ágon készül az 1.1-es kézirat.
-- I6: a kézirat két „1.1”-e egy definícióra (a DT-F175vr csak a johd-validacio ágon).
+- I6: a kézirat két „1.1”-e egy definícióra (a konvenció-döntés helyőrzője csak a johd-validacio ágon áll).
 - I13: PreToolUse-hook a `git push`-ra (csak a DT1004 általános szüneteltetése vonatkozhat rá).
 - I15: az N258 gazdája és helye a sorrendben (az N258 él, de gazda nélkül).
 - O3: közös építéskulcs a lapban, a manifestben és a service workerben (csak a felülvizsgálat vette át).

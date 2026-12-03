@@ -78,7 +78,7 @@
 | I3 | Az exportáló 1.1-es bemenetet és keretet kapjon. | DT997 (a validáció utánra) | DT997 |
 | I4 | A 95,06%-os pontosság újraszámolása az 1.1-re, konfidenciasávval. | DT997 (a validáció utánra); N219 | DT997; N219 |
 | I5 | Egy mondatban rögzíteni, melyik ágon készül az 1.1-es kézirat. | N-F255a (I5) | bizonytalan: a DT997 az időpontot rögzíti, az ágat nem |
-| I6 | A kézirat két „1.1”-ét egy definícióra hozni. | N-F255a (I6) | bizonytalan: a DT-F175vr csak a johd-validacio ágon |
+| I6 | A kézirat két „1.1”-ét egy definícióra hozni. | N-F255a (I6) | bizonytalan: a konvenció-döntés helyőrzője csak a johd-validacio ágon áll |
 | I7 | A Zenodo-1.1 DOI a feltöltésig helyőrző a kéziratban. | N-F255a (I7) | nincs bizonyíték |
 | I8 | CI-kapu zárja a Károli–Strong 1.0 adatútvonalait a beküldésig. | N-F255a (I8) | nincs bizonyíték |
 | I9 | Harmadik fizetős Batch-kör előtt a kulcs-normalizálási hiba javítása. | DT997 (az A3 versei csak az 1.2-be) | `NYITOTT_FELADATOK.md` N-F22f |
@@ -88,6 +88,6 @@
 | I13 | Erősebb alternatíva: PreToolUse-hook a `git push`-ra. | N-F255a (I13) | bizonytalan: csak a DT1004 általános szüneteltetése vonatkozhat rá |
 | I14 | Az eredmény nélküli kapufutás nem számít zöldnek. | N-F255a (I14) | nincs bizonyíték |
 | I15 | Az N258 kapjon gazdát és helyet a sorrendben. | N-F255a (I15) | bizonytalan: az N258 él, gazda és sorrend nélkül |
-| I16 | Ellenőrizni, lefutott-e a számkiosztás. | lezárva: 6064e9d7 (DT997) | a commit: „DT-F175ia → DT997” |
+| I16 | Ellenőrizni, lefutott-e a számkiosztás. | lezárva: 6064e9d7 (DT997) | a commit a helyőrzőt DT997-re számozta |
 | I17 | A push-hook előtt mérni az F244 hatását az E26-pirosakra. | N-F255a (I17) | nincs bizonyíték |
 <!-- /JAVASLAT-MUTATO -->
