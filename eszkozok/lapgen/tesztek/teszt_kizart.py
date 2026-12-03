@@ -148,6 +148,117 @@ class Jeloles(unittest.TestCase):
             vizsgalt_be._jeloles(b, 'scan: H7843 Piél-alakok', 'scan: H7843 Piél-alakok', None, 'Ter 1:1')
 
 
+class RegiAgak(unittest.TestCase):
+    """DT1028 (F241r): a régi `szerep_kizart.jeloles_oka` itt korábban le nem képezett ágai, értékenként egy
+    mesterséges próbasorral (a forrás-mező alakja a mai `adat/jeloltek.tsv` sorainak mintája; a motívumközi, a
+    `jelolt.py` és az általános `scope=` ágnak ma nincs sora). A forráscsoport a régi besorolóéval egyezik."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen.bemenet.konyvek import b63_konyvek
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.konyvek = b63_konyvek(cls.b)
+
+    def _j(self, forras):
+        fo_ = vizsgalt_be._NAPLO_RX.split(forras.split(' | ')[0].strip())[0].strip()
+        return vizsgalt_be._jeloles(self.b, fo_, forras, self.konyvek, 'Ter 1:1')
+
+    def _regi_csoport(self, forras, csoport):
+        import szerep_kizart as SZKZ
+        regi = SZKZ.jeloles_oka(forras)[0]
+        self.assertEqual(SZKZ.CSOPORTOK.index(regi), list(VizsgaltCsoport).index(csoport), forras)
+
+    PROBASOROK = (
+        # (forrás-mező, csoport, fajta)
+        ('scan H8414; TSK 1Móz 1:2 (Votes=35) | scope=TAHOT-teljes | forras=x | ts=2026-01-01',
+         VizsgaltCsoport.KERESES, JelolesFajta.SZO_TSK),
+        ('motívumközi mérés: szomszédos vers a TEREMT-001-ben', VizsgaltCsoport.KERESES, JelolesFajta.MOTIVUMKOZI),
+        ('F123 X.A Seol-scan, ±2 vers (2e. 4.): naplok/x.py — scope=TAHOT-teljes, horgony ±2 vers | forras=y | ts=z',
+         VizsgaltCsoport.KERESES, JelolesFajta.KORNYEZET),
+        ('TAHOT_kivonat.tsv visszakeresés (eszkozok/f3_2_betoltes.py), retroaktív F3.2 betöltés',
+         VizsgaltCsoport.KERESES, JelolesFajta.VISSZAKERESES),
+        ('nevesített tanító: Kenneth Copeland (napló 0. pont); napló: x.md §1 | scope=manual | forras=x.md | ts=z',
+         VizsgaltCsoport.SZERKESZTOI, JelolesFajta.TANITO),
+        ('BDB H3548 »chieftain« (web_search, nem repó-forrás); napló: x.md | scope=manual | forras=x.md | ts=z',
+         VizsgaltCsoport.SZERKESZTOI, JelolesFajta.SZOTAR),
+        ('study 1. pont táblázata (kontextuális sor)', VizsgaltCsoport.SZERKESZTOI, JelolesFajta.TANULMANY),
+        ('döntési fájl 8. szakasz (migrálva F1.6-ban)', VizsgaltCsoport.SZERKESZTOI, JelolesFajta.TANULMANY),
+        ('rokon (G4151|G4152) × (G5590|G5591) ±1 vers | scope=TAGNT-teljes | forras=y | ts=z',
+         VizsgaltCsoport.KERESES, JelolesFajta.ROKON),
+        ('jelolt.py 1Móz 7:1-24', VizsgaltCsoport.KERESES, JelolesFajta.SZAKASZ),
+        ('uj_kereses X | scope=TAHOT-teljes | forras=y | ts=z', VizsgaltCsoport.KERESES, JelolesFajta.GEPI),
+    )
+
+    def test_minden_uj_ertek_probasora(self):
+        lefedett = set()
+        for forras, csoport, fajta in self.PROBASOROK:
+            cs, j, g = self._j(forras)
+            self.assertEqual((cs, j.fajta), (csoport, fajta), forras)
+            if fajta is JelolesFajta.SZO_TSK:   # a szókeresés korpusz-jegyzete az aleseten is áll
+                self.assertIs(g.fajta, VizsgaltJegyzetFajta.KERESES_KORPUSZ, forras)
+            else:
+                self.assertIsNone(g, forras)
+            self._regi_csoport(forras, cs)
+            lefedett.add(fajta)
+        uj = {JelolesFajta.SZO_TSK, JelolesFajta.MOTIVUMKOZI, JelolesFajta.KORNYEZET, JelolesFajta.VISSZAKERESES,
+              JelolesFajta.TANITO, JelolesFajta.SZOTAR, JelolesFajta.TANULMANY, JelolesFajta.ROKON,
+              JelolesFajta.SZAKASZ, JelolesFajta.GEPI}
+        self.assertEqual(lefedett, uj)
+
+    def test_a_parameterek(self):
+        from lapgen.szoveg import Igehely, Strong
+        _, j, _ = self._j(self.PROBASOROK[0][0])
+        self.assertEqual(j.strongok, (Strong('H8414'),))
+        self.assertEqual(j.ajanlas.forrasok, (Igehely('1Móz 1:2'),))
+        _, j, _ = self._j(self.PROBASOROK[2][0])
+        self.assertEqual((j.ablak, tuple(k.ertek for k in j.korpuszok)), (2, ('TAHOT',)))
+        _, j, _ = self._j(self.PROBASOROK[3][0])
+        self.assertEqual(tuple(k.ertek for k in j.korpuszok), ('TAHOT',))
+        _, j, _ = self._j(self.PROBASOROK[4][0])
+        self.assertEqual(j.nev.ertek, 'Kenneth Copeland')
+        _, j, _ = self._j(self.PROBASOROK[5][0])
+        self.assertEqual(j.strongok, (Strong('H3548'),))
+        _, j, _ = self._j(self.PROBASOROK[8][0])
+        self.assertEqual(j.szocsoportok, ((Strong('G4151'), Strong('G4152')), (Strong('G5590'), Strong('G5591'))))
+        self.assertEqual(j.ablak, 1)
+        _, j, _ = self._j(self.PROBASOROK[9][0])
+        self.assertEqual(j.szakasz, Igehely('1Móz 7:1-24'))
+
+    def test_a_tsk_aleset_a_szokeresesen_megy_tovabb(self):
+        """A `scan …; TSK …` a szókeresés megszorítás- és korpusz-logikáján fut tovább: korpusz nélkül BemenetHiba
+        (a TEREMT-002 mai sorai, az (5) pont)."""
+        with self.assertRaisesRegex(BemenetHiba, 'korpusza nem állapítható meg'):
+            self._j('scan H8414; TSK 1Móz 1:2 (Votes=35)')
+
+    def test_hibas_alakok_bemenethiba(self):
+        for forras in ('scan H8414; TSK/Károli-KH Zsolt 99:6 | scope=TAHOT-teljes',   # nem csak TSK-ajánlás
+                       'scan H8414 TSK nélkül, hibás | scope=TAHOT-teljes',        # nincs `; TSK …` rész
+                       'F123 X.A Seol-scan, ablak nélkül — scope=TAHOT-teljes',     # nincs ±n vers
+                       'F123 X.A Seol-scan, ±2 vers, korpusz nélkül',               # nincs korpusz
+                       'kivonat.tsv visszakeresés, korpusz nélkül',
+                       'nevesített tanító (név nélkül)',
+                       'rokon (G4151|G4152) × (G5590|G5591) | scope=TAGNT-teljes',  # nincs ±n vers
+                       'rokon (G4151|G4152) ±1 vers | scope=TAGNT-teljes',          # egy szócsoport
+                       'jelolt.py 1Móz 7',                                          # nem igehely
+                       'ismeretlen | scope=manual | forras=y | ts=z'):
+            with self.assertRaises(BemenetHiba, msg=forras):
+                self._j(forras)
+
+    def test_a_megjelenites_kifejezetten_megall(self):
+        """Az új fajtáknak nincs jóváhagyott sablonmondata (DT1028: javaslatként a jelentésben): a „Miért” cella
+        kifejezett SablonHiba, nem KeyError; az ismeretlen jegyzetfajta nem esik csendben a napló-mondatra."""
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md import kizart as md_kizart
+        from lapgen.szoveg import SablonHiba
+        ny = bemenet.nyelv(self.b)
+        for _f, _c, fajta in self.PROBASOROK:
+            with self.assertRaisesRegex(SablonHiba, 'nincs jóváhagyott sablonmondata'):
+                md_kizart.miert(ny, SZ.Jeloles(fajta=fajta))
+        with self.assertRaisesRegex(SablonHiba, 'nincs sablonmondata'):
+            md_kizart.jegyzet(ny, SimpleNamespace(fajta=SimpleNamespace(value='ismeretlen'), korpuszok=(),
+                                                  szavak=()))
+
+
 class EgyVersesCsoport(unittest.TestCase):
     """Z13, O53 (az integrátor, 2026-12-01, a visszaesés-kapu 3. pontja): n=1-nél a „Miért” cella a nem-csoportos
     alak (nincs „kizárt 1 versből itt csak az első”), az önállóan álló „Indok” cella nagybetűvel kezdődik; n>1-nél

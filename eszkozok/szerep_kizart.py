@@ -275,6 +275,8 @@ def jeloles_oka(forras_kereses):
         return CSOPORTOK[2], 'gépi Strong-keresés a szócsaládban: %s' % ', '.join(STRONG.findall(fo))
     if fo.startswith('lanc'):
         return CSOPORTOK[2], 'gépi lánc-keresés: legalább két lánc-szó egy versben vagy a szomszédos versben'
+    if fo.startswith('jelolt.py '):   # DT1028: az `eszkozok/jelolt.py --ir` sora; párja: `lapgen.bemenet.vizsgalt`
+        return CSOPORTOK[2], 'gépi jelöltkeresés az igeszakasz szavaiban: %s' % fo[len('jelolt.py '):].strip()
     # általános szabály: a lekérdezés saját proveniencia-sora (nem `manual` scope) gépi keresést jelez
     if re.search(r'(?:^|\|)\s*scope=(?!manual\b)\S', forras_kereses or ''):
         return CSOPORTOK[2], 'gépi keresés'

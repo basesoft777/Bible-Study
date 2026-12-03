@@ -48,6 +48,12 @@ _OSSZESITO_ELEJE_RX = re.compile(r'^Összesítő sor (\d+) versre \((?:a sor ige
                                  r'áll)\):\s*')
 _SZERKESZTOI_ZARO_RX = re.compile(r'\s*A felhasználó döntése \(\d{4}-\d\d-\d\d: „[^”]*”\) szerint blokk-kizárás\.$')
 _TEMATIKUS_RX = re.compile(r'^tematikus:')
+# a DT1028 ágai (a régi `szerep_kizart.jeloles_oka` mintái)
+_TANITO_RX = re.compile(r'nevesített tanító:\s*([^(;]+)')
+_ABLAK_RX = re.compile(r'±(\d+)\s*vers')
+_ZAROJEL_RX = re.compile(r'\(([^)]*)\)')
+_JELOLT_PY = 'jelolt.py '
+_GEPI_SCOPE_RX = re.compile(r'(?:^|\|)\s*scope=(?!manual\b)\S')
 # a forrás-mező proveniencia-hármasa (a régi `szerep_kizart.PROV_HARMAS`): scope, forrás, a lekérdezés további mezői,
 # dátum, csatorna
 _SEP = r'\s\\?\|\s*'
@@ -58,12 +64,19 @@ PROV_HARMAS = re.compile(r'scope=[^|`\n]*?' + _SEP + r'forras=[^|`\n]*?(?:' + _S
 class Jeloles:
     """A jelölés oka: a fajta és a paraméterei. `ajanlas`: a kereszthivatkozás-ajánlás szerkezete (`kh.Ajanlas`);
     `strongok`: a keresett szavak; `halok`: a teljesség-mérés hálóinak kulcsa (üres: a forrás nem nevezi meg);
-    `csoport_versszam`: a csoportos sor versszáma (egyenkénti sornál None)."""
-    __slots__ = ('fajta', 'ajanlas', 'strongok', 'halok', 'csoport_versszam')
+    `csoport_versszam`: a csoportos sor versszáma (egyenkénti sornál None). A DT1028 ágainak mezői:
+    `szocsoportok`: a rokon-keresés szócsoportjai (Strong-számok csoportonként); `ablak`: a keresés versablaka
+    (±n vers; None: nincs ablak); `korpuszok`: a keresett szövegkorpuszok kulcsa; `nev`: a nevesített tanító neve
+    (kézi adat); `szakasz`: a jelöltkeresés igeszakasza."""
+    __slots__ = ('fajta', 'ajanlas', 'strongok', 'halok', 'csoport_versszam', 'szocsoportok', 'ablak', 'korpuszok',
+                 'nev', 'szakasz')
 
-    def __init__(self, fajta, ajanlas=None, strongok=(), halok=(), csoport_versszam=None):
+    def __init__(self, fajta, ajanlas=None, strongok=(), halok=(), csoport_versszam=None, szocsoportok=(),
+                 ablak=None, korpuszok=(), nev=None, szakasz=None):
         self.fajta, self.ajanlas, self.strongok = fajta, ajanlas, strongok
         self.halok, self.csoport_versszam = halok, csoport_versszam
+        self.szocsoportok, self.ablak, self.korpuszok = szocsoportok, ablak, korpuszok
+        self.nev, self.szakasz = nev, szakasz
 
 
 class Jegyzet:
@@ -110,21 +123,41 @@ def _strongok(fo, igehely):
     return strongok
 
 
+def _ablak(fo, igehely):
+    """A keresés versablaka (`±n vers`); hiánya BemenetHiba (GK-06: az ablak nélküli mondat tört lenne)."""
+    m = _ABLAK_RX.search(fo)
+    if not m:
+        raise BemenetHiba('B04: %s: a keresés versablaka (`±n vers`) nem olvasható ki: %s' % (igehely, fo[:80]))
+    return int(m.group(1))
+
+
+def _korpusz_kotelezo(korpuszok, fo, igehely):
+    if not korpuszok:   # GK-06: néma hiány nincs (üres korpuszlistával tört mondat lenne)
+        raise BemenetHiba('B04: %s: a keresés korpusza nem állapítható meg: %s' % (igehely, fo[:80]))
+    return korpuszok
+
+
 def _jeloles(b, fo, forras, konyvek, igehely):
-    """(csoport, jelölés, jegyzet) a forrás-mező első részéből (a régi `jeloles_oka` ágai, a lapon előforduló
-    fajtákra). Ismeretlen fajta BemenetHiba: a lap nem találgat."""
+    """(csoport, jelölés, jegyzet) a forrás-mező első részéből: a régi `szerep_kizart.jeloles_oka` minden ága, a
+    régi sorrendben (DT1028; a sorrend számít, mert több ág a mező belsejében keres). Ismeretlen fajta BemenetHiba:
+    a lap nem találgat."""
     if kh.ajanlasbol(fo):
         a = kh._ajanlas(fo, konyvek)
         csoport = VizsgaltCsoport.TSK if a.fajta in (AjanlasFajta.TSK, AjanlasFajta.TSK_ALACSONY) \
             else VizsgaltCsoport.KAROLI
         return csoport, Jeloles(JelolesFajta.AJANLAS, ajanlas=a), None
     if fo.startswith('scan'):
-        if 'TSK' in fo:
-            raise BemenetHiba('B04: %s: a TSK-ajánlással együtt álló szókeresés nincs leképezve: %s' % (igehely, fo[:80]))
+        ajanlas = None
+        if 'TSK' in fo:   # az aleset (a régi „, TSK-ajánlással”): `scan <Strong>; TSK <hely> (Votes=n)`
+            fo, _, tsk = (r.strip() for r in fo.partition(';'))
+            ajanlas = kh._ajanlas(tsk, konyvek) if kh.ajanlasbol(tsk) else None
+            if ajanlas is None or ajanlas.fajta not in (AjanlasFajta.TSK, AjanlasFajta.TSK_ALACSONY):
+                raise BemenetHiba('B04: %s: a szókeresés melletti TSK-ajánlás alakja ismeretlen (`scan …; TSK …` '
+                                  'kell): %s' % (igehely, forras[:80]))
         strongok = tuple(Strong(s) for s in _STRONG_RX.findall(fo))
         if not strongok:
             raise BemenetHiba('B04: %s: a szókeresés nem nevez meg Strong-számot: %s' % (igehely, fo[:80]))
-        jeloles = Jeloles(JelolesFajta.SZO, strongok=strongok)
+        jeloles = Jeloles(JelolesFajta.SZO_TSK if ajanlas else JelolesFajta.SZO, ajanlas=ajanlas, strongok=strongok)
         if fo.startswith('scan:'):
             maradek = _ATIRAS_RX.sub('', _STRONG_RX.sub('', fo[len('scan:'):])).strip(' ,;')
             if not maradek:
@@ -141,10 +174,31 @@ def _jeloles(b, fo, forras, konyvek, igehely):
                                                          korpuszok=korpuszok)
     if fo.startswith('kollokacio'):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.SZOPAR, strongok=_strongok(fo, igehely)), None
+    if fo.startswith('motívumközi'):
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.MOTIVUMKOZI), None
+    if 'Seol-scan' in fo:
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.KORNYEZET, ablak=_ablak(fo, igehely),
+                                                korpuszok=_korpusz_kotelezo(_korpuszok(b, forras), fo, igehely)), None
+    if 'visszakeresés' in fo:   # a korpusz a mezőben megnevezett szövegfájlból (`TAHOT_kivonat.tsv`)
+        korpuszok = tuple(b.kulcs('B04', 'korpusz', k) for k in _KORPUSZOK if k in fo)
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.VISSZAKERESES,
+                                                korpuszok=_korpusz_kotelezo(korpuszok, fo, igehely)), None
     if _TEMATIKUS_RX.match(fo):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TEMATIKUS), None
     if kh.naplobol(fo, forras):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.NAPLO), None
+    if fo.startswith('nevesített tanító'):
+        m = _TANITO_RX.match(fo)
+        if not m or not m.group(1).strip():
+            raise BemenetHiba('B04: %s: a nevesített tanító neve hiányzik (`nevesített tanító: <név>`): %s'
+                              % (igehely, fo[:80]))
+        return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TANITO,
+                                                    nev=b.kezi('B04', 'tanito', m.group(1).strip())), None
+    if fo.startswith('BDB'):
+        return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.SZOTAR,
+                                                    strongok=tuple(Strong(s) for s in _STRONG_RX.findall(fo))), None
+    if fo.startswith(('study', 'döntési fájl')):
+        return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TANULMANY), None
     if fo.startswith('négyforrásos audit'):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.AUDIT), Jegyzet(VizsgaltJegyzetFajta.NAPLO)
     if 'teljesség-mérés' in fo:
@@ -160,6 +214,12 @@ def _jeloles(b, fo, forras, konyvek, igehely):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.TELJESSEG, halok=halok, csoport_versszam=n), jegyzet
     if fo.startswith('pozíció-alapú frázis-keresés'):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.FRAZIS), None
+    if fo.startswith('rokon '):   # `rokon (G4151|G4152) × (G5590|G5591) ±1 vers`
+        csoportok = tuple(tuple(Strong(s) for s in _STRONG_RX.findall(g)) for g in _ZAROJEL_RX.findall(fo))
+        if len(csoportok) < 2 or not all(csoportok):
+            raise BemenetHiba('B04: %s: a rokon-keresés két szócsoportja nem olvasható ki: %s' % (igehely, fo[:80]))
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.ROKON, strongok=tuple(s for g in csoportok for s in g),
+                                                szocsoportok=csoportok, ablak=_ablak(fo, igehely)), None
     if fo.startswith('csalad '):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.SZOCSALAD, strongok=_strongok(fo, igehely)), None
     if fo.startswith('lanc'):
@@ -168,6 +228,13 @@ def _jeloles(b, fo, forras, konyvek, igehely):
             raise BemenetHiba('B04: %s: a lánc-keresés korpusza nem állapítható meg: %s' % (igehely, forras[:80]))
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.LANC), Jegyzet(VizsgaltJegyzetFajta.LANC,
                                                                              korpuszok=korpuszok)
+    if fo.startswith(_JELOLT_PY):   # `eszkozok/jelolt.py --ir` sora: `jelolt.py <szakasz>`
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.SZAKASZ, szakasz=dontes_be._igehely(
+            fo[len(_JELOLT_PY):], 'B04')), None
+    # az általános szabály: a lekérdezés saját proveniencia-sora (nem `manual` scope) gépi keresést jelez; a teljes
+    # mezőn, mert a proveniencia a ` | ` utáni részben áll
+    if _GEPI_SCOPE_RX.search(forras):
+        return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.GEPI), None
     raise BemenetHiba('B04: %s: a jelölés forrása nincs leképezve a 3. szakasz táblájára: %s' % (igehely, fo[:120]))
 
 

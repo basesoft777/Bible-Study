@@ -68,6 +68,11 @@ class TestJelolesOka(unittest.TestCase):
         with self.assertRaises(SZKZ.BeNemSorolhato):
             SZKZ.jeloles_oka('ismeretlen | scope=manual | forras=y | ts=z')
 
+    def test_jelolt_py_szakasz(self):
+        # DT1028: az `eszkozok/jelolt.py --ir` sora (`jelolt.py <szakasz>`), proveniencia nélkül is besorolható
+        self.assertEqual(SZKZ.jeloles_oka('jelolt.py 1Móz 7:1-24'),
+                         ('Gépi keresés', 'gépi jelöltkeresés az igeszakasz szavaiban: 1Móz 7:1-24'))
+
 
 class TestElutasitasOka(unittest.TestCase):
     def test_mintaszotar_sorrend_es_egyeb(self):

@@ -234,6 +234,18 @@ class JelolesFajta(enum.Enum):
     AUDIT = 'audit'                    # a motívum korábbi tanulmányának négyforrásos ellenőrzése
     TEMATIKUS = 'tematikus'            # a tematikus tanulmány felvetése
     NAPLO = 'naplo'                    # a kereszthivatkozás-napló minősítése
+    # DT1028 (F241r): a régi `jeloles_oka` itt még le nem képezett ágai; jóváhagyott sablonmondatuk még nincs, a
+    # megjelenítés kifejezetten megáll rajtuk (`megjelenites/md/kizart.miert`)
+    SZO_TSK = 'szo_tsk'                # a szó keresése, egyben TSK-ajánlás
+    MOTIVUMKOZI = 'motivumkozi'        # motívumközi mérés (szomszédos vers egy másik motívumban)
+    KORNYEZET = 'kornyezet'            # gépi keresés egy szó környezetében (±n vers ablak)
+    VISSZAKERESES = 'visszakereses'    # gépi visszakeresés egy szövegkorpuszban
+    TANITO = 'tanito'                  # nevesített tanító felvetése
+    SZOTAR = 'szotar'                  # szótári felvetés (BDB)
+    TANULMANY = 'tanulmany'            # a tanulmány (study, döntési fájl) felvetése
+    ROKON = 'rokon'                    # két rokonszó-csoport együtt, ±n vers ablakban
+    SZAKASZ = 'szakasz'                # gépi jelöltkeresés egy igeszakasz szavaiban (`jelolt.py`)
+    GEPI = 'gepi'                      # gépi keresés, csak a lekérdezés proveniencia-sorából ismert
 
 
 class VizsgaltJegyzetFajta(enum.Enum):
