@@ -355,6 +355,36 @@ class KodbeliForrasjavitas(unittest.TestCase):
         self.assertEqual(self._iro_fuggvenyek('bemenet/kartya_lap.py'), set())
 
 
+class HorgonnyalIllesztett(unittest.TestCase):
+    """DT1028 (3B): a kibontott, horgonnyal illesztett szakasz (ALVIL-001, H7585 `-/4/-`) megáll-e: nem, jelölés nélkül
+    áll, mint az összecsukott ágon (a régi lánc a jelét az új szerkezetű lapról kitörölte, F212 M9)."""
+
+    class _G:
+        def cimke_nyers(self, _szotar, _kod, _kk):
+            return ''
+
+        def jel(self, _szotar, _kod, kk):
+            return ('jel', kk)
+
+    def _k(self):
+        k = type('K', (), {})()
+        k.g, k.motivum_versek, k.igehely = self._G(), set(), Igehely
+        return k
+
+    def test_a_kibontott_horgonnyal_szakasz_jeloles_nelkul_all(self):
+        from lapgen.bemenet import kartya_lap as KL
+        kk = ('BDB8375', '-/4/-')
+        p = type('P', (), {'hordozo': {kk}, 'celok': {}})()
+        szoveg = 'átvitt értelemben a bűnben való végső lealacsonyodásról'
+        ki = KL._szakasz_lista(self._k(), type('S', (), {'kod': 'H7585'})(),
+                               [(kk, '4', '4 ' + szoveg, '', 'horgonnyal')], p, {}, {})
+        self.assertEqual([e.fajta for e in ki], ['szakasz'])
+        self.assertEqual(ki[0].adat[0], ('jel', kk))
+        idezet = ki[0].adat[2]
+        self.assertEqual(idezet.idezet_szoveg(), szoveg)
+        self.assertNotIn('horgony', idezet.idezet_szoveg())
+
+
 class TiltottFordulat(unittest.TestCase):
     """GK-06 (az 5. ellenőrzés E4 tétele): a tiltott fordulatot tartalmazó kártyaszöveg kimondott hibával megáll."""
 
