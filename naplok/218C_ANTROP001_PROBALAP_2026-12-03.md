@@ -30,3 +30,23 @@ A „javítás nélkül” (IRANY 1.) szabály kérdése: **szabad-e a próbalap
   - A `push_elott` alatt ne szerkeszd a munkafát.
   - Az integrátor üzenete a VPS-ről csak a záró üzenet első mondatán és az ágon át jut el; a `~/jegyzetek/218c/GAZDA15_UZENETEK.md`-t is olvassa.
   - Kevés a keret (a heti keret 72%-a elfogyott), ezért takarékosan.
+
+## Az (a) újramérés eredménye (2026-12-03, a B05 döntése után; az integrátor, local_4b031570)
+
+**Mért lelet:** az újramérés nem oldja fel a B05-öt. A mai `teljesseg_meres.py` szópár módban (`--kollokacio`) a Strong-forrássorba nem írja a `strong=…` mezőt (`eszkozok/teljesseg_meres.py:259–260`, a `prov_strong` a kollokációs ágban), csak az egyszavas ágban (`:264–265`). A B05 frissességi kapuja (`eszkozok/lapgen/bemenet/dontes.py:188–191`) ezért szópár módú motívumon a mai eszközzel sem mehet át. Az ANTROP-001 az egyetlen ilyen motívum a négy közül, így ez kód- és kapuhiány, nem elavult adat. A döntés 4. feltétele szerint a kódhoz nem nyúltam, és az új mérést nem commitoltam: a B05 bemenete mindkét alakban ugyanúgy bukik, a mérés pedig 8 mp alatt reprodukálható.
+
+- **Parancs** (az eredeti paraméterekkel, a `naplok/F123_teljesseg_ANTROP-001.md` fejléce szerint; a gép sorában; a kimenet a scratchpadbe ment, mert a `--ki` a kézzel írt `.md`-t is felülírná): `teljesseg_meres.py ANTROP-001 --kollokacio --rokon G4151=G4152,G5590=G5591 --karoli-szavak "lélek,lelki,szellem,szellemi" --ki <scratch>/F123_teljesseg_ANTROP-001`. Futásidő 8,1 mp, 0,8 GB.
+- **Az új Strong-forrássor:** `scope=TAHOT-teljes+TAGNT-teljes: egy versben (G4151|G4152)+(G5590|G5591) | (H5315)+(H2416) | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | n=71 | ts=2026-12-03T10:38Z`. Nincs benne `strong=`.
+- **Hálónkénti versszám, régi (2026-11-03) → új:**
+  - strong: 71 → 71, a halmaz azonos.
+  - karoli: 1072 → 1072, a halmaz azonos.
+  - szotar: 1357 → 1359. **A találathalmaz változott (külön lelet):** új a Filem 1:25, a Júd 1:19 és a Júd 1:20; kiesett a Fil 1:25. A Fil 1:25 → Filem 1:25 könyvnév-javításnak látszik, a két Júdás-vers a szótári vers-jelentés tábláinak azóta bővült adatából jön. Egyiket sem ellenőriztem.
+- **A sorállapotok változása** (az azóta hozott jelölt-döntések miatt): E 20 → 29, J 37 → 49, ELTÉRÉS 2443 → 2424; 408 sor különbözik az első öt oszlopban.
+
+## Döntés kell (az integrátor), a próbalap továbbra is áll
+A B05 szópár módban nem teljesíthető. A lehetőségek, mind kódváltozás, ezért nem az én döntésem:
+- (1) A `teljesseg_meres.py` kollokációs ága is írja a `strong=<a szópár Strongjai>` mezőt; utána újramérés és próbalap.
+- (2) A B05 kapu a szópár módú forrássort a `scope` mező páralakjából ellenőrizze.
+- (3) A próbalap eredménye ez a bemenet-BUKÁS marad.
+
+Az (1) egysoros eszközjavítás, a kapu változatlan marad, és a mérés eredménye nem változik, csak a forrássor. Ezt javaslom; külön kis PR-ban, a próbalap előtt.
