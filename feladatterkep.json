@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-02",
-   "commit": "a72fb815"
+   "commit": "0428fc87"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6268,6 +6268,16 @@
      "🟢"
     ],
     "sor": 950
+   },
+   {
+    "id": "DT1023",
+    "feladat": "A gépsor-csomag (DT1020) szűkítése a próbalapig (2026-12-02)",
+    "kerdes": "A DT1020 csomagja (#980, #981) kész, de a független ellenőrzés és a merge még hátra van; a Fable szerint az elsőbbség (`--elore`) haszna kicsi, a várakozási napló adja a mérést. Mi menjen be most az F252 folytatójával?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 951
    }
   ],
   "javasolt": [],
