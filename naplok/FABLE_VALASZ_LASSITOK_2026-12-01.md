@@ -58,3 +58,23 @@ Szerkezeti változás [K]: (1) **gépi akadály-jelentés** (`eszkozok/akadaly_s
 Saját skill a gazda-cseréhez ma nem térül meg [K].
 
 **Nem ellenőrizte:** a „36 → 17” mérés forrását, a `get_usage` kimenetét, a `.git/hooks` tartalmát, az F251 briefjét, és hogy a sor elején álló futás elakadt-e vagy csak lassú.
+
+## Javaslattábla (F255)
+
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot | bizonyíték |
+| --- | --- | --- | --- |
+| L1 | Az F251 2–3. PR-jának kapufutásai várjanak a Z13 PR-ig. | N-F255a (L1) | bizonytalan: a merge-sorrend egyezik, döntés nincs |
+| L2 | A csak dokumentumot érintő push ne álljon a gép sorába. | DT1023; lezárva: F252 (PR #994) | `naplok/F252_jelentes.md`; a6649cd1 |
+| L3 | Elsőbbség a generátornak a gép sorában (`--elore`). | DT1023 (a próbalap utánra; PR #980) | DT1023, DT1025 |
+| L4 | A sorban álló helyi kapu háttérben induljon, a session ne fordulókkal várjon. | N-F255a (L4) | nincs bizonyíték |
+| L5 | A 250 ezres hook-üzenet ne hívjon cserére, 300 ezerig lehet dolgozni. | N-F255a (L5) | bizonytalan: a DT1020 elfogadta, az F252 nem hozta át, csak a #980-ban van |
+| L6 | A gép sora írjon várakozási naplót. | DT1023; lezárva: F252 (77dce7e1) | PR #994 |
+| L7 | A közös tesztgyorsítótár most ne, csak a próbalap után, friss méréssel. | DT1020 | DT1020: „nem most” |
+| L8 | Kontextus-bontó szkript: eszközönként a méret és a várakozó fordulók. | DT1023 (a próbalap utánra; PR #981) | DT1025 |
+| L9 | Döntésfájl-jelző hook a futó gazdának; az integrátor kötegben válaszol. | DT1023 (a próbalap utánra; PR #981) | DT1025 |
+| L10 | Gépi akadály-jelentés (`akadaly_szemle.py`). | DT1025; lezárva: F253 (PR #997) | `naplok/F253_jelentes.md` |
+| L11 | Az integrátornak saját ütem: naponta kétszer ütemezett futás a jelentéssel. | DT1023 (a próbalap utánra) | DT1020 harmadik kiegészítője; a DT1025 csak a jelentést hozta előre |
+<!-- /JAVASLAT-MUTATO -->

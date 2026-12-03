@@ -110,3 +110,27 @@
 - **Az 5 000 lapos próbaépítést ne húzzátok ki** [R: :127]: 1 óra, és a kapu-bejárás idejét és memóriáját is megadja.
 - **A Cloudflare-ürítés elhagyható:** rövid HTML-lejárat (ma 300 s [R: `alkalmazas.py`:170]) és építéskulcsos ETag mellett a lap magától frissül. [B]
 - A kjvstudy.org gyenge ellenpélda (kis adatbázis, nincs fizetős réteg) [R: :76]. A Workers + R2-t a DT974 után nem nyitnám újra. A 17–27 órás offline-becslés forrás nélküli [R: :110].
+
+## Javaslattábla (F255)
+
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot | bizonyíték |
+| --- | --- | --- | --- |
+| O1 | A DT990-et ne írják át „élő web”-re, hanem négy szabállyal pontosítsák. | DT1007 | DT1007; IRANY „Rád vár” |
+| O2 | A lexikonszámláló kerüljön le a fejezetlapról. | DT1007 (2) | DT1007 |
+| O3 | Közös építéskulcs a lapban, a fejlécben, a manifestben, a service workerben és az adatbázisban. | N-F255a (O3) | bizonytalan: csak a felülvizsgálat vette át |
+| O4 | A kiadási kapu a teljes címlistát járja be. | N-F255a (O4) | bizonytalan: csak a felülvizsgálat vette át |
+| O5 | Az előre vagy lustán kérdést VPS-mérés döntse el. | DT1007 (nyitva hagyva) | DT1007: „a VPS-mérés … dönti el” |
+| O6 | Az 5 000 lapos próbaépítést ne húzzák ki. | DT1007 (nyitva hagyva) | DT1007 |
+| O7 | Mérni a munkatáblák nélküli, külön olvasói adatbázist. | N-F255a (O7) | nincs bizonyíték |
+| O8 | A Flask írja fájlba a lapot építéskulcsos könyvtárba, az nginx `try_files`-szal adja. | N-F255a (O8) | nincs bizonyíték |
+| O9 | A szókártya adatként menjen, kliensoldali megjelenítővel. | DT1007 (nyitva; a próbalap után) | IRANY „Rád vár” |
+| O10 | Az iOS főképernyős offline próba most induljon. | DT1007 (a próbalap utánra) | IRANY „Rád vár” |
+| O11 | Ha app kell, vékony héj a webes olvasón saját app helyett. | N-F255a (O11) | bizonytalan: az IRANY csak a „saját app most nem”-et mondja |
+| O12 | További gépi kapuk: füstteszt Cloudflare-en át, atomi manifestcsere, 2×50 összevetés. | N-F255a (O12) | nincs bizonyíték |
+| O13 | UniqueBible-fork ne legyen. | elvetve: az IRANY olvasó-pontja: „UniqueBible-fork nem (GPL-3.0)” | külön DT-sor nincs |
+| O14 | A UniqueBible-modulexport most ne, csak feljegyzés. | DT1007 (nyitva; a próbalap után) | IRANY „Rád vár” |
+| O15 | A Cloudflare-ürítés elhagyható rövid HTML-lejárattal és ETag-gel. | N-F255a (O15) | nincs bizonyíték |
+<!-- /JAVASLAT-MUTATO -->

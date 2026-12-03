@@ -55,3 +55,30 @@ A D30-ban a megszűntek összege 24, a bejelentett 25: egy tétel besorolatlan.
 - **A döntő mérés, új generálás nélkül:** a `TEREMT001_generatorhibak_mechanizmus.tsv` 112 sora a mai állapottal összekötve, gyökér × (megszűnt / maradt / nem mérhető) táblában; a 29 mintátlan tétel egyszer kézzel a mai TEREMT-lapon. Amíg ez nincs meg, az IRÁNY százalékait ne használjuk ütemezésre.
 
 *Olvasott fájlok: `IRANY.md` (1. szál), `naplok/F241_dontesek.md` (D11, D30), `eszkozok/visszaeses_kapu.py` (1–90. sor), `eszkozok/push_elott.py` (keresés), `.github/workflows/ellenorzes.yml` (keresés).*
+
+## Javaslattábla (F255)
+
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot | bizonyíték |
+| --- | --- | --- | --- |
+| G1 | A visszaesés-kapu minden lapgen-érintő push előtt fusson a három lapra, egy mérő paranccsal. | #241 (D48 1., Z10: a próbalap után) | `naplok/F241_dontesek.md` D48, D52; `adat/terv_lepesek.tsv` Z10 |
+| G2 | A visszaesés-kapu a találatok szövegét is vesse össze, ne csak a kategóriánkénti darabszámot. | #241 (D48 1., Z10) | D48: „Javasolt szigorítás”; nincs megvalósítva, a Z10 része |
+| G3 | Lapgen-tesztsor kapu: az ismert bukások listája csak fogyhat. | #251 | Z10b kész (PR #976, 03777d53) |
+| G4 | Az ismeretlen kódérték generáláskor bukjon. | #241 (D48 3., Z10) | D48; Z10 nyitott |
+| G5 | Olvasói szöveg tilos a kódban a lapgen kimeneti útvonalán, kivétellistával. | N-F255a (G5) | bizonytalan: a 4. kapu kimaradt a D48-ból, kifejezett elvetés nincs |
+| G6 | A kapuk sablonkulcsra hivatkozzanak, ne szövegre. | #241 (D48 4., Z10) | D48; részlépés: D57, PR #995 |
+| G7 | A 2. gyökér kapuja (egy mennyiség egy helyről) a generátorban. | N-F255a (G7) | bizonytalan: a javítás kész (#983), a kapunak nincs nyoma |
+| G8 | A hash-őr javítás közben csak figyelmeztessen, blokkolni kiadáskor. | lezárva: 4ea616b4 (PR #932) | IRANY 1. szál; a válasz előtt megvolt |
+| G9 | A szakasz-diff (D19) a HAMART kiadása után nyugdíjazandó. | N-F255a (G9) | nincs bizonyíték |
+| G10 | Mérni kell a teljes push előtti kapu idejét és a független ellenőr gépen túli találatait. | N-F255a (G10) | nincs bizonyíték |
+| G11 | A kapu a módot maga olvassa a kapcsolótáblából, ne környezeti változóból. | lezárva: 4ea616b4 | `teszt_regresszio.py` 224. sor |
+| G12 | Fordított irány: minden táblasornak jelölője, minden többmódú kapunak sora. | N-F255a (G12) | bizonytalan: az E44 csak a jelölő-oldalt fedi |
+| G13 | Eldöntendő, hogy a teljes push előtti kapu is a kapcsolótáblába tartozik-e. | N-F255a (G13) | nincs bizonyíték |
+| G14 | A `/kiadas` bukjon, ha bármely kapu nem szigorú módban áll; a push előtti kapu írja ki a módokat. | N-F255a (G14) | nincs bizonyíték |
+| G15 | ANTROP-001 előmérés most, munka módban (csak a bukáslista). | N-F255a (G15) | nincs bizonyíték |
+| G16 | Egy jóváhagyási kör a PR3 P1–P5-re és a HAMART/ISTENTISZT visszaeséseire együtt. | N-F255a (G16) | nincs bizonyíték |
+| G17 | A 14 elavult teszt javítása előre, hogy a tesztsor jel legyen. | #241 (D56, Z5); részben lezárva: 8b1e8fbf, cb000a30 | `naplok/F241_dontesek.md` D56 |
+| G18 | A 112 sor gyökér × (megszűnt / maradt / nem mérhető) táblája; addig az IRÁNY százalékai ne ütemezzenek. | N-F255a (G18) | bizonytalan: a Z12 mechanizmus szerint bont, 29 tétel nem mért |
+<!-- /JAVASLAT-MUTATO -->
