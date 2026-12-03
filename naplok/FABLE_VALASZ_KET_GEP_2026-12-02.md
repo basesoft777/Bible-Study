@@ -39,7 +39,7 @@ A 15 perc az én becslésem, nem mért érték.
 
 ## Javaslattábla (F255)
 
-*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N270`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot | bizonyíték |
@@ -51,13 +51,13 @@ A 15 perc az én becslésem, nem mért érték.
 | K5 | Az F252 szűküljön: csak a várakozási napló, az `--elore` maradjon ki. | DT1023; lezárva: F252 (PR #994) | `naplok/F252_jelentes.md` |
 | K6 | A csak helyben létező, nem pusholt ág a legsürgősebb. | lezárva: F252 (cherry-pick, a6649cd1) | `naplok/F252_jelentes.md` |
 | K7 | A jegyzetek a repóba kerüljenek, a VPS lépéshatáron pusholjon. | DT1022 | `MUNKAMENET.md` 203. sor |
-| K8 | Állandó felhatalmazás kell a VPS lépéshatári pusholásához. | N-F255a (K8) | bizonytalan: a „Push csak kérésre” szabály változatlan |
-| K9 | Ellenőrizni, melyik útvonalat figyeli a döntésfájl-hook a VPS-en. | N-F255a (K9) | bizonytalan: a hook a próbalap utánra halasztva |
+| K8 | Állandó felhatalmazás kell a VPS lépéshatári pusholásához. | N270 (K8) | bizonytalan: a „Push csak kérésre” szabály változatlan |
+| K9 | Ellenőrizni, melyik útvonalat figyeli a döntésfájl-hook a VPS-en. | N270 (K9) | bizonytalan: a hook a próbalap utánra halasztva |
 | K10 | Ha a VPS 15 percig nem érhető el, a munka a helyi gépen folytatódik. | DT1022 | `MUNKAMENET.md` 203. sor |
-| K11 | A függő újraindítást két session közé kell időzíteni. | N-F255a (K11) | nincs bizonyíték |
-| K12 | A szolgáltató webkonzolja legyen visszaút, egyszer kipróbálva. | N-F255a (K12) | nincs bizonyíték |
-| K13 | A tokent egy repóra szűkíteni, lejárattal, `chmod 600`-zal. | N-F255a (K13) | nincs bizonyíték |
-| K14 | A Python-eltérést bájtos összevetés mérje; addig a generált lap egy kijelölt gépről jöjjön. | lezárva, részben: 3a21e101, PR #992; a maradék (bájtos összevetés a helyi géppel, kijelölt gép): N-F255a (K14) | csak a két Python-verzió összevetve |
+| K11 | A függő újraindítást két session közé kell időzíteni. | N270 (K11) | nincs bizonyíték |
+| K12 | A szolgáltató webkonzolja legyen visszaút, egyszer kipróbálva. | N270 (K12) | nincs bizonyíték |
+| K13 | A tokent egy repóra szűkíteni, lejárattal, `chmod 600`-zal. | N270 (K13) | nincs bizonyíték |
+| K14 | A Python-eltérést bájtos összevetés mérje; addig a generált lap egy kijelölt gépről jöjjön. | lezárva, részben: 3a21e101, PR #992; a maradék (bájtos összevetés a helyi géppel, kijelölt gép): N270 (K14) | csak a két Python-verzió összevetve |
 | K15 | A `MUNKAMENET.md` új szabálya egy régi rövidítésével kerüljön be. | lezárva: 0f81a9ff | a commit üzenete |
 | K16 | Most ne mérjék a generátor éles memóriáját. | DT1026 | DT1026: „nem kell mérni” |
 <!-- /JAVASLAT-MUTATO -->

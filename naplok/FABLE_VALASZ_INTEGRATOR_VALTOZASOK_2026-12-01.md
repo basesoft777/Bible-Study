@@ -68,7 +68,7 @@
 
 ## Javaslattábla (F255)
 
-*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N270`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot | bizonyíték |
@@ -77,17 +77,17 @@
 | I2 | Ellenőrizni, hogy a törlés megnöveli-e a két pár nélküli réteg keretét. | DT997 | DT997: „a törlés nem érinti” |
 | I3 | Az exportáló 1.1-es bemenetet és keretet kapjon. | DT997 (a validáció utánra) | DT997 |
 | I4 | A 95,06%-os pontosság újraszámolása az 1.1-re, konfidenciasávval. | DT997 (a validáció utánra); N219 | DT997; N219 |
-| I5 | Egy mondatban rögzíteni, melyik ágon készül az 1.1-es kézirat. | N-F255a (I5) | bizonytalan: a DT997 az időpontot rögzíti, az ágat nem |
-| I6 | A kézirat két „1.1”-ét egy definícióra hozni. | N-F255a (I6) | bizonytalan: a konvenció-döntés helyőrzője csak a johd-validacio ágon áll |
-| I7 | A Zenodo-1.1 DOI a feltöltésig helyőrző a kéziratban. | N-F255a (I7) | nincs bizonyíték |
-| I8 | CI-kapu zárja a Károli–Strong 1.0 adatútvonalait a beküldésig. | N-F255a (I8) | nincs bizonyíték |
+| I5 | Egy mondatban rögzíteni, melyik ágon készül az 1.1-es kézirat. | N270 (I5) | bizonytalan: a DT997 az időpontot rögzíti, az ágat nem |
+| I6 | A kézirat két „1.1”-ét egy definícióra hozni. | N270 (I6) | bizonytalan: a konvenció-döntés helyőrzője csak a johd-validacio ágon áll |
+| I7 | A Zenodo-1.1 DOI a feltöltésig helyőrző a kéziratban. | N270 (I7) | nincs bizonyíték |
+| I8 | CI-kapu zárja a Károli–Strong 1.0 adatútvonalait a beküldésig. | N270 (I8) | nincs bizonyíték |
 | I9 | Harmadik fizetős Batch-kör előtt a kulcs-normalizálási hiba javítása. | DT997 (az A3 versei csak az 1.2-be) | `NYITOTT_FELADATOK.md` N-F22f |
 | I10 | Az API-kulcsnak egyetlen neve legyen; a régi névnél a kód hibával álljon meg. | lezárva: 4f1f7d7e (PR #954) | a commit üzenete |
 | I11 | A kulcsnév egy helyen definiálva, a többi importálja. | lezárva: 4f1f7d7e (PR #954) | `tokenek.py` `KULCS_VALTOZO` |
 | I12 | Push-kapu sorrendben: az E26-pirosak besorolása, sor nélküli előszűrő, a hook csak ezt hívja. | DT1004 (a próbalapig szünetel) | DT1004: „a push előtti hook … szünetel” |
-| I13 | Erősebb alternatíva: PreToolUse-hook a `git push`-ra. | N-F255a (I13) | bizonytalan: csak a DT1004 általános szüneteltetése vonatkozhat rá |
-| I14 | Az eredmény nélküli kapufutás nem számít zöldnek. | N-F255a (I14) | nincs bizonyíték |
-| I15 | Az N258 kapjon gazdát és helyet a sorrendben. | N-F255a (I15) | bizonytalan: az N258 él, gazda és sorrend nélkül |
+| I13 | Erősebb alternatíva: PreToolUse-hook a `git push`-ra. | N270 (I13) | bizonytalan: csak a DT1004 általános szüneteltetése vonatkozhat rá |
+| I14 | Az eredmény nélküli kapufutás nem számít zöldnek. | N270 (I14) | nincs bizonyíték |
+| I15 | Az N258 kapjon gazdát és helyet a sorrendben. | N270 (I15) | bizonytalan: az N258 él, gazda és sorrend nélkül |
 | I16 | Ellenőrizni, lefutott-e a számkiosztás. | lezárva: 6064e9d7 (DT997) | a commit a helyőrzőt DT997-re számozta |
-| I17 | A push-hook előtt mérni az F244 hatását az E26-pirosakra. | N-F255a (I17) | nincs bizonyíték |
+| I17 | A push-hook előtt mérni az F244 hatását az E26-pirosakra. | N270 (I17) | nincs bizonyíték |
 <!-- /JAVASLAT-MUTATO -->

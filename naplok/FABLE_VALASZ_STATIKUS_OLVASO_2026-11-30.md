@@ -50,26 +50,26 @@ Csak az újraírásban: nincs kinek gyorsítani (az olvasó nincs kint a VPS-en,
 
 ## Javaslattábla (F255)
 
-*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N-F255a`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N270`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot | bizonyíték |
 | --- | --- | --- | --- |
 | S1 | A statikus gyártó ne most, a mai olvasóra épüljön, hanem az újraírás 2. lépésében. | lezárva: 03ce66a6 (halasztva az újraírásba) | `naplok/OLVASO_DESIGN_MUNKAFOLYAMAT_2026-11-30.md` 37. sor; IRANY „Rád vár” |
 | S2 | Most egy 5000 lapos, repón kívüli próbaépítés mérje az építési időt, a memóriát és a helyigényt. | DT1007 (nyitva hagyva) | DT1007: „az 5 000 lapos próba dönti el”; 03ce66a6 |
-| S3 | A szóra koppintás is legyen gyors: a töredékek is kiíródnak, vagy DB-előolvasás és indexek kellenek. | N-F255a (S3) | bizonytalan: a DT1007 a panelt a kliensbe teszi, a töredék sorsa nyitott |
-| S4 | A „bájtra azonos” kapu azonos kiadáson, lábléc nélkül hasonlítson, vagy normalizáljon. | N-F255a (S4) | nincs bizonyíték |
-| S5 | Kapu oldja fel a kimenet minden belső hivatkozását fájlra vagy élő útvonalra. | N-F255a (S5) | nincs bizonyíték |
-| S6 | Az nginx tegye rá a biztonsági fejléceket, és legyen előre kiírt 404-lap. | N-F255a (S6) | nincs bizonyíték |
-| S7 | Adatváltozáskor teljes újraépítés új könyvtárba, atomi cserével, nem laponkénti növekmény. | N-F255a (S7) | bizonytalan: a DT1007 építéskulcsa csak részben fedi |
-| S8 | Rövid HTML-lejárat, tartalomhash a statikus fájlnevekben, telepítéskor teljes Cloudflare-ürítés. | N-F255a (S8) | nincs bizonyíték |
-| S9 | A telepítés legyen leírva: hol épül, előtömörítés, helyigény. | N-F255a (S9) | nincs bizonyíték |
-| S10 | Az URL-lista kapuja előtt tisztázandó a szó-lapok száma (13 525 vagy 14 347). | N-F255a (S10) | bizonytalan: az eltérést senki nem oldotta fel |
+| S3 | A szóra koppintás is legyen gyors: a töredékek is kiíródnak, vagy DB-előolvasás és indexek kellenek. | N270 (S3) | bizonytalan: a DT1007 a panelt a kliensbe teszi, a töredék sorsa nyitott |
+| S4 | A „bájtra azonos” kapu azonos kiadáson, lábléc nélkül hasonlítson, vagy normalizáljon. | N270 (S4) | nincs bizonyíték |
+| S5 | Kapu oldja fel a kimenet minden belső hivatkozását fájlra vagy élő útvonalra. | N270 (S5) | nincs bizonyíték |
+| S6 | Az nginx tegye rá a biztonsági fejléceket, és legyen előre kiírt 404-lap. | N270 (S6) | nincs bizonyíték |
+| S7 | Adatváltozáskor teljes újraépítés új könyvtárba, atomi cserével, nem laponkénti növekmény. | N270 (S7) | bizonytalan: a DT1007 építéskulcsa csak részben fedi |
+| S8 | Rövid HTML-lejárat, tartalomhash a statikus fájlnevekben, telepítéskor teljes Cloudflare-ürítés. | N270 (S8) | nincs bizonyíték |
+| S9 | A telepítés legyen leírva: hol épül, előtömörítés, helyigény. | N270 (S9) | nincs bizonyíték |
+| S10 | Az URL-lista kapuja előtt tisztázandó a szó-lapok száma (13 525 vagy 14 347). | N270 (S10) | bizonytalan: az eltérést senki nem oldotta fel |
 | S11 | Nincs külön vers-lap: fejezetfájl + horgony, a panelt a kliens nyitja. | DT1007 (3) | DT1007: „a szó- és verspanel a böngészőben nyílik” |
-| S12 | Az interlineáris réteg külön statikus fájl, a választás `localStorage`-ban, süti nélkül. | N-F255a (S12) | bizonytalan: a DT1007 csak a sütimentességet fedi |
-| S13 | Cloudflare + nginx átmenetnek most ne; csak a VPS-re kerüléskor. | N-F255a (S13) | nincs bizonyíték |
+| S12 | Az interlineáris réteg külön statikus fájl, a választás `localStorage`-ban, süti nélkül. | N270 (S12) | bizonytalan: a DT1007 csak a sütimentességet fedi |
+| S13 | Cloudflare + nginx átmenetnek most ne; csak a VPS-re kerüléskor. | N270 (S13) | nincs bizonyíték |
 | S14 | Fizetős tartalom semmilyen formában nem kerülhet fájlba; az API adja jogosultság-ellenőrzés után. | DT1007 (4) | DT1007: „a fizetős blokk csak az API-ból jön” |
-| S15 | Az építés nyilvános szinten fusson, és kapu keresse a kimenetben a fizetős blokkok azonosítóit. | N-F255a (S15) | nincs bizonyíték |
-| S16 | Előfeltétel: a jogosultság határa essen blokkhatárra (a tervezőtábla dönti el). | N-F255a (S16) | nincs bizonyíték |
-| S17 | A VPS-en DB-előolvasás és az N230–N232 indexek; előmelegített nginx-gyorsítótár átmenetként. | N230, N232; az nginx-rész: N-F255a (S17) | N-F76n, N230–N232 (régebbiek a válasznál); az nginx-részre nincs bizonyíték |
+| S15 | Az építés nyilvános szinten fusson, és kapu keresse a kimenetben a fizetős blokkok azonosítóit. | N270 (S15) | nincs bizonyíték |
+| S16 | Előfeltétel: a jogosultság határa essen blokkhatárra (a tervezőtábla dönti el). | N270 (S16) | nincs bizonyíték |
+| S17 | A VPS-en DB-előolvasás és az N230–N232 indexek; előmelegített nginx-gyorsítótár átmenetként. | N230, N232; az nginx-rész: N270 (S17) | N-F76n, N230–N232 (régebbiek a válasznál); az nginx-részre nincs bizonyíték |
 <!-- /JAVASLAT-MUTATO -->

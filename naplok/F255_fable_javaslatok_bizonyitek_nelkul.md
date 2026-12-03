@@ -1,6 +1,6 @@
 # F255 — a hat Fable-válasz javaslatai: a bizonyíték nélküli és a bizonytalan sorok
 
-*2026-12-03, F255 (claude/javaslat-or-fc549a). Állapotuk a Fable-válaszok javaslattáblájában `N-F255a (<azonosító>)`; a döntés soronként a szerkesztőé vagy az integrátoré, a fiókműveletek (K11–K13, I7, K8) a szerkesztőéi. Három csak olvasó Explore-alágens gyűjtötte; a bizonyítékot az origin/main 65f4080f-en nézték (DONTESEK, IRANY, FELADATOK, briefek, NYITOTT, otlettar, git log). A bizonyítékos sorokat még nem szúrtam ki egyenként.*
+*2026-12-03, F255 (claude/javaslat-or-fc549a). Állapotuk a Fable-válaszok javaslattáblájában `N270 (<azonosító>)`; a döntés soronként a szerkesztőé vagy az integrátoré, a fiókműveletek (K11–K13, I7, K8) a szerkesztőéi. Három csak olvasó Explore-alágens gyűjtötte; a bizonyítékot az origin/main 65f4080f-en nézték (DONTESEK, IRANY, FELADATOK, briefek, NYITOTT, otlettar, git log). A bizonyítékos sorokat még nem szúrtam ki egyenként.*
 
 **Számok:** 94 különálló javaslat (az első számolás 93-at adott; a GENERATOR_KAPUK táblája 18 sort tartalmaz, nem 17-et). 48 kapott bizonyítékos állapotot (feladat, DT/D, N, lezárva commit-tal, elvetve). **27 sornak nincs bizonyítéka** (ebből egy részben fedett; a 26. pont két sor), **19 bizonytalan.** A 27 a megállási küszöb (20) fölött van.
 
