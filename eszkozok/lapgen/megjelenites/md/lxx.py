@@ -25,9 +25,11 @@ def jelzo(ny, fok):
 
 
 def hid_bekezdes(ny, m):
-    """Az 5. szakasz olvasói bekezdése (a régi `lxx_hid`)."""
+    """Az 5. szakasz olvasói bekezdése (a régi `lxx_hid`; görög szó nélkül a régi `lxx`, `nincs_gorog`)."""
     sz = m.szamlalo
     n = sz.osszes()
+    if m.nincs_gorog:
+        return ny.s('s5.hid', mondatok=(nincs_gorog_mondat(ny, sz),))
     mondatok = [ny.s('s5.hid.n', n=n)]
     par_n = sz.egyezo + sz.szocsalad + sz.eltero
     nevek = tuple(szo_nevelovel(ny, szo) for szo in m.par_nevek)
@@ -46,6 +48,19 @@ def hid_bekezdes(ny, m):
     if par_n:
         mondatok.append(ny.s('s5.hid.kov', jelzo=jelzo(ny, m.fok)))   # a számok a fenti mondatokban (Z13 O32)
     return ny.s('s5.hid', mondatok=tuple(mondatok))
+
+
+def nincs_gorog_mondat(ny, sz):
+    """A görög szó nélküli motívum mondata (DT1028, 3A; a régi `olvasoi_kovetkeztetes.lxx`, `nincs_gorog`, a
+    következtetés nélkül, Z13 O32). Görög szó nélkül minden eltérő vers a `nincs_par`-ba kerül (a régi „saját görög
+    szóval”); a függőben és a számozás miatt nem párosított vers a régi `egyeb` szerint együtt áll."""
+    if sz.egyezo or sz.szocsalad:
+        raise ValueError('5.: görög szó nélkül egyező vagy szócsaládos vers nem lehet')
+    reszek = tuple(ny.s(k, n=db) for k, db in (('s5.hid.nincs_gorog.sajat', sz.nincs_par + sz.eltero),
+                                                ('s5.hid.nincs_gorog.minusz', sz.minusz),
+                                                ('s5.hid.nincs_gorog.egyeb', sz.fuggoben + sz.szamozas)) if db)
+    tobbi = ny.s('s5.hid.nincs_gorog.tobbi', elemek=reszek) if reszek else ny.s('s5.hid.nincs_gorog.egyik_sem')
+    return ny.s('s5.hid.nincs_gorog', n=sz.osszes(), tobbi=tobbi)
 
 
 def _hivatkozas(ny, g):

@@ -131,7 +131,8 @@ def hid_fok(szamlalo):
 @dataclasses.dataclass(frozen=True)
 class Osszevetes:
     """Az 5. szakasz modellje és a 4.6 számai. `par_szavak`: a motívum újszövetségi párral bíró héber szavai;
-    `fok`: a híd erőssége (None: nincs párral bíró vers)."""
+    `fok`: a híd erőssége (None: nincs párral bíró vers); `nincs_gorog`: a motívumnak nincs görög szava (DT1028, 3A:
+    nincs mivel egyezzen, minden eltérő vers a `NINCS_PAR`-ba minősül, az olvasói bekezdés ezt mondja ki)."""
     sorok: Tuple[LxxSor, ...]
     szamlalo: Szamlalo
     szavankent: Tuple[SzoSzamlalo, ...]
@@ -139,6 +140,7 @@ class Osszevetes:
     gorog_szavak: Tuple[Strong, ...]
     par_nevek: Tuple[Szo, ...] = ()    # a párral bíró szavak szótári alakja (a mondatokhoz)
     fok: Optional[HidFok] = None
+    nincs_gorog: bool = False
 
 
 def _szamlalo(itelet_lista):
@@ -290,9 +292,6 @@ def _ujraminosit(szamito, sor, tokenek, nyers):
 def osszevetes(f):
     """Az összevetés a motívum ószövetségi sorain (a helyek kánoni rendjében, Z13, O28), versenként."""
     szamito = _Szamito(f)
-    if not szamito.gorog:
-        raise bemenet.BemenetHiba('5.: a motívumnak nincs görög szava; a régi lánc erre más mondatot írt (`lxx_olvasoi`, '
-                                  'görög szó nélkül): az ág nincs portolva')
     sorok, szamolt, nyers_gorog = [], [], []
     for s in f.sorok:
         if f.konyvek.ujszovetsegi(s.igehely.konyv):
@@ -313,7 +312,7 @@ def osszevetes(f):
         sorok=tuple(sorok), szamlalo=szamlalo,
         szavankent=tuple(SzoSzamlalo(h, _szamlalo(lista)) for h, lista in szavankent.items()),
         par_szavak=szamito.par, gorog_szavak=szamito.gorog,
-        par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo))
+        par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo), nincs_gorog=not szamito.gorog)
     _kapu_szavankent(modell, szamolt, f.motivum)
     _kapu_egyforras(szamito, modell, nyers_gorog, f.motivum)
     return modell

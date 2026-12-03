@@ -162,6 +162,39 @@ class Szavankent(unittest.TestCase):
         self.assertTrue(MD.szavankent_all((m(True), m(True))))
 
 
+class NincsGorog(unittest.TestCase):
+    """DT1028 (3A): a görög szó nélküli motívum (TEREMT-002, HODIT-001) összevetése nem áll meg; minden eltérő vers a
+    `nincs_par`-ba kerül, az 5. szakasz olvasói bekezdése a jóváhagyott `s5.hid.nincs_gorog` mondat (a régi
+    `olvasoi_kovetkeztetes.lxx` görög szó nélküli ága, a következtetés nélkül)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _m(self, **db):
+        sz = LX.Szamlalo(**dict(dict(egyezo=0, szocsalad=0, eltero=0, nincs_par=0, minusz=0, fuggoben=0, szamozas=0),
+                                **db))
+        return LX.Osszevetes((), sz, (), (), (), fok=LX.hid_fok(sz), nincs_gorog=True)
+
+    def _s(self, **db):
+        from lapgen.megjelenites.md import lxx as MD
+        return kiiras(MD.hid_bekezdes(self.ny, self._m(**db))).szoveg
+
+    def test_a_mondat_a_regi_reszekkel(self):
+        self.assertEqual(self._s(nincs_par=5, minusz=2, fuggoben=1, szamozas=1),
+                         'A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem mérhető; a '
+                         'Septuaginta a motívum 9 ószövetségi helyéből 5 helyen saját görög szóval adja vissza, 2 helyen '
+                         'a görögből hiányzik, 2 helyen az azonosítás függőben.')
+
+    def test_egyik_sem(self):
+        self.assertEqual(self._s(), 'A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem '
+                                    'mérhető; a Septuaginta a motívum 0 ószövetségi helyéből egyiket sem adja vissza.')
+
+    def test_egyezo_vers_gorog_szo_nelkul_nem_lehet(self):
+        with self.assertRaises(ValueError):
+            self._s(egyezo=1)
+
+
 class NemaAgak(unittest.TestCase):
     """A 6. ellenőrzés E7 tétele: a régi lánctól eltérő néma ágak kimondott hibával állnak meg."""
 
