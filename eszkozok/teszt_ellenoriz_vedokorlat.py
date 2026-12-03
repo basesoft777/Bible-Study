@@ -309,6 +309,50 @@ class Szabaly28(Alap):
         self.assertEqual(E.szabaly28_kizart_egyeb(self.adat).verdict, 'RENDBEN')
 
 
+class Szabaly51(unittest.TestCase):
+    """Az 51. szabály (DT1028): az új besoroló minden vizsgált jelöltsoron, a régivel egyező csoporttal; az ismert
+    eltérés-lista elavult eleme is SÉRTÉS."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen import bemenet
+        cls.b = bemenet.Bemenet(E.ROOT)
+
+    @staticmethod
+    def sor(forras, igehely='Zsolt 1:1', dontes='elutasítva', mid='GERINC-001'):
+        return {'id': mid, 'igehely': igehely, 'forras_kereses': forras, 'dontes': dontes,
+                'jelolt_tipus': 'elofordulas'}
+
+    def test_rendben(self):
+        sorok = [self.sor('TSK 1Móz 4:26 (Votes=42)'), self.sor('rokon (G4151|G4152) × (G5590|G5591) ±1 vers'),
+                 self.sor('valami más', dontes='beépítve')]   # a beépített sor nem vizsgált hely
+        self.assertEqual(E.besorolas_elteresek(self.b, sorok, ismert=frozenset()), ([], []))
+
+    def test_az_uj_besorolo_megall(self):
+        hibak, _ = E.besorolas_elteresek(self.b, [self.sor('valami más')], ismert=frozenset())
+        self.assertEqual(len(hibak), 1)
+        self.assertIn('GERINC-001 Zsolt 1:1: az új besoroló megáll', hibak[0])
+
+    def test_ismert_elteres_es_elavult_lista(self):
+        ismert = frozenset({('GERINC-001', 'Zsolt 1:1'), ('GERINC-001', 'Zsolt 2:2')})
+        hibak, bukott = E.besorolas_elteresek(self.b, [self.sor('scan H8414')], ismert=ismert)
+        self.assertEqual(bukott, [('GERINC-001', 'Zsolt 1:1')])
+        self.assertEqual(len(hibak), 1)
+        self.assertIn('Zsolt 2:2: az ismert eltérés-lista elavult', hibak[0])
+
+    def test_a_ket_besorolo_elterese(self):
+        import szerep_kizart as SZKZ
+        from unittest import mock
+        with mock.patch.object(SZKZ, 'jeloles_oka', return_value=('Kutatói felvetés', 'x')):
+            hibak, _ = E.besorolas_elteresek(self.b, [self.sor('scan: H7121')], ismert=frozenset())
+        self.assertEqual(len(hibak), 1)
+        self.assertIn('a két besoroló eltér (régi: Kutatói felvetés, új: Gépi keresés)', hibak[0])
+
+    def test_a_repon(self):
+        s = E.szabaly51_besorolo(os.path.join(E.ROOT, 'adat'))
+        self.assertNotEqual(s.verdict, 'SÉRTÉS', s.peldak[:5])
+
+
 class ValodiAdat(unittest.TestCase):
     def test_20_21_a_repon(self):
         # a repó mai adatán a 18–21. szabály tiszta (F148: az ALVIL-001 59 sora gépileg kitöltve, ⛔ A feloldva)

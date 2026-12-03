@@ -2808,6 +2808,70 @@ def szabaly50_bdb_rokon_kieses(adat_dir):
                megjegyzes='javítás: python eszkozok/bdb_rokon_kieses.py --ir; napló: naplok/LXXBDB_rokon_kieses_csere.tsv')
 
 
+# 51. szabály (DT1028, F241r; a 28. szabály mintájára): az új lapgenerátor besorolója (`lapgen.bemenet.vizsgalt`)
+# minden elutasított és nyitott előfordulás-jelöltet besorol, és a forráscsoportja a régi besorolóéval
+# (`szerep_kizart.jeloles_oka`) egyezik — a régi generátor archiválásáig a kettő egy szabályt követ (az integrátor,
+# 2026-12-03). Az ismert eltérés pontos (id, igehely) lista: ha eleme már nem bukik, a lista elavult (SÉRTÉS).
+# DT1028 (5): a TEREMT-002 `scan H8414` sorai proveniencia (`scope=`) nélkül állnak, a korpuszuk nem állapítható meg;
+# adat vagy generátor: az integrátor dönt (naplok/F241r_jelentes.md).
+BESOROLAS_ISMERT_ELTERES = frozenset(('TEREMT-002', h) for h in (
+    '1Sám 12:21', 'Jób 6:18', 'Jób 12:24', 'Jób 26:7', 'Zsolt 107:40', 'Ézs 24:10', 'Ézs 29:21',
+    'Ézs 40:17', 'Ézs 40:23', 'Ézs 41:29', 'Ézs 44:9', 'Ézs 45:18', 'Ézs 45:19', 'Ézs 49:4', 'Ézs 59:4',
+    '5Móz 32:10'))
+
+
+def besorolas_elteresek(b, sorok, ismert=BESOROLAS_ISMERT_ELTERES):
+    """(hibák, ismert eltérések) a jelöltsorokon (`dict`-ek: id, igehely, forras_kereses, dontes, jelolt_tipus): az új
+    besoroló BemenetHibája, a két besoroló csoport-eltérése, és az elavult ismert-eltérés-elem."""
+    import szerep_kizart as SZKZ
+    from lapgen.bemenet import vizsgalt as V
+    from lapgen.bemenet.jegyzek import BemenetHiba
+    from lapgen.bemenet.konyvek import b63_konyvek
+    from lapgen.ertekek import VizsgaltCsoport
+    konyvek = b63_konyvek(b)
+    csoportok = list(VizsgaltCsoport)
+    hibak, ismert_bukott = [], set()
+    for r in G.elofordulas_jeloltek(sorok):
+        if r.get('dontes') not in ('elutasítva', 'nyitva'):
+            continue
+        kulcs = (r['id'], r['igehely'].strip())
+        forras = r.get('forras_kereses', '')
+        fo = V._NAPLO_RX.split(forras.split(V._MEZO_ELVALASZTO)[0].strip())[0].strip()
+        try:
+            uj = csoportok.index(V._jeloles(b, fo, forras, konyvek, kulcs[1])[0])
+        except BemenetHiba as hiba:
+            if kulcs in ismert:
+                ismert_bukott.add(kulcs)
+            else:
+                hibak.append('%s %s: az új besoroló megáll: %s' % (kulcs[0], kulcs[1], str(hiba)[:140]))
+            continue
+        try:
+            regi = SZKZ.CSOPORTOK.index(SZKZ.jeloles_oka(forras)[0])
+        except SZKZ.BeNemSorolhato:
+            regi = None
+        if regi != uj:
+            hibak.append('%s %s: a két besoroló eltér (régi: %s, új: %s): %s' % (
+                kulcs[0], kulcs[1], SZKZ.CSOPORTOK[regi] if regi is not None else 'be nem sorolható',
+                SZKZ.CSOPORTOK[uj], forras[:80]))
+    hibak.extend('%s %s: az ismert eltérés-lista elavult (a sor már nem bukik, vagy nincs ilyen sor): '
+                 'ki a `BESOROLAS_ISMERT_ELTERES`-ből' % k for k in sorted(set(ismert) - ismert_bukott))
+    return hibak, sorted(ismert_bukott)
+
+
+def szabaly51_besorolo(adat_dir):
+    cim = '51. Az új besoroló minden vizsgált jelöltsoron, a régivel egyezően (DT1028, F241r)'
+    gyoker = os.path.dirname(os.path.abspath(adat_dir))
+    if not os.path.exists(os.path.join(adat_dir, 'lapgen_sablonok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='nincs adat/lapgen_sablonok.tsv (nem a teljes repó)')
+    from lapgen import bemenet as lapgen_bemenet
+    _, sorok = G.tsv_beolvas(os.path.join(adat_dir, 'jeloltek.tsv'))
+    hibak, ismert = besorolas_elteresek(lapgen_bemenet.Bemenet(gyoker), sorok)
+    jelentes = ['ismert eltérés (DT1028 (5), az integrátor döntéséig): %s %s' % k for k in ismert]
+    return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
+               megjegyzes=('javítás: ág a `lapgen.bemenet.vizsgalt._jeloles`-ben és a `szerep_kizart.jeloles_oka`-ban '
+                           '(egy szabály, két helyen, a régi generátor archiválásáig)' if hibak else None))
+
+
 # 41. szabály (F178.6): a munkafolyamat szereplője (felhasználó, orkesztrátor) nem áll a közleményben; a kapu jelez
 # (JELENTÉS), a szöveg a közlemény javítókörében javul (a lapon: olvasói kapu, a nyílt magban: SZERKESZTO).
 def szabaly41_kozlemeny_szerkeszto(adat_dir):
@@ -2942,6 +3006,7 @@ def main():
         tabla_sorok.append(szabaly48_vj_beragadt(args.adat))
         tabla_sorok.append(szabaly49_bdb_konyvfeloldas(args.adat))
         tabla_sorok.append(szabaly50_bdb_rokon_kieses(args.adat))
+        tabla_sorok.append(szabaly51_besorolo(args.adat))
     except Exception as exc:
         print('HIBA: %s' % exc, file=sys.stderr)
         sys.exit(2)
