@@ -85,7 +85,8 @@ class Negativ(unittest.TestCase):
         self.jelez(lap(tobbi=blokk + '- **átok (*CURSE*)** — 7 motívumvers / 51 témavers (13,7%): 1Móz 3:14'), 'NAVE_ANGOL')
         self.jelez(lap(tobbi=blokk + '  - Kainé, hogy „bujdosó” legyen (&#8220;a fugitive,&#8221): 1Móz 4:14'),
                    'NAVE_ANGOL')
-        jo = lap(tobbi=blokk + '- **<span title="CURSE">átok</span>** — 7 motívumvers / 51 témavers (13,7%): 1Móz 3:14')
+        jo = lap(tobbi=blokk + '- **<span title="angol eredeti: CURSE">átok</span>** — a motívum 7 verse a téma 51 verse '
+                 'közül (13,7%): 1Móz 3:14')   # a mai lapalak (s4.p12.nev, s4.p12.tema; N266)
         self.assertNotIn('NAVE_ANGOL', azonositok(jo))
 
     def test_A4_belso_jelolesek_az_1b_indokban(self):
