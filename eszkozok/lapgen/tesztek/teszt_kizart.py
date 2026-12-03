@@ -246,8 +246,9 @@ class RegiAgak(unittest.TestCase):
 
     def test_a_megjelenites_a_jovahagyott_mondatokkal(self):
         """A jóváhagyott mondatok (DT1028, a szerkesztő: „mehetnek”): a próbasor a bemenettől a cella szövegéig. A
-        visszakeresésé a korpusz névelős olvasói nevével nem jó magyar mondat, ezért kifejezett MondatHiany marad; az
-        ismeretlen jegyzetfajta nem esik csendben a napló-mondatra."""
+        visszakeresésé a jóváhagyottból jött hiba javított mondata (az integrátor, F241r: a korpusz névelős olvasói
+        neve kettőspont után áll, nem „a a … szövegében”); az ismeretlen jegyzetfajta nem esik csendben a
+        napló-mondatra."""
         from types import SimpleNamespace
         from lapgen.bemenet import szavak as szavak_be
         from lapgen.megjelenites.md import kizart as md_kizart
@@ -261,10 +262,6 @@ class RegiAgak(unittest.TestCase):
         kapott = {}
         for forras, _c, fajta in self.PROBASOROK:
             m = SZ.jeloles_modell(self._j(forras)[1], szonevek)
-            if fajta is JelolesFajta.VISSZAKERESES:
-                with self.assertRaisesRegex(MondatHiany, 'nincs jóváhagyott sablonmondata'):
-                    md_kizart.miert(ny, m)
-                continue
             kapott.setdefault(fajta, kiiras(md_kizart.miert(ny, m)).szoveg)
         tohu = kiiras(ny.s('k3.szo', alak=SZ._szonev(kiejtes, Strong('H8414')).alak,
                             kiejtes=SZ._szonev(kiejtes, Strong('H8414')).kiejtes)).szoveg
@@ -279,6 +276,7 @@ class RegiAgak(unittest.TestCase):
                                                      r'\(±1 vers\)$')
         self.assertEqual(kapott[JelolesFajta.SZAKASZ], 'Gépi jelöltkeresés az igeszakasz szavaiban: 1Móz 7:1-24')
         self.assertEqual(kapott[JelolesFajta.GEPI], 'Gépi keresés')
+        self.assertEqual(kapott[JelolesFajta.VISSZAKERESES], 'Gépi visszakeresés: a STEPBible héber szövege (TAHOT)')
         # a mondat két szócsoportot nevez meg; háromnál kimondott hiány, nem csonka mondat
         with self.assertRaises(MondatHiany):
             md_kizart.miert(ny, SZ.Jeloles(fajta=JelolesFajta.ROKON, szocsoportok=((), (), ()), ablak=1))

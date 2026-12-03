@@ -217,13 +217,14 @@ class HordozoFajta(enum.Enum):
     """A szó nélküli hordozó elem fajtája: a B03 `gerinc_elem` típusjelölő előtagja (az érték maga az előtag; a nyílt mag
     `nyilt_mag_export.horgony` nevei szerint). A Strong-számos és a szópáros hordozónak nincs előtagja."""
     TEMATIKUS = 'tematikus'            # tematikus kapcsolat
-    HIVATKOZAS = 'referencia'          # hivatkozás-kapcsolat (DT1028; jóváhagyott mondata még nincs)
-    IDEZET = 'idézet'                  # idézet-kapcsolat (DT1028; jóváhagyott mondata még nincs)
-    FORMULA = 'formula'                # formula-kapcsolat (DT1028; jóváhagyott mondata még nincs)
+    HIVATKOZAS = 'referencia'          # hivatkozás-kapcsolat (DT1028)
+    IDEZET = 'idézet'                  # idézet-kapcsolat (DT1028)
+    FORMULA = 'formula'                # formula-kapcsolat (DT1028)
 
 
-# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `d14.nev.<x>`,
-# és a saját szavas jegyzeté: `e2.jegyzet.<x>_sajat.*`; DT1028, a szerkesztő jóváhagyásával: „mehetnek”)
+# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `e2.ubs.<x>`,
+# `d14.nev.<x>`, és a saját szavas jegyzeté: `e2.jegyzet.<x>_sajat.*`; DT1028, a szerkesztő jóváhagyásával:
+# „mehetnek”; az `e2.ubs.<x>` nem tematikus mondatai az integrátoréi, F241r: a jóváhagyottból jött hiba)
 KAPCSOLAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus', HordozoFajta.HIVATKOZAS: 'hivatkozas',
                    HordozoFajta.IDEZET: 'idezet', HordozoFajta.FORMULA: 'formula'}
 KAPCSOLAT_SAJAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus_sajat', HordozoFajta.HIVATKOZAS: 'hivatkozas_sajat',

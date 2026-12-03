@@ -63,8 +63,8 @@ def miert(ny, j):
         csoport1, csoport2 = (ny.s('k3.miert.rokon.csoport', szavak=tuple(_szo(ny, sz) for sz in g))
                               for g in j.szocsoportok)
         return ny.s('k3.miert.rokon', csoport1=csoport1, csoport2=csoport2, ablak=j.ablak)
-    # a visszakeresés jóváhagyott mondata („a {korpuszok} szövegében”) a korpusz névelős olvasói nevével („a STEPBible
-    # héber szövege (TAHOT)”) nem jó magyar mondat: a megállás marad, a mondat a szerkesztőre vár (DT1028, F241r)
+    if j.fajta is JelolesFajta.VISSZAKERESES:   # a jóváhagyottból jött hiba javított mondata (az integrátor, F241r)
+        return ny.s('k3.miert.visszakereses', korpuszok=tuple(ny.nev('korpusz', k) for k in j.korpuszok))
     raise MondatHiany('k3.miert: a(z) `%s` jelölésnek nincs jóváhagyott sablonmondata (DT1028: az új mondatot a '
                       'szerkesztő hagyja jóvá)' % j.fajta.value)
 

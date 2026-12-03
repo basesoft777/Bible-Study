@@ -18,7 +18,6 @@ import enum
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
-from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import hatastortenet as ht_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.motivum import lanc_mag
@@ -239,6 +238,9 @@ class UszTabla:
     sorok: Tuple[UszSor, ...]
     egyezo: int
     peshitta: ForrasAllapot
+    # a szó nélküli hordozó minden újszövetségi helye, a tematikusé is, a sorok rendjében (DT1028, F241r: ha nem
+    # tematikus kapcsolat is van köztük, a bevezető `s9.usz.bevezeto.szo_nelkul`)
+    szo_nelkul: Tuple[Igehely, ...] = ()
 
 
 @dataclasses.dataclass(frozen=True)
@@ -608,13 +610,12 @@ def _usz(f, motivum, osz_tabla):
                             valtozatok=tuple(valt), elo_versek=elo_versek, elo_lemmak=tuple(elo_lemmak), mit=mit,
                             csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz), osz_n=osz_n,
                             csaladon_belul=belul))
-    for s in f.sorok:
-        if konyvek.ujszovetsegi(s.igehely.konyv):
-            elofordulas_be.mondattal_e(s, 'a 9. szakasz bevezetője (`s9.usz.bevezeto`)')
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
+    szo_nelkul = tuple(s.igehely for s in f.sorok if s.hordozo is not None and konyvek.ujszovetsegi(s.igehely.konyv))
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,
-                    tematikus=tematikus, sorok=tuple(sorok), egyezo=egyezo, peshitta=ht_be.b73_peshitta(f.b))
+                    tematikus=tematikus, sorok=tuple(sorok), egyezo=egyezo, peshitta=ht_be.b73_peshitta(f.b),
+                    szo_nelkul=szo_nelkul)
 
 
 def _gepi(kiejtes, alak):

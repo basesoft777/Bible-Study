@@ -355,8 +355,8 @@ class Bemenetek(unittest.TestCase):
 
 class HordozoMondatok(unittest.TestCase):
     """DT1028 (F241r): a `referencia:`, `idézet:` és `formula:` hordozó kapcsolatának jóváhagyott mondatai (a szerkesztő:
-    „mehetnek”) a 2. táblában és az 1.4-ben; az UBS-cellán és a 9. szakasz bevezetőjén a tematikus pár mechanikus
-    másolata nem jó magyar mondat, ott a megállás marad (kifejezett MondatHiany, nem a tematikus mondat)."""
+    „mehetnek”) a 2. táblában és az 1.4-ben; az UBS-cellán a tematikus pár mechanikus másolata helyett a javított
+    mondat (az integrátor, F241r: a jóváhagyottból jött hiba; a 9. szakasz bevezetőjéé a `teszt_s9_hatastortenet`-ben)."""
 
     @classmethod
     def setUpClass(cls):
@@ -406,14 +406,26 @@ class HordozoMondatok(unittest.TestCase):
         self.assertEqual(self._s(md_e._jegyzet(self.ny, sor, False)),
                          'Idézet-kapcsolat: a versben szereplő görög szó, a λόγος, nem a motívum jellegzetes szava.')
 
-    def test_az_ubs_cella_es_a_9_szakasz_megall(self):
+    def test_az_ubs_cella_a_kapcsolatfajtaval(self):
+        """A MENNY-001 három szó nélküli sora a bemenettől a cella szövegéig: az UBS-cella nem alkalmazható, a mondata
+        a kapcsolatfajtáé (a jóváhagyottból jött hiba javított mondata, az integrátor, F241r); a tematikusé változatlan."""
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, UbsForras
+        from lapgen.megjelenites.md import elofordulas as md_e
         from lapgen.szamitas import elofordulas as sz_e
-        from lapgen.szoveg import MondatHiany
         sorok = [s for s in bemenet.b03_elofordulasok(self.b, MotivumId('MENNY-001')) if s.hordozo is not None]
         self.assertEqual(len(sorok), 3)
+        kapott = {}
         for s in sorok:
-            with self.assertRaisesRegex(MondatHiany, r'`e2\.ubs`'):
-                sz_e.ubs_cellak(self.b, (s,))
+            ((_s, cella),) = sz_e.ubs_cellak(self.b, (s,))
+            self.assertIs(cella.forras, UbsForras.NEM_ALKALMAZHATO)
+            kapott[s.hordozo] = self._s(md_e._ubs(self.ny, cella, SimpleNamespace(kapcsolat=s.hordozo)))
+        self.assertEqual(kapott, {HordozoFajta.HIVATKOZAS: 'Nem alkalmazható: hivatkozás-kapcsolat.',
+                                  HordozoFajta.IDEZET: 'Nem alkalmazható: idézet-kapcsolat.',
+                                  HordozoFajta.FORMULA: 'Nem alkalmazható: formula-kapcsolat.'})
+        for kapcsolat in (HordozoFajta.TEMATIKUS, None):
+            self.assertEqual(md_e._ubs(self.ny, cella, SimpleNamespace(kapcsolat=kapcsolat)),
+                             self.ny.s('e2.ubs.tematikus'))
 
 
 if __name__ == '__main__':

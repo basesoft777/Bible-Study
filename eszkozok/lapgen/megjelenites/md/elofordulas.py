@@ -154,9 +154,9 @@ def _dbh_ok(ny, ok):
     return ny.s(_DBH_OK_SABLON[ok.ok])
 
 
-def _ubs(ny, cella):
-    if cella.forras is UbsForras.NEM_ALKALMAZHATO:
-        return ny.s('e2.ubs.tematikus')
+def _ubs(ny, cella, sor):
+    if cella.forras is UbsForras.NEM_ALKALMAZHATO:   # a szó nélküli hordozó kapcsolatfajtája szerint (DT1028, F241r)
+        return ny.s(ny.kulcs('e2.ubs', _kapcsolat_kulcs(sor)))
     dbh = cella.forras is UbsForras.DBH
     if not cella.tokenek:
         return ny.s('e2.dbh.nincs_h_token' if dbh else 'e2.ubs.nincs_g_token')
@@ -209,7 +209,7 @@ def _tabla_sor(iro, ny, sor, szakasz, jegyzetszam):
         _cella(ny, ny.s('e2.pardes', szintek=tuple(ny.nev('pardes_szint', sz) for sz in sor.pardes_szintek))
                if sor.pardes_szintek else ny.s('jel.nincs')),
         _cella(ny, strong),
-        _cella(ny, _ubs(ny, sor.ubs)),
+        _cella(ny, _ubs(ny, sor.ubs, sor)),
         _cella(ny, ny.s('e2.megb_cella', megb=_nev_vagy_jel(ny, 'megbizhatosag', sor.megbizhatosag),
                         mod=_nev_vagy_jel(ny, 'azonositas_modja', sor.azonositas_modja)), *jel),
     ))
