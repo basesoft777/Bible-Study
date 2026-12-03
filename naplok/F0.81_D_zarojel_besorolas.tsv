@@ -19,7 +19,7 @@ BDB	H0153	2	forrasban_is	szakaszhatar
 BDB	H0166	2	forrasban_is	szakaszhatar		
 BDB	H0171	2	forrasban_is	szakaszhatar		
 BDB	H0174	3	forrasban_is	szakaszhatar		
-BDB	H0176	2	forrasban_is	szakaszhatar		
+BDB	H0176	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H0177	3	forrasban_is	szakaszhatar		
 BDB	H0191	2	forrasban_is	szakaszhatar		
 BDB	H0212	4	forrasban_is	szakaszhatar		
@@ -59,7 +59,7 @@ BDB	H0533	2	forrasban_is	szakaszhatar
 BDB	H0541	4	forrasban_is	szakaszhatar		
 BDB	H0541	6	forrasban_is	szakaszhatar		
 BDB	H0558	2	csak_forditasban	fordítási hiba	hianyzo_zaro	
-BDB	H0559	2	forrasban_is	szakaszhatar		
+BDB	H0559	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H0559	4	forrasban_is	fordítási hiba	vegyes	
 BDB	H0559	9	forrasban_is	szakaszhatar		
 BDB	H0561	2	forrasban_is	szakaszhatar		
@@ -67,7 +67,7 @@ BDB	H0574	3	forrasban_is	szakaszhatar
 BDB	H0582	3	forrasban_is	szakaszhatar		
 BDB	H0582	5	forrasban_is	szakaszhatar		
 BDB	H0585	2	forrasban_is	szakaszhatar		
-BDB	H0595	2	forrasban_is	szakaszhatar		
+BDB	H0595	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H0602	2	forrasban_is	szakaszhatar		
 BDB	H0605	3	forrasban_is	szakaszhatar		
 BDB	H0606	2	forrasban_is	szakaszhatar		
@@ -99,7 +99,7 @@ BDB	H0834	56	forrasban_is	szakaszhatar
 BDB	H0834	57	forrasban_is	szakaszhatar		
 BDB	H0854	16	forrasban_is	szakaszhatar		
 BDB	H0858	3	forrasban_is	szakaszhatar		
-BDB	H0859	2	forrasban_is	szakaszhatar		
+BDB	H0859	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H0873	2	forrasban_is	szakaszhatar		
 BDB	H0889	2	forrasban_is	szakaszhatar		
 BDB	H0902	2	forrasban_is	szakaszhatar		
@@ -155,8 +155,8 @@ BDB	H1931	25	forrasban_is	szakaszhatar
 BDB	H1934	5	forrasban_is	fordítási hiba	vegyes	
 BDB	H1949	4	forrasban_is	szakaszhatar		
 BDB	H1979	5	forrasban_is	szakaszhatar		
-BDB	H1980	14	forrasban_is	szakaszhatar		
-BDB	H1980	15	forrasban_is	szakaszhatar		
+BDB	H1980	14	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+BDB	H1980	15	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H1980	17	forrasban_is	szakaszhatar		
 BDB	H1980	32	forrasban_is	szakaszhatar		
 BDB	H1980	33	forrasban_is	szakaszhatar		
@@ -225,13 +225,13 @@ BDB	H2729	5	forrasban_is	szakaszhatar
 BDB	H2781	10	forrasban_is	szakaszhatar		
 BDB	H2813	4	forrasban_is	szakaszhatar		
 BDB	H2818	2	forrasban_is	szakaszhatar		
-BDB	H2896	14	forrasban_is	szakaszhatar		
-BDB	H2896	34	forrasban_is	szakaszhatar		
+BDB	H2896	14	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+BDB	H2896	34	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H2914	3	forrasban_is	szakaszhatar		
 BDB	H2921	3	forrasban_is	szakaszhatar		
 BDB	H2953	2	forrasban_is	szakaszhatar		
 BDB	H2991	2	forrasban_is	szakaszhatar		
-BDB	H3001	8	forrasban_is	szakaszhatar		
+BDB	H3001	8	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H3027	26	forrasban_is	szakaszhatar		
 BDB	H3027	31	forrasban_is	szakaszhatar		
 BDB	H3027	32	forrasban_is	szakaszhatar		
@@ -239,7 +239,7 @@ BDB	H3027	37	forrasban_is	szakaszhatar
 BDB	H3029	2	forrasban_is	szakaszhatar		
 BDB	H3034	2	forrasban_is	szakaszhatar		
 BDB	H3034	3	forrasban_is	szakaszhatar		
-BDB	H3045	14	forrasban_is	szakaszhatar		
+BDB	H3045	14	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H3045	34	forrasban_is	szakaszhatar		
 BDB	H3045	35	forrasban_is	szakaszhatar		
 BDB	H3048	7	forrasban_is	szakaszhatar		
@@ -293,11 +293,11 @@ BDB	H3320	8	forrasban_is	szakaszhatar
 BDB	H3320	9	forrasban_is	szakaszhatar		
 BDB	H3341	2	forrasban_is	szakaszhatar		
 BDB	H3366	8	forrasban_is	szakaszhatar		
-BDB	H3381	3	forrasban_is	szakaszhatar		
+BDB	H3381	3	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H3385	2	forrasban_is	szakaszhatar		
 BDB	H3388	2	forrasban_is	szakaszhatar		
 BDB	H3423	3	forrasban_is	szakaszhatar		
-BDB	H3423	6	forrasban_is	szakaszhatar		
+BDB	H3423	6	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H3423	7	forrasban_is	szakaszhatar		
 BDB	H3427	13	forrasban_is	szakaszhatar		
 BDB	H3431	5	forrasban_is	szakaszhatar		
@@ -375,7 +375,7 @@ BDB	H3905	5	forrasban_is	szakaszhatar
 BDB	H3915	5	forrasban_is	szakaszhatar		
 BDB	H3921	2	forrasban_is	szakaszhatar		
 BDB	H3939	2	forrasban_is	szakaszhatar		
-BDB	H3956	5	forrasban_is	szakaszhatar		
+BDB	H3956	5	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H3959	2	forrasban_is	szakaszhatar		
 BDB	H3967	7	forrasban_is	szakaszhatar		
 BDB	H3971	10	forrasban_is	szakaszhatar		
@@ -435,7 +435,7 @@ BDB	H4581	3	forrasban_is	szakaszhatar
 BDB	H4586	2	forrasban_is	szakaszhatar		
 BDB	H4599	2	forrasban_is	szakaszhatar		
 BDB	H4606	2	forrasban_is	szakaszhatar		
-BDB	H4616	14	forrasban_is	szakaszhatar		
+BDB	H4616	14	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H4639	7	forrasban_is	szakaszhatar		
 BDB	H4640	22	forrasban_is	szakaszhatar		
 BDB	H4658	6	forrasban_is	szakaszhatar		
@@ -470,7 +470,7 @@ BDB	H4984	43	csak_forditasban	szakaszhatar
 BDB	H4984	44	csak_forditasban	szakaszhatar		
 BDB	H4984	7	csak_forditasban	szakaszhatar		
 BDB	H4994	2	forrasban_is	fordítási hiba	vegyes	
-BDB	H4994	4	forrasban_is	szakaszhatar		
+BDB	H4994	4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H4997	2	forrasban_is	szakaszhatar		
 BDB	H5000	6	forrasban_is	szakaszhatar		
 BDB	H5008	3	forrasban_is	szakaszhatar		
@@ -504,7 +504,7 @@ BDB	H5136	3	forrasban_is	szakaszhatar
 BDB	H5142	4	forrasban_is	szakaszhatar		
 BDB	H5145	4	forrasban_is	szakaszhatar		
 BDB	H5158	3	forrasban_is	szakaszhatar		
-BDB	H5181	12	forrasban_is	szakaszhatar		
+BDB	H5181	12	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H5181	5	forrasban_is	szakaszhatar		
 BDB	H5181	6	forrasban_is	szakaszhatar		
 BDB	H5186	21	forrasban_is	szakaszhatar		
@@ -558,12 +558,12 @@ BDB	H5658	10	forrasban_is	szakaszhatar
 BDB	H5703	10	forrasban_is	szakaszhatar		
 BDB	H5703	7	forrasban_is	szakaszhatar		
 BDB	H5703	8	forrasban_is	szakaszhatar		
-BDB	H5704	11	forrasban_is	szakaszhatar		
+BDB	H5704	11	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H5706	2	forrasban_is	szakaszhatar		
 BDB	H5707	5	forrasban_is	szakaszhatar		
 BDB	H5709	2	forrasban_is	szakaszhatar		
 BDB	H5710	10	forrasban_is	szakaszhatar		
-BDB	H5710	2	forrasban_is	szakaszhatar		
+BDB	H5710	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H5710	9	forrasban_is	szakaszhatar		
 BDB	H5712	3	forrasban_is	szakaszhatar		
 BDB	H5716	3	csak_forditasban	szakaszhatar		
@@ -647,7 +647,7 @@ BDB	H6244	3	forrasban_is	szakaszhatar
 BDB	H6246	2	forrasban_is	szakaszhatar		
 BDB	H6252	2	forrasban_is	szakaszhatar		
 BDB	H6253	2	forrasban_is	szakaszhatar		
-BDB	H6258	19	forrasban_is	szakaszhatar		
+BDB	H6258	19	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H6305	10	csak_forditasban	szakaszhatar		
 BDB	H6305	9	csak_forditasban	szakaszhatar		
 BDB	H6310	25	forrasban_is	szakaszhatar		
@@ -658,7 +658,7 @@ BDB	H6361	2	forrasban_is	szakaszhatar
 BDB	H6364	2	forrasban_is	szakaszhatar		
 BDB	H6367	2	forrasban_is	szakaszhatar		
 BDB	H6371	2	forrasban_is	szakaszhatar		
-BDB	H6380	2	forrasban_is	szakaszhatar		
+BDB	H6380	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H6383	3	forrasban_is	szakaszhatar		
 BDB	H6403	10	forrasban_is	szakaszhatar		
 BDB	H6403	11	forrasban_is	szakaszhatar		
@@ -668,7 +668,7 @@ BDB	H6403	7	forrasban_is	szakaszhatar
 BDB	H6406	2	forrasban_is	szakaszhatar		
 BDB	H6428	2	forrasban_is	szakaszhatar		
 BDB	H6437	19	forrasban_is	szakaszhatar		
-BDB	H6437	6	forrasban_is	szakaszhatar		
+BDB	H6437	6	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H6486	4	forrasban_is	szakaszhatar		
 BDB	H6491	2	forrasban_is	szakaszhatar		
 BDB	H6498	2	forrasban_is	szakaszhatar		
@@ -717,7 +717,7 @@ BDB	H7126	22	forrasban_is	szakaszhatar
 BDB	H7129	2	forrasban_is	szakaszhatar		
 BDB	H7130	15	forrasban_is	szakaszhatar		
 BDB	H7130	9	forrasban_is	szakaszhatar		
-BDB	H7136	2	forrasban_is	szakaszhatar		
+BDB	H7136	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7167	4	forrasban_is	szakaszhatar		
 BDB	H7182	2	forrasban_is	szakaszhatar		
 BDB	H7187	2	forrasban_is	szakaszhatar		
@@ -765,7 +765,7 @@ BDB	H7554	4	forrasban_is	szakaszhatar
 BDB	H7592	8	forrasban_is	szakaszhatar		
 BDB	H7604	2	forrasban_is	szakaszhatar		
 BDB	H7616	2	forrasban_is	szakaszhatar		
-BDB	H7621	4	forrasban_is	szakaszhatar		
+BDB	H7621	4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7621	6	forrasban_is	szakaszhatar		
 BDB	H7622	3	forrasban_is	szakaszhatar		
 BDB	H7623	5	forrasban_is	szakaszhatar		
@@ -776,12 +776,12 @@ BDB	H7628	5	forrasban_is	szakaszhatar
 BDB	H7628	8	forrasban_is	szakaszhatar		
 BDB	H7633	4	forrasban_is	szakaszhatar		
 BDB	H7635	2	forrasban_is	szakaszhatar		
-BDB	H7650	11	forrasban_is	szakaszhatar		
-BDB	H7650	5	forrasban_is	szakaszhatar		
+BDB	H7650	11	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+BDB	H7650	5	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7650	8	forrasban_is	szakaszhatar		
 BDB	H7651	3	forrasban_is	szakaszhatar		
 BDB	H7657	13	forrasban_is	szakaszhatar		
-BDB	H7665	3	forrasban_is	szakaszhatar		
+BDB	H7665	3	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7680	2	forrasban_is	szakaszhatar		
 BDB	H7684	2	forrasban_is	szakaszhatar		
 BDB	H7688	2	forrasban_is	szakaszhatar		
@@ -802,9 +802,9 @@ BDB	H7725	45	csak_forditasban	szakaszhatar
 BDB	H7725	46	csak_forditasban	szakaszhatar		
 BDB	H7725	65	csak_forditasban	szakaszhatar		
 BDB	H7725	66	csak_forditasban	szakaszhatar		
-BDB	H7743	2	forrasban_is	szakaszhatar		
+BDB	H7743	2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7760	2	forrasban_is	szakaszhatar		
-BDB	H7760	3	forrasban_is	szakaszhatar		
+BDB	H7760	3	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H7760	30	forrasban_is	fordítási hiba	vegyes	
 BDB	H7760	31	forrasban_is	fordítási hiba	vegyes	
 BDB	H7760	39	forrasban_is	szakaszhatar		
@@ -887,7 +887,7 @@ BDB	H9000	7	forrasban_is	szakaszhatar
 BDB	H9004	6	forrasban_is	fordítási hiba	vegyes	
 BDB	H9005	15	forrasban_is	szakaszhatar		
 BDB	H9005	2	forrasban_is	fordítási hiba	folos_nyito	
-BDB	H9005	22	forrasban_is	szakaszhatar		
+BDB	H9005	22	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 BDB	H9005	3	forrasban_is	fordítási hiba	vegyes	
 BDB	H9005	35	forrasban_is	szakaszhatar		
 BDB	H9005	8	forrasban_is	szakaszhatar		
@@ -1018,9 +1018,9 @@ Thayer	G0757	sz11	forrasban_is	szakaszhatar
 Thayer	G0799	sz2	forrasban_is	szakaszhatar		
 Thayer	G0810	sz2	forrasban_is	szakaszhatar		
 Thayer	G0821	sz2	forrasban_is	szakaszhatar		
-Thayer	G0841	sz2	forrasban_is	szakaszhatar		
+Thayer	G0841	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G0842	sz2	forrasban_is	szakaszhatar		
-Thayer	G0846	sz23	forrasban_is	szakaszhatar		
+Thayer	G0846	sz23	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G0889	sz2	forrasban_is	szakaszhatar		
 Thayer	G0897	sz2	csak_forditasban	fordítási hiba	folos_zaro	
 Thayer	G0898	sz2	forrasban_is	szakaszhatar		
@@ -1043,7 +1043,7 @@ Thayer	G1089	sz4	forrasban_is	szakaszhatar
 Thayer	G1096	sz15	forrasban_is	szakaszhatar		
 Thayer	G1096	sz6	forrasban_is	szakaszhatar		
 Thayer	G1097	sz10	forrasban_is	szakaszhatar		
-Thayer	G1100	sz4	forrasban_is	szakaszhatar		
+Thayer	G1100	sz4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G1103	sz2	forrasban_is	szakaszhatar		
 Thayer	G1115	sz2	forrasban_is	szakaszhatar		
 Thayer	G1122	sz3	forrasban_is	szakaszhatar		
@@ -1076,7 +1076,7 @@ Thayer	G1357	sz2	forrasban_is	szakaszhatar
 Thayer	G1362	sz2	forrasban_is	szakaszhatar		
 Thayer	G1363	sz2	forrasban_is	szakaszhatar		
 Thayer	G1364	sz2	forrasban_is	szakaszhatar		
-Thayer	G1377	sz7	forrasban_is	szakaszhatar		
+Thayer	G1377	sz7	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G1382	sz5	forrasban_is	szakaszhatar		
 Thayer	G1383	sz2	forrasban_is	szakaszhatar		
 Thayer	G1391	sz2	forrasban_is	szakaszhatar		
@@ -1134,7 +1134,7 @@ Thayer	G1598	sz2	forrasban_is	szakaszhatar
 Thayer	G1614	sz2	forrasban_is	szakaszhatar		
 Thayer	G1622	sz4	forrasban_is	szakaszhatar		
 Thayer	G1651	sz6	forrasban_is	szakaszhatar		
-Thayer	G1654	sz4	forrasban_is	szakaszhatar		
+Thayer	G1654	sz4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G1680	sz4	forrasban_is	szakaszhatar		
 Thayer	G1682	sz2	forrasban_is	szakaszhatar		
 Thayer	G1683	sz2	forrasban_is	szakaszhatar		
@@ -1183,7 +1183,7 @@ Thayer	G2168	sz4	forrasban_is	szakaszhatar
 Thayer	G2171	sz2	forrasban_is	szakaszhatar		
 Thayer	G2184	sz4	forrasban_is	szakaszhatar		
 Thayer	G2192	sz28	csak_forditasban	fordítási hiba	folos_zaro	
-Thayer	G2198	sz2	forrasban_is	szakaszhatar		
+Thayer	G2198	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G2200	sz2	forrasban_is	szakaszhatar		
 Thayer	G2205	sz2	forrasban_is	szakaszhatar		
 Thayer	G2205	sz4	forrasban_is	szakaszhatar		
@@ -1208,7 +1208,7 @@ Thayer	G2499	sz2	forrasban_is	szakaszhatar
 Thayer	G2511	sz2	forrasban_is	szakaszhatar		
 Thayer	G2530	sz3	forrasban_is	szakaszhatar		
 Thayer	G2532	sz12	forrasban_is	szakaszhatar		
-Thayer	G2553	sz2	forrasban_is	szakaszhatar		
+Thayer	G2553	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G2618	sz2	forrasban_is	szakaszhatar		
 Thayer	G2621	sz4	forrasban_is	szakaszhatar		
 Thayer	G2627	sz2	forrasban_is	szakaszhatar		
@@ -1223,7 +1223,7 @@ Thayer	G2773	sz2	forrasban_is	szakaszhatar
 Thayer	G2795	sz4	forrasban_is	szakaszhatar		
 Thayer	G2816	sz4	forrasban_is	szakaszhatar		
 Thayer	G2828	sz2	forrasban_is	szakaszhatar		
-Thayer	G2889	sz5	forrasban_is	szakaszhatar		
+Thayer	G2889	sz5	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G2896	sz2	forrasban_is	szakaszhatar		
 Thayer	G2909	sz2	forrasban_is	szakaszhatar		
 Thayer	G2917	sz4	forrasban_is	szakaszhatar		
@@ -1241,7 +1241,7 @@ Thayer	G3173	sz4	forrasban_is	szakaszhatar
 Thayer	G3173	sz7	forrasban_is	szakaszhatar		
 Thayer	G3179	sz2	forrasban_is	szakaszhatar		
 Thayer	G3303	sz6	forrasban_is	szakaszhatar		
-Thayer	G3306	sz9	forrasban_is	szakaszhatar		
+Thayer	G3306	sz9	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G3313	sz2	forrasban_is	szakaszhatar		
 Thayer	G3319	sz2	forrasban_is	szakaszhatar		
 Thayer	G3319	sz6	forrasban_is	szakaszhatar		
@@ -1278,7 +1278,7 @@ Thayer	G3807	sz2	forrasban_is	szakaszhatar
 Thayer	G3809	sz6	forrasban_is	szakaszhatar		
 Thayer	G3810	sz3	forrasban_is	szakaszhatar		
 Thayer	G3824	sz2	forrasban_is	szakaszhatar		
-Thayer	G3842	sz2	forrasban_is	szakaszhatar		
+Thayer	G3842	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G3845	sz2	forrasban_is	szakaszhatar		
 Thayer	G3846	sz5	forrasban_is	szakaszhatar		
 Thayer	G3854	sz2	forrasban_is	szakaszhatar		
@@ -1289,17 +1289,17 @@ Thayer	G3875	sz3	forrasban_is	szakaszhatar
 Thayer	G3878	sz4	forrasban_is	szakaszhatar		
 Thayer	G3887	sz2	forrasban_is	szakaszhatar		
 Thayer	G3952	sz4	forrasban_is	szakaszhatar		
-Thayer	G3956	sz13	forrasban_is	szakaszhatar		
+Thayer	G3956	sz13	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G3961	sz5	forrasban_is	szakaszhatar		
 Thayer	G3963	sz2	csak_forditasban	fordítási hiba	hianyzo_nyito	
 Thayer	G3974	sz2	forrasban_is	szakaszhatar		
 Thayer	G4012	sz14	forrasban_is	szakaszhatar		
 Thayer	G4019	sz2	forrasban_is	szakaszhatar		
 Thayer	G4026	sz4	forrasban_is	szakaszhatar		
-Thayer	G4032	sz2	forrasban_is	szakaszhatar		
-Thayer	G4043	sz3	forrasban_is	szakaszhatar		
+Thayer	G4032	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+Thayer	G4043	sz3	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4064	sz2	forrasban_is	szakaszhatar		
-Thayer	G4098	sz7	forrasban_is	szakaszhatar		
+Thayer	G4098	sz7	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4105	sz3	forrasban_is	szakaszhatar		
 Thayer	G4131	sz2	forrasban_is	szakaszhatar		
 Thayer	G4133	sz3	forrasban_is	szakaszhatar		
@@ -1314,7 +1314,7 @@ Thayer	G4241	sz4	forrasban_is	szakaszhatar
 Thayer	G4258	sz2	forrasban_is	szakaszhatar		
 Thayer	G4270	sz4	forrasban_is	szakaszhatar		
 Thayer	G4302	sz2	forrasban_is	szakaszhatar		
-Thayer	G4314	sz5	forrasban_is	szakaszhatar		
+Thayer	G4314	sz5	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4314	sz7	forrasban_is	szakaszhatar		
 Thayer	G4320	sz2	forrasban_is	szakaszhatar		
 Thayer	G4327	sz4	forrasban_is	szakaszhatar		
@@ -1325,12 +1325,12 @@ Thayer	G4360	sz2	forrasban_is	szakaszhatar
 Thayer	G4376	sz2	forrasban_is	szakaszhatar		
 Thayer	G4377	sz3	forrasban_is	szakaszhatar		
 Thayer	G4395	sz2	forrasban_is	szakaszhatar		
-Thayer	G4404	sz2	forrasban_is	szakaszhatar		
-Thayer	G4405	sz4	forrasban_is	szakaszhatar		
-Thayer	G4406	sz4	forrasban_is	szakaszhatar		
-Thayer	G4407	sz2	forrasban_is	szakaszhatar		
+Thayer	G4404	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+Thayer	G4405	sz4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+Thayer	G4406	sz4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
+Thayer	G4407	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4413	sz5	forrasban_is	szakaszhatar		
-Thayer	G4416	sz4	forrasban_is	szakaszhatar		
+Thayer	G4416	sz4	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4433	sz2	forrasban_is	szakaszhatar		
 Thayer	G4470	sz2	forrasban_is	szakaszhatar		
 Thayer	G4471	sz2	forrasban_is	szakaszhatar		
@@ -1347,7 +1347,7 @@ Thayer	G4590	sz2	forrasban_is	szakaszhatar
 Thayer	G4608	sz2	forrasban_is	szakaszhatar		
 Thayer	G4613	sz7	forrasban_is	szakaszhatar		
 Thayer	G4616	sz2	forrasban_is	szakaszhatar		
-Thayer	G4622	sz2	forrasban_is	szakaszhatar		
+Thayer	G4622	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4624	sz2	forrasban_is	szakaszhatar		
 Thayer	G4632	sz4	forrasban_is	szakaszhatar		
 Thayer	G4642	sz2	forrasban_is	szakaszhatar		
@@ -1388,7 +1388,7 @@ Thayer	G4931	sz2	forrasban_is	szakaszhatar
 Thayer	G4931	sz6	forrasban_is	szakaszhatar		
 Thayer	G4937	sz2	forrasban_is	szakaszhatar		
 Thayer	G4938	sz2	forrasban_is	szakaszhatar		
-Thayer	G4956	sz2	forrasban_is	szakaszhatar		
+Thayer	G4956	sz2	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G4972	sz4	forrasban_is	szakaszhatar		
 Thayer	G4975	sz2	forrasban_is	szakaszhatar		
 Thayer	G4977	sz2	forrasban_is	szakaszhatar		
@@ -1402,7 +1402,7 @@ Thayer	G5053	sz2	forrasban_is	szakaszhatar
 Thayer	G5063	sz2	forrasban_is	szakaszhatar		
 Thayer	G5064	sz4	forrasban_is	szakaszhatar		
 Thayer	G5101	sz11	forrasban_is	szakaszhatar		
-Thayer	G5132	sz5	forrasban_is	szakaszhatar		
+Thayer	G5132	sz5	forrasban_is	eltero_a_forrastol	angol_is_paratlan	
 Thayer	G5165	sz2	forrasban_is	szakaszhatar		
 Thayer	G5187	sz3	forrasban_is	szakaszhatar		
 Thayer	G5206	sz2	forrasban_is	szakaszhatar		
