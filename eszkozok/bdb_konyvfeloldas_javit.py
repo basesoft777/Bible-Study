@@ -105,6 +105,10 @@ CSERE = [
      'TAHOT: H6262 a 2Krón 11:20-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
     ('H8070', '22Chr 17:8', '2 2Chr 17:8', [],
      'TAHOT: H8070 a 2Krón 17:8-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    # F0.81 N256 (az ellenőri ELTÉRÉS): a vers számjegye a következő hivatkozás könyvjeléhez tapadt („8:1, 32Chronicles 5:2” = „8:1, 3 2Chronicles 5:2”)
+    ('H2205', '1Kin 8:1, 32Chronicles 5:2, 4', '1Kin 8:1, 3 2Chronicles 5:2, 4',
+     [('1Kir 8:1, 32Chronicles 5:2, 4', '1Kir 8:1, 3 2Chronicles 5:2, 4')],
+     'TAHOT: H2205 az 1Kir 8:3-ban, a 2Krón 5:2-ben és 5:4-ben áll; a 3. vers száma a 2Chronicles könyvnevéhez tapadt (N256)'),
 ]
 
 # A minta nem hiba-előfordulásai: (Strong, fejezet:vers) → indok
