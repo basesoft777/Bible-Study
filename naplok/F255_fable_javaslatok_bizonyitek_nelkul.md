@@ -1,8 +1,8 @@
 # F255 — a hat Fable-válasz javaslatai: a bizonyíték nélküli és a bizonytalan sorok
 
-*2026-12-03, F255 (claude/javaslat-or-fc549a). Állapotuk a Fable-válaszok javaslattáblájában `N270 (<azonosító>)`; a döntés soronként a szerkesztőé vagy az integrátoré, a fiókműveletek (K11–K13, I7, K8) a szerkesztőéi. Három csak olvasó Explore-alágens gyűjtötte; a bizonyítékot az origin/main 65f4080f-en nézték (DONTESEK, IRANY, FELADATOK, briefek, NYITOTT, otlettar, git log). A bizonyítékos sorokat még nem szúrtam ki egyenként.*
+*2026-12-03, F255 (claude/javaslat-or-fc549a). Három csak olvasó Explore-alágens gyűjtötte; a bizonyítékot az origin/main 65f4080f-en nézték (DONTESEK, IRANY, FELADATOK, briefek, NYITOTT, otlettar, git log). A bizonyítékos sorokat még nem szúrtam ki egyenként.*
 
-**Számok:** 94 különálló javaslat (az első számolás 93-at adott; a GENERATOR_KAPUK táblája 18 sort tartalmaz, nem 17-et). 48 kapott bizonyítékos állapotot (feladat, DT/D, N, lezárva commit-tal, elvetve). **27 sornak nincs bizonyítéka** (ebből egy részben fedett; a 26. pont két sor), **19 bizonytalan.** A 27 a megállási küszöb (20) fölött van.
+**Számok:** 93 különálló javaslat. 47 kapott bizonyítékos állapotot (feladat, DT/D, N, lezárva commit-tal, elvetve). **27 sornak nincs bizonyítéka** (ebből egy részben fedett; a 26. pont két sor), **19 bizonytalan.** A 27 a megállási küszöb (20) fölött van.
 
 Jelölés: S = STATIKUS_OLVASO, G = GENERATOR_KAPUK, L = LASSITOK, I = INTEGRATOR_VALTOZASOK, O = OLVASO_UJRAVIZSGALAT, K = KET_GEP.
 
@@ -34,9 +34,6 @@ Jelölés: S = STATIKUS_OLVASO, G = GENERATOR_KAPUK, L = LASSITOK, I = INTEGRATO
 25. K11: a VPS függő újraindítását két session közé kell időzíteni.
 26. K12–K13 (két sor): a webkonzol mint visszaút, egyszer kipróbálva; a gh token egy repóra szűkítve, lejárattal, `chmod 600`-zal (fiókművelet: a szerkesztőé).
 
-## Részben kész, a maradék nyitott
-- K14: a Python-eltérés bájtos összevetése a helyi géppel, és hogy a generált lap egy kijelölt gépről jöjjön; csak a két VPS-Python-verzió van összevetve (3a21e101, PR #992).
-
 ## Bizonytalan (19)
 - S3: a szóra koppintás statikus töredéke vagy élő útja; a DT1007 a panelt a kliensbe teszi, a töredék sorsa nyitott.
 - S7: teljes újraépítés új könyvtárba, atomi cserével; a DT1007 „építéskulcs”-a csak részben fedi.
@@ -49,7 +46,7 @@ Jelölés: S = STATIKUS_OLVASO, G = GENERATOR_KAPUK, L = LASSITOK, I = INTEGRATO
 - L1: az F251 PR-ok a Z13 mögé: a sorrend egyezik, döntés nincs.
 - L5: a 250 ezres hook-üzenet ne hívjon cserére: a DT1020 elfogadta, az F252 nem hozta át, a DT1023 név szerint nem halasztja (csak a #980-ban van meg).
 - I5: melyik ágon készül az 1.1-es kézirat.
-- I6: a kézirat két „1.1”-e egy definícióra (a konvenció-döntés helyőrzője csak a johd-validacio ágon áll).
+- I6: a kézirat két „1.1”-e egy definícióra (a DT-F175vr csak a johd-validacio ágon).
 - I13: PreToolUse-hook a `git push`-ra (csak a DT1004 általános szüneteltetése vonatkozhat rá).
 - I15: az N258 gazdája és helye a sorrendben (az N258 él, de gazda nélkül).
 - O3: közös építéskulcs a lapban, a manifestben és a service workerben (csak a felülvizsgálat vette át).
