@@ -82,9 +82,9 @@ class TestElutasitasOka(unittest.TestCase):
                          'passzív szerkezet vagy megnevezés (negatív kritérium)')
         with self.assertRaises(SZKZ.BeNemSorolhato):
             SZKZ.elutasitas_oka('semmi ilyen', minta)
-        # F123.EGYEB: a DT478 JHVH-elhatárolás saját kategóriát kap
-        self.assertEqual(SZKZ.elutasitas_oka('DT478 (a felhasználó): a besém után nem a JHVH (H3068) szó áll', minta),
-                         'nem JHVH áll a név után')
+        # F123.EGYEB: a DT478 elhatárolás saját kategóriát kap (a minta és a címke szövege az F194.1 óta: „nem az Úr neve”)
+        self.assertEqual(SZKZ.elutasitas_oka('DT478 (a felhasználó): a besém után nem az Úr neve áll', minta),
+                         'nem az Úr neve áll a név után')
         # ELLENOR_ISTENTISZT_OLVASOI 1.: a jogi fellebbezés a negatív kritérium „passzív/megnevezés jellegű vagy jogi
         # használat” szövege előtt illeszkedik
         self.assertEqual(SZKZ.elutasitas_oka('K3_jogi: fellebbez; negatív kritérium: passzív/megnevezés jellegű vagy '
@@ -269,7 +269,7 @@ class TestOlvasoiIndok(unittest.TestCase):
 
     def test_blokk_torzs_nyers_indoklas_labjegyzetben(self):
         sorok = [{'igehely': 'Zak 13:9', 'dontes': 'elutasítva', 'forras_kereses': 'scan H7121',
-                  'indoklas': 'DT478 (a felhasználó): nem a JHVH (H3068) szó áll, névmási rag áll | scope=manual | forras=x | ts=2026-11-01'}]
+                  'indoklas': 'DT478 (a felhasználó): nem az Úr neve áll, névmási rag áll | scope=manual | forras=x | ts=2026-11-01'}]
         ki, labj, _ossz = SZKZ.blokk_torzs(sorok, 'ISTENTISZT-001')
         tabla = chr(10).join(ki)
         self.assertNotIn('DT478', tabla)
