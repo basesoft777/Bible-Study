@@ -419,7 +419,10 @@ jobs:
           # F0.82: a kontextus-kapu kuszobei (250 ezer figyelmeztet, 300 ezer a csere)
           python eszkozok/teszt_kontextus_figyelo.py
           K19=$?
-          if [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # F253: az akadaly-szemle gepi jelentese (gh es naplo kezzel adott adattal)
+          python eszkozok/teszt_akadaly_szemle.py
+          K20=$?
+          if [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
