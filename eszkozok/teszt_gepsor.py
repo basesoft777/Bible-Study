@@ -517,7 +517,7 @@ class GepsorTeszt(unittest.TestCase):
         self.assertEqual(gepsor.varakozok(sor[1:], 3), set())
 
     def test_holtpont_nincs_regi_es_uj_vegyesen(self):
-        """Véletlen érkezések és befejezések régi (csak az első jegyre váró), új rendes és új kizárólagos jegyekkel: minden állapotban
+        """Modell-szimuláció (a valódi `akadalyok`-kal, fájlrendszer és hátsó jegy nélkül; azokat a fenti tesztek fedik). Véletlen érkezések és befejezések régi (csak az első jegyre váró), új rendes és új kizárólagos jegyekkel: minden állapotban
         indulhat valaki (a sor elején álló mindig), soha nem fut több a helyeknél, és két kizárólagos (régi is) nem fut egyszerre."""
         rnd = random.Random(254)
         for helyek in (1, 2, 3, 5):
@@ -546,7 +546,7 @@ class GepsorTeszt(unittest.TestCase):
                         if indul:
                             futok.append(n)
                     fut_tipusok = {n: t for n, _a, t in sor if n in futok}
-                    self.assertLessEqual(len(futok), max(helyek, 1) if all(t != 'regi' for t in fut_tipusok.values()) else helyek)
+                    self.assertLessEqual(len(futok), helyek)
                     self.assertLessEqual(sum(1 for t in fut_tipusok.values() if t != 'rendes'), 1, fut_tipusok)
                     if sor:
                         self.assertIn(sor[0][0], futok)                      # a sor eleje mindig fut: nincs holtpont
@@ -588,6 +588,28 @@ class GepsorTeszt(unittest.TestCase):
             self.assertEqual(gepsor.main(['allapot']), 0)
         finally:
             os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+
+    def test_kizarolagos_rendes_jegy_alatt_figyelmeztet(self):
+        """Újrabelépés: a külső rendes jegy alatt a belső kizárólagos `Sor` inaktív, de FIGYELEM-sort ír (F254)."""
+        kulso = self._beall(helyek=3)
+        os.environ[gepsor.TARTVA_VALTOZO] = kulso.jegy
+        belso = self._sor(kizarolagos=True)
+        self.assertFalse(belso.aktiv)
+        self.assertTrue(any('FIGYELEM' in u and 'kizárólagos futás rendes jegy alatt' in u for u in self.uzenetek), self.uzenetek)
+        os.environ.pop(gepsor.TARTVA_VALTOZO)
+        self.uzenetek.clear()
+        kulso_k = self._beall(helyek=3, kizarolagos=True)
+        os.environ[gepsor.TARTVA_VALTOZO] = kulso_k.jegy
+        self._sor(kizarolagos=True)
+        self.assertEqual(self.uzenetek, [])
+
+    def test_hatul_akadaly_es_indul_ugyanazt_a_feltetelt_nezi(self):
+        """Régi kódú jegy a 2. helyen, 3 hely: a hátsó jegy nem indul (nem ír és nevez vissza 2 mp-enként)."""
+        a = self._jegy('00000000000000000002_4242_aa.jegy', kizarolagos=False)
+        self._jegy('00000000000000000003_4243_bb.jegy')   # régi kódú: nincs `kizarolagos`
+        h = self._beall(helyek=3, hatul=True, folyamat_fn=lambda pid: (True, 1))
+        self.assertNotEqual(h.elottem(), [])
+        self.assertIn(a, gepsor.jegyek(self.kv))
 
     def test_allapot_kiirja_a_helyeket_es_a_varakozot(self):
         self._jegy('00000000000000000001_4242_aa.jegy', kizarolagos=True)

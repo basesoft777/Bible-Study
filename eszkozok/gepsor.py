@@ -27,7 +27,10 @@ Működés:
     melletti `gepsor.json` (`~/.pardes/gepsor.json`: `{"helyek": 3}`). Alapérték és hibás érték: 1 (a helyi gépen semmi nem változik).
   * A sorrend a fájlnév (az érkezés ideje). Az fut, akinek az előtte álló (élő) jegyeinek száma kisebb, mint a helyek száma, és ha ő
     kizárólagos, előtte nem áll kizárólagos jegy; a többi 2 mp-enként újranéz, és kiírja, hányadik, és ki van előtte. A jegyek csak
-    elfogynak a sor elejéről, így a futók mindig az első `helyek` jegy közül kerülnek ki, és két kizárólagos nem fut egyszerre.
+    elfogynak a sor elejéről (új jegy a futók elé csak a hátsó jegy indulásakor kerülhet, azt az újranézés védi; a belépés
+    nanoszekundumos versenyablaka, a jegy nevének és megjelenésének sorrendje, a régi kódban is megvolt), így a futók az első
+    `helyek` jegy közül kerülnek ki, és két kizárólagos nem fut egyszerre. Kizárólagos futás rendes jegy alatt (újrabelépés,
+    `PARDES_SOR_TARTVA`) nincs védve: a belső `Sor` FIGYELEM-sort ír; a lapgent futtató kézi hívás `--kizarolagos`.
     A `kizarolagos` mező nélküli (régi kódú) jegy kizárólagosnak számít (az óvatosabb irány). A régi kód csak az első jegyre
     vár, ezért óvatosabb az újnál: nála nem alakul ki holtpont (a sorrend szigorúan érkezési).
   * Halott jegy: ugyanazon a gépen és platformon a jegy pid-je már nem él, vagy él, de más folyamat (a pid újrahasznosult:
@@ -336,7 +339,7 @@ def varakozok(sor, helyek):
 
 
 class Sor(object):
-    """Context manager: beáll a gép közös sorába, és akkor tér vissza, ha ő a sor eleje. Kilépéskor törli a saját jegyét.
+    """Context manager: beáll a gép közös sorába, és akkor tér vissza, ha neki szabad helye van (helyek száma, kizárólagosság). Kilépéskor törli a saját jegyét.
     `konyvtar`, `kiir`, `alvas`, `folyamat_fn`, `varakozas` a tesztekhez cserélhető."""
 
     def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False,
@@ -351,6 +354,12 @@ class Sor(object):
         self.folyamat_fn = folyamat_fn
         self.varakozas = varakozas
         self.aktiv = not os.environ.get('GITHUB_ACTIONS') and not os.environ.get(TARTVA_VALTOZO)
+        if self.kizarolagos and os.environ.get(TARTVA_VALTOZO) and not os.environ.get('GITHUB_ACTIONS'):
+            # újrabelépés: a külső jegy dönti el, kizárólagos-e; ha nem az, a belső kizárólagos futás nincs védve (F254)
+            kulso = jegy_olvas(self.konyvtar, os.environ[TARTVA_VALTOZO])
+            if isinstance(kulso, dict) and kulso.get('kizarolagos') is False:
+                self.kiir('[sor] FIGYELEM: kizárólagos futás rendes jegy alatt (újrabelépés): a külső jegy nem kizárólagos, így a '
+                          'gépen más lapgen-osztályú futás is mehet; indítsd `gepsor.py futtat --kizarolagos`-szal: %s' % leiras)
         if self.aktiv and os.environ.get(ZAR_TARTVA_VALTOZO):
             self.aktiv = False
             self.kiir('[sor] nem áll sorba: a helyi ellenőrzés-zár alatt fut (holtpont-védelem): %s' % leiras)
@@ -417,8 +426,9 @@ class Sor(object):
         korabbi_hatso = self._elo([n for n in jegyek(self.konyvtar, HATUL_UTOTAG) if _tozs(n) < sajat])
         if korabbi_hatso:
             return rendes + korabbi_hatso
-        if len(rendes) >= self.helyek or varakozok(rendes, self.helyek) or \
-                (self.kizarolagos and any(_kizarolagos(adat) for _, adat in rendes)):
+        # ugyanaz a feltétel, mint a `_hatul_indul` újranézésénél: a rendes jegyek a saját (átnevezett) jegyemmel kiegészítve
+        mind = sorted(rendes + [(sajat + JEGY_UTOTAG, {'kizarolagos': self.kizarolagos})])
+        if len(mind) > self.helyek or varakozok(mind, self.helyek):
             return rendes
         return []
 
