@@ -101,7 +101,7 @@ konyvek = b63_konyvek(b)
 olvasoi = olvasoi_be.b76_olvasoi_indoklasok(b, m)
 tabla = dontes_be.jeloltnaplo_tabla(b, tovabbi=('dontes_ref',))
 idx = {o: tabla.oszlop(o) for o in dontes_be._JELOLT_OSZLOPOK + ('dontes_ref',)}
-for n, sor in enumerate(tabla.sorok, 2):
+for n, sor in enumerate(tabla.sorok, 3):   # a fájl 1. sora megjegyzés, a 2. a fejléc
     if sor[idx['id']] != m.kod or sor[idx['jelolt_tipus']] != V._ELOFORDULAS_JELOLT:
         continue
     if Dontes(sor[idx['dontes']]) not in (Dontes.ELUTASITVA, Dontes.NYITVA):

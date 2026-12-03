@@ -103,13 +103,13 @@ A (B)-t javaslom: a próbalap célja a generátor ítélete, és ma a leletek na
 
 | # | bemenet | hely (sor) | alakfajta | hibaszöveg (rövidítve) |
 |---|---|---|---|---|
-| 1 | B04 | `adat/jeloltek.tsv:17`, Fil 1:27 | régi migrációs forrásleírás, keresési fajta nélkül | a jelölés forrása nincs leképezve a 3. szakasz táblájára: `döntési fájl 8. szakasz (migrálva F1.6-ban)` |
-| 2 | B04 | `adat/jeloltek.tsv:619`, Luk 9:55-56 | ismeretlen jelölésfajta: rokon szópár ±1 versen belül | … nincs leképezve …: `rokon (G4151\|G4152) × (G5590\|G5591) ±1 vers` |
-| 3 | B04 | `:620`, ApCsel 4:31-32 | ua. | ua. |
-| 4 | B04 | `:621`, ApCsel 20:23-24 | ua. | ua. |
-| 5 | B04 | `:624`, 2Kor 1:22-23 | ua. | ua. |
-| 6 | B04 | `:625`, 1Pét 3:19-20 | ua. | ua. |
-| 7 | B04 | `:627`, Júd 1:19-20 | ua. | ua. |
+| 1 | B04 | `adat/jeloltek.tsv:18`, Fil 1:27 | régi migrációs forrásleírás, keresési fajta nélkül | a jelölés forrása nincs leképezve a 3. szakasz táblájára: `döntési fájl 8. szakasz (migrálva F1.6-ban)` |
+| 2 | B04 | `adat/jeloltek.tsv:620`, Luk 9:55-56 | ismeretlen jelölésfajta: rokon szópár ±1 versen belül | … nincs leképezve …: `rokon (G4151\|G4152) × (G5590\|G5591) ±1 vers` |
+| 3 | B04 | `:621`, ApCsel 4:31-32 | ua. | ua. |
+| 4 | B04 | `:622`, ApCsel 20:23-24 | ua. | ua. |
+| 5 | B04 | `:625`, 2Kor 1:22-23 | ua. | ua. |
+| 6 | B04 | `:626`, 1Pét 3:19-20 | ua. | ua. |
+| 7 | B04 | `:628`, Júd 1:19-20 | ua. | ua. |
 | 8 | B47 | `miert_fontos` rés, 13. sor | kézi forrássor jegyzéken kívüli fájllal, névtábla-sor nélkül | `'LXX_OS/genesis.tsv'` nem egyértelmű jegyzékbeli bemenet (0 találat), és nincs `kezi_forrasfajl` névtábla-sora |
 | 9 | B47 | `miert_fontos` rés, 25. sor | ua. | `'LXX_OS/job-lxx.tsv'` … (0 találat) … |
 | 10 | B47 | `ertelmezes` rés, 13. sor | ua. | `'LXX_OS/genesis.tsv'` … (0 találat) … |
@@ -128,3 +128,34 @@ A (B)-t javaslom: a próbalap célja a generátor ítélete, és ma a leletek na
 - (A) **A próbalap eredménye ez a táblázat:** a generátor a bemenet-rétegen nem megy át; a 10 sor gyökerenként F241-tétel lesz. A javítás után a próbalapot új, befagyasztott motívumon kell megismételni, ha a „javítás nélkül” mérce tartja magát.
 - (B) **Folytatás egy repón kívüli próba-gyökérben:** a 10 sort ideiglenesen kihagyva a generátor renderel, és a megjelenítés kapuinak leletei is látszanak. Ez lapgen-futás, ezért a gép sorában, `--kizarolagos`-szal megy. A repóban semmi nem változik.
 Javaslatom a (B), egyszer, mert a megjelenítési réteg ítélete nélkül a próbalap csak a bemenet-réteget méri.
+
+## A (B) próba: renderelés a 10 sor nélkül (gazda 16, 2026-12-03; döntés: local_019b5cb6, „(B), egyszer”)
+
+**Mért lelet:** a renderelés a 10 sor kihagyása után sem fut végig. A B04 eddig két további bemenet-hibát takart el, és ezek kódváltozás vagy a 10 soron túli kihagyás nélkül nem kerülhetők meg, ezért a döntés szerint itt megálltam. Megjelenítési kapu (nyersjel, ismétlés, alak, `olvasoi_kapu.py`, `visszaeses_kapu.py`) nem futott: 0 kapu, 0 lelet. Renderelés (`general.py`) nem indult.
+
+- **Próba-gyökér:** repón kívüli, levált worktree a `ef091b25`-ről, a scratchpadben. A repóban semmi nem változott.
+- **A kihagyott 10 sor** (a felmérés táblázatának sorszámai javítva: a `jeloltek.tsv` első sora megjegyzés, a második a fejléc, ezért a felmérés eggyel kisebb számot írt; a próba javítva):
+
+  | bemenet | fájl:sor | mi |
+  |---|---|---|
+  | B04 | `adat/jeloltek.tsv:18` | Fil 1:27, `döntési fájl 8. szakasz (migrálva F1.6-ban)` |
+  | B04 | `adat/jeloltek.tsv:620, 621, 622, 625, 626, 628` | Luk 9:55-56, ApCsel 4:31-32, ApCsel 20:23-24, 2Kor 1:22-23, 1Pét 3:19-20, Júd 1:19-20; `rokon … ±1 vers` |
+  | B47 | `motivumok/ANTROP-001.md:55, 67` | a `miert_fontos` rés két proveniencia-sora (`LXX_OS/genesis.tsv`, `LXX_OS/job-lxx.tsv`) |
+  | B47 | `motivumok/ANTROP-001.md:87` | az `ertelmezes` rés egyetlen proveniencia-sora; a bukó rész a zárójelbe ágyazott második forrássor (`… a híd a Septuaginta: scope=range:1Móz 2:7 \| forras=LXX_OS/genesis.tsv+…`), a `forras=` keresés ezt is forrásnak olvassa |
+
+- **A felmérés (a gép sorában, rendes jeggyel)** a próba-gyökéren két új bemenet-hibát talált. Az egyiket a 10 sor kihagyása takarta fel, a másikat maga a kihagyás okozza:
+  1. **B65/B56, `kizart` szakasz:** `a névtáblában nincs ok_cella sor ehhez az elutasítási okhoz: a Septuaginta többlete, az eredetiben nincs a szópár`. Az ANTROP-001 mind az 5 elutasítási okának (`adat/elutasitasi_okok.tsv:17–21`) hiányzik az `ok_cella` sora az `adat/olvasoi_nevtabla.tsv`-ből; a többi motívumé megvan. A 3. szakasz kizárási része tehát egyik ANTROP-001-sorra sem számítható. Besorolás: adat (a négy lap generálásakor a névtábla csak azok okait kapta meg), ellenőrizetlen.
+  2. **B47, `ertelmezes` rés:** `a(z) ertelmezes rés kézi forrássora adatbemenetet nem nevez`. A rés egyetlen proveniencia-sora a 87. sor. Kihagyva nincs forrássor; ha csak a beágyazott zárójelet veszem ki, a megmaradt `forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv` sem nevez jegyzékbeli adatbemenetet. Besorolás: nem besorolt (a kézi forrás és a forrásjegyzék viszonya).
+- **Mérés a döntés határán túl** (csak a próba-gyökérben, eldobva, a besoroláshoz): 5 ideiglenes `ok_cella` sor a címkék alakjában. Ez új hibát adott: `B65: … 'csak az egyik szó vagy más szó áll a versben (összesítő sor)' ok_cella sor kulcsa nem az elutasítási okok táblájának címkéje (B56)`, a `kizart` és a `kereszthivatkozasok` szakaszban. A címke betűre egyezik az `elutasitasi_okok.tsv:21` cimke-mezőjével, a B56 tehát a zárójeles címkét másként olvassa. Ezt nem vizsgáltam tovább.
+- **Eltérés a menettől:** a próba-gyökér első felmérését (40 mp, 2,8 GB) a gép során kívül futtattam; a továbbiak a sorban mentek.
+
+## Döntés kell (az integrátor)
+A (B) a 10 sor kihagyásával kódváltozás nélkül nem jut el a renderelésig. Három lehetőség:
+- (B1) **A kihagyás kiterjesztése a próba-gyökérben:**
+  - az ANTROP-001 mind az 5 elutasítási oka nélkül (a 3. szakasz kizárási része üres lesz);
+  - az `ertelmezes` rés forrássor-ellenőrzése nélkül (a rés kimarad).
+  A lap ekkor két szakasz nélkül renderelődne. Előbb azonban egy újabb felmérés kell, mert a B56 zárójeles címkéje és a mögöttük lévő hibák még nem látszanak.
+- (B2) **Ideiglenes adatpótlás a próba-gyökérben:** 5 `ok_cella` sor és egy jegyzékbeli forrás a 87. sorhoz. Ez a pótolt rész erejéig már a lap kitalálása, ezért nem javaslom.
+- (A) **Itt zárul a próbalap:** a lelet a bemenet-réteg 10 bukó sora (B04 ×7, B47 ×3; a 87. sor az `ertelmezes` rés egyetlen forrássora) és az 5 hiányzó `ok_cella`-sor (B65). A megjelenítés kapui egy ANTROP-001-alapú lapon csak a bemenet-réteg javítása után mérhetők.
+
+Javaslatom az (A): a (B1) két kivett szakasz nélkül már nem a motívum lapját mérné, a (B2) pedig a lapot találgatná.
