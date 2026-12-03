@@ -458,3 +458,21 @@ Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy
 **Folyamatnyom.** Egy inline heredoc magyar szöveggel: a `naplok/F241_dontesek.md` D56-sorát `cat >> … <<'EOF'` fűzte hozzá (a CLAUDE.md „Shell” szabályának megsértése; a kódolás ellenőrizve ép). A többi szerkesztés fájlba írt szkriptből vagy ASCII-escape-es `python -`-ből ment.
 
 **Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
+
+
+## F241.Z8 utóélete — a `KOLOFON_NEM_URES` mai címkéje (gazda 15, 2026-12-03, D57)
+
+**Mért lelet:** a javítás előtt a lapgen lapjain a Kolofon sablonverzió-cellájának üresség-ellenőrzése 0 lapon futott (a kapu a régi „Sablon-megfelelőség” címkét kereste); utána a három mintalapon (HAMART-001, ISTENTISZT-001, TEREMT-001) mérődik, és **0 KOLOFON-találat** (a cellák: v14, v12, v14). A commitolt `lexikon/` lapokon (`--osszes`) is 0. Lelet a lapokon nincs; a kapu nem lazult.
+
+- **Kapu** (`eszkozok/olvasoi_kapu.py`): a `KOLOFON_NEM_URES` mai címkéi a jóváhagyott sablontáblából jönnek (`_sablon_cimke`: `kolofon.mezo.statusz`, `kolofon.mezo.sablon_verzio`), a régi lapok „Sablon-megfelelőség”, „Kereszthivatkozás-napló” és „Forrás-study” címkéje megmaradt (a `KOLOFON_KOTELEZO` mintája: a mai név és a régi együtt).
+- **Teszt** (`eszkozok/teszt_olvasoi_kapu.py` `test_kolofon_sablonverzio_cella_ures`): a címke a sablontáblából; kitöltött cellára nincs jelzés; üres, „—” és „`-`” cellára BUKÁS. A teszt a régi kódon bukna (a címke nincs a listában). `teszt_olvasoi_kapu.py`: 89 teszt OK.
+- **Ellenpróba valódi lapon:** a HAMART-001 generált lapjának másolatában a cella kiürítve → `KOLOFON BUKÁS 1` („üres törzsadat-mező: A szócikk formai ellenőrzése”, 3006. sor).
+- A lapok a 063190b9 kódjával készültek (3.11, scratchpad); a main azóta a generátort nem érintette (a #992 a sablontábla `eredet`/`dontes` mezőjét és teszteket, a többi commit dokumentációt).
+- **`push_elott.py` és a VPS olvasó-környezete.** A változás az olvasó-tesztek közvetlen bemenete (`teszt_visszhang_kapu.py` → `olvasoi_kapu.py`), ezért lefut az F232 lépés. Ehhez adatbázis és Flask kell; a VPS-en egyik sem volt meg.
+  - 1. futás (rendszer-Python, nincs adatbázis): 1 HIBA, `F232 függő olvasó-tesztek`, „az adatbázis nem létezik …”.
+  - 2. futás (`/home/biblialex/Bible-Study/.venv/bin/python`, az integrátor útmutatása szerint; `PARDES_DB` a scratchpadbe épített **minta** módú adatbázis): az F232 RENDBEN, de 1 HIBA: `teszt: eszkozok/olvaso_szerver/teszt_tervor.py` (`test_sema_egyezik_az_adatbazissal`). A hiányzó 15 tábla és 16 index mind `csak_teljes`, pl. lsj, thayer, mcged, ubs_*.
+  - Ezután az integrátor döntésére egyszer, közös helyre épült a **teljes** adatbázis, a main `b0dbafb5`-ből, ideiglenes worktree-ből, a gép sorában: `gepsor.py futtat -- /home/biblialex/Bible-Study/.venv/bin/python eszkozok/sqlite_epit.py --mod teljes --gyoker <main-fa> --kimenet /home/biblialex/pardes/pardes.db`. Eredmény: 1135,7 MB, 131 tábla, 158 mp építés; a sorban várakozással együtt 248 mp; csúcsmemória 2,0 GB.
+  - 3. futás (`PARDES_DB=/home/biblialex/pardes/pardes.db`, venv): **0 HIBA**. 43 RENDBEN, köztük a `teszt_tervor.py`, az F232 (210 mp) és az F251 lapgen-tesztsor (nincs új bukás, 1357 mp).
+  - A hiánylista kiírásához a `teszt_tervor.py`-ba ideiglenesen egy `print` került, utána visszaállítottam; nincs a diffben.
+
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.

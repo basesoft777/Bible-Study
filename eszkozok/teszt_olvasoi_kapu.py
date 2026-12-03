@@ -163,6 +163,21 @@ class Negativ(unittest.TestCase):
         self.assertIn('üres törzsadat-mező: Kereszthivatkozás-napló', uz)
         self.assertIn('üres törzsadat-mező: Sablon-megfelelőség', uz)
 
+    def test_kolofon_sablonverzio_cella_ures(self):
+        """A mai (lapgen) Kolofon sablonverzió-cellája: a címke a jóváhagyott sablontábla `kolofon.mezo.sablon_verzio`
+        sorából jön, nem a generált lapról; üres cellára BUKÁS, kitöltöttre nincs jelzés."""
+        cimke = K._sablon_cimke('kolofon.mezo.sablon_verzio')
+        self.assertEqual(cimke, 'A szócikk formai ellenőrzése')
+        self.assertIn(cimke, K.KOLOFON_NEM_URES)
+        jo = KOLOFON_JO.replace('| Sablon-megfelelőség |', '| %s |' % cimke)
+        uz = {t['uzenet'] for t in meres(lap(kolofon=jo)) if t['azonosito'] == 'KOLOFON'}
+        self.assertFalse(any('törzsadat' in u for u in uz), uz)
+        for ures in ('', '—', '`-`'):
+            kolofon = jo.replace('| %s | v12 |' % cimke, '| %s | %s |' % (cimke, ures))
+            self.assertNotEqual(kolofon, jo)
+            uz = {t['uzenet'] for t in self.jelez(lap(kolofon=kolofon), 'KOLOFON')}
+            self.assertIn('üres törzsadat-mező: %s' % cimke, uz)
+
     def test_kolofon_uj_modell_sor(self):
         """A 218c 1. gyökere (sablon_dontes_v2) a „Próza modellje” sort átnevezte; a kapu mindkét nevet elfogadja."""
         kolofon = KOLOFON_JO.replace('| Próza modellje |', '| A szöveg készítéséhez használt modell |')
