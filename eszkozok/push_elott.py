@@ -54,6 +54,8 @@ Csak dokumentumot érintő diff (F252, DT1020; `dokumentum_diff`): ha a diff min
 üres vagy csak E18-as sorára esik, a lap bemenetét nem érinti (`lap_erintes`), és az E28-at sem indítaná (`szabalyok._e28_indul`), a teljes
 kapu sor nélkül fut, az F217 lapgenerálása kimarad (a változás nem érinti), az E2–E39 sor nélkül fut. Ha a kapu a fetch után már nem
 csak dokumentum-diffet lát, a lapot generáló lépések maguk állnak sorba: lapgenerálás soha nem indul sor nélkül. A CI mindig teljes.
+A `--reszleges` és a `--lepes` futás ugyanígy kihagyja az F217-et csak dokumentum-diffnél (a `--gyors` a saját `lap_erintes`-ével).
+A döntésfájl (`dontesek/uj/*.md`, `adat/lapgen_bemenetek.tsv` B51) a lap bemenete: az ilyen diff sorba áll.
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
 

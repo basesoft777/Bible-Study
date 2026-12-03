@@ -341,8 +341,10 @@ def main():
     # F252: a csak dokumentumot érintő diff sor nélkül fut; lapot generáló vagy E28-at indító diff soha
     nem_lap = lambda f: (False, [])
     nem_e28 = lambda f: False
-    ellenoriz(P.dokumentum_diff([('M', 'naplok/x.md'), ('A', 'dontesek/uj/a.md'), ('M', 'MUNKAMENET.md')], lap_fn=nem_lap, e28_fn=nem_e28)[0],
-              'dok-diff: naplók, döntésfájl, szabályfájl (E18): sor nélkül')
+    ellenoriz(P.dokumentum_diff([('M', 'naplok/x.md'), ('A', '.claude/commands/a.md'), ('M', 'MUNKAMENET.md')], lap_fn=nem_lap,
+                                e28_fn=nem_e28)[0], 'dok-diff: napló, parancsfájl, szabályfájl (E18): sor nélkül')
+    ellenoriz(not P.dokumentum_diff([('M', 'naplok/F252_jelentes.md'), ('A', 'dontesek/uj/a.md')])[0],
+              'dok-diff: a döntésfájl (dontesek/uj/*.md) a lap bemenete (B51): sorba áll')
     ellenoriz(not P.dokumentum_diff([('M', 'naplok/x.md'), ('M', 'eszkozok/gepsor.py')], lap_fn=nem_lap, e28_fn=nem_e28)[0],
               'dok-diff: kód is változott: sorba áll')
     ellenoriz(not P.dokumentum_diff([('M', 'DONTESEK.md')], lap_fn=nem_lap, e28_fn=nem_e28)[0], 'dok-diff: E1-et érintő fájl: sorba áll')
