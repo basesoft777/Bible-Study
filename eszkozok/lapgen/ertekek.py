@@ -222,6 +222,14 @@ class HordozoFajta(enum.Enum):
     FORMULA = 'formula'                # formula-kapcsolat (DT1028; jóváhagyott mondata még nincs)
 
 
+# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `d14.nev.<x>`,
+# és a saját szavas jegyzeté: `e2.jegyzet.<x>_sajat.*`; DT1028, a szerkesztő jóváhagyásával: „mehetnek”)
+KAPCSOLAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus', HordozoFajta.HIVATKOZAS: 'hivatkozas',
+                   HordozoFajta.IDEZET: 'idezet', HordozoFajta.FORMULA: 'formula'}
+KAPCSOLAT_SAJAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus_sajat', HordozoFajta.HIVATKOZAS: 'hivatkozas_sajat',
+                         HordozoFajta.IDEZET: 'idezet_sajat', HordozoFajta.FORMULA: 'formula_sajat'}
+
+
 class VizsgaltCsoport(enum.Enum):
     """A vizsgált hely jelölésének forráscsoportja a 3. szakasz táblájában (a régi `szerep_kizart.CSOPORTOK` rendje;
     S9a)."""

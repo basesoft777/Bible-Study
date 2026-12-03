@@ -4,7 +4,7 @@ Minden látható mondat a sablontáblából jön (`e2.*`, `e21.*` kulcsok); itt 
 A tábla alatti jegyzet rövid, egysoros mondat a sor igazolásáról és a jelentéscímke indokáról; az azonos
 szövegű jegyzet egyszer áll, több sor is mutathat rá. A teljes belső leírás megjegyzésben marad.
 """
-from lapgen.bemenet import elofordulas as elofordulas_be
+from lapgen.ertekek import KAPCSOLAT_KULCS, KAPCSOLAT_SAJAT_KULCS, HordozoFajta
 from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, PontKetesseg, SzovetsegKod, UbsForras
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel, lj_fej, lj_hivatkozas
@@ -112,15 +112,19 @@ def _jelentes_token(ny, t, cellakezdo):
     return ny.s('e2.jelentes.nincs_hozzarendeles')
 
 
+def _kapcsolat(sor):
+    """A szó nélküli kapcsolat fajtája (DT1028); a Strong-számos sor üres jelentésének mondata a tematikusé marad."""
+    return sor.kapcsolat if sor.kapcsolat is not None else HordozoFajta.TEMATIKUS
+
+
 def _kapcsolat_kulcs(sor):
-    """A szó nélküli kapcsolat kulcsrésze (DT1028); a Strong-számos sor üres jelentésének mondata a tematikusé marad."""
-    return elofordulas_be.KAPCSOLAT_KULCS[sor.kapcsolat] if sor.kapcsolat is not None else 'tematikus'
+    return KAPCSOLAT_KULCS[_kapcsolat(sor)]
 
 
 def _jelentes(ny, sor):
     if sor.szo_nelkul or sor.sajat_szo:
         kulcs = _kapcsolat_kulcs(sor)
-        if kulcs == 'tematikus':
+        if _kapcsolat(sor) is HordozoFajta.TEMATIKUS:
             return ny.s('e2.jelentes.tematikus')
         return ny.s(ny.kulcs('e2.jelentes', kulcs), cel=sor.kapcsolat_cel)
     if not sor.jelentes:
@@ -313,7 +317,7 @@ def _jegyzet(ny, sor, szopar):
     if jegyzet.fajta is JegyzetFajta.TEMATIKUS_SAJAT:
         alak = sor.alakok[0]
         nyelv = 'heber' if alak.strong.heber else 'gorog'
-        sajat = _kapcsolat_kulcs(sor) + '_sajat'
+        sajat = KAPCSOLAT_SAJAT_KULCS[_kapcsolat(sor)]
         if alak.kiejtes is not None:
             return ny.s(ny.kulcs('e2.jegyzet', sajat, nyelv), szo=alak.alak, kiejtes=alak.kiejtes)
         return ny.s(ny.kulcs('e2.jegyzet', sajat, nyelv, 'kiejtes_nelkul'), szo=alak.alak)

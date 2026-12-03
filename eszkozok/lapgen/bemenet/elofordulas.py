@@ -101,12 +101,6 @@ def b67_sajat_szavak(b, motivum):
     return ki
 
 
-# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `d14.nev.<x>`;
-# DT1028, a szerkesztő jóváhagyásával: „mehetnek”)
-KAPCSOLAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus', HordozoFajta.HIVATKOZAS: 'hivatkozas',
-                   HordozoFajta.IDEZET: 'idezet', HordozoFajta.FORMULA: 'formula'}
-
-
 def mondattal_e(sor, hol):
     """DT1028: a `referencia:`, `idézet:` és `formula:` hordozó kapcsolatának a 2. tábla és az 1.4 mondata
     jóváhagyott (`KAPCSOLAT_KULCS`); a `hol` helyen (az UBS-cella, a 9. szakasz bevezetője) a tematikus mondat
@@ -159,7 +153,8 @@ def b03_elofordulasok(b, motivum):
                                   'megnevezni, ezért nem készül el'
                                   % (elotag.group(1), motivum.kod, mezo('igehely'),
                                      ', '.join('`%s:`' % h.value for h in HordozoFajta))) from None
-            e.hordozo_cel = b.kezi('B03', 'gerinc_elem', mezo('gerinc_elem')[elotag.end():].strip())
+            # külön mezőnév: a `gerinc_elem` belső kulcs, a festék egy mezőt csak egy kategóriában enged
+            e.hordozo_cel = b.kezi('B03', 'hordozo_cel', mezo('gerinc_elem')[elotag.end():].strip())
         e.tematikus = e.hordozo is HordozoFajta.TEMATIKUS
         # a hordozó elem részei (`+`-szal tagolva): Strong-szám, vagy a szópár kézzel írt neve („málé”)
         e.gerinc_reszek = () if e.hordozo is not None else tuple(

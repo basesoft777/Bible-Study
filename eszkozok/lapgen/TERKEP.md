@@ -177,11 +177,11 @@
 - **megjelenites/__init__**
 - **md/__init__**
 - **md/dontesi_ut** — az „1. Döntési út” szakasz (1.1–1.5).
-  ny: megjelenit() · imp: bemenet/elofordulas, ertekek, md/keret, szakaszok, szoveg · kulcs: cim(6), d1(3), d11(5), d12(13), d13(21), d14(17), d14.nev.*, d15(5), ertek(1), fej(1), jel(1), kz(2) · →sz 1, fej, keret, melleklet
+  ny: megjelenit() · imp: ertekek, md/keret, szakaszok, szoveg · kulcs: cim(6), d1(3), d11(5), d12(13), d13(21), d14(17), d14.nev.*, d15(5), ertek(1), fej(1), jel(1), kz(2) · →sz 1, fej, keret, melleklet
 - **md/eleje** — a lap kerete, első rész (S8a): a lap eleje, a Kivonat, a Tartalomjegyzék és a Jelmagyarázat.
   ny: megjelenit_fej(), megjelenit_kivonat(), tartalom_elemek(), megjelenit_tartalom(), megjelenit_jelmagyarazat() · imp: konfig, md/iro, md/keret, szakaszok, szamitas/szocikkek, szoveg · kulcs: cim(4), fej(9), jm(39), kivonat(1), tartalom(3) · →sz Jelmagyarázat, Kivonat, Tartalomjegyzék, fej, keret
 - **md/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont.
-  ny: megjelenit() · imp: bemenet/elofordulas, ertekek, md/iro, md/keret, szoveg · kulcs: cim(2), e2(95), e2.jelentes.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
+  ny: megjelenit() · imp: ertekek, md/iro, md/keret, szoveg · kulcs: cim(2), e2(95), e2.jelentes.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
 - **md/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
   ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/vizsgalat · kulcs: cim(3), e2(1), ertek(1), jel(1), s4(1), s9(127) · →sz 2, 4.8, 9, keret
 - **md/idezes** — „12. Irodalom és idézés” (S8c).
