@@ -12,7 +12,7 @@ szal	lepes	leiras	allapot	hivatkozas	sorrend
 241	Z5	Az elavult lapgen-tesztek rendbetétele (hn16 stb., kb. 29)	nyitott		utana
 241	Z6	A szünettábla (B14, B16, B66, B68)	nyitott		utana
 241	Z7	A teljes kapu	nyitott		utana
-241	Z8	MASUTT_IS (szotari_gerinc.py): „a BDB a helyet az 1. is idézi” mondatból hiányzik a „szakaszban”	kesz	ág claude/218c-zaro-lista (naplok/F241_jelentes.md „F241.Z8”); D56	
+241	Z8	MASUTT_IS (szotari_gerinc.py): „a BDB a helyet az 1. is idézi” mondatból hiányzik a „szakaszban”	kesz	PR #992 (naplok/F241_jelentes.md „F241.Z8”); D56	
 241	Z9	O82: a TEREMT-001 lapján a πόντος hamis „Pontosz” feloldása	nyitott		utana
 241	Z10	A D48 kapui kis PR-okban: 1. visszaesés-kapu push előtt, 2. lapgen-tesztsor (nincs új bukás; kiválva a Z10b-be, a negyedik kivétel szerint most), 3. ismeretlen kódérték = BUKÁS, 5. sablonkulcsra hivatkozó kapuk (a D52 a próbalap utánra tette)	nyitott		utana
 241	Z10b	A D48 2. kapuja: a lapgen-tesztsorban nem lehet új bukás (push előtt, lapot érintő diffnél; alapvonal: adat/lapgen_ismert_bukasok.tsv); a próbalap előtt, a szerkesztő „menjen” szavára (IRANY negyedik kivétel)	kesz	F251 (eszkozok/lapgen_teszt_kapu.py, naplok/F251_jelentes.md)	

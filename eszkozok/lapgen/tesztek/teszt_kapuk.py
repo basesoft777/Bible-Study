@@ -329,7 +329,7 @@ class Leltar(unittest.TestCase):
     def test_gk_a11_a14_a15_b5_b8(self):
         """A11 (N92): angol könyvnévvel álló igehely az idézeten kívül nincs (a BDB saját alakja csak „…” idézetben
         áll, a szakirodalom dőlt angol címében is). A14 (N-F12h): a rokon nyelvi alak hiánya kimondott mondat
-        (HAMART-001; a sablon: `s4.p8.rokon.nincs_sor.to`, N267). A15 (N-F12i): a Kolofon sablonverzió-cellája (a címke: `kolofon.mezo.sablon_verzio`; N267) nem üres. B5 (N-F148a): a fordítatlan egység jelölt („(fordításra vár)”; a T5
+        (HAMART-001; az elvárás az `s4.p8.rokon.nincs_sor` és a `.to` változat közös első mondatrésze, N267). A15 (N-F12i): a Kolofon sablonverzió-cellája (a címke: `kolofon.mezo.sablon_verzio`; N267) nem üres. B5 (N-F148a): a fordítatlan egység jelölt („(fordításra vár)”; a T5
         kapuja: GK-15, `teszt_kartya.py`; a jelölés: `teszt_szocikkek.py`), a nyers angol Thayer nincs a lapon (HN-12);
         N244 (F241.5): az ISTENTISZT-001 lapján 0 „fordításra vár” jel (a brief 5. pontjának 1. feltétele). B8: 【NAPLO】 blokk nincs a
         látható szövegben."""
