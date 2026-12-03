@@ -248,14 +248,27 @@ class Bemenetek(unittest.TestCase):
         lap = nfc('\n'.join(lathato(s) for sorok in eredmeny.nezetek.values() for s in sorok))
         self.assertIn(nfc('חָטָא (chátá)'), lap)
 
-    def test_ismeretlen_hordozo_elotagnal_a_generalas_megall(self):
-        """A hordozó elem fajtája zárt készlet (Strong-számok, kézzel elnevezett szópár, `tematikus:`): ismeretlen
-        típusjelölő előtagnál (`referencia:`, `idézet:`, `formula:`) a bemenet kimondott hibával megáll, a lap nem
-        találgat nevet. (Valós adat: a MENNY-001 három sora.)"""
-        with self.assertRaises(bemenet.BemenetHiba) as hiba:
-            bemenet.b03_elofordulasok(bemenet.Bemenet(kozos.GYOKER), MotivumId('MENNY-001'))
-        self.assertIn('ismeretlen hordozó-előtag', str(hiba.exception))
+    def test_a_hordozo_elotagjai(self):
+        """DT1028 (F241r): a hordozó elem fajtája zárt készlet (Strong-számok, kézzel elnevezett szópár, és a
+        `tematikus:`, `referencia:`, `idézet:`, `formula:` előtag; `ertekek.HordozoFajta`). A MENNY-001 három sora
+        (régen „ismeretlen hordozó-előtag”) beolvasható: a fajta és a cél (az előtag utáni kézi szöveg) a sorban áll;
+        a készleten kívüli előtagnál a bemenet kimondott hibával megáll, a lap nem találgat nevet."""
+        from unittest import mock
+        import enum
         from lapgen.bemenet import elofordulas
+        from lapgen.ertekek import HordozoFajta
+        b = bemenet.Bemenet(kozos.GYOKER)
+        sorok = {s.igehely.kod: s for s in bemenet.b03_elofordulasok(b, MotivumId('MENNY-001'))}
+        for hely, fajta, cel in (('Júd 1:6', HordozoFajta.HIVATKOZAS, '1Énokh 10:4-6/10:11-12/12:4'),
+                                 ('Júd 1:14-15', HordozoFajta.IDEZET, '1Énokh 1:9'),
+                                 ('2Pét 2:4-5', HordozoFajta.FORMULA, 'οὐκ ἐφείσατο (nem kegyelmezett)')):
+            s = sorok[hely]
+            self.assertEqual((s.hordozo, s.hordozo_cel.ertek, s.tematikus, s.gerinc_reszek), (fajta, cel, False, ()))
+        szukebb = enum.Enum('HordozoFajta', {'TEMATIKUS': 'tematikus'})
+        with mock.patch.object(elofordulas, 'HordozoFajta', szukebb):
+            with self.assertRaises(bemenet.BemenetHiba) as hiba:
+                bemenet.b03_elofordulasok(b, MotivumId('MENNY-001'))
+        self.assertIn('ismeretlen hordozó-előtag: `referencia:`', str(hiba.exception))
         for elem, elotag in (('referencia:1Énokh 10:4-6', 'referencia'), ('idézet:1Énokh 1:9', 'idézet'),
                              ('formula:οὐκ ἐφείσατο (nem kegyelmezett)', 'formula'), ('tematikus:1Móz 6:5', 'tematikus')):
             self.assertEqual(elofordulas._ELOTAG_RX.match(elem).group(1), elotag)

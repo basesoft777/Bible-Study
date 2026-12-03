@@ -213,6 +213,15 @@ class IrodLicenc(enum.Enum):
     CHAIN_LINEAGE = 'chain_lineage' # tisztázatlan licencű külső forrás (a B01 `allapot`; ma a Chain Lineage Browser)
 
 
+class HordozoFajta(enum.Enum):
+    """A szó nélküli hordozó elem fajtája: a B03 `gerinc_elem` típusjelölő előtagja (az érték maga az előtag; a nyílt mag
+    `nyilt_mag_export.horgony` nevei szerint). A Strong-számos és a szópáros hordozónak nincs előtagja."""
+    TEMATIKUS = 'tematikus'            # tematikus kapcsolat
+    HIVATKOZAS = 'referencia'          # hivatkozás-kapcsolat (DT1028; jóváhagyott mondata még nincs)
+    IDEZET = 'idézet'                  # idézet-kapcsolat (DT1028; jóváhagyott mondata még nincs)
+    FORMULA = 'formula'                # formula-kapcsolat (DT1028; jóváhagyott mondata még nincs)
+
+
 class VizsgaltCsoport(enum.Enum):
     """A vizsgált hely jelölésének forráscsoportja a 3. szakasz táblájában (a régi `szerep_kizart.CSOPORTOK` rendje;
     S9a)."""

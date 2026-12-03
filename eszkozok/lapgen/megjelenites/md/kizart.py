@@ -13,7 +13,7 @@ from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
 from lapgen.szakaszok import KRITERIUM_HORGONY
-from lapgen.szoveg import SablonHiba, cim_horgony, mondatkezdo, prov
+from lapgen.szoveg import MondatHiany, SablonHiba, cim_horgony, mondatkezdo, prov
 
 AZONOSITO = 'kizart'
 _OKOK_FEJLEC = ('k3.okok.fejlec.ok', 'k3.okok.fejlec.vers', 'k3.okok.fejlec.leiras', 'k3.okok.fejlec.pelda')
@@ -51,8 +51,8 @@ def miert(ny, j):
     if j.fajta in _EGYSZERU:
         return ny.s(_EGYSZERU[j.fajta])
     # DT1028: a bemenet már besorolja (pl. rokon-keresés, nevesített tanító), de a mondata még nincs jóváhagyva
-    raise SablonHiba('k3.miert: a(z) `%s` jelölésnek nincs jóváhagyott sablonmondata (DT1028: az új mondatot a '
-                     'szerkesztő hagyja jóvá)' % j.fajta.value)
+    raise MondatHiany('k3.miert: a(z) `%s` jelölésnek nincs jóváhagyott sablonmondata (DT1028: az új mondatot a '
+                      'szerkesztő hagyja jóvá)' % j.fajta.value)
 
 
 def jegyzet(ny, g):

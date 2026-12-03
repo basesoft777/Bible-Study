@@ -249,10 +249,10 @@ class RegiAgak(unittest.TestCase):
         kifejezett SablonHiba, nem KeyError; az ismeretlen jegyzetfajta nem esik csendben a napló-mondatra."""
         from types import SimpleNamespace
         from lapgen.megjelenites.md import kizart as md_kizart
-        from lapgen.szoveg import SablonHiba
+        from lapgen.szoveg import MondatHiany, SablonHiba
         ny = bemenet.nyelv(self.b)
         for _f, _c, fajta in self.PROBASOROK:
-            with self.assertRaisesRegex(SablonHiba, 'nincs jóváhagyott sablonmondata'):
+            with self.assertRaisesRegex(MondatHiany, 'nincs jóváhagyott sablonmondata'):
                 md_kizart.miert(ny, SZ.Jeloles(fajta=fajta))
         with self.assertRaisesRegex(SablonHiba, 'nincs sablonmondata'):
             md_kizart.jegyzet(ny, SimpleNamespace(fajta=SimpleNamespace(value='ismeretlen'), korpuszok=(),

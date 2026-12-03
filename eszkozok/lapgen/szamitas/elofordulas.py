@@ -255,6 +255,7 @@ def _ubs_dbh(igehely, strongok, versek, f):
 def _ubs_cella(sor, versek, f):
     """A sor „UBS-jelentés” cellája: újszövetségi sornál a görög, ószövetséginél a héber UBS-szótárból."""
     mutatott = (sor.sajat_szo,) if sor.sajat_szo is not None else sor.strongok
+    elofordulas_be.mondattal_e(sor)
     if sor.tematikus and not sor.strongok and sor.sajat_szo is None:
         return UbsCella(UbsForras.NEM_ALKALMAZHATO, ())
     usz_versek = ubs.usz_versek(sor.igehely, f.konyvek)

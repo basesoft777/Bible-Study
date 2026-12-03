@@ -7,17 +7,17 @@ import re
 
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.bemenet.konyvek import b63_konyvek
-from lapgen.ertekek import Igazolas, Megbizhatosag
-from lapgen.szoveg import Igehely, Strong
+from lapgen.ertekek import HordozoFajta, Igazolas, Megbizhatosag
+from lapgen.szoveg import Igehely, MondatHiany, Strong
 
 _OSZLOPOK = ('id', 'igehely', 'kapcsolodas', 'pardes_szint', 'funkcio', 'gerinc_elem', 'strong', 'lexikon_szotar',
              'lexikon_entry_id', 'jelentes_szam', 'karoli_szo', 'azonositas_modja', 'megbizhatosag', 'proveniencia',
              'igazolas')
 _STRONG_RX = re.compile(r'^[HG]\d{4}[A-Za-z]?$')
 _IKON_RX = re.compile(r'^[^\w"„(]+')
-_TEMATIKUS_ELOTAG = 'tematikus:'
 _RESZ_ELVALASZTO = '+'
-# A hordozó elem típusjelölő előtagja (`tematikus:`). A készlet zárt: más előtagot a lap nem tud megnevezni.
+# A hordozó elem típusjelölő előtagja (`tematikus:`, `referencia:`, `idézet:`, `formula:`; `ertekek.HordozoFajta`). A
+# készlet zárt: más előtagot a lap nem tud megnevezni.
 _ELOTAG_RX = re.compile(r'^([^\s:+]+):')
 # A proveniencia-hármas alakja (`scope=… | forras=… | ts=…`, a lekérdezés további mezőivel), ahogy a lekérdező írja.
 _ELV = r'\s\\?\|\s*'
@@ -40,7 +40,7 @@ class ElofordulasBe:
     __slots__ = ('igehely', 'kapcsolodas', 'pardes_szintek', 'funkcio_cimke', 'funkcio_magyarazat', 'gerinc_elem',
                  'tematikus', 'strongok', 'szotar', 'entry', 'jelentes_szam', 'karoli_szo', 'azonositas_modja',
                  'megbizhatosag', 'megbizhatosag_kulcs', 'proveniencia', 'prov_reszek', 'igazolas', 'igazolas_kulcs',
-                 'sajat_szo', 'fajl_sorszam', 'gerinc_reszek')
+                 'sajat_szo', 'fajl_sorszam', 'gerinc_reszek', 'hordozo', 'hordozo_cel')
 
 
 def _strong_vagy_semmi(nyers):
@@ -101,6 +101,16 @@ def b67_sajat_szavak(b, motivum):
     return ki
 
 
+def mondattal_e(sor):
+    """DT1028: a `referencia:`, `idézet:` és `formula:` hordozót a bemenet beolvassa, de a lapon kimondó mondatuk
+    (a 2. tábla, az 1.4 és a 9. szakasz tematikus mondatainak párja) még nincs jóváhagyva: a számítás ezen a soron
+    kifejezetten megáll (MondatHiany), nem a tematikus mondatot írja, és nem ejti ki csendben a sort."""
+    if sor.hordozo not in (None, HordozoFajta.TEMATIKUS):
+        raise MondatHiany('B03: %s: a(z) `%s:` hordozó (%s) kapcsolatának nincs jóváhagyott sablonmondata (DT1028: '
+                          'az új mondatot a szerkesztő hagyja jóvá)'
+                          % (sor.igehely.kod, sor.hordozo.value, sor.hordozo_cel.ertek))
+
+
 def b03_elofordulasok(b, motivum):
     """B03 — a motívum előfordulás-sorai kánoni sorrendben. A tematikus hely saját szava (`sajat_szo`) a B67
     kézi táblából jön; a tábla csak létező, Strong-szám nélküli előfordulás-sorra mutathat."""
@@ -129,15 +139,23 @@ def b03_elofordulasok(b, motivum):
         e.funkcio_cimke = b.kezi('B03', 'funkcio', _IKON_RX.sub('', cimke))
         e.funkcio_magyarazat = b.kezi('B03', 'funkcio', _IKON_RX.sub('', magyarazat))
         e.gerinc_elem = b.kulcs('B03', 'gerinc_elem', mezo('gerinc_elem'))
-        e.tematikus = mezo('gerinc_elem').startswith(_TEMATIKUS_ELOTAG)
+        # a szó nélküli hordozó fajtája az előtagból (None: Strong-számos vagy szópáros hordozó), a célja az előtag
+        # utáni kézi szöveg (DT1028: a `referencia:`, `idézet:`, `formula:` is)
         elotag = _ELOTAG_RX.match(mezo('gerinc_elem'))
-        if elotag and not e.tematikus:
-            raise BemenetHiba('B03: ismeretlen hordozó-előtag: `%s:` (%s, %s). A hordozó elem Strong-szám(ok), '
-                              'kézzel elnevezett szópár vagy `%s` kezdetű tematikus hely lehet; más fajtát a lap nem '
-                              'tud megnevezni, ezért nem készül el'
-                              % (elotag.group(1), motivum.kod, mezo('igehely'), _TEMATIKUS_ELOTAG))
+        e.hordozo, e.hordozo_cel = None, None
+        if elotag:
+            try:
+                e.hordozo = HordozoFajta(elotag.group(1))
+            except ValueError:
+                raise BemenetHiba('B03: ismeretlen hordozó-előtag: `%s:` (%s, %s). A hordozó elem Strong-szám(ok), '
+                                  'kézzel elnevezett szópár vagy %s előtagú hely lehet; más fajtát a lap nem tud '
+                                  'megnevezni, ezért nem készül el'
+                                  % (elotag.group(1), motivum.kod, mezo('igehely'),
+                                     ', '.join('`%s:`' % h.value for h in HordozoFajta))) from None
+            e.hordozo_cel = b.kezi('B03', 'gerinc_elem', mezo('gerinc_elem')[elotag.end():].strip())
+        e.tematikus = e.hordozo is HordozoFajta.TEMATIKUS
         # a hordozó elem részei (`+`-szal tagolva): Strong-szám, vagy a szópár kézzel írt neve („málé”)
-        e.gerinc_reszek = () if e.tematikus else tuple(
+        e.gerinc_reszek = () if e.hordozo is not None else tuple(
             Strong(resz) if _STRONG_RX.match(resz) else b.kezi('B03', 'gerinc_nev', resz)
             for resz in (r.strip() for r in mezo('gerinc_elem').split(_RESZ_ELVALASZTO)) if resz)
         e.fajl_sorszam = len(ki)   # a sor helye a motívum sorai között, a tábla rendjében

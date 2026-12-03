@@ -9,6 +9,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet
+from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
 from lapgen.ertekek import KerdesRes, MaradtFajta, Megbizhatosag
@@ -110,6 +111,7 @@ def szamit(korny):
 
     csoportok = {}
     for s in sorok:
+        elofordulas_be.mondattal_e(s)
         if not s.tematikus and not s.gerinc_reszek:
             raise bemenet.BemenetHiba('B03: a(z) %s sor nem nevezi meg a hordozó elemét' % s.igehely.kod)
         csoportok.setdefault(s.gerinc_reszek, []).append(s)

@@ -18,6 +18,7 @@ import enum
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import hatastortenet as ht_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.motivum import lanc_mag
@@ -607,6 +608,9 @@ def _usz(f, motivum, osz_tabla):
                             valtozatok=tuple(valt), elo_versek=elo_versek, elo_lemmak=tuple(elo_lemmak), mit=mit,
                             csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz), osz_n=osz_n,
                             csaladon_belul=belul))
+    for s in f.sorok:
+        if konyvek.ujszovetsegi(s.igehely.konyv):
+            elofordulas_be.mondattal_e(s)
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,
