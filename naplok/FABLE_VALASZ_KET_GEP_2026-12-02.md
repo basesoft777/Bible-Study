@@ -36,3 +36,28 @@ A 15 perc az én becslésem, nem mért érték.
 - **Ne mérjük most a generátor éles futásának memóriáját és a 7,65–14,7 GB közti küszöböt.** Nyitott pontok [I: `VPS_BEALLITAS` 5.], de a fenti szabály nélkülük is áll.
 
 **Nem ellenőrizte:** az F252 briefjét és ágait, a 2 szálas korlát eredeti döntését, a token jogköreit, a repó láthatóságát, a döntésfájl-hook VPS-beli útvonalát, a DT952 szövegét, és hogy a 0f81a9ff rövidített-e régi szabályt (rövidített: a „Keret” pont hook-mondata, l. a commitüzenetet).
+
+## Javaslattábla (F255)
+
+*Az F255 illesztette be, a fenti szöveg változatlan; az állapot forrása a repó (origin/main 65f4080f), a bizonyíték nélküli és a bizonytalan sor `N270`: döntésre vár; lista: `naplok/F255_fable_javaslatok_bizonyitek_nelkul.md`.*
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot | bizonyíték |
+| --- | --- | --- | --- |
+| K1 | A gép a munka fajtája szerint dőljön el, ne a pillanatnyi memória szerint. | DT1022 | DT1022; 0f81a9ff |
+| K2 | Gépenként egyszerre legfeljebb egy nehéz session. | DT1022, DT1026 | a DT1026 szerint a VPS-en 3 hely, lapgen-osztályúból egy |
+| K3 | Ne legyen gépek közötti közös sor vagy ütemező. | DT1022 | `CSAPDAK.md` 75. sor |
+| K4 | A 2 szálas korlát a próbalapig ne változzon. | DT1024 (eltér: három szál) | DT1024 |
+| K5 | Az F252 szűküljön: csak a várakozási napló, az `--elore` maradjon ki. | DT1023; lezárva: F252 (PR #994) | `naplok/F252_jelentes.md` |
+| K6 | A csak helyben létező, nem pusholt ág a legsürgősebb. | lezárva: F252 (cherry-pick, a6649cd1) | `naplok/F252_jelentes.md` |
+| K7 | A jegyzetek a repóba kerüljenek, a VPS lépéshatáron pusholjon. | DT1022 | `MUNKAMENET.md` 203. sor |
+| K8 | Állandó felhatalmazás kell a VPS lépéshatári pusholásához. | N270 (K8) | bizonytalan: a „Push csak kérésre” szabály változatlan |
+| K9 | Ellenőrizni, melyik útvonalat figyeli a döntésfájl-hook a VPS-en. | N270 (K9) | bizonytalan: a hook a próbalap utánra halasztva |
+| K10 | Ha a VPS 15 percig nem érhető el, a munka a helyi gépen folytatódik. | DT1022 | `MUNKAMENET.md` 203. sor |
+| K11 | A függő újraindítást két session közé kell időzíteni. | N270 (K11) | nincs bizonyíték |
+| K12 | A szolgáltató webkonzolja legyen visszaút, egyszer kipróbálva. | N270 (K12) | nincs bizonyíték |
+| K13 | A tokent egy repóra szűkíteni, lejárattal, `chmod 600`-zal. | N270 (K13) | nincs bizonyíték |
+| K14 | A Python-eltérést bájtos összevetés mérje; addig a generált lap egy kijelölt gépről jöjjön. | lezárva, részben: 3a21e101, PR #992; a maradék (bájtos összevetés a helyi géppel, kijelölt gép): N270 (K14) | csak a két Python-verzió összevetve |
+| K15 | A `MUNKAMENET.md` új szabálya egy régi rövidítésével kerüljön be. | lezárva: 0f81a9ff | a commit üzenete |
+| K16 | Most ne mérjék a generátor éles memóriáját. | DT1026 | DT1026: „nem kell mérni” |
+<!-- /JAVASLAT-MUTATO -->
