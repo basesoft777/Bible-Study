@@ -1096,6 +1096,135 @@ class TervMutatoTest(Alap):
         self.assertEqual(hibak, [])
 
 
+class JavaslatMutatoTest(Alap):
+    """F255: a jelölt JAVASLAT-MUTATO táblák őre (naplok/), és a Fable-válasz kötelező táblája."""
+    NYITO = '<!-- JAVASLAT-MUTATO -->'
+    ZARO = '<!-- /JAVASLAT-MUTATO -->'
+    FEJ = '| # | javaslat | állapot |\n| --- | --- | --- |\n'
+
+    def setUp(self):
+        super().setUp()
+        self.g.brief('F01_A_BRIEF.md', brief_szoveg(1, kod='SQLITE_EPIT'))
+        with open(os.path.join(self.g.ut, 'DONTESEK.md'), 'w', encoding='utf-8', newline='') as f:
+            f.write('| # | x |\n|---|---|\n| DT5 | k |\n')
+        os.makedirs(os.path.join(self.g.ut, 'dontesek', 'uj'))
+        with open(os.path.join(self.g.ut, 'dontesek', 'uj', 'ag.md'), 'w', encoding='utf-8') as f:
+            f.write('| DT-F255 | helyőrző |\n')
+        with open(os.path.join(self.g.ut, 'NYITOTT_FELADATOK.md'), 'w', encoding='utf-8') as f:
+            f.write('# Nyitott\n\n* **N7 — egy tétel.**\n- N8 (régi alak)\n\n<!-- NYITOTT-UJ-HELY -->\n')
+        os.makedirs(os.path.join(self.g.ut, 'nyitott', 'uj'))
+        with open(os.path.join(self.g.ut, 'nyitott', 'uj', 'ag.md'), 'w', encoding='utf-8') as f:
+            f.write('* **N-F255a — helyőrző.**\n')
+        os.makedirs(os.path.join(self.g.ut, 'adat'))
+        with open(os.path.join(self.g.ut, 'adat', 'otlettar.tsv'), 'w', encoding='utf-8') as f:
+            f.write('id\tsav\tcim\nOT001\tX\tötlet\n')
+        os.makedirs(os.path.join(self.g.ut, 'naplok'))
+
+    def naplo(self, szoveg, nev='FELMERES_X.md'):
+        with open(os.path.join(self.g.ut, 'naplok', nev), 'w', encoding='utf-8', newline='') as f:
+            f.write(szoveg)
+
+    def hibak(self):
+        return [(f, u) for f, u in F.ellenoriz(self.g.briefek(), self.g.ut)
+                if u.startswith('javaslat-mutató')]
+
+    def tabla(self, *sorok, nyito=None, zaro=True):
+        return ('# Válasz\n\nszöveg #99\n\n%s\n%s%s\n%s\n'
+                % (nyito or self.NYITO, self.FEJ, '\n'.join(sorok), self.ZARO if zaro else ''))
+
+    def test_minden_allapotfajta_ervenyes(self):
+        self.naplo(self.tabla('| 1 | a | #1 |', '| 2 | b | SQLITE\\_EPIT |', '| 3 | c | DT5 |',
+                              '| 4 | d | DT-F255 |', '| 5 | e | N7 |', '| 6 | f | N8 |',
+                              '| 7 | g | N-F255a |', '| 8 | h | OT001 |', '| 9 | i | **elavult** |',
+                              '| 10 | j | elvetve: a DT5 már lefedi |',
+                              '| 11 | k | rád vár (DT-F255) |', '| 12 | l | szerkesztőre vár: N-F255a |'))
+        self.assertEqual(self.hibak(), [])
+
+    def test_nem_letezo_azonositok_hiba(self):
+        self.naplo(self.tabla('| 1 | a | #99 |', '| 2 | b | DT77 |', '| 3 | c | N99 |',
+                              '| 4 | d | OT999 |', '| 5 | e | N-F01 |', '| 6 | f | — |', '| 7 | g | |'))
+        h = self.hibak()
+        self.assertEqual(len(h), 7)
+        self.assertEqual(h[0][0], 'naplok/FELMERES_X.md:8')
+
+    def test_elvetve_indok_nelkul_hiba(self):
+        self.naplo(self.tabla('| 1 | a | elvetve |', '| 2 | b | elvetve: |', '| 3 | c | **elvetve** — x |',
+                              '| 4 | d | **elvetve:** nem kell, mert van |'))
+        h = self.hibak()
+        self.assertEqual(len(h), 3)
+        self.assertTrue(all('indokkal' in u for _, u in h))
+
+    def test_rad_var_csak_dontessel_vagy_nyitottal(self):
+        self.naplo(self.tabla('| 1 | a | rád vár |', '| 2 | b | rád vár, #1 |', '| 3 | c | rád vár (DT77) |'))
+        h = self.hibak()
+        self.assertEqual(len(h), 3)
+        self.assertTrue(all('nem önálló' in u for _, u in h))
+
+    def test_fable_valasz_tabla_nelkul_hiba(self):
+        self.naplo('# Válasz\n\n1. tegyük ezt\n2. és azt\n', 'FABLE_VALASZ_X_2026-12-03.md')
+        h = self.hibak()
+        self.assertEqual(len(h), 1)
+        self.assertEqual(h[0][0], 'naplok/FABLE_VALASZ_X_2026-12-03.md')
+        self.assertIn('hiányzik', h[0][1])
+
+    def test_fable_valasz_tablaval_rendben(self):
+        self.naplo(self.tabla('| 1 | a | #1 |'), 'FABLE_VALASZ_X_2026-12-03.md')
+        self.assertEqual(self.hibak(), [])
+
+    def test_mas_naplo_tabla_nelkul_nem_kotelezo(self):
+        self.naplo('# Felmérés\n\n- javaslat egy\n')
+        self.naplo('# Kérdés\n', 'FABLE_KERDES_X.md')
+        os.makedirs(os.path.join(self.g.ut, 'naplok', 'al'))
+        self.naplo('# x\n', os.path.join('al', 'FABLE_VALASZ_ALMAPPA.md'))
+        self.assertEqual(self.hibak(), [])
+
+    def test_almappa_tablaja_is_merve(self):
+        os.makedirs(os.path.join(self.g.ut, 'naplok', 'al'))
+        self.naplo(self.tabla('| 1 | a | #99 |'), os.path.join('al', 'J.md'))
+        self.assertEqual(self.hibak()[0][0], 'naplok/al/J.md:8')
+
+    def test_jelolo_hibak(self):
+        self.naplo(self.tabla('| 1 | a | #1 |', zaro=False))
+        self.assertIn('hiányzó záró jelölő', self.hibak()[0][1])
+        self.naplo('x\n%s\n' % self.ZARO)
+        self.assertIn('nyitó nélkül', self.hibak()[0][1])
+        self.naplo(self.tabla('| 1 | a | #1 |', nyito='<!-- JAVASLAT-MUTATO oszlop=sors -->'))
+        self.assertIn('nincs ilyen oszlop', self.hibak()[0][1])
+
+    def test_jelolon_kivuli_tabla_es_backtick_emlites_nem_szamit(self):
+        self.naplo('A `<!-- JAVASLAT-MUTATO -->` jelölő.\n\n| # | javaslat | állapot |\n| --- | --- | --- |\n'
+                   '| 1 | a | #99 |\n')
+        self.assertEqual(self.hibak(), [])
+
+    def test_crlf(self):
+        self.naplo(self.tabla('| 1 | a | #99 |').replace('\n', '\r\n'))
+        self.assertEqual(len(self.hibak()), 1)
+
+    def test_terv_mutato_valtozatlan(self):
+        with open(os.path.join(self.g.ut, 'MUNKATERV.md'), 'w', encoding='utf-8') as f:
+            f.write('<!-- TERVELEM-MUTATO oszlop=feladat -->\n| e | feladat |\n| --- | --- |\n'
+                    '| a | N7 |\n<!-- /TERVELEM-MUTATO -->\n')
+        h = [u for _, u in F.ellenoriz(self.g.briefek(), self.g.ut) if u.startswith('terv-mutató')]
+        self.assertEqual(len(h), 1)
+
+    def test_valodi_repon_nulla_hiba(self):
+        hibak = [(f, u) for f, u in F.ellenoriz(F.briefek_beolvas(F.REPO), F.REPO)
+                 if u.startswith('javaslat-mutató')]
+        self.assertEqual(hibak, [])
+
+
+class NaploSzamTest(unittest.TestCase):
+    """F255: a brief nélküli menetek száma (csak a jelentés őrzi) nem adható ki újra."""
+
+    def test_jelentes_szama_foglalt(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'naplok'))
+            for nev in ('F253_jelentes.md', 'F254_jelentes.md', 'F300_valami.md', 'FX_jelentes.md'):
+                open(os.path.join(d, 'naplok', nev), 'w').close()
+            self.assertEqual(F.naplo_szamok(d), {253, 254})
+            self.assertEqual(F.naplo_szamok(os.path.join(d, 'nincs')), set())
+
+
 class CliTest(Alap):
     def test_kilepesi_kodok(self):
         self.g.brief('F01_A_BRIEF.md', brief_szoveg(1, olvas=['a'], ir=['b']))

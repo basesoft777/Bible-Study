@@ -17,7 +17,9 @@ Parancsok:
                     FELADATTERKEP.html-t es a feladatterkep.json-t sem
                     (N-F53e: a merge-base..HEAD diffben nem szerepelhetnek)
                     a tervek jelolt `TERVELEM-MUTATO` tablainak minden sora feladatra, kodra,
-                    dontesre vagy elavult/feltetelesen/lezarva jelolesre mutat (F82, E18)
+                    dontesre vagy elavult/feltetelesen/lezarva jelolesre mutat (F82, E18);
+                    a `naplok/` jelolt `JAVASLAT-MUTATO` tablainak minden sora allapotot visel,
+                    es minden `naplok/FABLE_VALASZ_*.md`-ben kotelezo ilyen tabla (F255, lent)
     fuggesek        levezetett/kezi fuggesek, utkozesek, regi fejlecek; OLVAS_HIANY
                     sor (es 1-es kilepesi kod), ha motivumot iro feladat `olvas`-aban
                     hianyzik a tanulmany vagy a naplo (F32, K3.2); MUNKA_HIANY sor (es 1-es
@@ -40,6 +42,26 @@ Parancsok:
                     1-es kilepesi kod, ha egy mezo hianyzik/hibas, vagy kotelezo szerkesztoi kerdes all
 
 Kilepesi kod: 0 = rendben, 1 = szabalysertes, 2 = hiba.
+
+Javaslattabla (F255; a forma egyetlen leirasa itt all):
+    Tanacsadoi valasz (`naplok/FABLE_VALASZ_*.md`), felmeres vagy jelentes javaslatai ne
+    eshessenek ki a feladatcsatornabol. A javaslatok jelolt tablaba kerulnek:
+
+        <!-- JAVASLAT-MUTATO -->
+        | # | javaslat | állapot |
+        | --- | --- | --- |
+        | 1 | egy kulonallo javaslat egy mondatban | #241 |
+        | 2 | ... | elvetve: <nem ures indok> |
+        <!-- /JAVASLAT-MUTATO -->
+
+    Az ellenorzott oszlop alapbol az `állapot` (mas: `<!-- JAVASLAT-MUTATO oszlop=nev -->`).
+    Ervenyes allapot (egy cellaban tobb is allhat): letezo feladat (`#nn`) vagy kod; dontes
+    (`DTnnn`, `Dnn`, a `dontesek/uj/` `DT-F<nn>` helyorzoi is); nyitott tetel (`Nnnn`, a
+    `nyitott/uj/` `N-F<nn>` helyorzoi is); otlettar-sor (`OTnnn`, `adat/otlettar.tsv`);
+    elavult / feltételes / lezárva jeloles; vagy `elvetve: <indok>` (az indok nem ures).
+    A „rád vár” nem onallo allapot: dontes- vagy nyitott-tetel-azonosito mellett all, igy a
+    `/dontes` latja. Egy sor egy kulonallo javaslat, nem egy felsorolassor. A Fable-valaszban a
+    tabla kotelezo (hianya HIBA); mas `naplok/` fajlban nem kotelezo, de ha van, ugyanigy merjuk.
 """
 
 import argparse
@@ -379,6 +401,57 @@ def mutato_cella_jo(cella, szamok, kodok, dontesek):
     return any(t in dontesek for t in MUTATO_DT.findall(c))
 
 
+def _jelolt_tablak(sorok, kezdet, vege, alap_oszlop, elotag):
+    """Egy fajl jelolt tablainak bejarasa (F82, F255 kozos). Elemei:
+    ('hiba', sorszam, uzenet) vagy ('sor', sorszam, cellak, ellenorzott_szoveg).
+    Kulon elem jelzi a megtalalt tablat: ('tabla', sorszam)."""
+    i = 0
+    while i < len(sorok):
+        sor = sorok[i].strip()
+        if vege.match(sor):
+            yield ('hiba', i + 1, '%s: záró jelölő nyitó nélkül' % elotag)
+            i += 1
+            continue
+        m = kezdet.match(sor)
+        if not m:
+            i += 1
+            continue
+        nyito = i + 1
+        yield ('tabla', nyito)
+        oszlopnevek = [x.strip().strip('"\'').lower()
+                       for x in (m.group(1) or alap_oszlop).split(',') if x.strip()]
+        j = i + 1
+        while j < len(sorok) and not vege.match(sorok[j].strip()) \
+                and not kezdet.match(sorok[j].strip()):
+            j += 1
+        if j >= len(sorok) or not vege.match(sorok[j].strip()):
+            yield ('hiba', nyito, '%s: hiányzó záró jelölő (a tábla nem tűnhet el csendben)' % elotag)
+            i = j
+            continue
+        tabla = [(n + 1, sorok[n]) for n in range(i + 1, j) if sorok[n].strip().startswith('|')]
+        if len(tabla) < 3:
+            yield ('hiba', nyito, '%s: a jelölőpár között nincs tábla (fejléc, elválasztó, sor)' % elotag)
+            i = j + 1
+            continue
+        fej = [_mutato_fejnev(c) for c in _mutato_cellak(tabla[0][1])]
+        idx = [fej.index(o) if o in fej else None for o in oszlopnevek]
+        if None in idx:
+            yield ('hiba', tabla[0][0], '%s: nincs ilyen oszlop: %s (fejléc: %s)'
+                   % (elotag, ', '.join(o for o, x in zip(oszlopnevek, idx) if x is None),
+                      ', '.join(fej)))
+            i = j + 1
+            continue
+        for szam, sor_s in tabla[2:]:
+            cellak = _mutato_cellak(sor_s)
+            yield ('sor', szam, cellak, ' '.join(cellak[x] for x in idx if x < len(cellak)))
+        i = j + 1
+
+
+def _sorok(ut):
+    with open(ut, encoding='utf-8', newline='') as f:
+        return f.read().replace('\r\n', '\n').split('\n')
+
+
 def terv_mutato_hibak(briefek, gyoker=REPO):
     """F82: a jelolt `TERVELEM-MUTATO` tablak sorai; hibak: (`fajl:sor`, uzenet)."""
     szamok = {b.szam for b in briefek if b.szam is not None}
@@ -389,57 +462,116 @@ def terv_mutato_hibak(briefek, gyoker=REPO):
         ut = os.path.join(gyoker, terv)
         if not os.path.exists(ut):
             continue
-        with open(ut, encoding='utf-8', newline='') as f:
-            sorok = f.read().replace('\r\n', '\n').split('\n')
-        i = 0
-        while i < len(sorok):
-            sor = sorok[i].strip()
-            if MUTATO_VEGE.match(sor):
-                hibak.append(('%s:%d' % (terv, i + 1), 'terv-mutató: záró jelölő nyitó nélkül'))
-                i += 1
-                continue
-            m = MUTATO_KEZDET.match(sor)
-            if not m:
-                i += 1
-                continue
-            nyito = i + 1
-            oszlopnevek = [x.strip().strip('"\'').lower()
-                           for x in (m.group(1) or 'feladat').split(',') if x.strip()]
-            j = i + 1
-            while j < len(sorok) and not MUTATO_VEGE.match(sorok[j].strip()) \
-                    and not MUTATO_KEZDET.match(sorok[j].strip()):
-                j += 1
-            if j >= len(sorok) or not MUTATO_VEGE.match(sorok[j].strip()):
-                hibak.append(('%s:%d' % (terv, nyito),
-                              'terv-mutató: hiányzó záró jelölő (a tábla nem tűnhet el csendben)'))
-                i = j
-                continue
-            tabla = [(n + 1, sorok[n]) for n in range(i + 1, j) if sorok[n].strip().startswith('|')]
-            if len(tabla) < 3:
-                hibak.append(('%s:%d' % (terv, nyito),
-                              'terv-mutató: a jelölőpár között nincs tábla (fejléc, elválasztó, sor)'))
-                i = j + 1
-                continue
-            fej = [_mutato_fejnev(c) for c in _mutato_cellak(tabla[0][1])]
-            idx = [fej.index(o) if o in fej else None for o in oszlopnevek]
-            if None in idx:
-                hibak.append(('%s:%d' % (terv, tabla[0][0]),
-                              'terv-mutató: nincs ilyen oszlop: %s (fejléc: %s)'
-                              % (', '.join(o for o, x in zip(oszlopnevek, idx) if x is None),
-                                 ', '.join(fej))))
-                i = j + 1
-                continue
-            if dontesek is None:
-                dontesek = _dontes_azonositok(gyoker)
-            for szam, sor_s in tabla[2:]:
-                cellak = _mutato_cellak(sor_s)
-                szoveg = ' '.join(cellak[x] for x in idx if x < len(cellak))
+        for elem in _jelolt_tablak(_sorok(ut), MUTATO_KEZDET, MUTATO_VEGE, 'feladat', 'terv-mutató'):
+            if elem[0] == 'hiba':
+                hibak.append(('%s:%d' % (terv, elem[1]), elem[2]))
+            elif elem[0] == 'sor':
+                _, szam, cellak, szoveg = elem
+                if dontesek is None:
+                    dontesek = _dontes_azonositok(gyoker)
                 if not mutato_cella_jo(szoveg, szamok, kodok, dontesek):
                     hibak.append(('%s:%d' % (terv, szam),
                                   'terv-mutató: a(z) „%s” sor nem mutat létező feladatra (#nn, kod), '
                                   'döntésre, és nincs elavult/feltételes/lezárva jelölése: %s'
                                   % (cellak[0], szoveg[:80])))
-            i = j + 1
+    return hibak
+
+
+# ---------------------------------------------------------------------------
+# F255: a javaslattablak (tanacsadoi valasz, felmeres, jelentes) -- forma: a modul docstringje
+# ---------------------------------------------------------------------------
+
+JAVASLAT_KEZDET = re.compile(r'^<!--\s*JAVASLAT-MUTATO(?:\s+oszlop=(.*?))?\s*-->$')
+JAVASLAT_VEGE = re.compile(r'^<!--\s*/JAVASLAT-MUTATO\s*-->$')
+JAVASLAT_KOTELEZO = re.compile(r'^FABLE_VALASZ_.*\.md$')
+JAVASLAT_N = re.compile(r'(?<![\w-])(N\d+|N-F\d+[a-z]?)(?![\w-])')
+JAVASLAT_OT = re.compile(r'(?<![\w-])(OT\d+)(?![\w-])')
+JAVASLAT_RAD_VAR = re.compile(r'rád\s+vár|szerkesztőre\s+vár', re.IGNORECASE)
+JAVASLAT_ELVETVE = re.compile(r'\belvetve\b', re.IGNORECASE)
+JAVASLAT_ELVETVE_INDOK = re.compile(r'\belvetve\b\**\s*[:—–-]\s*\**\s*(.*)', re.IGNORECASE)
+NYITOTT_TETEL = re.compile(r'^\s*[-*]\s+(?:\*\*)?(N\d+|N-F\d+[a-z]?)(?![\w-])', re.MULTILINE)
+
+
+def _nyitott_azonositok(gyoker):
+    """A NYITOTT_FELADATOK.md (es a nyitott/uj/ helyorzoi) felsorolt N-tetelei."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dontes_nezet as DN
+    if not os.path.exists(os.path.join(gyoker, 'NYITOTT_FELADATOK.md')):
+        return set()
+    return set(NYITOTT_TETEL.findall(DN.nyitott_szoveg(gyoker)))
+
+
+def _otlettar_azonositok(gyoker):
+    ut = os.path.join(gyoker, 'adat', 'otlettar.tsv')
+    if not os.path.exists(ut):
+        return set()
+    return {s.split('\t')[0].strip() for s in _sorok(ut)[1:] if s.strip()}
+
+
+def javaslat_allapot_hiba(cella, ki):
+    """F255: a javaslatsor allapotcellaja; None, ha ervenyes, kulonben az ok.
+    `ki`: dict(szamok, kodok, dontesek, nyitott, otlet)."""
+    c = cella.replace('\\_', '_').replace('\\#', '#')
+    dontes = any(t in ki['dontesek'] for t in MUTATO_DT.findall(c))
+    nyitott = any(t in ki['nyitott'] for t in JAVASLAT_N.findall(c))
+    if JAVASLAT_RAD_VAR.search(c):
+        if dontes or nyitott:
+            return None
+        return ('a „rád vár” nem önálló állapot: létező döntés- (DT…, DT-F<nn>) vagy nyitott '
+                'tétel (N…, N-F<nn>) azonosítóval áll, hogy a /dontes lássa')
+    if dontes or nyitott or mutato_cella_jo(c, ki['szamok'], ki['kodok'], set()):
+        return None
+    if any(t in ki['otlet'] for t in JAVASLAT_OT.findall(c)):
+        return None
+    if JAVASLAT_ELVETVE.search(c):
+        m = JAVASLAT_ELVETVE_INDOK.search(c)
+        if m and len(re.findall(r'\w', m.group(1))) >= 3:
+            return None
+        return 'az „elvetve” csak nem üres indokkal érvényes (`elvetve: <indok>`)'
+    return ('nincs érvényes állapota (létező #nn/kód, DT/D, N, OT, elavult/feltételes/lezárva, '
+            'vagy `elvetve: <indok>`)')
+
+
+def javaslat_mutato_hibak(briefek, gyoker=REPO):
+    """F255: a `naplok/` jelolt `JAVASLAT-MUTATO` tablai; a Fable-valaszban kotelezo tabla."""
+    hibak = []
+    mappa = os.path.join(gyoker, 'naplok')
+    if not os.path.isdir(mappa):
+        return hibak
+    ki = None
+    for gy, _, fajlok in sorted(os.walk(mappa)):
+        for nev in sorted(fajlok):
+            if not nev.endswith('.md'):
+                continue
+            ut = os.path.join(gy, nev)
+            rel = os.path.relpath(ut, gyoker).replace(os.sep, '/')
+            sorok = _sorok(ut)
+            kotelezo = gy == mappa and JAVASLAT_KOTELEZO.match(nev)
+            if not kotelezo and not any(JAVASLAT_KEZDET.match(s.strip()) or JAVASLAT_VEGE.match(s.strip())
+                                        for s in sorok):
+                continue
+            volt_tabla = False
+            for elem in _jelolt_tablak(sorok, JAVASLAT_KEZDET, JAVASLAT_VEGE, 'állapot',
+                                       'javaslat-mutató'):
+                if elem[0] == 'tabla':
+                    volt_tabla = True
+                elif elem[0] == 'hiba':
+                    hibak.append(('%s:%d' % (rel, elem[1]), elem[2]))
+                else:
+                    _, szam, cellak, szoveg = elem
+                    if ki is None:
+                        ki = {'szamok': {b.szam for b in briefek if b.szam is not None},
+                              'kodok': {str(b.fej['kod']) for b in briefek if b.fej.get('kod')},
+                              'dontesek': _dontes_azonositok(gyoker),
+                              'nyitott': _nyitott_azonositok(gyoker),
+                              'otlet': _otlettar_azonositok(gyoker)}
+                    ok = javaslat_allapot_hiba(szoveg, ki)
+                    if ok:
+                        hibak.append(('%s:%d' % (rel, szam), 'javaslat-mutató: a(z) „%s” sor: %s: %s'
+                                      % (cellak[0], ok, szoveg[:80])))
+            if kotelezo and not volt_tabla:
+                hibak.append((rel, 'javaslat-mutató: a tanácsadói válaszból hiányzik a jelölt '
+                                   'javaslattábla (`<!-- JAVASLAT-MUTATO -->`; forma: feladatok.py docstring)'))
     return hibak
 
 
@@ -673,6 +805,7 @@ def ellenoriz(briefek, gyoker=REPO):
         if len(fajlok) > 1:
             hibak.append((', '.join(fajlok), 'kettőzött feladatszám: %d' % szam))
     hibak += terv_mutato_hibak(briefek, gyoker)
+    hibak += javaslat_mutato_hibak(briefek, gyoker)
     ismert = set(szamok)
     for b in briefek:
         for k in ('fugg', 'nem_fugg'):
@@ -1544,9 +1677,22 @@ def tavoli_szamok(gyoker, remote='origin', frissit=True):
     return szamok
 
 
+_NAPLO_SZAM = re.compile(r'^F(\d{2,})_jelentes\.md$')
+
+
+def naplo_szamok(gyoker):
+    """F255: a brief nelkuli menetek (pl. F253, F254) szamat csak a `naplok/F<nn>_jelentes.md` orzi;
+    ezek nelkul a foglalas mar hasznalt szamot adna ki."""
+    d = os.path.join(gyoker, "naplok")
+    if not os.path.isdir(d):
+        return set()
+    return {int(m.group(1)) for f in os.listdir(d) for m in [_NAPLO_SZAM.match(f)] if m}
+
+
 def kovetkezo_szam_tavoli(briefek, gyoker, frissit=True):
-    """A kovetkezo szabad szam a helyi briefek ES a tavoli agak/foglalasok figyelembevetelevel."""
-    alap = kovetkezo_szam(briefek) - 1
+    """A kovetkezo szabad szam a helyi briefek, a helyi jelentesek ES a tavoli agak/foglalasok
+    figyelembevetelevel."""
+    alap = max([kovetkezo_szam(briefek) - 1] + list(naplo_szamok(gyoker)))
     tavoli = tavoli_szamok(gyoker, frissit=frissit)
     return max([alap] + list(tavoli)) + 1
 
