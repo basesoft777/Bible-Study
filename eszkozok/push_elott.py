@@ -760,14 +760,17 @@ def sorban(args):
         print('push_elott: csak dokumentum-diff (%s): a teljes kapu a gép sora nélkül fut, lapot nem generál (F252).' % ok)
         return kapu(args)
     import gepsor
-    with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT):
+    rc_d, valt, _ = git('diff', '--name-only', alap, 'HEAD')
+    # kizárólagos (gépenként egy ilyen), ha a kapu lefuttatja a lapgen-tesztsort (F251); a diff hibájánál az óvatosabb irány
+    kizarolagos = True if rc_d != 0 else lapgen_teszt_kell([x for x in valt.splitlines() if x])
+    with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT, kizarolagos=kizarolagos):
         return kapu(args)
 
 
-def lap_sor(nev):
-    """A lapot generáló lépés sora (a teljes kapuban már sorban áll: akkor nem csinál semmit)."""
+def lap_sor(nev, kizarolagos=False):
+    """A lapot generáló lépés sora (a teljes kapuban már sorban áll: akkor nem csinál semmit). A lapgen-tesztsor `kizarolagos`."""
     import gepsor
-    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT))
+    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT), kizarolagos=kizarolagos)
 
 
 def kapu(args):
@@ -995,7 +998,7 @@ def kapu(args):
     if lapgen_teszt_kell(fajlok) and args.gyors:
         print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
     elif lapgen_teszt_kell(fajlok):
-        with lap_sor('F251 lapgen-tesztsor'):
+        with lap_sor('F251 lapgen-tesztsor', kizarolagos=True):
             fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
                       [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
 

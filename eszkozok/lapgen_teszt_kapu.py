@@ -9,7 +9,7 @@ push-t, minden más bukás igen.
 
 Két feladat:
   * `--futtat` -- lefuttatja a lapgen-tesztsort (`eszkozok/lapgen/tesztek/futtat.py`; az a gép közös sorában fut, `gepsor.py`:
-    egyszerre egy lapgen-futás a gépen, 3–4 GB; a teljes sor 501 teszt, mérve kb. 18 perc), és a bukásokat az alapvonallal veti össze. `--kimenet <fájl>`: futás helyett egy
+    kizárólagos jegy: gépenként egy lapgen-tesztsor fut egyszerre, 3–4 GB; a teljes sor 501 teszt, mérve kb. 18 perc), és a bukásokat az alapvonallal veti össze. `--kimenet <fájl>`: futás helyett egy
     mentett kimenetet minősít (pl. a gazda saját futását, hogy a 18 perces futás ne ismétlődjön).
   * `--kapu [--alap origin/main]` -- a lista érvényes, és csak a `main`-en mért bukással bővülhet (gyors, futás nélkül; CI és push előtt).
 

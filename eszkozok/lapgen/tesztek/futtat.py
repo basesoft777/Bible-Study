@@ -4,7 +4,7 @@
     python eszkozok/lapgen/tesztek/futtat.py szoveg     # csak a megnevezett fájl(ok): teszt_szoveg.py
 
 Kilépési kód: 0, ha minden teszt zöld (a kihagyott teszt nem hiba; a számukat a futás kiírja).
-A futás a gép közös sorában (`eszkozok/gepsor.py`; MUNKAMENET „Menet-ellenőrzés” 5. pont): egyszerre egy lapgen-futás a gépen.
+A futás a gép közös sorában (`eszkozok/gepsor.py`; MUNKAMENET „Menet-ellenőrzés” 5. pont): egyszerre egy lapgen-futás a gépen (kizárólagos jegy; a helyek száma szerint más futás mellette mehet).
 """
 import os
 import sys
@@ -27,7 +27,7 @@ def main(argv):
     else:
         csomag = betolto.discover(ITT, pattern='teszt_*.py', top_level_dir=ITT)
     import gepsor
-    with gepsor.Sor('lapgen-tesztek%s (%s)' % ((': ' + ' '.join(argv)) if argv else '', os.getcwd())):
+    with gepsor.Sor('lapgen-tesztek%s (%s)' % ((': ' + ' '.join(argv)) if argv else '', os.getcwd()), kizarolagos=True):
         eredmeny = unittest.TextTestRunner(verbosity=1).run(csomag)
     print('futott: %d, hiba: %d, bukás: %d, kihagyva: %d' % (
         eredmeny.testsRun, len(eredmeny.errors), len(eredmeny.failures), len(eredmeny.skipped)))
