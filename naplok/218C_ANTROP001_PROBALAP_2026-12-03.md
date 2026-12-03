@@ -89,3 +89,42 @@ Két bemenet-kapu bukott eddig, mindkettő az első hibánál megállítja a lap
 - (C) **A ±1 verses rokon keresés leképezése** a generátorban (új jelölésfajta), F241-tételként, a próbalap előtt. Ez generátorjavítás, ezért a próbalap utána már nem „javítás nélküli” erre a hibára.
 
 A (B)-t javaslom: a próbalap célja a generátor ítélete, és ma a leletek nagyobb része láthatatlan. A kézi forrás, az adat és a kód érintetlen marad.
+
+## A teljes bemenet-felmérés (gazda 16, 2026-12-03; az integrátor kérésére, local_eda3dad8) — a próbalap fő lelete
+
+**Mért lelet:** az ANTROP-001 a generátor bemenet-rétegén 10 soron bukik, két bemenetben, négy alakfajtával. 7 sor a B04-ben (jelöltnapló), 3 sor a B47-ben (a kézi rések proveniencia-sorai). A 72 b-függvényből 69 hiba nélkül fut; a 3 vers szerinti olvasó (`b05_teljesseg`, `b43_karoli_kh`, `b44_tsk`) a szakaszok számításán át fut. A B05 az újramérés után hiba nélkül átmegy. A 19 szakasz-számításból 3 bukik: a `kizart` (B04), a `miert_fontos` és az `ertelmezes` (B47); a többi 16 számítása és kapuja hibátlan. Nem rendereltem, és semmit nem javítottam.
+
+- **Eszköz:** `naplok/218C_ANTROP001_bemenet_felmeres.py`, csak olvas. Hívás: `~/py311/bin/python naplok/218C_ANTROP001_bemenet_felmeres.py <gyökér>`, a gép sorában, rendes jeggyel. 42 mp, csúcs 2,8 GB. Négy része van:
+  1. minden `b<nn>_*` függvény külön;
+  2. a 19 szakasz `szamit`-ja és kapuja külön, a `fo.lap_keszit` sorrendjében;
+  3. a B04 soronként;
+  4. a B47 proveniencia-sorai soronként.
+  A hiba mindenütt elkapva, nem áll meg. A B04-részletet az integrátor saját próbája is igazolta: a 7 sor egyezik.
+
+| # | bemenet | hely (sor) | alakfajta | hibaszöveg (rövidítve) |
+|---|---|---|---|---|
+| 1 | B04 | `adat/jeloltek.tsv:17`, Fil 1:27 | régi migrációs forrásleírás, keresési fajta nélkül | a jelölés forrása nincs leképezve a 3. szakasz táblájára: `döntési fájl 8. szakasz (migrálva F1.6-ban)` |
+| 2 | B04 | `adat/jeloltek.tsv:619`, Luk 9:55-56 | ismeretlen jelölésfajta: rokon szópár ±1 versen belül | … nincs leképezve …: `rokon (G4151\|G4152) × (G5590\|G5591) ±1 vers` |
+| 3 | B04 | `:620`, ApCsel 4:31-32 | ua. | ua. |
+| 4 | B04 | `:621`, ApCsel 20:23-24 | ua. | ua. |
+| 5 | B04 | `:624`, 2Kor 1:22-23 | ua. | ua. |
+| 6 | B04 | `:625`, 1Pét 3:19-20 | ua. | ua. |
+| 7 | B04 | `:627`, Júd 1:19-20 | ua. | ua. |
+| 8 | B47 | `miert_fontos` rés, 13. sor | kézi forrássor jegyzéken kívüli fájllal, névtábla-sor nélkül | `'LXX_OS/genesis.tsv'` nem egyértelmű jegyzékbeli bemenet (0 találat), és nincs `kezi_forrasfajl` névtábla-sora |
+| 9 | B47 | `miert_fontos` rés, 25. sor | ua. | `'LXX_OS/job-lxx.tsv'` … (0 találat) … |
+| 10 | B47 | `ertelmezes` rés, 13. sor | ua. | `'LXX_OS/genesis.tsv'` … (0 találat) … |
+
+- **Alakfajtánként:**
+  - A ±1 verses rokon szópár (6 sor) a motívum dokumentált keresése, de a generátor nem ismeri: ez a generátor hiánya.
+  - A Fil 1:27 forrásleírása az adat régi, F1.6-os migrációs maradéka.
+  - A B47-sorok egy-egy LXX-fájlt neveznek meg (`LXX_OS/…`), amely a forrásjegyzékben nem áll, és névtábla-sora sincs. Hogy a jegyzék, a névtábla vagy a kézi forrás oldalán van-e a hiány, nem döntöttem el.
+  - Mind a 10 ellenőrizetlen.
+- **A felmérés határa:**
+  - A három bukó szakaszban a hiba utáni ágak nem futottak. A `kizart` a B04 után számol és a kapuja is ott áll; a `kezi_res` a 13. sor után a jelölő-ellenőrzést nem végezte el. A B47 proveniencia-sorait ezért külön, soronként is lefuttattam.
+  - A megjelenítés kapui (a nyersjel-kapu, az ismétlés- és alakkapuk, az `olvasoi_kapu.py`, a `visszaeses_kapu.py`) renderelés nélkül nem mérhetők, és nem futottak.
+- **Az ítélet a generátorról** (IRANY 1.: a próbalap dönti el, jó-e a generátor): egy befagyasztott motívum javítás nélkül nem megy át a bemenet-rétegen. Két bukás a generátor hiánya: a ±1 verses keresés és a jegyzéken kívüli kézi forrásfájl kezelése. Egy bukás régi adat-alak (Fil 1:27). A B05 mérőeszköz-hiba volt, javítva (P4a). A 16 hibátlan szakasz és a 69 hibátlan b-függvény azt mutatja, hogy a bemenet-réteg nagy része a negyedik lapon is működik. A lap szövegéről és a megjelenítés kapuiról ez a mérés semmit nem mond.
+
+## Döntés kell (az integrátor; a fenti A/B/C helyett, a teljes kép alapján)
+- (A) **A próbalap eredménye ez a táblázat:** a generátor a bemenet-rétegen nem megy át; a 10 sor gyökerenként F241-tétel lesz. A javítás után a próbalapot új, befagyasztott motívumon kell megismételni, ha a „javítás nélkül” mérce tartja magát.
+- (B) **Folytatás egy repón kívüli próba-gyökérben:** a 10 sort ideiglenesen kihagyva a generátor renderel, és a megjelenítés kapuinak leletei is látszanak. Ez lapgen-futás, ezért a gép sorában, `--kizarolagos`-szal megy. A repóban semmi nem változik.
+Javaslatom a (B), egyszer, mert a megjelenítési réteg ítélete nélkül a próbalap csak a bemenet-réteget méri.
