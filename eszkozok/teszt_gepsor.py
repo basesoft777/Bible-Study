@@ -340,13 +340,23 @@ class GepsorTeszt(unittest.TestCase):
         self.assertEqual(sorok[0]['leiras'], 'a b c')
 
     def test_naplo_irasi_hiba_csendes(self):
-        with open(os.path.join(self.tmp, gepsor.NAPLO_NEV), 'w'):
-            pass
-        os.chmod(os.path.join(self.tmp, gepsor.NAPLO_NEV), 0o444)
+        def hibas_open(*a, **k):
+            raise OSError('írási hiba (teszt)')
+
+        gepsor.open = hibas_open   # a modul `open`-je: a hiba platformtól és jogosultságtól függetlenül kikényszerítve
         try:
             gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'x')   # nem dob kivételt
         finally:
-            os.chmod(os.path.join(self.tmp, gepsor.NAPLO_NEV), 0o666)
+            del gepsor.open
+        self.assertFalse(os.path.exists(gepsor.naplo_utvonal(self.kv)))
+
+    def test_naplo_masodik_fejlec_nem_adatsor(self):
+        ut = gepsor.naplo_utvonal(self.kv)
+        gepsor.naplo_ir(self.kv, 'belep', 'j1', 'rendes', 'x')
+        with open(ut, 'a', encoding='utf-8', newline='\n') as f:
+            f.write('\t'.join(gepsor.NAPLO_FEJ) + '\n')   # egy másik első író fejléce
+        gepsor.naplo_ir(self.kv, 'vege', 'j1', 'rendes', 'x', vart=0, futott=1)
+        self.assertEqual([r['esemeny'] for r in gepsor.naplo_olvas(ut)], ['belep', 'vege'])
 
     def test_naplo_parancs(self):
         os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp

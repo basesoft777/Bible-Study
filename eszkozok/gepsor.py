@@ -114,7 +114,9 @@ def naplo_olvas(ut):
         return []
     if not sorok or sorok[0].split('\t') != NAPLO_FEJ:
         return []
-    return [dict(zip(NAPLO_FEJ, s.split('\t'))) for s in sorok[1:] if s.strip() and len(s.split('\t')) == len(NAPLO_FEJ)]
+    # a két egyidejű első írótól származó második fejléc nem adatsor
+    return [dict(zip(NAPLO_FEJ, m)) for m in (s.split('\t') for s in sorok[1:] if s.strip())
+            if len(m) == len(NAPLO_FEJ) and m != NAPLO_FEJ]
 
 
 def naplo_osszesit(sorok):

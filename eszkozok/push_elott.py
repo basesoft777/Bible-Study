@@ -413,7 +413,9 @@ def lapgen_teszt_kell(fajlok, gyoker=ROOT):
 def _e28_indulna(fajlok):
     """Indítaná-e a változás az E28-at (a generált nézetet újragenerálja). Hibánál igen (a biztonságos irány: sorba áll)."""
     try:
-        sys.path.insert(0, os.path.join(ROOT, 'eszkozok', 'ellenorzes'))
+        ut = os.path.join(ROOT, 'eszkozok', 'ellenorzes')
+        if ut not in sys.path:
+            sys.path.append(ut)   # a végére: az `eszkozok/` azonos nevű modulját ne takarja el
         import szabalyok
         return bool(szabalyok._e28_indul(list(fajlok)))
     except Exception:
