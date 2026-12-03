@@ -119,6 +119,33 @@ class Pillanatkep(unittest.TestCase):
         """GK-06: az opcionális teljesség-mérés hiánya kimondott hiány (None), nem üres lista és nem hiba."""
         self.assertIsNone(dontes_be.b05_teljesseg(self._repo(None), MotivumId('PROBA-001'), set()))
 
+    def test_p4a_szopar_mod_forrassora_atmegy_a_b05_on(self):
+        """F241.P4a: a `teljesseg_meres.py` szópár módú (`--kollokacio`) Strong-forrássora a valódi ANTROP-001-adatból,
+        az eszköz saját függvényeivel (`parok`, `rokon_terkep`, `szopar_strongok`, `szopar_leiras`,
+        `strong_forrassor`; a rokon-paraméter a `naplok/F123_teljesseg_ANTROP-001.md` fejlécéből) átmegy a B05
+        frissességi kapuján a generátor mai Strong-halmazával (`vizsgalat.szamit`: a B03 sorok Strongjai). A gyökérok: a
+        kollokációs ág eddig nem írta a `strong=` mezőt, és a teszt csak kézzel írt forrássort nézett."""
+        import os
+        import teljesseg_meres as tm
+        mid = 'ANTROP-001'
+        par_lista = tm.parok(mid, os.path.join(kozos.GYOKER, 'adat', 'elofordulasok.tsv'))
+        rokon = tm.rokon_terkep('G4151=G4152,G5590=G5591')
+        strongok = tm.szopar_strongok(par_lista, rokon)
+        forrassor = tm.strong_forrassor(strongok, 2, '2026-12-03T00:00Z', szopar=tm.szopar_leiras(par_lista, rokon))
+        self.assertIn('| strong=G4151+G4152+G5590+G5591+H2416+H5315 |', forrassor)
+        m = MotivumId(mid)
+        valodi = bemenet.Bemenet(kozos.GYOKER)
+        mai = frozenset(strong.kod for sor in bemenet.b03_elofordulasok(valodi, m) for strong in sor.strongok)
+        self.assertEqual(mai, frozenset({'G4151', 'G4152', 'G5590', 'G5591', 'H2416', 'H5315'}))
+        repo = self._repo(forrassor)
+        repo_m = MotivumId('PROBA-001')
+        keresesek = dontes_be.b05_teljesseg(repo, repo_m, mai)
+        self.assertEqual([(k.kulcs.ertek, k.versszam) for k in keresesek], [('strong', 2), ('karoli', 1)])
+        # a régi (strong= nélküli) szópár-alak továbbra is BUKÁS: a kapu nem lazult
+        with self.assertRaises(bemenet.BemenetHiba):
+            dontes_be.b05_teljesseg(self._repo(forrassor.replace('| strong=G4151+G4152+G5590+G5591+H2416+H5315 ', '')),
+                                    repo_m, mai)
+
     def test_gk03_a_mintalapok_pillanatkepe_friss(self):
         for azonosito in MINTALAPOK:
             self.assertEqual(len(melleklet(azonosito).vizsgalat.keresesek), 3, azonosito)

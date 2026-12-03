@@ -476,3 +476,13 @@ Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy
   - A hiánylista kiírásához a `teszt_tervor.py`-ba ideiglenesen egy `print` került, utána visszaállítottam; nincs a diffben.
 
 **Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
+
+
+## F241.P4a — a teljesség-mérés szópár módja is írja a `strong=` mezőt (gazda 15, 2026-12-03, D58)
+
+**Mért lelet:** a `teljesseg_meres.py` szópár módú Strong-forrássora (ANTROP-001) eddig nem tartalmazta a mért halmazt, ezért a B05 frissességi kapun egyetlen szópár módú pillanatkép sem mehetett át. Most a forrássorban ez áll: `strong=G4151+G4152+G5590+G5591+H2416+H5315`. Ez azonos a generátor mai halmazával (a B03 sorok Strongjai), és a kapu átengedi.
+
+- **Eszköz** (`eszkozok/teljesseg_meres.py`): a forrássor egy függvényben készül mindkét módban (`strong_forrassor`, `szopar_strongok`, `szopar_leiras`). Az egyszavas ág alakja betűre a régi, a szópár mód egy `strong=` mezővel bővült. A B05 kapu nem változott.
+- **Teszt** (`eszkozok/lapgen/tesztek/teszt_dontes.py` `Pillanatkep.test_p4a_szopar_mod_forrassora_atmegy_a_b05_on`): a forrássor a valódi ANTROP-001-adatból, az eszköz saját függvényeivel készül, és átmegy a `b05_teljesseg`-en a generátor mai halmazával. A régi, `strong=` nélküli alak továbbra is BUKÁS. Eredmény: `futtat.py dontes.Pillanatkep` 4 OK, a `teszt_teljesseg_meres.py` 11 OK.
+
+**Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
