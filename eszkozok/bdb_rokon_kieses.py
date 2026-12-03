@@ -82,7 +82,7 @@ ARVA_EN = re.compile(r'\s+[,;:.)]|\s*\(\s*\)')
 # a nyelvnév nem kiesett szót vezet be (jelzőként, hivatkozásként, irodalmi címben áll): utána / előtte
 NEM_SZO_UTANA = re.compile(r'\s*(?:usage|tribes?\b|have distinct|with the subjunctive|literally|in derivatives|in compounds|'
                            r'verb flee|dialect|the ordinary|&\s|and (?:Arabic|Ethiopic|Syriac)\b|\d+(?![\d.])|Versions|'
-                           r'Lexicons?\b|Dichter|Heid\b)')
+                           r'Lexicons?\b|Dichter|Heid\b|Nos?\b|Actes\b|version\b)')
 NEM_SZO_ELOTTE = re.compile(r'(?:\bin|\bthe|\bvulgar|\bnorth\.|\bClass\.|\bGeogr\.|\bReste)\s+$')
 ZARO = ';:.)'
 
