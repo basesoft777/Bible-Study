@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-03",
-   "commit": "d0d15b65"
+   "datum": "2026-12-04",
+   "commit": "70824cf2"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8220,6 +8220,6 @@
     "fejlec_oszlopszam": 8
    }
   ],
-  "kesz_db": 271
+  "kesz_db": 273
  }
 }
