@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-szo_eredet.py — a szó eredetének közös kiolvasója (F262, a szerkesztő 2026-12-04-i döntése; Fable-válasz
+szo_eredet.py — a szó eredetének közös kiolvasója (F262, DT1042; Fable-válasz
 1., 4., 5., 6. javaslat: naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md).
 
 Egy Strong-számhoz determinisztikusan, a `konkordancia/` tábláiból kiolvassa, mit mond
@@ -16,7 +16,7 @@ forrás nélkül, ítélet nélkül:
 
 A rokonság címkéje „közös gyök”, nem „egyezik”. A forrás hallgatása kiírva („… nem
 negatív lelet”). A családtag versszámmal áll (versek nélkül), a tulajdonnév jelölve,
-nem kiszűrve. A gyökcsalád NEM jelölt: nem megy az adat/jeloltek.tsv-be (a szerkesztő 2026-12-04-i döntése).
+nem kiszűrve. A gyökcsalád NEM jelölt: nem megy az adat/jeloltek.tsv-be (DT1041).
 
 A modul nem importálja a lekerdez.py-t (a lekerdez.py importálja őt). TSV-olvasás
 split('\\t')-tel, csv modul nélkül (CLAUDE.md „TSV-olvasás”).
@@ -112,7 +112,9 @@ def _norm_strong(s):
 
 _SZAMLISTA = r"H\d+(?:(?:\s*,\s*|\s+and\s+|\s+or\s+)H\d+)*"
 _COMPARE = re.compile(r"compare\s+(" + _SZAMLISTA + r")")
-_FROM = re.compile(r"\bfrom\s+(?:the same as\s+)?(" + _SZAMLISTA + r")")
+# „from [a plural of / the root of / active participle of …] H…”; a „from the same as H…” NEM
+# származtatás (a szó ugyanabból ered, mint a megnevezett), az egyéb viszonyok közé megy.
+_FROM = re.compile(r"\bfrom\s+(?!the same as\b)(?:[A-Za-z' ]{0,40}?\s)?(" + _SZAMLISTA + r")")
 
 
 def strong_szarmaztatas_heber(nyers):
@@ -156,36 +158,74 @@ def _gorog_szavak(s):
     return re.findall(r"[α-ω]+", norm_gorog(s))
 
 
-def _elso_zarojel(szoveg, hatar):
-    """A szöveg első `hatar` jelén belüli első kerek zárójeles csoport (egymásba ágyazva
-    is, kiegyensúlyozva), különben None."""
-    resz = szoveg[:hatar]
-    i = resz.find("(")
-    if i < 0:
-        return None
-    mely = 0
-    for j in range(i, len(szoveg)):
-        c = szoveg[j]
+def _gorog_szavak_indexszel(s):
+    """(szó, index): a Strong homonima-indexe („ειμι.1”) megmarad; index nélkül None."""
+    return [(m.group(1), m.group(2)) for m in re.finditer(r"([α-ω]+)(?:\.(\d+))?", norm_gorog(s))]
+
+
+_BETU = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u05FF]{2,}")
+_NEM_EREDET = re.compile(r"^(?:but\b|imperfect\b|Winer|from Homer|male\b|\d|v\. infr|Note\b)")
+_KULCSSZO = re.compile(r"^(?:akin|from|perhaps|apparently|probably|cf\.?|compare|prob\.)\b")
+
+
+def _zarojelek(szoveg, hatar):
+    """A szöveg első `hatar` jelén belüli kerek zárójeles csoportok (kiegyensúlyozva,
+    egymásba ágyazva is); a lezáratlan csoport a vizsgált szakasz végéig tart."""
+    ki, mely, kezd = [], 0, None
+    for j, c in enumerate(szoveg[:hatar]):
         if c == "(":
+            if mely == 0:
+                kezd = j
             mely += 1
-        elif c == ")":
+        elif c == ")" and mely > 0:
             mely -= 1
             if mely == 0:
-                return szoveg[i + 1:j].strip()
+                ki.append(szoveg[kezd + 1:j].strip())
+    if mely > 0 and kezd is not None:  # a forrás kiegyensúlyozatlan zárójele (pl. Thayer G0018): a fej végéig
+        ki.append(szoveg[kezd + 1:hatar].strip())
+    return ki
+
+
+def _eredetszeru(csoport):
+    """Eredet-jellegű-e a zárójel: görög/héber szót vagy kulcsszót (akin, from, …) tartalmaz,
+    és nem ismert nem-eredet minta (but …, imperfect …, Winer …, szám). Heurisztika: a
+    kimenet a zárójel szövegét szó szerint adja, kézi olvasásra."""
+    c = csoport.strip()
+    if not c or _NEM_EREDET.match(c):
+        return False
+    return bool(_BETU.search(c) or _KULCSSZO.match(c))
+
+
+def _fej_zarojel(szoveg, hatar):
+    for c in _zarojelek(szoveg, hatar):
+        if _eredetszeru(c):
+            return c[:200]
     return None
 
 
-def thayer_fej_zarojel(szocikk):
-    """A Thayer-szócikk fejének zárójele: a „G… — ” előtag utáni szöveg az első kettősponttal
-    vagy pontosvesszővel végződő fejrészig; az abban álló első zárójeles csoport."""
+def _thayer_fej(szocikk):
+    """A fej a „G… — ” előtag után a szinten (0. zárójelmélység) első kettősponttal,
+    pontosvesszővel vagy „n. ” sorszámmal végződő rész, legfeljebb 300 jel."""
     t = re.sub(r"^G\d+\s+—\s+", "", szocikk)
-    fej = re.split(r"[:;]|\d\.\s", t, maxsplit=1)[0]
-    return _elso_zarojel(fej, 200)
+    mely = 0
+    for j, c in enumerate(t[:300]):
+        if c == "(":
+            mely += 1
+        elif c == ")":
+            mely = max(0, mely - 1)
+        elif mely == 0 and (c in ":;" or (c.isdigit() and t[j + 1:j + 3] == ". ")):
+            return t[:j]
+    return t[:300]
+
+
+def thayer_fej_zarojel(szocikk):
+    """A Thayer-fej első eredet-jellegű zárójele (heurisztika), különben None."""
+    return _fej_zarojel(_thayer_fej(szocikk), 300)
 
 
 def lsj_fej_zarojel(szocikk):
-    """Az LSJ-szócikk első ~100 jelén belüli első kerek zárójeles csoport."""
-    return _elso_zarojel(szocikk, 100)
+    """Az LSJ-szócikk első ~150 jelén belüli első eredet-jellegű zárójel (heurisztika)."""
+    return _fej_zarojel(szocikk, 150)
 
 
 # ---------------------------------------------------------------------------
@@ -241,9 +281,9 @@ def _heber(strong, tabla, versek_ut):
         if not gyoksorok:
             sorok.append({"forras": "OSHL", "cimke": "gyök és család",
                           "szoveg": f"az OSHL-nek nincs gyökcsaládja a szóhoz (single / —); {HALLGAT_JEL}"})
+        gyok_adat = []
         for g in gyoksorok.values():
             gyok = g["gyok"] if g["gyok"] != "—" else g["lemma"]
-            gyokok.append(gyok)
             tagid = [g["oshl_id"]] + [x for x in g["etym_cel"].split(",") if x and x != "—"]
             # a gyökcsalád Strong-számos tagjai (a szó maga is, külön jelölve)
             ertek = {}
@@ -253,29 +293,36 @@ def _heber(strong, tabla, versek_ut):
                     continue
                 e = ertek.setdefault(t["strong"], {"lemma": t["lemma"], "szofaj": set(), "bdb": t["bdb_id"]})
                 e["szofaj"].add(t["szofaj"])
+            gyok_adat.append((g, gyok, ertek))
+        mind = sorted({s for _, _, e in gyok_adat for s in e})
+        v = _versek(versek_ut, mind) if mind else {}
+        sajat_v = v.get(strong, set())
+        lattott = {}
+        for g, gyok, ertek in gyok_adat:
+            gyokok.append(gyok)
             sorok.append({"forras": "OSHL", "cimke": "gyök",
                           "szoveg": f"{gyok} (oshl_id={g['oshl_id']}, bdb_id={g['bdb_id']}"
                                     f"{', Strong-szám nélküli gyökszócikk' if not g['strong'].startswith('H') else ''})"})
+            tg, ujak = [], set()
             for s in sorted(ertek):
-                tagok.append({"strong": s, "szo": szotar[s]["Szótő"] if s in szotar else ertek[s]["lemma"],
-                              "szofaj": "/".join(sorted(ertek[s]["szofaj"])),
-                              "tulajdonnev": any(z.startswith("Np") for z in ertek[s]["szofaj"]),
-                              "maga": s == strong, "gyok": gyok})
-    if tagok:
-        v = _versek(versek_ut, [t["strong"] for t in tagok])
-        sajat_v = v[strong] if strong in v else set()
-        ujak = set()
-        for t in tagok:
-            t["versek"] = len(v[t["strong"]])
-            if not t["maga"]:
-                ujak |= v[t["strong"]]
-        ujak -= sajat_v
-        sorok.append({"forras": "OSHL", "cimke": f"család ({CIMKE_KOZOS_GYOK}; a szó maga is tag)",
-                      "szoveg": f"{len(tagok)} tag, a szón kívül {len(ujak)} új vers; versszám a TAHOT-ban",
-                      "tagok": tagok, "uj_versek": len(ujak)})
-    elif sajat and any(r["etym_tipus"] in ("sub", "main") for r in sajat):
-        sorok.append({"forras": "OSHL", "cimke": "család",
-                      "szoveg": f"nincs Strong-számos tag az OSHL-gyök alatt; {HALLGAT_JEL}"})
+                t = {"strong": s, "szo": szotar[s]["Szótő"] if s in szotar else ertek[s]["lemma"],
+                     "szofaj": "/".join(sorted(ertek[s]["szofaj"])),
+                     # tulajdonnév: ha az OSHL minden szófaja Np; vegyes szófajnál nem jelöljük egésznek
+                     "tulajdonnev": all(z.startswith("Np") for z in ertek[s]["szofaj"]),
+                     "maga": s == strong, "gyok": gyok, "versek": len(v[s])}
+                tg.append(t)
+                if not t["maga"]:
+                    ujak |= v[s]
+                lattott.setdefault(s, t)
+            ujak -= sajat_v
+            if tg:
+                sorok.append({"forras": "OSHL", "cimke": f"család ({CIMKE_KOZOS_GYOK}; a szó maga is tag; gyök: {gyok}, {g['oshl_id']})",
+                              "szoveg": f"{len(tg)} tag, a szón kívül {len(ujak)} új vers; versszám a TAHOT-ban",
+                              "tagok": tg, "uj_versek": len(ujak)})
+            else:
+                sorok.append({"forras": "OSHL", "cimke": f"család (gyök: {gyok}, {g['oshl_id']})",
+                              "szoveg": f"nincs Strong-számos tag az OSHL-gyök alatt; {HALLGAT_JEL}"})
+        tagok = [lattott[s] for s in sorted(lattott)]
     return {"szo": row["Szótő"], "sorok": sorok, "tagok": tagok,
             "forrasfajlok": ["Strong_szotar.tsv", "OSHL_lexikalis_index.tsv", "TAHOT_kivonat.tsv"],
             "scope": "Strong+OSHL+TAHOT-teljes"}
@@ -321,23 +368,37 @@ def _gorog(strong, tabla, versek_ut):
         if g in szotar:
             kulcsok.add(norm_gorog(szotar[g]["Szótő"]))
             gyokok.append(szotar[g]["Szótő"])
-    tagok = []
+
+    def tulaj(r):
+        return "tulajdonnév" in r["Szófaj"] or r["Szótő"][:1].isupper()
+
+    def tag(s, r, maga=False):
+        return {"strong": s, "szo": r["Szótő"], "szofaj": r["Szófaj"], "tulajdonnev": tulaj(r),
+                "maga": maga, "onallo_strong_nelkuli_eredet": "nem önálló Strong-számos" in r["Gyök/Származtatás"]}
+    tagok, kerdes = [], []
     for s, r in szotar.items():
         if s == strong or not s.startswith("G"):
             continue
-        szavak = set(_gorog_szavak(r["Gyök/Származtatás"]))
-        if (szavak & kulcsok) or norm_gorog(r["Szótő"]) in kulcsok:
-            tagok.append({"strong": s, "szo": r["Szótő"], "szofaj": r["Szófaj"],
-                          "tulajdonnev": "tulajdonnév" in r["Szófaj"], "maga": False,
-                          "onallo_strong_nelkuli_eredet": "nem önálló Strong-számos" in r["Gyök/Származtatás"]})
-    tagok.append({"strong": strong, "szo": row["Szótő"], "szofaj": row["Szófaj"],
-                  "tulajdonnev": "tulajdonnév" in row["Szófaj"], "maga": True,
-                  "onallo_strong_nelkuli_eredet": "nem önálló Strong-számos" in nyers})
+        biztos = norm_gorog(r["Szótő"]) in kulcsok
+        kerdes_van = False
+        for szo, index in _gorog_szavak_indexszel(r["Gyök/Származtatás"]):
+            if szo in kulcsok:
+                if index is None:
+                    biztos = True
+                else:
+                    kerdes_van = True  # a Strong homonima-indexe: nem eldönthető, melyik azonos szóra utal
+        if biztos:
+            tagok.append(tag(s, r))
+        elif kerdes_van:
+            kerdes.append(tag(s, r))
+    tagok.append(tag(strong, row, maga=True))
     tagok.sort(key=lambda t: t["strong"])
-    v = _versek(versek_ut, [t["strong"] for t in tagok])
+    kerdes.sort(key=lambda t: t["strong"])
+    v = _versek(versek_ut, [t["strong"] for t in tagok + kerdes])
     ujak = set()
-    for t in tagok:
+    for t in tagok + kerdes:
         t["versek"] = len(v[t["strong"]])
+    for t in tagok:
         if not t["maga"]:
             ujak |= v[t["strong"]]
     ujak -= v[strong]
@@ -353,6 +414,13 @@ def _gorog(strong, tabla, versek_ut):
         sorok.append({"forras": "Strong (egyforrású)", "cimke": "család",
                       "szoveg": f"nincs más szó, amelynek szótári származtatása a lemmára ({kulcs_szoveg}) "
                                 f"hivatkozna; {HALLGAT_JEL}"})
+    if kerdes:
+        sorok.append({"forras": "Strong (egyforrású)",
+                      "cimke": "homonim-indexes származtatás (nem eldönthető, nincs a családtagok közt)",
+                      "szoveg": f"{len(kerdes)} szó, amelynek Strong-származtatása a lemmára indexszel utal "
+                                "(pl. „ειμι.1”): a tábla nem mondja meg, melyik azonos alakú szóra; a tagszámba "
+                                "és az új versekbe nem számít",
+                      "tagok": kerdes})
     return {"szo": row["Szótő"], "sorok": sorok, "tagok": tagok,
             "forrasfajlok": ["Strong_szotar.tsv", "Thayer_teljes.tsv", "LSJ_teljes.tsv", "TAGNT_kivonat.tsv"],
             "scope": "Strong+Thayer+LSJ+TAGNT-teljes"}

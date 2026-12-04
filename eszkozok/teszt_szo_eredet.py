@@ -29,6 +29,14 @@ import szo_eredet as se  # noqa: E402
 import lekerdez  # noqa: E402
 
 
+def _sor_ut(fajl, g):
+    with open(se.KONK / fajl, encoding="utf-8") as f:
+        for sor in f:
+            if sor.startswith(g + "\t"):
+                return sor.rstrip("\n").split("\t")[2]
+    raise KeyError(g)
+
+
 def _sor(e, forras, cimke_resz):
     return [s for s in e["sorok"] if s["forras"].startswith(forras) and cimke_resz in s["cimke"]]
 
@@ -127,8 +135,16 @@ class Szetvalasztas(unittest.TestCase):
         self.assertEqual(r["from"], ["H0012", "H0345"])
         r = se.strong_szarmaztatas_heber("feminine of H7")
         self.assertEqual(r, {"from": [], "vo": [], "egyeb": ["H0007"]})
+        # a „from the same as” NEM származtatás (a brief szerint egyéb viszony)
         r = se.strong_szarmaztatas_heber("from the same as H5")
-        self.assertEqual(r["from"], ["H0005"])
+        self.assertEqual(r, {"from": [], "vo": [], "egyeb": ["H0005"]})
+        # a „from” módosítóval is származtatás (F262 ellenőri lelet: 145 szócikk)
+        r = se.strong_szarmaztatas_heber("from the plural of H1121 and H3292")
+        self.assertEqual(r["from"], ["H1121", "H3292"])
+        r = se.strong_szarmaztatas_heber("from the root of H1129")
+        self.assertEqual(r["from"], ["H1129"])
+        r = se.strong_szarmaztatas_heber("from active participle of H1984")
+        self.assertEqual(r["from"], ["H1984"])
 
     def test_gorog_normalizalas(self):
         self.assertEqual(se.norm_gorog("πνεῦμα"), "πνευμα")
@@ -140,6 +156,42 @@ class Szetvalasztas(unittest.TestCase):
         self.assertEqual(se.thayer_fej_zarojel("G4151 — πνεῦμα πνεύματος, τό (πνέω), Greek writings: 1. x"), "πνέω")
         self.assertIsNone(se.thayer_fej_zarojel("G1606 — ἐκπνέω : 1 aorist x (from (Soph))"))
         self.assertIsNone(se.lsj_fej_zarojel("ψῡχ-ή, ἡ, life, λύθη ψ. τε μένος τε"))
+
+    def test_fej_zarojel_valos_szocikkeken(self):
+        def sor(fajl, g):
+            return _sor_ut(fajl, g)
+        # hamis negatívok (ellenőri lelet): a zárójel belsejében vágott fej
+        self.assertIn("akin", se.thayer_fej_zarojel(sor("Thayer_teljes.tsv", "G0018")))
+        self.assertIn("from", se.thayer_fej_zarojel(sor("Thayer_teljes.tsv", "G0040")))
+        self.assertIn("προφημι", se.thayer_fej_zarojel(sor("Thayer_teljes.tsv", "G4396")))
+        # hamis pozitívok: nem eredet-jellegű zárójelek
+        for g in ("G5207", "G0907", "G1100"):
+            self.assertIsNone(se.thayer_fej_zarojel(sor("Thayer_teljes.tsv", g)), g)
+        for g in ("G3056", "G1515", "G1100"):
+            self.assertIsNone(se.lsj_fej_zarojel(sor("LSJ_teljes.tsv", g)), g)
+        # a valódi eredet-zárójelet nem takarja el egy korábbi rövidítés
+        self.assertIn("ἔρδω", se.lsj_fej_zarojel(sor("LSJ_teljes.tsv", "G2041")))
+
+
+class TobbGyok(unittest.TestCase):
+    def test_h6030_gyokonkent_kulon_csalad_es_egyedi_n(self):
+        e = se.kiolvas("H6030")
+        csaladok = _sor(e, "OSHL", "család")
+        self.assertEqual(len(csaladok), 3)  # három OSHL-gyök, külön sor
+        for c in csaladok:
+            self.assertEqual(len([t for t in c["tagok"] if t["maga"]]), 1)  # a szó gyökönként egyszer
+        # n = a különböző Strong-számok száma, nem a sorok összege
+        self.assertEqual(e["n"], len({t["strong"] for c in csaladok for t in c["tagok"]}))
+        self.assertEqual(e["n"], 10)
+
+    def test_gorog_homonima_index_nem_csalad(self):
+        e = se.kiolvas("G1510")
+        csalad = _sor(e, "Strong (egyforrású)", "család (")[0]["tagok"]
+        tagok = {t["strong"] for t in csalad}
+        kerdes = {t["strong"] for t in _sor(e, "Strong (egyforrású)", "homonim-indexes")[0]["tagok"]}
+        self.assertNotIn("G0549", tagok)  # ἄπειμι „menni” (ειμι.1)
+        self.assertIn("G0549", kerdes)
+        self.assertIn("G0548", tagok)  # ἄπειμι „távol lenni”, index nélküli „ειμι”
 
 
 class Hallgatas(unittest.TestCase):

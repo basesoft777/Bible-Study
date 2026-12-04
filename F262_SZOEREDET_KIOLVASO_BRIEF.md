@@ -7,10 +7,10 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: fut
 alap: c572d028
 merce_vakfolt: a gépi teszt azt védi, hogy a kiolvasó a táblák mai tartalmából a mért számokat adja és nem ítél; azt nem, hogy egy kutató a forrásonként külön sorokból jól olvassa ki, mi a szó valódi eredete (a Strong és az OSHL néha ellentmond, és a címke csak „közös gyök”), és a görög lemma-kötés a homonim szavakat egybeteheti
-szerkeszto_szava: „Minden együtt / két gépes” (2026-12-04, chat; a szerkesztő 2026-12-04-i döntése; az indításra: „Igen, indítsd”)
+szerkeszto_szava: „Minden együtt / két gépes” (2026-12-04, chat; DT1042; az indításra: „Igen, indítsd”)
 ad: egy közös, determinisztikus kiolvasó függvény a szó eredetére (`eszkozok/szo_eredet.py`) és egy külön `lekerdez.py eredet <Strong>` alparancs, amely forrásonként külön sorban adja a Strong-származtatást, az OSHL-gyököt és -családot (héber), a Strong-, Thayer-, LSJ-eredetet és a lemma szerint kötött családot (görög), minden futásnál proveniencia-sorral
 kovetkezo: független ellenőr, majd PR és merge-kérés az integrátornak
 olvas: [eszkozok/strong_util.py]
@@ -23,7 +23,7 @@ fugg: []
 *FELADATOK #262 · Modell: sonnet · v1 · 2026.12.04 · nehéz kör (független ellenőr)*
 
 ## 1. Cél
-A szó eredete a szó tulajdonsága, nem a motívumé: determinisztikus kiolvasás a `konkordancia/` tábláiból. A a szerkesztő 2026-12-04-i döntése szerint (Fable-válasz 1., 4., 5., 6. javaslat, `naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md`) egy közös függvény készül, amelyet a `lekerdez.py` új alparancsa a kutatónak mutat, és amelyre a generátor-PR (P6b, külön session) később épül. A gyökcsalád **nem jelölt**: nem kerül a `jeloltek.tsv`-be, a kutatási módszer és a motívum határa nem változik (a szerkesztő 2026-12-04-i döntése).
+A szó eredete a szó tulajdonsága, nem a motívumé: determinisztikus kiolvasás a `konkordancia/` tábláiból. A DT1042 szerint (Fable-válasz 1., 4., 5., 6. javaslat, `naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md`) egy közös függvény készül, amelyet a `lekerdez.py` új alparancsa a kutatónak mutat, és amelyre a generátor-PR (P6b, külön session) később épül. A gyökcsalád **nem jelölt**: nem kerül a `jeloltek.tsv`-be, a kutatási módszer és a motívum határa nem változik (DT1041).
 
 ## 2. Hatókör
 Benne:
@@ -48,5 +48,5 @@ Nincs benne: a generátor (`eszkozok/lapgen/`) és a szerepmátrix; az olvasó s
 - PR zöld CI-vel; független ellenőri jelentés; a jelentés első tartalmi sora a mért lelet, számmal.
 
 ## 5. Döntésnapló
-- 2026-12-04 (szerkesztő, az integrátor közvetítésével): „Minden együtt / két gépes” (a szerkesztő 2026-12-04-i döntése); a gyökcsalád nem jelölt (a szerkesztő 2026-12-04-i döntése).
+- 2026-12-04 (szerkesztő, az integrátor közvetítésével): „Minden együtt / két gépes” (DT1042); a gyökcsalád nem jelölt (DT1041).
 - 2026-12-04 (session, technikai): a lépéskód `B4` (a meglévő `NAPLO_LEPESEK`), új kód nem kell; a „from” és „compare” szétválasztása a Strong-szöveg elemzésében áll.

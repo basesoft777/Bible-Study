@@ -432,7 +432,7 @@ def cmd_scan(args):
 
 
 def cmd_eredet(args):
-    """A szó eredete (F262, a szerkesztő 2026-12-04-i döntése): forrásonként külön sor, rangsor nélkül; a kimenet
+    """A szó eredete (F262, DT1042): forrásonként külön sor, rangsor nélkül; a kimenet
     saját proveniencia-sorral zárul (--naplo ID --lepes B4 az auditok.tsv-be viszi)."""
     strong = cli_strong(args.strong)
     try:
