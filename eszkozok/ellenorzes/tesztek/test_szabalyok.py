@@ -3238,5 +3238,90 @@ class E46Teszt(unittest.TestCase):
         self.assertIn('E46', SZ.SZABALY_LEIRAS)
         self.assertIn('E46', SZ.SZABALYOK_FUGGVENYEI)
 
+
+class E47Teszt(unittest.TestCase):
+    """E47: a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével (DT-F241rs)."""
+
+    MOTIVUMOK = 'id\tcim\tforras_study\nA-001\tNagy\tx\nB-001\tKicsi\tx\nC-001\tLap nélküli\tx\n'
+    ELOFORDULASOK = ('id\tfo_elofordulas\n' + ''.join('A-001\tcs%d\n' % i for i in range(3))
+                     + 'B-001\tcs0\n' + ''.join('C-001\tcs%d\n' % i for i in range(4)))
+    PROV = 'scope=lexikonlapos motívumok | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z'
+
+    def _gyoker(self, tabla=None):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        os.makedirs(os.path.join(gy, 'adat'))
+        os.makedirs(os.path.join(gy, 'lexikon'))
+        for nev, tart in (('motivumok.tsv', self.MOTIVUMOK), ('elofordulasok.tsv', self.ELOFORDULASOK)):
+            with open(os.path.join(gy, 'adat', nev), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(tart)
+        for i in ('A-001', 'B-001'):   # a C-001-nek nincs lexikonlapja
+            with open(os.path.join(gy, 'lexikon', i + '_TUDOMANYOS.md'), 'w', encoding='utf-8') as f:
+                f.write('# lap\n')
+        if tabla is not None:
+            with open(os.path.join(gy, 'adat', 'lap_kuszob.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(tabla)
+        return gy
+
+    def _tabla(self, a='3\tigen', b='1\tnem', prov=None):
+        prov = prov or self.PROV
+        return (SZ._kuszob_modul().LAP_KUSZOB_FEJSOR + chr(10) + 'id\tfo_elofordulas\telerte_kuszobot\tproveniencia\n'
+                'A-001\t%s\t%s\nB-001\t%s\t%s\n' % (a, prov, b, prov))
+
+    def test_jo_tabla_rendben(self):
+        self.assertEqual(SZ.e47_lap_kuszob(root=self._gyoker(self._tabla())), [])
+
+    def test_elrontott_sor_hiba_a_szabalyal(self):
+        t = SZ.e47_lap_kuszob(root=self._gyoker(self._tabla(b='1\tigen')))   # 1 fő előfordulás nem érte el a küszöböt
+        self.assertEqual(len(t), 1)
+        self.assertIn('B-001', t[0].reszlet)
+        self.assertIn('küszöb alatti motívumért nem készül munka', t[0].reszlet)
+        self.assertIn('szerkesztői döntés', t[0].reszlet)
+
+    def test_hianyzo_sor_hianyzo_tabla_es_rossz_proveniencia(self):
+        gy = self._gyoker(self._tabla().replace('B-001\t1\tnem\t' + self.PROV + '\n', ''))
+        self.assertIn('nincs sora', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=gy)))
+        self.assertIn('hiányzik', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=self._gyoker())))
+        t = SZ.e47_lap_kuszob(root=self._gyoker(self._tabla(prov='manual')))
+        self.assertEqual(len(t), 2)
+        self.assertIn('proveniencia', t[0].reszlet)
+
+    def test_a_ts_nem_szamit(self):
+        uj_ts = self.PROV.replace('2026-12-04T10:20Z', '2027-01-01T00:00Z')
+        self.assertEqual(SZ.e47_lap_kuszob(root=self._gyoker(self._tabla(prov=uj_ts))), [])
+
+    def test_nem_ez_a_repo_szerkezete_nincs_mit_merni(self):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        self.assertEqual(SZ.e47_lap_kuszob(root=gy), [])
+
+    def test_ir_es_ellenoriz_koruljar(self):
+        K = SZ._kuszob_modul()
+        gy = self._gyoker()
+        irt, valt = K.lap_kuszob_ir(gy)
+        self.assertTrue(irt)
+        self.assertEqual(len(valt), 2)
+        self.assertEqual(K.lap_kuszob_elteresek(gy), [])
+        self.assertEqual(SZ.e47_lap_kuszob(root=gy), [])
+        self.assertEqual(K.lap_kuszob_ir(gy), (False, []))   # nincs változás: a fájlhoz nem nyúl (a ts stabil)
+
+    def test_lap_motivum_sor_nelkul_es_atirt_fejsor_hiba(self):
+        gy = self._gyoker(self._tabla())
+        with open(os.path.join(gy, 'lexikon', 'Z-001_TUDOMANYOS.md'), 'w', encoding='utf-8') as f:
+            f.write('# lap' + chr(10))
+        self.assertIn('nincs motívum-sora', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=gy)))
+        gy = self._gyoker(self._tabla().replace('# GENERÁLT', '# kézi'))
+        self.assertIn('fejsor', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=gy)))
+
+    def test_a_valodi_repo_egyezik(self):
+        self.assertEqual([x.reszlet for x in SZ.e47_lap_kuszob()], [])
+
+    def test_regisztralva(self):
+        self.assertEqual(SZ.SZINT['E47'], 'HIBA')
+        self.assertIn('E47', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E47', SZ.SZABALY_LEIRAS)
+        self.assertIn('E47', SZ.SZABALYOK_FUGGVENYEI)
+
+
 if __name__ == '__main__':
     unittest.main()
