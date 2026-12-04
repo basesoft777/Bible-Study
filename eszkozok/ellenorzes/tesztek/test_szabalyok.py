@@ -3276,7 +3276,7 @@ class E47Teszt(unittest.TestCase):
         self.assertEqual(len(t), 1)
         self.assertIn('B-001', t[0].reszlet)
         self.assertIn('küszöb alatti motívumért nem készül munka', t[0].reszlet)
-        self.assertIn('DT-F241rs', t[0].reszlet)
+        self.assertIn('szerkesztői döntés', t[0].reszlet)
 
     def test_hianyzo_sor_hianyzo_tabla_es_rossz_proveniencia(self):
         gy = self._gyoker(self._tabla().replace('B-001\t1\tnem\t' + self.PROV + '\n', ''))

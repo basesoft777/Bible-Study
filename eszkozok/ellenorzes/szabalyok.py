@@ -4357,7 +4357,7 @@ def e47_lap_kuszob(fajlok=None, root=None):
 SZINT['E47'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E47')
 SZABALYOK_FUGGVENYEI['E47'] = e47_lap_kuszob
-SZABALY_LEIRAS['E47'] = ('a küszöb-tábla (`adat/lap_kuszob.tsv`, DT-F241rs) egyezik az `eszkozok/kuszob.py` mai adatból számolt '
+SZABALY_LEIRAS['E47'] = ('a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt '
                          'értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, '
                          'proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka')
 

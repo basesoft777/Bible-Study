@@ -63,10 +63,10 @@ def kuszob_sorok(adat_dir):
 LAP_KUSZOB_TABLA = os.path.join('adat', 'lap_kuszob.tsv')
 LAP_KUSZOB_OSZLOPOK = ('id', 'fo_elofordulas', 'elerte_kuszobot', 'proveniencia')
 KUSZOB_MIN = 3
-LAP_KUSZOB_FEJSOR = ('# GENERÁLT: python eszkozok/kuszob.py --ir — kézzel szerkeszteni tilos (DT-F241rs; '
+LAP_KUSZOB_FEJSOR = ('# GENERÁLT: python eszkozok/kuszob.py --ir — kézzel szerkeszteni tilos (szerkesztői döntés, 2026-12-04; '
                      'séma: adat/SEMA.md 2.85). Az `elerte_kuszobot` = a fő előfordulás legalább %d.' % KUSZOB_MIN)
 PROV_MINTA = re.compile(r'^scope=.+ \| forras=eszkozok/kuszob\.py \| ts=\d{4}-\d\d-\d\dT\d\d:\d\dZ$')
-KUSZOB_SZABALY = ('küszöb alatti motívumért nem készül munka (DT-F241rs; a lexikonstátuszuk a szerkesztőé, DT938)')
+KUSZOB_SZABALY = ('küszöb alatti motívumért nem készül munka (szerkesztői döntés, 2026-12-04; a lexikonstátuszuk a szerkesztőé, DT938)')
 
 
 def lexikon_idk(root):
@@ -159,7 +159,8 @@ def lap_kuszob_ir(root):
                                                  s['fo_elofordulas'], s['elerte_kuszobot']))
     for i in sorted(set(regi) - {s['id'] for s in mai}):
         valt.append('- %s' % i)
-    if van is not None and not valt and not lap_kuszob_elteresek(root):
+    fejsor_ugyanaz = van is not None and io.open(ut, encoding='utf-8').readline().strip() == LAP_KUSZOB_FEJSOR
+    if van is not None and not valt and fejsor_ugyanaz and not lap_kuszob_elteresek(root):
         return False, []
     ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M') + 'Z'
     prov = 'scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ %d | ' \
@@ -198,7 +199,7 @@ def main():
     parser.add_argument('--adat', default=ALAPERTELMEZETT_ADAT,
                          help='az adat/ konyvtar (alapertelmezes: a repo adat/-ja)')
     parser.add_argument('--md', default=None, help='a jelentes Markdown fajlba is')
-    parser.add_argument('--ir', action='store_true', help='az adat/lap_kuszob.tsv ujrairasa (DT-F241rs)')
+    parser.add_argument('--ir', action='store_true', help='az adat/lap_kuszob.tsv ujrairasa')
     parser.add_argument('--ellenoriz', action='store_true',
                         help='az adat/lap_kuszob.tsv egyezese a maiadatbol szamolttal (kilepesi kod 1 = elter)')
     args = parser.parse_args()
