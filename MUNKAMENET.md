@@ -295,7 +295,7 @@ olvasóhibát nem ez a kör javítja. Ez a szabály lépést vesz el, nem ad hoz
 ### Talált hiba
 
 *A `CLAUDE.md` „Munkamód” 5. pontjának részlete (DT935; F243).* Minden talált hiba sorsa: javítva / elvetve egy sor
-indokkal / a szerkesztőre vár; „majd egyszer” tétel nincs. Ami helyben javítható, és nem kell hozzá tartalmi döntés, azt
+indokkal / a szerkesztőre vár; „majd egyszer” tétel nincs. Ugyanazon a területen (a futó munka fájljában vagy moduljában) talált, döntést nem kérő hiba a futó PR-ban javul, nem lesz külön tétel (szerkesztői döntés, 2026-12-04, DT-F241z15b). Ami helyben javítható, és nem kell hozzá tartalmi döntés, azt
 ugyanabban a menetben javítod; a brief fájllistája ebben nem határ. A brief határán kívüli gépies, apró javítást (nincs
 tartalmi döntés, néhány sor, más futó ág fájljához nem nyúl) kérdés nélkül elvégzed, külön commitban, és a jelentésben
 „A brief határán túl javítva” alatt felsorolod. Ami ennél nagyobb, arról azonnal kérdezel, nem csak a jelentésbe írod; a
@@ -339,7 +339,8 @@ tartalom nem vethető el.
 ## Generátor-tények
 
 - Az új lapgenerátor (`eszkozok/lapgen/`) gazdája induláskor a `python eszkozok/lapgen_terkep.py` kimenetét
-  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan.
+  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan. A próbakimenet (`--kimenet`) repón kívülre megy; a
+  `generalt_proba/` verziózott, a `lexikon/` alá a generátor nem ír (`eszkozok/lapgen/fo.py`).
 - A kódot az `Explore` alágenssel olvassa, pontos kérdéssel (melyik függvény, melyik kulcs, melyik lapszakasz); a teljes
   fájlt csak a szerkesztendő részre nyitja meg (F251).
 - A régi `general.py` tényei (élesíthető célok, a ⭐ 3+ küszöb helye): `CSAPDAK.md` „A régi generátor tényei”.

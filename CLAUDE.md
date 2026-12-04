@@ -15,11 +15,12 @@ Induláskor ezt és az `IRANY.md`-t olvasd; mást célzottan, szakaszonként. A 
 | brief, jelentés, új döntés és nyitott tétel | `BRIEF_SABLON.md` |
 | egy szabály oka, mért kára | `CSAPDAK.md` |
 | új dataset, licenc · rendszer-átalakítás | `Rendszerfejlesztesi_playbook.md` 2. pont · `ATALAKITASI_TERV.md.md` 6. szakasz |
+| lapgen | `eszkozok/lapgen/TERKEP.md`; újratérképezni tilos |
 | hol áll egy szabály (egy szabály, egy hely; F184) | `CSAPDAK.md` „Hol áll egy szabály”; máshol csak hivatkozás |
 
 ## Rétegek — a réteghatár egyetlen kérdés: ki írja?
 
-**Adat** (`adat/*.tsv`, kanonikus; ha egy `.md` ellentmond neki, ez az irányadó) · **forrás**, kézzel írt (`motivumok/[ID].md`, `tematikus_lezart/`, `genezis/`, `ujszovetseg/`, `melyelemzesek/`, `motivumlog/[ID].md`) · **kimenet**, generált (`lexikon/[ID]_TUDOMANYOS.md`, `_TORZSCIKK.md`, a `# GENERÁLT: …` fejlécű fájlok): **kézzel szerkeszteni tilos**; a forrás vagy az adat javul, és újragenerálódik. A lap rései is csak a forrásban szerkeszthetők (`RENDER_BRIEF.md` G1/G4; állapotuk: `MUNKAMENET.md` „A rések mai állapota”). **Egyirányúság (DT28):** minden fájl egy rétegben él; forrás → `adat/jeloltek.tsv` (döntéssel, `manual` provenienciával) → adat → kimenet. Forrásba adatot visszaírni tilos; a prózába ágyazott régi adat migrációja szétválasztás, nem visszaírás. Az értelmező próza egy kézben, egy modellel készül, és aki belenyúl, az egészet olvassa; csomagmód csak adat- és motívumot nem író folyamatfeladatra (KONTEXTUS K1). A `generalt_proba/` verziózott, nem scratch: törölni tilos (CI-kapu); a `--kimenet` próbák a repón kívülre mennek.
+**Adat** (`adat/*.tsv`, kanonikus; ha egy `.md` ellentmond neki, ez az irányadó) · **forrás**, kézzel írt (`motivumok/[ID].md`, `tematikus_lezart/`, `genezis/`, `ujszovetseg/`, `melyelemzesek/`, `motivumlog/[ID].md`) · **kimenet**, generált (`lexikon/[ID]_TUDOMANYOS.md`, `_TORZSCIKK.md`, a `# GENERÁLT: …` fejlécű fájlok): **kézzel szerkeszteni tilos**; a forrás vagy az adat javul, és újragenerálódik. A lap rései is csak a forrásban szerkeszthetők (`RENDER_BRIEF.md` G1/G4; állapotuk: `MUNKAMENET.md` „A rések mai állapota”). **Egyirányúság (DT28):** minden fájl egy rétegben él; forrás → `adat/jeloltek.tsv` (döntéssel, `manual` provenienciával) → adat → kimenet. Forrásba adatot visszaírni tilos; a prózába ágyazott régi adat migrációja szétválasztás, nem visszaírás. Az értelmező próza egy kézben, egy modellel készül, és aki belenyúl, az egészet olvassa; csomagmód csak adat- és motívumot nem író folyamatfeladatra (KONTEXTUS K1). A `generalt_proba/` verziózott: törölni tilos (K3).
 
 ## Három szabály, amit soha ne sérts
 
