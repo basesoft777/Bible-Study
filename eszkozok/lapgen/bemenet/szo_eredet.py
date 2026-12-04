@@ -155,11 +155,10 @@ def _heber(b, strong, e):
     ki = []
     # --- Strong: a „from H…” egy lépés ---
     sor = [s for s in _sorok(e, 'Strong', 'származtatás (from') if 'adat' in s]
-    if sor:
-        hiv = sor[0]['adat']['hivatkozasok']
-        szoveg = ', '.join('%s (%s)' % (szo, h) if szo else h for h, szo in hiv)
-        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', szoveg, strong), None,
-                          frozenset(norm_heber(szo) for _h, szo in hiv if szo)))
+    szavak = [szo for _h, szo in sor[0]['adat']['hivatkozasok'] if szo] if sor else []
+    if szavak:   # a Strong-szám nem áll a lapon (olvasói kapu BELSO: a Strong-szám a szó mellett belső jelölés)
+        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
+                          frozenset(norm_heber(szo) for szo in szavak)))
     else:
         ki.append(Allitas(Forras.STRONG, None, Hallgatas.NINCS, frozenset()))
     # --- BDB-gyök (az OSHL gyöke) ---
@@ -180,11 +179,11 @@ def _gorog(b, strong, e, cimszavak):
     sajat = e['szo']
     sor = [s for s in _sorok(e, 'Strong', 'származtatás (G-számos') if 'adat' in s]
     strong_kulcsok = frozenset()
-    if sor:
-        hiv = sor[0]['adat']['hivatkozasok']
-        szoveg = ', '.join('%s (%s)' % (szo, g) if szo else g for g, szo in hiv)
-        strong_kulcsok = frozenset(norm_gorog(szo) for _g, szo in hiv if szo)
-        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', szoveg, strong), None, strong_kulcsok))
+    szavak = [szo for _g, szo in sor[0]['adat']['hivatkozasok'] if szo] if sor else []
+    if szavak:   # a Strong-szám nem áll a lapon (olvasói kapu BELSO)
+        strong_kulcsok = frozenset(norm_gorog(szo) for szo in szavak)
+        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
+                          strong_kulcsok))
     else:
         # a Strong nem Strong-számmal, hanem szóval nevezi meg az eredetet („επι, καλεω”: összetett szó): a lap kimondja
         nyers = _sorok(e, 'Strong', 'származtatás (nyers)')

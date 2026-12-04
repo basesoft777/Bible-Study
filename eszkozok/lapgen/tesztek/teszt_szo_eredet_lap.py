@@ -96,7 +96,7 @@ class BemenetAllitasok(unittest.TestCase):
     """A négy ANTROP-szó (a DT1040 mérése, `naplok/NYELVI_HATTER_ANTROP_HATAS_2026-12-04.md`) és a tehóm (DT1039)."""
 
     def test_heber_h2416_es_h5315(self):
-        for strong, from_, gyok in (('H2416', 'חָיָה (H2421)', 'חיה'), ('H5315', 'נָפַשׁ (H5314)', 'נפשׁ')):
+        for strong, from_, gyok in (('H2416', 'חָיָה', 'חיה'), ('H5315', 'נָפַשׁ', 'נפשׁ')):
             a = _allitasok(strong)
             self.assertEqual(set(a), {Forras.STRONG, Forras.BDB_GYOK})
             self.assertEqual(_szoveg(a[Forras.STRONG]), unicodedata.normalize('NFC', from_), strong)
@@ -106,17 +106,25 @@ class BemenetAllitasok(unittest.TestCase):
     def test_gorog_g4151_es_g5590(self):
         a = _allitasok('G4151')
         for forras in (Forras.STRONG, Forras.THAYER, Forras.LSJ):
-            self.assertEqual(be.norm_gorog(a[forras].tartalom.szoveg.replace(' (G4154)', '')), 'πνεω', forras)
+            self.assertEqual(be.norm_gorog(a[forras].tartalom.szoveg), 'πνεω', forras)
         a = _allitasok('G5590')
-        self.assertEqual(_szoveg(a[Forras.STRONG]), unicodedata.normalize('NFC', 'ψύχω (G5594)'))
+        self.assertEqual(_szoveg(a[Forras.STRONG]), unicodedata.normalize('NFC', 'ψύχω'))
         self.assertEqual(be.norm_gorog(_szoveg(a[Forras.THAYER])), 'ψυχω')   # a Thayer „ψύχω, to breathe, blow”: megerősíti a Strongot
         self.assertIs(a[Forras.LSJ].hallgatas, Hallgatas.NINCS)
 
     def test_tehom_eltero_gyok(self):
         a = _allitasok('H8415')
-        self.assertEqual(_szoveg(a[Forras.STRONG]), 'הוּם (H1949)')
+        self.assertEqual(_szoveg(a[Forras.STRONG]), 'הוּם')
         self.assertEqual(_szoveg(a[Forras.BDB_GYOK]), 'תהם')
         self.assertNotEqual(a[Forras.STRONG].kulcsok, a[Forras.BDB_GYOK].kulcsok)
+
+    def test_a_strong_szam_nem_all_a_lapon(self):
+        """Az olvasói kapu BELSO tiltja a Strong-számot a szó mellett: az állítás szövege csak a szótári alak."""
+        import re
+        for strong in ('H2416', 'H5315', 'H8415', 'G4151', 'G5590', 'G1941'):
+            for a in _allitasok(strong).values():
+                if a.tartalom is not None:
+                    self.assertIsNone(re.search(r'[HG]\d{3,5}', a.tartalom.szoveg), (strong, a.forras))
 
     def test_strong_szoval_nevezi_az_eredetet(self):
         """G1941 ἐπικαλέω: a Strong „επι, καλεω” (nem Strong-számmal): a lap kimondja, nem hallgat (nem hamis hallgatás)."""
