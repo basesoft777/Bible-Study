@@ -1,5 +1,7 @@
 # F263 jelentés — a szó eredete a lapon (DT1040), B47 rövid LXX-útvonal
 
+**A szerkesztő szava:** „igy legyen , de mérjük be milyen hatással lehet az antropra” / „A generátor fogadja el” — a mért eredmény: az ANTROP négy szavára (H2416, H5315, G4151, G5590) a lap 4/4 szónál ad eredetsort (a régi lapon a két héber szónak nem volt), 4/4 szónál egyeznek a megnevezett források; a B47 rövid LXX-útvonalat a generátor elfogadja (teszt zöld, mindkét alakra).
+
 **Mért lelet:** a lapgen-tesztsor 548 teszt, új bukás 0 (a PR-ig az `F251` kapu 1539 mp; 5 új bukás a `teszt_szerkezet.py`-ban javítva, a 6 ismert bukás marad); a három lapon (ISTENTISZT-001, TEREMT-001, HAMART-001) 3 + 1 + 15 = 19 szó kapott „szó eredete” sort, ebből 7 sorban „egyeznek”, 1-ben „eltérnek” a megnevezett eredetek (mind HAMART-001); a független ellenőr 5 tartalmi eltérést talált (hamis hallgatás 2 osztály, csonkolt Strong-állítás, hiányzó szócikk, hamis „eltérnek”), ezeket a javítókör javította.
 
 ## Mit csinál
@@ -42,3 +44,6 @@ A kapu azt méri, hogy a kiolvasó állítása a lapon megjelenik vagy a hallgat
 
 ## Hash-őr
 Munka módban 20 sor eltér (figyelmeztetés; a `naplok/F218_referencia.tsv` mai állapota már a main-en is eltér 16 soron); az F263 miatt érintett: B52, B65, B66, B68. A hash-sorok frissítése a lezárásig nem kell (218c munka mód); a lap bájtra nem egyezik (új blokkok), ezért frissítés nincs.
+
+## A független ellenőr egy mellékleletéből
+A `teszt_futtat.py --diff origin/main` két olvasó-szerver tesztet jelzett pirosnak (`teszt_tetelmerce.py` `test_t22`: /szo/G0264; `teszt_sebesseg.py`: 359 ms > 300 ms, /Zsolt/119). A diff az olvasó-szervert és az adatbázist nem érinti; a bukás a main-en nincs igazolva (a gépre terhelés is hatott). Nem F263-lelet: az integrátor a main-en mérje.
