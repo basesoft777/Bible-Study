@@ -93,7 +93,73 @@ CODEREVIEW
 
 ## Független ellenőrzés — 1. ellenőrzés
 
-FUGGETLEN
+ELTÉRÉS: 6 tétel
+
+**Brief:** nincs külön brieffájl; a kör a DT1028 (`DONTESEK.md`) és a `dontesek/uj/218c-f241r-jeloles-port.md` (DT-F241ra/rb/rc), forrásuk az integrátor döntésfájlja (`/home/biblialex/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md`, elolvastam). **Tartomány:** `origin/main...HEAD`, alap `7ad62db9`, fej `54b2c701`. **Szint:** `teljes` (`python eszkozok/feladatok.py szint 241` → `SZINT #241 teljes 2 kör`).
+
+Módszer: `grep` eszközöm nincs, ezért a teljes fájlban keresést `git diff <üres fa> HEAD -- <fájl> | grep …` alakban futtattam (üres fa: `4b825dc6…`). Lapot nem generáltam, a lapgen-tesztsort, a `futtat.py`-t és a `teszt_futtat.py`-t nem futtattam (a hívó tiltása, foglalt gépsor).
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | Tényleges: Fable 5.2 (`claude-fable-5-2`); kért: `model: fable`. Egyezik. |
+| 0. `modell` mezők | NEM ELLENŐRIZHETŐ | — | A diff adattáblába nem ír `modell` mezőt. A 20 nem-merge commit trailere egységesen „Claude Opus 5.5" (`git log --format='%(trailers…)'`), az átadók `claude-opus-5-5`-öt írnak. A végző session tényleges modelljét nem tudom igazolni. |
+| DT1028 (1) besoroló, régi sorrend | OK | `eszkozok/lapgen/bemenet/vizsgalt.py:139-230`, `eszkozok/szerep_kizart.py:211-283` | Ágról ágra összeolvastam: a sorrend azonos, a tanítói ág nélkül (DT-F241rc). `teszt_kizart.py RegiAgak`: 5 teszt OK. |
+| DT1028 (1) `jelolt.py` ág a régi besorolóban | OK | `eszkozok/szerep_kizart.py:278` | A döntésfájl 84. sora engedi. `adat/jeloltek.tsv`-ben 0 `jelolt.py` sor (`grep -c 'jelolt\.py'` → 0), így a régi generátor lapjai nem változnak. |
+| DT1028 (2) `HordozoFajta` | OK | `eszkozok/lapgen/bemenet/elofordulas.py:129-152`, `ertekek.py:216` | Az `adat/elofordulasok.tsv` szó nélküli hordozói: MENNY-001 Júd 1:6 `referencia:`, Júd 1:14-15 `idézet:`, 2Pét 2:4-5 `formula:`, a többi `tematikus:`. `teszt_dontesi_ut.py HordozoMondatok Bemenetek.test_a_hordozo_elotagjai`: 4 teszt OK. |
+| DT1028 (3A) `nincs_gorog` | NEM ELLENŐRIZHETŐ (valós adaton) | `eszkozok/lapgen/szamitas/lxx.py:292-318`, `megjelenites/md/lxx.py:55-64` | A részek a régi `olvasoi_kovetkeztetes.lxx` szövegei betűre, a régi `egyeb` = függőben + számozás (`lexikon_general.py` hívója) egyezik. `teszt_lxx.py -k NincsGorog -k HidTobbi`: 5 teszt OK, de mind kézzel épített számlálón fut. Görög szó nélküli valós motívumon az `osszevetes()` végigfutását egy teszt sem méri. |
+| DT1028 (3A) egység | ELTÉRÉS (alacsony, ma 0 érintett sor) | `adat/lapgen_sablonok.tsv` `s5.hid.nincs_gorog*`, `szamitas/lxx.py:300` | A számláló versenként számol, a mondat „{n} ószövetségi helyéből … {n} helyen"-t ír; az új lánc többi mondata „vers". Többverses ószövetségi sornál a szám nem a helyek száma lenne. TEREMT-002, HODIT-001, MENNY-001 ószövetségi sorai közt ma nincs tartomány. |
+| DT1028 (3B) horgonnyal illesztett szakasz | OK | `eszkozok/lapgen/bemenet/kartya_lap.py:444-446`, `eszkozok/lexikon_general.py:7967-7971` | A régi lánc a jelölést tényleg törölte (`UJ_OLVASOI_MUNKASZO`, F212 M9). `teszt_kartya.py HorgonnyalIllesztett`: 1 teszt OK. |
+| DT1028 (4) 51. szabály | OK | `eszkozok/ellenoriz.py:2811-2877` | `teszt_ellenoriz_vedokorlat.py Szabaly51 -v`: 5/5 OK. A `test_a_repon` nem-SÉRTÉS-éből következik, hogy pontosan a 18 ismert sor bukik, a többi 581 sor csoportja egyezik. A szabály csak a forráscsoportot veti össze, a szöveget nem. |
+| DT1028 (5) TEREMT-002 16 sor | OK | `adat/jeloltek.tsv:281-298` | Saját szűrés: 13 `scan H8414` és 3 `scan H8414; TSK …`, egyikben sincs `scope=`. A 16 igehely egyezik a `BESOROLAS_ISMERT_ELTERES` listával. |
+| „599 sor, előtte 38 bukik" | OK | `adat/jeloltek.tsv` | `cut -f4,10 \| sort \| uniq -c`: 582 elutasítva + 17 nyitva = 599. A 38 a forrásmintákból kijön: 16 + 6 rokon + 3 Seol + 3 visszakeresés + 2 tanító + 6 BDB + 1 study + 1 döntési fájl. |
+| DT-F241ra sablonsorok | OK | `adat/lapgen_sablonok.tsv`, `naplok/218C_F241R_ATADO_GAZDA18_2026-12-03.md:56-71` | A HEAD-en 30 „mehetnek" sor, betűre a javaslatlista szerint (a listás paraméter elválasztója technikai). A döntésfájl 93. sora igazolja a „mehetnek"-et. |
+| DT-F241rb | OK | `adat/lapgen_sablonok.tsv` (`k3.miert.visszakereses`, `e2.ubs.*` ×3, `s9.usz.bevezeto.szo_nelkul`) | 5 sor, szövegük egyezik a döntésfájl 100. sorával. |
+| DT-F241rc tanító ki | OK | `eszkozok/lapgen/`, `eszkozok/ellenoriz.py:2822` | `grep -E 'TANITO\|k3\.miert\.tanito'` a `eszkozok/lapgen`-en és a sablontáblán: 0 kódtalálat, csak a `teszt_kizart` hibás-alak próbasora. A KIRALY-001 két sora (1Móz 14:22, 14:23) `scope=manual`, ezért az új besoroló megáll rajtuk. A döntésfájl 107-108. sora egyezik. |
+| `s5.hid.tobbi` javítás | OK (kód); NEM ELLENŐRIZHETŐ (lap) | `megjelenites/md/lxx.py:44-47` | A sor törölve, hívója nincs (`grep "s5\.hid\.tobbi'"` → 0). `teszt_lxx.HidTobbi` OK. A két lap tényleges sorát nem generáltam. |
+| Hippolütosz: az író védése | OK (működés) | `megjelenites/md/iro.py:131-158,197` | `teszt_szoveg.py ProvenienciaEsIro`: 5 teszt OK. A tartományok folytonosak, szöveg nem vész el. |
+| Hippolütosz: „HCF-műcím" | ELTÉRÉS (A1) | `f38b1261` üzenete, `iro.py:132-133`, `teszt_szoveg.py` docstring; `adat/visszhang_tanuk.tsv:19` | A sor `forras` mezője `chain_lineage`, nem `hcf`. A `konkordancia/Tanu_atyak_mu.tsv` 29 csillagos címe mind Origen of Alexandria; `grep -i -c 'contra gaium'` → 0, `grep -c 'Apologia'` → 0. A „forrás alakja" állítás erre a címre a repóból nem igazolható. |
+| Hippolütosz: a csillag látható marad | ELTÉRÉS (döntést kér) | `iro.py:131`, döntésfájl 104. sor | A kimenet `*Capita contra Gaium (Apologia)\**`: CommonMark szerint dőlt cím, a végén betű szerinti `*`. A tünet („az olvasónak egy `*` látszik") megmarad, csak a dőlt nem törik. A csillag forrásbeli jelentése nincs igazolva. |
+| Hippolütosz: kódkörnyezet | ELTÉRÉS (alacsony, rejtett) | `iro.py:125-128` | A `_html_ben` csak a HTML-t zárja ki. A Mermaid-blokk feliratában (`iro.py:74-90`) és backtick-kódban a `\` betű szerint látszana. Mai előfordulást nem találtam (a `visszhang_tanuk.tsv`-ben ez az egy csillagos cím van). |
+| A jelentés állításai a HEAD-en | ELTÉRÉS (közepes) | `naplok/F241r_jelentes.md:3,5,13,50,73-82,92` | Részletek a táblázat alatt, 1. tétel. |
+| Árva import | ELTÉRÉS (alacsony) | `eszkozok/lapgen/szamitas/dontesi_ut.py:12` | `grep -n 'elofordulas_be'` a fájlban: egyetlen találat, maga az import (a `mondattal_e` törlése után maradt). A generált `TERKEP.md` is hordozza. |
+| Tesztek gyengítése | OK | `tesztek/teszt_dontesi_ut.py:251`, `eszkozok/teszt_szerep_kizart.py:85,272` | Egy törölt teszt helyén `test_a_hordozo_elotagjai` áll, az ismeretlen előtag megállása megmarad (szűkített enummal). A `teszt_szerep_kizart` két elvárása a mai adatot követi: `jeloltek.tsv`-ben „nem a JHVH" 0 sor, „nem az Úr neve" 14 sor. A fájl 33 tesztje OK. |
+| Brief határa | OK | `git diff --numstat origin/main...HEAD` | 37 fájl; adat csak `adat/lapgen_sablonok.tsv`. `jeloltek.tsv`, `elofordulasok.tsv`, `visszhang_tanuk.tsv`, `lexikon/`, `generalt_proba/`, `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md` érintetlen. Határon túli a `teszt_szerep_kizart` javítása (`01e684ef`), a döntésfájl 92. sora engedi. |
+| Néma hiánykitöltés | OK | `vizsgalt.py:125-136,211,230`, `md/kizart.py:66,88` | Hiányzó ablak, korpusz, szócsoport, ismeretlen fajta vagy jegyzetfajta megállást ad, nem alapértéket. A TEREMT-002 korpuszát a kód nem találgatja a Strong előtagjából. |
+| Generált fájl kézzel | NEM ELLENŐRIZHETŐ | `eszkozok/lapgen/TERKEP.md`, `adat/SEMA.md:3271` | A térkép számai a diffel összeférnek (1003 → 1043 kulcs = +41 −1; a csoportonkénti növekmény összege 40). Bájtegyezést a generátorral nem mértem (E46, E37 a CI-é). |
+| TSV-írás `csv`-vel | OK | `git diff origin/main...HEAD -- '*.py' \| grep -E 'import csv\|csv\.'` | 0 találat; a `naplok/F241r_meres_besorolo.py` `split('\t')`-vel olvas, nem ír. |
+| Helyőrzők (E26) | OK | `dontesek/uj/218c-f241r-jeloles-port.md` | A diff új sorai közt végleges szám csak a DT1028, az a main-en él. Csupasz `DT-F241r` 0 találat. |
+| A1 | ELTÉRÉS | — | A „HCF-műcím" tétel, fent. |
+| A2 | OK | `naplok/F241r_jelentes.md:69` | A „nyitott tartalmi kérdés nincs" a döntésfájl 100-112. sorával egyezik. `NYITOTT_FELADATOK.md`-t a diff nem érinti. |
+| A3 | OK | `adat/lapgen_sablonok.tsv` (`e2.jelentes.*`, `e2.jegyzet.*`, `d14.nev.*`) | A három új kapcsolatfajta mondata kimondja: „a motívum jellegzetes szava nélkül". |
+| A4 | OK (nem érintett) | — | A diffben nincs Remez- vagy Sod-szöveg. |
+| A5 | OK | `megjelenites/md/kizart.py`, sablontábla | Az új generátor nevesített tanítót nem jelenít meg. A név csak a `teszt_kizart` próbasorában áll, az adatsor szó szerinti másaként. |
+| A6 | NEM ELLENŐRIZHETŐ | — | A fejre nincs CI-kimenet. |
+| 3. CI a fejre | NEM ELLENŐRIZHETŐ | — | `gh run list --commit 54b2c701…` → `[]`. Az ág utolsó `ellenorzes` futása `bb29086c`-re szól, `conclusion: skipped` (47284229410). |
+| Mérce: 3 kész lap, tesztsor | NEM ELLENŐRIZHETŐ | `naplok/F241r_jelentes.md:71-88` | A rögzített mérés `b7e8fd87`-re szól. Azóta négy kódot érintő commit jött (`10a17da1`, `f38b1261`, `bb29086c`, `54b2c701`: 12 fájl, +102/−42); a HEAD-re mérés nincs a repóban. |
+| Lista 1: törölt sorok | OK | sablontábla, kód | Sablon: −1 (`s5.hid.tobbi`). Teszt: −1, pótolva. Megállás kivéve 3 helyen: `scan…TSK` „nincs leképezve", a `horgonnyal` `JeloltHiba`, az LXX „nincs görög szava" `BemenetHiba`. A B03 ismeretlen előtag hibája szűkült, nem szűnt meg. |
+| Lista 2: lefedettség | OK | `adat/jeloltek.tsv` | 599 vizsgált sor = 581 besorolt + 18 ismert eltérés. Motívumközi, `jelolt.py` és általános `scope=` ágra ma 0 sor jut, ezek csak mesterséges próbasoron mértek. |
+| Lista 3: a „nulla-diff" hatóköre | OK, megjegyzéssel | — | A repón kívüli `lexikon2` kimenetre vonatkozik, `b7e8fd87`-en, a `ts=b:` jelölő nélkül. Nem vonatkozik a repó `lexikon/` lapjaira (régi generátor, 0 fájl a diffben), a HEAD-re és a parkoló motívumokra. |
+| Lista 4: sorszám-változás | ELTÉRÉS (az 1. tétel része) | `adat/lapgen_sablonok.tsv` | Δ = +40 (+41, −1), minden más `adat/` és `konkordancia/` `.tsv` Δ = 0. Saját bontás: 30 „mehetnek", 5 integrátori (DT-F241rb), 6 `dontes='-'` technikai sor (5 `s5.hid.nincs_gorog.*`, `k3.miert.rokon.csoport`), −1 `s5.hid.tobbi`. A jelentés bontása 37 + 5 − 1 = 41, a `k3.miert.tanito` kivétele nincs benne. A „37 jóváhagyott" 6 nem jóváhagyási sort is számol. |
+| Lista 5: ⛔ pontok | OK | — | Parkoló adat nem javult, jóváhagyatlan új mondat nincs, a tanítói ág kint van, merge nem történt. |
+| Diéta 3: tesztek | részben | — | Futott, mind OK: `Szabaly51` (5), `RegiAgak` (5), `NincsGorog` + `HidTobbi` (5), `ProvenienciaEsIro` (5), `HorgonnyalIllesztett` (1), `HordozoMondatok` + `test_a_hordozo_elotagjai` (4), `teszt_szerep_kizart` (33). Nem futott: `teszt_futtat.py --diff`, a `teszt_s9_hatastortenet` új tesztje (lapmodellt épít), a teljes lapgen-tesztsor. |
+
+**Az eltérések súlyossági sorrendben**
+
+1. **A `naplok/F241r_jelentes.md` a HEAD-en elavult, több állítása már nem igaz.**
+   - 3. sor: „utána 16 bukik, mind a TEREMT-002". A HEAD-en 18 bukik, a KIRALY-001 két sorával.
+   - 3. sor és a Mérce táblája: „2 sort változtat", TEREMT-001 „0". Az `f38b1261` saját üzenete szerint a TEREMT-001 TUDOMANYOS 1111. sora is változik.
+   - 13. és 50. sor a nevesített tanítót portoltként említi.
+   - 5. sor: a döntések közt nincs DT-F241rc, a gazdák közt nincs a 20.
+   - 92. sor: a Code-review szakasz helyőrző; a leletek sorsa csak az `54b2c701` üzenetében áll.
+   - A mérce `b7e8fd87`-re szól; az „új mérés" nincs a repóban.
+   - A sablonsorok bontása 41-et ad a tényleges +40 helyett.
+2. **A Hippolütosz-javítás után a csillag az olvasónak továbbra is látszik.** A védés a dőltet menti meg, a cím végén betű szerinti `*` marad. Döntés kell: marad így, vagy a műcím csillaga lekerül (forrásadat vagy megjelenítés).
+3. **„HCF-műcím" téves megnevezés** a commitüzenetben, az `iro.py` docstringjében és a tesztben: a sor Chain Lineage-eredetű, a 29 csillagos HCF-cím mind Órigenészé.
+4. **Az `_idezet_vedve` nem zárja ki a kódkörnyezetet** (Mermaid-blokk, backtick). Ma nincs érintett sor.
+5. **`s5.hid.nincs_gorog`: versszám „hely" megnevezéssel.** Ma nincs érintett sor.
+6. **Árva import:** `eszkozok/lapgen/szamitas/dontesi_ut.py:12`.
+
+A HEAD 5 committal le van maradva az `origin/main` (`10be6f05`) mögött; a két oldal közös fájlt nem érint (`comm -12` üres).
 
 ## Zárás
 
