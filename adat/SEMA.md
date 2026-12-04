@@ -30,7 +30,7 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `lap_atnezesek.tsv` | `id` + `lap_commit` | kézzel, a felhasználó szavával (2.48) |
 | `lap_javitasok.tsv` | `id` + `hely` + `datum` | a `/lap-javit` parancs, a jóváhagyó szavával (2.49) |
 | `lap_befagyasztas.tsv` | `id` | kézzel, a felhasználó döntésével (2.59) |
-| `lap_kuszob.tsv` | `id` | **generált** — `eszkozok/kuszob.py --ir` (2.85, DT-F241rs) |
+| `lap_kuszob.tsv` | `id` | **generált** — `eszkozok/kuszob.py --ir` (2.85, DT1036) |
 | `visszaeses_elfogadas.tsv` | `id` + `kategoria` | kézzel, az integrátor vagy a szerkesztő döntésével (2.76) |
 
 ---
@@ -2966,11 +2966,11 @@ Oka: a 218c tervei és mérései a repón kívüli jegyzetmappában maradtak, é
 
 **Kulcs:** `fajl`. **Mit nem mér:** a más néven bemásolt fájlt; a táblát a szkript olvassa (a hibás sor 2-es kilépés), CI-kapu nem védi.
 
-### 2.85 `lap_kuszob.tsv` — a lexikonlapos motívumok küszöb-ténye (DT-F241rs, 2026-12-04)
+### 2.85 `lap_kuszob.tsv` — a lexikonlapos motívumok küszöb-ténye (DT1036, 2026-12-04)
 
 **Generált** tábla (`python eszkozok/kuszob.py --ir`). Egy sor egy lexikonlapos motívum (van `lexikon/<ID>_TUDOMANYOS.md`);
 a sor gépi tény arról, hogy a motívum elérte-e a ⭐ 3+ küszöböt. Oka: a szerkesztő 2026-12-04-i, többször kimondott szabálya
-(„amely lexikon cikkek nem érték el a határt azokkal nem kell foglalkozni”, DT-F241rs) eddig csak a chatben élt, és
+(„amely lexikon cikkek nem érték el a határt azokkal nem kell foglalkozni”, DT1036) eddig csak a chatben élt, és
 cserénként elveszett; a tábla a szabály gépi alapja: a felmérések és a generátor-oldali pótlások ebből látják, melyik motívumért
 nem készül munka. A táblában a „nem” sor motívuma **nem kap munkát**; a lexikonstátuszáról a szerkesztő dönt (DT938), a tábla erről nem dönt.
 
