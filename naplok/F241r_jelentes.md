@@ -127,7 +127,7 @@ Módszer: `grep` eszközöm nincs, ezért a teljes fájlban keresést `git diff 
 | Néma hiánykitöltés | OK | `vizsgalt.py:125-136,211,230`, `md/kizart.py:66,88` | Hiányzó ablak, korpusz, szócsoport, ismeretlen fajta vagy jegyzetfajta megállást ad, nem alapértéket. A TEREMT-002 korpuszát a kód nem találgatja a Strong előtagjából. |
 | Generált fájl kézzel | NEM ELLENŐRIZHETŐ | `eszkozok/lapgen/TERKEP.md`, `adat/SEMA.md:3271` | A térkép számai a diffel összeférnek (1003 → 1043 kulcs = +41 −1; a csoportonkénti növekmény összege 40). Bájtegyezést a generátorral nem mértem (E46, E37 a CI-é). |
 | TSV-írás `csv`-vel | OK | `git diff origin/main...HEAD -- '*.py' \| grep -E 'import csv\|csv\.'` | 0 találat; a `naplok/F241r_meres_besorolo.py` `split('\t')`-vel olvas, nem ír. |
-| Helyőrzők (E26) | OK | `dontesek/uj/218c-f241r-jeloles-port.md` | A diff új sorai közt végleges szám csak a DT1028, az a main-en él. Csupasz `DT-F241r` 0 találat. |
+| Helyőrzők (E26) | OK | `dontesek/uj/218c-f241r-jeloles-port.md` | A diff új sorai közt végleges szám csak a DT1028, az a main-en él. Csupasz `DT-F241r` 0 találat. | <!-- szamkiosztas-kihagy -->
 | A1 | ELTÉRÉS | — | A „HCF-műcím" tétel, fent. |
 | A2 | OK | `naplok/F241r_jelentes.md:69` | A „nyitott tartalmi kérdés nincs" a döntésfájl 100-112. sorával egyezik. `NYITOTT_FELADATOK.md`-t a diff nem érinti. |
 | A3 | OK | `adat/lapgen_sablonok.tsv` (`e2.jelentes.*`, `e2.jegyzet.*`, `d14.nev.*`) | A három új kapcsolatfajta mondata kimondja: „a motívum jellegzetes szava nélkül". |
