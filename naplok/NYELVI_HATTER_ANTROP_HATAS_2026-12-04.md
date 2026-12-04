@@ -1,4 +1,4 @@
-# A nyelvi háttér kétforrású szerepének hatása az ANTROP-001-re (DT-F241w) — 2026-12-04
+# A nyelvi háttér kétforrású szerepének hatása az ANTROP-001-re (DT1040) — 2026-12-04
 
 **Lelet: az ANTROP-001 4 szavából 2-nél (a két héber: H2416, H5315) ma hiányzik a lapról a szó eredete, pontosan a tehóm mintájára; a 2 görögnél (G4151, G5590) megvan, a Thayer fejéből. A kétforrású szerep a lapon 2 új származtatássort és 3 forráshallgatás-jelölést hoz.**
 
@@ -15,4 +15,4 @@
 ## Két megjegyzés a végrehajtáshoz
 
 1. **Ellenőrizve (a szerkesztő: „ellenőrizzük”): a „BDB hallgat” a mi kivonatunk tulajdonsága, nem a BDB-é** (`naplok/BDB_GYOKFEJLEC_ELLENORZES_2026-12-04.md`; az eredeti feltevés:) A `BDB_teljes_unabridged.tsv` Strong-szócikkenként tárolja a BDB-t; a BDB gyök szerinti fejléce (a √-szócikk, amely alá a szó tartozik) nincs a táblában. Hogy a nyomtatott BDB ad-e gyököt e szavaknál (és a tehómnál), azt a repó adata nem mondja meg. Ezért a lapon a jelölés ne „a BDB nem ad gyököt” legyen, hanem „a BDB-szócikk (a repó kivonata) nem nevez meg gyököt”, amíg a gyökfejléc nincs adatként; ez a végrehajtó PR kérdése, nem új mérés.
-2. **Az ANTROP-001 előről íródik** (DT-F241rt): a szókészlete változhat. A mérés a mai négy szóra szól; az előről írt cikk szavaira a kapu (DT-F241w (c)) méri ugyanezt.
+2. **Az ANTROP-001 előről íródik** (DT1037): a szókészlete változhat. A mérés a mai négy szóra szól; az előről írt cikk szavaira a kapu (DT1040 (c)) méri ugyanezt.

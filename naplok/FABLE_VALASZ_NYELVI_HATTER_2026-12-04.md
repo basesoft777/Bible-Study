@@ -20,7 +20,7 @@ Jelölés: **[I]** igazolt (repóhely vagy saját mérés), **[K]** következtet
   - közös kiolvasó (egy függvény, egy normalizáló szabály);
   - a scan mellett a kutatónak szól, saját proveniencia-sorral, amely az `adat/auditok.tsv`-be megy, ahogy a B4 minden futásáé [I] (`MUNKAMENET.md` B4 sor);
   - a generátor ugyanezt jeleníti meg a lapon, számítás és választás nélkül.
-- **[K] Az integrátor középútjából egy elemet nem javaslok:** „ez adatba megy, onnan a lapra”. A motívumonkénti másolat a `konkordancia/` tartalmát kettőzné, és elavul, ha a normalizáló szabály vagy az OSHL-import változik. Adatba csak a döntés kerüljön: a felvett rokon szó jelöltsorai és a vitatott eredet (a tehóm mintája, DT-F241v).
+- **[K] Az integrátor középútjából egy elemet nem javaslok:** „ez adatba megy, onnan a lapra”. A motívumonkénti másolat a `konkordancia/` tartalmát kettőzné, és elavul, ha a normalizáló szabály vagy az OSHL-import változik. Adatba csak a döntés kerüljön: a felvett rokon szó jelöltsorai és a vitatott eredet (a tehóm mintája, DT1039).
 
 ## 2. „Túl sok jelölt”: igaz-e?
 
@@ -61,7 +61,7 @@ Jelölés: **[I]** igazolt (repóhely vagy saját mérés), **[K]** következtet
 
 **Jó, négy módosítással.** Jobb alakot nem találtam; a két szélső változat rosszabb.
 
-- **Csak a generátorban (a DT-F241w mai alakja):** [K] a lapot javítja, a kutatást nem; a próza írója továbbra sem látja a gyököt írás előtt.
+- **Csak a generátorban (a DT1040 mai alakja):** [K] a lapot javítja, a kutatást nem; a próza írója továbbra sem látja a gyököt írás előtt.
 - **Automatikus jelölt szűrővel:** [K] a 2. pont mérése kizárja, és a szűrő csendes forrásválasztás lenne.
 
 A négy módosítás:
@@ -77,7 +77,7 @@ A négy módosítás:
 
 Két további megjegyzés:
 
-- **[K] A sorrend magától jó.** A scan a 3. lépés, a mező-hipotézis a 2.; a kutató előbb a saját mezőjét rögzíti, a gyököt utána látja. Ez az előző Fable-válasz elfogadott iránya (DT-F241u, 5. javaslat). A lapon a gyök eredetként álljon, ne jelentésmagyarázatként.
+- **[K] A sorrend magától jó.** A scan a 3. lépés, a mező-hipotézis a 2.; a kutató előbb a saját mezőjét rögzíti, a gyököt utána látja. Ez az előző Fable-válasz elfogadott iránya (DT1038, 5. javaslat). A lapon a gyök eredetként álljon, ne jelentésmagyarázatként.
 - **[I] Külön alparancs legyen, ne a `scan` kimenetének bővítése.** A `scan`-re három másik szkript hivatkozik (`eszkozok/f110_lekerdez_bemenet.py`, `f92_db_igazolas.py`, `nem_vizsgalt.py`). **[NM]** Nem néztem meg, értelmezik-e a kimenet alakját; ez a végrehajtó technikai kérdése.
 
 ## 4. A görög oldal
@@ -116,14 +116,14 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | mit szolgál | ár session-órában | állapot |
 |---|---|---|---|---|
-| 1 | A szó eredete egy közös kiolvasó: a scan mellett külön alparancs a kutatónak, a generátor ugyanezt jeleníti meg; motívumonkénti adattábla-másolat nincs | a gyök a próza előtt látszik, és a szabály egy helyen áll (ma az olvasóé a harmadik megvalósítás) | 1,5–2 (héber) | most, az ANTROP-001 előtt, két gépen (DT-F241za) |
-| 2 | A gyökcsalád előfordulásai soha nem jönnek maguktól jelöltként; a blokk a tagokat csak versszámmal sorolja | a jelöltnapló nem árad el (medián +28, felső tized +352 vers szavanként; KIRALY-001: +2 073 a 23 jelöltsor mellé) | 0 (az 1. része) | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 3 | A rokon szó útja a meglévő mező-hipotézis: a kutató naplózva felveszi, onnan rendes scan és minősítés | „jelölt csak kérésre”, új mechanizmus nélkül | 0,2 (egy mondat a menetleírásba) | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 4 | A blokk forrásonként külön sort ad, rangsor nélkül; a hallgatás kiírva; a címke „közös gyök”, nem „egyezik” | egyik szótár sem vezeti a kutatást; a H5315 fordított iránya nem tűnik el | 0 (az 1. része) | most, az ANTROP-001 előtt, két gépen (DT-F241za) |
-| 5 | A normalizáló szabály válassza szét a Strong „from” és „compare” utalását; a lánc a blokkban egy lépés | a Strong-család ne hozzon tulajdonneveket és távoli szavakat (H2416: 24 tag) | 0,3 (az 1. része lehet) | most, az ANTROP-001 előtt, két gépen (DT-F241za) |
-| 6 | Görög: ugyanaz az alak, a család lemma szerint kötve, egyforrásúként jelölve; Thayer-fej és LSJ külön sorban | az összetett szavak (ἐκπνέω, θεόπνευστος) ne essenek ki | 1–1,5 | most, az ANTROP-001 előtt, két gépen (DT-F241za) |
-| 7 | A generátor PR (DT-F241w) a közös kiolvasóra épüljön, a #1010 után | a lap és a kutató ugyanazt látja | 1,5–2 (a mért 2,5–3,5 helyett) | most, az ANTROP-001 előtt, két gépen (DT-F241za) |
-| 8 | Az ANTROP-001 szerzője a próza előtt megkapja a négy szó eredetét és családját a meglévő mérésekből | az előről írt próza nem tér el a lap nyelvi hátterétől; az eszközre nem kell várni | 0,2 | lezárva: a három mérés a 241 P6 bemenete, adat/terv_bemenetek.tsv (DT-F241za) |
+| 1 | A szó eredete egy közös kiolvasó: a scan mellett külön alparancs a kutatónak, a generátor ugyanezt jeleníti meg; motívumonkénti adattábla-másolat nincs | a gyök a próza előtt látszik, és a szabály egy helyen áll (ma az olvasóé a harmadik megvalósítás) | 1,5–2 (héber) | most, az ANTROP-001 előtt, két gépen (DT1042) |
+| 2 | A gyökcsalád előfordulásai soha nem jönnek maguktól jelöltként; a blokk a tagokat csak versszámmal sorolja | a jelöltnapló nem árad el (medián +28, felső tized +352 vers szavanként; KIRALY-001: +2 073 a 23 jelöltsor mellé) | 0 (az 1. része) | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 3 | A rokon szó útja a meglévő mező-hipotézis: a kutató naplózva felveszi, onnan rendes scan és minősítés | „jelölt csak kérésre”, új mechanizmus nélkül | 0,2 (egy mondat a menetleírásba) | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 4 | A blokk forrásonként külön sort ad, rangsor nélkül; a hallgatás kiírva; a címke „közös gyök”, nem „egyezik” | egyik szótár sem vezeti a kutatást; a H5315 fordított iránya nem tűnik el | 0 (az 1. része) | most, az ANTROP-001 előtt, két gépen (DT1042) |
+| 5 | A normalizáló szabály válassza szét a Strong „from” és „compare” utalását; a lánc a blokkban egy lépés | a Strong-család ne hozzon tulajdonneveket és távoli szavakat (H2416: 24 tag) | 0,3 (az 1. része lehet) | most, az ANTROP-001 előtt, két gépen (DT1042) |
+| 6 | Görög: ugyanaz az alak, a család lemma szerint kötve, egyforrásúként jelölve; Thayer-fej és LSJ külön sorban | az összetett szavak (ἐκπνέω, θεόπνευστος) ne essenek ki | 1–1,5 | most, az ANTROP-001 előtt, két gépen (DT1042) |
+| 7 | A generátor PR (DT1040) a közös kiolvasóra épüljön, a #1010 után | a lap és a kutató ugyanazt látja | 1,5–2 (a mért 2,5–3,5 helyett) | most, az ANTROP-001 előtt, két gépen (DT1042) |
+| 8 | Az ANTROP-001 szerzője a próza előtt megkapja a négy szó eredetét és családját a meglévő mérésekből | az előről írt próza nem tér el a lap nyelvi hátterétől; az eszközre nem kell várni | 0,2 | lezárva: a három mérés a 241 P6 bemenete, adat/terv_bemenetek.tsv (DT1042) |
 | 9 | Ellenőrzés: az integrátor „2 300 egyezik / 364 eltér” mérése kezelte-e a „compare” utalást | a lapra kerülő „eltér” jelölés alapja | 0,3 | lezárva: kezelve, munka nélkül (lent, az állapot-megjegyzésben) |
 <!-- /JAVASLAT-MUTATO -->
 
@@ -131,4 +131,4 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 
 *Kiegészítés a 3. javaslathoz (az integrátor, a szerkesztő „igen”-jére, 2026-12-04: a kiegészítés a 3. javaslattal együtt kerüljön elé): a B3-napló indoklása megnevezi, melyik negatív kritériumot hordozza a gyökcsaládból felvett szó; a csak gyökre hivatkozó felvételre gépi jelzés jön (kb. +0,3 session-óra, becslés). Állapot: a 3. javaslattal együtt rád vár.*
 
-*Állapot (az integrátor, 2026-12-04, DT-F241z): a 2. és a 3. javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”; az 1., 4–8. javaslat (a szótári háttér) a szerkesztő döntésére vár; a 9. kezelve (fent).*
+*Állapot (az integrátor, 2026-12-04, DT1041): a 2. és a 3. javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”; az 1., 4–8. javaslat (a szótári háttér) a szerkesztő döntésére vár; a 9. kezelve (fent).*

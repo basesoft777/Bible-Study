@@ -59,11 +59,11 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | mit szolgál | ár session-órában | állapot |
 |---|---|---|---|---|
-| 1 | Lexikai motívumnál, ahol a negatív kritérium a szót nevezi meg, gyökrokon szó csak a te döntéseddel lesz gerinc-elem; a kutató ellenpróbának lekérdezheti | a határ nem mozdul el a mező-hipotézisben | 0,1 (a 2. része) | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 2 | Más típusnál a felvétel alakja: szó + példavers, amely a negatív kritériumot teljesíti + egy mondat; a közös gyök egyedül nem indok; a szabály a tematikus sablon P2 pontjába kerül | az indok versre épül, és utólag ellenőrizhető | 0,2–0,3 | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 3 | Gépi jelzés (nem kapu): gyökrokon gerinc-elem külön sorban a B5 előtt és a határ-ellenőrnél; a példavers meglétének ellenőrzése | a gép a tényt jelzi; az indoklás szövegét nem lehet megbízhatóan megítélni | 0,5–0,8, a közös kiolvasó után | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 4 | Az integrátor kulcsszavas jelzése („csak gyökre hivatkozik”) ne készüljön el | kijátszható, zajos, és nincs mező, amelyre épülhetne | 0 | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
-| 5 | A TEREMT-001 negatív kritériumában a „gyököt” szó helyett „szót” | a kétféle gyökcsalád mellett ne legyen félreolvasható | 0,1 | elvetve: a kutatási módszer és a motívum határa nem változik (DT-F241z) |
+| 1 | Lexikai motívumnál, ahol a negatív kritérium a szót nevezi meg, gyökrokon szó csak a te döntéseddel lesz gerinc-elem; a kutató ellenpróbának lekérdezheti | a határ nem mozdul el a mező-hipotézisben | 0,1 (a 2. része) | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 2 | Más típusnál a felvétel alakja: szó + példavers, amely a negatív kritériumot teljesíti + egy mondat; a közös gyök egyedül nem indok; a szabály a tematikus sablon P2 pontjába kerül | az indok versre épül, és utólag ellenőrizhető | 0,2–0,3 | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 3 | Gépi jelzés (nem kapu): gyökrokon gerinc-elem külön sorban a B5 előtt és a határ-ellenőrnél; a példavers meglétének ellenőrzése | a gép a tényt jelzi; az indoklás szövegét nem lehet megbízhatóan megítélni | 0,5–0,8, a közös kiolvasó után | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 4 | Az integrátor kulcsszavas jelzése („csak gyökre hivatkozik”) ne készüljön el | kijátszható, zajos, és nincs mező, amelyre épülhetne | 0 | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
+| 5 | A TEREMT-001 negatív kritériumában a „gyököt” szó helyett „szót” | a kétféle gyökcsalád mellett ne legyen félreolvasható | 0,1 | elvetve: a kutatási módszer és a motívum határa nem változik (DT1041) |
 <!-- /JAVASLAT-MUTATO -->
 
-*Állapot (az integrátor, 2026-12-04, DT-F241z): mind az 5 javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”.*
+*Állapot (az integrátor, 2026-12-04, DT1041): mind az 5 javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”.*

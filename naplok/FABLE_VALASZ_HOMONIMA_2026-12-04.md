@@ -1,6 +1,6 @@
 # Fable-válasz: a homonima-jelzés és a kutatás vezetése
 
-*Modell: Fable 5.2 (`claude-fable-5-2`) · 2026-12-04 · 10 olvasás/lekérdezés (ebből 1 mérőszkript a scratchpadben, a repóba nem írt). Tanácsadói vélemény, nem döntés; a kérdés: `naplok/FABLE_KERDES_HOMONIMA_2026-12-04.md`. A javaslattábla állapotát az integrátor (local_9ec523db) írta be, a szerkesztő döntése után (DT-F241u, 2026-12-04: „Igen, így”); a Fable szövege változatlan.*
+*Modell: Fable 5.2 (`claude-fable-5-2`) · 2026-12-04 · 10 olvasás/lekérdezés (ebből 1 mérőszkript a scratchpadben, a repóba nem írt). Tanácsadói vélemény, nem döntés; a kérdés: `naplok/FABLE_KERDES_HOMONIMA_2026-12-04.md`. A javaslattábla állapotát az integrátor (local_9ec523db) írta be, a szerkesztő döntése után (DT1038, 2026-12-04: „Igen, így”); a Fable szövege változatlan.*
 
 **A legfontosabb javaslat:** az ANTROP-001-hez ne készüljön el a jelzés, mert görög szópáron áll, és a BDB-jelzés a 11 sorából 10-nél üres lenne; a DT914 (2) pedig úgy szűküljön és alakuljon át, hogy a szerző előbb a saját szavával rögzíti, melyik szót érti a motívum, és a jelzés csak ezután, több forrás eltéréseként jelenik meg.
 
@@ -97,14 +97,14 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | mit szolgál | ár session-órában | állapot |
 |---|---|---|---|---|
-| 1 | Az ANTROP-001 a jelzés nélkül indul; a DT914 (2) hatóköre: csak több szócikkes héber Strong-hordozójú motívum | a generátor próbája nem vár olyan eszközre, amelynek itt nincs tárgya | 0,2 | elvetve: az előfeltétel egészében megszűnt (DT-F241u) |
-| 2 | Az ANTROP-001 menetében az 1Móz 2:7 H2416-szócikkének kézi rögzítése, `manual` provenienciával | az egyetlen érintett vers nem marad ellenőrizetlen | 0,2 | elvetve: megmérve, egy vers, nincs mit szétválasztani (DT-F241u) |
-| 3 | A jelzés alakja: több forrás eltérése (BDB-szócikkszám, TAHOT-homográf, Strong-származtatás, görög megfelelés), nem a BDB ítélete; rendezés, szűrés, alapértelmezés nélkül | a szótár tanú marad, nem vezető | 3–5 (1–2 session, ellenőrrel) | elvetve: mért haszon nélkül, a kevert homonima 0 (DT-F241u) |
-| 4 | Sorrend: a szerző a B3-nál saját szóval rögzíti, melyik szót érti a motívum, és a jelzést csak utána látja | a horgonyhatás ellen | 0,5 | elvetve: jelzés nélkül nincs mit megelőzni (DT-F241u) |
-| 5 | Az elutasítás indoka a negatív kritérium; „más BDB-jelentés” egyedüli indokként nem áll (a KIRALY-001 6 sora a minta) | a határt a mi kizárásaink rajzolják | 0,5; a 6 sor átírása külön 0,5 | DT-F241u (irány elfogadva); a megvalósítás: N-F241h |
+| 1 | Az ANTROP-001 a jelzés nélkül indul; a DT914 (2) hatóköre: csak több szócikkes héber Strong-hordozójú motívum | a generátor próbája nem vár olyan eszközre, amelynek itt nincs tárgya | 0,2 | elvetve: az előfeltétel egészében megszűnt (DT1038) |
+| 2 | Az ANTROP-001 menetében az 1Móz 2:7 H2416-szócikkének kézi rögzítése, `manual` provenienciával | az egyetlen érintett vers nem marad ellenőrizetlen | 0,2 | elvetve: megmérve, egy vers, nincs mit szétválasztani (DT1038) |
+| 3 | A jelzés alakja: több forrás eltérése (BDB-szócikkszám, TAHOT-homográf, Strong-származtatás, görög megfelelés), nem a BDB ítélete; rendezés, szűrés, alapértelmezés nélkül | a szótár tanú marad, nem vezető | 3–5 (1–2 session, ellenőrrel) | elvetve: mért haszon nélkül, a kevert homonima 0 (DT1038) |
+| 4 | Sorrend: a szerző a B3-nál saját szóval rögzíti, melyik szót érti a motívum, és a jelzést csak utána látja | a horgonyhatás ellen | 0,5 | elvetve: jelzés nélkül nincs mit megelőzni (DT1038) |
+| 5 | Az elutasítás indoka a negatív kritérium; „más BDB-jelentés” egyedüli indokként nem áll (a KIRALY-001 6 sora a minta) | a határt a mi kizárásaink rajzolják | 0,5; a 6 sor átírása külön 0,5 | DT1038 (irány elfogadva); a megvalósítás: N272 |
 | 6 | A homográf-betű visszavétele a TAHOT-kivonatba (N228 (1)), utána a beépített sorok homonim hamis tagjainak mérése | a 2. kérdés száma ma nem mérhető | 2–3 + 1–1,5 | N228 (az (1) pont őrzi) |
-| 7 | A tehóm gyöke: döntés, hogy a Strong származtatása (H1949) a lapra kerül-e vitatott pontként, vagy indokkal kimarad | a csendes kihagyás helyett rögzített döntés | 0,3 | N-F241h (rád vár: a tehóm gyöke a lapon) |
-| 8 | Előről írt cikknél lista a régi lap át nem vett állításairól, egy-egy sor indokkal (ötlet, nem munka) | a forrásválasztás ne döntsön csendben | 0,5 cikkenként | N-F241h (ötlet, munka csak a te szavadra) |
+| 7 | A tehóm gyöke: döntés, hogy a Strong származtatása (H1949) a lapra kerül-e vitatott pontként, vagy indokkal kimarad | a csendes kihagyás helyett rögzített döntés | 0,3 | N272 (rád vár: a tehóm gyöke a lapon) |
+| 8 | Előről írt cikknél lista a régi lap át nem vett állításairól, egy-egy sor indokkal (ötlet, nem munka) | a forrásválasztás ne döntsön csendben | 0,5 cikkenként | N272 (ötlet, munka csak a te szavadra) |
 <!-- /JAVASLAT-MUTATO -->
 
 ## Kiegészítés: a haszon (2026-12-04)
@@ -137,7 +137,7 @@ Konkrét esetet, amelyet a bontás megtalált volna és a mi menetünk nem, a re
 - **[NM] A lapra írt előfordulásszám:** ha egy lap azt közli, hogy egy szó hányszor áll a Bibliában, és a Strong-szám több szót fed, a szám kevert lehet. Nem néztem meg, van-e ilyen szám a kész lapokon.
 - **Az elvetés két helyet érint:** a DT914 (2) saját döntésed, és az `IRANY.md` 19. sora ma tiltja az új cikket a jelzés nélkül. Mindkettő a te szavadra változik.
 
-### A 8 javaslat javasolt új sorsa (a Fable javaslata; az állapot a fenti táblában a szerkesztő döntéséig N-F241h)
+### A 8 javaslat javasolt új sorsa (a Fable javaslata; az állapot a fenti táblában a szerkesztő döntéséig N272)
 
 | # | javaslat (röviden) | sors | indok |
 |---|---|---|---|

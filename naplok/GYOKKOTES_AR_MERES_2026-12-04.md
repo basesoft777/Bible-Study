@@ -1,4 +1,4 @@
-# A BDB-gyök szóhoz kötésének ára (DT-F241w) — 2026-12-04
+# A BDB-gyök szóhoz kötésének ára (DT1040) — 2026-12-04
 
 **Lelet: a kötés kész adat, nem kell építeni. Az `konkordancia/OSHL_lexikalis_index.tsv` (OpenScriptures, BDB-azonosítókkal, F99) 930 Strong-szám nélküli gyöksort tartalmaz, és minden származékot a gyökéhez köt (`etym_tipus`, `etym_cel`, `gyok`). A 8 718 héber Strong-szóból 2 300-nál a Strong-lánc és a BDB-gyök egyezik, 364-nél eltér (felső korlát, helyesírási zajjal), 1 626 maga a gyök; 3 514-nek az OSHL-ben nincs gyökcsaládja. A saját sorrend-heurisztika (BDB.lexicon) megbízhatatlan, elvetve.**
 

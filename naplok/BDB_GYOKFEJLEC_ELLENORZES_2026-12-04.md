@@ -9,7 +9,7 @@
 
 - A `BDB_teljes_unabridged.tsv` forrása, a `DictBDB.json` Strong-szám szerint rendezett, és csak Strong-kulcsú szócikkeket tartalmaz; a BDB gyökfejlécei (amelyeknek nincs Strong-számuk) már a forrásban sincsenek benne (`konkordancia/_convert_bdb.py`: a nem `H<szám>` kulcsú elemet kihagyja, de ilyen a JSON-ban csak a `DictInfo`).
 - A BDB-sorrendű `BDB.lexicon` megőrzi őket: a gyökfejléc a szócikk előtt áll („√ of following”), a szócikkek elő-utó lánca (`BDB9115 [ H8415 ] BDB9114`) a sorrendet adja.
-- Az `adat/bdb_szakaszok.tsv` a 616 gyökfejlécből 589-et tartalmaz külön szócikként, de Strong-szám nélkül; a Strong-szócikkhez nem kötődnek, ezért a Strong-kulcsú lekérdezés (így a Fable-válasz és a DT-F241v alapja is) nem találja őket.
+- Az `adat/bdb_szakaszok.tsv` a 616 gyökfejlécből 589-et tartalmaz külön szócikként, de Strong-szám nélkül; a Strong-szócikkhez nem kötődnek, ezért a Strong-kulcsú lekérdezés (így a Fable-válasz és a DT1039 alapja is) nem találja őket.
 
 ## A négy, illetve három szó
 
@@ -22,5 +22,5 @@
 
 ## Mit jelent a döntésekre
 
-- **DT-F241w:** a héber oldalon a lapra nem „a BDB-kivonat nem nevez meg gyököt” jelölés kerül, hanem a BDB gyökfejléce, ha a Strong-szócikket a gyökfejlécéhez kötjük (a `BDB.lexicon` lánca vagy az `adat/bdb_szakaszok.tsv` sorrendje alapján). Ez adatfeldolgozó lépés (616 fejléc), a szerkesztő döntése.
-- **DT-F241v:** az alapja („a BDB gyököt nem ad, hallgat”) nem áll: a BDB ad gyököt (valószínűleg תהם), és a הום-levezetést is megnevezi, mások nézeteként. A szerkesztő döntése (2026-12-04): „Mindkét forrás”: a lap a két levezetést forrásjelöléssel, egymás mellett mutatja (DT-F241v (d)).
+- **DT1040:** a héber oldalon a lapra nem „a BDB-kivonat nem nevez meg gyököt” jelölés kerül, hanem a BDB gyökfejléce, ha a Strong-szócikket a gyökfejlécéhez kötjük (a `BDB.lexicon` lánca vagy az `adat/bdb_szakaszok.tsv` sorrendje alapján). Ez adatfeldolgozó lépés (616 fejléc), a szerkesztő döntése.
+- **DT1039:** az alapja („a BDB gyököt nem ad, hallgat”) nem áll: a BDB ad gyököt (valószínűleg תהם), és a הום-levezetést is megnevezi, mások nézeteként. A szerkesztő döntése (2026-12-04): „Mindkét forrás”: a lap a két levezetést forrásjelöléssel, egymás mellett mutatja (DT1039 (d)).
