@@ -186,9 +186,9 @@ class ProvenienciaEsIro(unittest.TestCase):
             iro.Jel('<b>')
 
     def test_az_idezet_csillaga_nem_kiemeles(self):
-        """Az idézett forrásszöveg `*` jele `\\*` alakban áll (a HCF-műcím záró csillaga a sablon `*{mu}*`
-        dőltjét nem töri el); a `\\` jelölés, a csillag az idézet tartományában marad. A sablon és a próza
-        csillaga változatlan."""
+        """Az idézett forrásszöveg `*` jele `\\*` alakban áll (a Chain Lineage / BiblIndex műcím záró csillaga
+        a sablon `*{mu}*` dőltjét nem töri el); a `\\` jelölés, a csillag az idézet tartományában marad. A sablon
+        és a próza csillaga változatlan."""
         mu = idezet(Forrasszoveg('Capita contra Gaium (Apologia)*', 'mu', 'B39', None))
         lap = iro.Lapiro()
         lap.sor(sablon(_sor('*{mu}*', 'mu:lathato'), mu=mu), proza(Kezi('*dőlt*', 'r')))

@@ -129,8 +129,8 @@ def _html_ben(szoveg, hol):
 
 
 def _idezet_vedve(szoveg, tartomanyok):
-    """Az idézett forrásszöveg `*` jele elé `\\` kerül: a forrás alakja megmarad (pl. a HCF-műcímek záró
-    csillaga, „Capita contra Gaium (Apologia)*”), de a Markdown nem olvassa kiemelésnek, és a sablon `*{mu}*`
+    """Az idézett forrásszöveg `*` jele elé `\\` kerül: az adatsor alakja megmarad (pl. a Chain Lineage / BiblIndex
+    műcím záró csillaga, „Capita contra Gaium (Apologia)*”), de a Markdown nem olvassa kiemelésnek, és a sablon `*{mu}*`
     dőltje nem törik el. A `\\` szerkezeti jelölés (JELOLES), az idézet tartománya a forrás szövegét fedi.
     HTML-környezetben (`_html_ben`) a `\\` betű szerint látszana, ott a csillag változatlan; nyers HTML-karakterkód
     nem lehet (`olvasoi_kapu.NYERS_KOD_RX`)."""
