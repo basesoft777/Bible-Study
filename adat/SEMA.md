@@ -782,6 +782,8 @@ motívumonkénti): melyik szótári forrás felel meg egy adott „kérdéstípu
 (pl. „Alapjelentés", „Mélységi szócikk") mindkét nyelven, és a forrás ma
 adatosítva van-e a projektben.
 
+*A „Nyelvi háttér” szerep (8. sorrend) forrása DT1040 óta mindkét nyelven a Strong-származtatás; héberül mellé a BDB-etimológia (az OSHL gyökkötése, `bdb_id`), görögül a Thayer (ha ad eredetet) és az LSJ (ha releváns) fejének eredet-zárójele (F263; a lap forrásonként külön sort ad, a hallgatás kimondva; a Thayer/LSJ-zárójel gépi szűrővel).*
+
 | Mező | Típus | Kötelező | Leírás |
 |---|---|---|---|
 | `nyelv` | zárt | ✔ | `gorog` \| `heber`. |

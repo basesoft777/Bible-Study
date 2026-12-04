@@ -8,7 +8,9 @@ from lapgen import konfig
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md import kartya as kartya_md
 from lapgen.megjelenites.md import szotari_karoli, szotari_nave
+from lapgen.bemenet.szo_eredet import Forras as EredetForras, Hallgatas as EredetHallgatas
 from lapgen.szamitas.nyelvi_hatter import Hiany, Megjegyzes
+from lapgen.szamitas.szo_eredet import Viszony as EredetViszony
 from lapgen.megjelenites.md.iro import horgony_jel
 from lapgen.szamitas.szocikkek import KOZOS, HatterFajta, Nyelv, pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba
@@ -367,13 +369,47 @@ def _heber_hatter(iro, ny, szakasz, h, keret):
         _rokon_tabla(iro, ny, h.rokon)
 
 
+# a szó-eredet sorainak sablonkulcsai (állítás / hallgatás, forrásonként; F263)
+_EREDET_ALLITAS = {EredetForras.STRONG: 's4.p8.eredet.strong', EredetForras.BDB_GYOK: 's4.p8.eredet.bdb_gyok',
+                   EredetForras.THAYER: 's4.p8.eredet.thayer', EredetForras.LSJ: 's4.p8.eredet.lsj'}
+_EREDET_NINCS = {EredetForras.STRONG: 's4.p8.eredet.strong.nincs', EredetForras.BDB_GYOK: 's4.p8.eredet.bdb_gyok.nincs',
+                 EredetForras.THAYER: 's4.p8.eredet.thayer.nincs', EredetForras.LSJ: 's4.p8.eredet.lsj.nincs'}
+_EREDET_SZURT = {EredetForras.THAYER: 's4.p8.eredet.thayer.szurt', EredetForras.LSJ: 's4.p8.eredet.lsj.szurt'}
+_EREDET_VISZONY = {EredetViszony.EGYEZIK: 's4.p8.eredet.egyezik', EredetViszony.ELTER: 's4.p8.eredet.elter'}
+
+
+def _eredet(iro, ny, eredet):
+    """A 4.8 pont szó-eredet blokkja: szavanként forrásonként az állítás vagy a kimondott hallgatás (F263, DT1040)."""
+    if not eredet:
+        return
+    K.olvasoi_bekezdes(iro, ny.s('s4.p8.eredet.bevezeto'))
+    for sor in eredet:
+        reszek = []
+        for a in sor.allitasok:
+            if a.tartalom is not None:
+                reszek.append(ny.s(_EREDET_ALLITAS[a.forras], tartalom=a.tartalom))
+            elif a.hallgatas is EredetHallgatas.SZURT:
+                reszek.append(ny.s(_EREDET_SZURT[a.forras]))
+            else:
+                reszek.append(ny.s(_EREDET_NINCS[a.forras]))
+        if sor.viszony is not None:
+            reszek.append(ny.s(_EREDET_VISZONY[sor.viszony]))
+        _bekezdes(iro, ny.s('s4.p8.eredet.sor', szo=szo_iras(ny, sor.szo), reszek=tuple(reszek)))
+
+
 def _nyelvi_hatter(iro, ny, szakasz, resz, keret):
     """A 4.8 pont. Görögül (LSJ): a szócikkek nincsenek feldolgozva; rokon szavak szócikkel; vagy a szülőszócikk
     jelzése (a forrás-javítás szerint).
-    Héberül: a BDB-fej rövid alakja és a rokon nyelvi tábla."""
+    Héberül: a BDB-fej rövid alakja és a rokon nyelvi tábla. Mindkét nyelven a szó eredete forrásonként (F263)."""
     if resz.heber_hatter is not None:
         _heber_hatter(iro, ny, szakasz, resz.heber_hatter, keret)
+        _eredet(iro, ny, resz.eredet)
         return
+    _gorog_hatter(iro, ny, resz)
+    _eredet(iro, ny, resz.eredet)
+
+
+def _gorog_hatter(iro, ny, resz):
     h = resz.gorog_hatter
     K.olvasoi_bekezdes(iro, ny.s('s4.p8.gorog.bevezeto'))
     if h.fajta is HatterFajta.NINCS:

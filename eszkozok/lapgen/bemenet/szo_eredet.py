@@ -1,0 +1,209 @@
+"""lapgen.bemenet.szo_eredet — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak bemenete (F263, DT1040).
+
+A szó eredetét a közös kiolvasó adja (`eszkozok/szo_eredet.py`, F262: `kiolvas(strong, csalad=False)`), a generátor nem
+számol újra. A kiolvasó tábláit a jegyzék bemenetei nyitják (B42 Strong-szótár, B30 OSHL, B26 LSJ, B79 Thayer), így az
+olvasás a naplóba és a bemenet-hash őrbe kerül; a kiolvasó ugyanazt a mappát olvassa (`konkordancia/`).
+
+Forrásonként egy állítás, és a hallgatás is állítás (`CLAUDE.md` 3. szabály):
+  héber:  Strong (a „from H…” egy lépés), BDB-gyök (az OSHL gyöke, a BDB-azonosítóval kötve);
+  görög:  Strong (G-számos hivatkozás), Thayer, LSJ (a szócikk fejének zárójeles eredete).
+
+A Thayer- és az LSJ-fej zárójel-kinyerése a kiolvasóban heurisztika (F262 jelentés: az LSJ-sorok kb. harmada nem
+eredet, a Thayerből 40-ből 4–5 hamis). A lapra csak a gépi szűrő átengedte állítás kerül: a zárójel kizárólag görög
+szótári alakok felsorolása (opcionális „from” előtaggal), minden alak Strong-szótári címszó, és egyik sem a szó saját
+alakja. Ami nem megy át, az állításként „szűrt” hallgatás: a lap kimondja, hogy a szótár megjegyzést tesz, de azt a
+gép nem tudja megbízhatóan eredetként olvasni (nem zaj, és nem csend).
+
+A nyers szöveg csak `Forrasszoveg` burkolóban hagyja el a réteget; az összevetés kulcsai (`kulcsok`) belső értékek.
+"""
+import dataclasses
+import enum
+import re
+import unicodedata
+from typing import Optional, Tuple
+
+import szo_eredet as kiolvaso
+
+from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.szoveg import Strong
+
+B_STRONG, B_OSHL, B_LSJ, B_THAYER = 'B42', 'B30', 'B26', 'B79'
+_STRONG_OSZLOPOK = ('Strong-szám', 'Szótő')
+_SZOCIKK_OSZLOPOK = ('Strong_padded', 'Teljes_szocikk')
+_OSHL_OSZLOPOK = ('strong', 'gyok', 'oshl_id', 'etym_tipus', 'etym_cel', 'bdb_id', 'lemma')
+
+_GOROG = r'[Ͱ-Ͽἀ-῿]{2,}'
+_GOROG_LISTA = re.compile(r'^(?:from\s+)?(%s)((?:(?:\s*,\s*|\s+and\s+|\s+or\s+)%s)*)$' % (_GOROG, _GOROG))
+_GOROG_SZO = re.compile(_GOROG)
+# a zárójel elején álló görög szavak felsorolása, utána angol glossza vagy megjegyzés („ψύχω, to breathe, blow”)
+_GOROG_ELEJE = re.compile(r'^(?:from\s+)?(%s(?:\s*,\s*%s)*)\s*(?:,|;|$)' % (_GOROG, _GOROG))
+_MAX_ALAK = 4
+
+
+class Forras(enum.Enum):
+    STRONG = 'strong'
+    BDB_GYOK = 'bdb_gyok'
+    THAYER = 'thayer'
+    LSJ = 'lsj'
+
+
+class Hallgatas(enum.Enum):
+    """Miért nincs állítás: a forrás nem nevez meg eredetet (`NINCS`), vagy a szócikk feje megjegyzést tesz, de a
+    gépi szűrő nem tudta megbízható eredetként olvasni (`SZURT`)."""
+    NINCS = 'nincs'
+    SZURT = 'szurt'
+
+
+@dataclasses.dataclass(frozen=True)
+class Allitas:
+    """Egy forrás állítása a szó eredetéről. `tartalom` az idézhető szöveg (állításnál), `hallgatas` az ok (hallgatásnál);
+    pontosan az egyik áll. A `kulcsok` az összevetés belső kulcsai (a lapon nem jelennek meg)."""
+    forras: Forras
+    tartalom: Optional[object]
+    hallgatas: Optional[Hallgatas]
+    kulcsok: frozenset
+
+
+@dataclasses.dataclass(frozen=True)
+class SzoEredet:
+    strong: Strong
+    allitasok: Tuple[Allitas, ...]
+
+
+def norm_gorog(szoveg):
+    return kiolvaso.norm_gorog(szoveg)
+
+
+_HEBER_FINALIS = str.maketrans('ךםןףץ', 'כמנפצ')
+
+
+def norm_heber(szoveg):
+    """Magánhangzó- és jelölésmentes mássalhangzó-váz (a sin/szin pont és a hangjelölés nélkül; a végső betű normál)."""
+    d = unicodedata.normalize('NFD', szoveg)
+    return ''.join(c for c in d if not unicodedata.combining(c) and 'א' <= c <= 'ת').translate(_HEBER_FINALIS)
+
+
+def zarojel_szuro(zarojel, sajat_lemma, cimszavak, megerosites=frozenset()):
+    """A Thayer-/LSJ-fej zárójelének gépi szűrője. Az átengedett alakok listáját adja (a forrás írásmódjával), vagy
+    None, ha a zárójel nem tiszta eredet-felsorolás. Szabály: (1) a zárójel kizárólag görög szavak felsorolása
+    (vessző, „and”, „or”), legfeljebb egy „from” előtaggal; (2) legfeljebb %d alak; (3) minden alak Strong-szótári
+    címszó (a ragozott alak és a jegyzet kiesik); (4) egyik sem a szó saját alakja. `cimszavak`: a normalizált
+    görög Strong-címszavak halmaza. Kivétel az (1) alól: ha a zárójel görög szavakkal kezdődik, és ezek (normalizálva)
+    pontosan a Strong-származtatás szavai (`megerosites`), a Thayer/LSJ megerősíti a Strongot, és a kezdő szavak
+    állnak a lapon (a glossza nem; „ψύχω, to breathe, blow”).""" % _MAX_ALAK
+    if not zarojel:
+        return None
+    m = _GOROG_LISTA.match(zarojel.strip())
+    if m is None:
+        eleje = _GOROG_ELEJE.match(zarojel.strip())
+        if eleje is None or not megerosites:
+            return None
+        alakok = _GOROG_SZO.findall(eleje.group(1))
+        if frozenset(norm_gorog(a) for a in alakok) != megerosites or norm_gorog(sajat_lemma) in megerosites:
+            return None
+        return alakok
+    alakok = _GOROG_SZO.findall(zarojel)
+    if not alakok or len(alakok) > _MAX_ALAK:
+        return None
+    sajat = norm_gorog(sajat_lemma)
+    for alak in alakok:
+        n = norm_gorog(alak)
+        if n not in cimszavak or n == sajat:
+            return None
+    return alakok
+
+
+def _tablak_naplozasa(b, heber):
+    """A kiolvasó tábláinak olvasása a jegyzéken át (napló, hash): héberül a Strong-szótár és az OSHL, görögül a
+    Strong-szótár, az LSJ és a Thayer. A Strong-címszavak (görög) halmazát adja."""
+    strong = b._tabla(B_STRONG, oszlopok=_STRONG_OSZLOPOK)
+    if heber:
+        b._tabla(B_OSHL, oszlopok=_OSHL_OSZLOPOK)
+        return frozenset()
+    b._tabla(B_LSJ, oszlopok=_SZOCIKK_OSZLOPOK)
+    b._tabla(B_THAYER, oszlopok=_SZOCIKK_OSZLOPOK)
+    s, sz = strong.oszlop('Strong-szám'), strong.oszlop('Szótő')
+    return frozenset(norm_gorog(sor[sz]) for sor in strong.sorok if sor[s].startswith('G'))
+
+
+def _sorok(eredmeny, forras, cimke):
+    return [s for s in eredmeny['sorok'] if s['forras'] == forras and s['cimke'].startswith(cimke)]
+
+
+def b79_szo_eredet(b, strong):
+    """B42+B30+B26+B79 — egy Strong-szám eredetállításai forrásonként (l. a modul leírását)."""
+    if not isinstance(strong, Strong):
+        raise BemenetHiba('B79: Strong-szám kell, nem %s' % type(strong).__name__)
+    cimszavak = b.egyszer('szo_eredet_cimszavak_%s' % ('h' if strong.heber else 'g'),
+                          lambda: _tablak_naplozasa(b, strong.heber))
+    try:
+        e = kiolvaso.kiolvas(strong.kod, konk=b._teljes_utvonal('konkordancia'), csalad=False)
+    except ValueError as hiba:
+        raise BemenetHiba('B79: %s' % hiba) from None
+    if strong.heber:
+        allitasok = _heber(b, strong, e)
+    else:
+        allitasok = _gorog(b, strong, e, cimszavak)
+    return SzoEredet(strong, tuple(allitasok))
+
+
+def _forras(b, b_id, mezo, ertek, strong):
+    return b.forrasszoveg(b_id, mezo, ertek, strong.kod)
+
+
+def _heber(b, strong, e):
+    ki = []
+    # --- Strong: a „from H…” egy lépés ---
+    sor = [s for s in _sorok(e, 'Strong', 'származtatás (from') if 'adat' in s]
+    if sor:
+        hiv = sor[0]['adat']['hivatkozasok']
+        szoveg = ', '.join('%s (%s)' % (szo, h) if szo else h for h, szo in hiv)
+        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', szoveg, strong), None,
+                          frozenset(norm_heber(szo) for _h, szo in hiv if szo)))
+    else:
+        ki.append(Allitas(Forras.STRONG, None, Hallgatas.NINCS, frozenset()))
+    # --- BDB-gyök (az OSHL gyöke) ---
+    gyokok = []
+    for s in _sorok(e, 'OSHL', 'gyök'):
+        if 'adat' in s and s['adat']['gyok'] not in gyokok:
+            gyokok.append(s['adat']['gyok'])
+    if gyokok:
+        ki.append(Allitas(Forras.BDB_GYOK, _forras(b, B_OSHL, 'gyok', ', '.join(gyokok), strong), None,
+                          frozenset(norm_heber(g) for g in gyokok)))
+    else:
+        ki.append(Allitas(Forras.BDB_GYOK, None, Hallgatas.NINCS, frozenset()))
+    return ki
+
+
+def _gorog(b, strong, e, cimszavak):
+    ki = []
+    sajat = e['szo']
+    sor = [s for s in _sorok(e, 'Strong', 'származtatás (G-számos') if 'adat' in s]
+    strong_kulcsok = frozenset()
+    if sor:
+        hiv = sor[0]['adat']['hivatkozasok']
+        szoveg = ', '.join('%s (%s)' % (szo, g) if szo else g for g, szo in hiv)
+        strong_kulcsok = frozenset(norm_gorog(szo) for _g, szo in hiv if szo)
+        ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', szoveg, strong), None, strong_kulcsok))
+    else:
+        # a Strong nem Strong-számmal, hanem szóval nevezi meg az eredetet („επι, καλεω”: összetett szó): a lap kimondja
+        nyers = _sorok(e, 'Strong', 'származtatás (nyers)')
+        szavak = _GOROG_SZO.findall(nyers[0]['szoveg']) if nyers else []
+        if szavak:
+            strong_kulcsok = frozenset(norm_gorog(s) for s in szavak)
+            ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
+                              strong_kulcsok))
+        else:
+            ki.append(Allitas(Forras.STRONG, None, Hallgatas.NINCS, frozenset()))
+    for forras, b_id, forras_neve in ((Forras.THAYER, B_THAYER, 'Thayer'), (Forras.LSJ, B_LSJ, 'LSJ')):
+        sorok = [s for s in _sorok(e, forras_neve, 'fej zárójele') if 'adat' in s]
+        if not sorok:
+            ki.append(Allitas(forras, None, Hallgatas.NINCS, frozenset()))
+            continue
+        alakok = zarojel_szuro(sorok[0]['adat']['zarojel'], sajat, cimszavak, strong_kulcsok)
+        if alakok is None:
+            ki.append(Allitas(forras, None, Hallgatas.SZURT, frozenset()))
+        else:
+            ki.append(Allitas(forras, _forras(b, b_id, 'eredet', ', '.join(alakok), strong), None,
+                              frozenset(norm_gorog(a) for a in alakok)))
+    return ki

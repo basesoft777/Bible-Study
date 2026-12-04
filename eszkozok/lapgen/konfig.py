@@ -24,6 +24,11 @@ TS_HASH_JEGY = 12
 # a kézi forrássorban nevezett kódfájl (a lekérdezés szkriptje) és archívumfájl nem adatforrás
 KEZI_FORRAS_KOD_KITERJESZTES = ('.py',)
 KEZI_FORRAS_ARCHIVUM = ('archivum/',)
+# B47 (a szerkesztő, 2026-12-04: „A generátor fogadja el”): a lekérdező (`lekerdez.py`) a LXX-fájlt rövid alakban írja a
+# proveniencia-sorba (`forras=LXX_OS/<fájl>`); a generátor ugyanannak a jegyzékbeli bemenetnek fogadja el, mint a
+# `konkordancia/LXX_OS/<fájl>`-t. A puszta könyvtár (`LXX_OS/`) nem fájlnév: továbbra is BemenetHiba.
+KEZI_FORRAS_LXX_ROVID = 'LXX_OS/'
+KEZI_FORRAS_KONKORDANCIA = 'konkordancia/'
 # a kézi forrássor `forras=` értékében a beolvasás módja (a táblát a `scope=` nevezi): nem fájl, és a régi lap sem
 # nevezte meg a táblát; a forrásban javítandó (N-F218u)
 KEZI_FORRAS_OLVASASI_MOD = ('split',)

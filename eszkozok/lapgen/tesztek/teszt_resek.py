@@ -104,6 +104,20 @@ class Bontas(unittest.TestCase):
         r = motivum_be.kezi_res(b, MotivumId(HAMART), SZ.RES_MIERT_FONTOS)
         self.assertTrue(any(s.eredeti is not None for s in r.sorok))
 
+    def test_b47_rovid_lxx_utvonal(self):
+        """B47 (a szerkesztő, 2026-12-04: „A generátor fogadja el”): a lekérdező rövid alakja (`LXX_OS/<fájl>`) ugyanaz a
+        jegyzékbeli bemenet, mint a `konkordancia/LXX_OS/<fájl>`; a puszta könyvtár (`LXX_OS/`) továbbra is BemenetHiba."""
+        b = bemenet.Bemenet(kozos.GYOKER)
+        ut = motivum_be._jegyzek_utvonalak(b)
+        teljes = motivum_be._forrassor_bemenetei(b, 'scope=x | forras=konkordancia/LXX_OS/Gen.tsv | ts=1', ut)
+        self.assertEqual(teljes, [(True, 'B35')])
+        self.assertEqual(motivum_be._forrassor_bemenetei(b, 'scope=x | forras=LXX_OS/Gen.tsv | ts=1', ut), teljes)
+        self.assertEqual(motivum_be._forrassor_bemenetei(
+            b, 'scope=x | forras=LXX_OS/Gen.tsv+konkordancia/LXX_OS/Ex.tsv | ts=1', ut), teljes)
+        for rossz in ('scope=x | forras=LXX_OS/ | ts=1', 'scope=x | forras=LXX_OS | ts=1'):
+            with self.assertRaises(bemenet.BemenetHiba, msg=rossz):
+                motivum_be._forrassor_bemenetei(b, rossz, ut)
+
     def test_naplo_sor(self):
         self.assertTrue(motivum_be._naplo_sor('【NAPLO: egy 【belső】 megjegyzés】'))
         self.assertFalse(motivum_be._naplo_sor('【NAPLO: nyitva'))
