@@ -23,4 +23,4 @@
 ## Mit jelent a döntésekre
 
 - **DT-F241w:** a héber oldalon a lapra nem „a BDB-kivonat nem nevez meg gyököt” jelölés kerül, hanem a BDB gyökfejléce, ha a Strong-szócikket a gyökfejlécéhez kötjük (a `BDB.lexicon` lánca vagy az `adat/bdb_szakaszok.tsv` sorrendje alapján). Ez adatfeldolgozó lépés (616 fejléc), a szerkesztő döntése.
-- **DT-F241v:** az alapja („a BDB gyököt nem ad, hallgat”) nem áll: a BDB ad gyököt (valószínűleg תהם), és a הום-levezetést is megnevezi, mások nézeteként. A szerkesztő elé: marad-e a döntés így, vagy a lap mindkettőt mutatja.
+- **DT-F241v:** az alapja („a BDB gyököt nem ad, hallgat”) nem áll: a BDB ad gyököt (valószínűleg תהם), és a הום-levezetést is megnevezi, mások nézeteként. A szerkesztő döntése (2026-12-04): „Mindkét forrás”: a lap a két levezetést forrásjelöléssel, egymás mellett mutatja (DT-F241v (d)).
