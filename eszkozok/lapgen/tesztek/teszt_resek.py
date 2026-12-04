@@ -6,6 +6,7 @@ szakirodalom-sora (hely, alak, a 12. szakasz száma a szakaszrendből: GK-10), �
 meg nem nevezhető forrásfájl, pont nélküli szakirodalom-sor).
 """
 import datetime
+import sys
 import unittest
 
 import kozos
@@ -17,6 +18,11 @@ from lapgen.megjelenites.md import resek as MD
 from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import resek as SZ
 from lapgen.szoveg import MotivumId, kiiras, prov_szoveg
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 _DATUM = datetime.date(2026, 11, 13)
