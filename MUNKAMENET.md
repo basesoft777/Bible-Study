@@ -339,7 +339,8 @@ tartalom nem vethető el.
 ## Generátor-tények
 
 - Az új lapgenerátor (`eszkozok/lapgen/`) gazdája induláskor a `python eszkozok/lapgen_terkep.py` kimenetét
-  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan.
+  (`eszkozok/lapgen/TERKEP.md`, E46) olvassa, a kódot csak célzottan. A próbakimenet (`--kimenet`) repón kívülre megy; a
+  `generalt_proba/` verziózott, a `lexikon/` alá a generátor nem ír (`eszkozok/lapgen/fo.py`).
 - A kódot az `Explore` alágenssel olvassa, pontos kérdéssel (melyik függvény, melyik kulcs, melyik lapszakasz); a teljes
   fájlt csak a szerkesztendő részre nyitja meg (F251).
 - A régi `general.py` tényei (élesíthető célok, a ⭐ 3+ küszöb helye): `CSAPDAK.md` „A régi generátor tényei”.
