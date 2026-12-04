@@ -23,8 +23,13 @@ A gépi teszt azt védi, hogy a kiolvasó a táblák mai tartalmából a mért s
 
 Az ellenőr két „hamis pozitívja” (G0076 Ádám, G2424 Jézus) a Thayer-fejben valódi névmagyarázat (etimológia), ezért a teszt nem tekinti hibának.
 
+## Újraellenőrzés (2. kör, ELTÉRÉS: 2 tétel) és javítás
+- H2a túllőtt: a módosítós „from”-ból kb. 84 („from a root corresponding to”, „the same root/form as”, „akin to”) nem származtatás volt → kizárva, egyéb viszonyba kerül (teszt: H0147, H0303, H1901 mintái).
+- H5b: az LSJ-fej zárójele csak görög szóval kezdődhet és nem tartalmazhat számot (forráshely-hivatkozás); a maradék zaj (pl. „ἔχοισθα cod.”, „ἔρχω as barbarism”) heurisztikai határ, lejjebb.
+- A Thayer-oldalon a 40-es mintán 0 hamis negatív, 4–5 hamis pozitív maradt (alakváltozat-, szövegkritikai jegyzet); a kimenet a zárójelet szó szerint adja.
+
 ## Nyitva marad (nem ebben a PR-ban)
 - A `MUNKAMENET.md` B4 parancslistája nem kapta meg az `eredet` alparancsot (a brief ezt külön lépésre tette; E-kapu védi a mindig betöltött fájlt, új szabály csak régi kivételével).
 - Az olvasó szókártyája (`olvaso_szerver/lekerdezesek.py`) saját gyökcsalád-számítása: későbbi összevonás a kiolvasóra.
-- A Thayer/LSJ zárójel-kinyerés heurisztika: a kimenet a szöveget szó szerint adja, kézi olvasásra; a pontos szűrő a P6b generátor-PR-ra tartozik, ha az megjeleníti.
+- A Thayer/LSJ zárójel-kinyerés heurisztika (maradék: ~4–5/40 Thayer, az LSJ kiírt sorainak ~egyharmada nem eredet): a kimenet a szöveget szó szerint adja, kézi olvasásra; a pontos szűrő a P6b generátor-PR-ra tartozik, ha az megjeleníti.
 - A görög elöljárószó-családok (pl. G1537 ἐκ: 104 tag) „közös gyök” címkével jönnek; az adat szerint helyes, a lapon a megjelenítésnél szűrés kérdése (P6b).

@@ -117,6 +117,9 @@ _COMPARE = re.compile(r"compare\s+(" + _SZAMLISTA + r")")
 _FROM = re.compile(r"\bfrom\s+(?!the same as\b)(?:[A-Za-z' ]{0,40}?\s)?(" + _SZAMLISTA + r")")
 
 
+_NEM_SZARMAZTATAS = re.compile(r"corresponding|\bsame\b|akin|identical|equivalent|similar|\blike\b")
+
+
 def strong_szarmaztatas_heber(nyers):
     """A Strong „Gyök/Származtatás” szövegének szétválasztása egy lépésre:
     {from: [H…], vo: [H…], egyeb: [H…]}. A „from H…” az egyetlen származtatás; a
@@ -126,10 +129,14 @@ def strong_szarmaztatas_heber(nyers):
     for m in _COMPARE.finditer(nyers):
         vo += re.findall(r"H\d+", m.group(1))
     hatra = _COMPARE.sub(" ", nyers)
-    from_ = []
+    from_, maradek, utolso = [], "", 0
     for m in _FROM.finditer(hatra):
+        if _NEM_SZARMAZTATAS.search(m.group(0)):
+            continue  # „from a root corresponding to / the same root as / akin to H…”: egyéb viszony
         from_ += re.findall(r"H\d+", m.group(1))
-    maradek = _FROM.sub(" ", hatra)
+        maradek += hatra[utolso:m.start()]
+        utolso = m.end()
+    maradek += hatra[utolso:]
     egyeb = re.findall(r"H\d+", maradek)
 
     def ki(lista):
@@ -196,10 +203,15 @@ def _eredetszeru(csoport):
     return bool(_BETU.search(c) or _KULCSSZO.match(c))
 
 
-def _fej_zarojel(szoveg, hatar):
+def _fej_zarojel(szoveg, hatar, szigoru=False):
+    """Az első eredet-jellegű zárójel. `szigoru` (LSJ): görög szóval kezdődik, és nem tartalmaz
+    számot (forráshely-hivatkozás: „from AB 363”, „Alc.Com. 32”)."""
     for c in _zarojelek(szoveg, hatar):
-        if _eredetszeru(c):
-            return c[:200]
+        if not _eredetszeru(c):
+            continue
+        if szigoru and (not _BETU.match(c) or re.search(r"\d", c)):
+            continue
+        return c[:200]
     return None
 
 
@@ -225,7 +237,7 @@ def thayer_fej_zarojel(szocikk):
 
 def lsj_fej_zarojel(szocikk):
     """Az LSJ-szócikk első ~150 jelén belüli első eredet-jellegű zárójel (heurisztika)."""
-    return _fej_zarojel(szocikk, 150)
+    return _fej_zarojel(szocikk, 150, szigoru=True)
 
 
 # ---------------------------------------------------------------------------

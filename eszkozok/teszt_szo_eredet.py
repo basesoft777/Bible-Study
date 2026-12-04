@@ -141,6 +141,11 @@ class Szetvalasztas(unittest.TestCase):
         # a „from” módosítóval is származtatás (F262 ellenőri lelet: 145 szócikk)
         r = se.strong_szarmaztatas_heber("from the plural of H1121 and H3292")
         self.assertEqual(r["from"], ["H1121", "H3292"])
+        # „corresponding to”, „the same root as”, „akin to”: egyéb viszony, nem származtatás
+        for nyers, h in (("from a root corresponding to H142", "H0142"), ("from the same root as H2459", "H2459"),
+                         ("from an unused root akin to H1897", "H1897"), ("from the same form as H7", "H0007")):
+            r = se.strong_szarmaztatas_heber(nyers)
+            self.assertEqual((r["from"], r["egyeb"]), ([], [h]), nyers)
         r = se.strong_szarmaztatas_heber("from the root of H1129")
         self.assertEqual(r["from"], ["H1129"])
         r = se.strong_szarmaztatas_heber("from active participle of H1984")
