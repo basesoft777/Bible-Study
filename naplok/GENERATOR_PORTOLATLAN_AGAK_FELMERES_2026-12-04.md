@@ -69,9 +69,9 @@ A DT1031 (a) szerint a sorrendet csak a ⭐ 3+ motívumok adják; ma egyik ág s
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 |---|---|---|
-| 1 | A 13 ág közül egyet sem kell az ANTROP-001 próbalapja elé pótolni; a próbalapot az ANTROP-001 adat-oldali hibái (B05, B47) tartják, ezeket kell előbb rendezni. | DT-F241zb (rád vár) |
-| 2 | Az ágak pótlása a DT1031 (b) szerint megy: egy ág akkor lép sorba, ha egy ⭐ 3+ motívum lapja rajta megbukik. | DT-F241zb (rád vár) |
-| 3 | A K3, K4, K5, K7 ágat (az angol + „fordításra vár” pótlása) ne portoljuk: a DT574 óta a hiányzó magyar szöveg adathiba, a megállás a helyes viselkedés; a javítás a fordítás pótlása. | DT-F241zb (rád vár) |
+| 1 | A 13 ág közül egyet sem kell az ANTROP-001 próbalapja elé pótolni; a próbalapot az ANTROP-001 adat-oldali hibái (B05, B47) tartják, ezeket kell előbb rendezni. | DT1043 (rád vár) |
+| 2 | Az ágak pótlása a DT1031 (b) szerint megy: egy ág akkor lép sorba, ha egy ⭐ 3+ motívum lapja rajta megbukik. | DT1043 (rád vár) |
+| 3 | A K3, K4, K5, K7 ágat (az angol + „fordításra vár” pótlása) ne portoljuk: a DT574 óta a hiányzó magyar szöveg adathiba, a megállás a helyes viselkedés; a javítás a fordítás pótlása. | DT1043 (rád vár) |
 | 4 | Az S1 (LSJ-kártya) a legdrágább ág (6–8 session-óra); a lap 4.8-as csonk-mondata (ISTENTISZT-001) ma nem létező blokkra utal, ez a lap kiadása előtt rendezendő. | N194 |
 | 5 | Az L2 (JSir/Sir könyvnév-eltérés) nem ág, hanem könyvnév-térkép hiba; a javítása technikai, és a Siralmak-verset tartalmazó első motívum előtt kell. | elvetve: ma egyik ⭐ 3+ motívum sem érinti, a bukás a (b) szerint jelzi |
 | 6 | A DT1030 28. és 51. szabályának jelzésre váltása nem e felmérés tárgya; a szerkesztő még nem döntött róla. | DT1030 |

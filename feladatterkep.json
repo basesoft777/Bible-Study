@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-04",
-   "commit": "24bf6f2c"
+   "commit": "c9f86769"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -87,7 +87,7 @@
   {
    "kulcs": "dt",
    "cimke": "Nyitott döntés",
-   "db": 27
+   "db": 28
   }
  ],
  "sor": [],
@@ -1436,6 +1436,16 @@
      "🟡"
     ],
     "sor": 968
+   },
+   {
+    "id": "DT1043",
+    "feladat": "A 13 portolatlan generátorág pótlása: mikor és melyik (2026-12-04)",
+    "kerdes": "A DT1031 felmérése (`naplok/GENERATOR_PORTOLATLAN_AGAK_FELMERES_2026-12-04.md`) szerint a main mai állapotán 13 „nincs portolva” ág áll (kártya 7, LXX 5, szócikk 1), és a hat ⭐ 3+ motívum (ANTROP-001, ALVIL-001, ISTENTISZT-001, TEREMT-001, HAMART-001, TEREMT-002) egyiket sem éri el: 0 sor. Az ANTROP-001 próbalapját a B05 és a B47 adat-oldali hiba tartja, nem ág. A DT1031 (a) szerint a sorrendet a ⭐ 3+ motívumok adnák; ma nincs ilyen. Mikor pótoljuk az ágakat?",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 971
    }
   ],
   "alkalmazasra_var": [
