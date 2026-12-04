@@ -14,7 +14,7 @@ szerkeszto_szava: „igy legyen , de mérjük be milyen hatással lehet az antro
 ad: a lapgenerátor a Nyelvi háttér szerep alatt szavanként, forrásonként külön sorban kiírja a szó eredetét a kiolvasóból (Strong-származtatás mindkét nyelven; héberül BDB-etimológia; görögül Thayer és LSJ, ha eredetet ad), a hallgatást jelöli; gépi kapu a kimaradt eredetállításra; a generátor a `LXX_OS/<fájl>` forrássort is elfogadja
 kovetkezo: /code-review high, független ellenőr, PR az integrátornak
 olvas: [eszkozok/szo_eredet.py, adat/szotar_szerepek.tsv, naplok/F262_jelentes.md, naplok/NYELVI_HATTER_ANTROP_HATAS_2026-12-04.md]
-ir: [eszkozok/lapgen/, eszkozok/szo_eredet.py, adat/szotar_szerepek.tsv, adat/SEMA.md, RENDER_BRIEF.md, dontesek/uj/claude_szoeredet-generator-71676c.md, naplok/F263_jelentes.md]
+ir: [eszkozok/lapgen/, eszkozok/szo_eredet.py, adat/szotar_szerepek.tsv, adat/SEMA.md, RENDER_BRIEF.md, adat/lapgen_bemenetek.tsv, adat/lapgen_sablonok.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/szoeredet-generator-2-b911fe.md, naplok/F263_atado_2026-12-04.md, naplok/F263_jelentes.md]
 fugg: []
 ---
 

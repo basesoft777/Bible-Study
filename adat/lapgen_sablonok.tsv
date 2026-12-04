@@ -1057,3 +1057,6 @@ e2.jm.ketes.tanu	*A jelölt sor jelentéspontja bizonytalan: a szótár két fü
 e2.jm.ketes.illesztes	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)
 e2.jegyzet.ketes	{igazolas} {ketes}	igazolas:lathato, ketes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
 s7.olvasoi.ures.kereszthiv	A kapcsolattábla ennél a motívumnál nem rögzít értelmezett kapcsolatot; a helyek közti kereszthivatkozásokat a {szakasz}. szakasz sorolja fel.	szakasz:szam	7	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 13., Z13 O94)
+s4.p8.eredet.strong.szurt	Strong: a származtatási megjegyzés nem „from” hivatkozás vagy nem szóval megnevezett, a gép nem tudja megbízható eredetként olvasni	-	4.8	uj	var
+s4.p8.eredet.thayer.nincs_szocikk	Thayer: nincs szócikk a táblában	-	4.8	uj	var
+s4.p8.eredet.lsj.nincs_szocikk	LSJ: nincs szócikk a táblában	-	4.8	uj	var

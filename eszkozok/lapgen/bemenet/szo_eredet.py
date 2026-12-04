@@ -35,6 +35,7 @@ _OSHL_OSZLOPOK = ('strong', 'gyok', 'oshl_id', 'etym_tipus', 'etym_cel', 'bdb_id
 _GOROG = r'[Ͱ-Ͽἀ-῿]{2,}'
 _GOROG_LISTA = re.compile(r'^(?:from\s+)?(%s)((?:(?:\s*,\s*|\s+and\s+|\s+or\s+)%s)*)$' % (_GOROG, _GOROG))
 _GOROG_SZO = re.compile(_GOROG)
+_GOROG_BARMELY = re.compile(r'[Ͱ-Ͽἀ-῿]+')   # a Strong szóval megnevezett eredeténél az egybetűs alak (α, fosztóképző) is szó
 # a zárójel elején álló görög szavak felsorolása, utána angol glossza vagy megjegyzés („ψύχω, to breathe, blow”)
 _GOROG_ELEJE = re.compile(r'^(?:from\s+)?(%s(?:\s*,\s*%s)*)\s*(?:,|;|$)' % (_GOROG, _GOROG))
 _MAX_ALAK = 4
@@ -52,6 +53,7 @@ class Hallgatas(enum.Enum):
     gépi szűrő nem tudta megbízható eredetként olvasni (`SZURT`)."""
     NINCS = 'nincs'
     SZURT = 'szurt'
+    NINCS_SZOCIKK = 'nincs_szocikk'   # a szótár táblájában nincs szócikk a szóhoz (nem a fej hallgat)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -105,10 +107,10 @@ def zarojel_szuro(zarojel, sajat_lemma, cimszavak, megerosites=frozenset()):
     alakok = _GOROG_SZO.findall(zarojel)
     if not alakok or len(alakok) > _MAX_ALAK:
         return None
-    sajat = norm_gorog(sajat_lemma)
+    sajat = {norm_gorog(sajat_lemma)} | {norm_gorog(t) for t in _GOROG_SZO.findall(sajat_lemma)}   # a többszavas címszó tagjai is
     for alak in alakok:
         n = norm_gorog(alak)
-        if n not in cimszavak or n == sajat:
+        if n not in cimszavak or n in sajat:
             return None
     return alakok
 
@@ -145,6 +147,7 @@ def b79_szo_eredet(b, strong):
         allitasok = _heber(b, strong, e)
     else:
         allitasok = _gorog(b, strong, e, cimszavak)
+    _kiolvaso_egyezes(e, allitasok, strong)
     return SzoEredet(strong, tuple(allitasok))
 
 
@@ -157,6 +160,42 @@ def _hivatkozott_szavak(sor, strong):
     if any(not szo for _kod, szo in hivatkozasok):
         raise BemenetHiba('B42: %s Strong-származtatása a szótárban nem álló számra hivatkozik' % strong.kod)
     return [szo for _kod, szo in hivatkozasok]
+
+
+def egyesitett_kulcs(kulcsok):
+    """Az összevetés kulcsainak összefűzése (rendezve): az összetétel és tagjai egyeznek (πρόφημι ~ πρό, φημί)."""
+    return ''.join(sorted(kulcsok))
+
+
+def _strong_hallgatas(e):
+    """A Strong hallgatásának oka: ha a nyers származtatás-mező hivatkozást nevez (pl. „plural of H433”, „H3091”: nem
+    „from” hivatkozás, vagy héber szó görög szócikken), a Strong megjegyzést tesz, a gép nem tudja eredetként olvasni
+    (`SZURT`); egyébként (üres mező, „a primitive root”) `NINCS`."""
+    return Hallgatas.SZURT if _strong_hivatkozik(e) else Hallgatas.NINCS
+
+
+_HIVATKOZAS = re.compile(r'[HG]\d{1,4}|[א-ת]|[Ͱ-Ͽἀ-῿]')
+
+
+def _strong_hivatkozik(e):
+    """A Strong nyers származtatás-mezője hivatkozást vagy szót nevez (H/G-szám, héber vagy görög betű): a „a primitive
+    root” és az üres mező nem."""
+    nyers = _sorok(e, 'Strong', 'származtatás (nyers)')
+    return bool(nyers) and _HIVATKOZAS.search(nyers[0]['szoveg']) is not None
+
+
+def _kiolvaso_egyezes(e, allitasok, strong):
+    """Önellenőrzés: a lapra került állítás/hallgatás a kiolvasó soraival egyezik (nincs néma kimaradás): a nem üres
+    Strong-mező nem lehet „nincs”; a Thayer-/LSJ-fej `adat`-sora állítás vagy „szűrt”, nem „nincs”."""
+    for a in allitasok:
+        if a.forras is Forras.STRONG:
+            if a.hallgatas is Hallgatas.NINCS and _strong_hivatkozik(e):
+                raise BemenetHiba('B79: %s Strong-mezője nem üres, de a lap „nincs eredet” hallgatást kapna' % strong.kod)
+        elif a.forras in (Forras.THAYER, Forras.LSJ):
+            nev = 'Thayer' if a.forras is Forras.THAYER else 'LSJ'
+            if a.hallgatas is not None and any('adat' in s for s in _sorok(e, nev, 'fej zárójele')) \
+                    and a.hallgatas is not Hallgatas.SZURT:
+                raise BemenetHiba('B79: %s %s-szócikkének feje adatot ad, de a lap hallgatást kapna' % (strong.kod, nev))
 
 
 def _forras(b, b_id, mezo, ertek, strong):
@@ -172,7 +211,7 @@ def _heber(b, strong, e):
         ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
                           frozenset(norm_heber(szo) for szo in szavak)))
     else:
-        ki.append(Allitas(Forras.STRONG, None, Hallgatas.NINCS, frozenset()))
+        ki.append(Allitas(Forras.STRONG, None, _strong_hallgatas(e), frozenset()))
     # --- BDB-gyök (az OSHL gyöke) ---
     gyokok = []
     for s in _sorok(e, 'OSHL', 'gyök'):
@@ -199,17 +238,18 @@ def _gorog(b, strong, e, cimszavak):
     else:
         # a Strong nem Strong-számmal, hanem szóval nevezi meg az eredetet („επι, καλεω”: összetett szó): a lap kimondja
         nyers = _sorok(e, 'Strong', 'származtatás (nyers)')
-        szavak = _GOROG_SZO.findall(nyers[0]['szoveg']) if nyers else []
+        szavak = _GOROG_BARMELY.findall(nyers[0]['szoveg']) if nyers else []
         if szavak:
             strong_kulcsok = frozenset(norm_gorog(s) for s in szavak)
             ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
                               strong_kulcsok))
         else:
-            ki.append(Allitas(Forras.STRONG, None, Hallgatas.NINCS, frozenset()))
+            ki.append(Allitas(Forras.STRONG, None, _strong_hallgatas(e), frozenset()))
     for forras, b_id, forras_neve in ((Forras.THAYER, B_THAYER, 'Thayer'), (Forras.LSJ, B_LSJ, 'LSJ')):
         sorok = [s for s in _sorok(e, forras_neve, 'fej zárójele') if 'adat' in s]
         if not sorok:
-            ki.append(Allitas(forras, None, Hallgatas.NINCS, frozenset()))
+            nincs_szocikk = any('nincs szócikk' in s['szoveg'] for s in _sorok(e, forras_neve, 'fej zárójele'))
+            ki.append(Allitas(forras, None, Hallgatas.NINCS_SZOCIKK if nincs_szocikk else Hallgatas.NINCS, frozenset()))
             continue
         alakok = zarojel_szuro(sorok[0]['adat']['zarojel'], sajat, cimszavak, strong_kulcsok)
         if alakok is None:

@@ -29,6 +29,7 @@ class Forras(enum.Enum):
 class Hallgatas(enum.Enum):
     NINCS = 'nincs'
     SZURT = 'szurt'
+    NINCS_SZOCIKK = 'nincs_szocikk'
 
 
 ELVART_FORRASOK = {
@@ -68,7 +69,9 @@ def szamit(f, sajat):
         kulcsok = [a.kulcsok for a in adat.allitasok if a.tartalom is not None and a.kulcsok]
         viszony = None
         if len(kulcsok) >= 2:
-            viszony = Viszony.EGYEZIK if all(k == kulcsok[0] for k in kulcsok) else Viszony.ELTER
+            # az összetétel és tagjai egyezése: a kulcsok összefűzve vetődnek össze (πρόφημι ~ πρό, φημί)
+            egyesitett = [szo_eredet_be.egyesitett_kulcs(k) for k in kulcsok]
+            viszony = Viszony.EGYEZIK if all(k == egyesitett[0] for k in egyesitett) else Viszony.ELTER
         ki.append(EredetSzo(f.szo(strong), allitasok, viszony))
     return tuple(ki)
 

@@ -132,6 +132,35 @@ class BemenetAllitasok(unittest.TestCase):
         self.assertEqual(_szoveg(a[Forras.STRONG]), 'επι, καλεω')
         self.assertIs(a[Forras.THAYER].hallgatas, Hallgatas.NINCS)
 
+    def test_a_strong_megjegyzese_nem_lesz_hamis_hallgatas(self):
+        """Független ellenőr E1–E2: ha a Strong nyers mezője nem üres, de nem „from” szó (H0430 „plural of H433”, G2424
+        „H3091”), a hallgatás oka `SZURT`, nem `NINCS` („nem nevez meg származtató szót” hamis lenne)."""
+        for strong in ('H0430', 'H0376', 'G2424', 'G0002'):
+            self.assertIs(_allitasok(strong)[Forras.STRONG].hallgatas, Hallgatas.SZURT, strong)
+
+    def test_hianyzo_szocikk_kulon_ok(self):
+        """E3: a szótárban nincs szócikk (G5624 a Thayerben): `NINCS_SZOCIKK`, nem „a feje nem nevez meg eredetet”."""
+        self.assertIs(_allitasok('G5624')[Forras.THAYER].hallgatas, Hallgatas.NINCS_SZOCIKK)
+        self.assertIs(_allitasok('G5624')[Forras.LSJ].hallgatas, Hallgatas.NINCS)
+
+    def test_egybetus_foszotoképzo_nem_esik_ki(self):
+        """E4: G0094 „α, δικη”: a fosztóképző áll a lapon, és a δίκη-vel való összevetés nem „egyezik”."""
+        a = _allitasok('G0094')
+        self.assertEqual(_szoveg(a[Forras.STRONG]), 'α, δικη')
+
+    def test_osszetetel_es_tagjai_egyeznek_a_tobbszavas_cimszo_tagja_szurt(self):
+        """E5: G4396 (Strong πρόφημι ~ LSJ πρό, φημί) a modellben egyezik; G1490 „εἰ δὲ μή γε”: a `γε` a saját címszó tagja."""
+        be_ = bemenet.Bemenet(kozos.GYOKER)
+        from lapgen.szamitas import szo_eredet as sz
+        class _F:
+            b = be_
+            @staticmethod
+            def szo(strong):
+                return None
+        ki = sz.szamit(_F, [Strong('G4396')])
+        self.assertIs(ki[0].viszony, sz.Viszony.EGYEZIK)
+        self.assertIs(_allitasok('G1490')[Forras.LSJ].hallgatas, Hallgatas.SZURT)
+
     def test_elojarosza_es_ures_strong_hallgat(self):
         for strong in ('G1537', 'G0746'):
             for allitas in _allitasok(strong).values():
@@ -192,6 +221,8 @@ class KeszLap(unittest.TestCase):
     @staticmethod
     def _hallgatas_mondata(a):
         if a.forras.value == Forras.STRONG.value:   # a modell saját felsorolása, érték szerint
+            if a.hallgatas.value == Hallgatas.SZURT.value:
+                return 'Strong: a származtatási megjegyzés nem „from” hivatkozás'
             return 'Strong: nem nevez meg származtató szót'
         if a.forras.value == Forras.BDB_GYOK.value:
             return 'nincs adat'

@@ -373,7 +373,10 @@ _EREDET_ALLITAS = {EredetForras.STRONG: 's4.p8.eredet.strong', EredetForras.BDB_
                    EredetForras.THAYER: 's4.p8.eredet.thayer', EredetForras.LSJ: 's4.p8.eredet.lsj'}
 _EREDET_NINCS = {EredetForras.STRONG: 's4.p8.eredet.strong.nincs', EredetForras.BDB_GYOK: 's4.p8.eredet.bdb_gyok.nincs',
                  EredetForras.THAYER: 's4.p8.eredet.thayer.nincs', EredetForras.LSJ: 's4.p8.eredet.lsj.nincs'}
-_EREDET_SZURT = {EredetForras.THAYER: 's4.p8.eredet.thayer.szurt', EredetForras.LSJ: 's4.p8.eredet.lsj.szurt'}
+_EREDET_SZURT = {EredetForras.STRONG: 's4.p8.eredet.strong.szurt', EredetForras.THAYER: 's4.p8.eredet.thayer.szurt',
+                 EredetForras.LSJ: 's4.p8.eredet.lsj.szurt'}
+_EREDET_NINCS_SZOCIKK = {EredetForras.THAYER: 's4.p8.eredet.thayer.nincs_szocikk',
+                         EredetForras.LSJ: 's4.p8.eredet.lsj.nincs_szocikk'}
 _EREDET_VISZONY = {EredetViszony.EGYEZIK: 's4.p8.eredet.egyezik', EredetViszony.ELTER: 's4.p8.eredet.elter'}
 
 
@@ -389,6 +392,8 @@ def _eredet(iro, ny, eredet):
                 reszek.append(ny.s(_EREDET_ALLITAS[a.forras], tartalom=a.tartalom))
             elif a.hallgatas is EredetHallgatas.SZURT:
                 reszek.append(ny.s(_EREDET_SZURT[a.forras]))
+            elif a.hallgatas is EredetHallgatas.NINCS_SZOCIKK:
+                reszek.append(ny.s(_EREDET_NINCS_SZOCIKK[a.forras]))
             else:
                 reszek.append(ny.s(_EREDET_NINCS[a.forras]))
         if sor.viszony is not None:
