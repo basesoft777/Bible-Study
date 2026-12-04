@@ -28,8 +28,11 @@ Az ellenőr két „hamis pozitívja” (G0076 Ádám, G2424 Jézus) a Thayer-fe
 - H5b: az LSJ-fej zárójele csak görög szóval kezdődhet és nem tartalmazhat számot (forráshely-hivatkozás); a maradék zaj (pl. „ἔχοισθα cod.”, „ἔρχω as barbarism”) heurisztikai határ, lejjebb.
 - A Thayer-oldalon a 40-es mintán 0 hamis negatív, 4–5 hamis pozitív maradt (alakváltozat-, szövegkritikai jegyzet); a kimenet a zárójelet szó szerint adja.
 
-## Nyitva marad (nem ebben a PR-ban)
-- A `MUNKAMENET.md` B4 parancslistája nem kapta meg az `eredet` alparancsot (a brief ezt külön lépésre tette; E-kapu védi a mindig betöltött fájlt, új szabály csak régi kivételével).
-- Az olvasó szókártyája (`olvaso_szerver/lekerdezesek.py`) saját gyökcsalád-számítása: későbbi összevonás a kiolvasóra.
-- A Thayer/LSJ zárójel-kinyerés heurisztika (maradék: ~4–5/40 Thayer, az LSJ kiírt sorainak ~egyharmada nem eredet): a kimenet a szöveget szó szerint adja, kézi olvasásra; a pontos szűrő a P6b generátor-PR-ra tartozik, ha az megjeleníti.
-- A görög elöljárószó-családok (pl. G1537 ἐκ: 104 tag) „közös gyök” címkével jönnek; az adat szerint helyes, a lapon a megjelenítésnél szűrés kérdése (P6b).
+## Nyitva marad (egy-egy sor, állapottal)
+- `MUNKAMENET.md` B4 parancslista: az `eredet` alparancs nem került bele — **integrátorra vár** (mindig betöltött fájl: új szabály csak régi kivételével; a brief külön lépésre tette).
+- Az olvasó szókártyájának (`olvaso_szerver/lekerdezesek.py`) saját gyökcsalád-számítása — **integrátorra vár** (összevonás a kiolvasóra; külön tétel, a brief hatókörén kívül).
+- Thayer-fej zárójel-kinyerés: ~4–5 hamis pozitív / 40 szó (alakváltozat-, szövegkritikai jegyzet) — **integrátorra vár** (heurisztika; a kimenet szó szerint adja a zárójelet; pontosítás a P6b-ben, ha a lap megjeleníti).
+- LSJ-fej: a kiírt sorok ~egyharmada nem eredet (pl. „ἔχοισθα cod.”) — **integrátorra vár** (ugyanez; harmadik ellenőri kör az integrátor döntése szerint nem indul).
+- Elöljárószó-családok (G1537 ἐκ: 104 tag) „közös gyök” címkével — **elvetve indokkal**: az adat szerint helyes; a lapon szűrés a P6b megjelenítés kérdése.
+- A `scan` bájt-azonosságot az ellenőr nem tudta megismételni — **javítva**: én futtattam az eredeti `lekerdez.py`-val (git HEAD), a négy ANTROP-szóra azonos; a teszt a versszámot védi, a bájt-egyezést nem (**integrátorra vár**, ha kell kapu).
+- Görög tulajdonnév-jelölés: a nagybetűs lemma is jelöl (mellékhatás: G0001 Ἀλφα) — **elvetve indokkal**: jelölés, nem szűrés; kis zaj.
