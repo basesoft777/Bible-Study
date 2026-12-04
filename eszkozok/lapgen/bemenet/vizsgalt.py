@@ -208,7 +208,7 @@ def _jeloles(b, fo, forras, konyvek, igehely):
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.FRAZIS), None
     if fo.startswith('rokon '):   # `rokon (G4151|G4152) × (G5590|G5591) ±1 vers`
         csoportok = tuple(tuple(Strong(s) for s in _STRONG_RX.findall(g)) for g in _ZAROJEL_RX.findall(fo))
-        if len(csoportok) < 2 or not all(csoportok):
+        if len(csoportok) != 2 or not all(csoportok):   # a jóváhagyott mondat két szócsoportot nevez meg
             raise BemenetHiba('B04: %s: a rokon-keresés két szócsoportja nem olvasható ki: %s' % (igehely, fo[:80]))
         return VizsgaltCsoport.KERESES, Jeloles(JelolesFajta.ROKON, strongok=tuple(s for g in csoportok for s in g),
                                                 szocsoportok=csoportok, ablak=_ablak(fo, igehely)), None

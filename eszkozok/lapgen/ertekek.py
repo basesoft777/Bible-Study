@@ -252,8 +252,8 @@ class JelolesFajta(enum.Enum):
     AUDIT = 'audit'                    # a motívum korábbi tanulmányának négyforrásos ellenőrzése
     TEMATIKUS = 'tematikus'            # a tematikus tanulmány felvetése
     NAPLO = 'naplo'                    # a kereszthivatkozás-napló minősítése
-    # DT1028 (F241r): a régi `jeloles_oka` itt még le nem képezett ágai; jóváhagyott sablonmondatuk még nincs, a
-    # megjelenítés kifejezetten megáll rajtuk (`megjelenites/md/kizart.miert`)
+    # DT1028 (F241r): a régi `jeloles_oka` itt korábban le nem képezett ágai; mondatuk a DT-F241ra/rb jóváhagyott
+    # sora (`megjelenites/md/kizart.miert`), sablonsor nélküli fajtán a megjelenítés `MondatHiany`-val megáll
     SZO_TSK = 'szo_tsk'                # a szó keresése, egyben TSK-ajánlás
     MOTIVUMKOZI = 'motivumkozi'        # motívumközi mérés (szomszédos vers egy másik motívumban)
     KORNYEZET = 'kornyezet'            # gépi keresés egy szó környezetében (±n vers ablak)

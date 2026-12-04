@@ -194,6 +194,14 @@ class ProvenienciaEsIro(unittest.TestCase):
         self.assertEqual(sum(v - k for k, v, f in sor.tartomanyok if f is Fajta.IDEZET),
                          len('Capita contra Gaium (Apologia)*'))
         self.assertEqual(sor.tartomanyok[-1], (len(sor.szoveg) - len('*dőlt*'), len(sor.szoveg), Fajta.PROZA))
+        # HTML-környezetben a `\\` betű szerint látszana: attribútumban és HTML-blokk sorban a csillag változatlan
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('<span title="{a}">x</span> *{a}*', 'a:lathato'), a=mu))
+        lap.sor(sablon(_sor('<details><summary>{a}</summary></details>', 'a:lathato'), a=mu))
+        attr, blokk = (s.szoveg for s in lap.kesz())
+        self.assertEqual(attr, '<span title="Capita contra Gaium (Apologia)*">x</span> '
+                               '*Capita contra Gaium (Apologia)\\**')
+        self.assertEqual(blokk, '<details><summary>Capita contra Gaium (Apologia)*</summary></details>')
 
     def test_megjegyzes_nem_zarhato_le_belulrol(self):
         lap = iro.Lapiro()

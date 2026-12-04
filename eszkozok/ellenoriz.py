@@ -2813,13 +2813,15 @@ def szabaly50_bdb_rokon_kieses(adat_dir):
 # (`szerep_kizart.jeloles_oka`) egyezik — a régi generátor archiválásáig a kettő egy szabályt követ (az integrátor,
 # 2026-12-03). Az ismert eltérés pontos (id, igehely) lista: ha eleme már nem bukik, a lista elavult (SÉRTÉS).
 # DT1028 (5): a TEREMT-002 `scan H8414` sorai proveniencia (`scope=`) nélkül állnak, a korpuszuk nem állapítható meg;
-# adat vagy generátor: az integrátor dönt (naplok/F241r_jelentes.md).
+# az integrátor döntése (2026-12-03): adat, nem generátor; ismert eltérésként marad (naplok/F241r_jelentes.md).
 # DT-F241rc: a KIRALY-001 két `nevesített tanító` sora: az új besorolóban a tanítói ág nincs (a nevesített tanítói
 # rész 2026-11-08 óta nincs a lapon, DT643), a régi `jeloles_oka` ága a régi generátor archiválásáig marad.
 BESOROLAS_ISMERT_ELTERES = frozenset([('TEREMT-002', h) for h in (
     '1Sám 12:21', 'Jób 6:18', 'Jób 12:24', 'Jób 26:7', 'Zsolt 107:40', 'Ézs 24:10', 'Ézs 29:21',
     'Ézs 40:17', 'Ézs 40:23', 'Ézs 41:29', 'Ézs 44:9', 'Ézs 45:18', 'Ézs 45:19', 'Ézs 49:4', 'Ézs 59:4',
     '5Móz 32:10')] + [('KIRALY-001', '1Móz 14:22'), ('KIRALY-001', '1Móz 14:23')])
+BESOROLAS_ELTERES_OKA = {'TEREMT-002': 'DT1028 (5): proveniencia nélküli adat',
+                         'KIRALY-001': 'DT-F241rc: a nevesített tanítói ág nincs az új besorolóban'}
 
 
 def besorolas_elteresek(b, sorok, ismert=BESOROLAS_ISMERT_ELTERES):
@@ -2868,7 +2870,8 @@ def szabaly51_besorolo(adat_dir):
     from lapgen import bemenet as lapgen_bemenet
     _, sorok = G.tsv_beolvas(os.path.join(adat_dir, 'jeloltek.tsv'))
     hibak, ismert = besorolas_elteresek(lapgen_bemenet.Bemenet(gyoker), sorok)
-    jelentes = ['ismert eltérés (DT1028 (5), az integrátor döntéséig): %s %s' % k for k in ismert]
+    jelentes = ['ismert eltérés (%s): %s %s' % ((BESOROLAS_ELTERES_OKA.get(k[0], 'BESOROLAS_ISMERT_ELTERES'),) + k)
+                for k in ismert]
     return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
                megjegyzes=('javítás: ág a `lapgen.bemenet.vizsgalt._jeloles`-ben és a `szerep_kizart.jeloles_oka`-ban '
                            '(egy szabály, két helyen, a régi generátor archiválásáig)' if hibak else None))

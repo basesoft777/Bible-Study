@@ -235,6 +235,7 @@ class RegiAgak(unittest.TestCase):
                        'nevesített tanító: Kenneth Copeland (napló 0. pont); napló: x.md §1 | scope=manual | forras=x.md | ts=z',  # a tanítói ág nincs (DT-F241rc)
                        'rokon (G4151|G4152) × (G5590|G5591) | scope=TAGNT-teljes',  # nincs ±n vers
                        'rokon (G4151|G4152) ±1 vers | scope=TAGNT-teljes',          # egy szócsoport
+                       'rokon (G4151) × (G5590) × (G2222) ±1 vers | scope=TAGNT-teljes',  # három szócsoport
                        'jelolt.py 1Móz 7',                                          # nem igehely
                        'ismeretlen | scope=manual | forras=y | ts=z'):
             with self.assertRaises(BemenetHiba, msg=forras):
