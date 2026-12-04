@@ -15,7 +15,15 @@ atlepes, csak egy mar feldolgozott motivum.
 CLI:
     python eszkozok/kuszob.py [--adat DIR] [--md FILE]
 
-Kilepesi kod: 0 = nincs atlepes, 1 = van atlepes, 2 = hiba.
+Kilepesi kod: 0 = nincs atlepes, 1 = van atlepes, 2 = hiba. (--ellenoriz: 0 egyezik, 1 elter.)
+
+DT-F241rs (a szerkeszto, 2026-12-04): az `adat/lap_kuszob.tsv` minden lexikonlapos motivumhoz gepi sorban mondja ki, hogy
+elerte-e a 3+ kuszobot (`fo_elofordulas >= 3`; a `forras_study` itt nem szamit -- az az `atlepes` mutatoja). Az E47 kapu
+(`ellenorzes/szabalyok.py`) bukik, ha a tabla elter a maiadatbol szamolttol. Sema: `adat/SEMA.md` 2.85.
+
+CLI (tovabbi kapcsolok):
+    python eszkozok/kuszob.py --ir [--adat DIR]         # az adat/lap_kuszob.tsv ujrairasa
+    python eszkozok/kuszob.py --ellenoriz [--adat DIR]  # a tabla egyezik-e a maiadatbol szamolttal
 """
 
 import argparse
@@ -82,10 +90,14 @@ def lap_kuszob_szamol(root):
     adat_dir = os.path.join(root, 'adat')
     lapos = set(lexikon_idk(root))
     ki = []
+    motivum_idk = set()
     for s in kuszob_sorok(adat_dir):
+        motivum_idk.add(s['id'])
         if s['id'] in lapos:
             ki.append({'id': s['id'], 'fo_elofordulas': str(s['n_fo']),
                        'elerte_kuszobot': 'igen' if s['n_fo'] >= KUSZOB_MIN else 'nem'})
+    for i in sorted(lapos - motivum_idk):
+        ki.append({'id': i, 'fo_elofordulas': '?', 'elerte_kuszobot': 'nincs motívum-sora'})
     return ki
 
 
@@ -122,7 +134,13 @@ def lap_kuszob_elteresek(root):
         if s['id'] in tablaban:
             ki.append('%s: kétszer áll' % s['id'])
         tablaban[s['id']] = s
+    with io.open(os.path.join(root, LAP_KUSZOB_TABLA), encoding='utf-8') as f:
+        if f.readline().strip() != LAP_KUSZOB_FEJSOR:
+            ki.append('a „# GENERÁLT” fejsor hiányzik vagy átírt (a tábla generált, kézzel nem szerkeszthető)')
     for i in sorted(mai):
+        if mai[i]['fo_elofordulas'] == '?':
+            ki.append('%s: lexikonlapja van, de nincs motívum-sora az adat/motivumok.tsv-ben' % i)
+            continue
         if i not in tablaban:
             ki.append('%s: lexikonlapja van, de nincs sora' % i)
             continue
@@ -142,6 +160,9 @@ def lap_kuszob_ir(root):
     """Ujrairja a tablat a maiadatbol. Ha az adat-oszlopok nem valtoznak, nem nyul a fajlhoz (a ts stabil).
     Iras elott osszeveti a regi sorokat; nem ertelmezheto regi sorral megall. Visszaad: (irt, [valtozasok])."""
     mai = lap_kuszob_szamol(root)
+    arvak = [s['id'] for s in mai if s['fo_elofordulas'] == '?']
+    if arvak:
+        raise ValueError('lexikonlapja van, de nincs motívum-sora: %s' % ', '.join(arvak))
     ut = os.path.join(root, LAP_KUSZOB_TABLA)
     van = lap_kuszob_beolvas(root)
     regi = {}
@@ -159,7 +180,10 @@ def lap_kuszob_ir(root):
                                                  s['fo_elofordulas'], s['elerte_kuszobot']))
     for i in sorted(set(regi) - {s['id'] for s in mai}):
         valt.append('- %s' % i)
-    fejsor_ugyanaz = van is not None and io.open(ut, encoding='utf-8').readline().strip() == LAP_KUSZOB_FEJSOR
+    fejsor_ugyanaz = False
+    if van is not None:
+        with io.open(ut, encoding='utf-8') as f:
+            fejsor_ugyanaz = f.readline().strip() == LAP_KUSZOB_FEJSOR
     if van is not None and not valt and fejsor_ugyanaz and not lap_kuszob_elteresek(root):
         return False, []
     ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M') + 'Z'

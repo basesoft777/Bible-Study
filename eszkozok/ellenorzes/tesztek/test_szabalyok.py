@@ -3265,7 +3265,7 @@ class E47Teszt(unittest.TestCase):
 
     def _tabla(self, a='3\tigen', b='1\tnem', prov=None):
         prov = prov or self.PROV
-        return ('# GENERÁLT\nid\tfo_elofordulas\telerte_kuszobot\tproveniencia\n'
+        return (SZ._kuszob_modul().LAP_KUSZOB_FEJSOR + chr(10) + 'id\tfo_elofordulas\telerte_kuszobot\tproveniencia\n'
                 'A-001\t%s\t%s\nB-001\t%s\t%s\n' % (a, prov, b, prov))
 
     def test_jo_tabla_rendben(self):
@@ -3304,6 +3304,14 @@ class E47Teszt(unittest.TestCase):
         self.assertEqual(K.lap_kuszob_elteresek(gy), [])
         self.assertEqual(SZ.e47_lap_kuszob(root=gy), [])
         self.assertEqual(K.lap_kuszob_ir(gy), (False, []))   # nincs változás: a fájlhoz nem nyúl (a ts stabil)
+
+    def test_lap_motivum_sor_nelkul_es_atirt_fejsor_hiba(self):
+        gy = self._gyoker(self._tabla())
+        with open(os.path.join(gy, 'lexikon', 'Z-001_TUDOMANYOS.md'), 'w', encoding='utf-8') as f:
+            f.write('# lap' + chr(10))
+        self.assertIn('nincs motívum-sora', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=gy)))
+        gy = self._gyoker(self._tabla().replace('# GENERÁLT', '# kézi'))
+        self.assertIn('fejsor', ' '.join(x.reszlet for x in SZ.e47_lap_kuszob(root=gy)))
 
     def test_a_valodi_repo_egyezik(self):
         self.assertEqual([x.reszlet for x in SZ.e47_lap_kuszob()], [])
