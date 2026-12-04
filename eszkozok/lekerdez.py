@@ -36,6 +36,7 @@ ADAT = ROOT / "adat"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tsk_kulcs  # noqa: E402  (F114: a TSK KJV-kulcsa -> Károli)
 import karoli_kh_szuro  # noqa: E402  (F177: csak a MEK-kel megerősített Károli-KH sorok)
+import szo_eredet  # noqa: E402  (F262: a szó eredetének közös kiolvasója)
 from strong_util import strong_normalizal  # noqa: E402  (F62: az egyetlen Strong-normalizáló)
 
 
@@ -430,6 +431,19 @@ def cmd_scan(args):
     print(f"proveniencia: {prov}")
 
 
+def cmd_eredet(args):
+    """A szó eredete (F262, DT-F241za): forrásonként külön sor, rangsor nélkül; a kimenet
+    saját proveniencia-sorral zárul (--naplo ID --lepes B4 az auditok.tsv-be viszi)."""
+    strong = cli_strong(args.strong)
+    try:
+        e = szo_eredet.kiolvas(strong)
+    except ValueError as exc:
+        print(f"hiba: {exc}", file=sys.stderr)
+        sys.exit(1)
+    print(szo_eredet.szoveg(e))
+    print(f"proveniencia: {szo_eredet.proveniencia(e)}")
+
+
 def cmd_kollokacio(args):
     """4. lépés — kollokáció: két Strong-szám együttes előfordulása egy versben."""
     a, b = cli_strong(args.strong_a), cli_strong(args.strong_b)
@@ -807,6 +821,10 @@ def build_parser():
     sp.add_argument("strong")
     sp.add_argument("--szakasz", help="opcionális szűkítés egy tartományra")
     sp.set_defaults(func=cmd_scan)
+
+    sp = sub.add_parser("eredet", parents=[szulo], help="a szó eredete — Strong, OSHL/Thayer/LSJ forrásonként, közös gyök család")
+    sp.add_argument("strong")
+    sp.set_defaults(func=cmd_eredet)
 
     sp = sub.add_parser("kollokacio", parents=[szulo], help="4. lépés — két Strong együttes előfordulása egy versben")
     sp.add_argument("strong_a")

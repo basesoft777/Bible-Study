@@ -1,5 +1,5 @@
 ---
-feladat: 261
+feladat: 262
 cim: A szó eredetének közös kiolvasója (héber és görög) és külön alparancsa a lekerdez.py mellett
 kod: SZOEREDET_KIOLVASO
 tipus: feladat
@@ -14,13 +14,13 @@ szerkeszto_szava: „Minden együtt / két gépes” (2026-12-04, chat; DT-F241z
 ad: egy közös, determinisztikus kiolvasó függvény a szó eredetére (`eszkozok/szo_eredet.py`) és egy külön `lekerdez.py eredet <Strong>` alparancs, amely forrásonként külön sorban adja a Strong-származtatást, az OSHL-gyököt és -családot (héber), a Strong-, Thayer-, LSJ-eredetet és a lemma szerint kötött családot (görög), minden futásnál proveniencia-sorral
 kovetkezo: független ellenőr, majd PR és merge-kérés az integrátornak
 olvas: [eszkozok/strong_util.py]
-ir: [eszkozok/szo_eredet.py, eszkozok/lekerdez.py, eszkozok/teszt_szo_eredet.py, naplok/F261_jelentes.md]
+ir: [eszkozok/szo_eredet.py, eszkozok/lekerdez.py, eszkozok/teszt_szo_eredet.py, naplok/F262_jelentes.md]
 fugg: []
 ---
 
-# F261_SZOEREDET_KIOLVASO_BRIEF.md — A szó eredetének közös kiolvasója
+# F262_SZOEREDET_KIOLVASO_BRIEF.md — A szó eredetének közös kiolvasója
 
-*FELADATOK #261 · Modell: sonnet · v1 · 2026.12.04 · nehéz kör (független ellenőr)*
+*FELADATOK #262 · Modell: sonnet · v1 · 2026.12.04 · nehéz kör (független ellenőr)*
 
 ## 1. Cél
 A szó eredete a szó tulajdonsága, nem a motívumé: determinisztikus kiolvasás a `konkordancia/` tábláiból. A DT-F241za szerint (Fable-válasz 1., 4., 5., 6. javaslat, `naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md`) egy közös függvény készül, amelyet a `lekerdez.py` új alparancsa a kutatónak mutat, és amelyre a generátor-PR (P6b, külön session) később épül. A gyökcsalád **nem jelölt**: nem kerül a `jeloltek.tsv`-be, a kutatási módszer és a motívum határa nem változik (DT-F241z).
@@ -39,7 +39,7 @@ Nincs benne: a generátor (`eszkozok/lapgen/`) és a szerepmátrix; az olvasó s
 ## 3. Lépések (⛔ a kötelező megállások)
 1. A kiolvasó és a tesztek megírása; futtatás a mért számokkal.
 2. ⛔ Ha a kimenetbe tartalmi kérdés kerül (mi kerüljön ki, mi hiba, a brief határa): megállás; a kérdés a záró üzenet első mondata, a teljes szöveg a `naplok/`-ban, pusholva.
-3. `python eszkozok/push_elott.py --reszleges` a venv Pythonjával, gépsoron; push; PR a main-re; független ellenőr; `naplok/F261_jelentes.md`.
+3. `python eszkozok/push_elott.py --reszleges` a venv Pythonjával, gépsoron; push; PR a main-re; független ellenőr; `naplok/F262_jelentes.md`.
 
 ## 4. Elfogadási feltételek
 - A teszt zöld; a számok a fenti mérésekkel egyeznek, vagy a jelentés megnevezi az eltérés okát.
