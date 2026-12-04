@@ -2,7 +2,7 @@
 
 # A lapgenerátor modultérképe
 
-124 modul (ebből 35 teszt); 1044 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1011. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+124 modul (ebből 35 teszt); 1043 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1010. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -199,7 +199,7 @@
 - **md/kizarasok** — a kizárt és vizsgált versek melléklete (külön nézet: `<ID>_KIZARASOK.md`).
   ny: megjelenit() · imp: konfig, md/iro, md/keret, szoveg · kulcs: kz(13) · →sz melleklet
 - **md/kizart** — a „3. Kizárt és vizsgált helyek” szakasz (S9a).
-  ny: miert(), jegyzet(), indok_cella(), olvasoi(), megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/kereszthiv, md/keret, szakaszok, szoveg · kulcs: cim(3), e2(1), fej(1), jel(1), k3(59), s6(7), szam(1) · →sz 1, 2, 3, 6, 6 Minősítés, fej, keret
+  ny: miert(), jegyzet(), indok_cella(), olvasoi(), megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/kereszthiv, md/keret, szakaszok, szoveg · kulcs: cim(3), e2(1), fej(1), jel(1), k3(58), s6(7), szam(1) · →sz 1, 2, 3, 6, 6 Minősítés, fej, keret
 - **md/kolofon** — a Kolofon (S8d).
   ny: megjelenit() · imp: md/idezes, md/iro, md/keret, szakaszok, szamitas/kolofon · kulcs: cim(2), cim.*, fej(1), kolofon(60), kolofon.mezo.* · →sz Kolofon, fej, keret
 - **md/lxx** — az „5. LXX-fordítói döntések” szakasz (S4).
@@ -287,7 +287,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `k3.indok`(2): md/kizart:indok_cella
 - `k3.jegyzet`(5): md/kizart:jegyzet
 - `k3.kov`(3), `k3.olv`(1): md/kizart:olvasoi
-- `k3.miert`(23): md/kereszthiv:miert; md/kizart:(modul),miert
+- `k3.miert`(22): md/kereszthiv:miert; md/kizart:(modul),miert
 - `k3.okok`(9): md/kizart:(modul),_okok
 - `k3.olvasoi`(2): md/kizart:megjelenit,olvasoi
 - `k3.szo`(3): md/kizart:_szo

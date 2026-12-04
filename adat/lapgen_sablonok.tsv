@@ -1025,7 +1025,6 @@ k3.miert.teljesseg.halo.csoport	A motívum szavainak teljes bibliai keresése ({
 k3.miert.szo_tsk	Gépi Strong-keresés: {szavak|, }, egyben TSK-ajánlás	szavak:lista(lathato)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.motivumkozi	Motívumközi mérés: szomszédos vers egy másik motívumban	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.kornyezet	Gépi keresés a szó környezetében (±{ablak} vers, {korpuszok|; })	ablak:szam, korpuszok:lista(nev:korpusz)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
-k3.miert.tanito	Nevesített tanító felvetése: {nev}	nev:lathato	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.szotar	Szótári felvetés (BDB)	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.tanulmany	A tanulmány felvetése	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.rokon	Gépi szópár-keresés: {csoport1} + {csoport2} (±{ablak} vers)	csoport1:lathato, csoport2:lathato, ablak:szam	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)

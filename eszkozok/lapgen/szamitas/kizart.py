@@ -42,8 +42,8 @@ class SzoNev:
 @dataclasses.dataclass(frozen=True)
 class Jeloles:
     """A „Miért került a vizsgálatba” cella szerkezete. A DT1028 ágainak mezői (`bemenet.vizsgalt.Jeloles`):
-    `szocsoportok` (a rokon-keresés szócsoportjai), `ablak` (±n vers), `korpuszok`, `nev` (a nevesített tanító, kézi),
-    `szakasz` (a jelöltkeresés igeszakasza)."""
+    `szocsoportok` (a rokon-keresés szócsoportjai), `ablak` (±n vers), `korpuszok`, `szakasz` (a jelöltkeresés
+    igeszakasza)."""
     fajta: JelolesFajta
     ajanlas: Optional[Miert] = None
     szavak: Tuple[SzoNev, ...] = ()
@@ -52,7 +52,6 @@ class Jeloles:
     szocsoportok: Tuple[Tuple[SzoNev, ...], ...] = ()
     ablak: Optional[int] = None
     korpuszok: Tuple[Kulcs, ...] = ()
-    nev: Optional[Lathato] = None
     szakasz: Optional[Igehely] = None
 
 
@@ -128,7 +127,7 @@ def jeloles_modell(j, szonevek):
     return Jeloles(fajta=j.fajta, ajanlas=ajanlas_miert(j.ajanlas) if j.ajanlas is not None else None,
                    szavak=szonevek(j.strongok), halok=j.halok, csoport_versszam=j.csoport_versszam,
                    szocsoportok=tuple(szonevek(g) for g in j.szocsoportok), ablak=j.ablak, korpuszok=j.korpuszok,
-                   nev=proza(j.nev) if j.nev is not None else None, szakasz=j.szakasz)
+                   szakasz=j.szakasz)
 
 
 def _ok_cella(ok, cella_alakok):

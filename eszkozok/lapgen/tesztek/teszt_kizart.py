@@ -177,8 +177,6 @@ class RegiAgak(unittest.TestCase):
          VizsgaltCsoport.KERESES, JelolesFajta.KORNYEZET),
         ('TAHOT_kivonat.tsv visszakeresés (eszkozok/f3_2_betoltes.py), retroaktív F3.2 betöltés',
          VizsgaltCsoport.KERESES, JelolesFajta.VISSZAKERESES),
-        ('nevesített tanító: Kenneth Copeland (napló 0. pont); napló: x.md §1 | scope=manual | forras=x.md | ts=z',
-         VizsgaltCsoport.SZERKESZTOI, JelolesFajta.TANITO),
         ('BDB H3548 »chieftain« (web_search, nem repó-forrás); napló: x.md | scope=manual | forras=x.md | ts=z',
          VizsgaltCsoport.SZERKESZTOI, JelolesFajta.SZOTAR),
         ('study 1. pont táblázata (kontextuális sor)', VizsgaltCsoport.SZERKESZTOI, JelolesFajta.TANULMANY),
@@ -201,7 +199,7 @@ class RegiAgak(unittest.TestCase):
             self._regi_csoport(forras, cs)
             lefedett.add(fajta)
         uj = {JelolesFajta.SZO_TSK, JelolesFajta.MOTIVUMKOZI, JelolesFajta.KORNYEZET, JelolesFajta.VISSZAKERESES,
-              JelolesFajta.TANITO, JelolesFajta.SZOTAR, JelolesFajta.TANULMANY, JelolesFajta.ROKON,
+              JelolesFajta.SZOTAR, JelolesFajta.TANULMANY, JelolesFajta.ROKON,
               JelolesFajta.SZAKASZ, JelolesFajta.GEPI}
         self.assertEqual(lefedett, uj)
 
@@ -215,13 +213,11 @@ class RegiAgak(unittest.TestCase):
         _, j, _ = self._j(self.PROBASOROK[3][0])
         self.assertEqual(tuple(k.ertek for k in j.korpuszok), ('TAHOT',))
         _, j, _ = self._j(self.PROBASOROK[4][0])
-        self.assertEqual(j.nev.ertek, 'Kenneth Copeland')
-        _, j, _ = self._j(self.PROBASOROK[5][0])
         self.assertEqual(j.strongok, (Strong('H3548'),))
-        _, j, _ = self._j(self.PROBASOROK[8][0])
+        _, j, _ = self._j(self.PROBASOROK[7][0])
         self.assertEqual(j.szocsoportok, ((Strong('G4151'), Strong('G4152')), (Strong('G5590'), Strong('G5591'))))
         self.assertEqual(j.ablak, 1)
-        _, j, _ = self._j(self.PROBASOROK[9][0])
+        _, j, _ = self._j(self.PROBASOROK[8][0])
         self.assertEqual(j.szakasz, Igehely('1Móz 7:1-24'))
 
     def test_a_tsk_aleset_a_szokeresesen_megy_tovabb(self):
@@ -236,7 +232,7 @@ class RegiAgak(unittest.TestCase):
                        'F123 X.A Seol-scan, ablak nélkül — scope=TAHOT-teljes',     # nincs ±n vers
                        'F123 X.A Seol-scan, ±2 vers, korpusz nélkül',               # nincs korpusz
                        'kivonat.tsv visszakeresés, korpusz nélkül',
-                       'nevesített tanító (név nélkül)',
+                       'nevesített tanító: Kenneth Copeland (napló 0. pont); napló: x.md §1 | scope=manual | forras=x.md | ts=z',  # a tanítói ág nincs (DT-F241rc)
                        'rokon (G4151|G4152) × (G5590|G5591) | scope=TAGNT-teljes',  # nincs ±n vers
                        'rokon (G4151|G4152) ±1 vers | scope=TAGNT-teljes',          # egy szócsoport
                        'jelolt.py 1Móz 7',                                          # nem igehely
@@ -269,7 +265,6 @@ class RegiAgak(unittest.TestCase):
         self.assertEqual(kapott[JelolesFajta.MOTIVUMKOZI], 'Motívumközi mérés: szomszédos vers egy másik motívumban')
         self.assertEqual(kapott[JelolesFajta.KORNYEZET], 'Gépi keresés a szó környezetében (±2 vers, a STEPBible '
                                                          'héber szövege (TAHOT))')
-        self.assertEqual(kapott[JelolesFajta.TANITO], 'Nevesített tanító felvetése: Kenneth Copeland')
         self.assertEqual(kapott[JelolesFajta.SZOTAR], 'Szótári felvetés (BDB)')
         self.assertEqual(kapott[JelolesFajta.TANULMANY], 'A tanulmány felvetése')
         self.assertRegex(kapott[JelolesFajta.ROKON], r'^Gépi szópár-keresés: [^/+]+/[^/+]+ \+ [^/+]+/[^/+]+ '

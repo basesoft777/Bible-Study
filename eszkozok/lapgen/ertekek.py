@@ -258,7 +258,6 @@ class JelolesFajta(enum.Enum):
     MOTIVUMKOZI = 'motivumkozi'        # motívumközi mérés (szomszédos vers egy másik motívumban)
     KORNYEZET = 'kornyezet'            # gépi keresés egy szó környezetében (±n vers ablak)
     VISSZAKERESES = 'visszakereses'    # gépi visszakeresés egy szövegkorpuszban
-    TANITO = 'tanito'                  # nevesített tanító felvetése
     SZOTAR = 'szotar'                  # szótári felvetés (BDB)
     TANULMANY = 'tanulmany'            # a tanulmány (study, döntési fájl) felvetése
     ROKON = 'rokon'                    # két rokonszó-csoport együtt, ±n vers ablakban

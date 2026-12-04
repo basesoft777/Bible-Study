@@ -49,7 +49,6 @@ _OSSZESITO_ELEJE_RX = re.compile(r'^Összesítő sor (\d+) versre \((?:a sor ige
 _SZERKESZTOI_ZARO_RX = re.compile(r'\s*A felhasználó döntése \(\d{4}-\d\d-\d\d: „[^”]*”\) szerint blokk-kizárás\.$')
 _TEMATIKUS_RX = re.compile(r'^tematikus:')
 # a DT1028 ágai (a régi `szerep_kizart.jeloles_oka` mintái)
-_TANITO_RX = re.compile(r'nevesített tanító:\s*([^(;]+)')
 _ABLAK_RX = re.compile(r'±(\d+)\s*vers')
 _ZAROJEL_RX = re.compile(r'\(([^)]*)\)')
 _JELOLT_PY = 'jelolt.py '
@@ -66,17 +65,17 @@ class Jeloles:
     `strongok`: a keresett szavak; `halok`: a teljesség-mérés hálóinak kulcsa (üres: a forrás nem nevezi meg);
     `csoport_versszam`: a csoportos sor versszáma (egyenkénti sornál None). A DT1028 ágainak mezői:
     `szocsoportok`: a rokon-keresés szócsoportjai (Strong-számok csoportonként); `ablak`: a keresés versablaka
-    (±n vers; None: nincs ablak); `korpuszok`: a keresett szövegkorpuszok kulcsa; `nev`: a nevesített tanító neve
-    (kézi adat); `szakasz`: a jelöltkeresés igeszakasza."""
+    (±n vers; None: nincs ablak); `korpuszok`: a keresett szövegkorpuszok kulcsa; `szakasz`: a jelöltkeresés
+    igeszakasza."""
     __slots__ = ('fajta', 'ajanlas', 'strongok', 'halok', 'csoport_versszam', 'szocsoportok', 'ablak', 'korpuszok',
-                 'nev', 'szakasz')
+                 'szakasz')
 
     def __init__(self, fajta, ajanlas=None, strongok=(), halok=(), csoport_versszam=None, szocsoportok=(),
-                 ablak=None, korpuszok=(), nev=None, szakasz=None):
+                 ablak=None, korpuszok=(), szakasz=None):
         self.fajta, self.ajanlas, self.strongok = fajta, ajanlas, strongok
         self.halok, self.csoport_versszam = halok, csoport_versszam
         self.szocsoportok, self.ablak, self.korpuszok = szocsoportok, ablak, korpuszok
-        self.nev, self.szakasz = nev, szakasz
+        self.szakasz = szakasz
 
 
 class Jegyzet:
@@ -187,13 +186,6 @@ def _jeloles(b, fo, forras, konyvek, igehely):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TEMATIKUS), None
     if kh.naplobol(fo, forras):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.NAPLO), None
-    if fo.startswith('nevesített tanító'):
-        m = _TANITO_RX.match(fo)
-        if not m or not m.group(1).strip():
-            raise BemenetHiba('B04: %s: a nevesített tanító neve hiányzik (`nevesített tanító: <név>`): %s'
-                              % (igehely, fo[:80]))
-        return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.TANITO,
-                                                    nev=b.kezi('B04', 'tanito', m.group(1).strip())), None
     if fo.startswith('BDB'):
         return VizsgaltCsoport.SZERKESZTOI, Jeloles(JelolesFajta.SZOTAR,
                                                     strongok=tuple(Strong(s) for s in _STRONG_RX.findall(fo))), None

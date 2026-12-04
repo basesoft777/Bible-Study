@@ -2814,10 +2814,12 @@ def szabaly50_bdb_rokon_kieses(adat_dir):
 # 2026-12-03). Az ismert eltérés pontos (id, igehely) lista: ha eleme már nem bukik, a lista elavult (SÉRTÉS).
 # DT1028 (5): a TEREMT-002 `scan H8414` sorai proveniencia (`scope=`) nélkül állnak, a korpuszuk nem állapítható meg;
 # adat vagy generátor: az integrátor dönt (naplok/F241r_jelentes.md).
-BESOROLAS_ISMERT_ELTERES = frozenset(('TEREMT-002', h) for h in (
+# DT-F241rc: a KIRALY-001 két `nevesített tanító` sora: az új besorolóban a tanítói ág nincs (a nevesített tanítói
+# rész 2026-11-08 óta nincs a lapon, DT643), a régi `jeloles_oka` ága a régi generátor archiválásáig marad.
+BESOROLAS_ISMERT_ELTERES = frozenset([('TEREMT-002', h) for h in (
     '1Sám 12:21', 'Jób 6:18', 'Jób 12:24', 'Jób 26:7', 'Zsolt 107:40', 'Ézs 24:10', 'Ézs 29:21',
     'Ézs 40:17', 'Ézs 40:23', 'Ézs 41:29', 'Ézs 44:9', 'Ézs 45:18', 'Ézs 45:19', 'Ézs 49:4', 'Ézs 59:4',
-    '5Móz 32:10'))
+    '5Móz 32:10')] + [('KIRALY-001', '1Móz 14:22'), ('KIRALY-001', '1Móz 14:23')])
 
 
 def besorolas_elteresek(b, sorok, ismert=BESOROLAS_ISMERT_ELTERES):

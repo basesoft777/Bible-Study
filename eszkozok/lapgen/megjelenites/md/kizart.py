@@ -55,8 +55,6 @@ def miert(ny, j):
     # DT1028, a szerkesztő jóváhagyásával („mehetnek”)
     if j.fajta is JelolesFajta.KORNYEZET:
         return ny.s('k3.miert.kornyezet', ablak=j.ablak, korpuszok=tuple(ny.nev('korpusz', k) for k in j.korpuszok))
-    if j.fajta is JelolesFajta.TANITO:
-        return ny.s('k3.miert.tanito', nev=j.nev)
     if j.fajta is JelolesFajta.SZAKASZ:
         return ny.s('k3.miert.szakasz', szakasz=j.szakasz)
     if j.fajta is JelolesFajta.ROKON and len(j.szocsoportok) == 2:   # a mondat két szócsoportot nevez meg
