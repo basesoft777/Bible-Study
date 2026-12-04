@@ -86,10 +86,23 @@ A `ts=b:<12 jegy>` jelölő (lapnként 15–18) a blokk bemeneteinek tartalom-le
 - **Lapgen-tesztsor** (gépsor, `--kizarolagos`, `b7e8fd87`): 529 teszt, 23 perc 43 mp; 1 hiba, 5 bukás, 5 kihagyva. A 6 mind az ismert lista: `teszt_szotari_nave.ALapon.test_gk21_a_nave_blokk_nem_ures`, `teszt_dontes.Megjelenites.test_a_melleklet_szerkezete`, `teszt_kapcsolatok.Megjelenites.test_a_kovetkeztetes_agai`, `.test_ures_ag_sablonjai`, `teszt_regresszio.Szamlalok.test_mindket_lapon_egyeznek`, `teszt_resek.Szakirodalom.test_a_vitatott_pont_bekezdese_utan`. Előtte a `teszt_festek.Mintalapok` a gépsorban (`c7f6f568`): 3/3 zöld.
 - **Hash-őr** (`hash_or_kapu.py --valtozott-lista`, munka mód): 192 sor egyezik, 19 eltér (FIGYELMEZTETÉS). A main-en (`7ad62db9`) ugyanez a 19 eltér: az ág új eltérést nem hoz. Köztük a **B19 `adat/bdb_vers_jelentes.tsv`**: a main-en is eltér, a F0.81 (`5a3a5d1d`, 2026-12-01) óta; az ág nem írja, nem az ág dolga. A B66 (`adat/lapgen_sablonok.tsv`) a main-en is eltér.
 - **`push_elott.py`** (venv, `PARDES_DB=/home/biblialex/pardes/pardes.db`): `b7e8fd87`-on, alap `6ae28816`: 40+ lépés RENDBEN; 2 HIBA, mindkettő javítandó, nem a generátoré: (a) E16 — a PR az `ellenoriz.py`-t érinti, a cím `[ELLENŐRZŐ]` előtagot kér (a PR címe ezzel nyílik); a vele járó `test_szabalyok.E16EsemenyTest.test_push_ures_cimmel_nem_piros` bukás a PR-cím nélküli helyi futásé, a PR-cím után ellenőrizendő; (b) E37 — a `adat/SEMA.md` 3.11 kapulistájából hiányzott az 51. szabály: `szabalyok.py --kapulista --ir`, javítva (a gazda 19 utolsó commitja). Figyelem: az ág 9 committal le van maradva a main-től (a main behúzása a gazda 20-é). A futás teljes vége a gazda 20 újrafutásáé.
+- **`push_elott.py` (gazda 20; venv, `PARDES_DB=/home/biblialex/pardes/pardes.db`, gépsor, timeout nélkül):** teljes futás `54b2c701`-en, alap `7ad62db9` (a main behúzva, `bb29086c`): 40 lépés RENDBEN, köztük az F251 lapgen-tesztsor (1459 mp, „nincs új bukás”); 3 HIBA, mind az ág új kódjáé, javítva `2651175f`-ben: E32 (helyőrző string-literálban), K2 (UTF-8 wrapper a `teszt_szoveg.py`-ban), és az E16 a PR-cím nélküli helyi futásé (a leválasztott fej a PR-t nem látja). Utána részleges futás `--pr-cim "[ELLENŐRZŐ] …"`-mal: az E16, a K2 és a `test_szabalyok` RENDBEN; az F244 a mentett ellenőri jelentés egy sorát írta volna át (fent, megjegyzés), ez gépi kihagyás-jelöléssel rendezve. A 3 kész lap a gazda 20 két kódváltozása után: a Hippolütosz-javítás pontosan 1 sort változtat (TEREMT-001 TUDOMANYOS 1111. sor: `(Apologia)**` → `(Apologia)\**`), a másik 5 fájl bájtra azonos; a tanító kivétele a 3 lapot nem érinti (0 tanítói sor).
 
 ## Code-review
 
-CODEREVIEW
+*scope=`/code-review high 1010` (a PR diffje, `gh pr diff 1010`, fej `bb29086c`), gazda 20 | forras=4 szög (soronkénti, törölt viselkedés, hívók, CLAUDE.md), ellenőrzés nélküli dedup | ts=2026-12-04*
+
+Öt lelet, mind `nit`; négy javítva (`54b2c701`), egy elvetve.
+
+| # | hely | lelet | sorsa |
+|---|---|---|---|
+| 1 | `megjelenites/md/iro.py` | Az idézet `*` jele előtti `\` HTML-környezetben (attribútum: `title="… {glossza}"`, `<details>`-blokk) betű szerint látszana. | Javítva: a védés soronként fut; CommonMark 6. típusú HTML-blokk sorban és tagen belül a csillag változatlan (nyers HTML-karakterkód az olvasói kapu `NYERS_KOD_RX` miatt nem lehet). Teszt: `teszt_szoveg`. |
+| 2 | `ellenoriz.py` 51. szabály | A JELENTÉS minden ismert eltérést „DT1028 (5), az integrátor döntéséig” címkével írt ki, a KIRALY-001 tanítói sorait is. | Javítva: az ok kulcsonként (`BESOROLAS_ELTERES_OKA`); a komment az integrátor döntését mondja. |
+| 3 | `ertekek.py` | Elavult komment: „jóváhagyott sablonmondatuk még nincs”. | Javítva. |
+| 4 | `bemenet/vizsgalt.py` ↔ `md/kizart.py` | A bemenet ≥ 2 rokon-szócsoportot engedett, a mondat pontosan kettőt nevez meg. | Javítva: a bemenet pontosan kettőt enged (B04-hiba), a megjelenítő védőfeltétele marad (a `teszt_kizart` rögzíti); új próbasor: három szócsoport. |
+| 5 | `bemenet/vizsgalt.py` | A `'TSK' in fo` túl tág. | Elvetve: a `teszt_kizart.test_hibas_alakok_bemenethiba` szándékosan rögzíti, hogy a `; TSK …` alak nélküli TSK-említés megálljon (GK-06: a lap nem találgat). |
+
+A javítás után a push előtti kapu két hibát talált az új kódban, mindkettő javítva (`2651175f`): E32 (helyőrző a string-literálban) és K2 (UTF-8 wrapper a `teszt_szoveg.py`-ban).
 
 ## Független ellenőrzés — 1. ellenőrzés
 
@@ -160,6 +173,19 @@ Módszer: `grep` eszközöm nincs, ezért a teljes fájlban keresést `git diff 
 6. **Árva import:** `eszkozok/lapgen/szamitas/dontesi_ut.py:12`.
 
 A HEAD 5 committal le van maradva az `origin/main` (`10be6f05`) mögött; a két oldal közös fájlt nem érint (`comm -12` üres).
+
+*A gazda 20 megjegyzése: a fenti jelentés szó szerint áll; egyetlen gépi jelölés került bele, a „Helyőrzők (E26)” sor végére egy HTML-megjegyzés (`<!-- szamkiosztas-kihagy -->`), mert a helyőrző-átíró (F244) a sor `DT-F241r` idézetét `DT1028`-ra írta volna, és ez hamis mondatot adna. A brieffájl hiányában a körszámláló (`[elteres_kor k/2]`) itt áll: [elteres_kor 0/2], az 1. kör egyeztetésre vár.*
+
+### Javítókör — besorolási javaslat (kör: 1 / 2; `feladatok.py szint 241` → teljes, K = 2; egyeztetésre vár)
+
+| tétel | kategória | indok |
+|---|---|---|
+| 1. A jelentés elavult a HEAD-en | `mechanikus` | Tényállítások frissítése a HEAD mérése szerint: 18 ismert eltérés (KIRALY-001 is), a 3 lapon 3 szándékolt sor (a Hippolütosz-sorral), a tanító említései, DT-F241rc, gazda 20, a Code-review szakasz, mérés a HEAD-re (main ↔ HEAD, 3 lap), a sablonsorok bontása (+41 −1 = +40; 30 + 5 + 6 technikai; a `k3.miert.tanito` −1 a DT-F241rc-ben). |
+| 2. A Hippolütosz-cím csillaga látható marad | `tartalmi` | Mi kerül a lapra: a `mu` „Capita contra Gaium (Apologia)*” záró csillagának jelentését a repó nem rögzíti (Chain Lineage / BiblIndex). Opciók: (a) marad, a forrás alakjában (ma: dőlt cím, utána betű szerinti `*`); (b) adat: a `mu` olvasói alakja csillag nélkül (SEMA 2.57, D44 (2): szerkesztői döntés, a proveniencia a forrás alakjára szól); (c) megjelenítés: a BiblIndex-cím záró csillaga nem jelenik meg. Javaslat: (b), mert a megmagyarázatlan jel az olvasónak hiba. Az író csillag-védése marad, mint általános védelem. |
+| 3. „HCF-műcím” téves megnevezés | `mechanikus` | Az `iro.py` docstringje és a `teszt_szoveg` docstringje javul („a Chain Lineage / BiblIndex műcím záró csillaga”); a pusholt `f38b1261` üzenete nem írható át, a helyesbítés a jelentésbe kerül. |
+| 4. Kódkörnyezet (Mermaid, backtick) | `mechanikus` | A `_html_ben` mellé a nyitott backtick-kódspan felismerése, tesztje; a Mermaid-feliratba ma csak igehely (`s7.hely`) kerül, ezt egy sor megjegyzés rögzíti az `iro.py`-ban. |
+| 5. `s5.hid.nincs_gorog`: versszám „hely” néven | `tartalmi` | A mondat a régi `olvasoi_kovetkeztetes.lxx` szövege betűre, a DT-F241ra jóváhagyta; átírása új jóváhagyás. Ma 0 érintett sor. Javaslat: marad, egy sor feljegyzés a jelentésben (új jóváhagyás akkor, ha egy görög szó nélküli motívumon többverses ószövetségi sor lesz). |
+| 6. Árva import (`szamitas/dontesi_ut.py:12`) | `mechanikus` | Az `elofordulas_be` import ki, `lapgen_terkep.py --ir`. |
 
 ## Zárás
 
