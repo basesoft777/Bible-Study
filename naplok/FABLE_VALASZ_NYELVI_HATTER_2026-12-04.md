@@ -130,3 +130,5 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 *Állapot-megjegyzés (az integrátor, 2026-12-04): a 9. javaslat kezelve, munka nélkül: az integrátor mérése (`oshl_gyok.py`) a láncot csak a „from H…” mintán követte (`re.search(r'from (H\d+)', …)`), a „compare H…” utalást nem vette származtatásnak; a „2 300 egyezik / 364 eltér” erre nem érzékeny. Az 1–8. javaslat a szerkesztő döntésére vár.*
 
 *Kiegészítés a 3. javaslathoz (az integrátor, a szerkesztő „igen”-jére, 2026-12-04: a kiegészítés a 3. javaslattal együtt kerüljön elé): a B3-napló indoklása megnevezi, melyik negatív kritériumot hordozza a gyökcsaládból felvett szó; a csak gyökre hivatkozó felvételre gépi jelzés jön (kb. +0,3 session-óra, becslés). Állapot: a 3. javaslattal együtt rád vár.*
+
+*Állapot (az integrátor, 2026-12-04, DT-F241z): a 2. és a 3. javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”; az 1., 4–8. javaslat (a szótári háttér) a szerkesztő döntésére vár; a 9. kezelve (fent).*

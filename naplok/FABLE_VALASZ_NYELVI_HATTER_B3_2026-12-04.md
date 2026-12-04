@@ -65,3 +65,5 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 | 4 | Az integrátor kulcsszavas jelzése („csak gyökre hivatkozik”) ne készüljön el | kijátszható, zajos, és nincs mező, amelyre épülhetne | 0 | rád vár |
 | 5 | A TEREMT-001 negatív kritériumában a „gyököt” szó helyett „szót” | a kétféle gyökcsalád mellett ne legyen félreolvasható | 0,1 | rád vár |
 <!-- /JAVASLAT-MUTATO -->
+
+*Állapot (az integrátor, 2026-12-04, DT-F241z): mind az 5 javaslat elvetve — a szerkesztő: „csak erről döntöttünk , a motívum határa a kutatási módszer nem változik”.*
