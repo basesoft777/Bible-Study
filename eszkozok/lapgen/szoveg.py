@@ -40,6 +40,11 @@ class SablonHiba(ValueError):
     """Hibás sablonsor vagy hibás sablonhívás (hiányzó, fölös vagy rossz típusú paraméter)."""
 
 
+class MondatHiany(SablonHiba):
+    """BUKÁS: a bemenet besorolta az esetet, de a lapra kerülő mondatának nincs jóváhagyott sablonsora (DT1028: az új
+    mondatot a szerkesztő hagyja jóvá). A lap nem találgat és nem íródik ki."""
+
+
 # ---------------------------------------------------------------------------
 # Nyilvános azonosítók: megjeleníthetők, mert szigorú alakjuk miatt szabad szöveget nem hordozhatnak
 # ---------------------------------------------------------------------------

@@ -248,14 +248,27 @@ class Bemenetek(unittest.TestCase):
         lap = nfc('\n'.join(lathato(s) for sorok in eredmeny.nezetek.values() for s in sorok))
         self.assertIn(nfc('חָטָא (chátá)'), lap)
 
-    def test_ismeretlen_hordozo_elotagnal_a_generalas_megall(self):
-        """A hordozó elem fajtája zárt készlet (Strong-számok, kézzel elnevezett szópár, `tematikus:`): ismeretlen
-        típusjelölő előtagnál (`referencia:`, `idézet:`, `formula:`) a bemenet kimondott hibával megáll, a lap nem
-        találgat nevet. (Valós adat: a MENNY-001 három sora.)"""
-        with self.assertRaises(bemenet.BemenetHiba) as hiba:
-            bemenet.b03_elofordulasok(bemenet.Bemenet(kozos.GYOKER), MotivumId('MENNY-001'))
-        self.assertIn('ismeretlen hordozó-előtag', str(hiba.exception))
+    def test_a_hordozo_elotagjai(self):
+        """DT1028 (F241r): a hordozó elem fajtája zárt készlet (Strong-számok, kézzel elnevezett szópár, és a
+        `tematikus:`, `referencia:`, `idézet:`, `formula:` előtag; `ertekek.HordozoFajta`). A MENNY-001 három sora
+        (régen „ismeretlen hordozó-előtag”) beolvasható: a fajta és a cél (az előtag utáni kézi szöveg) a sorban áll;
+        a készleten kívüli előtagnál a bemenet kimondott hibával megáll, a lap nem találgat nevet."""
+        from unittest import mock
+        import enum
         from lapgen.bemenet import elofordulas
+        from lapgen.ertekek import HordozoFajta
+        b = bemenet.Bemenet(kozos.GYOKER)
+        sorok = {s.igehely.kod: s for s in bemenet.b03_elofordulasok(b, MotivumId('MENNY-001'))}
+        for hely, fajta, cel in (('Júd 1:6', HordozoFajta.HIVATKOZAS, '1Énokh 10:4-6/10:11-12/12:4'),
+                                 ('Júd 1:14-15', HordozoFajta.IDEZET, '1Énokh 1:9'),
+                                 ('2Pét 2:4-5', HordozoFajta.FORMULA, 'οὐκ ἐφείσατο (nem kegyelmezett)')):
+            s = sorok[hely]
+            self.assertEqual((s.hordozo, s.hordozo_cel.ertek, s.tematikus, s.gerinc_reszek), (fajta, cel, False, ()))
+        szukebb = enum.Enum('HordozoFajta', {'TEMATIKUS': 'tematikus'})
+        with mock.patch.object(elofordulas, 'HordozoFajta', szukebb):
+            with self.assertRaises(bemenet.BemenetHiba) as hiba:
+                bemenet.b03_elofordulasok(b, MotivumId('MENNY-001'))
+        self.assertIn('ismeretlen hordozó-előtag: `referencia:`', str(hiba.exception))
         for elem, elotag in (('referencia:1Énokh 10:4-6', 'referencia'), ('idézet:1Énokh 1:9', 'idézet'),
                              ('formula:οὐκ ἐφείσατο (nem kegyelmezett)', 'formula'), ('tematikus:1Móz 6:5', 'tematikus')):
             self.assertEqual(elofordulas._ELOTAG_RX.match(elem).group(1), elotag)
@@ -338,6 +351,81 @@ class Bemenetek(unittest.TestCase):
                 motivum_be.nyitott_kerdesek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
         finally:
             repo.torol()
+
+
+class HordozoMondatok(unittest.TestCase):
+    """DT1028 (F241r): a `referencia:`, `idézet:` és `formula:` hordozó kapcsolatának jóváhagyott mondatai (a szerkesztő:
+    „mehetnek”) a 2. táblában és az 1.4-ben; az UBS-cellán a tematikus pár mechanikus másolata helyett a javított
+    mondat (az integrátor, F241r: a jóváhagyottból jött hiba; a 9. szakasz bevezetőjéé a `teszt_s9_hatastortenet`-ben)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.ny = bemenet.nyelv(cls.b)
+
+    def _s(self, lathato):
+        from lapgen.szoveg import kiiras
+        return kiiras(lathato).szoveg
+
+    def test_a_2_tabla_es_az_1_4_mondatai(self):
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, JegyzetFajta
+        from lapgen.megjelenites.md import dontesi_ut as md_d
+        from lapgen.megjelenites.md import elofordulas as md_e
+        from lapgen.szoveg import proza
+        cel = proza(self.b.kezi('B03', 'gerinc_elem', '1Énokh 1:9'))
+        for fajta, nev in ((HordozoFajta.HIVATKOZAS, 'Hivatkozás'), (HordozoFajta.IDEZET, 'Idézet'),
+                           (HordozoFajta.FORMULA, 'Formula')):
+            sor = SimpleNamespace(szo_nelkul=True, sajat_szo=False, kapcsolat=fajta, kapcsolat_cel=cel,
+                                  jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS))
+            self.assertEqual(self._s(md_e._jelentes(self.ny, sor)),
+                             '%s-kapcsolat (1Énokh 1:9): a motívum jellegzetes szava nélkül.' % nev)
+            self.assertEqual(self._s(md_e._jegyzet(self.ny, sor, False)),
+                             '%s-kapcsolat: a versben a motívum jellegzetes szava nem áll.' % nev)
+            csoport = SimpleNamespace(fajta=MaradtFajta.TEMATIKUS, kapcsolat=fajta)
+            self.assertEqual(self._s(md_d._csoport_nev(self.ny, csoport)),
+                             'A motívum jellegzetes szavai nélkül: %s-kapcsolat.' % nev.lower())
+        # a tematikus és a Strong-számos sor mondata változatlan
+        for kapcsolat in (HordozoFajta.TEMATIKUS, None):
+            sor = SimpleNamespace(szo_nelkul=kapcsolat is not None, sajat_szo=kapcsolat is None, kapcsolat=kapcsolat,
+                                  kapcsolat_cel=None, jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS))
+            self.assertEqual(md_e._jelentes(self.ny, sor), self.ny.s('e2.jelentes.tematikus'))
+            self.assertEqual(md_e._jegyzet(self.ny, sor, False), self.ny.s('e2.jegyzet.tematikus'))
+        self.assertEqual(md_d._csoport_nev(self.ny, SimpleNamespace(fajta=MaradtFajta.TEMATIKUS,
+                                                                    kapcsolat=HordozoFajta.TEMATIKUS)),
+                         self.ny.s('d14.nev.tematikus'))
+
+    def test_a_sajat_szo_jegyzete_a_kapcsolatfajtaval(self):
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, JegyzetFajta
+        from lapgen.megjelenites.md import elofordulas as md_e
+        from lapgen.szoveg import proza
+        alak = SimpleNamespace(alak=proza(self.b.kezi('B03', 'x', 'λόγος')), kiejtes=None, strong=Strong('G3056'))
+        sor = SimpleNamespace(kapcsolat=HordozoFajta.IDEZET, alakok=(alak,),
+                              jegyzet=SimpleNamespace(fajta=JegyzetFajta.TEMATIKUS_SAJAT))
+        self.assertEqual(self._s(md_e._jegyzet(self.ny, sor, False)),
+                         'Idézet-kapcsolat: a versben szereplő görög szó, a λόγος, nem a motívum jellegzetes szava.')
+
+    def test_az_ubs_cella_a_kapcsolatfajtaval(self):
+        """A MENNY-001 három szó nélküli sora a bemenettől a cella szövegéig: az UBS-cella nem alkalmazható, a mondata
+        a kapcsolatfajtáé (a jóváhagyottból jött hiba javított mondata, az integrátor, F241r); a tematikusé változatlan."""
+        from types import SimpleNamespace
+        from lapgen.ertekek import HordozoFajta, UbsForras
+        from lapgen.megjelenites.md import elofordulas as md_e
+        from lapgen.szamitas import elofordulas as sz_e
+        sorok = [s for s in bemenet.b03_elofordulasok(self.b, MotivumId('MENNY-001')) if s.hordozo is not None]
+        self.assertEqual(len(sorok), 3)
+        kapott = {}
+        for s in sorok:
+            ((_s, cella),) = sz_e.ubs_cellak(self.b, (s,))
+            self.assertIs(cella.forras, UbsForras.NEM_ALKALMAZHATO)
+            kapott[s.hordozo] = self._s(md_e._ubs(self.ny, cella, SimpleNamespace(kapcsolat=s.hordozo)))
+        self.assertEqual(kapott, {HordozoFajta.HIVATKOZAS: 'Nem alkalmazható: hivatkozás-kapcsolat.',
+                                  HordozoFajta.IDEZET: 'Nem alkalmazható: idézet-kapcsolat.',
+                                  HordozoFajta.FORMULA: 'Nem alkalmazható: formula-kapcsolat.'})
+        for kapcsolat in (HordozoFajta.TEMATIKUS, None):
+            self.assertEqual(md_e._ubs(self.ny, cella, SimpleNamespace(kapcsolat=kapcsolat)),
+                             self.ny.s('e2.ubs.tematikus'))
 
 
 if __name__ == '__main__':

@@ -20,7 +20,7 @@ from lapgen.bemenet.jegyzek import NEM_FAJL
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szakaszok import Szakaszrend
 from lapgen.szamitas import szocikkek as szocikkek_sz
-from lapgen.szoveg import MotivumId, SzovegHiba, prov, prov_fuz
+from lapgen.szoveg import MondatHiany, MotivumId, SzovegHiba, prov, prov_fuz
 
 
 FEJ = 'fej'   # a lap eleje: a kritérium egyetlen teljes helye (a szakaszrend azonosítója)
@@ -215,7 +215,7 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
         return 2
     try:
         eredmeny = lap_keszit(gyoker, motivum, mod_ertek, _datum(datum or os.environ.get(konfig.DATUM_VALTOZO)))
-    except bemenet.BemenetHiba as hiba:
+    except (bemenet.BemenetHiba, MondatHiany) as hiba:   # MondatHiany: a jóváhagyott mondat hiánya (DT1028)
         print('  BUKÁS (%s): %s' % (azonosito, hiba), file=ki)
         return 1
     cel = os.path.join(kimenet, konfig.CEL_NEV)

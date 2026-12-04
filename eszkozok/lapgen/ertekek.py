@@ -213,6 +213,24 @@ class IrodLicenc(enum.Enum):
     CHAIN_LINEAGE = 'chain_lineage' # tisztázatlan licencű külső forrás (a B01 `allapot`; ma a Chain Lineage Browser)
 
 
+class HordozoFajta(enum.Enum):
+    """A szó nélküli hordozó elem fajtája: a B03 `gerinc_elem` típusjelölő előtagja (az érték maga az előtag; a nyílt mag
+    `nyilt_mag_export.horgony` nevei szerint). A Strong-számos és a szópáros hordozónak nincs előtagja."""
+    TEMATIKUS = 'tematikus'            # tematikus kapcsolat
+    HIVATKOZAS = 'referencia'          # hivatkozás-kapcsolat (DT1028)
+    IDEZET = 'idézet'                  # idézet-kapcsolat (DT1028)
+    FORMULA = 'formula'                # formula-kapcsolat (DT1028)
+
+
+# A szó nélküli hordozó kapcsolatának kulcsrésze a sablontáblában (`e2.jelentes.<x>`, `e2.jegyzet.<x>`, `e2.ubs.<x>`,
+# `d14.nev.<x>`, és a saját szavas jegyzeté: `e2.jegyzet.<x>_sajat.*`; DT1028, a szerkesztő jóváhagyásával:
+# „mehetnek”; az `e2.ubs.<x>` nem tematikus mondatai az integrátoréi, F241r: a jóváhagyottból jött hiba)
+KAPCSOLAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus', HordozoFajta.HIVATKOZAS: 'hivatkozas',
+                   HordozoFajta.IDEZET: 'idezet', HordozoFajta.FORMULA: 'formula'}
+KAPCSOLAT_SAJAT_KULCS = {HordozoFajta.TEMATIKUS: 'tematikus_sajat', HordozoFajta.HIVATKOZAS: 'hivatkozas_sajat',
+                         HordozoFajta.IDEZET: 'idezet_sajat', HordozoFajta.FORMULA: 'formula_sajat'}
+
+
 class VizsgaltCsoport(enum.Enum):
     """A vizsgált hely jelölésének forráscsoportja a 3. szakasz táblájában (a régi `szerep_kizart.CSOPORTOK` rendje;
     S9a)."""
@@ -234,6 +252,17 @@ class JelolesFajta(enum.Enum):
     AUDIT = 'audit'                    # a motívum korábbi tanulmányának négyforrásos ellenőrzése
     TEMATIKUS = 'tematikus'            # a tematikus tanulmány felvetése
     NAPLO = 'naplo'                    # a kereszthivatkozás-napló minősítése
+    # DT1028 (F241r): a régi `jeloles_oka` itt korábban le nem képezett ágai; mondatuk a DT-F241ra/rb jóváhagyott
+    # sora (`megjelenites/md/kizart.miert`), sablonsor nélküli fajtán a megjelenítés `MondatHiany`-val megáll
+    SZO_TSK = 'szo_tsk'                # a szó keresése, egyben TSK-ajánlás
+    MOTIVUMKOZI = 'motivumkozi'        # motívumközi mérés (szomszédos vers egy másik motívumban)
+    KORNYEZET = 'kornyezet'            # gépi keresés egy szó környezetében (±n vers ablak)
+    VISSZAKERESES = 'visszakereses'    # gépi visszakeresés egy szövegkorpuszban
+    SZOTAR = 'szotar'                  # szótári felvetés (BDB)
+    TANULMANY = 'tanulmany'            # a tanulmány (study, döntési fájl) felvetése
+    ROKON = 'rokon'                    # két rokonszó-csoport együtt, ±n vers ablakban
+    SZAKASZ = 'szakasz'                # gépi jelöltkeresés egy igeszakasz szavaiban (`jelolt.py`)
+    GEPI = 'gepi'                      # gépi keresés, csak a lekérdezés proveniencia-sorából ismert
 
 
 class VizsgaltJegyzetFajta(enum.Enum):

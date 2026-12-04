@@ -116,6 +116,27 @@ class Szamok(unittest.TestCase):
         self.assertEqual((len(t.sorok), t.helyek, t.glossa), (10, 6, True))
         self.assertEqual(sum(1 for x in t.sorok if x.forras is TanuForras.CHAIN_LINEAGE), 4)
 
+    def test_a_bevezeto_a_szo_nelkuli_kapcsolatfajta_szerint(self):
+        """DT1028 (F241r): ha a szó nélküli újszövetségi helyek közt nem tematikus kapcsolat is van (MENNY-001:
+        hivatkozás, idézet, formula), a bevezető a `.szo_nelkul` mondat, mind a szó nélküli helyekkel; csak tematikus
+        hellyel a `.tematikus` marad (a HAMART-001 lapja nem változik)."""
+        import dataclasses
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szoveg import Igehely
+
+        def bevezeto(u):
+            iro = Lapiro()
+            MD._usz(iro, ny(), u)
+            return [lathato(s) for s in iro.kesz() if 'görög szavak állnak' in lathato(s)]
+
+        u = modell(HAMART).usz
+        self.assertEqual([h.kod for h in u.szo_nelkul], ['Jel 22:3'])
+        (tem,) = bevezeto(u)
+        self.assertIn('a Jel 22:3 helyeken a kapcsolat tematikus, ezek nélkül.', tem)
+        (szn,) = bevezeto(dataclasses.replace(u, szo_nelkul=(Igehely('Mt 5:3'), Igehely('Jel 22:3'))))
+        self.assertIn('a Mt 5:3, Jel 22:3 helyeken a kapcsolat a motívum jellegzetes szava nélküli, ezek nélkül.', szn)
+        self.assertEqual(tem.split(' ezek nélkül. ', 1)[1], szn.split(' ezek nélkül. ', 1)[1])
+
 
 # A korábbi `Regresszio.test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap` törölve (az integrátor, 2026-12-01): a régi
 # laphoz mért tartalmi összevetés a visszaesés-kapué (#863, három lap; az egész lapot méri, a 9. szakaszt is); a

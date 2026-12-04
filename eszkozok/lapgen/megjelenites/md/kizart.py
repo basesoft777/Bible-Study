@@ -13,16 +13,18 @@ from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
 from lapgen.szakaszok import KRITERIUM_HORGONY
-from lapgen.szoveg import cim_horgony, mondatkezdo, prov
+from lapgen.szoveg import MondatHiany, SablonHiba, cim_horgony, mondatkezdo, prov
 
 AZONOSITO = 'kizart'
 _OKOK_FEJLEC = ('k3.okok.fejlec.ok', 'k3.okok.fejlec.vers', 'k3.okok.fejlec.leiras', 'k3.okok.fejlec.pelda')
 _TABLA_FEJLEC = ('s6.min.fejlec.igehely', 's6.min.fejlec.miert', 's6.min.fejlec.indok')
 _SZAVAS = {JelolesFajta.SZO: 'k3.miert.szo', JelolesFajta.SZOCSALAD: 'k3.miert.szocsalad',
-           JelolesFajta.SZOPAR: 'k3.miert.szopar'}
+           JelolesFajta.SZOPAR: 'k3.miert.szopar', JelolesFajta.SZO_TSK: 'k3.miert.szo_tsk'}
 _EGYSZERU = {JelolesFajta.LANC: 'k3.miert.lanc', JelolesFajta.FRAZIS: 'k3.miert.frazis',
              JelolesFajta.AUDIT: 'k3.miert.audit', JelolesFajta.TEMATIKUS: 'k3.miert.tematikus',
-             JelolesFajta.NAPLO: 'k3.miert.naplo'}
+             JelolesFajta.NAPLO: 'k3.miert.naplo', JelolesFajta.MOTIVUMKOZI: 'k3.miert.motivumkozi',
+             JelolesFajta.SZOTAR: 'k3.miert.szotar', JelolesFajta.TANULMANY: 'k3.miert.tanulmany',
+             JelolesFajta.GEPI: 'k3.miert.gepi'}
 
 
 def _szo(ny, sz):
@@ -48,7 +50,21 @@ def miert(ny, j):
         if halok:
             return ny.s('k3.miert.teljesseg.halo', halok=halok)
         return ny.s('k3.miert.teljesseg')
-    return ny.s(_EGYSZERU[j.fajta])
+    if j.fajta in _EGYSZERU:
+        return ny.s(_EGYSZERU[j.fajta])
+    # DT1028, a szerkesztő jóváhagyásával („mehetnek”)
+    if j.fajta is JelolesFajta.KORNYEZET:
+        return ny.s('k3.miert.kornyezet', ablak=j.ablak, korpuszok=tuple(ny.nev('korpusz', k) for k in j.korpuszok))
+    if j.fajta is JelolesFajta.SZAKASZ:
+        return ny.s('k3.miert.szakasz', szakasz=j.szakasz)
+    if j.fajta is JelolesFajta.ROKON and len(j.szocsoportok) == 2:   # a mondat két szócsoportot nevez meg
+        csoport1, csoport2 = (ny.s('k3.miert.rokon.csoport', szavak=tuple(_szo(ny, sz) for sz in g))
+                              for g in j.szocsoportok)
+        return ny.s('k3.miert.rokon', csoport1=csoport1, csoport2=csoport2, ablak=j.ablak)
+    if j.fajta is JelolesFajta.VISSZAKERESES:   # a jóváhagyottból jött hiba javított mondata (az integrátor, F241r)
+        return ny.s('k3.miert.visszakereses', korpuszok=tuple(ny.nev('korpusz', k) for k in j.korpuszok))
+    raise MondatHiany('k3.miert: a(z) `%s` jelölésnek nincs jóváhagyott sablonmondata (DT1028: az új mondatot a '
+                      'szerkesztő hagyja jóvá)' % j.fajta.value)
 
 
 def jegyzet(ny, g):
@@ -66,7 +82,10 @@ def jegyzet(ny, g):
         return ny.s('e2.jegyzet.ures')
     if g.fajta is VizsgaltJegyzetFajta.TELJESSEG_EGYENKENT:
         return ny.s('k3.jegyzet.teljesseg_egyenkent')
-    return ny.s('k3.jegyzet.naplo')
+    if g.fajta is VizsgaltJegyzetFajta.NAPLO:
+        return ny.s('k3.jegyzet.naplo')
+    # DT1028: az új jegyzetfajta nem esik csendben a napló-mondatra
+    raise SablonHiba('k3.jegyzet: a(z) `%s` jegyzetnek nincs sablonmondata' % g.fajta.value)
 
 
 def indok_cella(ny, s):

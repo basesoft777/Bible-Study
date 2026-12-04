@@ -11,7 +11,7 @@ from typing import Optional, Tuple
 from lapgen import bemenet
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
-from lapgen.ertekek import KerdesRes, MaradtFajta, Megbizhatosag
+from lapgen.ertekek import HordozoFajta, KerdesRes, MaradtFajta, Megbizhatosag
 from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
 from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
@@ -47,7 +47,8 @@ class MaradtHely:
 @dataclasses.dataclass(frozen=True)
 class MaradtCsoport:
     """A motívum helyei egy hordozó elemen: a lánc szava vagy szavai (`szavak`), kézzel elnevezett szópár (`nevek`),
-    vagy a lánc szavai nélküli, tematikus helyek. A három szám a helyek megoszlása."""
+    vagy a lánc szavai nélküli helyek egy kapcsolatfajtán (`kapcsolat`: tematikus, hivatkozás, idézet, formula;
+    DT1028). A három szám a helyek megoszlása."""
     fajta: MaradtFajta
     szavak: Tuple[LancSzo, ...]
     nevek: Tuple[Lathato, ...]
@@ -55,6 +56,7 @@ class MaradtCsoport:
     genezis: int
     oszovetseg: int
     ujszovetseg: int
+    kapcsolat: Optional[HordozoFajta] = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -110,13 +112,15 @@ def szamit(korny):
 
     csoportok = {}
     for s in sorok:
-        if not s.tematikus and not s.gerinc_reszek:
+        if s.hordozo is None and not s.gerinc_reszek:
             raise bemenet.BemenetHiba('B03: a(z) %s sor nem nevezi meg a hordozó elemét' % s.igehely.kod)
-        csoportok.setdefault(s.gerinc_reszek, []).append(s)
+        # a szó nélküli hordozó a kapcsolatfajtája szerint csoportosul (a tematikus kulcsa a régi `()`; DT1028)
+        kulcs = s.gerinc_reszek if s.hordozo in (None, HordozoFajta.TEMATIKUS) else (s.hordozo,)
+        csoportok.setdefault(kulcs, []).append(s)
     maradt = []
     for reszek, tagok in csoportok.items():
         strongok = tuple(r for r in reszek if isinstance(r, Strong))
-        if tagok[0].tematikus:
+        if tagok[0].hordozo is not None:
             fajta = MaradtFajta.TEMATIKUS
         elif len(strongok) == len(reszek):
             fajta = MaradtFajta.SZO
@@ -135,7 +139,8 @@ def szamit(korny):
                                     # rövid címke és horgony; a teljes funkciómondat csak a 2.1-ben (Z13 O27, D55 4.)
                                     _opcionalis(html_ben(t.funkcio_cimke or None)))
                          for t in tagok),
-            genezis=genezis, oszovetseg=len(tagok) - genezis - ujszov, ujszovetseg=ujszov))
+            genezis=genezis, oszovetseg=len(tagok) - genezis - ujszov, ujszovetseg=ujszov,
+            kapcsolat=tagok[0].hordozo))
 
     return DontesiUt(
         vizsgalat=v,

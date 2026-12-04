@@ -41,12 +41,18 @@ class SzoNev:
 
 @dataclasses.dataclass(frozen=True)
 class Jeloles:
-    """A „Miért került a vizsgálatba” cella szerkezete."""
+    """A „Miért került a vizsgálatba” cella szerkezete. A DT1028 ágainak mezői (`bemenet.vizsgalt.Jeloles`):
+    `szocsoportok` (a rokon-keresés szócsoportjai), `ablak` (±n vers), `korpuszok`, `szakasz` (a jelöltkeresés
+    igeszakasza)."""
     fajta: JelolesFajta
     ajanlas: Optional[Miert] = None
     szavak: Tuple[SzoNev, ...] = ()
     halok: Tuple[Kulcs, ...] = ()
     csoport_versszam: Optional[int] = None
+    szocsoportok: Tuple[Tuple[SzoNev, ...], ...] = ()
+    ablak: Optional[int] = None
+    korpuszok: Tuple[Kulcs, ...] = ()
+    szakasz: Optional[Igehely] = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -114,6 +120,14 @@ def _szonev(kiejtes, strong):
         return SzoNev(strong, None, None)
     return SzoNev(strong, idezet(vizsgalat.html_ben(szo.alak)),
                   idezet(vizsgalat.html_ben(szo.kiejtes)) if szo.kiejtes is not None else None)
+
+
+def jeloles_modell(j, szonevek):
+    """A bemenet jelölése (`bemenet.vizsgalt.Jeloles`) a cella modelljébe; `szonevek`: Strong-számok → `SzoNev`-ek."""
+    return Jeloles(fajta=j.fajta, ajanlas=ajanlas_miert(j.ajanlas) if j.ajanlas is not None else None,
+                   szavak=szonevek(j.strongok), halok=j.halok, csoport_versszam=j.csoport_versszam,
+                   szocsoportok=tuple(szonevek(g) for g in j.szocsoportok), ablak=j.ablak, korpuszok=j.korpuszok,
+                   szakasz=j.szakasz)
 
 
 def _ok_cella(ok, cella_alakok):
@@ -256,10 +270,7 @@ def szamit(korny):
         sorok = []
         for elso, veg in osszevont[c]:
             sorszam += 1
-            j = elso.jeloles
-            jeloles = Jeloles(fajta=j.fajta, ajanlas=ajanlas_miert(j.ajanlas) if j.ajanlas is not None else None,
-                              szavak=szonevek(j.strongok), halok=j.halok,
-                              csoport_versszam=j.csoport_versszam)
+            jeloles = jeloles_modell(elso.jeloles, szonevek)
             jegyzet = None
             if elso.jegyzet is not None:
                 g = elso.jegyzet

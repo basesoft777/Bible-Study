@@ -162,6 +162,69 @@ class Szavankent(unittest.TestCase):
         self.assertTrue(MD.szavankent_all((m(True), m(True))))
 
 
+class NincsGorog(unittest.TestCase):
+    """DT1028 (3A): a görög szó nélküli motívum (TEREMT-002, HODIT-001) összevetése nem áll meg; minden eltérő vers a
+    `nincs_par`-ba kerül, az 5. szakasz olvasói bekezdése a jóváhagyott `s5.hid.nincs_gorog` mondat (a régi
+    `olvasoi_kovetkeztetes.lxx` görög szó nélküli ága, a következtetés nélkül)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _m(self, **db):
+        sz = LX.Szamlalo(**dict(dict(egyezo=0, szocsalad=0, eltero=0, nincs_par=0, minusz=0, fuggoben=0, szamozas=0),
+                                **db))
+        return LX.Osszevetes((), sz, (), (), (), fok=LX.hid_fok(sz), nincs_gorog=True)
+
+    def _s(self, **db):
+        from lapgen.megjelenites.md import lxx as MD
+        return kiiras(MD.hid_bekezdes(self.ny, self._m(**db))).szoveg
+
+    def test_a_mondat_a_regi_reszekkel(self):
+        self.assertEqual(self._s(nincs_par=5, minusz=2, fuggoben=1, szamozas=1),
+                         'A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem mérhető; a '
+                         'Septuaginta a motívum 9 ószövetségi helyéből 5 helyen saját görög szóval adja vissza, 2 helyen '
+                         'a görögből hiányzik, 2 helyen az azonosítás függőben.')
+
+    def test_egyik_sem(self):
+        self.assertEqual(self._s(), 'A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem '
+                                    'mérhető; a Septuaginta a motívum 0 ószövetségi helyéből egyiket sem adja vissza.')
+
+    def test_egyezo_vers_gorog_szo_nelkul_nem_lehet(self):
+        with self.assertRaises(ValueError):
+            self._s(egyezo=1)
+
+
+class HidTobbi(unittest.TestCase):
+    """F241r (4): a függőben, a számozás miatt nem párosított és a görögből hiányzó vers mondata önálló, ponttal záródó
+    mondat; a bekezdés szóközzel fűzi (a régi `s5.hid.tobbi` listába fűzte őket: „… nem állapítja meg. és 1 verset …
+    nem párosít..”, HAMART-001)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _s(self, **db):
+        from lapgen.megjelenites.md import lxx as MD
+        sz = LX.Szamlalo(**dict(dict(egyezo=0, szocsalad=0, eltero=0, nincs_par=0, minusz=0, fuggoben=0, szamozas=0),
+                                **db))
+        return kiiras(MD.hid_bekezdes(self.ny, LX.Osszevetes((), sz, (), (), ()))).szoveg
+
+    def test_a_hamart_szamaival(self):
+        self.assertEqual(self._s(nincs_par=20, fuggoben=13, szamozas=1),
+                         'A motívum ószövetségi helyei 34 versre terjednek. A motívum héber szavaihoz az újszövetségi '
+                         'helyein nem társul azonos szó (20 vers). 13 vers görög megfelelőjét ez a szócikk nem állapítja '
+                         'meg. 1 verset a versszámozás eltérése miatt ez a szócikk nem párosít.')
+
+    def test_mindharom(self):
+        szoveg = self._s(fuggoben=2, szamozas=1, minusz=3)
+        self.assertTrue(szoveg.endswith('2 vers görög megfelelőjét ez a szócikk nem állapítja meg. 1 verset a '
+                                        'versszámozás eltérése miatt ez a szócikk nem párosít. 3 versben a szónak '
+                                        'nincs görög megfelelője.'), szoveg)
+        self.assertNotIn('..', szoveg)
+        self.assertNotIn('. és', szoveg)
+
+
 class NemaAgak(unittest.TestCase):
     """A 6. ellenőrzés E7 tétele: a régi lánctól eltérő néma ágak kimondott hibával állnak meg."""
 

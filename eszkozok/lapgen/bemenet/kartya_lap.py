@@ -441,9 +441,9 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
             futam.append((jel, kk, kiemelt, gl, hiv_db.get(kk, 0), gl_ertek, vazlat))
             continue
         lezar()
-        if kat == 'horgonnyal':
-            raise JeloltHiba('a(z) %s %s kibontott szakasza horgonnyal illesztett: a jelölése nincs portolva'
-                             % (strong.kod, jel))
+        # A horgonnyal illesztett szakasz (`kat == 'horgonnyal'`) jelölés nélkül áll, mint az összecsukott ágon: a régi
+        # lánc a jelét az új szerkezetű lapról kitörölte (`UJ_OLVASOI_MUNKASZO`, F212 M9: a gépi szakaszhatár-illesztés
+        # jele műhelyadat; DT1028, 3B).
         if not hu:
             raise JeloltHiba('a(z) %s %s kibontott szakaszának nincs magyar szövege: a „fordításra vár” ág nincs '
                              'portolva' % (strong.kod, jel))

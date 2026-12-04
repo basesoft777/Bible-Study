@@ -1,5 +1,6 @@
 """A látható szöveg típusának tesztjei (F218a brief 2. pont, 1. réteg; GK-08a típus-része, GK-23)."""
 import datetime
+import sys
 import unittest
 
 import kozos  # noqa: F401  (a sys.path beállítása)
@@ -7,6 +8,11 @@ from lapgen.megjelenites.md import iro
 from lapgen.szoveg import (Belso, Fajta, Forrasszoveg, Horgony, Igehely, Kezi, Kulcs, Lathato, MotivumId, Nev,
                            Proveniencia, SablonHiba, SablonSor, Strong, SzovegHiba, idezet, kiiras, prov,
                            prov_szoveg, proza, sablon)
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 
 def _sor(mondat, parameterek='-'):
@@ -178,6 +184,36 @@ class ProvenienciaEsIro(unittest.TestCase):
             lap.sor(Belso('belső', 'm'))
         with self.assertRaises(SzovegHiba):
             iro.Jel('<b>')
+
+    def test_az_idezet_csillaga_nem_kiemeles(self):
+        """Az idézett forrásszöveg `*` jele `\\*` alakban áll (a Chain Lineage / BiblIndex műcím záró csillaga
+        a sablon `*{mu}*` dőltjét nem töri el); a `\\` jelölés, a csillag az idézet tartományában marad. A sablon
+        és a próza csillaga változatlan."""
+        mu = idezet(Forrasszoveg('Capita contra Gaium (Apologia)*', 'mu', 'B39', None))
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('*{mu}*', 'mu:lathato'), mu=mu), proza(Kezi('*dőlt*', 'r')))
+        sor = lap.kesz()[0]
+        self.assertEqual(sor.szoveg, '*Capita contra Gaium (Apologia)\\**' + '*dőlt*')
+        fajtak = {sor.szoveg[k:v]: f for k, v, f in sor.tartomanyok}
+        self.assertEqual(fajtak['\\'], iro.JELOLES)
+        self.assertEqual(fajtak['Capita contra Gaium (Apologia)'], Fajta.IDEZET)
+        self.assertEqual(sum(v - k for k, v, f in sor.tartomanyok if f is Fajta.IDEZET),
+                         len('Capita contra Gaium (Apologia)*'))
+        self.assertEqual(sor.tartomanyok[-1], (len(sor.szoveg) - len('*dőlt*'), len(sor.szoveg), Fajta.PROZA))
+        # HTML-környezetben a `\\` betű szerint látszana: attribútumban és HTML-blokk sorban a csillag változatlan
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('<span title="{a}">x</span> *{a}*', 'a:lathato'), a=mu))
+        lap.sor(sablon(_sor('<details><summary>{a}</summary></details>', 'a:lathato'), a=mu))
+        attr, blokk = (s.szoveg for s in lap.kesz())
+        self.assertEqual(attr, '<span title="Capita contra Gaium (Apologia)*">x</span> '
+                               '*Capita contra Gaium (Apologia)\\**')
+        self.assertEqual(blokk, '<details><summary>Capita contra Gaium (Apologia)*</summary></details>')
+        # kódspanban a `\\` szintén betű szerint látszana: ott a csillag változatlan, a span után újra védett
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('`{a}` *{a}* ``x`{a}``', 'a:lathato'), a=mu))
+        self.assertEqual(lap.kesz()[0].szoveg, '`Capita contra Gaium (Apologia)*` '
+                                               '*Capita contra Gaium (Apologia)\\** '
+                                               '``x`Capita contra Gaium (Apologia)*``')
 
     def test_megjegyzes_nem_zarhato_le_belulrol(self):
         lap = iro.Lapiro()
