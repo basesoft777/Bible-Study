@@ -9,7 +9,6 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet
-from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
 from lapgen.ertekek import HordozoFajta, KerdesRes, MaradtFajta, Megbizhatosag

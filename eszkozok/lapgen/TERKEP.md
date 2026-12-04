@@ -130,7 +130,7 @@
 
 - **szamitas/__init__**
 - **szamitas/dontesi_ut** — az „1. Döntési út” szakasz lapmodellje (1.1–1.5).
-  ny: Targy, LancSzo, MaradtHely, MaradtCsoport, Hatareset, DontesiUt, szamit(), kapu() · imp: bemenet, bemenet/elofordulas, bemenet/motivum, bemenet/szavak, ertekek, szamitas/vizsgalat, szoveg
+  ny: Targy, LancSzo, MaradtHely, MaradtCsoport, Hatareset, DontesiUt, szamit(), kapu() · imp: bemenet, bemenet/motivum, bemenet/szavak, ertekek, szamitas/vizsgalat, szoveg
 - **szamitas/eleje** — a lap kerete, első rész (S8a): a lap eleje (cím, meghatározás, kritérium, tágabb kör), a Kivonat, a Tartalomjegyzék és a Jelmagyarázat modellje.
   ny: Fej, szamit_fej(), Kivonat, szamit_kivonat(), Ures, szamit_ures() · imp: bemenet/jegyzek, bemenet/motivum, szoveg
 - **szamitas/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont lapmodellje.
