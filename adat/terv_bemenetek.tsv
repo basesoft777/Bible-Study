@@ -1,3 +1,6 @@
 # A tervlépések előkészített bemenete (F249, E45; SEMA 2.82). A (szal, lepes) a terv_lepesek.tsv-ben áll; a bemenet repón belüli, létező útvonal.
 szal	lepes	bemenet	leiras
 241	P3	naplok/218C_GYOKER2_SOL_TERV_2026-11-25.md	A 2. gyökér kódszintű terve (GPT-6 Sol, 10 hely: hely, gyökér, javaslat, érintett kód, kockázat, gépi ellenőrzés), kész 2026-11-25; a Z13 ebből indul, nem méri fel újra
+241	P6	naplok/NYELVI_HATTER_ANTROP_HATAS_2026-12-04.md	Az ANTROP-001 négy szavának (H2416, H5315, G4151, G5590) eredete forrásonként (Strong, BDB, Thayer, LSJ) és a mai lap hiánya; a szerző a próza előtt kapja (DT-F241za, a Fable 8. javaslata)
+241	P6	naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md	A négy szó gyökcsaládja versszámmal (2. pont: H2416 OSHL 6 tag +254 vers, H5315 2 tag +3; 4. pont: G4151 5 tag +28, G5590 5 tag +12); tájékoztatás, nem jelöltforrás (DT-F241z, DT-F241za)
+241	P6	naplok/BDB_GYOKFEJLEC_ELLENORZES_2026-12-04.md	A BDB gyökfejléce a חַי és a נֶפֶשׁ szónál (a נֶפֶשׁ: közös gyök, fordított irány); a „BDB hallgat” a kivonat tulajdonsága (DT-F241za)
