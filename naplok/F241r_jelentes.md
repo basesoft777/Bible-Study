@@ -204,7 +204,7 @@ A HEAD 5 committal le van maradva az `origin/main` (`10be6f05`) mögött; a két
 
 - **Elfogadási sor (a hash-mérce eltérése; döntés: DT-F241rd, a szerkesztő: „Igen, mindkettő”):** TEREMT-001 TUDOMANYOS 1111. sor (9. szakasz, ókori értelmezők, Jel 20:3): régi „Hippolütosz, `*Capita contra Gaium (Apologia)**` · görög · 3. sz.” → új „Hippolütosz, `*Capita contra Gaium (Apologia)*` · görög · 3. sz.”. A hash-őr B39 (`adat/visszhang_tanuk.tsv`) eltérése ugyanez.
 - **Talált hiba, az integrátorra vár:** a `eszkozok/visszhang/tanu_kinyer.py cl` újrafuttatása a sort a Chain Lineage-válasz alakjára írná vissza (`'mu': mu.replace('[BiblIndex] ', '')`, a csillaggal), a DT-F241rd-t némán visszacsinálva. A javítás a kinyerőé (a kör határán túl): javaslat, hogy az olvasói alakot a SPEC adhassa (mint a `tanu_nev`-et), vagy a `cl` álljon meg, ha a meglévő sor `mu`-ja eltér.
-- A körszámláló: [elteres_kor 1/2], újraellenőrzés függ: 2. ellenőrzés.
+- A körszámláló: [elteres_kor 1/2]; a 2. ellenőrzés: TISZTA (lent).
 
 ## Független ellenőrzés — 2. ellenőrzés
 
@@ -257,6 +257,15 @@ ELTÉRÉS nincs. A nyitva maradt pontok súlyossági sorrendben:
 3. **A CI a fejre `skipped`.** A helyi szabályfutás zöld, de az E28 csak a TEREMT-001-re futott, az E16 pedig nem (PR-cím nélkül).
 4. **A 3 lap main ↔ HEAD mérése és a hash-őr B39 sora** a hívó méréseként áll, nem ismételtem meg.
 
+*A gazda 21 megjegyzése a 2. ellenőrzés nyitott pontjaihoz: (1) a lapgen-tesztsor a HEAD-en is lefutott: `push_elott.py` (venv, `PARDES_DB=/home/biblialex/pardes/pardes.db`, `--pr-cim` a PR címével), fej `784868f2`, alap `10be6f05`, 39 változott fájl: 43 lépés RENDBEN, köztük „F251 lapgen-tesztsor: nincs új bukás” (1406 mp), az E1–E39, a hash-őr és a `test_szabalyok` (az E16 a PR-címmel); „0 HIBA: a push mehet.” (2) A kinyerő-kockázat (`tanu_kinyer.py cl`) az integrátorra vár. (3)–(4) a CI zöldje, ill. a fenti mérés.*
+
 ## Zárás
 
-ZARAS
+*scope=F241r, gazda 17–21 | forras=a fenti szakaszok | ts=2026-12-04*
+
+- **Mi készült (DT1028):** a régi besoroló hiányzó ágai az új `vizsgalt._jeloles`-ben (a nevesített tanító nélkül, DT-F241rc), a `referencia:`/`idézet:`/`formula:` hordozó, a görög szó nélküli LXX-összevetés, a horgonnyal illesztett szakasz, az 51. szabály (új besoroló minden jelöltsoron, a régivel egyezően); 41 új sablonsor (DT-F241ra, DT-F241rb, 6 technikai) és 1 törölt; az `s5.hid` „..” hibája és a Hippolütosz-cím csillaga (DT-F241rd) javítva.
+- **Mérés:** a 3 kész lap main ↔ HEAD: 3 szándékolt sor (elfogadási sorokkal), a többi 6 856 bájtra azonos; 51. szabály: 599 jelöltsorból 581 egyezik, 18 ismert eltérés (TEREMT-002 16, KIRALY-001 2).
+- **Tesztek, kapuk:** `push_elott.py` a `784868f2`-n 0 HIBA; lapgen-tesztsor: nincs új bukás (6 ismert); `/code-review high`: 5 lelet, 4 javítva, 1 elvetve.
+- **Ellenőrzés:** 1.: `ELTÉRÉS: 6 tétel` → javítókör 1 (4 mechanikus, 2 tartalmi: DT-F241rd, ill. marad); 2.: `TISZTA`.
+- **Nyitott:** a `tanu_kinyer.py cl` újrafuttatása a csillagot visszaírná (az integrátorra vár); az `s5.hid.nincs_gorog` „hely” szava (új jóváhagyás többverses sornál); a TEREMT-002 16 sora (DT1028: adat, ismert eltérés).
+- **PR:** #1010 (`claude/218c-f241r-jeloles-port`); merge a szerkesztő vagy az integrátor dolga, zöld CI után.
