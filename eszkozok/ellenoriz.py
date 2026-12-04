@@ -2821,7 +2821,7 @@ BESOROLAS_ISMERT_ELTERES = frozenset([('TEREMT-002', h) for h in (
     'Ézs 40:17', 'Ézs 40:23', 'Ézs 41:29', 'Ézs 44:9', 'Ézs 45:18', 'Ézs 45:19', 'Ézs 49:4', 'Ézs 59:4',
     '5Móz 32:10')] + [('KIRALY-001', '1Móz 14:22'), ('KIRALY-001', '1Móz 14:23')])
 BESOROLAS_ELTERES_OKA = {'TEREMT-002': 'DT1028 (5): proveniencia nélküli adat',
-                         'KIRALY-001': 'DT-F241rc: a nevesített tanítói ág nincs az új besorolóban'}
+                         'KIRALY-001': 'a nevesített tanítói ág nincs az új besorolóban (a szerkesztő, 2026-12-03)'}
 
 
 def besorolas_elteresek(b, sorok, ismert=BESOROLAS_ISMERT_ELTERES):

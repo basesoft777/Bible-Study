@@ -1,5 +1,6 @@
 """A látható szöveg típusának tesztjei (F218a brief 2. pont, 1. réteg; GK-08a típus-része, GK-23)."""
 import datetime
+import sys
 import unittest
 
 import kozos  # noqa: F401  (a sys.path beállítása)
@@ -7,6 +8,11 @@ from lapgen.megjelenites.md import iro
 from lapgen.szoveg import (Belso, Fajta, Forrasszoveg, Horgony, Igehely, Kezi, Kulcs, Lathato, MotivumId, Nev,
                            Proveniencia, SablonHiba, SablonSor, Strong, SzovegHiba, idezet, kiiras, prov,
                            prov_szoveg, proza, sablon)
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 
 def _sor(mondat, parameterek='-'):
