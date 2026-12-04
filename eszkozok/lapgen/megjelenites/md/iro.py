@@ -11,7 +11,7 @@ Nyers `str` darab nem adható át. Minden kiírt sorhoz fajta-térkép készül 
 sablon, idézet, megjegyzés vagy jelölés); ezt használja a festékpróba és az alakosztály-kapu.
 """
 from lapgen.konfig import NEZET_KIZARASOK, NEZET_TUDOMANYOS
-from lapgen.szoveg import Horgony, Lathato, MotivumId, Proveniencia, SzovegHiba, kiiras, prov_szoveg
+from lapgen.szoveg import Fajta, Horgony, Lathato, MotivumId, Proveniencia, SzovegHiba, kiiras, prov_szoveg
 
 MEGJEGYZES = 'megjegyzes'
 JELOLES = 'jeloles'
@@ -112,6 +112,26 @@ class KeszSor:
         self.tartomanyok = tartomanyok
 
 
+def _idezet_vedve(kiirt):
+    """Az idézett forrásszöveg `*` jele elé `\\` kerül: a forrás alakja megmarad (pl. a HCF-műcímek záró
+    csillaga, „Capita contra Gaium (Apologia)*”), de a Markdown nem olvassa kiemelésnek, és a sablon `*{mu}*`
+    dőltje nem törik el. A `\\` szerkezeti jelölés (JELOLES), az idézet tartománya a forrás szövegét fedi."""
+    reszek, tartomanyok, hol = [], [], 0
+    for kezdet, veg, fajta in kiirt.tartomanyok:
+        darabok = kiirt.szoveg[kezdet:veg].split('*') if fajta is Fajta.IDEZET else [kiirt.szoveg[kezdet:veg]]
+        for i, darab in enumerate(darabok):
+            if i:
+                reszek.append('\\*')
+                tartomanyok.append((hol, hol + 1, JELOLES))
+                tartomanyok.append((hol + 1, hol + 2, fajta))
+                hol += 2
+            if darab:
+                reszek.append(darab)
+                tartomanyok.append((hol, hol + len(darab), fajta))
+                hol += len(darab)
+    return ''.join(reszek), tartomanyok
+
+
 def _megjegyzes_szoveg(proveniencia):
     belso = prov_szoveg(proveniencia)
     if '-->' in belso or '\n' in belso:
@@ -133,9 +153,10 @@ class Lapiro:
                 kiirt = kiiras(darab)
                 if '\n' in kiirt.szoveg:
                     raise SzovegHiba('a látható szöveg nem tartalmazhat sortörést')
-                reszek.append(kiirt.szoveg)
-                tartomanyok.extend((hol + k, hol + v, f) for k, v, f in kiirt.tartomanyok)
-                hol += len(kiirt.szoveg)
+                szoveg, sajat = _idezet_vedve(kiirt)
+                reszek.append(szoveg)
+                tartomanyok.extend((hol + k, hol + v, f) for k, v, f in sajat)
+                hol += len(szoveg)
             elif isinstance(darab, Proveniencia):
                 szoveg = _megjegyzes_szoveg(darab)
                 reszek.append(szoveg)

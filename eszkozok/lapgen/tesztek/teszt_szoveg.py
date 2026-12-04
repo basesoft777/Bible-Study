@@ -179,6 +179,22 @@ class ProvenienciaEsIro(unittest.TestCase):
         with self.assertRaises(SzovegHiba):
             iro.Jel('<b>')
 
+    def test_az_idezet_csillaga_nem_kiemeles(self):
+        """Az idézett forrásszöveg `*` jele `\\*` alakban áll (a HCF-műcím záró csillaga a sablon `*{mu}*`
+        dőltjét nem töri el); a `\\` jelölés, a csillag az idézet tartományában marad. A sablon és a próza
+        csillaga változatlan."""
+        mu = idezet(Forrasszoveg('Capita contra Gaium (Apologia)*', 'mu', 'B39', None))
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('*{mu}*', 'mu:lathato'), mu=mu), proza(Kezi('*dőlt*', 'r')))
+        sor = lap.kesz()[0]
+        self.assertEqual(sor.szoveg, '*Capita contra Gaium (Apologia)\\**' + '*dőlt*')
+        fajtak = {sor.szoveg[k:v]: f for k, v, f in sor.tartomanyok}
+        self.assertEqual(fajtak['\\'], iro.JELOLES)
+        self.assertEqual(fajtak['Capita contra Gaium (Apologia)'], Fajta.IDEZET)
+        self.assertEqual(sum(v - k for k, v, f in sor.tartomanyok if f is Fajta.IDEZET),
+                         len('Capita contra Gaium (Apologia)*'))
+        self.assertEqual(sor.tartomanyok[-1], (len(sor.szoveg) - len('*dőlt*'), len(sor.szoveg), Fajta.PROZA))
+
     def test_megjegyzes_nem_zarhato_le_belulrol(self):
         lap = iro.Lapiro()
         with self.assertRaises(SzovegHiba):
