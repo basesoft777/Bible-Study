@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-04",
-   "commit": "70824cf2"
+   "commit": "f07209c8"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8216,6 +8216,54 @@
      "✅"
     ],
     "sor": 956,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1032",
+    "feladat": "A DT1028 kör új sablonmondatai: a jóváhagyott javaslatlista a sablontáblában (2026-12-03)",
+    "kerdes": "A jelölés-port (DT1028) új ágai (a vizsgált helyek tíz új jelölésfajtája, a `referencia:`, `idézet:` és `formula:` hordozó, a görög szó nélküli LXX-összevetés) eddig `MondatHiany`-val álltak meg, mert nem volt jóváhagyott mondatuk. A javaslatlista: `naplok/218C_F241R_ATADO_GAZDA18_2026-12-03.md` „Javaslatlista: új sablonmondatok”.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 960,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1033",
+    "feladat": "A jóváhagyott mondatokból jött három hiba javított mondata: `k3.miert.visszakereses`, `e2.ubs.hivatkozas` / `.idezet` / `.formula`, `s9.usz.bevezeto.szo_nelkul` (2026-12-03)",
+    "kerdes": "A DT1032 jóváhagyott szövege a valódi paraméterrel hibás mondatot adott volna: a korpusz névelős olvasói nevével „Gépi visszakeresés a a STEPBible héber szövege (TAHOT) szövegében”; a tematikus pár mechanikus másolata „Nem alkalmazható: a kapcsolat hivatkozás-kapcsolat.”; a MENNY-001 három újszövetségi sora más-más fajtájú, egy tematikus mintájú mondatba nem fér. Ezért a három helyen a `MondatHiany`-megállás maradt (a gazda 18 átadója, „A szerkesztőre vár” 1–3.).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 961,
+    "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1034",
+    "feladat": "A `k3.miert.tanito` jóváhagyásának visszavonása; a nevesített tanítói ág kikerül az új generátorból (2026-12-03)",
+    "kerdes": "A gazda 17 portja (`bemenet/vizsgalt.py` `nevesített tanító` ága, `_TANITO_RX`, `JelolesFajta.TANITO`, a `Jeloles.nev` mező) és a DT-F241ra-val jóváhagyott `k3.miert.tanito` sor („Nevesített tanító felvetése: {nev}”) a KIRALY-001 lapján a tanító nevét jelenítené meg, holott a nevesített tanítói rész 2026-11-08 óta nincs a lapon, a tanítói menet kivezetve (DT643, F178.4; `MUNKAMENET.md` B9). A „mehetnek” jóváhagyáskor a javaslatlista ezt nem jelezte.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 962,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1035",
+    "feladat": "A Hippolütosz-műcím záró csillaga lekerül a lapról: a `visszhang_tanuk.tsv` `mu` mezője olvasói alakban, csillag nélkül (2026-12-04)",
+    "kerdes": "A TEREMT-001 9. szakaszában (ókori értelmezők, Jel 20:3) a Chain Lineage / BiblIndex-sor műcíme „Capita contra Gaium (Apologia)*”. A csillag jelentését a repó nem rögzíti; az író csillag-védése (`md/iro.py`) után a cím dőlt, de a végén betű szerinti `*` látszik az olvasónak (az 1. független ellenőrzés 2. tétele, `naplok/F241r_jelentes.md`).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 963,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
