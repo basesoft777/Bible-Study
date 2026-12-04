@@ -103,6 +103,10 @@ A pontos hivatkozásokért és a módszertani indoklásért lásd a döntési f�
 [PaRDeS_STEPBible_SzPA_dontesek_es_workflow.md](../PaRDeS_STEPBible_SzPA_dontesek_es_workflow.md)
 4.8 (KJV-hidas módszer) és 4.9 (ASV kereszt-ellenőrzés) pontját.
 
+## `lekerdez.py eredet <Strong>` — a szó eredete (F262, DT1042)
+
+A `scan` mellett az `eszkozok/lekerdez.py eredet <Strong>` alparancs a szó eredetét adja ki a közös kiolvasóból (`eszkozok/szo_eredet.py`): **forrásonként külön sor** (OSHL, Thayer, LSJ), rangsor nélkül; ha két forrás ugyanarra a gyökre megy vissza, a sor **„közös gyök”** címkét kap; ha egy forrás hallgat, a kimenet ezt **kiírja** (nem üres sor). A Thayer/LSJ-fej zárójele **szó szerint** áll, és heurisztikával kiolvasott: nem értelmezett állítás. A kimenet saját proveniencia-sorral zárul. Az `eredet` **nem jelöltforrás** (DT1041): a motívum határát nem rajzolja, és sor nem lesz belőle az `adat/jeloltek.tsv` döntése nélkül.
+
 ## Validáció
 
 **Példabeszédek — Pro.23.7** egyezést mutat a döntési fájl 4.8-as pontjában rögzített,

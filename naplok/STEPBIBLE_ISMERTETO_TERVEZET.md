@@ -1,6 +1,6 @@
 # A STEPBible információs oldalának szövege: tervezet a két modulhoz
 
-*Ez tervezet, nincs elküldve; a szerkesztő küldi. Készült 2026-12-03-án. A szerkesztő 2026-12-03-i döntése: „David lássa hogy halad”, ezért az ismertető most megy, a modul a validált 1.1 után. A verziószám helyén `[…]` áll, ezt a modul kiadásakor kell kitölteni. A részletek a Zenodo-rekordban vannak, saját weboldal még nincs. A projekt nevét nem írjuk ki, amíg a domain nincs meg (a csomagokban még „Logosz Lexikon” áll). Forrás: `nyilt_karoli_strong/README.md`, `nyilt_karoli_modern/README.md` és a két csomag `docs/en/ATTRIBUTION.md` fájlja.*
+*Ez tervezet, nincs elküldve; a szerkesztő küldi. Készült 2026-12-03-án. A szerkesztő 2026-12-03-i döntése („David lássa hogy halad”) után a 2026-12-04-i döntése: „de semmi ilyent nem mellékelünk”, ezért az ismertető a modullal együtt megy, a validált 1.1 után. A verziószám helyén `[…]` áll, ezt a modul kiadásakor kell kitölteni. A részletek a Zenodo-rekordban vannak, saját weboldal még nincs. A projekt nevét nem írjuk ki, amíg a domain nincs meg (a csomagokban még „Logosz Lexikon” áll). Forrás: `nyilt_karoli_strong/README.md`, `nyilt_karoli_modern/README.md` és a két csomag `docs/en/ATTRIBUTION.md` fájlja.*
 
 ---
 
