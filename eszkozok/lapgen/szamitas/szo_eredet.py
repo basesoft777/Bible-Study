@@ -12,10 +12,24 @@ import enum
 from typing import Optional, Tuple
 
 from lapgen.bemenet import szo_eredet as szo_eredet_be
-from lapgen.bemenet.szo_eredet import Forras, Hallgatas
 from lapgen.szamitas.szotari_tipusok import Szo
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Lathato, idezet
+
+
+
+class Forras(enum.Enum):
+    """A modell saját forrás-felsorolása (a bemeneti réteg értékeit érték szerint képezi le)."""
+    STRONG = 'strong'
+    BDB_GYOK = 'bdb_gyok'
+    THAYER = 'thayer'
+    LSJ = 'lsj'
+
+
+class Hallgatas(enum.Enum):
+    NINCS = 'nincs'
+    SZURT = 'szurt'
+
 
 ELVART_FORRASOK = {
     True: (Forras.STRONG, Forras.BDB_GYOK),
@@ -48,7 +62,8 @@ def szamit(f, sajat):
     ki = []
     for strong in sajat:
         adat = szo_eredet_be.b79_szo_eredet(f.b, strong)
-        allitasok = tuple(EredetAllitas(a.forras, idezet(a.tartalom) if a.tartalom is not None else None, a.hallgatas)
+        allitasok = tuple(EredetAllitas(Forras(a.forras.value), idezet(a.tartalom) if a.tartalom is not None else None,
+                                   Hallgatas(a.hallgatas.value) if a.hallgatas is not None else None)
                           for a in adat.allitasok)
         kulcsok = [a.kulcsok for a in adat.allitasok if a.tartalom is not None and a.kulcsok]
         viszony = None
@@ -70,7 +85,7 @@ def kapu(resz):
         forrasok = tuple(a.forras for a in sor.allitasok)
         if forrasok != ELVART_FORRASOK[heber]:
             raise KapuHiba('4.8: %s eredetsorának forrásai (%s) nem az elvártak (%s)' % (
-                szo.strong.kod, ', '.join(x.value for x in forrasok), ', '.join(x.value for x in ELVART_FORRASOK[heber])))
+                szo.strong.kod, [x.value for x in forrasok], [x.value for x in ELVART_FORRASOK[heber]]))
         for a in sor.allitasok:
             if (a.tartalom is None) == (a.hallgatas is None):
                 raise KapuHiba('4.8: %s %s forrásánál az állítás és a hallgatás közül pontosan az egyik áll'

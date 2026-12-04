@@ -8,9 +8,8 @@ from lapgen import konfig
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md import kartya as kartya_md
 from lapgen.megjelenites.md import szotari_karoli, szotari_nave
-from lapgen.bemenet.szo_eredet import Forras as EredetForras, Hallgatas as EredetHallgatas
 from lapgen.szamitas.nyelvi_hatter import Hiany, Megjegyzes
-from lapgen.szamitas.szo_eredet import Viszony as EredetViszony
+from lapgen.szamitas.szo_eredet import Forras as EredetForras, Hallgatas as EredetHallgatas, Viszony as EredetViszony
 from lapgen.megjelenites.md.iro import horgony_jel
 from lapgen.szamitas.szocikkek import KOZOS, HatterFajta, Nyelv, pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba

@@ -132,14 +132,15 @@ def _sorok(eredmeny, forras, cimke):
 
 def b79_szo_eredet(b, strong):
     """B42+B30+B26+B79 — egy Strong-szám eredetállításai forrásonként (l. a modul leírását)."""
+    azonosito = 'B79'   # a jegyzék sora (B_THAYER): a Thayer-tábla az eredetsor bemenete
     if not isinstance(strong, Strong):
-        raise BemenetHiba('B79: Strong-szám kell, nem %s' % type(strong).__name__)
+        raise BemenetHiba('%s: Strong-szám kell, nem %s' % (azonosito, type(strong).__name__))
     cimszavak = b.egyszer('szo_eredet_cimszavak_%s' % ('h' if strong.heber else 'g'),
                           lambda: _tablak_naplozasa(b, strong.heber))
     try:
         e = kiolvaso.kiolvas(strong.kod, konk=b._teljes_utvonal('konkordancia'), csalad=False)
     except ValueError as hiba:
-        raise BemenetHiba('B79: %s' % hiba) from None
+        raise BemenetHiba('%s: %s' % (azonosito, hiba)) from None
     if strong.heber:
         allitasok = _heber(b, strong, e)
     else:

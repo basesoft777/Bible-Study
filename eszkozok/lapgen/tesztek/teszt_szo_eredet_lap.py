@@ -191,11 +191,11 @@ class KeszLap(unittest.TestCase):
 
     @staticmethod
     def _hallgatas_mondata(a):
-        if a.forras is Forras.STRONG:
+        if a.forras.value == Forras.STRONG.value:   # a modell saját felsorolása, érték szerint
             return 'Strong: nem nevez meg származtató szót'
-        if a.forras is Forras.BDB_GYOK:
+        if a.forras.value == Forras.BDB_GYOK.value:
             return 'nincs adat'
-        return 'a gép nem tudja megbízható eredetként olvasni' if a.hallgatas is Hallgatas.SZURT \
+        return 'a gép nem tudja megbízható eredetként olvasni' if a.hallgatas.value == Hallgatas.SZURT.value \
             else 'a szócikk feje nem nevez meg eredetet'
 
     def test_a_ket_mintalapon_minden_allitas_es_hallgatas_latszik(self):

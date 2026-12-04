@@ -326,7 +326,10 @@ def _forrassor_bemenetei(b, sor, utvonalak):
             if token.endswith(konfig.KEZI_FORRAS_KOD_KITERJESZTES) or token.startswith(konfig.KEZI_FORRAS_ARCHIVUM):
                 continue
             if token.startswith(konfig.KEZI_FORRAS_LXX_ROVID):   # B47: a lekérdező rövid LXX-útvonala a teljes alakkal azonos
-                token = konfig.KEZI_FORRAS_KONKORDANCIA + token
+                elotagok = [ut[:ut.index('/' + konfig.KEZI_FORRAS_LXX_ROVID) + 1] for ut in utvonalak
+                            if '/' + konfig.KEZI_FORRAS_LXX_ROVID in ut]   # a jegyzék útvonalának előtagja (nem kódba írt)
+                if elotagok:
+                    token = elotagok[0] + token
             if token in utvonalak:
                 jeloltek = {utvonalak[token]}
             else:
