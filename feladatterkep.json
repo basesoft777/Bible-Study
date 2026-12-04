@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-04",
-   "commit": "9f65fd10"
+   "commit": "1500717f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8315,6 +8315,6 @@
     "fejlec_oszlopszam": 8
    }
   ],
-  "kesz_db": 278
+  "kesz_db": 282
  }
 }
