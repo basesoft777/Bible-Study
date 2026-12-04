@@ -1,6 +1,6 @@
 # Levéltervezet David Instone-Brewernek (STEPBible) — Károli 1908 ↔ KJV versbeosztás, két kérdés
 
-*Tervezet, nem elküldve; a szerkesztő küldi. Készült: 2026-12-03. Mellékletek: `STEPBIBLE_KJV_ELTERES.tsv` (gépi lista, OSIS-kulcsokkal), `STEPBIBLE_KJV_ELTERES_EN.md` (angol, olvasható változat) és a két ismertető angol része a `STEPBIBLE_ISMERTETO_TERVEZET.md`-ből (1. és 2. szakasz; 2026-12-03, a szerkesztő: „David lássa hogy halad”).*
+*Tervezet, nem elküldve; a szerkesztő küldi. Készült: 2026-12-03. Mellékletek: `STEPBIBLE_KJV_ELTERES.tsv` (gépi lista, OSIS-kulcsokkal) és `STEPBIBLE_KJV_ELTERES_EN.md` (angol, olvasható változat). Az ismertetők most nem mennek (a szerkesztő, 2026-12-04: „de semmi ilyent nem mellékelünk”); a modullal jönnek. A küldésre kész, angol fejlécű mellékletek a levélcsomagban (2026-12-04).*
 
 ---
 
@@ -22,7 +22,7 @@ You asked for the list of places where the Károli 1908 versification differs fr
 Apart from the 53 Psalm titles noted below, every Károli verse has a KJV counterpart and vice versa; the numbers add up (31,102 KJV verses − 15 merged + 4 split-off + 67 numbered Psalm-title verses = 31,158). One point is uncertain: for 53 further Psalms the KJV has a title (verse 0) but our Károli data has no numbered title verse, and we do not know whether the printed edition shows these titles unnumbered. We assigned no text to them and marked them in the list. For the Old Testament the list rests on our verse-correspondence table, which was corrected earlier by a verse-by-verse text comparison; for the New Testament, which has no such table, we compared the two verse sets and checked the cases by hand. Every pair was also checked independently by comparing the Strong numbers of the two verses (details at the end of the English version); this shows consistency, not proof.
 
 **2. The module.**
-We will prepare the module in OSIS following the Berean sample, from our next data version, once its independent human validation is complete. So that you can already see where things stand, I attach drafts of the two information texts you asked for (licence first: CC BY 4.0); the version number will be filled in when the module is ready. The data set itself is open: https://doi.org/10.5281/zenodo.24141883. All word links are machine proposals; the measured accuracy is documented in the data package (`data/meres.tsv`).
+We will prepare the module in OSIS following the Berean sample, from our next data version, once its independent human validation is complete, and send it together with the two information texts you asked for. The data set itself is open: https://doi.org/10.5281/zenodo.24141883. All word links are machine proposals; the measured accuracy is documented in the data package (`data/meres.tsv`).
 
 **3. Two questions about the tagging.**
 You suggested that Hebrew prepositional prefixes without a separate Hungarian word go onto the main word as an additional tag, after the main tag, and that the definite article be ignored. Two details are open:
@@ -59,7 +59,7 @@ A kért lista azokról a helyekről, ahol a Károli 1908 versbeosztása eltér a
 Az alább jelzett 53 zsoltárfelirat kivételével minden Károli-versnek van KJV-párja és fordítva; a számok kijönnek (31 102 KJV-vers − 15 összevont + 4 szétválasztásból többlet + 67 versként számozott zsoltárfelirat = 31 158). Egy pont bizonytalan: további 53 zsoltárnál a KJV-ben van felirat (0. vers), a Károli-adatunkban viszont nincs számozott feliratvers, és nem tudjuk, hogy a nyomtatott kiadás számozatlanul közli-e. Ezekhez nem rendeltünk szöveget, a listában jelöltük. Az Ószövetségnél a lista a verspárosító táblánkra épül, amelyet korábban versenkénti szövegösszevetéssel javítottunk; az Újszövetségnél, ahol nincs ilyen tábla, a két verskészletet vetettük össze, és az eseteket kézzel ellenőriztük. Minden párt külön, a két vers Strong-számainak összevetésével is ellenőriztünk (a részletek az angol változat végén); ez következetességet mutat, nem bizonyítékot.
 
 **2. A modul.**
-A modult OSIS-ben, a Berean-minta szerint, a következő adatverziónkból készítjük el, amint annak független emberi validációja lezárult. Hogy már most lássa, hol tartunk, mellékelem a két kért ismertető szöveg tervezetét (elöl a licenc: CC BY 4.0); a verziószám a modul elkészültekor kerül bele. Maga az adatkészlet nyílt: https://doi.org/10.5281/zenodo.24141883. Minden szópár gépi javaslat; a mért pontosság az adatcsomagban (`data/meres.tsv`) szerepel.
+A modult OSIS-ben, a Berean-minta szerint, a következő adatverziónkból készítjük el, amint annak független emberi validációja lezárult, és a két kért ismertető szöveggel együtt küldjük. Maga az adatkészlet nyílt: https://doi.org/10.5281/zenodo.24141883. Minden szópár gépi javaslat; a mért pontosság az adatcsomagban (`data/meres.tsv`) szerepel.
 
 **3. Két kérdés a címkézésről.**
 Azt javasolta, hogy a héber elöljáró-előtagok, ha nincs külön magyar szavuk, kiegészítő címkeként a fő szóra kerüljenek, a fő címke után, a határozott névelőt pedig hagyjuk figyelmen kívül. Két részlet nyitott:
