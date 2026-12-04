@@ -1,0 +1,11 @@
+# GENERÁLT: python eszkozok/kuszob.py --ir — kézzel szerkeszteni tilos (DT-F241rs; séma: adat/SEMA.md 2.85). Az `elerte_kuszobot` = a fő előfordulás legalább 3.
+id	fo_elofordulas	elerte_kuszobot	proveniencia
+ALVIL-001	6	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+ANTROP-001	7	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+HAMART-001	4	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+HODIT-001	1	nem	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+ISTENTISZT-001	5	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+KIRALY-001	1	nem	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+MENNY-001	1	nem	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+TEREMT-001	5	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z
+TEREMT-002	3	igen	scope=lexikonlapos motívumok (lexikon/<ID>_TUDOMANYOS.md), fő előfordulás ≥ 3 | forras=eszkozok/kuszob.py | ts=2026-12-04T10:20Z

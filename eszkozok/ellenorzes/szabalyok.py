@@ -4320,6 +4320,48 @@ SZABALY_LEIRAS['E46'] = ('a lapgenerátor gépi modultérképe (`eszkozok/lapgen
                          'a javító parancsot adja (`--ir`)')
 
 
+# ---------------------------------------------------------------------------
+# E47 -- a küszöb alatti lexikonmotívumokkal nem foglalkozunk: a küszöb-tábla naprakész (DT-F241rs)
+# ---------------------------------------------------------------------------
+# A szerkesztő, 2026-12-04: „hangsúlyozom , amely lexikon cikkek nem érték el a határt azokkal nem kell foglalkozni”.
+# A szabály eddig csak a chatben élt, és cserénként elveszett. A gépi tény: `adat/lap_kuszob.tsv` (minden lexikonlapos
+# motívumra: a fő előfordulás és az elérte-e a ⭐ 3+ küszöböt), amit az `eszkozok/kuszob.py --ir` ír. A kapu minden
+# futásban újraszámolja és összeveti; eltérés (új lap, megváltozott fő előfordulás, kézi szerkesztés) HIBA, így a
+# frissítés nem átadón múlik. Nem méri, hogy a munka-felmérések tényleg kihagyják-e a „nem” sorokat (ez a felmérés
+# dolga, a táblát olvasva), és a küszöb alatti motívum lexikonstátuszát sem érinti (a szerkesztőé, DT938).
+
+def _kuszob_modul():
+    """A kuszob modul (a kód mellől, nem a -- tesztben átállított -- ROOT-ból)."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import kuszob
+    return kuszob
+
+
+def e47_lap_kuszob(fajlok=None, root=None):
+    root = root or ROOT
+    # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere): nincs mit mérni
+    if not os.path.isfile(os.path.join(root, 'adat', 'motivumok.tsv')) or             not os.path.isfile(os.path.join(root, 'adat', 'elofordulasok.tsv')):
+        return []
+    K = _kuszob_modul()
+    try:
+        elt = K.lap_kuszob_elteresek(root)
+    except Exception as e:
+        elt = ['a tábla nem számolható (%s: %s)' % (type(e).__name__, e)]
+    return [Talalat('E47', SZINT['E47'], K.LAP_KUSZOB_TABLA.replace(os.sep, '/'), 0,
+                    '%s. A szabály: %s. Javítás: python eszkozok/kuszob.py --ir' % (e, K.KUSZOB_SZABALY))
+            for e in elt]
+
+
+SZINT['E47'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E47')
+SZABALYOK_FUGGVENYEI['E47'] = e47_lap_kuszob
+SZABALY_LEIRAS['E47'] = ('a küszöb-tábla (`adat/lap_kuszob.tsv`, DT-F241rs) egyezik az `eszkozok/kuszob.py` mai adatból számolt '
+                         'értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, '
+                         'proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

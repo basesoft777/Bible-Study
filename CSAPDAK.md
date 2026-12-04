@@ -9,6 +9,7 @@
 - lapszabály → `sablonok/6_PaRDeS_lexikon_oldal_sablon.md`;
 - forrás- és cikkszabály → `sablonok/9_PaRDeS_motivum_forras_sablon.md`, a próza promptja `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`;
 - adatszabály → `adat/SEMA.md` (a gépi kapuk listája: 3.11, generált);
+  - a küszöb alatti lexikonmotívumokkal nem foglalkozunk (DT-F241rs) → `adat/SEMA.md` 2.85, gép: E47;
 - munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);

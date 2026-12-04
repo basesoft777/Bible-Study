@@ -30,6 +30,7 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `lap_atnezesek.tsv` | `id` + `lap_commit` | kézzel, a felhasználó szavával (2.48) |
 | `lap_javitasok.tsv` | `id` + `hely` + `datum` | a `/lap-javit` parancs, a jóváhagyó szavával (2.49) |
 | `lap_befagyasztas.tsv` | `id` | kézzel, a felhasználó döntésével (2.59) |
+| `lap_kuszob.tsv` | `id` | **generált** — `eszkozok/kuszob.py --ir` (2.85, DT-F241rs) |
 | `visszaeses_elfogadas.tsv` | `id` + `kategoria` | kézzel, az integrátor vagy a szerkesztő döntésével (2.76) |
 
 ---
@@ -2965,6 +2966,26 @@ Oka: a 218c tervei és mérései a repón kívüli jegyzetmappában maradtak, é
 
 **Kulcs:** `fajl`. **Mit nem mér:** a más néven bemásolt fájlt; a táblát a szkript olvassa (a hibás sor 2-es kilépés), CI-kapu nem védi.
 
+### 2.85 `lap_kuszob.tsv` — a lexikonlapos motívumok küszöb-ténye (DT-F241rs, 2026-12-04)
+
+**Generált** tábla (`python eszkozok/kuszob.py --ir`). Egy sor egy lexikonlapos motívum (van `lexikon/<ID>_TUDOMANYOS.md`);
+a sor gépi tény arról, hogy a motívum elérte-e a ⭐ 3+ küszöböt. Oka: a szerkesztő 2026-12-04-i, többször kimondott szabálya
+(„amely lexikon cikkek nem érték el a határt azokkal nem kell foglalkozni”, DT-F241rs) eddig csak a chatben élt, és
+cserénként elveszett; a tábla a szabály gépi alapja: a felmérések és a generátor-oldali pótlások ebből látják, melyik motívumért
+nem készül munka. A táblában a „nem” sor motívuma **nem kap munkát**; a lexikonstátuszáról a szerkesztő dönt (DT938), a tábla erről nem dönt.
+
+| Oszlop | Tartalom |
+|---|---|
+| `id` | a motívum azonosítója |
+| `fo_elofordulas` | a fő előfordulás-csoportok száma (`general.fo_elofordulas_csoportok`, 2.2.3) |
+| `elerte_kuszobot` | `igen`, ha `fo_elofordulas` ≥ 3; különben `nem`. A `forras_study` nem számít (az a `kuszob.py` `atlepes` mutatója: B1, nem az elérés) |
+| `proveniencia` | `scope=… \| forras=eszkozok/kuszob.py \| ts=…` (az `eszkozok/kuszob.py` saját sora) |
+
+**Kulcs:** `id`. **Kapu (E47, 3.11):** HIBA, ha a tábla fejléce eltér, lexikonlapos motívumnak nincs sora, a lap nélküli motívum sora a
+táblában marad, kétszer álló `id`, a `fo_elofordulas` vagy az `elerte_kuszobot` eltér a mai adatból számolttól, vagy a proveniencia nem
+a fenti alakú; a `ts` nem számít, az `--ir` nem nyúl a fájlhoz, ha az adat nem változott. A kapu üzenete kimondja a szabályt. **Mit nem mér:**
+azt, hogy a felmérések tényleg kihagyják-e a „nem” sorokat (ez az olvasó felmérés dolga); a motívum lexikonstátuszát.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3314,6 +3335,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
 | E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
+| E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`, DT-F241rs) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---
