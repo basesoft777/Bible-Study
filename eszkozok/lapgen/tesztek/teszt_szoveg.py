@@ -208,6 +208,12 @@ class ProvenienciaEsIro(unittest.TestCase):
         self.assertEqual(attr, '<span title="Capita contra Gaium (Apologia)*">x</span> '
                                '*Capita contra Gaium (Apologia)\\**')
         self.assertEqual(blokk, '<details><summary>Capita contra Gaium (Apologia)*</summary></details>')
+        # kódspanban a `\\` szintén betű szerint látszana: ott a csillag változatlan, a span után újra védett
+        lap = iro.Lapiro()
+        lap.sor(sablon(_sor('`{a}` *{a}* ``x`{a}``', 'a:lathato'), a=mu))
+        self.assertEqual(lap.kesz()[0].szoveg, '`Capita contra Gaium (Apologia)*` '
+                                               '*Capita contra Gaium (Apologia)\\** '
+                                               '``x`Capita contra Gaium (Apologia)*``')
 
     def test_megjegyzes_nem_zarhato_le_belulrol(self):
         lap = iro.Lapiro()

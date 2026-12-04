@@ -128,12 +128,22 @@ def _html_ben(szoveg, hol):
     return bool(_HTML_BLOKK_RX.match(szoveg)) or szoveg.rfind('<', 0, hol) > szoveg.rfind('>', 0, hol)
 
 
+# A CommonMark kódspanja: azonos hosszú backtick-sorozat nyitja és zárja, más backtick nem tapad hozzájuk.
+_KODSPAN_RX = re.compile(r'(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)')
+
+
+def _kodspanban(szoveg, hol):
+    """A sor `hol` helye backtick-kódspanon belül áll-e; ott a `\\` betű szerint látszana. (A Mermaid-blokk
+    feliratába ma csak igehely és sablonnév kerül, idézet nem: `kapcsolatok.py`, `s7.hely`.)"""
+    return any(m.start(2) <= hol < m.end(2) for m in _KODSPAN_RX.finditer(szoveg))
+
+
 def _idezet_vedve(szoveg, tartomanyok):
     """Az idézett forrásszöveg `*` jele elé `\\` kerül: az adatsor alakja megmarad (pl. a Chain Lineage / BiblIndex
     műcím záró csillaga, „Capita contra Gaium (Apologia)*”), de a Markdown nem olvassa kiemelésnek, és a sablon `*{mu}*`
     dőltje nem törik el. A `\\` szerkezeti jelölés (JELOLES), az idézet tartománya a forrás szövegét fedi.
-    HTML-környezetben (`_html_ben`) a `\\` betű szerint látszana, ott a csillag változatlan; nyers HTML-karakterkód
-    nem lehet (`olvasoi_kapu.NYERS_KOD_RX`)."""
+    HTML-környezetben (`_html_ben`) és kódspanban (`_kodspanban`) a `\\` betű szerint látszana, ott a csillag
+    változatlan; nyers HTML-karakterkód nem lehet (`olvasoi_kapu.NYERS_KOD_RX`)."""
     if '*' not in szoveg:
         return szoveg, tartomanyok
     reszek, uj, hol = [], [], 0
@@ -141,7 +151,7 @@ def _idezet_vedve(szoveg, tartomanyok):
         eleje = kezdet
         if fajta is Fajta.IDEZET:
             for p in range(kezdet, veg):
-                if szoveg[p] != '*' or _html_ben(szoveg, p):
+                if szoveg[p] != '*' or _html_ben(szoveg, p) or _kodspanban(szoveg, p):
                     continue
                 if p > eleje:
                     reszek.append(szoveg[eleje:p])
