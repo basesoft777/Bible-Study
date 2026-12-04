@@ -106,3 +106,46 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 | 7 | A tehóm gyöke: döntés, hogy a Strong származtatása (H1949) a lapra kerül-e vitatott pontként, vagy indokkal kimarad | a csendes kihagyás helyett rögzített döntés | 0,3 | N-F241h (rád vár) |
 | 8 | Előről írt cikknél lista a régi lap át nem vett állításairól, egy-egy sor indokkal (ötlet, nem munka) | a forrásválasztás ne döntsön csendben | 0,5 cikkenként | N-F241h (rád vár) |
 <!-- /JAVASLAT-MUTATO -->
+
+## Kiegészítés: a haszon (2026-12-04)
+
+*A szerkesztő visszakérdezése, szó szerint: „menje vissza a fable - a haszna kérdés, mert nem ad semmit amihez ne jutottunk volna el, nem több kapcsolat stb”. Modell: Fable 5.2 (`claude-fable-5-2`) · 1 új lekérdezés (mérőszkript a scratchpadben, a repóba nem írt).*
+
+**Ítélet:** a homonima-bontás haszna a repóból nem mutatható ki; a szerkesztőnek igaza van, a 3. és a 6. javaslatomat visszavonom.
+
+### Mit mértem most
+
+Az első válaszban csak az indoklások szövegét kerestem. Most a beépített sorokat vetettem össze azzal, hogy a BDB melyik homonima-szakasz alatt idézi az adott verset (`adat/elofordulasok.tsv` × `adat/bdb_vers_jelentes.tsv`, Strong és vers szerint).
+
+- **[I] Kevert homonima: 0.** A 9 motívum 29 héber Strong-számánál minden beépített sor, amelyet a BDB idéz, egyetlen szakasz alá esik. Példák: HODIT-001 H7497 23 hivatkozás, mind `II`; H7496 8, mind `I`; ISTENTISZT-001 H7121 és H8034 8–8, mind `I`; HAMART-001 H7451 3, mind a fő szakasz.
+- **[I] Az egyetlen megoszlás nem hamis tag.** Az ANTROP-001 1Móz 2:7 versét a BDB a H2416 alatt háromszor idézi (fő szakasz kétszer, `I` egyszer). Ez ugyanaz az egy vers, tehát a motívumon belül nincs mit szétválasztani. A 2. javaslatom kézi ellenőrzése ezzel megvan.
+- **[NM] Nem ellenőrizhető 27 sor**, mert a BDB a verset nem idézi: ISTENTISZT-001 9 + 9, HODIT-001 6 + 1, ALVIL-001 1, HAMART-001 1. Ezekről a mérés nem mond semmit.
+- **[NM]** Az elutasított 631 jelöltsort így nem mértem, mert a `jeloltek.tsv`-nek nincs Strong-oszlopa.
+
+### Ad-e olyat, amihez a mai menet nem jut el?
+
+- **[K] Új motívumtagot és új kapcsolatot elvileg sem adhat.** A bontás egy Strong-szám találatait osztja kisebb halmazokra, tehát csak szűkíteni tud. Egyetlen lehetséges haszna az elkerült hamis tag.
+- **[I] Elkerült hamis tagra nincs eset.** A dokumentált szám 0, a most mért szám is 0.
+- **[K] A mai menet ezt magától megfogja.** A homonima más szó más jelentéssel, ezért a B5-nél a versenkénti olvasás és a negatív kritérium könnyebben kiszűri, mint az egy szón belüli jelentéskülönbséget. Az utóbbira van 6 elutasítás (KIRALY-001), az előbbire egy sem.
+- **[K] Más határt sem ad.** A határt a kizárások rajzolják, és azokat ma is a saját kritérium adja.
+
+Konkrét esetet, amelyet a bontás megtalált volna és a mi menetünk nem, a repóban nem találtam.
+
+### Mit kockáztat a DT914 (2) elvetése
+
+- **[K] Kicsi, nem mért maradék kockázat:** egy jövőbeli, több szócikkes héber Strong-számra épülő motívum, ahol a találatokat blokkban, „összesítő sorral” döntik el, nem versenként. Ilyen sorok ma is vannak (`adat/elutasitasi_okok.tsv`), de mind elutasítás, tehát hamis tagot nem visznek be.
+- **[NM] A lapra írt előfordulásszám:** ha egy lap azt közli, hogy egy szó hányszor áll a Bibliában, és a Strong-szám több szót fed, a szám kevert lehet. Nem néztem meg, van-e ilyen szám a kész lapokon.
+- **Az elvetés két helyet érint:** a DT914 (2) saját döntésed, és az `IRANY.md` 19. sora ma tiltja az új cikket a jelzés nélkül. Mindkettő a te szavadra változik.
+
+### A 8 javaslat javasolt új sorsa (a Fable javaslata; az állapot a fenti táblában a szerkesztő döntéséig N-F241h)
+
+| # | javaslat (röviden) | sors | indok |
+|---|---|---|---|
+| 1 | ANTROP-001 jelzés nélkül, a DT914 (2) szűkítése | elvetendő | ha az előfeltétel egészében megszűnik, a szűkítésnek nincs tárgya |
+| 2 | 1Móz 2:7 H2416 kézi rögzítése | elvetendő | most megmértem, egy vers, nincs mit szétválasztani |
+| 3 | több forrású eltérés-jelzés | elvetendő | 3–5 session-óra mért haszon nélkül |
+| 4 | saját meghatározás a jelzés előtt | elvetendő | jelzés nélkül nincs mit megelőzni; a saját meghatározást a négy kérdés ma is előírja |
+| 5 | az elutasítás indoka a saját kritérium, ne „más BDB-jelentés” | marad | ez a te aggodalmad mért alakja (KIRALY-001, 6 sor), a homonimától független |
+| 6 | homográf-betű a kivonatba, utána mérés | ötlettár | az N228 (1) már őrzi; a mérés olcsóbb úton megvolt, 0 lelettel |
+| 7 | a tehóm gyökének sorsa | marad | az egyetlen eset, ahol a forrásválasztás csendben alakította a lapot |
+| 8 | lista a régi lap át nem vett állításairól | ötlettár | egy eset van rá, munka csak a te szavadra |
