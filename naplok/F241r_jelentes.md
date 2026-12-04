@@ -1,8 +1,8 @@
 # F241r — jelentés (218c: a jelölés-port, DT1028)
 
-**Mért lelet:** a 3 kész lapon (HAMART-001, ISTENTISZT-001, TEREMT-001; TUDOMANYOS és KIZÁRÁSOK, 6 fájl, 6 859 sor) az ág a main-hez képest **2 sort** változtat, mindkettő a szándékolt (4) javítás (az 5. szakasz olvasói bekezdése: HAMART-001 „… nem állapítja meg. és 1 verset … nem párosít..”, ISTENTISZT-001 „… nincs görög megfelelője..”); a többi 6 857 sor bájtra azonos (a `ts=b:` bemenet-lenyomatot leszámítva). A teljes lapgen-tesztsor 529 tesztjéből 6 bukik, mind a 6 ismert (`adat/lapgen_ismert_bukasok.tsv`), új bukás 0. Az `adat/jeloltek.tsv` 599 elutasított vagy nyitott jelöltsorából az új besorolón előtte 38, utána 16 bukik, mind a TEREMT-002 proveniencia nélküli `scan H8414` sora (ismert eltérés, 51. szabály).
+**Mért lelet:** a 3 kész lapon (HAMART-001, ISTENTISZT-001, TEREMT-001; TUDOMANYOS és KIZÁRÁSOK, 6 fájl, 6 859 sor) az ág feje (`f07209c8` munkafája, a main `10be6f05` behúzva) a main-hez képest **3 sort** változtat, mind szándékolt: a (4) javítás két olvasói bekezdése az 5. szakaszban (HAMART-001 „… nem állapítja meg. és 1 verset … nem párosít..”, ISTENTISZT-001 „… nincs görög megfelelője..”) és a TEREMT-001 9. szakaszának Hippolütosz-sora (`*Capita contra Gaium (Apologia)**` → `*Capita contra Gaium (Apologia)*`, DT-F241rd); a többi 6 856 sor bájtra azonos (a `ts=b:` bemenet-lenyomatot leszámítva). A lapgen-tesztsor a gazda 20 kapufutásában (`54b2c701`): nincs új bukás. Az `adat/jeloltek.tsv` 599 elutasított vagy nyitott jelöltsorából az új besorolón előtte 38, utána **18** bukik: a TEREMT-002 16 proveniencia nélküli `scan H8414` sora és a KIRALY-001 két `nevesített tanító` sora (DT-F241rc), mind ismert eltérés (51. szabály: JELENTÉS (18)).
 
-*Ág: `claude/218c-f241r-jeloles-port` · döntések: `dontesek/uj/218c-f241r-jeloles-port.md` (DT-F241ra, DT-F241rb) · átadók: `naplok/218C_F241R_ATADO_2026-12-03.md` (gazda 16 → 17), `naplok/218C_F241R_ATADO_GAZDA18_2026-12-03.md` (17 → 18), `naplok/218C_F241R_ATADO_GAZDA19_2026-12-03.md` (18 → 19) · az integrátor döntésfájlja: VPS `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` („DT1028”, „gazda 17 záró, gazda 18”, „gazda 18 záró, gazda 19” és pontosítása). Gazdák: 17, 18, 19 (`claude-opus-5-5`, kért: Opus, high; mindhárom egyezett).*
+*Ág: `claude/218c-f241r-jeloles-port` · döntések: `dontesek/uj/218c-f241r-jeloles-port.md` (DT-F241ra, DT-F241rb, DT-F241rc, DT-F241rd) · átadók: `naplok/218C_F241R_ATADO_2026-12-03.md` (gazda 16 → 17), `naplok/218C_F241R_ATADO_GAZDA18_2026-12-03.md` (17 → 18), `naplok/218C_F241R_ATADO_GAZDA19_2026-12-03.md` (18 → 19), `naplok/218C_F241R_ATADO_GAZDA20_2026-12-03.md` (19 → 20), `naplok/218C_F241R_ATADO_GAZDA21_2026-12-04.md` (20 → 21) · az integrátor döntésfájlja: VPS `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` („DT1028”, „gazda 17 záró, gazda 18”, „gazda 18 záró, gazda 19” és pontosítása, „a nevesített tanító ki”, „gazda 20 záró, gazda 21; az 1. ellenőrzés besorolása”). Gazdák: 17–21 (`claude-opus-5-5`, kért: Opus, high; mind egyezett).*
 
 ## A kör (DT1028)
 
@@ -10,12 +10,12 @@ A szerkesztő döntése („igen igy, de szerintem ez a vps-en”, DT1028): csak
 
 | commit | pont | tartalom |
 |---|---|---|
-| `3707f948` | (1) | `bemenet/vizsgalt._jeloles`: a régi `szerep_kizart.jeloles_oka` hiányzó ágai (motívumközi, Seol-ablak, visszakeresés, nevesített tanító, BDB, study/döntési fájl, rokon ±n, `jelolt.py <szakasz>`, általános `scope=`) és a `scan …; TSK …` aleset; a régi besoroló is megkapta a `jelolt.py` ágat (az integrátor döntése). |
+| `3707f948` | (1) | `bemenet/vizsgalt._jeloles`: a régi `szerep_kizart.jeloles_oka` hiányzó ágai (motívumközi, Seol-ablak, visszakeresés, nevesített tanító — ezt a `10a17da1` kivette, DT-F241rc —, BDB, study/döntési fájl, rokon ±n, `jelolt.py <szakasz>`, általános `scope=`) és a `scan …; TSK …` aleset; a régi besoroló is megkapta a `jelolt.py` ágat (az integrátor döntése). |
 | `f77e73f7` | (4) | `ellenoriz.py` 51. szabály: az új besoroló minden vizsgált jelöltsoron, a régivel egyezően. |
 | `c803317c` | (2) | A B03 `referencia:`, `idézet:`, `formula:` hordozó-előtagja beolvasható (`ertekek.HordozoFajta`). |
 | `5758367b` | (3B) | A kibontott, horgonnyal illesztett szótári szakasz jelölés nélkül áll (mint az összecsukott ágon). |
 | `1e03e0c1` | (3A) | Az LXX-összevetés görög szó nélkül is lefut (`Osszevetes.nincs_gorog`, `s5.hid.nincs_gorog`). |
-| `69d7eed8` | mondatok | 37 jóváhagyott sablonsor (DT-F241ra, a szerkesztő: „mehetnek”) és bekötésük. |
+| `69d7eed8` | mondatok | 37 sablonsor és bekötésük: 31 jóváhagyott (DT-F241ra, a szerkesztő: „mehetnek”; köztük a `k3.miert.tanito`, amelyet a DT-F241rc visszavont) és 6 technikai (`dontes` = `-`: 5 `s5.hid.nincs_gorog.*`, `k3.miert.rokon.csoport`). |
 | `01e684ef` | — | A brief határán túl javítva: a `teszt_szerep_kizart` 2 hibája (az F194.1 mintaszótár-szövege). |
 | `c7f6f568` | — | A lapgen-tesztsor 5 új (az ágé) bukásának javítása: festék (a hordozó célja külön mezőnév), GK-08a, rétegrend. |
 | `156d59ea` | (1)–(3) javítás | DT-F241rb: a jóváhagyottból jött három hiba javított mondata (lent). |
@@ -47,7 +47,7 @@ A szerkesztő döntése („igen igy, de szerintem ez a vps-en”, DT1028): csak
 2. A 4.6 rövid és szavankénti mondata görög szó nélkül nem áll meg: az `s4.p6.rovid.ures` és az `s4.p6.szo.nincs_par` szövege görög szó nélkül is igaz; a görög 4.6 nyelvrész szó nélkül nem készül.
 3. Listás paraméter elválasztóval: a jóváhagyott `{szavak}` → `{szavak|, }`, `{korpuszok}` → `{korpuszok|; }` (a sablonnyelv listához elválasztót kér).
 4. A rokon-mondat két szócsoportot nevez meg; kettőnél több csoportnál `MondatHiany`. A csoport tagjai `/`-rel (a régi `jeloles_oka` tagolása), a szavak a `k3.szo` alakjában.
-5. Kézi érték (a tanító neve, a hordozó célja) `proza()`-val, nem `idezet()`-tel.
+5. Kézi érték (a tanító neve, a hordozó célja) `proza()`-val, nem `idezet()`-tel. (A tanító neve a DT-F241rc-vel kikerült.)
 6. A festék-bukás javítása: a hordozó célja külön mezőnév (`b.kezi('B03', 'hordozo_cel', …)`), mert a festék egy mezőt csak egy kategóriában enged; a `KAPCSOLAT_KULCS` és a `KAPCSOLAT_SAJAT_KULCS` az `ertekek.py`-ban (a megjelenítő onnan olvas, rétegrend).
 
 **Gazda 19:**
@@ -66,7 +66,7 @@ A szerkesztő döntése („igen igy, de szerintem ez a vps-en”, DT1028): csak
 
 ## A szerkesztőre vagy az integrátorra várt kérdések állapota
 
-A gazda 18 „A szerkesztőre vár” listájának mind a négy pontja eldőlt (az integrátor, „gazda 18 záró, gazda 19”), és a gazda 19 végrehajtotta (fent, 1–4.). Nyitott tartalmi kérdés nincs.
+A gazda 18 „A szerkesztőre vár” listájának mind a négy pontja eldőlt (az integrátor, „gazda 18 záró, gazda 19”), és a gazda 19 végrehajtotta (fent, 1–4.). Az 1. független ellenőrzés tartalmi tételei is eldőltek (2.: DT-F241rd, a szerkesztő; 5.: marad, az integrátor; lent, „Javítókör 1”). Nyitott tartalmi kérdés nincs.
 
 ## Mérce
 
@@ -87,6 +87,8 @@ A `ts=b:<12 jegy>` jelölő (lapnként 15–18) a blokk bemeneteinek tartalom-le
 - **Hash-őr** (`hash_or_kapu.py --valtozott-lista`, munka mód): 192 sor egyezik, 19 eltér (FIGYELMEZTETÉS). A main-en (`7ad62db9`) ugyanez a 19 eltér: az ág új eltérést nem hoz. Köztük a **B19 `adat/bdb_vers_jelentes.tsv`**: a main-en is eltér, a F0.81 (`5a3a5d1d`, 2026-12-01) óta; az ág nem írja, nem az ág dolga. A B66 (`adat/lapgen_sablonok.tsv`) a main-en is eltér.
 - **`push_elott.py`** (venv, `PARDES_DB=/home/biblialex/pardes/pardes.db`): `b7e8fd87`-on, alap `6ae28816`: 40+ lépés RENDBEN; 2 HIBA, mindkettő javítandó, nem a generátoré: (a) E16 — a PR az `ellenoriz.py`-t érinti, a cím `[ELLENŐRZŐ]` előtagot kér (a PR címe ezzel nyílik); a vele járó `test_szabalyok.E16EsemenyTest.test_push_ures_cimmel_nem_piros` bukás a PR-cím nélküli helyi futásé, a PR-cím után ellenőrizendő; (b) E37 — a `adat/SEMA.md` 3.11 kapulistájából hiányzott az 51. szabály: `szabalyok.py --kapulista --ir`, javítva (a gazda 19 utolsó commitja). Figyelem: az ág 9 committal le van maradva a main-től (a main behúzása a gazda 20-é). A futás teljes vége a gazda 20 újrafutásáé.
 - **`push_elott.py` (gazda 20; venv, `PARDES_DB=/home/biblialex/pardes/pardes.db`, gépsor, timeout nélkül):** teljes futás `54b2c701`-en, alap `7ad62db9` (a main behúzva, `bb29086c`): 40 lépés RENDBEN, köztük az F251 lapgen-tesztsor (1459 mp, „nincs új bukás”); 3 HIBA, mind az ág új kódjáé, javítva `2651175f`-ben: E32 (helyőrző string-literálban), K2 (UTF-8 wrapper a `teszt_szoveg.py`-ban), és az E16 a PR-cím nélküli helyi futásé (a leválasztott fej a PR-t nem látja). Utána részleges futás `--pr-cim "[ELLENŐRZŐ] …"`-mal: az E16, a K2 és a `test_szabalyok` RENDBEN; az F244 a mentett ellenőri jelentés egy sorát írta volna át (fent, megjegyzés), ez gépi kihagyás-jelöléssel rendezve. A 3 kész lap a gazda 20 két kódváltozása után: a Hippolütosz-javítás pontosan 1 sort változtat (TEREMT-001 TUDOMANYOS 1111. sor: `(Apologia)**` → `(Apologia)\**`), a másik 5 fájl bájtra azonos; a tanító kivétele a 3 lapot nem érinti (0 tanítói sor).
+- **Mérés a HEAD-re (gazda 21, az 1. ellenőrzés 1. tétele):** `general.py --cel lexikon2 --id <ID> --kimenet <scratchpad>`, `~/py311`, a main `10be6f05` és az ág `f07209c8` munkafája (benne a javítókör `0b05084a`–`1d439585` commitjai), a `ts=b:[0-9a-f]+` jelölő kiszűrve, mind a hat futás 0-val lépett ki. Eltérő sor: HAMART-001 TUDOMANYOS 1 (2223. sor), ISTENTISZT-001 TUDOMANYOS 1 (1071. sor), TEREMT-001 TUDOMANYOS 1 (1111. sor), a három KIZÁRÁSOK 0. Az első kettő a (4) javítás (fent, elfogadási sor), a harmadik a DT-F241rd (lent, „Javítókör 1”). A gazda 20 `(Apologia)\**` alakja a HEAD-en már nem áll: a `mu` csillag nélküli, így az író védése nem lép működésbe.
+- **Sablonsorok** (`adat/lapgen_sablonok.tsv`, `git diff origin/main...HEAD`): +41 −1 = +40. A +41: 30 „mehetnek” (DT-F241ra: 12 a javaslatlistából, 18 a tematikus pár mintájára), 5 DT-F241rb, 6 technikai (`dontes` = `-`: 5 `s5.hid.nincs_gorog.*`, `k3.miert.rokon.csoport`). A −1: `s5.hid.tobbi`. A `k3.miert.tanito` az ágon belül jött és ment (DT-F241rc), a diffben nem látszik.
 
 ## Code-review
 
@@ -186,6 +188,23 @@ A HEAD 5 committal le van maradva az `origin/main` (`10be6f05`) mögött; a két
 | 4. Kódkörnyezet (Mermaid, backtick) | `mechanikus` | A `_html_ben` mellé a nyitott backtick-kódspan felismerése, tesztje; a Mermaid-feliratba ma csak igehely (`s7.hely`) kerül, ezt egy sor megjegyzés rögzíti az `iro.py`-ban. |
 | 5. `s5.hid.nincs_gorog`: versszám „hely” néven | `tartalmi` | A mondat a régi `olvasoi_kovetkeztetes.lxx` szövege betűre, a DT-F241ra jóváhagyta; átírása új jóváhagyás. Ma 0 érintett sor. Javaslat: marad, egy sor feljegyzés a jelentésben (új jóváhagyás akkor, ha egy görög szó nélküli motívumon többverses ószövetségi sor lesz). |
 | 6. Árva import (`szamitas/dontesi_ut.py:12`) | `mechanikus` | Az `elofordulas_be` import ki, `lapgen_terkep.py --ir`. |
+
+### Javítókör 1 — végrehajtás (gazda 21)
+
+*scope=F241r javítókör 1, gazda 21 (`claude-opus-5-5`, kért: Opus, high; egyezett) | forras=a besorolás: VPS `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md`, „gazda 20 záró, gazda 21; az 1. ellenőrzés besorolása” (md5 68e37ef4…, a 2. tétel döntésével db196ca4…, az integrátor-cserével 48752b62…) | ts=2026-12-04*
+
+| tétel | kategória | commit | mi történt |
+|---|---|---|---|
+| 1. A jelentés elavult | `mechanikus` | (ez a commit) | Mért lelet, fejléc (DT-F241rc, DT-F241rd, gazda 20–21), a tanító említései, a `69d7eed8` sora, a sablonsor-bontás, mérés a HEAD-re (fent, „Mérce”). A Code-review szakasz a gazda 20-é, kitöltve. |
+| 2. A Hippolütosz-cím csillaga | `tartalmi` → **(b)** | `0d7e334d` (DT-F241rd), `1d439585` (adat) | A szerkesztő, 2026-12-04, szó szerint: „Igen, mindkettő”. Az `adat/visszhang_tanuk.tsv` 19. sorának `mu` mezője „Capita contra Gaium (Apologia)”; a `proveniencia` és az `ellenorzes` a forrás alakjára szól (SEMA 2.57). Az író csillag-védése általános védelemként marad. |
+| 3. „HCF-műcím” | `mechanikus` | `1ac03418` | Az `iro.py` és a `teszt_szoveg` docstringje: „Chain Lineage / BiblIndex műcím”, „az adatsor alakja”. **Helyesbítés:** a pusholt `f38b1261` üzenetének „HCF-műcím” megnevezése téves; a sor `forras` mezője `chain_lineage`. |
+| 4. Kódkörnyezet | `mechanikus` | `fb91fd2e` | `_kodspanban` (CommonMark-kódspan) a `_html_ben` mellett; teszt a `teszt_szoveg.ProvenienciaEsIro`-ban. A Mermaid-feliratba ma csak igehely és sablonnév kerül, ezt a docstring rögzíti. |
+| 5. `s5.hid.nincs_gorog` „hely” | `tartalmi` → marad | — | **Feljegyzés:** a mondat versszámot „hely” néven mond; ma 0 érintett sor, a szöveg a DT-F241ra jóváhagyott (régi `olvasoi_kovetkeztetes.lxx`) szövege betűre. Új jóváhagyás akkor kell, ha görög szó nélküli motívumon többverses ószövetségi sor lesz (az integrátor). |
+| 6. Árva import | `mechanikus` | `0b05084a` | Az `elofordulas_be` import ki, `lapgen_terkep.py --ir`. |
+
+- **Elfogadási sor (a hash-mérce eltérése; döntés: DT-F241rd, a szerkesztő: „Igen, mindkettő”):** TEREMT-001 TUDOMANYOS 1111. sor (9. szakasz, ókori értelmezők, Jel 20:3): régi „Hippolütosz, `*Capita contra Gaium (Apologia)**` · görög · 3. sz.” → új „Hippolütosz, `*Capita contra Gaium (Apologia)*` · görög · 3. sz.”. A hash-őr B39 (`adat/visszhang_tanuk.tsv`) eltérése ugyanez.
+- **Talált hiba, az integrátorra vár:** a `eszkozok/visszhang/tanu_kinyer.py cl` újrafuttatása a sort a Chain Lineage-válasz alakjára írná vissza (`'mu': mu.replace('[BiblIndex] ', '')`, a csillaggal), a DT-F241rd-t némán visszacsinálva. A javítás a kinyerőé (a kör határán túl): javaslat, hogy az olvasói alakot a SPEC adhassa (mint a `tanu_nev`-et), vagy a `cl` álljon meg, ha a meglévő sor `mu`-ja eltér.
+- A körszámláló: [elteres_kor 1/2], újraellenőrzés függ: 2. ellenőrzés.
 
 ## Zárás
 
