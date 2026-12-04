@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-szo_eredet.py — a szó eredetének közös kiolvasója (F262, DT-F241za; Fable-válasz
+szo_eredet.py — a szó eredetének közös kiolvasója (F262, a szerkesztő 2026-12-04-i döntése; Fable-válasz
 1., 4., 5., 6. javaslat: naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md).
 
 Egy Strong-számhoz determinisztikusan, a `konkordancia/` tábláiból kiolvassa, mit mond
@@ -16,7 +16,7 @@ forrás nélkül, ítélet nélkül:
 
 A rokonság címkéje „közös gyök”, nem „egyezik”. A forrás hallgatása kiírva („… nem
 negatív lelet”). A családtag versszámmal áll (versek nélkül), a tulajdonnév jelölve,
-nem kiszűrve. A gyökcsalád NEM jelölt: nem megy az adat/jeloltek.tsv-be (DT-F241z).
+nem kiszűrve. A gyökcsalád NEM jelölt: nem megy az adat/jeloltek.tsv-be (a szerkesztő 2026-12-04-i döntése).
 
 A modul nem importálja a lekerdez.py-t (a lekerdez.py importálja őt). TSV-olvasás
 split('\\t')-tel, csv modul nélkül (CLAUDE.md „TSV-olvasás”).
