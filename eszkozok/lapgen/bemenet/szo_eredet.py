@@ -86,11 +86,11 @@ def norm_heber(szoveg):
 def zarojel_szuro(zarojel, sajat_lemma, cimszavak, megerosites=frozenset()):
     """A Thayer-/LSJ-fej zárójelének gépi szűrője. Az átengedett alakok listáját adja (a forrás írásmódjával), vagy
     None, ha a zárójel nem tiszta eredet-felsorolás. Szabály: (1) a zárójel kizárólag görög szavak felsorolása
-    (vessző, „and”, „or”), legfeljebb egy „from” előtaggal; (2) legfeljebb %d alak; (3) minden alak Strong-szótári
+    (vessző, „and”, „or”), legfeljebb egy „from” előtaggal; (2) legfeljebb 4 alak (`_MAX_ALAK`); (3) minden alak Strong-szótári
     címszó (a ragozott alak és a jegyzet kiesik); (4) egyik sem a szó saját alakja. `cimszavak`: a normalizált
     görög Strong-címszavak halmaza. Kivétel az (1) alól: ha a zárójel görög szavakkal kezdődik, és ezek (normalizálva)
     pontosan a Strong-származtatás szavai (`megerosites`), a Thayer/LSJ megerősíti a Strongot, és a kezdő szavak
-    állnak a lapon (a glossza nem; „ψύχω, to breathe, blow”).""" % _MAX_ALAK
+    állnak a lapon (a glossza nem; „ψύχω, to breathe, blow”)."""
     if not zarojel:
         return None
     m = _GOROG_LISTA.match(zarojel.strip())
@@ -148,6 +148,17 @@ def b79_szo_eredet(b, strong):
     return SzoEredet(strong, tuple(allitasok))
 
 
+def _hivatkozott_szavak(sor, strong):
+    """A Strong-sor hivatkozott szavai; a szótárban nem álló hivatkozás BemenetHiba (a részleges lista nem áll
+    teljesként, és a hiány nem lesz „nincs eredet” hallgatás)."""
+    if not sor:
+        return []
+    hivatkozasok = sor[0]['adat']['hivatkozasok']
+    if any(not szo for _kod, szo in hivatkozasok):
+        raise BemenetHiba('B42: %s Strong-származtatása a szótárban nem álló számra hivatkozik' % strong.kod)
+    return [szo for _kod, szo in hivatkozasok]
+
+
 def _forras(b, b_id, mezo, ertek, strong):
     return b.forrasszoveg(b_id, mezo, ertek, strong.kod)
 
@@ -156,7 +167,7 @@ def _heber(b, strong, e):
     ki = []
     # --- Strong: a „from H…” egy lépés ---
     sor = [s for s in _sorok(e, 'Strong', 'származtatás (from') if 'adat' in s]
-    szavak = [szo for _h, szo in sor[0]['adat']['hivatkozasok'] if szo] if sor else []
+    szavak = _hivatkozott_szavak(sor, strong)
     if szavak:   # a Strong-szám nem áll a lapon (olvasói kapu BELSO: a Strong-szám a szó mellett belső jelölés)
         ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,
                           frozenset(norm_heber(szo) for szo in szavak)))
@@ -180,7 +191,7 @@ def _gorog(b, strong, e, cimszavak):
     sajat = e['szo']
     sor = [s for s in _sorok(e, 'Strong', 'származtatás (G-számos') if 'adat' in s]
     strong_kulcsok = frozenset()
-    szavak = [szo for _g, szo in sor[0]['adat']['hivatkozasok'] if szo] if sor else []
+    szavak = _hivatkozott_szavak(sor, strong)
     if szavak:   # a Strong-szám nem áll a lapon (olvasói kapu BELSO)
         strong_kulcsok = frozenset(norm_gorog(szo) for szo in szavak)
         ki.append(Allitas(Forras.STRONG, _forras(b, B_STRONG, 'szarmaztatas', ', '.join(szavak), strong), None,

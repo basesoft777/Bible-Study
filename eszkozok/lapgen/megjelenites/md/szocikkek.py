@@ -397,8 +397,8 @@ def _eredet(iro, ny, eredet):
 
 
 def _nyelvi_hatter(iro, ny, szakasz, resz, keret):
-    """A 4.8 pont. Görögül (LSJ): a szócikkek nincsenek feldolgozva; rokon szavak szócikkel; vagy a szülőszócikk
-    jelzése (a forrás-javítás szerint).
+    """A 4.8 pont. Görögül: rokon szavak szócikkel; vagy a szülőszócikk jelzése (a forrás-javítás szerint; a régi
+    „az LSJ-szótár anyagát nem dolgozza fel” mondat és az új eredetsorok összhangja nyitott tartalmi kérdés, F263 jelentés).
     Héberül: a BDB-fej rövid alakja és a rokon nyelvi tábla. Mindkét nyelven a szó eredete forrásonként (F263)."""
     if resz.heber_hatter is not None:
         _heber_hatter(iro, ny, szakasz, resz.heber_hatter, keret)
