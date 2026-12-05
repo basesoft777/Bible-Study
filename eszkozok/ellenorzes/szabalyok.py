@@ -1451,6 +1451,9 @@ _E26_HELYORZO_DEF = {
 }
 _E26_DT_HIVATKOZAS = re.compile(r'(?<![A-Za-z0-9-])DT(\d+)(?![A-Za-z0-9])')
 _E26_N_HIVATKOZAS = re.compile(r'(?<![A-Za-z0-9-])N(\d{1,3})(?![A-Za-z0-9])')
+# Ervenytelen helyorzo-alak: betu utan szam (DT-F241z15) -- a szamkiosztas mintaja (`-F(\d+)([a-z]*)`) nem illeszkedik,
+# ezert a sor szamozatlanul maradt a main-en (2026-12-04). A brief belso naplojanak `DT-F51-2` alakja nem ilyen.
+_E26_ERVENYTELEN_HELYORZO = re.compile(r'(?<![A-Za-z0-9-])(?:DT|N|D)-F\d+[a-z]+\d[A-Za-z0-9]*(?![A-Za-z0-9-])')
 _E26_HUNK_FEJLEC = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@')
 _E26_KIZART_FAJL = {
     'adat/szamkiosztas_naplo.tsv',   # F244: a helyorzo -> vegleges parok tablaja (nem hivatkozas, nem definicio)
@@ -1802,6 +1805,10 @@ def e26_vegleges_szam_agon(base_ref, head_ref, commit_uzenet='', esemeny='', fo_
         if fajl is None or not sor.startswith('+') or sor.startswith('+++'):
             continue
         szoveg = sor[1:]
+        for m in _E26_ERVENYTELEN_HELYORZO.finditer(szoveg):
+            if ('H', m.group(0)) not in jelentett:
+                jelentett.add(('H', m.group(0)))
+                hiba(fajl, sorszam, 'érvénytelen helyőrző-alak: %s (betű után nem állhat szám; a számkiosztás nem ismeri fel).' % m.group(0))
         for m in _E26_DT_HIVATKOZAS.finditer(szoveg):
             if int(m.group(1)) > legnagyobb['DT'] and ('DT', m.group(0)) not in jelentett:
                 jelentett.add(('DT', m.group(0)))

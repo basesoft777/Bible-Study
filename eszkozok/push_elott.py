@@ -723,6 +723,25 @@ class Futas:
         return r.returncode, kimenet
 
 
+LAPGEN_VPS_UZENET = (
+    'push_elott: MEGÁLL: ez a diff a lapgen-tesztsort is futtatná (F251: 3–4 GB, egy mag, kb. 18 perc), a helyi gépen pedig a lapgen-futás\n'
+    'nem megy (két gép: `MUNKAMENET.md` „Két gép”). Futtasd a VPS-en: pushold az ágat, majd\n'
+    '  ssh biblialex-vps\n'
+    '  cd /home/biblialex/Bible-Study && git fetch origin && git checkout <ág> && git pull --ff-only\n'
+    '  ~/Bible-Study/.venv/bin/python eszkozok/push_elott.py\n'
+    'Ha szándékosan mégis helyben (az integrátor szavára): --helyi-lapgen.')
+
+
+def lapgen_helyben_megall(fajlok, args, os_nev=None):
+    """A lapgen-tesztsort futtató teljes vagy részleges kapu a helyi (Windows-) gépen nem indul, hanem a VPS-re utal (a szerkesztő,
+    2026-12-05); a gyors próba nem futtatja a tesztsort, a `--helyi-lapgen` felülírja. Igaz: meg kell állni."""
+    if (os.name if os_nev is None else os_nev) != 'nt' or getattr(args, 'helyi_lapgen', False) or args.gyors:
+        return False
+    if args.lepes and args.lepes not in 'F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)':
+        return False
+    return lapgen_teszt_kell(fajlok)
+
+
 def main():
     ap = argparse.ArgumentParser(description='F216: a CI bukó lépései helyben, push előtt.')
     ap.add_argument('--alap', default=None, help='a diff alapja (alap: git merge-base origin/main HEAD)')
@@ -732,6 +751,8 @@ def main():
                     help='F223: csak az érintett lépések futnak (l. a modul leírását); ismeretlen fájlnál a teljes kapu')
     ap.add_argument('--gyors', action='store_true',
                     help='munka közbeni gyors próba (l. a modul leírását); nem push előtti kapu')
+    ap.add_argument('--helyi-lapgen', action='store_true',
+                    help='a lapgen-tesztsort a helyi (Windows-) gépen is futtatja (alapból megáll, és a VPS-re utal)')
     ap.add_argument('--ci-egyezes', action='store_true', help='csak a lépéslista és a workflow egyezését ellenőrzi')
     args = ap.parse_args()
 
@@ -763,6 +784,9 @@ def sorban(args):
     rc_d, valt, _ = git('diff', '--name-only', alap, 'HEAD')
     # kizárólagos (gépenként egy ilyen), ha a kapu lefuttatja a lapgen-tesztsort (F251); a diff hibájánál az óvatosabb irány
     kizarolagos = True if rc_d != 0 else lapgen_teszt_kell([x for x in valt.splitlines() if x])
+    if rc_d == 0 and lapgen_helyben_megall([x for x in valt.splitlines() if x], args):
+        print(LAPGEN_VPS_UZENET)
+        return 3
     with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT, kizarolagos=kizarolagos):
         return kapu(args)
 
@@ -807,6 +831,9 @@ def kapu(args):
         except (OSError, subprocess.SubprocessError):
             pass
     print('push_elott: alap %s, fej %s, %d változott fájl, PR-cím: %s' % (alap[:8], fej[:8], len(fajlok), pr_cim or '(nincs)'))
+    if lapgen_helyben_megall(fajlok, args):
+        print(LAPGEN_VPS_UZENET)
+        return 3
     gyors_ut = None
     ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:

@@ -3,7 +3,7 @@
 """
 teszt_kontextus_figyelo.py -- a kontextus-kapu (eszkozok/kontextus_figyelo.py) küszöbei.
 
-Minden sessionben, az integrátorban is: 250 ezer figyelmeztet, 300 ezer a cserehatár, utána 50 ezrenként
+Minden sessionben, az integrátorban is: 250 ezernél nincs jelzés, 300 ezer a cserehatár (az első jelzés), utána 50 ezrenként
 (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”). Egy küszöbnél egyszer szól.
 
 Futtatás: python eszkozok/teszt_kontextus_figyelo.py
@@ -34,14 +34,14 @@ class KuszobTeszt(unittest.TestCase):
     def test_kuszobok(self):
         self.assertEqual(kf.kuszob_szint(200000), 0)
         self.assertEqual(kf.kuszob_szint(249999), 0)
-        self.assertEqual(kf.kuszob_szint(250000), 250000)
-        self.assertEqual(kf.kuszob_szint(299999), 250000)
+        self.assertEqual(kf.kuszob_szint(250000), 0)
+        self.assertEqual(kf.kuszob_szint(299999), 0)
         self.assertEqual(kf.kuszob_szint(300000), 300000)
         self.assertEqual(kf.kuszob_szint(360000), 350000)
 
     def test_hook_egyszer_szol(self):
         with tempfile.TemporaryDirectory() as d:
-            for tokenek, vart in ((200000, None), (260000, 'küszöb: 250 ezer'), (310000, '300 ezres cserehatár')):
+            for tokenek, vart in ((200000, None), (260000, None), (299000, None), (310000, '300 ezres cserehatár')):
                 sid = 'teszt-%d-%d' % (tokenek, os.getpid())
                 bemenet = {'transcript_path': atirat(d, tokenek), 'session_id': sid, 'cwd': d,
                            'hook_event_name': 'PostToolUse'}
