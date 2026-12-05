@@ -26,6 +26,7 @@ from lapgen.bemenet import olvasoi_indok as olvasoi_be
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.ertekek import AjanlasFajta, Dontes, Gyujtemeny
 from lapgen.szoveg import Igehely, MotivumId, Strong, SzovegHiba, prov
+from lapgen.szoveg import _nevelo as _sablon_nevelo
 
 _TSK_OSZLOPOK = ('Igehely', 'Kapcsolódó igehely', 'Votes')
 _MEGF_OSZLOPOK = ('igehely_karoli', 'igehely_kjv', 'igehely_mt', 'osztaly', 'forras')
@@ -409,7 +410,7 @@ def _nevelo(m):
         return m.group(0)
     elso = alap.lstrip('„"(')[:1].lower()
     if elso.isdigit():
-        az = elso in '15'   # egy, öt (az 1., az 5.)
+        az = _sablon_nevelo(alap) == 'az'   # a kiejtés szerint, mint a sablonnál: az 1., az 5., a 10., az 100.
     else:
         az = elso in _MAGANHANGZO
     return m.group(1) + ('z ' if az else ' ')

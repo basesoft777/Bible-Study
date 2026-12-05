@@ -22,6 +22,8 @@ REGI_CIMEK = {
     'Alkalmazás és tanítói egyezés': 'alkalmazas',   # a régi 6/b. (DT756: kivezetve)
     # a 218c 1. gyökere (sablon_dontes_v2) átírta a `cim.lxx` sort; a régi és a befagyasztott lapok a régi címet hordozzák
     'LXX-fordítói döntések': 'lxx',
+    # a 218c 1. gyökere és a F241.Z16 (DT-F241z16f) közötti `cim.lxx`: az addig generált lapok címe
+    'A görög Ószövetség fordításának szóválasztásai': 'lxx',
 }
 # Az alrészek sablonkulcsai, amelyeket a kapuk azonosítanak (az azonosító a kulcs `cim.` utáni része).
 ALRESZ_KULCSOK = ('cim.elofordulasok.szoveg',)

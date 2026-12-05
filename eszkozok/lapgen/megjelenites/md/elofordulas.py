@@ -206,6 +206,19 @@ def _ures_jeles(sor):
     return len(cella.tokenek) == 1 and not cella.tokenek[0].glosszak
 
 
+def _mas_oszlopban_vonal(sor):
+    """A sor a két jelentésoszlopon kívül is hordoz-e „—” jelet (`jel.nincs`: a Kulcsszó, a Funkció, a PaRDeS, a
+    Strong vagy a Bizonyosság cellájában; a `_kulcsszo` és a `_tabla_sor` ágai szerint). Ilyenkor a tábla alatti
+    mondat megnevezi az oszlopokat (`e2.ures_jel.oszlop`; code-review 2.)."""
+    if sor.szo_nelkul:
+        kulcsszo = sor.karoli_szo is None
+    else:
+        kulcsszo = sor.karoli_szo is None and not sor.alakok
+    return (kulcsszo or sor.funkcio_cimke is None or not sor.pardes_szintek
+            or (not sor.szo_nelkul and not sor.strongok)
+            or sor.megbizhatosag is None or sor.azonositas_modja is None)
+
+
 def _nev_vagy_jel(ny, tipus, kulcs):
     return ny.s('ertek.nev', n=ny.nev(tipus, kulcs)) if kulcs is not None else ny.s('jel.nincs')
 
@@ -421,7 +434,8 @@ def megjelenit(iro, modell, keret, forrasok):
         _tabla_sor(iro, ny, sor, szakasz, jegyzetszam)
     iro.ures()
     if any(_ures_jeles(sor) for sor in modell.sorok):   # a „—” jelentése egyszer, a tábla alatt (F241.Z16)
-        iro.sor(ny.s('e2.ures_jel'))
+        iro.sor(ny.s('e2.ures_jel.oszlop' if any(_mas_oszlopban_vonal(sor) for sor in modell.sorok)
+                     else 'e2.ures_jel'))
         iro.ures()
     if jegyzetek:
         for szam, mondat, eredetik in jegyzetek:

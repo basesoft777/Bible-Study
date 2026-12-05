@@ -238,7 +238,9 @@ class _Szamito:
         if not szavak:
             return tokenek, LxxSor(vers, None, heber, Gorog(GorogFajta.NINCS), Itelet.SZAMOZAS), ()
         lxx = self._lxx_hely(vers, szavak[0].lxx_hely)
-        egyezo = [w for w in szavak if w.strong is not None and w.strong in self.gorog]
+        # a kisbetűs lemma tulajdonnévi Strong-számon (O82, homográf) nem a motívum szava (code-review 4.)
+        egyezo = [w for w in szavak if w.strong is not None and w.strong in self.gorog
+                  and self._strong_lemmahoz(w.strong, w.lemma) is not None]
         if egyezo:
             # N196 (b), szerkesztői döntés: a több lemmás társítás részenként szűr
             sajat = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas
