@@ -4385,6 +4385,22 @@ E48_SORSZAMOS = re.compile(r'(?<!ez a )(?<!jelen )\b\d+\.\s*(?:gazda\s+)?átadó
 E48_ALTALANOS = re.compile(r'\b(?:az\s+)?(?:előző|korábbi|előbbi|legutóbbi|megelőző)\s+átadó\w*', re.IGNORECASE)
 E48_LISTAJEL = re.compile(r'^\s*(?:[-*]\s+|\d+\.\s+)')
 E48_TORTENET_JELOLO = '<!-- atado-tortenet -->'
+# Hatókör (az integrátor, 2026-12-05, DT920): csak az az átadó számít, amelynek első commitja a kapu bevezetése (2026-12-06 00:00, helyi
+# idő) utáni; a régi átadókat (és a ma futó ágak átadóit) a kapu visszamenőleg nem buktatja. A még nem commitolt fájl új.
+E48_KUSZOB = datetime.datetime(2026, 12, 6, 0, 0, 0)
+
+
+def _e48_elso_commit(root, rel):
+    """A fájl első (hozzáadó) commitjának ideje (datetime, helyi idő), vagy None, ha nincs commit (új fájl) vagy a git nem olvasható."""
+    try:
+        p = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%ct', '--', rel], cwd=root, capture_output=True,
+                           text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode != 0:
+        return None
+    ido = [int(x) for x in p.stdout.split() if x.isdigit()]
+    return datetime.datetime.fromtimestamp(min(ido)) if ido else None
 
 
 def e48_atado_onallo(fajlok=None, root=None):
@@ -4397,6 +4413,9 @@ def e48_atado_onallo(fajlok=None, root=None):
         if not E48_ATADO_FAJL.search(rel):
             continue
         sajat = rel.rsplit('/', 1)[-1].lower()
+        elso = _e48_elso_commit(root, rel)
+        if elso is not None and elso < E48_KUSZOB:
+            continue   # a kapu bevezetése előtti átadó
         try:
             with open(os.path.join(root, *rel.split('/')), encoding='utf-8') as f:
                 sorok = f.read().splitlines()

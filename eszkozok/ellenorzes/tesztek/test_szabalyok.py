@@ -3287,6 +3287,17 @@ class E48Teszt(unittest.TestCase):
         gy, rel = self._gyoker('F241_ATADO_8.md', 'a 6. átadó\n')
         self.assertEqual(SZ.e48_atado_onallo(['__TELJES__'], root=gy), [])
 
+    def test_hatokor_kuszob_elotti_atado_nem_bukik_utani_igen(self):
+        import datetime
+        from unittest import mock
+        szoveg = 'Irányadó: a 6. átadó.'+chr(10)
+        gy, rel = self._gyoker('F241_Z16_ATADO_9.md', szoveg)
+        with mock.patch.object(SZ, '_e48_elso_commit', return_value=datetime.datetime(2026, 12, 5, 23, 59)):
+            self.assertEqual(SZ.e48_atado_onallo([rel], root=gy), [])
+        with mock.patch.object(SZ, '_e48_elso_commit', return_value=datetime.datetime(2026, 12, 6, 0, 1)):
+            self.assertEqual(len(SZ.e48_atado_onallo([rel], root=gy)), 1)
+        self.assertIsNone(SZ._e48_elso_commit(gy, rel))   # nem git-repó: új fájlnak számít (ellenőrzött)
+
     def test_regisztralva(self):
         self.assertEqual(SZ.SZINT['E48'], 'HIBA')
         self.assertIn('E48', SZ.FAJLSZINTU_SZABALYOK)
