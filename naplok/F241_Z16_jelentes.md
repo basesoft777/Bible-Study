@@ -102,7 +102,7 @@ Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a
 - **#55, #60:** nem jelenik meg a lapon (holt sablonsor: a #55 a DBH-jelentés miatt, a #60 kulcsát a #107 felülírta).
 - **#66:** l. fent (javítva, nem jelentés-sor).
 
-**Talált hiba (a szerkesztőre/integrátorra vár, a (2)-be illik):** a „Strong-szám a szó helyett” nem egy, hanem **57 cella** a HAMART-001 3. szakaszában (a Károli-csoport blokksorai: „ezekben a versekben a H4893 szót fordítja”; `alakosztaly._B_STRONGOK`, N-F218i ismert eltérés). Egyet (H0006) a döntés szerint javítottam, a többi 56 a (2) táblaátírásába illik.
+**Talált hiba (a szerkesztőre/integrátorra vár, a (2)-be illik):** a „Strong-szám a szó helyett” nem egy, hanem **57 cella** a HAMART-001 3. szakaszában (a Károli-csoport blokksorai: „ezekben a versekben a H4893 szót fordítja”; `alakosztaly._B_STRONGOK`, az `alakosztaly` ismert eltérése). Egyet (H0006) a döntés szerint javítottam, a többi 56 a (2) táblaátírásába illik.
 
 **Adatlelet a (2) TSK-részéhez:** a HAMART-001 15 alatti szavazatú TSK-sorainak (kb. 90) vizsgálatba kerülését a lapgen semmilyen küszöbbel nem szűri, a döntésnapló sorai. Az ok a motívum régi kereszthivatkozás-naplójában áll (`archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md` 3/d és 4/b): a nyolc fő igehely mind a 141 TSK-sorát minősítették, küszöb nélkül, a Minőségi kapu Q2 előírása szerint („minden ÚJ igehelyre mutató kereszthivatkozás saját minősítő sort kap”). Az ISTENTISZT-001 „(7 találat)” alakú sorai nem szavazatszámok (`_TALALAT_RX`).
 
@@ -120,12 +120,12 @@ Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a
 **Kapu (BUKÁS, a javítással együtt, `IRANY.md` 1. szál):** `lapgen.munkaszo.szamkezdet_talalatok` a kész lap minden során (a `kapu` része, a generálás minden lapon futtatja). Mérés: a mondat (`.!?` határ; a pontosvessző utáni tagmondat nem mondat) első számjegye a `SABLON` tartományban. Nem mondat, technikai döntés (DT920): a cím (`#`) és a tábla sora (`|`; a cella nem mondat: „3 versben”); nem szám: a sorszám („2.”), a könyvrövidítés („1Móz”); a nyitó zárójel nem mondatkezdet. A szótári idézet (`IDEZET`) és a kézi próza nem mérődik. Első futás: 6 téves találat (HAMART-001 5, ISTENTISZT-001 1: a BDB-összefoglaló „5. – 7. (3 szakasz): …” zárójeles száma) → a zárójel kivétel, teszttel. Tesztek: `teszt_munkaszo.SzamKezdet` (5). A teljes lapot néző nyelvi kapu többi hibafajtája a DT1053 (B) lépése.
 
 **A push előtti 4 bukott lépés (a 7. átadó 8. pontja):**
-- **E26:** `DT-F241z16a…h` → `DT-F241zza…zzh` minden hivatkozással (30 fájl); `DT-F241z15c` → `DT1048` (a main számkiosztása szerint, ab7a6d5a: z15c → ze → DT1048). A `konkordancia/Karoli_versmegfeleltetes.tsv` átírása elavulttá tette a B19 pillanatképet (`adat/bdb_vers_jelentes.tsv` fejléc-hashe): azonos `--ts`-sel újragenerálva, csak a fejlécsor változott (3732c437).
+- **E26:** a betű után számot tartalmazó nyolc ági helyőrző → `DT-F241zza…zzh` minden hivatkozással (30 fájl); a Z15 hasonló alakú hivatkozása → `DT1048` (a main számkiosztása szerint, ab7a6d5a). A `konkordancia/Karoli_versmegfeleltetes.tsv` átírása elavulttá tette a B19 pillanatképet (`adat/bdb_vers_jelentes.tsv` fejléc-hashe): azonos `--ts`-sel újragenerálva, csak a fejlécsor változott (3732c437).
 - **E46:** `TERKEP.md` újragenerálva.
 - **`test_szabalyok.KimenetiCsereTilalomTeszt`:** a listán `ismetles.jeloles_nelkul` (a 6. gazda átnevezése) és `munkaszo._ep` (mérés, a lapot nem írja).
 - A többi: l. a „push előtt” sort lent.
 
-PUSH_ELOTT_HELYE
+**`push_elott` (02e975a5, a main 309cd46d beolvasztva):** E16: a PR címe `[ELLENŐRZŐ]` előtagot kap (az ág a `test_szabalyok.py`-t érinti). E26 (a jelentés két sora), E32 (`versmegf_javitas.py` literálja: helyőrző helyett „a Jób 41, a 4Móz 30 és a Hós 12 versszámozása”, a táblában ugyanígy; a B19 fejléc-hashe újra), K6 (a DT-F241zzf sorának „szerkesztői döntést” szava a szerkesztő idézete nélkül → „a szerkesztő döntését”): javítva. **Olvasó-tesztek (F232), nem ágiak:** `teszt_olvaso_javitocsomag.test_3b_thayer_fordites_nelkul_jelzes` és `teszt_tetelmerce.test_t22` (/szo/G0264: „Magyar fordítás nincs · az angol eredeti áll” nem látszik) a main 4e8cece0 worktree-jén is bukik (mérve); `teszt_sebesseg` (Zsolt 119: 363–371 ms > 300; /szo/H7451: 364–367 ms > 250) a gép terhelése alatt. Az ismert helyi bukások listájára (`adat/ismert_helyi_bukasok.tsv`) ok nélkül nem írtam: a 7. pontban.
 
 ## 7. Integrátori kérdések és jelzések
 1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap. **Az integrátor (2026-12-05, „a 6. gazdának”): egyelőre marad; a végleges alakról a mondatlista lapon való átolvasásakor dönt.** A végső generálás három lapja (23d4058c): `~/jegyzetek/218c/lapok/` (a VPS-en; `_TUDOMANYOS.md`, `_KIZARASOK.md`, `FORRAS.txt`).
@@ -136,6 +136,7 @@ PUSH_ELOTT_HELYE
 6. **Elavult elfogadási sorok** (`adat/visszaeses_elfogadas.tsv`, 4 sor): a main sorai, a beolvasztott main alaplapjához mérve már nem növekedést írnak le; nem töröltem (integrátori döntések), a sorok sorsa az integrátoré.
 7. **(8. gazda) A #75 átmeneti alakja:** a, b vagy c (6c); javaslat: (a), a (2) felváltja.
 8. **(8. gazda) 56 cella „Strong-szám a szó helyett”** a HAMART-001 3. szakaszában (6c): a (2) táblaátírásába?
+9. **(9. gazda) Az olvasó-tesztek main-en is bukó Thayer-tétele** (/szo/G0264, `test_3b_…`, `test_t22`) és a terheléses sebesség-teszt: felvegyem-e az `adat/ismert_helyi_bukasok.tsv`-be (ok: még nincs mérve), vagy a `push_elott` olvasó-lépése e nélkül marad HIBA a PR-on? A többi lépés 0 HIBA-ra javítva (6d).
 
 ## Code-review
 *scope=`/code-review high` az ág egészére (origin/main...f1c1e5a9) | forras=az 5. gazda sessionje | ts=2026-12-05*
