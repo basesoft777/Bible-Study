@@ -153,9 +153,28 @@ def _osz_bevezeto(ny, o, keret):
              p=ALPONT_FORRASOK, mag=o.mag_hely, elso=o.mag_elso, utolso=o.mag_utolso,
              e=keret.rend.sorszam(ELOFORDULASOK), m=len(o.sorok) - len(o.egyverses), t=o.teljes[0], v=o.teljes[1],
              l=o.teljes[2])
+    if len(o.sorok) == 1:   # egy kulcsszó: a többes számú keret helyett külön mondat (az integrátori átolvasás B része)
+        egy = {k: p[k] for k in ('konyv', 'd', 'p', 'mag', 'elso', 'utolso', 'e')}
+        if o.egyverses:
+            return ny.s('s9.osz.bevezeto.egy.egyverses', **egy)
+        return ny.s('s9.osz.bevezeto.egy', meres=_egy_meres(ny, o.teljes), **egy)
     if o.egyverses:
         return ny.s('s9.osz.bevezeto.egyverses', egyverses=tuple(_szo_nev(ny, s) for s in o.egyverses), **p)
     return ny.s('s9.osz.bevezeto', **p)
+
+
+_FORDITASOK = ('s9.osz.forditas.targum', 's9.osz.forditas.vulgata', 's9.osz.forditas.septuaginta')
+
+
+def _egy_meres(ny, teljes):
+    """Egy (több versben álló) kulcsszónál: melyik fordítás adja vissza minden versben ugyanazzal a szóval."""
+    igen = tuple(ny.s(k) for k, db in zip(_FORDITASOK, teljes) if db)
+    nem = tuple(ny.s(k) for k, db in zip(_FORDITASOK, teljes) if not db)
+    if not nem:
+        return ny.s('s9.osz.meres.mind')
+    if not igen:
+        return ny.s('s9.osz.meres.sem')
+    return ny.s('s9.osz.meres.resz', igen=igen, nem=nem)
 
 
 def _osz(iro, ny, o, keret):
@@ -221,6 +240,8 @@ def _usz(iro, ny, u):
         bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul', helyek=u.szo_nelkul, konyv=konyv, n=n, e=e)
     elif u.tematikus:
         bevezeto = ny.s('s9.usz.bevezeto.tematikus', helyek=u.tematikus, konyv=konyv, n=n, e=e)
+    elif n == 1:   # egy szócsalád: a „közül 1 esetében” keret helyett (az integrátori átolvasás B része)
+        bevezeto = ny.s('s9.usz.bevezeto.egy' if e else 's9.usz.bevezeto.egy.elter', konyv=konyv)
     else:
         bevezeto = ny.s('s9.usz.bevezeto', konyv=konyv, n=n, e=e)
     K.olvasoi_bekezdes(iro, bevezeto)
@@ -288,7 +309,9 @@ def _tanuk(iro, ny, tk):
     iro.ures()
     zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len({t.tanu for t in tk.sorok})) if tk.sorok else ny.s('s9.tanu.nincs')
     hagyomanyok = tuple(ny.nev('tanu_hagyomany', h) for h in konfig.TANU_HAGYOMANYOK)
-    K.olvasoi_bekezdes(iro, ny.s('s9.tanu.bevezeto', hagyomanyok=hagyomanyok, zaro=zaro))
+    # a bevezető a címmel egyezően nevezi meg a tanúk korát (az integrátori átolvasás #66)
+    K.olvasoi_bekezdes(iro, ny.s('s9.tanu.bevezeto.kozepkori' if tk.glossa else 's9.tanu.bevezeto',
+                                 hagyomanyok=hagyomanyok, zaro=zaro))
     if tk.sorok:
         iro.tabla_sor(tuple(ny.s(k) for k in _TANU_FEJLEC))
         iro.tabla_elvalaszto(len(_TANU_FEJLEC))

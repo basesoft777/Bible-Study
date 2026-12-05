@@ -411,10 +411,10 @@ LXX_KONYVTAR = 'konkordancia/LXX_OS'
 LXX_DONTES_TSV = 'adat/lxx_dontesek.tsv'
 LXX_MINUSZ = 'lxx_minusz'
 # Az 5. szakasz összegsora (O89, a Z16 óta): „*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög
-# megfelelő nélküli eset.*”, utána a függőben maradt és a számozás miatt nem párosított eset külön mondatban; a nullás
-# tag elmarad (a hiányzó tag 0). A tagok neve a sablontábla `s5.osszesites.eset.*` soraiból jön (`_lxx_tagok`).
-_OSSZESITES_RX = re.compile(r'\*Összesen: ([^*\n]+?) eset\.')
-_OSSZ_ELEM_RX = re.compile(r'(\d+) ([^,]+?)(?:, | és |$)')
+# megfelelő nélküli eset, továbbá 20 eset, ahol a görög szó …*”, utána a függőben maradt és a számozás miatt nem
+# párosított eset egy vagy két mondatban; a nullás tag elmarad (a hiányzó tag 0). A tagokat a sablontábla
+# `s5.osszesites.eset.*` sorai szerint tagonként keresi (a tag szövegében vessző is lehet, az integrátori átolvasás #90).
+_OSSZESITES_RX = re.compile(r'\*Összesen: ([^*\n]+?\.)')
 _MEGALLAPITOTT_RX = re.compile(r'Ezek (\d+) ószövetségi versében')
 SABLON_TSV = 'adat/lapgen_sablonok.tsv'
 # a számláló neve → a sablon kulcsa (az esetfajta; a régi „Összesítés: egyező=…” alak nevei a jelentésben maradnak)
@@ -465,22 +465,38 @@ def _dontesi_ut_tabla(gyoker, szoveg):
     return ertek
 
 
+def _sablon_minta(gyoker, kulcs, **nevek):
+    """Egy sablonmondat regex-mintája: a megnevezett paraméterek helyén számcsoport (a nevük szerint)."""
+    minta = re.escape(_sablon(gyoker, kulcs))
+    for nev in nevek:
+        minta = minta.replace(re.escape('{%s}' % nev), r'(?P<%s>\d+)' % nev)
+    return minta
+
+
 def _lxx_osszesites(gyoker, szoveg):
-    """Az 5. szakasz összegsorának számai ({név: szám}, a hiányzó tag 0); None, ha a sor nem áll a lapon."""
+    """Az 5. szakasz összegsorának számai ({név: szám}, a hiányzó tag 0); None, ha a sor nem áll a lapon.
+    Ismeretlen tag (szám, amelyet egyik tag sem fed) ValueError."""
     m = _OSSZESITES_RX.search(szoveg)
     if not m:
         return None
-    nevek = {_sablon(gyoker, kulcs).replace('{n} ', '', 1): nev for nev, kulcs in _LXX_TAG}
+    sor = m.group(1)
     ertek = {nev: 0 for nev, _k in _LXX_TAG + _LXX_KULON}
-    for db, tag in _OSSZ_ELEM_RX.findall(m.group(1)):
-        if tag not in nevek:
-            raise ValueError('5.: ismeretlen tag az összegsorban: %r' % tag)
-        ertek[nevek[tag]] = int(db)
-    for nev, kulcs in _LXX_KULON:
-        minta = re.escape(_sablon(gyoker, kulcs)).replace(re.escape('{n}'), r'(\d+)')
-        m2 = re.search(minta, szoveg)
+    fedett = 0
+    for nev, kulcs in _LXX_TAG:
+        m2 = re.search(r'(?<![\d\w])' + _sablon_minta(gyoker, kulcs, n=1), sor)
         if m2:
-            ertek[nev] = int(m2.group(1))
+            ertek[nev] = int(m2.group('n'))
+            fedett += 1
+    if fedett != len(re.findall(r'\d+', sor)):
+        raise ValueError('5.: ismeretlen tag az összegsorban: %r' % sor)
+    egyutt = re.search(_sablon_minta(gyoker, 's5.osszesites.fuggoben_szamozas', f=1, s=1), szoveg)
+    if egyutt:
+        ertek['függőben'], ertek['számozás miatt'] = int(egyutt.group('f')), int(egyutt.group('s'))
+        return ertek
+    for nev, kulcs in _LXX_KULON:
+        m3 = re.search(_sablon_minta(gyoker, kulcs, n=1), szoveg)
+        if m3:
+            ertek[nev] = int(m3.group('n'))
     return ertek
 
 

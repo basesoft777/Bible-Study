@@ -437,10 +437,25 @@ class SzamlaloMondatok(unittest.TestCase):
     def test_az_osszegsor_tagjai(self):
         import kozos
         szoveg = ('*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset. '
-                  '3 esetben a megfelelő nincs megállapítva.*')
+                  'A megfelelő 3 esetben nincs megállapítva.*')
         ertek = R._lxx_osszesites(kozos.GYOKER, szoveg)
         self.assertEqual(ertek, {'egyező': 13, 'ugyanaz a szócsalád': 2, 'eltérő': 0, 'pár nélkül': 0,
                                  'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0})
+
+    def test_a_par_nelkuli_tag_vesszovel_es_az_osszevont_mondat(self):
+        """#90/#92/#93: a pár nélküli tag a keret végén (vesszővel), a két külön eset egy mondatban."""
+        import kozos
+        szoveg = ('*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög '
+                  'szó a motívum újszövetségi helyein nem fordul elő. A megfelelő 13 esetben nincs megállapítva, 1 '
+                  'esetben pedig a versszámozás eltérése miatt nincs párosítás.*')
+        self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
+                         {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 20, 'LXX-minusz': 0,
+                          'függőben': 13, 'számozás miatt': 1})
+        csak = ('*Összesen: 2 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő. A versszámozás '
+                'eltérése miatt 4 esetben nincs párosítás.*')
+        self.assertEqual(R._lxx_osszesites(kozos.GYOKER, csak),
+                         {'egyező': 0, 'ugyanaz a szócsalád': 0, 'eltérő': 0, 'pár nélkül': 2, 'LXX-minusz': 0,
+                          'függőben': 0, 'számozás miatt': 4})
 
     def test_ismeretlen_tag_megall(self):
         import kozos

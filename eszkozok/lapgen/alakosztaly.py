@@ -62,13 +62,13 @@ _CIMKE_RX = re.compile(r' — [\u0590-\u05FF\u0370-\u03FF\u1F00-\u1FFF]')
 
 # Az ismert eltérések (DT-F218f (4)): (csoport, Strong-szám, a szövegrész, amelyben áll, legfeljebb ennyi előfordulás egy
 # lapon). A javításuk az N-F218i. A: a TSK-kizárás indoklása (16 cella, a mintalapon 29 látható sor); B: a Károli-
-# csoport blokk-sorai (57 cella, soronként 1); D: egy kapcsolat-indoklás (1 sor, 2 szám); N235: a két csoportos
+# csoport blokk-sorai (57 cella, soronként 1; a H0006 a Z16-ban javult: B76 olvasói alak, a 2Móz 10:7); D: egy kapcsolat-indoklás (1 sor, 2 szám); N235: a két csoportos
 # indoklás („blokk-kizárás (a H7451 és a H7043 blokkjának mintájára)”, 2 cella, 2 sor): javul a 218c-ben (N235;
 # DT-F218e (2) (b): a kiadott lap és a bájt-referencia a szerkesztő nézése előtt nem mozdul).
 _B_STRONGOK = (
     'G0173', 'G0174', 'G0331', 'G0332', 'G0685', 'G0862', 'G0942', 'G0971',
     'G2647', 'G2653', 'G2692', 'G3639', 'G4485', 'G4647', 'G4938', 'G5146',
-    'H0006', 'H0329', 'H0423', 'H2254', 'H2255', 'H2312', 'H2336', 'H2554',
+    'H0329', 'H0423', 'H2254', 'H2255', 'H2312', 'H2336', 'H2554',
     'H2723', 'H2738', 'H3238', 'H3905', 'H4072', 'H4288', 'H4384', 'H4835',
     'H4893', 'H5285', 'H5518', 'H5544', 'H5636', 'H6217', 'H6231', 'H6234',
     'H6530', 'H6563', 'H6796', 'H6895', 'H7045', 'H7057', 'H7612', 'H7621',

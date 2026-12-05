@@ -127,19 +127,32 @@ def megjelenit(iro, modell, keret, forrasok):
     K.blokk_zar(iro, keret, AZONOSITO)
 
 
-# az összegsor esetfajtái: a nullás fajta nem kerül a mondatba (F241.Z16, O89)
-_OSSZ_ESET = (Itelet.EGYEZO, Itelet.SZOCSALAD, Itelet.ELTERO, Itelet.NINCS_PAR, Itelet.MINUSZ)
+# az összegsor esetfajtái: a nullás fajta nem kerül a mondatba (F241.Z16, O89); a pár nélküli eset vesszős
+# tagja a keret végére kerül („…eset, továbbá n eset, ahol…”, az integrátori átolvasás #90)
+_OSSZ_ESET = (Itelet.EGYEZO, Itelet.SZOCSALAD, Itelet.ELTERO, Itelet.MINUSZ)
 _OSSZ_KULON = (Itelet.FUGGOBEN, Itelet.SZAMOZAS)
 
 
 def osszesites(ny, sz):
-    """Az 5. szakasz összegsorának mondatai: az esetfajták a nem nullás számokkal, a függőben maradt és a
-    számozás miatt nem párosítható eset külön mondatban, ha van."""
+    """Az 5. szakasz összegsorának mondatai: az esetfajták a nem nullás számokkal (a pár nélküli eset a keret
+    végén), a függőben maradt és a számozás miatt nem párosítható eset külön mondatban (mindkettő: egy mondat),
+    ha van; mondat nem kezdődik számjeggyel (#92/#93)."""
     elemek = tuple(ny.s(ny.kulcs('s5.osszesites.eset', it.value), n=getattr(sz, it.value))
                    for it in _OSSZ_ESET if getattr(sz, it.value))
-    mondatok = [ny.s('s5.osszesites.esetek', elemek=elemek)] if elemek else []
-    mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
-                 for it in _OSSZ_KULON if getattr(sz, it.value)]
+    par = ny.s('s5.osszesites.eset.nincs_par', n=sz.nincs_par) if sz.nincs_par else None
+    if elemek and par:
+        mondatok = [ny.s('s5.osszesites.esetek.tovabba', elemek=elemek, tovabba=par)]
+    elif elemek:
+        mondatok = [ny.s('s5.osszesites.esetek', elemek=elemek)]
+    elif par:
+        mondatok = [ny.s('s5.osszesites.esetek.csak', elem=par)]
+    else:
+        mondatok = []
+    if sz.fuggoben and sz.szamozas:
+        mondatok.append(ny.s('s5.osszesites.fuggoben_szamozas', f=sz.fuggoben, s=sz.szamozas))
+    else:
+        mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
+                     for it in _OSSZ_KULON if getattr(sz, it.value)]
     return tuple(mondatok)
 
 
