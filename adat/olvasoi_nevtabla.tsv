@@ -30,8 +30,8 @@ cimke_cella	BDB|H0127|BDB109|-/4/-	A föld látható felszíne, a föld színe	a
 halo	strong	A szavak minden előfordulása	TELJESSEG_HALO_NEV
 halo	karoli	A magyar szavak	TELJESSEG_HALO_NEV
 halo	szotar	A szótárak idézőhelyei	TELJESSEG_HALO_NEV
-halo_leiras	strong	A lánc héber és görög szavai a teljes Ó- és Újszövetségben	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
-halo_leiras	karoli	A lánc szavainak magyar megfelelői a teljes Károli-fordításban	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
+halo_leiras	strong	A motívum héber és görög szavai a teljes Ó- és Újszövetségben	uj
+halo_leiras	karoli	A motívum szavainak magyar megfelelői a teljes Károli-fordításban	uj
 halo_leiras	szotar	ahol a héber és a görög szótár ezeknél a szavaknál egy verset idéz	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
 szotari_pont	1	Alapjelentés	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
 szotari_pont	2	Részletes szócikk	uj
@@ -297,8 +297,8 @@ ok_cella	a Károli mélység-szava más szót fordít	A Károli mélység-szava 
 ok_cella	a Septuaginta többlete, a héberben nincs tehóm	A Septuaginta többlete, a héberben nincs tehóm	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban, a Minősítés és a 3. szakasz táblájának „Indok” cellájában; a lapon így áll (a régi lap nagybetűsítése); DT869: a cella értéke az adatban a végleges alak
 ok_cella	a szótár hivatkozása hibás, a versben a szó nem áll	A szótár hivatkozása hibás, a versben a szó nem áll	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban, a Minősítés és a 3. szakasz táblájának „Indok” cellájában; a lapon így áll (a régi lap nagybetűsítése); DT869: a cella értéke az adatban a végleges alak
 ok_leiras_cella	csak tematikus párhuzam, lexikai kapcsolat nélkül	A kapcsolat tartalmi, a szó nem közös	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
-ok_leiras_cella	a Károli mélység-szava más szót fordít	A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος szót fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást	uj
-ok_leiras_cella	a Septuaginta többlete, a héberben nincs tehóm	A görög fordítás az ἄβυσσος szót használja, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber	uj
+ok_leiras_cella	a Károli mélység-szava más szót fordít	A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος-t fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást	uj
+ok_leiras_cella	a Septuaginta többlete, a héberben nincs tehóm	A görög fordítás ἄβυσσος-t ír, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber	uj
 ok_leiras_cella	a szótár hivatkozása hibás, a versben a szó nem áll	A szótár valójában egy másik könyv azonos számú versét idézi (a hivatkozásból a könyv neve kimaradt); ebben a versben a motívum szava nem áll	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
 forras	B22	a BDB-szótár teljes szövege	OLVASOI_FORRASNEV
 forras	B20	a Thayer-szótár szakaszai	OLVASOI_FORRASNEV

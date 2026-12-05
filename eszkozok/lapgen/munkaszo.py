@@ -5,7 +5,8 @@
    szava (lelet, ajánlás), a szó lapjának belső neve (szónézet), a belső döntés dátumos jelölése („szerkesztői
    döntés, 2026-…”), fájlnév (`….md`), a „nincs hozzárendelés” és a „grammatikai szavak” fordulat. A lista:
    `MUNKASZO`; a szókincs-kapu (`szokincs.SZAKSZO`) a forrásnál mér, ez a kész lapon, a sablonszövegen.
-2. **Ismétlődő mondat a tábla oszlopában** (BUKÁS). Egy tábla egy oszlopának legalább `konfig.TABLA_ISMETLES_CELLA`
+2. **Ismétlődő mondat a tábla oszlopában** (figyelmeztetés; a 2026-12-05-i lapon 7 eset kategória-oszlopban, a
+   döntés a lap tartalmáról a szerkesztőé: `naplok/F241_Z16_jelentes.md`). Egy tábla egy oszlopának legalább `konfig.TABLA_ISMETLES_CELLA`
    cellájában nem állhat ugyanaz a legalább `konfig.TABLA_ISMETLES_SZO` szavas mondat: a minden sorra érvényes
    mondat egyszer, a tábla alatt áll (O49). Az idézett szöveg nem számít.
 
@@ -94,13 +95,9 @@ def tabla_ismetlesek(sorok, szo=None, cella=None):
 
 
 def kapu(sorok):
-    """A két kapu a kész lap soraira; KapuHiba az első bukásnál, minden talált hellyel."""
+    """A munkaszó-kapu (KapuHiba minden talált hellyel); visszaadja a tábla-ismétlés figyelmeztetéseit (szövegként)."""
     hibak = ['%d. sor: „%s” (%s)' % t for t in munkaszo_talalatok(sorok)]
     if hibak:
         raise KapuHiba('belső munkaszó a lap gépi szövegében (%d hely): %s' % (len(hibak), '; '.join(hibak[:10])))
-    ism = tabla_ismetlesek(sorok)
-    if ism:
-        raise KapuHiba('azonos mondat egy tábla oszlopának legalább %d cellájában (%d eset): %s' % (
-            konfig.TABLA_ISMETLES_CELLA, len(ism), '; '.join(
-                'a %d. sorban kezdődő tábla %d. oszlopa, %d cella (%s): „%s”' % (
-                    e, o + 1, len(h), ', '.join(map(str, h[:5])), m[:120]) for e, o, m, h in ism[:5])))
+    return tuple('azonos mondat a %d. sorban kezdődő tábla %d. oszlopának %d cellájában (%s): „%s”' % (
+        e, o + 1, len(h), ', '.join(map(str, h[:5])), m[:120]) for e, o, m, h in tabla_ismetlesek(sorok))

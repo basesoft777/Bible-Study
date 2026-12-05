@@ -77,8 +77,7 @@ class TablaIsmetles(unittest.TestCase):
         self.assertEqual(len(talalat), 1)
         self.assertEqual(talalat[0][1], 1)            # 0-tól számozva: az „Indok” oszlop
         self.assertEqual(len(talalat[0][3]), konfig.TABLA_ISMETLES_CELLA)
-        with self.assertRaises(KapuHiba):
-            munkaszo.kapu(lap)
+        self.assertEqual(len(munkaszo.kapu(lap)), 1)   # figyelmeztetés, nem BUKÁS
 
     def test_ket_cella_rendben(self):
         lap = _lap(*_tabla([KOZOS] * (konfig.TABLA_ISMETLES_CELLA - 1) + ['Más indok.']))

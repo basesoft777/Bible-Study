@@ -1081,4 +1081,4 @@ s5.osszesites.eset.nincs_par	{n} újszövetségi pár nélküli	n:szam	5	uj	var
 s5.osszesites.eset.minusz	{n} görög megfelelő nélküli	n:szam	5	uj	var
 s5.osszesites.fuggoben	{n} esetben a megfelelő nincs megállapítva.	n:szam	5	uj	var
 s5.osszesites.szamozas	{n} esetben a versszámozás miatt nincs párosítás.	n:szam	5	uj	var
-s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:lathato	4.2	uj	var
+s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:nev(bdb_szakszo)	4.2	uj	var

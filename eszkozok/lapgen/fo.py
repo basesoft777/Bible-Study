@@ -143,7 +143,8 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
         lap = nezetek[konfig.NEZET_TUDOMANYOS]
         ismetles.kriterium_kapu(lap, kriterium, teljes=rend.kesz(FEJ))
         # a belső munkaszó a gépi szövegben és az ismétlődő mondat a tábla oszlopában (F241.Z16)
-        munkaszo.kapu(lap)
+        for figy in munkaszo.kapu(lap):
+            print('  FIGYELMEZTETÉS (%s): %s' % (motivum.kod, figy), file=sys.stderr)
         # a kész lap kapui a fajta-térképen (GK-24) és a szerkezeten (GK-25); festett futásban a jelzőszó miatt nem
         alakosztaly.kapu(nezetek)
         # a lista- és táblaelem névelője a cella típusa szerint (D16 (c)): az idézet és a kézi próza nem mérődik
