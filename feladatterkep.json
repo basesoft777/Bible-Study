@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-05",
-   "commit": "7812ef4b"
+   "commit": "e91ff5df"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -87,7 +87,7 @@
   {
    "kulcs": "dt",
    "cimke": "Nyitott döntés",
-   "db": 29
+   "db": 28
   }
  ],
  "sor": [],
@@ -1480,16 +1480,6 @@
      "🟡"
     ],
     "sor": 971
-   },
-   {
-    "id": "DT1045",
-    "feladat": "A szó eredete a lapon: a Thayer/LSJ-zárójel gépi szűrője és a hallgatás négy oka (2026-12-04)",
-    "kerdes": "A DT1040 (b) a Thayer- és az LSJ-fej zárójel-kinyerését zajosnak mérte (F262 jelentés: LSJ kb. 1/3, Thayer 4–5/40 hamis); a lapra csak gépi szűrővel és teszttel kerülhet, ahol a szűrő nem tiszta, hallgatás áll.",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 977
    }
   ],
   "alkalmazasra_var": [
@@ -8342,6 +8332,6 @@
     "fejlec_oszlopszam": 8
    }
   ],
-  "kesz_db": 284
+  "kesz_db": 286
  }
 }
