@@ -175,7 +175,7 @@ def szamit(korny):
     def peldak(kulcs):
         ki = []
         # a példák kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé, nem a lapé
-        for hely in sorted(csoport_peldak[kulcs], key=konyvek.rendezo_kulcs)[:konfig.CSOPORT_PELDA_DB]:
+        for hely in sorted(csoport_peldak[kulcs], key=konyvek.kanoni_kulcs)[:konfig.CSOPORT_PELDA_DB]:
             szoveg = karoli.szoveg(hely)
             if szoveg is not None:
                 ki.append(Pelda(hely, idezet(html_ben(szoveg))))

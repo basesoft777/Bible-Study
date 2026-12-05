@@ -218,7 +218,7 @@ def szamit(korny):
 
     # a táblák sorai és az okok példái kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé
     konyvek = b63_konyvek(b)
-    kanoni = sorted(sorok_be, key=lambda s: konyvek.rendezo_kulcs(s.igehely))
+    kanoni = sorted(sorok_be, key=lambda s: konyvek.kanoni_kulcs(s.igehely))
     # az okok táblája: a vizsgálat modelljének okai versszám szerint, egyenlőségnél a címke szerint
     peldak = {}
     for s in kanoni:

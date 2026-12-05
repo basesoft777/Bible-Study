@@ -293,7 +293,7 @@ def vizsgalt_sorok(b, motivum):
         v.lapra = (lapra + (igehely_kod,)) if lapra else None
         # az összesítő sornál is (Z13, O53): ott az ok különben a cellában kétszer állt
         v.ok_ismetles = bool(ok is not None and indok and (kh.cimke_ismetles(ok.cimke.ertek, lathato)
-                                                           or cimke_tartalom_ismetles(ok.cimke.ertek, lathato)))
+                                                           or kh.cimke_tartalom_ismetles(ok.cimke.ertek, lathato)))
         nyom = nyom_lapra(sor[idx['dontes_ref']])
         lj = 'forrás: `%s`' % forras
         if sep:
@@ -316,19 +316,6 @@ def _zaro_mondat(szoveg):
     if len(darabok) < 2:
         return szoveg, None
     return szoveg.rstrip()[:len(szoveg.rstrip()) - len(darabok[-1])].rstrip(), darabok[-1]
-
-
-_CIMKE_SZO_RX = re.compile(r'\w{5,}')
-
-
-def cimke_tartalom_ismetles(cimke, szoveg):
-    """Igaz, ha az indoklás bárhol kimondja a címke első tagmondatának tartalmas szavait (legalább kettőt, mind):
-    ilyenkor a cellában a címke nem rakódik az indoklásra (F241.Z16, O57: „Csak tematikus párhuzam, …: … tematikus,
-    nem lexikai párhuzam”). A 3. szakasz cellájának szabálya; a 6. szakaszé a `kh.cimke_ismetles` marad."""
-    elso = (cimke or '').split(',')[0].lower()
-    szavak = _CIMKE_SZO_RX.findall(elso)
-    tobbi = (szoveg or '').lower()
-    return len(szavak) >= 2 and all(w in tobbi for w in szavak)
 
 
 def kozos_zaro(b, sorok, min_sor, min_szo):

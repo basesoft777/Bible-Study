@@ -2,7 +2,7 @@
 
 *Generált: `python naplok/F241_Z16_mondatok_md.py` a `naplok/F241_Z16_mondatok.tsv`-ből (a csere-eszköz, `naplok/F241_Z16_csere.py` írja). A „régi” a main 4592d666 szövege; az új mondat (`dontes=var`) az integrátor átolvasására vár, a módosított (`dontes=modositas`) a régi helyén áll.*
 
-109 mondat: 30 új, 79 módosított.
+110 mondat: 30 új, 80 módosított.
 
 | # | tétel | hol látszik | tábla · kulcs | régi | új | döntés |
 |---|---|---|---|---|---|---|
@@ -115,3 +115,4 @@
 | 107 | Kapu | 3. Kizárt helyek, „A jelölés forrása” | sablon · `k3.forras.honnan.tsk` | (új kulcs) | {n} a Treasury of Scripture Knowledge kereszthivatkozásaiból | var |
 | 108 | Kapu | 1.2 A keresés forrásai, a teljes keresés sora | nev · `halo_leiras\|strong` | A lánc héber és görög szavai a teljes Ó- és Újszövetségben | A motívum héber és görög szavai a teljes Ó- és Újszövetségben | modositas |
 | 109 | Kapu | 1.2 A keresés forrásai, a teljes keresés sora | nev · `halo_leiras\|karoli` | A lánc szavainak magyar megfelelői a teljes Károli-fordításban | A motívum szavainak magyar megfelelői a teljes Károli-fordításban | modositas |
+| 110 | Kapu | 1.4 A döntési út, a kereszthivatkozások alapján vizsgált esetek bontása | nev · `vizsgalt_csoport\|tsk` | TSK-ajánlás | TSK-kereszthivatkozás | modositas |

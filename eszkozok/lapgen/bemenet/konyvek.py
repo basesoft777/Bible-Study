@@ -63,6 +63,13 @@ class Konyvek:
         """Kánoni rendezőkulcs: (könyv sorszáma, fejezet, vers); tartománynál a kezdőpont."""
         return (self.sorszam(igehely.konyv), igehely.fejezet, igehely.vers)
 
+    def kanoni_kulcs(self, igehely):
+        """A példák és táblasorok kánoni rendezőkulcsa (F241.Z16, O52): a könyvtáblán kívüli könyv (pl. Sir, a
+        deuterokanonikus Sirák) helye a sor végén, a stabil rendezésben eredeti sorrendjében."""
+        if not self.ismert(igehely.konyv):
+            return (1, 0, 0, 0)
+        return (0,) + self.rendezo_kulcs(igehely)
+
     def step_ismert(self, step):
         """Igaz, ha a STEPBible-rövidítés a táblában áll."""
         return step in self._step_rov

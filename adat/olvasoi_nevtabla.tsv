@@ -231,7 +231,7 @@ kolofon_szotar	konkordancia/LXX_OS/*.tsv	Septuaginta szövege	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/LSJ_teljes.tsv	LSJ-szótár	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/Thayer_teljes.tsv	Thayer-szótár	OLVASOI_FORRASNEV
 irod_kulso	macula_heber	MACULA héber nyelvi adatkészlet (Biblica)	OLVASOI_FORRASNEV
-vizsgalt_csoport	tsk	TSK-ajánlás	szerep_kizart.CSOPORTOK
+vizsgalt_csoport	tsk	TSK-kereszthivatkozás	uj
 vizsgalt_csoport	karoli	Károli-kereszthivatkozás	szerep_kizart.CSOPORTOK
 vizsgalt_csoport	kereses	A szavak keresése	szerep_kizart.CSOPORTOK (a lap cseréje: „Gépi keresés” → „A szavak keresése”)
 vizsgalt_csoport	szerkesztoi	Szerkesztői felvetés	szerep_kizart.CSOPORTOK (a lap cseréje: „Kutatói felvetés” → „Szerkesztői felvetés”)

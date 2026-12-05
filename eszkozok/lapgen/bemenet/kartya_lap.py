@@ -157,11 +157,11 @@ class Kornyezet:
     def _szotari_alak(self, versek, versmegf):
         """{a vers a szótár szövegében (a héber számozás szerint): a motívum Károli-verse} (F241.Z16, O66). A BDB a
         maszoréta számozással idéz; ahol a versmegfeleltető tábla (B34) más héber verset ad, az a kereső alak; ahol
-        nem ad (azonos számozás, nincs sor, bizonytalan megfelelés), a Károli-szám, mint eddig."""
+        nem ad (azonos számozás, nincs sor, bizonytalan megfelelés, a könyvtáblán kívüli könyv), a Károli-szám, mint eddig."""
         ki = {}
         for v in versek:
             mt = None
-            if versmegf is not None:
+            if versmegf is not None and self.konyvek.ismert(v.rsplit(' ', 1)[0]):   # a könyvtáblán kívüli (pl. Sir)
                 mt, _ok = versmegf.mt_vers(self.igehely(v))
             ki.setdefault(mt.kod if mt is not None else v, v)
         return ki

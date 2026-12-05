@@ -281,6 +281,19 @@ class ProvSor:
                             (', ' + datum.group(0)) if datum else '')
 
 
+_CIMKE_SZO_RX = re.compile(r'\w{5,}')
+
+
+def cimke_tartalom_ismetles(cimke, szoveg):
+    """Igaz, ha az indoklás bárhol kimondja a címke első tagmondatának tartalmas szavait (legalább kettőt, mind):
+    ilyenkor a cellában a címke nem rakódik az indoklásra (F241.Z16, O57: „Csak tematikus párhuzam, …: … tematikus,
+    nem lexikai párhuzam”). A 3. és a 6. szakasz (Minősítés) cellájának szabálya, a `cimke_ismetles` mellett."""
+    elso = (cimke or '').split(',')[0].lower()
+    szavak = _CIMKE_SZO_RX.findall(elso)
+    tobbi = (szoveg or '').lower()
+    return len(szavak) >= 2 and all(w in tobbi for w in szavak)
+
+
 def cimke_ismetles(cimke, szoveg):
     """Igaz, ha az indoklás eleje (az első nyolc szó) a címke tartalmas szavait ismétli (a régi
     `szerep_kizart.cimke_ismetles`): ilyenkor a cellában csak az indoklás áll. A négy szónál rövidebb szöveg nem
@@ -473,6 +486,7 @@ def kereszthiv_jeloltek(b, motivum):
         ok = okok.besorol(b.belso('B04', 'indoklas', indok_fo)) if dontes is Dontes.ELUTASITVA else None
         ki.append(KhJelolt(
             igehely=igehely, dontes=dontes, ajanlas=_ajanlas(fo, konyvek, forras), indok=indok, ok=ok,
-            ok_ismetles=bool(ok is not None and indok and cimke_ismetles(ok.cimke.ertek, lathato)),
+            ok_ismetles=bool(ok is not None and indok and (cimke_ismetles(ok.cimke.ertek, lathato)
+                                                          or cimke_tartalom_ismetles(ok.cimke.ertek, lathato))),
             prov=ProvSor(p.group('scope'), p.group('forras'), p.group('ts')) if p else None))
     return tuple(ki)
