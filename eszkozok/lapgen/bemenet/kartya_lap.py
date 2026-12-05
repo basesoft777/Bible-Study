@@ -152,7 +152,14 @@ class Kornyezet:
 
     def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None):
         self.g, self.b, self.karoli, self.konyvek, self.forditasok = g, b, karoli, konyvek, forditasok
+        motivum_versek = list(motivum_versek)   # egyszer bejárható is lehet: két kereső épül belőle
         self.motivum_versek = self._szotari_alak(motivum_versek, versmegf)
+        # a Thayer (görög szótár) a Károli/angol számozással idéz: ott a kereső a Károli-vers (F241.Z16, O66)
+        self.motivum_versek_karoli = {v: v for v in motivum_versek}
+
+    def versek(self, szotar):
+        """A kiemelés keresője a szótár számozása szerint: a BDB-nél a héber, a Thayernél a Károli-vers."""
+        return self.motivum_versek_karoli if szotar == SZOTAR_THAYER else self.motivum_versek
 
     def _szotari_alak(self, versek, versmegf):
         """{a vers a szótár szövegében (a héber számozás szerint): a motívum Károli-verse} (F241.Z16, O66). A BDB a
@@ -444,7 +451,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                 vazlat = _jelolt(k, strong, resz, szotar, fv)
                 if cs:
                     vazlat.beszur(len(resz), K.csonk(cs))
-                K.kiemel(vazlat, [], k.motivum_versek, k.igehely)
+                K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
             gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.olvasoi_glossza)(jel, cimke, hu)
             if not gl and not thayer:
@@ -460,7 +467,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
             raise JeloltHiba('a(z) %s %s kibontott szakaszának nincs magyar szövege: a „fordításra vár” ág nincs '
                              'portolva' % (strong.kod, jel))
         idezet = _jelolt(k, strong, szotari_glossza.jelolo_levag(hu, jel), szotar, fv)
-        K.kiemel(idezet, p.celok.get(kk, []), k.motivum_versek, k.igehely)
+        K.kiemel(idezet, p.celok.get(kk, []), k.versek(szotar), k.igehely)
         cim, cim_ertek = cimke, (g.cimke(szotar, strong.kod, kk) if cimke else None)
         if not cimke and thayer:
             cim = szotari_glossza.thayer_glossza(jel, '', hu)
@@ -542,7 +549,7 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
     elavult = sz.get('elavult', frozenset())
     if fej and fej[2]:
         j = _jelolt(k, strong, fej[2], SZOTAR_THAYER, fej[4] in elavult)
-        K.kiemel(j, p.fej_celok.get('', []), k.motivum_versek, k.igehely)
+        K.kiemel(j, p.fej_celok.get('', []), k.versek(SZOTAR_THAYER), k.igehely)
         app.append(AppElem('fej', K.Bekezdes([K.Keret(K.FEJ_KERET), j]), j))
     elif fej:
         raise JeloltHiba('a(z) %s Thayer-feje magyar szöveg nélkül áll: az ág nincs portolva' % st)

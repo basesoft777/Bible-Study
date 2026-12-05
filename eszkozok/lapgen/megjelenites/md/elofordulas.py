@@ -190,6 +190,22 @@ def _ubs(ny, cella, sor):
         for strong, tartalom in tartalmak))
 
 
+_JELENTES_VAN = (JelentesFajta.CIMKE, JelentesFajta.GLOSSZA, JelentesFajta.SZOCIKK_EGESZE, JelentesFajta.NINCS_CIMKE)
+
+
+def _ures_jeles(sor):
+    """A sor Jelentés vagy UBS cellájában áll-e a „—” jel (`e2.jelentes.nincs_hozzarendeles`,
+    `e2.ubs.nincs_hozzarendeles`): a szótár a helyhez nem rendel jelentést (F241.Z16, a tábla-oszlop ismétlés; a
+    jelentése egyszer, a tábla alatt áll). A `_jelentes_token` és az `_ubs` ágai szerint."""
+    if not (sor.szo_nelkul or sor.sajat_szo) and sor.jelentes and any(
+            t.fajta not in _JELENTES_VAN for t in sor.jelentes):
+        return True
+    cella = sor.ubs
+    if cella.forras is UbsForras.NEM_ALKALMAZHATO or not cella.tokenek or cella.forras is UbsForras.DBH:
+        return False
+    return len(cella.tokenek) == 1 and not cella.tokenek[0].glosszak
+
+
 def _nev_vagy_jel(ny, tipus, kulcs):
     return ny.s('ertek.nev', n=ny.nev(tipus, kulcs)) if kulcs is not None else ny.s('jel.nincs')
 
@@ -404,6 +420,9 @@ def megjelenit(iro, modell, keret, forrasok):
     for sor, jegyzetszam in zip(modell.sorok, soronkent):
         _tabla_sor(iro, ny, sor, szakasz, jegyzetszam)
     iro.ures()
+    if any(_ures_jeles(sor) for sor in modell.sorok):   # a „—” jelentése egyszer, a tábla alatt (F241.Z16)
+        iro.sor(ny.s('e2.ures_jel'))
+        iro.ures()
     if jegyzetek:
         for szam, mondat, eredetik in jegyzetek:
             iro.sor(lj_fej(szakasz, szam), mondat, *(prov('eredeti: {}', e) for e in eredetik))

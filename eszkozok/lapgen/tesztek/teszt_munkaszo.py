@@ -77,7 +77,54 @@ class TablaIsmetles(unittest.TestCase):
         self.assertEqual(len(talalat), 1)
         self.assertEqual(talalat[0][1], 1)            # 0-tól számozva: az „Indok” oszlop
         self.assertEqual(len(talalat[0][3]), konfig.TABLA_ISMETLES_CELLA)
-        self.assertEqual(len(munkaszo.kapu(lap)), 1)   # figyelmeztetés, nem BUKÁS
+        with self.assertRaises(KapuHiba):               # BUKÁS (DT-F241z16e)
+            munkaszo.kapu(lap)
+
+    def test_elfogadasi_lista(self):
+        lap = _lap(*_tabla([KOZOS] * konfig.TABLA_ISMETLES_CELLA))
+        kulcs = munkaszo.tabla_ismetlesek(lap)[0][2]
+        regi = dict(konfig.TABLA_ISMETLES_ELFOGADOTT)
+        try:
+            konfig.TABLA_ISMETLES_ELFOGADOTT[kulcs] = 'a teszt indoka'
+            munkaszo.kapu(lap)
+        finally:
+            konfig.TABLA_ISMETLES_ELFOGADOTT.clear()
+            konfig.TABLA_ISMETLES_ELFOGADOTT.update(regi)
+
+    def test_rovidites_nem_mondathatar(self):
+        self.assertEqual(len(munkaszo.mondat_reszek('A toposza, ill. a másik; a 3. pont. Vö. Zsolt 1:1. Kész.')), 4)
+
+
+class TablaJegyzet(unittest.TestCase):
+    def test_a_mondat_egyszer_a_tabla_alatt(self):
+        lap = _lap(*(_tabla(['Más jelentésben áll. ' + KOZOS] * 3 + ['Egyedi indok.']) + [_s(''), _s('Utána.')]))
+        uj = munkaszo.tabla_jegyzetek(lap)
+        szoveg = [s.szoveg for s in uj]
+        self.assertEqual(szoveg[2:6], ['| 1Móz 1:1 | Más jelentésben áll. (a) |', '| 1Móz 2:1 | Más jelentésben áll. (a) |',
+                                       '| 1Móz 3:1 | Más jelentésben áll. (a) |', '| 1Móz 4:1 | Egyedi indok. |'])
+        self.assertEqual(szoveg[6:9], ['', '(a) ' + KOZOS, ''])
+        self.assertEqual(szoveg[9], 'Utána.')
+        munkaszo.kapu(uj)                               # utána a kapu rendben
+        for s in uj:                                    # a fajta-térkép a sor szövegén belül marad
+            self.assertTrue(all(0 <= k <= v <= len(s.szoveg) for k, v, _f in s.tartomanyok))
+
+    def test_tagmondat_nagybetuvel_ponttal(self):
+        tag = 'a motívumba csak az a hely tartozik, amelyben a szó a mélységet jelenti'
+        uj = munkaszo.tabla_jegyzetek(_lap(*_tabla(['Más; ' + tag] * 3)))
+        self.assertEqual(uj[2].szoveg, '| 1Móz 1:1 | Más; (a) |')
+        self.assertEqual(uj[-1].szoveg, '(a) A' + tag[1:] + '.')
+
+    def test_jelolest_nem_vag(self):
+        cella = '*A motívumba csak az a hely tartozik, amelyben a szó a mélységet jelenti. Más.*'   # a dőlt kettévágva
+        lap = _lap(*_tabla([cella] * 3))
+        self.assertEqual([s.szoveg for s in munkaszo.tabla_jegyzetek(lap)], [s.szoveg for s in lap])
+
+    def test_betujel(self):
+        self.assertEqual([munkaszo._betujel(n) for n in (1, 26, 27, 31)], ['(a)', '(z)', '(aa)', '(ae)'])
+
+    def test_ket_cella_marad(self):
+        lap = _lap(*_tabla([KOZOS] * 2))
+        self.assertEqual(munkaszo.tabla_jegyzetek(lap), lap)
 
     def test_ket_cella_rendben(self):
         lap = _lap(*_tabla([KOZOS] * (konfig.TABLA_ISMETLES_CELLA - 1) + ['Más indok.']))

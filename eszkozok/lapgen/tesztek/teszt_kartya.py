@@ -57,6 +57,19 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
                          [Igehely('Jób 41:32'), Igehely('Jób 38:16')])
 
+    def test_a_thayer_a_karoli_szamozassal_idez(self):
+        """O66 (F241.Z16): a Thayer (görög szótár) a Károli/angol számozással idéz („Jóel 2:32-ből”), a BDB a héberrel
+        (Jóel 3:5): a Kornyezet a szótár szerint adja a keresőt."""
+        from lapgen.bemenet import kartya_lap as KL
+        k = KL.Kornyezet.__new__(KL.Kornyezet)
+        k.motivum_versek, k.motivum_versek_karoli = {'Jóel 3:5': 'Jóel 2:32'}, {'Jóel 2:32': 'Jóel 2:32'}
+        j = _jelolt('ApCsel 2:21 (Jóel 2:32-ből)')
+        K.kiemel(j, [], k.versek(KL.SZOTAR_THAYER), _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None], [Igehely('Jóel 2:32')])
+        j = _jelolt('Jóel 3:5; 2:32')
+        K.kiemel(j, [], k.versek(KL.SZOTAR_BDB), _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None], [Igehely('Jóel 2:32')])
+
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))
@@ -379,6 +392,7 @@ class HorgonnyalIllesztett(unittest.TestCase):
     def _k(self):
         k = type('K', (), {})()
         k.g, k.motivum_versek, k.igehely = self._G(), set(), Igehely
+        k.versek = lambda _szotar: k.motivum_versek
         return k
 
     def test_a_kibontott_horgonnyal_szakasz_jeloles_nelkul_all(self):

@@ -83,8 +83,8 @@ O117 ¦ sablon ¦ kolofon.megjeloles.twot ¦ *TWOT: Theological Wordbook of the 
 # G5 — ismétlés, rárakódás (3. gazda)
 O49 ¦ sablon ¦ k3.kozos_indok ¦ *{mondat} Ez az alábbi táblák minden sorára érvényes.* ¦ mondat:lathato ¦ 3 Kizárt helyek, a mérce sora alatt (a táblák sorainak azonos záró mondata helyett)
 # G4 — O51/O21: az „ἄβυσσος-t” adatszöveg a névtábla cellaalakjában (DT-F241z16a)
-O21 ¦ nev ¦ ok_leiras_cella|a Károli mélység-szava más szót fordít ¦ A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος-t fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
-O21 ¦ nev ¦ ok_leiras_cella|a Septuaginta többlete, a héberben nincs tehóm ¦ A görög fordítás ἄβυσσος-t ír, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
+O21 ¦ nev ¦ ok_leiras_cella|a Károli mélység-szava más szót fordít ¦ A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος szót fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
+O21 ¦ nev ¦ ok_leiras_cella|a Septuaginta többlete, a héberben nincs tehóm ¦ A görög fordítás az ἄβυσσος szót írja, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
 # G5 — O32: a „Következtetés:” címke és az előző mondat újramondása helyett egy mondat
 O32 ¦ sablon ¦ s6.olvasoi ¦ A motívum {n} helye közül {talalt} helyhez, a helyek {szazalek}%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja. ¦  ¦ 6 Kereszthivatkozások, a szakasz első bekezdése
 O32 ¦ sablon ¦ s6.olvasoi.nincs ¦ A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre. ¦  ¦ 6 Kereszthivatkozások, a szakasz első bekezdése (ha nincs utalás)
@@ -124,3 +124,7 @@ Kapu ¦ sablon ¦ k3.forras.honnan.tsk ¦ {n} a Treasury of Scripture Knowledge 
 Kapu ¦ nev ¦ halo_leiras|strong ¦ A motívum héber és görög szavai a teljes Ó- és Újszövetségben ¦  ¦ 1.2 A keresés forrásai, a teljes keresés sora
 Kapu ¦ nev ¦ halo_leiras|karoli ¦ A motívum szavainak magyar megfelelői a teljes Károli-fordításban ¦  ¦ 1.2 A keresés forrásai, a teljes keresés sora
 Kapu ¦ nev ¦ vizsgalt_csoport|tsk ¦ TSK-kereszthivatkozás ¦  ¦ 1.4 A döntési út, a kereszthivatkozások alapján vizsgált esetek bontása
+# Az 5. gazda — a tábla-oszlop ismétlés a 2. táblában (az integrátor döntése, 2026-12-05: „—” a cellában, alatta egyszer a mondat)
+Ism ¦ sablon ¦ e2.jelentes.nincs_hozzarendeles ¦ — ¦  ¦ 2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa
+Ism ¦ sablon ¦ e2.ubs.nincs_hozzarendeles ¦ — ¦  ¦ 2. Előfordulások, a tábla UBS-oszlopa
+Ism ¦ sablon ¦ e2.ures_jel ¦ A »—« jelű helyekhez a szótár nem rendel jelentést. ¦ - ¦ 2 · 2. Előfordulások, a tábla alatt
