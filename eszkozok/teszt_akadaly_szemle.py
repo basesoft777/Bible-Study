@@ -146,9 +146,99 @@ class PrSzakaszTeszt(unittest.TestCase):
                                                  'pr': r, 'atado': {'mert': False, 'ok': 'y', 'proveniencia': 'p'}}))
 
 
+class VpsSzakaszTeszt(unittest.TestCase):
+    """A VPS gépsor-naplója külön szakaszban; hiba esetén nem mért, nem bukik (F258)."""
+
+    class Folyamat(object):
+        def __init__(self, kod=0, ki='', hiba=''):
+            self.returncode, self.stdout, self.stderr = kod, ki, hiba
+
+    def napló(self, ts):
+        fej = '\t'.join(gepsor.NAPLO_FEJ)
+        return '\n'.join([fej,
+                          napló_sor(ts, 'belep', 'j1', 'rendes', '/home/biblialex/wt/z16', 'lapgen'),
+                          napló_sor(ts, 'vege', 'j1', 'rendes', '/home/biblialex/wt/z16', 'lapgen', '1440', '60')]) + '\n'
+
+    def test_lehoz_zona_es_naplo(self):
+        ki = ak.vps_naplo_lehoz(run=lambda *a, **k: self.Folyamat(0, '+0100\nsor1\nsor2\n'))
+        self.assertEqual(ki, ('sor1\nsor2\n', 60, ''))
+
+    def test_lehoz_hibak_nem_dobnak(self):
+        for run in (lambda *a, **k: self.Folyamat(255, '', 'Connection timed out'),
+                    lambda *a, **k: (_ for _ in ()).throw(OSError('nincs ssh')),
+                    lambda *a, **k: self.Folyamat(0, 'nem zona\nx\n')):
+            szoveg, zona, ok = ak.vps_naplo_lehoz(run=run)
+            self.assertIsNone(szoveg)
+            self.assertTrue(ok)
+
+    def test_vps_szakasz_a_vps_zonajaban_szamol(self):
+        most = datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc)
+        ts = (most + timedelta(hours=2) - timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%S')   # a VPS +0200: helyi ideje 1 órával ezelőtt
+        sz = ak.vps_szakasz(7, lehoz=lambda: (self.napló(ts), 120, ''), helyi_most=most)
+        self.assertTrue(sz['mert'])
+        self.assertEqual(sz['jegyek'], 1)
+        self.assertEqual(sz['vps_zona_perc'], 120)
+        self.assertIn('ssh biblialex-vps', sz['proveniencia'])
+        regi = (most - timedelta(days=30)).strftime('%Y-%m-%dT%H:%M:%S')
+        self.assertEqual(ak.vps_szakasz(7, lehoz=lambda: (self.napló(regi), 0, ''), helyi_most=most)['jegyek'], 0)
+
+    def test_vps_nem_elerheto_a_jelentes_ep(self):
+        j = ak.jelentes(7, [os.path.join(tempfile.gettempdir(), 'nincs_ilyen_naplo.tsv')], nincs_gh=True,
+                        vps_lehoz=lambda: (None, None, 'a VPS nem érhető el (teszt)'))
+        self.assertFalse(j['gepsor_vps']['mert'])
+        md = ak.markdown(j)
+        self.assertIn('### helyi gép', md)
+        self.assertIn('### VPS', md)
+        self.assertIn('a VPS nem érhető el (teszt)', md)
+        json.dumps(j, ensure_ascii=False)
+
+    def test_nincs_vps_kihagyja(self):
+        j = ak.jelentes(7, [os.path.join(tempfile.gettempdir(), 'nincs_ilyen_naplo.tsv')], nincs_gh=True, vps=False)
+        self.assertNotIn('gepsor_vps', j)
+
+
+class AtadoSzakaszTeszt(unittest.TestCase):
+    """Az átadók kis- és nagybetűs névvel, a nyitott ágakon is (F258)."""
+
+    def test_nagybetus_atado_es_nyitott_ag(self):
+        most = datetime(2026, 12, 5, 12, 0)
+
+        def git(args, idokorlat=60):
+            if args[0] == 'for-each-ref':
+                return 'origin/main 2026-12-05\norigin/claude/z16 2026-12-05\norigin/claude/regi 2020-01-01\n'
+            if args[:2] == ['log', '--diff-filter=A'] and 'origin/main..origin/claude/z16' in args:
+                return '@@2026-12-05\nnaplok/F241_Z16_ATADO_9.md\n@@2026-12-04\nnaplok/F241_Z16_ATADO_1.md\n'
+            if args[:2] == ['log', '--diff-filter=A']:
+                return '@@2026-12-04\nnaplok/F241_Z16_ATADO_1.md\n@@2026-12-04\nnaplok/F239_atado_U1.md\n'
+            raise AssertionError(args)
+
+        sz = ak.atado_szakasz(7, most=most, git=git)
+        self.assertEqual(sz['atado_osszes'], 2)
+        self.assertEqual(sz['atado_az_ablakban'], 2)
+        self.assertEqual(sz['nyitott_agon'], 1)   # az _1 már a main-en: csak a _9 új
+        self.assertEqual(sz['nyitott_ag_fajlok'][0]['ag'], 'origin/claude/z16')
+
+    def test_nyitott_ag_hiba_nem_buktat(self):
+        def git(args, idokorlat=60):
+            if args[0] == 'for-each-ref':
+                raise OSError('git hiba: teszt')
+            return '@@2026-12-04\nnaplok/F241_Z16_ATADO_1.md\n'
+
+        sz = ak.atado_szakasz(7, most=datetime(2026, 12, 5), git=git)
+        self.assertTrue(sz['mert'])
+        self.assertIsNone(sz['nyitott_agon'])
+        self.assertIn('teszt', sz['nyitott_ag_ok'])
+
+    def test_valodi_repo_latja_a_nagybetus_atadokat(self):
+        sz = ak.atado_szakasz(3650)
+        if not sz['mert']:
+            self.skipTest(sz['ok'])
+        self.assertTrue(any('ATADO' in f for f in (x['fajl'] for x in sz['fajlok_az_ablakban'])), sz['fajlok_az_ablakban'][:3])
+
+
 class JelentesTeszt(unittest.TestCase):
     def test_json_es_markdown(self):
-        j = ak.jelentes(7, [os.path.join(tempfile.gettempdir(), 'nincs_ilyen_naplo.tsv')], nincs_gh=True)
+        j = ak.jelentes(7, [os.path.join(tempfile.gettempdir(), 'nincs_ilyen_naplo.tsv')], nincs_gh=True, vps=False)
         json.dumps(j, ensure_ascii=False)
         self.assertFalse(j['gepsor']['mert'])
         self.assertFalse(j['pr']['mert'])
@@ -162,7 +252,7 @@ class JelentesTeszt(unittest.TestCase):
         tmp = tempfile.mkdtemp(prefix='akadaly_ki_')
         try:
             ki = os.path.join(tmp, 'j.json')
-            self.assertEqual(ak.main(['--nincs-gh', '--json', '--naplo', os.path.join(tmp, 'x.tsv'), '--ki', ki]), 0)
+            self.assertEqual(ak.main(['--nincs-gh', '--nincs-vps', '--json', '--naplo', os.path.join(tmp, 'x.tsv'), '--ki', ki]), 0)
             with open(ki, encoding='utf-8') as f:
                 self.assertIn('gepsor', json.load(f))
         finally:
