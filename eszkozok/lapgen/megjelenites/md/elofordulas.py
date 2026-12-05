@@ -148,8 +148,12 @@ def _ubs_glossza(ny, g, strong):
     return elem
 
 
-def _dbh_ok(ny, ok):
+def _dbh_ok(ny, ok, igehely):
+    """Egy ok olvasói tagmondata; a szótár által nem idézett vers héber számozása csak akkor áll ott, ha eltér a
+    Károli-verstől (F241.Z16, O38)."""
     if ok.ok is DbhOk.NINCS_HIVATKOZAS:
+        if ok.vers == igehely:
+            return ny.s('e2.dbh.ok.nincs_hivatkozas.azonos')
         return ny.s('e2.dbh.ok.nincs_hivatkozas', vers=ok.vers)
     return ny.s(_DBH_OK_SABLON[ok.ok])
 
@@ -163,17 +167,17 @@ def _ubs(ny, cella, sor):
     if dbh and not any(t.glosszak for t in cella.tokenek):
         elemek = []
         for t in cella.tokenek:
-            okok = tuple(_dbh_ok(ny, o) for o in t.okok)
-            elem = ny.s('e2.dbh.egyik_sem.okkal', okok=okok) if okok else ny.s('e2.dbh.egyik_sem.ok_nelkul')
-            if elem not in elemek:
-                elemek.append(elem)
+            okok = tuple(_dbh_ok(ny, o, sor.igehely) for o in t.okok)
+            for elem in (okok or (ny.s('e2.dbh.egyik_sem.ok_nelkul'),)):
+                if elem not in elemek:
+                    elemek.append(elem)
         return ny.s('e2.dbh.egyik_sem', elemek=tuple(elemek))
     tartalmak = []
     for t in cella.tokenek:
         if t.glosszak:
             tartalom = ny.s('e2.ubs.lista', elemek=tuple(_ubs_glossza(ny, g, t.strong) for g in t.glosszak))
         elif dbh:
-            okok = tuple(_dbh_ok(ny, o) for o in t.okok)
+            okok = tuple(dict.fromkeys(_dbh_ok(ny, o, sor.igehely) for o in t.okok))
             tartalom = ny.s('e2.dbh.nincs_hivatkozas.okkal', okok=okok) if okok else ny.s('e2.dbh.nincs_hivatkozas')
         else:
             tartalom = None

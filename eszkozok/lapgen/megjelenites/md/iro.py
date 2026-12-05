@@ -43,15 +43,16 @@ def _szam(ertek):
 
 
 def lj_hivatkozas(szakasz, sorszam):
-    """Lábjegyzet-hivatkozás a táblacellában: a szakasz és a jegyzet sorszámával."""
+    """Lábjegyzet-hivatkozás a táblacellában: a horgony a szakasz és a jegyzet sorszámával, a látható jel csak a
+    jegyzet sorszáma szögletes zárójelben, hogy ne legyen összetéveszthető egy alpont számával (F241.Z16, O33)."""
     s, n = _szam(szakasz), _szam(sorszam)
-    return _jel('<sup class="lj"><a href="#j-' + s + '-' + n + '">' + s + '.' + n + '</a></sup>')
+    return _jel('<sup class="lj"><a href="#j-' + s + '-' + n + '">[' + n + ']</a></sup>')
 
 
 def lj_fej(szakasz, sorszam):
     """A tábla alatti jegyzet sorának eleje: listajel és a jegyzet horgonyos száma."""
     s, n = _szam(szakasz), _szam(sorszam)
-    return _jel('- <span class="lj-szam" id="j-' + s + '-' + n + '">' + s + '.' + n + '</span>')
+    return _jel('- <span class="lj-szam" id="j-' + s + '-' + n + '">[' + n + ']</span>')
 
 
 def horgony_jel(horgony):

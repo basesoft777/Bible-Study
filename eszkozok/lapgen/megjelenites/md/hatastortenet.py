@@ -284,7 +284,7 @@ def _tanu_forras(ny, t):
 
 
 def _tanuk(iro, ny, tk):
-    iro.cimsor(3, ny.s('cim.s9.tanu'))
+    iro.cimsor(3, ny.s('cim.s9.tanu.kozepkori' if tk.glossa else 'cim.s9.tanu'))   # F241.Z16, O108
     iro.ures()
     zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len({t.tanu for t in tk.sorok})) if tk.sorok else ny.s('s9.tanu.nincs')
     hagyomanyok = tuple(ny.nev('tanu_hagyomany', h) for h in konfig.TANU_HAGYOMANYOK)
@@ -295,7 +295,10 @@ def _tanuk(iro, ny, tk):
         for t in tk.sorok:
             mu = ny.s('s9.tanu.mu.hely', mu=t.mu, fejezet=t.fejezet, resz=t.resz) if t.fejezet is not None else t.mu
             hagyomany = ny.nev('tanu_hagyomany', t.hagyomany.ertek)
-            ki = ny.s('s9.tanu.ki.kor', tanu=t.tanu, mu=mu, hagyomany=hagyomany, kor=t.kor) if t.kor is not None \
+            kor = t.kor
+            if kor is None and t.forras is TanuForras.GLOSSA:
+                kor = ny.s('s9.tanu.kor.glossa')   # a Glossa Ordinaria kora (F241.Z16, O108)
+            ki = ny.s('s9.tanu.ki.kor', tanu=t.tanu, mu=mu, hagyomany=hagyomany, kor=kor) if kor is not None \
                 else ny.s('s9.tanu.ki', tanu=t.tanu, mu=mu, hagyomany=hagyomany)
             if t.forras is TanuForras.CHAIN_LINEAGE:
                 mit = ny.s('s9.tanu.mit.egyutt', kapcsolat=t.kapcsolat)

@@ -22,6 +22,7 @@ import dataclasses
 import enum
 from dataclasses import replace as _felulir
 import re
+import unicodedata
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
@@ -71,6 +72,7 @@ class Gorog:
     kiejtes: Optional[Lathato] = None
     strong: Optional[Strong] = None
     glossza: Optional[Lathato] = None
+    alak_azonos: bool = False   # a versbeli alak a szótári alak (NFC-ben összevetve; F241.Z16, O88)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -240,7 +242,9 @@ class _Szamito:
                 heber = self.heber_szo(vers, par)
             gorog = Gorog(GorogFajta.SZOVEG, alak=idezet(w.alak), alak_kiejtes=self._potlas(w.strong, w.alak),
                           lemma=idezet(w.lemma), kiejtes=self._gorog_kiejtes(w.strong, w.lemma), strong=w.strong,
-                          glossza=self._glossza(w.strong))
+                          glossza=self._glossza(w.strong),
+                          alak_azonos=unicodedata.normalize('NFC', w.alak.ertek).strip()
+                          == unicodedata.normalize('NFC', w.lemma.ertek).strip())
             self._latott(w.lemma)
             return tokenek, LxxSor(vers, lxx, heber, gorog, Itelet.EGYEZO), (w.alak.ertek, w.lemma.ertek)
         dontesek = self.dontesek.vershez(vers)

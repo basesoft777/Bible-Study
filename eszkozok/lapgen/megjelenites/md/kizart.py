@@ -210,7 +210,7 @@ def megjelenit(iro, modell, keret, forrasok):
         if modell.nyitva:
             iro.sor(ny.s('k3.nyitott', n=modell.nyitva))
             iro.ures()
-        iro.sor(ny.s('k3.forras', elemek=tuple(ny.s('k3.forras.elem', csoport=ny.nev('vizsgalt_csoport', c), n=n)
+        iro.sor(ny.s('k3.forras', elemek=tuple(ny.s(ny.kulcs('k3.forras.honnan', getattr(c, 'value', c)), n=n)
                                                for c, n in modell.forrasok if n)))
         iro.ures()
         masutt = [t for t in modell.tablak if t.masutt]

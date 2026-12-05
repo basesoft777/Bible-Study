@@ -76,6 +76,9 @@ def _hivatkozas(ny, g):
 def _gorog(ny, g):
     if g.fajta is GorogFajta.SZOVEG:
         hiv = _hivatkozas(ny, g)
+        # a szótári alak csak akkor áll külön, ha eltér a versbeli alaktól (F241.Z16, O88)
+        if g.alak_azonos:
+            return ny.s('s5.gorog.szoveg.azonos', alak=g.alak, hiv=hiv)
         if g.alak_kiejtes is not None:
             return ny.s('s5.gorog.szoveg.potlas', alak=g.alak, potlas=g.alak_kiejtes, lemma=g.lemma, hiv=hiv)
         return ny.s('s5.gorog.szoveg', alak=g.alak, lemma=g.lemma, hiv=hiv)

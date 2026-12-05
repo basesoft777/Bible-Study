@@ -175,6 +175,23 @@ def _datum(nyers, hely):
         raise BemenetHiba('B39: érvénytelen lekérdezési dátum: %r (%s)' % (nyers, hely)) from None
 
 
+_MU_FORRASJEL_RX = re.compile(r'^\[[^\]]+\]\s+')   # a mű címe elé tett forrásjel („[Sefaria] ”)
+_KIS_SZAVAK = {'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to', 'with'}
+
+
+def _mu_olvasoi(mu, tanu):
+    """A mű címének olvasói alakja (F241.Z16, O105, O108): a cím elé tett forrásjel elmarad; a tanú nevével kezdődő
+    cím nem ismétli a nevet; a csupa nagybetűs (angol) cím szokásos címírásra vált (a kis kötőszavak kisbetűvel)."""
+    mu = _MU_FORRASJEL_RX.sub('', mu)
+    if tanu and mu.startswith(tanu + ', '):
+        mu = mu[len(tanu) + 2:]
+    betuk = [c for c in mu if c.isalpha()]
+    if len(betuk) > 3 and all(c.isupper() for c in betuk):
+        szavak = mu.lower().split(' ')
+        mu = ' '.join(sz if i and sz in _KIS_SZAVAK else sz[:1].upper() + sz[1:] for i, sz in enumerate(szavak))
+    return mu
+
+
 def b39_tanuk(b, motivum):
     """B39 — a motívum ókori tanúi (az egyházatyák, a rabbinikus források, a Glossa Ordinaria, a Chain Lineage)."""
     tabla = b._tabla('B39', oszlopok=_TANU_OSZLOPOK)
@@ -203,6 +220,7 @@ def b39_tanuk(b, motivum):
             raise BemenetHiba('B39: a tanú korának mezője nem „<kor>” vagy „<kor> (HCF: <év>)” alakú: %r (%s)'
                               % (sor['kor'], hely.kod))
         kor = m_kor.group('kor')
+        mu = _mu_olvasoi(mu, sor['tanu'])
         ki.append(TanuSor(
             igehely=hely, tanu_helyek=helyek, hagyomany=b.kulcs('B39', 'hagyomany', sor['hagyomany']),
             tanu=b.kezi('B39', 'tanu', sor['tanu']), mu=b.forrasszoveg('B39', 'mu', mu, hely),

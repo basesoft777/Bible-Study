@@ -5,9 +5,9 @@
 A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva, nem javítva (indok a jelentésben).
 
 ## G1. A 2. szakasz táblájának cellái (a jelentés- és az UBS-oszlop)
-- [ ] O39 — „*2: a jelentés rövid megnevezése itt nem szerepel.*” (nyers sorszám) és „3 helyen nincs hozzárendelés” (4.7).
-- [ ] O77 — a 4.2 listán „2. *(külön meghatározás nélkül)*”, a teljes szócikkben a 2. pontnak van szövege. (Közös gyökér az O39-cel: a címke nélküli BDB-pont.)
-- [ ] O38 + Új 6. — az UBS-cella feldolgozási jegyzete („Ehhez a helyhez … A versszámozás eltér; … nincs megadva..)”: dupla pont, nagybetű a pontosvessző után).
+- [x] O39 — „*2: a jelentés rövid megnevezése itt nem szerepel.*” (nyers sorszám) és „3 helyen nincs hozzárendelés” (4.7).
+- [x] O77 — a 4.2 listán „2. *(külön meghatározás nélkül)*”, a teljes szócikkben a 2. pontnak van szövege. (Közös gyökér az O39-cel: a címke nélküli BDB-pont.)
+- [x] O38 + Új 6. — az UBS-cella feldolgozási jegyzete („Ehhez a helyhez … A versszámozás eltér; … nincs megadva..)”: dupla pont, nagybetű a pontosvessző után).
 
 ## G2. Kódérték a lapon (névtábla)
 - [x] O37 — „magas · szó-szintű-gépi”, „tartalom-alapú”.
@@ -28,21 +28,21 @@ A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva
 - [x] O101 — „(n/N …)”, „40% alatt…” a 9. szakasz lábában.
 - [x] O103 — „Chain Lineage Browser (…), 2026-11-23” eszköznév + dátum.
 - [x] O13 — hiányzó rövidítések (TAHOT, TAGNT, SECE, MEK, DBH, DNTG), angol TBESH/TBESG-feloldás.
-- [ ] O113 — belső munkatáblák a 12. szakasz forrásai között, „(közkincs) (közkincs)”.
-- [ ] O114 — Kolofon: verziókód, azonos értékű mezők.
-- [ ] O117 — angol licencmondat, „`lexica` repó”, „lexikonoldal”.
-- [ ] O119 — fájlnév a hivatkozás szövegében.
+- [x] O113 — belső munkatáblák a 12. szakasz forrásai között, „(közkincs) (közkincs)”.
+- [x] O114 — Kolofon: verziókód, azonos értékű mezők.
+- [x] O117 — angol licencmondat, „`lexica` repó”, „lexikonoldal”.
+- [–] O119 — fájlnév a hivatkozás szövegében.
 
 ## G4. Sablon-illesztés (mondattan)
-- [ ] O3 — a határ-szöveg kisbetűvel indul, pont nélkül zárul (fej).
-- [ ] O24 — „A kizárt helyek mellékletében is.” csonka mondat.
-- [ ] O43 — e2.ubs_magyarazat: a zárójeles forrásnév ismétlése.
-- [ ] O46 — „A jelölés forrása: A szavak keresése: 98 · …” címkesor.
+- [x] O3 — a határ-szöveg kisbetűvel indul, pont nélkül zárul (fej).
+- [x] O24 — „A kizárt helyek mellékletében is.” csonka mondat.
+- [x] O43 — e2.ubs_magyarazat: a zárójeles forrásnév ismétlése.
+- [x] O46 — „A jelölés forrása: A szavak keresése: 98 · …” címkesor.
 - [ ] O51, O21 — „a(z)” a döntésnapló indokaiban; „ἄβυσσος-t”; „csoportjának szava”.
-- [ ] O88 — „ἄβυσσος (ἄβυσσος, abüsszosz)” (5. szakasz görög cellája).
-- [ ] O108 — Glossa Ordinaria névkettőzés, kor nélkül az „Ókori értelmezők” között.
-- [ ] Új 4 — „Zsolt (Septuaginta) 35:7” alak (5. szakasz).
-- [ ] (talált) — „Az összevetett Az 1 görög szócsalád közül” (9. szakasz, Újszövetség bevezető).
+- [x] O88 — „ἄβυσσος (ἄβυσσος, abüsszosz)” (5. szakasz görög cellája).
+- [x] O108 — Glossa Ordinaria névkettőzés, kor nélkül az „Ókori értelmezők” között.
+- [x] Új 4 — „Zsolt (Septuaginta) 35:7” alak (5. szakasz).
+- [x] (talált) — „Az összevetett Az 1 görög szócsalád közül” (9. szakasz, Újszövetség bevezető).
 
 ## G5. Ismétlés, rárakódás (+ gépi kapu: sablonmondat-ismétlés)
 - [ ] O49 + Új 1 — a határ-mondat 29 sor végén; 52 ismétlődő szósor.
@@ -59,12 +59,12 @@ A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva
 - [ ] O74 — רַחַב két kiejtése, a tehóm két írásképe.
 - [ ] O78 — feloldatlan BDB-rövidítések, latin nyelvtani szavak.
 - [ ] O82 — πόντος mint „Pontusz” tartomány (N249).
-- [ ] O105 — angol, csupa nagybetűs műcímek, „[Sefaria]” a címben.
+- [x] O105 — angol, csupa nagybetűs műcímek, „[Sefaria]” a címben.
 - [x] Új 2 — a 4.8 bevezető „jelentős részét érinti” ígérete ↔ 1–2%-os témák.
 
 ## G7. Utalások
-- [ ] O33 — a „2.1” alcímet és lábjegyzetet is jelöl.
-- [ ] O110 — a 12. szakasz idézési formát ígér, a Kolofon tiltja az idézést.
+- [x] O33 — a „2.1” alcímet és lábjegyzetet is jelöl.
+- [x] O110 — a 12. szakasz idézési formát ígér, a Kolofon tiltja az idézést.
 
 ## Nem javítandó (indok a jelentésben)
 - [–] Új 3 — Jel 8:11 a Szeverianosz-láncban: a forrás (Chain Lineage API, lánccsalád 27125, „core: gen 1.2 ; rev 8.11 ; prov 8.24”) ezt adja, 2026-12-05-én újra lekérdezve; a lap hűen közli, és a Jel 8:11-et nem mondja a motívum helyének. Nem generátorhiba, nem adathiba a forráshoz képest.

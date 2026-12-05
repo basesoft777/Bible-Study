@@ -47,3 +47,36 @@ O103 ¦ sablon ¦ s9.tanu.forras.chain_lineage ¦ Blidstein és munkatársai bib
 O103 ¦ sablon ¦ s9.tanu.forras.chain_lineage.biblindex ¦ Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex ¦ - ¦ 9. Ókori értelmezők, „Forrás” oszlop
 O103 ¦ sablon ¦ s9.tanu.forras.hcf ¦ HistoricalChristianFaith kommentár-adatbázis ¦ - ¦ 9. Ókori értelmezők, „Forrás” oszlop
 O103 ¦ sablon ¦ s9.tanu.forras.sefaria ¦ Sefaria ¦ - ¦ 9. Ókori értelmezők, „Forrás” oszlop
+# G1 — a 2. szakasz cellái (2. köteg, 2. gazda)
+O39 ¦ sablon ¦ e2.jelentes.nincs_cimke ¦ *a szótár jelentése ({jel}), rövid megnevezés nélkül* ¦  ¦ 2. Előfordulások, „Jelentés (a szó)” oszlop (ha a szótári pontnak nincs szövege)
+O39 ¦ sablon ¦ s4.p9.nincs ¦ {n} helyhez a szótár nem rendel jelentést ¦  ¦ 4.7 A jelentések megoszlása, a szó sora
+O38 ¦ sablon ¦ e2.dbh.egyik_sem ¦ — *({elemek|; })* ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop (ószövetségi sor, ha a héber szótár nem ad jelentést)
+O38 ¦ sablon ¦ e2.dbh.egyik_sem.ok_nelkul ¦ a héber szótár (DBH) ehhez a helyhez nem ad hivatkozást ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop
+O38 ¦ sablon ¦ e2.dbh.nincs_hivatkozas.okkal ¦ *({okok|; })* ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop (több szavas sor egy szava)
+O38 ¦ sablon ¦ e2.dbh.ok.nincs_megfeleltetes ¦ a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop
+O38 ¦ sablon ¦ e2.dbh.ok.szamozas_elteres ¦ a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop (Jób 38:16, 38:30)
+O38 ¦ sablon ¦ e2.dbh.ok.nem_egy_vers ¦ a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője több versre terjed ki ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop
+O38 ¦ sablon ¦ e2.dbh.ok.nincs_hivatkozas ¦ a héber szótár (DBH) ezt a verset (a héber számozás szerint: {vers}) nem idézi ¦  ¦ 2. Előfordulások, „UBS-jelentés” oszlop (ha a héber számozás eltér)
+O38 ¦ sablon ¦ e2.dbh.ok.nincs_hivatkozas.azonos ¦ a héber szótár (DBH) ezt a verset nem idézi ¦ - ¦ 2 Előfordulások, „UBS-jelentés” oszlop (Jób 41:32)
+# G4 — mondattan (2. köteg)
+O24 ¦ sablon ¦ d13.egyen.torzs ¦ <p>Versek: {versek|, }.</p><p>A versek a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> is szerepelnek.</p> ¦  ¦ 1.3 A kizárás okai, a lenyitható okok törzse
+O46 ¦ sablon ¦ k3.forras ¦ A vizsgált versek közül {elemek|, | és } került a vizsgálatba. ¦  ¦ 3. Kizárt helyek, a bevezető alatt
+O46 ¦ sablon ¦ k3.forras.honnan.kereses ¦ {n} a szavak keresésével ¦ n:szam ¦ 3 Kizárt helyek, a bevezető alatt
+O46 ¦ sablon ¦ k3.forras.honnan.szerkesztoi ¦ {n} szerkesztői felvetésből ¦ n:szam ¦ 3 Kizárt helyek, a bevezető alatt
+O46 ¦ sablon ¦ k3.forras.honnan.tsk ¦ {n} a Treasury of Scripture Knowledge ajánlásából ¦ n:szam ¦ 3 Kizárt helyek, a bevezető alatt
+O46 ¦ sablon ¦ k3.forras.honnan.karoli ¦ {n} a Károli-fordítás kereszthivatkozásaiból ¦ n:szam ¦ 3 Kizárt helyek, a bevezető alatt
+O88 ¦ sablon ¦ s5.gorog.szoveg.azonos ¦ {alak} ({hiv}) ¦ alak:lathato, hiv:lathato ¦ 5 LXX-fordítói döntések, „Görög megfelelő” oszlop (ha a versbeli alak a szótári alak)
+O88 ¦ sablon ¦ s5.gorog.szoveg ¦ {alak}, szótári alakja {lemma} ({hiv}) ¦  ¦ 5. LXX-fordítói döntések, „Görög megfelelő” oszlop
+O88 ¦ sablon ¦ s5.gorog.szoveg.potlas ¦ {alak} ({potlas}), szótári alakja {lemma} ({hiv}) ¦  ¦ 5. LXX-fordítói döntések, „Görög megfelelő” oszlop
+Új 4 ¦ sablon ¦ s5.lxx.elter ¦ {konyv} {fej}:{vers} ¦  ¦ 5. LXX-fordítói döntések, „Septuaginta-igehely” oszlop (az oszlopfej mondja, hogy a Septuaginta számozása)
+O108 ¦ sablon ¦ cim.s9.tanu.kozepkori ¦ Ókori és középkori értelmezők ¦ - ¦ 9 Hatástörténet, a tanúk alcíme (ha a Glossa Ordinaria is tanú)
+O108 ¦ sablon ¦ s9.tanu.kor.glossa ¦ 12. sz. ¦ - ¦ 9 Hatástörténet, a tanúk táblája, a Glossa Ordinaria sora
+# G7 — utalások (2. köteg)
+O110 ¦ sablon ¦ irod.hogyan.kiadatlan ¦ **Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; az idézési forma a kiadással kerül a Kolofonba. ¦ - ¦ 12 Irodalom és források, az első bekezdés (kiadatlan lapon)
+# G3 — belső munkaszó (2. köteg)
+O113 ¦ sablon ¦ kolofon.forras.sajat ¦ A lexikon saját munkatáblái ({n} tábla: a szótári és a fordítási döntések, a mérések, a kapcsolatok nyilvántartása) ¦ n:szam ¦ Kolofon, forrástábla (a belső táblák egy sorban)
+O113 ¦ nev ¦ irod_adat|konkordancia/Targum_PD.tsv ¦ Targum ¦  ¦ Kolofon, forrástábla („Targum (közkincs) | közkincs”)
+O114 ¦ sablon ¦ kolofon.modell.kiadatlan ¦ Kiadáskor kerül rögzítésre ¦ - ¦ Kolofon, adattábla, „A szöveg készítéséhez használt modell” (kiadatlan lapon)
+O117 ¦ sablon ¦ kolofon.megjeloles.lsj ¦ *Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (LSJ)
+O117 ¦ sablon ¦ kolofon.megjeloles.tw ¦ *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (Translation Words)
+O117 ¦ sablon ¦ kolofon.megjeloles.twot ¦ *TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (TWOT)

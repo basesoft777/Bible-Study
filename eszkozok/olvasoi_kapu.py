@@ -1753,7 +1753,7 @@ def ell_minta(szoveg):
             szakasz = szakasz_az(s[3:].strip()) or s[3:].strip()
         t = re.sub(r'<[^>]+>', '', s)
         t = re.sub(r'\]\([^)]*\)', ']', t)                     # a link célja nem olvasói szöveg
-        mj = re.match(r'- <span class="lj-szam" id="j-[\d-]+">[\d.]+</span>(.*)', s)
+        mj = re.match(r'- <span class="lj-szam" id="j-[\d-]+">\[?[\d.]+\]?</span>(.*)', s)
         jegyzet = re.sub(r'<[^>]+>', '', mj.group(1)).strip() if mj else None
         if jegyzet is not None:
             jegyzetek.append((n, szakasz, jegyzet))

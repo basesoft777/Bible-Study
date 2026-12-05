@@ -81,11 +81,9 @@ def _tabla(iro, ny, m, keret):
     sorok += [(ny.kulcs('kolofon.mezo', mezo.value), _ertek(ny, mezok.get(mezo))) for mezo in _ELOTTE]
     sorok.append(('kolofon.mezo.cim', m.cim))
     sorok += [(ny.kulcs('kolofon.mezo', mezo.value), _ertek(ny, mezok.get(mezo))) for mezo in _CIM_UTAN]
-    if m.kiadasok:
-        statusz = ny.s('kolofon.statusz', kiadas=m.kiadasok[-1].szam, datum=m.kiadasok[-1].datum)
-    else:
-        statusz = ny.s('kolofon.nincs_kiadva')
-    sorok.append(('kolofon.mezo.statusz', statusz))
+    if m.kiadasok:   # a kiadatlan lapon a Státusz a Kiadás sorát ismételné: ott csak a Kiadás áll (F241.Z16, O114)
+        sorok.append(('kolofon.mezo.statusz', ny.s('kolofon.statusz', kiadas=m.kiadasok[-1].szam,
+                                                   datum=m.kiadasok[-1].datum)))
     # a meghatározás és a tágabb kör egyetlen teljes helye a lap eleje; a tábla csak hivatkozik (Z13 O115, D55 17.)
     sorok.append(('kolofon.mezo.meghatarozas', ny.s('kolofon.ertek.lap_eleje', cim=ny.s('kolofon.cim.motivum'),
                                                     horgony=MEGHATAROZAS_HORGONY)
@@ -96,7 +94,7 @@ def _tabla(iro, ny, m, keret):
                                                  horgony=KRITERIUM_HORGONY)))
     sorok.append(('kolofon.mezo.folerendelt', ny.s('kolofon.ertek.lap_eleje', cim=ny.s('kolofon.cim.tagabb'),
                                                    horgony=TAGABB_HORGONY)))
-    sorok.append(('kolofon.mezo.sablon_verzio', mezok.get(KolofonMezo.SABLON_VERZIO) or ny.s('kolofon.nincs_rogzitve')))
+    # a sablon verziókódja belső jelölés, a lapon nem áll (F241.Z16, O114)
     if keret.datum is not None:
         sorok.append(('kolofon.mezo.generalva', ny.s('kolofon.ertek.datum', datum=keret.datum)))
     if m.kiadasok:
@@ -105,7 +103,7 @@ def _tabla(iro, ny, m, keret):
                       else ny.s('kolofon.nincs_rogzitve')))
     else:
         sorok.append(('kolofon.mezo.kiadas', ny.s('kolofon.nincs_kiadva')))
-        sorok.append(('kolofon.mezo.proza_modell', ny.s('kolofon.nincs_kiadva')))
+        sorok.append(('kolofon.mezo.proza_modell', ny.s('kolofon.modell.kiadatlan')))
     iro.tabla_sor((ny.s('kolofon.tabla.mezo'), ny.s('kolofon.tabla.ertek')))
     iro.tabla_elvalaszto(2)
     for cimke, ertek in sorok:
@@ -141,12 +139,25 @@ def _valtozasjegyzek(iro, ny, m):
 def _forrastabla(iro, ny, m, keret):
     iro.tabla_sor((ny.s('kolofon.forras.forras'), ny.s('kolofon.forras.licenc'), ny.s('kolofon.forras.szakasz')))
     iro.tabla_elvalaszto(3)
+    sajat = [f for f in m.forrasok if f.sajat]
     for f in m.forrasok:
-        szakaszok = [keret.rend.szamozott_azonosito(n) for n in f.szakaszok]
+        if f.sajat:
+            continue
         iro.tabla_sor((ny.s('kolofon.ertek.nev', nev=ny.nev(f.nev_tipus.value, f.nev)),
-                       ny.s('kolofon.lista', elemek=[md_idezes.licenc_szoveg(ny, lic) for lic in f.licencek]),
-                       ny.s('kolofon.lista', elemek=[_szakasz_nev(ny, keret, a) for a in szakaszok])))
+                       _licencek(ny, f.licencek), _szakaszok(ny, keret, f.szakaszok)))
+    if sajat:
+        # a lexikon saját munkatáblái egy sorban, nevük nélkül: belső eszközök, nem az olvasó forrásai (F241.Z16, O113)
+        iro.tabla_sor((ny.s('kolofon.forras.sajat', n=len(sajat)), _licencek(ny, sajat[0].licencek),
+                       _szakaszok(ny, keret, sorted({n for f in sajat for n in f.szakaszok}))))
     iro.ures()
+
+
+def _licencek(ny, licencek):
+    return ny.s('kolofon.lista', elemek=[md_idezes.licenc_szoveg(ny, lic) for lic in licencek])
+
+
+def _szakaszok(ny, keret, sorszamok):
+    return ny.s('kolofon.lista', elemek=[_szakasz_nev(ny, keret, keret.rend.szamozott_azonosito(n)) for n in sorszamok])
 
 
 def _szakasz_nev(ny, keret, azonosito):

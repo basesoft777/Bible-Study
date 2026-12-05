@@ -98,6 +98,7 @@ class ForrasSor:
     nev: Kulcs
     licencek: Tuple[Licenc, ...]
     szakaszok: Tuple[int, ...]
+    sajat: bool = False   # a lexikon saját munkatáblája (csak a projekt licence): a lapon összevont sor (F241.Z16, O113)
 
 
 @dataclass(frozen=True)
@@ -154,7 +155,12 @@ def _forrastabla(korny, elozo):
         for k in irodalom_be.kulso_forrasok(korny.b, korny.motivum, olvasasok) + szarm_kulsok:
             hozzaad(k.csoport, k.rend, ForrasNev.IROD_KULSO, k.kulcs, k, azonosito)
             fedett.setdefault(konfig.IROD_KULSO_LICENC[k.kulcs.ertek], set()).add(k.licenc)
-    tabla = tuple(ForrasSor(nev_tipus=t, nev=kulcs, licencek=licenc_lista(fs), szakaszok=tuple(sorted(sz)))
+    def sajat(fs):
+        return all(getattr(f, 'b_id', None) is not None and f.licenc is IrodLicenc.LICENC
+                   and _bemenet_licencei(korny.b, f.b_id) == (konfig.SAJAT_LICENC,) for f in fs)
+
+    tabla = tuple(ForrasSor(nev_tipus=t, nev=kulcs, licencek=licenc_lista(fs), szakaszok=tuple(sorted(sz)),
+                            sajat=sajat(fs))
                   for _rend, t, kulcs, fs, sz in sorted(sorok.values(), key=lambda r: r[0]))
     return tabla, fedett
 

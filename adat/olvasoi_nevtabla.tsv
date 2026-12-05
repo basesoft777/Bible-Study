@@ -195,7 +195,7 @@ irod_adat	konkordancia/Karoli_KH_javitott.tsv	Károli-kereszthivatkozások javí
 irod_adat	adat/kapcsolatok.tsv	Kapcsolat-tábla	OLVASOI_FORRASNEV
 irod_adat	adat/motivum_kapcsolatok.tsv	Motívumközi kapcsolatok táblája	OLVASOI_FORRASNEV
 irod_adat	adat/visszhang_tanuk.tsv	Ókori tanúk táblája	OLVASOI_FORRASNEV
-irod_adat	konkordancia/Targum_PD.tsv	Targum (közkincs)	OLVASOI_FORRASNEV
+irod_adat	konkordancia/Targum_PD.tsv	Targum	uj
 irod_adat	konkordancia/SBLGNT_apparatus.tsv	SBL Greek New Testament apparátusa	OLVASOI_FORRASNEV
 irod_adat	adat/vitatott_forrasok.tsv	Vitatott pontok szakirodalom-táblája	OLVASOI_FORRASNEV
 irod_kulso	vulgata	Vulgata (Clementina)	OLVASOI_FORRASNEV
