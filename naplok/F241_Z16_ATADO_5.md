@@ -2,6 +2,8 @@
 
 **Állapot:** az integrátor két döntése végrehajtva (DT-F241z16d ἄβυσσος; DT-F241z16e tábla-oszlop ismétlés, a kapu BUKÁS), az O66 Thayer-visszaesése javítva, a régi/új összevetés kész; a három lap generálódik, a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666). `TERKEP.md` újragenerálva. **Hátra:** a `/code-review` 7 lelete, a teljes tesztsor eredménye, push_elott, PR, független ellenőr, a jelentés zárása.
 
+**Integrátor (2026-12-05-i csere óta):** local_7fb5af7e-61f6-40b3-a646-b924d36f69a1 (az előd local_1e4722bc); a döntésfájl csak a 3. sorában (az azonosító) változott, md5 0085fe3f…, a döntések érvényesek. A kérdés továbbra is a kör záró üzenetének első mondatában, teljes szöveg az ágon.
+
 Ág: `claude/f241-z16-teremt001-javitokor` (pusholva). Modell: claude-opus-5-5. Gép: VPS. Az irányadó: ez az átadó és a `naplok/F241_Z16_jelentes.md` (vázlat: 1–5. és 7. pont kész, a „Code-review” leletei felsorolva, a „Független ellenőrzés” és a „Zárás” helyőrző).
 
 ## Munkamód (a scratchpad elvész)
