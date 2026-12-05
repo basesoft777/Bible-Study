@@ -1,0 +1,78 @@
+# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5. gazda zárása)
+
+**Mért lelet:** 99 tábla-oszlop ismétlés a három lapon (TEREMT-001 7, HAMART-001 69, ISTENTISZT-001 23; az integrátori döntés 7 + 8 esetet feltételezett) → 0: 96 tábla alatti jegyzet és 2 „»—«” mondat; a kapu BUKÁS, a három lap átmegy rajta; a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666); a javítás közben 1 visszaesést találtam és javítottam (az O66 óta az ISTENTISZT-001 Thayer-kártyáján a „Jóel 2:32-ből” kiemelése elveszett).
+
+*FELADATOK #241 · alap: a szerkesztő szava, 2026-12-05: „Igen, mindhárommal” (a Z16 5. gazdája; a 4Móz 30, Hós 12 a PR-ban marad) · a munka: `naplok/F241_Z16_ATADO_4.md` „Hátra” és `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` 2026-12-05 „az 5. gazdának” · ág: `claude/f241-z16-teremt001-javitokor` · BRIEF_SABLON „Jelentés”.*
+
+*scope=F241.Z16 5. gazda | forras=a három lap generálása (`general.py --cel lexikon2`, ~/py311, a gépsorban), `visszaeses_kapu.py`, `lapgen/munkaszo.tabla_ismetlesek`, a lapgen-tesztsor | ts=2026-12-05*
+
+**Modell-ellenőrzés.** A session `claude-opus-5-5` (Opus 5.5), a kért modell Opus: egyezik. Gép: VPS.
+
+A szerkesztő tartós szabálya erre a körre: a javító nem lát mérőmintát, és nem méri a saját munkáját; a záró mérést külön session végzi kézi lapolvasással. A 11-25-i gépi listát és a Z15 nyers tábláját nem nyitottam meg.
+
+## 1. Az integrátor két döntése
+
+### (a) „ἄβυσσος-t” — DT-F241z16d
+A motívumadat szövege javult, a DT869 kapu nem lazult: `adat/elutasitasi_okok.tsv` TEREMT-001, „a görög fordítás ἄβυσσος-t ír” → „a görög fordítás az ἄβυσσος szót írja”; „nem az ἄβυσσος-t fordítja” → „nem az ἄβυσσος szót fordítja”. **3 sor**, nem 2: a 102. és a 99. sorrendű sor (az egyedi és az összesítő minta) megjegyzése azonos szövegű, mindkettő javult; a 101. sor a „fordítja” alak. A névtábla két `ok_leiras_cella` sora (a cella a megjegyzés kezdőbetű-eltérésű alakja) és a `naplok/F241_Z16_cserek.txt` két O21-sora vele együtt (különben a `F241_Z16_csere.py --ir` visszaírná). Proveniencia: `scope=manual`, a `forras` mezőben a döntésfájl e sora. Szkript: `naplok/F241_Z16_abyssos.py`.
+
+### (b) Azonos mondat egy tábla oszlopában — DT-F241z16e
+- **A 2. tábla** a döntés szövege szerint: a Jelentés- és az UBS-cellában „—” (`e2.jelentes.nincs_hozzarendeles`, `e2.ubs.nincs_hozzarendeles`), a tábla alatt egyszer: „A »—« jelű helyekhez a szótár nem rendel jelentést.” (új `e2.ures_jel`, `dontes=var`; csak ha a táblában van ilyen cella: `md/elofordulas._ures_jeles`). TEREMT-001: 9 cella; ISTENTISZT-001: 11 cella („H8034: —”).
+- **A többi tábla** egy közös lépéssel (`lapgen/munkaszo.tabla_jegyzetek`, a `fo.py` minden nézet kész sorain): ha egy tábla egy oszlopának legalább 3 cellájában ugyanaz a legalább 8 szavas mondat áll (a kapu mérése szerint), a mondat helyén a cellában betűjel („(a)”), a tábla alatt egyszer „(a) <a mondat>”, jegyzetenként külön bekezdésben; a cella többi része marad. A mondat szövege és fajta-térképe változatlan; a cellabeli tagmondat nagy kezdőbetűt és záró pontot kap. Jelölést (link, HTML-címke, dőlt, kódspan) kettévágó mondat nem mozdul (azt a kapu fogja).
+- **A kapu BUKÁS** (`munkaszo.kapu`); elfogadási lista: `konfig.TABLA_ISMETLES_ELFOGADOTT` — **üres**: olvasói okból szükséges ismétlést nem találtam.
+- **Esetszám** (a javítás előtti mai lapon, a kapu mérése): TEREMT-001 7, HAMART-001 69, ISTENTISZT-001 23. A döntés „TEREMT-001: 7, HAMART-001: 8 eset”-et írt; a HAMART-001 és az ISTENTISZT-001 többi esete ugyanaz a hibafajta (a 3. szakasz okainak táblája, a TSK-tábla, a kapcsolatok táblája, a hatástörténet és a licenc táblája), ezért a döntés szabálya szerint javult. **Integrátori kérdés (1).**
+- Jegyzetek a lapon: TEREMT-001 6, HAMART-001 68, ISTENTISZT-001 22 (egy jegyzet több oszlop esetét is lefedheti). A HAMART-001 3. szakaszának okai-táblája alatt 31 jegyzet áll, a TSK-tábla alatt 23; egyes sorokban a cella csak jelet hordoz (pl. „| 5Móz 28:20 | (i) | (j) |”).
+
+**Technikai döntések (DT920):**
+- A jel betű, nem felső indexes szám: a „¹” a BDB átírási jelkészletébe tartozik (olvasói kapu BDB_JEL, első próbán 33/168/63 új BUKÁS), a szám a lap számozott lábjegyzetjeleivel („[1]”) keveredne.
+- A mondatbontás (a kapué és a javításé közös: `munkaszo.mondat_reszek`) a pont után nem vág rövidítésnél (ill., pl., vö., l., kb., ún., uo., ld., sz., ford., Kr. e./u.) és kisbetűs folytatásnál (a sorszám is: „a 3. pont”). Előtte a HAMART-001 egy mondata az „ill.”-nél kettévált.
+- A javítás a kész lap sorain fut (a `Lapiro` nem tud a tábla végéről; a táblákat 10 megjelenítő írja), nem megjelenítőnként.
+
+## 2. Az O66 visszaesése a Thayer-kártyán (javítva)
+Az O66 (4. gazda) a kiemelés keresőjét a héber számozásra kulcsolta (`Kornyezet._szotari_alak`: Károli Jóel 2:32 → kereső „Jóel 3:5”), és ezt a Thayer (görög szótár) kártyái is kapták. A Thayer a Károli/angol számozással idéz: az ISTENTISZT-001 Thayer-kártyáján az „ApCsel 2:21 (Jóel 2:32-ből)” Jóel 2:32-je nem volt kiemelve (régi 1 → új 0). Javítás: `Kornyezet.versek(szotar)` — a BDB a héber, a Thayer a Károli-verset keresi; teszt: `teszt_kartya.test_a_thayer_a_karoli_szamozassal_idez`. (Egy köztes próbán a versek egyszer bejárható sorozatként jöttek, és a Thayer-kereső üres lett: a `Kornyezet` most listába gyűjti őket.)
+
+## 3. Régi/új összevetés: a 3. szakasz sorrendje (O52) és az O66 kiemelései
+*scope=a három lap, alaplap (main 4592d666, ugyanazzal a generátorral) ↔ az ág feje | forras=a 3. szakasz táblasorainak igehelye; `<mark … title="…">` darabszám címenként | ts=2026-12-05*
+
+| lap | a 3. szakasz táblasorai | azonos halmaz | eltérő pozíció | `<mark>` régi → új | változó kiemelés |
+|---|---|---|---|---|---|
+| TEREMT-001 | 37 | igen | 30 | 54 → 55 | +1 „a motívum helye: Jób 41:32” (a „Jób 41:32 (héber számozás: 41:24)” idézeten; szándékolt, O66) |
+| HAMART-001 | 202 | igen | 186 | 75 → 75 | nincs |
+| ISTENTISZT-001 | 63 | igen | 50 | 24 → 24 | nincs (a Thayer-javítás után; előtte −1 Jóel 2:32) |
+
+A sorrend-változás oka: a régi lap a könyvnév betűrendjében sorolt („1Kir”, „1Kor”, „1Móz” …), az új kanonikus rendben (`konyvek.kanoni_kulcs`, O52). A sorok halmaza mindhárom lapon azonos.
+
+## 4. Versmegfeleltetés: Jób 41, 4Móz 30, Hós 12
+A 4. gazda javította (DT-F241z16b, DT-F241z16c; 64 KEZI-sor a `konkordancia/Karoli_versmegfeleltetes_javitas.tsv`-ben, tanú: `naplok/F146_mt_felmeres.tsv` és a határversek első héber szava). **A szerkesztő mai szava:** a 4Móz 30 és a Hós 12 javítása a PR-ban marad — „Igen, mindhárommal” (2026-12-05, erre a kérdésre: „Indulhat az 5. gazda, és a 4Móz 30, Hós 12 javítása is maradjon a PR-ban?”). A három fejezet ezzel a DT398 („Igen, csak a Jóel”) döntést **szűkítve módosítja**; a DT398 többi része, az **N-F146a maradéka (kb. 950 sor) nyitott marad**, ehhez nem nyúltam. Az ági döntésfájl DT-F241z16c sora kiegészítve.
+
+## 5. A 4. gazda technikai döntései (DT920; részletesen `naplok/F241_Z16_ATADO_4.md`)
+- O82: `szamitas/lxx._Szamito._strong_lemmahoz` (kisbetűs lemma ↔ nagybetűs szótári alak). O66: `bemenet/kartya.kiemel` (kereső, címke), `bdb_pontok`. O78 sablonparamétere, O57 a Minősítésben, O52 a könyvtáblán kívüli könyvvel.
+- Kapuk: `lapgen/munkaszo.py` — a belső munkaszó (BUKÁS, 10 szöveg javítva); a tábla-oszlop ismétlés (most BUKÁS, 1. pont).
+- Visszaesés-kapu: a Rövidítések „(héber rövid szótár, STEPBible)” alakja; „olvasó tartott hasznosnak”.
+- `adat/bdb_vers_jelentes.tsv` (B19) újragenerálva (csak a fejléc-hash). A közös `PARDES_DB`-t nem építettük újra.
+
+## 6. Tesztek és kapuk
+A teljes lapgen-tesztsor az 5. gazda végén futott (`futtat.py`, a gépsorban); az eredményét a 6. gazda olvassa ki újrafuttatással (l. `naplok/F241_Z16_ATADO_5.md`). A `teszt_munkaszo` (17 OK) és a `teszt_kartya` két osztálya (12 OK) külön zöld.
+
+## 7. Integrátori kérdések és jelzések
+1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap.
+2. A Jób 40 üres héber sorai: talált hiba, a szerkesztőre vár (ATADO_3).
+3. „rahab” (az indoklás adata) ↔ „rachav” (kiejtéstábla): jelzés (O74, ATADO_3).
+4. O10, O44, O71 („A Septuaginta hídja”): kézi próza, jelezve (ATADO_3).
+
+## Code-review
+*scope=`/code-review high` az ág egészére (origin/main...f1c1e5a9) | forras=az 5. gazda sessionje | ts=2026-12-05*
+
+7 lelet; **állapot: a 6. gazdára vár** (javítva / egy sor indokkal elvetve):
+1. (fontos) `munkaszo`: a kapu kulcsa a SABLON+PRÓZA szavak, a javításé az eredeti szöveg; ha az ismétlődő mondat csak IDÉZET-szóban tér el (vagy a mondat elején/végén IDÉZET áll), a kapu bukik, a javítás nem mozdít → a lap nem generálódik (a mai három lapon nem fordul elő).
+2. (fontos) `md/elofordulas`: a „»—«” mondat a `jel.nincs` „—” celláira (Funkció, PaRDeS, Strong, üres jelentés) is ráillik → félrevezető lehet (a mai három lapon nincs ilyen cella a 2. táblában).
+3. (fontos) `kereszthiv.nevelo_felold`: számnál „az 10.”, „az 11.”, „az 100.” (helyesen „a”).
+4. (fontos) `lxx._strong_lemmahoz` (O82) csak a döntés-ágon fut, a SZOVEG- és a társítás-ágon nem.
+5. (régi) `kartya_lap._szotari_alak` `setdefault`-ütközés két motívumvers MT-kulcsán.
+6. (apró) `hatastortenet._mu_olvasoi`: a csupa nagybetűs cím római száma „Ii”-re vált.
+7. (apró) `munkaszo._ep`: az idézet `\*`-a is számít → a mondat nem mozdul, a kapu bukik.
+
+
+FUGGETLEN_HELYE
+
+## Zárás
+ZARAS_HELYE
