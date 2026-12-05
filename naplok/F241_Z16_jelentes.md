@@ -1,6 +1,8 @@
-# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5–7. gazda)
+# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5–8. gazda)
 
-**Mért lelet:** a lapgen-tesztsor 583 tesztjéből 0 bukik (a 6. gazdánál 18 bukás + 1 kivétel, a 7. gazda első futásán 5); a regresszió független számlálói közül a Z16 szövegcseréi után 3 élt a lapon, most mindhárom lapon mind (14, ill. 15) áll és egyezik; a visszaesés-kapu a beolvasztott main fejének (4e8cece0) alaplapjaihoz mindhárom lapon RENDBEN; a küszöböt elért másik 3 motívum (ALVIL-001, ANTROP-001, TEREMT-002) az ágon ugyanott áll meg, mint a main-en (0 új bukás); 1 talált hiba javítva (ISTENTISZT-001: „igazolja.. H7121:”, 7 hely, a main-en is).
+**Mért lelet (a 8. gazda, 9ea04919):** az integrátori átolvasás (1) részéből 3 + 7 + 6 hely javítva (#90/#92/#93; a B rész 7 helye; 5 mellékes és a #66), az átolvasás nem látott 56 további „Strong-szám a szó helyett” cella (HAMART-001) a szerkesztőre/integrátorra vár; a lapgen-tesztsor 584 / 0 bukás; a visszaesés-kapu (a main 4e8cece0 alaplapjaihoz) és a független számlálók mindhárom lapon RENDBEN; a (2) csomag leválik (nem kezdődött el), a #75 átmeneti alakja eltér a döntés betűjétől (a TEREMT-001-en sem áll a táblák fölött; 6c).
+
+**A 7. gazda mért lelete:** a lapgen-tesztsor 583 tesztjéből 0 bukik (a 6. gazdánál 18 bukás + 1 kivétel, a 7. gazda első futásán 5); a regresszió független számlálói közül a Z16 szövegcseréi után 3 élt a lapon, most mindhárom lapon mind (14, ill. 15) áll és egyezik; a visszaesés-kapu a beolvasztott main fejének (4e8cece0) alaplapjaihoz mindhárom lapon RENDBEN; a küszöböt elért másik 3 motívum (ALVIL-001, ANTROP-001, TEREMT-002) az ágon ugyanott áll meg, mint a main-en (0 új bukás); 1 talált hiba javítva (ISTENTISZT-001: „igazolja.. H7121:”, 7 hely, a main-en is).
 
 **Az 5. gazda mért lelete:** 99 tábla-oszlop ismétlés a három lapon (TEREMT-001 7, HAMART-001 69, ISTENTISZT-001 23; az integrátori döntés 7 + 8 esetet feltételezett) → 0: 96 tábla alatti jegyzet és 2 „»—«” mondat; a kapu BUKÁS, a három lap átmegy rajta; a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666); a javítás közben 1 visszaesést találtam és javítottam (az O66 óta az ISTENTISZT-001 Thayer-kártyáján a „Jóel 2:32-ből” kiemelése elveszett).
 
@@ -80,6 +82,28 @@ Az ISTENTISZT-001 2. táblájának jegyzeteiben „A STEPBible héber szövege i
 
 Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a motívumok a Z16 javításait nem tudják próbára tenni. A tartalmukat nem javítottam, nem mértem.
 
+## 6c. Az integrátori átolvasás javításai (a 8. gazda)
+*scope=F241.Z16 8. gazda; `naplok/F241_Z16_atolvasas.md`, `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` (md5 ed30b62b…, „a 8. gazdának”) | forras=`general.py --cel lexikon2` (a gépsorban), `visszaeses_kapu.py`, `lapgen/regresszio.szamlalok`, a lapgen-tesztsor | ts=2026-12-05*
+
+**Leválasztás (a döntésfájl szabálya):** a (2) csomag (a HAMART-001 két nagy táblájának okonkénti csoportosítása, a TSK-szavazatok és a #75 végleges alakja) **nem kezdődött el**: az (1) lezárása és a (3) mellett nem fért a kontextusomba (modellbővítés: az ok címkéje ma elvész, ha az indoklás maga mondja ki; két tábla csoportos megjelenítése; 7 TSK-sablonkulcs; tesztek; több gépsoros generálás). A Z16 PR az (1)-gyel megy, a (2) a következő PR.
+
+**Javítva (02690a7c):**
+- **#90/#92/#93** (5. szakasz, összegsor): „*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő. A megfelelő 13 esetben nincs megállapítva, 1 esetben pedig a versszámozás eltérése miatt nincs párosítás.*” A vesszős tag a keret végére került, így az „Összesen” minden esetet összead; új kulcsok: `s5.osszesites.esetek.tovabba`, `.esetek.csak`, `.fuggoben_szamozas`. A `regresszio._lxx_osszesites` tagonként keres (a lefedetlen szám ValueError); teszt: `teszt_regresszio.SzamlaloMondatok`.
+- **B rész:** `{mag|a}` („az 1Móz 1–8 szakasz”), „az 1.2. pont teljes szólistája”; egy kulcsszónál külön változat (`s9.osz.bevezeto.egy`, `.egy.egyverses`, a mérés mondata a t/v/l szerint: `s9.osz.meres.mind/resz/sem`); egy szócsaládnál `s9.usz.bevezeto.egy(.elter)`; `{konyv|a}` a `s9.usz.mit.reszben`-ben és (azonos hiba) a `s9.usz.mit.egyezo`-ban; **#26:** „A helyek közül 6 több versre terjed …”, „A Károli-utalások közül 8 (5 helyhez tartozó) nem szerepel …”; **#57:** „A kizárt versek közül a szavak keresése 98 verset és szerkesztői felvetés 2 verset hozott a vizsgálatba.” (a toldalék gondja a „verset” szóval elesik).
+- **Mellékesek (a TSK-rész nélkül):** „akárcsak a 9. szakasz”; `e2.ubs_magyarazat` az oszlopfej nevével kezdődik („Az Egyesült Bibliatársaságok szótára szerinti jelentés az Egyesült Bibliatársaságok (UBS) szótárainak …”); #38: „Septuaginta: Rahlfs kiadása (CC BY 4.0)” (`adat/datasetek.tsv` LXX_OS); TEREMT 4.3 ↔ Kolofon: „A szócikkek szövegét ez a szócikk nem idézi, csak a számukat adja meg.” (az első alak, „ez a lap”, ONREF-visszaesést adott a kapun, javítva); HAMART 2Móz 10:7: „az אָבַד (ábad, „elveszni”) szót fordítja” (B76 olvasói alak, DT-F241z16a mintája; a csupasz-Strong ismert listájából a H0006 kikerül).
+- **#66:** nem kézi próza, hanem generátormondat (`s9.tanu.bevezeto`), ezért javítva: a cím középkori változatával („Ókori és középkori értelmezők”) a bevezető is „Az ókori és középkori értelmezők egyes tanúi …” (`s9.tanu.bevezeto.kozepkori`).
+
+**#75 átmeneti alakja (9ea04919) — eltérés a döntés betűjétől, az integrátornak jelezve:** a döntés szerint a mondat a TEREMT-001-en marad, a másik kettőn lekerül. Az „igaz minden sorra” tartalmi ítélet: a TEREMT-001 3 sora (Jób 42:8, 2Pét 2:4, Jel 21:1) nem hordozza a mondatot, mégis igaz rá. A motívumlista a kódban GK-05 bukás (`teszt_szerkezet.Motivumazonosito`). Ezért a számítható szabály: a mondat csak akkor áll a táblák fölött, ha minden sor indoklása vele zárul; különben a sorokon marad, és a tábla-jegyzet lépés egyszer, a tábla alatt adja. Így egyik lapon sem állít hamisat, de a TEREMT-001-en sem áll a táblák fölött. A (2) csoportosítás felváltja. Ha az integrátor más utat választ (adatjegy a motívumhoz; vagy `GK05_KIVETEL`), az egy kis commit.
+
+**Csak jelentés-sor:**
+- **#52** (TEREMT, Jób 38:16 és 38:30: UBS-oszlop ↔ 5. szakasz): adat, ellenőrizve (a 7. gazda), nem javítva.
+- **#55, #60:** nem jelenik meg a lapon (holt sablonsor: a #55 a DBH-jelentés miatt, a #60 kulcsát a #107 felülírta).
+- **#66:** l. fent (javítva, nem jelentés-sor).
+
+**Talált hiba (a szerkesztőre/integrátorra vár, a (2)-be illik):** a „Strong-szám a szó helyett” nem egy, hanem **57 cella** a HAMART-001 3. szakaszában (a Károli-csoport blokksorai: „ezekben a versekben a H4893 szót fordítja”; `alakosztaly._B_STRONGOK`, N-F218i ismert eltérés). Egyet (H0006) a döntés szerint javítottam, a többi 56 a (2) táblaátírásába illik.
+
+**Adatlelet a (2) TSK-részéhez:** a HAMART-001 15 alatti szavazatú TSK-sorainak (kb. 90) vizsgálatba kerülését a lapgen semmilyen küszöbbel nem szűri, a döntésnapló sorai. Az ok a motívum régi kereszthivatkozás-naplójában áll (`archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md` 3/d és 4/b): a nyolc fő igehely mind a 141 TSK-sorát minősítették, küszöb nélkül, a Minőségi kapu Q2 előírása szerint („minden ÚJ igehelyre mutató kereszthivatkozás saját minősítő sort kap”). Az ISTENTISZT-001 „(7 találat)” alakú sorai nem szavazatszámok (`_TALALAT_RX`).
+
 ## 7. Integrátori kérdések és jelzések
 1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap. **Az integrátor (2026-12-05, „a 6. gazdának”): egyelőre marad; a végleges alakról a mondatlista lapon való átolvasásakor dönt.** A végső generálás három lapja (23d4058c): `~/jegyzetek/218c/lapok/` (a VPS-en; `_TUDOMANYOS.md`, `_KIZARASOK.md`, `FORRAS.txt`).
 2. A Jób 40 üres héber sorai: talált hiba, a szerkesztőre vár (ATADO_3).
@@ -87,6 +111,8 @@ Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a
 4. O10, O44, O71 („A Septuaginta hídja”): kézi próza, jelezve (ATADO_3).
 5. **A HAMART-001 „2 helyen más motívum azonosítója áll” (TEREMT-002, a 7. szakasz táblájában):** nem a Z16-ból jön (a main alaplapján is), munka módban FIGYELMEZTETÉS, kiadási módban BUKÁS; a szerkesztőre vár (a lapkiadás előtt).
 6. **Elavult elfogadási sorok** (`adat/visszaeses_elfogadas.tsv`, 4 sor): a main sorai, a beolvasztott main alaplapjához mérve már nem növekedést írnak le; nem töröltem (integrátori döntések), a sorok sorsa az integrátoré.
+7. **(8. gazda) A #75 átmeneti alakja:** a, b vagy c (6c); javaslat: (a), a (2) felváltja.
+8. **(8. gazda) 56 cella „Strong-szám a szó helyett”** a HAMART-001 3. szakaszában (6c): a (2) táblaátírásába?
 
 ## Code-review
 *scope=`/code-review high` az ág egészére (origin/main...f1c1e5a9) | forras=az 5. gazda sessionje | ts=2026-12-05*
