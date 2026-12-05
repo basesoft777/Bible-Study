@@ -11,11 +11,11 @@ pardes_szint	Peshat	Peshat	elofordulasok.tsv pardes_szint
 pardes_szint	Remez	Remez	elofordulasok.tsv pardes_szint
 pardes_szint	Drash	Drash	elofordulasok.tsv pardes_szint
 pardes_szint	Sod	Sod	elofordulasok.tsv pardes_szint
-megbizhatosag	magas	magas	elofordulasok.tsv megbizhatosag
-megbizhatosag	közepes	közepes	elofordulasok.tsv megbizhatosag
-megbizhatosag	alacsony	alacsony	elofordulasok.tsv megbizhatosag
-azonositas_modja	tartalom-alapú	tartalom-alapú	elofordulasok.tsv azonositas_modja
-azonositas_modja	szó-szintű-gépi	szó-szintű-gépi	elofordulasok.tsv azonositas_modja
+megbizhatosag	magas	biztos	uj
+megbizhatosag	közepes	kevésbé biztos	uj
+megbizhatosag	alacsony	bizonytalan	uj
+azonositas_modja	tartalom-alapú	a vers tartalma alapján	uj
+azonositas_modja	szó-szintű-gépi	a szó gépi azonosítása alapján	uj
 azonositas_modja	kikövetkeztetett	kikövetkeztetett	elofordulasok.tsv azonositas_modja
 szotar	BDB	BDB	jelentes_cella
 szotar	Thayer	Thayer	jelentes_cella
@@ -34,7 +34,7 @@ halo_leiras	strong	A lánc héber és görög szavai a teljes Ó- és Újszövet
 halo_leiras	karoli	A lánc szavainak magyar megfelelői a teljes Károli-fordításban	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
 halo_leiras	szotar	ahol a héber és a görög szótár ezeknél a szavaknál egy verset idéz	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
 szotari_pont	1	Alapjelentés	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
-szotari_pont	2	Mélységi szócikk	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
+szotari_pont	2	Részletes szócikk	uj
 szotari_pont	3	Teológiai szócikk	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
 szotari_pont	4	Jelentésszerkezet, szemantikai mező	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
 szotari_pont	5	Tömör jelentés, előfordulás	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
@@ -97,7 +97,7 @@ azonossag	referenciális	Utalás-motívum: azonosságát az adja, hogy a helyek 
 azonossag	fogalmi	Fogalmi motívum: azonosságát egy fogalom adja, amelyet a helyek különböző szavakkal mondanak ki.	AZONOSSAG_OLVASOI
 azonossag	strukturális	Szerkezeti motívum: azonosságát nem egyetlen szó adja, hanem egy szerkezet, amelyet több szó együtt hordoz.	AZONOSSAG_OLVASOI
 szotari_pont_mondatkozi	1	alapjelentés	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
-szotari_pont_mondatkozi	2	mélységi szócikk	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
+szotari_pont_mondatkozi	2	részletes szócikk	uj
 szotari_pont_mondatkozi	3	teológiai szócikk	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
 szotari_pont_mondatkozi	4	jelentésszerkezet, szemantikai mező	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
 szotari_pont_mondatkozi	5	tömör jelentés, előfordulás	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
@@ -119,8 +119,8 @@ forras	B38	a visszhang-megfelelők táblája	olvasoi_forrasnev (a kézi forráss
 forras	B74	az SBL Greek New Testament apparátusa	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 kezi_forrasfajl	konkordancia/Vulgata_Clementina.tsv	a Vulgata (Clementina)	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 irod_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906)	FAJL_TELJES_NEV
-irod_szotar	konkordancia/TBESG.txt	TBESG (Translators Brief lexicon of Extended Strongs for Greek)	uj
-irod_szotar	konkordancia/TBESH.txt	TBESH (Translators Brief lexicon of Extended Strongs for Hebrew)	uj
+irod_szotar	konkordancia/TBESG.txt	TBESG (a STEPBible görög rövid szótára)	uj
+irod_szotar	konkordancia/TBESH.txt	TBESH (a STEPBible héber rövid szótára)	uj
 irod_szotar	konkordancia/UBS_DNTG_referenciak.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DNTG_jelentesek.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DBH_referenciak.tsv	UBS DBH (UBS Dictionary of Biblical Hebrew — Semantic Dictionary of Biblical Hebrew)	FAJL_TELJES_NEV
@@ -208,11 +208,11 @@ kiadasi_adat	lexikon_cim	Logosz-lexikon	LEXIKON_CIM_HU
 kiadasi_adat	kanonikus_alap	https://logoszlexikon.hu	KANONIKUS_ALAP_URL
 kiadasi_adat	nyilt_mag_doi	10.5281/zenodo.24141612	NYILT_MAG_DOI
 kiadasi_adat	karoli_strong_doi	10.5281/zenodo.24141884	KAROLI_STRONG_DOI
-azonossag_tipus	lexikai	lexikai	AZONOSITO_MEZOK
-azonossag_tipus	formulaikus	formulaikus	AZONOSITO_MEZOK
-azonossag_tipus	referenciális	referenciális	AZONOSITO_MEZOK
-azonossag_tipus	fogalmi	fogalmi	AZONOSITO_MEZOK
-azonossag_tipus	strukturális	strukturális	AZONOSITO_MEZOK
+azonossag_tipus	lexikai	szavas motívum	uj
+azonossag_tipus	formulaikus	fordulat-motívum	uj
+azonossag_tipus	referenciális	utalás-motívum	uj
+azonossag_tipus	fogalmi	fogalmi motívum	uj
+azonossag_tipus	strukturális	szerkezeti motívum	uj
 kolofon_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB-szótár	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/TBESG.txt	STEPBible görög rövid szótára (TBESG)	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/TBESH.txt	STEPBible héber rövid szótára (TBESH)	OLVASOI_FORRASNEV

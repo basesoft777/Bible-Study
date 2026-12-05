@@ -392,7 +392,7 @@ def megjelenit(iro, modell, keret, forrasok):
     K.olvasoi_bekezdes(iro, _osszegzo(ny, modell.osszegzes))
     iro.sor(ny.s('e2.hatokor', n=modell.osszegzes.helyek, tabla=ny.nev('forras', 'B03'), szakasz=szakasz,
                  alpont=ALPONT_SZOVEG, cimketabla=ny.nev('forras', 'B16'), bdb=ny.nev('forras', 'B19'),
-                 thayer=ny.nev('forras', 'B21'), datum=modell.jelentes_dontes))
+                 thayer=ny.nev('forras', 'B21')))
     iro.ures()
     jegyzetek, soronkent = _jegyzetek(ny, modell)
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC))
@@ -407,8 +407,7 @@ def megjelenit(iro, modell, keret, forrasok):
     if modell.kozos_olvasoi is not None:
         iro.sor(prov('közös forrásmegjelölés: {}', modell.kozos_olvasoi), prov('eredeti: {}', modell.kozos_eredeti))
         iro.ures()
-    iro.sor(ny.s('e2.ubs_magyarazat', datum=modell.ubs_dontes, forditastabla=ny.nev('forras', 'B14'),
-                 dbh=ny.nev('forras', 'B33'), megfeleltetes=ny.nev('forras', 'B34')))
+    iro.sor(ny.s('e2.ubs_magyarazat', forditastabla=ny.nev('forras', 'B14'), megfeleltetes=ny.nev('forras', 'B34')))
     iro.ures()
     iro.cimsor(4, ny.s('cim.alpont', szakasz=szakasz, alpont=ALPONT_SZOVEG, cim=ny.s('cim.elofordulasok.szoveg')))
     iro.ures()

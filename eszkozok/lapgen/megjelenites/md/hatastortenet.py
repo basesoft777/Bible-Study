@@ -278,9 +278,9 @@ def _tanu_forras(ny, t):
     if t.lekerdezve is None:
         raise KapuHiba('9.: a tanú sorához (%s) nincs lekérdezési dátum' % t.forras.value)
     if t.forras is TanuForras.CHAIN_LINEAGE:
-        return ny.s('s9.tanu.forras.chain_lineage.biblindex' if t.biblindex else 's9.tanu.forras.chain_lineage',
-                    datum=t.lekerdezve)
-    return ny.s(_TANU_FORRAS[t.forras], datum=t.lekerdezve)
+        return ny.s('s9.tanu.forras.chain_lineage.biblindex' if t.biblindex else 's9.tanu.forras.chain_lineage')
+    # A lekérdezés dátuma proveniencia, nem olvasói adat: a lapon nem áll (F241.Z16, O103).
+    return ny.s(_TANU_FORRAS[t.forras])
 
 
 def _tanuk(iro, ny, tk):
