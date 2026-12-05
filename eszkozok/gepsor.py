@@ -12,6 +12,7 @@ Használat (a repó gyökeréből, bármelyik worktree-ből; a sor a worktree-k 
     python eszkozok/gepsor.py futtat --hatul --leiras "mérés" -- <parancs>   # alacsony elsőbbség: csak ha senki nem vár
     python eszkozok/gepsor.py allapot          # ki fut, ki vár (sorrendben); a halott jegyeket nem törli
     python eszkozok/gepsor.py naplo [--nap N]  # a várakozási napló összesítése (jegyenként: várt és futott perc)
+    python eszkozok/gepsor.py leszed [--futo] [--szaraz]  # átadás előtt: a saját repó várakozó (--futo: futó) jegyei le (F265)
 Kódból:
     import gepsor
     with gepsor.Sor('push_elott.py teljes kapu', kizarolagos=True):
@@ -504,6 +505,101 @@ class Sor(object):
         return False
 
 
+def _megol(pid, plat=None):
+    """A folyamat (és gyerekei) leállítása; True, ha a parancs lefutott. A hívó előbb a pid azonosságát ellenőrzi."""
+    try:
+        if os.name == 'nt':
+            return subprocess.call(['taskkill', '/PID', str(int(pid)), '/T', '/F'], stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL) == 0
+        import signal
+        try:
+            pgid = os.getpgid(int(pid))
+            if pgid == int(pid) and pgid != os.getpgid(0):
+                os.killpg(pgid, signal.SIGTERM)   # a saját csoportjának vezetője: a gyerekei is leállnak
+                return True
+        except OSError:
+            pass
+        os.kill(int(pid), signal.SIGTERM)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def _sajat_ut(ut):
+    return os.path.normcase(os.path.realpath(ut or ''))
+
+
+def _a_munkakonyvtare(adat, gyoker):
+    """A jegy munkakönyvtára a megadott repógyökér vagy annak alkönyvtára-e."""
+    if not isinstance(adat, dict) or not adat.get('munkakonyvtar'):
+        return False
+    mk = _sajat_ut(adat['munkakonyvtar'])
+    gy = _sajat_ut(gyoker)
+    return mk == gy or mk.startswith(gy + os.sep)
+
+
+def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=folyamat, megol=_megol, kiir=print):
+    """A hívó session saját munkakönyvtárának jegyeit leveszi a sorról (átadás előtt: az elavuló futás ne foglalja a gépet).
+    A várakozó jegyet törli (a váró folyamat a következő újranézésnél hibával kilép: „a saját jegy eltűnt a sorból”); a futót
+    csak `futo=True`-val állítja le, és csak ha a pid él, és az indulási ideje a jegyé (újrahasznosult pid-hez nem nyúl). Más
+    munkakönyvtár, más gép vagy platform jegyét, a saját folyamat jegyét és az olvashatatlan jegyet soha nem érinti
+    (CLAUDE.md Munkamód 7.). Visszaad: [(jegynév, eredmény)], ahol az eredmény: levéve / leállítva / halott: törölve /
+    kihagyva: <ok>."""
+    konyvtar = konyvtar or sor_konyvtar()
+    gyoker = gyoker or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sor = allapot(konyvtar, folyamat_fn)
+    rendes = [(n, adat) for n, adat, _el, _ok in sor if not n.endswith(HATUL_UTOTAG)]
+    vannak = varakozok(rendes, helyek_szama(konyvtar))
+    ki = []
+    for n, adat, el, ok in sor:
+        if not _a_munkakonyvtare(adat, gyoker):
+            continue
+        leiras = adat.get('leiras', '?')
+        if adat.get('pid') == os.getpid():
+            ki.append((n, 'kihagyva: a saját folyamat jegye'))
+        elif not el:
+            if szaraz:
+                ki.append((n, 'halott (%s): törölné' % ok))
+            else:
+                ki.append((n, 'halott: törölve' if halott_torol(konyvtar, n, folyamat_fn) else 'kihagyva: a törlés nem sikerült'))
+        elif adat.get('gep') != socket.gethostname() or adat.get('platform') != platform_jel():
+            ki.append((n, 'kihagyva: más gép/platform jegye'))
+        elif n.endswith(HATUL_UTOTAG) or n in vannak:
+            if szaraz:
+                ki.append((n, 'várakozik: levenné'))
+            else:
+                try:
+                    os.remove(os.path.join(konyvtar, n))
+                except FileNotFoundError:
+                    pass
+                except OSError as e:
+                    ki.append((n, 'kihagyva: %s' % e))
+                    continue
+                naplo_ir(konyvtar, 'vege', _tozs(n), 'hatul' if n.endswith(HATUL_UTOTAG) else 'rendes', leiras,
+                         vart=max(0.0, time.time() - float(adat.get('ts', time.time()))))
+                ki.append((n, 'levéve (várakozott)'))
+        elif not futo:
+            ki.append((n, 'kihagyva: fut (leállítása: --futo)'))
+        else:
+            _, indulas = folyamat_fn(adat.get('pid'))
+            if indulas is not None and adat.get('indulas') is not None and indulas != adat.get('indulas'):
+                ki.append((n, 'kihagyva: a pid más folyamaté'))
+            elif szaraz:
+                ki.append((n, 'fut: leállítaná'))
+            elif megol(adat.get('pid')):
+                try:
+                    os.remove(os.path.join(konyvtar, n))
+                except OSError:
+                    pass
+                naplo_ir(konyvtar, 'vege', _tozs(n), 'rendes', leiras)
+                ki.append((n, 'leállítva (futott)'))
+            else:
+                ki.append((n, 'kihagyva: a leállítás nem sikerült'))
+        if kiir and ki and ki[-1][0] == n:
+            kiir('[sor] %s: %s -- %s' % (ki[-1][1], leiras, n))
+    return ki
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='A gép nehéz futásainak közös FIFO-sora (lapgen, teljes kapu).')
     al = ap.add_subparsers(dest='parancs')
@@ -516,7 +612,15 @@ def main(argv=None):
     al.add_parser('allapot', help='a sor jegyei érkezési sorrendben')
     nf = al.add_parser('naplo', help='a várakozási napló összesítése jegyenként')
     nf.add_argument('--nap', type=float, default=None, help='csak az utolsó N nap belépései')
+    lf = al.add_parser('leszed', help='a saját munkakönyvtár (repó) várakozó jegyeit leveszi a sorról (átadás előtt)')
+    lf.add_argument('--futo', action='store_true', help='a saját futó folyamatot is leállítja (pid- és indulásiidő-ellenőrzéssel)')
+    lf.add_argument('--szaraz', action='store_true', help='csak kiírja, mit venne le')
     a = ap.parse_args(argv)
+    if a.parancs == 'leszed':
+        eredmeny = leszed(futo=a.futo, szaraz=a.szaraz)
+        if not eredmeny:
+            print('A saját munkakönyvtárnak nincs jegye a gép sorában (%s).' % sor_konyvtar())
+        return 0
     if a.parancs == 'allapot':
         sor = allapot()
         if not sor:

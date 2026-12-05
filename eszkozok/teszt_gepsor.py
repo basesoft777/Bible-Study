@@ -631,5 +631,93 @@ class GepsorTeszt(unittest.TestCase):
         self.assertIn('[kizárólagos]', szoveg)
 
 
+class LeszedTeszt(unittest.TestCase):
+    """`gepsor.py leszed` (F265): a session a saját repója várakozó (kérésre futó) jegyeit leveszi; idegenhez nem nyúl."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix='gepsor_leszed_')
+        self.kv = os.path.join(self.tmp, 'gepsor')
+        self.saj = os.path.join(self.tmp, 'sajat_worktree')
+        self.idegen = os.path.join(self.tmp, 'idegen_worktree')
+        os.makedirs(self.kv)
+        os.makedirs(os.path.join(self.saj, 'eszkozok'))
+        self.leallitott = []
+        self._env = {k: os.environ.pop(k, None) for k in (gepsor.HELYEK_VALTOZO,)}
+
+    def tearDown(self):
+        for k, v in self._env.items():
+            if v is not None:
+                os.environ[k] = v
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _jegy(self, nev, mk, pid=4242, **adat):
+        alap = {'pid': pid, 'indulas': 1, 'gep': GEP, 'platform': PLAT, 'leiras': 'futás', 'ts': time.time(),
+                'kezdet': 'most', 'munkakonyvtar': mk, 'kizarolagos': True, 'hatul': False}
+        alap.update(adat)
+        with open(os.path.join(self.kv, nev), 'w', encoding='utf-8') as f:
+            json.dump(alap, f)
+        return nev
+
+    def _leszed(self, **kw):
+        kw.setdefault('folyamat_fn', lambda pid: (True, 1))
+        kw.setdefault('megol', lambda pid: self.leallitott.append(pid) or True)
+        kw.setdefault('kiir', None)
+        return dict(gepsor.leszed(konyvtar=self.kv, gyoker=self.saj, **kw))
+
+    def test_a_sajat_varakozo_jegy_le_a_futo_es_az_idegen_marad(self):
+        fut = self._jegy('00000000000000000001_1_aa.jegy', self.idegen, pid=11)
+        sajat_vár = self._jegy('00000000000000000002_2_bb.jegy', self.saj, pid=22)
+        idegen_vár = self._jegy('00000000000000000003_3_cc.jegy', self.idegen, pid=33)
+        ki = self._leszed()
+        self.assertIn('levéve', ki[sajat_vár])
+        self.assertEqual(gepsor.jegyek(self.kv), [fut, idegen_vár])
+        self.assertEqual(self.leallitott, [])
+
+    def test_a_sajat_futo_csak_futoval_all_le_idegen_futo_soha(self):
+        sajat_fut = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11)
+        ki = self._leszed()
+        self.assertIn('kihagyva', ki[sajat_fut])
+        self.assertEqual(gepsor.jegyek(self.kv), [sajat_fut])
+        ki = self._leszed(futo=True)
+        self.assertIn('leállítva', ki[sajat_fut])
+        self.assertEqual(self.leallitott, [11])
+        self.assertEqual(gepsor.jegyek(self.kv), [])
+        idegen_fut = self._jegy('00000000000000000002_2_bb.jegy', self.idegen, pid=22)
+        self.assertEqual(self._leszed(futo=True), {})
+        self.assertEqual(self.leallitott, [11])
+        self.assertEqual(gepsor.jegyek(self.kv), [idegen_fut])
+
+    def test_ujrahasznosult_pid_futojat_nem_allitja_le(self):
+        nev = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11, indulas=111)
+        ki = self._leszed(futo=True, folyamat_fn=lambda pid: (True, 222))
+        self.assertTrue(nev not in ki or 'kihagyva' in ki[nev] or 'halott' in ki[nev])
+        self.assertEqual(self.leallitott, [])
+
+    def test_mas_gep_jegye_es_a_sajat_folyamat_jegye_marad(self):
+        mas = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11, gep='masik-gep')
+        en = self._jegy('00000000000000000002_%d_bb.jegy' % os.getpid(), self.saj, pid=os.getpid())
+        ki = self._leszed(futo=True)
+        self.assertIn('kihagyva', ki[mas])
+        self.assertIn('kihagyva', ki[en])
+        self.assertEqual(gepsor.jegyek(self.kv), [mas, en])
+        self.assertEqual(self.leallitott, [])
+
+    def test_halott_sajat_jegy_torlodik_es_a_szaraz_futas_nem_valtoztat(self):
+        halott = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11)
+        ki = self._leszed(szaraz=True, folyamat_fn=lambda pid: (False, None))
+        self.assertIn('törölné', ki[halott])
+        self.assertEqual(gepsor.jegyek(self.kv), [halott])
+        ki = self._leszed(folyamat_fn=lambda pid: (False, None))
+        self.assertIn('törölve', ki[halott])
+        self.assertEqual(gepsor.jegyek(self.kv), [])
+
+    def test_naplozza_a_levetelt(self):
+        self._jegy('00000000000000000001_1_aa.jegy', self.idegen, pid=11)
+        self._jegy('00000000000000000002_2_bb.jegy', self.saj, pid=22)
+        self._leszed()
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([s['esemeny'] for s in sorok], ['vege'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
