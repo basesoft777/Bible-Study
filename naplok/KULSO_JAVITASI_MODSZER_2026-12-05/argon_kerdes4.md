@@ -16,7 +16,7 @@
    *Következtetés:* Az LLM-ek figyelmi mechanizmusa (attention) elvérzik az 5 000 bájtos, többszörösen felülírt folyószövegen („kivétel kivétele”) és a 8 generációs „telefonjáték” átadókon [K]. Az ügynökök hallucinálni fogják a hatókört, vagy kiesnek belőle (ahogy a 2. gyökér Sol-terve is kiesett korábban az átadókból: `IRANY.md` „Futó szálak / Második kivétel” [T]) [K].
 
 3. **Terv-valóság szakadás az elavult `adat/terv_lepesek.tsv` miatt (Magas)**
-   *Tények:* A CI-vel védett `adat/terv_lepesek.tsv` a 241-es szálon Z15-nél megáll; sem a 9 sessiont felemésztő Z16, sem az új módszer (DT-F241jm) nincs benne (`adat/terv_lepesek.tsv`) [T].
+   *Tények:* A CI-vel védett `adat/terv_lepesek.tsv` a 241-es szálon Z15-nél megáll; sem a 9 sessiont felemésztő Z16, sem az új módszer (DT1053) nincs benne (`adat/terv_lepesek.tsv`) [T].
    *Következtetés:* A kanonikus terv vakon repül; az új módszer 5–6 fázisa gépi sorvezető nélkül szét fog esni az átadások során [K].
 
 4. **Kommunikációs vakság a két gép között (`SendMessage` blokkolás és 400 karakteres hack) (Közepes/Magas)**
@@ -68,7 +68,7 @@
    *Mit nyer a szerkesztő:* Tiszta `main` ág, 0 futó örökség-PR, az új módszer tiszta lappal indul [K].
 
 2. **Kanonikus terv- és irány-takarítás (`terv_lepesek.tsv` + `IRANY.md`) (Ár: ~1 session-óra)**
-   *Lépés:* Az új módszer (DT-F241jm) összes lépése bekerül az `adat/terv_lepesek.tsv`-be (`Z17_forrasnyom_es_kapuk`, `Z18_friss_olvaso`, `Z19_hibafajta_javitasok`, `Z20_megallasi_pont_20h`, `Z21_zaro_meres`), rögzített mércével és bemeneti fájl-hivatkozással (beleértve a számokat felmondó mondatok táblára cserélését és a 20 órás megállási pontot) [K]. Ezzel egy időben az `IRANY.md` 5 000 bájtos bekezdése 10 soros, kivételmentes állapottá tömörül [K].
+   *Lépés:* Az új módszer (DT1053) összes lépése bekerül az `adat/terv_lepesek.tsv`-be (`Z17_forrasnyom_es_kapuk`, `Z18_friss_olvaso`, `Z19_hibafajta_javitasok`, `Z20_megallasi_pont_20h`, `Z21_zaro_meres`), rögzített mércével és bemeneti fájl-hivatkozással (beleértve a számokat felmondó mondatok táblára cserélését és a 20 órás megállási pontot) [K]. Ezzel egy időben az `IRANY.md` 5 000 bájtos bekezdése 10 soros, kivételmentes állapottá tömörül [K].
    *Mit nyer a szerkesztő:* Az ügynökök indulási kontextusa radikálisan tisztul, a 20 órás megállási pont és az új módszer gépi kapuval védett törvénnyé válik [K].
 
 3. **A repón kívüli döntésfájl és `scp` kiváltása git-alapú briefre (Ár: ~1 session-óra)**
