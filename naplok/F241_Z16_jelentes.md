@@ -1,4 +1,6 @@
-# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5–8. gazda)
+# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5–9. gazda)
+
+**Mért lelet (a 9. gazda, 3732c437):** az integrátori lap-átolvasás két új hibafajtája javítva: „száma {n|A}” 3 sablonsorban (a lapon 1 hely: HAMART-001 „száma A 2” → 0), számjeggyel kezdődő generált mondat 10 sablonsorban (a lapon 11 hely: TEREMT-001 2, HAMART-001 5, ISTENTISZT-001 4 → 0); új BUKÁS-kapu a kész lap gépi szövegén (`lapgen.munkaszo.szamkezdet_talalatok`), első futásán 6 téves találat (a BDB-összefoglaló „(3 szakasz)” zárójele), javítva; a lapgen-tesztsor 589 / 0 bukás; a visszaesés-kapu (main 4e8cece0) és a számlálók mindhárom lapon RENDBEN. A lapok nem kiadhatók: a Z16 javítókör lezárása, a kiadás a mondatfajtánkénti javítás (DT-F241jm) után.
 
 **Mért lelet (a 8. gazda, 9ea04919):** az integrátori átolvasás (1) részéből 3 + 7 + 6 hely javítva (#90/#92/#93; a B rész 7 helye; 5 mellékes és a #66), az átolvasás nem látott 56 további „Strong-szám a szó helyett” cella (HAMART-001) a szerkesztőre/integrátorra vár; a lapgen-tesztsor 584 / 0 bukás; a visszaesés-kapu (a main 4e8cece0 alaplapjaihoz) és a független számlálók mindhárom lapon RENDBEN; a (2) csomag leválik (nem kezdődött el), a #75 átmeneti alakja eltér a döntés betűjétől (a TEREMT-001-en sem áll a táblák fölött; 6c).
 
@@ -103,6 +105,27 @@ Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a
 **Talált hiba (a szerkesztőre/integrátorra vár, a (2)-be illik):** a „Strong-szám a szó helyett” nem egy, hanem **57 cella** a HAMART-001 3. szakaszában (a Károli-csoport blokksorai: „ezekben a versekben a H4893 szót fordítja”; `alakosztaly._B_STRONGOK`, N-F218i ismert eltérés). Egyet (H0006) a döntés szerint javítottam, a többi 56 a (2) táblaátírásába illik.
 
 **Adatlelet a (2) TSK-részéhez:** a HAMART-001 15 alatti szavazatú TSK-sorainak (kb. 90) vizsgálatba kerülését a lapgen semmilyen küszöbbel nem szűri, a döntésnapló sorai. Az ok a motívum régi kereszthivatkozás-naplójában áll (`archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md` 3/d és 4/b): a nyolc fő igehely mind a 141 TSK-sorát minősítették, küszöb nélkül, a Minőségi kapu Q2 előírása szerint („minden ÚJ igehelyre mutató kereszthivatkozás saját minősítő sort kap”). Az ISTENTISZT-001 „(7 találat)” alakú sorai nem szavazatszámok (`_TALALAT_RX`).
+
+## 6d. A lap-átolvasás új leletei: „száma {n|A}” és a számjeggyel kezdődő mondat (a 9. gazda)
+*scope=F241.Z16 9. gazda, az ág 3732c437 feje; `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` „a 9. gazdának” (md5 8abea829…) | forras=`general.py --cel lexikon2` (a gépsorban), `visszaeses_kapu.py`, `lapgen/regresszio.szamlalok`, `lapgen/munkaszo.szamkezdet_talalatok`, a lapgen-tesztsor | ts=2026-12-05*
+
+**(i) „száma {n|A}” → „száma {n}”** (`s9.usz.bevezeto.tematikus`, `.szo_nelkul`, `.szopar`): a névelős szám a mondat közepén „száma A 2” lett (HAMART-001, 9. szakasz). Most: „A vizsgált görög szócsaládok száma 2; …”; a három lapon „száma A” 0 hely.
+
+**(ii) Számjeggyel kezdődő generált mondat** (10 sablonsor, `dontes=var`, a mondatlistában `L9ii`):
+- `e2.megb.vegyes`: „A helyek közül 38 biztosabban, 5 kevésbé biztosan azonosítható.”; `e2.megb.mind`: „Mind a 20 hely azonosítása biztos.”
+- `s5.hid.fuggoben`: „Ez a szócikk 13 vers görög megfelelőjét nem állapítja meg.”; `s5.hid.szamozas`: „A versszámozás eltérése miatt 1 verset ez a szócikk nem párosít.”; `s5.hid.minusz`: „A szónak 1 versben nincs görög megfelelője.”
+- `s7.lelet` (`.alacsony`, `.mind_magas`): „A motívum helyei közötti 56 kapcsolat 42 igehelyet köt össze: …”
+- `s8.lelet` (`.nyitott`): „A motívumot 3 kapcsolat köti 2 másik motívumhoz (…), mind „szomszédos”; …”
+
+**Kapu (BUKÁS, a javítással együtt, `IRANY.md` 1. szál):** `lapgen.munkaszo.szamkezdet_talalatok` a kész lap minden során (a `kapu` része, a generálás minden lapon futtatja). Mérés: a mondat (`.!?` határ; a pontosvessző utáni tagmondat nem mondat) első számjegye a `SABLON` tartományban. Nem mondat, technikai döntés (DT920): a cím (`#`) és a tábla sora (`|`; a cella nem mondat: „3 versben”); nem szám: a sorszám („2.”), a könyvrövidítés („1Móz”); a nyitó zárójel nem mondatkezdet. A szótári idézet (`IDEZET`) és a kézi próza nem mérődik. Első futás: 6 téves találat (HAMART-001 5, ISTENTISZT-001 1: a BDB-összefoglaló „5. – 7. (3 szakasz): …” zárójeles száma) → a zárójel kivétel, teszttel. Tesztek: `teszt_munkaszo.SzamKezdet` (5). A teljes lapot néző nyelvi kapu többi hibafajtája a DT-F241jm (B) lépése.
+
+**A push előtti 4 bukott lépés (a 7. átadó 8. pontja):**
+- **E26:** `DT-F241z16a…h` → `DT-F241zza…zzh` minden hivatkozással (30 fájl); `DT-F241z15c` → `DT1048` (a main számkiosztása szerint, ab7a6d5a: z15c → ze → DT1048). A `konkordancia/Karoli_versmegfeleltetes.tsv` átírása elavulttá tette a B19 pillanatképet (`adat/bdb_vers_jelentes.tsv` fejléc-hashe): azonos `--ts`-sel újragenerálva, csak a fejlécsor változott (3732c437).
+- **E46:** `TERKEP.md` újragenerálva.
+- **`test_szabalyok.KimenetiCsereTilalomTeszt`:** a listán `ismetles.jeloles_nelkul` (a 6. gazda átnevezése) és `munkaszo._ep` (mérés, a lapot nem írja).
+- A többi: l. a „push előtt” sort lent.
+
+PUSH_ELOTT_HELYE
 
 ## 7. Integrátori kérdések és jelzések
 1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap. **Az integrátor (2026-12-05, „a 6. gazdának”): egyelőre marad; a végleges alakról a mondatlista lapon való átolvasásakor dönt.** A végső generálás három lapja (23d4058c): `~/jegyzetek/218c/lapok/` (a VPS-en; `_TUDOMANYOS.md`, `_KIZARASOK.md`, `FORRAS.txt`).
