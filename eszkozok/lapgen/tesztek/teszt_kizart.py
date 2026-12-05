@@ -283,6 +283,23 @@ class RegiAgak(unittest.TestCase):
                                                   szavak=()))
 
 
+class KozosZaro(unittest.TestCase):
+    """#75 (az integrátori átolvasás; döntésfájl 2026-12-05, a 8. gazdának): a közös záró mondat csak akkor kerül a
+    táblák fölé, ha minden sor indoklása ezzel zárul; ha egy sorra nem igaz, a sorokon marad."""
+
+    MONDAT = 'A kritérium szava nélkül a versek nem tartoznak a motívumba.'
+
+    def _sor(self, szoveg):
+        return type('V', (), {'lapra': (szoveg, 'B04', 'indoklas', None), 'indok': None})()
+
+    def test_nem_minden_sorra_igaz_a_sorokon_marad(self):
+        sorok = [self._sor('Más szó áll a versben. ' + self.MONDAT) for _ in range(4)]
+        sorok.append(self._sor('A szó áll, de általános használatban, a genezisi szerkezet nélkül.'))
+        mondat, ki = vizsgalt_be.kozos_zaro(None, sorok, 3, 8)
+        self.assertIsNone(mondat)
+        self.assertTrue(all(v.indok is None for v in ki))
+
+
 class EgyVersesCsoport(unittest.TestCase):
     """Z13, O53 (az integrátor, 2026-12-01, a visszaesés-kapu 3. pontja): n=1-nél a „Miért” cella a nem-csoportos
     alak (nincs „kizárt 1 versből itt csak az első”), az önállóan álló „Indok” cella nagybetűvel kezdődik; n>1-nél

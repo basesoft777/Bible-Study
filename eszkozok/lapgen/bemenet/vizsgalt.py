@@ -320,7 +320,7 @@ def _zaro_mondat(szoveg):
 
 def kozos_zaro(b, sorok, min_sor, min_szo):
     """A táblában sok sor végén álló azonos záró mondat (F241.Z16, O49): ha egy legalább `min_szo` szavas utolsó
-    mondat legalább `min_sor` sor indoklásának végén áll, a sorokról leválik, és egyszer, a tábla alatt kerül a lapra.
+    mondat legalább `min_sor` sor indoklásának végén áll, és minden sor indoklása ezzel zárul (#75), a sorokról leválik, és egyszer, a tábla alatt kerül a lapra.
     Visszaad: (a közös mondat kézi szövegként vagy None, a sorok: a leválasztottaknál új indoklás-darabokkal). Az
     indoklás szövege nem változik, csak a lapra kerülő tagolása; a mondat a forrás saját szava."""
     szamlalo = {}
@@ -334,6 +334,11 @@ def kozos_zaro(b, sorok, min_sor, min_szo):
     if not jeloltek:
         return None, sorok
     mondat = jeloltek[-1][1]
+    # a mondat csak ott áll a táblák fölött, ahol minden sorra igaz: minden sor indoklása ezzel zárul (az integrátori
+    # átolvasás #75; döntésfájl 2026-12-05, a 8. gazdának; az (a) út, mert az „igaz” tartalmi ítélet, és a motívumlista a
+    # kódban GK-05); különben a sorokon marad, ahol a tábla-jegyzet lépés egyszer, a tábla alatt adja
+    if any(v.lapra is not None and _zaro_mondat(v.lapra[0])[1] != mondat for v in sorok):
+        return None, sorok
     forras = None
     for v in sorok:
         if v.lapra is None:
