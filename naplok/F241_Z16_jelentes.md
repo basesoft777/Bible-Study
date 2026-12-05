@@ -1,12 +1,14 @@
-# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5. gazda zárása)
+# F241.Z16 — jelentés (a TEREMT-001 javítóköre; az 5–7. gazda)
 
-**Mért lelet:** 99 tábla-oszlop ismétlés a három lapon (TEREMT-001 7, HAMART-001 69, ISTENTISZT-001 23; az integrátori döntés 7 + 8 esetet feltételezett) → 0: 96 tábla alatti jegyzet és 2 „»—«” mondat; a kapu BUKÁS, a három lap átmegy rajta; a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666); a javítás közben 1 visszaesést találtam és javítottam (az O66 óta az ISTENTISZT-001 Thayer-kártyáján a „Jóel 2:32-ből” kiemelése elveszett).
+**Mért lelet:** a lapgen-tesztsor 583 tesztjéből 0 bukik (a 6. gazdánál 18 bukás + 1 kivétel, a 7. gazda első futásán 5); a regresszió független számlálói közül a Z16 szövegcseréi után 3 élt a lapon, most mindhárom lapon mind (14, ill. 15) áll és egyezik; a visszaesés-kapu a beolvasztott main fejének (4e8cece0) alaplapjaihoz mindhárom lapon RENDBEN; a küszöböt elért másik 3 motívum (ALVIL-001, ANTROP-001, TEREMT-002) az ágon ugyanott áll meg, mint a main-en (0 új bukás); 1 talált hiba javítva (ISTENTISZT-001: „igazolja.. H7121:”, 7 hely, a main-en is).
+
+**Az 5. gazda mért lelete:** 99 tábla-oszlop ismétlés a három lapon (TEREMT-001 7, HAMART-001 69, ISTENTISZT-001 23; az integrátori döntés 7 + 8 esetet feltételezett) → 0: 96 tábla alatti jegyzet és 2 „»—«” mondat; a kapu BUKÁS, a három lap átmegy rajta; a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666); a javítás közben 1 visszaesést találtam és javítottam (az O66 óta az ISTENTISZT-001 Thayer-kártyáján a „Jóel 2:32-ből” kiemelése elveszett).
 
 *FELADATOK #241 · alap: a szerkesztő szava, 2026-12-05: „Igen, mindhárommal” (a Z16 5. gazdája; a 4Móz 30, Hós 12 a PR-ban marad) · a munka: `naplok/F241_Z16_ATADO_4.md` „Hátra” és `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` 2026-12-05 „az 5. gazdának” · ág: `claude/f241-z16-teremt001-javitokor` · BRIEF_SABLON „Jelentés”.*
 
 *scope=F241.Z16 5. gazda | forras=a három lap generálása (`general.py --cel lexikon2`, ~/py311, a gépsorban), `visszaeses_kapu.py`, `lapgen/munkaszo.tabla_ismetlesek`, a lapgen-tesztsor | ts=2026-12-05*
 
-**Modell-ellenőrzés.** A session `claude-opus-5-5` (Opus 5.5), a kért modell Opus: egyezik. Gép: VPS.
+**Modell-ellenőrzés.** A session `claude-opus-5-5` (Opus 5.5), a kért modell Opus: egyezik. Gép: VPS. A 6. és a 7. gazda ugyanígy (`claude-opus-5-5`, kért: Opus); a 7. gazda első lépése a main (4e8cece0) beolvasztása volt (3e85fd55).
 
 A szerkesztő tartós szabálya erre a körre: a javító nem lát mérőmintát, és nem méri a saját munkáját; a záró mérést külön session végzi kézi lapolvasással. A 11-25-i gépi listát és a Z15 nyers tábláját nem nyitottam meg.
 
@@ -51,13 +53,40 @@ A 4. gazda javította (DT-F241z16b, DT-F241z16c; 64 KEZI-sor a `konkordancia/Kar
 - `adat/bdb_vers_jelentes.tsv` (B19) újragenerálva (csak a fejléc-hash). A közös `PARDES_DB`-t nem építettük újra.
 
 ## 6. Tesztek és kapuk
-A teljes lapgen-tesztsor az 5. gazda végén futott (`futtat.py`, a gépsorban); az eredményét a 6. gazda olvassa ki újrafuttatással (l. `naplok/F241_Z16_ATADO_5.md`). A `teszt_munkaszo` (17 OK) és a `teszt_kartya` két osztálya (12 OK) külön zöld.
+*scope=F241.Z16 7. gazda, az ág 23d4058c feje (a main 4e8cece0 beolvasztva) | forras=`eszkozok/lapgen/tesztek/futtat.py` (a gépsorban), `general.py --cel lexikon2`, `visszaeses_kapu.py`, `lapgen/regresszio.szamlalok` | ts=2026-12-05*
+
+- **A teljes lapgen-tesztsor: futott 583, hiba 0, bukás 0, kihagyva 5.** A 6. gazda első futása 18 bukás + 1 kivétel volt (16-ot ő javított, `naplok/F241_Z16_ATADO_6.md`); a 7. gazda első futása 5 bukás:
+  - `teszt_regresszio.Szamlalok.test_mindket_lapon_egyeznek` — **valódi lefedettségvesztés, a számlálóban javítva** (09722cae): a független számlálók regexei a Z16 előtti mondatokat keresték, így a lapon csak 3 számláló élt. Most: az 1.3 tábla sorai (`d13.*.nev`; a „Döntésre vár” sor hiánya 0), az 5. szakasz „*Összesen: … eset.*” összegsora (a tagnevek a sablontábla `s5.osszesites.eset.*` soraiból; a nullás tag hiánya 0; a függőben és a számozás miatti eset külön mondata) és az `s5.hid.par` „Ezek {n} ószövetségi versében” mondata, a 6. szakasz `s6.hatokor` mondata. Mindhárom lapon minden számláló áll és egyezik (TEREMT-001 14, HAMART-001 14 + a szópár-számláló „a lapon nem áll”, mint eddig, ISTENTISZT-001 15). Új teszt: `teszt_regresszio.SzamlaloMondatok` (4).
+  - `teszt_resek` (a `res.szakirodalom.hiany` alakja) és `teszt_szotari_nave` (az O86 Nave-sora: „— a motívum {n} verse a téma {m} verse közül”): a teszt sorbontása igazítva, az elvárás (3 sor, 7 téma) változatlan.
+  - `teszt_szerkezet` GK-01: a számlálók új sablonolvasása (`adat/lapgen_sablonok.tsv`) a regresszió szándékos kivételei közé (a mérce saját olvasással dolgozik).
+  - `teszt_kapcsolatok` ×2, `teszt_s9_hatastortenet` 1: avult elvárás. Kettő (`jellegűek`, `1 döntésre vár`) már a main sablonjában sincs: a jóváhagyott `s7.szerk.tulnyomo` és `s8.olvasoi.nincs.nyitott` szövege áll; a harmadik a Z16 `s9.egy.forras` cseréje.
+  - `teszt_elofordulas` GK-25: a tábla alatti „»—«” mondat (`e2.ures_jel`, DT-F241z16e) a jegyzetek előtt áll; a teszt átlépi.
+- **Végső generálás** (23d4058c, a gépsorban): TEREMT-001, HAMART-001, ISTENTISZT-001 kész. **Visszaesés-kapu** a beolvasztott main fejéről (4e8cece0) generált alaplapokhoz: mindhárom lapon RENDBEN („egyik kategóriában sincs több találat, mint a régi lapon”). A tábla alatti jegyzetek száma változatlan: 6 / 68 / 22. Kettős pont („..”) egyik lapon sincs.
+- **Jelzés:** a kapu 4 „ELAVULT ELFOGADÁS” sort ír (`adat/visszaeses_elfogadas.tsv`: TEREMT-001, HAMART-001 ×2, ISTENTISZT-001 ANGOL_SOR, ill. VISSZHANG): a main sorai, a növekedés már a main alaplapjában van. Nem ági, nem töröltem (a sorok integrátori döntések); a 7. pontban.
+- **A HAMART-001 „2 helyen más motívum azonosítója áll” FIGYELMEZTETÉSE** (a 6. gazda kérdése): nem új, a main alaplapján is megvan (ugyanaz a két TEREMT-002 sor a 7. szakasz táblájában); kiadási módban BUKÁS, a 7. pontban.
+- A „N ismétlődő szósor” FIGYELMEZTETÉS a három lapon 20 / 73 / 29 (az alaplapon 52 / 168 / 67).
+
+## 6a. Talált hiba (javítva): kettős pont a 2. tábla jegyzetében
+Az ISTENTISZT-001 2. táblájának jegyzeteiben „A STEPBible héber szövege igazolja.. H7121: …” állt (7 jegyzet; a main alaplapján is). Ok: a több szavas (vagy szópáros) sor jegyzete az igazolás ponttal záródó mondatát a `e2.jegyzet.mondatok` „. ” fűzésével tette a szavankénti mondatok elé (és igazolás egyedül is „..”-t adott volna). Javítás (23d4058c): új sablonsor `e2.jegyzet.mondatok.igazolassal` „{igazolas} {mondatok|. }.” (`dontes=var`, a mondatlistán a 116.); az egyedüli igazolás a meglévő `e2.jegyzet.csak_igazolas`. Kapu: a GK-25 tesztje a jegyzetben kettős pontot nem enged. Ugyanaz a hibafajta, mint a gazda 19 „..”-javítása (az integrátor 2026-12-03: a kiadási minimum szerint minden látható hiba javul a három lapon).
+
+## 6b. A küszöböt elért többi motívum (DT-F241z16g)
+*scope=`general.py --cel lexikon2`, a main 4e8cece0 fején (friss worktree) és az ág 23d4058c fején, a gépsorban, motívumonként külön napló | forras=a generátor kimenete | ts=2026-12-05*
+
+| motívum | main 4e8cece0 | ág 23d4058c | új bukás az ágon |
+|---|---|---|---|
+| ALVIL-001 | BUKÁS: „a vizsgálat számai nem egyeznek: 4 kizárt vers többször áll” — nem jutott el a renderig | ugyanez | nincs |
+| ANTROP-001 | BUKÁS: „B05: a Strong-keresés forrássora nem nevezi meg a mért Strong-halmazt …” — nem jutott el a renderig | ugyanez | nincs |
+| TEREMT-002 | BUKÁS: „B47: a(z) tanitoi rés forrása (motivumok/naplok/TEREMT-002_tanitoi_kereses.md) nem a motívum kézi forrása …” — nem jutott el a renderig | ugyanez | nincs |
+
+Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a motívumok a Z16 javításait nem tudják próbára tenni. A tartalmukat nem javítottam, nem mértem.
 
 ## 7. Integrátori kérdések és jelzések
-1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap.
+1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap. **Az integrátor (2026-12-05, „a 6. gazdának”): egyelőre marad; a végleges alakról a mondatlista lapon való átolvasásakor dönt.** A végső generálás három lapja (23d4058c): `~/jegyzetek/218c/lapok/` (a VPS-en; `_TUDOMANYOS.md`, `_KIZARASOK.md`, `FORRAS.txt`).
 2. A Jób 40 üres héber sorai: talált hiba, a szerkesztőre vár (ATADO_3).
 3. „rahab” (az indoklás adata) ↔ „rachav” (kiejtéstábla): jelzés (O74, ATADO_3).
 4. O10, O44, O71 („A Septuaginta hídja”): kézi próza, jelezve (ATADO_3).
+5. **A HAMART-001 „2 helyen más motívum azonosítója áll” (TEREMT-002, a 7. szakasz táblájában):** nem a Z16-ból jön (a main alaplapján is), munka módban FIGYELMEZTETÉS, kiadási módban BUKÁS; a szerkesztőre vár (a lapkiadás előtt).
+6. **Elavult elfogadási sorok** (`adat/visszaeses_elfogadas.tsv`, 4 sor): a main sorai, a beolvasztott main alaplapjához mérve már nem növekedést írnak le; nem töröltem (integrátori döntések), a sorok sorsa az integrátoré.
 
 ## Code-review
 *scope=`/code-review high` az ág egészére (origin/main...f1c1e5a9) | forras=az 5. gazda sessionje | ts=2026-12-05*
