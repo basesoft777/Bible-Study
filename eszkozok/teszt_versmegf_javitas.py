@@ -167,9 +167,9 @@ class GeneraltTabla(unittest.TestCase):
 
     def test_javitas_halmaz_teljes(self):
         jav = V.betolt()
-        self.assertEqual(len(jav), 372)
+        self.assertEqual(len(jav), 436)   # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
         self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS), 346)
-        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F146), 26)
+        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F146), 90)
         for k, (kjv, mt, osz, forras, megj) in jav.items():
             self.assertEqual(self.t[k][1:6], [kjv, mt, osz, forras, megj], k)
 
@@ -184,7 +184,9 @@ class GeneraltTabla(unittest.TestCase):
         self.assertIn('346 sor', jegyzet[0])
         f146 = [l for l in tabla_sorok() if l.startswith(V.JEGYZET_F146)]
         self.assertEqual(len(f146), 1)
-        self.assertIn('26 sor', f146[0])
+        self.assertIn('90 sor', f146[0])
+        self.assertIn('Jóel 2: 5 sor, Jóel 3: 21 sor', f146[0])
+        self.assertIn('Jób 41: 34 sor', f146[0])
 
     def test_joel_f146(self):
         # DT398: Károli 2:28–32 = MT 3:1–5, Károli 3:1–21 = MT 4:1–21; a 2:27 változatlan
@@ -194,6 +196,23 @@ class GeneraltTabla(unittest.TestCase):
         self.assertEqual(self.sor('Jóel 3:21'), ['3:21', '4:21', 'KEZI', V.FORRAS_F146])
         self.assertEqual(self.t['Jóel 2:27'][1:5], ['2:27', '', 'KJV', 'szamlalas'])
         self.assertEqual(sum(1 for k in self.t if k.startswith('Jóel ') and self.t[k][4] == V.FORRAS_F146), 26)
+
+
+    def test_job41_4moz30_hos12_f241z16(self):
+        # DT-F241z16b/c: Károli = KJV ≠ MT; Jób 41:1–8 = MT 40:25–32, 41:9–34 = MT 41:1–26; 4Móz 30:n = MT 30:n+1;
+        # Hós 12:n = MT 12:n+1; a szomszéd fejezetek változatlanok
+        self.assertEqual(self.sor('Jób 41:1'), ['41:1', '40:25', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Jób 41:8'), ['41:8', '40:32', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Jób 41:9'), ['41:9', '41:1', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Jób 41:32'), ['41:32', '41:24', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Jób 41:34'), ['41:34', '41:26', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('4Móz 30:1'), ['30:1', '30:2', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('4Móz 30:16'), ['30:16', '30:17', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Hós 12:1'), ['12:1', '12:2', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.sor('Hós 12:14'), ['12:14', '12:15', 'KEZI', V.FORRAS_F146])
+        self.assertEqual(self.t['Ézs 8:22'][1:5], ['8:22', '', 'KJV', 'szamlalas'])
+        for fej, n in (('Jób 41:', 34), ('4Móz 30:', 16), ('Hós 12:', 14)):
+            self.assertEqual(sum(1 for k in self.t if k.startswith(fej) and self.t[k][4] == V.FORRAS_F146), n, fej)
 
 
 if __name__ == '__main__':

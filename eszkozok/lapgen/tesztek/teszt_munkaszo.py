@@ -1,0 +1,102 @@
+"""A belső munkaszó és a tábla-oszlopbeli mondatismétlés kapuja (lapgen.munkaszo; F241.Z16, a javítókör zárása).
+
+Futtatás: python eszkozok/lapgen/tesztek/futtat.py (a lapgen-tesztsor része).
+"""
+import re
+import unittest
+
+import kozos
+from lapgen import bemenet, konfig, munkaszo
+from lapgen.megjelenites.md.iro import Lapiro
+from lapgen.szamitas.vizsgalat import KapuHiba
+from lapgen.szoveg import SablonSor, proza, sablon
+
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+KOZOS = 'A motívumba csak az a hely tartozik, amelyben a szó a mélységet jelenti.'
+
+
+def _s(szoveg):
+    return sablon(SablonSor('t', szoveg.replace('{', '{{').replace('}', '}}'), ''))
+
+
+def _kezi(szoveg):
+    return proza(bemenet.Bemenet(kozos.GYOKER).kezi('B02', 'negativ_kriterium', szoveg))
+
+
+def _lap(*sorok):
+    iro = Lapiro()
+    for d in sorok:
+        iro.sor(*(d if isinstance(d, tuple) else (d,)))
+    return iro.kesz()
+
+
+def _tabla(cellak):
+    sorok = [_s('| Igehely | Indok |'), _s('|---|---|')]
+    sorok += [_s('| 1Móz %d:1 | %s |' % (i + 1, c)) for i, c in enumerate(cellak)]
+    return sorok
+
+
+class Munkaszo(unittest.TestCase):
+    def test_tiszta_lap(self):
+        lap = _lap(_s('A vizsgált versek közül 98 a szavak keresésével került a vizsgálatba.'))
+        self.assertEqual(munkaszo.munkaszo_talalatok(lap), [])
+        munkaszo.kapu(lap)
+
+    def test_minden_munkaszo_bukik(self):
+        for szoveg in ('Forrás: lánc-keresés.', 'a láncban mindkét szót', 'a szónézetben', 'A lelet szerint',
+                       'egyben TSK-ajánlás', '3 helyen nincs hozzárendelés', 'a grammatikai szavak nélkül',
+                       '(szerkesztői döntés, 2026-10-28 (A))', 'l. TEREMT-001_KIZARASOK.md'):
+            with self.subTest(szoveg=szoveg):
+                self.assertTrue(munkaszo.munkaszo_talalatok(_lap(_s(szoveg))), szoveg)
+                with self.assertRaises(KapuHiba):
+                    munkaszo.kapu(_lap(_s(szoveg)))
+
+    def test_rokon_szo_nem_munkaszo(self):
+        self.assertEqual(munkaszo.munkaszo_talalatok(_lap(_s('a gondolatok láncolata; a szerkesztői döntés szerint'))),
+                         [])
+
+    def test_kezi_proza_nem_merodik(self):
+        """A kézi próza a forrás gazdájáé (O10, O44): a kapu csak a gépi szöveget nézi."""
+        self.assertEqual(munkaszo.munkaszo_talalatok(_lap(_kezi('A lánc lelete szerint.'))), [])
+
+    def test_link_celja_nem_lathato(self):
+        self.assertEqual(munkaszo.munkaszo_talalatok(_lap(_s('l. a [kizárt helyek mellékletét](TEREMT-001_KIZARASOK.md)'))),
+                         [])
+
+
+class TablaIsmetles(unittest.TestCase):
+    def test_harom_cellaban_bukik(self):
+        lap = _lap(*_tabla(['Más jelentésben áll. ' + KOZOS] * konfig.TABLA_ISMETLES_CELLA))
+        talalat = munkaszo.tabla_ismetlesek(lap)
+        self.assertEqual(len(talalat), 1)
+        self.assertEqual(talalat[0][1], 1)            # 0-tól számozva: az „Indok” oszlop
+        self.assertEqual(len(talalat[0][3]), konfig.TABLA_ISMETLES_CELLA)
+        with self.assertRaises(KapuHiba):
+            munkaszo.kapu(lap)
+
+    def test_ket_cella_rendben(self):
+        lap = _lap(*_tabla([KOZOS] * (konfig.TABLA_ISMETLES_CELLA - 1) + ['Más indok.']))
+        self.assertEqual(munkaszo.tabla_ismetlesek(lap), [])
+
+    def test_rovid_mondat_rendben(self):
+        lap = _lap(*_tabla(['Más jelentésben áll.'] * 5))
+        self.assertEqual(munkaszo.tabla_ismetlesek(lap), [])
+
+    def test_ket_tabla_kulon_szamol(self):
+        """A két külön tábla (köztük nem táblasor) nem adódik össze."""
+        lap = _lap(*(_tabla([KOZOS] * 2) + [_s('Köztes bekezdés.')] + _tabla([KOZOS] * 2)))
+        self.assertEqual(munkaszo.tabla_ismetlesek(lap), [])
+
+    def test_fejlec_nem_cella(self):
+        lap = _lap(_s('| %s | b |' % KOZOS), _s('|---|---|'), _s('| %s | x |' % KOZOS), _s('| %s | y |' % KOZOS))
+        self.assertEqual(munkaszo.tabla_ismetlesek(lap), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

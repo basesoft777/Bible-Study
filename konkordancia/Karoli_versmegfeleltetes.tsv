@@ -4,7 +4,7 @@
 # proveniencia: forras=KAROLI_KULCS_BRIEF.md KK4 (2. menet) | ts=2026-09-25
 # F91 javítás (DT-F91a, A1; DT-F91c): a feliratos zsoltárok (63) igehely_kjv oszlopa az LXX_OS Károli-kulcsú etalonból; felirat-versek (v <= d) üres KJV, megjegyzés "felirat"; ahol egy Károli-versben több KJV-vers áll (Zsolt 13:6), az első KJV-vers, `;`-os érték nincs; forras=lxx_os_etalon_f91 | forras=eszkozok/f91_versmegf_javit.py | ts=2026-10-14 (a szabály dátuma, nem a futásé)
 # F117 javítás (DT-F117a–e): az A–D′ osztályú táblahibák javítása a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 346 sor: KJV 104, MT 68, KEZI 174); a Károli↔KJV pár a versenkénti szöveg-összevetésből (naplok/F117_itelet.tsv), az igehely_mt a TAHOT↔Macula-MT levezetésből (naplok/F117_mt_levezetes.tsv); ÚJ KOMBINÁCIÓ (DT-F117e): osztaly=KEZI kitöltött igehely_mt-vel = a Károli-szám eltér a KJV-től és az MT-től is; forras=szoveg_osszevetes_f117 | forras=eszkozok/versmegf_javitas.py | ts=2026-10-18 (a szabály dátuma, nem a futásé)
-# F146 javítás (DT398): a Jóel Károli 2:28–3:21 MT-megfeleltetése (MT 3:1–4:21) a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 26 sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); forras=macula_mt_f146 | forras=eszkozok/versmegf_javitas.py | ts=2026-10-28 (a szabály dátuma, nem a futásé)
+# F146 javítás (DT398; F241.Z16: DT-F241z16b, DT-F241z16c): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése (4Móz 30: 16 sor, Hós 12: 14 sor, Jób 41: 34 sor, Jóel 2: 5 sor, Jóel 3: 21 sor) a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 90 sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); forras=macula_mt_f146 | forras=eszkozok/versmegf_javitas.py | ts=2026-10-28 (a szabály dátuma, nem a futásé)
 igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 1Kir 10:1	10:1		KJV	szamlalas	
 1Kir 10:10	10:10		KJV	szamlalas	
@@ -9163,22 +9163,22 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 4Móz 2:7	2:7		KJV	szamlalas	
 4Móz 2:8	2:8		KJV	szamlalas	
 4Móz 2:9	2:9		KJV	szamlalas	
-4Móz 30:1	30:1		KJV	szamlalas	
-4Móz 30:10	30:10		KJV	szamlalas	
-4Móz 30:11	30:11		KJV	szamlalas	
-4Móz 30:12	30:12		KJV	szamlalas	
-4Móz 30:13	30:13		KJV	szamlalas	
-4Móz 30:14	30:14		KJV	szamlalas	
-4Móz 30:15	30:15		KJV	szamlalas	
-4Móz 30:16	30:16		KJV	szamlalas	
-4Móz 30:2	30:2		KJV	szamlalas	
-4Móz 30:3	30:3		KJV	szamlalas	
-4Móz 30:4	30:4		KJV	szamlalas	
-4Móz 30:5	30:5		KJV	szamlalas	
-4Móz 30:6	30:6		KJV	szamlalas	
-4Móz 30:7	30:7		KJV	szamlalas	
-4Móz 30:8	30:8		KJV	szamlalas	
-4Móz 30:9	30:9		KJV	szamlalas	
+4Móz 30:1	30:1	30:2	KEZI	macula_mt_f146	elozo: 30:1||KJV|szamlalas| · mért MT 30:2 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:10	30:10	30:11	KEZI	macula_mt_f146	elozo: 30:10||KJV|szamlalas| · mért MT 30:11 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:11	30:11	30:12	KEZI	macula_mt_f146	elozo: 30:11||KJV|szamlalas| · mért MT 30:12 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:12	30:12	30:13	KEZI	macula_mt_f146	elozo: 30:12||KJV|szamlalas| · mért MT 30:13 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:13	30:13	30:14	KEZI	macula_mt_f146	elozo: 30:13||KJV|szamlalas| · mért MT 30:14 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:14	30:14	30:15	KEZI	macula_mt_f146	elozo: 30:14||KJV|szamlalas| · mért MT 30:15 (J=0.94, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:15	30:15	30:16	KEZI	macula_mt_f146	elozo: 30:15||KJV|szamlalas| · mért MT 30:16 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:16	30:16	30:17	KEZI	macula_mt_f146	elozo: 30:16||KJV|szamlalas| · mért MT 30:17 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:2	30:2	30:3	KEZI	macula_mt_f146	elozo: 30:2||KJV|szamlalas| · mért MT 30:3 (J=0.95, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:3	30:3	30:4	KEZI	macula_mt_f146	elozo: 30:3||KJV|szamlalas| · mért MT 30:4 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:4	30:4	30:5	KEZI	macula_mt_f146	elozo: 30:4||KJV|szamlalas| · mért MT 30:5 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:5	30:5	30:6	KEZI	macula_mt_f146	elozo: 30:5||KJV|szamlalas| · mért MT 30:6 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:6	30:6	30:7	KEZI	macula_mt_f146	elozo: 30:6||KJV|szamlalas| · mért MT 30:7 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:7	30:7	30:8	KEZI	macula_mt_f146	elozo: 30:7||KJV|szamlalas| · mért MT 30:8 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:8	30:8	30:9	KEZI	macula_mt_f146	elozo: 30:8||KJV|szamlalas| · mért MT 30:9 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+4Móz 30:9	30:9	30:10	KEZI	macula_mt_f146	elozo: 30:9||KJV|szamlalas| · mért MT 30:10 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
 4Móz 31:1	31:1		KJV	szamlalas	
 4Móz 31:10	31:10		KJV	szamlalas	
 4Móz 31:11	31:11		KJV	szamlalas	
@@ -13498,20 +13498,20 @@ Hós 11:6	11:6	11:6	MT	tvtms
 Hós 11:7	11:7	11:7	MT	tvtms	
 Hós 11:8	11:8	11:8	MT	tvtms	
 Hós 11:9	11:9	11:9	MT	tvtms	
-Hós 12:1	12:1		KJV	szamlalas	
-Hós 12:10	12:10		KJV	szamlalas	
-Hós 12:11	12:11		KJV	szamlalas	
-Hós 12:12	12:12		KJV	szamlalas	
-Hós 12:13	12:13		KJV	szamlalas	
-Hós 12:14	12:14		KJV	szamlalas	
-Hós 12:2	12:2		KJV	szamlalas	
-Hós 12:3	12:3		KJV	szamlalas	
-Hós 12:4	12:4		KJV	szamlalas	
-Hós 12:5	12:5		KJV	szamlalas	
-Hós 12:6	12:6		KJV	szamlalas	
-Hós 12:7	12:7		KJV	szamlalas	
-Hós 12:8	12:8		KJV	szamlalas	
-Hós 12:9	12:9		KJV	szamlalas	
+Hós 12:1	12:1	12:2	KEZI	macula_mt_f146	elozo: 12:1||KJV|szamlalas| · mért MT 12:2 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:10	12:10	12:11	KEZI	macula_mt_f146	elozo: 12:10||KJV|szamlalas| · mért MT 12:11 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:11	12:11	12:12	KEZI	macula_mt_f146	elozo: 12:11||KJV|szamlalas| · mért MT 12:12 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:12	12:12	12:13	KEZI	macula_mt_f146	elozo: 12:12||KJV|szamlalas| · mért MT 12:13 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:13	12:13	12:14	KEZI	macula_mt_f146	elozo: 12:13||KJV|szamlalas| · mért MT 12:14 (J=0.88, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:14	12:14	12:15	KEZI	macula_mt_f146	elozo: 12:14||KJV|szamlalas| · mért MT 12:15 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:2	12:2	12:3	KEZI	macula_mt_f146	elozo: 12:2||KJV|szamlalas| · mért MT 12:3 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:3	12:3	12:4	KEZI	macula_mt_f146	elozo: 12:3||KJV|szamlalas| · mért MT 12:4 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:4	12:4	12:5	KEZI	macula_mt_f146	elozo: 12:4||KJV|szamlalas| · mért MT 12:5 (J=0.75, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:5	12:5	12:6	KEZI	macula_mt_f146	elozo: 12:5||KJV|szamlalas| · mért MT 12:6 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:6	12:6	12:7	KEZI	macula_mt_f146	elozo: 12:6||KJV|szamlalas| · mért MT 12:7 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:7	12:7	12:8	KEZI	macula_mt_f146	elozo: 12:7||KJV|szamlalas| · mért MT 12:8 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:8	12:8	12:9	KEZI	macula_mt_f146	elozo: 12:8||KJV|szamlalas| · mért MT 12:9 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Hós 12:9	12:9	12:10	KEZI	macula_mt_f146	elozo: 12:9||KJV|szamlalas| · mért MT 12:10 (J=0.91, 1-1; a fejezet határversének első héber szava egyezik)
 Hós 13:1	13:1		KJV	szoveg_osszevetes_f117	potolt: nincs_sor
 Hós 13:10	13:10		KJV	szoveg_osszevetes_f117	potolt: nincs_sor
 Hós 13:11	13:11		KJV	szoveg_osszevetes_f117	potolt: nincs_sor
@@ -15889,40 +15889,40 @@ Jób 40:6	40:11		KEZI	kezi	raw=40:11
 Jób 40:7	40:12		KEZI	kezi	raw=40:12
 Jób 40:8	40:13		KEZI	kezi	raw=40:13
 Jób 40:9	40:14		KEZI	kezi	raw=40:14
-Jób 41:1	41:1		KJV	szamlalas	
-Jób 41:10	41:10		KJV	szamlalas	
-Jób 41:11	41:11		KJV	szamlalas	
-Jób 41:12	41:12		KJV	szamlalas	
-Jób 41:13	41:13		KJV	szamlalas	
-Jób 41:14	41:14		KJV	szamlalas	
-Jób 41:15	41:15		KJV	szamlalas	
-Jób 41:16	41:16		KJV	szamlalas	
-Jób 41:17	41:17		KJV	szamlalas	
-Jób 41:18	41:18		KJV	szamlalas	
-Jób 41:19	41:19		KJV	szamlalas	
-Jób 41:2	41:2		KJV	szamlalas	
-Jób 41:20	41:20		KJV	szamlalas	
-Jób 41:21	41:21		KJV	szamlalas	
-Jób 41:22	41:22		KJV	szamlalas	
-Jób 41:23	41:23		KJV	szamlalas	
-Jób 41:24	41:24		KJV	szamlalas	
-Jób 41:25	41:25		KJV	szamlalas	
-Jób 41:26	41:26		KJV	szamlalas	
-Jób 41:27	41:27		KJV	szamlalas	
-Jób 41:28	41:28		KJV	szamlalas	
-Jób 41:29	41:29		KJV	szamlalas	
-Jób 41:3	41:3		KJV	szamlalas	
-Jób 41:30	41:30		KJV	szamlalas	
-Jób 41:31	41:31		KJV	szamlalas	
-Jób 41:32	41:32		KJV	szamlalas	
-Jób 41:33	41:33		KJV	szamlalas	
-Jób 41:34	41:34		KJV	szamlalas	
-Jób 41:4	41:4		KJV	szamlalas	
-Jób 41:5	41:5		KJV	szamlalas	
-Jób 41:6	41:6		KJV	szamlalas	
-Jób 41:7	41:7		KJV	szamlalas	
-Jób 41:8	41:8		KJV	szamlalas	
-Jób 41:9	41:9		KJV	szamlalas	
+Jób 41:1	41:1	40:25	KEZI	macula_mt_f146	elozo: 41:1||KJV|szamlalas| · mért MT 40:25 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:10	41:10	41:2	KEZI	macula_mt_f146	elozo: 41:10||KJV|szamlalas| · mért MT 41:2 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:11	41:11	41:3	KEZI	macula_mt_f146	elozo: 41:11||KJV|szamlalas| · mért MT 41:3 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:12	41:12	41:4	KEZI	macula_mt_f146	elozo: 41:12||KJV|szamlalas| · mért MT 41:4 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:13	41:13	41:5	KEZI	macula_mt_f146	elozo: 41:13||KJV|szamlalas| · mért MT 41:5 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:14	41:14	41:6	KEZI	macula_mt_f146	elozo: 41:14||KJV|szamlalas| · mért MT 41:6 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:15	41:15	41:7	KEZI	macula_mt_f146	elozo: 41:15||KJV|szamlalas| · mért MT 41:7 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:16	41:16	41:8	KEZI	macula_mt_f146	elozo: 41:16||KJV|szamlalas| · mért MT 41:8 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:17	41:17	41:9	KEZI	macula_mt_f146	elozo: 41:17||KJV|szamlalas| · mért MT 41:9 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:18	41:18	41:10	KEZI	macula_mt_f146	elozo: 41:18||KJV|szamlalas| · mért MT 41:10 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:19	41:19	41:11	KEZI	macula_mt_f146	elozo: 41:19||KJV|szamlalas| · mért MT 41:11 (J=0.86, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:2	41:2	40:26	KEZI	macula_mt_f146	elozo: 41:2||KJV|szamlalas| · mért MT 40:26 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:20	41:20	41:12	KEZI	macula_mt_f146	elozo: 41:20||KJV|szamlalas| · mért MT 41:12 (J=0.86, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:21	41:21	41:13	KEZI	macula_mt_f146	elozo: 41:21||KJV|szamlalas| · mért MT 41:13 (J=0.86, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:22	41:22	41:14	KEZI	macula_mt_f146	elozo: 41:22||KJV|szamlalas| · mért MT 41:14 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:23	41:23	41:15	KEZI	macula_mt_f146	elozo: 41:23||KJV|szamlalas| · mért MT 41:15 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:24	41:24	41:16	KEZI	macula_mt_f146	elozo: 41:24||KJV|szamlalas| · mért MT 41:16 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:25	41:25	41:17	KEZI	macula_mt_f146	elozo: 41:25||KJV|szamlalas| · mért MT 41:17 (J=0.83, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:26	41:26	41:18	KEZI	macula_mt_f146	elozo: 41:26||KJV|szamlalas| · mért MT 41:18 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:27	41:27	41:19	KEZI	macula_mt_f146	elozo: 41:27||KJV|szamlalas| · mért MT 41:19 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:28	41:28	41:20	KEZI	macula_mt_f146	elozo: 41:28||KJV|szamlalas| · mért MT 41:20 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:29	41:29	41:21	KEZI	macula_mt_f146	elozo: 41:29||KJV|szamlalas| · mért MT 41:21 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:3	41:3	40:27	KEZI	macula_mt_f146	elozo: 41:3||KJV|szamlalas| · mért MT 40:27 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:30	41:30	41:22	KEZI	macula_mt_f146	elozo: 41:30||KJV|szamlalas| · mért MT 41:22 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:31	41:31	41:23	KEZI	macula_mt_f146	elozo: 41:31||KJV|szamlalas| · mért MT 41:23 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:32	41:32	41:24	KEZI	macula_mt_f146	elozo: 41:32||KJV|szamlalas| · mért MT 41:24 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:33	41:33	41:25	KEZI	macula_mt_f146	elozo: 41:33||KJV|szamlalas| · mért MT 41:25 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:34	41:34	41:26	KEZI	macula_mt_f146	elozo: 41:34||KJV|szamlalas| · mért MT 41:26 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:4	41:4	40:28	KEZI	macula_mt_f146	elozo: 41:4||KJV|szamlalas| · mért MT 40:28 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:5	41:5	40:29	KEZI	macula_mt_f146	elozo: 41:5||KJV|szamlalas| · mért MT 40:29 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:6	41:6	40:30	KEZI	macula_mt_f146	elozo: 41:6||KJV|szamlalas| · mért MT 40:30 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:7	41:7	40:31	KEZI	macula_mt_f146	elozo: 41:7||KJV|szamlalas| · mért MT 40:31 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:8	41:8	40:32	KEZI	macula_mt_f146	elozo: 41:8||KJV|szamlalas| · mért MT 40:32 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
+Jób 41:9	41:9	41:1	KEZI	macula_mt_f146	elozo: 41:9||KJV|szamlalas| · mért MT 41:1 (J=1.00, 1-1; a fejezet határversének első héber szava egyezik)
 Jób 42:1	42:1		KJV	szamlalas	
 Jób 42:10	42:10		KJV	szamlalas	
 Jób 42:11	42:11		KJV	szamlalas	

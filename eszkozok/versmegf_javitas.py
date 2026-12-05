@@ -78,6 +78,12 @@ def _bont(lines):
     return fej, oszlop, adat
 
 
+def _fejezetek(sorok):
+    """A javított fejezetek felsorolása fejezetenkénti sorszámmal, kulcsrendben: „Hós 12: 14 sor, Jóel 2: 5 sor”."""
+    db = Counter(_VERS.match(k).group(1) + ' ' + _VERS.match(k).group(2).split(':')[0] for k in sorok)
+    return ', '.join('%s: %d sor' % (f, db[f]) for f in sorted(db))
+
+
 def halmaz_or(be_sorok, ki_sorok, jav_kulcsok):
     """A valódi halmaz-őr: a kimenet (ki_sorok) a bemenethez (be_sorok) képest csak a jav_kulcsok soraiban térhet el."""
     bf, bo, ba = _bont(be_sorok)
@@ -176,10 +182,12 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
     jegyzetek = [jegyzet]
     if f146:
         jegyzetek.append(
-            JEGYZET_F146 + ' (DT398): a Jóel Károli 2:28–3:21 MT-megfeleltetése (MT 3:1–4:21) a verziózott kézi bemenetből '
+            JEGYZET_F146 + ' (DT398; F241.Z16: DT-F241z16b, DT-F241z16c): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése '
+            '(%s) a verziózott kézi bemenetből '
             '(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel '
             'akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); '
-            'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)' % (len(f146), FORRAS_F146, TS_F146))
+            'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
+            % (_fejezetek(f146), len(f146), FORRAS_F146, TS_F146))
     ki = fejsorok + jegyzetek + ['\t'.join(FEJ)] + uj_adat
     halmaz_or(lines, ki, jav.keys())       # a valódi halmaz-őr a kész kimeneten (F117.8 (8))
     naplo('javítás (F117+F146): felülír %d, pótol %d, változatlan %d | tábla: %d -> %d adatsor' % (

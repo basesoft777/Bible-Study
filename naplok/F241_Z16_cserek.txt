@@ -114,3 +114,10 @@ O78 ¦ nev ¦ bdb_szakszo|forras_j ¦ J: a Mózes könyveiben a régi bibliakrit
 O78 ¦ nev ¦ bdb_szakszo|forras_p ¦ P: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a papi irat) ¦  ¦ 4.2 Részletes szócikk, „(P; …)”
 O78 ¦ nev ¦ bdb_szakszo|zaw ¦ Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat) ¦  ¦ 4.2 Részletes szócikk, „ZAW”
 O78 ¦ nev ¦ bdb_szakszo|kat ¦ Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás ¦  ¦ 4.2 Részletes szócikk, „KAT³”
+# Zárás — a belső munkaszó kapuja (lapgen/munkaszo.py) által talált sablonszövegek
+Kapu ¦ sablon ¦ s4.p2.app.tartomany ¦ {vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa ¦  ¦ 4.2 Részletes szócikk, a BDB-példák jegyzete (verstartomány)
+Kapu ¦ sablon ¦ s9.egy.forras ¦ {nev} az itt vizsgált versekben mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból nem mérhető. ¦  ¦ 9. Hatástörténet, a fordítások összevetése (egy forrásnál)
+Kapu ¦ sablon ¦ s9.usz.mit.reszben ¦ A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; {konyv} könyvének azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik. ¦  ¦ 9. Hatástörténet, Újszövetség (Vulgata, részleges egyezés)
+Kapu ¦ sablon ¦ k3.miert.szo_tsk ¦ Szó keresése: {szavak|, }; a Treasury of Scripture Knowledge kereszthivatkozása is ide mutat ¦  ¦ 3. Kizárt helyek, „Miért került a vizsgálatba”
+Kapu ¦ sablon ¦ k3.jegyzet.lanc ¦ Forrás: két vizsgált szó keresése egy versben vagy a szomszédos versben; {korpuszok|; }. ¦  ¦ 3. Kizárt helyek, a tábla jegyzete
+Kapu ¦ sablon ¦ k3.forras.honnan.tsk ¦ {n} a Treasury of Scripture Knowledge kereszthivatkozásaiból ¦  ¦ 3. Kizárt helyek, „A jelölés forrása”

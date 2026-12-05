@@ -199,6 +199,18 @@ class _Szamito:
     def _glossza(self, strong):
         return _glossza_f(self.f, strong) if strong is not None else None
 
+    def _strong_lemmahoz(self, strong, lemma):
+        """A görög Strong-szám, ha a szótári alakja a lemmához illik; None, ha a kisbetűs (köz)szó tulajdonnévi
+        (nagybetűs szótári alakú) Strong-számra esett (F241.Z16, O82; a forrás homográf-hibája: N249, pl. πόντος
+        „tenger” → G4195 Πόντος „Pontusz”). None mellett a kiejtés a lemma gépi átírása, szónézet-hivatkozás nincs."""
+        if strong is None or lemma is None:
+            return strong
+        szotari = self.f.kiejtes.szotari(strong)
+        if szotari is None:
+            return strong
+        l, sz = lemma.ertek.strip()[:1], szotari.alak.ertek.strip()[:1]
+        return None if l.islower() and sz.isupper() else strong
+
     def _potlas(self, strong, alak):
         """A szakaszban először álló Septuaginta-alak kiejtése (a régi kész lap kiejtés-pótlása)."""
         kulcs = alak.ertek
@@ -259,8 +271,9 @@ class _Szamito:
             if d.lemma is None:
                 raise KapuHiba('5.: a(z) %s fordítói döntésének nincs görög lemmája' % vers.kod)
             self._latott(d.lemma)
-            gorog = Gorog(GorogFajta.DONTES, lemma=idezet(d.lemma), kiejtes=self._gorog_kiejtes(d.gorog, d.lemma),
-                          strong=d.gorog, glossza=self._glossza(d.gorog))
+            st = self._strong_lemmahoz(d.gorog, d.lemma)
+            gorog = Gorog(GorogFajta.DONTES, lemma=idezet(d.lemma), kiejtes=self._gorog_kiejtes(st, d.lemma),
+                          strong=st, glossza=self._glossza(st))
             return tokenek, LxxSor(vers, lxx, heber, gorog, Itelet.ELTERO), (d.lemma.ertek,)
         par = next(((t, self.tarsitas[(vers.kod, t.kod)]) for t in tokenek if (vers.kod, t.kod) in self.tarsitas), None)
         if par is not None:

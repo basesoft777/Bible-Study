@@ -12,7 +12,7 @@ import hashlib
 import os
 import sys
 
-from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, nevelo, szerkezet
+from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, munkaszo, nevelo, szerkezet
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.szotar_javitas import KAPU_UZENET
@@ -142,6 +142,8 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
         # az ismétlés kapui a kész lap látható szövegén (festett futásban a szöveg helyén jelzőszó áll)
         lap = nezetek[konfig.NEZET_TUDOMANYOS]
         ismetles.kriterium_kapu(lap, kriterium, teljes=rend.kesz(FEJ))
+        # a belső munkaszó a gépi szövegben és az ismétlődő mondat a tábla oszlopában (F241.Z16)
+        munkaszo.kapu(lap)
         # a kész lap kapui a fajta-térképen (GK-24) és a szerkezeten (GK-25); festett futásban a jelzőszó miatt nem
         alakosztaly.kapu(nezetek)
         # a lista- és táblaelem névelője a cella típusa szerint (D16 (c)): az idézet és a kézi próza nem mérődik

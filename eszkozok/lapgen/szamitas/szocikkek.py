@@ -497,7 +497,8 @@ def _kartyak(f, sajat, heber):
     rendjében)."""
     g = gerinc_be.gerinc(f.b)
     karoli = bemenet.b07_karoli(f.b)
-    k = kartya_lap.Kornyezet(f.b, g, karoli, (v.kod for v in f.versek), f.konyvek, f.forditasok)
+    k = kartya_lap.Kornyezet(f.b, g, karoli, (v.kod for v in f.versek), f.konyvek, f.forditasok,
+                             ubs_be.b34_versmegfeleltetes(f.b))
     kartyak, latott = [], set()
     for strong in sajat:
         szotari = f.kiejtes.szotari(strong, f.versek)

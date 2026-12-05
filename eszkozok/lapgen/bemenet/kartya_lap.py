@@ -150,9 +150,21 @@ def _helyek_pontjai(vers_pont, szocikkek):
 class Kornyezet:
     """A kártyák közös bemenetei: a gerinc, a Károli-szöveg, a motívum versei, a könyvek, a fordítástábla."""
 
-    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok):
+    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None):
         self.g, self.b, self.karoli, self.konyvek, self.forditasok = g, b, karoli, konyvek, forditasok
-        self.motivum_versek = set(motivum_versek)
+        self.motivum_versek = self._szotari_alak(motivum_versek, versmegf)
+
+    def _szotari_alak(self, versek, versmegf):
+        """{a vers a szótár szövegében (a héber számozás szerint): a motívum Károli-verse} (F241.Z16, O66). A BDB a
+        maszoréta számozással idéz; ahol a versmegfeleltető tábla (B34) más héber verset ad, az a kereső alak; ahol
+        nem ad (azonos számozás, nincs sor, bizonytalan megfelelés), a Károli-szám, mint eddig."""
+        ki = {}
+        for v in versek:
+            mt = None
+            if versmegf is not None:
+                mt, _ok = versmegf.mt_vers(self.igehely(v))
+            ki.setdefault(mt.kod if mt is not None else v, v)
+        return ki
 
     def igehely(self, kod):
         return self.konyvek.igehely(kod)

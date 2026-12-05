@@ -56,6 +56,8 @@ KIZARASOK_NYITVA_HATAR = 10     # a melléklet verslistája ennyi versig nyitva 
 # az ismétlés kapui (lapgen.ismetles): a szavak száma az ablakban
 KRITERIUM_ABLAK = 12            # a kritérium ekkora szósora a látható lapon legfeljebb egyszer állhat (BUKÁS)
 ISMETLES_ABLAK = 16             # ekkora azonos szósor kétszer: figyelmeztetés (15 szónál hosszabb ismétlés)
+TABLA_ISMETLES_CELLA = 3       # egy tábla egy oszlopának ennyi cellájában azonos mondat: BUKÁS (F241.Z16, munkaszo.kapu; O49)
+TABLA_ISMETLES_SZO = 8         # ... ha a mondat legalább ennyi szavas
 ISMETLES_IDEZET_LEGFELJEBB = 4  # az ablakban legfeljebb ennyi idézett szó állhat (a bibliai idézet nem ismétlés)
 ISMETLES_SZAM_LEGFELJEBB = 9    # az ablakban legfeljebb ennyi tiszta szám állhat (az igehely-felsorolás nem próza)
 

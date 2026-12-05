@@ -476,7 +476,7 @@ s4.p2.app.summary.tobb.tovabb	{elso} – {utolso} ({n} szakasz): {glosszak| · }
 s4.p2.app.summary.tobb.ures	{elso} – {utolso} ({n} szakasz)	elso:lathato, utolso:lathato, n:szam	4.2	_osszecsukva_uj	-
 s4.p2.app.vazlat.eleje	- {jel} — 	jel:lathato	4.2	gerinc_szakasz_lista	-
 s4.p2.app.megjegyzes	*ⓘ Megjegyzés: {reszek| · }.*	reszek:lista(lathato)	4.2	gerinc_blokk	-
-s4.p2.app.tartomany	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a tartomány nincs kibontva (szerkesztői döntés, 2026-10-28 (A)), ezért a hely nem BDB-példa	vers:igehely, jel:lathato, kezdo:igehely, veg:szam, nyers:lathato, folytatas:lathato	4.2	uj	var
+s4.p2.app.tartomany	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa	vers:igehely, jel:lathato, kezdo:igehely, veg:szam, nyers:lathato, folytatas:lathato	4.2	uj	var
 s4.p2.app.teljes.heber	*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/{strong}) · forrás: a BDB-szótár*	strong:strong	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.jel.mark	<mark class="motivumhely" title="a motívum helye: {vers}">	vers:igehely	4.2	kiemel	-
 s4.p2.jel.mark.zar	</mark>	-	4.2	kiemel	-
@@ -786,7 +786,7 @@ s9.utalas	L. {szo} sorát.	szo:lathato	9	blokk_visszhang	-
 s9.egy.szoval	szóval	-	9	_egyesites_mondat	-
 s9.egy.szocsaladdal	szócsaláddal	-	9	_egyesites_mondat	-
 s9.egy.szazalek	{szo} {p}%	szo:lathato, p:szam	9	_egyesites_mondat	-
-s9.egy.forras	{nev} a láncban mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból nem mérhető.	nev:lathato, a:lathato, b:lathato	9	_egyesites_mondat	-
+s9.egy.forras	{nev} az itt vizsgált versekben mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból nem mérhető.	nev:lathato, a:lathato, b:lathato	9	uj	var
 s9.egy.nem_merheto	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; az összevetett verseken kívül ez itt nem mérhető.	nev:lathato, a:lathato, b:lathato, mivel:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.egy.szokasos	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; ez az összevetett verseken kívül is gyakori ({szazalekok|, }).	nev:lathato, a:lathato, b:lathato, mivel:lathato, szazalekok:lista(lathato)	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.egy.ritka	**{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza, az összevetett verseken kívül viszont ritkán ({szazalekok|, }): itt sajátos szóválasztás figyelhető meg.**	nev:lathato, a:lathato, b:lathato, mivel:lathato, szazalekok:lista(lathato)	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -826,7 +826,7 @@ s9.usz.lxx.nincs.szopar	nincs a fordulat ószövetségi verseiben	-	9	uj	a szerk
 s9.usz.csalad	*{c}-*	c:lathato	9	blokk_hatas_usz	-
 s9.usz.mit.egyezo	A Vulgata az újszövetségi helyeken és {konyv} könyvének {db} versében ugyanazt a latin szócsaládot használja ({csal}).	konyv:nev(lanc_konyv), db:szam, csal:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.usz.mit.egyezo.szopar	A Vulgata az újszövetségi helyeken és a fordulat {db} ószövetségi versében ugyanazt a latin szócsaládot használja ({csal}).	db:szam, csal:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s9.usz.mit.reszben	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a {konyv}-lánc azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, konyv:nev(lanc_konyv), db:szam, on:szam	9	blokk_hatas_usz	-
+s9.usz.mit.reszben	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; {konyv} könyvének azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, konyv:nev(lanc_konyv), db:szam, on:szam	9	uj	var
 s9.usz.mit.reszben.szopar	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, db:szam, on:szam	9	uj	var
 s9.usz.mit.csak_usz	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja.	n:szam, nn:szam, csal:lathato	9	blokk_hatas_usz	-
 s9.usz.mit.belul	{mit} A szövegváltozat ugyanahhoz a görög szócsaládhoz tartozik: a vizsgált szó minden kiadásban jelen van.	mit:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1036,7 +1036,7 @@ k3.miert.teljesseg	Motívum szavainak teljes bibliai keresése	-	3	szerep_kizart
 k3.miert.teljesseg.halo	A motívum szavainak teljes bibliai keresése ({halok|, })	halok:lista(nev:halo_kereses)	3	szerep_kizart._teljesseg (a lap cseréje, _HALO_OLVASOI)	-
 k3.miert.teljesseg.csoport	A motívum szavainak teljes bibliai keresése; a közös ok alapján kizárt {n} versből itt csak az első szerepel	n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.miert.teljesseg.halo.csoport	A motívum szavainak teljes bibliai keresése ({halok|, }); a közös ok alapján kizárt {n} versből itt csak az első szerepel	halok:lista(nev:halo_kereses), n:szam	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-k3.miert.szo_tsk	Gépi Strong-keresés: {szavak|, }, egyben TSK-ajánlás	szavak:lista(lathato)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
+k3.miert.szo_tsk	Szó keresése: {szavak|, }; a Treasury of Scripture Knowledge kereszthivatkozása is ide mutat	szavak:lista(lathato)	3	uj	var
 k3.miert.motivumkozi	Motívumközi mérés: szomszédos vers egy másik motívumban	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.kornyezet	Gépi keresés a szó környezetében (±{ablak} vers, {korpuszok|; })	ablak:szam, korpuszok:lista(nev:korpusz)	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.szotar	Szótári felvetés (BDB)	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
@@ -1048,7 +1048,7 @@ k3.miert.gepi	Gépi keresés	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; D
 k3.miert.visszakereses	Gépi visszakeresés: {korpuszok|; }	korpuszok:lista(nev:korpusz)	3	uj	szerkesztői döntés (az integrátor, 2026-12-03; DT1028, F241r: a jóváhagyottból jött hiba, a szerkesztő felhatalmazásával)
 k3.jegyzet.szokereses	Forrás: szókeresés: {szavak|, } {megszoritas}.	szavak:lista(lathato), megszoritas:nev(kereses_megszoritas)	3	tablajegyzet.olvasoi_jegyzet	-
 k3.jegyzet.kereses	Forrás: keresés {strongok|, }; {korpuszok|; }.	strongok:lista(strong), korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	-
-k3.jegyzet.lanc	Forrás: lánc-keresés (két lánc-szó egy versben vagy a szomszédos versben); {korpuszok|; }.	korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	-
+k3.jegyzet.lanc	Forrás: két vizsgált szó keresése egy versben vagy a szomszédos versben; {korpuszok|; }.	korpuszok:lista(nev:korpusz)	3	uj	var
 k3.jegyzet.teljesseg_egyenkent	Forrás: a motívum szavainak teljes bibliai keresése, egyenkénti döntés.	-	3	tablajegyzet.olvasoi_jegyzet	-
 k3.jegyzet.naplo	Forrás: a motívum korábbi kereszthivatkozás-naplója.	-	3	tablajegyzet.olvasoi_jegyzet	-
 k3.indok.osszesito	Az indok {n} versre vonatkozik; közülük az első szerepel itt: {indok}	n:szam, indok:lathato	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1063,7 +1063,7 @@ s4.p8.eredet.lsj.nincs_szocikk	Az LSJ-ben nincs ilyen címszó.	-	4.8	uj	a szerk
 e2.dbh.ok.nincs_hivatkozas.azonos	a héber szótár (DBH) ezt a verset nem idézi	-	2	uj	var
 k3.forras.honnan.kereses	{n} a szavak keresésével	n:szam	3	uj	var
 k3.forras.honnan.szerkesztoi	{n} szerkesztői felvetésből	n:szam	3	uj	var
-k3.forras.honnan.tsk	{n} a Treasury of Scripture Knowledge ajánlásából	n:szam	3	uj	var
+k3.forras.honnan.tsk	{n} a Treasury of Scripture Knowledge kereszthivatkozásaiból	n:szam	3	uj	var
 k3.forras.honnan.karoli	{n} a Károli-fordítás kereszthivatkozásaiból	n:szam	3	uj	var
 s5.gorog.szoveg.azonos	{alak} ({hiv})	alak:lathato, hiv:lathato	5	uj	var
 cim.s9.tanu.kozepkori	Ókori és középkori értelmezők	-	9	uj	var

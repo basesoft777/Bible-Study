@@ -47,6 +47,16 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
                          [Igehely('5Móz 8:7'), Igehely('4Móz 20:11')])
 
+    def test_heber_szamozasu_idezet_a_karoli_versre_mutat(self):
+        """O66 (F241.Z16): a BDB a héber számozással idéz (Jób 41:24 = Károli 41:32); a kiemelés a héber alakot keresi,
+        a jelölés adata a Károli-vers. Az azonos számú Károli-vers (41:24 = MT 41:16) nem kiemelt."""
+        j = _jelolt('tenger Jób 41:24; 38:16')
+        talalt, hiany = K.kiemel(j, [('Jób 41:24', 'a', 'Jób 41:32')], {'Jób 41:16': 'Jób 41:24', 'Jób 38:16': 'Jób 38:16'},
+                                 _igehely)
+        self.assertEqual((talalt, hiany), (['a'], []))
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
+                         [Igehely('Jób 41:32'), Igehely('Jób 38:16')])
+
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))
