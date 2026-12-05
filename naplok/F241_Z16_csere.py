@@ -6,6 +6,7 @@ F241_Z16_csere.py -- a Z16 javítókör sablon- és névtábla-cseréinek egyetl
 Bemenet: `naplok/F241_Z16_cserek.txt` (soronként ` ¦ `-vel elválasztva: tetel, tabla, kulcs, uj, parameterek, hol; `#` kezdetű sor megjegyzés); a `tabla` értéke
 `sablon` (adat/lapgen_sablonok.tsv, kulcs = kulcs) vagy `nev` (adat/olvasoi_nevtabla.tsv, kulcs = `tipus|kulcs`).
 Új sablonsornál (a kulcs még nincs a táblában) a `parameterek` és a `hol` mező szakasza kötelező.
+Új névtábla-sornál (a `tipus|kulcs` még nincs a táblában) a `hol` mező kötelező.
 A változott sor `eredet=uj`, a sablonsoré `dontes=var` lesz. Írás előtt a többi sort az eredetivel összeveti,
 és eltérésnél megáll (CLAUDE.md „TSV-olvasás”). A régi és az új szöveg a `naplok/F241_Z16_mondatok.tsv`-be kerül.
 
@@ -89,7 +90,12 @@ def main():
             naplo.append('\t'.join([tetel, tabla, kulcs, regi_s.get(kulcs, '(új kulcs)'), uj, hol]))
         elif tabla == 'nev':
             if kulcs not in n_idx:
-                sys.exit(f'HIBA: ismeretlen névtábla-kulcs: {kulcs}')
+                if not hol:
+                    sys.exit(f'HIBA: új névtábla-kulcs ({kulcs}) a hely nélkül')
+                tipus, _, nkulcs = kulcs.partition('|')
+                ures = len(n_uj) - 1 if n_uj[-1] == '' else len(n_uj)
+                n_uj.insert(ures, '\t'.join([tipus, nkulcs, uj, 'uj']))
+                n_idx = {'|'.join(s.split('\t')[:2]): i for i, s in enumerate(n_uj) if s and not s.startswith('#')}
             m = n_uj[n_idx[kulcs]].split('\t')
             m[2] = uj
             m[3] = 'uj'

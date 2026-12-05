@@ -48,6 +48,8 @@ MINOSITES_FELE = (45, 55)  # ebben a százalék-sávban „a fele (p%)”, egyé
 CSOPORT_PELDA_DB = 5            # a csoportos ok alatt ennyi példavers áll a Károli-szöveggel
 KIZART_TABLA_OK_DB = 10         # a 3. szakasz okainak táblájában ennyi ok áll, a többi alatta egy mondatban (TABLA_OK_MAX)
 KIZART_ATLAG_HATAR = 10         # a 3. szakasz olvasói mondata e vizsgált/motívumhely arány fölött átlagot mond (a régi `kizart`)
+KIZART_KOZOS_INDOK_SOR = 3      # a 3. szakasz tábláiban ennyi sor végén álló azonos záró mondat egyszer, a tábla alatt áll (F241.Z16, O49)
+KIZART_KOZOS_INDOK_SZO = 8      # ... ha legalább ennyi szavas (rövidebb mondat ismétlése nem zavaró)
 KIZART_PELDA_DB = 2             # a 3. szakasz okainak táblájában okonként ennyi példahely áll (a régi `szerep_kizart`)
 KIZARASOK_NYITVA_HATAR = 10     # a melléklet verslistája ennyi versig nyitva áll, fölötte lenyíló
 

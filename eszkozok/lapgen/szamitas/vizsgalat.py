@@ -13,6 +13,7 @@ from typing import Optional, Tuple
 from lapgen import bemenet, konfig
 from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet.dontes import Dontes
+from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, idezet, prov, proza
 
 
@@ -169,9 +170,12 @@ def szamit(korny):
             egyen_versek.setdefault(ok.cimke.ertek, []).append(vers)
     n_egyen = sum(len(vv) for vv in egyen_versek.values())
 
+    konyvek = b63_konyvek(b)
+
     def peldak(kulcs):
         ki = []
-        for hely in csoport_peldak[kulcs][:konfig.CSOPORT_PELDA_DB]:
+        # a példák kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé, nem a lapé
+        for hely in sorted(csoport_peldak[kulcs], key=konyvek.rendezo_kulcs)[:konfig.CSOPORT_PELDA_DB]:
             szoveg = karoli.szoveg(hely)
             if szoveg is not None:
                 ki.append(Pelda(hely, idezet(html_ben(szoveg))))

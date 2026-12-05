@@ -579,10 +579,10 @@ s5.itelet.minusz	nincs megfelelő szó a görög fordításban	-	5	uj	a szerkesz
 s5.itelet.fuggoben	A megfelelő nincs megállapítva.	-	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.itelet.szamozas	A versszámozás eltérése miatt nincs párosítva.	-	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.magyarazat	*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a versben, a fordítás szóválasztása látható; a külön sorok a versben együtt szereplő szavakat mutatják, akárcsak {szakasz}. szakasz ószövetségi összevetése.*	szakasz:szam	5	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13, visszaesés-kapu 2. pont)
-s5.osszesites	*Összesen: {egyezo} egyező, {szocsalad} azonos szócsaládba tartozó, {eltero} eltérő, {nincs_par} újszövetségi pár nélküli és {minusz} görög megfelelő nélküli eset; {fuggoben} esetben a megfelelő nincs megállapítva, {szamozas} esetben a versszámozás miatt nincs párosítás.*	egyezo:szam, szocsalad:szam, eltero:szam, nincs_par:szam, minusz:szam, fuggoben:szam, szamozas:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s5.osszesites	*{mondatok| }*	mondatok:lista(lathato)	5	uj	var
 s5.vers	{vers}	vers:igehely	5	lxx_osszevetes	-
 szam	{n}	n:szam	keret	olvasoi_kovetkeztetes._SZAMNEV (tíz fölött)	-
-s4.p6.rovid	A Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál ({nevek|, | és }) {jelzo}: az egyező szócsalád {a}/{b} versben szerepel. Versenkénti összevetés: [{cim}](#{horgony}).	szamnev:lathato, nevek:lista(lathato), jelzo:lathato, a:szam, b:szam, cim:lathato, horgony:horgony	4.6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p6.rovid	A Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál ({nevek|, | és }) {jelzo}; a versenkénti összevetés és az arányok: [{cim}](#{horgony}).	szamnev:lathato, nevek:lista(lathato), jelzo:lathato, cim:lathato, horgony:horgony	4.6	uj	var
 s4.p6.rovid.ures	Az ószövetségi helyek görög fordításának versenkénti összevetése: [{cim}](#{horgony}).	cim:lathato, horgony:horgony	4.6	olvasoi_kovetkeztetes.lxx_hid_rovid	-
 s4.p6.gorog	A motívum görög szavai — {szavak|, | és } — az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	szavak:lista(lathato), n:szam, e:szam, c:szam	4.6	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 s4.p6.gorog.egy	A motívum görög szava, {szo}, az ószövetségi helyek {n} verséből {e} versben áll a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	szo:lathato, n:szam, e:szam, c:szam	4.6	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
@@ -606,8 +606,8 @@ s4.p6.tars.elem	{lemma} ({hiv}): {n} vers	lemma:lathato, hiv:lathato, n:szam	4.6
 s4.p6.forras	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*	-	4.6	uj	var
 cim.kereszthivatkozasok	Kereszthivatkozások	-	keret	UJ_SZAKASZOK	-
 cim.minosites	Minősítés	-	6	res_forras.tsv (a rés fejléce)	-
-s6.olvasoi	A motívum {n} helyéből {talalt} helyhez kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. **Következtetés:** a helyek {szazalek}%-ához tartozik ilyen utalás. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.	n:szam, talalt:szam, osszes:szam, szazalek:szam	6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s6.olvasoi.nincs	A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre. **Következtetés:** a motívumot a régi kereszthivatkozások nem kötik más helyekhez.	n:szam	6	olvasoi_kovetkeztetes.kereszthivatkozasok	-
+s6.olvasoi	A motívum {n} helye közül {talalt} helyhez, a helyek {szazalek}%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.	n:szam, talalt:szam, osszes:szam, szazalek:szam	6	uj	var
+s6.olvasoi.nincs	A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre.	n:szam	6	uj	var
 s6.hatokor.keret	*{mondatok| }*	mondatok:lista(lathato)	6	_lexikon_blokk (a hatókör-sor)	-
 s6.hatokor	A motívum {n} helye közül {talalt} helyhez összesen {osszes} utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai között. Az előbbi gyűjteményből azok az utalások szerepelnek, amelyeket legalább {kuszob} olvasó jelölt hasznosnak (a gyűjtemény online változatában az olvasók szavazhatnak az egyes utalásokra; a szócikk ezt hívja olvasói szavazatnak).	n:szam, kuszob:szam, talalt:szam, osszes:szam	6	uj	var
 s6.hatokor.tobb_vers	{n} hely több versre terjed ({helyek|, }); ezekhez a versenként megadott kereszthivatkozásokat ez az összevetés nem vizsgálja.	n:szam, helyek:lista(igehely)	6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -699,7 +699,7 @@ s7.alat.modszer	*Az egyezéseket a héber és a görög szöveg, a Septuaginta �
 s7.alat.indoklas_nelkul	*Az itt bemutatott kapcsolatok közül {n} esetében ez a szócikk nem közöl indoklást: {parok|; }.*	n:szam, parok:lista(lathato)	7 Alátámasztás	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s7.alat.nincs_indoklas	A motívum {n} bemutatott kapcsolatához ez a szócikk nem közöl indoklást.	n:szam	7 Alátámasztás	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s7.alat.forras	*Forrás: a kapcsolat-tábla.*	-	7 Alátámasztás	adatres_keret (a proveniencia-sor olvasói alakja, F212 M5)	-
-s8.olvasoi	{lelet} **Következtetés:** {kov}.	lelet:lathato, kov:lathato	8	olvasoi_kovetkeztetes.kapcsolodo	-
+s8.olvasoi	{lelet} {kov}.	lelet:lathato, kov:lathato	8	uj	var
 s8.olvasoi.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	-	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.olvasoi.nincs.nyitott	Ez a szócikk nem mutat be eldöntött kapcsolatot más motívummal; {nyitott} kapcsolat megítélése még nyitott.	nyitott:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.lelet	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato	8	olvasoi_kovetkeztetes.kapcsolodo	-
@@ -707,8 +707,8 @@ s8.lelet.nyitott	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus};
 s8.motivum_db	{motivum}: {n} kapcsolat	motivum:lathato, n:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.tipus.mind	mind „{tipus}”	tipus:nev(motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.tipus.tobb	típus szerint: {tipusok|, }	tipusok:lista(nev:motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
-s8.kov.szomszedos	a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva	-	8	olvasoi_kovetkeztetes.kapcsolodo	-
-s8.kov.tartalmi	a motívum más motívumokhoz tartalmi kapcsolattal is kötődik	-	8	olvasoi_kovetkeztetes.kapcsolodo	-
+s8.kov.szomszedos	Ezek a kapcsolatok eddig csak szövegközelségen alapulnak, tartalmi kapcsolat még nincs igazolva	-	8	uj	var
+s8.kov.tartalmi	A kapcsolatok között tartalmi kapcsolat is van, nem csak szövegközelség	-	8	uj	var
 s8.hatokor	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája; minden sort a szerkesztő hagyott jóvá, {datum}); a sor mindkét érintett motívum lapján megjelenik.*	datum:datum	8	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 s8.fejlec.motivum	Kapcsolódó motívum	-	8	kapcsolodo_torzs	-
 s8.fejlec.itt	Az itt tárgyalt motívum igehelye	-	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1071,3 +1071,14 @@ s9.tanu.kor.glossa	12. sz.	-	9	uj	var
 irod.hogyan.kiadatlan	**Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; az idézési forma a kiadással kerül a Kolofonba.	-	12	uj	var
 kolofon.forras.sajat	A lexikon saját munkatáblái ({n} tábla: a szótári és a fordítási döntések, a mérések, a kapcsolatok nyilvántartása)	n:szam	Kolofon,	uj	var
 kolofon.modell.kiadatlan	Kiadáskor kerül rögzítésre	-	Kolofon,	uj	var
+k3.kozos_indok	*{mondat} Ez az alábbi táblák minden sorára érvényes.*	mondat:lathato	3	uj	var
+s4.p3.twot.csak	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: {szamok|, }.	szamok:lista(lathato)	4.3	uj	var
+s5.osszesites.esetek	Összesen: {elemek|, | és } eset.	elemek:lista(lathato)	5	uj	var
+s5.osszesites.eset.egyezo	{n} egyező	n:szam	5	uj	var
+s5.osszesites.eset.szocsalad	{n} azonos szócsaládba tartozó	n:szam	5	uj	var
+s5.osszesites.eset.eltero	{n} eltérő	n:szam	5	uj	var
+s5.osszesites.eset.nincs_par	{n} újszövetségi pár nélküli	n:szam	5	uj	var
+s5.osszesites.eset.minusz	{n} görög megfelelő nélküli	n:szam	5	uj	var
+s5.osszesites.fuggoben	{n} esetben a megfelelő nincs megállapítva.	n:szam	5	uj	var
+s5.osszesites.szamozas	{n} esetben a versszámozás miatt nincs párosítás.	n:szam	5	uj	var
+s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:lathato	4.2	uj	var

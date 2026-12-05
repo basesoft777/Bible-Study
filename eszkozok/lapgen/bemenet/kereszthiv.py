@@ -382,9 +382,37 @@ def nem_olvasoi(szoveg):
     return m.group(0) if m else None
 
 
+# „a(z) X”: a névelő a következő szó kiejtése szerint (F241.Z16, O51/O21). A héber vagy görög írású szónál a kiejtést
+# az utána álló zárójel első szava adja („a(z) βάθος (bathosz, …)” → „a βάθος”).
+_AZ_RX = re.compile(r'\b([Aa])\(z\) (?=(\S+)(?: \(([^\s,()]+))?)')
+_MAGANHANGZO = set('aáeéiíoóöőuúüű')
+_LATIN_BETU_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]')
+
+
+def _nevelo(m):
+    szo, kiejtes = m.group(2), m.group(3)
+    alap = szo if _LATIN_BETU_RX.match(szo.lstrip('„"(')) or szo[:1].isdigit() else kiejtes
+    if not alap:
+        return m.group(0)
+    elso = alap.lstrip('„"(')[:1].lower()
+    if elso.isdigit():
+        az = elso in '15'   # egy, öt (az 1., az 5.)
+    else:
+        az = elso in _MAGANHANGZO
+    return m.group(1) + ('z ' if az else ' ')
+
+
+def nevelo_felold(szoveg):
+    """A kézi szövegben álló „a(z)” névelő a következő szó kiejtése szerint „a” vagy „az” (a kézi forrás
+    nem változik, csak a lapra kerülő alakja); ahol a kiejtés nem dönthető el, a szöveg változatlan."""
+    return _AZ_RX.sub(_nevelo, szoveg)
+
+
 def _indok(b, szoveg, igehely, b_id='B04', mezo='indoklas_kh'):
     """Az indoklás darabjai; ami nem olvasói szöveg, azon a réteg megáll (nem tisztít). A `b_id`/`mezo` a lapra
-    kerülő szöveg forrása: a döntésnapló indoklása, vagy az olvasói alakja (B76, `olvasoi_indoklas`)."""
+    kerülő szöveg forrása: a döntésnapló indoklása, vagy az olvasói alakja (B76, `olvasoi_indoklas`). A „a(z)”
+    névelő a következő szó szerint oldódik fel (`nevelo_felold`)."""
+    szoveg = nevelo_felold(szoveg)
     darabok, veg = [], 0
     for m in _MOTIVUM_HIV_RX.finditer(szoveg):
         if m.start() > veg:

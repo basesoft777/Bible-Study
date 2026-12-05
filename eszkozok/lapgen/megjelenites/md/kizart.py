@@ -35,6 +35,12 @@ def _szo(ny, sz):
     return ny.s('k3.szo', alak=sz.alak, kiejtes=sz.kiejtes)
 
 
+def miert_csoportos(j):
+    """Igaz, ha a „Miért került a vizsgálatba” cella maga mondja, hány versből áll itt csak az első (a teljességi
+    keresés csoportos sora)."""
+    return j.fajta is JelolesFajta.TELJESSEG and j.csoport_versszam is not None and j.csoport_versszam > 1
+
+
 def miert(ny, j):
     """A „Miért került a vizsgálatba” cella."""
     if j.fajta is JelolesFajta.AJANLAS:
@@ -43,7 +49,7 @@ def miert(ny, j):
         return ny.s(_SZAVAS[j.fajta], szavak=tuple(_szo(ny, sz) for sz in j.szavak))
     if j.fajta is JelolesFajta.TELJESSEG:
         halok = tuple(ny.nev('halo_kereses', h) for h in j.halok)
-        if j.csoport_versszam is not None and j.csoport_versszam > 1:   # egy versnél nincs „közülük az első” (O53)
+        if miert_csoportos(j):   # egy versnél nincs „közülük az első” (O53)
             if halok:
                 return ny.s('k3.miert.teljesseg.halo.csoport', halok=halok, n=j.csoport_versszam)
             return ny.s('k3.miert.teljesseg.csoport', n=j.csoport_versszam)
@@ -92,7 +98,10 @@ def indok_cella(ny, s):
     """Az „Indok” cella: az ok (a névtábla cellakezdő alakjában; elhagyva, ha az indoklás eleje maga mondja ki),
     nyitott sornál a döntés jele, utána az indoklás az összesítő sor elejével és a szerkesztői záró mondattal."""
     indok = ny.s('s6.indok', darabok=tuple(md_kh.indok_darab(ny, d) for d in s.indok)) if s.indok else None
-    if indok is not None and s.osszesito is not None and s.osszesito > 1:   # egy versnél nincs „közülük az első” (Z13, O53)
+    # egy versnél nincs „közülük az első” (Z13, O53); ha a „Miért” cella már mondja, hány versből áll itt az első,
+    # az „Indok” nem ismétli (F241.Z16, Új 1)
+    if (indok is not None and s.osszesito is not None and s.osszesito > 1
+            and not miert_csoportos(s.jeloles)):
         indok = ny.s('k3.indok.osszesito', n=s.osszesito, indok=indok)
     if indok is not None and s.szerkesztoi_zaro:
         indok = ny.s('k3.indok.szerkesztoi_zaro', indok=indok)
@@ -206,6 +215,9 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.ures()
         iro.sor(ny.s('k3.kriterium', cim=ny.s('fej.hatar.cim'), horgony=KRITERIUM_HORGONY))
         iro.ures()
+        if modell.kozos_indok is not None:   # a sorok azonos záró mondata egyszer (F241.Z16, O49)
+            iro.sor(ny.s('k3.kozos_indok', mondat=modell.kozos_indok))
+            iro.ures()
         _okok(iro, ny, modell)
         if modell.nyitva:
             iro.sor(ny.s('k3.nyitott', n=modell.nyitva))

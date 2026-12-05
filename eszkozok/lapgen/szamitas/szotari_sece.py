@@ -125,8 +125,12 @@ class _Szamolo:
         for alak in megfelelok:
             strongok = self.parosul(alak, not strong.heber)
             kiejtes = self.f.kiejtes.alak_kiejtes(strongok[0], alak, self.f.versek) if strongok else None
+            sajat = [st for st in strongok if st in self.sajat]
+            # a motívum saját szava a motívum írásképével (a lap többi részén álló szótári alak), nem a szólista
+            # alakjával (F241.Z16, O74: „תְּהֹום” ↔ „תְּהוֹם”)
+            szo = self.f.szo(sajat[0]).alak if len(sajat) == 1 else None
             sorok.append(SeceSor(
-                szo=idezet(self.f.tablaban(alak)), motivum_szava=any(st in self.sajat for st in strongok),
+                szo=szo if szo is not None else idezet(self.f.tablaban(alak)), motivum_szava=bool(sajat),
                 kiejtes=idezet(self.f.tablaban(kiejtes)) if kiejtes is not None else None,
                 strongok=strongok, jelentesek=tuple(self.f.jelentes(st) for st in strongok)))
         return SeceTabla(self.f.szo(strong), tuple(sorok))

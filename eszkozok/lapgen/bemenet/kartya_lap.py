@@ -495,6 +495,7 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo):
         K.forrasjavitas(elem.bek, st, g.javitasok)
         K.izolal(elem.bek)
         K.rovidites(elem.bek, cimszo[0], cimszo[1])
+        K.szakszavak(elem.bek)
         K.karoli_szamozas(elem.bek, terkep, k.karoli.halmaz(), k.b, strong)
         K.azonosito_kapu(elem.bek)
     for elem in app:                         # a kész lap lépései: írásjel-takarítás, a BDB belső jelei

@@ -120,10 +120,27 @@ def megjelenit(iro, modell, keret, forrasok):
     iro.ures()
     iro.sor(ny.s('s5.magyarazat', szakasz=keret.rend.sorszam(_HATASTORTENET)))
     iro.ures()
-    sz = modell.szamlalo
-    iro.sor(ny.s('s5.osszesites', **{it.value: getattr(sz, it.value) for it in Itelet}))
-    iro.ures()
+    mondatok = osszesites(ny, modell.szamlalo)
+    if mondatok:
+        iro.sor(ny.s('s5.osszesites', mondatok=mondatok))
+        iro.ures()
     K.blokk_zar(iro, keret, AZONOSITO)
+
+
+# az összegsor esetfajtái: a nullás fajta nem kerül a mondatba (F241.Z16, O89)
+_OSSZ_ESET = (Itelet.EGYEZO, Itelet.SZOCSALAD, Itelet.ELTERO, Itelet.NINCS_PAR, Itelet.MINUSZ)
+_OSSZ_KULON = (Itelet.FUGGOBEN, Itelet.SZAMOZAS)
+
+
+def osszesites(ny, sz):
+    """Az 5. szakasz összegsorának mondatai: az esetfajták a nem nullás számokkal, a függőben maradt és a
+    számozás miatt nem párosítható eset külön mondatban, ha van."""
+    elemek = tuple(ny.s(ny.kulcs('s5.osszesites.eset', it.value), n=getattr(sz, it.value))
+                   for it in _OSSZ_ESET if getattr(sz, it.value))
+    mondatok = [ny.s('s5.osszesites.esetek', elemek=elemek)] if elemek else []
+    mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
+                 for it in _OSSZ_KULON if getattr(sz, it.value)]
+    return tuple(mondatok)
 
 
 # --- a 4.6 (LXX-híd) ------------------------------------------------------------------------------------------------
@@ -142,8 +159,7 @@ def rovid_mondat(ny, m, keret):
         return ny.s('s4.p6.rovid.ures', cim=cim, horgony=horgony)
     return ny.s('s4.p6.rovid', szamnev=szamnev(ny, len(m.par_nevek)),
                 nevek=tuple(szo_nevelovel(ny, szo) for szo in m.par_nevek),
-                jelzo=jelzo(ny, m.fok), a=sz.egyezo + sz.szocsalad, b=par_n, cim=cim,
-                horgony=horgony)
+                jelzo=jelzo(ny, m.fok), cim=cim, horgony=horgony)   # az arány az 5. szakaszé (F241.Z16, O71)
 
 
 def _szo_mondat(ny, mondat, szo_nagy):

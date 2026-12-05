@@ -80,3 +80,37 @@ O114 ¦ sablon ¦ kolofon.modell.kiadatlan ¦ Kiadáskor kerül rögzítésre ¦
 O117 ¦ sablon ¦ kolofon.megjeloles.lsj ¦ *Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (LSJ)
 O117 ¦ sablon ¦ kolofon.megjeloles.tw ¦ *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (Translation Words)
 O117 ¦ sablon ¦ kolofon.megjeloles.twot ¦ *TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.* ¦  ¦ Kolofon, a forrástábla alatti megjelölések (TWOT)
+# G5 — ismétlés, rárakódás (3. gazda)
+O49 ¦ sablon ¦ k3.kozos_indok ¦ *{mondat} Ez az alábbi táblák minden sorára érvényes.* ¦ mondat:lathato ¦ 3 Kizárt helyek, a mérce sora alatt (a táblák sorainak azonos záró mondata helyett)
+# G4 — O51/O21: az „ἄβυσσος-t” adatszöveg a névtábla cellaalakjában (DT-F241z16a)
+O21 ¦ nev ¦ ok_leiras_cella|a Károli mélység-szava más szót fordít ¦ A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος szót fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
+O21 ¦ nev ¦ ok_leiras_cella|a Septuaginta többlete, a héberben nincs tehóm ¦ A görög fordítás az ἄβυσσος szót használja, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber ¦  ¦ 3 Kizárt helyek, az okok táblája, „Mit jelent” oszlop
+# G5 — O32: a „Következtetés:” címke és az előző mondat újramondása helyett egy mondat
+O32 ¦ sablon ¦ s6.olvasoi ¦ A motívum {n} helye közül {talalt} helyhez, a helyek {szazalek}%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja. ¦  ¦ 6 Kereszthivatkozások, a szakasz első bekezdése
+O32 ¦ sablon ¦ s6.olvasoi.nincs ¦ A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre. ¦  ¦ 6 Kereszthivatkozások, a szakasz első bekezdése (ha nincs utalás)
+O32 ¦ sablon ¦ s8.olvasoi ¦ {lelet} {kov}. ¦  ¦ 8 Kapcsolódó motívumok, a szakasz első bekezdése
+O32 ¦ sablon ¦ s8.kov.szomszedos ¦ Ezek a kapcsolatok eddig csak szövegközelségen alapulnak, tartalmi kapcsolat még nincs igazolva ¦  ¦ 8 Kapcsolódó motívumok, a szakasz első bekezdése
+O32 ¦ sablon ¦ s8.kov.tartalmi ¦ A kapcsolatok között tartalmi kapcsolat is van, nem csak szövegközelség ¦  ¦ 8 Kapcsolódó motívumok, a szakasz első bekezdése
+# G5 — O70: a 4.3 csak a TWOT-számmal
+O70 ¦ sablon ¦ s4.p3.twot.csak ¦ A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: {szamok|, }. ¦ szamok:lista(lathato) ¦ 4.3 Teológiai szócikk, a héber szó sora (ha csak TWOT-szám van)
+# G5 — O71: a 4.5 rövid LXX-mondata az arányt nem ismétli, az 5. szakaszra utal
+O71 ¦ sablon ¦ s4.p6.rovid ¦ A Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál ({nevek|, | és }) {jelzo}; a versenkénti összevetés és az arányok: [{cim}](#{horgony}). ¦ szamnev:lathato, nevek:lista(lathato), jelzo:lathato, cim:lathato, horgony:horgony ¦ 4.5 LXX-híd, a bevezető mondat
+# G3 — O89: a nullás kategóriák nem kerülnek az 5. szakasz összegsorába
+O89 ¦ sablon ¦ s5.osszesites ¦ *{mondatok| }* ¦ mondatok:lista(lathato) ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.esetek ¦ Összesen: {elemek|, | és } eset. ¦ elemek:lista(lathato) ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.eset.egyezo ¦ {n} egyező ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.eset.szocsalad ¦ {n} azonos szócsaládba tartozó ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.eset.eltero ¦ {n} eltérő ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.eset.nincs_par ¦ {n} újszövetségi pár nélküli ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.eset.minusz ¦ {n} görög megfelelő nélküli ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.fuggoben ¦ {n} esetben a megfelelő nincs megállapítva. ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+O89 ¦ sablon ¦ s5.osszesites.szamozas ¦ {n} esetben a versszámozás miatt nincs párosítás. ¦ n:szam ¦ 5 LXX-fordítói döntések, az összegsor
+# G6 — O78: a BDB-szócikk latin nyelvtani szavai, forrásjelei és rövidítései feloldással (abbr)
+O78 ¦ sablon ¦ s4.p2.jel.abbr.szakszo ¦ <abbr class="rovidites" title="{magyarazat}"> ¦ magyarazat:lathato ¦ 4.2 Részletes szócikk, a BDB teljes szócikkének szakszavai
+O78 ¦ nev ¦ bdb_szakszo|status_absolutus ¦ a főnév önálló alakja (nem birtokos szerkezetben) ¦  ¦ 4.2 Részletes szócikk, „status absolutus”
+O78 ¦ nev ¦ bdb_szakszo|status_constructus ¦ a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja ¦  ¦ 4.2 Részletes szócikk, „status constructus”
+O78 ¦ nev ¦ bdb_szakszo|parhuzam ¦ párhuzamos kifejezés: a vers másik felében ugyanezt mondja ¦  ¦ 4.2 Részletes szócikk, „||”
+O78 ¦ nev ¦ bdb_szakszo|forras_j ¦ J: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a jahvista forrás) ¦  ¦ 4.2 Részletes szócikk, „a J-ben”
+O78 ¦ nev ¦ bdb_szakszo|forras_p ¦ P: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a papi irat) ¦  ¦ 4.2 Részletes szócikk, „(P; …)”
+O78 ¦ nev ¦ bdb_szakszo|zaw ¦ Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat) ¦  ¦ 4.2 Részletes szócikk, „ZAW”
+O78 ¦ nev ¦ bdb_szakszo|kat ¦ Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás ¦  ¦ 4.2 Részletes szócikk, „KAT³”

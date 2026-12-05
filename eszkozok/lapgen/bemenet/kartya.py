@@ -354,6 +354,31 @@ def rovidites(bek, cimszo_szoveg, kezdo):
         bek.burkol(m.start(), m.start() + len(betu) + 1, Jeloles(JelFajta.ABBR_NYIT, Feloldas(fajta), belso), ABBR_ZAR)
 
 
+# a BDB-fordítás szakszavai, forrásjelei és rövidítései (F241.Z16, O78): (a névtábla `bdb_szakszo` kulcsa, minta);
+# a feloldás olvasói szövege a névtábláé
+SZAKSZAVAK = (
+    ('status_absolutus', re.compile(r'\bstatus absolutus\b')),
+    ('status_constructus', re.compile(r'\bstatus constructus\b')),
+    ('parhuzam', re.compile(r'\|\|')),
+    ('forras_j', re.compile(r'(?<=\ba )J(?=-ben\b)')),
+    ('forras_p', re.compile(r'(?<=\()P(?=[;)])')),
+    ('zaw', re.compile(r'\bZAW\b')),
+    ('kat', re.compile(r'\bKAT³')),
+)
+
+
+def szakszavak(bek):
+    """A szakszavak (`SZAKSZAVAK`) a feloldásukkal (abbr). Ahol a szó jelölésbe nyúlna, jelöletlen marad."""
+    talalatok = sorted(((m.start(), m.end(), kulcs) for kulcs, minta in SZAKSZAVAK
+                        for m in minta.finditer(bek.szoveg())), reverse=True)
+    for kezd, veg, kulcs in talalatok:
+        try:
+            bek.burkol(kezd, veg, Jeloles(JelFajta.ABBR_NYIT, Feloldas(FeloldasFajta.SZAKSZO, kulcs),
+                                          '<abbr title="%s">' % kulcs), ABBR_ZAR)
+        except JeloltHiba:
+            continue
+
+
 def karoli_szamozas(bek, terkep, karoli, b, strong):
     """A hivatkozások Károli-számozással, az eredeti (héber) szám jelölésével; a Károliban nem létező versre mutató
     hivatkozás mellé a hiány jele. `terkep`: {(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban};

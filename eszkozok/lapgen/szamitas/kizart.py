@@ -14,6 +14,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import vizsgalt as vizsgalt_be
+from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.ertekek import Dontes, JelolesFajta, VizsgaltCsoport, VizsgaltJegyzetFajta
 from lapgen.szamitas import vizsgalat
 from lapgen.bemenet.nyelv import ok_cellaalakok, ok_leiras_cellaalakok
@@ -112,6 +113,7 @@ class KizartSzakasz:
     tablak: Tuple[CsoportTabla, ...]
     kozos_olvasoi: Optional[Proveniencia]
     kozos_eredeti: Optional[Proveniencia]
+    kozos_indok: Optional[Lathato] = None   # a sok sor végén álló azonos záró mondat, egyszer a táblák alatt (O49)
 
 
 def _szonev(kiejtes, strong):
@@ -197,6 +199,10 @@ def szamit(korny):
     b, motivum = korny.b, korny.motivum
     v = vizsgalat.szamit(korny)
     sorok_be = vizsgalt_be.vizsgalt_sorok(b, motivum)
+    # a táblákban sok sor végén álló azonos záró mondat egyszer, a táblák alatt (F241.Z16, O49); a kereszthivatkozásból
+    # vizsgált sorok a 6. szakaszban állnak, ott nem
+    kozos_indok, _ = vizsgalt_be.kozos_zaro(b, [s for s in sorok_be if s.csoport not in KH_CSOPORTOK],
+                                            konfig.KIZART_KOZOS_INDOK_SOR, konfig.KIZART_KOZOS_INDOK_SZO)
     kiejtes = szavak_be.kiejtes(b)
     rovid = motivum_be.rovid_jelentes(b)
     cella_alakok = ok_cellaalakok(b)
@@ -210,9 +216,12 @@ def szamit(korny):
                 szavak[st] = _szonev(kiejtes, st)
         return tuple(szavak[st] for st in strongok)
 
+    # a táblák sorai és az okok példái kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé
+    konyvek = b63_konyvek(b)
+    kanoni = sorted(sorok_be, key=lambda s: konyvek.rendezo_kulcs(s.igehely))
     # az okok táblája: a vizsgálat modelljének okai versszám szerint, egyenlőségnél a címke szerint
     peldak = {}
-    for s in sorok_be:
+    for s in kanoni:
         if s.ok is not None:
             lista = peldak.setdefault(s.ok.cimke.ertek, [])
             if s.igehely not in lista and len(lista) < konfig.KIZART_PELDA_DB:
@@ -240,7 +249,7 @@ def szamit(korny):
 
     # a jegyzetek megjegyzései: a közös proveniencia-sorok jele (‹K1› …) az összevont sorok szerint
     csoportonkent = {c: [] for c in CSOPORT_REND}
-    for s in sorok_be:
+    for s in kanoni:
         csoportonkent[s.csoport].append(s)
     osszevont = {c: _osszevon(ss) for c, ss in csoportonkent.items()}
     nyers = []
@@ -304,7 +313,8 @@ def szamit(korny):
     return KizartSzakasz(
         helyek=v.helyek, egyen=v.egyen, csoport=v.csoport, nyitva=v.nyitva, sorok_szama=len(sorok_be),
         okok=okok, forrasok=tuple(forrasok), ajanlas=v.ajanlas > 0, tablak=tuple(tablak),
-        kozos_olvasoi=kozos_olvasoi, kozos_eredeti=kozos_eredeti)
+        kozos_olvasoi=kozos_olvasoi, kozos_eredeti=kozos_eredeti,
+        kozos_indok=proza(kozos_indok) if kozos_indok is not None else None)
 
 
 def kapu(m):
