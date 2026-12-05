@@ -1,0 +1,258 @@
+# proveniencia: scope=sablon_4 | forras=OpenRouter batch batch-1795590133-o1zXDU1t98qEZ0IidNGV, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T08:22:36
+kulcs	uj_mondat	valtozott(igen/nem)	ok
+s9.usz.bevezeto.tematikus	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat tematikus, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	igen	belso_szo
+s9.usz.bevezeto.szopar	A motívum újszövetségi helyein a fordulat görög szavai állnak. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és a fordulat mely ószövetségi verseinek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	igen	nyelvtan
+s9.usz.fejlec.szo	Görög szó · helyek	nem	-
+s9.usz.fejlec.vulgata	Vulgata	nem	-
+s9.usz.fejlec.valtozat	Szövegváltozat	nem	-
+s9.usz.fejlec.lxx	Ugyanez a szó {konyv} könyvének görög fordításában	igen	belso_szo
+s9.usz.fejlec.lxx.szopar	Ugyanez a szó a fordulat ószövetségi verseinek görög fordításában	igen	egyeb
+s9.usz.fejlec.mit	Mit mutat	nem	-
+s9.usz.szavak	{szavak| · }	nem	-
+s9.usz.vulg.vers	{hely} *{alakok| · }*	nem	-
+s9.usz.vulg	{versek|; } · {n}/{nn}	nem	-
+s9.usz.valt.mas	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; {mas} ({mas_kiejtes}) — {hianyzik|, }	nem	-
+s9.usz.valt	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; eltér: {hianyzik|, }	nem	-
+s9.usz.valtozatok	{valtozatok|; }	nem	-
+s9.usz.valt.nincs	nincs az itt vizsgált szót érintő változat	igen	belso_szo
+s9.usz.lxx	{versek|, } ({lemmak|, })	nem	-
+s9.usz.lxx.nincs	nincs az itt összevetett ószövetségi versekben	igen	belso_szo
+s9.usz.lxx.nincs.szopar	nincs a fordulat ószövetségi verseiben	igen	egyeb
+s9.usz.csalad	*{c}-*	nem	-
+s9.usz.mit.egyezo	A Vulgata az újszövetségi helyeken és {konyv} könyvének {db} versében ugyanazt a latin szócsaládot használja ({csal}).	igen	belso_szo
+s9.usz.mit.egyezo.szopar	A Vulgata az újszövetségi helyeken és a fordulat {db} ószövetségi versében ugyanazt a latin szócsaládot használja ({csal}).	igen	egyeb
+s9.usz.mit.reszben	A Vulgata az újszövetségi helyeken {n}/{nn} versben a következő szócsaládot használja: {csal}. {konyv} könyvének azon {db} verséből, amelynek görög fordításában ugyanez a görög szócsalád áll, {on} versben használja ezt a latin szócsaládot.	igen	nyelvtan
+s9.usz.mit.reszben.szopar	A Vulgata az újszövetségi helyeken {n}/{nn} versben a következő szócsaládot használja: {csal}. A fordulat azon {db} ószövetségi verséből, amelynek görög fordításában ugyanez a görög szócsalád áll, {on} versben használja ezt a latin szócsaládot.	igen	nyelvtan
+s9.usz.mit.csak_usz	A Vulgata az újszövetségi helyeken {n}/{nn} versben a következő szócsaládot használja: {csal}.	igen	nyelvtan
+s9.usz.mit.belul	{mit} A szövegváltozat ugyanahhoz a görög szócsaládhoz tartozik: a vizsgált szó minden kiadásban jelen van.	igen	belso_szo
+s9.usz.lab	*A Vulgata latin szavai közül a fő szócsalád előfordulásait az újszövetségi versek számához viszonyítjuk. A szövegváltozatok forrása az SBL görög Újszövetségének szövegkritikai jegyzéke és a STEPBible görög szövegének változatjegyzéke; csak a vizsgált szót érintő eltérések szerepelnek. {konyv} könyvének görög fordításából az azonos görög szócsalád előfordulásait közöljük. A latin szöveg forrása a Vulgata Clementina. {peshitta}*	igen	belso_szo
+s9.usz.lab.szopar	*A Vulgata latin szavai közül a fő szócsalád előfordulásait az újszövetségi versek számához viszonyítjuk. A szövegváltozatok forrása az SBL görög Újszövetségének szövegkritikai jegyzéke és a STEPBible görög szövegének változatjegyzéke; csak a fordulat szavait érintő eltérések szerepelnek. Az ószövetségi összevetés ugyanannak a görög szócsaládnak az előfordulásait mutatja, nem értelmezési kapcsolatot állít. A latin szöveg forrása a Vulgata Clementina. {peshitta}*	igen	belso_szo
+s9.peshitta.nem_vizsgalt	A szír fordítás (Peshitta) anyagát ez a szócikk nem dolgozza fel.	igen	hiany_allitas
+s9.tanu.bevezeto	Az ókori értelmezők egyes tanúi megmagyarázzák a motívum egy helyét; más források több bibliai hely együttes idézését rögzítik, értelmezésük megadása nélkül. Az itt szereplő hagyományok: {hagyomanyok|, }. Helyenként és hagyományonként legfeljebb egy tanú szerepel. {zaro}	igen	belso_szo
+s9.tanu.db	A motívum {h} helyén {n} értelmező tanú szerepel.	igen	egyeb
+s9.tanu.nincs	A vizsgált helyekhez ez a szócikk nem közöl értelmező tanút.	igen	hiany_allitas
+s9.tanu.fejlec.hely	Hely	nem	-
+s9.tanu.fejlec.tanu	Tanú · hagyomány · kor	nem	-
+s9.tanu.fejlec.mit	Mit lát	nem	-
+s9.tanu.fejlec.forras	Forrás	nem	-
+s9.tanu.ki	{tanu}, *{mu}* · {hagyomany}	nem	-
+s9.tanu.ki.kor	{tanu}, *{mu}* · {hagyomany} · {kor}	nem	-
+s9.tanu.mu.hely	{mu} {fejezet}.{resz}	nem	-
+s9.tanu.mit.targyalt	{kapcsolat} (Az értelmezett helyek: {helyek|; }.)	igen	egyeb
+s9.tanu.mit.egyutt	{kapcsolat} *(a helyeket együtt idézi)*	igen	belso_szo
+s9.tanu.forras.chain_lineage	Bibliai idézetek együttes előfordulásainak gyűjteménye (Blidstein és munkatársai); az adat ellenőrzésének dátuma: {datum}	igen	belso_szo
+s9.tanu.forras.chain_lineage.biblindex	Bibliai idézetek együttes előfordulásainak gyűjteménye (Blidstein és munkatársai), a BiblIndex bibliai hivatkozásaival; az adat ellenőrzésének dátuma: {datum}	igen	belso_szo
+s9.tanu.forras.hcf	HistoricalChristianFaith kommentárgyűjtemény; az adat ellenőrzésének dátuma: {datum}	igen	egyeb
+s9.tanu.forras.glossa	Glossa Ordinaria (Migne, 1880), a Vulgata Clementina kiadásához kapcsolódó középkori magyarázat	igen	egyeb
+s9.tanu.forras.sefaria	Sefaria zsidó szöveggyűjtemény; az adat ellenőrzésének dátuma: {datum}	igen	egyeb
+s9.tanu.lab	*A tanúk forrásai a HistoricalChristianFaith kommentárgyűjtemény, a Sefaria zsidó szöveggyűjtemény, a középkori Glossa Ordinaria és a bibliai idézetek együttes előfordulásait gyűjtő adatbázis. A szócikk az értelmezéseket összefoglalja, de a tanúk szövegét nem idézi.*	igen	keszitoi
+s9.tanu.glossa	A középkori Glossa Ordinaria, a Vulgatához fűzött magyarázat ott szerepel, ahol a jegyzete kimondja az adott kapcsolatot.	igen	egyeb
+s9.usz.valt.nincs.szopar	nincs a fordulat szavát érintő változat	igen	egyeb
+cim.kivonat	Kivonat	nem	-
+cim.tartalom	Tartalomjegyzék	nem	-
+cim.jelmagyarazat	Jelmagyarázat és rövidítések	nem	-
+cim.kizart	Kizárt és vizsgált helyek	nem	-
+cim.idezes	Irodalom és idézés	nem	-
+cim.kolofon	Kolofon	nem	-
+fej.cim	📖 {motivum} — {cim}	nem	-
+fej.motivum	**A motívum.** {megh} {azon}	nem	-
+fej.motivum.megh	**A motívum.** {megh}	nem	-
+fej.motivum.azon	**A motívum.** {azon}	nem	-
+fej.motivum.cim	**A motívum.** {cim}.	nem	-
+fej.hatar	**{cim}.** {kriterium}	nem	-
+fej.tagabb	**Tágabb összefüggés.** {fol}.	igen	nyelvtan
+fej.kolofon	*Az azonosító és a kiadási adatok a [Kolofonban](#{horgony}) találhatók.*	igen	belso_szo
+kivonat.olvasoi	A motívum rövid összefoglalása: miről szól, és hol fordul elő a Bibliában.	nem	-
+tartalom.olvasoi	A szócikk szakaszai.	igen	keszitoi
+tartalom.hatokor	*A szócikk szakaszainak száma: {n}.*	igen	nyelvtan
+tartalom.elem	- [{cim}](#{horgony})	nem	-
+jm.olvasoi	A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.	nem	-
+jm.hatokor	*Az alábbi jelek és rövidítések a szócikk egészében ugyanazt jelentik.*	igen	keszitoi
+jm.szotari_pontok	**A szótári kérdések** ({cim}): a számozott pontok ezekkel foglalkoznak: {pontok|; }. A {szakasz}.{elso}–{szakasz}.{utolso_szo} pont nyelvenként és szavanként, a {szakasz}.{elso_kozos}–{szakasz}.{utolso} pont a motívum egészéről szól.	igen	belso_szo
+jm.szotari_pont	{szakasz}.{pont} {nev}	nem	-
+jm.szotari_pont.visszhang	{szakasz}.{pont} {nev} ({hatas|a}. szakaszban)	nem	-
+jm.t01	**PaRDeS-szintek** — a zsidó írásmagyarázat négy olvasási módja:	igen	belso_szo
+jm.t02	- **Peshat** — a szöveg közvetlen értelme.	igen	egyeb
+jm.t03	- **Remez** — utalás egy másik helyre vagy összefüggésre.	igen	egyeb
+jm.t04	- **Drash** — a szövegből kibontott tanítás vagy alkalmazás.	igen	egyeb
+jm.t05	- **Sod** — a szöveg mélyebb, jelképes értelmezése.	igen	egyeb
+jm.t06	A szint az olvasás módját jelöli,	igen	egyeb
+jm.t07	vagyis azt, hogyan kapcsolódik a bibliai hely a motívumhoz.	igen	egyeb
+jm.t08	Nem állítja, hogy a bibliai szerző ezt az összefüggést szándékolta.	igen	keszitoi
+jm.t09	A besorolás a szócikk értelmezése,	igen	keszitoi
+jm.t10	az ókori fordítások és értelmezők tanúságát pedig a {hatas|a}. szakasz ismerteti.	igen	nyelvtan
+jm.t11	Egy hely motívumhoz tartozását elsősorban a bibliai szöveg támasztja alá, nem a besorolás.	igen	belso_szo
+jm.t12	**Funkció:** az adott vers szerepe a motívumban.	igen	belso_szo
+jm.t13	A megnevezés röviden jelzi,	igen	belso_szo
+jm.t14	mit tesz hozzá a vers a motívumhoz.	igen	keszitoi
+jm.t15	**Rövidítések:** BDB = Brown–Driver–Briggs héber szótára; TBESH és TBESG = a STEPBible héber, illetve görög rövid szótára.	igen	egyeb
+jm.t16	Thayer = Thayer görög szótára.	igen	egyeb
+jm.t17	UBS = az Egyesült Bibliatársaságok bibliai szótára;	igen	egyeb
+jm.t18	L–N = Louw–Nida jelentéscsoportja; SDBH és SDGNT = a bibliai héber, illetve görög nyelv jelentésköri szótára.	igen	egyeb
+jm.t19	OSHL = Open Scriptures héber lexikona; TWOT = ószövetségi teológiai szótár, amelyre csak a szócikkszáma utal.	igen	egyeb
+jm.t20	TSK = bibliai kereszthivatkozások gyűjteménye;	igen	egyeb
+jm.t21	KH = Károli-kereszthivatkozás; LXX = Septuaginta, az Ószövetség ókori görög fordítása.	igen	egyeb
+jm.t22	MT = maszoréta héber szöveg; KJV = Jakab király angol bibliafordítása.	igen	egyeb
+jm.t23	**Kiejtés:** a héber és görög szavak mellett zárójelben magyaros kiejtésük áll.	igen	egyeb
+jm.t24	Például: וַיִּקְרָא (vajjikrá).	igen	keszitoi
+jm.t25	A ragozott alak mellett annak kiejtése szerepel, nem a szótári alaké.	igen	egyeb
+jm.t26	**Bevezetők:** a szakaszok elején rövid összefoglaló áll.	igen	keszitoi
+jm.t27	Az összefoglaló segít eligazodni az utána következő adatok között.	igen	keszitoi
+jm.t28	**Forrásmegjelölés:** a dőlt sor vagy a táblázat alatti jegyzet megnevezi az adatok forrását.	igen	belso_szo
+jm.t29	A „kézi szerkesztés” megjelölés	igen	keszitoi
+jm.t30	közvetlenül rögzített, nem automatikusan átvett adatot jelöl.	igen	keszitoi
+jm.t31	**Héber rövidítések a BDB-szótárban:** a szótár gyakran	igen	egyeb
+jm.t32	egyetlen betűvel rövidít egy szót. **י׳** = יְהוָה (Jahve), a Károli-fordításban „az Úr”;	igen	egyeb
+jm.t33	a szócikk címszavának kezdőbetűje, például **ק׳** a קָרָא (kárá) szócikkében, magát a címszót jelöli.	igen	egyeb
+jm.t34	Más rövidítések értelmét a szövegösszefüggés mutatja meg.	igen	egyeb
+jm.t35	A szótári fordításokban a πνεῦμα (pneuma) megfelelője mindig *szellem*, a ψυχή (pszükhé) megfelelője	igen	egyeb
+jm.t36	*lélek*; a Károli-idézetek saját szóhasználatukat őrzik.	igen	egyeb
+cim.miert_fontos	Miért fontos ez a szótári adat	igen	belso_szo
+res.olvasoi.miert_fontos	Miért jelentős a fenti szótári anyag a motívum szempontjából.	nem	-
+res.olvasoi.ertelmezes	A motívum értelmezése négy olvasási mód szerint: közvetlen értelem, utalás, tanítás és mélyebb értelmezés.	igen	belso_szo
+res.olvasoi.modszertan	Hogyan készült a kutatás: a döntések, a korlátok és a nyitva maradt kérdések.	nem	-
+res.forras	*Forrás: {nevek|; }.*	nem	-
+res.szakirodalom	*Szakirodalom:* {osszefoglalo} ({szerzo}, {ev}; a teljes hivatkozás {szakasz|a}. szakaszban.)	nem	-
+res.szakirodalom.hiany	*Szakirodalom:* {osszefoglalo} (A szakirodalmi keresés dátuma: {datum}.)	igen	keszitoi
+irod.olvasoi	Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.	nem	-
+irod.hatokor	*Az idézési adatok után a felhasznált szótárak és egyéb források következnek.*	igen	keszitoi
+irod.hogyan	**Hogyan hivatkozz:** az idézési forma a [{kolofon}](#{horgony}) „Hogyan idézd” bekezdésében áll.	nem	-
+irod.szotarak	**Felhasznált szótárak:**	nem	-
+irod.szotar	- {nev}; forrás: {forrasok|, }; felhasználási feltételek: {licencek|, }	igen	nyelvtan
+irod.szakirodalom	**Szakirodalom (a vitatott pontokhoz):**	nem	-
+irod.szakirodalom.doi	- {szerzo}, {ev}: *{cim}*. {megjelenes}. DOI: {doi}	nem	-
+irod.szakirodalom.url	- {szerzo}, {ev}: *{cim}*. {megjelenes}. {url}	nem	-
+irod.adatforrasok	**Adatforrások:**	nem	-
+irod.adat	- {nev}; felhasználási feltételek: {licencek|, }	igen	nyelvtan
+irod.kulso	- {nev}; felhasználási feltételek: {licencek|, }	igen	nyelvtan
+irod.licenc.nyilt_mag	CC BY 4.0, a nyílt adatkészlet része	igen	belso_szo
+irod.licenc.elofordulas	Az előfordulások adatai: CC BY 4.0, a nyílt adatkészlet része; az igehelyenkénti magyarázat feltételei: {cimke}	igen	belso_szo
+irod.licenc.forditas	A magyar fordítás felhasználási feltételei: {cimke}; az eredeti szótárszöveg feltételei az adott szótárnál szerepelnek.	igen	nyelvtan
+irod.licenc.doi	{cimke}, https://doi.org/{doi}	nem	-
+irod.licenc.chain_lineage	A forrás nem ad meg felhasználási feltételeket; itt csak az adatai szerepelnek, forrásmegjelöléssel.	igen	hiany_allitas
+kolofon.olvasoi	A motívum azonosítója, kiadási állapota és felhasznált forrásai.	igen	onhivatkozas
+kolofon.hatokor_blokk	*Az azonosító és a kiadási adatok után a források és felhasználási feltételeik következnek.*	igen	onhivatkozas
+kolofon.szerzoseg	**Szerzőség.** {torzs} A mesterséges intelligencia szerepéről és az ellenőrzés határairól a mesterséges intelligencia használatáról szóló nyilatkozat tájékoztat.	igen	belso_szo
+kolofon.szerzoseg.generalt	A szócikk minden szakasza az összegyűjtött adatokból készült.	igen	onhivatkozas
+kolofon.szerzoseg.kiadatlan	Az értelmező szakaszok ({resek|, }) még nincsenek kiadva: a szerző nem hagyta jóvá őket. A többi szakasz az összegyűjtött adatokból készült.	igen	belso_szo
+kolofon.szerzoseg.kiadott	{kezdet}; {jovahagyas}. A többi szakasz az összegyűjtött adatokból készült.	igen	belso_szo
+kolofon.szerzoseg.ai	Az értelmező szakaszokat ({resek|, }) az adatok alapján a következő mesterségesintelligencia-modell írta: {modell}.	igen	nyelvtan
+kolofon.szerzoseg.kezi	Az értelmező szakaszok ({resek|, }) készítőjének neve nincs megadva.	igen	belso_szo
+kolofon.jovahagyas.korabbi	a szerző a szócikk korábbi változatát hagyta jóvá ({datum})	igen	onhivatkozas
+kolofon.jovahagyas.friss	a szerző jóváhagyta	nem	-
+kolofon.hogyan	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), {kiadas}. kiadás, {datum}, {url}/{motivum}/{kiadas}. Az előfordulások és a kizárt helyek adatai nyilvánosan elérhetők: https://doi.org/{doi}.	igen	onhivatkozas
+kolofon.hogyan.kiadatlan	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti, még nem idézhető változat, {datum}, {url}/{motivum}. Az előfordulások és a kizárt helyek adatai nyilvánosan elérhetők: https://doi.org/{doi}.	igen	onhivatkozas
+kolofon.hogyan.kiadatlan.datum_nelkul	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti, még nem idézhető változat, {url}/{motivum}. Az előfordulások és a kizárt helyek adatai nyilvánosan elérhetők: https://doi.org/{doi}.	igen	onhivatkozas
+kolofon.modszer	**Módszertani elvek.** A bibliai szövegek közötti visszhang vizsgálatában Richard B. Hays hét szempontja segít. A szócikk vizsgálja a közös szavakat, a témák összefüggését, a görög fordítás szóhasználatát és a későbbi értelmezéseket. Nem vizsgálja szerzőnként az ismétlődést, és nem dönt az ókori közel-keleti párhuzamokról vagy az egyes szövegek történeti kapcsolatáról.	igen	belso_szo
+kolofon.hatokor	**Hatókör.** {mondatok| }	nem	-
+kolofon.hatokor.alap	A szócikk a héber Ószövetség, a görög Újszövetség és az Ószövetség görög fordításának anyagát vizsgálja. Az ókori közel-keleti szövegekkel nem végez összehasonlítást; ha nem szerepel ilyen párhuzam, abból nem következik, hogy nincs is.	igen	onhivatkozas
+kolofon.hatokor.kozel_keleti	Ennél a motívumnál a közel-keleti, különösen az ugariti anyag is fontos lehet; ez a szócikk azonban nem végez ilyen összevetést.	igen	onhivatkozas
+kolofon.hatokor.emlites	A közel-keleti háttér említése ({emlites}) szakirodalmi értelmezésen alapul; az eredeti közel-keleti szöveggel való összevetést ez a szócikk nem végzi el.	igen	keszitoi
+kolofon.tabla.mezo	Adat	igen	belso_szo
+kolofon.tabla.ertek	Érték	nem	-
+kolofon.mezo.id	A motívum azonosítója	igen	belso_szo
+kolofon.mezo.ui_cimke	Rövid cím	nem	-
+kolofon.mezo.cim	Teljes cím	nem	-
+kolofon.mezo.tema	Téma	nem	-
+kolofon.mezo.pardes_szint	Olvasási szint a PaRDeS szerint	igen	egyeb
+kolofon.mezo.statusz	Státusz	nem	-
+kolofon.mezo.meghatarozas	Meghatározás	nem	-
+kolofon.mezo.azonossag	Azonosság típusa	nem	-
+kolofon.mezo.kriterium	Kizárás feltétele	igen	belso_szo
+kolofon.mezo.folerendelt	A tágabb kör	nem	-
+kolofon.mezo.sablon_verzio	A szócikk formai ellenőrzése	igen	belso_szo
+kolofon.mezo.generalva	Elkészítés dátuma	igen	belso_szo
+kolofon.mezo.kiadas	Kiadás	nem	-
+kolofon.mezo.proza_modell	A szöveg készítéséhez használt modell	igen	belso_szo
+kolofon.mezo.szerkesztoi	Szerkesztői átnézés és javítás	nem	-
+kolofon.mezo.lektor	Mesterséges intelligenciával végzett ellenőrzés ({modell})	igen	belso_szo
+kolofon.ertek.motivum	{motivum}	nem	-
+kolofon.ertek.kriterium	A meghatározásnál olvasható: [{cim}](#{horgony}).	igen	onhivatkozas
+kolofon.ertek.datum	{datum}	nem	-
+kolofon.ertek.szam	{n}	nem	-
+kolofon.ures	—	nem	-
+kolofon.nincs_rogzitve	nincs rögzítve	nem	-
+kolofon.nincs_kiadva	nincs kiadva — feldolgozás alatt	nem	-
+kolofon.statusz	{kiadas}. kiadás ({datum})	nem	-
+kolofon.datum	{datum}	nem	-
+kolofon.datum.tartomany	{elso}–{nap}	nem	-
+kolofon.datum.tartomany.hosszu	{elso}–{utolso}	nem	-
+kolofon.szerkesztoi	A teljes szócikket a szerkesztő átnézte, és döntött az ellenőrzés során jelzett helyekről ({datum}).	igen	onhivatkozas
+kolofon.lektor	{db} jelzett hely ({datum})	nem	-
+kolofon.lektor.datum_nelkul	{db} jelzett hely	nem	-
+kolofon.valtozas.cim	**Változásjegyzék**	nem	-
+kolofon.valtozas.kiadas	Kiadás	nem	-
+kolofon.valtozas.datum	Dátum	nem	-
+kolofon.valtozas.mi	Mi változott	nem	-
+kolofon.valtozas.nincs	Még nincs kiadás, ezért nincs változás sem rögzítve; a jegyzék az első kiadással indul.	nem	-
+kolofon.forras.forras	Forrás	nem	-
+kolofon.forras.licenc	Licenc	nem	-
+kolofon.forras.szakasz	Szakasz	nem	-
+kolofon.lista	{elemek|, }	nem	-
+kolofon.megjeloles	*{szoveg}*	nem	-
+kolofon.megjeloles.tw	*Translation Words (fordítási szócikkek), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). {megjeloles}. A szócikk csak a forrást és az egyes szócikkek azonosítóját közli hivatkozásként, szövegüket nem veszi át.*	igen	belso_szo
+kolofon.megjeloles.twot	*TWOT (ószövetségi teológiai szótár): csak a szócikk száma szerepel hivatkozásként (az Open Scriptures héber lexikonából, {megjeloles}); a mű szövegét ez a szócikk nem idézi.*	igen	belso_szo
+kolofon.megjeloles.lsj	*Az LSJ görög szótár forrása a Perseus Digital Library átdolgozott szövege; felhasználási feltételei: {cimke}. {megjeloles} Az itt használt változat Eliran Wong bibliai adatgyűjteményéből származik; letöltésének dátuma: 2026-09-07.*	igen	belso_szo
+kolofon.ertek.nev	{nev}	nem	-
+k3.olvasoi	{reszek|}	nem	-
+k3.olvasoi.ures	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	igen	hiany_allitas
+k3.ures	Ehhez a motívumhoz a szócikk nem tart nyilván kizárt vagy nyitva maradt helyet.	igen	hiany_allitas
+k3.olv.eleje.motivummal	A motívum {n} helyén túl további {v} vers került vizsgálat alá	nem	-
+k3.olv.eleje	{v} vers került vizsgálat alá	nem	-
+k3.olv.kereses.ajanlas	: a motívum szavait a teljes Ó- és Újszövetségben kerestük, és a kereszthivatkozások által javasolt helyeket is megvizsgáltuk.	igen	egyeb
+k3.olv.kereses	: a motívum szavainak keresése a teljes Ó- és Újszövetségre kiterjedt.	nem	-
+k3.olv.jeloltkent	, jelöltként.	nem	-
+k3.olv.nyitott	 Ezek közül {e} nem tartozik a motívumhoz, {ny} döntésre vár.	nem	-
+k3.olv.egyik_sem	 Egyik sem tartozik a motívumhoz	nem	-
+k3.olv.bontas	: {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	nem	-
+k3.olv.bontas.kozulük	 Közülük {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	nem	-
+k3.olv.pont	.	nem	-
+k3.olv.ok2	 A leggyakoribb ok: „{a}” ({n} vers), utána „{b}” ({m} vers).	nem	-
+k3.olv.ok1	 A leggyakoribb ok: „{a}” ({n} vers).	nem	-
+k3.olv.forrasok	 A vizsgált helyek megoszlása a felvetés forrása szerint: {elemek|, }.	igen	nyelvtan
+k3.olv.kov	 **Következtetés:** {elemek|. }.	nem	-
+k3.kov.atlag	a motívum minden helyére átlagosan {x} vizsgált vers jut ({v} vizsgált vers, {n} motívumhely)	nem	-
+k3.kov.hatar	A határt leginkább ez az ok húzza meg: „{ok}”	nem	-
+k3.kov.hatar.elso	a határt leginkább ez az ok húzza meg: „{ok}”	nem	-
+k3.kov.tobb	A határt több ok együtt húzza meg	nem	-
+k3.kov.tobb.elso	a határt több ok együtt húzza meg	nem	-
+k3.forras.elem	{csoport}: {n}	igen	nyelvtan
+k3.hatokor	*A táblázat {n} elutasított vagy még eldöntetlen vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	igen	belso_szo
+k3.kriterium	*A kizárás mércéje a meghatározásnál olvasható: [{cim}](#{horgony}).*	igen	onhivatkozas
+k3.okok.cim	**Az elutasítás okai:**	nem	-
+k3.okok.nincs	**Az elutasítás okai:** —	nem	-
+k3.okok.fejlec.ok	Ok	nem	-
+k3.okok.fejlec.vers	Vers	nem	-
+k3.okok.fejlec.leiras	Mit jelent	nem	-
+k3.okok.fejlec.pelda	Példa	nem	-
+k3.okok.peldak	{peldak|, }	nem	-
+k3.okok.tobbi	További {n} ok, összesen {v} vers: {elemek|; }.	nem	-
+k3.okok.tobbi.elem	{ok} ({n})	nem	-
+k3.nyitott	**Nyitott döntés:** {n}	nem	-
+k3.forras	**A jelölés forrása:** {elemek| · }	nem	-
+k3.kh_masutt	A kereszthivatkozások alapján vizsgált {n} eset ({elemek|, | és }) a [{cim}](#{horgony}) szakaszban, a következő táblázatban szerepel: {minosites}.	igen	nyelvtan
+k3.csoport.cim	**{csoport}** ({n})	nem	-
+k3.csoport.cim.vers	**{csoport}** ({n} eset, {v} vers)	igen	belso_szo
+k3.hely.tartomany	{hely}–{veg}	nem	-
+k3.szo	{alak} ({kiejtes})	nem	-
+k3.szo.kiejtes_nelkul	{alak}	nem	-
+k3.szo.szotar_nelkul	{strong}	nem	-
+k3.miert.szo	Szó keresése: {szavak|, }	nem	-
+k3.miert.szocsalad	Szócsalád keresése: {szavak|, }	nem	-
+k3.miert.szopar	Szópár keresése: {szavak| + }	igen	nyelvtan
+k3.miert.lanc	két vizsgált szó egy versben vagy szomszédos versekben	igen	belso_szo
+k3.miert.frazis	kifejezés keresése a szavak sorrendje alapján, szótári és bibliai összevetéssel	igen	belso_szo
+k3.miert.audit	A motívum korábbi tanulmányában említett helyek ellenőrzése	igen	belso_szo
+k3.miert.tematikus	Tematikus tanulmány felvetése	nem	-
+k3.miert.naplo	Korábbi kereszthivatkozás felülvizsgálata	igen	belso_szo
+k3.miert.teljesseg	Motívum szavainak teljes bibliai keresése	nem	-
+k3.miert.teljesseg.halo	A motívum szavainak teljes bibliai keresése ({halok|, })	nem	-
+k3.miert.teljesseg.csoport	A motívum szavainak teljes bibliai keresése; a közös ok alapján kizárt {n} versből itt csak az első szerepel	igen	nyelvtan
+k3.miert.teljesseg.halo.csoport	A motívum szavainak teljes bibliai keresése ({halok|, }); a közös ok alapján kizárt {n} versből itt csak az első szerepel	igen	nyelvtan
+k3.jegyzet.szokereses	A szókeresés szavai: {szavak|, }; megszorítás: {megszoritas}.	igen	keszitoi
+k3.jegyzet.kereses	A keresett szavak szótári számai: {strongok|, }; a vizsgált bibliai szövegek: {korpuszok|; }.	igen	keszitoi
+k3.jegyzet.lanc	Két vizsgált szó egyazon versben vagy szomszédos versekben; vizsgált szövegek: {korpuszok|; }.	igen	belso_szo
+k3.jegyzet.teljesseg_egyenkent	A motívum szavainak teljes bibliai keresése után ezekről a helyekről egyenként született döntés.	igen	keszitoi
+k3.jegyzet.naplo	Korábbi kereszthivatkozások alapján vizsgált helyek.	igen	belso_szo
+k3.indok.osszesito	Az indok {n} versre vonatkozik; közülük az első szerepel itt: {indok}	igen	belso_szo
+k3.indok.szerkesztoi_zaro	{indok} Ezek a versek ugyanebből az okból nem tartoznak a motívumhoz.	igen	keszitoi
