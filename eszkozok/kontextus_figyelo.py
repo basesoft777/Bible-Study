@@ -7,7 +7,7 @@ Claude Code PostToolUse-hook. Az asztali app a projekt `.claude/settings.json` h
 ezért a felhasználói `~/.claude/settings.json` hívja egy indítón át (`~/.claude/hooks/kontextus_figyelo_indito.py`), amely
 a hook-bemenet `cwd` mezőjéből megkeresi ezt a szkriptet a worktree-ben. A hook bemenete (stdin, JSON) megadja a session átiratát
 (`transcript_path`); a szkript az átirat végéről kiolvassa az utolsó asszisztens-üzenet `usage` mezőjét, és ebből a
-mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átlép egy küszöböt (250 ezer, 300 ezer, utána
+mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átlép egy küszöböt (300 ezer, utána
 minden további 50 ezer; minden sessionben, az integrátorban is (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”)), egyszer figyelmeztet: a figyelmeztetés `additionalContext`-ként a modellhez jut. Küszöb alatt
 és ismételt lépésnél nem ír semmit.
 
@@ -25,7 +25,6 @@ import tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-ELSO_KUSZOB = 250000
 CSERE_KUSZOB = 300000
 LEPES = 50000
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
@@ -61,20 +60,14 @@ def utolso_kontextus(atirat):
 
 def kuszob_szint(tokenek):
     """0 = küszöb alatt; különben a legutóbb átlépett küszöb."""
-    if tokenek < ELSO_KUSZOB:
-        return 0
     if tokenek < CSERE_KUSZOB:
-        return ELSO_KUSZOB
+        return 0
     return CSERE_KUSZOB + ((tokenek - CSERE_KUSZOB) // LEPES) * LEPES
 
 
 def uzenet(tokenek, szint):
     ezer = tokenek // 1000
-    elso, csere = ELSO_KUSZOB, CSERE_KUSZOB
-    if szint == elso:
-        return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token (küszöb: %d ezer). A következő lépéshatárra készítsd elő '
-                'a cserét: döntések fájlba, átadó jegyzet a közös jegyzetmappába (MUNKAMENET.md „Lépéshatári átadás”).'
-                % (ezer, elso // 1000))
+    csere = CSERE_KUSZOB
     return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres cserehatár fölött. '
             'A mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd a cserét az '
             'indító sessionnek vagy a szerkesztőnek. Minden további lépés a teljes kontextust újraolvassa.'
