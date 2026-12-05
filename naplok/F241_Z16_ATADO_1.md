@@ -1,6 +1,6 @@
 # F241 Z16 — átadó az 1. gazdától (2026-12-05, kontextus-csere 257 ezernél)
 
-**Állapot: a 48 + 5 tételből 18 javítva az első kötegben (0ee222d8, pusholva), 2 besorolva (Új 3, Új 5), a többi nyitott. Kapu még nem futott, PR még nincs.**
+**Állapot: a 48 + 5 tételből 17 javítva az első kötegben (0ee222d8, pusholva), 2 besorolva (Új 3, Új 5), a többi nyitott. Kapu még nem futott, PR még nincs.**
 
 Ág: `claude/f241-z16-teremt001-javitokor` (a main 4592d666-ján). Modell: claude-opus-5-5. Gép: VPS.
 
