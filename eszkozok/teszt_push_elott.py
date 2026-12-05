@@ -131,7 +131,7 @@ def sorban_teszt():
             return False
 
     regi = (P.kapu, P.dokumentum_diff, gepsor.Sor)
-    args = argparse.Namespace(reszleges=False, lepes=None, gyors=False, alap=None)
+    args = argparse.Namespace(reszleges=False, lepes=None, gyors=False, alap=None, helyi_lapgen=True)
     try:
         P.kapu = lambda a: 0
         gepsor.Sor = Sor
@@ -337,6 +337,21 @@ def main():
         ellenoriz(P.lap_erintes(['adat/lapgen_ismert_bukasok.tsv'], td) == (False, []) and P.lapgen_teszt_kell(
             ['adat/lapgen_ismert_bukasok.tsv'], td), 'F251: az ismert lista: a tesztsor fut, a lap nem generálódik')
         ellenoriz(P.lapgen_teszt_kell(['eszkozok\\lapgen_teszt_kapu.py'], td), 'F251: a kapu kódja (Windows-úttal is): a tesztsor fut')
+
+    # a lapgen-tesztsor helyben nem indul (két gép, 2026-12-05): megáll, felülíró kapcsolóval megy
+    class _A:
+        def __init__(self, **k):
+            self.helyi_lapgen = k.get('helyi', False)
+            self.gyors = k.get('gyors', False)
+            self.lepes = k.get('lepes')
+    gen = ['eszkozok/lapgen/szamitas/x.py']
+    ellenoriz(P.lapgen_helyben_megall(gen, _A(), 'nt'), 'helyi Windows-gép, lapot érintő diff: megáll')
+    ellenoriz(not P.lapgen_helyben_megall(gen, _A(), 'posix'), 'a VPS-en (posix) nem áll meg')
+    ellenoriz(not P.lapgen_helyben_megall(gen, _A(helyi=True), 'nt'), '--helyi-lapgen: nem áll meg')
+    ellenoriz(not P.lapgen_helyben_megall(gen, _A(gyors=True), 'nt'), 'a gyors próba nem futtatja a tesztsort: nem áll meg')
+    ellenoriz(not P.lapgen_helyben_megall(['naplok/x.md'], _A(), 'nt'), 'dokumentum-diff: nem áll meg')
+    ellenoriz(not P.lapgen_helyben_megall(gen, _A(lepes='E18'), 'nt'), 'más lépésre szűkített futás: nem áll meg')
+    ellenoriz(P.lapgen_helyben_megall(gen, _A(lepes='F251'), 'nt'), 'az F251 lépésre szűkített futás: megáll')
 
     # F252: a csak dokumentumot érintő diff sor nélkül fut; lapot generáló vagy E28-at indító diff soha
     nem_lap = lambda f: (False, [])
