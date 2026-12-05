@@ -6,7 +6,7 @@ Alap: a TEREMT-001 112 generátorhibája három gyökérre: (1) a sablontábla s
 
 ## Egy gazda (a szerkesztő, 2026-11-25: „Igen, egy gazda”)
 - A generátort a nyitás után egyetlen session-vonal viszi végig (a 218c-szál; a session kontextus-plafonnál cserélhető, átadó jegyzettel, de egyszerre csak egy dolgozik a generátoron). Nincs szeletelés, nincs párhuzamos generátor-session; a gazda subagentet használhat olvasásra, mérésre.
-- A mellékszálak a nyitásnál lezárulnak: a kapu-session a mérce-PR-ral és a #880-nal, a gépsor az F0.47-tel, a #821-session a #878-cal; utána archiválhatók (a szerkesztő szavára). Az L8, az N-F240b és a lapnév-PR a próbalap utánig vár.
+- A mellékszálak a nyitásnál lezárulnak: a kapu-session a mérce-PR-ral és a #880-nal, a gépsor az F0.47-tel, a #821-session a #878-cal; utána archiválhatók (a szerkesztő szavára). Az L8, az N251 és a lapnév-PR a próbalap utánig vár.
 - A mérést nem a gazda írja: az elvárt szöveg a szerkesztő jóváhagyása, a hibaszámot a próbalapon az integrátor számolja (mechanizmus-tábla).
 
 ## Szabályok erre a menetre
@@ -14,7 +14,7 @@ Alap: a TEREMT-001 112 generátorhibája három gyökérre: (1) a sablontábla s
 - **A hash-mérce szünetel a sablontábla átírása alatt** (a szerkesztő szava). Helyette a mérés: (a) a 112 hibából mennyi marad (a mechanizmus-tábla tételeinek gépi/kézi összevetése az újragenerált TEREMT-001-en); (b) a 0. kapu kategóriái (belső szó, ANGOL_SOR, ONREF, MOTIVUM_ID stb.) nem nőhetnek a régi laphoz képest. A hash-mércét a 218c végén egyszer frissítjük, okonként.
 - Soronkénti ⛔ kérdés nincs: a sablonsorok új szövegét a szerkesztő EGY nézetben hagyja jóvá (szakaszonként, régi → új).
 - Leletet a session jelentéséből teljesen, számmal adom tovább („mellékesen” is); „X rendezi” csak igazolva.
-- Egyszerre csak a generátor fut; a többi szál (L8, N-F240b, lapnév-PR, karcsúsítás, Fable-tanácsadó) szünetel a mérésig.
+- Egyszerre csak a generátor fut; a többi szál (L8, N251, lapnév-PR, karcsúsítás, Fable-tanácsadó) szünetel a mérésig.
 
 ## Menet (a keret 11-28 14:00-kor nullázódik; addig semmi új)
 0a. **11-28, első: a karcsúsítás** (a szerkesztő: „a gazda - generátor előtt fusson”; irány: „Igen, így”) — bemenet: `KULSO_ATNEZES/karcs_diff_batch_bn8B3dYL/karcs_diff_1.txt` (A: új CLAUDE.md, B: áthelyezések, C: törlés csak az 5 teljes kapusnál) + KÉT JAVÍTÁS: „munkát csak a szerkesztő, vagy a szerkesztő felhatalmazásával az integrátor szavára”, és „Merge csak a szerkesztőtől vagy az integrátortól.” (INTEGRATOR_JEGYZET_531c6212), egy rövid session, a diff merge előtt a szerkesztő elé; utána indul a generátor-gazda.

@@ -4,10 +4,10 @@
 - Átvétel kb. 14:2x (az előd local_c94cf2c5, kb. 300 ezer tokennél): `claude-opus-5-5`, high, egyezik; detach, pin. Worktree: `integrator-c94-utod-28e0b0` (a `claude/integrator-doku-edd44f`, a #1014 feje).
 - Gazda-döntésfájl 3. sora: az azonosítóm, az előd az elődlistába; scp a VPS `~/jegyzetek/218c/`-ba; md5 0b187fde… (helyben = VPS).
 - Figyelés: cron ecb97113 (7,27,47); a kiolvasó (local_cfb514f0) még az előd alá fűzve, ezért közvetlen `get_session`-nel; az azonosítóm neki elküldve (sorban áll).
-- Élő állapot: #1014 (19132a63) és #1013 (63fa99ac) nem draft, CLEAN, minden CI-lépés zöld; közös fájl 0 (20 + 2 fájl); a main utolsó ellenőrzése zöld (12:03, szamkiosztas DT1036). A #1013-ban a DT-F241zb (a 13 ág pótlásának ideje) 🟡, a szerkesztőre vár; a javaslat (a).
+- Élő állapot: #1014 (19132a63) és #1013 (63fa99ac) nem draft, CLEAN, minden CI-lépés zöld; közös fájl 0 (20 + 2 fájl); a main utolsó ellenőrzése zöld (12:03, szamkiosztas DT1036). A #1013-ban a DT1043 (a 13 ág pótlásának ideje) 🟡, a szerkesztőre vár; a javaslat (a).
 - Keret 14:2x: heti 90%, Fable 53%, 5 órás 18%; visszaáll 2026-12-05 14:59.
-- A szerkesztő elé: a #1014, majd a #1013 merge-e; mellette a DT-F241zb.
-- A szerkesztő: „Igen, mehet” → #1014 merge (ed5a3763), #1013 merge (be99b181), `--match-head-commit`; a main zöld; számkiosztás: DT-F241rt → DT1037 … , DT-F241zb → DT1043 (🟡 marad).
+- A szerkesztő elé: a #1014, majd a #1013 merge-e; mellette a DT1043.
+- A szerkesztő: „Igen, mehet” → #1014 merge (ed5a3763), #1013 merge (be99b181), `--match-head-commit`; a main zöld; számkiosztás: DT1037 → DT1037 … , DT1043 → DT1043 (🟡 marad).
 - A szerkesztő: „most mit csinálunk a vps-en?” és „hogyan fog haladni tovább a generátor…” → válasz: P6a → P6b → P6 (ANTROP-001 előről) → P5; a portolatlan ágak nincsenek az úton; nyitott a B47.
 - B47 oka: a `lekerdez.py:526` `forras=LXX_OS/<fájl>`-t ír, a generátor csak a teljes utat vagy a puszta fájlnevet ismeri. A szerkesztő („ezt nem tudom értelmezni” után, egyszerűsítve kérdezve): „A generátor fogadja el” → a gazda-döntésfájlba (új szakasz, a P6b-ben), scp, md5 024e4574… (helyben = VPS).
 - #1015 (P6a kiolvasó, F262) nyitva, CI zöld; a független ellenőr leletei javítva, a kapu újrafut; merge-kérés a szerkesztőnek a záró jelentés után.
