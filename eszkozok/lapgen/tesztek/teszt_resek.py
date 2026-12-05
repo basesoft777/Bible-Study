@@ -6,6 +6,7 @@ szakirodalom-sora (hely, alak, a 12. szakasz száma a szakaszrendből: GK-10), �
 meg nem nevezhető forrásfájl, pont nélküli szakirodalom-sor).
 """
 import datetime
+import sys
 import unittest
 
 import kozos
@@ -17,6 +18,11 @@ from lapgen.megjelenites.md import resek as MD
 from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import resek as SZ
 from lapgen.szoveg import MotivumId, kiiras, prov_szoveg
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
 _DATUM = datetime.date(2026, 11, 13)
@@ -103,6 +109,20 @@ class Bontas(unittest.TestCase):
         self.assertEqual(motivum_be._forrassor_bemenetei(b, "scope=x | forras=split('\t') | ts=1", ut), [])
         r = motivum_be.kezi_res(b, MotivumId(HAMART), SZ.RES_MIERT_FONTOS)
         self.assertTrue(any(s.eredeti is not None for s in r.sorok))
+
+    def test_b47_rovid_lxx_utvonal(self):
+        """B47 (a szerkesztő, 2026-12-04: „A generátor fogadja el”): a lekérdező rövid alakja (`LXX_OS/<fájl>`) ugyanaz a
+        jegyzékbeli bemenet, mint a `konkordancia/LXX_OS/<fájl>`; a puszta könyvtár (`LXX_OS/`) továbbra is BemenetHiba."""
+        b = bemenet.Bemenet(kozos.GYOKER)
+        ut = motivum_be._jegyzek_utvonalak(b)
+        teljes = motivum_be._forrassor_bemenetei(b, 'scope=x | forras=konkordancia/LXX_OS/Gen.tsv | ts=1', ut)
+        self.assertEqual(teljes, [(True, 'B35')])
+        self.assertEqual(motivum_be._forrassor_bemenetei(b, 'scope=x | forras=LXX_OS/Gen.tsv | ts=1', ut), teljes)
+        self.assertEqual(motivum_be._forrassor_bemenetei(
+            b, 'scope=x | forras=LXX_OS/Gen.tsv+konkordancia/LXX_OS/Ex.tsv | ts=1', ut), teljes)
+        for rossz in ('scope=x | forras=LXX_OS/ | ts=1', 'scope=x | forras=LXX_OS | ts=1'):
+            with self.assertRaises(bemenet.BemenetHiba, msg=rossz):
+                motivum_be._forrassor_bemenetei(b, rossz, ut)
 
     def test_naplo_sor(self):
         self.assertTrue(motivum_be._naplo_sor('【NAPLO: egy 【belső】 megjegyzés】'))

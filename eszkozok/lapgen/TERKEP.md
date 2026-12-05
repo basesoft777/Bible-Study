@@ -2,7 +2,7 @@
 
 # A lapgenerátor modultérképe
 
-124 modul (ebből 35 teszt); 1043 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1010. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+127 modul (ebből 36 teszt); 1060 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1027. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -117,6 +117,8 @@
   ny: VitatottForras, b40_vitatott_forrasok() · imp: bemenet/jegyzek
 - **bemenet/szavak** — a héber és a görög szöveg szavai a kiejtésükkel: egy kiejtés-szolgáltatás.
   ny: Szo, b08_tahot(), b09_tagnt(), b12_kiejtes_tablak(), Parositas, parositas_konyvtara(), b54_karoli_parok(), b10_lemmak(), heber_pontozott(), b13_heber_gepi(), Kiejtes, gorog_alak_tovek(), gorog_gepi_atiras(), kiejtes(), latott_kulcsok(), potlas_helyek() · imp: bemenet/jegyzek, bemenet/szotari, konfig, szoveg
+- **bemenet/szo_eredet** — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak bemenete (F263, DT1040).
+  ny: Forras, Hallgatas, Allitas, SzoEredet, norm_gorog(), norm_heber(), zarojel_szuro(), b79_szo_eredet(), egyesitett_kulcs() · imp: bemenet/jegyzek, szoveg
 - **bemenet/szotar_javitas** — B78: a szótári magyar szöveg javítótáblája és a nyersjel-kapu (218c 3. gyökér).
   ny: SzotarHuJavitas, nyersjel_talalatok(), zarojel_hibak(), nyersjel_kapu(), nyersjel_hibak(), b78_szotar_hu_javitas() · imp: bemenet/jegyzek
 - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
@@ -157,8 +159,10 @@
   ny: HeberSzoHatter, Megjegyzes, RokonAlak, RokonNyelvSor, Hiany, RokonSzo, HeberHatter, lanc_szavak(), lanc_szo(), szamit() · imp: bemenet, bemenet/gerinc, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, konfig, szamitas/szotari_tipusok, szoveg
 - **szamitas/resek** — a kézi rések modellje (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
   ny: Szakirodalom, ForrasNev, ResElem, Res, szamit_miert_fontos(), szamit_ertelmezes(), szamit_modszertan() · imp: bemenet/jegyzek, bemenet/motivum, bemenet/szakirodalom, ertekek, szoveg
+- **szamitas/szo_eredet** — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak modellje (F263, DT1040).
+  ny: Forras, Hallgatas, Viszony, EredetAllitas, EredetSzo, szamit(), kapu() · imp: bemenet/szo_eredet, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/szocikkek** — a „Szótári háttér” szakasz lapmodellje.
-  ny: Nyelv, Fok, fok(), ForditasFajta, ForditasJelzes, ForditasAllapot, AttekintoSor, SzoJelentes, Teologiai, DomenSor, VersenkentiSzo, Versenkenti, HatterFajta, LsjSzulo, GorogHatter, Nyelvresz, Szocikkek, tablaban(), motivum_szavai(), Tarsulas, tarsulas(), forrasok(), elavult_jelez(), szamit(), pont_szamozas(), pont_horgony(), kapu() · imp: bemenet, bemenet/gerinc, bemenet/kartya, bemenet/kartya_lap, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, bemenet/szotari, bemenet/ubs, konfig, szamitas/elofordulas, szamitas/kartya, szamitas/lxx, szamitas/nyelvi_hatter, szamitas/szotari_karoli, szamitas/szotari_nave, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
+  ny: Nyelv, Fok, fok(), ForditasFajta, ForditasJelzes, ForditasAllapot, AttekintoSor, SzoJelentes, Teologiai, DomenSor, VersenkentiSzo, Versenkenti, HatterFajta, LsjSzulo, GorogHatter, Nyelvresz, Szocikkek, tablaban(), motivum_szavai(), Tarsulas, tarsulas(), forrasok(), elavult_jelez(), szamit(), pont_szamozas(), pont_horgony(), kapu() · imp: bemenet, bemenet/gerinc, bemenet/kartya, bemenet/kartya_lap, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, bemenet/szotari, bemenet/ubs, konfig, szamitas/elofordulas, szamitas/kartya, szamitas/lxx, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szotari_karoli, szamitas/szotari_nave, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_gerinc** — a „Jelentés (a szó)” oszlop: egy szó jelentéscímkéje egy versen.
   ny: SzocikkNev, SzakaszJel, Indok, TokenJelentes, token_jelentes() · imp: bemenet/gerinc, ertekek, szoveg
 - **szamitas/szotari_karoli** — a Károli-fordítás magyar szavai: a 4.13 (Károli-megfelelők) és a 4.14 (rejtett és hamis párhuzam) pont lapmodellje.
@@ -207,7 +211,7 @@
 - **md/resek** — a kézi rések (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
   ny: megjelenit_miert_fontos(), megjelenit_ertelmezes(), megjelenit_modszertan() · imp: ertekek, md/keret, szamitas/resek · kulcs: cim(1), res(6) · →sz 4 Miért fontos, 10, 11, rések
 - **md/szocikkek** — a „Szótári háttér” szakasz: a váz, az áttekintő tábla és a szótári pontok.
-  ny: szo_iras(), szoveg_allapottal(), jelentes(), szo_nevelovel(), megjelenit() · imp: konfig, md/iro, md/kartya, md/keret, md/lxx, md/szotari_karoli, md/szotari_nave, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(5), cim.szocikkek.nyelv.*, d12(3), e2(1), ertek(1), jel(1), s4(93), s4.bevezeto.darab.*, s4.bevezeto.fo.*, s4.bevezeto.lista.*, s4.nyelv.*, s4.p1.bevezeto.*, s4.p3.bevezeto.*, s4.p7.bevezeto.*, s4.p7.nincs_lista.*, s4.p7.tabla_cim.*, s4.p7.zaro.*, s4.p9.kov.*, s4.p9.sor.*, s4.p9.sor.nincs.* · →sz 1, 2, 4, 4 Áttekintés, 4.1, 4.3, 4.4, 4.7, 4.8, 4.9, keret
+  ny: szo_iras(), szoveg_allapottal(), jelentes(), szo_nevelovel(), megjelenit() · imp: konfig, md/iro, md/kartya, md/keret, md/lxx, md/szotari_karoli, md/szotari_nave, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(5), cim.szocikkek.nyelv.*, d12(3), e2(1), ertek(1), jel(1), s4(110), s4.bevezeto.darab.*, s4.bevezeto.fo.*, s4.bevezeto.lista.*, s4.nyelv.*, s4.p1.bevezeto.*, s4.p3.bevezeto.*, s4.p7.bevezeto.*, s4.p7.nincs_lista.*, s4.p7.tabla_cim.*, s4.p7.zaro.*, s4.p9.kov.*, s4.p9.sor.*, s4.p9.sor.nincs.* · →sz 1, 2, 4, 4 Áttekintés, 4.1, 4.3, 4.4, 4.7, 4.8, 4.9, keret
 - **md/szotari_karoli** — a 4.13 (Károli-megfelelők) és a 4.14 (rejtett és hamis párhuzam) pont.
   ny: forrassor(), megfelelok(), parhuzam() · imp: konfig, md/iro, md/keret, szoveg · kulcs: d14(1), ertek(1), s4(33) · →sz 1, 4, 4.13, 4.14, keret
 - **md/szotari_nave** — a 4.12 pont (tematikus index: témák és igehely-hivatkozások).
@@ -215,7 +219,7 @@
 
 ## Tesztek (`eszkozok/lapgen/tesztek/`)
 
-futtat, kozos, teszt_bemenet, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_festek, teszt_futas, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_nevelo, teszt_nyersjel_meres, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_szerkezet, teszt_szocikkek, teszt_szotar_javitas, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
+futtat, kozos, teszt_bemenet, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_festek, teszt_futas, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_nevelo, teszt_nyersjel_meres, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szotar_javitas, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
 
 ## Fordított mutató: kulcscsoport → modul:függvény
 
@@ -331,7 +335,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.p4`(4): md/szocikkek:_domen
 - `s4.p6`(22): md/lxx:(modul),_szo_mondat,_tars_elem,hid,rovid_mondat
 - `s4.p7`(23): md/szocikkek:(modul),_masik_nyelv,_sece_bevezeto,_sece_sor
-- `s4.p8`(38): md/hatastortenet:_osz; md/szocikkek:(modul),_heber_hatter,_nyelvi_hatter,_rokon_cellak,_rokon_tabla
+- `s4.p8`(55): md/hatastortenet:_osz; md/szocikkek:(modul),_eredet,_gorog_hatter,_heber_hatter,_rokon_cellak,_rokon_tabla
 - `s4.p9`(21): md/szocikkek:_versenkent,_versenkenti_bevezeto
 - `s4.szam`(1): md/szocikkek:_attekintes
 - `s4.szo`(5): md/szocikkek:_jelenteses,_szo_nagy_nevelovel,szo_nevelovel

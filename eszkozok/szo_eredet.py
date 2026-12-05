@@ -249,7 +249,7 @@ def _tagok_sora(tagok):
     return tagok
 
 
-def _heber(strong, tabla, versek_ut):
+def _heber(strong, tabla, versek_ut, csalad=True):
     szotar = tabla["szotar"]
     row = szotar.get(strong)
     sorok = []
@@ -262,7 +262,8 @@ def _heber(strong, tabla, versek_ut):
     sorok.append({"forras": "Strong", "cimke": "származtatás (nyers)", "szoveg": nyers or "(üres)"})
     if sz["from"]:
         sorok.append({"forras": "Strong", "cimke": "származtatás (from, egy lépés)",
-                      "szoveg": jel(sz["from"])})
+                      "szoveg": jel(sz["from"]),
+                      "adat": {"hivatkozasok": [(h, szotar[h]["Szótő"] if h in szotar else "") for h in sz["from"]]}})
     else:
         sorok.append({"forras": "Strong", "cimke": "származtatás (from, egy lépés)",
                       "szoveg": f"a Strong-szótár nem ad „from H…” származtatást; {HALLGAT_JEL}"})
@@ -307,14 +308,15 @@ def _heber(strong, tabla, versek_ut):
                 e["szofaj"].add(t["szofaj"])
             gyok_adat.append((g, gyok, ertek))
         mind = sorted({s for _, _, e in gyok_adat for s in e})
-        v = _versek(versek_ut, mind) if mind else {}
+        v = _versek(versek_ut, mind) if mind and csalad else {m: set() for m in mind}
         sajat_v = v.get(strong, set())
         lattott = {}
         for g, gyok, ertek in gyok_adat:
             gyokok.append(gyok)
             sorok.append({"forras": "OSHL", "cimke": "gyök",
                           "szoveg": f"{gyok} (oshl_id={g['oshl_id']}, bdb_id={g['bdb_id']}"
-                                    f"{', Strong-szám nélküli gyökszócikk' if not g['strong'].startswith('H') else ''})"})
+                                    f"{', Strong-szám nélküli gyökszócikk' if not g['strong'].startswith('H') else ''})",
+                          "adat": {"gyok": gyok}})
             tg, ujak = [], set()
             for s in sorted(ertek):
                 t = {"strong": s, "szo": szotar[s]["Szótő"] if s in szotar else ertek[s]["lemma"],
@@ -327,6 +329,8 @@ def _heber(strong, tabla, versek_ut):
                     ujak |= v[s]
                 lattott.setdefault(s, t)
             ujak -= sajat_v
+            if not csalad:
+                continue
             if tg:
                 sorok.append({"forras": "OSHL", "cimke": f"család ({CIMKE_KOZOS_GYOK}; a szó maga is tag; gyök: {gyok}, {g['oshl_id']})",
                               "szoveg": f"{len(tg)} tag, a szón kívül {len(ujak)} új vers; versszám a TAHOT-ban",
@@ -336,11 +340,11 @@ def _heber(strong, tabla, versek_ut):
                               "szoveg": f"nincs Strong-számos tag az OSHL-gyök alatt; {HALLGAT_JEL}"})
         tagok = [lattott[s] for s in sorted(lattott)]
     return {"szo": row["Szótő"], "sorok": sorok, "tagok": tagok,
-            "forrasfajlok": ["Strong_szotar.tsv", "OSHL_lexikalis_index.tsv", "TAHOT_kivonat.tsv"],
-            "scope": "Strong+OSHL+TAHOT-teljes"}
+            "forrasfajlok": ["Strong_szotar.tsv", "OSHL_lexikalis_index.tsv"] + (["TAHOT_kivonat.tsv"] if csalad else []),
+            "scope": "Strong+OSHL+TAHOT-teljes" if csalad else "Strong+OSHL"}
 
 
-def _gorog(strong, tabla, versek_ut):
+def _gorog(strong, tabla, versek_ut, csalad=True):
     szotar = tabla["szotar"]
     row = szotar[strong]
     nyers = row["Gyök/Származtatás"]
@@ -354,7 +358,8 @@ def _gorog(strong, tabla, versek_ut):
     sorok.append({"forras": "Strong", "cimke": "származtatás (nyers)", "szoveg": nyers or "(üres)"})
     if refs:
         sorok.append({"forras": "Strong", "cimke": "származtatás (G-számos hivatkozás)",
-                      "szoveg": ", ".join(f"{g} {szotar[g]['Szótő']}" if g in szotar else g for g in refs)})
+                      "szoveg": ", ".join(f"{g} {szotar[g]['Szótő']}" if g in szotar else g for g in refs),
+                      "adat": {"hivatkozasok": [(g, szotar[g]["Szótő"] if g in szotar else "") for g in refs]}})
     else:
         sorok.append({"forras": "Strong", "cimke": "származtatás (G-számos hivatkozás)",
                       "szoveg": f"a Strong-szócikk nem nevez meg Strong-számos eredetet; {HALLGAT_JEL}"})
@@ -369,10 +374,14 @@ def _gorog(strong, tabla, versek_ut):
             continue
         z = fn(r[2])
         if z:
-            sorok.append({"forras": forras, "cimke": "fej zárójele", "szoveg": z})
+            sorok.append({"forras": forras, "cimke": "fej zárójele", "szoveg": z, "adat": {"zarojel": z}})
         else:
             sorok.append({"forras": forras, "cimke": "fej zárójele",
                           "szoveg": f"a szócikk feje nem ad zárójeles eredetet; {HALLGAT_JEL}"})
+    if not csalad:   # a lap (F263) csak a forrásonkénti eredetet kéri: a család és a TAGNT-versszámok kimaradnak
+        return {"szo": row["Szótő"], "sorok": sorok, "tagok": [],
+                "forrasfajlok": ["Strong_szotar.tsv", "Thayer_teljes.tsv", "LSJ_teljes.tsv"],
+                "scope": "Strong+Thayer+LSJ"}
     # --- család: szótári alak (lemma) szerint, ékezet nélkül ---------------
     kulcsok = {norm_gorog(row["Szótő"])}
     gyokok = []
@@ -438,10 +447,11 @@ def _gorog(strong, tabla, versek_ut):
             "scope": "Strong+Thayer+LSJ+TAGNT-teljes"}
 
 
-def kiolvas(strong, konk=None):
+def kiolvas(strong, konk=None, csalad=True):
     """Egy normalizált Strong-szám (H0430, G4151) eredet-kiolvasása.
 
-    `konk`: a táblák mappája (alap: konkordancia/); a tesztek felülírhatják. Hibás vagy
+    `konk`: a táblák mappája (alap: konkordancia/); a tesztek felülírhatják. `csalad=False`: a család és
+    a versszámok (TAHOT/TAGNT) nélkül, csak a forrásonkénti eredet (a lapgenerátor, F263). Hibás vagy
     nem létező Strong-számra ValueError."""
     konk = Path(konk) if konk is not None else KONK
     if not re.match(r"^[HG]\d{4,5}$", strong):
@@ -453,10 +463,10 @@ def kiolvas(strong, konk=None):
              "utak": {"Thayer": konk / "Thayer_teljes.tsv", "LSJ": konk / "LSJ_teljes.tsv"}}
     if strong.startswith("H"):
         tabla["oshl"] = _tsv_sorok(konk / "OSHL_lexikalis_index.tsv")
-        eredmeny = _heber(strong, tabla, konk / "TAHOT_kivonat.tsv")
+        eredmeny = _heber(strong, tabla, konk / "TAHOT_kivonat.tsv", csalad)
         eredmeny["nyelv"] = "héber"
     else:
-        eredmeny = _gorog(strong, tabla, konk / "TAGNT_kivonat.tsv")
+        eredmeny = _gorog(strong, tabla, konk / "TAGNT_kivonat.tsv", csalad)
         eredmeny["nyelv"] = "görög"
     eredmeny["strong"] = strong
     eredmeny["n"] = len(eredmeny["tagok"])

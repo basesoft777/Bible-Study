@@ -96,7 +96,7 @@ Az R0 (R0.1–R0.7) lefutott, élő adatba nem írt (K3). A 0.7, 0.8, 0.10–0.1
 | Tömör jelentés, előfordulás | UBS DNTG glossza + referencia-szám; Mounce kiegészítő | UBS DBH glossza + referencia-szám |
 | LXX-híd (korpusz, a motívum igehelyein) | az ÚSZ-szó LXX-háttere: mely héber szavakat ad vissza, mely versekben (`lekerdez.py lxx-hid`, `LXX_OS`) | LXX-fordítói döntés versenként: mely görög szó adja vissza (`LXX_OS` + `adat/lxx_dontesek.tsv`; a lexikonoldal 3. szakasza) |
 | Megfelelők a másik nyelven (szótári lista) | SECE (héber) | SECE (görög) |
-| Nyelvi háttér | LSJ, ha releváns | BDB etimológia |
+| Nyelvi háttér | Strong-származtatás; Thayer (ha ad eredetet); LSJ (ha releváns) | Strong-származtatás; BDB-etimológia (az OSHL gyökkötése) |
 | Versenkénti jelentés | UBS DNTG (szópozícióig) | UBS DBH |
 | Kiejtés (magyaros) | `kiejtes.py` szabálytábla | lemma: `kiejtes_kivetelek.tsv` (kézi, OSHL-alapú jelöltekből); alak: STEP-átírás, változatlanul |
 
@@ -298,7 +298,7 @@ Olvasd el a CLAUDE.md-t és a RENDER_BRIEF.md-t (v4).
 | D11 | A rés-mérés blokkhatár-pontos, nem soronkénti | a soronkénti mérés a 0.5-nél 9 karakterrel tévedett |
 | D12 | **v3: a rések forrása a tematikus tanulmány**, jelölők közt; a v2 `motivumok/lexikon/` rétege elvetve | a render-elv (minden a tanulmányban készül); a 8 motívum tanulmánya kész, 1:1; harmadik kézi réteg ellentmondana az elvnek |
 | D13 | **v3: kettéválás** — a szótári adatréteg a `F05_SZOTAR_BRIEF.md`-be került (v2 G6–G8, G11, G12, R1.4–R1.6, az ellenőrző 12–13. szakasza, R2.1–R2.4) | a 8 oldal gyors lezárása; a TBESH-átállás feltétele nem teljesült (R0 jelentés, 7.1), ez nem tarthatja fel a lezárást |
-| D14 | **v3: új, kétoldalú szerepmátrix** (G6); a pilot D6-ja felváltva | minden szerepnek görög és héber forrása van: TBESG/TBESH, Thayer/BDB, Cremer/Girdlestone, UBS DNTG/UBS DBH, LSJ/BDB-etimológia; a TAHOT és az OSHL kiesett |
+| D14 | **v3: új, kétoldalú szerepmátrix** (G6); a pilot D6-ja felváltva | minden szerepnek görög és héber forrása van: TBESG/TBESH, Thayer/BDB, Cremer/Girdlestone, UBS DNTG/UBS DBH, LSJ/BDB-etimológia; a TAHOT és az OSHL kiesett (a nyelvi háttér szerep forrása DT1040 óta a Strong-származtatás mindkét nyelven, mellé héberül a BDB-etimológia az OSHL gyökkötésével, görögül a Thayer és az LSJ fejének eredet-zárójele; a lap a forrásokat külön sorban, a hallgatást kimondva adja: F263) |
 | D15 | **v3: az ISTENTISZT-001 lexikonrései felváltják a tanulmány megfeleltetett szakaszait** | a lexikonoldal az újabb (22/18); ez teljesíti a G13-as study-frissítést |
 | D16 | **v3: a kivonatokat a 2. menet írja, jóváhagyással** | egyik tanulmányban sincs kivonat; a tartalom a tanulmányból adott, a kivonat szerkesztői munka |
 | D17 | **v3: az R0 jelentés kérdései** — 3. (2/b fejléc) → G11; 1., 2., 4. (TBESH, átírás-mérce, kiejtés-tesztkészlet) → SZOTAR | a kettéválás szerint |

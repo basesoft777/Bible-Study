@@ -30,6 +30,8 @@ from lapgen.szamitas import elofordulas as elofordulas_sz
 from lapgen.szamitas import lxx as lxx_sz
 from lapgen.szamitas.lxx import LxxHid
 from lapgen.szamitas import nyelvi_hatter as nyelvi_hatter_sz
+from lapgen.szamitas import szo_eredet as szo_eredet_sz
+from lapgen.szamitas.szo_eredet import EredetSzo
 from lapgen.szamitas.nyelvi_hatter import HeberHatter
 from lapgen.szamitas import szotari_karoli, szotari_nave, szotari_sece
 from lapgen.szamitas.szotari_karoli import KaroliPontok
@@ -179,6 +181,7 @@ class Nyelvresz:
     kartyak: Tuple[Kartya, ...] = ()        # a 4.2 kártyái (S3b: BDB a héber, Thayer a görög nyelvrészen)
     lxx: Optional[LxxHid] = None            # a 4.6 (LXX-híd; S4)
     sece_labjegyzet: bool = False           # a 4.7 közös lábjegyzete: csak az első táblás nyelvrészen (Z13, O73)
+    eredet: Tuple[EredetSzo, ...] = ()      # a 4.8 szó-eredet sorai szavanként (F263); a pont nélküli nyelvrészen üres
 
 
 @dataclasses.dataclass(frozen=True)
@@ -473,7 +476,8 @@ def _nyelvresz(f, nyelv, szavak, szerepek):
                       if nyelv is Nyelv.HEBER and sajat and konfig.PONT_NYELVI_HATTER in pontok else None),
         kartyak=(_kartyak(f, sajat, nyelv is Nyelv.HEBER) if sajat and konfig.PONT_MELYSEGI in pontok else ()),
         lxx=(lxx_sz.hid(f, f.lxx_osszevetes(), sajat, nyelv is Nyelv.HEBER, f.tarsulas())
-             if sajat and konfig.PONT_LXX_HID in pontok else None))
+             if sajat and konfig.PONT_LXX_HID in pontok else None),
+        eredet=(szo_eredet_sz.szamit(f, sajat) if sajat and konfig.PONT_NYELVI_HATTER in pontok else ()))
 
 
 def forrasok(b, motivum):
@@ -614,5 +618,8 @@ def kapu(modell):
                        % (len(modell.attekintes), len(modell.szavak)))
     if sum(len(resz.szavak) for resz in modell.nyelvek) != len(modell.szavak):
         raise KapuHiba('a nyelvenkénti szavak száma nem adja ki a motívum szavainak számát (%d)' % len(modell.szavak))
+    for resz in modell.nyelvek:
+        if resz.szavak and konfig.PONT_NYELVI_HATTER in resz.pontok:
+            szo_eredet_sz.kapu(resz)
     szotari_nave.kapu(modell.tematikus)
     return modell
