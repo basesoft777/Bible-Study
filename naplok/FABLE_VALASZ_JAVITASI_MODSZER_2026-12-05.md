@@ -5,13 +5,13 @@
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 | --- | --- | --- |
-| 1 | A Z16 bemegy, de nem kiadható lapként; a (2) csomag a leltárral indul, nem újabb tételkörrel | DT-F241jm |
-| 2 | Kulcs-nyom: a generátor minden sablonmondat forrását (kulcs, paraméterek, hely) mellékfájlba jegyzi | DT-F241jm |
-| 3 | Mondatfajta-leltár kulcs × paraméterosztály szerint, átolvasott-táblával | DT-F241jm |
-| 4 | Határérték-próba lapgenerálás nélkül | DT-F241jm |
-| 5 | Osztálykapu a kész lapon (mondatkezdő számjegy, névelő, Strong-szám a szó helyett, ismétlés), a három lapon bukik, a többin figyelmeztet | DT-F241jm |
-| 6 | Adatról állító sablon („minden”, „csak”) csak számított feltétellel | DT-F241jm |
-| 7 | Sablontáblát érintő PR csak a gépileg újragenerált leltár-különbséggel; az ANTROP-001-nél csak az át nem olvasott párok olvasandók | DT-F241jm |
+| 1 | A Z16 bemegy, de nem kiadható lapként; a (2) csomag a leltárral indul, nem újabb tételkörrel | DT1053 |
+| 2 | Kulcs-nyom: a generátor minden sablonmondat forrását (kulcs, paraméterek, hely) mellékfájlba jegyzi | DT1053 |
+| 3 | Mondatfajta-leltár kulcs × paraméterosztály szerint, átolvasott-táblával | DT1053 |
+| 4 | Határérték-próba lapgenerálás nélkül | DT1053 |
+| 5 | Osztálykapu a kész lapon (mondatkezdő számjegy, névelő, Strong-szám a szó helyett, ismétlés), a három lapon bukik, a többin figyelmeztet | DT1053 |
+| 6 | Adatról állító sablon („minden”, „csak”) csak számított feltétellel | DT1053 |
+| 7 | Sablontáblát érintő PR csak a gépileg újragenerált leltár-különbséggel; az ANTROP-001-nél csak az át nem olvasott párok olvasandók | DT1053 |
 | 8 | Kész nyelvi eszköz (LanguageTool, HuSpaCy) a mai hibaosztályokra | elvetve: a mai hibaosztályokra a fajta-térképen futó saját szabály pontosabb, mindhárom tanácsadó szerint |
 <!-- /JAVASLAT-MUTATO -->
 

@@ -28,6 +28,6 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 ## Második kérdés: miért ilyen bonyolult, és rossz választás volt-e a generátor (`sol_kerdes2.md`, `gemini_kerdes2.md`)
 *A szerkesztő, 2026-12-05: „külső modellek szerint ez miért ilyen bonyolult ? a generátor volt a részünkről egy rosszul megválasztott "technológia"?”. Egy kör, 0,07 USD.*
 - **Egyetértés:** az elv (a lap adatból generálódik, kézzel nem szerkeszthető) jó; a megvalósítás két pontja rossz volt: túl sok, számokból összerakott generált magyar mondat, és első célként a régi lap betű szerinti visszaadása (F218 brief „Ad” sora), amely a régi lap megfogalmazását konzerválta.
-- **Most nem váltanának:** a mai döntés (DT-F241jm) végigviendő; váltás ára Sol szerint 40–100+, Gemini szerint 45–70 session-óra.
+- **Most nem váltanának:** a mai döntés (DT1053) végigviendő; váltás ára Sol szerint 40–100+, Gemini szerint 45–70 session-óra.
 - **Új javaslatok (a szerkesztő elé):** (Sol) az ismétlődően hibás, csak számokat felmondó mondatfajta táblára vagy rövid ténycímkére cserélhető (a generátor feladatának szűkítése); (Gemini) megállási pont: 20 session-óránál vagy a második lapnál mérés, és ha a hibák nem fogynak stabilan, irányváltás egy táblás, kevés mondatos generátorra.
 - **Óvatosan kezelendő:** a Gemini „70–80% a saját választás” aránya becslés, mérés nélkül; a „17% nyers bemenet” nem belső mező szivárgása, hanem nyers adatérték a lapon.
