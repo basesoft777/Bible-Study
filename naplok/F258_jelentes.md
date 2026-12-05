@@ -8,3 +8,6 @@ A teszt (16, ebből 8 új) kézzel adott `ssh`-kimenettel és `git`-kimenettel f
 ## A menet
 - `eszkozok/akadaly_szemle.py`: `--nincs-vps`, `--vps-host`; a VPS-napló `ssh biblialex-vps`-en át (`date +%z; cat ~/.pardes/gepsor_naplo.tsv`, 45 mp időkorlát); a JSON-ban `gepsor_vps`; `:(icase)naplok/*atado*` útvonal; nyitott ágak: `origin/*` ágak, amelyek az ablakban módosultak, `origin/main..<ág>` különbség.
 - Teszt: `eszkozok/teszt_akadaly_szemle.py` (`VpsSzakaszTeszt`, `AtadoSzakaszTeszt`).
+
+## A független ellenőr leletei és a javítókör
+- Javítva: a proveniencia a `--vps-host` értékét írja; az átadók `origin/main`-en számolódnak (nem HEAD-en); a nyitott ágak fájljai dátumra szűrve és fájlonként egyszer; a nem UTF-8 napló nem dönti el a jelentést.

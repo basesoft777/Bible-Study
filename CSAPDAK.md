@@ -71,7 +71,7 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 
 ## Az átadó önálló
 
-*Szabály: `MUNKAMENET.md` „Lépéshatári átadás” (F264, F265; a szerkesztő, 2026-12-05: „Igen, most”).*
+*Szabály: ez a szakasz (egy hely); a `MUNKAMENET.md` „Lépéshatári átadás” csak hivatkozik rá (F264, F265; a szerkesztő, 2026-12-05: „Igen, most”).*
 
 **Az átadó önálló (E48).** Mért (2026-12-05): a Z16 7. átadója a 6. és az 5. átadóra utalt vissza munkautasításként („Irányadó: …, a 6. átadó, az 5. átadó »Munkamód« szakasza”), így minden új gazda egyre hosszabb láncot olvasott be; aznap 9 gazda dolgozott a Z16-on, 8 átadó készült 10:47–17:28 között. Az induló teher minden sessionben kb. 100–120 ezer token (mérve 2026-11-30), a lánc ezt növeli. Szabály: az átadó a szükséges munkamódot maga tartalmazza; a jelentésre (`naplok/F<nn>_jelentes.md`) és a döntésfájlra hivatkozni szabad, másik átadóra nem. Gépi kapu: **E48** (HIBA, fájlszintű) a diffben érintett `naplok/*atado*` fájlra (kis- és nagybetűvel): bukik, ha másik átadó fájlnevét, sorszámos („a 6. átadó”) vagy általános („az előző/korábbi átadó”) utalást talál; a fejlécsor és a saját sorszám („ez a 8. átadó”) nem számít; történeti utalás a sor végén `<!-- atado-tortenet -->` jelölővel. A kapu a hivatkozás alakját méri, azt nem, hogy az átadó tartalmilag teljes-e.
 

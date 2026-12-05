@@ -513,6 +513,7 @@ def _megol(pid, plat=None):
                                    stderr=subprocess.DEVNULL) == 0
         import signal
         try:
+            subprocess.call(['pkill', '-TERM', '-P', str(int(pid))], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # a gyerekei
             pgid = os.getpgid(int(pid))
             if pgid == int(pid) and pgid != os.getpgid(0):
                 os.killpg(pgid, signal.SIGTERM)   # a saját csoportjának vezetője: a gyerekei is leállnak
@@ -530,12 +531,28 @@ def _sajat_ut(ut):
 
 
 def _a_munkakonyvtare(adat, gyoker):
-    """A jegy munkakönyvtára a megadott repógyökér vagy annak alkönyvtára-e."""
+    """A jegy munkakönyvtára a megadott repógyökér vagy annak alkönyvtára-e. Ha a gyökér alatt egy másik git-munkakönyvtár
+    (worktree: `.git` fájl vagy könyvtár) áll, az idegen: a VPS-en a worktree-k a fő klón alatt vannak."""
     if not isinstance(adat, dict) or not adat.get('munkakonyvtar'):
         return False
     mk = _sajat_ut(adat['munkakonyvtar'])
     gy = _sajat_ut(gyoker)
-    return mk == gy or mk.startswith(gy + os.sep)
+    if mk == gy:
+        return True
+    if not mk.startswith(gy + os.sep):
+        return False
+    akt = mk
+    while akt != gy and akt != os.path.dirname(akt):
+        if os.path.exists(os.path.join(akt, '.git')):
+            return False
+        akt = os.path.dirname(akt)
+    return True
+
+
+def _most_varakozok(konyvtar, folyamat_fn):
+    """A rendes jegyek közül most várók nevei (újraolvasva)."""
+    rendes = [(n, adat) for n, adat, _el, _ok in allapot(konyvtar, folyamat_fn) if not n.endswith(HATUL_UTOTAG)]
+    return varakozok(rendes, helyek_szama(konyvtar))
 
 
 def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=folyamat, megol=_megol, kiir=print):
@@ -555,8 +572,8 @@ def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=fol
         if not _a_munkakonyvtare(adat, gyoker):
             continue
         leiras = adat.get('leiras', '?')
-        if adat.get('pid') == os.getpid():
-            ki.append((n, 'kihagyva: a saját folyamat jegye'))
+        if adat.get('pid') == os.getpid() or os.environ.get(TARTVA_VALTOZO) == n:
+            ki.append((n, 'kihagyva: a hívó saját (vagy őt tartó) jegye'))
         elif not el:
             if szaraz:
                 ki.append((n, 'halott (%s): törölné' % ok))
@@ -568,6 +585,11 @@ def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=fol
             if szaraz:
                 ki.append((n, 'várakozik: levenné'))
             else:
+                if not n.endswith(HATUL_UTOTAG) and n not in _most_varakozok(konyvtar, folyamat_fn):
+                    ki.append((n, 'kihagyva: közben elindult (fut)'))
+                    if kiir:
+                        kiir('[sor] kihagyva: közben elindult (fut): %s -- %s' % (leiras, n))
+                    continue
                 try:
                     os.remove(os.path.join(konyvtar, n))
                 except FileNotFoundError:
@@ -582,7 +604,9 @@ def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=fol
             ki.append((n, 'kihagyva: fut (leállítása: --futo)'))
         else:
             _, indulas = folyamat_fn(adat.get('pid'))
-            if indulas is not None and adat.get('indulas') is not None and indulas != adat.get('indulas'):
+            if indulas is None or adat.get('indulas') is None:
+                ki.append((n, 'kihagyva: az indulási idő nem ismert, a pid azonossága nem igazolható'))
+            elif indulas != adat.get('indulas'):
                 ki.append((n, 'kihagyva: a pid más folyamaté'))
             elif szaraz:
                 ki.append((n, 'fut: leállítaná'))
@@ -620,7 +644,7 @@ def main(argv=None):
         eredmeny = leszed(futo=a.futo, szaraz=a.szaraz)
         if not eredmeny:
             print('A saját munkakönyvtárnak nincs jegye a gép sorában (%s).' % sor_konyvtar())
-        return 0
+        return 1 if any('a leállítás nem sikerült' in e or 'a törlés nem sikerült' in e for _n, e in eredmeny) else 0
     if a.parancs == 'allapot':
         sor = allapot()
         if not sor:

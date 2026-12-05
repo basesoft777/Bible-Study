@@ -127,7 +127,7 @@ def vps_naplo_lehoz(host=VPS_HOST, run=subprocess.run):
     a VPS `date +%z` zónája, utána a napló."""
     try:
         p = run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', host, 'date +%z; cat ' + VPS_NAPLO],
-                capture_output=True, text=True, encoding='utf-8', timeout=VPS_IDOKORLAT)
+                capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=VPS_IDOKORLAT)
     except (OSError, subprocess.SubprocessError) as e:
         return None, None, 'a VPS nem érhető el (%s: %s)' % (type(e).__name__, str(e)[:120])
     if p.returncode != 0:
@@ -140,10 +140,10 @@ def vps_naplo_lehoz(host=VPS_HOST, run=subprocess.run):
     return torzs, perc_, ''
 
 
-def vps_szakasz(nap, lehoz=vps_naplo_lehoz, helyi_most=None):
+def vps_szakasz(nap, lehoz=vps_naplo_lehoz, helyi_most=None, host=VPS_HOST):
     """A VPS gépsor-szakasza a lehozott naplóból. A napló ts-e a VPS helyi ideje, ezért az ablak szélét a VPS zónájában számoljuk."""
     scope = 'VPS gépsor-napló, utolsó %s nap' % ('%g' % nap)
-    forras = 'ssh %s %s' % (VPS_HOST, VPS_NAPLO)
+    forras = 'ssh %s %s' % (host, VPS_NAPLO)
     szoveg, zona, ok = lehoz()
     if szoveg is None:
         return {'mert': False, 'ok': ok, 'proveniencia': prov(scope, forras)}
@@ -338,16 +338,21 @@ def nyitott_agak_atadoi(hatar, git=_git):
 
 def atado_szakasz(nap, most=None, git=_git):
     scope = 'átadó jegyzetek (naplok/*atado*, kis- és nagybetűvel), utolsó %s nap' % ('%g' % nap)
-    forras = 'git log naplok/*atado* (main) + origin/* nyitott ágak'
+    forras = 'git log origin/main naplok/*atado* + origin/* nyitott ágak'
     try:
-        fajlok = _atado_fajlok(git(['log', '--diff-filter=A', '--name-only', '--format=@@%cs', '--', ATADO_UTVONAL]))
+        fajlok = _atado_fajlok(git(['log', '--diff-filter=A', '--name-only', '--format=@@%cs', 'origin/main', '--', ATADO_UTVONAL]))
     except (OSError, subprocess.SubprocessError) as e:
         return {'mert': False, 'ok': 'git nem futtatható: %s' % e, 'proveniencia': prov(scope, forras)}
     hatar = ((most or datetime.now()) - timedelta(days=nap)).strftime('%Y-%m-%d')
     friss = [(d, f) for d, f in fajlok if d >= hatar]
     agon, agon_ok = nyitott_agak_atadoi(hatar, git)
     main_nevek = set(f for _d, f in fajlok)
-    uj = [(d, f, a) for d, f, a in (agon or []) if f not in main_nevek]
+    latott = set()
+    uj = []
+    for d, f, a in sorted(agon or []):   # egymásra épülő ágaknál ugyanaz a fájl egyszer számít
+        if f not in main_nevek and f not in latott and d >= hatar:
+            latott.add(f)
+            uj.append((d, f, a))
     return {
         'mert': True,
         'atado_osszes': len(fajlok),
@@ -433,14 +438,14 @@ def markdown(j):
     return '\n'.join(s)
 
 
-def jelentes(nap, utak, repo=None, nincs_gh=False, gh=gh_json, vps=True, vps_lehoz=vps_naplo_lehoz):
+def jelentes(nap, utak, repo=None, nincs_gh=False, gh=gh_json, vps=True, vps_lehoz=vps_naplo_lehoz, vps_host=VPS_HOST):
     if nincs_gh:
         pr = {'mert': False, 'ok': '--nincs-gh', 'proveniencia': prov('PR-ok és CI', 'nincs lekérdezés')}
     else:
         pr = pr_szakasz(nap, repo, gh=gh)
     j = {'ts': ts_most(), 'nap': nap, 'gepsor': gepsor_szakasz(utak, nap), 'pr': pr, 'atado': atado_szakasz(nap)}
     if vps:
-        j['gepsor_vps'] = vps_szakasz(nap, vps_lehoz)
+        j['gepsor_vps'] = vps_szakasz(nap, vps_lehoz, host=vps_host)
     return j
 
 
@@ -458,7 +463,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     utak = a.naplo or [gepsor.naplo_utvonal()]
     j = jelentes(a.nap, utak, a.repo, a.nincs_gh, vps=not a.nincs_vps,
-                 vps_lehoz=lambda: vps_naplo_lehoz(a.vps_host))
+                 vps_lehoz=lambda: vps_naplo_lehoz(a.vps_host), vps_host=a.vps_host)
     szoveg = json.dumps(j, ensure_ascii=False, indent=2) if a.json else markdown(j)
     if a.ki:
         with open(a.ki, 'w', encoding='utf-8', newline='\n') as f:

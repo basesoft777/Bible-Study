@@ -4380,9 +4380,10 @@ SZABALY_LEIRAS['E47'] = ('a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `
 # `<!-- atado-tortenet -->` jelölő. Nem méri, hogy az átadó tartalmilag teljes-e (a szabály: CSAPDAK.md „Az átadó önálló”).
 
 E48_ATADO_FAJL = re.compile(r'(?:^|/)naplok/[^/]*atado[^/]*\.md$', re.IGNORECASE)
-E48_FAJLNEV_HIVATKOZAS = re.compile(r'[\w.\-]*atado[\w.\-]*\.md', re.IGNORECASE)
-E48_SORSZAMOS = re.compile(r'(?<!ez a )(?<!jelen )\b\d+\.\s*átadó\w*', re.IGNORECASE)
-E48_ALTALANOS = re.compile(r'\b(?:az\s+)?(?:előző|korábbi|előbbi)\s+átadó\w*', re.IGNORECASE)
+E48_FAJLNEV_HIVATKOZAS = re.compile(r'[\w.\-]*atado[\w.\-]*\.md|\b(?:[A-Za-z]\w*_)?atado_\w+', re.IGNORECASE)
+E48_SORSZAMOS = re.compile(r'(?<!ez a )(?<!jelen )\b\d+\.\s*(?:gazda\s+)?átadó\w*', re.IGNORECASE)
+E48_ALTALANOS = re.compile(r'\b(?:az\s+)?(?:előző|korábbi|előbbi|legutóbbi|megelőző)\s+átadó\w*', re.IGNORECASE)
+E48_LISTAJEL = re.compile(r'^\s*(?:[-*]\s+|\d+\.\s+)')
 E48_TORTENET_JELOLO = '<!-- atado-tortenet -->'
 
 
@@ -4402,9 +4403,12 @@ def e48_atado_onallo(fajlok=None, root=None):
         except (IOError, OSError):
             continue
         for i, sor in enumerate(sorok, 1):
-            if sor.lstrip().startswith('#') or E48_TORTENET_JELOLO in sor:
-                continue
-            talalt = [m.group(0) for m in E48_FAJLNEV_HIVATKOZAS.finditer(sor) if m.group(0).lower() != sajat]
+            if (i == 1 and sor.lstrip().startswith('#')) or E48_TORTENET_JELOLO in sor:
+                continue   # csak az első sor (a cím) mentes; a további fejezetcímek is utalhatnak
+            sor = E48_LISTAJEL.sub('', sor)   # a számozott lista jele („4. Átadó előtt: …”) nem sorszámos utalás
+            talalt = [m.group(0) for m in E48_FAJLNEV_HIVATKOZAS.finditer(sor)
+                      if m.group(0).lower() != sajat and '_brief' not in m.group(0).lower()
+                      and not sajat.startswith(m.group(0).lower().rstrip('.md'))]
             talalt += [m.group(0) for m in E48_SORSZAMOS.finditer(sor)]
             talalt += [m.group(0) for m in E48_ALTALANOS.finditer(sor)]
             if talalt:

@@ -3264,6 +3264,16 @@ class E48Teszt(unittest.TestCase):
         self.assertTrue(self._fut('F241_Z16_ATADO_8.md', 'Az előző átadó munkamódja érvényes.\n'))
         self.assertTrue(self._fut('f241_atado_b.md', 'a korábbi átadóban leírt lépések\n'))
 
+    def test_a_z16_3_4_8_atado_hezagai_bukik(self):
+        self.assertTrue(self._fut('F241_Z16_ATADO_3.md', 'Az irányadó továbbra is az ATADO_1 (munkamód) és az ATADO_2.\n'))
+        self.assertTrue(self._fut('F241_Z16_ATADO_4.md', 'Munkamód: ATADO_1.\n'))
+        self.assertTrue(self._fut('F241_Z16_ATADO_8.md', '# Cím\n## Munkamód (a 7. átadó szerint, kiegészítve)\n'))
+        self.assertTrue(self._fut('F241_Z16_ATADO_8.md', 'A 7. gazda átadója szerint; a legutóbbi átadó.\n'))
+
+    def test_hamis_pozitivok_atmennek(self):
+        self.assertEqual(self._fut('F241_Z16_ATADO_8.md', '4. Átadó előtt: python eszkozok/gepsor.py leszed\n- Átadó előtt a gép sora.\n'), [])
+        self.assertEqual(self._fut('F241_Z16_ATADO_8.md', 'A brief: F264_ATADO_ONALLO_BRIEF.md\n'), [])
+
     def test_onallo_atado_atmegy(self):
         szoveg = ('# Z16 8. átadó\nEz a 8. átadó. Munkamód: egy futás egyszerre.\n'
                   'Jelentés: naplok/F241_jelentes.md; döntés: dontesek/uj/z16.md.\n'

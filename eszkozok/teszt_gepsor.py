@@ -693,6 +693,26 @@ class LeszedTeszt(unittest.TestCase):
         self.assertTrue(nev not in ki or 'kihagyva' in ki[nev] or 'halott' in ki[nev])
         self.assertEqual(self.leallitott, [])
 
+    def test_a_fo_klon_alatti_idegen_worktree_jegye_marad(self):
+        """A VPS-en a worktree-k a fő klón alatt állnak: a fő klónból futtatott `leszed` nem veheti le az ő jegyüket."""
+        os.makedirs(os.path.join(self.saj, '.claude', 'worktrees', 'masik'))
+        with open(os.path.join(self.saj, '.claude', 'worktrees', 'masik', '.git'), 'w') as f:
+            f.write('gitdir: x')
+        self._jegy('00000000000000000001_1_aa.jegy', self.idegen, pid=11)
+        alatta = self._jegy('00000000000000000002_2_bb.jegy', os.path.join(self.saj, '.claude', 'worktrees', 'masik'), pid=22)
+        sajat_alk = self._jegy('00000000000000000003_3_cc.jegy', os.path.join(self.saj, 'eszkozok'), pid=33)
+        ki = self._leszed()
+        self.assertNotIn(alatta, ki)
+        self.assertIn('levéve', ki[sajat_alk])
+        self.assertIn(alatta, gepsor.jegyek(self.kv))
+
+    def test_futo_nem_ismert_indulasi_idovel_nem_all_le(self):
+        nev = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11, indulas=None)
+        ki = self._leszed(futo=True, folyamat_fn=lambda pid: (True, None))
+        self.assertIn('kihagyva', ki[nev])
+        self.assertEqual(self.leallitott, [])
+        self.assertEqual(gepsor.jegyek(self.kv), [nev])
+
     def test_mas_gep_jegye_es_a_sajat_folyamat_jegye_marad(self):
         mas = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11, gep='masik-gep')
         en = self._jegy('00000000000000000002_%d_bb.jegy' % os.getpid(), self.saj, pid=os.getpid())

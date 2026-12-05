@@ -209,6 +209,7 @@ class AtadoSzakaszTeszt(unittest.TestCase):
             if args[:2] == ['log', '--diff-filter=A'] and 'origin/main..origin/claude/z16' in args:
                 return '@@2026-12-05\nnaplok/F241_Z16_ATADO_9.md\n@@2026-12-04\nnaplok/F241_Z16_ATADO_1.md\n'
             if args[:2] == ['log', '--diff-filter=A']:
+                self.assertIn('origin/main', args)
                 return '@@2026-12-04\nnaplok/F241_Z16_ATADO_1.md\n@@2026-12-04\nnaplok/F239_atado_U1.md\n'
             raise AssertionError(args)
 
