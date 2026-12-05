@@ -223,6 +223,16 @@ class E26Teszt(unittest.TestCase):
         t = self._futtat(gy, {'DONTESEK.md': '| DT-F50a | #50 |\n', 'naplo.md': 'l. DT-F50a, DT5, N7\n'})
         self.assertEqual(t, [])
 
+    def test_ervenytelen_helyorzo_alak_hiba(self):
+        """2026-12-04: a betu utani szam (DT-F241z15) nem helyorzo a szamkiosztasnak, ezert HIBA az agon; a ketto-
+        tagu belso naplo-alak (DT-F51-2) es az ervenyes betus alak (DT-F241zc) nem."""
+        gy = self._repo()
+        t = self._futtat(gy, {'naplo.md': 'l. DT-F241z15\n'})
+        self.assertTrue(any('érvénytelen helyőrző' in x.reszlet for x in t))
+        gy = self._repo()
+        t = self._futtat(gy, {'DONTESEK.md': '| DT-F241zc | #50 |\n', 'naplo.md': 'l. DT-F241zc, DT-F51-2\n'})
+        self.assertEqual(t, [])
+
     def test_rossz_helyu_dontes_fajl_hiba(self):
         # F201 (DT-F201d): a `dontes/uj/` (elirt mappa) es a `dontesek/` gyokere nem olvasodik be
         for ut in ('dontes/uj/x.md', 'dontesek/x.md', 'nyitott/x.md'):
