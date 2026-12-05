@@ -1,0 +1,1 @@
+# proveniencia: scope=masodik_szem_1 | forras=OpenRouter batch batch-1795631722-4t6Cl63zDq2pRCOzxUd7, modell=google/gemini-4-hydrogen, provider=Google, kód: origin/main@8ac27ef9 | ts=2026-11-25T19:49:58

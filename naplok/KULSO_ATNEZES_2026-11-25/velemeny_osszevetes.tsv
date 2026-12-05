@@ -1,0 +1,58 @@
+tetel	elso	masodik	egyezik
+O1	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O3	M-SABLON-ILLESZTÉS	EGYÉB: központozási hiba	nem
+O6	M-SABLON-ILLESZTÉS	EGYÉB: helyi szóismétlés	nem
+O11	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O12	M-KÉTFORRÁS	EGYÉB: következetlen rövidítésfeloldás	nem
+O13	M-BELSŐSZÓ	EGYÉB: hiányos rövidítésjegyzék	nem
+O17	M-KÉSZÍTŐI-MONDAT	M-KÉSZÍTŐI-MONDAT	igen
+O20	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O21	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O22	M-ADAT-ÁTVITEL	NEM_ELDÖNTHETŐ	nem
+O25	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O26	M-SABLON-ILLESZTÉS	EGYÉB: tautologikus megfogalmazás	nem
+O28	M-KÉTFORRÁS	EGYÉB: következetlen sorrendezés	nem
+O29	M-BELSŐSZÓ	EGYÉB: magyarázat nélküli skálaérték	nem
+O30	M-SABLON-ILLESZTÉS	EGYÉB: csonkolt szakasz	nem
+O33	M-RÖGZÍTETT-UTALÁS	EGYÉB: számozási ütközés	nem
+O35	M-HOZZÁRENDELÉS	M-HOZZÁRENDELÉS	igen
+O37	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O39	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O40	M-NYERS	M-NYERS	igen
+O43	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O50	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O51	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O52	M-SABLON-ILLESZTÉS	EGYÉB: hibás listaösszeállítás	nem
+O53	M-RÁRAKÓDÁS	EGYÉB: ellentmondó cellatartalom	nem
+O55	M-KÉTFORRÁS	NEM_ELDÖNTHETŐ	nem
+O56	M-ADAT-ÁTVITEL	M-ADAT-ÁTVITEL	igen
+O57	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O60	M-KÉSZÍTŐI-MONDAT	M-KÉSZÍTŐI-MONDAT	igen
+O61	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O62	M-NYERS	M-NYERS	igen
+O64	M-NYERS	EGYÉB: hibás rövidítésfeloldás	nem
+O66	M-KÉTFORRÁS	EGYÉB: hiányos hivatkozásjelölés	nem
+O67	M-RÖGZÍTETT-UTALÁS	M-RÖGZÍTETT-UTALÁS	igen
+O69	M-KÉTFORRÁS	EGYÉB: tartalmi ellentmondás	nem
+O70	M-RÁRAKÓDÁS	EGYÉB: tartalom nélküli pont	nem
+O74	M-KÉTFORRÁS	EGYÉB: következetlen névalak	nem
+O76	M-KÉTFORRÁS	EGYÉB: fogalmi összemosás	nem
+O77	M-NYERS	M-NYERS	igen
+O79	M-NYERS	EGYÉB: hibásan címkézett és csonka idézet	nem
+O82	M-HOZZÁRENDELÉS	M-HOZZÁRENDELÉS	igen
+O84	M-SABLON-ILLESZTÉS	EGYÉB: hiányzó táblázattartalom	nem
+O88	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O91	M-KÉTFORRÁS	EGYÉB: hiányos utalásszámlálás	nem
+O94	M-KÉTFORRÁS	EGYÉB: ellentmondó kapcsolati állapot	nem
+O95	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O97	M-ADAT-ÁTVITEL	EGYÉB: értelmezhetetlen táblázatfelirat	nem
+O99	M-SABLON-ILLESZTÉS	EGYÉB: hibás tartalmi utalás	nem
+O102	M-SABLON-ILLESZTÉS	M-SABLON-ILLESZTÉS	igen
+O104	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O105	M-NYERS	M-NYERS	igen
+O106	M-NYERS	EGYÉB: jelöletlen versszámozás	nem
+O108	M-SABLON-ILLESZTÉS	EGYÉB: téves korszakbesorolás	nem
+O111	M-SABLON-ILLESZTÉS	EGYÉB: hibás forrásbesorolás	nem
+O115	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen
+O117	M-BELSŐSZÓ	M-BELSŐSZÓ	igen
+O118	M-RÁRAKÓDÁS	M-RÁRAKÓDÁS	igen

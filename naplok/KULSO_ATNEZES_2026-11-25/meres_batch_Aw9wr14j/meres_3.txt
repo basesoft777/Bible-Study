@@ -1,0 +1,25 @@
+# proveniencia: scope=meres_3 | forras=OpenRouter batch batch-1795602024-BO9FxyqJmMqPAw9wr14j, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T11:29:42
+tetel_azonosito	tipus(szoveg/szerkezet/kezi)	minta	vart_db_regi	feltetel_vagy_kezi_teendo
+O51	szoveg	a\(z\) βάθος|csoportjának szava	11	Kevesebb találat = részleges javulás; nulla találat = a mért fordulatok eltűntek.
+O52	kezi	KÉZI	—	Ellenőrizd a példák sorrendjét, és hogy a csoportos sorok többi verse megtalálható-e a lapon.
+O53	szerkezet	^\| Ézs 44:27 \|[^\n]*\| A Septuaginta többlete[^\n]*a Septuaginta többlete:	1	Találat = az ok ugyanabban a cellában kétszer szerepel; a másik oszlop okával való eltérést külön olvasd össze.
+O54	szoveg	Kereszthivatkozás-napló kutatói minősítése	2	Nulla találat = a belső megnevezés eltűnt.
+O55	szerkezet	^\| (?:2Pét 2:4|Jel 21:1) \| Kereszthivatkozás|||^\*\*Kereszthivatkozásból minősített jelölt:\*\*.*nincs	2|||1	Mindkét minta találata = a két szakasz továbbra is ellentmond egymásnak.
+O56	kezi	KÉZI	—	Olvasd el mindkét szerkesztői felvetés indokát: megnevezi-e a vizsgált szót és az említett másik motívumot.
+O57	szerkezet	^\| Jel 21:1 \|[^\n]*Csak tematikus párhuzam[^\n]*tematikus, nem lexikai párhuzam	1	Találat = a címke és az indok ugyanabban a sorban ismétli a minősítést.
+O58	szoveg	^### Görög szavak: G0012$|\([^()\n]*ἄβυσσος \(abüsszosz\)\)	2	Kevesebb találat = részleges javulás; a többes számú bevezetőt külön ellenőrizd.
+O59	szoveg	a görög fordítás \(Septuaginta\) az a szava|^\| ἄβυσσος \(abüsszosz\) \| mélység \| héberül:	2	A két találat külön hibás helyet mér; nulla találat = mindkettő eltűnt.
+O60	szoveg	versszintű együtt-előfordulás	1	Nulla találat = ez a módszertani fordulat eltűnt a szócikkből.
+O61	szerkezet	bármelyik szón áll a motívum sora	2	Két találat = a kifogásolt fordulat mindkét bevezetőben megmaradt; egy találat = részleges javulás.
+O62	szoveg	^- \*\*A szócikk egésze\*\*.*a klasszikus görögben melléknév	1	Nulla találat = a nyelvtani megjegyzés nem ezen a jelentéshelyen áll.
+O63	szoveg	\(ος, \(a	1	Nulla találat = a mért, nyitva maradt zárójeles rész eltűnt.
+O64	szoveg	Aeschylus, a Septuaginta	1	Nulla találat = a félrevezető rövidítésfeloldás eltűnt.
+O65	szoveg	\[ET\]|Thom\.32ὁ	3	Kevesebb találat = részleges javulás; nulla találat = a mért nyers maradékok eltűntek.
+O66	kezi	KÉZI	—	Vesd össze a kiemelést ígérő bevezetőt a szótári idézet motívumhelyeivel, különösen az 5Móz 8:7-tel, a Jób 41:32-vel, a „42:8”-cal és a Zsolt 70:20 számozásával.
+O67	szerkezet	Louw–Nida-doménsor a 4\.4 pontban|||^\*\*UBS-domének \(Louw–Nida\)	1|||1	Mindkét minta találata = a hivatkozás továbbra is a 4.4-re mutat, miközben a doménsor a 4.2-ben áll.
+O68	szoveg	abyss, bottomless pit|pit, pitfall, trench, cistern|Regions Below the Surface of the Earth|Waterbodies|Regions Under the Earth	5	Kevesebb találat = részleges fordítás; nulla találat = a mért angol címek eltűntek.
+O69	szerkezet	szócikkek a szónézetben olvashatók|||szócikkek szövegét nem közli	2|||1	Mindkét minta találata = a két állítás továbbra is együtt szerepel.
+O70	kezi	KÉZI	—	Olvasd végig az érintett szótári pontokat: adnak-e saját információt a címszó ismétlése vagy a másik pontra utalás mellett.
+O71	szerkezet	A görög Ószövetség és az Újszövetség közti szóhíd egy szón át vezet|||30/35	3|||4	Bármelyik minta legalább két találata = a mért bevezető vagy arány továbbra is ismétlődik.
+O72	szoveg	szóhíd	3	Kevesebb találat = részleges javulás; nulla találat = a belső munkaszó eltűnt.
+O73	szerkezet	^\*A szólista és a sorrend a SECE-é[^\n]*|||^#### 4\.7\. Megfelelők a másik nyelven$	2|||2	Az első minta két találata a jegyzet ismétlése; a második a két érintett pontot azonosítja.

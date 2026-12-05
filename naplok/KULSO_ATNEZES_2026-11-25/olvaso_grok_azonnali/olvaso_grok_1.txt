@@ -1,0 +1,72 @@
+# proveniencia: scope=olvaso_grok_1 | forras=OpenRouter azonnali, modell=x-ai/grok-4.7, provider=xAI | ts=2026-11-26T11:10:59
+A javaslat egy kis csapatra és nagyrészt statikus, tudományos korpuszra szól. Ahol nincs friss, ellenőrizhető mérésem, azt kiírom.
+
+## 1. Trendek (2024–2026)
+
+**Mobil a napi olvasásban, asztali a mély munkában.** YouVersion, Dwell, Olive Tree felől a mindennapi olvasás döntően mobil. Logos, Accordance, STEPBible felől a komoly szótanulmány és több ablak továbbra is laptop/tablet. *Általános tapasztalat*, nem friss saját mérés. Magyar lelkész–hallgató közönségnél mindkettő kell; a lexikoncikk asztalon születik, a versmobilról nyílik.
+
+**Offline elvárt, nem extra.** Bibliaappokban a letölthető fordítás régóta alap (YouVersion, Olive Tree, Logos). Templom, utazás, gyenge net. *Ismert termékgyakorlat.* A teljes korpusz első indításkor való letöltése viszont ritkán jó: a szelektív csomag (könyv, motívum, kedvencek) a használható minta. *Általános tapasztalat.*
+
+**Sebesség: az első másodperc dönt.** 1–3 s első megnyitás tudásoldalon már lassúnak érződik, különösen mobilon. Az ismételt látogatásnak azonnalinak kell lennie. *Általános tapasztalat.* Friss, termékspecifikus benchmarkot nem ismerek; számot nem adok.
+
+**Fokozatos elmélyülés.** A sikeres tanulmányozó felületek (Blue Letter Bible, STEPBible, BibleProject) először olvasható szöveget adnak, a Strong-szám, szótár és háttér kérésre jön. A kutatói sűrűség alapnézetben taszít. *Ismert termékgyakorlat / általános tapasztalat.*
+
+**Interlineáris és Strong-keresés** a haladó és kutató közönség fő oka a váltásra. A kezdő olvasónak másodlagos. *Általános tapasztalat.*
+
+**Keresés** kötelező: magyar szó, hivatkozás (Jn 1,1), Strong-szám, motívumcím. A „nem találom” gyorsabban elűz, mint a hiányzó közösségi funkció. *Általános tapasztalat.*
+
+**Kiemelés és jegyzet, eszközök között.** YouVersion és Logos ezt teszi szokássá. Lexikonnál elég a saját jegyzet a vershez/cikkhez és a mentett hely; a közös annotációs hálózat nem kell az elején. *Általános tapasztalat.*
+
+**Hang** erős a lelki olvasóappokban (Dwell, YouVersion audio). Egy motívumlexikonban másodlagos: felolvasás később, nem architektúra-alap. *Általános tapasztalat.*
+
+**MI (2024–2026):** a nagy appok beépítik az „kérdezz a szakaszról” funkciót. A teológus közönség a hivatkozás nélküli választ gyanúsnak tartja. Hasznos később, szűken: csak a saját lapokból, forrásmutatással, kikapcsolhatóan. *Általános tapasztalat*; pontos adoptációs arányt nem ismerek, nem találok ki.
+
+**Közösség:** olvasóterv és versmegosztás működik lelki appban. Tudományos lexikonban a kommentfolyam ritkán a megtartás motorja, moderálási teher viszont van. *Általános tapasztalat.*
+
+**Előfizetés:** a freemium elfogadott, ha a Szentírás szövege és az alap navigáció ingyenes, a mély szótár, offline csomag, jegyzetszinkron, kutatói nézet fizetős. A közkincsű Károli-szöveg fal mögé tétele rosszul szokott fogadtatni. *Általános tapasztalat*, nem jogi vélemény.
+
+## 2. Javasolt architektúra
+
+**Statikus mag + vékony API.** A lapok tartalma nem felhasználónként változik. A meglévő Python-generátor készítsen előre fejezet-, szó- és motívumlapot (HTML vagy JSON-blokk). A saját webszerveres sablon és az élő SQLite-lekérdezés maradjon a kivétel, ne az alapút. Így a 1–3 s-os hideg indulás és a lassú lekérdezések nagy része kiesik, üzemeltetés pedig egy statikus tárhely + CDN szintjén marad. SPA-t ne tegyetek elsődleges olvasóvá: nehezebb első betöltés, gyengébb megoszthatóság, több klienshiba.
+
+**Négy dimenzió: ne rendereljétek ki mindet.** Nézet × nyelv × mélység × jogosultság szorzata robban. A blokk-jegyzék legyen adat: minden blokkon `id`, `view`, `lang`, `minDepth`, `entitlement`. Az olvasó egy mélység- és nyelvváltóval szűr. Az ingyenes/előfizetés határát a szerver (vagy a generátor) döntse el: a kutatói blokk ne csak CSS-sel legyen rejtve. Az előnézet (cím, első bekezdés, „ez előfizetéses”) igen; a teljes szótári apparátus nem.
+
+**Keresés:** buildkor készülő index (pl. Pagefind-szerű statikus index, vagy egyetlen SQLite FTS egy pici API-n). Kell: magyar, hivatkozás, Strong, motívumcím. Ne üzemeltessetek külön keresőfürtöt.
+
+**Offline:** PWA, de szűken. Service worker: app-héj + utoljára olvasott fejezetek. Külön, explicit „letöltöm János evangéliumát / ezt a motívumot”. Első látogatáskor ne a teljes korpusz.
+
+**Jogosultság és fizetés:** egy claim (ingyenes / előfizető), ellenőrizve a mély blokk és az offline-csomag kiszolgálásakor. Magyar fizetés (SimplePay/Barion) vagy Stripe; a számlázást ne a olvasóklíensbe építsétek. Webhook → jogosultság-tábla. Natív bolt csak akkor, ha lesz natív app — most nincs.
+
+**Kétnyelvűség:** a blokkmodellben `lang` az első naptól legyen, akkor is, ha az angol tartalom késik. A felületi i18n külön a tartalomfordítástól. Az angol UI-t üres angol cikkekkel ne élesítsétek.
+
+**Jegyzet:** kis API, felhasználónként, vers/cikk azonosítóra. Ez az egyetlen biztosan dinamikus olvasói adat az elején. MI és közösség nem része a magnak.
+
+## 3. Prioritás
+
+**Első három lépés**
+
+1. **Statikus olvasóút:** fejezet, szó-lap, motívumcikk előre generálva; cél az azonnali újra megnyitás és a lassú SQL kivezetése az olvasásból. Mérjétek a valós első és ismételt betöltést, ne becsüljetek.
+2. **Egy olvasói nézet, három mélység:** alap a vers; koppintásra szókártya; kutatói blokk (BDB/Thayer, LXX, hatástörténet) külön, jogosultsággal. A négy dimenzió többi kombinációja várjon.
+3. **Gyors keresés + PWA-héj:** Strong, hivatkozás, magyar szó, motívum. Offline csak a héj és a szándékosan letöltött egység.
+
+**Most ne**
+
+- Natív iOS/Android, külön SPA-átírás, keresőfürt.
+- Közösségi feed, olvasóterv-hálózat, hangoskönyv.
+- MI válasz a saját lapok idézése nélkül.
+- Minden nézet×nyelv×mélység×jog kombináció előregenerálása.
+- A Károli-szöveg vagy a fejezetnavigáció fizetőfala.
+- Angol nyelv élesítése lefordítatlan cikkekkel.
+
+## 4. Kockázatok
+
+- **Túlzsúfolt kutatói alapnézet:** a lelkész és a kezdő olvasó elmegy, a kutató sem keres jobban.
+- **Lassú első oldal** mobilhálón: a tudományos igény nem menti.
+- **Fizetőfal rossz helyen:** vers közepén, közkincsű szövegen, vagy úgy, hogy a gomb nem mondja meg, mit kap a felhasználó. Elfogadottabb a mély szótár, a szinkron és a nagy offline csomag.
+- **Csendes offline-hiba:** „elmentettem” állapot, ami net nélkül üres.
+- **MI, ami lexikoncikknek látszik,** hivatkozás nélkül: a célközönségnél bizalomvesztés.
+- **Két nyelv felemásan:** magyar cikk, angol UI, vagy fordítva.
+
+## Összefoglaló
+
+A közönség mobilról olvas, asztalról mélyül, és az offline-t valamint a másodperc alatti újra nyitást alapnak veszi. A négy dimenziót adatszűrésként kell megoldani, nem négyszeresen legenerált lapokként. Statikus generálás, egy mélységkapcsoló, gyors Strong- és hivatkozáskeresés, szűk PWA — ez fér a csapathoz. A Szentírás és a navigáció maradjon ingyenes; a kutatói mélység és a szinkron lehet fizetős. MI, közösség és natív app most csak késleltetné a használható olvasót.

@@ -1,0 +1,258 @@
+# proveniencia: scope=sablon_2 | forras=OpenRouter batch batch-1795590133-o1zXDU1t98qEZ0IidNGV, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T08:22:36
+kulcs	uj_mondat	valtozott(igen/nem)	ok(ha igen: rövid megnevezés: belso_szo / onhivatkozas / keszitoi / hiany_allitas / nyelvtan / egyeb)
+s4.szo.nevelovel	{alak|a:kiejtes} ({kiejtes})	nem	
+s4.szo.nevelovel.kiejtes_nelkul	{alak|a}	nem	
+s4.p9.bevezeto.ures	Az egyes versekben a szó jelentése a szövegösszefüggésből érthető meg.	igen	nyelvtan
+s4.p9.kivetel	{szo} ({helyek|, })	nem	
+s4.p9.lelet.mind.heber	A héber szavak jelentése a motívum minden ószövetségi helyén egyértelmű ({n} hely).	nem	
+s4.p9.lelet.mind.gorog	A görög szavak jelentése a motívum minden újszövetségi helyén egyértelmű ({n} hely).	nem	
+s4.p9.lelet.vegyes.heber	A héber szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} ószövetségi helyéből).	nem	
+s4.p9.lelet.vegyes.gorog	A görög szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} újszövetségi helyéből).	nem	
+s4.p9.lelet.egyik_sem.heber	A héber szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	nem	
+s4.p9.lelet.egyik_sem.gorog	A görög szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	nem	
+s4.p9.kovetkeztetessel	{lelet} **Következtetés:** {kov}.	nem	
+s4.p9.kov.szinte	a szavak jelentése a motívum helyein szinte mindenütt egyértelmű	nem	
+s4.p9.kov.tobbseg	a szavak jelentése a motívum helyeinek többségén egyértelmű	nem	
+s4.p9.kov.fele	a szavak jelentése a helyek felén-kétharmadán egyértelmű; a többinél a vers dönt	nem	
+s4.p9.kov.keves	a szavak jelentését a motívum helyeinek többségén a vers dönti el	nem	
+s4.p9.mutato	A versenkénti jelentést a [{szam}. {cim}](#{horgony}) táblázatának „UBS-jelentés” oszlopa mutatja; a szó további előfordulásaihoz külön szóismertetés tartozik. Forrás: {forras}.	igen	belso_szo
+s4.p9.sor.heber	**{szo}** · {strong} · {n} ószövetségi hely: {reszek|, } · [a szó előfordulásai](/szo/{strong})	igen	belso_szo
+s4.p9.sor.gorog	**{szo}** · {strong} · {n} újszövetségi hely: {reszek|, } · [a szó előfordulásai](/szo/{strong})	igen	belso_szo
+s4.p9.sor.nincs.heber	**{szo}** · {strong} · a motívumnak nincs ószövetségi helye ezzel a szóval.	nem	
+s4.p9.sor.nincs.gorog	**{szo}** · {strong} · a motívumnak nincs újszövetségi helye ezzel a szóval.	nem	
+s4.p9.egy	{n} helyen egy jelentés	nem	
+s4.p9.tobb	{n} helyen több lehetséges, nem egyértelmű jelentés	nem	
+s4.p9.nincs	{n} helyen nincs megadva versenkénti jelentés	igen	belso_szo
+s4.szo.nevelovel.nagy	{alak|A:kiejtes} ({kiejtes})	nem	
+s4.szo.nevelovel.nagy.kiejtes_nelkul	{alak|A}	nem	
+s4.szo.jelentessel	{szo} ’{jelentes}’	nem	
+s4.hely	{hely}	nem	
+s4.tovabbiak	…	nem	
+s4.mondatok	{mondatok| }	nem	
+s4.p7.bevezeto.heber	A görög Biblia a héber szavakat görög szavakkal adja vissza. Ha ez a görög szó ugyanaz, amely az Újszövetségben áll, a két rész szó szerint is összekapcsolódik.	nem	
+s4.p7.bevezeto.gorog	Az Újszövetség görög szavai a görög Bibliában héber szavakat fordítanak. Ha a héber szó a motívum saját szava, a két rész szó szerint is összekapcsolódik.	nem	
+s4.p7.csalad	{szo} a szótár szerint görögül {megfelelo}; ennek szócsaládjából {tagok|, | és } áll az Újszövetségben ({helyek|, }).	nem	
+s4.p7.pontos.heber	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezekkel a szavakkal beszél ({helyek|, }).	nem	
+s4.p7.pontos.heber.egy	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezzel a szóval beszél ({helyek|, }).	nem	
+s4.p7.pontos.gorog	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg nekik, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	nem	
+s4.p7.pontos.gorog.egy	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg neki, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	nem	
+s4.p7.zaro.tobbi	A többi szónál a szótár nem ad ilyen kapcsolatot.	nem	
+s4.p7.zaro.mind	A motívum szavainál a szótár nem ad ilyen kapcsolatot.	nem	
+s4.p7.tabla_cim.gorog	**{strong} — {szo}** · A Strong-féle bővített szólista héber megfelelői ({n}):	igen	belso_szo
+s4.p7.tabla_cim.heber	**{strong} — {szo}** · A Strong-féle bővített szólista görög megfelelői ({n}):	igen	belso_szo
+s4.p7.tabla_cim.gorog.csak_strong	**{strong}** · A Strong-féle bővített szólista héber megfelelői ({n}):	igen	belso_szo
+s4.p7.tabla_cim.heber.csak_strong	**{strong}** · A Strong-féle bővített szólista görög megfelelői ({n}):	igen	belso_szo
+s4.p7.nincs_lista.gorog	**{strong}** · Ez a szócikk nem közöl héber megfelelőket a Strong-féle bővített szólistából.	igen	hiany_allitas
+s4.p7.nincs_lista.heber	**{strong}** · Ez a szócikk nem közöl görög megfelelőket a Strong-féle bővített szólistából.	igen	hiany_allitas
+s4.p7.fejlec.szo	Szó	nem	
+s4.p7.fejlec.kiejtes	Kiejtés	nem	
+s4.p7.fejlec.strong	Strong-szám	igen	belso_szo
+s4.p7.fejlec.jelentes	Rövid jelentés	nem	
+s4.p7.szo.motivum	**{szo}** *(a motívum szava)*	nem	
+s4.p7.strongok	{strongok| vagy } *(a szólista csak a szóalakot közli)*	igen	belso_szo
+s4.p7.jelentesek	{elemek| / }	nem	
+s4.p7.labjegyzet	*A szavak és sorrendjük a Strong-féle bővített szólistát követik; a lista nem közöl gyakoriságot, az ismétlődő szóalak csak egyszer szerepel. A számozás a szólista címszavaihoz vagy a rövid szótárak címszavaihoz kapcsolódik. A rövid jelentések forrása: héberül {heber}, görögül {gorog}.*	igen	belso_szo
+s4.idezett	„{szo}”	nem	
+s4.idezett.nevelovel	{idezett|a}	nem	
+s4.forrassor	*(forrás: {forrasok|; })*	nem	
+s4.p13.lelet	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni: a legalább {minimum} helyen álló szavaknál a leggyakoribb magyar szó {reszek|; }.	nem	
+s4.p13.lelet.nincs	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni; egyik szó sem áll {legfeljebb} helynél többen.	nem	
+s4.p13.resz	{szo} {db} helyéből {k} helyen „{magyar}”	nem	
+s4.p13.tobbi	A többi {k} szó {minimum} helynél kevesebben áll, így ezek magyar megfelelőiről nem rajzolódik ki általános kép.	igen	keszitoi
+s4.p13.kov.allando.egy	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ez a szó magyarul is követhető	nem	
+s4.p13.kov.allando.tobb	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ezek a szavak magyarul is követhetők	nem	
+s4.p13.kov.valtozo.egy	{szavak|, | és } helyein a Károli különböző magyar szavakkal fordít, ezért az eredeti szó magyarul nehezen követhető	igen	nyelvtan
+s4.p13.kov.valtozo.tobb	{szavak|, | és } helyein a Károli különböző magyar szavakkal fordít, ezért az eredeti szavak magyarul nehezen követhetők	igen	nyelvtan
+s4.p13.kovetkeztetes	**Következtetés:** {reszek|; }.	nem	
+s4.p13.zaro	A következő felsorolás a ragozott alakokat és az igehelyeket mutatja.	igen	belso_szo
+s4.p13.hatokor	*A motívum igehelyein előforduló Károli-szavak: {tabla}. A mai helyesírás szerinti szótári alakok forrása: {alakok}. A felsorolás a ragozott alakokat és előfordulási helyeiket is megadja.*	igen	belso_szo
+s4.p13.sor	- **{alak}** ({n}) — {szoalakok|, }: {helyek|, }	nem	
+s4.p14.nincs_kulcsszo	A motívum egyik eredeti szavát sem fordítja ugyanaz a magyar szó a helyeinek legalább felében. Így nincs olyan állandó magyar kulcsszó, amelynek alapján rejtett vagy hamis párhuzamokat lehetne megkülönböztetni.	igen	keszitoi
+s4.p14.modszer	A rejtett párhuzamnál a motívum eredeti szava áll, de a megszokott magyar megfelelője nem; a hamis párhuzamnál a magyar megfelelő áll, de az eredeti szó nem. Az itt legalább {minimum} helyen előforduló {osszes} szó közül {n} szónak van olyan magyar megfelelője, amely helyeinek legalább felében szerepel: {nevek|, | és }. A többi szó magyar megfelelői a {szakasz|a}.{pont}-ban olvashatók.	igen	keszitoi
+s4.p14.kulcs	{szo}: {kulcsszavak|, }	nem	
+s4.p14.rejtett.lelet	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja): {n} hely, {peldak|, }.	nem	
+s4.p14.rejtett.pelda	{hely} — „{szo}”	nem	
+s4.p14.rejtett.nincs	**Rejtett párhuzam** nincs: ezeknek a szavaknak minden helyén a kulcsszó áll.	nem	
+s4.p14.hamis.lelet	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): {n} vers, {mogott|; }.	nem	
+s4.p14.hamis.lelet.par_nelkul	**Hamis párhuzam:** {n} versben a magyar kulcsszó áll, de nem a motívum eredeti szavát fordítja; az eredeti megfelelőjük itt nincs megadva.	igen	hiany_allitas
+s4.p14.mogott	{idezett|a} mögött leggyakrabban {eredeti} ({db} versben)	nem	
+s4.p14.hamis.nincs	**Hamis párhuzam** nincs.	nem	
+s4.p14.kov.megbizhato	**Következtetés:** ezeknél a szavaknál a magyar kulcsszó megbízhatóan jelzi a motívumot.	nem	
+s4.p14.kov	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	nem	
+s4.p14.kov.rejtettel	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik, és a motívum {rejtett} helyét nem találja meg; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	nem	
+s4.p14.kulcsszavak	*Szavanként jellemző magyar megfelelő: {kulcsok|; }. Ezek a szavak a motívum megfelelő helyeinek legalább felében szerepelnek a Károli-fordításban.*	igen	belso_szo
+s4.p14.rejtett.cim	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) — {n} hely.	nem	
+s4.p14.rejtett.sor	- {hely} — „{szo}” (az eredeti szó: {eredeti}; a jellemző magyar megfelelő: {kulcsszavak|, })	igen	egyeb
+s4.p14.hamis.cim	**Hamis párhuzam:** {n} olyan Károli-vers következik könyvenként, amelyben szerepel a jellemző magyar megfelelő, de a hozzá tartozó eredeti szó nem. Ha a versben a motívum másik szava is áll, az a hely után zárójelben olvasható.	igen	nyelvtan
+s4.p14.lista_cim	A {n} vers	nem	
+s4.p14.konyv_sor	- {konyv} {versek|, } — {db} vers	nem	
+s4.p14.vers	{vers}	nem	
+s4.p14.vers.szoval	{vers} (a versben: {szavak|, })	nem	
+s4.p12.bevezeto	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását.	nem	
+s4.p12.bevezeto.tagabb	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását; a tágabb, általános témák ({tagabb}) szándékosan kimaradtak.	nem	
+s4.p12.hatokor	*Nave bibliai tárgymutatójából (1897) {n} téma szerepel itt a {jelolt} vizsgált téma közül. Mindegyik legalább {minimum} motívumverset érint, és a hozzá tartozó versek legalább {szazalek}%-a a motívumhoz kapcsolódik. A tágabb témák közül {tiltott} nem szerepel; a témaválasztásról és a kimaradt témákról további tájékoztatást ad {dontesek}.*	igen	belso_szo
+s4.p12.tema	- **{nev}** — a motívum {mv} verse a téma {tv} verse közül ({szazalek}%): {versek|, }	igen	egyeb
+s4.p12.altetel	  - {nev}: {versek|, }	nem	
+s4.p12.nev	<span title="{angol}">{magyar}</span>	nem	
+s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	nem	
+s4.p8.gorog.nincs	*Ez a szócikk nem közöl adatot a motívum szavairól és rokon szavaikról a klasszikus görög nagyszótárból (LSJ).*	igen	hiany_allitas
+s4.p8.gorog.rokon	*Ez a szócikk a motívum szavaihoz nem közöl adatot a klasszikus görög nagyszótárból (LSJ); rokon szavaik közül ezekről közöl szótári adatot: {rokon|, }.*	igen	hiany_allitas
+s4.p8.gorog.csonk	{szo} esetében az LSJ-szótár csak az alapigére utal: {alap}.	igen	nyelvtan
+s4.p8.gorog.csonk.rokon	Az alapige LSJ-szócikke a rokon szavaknál áll.	nem	
+s4.p8.gorog.csonk.nincs	Az alapige LSJ-szócikkét ez a szócikk nem közli.	igen	hiany_allitas
+s4.p8.gorog.csonkok	*{csonkok| } {zaro}*	nem	
+s4.p8.heber.bevezeto	A szó eredete és nyelvi háttere.	nem	
+s4.p8.heber.sor	**{szo}** · {reszek| · }	nem	
+s4.p8.heber.sor.ures	**{szo}** · —	nem	
+s4.p8.heber.alap	alapjelentés: {alap}	nem	
+s4.p8.heber.alap.rovid	alapjelentés: {jelentes} · forrás: a STEPBible rövid szótára	nem	
+s4.p8.heber.gyok	gyök (√): {gyok}	nem	
+s4.p8.heber.nincs_fej	**{szo}** · A BDB-szócikk nyelvi bevezetője itt nem olvasható magyarul; a teljes szócikk a {szakasz}.{pont} pontban található.	igen	hiany_allitas
+s4.p8.heber.teljes_fej	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a {szakasz}.{pont} pontban áll.	igen	nyelvtan
+cim.s4.p8.rokon	Háttér: rokon nyelvek a BDB-szótárban	igen	belso_szo
+s4.p8.rokon.bevezeto	A héber szavak rokon nyelvi alakjai a BDB-szótár szerint, kiejtéssel és magyar jelentéssel. A rokon nyelvi adatok a szavak eredetét világítják meg, nem a motívumban betöltött szerepüket.	igen	belso_szo
+s4.p8.rokon.fejlec.szo	Szó	nem	
+s4.p8.rokon.fejlec.nyelv	Rokon nyelv · szó (kiejtés)	nem	
+s4.p8.rokon.fejlec.jelentes	Jelentés	nem	
+s4.p8.rokon.fejlec.megj	Megjegyzés	nem	
+s4.p8.rokon.cim	{szo} — {jelentes}	nem	
+s4.p8.rokon.to.cim	↳ szótő: {to}	igen	egyeb
+s4.p8.rokon.nyelv	{nyelv} {alakok| · }	nem	
+s4.p8.rokon.alak	{alak} ({kiejtes})	nem	
+s4.p8.rokon.jelentesek	{jelentesek|; }	nem	
+s4.p8.rokon.megj.iras	A BDB az alakot írás nélkül adja	nem	
+s4.p8.rokon.megj.romlott	A BDB szövegében az alak romlottan áll	nem	
+s4.p8.rokon.megj.biz	BDB szerint bizonytalan vagy ritka	nem	
+s4.p8.rokon.megj.iras_biz	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka	nem	
+s4.p8.rokon.megj.biz_romlott	A BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	nem	
+s4.p8.rokon.megj.iras_romlott	A BDB az alakot írás nélkül adja; a BDB szövegében az alak romlottan áll	nem	
+s4.p8.rokon.megj.iras_biz_romlott	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	nem	
+s4.p8.rokon.nincs_sor	A BDB idézett szócikkében nem szerepel rokon nyelvi alak.	igen	hiany_allitas
+s4.p8.rokon.nincs_sor.to	A BDB idézett szócikkében nem szerepel rokon nyelvi alak; a {to} ige szócikkében szereplő rokon alakokat ez a felsorolás nem tartalmazza.	igen	hiany_allitas
+s4.p8.rokon.nincs_kinyeres	Ez a szócikk még nem közöl rokon nyelvi adatot.	igen	keszitoi
+s4.p8.rokon.nem_azonositott	Ez a szócikk nem közöl azonosítható BDB-adatot a szó rokon nyelvi alakjairól.	igen	keszitoi
+s4.p8.rokon.nem_talalhato	Ez a szócikk nem közöl azonosítható BDB-szócikket ehhez a szóhoz.	igen	hiany_allitas
+s4.p8.rokon.nincs_adat	A BDB itt idézett szócikkében nem szerepel rokon nyelvi adat.	igen	hiany_allitas
+s4.p8.rokon.fonev_nincs	A főnév itt idézett szócikkében nem szerepel rokon nyelvi adat.	igen	hiany_allitas
+s4.p8.rokon.to_szerint	{elo}; a {to} ige szócikke szerint:	igen	nyelvtan
+s4.p2.bevezeto.heber	A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	nem	
+s4.p2.bevezeto.dolt.heber	*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a nyelvtani alakokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	igen	keszitoi
+s4.p2.cim.heber	{strong} — {szo} · BDB-szótár	igen	belso_szo
+s4.p2.rend.heber	**A jelentések rendje a BDB szerint**	nem	
+s4.p2.olv.szocikk	- *{nev}*	nem	
+s4.p2.szocikk.tovabbi	további szócikk	nem	
+s4.p2.szocikk.arami	{nev} (arámi)	nem	
+s4.p2.olv.tagolatlan.felkover	- **A szócikk egésze** (nincs számozott jelentése) — {glossza}	nem	
+s4.p2.olv.tagolatlan.felkover.ures	- **A szócikk egésze** (nincs számozott jelentése)	nem	
+s4.p2.olv.tagolatlan.sima	- A szócikk egésze (nincs számozott jelentése) — {glossza}	nem	
+s4.p2.olv.tagolatlan.sima.ures	- A szócikk egésze (nincs számozott jelentése)	nem	
+s4.p2.olv.jel.felkover	**{jel}**	nem	
+s4.p2.olv.jel.szam	{jel}\.	nem	
+s4.p2.olv.sor.gondolatjel	- {jel} — {glossza}	nem	
+s4.p2.olv.sor.szokoz	- {jel} {glossza}	nem	
+s4.p2.olv.sor.csak_alak	- {jel} — a szótár csak alakot közöl ({n} hely)	nem	
+s4.p2.olv.sor.csak_alak.ures	- {jel} — a szótár csak alakot közöl	nem	
+s4.p2.olv.sor.kulon	- {jel} *(külön meghatározás nélkül)*	nem	
+s4.p2.helyein	**A motívum helyein:** {csoportok| · }.	nem	
+s4.p2.helyein.ures	**A motívum helyein:** a szótár egyiket sem idézi.	nem	
+s4.p2.helyein.csoport	{versek} → {nevek|; }	nem	
+s4.p2.helyein.nem_idezi	 A szótár ezt a helyet nem idézi: {versek}.	nem	
+s4.p2.helyein.tartomany	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	nem	
+s4.p2.helyein.pont_nelkul	 A szótár idézi, de a jelentéspont nem azonosítható: {versek}.	nem	
+s4.p2.vers	{vers}	nem	
+s4.p2.vers.resz	{vers}	nem	
+s4.p2.pont.gondolatjel	{jel} — {glossza}	nem	
+s4.p2.pont.szokoz	{jel} {glossza}	nem	
+s4.p2.pont.jel	{jel}	nem	
+s4.p2.pont.szocikkel	{szocikk}, {pont}	nem	
+s4.p2.pont.tagolatlan	a szócikk egésze — {glossza}	nem	
+s4.p2.pont.tagolatlan.ures	a szócikk egésze	nem	
+s4.p2.pont.csak_alakkent	a szótár csak alakként idézi	nem	
+s4.p2.pont.bizonytalan	{pont} *(lehetséges jelentés; a hivatkozás bizonytalan: {okok|; })*	igen	egyeb
+s4.p2.app.cim	A teljes szótári szócikk	igen	belso_szo
+s4.p2.app.fejcim.eleje	**A BDB-szótár {szam}. szócikke · 	igen	belso_szo
+s4.p2.app.fejcim.vege	** *({strong}: {i}. szócikk a {n} közül)*	igen	nyelvtan
+s4.p2.app.fejcim.arami.eleje	**A BDB-szótár {szam}. szócikke · 	igen	belso_szo
+s4.p2.app.fejcim.arami.vege	 · arámi** *({strong}: {i}. szócikk a {n} közül)*	igen	nyelvtan
+s4.p2.app.fejcim.ures	**A BDB-szótár {szam}. szócikke** *({strong}: {i}. szócikk a {n} közül)*	igen	nyelvtan
+s4.p2.app.fejcim.ures.arami	**A BDB-szótár {szam}. arámi szócikke** *({strong}: {i}. szócikk a {n} közül)*	igen	nyelvtan
+s4.p2.app.fej.eleje	**A szócikk nyelvi bevezetője.** 	igen	egyeb
+s4.p2.app.szakasz.cimke	- **{jel} — {cimke}**	nem	
+s4.p2.app.szakasz	- **{jel}**	nem	
+s4.p2.app.idezet.eleje	  > 	nem	
+s4.p2.app.hiv	{n} hivatkozás	nem	
+s4.p2.app.hiv.nincs	hivatkozás nélkül	nem	
+s4.p2.app.summary.egy	{jel} — {glossza} ({hiv})	nem	
+s4.p2.app.summary.egy.ures	{jel} ({hiv})	nem	
+s4.p2.app.summary.tobb	{elso} – {utolso} ({n} szakasz): {glosszak| · }	nem	
+s4.p2.app.summary.tobb.tovabb	{elso} – {utolso} ({n} szakasz): {glosszak| · } …	nem	
+s4.p2.app.summary.tobb.ures	{elso} – {utolso} ({n} szakasz)	nem	
+s4.p2.app.vazlat.eleje	- {jel} — 	nem	
+s4.p2.app.megjegyzes	*ⓘ Megjegyzés: {reszek| · }.*	nem	
+s4.p2.app.tartomany	{vers}: a BDB ezt a helyet nem külön idézi, hanem {jel|a} szakaszban, {kezdo|a}–{veg} verstartomány részeként (a szótárban: „{nyers}{folytatas}”). A hivatkozásból nem állapítható meg, hogy a jelentés erre a versre is vonatkozik.	igen	keszitoi
+s4.p2.app.teljes.heber	*A teljes szócikk és a szó további előfordulásai: [szóismertetés](/szo/{strong}) · forrás: a BDB-szótár*	igen	belso_szo
+s4.p2.jel.mark	<mark class="motivumhely" title="a motívum helye: {vers}">	nem	
+s4.p2.jel.mark.zar	</mark>	nem	
+s4.p2.jel.abbr.cimszo	<abbr class="rovidites" title="a címszó: {szo}">	nem	
+s4.p2.jel.abbr.jahve_cimszo	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr; vagy a címszó: {szo}">	nem	
+s4.p2.jel.abbr.jahve	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr">	nem	
+s4.p2.jel.abbr.altalanos	<abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">	nem	
+s4.p2.jel.abbr.zar	</abbr>	nem	
+s4.p2.jel.karoli.konyv	{konyv} {fej}:{vers} (héber számozás: {efej}:{evers})	nem	
+s4.p2.jel.karoli.fejezet	{fej}:{vers} (héber számozás: {efej}:{evers})	nem	
+s4.p2.jel.karoli.vers	{vers} (héber számozás: {efej}:{evers})	nem	
+s4.p2.jel.nincs_karoli	 *(a Károli-fordításban nincs ilyen vers; a hivatkozás a szótárból származik)*	igen	nyelvtan
+s4.p2.jel.kiejtes	 ({kiejtes})	nem	
+s4.p2.jel.csonk	 …	nem	
+s4.p2.jel.csonk.tapadt	…	nem	
+s4.p2.jel.felulvizsgalat	 *(a magyar fordítás ellenőrzésre szorul)*	igen	keszitoi
+s4.p2.glossza.kihagyas	{elotte} {utana}	nem	
+s4.p2.glossza.csonk	{glossza}…	nem	
+s4.p2.szocikk.1	első szócikk	nem	
+s4.p2.szocikk.2	második szócikk	nem	
+s4.p2.szocikk.3	harmadik szócikk	nem	
+s4.p2.szocikk.4	negyedik szócikk	nem	
+s4.p2.szocikk.5	ötödik szócikk	nem	
+s4.p2.szocikk.6	hatodik szócikk	nem	
+s4.p2.bizonytalan.sigla_kozel	a hely mellett kommentárra utaló jel áll	igen	belso_szo
+s4.p2.bizonytalan.tobbertelmu	a könyvnév rövidítése többértelmű	nem	
+s4.p2.bizonytalan.ismeretlen_alak	a könyvnév alakja ismeretlen	nem	
+s4.p2.bizonytalan.nincs_elozmeny	a könyv nem állapítható meg	nem	
+s4.p2.bizonytalan.orokles_hibas	a feltételezett könyvben nincs ilyen fejezet	igen	belso_szo
+s4.p2.bizonytalan.forras_hiba	a BDB nyomtatott igehelye hibás	nem	
+s4.p2.bizonytalan.atkulcsolt_bizonytalan	a héber és a Károli-versszámozás megfeleltetése bizonytalan	nem	
+s4.p2.bizonytalan.ketes_pont	a vershez tartozó szótári jelentés bizonytalan	igen	belso_szo
+s4.p2.bevezeto.gorog	A szó jelentéseinek teljes rendje a fő szótárban (Thayer). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	nem	
+s4.p2.bevezeto.dolt.gorog	*A Thayer-szótár szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a görög alakokkal, a klasszikus párhuzamokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	igen	keszitoi
+s4.p2.cim.gorog	{strong} — {szo} · Thayer-szótár	igen	belso_szo
+s4.p2.rend.gorog	**A jelentések rendje a Thayer szerint**	nem	
+s4.p2.olv.fej_eleje.felkover	- **A szócikk eleje** — {glossza}	nem	
+s4.p2.olv.fej_eleje.sima	- A szócikk eleje — {glossza}	nem	
+s4.p2.olv.sor.csak_parhuzam	- {jel} — a szótár csak párhuzamot közöl	nem	
+s4.p2.olv.sor.forditasra_var	- {jel} — *(magyar fordítás nélkül)*	igen	keszitoi
+s4.p2.pont.fej_eleje	a szócikk eleje — {glossza}	nem	
+s4.p2.app.thayer_forras	*A magyar szöveg a Thayer-szótár szakaszainak fordítása.*	igen	keszitoi
+s4.p2.app.teljes.gorog	*A teljes szócikk és a szó további előfordulásai: [szóismertetés](/szo/{strong}) · forrás: a Thayer-szótár*	igen	belso_szo
+s4.p2.ubs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	igen	belso_szo
+s4.p2.ubs.nincs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** ez a szócikk nem közöl ilyen adatot.	igen	hiany_allitas
+s4.p2.ubs.elem	{kod} {glossza}	nem	
+cim.lxx	A görög Ószövetség fordításának szóválasztásai	igen	belso_szo
+szamnev.1	egy	nem	
+szamnev.2	két	nem	
+szamnev.3	három	nem	
+szamnev.4	négy	nem	
+szamnev.5	öt	nem	
+szamnev.6	hat	nem	
+szamnev.7	hét	nem	
+szamnev.8	nyolc	nem	
+szamnev.9	kilenc	nem	
+szamnev.10	tíz	nem	
+s5.hid	{mondatok| }	nem	
+s5.hid.n	A motívum ószövetségi helyei {n} versre terjednek.	nem	
+s5.hid.par	A görög Ószövetség és az Újszövetség szavai {szamnev} szón keresztül kapcsolódnak össze: {nevek|, | és }. Ezek {n} ószövetségi versében a görög fordítás {reszek|, }.	igen	belso_szo
+s5.hid.par.ures	A görög Ószövetség és az Újszövetség lehetséges közös szavai: {nevek|, | és } ({szamnev} szó). A vizsgált {n} ószövetségi vers görög fordításában egyik sem szerepel.	igen	belso_szo
+s5.hid.egyezo	{n} versben ugyanazt a szót használja, mint az Újszövetség	nem	
+s5.hid.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagját	nem	
+s5.hid.eltero	{n} versben mást	nem	
+s5.hid.nincs_par.tobbi	A többi szóhoz a motívum újszövetségi helyein nem társul azonos szó ({n} vers).	igen	hiany_allitas
+s5.hid.nincs_par.mind	A motívum héber szavaihoz az újszövetségi helyein nem társul azonos szó ({n} vers).	igen	hiany_allitas

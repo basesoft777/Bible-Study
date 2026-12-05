@@ -1,0 +1,258 @@
+# proveniencia: scope=sablon_3 | forras=OpenRouter batch batch-1795590133-o1zXDU1t98qEZ0IidNGV, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T08:22:36
+kulcs	uj_mondat	valtozott(igen/nem)	ok(ha igen: rövid megnevezés: belso_szo / onhivatkozas / keszitoi / hiany_allitas / nyelvtan / egyeb)
+s5.hid.tobbi	{elemek|, | és }.	nem	
+s5.hid.fuggoben	{n} vers görög megfelelőjét ez a szócikk nem állapítja meg.	igen	hiany_allitas
+s5.hid.szamozas	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	igen	hiany_allitas
+s5.hid.minusz	{n} versben a szónak nincs görög megfelelője.	igen	nyelvtan
+s5.hid.kov	**Következtetés:** a Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál {jelzo}: az egyező szócsalád {a}/{b} versben szerepel.	igen	belso_szo
+s5.jelzo.eros	erős	nem	
+s5.jelzo.reszleges	részleges	nem	
+s5.jelzo.gyenge	gyenge	nem	
+s5.bevezeto	*A motívum ószövetségi helyei mellett versenként a görög fordításuk, a Septuaginta szavai állnak.*	igen	egyeb
+s5.fejlec.vers	Igehely (Károli)	nem	
+s5.fejlec.lxx	Septuaginta-igehely	igen	belso_szo
+s5.fejlec.heber	Héber kulcsszó	nem	
+s5.fejlec.gorog	Görög megfelelő	nem	
+s5.fejlec.itelet	Egyezés	nem	
+s5.lxx	{konyv} {fej}:{vers}	nem	
+s5.lxx.elter	{konyv} (Septuaginta) {fej}:{vers}	igen	belso_szo
+s5.strong	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	nem	
+s5.strong.glossza_nelkul	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	nem	
+s5.gorog.szoveg	{alak} ({lemma}; {hiv})	nem	
+s5.gorog.szoveg.potlas	{alak} ({potlas}; {lemma}; {hiv})	igen	nyelvtan
+s5.gorog.dontes	{lemma} ({hiv})	nem	
+s5.gorog.tarsitas	{lemma} ({kiejtes}) *(a versben szereplő görög szó)*	igen	belso_szo
+s5.gorog.minusz	nincs megfelelő szó a görög fordításban	igen	belso_szo
+s5.itelet.egyezo	egyező	nem	
+s5.itelet.szocsalad	ugyanaz a szócsalád	nem	
+s5.itelet.eltero	eltérő	nem	
+s5.itelet.nincs_par	nincs újszövetségi pár	nem	
+s5.itelet.minusz	nincs megfelelő szó a görög fordításban	igen	belso_szo
+s5.itelet.fuggoben	A megfelelő nincs megállapítva.	igen	nyelvtan
+s5.itelet.szamozas	A versszámozás eltérése miatt nincs párosítva.	igen	nyelvtan
+s5.magyarazat	*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a versben, a fordítás szóválasztása látható; a külön jelölt sorok a versben együtt szereplő szavakat mutatják, akárcsak {szakasz}. szakasz ószövetségi összevetése.*	igen	belso_szo
+s5.osszesites	*Összesen: {egyezo} egyező, {szocsalad} azonos szócsaládba tartozó, {eltero} eltérő, {nincs_par} újszövetségi pár nélküli és {minusz} görög megfelelő nélküli eset; {fuggoben} esetben a megfelelő nincs megállapítva, {szamozas} esetben a versszámozás miatt nincs párosítás.*	igen	belso_szo
+s5.vers	{vers}	nem	
+szam	{n}	nem	
+s4.p6.rovid	A Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál ({nevek|, | és }) {jelzo}: az egyező szócsalád {a}/{b} versben szerepel. Versenkénti összevetés: [{cim}](#{horgony}).	igen	belso_szo
+s4.p6.rovid.ures	Az ószövetségi helyek görög fordításának versenkénti összevetése: [{cim}](#{horgony}).	nem	
+s4.p6.gorog	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	nem	
+s4.p6.gorog.csalad_nelkul	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is.	nem	
+s4.p6.szo.nincs_par	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható. A görög fordításban {reszek|; }.	nem	
+s4.p6.szo.nincs_par.ures	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja. Ezek görög fordítását ez a szócikk nem ismerteti.	igen	hiany_allitas
+s4.p6.szo	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	nem	
+s4.p6.szo.ures	{nev} a motívum {n} ószövetségi versében áll; ezek görög fordítását ez a szócikk nem ismerteti.	igen	hiany_allitas
+s4.p6.szo.kovetkeztetes	{lelet} **Következtetés:** ennél a szónál a Septuaginta az újszövetségi szót vagy annak szócsaládját használja ({a}/{n} vers).	igen	belso_szo
+s4.p6.resz.mas	{n} versben más görög szó áll	nem	
+s4.p6.resz.egyezo	{n} versben ugyanaz a görög szó áll, mint az Újszövetségben	nem	
+s4.p6.resz.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagja áll	nem	
+s4.p6.resz.minusz	{n} versben a szónak nincs görög megfelelője	igen	nyelvtan
+s4.p6.resz.fuggoben	{n} vers görög megfelelője nincs megállapítva	igen	hiany_allitas
+s4.p6.resz.szamozas	{n} vers nincs párosítva a versszámozás eltérése miatt	igen	nyelvtan
+s4.p6.tars.bevezeto	*Mely görög szavak szerepelnek leggyakrabban ugyanabban a versben a héber szóval, a szavak általános gyakoriságához mérve? Az együtt szereplés nem jelenti feltétlenül, hogy a görög szó éppen a héber szó fordítása.*	igen	keszitoi
+s4.p6.tars	**{szo}** ({strong}): a Septuaginta {n} versében szerepel; ezek közül {p} versben található számításba vett görög szó. A legerősebben társuló szavak: {tarsak|; }.	igen	belso_szo
+s4.p6.tars.ures	**{szo}** ({strong}): a Septuaginta {n} versében szerepel; ezek közül {p} versben található számításba vett görög szó. Társuló görög szót ez a szócikk nem nevez meg.	igen	hiany_allitas
+s4.p6.tars.nincs	**{szo}** ({strong}): a görög szavakkal való együtt szereplését ez a szócikk nem tárgyalja.	igen	hiany_allitas
+s4.p6.tars.elem	{lemma} ({hiv}): {n} vers	nem	
+s4.p6.forras	A gyakori nyelvtani szavak nem szerepelnek az összevetésben.	igen	keszitoi
+cim.kereszthivatkozasok	Kereszthivatkozások	nem	
+cim.minosites	Minősítés	nem	
+s6.olvasoi	A motívum {n} helyéből {talalt} helyhez kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. **Következtetés:** a helyek {szazalek}%-ához tartozik ilyen utalás. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.	igen	nyelvtan
+s6.olvasoi.nincs	A motívum {n} helyéhez ez a szócikk nem közöl utalást a hagyományos kereszthivatkozás-gyűjteményekből.	igen	hiany_allitas
+s6.hatokor.keret	*{mondatok| }*	nem	
+s6.hatokor	A motívum {n} helye közül {talalt} helyhez összesen {osszes} utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai között. Az előbbi gyűjteményből a legalább {kuszob} olvasói szavazattal támogatott utalások szerepelnek.	igen	egyeb
+s6.hatokor.tobb_vers	{n} hely több versre terjed ({helyek|, }); ezekhez a versenként megadott kereszthivatkozásokat ez az összevetés nem vizsgálja.	igen	keszitoi
+s6.hatokor.kihagyott	{n} helyhez tartozó {db} Károli-utalás nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtatott kiadásában nem található: {helyek|, }.	igen	belso_szo
+s6.ures	A két vizsgált gyűjteményből ez a szócikk a motívum egyik helyéhez sem közöl utalást.	igen	hiany_allitas
+s6.hely	{hely}	nem	
+s6.utalas.tsk	- Treasury of Scripture Knowledge: {cel} ({n} olvasói szavazat)	igen	belso_szo
+s6.utalas.karoli	- Károli-fordítás kereszthivatkozása: {cel}	igen	belso_szo
+s6.min.olvasoi	{lelet} **Következtetés:** a motívum helyeinek {resz} a régi kereszthivatkozás-gyűjteményekben is összetartozik; ez {fok} külső megerősítés.	igen	belso_szo
+s6.min.lelet.bol	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez a {n|a} hely közül {erintett} helyet érint.	igen	nyelvtan
+s6.min.lelet.bol2	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez a {n|a} hely közül {erintett} helyet érint.	igen	nyelvtan
+s6.min.resz	a {p}%-a	nem	
+s6.min.resz.fele	a fele ({p}%)	nem	
+s6.min.fok.eros	erős	nem	
+s6.min.fok.kozepes	közepes	nem	
+s6.min.fok.gyenge	gyenge	nem	
+s6.min.olvasoi.nincs	A vizsgált kereszthivatkozások között nincs olyan, amely a motívum két saját helyét kötné össze. **Következtetés:** ezek a gyűjtemények nem adnak külső megerősítést a motívum helyeinek összetartozásához.	igen	hiany_allitas
+s6.min.bevezeto	*A külső megerősítésnél azok a kereszthivatkozások szerepelnek, amelyek a motívum két saját helyét kötik össze. A Treasury of Scripture Knowledge utalásai közül a legalább {kuszob} olvasói szavazattal támogatottakat, továbbá a Károli-fordítás utalásait vettük figyelembe. Ezután a kereszthivatkozások alapján vizsgált további helyek következnek.*	igen	keszitoi
+s6.min.parok	**Külső megerősítés** ({n} pár):	nem	
+s6.min.parok.nincs	**Külső megerősítés:** a legalább {kuszob} olvasói szavazattal támogatott Treasury of Scripture Knowledge-utalások és a vizsgált Károli-utalások között nincs olyan, amely a motívum két saját helyét kötné össze.	igen	belso_szo
+s6.min.par.tsk	- {a} → {b} — Treasury of Scripture Knowledge ({n} olvasói szavazat)	igen	belso_szo
+s6.min.par.karoli	- {a} → {b} — Károli-fordítás kereszthivatkozása	igen	belso_szo
+s6.min.osszegzes	Kereszthivatkozások alapján vizsgált helyek ({n} hely; {dontesek|, })	igen	belso_szo
+s6.min.osszegzes.beepitve	beépítve: {n}	nem	
+s6.min.osszegzes.elutasitva	elutasítva: {n}	igen	nyelvtan
+s6.min.osszegzes.nyitva	eldöntetlen: {n}	igen	egyeb
+s6.min.fejlec.igehely	Igehely	nem	
+s6.min.fejlec.miert	Miért került a vizsgálatba	nem	
+s6.min.fejlec.indok	Indok	nem	
+s6.min.cella	{eleje}: {indok}	nem	
+s6.min.dontes.beepitve	**beépítve**	nem	
+s6.min.dontes.nyitva	**eldöntetlen**	igen	egyeb
+s6.min.jeloltek.nincs	A kereszthivatkozások alapján vizsgált további helyet ez a szócikk nem sorol fel.	igen	belso_szo
+s6.min.forras	*Felhasznált gyűjtemények: Treasury of Scripture Knowledge; a Károli-fordítás kereszthivatkozásai.*	igen	belso_szo
+s6.indok	{darabok|}	nem	
+s6.motivum	{motivum}	nem	
+s6.miert.tsk	A Treasury of Scripture Knowledge utalása innen: {forras}{tobbi|}.	igen	belso_szo
+s6.miert.tsk.cel	A Treasury of Scripture Knowledge utalása innen: {forras}, ide: {cel|a}{tobbi|}.	igen	belso_szo
+s6.miert.tsk.hely_nelkul	A Treasury of Scripture Knowledge utalása{tobbi|}.	igen	belso_szo
+s6.miert.tsk.alacsony	A Treasury of Scripture Knowledge kevés olvasói szavazattal támogatott utalása.	igen	belso_szo
+s6.miert.forras	{hely|a}	nem	
+s6.miert.versresz	{hely}	nem	
+s6.miert.forrasok	{elemek|, | és }	nem	
+s6.miert.szavazat	, {ertekek|, } olvasói szavazat	igen	belso_szo
+s6.miert.tartomany	{tol}–{ig}	igen	nyelvtan
+s6.miert.talalat	; a kiinduló igehelyről {n} utalás szerepel a Treasury of Scripture Knowledge gyűjteményében	igen	belso_szo
+s6.miert.karoli_is	 (a Károli-kereszthivatkozások között is szerepel)	igen	belso_szo
+s6.miert.tsk_karoli.hely_nelkul	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása.	igen	belso_szo
+s6.miert.tsk_karoli	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: {hely|a}.	igen	belso_szo
+s6.miert.karoli	A Károli-fordítás kereszthivatkozása innen: {hely|a}.	igen	belso_szo
+s6.miert.karoli.hely_nelkul	A Károli-fordítás kereszthivatkozása.	igen	belso_szo
+s6.strong	[{szo}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	nem	
+s6.strong.glossza_nelkul	[{szo}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	nem	
+cim.kapcsolatok	Kapcsolatok	nem	
+cim.kapcsolodo	Kapcsolódó motívumok	nem	
+cim.alatamasztas	Alátámasztás	nem	
+s7.olvasoi	{lelet} **Következtetés:** {szerk}, és {biz}.	nem	
+s7.olvasoi.ures	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	igen	hiany_allitas
+s7.lelet	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes bizonyosságú.	nem	
+s7.lelet.alacsony	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes, {alacsony} alacsony bizonyosságú.	nem	
+s7.lelet.mind_magas	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas bizonyosságú.	nem	
+s7.tipus_db	{n} {tipus}	nem	
+s7.szerk.lanc	a motívum helyei az ószövetségi ígérettől az újszövetségi beteljesedésig vezetnek	igen	belso_szo
+s7.szerk.tulnyomo_parhuzam	a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be	nem	
+s7.szerk.tulnyomo	a motívum helyei között túlnyomórészt {tipus} figyelhető meg	igen	nyelvtan
+s7.szerk.tobbfele	a motívum helyei között többféle kapcsolat van, egyik sem uralkodó	nem	
+s7.biz.szinte_mind	a kapcsolatok szinte mind biztosak	nem	
+s7.biz.tobbseg	a kapcsolatok többsége biztos	nem	
+s7.biz.fele	a kapcsolatok fele-kétharmada biztos	nem	
+s7.biz.kozepes_tobbseg	a kapcsolatok többsége közepes bizonyosságú	nem	
+s7.biz.keves	a kapcsolatok kevesebb mint fele magas bizonyosságú	nem	
+s7.hatokor	*A motívum {n} bemutatott kapcsolata {cs} igehelyet köt össze. Az értelmezési szint a két hely kapcsolatát jellemzi, nem önmagában a célként jelölt helyet; az egyes helyek besorolása {szakasz|a}. szakaszban olvasható.*	igen	belso_szo
+s7.ures	Ez a szócikk nem mutat be kapcsolatot a motívum igehelyei között.	igen	hiany_allitas
+s7.fejlec.forras	Kiinduló igehely	igen	egyeb
+s7.fejlec.cel	Kapcsolódó igehely	igen	egyeb
+s7.fejlec.tipus	Típus	nem	
+s7.fejlec.funkcio	Funkció	nem	
+s7.fejlec.bizonyossag	Bizonyosság	nem	
+s7.fejlec.pardes	Értelmezési szint	igen	belso_szo
+s7.hely	{hely}	nem	
+s7.graf.cim	A kapcsolatok ábrája	igen	belso_szo
+s7.alat.olvasoi	A kapcsolatok indoklása és bizonyossága.	igen	egyeb
+s7.alat.bevezeto	A következő indoklások a kapcsolatok jellegét és bizonyosságát magyarázzák.	igen	keszitoi
+s7.alat.fejlec.kapcsolat	Kapcsolat	nem	
+s7.alat.fejlec.alatamasztas	Alátámasztás	nem	
+s7.alat.parok	{parok|; }	nem	
+s7.par	{a} → {b}	nem	
+s7.alat.modszer	*A kapcsolatok megítélésénél a héber és görög szöveg, a Septuaginta, valamint a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai szolgálnak támpontul.*	igen	keszitoi
+s7.alat.indoklas_nelkul	*Az itt bemutatott kapcsolatok közül {n} esetében ez a szócikk nem közöl indoklást: {parok|; }.*	igen	hiany_allitas
+s7.alat.nincs_indoklas	A motívum {n} bemutatott kapcsolatához ez a szócikk nem közöl indoklást.	igen	hiany_allitas
+s7.alat.nincs	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	igen	hiany_allitas
+s7.alat.forras	*Az itt bemutatott kapcsolatok indoklása a kapcsolatokhoz fűzött megjegyzéseken alapul.*	igen	belso_szo
+s8.olvasoi	{lelet} **Következtetés:** {kov}.	nem	
+s8.olvasoi.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	igen	hiany_allitas
+s8.olvasoi.nincs.nyitott	Ez a szócikk nem mutat be eldöntött kapcsolatot más motívummal; {nyitott} kapcsolat megítélése még nyitott.	igen	hiany_allitas
+s8.lelet	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	nem	
+s8.lelet.nyitott	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}; további {nyitott} kapcsolat megítélése nyitott.	igen	nyelvtan
+s8.motivum_db	{motivum}: {n} kapcsolat	igen	nyelvtan
+s8.tipus.mind	mind „{tipus}”	nem	
+s8.tipus.tobb	típus szerint: {tipusok|, }	nem	
+s8.kov.szomszedos	a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva	nem	
+s8.kov.tartalmi	a motívum más motívumokhoz tartalmi kapcsolattal is kötődik	nem	
+s8.hatokor	*A más motívumokkal bemutatott kapcsolatok megítélésének dátuma: {datum}.*	igen	keszitoi
+s8.fejlec.motivum	Kapcsolódó motívum	nem	
+s8.fejlec.itt	Az itt tárgyalt motívum igehelye	igen	egyeb
+s8.fejlec.ott	A másik motívum igehelye	igen	egyeb
+s8.fejlec.tipus	Típus	nem	
+s8.fejlec.funkcio	Funkció	nem	
+s8.fejlec.bizonyossag	Bizonyosság	nem	
+s8.fejlec.pardes	Értelmezési szint	igen	belso_szo
+s8.fejlec.indoklas	Indoklás	nem	
+s8.motivum	{motivum}	nem	
+s8.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	igen	hiany_allitas
+s8.nyitott	*Más motívumokkal való, még eldöntetlen kapcsolatok: {n} ({elemek|, }).*	igen	belso_szo
+s8.nyitott.elem	{motivum}: {n}	nem	
+s8.forras	*A kapcsolatok alapjául a motívumok és a vizsgált igehelyek adatai szolgálnak.*	igen	belso_szo
+cim.s9.osz	Ókori fordítások: Ószövetség	nem	
+cim.s9.usz	Ókori fordítások: Újszövetség	nem	
+cim.s9.tanu	Ókori értelmezők	nem	
+s9.bevezeto	A legkorábbi fordítók és értelmezők szóválasztása az ószövetségi helyeknél a Targum, a Vulgata és a Septuaginta, az újszövetségi helyeknél a latin fordítás és a szövegváltozatok alapján követhető. Ezeket az ókori keresztény és rabbinikus értelmezések egészítik ki.	igen	belso_szo
+s9.szam	{n}	nem	
+s9.szo.nev	{kiejtes|a}	nem	
+s9.szo.nev.alak	{alak|a}	nem	
+s9.szo.nev.strong	{strong}	nem	
+s9.versek	{versek|, }	nem	
+s9.versek.rovid	{versek|, }	nem	
+s9.osz.bevezeto	Az ókori fordítások szóválasztása {konyv} {mag} {elso}–{utolso} közötti versein követhető. A motívumhoz tartozó {n} héber kulcsszó közül azok szerepelnek, amelyek összekötik az igehelyeket; a {d|a}.{p} szakasz ezen felül szópárokat és görög szavakat is bemutat. A későbbi bibliai utalások {e|a}. szakaszban olvashatók. A több versben szereplő {m} kulcsszó közül a Targum {t}, a Vulgata {v}, a Septuaginta {l} esetben használ mindenütt azonos szót vagy szócsaládot. Az egyezés értékeléséhez az is számít, hogy a fordítás máshol is ezt a szót választja-e.	igen	belso_szo
+s9.osz.bevezeto.egyverses	Az ókori fordítások szóválasztása {konyv} {mag} {elso}–{utolso} közötti versein követhető. A motívumhoz tartozó {n} héber kulcsszó közül azok szerepelnek, amelyek összekötik az igehelyeket; a {d|a}.{p} szakasz ezen felül szópárokat és görög szavakat is bemutat. A későbbi bibliai utalások {e|a}. szakaszban olvashatók. A több versben szereplő {m} kulcsszó közül a Targum {t}, a Vulgata {v}, a Septuaginta {l} esetben használ mindenütt azonos szót vagy szócsaládot. Az egyetlen versben szereplő szavaknál ({egyverses|, }) a fordítás következetessége nem ítélhető meg. Az egyezés értékeléséhez az is számít, hogy a fordítás máshol is ezt a szót választja-e.	igen	belso_szo
+s9.osz.bevezeto.szopar	Az ókori fordítások szóválasztása a motívum {n} ószövetségi versében követhető. A fordulatban a hívás igéje ({ige}) és a név ({par}) együtt szerepel, majd az Úr neve következik. Az összevetés a fordulat igéjének fordítását mutatja. {kovet} Az egyezés értékeléséhez az is számít, hogy a fordítás máshol is ezt a szót választja-e.	igen	belso_szo
+s9.osz.szopar.kovet	Minden versben ugyanazzal a szóval vagy szócsaláddal adja vissza az igét {nevek|, | és }.	nem	
+s9.osz.szopar.kovet.nincs	Az összevetett fordítások egyike sem adja vissza az igét minden versben ugyanazzal a szóval vagy szócsaláddal.	igen	hiany_allitas
+s9.nev.targum	a Targum	nem	
+s9.nev.vulgata	a Vulgata	nem	
+s9.nev.lxx	a Septuaginta	igen	belso_szo
+s9.nev.septuaginta	a Septuaginta	nem	
+s9.nev.nagy.targum	A Targum	nem	
+s9.nev.nagy.vulgata	A Vulgata	nem	
+s9.nev.nagy.lxx	A Septuaginta	igen	belso_szo
+s9.nev.nagy.tv	A Targum és a Vulgata	nem	
+s9.osz.fejlec.szo	Héber kulcsszó · versek	igen	belso_szo
+s9.osz.fejlec.targum	Targum	nem	
+s9.osz.fejlec.vulgata	Vulgata	nem	
+s9.osz.fejlec.lxx	Septuaginta	igen	belso_szo
+s9.osz.fejlec.mit	Mit mutat	nem	
+s9.szo	{lemma} ({kiejtes})	nem	
+s9.szo.kiejtes_nelkul	{lemma}	nem	
+s9.szo.latin	*{lemma}*	nem	
+s9.cella.teljes	{szavak| · } · {n}/{nn}	nem	
+s9.cella.resz	{szavak| · } · {n}/{nn}; {cimke}: {versek|; }	nem	
+s9.cella.kulonbozo	{db} különböző szó: {versek|; }	nem	
+s9.cella.vers	{hely}: {szo}	igen	nyelvtan
+s9.cella.vers.rovid	{hely}: {szo}	igen	nyelvtan
+s9.cimke.egy_mas	egy versben más szó	nem	
+s9.cimke.mas	más szó	nem	
+s9.cimke.egy	egy versben	nem	
+s9.cimke.tobb	{db} versben	nem	
+s9.hiany.nincs_szo	nincs megfelelő szó	nem	
+s9.hiany.nincs_ellenorzott	itt nincs ellenőrzött adat	igen	hiany_allitas
+s9.hiany.nincs_kinyeres	itt nincs megállapítva a megfelelő	igen	keszitoi
+s9.nincs_targum	Az itt felhasznált Targum-szöveg ezt a könyvet nem tartalmazza.	igen	hiany_allitas
+s9.cella.targum_kivul	{cella}; {versek|, }: {nincs}	nem	
+s9.lxx.nincs	A Septuaginta esetében {hiany}.	igen	nyelvtan
+s9.lxx.elteres	Septuaginta: {reszek|; }.	igen	belso_szo
+s9.lxx.mas.egy	egy versben más szó	nem	
+s9.lxx.mas	{n} versben más szó	nem	
+s9.lxx.nincs_szo.egy	egy versben nincs megfelelő szó	nem	
+s9.lxx.nincs_szo	{n} versben nincs megfelelő szó	nem	
+s9.lxx.hianyzo.egy	egy vershez itt nincs ellenőrzött adat	igen	hiany_allitas
+s9.lxx.hianyzo	{n} vershez itt nincs ellenőrzött adat	igen	hiany_allitas
+s9.lxx.nem_merheto	Septuaginta: a héber szó az összevetett verseken kívül nem fordul elő, így nem ítélhető meg, hogy ez-e a szokásos fordítása.	igen	belso_szo
+s9.lxx.szokasos	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll; a fordítás tehát ott is szokásos.	igen	belso_szo
+s9.lxx.szokasos.szocsalad	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szócsalád szerepel; a fordítás tehát ott is szokásos.	igen	belso_szo
+s9.lxx.gyakori	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll; gyakori, de nem kizárólagos fordítás.	igen	belso_szo
+s9.lxx.gyakori.szocsalad	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szócsalád szerepel; gyakori, de nem kizárólagos fordítás.	igen	belso_szo
+s9.lxx.ritka	**Septuaginta: az összevetett verseken kívüli {nn} versből csak {x} versben ({p}%) áll ez a szó; itt tehát a máshol szokásostól eltérő szóválasztás figyelhető meg.**	igen	belso_szo
+s9.utalas	L. {szo} sorát.	nem	
+s9.egy.szoval	szóval	nem	
+s9.egy.szocsaladdal	szócsaláddal	nem	
+s9.egy.szazalek	{szo} {p}%	nem	
+s9.egy.forras	{nev} az összevetett versekben mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; ez a szócikk nem állapítja meg, hogy máshol is így fordítja-e.	igen	hiany_allitas
+s9.egy.nem_merheto	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; az összevetett verseken kívül ez itt nem mérhető.	igen	belso_szo
+s9.egy.szokasos	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; ez az összevetett verseken kívül is gyakori ({szazalekok|, }).	igen	belso_szo
+s9.egy.ritka	**{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza, az összevetett verseken kívül viszont ritkán ({szazalekok|, }): itt sajátos szóválasztás figyelhető meg.**	igen	belso_szo
+s9.egy.gyakori	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; az összevetett verseken kívül is gyakran, de nem mindig így fordít ({szazalekok|, }).	igen	belso_szo
+s9.mit	{mondatok| }	nem	
+s9.betoldas.cim	nincs héber szó	nem	
+s9.betoldas.hely	{hely}: {szo} betoldás	nem	
+s9.betoldas.hely.teljes	{hely}: {szo} betoldás	nem	
+s9.betoldas.cella	{alak} ({kiejtes}) — {jelentes} · betoldás	nem	
+s9.betoldas.cella.kiejtes_nelkul	{alak} — {jelentes} · betoldás	nem	
+s9.betoldas.nincs	nincs betoldás	nem	
+s9.betoldas.mit	Betoldás: {forditasok| és } az összevetett versek közül olyanba teszi a {szo} szót, amelyben a héber szövegben nem szerepel.	igen	belso_szo
+s9.osz.lab	*Az arány azt mutatja, hogy az adott fordítás hány összevetett versben használja ugyanazt a szót. A görög szóválasztás megítéléséhez az is támpont, hogyan fordítja a Septuaginta ugyanazt a héber szót más verseknél. Az összevetésben a görög fordítás szavai szerepelnek; a Targum és a Vulgata szavait saját szövegük alapján adja meg a szócikk. A besorolás határai: {sz}% fölött szokásos, {r}–{sz}% között gyakori, {r}% alatt ritka fordítás.*	igen	keszitoi
+s9.osz.meres	Az ókori fordítások szavai összevethetők azokon az igehelyeken, ahol ugyanaz a héber szó szerepel. Az újszövetségi görög szavakkal való egyezést {link|a} mutatja.	igen	belso_szo
+s9.szakasz_link	[{sz}. szakasz](#{horgony})	nem	
+s9.osz.rokon	A héber szavak rokon nyelvi hátteréről a BDB-szótár alapján {sz}.{p} szakaszban olvashatunk.	igen	belso_szo
+s9.usz.bevezeto	A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és az ismert szövegváltozatokkal vethetjük össze. Az is látható, hogy ugyanez a görög szócsalád szerepel-e {konyv} említett verseinek Septuaginta-fordításában. Az összevetett {n|A} görög szócsalád közül {e} esetében a Vulgata az Ó- és az Újszövetségben ugyanazt a latin szócsaládot használja.	igen	belso_szo

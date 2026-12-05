@@ -1,0 +1,23 @@
+# A P6b generátor-session indítási adatai (241 P6b) — az integrátor local_78c317ee előkészítése
+
+start_session: initiation `user_asked` (csak a szerkesztő saját üzenetére), title „241 P6b: a szó eredete a lapon — generátor-PR (VPS)”, name `szoeredet-generator`, context `fresh`, preset `BibliaLex`, use_worktree true, branch_name `szoeredet-generator`, model `claude-sonnet-5-5`, effort `medium`, a main-ről (a #1015 után, 237a6576).
+
+## background
+Biblialex motívumlexikon (magyar repó, basesoft777/Bible-Study); minden fájl, commit és válasz magyarul, a szerkesztőt tegezzük. Az új lapgenerátor (218c, 241-es szál) próbája az ANTROP-001 előről írva (241 P6); előtte a szó eredete kerül a lapra. A kiolvasó (241 P6a, F262, #1015) bent van: `eszkozok/szo_eredet.py`, `lekerdez.py eredet <Strong>`. Az integrátor a helyi gépen fut; a VPS-ről küldött SendMessage-et az app visszatartja. Ez a session a generátor gazda-vonala: a generátornak egy gazdája van.
+
+## prompt
+alap: DT1040 (a szerkesztő, 2026-12-04, szó szerint: „igy legyen , de mérjük be milyen hatással lehet az antropra”), DT1042 („Minden együtt / két gépes”), a tervtábla 241 P6b lépése; a B47-döntés (a szerkesztő, 2026-12-04: „A generátor fogadja el”).
+
+1. Modell-ellenőrzés a `CLAUDE.md` szerint (kért: Sonnet, medium). Olvasd: `CLAUDE.md`, `CSAPDAK.md` „Két gép”, „Shell”, „TSV-olvasás”; a VPS `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` végét (a „B47” szakasz); `DONTESEK.md` DT1039–DT1042 sora; `naplok/NYELVI_HATTER_ANTROP_HATAS_2026-12-04.md`, `naplok/BDB_GYOKFEJLEC_ELLENORZES_2026-12-04.md`, `naplok/FABLE_VALASZ_NYELVI_HATTER_2026-12-04.md` (7. javaslat), `naplok/F262_jelentes.md` („Nyitva marad”). A generátort az Explore alágenssel térképezd fel (modultérkép), ne teljes olvasással.
+2. Brief: a `/befogad`-dal `F<nn>_SZOEREDET_GENERATOR_BRIEF.md` (nehéz kör: `/code-review high`, utána `fuggetlen-ellenor`), utána végrehajtás.
+3. Feladat (DT1040 a–c, egy kis PR):
+   a) a szerepmátrix két sora (`adat/szotar_szerepek.tsv` héber és görög „Nyelvi háttér”): mindkét nyelven a Strong-származtatás, mellé héberül a BDB-etimológia, görögül a Thayer (ha ad eredetet) és az LSJ (ha releváns); `adat/SEMA.md` és a `RENDER_BRIEF.md` D14 hivatkozása igazítva;
+   b) a lapon a szó eredete forrásonként, forrásjelöléssel, a kiolvasóból (`eszkozok/szo_eredet.py`, nem saját újraszámítással); eltérés és hallgatás látszik („a BDB itt hallgat” jellegű sor, nem csend). A Thayer- és az LSJ-fej zárójel-kinyerése a kiolvasóban zajos (F262 jelentés: LSJ kb. egyharmada nem eredet, Thayer 40-ből 4–5 hamis): a lapra csak gépi szűrővel és teszttel kerülhet; ha a szűrő nem éri el a tiszta kimenetet, az a sor a lapon hallgatásként jelenjen meg, ne zajként — ez technikai döntés, a jelentésbe írd. Az elöljárószó-családok (pl. G1537, 104 tag) a lapon szűrendők;
+   c) gépi kapu mindkét nyelvre: kimaradt eredetállítás jelzés, nem csend;
+   d) B47 (a szerkesztő döntése): a kézi forrássor `forras=LXX_OS/<fájl>` alakját a generátor ugyanannak a jegyzékbeli bemenetnek fogadja el, mint a `konkordancia/LXX_OS/<fájl>`-t (`eszkozok/lapgen/bemenet/motivum.py`, `_forrassor_bemenetei`); teszt mindkét alakra; a puszta könyvtár (`LXX_OS/`) továbbra is BemenetHiba. Döntéssor helyőrzővel a `dontesek/uj/<ágnév>.md`-be, forrás: „szerkesztői döntés (az integrátor közvetítésével)”.
+   NEM része: a BDB gyökfejléc Strong-szócikkhez kötése (külön adatlépés, a szerkesztő döntésére); a TEREMT-001 prózája (DT1039, a próza gazdájától); az ANTROP-001 írása (P6); a befagyasztott motívumok régi adata.
+4. Hatás: a három lap (ISTENTISZT-001, TEREMT-001, HAMART-001) újragenerálása a VPS `~/py311`-ével; a visszaesés-kapu minden változásra indokolt elfogadási sort kér (régi és új mondat a jelentésben); a lapgen-tesztsorban nem lehet új bukás. Az ANTROP-001-re (DT1040 „mérjük be”) mérés a bemenet-rétegig: a négy szó (H2416, H5315, G4151, G5590) eredetsora mi lesz a lapon — a lapot nem commitolod (befagyasztva).
+5. Kapuk: `push_elott.py` a venv Pythonjával, gépsoron (a lapgen-osztályú futásból gépenként egy); push lépéshatáronként; PR a main-re (első sor: Mérce · Állapot · Következő · Akadály). Egy független ellenőri kör és egy javítókör; harmadik kör nincs, a maradékot egy-egy sorban a jelentésbe (javítva / elvetve indokkal / integrátorra vár). Merge-et nem csinálsz.
+6. Tartalmi kérdésnél (mi kerül a lapra, a brief határa) állj meg: a kérdés a záró üzeneted ELSŐ mondata, a teljes szöveg az ágadon a `naplok/`-ban, pusholva. Technikai kérdést magad döntesz. Kontextus: 300 ezer tokennél átadó az ágon (`naplok/`).
+
+Kész: a PR zöld CI-vel, a független ellenőr jelentése az ágon (`naplok/F<nn>_jelentes.md`), a záró üzeneted első mondata a lelet számmal és a PR-szám.

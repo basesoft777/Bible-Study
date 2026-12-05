@@ -1,0 +1,25 @@
+# proveniencia: scope=meres_2 | forras=OpenRouter batch batch-1795602024-BO9FxyqJmMqPAw9wr14j, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T11:29:42
+tetel_azonosito	tipus(szoveg/szerkezet/kezi)	minta	vart_db_regi	feltetel_vagy_kezi_teendo
+O27	szerkezet	^<li><a href="#ige-[^"]+">[^<]+</a>: [^\n]+</li>|||^Funkció: [^\n]+	43|||43	Hiba, ha az azonos igehelyhez tartozó felsorolási mondat és Funkció-mondat szövege megegyezik; a két darabszám önmagában nem elég.
+O28	szerkezet	(?s:<a href="#ige-jón-2-6">Jón 2:6</a>.*?<a href="#ige-jób-41-32">Jób 41:32</a>)|||(?s:^\| \[Jób 41:32\][^\n]*\n.*?^\| \[Jón 2:6\])	1|||1	Mindkettő találat = a két hely sorrendje eltér az 1.4. felsorolás és a 2. szakasz táblázata között; a többi hely sorrendjét ez nem ellenőrzi.
+O29	szoveg	\(közepes\)|\| közepes ·	10	A zárójeles és a táblázatban kiírt kódérték egyaránt találat; a magyarázat megfelelőségét külön kell megítélni.
+O30	kezi	KÉZI	—	Az 1.5. „nyitott kérdés” tételeinél ellenőrizd, hogy a bevezető után maga a kérdés is megjelenik-e, nem csak egy tényállítás.
+O31	szerkezet	^- \*\*A tehóm és Tiámat\.\*\*|||^\*\*A tehóm és Tiámat\.\*\*	1|||1	Mindkettő találat esetén hasonlítsd össze a két tétel nyitómondatát; ez a minta egy ismétlődő tételpárt mér.
+O32	kezi	KÉZI	—	A „Következtetés:” kezdetű részeknél vesd össze a következtetést a közvetlenül előtte álló lelettel: hozzáad-e új állítást?
+O33	szerkezet	^#### 2\.1\. Az igehelyek szövege$|||^-\s*<span class="lj-szam" id="j-2-1">2\.1</span>	1|||1	Mindkettő találat = a „2.1” alcímként és lábjegyzetjelként is szerepel.
+O34	szoveg	\(szerkesztői döntés, 2026-10-19\)	2	A dátumos belső döntésjelölés találat.
+O35	szerkezet	\| örvény · 5<sup|||A szótár öt jelentést különít el	33|||1	Mindkettő találat a tömeges 5. jelentés-hozzárendelés és az öt jelentést leíró próza együttállását jelzi; az egyes hozzárendelések helyessége tartalmi ellenőrzést igényel.
+O36	szerkezet	^-\s*<span class="lj-szam" id="j-2-1">2\.1</span>A héber szöveg|||a jelentéspont gépi hozzárendelése kétes	1|||2	Mindkettő találat esetén ellenőrizd, hogy ugyanazokat a hozzárendeléseket nevezi-e az egyik blokk igazoltnak, a másik kétesnek.
+O37	szoveg	\| (?:magas|közepes) · (?:szó-szintű-gépi|tartalom-alapú)<sup	43	A táblázatban nyersen kiírt azonosítási kód találat.
+O38	szoveg	versszámozás-eltérés, az MT-vers a táblában nincs megadva	2	A cellába került feldolgozási hibaüzenet találat.
+O39	szoveg	\*\(nincs hozzárendelés\)\*|a szerkesztői jelentésszám nincs leképezve	11	A két belső állapotjelzés bármelyike találat; a 4.2. ponttal való összhangot külön kell ellenőrizni.
+O40	szoveg	ἄβυσσον;|ἀβύσσου·	2	A görög szóalakhoz tapadt írásjeles alak találat.
+O41	szerkezet	^\| \[[^\n]+?<a href="#j-2-1">2\.1</a>[^\n]+?<a href="#j-2-1">2\.1</a>[^\n]*\|$|||^-\s*<span class="lj-szam" id="j-2-1">2\.1</span>	33|||1	Az első minta találata olyan táblázatsor, amely két cellában hordozza ugyanazt a lábjegyzetjelet; a második a jel jegyzetét azonosítja.
+O42	kezi	KÉZI	—	Ellenőrizd, hogy a „szónézet” első olvasói előfordulásánál van-e érthető magyarázat arra, mit jelent.
+O43	kezi	KÉZI	—	Olvasd el az UBS-jelentést magyarázó zárójeles forrásfelsorolást: ismétli-e a mondatot, és nyelvtanilag ép maradt-e a mondat.
+O44	kezi	KÉZI	—	A 2.1. igehely-blokkjaiban vesd össze a dőlt versszöveget, a próza idézetét és a Funkció sort: indokolatlanul ismétlik-e egymást.
+O46	szoveg	A vizsgált helyek forrása \(vers\):	1	A csonka címke találat; a mellékelt lapon egyszer fordul elő.
+O47	szerkezet	32 elutasított vagy nyitva maradt|||Döntés nélkül maradt vers: 0	1|||1	Mindkettő találat esetén ellenőrizd a mértékegységet is: az első állítás sorokról, a második versekről szól.
+O48	szerkezet	<p>a görög fordítás ἄβυσσος-t hoz|||\| A görög fordítás ἄβυσσος-t hoz	2|||1	Mindkét minta találata esetén hasonlítsd össze a teljes okleírásokat; ez egy ismétlődő okot mér.
+O49	szoveg	A motívumba csak az a hely tartozik, ahol a héber szövegben a tehóm, az Újszövetségben az ἄβυσσος áll\.	29	A zárómondat találatszámának csökkenése jelzi az ismétlés visszaszorulását.
+O50	szoveg	a csoportosan kizárt 1 vers közül az első	14	Az egyetlen verset csoportként és annak „első” tagjaként leíró fordulat találat.

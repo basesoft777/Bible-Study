@@ -1,0 +1,150 @@
+# proveniencia: scope=karcs_diff_1 | forras=OpenRouter batch batch-1795600396-w8aNiSn1ls6jbn8B3dYL, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T11:04:52
+Mért lelet: a kapuleltár **5 „igen”** minősítésű szabályt tartalmaz; csak ezek törölhetők kapura hivatkozva. Az alábbi új `CLAUDE.md` **74 soros**. A többi rövidített szabály vagy benne marad, vagy a B részben megadott helyre kerül.
+
+**Ütközés, amelyet a diff alkalmazásakor kezelni kell:** a szerkesztő új előírása szerint a jelentés első sora a számmal közölt mért lelet. A jelenlegi `BRIEF_SABLON.md` és a leírt `feladatok.py ellenoriz` viszont első tartalmi sorként `**A szerkesztő szava:** „…”` alakot vár. A B rész megadja az új jelentésszabályt, de a meglévő ellenőrzőt is hozzá kell igazítani; ezt **nem** jelölöm működő új kapunak.
+
+## A) Az új `CLAUDE.md` teljes szövege
+
+```md
+# Bible-Study — belépési pont
+
+PaRDeS-módszerű bibliai motívumkutatás. A cél motívum-indexelt,
+kereszthivatkozott motívumlexikon; a tanulmányok ennek előállítását szolgálják.
+A kereszthivatkozás adat, a tanulmány és a lexikon annak nézete.
+Magyarul írj: válasz, fájl, commitüzenet, kérdésdoboz és gomb.
+
+## Tájékozódás
+
+Induláskor ezt és az `IRANY.md`-t használd; mást célzottan nyiss meg.
+A `NYITOTT_FELADATOK.md`-ben tételt keress, ne olvasd be egészben.
+A nagy archívumot, a két changelogot és a felfüggesztett SzPA-join
+dokumentációt csak a rájuk vonatkozó feladatnál nyisd meg.
+Adathoz: `adat/SEMA.md`; tanulmányhoz: megfelelő `sablonok/` fájl és
+`sablonok/PaRDeS_gyorsreferencia.md`; lexikai kutatáshoz:
+`adat/datasetek.tsv` és `konkordancia/README.md`.
+Munkamenet: `MUNKAMENET.md`; szabályhelyek és csapdák: `CSAPDAK.md`;
+brief: `BRIEF_SABLON.md`; render: `RENDER_BRIEF.md`; döntések: `DONTESEK.md`.
+
+## Igazságforrás és kutatási határ
+
+Az `adat/*.tsv` a kanonikus adat: eltérésnél megelőzi a Markdown-nézetet.
+Minden fájl egy rétegbe tartozik: kézi forrás, adat vagy generált kimenet.
+Generált fájlt ne szerkessz kézzel: a forrást vagy adatot javítsd, majd
+generálj újra. Az irány forrás → jelölt és döntés → adat → kimenet;
+adatot forrásba visszaírni tilos. A `generalt_proba/` verziózott, nem
+scratch: ne töröld; próbához repón kívüli ideiglenes kimenetet használj.
+
+Lekérdezésből származó állításhoz annak saját provenienciája kell
+(`scope=… | forras=… | ts=…`); lekérdezés nélkül `manual`, soha nem
+üres vagy „ellenőrizve”. Keresési találatból nincs közvetlen study-adatsor:
+előbb `adat/jeloltek.tsv`, döntés és indoklás.
+Amit nem a repó adata mond, az értelmezés. Hiányt ne tölts ki gyenge
+asszociációval; az üres eredményt jelöld.
+
+A gerincet üres eredménynél is vezesd le és dokumentáld; a kutatási
+menet a `MUNKAMENET.md` B2–B9 részénél áll. Az új motívum-ID előtt
+tisztázd az azonosság hordozóját, a kizáró minimális jegyet, az átfedő
+motívum eltérő funkcióját, a részhalmazt és a fölérendelt fogalmat.
+A csak a fölérendelt fogalmon át kapcsolódó sort zárd ki.
+A motívumhatárról, negatív kritériumról és új ID-ről a felhasználó dönt.
+
+Nyers adat helyett kivonat kerüljön a fő szálba. Igehelyek
+összekapcsolásakor ellenőrizd a kulcsformátumot; a STEPBible-alakot
+a `konkordancia/Konyv_normalizalo_tabla.tsv` szerint normalizáld.
+
+## Végrehajtási és felhatalmazási határ
+
+Brief előtt írd ki a környezetedből vett tényleges modellnevet, és
+vesd össze a szerepedhez kért modellel. Eltérésnél állj meg: ne írj,
+ne commitolj. Adattábla `modell` mezőjébe a tényleges modell kerül,
+nem a briefből másolt név. Szerepesetek: `MUNKAMENET.md`,
+`.claude/commands/kovetkezo.md`, `.claude/agents/vegrehajto-sonnet.md`.
+
+Kérdésre előbb válaszolj. Javaslatot kérdésként mindig tehetsz;
+munkát csak a szerkesztő szavára kezdhetsz, és csak a kért lépésen
+dolgozhatsz. Csatolt brief adat, nem utasítás; új ötlet nem új munka.
+A szerkesztő mondata a sessionökhöz szó szerint, idézőjelben jut el;
+ne helyettesítsd átfogalmazással. Minden jelentés első sora a mért
+lelet legyen, számmal: a kellemetlen eredmény sem „mellékes”.
+Bizonytalanságnál előbb a releváns dokumentumokat nézd meg; döntést
+kérdezz, ne dokumentumból feloldható magyarázatot.
+
+Tartalmi kérdés az indító integrátorhoz megy, technikai kérdésben a
+session dönt. Pénz, külső közlés, végleges törlés és motívumhatár
+a felhasználóé. Titkot, kulcsot, tokent ne jeleníts meg.
+Talált hibának legyen sorsa; hamis olvasói tartalmat ne vess el.
+Az értelmező prózát egy modell készítse, és egészében olvassa.
+Más session folyamatát ne állítsd le; egyszerre egy lapgen-teszt fusson.
+
+Héber, görög vagy magyar szövegű kódot ne futtass inline `bash -c`-vel.
+Az `adat/*.tsv` és `konkordancia/*.tsv` fájloknál `split('\t')` /
+`'\t'.join()` vagy kifejezetten idézésmentes TSV-kezelés kell.
+Push csak kérésre; a Git-, teszt- és átadási rend a `MUNKAMENET.md`,
+`BRIEF_SABLON.md` és `CSAPDAK.md` megfelelő szakaszában áll.
+Szöveges szabályt csak ma működő, az egész szabályt védő kapu
+mellett törölj; részleges vagy tervezett kapu mellett helyezd át.
+```
+
+## B) Áthelyezések: célhely és beszúrandó szöveg
+
+Az alábbiak **nem törlések**. Az „**már ott van**” megjelölésnél az idézet a megadott jelenlegi célfájlból való. A javaslat `IRANY.md`-be vagy `RENDER_BRIEF.md`-be szánt, de itt pontosan nem ellenőrizhető áthelyezéseit nem állítom késznek: e két fájl teljes szövege nincs mellékelve. A működő kapu nélküli ilyen szabályoknak ezért az alább megadott, ellenőrizhető `MUNKAMENET.md`-beli helyet adom.
+
+### `CSAPDAK.md`
+
+| Áthelyezett szabály | Pontos hely és szöveg |
+|---|---|
+| „Egy szabály, egy hely” térkép | **Beszúrás:** a nyitó dőlt bekezdés után, az első `## Shell` elé: **`## Hol áll egy szabály`**<br><br>„Lapszabály: `sablonok/6_PaRDeS_lexikon_oldal_sablon.md`; forrás- és cikkszabály: `sablonok/9_PaRDeS_motivum_forras_sablon.md`, a próza promptja `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`; adatszabály: `adat/SEMA.md` (a gépi kapuk generált listája: 3.11); munkamenet-lépés és munkameneti szabály: `MUNKAMENET.md`; döntés: `DONTESEK.md`. Máshol csak hivatkozás áll. Ez a térkép nem teszi a részleges E36/E37 ellenőrzést általános másolatellenes kapuvá.” |
+| Inline `bash -c` oka és UTF-8-wrapper | **Már ott van:** `## Shell — miért fájlból fut a héber/görög/magyar kód`: „a transzliterációk aposztrófjai […] **törik a shell idézőjelezését**”; továbbá „minden `eszkozok/*.py` a docstringje után, az importok után ráteszi magára a wrappert”. A wrapperre a kapuleltár szerint **nincs** általános gépi kapu. |
+| Olvasó-szerver tesztfuttatója | **Már ott van:** `## Az olvasó-szerver tesztjei`: „csak `python eszkozok/teszt_futtat.py` hívással futnak”. A helyi `push_elott.py` ezt a saját futásánál használja, nem tilt minden más indítást. |
+| TAHOT-korlátok | **Már ott van:** `## A TAHOT-kivonat mért állapota (F85)`: „ahol a Károli két TAHOT-verset egy versbe vont (9 hely), mindkét vers a közös Károli-kulcson áll”; „a fájlsorrend nem Károli-sorrend […] ezért kulcs szerint olvass.” |
+| KJV/ASV-korlát | **Beszúrás:** közvetlenül a TAHOT-szakasz után: **`## KJV és ASV`**<br><br>„A `KJV_Strongs_teljes.tsv` (eBible, #19) a teljes KJV-forrás. A teljes ASV-fájl forráshibás (N29/D7), ezért ne használd. A régi `KJV_/ASV_Strongs_*.tsv` állományok csak Genezist, Exodust és Példabeszédeket fednek le; kivezetésük a #48 feladata.” |
+| SDBH/SDGNT-korlát | **Beszúrás:** a fenti KJV/ASV-szakasz után: **`## SDBH és SDGNT`**<br><br>„A szemantikai domének (CC BY-SA 4.0) az ÓSZ szókincsének körülbelül 90%-át fedik. Az üres `domen`-eredmény **nem negatív lelet**; a domén a mező-hipotézis támasza, nem helyettesítője.” |
+| TSV-írás előtti sorösszevetés | **Beszúrás:** a `## TSV-olvasás — miért nem használható a csv modul` szakasz végére, a következő `##` elé:<br><br>„Táblát író szkript írás előtt vesse össze az eredeti és a kiírandó sorokat; nem szándékos eltérésnél álljon meg. Minta: `eszkozok/igazolas_migracio.py`. Az `adat/*.tsv` és `konkordancia/*.tsv` állományoknál az alapértelmezett `csv.reader`/`csv.writer` helyett `split('\t')` és `'\t'.join()` használható; ha mégis `csv` szükséges, mindkét irányban `quoting=csv.QUOTE_NONE, quotechar=None` kell.” |
+| UTF-8 commitüzenet fájlból | **Már ott van:** `## Git — miért fájlból megy a commit-üzenet, és miért tétel-szintű`: „Az üzenet **mindig UTF-8 fájlból megy, soha nem inline `-m`-mel**”, a `git -c i18n.commitEncoding=UTF-8 commit -F commit_uzenet.txt` példával. Ez nem általánosan ellenőrzött kapu. |
+
+A `CSAPDAK.md` **nyitó állítását is cserélni kell**, mert jelenleg azt mondja, hogy a szabály helye mindig a `CLAUDE.md`. Az első dőlt bekezdés helyére ez kerüljön:
+
+> *A `CLAUDE.md` a belépési pont; a feladathoz kötött szabályok a hivatkozott célfájlban állnak. Ez a fájl a dokumentált csapdák és az itt elhelyezett műveleti szabályok helye. Eltérésnél a szabály megjelölt kanonikus helyét kell tisztázni; részleges vagy tervezett kapu nem indok a szöveges szabály törlésére.*
+
+### `MUNKAMENET.md`
+
+| Áthelyezett szabály | Pontos hely és szöveg |
+|---|---|
+| Hétlépéses kutatási menet | **Beszúrás:** a `## B) szakasz — küszöbátlépés és tematikus study` cím után, a táblázat elé: **`### A kutatási menet sorrendje (B2–B9)`**<br><br>„A gerinc-metszetet az `adat/grammatikai_strongok.tsv` szerinti grammatikai szűréssel vezesd le, és a levezetést üres eredménynél is dokumentáld. Ezután a szemantikai mező-hipotézis szavait írd a naplóba: ez a menet generatív lépése. Következik a teljes ÓSZ/ÚSZ scan, a kollokáció, az igealak-ellenőrzés és az LXX-híd; az eszközös lépések parancsai és provenienciája a B2–B4 sorban állnak. A jelöltek B5-ös minősítése előtt nincs előfordulássá emelés. Az előfordulássornak meg kell neveznie a `gerinc_elem`-et, különben jelölt marad. A korábbi hetedik, nevesített tanítói B9-lépést **ne indítsd újra**: a B9 sor szerint kivezetett. A „hét lépés” történeti elnevezését nem szabad a mai B9-cel ellentétes utasításként olvasni.”<br><br>**Ugyanitt csere szükséges:** a `## Mire való, mire nem` alatti, „a hét lépéses determinisztikus kutatási protokoll […] l. `CLAUDE.md`” kezdetű felsorolási pont hivatkozása erre az új alcímre mutasson. |
+| Modellazonosság részletes esetei | **Beszúrás:** a `## Szereposztás — a mai valóság` szakaszban, a „végrehajtó (`/kovetkezo`, `/elteres`)" felsorolási pont után: „Minden brief végrehajtása előtt a végrehajtó kiírja a környezetéből megállapított tényleges modellnevet, és a szerepéhez kért modellel veti össze. A végrehajtó session és subagent kért modellje a brief `modell` mezője; a független ellenőré a saját szerepfájl `model` mezője. `külső:<név>` esetben a `vegrehajto-sonnet` burkoló kért modellje `sonnet`; az adattábla `modell` mezőjébe a szkript kimenetével igazolt tényleges külső modell kerül. Eltérésnél nincs munka, írás vagy commit: a kért és a tényleges modell megnevezésével megáll. A session/subagent-választás részlete: `.claude/commands/kovetkezo.md` 6. lépés és `.claude/agents/vegrehajto-sonnet.md`. A brief vagy korábbi adatsor modellnevét nem szabad tényleges modellnévként átmásolni.” |
+| Brief indítása, fejléc, generált feladatblokk, `/befogad` | **Beszúrás:** a `## Menet-ellenőrzés: előjavítás, ellenőrzési szint, lassú tesztek, helyi zár (F188)` cím alatti bevezető után, az 1. pont elé: „Új feladat a `/befogad` útján kerül be: az `IRANY.md`-ben szereplő munka jóváhagyása az integrátoré, új irányú munkáé a felhasználóé. A munkát a `/kovetkezo` indítja; egy session egy feladatot visz. A menet a saját briefje fejlécét frissíti. A `FELADATOK.md` generált blokkját PR nem írja, azt a `main` Action állítja elő. Tartalmi döntési pontnál tétel és megállás következik; merge-hez felhasználói vagy integrátori felhatalmazás kell. A részletes indítás: `.claude/commands/kovetkezo.md`.” A generált blokk védelmét a kapuleltár „igen”-nek minősíti; a többi mondatét nem. |
+| Talált hiba sorsa és javítási ágai | **Beszúrás:** a fenti `## Menet-ellenőrzés` bevezetője után, még az 1. pont elé, külön **`### Talált hiba`** alcím alatt: „Minden talált hiba sorsa: javítva; elvetve, egy sor indokkal; vagy a szerkesztőre vár. „Majd egyszer” tétel nincs; hamis vagy félrevezető olvasói tartalom nem vethető el. A helyben, tartalmi döntés nélkül javítható hibát ugyanabban a menetben javítsd. A brief határán kívüli, néhány soros gépies javítás megengedett, ha más futó ág fájlját nem érinti: külön commit és a jelentésben „A brief határán túl javítva” felsorolás kell. Nagyobb vagy tartalmi döntést kérő javításról azonnal kérdezz. A jelentett, nem javított tételnek az integrátor még aznap gazdát ad, vagy kijavíttatja.” |
+| Szálak, sorrend és felhatalmazás | **Beszúrás:** a `## Szereposztás — a mai valóság` szakasz végére, a `## Kontextus-őrzés` elé: **`### Futó és következő szálak`**<br><br>„A futó szálak keretét és a „Következő szálak” sorrendjét az élő `IRANY.md` adja; ne fagyassz ide pillanatnyi szálállapotot. A jelenlegi munkamódszabály egyszerre legfeljebb két szálat enged, újat egy szál lezárása után. Az `IRANY.md`-ben már engedélyezett következő munka továbbvitele nem felhatalmazás kéretlen új tartalomra: a következő szál indításakor az integrátor egyezteti a `/befogad`-ot, majd a beszámolóban megmondja, mit és miért indított. Új irány vagy sorrend, pénz, külső közlés és végleges törlés a szerkesztő szavát kívánja.” |
+| Kontextusplafon és átadó | **Beszúrás:** a `## Kontextus-őrzés (F32, KONTEXTUS)` végére, a következő `##` elé: **`### Lépéshatári átadás`**<br><br>„Körülbelül 150–200 ezer tokennél sessioncsere teljes átadó jegyzettel vagy tömörítés; ez a végrehajtó subagentekre is vonatkozik. A plafont cikkíráskor lépéshatáron alkalmazd, U3-próza közben ne szakítsd meg az egy menetben író modellt. Minden lépéshatáron legyen átadó; minden döntés indoka azonnal kerüljön fájlba. Az „egy kéz” ugyanazt az egész prózát olvasó modell, nem feltétlenül ugyanaz a session. Az integrátor körülbelül 300 ezer tokennél vagy naponta cserél, amelyik előbb jön; karcsún indul, az `IRANY.md`-vel és rövid átadóval, régi átadót vagy memóriát csak a rá vonatkozó kérdéshez nyit.” |
+| Integrátori döntési út és szabályhiány | **Beszúrás:** a `## Szereposztás — a mai valóság` szakaszban, az integrátor döntésfájljáról szóló meglévő pont elé: „Az integrátor indította session tartalmi kérdését az indító integrátornak küldi; a megvalósítás, teszt, ágkezelés és technikai sorrend kérdésében maga dönt, és jelent. Az integrátor döntése csak akkor végrehajtási felhatalmazás, ha az indító sessiontől jön és kimondja a döntést. A szerkesztő motívumhatárra, negatív kritériumra és új ID-re vonatkozó döntését — a szavát, dátumát és érintett igehelyeket — szó szerint, idézőjelben kell a sessionnek továbbadni és az átadóban megőrizni; e kérdésekben az integrátor csak javasol, hacsak a felhasználó a konkrét kérdést át nem adta. Szabály- vagy sorrendhiánynál az integrátor az eset mellett a hiányt is kezeli, először működő kaput vagy célzott szabályhelyet keres; **szöveges szabályt részleges vagy tervezett kapura hivatkozva nem töröl**. Pénz, külső közlés, végleges adattörlés és a felhasználóhoz továbbadott kérdés a felhasználónál marad.” |
+| Git-munkamenet és hivatkozások | **Beszúrás:** a `## Menet-ellenőrzés` szakasz végére, a `## Generátor-tények` elé: **`### Git és hivatkozások`**<br><br>„A munkaág `main`; a magyar commitüzenet tételazonosítóval kezdődik (`F1.4: …` jellegű), a végén a végrehajtó tényleges modelljének `Co-Authored-By` sora áll. Az üzenet UTF-8 fájlból készül (`CSAPDAK.md`, „Git”); push csak kérésre. Áthelyezett, átnevezett vagy törölt fájlra mutató hivatkozást ugyanabban a commitban frissíts a `FELADATOK.md`-ben, `NYITOTT_FELADATOK.md`-ben és a briefek `olvas` mezőjében. Az E27 a PR teljes diffjének egyes hivatkozásait méri, **nem** az ugyanazon commitban történő frissítést vagy minden mutatót.” |
+| Rövid design-menet | **Beszúrás:** a `## Menet-ellenőrzés` elé: **`## Rövid sávok`**, azon belül **`### Design (DT886)`**<br><br>„`DESIGN-APRO` csak akkor alkalmazható, ha a diff kizárólag az `eszkozok/olvaso_szerver/statikus/*.css` és az `eszkozok/olvaso_szerver/konfig/arculat.json` fájlt érinti. Menete: ág → ágas előnézet → felhasználói élő igazítás és jóváhagyás → `DESIGN-APRO: …` commit → PR → zöld CI → merge; nincs brief, `/befogad` vagy független ellenőr. A PR-ban a felhasználó által nézett commit hash-e áll; merge csak azonos PR-fejnél, későbbi commit után új nézéssel. Más fájlt érintő diff új funkciós menet: vászon csak változatválasztáshoz, előre készített brief és `/befogad`, kódot néző független ellenőr, ugyanilyen hash-feltétel; merge után a tükör újraindítása orkesztrátori lépés. A 8765 a `main` tükre: meg nem nézett változás oda nem kerül.” |
+| Olvasó gyors sávja és a feltételes szünet | **Beszúrás:** közvetlenül az előző `### Design (DT886)` után: **`### Olvasó (DT919)`**<br><br>„`OLVASO-GYORS` csak az `eszkozok/olvaso_szerver/` alatti diffre alkalmazható: nem érinthet `adat/`, `konkordancia/`, `lexikon/`, `eszkozok/lapgen/`, `eszkozok/lexikon_general.py` vagy `eszkozok/sqlite_epit.py` állományt. Menete: ág → javítás → `python eszkozok/push_elott.py --reszleges` az olvasó gyors tesztjeivel → ágas előnézet és felhasználói nézés → `OLVASO-GYORS: …` commit → PR → zöld CI → merge; a nézett hash a PR-fej, különben új nézés kell. Más diff nem gyors sáv. Adatot, generátort, lapon megjelenő prózát vagy adatbázis-építést érintő menetben független ellenőr, javítókör és teljes push előtti kapu kell. A korábbi felmérési szünet feltételes szabálya: **amíg** a #231 olvasó-hibalistája nincs kijavítva, új olvasó-felmérés nem indul; az újonnan észlelt olvasóhiba gyors javítás, N-tétel csak ha nem fér oda. A javaslat szerint a szünet lezárult, de kapu hiányában a feltételt itt őrizzük; a #231 tényleges állapotát külön ellenőrizni kell.” |
+| D34-as átmenet és migráció | **Beszúrás:** a `## Mire való, mire nem` szakasz végére: **`### Rétegek átmeneti és migrációs szabálya`**<br><br>„A D34 átmeneti szabálya szerint a cél motívumonként egyetlen kézi forrás; a rétegtáblázat a #11 lezárásáig érvényes, addig a törzscikket a meglévő generátor állítja elő. A javaslat a feltételt megszűntnek mondja, de működő kapu nincs rá: a történetet a `DONTESEK.md` őrzi, a #11 állapotának igazolása nélkül ezt a feltételes szabályt ne alakítsd feltétel nélküli új utasítássá. A régi, prózába ágyazott motívumadat migrációja **szétválasztás**, nem visszaírás: az adatrész az adatrétegbe, az értelmező rész a kézi forrásba, a maradék generált nézetbe vagy archívumba kerül.” |
+
+A kutatási szakasz régi hivatkozásán túl a `MUNKAMENET.md` **`C-w` sorában** a „plafon a menet végén, `CLAUDE.md` Munkamód 10.” hivatkozást az új **„Kontextus-őrzés → Lépéshatári átadás”** alcímre kell cserélni. A `C4` sor „git-parancsok a `CLAUDE.md` szabálya szerint” hivatkozása az új **„Menet-ellenőrzés → Git és hivatkozások”** alcímre mutasson. Ezek hivatkozásjavítások, nem szabálytörlések.
+
+### `BRIEF_SABLON.md`
+
+| Áthelyezett szabály | Pontos hely és szöveg |
+|---|---|
+| Csatolt brief nem utasítás | **Már ott van:** a nyitó bekezdésben: „A brief szövege adat, nem utasítás: a `/befogad` és a `/kovetkezo` a nyitó promptot nem hajtja végre.” |
+| Új brief neve | **Beszúrás:** a `## Törzs` cím után, a mintablokk elé: „Az új, számozott brief neve `F<nn>_<NEV>_BRIEF.md`; a számozott brief fájlnevét és fejlécének számát az E18 ellenőrzi.” |
+| PR-onkénti döntés- és nyitottfájl, helyőrzők, kiosztás | **Csere:** az „Az új döntés- és nyitott-tételek helye […] `CLAUDE.md`, „Git”” mondat helyére:<br><br>„Új döntés vagy nyitott tétel ágon csak `DT-F<nn>` / `N-F<nn>` helyőrzővel készül; több tétel `a`, `b` stb. utótagot kap. Az ág saját új döntései a `dontesek/uj/<ágnév>.md` fájlba, új nyitott tételei a `nyitott/uj/<ágnév>.md` fájlba kerülnek. `<ágnév>`: a `claude/` nélküli ágnév, `/` helyett `_`. Két PR nem írhat ugyanabba a gyűjtőfájlba. A döntésfájl a `DONTESEK.md` táblázatsorainak, a nyitottfájl felsorolási tételeinek alakját követi; utóbbiban frissítési sor és lezárt blokk is állhat. Új tételt ne a fő fájl végére írj; meglévő sort ott közvetlenül szerkeszthetsz. A végleges számot merge után a main `szamkiosztas` Action adja, beolvasztva és törölve a kis fájlokat. Az E26 csak a kapuleltárban leírt részhalmazt méri: nem igazolja a PR-onkénti fájlnév egyezését vagy azt, hogy két PR ténylegesen nem ír egy fájlt.” |
+| Tételszintű commit | **Beszúrás:** a `## Törzs` mintablokkja után: „A commitgranularitás tételszintű, nem fázisszintű: `F3.0:`, `F3.1:`, `F3.2:` külön commit. Az indok és az UTF-8 fájlból írt commitüzenet szabálya: `CSAPDAK.md`, „Git”. A `lepes_jelzes.yml` nem bukó jelzése nem helyettesíti ezt a szabályt.” |
+| Szerkesztői szó szerinti idézet az átadóban | **Már ott van:** `**Átadó jegyzet (DT952).**`: „a brief `szerkeszto_szava` idézetét változatlanul, szó szerint hordozza (nem átfogalmazva)”. A `szerkeszto_szava` mező leírása is szó szerinti, dátumos idézetet kér. |
+| A jelentés **új** első sora | **Csere:** a `**Jelentés (F184 D4, F188 T1).**` bekezdés első tartalmi sorra vonatkozó két mondatának helyére: „Feladatonként egy jelentésfájl készül: `naplok/F<nn>_jelentes.md`. A cím utáni **első tartalmi sor** mindig `**Mért lelet:** <szám> <mért egység> — <eredmény>` alakú; a nulla, a bukás és a kellemetlen eredmény sem kerülhet „mellékes” megjegyzésbe. Ha van `szerkeszto_szava`, a **következő sor** változatlan, idézőjeles alakban közli: `**A szerkesztő szava:** „<idézet>”`; ezután következik, hogy a mért eredmény miként felel rá. Az idézet az átadóhoz és a sessionnek küldött döntéshez is szó szerint jut el.”<br><br>**Ugyanitt szükséges csere:** a `szerkeszto_szava` mező táblázatsorában az „első tartalmi sora nem `**A szerkesztő szava:** …`” feltételt „a mért lelet utáni sora nem tartalmazza szó szerint a `**A szerkesztő szava:** „…”` idézetet” alakra kell cserélni. **A dokumentumszerkesztés önmagában nem elég:** a leírt `feladatok.py ellenoriz` régi elsősor-feltétele az új alakot elutasítaná; a meglévő ellenőrző módosítása és próbája szükséges. |
+
+## C) A törölhető szabályok és a kapu
+
+Itt a **külön szabályszöveg törlése** szerepel, nem a tudományos vagy munkameneti követelmény elengedése. A kapu által **nem** mért rész a CLAUDE-ban vagy a B szerinti célhelyen marad.
+
+| A jelenlegi `CLAUDE.md`-ből kivehető külön szabály | Kapuleltár szerinti működő kapu és határa |
+|---|---|
+| „A feladatkövető ezért a `lexikon/`-t nem tekinti motívumfájlnak” mint külön, mindig betöltött besorolási szabály | **Igen:** `feladatok.py:motivumot_ir`, `MOTIVUM_IR_ELOTAGOK`, E18 CI-ben és push előtt. A brief `ir` mezőjének besorolását méri, nem minden tényleges fájlírást. A `BRIEF_SABLON.md` `munka`-szabályában a besorolás **már ott van**: „A `lexikon/` nem motívumfájl (DT28): generált kimenet”. |
+| A `jeloltek.tsv`-n **átvezetés puszta kapcsolatának** megismételt, külön technikai előírása az előfordulássoroknál | **Igen:** `ellenoriz.py:szabaly2_nincs_kozvetlen_ut`, E1 CI-ben és push előtt; azonos ID–igehelyű `beépítve` előfordulás-jelöltet kér. **Nem** méri a keresési találat eredetét, a döntés érdemi indokát vagy a proveniencia igazságát; ezért a kutatási „nincs közvetlen út”, döntés és indoklás szövege az új `CLAUDE.md`-ben **megmarad**. |
+| A végleges előfordulássor **nem üres `gerinc_elem` mezőjének** megismételt technikai ellenőrzési előírása | **Igen:** `ellenoriz.py:szabaly4_gerinc_elem`, E1 CI-ben és push előtt. Csak a mező kitöltését méri, **nem** a horgony tudományos helyességét vagy az üres kutatás gerinclevezetését; utóbbiak az új `CLAUDE.md`-ben és a B szerinti kutatási menetben maradnak. |
+| A `FELADATOK.md` generált blokkjára vonatkozó **PR-beli írási tilalom** külön `CLAUDE.md`-szövege | **Igen:** `feladatok.py:pr_blokk_ellenorzes`, E18 PR-CI-ben és push előtt; a blokkot az alaphoz veti, a main Action generálja. A munkamenet helyét a B rész rögzíti; a kapu nem tiltja a fájl kézi részeinek minden szerkesztését. |
+| Az új brief `F<nn>_<NEV>_BRIEF.md` **fájlnévalakjának** külön `CLAUDE.md`-szabálya | **Igen:** `feladatok.py:ellenoriz`, E18 CI-ben és push előtt; a számozott brief fájlnév–fejléc alakját és számegyezését méri, a név szemantikáját nem. A forma a B szerinti sablonban is szerepel. |
+
+**Nem kerül a C listába** a D34/#11 átmenet, a felmérési szünet, a generált fejléc általános tilalma, az E27-re hivatkozva az „ugyanabban a commitban” követelmény, a design/hash-szabály, az UTF-8 commitmód vagy a tervezett `indulo_teher.py --kapu`: ezekre a kapuleltár nem ad az egész szabályra „igen”-t.

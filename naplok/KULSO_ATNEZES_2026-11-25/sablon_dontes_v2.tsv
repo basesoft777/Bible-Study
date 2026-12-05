@@ -1,0 +1,1025 @@
+kulcs	regi	dontott	dontes	indok
+cim.szamozott	{sorszam}. {cim}	{sorszam}. {cim}	marad	
+cim.alpont	{szakasz}.{alpont}. {cim}	{szakasz}.{alpont}. {cim}	marad	
+cim.elofordulasok	Előfordulások	Előfordulások	marad	
+cim.elofordulasok.szoveg	Az igehelyek szövege	Az igehelyek szövege	marad	
+e2.osszegzo	{lelet} {megb} **Következtetés:** {kov|; }.	{lelet} {megb} **Következtetés:** {kov|; }.	marad	
+e2.lelet.ket_szovetseg	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi, {usz} újszövetségi hely).	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi, {usz} újszövetségi hely).	marad	
+e2.lelet.csak_osz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi hely).	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi hely).	marad	
+e2.lelet.csak_usz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({usz} újszövetségi hely).	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({usz} újszövetségi hely).	marad	
+e2.megb.vegyes	{magas} hely azonosítása magas megbízhatóságú, {tobbi} alacsonyabb.	{magas} hely azonosítása biztosabb, {tobbi} helyé kevésbé biztos.	elfogadva	
+e2.megb.mind	{magas} hely azonosítása magas megbízhatóságú.	{magas} hely azonosítása biztos.	elfogadva	
+e2.kov.sulypont	a motívum súlypontja {konyv} ({n} helyből {db})	a motívum súlypontja {konyv} ({n} helyből {db})	marad	
+e2.kov.fokent_osz	főként ószövetségi; az Újszövetségben {usz} hely	főként ószövetségi; az Újszövetségben {usz} hely	marad	
+e2.kov.fokent_usz	főként újszövetségi; az Ószövetségben {osz} hely	főként újszövetségi; az Ószövetségben {osz} hely	marad	
+e2.kov.mindketto	az Ószövetségben {osz}, az Újszövetségben {usz} hely	az Ószövetségben {osz}, az Újszövetségben {usz} hely	marad	
+e2.kov.csak_osz	csak az Ószövetségben	csak az Ószövetségben	marad	
+e2.kov.csak_usz	csak az Újszövetségben	csak az Újszövetségben	marad	
+e2.kov.bizonytalan	sok a bizonytalan azonosítás	sok a bizonytalan azonosítás	marad	
+e2.hatokor	*A táblázat a motívum {n} igehelyét sorolja fel (forrás: {tabla}), kanonikus sorrendben, a Károli-szöveggel ({szakasz}.{alpont}) és az UBS-jelentéssel. A „Jelentés (a szó)” oszlop a szó jelentését a szótár tagolásában adja, a „Funkció (a motívumban)” a hely motívumbeli funkcióját (szerkesztői döntés, {datum}). A jelentés forrása: {cimketabla}, {bdb} és {thayer}; a címke forrása a sor lábjegyzetében.*	*A táblázat a motívum {n} igehelyét sorolja fel (forrás: {tabla}), kanonikus sorrendben, a Károli-szöveggel ({szakasz}.{alpont}) és az UBS-jelentéssel. A „Jelentés (a szó)” oszlop a szó jelentését a szótár tagolásában adja, a „Funkció (a motívumban)” a hely motívumbeli funkcióját (szerkesztői döntés, {datum}). A jelentés forrása: {cimketabla}, {bdb} és {thayer}; a címke forrása a sor lábjegyzetében.*	elvetve	forrásmegjelölés kiesett; a szerkesztői jelölés kiesett
+e21.bevezeto	A fenti táblázat igehelyeinek teljes szövege a Károli-fordításban, a motívumot hordozó szavakkal.	A fenti táblázat igehelyeinek teljes szövege a Károli-fordításban, a motívumot hordozó szavakkal.	marad	
+e21.igehely	**{hely}**	**{hely}**	marad	
+e21.vers	*{szoveg}*	*{szoveg}*	marad	
+e21.nincs_vers	*({vers}: nincs Károli-szöveg)*	*{vers}: a Károli-szöveg itt nem szerepel.*	elfogadva	
+e21.funkcio	Funkció: {magyarazat}	Funkció: {magyarazat}	marad	
+jel.nincs	—	—	marad	
+ertek.nev	{n}	{n}	marad	
+e2.fejlec.igehely	Igehely	Igehely	marad	
+e2.fejlec.kulcsszo	Kulcsszó	Kulcsszó	marad	
+e2.fejlec.jelentes	Jelentés (a szó)	Jelentés (a szó)	marad	
+e2.fejlec.funkcio	Funkció (a motívumban)	Funkció (a motívumban)	marad	
+e2.fejlec.pardes	PaRDeS-szint	PaRDeS-szint	elfogadva	
+e2.fejlec.strong	Strong	Strong-szótári szám	elfogadva	
+e2.fejlec.ubs	UBS-jelentés	Az Egyesült Bibliatársaságok szótára szerinti jelentés	elfogadva	
+e2.fejlec.megbizhatosag	Megbízhatóság · azonosítás módja	Az azonosítás bizonyossága és alapja	elfogadva	
+e2.igehely_link	[{hely}](#{horgony})	[{hely}](#{horgony})	marad	
+e2.kulcsszo	{karoli} — {alakok|; }	{karoli} — {alakok|; }	marad	
+e2.kulcsszo.nincs_alak	{karoli} — —	{karoli}; az eredeti nyelvű alak itt nem szerepel.	elfogadva	
+e2.kulcsszo.csak_alak	{alakok|; }	{alakok|; }	marad	
+e2.alak.kiejtessel	{alak} ({kiejtes})	{alak} ({kiejtes})	marad	
+e2.alak	{alak}	{alak}	marad	
+e2.jelentes.tematikus	tematikus hely: a lánc szava nélkül	Tematikus kapcsolat: a motívum jellegzetes szava nélkül.	elfogadva	
+e2.pardes	{szintek|/}	{szintek|/}	marad	
+e2.strong	{strongok|+}	{strongok|+}	marad	
+e2.strong.nincs_lanc	nincs lánc-szó	A motívum jellegzetes szava nem áll a versben.	elfogadva	
+e2.megb_cella	{megb} · {mod}	{megb} · {mod}	marad	
+e2.ubs.glossza	{glossza} [ⓘ](/szo/{strong})	{glossza} [ⓘ](/szo/{strong})	marad	
+e2.ubs.glossza.var	{glossza} *(fordításra vár)* [ⓘ](/szo/{strong})	{glossza} *(magyar fordítása még nem szerepel itt)* [ⓘ](/szo/{strong})	elfogadva	
+e2.ubs.nem_egyertelmu	{elem} *(lehetséges, nem egyértelmű)*	{elem} *(lehetséges, nem egyértelmű)*	marad	
+e2.ubs.mt	{elem} *(MT: {vers})*	{elem} *(a héber szöveg versszámozása szerint: {vers})*	elfogadva	
+e2.ubs.lista	{elemek|; }	{elemek|; }	marad	
+e2.ubs.tokenek	{tokenek| · }	{tokenek| · }	marad	
+e2.ubs.tokenenkent	{strong}: {tartalom}	{strong}: {tartalom}	marad	
+e2.ubs.nincs_g_token	— *(nincs G-token)*	— *(a görög szóhoz itt nem szerepel jelentés)*	elfogadva	
+e2.ubs.nincs_hozzarendeles	— *(nincs hozzárendelés)*	— *(ehhez a helyhez itt nem szerepel szótári jelentés)*	elfogadva	
+e2.ubs.nincs_hozzarendeles.token	*(nincs hozzárendelés)*	*(ehhez a szóhoz itt nem szerepel szótári jelentés)*	elfogadva	
+e2.ubs.tematikus	nem alkalmazható (tematikus hely)	Nem alkalmazható: a kapcsolat tematikus.	elfogadva	
+e2.dbh.nincs_h_token	— *(ÓSZ; nincs H-token)*	— *(az ószövetségi szóhoz itt nem szerepel jelentés)*	elfogadva	
+e2.dbh.nincs_a_tablaban	*(a jelentés nincs a DBH-táblában)*	*(a héber szótár jelentése itt nem szerepel)*	elfogadva	
+e2.dbh.nincs_hivatkozas	*(nincs DBH-hivatkozás)*	*(ehhez a helyhez itt nem szerepel héber szótári hivatkozás)*	elfogadva	
+e2.dbh.nincs_hivatkozas.okkal	*(nincs DBH-hivatkozás: {okok|; })*	*(ehhez a helyhez itt nem szerepel héber szótári hivatkozás: {okok|; })*	elfogadva	
+e2.dbh.egyik_sem	— *(ÓSZ; {elemek| · })*	— *(ószövetségi hely; {elemek| · })*	elfogadva	
+e2.dbh.egyik_sem.okkal	nincs DBH-hivatkozás: {okok|; }	Ehhez a helyhez itt nem szerepel héber szótári hivatkozás: {okok|; }.	elfogadva	
+e2.dbh.egyik_sem.ok_nelkul	nincs DBH-hivatkozás	Ehhez a helyhez itt nem szerepel héber szótári hivatkozás.	elfogadva	
+e2.dbh.ok.nincs_megfeleltetes	a Károli-vers nincs a versmegfeleltető táblában	A Károli-fordítás versének héber szöveg szerinti megfelelője itt nincs megadva.	elfogadva	
+e2.dbh.ok.nem_egy_vers	az MT-megfelelő nem egyetlen vers	A héber szöveg szerinti megfelelő több versre terjed ki.	elfogadva	
+e2.dbh.ok.szamozas_elteres	versszámozás-eltérés, az MT-vers a táblában nincs megadva	A versszámozás eltér; a héber szöveg szerinti vers itt nincs megadva.	elfogadva	
+e2.dbh.ok.nincs_hivatkozas	keresett MT-vers: {vers}	A héber szöveg versszámozása szerint vizsgált hely: {vers}.	elfogadva	
+e2.ubs_magyarazat	*Az UBS-jelentés az újszövetségi soroknál az UBS Dictionary of New Testament Greek (DNTG), az ószövetségi soroknál az UBS Dictionary of Biblical Hebrew (DBH) igehelyszintű jelentése ({dbh}, a Károli-vers az MT-számozásra képezve, {megfeleltetes}); szavanként a hivatkozott jelentés(ek) kódja és rövid glosszája; az ⓘ a szónézetre mutat, ahol a teljes UBS-szócikk (definíció és glosszák) áll (szerkesztői döntés, {datum}). A glossza magyarul (forrás: {forditastabla}) jön, ahol van; ahol nincs, az angol eredeti áll (fordításra vár) jelöléssel. Ahol a DBH a versre nem hivatkozik, a mező ezt kimondja.*	*Az UBS-jelentés az újszövetségi soroknál az UBS Dictionary of New Testament Greek (DNTG), az ószövetségi soroknál az UBS Dictionary of Biblical Hebrew (DBH) igehelyszintű jelentése ({dbh}, a Károli-vers az MT-számozásra képezve, {megfeleltetes}); szavanként a hivatkozott jelentés(ek) kódja és rövid glosszája; az ⓘ a szónézetre mutat, ahol a teljes UBS-szócikk (definíció és glosszák) áll (szerkesztői döntés, {datum}). A glossza magyarul (forrás: {forditastabla}) jön, ahol van; ahol nincs, az angol eredeti áll (fordításra vár) jelöléssel. Ahol a DBH a versre nem hivatkozik, a mező ezt kimondja.*	elvetve	a szerkesztői jelölés kiesett
+lista.vesszo	{elemek|, }	{elemek|, }	marad	
+e2.jel.szotarral	{szotar} {jel}	{szotar} {jel}	marad	
+e2.jelentes.cimke	{cimke} · {jel}	{cimke} · {jel}	marad	
+e2.jelentes.szocikk_egesze	a szócikk egésze — {glossza}	a szócikk egésze — {glossza}	marad	
+e2.jelentes.szocikk_egesze.ures	a szócikk egésze	a szócikk egésze	marad	
+e2.jelentes.szocikk_egesze.cella	Szócikk egésze — {glossza}	Szócikk egésze — {glossza}	marad	
+e2.jelentes.szocikk_egesze.cella.ures	Szócikk egésze	Szócikk egésze	marad	
+e2.jelentes.nincs_cimke	*(nincs címke: {jel})*	*{jel}: a jelentés rövid megnevezése itt nem szerepel.*	elfogadva	
+e2.jelentes.nincs_hozzarendeles	*(nincs hozzárendelés)*	*(ehhez a helyhez itt nem szerepel szótári jelentés)*	elfogadva	
+e2.jelentes.tokenek	{tokenek|; }	{tokenek|; }	marad	
+e2.jelentes.tokenenkent	{strong}: {tartalom}	{strong}: {tartalom}	marad	
+e2.igazolas.heber	A héber szöveg (TAHOT) igazolja	A STEPBible héber szövege igazolja.	elfogadva	
+e2.igazolas.gorog	A görög szöveg (TAGNT) igazolja	A STEPBible görög szövege igazolja.	elfogadva	
+e2.igazolas.nincs	Szövegigazolás nélkül	Az eredeti nyelvű szövegből itt nem szerepel igazolás.	elfogadva	
+e2.igazolas.ujszovetsegi	Újszövetségi hely: a szó a görög szövegben áll	Újszövetségi hely: a szó a görög szövegben áll	marad	
+e2.igazolas.nem_alkalmazhato	A héber szöveg-igazolás itt nem alkalmazható	A héber szöveggel való igazolás itt nem alkalmazható.	elfogadva	
+e2.jegyzet	{igazolas}; a jelentés: {jelentes}.	{igazolas}; a jelentés: {jelentes}.	marad	
+e2.jegyzet.csak_igazolas	{igazolas}.	{igazolas}.	marad	
+e2.jegyzet.csak_jelentes	A jelentés: {jelentes}.	A jelentés: {jelentes}.	marad	
+e2.jegyzet.ures	Forrás: a motívum adattáblái.	Forrás: a motívum adattáblái.	elvetve	forrásmegjelölés kiesett
+e2.jegyzet.mondatok	{mondatok|. }.	{mondatok|. }.	marad	
+e2.jegyzet.szavankent	{strong}: {mondat}	{strong}: {mondat}	marad	
+e2.jegyzet.a_jelentes	A jelentés: {mondat}	A jelentés: {mondat}	marad	
+e2.jegyzet.tematikus	Tematikus hely: a versben a lánc szava nem áll.	Tematikus kapcsolat: a versben a motívum jellegzetes szava nem áll.	elfogadva	
+e2.jegyzet.tematikus_sajat.gorog	Tematikus hely: a vers görög szava, {szo|a:kiejtes} ({kiejtes}) nem a lánc szava.	Tematikus kapcsolat: a versben szereplő görög szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	elfogadva	
+e2.jegyzet.tematikus_sajat.gorog.kiejtes_nelkul	Tematikus hely: a vers görög szava, {szo|a} nem a lánc szava.	Tematikus kapcsolat: a versben szereplő görög szó, {szo|a}, nem a motívum jellegzetes szava.	elfogadva	
+e2.jegyzet.tematikus_sajat.heber	Tematikus hely: a vers héber szava, {szo|a:kiejtes} ({kiejtes}) nem a lánc szava.	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a:kiejtes} ({kiejtes}), nem a motívum jellegzetes szava.	elfogadva	
+e2.jegyzet.tematikus_sajat.heber.kiejtes_nelkul	Tematikus hely: a vers héber szava, {szo|a} nem a lánc szava.	Tematikus kapcsolat: a versben szereplő héber szó, {szo|a}, nem a motívum jellegzetes szava.	elfogadva	
+e2.jm.bdb_pelda	a BDB {szakasz|a} szakaszban maga idézi a helyet	a BDB {szakasz|a} szakaszban maga idézi a helyet	marad	
+e2.jm.masutt_is	a BDB a helyet {szakaszok|a} is idézi	a BDB a helyet {szakaszok|a} is idézi	marad	
+e2.jm.kutatoi	a {szotar} {jel} szakasza	{szotar} szótárában {jel} jelöli a jelentést	elfogadva	
+e2.jm.kutatoi.fej	a {szotar} szócikkfeje	{szotar} szócikkének eleje	elfogadva	
+e2.jm.tagolatlan	a szócikk egésze (a szótár nem tagolja számozott jelentésekre)	a szócikk egésze (a szótár nem tagolja számozott jelentésekre)	marad	
+e2.jm.nincs_lekepezve	a szerkesztői jelentésszám nincs leképezve a szótár tagolására	a szerkesztői jelentésszám nincs leképezve a szótár tagolására	elvetve	a szerkesztői jelölés kiesett
+e2.jm.tobb_token	a BDB idézi a verset, de a szó {hanyszor} áll benne, ezért nem példahely	a BDB idézi a verset, de a szó {hanyszor} áll benne, ezért nem példahely	marad	
+e2.jm.tartomanyban	a BDB a helyet csak {tartomany|a} tartományban idézi, ezért nem példahely	a BDB a helyet csak {tartomany|a} tartományban idézi, ezért nem példahely	marad	
+e2.jm.tartomany	{kezdo}–{veg}	{kezdo}–{veg}	marad	
+e2.jm.nem_azonosithato	a BDB idézi a helyet, de nem azonosítható, melyik szócikkében	A BDB idézi a helyet, de itt nem azonosítható, melyik szócikkében.	elfogadva	
+e2.jm.sajtohiba	a BDB maga idézi a helyet; a szótár szövegében sajtóhibával „{idezett}” áll	a BDB maga idézi a helyet; a szótár szövegében sajtóhibával „{idezett}” áll	marad	
+e2.jm.maga_idezi	a BDB maga idézi a helyet	a BDB maga idézi a helyet	marad	
+e2.jm.szerkesztoi	szerkesztői hozzárendelés a szótár tagolása szerint	szerkesztői hozzárendelés a szótár tagolása szerint	elvetve	a szerkesztői jelölés kiesett
+e2.jm.szerkesztoi.thayer	szerkesztői hozzárendelés a szótár tagolása szerint; a Thayer a helyet {n|a}. jelentésnél idézi	szerkesztői hozzárendelés a szótár tagolása szerint; a Thayer a helyet {n|a}. jelentésnél idézi	elvetve	a szerkesztői jelölés kiesett
+e2.jm.thayer_pelda	a Thayer a helyet {n|a}. jelentésnél idézi	a Thayer a helyet {n|a}. jelentésnél idézi	marad	
+e2.jm.thayer_nem_idezi	a Thayer a helyet nem idézi	A Thayer idézett helyei között ez a vers itt nem szerepel.	elfogadva	
+cim.dontesi_ut	Döntési út	Döntési út	marad	
+kz.cim	📎 {motivum} — Kizárt és vizsgált versek (melléklet)	📎 {motivum} — Kizárt és vizsgált versek (melléklet)	marad	
+kz.bevezeto	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	elvetve	paraméter sérült; hivatkozás célja megváltozott
+kz.osszeadas	**Összeadás:** {csoport} (csoportosan kizárva) + {egyen} (egyenként elutasítva) = {kizart} vers.	**Összesen:** {csoport} közös ok alapján kizárt + {egyen} egyenként elutasított = {kizart} vers.	elfogadva	
+kz.cim.csoport	Csoportosan kizárt versek, okonként	Csoportosan kizárt versek, okonként	marad	
+kz.cim.egyen	Egyenként elutasított versek, okonként	Egyenként elutasított versek, okonként	marad	
+kz.ok_cim	{ok} — {n} vers	{ok} — {n} vers	marad	
+kz.lista_cim	A {n} vers	A {n} vers	marad	
+kz.konyv_sor	- **{konyv}** ({db}): {versek|, }	- **{konyv}** ({db}): {versek|, }	marad	
+kz.forrassorok.cim	A teljesség-mérés forrássorai	A teljesség-mérés forrássorai	elvetve	forrásmegjelölés kiesett
+kz.forrassorok.bevezeto	A Döntési út {szakasz}.{alpont} pontjának versszámai ebből a mérésből jönnek. Keresésenként a megvizsgált versek száma:	A {szakasz}.{alpont}. pontban szereplő versszámok keresésenként:	elfogadva	
+kz.forrassorok.kereses	- **{kereses}** ({n} vers)	- **{kereses}** ({n} vers)	marad	
+kz.forras	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: {datum}.*	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: {datum}.*	elvetve	forrásmegjelölés kiesett
+kz.forras.datum_nelkul	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája).*	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája).*	elvetve	forrásmegjelölés kiesett
+e2.jel.szocikkel	{jel} ({szocikk})	{jel} ({szocikk})	marad	
+e2.jel.szocikk_sorszam	{szotar|a} {n}. szócikke	{szotar|a} {n}. szócikke	marad	
+cim.dontesi_ut.targy	A keresés tárgya	A keresés tárgya	marad	
+cim.dontesi_ut.forrasok	A keresés forrásai	A keresés forrásai	marad	
+cim.dontesi_ut.kiesett	Mi esett ki és miért	Mi esett ki és miért	marad	
+cim.dontesi_ut.maradt	Mi maradt és miért	Mi maradt és miért	marad	
+cim.dontesi_ut.hatar	Határesetek és nyitott kérdések	Határesetek és nyitott kérdések	marad	
+cim.ertelmezes	Értelmezés	Értelmezés	marad	
+cim.modszertan	Módszertan és nyitott kérdések	Módszertan és nyitott kérdések	marad	
+d1.bevezeto	Ez a szakasz azt mutatja meg, hogyan jutott el a vizsgálat az igehelyekig: mit keresett, hol, mi esett ki és miért, és mi maradt. {osszes|A} megvizsgált versből {bent} tartozik a motívumhoz; minden vers egyszer számít, így a számok összeadódnak.	Ez a szakasz azt mutatja meg, hogyan jutott el a vizsgálat az igehelyekig: mit keresett, hol, mi esett ki és miért, és mi maradt. {osszes|A} megvizsgált versből {bent} tartozik a motívumhoz; minden vers egyszer számít, így a számok összeadódnak.	marad	
+d1.szam	{n}	{n}	marad	
+d1.szam.kiemelt	**{n}**	**{n}**	marad	
+fej.hatar.cim	Mi tartozik ide, és mi nem	Mi tartozik ide, és mi nem	marad	
+d11.targy	A keresés tárgyát a lap eleje határozza meg ([{cim}](#{horgony})). A keresés {elemek|, | és } terjedt ki: a szavakat {szakasz|a}.{forrasok}., a kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont sorolja fel.	A keresés tárgyát [{cim}](#{horgony}) határozza meg. A keresés {elemek|, | és } terjedt ki. A szavakat {szakasz|a}.{forrasok}., a kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont ismerteti.	elfogadva	
+d11.targy.szavak_nelkul	A keresés tárgyát a lap eleje határozza meg ([{cim}](#{horgony})). A kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont sorolja fel.	A keresés tárgyát [{cim}](#{horgony}) határozza meg. A kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont ismerteti.	elfogadva	
+d11.elem.heber	{n} héber szóra	{n} héber szóra	marad	
+d11.elem.gorog	{n} görög szóra	{n} görög szóra	marad	
+d11.elem.szopar	{n} szópárra	{n} szópárra	marad	
+d12.szavak	**A motívum szavai:** {szavak|; }.	**A motívum szavai:** {szavak|; }.	marad	
+d12.szo	{alak} ({kiejtes})	{alak} ({kiejtes})	marad	
+d12.szo.kiejtes_nelkul	{alak}	{alak}	marad	
+d12.szo.strong	{strong}	{strong}	marad	
+d12.szo.jelentessel	{szo}, {jelentes}	{szo}, {jelentes}	marad	
+d12.fejlec.kereses	Keresés	Keresés	marad	
+d12.fejlec.vers	Vers	Vers	marad	
+d12.fejlec.mit	Mit nézett	Mit nézett	marad	
+d12.ajanlas.nev	Kereszthivatkozások ajánlásai	Kereszthivatkozások ajánlásai	marad	
+d12.ajanlas.mit	A kereszthivatkozás-gyűjtemények (TSK, Károli) ajánlásai a motívum helyeihez	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai a motívum igehelyeihez.	elfogadva	
+d12.osszesen.nev	**Összesen, minden vers egyszer számolva**	**Összesen, minden vers egyszer számolva**	marad	
+d12.osszesen.mit	A keresések és az ajánlások együtt, a motívum helyeivel	A keresések és az ajánlások együtt, a motívum helyeivel	marad	
+d12.forrassorok	*A versszámok a motívum szavainak teljes bibliai kereséséből ([a mérés forrássorai]({motivum}_KIZARASOK.md#{horgony})).*	*A versszámok a motívum szavainak teljes bibliai kereséséből ([a mérés forrássorai]({motivum}_KIZARASOK.md#{horgony})).*	elvetve	hivatkozás célja megváltozott; forrásmegjelölés kiesett
+d13.fejlec.lepes	Lépés	Lépés	marad	
+d13.fejlec.vers	Vers	Vers	marad	
+d13.fejlec.miert	Miért	Miért	marad	
+d13.osszes.nev	**Megvizsgált versek összesen**	**Megvizsgált versek összesen**	marad	
+d13.osszes.miert	{szakasz}.{alpont}. lépés minden találata	{szakasz}.{alpont}. pont: valamennyi találat.	elfogadva	
+d13.csoport.nev	**Csoportosan kizárva**	**Csoportosan kizárva**	marad	
+d13.csoport.miert	A keresés találata, de egy közös ok miatt egyik sem tartozik ide ({okok} ok, lent lenyitható)	A keresés találatai, amelyek ugyanazon okból nem tartoznak ide ({okok} ok; lent részletezve).	elfogadva	
+d13.egyen.nev	**Egyenként elbírálva és elutasítva**	**Egyenként elbírálva és elutasítva**	marad	
+d13.egyen.miert	egyenként olvasott versek, mindegyik saját indokkal ({okok} ok, lent lenyitható)	Egyenként megvizsgált versek, külön-külön indokkal ({okok} ok; lent részletezve).	elfogadva	
+d13.bent.nev	**A motívumhoz tartozik**	**A motívumhoz tartozik**	marad	
+d13.bent.miert	{helyek} hely (a tartomány-soroknál több vers egy helyen)	{helyek} igehely; egyes hivatkozások több verset fognak át.	elfogadva	
+d13.nyitva.nev	**Döntésre vár**	**Döntésre vár**	marad	
+d13.osszeadas	**Összeadás:** {bent} (a motívumhoz tartozik) + {csoport} (csoportosan kizárva) + {egyen} (egyenként elutasítva) = {osszes} megvizsgált vers. Döntés nélkül maradt vers: {nyitva}.	**Összesen:** {bent} a motívumhoz tartozó + {csoport} csoportosan kizárt + {egyen} egyenként elutasított = {osszes} megvizsgált vers. Döntésre vár: {nyitva} vers.	elfogadva	
+d13.osszeadas.nyitva	**Összeadás:** {bent} (a motívumhoz tartozik) + {csoport} (csoportosan kizárva) + {egyen} (egyenként elutasítva) + {nyitva} (döntésre vár) = {osszes} megvizsgált vers. Döntés nélkül maradt vers: {nyitva}.	**Összesen:** {bent} a motívumhoz tartozó + {csoport} csoportosan kizárt + {egyen} egyenként elutasított + {nyitva} döntésre váró = {osszes} megvizsgált vers. Döntésre vár: {nyitva} vers.	elfogadva	
+d13.csoport.blokk	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{peldak}{melleklet}</details>	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{peldak}{melleklet}</details>	marad	
+d13.csoport.blokk.pelda_nelkul	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{melleklet}</details>	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p>{melleklet}</details>	marad	
+d13.peldak	<p>Példák (a Károli-szöveggel):</p><ul>{peldak|}</ul>	<p>Így olvasható a Károli-fordításban:</p><ul>{peldak|}</ul>	elfogadva	
+d13.pelda	<li>{hely}: <em>{szoveg}</em></li>	<li>{hely}: <em>{szoveg}</em></li>	marad	
+d13.melleklet.mind	<p>A csoport mind a {n} verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	<p>A csoport mind a {n} verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	elvetve	hivatkozás célja megváltozott
+d13.melleklet.egy	<p>A csoport egyetlen verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	<p>A csoport egyetlen verse a <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> áll.</p>	elvetve	hivatkozás célja megváltozott
+d13.egyen.blokk	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p><p>Versek: {versek|, }.</p><p>A <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> is.</p></details>	<details><summary><strong>{ok}</strong> — {n} vers</summary><p>{leiras}</p><p>Versek: {versek|, }.</p><p>A <a href="{motivum}_KIZARASOK.md#{horgony}">kizárt helyek mellékletében</a> is.</p></details>	elvetve	hivatkozás célja megváltozott
+d14.blokk	<details open><summary><strong>{nev}</strong> — {n} hely</summary><p>{bontas}.</p><ul>{helyek|}</ul></details>	<details open><summary><strong>{nev}</strong> — {n} hely</summary><p>{bontas}.</p><ul>{helyek|}</ul></details>	marad	
+d14.nev.szavak	{szavak| + }	{szavak| + }	marad	
+d14.nev.jelentessel	{szo} — {jelentes}	{szo} — {jelentes}	marad	
+d14.nev.szopar	szópár: {reszek| + }	szópár: {reszek| + }	marad	
+d14.nev.tematikus	a lánc szavai nélkül (tematikus, nem lexikai kapcsolat)	A motívum jellegzetes szavai nélkül: tematikus kapcsolat.	elfogadva	
+d14.bontas	{n} hely: {reszek|, | és }	{n} hely: {reszek|, | és }	marad	
+d14.resz.gen	{n} a Genezisben	{n} a Genezisben	marad	
+d14.resz.osz	{n} az Ószövetség többi könyvében	{n} az Ószövetség többi könyvében	marad	
+d14.resz.usz	{n} az Újszövetségben	{n} az Újszövetségben	marad	
+d14.egy.gen	Egy hely, a Genezisben	Egy hely, a Genezisben	marad	
+d14.egy.osz	Egy hely, az Ószövetség többi könyvében	Egy hely, az Ószövetség többi könyvében	marad	
+d14.egy.usz	Egy hely, az Újszövetségben	Egy hely, az Újszövetségben	marad	
+d14.hely	<li><a href="#{horgony}">{hely}</a>: {magyarazat}.</li>	<li><a href="#{horgony}">{hely}</a>: {magyarazat}.</li>	marad	
+d14.hely.magyarazat_nelkul	<li><a href="#{horgony}">{hely}</a></li>	<li><a href="#{horgony}">{hely}</a></li>	marad	
+d15.hataresetek	**Határesetek** (nem magas megbízhatóságú azonosítás): {helyek|, }.	**Határesetek** (nem magas megbízhatóságú azonosítás): {helyek|, }.	marad	
+d15.hatareset	[{hely}](#{horgony}) ({megb})	[{hely}](#{horgony}) ({megb})	marad	
+d15.kerdes	- {kerdes}	- {kerdes}	marad	
+d15.kifejtes	A kérdések kifejtése {e_szam|a}. ({e_cim}) és {m_szam|a}. szakaszban ({m_cim}) áll.	A kérdéseket {e_szam|a}. szakasz ({e_cim}) és {m_szam|a}. szakasz ({m_cim}) tárgyalja.	elfogadva	
+d15.nincs	A motívumnak nincs határesete és nyitott kérdése.	A vizsgált helyek között nem szerepel határeset vagy nyitott kérdés.	elfogadva	
+cim.szocikkek	Szótári háttér	Szótári háttér	marad	
+cim.hatastortenet	Hatástörténet: ókori fordítások és értelmezők	Hatástörténet: ókori fordítások és értelmezők	marad	
+cim.hatastortenet.rovid	Hatástörténet	Hatástörténet	marad	
+s4.bevezeto	A motívumot {darabok| és } hordozza; {listak|; }. Szavanként számozott pontok követik egymást (a pontok rendje a Jelmagyarázatban áll); a {szakasz}.{pont} pont a fő szótár ({foszotarak|, }) szócikke. Ott elöl, kibontva állnak azok a jelentések, amelyek a motívumot hordozzák; a többi szótár utána következik.	A motívumot {darabok| és } hordozza: {listak|; }. A szavak szótári jelentéseit {szakasz}.{pont}. pont tárgyalja részletesen, elsősorban {foszotarak|, } alapján.	elfogadva	
+s4.bevezeto.darab.heber	{n} héber szó	{n} héber szó	marad	
+s4.bevezeto.darab.gorog	{n} görög szó	{n} görög szó	marad	
+s4.bevezeto.lista.heber	héberül: {szavak|, | és }	héberül: {szavak|, | és }	marad	
+s4.bevezeto.lista.gorog	görögül: {szavak|, | és }	görögül: {szavak|, | és }	marad	
+s4.bevezeto.fo.heber	héberül {szotar|a}	héberül {szotar|a}	marad	
+s4.bevezeto.fo.gorog	görögül {szotar|a}	görögül {szotar|a}	marad	
+s4.hatokor	*A szakasz a motívum {n} szavát tárgyalja, szavanként a szótári pontok rendjében (forrás: a lexikon szótári hivatkozástáblája).*	*A szakasz a motívum {n} szavát tárgyalja, szavanként a szótári pontok rendjében (forrás: a lexikon szótári hivatkozástáblája).*	elvetve	forrásmegjelölés kiesett
+s4.szam	{n}	{n}	marad	
+s4.forditasra_var	{szoveg} *(fordításra vár)*	{szoveg} *(magyar fordítása itt még nem szerepel)*	elfogadva	
+s4.felulvizsgalat	{szoveg} *(a fordítás felülvizsgálat alatt)*	{szoveg} *(a magyar fordítás itt még nem végleges)*	elfogadva	
+s4.szonezet	{szo} ([szónézet](/szo/{strong}))	{szo} ([szó-lap](/szo/{strong}))	elfogadva	D25: szó-lap
+cim.szocikkek.attekintes	Áttekintés: a motívum szavai	Áttekintés: a motívum szavai	marad	
+s4.att.bevezeto	A motívum {n} szava egy táblában: a kiejtés, a rövid alapjelentés, a görög fordítás (Septuaginta) az a szava, amely a héber szó verseiben a legjellemzőbben áll vele együtt (a társulás mértéke szerint, nem a puszta gyakoriság szerint), és hogy hány helyen áll a szó a motívumban. A részletek szavanként a {szakasz}.{elso}–{szakasz}.{utolso} pontban.	A motívum {n} szavának kiejtését, alapjelentését és előfordulásainak számát a táblázat foglalja össze. Héber szavaknál azt a görög szót is feltünteti, amely a Septuaginta megfelelő verseiben gyakran társul hozzájuk. A részletek {szakasz}.{elso}–{szakasz}.{utolso}. pontban olvashatók.	elfogadva	
+s4.att.fejlec.szo	Szó (kiejtés)	Szó (kiejtés)	marad	
+s4.att.fejlec.jelentes	Alapjelentés	Alapjelentés	marad	
+s4.att.fejlec.lxx	LXX-megfelelő	Görög szó a Septuaginta megfelelő verseiben	elfogadva	
+s4.att.fejlec.helyek	Helyek a motívumban	Helyek a motívumban	marad	
+s4.att.tars	{szo} · {n} vers	{szo} · {n} vers	marad	
+s4.att.tars.heberul	héberül: {szo} · {n} vers	héberül: {szo} · {n} vers	marad	
+s4.att.labjegyzet	*Az LXX-megfelelő versszintű együtt-előfordulás (a {szakasz}.{pont} pont párjai: hányszor áll a két szó ugyanabban a versben, a szavak gyakoriságához mérve), nem szavankénti megfeleltetés, és a szó minden ószövetségi versén mér, nem csak a motívum helyein; a motívum láncának verseiben álló görög megfelelőt {hat|a}. szakasz ({hat_nev}) ószövetségi táblázata adja, ezért a kettő eltérhet.*	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja {szakasz}.{pont}. pont; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet.*	elfogadva	
+s4.att.labjegyzet.hiany	*Az LXX-megfelelő versszintű együtt-előfordulás (a {szakasz}.{pont} pont párjai: hányszor áll a két szó ugyanabban a versben, a szavak gyakoriságához mérve), nem szavankénti megfeleltetés, és a szó minden ószövetségi versén mér, nem csak a motívum helyein; a motívum láncának verseiben álló görög megfelelőt {hat|a}. szakasz ({hat_nev}) ószövetségi táblázata adja, ezért a kettő eltérhet. A „—” alapjelentés: a rövid magyar jelentés még nincs lefordítva.*	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján mutatja {szakasz}.{pont}. pont; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet. A gondolatjel azt jelzi, hogy itt még nem szerepel rövid magyar alapjelentés.*	elfogadva	
+cim.szocikkek.nyelv.gorog	Görög szavak: {strongok|, }	Görög szavak: {strongok|, }	elfogadva	
+cim.szocikkek.nyelv.heber	Héber szavak: {strongok|, }	Héber szavak: {strongok|, }	elfogadva	
+cim.szocikkek.nyelv.gorog.ures	Görög szavak	Görög szavak	marad	
+cim.szocikkek.nyelv.heber.ures	Héber szavak	Héber szavak	marad	
+s4.nyelv.gorog	A motívumot hordozó görög szavak: {szavak|, | és }. Szavanként a szótári adatok a {szakasz}.{elso}–{szakasz}.{utolso} pontban.	A motívumot hordozó görög szavak: {szavak|, | és }. Szavanként a szótári adatok a {szakasz}.{elso}–{szakasz}.{utolso} pontban.	marad	
+s4.nyelv.heber	A motívumot hordozó héber szavak: {szavak|, | és }. Szavanként a szótári adatok a {szakasz}.{elso}–{szakasz}.{utolso} pontban.	A motívumot hordozó héber szavak: {szavak|, | és }. Szavanként a szótári adatok a {szakasz}.{elso}–{szakasz}.{utolso} pontban.	marad	
+s4.nyelv.gorog.ures	A motívum görög szavainak szótári anyaga. A motívumnak ezen a nyelven nincs saját szava, ezért ez a rész üres; a szótári anyag a másik nyelv szavainál áll.	A motívumhoz nem tartozik önálló görög szó; a szótári háttér a héber szavaknál olvasható.	elfogadva	
+s4.nyelv.heber.ures	A motívum héber szavainak szótári anyaga. A motívumnak ezen a nyelven nincs saját szava, ezért ez a rész üres; a szótári anyag a másik nyelv szavainál áll.	A motívumhoz nem tartozik önálló héber szó; a szótári háttér a görög szavaknál olvasható.	elfogadva	
+s4.nyelv.gorog.ures.megjegyzes	*A motívumnak nincs görög szava; a görög szavak pontjai itt nem állnak.*	*A motívumhoz nem tartozik önálló görög szó.*	elfogadva	
+s4.nyelv.heber.ures.megjegyzes	*A motívumnak nincs héber szava; a héber szavak pontjai itt nem állnak.*	*A motívumhoz nem tartozik önálló héber szó.*	elfogadva	
+s4.p1.bevezeto.heber	A szó alapjelentése röviden, a STEPBible héber rövid szótára (TBESH, {licenc}) szerint, magyarul; a teljes szócikk a szónézetben.	A héber szó rövid alapjelentése a STEPBible héber rövid szótára alapján; a szótár felhasználási feltétele: {licenc}. A teljes szócikk a hivatkozásnál olvasható.	elfogadva	
+s4.p1.bevezeto.gorog	A szó alapjelentése röviden, a STEPBible görög rövid szótára (TBESG, {licenc}) szerint, magyarul; a teljes szócikk a szónézetben.	A görög szó rövid alapjelentése a STEPBible görög rövid szótára alapján; a szótár felhasználási feltétele: {licenc}. A teljes szócikk a hivatkozásnál olvasható.	elfogadva	
+s4.p1.sor	**{szo}** — {jelentes} · {strong} · [szónézet](/szo/{strong})	**{szo}** — {jelentes} · Strong-szótári szám: {strong} · [szó-lap](/szo/{strong})	elfogadva	D25: szó-lap
+s4.jelentes.nincs	a szótár nem ad magyar rövid jelentést	Itt nem szerepel magyar rövid jelentés.	elfogadva	
+s4.p3.bevezeto.heber	Szavanként a translationWords (unfoldingWord, {licenc}) magyar szócikkcímei és a szó TWOT-száma: a szócikk száma a Theological Wordbook of the Old Testamentben. A szócikkek a szónézetben olvashatók.	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszámai következnek. A szócikkek a hivatkozásoknál olvashatók. Felhasználási feltétel: {licenc}.	elfogadva	
+s4.p3.bevezeto.gorog	Szavanként a translationWords (unfoldingWord, {licenc}) magyar szócikkcímei; a szócikkek a szónézetben olvashatók.	A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a teljes szócikkek a hivatkozásoknál olvashatók. Felhasználási feltétel: {licenc}.	elfogadva	
+s4.p3.sor	**{szo}** — {reszek| · } · [szónézet](/szo/{strong})	**{szo}** — {reszek| · } · [szó-lap](/szo/{strong})	elfogadva	D25: szó-lap
+s4.p3.cim	*{cim}*	*{cim}*	marad	
+s4.p3.cim.var	*{cim}* *(fordításra vár)*	*{cim}* *(magyar fordítása itt még nem szerepel)*	elfogadva	
+s4.p3.cim.felulvizsgalat	*{cim}* *(a fordítás felülvizsgálat alatt)*	*{cim}* *(a magyar fordítás itt még nem végleges)*	elfogadva	
+s4.p3.nincs	a translationWords nem tárgyalja	Ehhez a szóhoz itt nem szerepel teológiai szócikk.	elfogadva	
+s4.p3.twot	TWOT {szamok|, }	A Theological Wordbook of the Old Testament szócikkszáma: {szamok|, }.	elfogadva	
+s4.p3.twot.nincs	TWOT —	A Theological Wordbook of the Old Testament szócikkszáma itt nem szerepel.	elfogadva	
+s4.p4.bevezeto	A szó helye a jelentéstani mezők rendszerében: milyen rokon jelentésű szavakkal tartozik egy csoportba.	A szó helye a jelentéstani mezők rendszerében: milyen rokon jelentésű szavakkal tartozik egy csoportba.	marad	
+s4.p4.sor	**{szo}** · **Szemantikai domén:** {domenek|; }	**{szo}** · **Jelentésköre:** {domenek|; }	elfogadva	
+s4.p4.sor.nincs	**{szo}** · **Szemantikai domén:** —	**{szo}** · **Jelentésköre:** itt nincs megadva.	elfogadva	
+s4.p4.elemzetlen	*Figyelem: a szótárban a szóhoz {n} elemzetlen bejegyzés is tartozik.*	*Ehhez a szóhoz {n} olyan szótári bejegyzés is tartozik, amelynek jelentésköre itt nincs megadva.*	elfogadva	
+s4.p5.bevezeto	A szó jelentései tömören, vagy a hivatkozás arra, ahol a jelentések teljes listája olvasható.	A szó jelentései tömören, vagy a hivatkozás arra, ahol a jelentések teljes listája olvasható.	marad	
+s4.p5.gorog	A teljes UBS-szócikk és a Mounce-glossza szavanként a szónézetben áll: {szavak|, }; a Louw–Nida-doménsor a {szakasz}.{pont} pontban. Forrás: {forras}.	A görög szavak teljes szótári jelentései a következő hivatkozásoknál olvashatók: {szavak|, }. A jelentésköröket {szakasz}.{pont}. pont tárgyalja. Forrás: {forras}.	elfogadva	
+s4.p5.heber	Az UBS héber szótárának jelentései szavanként a szónézetben állnak: {szavak|, }. Forrás: {forras}.	A héber szavak teljes szótári jelentései a következő hivatkozásoknál olvashatók: {szavak|, }. Forrás: {forras}.	elfogadva	
+s4.p10.bevezeto	A szó magyaros kiejtése.	A szó magyaros kiejtése.	marad	
+s4.p10.sor	**{szo}** · {strong}	**{szo}** · Strong-szótári szám: {strong}	elfogadva	
+cim.szocikkek.kozos	Nyelvfüggetlen szerepek	A motívum egészére vonatkozó adatok	elfogadva	
+s4.kozos.bevezeto	A szavakon túli, a motívum egészére vonatkozó pontok: tematikus mutató, a Károli-fordítás magyar szavai, és a rejtett vagy hamis párhuzamok.	A motívum egészéhez kapcsolódó témák, a Károli-fordítás magyar szavai, valamint a látszólagos párhuzamok következnek.	elfogadva	
+s4.p11.cim	Visszhang: ókori fordítások (l. [{szam}. {nev}](#{horgony}))	Visszhang: ókori fordítások (lásd [{szam}. {nev}](#{horgony}))	elfogadva	
+s4.szo.nevelovel	{alak|a:kiejtes} ({kiejtes})	{alak|a:kiejtes} ({kiejtes})	marad	
+s4.szo.nevelovel.kiejtes_nelkul	{alak|a}	{alak|a}	marad	
+s4.p9.bevezeto.ures	Hogy az egyes versekben a szó melyik jelentésében áll.	Hogy az egyes versekben a szó melyik jelentésében áll.	elvetve	jelentése megváltozott (új állítás)
+s4.p9.kivetel	{szo} ({helyek|, })	{szo} ({helyek|, })	marad	
+s4.p9.lelet.mind.heber	A héber szavak jelentése a motívum minden ószövetségi helyén egyértelmű ({n} hely).	A héber szavak jelentése a motívum minden ószövetségi helyén egyértelmű ({n} hely).	marad	
+s4.p9.lelet.mind.gorog	A görög szavak jelentése a motívum minden újszövetségi helyén egyértelmű ({n} hely).	A görög szavak jelentése a motívum minden újszövetségi helyén egyértelmű ({n} hely).	marad	
+s4.p9.lelet.vegyes.heber	A héber szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} ószövetségi helyéből).	A héber szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} ószövetségi helyéből).	marad	
+s4.p9.lelet.vegyes.gorog	A görög szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} újszövetségi helyéből).	A görög szavak közül {egy|, | és } jelentése a helyén egyértelmű; {tobb|, | és } helyén a szótár több jelentést enged, ezeknél a vers dönt (ez {n} hely a motívum {ossz} újszövetségi helyéből).	marad	
+s4.p9.lelet.egyik_sem.heber	A héber szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	A héber szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	marad	
+s4.p9.lelet.egyik_sem.gorog	A görög szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	A görög szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	marad	
+s4.p9.kovetkeztetessel	{lelet} **Következtetés:** {kov}.	{lelet} **Következtetés:** {kov}.	marad	
+s4.p9.kov.szinte	a szavak jelentése a motívum helyein szinte mindenütt egyértelmű	a szavak jelentése a motívum helyein szinte mindenütt egyértelmű	marad	
+s4.p9.kov.tobbseg	a szavak jelentése a motívum helyeinek többségén egyértelmű	a szavak jelentése a motívum helyeinek többségén egyértelmű	marad	
+s4.p9.kov.fele	a szavak jelentése a helyek felén-kétharmadán egyértelmű; a többinél a vers dönt	a szavak jelentése a helyek felén-kétharmadán egyértelmű; a többinél a vers dönt	marad	
+s4.p9.kov.keves	a szavak jelentését a motívum helyeinek többségén a vers dönti el	a szavak jelentését a motívum helyeinek többségén a vers dönti el	marad	
+s4.p9.mutato	A vers-szintű jelentést a [{szam}. {cim}](#{horgony}) táblázatának „UBS-jelentés” oszlopa mutatja, a szó teljes versenkénti listáját a szónézet. Forrás: {forras}.	A versenkénti jelentést a [{szam}. {cim}](#{horgony}) táblázatának „UBS-jelentés” oszlopa mutatja; a szó további előfordulásaihoz külön szóismertetés tartozik. Forrás: {forras}.	elfogadva	
+s4.p9.sor.heber	**{szo}** · {strong} · {n} ószövetségi hely: {reszek|, } · [szónézet](/szo/{strong})	**{szo}** · {strong} · {n} ószövetségi hely: {reszek|, } · [szó-lap](/szo/{strong})	elfogadva	hivatkozás neve: szó-lap (D25)
+s4.p9.sor.gorog	**{szo}** · {strong} · {n} újszövetségi hely: {reszek|, } · [szónézet](/szo/{strong})	**{szo}** · {strong} · {n} újszövetségi hely: {reszek|, } · [szó-lap](/szo/{strong})	elfogadva	hivatkozás neve: szó-lap (D25)
+s4.p9.sor.nincs.heber	**{szo}** · {strong} · a motívumnak nincs ószövetségi helye ezzel a szóval.	**{szo}** · {strong} · a motívumnak nincs ószövetségi helye ezzel a szóval.	marad	
+s4.p9.sor.nincs.gorog	**{szo}** · {strong} · a motívumnak nincs újszövetségi helye ezzel a szóval.	**{szo}** · {strong} · a motívumnak nincs újszövetségi helye ezzel a szóval.	marad	
+s4.p9.egy	{n} helyen egy jelentés	{n} helyen egy jelentés	marad	
+s4.p9.tobb	{n} helyen több lehetséges, nem egyértelmű jelentés	{n} helyen több lehetséges, nem egyértelmű jelentés	marad	
+s4.p9.nincs	{n} helyen nincs hozzárendelés	{n} helyen nincs megadva versenkénti jelentés	elfogadva	
+s4.szo.nevelovel.nagy	{alak|A:kiejtes} ({kiejtes})	{alak|A:kiejtes} ({kiejtes})	marad	
+s4.szo.nevelovel.nagy.kiejtes_nelkul	{alak|A}	{alak|A}	marad	
+s4.szo.jelentessel	{szo} ’{jelentes}’	{szo} ’{jelentes}’	marad	
+s4.hely	{hely}	{hely}	marad	
+s4.tovabbiak	…	…	marad	
+s4.mondatok	{mondatok| }	{mondatok| }	marad	
+s4.p7.bevezeto.heber	A görög Biblia a héber szavakat görög szavakkal adja vissza. Ha ez a görög szó ugyanaz, amely az Újszövetségben áll, a két rész szó szerint is összekapcsolódik.	A görög Biblia a héber szavakat görög szavakkal adja vissza. Ha ez a görög szó ugyanaz, amely az Újszövetségben áll, a két rész szó szerint is összekapcsolódik.	marad	
+s4.p7.bevezeto.gorog	Az Újszövetség görög szavai a görög Bibliában héber szavakat fordítanak. Ha a héber szó a motívum saját szava, a két rész szó szerint is összekapcsolódik.	Az Újszövetség görög szavai a görög Bibliában héber szavakat fordítanak. Ha a héber szó a motívum saját szava, a két rész szó szerint is összekapcsolódik.	marad	
+s4.p7.csalad	{szo} a szótár szerint görögül {megfelelo}; ennek szócsaládjából {tagok|, | és } áll az Újszövetségben ({helyek|, }).	{szo} a szótár szerint görögül {megfelelo}; ennek szócsaládjából {tagok|, | és } áll az Újszövetségben ({helyek|, }).	marad	
+s4.p7.pontos.heber	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezekkel a szavakkal beszél ({helyek|, }).	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezekkel a szavakkal beszél ({helyek|, }).	marad	
+s4.p7.pontos.heber.egy	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezzel a szóval beszél ({helyek|, }).	{szavak|, | és } ilyen: a kétnyelvű szótár szerint görögül {megfelelok|, | és }, és az Újszövetség is ezzel a szóval beszél ({helyek|, }).	marad	
+s4.p7.pontos.gorog	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg nekik, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg nekik, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	marad	
+s4.p7.pontos.gorog.egy	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg neki, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	{szavak|, | és } ilyen: a kétnyelvű szótár szerint héberül {megfelelok|, | és } felel meg neki, és a motívum ószövetségi helyein ez a szó áll ({helyek|, }).	marad	
+s4.p7.zaro.tobbi	A többi szónál a szótár nem ad ilyen kapcsolatot.	A többi szónál a szótár nem ad ilyen kapcsolatot.	marad	
+s4.p7.zaro.mind	A motívum szavainál a szótár nem ad ilyen kapcsolatot.	A motívum szavainál a szótár nem ad ilyen kapcsolatot.	marad	
+s4.p7.tabla_cim.gorog	**{strong} — {szo}** · SECE — héber megfelelők ({n}):	**{strong} — {szo}** · A Strong-féle bővített szólista héber megfelelői ({n}):	elfogadva	
+s4.p7.tabla_cim.heber	**{strong} — {szo}** · SECE — görög megfelelők ({n}):	**{strong} — {szo}** · A Strong-féle bővített szólista görög megfelelői ({n}):	elfogadva	
+s4.p7.tabla_cim.gorog.csak_strong	**{strong}** · SECE — héber megfelelők ({n}):	**{strong}** · A Strong-féle bővített szólista héber megfelelői ({n}):	elfogadva	
+s4.p7.tabla_cim.heber.csak_strong	**{strong}** · SECE — görög megfelelők ({n}):	**{strong}** · A Strong-féle bővített szólista görög megfelelői ({n}):	elfogadva	
+s4.p7.nincs_lista.gorog	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs héber megfelelő-lista)*	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs héber megfelelő-lista)*	elvetve	forrásmegjelölés kiesett
+s4.p7.nincs_lista.heber	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs görög megfelelő-lista)*	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs görög megfelelő-lista)*	elvetve	forrásmegjelölés kiesett
+s4.p7.fejlec.szo	Szó	Szó	marad	
+s4.p7.fejlec.kiejtes	Kiejtés	Kiejtés	marad	
+s4.p7.fejlec.strong	Strong	Strong-szám	elfogadva	
+s4.p7.fejlec.jelentes	Rövid jelentés	Rövid jelentés	marad	
+s4.p7.szo.motivum	**{szo}** *(a motívum szava)*	**{szo}** *(a motívum szava)*	marad	
+s4.p7.strongok	{strongok| vagy } *(a SECE csak a szóalakot adja)*	{strongok| vagy } *(a szólista csak a szóalakot közli)*	elfogadva	
+s4.p7.jelentesek	{elemek| / }	{elemek| / }	marad	
+s4.p7.labjegyzet	*A szólista és a sorrend a SECE-é (gyakoriságot nem ad; az ismétlődő szóalak egyszer áll); a Strong-szám a TBESG/TBESH lemmájából vagy a SECE címszavából párosul; a rövid jelentés: héberül {heber}, görögül {gorog}.*	*A szavak és sorrendjük a Strong-féle bővített szólistát követik; a lista nem közöl gyakoriságot, az ismétlődő szóalak csak egyszer szerepel. A számozás a szólista címszavaihoz vagy a rövid szótárak címszavaihoz kapcsolódik. A rövid jelentések forrása: héberül {heber}, görögül {gorog}.*	elfogadva	
+s4.idezett	„{szo}”	„{szo}”	marad	
+s4.idezett.nevelovel	{idezett|a}	{idezett|a}	marad	
+s4.forrassor	*(forrás: {forrasok|; })*	*(forrás: {forrasok|; })*	marad	
+s4.p13.lelet	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni: a legalább {minimum} helyen álló szavaknál a leggyakoribb magyar szó {reszek|; }.	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni: a legalább {minimum} helyen álló szavaknál a leggyakoribb magyar szó {reszek|; }.	marad	
+s4.p13.lelet.nincs	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni; egyik szó sem áll {legfeljebb} helynél többen.	A motívum {n} igehelyén a Károli {m} különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni; egyik szó sem áll {legfeljebb} helynél többen.	marad	
+s4.p13.resz	{szo} {db} helyéből {k} helyen „{magyar}”	{szo} {db} helyéből {k} helyen „{magyar}”	marad	
+s4.p13.tobbi	A többi {k} szó {minimum} helynél kevesebben áll, ezekről nincs következtetés.	A többi {k} szó {minimum} helynél kevesebben áll, így ezek magyar megfelelőiről nem rajzolódik ki általános kép.	elfogadva	
+s4.p13.kov.allando.egy	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ez a szó magyarul is követhető	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ez a szó magyarul is követhető	marad	
+s4.p13.kov.allando.tobb	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ezek a szavak magyarul is követhetők	{szavak|, | és } helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ezek a szavak magyarul is követhetők	marad	
+s4.p13.kov.valtozo.egy	{szavak|, | és } helyein váltakozó szavakkal, ezért ez magyarul nehezen követhető	{szavak|, | és } helyein a Károli különböző magyar szavakkal fordít, ezért az eredeti szó magyarul nehezen követhető	elfogadva	
+s4.p13.kov.valtozo.tobb	{szavak|, | és } helyein váltakozó szavakkal, ezért ezek magyarul nehezen követhetők	{szavak|, | és } helyein a Károli különböző magyar szavakkal fordít, ezért az eredeti szavak magyarul nehezen követhetők	elfogadva	
+s4.p13.kovetkeztetes	**Következtetés:** {reszek|; }.	**Következtetés:** {reszek|; }.	marad	
+s4.p13.zaro	A sorokban a ragozott alakok és az igehelyek állnak.	A következő felsorolás a ragozott alakokat és az igehelyeket mutatja.	elfogadva	
+s4.p13.hatokor	*A motívum igehelyeinek Károli-szóalakjai ({tabla}, a Károli-szó mezője), szócsaládonként: a szótári alak ({alakok}, mai helyesírás), a ragozott maradék a rövidebb szótári alakba olvasztva, névelő nélkül; a szóalakok, és hány igehelyen, melyiken.*	*A motívum igehelyein előforduló Károli-szavak: {tabla}. A mai helyesírás szerinti szótári alakok forrása: {alakok}. A felsorolás a ragozott alakokat és előfordulási helyeiket is megadja.*	elfogadva	
+s4.p13.sor	- **{alak}** ({n}) — {szoalakok|, }: {helyek|, }	- **{alak}** ({n}) — {szoalakok|, }: {helyek|, }	marad	
+s4.p14.nincs_kulcsszo	A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető (a szó helyeinek legalább felében ugyanaz a magyar szó). A motívum egyik szavának sincs ilyen kulcsszava, ezért egyik sem állapítható meg; a vizsgálat eredménye üres.	A motívum egyik eredeti szavát sem fordítja ugyanaz a magyar szó a helyeinek legalább felében. Így nincs olyan állandó magyar kulcsszó, amelynek alapján rejtett vagy hamis párhuzamokat lehetne megkülönböztetni.	elfogadva	
+s4.p14.modszer	A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető: azzal a magyar szóval, amely a szó motívumhelyeinek legalább felében ugyanabban a szótári alakban áll (legalább {minimum} helyen álló szónál). Ilyen kulcsszava a motívum {osszes} szava közül {n}-nak van: {nevek|, | és }. A többi szónál nincs ilyen szótári alak (vagy a szó {minimum} helynél kevesebben áll), ezért azoknál a rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik {szakasz|a}.{pont}-ban állnak.	A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető: azzal a magyar szóval, amely a szó motívumhelyeinek legalább felében ugyanabban a szótári alakban áll (legalább {minimum} helyen álló szónál). Ilyen kulcsszava a motívum {osszes} szava közül {n}-nak van: {nevek|, | és }. A többi szónál nincs ilyen szótári alak (vagy a szó {minimum} helynél kevesebben áll), ezért azoknál a rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik {szakasz|a}.{pont}-ban állnak.	elvetve	paraméter sérült
+s4.p14.kulcs	{szo}: {kulcsszavak|, }	{szo}: {kulcsszavak|, }	marad	
+s4.p14.rejtett.lelet	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja): {n} hely, {peldak|, }.	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja): {n} hely, {peldak|, }.	marad	
+s4.p14.rejtett.pelda	{hely} — „{szo}”	{hely} — „{szo}”	marad	
+s4.p14.rejtett.nincs	**Rejtett párhuzam** nincs: ezeknek a szavaknak minden helyén a kulcsszó áll.	**Rejtett párhuzam** nincs: ezeknek a szavaknak minden helyén a kulcsszó áll.	marad	
+s4.p14.hamis.lelet	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): {n} vers, {mogott|; }.	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): {n} vers, {mogott|; }.	marad	
+s4.p14.hamis.lelet.par_nelkul	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): {n} vers, a párosítás a versek mögötti szót nem adja meg.	**Hamis párhuzam:** {n} versben a magyar kulcsszó áll, de nem a motívum eredeti szavát fordítja; az eredeti megfelelőjük itt nincs megadva.	elfogadva	
+s4.p14.mogott	{idezett|a} mögött leggyakrabban {eredeti} ({db} versben)	{idezett|a} mögött leggyakrabban {eredeti} ({db} versben)	marad	
+s4.p14.hamis.nincs	**Hamis párhuzam** nincs.	**Hamis párhuzam** nincs.	marad	
+s4.p14.kov.megbizhato	**Következtetés:** ezeknél a szavaknál a magyar kulcsszó megbízhatóan jelzi a motívumot.	**Következtetés:** ezeknél a szavaknál a magyar kulcsszó megbízhatóan jelzi a motívumot.	marad	
+s4.p14.kov	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	marad	
+s4.p14.kov.rejtettel	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik, és a motívum {rejtett} helyét nem találja meg; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	**Következtetés:** aki a Károliban {kulcsszavak| vagy } szóra keres, a {talalat} találat {szazalek}%-a nem a motívumhoz tartozik, és a motívum {rejtett} helyét nem találja meg; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.	marad	
+s4.p14.kulcsszavak	*Kulcsszó szavanként: {kulcsok|; } — a szó motívumhelyein a Károli-szóalakok legalább felében álló szótári alak (a Károli–Strong párosításban csak más szóra párosuló magyar szó nélkül).*	*Szavanként jellemző magyar megfelelő: {kulcsok|; }. Ezek a szavak a motívum megfelelő helyeinek legalább felében szerepelnek a Károli-fordításban.*	elfogadva	
+s4.p14.rejtett.cim	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) — {n} hely.	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) — {n} hely.	marad	
+s4.p14.rejtett.sor	- {hely} — „{szo}” (a szó: {eredeti}; a kulcsszó: {kulcsszavak|, })	- {hely} — „{szo}” (az eredeti szó: {eredeti}; a jellemző magyar megfelelő: {kulcsszavak|, })	elfogadva	
+s4.p14.hamis.cim	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): a motívumon kívüli Károli-versek, amelyekben valamely kulcsszó áll, a hozzá tartozó motívumszó pedig nem — {n} vers, könyvenként. Ha a versben a motívum egy másik szava áll, a hely után zárójelben.	**Hamis párhuzam:** {n} olyan Károli-vers következik könyvenként, amelyben szerepel a jellemző magyar megfelelő, de a hozzá tartozó eredeti szó nem. Ha a versben a motívum másik szava is áll, az a hely után zárójelben olvasható.	elfogadva	
+s4.p14.lista_cim	A {n} vers	A {n} vers	marad	
+s4.p14.konyv_sor	- {konyv} {versek|, } — {db} vers	- {konyv} {versek|, } — {db} vers	marad	
+s4.p14.vers	{vers}	{vers}	marad	
+s4.p14.vers.szoval	{vers} (a versben: {szavak|, })	{vers} (a versben: {szavak|, })	marad	
+s4.p12.bevezeto	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását.	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását.	marad	
+s4.p12.bevezeto.tagabb	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását; a tágabb, általános témák ({tagabb}) szándékosan kimaradtak.	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: {n} téma (például: {pelda}). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását; a tágabb, általános témák ({tagabb}) szándékosan kimaradtak.	marad	
+s4.p12.hatokor	*Nave tematikus indexe (Nave's Topical Bible, 1897, közkincs). Szóba jöhet az a téma, amely legalább {minimum} motívumverset érint, a motívumversek aránya a téma összes verséhez legalább {szazalek}%, és nem a tágabb kör felé mutat ({tiltott} tiltott téma); a {jelolt} szóba jöhető témából a motívumhoz kiválasztott {n} téma áll itt — a döntés és a kimaradt témák indoka: {dontesek}.*	*Nave bibliai tárgymutatójából (1897) {n} téma szerepel itt a {jelolt} vizsgált téma közül. Mindegyik legalább {minimum} motívumverset érint, és a hozzá tartozó versek legalább {szazalek}%-a a motívumhoz kapcsolódik. A tágabb témák közül {tiltott} nem szerepel; a témaválasztásról és a kimaradt témákról további tájékoztatást ad {dontesek}.*	elfogadva	
+s4.p12.tema	- **{nev}** — {mv} motívumvers / {tv} témavers ({szazalek}%): {versek|, }	- **{nev}** — a motívum {mv} verse a téma {tv} verse közül ({szazalek}%): {versek|, }	elfogadva	
+s4.p12.altetel	  - {nev}: {versek|, }	  - {nev}: {versek|, }	marad	
+s4.p12.nev	<span title="{angol}">{magyar}</span>	<span title="{angol}">{magyar}</span>	marad	
+s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	marad	
+s4.p8.gorog.nincs	*A klasszikus görög nagyszótár (LSJ) a motívum szavaihoz és rokon szavaikhoz nem ad adatot.*	*Ez a szócikk nem közöl adatot a motívum szavairól és rokon szavaikról a klasszikus görög nagyszótárból (LSJ).*	elfogadva	
+s4.p8.gorog.rokon	*A klasszikus görög nagyszótár (LSJ) a motívum szavaihoz nem ad adatot; rokon szavaik közül ezekhez ad szócikket: {rokon|, }.*	*Ez a szócikk a motívum szavaihoz nem közöl adatot a klasszikus görög nagyszótárból (LSJ); rokon szavaik közül ezekről közöl szótári adatot: {rokon|, }.*	elfogadva	
+s4.p8.gorog.csonk	{szo} LSJ-szócikke csak az alapigére utal: {alap}.	{szo} esetében az LSJ-szótár csak az alapigére utal: {alap}.	elfogadva	
+s4.p8.gorog.csonk.rokon	Az alapige LSJ-szócikke a rokon szavaknál áll.	Az alapige LSJ-szócikke a rokon szavaknál áll.	marad	
+s4.p8.gorog.csonk.nincs	Az alapige LSJ-szócikke a lexikon adatai között nem áll.	Az alapige LSJ-szócikkét ez a szócikk nem közli.	elfogadva	
+s4.p8.gorog.csonkok	*{csonkok| } {zaro}*	*{csonkok| } {zaro}*	marad	
+s4.p8.heber.bevezeto	A szó eredete és nyelvi háttere.	A szó eredete és nyelvi háttere.	marad	
+s4.p8.heber.sor	**{szo}** · {reszek| · }	**{szo}** · {reszek| · }	marad	
+s4.p8.heber.sor.ures	**{szo}** · —	**{szo}** · —	marad	
+s4.p8.heber.alap	alapjelentés: {alap}	alapjelentés: {alap}	marad	
+s4.p8.heber.alap.rovid	alapjelentés: {jelentes} · forrás: a STEPBible rövid szótára	alapjelentés: {jelentes} · forrás: a STEPBible rövid szótára	marad	
+s4.p8.heber.gyok	gyök (√): {gyok}	gyök (√): {gyok}	marad	
+s4.p8.heber.nincs_fej	**{szo}** · a BDB-szócikk feje magyarul nem áll rendelkezésre; a szócikk a {szakasz}.{pont} pontban áll.	**{szo}** · A BDB-szócikk nyelvi bevezetője itt nem olvasható magyarul; a teljes szócikk a {szakasz}.{pont} pontban található.	elfogadva	
+s4.p8.heber.teljes_fej	A szavak teljes BDB-szócikkfeje (a nyelvtani alakokkal) a {szakasz}.{pont} pontban áll.	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a {szakasz}.{pont} pontban áll.	elfogadva	
+cim.s4.p8.rokon	Háttér: rokon nyelvek (BDB)	Háttér: rokon nyelvek a BDB-szótárban	elfogadva	
+s4.p8.rokon.bevezeto	A lánc héber szavainak rokon nyelvi alakjai a BDB-szótár szerint (akkád/asszír, arab, etióp, szír, arámi, óarámi, Tell el-Amarna, sabeus), kiejtéssel és magyar jelentéssel. A rokon nyelv a szó eredetéről szól, nem a motívum funkciójáról.	A héber szavak rokon nyelvi alakjai a BDB-szótár szerint, kiejtéssel és magyar jelentéssel. A rokon nyelvi adatok a szavak eredetét világítják meg, nem a motívumban betöltött szerepüket.	elfogadva	
+s4.p8.rokon.fejlec.szo	Szó	Szó	marad	
+s4.p8.rokon.fejlec.nyelv	Rokon nyelv · szó (kiejtés)	Rokon nyelv · szó (kiejtés)	marad	
+s4.p8.rokon.fejlec.jelentes	Jelentés	Jelentés	marad	
+s4.p8.rokon.fejlec.megj	Megjegyzés	Megjegyzés	marad	
+s4.p8.rokon.cim	{szo} — {jelentes}	{szo} — {jelentes}	marad	
+s4.p8.rokon.to.cim	↳ tő: {to}	↳ szótő: {to}	elfogadva	
+s4.p8.rokon.nyelv	{nyelv} {alakok| · }	{nyelv} {alakok| · }	marad	
+s4.p8.rokon.alak	{alak} ({kiejtes})	{alak} ({kiejtes})	marad	
+s4.p8.rokon.jelentesek	{jelentesek|; }	{jelentesek|; }	marad	
+s4.p8.rokon.megj.iras	A BDB az alakot írás nélkül adja	A BDB az alakot írás nélkül adja	marad	
+s4.p8.rokon.megj.romlott	A BDB szövegében az alak romlottan áll	A BDB szövegében az alak romlottan áll	marad	
+s4.p8.rokon.megj.biz	BDB szerint bizonytalan vagy ritka	BDB szerint bizonytalan vagy ritka	marad	
+s4.p8.rokon.megj.iras_biz	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka	marad	
+s4.p8.rokon.megj.biz_romlott	A BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	A BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	marad	
+s4.p8.rokon.megj.iras_romlott	A BDB az alakot írás nélkül adja; a BDB szövegében az alak romlottan áll	A BDB az alakot írás nélkül adja; a BDB szövegében az alak romlottan áll	marad	
+s4.p8.rokon.megj.iras_biz_romlott	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	A BDB az alakot írás nélkül adja; a BDB szerint bizonytalan vagy ritka; a BDB szövegében az alak romlottan áll	marad	
+s4.p8.rokon.nincs_sor	Nincs rokon nyelvi alak a BDB szócikkében	A BDB idézett szócikkében nem szerepel rokon nyelvi alak.	elfogadva	
+s4.p8.rokon.nincs_sor.to	Nincs rokon nyelvi alak a BDB szócikkében; az igei tő, a {to} szócikke ad rokon alakokat, ezek a táblában nem szerepelnek	A BDB idézett szócikkében nem szerepel rokon nyelvi alak; a {to} ige szócikkében szereplő rokon alakokat ez a felsorolás nem tartalmazza.	elfogadva	
+s4.p8.rokon.nincs_kinyeres	A rokon nyelvi adat kinyerése még nem történt meg	Ez a szócikk még nem közöl rokon nyelvi adatot.	elfogadva	
+s4.p8.rokon.nem_azonositott	A rokon írások lekérdezése a BDB-szócikket nem azonosította; a helyi BDB-szövegben rokon nyelvi alak nem áll	Ez a szócikk nem közöl azonosítható BDB-adatot a szó rokon nyelvi alakjairól.	elfogadva	
+s4.p8.rokon.nem_talalhato	Nem azonosítható: a BDB-szócikk nem található	Ez a szócikk nem közöl azonosítható BDB-szócikket ehhez a szóhoz.	elfogadva	
+s4.p8.rokon.nincs_adat	BDB-szócikkben nincs rokon nyelvi adat	A BDB itt idézett szócikkében nem szerepel rokon nyelvi adat.	elfogadva	
+s4.p8.rokon.fonev_nincs	A főnév szócikkében nincs rokon nyelvi adat	A főnév itt idézett szócikkében nem szerepel rokon nyelvi adat.	elfogadva	
+s4.p8.rokon.to_szerint	{elo}; a tő, a {to} ige szócikke szerint:	{elo}; a {to} ige szócikke szerint:	elfogadva	
+s4.p2.bevezeto.heber	A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	marad	
+s4.p2.bevezeto.dolt.heber	*Szavanként előbb a jelentések rendje áll a BDB szerint, rövid magyar meghatározással, és az, hogy a motívum helyein melyik jelentésben áll a szó (a jelentések rendjében félkövérrel); ahol a szótár a helyet nem idézi, ott jelentéspont sincs. Alatta, összecsukva, a szótári apparátus: a teljes BDB-szócikk magyarul, a rövidítésekkel, az alakok jegyzékével és az igehelyekkel. A szócikkben kiemelve áll minden vers, amely a motívum helye, bármelyik szón áll a motívum sora; az egérmutató alatt a teljes igehellyel. A szótári rész a szóról szól; a hely funkcióját a motívumban a 2. szakasz táblázata adja.*	*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a nyelvtani alakokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	elfogadva	
+s4.p2.cim.heber	{strong} — {szo} · BDB	{strong} — {szo} · BDB-szótár	elfogadva	
+s4.p2.rend.heber	**A jelentések rendje a BDB szerint**	**A jelentések rendje a BDB szerint**	marad	
+s4.p2.olv.szocikk	- *{nev}*	- *{nev}*	marad	
+s4.p2.szocikk.tovabbi	további szócikk	további szócikk	marad	
+s4.p2.szocikk.arami	{nev} (arámi)	{nev} (arámi)	marad	
+s4.p2.olv.tagolatlan.felkover	- **A szócikk egésze** (nincs számozott jelentése) — {glossza}	- **A szócikk egésze** (nincs számozott jelentése) — {glossza}	marad	
+s4.p2.olv.tagolatlan.felkover.ures	- **A szócikk egésze** (nincs számozott jelentése)	- **A szócikk egésze** (nincs számozott jelentése)	marad	
+s4.p2.olv.tagolatlan.sima	- A szócikk egésze (nincs számozott jelentése) — {glossza}	- A szócikk egésze (nincs számozott jelentése) — {glossza}	marad	
+s4.p2.olv.tagolatlan.sima.ures	- A szócikk egésze (nincs számozott jelentése)	- A szócikk egésze (nincs számozott jelentése)	marad	
+s4.p2.olv.jel.felkover	**{jel}**	**{jel}**	marad	
+s4.p2.olv.jel.szam	{jel}\.	{jel}\.	marad	
+s4.p2.olv.sor.gondolatjel	- {jel} — {glossza}	- {jel} — {glossza}	marad	
+s4.p2.olv.sor.szokoz	- {jel} {glossza}	- {jel} {glossza}	marad	
+s4.p2.olv.sor.csak_alak	- {jel} — a szótár csak alakot közöl ({n} hely)	- {jel} — a szótár csak alakot közöl ({n} hely)	marad	
+s4.p2.olv.sor.csak_alak.ures	- {jel} — a szótár csak alakot közöl	- {jel} — a szótár csak alakot közöl	marad	
+s4.p2.olv.sor.kulon	- {jel} *(külön meghatározás nélkül)*	- {jel} *(külön meghatározás nélkül)*	marad	
+s4.p2.helyein	**A motívum helyein:** {csoportok| · }.	**A motívum helyein:** {csoportok| · }.	marad	
+s4.p2.helyein.ures	**A motívum helyein:** a szótár egyiket sem idézi.	**A motívum helyein:** a szótár egyiket sem idézi.	marad	
+s4.p2.helyein.csoport	{versek} → {nevek|; }	{versek} → {nevek|; }	marad	
+s4.p2.helyein.nem_idezi	 A szótár ezt a helyet nem idézi: {versek}.	 A szótár ezt a helyet nem idézi: {versek}.	marad	
+s4.p2.helyein.tartomany	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	marad	
+s4.p2.helyein.pont_nelkul	 A szótár idézi, de a jelentéspont nem azonosítható: {versek}.	 A szótár idézi, de a jelentéspont nem azonosítható: {versek}.	marad	
+s4.p2.vers	{vers}	{vers}	marad	
+s4.p2.vers.resz	{vers}	{vers}	marad	
+s4.p2.pont.gondolatjel	{jel} — {glossza}	{jel} — {glossza}	marad	
+s4.p2.pont.szokoz	{jel} {glossza}	{jel} {glossza}	marad	
+s4.p2.pont.jel	{jel}	{jel}	marad	
+s4.p2.pont.szocikkel	{szocikk}, {pont}	{szocikk}, {pont}	marad	
+s4.p2.pont.tagolatlan	a szócikk egésze — {glossza}	a szócikk egésze — {glossza}	marad	
+s4.p2.pont.tagolatlan.ures	a szócikk egésze	a szócikk egésze	marad	
+s4.p2.pont.csak_alakkent	a szótár csak alakként idézi	a szótár csak alakként idézi	marad	
+s4.p2.pont.bizonytalan	{pont} *(vonatkozhat; a hivatkozás bizonytalan: {okok|; })*	{pont} *(lehetséges jelentés; a hivatkozás bizonytalan: {okok|; })*	elfogadva	
+s4.p2.app.cim	Szótári apparátus	A teljes szótári szócikk	elfogadva	
+s4.p2.app.fejcim.eleje	**BDB {szam}. szócikk · 	**A BDB-szótár {szam}. szócikke · 	elfogadva	
+s4.p2.app.fejcim.vege	** *(a {strong} {i}. BDB-szócikke a {n}-ből)*	** *({strong}: {i}. szócikk a {n} közül)*	elfogadva	
+s4.p2.app.fejcim.arami.eleje	**BDB {szam}. szócikk · 	**A BDB-szótár {szam}. szócikke · 	elfogadva	
+s4.p2.app.fejcim.arami.vege	 · arámi** *(a {strong} {i}. BDB-szócikke a {n}-ből)*	 · arámi** *({strong}: {i}. szócikk a {n} közül)*	elfogadva	
+s4.p2.app.fejcim.ures	**BDB {szam}. szócikk** *(a {strong} {i}. BDB-szócikke a {n}-ből)*	**A BDB-szótár {szam}. szócikke** *({strong}: {i}. szócikk a {n} közül)*	elfogadva	
+s4.p2.app.fejcim.ures.arami	**BDB {szam}. szócikk · arámi** *(a {strong} {i}. BDB-szócikke a {n}-ből)*	**A BDB-szótár {szam}. arámi szócikke** *({strong}: {i}. szócikk a {n} közül)*	elfogadva	
+s4.p2.app.fej.eleje	**A szócikk feje (nyelvi háttér).** 	**A szócikk nyelvi bevezetője.** 	elfogadva	
+s4.p2.app.szakasz.cimke	- **{jel} — {cimke}**	- **{jel} — {cimke}**	marad	
+s4.p2.app.szakasz	- **{jel}**	- **{jel}**	marad	
+s4.p2.app.idezet.eleje	  > 	  > 	marad	
+s4.p2.app.hiv	{n} hivatkozás	{n} hivatkozás	marad	
+s4.p2.app.hiv.nincs	hivatkozás nélkül	hivatkozás nélkül	marad	
+s4.p2.app.summary.egy	{jel} — {glossza} ({hiv})	{jel} — {glossza} ({hiv})	marad	
+s4.p2.app.summary.egy.ures	{jel} ({hiv})	{jel} ({hiv})	marad	
+s4.p2.app.summary.tobb	{elso} – {utolso} ({n} szakasz): {glosszak| · }	{elso} – {utolso} ({n} szakasz): {glosszak| · }	marad	
+s4.p2.app.summary.tobb.tovabb	{elso} – {utolso} ({n} szakasz): {glosszak| · } …	{elso} – {utolso} ({n} szakasz): {glosszak| · } …	marad	
+s4.p2.app.summary.tobb.ures	{elso} – {utolso} ({n} szakasz)	{elso} – {utolso} ({n} szakasz)	marad	
+s4.p2.app.vazlat.eleje	- {jel} — 	- {jel} — 	marad	
+s4.p2.app.megjegyzes	*ⓘ Megjegyzés: {reszek| · }.*	*ⓘ Megjegyzés: {reszek| · }.*	marad	
+s4.p2.app.tartomany	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a tartomány nincs kibontva (szerkesztői döntés, 2026-10-28 (A)), ezért a hely nem BDB-példa	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a tartomány nincs kibontva (szerkesztői döntés, 2026-10-28 (A)), ezért a hely nem BDB-példa	elvetve	a szerkesztői jelölés kiesett
+s4.p2.app.teljes.heber	*A teljes szócikk: [szónézet](/szo/{strong}) · forrás: a BDB-szótár*	*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/{strong}) · forrás: a BDB-szótár*	elfogadva	hivatkozás neve: szó-lap (D25)
+s4.p2.jel.mark	<mark class="motivumhely" title="a motívum helye: {vers}">	<mark class="motivumhely" title="a motívum helye: {vers}">	marad	
+s4.p2.jel.mark.zar	</mark>	</mark>	marad	
+s4.p2.jel.abbr.cimszo	<abbr class="rovidites" title="a címszó: {szo}">	<abbr class="rovidites" title="a címszó: {szo}">	marad	
+s4.p2.jel.abbr.jahve_cimszo	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr; vagy a címszó: {szo}">	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr; vagy a címszó: {szo}">	marad	
+s4.p2.jel.abbr.jahve	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr">	<abbr class="rovidites" title="יְהוָה (Jahve), az Úr">	marad	
+s4.p2.jel.abbr.altalanos	<abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">	<abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">	marad	
+s4.p2.jel.abbr.zar	</abbr>	</abbr>	marad	
+s4.p2.jel.karoli.konyv	{konyv} {fej}:{vers} (héber számozás: {efej}:{evers})	{konyv} {fej}:{vers} (héber számozás: {efej}:{evers})	marad	
+s4.p2.jel.karoli.fejezet	{fej}:{vers} (héber számozás: {efej}:{evers})	{fej}:{vers} (héber számozás: {efej}:{evers})	marad	
+s4.p2.jel.karoli.vers	{vers} (héber számozás: {efej}:{evers})	{vers} (héber számozás: {efej}:{evers})	marad	
+s4.p2.jel.nincs_karoli	 *(a Károliban nincs ilyen vers: a szótár hivatkozása)*	 *(a Károli-fordításban nincs ilyen vers; a hivatkozás a szótárból származik)*	elfogadva	
+s4.p2.jel.kiejtes	 ({kiejtes})	 ({kiejtes})	marad	
+s4.p2.jel.csonk	 …	 …	marad	
+s4.p2.jel.csonk.tapadt	…	…	marad	
+s4.p2.jel.felulvizsgalat	 *(a fordítás felülvizsgálat alatt)*	 *(a magyar fordítás ellenőrzésre szorul)*	elfogadva	
+s4.p2.glossza.kihagyas	{elotte} {utana}	{elotte} {utana}	marad	
+s4.p2.glossza.csonk	{glossza}…	{glossza}…	marad	
+s4.p2.szocikk.1	első szócikk	első szócikk	marad	
+s4.p2.szocikk.2	második szócikk	második szócikk	marad	
+s4.p2.szocikk.3	harmadik szócikk	harmadik szócikk	marad	
+s4.p2.szocikk.4	negyedik szócikk	negyedik szócikk	marad	
+s4.p2.szocikk.5	ötödik szócikk	ötödik szócikk	marad	
+s4.p2.szocikk.6	hatodik szócikk	hatodik szócikk	marad	
+s4.p2.bizonytalan.sigla_kozel	a hely mellett kommentár-jel áll	a hely mellett kommentárra utaló jel áll	elfogadva	
+s4.p2.bizonytalan.tobbertelmu	a könyvnév rövidítése többértelmű	a könyvnév rövidítése többértelmű	marad	
+s4.p2.bizonytalan.ismeretlen_alak	a könyvnév alakja ismeretlen	a könyvnév alakja ismeretlen	marad	
+s4.p2.bizonytalan.nincs_elozmeny	a könyv nem állapítható meg	a könyv nem állapítható meg	marad	
+s4.p2.bizonytalan.orokles_hibas	az örökölt könyvben nincs ilyen fejezet	a feltételezett könyvben nincs ilyen fejezet	elfogadva	
+s4.p2.bizonytalan.forras_hiba	a BDB nyomtatott igehelye hibás	a BDB nyomtatott igehelye hibás	marad	
+s4.p2.bizonytalan.atkulcsolt_bizonytalan	a héber és a Károli-versszámozás megfeleltetése bizonytalan	a héber és a Károli-versszámozás megfeleltetése bizonytalan	marad	
+s4.p2.bizonytalan.ketes_pont	a jelentéspont gépi hozzárendelése kétes	a vershez tartozó szótári jelentés bizonytalan	elfogadva	
+s4.p2.bevezeto.gorog	A szó jelentéseinek teljes rendje a fő szótárban (Thayer). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	A szó jelentéseinek teljes rendje a fő szótárban (Thayer). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	marad	
+s4.p2.bevezeto.dolt.gorog	*Szavanként előbb a jelentések rendje áll a Thayer szerint, rövid magyar meghatározással, és az, hogy a motívum helyein melyik jelentésben áll a szó (a jelentések rendjében félkövérrel); ahol a szótár a helyet nem idézi, ott jelentéspont sincs. Alatta, összecsukva, a szótári apparátus: a teljes Thayer-szócikk magyarul, a görög alakok jegyzékével, a klasszikus párhuzamokkal és az igehelyekkel. A szócikkben kiemelve áll minden vers, amely a motívum helye, bármelyik szón áll a motívum sora; az egérmutató alatt a teljes igehellyel. A szótári rész a szóról szól; a hely funkcióját a motívumban a 2. szakasz táblázata adja.*	*A Thayer-szótár szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a görög alakokkal, a klasszikus párhuzamokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	elfogadva	
+s4.p2.cim.gorog	{strong} — {szo} · Thayer	{strong} — {szo} · Thayer-szótár	elfogadva	
+s4.p2.rend.gorog	**A jelentések rendje a Thayer szerint**	**A jelentések rendje a Thayer szerint**	marad	
+s4.p2.olv.fej_eleje.felkover	- **A szócikk eleje** — {glossza}	- **A szócikk eleje** — {glossza}	marad	
+s4.p2.olv.fej_eleje.sima	- A szócikk eleje — {glossza}	- A szócikk eleje — {glossza}	marad	
+s4.p2.olv.sor.csak_parhuzam	- {jel} — a szótár csak párhuzamot közöl	- {jel} — a szótár csak párhuzamot közöl	marad	
+s4.p2.olv.sor.forditasra_var	- {jel} — *(fordításra vár)*	- {jel} — *(magyar fordítás nélkül)*	elfogadva	
+s4.p2.pont.fej_eleje	a szócikk eleje — {glossza}	a szócikk eleje — {glossza}	marad	
+s4.p2.app.thayer_forras	*A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítástáblája; szerkesztői döntés).*	*A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítástáblája; szerkesztői döntés).*	elvetve	a szerkesztői jelölés kiesett
+s4.p2.app.teljes.gorog	*A teljes szócikk: [szónézet](/szo/{strong}) · forrás: a Thayer-szótár*	*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/{strong}) · forrás: a Thayer-szótár*	elfogadva	hivatkozás neve: szó-lap (D25)
+s4.p2.ubs	**UBS-domének (Louw–Nida):** {elemek| · }	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	elfogadva	
+s4.p2.ubs.nincs	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	elvetve	forrásmegjelölés kiesett
+s4.p2.ubs.elem	{kod} {glossza}	{kod} {glossza}	marad	
+cim.lxx	LXX-fordítói döntések	A görög Ószövetség fordításának szóválasztásai	elfogadva	
+szamnev.1	egy	egy	marad	
+szamnev.2	két	két	marad	
+szamnev.3	három	három	marad	
+szamnev.4	négy	négy	marad	
+szamnev.5	öt	öt	marad	
+szamnev.6	hat	hat	marad	
+szamnev.7	hét	hét	marad	
+szamnev.8	nyolc	nyolc	marad	
+szamnev.9	kilenc	kilenc	marad	
+szamnev.10	tíz	tíz	marad	
+s5.hid	{mondatok| }	{mondatok| }	marad	
+s5.hid.n	A motívum ószövetségi helyei {n} versre terjednek.	A motívum ószövetségi helyei {n} versre terjednek.	marad	
+s5.hid.par	A görög Ószövetség és az Újszövetség közti szóhíd {szamnev} szón át vezet, {nevek|, | és } szaván: ezek {n} megállapított versében a görög fordítás {reszek|, }.	A görög Ószövetség és az Újszövetség szavai {szamnev} szón keresztül kapcsolódnak össze: {nevek|, | és }. Ezek {n} ószövetségi versében a görög fordítás {reszek|, }.	elfogadva	
+s5.hid.par.ures	A görög Ószövetség és az Újszövetség közti szóhíd {szamnev} szón át vezet, {nevek|, | és } szaván: ezek {n} megállapított versében a görög fordítás egyikben sem áll.	A görög Ószövetség és az Újszövetség lehetséges közös szavai: {nevek|, | és } ({szamnev} szó). A vizsgált {n} ószövetségi vers görög fordításában egyik sem szerepel.	elfogadva	
+s5.hid.egyezo	{n} versben ugyanazt a szót használja, mint az Újszövetség	{n} versben ugyanazt a szót használja, mint az Újszövetség	marad	
+s5.hid.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagját	{n} versben ugyanannak a szócsaládnak egy másik tagját	marad	
+s5.hid.eltero	{n} versben mást	{n} versben mást	marad	
+s5.hid.nincs_par.tobbi	A többi szónak a motívumban nincs újszövetségi párja ({n} vers), ott egyezés nem várható.	A többi szóhoz a motívum újszövetségi helyein nem társul azonos szó ({n} vers).	elfogadva	
+s5.hid.nincs_par.mind	A motívum héber szavainak a motívumban nincs újszövetségi párja ({n} vers), ezért egyezés nem várható.	A motívum héber szavaihoz az újszövetségi helyein nem társul azonos szó ({n} vers).	elfogadva	
+s5.hid.tobbi	{elemek|, | és }.	{elemek|, | és }.	marad	
+s5.hid.fuggoben	{n} versben a megfelelő nincs megállapítva	{n} vers görög megfelelőjét ez a szócikk nem állapítja meg.	elfogadva	
+s5.hid.szamozas	{n} versben a versszámozás eltérése miatt nincs párosítva	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	elfogadva	
+s5.hid.minusz	{n} versben a szó a görögből hiányzik	{n} versben a szónak nincs görög megfelelője.	elfogadva	
+s5.hid.kov	**Következtetés:** a nyelvi híd {szamnev} szón át vezet, és ott {jelzo}: szócsalád szerint {a}/{b} vers.	**Következtetés:** a Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál {jelzo}: az egyező szócsalád {a}/{b} versben szerepel.	elfogadva	
+s5.jelzo.eros	erős	erős	marad	
+s5.jelzo.reszleges	részleges	részleges	marad	
+s5.jelzo.gyenge	gyenge	gyenge	marad	
+s5.bevezeto	*A táblázat a motívum ószövetségi helyeit veti össze a görög fordítással (Septuaginta), versenként.*	*A motívum ószövetségi helyei mellett versenként a görög fordításuk, a Septuaginta szavai állnak.*	elfogadva	
+s5.fejlec.vers	Igehely (Károli)	Igehely (Károli)	marad	
+s5.fejlec.lxx	LXX-igehely	Septuaginta-igehely	elfogadva	
+s5.fejlec.heber	Héber kulcsszó	Héber kulcsszó	marad	
+s5.fejlec.gorog	Görög megfelelő	Görög megfelelő	marad	
+s5.fejlec.itelet	Egyezés	Egyezés	marad	
+s5.lxx	{konyv} {fej}:{vers}	{konyv} {fej}:{vers}	marad	
+s5.lxx.elter	{konyv}(LXX) {fej}:{vers}	{konyv} (Septuaginta) {fej}:{vers}	elfogadva	
+s5.strong	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	marad	
+s5.strong.glossza_nelkul	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	[{kiejtes}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	marad	
+s5.gorog.szoveg	{alak} ({lemma}, {hiv})	{alak} ({lemma}, {hiv})	marad	
+s5.gorog.szoveg.potlas	{alak} ({potlas}) ({lemma}, {hiv})	{alak} ({potlas}; {lemma}; {hiv})	elfogadva	
+s5.gorog.dontes	{lemma} ({hiv})	{lemma} ({hiv})	marad	
+s5.gorog.tarsitas	{lemma} ({kiejtes}) *(társítás)*	{lemma} ({kiejtes}) *(a versben szereplő görög szó)*	elfogadva	
+s5.gorog.minusz	nincs megfelelő a görögben (LXX-minusz)	nincs megfelelő szó a görög fordításban	elfogadva	
+s5.itelet.egyezo	egyező	egyező	marad	
+s5.itelet.szocsalad	ugyanaz a szócsalád	ugyanaz a szócsalád	marad	
+s5.itelet.eltero	eltérő	eltérő	marad	
+s5.itelet.nincs_par	nincs újszövetségi pár	nincs újszövetségi pár	marad	
+s5.itelet.minusz	LXX-minusz	nincs megfelelő szó a görög fordításban	elfogadva	
+s5.itelet.fuggoben	Megfelelő nincs megállapítva	A megfelelő nincs megállapítva.	elfogadva	
+s5.itelet.szamozas	versszámozás miatt nem párosítva	A versszámozás eltérése miatt nincs párosítva.	elfogadva	
+s5.magyarazat	*A görög megfelelő a Septuaginta szövegéből áll; ahol a versben nem a motívum görög szava áll, a megfelelőt a fordítói döntések táblája adja, a „(társítás)” jelű sorokban pedig a vers ellenőrzött szótársítása (a {szakasz}. szakasz ószövetségi táblázatával azonos).*	*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a versben, a fordítás szóválasztása látható; a külön jelölt sorok a versben együtt szereplő szavakat mutatják, akárcsak {szakasz}. szakasz ószövetségi összevetése.*	elfogadva	
+s5.osszesites	*Összesítés: egyező={egyezo}, ugyanaz a szócsalád={szocsalad}, eltérő={eltero}, nincs újszövetségi pár={nincs_par}, LXX-minusz={minusz}, a megfelelő nincs megállapítva={fuggoben}, versszámozás miatt nem párosítva={szamozas}.*	*Összesen: {egyezo} egyező, {szocsalad} azonos szócsaládba tartozó, {eltero} eltérő, {nincs_par} újszövetségi pár nélküli és {minusz} görög megfelelő nélküli eset; {fuggoben} esetben a megfelelő nincs megállapítva, {szamozas} esetben a versszámozás miatt nincs párosítás.*	elfogadva	
+s5.vers	{vers}	{vers}	marad	
+szam	{n}	{n}	marad	
+s4.p6.rovid	A görög Ószövetség és az Újszövetség közti szóhíd {szamnev} szón át vezet ({nevek|, | és } szaván), és ott {jelzo}: szócsalád szerint {a}/{b} vers; a versenkénti összevetés: [{cim}](#{horgony}).	A Septuaginta és az Újszövetség szóhasználatának kapcsolata {szamnev} szónál ({nevek|, | és }) {jelzo}: az egyező szócsalád {a}/{b} versben szerepel. Versenkénti összevetés: [{cim}](#{horgony}).	elfogadva	
+s4.p6.rovid.ures	Az ószövetségi helyek görög fordításának versenkénti összevetése: [{cim}](#{horgony}).	Az ószövetségi helyek görög fordításának versenkénti összevetése: [{cim}](#{horgony}).	marad	
+s4.p6.gorog	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	marad	
+s4.p6.gorog.csalad_nelkul	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is.	A motívum görög szavai ({szavak|, | és }) az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is.	marad	
+s4.p6.szo.nincs_par	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható. A görög fordításban {reszek|; }.	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható. A görög fordításban {reszek|; }.	marad	
+s4.p6.szo.nincs_par.ures	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható. A görög fordításban egyikről sincs adat.	{nev} a motívum {n} ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja. Ezek görög fordítását ez a szócikk nem ismerteti.	elfogadva	
+s4.p6.szo	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	marad	
+s4.p6.szo.ures	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban egyikről sincs adat.	{nev} a motívum {n} ószövetségi versében áll; ezek görög fordítását ez a szócikk nem ismerteti.	elfogadva	
+s4.p6.szo.kovetkeztetes	{lelet} **Következtetés:** ennél a szónál a görög Ószövetség az újszövetségi szót vagy annak szócsaládját használja ({a}/{n} vers).	{lelet} **Következtetés:** ennél a szónál a Septuaginta az újszövetségi szót vagy annak szócsaládját használja ({a}/{n} vers).	elfogadva	
+s4.p6.resz.mas	{n} versben más görög szó áll	{n} versben más görög szó áll	marad	
+s4.p6.resz.egyezo	{n} versben ugyanaz a görög szó áll, mint az Újszövetségben	{n} versben ugyanaz a görög szó áll, mint az Újszövetségben	marad	
+s4.p6.resz.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagja áll	{n} versben ugyanannak a szócsaládnak egy másik tagja áll	marad	
+s4.p6.resz.minusz	{n} versben a szó a görögből hiányzik	{n} versben a szónak nincs görög megfelelője	elfogadva	
+s4.p6.resz.fuggoben	{n} versben a megfelelő nincs megállapítva	{n} vers görög megfelelője nincs megállapítva	elfogadva	
+s4.p6.resz.szamozas	{n} versben a versszámozás eltérése miatt nincs párosítva	{n} vers nincs párosítva a versszámozás eltérése miatt	elfogadva	
+s4.p6.tars.bevezeto	*Mely görög szavak állnak a héber szóval ugyanabban a versben a legerősebb társulással, a szavak gyakoriságához mérve (ugyanaz a mérce, mint az Áttekintés LXX-megfelelőjéé; a szó minden ószövetségi versében, a nyelvtani szavak nélkül); ez nem a fordító szavankénti döntése:*	*Mely görög szavak szerepelnek leggyakrabban ugyanabban a versben a héber szóval, a szavak általános gyakoriságához mérve? Az együtt szereplés nem jelenti feltétlenül, hogy a görög szó éppen a héber szó fordítása.*	elfogadva	
+s4.p6.tars	**{szo}** — {n} vers a Septuagintában (ebből {p} vers görög tartalmi szóval); a legerősebben társuló görög szavak: {tarsak|; } · {strong}	**{szo}** ({strong}): a Septuaginta {n} versében szerepel; ezek közül {p} versben található számításba vett görög szó. A legerősebben társuló szavak: {tarsak|; }.	elfogadva	
+s4.p6.tars.ures	**{szo}** — {n} vers a Septuagintában (ebből {p} vers görög tartalmi szóval); a legerősebben társuló görög szavak: — · {strong}	**{szo}** ({strong}): a Septuaginta {n} versében szerepel; ezek közül {p} versben található számításba vett görög szó. Társuló görög szót ez a szócikk nem nevez meg.	elfogadva	
+s4.p6.tars.nincs	**{szo}** — *a forrás nem tárgyalja* *(LXX versszintű párok)* · {strong}	**{szo}** — *a forrás nem tárgyalja* *(LXX versszintű párok)* · {strong}	elvetve	forrásmegjelölés kiesett
+s4.p6.tars.elem	{lemma} ({hiv}): {n} vers	{lemma} ({hiv}): {n} vers	marad	
+s4.p6.forras	*Forrás: a grammatikai szavak listája.*	*Forrás: a grammatikai szavak listája.*	elvetve	forrásmegjelölés kiesett
+cim.kereszthivatkozasok	Kereszthivatkozások	Kereszthivatkozások	marad	
+cim.minosites	Minősítés	Minősítés	marad	
+s6.olvasoi	A motívum {n} helyéből {talalt} helyről mutat utalás más bibliai helyre a hagyományos gyűjteményekben (TSK, Károli), összesen {osszes}. **Következtetés:** a helyek {szazalek}%-át a régi kereszthivatkozások is összekötik más helyekkel; hogy ezek közül melyik mutat a motívum saját helyeire, azt a Minősítés mondja meg.	A motívum {n} helyéből {talalt} helyhez kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen {osszes} utalás szerepel. **Következtetés:** a helyek {szazalek}%-ához tartozik ilyen utalás. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.	elfogadva	
+s6.olvasoi.nincs	A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre. **Következtetés:** a motívumot a régi kereszthivatkozások nem kötik más helyekhez.	A motívum {n} helyéről a hagyományos gyűjtemények (TSK, Károli) nem mutatnak más bibliai helyre. **Következtetés:** a motívumot a régi kereszthivatkozások nem kötik más helyekhez.	elvetve	a teljes gyűjteményen mért negatív lelet „nem közöl”-re gyengült
+s6.hatokor.keret	*{mondatok| }*	*{mondatok| }*	marad	
+s6.hatokor	A szakasz a motívum {n} helyét veti össze két hagyományos kereszthivatkozás-gyűjteménnyel: a Treasury of Scripture Knowledge (TSK) erős, legalább {kuszob} olvasói szavazatot kapott utalásaival és a Károli-fordítás utalásaival; {talalt} hely ad legalább egy utalást (összesen {osszes}).	A motívum {n} helye közül {talalt} helyhez összesen {osszes} utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai között. Az előbbi gyűjteményből a legalább {kuszob} olvasói szavazattal támogatott utalások szerepelnek.	elfogadva	
+s6.hatokor.tobb_vers	{n} hely több versre terjed ({helyek|, }): a gyűjtemények versenként adnak utalást, ezért ezekre a vizsgálat nem keres.	{n} hely több versre terjed ({helyek|, }); ezekhez a versenként megadott kereszthivatkozásokat ez az összevetés nem vizsgálja.	elfogadva	
+s6.hatokor.kihagyott	{n} hely {db} Károli-utalása nem áll itt, mert a Károli-fordítás nyomtatott kiadása (MEK 00161) nem erősíti meg: {helyek|, }.	{n} helyhez tartozó {db} Károli-utalás nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtatott kiadásában nem található: {helyek|, }.	elfogadva	
+s6.ures	A két gyűjtemény a motívum egyik helyéről sem ad utalást.	A két gyűjtemény a motívum egyik helyéről sem ad utalást.	elvetve	ugyanaz: mért negatív lelet gyengült
+s6.hely	{hely}	{hely}	marad	
+s6.utalas.tsk	- TSK: {cel} ({n} szavazat)	- Treasury of Scripture Knowledge: {cel} ({n} olvasói szavazat)	elfogadva	
+s6.utalas.karoli	- Károli-KH: {cel}	- Károli-fordítás kereszthivatkozása: {cel}	elfogadva	
+s6.min.olvasoi	{lelet} **Következtetés:** a motívum helyeinek {resz} a régi kereszthivatkozás-gyűjteményekben (TSK, Károli) is összetartozik, ez {fok} külső megerősítés.	{lelet} **Következtetés:** a motívum helyeinek {resz} a régi kereszthivatkozás-gyűjteményekben is összetartozik; ez {fok} külső megerősítés.	elfogadva	
+s6.min.lelet.bol	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze, ez {erintett} helyet érint {n|a}-ból.	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez a {n|a} hely közül {erintett} helyet érint.	elfogadva	
+s6.min.lelet.bol2	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze, ez {erintett} helyet érint {n|a}-ből.	{osszes|A} utalásból {parok} a motívum két saját helyét köti össze; ez a {n|a} hely közül {erintett} helyet érint.	elfogadva	
+s6.min.resz	a {p}%-a	a {p}%-a	marad	
+s6.min.resz.fele	a fele ({p}%)	a fele ({p}%)	marad	
+s6.min.fok.eros	erős	erős	marad	
+s6.min.fok.kozepes	közepes	közepes	marad	
+s6.min.fok.gyenge	gyenge	gyenge	marad	
+s6.min.olvasoi.nincs	A hagyományos gyűjtemények utalásai közül egy sem köti össze a motívum két saját helyét. **Következtetés:** a motívumnak nincs független külső megerősítése.	A hagyományos gyűjtemények utalásai közül egy sem köti össze a motívum két saját helyét. **Következtetés:** a motívumnak nincs független külső megerősítése.	elvetve	mért negatív lelet és következtetés gyengült
+s6.min.bevezeto	*A külső megerősítés azokat az utalásokat sorolja fel, amelyek a motívum két saját helyét kötik össze a TSK (legalább {kuszob} olvasói szavazattal) vagy a Károli-fordítás kereszthivatkozásai között; alatta a kereszthivatkozásból vizsgált helyek és a döntésük (forrás: a vizsgált helyek döntésnaplója).*	*A külső megerősítés azokat az utalásokat sorolja fel, amelyek a motívum két saját helyét kötik össze a TSK (legalább {kuszob} olvasói szavazattal) vagy a Károli-fordítás kereszthivatkozásai között; alatta a kereszthivatkozásból vizsgált helyek és a döntésük (forrás: a vizsgált helyek döntésnaplója).*	elvetve	forrásmegjelölés kiesett
+s6.min.parok	**Külső megerősítés** ({n} pár):	**Külső megerősítés** ({n} pár):	marad	
+s6.min.parok.nincs	**Külső megerősítés:** nincs olyan TSK-utalás (legalább {kuszob} szavazattal) vagy Károli-utalás, amely a motívum két saját helyét kötné össze.	**Külső megerősítés:** nincs olyan TSK-utalás (legalább {kuszob} szavazattal) vagy Károli-utalás, amely a motívum két saját helyét kötné össze.	elvetve	mért negatív lelet gyengült
+s6.min.par.tsk	- {a} → {b} — TSK ({n} szavazat)	- {a} → {b} — Treasury of Scripture Knowledge ({n} olvasói szavazat)	elfogadva	
+s6.min.par.karoli	- {a} → {b} — Károli-KH	- {a} → {b} — Károli-fordítás kereszthivatkozása	elfogadva	
+s6.min.osszegzes	Kereszthivatkozásból vizsgált helyek ({n} sor; {dontesek|, })	Kereszthivatkozások alapján vizsgált helyek ({n} hely; {dontesek|, })	elfogadva	
+s6.min.osszegzes.beepitve	beépítve {n}	beépítve {n}	marad	
+s6.min.osszegzes.elutasitva	elutasítva {n}	elutasítva: {n}	elfogadva	
+s6.min.osszegzes.nyitva	nyitva {n}	eldöntetlen: {n}	elfogadva	
+s6.min.fejlec.igehely	Igehely	Igehely	marad	
+s6.min.fejlec.miert	Miért került a vizsgálatba	Miért került a vizsgálatba	marad	
+s6.min.fejlec.indok	Indok	Indok	marad	
+s6.min.cella	{eleje}: {indok}	{eleje}: {indok}	marad	
+s6.min.dontes.beepitve	**beépítve**	**beépítve**	marad	
+s6.min.dontes.nyitva	**nyitott döntés**	**eldöntetlen**	elfogadva	
+s6.min.jeloltek.nincs	**Kereszthivatkozásból minősített jelölt:** ehhez a motívumhoz nincs.	A kereszthivatkozások alapján vizsgált további helyet ez a szócikk nem sorol fel.	elfogadva	
+s6.min.forras	*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*	*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*	elvetve	forrásmegjelölés kiesett
+s6.indok	{darabok|}	{darabok|}	marad	
+s6.motivum	{motivum}	{motivum}	marad	
+s6.miert.tsk	TSK-ajánlás {forras} helyről{tobbi|}	A Treasury of Scripture Knowledge utalása innen: {forras}{tobbi|}.	elfogadva	
+s6.miert.tsk.cel	TSK-ajánlás {forras} helyről {cel|a} helyre{tobbi|}	A Treasury of Scripture Knowledge utalása innen: {forras}, ide: {cel|a}{tobbi|}.	elfogadva	
+s6.miert.tsk.hely_nelkul	TSK-ajánlás{tobbi|}	A Treasury of Scripture Knowledge utalása{tobbi|}.	elfogadva	
+s6.miert.tsk.alacsony	TSK-ajánlás, alacsony szavazattal	A Treasury of Scripture Knowledge kevés olvasói szavazattal támogatott utalása.	elfogadva	
+s6.miert.forras	{hely|a}	{hely|a}	marad	
+s6.miert.versresz	{hely}	{hely}	marad	
+s6.miert.forrasok	{elemek|, | és }	{elemek|, | és }	marad	
+s6.miert.szavazat	, {ertekek|, } szavazat	, {ertekek|, } olvasói szavazat	elfogadva	
+s6.miert.tartomany	{tol}-{ig}	{tol}–{ig}	elfogadva	
+s6.miert.talalat	, a forráshelyen {n} TSK-találat	, a forráshelyen {n} TSK-találat	elvetve	forrásmegjelölés kiesett
+s6.miert.karoli_is	 (a Károli is ajánlja)	 (a Károli-kereszthivatkozások között is szerepel)	elfogadva	
+s6.miert.tsk_karoli	TSK- és Károli-kereszthivatkozás {hely|a} helyről	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: {hely|a}.	elfogadva	
+s6.miert.tsk_karoli.hely_nelkul	TSK- és Károli-kereszthivatkozás	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása.	elfogadva	
+s6.miert.karoli	Károli-kereszthivatkozás {hely|a} helyről	A Károli-fordítás kereszthivatkozása innen: {hely|a}.	elfogadva	
+s6.miert.karoli.hely_nelkul	Károli-kereszthivatkozás	A Károli-fordítás kereszthivatkozása.	elfogadva	
+s6.strong	[{szo}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	[{szo}](/szo/{strong})<sup class="strong" title="{strong} · {glossza}">{strong}</sup>	marad	
+s6.strong.glossza_nelkul	[{szo}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	[{szo}](/szo/{strong})<sup class="strong" title="{strong}">{strong}</sup>	marad	
+cim.kapcsolatok	Kapcsolatok	Kapcsolatok	marad	
+cim.kapcsolodo	Kapcsolódó motívumok	Kapcsolódó motívumok	marad	
+cim.alatamasztas	Alátámasztás	Alátámasztás	marad	
+s7.olvasoi	{lelet} **Következtetés:** {szerk}, és {biz}.	{lelet} **Következtetés:** {szerk}, és {biz}.	marad	
+s7.olvasoi.ures	Itt állnának a motívum igehelyei közötti kapcsolatok; ennél a motívumnál még nincs ilyen.	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	elfogadva	
+s7.lelet	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes bizonyosságú.	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes bizonyosságú.	marad	
+s7.lelet.alacsony	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes, {alacsony} alacsony bizonyosságú.	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes, {alacsony} alacsony bizonyosságú.	marad	
+s7.lelet.mind_magas	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas bizonyosságú.	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas bizonyosságú.	marad	
+s7.tipus_db	{n} {tipus}	{n} {tipus}	marad	
+s7.szerk.lanc	a motívum helyei ószövetségi ígéretből újszövetségi beteljesedésbe tartó láncot alkotnak	a motívum helyei az ószövetségi ígérettől az újszövetségi beteljesedésig vezetnek	elfogadva	
+s7.szerk.tulnyomo_parhuzam	a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be	a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be	marad	
+s7.szerk.tulnyomo	a motívum helyei túlnyomórészt {tipus} jellegűek	a motívum helyei között túlnyomórészt {tipus} figyelhető meg	elfogadva	
+s7.szerk.tobbfele	a motívum helyei között többféle kapcsolat van, egyik sem uralkodó	a motívum helyei között többféle kapcsolat van, egyik sem uralkodó	marad	
+s7.biz.szinte_mind	a kapcsolatok szinte mind biztosak	a kapcsolatok szinte mind biztosak	marad	
+s7.biz.tobbseg	a kapcsolatok többsége biztos	a kapcsolatok többsége biztos	marad	
+s7.biz.fele	a kapcsolatok fele-kétharmada biztos	a kapcsolatok fele-kétharmada biztos	marad	
+s7.biz.kozepes_tobbseg	a kapcsolatok többsége közepes bizonyosságú	a kapcsolatok többsége közepes bizonyosságú	marad	
+s7.biz.keves	a kapcsolatok kevesebb mint fele magas bizonyosságú	a kapcsolatok kevesebb mint fele magas bizonyosságú	marad	
+s7.hatokor	*A táblázat a motívum {n} kapcsolatát sorolja fel (forrás: a kapcsolat-tábla); a kapcsolatok {cs} igehelyet kötnek össze. A PaRDeS-szint oszlop a kapcsolat jellegét írja le (Remez: a két hely egymásra mutat), nem a célhely saját szintjét; a helyek szintje {szakasz|a}. szakaszban áll.*	*A táblázat a motívum {n} kapcsolatát sorolja fel (forrás: a kapcsolat-tábla); a kapcsolatok {cs} igehelyet kötnek össze. A PaRDeS-szint oszlop a kapcsolat jellegét írja le (Remez: a két hely egymásra mutat), nem a célhely saját szintjét; a helyek szintje {szakasz|a}. szakaszban áll.*	elvetve	forrásmegjelölés kiesett
+s7.ures	Ehhez a motívumhoz nincs rögzített kapcsolat.	Ez a szócikk nem mutat be kapcsolatot a motívum igehelyei között.	elfogadva	
+s7.fejlec.forras	Forrás	Forrás	elvetve	forrásmegjelölés kiesett
+s7.fejlec.cel	Cél	Kapcsolódó igehely	elfogadva	
+s7.fejlec.tipus	Típus	Típus	marad	
+s7.fejlec.funkcio	Funkció	Funkció	marad	
+s7.fejlec.bizonyossag	Bizonyosság	Bizonyosság	marad	
+s7.fejlec.pardes	PaRDeS-szint	Értelmezési szint	elfogadva	
+s7.hely	{hely}	{hely}	marad	
+s7.graf.cim	Mermaid-ábra	A kapcsolatok ábrája	elfogadva	
+s7.alat.olvasoi	Soronként, miért kapta a fenti kapcsolat a funkcióját és a bizonyossági szintjét.	A kapcsolatok indoklása és bizonyossága.	elfogadva	
+s7.alat.bevezeto	*Generált a kapcsolat-tábla indoklás mezőjéből: soronként miért ez a funkció-címke, miért ez a bizonyossági szint.*	A következő indoklások a kapcsolatok jellegét és bizonyosságát magyarázzák.	elfogadva	
+s7.alat.fejlec.kapcsolat	Kapcsolat	Kapcsolat	marad	
+s7.alat.fejlec.alatamasztas	Alátámasztás	Alátámasztás	marad	
+s7.alat.parok	{parok|; }	{parok|; }	marad	
+s7.par	{a} → {b}	{a} → {b}	marad	
+s7.alat.modszer	*Az egyezéseket a héber és a görög szöveg, a Septuaginta és a két kereszthivatkozás-gyűjtemény (TSK, Károli) méri; az indoklás a szerkesztőé.*	*Az egyezéseket a héber és a görög szöveg, a Septuaginta és a két kereszthivatkozás-gyűjtemény (TSK, Károli) méri; az indoklás a szerkesztőé.*	elvetve	kiesett, hogy az indoklás a szerkesztőé
+s7.alat.indoklas_nelkul	*Rögzített indoklás nélküli kapcsolat-sor ({n}): {parok|; }.*	*Az itt bemutatott kapcsolatok közül {n} esetében ez a szócikk nem közöl indoklást: {parok|; }.*	elfogadva	
+s7.alat.nincs_indoklas	A motívum {n} kapcsolat-sorának egyikéhez sincs rögzített indoklás.	A motívum {n} bemutatott kapcsolatához ez a szócikk nem közöl indoklást.	elfogadva	
+s7.alat.nincs	A motívumhoz nincs rögzített kapcsolat.	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	elfogadva	
+s7.alat.forras	*Forrás: a kapcsolat-tábla.*	*Forrás: a kapcsolat-tábla.*	elvetve	forrásmegjelölés kiesett
+s8.olvasoi	{lelet} **Következtetés:** {kov}.	{lelet} **Következtetés:** {kov}.	marad	
+s8.olvasoi.nincs	A motívumnak még nincs rögzített kapcsolata más motívummal.	Ez a szócikk nem mutat be kapcsolatot más motívummal.	elfogadva	
+s8.olvasoi.nincs.nyitott	A motívumnak még nincs rögzített kapcsolata más motívummal; {nyitott} döntésre vár.	Ez a szócikk nem mutat be eldöntött kapcsolatot más motívummal; {nyitott} kapcsolat megítélése még nyitott.	elfogadva	
+s8.lelet	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	marad	
+s8.lelet.nyitott	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}; további {nyitott} döntésre vár.	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}; további {nyitott} kapcsolat megítélése nyitott.	elfogadva	
+s8.motivum_db	{motivum} {n}	{motivum}: {n} kapcsolat	elfogadva	
+s8.tipus.mind	mind „{tipus}”	mind „{tipus}”	marad	
+s8.tipus.tobb	típus szerint: {tipusok|, }	típus szerint: {tipusok|, }	marad	
+s8.kov.szomszedos	a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva	a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva	marad	
+s8.kov.tartalmi	a motívum más motívumokhoz tartalmi kapcsolattal is kötődik	a motívum más motívumokhoz tartalmi kapcsolattal is kötődik	marad	
+s8.hatokor	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája) (minden sor mögött beépített motívumközi döntés áll, szerkesztői döntés, {datum}); a sor mindkét érintett motívum lapján megjelenik.*	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája) (minden sor mögött beépített motívumközi döntés áll, szerkesztői döntés, {datum}); a sor mindkét érintett motívum lapján megjelenik.*	elvetve	forrásmegjelölés kiesett; a szerkesztői jelölés kiesett
+s8.fejlec.motivum	Kapcsolódó motívum	Kapcsolódó motívum	marad	
+s8.fejlec.itt	Itt	Az itt tárgyalt motívum igehelye	elfogadva	
+s8.fejlec.ott	Ott	A másik motívum igehelye	elfogadva	
+s8.fejlec.tipus	Típus	Típus	marad	
+s8.fejlec.funkcio	Funkció	Funkció	marad	
+s8.fejlec.bizonyossag	Bizonyosság	Bizonyosság	marad	
+s8.fejlec.pardes	PaRDeS-szint	Értelmezési szint	elfogadva	
+s8.fejlec.indoklas	Indoklás	Indoklás	marad	
+s8.motivum	{motivum}	{motivum}	marad	
+s8.nincs	A motívumhoz nincs rögzített motívumközi kapcsolat.	Ez a szócikk nem mutat be kapcsolatot más motívummal.	elfogadva	
+s8.nyitott	*Még nem eldöntött motívumközi kapcsolat: {n} ({elemek|, }).*	*Más motívumokkal való, még eldöntetlen kapcsolatok: {n} ({elemek|, }).*	elfogadva	
+s8.nyitott.elem	{motivum}: {n}	{motivum}: {n}	marad	
+s8.forras	*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*	*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*	elvetve	forrásmegjelölés kiesett
+cim.s9.osz	Ókori fordítások: Ószövetség	Ókori fordítások: Ószövetség	marad	
+cim.s9.usz	Ókori fordítások: Újszövetség	Ókori fordítások: Újszövetség	marad	
+cim.s9.tanu	Ókori értelmezők	Ókori értelmezők	marad	
+s9.bevezeto	A szakasz azt mutatja, hogyan olvasták a motívum láncát a legkorábbi fordítók és értelmezők: az ószövetségi lánc ókori fordításai (Targum, Vulgata, Septuaginta), az újszövetségi helyek latin fordítása és szövegváltozatai, végül az egyházatyák és a rabbinikus hagyomány tanúi.	A legkorábbi fordítók és értelmezők szóválasztása az ószövetségi helyeknél a Targum, a Vulgata és a Septuaginta, az újszövetségi helyeknél a latin fordítás és a szövegváltozatok alapján követhető. Ezeket az ókori keresztény és rabbinikus értelmezések egészítik ki.	elfogadva	
+s9.szam	{n}	{n}	marad	
+s9.szo.nev	{kiejtes|a}	{kiejtes|a}	marad	
+s9.szo.nev.alak	{alak|a}	{alak|a}	marad	
+s9.szo.nev.strong	{strong}	{strong}	marad	
+s9.versek	{versek|, }	{versek|, }	marad	
+s9.versek.rovid	{versek|, }	{versek|, }	marad	
+s9.osz.bevezeto	A táblázat lánc-szavanként azt mutatja, hogy az ókori fordító a {konyv} láncának minden versében ugyanazzal a szóval adja-e vissza a héber szót. A lánc {n} kulcsszava a motívum helyeit összekötő egyes héber szavak, soronként egy ({d|a}.{p} teljes szólistája ennél bővebb: szópárokat és görög szavakat is felsorol). A versek a {konyv} láncának ({mag} {elso}–{utolso}) azok a versei, amelyekben a kulcsszó a héber szövegben áll; a lánc későbbi bibliai visszhangjai {e|a}. szakaszban állnak. A több versben álló {m} lánc-szóból a Targum {t}, a Vulgata {v}, a LXX {l} szót ad vissza minden versben ugyanazzal a szóval vagy szócsaláddal. Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a LXX-nél ez mérhető (hogyan fordítja ugyanazt a héber szót a láncon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a láncot mutatja.	A táblázat lánc-szavanként azt mutatja, hogy az ókori fordító a {konyv} láncának minden versében ugyanazzal a szóval adja-e vissza a héber szót. A lánc {n} kulcsszava a motívum helyeit összekötő egyes héber szavak, soronként egy ({d|a}.{p} teljes szólistája ennél bővebb: szópárokat és görög szavakat is felsorol). A versek a {konyv} láncának ({mag} {elso}–{utolso}) azok a versei, amelyekben a kulcsszó a héber szövegben áll; a lánc későbbi bibliai visszhangjai {e|a}. szakaszban állnak. A több versben álló {m} lánc-szóból a Targum {t}, a Vulgata {v}, a LXX {l} szót ad vissza minden versben ugyanazzal a szóval vagy szócsaláddal. Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a LXX-nél ez mérhető (hogyan fordítja ugyanazt a héber szót a láncon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a láncot mutatja.	elvetve	paraméter sérült; forrásmegjelölés kiesett
+s9.osz.bevezeto.egyverses	A táblázat lánc-szavanként azt mutatja, hogy az ókori fordító a {konyv} láncának minden versében ugyanazzal a szóval adja-e vissza a héber szót. A lánc {n} kulcsszava a motívum helyeit összekötő egyes héber szavak, soronként egy ({d|a}.{p} teljes szólistája ennél bővebb: szópárokat és görög szavakat is felsorol). A versek a {konyv} láncának ({mag} {elso}–{utolso}) azok a versei, amelyekben a kulcsszó a héber szövegben áll; a lánc későbbi bibliai visszhangjai {e|a}. szakaszban állnak. A több versben álló {m} lánc-szóból a Targum {t}, a Vulgata {v}, a LXX {l} szót ad vissza minden versben ugyanazzal a szóval vagy szócsaláddal; a csak egy versben álló szónál ({egyverses|, }) a következetesség nem mérhető. Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a LXX-nél ez mérhető (hogyan fordítja ugyanazt a héber szót a láncon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a láncot mutatja.	A táblázat lánc-szavanként azt mutatja, hogy az ókori fordító a {konyv} láncának minden versében ugyanazzal a szóval adja-e vissza a héber szót. A lánc {n} kulcsszava a motívum helyeit összekötő egyes héber szavak, soronként egy ({d|a}.{p} teljes szólistája ennél bővebb: szópárokat és görög szavakat is felsorol). A versek a {konyv} láncának ({mag} {elso}–{utolso}) azok a versei, amelyekben a kulcsszó a héber szövegben áll; a lánc későbbi bibliai visszhangjai {e|a}. szakaszban állnak. A több versben álló {m} lánc-szóból a Targum {t}, a Vulgata {v}, a LXX {l} szót ad vissza minden versben ugyanazzal a szóval vagy szócsaláddal; a csak egy versben álló szónál ({egyverses|, }) a következetesség nem mérhető. Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a LXX-nél ez mérhető (hogyan fordítja ugyanazt a héber szót a láncon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a láncot mutatja.	elvetve	paraméter sérült; forrásmegjelölés kiesett
+s9.osz.bevezeto.szopar	A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívum ószövetségi helyein. A formulát két szó hordozza együtt, a hívás igéje és a név ({ige} és {par}), és a név után az Úr neve áll; a táblázat a formula igéjét követi, mert a fordítás szavát a táblázat igénként rögzíti, a név pedig minden versben a formula része. A versek a motívum azon ószövetségi helyei, amelyekben az ige a héber szövegben áll ({n} vers). {kovet} Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a Septuagintánál ez mérhető (hogyan fordítja ugyanazt a héber szót a motívumon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a motívum verseit mutatja.	A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívum ószövetségi helyein. A formulát két szó hordozza együtt, a hívás igéje és a név ({ige} és {par}), és a név után az Úr neve áll; a táblázat a formula igéjét követi, mert a fordítás szavát a táblázat igénként rögzíti, a név pedig minden versben a formula része. A versek a motívum azon ószövetségi helyei, amelyekben az ige a héber szövegben áll ({n} vers). {kovet} Hogy az egyezés lelet-e, azon múlik, szokásos fordítás-e: a Septuagintánál ez mérhető (hogyan fordítja ugyanazt a héber szót a motívumon kívül), a Targumnál és a Vulgatánál ebből a forrásból nem, ott a táblázat csak a motívum verseit mutatja.	elvetve	forrásmegjelölés kiesett
+s9.osz.szopar.kovet	Minden versben ugyanazzal a szóval vagy szócsaláddal adja vissza az igét {nevek|, | és }.	Minden versben ugyanazzal a szóval vagy szócsaláddal adja vissza az igét {nevek|, | és }.	marad	
+s9.osz.szopar.kovet.nincs	Egyik fordítás sem adja vissza az igét minden versben ugyanazzal a szóval vagy szócsaláddal.	Az összevetett fordítások egyike sem adja vissza az igét minden versben ugyanazzal a szóval vagy szócsaláddal.	elfogadva	
+s9.nev.targum	a Targum	a Targum	marad	
+s9.nev.vulgata	a Vulgata	a Vulgata	marad	
+s9.nev.lxx	a LXX	a Septuaginta	elfogadva	
+s9.nev.septuaginta	a Septuaginta	a Septuaginta	marad	
+s9.nev.nagy.targum	A Targum	A Targum	marad	
+s9.nev.nagy.vulgata	A Vulgata	A Vulgata	marad	
+s9.nev.nagy.lxx	A LXX	A Septuaginta	elfogadva	
+s9.nev.nagy.tv	A Targum és a Vulgata	A Targum és a Vulgata	marad	
+s9.osz.fejlec.szo	Lánc-szó · versek	Héber kulcsszó · versek	elfogadva	
+s9.osz.fejlec.targum	Targum	Targum	marad	
+s9.osz.fejlec.vulgata	Vulgata	Vulgata	marad	
+s9.osz.fejlec.lxx	LXX	Septuaginta	elfogadva	
+s9.osz.fejlec.mit	Mit mutat	Mit mutat	marad	
+s9.szo	{lemma} ({kiejtes})	{lemma} ({kiejtes})	marad	
+s9.szo.kiejtes_nelkul	{lemma}	{lemma}	marad	
+s9.szo.latin	*{lemma}*	*{lemma}*	marad	
+s9.cella.teljes	{szavak| · } · {n}/{nn}	{szavak| · } · {n}/{nn}	marad	
+s9.cella.resz	{szavak| · } · {n}/{nn}; {cimke}: {versek|; }	{szavak| · } · {n}/{nn}; {cimke}: {versek|; }	marad	
+s9.cella.kulonbozo	{db} különböző szó: {versek|; }	{db} különböző szó: {versek|; }	marad	
+s9.cella.vers	{hely} {szo}	{hely}: {szo}	elfogadva	
+s9.cella.vers.rovid	{hely} {szo}	{hely}: {szo}	elfogadva	
+s9.cimke.egy_mas	egy versben más szó	egy versben más szó	marad	
+s9.cimke.mas	más szó	más szó	marad	
+s9.cimke.egy	egy versben	egy versben	marad	
+s9.cimke.tobb	{db} versben	{db} versben	marad	
+s9.hiany.nincs_szo	nincs megfelelő szó	nincs megfelelő szó	marad	
+s9.hiany.nincs_ellenorzott	nincs ellenőrzött adat	itt nincs ellenőrzött adat	elfogadva	
+s9.hiany.nincs_kinyeres	a megfelelő kinyerése még nem történt meg	itt nincs megállapítva a megfelelő	elfogadva	
+s9.nincs_targum	nincs Targum-forrás (a szabad Targum-szöveg ezt a könyvet nem tartalmazza)	nincs Targum-forrás (a szabad Targum-szöveg ezt a könyvet nem tartalmazza)	elvetve	forrásmegjelölés kiesett
+s9.cella.targum_kivul	{cella}; {versek|, }: {nincs}	{cella}; {versek|, }: {nincs}	marad	
+s9.lxx.nincs	A LXX: {hiany}.	A Septuaginta esetében {hiany}.	elfogadva	
+s9.lxx.elteres	LXX: {reszek|; }.	Septuaginta: {reszek|; }.	elfogadva	
+s9.lxx.mas.egy	egy versben más szó	egy versben más szó	marad	
+s9.lxx.mas	{n} versben más szó	{n} versben más szó	marad	
+s9.lxx.nincs_szo.egy	egy versben nincs megfelelő szó	egy versben nincs megfelelő szó	marad	
+s9.lxx.nincs_szo	{n} versben nincs megfelelő szó	{n} versben nincs megfelelő szó	marad	
+s9.lxx.hianyzo.egy	egy versben nincs ellenőrzött adat	egy vershez itt nincs ellenőrzött adat	elfogadva	
+s9.lxx.hianyzo	{n} versben nincs ellenőrzött adat	{n} vershez itt nincs ellenőrzött adat	elfogadva	
+s9.lxx.nem_merheto	LXX: a héber szó a láncon kívül nem fordul elő, így nem mérhető, szokásos fordítás-e.	Septuaginta: a héber szó az összevetett verseken kívül nem fordul elő, így nem ítélhető meg, hogy ez-e a szokásos fordítása.	elfogadva	
+s9.lxx.szokasos	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szó szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szó szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	elvetve	kiesett a fenntartás: „ez önmagában nem lelet”
+s9.lxx.szokasos.szocsalad	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szócsalád szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) is ez áll: a szócsalád szokásos fordítása, a lánc egysége megmarad, de ez önmagában nem lelet.	elvetve	kiesett a fenntartás: „ez önmagában nem lelet”
+s9.lxx.gyakori	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) áll ez: a szó gyakori, de nem kizárólagos fordítása.	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szó áll; gyakori, de nem kizárólagos fordítás.	elfogadva	
+s9.lxx.gyakori.szocsalad	LXX: a láncon kívüli {nn} versből {x} versben ({p}%) áll ez: a szócsalád gyakori, de nem kizárólagos fordítása.	Septuaginta: az összevetett verseken kívüli {nn} versből {x} versben ({p}%) is ez a szócsalád szerepel; gyakori, de nem kizárólagos fordítás.	elfogadva	
+s9.lxx.ritka	**LXX: a láncon kívüli {nn} versből csak {x} versben ({p}%) áll ez: a láncban más szót választ, mint máshol.**	**Septuaginta: az összevetett verseken kívüli {nn} versből csak {x} versben ({p}%) áll ez a szó; itt tehát a máshol szokásostól eltérő szóválasztás figyelhető meg.**	elfogadva	
+s9.utalas	L. {szo} sorát.	L. {szo} sorát.	marad	
+s9.egy.szoval	szóval	szóval	marad	
+s9.egy.szocsaladdal	szócsaláddal	szócsaláddal	marad	
+s9.egy.szazalek	{szo} {p}%	{szo} {p}%	marad	
+s9.egy.forras	{nev} a láncban mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból nem mérhető.	{nev} a láncban mindkét héber szót ({a} és {b}) ugyanazzal a szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból nem mérhető.	elvetve	forrásmegjelölés kiesett
+s9.egy.nem_merheto	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; a láncon kívül nem mérhető.	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; az összevetett verseken kívül ez itt nem mérhető.	elfogadva	
+s9.egy.szokasos	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; ez a láncon kívül is így van ({szazalekok|, }).	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; ez az összevetett verseken kívül is gyakori ({szazalekok|, }).	elfogadva	
+s9.egy.ritka	**{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza, a láncon kívül viszont nem így ({szazalekok|, }): a láncban választott egység.**	**{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza, az összevetett verseken kívül viszont ritkán ({szazalekok|, }): itt sajátos szóválasztás figyelhető meg.**	elfogadva	
+s9.egy.gyakori	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; a láncon kívül gyakran, de nem kizárólag ({szazalekok|, }).	{nev} mindkét héber szót ({a} és {b}) ugyanazzal a {mivel} adja vissza; az összevetett verseken kívül is gyakran, de nem mindig így fordít ({szazalekok|, }).	elfogadva	
+s9.mit	{mondatok| }	{mondatok| }	marad	
+s9.betoldas.cim	nincs héber szó	nincs héber szó	marad	
+s9.betoldas.hely	{hely}: {szo} betoldás	{hely}: {szo} betoldás	marad	
+s9.betoldas.hely.teljes	{hely}: {szo} betoldás	{hely}: {szo} betoldás	marad	
+s9.betoldas.cella	{alak} ({kiejtes}) — {jelentes} · betoldás	{alak} ({kiejtes}) — {jelentes} · betoldás	marad	
+s9.betoldas.cella.kiejtes_nelkul	{alak} — {jelentes} · betoldás	{alak} — {jelentes} · betoldás	marad	
+s9.betoldas.nincs	nincs betoldás	nincs betoldás	marad	
+s9.betoldas.mit	Betoldás: {forditasok| és } a lánc szavát ({szo}) a lánc olyan versébe teszi, ahol a héberben nincs.	Betoldás: {forditasok| és } az összevetett versek közül olyanba teszi a {szo} szót, amelyben a héber szövegben nem szerepel.	elfogadva	
+s9.osz.lab	*Egy-egy mező a fordítás szava (kiejtéssel) és az, a lánc hány versében áll ugyanaz (n/N). A „Mit mutat” azt mondja meg, szokásos-e ez a fordítás: a héber szó láncon kívüli ószövetségi verseiben (a láncbeli jelentéssel) a görög versben ugyanaz a szócsalád áll-e. A mérés versenként veti össze a két szöveget, nem szavanként; {sz}% felett szokásos fordítás, {r}–{sz}% gyakori, de nem kizárólagos, {r}% alatt a láncban választott szó (félkövér). Targum: Onkelos (közkincs); Vulgata: Clementina (közkincs); LXX: a Septuaginta szövege (CC BY 4.0). A görög megfelelő a Septuaginta szövegéből versenként társítva, az arámi és a latin megfelelő a fordítás szövegéből, a forrásszövegen ellenőrizve; ellenőrizetlen sor nem áll a táblázatban.*	*Egy-egy mező a fordítás szava (kiejtéssel) és az, a lánc hány versében áll ugyanaz (n/N). A „Mit mutat” azt mondja meg, szokásos-e ez a fordítás: a héber szó láncon kívüli ószövetségi verseiben (a láncbeli jelentéssel) a görög versben ugyanaz a szócsalád áll-e. A mérés versenként veti össze a két szöveget, nem szavanként; {sz}% felett szokásos fordítás, {r}–{sz}% gyakori, de nem kizárólagos, {r}% alatt a láncban választott szó (félkövér). Targum: Onkelos (közkincs); Vulgata: Clementina (közkincs); LXX: a Septuaginta szövege (CC BY 4.0). A görög megfelelő a Septuaginta szövegéből versenként társítva, az arámi és a latin megfelelő a fordítás szövegéből, a forrásszövegen ellenőrizve; ellenőrizetlen sor nem áll a táblázatban.*	elvetve	forrásmegjelölés kiesett
+s9.osz.meres	Ez a tábla a láncon belüli fordítói következetességet méri: ugyanazzal a szóval adja-e vissza a fordító a héber szót a lánc minden versében. Hogy a görög szó azonos-e az újszövetségi helyek szavával, azt {link|a} mutatja.	Az ókori fordítások szavai összevethetők azokon az igehelyeken, ahol ugyanaz a héber szó szerepel. Az újszövetségi görög szavakkal való egyezést {link|a} mutatja.	elfogadva	
+s9.szakasz_link	[{sz}. szakasz](#{horgony})	[{sz}. szakasz](#{horgony})	marad	
+s9.osz.rokon	A lánc szavainak rokon nyelvi hátterét a héber szavak {sz}.{p} pontja adja, a BDB-szótár szerint.	A héber szavak rokon nyelvi hátteréről a BDB-szótár alapján {sz}.{p} szakaszban olvashatunk.	elfogadva	
+s9.usz.bevezeto	A motívum lexikai újszövetségi helyein a lánc görög szavai állnak. A táblázat szócsaládonként azt mutatja, hogy a latin Vulgata ugyanazzal a latin szóval adja-e vissza őket, van-e a lánc szavát érintő szövegváltozat, és a {konyv}-lánc mely Septuaginta-verseiben áll ugyanez a görög szócsalád. {n|A} görög szócsaládból {e} esetében a Vulgata a két szövetségben ugyanazt a latin szócsaládot használja.	A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és az ismert szövegváltozatokkal vethetjük össze. Az is látható, hogy ugyanez a görög szócsalád szerepel-e {konyv} említett verseinek Septuaginta-fordításában. Az összevetett {n|A} görög szócsalád közül {e} esetében a Vulgata az Ó- és az Újszövetségben ugyanazt a latin szócsaládot használja.	elfogadva	
+s9.usz.bevezeto.tematikus	A motívum lexikai újszövetségi helyein a lánc görög szavai állnak (a tematikus {helyek|, } a lánc szava nélkül áll, ezért nem szerepel). A táblázat szócsaládonként azt mutatja, hogy a latin Vulgata ugyanazzal a latin szóval adja-e vissza őket, van-e a lánc szavát érintő szövegváltozat, és a {konyv}-lánc mely Septuaginta-verseiben áll ugyanez a görög szócsalád. {n|A} görög szócsaládból {e} esetében a Vulgata a két szövetségben ugyanazt a latin szócsaládot használja.	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat tematikus, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	elfogadva	
+s9.usz.bevezeto.szopar	A motívum lexikai újszövetségi helyein a formula görög szavai állnak. A táblázat szócsaládonként azt mutatja, hogy a latin Vulgata ugyanazzal a latin szóval adja-e vissza őket, van-e a formula szavát érintő szövegváltozat, és a formula mely ószövetségi Septuaginta-verseiben áll ugyanez a görög szócsalád. {n|A} görög szócsaládból {e} esetében a Vulgata a két szövetségben ugyanazt a latin szócsaládot használja.	A motívum újszövetségi helyein a fordulat görög szavai állnak. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és a fordulat mely ószövetségi verseinek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	elfogadva	
+s9.usz.fejlec.szo	Görög szó · helyek	Görög szó · helyek	marad	
+s9.usz.fejlec.vulgata	Vulgata	Vulgata	marad	
+s9.usz.fejlec.valtozat	Szövegváltozat	Szövegváltozat	marad	
+s9.usz.fejlec.lxx	Ugyanez a szó a {konyv}-lánc Septuagintájában	Ugyanez a szó {konyv} könyvének görög fordításában	elfogadva	
+s9.usz.fejlec.lxx.szopar	Ugyanez a szó a formula Septuagintájában	Ugyanez a szó a fordulat ószövetségi verseinek görög fordításában	elfogadva	
+s9.usz.fejlec.mit	Mit mutat	Mit mutat	marad	
+s9.usz.szavak	{szavak| · }	{szavak| · }	marad	
+s9.usz.vulg.vers	{hely} *{alakok| · }*	{hely} *{alakok| · }*	marad	
+s9.usz.vulg	{versek|; } · {n}/{nn}	{versek|; } · {n}/{nn}	marad	
+s9.usz.valt.mas	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; {mas} ({mas_kiejtes}) — {hianyzik|, }	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; {mas} ({mas_kiejtes}) — {hianyzik|, }	marad	
+s9.usz.valt	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; eltér: {hianyzik|, }	{hely}: {alak} ({kiejtes}) — {kiadasok|, }; eltér: {hianyzik|, }	marad	
+s9.usz.valtozatok	{valtozatok|; }	{valtozatok|; }	marad	
+s9.usz.valt.nincs	nincs a lánc szavát érintő változat	nincs az itt vizsgált szót érintő változat	elfogadva	
+s9.usz.lxx	{versek|, } ({lemmak|, })	{versek|, } ({lemmak|, })	marad	
+s9.usz.lxx.nincs	nincs a láncversekben	nincs az itt összevetett ószövetségi versekben	elfogadva	
+s9.usz.lxx.nincs.szopar	nincs a formula ószövetségi verseiben	nincs a fordulat ószövetségi verseiben	elfogadva	
+s9.usz.csalad	*{c}-*	*{c}-*	marad	
+s9.usz.mit.egyezo	A Vulgata az újszövetségi helyeken és a {konyv}-lánc {db} versében is ugyanazt a latin szócsaládot használja ({csal}): a latin olvasó a két szövetség helyeit egy szóval olvassa.	A Vulgata az újszövetségi helyeken és {konyv} könyvének {db} versében ugyanazt a latin szócsaládot használja ({csal}).	elfogadva	
+s9.usz.mit.egyezo.szopar	A Vulgata az újszövetségi helyeken és a formula {db} ószövetségi versében is ugyanazt a latin szócsaládot használja ({csal}): a latin olvasó a két szövetség helyeit egy szóval olvassa.	A Vulgata az újszövetségi helyeken és a fordulat {db} ószövetségi versében ugyanazt a latin szócsaládot használja ({csal}).	elfogadva	
+s9.usz.mit.reszben	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a {konyv}-lánc azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a {konyv}-lánc azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	elvetve	paraméter sérült
+s9.usz.mit.reszben.szopar	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	elvetve	paraméter sérült
+s9.usz.mit.csak_usz	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja.	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja.	elvetve	paraméter sérült
+s9.usz.mit.belul	{mit} A szövegváltozat ugyanabban a görög szócsaládban marad: a lánc szava minden kiadásban áll.	{mit} A szövegváltozat ugyanahhoz a görög szócsaládhoz tartozik: a vizsgált szó minden kiadásban jelen van.	elfogadva	
+s9.usz.lab	*A Vulgata oszlopa a versben álló latin szó és az, hány versben áll a fő latin szócsalád (n/N); a latin megfelelő a Vulgata szövegéből, a forrásszövegen ellenőrizve. Szövegváltozat: az SBL Greek New Testament apparátusa (CC BY 4.0) és a STEPBible TAGNT változatjegyzéke (CC BY 4.0), csak ahol a lánc szavát érinti. A {konyv}-lánc Septuagintája: ugyanaz a görög szócsalád a {konyv}-lánc ellenőrzött Septuaginta-soraiban (az ószövetségi táblázat LXX-oszlopa); ez szóegyezés, nem tipológiai állítás. Vulgata: Clementina (közkincs). {peshitta}*	*A Vulgata oszlopa a versben álló latin szó és az, hány versben áll a fő latin szócsalád (n/N); a latin megfelelő a Vulgata szövegéből, a forrásszövegen ellenőrizve. Szövegváltozat: az SBL Greek New Testament apparátusa (CC BY 4.0) és a STEPBible TAGNT változatjegyzéke (CC BY 4.0), csak ahol a lánc szavát érinti. A {konyv}-lánc Septuagintája: ugyanaz a görög szócsalád a {konyv}-lánc ellenőrzött Septuaginta-soraiban (az ószövetségi táblázat LXX-oszlopa); ez szóegyezés, nem tipológiai állítás. Vulgata: Clementina (közkincs). {peshitta}*	elvetve	paraméter sérült
+s9.usz.lab.szopar	*A Vulgata oszlopa a versben álló latin szó és az, hány versben áll a fő latin szócsalád (n/N); a latin megfelelő a Vulgata szövegéből, a forrásszövegen ellenőrizve. Szövegváltozat: az SBL Greek New Testament apparátusa (CC BY 4.0) és a STEPBible TAGNT változatjegyzéke (CC BY 4.0), csak ahol a formula szavát érinti. A formula Septuagintája: ugyanaz a görög szócsalád a formula ellenőrzött ószövetségi Septuaginta-soraiban (az ószövetségi táblázat LXX-oszlopa); ez szóegyezés, nem tipológiai állítás. Vulgata: Clementina (közkincs). {peshitta}*	*A Vulgata latin szavai közül a fő szócsalád előfordulásait az újszövetségi versek számához viszonyítjuk. A szövegváltozatok forrása az SBL görög Újszövetségének szövegkritikai jegyzéke és a STEPBible görög szövegének változatjegyzéke; csak a fordulat szavait érintő eltérések szerepelnek. Az ószövetségi összevetés ugyanannak a görög szócsaládnak az előfordulásait mutatja, nem értelmezési kapcsolatot állít. A latin szöveg forrása a Vulgata Clementina. {peshitta}*	elfogadva	
+s9.peshitta.nem_vizsgalt	A szír fordítás (Peshitta) nem vizsgált: szabad, digitális forrása nem áll rendelkezésre.	A szír fordítás (Peshitta) nem vizsgált: szabad, digitális forrása nem áll rendelkezésre.	elvetve	forrásmegjelölés kiesett
+s9.tanu.bevezeto	Ez a rész azt mutatja, hogyan olvasták a motívum helyeit az ókori értelmezők. Két fajta tanú áll itt. Az egyiknél egy mondatos összefoglaló mondja meg a forrás szövege alapján, mit lát a tanú a helyben; ahol a tanú a lánc egy másik helyére is utal, a mondat megnevezi. A másik fajta tanú egy versláncban idézi a helyet a lánc más verseivel együtt (a Chain Lineage Browser adata); a kapcsolat értelmezését a szócikk ezekről nem állítja. Hagyományonként ({hagyomanyok|, }) helyenként legfeljebb egy tanú áll, csak a Remez- és Sod-szintű helyeken; idézet nincs. {zaro}	Az ókori értelmezők egyes tanúi megmagyarázzák a motívum egy helyét; más források több bibliai hely együttes idézését rögzítik, értelmezésük megadása nélkül. Az itt szereplő hagyományok: {hagyomanyok|, }. Helyenként és hagyományonként legfeljebb egy tanú szerepel. {zaro}	elfogadva	
+s9.tanu.db	A motívum {h} helyén {n} tanú áll.	A motívum {h} helyén {n} értelmező tanú szerepel.	elfogadva	
+s9.tanu.nincs	A vizsgált helyeken nincs ilyen tanú.	A vizsgált helyekhez ez a szócikk nem közöl értelmező tanút.	elfogadva	
+s9.tanu.fejlec.hely	Hely	Hely	marad	
+s9.tanu.fejlec.tanu	Tanú · hagyomány · kor	Tanú · hagyomány · kor	marad	
+s9.tanu.fejlec.mit	Mit lát	Mit lát	marad	
+s9.tanu.fejlec.forras	Forrás	Forrás	marad	
+s9.tanu.ki	{tanu}, *{mu}* · {hagyomany}	{tanu}, *{mu}* · {hagyomany}	marad	
+s9.tanu.ki.kor	{tanu}, *{mu}* · {hagyomany} · {kor}	{tanu}, *{mu}* · {hagyomany} · {kor}	marad	
+s9.tanu.mu.hely	{mu} {fejezet}.{resz}	{mu} {fejezet}.{resz}	marad	
+s9.tanu.mit.targyalt	{kapcsolat} (Tárgyalt hely: {helyek|; }.)	{kapcsolat} (Az értelmezett helyek: {helyek|; }.)	elfogadva	
+s9.tanu.mit.egyutt	{kapcsolat} *(együtt-idézés)*	{kapcsolat} *(a helyeket együtt idézi)*	elfogadva	
+s9.tanu.forras.chain_lineage	Chain Lineage Browser (Blidstein és mtsai), lekérdezve: {datum}	Chain Lineage Browser (Blidstein és mtsai), lekérdezve: {datum}	elvetve	a forrás saját neve és licence nem cserélhető leírásra
+s9.tanu.forras.chain_lineage.biblindex	Chain Lineage Browser (Blidstein és mtsai), lekérdezve: {datum} · BiblIndex	Chain Lineage Browser (Blidstein és mtsai), lekérdezve: {datum} · BiblIndex	elvetve	a forrás saját neve és licence nem cserélhető leírásra
+s9.tanu.forras.hcf	HistoricalChristianFaith, lekérdezve: {datum}	HistoricalChristianFaith, lekérdezve: {datum}	elvetve	a forrás saját neve és licence nem cserélhető leírásra
+s9.tanu.forras.glossa	Glossa Ordinaria (Migne, 1880) a Vulgata Clementina csomagjában (eBible, közkincs)	Glossa Ordinaria (Migne, 1880) a Vulgata Clementina csomagjában (eBible, közkincs)	elvetve	a forrás saját neve és licence nem cserélhető leírásra
+s9.tanu.forras.sefaria	Sefaria, lekérdezve: {datum}	Sefaria, lekérdezve: {datum}	elvetve	a forrás saját neve és licence nem cserélhető leírásra
+s9.tanu.lab	*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis és a Sefaria (egyházatyák, rabbinikus források), a Glossa Ordinaria jegyzetei és a Chain Lineage Browser. Az összefoglaló mondat a forrásszövegen ellenőrizve áll a táblázatban; a versláncok adata (szerző, mű, század, nyelv, az együtt idézett versek) a lekérdezés megismétlésével ellenőrizve. Az egyházatyák és a rabbinikus források szövegét a szócikk nem idézi. A Chain Lineage Browser bibliai hivatkozásai a BiblIndexből valók (Institut des Sources Chrétiennes, CNRS – HiSoMA, Lyon).*	*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis és a Sefaria (egyházatyák, rabbinikus források), a Glossa Ordinaria jegyzetei és a Chain Lineage Browser. Az összefoglaló mondat a forrásszövegen ellenőrizve áll a táblázatban; a versláncok adata (szerző, mű, század, nyelv, az együtt idézett versek) a lekérdezés megismétlésével ellenőrizve. Az egyházatyák és a rabbinikus források szövegét a szócikk nem idézi. A Chain Lineage Browser bibliai hivatkozásai a BiblIndexből valók (Institut des Sources Chrétiennes, CNRS – HiSoMA, Lyon).*	elvetve	a tanúk forrásneveinek felsorolása marad
+s9.tanu.glossa	A Glossa Ordinaria (a Vulgata középkori kommentárja; Migne, 1880, közkincs) a táblázatban ott áll tanúként, ahol jegyzete ugyanezt a kapcsolatot mondja ki.	A Glossa Ordinaria (a Vulgata középkori kommentárja; Migne, 1880, közkincs) a táblázatban ott áll tanúként, ahol jegyzete ugyanezt a kapcsolatot mondja ki.	elvetve	kiesett a licenc (közkincs)
+s9.usz.valt.nincs.szopar	nincs a formula szavát érintő változat	nincs a fordulat szavát érintő változat	elfogadva	
+cim.kivonat	Kivonat	Kivonat	marad	
+cim.tartalom	Tartalomjegyzék	Tartalomjegyzék	marad	
+cim.jelmagyarazat	Jelmagyarázat és rövidítések	Jelmagyarázat és rövidítések	marad	
+cim.kizart	Kizárt és vizsgált helyek	Kizárt és vizsgált helyek	marad	
+cim.idezes	Irodalom és idézés	Irodalom és idézés	marad	
+cim.kolofon	Kolofon	Kolofon	marad	
+fej.cim	📖 {motivum} — {cim}	📖 {motivum} — {cim}	marad	
+fej.motivum	**A motívum.** {megh} {azon}	**A motívum.** {megh} {azon}	marad	
+fej.motivum.megh	**A motívum.** {megh}	**A motívum.** {megh}	marad	
+fej.motivum.azon	**A motívum.** {azon}	**A motívum.** {azon}	marad	
+fej.motivum.cim	**A motívum.** {cim}.	**A motívum.** {cim}.	marad	
+fej.hatar	**{cim}.** {kriterium}	**{cim}.** {kriterium}	marad	
+fej.tagabb	**A tágabb kör** (ha egy hely csak ezen át tartozna ide, kimarad). {fol}.	**A tágabb kör** (ha egy hely csak ezen át tartozna ide, kimarad). {fol}.	elvetve	kiesett a kizárási szabály („ha egy hely csak ezen át tartozna ide, kimarad”)
+fej.kolofon	*Az azonosító és technikai adatok (azonosító, téma, PaRDeS-szint, státusz, azonosság típusa) a [Kolofonban](#{horgony}) állnak.*	*Az azonosító és a kiadási adatok a [Kolofonban](#{horgony}) találhatók.*	elfogadva	
+kivonat.olvasoi	A motívum rövid összefoglalása: miről szól, és hol fordul elő a Bibliában.	A motívum rövid összefoglalása: miről szól, és hol fordul elő a Bibliában.	marad	
+tartalom.olvasoi	A szócikk szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mondata mondja meg.	A szócikk szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mondata mondja meg.	elvetve	kiesett a szerzőségre utalás
+tartalom.hatokor	*A szócikk {n} szakasza, a szakaszra mutató hivatkozással.*	*A szócikk szakaszainak száma: {n}.*	elfogadva	
+tartalom.elem	- [{cim}](#{horgony})	- [{cim}](#{horgony})	marad	
+jm.olvasoi	A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.	A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.	marad	
+jm.hatokor	*Ez a rész minden szócikkben azonos.*	*Az alábbi jelek és rövidítések a szócikk egészében ugyanazt jelentik.*	elfogadva	
+jm.szotari_pontok	**A szótári pontok** ({cim}): szavanként számozott pontok követik egymást, mindegyik egy kérdésre felel: {pontok|; }. A {szakasz}.{elso}–{szakasz}.{utolso_szo} nyelvenként, szavanként áll, a {szakasz}.{elso_kozos}–{szakasz}.{utolso} a motívum egészére vonatkozik.	**A szótári kérdések** ({cim}): a számozott pontok ezekkel foglalkoznak: {pontok|; }. A {szakasz}.{elso}–{szakasz}.{utolso_szo} pont nyelvenként és szavanként, a {szakasz}.{elso_kozos}–{szakasz}.{utolso} pont a motívum egészéről szól.	elfogadva	
+jm.szotari_pont	{szakasz}.{pont} {nev}	{szakasz}.{pont} {nev}	marad	
+jm.szotari_pont.visszhang	{szakasz}.{pont} {nev} ({hatas|a}. szakaszban)	{szakasz}.{pont} {nev} ({hatas|a}. szakaszban)	marad	
+jm.t01	**PaRDeS-szintek** (a PaRDeS-gyorsreferencia):	**PaRDeS-szintek** (a PaRDeS-gyorsreferencia):	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t02	- **Peshat** — a szöveg szerinti, szó szerinti értelem.	- **Peshat** — a szöveg szerinti, szó szerinti értelem.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t03	- **Remez** — csak felismerés/azonosítás, következtetés nélkül.	- **Remez** — csak felismerés/azonosítás, következtetés nélkül.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t04	- **Drash** — normatív, következtető, alkalmazó.	- **Drash** — normatív, következtető, alkalmazó.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t05	- **Sod** — fegyelmezett, csak szövegből levezethető, gematria/allegorizálás nélkül.	- **Sod** — fegyelmezett, csak szövegből levezethető, gematria/allegorizálás nélkül.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t06	A szint olvasási módot jelöl, nem a szöveg jelentését: a zsidó írásmagyarázat négyes sémájának kategóriáival mondja	A szint olvasási módot jelöl, nem a szöveg jelentését: a zsidó írásmagyarázat négyes sémájának kategóriáival mondja	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t07	meg, hogyan kapcsolódik a hely a motívumhoz (szó szerint, utalásként, következtetésként vagy spirituális olvasatban). Nem	meg, hogyan kapcsolódik a hely a motívumhoz (szó szerint, utalásként, következtetésként vagy spirituális olvasatban). Nem	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t08	kritikai állítás arról, mit szándékolt a bibliai szerző, és nem a szöveg eredeti, történeti jelentésének szintje. A	kritikai állítás arról, mit szándékolt a bibliai szerző, és nem a szöveg eredeti, történeti jelentésének szintje. A	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t09	besorolást e munka adja, saját szabályai szerint; nevesített magyarázók olvasatát a szócikk nem	besorolást e munka adja, saját szabályai szerint; nevesített magyarázók olvasatát a szócikk nem	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t10	gyűjti; az ókori fordítások és értelmezők olvasatát {hatas|a}. szakasz mutatja. Egy hely motívumhoz tartozásának bizonyítéka a héber és a görög szöveg, nem	gyűjti; az ókori fordítások és értelmezők olvasatát {hatas|a}. szakasz mutatja. Egy hely motívumhoz tartozásának bizonyítéka a héber és a görög szöveg, nem	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t11	a szint (részletesen: [A PaRDeS-szint mint recepciós címke](../kozlemeny/PARDES_RECEPCIOS_KERET.md)).	a szint (részletesen: [A PaRDeS-szint mint recepciós címke](../kozlemeny/PARDES_RECEPCIOS_KERET.md)).	elvetve	hivatkozás célja megváltozott
+jm.t12	**Funkció:** a vers szerepe a motívum ívében — az adatséma szerint	**Funkció:** a vers szerepe a motívum ívében — az adatséma szerint	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t13	szabad szöveg (nincs zárt értékkészlet), az alábbi táblákban a motívum	szabad szöveg (nincs zárt értékkészlet), az alábbi táblákban a motívum	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t14	szerkesztője által rögzített megnevezés áll.	szerkesztője által rögzített megnevezés áll.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t15	**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH/TBESG (Tyndale Bible	**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH/TBESG (Tyndale Bible	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t16	Encyclopedia — Strong's Hebrew/Greek), Thayer (Thayer's Greek Lexicon),	Encyclopedia — Strong's Hebrew/Greek), Thayer (Thayer's Greek Lexicon),	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t17	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t18	doménekkel), L–N (Louw–Nida doménkód), SDBH/SDGNT (Semantic Dictionary	doménekkel), L–N (Louw–Nida doménkód), SDBH/SDGNT (Semantic Dictionary	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t19	of Biblical Hebrew/Greek), OSHL (Open Scriptures Hebrew Lexicon), TWOT	of Biblical Hebrew/Greek), OSHL (Open Scriptures Hebrew Lexicon), TWOT	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t20	(Theological Wordbook of the Old Testament — csak számhivatkozás), TSK	(Theological Wordbook of the Old Testament — csak számhivatkozás), TSK	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t21	(Treasury of Scripture Knowledge), KH (Károli-kereszthivatkozás), LXX	(Treasury of Scripture Knowledge), KH (Károli-kereszthivatkozás), LXX	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t22	(Septuaginta), MT (Masoretic Text), KJV (King James Version).	(Septuaginta), MT (Masoretic Text), KJV (King James Version).	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t23	**Kiejtés:** a héber és a görög szó mellett zárójelben a magyaros kiejtés, mindkét nyelven szabályos átírás. A	**Kiejtés:** a héber és a görög szó mellett zárójelben a magyaros kiejtés, mindkét nyelven szabályos átírás. A	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t24	héber kiejtés a pontozott héber szövegből rögzített szabályokkal készül (pl. „וַיִּקְרָא (vajjikrá)”); ahol van kézzel	héber kiejtés a pontozott héber szövegből rögzített szabályokkal készül (pl. „וַיִּקְרָא (vajjikrá)”); ahol van kézzel	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t25	jóváhagyott alak, az áll. A ragozott szó mellett a saját kiejtése áll, nem a szótári alaké.	jóváhagyott alak, az áll. A ragozott szó mellett a saját kiejtése áll, nem a szótári alaké.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t26	**Olvasói bevezető** — minden blokk elején egy-két mondatos összefoglaló; az alatta álló dőlt, technikai	**Olvasói bevezető** — minden blokk elején egy-két mondatos összefoglaló; az alatta álló dőlt, technikai	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t27	mondat a szócikk készítőinek szól.	mondat a szócikk készítőinek szól.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t28	**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): melyik adattáblából vagy lekérdezésből és mikor	**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): melyik adattáblából vagy lekérdezésből és mikor	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t29	származik a fölötte álló adat; a „kézi szerkesztés” azt jelöli, hogy az adatot a szerkesztő rögzítette. A teljes	származik a fölötte álló adat; a „kézi szerkesztés” azt jelöli, hogy az adatot a szerkesztő rögzítette. A teljes	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t30	forrássor a szócikk forrásszövegében, rejtett megjegyzésként áll. Az ellenőrzéshez való, olvasáskor átugorható.	forrássor a szócikk forrásszövegében, rejtett megjegyzésként áll. Az ellenőrzéshez való, olvasáskor átugorható.	elvetve	forrásmegjelölés kiesett
+jm.t31	**Héber rövidítések a BDB-szövegben** (kiemelve; az egérmutató alatt a feloldás): a BDB a gyakori szavakat egy	**Héber rövidítések a BDB-szövegben** (kiemelve; az egérmutató alatt a feloldás): a BDB a gyakori szavakat egy	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t32	betűvel és a rövidítő jellel (׳, geres) írja. **י׳** = יְהוָה (Jahve), a Károliban „az Úr”; a szócikk címszavának	betűvel és a rövidítő jellel (׳, geres) írja. **י׳** = יְהוָה (Jahve), a Károliban „az Úr”; a szócikk címszavának	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t33	kezdőbetűje (pl. **ק׳** a קָרָא (kárá) szócikkében, **שׁ׳** a שֵׁם (sém) szócikkében) maga a címszó. Más betűnél a feloldás a	kezdőbetűje (pl. **ק׳** a קָרָא (kárá) szócikkében, **שׁ׳** a שֵׁם (sém) szócikkében) maga a címszó. Más betűnél a feloldás a	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t34	szócikk szövegéből derül ki.	szócikk szövegéből derül ki.	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t35	A szótári fordításokban a πνεῦμα (pneuma) mindig *szellem*, a ψυχή	A szótári fordításokban a πνεῦμα (pneuma) mindig *szellem*, a ψυχή	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+jm.t36	(pszükhé) *lélek*; a Károli-idézetek szövege változatlan (pl. »Lélek«).	(pszükhé) *lélek*; a Károli-idézetek szövege változatlan (pl. »Lélek«).	elvetve	a jelmagyarázat soronként tördelt bekezdés, és a PaRDeS-meghatározások a szerkesztőéi; az átírás széttörte és megváltoztatta (pl. a Sod)
+cim.miert_fontos	Miért fontos ez a lelet	Miért fontos ez a szótári adat	elfogadva	
+res.olvasoi.miert_fontos	Miért jelentős a fenti szótári anyag a motívum szempontjából.	Miért jelentős a fenti szótári anyag a motívum szempontjából.	marad	
+res.olvasoi.ertelmezes	A motívum értelmezése a PaRDeS négy szintjén: szó szerinti értelem, utalás, tanítás, mélyebb réteg. Az állítások alatt a mért adat forrása áll.	A motívum értelmezése a PaRDeS négy szintjén: szó szerinti értelem, utalás, tanítás, mélyebb réteg. Az állítások alatt a mért adat forrása áll.	elvetve	forrásmegjelölés kiesett
+res.olvasoi.modszertan	Hogyan készült a kutatás: a döntések, a korlátok és a nyitva maradt kérdések.	Hogyan készült a kutatás: a döntések, a korlátok és a nyitva maradt kérdések.	marad	
+res.forras	*Forrás: {nevek|; }.*	*Forrás: {nevek|; }.*	marad	
+res.szakirodalom	*Szakirodalom:* {osszefoglalo} ({szerzo}, {ev}; a teljes hivatkozás {szakasz|a}. szakaszban.)	*Szakirodalom:* {osszefoglalo} ({szerzo}, {ev}; a teljes hivatkozás {szakasz|a}. szakaszban.)	marad	
+res.szakirodalom.hiany	*Szakirodalom:* {osszefoglalo} (Keresve: OpenAlex, Crossref, {datum}.)	*Szakirodalom:* {osszefoglalo} (Keresve: OpenAlex, Crossref, {datum}.)	elvetve	a keresés forrása (OpenAlex, Crossref) kiesett
+irod.olvasoi	Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.	Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.	marad	
+irod.hatokor	*Ez a rész a motívum hivatkozási adatait, a ténylegesen felhasznált szótárakat (teljes névvel, forrásonként) és az adatforrásokat adja.*	*Az idézési adatok után a felhasznált szótárak és egyéb források következnek.*	elfogadva	
+irod.hogyan	**Hogyan hivatkozz:** az idézési forma a [{kolofon}](#{horgony}) „Hogyan idézd” bekezdésében áll.	**Hogyan hivatkozz:** az idézési forma a [{kolofon}](#{horgony}) „Hogyan idézd” bekezdésében áll.	marad	
+irod.szotarak	**Felhasznált szótárak:**	**Felhasznált szótárak:**	marad	
+irod.szotar	- {nev} ({forrasok|, }, {licencek|, })	- {nev}; forrás: {forrasok|, }; felhasználási feltételek: {licencek|, }	elfogadva	
+irod.szakirodalom	**Szakirodalom (a vitatott pontokhoz):**	**Szakirodalom (a vitatott pontokhoz):**	marad	
+irod.szakirodalom.doi	- {szerzo}, {ev}: *{cim}*. {megjelenes}. DOI: {doi}	- {szerzo}, {ev}: *{cim}*. {megjelenes}. DOI: {doi}	marad	
+irod.szakirodalom.url	- {szerzo}, {ev}: *{cim}*. {megjelenes}. {url}	- {szerzo}, {ev}: *{cim}*. {megjelenes}. {url}	marad	
+irod.adatforrasok	**Adatforrások:**	**Adatforrások:**	marad	
+irod.adat	- {nev} ({licencek|, })	- {nev}; felhasználási feltételek: {licencek|, }	elfogadva	
+irod.kulso	- {nev} ({licencek|, })	- {nev}; felhasználási feltételek: {licencek|, }	elfogadva	
+irod.licenc.nyilt_mag	CC BY 4.0, a nyílt adatmagban	CC BY 4.0, a nyílt adatmagban	elvetve	licencmegjelölés: jogi szöveg
+irod.licenc.elofordulas	adatoszlopok: CC BY 4.0, a nyílt adatmagban; igehelyenkénti magyarázat: {cimke}	adatoszlopok: CC BY 4.0, a nyílt adatmagban; igehelyenkénti magyarázat: {cimke}	elvetve	licencmegjelölés: jogi szöveg
+irod.licenc.forditas	magyar fordítás: {cimke}; a lefordított szótárszöveg licence a szótár saját soránál áll	magyar fordítás: {cimke}; a lefordított szótárszöveg licence a szótár saját soránál áll	elvetve	licencmegjelölés: jogi szöveg
+irod.licenc.doi	{cimke}, https://doi.org/{doi}	{cimke}, https://doi.org/{doi}	marad	
+irod.licenc.chain_lineage	licenc nincs megadva; csak tényadatként, forrásmegjelöléssel használva	licenc nincs megadva; csak tényadatként, forrásmegjelöléssel használva	elvetve	licencmegjelölés: jogi szöveg
+kolofon.olvasoi	A lap technikai adatai: a motívum azonosítója és állapota, és minden forrás, amelyből a lap készült.	A motívum azonosítója, kiadási állapota és felhasznált forrásai.	elfogadva	
+kolofon.hatokor_blokk	*Ez a rész a motívum azonosító adatait, a lap kiadási állapotát és a lap minden forrását, licencével együtt, sorolja fel.*	*Ez a rész a motívum azonosító adatait, a lap kiadási állapotát és a lap minden forrását, licencével együtt, sorolja fel.*	elvetve	a hatókör korlátjának kimondása marad
+kolofon.szerzoseg	**Szerzőség.** {torzs} A mesterséges intelligencia szerepét, az ellenőrzés menetét és azt, amit az ellenőrzés nem állít, a [Nyilatkozat a mesterséges intelligencia használatáról](../kozlemeny/MI_NYILATKOZAT.md) írja le.	**Szerzőség.** {torzs} A mesterséges intelligencia szerepét, az ellenőrzés menetét és azt, amit az ellenőrzés nem állít, a [Nyilatkozat a mesterséges intelligencia használatáról](../kozlemeny/MI_NYILATKOZAT.md) írja le.	elvetve	hivatkozás célja megváltozott
+kolofon.szerzoseg.generalt	A lap minden szakasza az adattáblákból generált.	A lap minden szakasza az adattáblákból generált.	elvetve	a szerzőségi átláthatóság („generált”, „mesterséges intelligencia”) nem gyengülhet
+kolofon.szerzoseg.kiadatlan	Az értelmező szakaszok ({resek|, }) még nincsenek kiadva: a szerző nem hagyta jóvá őket. A többi szakasz az adattáblákból generált.	Az értelmező szakaszok ({resek|, }) még nincsenek kiadva: a szerző nem hagyta jóvá őket. A többi szakasz az adattáblákból generált.	elvetve	a szerzőségi átláthatóság („generált”, „mesterséges intelligencia”) nem gyengülhet
+kolofon.szerzoseg.kiadott	{kezdet}; {jovahagyas}. A többi szakasz az adattáblákból generált.	{kezdet}; {jovahagyas}. A többi szakasz az adattáblákból generált.	elvetve	a szerzőségi átláthatóság („generált”, „mesterséges intelligencia”) nem gyengülhet
+kolofon.szerzoseg.ai	Az értelmező szakaszokat ({resek|, }) mesterséges intelligencia ({modell}) írta az adatok alapján	Az értelmező szakaszokat ({resek|, }) mesterséges intelligencia ({modell}) írta az adatok alapján	elvetve	a szerzőségi átláthatóság („generált”, „mesterséges intelligencia”) nem gyengülhet
+kolofon.szerzoseg.kezi	Az értelmező szakaszok ({resek|, }) készítőjét a kiadás nem rögzíti modellnévvel	Az értelmező szakaszok ({resek|, }) készítőjét a kiadás nem rögzíti modellnévvel	elvetve	a szerzőségi átláthatóság („generált”, „mesterséges intelligencia”) nem gyengülhet
+kolofon.jovahagyas.korabbi	a szerző a lap korábbi változatát hagyta jóvá ({datum})	a szerző a szócikk korábbi változatát hagyta jóvá ({datum})	elfogadva	
+kolofon.jovahagyas.friss	a szerző jóváhagyta	a szerző jóváhagyta	marad	
+kolofon.hogyan	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), {kiadas}. kiadás, {datum}, {url}/{motivum}/{kiadas}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), {kiadas}. kiadás, {datum}, {url}/{motivum}/{kiadas}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	elvetve	a „Hogyan idézd” sor most dőlt el (F0.49), az URL-szerkezet nem változhat
+kolofon.hogyan.kiadatlan	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti változat, még nem idézhető, {datum}, {url}/{motivum}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti változat, még nem idézhető, {datum}, {url}/{motivum}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	elvetve	a „Hogyan idézd” sor most dőlt el (F0.49), az URL-szerkezet nem változhat
+kolofon.hogyan.kiadatlan.datum_nelkul	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti változat, még nem idézhető, {url}/{motivum}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	**Hogyan idézd.** {szerzo}: *{lexikon}*, „{cim}” ({motivum}), kiadás előtti változat, még nem idézhető, {url}/{motivum}. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/{doi}.	elvetve	a „Hogyan idézd” sor most dőlt el (F0.49), az URL-szerkezet nem változhat
+kolofon.modszer	**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban visszhangoz-e egy szöveg egy korábbit. A módszer a tematikus koherenciát fedi (a kizáró feltétel és a tágabb kör); részben fedi a hozzáférhetőséget (a Septuaginta-megfelelés), a hangerőt (a közös szavak és szópárok) és az értelmezéstörténetet; a visszatérést a teljes korpuszon méri, nem szerzőnként; a kielégítő értelem csak értelmezésként, mérés nélkül áll; a történeti hihetőséget nem fedi, mert ókori közel-keleti és keltezési réteg nincs. A részletes leképezés a lexikon módszertani közleményében áll („A módszer Hays hét kritériumának tükrében”).	**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban visszhangoz-e egy szöveg egy korábbit. A módszer a tematikus koherenciát fedi (a kizáró feltétel és a tágabb kör); részben fedi a hozzáférhetőséget (a Septuaginta-megfelelés), a hangerőt (a közös szavak és szópárok) és az értelmezéstörténetet; a visszatérést a teljes korpuszon méri, nem szerzőnként; a kielégítő értelem csak értelmezésként, mérés nélkül áll; a történeti hihetőséget nem fedi, mert ókori közel-keleti és keltezési réteg nincs. A részletes leképezés a lexikon módszertani közleményében áll („A módszer Hays hét kritériumának tükrében”).	elvetve	jóváhagyott módszertani állítás
+kolofon.hatokor	**Hatókör.** {mondatok| }	**Hatókör.** {mondatok| }	marad	
+kolofon.hatokor.alap	A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (ugariti, mezopotámiai, egyiptomi) összehasonlító réteg a munkában nincs, ezért ha a lap nem hoz közel-keleti párhuzamot, az a módszer határa, nem negatív lelet ([Az ókori közel-keleti háttér határa](../kozlemeny/KOZEL_KELETI_HATAR.md)).	A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (ugariti, mezopotámiai, egyiptomi) összehasonlító réteg a munkában nincs, ezért ha a lap nem hoz közel-keleti párhuzamot, az a módszer határa, nem negatív lelet ([Az ókori közel-keleti háttér határa](../kozlemeny/KOZEL_KELETI_HATAR.md)).	elvetve	hivatkozás célja megváltozott
+kolofon.hatokor.kozel_keleti	Ennél a motívumnál a nemzetközi szakirodalom a közel-keleti, főként ugariti anyag bevonását is várja; ez a lap ilyen összevetést nem végez.	Ennél a motívumnál a nemzetközi szakirodalom a közel-keleti, főként ugariti anyag bevonását is várja; ez a lap ilyen összevetést nem végez.	elvetve	a hatókör korlátjának kimondása marad
+kolofon.hatokor.emlites	Ahol az értelmező szöveg közel-keleti hátteret említ ({emlites}), az értelmezés, másodlagos irodalom nyomán: nem a lekérdezések eredménye, és az eredeti közel-keleti szövegen nem ellenőriztük.	Ahol az értelmező szöveg közel-keleti hátteret említ ({emlites}), az értelmezés, másodlagos irodalom nyomán: nem a lekérdezések eredménye, és az eredeti közel-keleti szövegen nem ellenőriztük.	elvetve	a hatókör korlátjának kimondása marad
+kolofon.tabla.mezo	Mező	Adat	elfogadva	
+kolofon.tabla.ertek	Érték	Érték	marad	
+kolofon.mezo.id	ID	A motívum azonosítója	elfogadva	
+kolofon.mezo.ui_cimke	Rövid cím	Rövid cím	marad	
+kolofon.mezo.cim	Teljes cím	Teljes cím	marad	
+kolofon.mezo.tema	Téma	Téma	marad	
+kolofon.mezo.pardes_szint	PaRDeS-szint	Olvasási szint a PaRDeS szerint	elfogadva	
+kolofon.mezo.statusz	Státusz	Státusz	marad	
+kolofon.mezo.meghatarozas	Meghatározás	Meghatározás	marad	
+kolofon.mezo.azonossag	Azonosság típusa	Azonosság típusa	marad	
+kolofon.mezo.kriterium	Negatív kritérium	Kizárás feltétele	elfogadva	
+kolofon.mezo.folerendelt	A tágabb kör	A tágabb kör	marad	
+kolofon.mezo.sablon_verzio	Sablon-megfelelőség	A szócikk formai ellenőrzése	elfogadva	
+kolofon.mezo.generalva	Generálva	Elkészítés dátuma	elfogadva	
+kolofon.mezo.kiadas	Kiadás	Kiadás	marad	
+kolofon.mezo.proza_modell	Próza modellje	A szöveg készítéséhez használt modell	elfogadva	
+kolofon.mezo.szerkesztoi	Szerkesztői átnézés és javítás	Szerkesztői átnézés és javítás	marad	
+kolofon.mezo.lektor	Modell-lektor ({modell})	Mesterséges intelligenciával végzett ellenőrzés ({modell})	elfogadva	
+kolofon.ertek.motivum	{motivum}	{motivum}	marad	
+kolofon.ertek.kriterium	A lap elején áll ([{cim}](#{horgony})).	A meghatározásnál olvasható: [{cim}](#{horgony}).	elfogadva	
+kolofon.ertek.datum	{datum}	{datum}	marad	
+kolofon.ertek.szam	{n}	{n}	marad	
+kolofon.ures	—	—	marad	
+kolofon.nincs_rogzitve	nincs rögzítve	nincs rögzítve	marad	
+kolofon.nincs_kiadva	nincs kiadva — feldolgozás alatt	nincs kiadva — feldolgozás alatt	marad	
+kolofon.statusz	{kiadas}. kiadás ({datum})	{kiadas}. kiadás ({datum})	marad	
+kolofon.datum	{datum}	{datum}	marad	
+kolofon.datum.tartomany	{elso}–{nap}	{elso}–{nap}	marad	
+kolofon.datum.tartomany.hosszu	{elso}–{utolso}	{elso}–{utolso}	marad	
+kolofon.szerkesztoi	A teljes lapot a szerkesztő átnézte; a modell-lektor által jelzett helyek javítását ő hagyta jóvá, módosította vagy vetette el ({datum})	A teljes szócikket a szerkesztő átnézte, és döntött az ellenőrzés során jelzett helyekről ({datum}).	elfogadva	
+kolofon.lektor	{db} jelzett hely ({datum})	{db} jelzett hely ({datum})	marad	
+kolofon.lektor.datum_nelkul	{db} jelzett hely	{db} jelzett hely	marad	
+kolofon.valtozas.cim	**Változásjegyzék**	**Változásjegyzék**	marad	
+kolofon.valtozas.kiadas	Kiadás	Kiadás	marad	
+kolofon.valtozas.datum	Dátum	Dátum	marad	
+kolofon.valtozas.mi	Mi változott	Mi változott	marad	
+kolofon.valtozas.nincs	Még nincs kiadás, ezért nincs változás sem rögzítve; a jegyzék az első kiadással indul.	Még nincs kiadás, ezért nincs változás sem rögzítve; a jegyzék az első kiadással indul.	marad	
+kolofon.forras.forras	Forrás	Forrás	marad	
+kolofon.forras.licenc	Licenc	Licenc	marad	
+kolofon.forras.szakasz	Szakasz	Szakasz	marad	
+kolofon.lista	{elemek|, }	{elemek|, }	marad	
+kolofon.megjeloles	*{szoveg}*	*{szoveg}*	marad	
+kolofon.megjeloles.tw	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). {megjeloles}. Felhasználás: a lexikonoldal a szócikkek azonosítóit és a forrást nevezi meg a szónézet mutatójaként; a szócikkek szövegét nem közli.*	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). {megjeloles}. Felhasználás: a lexikonoldal a szócikkek azonosítóit és a forrást nevezi meg a szónézet mutatójaként; a szócikkek szövegét nem közli.*	elvetve	licencmegjelölés: jogi szöveg
+kolofon.megjeloles.twot	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét a lexikonoldal nem idézi.*	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét a lexikonoldal nem idézi.*	elvetve	licencmegjelölés: jogi szöveg
+kolofon.megjeloles.lsj	*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Library (`lexica` repó), átdolgozott változat, {cimke}. {megjeloles} Az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.*	*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Library (`lexica` repó), átdolgozott változat, {cimke}. {megjeloles} Az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.*	elvetve	licencmegjelölés: jogi szöveg
+kolofon.ertek.nev	{nev}	{nev}	marad	
+k3.olvasoi	{reszek|}	{reszek|}	marad	
+k3.olvasoi.ures	A motívumnak nincs elutasított vagy nyitva maradt vizsgált helye.	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	elfogadva	
+k3.ures	Ehhez a motívumhoz nincs kizárt vagy nyitva maradt jelölt.	Ehhez a motívumhoz a szócikk nem tart nyilván kizárt vagy nyitva maradt helyet.	elfogadva	
+k3.olv.eleje.motivummal	A motívum {n} helyén túl további {v} vers került vizsgálat alá	A motívum {n} helyén túl további {v} vers került vizsgálat alá	marad	
+k3.olv.eleje	{v} vers került vizsgálat alá	{v} vers került vizsgálat alá	marad	
+k3.olv.kereses.ajanlas	: a motívum szavainak keresése a teljes Ó- és Újszövetségre kiterjedt, és a kereszthivatkozások ajánlásaira is.	: a motívum szavait a teljes Ó- és Újszövetségben kerestük, és a kereszthivatkozások által javasolt helyeket is megvizsgáltuk.	elfogadva	
+k3.olv.kereses	: a motívum szavainak keresése a teljes Ó- és Újszövetségre kiterjedt.	: a motívum szavainak keresése a teljes Ó- és Újszövetségre kiterjedt.	marad	
+k3.olv.jeloltkent	, jelöltként.	, jelöltként.	marad	
+k3.olv.nyitott	 Ezek közül {e} nem tartozik a motívumhoz, {ny} döntésre vár.	 Ezek közül {e} nem tartozik a motívumhoz, {ny} döntésre vár.	marad	
+k3.olv.egyik_sem	 Egyik sem tartozik a motívumhoz	 Egyik sem tartozik a motívumhoz	marad	
+k3.olv.bontas	: {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	: {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	marad	
+k3.olv.bontas.kozulük	 Közülük {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	 Közülük {e} versről egyenként született döntés, {c} versről közös ok alapján, csoportosan.	marad	
+k3.olv.pont	.	.	marad	
+k3.olv.ok2	 A leggyakoribb ok: „{a}” ({n} vers), utána „{b}” ({m} vers).	 A leggyakoribb ok: „{a}” ({n} vers), utána „{b}” ({m} vers).	marad	
+k3.olv.ok1	 A leggyakoribb ok: „{a}” ({n} vers).	 A leggyakoribb ok: „{a}” ({n} vers).	marad	
+k3.olv.forrasok	 A vizsgált helyek forrása (vers): {elemek|, }.	 A vizsgált helyek megoszlása a felvetés forrása szerint: {elemek|, }.	elfogadva	
+k3.olv.kov	 **Következtetés:** {elemek|. }.	 **Következtetés:** {elemek|. }.	marad	
+k3.kov.atlag	a motívum minden helyére átlagosan {x} vizsgált vers jut ({v} vizsgált vers, {n} motívumhely)	a motívum minden helyére átlagosan {x} vizsgált vers jut ({v} vizsgált vers, {n} motívumhely)	marad	
+k3.kov.hatar	A határt leginkább ez az ok húzza meg: „{ok}”	A határt leginkább ez az ok húzza meg: „{ok}”	marad	
+k3.kov.hatar.elso	a határt leginkább ez az ok húzza meg: „{ok}”	a határt leginkább ez az ok húzza meg: „{ok}”	marad	
+k3.kov.tobb	A határt több ok együtt húzza meg	A határt több ok együtt húzza meg	marad	
+k3.kov.tobb.elso	a határt több ok együtt húzza meg	a határt több ok együtt húzza meg	marad	
+k3.forras.elem	{csoport} {n}	{csoport}: {n}	elfogadva	
+k3.hatokor	*A táblázat a motívum {n} elutasított vagy nyitva maradt vizsgált sorát sorolja fel (forrás: {tabla}); egy sor több verset is fedhet.*	*A táblázat {n} elutasított vagy még eldöntetlen vizsgált esetet tartalmaz (forrás: {tabla}); egy eset több versre is vonatkozhat.*	elfogadva	
+k3.kriterium	*A kizárás mércéje a lap elején álló meghatározás ([{cim}](#{horgony})).*	*A kizárás mércéje a meghatározásnál olvasható: [{cim}](#{horgony}).*	elfogadva	
+k3.okok.cim	**Az elutasítás okai:**	**Az elutasítás okai:**	marad	
+k3.okok.nincs	**Az elutasítás okai:** —	**Az elutasítás okai:** —	marad	
+k3.okok.fejlec.ok	Ok	Ok	marad	
+k3.okok.fejlec.vers	Vers	Vers	marad	
+k3.okok.fejlec.leiras	Mit jelent	Mit jelent	marad	
+k3.okok.fejlec.pelda	Példa	Példa	marad	
+k3.okok.peldak	{peldak|, }	{peldak|, }	marad	
+k3.okok.tobbi	További {n} ok, összesen {v} vers: {elemek|; }.	További {n} ok, összesen {v} vers: {elemek|; }.	marad	
+k3.okok.tobbi.elem	{ok} ({n})	{ok} ({n})	marad	
+k3.nyitott	**Nyitott döntés:** {n}	**Nyitott döntés:** {n}	marad	
+k3.forras	**A jelölés forrása:** {elemek| · }	**A jelölés forrása:** {elemek| · }	marad	
+k3.kh_masutt	A kereszthivatkozásból vizsgált {n} sor ({elemek|, | és }) a [{cim}](#{horgony}) szakaszban, a {minosites} táblájában áll.	A kereszthivatkozások alapján vizsgált {n} eset ({elemek|, | és }) a [{cim}](#{horgony}) szakaszban, a következő táblázatban szerepel: {minosites}.	elfogadva	
+k3.csoport.cim	**{csoport}** ({n})	**{csoport}** ({n})	marad	
+k3.csoport.cim.vers	**{csoport}** ({n} sor, {v} vers)	**{csoport}** ({n} eset, {v} vers)	elfogadva	
+k3.hely.tartomany	{hely}–{veg}	{hely}–{veg}	marad	
+k3.szo	{alak} ({kiejtes})	{alak} ({kiejtes})	marad	
+k3.szo.kiejtes_nelkul	{alak}	{alak}	marad	
+k3.szo.szotar_nelkul	{strong}	{strong}	marad	
+k3.miert.szo	Szó keresése: {szavak|, }	Szó keresése: {szavak|, }	marad	
+k3.miert.szocsalad	Szócsalád keresése: {szavak|, }	Szócsalád keresése: {szavak|, }	marad	
+k3.miert.szopar	szópár keresése: {szavak| + }	Szópár keresése: {szavak| + }	elfogadva	
+k3.miert.lanc	két lánc-szó egy versben vagy a szomszédos versben	két vizsgált szó egy versben vagy szomszédos versekben	elfogadva	
+k3.miert.frazis	kifejezés keresése a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel	kifejezés keresése a szavak sorrendje alapján, szótári és bibliai összevetéssel	elfogadva	
+k3.miert.audit	Motívum korábbi tanulmányának négyforrásos ellenőrzése	Motívum korábbi tanulmányának négyforrásos ellenőrzése	elvetve	forrásmegjelölés kiesett
+k3.miert.tematikus	Tematikus tanulmány felvetése	Tematikus tanulmány felvetése	marad	
+k3.miert.naplo	Kereszthivatkozás-napló kutatói minősítése	Korábbi kereszthivatkozás felülvizsgálata	elfogadva	
+k3.miert.teljesseg	Motívum szavainak teljes bibliai keresése	Motívum szavainak teljes bibliai keresése	marad	
+k3.miert.teljesseg.halo	A motívum szavainak teljes bibliai keresése ({halok|, })	A motívum szavainak teljes bibliai keresése ({halok|, })	marad	
+k3.miert.teljesseg.csoport	A motívum szavainak teljes bibliai keresése; a csoportosan kizárt {n} vers közül az első	A motívum szavainak teljes bibliai keresése; a közös ok alapján kizárt {n} versből itt csak az első szerepel	elfogadva	
+k3.miert.teljesseg.halo.csoport	A motívum szavainak teljes bibliai keresése ({halok|, }); a csoportosan kizárt {n} vers közül az első	A motívum szavainak teljes bibliai keresése ({halok|, }); a közös ok alapján kizárt {n} versből itt csak az első szerepel	elfogadva	
+k3.jegyzet.szokereses	Forrás: szókeresés: {szavak|, } {megszoritas}.	Forrás: szókeresés: {szavak|, } {megszoritas}.	elvetve	forrásmegjelölés kiesett
+k3.jegyzet.kereses	Forrás: keresés {strongok|, }; {korpuszok|; }.	Forrás: keresés {strongok|, }; {korpuszok|; }.	elvetve	forrásmegjelölés kiesett
+k3.jegyzet.lanc	Forrás: lánc-keresés (két lánc-szó egy versben vagy a szomszédos versben); {korpuszok|; }.	Forrás: lánc-keresés (két lánc-szó egy versben vagy a szomszédos versben); {korpuszok|; }.	elvetve	forrásmegjelölés kiesett
+k3.jegyzet.teljesseg_egyenkent	Forrás: a motívum szavainak teljes bibliai keresése, egyenkénti döntés.	Forrás: a motívum szavainak teljes bibliai keresése, egyenkénti döntés.	elvetve	forrásmegjelölés kiesett
+k3.jegyzet.naplo	Forrás: a motívum korábbi kereszthivatkozás-naplója.	Forrás: a motívum korábbi kereszthivatkozás-naplója.	elvetve	forrásmegjelölés kiesett
+k3.indok.osszesito	A sor {n} verset foglal össze (az igehely az első közülük): {indok}	Az indok {n} versre vonatkozik; közülük az első szerepel itt: {indok}	elfogadva	
+k3.indok.szerkesztoi_zaro	{indok} A szerkesztő ezeket a verseket együtt zárta ki.	{indok} A szerkesztő ezeket a verseket együtt zárta ki.	elvetve	kiesett, hogy a szerkesztő zárta ki

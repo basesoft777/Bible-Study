@@ -1,0 +1,40 @@
+# proveniencia: scope=olvaso_sol_1 | forras=OpenRouter batch batch-1795686362-Kt3y9GIZU6zTV36pxlIy, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-26T10:52:48
+## 1. Trendek: mit érdemes figyelembe venni?
+
+**Jelölés:** **[Tény]** ismert termékfunkció; **[Tapasztalat]** általános terméktervezési minta; **[Feltevés]** Biblialexre vonatkozó, mérendő várakozás. Nincs előttem megbízható, friss 2025–2026-os használati vagy fizetési adat; az alábbiak **nem piaci részesedési állítások**.
+
+- **Mobilon olvasás, asztali gépen mély munka.** A YouVersion és a Dwell mobilközpontú olvasási, illetve hallgatási élményt kínál; a Logos, az Accordance és a STEPBible összetettebb tanulmányozási munkafolyamatokat is támogat. **[Tény]** A Biblialexben valószínűleg mobilon indul sok versolvasás, míg a hosszú motívumcikkek és összevetések nagyobb képernyőn kényelmesebbek. **[Feltevés]**
+- **Azonnali szöveg, választható mélység.** A gyors betöltés, a tiszta tipográfia és a fokozatosan megnyitható részletek általában jobb belépést adnak, mint az egyszerre megjelenített összes apparátus. **[Tapasztalat]** Az interlineáris és Strong-adatok értékesek a tanulmányozáshoz, de ne legyenek az alapértelmezett versnézet részei. **[Tapasztalat]**
+- **Keresés és átjárhatóság.** A vers-, szó- és témakeresés, valamint a stabil hivatkozások alapvetőek egy lexikonolvasóban. **[Tapasztalat]** A Blue Letter Bible és a STEPBible szöveghez kötött nyelvi eszközei jól mutatják e munkamód jelentőségét; ez nem bizonyítja, hogy minden olvasó ilyen részletességet kér. **[Tény]**
+- **Offline, jegyzet, hang.** A letöltött olvasás, kiemelés és jegyzetelés több bibliaalkalmazásban létező funkció. **[Tény]** Hogy a Biblialex magyar célközönsége ezeket a tudományos apparátusnál előbbre sorolja-e, nem tudjuk. **[Feltevés]** A hang hasznos lehet, de jogi, előállítási és üzemeltetési költsége miatt nem következik belőle első körös fejlesztés.
+- **MI és közösség.** A természetes nyelvű kérdezés vonzó belépési pont lehet, ám egy tudományos lexikonnál a pontatlan, forrás nélküli válasz különösen káros. **[Tapasztalat]** A közösségi funkciók értéke itt bizonytalan; moderációs terhük biztosan van. **[Feltevés/Tapasztalat]**
+- **Előfizetés.** A fizetős tanulmányozó eszközök léteznek, de ebből nem vezethető le a Biblialex fizetési hajlandósága vagy az optimális ár. **[Tény]** Ezt olvasói teszttel kell ellenőrizni.
+
+## 2. Javasolt olvasói architektúra
+
+**Egy gyors, reszponzív, szerveroldalon vagy építéskor renderelt HTML-olvasót javaslok, kevés kliensoldali JavaScripttel — nem teljes SPA-t.** Így a fejezet, vers, szó és cikk közvetlen URL-ről megnyílik, keresőmotorral és megosztott hivatkozással is működik, az olvasás pedig nem vár egy nagy kliensalkalmazás indulására. A meglévő Python-generátor és SQLite erre jó kiindulás.
+
+- **Tartalomkiszolgálás:** a ritkán változó, nyilvános fejezeteket, szólapokat és cikkrészeket építési folyamatban készítsétek elő HTML-ként; statikus kiszolgálással és gyorsítótárral adjátok ki. A drága lekérdezéseket az építési időbe vigyétek át. Kis API maradjon a kereséshez, a bejelentkezéshez és a személyes adatokhoz. A mostani 1–3 másodperces első megnyitást előbb mérjétek szét adatbázis-, sablon- és hálózati időre.
+- **Blokk-jegyzék:** ne gyártsatok külön oldalt a nézet × nyelv × mélység × jogosultság minden kombinációjára. Legyen egy verziózott tartalommodell stabil blokkazonosítóval és sorrenddel; a blokkon legyen nézethez tartozás, nyelv, minimális mélység és hozzáférési szabály. A három mélység **olvasói beállítás**, nem három egymástól elszakadó tartalomváltozat. A díjmentes tartalom legyen jól használható önmagában; az előfizetés bővítsen, ne szakítsa meg a vers olvasását.
+- **Jogosultság és fizetés:** a fizetős teljes szöveget **ne** küldjétek le elrejtett HTML-ben vagy nyilvános JSON-ban. A védett blokkokat szerver ellenőrizze, és csak jogosult felhasználónak adja ki; a fizetés kezelését külső szolgáltatóra bízzátok. A fizetős határ helyét termékteszt döntse el. A szótári és fordítási adatok közzétételi jogait a csomagok kialakítása előtt ellenőrizzétek.
+- **Keresés:** elsőként gyors, ékezetekkel és bibliai hivatkozásokkal jól működő teljes szöveges keresés kell, külön találattípusokkal: vers, címszó, motívumcikk. A meglévő SQLite FTS jó első jelölt; külön keresőszolgáltatást csak mérhető szükség esetén vezessetek be.
+- **Offline és kétnyelvűség:** először korlátozott PWA: telepíthetőség, korábban megnyitott nyilvános oldalak gyorsítótárazása, világos offline állapot. Ne ígérjetek rögtön teljes, kereshető offline könyvtárat. A magyar és angol tartalmat azonos fogalmi azonosítókhoz kapcsoljátok, de önálló URL-ekkel és fordítási állapottal kezeljétek; a hiányzó angol részt ne tüntessétek fel kész fordításként.
+
+## 3. Az első három lépés — és ami várhat
+
+1. **Mérjetek és figyeljetek:** lassú útvonalak, keresési hibák, mobilos olvashatóság; rövid feladatpróbák mind a négy célcsoportból.
+2. **Készítsetek egy olvasási szeletet:** egy fejezet, egy szólap és egy hosszú motívumcikk gyors, mobilbarát HTML-ben, működő mélységváltással és hivatkozásokkal.
+3. **Vezessétek be a blokkmodellt és az előállítási folyamatot**, ellenőrzésekkel: hiányzó fordítás, törött hivatkozás, téves jogosultság, véletlenül közzétett védett tartalom.
+
+**Most ne:** teljes SPA-t, natív alkalmazást, saját keresőinfrastruktúrát, teljes offline szinkront, közösségi rendszert vagy forrás nélküli MI-válaszadót építsetek. Jegyzetelést és hangot csak igazolt olvasói igény és tisztázott jogok után priorizáljatok.
+
+## 4. Fő kockázatok
+
+A túlzsúfolt első képernyő elriasztja az olvasót; a lassú keresés megtöri a kutatási folyamatot. A vers és az alapvető magyarázat közé tett fizetőfal bizalomvesztést okozhat. A „mélység” és „előfizetés” összekeverése zavaró; az elrejtett, de letöltött fizetős adat pedig hozzáférési hiba. Végül a forrásmegjelölés nélküli MI-összefoglaló vagy ellenőrizetlen szótári jogállás a tudományos hitelességet veszélyezteti.
+
+**Öt sorban:**  
+Mobilon is kényelmes, gyors HTML-olvasóval induljatok.  
+Az alapnézet legyen egyszerű, az apparátus megnyitható.  
+A nyilvános tartalmat készítsétek elő; a védettet szerver ellenőrizze.  
+Előbb a keresést és a valódi olvasói feladatokat mérjétek.  
+Offline, MI és közösség csak későbbi, igazolt igényre épüljön.

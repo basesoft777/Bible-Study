@@ -1,0 +1,22 @@
+# proveniencia: scope=meres_5 | forras=OpenRouter batch batch-1795602024-BO9FxyqJmMqPAw9wr14j, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T11:29:42
+tetel_azonosito	tipus(szoveg/szerkezet/kezi)	minta	vart_db_regi	feltetel_vagy_kezi_teendo
+O99	szoveg	A lánc 1 kulcsszava a motívum helyeit összekötő egyes héber szavak	1	Ha eltűnik, kézzel ellenőrizni kell, hogy az 1.2-re való utalás is helyes-e.
+O100	szerkezet	láncon kívüli 30 versből 25|||^A motívum ószövetségi helyei 35 versre terjednek\..*30 versben	1|||1	Mindkettő találat = a régi lapon szereplő két eltérő mérési állítás együtt maradt; az új számok egyezését kézzel is ellenőrizni kell.
+O101	szoveg	\(n/N\)|40% alatt	3	Kevesebb találat = kevesebb olvasónak kitett mérési kikötés.
+O102	szoveg	Az 1 görög szócsaládból 1 esetében	1	Nincs találat = ez az érthetetlen sablonkitöltés eltűnt.
+O103	szoveg	\(együtt-idézés\)|lekérdezve:	25	Kevesebb találat = kevesebb készítői jelölés vagy lekérdezési adat; az eszköznév kezelését külön is ellenőrizni kell.
+O104	szerkezet	Jeromos a Zsolt 77:17 „a mélységek megrendültek”|||Egy versláncban idézi a következő helyeket: 1Móz 1:2, Jób 38:16	2|||3	Bármelyik minta egynél több találata = az adott tanúleírás több hely alatt ismétlődik.
+O105	szoveg	\*\[Sefaria\]|\*HOMILIES ON GENESIS 1\.1\*|Apologia\)\*\*	3	Kevesebb találat = kevesebb megjelölt nyers címhiba; a többi műcímet kézzel is át kell nézni.
+O106	szoveg	Psalm 76	2	Nincs találat = ez a jelöletlen számozás eltűnt; a versfelsorolás értelmét kézzel kell ellenőrizni.
+O108	szerkezet	ugyanezt a kapcsolatot|||^\| \[Luk 8:31\].*Glossa Ordinaria.* · latin \|	1|||1	Az első találat a tisztázatlan visszautalás, a második a kor nélküli tanúsor; mindkettő megszűnését külön kell vizsgálni.
+O109	szoveg	\(Keresve: OpenAlex, Crossref	2	Kevesebb találat = kevesebb szakirodalom helyén álló keresési napló.
+O110	szerkezet	\*\*Hogyan hivatkozz:\*\* az idézési forma|||még nem idézhető	1|||1	Mindkettő találat = az átutalás és az idézési tilalom együtt áll; a feloldott idézési útmutatót kézzel kell ellenőrizni.
+O111	szoveg	^- TBES[GH] .* \((?:a|az) STEPBible .* \(TBES[GH]\)	2	Kevesebb találat = kevesebb egymásba ágyazott forrásfeloldás; a Septuaginta, a TSK és a Thayer besorolását kézzel kell ellenőrizni.
+O112	szerkezet	^- Funkciókapcsolók táblája.*\(minden jog fenntartva\)|||^\| Funkciókapcsolók táblája \| minden jog fenntartva \|	1|||1	Mindkettő találat = ugyanaz a licenccel ellátott forrástétel az Irodalomban és a Kolofonban is szerepel.
+O113	szoveg	Funkciókapcsolók táblája|\(közkincs\) \(közkincs\)	3	Kevesebb találat = kevesebb belső táblanév vagy megkettőzött licencjelölés.
+O114	szerkezet	^\| Sablon-megfelelőség \| v14 \|$|||^\| (?:Státusz|Kiadás) \| nincs kiadva — feldolgozás alatt \|$	1|||2	Az első találat belső verziókód; a második mintából két találat = a Státusz és a Kiadás értéke azonos.
+O115	szerkezet	A héber Biblia tehóm szava a föld alatti|||vízi/kozmikus káosz-képzetek általában	2|||2	Bármelyik minta két találata = az adott szövegrész a lap elején és a Kolofonban is áll.
+O116	szoveg	hangerőt \(a közös szavak és szópárok\)|keltezési réteg nincs	2	Kevesebb találat = kevesebb belső fogalmakra képezett módszertani fordulat; az új magyarázat érthetőségét kézzel kell megítélni.
+O117	szoveg	`lexica` repó|lexikonoldal	3	Kevesebb találat = kevesebb belső szó; az angol licencmondatok megtartásáról kézzel kell dönteni.
+O118	szerkezet	^Hogyan hivatkozz erre a szócikkre|||^\*Ez a rész a motívum hivatkozási adatait	1|||1	Mindkettő találat = a 12. szakasz két egymást követő, azonos szerepű bevezetője megmaradt; a Kolofon bevezetőit is kézzel kell összevetni.
+O119	szoveg	(?:TEREMT-001_KIZARASOK|ALVIL-001_TUDOMANYOS)\.md	7	Kevesebb találat = kevesebb fájlnévként megjelenő hivatkozási cél.

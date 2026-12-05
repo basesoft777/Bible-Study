@@ -1,0 +1,25 @@
+# proveniencia: scope=meres_4 | forras=OpenRouter batch batch-1795602024-BO9FxyqJmMqPAw9wr14j, modell=openai/gpt-6-sol, provider=OpenAI, kód: origin/main@8ac27ef9 | ts=2026-11-25T11:29:42
+tetel_azonosito	tipus(szoveg/szerkezet/kezi)	minta	vart_db_regi	feltetel_vagy_kezi_teendo
+O74	szerkezet	\| רַחַב \| rachav \|||רַחַב \(rahab,	1+1	Mindkét alak találata jelzi az eltérő kiejtést; a jelentés és a tehóm írásképének egységességét külön kézzel ellenőrizni kell.
+O75	szerkezet	(?:görög|héber) szavak egyikének jelentése sem egyértelmű|||(?:többségén|szinte mindenütt) egyértelmű	2+2	Hiba, ha ugyanazon 4.9-es bekezdésben mindkét állítás szerepel.
+O76	szerkezet	A héber szavak egyikének jelentése sem egyértelmű|||3 helyen nincs hozzárendelés	1+1	Mindkét találat esetén ellenőrizni kell, hogy a hiányzó hozzárendelést nem kétértelműségként írja-e le a lap.
+O77	szerkezet	2\\\. \*\(külön meghatározás nélkül\)\*|||A második a tenger mélye	1+1	Hiba, ha a 2. jelentés egyszer meghatározás nélkül, máshol meghatározással szerepel.
+O78	szoveg	Albr ZAW|status constructus	2	A nyers, feloldatlan kifejezés találata hiba.
+O79	szoveg	\(hivatkozás nélkül\)|5Móz 33…|Pél…	3	A hibás címke vagy a megszakadt szöveg találata hiba.
+O80	szoveg	,;|׳אֶלת־קוֺרַא	2	A hibás írásjel vagy torz héber részlet találata hiba; a többi magyarázatlan jelet kézzel is át kell nézni.
+O81	szoveg	2\. 5\. örvény|si vera lectio|l\. הפך	3	A nyers BDB-maradvány találata hiba.
+O82	szoveg	\| πόντος \(\[Pontosz\]	1	A táblázatban Pontoszként feloldott πόντος találata hiba.
+O83	szoveg	görög tartalmi szóval|· H8415$|Forrás: a grammatikai szavak listája	3	A gépi kifejezés, az árva kód vagy a hibás forrássor találata hiba.
+O84	szerkezet	A lánc héber szavainak rokon nyelvi alakjai|||BDB-szócikkben nincs rokon nyelvi adat	1+1	Hiba, ha a bevezető adatot ígér, de a táblázat szerint nincs adat; a 9. szakasz visszautalását is ellenőrizni kell.
+O85	szoveg	^### Nyelvfüggetlen szerepek$|^### Miért fontos ez a lelet$|nem negatív lelet	3	A belső munkaszó találata hiba.
+O86	szoveg	\(0 tiltott téma\)|a tematikus index döntései	3	A belső szabály vagy tábla nevének találata hiba.
+O88	szoveg	ἄβυσσος \(ἄβυσσος,	11	Az ismételt szóalak találata hiba.
+O89	szoveg	\*\(társítás\)\*|LXX-minusz=0|nincs újszövetségi pár=0	3	A belső kategória vagy fölösleges nullás érték találata hiba.
+O90	szoveg	15 olvasói szavazatot|MEK 00161	2	A magyarázatlan kifejezés vagy kód találata hiba; a többes szám helyességét kézzel kell nézni.
+O91	szerkezet	A 36 utalásból 1 a motívum két saját helyét köti össze|a 5%-a|||Károli-KH: 1Móz 49:22-26	2+1	Az első minta nyelvi hibát is jelez; a két minta együttes találatánál a saját helyre mutató utalások számítását is ellenőrizni kell.
+O92	szoveg	Kereszthivatkozásból minősített jelölt	1	A belső kategória találata hiba.
+O93	szerkezet	^.*nincs rögzített kapcsolat\.$|még nincs ilyen|||^Soronként, miért kapta a fenti kapcsolat	3+1	Hiba, ha az ismételt üresági állítások mellett az Alátámasztás nem létező kapcsolatot vezet be.
+O94	szerkezet	még nincs ilyen|||Károli-KH: 1Móz 49:22-26	1+1	A két találat együtt lehetséges ellentmondást jelez; kézzel kell eldönteni, ugyanazt jelenti-e itt a „kapcsolat”.
+O95	szoveg	ALVIL-001 1\)|\[ALVIL-001\]	2	A prózában vagy a link feliratában motívumnév helyett álló azonosító találata hiba.
+O96	szoveg	beépített motívumközi döntés	1	A belső folyamat megnevezésének találata hiba.
+O97	szoveg	Mért: közös vers|^\| Kapcsolódó motívum \| Itt \| Ott \|	2	A belső indok vagy az érthetetlen táblázatfejléc találata hiba.

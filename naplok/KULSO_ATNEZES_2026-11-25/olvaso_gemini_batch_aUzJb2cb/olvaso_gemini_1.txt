@@ -1,0 +1,73 @@
+# proveniencia: scope=olvaso_gemini_1 | forras=OpenRouter batch batch-1795686364-HoKgd9JMq6cHaUzJb2cb, modell=google/gemini-4-hydrogen, provider=Google, kód: origin/main@8ac27ef9 | ts=2026-11-26T10:55:44
+*(Megjegyzés a bizonyossági szintekhez: a nagy bibliai alkalmazások pontos 2024–2026-os belső használati statisztikái nem nyilvánosak, ezért az alábbi állítások nyilvános termékirányokra és UX-mintákra épülnek, pontos számok kitalálása nélkül.)*
+
+---
+
+## 1. Trendek (2024–2026)
+
+* **Mobil kontra asztali használat:** A napi olvasók és hallgatók túlnyomórészt mobilon fogyasztanak tartalmat (YouVersion, Dwell) – *általános tapasztalat*. A mélyebb exegézis, többablakos párhuzamos elemzés és motívumkutatás viszont továbbra is erősen asztali/tabletes műfaj (Logos, Accordance, STEPBible) – *általános tapasztalat*. A lelkészek és hallgatók mindkét környezet között váltanak (útközben olvasás, íróasztalnál jegyzetelés/készülés) – *feltevés*.
+* **Sebesség és offline működés:** Az azonnali (szub-másodperces) lapváltás ma alapelvárás; a 1–3 másodperces várakozás gyors lemorzsolódást okoz – *általános tapasztalat*. Az offline elérés templomi, tábori vagy utazási helyzetekben fontos, de főként a bibliai alapszövegnél elvárt, nem feltétlenül a teljes tudományos apparátusnál – *általános tapasztalat*.
+* **Fokozatos elmélyülés (progressive disclosure):** A felhasználók idegenkednek a zsúfolt „műszerfal-felületektől” (gyakori kritika a régebbi STEPBible vagy Accordance nézeteknél). A modern olvasók (BibleProject, korszerű tudásbázisok) tiszta szövegképet adnak, és csak kattintásra/lebegtetésre nyitnak meg oldalsávot vagy felugró kártyát – *általános tapasztalat*.
+* **Interlineáris nézet és szókártyák:** A folyamatos, két-háromsoros interlineáris nézet mobilon nehezen olvasható; a felhasználók az érinthető szavakat (tap-to-word) részesítik előnyben, ahol a tiszta magyar/eredeti szövegre koppintva nyílik meg a Strong-kártya és a szótár – *általános tapasztalat*.
+* **Keresés:** Elvárás a gépelési hibát tűrő, azonnali keresés és a szótári alakra (lemmára/Strong-számra) szűrés a kutatóknál – *általános tapasztalat*. A szemantikus (jelentésalapú) keresés terjedőben van – *ismert tény (termékirányok alapján)*.
+* **Jegyzetelés és kiemelés:** Az áhítati és napi appokban (YouVersion, Olive Tree) alapfunkció – *ismert tény*. Egy lexikon- és referenciaolvasónál azonban a felhasználók többsége inkább csak olvas, másol és hivatkozik (mint a Wikipédián vagy a Blue Letter Bible weben), a mély jegyzetelést már meglévő saját eszközében (Word, Notion, Obsidian) végzi – *feltevés*.
+* **Hang (audio):** A hangos Biblia népszerű (Dwell, YouVersion) – *ismert tény*. Tudományos motívumlexikon esetében viszont a hangosítás másodlagos az áttekinthető táblázatokhoz és hivatkozásokhoz képest – *feltevés*.
+* **MI-alapú funkciók:** A nagy szereplők (pl. Logos Smart Search) bevezették a MI-alapú összegzést és keresést – *ismert tény*. Ugyanakkor a teológiai és kutatói közönség bizalmatlan a generált magyarázatokkal („hallucinációval”) szemben; csak szigorúan forráshoz kötött, ellenőrizhető MI-segítséget fogad el – *általános tapasztalat / feltevés*.
+* **Közösségi funkciók:** A közösségi olvasási tervek a tömegappokban működnek (YouVersion) – *ismert tény*. Tudományos lexikonban a nyilvános kommentelés vagy közösségi zaj inkább rontja a hitelességet – *feltevés*.
+* **Előfizetési modellek:** Még a hagyományos egyszeri vásárlásos rendszerek is előfizetés felé mozdultak (a Logos 2024-ben előfizetéses csomagokra állt át) – *ismert tény*. Ugyanakkor erős az előfizetés-fáradtság: a felhasználók az alap bibliai szöveget és az alapvető Strong-keresőt ingyen várják el (lásd STEPBible, Blue Letter Bible), és csak a magas hozzáadott értékű szintézisért fizetnek – *általános tapasztalat*. Magyar piacon a fizetési hajlandóság alacsonyabb, mint az angolszász területen – *feltevés*.
+
+---
+
+## 2. Javasolt architektúra
+
+Kis csapatra és alacsony üzemeltetési kapacitásra a **„statikus mag + vékony dinamikus API” (hibrid SSG/Edge) architektúra** a legoptimálisabb. A bibliai szöveg, a Strong-adatok és a motívumcikkek ritkán változnak: felesleges minden megnyitásnál élő Python-szerverrel és SQLite-lekérdezésekkel kiszolgálni őket.
+
+* **Kliens és megjelenítés (Islands / Hibrid statikus oldal + PWA-héj):**
+  Ne építsetek nehéz, kliensoldalon mindent újraszámoló SPA-t (az rontja a SEO-t és a mobil teljesítményt). Használjatok előre generált HTML-oldalakat (pl. a meglévő Python-generátorral vagy Astro keretrendszerrel statikus HTML/JSON kimenetre fordítva), kis interaktív kliensoldali komponensekkel (szókártya-fiók, mélységváltó). Ez a **1–3 másodperces indulást 100–200 ms alá csökkenti** CDN-ről (pl. Cloudflare Pages).
+* **Adatkiszolgálás és a 4D blokk-jegyzék megvalósítása:**
+  A blokk-jegyzék kiváló koncepció, de biztonsági szempontból ketté kell választani:
+  1. *Ingyenes réteg (`kezdő` mélység, nyilvános előnézetek):* Build-időben (Python) előre legenerált statikus HTML/JSON blokkok a `nézet × nyelv` kombinációkra. Nulla adatbázis-terhelés, teljes Google-indexelhetőség.
+  2. *Előfizetéses réteg (`haladó` és `kutató` blokkok):* **Tilos** ezeket a kliensoldalon egyszerű CSS-sel elrejteni, mert kinyerhetők a forráskódból. A Python-generátor készítsen belőlük kulcs-érték JSON csomagokat, amelyeket csak egy vékony, állapotmentes API (pl. FastAPI vagy Cloudflare Worker) ad ki bejelentkezett token alapján, és a kliens dinamikusan tölt be a blokk-jegyzék megfelelő helyére.
+* **Keresés:**
+  Kettős megoldás alacsony üzemeltetéssel:
+  * *Motívumcikkek és szókártyák:* Statikus, böngészőben futó index (pl. **Pagefind**), amely csak a szükséges indexszeleteket tölti le – nulla szerverüzemeltetés.
+  * *Teljes Biblia + Strong/lemma keresés:* A 31 ezer vers kliensre töltése mobilhálózaton túl nagy; ehhez maradjon egy kicsi, **csak olvasható SQLite FTS5** mikroszolgáltatás (előre indexelt táblákkal, így a jelenlegi lassú lekérdezések pár milliszekundumra gyorsulnak).
+* **Offline / PWA:**
+  A PWA-t *fokozatos kiegészítésként* vezessétek be: a Service Worker tárolja a felületet és a legutóbb olvasott fejezeteket/cikkeket. Ne kényszerítsétek rá a teljes adatbázis azonnali letöltését! Később egy „Károli + alap szókártyák letöltése offline olvasáshoz” gomb (tömörítve kb. 10–20 MB) elegendő.
+* **Jogosultság és fizetés:**
+  Ne írjatok saját számlázást és hitelesítést. Használjatok menedzselt megoldást (pl. **Supabase Auth vagy Clerk + Stripe Checkout**, magyar számlázáshoz Billingo/Számlázz.hu összekötéssel). A jogosultság egy egyszerű szerepkör (`free` / `pro` / `scholar`) a JWT tokenben, amely közvetlenül meghatározza a maximálisan lekérhető mélység-szintet.
+* **Kétnyelvűség (HU/EN):**
+  URL-alapú útvonalak (`/hu/...`, `/en/...`) a keresőoptimalizálás miatt. A blokk-jegyzék minden blokkja tartalmazzon nyelvi megjelölést és tartalék (fallback) szabályt: ha egy szótári bejegyzés (pl. LSJ) még nincs magyarítva, a rendszer jelenítse meg az angolt egy apró `[EN]` címkével, ne maradjon üres lyuk.
+
+---
+
+## 3. Prioritás
+
+### Első 3 lépés
+1. **Statikus kimenet és sebesség-optimalizálás:** A Python-generátor állítson elő gyors, CDN-ről kiszolgálható HTML/JSON csomagokat a fő olvasási útvonalakra, és kerüljön be az FTS5 index az SQLite-ba. Így azonnal megszűnik az 1–3 másodperces lassulás.
+2. **Olvasói UX és 4D blokk-séma rögzítése (először ingyenes mélységekkel):** Tervezzétek meg a tiszta olvasófelületet: érintésre nyíló szókártya-fiók, stabil hivatkozható URL-ek és a `kezdő / haladó / kutató` nézetváltó prototípusa.
+3. **Vékony jogosultsági és fizetési réteg bekapcsolása:** A mért felhasználói viselkedés alapján kössétek be a menedzselt auth + Stripe rendszert a `haladó/kutató` blokkok külön API-s kiszolgálására.
+
+### Mit NE csináljunk most
+* **Ne fejlesszetek natív mobilappot (iOS/Android)** és ne erőltessétek a teljes offline adatbázis-szinkronizációt az első verzióban.
+* **Ne építsetek saját felhasználókezelést, jegyzet-szinkronizációt, kiemelés-tárolót vagy közösségi funkciókat** (kommentek, fórum).
+* **Ne integráljatok MI-chatbotot** – a forráskritikus közönségnél a félreértelmezés presztízsveszteséget okoz, miközben a valódi érték a megbízható lexikonanyag.
+* **Ne lokalizáljátok azonnal az egész felületet angolra**, amíg a magyar olvasói modell és blokk-felépítés nem bizonyított.
+
+---
+
+## 4. Kockázatok
+
+* **„Teológus-űrhajó” szindróma (túlzsúfoltság):** Ha alapértelmezésben egyszerre látszik a Strong-kód, az LXX-párhuzam, a TSK és a héber ragozás, a kezdő olvasó azonnal bezárja az oldalt. A `kezdő` mélység legyen radikálisan letisztult.
+* **Rossz helyre húzott fizetőfal:** A magyar közönség érzékeny rá, ha a Károli-szöveg, az alap Strong-jelentés vagy az alap kereszthivatkozás fizetős (hiszen ezek máshol ingyenesek). Fizetőfal mögé kizárólag az egyedi tudományos szintézis (motívumcikkek mély blokkjai, ókori fordítások, hatástörténet, kutatói táblázatok) kerüljön, egyértelmű „mit kapsz előfizetéssel” előnézettel.
+* **Töredezett navigáció és elvesző kontextus:** Bibliai kutatásnál a felhasználó gyorsan ugrik vers → szókártya → motívumcikk → másik vers között. Ha az új felületen nem működik hibátlanul a böngésző „Vissza” gombja, vagy lassú a fióknyitás, az olvasási folyamat szétesik.
+* **Idézhetőség hiánya:** Teológusoknak és kutatóknak kellenek a stabil permalinkek (akár vers-, szó- és motívumblokk-szintre is) és egy gombnyomásos hivatkozásmásolás; ha a blokkosítás miatt az URL-ek nem stabilak, a tudományos közönség nem fog rá hivatkozni.
+
+---
+
+## Összefoglaló
+A mai bibliaolvasók a mobilon is gyors, letisztult, kattintásra mélyülő felületet várják el, míg a kutatók a megbízható, stabilan hivatkozható forrásmunkát keresik.
+Ehhez hagyjátok el a kizárólag élő Python-lekérdezésekre épülő kiszolgálást, és váltsatok statikus CDN-es alapra (ingyenes blokkok) + vékony API-ra (fizetős kutatói blokkok).
+Az első fázisban a sebességet (1–3 s megszüntetése), a tiszta érintésalapú szókártya-UX-et és a 4D blokk-sémát rakjátok rendbe, saját jegyzetelés, MI és natív app nélkül.
+A keresést osszátok meg egy kliensoldali motívumindex (Pagefind) és egy gyors, csak olvasható SQLite FTS5 mikroszolgáltatás között.
+Kerüljétek a túlzsúfolt kezdőnézetet és a rossz helyre tett fizetőfalat: az alap bibliai és szótári réteg maradjon ingyenes, a fizetős szint pedig a mély tudományos szintézist adja.
