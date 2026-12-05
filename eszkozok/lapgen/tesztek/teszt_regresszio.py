@@ -430,6 +430,36 @@ class HashOrKapu(unittest.TestCase):
             shutil.rmtree(d)
 
 
+class SzamlaloMondatok(unittest.TestCase):
+    """A számlálók a lap mai mondatait olvassák (Z16): az 5. szakasz összegsora (a nullás tag elmarad, a hiányzó tag
+    0; a függőben és a számozás miatti eset külön mondat), az 1.3 tábla (a „Döntésre vár” sor hiánya 0)."""
+
+    def test_az_osszegsor_tagjai(self):
+        import kozos
+        szoveg = ('*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset. '
+                  '3 esetben a megfelelő nincs megállapítva.*')
+        ertek = R._lxx_osszesites(kozos.GYOKER, szoveg)
+        self.assertEqual(ertek, {'egyező': 13, 'ugyanaz a szócsalád': 2, 'eltérő': 0, 'pár nélkül': 0,
+                                 'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0})
+
+    def test_ismeretlen_tag_megall(self):
+        import kozos
+        with self.assertRaises(ValueError):
+            R._lxx_osszesites(kozos.GYOKER, '*Összesen: 4 egyező és 2 ismeretlen fajtájú eset.*')
+
+    def test_nincs_osszegsor(self):
+        import kozos
+        self.assertIsNone(R._lxx_osszesites(kozos.GYOKER, 'A motívum ószövetségi helyei 3 versre terjednek.'))
+
+    def test_a_dontesi_ut_tablaja(self):
+        import kozos
+        szoveg = ('| **Megvizsgált versek összesen** | **1\u00a0840** | x |\n| **Csoportosan kizárva** | **1542** | x |\n'
+                  '| **Egyenként elbírálva és elutasítva** | **242** | x |\n| **A motívumhoz tartozik** | **56** | x |\n')
+        self.assertEqual(R._dontesi_ut_tabla(kozos.GYOKER, szoveg),
+                         {'megvizsgált': 1840, 'csoport': 1542, 'egyen': 242, 'bent': 56, 'nyitva': 0})
+        self.assertIsNone(R._dontesi_ut_tabla(kozos.GYOKER, szoveg.split('\n', 1)[1]))
+
+
 class Szamlalok(unittest.TestCase):
     """A brief 8.2/1 független számlálói (S9b; a 10. ellenőrzés 4. tétele): a lapon kimondott számok és a regresszió
     saját számlálása az adattáblákból, mindkét mintalapon."""

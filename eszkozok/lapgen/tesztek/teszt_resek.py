@@ -147,7 +147,9 @@ class Szakirodalom(unittest.TestCase):
         sorok = [s.szoveg for s in iro.kesz() if s.szoveg.startswith('*Szakirodalom:*')]
         self.assertEqual(len(sorok), 3)
         self.assertTrue(any(s.endswith('(Carr, 2020; a teljes hivatkozás a 12. szakaszban.)') for s in sorok))
-        self.assertTrue(any(s.endswith('(Keresve: OpenAlex, Crossref, 2026-11-11.)') for s in sorok))
+        # a hiány-sor alakja: `res.szakirodalom.hiany` (D34)
+        self.assertTrue(any(s.endswith('*(A keresés az OpenAlex és a Crossref adatbázisában történt, 2026-11-11.)*')
+                            for s in sorok))
 
     def test_a_12_szakasz_szama_a_szakaszrendbol(self):
         """GK-10: a szakaszrend változásával a szakirodalom-sor hivatkozása is változik (a 11. és a 12. szakasz

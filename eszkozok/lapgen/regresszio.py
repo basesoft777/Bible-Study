@@ -410,27 +410,78 @@ KAROLI_KH_TSV = 'konkordancia/Karoli_KH_javitott.tsv'
 LXX_KONYVTAR = 'konkordancia/LXX_OS'
 LXX_DONTES_TSV = 'adat/lxx_dontesek.tsv'
 LXX_MINUSZ = 'lxx_minusz'
-_OSSZESITES_RX = re.compile(r'\*Összesítés: ([^*\n]+)\.\*')
-_OSSZ_ELEM_RX = re.compile(r'([^=,]+)=(\d+)')
-_MEGALLAPITOTT_RX = re.compile(r'ezek (\d+) megállapított versében')
+# Az 5. szakasz összegsora (O89, a Z16 óta): „*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög
+# megfelelő nélküli eset.*”, utána a függőben maradt és a számozás miatt nem párosított eset külön mondatban; a nullás
+# tag elmarad (a hiányzó tag 0). A tagok neve a sablontábla `s5.osszesites.eset.*` soraiból jön (`_lxx_tagok`).
+_OSSZESITES_RX = re.compile(r'\*Összesen: ([^*\n]+?) eset\.')
+_OSSZ_ELEM_RX = re.compile(r'(\d+) ([^,]+?)(?:, | és |$)')
+_MEGALLAPITOTT_RX = re.compile(r'Ezek (\d+) ószövetségi versében')
+SABLON_TSV = 'adat/lapgen_sablonok.tsv'
+# a számláló neve → a sablon kulcsa (az esetfajta; a régi „Összesítés: egyező=…” alak nevei a jelentésben maradnak)
+_LXX_TAG = (('egyező', 's5.osszesites.eset.egyezo'), ('ugyanaz a szócsalád', 's5.osszesites.eset.szocsalad'),
+            ('eltérő', 's5.osszesites.eset.eltero'), ('pár nélkül', 's5.osszesites.eset.nincs_par'),
+            ('LXX-minusz', 's5.osszesites.eset.minusz'))
+_LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'))
+# az 1.3 tábla sorai (a Z16 óta az összeadó mondat helyett, Z13 O20): név → a sablon kulcsa; a „Döntésre vár” sor
+# csak nem nulla értékkel áll (a hiányzó sor 0)
+_DONTESI_UT_SOR = (('megvizsgált', 'd13.osszes.nev'), ('csoport', 'd13.csoport.nev'), ('egyen', 'd13.egyen.nev'),
+                   ('bent', 'd13.bent.nev'), ('nyitva', 'd13.nyitva.nev'))
 # A független számlálás ismert, döntésre váró eltérései (motívum, számláló) → a nyitott tétel: a sor „ELTÉR (ismert)”
 # jelzést kap, és nem buktat. Csak a megnevezett számra és értékpárra szól (más eltérés BUKÁS marad). Üres: az
 # egyetlen tétele (N196) szerkesztői döntéssel (2026-11-23, részenként) megszűnt.
 ISMERT_ELTERES = {}
 TSK_KUSZOB = 15   # egyezik a `konfig.TSK_SZAVAZAT_KUSZOB` értékével (a régi Votes ≥ 15)
-_KH_RX = re.compile(r'A motívum (\d+) helyéből (\d+) helyről mutat utalás[^.]*, összesen (\d+)')
+# a 6. szakasz hatókör-mondata (`s6.hatokor`, a Z16 óta)
+_KH_RX = re.compile(r'A motívum (\d+) helye közül (\d+) helyhez összesen (\d+) utalás')
 OSZ_KONYVEK_SZAMA = 39
 _TARTOMANY_RX = re.compile(r'(.+ \d+):(\d+)[-–](\d+)$')
 _CSOPORT_RX = re.compile(r'blokk-(?:kizárás|sor)[^:|]*:\s*(\d+) vers')
 _LISTA_RX = re.compile(r'\b(blokk|osztaly)=([^),\s]+)')
 _HALO_RX = re.compile(r'halo=(\w+)')
 _SZAM = r'(\d[\d\u00a0 ]*)'
-_OSSZEADAS_RX = re.compile(r'\*\*Összeadás:\*\* ' + _SZAM + r' \(a motívumhoz tartozik\) \+ ' + _SZAM
-                           + r' \(csoportosan kizárva\) \+ ' + _SZAM + r' \(egyenként elutasítva\) = ' + _SZAM
-                           + r' megvizsgált vers\. Döntés nélkül maradt vers: ' + _SZAM + r'\.')
 _OSZ_VERSEK_RX = re.compile(r'A motívum ószövetségi helyei (\d+) versre terjednek')
 _IGE_VERSEK_RX = re.compile(r'amelyekben az ige a héber szövegben áll \((\d+) vers\)')
 _TABLA_HELY_RX = re.compile(r'^\| \[([^\]]+)\]\(#ige-')
+
+
+def _sablon(gyoker, kulcs):
+    """A sablontábla egy mondata (a lap szövegének mintája; a számot a számláló maga számolja)."""
+    for r in _tabla_sorai(os.path.join(gyoker, SABLON_TSV)):
+        if r['kulcs'] == kulcs:
+            return r['mondat']
+    raise KeyError('%s: nincs a sablontáblában' % kulcs)
+
+
+def _dontesi_ut_tabla(gyoker, szoveg):
+    """Az 1.3 tábla számai ({név: szám}); None, ha a tábla nem áll a lapon (a „Döntésre vár” sor hiánya 0)."""
+    ertek = {}
+    for nev, kulcs in _DONTESI_UT_SOR:
+        m = re.search(r'^\| ' + re.escape(_sablon(gyoker, kulcs)) + r' \| \*\*' + _SZAM + r'\*\* \|', szoveg, re.M)
+        if m:
+            ertek[nev] = _szam(m.group(1))
+    if set(ertek) < {'megvizsgált', 'csoport', 'egyen', 'bent'}:
+        return None
+    ertek.setdefault('nyitva', 0)
+    return ertek
+
+
+def _lxx_osszesites(gyoker, szoveg):
+    """Az 5. szakasz összegsorának számai ({név: szám}, a hiányzó tag 0); None, ha a sor nem áll a lapon."""
+    m = _OSSZESITES_RX.search(szoveg)
+    if not m:
+        return None
+    nevek = {_sablon(gyoker, kulcs).replace('{n} ', '', 1): nev for nev, kulcs in _LXX_TAG}
+    ertek = {nev: 0 for nev, _k in _LXX_TAG + _LXX_KULON}
+    for db, tag in _OSSZ_ELEM_RX.findall(m.group(1)):
+        if tag not in nevek:
+            raise ValueError('5.: ismeretlen tag az összegsorban: %r' % tag)
+        ertek[nevek[tag]] = int(db)
+    for nev, kulcs in _LXX_KULON:
+        minta = re.escape(_sablon(gyoker, kulcs)).replace(re.escape('{n}'), r'(\d+)')
+        m2 = re.search(minta, szoveg)
+        if m2:
+            ertek[nev] = int(m2.group(1))
+    return ertek
 
 
 def _szam(szoveg):
@@ -567,9 +618,9 @@ def szamlalok(motivum, uj_konyvtar, gyoker=GYOKER):
     bent = []
     for r in elof:
         bent.extend(v for v in _versek(r['igehely']) if v not in bent)
-    m = _OSSZEADAS_RX.search(_szakasz_szovege(lap, 1))
+    t = _dontesi_ut_tabla(gyoker, _szakasz_szovege(lap, 1))
     csoport, egyen, nyitva = _szamolt_dontesi_ut(motivum, gyoker, set(bent))
-    lapon = [_szam(x) for x in m.groups()] if m else [None] * 5
+    lapon = [t[k] for k in ('bent', 'csoport', 'egyen', 'megvizsgált', 'nyitva')] if t else [None] * 5
     for nev, a, b in zip(('motívum versei (1.)', 'csoportosan kizárva (1.)', 'egyenként elutasítva (1.)',
                           'megvizsgált versek (1.)', 'döntés nélkül (1.)'),
                          lapon, (len(bent), csoport, egyen, len(bent) + csoport + egyen + nyitva, nyitva)):
@@ -588,9 +639,8 @@ def szamlalok(motivum, uj_konyvtar, gyoker=GYOKER):
     # felosztás a generátor szótő-algoritmusa: azt a számláló nem ismétli meg, csak a megállapított versek számának
     # azonosságát méri a lap saját összesítésével (egyező + szócsalád + eltérő)
     otodik = _szakasz_szovege(lap, 5)
-    m = _OSSZESITES_RX.search(otodik)
-    if m:
-        ertek = {k.strip(): int(v) for k, v in _OSSZ_ELEM_RX.findall(m.group(1))}
+    ertek = _lxx_osszesites(gyoker, otodik)
+    if ertek is not None:
         ki.append(('LXX: az összesítés összege (5.)', sum(ertek.values()), len(osz_versek)))
         gorog = {int(t[1:]) for r in elof for t in re.findall(r'\bG\d{1,4}\b', r['strong'] + ' ' + r['gerinc_elem'])}
         egyezo = _lxx_egyezo(gyoker, set(osz_versek), gorog)
@@ -601,7 +651,7 @@ def szamlalok(motivum, uj_konyvtar, gyoker=GYOKER):
         m2 = _MEGALLAPITOTT_RX.search(otodik)
         if m2:
             ki.append(('LXX: megállapított = egyező + szócsalád + eltérő (5.)', int(m2.group(1)),
-                       ertek.get('egyező', 0) + ertek.get('ugyanaz a szócsalád', 0) + ertek.get('eltérő', 0)))
+                       ertek['egyező'] + ertek['ugyanaz a szócsalád'] + ertek['eltérő']))
     # a szópár-lánc: a szópár első (ige) tagja a héber szövegben
     par = next((r['gerinc_elem'].split('+')[0] for r in elof if '+' in r.get('gerinc_elem', '')), None)
     m = _IGE_VERSEK_RX.search(_szakasz_szovege(lap, 9))
