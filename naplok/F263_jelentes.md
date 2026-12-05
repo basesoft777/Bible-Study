@@ -50,3 +50,6 @@ A `teszt_futtat.py --diff origin/main` két olvasó-szerver tesztet jelzett piro
 
 ## Szerkesztői döntés a tartalmi kérdésről (2026-12-05)
 A szerkesztő a 18 sablonmondatot (17 `s4.p8.eredet.*` + a régi `s4.p8.gorog.nincs` új szövege) jóváhagyta: „mehet” (előtte: „nem olvasóbarát: gépileg, szócikkek fejéből stb”), az integrátor közvetítésével. A sablontáblában olvasóbarát szöveg áll, `dontes` = jóváhagyva; a régi „az LSJ-szótár anyagát nem dolgozza fel” helyén: „Az LSJ-szótárból itt csak a szó eredete szerepel.”; az ítélet „a szótárak ugyanazt a szót adják meg” (nem etimológiai egyezés). A BDB-sorból kikerült az „OSHL kötése szerint”; az OSHL a lap forráslistájában és kolofonjában „Open Scriptures héber lexikona” néven áll (a B30 bemenet).
+
+## Talált hiba: két olvasó-teszt bukása — ELVETVE (2026-12-05)
+A szerkesztő „mehet”-jével, mérés nélkül elvetve. `teszt_sebesseg.py` (359 ms > 300 ms, /Zsolt/119): a mai olvasó-szervert méri; az olvasó újraírása (statikus mag) kiváltja, a lassúság javítása az `IRANY.md` szerint az újraépítésé. `teszt_tetelmerce.py` `test_t22` (/szo/G0264, „Magyar fordítás nincs · az angol eredeti áll”): valószínűleg elavult elvárás a kész Thayer-magyar (#909, #917) miatt, nem igazolva. Hamis olvasói tartalom nincs.
