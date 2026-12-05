@@ -3,8 +3,7 @@
 """
 F241_Z16_csere.py -- a Z16 javítókör sablon- és névtábla-cseréinek egyetlen helye (munkaeszköz, nem a generátor része).
 
-Bemenet: `naplok/F241_Z16_cserek.txt` (soronként ` ¦ `-vel elválasztva: tetel, tabla, kulcs, uj, parameterek, hol, és
-opcionálisan a meglévő sablonsor `dontes` mezője, ha a szerkesztő már döntött róla; `#` kezdetű sor megjegyzés); a `tabla` értéke
+Bemenet: `naplok/F241_Z16_cserek.txt` (soronként ` ¦ `-vel elválasztva: tetel, tabla, kulcs, uj, parameterek, hol; `#` kezdetű sor megjegyzés); a `tabla` értéke
 `sablon` (adat/lapgen_sablonok.tsv, kulcs = kulcs) vagy `nev` (adat/olvasoi_nevtabla.tsv, kulcs = `tipus|kulcs`).
 Új sablonsornál (a kulcs még nincs a táblában) a `parameterek` és a `hol` mező szakasza kötelező.
 Új névtábla-sornál (a `tipus|kulcs` még nincs a táblában) a `hol` mező kötelező.
@@ -60,9 +59,9 @@ def main():
         if not s.strip() or s.startswith('#'):
             continue
         m = [x.strip() for x in s.split(' ¦ ')]
-        if len(m) not in (6, 7):
+        if len(m) != 6:
             sys.exit(f'HIBA: rossz oszlopszám a cseretáblában: {s[:80]}')
-        cserek.append(m + [''] * (7 - len(m)))
+        cserek.append(m)
     regi_s = regi_szoveg('adat/lapgen_sablonok.tsv', lambda m: (m[0], m[1]) if len(m) >= 2 and m[0] != 'kulcs' else (None, None))
     regi_n = regi_szoveg('adat/olvasoi_nevtabla.tsv',
                          lambda m: (f'{m[0]}|{m[1]}', m[2]) if len(m) >= 3 and m[0] != 'tipus' else (None, None))
@@ -71,14 +70,14 @@ def main():
     n_idx = {'|'.join(s.split('\t')[:2]): i for i, s in enumerate(n_sorok) if s and not s.startswith('#')}
     s_uj, n_uj = list(s_sorok), list(n_sorok)
     naplo = ['tetel\ttabla\tkulcs\tregi\tuj\thol']
-    for tetel, tabla, kulcs, uj, param, hol, dontes in cserek:
+    for tetel, tabla, kulcs, uj, param, hol in cserek:
         if tabla == 'sablon':
             if kulcs in s_idx:
                 m = s_uj[s_idx[kulcs]].split('\t')
                 m[1] = uj
                 if param:
                     m[2] = param
-                m[4], m[5] = 'uj', dontes or 'var'
+                m[4], m[5] = 'uj', 'var'
                 s_uj[s_idx[kulcs]] = '\t'.join(m)
             else:
                 if not param or not hol:

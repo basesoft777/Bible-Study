@@ -112,5 +112,3 @@ Kapu	nev	vizsgalt_csoport|tsk	TSK-ajánlás	TSK-kereszthivatkozás	1.4 A dönté
 Ism	sablon	e2.jelentes.nincs_hozzarendeles	*(ehhez a helyhez itt nem szerepel szótári jelentés)*	—	2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa
 Ism	sablon	e2.ubs.nincs_hozzarendeles	— *(ehhez a helyhez itt nem szerepel szótári jelentés)*	—	2. Előfordulások, a tábla UBS-oszlopa
 Ism	sablon	e2.ures_jel	(új kulcs)	A »—« jelű helyekhez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt
-CR2	sablon	e2.ures_jel.oszlop	(új kulcs)	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
-DT-F241z16f	sablon	cim.lxx	A görög Ószövetség fordításának szóválasztásai	A Septuaginta görög megfelelői	5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla

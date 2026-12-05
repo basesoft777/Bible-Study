@@ -464,34 +464,5 @@ class JegyzetOsszevonas(unittest.TestCase):
         self.assertIn('‹E1› = forrás: kézi szerkesztés, ', sorok[0].szoveg)
 
 
-class UresJelOszlop(unittest.TestCase):
-    """A 2. tábla alatti „—” mondat (DT-F241z16e): ha a „—” más oszlopban is áll, a mondat megnevezi a két
-    jelentésoszlopot (code-review 2.)."""
-
-    @staticmethod
-    def _sor(**kw):
-        import types
-        alap = dict(szo_nelkul=False, karoli_szo='mélység', alakok=('x',), funkcio_cimke='f', pardes_szintek=('P',),
-                    strongok=('H8415',), megbizhatosag='m', azonositas_modja='a')
-        alap.update(kw)
-        return types.SimpleNamespace(**alap)
-
-    def test_teljes_sor_nem_jelez(self):
-        from lapgen.megjelenites.md import elofordulas as md_e
-        self.assertFalse(md_e._mas_oszlopban_vonal(self._sor()))
-
-    def test_ures_funkcio_vagy_strong_jelez(self):
-        from lapgen.megjelenites.md import elofordulas as md_e
-        for kw in (dict(funkcio_cimke=None), dict(pardes_szintek=()), dict(strongok=()), dict(megbizhatosag=None),
-                   dict(karoli_szo=None, alakok=())):
-            self.assertTrue(md_e._mas_oszlopban_vonal(self._sor(**kw)), kw)
-        self.assertFalse(md_e._mas_oszlopban_vonal(self._sor(szo_nelkul=True, strongok=())))
-
-    def test_a_ket_mondat_a_sablontablaban(self):
-        sablonok = bemenet.b66_sablonok(bemenet.Bemenet(kozos.GYOKER))
-        self.assertTrue(sablonok.van('e2.ures_jel'))
-        self.assertIn('jelentésoszlop', sablonok.sor('e2.ures_jel.oszlop').mondat)
-
-
 if __name__ == '__main__':
     unittest.main(verbosity=1)

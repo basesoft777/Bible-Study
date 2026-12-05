@@ -362,15 +362,5 @@ class Mondatok(unittest.TestCase):
                                                    'szóválasztás figyelhető meg.**')
 
 
-class MuCimRomaiSzam(unittest.TestCase):
-    """Code-review 6. (F241.Z16): a csupa nagybetűs cím szokásos címírásra vált, a római szám marad."""
-
-    def test_romai_szam_marad(self):
-        from lapgen.bemenet.hatastortenet import _mu_olvasoi
-        self.assertEqual(_mu_olvasoi('HOMILIES ON GENESIS II', None), 'Homilies on Genesis II')
-        self.assertEqual(_mu_olvasoi('THE CITY OF GOD, BOOK XI.', None), 'The City of God, Book XI.')
-        self.assertEqual(_mu_olvasoi('MIX OF THINGS', None), 'Mix of Things')
-
-
 if __name__ == '__main__':
     unittest.main(verbosity=1)

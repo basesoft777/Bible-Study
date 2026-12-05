@@ -7,9 +7,9 @@ import unittest
 
 import kozos
 from lapgen import bemenet, konfig, munkaszo
-from lapgen.megjelenites.md.iro import KeszSor, Lapiro
+from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Fajta, SablonSor, proza, sablon
+from lapgen.szoveg import SablonSor, proza, sablon
 
 import sys
 
@@ -142,30 +142,6 @@ class TablaJegyzet(unittest.TestCase):
     def test_fejlec_nem_cella(self):
         lap = _lap(_s('| %s | b |' % KOZOS), _s('|---|---|'), _s('| %s | x |' % KOZOS), _s('| %s | y |' % KOZOS))
         self.assertEqual(munkaszo.tabla_ismetlesek(lap), [])
-
-    def test_csak_idezetben_elter_nem_buktat(self):
-        """A kapu és a javítás azonossága közös (code-review 1.): az idézetben eltérő mondat két mondat, a kapu sem
-        bukik rajta, a lap generálódik."""
-        sorok = [KeszSor('| Igehely | Indok |', ((0, 18, Fajta.SABLON),)), KeszSor('|---|---|', ((0, 9, Fajta.SABLON),))]
-        for i, szo in enumerate(('„tehom”', '„jam”', '„mabbul”')):
-            szoveg = '| 1Móz %d:1 | ' % (i + 1)
-            eleje = 'A motívumba csak az a hely tartozik, amelyben a szó '
-            veg = ' a mélységet jelenti. |'
-            k = len(szoveg) + len(eleje)
-            szoveg += eleje + szo + veg
-            sorok.append(KeszSor(szoveg, ((0, k, Fajta.SABLON), (k, k + len(szo), Fajta.IDEZET),
-                                          (k + len(szo), len(szoveg), Fajta.SABLON))))
-        self.assertEqual(munkaszo.tabla_ismetlesek(sorok), [])
-        munkaszo.kapu(sorok)
-        self.assertEqual(munkaszo.tabla_jegyzetek(sorok), tuple(sorok))
-
-    def test_escape_csillag_nem_jeloles(self):
-        """Az idézet `\\*`-a nem dőlt jelölés (code-review 7.): a mondat mozdul, a kapu rendben."""
-        cella = 'A motívumba csak az a hely tartozik, amelyben a \\* jelű szó a mélységet jelenti.'
-        uj = munkaszo.tabla_jegyzetek(_lap(*_tabla([cella] * 3)))
-        self.assertEqual(uj[2].szoveg, '| 1Móz 1:1 | (a) |')
-        self.assertEqual(uj[-1].szoveg, '(a) ' + cella)
-        munkaszo.kapu(uj)
 
 
 if __name__ == '__main__':

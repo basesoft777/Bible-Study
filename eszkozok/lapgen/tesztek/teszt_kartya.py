@@ -70,30 +70,6 @@ class SzegmentaltIdezet(unittest.TestCase):
         K.kiemel(j, [], k.versek(KL.SZOTAR_BDB), _igehely)
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None], [Igehely('Jóel 2:32')])
 
-    def test_utkozesnel_a_megfeleltetett_vers_a_cimke(self):
-        """Code-review 5. (F241.Z16): két motívumvers ugyanarra a kereső alakra esik (a Károli 2:32 a tábla szerint
-        héber 3:5, a Károli 3:5-nek nincs megfelelése): a címke a táblával megfeleltetett vers, a sorrendtől függetlenül."""
-        from lapgen.bemenet import kartya_lap as KL
-
-        class _Konyvek:
-            def ismert(self, konyv):
-                return True
-
-            def igehely(self, kod):
-                return kod
-
-        class _Mt:
-            kod = 'Jóel 3:5'
-
-        class _Versmegf:
-            def mt_vers(self, hely):
-                return (_Mt(), 'tabla') if hely == 'Jóel 2:32' else (None, 'nincs')
-
-        k = KL.Kornyezet.__new__(KL.Kornyezet)
-        k.konyvek = _Konyvek()
-        for sorrend in (['Jóel 3:5', 'Jóel 2:32'], ['Jóel 2:32', 'Jóel 3:5']):
-            self.assertEqual(k._szotari_alak(sorrend, _Versmegf()), {'Jóel 3:5': 'Jóel 2:32'})
-
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))

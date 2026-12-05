@@ -128,6 +128,3 @@ Kapu ¦ nev ¦ vizsgalt_csoport|tsk ¦ TSK-kereszthivatkozás ¦  ¦ 1.4 A dönt
 Ism ¦ sablon ¦ e2.jelentes.nincs_hozzarendeles ¦ — ¦  ¦ 2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa
 Ism ¦ sablon ¦ e2.ubs.nincs_hozzarendeles ¦ — ¦  ¦ 2. Előfordulások, a tábla UBS-oszlopa
 Ism ¦ sablon ¦ e2.ures_jel ¦ A »—« jelű helyekhez a szótár nem rendel jelentést. ¦ - ¦ 2 · 2. Előfordulások, a tábla alatt
-# A 6. gazda — code-review 2. (a „—” más oszlopban is) és az 5. szakasz címe (DT-F241z16f, a szerkesztő, 2026-12-05)
-CR2 ¦ sablon ¦ e2.ures_jel.oszlop ¦ A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést. ¦ - ¦ 2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
-DT-F241z16f ¦ sablon ¦ cim.lxx ¦ A Septuaginta görög megfelelői ¦  ¦ 5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla ¦ a szerkesztő, 2026-12-05 („„A Septuaginta görög megfelelői”, igy legyen”; F241.Z16, DT-F241z16f)

@@ -165,20 +165,12 @@ class Kornyezet:
         """{a vers a szótár szövegében (a héber számozás szerint): a motívum Károli-verse} (F241.Z16, O66). A BDB a
         maszoréta számozással idéz; ahol a versmegfeleltető tábla (B34) más héber verset ad, az a kereső alak; ahol
         nem ad (azonos számozás, nincs sor, bizonytalan megfelelés, a könyvtáblán kívüli könyv), a Károli-szám, mint eddig."""
-        megfeleltetett, maradt = {}, []
+        ki = {}
         for v in versek:
             mt = None
             if versmegf is not None and self.konyvek.ismert(v.rsplit(' ', 1)[0]):   # a könyvtáblán kívüli (pl. Sir)
                 mt, _ok = versmegf.mt_vers(self.igehely(v))
-            if mt is not None:
-                megfeleltetett.setdefault(mt.kod, v)
-            else:
-                maradt.append(v)
-        # ütközésnél (két motívumvers ugyanarra a kereső alakra) a táblával megfeleltetett vers a címke, nem a
-        # megfelelés nélküli Károli-szám (code-review 5.)
-        ki = dict(megfeleltetett)
-        for v in maradt:
-            ki.setdefault(v, v)
+            ki.setdefault(mt.kod if mt is not None else v, v)
         return ki
 
     def igehely(self, kod):

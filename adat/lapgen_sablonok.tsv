@@ -523,7 +523,7 @@ s4.p2.app.teljes.gorog	*A teljes szócikk és a szó további előfordulásai: [
 s4.p2.ubs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	elemek:lista(lathato)	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.ubs.nincs	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	-	4.2	ubs_domensor (NEM_TARGYALJA)	-
 s4.p2.ubs.elem	{kod} {glossza}	kod:lathato, glossza:lathato	4.2	ubs_domensor	-
-cim.lxx	A Septuaginta görög megfelelői	-	keret	uj	a szerkesztő, 2026-12-05 („„A Septuaginta görög megfelelői”, igy legyen”; F241.Z16, DT-F241z16f)
+cim.lxx	A görög Ószövetség fordításának szóválasztásai	-	keret	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 szamnev.1	egy	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
 szamnev.2	két	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
 szamnev.3	három	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
@@ -1083,4 +1083,3 @@ s5.osszesites.fuggoben	{n} esetben a megfelelő nincs megállapítva.	n:szam	5	u
 s5.osszesites.szamozas	{n} esetben a versszámozás miatt nincs párosítás.	n:szam	5	uj	var
 s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:nev(bdb_szakszo)	4.2	uj	var
 e2.ures_jel	A »—« jelű helyekhez a szótár nem rendel jelentést.	-	2	uj	var
-e2.ures_jel.oszlop	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	-	2	uj	var

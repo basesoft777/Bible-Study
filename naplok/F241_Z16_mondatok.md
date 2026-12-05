@@ -2,7 +2,7 @@
 
 *Generált: `python naplok/F241_Z16_mondatok_md.py` a `naplok/F241_Z16_mondatok.tsv`-ből (a csere-eszköz, `naplok/F241_Z16_csere.py` írja). A „régi” a main 4592d666 szövege; az új mondat (`dontes=var`) az integrátor átolvasására vár, a módosított (`dontes=modositas`) a régi helyén áll.*
 
-115 mondat: 32 új, 83 módosított.
+113 mondat: 31 új, 82 módosított.
 
 | # | tétel | hol látszik | tábla · kulcs | régi | új | döntés |
 |---|---|---|---|---|---|---|
@@ -119,5 +119,3 @@
 | 111 | Ism | 2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa | sablon · `e2.jelentes.nincs_hozzarendeles` | *(ehhez a helyhez itt nem szerepel szótári jelentés)* | — | modositas |
 | 112 | Ism | 2. Előfordulások, a tábla UBS-oszlopa | sablon · `e2.ubs.nincs_hozzarendeles` | — *(ehhez a helyhez itt nem szerepel szótári jelentés)* | — | modositas |
 | 113 | Ism | 2 · 2. Előfordulások, a tábla alatt | sablon · `e2.ures_jel` | (új kulcs) | A »—« jelű helyekhez a szótár nem rendel jelentést. | var |
-| 114 | CR2 | 2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem) | sablon · `e2.ures_jel.oszlop` | (új kulcs) | A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést. | var |
-| 115 | DT-F241z16f | 5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla | sablon · `cim.lxx` | A görög Ószövetség fordításának szóválasztásai | A Septuaginta görög megfelelői | modositas |

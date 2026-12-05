@@ -2,7 +2,7 @@
 
 # A lapgenerátor modultérképe
 
-129 modul (ebből 37 teszt); 1084 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1048. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+129 modul (ebből 37 teszt); 1083 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1047. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -187,7 +187,7 @@
 - **md/eleje** — a lap kerete, első rész (S8a): a lap eleje, a Kivonat, a Tartalomjegyzék és a Jelmagyarázat.
   ny: megjelenit_fej(), megjelenit_kivonat(), tartalom_elemek(), megjelenit_tartalom(), megjelenit_jelmagyarazat() · imp: konfig, md/iro, md/keret, szakaszok, szamitas/szocikkek, szoveg · kulcs: cim(4), fej(9), jm(39), kivonat(1), tartalom(3) · →sz Jelmagyarázat, Kivonat, Tartalomjegyzék, fej, keret
 - **md/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont.
-  ny: megjelenit() · imp: ertekek, md/iro, md/keret, szoveg · kulcs: cim(2), e2(96), e2.jelentes.*, e2.ubs.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
+  ny: megjelenit() · imp: ertekek, md/iro, md/keret, szoveg · kulcs: cim(2), e2(95), e2.jelentes.*, e2.ubs.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
 - **md/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
   ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(129) · →sz 2, 4.8, 9, keret
 - **md/idezes** — „12. Irodalom és idézés” (S8c).
@@ -262,7 +262,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `e2.alak`(2): md/elofordulas:_alak
 - `e2.dbh`(12): md/elofordulas:(modul),_dbh_ok,_ubs,_ubs_glossza
 - `e2.fejlec`(8): md/elofordulas:(modul)
-- `e2.hatokor`(1), `e2.ubs_magyarazat`(1), `e2.ures_jel`(2): md/elofordulas:megjelenit
+- `e2.hatokor`(1), `e2.ubs_magyarazat`(1), `e2.ures_jel`(1): md/elofordulas:megjelenit
 - `e2.igazolas`(5): md/elofordulas:(modul),_igazolas
 - `e2.igehely_link`(1): md/elofordulas:_tabla_sor; md/hatastortenet:_tanuk
 - `e2.jegyzet`(28): md/elofordulas:_jegyzet; md/kizart:jegyzet

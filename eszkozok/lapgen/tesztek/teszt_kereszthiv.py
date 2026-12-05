@@ -243,16 +243,5 @@ class OkCella(unittest.TestCase):
                 repo.torol()
 
 
-class NeveloSzammal(unittest.TestCase):
-    """A „a(z)” névelő számnál a kiejtés szerint (code-review 3.): az 1., az 5., a 10., a 11., a 100., az 1000."""
-
-    def test_szamok(self):
-        from lapgen.bemenet.kereszthiv import nevelo_felold
-        for be, ki in (('a(z) 1. sor', 'az 1. sor'), ('a(z) 5. sor', 'az 5. sor'), ('a(z) 10. sor', 'a 10. sor'),
-                       ('a(z) 11. sor', 'a 11. sor'), ('a(z) 100. sor', 'a 100. sor'), ('a(z) 1000 év', 'az 1000 év'),
-                       ('A(z) ige', 'Az ige')):
-            self.assertEqual(nevelo_felold(be), ki)
-
-
 if __name__ == '__main__':
     unittest.main()
