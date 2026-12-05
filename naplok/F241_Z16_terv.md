@@ -10,24 +10,24 @@ A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva
 - [ ] O38 + Új 6. — az UBS-cella feldolgozási jegyzete („Ehhez a helyhez … A versszámozás eltér; … nincs megadva..)”: dupla pont, nagybetű a pontosvessző után).
 
 ## G2. Kódérték a lapon (névtábla)
-- [ ] O37 — „magas · szó-szintű-gépi”, „tartalom-alapú”.
-- [ ] O29 — „közepes” (1.5 Határesetek, 2. tábla).
-- [ ] O2 — „Szavas motívum” ↔ „Azonosság típusa | lexikai” (Kolofon).
+- [x] O37 — „magas · szó-szintű-gépi”, „tartalom-alapú”.
+- [x] O29 — „közepes” (1.5 Határesetek, 2. tábla).
+- [x] O2 — „Szavas motívum” ↔ „Azonosság típusa | lexikai” (Kolofon).
 
 ## G3. Belső munkaszó a sablonszövegben (+ gépi kapu: belső szó a látható lapon)
-- [ ] O4, O99 — „lánc” (1.2, 9. szakasz), a három Genezis-vers oka.
-- [ ] O14 — „Mélységi szócikk”.
-- [ ] O18 — „ajánlások” (1.2 összesen-sor).
-- [ ] O34 — „(szerkesztői döntés, 2026-10-19/29)”.
-- [ ] O42 — „szónézet”.
-- [ ] O83 — „Forrás: a grammatikai szavak listája.”
-- [ ] O85 — „lelet” (9. szakasz).
-- [ ] O86 — „0 … nem szerepel”, „a tematikus index döntései” (4.8).
+- [x] O4, O99 — „lánc” (1.2, 9. szakasz), a három Genezis-vers oka.
+- [x] O14 — „Mélységi szócikk”.
+- [x] O18 — „ajánlások” (1.2 összesen-sor).
+- [x] O34 — „(szerkesztői döntés, 2026-10-19/29)”.
+- [x] O42 — „szónézet”.
+- [x] O83 — „Forrás: a grammatikai szavak listája.”
+- [x] O85 — „lelet” (9. szakasz).
+- [x] O86 — „0 … nem szerepel”, „a tematikus index döntései” (4.8).
 - [ ] O89 — nullás kategóriák az 5. szakasz összegsorában.
-- [ ] O90 — „olvasói szavazat”, „MEK 00161”.
-- [ ] O101 — „(n/N …)”, „40% alatt…” a 9. szakasz lábában.
-- [ ] O103 — „Chain Lineage Browser (…), 2026-11-23” eszköznév + dátum.
-- [ ] O13 — hiányzó rövidítések (TAHOT, TAGNT, SECE, MEK, DBH, DNTG), angol TBESH/TBESG-feloldás.
+- [x] O90 — „olvasói szavazat”, „MEK 00161”.
+- [x] O101 — „(n/N …)”, „40% alatt…” a 9. szakasz lábában.
+- [x] O103 — „Chain Lineage Browser (…), 2026-11-23” eszköznév + dátum.
+- [x] O13 — hiányzó rövidítések (TAHOT, TAGNT, SECE, MEK, DBH, DNTG), angol TBESH/TBESG-feloldás.
 - [ ] O113 — belső munkatáblák a 12. szakasz forrásai között, „(közkincs) (közkincs)”.
 - [ ] O114 — Kolofon: verziókód, azonos értékű mezők.
 - [ ] O117 — angol licencmondat, „`lexica` repó”, „lexikonoldal”.
@@ -60,7 +60,7 @@ A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva
 - [ ] O78 — feloldatlan BDB-rövidítések, latin nyelvtani szavak.
 - [ ] O82 — πόντος mint „Pontusz” tartomány (N249).
 - [ ] O105 — angol, csupa nagybetűs műcímek, „[Sefaria]” a címben.
-- [ ] Új 2 — a 4.8 bevezető „jelentős részét érinti” ígérete ↔ 1–2%-os témák.
+- [x] Új 2 — a 4.8 bevezető „jelentős részét érinti” ígérete ↔ 1–2%-os témák.
 
 ## G7. Utalások
 - [ ] O33 — a „2.1” alcímet és lábjegyzetet is jelöl.
