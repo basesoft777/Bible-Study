@@ -3239,6 +3239,51 @@ class E46Teszt(unittest.TestCase):
         self.assertIn('E46', SZ.SZABALYOK_FUGGVENYEI)
 
 
+class E48Teszt(unittest.TestCase):
+    """E48: az átadó önálló, nem utalhat korábbi átadóra munkautasításként (F264)."""
+
+    def _gyoker(self, nev, tartalom):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        os.makedirs(os.path.join(gy, 'naplok'))
+        with open(os.path.join(gy, 'naplok', nev), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(tartalom)
+        return gy, 'naplok/' + nev
+
+    def _fut(self, nev, tartalom):
+        gy, rel = self._gyoker(nev, tartalom)
+        return SZ.e48_atado_onallo([rel], root=gy)
+
+    def test_a_z16_7_atado_mintamondata_bukik(self):
+        ki = self._fut('F241_Z16_ATADO_7.md', 'Irányadó: a döntésfájl, a 6. átadó, az 5. átadó »Munkamód« szakasza.\n')
+        self.assertEqual(len(ki), 1)
+        self.assertEqual((ki[0].szabaly, ki[0].sor), ('E48', 1))
+
+    def test_masik_atado_fajlneve_es_az_elozo_atado_bukik(self):
+        self.assertTrue(self._fut('F241_Z16_ATADO_8.md', 'Lásd naplok/F241_Z16_ATADO_7.md.\n'))
+        self.assertTrue(self._fut('F241_Z16_ATADO_8.md', 'Az előző átadó munkamódja érvényes.\n'))
+        self.assertTrue(self._fut('f241_atado_b.md', 'a korábbi átadóban leírt lépések\n'))
+
+    def test_onallo_atado_atmegy(self):
+        szoveg = ('# Z16 8. átadó\nEz a 8. átadó. Munkamód: egy futás egyszerre.\n'
+                  'Jelentés: naplok/F241_jelentes.md; döntés: dontesek/uj/z16.md.\n'
+                  'Saját fájl: F241_Z16_ATADO_8.md\n')
+        self.assertEqual(self._fut('F241_Z16_ATADO_8.md', szoveg), [])
+
+    def test_tortenet_jelolo_es_nem_atado_fajl_es_teljes_mod(self):
+        self.assertEqual(self._fut('F241_Z16_ATADO_8.md', 'A 7. átadó volt a gazda 7. <!-- atado-tortenet -->\n'), [])
+        gy, rel = self._gyoker('F241_jelentes.md', 'a 6. átadó\n')
+        self.assertEqual(SZ.e48_atado_onallo([rel], root=gy), [])
+        gy, rel = self._gyoker('F241_ATADO_8.md', 'a 6. átadó\n')
+        self.assertEqual(SZ.e48_atado_onallo(['__TELJES__'], root=gy), [])
+
+    def test_regisztralva(self):
+        self.assertEqual(SZ.SZINT['E48'], 'HIBA')
+        self.assertIn('E48', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E48', SZ.SZABALY_LEIRAS)
+        self.assertIn('E48', SZ.SZABALYOK_FUGGVENYEI)
+
+
 class E47Teszt(unittest.TestCase):
     """E47: a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével (DT-F241rs)."""
 
