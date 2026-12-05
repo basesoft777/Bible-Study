@@ -180,8 +180,8 @@ class Szakaszrend(unittest.TestCase):
         finally:
             szakaszok._rend = eredeti_rend
         for elem in ('- [3. Szótári háttér](#3-szótári-háttér)', '- [5. Kereszthivatkozások](#5-kereszthivatkozások)',
-                     '- [6. A görög Ószövetség fordításának szóválasztásai]'
-                     '(#6-a-görög-ószövetség-fordításának-szóválasztásai)',   # cim.lxx (sablontábla)
+                     '- [6. A Septuaginta görög megfelelői]'
+                     '(#6-a-septuaginta-görög-megfelelői)',   # cim.lxx (sablontábla; DT-F241z16f)
                      '- [7. Hatástörténet: ókori fordítások és értelmezők](#7-hatástörténet-ókori-fordítások-és-értelmezők)',
                      '- [9. Kapcsolatok](#9-kapcsolatok)'):
             self.assertIn(elem, uj)
@@ -202,7 +202,7 @@ class Szakaszrend(unittest.TestCase):
             MD.megjelenit_jelmagyarazat(iro, SZ.Ures(), keret, fo._forrasok(keret.b, bemenet.b01_licencek(keret.b), ()))
             szoveg = '\n'.join(s.szoveg for s in iro.kesz())
             self.assertIn('**A szótári kérdések** (%d. Szótári háttér): nyelvenként és szavanként alapjelentés; '
-                          'mélységi szócikk; ' % s4, szoveg)
+                          'részletes szócikk; ' % s4, szoveg)   # O14 (F241.Z16)
             self.assertIn('versenkénti jelentés; a motívum egészéről tematikus index', szoveg)
             self.assertIn('A szócikkben csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik.', szoveg)
             self.assertNotIn('kiejtés (magyaros)', szoveg)
@@ -220,8 +220,7 @@ class Szakaszrend(unittest.TestCase):
         szoveg = '\n'.join(s.szoveg for s in iro.kesz())
         for kulcs in konfig.JM_SZOTARAK:
             self.assertIn(keret.ny.nev('irod_szotar', kulcs)._nev, szoveg)
-        self.assertIn('TBESH (Translators Brief lexicon of Extended Strongs for Hebrew), TBESG (Translators Brief '
-                      'lexicon of Extended Strongs for Greek),', szoveg)
+        self.assertIn('TBESH (héber rövid szótár, STEPBible), TBESG (görög rövid szótár, STEPBible),', szoveg)   # O13
         self.assertNotIn('Tyndale', szoveg)
 
 

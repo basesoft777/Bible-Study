@@ -22,7 +22,6 @@ import dataclasses
 import enum
 from dataclasses import replace as _felulir
 import re
-import unicodedata
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
@@ -208,8 +207,7 @@ class _Szamito:
         szotari = self.f.kiejtes.szotari(strong)
         if szotari is None:
             return strong
-        l, sz = lemma.ertek.strip()[:1], szotari.alak.ertek.strip()[:1]
-        return None if l.islower() and sz.isupper() else strong
+        return None if lxx_be.koznev_tulajdonnevre(lemma, szotari.alak) else strong
 
     def _potlas(self, strong, alak):
         """A szakaszban először álló Septuaginta-alak kiejtése (a régi kész lap kiejtés-pótlása)."""
@@ -238,7 +236,9 @@ class _Szamito:
         if not szavak:
             return tokenek, LxxSor(vers, None, heber, Gorog(GorogFajta.NINCS), Itelet.SZAMOZAS), ()
         lxx = self._lxx_hely(vers, szavak[0].lxx_hely)
-        egyezo = [w for w in szavak if w.strong is not None and w.strong in self.gorog]
+        # a kisbetűs lemma tulajdonnévi Strong-számon (O82, homográf) nem a motívum szava (code-review 4.)
+        egyezo = [w for w in szavak if w.strong is not None and w.strong in self.gorog
+                  and self._strong_lemmahoz(w.strong, w.lemma) is not None]
         if egyezo:
             # N196 (b), szerkesztői döntés: a több lemmás társítás részenként szűr
             sajat = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas
@@ -255,8 +255,7 @@ class _Szamito:
             gorog = Gorog(GorogFajta.SZOVEG, alak=idezet(w.alak), alak_kiejtes=self._potlas(w.strong, w.alak),
                           lemma=idezet(w.lemma), kiejtes=self._gorog_kiejtes(w.strong, w.lemma), strong=w.strong,
                           glossza=self._glossza(w.strong),
-                          alak_azonos=unicodedata.normalize('NFC', w.alak.ertek).strip()
-                          == unicodedata.normalize('NFC', w.lemma.ertek).strip())
+                          alak_azonos=lxx_be.azonos_alak(w.alak, w.lemma))
             self._latott(w.lemma)
             return tokenek, LxxSor(vers, lxx, heber, gorog, Itelet.EGYEZO), (w.alak.ertek, w.lemma.ertek)
         dontesek = self.dontesek.vershez(vers)

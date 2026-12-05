@@ -329,7 +329,7 @@ class Leltar(unittest.TestCase):
     def test_gk_a11_a14_a15_b5_b8(self):
         """A11 (N92): angol könyvnévvel álló igehely az idézeten kívül nincs (a BDB saját alakja csak „…” idézetben
         áll, a szakirodalom dőlt angol címében is). A14 (N-F12h): a rokon nyelvi alak hiánya kimondott mondat
-        (HAMART-001; az elvárás az `s4.p8.rokon.nincs_sor` és a `.to` változat közös első mondatrésze, N267). A15 (N-F12i): a Kolofon sablonverzió-cellája (a címke: `kolofon.mezo.sablon_verzio`; N267) nem üres. B5 (N-F148a): a fordítatlan egység jelölt („(fordításra vár)”; a T5
+        (HAMART-001; az elvárás az `s4.p8.rokon.nincs_sor` és a `.to` változat közös első mondatrésze, N267). A15 (N-F12i): a Kolofon sablonverzió-sora (a címke: `kolofon.mezo.sablon_verzio`; N267) az O114 (F241.Z16) óta nem áll a lapon. B5 (N-F148a): a fordítatlan egység jelölt („(fordításra vár)”; a T5
         kapuja: GK-15, `teszt_kartya.py`; a jelölés: `teszt_szocikkek.py`), a nyers angol Thayer nincs a lapon (HN-12);
         N244 (F241.5): az ISTENTISZT-001 lapján 0 „fordításra vár” jel (a brief 5. pontjának 1. feltétele). B8: 【NAPLO】 blokk nincs a
         látható szövegben."""
@@ -337,7 +337,8 @@ class Leltar(unittest.TestCase):
         for azonosito, szoveg in self.lap.items():
             idezet_nelkul = re.sub(r'\*[^*\n]+\*', '', re.sub(r'„[^”]*”', '', szoveg))   # az idézet és a dőlt cím
             self.assertEqual(_ANGOL_KONYV.findall(idezet_nelkul), [], 'A11 %s' % azonosito)
-            self.assertRegex(szoveg, cimke + r' \| v\d+ \|', 'A15 %s' % azonosito)
+            # A15: a sablonverzió sora az O114 (F241.Z16) óta nem áll a lapon
+            self.assertNotRegex(szoveg, cimke + r' \| v\d+ \|', 'A15 %s' % azonosito)
             self.assertNotIn('【', szoveg, 'B8 %s' % azonosito)
         self.assertIn(kozos.sablon_mondat('s4.p8.rokon.nincs_sor.to').split(';')[0], self.lap['HAMART-001'])
         self.assertEqual(self.lap['ISTENTISZT-001'].count('*(fordításra vár)*'), 0,

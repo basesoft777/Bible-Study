@@ -11,12 +11,12 @@
    (`tabla_jegyzetek`, az O49 mintája). Az idézett szöveg nem számít. Olvasói okból szükséges ismétlés egy sor
    indokkal a `konfig.TABLA_ISMETLES_ELFOGADOTT` listán.
 
-A jelölés (HTML-címke, link célja) nem látható szöveg (`ismetles._jeloles_nelkul`).
+A jelölés (HTML-címke, link célja) nem látható szöveg (`ismetles.jeloles_nelkul`).
 """
 import re
 
 from lapgen import konfig
-from lapgen.ismetles import _jeloles_nelkul
+from lapgen.ismetles import jeloles_nelkul
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.megjelenites.md.iro import JELOLES, KeszSor
 from lapgen.szoveg import Fajta
@@ -43,7 +43,7 @@ _ELVALASZTO_RX = re.compile(r'^\s*\|?\s*:?-{3,}')
 
 def _maszk(sor, fajtak):
     """A sor szövege, amelyben csak a `fajtak` tartományai maradnak meg (a többi helyén szóköz), jelölés nélkül."""
-    tiszta = _jeloles_nelkul(sor.szoveg)
+    tiszta = jeloles_nelkul(sor.szoveg)
     ki = [' '] * len(tiszta)
     for kezdet, veg, fajta in sor.tartomanyok:
         if fajta in fajtak:
@@ -86,7 +86,7 @@ def tabla_ismetlesek(sorok, szo=None, cella=None):
     ki, tabla, elso = [], {}, None
 
     def lezar():
-        for (oszlop, mondat), helyek in tabla.items():
+        for (oszlop, _azon), (mondat, helyek) in tabla.items():
             if len(helyek) >= cella:
                 ki.append((elso, oszlop, mondat, tuple(sorted(helyek))))
 
@@ -103,12 +103,20 @@ def tabla_ismetlesek(sorok, szo=None, cella=None):
         if fejlec and _ELVALASZTO_RX.match(sor.szoveg):
             fejlec = False
             continue
-        for oszlop, _k, _v, kulcs, n, _c in _cella_mondatok(sor, _maszk(sor, (Fajta.SABLON, Fajta.PROZA))):
+        for oszlop, k, v, kulcs, n, _c in _cella_mondatok(sor, _maszk(sor, (Fajta.SABLON, Fajta.PROZA))):
             if n >= szo:
-                tabla.setdefault((oszlop, kulcs), set()).add(sorszam)
+                # ugyanaz az azonosság, mint a javításé (`_tabla_javit`): a mondat teljes szövege, az idézettel
+                # és a jelöléssel együtt; ami a javítás szerint két mondat, az a kapu szerint sem ismétlés
+                tabla.setdefault((oszlop, _azonossag(sor.szoveg[k:v])), [kulcs, set()])[1].add(sorszam)
     if tabla:
         lezar()
     return ki
+
+
+def _azonossag(mondat):
+    """Két cellabeli mondat akkor azonos, ha a szövegük a záró írásjel nélkül azonos (a kapu és a javítás közös
+    mércéje)."""
+    return mondat.rstrip('.;,')
 
 
 def kapu(sorok):
@@ -140,8 +148,13 @@ def _betujel(n):
     return '(%s)' % betuk
 
 
+_ESCAPE_RX = re.compile(r'\\.')
+
+
 def _ep(szoveg):
-    """A szövegdarab nem vág ketté jelölést: a zárójelpárok kiegyensúlyozottak, a `*` és a backtick páros számú."""
+    """A szövegdarab nem vág ketté jelölést: a zárójelpárok kiegyensúlyozottak, a `*` és a backtick páros számú. A
+    visszaperjeles (escape-elt) karakter nem jelölés (pl. az idézet `\\*`-a)."""
+    szoveg = _ESCAPE_RX.sub('', szoveg)
     return all(szoveg.count(a) == szoveg.count(b) for a, b in _JELOLES_PAROK) and \
         szoveg.count('*') % 2 == 0 and szoveg.count('`') % 2 == 0
 
@@ -218,7 +231,7 @@ def _tabla_javit(sorok, szo, cella):
             eredeti = sorok[i].szoveg[k:v]
             if n < szo or not _ep(eredeti) or not _ep(sorok[i].szoveg[cella_eleje:k]):
                 continue
-            azon = (oszlop, eredeti.rstrip('.;,'))
+            azon = (oszlop, _azonossag(eredeti))
             mondatok[i].append((k, v, azon))
             helyek.setdefault(azon, set()).add(i)
     szamok, jegyzetek = {}, []

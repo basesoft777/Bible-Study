@@ -178,3 +178,14 @@ def lxx_tarsitasok(b, motivum):
                                                b.forrasszoveg('B38', 'kiejtes', r['kiejtes'], hely))
         return ki
     return b.egyszer('B38:lxx:%s' % motivum.kod, betolt)
+
+
+def koznev_tulajdonnevre(lemma, szotari_alak):
+    """A kisbetűs (köz)szó lemmája nagybetűs szótári alakú (tulajdonnévi) Strong-számra esett-e (F241.Z16, O82)."""
+    l, sz = lemma.ertek.strip()[:1], szotari_alak.ertek.strip()[:1]
+    return l.islower() and sz.isupper()
+
+
+def azonos_alak(alak, lemma):
+    """A versbeli alak a szótári alak-e (NFC, a szélső szóközök nélkül)."""
+    return unicodedata.normalize('NFC', alak.ertek).strip() == unicodedata.normalize('NFC', lemma.ertek).strip()

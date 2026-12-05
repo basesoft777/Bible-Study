@@ -15,7 +15,7 @@ from lapgen.bemenet import ubs as ubs_be
 from lapgen.bemenet.jelolt import Jeloles
 from lapgen.ertekek import FeloldasFajta, JelFajta
 from lapgen.szamitas.szotari_tipusok import Szoveg
-from lapgen.szoveg import Forrasszoveg, Igehely, Kezi, Lathato, Proveniencia, Strong, idezet, prov, proza
+from lapgen.szoveg import Forrasszoveg, Igehely, Kezi, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, proza
 
 
 class OlvasoiFajta(enum.Enum):
@@ -77,7 +77,7 @@ class KartyaJel:
     karoli: Optional[Karoli] = None          # a Károli-számozás
     vers: Optional[Igehely] = None           # a kiemelés címe
     feloldas: Optional[FeloldasFajta] = None
-    szakszo: Optional[str] = None            # a szakszó névtábla-kulcsa (FeloldasFajta.SZAKSZO)
+    szakszo: Optional[Kulcs] = None          # a szakszó névtábla-kulcsa (FeloldasFajta.SZAKSZO)
     tapadt: bool = False                     # a csonkítás jele szóköz nélkül
 
 

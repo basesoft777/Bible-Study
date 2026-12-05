@@ -34,7 +34,7 @@ class Szo:
         self.alak, self.idezett = alak, idezett
 
 
-def _jeloles_nelkul(szoveg):
+def jeloles_nelkul(szoveg):
     """A szöveg a jelölés nélkül, azonos hosszban: a HTML-címke és a Markdown-link célja helyén szóköz áll."""
     for rx in (_CIMKE_RX, _LINKCEL_RX):
         szoveg = rx.sub(lambda m: ' ' * len(m.group(0)), szoveg)
@@ -43,13 +43,13 @@ def _jeloles_nelkul(szoveg):
 
 def szavak(szoveg, idezett=False):
     """Egy szövegdarab szavai. A HTML-címke és a link célja nem szó."""
-    return [Szo(m.group(0).lower(), idezett) for m in _SZO_RX.finditer(_jeloles_nelkul(szoveg))]
+    return [Szo(m.group(0).lower(), idezett) for m in _SZO_RX.finditer(jeloles_nelkul(szoveg))]
 
 
 def sor_szavai(sor):
     """Egy kész sor látható szavai a fajta-térkép szerint, a lap rendjében. A jelölést a teljes soron keresi (a
     címke és a link célja több tartományon is átnyúlhat: a horgony külön tartomány)."""
-    tiszta = _jeloles_nelkul(sor.szoveg)
+    tiszta = jeloles_nelkul(sor.szoveg)
     ki = []
     for kezdet, veg, fajta in sorted(sor.tartomanyok, key=lambda t: (t[0], t[1])):
         if fajta in _LATHATO:

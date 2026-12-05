@@ -157,7 +157,7 @@ class Megjelenites(unittest.TestCase):
     def test_a_kovetkeztetes_agai(self):
         m, n = modell('HAMART-001'), ny()
         esetek = [
-            (dict(szerkezet=KapcsolatSzerkezet.LANC), 'beteljesedésbe tartó láncot'),
+            (dict(szerkezet=KapcsolatSzerkezet.LANC), 'az újszövetségi beteljesedésig vezetnek'),
             (dict(szerkezet=KapcsolatSzerkezet.TULNYOMO, fo_tipus=KapcsolatTipus.KONTRASZT),
              'túlnyomórészt kontraszt jellegűek'),
             (dict(szerkezet=KapcsolatSzerkezet.TOBBFELE), 'egyik sem uralkodó'),
@@ -173,7 +173,7 @@ class Megjelenites(unittest.TestCase):
     def test_ures_ag_sablonjai(self):
         """A kapcsolat nélküli motívum ágai (a két mintalapon nem futnak) kimondott mondatot adnak."""
         n = ny()
-        self.assertIn('még nincs ilyen', szoveg(MD.olvasoi(n, dataclasses.replace(modell('HAMART-001'), n=0))))
+        self.assertIn('ez a szócikk nem mutat be', szoveg(MD.olvasoi(n, dataclasses.replace(modell('HAMART-001'), n=0))))
         h = modell('HAMART-001', kapcsolodo=True)
         self.assertIn('1 döntésre vár', szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=()))))
         self.assertTrue(szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=(), nyitott_ossz=0)))

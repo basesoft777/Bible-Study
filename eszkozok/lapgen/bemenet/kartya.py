@@ -21,6 +21,7 @@ import bdb_vj_szabaly
 
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.ertekek import PontKetesseg
+from lapgen.szoveg import Kulcs
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 
 # --- hivatkozások a szövegben (a régi `hivatkozasok_a_szovegben`, a kiemelés mércéje) --------------------------------
@@ -376,7 +377,7 @@ def szakszavak(bek):
                         for m in minta.finditer(bek.szoveg())), reverse=True)
     for kezd, veg, kulcs in talalatok:
         try:
-            bek.burkol(kezd, veg, Jeloles(JelFajta.ABBR_NYIT, Feloldas(FeloldasFajta.SZAKSZO, kulcs),
+            bek.burkol(kezd, veg, Jeloles(JelFajta.ABBR_NYIT, Feloldas(FeloldasFajta.SZAKSZO, Kulcs(kulcs, 'SZAKSZAVAK')),
                                           '<abbr title="%s">' % kulcs), ABBR_ZAR)
         except JeloltHiba:
             continue

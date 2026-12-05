@@ -187,9 +187,15 @@ def _mu_olvasoi(mu, tanu):
         mu = mu[len(tanu) + 2:]
     betuk = [c for c in mu if c.isalpha()]
     if len(betuk) > 3 and all(c.isupper() for c in betuk):
-        szavak = mu.lower().split(' ')
-        mu = ' '.join(sz if i and sz in _KIS_SZAVAK else sz[:1].upper() + sz[1:] for i, sz in enumerate(szavak))
+        szavak = mu.split(' ')
+        mu = ' '.join(sz if _ROMAI_RX.match(sz) else       # a római szám marad (code-review 6.: „II”, nem „Ii”)
+                      sz.lower() if i and sz.lower() in _KIS_SZAVAK else sz[:1] + sz[1:].lower()
+                      for i, sz in enumerate(szavak))
     return mu
+
+
+# római szám 2-től 39-ig (a cím kötetszáma, része); az egybetűs „I” úgyis nagybetűs marad
+_ROMAI_RX = re.compile(r'^(?=[IVX]{2})X{0,3}(?:IX|IV|V?I{0,3})[.,:;)]*$')
 
 
 def b39_tanuk(b, motivum):

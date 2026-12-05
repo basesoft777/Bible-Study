@@ -326,7 +326,7 @@ class Mondatok(unittest.TestCase):
         n = ny()
         a, b = self._szo('H0779', 'árar'), self._szo('H7043', 'kálal')
         vart = {
-            HS.EgyesitesFajta.NEM_MERHETO_FORRAS: 'A Targum a láncban mindkét héber szót (árar és kálal) ugyanazzal a '
+            HS.EgyesitesFajta.NEM_MERHETO_FORRAS: 'A Targum az itt vizsgált versekben mindkét héber szót (árar és kálal) ugyanazzal a '
                                                   'szóval adja vissza; hogy máshol is így fordítja-e, ebből a forrásból '
                                                   'nem mérhető.',
             # s9.egy.* (a szerkesztő, 2026-11-25, sablon_dontes_v2)
@@ -357,9 +357,19 @@ class Mondatok(unittest.TestCase):
         m = HS.LxxMondat(HS.LxxFajta.NINCS_ADAT, HS.Hiany.NINCS_KINYERES, 0, 0, 0, None, False)
         self.assertEqual(szoveg(MD._mondat(n, m)), 'A Septuaginta esetében itt nincs megállapítva a megfelelő.')
         m = HS.LxxMondat(HS.LxxFajta.ALAPVONAL, None, 0, 0, 0, HS.Alapvonal(HS.Sav.RITKA, 20, 10, 2), True)
-        self.assertEqual(szoveg(MD._mondat(n, m)), '**Septuaginta: az összevetett verseken kívüli 10 versből csak 2 '
+        self.assertEqual(szoveg(MD._mondat(n, m)), '**Septuaginta: a vizsgált verseken kívüli 10 versből csak 2 '
                                                    'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
                                                    'szóválasztás figyelhető meg.**')
+
+
+class MuCimRomaiSzam(unittest.TestCase):
+    """Code-review 6. (F241.Z16): a csupa nagybetűs cím szokásos címírásra vált, a római szám marad."""
+
+    def test_romai_szam_marad(self):
+        from lapgen.bemenet.hatastortenet import _mu_olvasoi
+        self.assertEqual(_mu_olvasoi('HOMILIES ON GENESIS II', None), 'Homilies on Genesis II')
+        self.assertEqual(_mu_olvasoi('THE CITY OF GOD, BOOK XI.', None), 'The City of God, Book XI.')
+        self.assertEqual(_mu_olvasoi('MIX OF THINGS', None), 'Mix of Things')
 
 
 if __name__ == '__main__':

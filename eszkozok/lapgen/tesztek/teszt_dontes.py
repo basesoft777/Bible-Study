@@ -226,7 +226,7 @@ class Megjelenites(unittest.TestCase):
                 self.assertNotIn(tiltott, szoveg, azonosito)
             self.assertIn('scope=', '\n'.join(sor.szoveg for sor in sorok), azonosito)
         szoveg = '\n'.join(lathato(sor) for sor in melleklet_lap('HAMART-001'))
-        self.assertIn('**Összeadás:** 1 542 (csoportosan kizárva) + 242 (egyenként elutasítva) = 1 784 vers.',
+        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 242 egyenként elutasított = 1 784 vers.',
                       szoveg)
         self.assertIn('## Csoportosan kizárt versek, okonként', szoveg)
 

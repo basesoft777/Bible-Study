@@ -51,7 +51,7 @@ A 4. gazda javította (DT-F241z16b, DT-F241z16c; 64 KEZI-sor a `konkordancia/Kar
 - `adat/bdb_vers_jelentes.tsv` (B19) újragenerálva (csak a fejléc-hash). A közös `PARDES_DB`-t nem építettük újra.
 
 ## 6. Tesztek és kapuk
-A teljes lapgen-tesztsor (`futtat.py`, a gépsorban, f1c1e5a9): **571 futott, 1 hiba, 18 bukás**; ebből 6 az ismert bukások listáján, **13 új** (név szerint: `naplok/F241_Z16_ATADO_5.md` „Hátra” 2.) — a 6. gazda javítja vagy igazítja. A `teszt_munkaszo` (17 OK) és a `teszt_kartya` két osztálya (12 OK) külön zöld.
+A teljes lapgen-tesztsor az 5. gazda végén futott (`futtat.py`, a gépsorban); az eredményét a 6. gazda olvassa ki újrafuttatással (l. `naplok/F241_Z16_ATADO_5.md`). A `teszt_munkaszo` (17 OK) és a `teszt_kartya` két osztálya (12 OK) külön zöld.
 
 ## 7. Integrátori kérdések és jelzések
 1. **A tábla-oszlop ismétlés hatóköre:** a döntés 7 + 8 esetet feltételezett, a mai lapokon 99 volt (a HAMART-001-en 69, az ISTENTISZT-001-en 23); mindet a döntés szabálya szerint javítottam (1. (b)). Kérdés: maradhat-e a jegyzetes alak a HAMART-001 3. szakaszának okai-tábláján (31 jegyzet) és a TSK-tábláján (23 jegyzet), vagy ott más alak (pl. csoportosítás okonként) kell? A mondatlista (`naplok/F241_Z16_mondatok.md`) a jegyzetes alakot nem mutatja, csak a lap.
@@ -62,14 +62,14 @@ A teljes lapgen-tesztsor (`futtat.py`, a gépsorban, f1c1e5a9): **571 futott, 1 
 ## Code-review
 *scope=`/code-review high` az ág egészére (origin/main...f1c1e5a9) | forras=az 5. gazda sessionje | ts=2026-12-05*
 
-7 lelet; **állapot: a 6. gazdára vár** (javítva / egy sor indokkal elvetve):
-1. (fontos) `munkaszo`: a kapu kulcsa a SABLON+PRÓZA szavak, a javításé az eredeti szöveg; ha az ismétlődő mondat csak IDÉZET-szóban tér el (vagy a mondat elején/végén IDÉZET áll), a kapu bukik, a javítás nem mozdít → a lap nem generálódik (a mai három lapon nem fordul elő).
-2. (fontos) `md/elofordulas`: a „»—«” mondat a `jel.nincs` „—” celláira (Funkció, PaRDeS, Strong, üres jelentés) is ráillik → félrevezető lehet (a mai három lapon nincs ilyen cella a 2. táblában).
-3. (fontos) `kereszthiv.nevelo_felold`: számnál „az 10.”, „az 11.”, „az 100.” (helyesen „a”).
-4. (fontos) `lxx._strong_lemmahoz` (O82) csak a döntés-ágon fut, a SZOVEG- és a társítás-ágon nem.
-5. (régi) `kartya_lap._szotari_alak` `setdefault`-ütközés két motívumvers MT-kulcsán.
-6. (apró) `hatastortenet._mu_olvasoi`: a csupa nagybetűs cím római száma „Ii”-re vált.
-7. (apró) `munkaszo._ep`: az idézet `\*`-a is számít → a mondat nem mozdul, a kapu bukik.
+7 lelet; **mind a hét javítva** (a 6. gazda, commit 7267e980), egyik sem elvetve:
+1. (fontos) `munkaszo`: **javítva.** A kapu és a javítás közös azonossága (`munkaszo._azonossag`: a cellabeli mondat teljes szövege a záró írásjel nélkül, az idézettel és a jelöléssel együtt): amit a javítás két mondatnak lát, azt a kapu sem méri ismétlésnek, így a kapu nem bukhat olyan esetre, amelyet a javítás nem mozdít. Teszt: `teszt_munkaszo.test_csak_idezetben_elter_nem_buktat`.
+2. (fontos) `md/elofordulas`: **javítva.** Ha a 2. táblában a két jelentésoszlopon kívül is áll „—” (`jel.nincs`), a tábla alatti mondat megnevezi az oszlopokat: új `e2.ures_jel.oszlop` „A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.” (`dontes=var`, a mondatlistán: 114.). A mai három lapon nincs ilyen sor, ott a döntés mondata áll változatlanul. Teszt: `teszt_elofordulas.UresJelOszlop`.
+3. (fontos) `kereszthiv.nevelo_felold`: **javítva.** Számnál a sablon névelőszabálya (`szoveg._nevelo`, a kiejtés szerint): „a 10.”, „a 11.”, „a 100.”, „az 1000”. Teszt: `teszt_kereszthiv.NeveloSzammal`.
+4. (fontos) `lxx._strong_lemmahoz`: **javítva** a SZOVEG-ágon: a kisbetűs lemma tulajdonnévi (nagybetűs szótári alakú) Strong-számon nem egyező; a társítás-ág nem hordoz Strong-számot (a kiejtése és a lemmája a társítás adata), ott nincs mit szűrni. A mai három lapon a 5. szakasz nem változott (l. 6. pont).
+5. (régi) `kartya_lap._szotari_alak`: **javítva.** Ütközésnél (két motívumvers ugyanarra a kereső alakra esik) a versmegfeleltető táblával megfeleltetett vers a címke, a bejárás sorrendjétől függetlenül. Teszt: `teszt_kartya.test_utkozesnel_a_megfeleltetett_vers_a_cimke`.
+6. (apró) `hatastortenet._mu_olvasoi`: **javítva.** A csupa nagybetűs cím római száma (II–XXXIX) marad („Homilies on Genesis II”). Teszt: `teszt_s9_hatastortenet.MuCimRomaiSzam`.
+7. (apró) `munkaszo._ep`: **javítva.** Az escape-elt karakter (pl. az idézet `\*`-a) nem jelölés. Teszt: `teszt_munkaszo.test_escape_csillag_nem_jeloles`.
 
 
 FUGGETLEN_HELYE
