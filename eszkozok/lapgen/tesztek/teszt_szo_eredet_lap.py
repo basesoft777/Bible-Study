@@ -222,18 +222,18 @@ class KeszLap(unittest.TestCase):
     def _hallgatas_mondata(a):
         if a.forras.value == Forras.STRONG.value:   # a modell saját felsorolása, érték szerint
             if a.hallgatas.value == Hallgatas.SZURT.value:
-                return 'Strong: a származtatási megjegyzés nem „from” hivatkozás'
-            return 'Strong: nem nevez meg származtató szót'
+                return 'Strong megjegyzést fűz hozzá'
+            return 'Strong nem vezeti vissza más szóra.'
         if a.forras.value == Forras.BDB_GYOK.value:
-            return 'nincs adat'
-        return 'a gép nem tudja megbízható eredetként olvasni' if a.hallgatas.value == Hallgatas.SZURT.value \
-            else 'a szócikk feje nem nevez meg eredetet'
+            return 'A BDB-ben nincs adat a gyökéről.'
+        return 'abból az eredet nem olvasható ki biztosan' if a.hallgatas.value == Hallgatas.SZURT.value \
+            else 'nem ír az eredetéről'
 
     def test_a_ket_mintalapon_minden_allitas_es_hallgatas_latszik(self):
         for azonosito in kozos.MINTALAPOK:
             m = _modell(azonosito)
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
-            sorok = [s.szoveg for s in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS] if ' · eredet: ' in s.szoveg]
+            sorok = [s.szoveg for s in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS] if ' · eredete: ' in s.szoveg]
             modell_sorok = [sor for resz in m.nyelvek for sor in resz.eredet]
             self.assertEqual(len(sorok), len(modell_sorok), azonosito)
             self.assertGreater(len(sorok), 0, azonosito)

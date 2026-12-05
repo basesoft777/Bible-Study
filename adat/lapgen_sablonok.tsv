@@ -370,7 +370,7 @@ s4.p12.tema	- **{nev}** — a motívum {mv} verse a téma {tv} verse közül ({s
 s4.p12.altetel	  - {nev}: {versek|, }	nev:lathato, versek:lista(igehely)	4.12	SZN.blokk_12 (az olvasói átírás utáni alak)	-
 s4.p12.nev	<span title="angol eredeti: {angol}">{magyar}</span>	angol:lathato, magyar:lathato	4.12	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; D56, N266, DT991)
 s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	-	4.8	SZEREP_BEVEZETO[gorog, 8]	-
-s4.p8.gorog.nincs	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel.*	-	4.8	PR-C: a régi mondat hamis volt (naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md 3–4. pont)	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
+s4.p8.gorog.nincs	*Az LSJ-szótárból itt csak a szó eredete szerepel.*	-	4.8	PR-C: a régi mondat hamis volt (naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md 3–4. pont)	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
 s4.p8.gorog.rokon	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezekhez van LSJ-szócikk a lexikon adatai között: {rokon|, }.*	rokon:lista(lathato)	4.8	PR-C: a régi mondat („a motívum szavaihoz nem ad adatot”) hamis volt	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.gorog.szulo	{szo}: {jelzes}	szo:lathato, jelzes:lathato	4.8	PR-C: a forrás-javítás perseus_szulo sora (B77); a jelzés a szerkesztő mondata	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.gorog.szulok	*{szulok| }*	szulok:lista(lathato)	4.8	PR-C	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
@@ -408,20 +408,20 @@ s4.p8.rokon.nem_talalhato	Ez a szócikk nem közöl azonosítható BDB-szócikke
 s4.p8.rokon.nincs_adat	A BDB itt idézett szócikkében nem szerepel rokon nyelvi adat.	-	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p8.rokon.fonev_nincs	A főnév itt idézett szócikkében nem szerepel rokon nyelvi adat.	-	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p8.rokon.to_szerint	{elo}; a {to} ige szócikke szerint:	elo:lathato, to:lathato	4.8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p8.eredet.bevezeto	A szó eredete forrásonként, a szótári szócikkek fejéből gépileg kiolvasva; ahol egy forrás nem nevez meg eredetet, azt jelezzük (a hallgatás nem azt jelenti, hogy a szónak nincs eredete).	-	4.8	uj	var
-s4.p8.eredet.sor	**{szo}** · eredet: {reszek| · }	szo:lathato, reszek:lista(lathato)	4.8	uj	var
-s4.p8.eredet.strong	Strong: {tartalom}	tartalom:lathato	4.8	uj	var
-s4.p8.eredet.strong.nincs	Strong: nem nevez meg származtató szót	-	4.8	uj	var
-s4.p8.eredet.bdb_gyok	BDB-gyök (az OSHL kötése szerint): {tartalom}	tartalom:lathato	4.8	uj	var
-s4.p8.eredet.bdb_gyok.nincs	BDB-gyök (az OSHL kötése szerint): nincs adat	-	4.8	uj	var
-s4.p8.eredet.thayer	Thayer: {tartalom}	tartalom:lathato	4.8	uj	var
-s4.p8.eredet.thayer.nincs	Thayer: a szócikk feje nem nevez meg eredetet	-	4.8	uj	var
-s4.p8.eredet.thayer.szurt	Thayer: a szócikk feje megjegyzést tesz, de a gép nem tudja megbízható eredetként olvasni	-	4.8	uj	var
-s4.p8.eredet.lsj	LSJ: {tartalom}	tartalom:lathato	4.8	uj	var
-s4.p8.eredet.lsj.nincs	LSJ: a szócikk feje nem nevez meg eredetet	-	4.8	uj	var
-s4.p8.eredet.lsj.szurt	LSJ: a szócikk feje megjegyzést tesz, de a gép nem tudja megbízható eredetként olvasni	-	4.8	uj	var
-s4.p8.eredet.egyezik	a megnevezett eredetek egyeznek	-	4.8	uj	var
-s4.p8.eredet.elter	a megnevezett eredetek eltérnek	-	4.8	uj	var
+s4.p8.eredet.bevezeto	Honnan ered a szó? Az alábbi szótárak szerint. Ha egy szótár nem szól az eredetéről, azt is jelezzük; ez nem jelenti, hogy a szónak nincs eredete.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.sor	**{szo}** · eredete: {reszek| · }	szo:lathato, reszek:lista(lathato)	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.strong	Strong szerint: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.strong.nincs	Strong nem vezeti vissza más szóra.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.bdb_gyok	A BDB szerint a gyöke: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.bdb_gyok.nincs	A BDB-ben nincs adat a gyökéről.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.thayer	Thayer szerint: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.thayer.nincs	Thayer nem ír az eredetéről.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.thayer.szurt	Thayer megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.lsj	Az LSJ szerint: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.lsj.nincs	Az LSJ nem ír az eredetéről.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.lsj.szurt	Az LSJ megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.egyezik	a szótárak ugyanazt a szót adják meg	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.elter	a szótárak más-más szót adnak meg	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
 s4.p2.bevezeto.heber	A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	-	4.2	OLVASOI_SZEREP[2]	-
 s4.p2.bevezeto.dolt.heber	*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a nyelvtani alakokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.cim.heber	{strong} — {szo} · BDB-szótár	strong:strong, szo:lathato	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1057,6 +1057,6 @@ e2.jm.ketes.tanu	*A jelölt sor jelentéspontja bizonytalan: a szótár két fü
 e2.jm.ketes.illesztes	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)
 e2.jegyzet.ketes	{igazolas} {ketes}	igazolas:lathato, ketes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
 s7.olvasoi.ures.kereszthiv	A kapcsolattábla ennél a motívumnál nem rögzít értelmezett kapcsolatot; a helyek közti kereszthivatkozásokat a {szakasz}. szakasz sorolja fel.	szakasz:szam	7	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 13., Z13 O94)
-s4.p8.eredet.strong.szurt	Strong: a származtatási megjegyzés nem „from” hivatkozás vagy nem szóval megnevezett, a gép nem tudja megbízható eredetként olvasni	-	4.8	uj	var
-s4.p8.eredet.thayer.nincs_szocikk	Thayer: nincs szócikk a táblában	-	4.8	uj	var
-s4.p8.eredet.lsj.nincs_szocikk	LSJ: nincs szócikk a táblában	-	4.8	uj	var
+s4.p8.eredet.strong.szurt	Strong megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.thayer.nincs_szocikk	Thayerben nincs ilyen címszó.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)
+s4.p8.eredet.lsj.nincs_szocikk	Az LSJ-ben nincs ilyen címszó.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT-F263b)

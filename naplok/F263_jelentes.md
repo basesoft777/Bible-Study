@@ -47,3 +47,6 @@ Munka módban 20 sor eltér (figyelmeztetés; a `naplok/F218_referencia.tsv` mai
 
 ## A független ellenőr egy mellékleletéből
 A `teszt_futtat.py --diff origin/main` két olvasó-szerver tesztet jelzett pirosnak (`teszt_tetelmerce.py` `test_t22`: /szo/G0264; `teszt_sebesseg.py`: 359 ms > 300 ms, /Zsolt/119). A diff az olvasó-szervert és az adatbázist nem érinti; a bukás a main-en nincs igazolva (a gépre terhelés is hatott). Nem F263-lelet: az integrátor a main-en mérje.
+
+## Szerkesztői döntés a tartalmi kérdésről (2026-12-05)
+A szerkesztő a 18 sablonmondatot (17 `s4.p8.eredet.*` + a régi `s4.p8.gorog.nincs` új szövege) jóváhagyta: „mehet” (előtte: „nem olvasóbarát: gépileg, szócikkek fejéből stb”), az integrátor közvetítésével. A sablontáblában olvasóbarát szöveg áll, `dontes` = jóváhagyva; a régi „az LSJ-szótár anyagát nem dolgozza fel” helyén: „Az LSJ-szótárból itt csak a szó eredete szerepel.”; az ítélet „a szótárak ugyanazt a szót adják meg” (nem etimológiai egyezés). A BDB-sorból kikerült az „OSHL kötése szerint”; az OSHL a lap forráslistájában és kolofonjában „Open Scriptures héber lexikona” néven áll (a B30 bemenet).
