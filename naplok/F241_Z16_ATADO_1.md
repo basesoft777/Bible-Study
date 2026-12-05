@@ -7,7 +7,7 @@
 ## Amit olvass
 1. `naplok/F241_Z16_terv.md`: a gyökér-terv, a tételek gyökerenként. A kész tételeket a következő gazda jelölje `[x]`-re (az első köteg: O2, O4, O13, O14, O18, O29, O34, O37, O42, O83, O85, O86, O90, O99, O101, O103, Új 2; Új 3 és Új 5 `[–]`).
 2. `naplok/F241_Z16_cserek.txt`: minden sablon- és névtábla-csere egy helyen; az eszköz `python naplok/F241_Z16_csere.py --ir` alkalmazza (idempotens), és megírja a `naplok/F241_Z16_mondatok.tsv`-t (tétel · régi a main-ről · új · hol). A végső `naplok/F241_Z16_mondatok.md` ebből készül.
-3. A brief: az integrátor indító üzenete (DT-F241z15c (a)); a döntésfájl `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` (2026-12-05-i sor még nincs).
+3. A brief: az integrátor indító üzenete (DT1048 (a)); a döntésfájl `~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md` (2026-12-05-i sor még nincs).
 
 ## Munkamód, amit kitapasztaltam
 - **Generálás:** `python3 eszkozok/gepsor.py futtat -- <gen.sh> <kimenet>`, a gen.sh: `PARDES_DB=/home/biblialex/pardes/pardes.db ~/py311/bin/python eszkozok/general.py --cel lexikon2 --id <ID> --kimenet <mappa>`; egy lap kb. 40 mp, a három 2 perc 20 mp. A Z15 sorszámai a mai (1329 soros) TEREMT-001 lapra illenek.

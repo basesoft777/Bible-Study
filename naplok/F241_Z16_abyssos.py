@@ -1,4 +1,4 @@
-"""F241.Z16 — az „ἄβυσσος-t” két TEREMT-001 megjegyzés-alakja az integrátor döntése szerint (DT-F241z16d).
+"""F241.Z16 — az „ἄβυσσος-t” két TEREMT-001 megjegyzés-alakja az integrátor döntése szerint (DT-F241zzd).
 
 Az adat/elutasitasi_okok.tsv TEREMT-001 megjegyzéseiben és a névtábla ok_leiras_cella soraiban
 (a DT869 kapu szerint a cella a megjegyzés kezdőbetű-eltérésű alakja) csak a szórend és a ragozás változik.
@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 CSEREK = (('ἄβυσσος-t ír,', 'az ἄβυσσος szót írja,'), ('nem az ἄβυσσος-t fordítja', 'nem az ἄβυσσος szót fordítja'))
-PROV = ('; a megjegyzés alakja: DT-F241z16d, szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), '
+PROV = ('; a megjegyzés alakja: DT-F241zzd, szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), '
         '~/jegyzetek/218c/INTEGRATOR_DONTESEK_218c.md 2026-12-05 „az 5. gazdának”')
 
 

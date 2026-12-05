@@ -199,7 +199,7 @@ class GeneraltTabla(unittest.TestCase):
 
 
     def test_job41_4moz30_hos12_f241z16(self):
-        # DT-F241z16b/c: Károli = KJV ≠ MT; Jób 41:1–8 = MT 40:25–32, 41:9–34 = MT 41:1–26; 4Móz 30:n = MT 30:n+1;
+        # DT-F241zzb/c: Károli = KJV ≠ MT; Jób 41:1–8 = MT 40:25–32, 41:9–34 = MT 41:1–26; 4Móz 30:n = MT 30:n+1;
         # Hós 12:n = MT 12:n+1; a szomszéd fejezetek változatlanok
         self.assertEqual(self.sor('Jób 41:1'), ['41:1', '40:25', 'KEZI', V.FORRAS_F146])
         self.assertEqual(self.sor('Jób 41:8'), ['41:8', '40:32', 'KEZI', V.FORRAS_F146])

@@ -135,7 +135,7 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
         for leiro in keszek:
             modell, forrasok = modellek[leiro.azonosito]
             leiro.megjelenit(iro, modell, keret, _forrasok(b, licencek, forrasok))
-        # a tábla oszlopában ismétlődő mondat egyszer, a tábla alatt (F241.Z16, DT-F241z16e)
+        # a tábla oszlopában ismétlődő mondat egyszer, a tábla alatt (F241.Z16, DT-F241zze)
         nezetek[nezet] = munkaszo.tabla_jegyzetek(iro.kesz())
     figyelmeztetesek = ()
     mid = ()

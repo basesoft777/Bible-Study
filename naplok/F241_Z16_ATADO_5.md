@@ -1,6 +1,6 @@
 # F241 Z16 — átadó az 5. gazdától (2026-12-05, kontextus-csere a 300 ezres cserehatárnál)
 
-**Állapot:** az integrátor két döntése végrehajtva (DT-F241z16d ἄβυσσος; DT-F241z16e tábla-oszlop ismétlés, a kapu BUKÁS), az O66 Thayer-visszaesése javítva, a régi/új összevetés kész; a három lap generálódik, a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666). `TERKEP.md` újragenerálva. **Hátra:** a `/code-review` 7 lelete, a teljes tesztsor eredménye, push_elott, PR, független ellenőr, a jelentés zárása.
+**Állapot:** az integrátor két döntése végrehajtva (DT-F241zzd ἄβυσσος; DT-F241zze tábla-oszlop ismétlés, a kapu BUKÁS), az O66 Thayer-visszaesése javítva, a régi/új összevetés kész; a három lap generálódik, a visszaesés-kapu mindhárom lapon RENDBEN az alaplapokhoz (main 4592d666). `TERKEP.md` újragenerálva. **Hátra:** a `/code-review` 7 lelete, a teljes tesztsor eredménye, push_elott, PR, független ellenőr, a jelentés zárása.
 
 **Integrátor (2026-12-05-i csere óta):** local_7fb5af7e-61f6-40b3-a646-b924d36f69a1 (az előd local_1e4722bc); a döntésfájl csak a 3. sorában (az azonosító) változott, md5 0085fe3f…, a döntések érvényesek. A kérdés továbbra is a kör záró üzenetének első mondatában, teljes szöveg az ágon.
 
@@ -16,7 +16,7 @@
 - (a) `adat/elutasitasi_okok.tsv` 3 TEREMT-001 sor (a 102. és 99. sorrendű azonos szövegű) + névtábla 2 `ok_leiras_cella` + `cserek.txt` 2 O21-sora (`naplok/F241_Z16_abyssos.py`).
 - (b) 2. tábla: `e2.jelentes.nincs_hozzarendeles` és `e2.ubs.nincs_hozzarendeles` → „—”, új `e2.ures_jel` (a tábla alatt, ha van ilyen cella: `md/elofordulas._ures_jeles`). Többi tábla: `munkaszo.tabla_jegyzetek` (a `fo.py` minden nézet kész sorain): cellában „(a)”, alatta „(a) <mondat>”; közös mondatbontás `munkaszo.mondat_reszek` (rövidítés és kisbetűs folytatás nem határ); a kapu BUKÁS; elfogadási lista `konfig.TABLA_ISMETLES_ELFOGADOTT` (üres). Esetek a javítás előtt: 7 / 69 / 23; jegyzetek: 6 / 68 / 22.
 - O66 Thayer: `Kornyezet.versek(szotar)` (BDB: héber kereső, Thayer: Károli); a `motivum_versek` listába gyűjtve (generátor jön be).
-- Döntésfájl: `dontesek/uj/f241-z16-teremt001-javitokor.md` — DT-F241z16c kiegészítve (a szerkesztő „Igen, mindhárommal”, a DT398 szűkítve, N-F146a maradéka nyitott), új DT-F241z16d, DT-F241z16e.
+- Döntésfájl: `dontesek/uj/f241-z16-teremt001-javitokor.md` — DT-F241zzc kiegészítve (a szerkesztő „Igen, mindhárommal”, a DT398 szűkítve, N-F146a maradéka nyitott), új DT-F241zzd, DT-F241zze.
 - Tesztek: `teszt_munkaszo` (17 OK, a BUKÁS-ra igazítva + 7 új), `teszt_kartya` (+1: Thayer/BDB kereső; a `HorgonnyalIllesztett` csonkja `versek`-et kapott).
 
 ## Hátra (sorrendben)

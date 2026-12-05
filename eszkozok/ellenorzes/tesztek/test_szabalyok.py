@@ -2698,8 +2698,10 @@ class KimenetiCsereTilalomTeszt(unittest.TestCase):
         'hash_or_kapu.py': 'mérőeszköz: a változott fájlok útvonalát normalizálja, a lapot nem írja',
     }
     MEGENGEDETT = {
-        ('ismetles.py', '_jeloles_nelkul'): 'mérés: a szószámláláshoz a jelölést azonos hosszú szóközre takarja; a kiírt lap nem '
-                                            'változik',
+        ('ismetles.py', 'jeloles_nelkul'): 'mérés: a szószámláláshoz a jelölést azonos hosszú szóközre takarja; a kiírt lap nem '
+                                           'változik (F241.Z16: nyilvános név, a munkaszó-kapu is ezt használja)',
+        ('munkaszo.py', '_ep'): 'mérés: a jelölés épségét vizsgálja (az escape-elt karaktert a számláláshoz kiveszi); a lap nem '
+                                'változik (F241.Z16)',
         ('szoveg.py', '_tizedes'): 'egyetlen szám formázása: tizedesvessző',
         ('szoveg.py', '_skalar_szegmensek'): 'egyetlen szám formázása: az ezres tagolás jele',
         ('szoveg.py', 'horgony'): 'egyetlen érték horgony-azonosítója (nem látható szöveg)',

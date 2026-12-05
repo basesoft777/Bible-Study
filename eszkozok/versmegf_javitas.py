@@ -182,7 +182,7 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
     jegyzetek = [jegyzet]
     if f146:
         jegyzetek.append(
-            JEGYZET_F146 + ' (DT398; F241.Z16: DT-F241z16b, DT-F241z16c): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése '
+            JEGYZET_F146 + ' (DT398; F241.Z16: DT-F241zzb, DT-F241zzc): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése '
             '(%s) a verziózott kézi bemenetből '
             '(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel '
             'akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); '

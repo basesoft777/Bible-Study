@@ -213,7 +213,7 @@ def _ubs_vonal(sor):
 
 
 def ures_jel_kulcs(sorok):
-    """A tábla alatti „—” mondat kulcsa: az oszlopot (oszlopokat) megnevezi, ahol a jel áll (F241.Z16, DT-F241z16e;
+    """A tábla alatti „—” mondat kulcsa: az oszlopot (oszlopokat) megnevezi, ahol a jel áll (F241.Z16, DT-F241zze;
     a 113. és 114. lelet); None, ha a táblában nincs ilyen cella."""
     jel, ubs = any(_jelentes_vonal(s) for s in sorok), any(_ubs_vonal(s) for s in sorok)
     if jel and ubs:

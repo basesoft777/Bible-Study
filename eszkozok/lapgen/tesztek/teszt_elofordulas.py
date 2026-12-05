@@ -298,7 +298,7 @@ class Szerkezet(unittest.TestCase):
             self.assertEqual(sorok[utolso_tablasor + 1], '')
             jegyzetek = []
             kezd = utolso_tablasor + 2
-            if sorok[kezd].startswith('A »—« '):   # e2.ures_jel (DT-F241z16e): a tábla alatt, a jegyzetek előtt
+            if sorok[kezd].startswith('A »—« '):   # e2.ures_jel (DT-F241zze): a tábla alatt, a jegyzetek előtt
                 self.assertEqual(sorok[kezd + 1], '')
                 kezd += 2
             for s in szakasz[kezd:]:
@@ -471,7 +471,7 @@ class JegyzetOsszevonas(unittest.TestCase):
 
 
 class UresJelOszlop(unittest.TestCase):
-    """A 2. tábla alatti „—” mondat (DT-F241z16e; a 113. és 114. lelet): megnevezi az oszlopot, ahol a jel áll."""
+    """A 2. tábla alatti „—” mondat (DT-F241zze; a 113. és 114. lelet): megnevezi az oszlopot, ahol a jel áll."""
 
     @staticmethod
     def _sor(jel=False, ubs=None):

@@ -50,8 +50,8 @@
   ny: cim_alap(), terkep(), azonosito() · imp: bemenet, szakaszok · kulcs: cim(1), cim.* · →sz 2.1
 - **motivum_id** — más motívum azonosítója link nélkül a kész lap látható szövegében (218c, a MOTIVUM_ID tétele).
   ny: talalatok()
-- **munkaszo** — két kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
-  ny: mondat_reszek(), munkaszo_talalatok(), tabla_ismetlesek(), kapu(), tabla_jegyzetek() · imp: ismetles, konfig, md/iro, szamitas/vizsgalat, szoveg
+- **munkaszo** — három kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
+  ny: mondat_reszek(), munkaszo_talalatok(), szamkezdet_talalatok(), tabla_ismetlesek(), kapu(), tabla_jegyzetek() · imp: ismetles, konfig, md/iro, szamitas/vizsgalat, szoveg
 - **nevelo** — a lista- és táblaelem névelő-kapuja, a cella típusa szerint (F241.5b, D16 (c)).
   ny: elemek(), nevelos(), nevelo_helye(), mentes(), mentes_fv(), talalatok(), NeveloHiba, kapu() · imp: bemenet/jegyzek, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).

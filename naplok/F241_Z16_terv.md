@@ -1,6 +1,6 @@
 # F241 Z16 — a TEREMT-001 javítókörének gyökér-terve (munkaterv, átadáshoz)
 
-*Alap: DT-F241z15c (a), a Z15 mérés (`naplok/F241_Z15_TEREMT001_nyers.tsv`): 48 élő tétel + az „Új lelet” 1–4. és 6. pontja. Ág: `claude/f241-z16-teremt001-javitokor`. Gazda: claude-opus-5-5 (VPS). A módszer: a hiba olvasói leírásából dolgozom, nem mérőmintából; gyökerenként.*
+*Alap: DT1048 (a), a Z15 mérés (`naplok/F241_Z15_TEREMT001_nyers.tsv`): 48 élő tétel + az „Új lelet” 1–4. és 6. pontja. Ág: `claude/f241-z16-teremt001-javitokor`. Gazda: claude-opus-5-5 (VPS). A módszer: a hiba olvasói leírásából dolgozom, nem mérőmintából; gyökerenként.*
 
 A sorok állapota: `[ ]` nyitott · `[x]` javítva (commit) · `[–]` besorolva, nem javítva (indok a jelentésben).
 

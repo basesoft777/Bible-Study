@@ -1,15 +1,19 @@
-"""lapgen.munkaszo — két kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
+"""lapgen.munkaszo — három kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
 
 1. **Belső munkaszó** (BUKÁS). A generátor saját mondatában (a fajta-térkép `SABLON` tartományában; a kézi próza és
    az idézet nem mérődik) nem állhat a lexikon belső munkájának szava: a keresés belső neve (lánc), a munkafázis
    szava (lelet, ajánlás), a szó lapjának belső neve (szónézet), a belső döntés dátumos jelölése („szerkesztői
    döntés, 2026-…”), fájlnév (`….md`), a „nincs hozzárendelés” és a „grammatikai szavak” fordulat. A lista:
    `MUNKASZO`; a szókincs-kapu (`szokincs.SZAKSZO`) a forrásnál mér, ez a kész lapon, a sablonszövegen.
-2. **Ismétlődő mondat a tábla oszlopában** (BUKÁS; az integrátor döntése, 2026-12-05, DT-F241z16e). Egy tábla
+2. **Ismétlődő mondat a tábla oszlopában** (BUKÁS; az integrátor döntése, 2026-12-05, DT-F241zze). Egy tábla
    egy oszlopának legalább `konfig.TABLA_ISMETLES_CELLA` cellájában nem állhat ugyanaz a legalább
    `konfig.TABLA_ISMETLES_SZO` szavas mondat: a mondat egyszer, a tábla alatt áll, a cellában betűjel
    (`tabla_jegyzetek`, az O49 mintája). Az idézett szöveg nem számít. Olvasói okból szükséges ismétlés egy sor
    indokkal a `konfig.TABLA_ISMETLES_ELFOGADOTT` listán.
+3. **Számjeggyel kezdődő mondat** (BUKÁS; az integrátor döntése, 2026-12-05, a 9. gazdának). A generátor mondata
+   (a `SABLON` tartomány) nem kezdődhet számjeggyel („56 kapcsolat …”, „1 versben …”): a szám a mondat belsejébe
+   kerül. Nem mondat: a cím (`#`) és a tábla sora (`|`); a sorszám („2.”) és a könyv rövidítése („1Móz”) nem szám;
+   a szótári idézet (`IDEZET`) és a kézi próza nem mérődik.
 
 A jelölés (HTML-címke, link célja) nem látható szöveg (`ismetles.jeloles_nelkul`).
 """
@@ -34,6 +38,7 @@ MUNKASZO = (
 _MUNKASZO_RX = re.compile(r'(?<!\w)(?:%s)' % '|'.join(MUNKASZO), re.I)
 _SZO_RX = re.compile(r'[^\W_]+')
 _MONDATHATAR_RX = re.compile(r'(?<=[.!?;])\s+')
+_MONDATVEG_RX = re.compile(r'(?<=[.!?])\s+')   # a pontosvessző utáni tagmondat nem új mondat
 # pont után nem mondathatár: rövidítés (ill., pl., vö., l.) vagy kisbetűs folytatás (a sorszám is: „a 3. pont”)
 _ROVIDITES = frozenset(('ill', 'pl', 'vö', 'l', 'kb', 'ún', 'uo', 'ld', 'sz', 'ford', 'kr', 'e', 'u'))
 _PONT_ELOTT_RX = re.compile(r'([^\W_]+)\.$')
@@ -51,11 +56,11 @@ def _maszk(sor, fajtak):
     return ''.join(ki)
 
 
-def mondat_reszek(darab):
-    """[(kezdet, vég)]: a szövegdarab mondatai (a határ `.!?;` és szóköz); a pont után rövidítés vagy kisbetűs
-    folytatás (a sorszám után is) nem határ."""
+def mondat_reszek(darab, hatar=_MONDATHATAR_RX):
+    """[(kezdet, vég)]: a szövegdarab mondatai (a határ `.!?;` és szóköz, ill. a `hatar` mintája); a pont után
+    rövidítés vagy kisbetűs folytatás (a sorszám után is) nem határ."""
     ki, hol = [], 0
-    for m in _MONDATHATAR_RX.finditer(darab):
+    for m in hatar.finditer(darab):
         if darab[m.start() - 1] == '.':
             elotte = _PONT_ELOTT_RX.search(darab, 0, m.start())
             utana = darab[m.end():m.end() + 1]
@@ -75,6 +80,27 @@ def munkaszo_talalatok(sorok):
         for m in _MUNKASZO_RX.finditer(szoveg):
             kornyezet = ' '.join(szoveg[max(0, m.start() - 50):m.end() + 30].split())
             ki.append((sorszam, m.group(0), kornyezet))
+    return ki
+
+
+# a mondat eleje: jelölés vagy nyitó idézőjel után a szám; a sorszám („2.”) és a könyv rövidítése („1Móz”) nem szám;
+# a zárójel nem mondatkezdet („5. – 7. (3 szakasz)”: a sorszám után álló zárójeles szám a sorszám folytatása)
+_SZAMKEZDET_RX = re.compile(r'[\s*_>„-]*(\d+)(?![\d.]|[^\W\d_])')
+
+
+def szamkezdet_talalatok(sorok):
+    """[(sorszám, a mondat eleje)]: a sablonszöveg számjeggyel kezdődő mondatai. A cím és a tábla sora nem mondat;
+    a mondat első számjegye a `SABLON` tartományban kell álljon (az idézet és a kézi próza nem mérődik)."""
+    ki = []
+    for sorszam, sor in enumerate(sorok, start=1):
+        if sor.szoveg.lstrip().startswith(('#', '|')):
+            continue
+        tiszta = jeloles_nelkul(sor.szoveg)
+        sablon = _maszk(sor, (Fajta.SABLON,))
+        for k, v in mondat_reszek(tiszta, _MONDATVEG_RX):
+            m = _SZAMKEZDET_RX.match(tiszta[:v], k)
+            if m and not sablon[m.start(1)].isspace():
+                ki.append((sorszam, ' '.join(tiszta[m.start(1):v].split())[:80]))
     return ki
 
 
@@ -120,12 +146,16 @@ def _azonossag(mondat):
 
 
 def kapu(sorok):
-    """A két kapu: a belső munkaszó és a tábla-oszlopbeli mondatismétlés (KapuHiba minden talált hellyel). Az
-    elfogadási listán (`konfig.TABLA_ISMETLES_ELFOGADOTT`, a mondat szavai kisbetűvel, szóközzel) álló ismétlés
-    nem hiba."""
+    """A három kapu: a belső munkaszó, a számjeggyel kezdődő mondat és a tábla-oszlopbeli mondatismétlés (KapuHiba
+    minden talált hellyel). Az elfogadási listán (`konfig.TABLA_ISMETLES_ELFOGADOTT`, a mondat szavai kisbetűvel,
+    szóközzel) álló ismétlés nem hiba."""
     hibak = ['%d. sor: „%s” (%s)' % t for t in munkaszo_talalatok(sorok)]
     if hibak:
         raise KapuHiba('belső munkaszó a lap gépi szövegében (%d hely): %s' % (len(hibak), '; '.join(hibak[:10])))
+    hibak = ['%d. sor: „%s”' % t for t in szamkezdet_talalatok(sorok)]
+    if hibak:
+        raise KapuHiba('számjeggyel kezdődő mondat a lap gépi szövegében (%d hely; a szám a mondat belsejébe kerül): '
+                       '%s' % (len(hibak), '; '.join(hibak[:10])))
     hibak = ['a %d. sorban kezdődő tábla %d. oszlopának %d cellájában (%s): „%s”' % (
         e, o + 1, len(h), ', '.join(map(str, h[:5])), m[:120])
         for e, o, m, h in tabla_ismetlesek(sorok) if m not in konfig.TABLA_ISMETLES_ELFOGADOTT]

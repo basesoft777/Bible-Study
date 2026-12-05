@@ -1,4 +1,4 @@
-"""F241.Z16 (DT-F241z16b, DT-F241z16c): a Jób 41, a 4Móz 30 és a Hós 12 sorainak felvétele a javító bemenetbe —
+"""F241.Z16 (DT-F241zzb, DT-F241zzc): a Jób 41, a 4Móz 30 és a Hós 12 sorainak felvétele a javító bemenetbe —
 konkordancia/Karoli_versmegfeleltetes_javitas.tsv (a F146 / DT-F146b Jóel-mintája szerint).
 
 Halmaz: a naplok/F146_mt_felmeres.tsv `elteres` + `rendben` sorai e három fejezetben (Károli = KJV ≠ MT):
@@ -31,13 +31,13 @@ FORRAS = 'macula_mt_f146'
 TS = '2026-12-05'
 # fejezet -> (sorok száma, Macula-fájl, döntés)
 FEJEZETEK = {
-    ('Jób', '41'): (34, 'Macula_heber_Job.tsv', 'DT-F241z16b'),
-    ('4Móz', '30'): (16, 'Macula_heber_Numeri.tsv', 'DT-F241z16c'),
-    ('Hós', '12'): (14, 'Macula_heber_Hoseas.tsv', 'DT-F241z16c'),
+    ('Jób', '41'): (34, 'Macula_heber_Job.tsv', 'DT-F241zzb'),
+    ('4Móz', '30'): (16, 'Macula_heber_Numeri.tsv', 'DT-F241zzc'),
+    ('Hós', '12'): (14, 'Macula_heber_Hoseas.tsv', 'DT-F241zzc'),
 }
 N = sum(v[0] for v in FEJEZETEK.values())
 JELOLO = '# F241.Z16 ('
-JEGYZET = ('# F241.Z16 (DT-F241z16b, DT-F241z16c): + %d sor, a Jób 41:1–34 → MT 40:25–41:26, a 4Móz 30:1–16 → MT 30:2–17 '
+JEGYZET = ('# F241.Z16 (DT-F241zzb, DT-F241zzc): + %d sor, a Jób 41:1–34 → MT 40:25–41:26, a 4Móz 30:1–16 → MT 30:2–17 '
            'és a Hós 12:1–14 → MT 12:2–15 (osztaly=KEZI kitöltött igehely_mt-vel, Károli = KJV ≠ MT); '
            'proveniencia: scope=gepi:Jób 41, 4Móz 30, Hós 12 | forras=naplok/F146_mt_felmeres.tsv (TAHOT_kivonat.tsv + '
            'Macula_heber_*.tsv ref) + a határversek első héber szava (naplok/F241_Z16_versmegf.py tanu) | ts=%s' % (N, TS))

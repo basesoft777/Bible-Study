@@ -70,6 +70,37 @@ class Munkaszo(unittest.TestCase):
                          [])
 
 
+class SzamKezdet(unittest.TestCase):
+    """Az integrátor döntése (2026-12-05, a 9. gazdának): a lap generált mondata nem kezdődhet számjeggyel."""
+
+    def test_szammal_kezdodo_mondat_bukik(self):
+        for szoveg in ('56 kapcsolat 42 helyet köt össze.', 'A motívum 49 igehelyen áll. 42 hely azonosítása biztos.',
+                       '*1 versben a szónak nincs görög megfelelője.*', '- 3 versben más szó áll.'):
+            with self.subTest(szoveg=szoveg):
+                self.assertTrue(munkaszo.szamkezdet_talalatok(_lap(_s(szoveg))), szoveg)
+                with self.assertRaises(KapuHiba):
+                    munkaszo.kapu(_lap(_s(szoveg)))
+
+    def test_szam_a_mondat_belsejeben_rendben(self):
+        for szoveg in ('A helyek közül 38 biztosabban, 5 kevésbé biztosan azonosítható.',
+                       'Típusok: 43 párhuzam, 7 kontraszt; 26 magas, 30 közepes bizonyosságú.',
+                       '1Móz 3:16 a motívum helye.', 'A 2. pont: 3. szakasz.', 'l. a 4.2. pontot. 2. pont',
+                       '5. – 7. (3 szakasz): ország, vidék'):
+            with self.subTest(szoveg=szoveg):
+                self.assertEqual(munkaszo.szamkezdet_talalatok(_lap(_s(szoveg))), [], szoveg)
+
+    def test_cim_es_tabla_nem_mondat(self):
+        lap = _lap(_s('### 1.2 A keresés forrásai'), _s('| 3 versben | 2 |'), _s('|---|---|'), _s('| 4 vers | 1 |'))
+        self.assertEqual(munkaszo.szamkezdet_talalatok(lap), [])
+
+    def test_kezi_proza_nem_merodik(self):
+        self.assertEqual(munkaszo.szamkezdet_talalatok(_lap(_kezi('3 vers tartozik ide.'))), [])
+
+    def test_talalat_a_mondat_eleje(self):
+        self.assertEqual(munkaszo.szamkezdet_talalatok(_lap(_s('A motívum. 13 vers görög megfelelőjét nem.'))),
+                         [(1, '13 vers görög megfelelőjét nem.')])
+
+
 class TablaIsmetles(unittest.TestCase):
     def test_harom_cellaban_bukik(self):
         lap = _lap(*_tabla(['Más jelentésben áll. ' + KOZOS] * konfig.TABLA_ISMETLES_CELLA))
@@ -77,7 +108,7 @@ class TablaIsmetles(unittest.TestCase):
         self.assertEqual(len(talalat), 1)
         self.assertEqual(talalat[0][1], 1)            # 0-tól számozva: az „Indok” oszlop
         self.assertEqual(len(talalat[0][3]), konfig.TABLA_ISMETLES_CELLA)
-        with self.assertRaises(KapuHiba):               # BUKÁS (DT-F241z16e)
+        with self.assertRaises(KapuHiba):               # BUKÁS (DT-F241zze)
             munkaszo.kapu(lap)
 
     def test_elfogadasi_lista(self):

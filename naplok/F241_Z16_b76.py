@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 F241_Z16_b76.py -- a TEREMT-001 döntésnapló-indoklásainak két adatszöveg-hibája (F241.Z16, O51/O21) az olvasói
-indoklások javítótáblájában (adat/olvasoi_indoklasok.tsv, B76; DT-F241z16a). Munkaeszköz, nem a generátor része.
+indoklások javítótáblájában (adat/olvasoi_indoklasok.tsv, B76; DT-F241zza). Munkaeszköz, nem a generátor része.
 
 A csere: „<szó>” csoportjának szava → „<szó>” szócsaládjába tartozó szó; „ἄβυσσος-t ír” → „az ἄβυσσος szót
 használja”. A meglévő olvasói sor szövege cserél (a hash marad); ahol nincs sor, új sor kerül be a lapra kerülő
@@ -29,9 +29,9 @@ MOTIVUM = 'TEREMT-001'
 JELOLTEK = os.path.join(GYOKER, 'adat', 'jeloltek.tsv')
 TABLA = os.path.join(GYOKER, 'adat', 'olvasoi_indoklasok.tsv')
 CSEREK = (('csoportjának szava', 'szócsaládjába tartozó szó'), ('ἄβυσσος-t ír', 'az ἄβυσσος szót használja'))
-PROV = ('scope=manual | forras=dontesek/uj DT-F241z16a: a jeloltek.tsv indoklásának olvasói alakja, csak a '
+PROV = ('scope=manual | forras=dontesek/uj DT-F241zza: a jeloltek.tsv indoklásának olvasói alakja, csak a '
         '„csoportjának szava” és az „ἄβυσσος-t ír” cserél (F241.Z16, O51/O21) | ts=2026-12-05')
-REF = 'DT-F241z16a'
+REF = 'DT-F241zza'
 
 
 def csere(szoveg):

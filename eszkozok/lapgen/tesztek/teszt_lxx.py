@@ -212,13 +212,13 @@ class HidTobbi(unittest.TestCase):
     def test_a_hamart_szamaival(self):
         self.assertEqual(self._s(nincs_par=20, fuggoben=13, szamozas=1),
                          'A motívum ószövetségi helyei 34 versre terjednek. A motívum héber szavaihoz az újszövetségi '
-                         'helyein nem társul azonos szó (20 vers). 13 vers görög megfelelőjét ez a szócikk nem állapítja '
-                         'meg. 1 verset a versszámozás eltérése miatt ez a szócikk nem párosít.')
+                         'helyein nem társul azonos szó (20 vers). Ez a szócikk 13 vers görög megfelelőjét nem állapítja '
+                         'meg. A versszámozás eltérése miatt 1 verset ez a szócikk nem párosít.')
 
     def test_mindharom(self):
         szoveg = self._s(fuggoben=2, szamozas=1, minusz=3)
-        self.assertTrue(szoveg.endswith('2 vers görög megfelelőjét ez a szócikk nem állapítja meg. 1 verset a '
-                                        'versszámozás eltérése miatt ez a szócikk nem párosít. 3 versben a szónak '
+        self.assertTrue(szoveg.endswith('Ez a szócikk 2 vers görög megfelelőjét nem állapítja meg. A versszámozás '
+                                        'eltérése miatt 1 verset ez a szócikk nem párosít. A szónak 3 versben '
                                         'nincs görög megfelelője.'), szoveg)
         self.assertNotIn('..', szoveg)
         self.assertNotIn('. és', szoveg)

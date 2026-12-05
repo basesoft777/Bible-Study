@@ -181,7 +181,7 @@ class Szakaszrend(unittest.TestCase):
             szakaszok._rend = eredeti_rend
         for elem in ('- [3. Szótári háttér](#3-szótári-háttér)', '- [5. Kereszthivatkozások](#5-kereszthivatkozások)',
                      '- [6. A Septuaginta görög megfelelői]'
-                     '(#6-a-septuaginta-görög-megfelelői)',   # cim.lxx (sablontábla; DT-F241z16f)
+                     '(#6-a-septuaginta-görög-megfelelői)',   # cim.lxx (sablontábla; DT-F241zzf)
                      '- [7. Hatástörténet: ókori fordítások és értelmezők](#7-hatástörténet-ókori-fordítások-és-értelmezők)',
                      '- [9. Kapcsolatok](#9-kapcsolatok)'):
             self.assertIn(elem, uj)

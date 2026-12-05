@@ -8,8 +8,8 @@ e2.osszegzo	{mondatok| }	mondatok:lista(lathato)	2	uj	szerkesztői döntés (az 
 e2.lelet.ket_szovetseg	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi, {usz} újszövetségi hely).	n:szam, konyvek:szam, osz:szam, usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
 e2.lelet.csak_osz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({osz} ószövetségi hely).	n:szam, konyvek:szam, osz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
 e2.lelet.csak_usz	A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben ({usz} újszövetségi hely).	n:szam, konyvek:szam, usz:szam	2	olvasoi_kovetkeztetes.elofordulasok_uj	-
-e2.megb.vegyes	{magas} hely azonosítása biztosabb, {tobbi} helyé kevésbé biztos.	magas:szam, tobbi:szam	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.megb.mind	{magas} hely azonosítása biztos.	magas:szam	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+e2.megb.vegyes	A helyek közül {magas} biztosabban, {tobbi} kevésbé biztosan azonosítható.	magas:szam, tobbi:szam	2	uj	var
+e2.megb.mind	Mind {magas|a} hely azonosítása biztos.	magas:szam	2	uj	var
 e2.kov.sulypont	A motívum súlypontja {konyv} ({db} hely).	konyv:nev(konyv), db:szam	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 e2.kov.fokent_osz	A motívum főként ószövetségi.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 e2.kov.fokent_usz	A motívum főként újszövetségi.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
@@ -523,7 +523,7 @@ s4.p2.app.teljes.gorog	*A teljes szócikk és a szó további előfordulásai: [
 s4.p2.ubs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	elemek:lista(lathato)	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.ubs.nincs	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	-	4.2	ubs_domensor (NEM_TARGYALJA)	-
 s4.p2.ubs.elem	{kod} {glossza}	kod:lathato, glossza:lathato	4.2	ubs_domensor	-
-cim.lxx	A Septuaginta görög megfelelői	-	keret	uj	a szerkesztő, 2026-12-05 („„A Septuaginta görög megfelelői”, igy legyen”; F241.Z16, DT-F241z16f)
+cim.lxx	A Septuaginta görög megfelelői	-	keret	uj	a szerkesztő, 2026-12-05 („„A Septuaginta görög megfelelői”, igy legyen”; F241.Z16, DT-F241zzf)
 szamnev.1	egy	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
 szamnev.2	két	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
 szamnev.3	három	-	keret	olvasoi_kovetkeztetes._SZAMNEV	-
@@ -543,9 +543,9 @@ s5.hid.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagját	n:sz
 s5.hid.eltero	{n} versben mást	n:szam	5	olvasoi_kovetkeztetes.lxx_hid	-
 s5.hid.nincs_par.tobbi	A többi szóhoz a motívum újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.nincs_par.mind	A motívum héber szavaihoz az újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s5.hid.fuggoben	{n} vers görög megfelelőjét ez a szócikk nem állapítja meg.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s5.hid.szamozas	{n} verset a versszámozás eltérése miatt ez a szócikk nem párosít.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s5.hid.minusz	{n} versben a szónak nincs görög megfelelője.	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s5.hid.fuggoben	Ez a szócikk {n} vers görög megfelelőjét nem állapítja meg.	n:szam	5	uj	var
+s5.hid.szamozas	A versszámozás eltérése miatt {n} verset ez a szócikk nem párosít.	n:szam	5	uj	var
+s5.hid.minusz	A szónak {n} versben nincs görög megfelelője.	n:szam	5	uj	var
 s5.hid.kov	Ez a kapcsolat {jelzo}.	jelzo:lathato	5	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
 s5.hid.nincs_gorog	A motívumnak nincs görög szava, ezért az újszövetségi szóval való egyezés nem mérhető; a Septuaginta a motívum {n} ószövetségi helyéből {tobbi}.	n:szam, tobbi:lathato	5	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 s5.hid.nincs_gorog.tobbi	{elemek|, }	elemek:lista(lathato)	5	olvasoi_kovetkeztetes.lxx	-
@@ -666,9 +666,9 @@ cim.kapcsolodo	Kapcsolódó motívumok	-	keret	UJ_SZAKASZOK	-
 cim.alatamasztas	Alátámasztás	-	7 Alátámasztás	res_forras.tsv (a rés fejléce)	-
 s7.olvasoi	{lelet} **Következtetés:** {szerk}, és {biz}.	lelet:lathato, szerk:lathato, biz:lathato	7	olvasoi_kovetkeztetes.kapcsolatok	-
 s7.olvasoi.ures	A motívum igehelyei közötti kapcsolatot ez a szócikk nem mutat be.	-	7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s7.lelet	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam, kozepes:szam	7	olvasoi_kovetkeztetes.kapcsolatok	-
-s7.lelet.alacsony	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes, {alacsony} alacsony bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam, kozepes:szam, alacsony:szam	7	olvasoi_kovetkeztetes.kapcsolatok	-
-s7.lelet.mind_magas	{n} kapcsolat {cs} helyet köt össze: {tipusok|, }; {magas} magas bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam	7	olvasoi_kovetkeztetes.kapcsolatok	-
+s7.lelet	A motívum helyei közötti {n} kapcsolat {cs} igehelyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam, kozepes:szam	7	uj	var
+s7.lelet.alacsony	A motívum helyei közötti {n} kapcsolat {cs} igehelyet köt össze: {tipusok|, }; {magas} magas, {kozepes} közepes, {alacsony} alacsony bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam, kozepes:szam, alacsony:szam	7	uj	var
+s7.lelet.mind_magas	A motívum helyei közötti {n} kapcsolat {cs} igehelyet köt össze: {tipusok|, }; {magas} magas bizonyosságú.	n:szam, cs:szam, tipusok:lista(lathato), magas:szam	7	uj	var
 s7.tipus_db	{n} {tipus}	n:szam, tipus:nev(kapcsolat_tipus_mondat)	7	olvasoi_kovetkeztetes.kapcsolatok	-
 s7.szerk.lanc	a motívum helyei az ószövetségi ígérettől az újszövetségi beteljesedésig vezetnek	-	7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s7.szerk.tulnyomo_parhuzam	a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be	-	7	olvasoi_kovetkeztetes.kapcsolatok	-
@@ -702,8 +702,8 @@ s7.alat.forras	*Forrás: a kapcsolat-tábla.*	-	7 Alátámasztás	adatres_keret 
 s8.olvasoi	{lelet} {kov}.	lelet:lathato, kov:lathato	8	uj	var
 s8.olvasoi.nincs	Ez a szócikk nem mutat be kapcsolatot más motívummal.	-	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.olvasoi.nincs.nyitott	Ez a szócikk nem mutat be eldöntött kapcsolatot más motívummal; {nyitott} kapcsolat megítélése még nyitott.	nyitott:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s8.lelet	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato	8	olvasoi_kovetkeztetes.kapcsolodo	-
-s8.lelet.nyitott	{n} kapcsolat {m} másik motívummal ({motivumok|, }), {tipus}; további {nyitott} kapcsolat megítélése nyitott.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato, nyitott:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s8.lelet	A motívumot {n} kapcsolat köti {m} másik motívumhoz ({motivumok|, }), {tipus}.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato	8	uj	var
+s8.lelet.nyitott	A motívumot {n} kapcsolat köti {m} másik motívumhoz ({motivumok|, }), {tipus}; további {nyitott} kapcsolat megítélése nyitott.	n:szam, m:szam, motivumok:lista(lathato), tipus:lathato, nyitott:szam	8	uj	var
 s8.motivum_db	{motivum}: {n} kapcsolat	motivum:lathato, n:szam	8	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s8.tipus.mind	mind „{tipus}”	tipus:nev(motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
 s8.tipus.tobb	típus szerint: {tipusok|, }	tipusok:lista(nev:motivumkozi_tipus)	8	olvasoi_kovetkeztetes.kapcsolodo	-
@@ -804,9 +804,9 @@ s9.osz.meres	Az ókori fordítások szavai összevethetők azokon az igehelyeken
 s9.szakasz_link	[{sz}. szakasz](#{horgony})	sz:szam, horgony:horgony	9	blokk_visszhang	-
 s9.osz.rokon	A héber szavak rokon nyelvi hátteréről a BDB-szótár alapján {sz}.{p} szakaszban olvashatunk.	sz:szam, p:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.usz.bevezeto	A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és az ismert szövegváltozatokkal vethetjük össze. Az is látható, hogy ugyanez a görög szócsalád szerepel-e a {konyv} könyvének vizsgált verseiben, a Septuaginta fordításában. A vizsgált {n} görög szócsalád közül {e} esetében a Vulgata az Ó- és az Újszövetségben ugyanazt a latin szócsaládot használja.	konyv:nev(lanc_konyv), n:szam, e:szam	9	uj	var
-s9.usz.bevezeto.tematikus	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat tematikus, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	helyek:lista(igehely), konyv:nev(lanc_konyv), n:szam, e:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s9.usz.bevezeto.szo_nelkul	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat a motívum jellegzetes szava nélküli, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	helyek:lista(igehely), konyv:nev(lanc_konyv), n:szam, e:szam	9	uj	szerkesztői döntés (az integrátor, 2026-12-03; DT1028, F241r: a jóváhagyottból jött hiba, a szerkesztő felhatalmazásával)
-s9.usz.bevezeto.szopar	A motívum újszövetségi helyein a fordulat görög szavai állnak. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és a fordulat mely ószövetségi verseinek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n|A}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	n:szam, e:szam	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s9.usz.bevezeto.tematikus	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat tematikus, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	helyek:lista(igehely), konyv:nev(lanc_konyv), n:szam, e:szam	9	uj	var
+s9.usz.bevezeto.szo_nelkul	A motívum újszövetségi helyein a hozzá tartozó görög szavak állnak; a {helyek|, } helyeken a kapcsolat a motívum jellegzetes szava nélküli, ezek nélkül. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és mely {konyv} könyvéhez tartozó ószövetségi versek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	helyek:lista(igehely), konyv:nev(lanc_konyv), n:szam, e:szam	9	uj	var
+s9.usz.bevezeto.szopar	A motívum újszövetségi helyein a fordulat görög szavai állnak. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és a fordulat mely ószövetségi verseinek görög fordításában fordulnak elő. A vizsgált görög szócsaládok száma {n}; közülük {e} esetében a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.	n:szam, e:szam	9	uj	var
 s9.usz.fejlec.szo	Görög szó · helyek	-	9	blokk_hatas_usz	-
 s9.usz.fejlec.vulgata	Vulgata	-	9	blokk_hatas_usz	-
 s9.usz.fejlec.valtozat	Szövegváltozat	-	9	blokk_hatas_usz	-
