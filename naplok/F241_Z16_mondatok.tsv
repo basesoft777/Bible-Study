@@ -114,3 +114,4 @@ Ism	sablon	e2.ubs.nincs_hozzarendeles	— *(ehhez a helyhez itt nem szerepel sz�
 Ism	sablon	e2.ures_jel	(új kulcs)	A »—« jelű helyekhez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt
 CR2	sablon	e2.ures_jel.oszlop	(új kulcs)	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
 DT-F241z16f	sablon	cim.lxx	A görög Ószövetség fordításának szóválasztásai	A Septuaginta görög megfelelői	5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla
+G7-1	sablon	e2.jegyzet.mondatok.igazolassal	(új kulcs)	{igazolas} {mondatok|. }.	2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001)

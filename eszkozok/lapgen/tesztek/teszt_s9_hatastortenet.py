@@ -345,7 +345,7 @@ class Mondatok(unittest.TestCase):
             self.assertEqual(szoveg(MD._mondat(n, m)), mondat)
         tv = HS.Egyesites((HS.Forditas.TARGUM, HS.Forditas.VULGATA), HS.EgyesitesFajta.NEM_MERHETO_FORRAS, (a, b),
                           False, ())
-        self.assertTrue(szoveg(MD._mondat(n, tv)).startswith('A Targum és a Vulgata a láncban'))
+        self.assertTrue(szoveg(MD._mondat(n, tv)).startswith('A Targum és a Vulgata az itt vizsgált versekben'))
         self.assertEqual(szoveg(MD._mondat(n, HS.Utalas(a))), 'L. az árar sorát.')
 
     def test_lxx_mondat_agai(self):

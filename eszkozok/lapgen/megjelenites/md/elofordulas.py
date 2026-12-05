@@ -360,7 +360,7 @@ def _jegyzet(ny, sor, szopar):
         # a kétes jelentéspontú BDB-példát a jegyzet nem mondja igazoltnak (Z13, O36, D55 7.)
         return ny.s('e2.jegyzet.ketes', igazolas=igazolas, ketes=ketes) if igazolas is not None else ketes
     if szopar or len(sor.jelentes) > 1:
-        mondatok = [igazolas] if igazolas is not None else []
+        mondatok = []
         for token in sor.jelentes:
             tomor = _tomor(ny, token)
             if tomor is None:
@@ -369,6 +369,12 @@ def _jegyzet(ny, sor, szopar):
                 mondatok.append(ny.s('e2.jegyzet.szavankent', strong=token.strong, mondat=tomor))
             else:
                 mondatok.append(ny.s('e2.jegyzet.a_jelentes', mondat=tomor))
+        # az igazolás ponttal záródó mondat: a szavankénti mondatok elé szóközzel áll, nem a „. ” fűzéssel
+        # (a régi „igazolja.. H7121:” kettős pontja, F241.Z16 7. gazda)
+        if igazolas is not None:
+            if not mondatok:
+                return ny.s('e2.jegyzet.csak_igazolas', igazolas=igazolas)
+            return ny.s('e2.jegyzet.mondatok.igazolassal', igazolas=igazolas, mondatok=tuple(mondatok))
         if not mondatok:
             return ny.s('e2.jegyzet.ures')
         return ny.s('e2.jegyzet.mondatok', mondatok=tuple(mondatok))

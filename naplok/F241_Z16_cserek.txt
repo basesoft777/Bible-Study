@@ -131,3 +131,5 @@ Ism ¦ sablon ¦ e2.ures_jel ¦ A »—« jelű helyekhez a szótár nem rendel 
 # A 6. gazda — code-review 2. (a „—” más oszlopban is) és az 5. szakasz címe (DT-F241z16f, a szerkesztő, 2026-12-05)
 CR2 ¦ sablon ¦ e2.ures_jel.oszlop ¦ A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést. ¦ - ¦ 2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
 DT-F241z16f ¦ sablon ¦ cim.lxx ¦ A Septuaginta görög megfelelői ¦  ¦ 5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla ¦ a szerkesztő, 2026-12-05 („„A Septuaginta görög megfelelői”, igy legyen”; F241.Z16, DT-F241z16f)
+# A 7. gazda — a 2. tábla jegyzetének kettős pontja („igazolja.. H7121:”; a több szavas sor igazolása a mondatlistában)
+G7-1 ¦ sablon ¦ e2.jegyzet.mondatok.igazolassal ¦ {igazolas} {mondatok|. }. ¦ igazolas:lathato, mondatok:lista(lathato) ¦ 2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001)

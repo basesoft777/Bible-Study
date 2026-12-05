@@ -297,7 +297,11 @@ class Szerkezet(unittest.TestCase):
             utolso_tablasor = max(i for i, s in enumerate(sorok) if s.startswith('| ['))
             self.assertEqual(sorok[utolso_tablasor + 1], '')
             jegyzetek = []
-            for s in szakasz[utolso_tablasor + 2:]:
+            kezd = utolso_tablasor + 2
+            if sorok[kezd].startswith('A »—« jelű'):   # e2.ures_jel (DT-F241z16e): a tábla alatt, a jegyzetek előtt
+                self.assertEqual(sorok[kezd + 1], '')
+                kezd += 2
+            for s in szakasz[kezd:]:
                 if not s.szoveg.startswith('- <span class="lj-szam"'):
                     break
                 jegyzetek.append(s)
@@ -309,6 +313,8 @@ class Szerkezet(unittest.TestCase):
                 szoveg = re.sub(r'<[^>]+>\[?[\d.]*\]?</span>', '', lathato(s), count=1)[2:]   # „[1]” (F241.Z16)
                 self.assertLessEqual(len(szoveg), 260, szoveg)
                 self.assertRegex(szoveg, r'^[A-ZÁÉÍÓÖŐÚÜŰ].*\.$')
+                # a ponttal záródó igazolás után nincs második pont (a régi „igazolja.. H7121:”, Z16 7. gazda)
+                self.assertNotRegex(szoveg, r'(?<!\.)\.\.(?!\.)')
 
     def test_hn01_a_jegyzet_nem_ismetli_a_cellat(self):
         """HN-01: a tábla alatti jegyzet nem a rá hivatkozó cella szövegét ismétli (a jegyzet nem azonos a

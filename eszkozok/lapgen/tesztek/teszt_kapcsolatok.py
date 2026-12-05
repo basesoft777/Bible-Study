@@ -159,7 +159,7 @@ class Megjelenites(unittest.TestCase):
         esetek = [
             (dict(szerkezet=KapcsolatSzerkezet.LANC), 'az újszövetségi beteljesedésig vezetnek'),
             (dict(szerkezet=KapcsolatSzerkezet.TULNYOMO, fo_tipus=KapcsolatTipus.KONTRASZT),
-             'túlnyomórészt kontraszt jellegűek'),
+             'túlnyomórészt kontraszt figyelhető meg'),   # s7.szerk.tulnyomo
             (dict(szerkezet=KapcsolatSzerkezet.TOBBFELE), 'egyik sem uralkodó'),
             (dict(biztossag=KapcsolatBiztossag.SZINTE_MIND), 'szinte mind biztosak'),
             (dict(biztossag=KapcsolatBiztossag.KEVES), 'kevesebb mint fele magas'),
@@ -175,7 +175,7 @@ class Megjelenites(unittest.TestCase):
         n = ny()
         self.assertIn('ez a szócikk nem mutat be', szoveg(MD.olvasoi(n, dataclasses.replace(modell('HAMART-001'), n=0))))
         h = modell('HAMART-001', kapcsolodo=True)
-        self.assertIn('1 döntésre vár', szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=()))))
+        self.assertIn('1 kapcsolat megítélése még nyitott', szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=()))))
         self.assertTrue(szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=(), nyitott_ossz=0)))
                         .endswith('más motívummal.'))
 

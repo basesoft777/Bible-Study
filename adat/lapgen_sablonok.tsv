@@ -1084,3 +1084,4 @@ s5.osszesites.szamozas	{n} esetben a versszámozás miatt nincs párosítás.	n:
 s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:nev(bdb_szakszo)	4.2	uj	var
 e2.ures_jel	A »—« jelű helyekhez a szótár nem rendel jelentést.	-	2	uj	var
 e2.ures_jel.oszlop	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	-	2	uj	var
+e2.jegyzet.mondatok.igazolassal	{igazolas} {mondatok|. }.	igazolas:lathato, mondatok:lista(lathato)	2	uj	var

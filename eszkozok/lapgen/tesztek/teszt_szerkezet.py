@@ -29,7 +29,10 @@ UTVONAL_KIVETEL = {
                       'konkordancia/TSK_kereszthivatkozasok.tsv', 'konkordancia/Karoli_versmegfeleltetes.tsv',
                       'konkordancia/Karoli_KH_javitott.tsv',
                       # az LXX-összesítés független számlálója (N238, S9c): ugyanígy saját olvasás
-                      'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv'},
+                      'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv',
+                      # a számlálók mondatmintái (Z16): a lap szövegét a sablontábla mondataiból ismeri fel,
+                      # a számot maga számolja
+                      'adat/lapgen_sablonok.tsv'},
     # a mérce hash-őre (a regresszió része, a push előtti kapuban és a CI-ben): a generátor saját tábláinak előtagja
     'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'},
 }
