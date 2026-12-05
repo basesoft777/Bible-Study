@@ -4,3 +4,6 @@
 2026-12-05T21-19-48	biral	google/gemini-4-hydrogen	google/gemini-4-hydrogen	Google	8529	6124	0.0587235
 2026-12-05T21-27-05	kerdes2	openai/gpt-6-sol	openai/gpt-6-sol	OpenAI	1014	1468	0.016708
 2026-12-05T21-27-18	kerdes2	google/gemini-4-hydrogen	google/gemini-4-hydrogen	Google	1046	7459	0.0575115
+2026-12-05T22-07-59	kerdes3	openai/gpt-6.2-astra	openai/gpt-6.2-astra	OpenAI	52630	3319	0.659054
+2026-12-05T22-09-21	kerdes3	openai/gpt-5.3-codex	openai/gpt-5.3-codex	OpenAI	52630	3846	0.1459465
+2026-12-05T22-10-02	kerdes3	google/gemini-4-argon	google/gemini-4-argon	Google	55272	5944	0.339968
