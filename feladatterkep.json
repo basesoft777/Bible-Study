@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-05",
-   "commit": "f068326e"
+   "commit": "ddb9e009"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8328,6 +8328,18 @@
      "✅"
     ],
     "sor": 963,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1053",
+    "feladat": "A generátor javítási módszere a Z16 után: mondatfajtánként, nem észrevett hibánként (2026-12-05)",
+    "kerdes": "A TEREMT-001 javítókörében (Z16) minden átolvasás új hibát talált (a 33 új mondatból 12 hibás; két régi hibafajta visszatért), mert a kész lapról nem olvasható vissza, melyik mondat melyik sablonból, milyen értékkel jött, és a javítás az észrevett hibák listájáról indult. Áttérjünk-e a Fable-tanácsadó és két külső modell (GPT-6 Sol, Gemini) véleményéből összevont módszerre a Z16 után?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 981,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
