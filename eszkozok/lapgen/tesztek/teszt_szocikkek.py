@@ -325,7 +325,7 @@ class NyelviHatterGorog(unittest.TestCase):
     def test_a_lapon(self):
         """A két mintalap görög 4.8 pontja: a bevezető és az eset igaz mondata; a régi hamis mondatok („nem ad
         adatot”, „csak az alapigére utal”) és a fájlnév, a Strong-szám, a nyers modul-szöveg nem áll a lapon."""
-        for azonosito, mondat in (('HAMART-001', 'Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel.'),
+        for azonosito, mondat in (('HAMART-001', 'Az LSJ-szótárból itt csak a szó eredete szerepel.'),
                                   ('ISTENTISZT-001', 'a rokon szavak közül ezekhez van LSJ-szócikk')):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]

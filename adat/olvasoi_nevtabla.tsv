@@ -134,6 +134,7 @@ irod_szotar	konkordancia/SECE_H_teljes.tsv	SECE (Strong's Exhaustive Concordance
 irod_szotar	konkordancia/tW_szocikkek.tsv	tW (Translation Words — unfoldingWord)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/LXX_OS/*.tsv	LXX (Septuaginta — lxx-morph + GreekWordList szövegkorpusz)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/LSJ_teljes.tsv	LSJ (Liddell-Scott-Jones, A Greek-English Lexicon)	FAJL_TELJES_NEV
+irod_szotar	konkordancia/Thayer_teljes.tsv	Thayer (Thayer's Greek-English Lexicon of the New Testament)	FAJL_TELJES_NEV
 irod_szotar_forras	konkordancia/BDB_teljes_unabridged.tsv	a BDB-szótár	OLVASOI_FORRASNEV
 irod_szotar_forras	konkordancia/TBESG.txt	a STEPBible görög rövid szótára (TBESG)	OLVASOI_FORRASNEV
 irod_szotar_forras	konkordancia/TBESH.txt	a STEPBible héber rövid szótára (TBESH)	OLVASOI_FORRASNEV
@@ -150,6 +151,7 @@ irod_szotar_forras	konkordancia/SECE_H_teljes.tsv	a SECE szólista	OLVASOI_FORRA
 irod_szotar_forras	konkordancia/tW_szocikkek.tsv	a translationWords szócikkei	OLVASOI_FORRASNEV
 irod_szotar_forras	konkordancia/LXX_OS/*.tsv	a Septuaginta szövege	OLVASOI_FORRASNEV
 irod_szotar_forras	konkordancia/LSJ_teljes.tsv	az LSJ-szótár	OLVASOI_FORRASNEV
+irod_szotar_forras	konkordancia/Thayer_teljes.tsv	a Thayer-szótár	OLVASOI_FORRASNEV
 irod_adat	adat/elofordulasok.tsv	Motívum előfordulás-táblája	OLVASOI_FORRASNEV
 irod_adat	konkordancia/Karoli_1908.tsv	Károli-fordítás (1908)	OLVASOI_FORRASNEV
 irod_adat	adat/tematikus_sajat_szo.tsv	Tematikus helyek saját szavai	uj
@@ -227,6 +229,7 @@ kolofon_szotar	konkordancia/SECE_H_teljes.tsv	SECE szólista	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/tW_szocikkek.tsv	TranslationWords szócikkei	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/LXX_OS/*.tsv	Septuaginta szövege	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/LSJ_teljes.tsv	LSJ-szótár	OLVASOI_FORRASNEV
+kolofon_szotar	konkordancia/Thayer_teljes.tsv	Thayer-szótár	OLVASOI_FORRASNEV
 irod_kulso	macula_heber	MACULA héber nyelvi adatkészlet (Biblica)	OLVASOI_FORRASNEV
 vizsgalt_csoport	tsk	TSK-ajánlás	szerep_kizart.CSOPORTOK
 vizsgalt_csoport	karoli	Károli-kereszthivatkozás	szerep_kizart.CSOPORTOK
