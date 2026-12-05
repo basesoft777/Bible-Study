@@ -2,7 +2,7 @@
 
 *Generált: `python naplok/F241_Z16_mondatok_md.py` a `naplok/F241_Z16_mondatok.tsv`-ből (a csere-eszköz, `naplok/F241_Z16_csere.py` írja). A „régi” a main 4592d666 szövege; az új mondat (`dontes=var`) az integrátor átolvasására vár, a módosított (`dontes=modositas`) a régi helyén áll.*
 
-116 mondat: 33 új, 83 módosított.
+124 mondat: 37 új, 87 módosított.
 
 | # | tétel | hol látszik | tábla · kulcs | régi | új | döntés |
 |---|---|---|---|---|---|---|
@@ -73,10 +73,10 @@
 | 65 | Új 4 | 5. LXX-fordítói döntések, „Septuaginta-igehely” oszlop (az oszlopfej mondja, hogy a Septuaginta számozása) | sablon · `s5.lxx.elter` | {konyv} (Septuaginta) {fej}:{vers} | {konyv} {fej}:{vers} | modositas |
 | 66 | O108 | 9 Hatástörténet, a tanúk alcíme (ha a Glossa Ordinaria is tanú) | sablon · `cim.s9.tanu.kozepkori` | (új kulcs) | Ókori és középkori értelmezők | var |
 | 67 | O108 | 9 Hatástörténet, a tanúk táblája, a Glossa Ordinaria sora | sablon · `s9.tanu.kor.glossa` | (új kulcs) | 12. sz. | var |
-| 68 | O110 | 12 Irodalom és források, az első bekezdés (kiadatlan lapon) | sablon · `irod.hogyan.kiadatlan` | (új kulcs) | **Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; az idézési forma a kiadással kerül a Kolofonba. | var |
-| 69 | O113 | Kolofon, forrástábla (a belső táblák egy sorban) | sablon · `kolofon.forras.sajat` | (új kulcs) | A lexikon saját munkatáblái ({n} tábla: a szótári és a fordítási döntések, a mérések, a kapcsolatok nyilvántartása) | var |
+| 68 | O110 | 12 Irodalom és források, az első bekezdés (kiadatlan lapon) | sablon · `irod.hogyan.kiadatlan` | (új kulcs) | **Hogyan hivatkozz:** a szócikk még nincs kiadva; a kiadás előtti változat idézési formája a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll, a végleges forma a kiadással kerül oda. | var |
+| 69 | O113 | Kolofon, forrástábla (a belső táblák egy sorban) | sablon · `kolofon.forras.sajat` | (új kulcs) | A lexikon további belső munkatáblái ({n} tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és egyéb belső nyilvántartások) | var |
 | 70 | O113 | Kolofon, forrástábla („Targum (közkincs) \| közkincs”) | nev · `irod_adat\|konkordancia/Targum_PD.tsv` | Targum (közkincs) | Targum | modositas |
-| 71 | O114 | Kolofon, adattábla, „A szöveg készítéséhez használt modell” (kiadatlan lapon) | sablon · `kolofon.modell.kiadatlan` | (új kulcs) | Kiadáskor kerül rögzítésre | var |
+| 71 | O114 | Kolofon, adattábla, „A szöveg készítéséhez használt modell” (kiadatlan lapon) | sablon · `kolofon.modell.kiadatlan` | (új kulcs) | A kiadással együtt kerül ide | var |
 | 72 | O117 | Kolofon, a forrástábla alatti megjelölések (LSJ) | sablon · `kolofon.megjeloles.lsj` | *LSJ forrás: Liddell-Scott-Jones, Perseus Digital Library (`lexica` repó), átdolgozott változat, {cimke}. {megjeloles} Az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.* | *Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}* | modositas |
 | 73 | O117 | Kolofon, a forrástábla alatti megjelölések (Translation Words) | sablon · `kolofon.megjeloles.tw` | *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). {megjeloles}. Felhasználás: a lexikonoldal a szócikkek azonosítóit és a forrást nevezi meg a szónézet mutatójaként; a szócikkek szövegét nem közli.* | *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.* | modositas |
 | 74 | O117 | Kolofon, a forrástábla alatti megjelölések (TWOT) | sablon · `kolofon.megjeloles.twot` | *TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét a lexikonoldal nem idézi.* | *TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.* | modositas |
@@ -102,9 +102,9 @@
 | 94 | O78 | 4.2 Részletes szócikk, a BDB teljes szócikkének szakszavai | sablon · `s4.p2.jel.abbr.szakszo` | (új kulcs) | <abbr class="rovidites" title="{magyarazat}"> | var |
 | 95 | O78 | 4.2 Részletes szócikk, „status absolutus” | nev · `bdb_szakszo\|status_absolutus` | — | a főnév önálló alakja (nem birtokos szerkezetben) | var |
 | 96 | O78 | 4.2 Részletes szócikk, „status constructus” | nev · `bdb_szakszo\|status_constructus` | — | a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja | var |
-| 97 | O78 | 4.2 Részletes szócikk, „\|\|” | nev · `bdb_szakszo\|parhuzam` | — | párhuzamos kifejezés: a vers másik felében ugyanezt mondja | var |
-| 98 | O78 | 4.2 Részletes szócikk, „a J-ben” | nev · `bdb_szakszo\|forras_j` | — | J: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a jahvista forrás) | var |
-| 99 | O78 | 4.2 Részletes szócikk, „(P; …)” | nev · `bdb_szakszo\|forras_p` | — | P: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a papi irat) | var |
+| 97 | O78 | 4.2 Részletes szócikk, „\|\|” | nev · `bdb_szakszo\|parhuzam` | — | párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll | var |
+| 98 | O78 | 4.2 Részletes szócikk, „a J-ben” | nev · `bdb_szakszo\|forras_j` | — | J: a jahvista forrás, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában (a BDB ezt a felosztást követi) | var |
+| 99 | O78 | 4.2 Részletes szócikk, „(P; …)” | nev · `bdb_szakszo\|forras_p` | — | P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában | var |
 | 100 | O78 | 4.2 Részletes szócikk, „ZAW” | nev · `bdb_szakszo\|zaw` | — | Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat) | var |
 | 101 | O78 | 4.2 Részletes szócikk, „KAT³” | nev · `bdb_szakszo\|kat` | — | Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás | var |
 | 102 | Kapu | 4.2 Részletes szócikk, a BDB-példák jegyzete (verstartomány) | sablon · `s4.p2.app.tartomany` | {vers}: a BDB a helyet nem önállóan idézi, hanem {jel\|a} szakaszban {kezdo\|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a tartomány nincs kibontva (szerkesztői döntés, 2026-10-28 (A)), ezért a hely nem BDB-példa | {vers}: a BDB a helyet nem önállóan idézi, hanem {jel\|a} szakaszban {kezdo\|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa | modositas |
@@ -118,7 +118,15 @@
 | 110 | Kapu | 1.4 A döntési út, a kereszthivatkozások alapján vizsgált esetek bontása | nev · `vizsgalt_csoport\|tsk` | TSK-ajánlás | TSK-kereszthivatkozás | modositas |
 | 111 | Ism | 2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa | sablon · `e2.jelentes.nincs_hozzarendeles` | *(ehhez a helyhez itt nem szerepel szótári jelentés)* | — | modositas |
 | 112 | Ism | 2. Előfordulások, a tábla UBS-oszlopa | sablon · `e2.ubs.nincs_hozzarendeles` | — *(ehhez a helyhez itt nem szerepel szótári jelentés)* | — | modositas |
-| 113 | Ism | 2 · 2. Előfordulások, a tábla alatt | sablon · `e2.ures_jel` | (új kulcs) | A »—« jelű helyekhez a szótár nem rendel jelentést. | var |
-| 114 | CR2 | 2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem) | sablon · `e2.ures_jel.oszlop` | (új kulcs) | A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést. | var |
+| 113 | Ism | 2 · 2. Előfordulások, a tábla alatt | sablon · `e2.ures_jel` | (új kulcs) | A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést. | var |
+| 114 | CR2 | 2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem) | sablon · `e2.ures_jel.oszlop` | (új kulcs) | A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést. | var |
 | 115 | DT-F241z16f | 5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla | sablon · `cim.lxx` | A görög Ószövetség fordításának szóválasztásai | A Septuaginta görög megfelelői | modositas |
-| 116 | G7-1 | 2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001) | sablon · `e2.jegyzet.mondatok.igazolassal` | (új kulcs) | {igazolas} {mondatok\|. }. | var |
+| 116 | G7-1 | 2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001) | sablon · `e2.jegyzet.mondatok.igazolassal` | (új kulcs) | {igazolas} {mondatok\|; }. | var |
+| 117 | A113 | 2 · 2. Előfordulások, a tábla alatt (ha a „—” csak az UBS-oszlopban áll) | sablon · `e2.ures_jel.ubs` | (új kulcs) | A »—« az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést. | var |
+| 118 | A116 | 2. Előfordulások, a tábla alatti jegyzet | sablon · `e2.igazolas.heber` | A STEPBible héber szövege igazolja. | A szó a STEPBible héber szövegében áll. | modositas |
+| 119 | A116 | 2. Előfordulások, a tábla alatti jegyzet | sablon · `e2.igazolas.gorog` | A STEPBible görög szövege igazolja. | A szó a STEPBible görög szövegében áll. | modositas |
+| 120 | A116 | 2. Előfordulások, a tábla alatti jegyzet (szópáros sor) | sablon · `e2.jegyzet.mondatok` | {mondatok\|. }. | {mondatok\|; }. | modositas |
+| 121 | A116 | 2. Előfordulások, a tábla alatti jegyzet (több szavas sor, a 2. szótól) | sablon · `e2.jegyzet.szavankent` | {strong}: {mondat} | {szo\|a} szónál: {mondat} | modositas |
+| 122 | A116 | 2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas sor, az 1. szó) | sablon · `e2.jegyzet.szavankent.elso` | (új kulcs) | {szo\|A} szónál: {mondat} | var |
+| 123 | A116 | 2 · 2. Előfordulások, a tábla alatti jegyzet (két szó, azonos mondat) | sablon · `e2.jegyzet.mindket_szonal` | (új kulcs) | Mindkét szónál ({szavak\| és }): {mondat} | var |
+| 124 | A116 | 2 · 2. Előfordulások, a tábla alatti jegyzet (több szó, azonos mondat) | sablon · `e2.jegyzet.minden_szonal` | (új kulcs) | Mindegyik szónál ({szavak\|, \| és }): {mondat} | var |

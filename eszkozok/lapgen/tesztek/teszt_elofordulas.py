@@ -298,7 +298,7 @@ class Szerkezet(unittest.TestCase):
             self.assertEqual(sorok[utolso_tablasor + 1], '')
             jegyzetek = []
             kezd = utolso_tablasor + 2
-            if sorok[kezd].startswith('A »—« jelű'):   # e2.ures_jel (DT-F241z16e): a tábla alatt, a jegyzetek előtt
+            if sorok[kezd].startswith('A »—« '):   # e2.ures_jel (DT-F241z16e): a tábla alatt, a jegyzetek előtt
                 self.assertEqual(sorok[kezd + 1], '')
                 kezd += 2
             for s in szakasz[kezd:]:
@@ -471,32 +471,30 @@ class JegyzetOsszevonas(unittest.TestCase):
 
 
 class UresJelOszlop(unittest.TestCase):
-    """A 2. tábla alatti „—” mondat (DT-F241z16e): ha a „—” más oszlopban is áll, a mondat megnevezi a két
-    jelentésoszlopot (code-review 2.)."""
+    """A 2. tábla alatti „—” mondat (DT-F241z16e; a 113. és 114. lelet): megnevezi az oszlopot, ahol a jel áll."""
 
     @staticmethod
-    def _sor(**kw):
+    def _sor(jel=False, ubs=None):
         import types
-        alap = dict(szo_nelkul=False, karoli_szo='mélység', alakok=('x',), funkcio_cimke='f', pardes_szintek=('P',),
-                    strongok=('H8415',), megbizhatosag='m', azonositas_modja='a')
-        alap.update(kw)
-        return types.SimpleNamespace(**alap)
+        from lapgen.ertekek import JelentesFajta, UbsForras
+        jelentes = (types.SimpleNamespace(fajta=None if jel else JelentesFajta.CIMKE),)
+        tokenek = () if ubs is None else (types.SimpleNamespace(glosszak=() if ubs else ('g',), okok=()),)
+        return types.SimpleNamespace(szo_nelkul=False, sajat_szo=False, jelentes=jelentes,
+                                     ubs=types.SimpleNamespace(forras=UbsForras.DBH, tokenek=tokenek))
 
-    def test_teljes_sor_nem_jelez(self):
+    def test_az_oszlop_szerint(self):
         from lapgen.megjelenites.md import elofordulas as md_e
-        self.assertFalse(md_e._mas_oszlopban_vonal(self._sor()))
+        self.assertIsNone(md_e.ures_jel_kulcs([self._sor(), self._sor(ubs=False)]))
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(jel=True)]), 'e2.ures_jel')
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(ubs=True)]), 'e2.ures_jel.ubs')
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(jel=True), self._sor(ubs=True)]), 'e2.ures_jel.oszlop')
 
-    def test_ures_funkcio_vagy_strong_jelez(self):
-        from lapgen.megjelenites.md import elofordulas as md_e
-        for kw in (dict(funkcio_cimke=None), dict(pardes_szintek=()), dict(strongok=()), dict(megbizhatosag=None),
-                   dict(karoli_szo=None, alakok=())):
-            self.assertTrue(md_e._mas_oszlopban_vonal(self._sor(**kw)), kw)
-        self.assertFalse(md_e._mas_oszlopban_vonal(self._sor(szo_nelkul=True, strongok=())))
-
-    def test_a_ket_mondat_a_sablontablaban(self):
+    def test_a_mondatok_a_sablontablaban(self):
         sablonok = bemenet.b66_sablonok(bemenet.Bemenet(kozos.GYOKER))
-        self.assertTrue(sablonok.van('e2.ures_jel'))
-        self.assertIn('jelentésoszlop', sablonok.sor('e2.ures_jel.oszlop').mondat)
+        self.assertIn('„Jelentés (a szó)”', sablonok.sor('e2.ures_jel').mondat)
+        self.assertIn('Egyesült Bibliatársaságok', sablonok.sor('e2.ures_jel.ubs').mondat)
+        self.assertIn('„Jelentés (a szó)” oszlopban és az Egyesült', sablonok.sor('e2.ures_jel.oszlop').mondat)
+
 
 
 if __name__ == '__main__':

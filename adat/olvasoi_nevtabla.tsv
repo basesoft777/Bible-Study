@@ -304,8 +304,8 @@ forras	B22	a BDB-szótár teljes szövege	OLVASOI_FORRASNEV
 forras	B20	a Thayer-szótár szakaszai	OLVASOI_FORRASNEV
 bdb_szakszo	status_absolutus	a főnév önálló alakja (nem birtokos szerkezetben)	uj
 bdb_szakszo	status_constructus	a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja	uj
-bdb_szakszo	parhuzam	párhuzamos kifejezés: a vers másik felében ugyanezt mondja	uj
-bdb_szakszo	forras_j	J: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a jahvista forrás)	uj
-bdb_szakszo	forras_p	P: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a papi irat)	uj
+bdb_szakszo	parhuzam	párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll	uj
+bdb_szakszo	forras_j	J: a jahvista forrás, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában (a BDB ezt a felosztást követi)	uj
+bdb_szakszo	forras_p	P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában	uj
 bdb_szakszo	zaw	Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)	uj
 bdb_szakszo	kat	Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás	uj

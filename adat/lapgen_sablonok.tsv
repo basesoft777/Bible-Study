@@ -83,8 +83,8 @@ e2.jelentes.nincs_cimke	*a szótár jelentése ({jel}), rövid megnevezés nélk
 e2.jelentes.nincs_hozzarendeles	—	-	2	uj	var
 e2.jelentes.tokenek	{tokenek|; }	tokenek:lista(lathato)	2	jelentes_cella	-
 e2.jelentes.tokenenkent	{strong}: {tartalom}	strong:strong, tartalom:lathato	2	jelentes_cella	-
-e2.igazolas.heber	A STEPBible héber szövege igazolja.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.igazolas.gorog	A STEPBible görög szövege igazolja.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+e2.igazolas.heber	A szó a STEPBible héber szövegében áll.	-	2	uj	var
+e2.igazolas.gorog	A szó a STEPBible görög szövegében áll.	-	2	uj	var
 e2.igazolas.nincs	Az eredeti nyelvű szövegből itt nem szerepel igazolás.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.igazolas.ujszovetsegi	Újszövetségi hely: a szó a görög szövegben áll.	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásjel)
 e2.igazolas.nem_alkalmazhato	A héber szöveggel való igazolás itt nem alkalmazható.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -92,8 +92,8 @@ e2.jegyzet	{igazolas} A jelentés: {jelentes}.	igazolas:lathato, jelentes:lathat
 e2.jegyzet.csak_igazolas	{igazolas}	igazolas:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásjel)
 e2.jegyzet.csak_jelentes	A jelentés: {jelentes}.	jelentes:lathato	2	tablajegyzet.olvasoi_jegyzet	-
 e2.jegyzet.ures	Forrás: a motívum adattáblái.	-	2	tablajegyzet.alkalmaz	-
-e2.jegyzet.mondatok	{mondatok|. }.	mondatok:lista(lathato)	2	tablajegyzet._szopar_jegyzet	-
-e2.jegyzet.szavankent	{strong}: {mondat}	strong:strong, mondat:lathato	2	tablajegyzet._szopar_jegyzet	-
+e2.jegyzet.mondatok	{mondatok|; }.	mondatok:lista(lathato)	2	uj	var
+e2.jegyzet.szavankent	{szo|a} szónál: {mondat}	szo:lathato, mondat:lathato	2	uj	var
 e2.jegyzet.a_jelentes	A jelentés: {mondat}	mondat:lathato	2	tablajegyzet._szopar_jegyzet	-
 e2.jegyzet.tematikus	Tematikus kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.jegyzet.hivatkozas	Hivatkozás-kapcsolat: a versben a motívum jellegzetes szava nem áll.	-	2	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista: a tematikus pár mintájára)
@@ -1068,9 +1068,9 @@ k3.forras.honnan.karoli	{n} a Károli-fordítás kereszthivatkozásaiból	n:szam
 s5.gorog.szoveg.azonos	{alak} ({hiv})	alak:lathato, hiv:lathato	5	uj	var
 cim.s9.tanu.kozepkori	Ókori és középkori értelmezők	-	9	uj	var
 s9.tanu.kor.glossa	12. sz.	-	9	uj	var
-irod.hogyan.kiadatlan	**Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; az idézési forma a kiadással kerül a Kolofonba.	-	12	uj	var
-kolofon.forras.sajat	A lexikon saját munkatáblái ({n} tábla: a szótári és a fordítási döntések, a mérések, a kapcsolatok nyilvántartása)	n:szam	Kolofon,	uj	var
-kolofon.modell.kiadatlan	Kiadáskor kerül rögzítésre	-	Kolofon,	uj	var
+irod.hogyan.kiadatlan	**Hogyan hivatkozz:** a szócikk még nincs kiadva; a kiadás előtti változat idézési formája a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll, a végleges forma a kiadással kerül oda.	-	12	uj	var
+kolofon.forras.sajat	A lexikon további belső munkatáblái ({n} tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és egyéb belső nyilvántartások)	n:szam	Kolofon,	uj	var
+kolofon.modell.kiadatlan	A kiadással együtt kerül ide	-	Kolofon,	uj	var
 k3.kozos_indok	*{mondat} Ez az alábbi táblák minden sorára érvényes.*	mondat:lathato	3	uj	var
 s4.p3.twot.csak	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: {szamok|, }.	szamok:lista(lathato)	4.3	uj	var
 s5.osszesites.esetek	Összesen: {elemek|, | és } eset.	elemek:lista(lathato)	5	uj	var
@@ -1082,6 +1082,10 @@ s5.osszesites.eset.minusz	{n} görög megfelelő nélküli	n:szam	5	uj	var
 s5.osszesites.fuggoben	{n} esetben a megfelelő nincs megállapítva.	n:szam	5	uj	var
 s5.osszesites.szamozas	{n} esetben a versszámozás miatt nincs párosítás.	n:szam	5	uj	var
 s4.p2.jel.abbr.szakszo	<abbr class="rovidites" title="{magyarazat}">	magyarazat:nev(bdb_szakszo)	4.2	uj	var
-e2.ures_jel	A »—« jelű helyekhez a szótár nem rendel jelentést.	-	2	uj	var
-e2.ures_jel.oszlop	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	-	2	uj	var
-e2.jegyzet.mondatok.igazolassal	{igazolas} {mondatok|. }.	igazolas:lathato, mondatok:lista(lathato)	2	uj	var
+e2.ures_jel	A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	-	2	uj	var
+e2.ures_jel.oszlop	A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	-	2	uj	var
+e2.jegyzet.mondatok.igazolassal	{igazolas} {mondatok|; }.	igazolas:lathato, mondatok:lista(lathato)	2	uj	var
+e2.ures_jel.ubs	A »—« az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	-	2	uj	var
+e2.jegyzet.szavankent.elso	{szo|A} szónál: {mondat}	szo:lathato, mondat:lathato	2	uj	var
+e2.jegyzet.mindket_szonal	Mindkét szónál ({szavak| és }): {mondat}	szavak:lista(lathato), mondat:lathato	2	uj	var
+e2.jegyzet.minden_szonal	Mindegyik szónál ({szavak|, | és }): {mondat}	szavak:lista(lathato), mondat:lathato	2	uj	var

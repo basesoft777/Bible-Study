@@ -66,10 +66,10 @@ O88	sablon	s5.gorog.szoveg.potlas	{alak} ({potlas}; {lemma}; {hiv})	{alak} ({pot
 Új 4	sablon	s5.lxx.elter	{konyv} (Septuaginta) {fej}:{vers}	{konyv} {fej}:{vers}	5. LXX-fordítói döntések, „Septuaginta-igehely” oszlop (az oszlopfej mondja, hogy a Septuaginta számozása)
 O108	sablon	cim.s9.tanu.kozepkori	(új kulcs)	Ókori és középkori értelmezők	9 Hatástörténet, a tanúk alcíme (ha a Glossa Ordinaria is tanú)
 O108	sablon	s9.tanu.kor.glossa	(új kulcs)	12. sz.	9 Hatástörténet, a tanúk táblája, a Glossa Ordinaria sora
-O110	sablon	irod.hogyan.kiadatlan	(új kulcs)	**Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; az idézési forma a kiadással kerül a Kolofonba.	12 Irodalom és források, az első bekezdés (kiadatlan lapon)
-O113	sablon	kolofon.forras.sajat	(új kulcs)	A lexikon saját munkatáblái ({n} tábla: a szótári és a fordítási döntések, a mérések, a kapcsolatok nyilvántartása)	Kolofon, forrástábla (a belső táblák egy sorban)
+O110	sablon	irod.hogyan.kiadatlan	(új kulcs)	**Hogyan hivatkozz:** a szócikk még nincs kiadva; a kiadás előtti változat idézési formája a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll, a végleges forma a kiadással kerül oda.	12 Irodalom és források, az első bekezdés (kiadatlan lapon)
+O113	sablon	kolofon.forras.sajat	(új kulcs)	A lexikon további belső munkatáblái ({n} tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és egyéb belső nyilvántartások)	Kolofon, forrástábla (a belső táblák egy sorban)
 O113	nev	irod_adat|konkordancia/Targum_PD.tsv	Targum (közkincs)	Targum	Kolofon, forrástábla („Targum (közkincs) | közkincs”)
-O114	sablon	kolofon.modell.kiadatlan	(új kulcs)	Kiadáskor kerül rögzítésre	Kolofon, adattábla, „A szöveg készítéséhez használt modell” (kiadatlan lapon)
+O114	sablon	kolofon.modell.kiadatlan	(új kulcs)	A kiadással együtt kerül ide	Kolofon, adattábla, „A szöveg készítéséhez használt modell” (kiadatlan lapon)
 O117	sablon	kolofon.megjeloles.lsj	*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Library (`lexica` repó), átdolgozott változat, {cimke}. {megjeloles} Az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.*	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}*	Kolofon, a forrástábla alatti megjelölések (LSJ)
 O117	sablon	kolofon.megjeloles.tw	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). {megjeloles}. Felhasználás: a lexikonoldal a szócikkek azonosítóit és a forrást nevezi meg a szónézet mutatójaként; a szócikkek szövegét nem közli.*	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.*	Kolofon, a forrástábla alatti megjelölések (Translation Words)
 O117	sablon	kolofon.megjeloles.twot	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét a lexikonoldal nem idézi.*	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.*	Kolofon, a forrástábla alatti megjelölések (TWOT)
@@ -95,9 +95,9 @@ O89	sablon	s5.osszesites.szamozas	(új kulcs)	{n} esetben a versszámozás miatt
 O78	sablon	s4.p2.jel.abbr.szakszo	(új kulcs)	<abbr class="rovidites" title="{magyarazat}">	4.2 Részletes szócikk, a BDB teljes szócikkének szakszavai
 O78	nev	bdb_szakszo|status_absolutus		a főnév önálló alakja (nem birtokos szerkezetben)	4.2 Részletes szócikk, „status absolutus”
 O78	nev	bdb_szakszo|status_constructus		a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja	4.2 Részletes szócikk, „status constructus”
-O78	nev	bdb_szakszo|parhuzam		párhuzamos kifejezés: a vers másik felében ugyanezt mondja	4.2 Részletes szócikk, „||”
-O78	nev	bdb_szakszo|forras_j		J: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a jahvista forrás)	4.2 Részletes szócikk, „a J-ben”
-O78	nev	bdb_szakszo|forras_p		P: a Mózes könyveiben a régi bibliakritika által feltételezett egyik forrásréteg (a papi irat)	4.2 Részletes szócikk, „(P; …)”
+O78	nev	bdb_szakszo|parhuzam		párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll	4.2 Részletes szócikk, „||”
+O78	nev	bdb_szakszo|forras_j		J: a jahvista forrás, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában (a BDB ezt a felosztást követi)	4.2 Részletes szócikk, „a J-ben”
+O78	nev	bdb_szakszo|forras_p		P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában	4.2 Részletes szócikk, „(P; …)”
 O78	nev	bdb_szakszo|zaw		Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)	4.2 Részletes szócikk, „ZAW”
 O78	nev	bdb_szakszo|kat		Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás	4.2 Részletes szócikk, „KAT³”
 Kapu	sablon	s4.p2.app.tartomany	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a tartomány nincs kibontva (szerkesztői döntés, 2026-10-28 (A)), ezért a hely nem BDB-példa	{vers}: a BDB a helyet nem önállóan idézi, hanem {jel|a} szakaszban {kezdo|a}–{veg} verstartomány belsejében (a BDB-ben: „{nyers}{folytatas}”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa	4.2 Részletes szócikk, a BDB-példák jegyzete (verstartomány)
@@ -111,7 +111,15 @@ Kapu	nev	halo_leiras|karoli	A lánc szavainak magyar megfelelői a teljes Károl
 Kapu	nev	vizsgalt_csoport|tsk	TSK-ajánlás	TSK-kereszthivatkozás	1.4 A döntési út, a kereszthivatkozások alapján vizsgált esetek bontása
 Ism	sablon	e2.jelentes.nincs_hozzarendeles	*(ehhez a helyhez itt nem szerepel szótári jelentés)*	—	2. Előfordulások, a tábla „Jelentés (a szó)” oszlopa
 Ism	sablon	e2.ubs.nincs_hozzarendeles	— *(ehhez a helyhez itt nem szerepel szótári jelentés)*	—	2. Előfordulások, a tábla UBS-oszlopa
-Ism	sablon	e2.ures_jel	(új kulcs)	A »—« jelű helyekhez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt
-CR2	sablon	e2.ures_jel.oszlop	(új kulcs)	A két jelentésoszlop »—« jelű helyeihez a szótár nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
+Ism	sablon	e2.ures_jel	(új kulcs)	A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt
+CR2	sablon	e2.ures_jel.oszlop	(új kulcs)	A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
 DT-F241z16f	sablon	cim.lxx	A görög Ószövetség fordításának szóválasztásai	A Septuaginta görög megfelelői	5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla
-G7-1	sablon	e2.jegyzet.mondatok.igazolassal	(új kulcs)	{igazolas} {mondatok|. }.	2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001)
+G7-1	sablon	e2.jegyzet.mondatok.igazolassal	(új kulcs)	{igazolas} {mondatok|; }.	2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001)
+A113	sablon	e2.ures_jel.ubs	(új kulcs)	A »—« az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” csak az UBS-oszlopban áll)
+A116	sablon	e2.igazolas.heber	A STEPBible héber szövege igazolja.	A szó a STEPBible héber szövegében áll.	2. Előfordulások, a tábla alatti jegyzet
+A116	sablon	e2.igazolas.gorog	A STEPBible görög szövege igazolja.	A szó a STEPBible görög szövegében áll.	2. Előfordulások, a tábla alatti jegyzet
+A116	sablon	e2.jegyzet.mondatok	{mondatok|. }.	{mondatok|; }.	2. Előfordulások, a tábla alatti jegyzet (szópáros sor)
+A116	sablon	e2.jegyzet.szavankent	{strong}: {mondat}	{szo|a} szónál: {mondat}	2. Előfordulások, a tábla alatti jegyzet (több szavas sor, a 2. szótól)
+A116	sablon	e2.jegyzet.szavankent.elso	(új kulcs)	{szo|A} szónál: {mondat}	2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas sor, az 1. szó)
+A116	sablon	e2.jegyzet.mindket_szonal	(új kulcs)	Mindkét szónál ({szavak| és }): {mondat}	2 · 2. Előfordulások, a tábla alatti jegyzet (két szó, azonos mondat)
+A116	sablon	e2.jegyzet.minden_szonal	(új kulcs)	Mindegyik szónál ({szavak|, | és }): {mondat}	2 · 2. Előfordulások, a tábla alatti jegyzet (több szó, azonos mondat)
