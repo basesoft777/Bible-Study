@@ -23,7 +23,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
 NAPLOK = os.path.dirname(ITT)
 MODELLEK = [('sol', 'openai/gpt-6-sol', (2.00, 10.00)),
             ('gemini', 'google/gemini-4-hydrogen', (0.75, 3.75))]
-MAX_KI = 12000
+MAX_KI = 16000
 
 TECHNIKAI = """
 ## Technikai tények a generátorról (repóból igazolva)
