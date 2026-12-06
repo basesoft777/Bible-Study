@@ -1,6 +1,6 @@
 # F266 — a lapgenerátor mondatforrás-nyoma, gyors próbája, leltára és hibafajta-kapui (241 Z17–Z18): jelentés
 
-**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lap minden látható karakterének (523 217) megvan a forrása (sablonkulcs, értékek, értékosztály, hívó, hely), a lap bájtra azonos (9/9 fájl a main-hez); egy parancs 106 mp alatt generálja és méri a három lapot, generálás nélkül 3 mp alatt; a hét hibafajta-kapu a három lapon 28 / 104 / 40 találattal bukik (az 1. javítókör zajszűkítése után; előtte 37 / 123 / 53), mindegyik megnevezi a szöveget adó forrás kulcsát (sablon vagy kézi mező); a leltár 908 mondatfajtát és 757 várt, de meg nem jelenő tételt sorol, és 1 089 lapra nem került hívást 63 kulcson.
+**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lap minden látható karakterének (523 217) megvan a forrása (sablonkulcs, értékek, értékosztály, hívó, hely), a lap bájtra azonos (9/9 fájl a main-hez); egy parancs 106 mp alatt generálja és méri a három lapot, generálás nélkül 3 mp alatt; a hét hibafajta-kapu a három lapon 29 / 109 / 43 találattal bukik (a két javítókör után; az első mérés 37 / 123 / 53), mindegyik megnevezi a szöveget adó forrás kulcsát (sablon vagy kézi mező); a leltár 908 mondatfajtát és 757 várt, de meg nem jelenő tételt sorol, és 1 089 lapra nem került hívást 63 kulcson.
 
 *FELADATOK #266 · a #241 Z17–Z18 lépése · alap: DT1053, DT1064, DT1065, DT1067, a szerkesztő döntései az integrátoron át · brief: `F266_MONDATNYOM_BRIEF.md` (befogadó PR #1031) · ág: `claude/f241-z17-mondatnyom` · gép: VPS · modell: claude-opus-5-5 tervez és ellenőriz, a kódot a `vegrehajto-sonnet` alágens írta (DT1064 (3)).*
 
@@ -176,3 +176,22 @@ Az eltérések súlyossági sorrendben:
 1. **A pusholt fejre (`dcf2123c`) nincs CI-futás.** A jelentés szerint a CI ott fut; a brief „zöld a pusholt fejen” feltétele nem igazolt. Helyben az E26 már 0 találat.
 2. **Az ISMETLES új feltétele nem idézet ismétlést is elnyel.** Három sablonmondat-ismétlés (a licencmondat, laponként egy) és hat kézi mezős sor kiesett, miközben két ugyanilyen kézi mezős sor találat maradt. Az idézet fajtájú paraméter itt nem szótári idézet. Hogy a jelentéslista és a szakaszcímke azonos címkéje hiba-e, tartalmi kérdés; a kapu ma szóhossz szerint dönt róla.
 3. **A befogadó PR (#1031) piros a `6a225338` fejen**, E26 HIBA ×3 a brief saját helyőrzőin. A tartományon kívül esik, de a 7. tétel javítása ezen az ágon áll.
+
+## 2. javítókör (a 2. ellenőrzés után)
+
+*scope=a 2. ellenőrzés 3 tétele | forras=`naplok/F266_jelentes.md` „Független ellenőrzés — 2. ellenőrzés”, `eszkozok/lapgen_gyors_proba.py --csak-kapu`, a három tesztfájl, `push_elott.py` | ts=2026-12-06*
+
+Kör: 2 / 2 (szint: teljes). Besorolás (DT920): mind a három `mechanikus`; az 1. formai (a zöld CI zárja).
+
+| tétel | mit | commit |
+|---|---|---|
+| 1. CI a pusholt fejen | a PR megnyitásával a CI a fejen fut; az eredménye a PR-ban | – |
+| 2. ISMETLES | az idézetkivétel csak a szótári szöveg idézetére áll (`SZOTARI_IDEZET_KODOK`: B14 Thayer, B17 BDB, B18 BDB magyar), és csak legalább 3 szavas tartományra (a szóközzel elválasztott, betűt tartalmazó szakasz a szó: a „Hiph'il 1”, „Qal 3.b” címke nem szövegidézet); a licencmondat (B01) és a hat címkés sor (HAMART 1354, 1654, 1746, 1747; ISTENTISZT 538, 667) újra találat | d0abaeec, 4f6483c2 |
+| 3. #1031 piros | a briefben a kiosztott helyőrzők a végleges számokra írva (`helyorzo_atiras.py --ir`) | 3e7dbf92 (a befogadó ágon) |
+
+Kapuk (T / H / I): ISMETLES 11/18/11 → 12/23/14; a többi változatlan; összesen 28/104/40 → 29/109/43. Mindhárom lap bukik. Tesztek: `teszt_hibafajta` 47, `teszt_nyom` 25, `teszt_lapgen_leltar` 8, zöld. A leltár `hibak` oszlopa fajtánként egyezik a kapu-kimenettel; a többi leltárszám változatlan.
+
+## A brief határán túl javítva
+
+- `eszkozok/ellenorzes/tesztek/test_szabalyok.py` (7dbfe9ed): a push előtti kapuban a `KimenetiCsereTilalomTeszt` bukott, mert a nyom és a kapu három függvénye (`szoveg.py:_hivo` a hívó modulútja, `nyom.py:_cella` a nyomfájl cellája, `hibafajta.py:_nevelo_szam` mérés) csere-hívást tartalmaz. Egyik sem írja a lapot; indokkal az engedélylistára kerültek (DT935: gépies, néhány sor).
+- A push előtti kapu E18 jelzése (`FELADATTERKEP.html`, `feladatterkep.json`) a kapu régi alapjából (2346aaca) jön: a befésült main változásait a PR-énak vette; a CI a friss main-hez mér.
