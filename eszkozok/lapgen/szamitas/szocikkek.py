@@ -374,7 +374,7 @@ def _attekintes(f, szavak):
             tars = t.heber_tars(strong, heberek)
         ki.append(AttekintoSor(
             szo=f.szo(strong), jelentes=f.jelentes(strong),
-            tars=f.szo(tars[0]) if tars is not None else None, tars_versek=tars[1] if tars is not None else 0,
+            tars=lxx_sz.tars_szo(f, tars[0])[0] if tars is not None else None, tars_versek=tars[1] if tars is not None else 0,
             helyek=sum(1 for s in f.sorok if strong in s.strongok)))
     return tuple(ki)
 

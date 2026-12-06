@@ -1,0 +1,82 @@
+"""F270, A csoport (2. szakasz, 4.6/4.7 görög rész): HF35–HF37 (tulajdonnévi homográf a társlistán), HF38 (a sém hamis
+családmondata), HF39 (a görög rész zárómondata), A-4 (a `_van_par` ugyanazon a családszabályon).
+
+Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_a
+"""
+import sys
+import unittest
+
+import kozos  # noqa: F401  (az útvonalat állítja be)
+from lapgen import bemenet
+from lapgen.megjelenites.md import lxx as MD
+from lapgen.szamitas import lxx as LX
+from lapgen.szamitas import szocikkek as SZ
+from lapgen.szamitas import szotari_sece as SE
+from lapgen.szoveg import MotivumId, Strong, kiiras
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+
+def _szoveg(lathato):
+    return kiiras(lathato).szoveg
+
+
+class A1_TulajdonnevHomograf(unittest.TestCase):
+    """HF35–HF37: a B36 Strong-számai az LXX_OS homográf-hibáját hordozzák (G2591 καρπός, G4720 στάχυς, G4195 πόντος);
+    a társlista ezeket úgy írja, mint az 5. szakasz: lemma és kiejtés, Strong és szólap nélkül."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.f = SZ.forrasok(cls.b, MotivumId('HAMART-001'))
+        cls.ny = bemenet.nyelv(cls.b)
+
+    def test_ismert_rossz_a_tulajdonnevi_homograf(self):
+        for kod, lemma in (('G2591', 'καρπός'), ('G4720', 'στάχυς'), ('G4195', 'πόντος')):
+            szo, tulajdonnevi = LX.tars_szo(self.f, Strong(kod))
+            self.assertTrue(tulajdonnevi, kod)
+            self.assertEqual(kiiras(szo.alak).szoveg, lemma)
+            self.assertIsNotNone(szo.kiejtes)   # a gépi kiejtés: az 5. szakasz `_gorog_kiejtes`-e
+            self.assertEqual(szo.strong.kod, kod)
+
+    def test_ismert_jo_valtozatlan(self):
+        for kod in ('G1093', 'G0012'):
+            szo, tulajdonnevi = LX.tars_szo(self.f, Strong(kod))
+            self.assertFalse(tulajdonnevi, kod)
+            self.assertEqual(szo, self.f.szo(Strong(kod)))
+
+    def test_a_megjelenito_strong_es_szolap_nelkul_irja(self):
+        elem = LX._tars_elem_f(self.f, Strong('G2591'), 9)
+        szoveg = _szoveg(MD._tars_elem(self.ny, elem))
+        self.assertIn('καρπός', szoveg)
+        self.assertNotIn('G2591', szoveg)
+        self.assertNotIn('/szo/', szoveg)
+        self.assertIn('9 vers', szoveg)
+
+    def test_a_jo_elem_strong_hivatkozassal_marad(self):
+        elem = LX._tars_elem_f(self.f, Strong('G1093'), 200)
+        szoveg = _szoveg(MD._tars_elem(self.ny, elem))
+        self.assertIn('/szo/G1093', szoveg)
+
+    def test_valodi_tarslista_nem_tartalmaz_tulajdonnevi_strongot(self):
+        # HAMART: a אֲדָמָה (H0127) listáján a G2591, a קוֹץ (H6975) listáján a G4720 áll; mindkettő lemma/kiejtés
+        m = LX.osszevetes(self.f)
+        for h, g in (('H0127', 'G2591'), ('H6975', 'G4720')):
+            hid = LX.hid(self.f, m, (Strong(h),), True, self.f.tarsulas())
+            elemek = {e.szo.strong.kod: e for e in hid.tarslistak[0].tarsak}
+            self.assertTrue(elemek[g].tulajdonnevi, g)
+            self.assertIsNone(elemek[g].glossza)
+        elemek = {e.szo.strong.kod: e for e in LX.hid(self.f, m, (Strong('H0127'),), True,
+                                                       self.f.tarsulas()).tarslistak[0].tarsak}
+        self.assertFalse(elemek['G1093'].tulajdonnevi)
+
+    def test_attekintes_ugyanazt_a_segedet_hasznalja(self):
+        sor = SZ._attekintes(self.f, (Strong('H0127'), Strong('G1093')))[0]
+        self.assertEqual(sor.tars, LX.tars_szo(self.f, sor.tars.strong)[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

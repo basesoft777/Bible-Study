@@ -27,11 +27,36 @@ from typing import Optional, Tuple
 from lapgen import bemenet, konfig
 from lapgen.bemenet import lxx as lxx_be
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.bemenet import szotari as szotari_be
 from lapgen.szamitas.szotari_tipusok import Szo
 from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet
 
 _GOROG_SZO_RX = re.compile('[Ͱ-Ͽἀ-῿]+')
+
+
+def lemma_tulajdonnevi(f, strong, lemma):
+    """A kisbetűs (köz)szó lemmája nagybetűs szótári alakú (tulajdonnévi) Strong-számra esett-e (F241.Z16, O82; a
+    forrás homográf-hibája, N249: pl. πόντος „tenger” → G4195 Πόντος „Pontusz”). Egy szabály, egy hely (F270, HF35–
+    HF37): az 5. szakasz (`_Szamito._strong_lemmahoz`) és a társlista (`tars_szo`, a 4.6 és az Áttekintés) is ezt
+    hívja. `lemma`: forrásszöveg (nem Lathato)."""
+    szotari = f.kiejtes.szotari(strong)
+    return szotari is not None and lxx_be.koznev_tulajdonnevre(lemma, szotari.alak)
+
+
+def tars_szo(f, strong):
+    """A görög társ szava a 4.6 társlistájához és az Áttekintéshez: (Szo, tulajdonnevi). Ha a Septuaginta-szöveg
+    (B35) lemmája kisbetűs köznév, a Strong-szám szótári alakja viszont tulajdonnév (`lemma_tulajdonnevi`), a szó
+    ugyanúgy jelenik meg, mint az 5. szakaszban: a lemma és a gépi kiejtés, Strong-szám és szólap nélkül (a Szo
+    `strong`-ja a társ azonosságát hordozza, a megjelenítő nem írja ki: `tulajdonnevi` igaz). Egyébként a szótári szó."""
+    lemma = szotari_be.lxx_lemmak(f.b).get(strong.kod)
+    if lemma is not None:
+        forras = f.b.forrasszoveg('B35', 'lemma', lemma, strong)
+        if lemma_tulajdonnevi(f, strong, forras):
+            gepi = f.kiejtes.gorog_gepi(forras)
+            return Szo(strong, idezet(f.tablaban(forras)),
+                       idezet(f.tablaban(gepi)) if gepi is not None else None), True
+    return f.szo(strong), False
 
 
 class Itelet(enum.Enum):
@@ -204,10 +229,7 @@ class _Szamito:
         „tenger” → G4195 Πόντος „Pontusz”). None mellett a kiejtés a lemma gépi átírása, szónézet-hivatkozás nincs."""
         if strong is None or lemma is None:
             return strong
-        szotari = self.f.kiejtes.szotari(strong)
-        if szotari is None:
-            return strong
-        return None if lxx_be.koznev_tulajdonnevre(lemma, szotari.alak) else strong
+        return None if lemma_tulajdonnevi(self.f, strong, lemma) else strong
 
     def _potlas(self, strong, alak):
         """A szakaszban először álló Septuaginta-alak kiejtése (a régi kész lap kiejtés-pótlása)."""
@@ -438,9 +460,12 @@ class SzoMondat:
 
 @dataclasses.dataclass(frozen=True)
 class TarsElem:
+    """A görög társ egy eleme. `tulajdonnevi`: a Strong-szám a forrás homográf-hibája (`tars_szo`): a szó lemmával és
+    kiejtéssel áll, Strong-szám és szólap nélkül, mint az 5. szakaszban (F270, HF35–HF37)."""
     szo: Szo
     glossza: Optional[Lathato]
     versek: int
+    tulajdonnevi: bool = False
 
 
 @dataclasses.dataclass(frozen=True)
@@ -482,14 +507,19 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
             continue
         if proveniencia is None:
             proveniencia = tarsulas.proveniencia(s)
-        elemek = tuple(TarsElem(f.szo(g), _glossza_f(f, g), kozos)
-                       for g, kozos in tarsulas.tarsak(s)[:konfig.LXX_PAROK_TOP])
+        elemek = tuple(_tars_elem_f(f, g, kozos) for g, kozos in tarsulas.tarsak(s)[:konfig.LXX_PAROK_TOP])
         tarslistak.append(Tarslista(f.szo(s), len(versek), sum(1 for gs in versek.values() if gs), elemek))
     if tarslistak and proveniencia is None:
         raise KapuHiba('4.6: a motívum egyik héber szavának sincs sora a versszintű párok táblájában; a régi lánc a '
                        'forrás-sort ekkor is kiírta: az ág nincs portolva')
     egyezes_kapu(mondatok, osszevetes_modell.szamlalo, {h: len(k) for h, k in osszevetes_modell.szo_versek}, f.motivum)
     return LxxHid(osszevetes_modell, szavak, tuple(mondatok), tuple(tarslistak), proveniencia)
+
+
+def _tars_elem_f(f, g, kozos):
+    """A társlista eleme; a tulajdonnévi homográf (`tars_szo`) szólap és glossza nélkül."""
+    szo, tulajdonnevi = tars_szo(f, g)
+    return TarsElem(szo, None if tulajdonnevi else _glossza_f(f, g), kozos, tulajdonnevi)
 
 
 def egyezes_kapu(mondatok, szamlalo, szo_versek, motivum):
