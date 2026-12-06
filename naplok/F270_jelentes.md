@@ -1,4 +1,6 @@
-# F270 — a hibafajtánkénti javítás második köre, 1. szakasz (241 Z20, 2. kör): jelentés a részmérés-pontig
+# F270 — a hibafajtánkénti javítás második köre (241 Z20, 2. kör): jelentés — 1. szakasz a részmérés-pontig, 2. szakasz a K9–K12 kérdésig
+
+**2. szakasz, mért lelet:** a 12 maradék S1-fajta 12 helyéből 11 eltűnt a három lapról (a HF29 döntésre vár: F241-K10); mellettük a K4 2 helye, a HF-F270b 8 táblasora és a 4.14 két hamis keresési mondata (K8) javult, ez utóbbi új, jóváhagyásra váró mondattal (F241-K9). Mindegyik javított fajtának van kész lapot néző kapuja vagy (HF26, HF28, HF31) generátortesztje; a hét új kapu a main lapján a Z19 helyein bukik, a javított lapon 0. A régi kapuk egyike sem nőtt; a visszaesés-kapu TEREMT és ISTENTISZT RENDBEN, HAMART a már ismert VISSZHANG 0 → 1 (F241-K11). A 2. szakasz ára kb. 2,2 munkaóra (20:55–23:05, egybefüggő; a becslés 3–4 + 0,8), 3 gyors-próba-generálás; a kódírás négy párhuzamos csoportban 45 perc (egymás után kb. 142 perc lett volna). A D4 szerint eddig kb. 6,7 + 2,2 = 8,9 munkaóra a 20-ból.
 
 **A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” / „Mehet a Z20 a gazdának” — a mért eredmény: az 1. szakasz 7 hibafajtájának 13 S1-helyéből 13 eltűnt a három lapról. Tízet (HF07 3, HF12 2, HF13 2, HF14 2, HF33 1) a kész lapot néző saját kapu méri 0-ra; a HF11 2 és a HF32 1 helyét a lapon, szöveg szerint ellenőriztem, ezeknél a kapu vakfoltos (lent). Mellékesen eltűnt a HF34 és a HF27 (2. szakaszbeli S1) is. A K6 után az `IGEHELY_KONYV` a HAMART-001-en 3 → 0. A régi kapuk közül egy nőtt: az `ISMETLES` a HAMART-on 23 → 24 (zajos kapu, D3 4.). Az új `PONT_HOZZARENDELES` kapu 7 új, rokon helyet talál (TEREMT, G0012; a Z19 nem jelölte). Az 1. szakasz ára kb. 1,7 munkaóra (18:31–20:15, egybefüggő; a becslés kb. 3), 3 gyors-próba-generálás (alapvonal, javított, javított újra a gazda két javítása után) és egy csak-kapu futás a main lapján.
 
@@ -96,3 +98,73 @@ A brief 7. lépése szerint, a K7 kérdés bemenete.
 - *Mondatfajtánként:* a 12 fajta kb. 9 gyökérre megy vissza (HF35–HF37 egy: a tulajdonnévi homográf a társlistán; HF38 a HF32 SECE-gyökere; HF29 a B gyökér 5. szakaszbeli fele; a többi egyedi). Ezen a körön mérve (7 fajta, 5 gyökér, kb. 1,7 óra, ebből kb. 0,5 közös rész) kb. 0,25 óra gyökerenként, egyedi gyökérnél inkább 0,3–0,4: **kb. 3–4 munkaóra**, 2–3 generálással, egy körben. Ehhez jön a K4 (a közös `szotari_glossza`, kb. 0,5 óra) és a HF-F270b (kb. 0,3 óra).
 - *Táblára cserélve (Z22):* a 12 maradék fajtából csak egy-kettő számot felmondó mondat; a többi tartalmi állítás (rossz szó a társlistán, hamis „mögött” szó, gyök-ellentmondás, sajtóhibás hely jelölése). Ezeket a táblára cserélés nem javítja, csak más alakban mutatja ugyanazt az adatot. A cseréhez a 4. szakasz érintett pontjainak új sablon- és táblaterve, jóváhagyás és generátor-átírás kell: **kb. 6–10 munkaóra**, és a tartalmi hibák kb. fele utána is javítandó.
 - **Ajánlás:** a 2. szakasz mondatfajtánként, egy körben. A D4 szerint eddig kb. 5,0 + 1,7 = 6,7 munkaóra telt el a 20-ból.
+
+
+---
+
+## 2. szakasz (a K7/K8 válasza után; az új tervező gazda, claude-opus-5-5)
+
+*Alap: a szerkesztő döntése, 2026-12-06 („Igen, ott cserélj”; „Igen, így”, F241-K7), az integrátor üzenete az új gazdának (a K7/K8 válasza), és két további integrátori döntés: nincs cserehatár (a szerkesztő: „nem az ismeri a kódot és tervez - nem kell cserehatár”; „1 m a kontextus”), és a független fájlokat érintő javítások párhuzamosan íródnak (a szerkesztő: „igen, írd meg neki”). Modell: a gazda claude-opus-5-5 (a brief `modell: opus`: egyezik); az okkereső alágensek claude-opus-5-5, a végrehajtók claude-sonnet-5-5 (`vegrehajto-sonnet`). Kontextus: a tömörítés ki van kapcsolva; tömörítés és figyelmeztetés nem volt.*
+
+### Mérce
+
+Proveniencia: `scope=TEREMT-001,HAMART-001,ISTENTISZT-001 | forras=lapgen_gyors_proba.py --osszevet (main: b5253133 lapja; javított: d89dac2e, ~/.pardes/f270/uj4) és --csak-kapu a main lapján (E-1) | ts=2026-12-06`.
+
+| fajta | hely (Z19) | ok | javítás (commit) | kapu | main | javított |
+|---|---|---|---|---|---|---|
+| HF35–HF37 `s4.p6.tars.elem` | T:827, H:1891, H:1903 | a B36 Strong-száma az LXX_OS homográf-hibáját hordozza (N249); a társlistán a homográf-őr nem futott | közös `lxx.lemma_tulajdonnevi`/`tars_szo`, az 5. szakasz és a társlista is ezt hívja (A-1) | HOMOGRAF_SZOLAP | 1 / 2 / 0 | 0 |
+| HF38 `s4.p7.csalad` | I:894 | a HF32 SECE-gyökere: a sém első családi megfelelője a καλέω, ennek családjából az ἐπικαλέω a kárá közvetlen megfelelője | `szotari_sece._Szamolo.csaladi_megfelelok`: egy szabály a 4.6 versítéletére, a párra (`_van_par`) és a 4.7 családmondatára (A-2, A-4) | CSALAD_PONTOS | 0 / 0 / 1 | 0 |
+| HF39 `s4.p7.zaro.tobbi` | H:1193 | a családi ág csak héberül futott; a görög „többi” mondat nem látta a héber rész családját | a görög rész a héber rész családjait használja; új mondat `s4.p7.csalad.gorog` (A-3) | ZARO_CSALAD | 0 / 1 / 0 | 0 |
+| HF30 `s4.p2.jel.mark` | I:827 | a `forras_javitas` ág a forrás sajtóhibás alakját tette a címbe | a cím a Károli-vers (B-1) | MARK_MOTIVUMVERS | 0 / 0 / 1 | 0 |
+| HF31 `s4.p2.olv.sor.csak_alak.ures` | I:535 | a görög kifejezéssel nyíló Thayer-szakasznál a glossza üres maradt | `szotari_glossza.thayer_glossza` tartaléka: az első magyar „…” idézet (B-2; a teljes Thayeren 39 szakasz) | — (generátorteszt) | | |
+| HF-K4 (F241-K4) | T:763, I:794 | a kártya nem kapta meg az F269 `e2`-javítását | közös `szotari_glossza.bdb_olvasoi_glossza` (kártya, 2. tábla, olvasó szókártyája; B-3; a teljes BDB-n 38 rövidülés, 11 None) | BDB_PELDA_CIMKE kiterjesztve | 1 / 0 / 0 | 0 |
+| HF-F270b | T: G0012 8 sor | a tagolatlan ág csak héber szóra futott | `Gerinc.thayer_tagolatlan`, a 2. tábla és a kártya közös segédje (B-4) | PONT_HOZZARENDELES | 8 / 0 / 2 (1. szakasz után 7 / 0 / 0) | 0 |
+| HF26 `s4.p13.lelet` | I:1031 | a szólista a B03 `karoli_szo` kivágásának minden szava | `_Szamolo.motivum_szavai`: a B54 a motívumsor Strong-számához köti (C-1); ISTENTISZT 13 → 4, HAMART 25 → 23, TEREMT 17 → 10 | — (generátorteszt) | | |
+| HF28 `s4.p14.rejtett.sor` | I:1059 | az „eredeti szó” a teljes kombináció volt, nem a hiányzó kulcsszó tagja | `kulcsszavak_tagokkal` (C-2) | — (generátorteszt; a lap nem mondja meg, melyik kulcsszó melyik szóé) | | |
+| K8 `s4.p14.kov*` | I:1055, H:2204 | a `{talalat}` = kulcsszavas sorok − rejtett + hamis, nem az olvasó találata | `bemenet/karoli_kereso.py` (az olvasó szótári alakos keresése a teljes Károlin), `_Szamolo.kereses`, új mondatok (C-3, F270.18, F270.20) | KAROLI_KERESES | — (a régi mondaton nem mér) | 0 |
+| HF40 `s4.p8.eredet.bdb_gyok.nincs` | I:987 | a „nincs adat” ág csak az OSHL-t nézte, a B18-fejet nem | `szo_eredet._fej_gyok`: egyetlen héber szó vagy „ismeretlen”/„kétséges” (D-1, F270.16) | EREDET_GYOK | 0 / 0 / 1 | 0 |
+| HF41 `s4.p8.rokon.megj.iras` | I:979 | a B38 négy sora a BDB-szöveg Sefaria-frissítése előtt készült | az „írás nélkül” megjegyzés csak, ha a B24-ben sincs írott alak (D-2); az adat a K12 kérdése | IRAS_NELKUL | 0 / 3 / 1 | 0 |
+| HF29 `s4.p2.helyein` | H:1459 | az adatsor soronként egy kulcsszót tart; a TAHOT szerint a szó a versben áll | **döntésre vár** (F241-K10) | — | | |
+
+**A régi kapuk** (javított − az 1. szakasz lapja, TUDOMANYOS): `PONT_HOZZARENDELES` TEREMT 7 → 0, `ALLITAS_SZAM` ISTENTISZT 16 → 14; más változás nincs. Közben egy téves jelzés: a `SZAM_EGYEZTETES` HAMART 3 → 4 a K8 hiány-ágának „1 további helyét” fordulatára (a „további” a kapu mennyiségjelzője); a kaput nem lazítottam, a még jóváhagyásra váró mondatból a „további” elmaradt (F270.20), utána 3.
+
+**Visszaesés-kapu** (`visszaeses_kapu.py <ID> --uj ~/.pardes/f270/uj4/…`, régi: `origin/main`): `RENDBEN	TEREMT-001	egyik kategóriában sincs több találat, mint a régi lapon` · `BUKÁS	HAMART-001	visszaesés a régi laphoz képest 1 kategóriában: VISSZHANG BUKÁS (0 → 1)` · `RENDBEN	ISTENTISZT-001	egyik kategóriában sincs több találat, mint a régi lapon`. A HAMART-bukás oka mérve (F241-K11).
+
+### A menet
+
+1. **Indulás** (20:55): modell-ellenőrzés, a `PARDES_CSERE_KUSZOB` 330000 és az `autoCompactEnabled: false` ellenőrizve; utána az integrátor döntése: nincs csere. A K7/K8 válasza a kérdésfájlba (F270.14).
+2. **Okkeresés** (20:58–21:09): négy párhuzamos okkereső alágens (opus), fájlt nem írtak, a lapgent nem futtatták; diagnosztikai szkriptek a valódi bemeneten. A gazda a jelentéseikből tervezett.
+3. **Sablonsorok** (21:10, F270.15): a HF39 és a K8 új sorai a közös táblába, a csoportok indulása előtt, hogy egyik csoport se nyúljon hozzá.
+4. **Kód, párhuzamosan** (21:12–21:57): négy `vegrehajto-sonnet` csoport, mindegyik saját munkapéldányban (worktree), a közös fej 4856c720:
+   - A (görög rész: `lxx.py`, `md/lxx.py`, `szotari_sece.py`, `md/szocikkek.py`): HF35–HF39, `_van_par` — 21:12–21:46;
+   - B (kártya, glossza: `kartya.py`, `kartya_lap.py`, `gerinc.py`, `szotari_gerinc.py`, `szotari_glossza.py`, `olvaso_szerver/blokkok.py`): HF30, HF31, HF-K4, HF-F270b — 21:12–21:55;
+   - C (Károli: `szotari_karoli.py`, `md/szotari_karoli.py`, új `bemenet/karoli_kereso.py`): HF26, HF28, K8 — 21:12–21:57;
+   - D (szóeredet: `bemenet/szo_eredet.py`, `bemenet/nyelvi_hatter.py`, `szamitas/nyelvi_hatter.py`): HF40, HF41 — 21:12–21:32.
+   A négy csoport fájlhalmaza (a tesztfájlokat és a sablontáblát is beleértve) diszjunkt volt; az összefésülés cherry-pickkel, ütközés nélkül. **Nyereség:** a kódírás 45 perc a sorban futó kb. 142 perc (20 + 34 + 43 + 45) helyett, kb. 97 perc. Az 1. szakasz egyetlen alágense 51 percet írt 7 fajtára; most 45 perc alatt 11 fajta, a K4, a HF-F270b és a K8 készült el.
+5. **Átvétel és a gazda ellenőrzése** (21:32–22:08): minden alágens-commit `git show --stat`-tal; három gazdajavítás:
+   - HF40 (F270.16): a D-1 a héber betűvel kezdődő, de magyar farokkal folytatódó fej-kivonatot is állításnak vette („A BDB szerint a gyöke: משׁה szóból származtatja …” lett volna más lapokon); a szabály csak egyetlen héber szóra;
+   - K8 (F270.18): a gyors próba lapján „a „hív” 257 versben áll … a motívum 6 olyan helyén nem áll” — hamis, mert a „hív” a motívum 18 helyén áll, csak a szótári alakos keresés a régies alakok egy részét nem találja; a mondat most a keresés eredményét mondja („257 verset ad”);
+   - `teszt_szocikkek` (F270.17): a HF39 szándékolt hatása a várt értékben.
+6. **Kapuk** (22:08–22:41, E-1, egy `vegrehajto-sonnet` a munkakönyvtárban, sorban): hét új fajta (HOMOGRAF_SZOLAP, CSALAD_PONTOS, ZARO_CSALAD, MARK_MOTIVUMVERS, EREDET_GYOK, IRAS_NELKUL, KAROLI_KERESES) és a BDB_PELDA_CIMKE kiterjesztése a kártyára; bekötve a gyors próbába (a hívó adja az adatot: homográf-halmaz, motívumversek, B24, Károli-számláló, szó → Strong); `teszt_f270_e` 30/30; a `TERKEP.md` a generátorával. F270.19: a két fajtaszám-teszt 22-re.
+7. **Gyors próbák** a gép sorában: b209d87b (133 mp), 164dc898 (122 mp), d89dac2e (122 mp).
+8. **Tesztek:** `f270_a` 22, `f270_b` 17, `f270_c` 19, `f270_d` 11, `f270_e` 30, `f270` 43, `hibafajta`, `szocikkek`, `kartya` 35 — mind zöld a végső fejen (a célzott futások összesen 130 + 53 + 35 + 19). Egy korábbi `teszt_kartya`-futás 5 hibája (21:55, a C átvétele előtt) a mai fejen nem ismétlődik (35/35). A `teszt_tetelmerce` G0264-bukását, amelyet a B csoport jelzett, nem tudtam reprodukálni (a régi és a mai fejen is 60 teszt, ebből 52 kihagyva, mert szerver kell). `push_elott.py --gyors`: 0 hiba (E-1 után).
+
+### Technikai döntések (DT920)
+
+- **A K8 mérési szabálya** az olvasó-szerver alapértelmezett, szótári alakos keresése (`kereses.szo_kereses`, `mod='szoto'`), a teljes Károli-szövegen, szövetségi szűrés nélkül; a számok egyeznek az olvasóéval. A lap a keresés eredményét mondja, nem a szó előfordulását.
+- **A C csoport új bemeneti modulja** (`bemenet/karoli_kereso.py`, a brief határán túl): a `teszt_szerkezet` GK-02 és GK-08a kapuja a keresőindex építését a számítási rétegben nem engedi. Elfogadva.
+- **A HF41** a generátorban csak a hamis megjegyzést szünteti meg; az írott alakot nem tölti ki a B24-ből (a B38 ellenőrzött adat; K12).
+- **A HF26 `hely_szam`-ja** a legalább egy megmaradt szót tartalmazó sorokat számolja (HAMART 49 → 48).
+- **A HF-K4 szabálya** szűkebb, mint az F269-é: csak igehely-vágásnál, legalább 3 szavas mellékmondatnál, előremutató névmás nélkül vág (különben a „mihelyt, amikor” is elesne); a kapu ettől független, a javított lapon 0.
+- **A `_van_par` bekötése** (A-4) külön commitban, előtte–utána mérve: az 5. szakasz sorai, számlálója és foka a három lapon azonos, csak az ISTENTISZT 4.6/5. bevezetője mond egy szót a kettő helyett.
+- **A K8 hiány-ága** („nem találja meg”) a `SZAM_EGYEZTETES` kapu téves jelzése miatt nem a kapuval, hanem a mondattal igazodott (F270.20).
+
+### Vakfolt és nem mért
+
+- A HF26, HF28, HF31 kész-lap kapu nélkül, generátorteszttel; a CSALAD_PONTOS és a ZARO_CSALAD a görög `s4.p7.csalad.gorog` mondatra nem mér; az IRAS_NELKUL a B38 „I. szócikk” szűkítését nem látja.
+- A HF40 és a HF-K4 a teljes BDB-n más lapokon is változtat (84, ill. 49 pont); ezt csak bemeneti szinten mértem, más motívum lapján nem.
+- A lapgen-tesztsor (teljes), a teljes `push_elott` és a független ellenőrzés a zárásnál (brief 10.) jön, a K9–K12 válasza után.
+
+### A 2. szakasz munkaideje (D4)
+
+20:55–23:05, kb. 2,2 munkaóra, szünet nélkül (a commit-időbélyegek és a gyors próbák naplója szerint). Benne a fix rész (olvasás, okkeresés, gyors próbák, jelentés, kérdés) kb. 1,0, a kód és a kapuk kb. 1,2 óra. A Z17-től eddig kb. 8,9 munkaóra.
