@@ -1,6 +1,6 @@
 # F268 — jelentés: az olvasó újratervezése
 
-**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés (utak és kínálat, formapárosítás) a lenti szakaszban.
+**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés kész: a hat út 38 kérdése a 122 kártyából 56-ot használ, 64 nem kell, 2-ről a szerkesztő dönt; a 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; a fejezetkalauz kérdésére nincs kártya.
 
 ## 1. lépés — döntéstábla (2026-12-06)
 
@@ -19,9 +19,9 @@
 
 **Független ellenőrzés:** az 1. lépésre nem futott; a brief `felmeres`, kódot és adatot nem ír, és a tervdokumentum a 6. lépés után egyben ellenőrizhető.
 
-## Folytatási pont
+## Folytatási pont (az 1. lépés után; azóta túlhaladott)
 
-A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmondó sort a szerkesztő elé vinni (különösen az S28–S31 fizetős határt és az S05–S06 motívum-megjelenítést), mert az utak ezekre épülnek.
+A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmondó sort a szerkesztő elé vinni (különösen az S28–S31 fizetős határt és az S05–S06 motívum-megjelenítést), mert az utak ezekre épülnek. *(Az öt ütközés eldőlt: DT1073–DT1077; a 2–3. lépés lent.)*
 
 ## F268.2 — a terv átírása a Fable sorrendjére (2026-12-06)
 
@@ -31,3 +31,26 @@ A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmon
 - A brief 3. szakasza 9 lépésre bomlik (a régi számozás megfelelése a szakasz elején); új: a hasznosság mércéje, a hatodik út, a kalauz kérdése az „igét olvas” útban, a Jónás 1 két állapota a mockupon, a „vers nézet” / „kibontott rész” szóhasználat.
 - Öt döntés a döntési lista 2.2 szakaszában és a `dontesek/uj/f268-utak-kinalat-e121e8.md` fájlban (DT-F268f–j); a betűk a DT-F268a–e (DT1073–DT1077) után folytatódnak.
 - *Technikai döntés (DT920):* a 2–3. lépés ugyanazon az ágon, második commitként megy, egy PR-ban: a terv átírása és az első tartalma együtt nézhető.
+
+## 2–3. lépés — utak és kínálat, formapárosítás (2026-12-06)
+
+**Mért lelet:** a hat út 38 kérdése a 122 kártyából 56-ot használ (47 blokk, 4 bibliaválasztó, 2 lexikon-szakasz, 3 be nem kötött tábla; ebből 4 csak adatként egy blokk mögött), 64 nem kell (38 lexikon-szakasz, 15 be nem kötött tábla, 10 blokk, 1 bibliaválasztó), 2 blokkról (BSB, Nave) a szerkesztő dönt; a kell-kártyák közül 18 magyarul csak nálunk van. A 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; eredet szerint 18 saját adat, 15 más szoftver mintája, 14 navigáció vagy kezelő. Egy út-kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”).
+
+- Kimenet: `naplok/F268_OLVASO_TERV.md` 2. (hat út, kártya-lefedés, „nem kell” lista, két kártyakérdés) és 3. (47 elem eredettel és sorssal); a 4. szakasz a szerkesztő döntésének helye.
+- A lefedés számait szkript számolta, és ellenőrizte, hogy minden kártya pontosan egy csoportban áll (kell / nem kell / kérdés) és minden hivatkozott azonosító létezik; a besorolás maga értelmezés (manual).
+- Amit a mockup nem mutatott, és most egy úton áll: a Károli–héber versmegfeleltetés, a magyar BDB és Thayer, a Károli-alakok, az LXX-fordítói döntések, a kiejtés.
+- A kártyák `hu_pct` mezője a 2026-11-23-i állapot: a Thayer magyarja azóta kész, a görög Strong-glossza magyarja az N177-en múlik.
+
+**Technikai döntések (DT920, a session döntötte):**
+1. *Rétegek:* hat réteg (`A0` alapnézet, `R1` szókártya, `R2` vers nézet / kibontott rész, `R3` szó-lap teljes mélységgel, `K` kereső, `L` lexikonlap); a jogosultság és a kiszolgálás módja kimaradt (7. lépés, DT-F268f).
+2. *Adatként kell:* négy kártya (`t.frazis_pozicio`, `t.igehely_tartomany`, `t.kiejtes_heber_kivetelek`, `lex.4_10`) nem önálló blokk, hanem egy blokk adata; a „kell” számban benne vannak, külön jelölve.
+3. *Eredet:* a kezelőket (Aa, téma, előzmények, billentyűk, másolás) a „navigáció / kezelő” csoportba soroltam, nem a más szoftver mintájába: a Fable szabálya a tartalmat megjelenítő mintára szól. A KWIC → F6 megfeleltetés saját olvasat.
+4. *A 10a és a 30:* más szoftver mintája, de marad, mert a kibontott rész kapcsolója és formája, és erről a DT-F268i már döntött.
+
+**Push előtti kapu:** a gyors próba 0 HIBA; a teljes kapu a `dontesek/uj/` fájl miatt („a lap bemenetét érinti”) a lapgen-tesztsort kérné a VPS-en, ahol a generátor javítása fut, ezért nem futtattam; a CI teljes kaput futtat.
+
+**Független ellenőrzés:** nem futott; a brief `felmeres`, kódot és adatot nem ír; a 4. lépés ⛔ a szerkesztő nézése.
+
+## Folytatási pont
+
+A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a „nem kell” listát, a két kártyát (BSB, Nave) és a 14 kérdés-elemet; a válasz a döntési lista 2.3 szakaszába kerül. Utána az 5. lépés: a mockup a Jónás 1 két állapotával, friss adatból.
