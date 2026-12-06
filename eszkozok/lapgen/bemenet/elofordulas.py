@@ -188,6 +188,13 @@ class Karoli:
         self._b, self._szovegek, self._konyvenkent = b, szovegek, konyvenkent
         self._sorrend = None
 
+    def _kod(self, kod):
+        """A vers kódja a Károli-fájl saját alakjában: a lap alakú kód (`JSir 2:8`, a B63 szerint) a B80 táblán át
+        visszaáll az adat-alakra (`Sir 2:8`), hogy a Siralmak adatsora ne maradjon némán szöveg nélkül (F270)."""
+        if kod in self._szovegek:
+            return kod
+        return b63_konyvek(self._b).adat_kod(kod)
+
     def halmaz(self):
         """(a versek kulcsai, a könyvek): a szótári hivatkozás Károli-ellenőrzéséhez (a régi `karoli_versek`)."""
         if not hasattr(self, '_halmaz'):
@@ -202,10 +209,10 @@ class Karoli:
             self._sorrend = {kod: n for n, kod in enumerate(self._szovegek)}
         m = _SAV_RX.match(igehely.kod)
         elso = '%s %s:%s' % (m.group(1).strip(), m.group(2), m.group(3)) if m else igehely.kod
-        return self._sorrend.get(elso, len(self._sorrend))
+        return self._sorrend.get(self._kod(elso), len(self._sorrend))
 
     def van(self, vers):
-        return vers.kod in self._szovegek
+        return self._kod(vers.kod) in self._szovegek
 
     def mind(self):
         """Minden vers a fordítás rendjében: (a vers kódja, a szövege összevetéshez). A szöveg innen nem idézhető:
@@ -214,7 +221,7 @@ class Karoli:
 
     def szoveg(self, vers):
         """A vers szövege idézhető forrásszövegként; None, ha a vers nincs a Károliban."""
-        nyers = self._szovegek.get(vers.kod)
+        nyers = self._szovegek.get(self._kod(vers.kod))
         if nyers is None:
             return None
         return self._b.forrasszoveg('B07', 'szoveg', nyers, vers)
@@ -233,6 +240,7 @@ class Karoli:
                 return (igehely,)
             konyv, c1, v1, v2 = m.group(1).strip(), int(m.group(2)), int(m.group(3)), int(m.group(4))
             c2 = c1
+        konyv = self._kod(konyv + ' 0:0').rsplit(' ', 1)[0] if konyv not in self._konyvenkent else konyv
         talalat = [(c, v, kulcs) for c, v, kulcs in self._konyvenkent.get(konyv, ())
                    if (c1, v1) <= (c, v) <= (c2, v2)]
         if not talalat:
