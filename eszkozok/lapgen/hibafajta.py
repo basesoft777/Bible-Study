@@ -666,7 +666,7 @@ def _csoport_elso(cs, konyvek, csoportok):
     for e in cs.nyom_mind:
         if e[2].kulcs not in _CSOPORT_MONDATOK:
             continue
-        szam = re.sub(r'\D', '', str(_ertek(e[2], 'n') or ''))
+        szam = ''.join(c for c in str(_ertek(e[2], 'n') or '') if c.isdigit())
         if not szam:
             continue
         n = int(szam)
