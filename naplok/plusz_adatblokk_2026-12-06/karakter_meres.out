@@ -1,0 +1,18 @@
+Thayer angol szöveg: 4493243 karakter; mért költség 112,59 USD → 25.1 USD / millió karakter
+bdb	6428273 karakter	becslés 161 USD (×1,7: 274 USD)	oszlopok: strong_padded,strong_eredeti,teljes_szocikk
+ubs_dbh_jelentesek	3862687 karakter	becslés 97 USD (×1,7: 165 USD)	oszlopok: strong_kod,lemma,main_id,lexid,entry_kod,domen_kod,domen,definicio_rovid,definicio_hosszu,
+ubs_dntg_jelentesek	2768511 karakter	becslés 69 USD (×1,7: 118 USD)	oszlopok: strong_kod,lemma,main_id,lexid,entry_kod,domen_kod,domen,definicio_rovid,definicio_hosszu,
+sdbh_domenek	1987863 karakter	becslés 50 USD (×1,7: 85 USD)	oszlopok: strong_kod,osszetett,nyelv,szotar,entry_id,lemma,lexid,entry_kod,domen_kod,domen,glossza,h
+sdgnt_domenek	1029258 karakter	becslés 26 USD (×1,7: 44 USD)	oszlopok: strong_kod,osszetett,nyelv,szotar,entry_id,lemma,lexid,entry_kod,domen_kod,domen,glossza,h
+lsj	6494354 karakter	becslés 163 USD (×1,7: 277 USD)	oszlopok: strong_padded,strong_eredeti,teljes_szocikk
+tw_szocikkek	1043812 karakter	becslés 26 USD (×1,7: 44 USD)	oszlopok: tw_id,kategoria,cim,szoveg,forras_commit
+tbesg	4203665 karakter	becslés 105 USD (×1,7: 179 USD)	oszlopok: estrong_nyers,dstrong,ustrong,szo,atiras,morf,gloss,jelentes
+tbesh	3082692 karakter	becslés 77 USD (×1,7: 131 USD)	oszlopok: estrong_nyers,dstrong,ustrong,szo,atiras,morf,gloss,jelentes
+sece_h	2491579 karakter	becslés 62 USD (×1,7: 106 USD)	oszlopok: strong_padded,strong_eredeti,teljes_szocikk
+sece_g	1493167 karakter	becslés 37 USD (×1,7: 64 USD)	oszlopok: strong_padded,strong_eredeti,teljes_szocikk
+mcged	756101 karakter	becslés 19 USD (×1,7: 32 USD)	oszlopok: gk_szam,lemma_gorog,atirat,gyakorisag,glossza
+nave témanév 40104 karakter, alcímke 550304 karakter → 14.8 USD (×1,7: 25.2)
+konkordancia/Glossa_Ordinaria.tsv	4848401 karakter	becslés 121 USD (×1,7: 207 USD)
+konkordancia/Targum_PD.tsv	2028628 karakter	becslés 51 USD (×1,7: 86 USD)
+konkordancia/Vulgata_Clementina.tsv	3515335 karakter	becslés 88 USD (×1,7: 150 USD)
+# proveniencia: scope=fordítandó szövegméret | forras=friss pardes.db (main @ 602b8afc) + konkordancia/{Glossa_Ordinaria,Targum_PD,Vulgata_Clementina}.tsv; a ráta a THAYER_KIADVANY_ALLAPOT 112,59 USD-jából | ts=2026-12-06
