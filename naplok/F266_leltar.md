@@ -1,6 +1,6 @@
 # F266 Z18: a lapgenerátor mondatfajta-leltára
 
-*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:d0abaeec | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:46:37+01:00*
+*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:a3d335f1 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T12:14:18+01:00*
 
 ## Összesítés
 

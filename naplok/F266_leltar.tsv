@@ -1,4 +1,4 @@
-# scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:d0abaeec | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:46:37+01:00
+# scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:a3d335f1 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T12:14:18+01:00
 kulcs	szakasz	osztaly	TEREMT-001	HAMART-001	ISTENTISZT-001	osszes	lapszakaszok	hibak	hivo	pelda_lap	pelda_sor	pelda	lapra_nem_kerult
 cim.szamozott	keret	sorszam=1	14	14	14	42	Kolofon;Tartalomjegyzék;1. Döntési út	-	megjelenites/md/keret:_szamozott_cim	TEREMT-001_TUDOMANYOS	37	1. Döntési út	34
 cim.szamozott	keret	sorszam=tobb	145	141	136	422	Kolofon;Tartalomjegyzék;3. Kizárt és vizsgált helyek	-	megjelenites/md/keret:_szamozott_cim	TEREMT-001_TUDOMANYOS	38	2. Előfordulások	34
