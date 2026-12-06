@@ -6,7 +6,7 @@ allapot: nem_indult
 tipus: felmeres
 modell: opus
 sav: SERVER
-alap: a szerkesztő indító szava (a DT1004 „csak a generátor fut” feloldása az olvasó tervére); addig nem indul
+alap: origin/main
 merce_vakfolt: a terv olvasói utakat és elrendezést tervez; hogy megtalálja-e benne az olvasó, amit keres, azt csak egy friss alágens útpróbája méri a mockupon, valódi olvasó nem (próbaolvasó csak később, külső közléssel), és a becsült méretek (interlineáris réteg, fejezetkalauz) a terv végén is csak mérési pontok, nem mért értékek
 szerkeszto_szava: „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” (2026-12-06, chat az integrátoron át; a navigációé 2026-11-30)
 ad: egy tervdokumentum és egy döntési lista kód nélkül, amelyből a generátortól független részek (navigáció, fejezetlap, szókártya, keresés) külön indíthatók; a szerkesztőtől két döntés: az olvasói utak és az elrendezés
