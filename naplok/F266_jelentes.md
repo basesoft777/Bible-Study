@@ -244,3 +244,14 @@ Az eltérések súlyossági sorrendben:
 A 2. tétel (ISMETLES) és a brief határán túli engedélylista-bővítés a mérés szerint rendben van; a kapu- és tesztszámok egyeznek a jelentéssel.
 
 A kapu kimenete: `/tmp/claude-1001/-home-biblialex-Bible-Study/3b9ed5ea-cbda-4e8e-b6c4-56921edcba4f/scratchpad/kapu.tsv`
+
+## A 3. ellenőrzés után: zárás
+
+*scope=a 3. ellenőrzés 2 tétele és a push előtti kapu | forras=`gh pr checks 1035`, `gh pr checks 1031`, `eszkozok/lapgen_gyors_proba.py --osszevet` (alapvonal: a main 0885c7f0 munkafájából), `eszkozok/push_elott.py` | ts=2026-12-06*
+
+- A 3. ellenőrzés két tétele formai (CI), új kört nem nyit (`MUNKAMENET.md` „Menet-ellenőrzés” 2.): a #1035 bukott jobja a PR-cím `[ELLENŐRZŐ]` előtagjának hiánya volt (a PR az ellenőrző tesztjét is érinti) — a cím javítva, a CI zöld (9 sikeres, 1 kihagyott); a #1031 E26-ja az ág lemaradásából jött (a DT1064–DT1067 csak az újabb main-en állt) — a main befésülve (eef5dc8b), a CI zöld, a #1031 beolvadt. A javítókör-korlát (2/2) betelt, a 3. ellenőrzés után nincs nyitott ellenőri tétel.
+- **A push előtti kapu lapgen-tesztsora 3 új bukást talált** (a gazda lelete, nem az ellenőré): a `teszt_szerkezet` GK-01 (a `hibafajta.py` maga olvasta a könyvtáblát, a `nyom.py` fájlt nyit), GK-02 (a kapu a `munkaszo`/`szoveg` privát neveit importálta) és GK-08a (a `_Sor.belso` metódusnév a tiltott burkolónév). Javítva (F266.19–23, a kódot a `vegrehajto-sonnet` írta): `legbelso` név; a hét segédnév nyilvános (puszta átnevezés); a könyvrövidítéseket a hívó adja a bemeneti rétegből (`b63_konyvek`); a `nyom.py` indokkal a fájlnyitási kivételek közé (a saját mellékfájlját írja és olvassa, forrásadatot nem). A modultérkép újragenerálva (E46).
+- Mérés a javítás után: a három lap mindkét nézete és az olvasási napló **bájtra azonos a friss main-en generált alapvonallal (9/9)**; a gyors próba 111,7 mp; a kapuk változatlanul 29 / 109 / 43; a lapgen-tesztsor 1 561 mp, **nincs új bukás**; `teszt_szerkezet` 13, `teszt_hibafajta` 48, `teszt_nyom` 25, `teszt_munkaszo` 24, `teszt_szoveg` 20, `teszt_lapgen_leltar` 8, `test_szabalyok` E16/E46/KimenetiCsere zöld.
+- Független ellenőrzés a GK-javításon nem futott (a kör-korlát betelt); mércéje a szerkezeti tesztek, a bájtazonosság és a push előtti kapu. A brief határán túl érintett fájlok (`bemenet/kereszthiv.py` egy importsor, `tesztek/teszt_szerkezet.py` egy kivételsor, `ellenorzes/tesztek/test_szabalyok.py` három engedélysor) a brief `ir` listájára kerültek.
+- A brief fejléce: `allapot: fut`, `kovetkezo: Te: [elteres_kor 2/2] merge az integrátortól …`.
+
