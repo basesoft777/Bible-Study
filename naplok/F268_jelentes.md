@@ -1,6 +1,6 @@
 # F268 — jelentés: az olvasó újratervezése
 
-**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” — a mért eredmény: az 1. lépés kész; a döntéstábla 70 sora közül 6 ellentmondó, 4 egészében elavult (és 6 részben), 16 idézet nélküli; a „Hiányzó forrás” lista 6 tételes (`naplok/F268_dontesi_lista.md` 1.). A navigáció újraírása (S11) és a motívumolvasó szerepe (S05) a táblában forrással áll; az S05 a 2026-11-11-i IRANY-sorral (S06) ütközik. A 2–6. lépés nem indult.
+**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés (utak és kínálat, formapárosítás) a lenti szakaszban.
 
 ## 1. lépés — döntéstábla (2026-12-06)
 
@@ -22,3 +22,12 @@
 ## Folytatási pont
 
 A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmondó sort a szerkesztő elé vinni (különösen az S28–S31 fizetős határt és az S05–S06 motívum-megjelenítést), mert az utak ezekre épülnek.
+
+## F268.2 — a terv átírása a Fable sorrendjére (2026-12-06)
+
+*Modell: `claude-opus-5-5` (kért: Opus, medium). Alap: a szerkesztő 2026-12-06-i szava az integrátoron át: „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort”; előtte a terv átírására: „Igen, mehet”.*
+
+- A Fable-tanácsadó két válasza a `naplok/FABLE_VALASZ_OLVASOTERV_SORREND_2026-12-06.md` fájlban, a végén a 16 javaslat állapottáblájával (F255): 16 sorból 9 a brief egy lépésére (OLVASOTERV), 7 egy új döntésre is mutat; elvetett javaslat nincs.
+- A brief 3. szakasza 9 lépésre bomlik (a régi számozás megfelelése a szakasz elején); új: a hasznosság mércéje, a hatodik út, a kalauz kérdése az „igét olvas” útban, a Jónás 1 két állapota a mockupon, a „vers nézet” / „kibontott rész” szóhasználat.
+- Öt döntés a döntési lista 2.2 szakaszában és a `dontesek/uj/f268-utak-kinalat-e121e8.md` fájlban (DT-F268f–j); a betűk a DT-F268a–e (DT1073–DT1077) után folytatódnak.
+- *Technikai döntés (DT920):* a 2–3. lépés ugyanazon az ágon, második commitként megy, egy PR-ban: a terv átírása és az első tartalma együtt nézhető.
