@@ -263,6 +263,21 @@ def main():
     del vegyes[P.L_E1]
     f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, vf([('M', 'naplok/x.md')]))
     ellenoriz(f_ == {P.L_E1}, 'csak a jegyzés nélküli lépés fut, ha a változás egyiket sem érinti')
+    # az ág alapja a viszonyítási pont, ha nincs zöld jegyzés
+    f_, ok = P.lepesek_futtatasa({}, 'f' * 40, vf([('M', 'naplok/x.md')]), alap='e' * 40)
+    ellenoriz(f_ == set(), 'zöld jegyzés nélkül, alap megadva, csak naplok/*.md változott: egyetlen lépés sem fut')
+    f_, ok = P.lepesek_futtatasa({}, 'f' * 40, vf([('M', 'naplok/x.md'), ('M', 'ismeretlen.dat')]), alap='e' * 40)
+    ellenoriz(f_ == mind, 'zöld jegyzés nélkül, alap megadva, ismeretlen fájl: minden lépés fut')
+    f_, _ = P.lepesek_futtatasa({}, 'f' * 40, vf(None), alap='e' * 40)
+    ellenoriz(f_ == mind, 'zöld jegyzés nélkül, alap megadva, olvashatatlan diff: minden lépés fut')
+    f_, _ = P.lepesek_futtatasa({}, 'f' * 40, vf([('M', 'naplok/x.md')]), alap=None)
+    ellenoriz(f_ == mind, 'zöld jegyzés nélkül, alap None: minden lépés fut (a régi viselkedés)')
+    f_, _ = P.lepesek_futtatasa({}, 'f' * 40, vf(None), alap='f' * 40)
+    ellenoriz(f_ == set(), 'zöld jegyzés nélkül, alap == fej: semmi sem fut')
+    f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, vf([('M', 'naplok/x.md')]), alap='e' * 40)
+    ellenoriz(f_ == set(), 'vegyes: a jegyzett lépés a jegyzéstől, a többi az alaptól mér; egyik sem érintett')
+    f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, lambda h, f: [('M', 'naplok/x.md')] if h == 'e' * 40 else [('M', 'F1_X_BRIEF.md')], alap='e' * 40)
+    ellenoriz(f_ == {P.L_E18}, 'vegyes: a jegyzés nélküli E1 az alaptól (nem érintett), a jegyzettek a jegyzéstől mérnek (E18)')
 
     # 10d. a zöld jegyzés: kör-oda-vissza, hibás/más verziójú fájl érvénytelen
     import tempfile
