@@ -21,7 +21,7 @@
 - Az olvasó maradék lassúságának javítása (első megnyitás 1–3 s, 23 lassú lekérdezés; F235 2. rész, N230–N233): csak a mérés fut (2026-11-30), a javítás az újraépítésben. Fizetős fordítás: a görög rövid jelentések a te döntésedig nem (lent).
 
 ## Így dolgozunk
-- Egyszerre legfeljebb 2 szál; egy szál = egy ág + egy PR, a session cserélhető (300 ezer token kontextusnál csere átadó jegyzettel, a te szavad, 2026-11-30: „Igen, mindenkinél”; cikkírásnál a lépéshatáron, a prózát egy modell egy menetben írja; minden döntés indoklással azonnal fájlba).
+- Egyszerre legfeljebb 2 szál; egy szál = egy ág + egy PR, a session cserélhető (300 ezer token kontextusnál csere átadó jegyzettel, a te szavad, 2026-11-30: „Igen, mindenkinél”; ha már csak a lezárás van hátra, a session maga fejezi be, legfeljebb 400 ezerig, a te szavad, 2026-12-06: „Igen, 400-ig”; cikkírásnál a lépéshatáron, a prózát egy modell egy menetben írja; minden döntés indoklással azonnal fájlba).
 - A hibának három kimenete van: javítva / elvetve egy sor indokkal / rád vár; hamis tartalmat mutató hiba nem vethető el.
 - Csak olvasó-kód: gyors sáv. Adat, generátor, próza: nehéz kör, független ellenőrrel (DT919).
 - Új szabály helyett gépi kapu; az elvárt kimenetet ember írja vagy hagyja jóvá. Egy lépés = egy kis PR, és kész lépés rögtön a main-be megy; a menet közben talált hiba a futó PR-ban javul, ha ugyanazt a területet (fájlt, modult) érinti és nem kér tőled döntést; külön tétel csak a más területet érintő vagy döntést kérő hiba (`MUNKAMENET.md` „Talált hiba”; a te szavad, 2026-12-04: „Igen, rögzítsd”).
