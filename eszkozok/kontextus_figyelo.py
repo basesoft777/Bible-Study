@@ -11,6 +11,10 @@ mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átl�
 minden további 50 ezer; minden sessionben, az integrátorban is (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”)), egyszer figyelmeztet: a figyelmeztetés `additionalContext`-ként a modellhez jut. Küszöb alatt
 és ismételt lépésnél nem ír semmit.
 
+A cserehatár környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 300000). Hibás vagy nem
+pozitív érték esetén az alap marad. A változót a hookot futtató folyamat környezete adja (pl. a gép felhasználói
+`~/.claude/settings.json` `env` mezője); az értéket sessionfajtánként a szerkesztő mondja meg (DT-F241ir).
+
 A szkript soha nem állítja meg a munkát: hiba esetén csendben kilép 0-val. A nyers átiratot nem írja ki.
 Állapot: a küszöb, amelynél már szólt, sessionönként a rendszer ideiglenes mappájában.
 
@@ -25,7 +29,8 @@ import tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-CSERE_KUSZOB = 300000
+CSERE_KUSZOB = 300000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
+KUSZOB_VALTOZO = 'PARDES_CSERE_KUSZOB'
 LEPES = 50000
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
 
@@ -58,16 +63,27 @@ def utolso_kontextus(atirat):
     return None
 
 
+def csere_kuszob():
+    """A cserehatár tokenben: a PARDES_CSERE_KUSZOB, ha pozitív egész; különben az alap (300000)."""
+    nyers = os.environ.get(KUSZOB_VALTOZO, '').strip()
+    try:
+        ertek = int(nyers)
+    except ValueError:
+        return CSERE_KUSZOB
+    return ertek if ertek > 0 else CSERE_KUSZOB
+
+
 def kuszob_szint(tokenek):
     """0 = küszöb alatt; különben a legutóbb átlépett küszöb."""
-    if tokenek < CSERE_KUSZOB:
+    hatar = csere_kuszob()
+    if tokenek < hatar:
         return 0
-    return CSERE_KUSZOB + ((tokenek - CSERE_KUSZOB) // LEPES) * LEPES
+    return hatar + ((tokenek - hatar) // LEPES) * LEPES
 
 
 def uzenet(tokenek, szint):
     ezer = tokenek // 1000
-    csere = CSERE_KUSZOB
+    csere = csere_kuszob()
     return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres cserehatár fölött. '
             'A mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd a cserét az '
             'indító sessionnek vagy a szerkesztőnek. Minden további lépés a teljes kontextust újraolvassa.'
