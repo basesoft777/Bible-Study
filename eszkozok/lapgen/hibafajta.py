@@ -1,0 +1,494 @@
+"""lapgen.hibafajta — hibafajta-kapuk a kész lap mondatain (F266; DT1053, DT-F241rv (3)).
+
+A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
+(`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
+(ahol a fajta másképp nincs megadva). Hét fajta van:
+
+1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
+   adatcelláin a cella mondatai).
+2. `NEVELO_SZAM` — rossz határozott névelő szám vagy könyvrövidítés előtt („a 1Móz” helyett „az 1Móz”).
+3. `NAGYBETU_NEVELO` — nagybetűs névelő (`A`, `Az`) mondat közben.
+4. `STRONG_SZO` — Strong-szám a szó helyett („a H0006 szót”; a „szó” oszlop Strong-számokkal).
+5. `ISMETLES` — közvetlen szóismétlés, és ugyanaz a (legalább 6 szavas) mondat kétszer egy szakaszban.
+6. `SZAM_EGYEZTETES` — egy- és nullaelemes számos mondat többes számú fordulattal („száma 1”, „közülük 0”).
+7. `ALLITAS_SZAM` — az adatról állító mondat („minden”, „csak”, …) a szám igazolása nélkül.
+
+**Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
+
+Vakfolt (a 7. fajtán): ha az állítás mögött van szám, de az osztálya `'tobb'`, a kapu nem találatot ad: a számnak az
+állításhoz való viszonyát (hogy a „mind” valóban a megadott számra igaz-e) nem tudja ellenőrizni.
+
+A nyom (`KeszSor.nyom`: `(kezdet, vég, hivas, jel)` tartományok) opcionális: a hiányzó nyomot (`getattr`) üresnek
+vesszük; a `Talalat.kulcs` ilyenkor `'-'`. A `sorok_md` nyers md-szövegből minden sort teljes egészében `SABLON`
+fajtájúvá tesz (fajta-térkép nélküli lap): ilyenkor az idézet-kivétel nem érvényesül.
+
+A `Talalat.sor` 1-től, az `oszlop` is 1-től számolt karakterhely a sorban (a jelöléssel együtt).
+"""
+import re
+import sys
+from collections import namedtuple
+from pathlib import Path
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+from lapgen import munkaszo
+from lapgen.ismetles import jeloles_nelkul
+from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, KeszSor
+from lapgen.munkaszo import _CELLAHATAR_RX, _ELVALASZTO_RX, _MONDATVEG_RX, _SZAMKEZDET_RX, _SZO_RX, mondat_reszek
+from lapgen.szoveg import Fajta, _nevelo
+
+Talalat = namedtuple('Talalat', 'fajta sor oszlop reszlet kulcs')
+
+FAJTAK = (
+    ('SZAMKEZDET', 'számjeggyel kezdődő mondat'),
+    ('NEVELO_SZAM', 'rossz névelő szám vagy könyvrövidítés előtt'),
+    ('NAGYBETU_NEVELO', 'nagybetűs névelő mondat közben'),
+    ('STRONG_SZO', 'Strong-szám a szó helyett'),
+    ('ISMETLES', 'szóismétlés vagy ugyanaz a mondat kétszer egy szakaszban'),
+    ('SZAM_EGYEZTETES', 'egy- vagy nullaelemes szám többes számú fordulattal'),
+    ('ALLITAS_SZAM', 'az adatról állító mondat a szám igazolása nélkül'),
+)
+
+_KONYV_TSV = Path(__file__).resolve().parents[2] / 'konkordancia' / 'Konyv_normalizalo_tabla.tsv'
+_NYITO = '„"»«(*_[‹'
+
+
+def _konyvrovidetesek():
+    """A magyar könyvrövidítések (a normalizáló tábla 2. oszlopa), hosszabbal előre."""
+    ki = set()
+    try:
+        for i, sor in enumerate(_KONYV_TSV.read_text(encoding='utf-8').split('\n')):
+            oszlopok = sor.split('\t')
+            if i and len(oszlopok) > 1 and oszlopok[1].strip():
+                ki.add(oszlopok[1].strip())
+    except OSError:
+        pass
+    return sorted(ki, key=lambda s: (-len(s), s))
+
+
+_ROVIDITESEK = _konyvrovidetesek()
+_NEVES_ROVIDITESEK = [r for r in _ROVIDITESEK if not r[0].isdigit()]
+_ROV_ALT = '|'.join(re.escape(r) for r in _ROVIDITESEK) or r'(?!)'
+_NEVES_ALT = '|'.join(re.escape(r) for r in _NEVES_ROVIDITESEK) or r'(?!)'
+_IGEHELY_ELOTT_RX = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % _ROV_ALT)
+
+
+# --- a sor és a nyom --------------------------------------------------------------------------------------------------
+class _Sor:
+    """Egy lapsor a mérésekhez: a tiszta (jelölés nélküli) szöveg, a SABLON- és a látható-maszk, a tábla szerepe."""
+    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'szerep', 'fej', 'nyom')
+
+    def __init__(self, n, sor):
+        self.n, self.sor = n, sor
+        self.tiszta = jeloles_nelkul(sor.szoveg)
+        self.sablon = munkaszo._maszk(sor, (Fajta.SABLON,))
+        self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
+        self.szerep, self.fej = None, None
+        self.nyom = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _sablon_hivas(e))
+
+    def kulcs(self, o):
+        """A hely fedő legbelső `sablon` fajtájú nyomtartomány kulcsa, nyom nélkül `-`."""
+        e = self.belso(o)
+        return e[2].kulcs if e else '-'
+
+    def belso(self, o):
+        jeloltek = [e for e in self.nyom if e[0] <= o < e[1]]
+        return min(jeloltek, key=lambda e: e[1] - e[0]) if jeloltek else None
+
+    def sablon_van(self, o):
+        return 0 <= o < len(self.sablon) and not self.sablon[o].isspace()
+
+    def kornyezet(self, o, elo=30, utana=60):
+        return ' '.join(self.tiszta[max(0, o - elo):o + utana].split())[:100]
+
+
+def _sablon_hivas(e):
+    try:
+        return getattr(e[2], 'fajta', None) == 'sablon'
+    except (IndexError, TypeError):
+        return False
+
+
+def _sorok(lap):
+    ki, tabla, fejsor, fejlec = [], False, None, False
+    for n, sor in enumerate(lap, start=1):
+        cs = _Sor(n, sor)
+        if sor.szoveg.lstrip().startswith('|'):
+            if not tabla:
+                cs.szerep, tabla, fejsor, fejlec = 'fej', True, cs, True
+            elif fejlec and _ELVALASZTO_RX.match(sor.szoveg):
+                cs.szerep, fejlec = 'elv', False
+            else:
+                cs.szerep, fejlec = 'adat', False
+            cs.fej = fejsor
+        else:
+            tabla = False
+        ki.append(cs)
+    return ki
+
+
+def _cellak(cs):
+    """[(oszlop, kezdet, vég)]: a sor cellái (a szélső `|` közötti szakaszok, a határoló nélkül)."""
+    hatarok = [m.start() for m in _CELLAHATAR_RX.finditer(cs.sor.szoveg)]
+    return [(i, a + 1, b) for i, (a, b) in enumerate(zip(hatarok, hatarok[1:]))]
+
+
+def _mondatok(cs, tablat_is=False):
+    """[(kezdet, vég)]: a sor mondatai (a szélső szóközök nélkül). Táblasorból csak az adatsor celláié, ha kérik."""
+    if cs.szerep in ('fej', 'elv') or (cs.szerep == 'adat' and not tablat_is):
+        return []
+    teruletek = [(a, b) for _o, a, b in _cellak(cs)] if cs.szerep == 'adat' else [(0, len(cs.tiszta))]
+    ki = []
+    for a, b in teruletek:
+        for k, v in mondat_reszek(cs.tiszta[a:b], _MONDATVEG_RX):
+            reszek = cs.tiszta[a + k:a + v]
+            bal = len(reszek) - len(reszek.lstrip())
+            jobb = len(reszek.rstrip())
+            if jobb > bal:
+                ki.append((a + k + bal, a + k + jobb))
+    return ki
+
+
+# --- 1. SZAMKEZDET ----------------------------------------------------------------------------------------------------
+def _szamkezdet(cs):
+    ki = []
+    if cs.szerep is None:
+        kurzor = 0
+        for _n, szoveg in munkaszo.szamkezdet_talalatok([cs.sor]):
+            hely = -1
+            for m in re.finditer(r'\d', cs.tiszta[kurzor:]):
+                p = kurzor + m.start()
+                if (p == 0 or not cs.tiszta[p - 1].isdigit()) and ' '.join(cs.tiszta[p:].split()).startswith(szoveg):
+                    hely = p
+                    break
+            if hely >= 0:
+                ki.append((hely, cs.kornyezet(hely, 0, 80)))
+                kurzor = hely + 1
+        return ki
+    if cs.szerep != 'adat':
+        return ki
+    for _o, a, b in _cellak(cs):
+        reszek = mondat_reszek(cs.tiszta[a:b], _MONDATVEG_RX)
+        ures = [not cs.tiszta[a + k:a + v].strip() for k, v in reszek]
+        for i, (k, v) in enumerate(reszek):
+            resz = cs.tiszta[a + k:a + v].strip()
+            if not resz:
+                continue
+            kesobb = any(not u for u in ures[i + 1:])
+            mondatszeru = (resz[-1] in '.!?' and len(_SZO_RX.findall(resz)) >= 3) or kesobb
+            if not mondatszeru:
+                continue
+            m = _SZAMKEZDET_RX.match(cs.tiszta[:a + v], a + k)
+            if m and cs.sablon_van(m.start(1)):
+                ki.append((m.start(1), cs.kornyezet(m.start(1), 0, 80)))
+    return ki
+
+
+# --- 2. NEVELO_SZAM ---------------------------------------------------------------------------------------------------
+_NEVELO_RX = re.compile(r'(?<![^\W_])([Aa]z?)[ \t]+(?=\S)')
+_CSOPORTOS_SZAM_RX = re.compile(r'\d{1,3}(?:[  ]\d{3})+(?!\d)')
+_KONYV_UTAN_RX = re.compile(r'(?P<k>%s)\.?[ \t]+\d' % _NEVES_ALT)
+
+
+def _nevelo_szam(cs):
+    ki = []
+    for m in _NEVELO_RX.finditer(cs.tiszta):
+        if not cs.sablon_van(m.start(1)):
+            continue
+        utana = cs.tiszta[m.end():].lstrip(_NEVELO_NYITO)
+        varhato = None
+        if utana[:1].isdigit():
+            g = _CSOPORTOS_SZAM_RX.match(utana)
+            varhato = _nevelo(re.sub(r'\D', '', g.group(0)) if g else utana)
+        elif utana[:1].isupper():
+            k = _KONYV_UTAN_RX.match(utana)
+            if k:
+                varhato = _nevelo(k.group('k'))
+        if varhato and m.group(1).lower() != varhato:
+            ki.append((m.start(1), '„%s” helyett „%s”: %s' % (
+                m.group(1), varhato, cs.kornyezet(m.start(1), 10, 40))[:100]))
+    return ki
+
+
+_NEVELO_NYITO = _NYITO
+
+
+# --- 3. NAGYBETU_NEVELO -----------------------------------------------------------------------------------------------
+_NAGY_NEVELO_RX = re.compile(r'(?<![^\W_])(Az?)(?![^\W_])')
+
+
+def _nagybetu_nevelo(cs):
+    ki = []
+    for m in _NAGY_NEVELO_RX.finditer(cs.tiszta):
+        if not cs.sablon_van(m.start(1)):
+            continue
+        kozvetlen = cs.tiszta[m.end():m.end() + 1]
+        if kozvetlen in (')', '.', ':'):
+            continue
+        if m.group(1) == 'A' and cs.tiszta[m.end():].lstrip(' \t')[:1].isdigit():
+            continue
+        kezdet, elozo = _elozo_karakter(cs, m.start())
+        if kezdet:
+            continue
+        if elozo and (elozo.isalnum() or elozo in ',;)”'):
+            ki.append((m.start(1), cs.kornyezet(m.start(1), 30, 50)))
+    return ki
+
+
+_NEM_LATHATO = (JELOLES, MEGJEGYZES, Fajta.HORGONY)
+_BETUJEL_RX = re.compile(r'\(\w{1,3}\)')
+_BETUJEL_SOR_RX = re.compile(r'^\s*(?:[-*]\s+)?\(\w{1,3}\)\s*$')
+
+
+def _elozo_karakter(cs, hely):
+    """(mondatkezdet, az előző jelentő karakter): az `A`/`Az` (a `hely`-en) mondatkezdet-e: (1) mondatzáró írásjel + záró idézőjel előzi; (2) a visszafelé
+    keresésben a JELOLES, MEGJEGYZES, HORGONY karakterek kimaradnak, és sor- vagy cellaelejére jutunk (a cellahatár `|`
+    maga JELOLES), vagy a kihagyott jelölés betűjel (`(a)`); fajta-térkép nélkül a sor eleji betűjel is az."""
+    szoveg = cs.sor.szoveg
+    if _BETUJEL_SOR_RX.match(szoveg[:hely]):
+        return True, ''
+    fajta = {}
+    for k, v, f in cs.sor.tartomanyok:
+        if f in _NEM_LATHATO:
+            for i in range(k, min(v, len(szoveg))):
+                fajta[i] = f
+    i, kihagyott = hely - 1, []
+    while i >= 0 and (szoveg[i] in ' \t' or i in fajta):
+        kihagyott.append(szoveg[i])
+        i -= 1
+    if i < 0:
+        return True, ''
+    if _BETUJEL_RX.search(''.join(reversed(kihagyott))) and any(j in fajta for j in range(i + 1, hely)):
+        return True, ''
+    if szoveg[i] == '|' and i in fajta:
+        return True, ''
+    return (szoveg[i] in '”’"»' and i > 0 and szoveg[i - 1] in '.!?…'), szoveg[i]
+
+
+# --- 4. STRONG_SZO ----------------------------------------------------------------------------------------------------
+_STRONG_RX = re.compile(r'(?<!\w)[HG]\d{1,5}[a-z]?(?!\w)')
+_STRONGOK_CELLA_RX = re.compile(r'[HG]\d{1,5}[a-z]?(?:[\s,;/+&–-]+[HG]\d{1,5}[a-z]?)*')
+_NEVELO_ELOTT_RX = re.compile(r'(?<![^\W_])[Aa]z?[ \t]+$')
+_SZO_UTAN_RX = re.compile(r'\s+sz[óa]\w*')
+
+
+def _strong_szo(cs):
+    ki = {}
+    for m in _STRONG_RX.finditer(cs.lathato):
+        if _NEVELO_ELOTT_RX.search(cs.lathato[:m.start()]):
+            ki[m.start()] = 'névelő előzi'
+        elif _SZO_UTAN_RX.match(cs.lathato[m.end():]):
+            ki[m.start()] = 'szó követi'
+    if cs.szerep == 'adat' and cs.fej is not None:
+        fejek = [cs.fej.tiszta[a:b].lower() for _o, a, b in _cellak(cs.fej)]
+        for o, a, b in _cellak(cs):
+            if o >= len(fejek) or 'szó' not in fejek[o] or 'strong' in fejek[o]:
+                continue
+            tartalom = cs.tiszta[a:b].strip()
+            if tartalom and _STRONGOK_CELLA_RX.fullmatch(tartalom):
+                p = a + cs.tiszta[a:b].index(tartalom[0])
+                if not cs.lathato[p].isspace():
+                    ki.setdefault(p, 'a „szó” oszlopban Strong-szám')
+    return [(p, '%s: %s' % (ok, cs.kornyezet(p, 25, 55))[:100]) for p, ok in sorted(ki.items())]
+
+
+# --- 5. ISMETLES ------------------------------------------------------------------------------------------------------
+def _szoismetles(cs):
+    ki = []
+    szavak = list(_SZO_RX.finditer(cs.tiszta))
+    for a, b in zip(szavak, szavak[1:]):
+        if a.group(0).lower() != b.group(0).lower() or sum(c.isalpha() for c in a.group(0)) < 2:
+            continue
+        koz = cs.sor.szoveg[a.end():b.start()]
+        if not koz or koz.strip():
+            continue
+        if cs.sablon_van(a.start()) or cs.sablon_van(b.start()):
+            ki.append((a.start(), 'szó kétszer: %s' % cs.kornyezet(a.start(), 20, 50)))
+    return ki
+
+
+def _mondat_ismetlesek(sorok):
+    """[(sor, oszlop, reszlet)]: az ugyanabban a szakaszban (két `## ` között) legalább kétszer álló, legalább 6 szavas
+    mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal."""
+    ki, szakasz = [], {}
+
+    def lezar():
+        for kulcs, helyek in szakasz.items():
+            if len(helyek) >= 2:
+                (n, o, mondat) = helyek[0]
+                elo = 'sorok: %s — ' % ', '.join(str(h[0]) for h in helyek[:6])
+                ki.append((n, o, (elo + mondat)[:100]))
+        szakasz.clear()
+
+    for cs in sorok:
+        szoveg = cs.sor.szoveg
+        if szoveg.startswith('## '):
+            lezar()
+            continue
+        if cs.szerep is not None or szoveg.lstrip().startswith('#'):
+            continue
+        for k, v in _mondatok(cs):
+            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.tiszta[k:v]))
+            if len(szavak) >= 6 and cs.sablon[k:v].strip():
+                szakasz.setdefault(szavak, []).append((cs.n, k, ' '.join(cs.tiszta[k:v].split())))
+    lezar()
+    return ki
+
+
+# --- 6. SZAM_EGYEZTETES -----------------------------------------------------------------------------------------------
+def _szam_rx(szam):
+    return re.compile(r'(?<![\w.,:–/\-])%s(?![\w%%/–\-]|[.,:]\d|\.\s+[a-záéíóöőúüű])' % szam)
+
+
+_NULLA_RX, _EGY_RX = _szam_rx('0'), _szam_rx('1')
+_KVANTOR_RX = re.compile(r'(?<![^\W_])(?:mind|mindkét\w*|mindegyik\w*|közülük|valamennyi\w*|összes\w*)(?![^\W_])',
+                         re.I)
+_KVANTOR_SABLON_RX = re.compile(
+    r'(?<![^\W_])(?:mind|mindkét\w*|mindegyik\w*|közülük|közül|valamennyi\w*|összes\w*|további|száma)(?![^\W_])', re.I)
+_SZAMA_ELOTT_RX = re.compile(r'száma\s+$')
+_TOVABBI_ELOTT_RX = re.compile(r'további\s+$')
+_KOZUL_UTAN_RX = re.compile(r'\s+\w+\s+közül(?![^\W_])')
+
+
+def _szam_tokenek(cs, k, v, rx):
+    ki = []
+    for m in rx.finditer(cs.tiszta[:v], k):
+        if _IGEHELY_ELOTT_RX.search(cs.tiszta[k:m.start()]) or not cs.sablon_van(m.start()):
+            continue
+        ki.append(m.start())
+    return ki
+
+
+def _szam_egyeztetes(cs, sablonok):
+    """[(hely, reszlet, mondat-kezdet)]: legfeljebb egy találat mondatonként."""
+    ki = []
+    if cs.szerep is not None:
+        return ki
+    for k, v in _mondatok(cs):
+        nullak = _szam_tokenek(cs, k, v, _NULLA_RX)
+        if nullak:
+            ki.append((nullak[0], 'nulla: ' + cs.kornyezet(nullak[0], 25, 55), k))
+            continue
+        egyek = _szam_tokenek(cs, k, v, _EGY_RX)
+        if not egyek:
+            continue
+        mondat = cs.tiszta[k:v]
+        kvantor = _KVANTOR_RX.search(mondat)
+        hely = None
+        for p in egyek:
+            if (_SZAMA_ELOTT_RX.search(cs.tiszta[k:p]) or _TOVABBI_ELOTT_RX.search(cs.tiszta[k:p])
+                    or _KOZUL_UTAN_RX.match(cs.tiszta[p + 1:v])):
+                hely = p
+                break
+        if hely is None and kvantor:
+            hely = egyek[0]
+        if hely is not None:
+            ki.append((hely, 'egy: ' + cs.kornyezet(hely, 25, 55), k))
+    return ki
+
+
+def _szam_nyommal(cs, sablonok, regex_helyek):
+    ki = []
+    if cs.szerep is not None or not sablonok:
+        return ki
+    for e in cs.nyom:
+        kez, veg, hivas = e[0], e[1], e[2]
+        if any(kez <= p < veg for p in regex_helyek):
+            continue
+        mondat = sablonok.get(hivas.kulcs)
+        mondat = getattr(mondat, 'mondat', mondat)
+        if not isinstance(mondat, str) or not _KVANTOR_SABLON_RX.search(mondat):
+            continue
+        for nev, tipus, _kiirt, osztaly in hivas.ertekek:
+            if tipus in ('szam', 'lista') and osztaly in ('0', '1'):
+                ki.append((kez, '%s [%s=%s]' % (cs.kornyezet(kez, 0, 70), nev, osztaly)))
+                break
+    return ki
+
+
+# --- 7. ALLITAS_SZAM --------------------------------------------------------------------------------------------------
+_ALLITO_RX = re.compile(
+    r'(?<![^\W_])(?:minden\w*|mind|mindegyik\w*|mindkét\w*|valamennyi\w*|összes\w*|csak|kizárólag\w*|egyik\w* sem|'
+    r'sehol|soha|egyetlen\w*|egyedül)(?![^\W_])', re.I)
+_SZAMTIPUSOK = ('szam', 'tizedes', 'lista')
+
+
+def _allitas_szam(cs):
+    ki = []
+    if cs.szerep in ('fej', 'elv'):
+        return ki
+    for k, v in _mondatok(cs, tablat_is=True):
+        talalt = None
+        for m in _ALLITO_RX.finditer(cs.sablon[:v], k):
+            talalt = m
+            break
+        if talalt is None:
+            continue
+        o, szo = talalt.start(), ' '.join(talalt.group(0).split())
+        hivas = cs.belso(o)
+        if hivas is not None:
+            ertekek = [x for x in hivas[2].ertekek if x[1] in _SZAMTIPUSOK]
+            if not ertekek:
+                eset = 'nincs szám'
+            elif any(x[3] == '0' for x in ertekek):
+                eset = 'osztály 0'
+            else:
+                continue                     # '1': a SZAM_EGYEZTETES; 'tobb': a kapu vakfoltja
+        elif re.search(r'\d', cs.tiszta[k:v]):
+            continue
+        else:
+            eset = 'nincs szám'
+        ki.append((o, '%s [%s: %s]' % (cs.kornyezet(o, 25, 45)[:68], szo, eset)))
+    return ki
+
+
+# --- a kapu -----------------------------------------------------------------------------------------------------------
+def talalatok(sorok, sablonok=None):
+    """[Talalat]: a hét fajta találatai a kész lap sorain, sor és oszlop szerint rendezve. A `sablonok` (opcionális)
+    `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához."""
+    cs_sorok = _sorok(sorok)
+    ki = []
+
+    def fel(fajta, cs, o, reszlet):
+        ki.append(Talalat(fajta, cs.n, o + 1, reszlet[:100], cs.kulcs(o)))
+
+    for cs in cs_sorok:
+        for o, r in _szamkezdet(cs):
+            fel('SZAMKEZDET', cs, o, r)
+        for o, r in _nevelo_szam(cs):
+            fel('NEVELO_SZAM', cs, o, r)
+        for o, r in _nagybetu_nevelo(cs):
+            fel('NAGYBETU_NEVELO', cs, o, r)
+        for o, r in _strong_szo(cs):
+            fel('STRONG_SZO', cs, o, r)
+        for o, r in _szoismetles(cs):
+            fel('ISMETLES', cs, o, r)
+        szam = _szam_egyeztetes(cs, sablonok)
+        for o, r, _k in szam:
+            fel('SZAM_EGYEZTETES', cs, o, r)
+        for o, r in _szam_nyommal(cs, sablonok, [x[0] for x in szam]):
+            fel('SZAM_EGYEZTETES', cs, o, r)
+        for o, r in _allitas_szam(cs):
+            fel('ALLITAS_SZAM', cs, o, r)
+    by_n = {cs.n: cs for cs in cs_sorok}
+    for n, o, r in _mondat_ismetlesek(cs_sorok):
+        fel('ISMETLES', by_n[n], o, r)
+    sorrend = {f[0]: i for i, f in enumerate(FAJTAK)}
+    return sorted(ki, key=lambda t: (t.sor, t.oszlop, sorrend[t.fajta]))
+
+
+def fajtankent(talalatok_):
+    """{fajta: darab}: minden fajtára (a 0 is)."""
+    ki = {f[0]: 0 for f in FAJTAK}
+    for t in talalatok_:
+        ki[t.fajta] += 1
+    return ki
+
+
+def sorok_md(szoveg):
+    """Nyers md-szövegből KeszSor-ok, minden sor teljes egészében SABLON (fajta-térkép nélküli lapra; az idézet-kivétel
+    ilyenkor nem érvényesül)."""
+    return [KeszSor(s, ((0, len(s), Fajta.SABLON),) if s else ()) for s in szoveg.split('\n')]
