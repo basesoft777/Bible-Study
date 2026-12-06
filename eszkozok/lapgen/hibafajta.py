@@ -90,10 +90,10 @@ class _Sor:
         """A hely fedő LEGBELSŐ nyomtartomány kulcsa, bármely fajtájú (`sablon`, `proza:…`, `idezet:…`): a szöveget adó
         forrás, nem a burkoló sablon. Egyenlő hosszú tartománynál a nem sablon (a burkolt forrás) az elsődleges; nyom
         nélkül `-`."""
-        e = self.belso(o)
+        e = self.legbelso(o)
         return e[2].kulcs if e else '-'
 
-    def belso(self, o):
+    def legbelso(self, o):
         jeloltek = sorted((e for e in self.nyom_mind if e[0] <= o < e[1]),
                           key=lambda e: (e[1] - e[0], _sablon_hivas(e)))
         return jeloltek[0] if jeloltek else None

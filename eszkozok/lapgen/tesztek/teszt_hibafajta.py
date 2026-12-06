@@ -350,13 +350,13 @@ class AllitasSzam(unittest.TestCase):
     def test_legbelso_szamos_hivas_dont(self):
         szoveg = 'A kapcsolatok közül minden szócsalád közös.'
         k = szoveg.index('minden')
-        belso = (k, k + 6, Hivas('ertek.nev', 'sablon', ()), None)
+        benti = (k, k + 6, Hivas('ertek.nev', 'sablon', ()), None)
         tart = ((0, len(szoveg), Fajta.SABLON),)
         kulso_tobb = (0, len(szoveg), Hivas('K8', 'sablon', (('n', 'lista(igehely)', '12', 'tobb'),)), None)
         kulso_nulla = (0, len(szoveg), Hivas('K8', 'sablon', (('n', 'lista(igehely)', '', '0'),)), None)
         kulso_semmi = (0, len(szoveg), Hivas('K8', 'sablon', ()), None)
         for kulso, vart in ((kulso_tobb, 0), (kulso_nulla, 1), (kulso_semmi, 1)):
-            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
             self.assertEqual(len(t), vart, kulso)
         self.assertEqual(t[0].kulcs, 'ertek.nev')
 
@@ -391,18 +391,18 @@ class ZajSzukites(unittest.TestCase):
         szoveg = 'A szótár jelöl. A motívum minden előfordulása a Pentateuchban áll.'
         k = szoveg.index('A motívum')
         tart = ((0, len(szoveg), Fajta.SABLON),)
-        belso = (k, len(szoveg), Hivas('s.allit', 'sablon', ()), None)
+        benti = (k, len(szoveg), Hivas('s.allit', 'sablon', ()), None)
         for osztaly in ('0', 'tobb', '1'):
             kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', (('n', 'szam', '3', osztaly),)), None)
-            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
             self.assertEqual(t, [], osztaly)
         # rossz: ugyanaz a hívás szám nélkül (a mondaton kívüli ősnek sincs száma): találat
         kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', ()), None)
-        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual([x.kulcs for x in t], ['s.allit'])
         # rossz: a mondaton belüli őst fedő nullás szám vádol
-        belso_os = (k, len(szoveg), Hivas('s.allit', 'sablon', (('n', 'szam', '0', '0'),)), None)
-        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (belso_os,))]) if x.fajta == 'ALLITAS_SZAM']
+        benti_os = (k, len(szoveg), Hivas('s.allit', 'sablon', (('n', 'szam', '0', '0'),)), None)
+        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (benti_os,))]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual(len(t), 1)
         self.assertIn('osztály 0', t[0].reszlet)
 
