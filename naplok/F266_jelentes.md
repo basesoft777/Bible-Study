@@ -255,3 +255,10 @@ A kapu kimenete: `/tmp/claude-1001/-home-biblialex-Bible-Study/3b9ed5ea-cbda-4e8
 - Független ellenőrzés a GK-javításon nem futott (a kör-korlát betelt); mércéje a szerkezeti tesztek, a bájtazonosság és a push előtti kapu. A brief határán túl érintett fájlok (`bemenet/kereszthiv.py` egy importsor, `tesztek/teszt_szerkezet.py` egy kivételsor, `ellenorzes/tesztek/test_szabalyok.py` három engedélysor) a brief `ir` listájára kerültek.
 - A brief fejléce: `allapot: fut`, `kovetkezo: Te: [elteres_kor 2/2] merge az integrátortól …`.
 
+
+## Kérdés az integrátornak (tartalmi, a brief ⛔ pontja: mi hiba)
+
+A kapuk határát három helyen a gazda húzta meg technikai döntéssel; mivel ez azt dönti el, mi számít hibának a lapon, jóváhagyást kér:
+1. A „minden”, „csak” és hasonló állítás számos paraméter nélkül az adatszakaszokban találat (a szám nem igazolja), a Jelmagyarázat és a Kolofon módszertani szövegében nem.
+2. Az ismétlés-kapu a szótári idézetet (B14 Thayer, B17 BDB, B18 BDB magyar; legalább 3 szó) nem méri; minden más idézet (pl. a licencnév) szövegnek számít, így a háromszor ismétlődő licencmondat és a kézi címkés sorok találatok.
+3. A pontra végződő sorszám („1. szócikk a 2 közül”) nem elemszám, a számegyeztetés nem méri.
