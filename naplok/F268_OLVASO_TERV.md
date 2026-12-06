@@ -413,7 +413,7 @@
 | 8 | motívum → előfordulások könyvenként | A | lexikonlap | 4.5 | — | átlépés a lexikonlapra (`lex.2`; DT1074) |
 | 10 | könyv → itt nyíló motívumok | A | nincs helye | (1.3) | — | kártya nincs; az adat a `vers.motivum` alap-előfordulás jeléből könyvenként számolható; a fejezetkalauz kérdésével (1.3) együtt a mockupon dőlhet el |
 | 12 | csak lexikai kapcsolat (★ lelet-lap) | A | lexikonlap | — | — | a projekt lelete a motívumlapon (`lex.6`, `lex.7`) |
-| 11. sz. | OpenBible-rangsor | A | olvasó | 1.5 | `vers.tsk` | a kereszthivatkozások szavazat szerinti sorrendje (a `tsk` tábla `votes` oszlopa; N-F268q) |
+| 11. sz. | OpenBible-rangsor | A | olvasó | 1.5 | `vers.tsk` | a kereszthivatkozások szavazat szerinti sorrendje (a `tsk` tábla `votes` oszlopa; N282) |
 | 2 | magyar szó → Strong-lista | B | olvasó | 5.3 | `szo.karoli_alakok` ★, `kereses.szo` | a fordított mutató |
 | — | igehely-ugrás | B | olvasó | 5.1 | — | navigáció; böngészőben is megoldható |
 | 4 | két Strong egy versben | C | olvasó | 5.6 | `kereses.strong` | új útkérdés (5.6) |
