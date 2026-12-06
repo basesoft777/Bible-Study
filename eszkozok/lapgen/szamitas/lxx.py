@@ -271,10 +271,12 @@ class _Szamito:
             eq = {e for t in tokenek for e in self.sece.megfelelo_strongok(t)}
             # a görög szó a token saját megfelelője (SECE-megfelelő vagy annak szócsaládja); a csak szócsaládon át
             # illeszkedő szó nem a tokené, ha a vers egy másik sorszavának közvetlen megfelelője (F270, HF32: a sém
-            # SECE-megfelelője a καλέω, ennek szócsaládja az ἐπικαλέω, amely a kárá közvetlen megfelelője)
-            mas_eq = {e for t in tarsak for e in self.sece.megfelelo_strongok(t)}
-            egyezo = [w for w in egyezo if w.strong in eq or (
-                any(self.sece.csalad(e, w.strong) for e in eq) and w.strong not in mas_eq)]
+            # SECE-megfelelője a καλέω, ennek szócsaládja az ἐπικαλέω, amely a kárá közvetlen megfelelője): a szabály
+            # a 4.7 családmondatával közös (`szotari_sece._Szamolo.csaladi_megfelelok`, F270 HF38)
+            jeloltek = [w.strong for w in egyezo]
+            csaladi = {g for t in tokenek
+                       for tagok in self.sece.csaladi_megfelelok(t, tarsak, jeloltek).values() for g in tagok}
+            egyezo = [w for w in egyezo if w.strong in eq or w.strong in csaladi]
         if egyezo:
             # N196 (b), szerkesztői döntés: a több lemmás társítás részenként szűr
             tars_lemmak = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas

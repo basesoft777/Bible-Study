@@ -103,6 +103,22 @@ class _Szamolo:
             return False
         return bool(ta & tb) or self.szarmazas.get(a.kod) == b.kod or self.szarmazas.get(b.kod) == a.kod
 
+    def csaladi_megfelelok(self, strong, tarsak, jeloltek):
+        """A `strong` szó szócsaládi kapcsolatai a `jeloltek` (a másik nyelv szavai, ill. egy vers görög szavai)
+        közt: {a szó megfelelője: [a megfelelő szócsaládjába tartozó jelöltek]}, a megfelelők szótári rendjében, a
+        tagok nélküli megfelelő nélkül. A csak szócsaládon át illeszkedő jelölt nem a szóé, ha a `tarsak` (a
+        motívum, ill. a vers többi, ugyanazon nyelvű szava) valamelyikének közvetlen megfelelője (F270, HF32/HF38: a
+        sém megfelelője a καλέω, ennek szócsaládja az ἐπικαλέω, amely a kárá közvetlen megfelelője). Egy szabály, egy
+        hely: a 4.6 versítélete (`lxx.vers_itelet`) és párja (`lxx._Szamito._van_par`) és a 4.7 családmondata
+        (`szamit`) is ezt hívja."""
+        mas = {e for t in tarsak if t != strong for e in self.megfelelo_strongok(t)}
+        ki = {}
+        for e in self.megfelelo_strongok(strong):
+            tagok = [g for g in jeloltek if self.csalad(e, g) and g not in mas]
+            if tagok:
+                ki[e] = tagok
+        return ki
+
     def helyek(self, strongok, ujszovetsegi):
         """A szavak helyei a megnevezett szövetségben, kánoni rendben, ismétlés nélkül."""
         ki = []
@@ -155,11 +171,11 @@ def szamit(f, nyelv_heber, sajat, szavak):
             van += 1
             continue
         if nyelv_heber:
-            csaladi = [e for e in megfelelok if any(sz.csalad(e, g) for g in masik)]
+            csaladi = sz.csaladi_megfelelok(strong, sajat, masik)
             if csaladi:
-                tagok = [g for g in masik if sz.csalad(csaladi[0], g)]
+                megfelelo, tagok = next(iter(csaladi.items()))
                 csaladok.append(HidCsalad(
-                    szo=f.szo(strong), megfelelo=sz.jelenteses(csaladi[0]),
+                    szo=f.szo(strong), megfelelo=sz.jelenteses(megfelelo),
                     tagok=tuple(sz.jelenteses(g) for g in tagok),
                     helyek=tuple(sz.helyek(tagok, True)[:konfig.HID_HELYEK])))
                 van += 1

@@ -78,5 +78,63 @@ class A1_TulajdonnevHomograf(unittest.TestCase):
         self.assertEqual(sor.tars, LX.tars_szo(self.f, sor.tars.strong)[0])
 
 
+def _szamolo(megfelelok, csaladok):
+    """Egy `_Szamolo` kézi megfelelő- és szócsalád-táblával: `megfelelok` {szó: [görög szavak]}, `csaladok` a
+    szócsaládba tartozó (a, b) párok (mindkét irányban)."""
+    sz = object.__new__(SE._Szamolo)
+    sz.megfelelo_strongok = lambda strong: megfelelok.get(strong, [])
+    sz.csalad = lambda a, b: (a, b) in csaladok or (b, a) in csaladok
+    return sz
+
+
+class A2_CsaladiMegfelelok(unittest.TestCase):
+    """HF38: a csak szócsaládon át illeszkedő görög szó nem a szóé, ha a többi szó közvetlen megfelelője."""
+    SEM, KARA, KALEO, EPIKALEO = Strong('H8034'), Strong('H7121'), Strong('G2564'), Strong('G1941')
+
+    def _sz(self):
+        return _szamolo({self.SEM: [self.KALEO], self.KARA: [self.EPIKALEO]}, {(self.KALEO, self.EPIKALEO)})
+
+    def test_ismert_rossz_a_kozvetlen_megfelelo_kiesik(self):
+        # a sém megfelelője a καλέω, ennek családja az ἐπικαλέω, ez viszont a kárá közvetlen megfelelője
+        sz = self._sz()
+        self.assertEqual(sz.csaladi_megfelelok(self.SEM, [self.SEM, self.KARA], [self.EPIKALEO]), {})
+
+    def test_ismert_jo_a_csalad_marad_masik_szo_kozvetlen_megfeleloje_nelkul(self):
+        sz = self._sz()
+        self.assertEqual(sz.csaladi_megfelelok(self.SEM, [self.SEM], [self.EPIKALEO]), {self.KALEO: [self.EPIKALEO]})
+
+    def test_a_masik_tag_marad_ha_csak_az_egyik_esik_ki(self):
+        harmadik = Strong('G9999')
+        sz = _szamolo({self.SEM: [self.KALEO], self.KARA: [self.EPIKALEO]},
+                      {(self.KALEO, self.EPIKALEO), (self.KALEO, harmadik)})
+        self.assertEqual(sz.csaladi_megfelelok(self.SEM, [self.SEM, self.KARA], [self.EPIKALEO, harmadik]),
+                         {self.KALEO: [harmadik]})
+
+    def test_a_megfelelok_koze_az_elso_amelynek_marad_tagja(self):
+        masik_e = Strong('G7777')
+        sz = _szamolo({self.SEM: [self.KALEO, masik_e], self.KARA: [self.EPIKALEO]},
+                      {(self.KALEO, self.EPIKALEO), (masik_e, Strong('G8888'))})
+        ki = sz.csaladi_megfelelok(self.SEM, [self.SEM, self.KARA], [self.EPIKALEO, Strong('G8888')])
+        self.assertEqual(list(ki), [masik_e])
+
+    def test_valodi_istentiszt_a_sem_nem_kap_csaladmondatot(self):
+        f = SZ.forrasok(bemenet.Bemenet(kozos.GYOKER), MotivumId('ISTENTISZT-001'))
+        szavak = sorted({st for s in f.sorok for st in s.strongok}, key=lambda st: st.kod)
+        heber = tuple(s for s in szavak if s.heber)
+        se = SE.szamit(f, True, heber, szavak)
+        self.assertEqual(se.csaladok, ())
+        self.assertEqual([[x.strong.kod for x in p.szavak] for p in se.pontosak], [['H7121']])
+        self.assertEqual(se.maradek, SE.Maradek.TOBBI)   # a sémnek nincs kapcsolata: a zárómondat igaz
+
+    def test_valodi_hamart_az_arar_csaladmondata_valtozatlan(self):
+        f = SZ.forrasok(bemenet.Bemenet(kozos.GYOKER), MotivumId('HAMART-001'))
+        szavak = sorted({st for s in f.sorok for st in s.strongok}, key=lambda st: st.kod)
+        heber = tuple(s for s in szavak if s.heber)
+        se = SE.szamit(f, True, heber, szavak)
+        self.assertEqual([cs.szo.strong.kod for cs in se.csaladok], ['H0779'])
+        self.assertEqual([t.szo.strong.kod for t in se.csaladok[0].tagok], ['G1944', 'G2671'])
+        self.assertEqual(se.csaladok[0].megfelelo.szo.strong.kod, 'G2672')
+
+
 if __name__ == '__main__':
     unittest.main()
