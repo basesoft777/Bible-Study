@@ -73,13 +73,14 @@ _IGEHELY_ELOTT_RX = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % _ROV_ALT)
 # --- a sor és a nyom --------------------------------------------------------------------------------------------------
 class _Sor:
     """Egy lapsor a mérésekhez: a tiszta (jelölés nélküli) szöveg, a SABLON- és a látható-maszk, a tábla szerepe."""
-    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'szerep', 'fej', 'nyom')
+    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom')
 
     def __init__(self, n, sor):
         self.n, self.sor = n, sor
         self.tiszta = jeloles_nelkul(sor.szoveg)
         self.sablon = munkaszo._maszk(sor, (Fajta.SABLON,))
         self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
+        self.idezet_nelkul = _idezet_kimaszkolva(sor, self.tiszta)
         self.szerep, self.fej = None, None
         self.nyom = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _sablon_hivas(e))
 
@@ -101,6 +102,16 @@ class _Sor:
 
     def kornyezet(self, o, elo=30, utana=60):
         return ' '.join(self.tiszta[max(0, o - elo):o + utana].split())[:100]
+
+
+def _idezet_kimaszkolva(sor, tiszta):
+    """A tiszta szöveg, amelyben a `Fajta.IDEZET` tartományai helyén szóköz áll (azonos hosszban)."""
+    ki = list(tiszta)
+    for kezdet, veg, fajta in sor.tartomanyok:
+        if fajta == Fajta.IDEZET:
+            for i in range(kezdet, min(veg, len(ki))):
+                ki[i] = ' '
+    return ''.join(ki)
 
 
 def _sablon_hivas(e):
@@ -316,7 +327,9 @@ _FELKOVER_CIM_RX = re.compile(r'^\s*\*\*[^*]+\*\*\s*:?\s*$')     # a csak félk�
 
 def _mondat_ismetlesek(sorok):
     """[(sor, oszlop, reszlet)]: az ugyanabban a szakaszban (két `## ` között) legalább kétszer álló, legalább 6 szavas
-    mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal."""
+    mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal. A mondat szavait csak a nem
+    idézet fajtájú karakterekből vesszük (a szótári idézet nem mérődik): a mondat csak akkor számít, ha az idézet
+    kimaszkolása után is legalább 6 szavas, és ugyanaz a maszkolt szósorozat ismétlődik."""
     ki, szakasz = [], {}
 
     def lezar():
@@ -335,7 +348,7 @@ def _mondat_ismetlesek(sorok):
         if cs.szerep is not None or szoveg.lstrip().startswith('#') or _FELKOVER_CIM_RX.match(szoveg):
             continue
         for k, v in _mondatok(cs):
-            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.tiszta[k:v]))
+            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.idezet_nelkul[k:v]))
             if len(szavak) >= 6 and cs.sablon[k:v].strip():
                 szakasz.setdefault(szavak, []).append((cs.n, k, ' '.join(cs.tiszta[k:v].split())))
     lezar()
