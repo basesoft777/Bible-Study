@@ -189,7 +189,7 @@ class Kornyezet:
 def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
     g = k.g
     thayer = szotar == SZOTAR_THAYER
-    glossza_fn = szotari_glossza.thayer_glossza if thayer else szotari_glossza.olvasoi_glossza
+    glossza_fn = szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza
     szocikkek, _elnyelt = fa
     fa_kulcsok = {sk for sz in szocikkek for sk, _j, _h, _a, _f in sz['szakaszok']}
     kint = [(v, kk) for v, kk in p.vers_pont if kk[1] not in (_FEJ, _TAGOLATLAN) and kk not in fa_kulcsok]
@@ -461,7 +461,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.olvasoi_glossza)(jel, cimke, hu)
+            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
             if not gl and not thayer:
                 gl = K.gondolatjel_utani_glossza(hu)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None

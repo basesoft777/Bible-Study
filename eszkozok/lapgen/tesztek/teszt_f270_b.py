@@ -60,5 +60,59 @@ class B2_ThayerIdezettJelentes(unittest.TestCase):
                          'nevet adni valakinek, elnevezni')
 
 
+class B3_BdbPeldaleiras(unittest.TestCase):
+    G = szotari_glossza
+
+    def test_h8415_2_a_mellekmondat_nelkul(self):
+        hu = '2 (mély) tenger, amely elborítja Tírust Ez 26:19 (|| הָרַבִּים הַמַּיִם), a teofániánál zúg Hab 3:10;'
+        self.assertEqual(self.G.olvasoi_glossza('2', '', hu), '(mély) tenger, amely elborítja Tírust')   # az alap nem változik
+        self.assertEqual(self.G.bdb_olvasoi_glossza('2', '', hu), '(mély) tenger')
+
+    def test_h8034_1_birtokos_peldalista_none(self):
+        hu = '1 folyóé 1Móz 2:11, 13, 14, állatoké 2:19; 2:20, városé 26:33 (mind J) és máshol; ׳שׁ היּוֺם Ez 24:2.'
+        self.assertEqual(self.G.olvasoi_glossza('1', '', hu), 'folyóé')
+        self.assertIsNone(self.G.bdb_olvasoi_glossza('1', '', hu))
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', '', '1 folyóé 1Móz 2:11 és máshol'), 'folyóé')   # egy tétel nem lista
+
+    def test_kotoszo_es_ertelmezo_valtozatlan(self):
+        for hu, var in (('b. mihelyt, amikor, 3:7; 5:20; 6:11', 'mihelyt, amikor'),
+                        ('onnan, ahol Józs 3:1', 'onnan, ahol'),
+                        ('kiemeli, ami következik Zsolt 1:1', 'kiemeli, ami következik'),
+                        ('6 imperfectummal) sőt, amikor JSir 3:8, még amikor Péld 22:6', 'imperfectummal) sőt, amikor JSir')):
+            self.assertEqual(self.G.bdb_olvasoi_glossza('', '', hu), self.G.olvasoi_glossza('', '', hu), hu)
+            self.assertEqual(self.G.bdb_olvasoi_glossza('', '', hu), var, hu)
+
+    def test_csak_az_igehely_okozta_vagas_es_elore_mutato_nevmas_nelkul(self):
+        # a vágás nem igehely (pontosvessző, zárójel): a glossza változatlan
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', '', '1 oszlop, amely a házat tartja; Zsolt 1:1'),
+                         'oszlop, amely a házat tartja')
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', '', '1 oszlop, amely a házat tartja (vö. Zsolt 1:1)'),
+                         'oszlop, amely a házat tartja')
+        # előremutató névmás a maradékban: a mellékmondat a jelentés része
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', '', '1 azok, akik Istent félik Zsolt 1:1'),
+                         'azok, akik Istent félik')
+        # csonkolt glossza és jóváhagyott címke változatlan
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', 'oszlop, amely a házat tartja', 'x'), 'oszlop, amely a házat tartja')
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', '', '1 oszlop, amely a házat tartja Zsolt 1:1'), 'oszlop')
+
+    def test_rol_maradek_none_mint_az_f269(self):
+        self.assertIsNone(self.G.bdb_olvasoi_glossza('2', '', '2 Istenről, aki megdorgálja a nemzeteket Zsolt 9:6'))
+
+    def test_valodi_gerinc_szakasz_glossza(self):
+        from lapgen import bemenet
+        from lapgen.bemenet import gerinc as GB
+        g = GB.gerinc(bemenet.Bemenet(kozos.GYOKER))
+        self.assertEqual(g.szakasz_glossza('H8415', '2').ertek, '(mély) tenger')
+        self.assertIsNone(g.szakasz_glossza('H8034', '1'))
+
+    def test_a_hivok_az_uj_fuggvenyt_hivjak(self):
+        import inspect
+        from lapgen.bemenet import kartya_lap, gerinc as GB
+        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap._olvasoi))
+        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(GB.Gerinc.szakasz_glossza))
+        blokkok = open(kozos.GYOKER + '/eszkozok/olvaso_szerver/blokkok.py', encoding='utf-8').read()
+        self.assertIn('szotari_glossza.bdb_olvasoi_glossza(', blokkok)
+
+
 if __name__ == '__main__':
     unittest.main()
