@@ -1,4 +1,4 @@
-# scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:67e21f55 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:37:27+01:00
+# scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:d0abaeec | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:46:37+01:00
 lista	kulcs	szakasz	megjegyzes
 a	e2.lelet.csak_osz	2	egyik lap sem hívta meg
 a	e2.lelet.csak_usz	2	egyik lap sem hívta meg

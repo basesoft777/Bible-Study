@@ -1,6 +1,6 @@
 # F266 Z18: a lapgenerátor mondatfajta-leltára
 
-*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:67e21f55 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:37:27+01:00*
+*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:d0abaeec | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:46:37+01:00*
 
 ## Összesítés
 
@@ -312,7 +312,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | kulcs | osztály | T/H/I | hibák | példa |
 |---|---|---|---|---|
 | `s4.p3.bevezeto.heber` | - | 1/1/1 | ALLITAS_SZAM:3 | A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological … |
-| `s4.p3.bevezeto.gorog` | - | 1/1/1 | - | A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a te… |
+| `s4.p3.bevezeto.gorog` | - | 1/1/1 | ISMETLES:3 | A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a te… |
 | `s4.p3.sor` | reszek=1 | 1/3/1 | - | **תְּהוֹם (tehóm)** — A szót a Theological Wordbook of the Old Testament tárgya… |
 | `s4.p3.sor` | reszek=tobb | 1/12/2 | - | **ἄβυσσος (abüsszosz)** — *mélység, feneketlen mélység* · *verem, csapdagödör, … |
 | `s4.p3.cim` | - | 2/37/12 | - | *mélység, feneketlen mélység* |
@@ -491,8 +491,8 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p2.olv.tagolatlan.sima` | - | 0/1/1 | - | - A szócikk egésze (nincs számozott jelentése) — bűnért való áldozat |
 | `s4.p2.olv.jel.felkover` | - | 1/16/6 | - | **1.** |
 | `s4.p2.olv.jel.szam` | - | 4/29/6 | - | 2\. |
-| `s4.p2.olv.sor.gondolatjel` | - | 0/13/32 | - | - **Qal** — gyászol, búsul |
-| `s4.p2.olv.sor.szokoz` | - | 5/52/10 | ISMETLES:2 | - **1.** mélység, a föld alatti vizeké |
+| `s4.p2.olv.sor.gondolatjel` | - | 0/13/32 | ISMETLES:3 | - **Qal** — gyászol, búsul |
+| `s4.p2.olv.sor.szokoz` | - | 5/52/10 | ISMETLES:5 | - **1.** mélység, a föld alatti vizeké |
 | `s4.p2.olv.sor.csak_alak` | n=1 | 0/0/1 | - | - Niph'al 1 — a szótár csak alakot közöl (1 hely) |
 | `s4.p2.olv.sor.csak_alak` | n=tobb | 0/2/3 | - | - Pi'el — a szótár csak alakot közöl (5 hely) |
 | `s4.p2.olv.sor.csak_alak.ures` | - | 0/0/1 | ALLITAS_SZAM:1 | - 2\. — a szótár csak alakot közöl |
