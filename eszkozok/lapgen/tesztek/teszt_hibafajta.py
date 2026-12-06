@@ -353,9 +353,32 @@ class LapSzerkezet(unittest.TestCase):
         k = szoveg.index('a 1Móz 2')
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),),
                   ((0, len(szoveg), kulcsos, None), (k, k + 8, kulcsos_belso, None),
-                   (0, len(szoveg), Hivas('X', 'proza', ()), None)))
+                   (0, 4, Hivas('X', 'proza', ()), None)))
         t = [x for x in hibafajta.talalatok([sor]) if x.fajta == 'NEVELO_SZAM']
         self.assertEqual([x.kulcs for x in t], ['K9', 'K10'])
+
+    def test_kulcs_a_legbelso_hivas_barmely_fajtaju(self):
+        # a szöveget a `proza:indoklas_kh` kézi mező adja egy `s6.indok` sablonban: a kulcs a forrás, nem a burkoló
+        szoveg = 'Az indok: a H4893 szót fordítja a vers.'
+        k = szoveg.index('a H4893')
+        burkolo = (0, len(szoveg), Hivas('s6.indok', 'sablon', ()), None)
+        forras = (k, len(szoveg) - 1, Hivas('proza:indoklas_kh', 'proza', ()), None)
+        sor = Sor(szoveg, ((0, k, Fajta.SABLON), (k, len(szoveg) - 1, Fajta.PROZA), (len(szoveg) - 1, len(szoveg), Fajta.SABLON)),
+                  (burkolo, forras))
+        t = [x for x in hibafajta.talalatok([sor]) if x.fajta == 'STRONG_SZO']
+        self.assertEqual([x.kulcs for x in t], ['proza:indoklas_kh'])
+        # a burkolón kívüli (a forrást nem fedő) hely kulcsa a burkoló sablon
+        szoveg2 = 'Az a H0006 szót mondja.'
+        sor2 = Sor(szoveg2, ((0, len(szoveg2), Fajta.SABLON),),
+                   ((0, len(szoveg2), Hivas('s6.indok', 'sablon', ()), None), (20, 22, Hivas('proza:x', 'proza', ()), None)))
+        t = [x for x in hibafajta.talalatok([sor2]) if x.fajta == 'STRONG_SZO']
+        self.assertEqual([x.kulcs for x in t], ['s6.indok'])
+        # az idézet kulcsa is: a más fajta ugyanígy a legbelsőt választja
+        szoveg3 = 'Sorszám: a 1Móz 1 szakasz.'
+        sor3 = Sor(szoveg3, ((0, len(szoveg3), Fajta.SABLON),),
+                   ((0, len(szoveg3), Hivas('K1', 'sablon', ()), None), (9, 18, Hivas('idezet:B16', 'idezet', ()), None)))
+        t = [x for x in hibafajta.talalatok([sor3]) if x.fajta == 'NEVELO_SZAM']
+        self.assertEqual([x.kulcs for x in t], ['idezet:B16'])
 
 
 if __name__ == '__main__':

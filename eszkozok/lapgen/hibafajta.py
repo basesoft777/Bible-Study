@@ -19,7 +19,8 @@ Vakfolt (a 7. fajtán): ha az állítás mögött van szám, de az osztálya `'t
 állításhoz való viszonyát (hogy a „mind” valóban a megadott számra igaz-e) nem tudja ellenőrizni.
 
 A nyom (`KeszSor.nyom`: `(kezdet, vég, hivas, jel)` tartományok) opcionális: a hiányzó nyomot (`getattr`) üresnek
-vesszük; a `Talalat.kulcs` ilyenkor `'-'`. A `sorok_md` nyers md-szövegből minden sort teljes egészében `SABLON`
+vesszük; a `Talalat.kulcs` ilyenkor `'-'`; nyommal a kulcs a találat helyét fedő legbelső hívásé,
+bármely fajtájú (a sablon, a `proza:…` és az `idezet:…` is): a javítás helye a szöveget adó forrás. A `sorok_md` nyers md-szövegből minden sort teljes egészében `SABLON`
 fajtájúvá tesz (fajta-térkép nélküli lap): ilyenkor az idézet-kivétel nem érvényesül.
 
 A `Talalat.sor` 1-től, az `oszlop` is 1-től számolt karakterhely a sorban (a jelöléssel együtt).
@@ -73,7 +74,7 @@ _IGEHELY_ELOTT_RX = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % _ROV_ALT)
 # --- a sor és a nyom --------------------------------------------------------------------------------------------------
 class _Sor:
     """Egy lapsor a mérésekhez: a tiszta (jelölés nélküli) szöveg, a SABLON- és a látható-maszk, a tábla szerepe."""
-    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom')
+    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom', 'nyom_mind')
 
     def __init__(self, n, sor):
         self.n, self.sor = n, sor
@@ -82,15 +83,19 @@ class _Sor:
         self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
         self.idezet_nelkul = _idezet_kimaszkolva(sor, self.tiszta)
         self.szerep, self.fej = None, None
-        self.nyom = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _sablon_hivas(e))
+        self.nyom_mind = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _van_kulcs(e))
+        self.nyom = tuple(e for e in self.nyom_mind if _sablon_hivas(e))
 
     def kulcs(self, o):
-        """A hely fedő legbelső `sablon` fajtájú nyomtartomány kulcsa, nyom nélkül `-`."""
+        """A hely fedő LEGBELSŐ nyomtartomány kulcsa, bármely fajtájú (`sablon`, `proza:…`, `idezet:…`): a szöveget adó
+        forrás, nem a burkoló sablon. Egyenlő hosszú tartománynál a nem sablon (a burkolt forrás) az elsődleges; nyom
+        nélkül `-`."""
         e = self.belso(o)
         return e[2].kulcs if e else '-'
 
     def belso(self, o):
-        jeloltek = self.hivasok(o)
+        jeloltek = sorted((e for e in self.nyom_mind if e[0] <= o < e[1]),
+                          key=lambda e: (e[1] - e[0], _sablon_hivas(e)))
         return jeloltek[0] if jeloltek else None
 
     def hivasok(self, o):
@@ -112,6 +117,13 @@ def _idezet_kimaszkolva(sor, tiszta):
             for i in range(kezdet, min(veg, len(ki))):
                 ki[i] = ' '
     return ''.join(ki)
+
+
+def _van_kulcs(e):
+    try:
+        return e[2].kulcs is not None
+    except (IndexError, TypeError, AttributeError):
+        return False
 
 
 def _sablon_hivas(e):

@@ -17,8 +17,8 @@ Fogalmak:
   * Mondatfajta = (sablonkulcs, a hívás `osztaly` mezője, pl. `n=1,m=tobb`, vagy `-`). Csak a lapon álló előfordulás
     számít (a nyomfájl `hely` sora, mindkét nézetben). A kézi próza (`proza:`) és az idézet (`idezet:`) külön, rövid
     összesítésben szerepel.
-  * Hibák: a `lapgen.hibafajta` találatai, amelyeknek a kulcsa a mondatfajta kulcsa, és a helyük a mondatfajta egy
-    előfordulásába esik.
+  * Hibák: a `lapgen.hibafajta` találatai, amelyek helye a mondatfajta egy előfordulásába esik (a legbelső sablonhívás
+    adja a mondatfajtát, akkor is, ha a találat kulcsa a benne álló `proza:…` / `idezet:…` forrás).
   * Három hiánylista (a lapon nem megjelenő, de várt mondatok): (a) a sablontábla kulcsai, amelyeket a három lap egyike
     sem hívott meg; (b) a meghívott, de egyik lapra sem került kulcsok (a horgony- vagy proveniencia-célúak külön);
     (c) a lapon álló szám- vagy listaparaméteres kulcsok, amelyeknek valamely paraméteréből a `0` / `1` / `tobb`
@@ -158,7 +158,9 @@ def felmer(adatok, sablon):
             for t in hibak.get(nezet, ()):
                 if t.kulcs == URES:
                     continue
-                jeloltek = [e for e in elofordulasok.get(t.sor, ()) if e[0] <= t.oszlop - 1 < e[1] and e[2].kulcs == t.kulcs]
+                # a találat kulcsa a helyet fedő legbelső hívás (lehet `proza:…` / `idezet:…` is): a mondatfajta a helyet
+                # fedő legbelső SABLONhívás
+                jeloltek = [e for e in elofordulasok.get(t.sor, ()) if e[0] <= t.oszlop - 1 < e[1]]
                 if not jeloltek:
                     continue
                 e = min(jeloltek, key=lambda x: x[1] - x[0])
