@@ -29,7 +29,7 @@ A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmon
 
 - A Fable-tanácsadó két válasza a `naplok/FABLE_VALASZ_OLVASOTERV_SORREND_2026-12-06.md` fájlban, a végén a 16 javaslat állapottáblájával (F255): 16 sorból 9 a brief egy lépésére (OLVASOTERV), 7 egy új döntésre is mutat; elvetett javaslat nincs.
 - A brief 3. szakasza 9 lépésre bomlik (a régi számozás megfelelése a szakasz elején); új: a hasznosság mércéje, a hatodik út, a kalauz kérdése az „igét olvas” útban, a Jónás 1 két állapota a mockupon, a „vers nézet” / „kibontott rész” szóhasználat.
-- Öt döntés a döntési lista 2.2 szakaszában és a `dontesek/uj/f268-utak-kinalat-e121e8.md` fájlban (DT-F268f–j); a betűk a DT-F268a–e (DT1073–DT1077) után folytatódnak.
+- Öt döntés a döntési lista 2.2 szakaszában és a `dontesek/uj/f268-utak-kinalat-e121e8.md` fájlban (DT-F268f–j); a betűk az a–e betűs F268-helyőrzők (ma DT1073–DT1077) után folytatódnak.
 - *Technikai döntés (DT920):* a 2–3. lépés ugyanazon az ágon, második commitként megy, egy PR-ban: a terv átírása és az első tartalma együtt nézhető.
 
 ## 2–3. lépés — utak és kínálat, formapárosítás (2026-12-06)
