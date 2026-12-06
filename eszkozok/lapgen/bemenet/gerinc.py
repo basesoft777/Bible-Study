@@ -46,6 +46,26 @@ _ROMAI_LEMMA_RX = re.compile(r'\s*(?:(IV|V|VI{0,3}|I{1,3})\.\s+)?\[?([^\s\[\]]*[
 _BDB_ARAMI_ELSO = 9264
 
 
+_PELDA_MELLEKMONDAT_RX = re.compile(
+    r',\s*(?:amely|amelyet|amelyben|amelynek|amelyek|aki|akit|akinek|akik|ami|amit|aminek|ahol|amikor)\b[^,]*$')
+_ROL_SZO_RX = re.compile(r'^\S+r[óő]l$')
+
+
+def pelda_mellekmondat_nelkul(glossza, cimke=''):
+    """A címke nélküli BDB-szakasz glosszája a záró vonatkozó mellékmondat nélkül: a mellékmondat a szakasz első
+    példájának leírása, nem a jelentésé (F269, HF01). Jóváhagyott címkénél (`cimke`) és csonkolt (`…`) glosszánál
+    változatlan; ha a maradék nem tartalmaz legalább 2 betűs szót, vagy egyetlen `-ról`/`-ről` végű szó, None."""
+    if cimke or not glossza or glossza.endswith('…'):
+        return glossza
+    m = _PELDA_MELLEKMONDAT_RX.search(glossza)
+    if not m:
+        return glossza
+    maradek = glossza[:m.start()].strip(' ,;—–-')
+    if not re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', maradek) or _ROL_SZO_RX.match(maradek):
+        return None
+    return maradek
+
+
 class GerincHiba(BemenetHiba):
     """A szótári gerinc adata ellentmond önmagának (pl. a szótár példahelye és a szerkesztői hozzárendelés
     egyike sem esik a másik alá): a futás megáll, választás és kitöltés nélkül."""
@@ -522,7 +542,7 @@ class Gerinc:
             for k, j, hu, _angol, _kat in sz['szakaszok']:
                 if self.kulcs_jel(SZOTAR_BDB, strong, k) == jel:
                     cimke = (self._cimke.get((SZOTAR_BDB, strong) + k) or {}).get('cimke_hu') or ''
-                    glossza = szotari_glossza.olvasoi_glossza(j, cimke, hu)
+                    glossza = pelda_mellekmondat_nelkul(szotari_glossza.olvasoi_glossza(j, cimke, hu), cimke)
                     return self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None
         return None
 

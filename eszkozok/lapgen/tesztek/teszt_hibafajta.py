@@ -1,4 +1,4 @@
-"""A hibafajta-kapuk (lapgen.hibafajta; F266): hét fajta, kézzel épített sorokon, lapgenerálás nélkül.
+"""A hibafajta-kapuk (lapgen.hibafajta; F266): a fajták, kézzel épített sorokon, lapgenerálás nélkül.
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py hibafajta
 """
@@ -54,7 +54,7 @@ def _fajta_md(szoveg):
 class Szerkezet(unittest.TestCase):
     def test_fajtankent_minden_fajta(self):
         db = hibafajta.fajtankent([])
-        self.assertEqual(len(db), 7)
+        self.assertEqual(len(db), 11)
         self.assertEqual(set(db.values()), {0})
         self.assertEqual(list(db), [f[0] for f in hibafajta.FAJTAK])
 
@@ -493,6 +493,122 @@ class LapSzerkezet(unittest.TestCase):
                    ((0, len(szoveg3), Hivas('K1', 'sablon', ()), None), (9, 18, Hivas('idezet:B16', 'idezet', ()), None)))
         t = [x for x in _talalatok([sor3]) if x.fajta == 'NEVELO_SZAM']
         self.assertEqual([x.kulcs for x in t], ['idezet:B16'])
+
+
+class BdbPeldaCimke(unittest.TestCase):
+    """A jelentéscímke BDB-idézete nem végződhet az első példa leírásával (F269, HF01)."""
+
+    @staticmethod
+    def _sor(szoveg, resz, kod='B18', hivas='e2.jelentes.cimke'):
+        k = szoveg.index(resz)
+        nyom = ((0, len(szoveg), Hivas(hivas, 'sablon', ()), None), (k, k + len(resz), Hivas('idezet:' + kod, 'idezet', ()), None))
+        return Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), nyom)
+
+    def _t(self, szoveg, resz, **kw):
+        return [x for x in _talalatok([self._sor(szoveg, resz, **kw)]) if x.fajta == 'BDB_PELDA_CIMKE']
+
+    def test_rossz(self):
+        t = self._t('(mély) tenger, amely elborítja Tírust · 2', '(mély) tenger, amely elborítja Tírust')
+        self.assertEqual(len(t), 1)
+        self.assertIn('amely elborítja', t[0].reszlet)
+        self.assertEqual(t[0].kulcs, 'idezet:B18')
+
+    def test_jo(self):
+        self.assertEqual(self._t('(mély) tenger · 2', '(mély) tenger'), [])
+        # a kézi (nem idezet:B18) címke nem mérődik; a nem címke-hívásban álló idézet sem
+        self.assertEqual(self._t('A megművelt föld, amely táplál · 1', 'A megművelt föld, amely táplál', kod='B16'), [])
+        self.assertEqual(self._t('A tenger, amely elborít', 'A tenger, amely elborít', hivas='k1.mas'), [])
+
+
+class IgehelySorrend(unittest.TestCase):
+    """A `lista(igehely)` értékű hívás elemeinek kánoni sorrendje (F269, HF113)."""
+    KONYVEK_K = ('1Móz', '2Móz', 'Préd', 'Zsolt')
+
+    @staticmethod
+    def _sor(szoveg, lista, tipus='lista(igehely)', hivas=None):
+        hivas = hivas or Hivas('d13.egyen.torzs', 'sablon', (('versek', tipus, lista, 'tobb'),))
+        return Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),)), hivas
+
+    def _t(self, *sorok, konyvek=KONYVEK_K):
+        return [x for x in hibafajta.talalatok(list(sorok), None, konyvek) if x.fajta == 'IGEHELY_SORREND']
+
+    def test_rossz(self):
+        sor, _h = self._sor('Elutasított versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        t = self._t(sor)
+        self.assertEqual(len(t), 1)
+        self.assertIn('Préd 1:13 → Préd 1:2', t[0].reszlet)
+        self.assertEqual(t[0].kulcs, 'd13.egyen.torzs')
+
+    def test_jo(self):
+        sor, _h = self._sor('Versek: 1Móz 3:1, Préd 1:2, Préd 1:13', '1Móz 3:1, Préd 1:2, Préd 1:13')
+        self.assertEqual(self._t(sor), [])
+        # ismeretlen könyvű elem nem mérődik; könyvlista nélkül nincs találat
+        sor2, _h = self._sor('Versek: Sir 3:47, 1Móz 1:1', 'Sir 3:47, 1Móz 1:1')
+        self.assertEqual(self._t(sor2), [])
+        sor3, _h = self._sor('Versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        self.assertEqual(self._t(sor3, konyvek=()), [])
+
+    def test_egy_hivas_egyszer_tobb_soron(self):
+        sor, h = self._sor('Versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        sor2 = Sor('Ismét: Préd 1:13, Préd 1:2', sor.tartomanyok, ((0, 5, h, None),))
+        t = self._t(sor, sor2)
+        self.assertEqual([x.sor for x in t], [1])
+
+
+class IgehelyKonyv(unittest.TestCase):
+    """Ismeretlen könyvrövidítés az igehelyben (F269, HF130): a kapu csak mér, a javítás adatkérdés."""
+    KONYVEK_K = ('1Móz', 'Ézs', 'JSir')
+
+    def _t(self, szoveg, tipus, ertek, konyvek=KONYVEK_K):
+        hivas = Hivas('k3.hely', 'sablon', (('hely', tipus, ertek, ''),))
+        sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
+        return [x for x in hibafajta.talalatok([sor], None, konyvek) if x.fajta == 'IGEHELY_KONYV']
+
+    def test_rossz(self):
+        t = self._t('Hely: Sir 3:47', 'igehely', 'Sir 3:47')
+        self.assertEqual(len(t), 1)
+        self.assertIn('Sir 3:47', t[0].reszlet)
+        t = self._t('Helyek: 1Móz 1:1, Sir 3:47', 'lista(igehely)', '1Móz 1:1, Sir 3:47')
+        self.assertEqual(len(t), 1)
+        # a tartomány (az `Igehely` nem értelmezi) könyve is mérődik
+        self.assertEqual(len(self._t('Hely: Sir 3:47–48', 'igehely', 'Sir 3:47–48')), 1)
+        self.assertEqual(self._t('Hely: 1Móz 1:1–3', 'igehely', '1Móz 1:1–3'), [])
+
+    def test_jo(self):
+        self.assertEqual(self._t('Hely: JSir 3:47', 'igehely', 'JSir 3:47'), [])
+        self.assertEqual(self._t('Helyek: 1Móz 1:1, JSir 3:47', 'lista(igehely)', '1Móz 1:1, JSir 3:47'), [])
+        self.assertEqual(self._t('Hely: Sir 3:47', 'igehely', 'Sir 3:47', konyvek=()), [])
+
+
+class CsoportElso(unittest.TestCase):
+    """A csoportos sor helye a csoport kánoni első verse (F269, HF02); a csoportokat a hívó adja."""
+    KONYVEK_K = ('1Móz', '2Móz', '1Kir')
+    CSOPORTOK = [{'1Kir 1:52', '1Móz 2:17', '2Móz 5:19'}, {'2Móz 1:1', '2Móz 1:2'}]
+
+    @staticmethod
+    def _sor(hely, n, mondat='k3.miert.teljesseg.csoport', helykulcs='s6.hely'):
+        szoveg = '| %s | A teljes keresés, %s versből itt csak az első |' % (hely, n)
+        csoport = Hivas(mondat, 'sablon', (('n', 'szam', str(n), 'tobb'),))
+        h = Hivas(helykulcs, 'sablon', (('hely', 'igehely', hely, ''),))
+        return Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),),
+                   ((2, 2 + len(hely), h, None), (len(hely) + 5, len(szoveg) - 1, csoport, None)))
+
+    def _t(self, sor, csoportok=CSOPORTOK, konyvek=KONYVEK_K):
+        return [x for x in hibafajta.talalatok([sor], None, konyvek, csoportok) if x.fajta == 'CSOPORT_ELSO']
+
+    def test_rossz(self):
+        t = self._t(self._sor('1Kir 1:52', 3))
+        self.assertEqual(len(t), 1)
+        self.assertIn('nem az 3 verses csoport első verse', t[0].reszlet)
+        t = self._t(self._sor('1Móz 2:17', 5, mondat='k3.miert.teljesseg.halo.csoport', helykulcs='k3.hely.tartomany'))
+        self.assertIn('nincs ilyen (5 verses) csoport', t[0].reszlet)
+
+    def test_jo(self):
+        self.assertEqual(self._t(self._sor('1Móz 2:17', 3)), [])
+        self.assertEqual(self._t(self._sor('2Móz 1:1', 2, mondat='k3.miert.teljesseg.halo.csoport')), [])
+        # csoportok vagy könyvlista nélkül nincs találat
+        self.assertEqual(self._t(self._sor('1Kir 1:52', 3), csoportok=None), [])
+        self.assertEqual(self._t(self._sor('1Kir 1:52', 3), konyvek=()), [])
 
 
 if __name__ == '__main__':
