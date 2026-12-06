@@ -202,5 +202,37 @@ class A3_GorogCsaladmondat(unittest.TestCase):
         self.assertLess(szoveg.index('szócsaládjából való'), szoveg.index('A többi szónál'))   # a zárómondat előtt
 
 
+class A4_VanPar(unittest.TestCase):
+    """A-4: a `_van_par` a közös családszabályon (HF38): a sém párja a kárá közvetlen megfelelőjén át nem a sémé."""
+    SEM, KARA, KALEO, EPIKALEO = A2_CsaladiMegfelelok.SEM, A2_CsaladiMegfelelok.KARA, A2_CsaladiMegfelelok.KALEO, \
+        A2_CsaladiMegfelelok.EPIKALEO
+
+    def _szamito(self, megfelelok, csaladok, heberek):
+        sz = object.__new__(LX._Szamito)
+        sz.sece = _szamolo(megfelelok, csaladok)
+        sz.gorog = (self.EPIKALEO,)
+        sz.heberek = tuple(heberek)
+        return sz
+
+    def test_ismert_rossz_a_sem_nem_kap_part_a_kara_megfeleloje_miatt(self):
+        sz = self._szamito({self.SEM: [self.KALEO], self.KARA: [self.EPIKALEO]}, {(self.KALEO, self.EPIKALEO)},
+                           (self.SEM, self.KARA))
+        self.assertFalse(sz._van_par(self.SEM))
+        self.assertTrue(sz._van_par(self.KARA))   # a közvetlen megfelelő
+
+    def test_ismert_jo_a_csaladi_par_marad_masik_szo_kozvetlen_megfeleloje_nelkul(self):
+        sz = self._szamito({self.SEM: [self.KALEO]}, {(self.KALEO, self.EPIKALEO)}, (self.SEM,))
+        self.assertTrue(sz._van_par(self.SEM))
+
+    def test_valodi_istentiszt_a_par_csak_a_kara(self):
+        f = SZ.forrasok(bemenet.Bemenet(kozos.GYOKER), MotivumId('ISTENTISZT-001'))
+        self.assertEqual([h.kod for h in LX._Szamito(f).par], ['H7121'])
+
+    def test_valodi_hamart_es_teremt_par_valtozatlan(self):
+        b = bemenet.Bemenet(kozos.GYOKER)
+        for kod, par in (('HAMART-001', ['H0779', 'H7843']), ('TEREMT-001', ['H8415'])):
+            self.assertEqual([h.kod for h in LX._Szamito(SZ.forrasok(b, MotivumId(kod))).par], par, kod)
+
+
 if __name__ == '__main__':
     unittest.main()

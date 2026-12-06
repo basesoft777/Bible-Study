@@ -187,13 +187,16 @@ class _Szamito:
         szavak = sorted({st for s in f.sorok for st in s.strongok}, key=lambda st: st.kod)
         self.gorog = tuple(st for st in szavak if not st.heber)
         self.sece = szotari_sece.szamolo(f, szavak)
-        self.par = tuple(h for h in szavak if h.heber and self._van_par(h))
+        self.heberek = tuple(h for h in szavak if h.heber)
+        self.par = tuple(h for h in self.heberek if self._van_par(h))
         self.latott = set()
 
     def _van_par(self, h):
-        """A régi `lxx_par_tokenek`: a héber szó megfelelője (SECE) a motívum görög szava, vagy annak szócsaládja."""
+        """A régi `lxx_par_tokenek`: a héber szó megfelelője (SECE) a motívum görög szava, vagy annak szócsaládja; a
+        csak szócsaládon át illeszkedő görög szó nem a szóé, ha a motívum másik héber szavának közvetlen megfelelője
+        (F270, A-4: ugyanaz a szabály, mint a 4.7 családmondatáé és a versítéleté, `csaladi_megfelelok`)."""
         eq = self.sece.megfelelo_strongok(h)
-        return any(x in self.gorog for x in eq) or any(self.sece.csalad(e, x) for e in eq for x in self.gorog)
+        return any(x in self.gorog for x in eq) or bool(self.sece.csaladi_megfelelok(h, self.heberek, self.gorog))
 
     def heber_szo(self, vers, strong):
         sz = self.f.kiejtes.ragozott((vers,), strong, utolso=True)
