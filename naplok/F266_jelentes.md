@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lap minden látható karakterének (523 217) megvan a forrása (sablonkulcs, értékek, értékosztály, hívó, hely), a lap bájtra azonos (9/9 fájl a main-hez); egy parancs 106 mp alatt generálja és méri a három lapot, generálás nélkül 3 mp alatt; a hét hibafajta-kapu a három lapon 37 / 123 / 53 találattal bukik, mindegyik a hibás sablonkulcsot is megnevezi; a leltár 908 mondatfajtát és 757 várt, de meg nem jelenő tételt sorol.
 
-*FELADATOK #266 · a #241 Z17–Z18 lépése · alap: DT1053, DT1064 (DT-F241rv), DT1065 (DT-F241mp), DT1067 (DT-F241kh), a szerkesztő döntései az integrátoron át · brief: `F266_MONDATNYOM_BRIEF.md` (befogadó PR #1031) · ág: `claude/f241-z17-mondatnyom` · gép: VPS · modell: claude-opus-5-5 tervez és ellenőriz, a kódot a `vegrehajto-sonnet` alágens írta (DT1064 (3)).*
+*FELADATOK #266 · a #241 Z17–Z18 lépése · alap: DT1053, DT1064, DT1065, DT1067, a szerkesztő döntései az integrátoron át · brief: `F266_MONDATNYOM_BRIEF.md` (befogadó PR #1031) · ág: `claude/f241-z17-mondatnyom` · gép: VPS · modell: claude-opus-5-5 tervez és ellenőriz, a kódot a `vegrehajto-sonnet` alágens írta (DT1064 (3)).*
 
 ## 1. A menet
 
