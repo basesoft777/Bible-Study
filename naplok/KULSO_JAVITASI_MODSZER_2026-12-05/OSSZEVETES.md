@@ -63,7 +63,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 7 | (eltérés) A jóváhagyás változásig érvényes, a végén teljes lapolvasás | 241 Z20c, 241 Z23 |
 | 8 | (eltérés) A forrásnyom a végső kimenethez kötve, próbával igazolva | 241 Z17 |
 | 9 | (eltérés) Gyors ellenőrzés a kész lapon a hosszú kör előtt; A és B egy körben | 241 Z17, DT1064 |
-| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | rád vár (DT-F241ja): az ajánlás elvetés, mert a környezethez kötött jóváhagyás (241 Z20c) és a záró lapolvasás (241 Z23) fedi |
+| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | elvetve (DT-F241ja): a környezethez és az igazoló adathoz kötött jóváhagyás (241 Z20c) és a záró teljes lapolvasás (241 Z23) ugyanezt fedi; a mintalap karbantartása többletmunka volna |
 | 11 | (eltérés) Ár: 15–30 session-óra, 4–5 kör | DT1053 |
 | 12 | (hiányzó elem, Sol) Érvényességi szabály a jóváhagyásra | 241 Z20c |
 | 13 | (hiányzó elem, Gemini) Súlyossági szűrő: mi akadályozza a kiadást, mi mehet később | 241 Z19 |
