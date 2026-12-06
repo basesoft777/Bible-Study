@@ -2,7 +2,7 @@
 
 *A tervező gazda (claude-opus-5-5), ág: `claude/f270-hibafajta2`. Út: `naplok/F241_IRANYITAS.md` „Kérdés a gazdától”; a választ a „Nyitott kérdések” táblában várom, a main-en. A gazda a szerkesztő döntése szerint (2026-12-06, „Igen, ott cserélj”) itt átad: `naplok/F270_atado.md`; a választ az új gazda hajtja végre. A lapok: a gyors próba kimenete a VPS-en (`~/.pardes/f270/alap` = a main b5253133, `~/.pardes/f270/uj` = az ág c55db64b), proveniencia: `scope=TEREMT-001,HAMART-001,ISTENTISZT-001 | forras=lapgen_gyors_proba.py --osszevet | ts=2026-12-06`. A mérés: `naplok/F270_jelentes.md`.*
 
-## F241-K7 — a Z21-mérés: hogyan folytatódjon a 2. kör? · `var`
+## F241-K7 — a Z21-mérés: hogyan folytatódjon a 2. kör? · `valaszolt`
 
 **Kérdés:** a 2. szakasz (a maradék S1-fajták) mondatfajtánként fusson, egy körben (ajánlás: kb. 3–4 munkaóra), vagy a 4. szakasz menjen táblára cserélésre (Z22, kb. 6–10 munkaóra, és a tartalmi hibák kb. fele utána is javítandó)?
 
@@ -14,7 +14,7 @@
    - a HF-F270b (a tagolatlan Thayer-szócikk 2. táblás „—”-ja, 7 hely, TEREMT);
    - a HAMART-001 visszaesés-kapujának VISSZHANG BUKÁS (0 → 1) sora: a main lapján is áll, a K5 törlése nem okozta; új elfogadási sor vagy javítás kell (a szerkesztőé, ha elfogadás).
 
-## F241-K8 — a javított lapszöveg jóváhagyása (a brief ⛔ 8. pontja) · `var`
+## F241-K8 — a javított lapszöveg jóváhagyása (a brief ⛔ 8. pontja) · `valaszolt`
 
 **Kérdés:** jóváhagyod-e az alábbi új lapszöveget? Új sablonmondat nincs; a jóváhagyott mondatok szövege változatlan, csak az értékeik és a hely változnak. A 4. pont egy nullaelemes mondatra kér döntést.
 
@@ -39,3 +39,8 @@
    - ISTENTISZT, új: `**A motívum helyein:** 1Móz 12:8, 13:4, 21:33, 26:25 → első szócikk, 3. név: Isten megjelölése · 1Kir 18:26 → első szócikk, 4. név: hamis istenekről. … A szótár idézi, de a jelentéspont nem azonosítható: 1Móz 4:26, 1Kir 18:24.`
    - **Mellékhatás, HAMART H7843 (שָׁחַת):** `1Móz 6:12, Zsolt 14:1, 53:2 → Hiph'il 2 — erkölcsileg megront, romlottan cselekszik` (régi: az 1Móz 6:12 a Niph'al alatt is); az apparátusban a „Pi'el 2” és a „Hiph'il 1” egy futamban: `Pi'el 2 – Hiph'il 1 (3 szakasz): elferdíteni, megrontani, a bölcsesség tárgyesetével · elront, tönkretesz (termést, földet)`.
 6. **K6, HAMART 3. Kizárt, 1.3 és 4.11:** `| JSir 3:47 |`, `| JSir 2:8 |` a Jeremiás után (régi: `Sir`, a Jelenések után); a 4.11 listájában `- JSir 2:1, 2:2, …`.
+
+## A K7 és a K8 válasza (az integrátor üzenete az új gazdának, 2026-12-06; a benne álló válaszok döntések)
+
+- **F241-K7:** mondatfajtánként. A szerkesztő: „Igen, így” (a kérdés: „A maradék 12 hibafajta is mondatfajtánként menjen, mint az eddigi 7?”). A táblára cserélés (Z22) nem indul. A 2. szakasz: a 12 maradék S1-fajta, a K4 (HF-K4, a közös `eszkozok/szotari_glossza.py`-ban, az olvasó szókártyáján is mérve), a HF-F270b (7 hely) és a K8 alábbi tétele. A HAMART-001 VISSZHANG BUKÁS (0 → 1): az okát keresni kell; ha javítás helyett elfogadási sor kell, az kérdésként jön.
+- **F241-K8:** az 1–3., 5. és 6. pont jóváhagyva a kérdésfájl alakjában; a 4. pontból a HAMART zárójeles „másik szó”-ja és a hamis lista szövetségi szűrése is. A 4.14 következtető mondata (`s4.p14.kov`, `s4.p14.kov.rejtettel`) **nem jóváhagyott**, és a javasolt nullaelemes sablonsor (`s4.p14.kov.rejtettel.nulla`) nem készül. A szerkesztő a javasolt változatra: „ez nem értelmes mondat”. Az integrátor mérése: a `konkordancia/Karoli_1908.tsv`-ben a „hív” 366 versben áll, a „segítségül hív” 30-ban, a lap 18 találatot mond; a `{talalat}` (a kulcsszavas motívumsorok − rejtett + hamis) nem az, amit a Károliban kereső olvasó kap: hamis olvasói állítás. Tétel a 2. szakaszban: a kulcsszavas keresés mérése a teljes Károli-szövegen (kulcsszavak és kombinációk szerint), és a mondat azt mondja, amit mért, egy-, több- és nullaelemes változatban; ugyanez a HAMART „2079 találat, 99%” mondatára. Az új mondat a lapon látott alakban kérdésként jön jóváhagyásra.
