@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "d59c32b58"
+   "commit": "eb8859aa7"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8607,6 +8607,18 @@
      "✅"
     ],
     "sor": 999,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1072",
+    "feladat": "A versmegfeleltető tábla 547 kézi sorát is szöveggel igazolja a próbalap utáni adat-PR (2026-12-06)",
+    "kerdes": "A `konkordancia/Karoli_versmegfeleltetes.tsv` 547 `KEZI` osztályú (kézzel beírt eltolás) sorát eddig senki nem ellenőrizte szöveggel, a modellek és a kapuk viszont ehhez a táblához mérnek (eset: a Z19 olvasójának emlékezetből hozott ítélete a Préd 2/9 sorokról). A 956 eltérés szöveg-összevetéssel készült (DT207 (c)).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 1000,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
