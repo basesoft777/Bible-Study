@@ -7,13 +7,15 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
+pr: 974
+lezarva_osszegzes: "a lapgenerátor gépi modultérképe (eszkozok/lapgen_terkep.py, TERKEP.md) és az E46 kapu; PR #974, 2026-12-01"
 alap: origin/main
 ag: claude/lapgen-modulterkep-91fdd2
 merce_vakfolt: a kapu azt védi, hogy a commitolt térkép a kód és a sablontábla mai állapotából gépileg előáll; azt nem, hogy a gazdának elég-e az eligazodáshoz (a tokenszám mért, de nem kapu), és a változóból összerakott sablonkulcsot sem látja, csak a konstanst és az előtagot
 szerkeszto_szava: „Igen, most” (2026-12-01, chat; az integrátor üzenete, local_d1d3a081; IRANY.md 218c sor, harmadik kivétel a DT1004 alól)
 ad: a gazda induláskor egy rövid, gépi térképet olvas a lapgenerátorról (`eszkozok/lapgen/TERKEP.md`, `python eszkozok/lapgen_terkep.py`); az elavult térkép az E46 kapun bukik, a hibaüzenet a javító parancsot adja
-kovetkezo: független ellenőr, majd PR és merge-kérés az integrátornak
+kovetkezo: —
 olvas: [eszkozok/lapgen/bekotes.py, eszkozok/lapgen/szakaszok.py, adat/lapgen_sablonok.tsv]
 ir: [eszkozok/lapgen_terkep.py, eszkozok/lapgen/TERKEP.md, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py, adat/SEMA.md, MUNKAMENET.md, naplok/F250_jelentes.md]
 fugg: []
