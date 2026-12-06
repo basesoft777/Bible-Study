@@ -1,6 +1,6 @@
 # F266 — a lapgenerátor mondatforrás-nyoma, gyors próbája, leltára és hibafajta-kapui (241 Z17–Z18): jelentés
 
-**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lap minden látható karakterének (523 217) megvan a forrása (sablonkulcs, értékek, értékosztály, hívó, hely), a lap bájtra azonos (9/9 fájl a main-hez); egy parancs 106 mp alatt generálja és méri a három lapot, generálás nélkül 3 mp alatt; a hét hibafajta-kapu a három lapon 37 / 123 / 53 találattal bukik, mindegyik a hibás sablonkulcsot is megnevezi; a leltár 908 mondatfajtát és 757 várt, de meg nem jelenő tételt sorol.
+**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lap minden látható karakterének (523 217) megvan a forrása (sablonkulcs, értékek, értékosztály, hívó, hely), a lap bájtra azonos (9/9 fájl a main-hez); egy parancs 106 mp alatt generálja és méri a három lapot, generálás nélkül 3 mp alatt; a hét hibafajta-kapu a három lapon 28 / 104 / 40 találattal bukik (az 1. javítókör zajszűkítése után; előtte 37 / 123 / 53), mindegyik megnevezi a szöveget adó forrás kulcsát (sablon vagy kézi mező); a leltár 908 mondatfajtát és 757 várt, de meg nem jelenő tételt sorol, és 1 089 lapra nem került hívást 63 kulcson.
 
 *FELADATOK #266 · a #241 Z17–Z18 lépése · alap: DT1053, DT1064, DT1065, DT1067, a szerkesztő döntései az integrátoron át · brief: `F266_MONDATNYOM_BRIEF.md` (befogadó PR #1031) · ág: `claude/f241-z17-mondatnyom` · gép: VPS · modell: claude-opus-5-5 tervez és ellenőriz, a kódot a `vegrehajto-sonnet` alágens írta (DT1064 (3)).*
 
@@ -105,3 +105,25 @@ Az eltérések súlyossági sorrendben:
 7. **Az `ir` listán kívüli fájl**: `eszkozok/teszt_lapgen_leltar.py`.
 
 Apróság, nem tétel: a `eszkozok/lapgen_gyors_proba.py:11–12` docstringjében kettőzött „a / a szabály”.
+
+## 1. javítókör (az 1. ellenőrzés után)
+
+*scope=az 1. ellenőrzés 7 tétele | forras=`naplok/F266_jelentes.md` „Független ellenőrzés — 1. ellenőrzés”, `eszkozok/lapgen_gyors_proba.py --csak-kapu`, `lapgen/tesztek/teszt_hibafajta.py`, `teszt_nyom.py`, `eszkozok/teszt_lapgen_leltar.py` | ts=2026-12-06*
+
+Kör: 1 / 2 (szint: teljes). Besorolás (a gazda technikai döntése, DT920): mind a hét tétel `mechanikus`, `tartalmi` és `teves` nincs. A kódot a `vegrehajto-sonnet` alágens írta (claude-sonnet-5-5), a gazda átnézte és a 2. tételt egyszer visszaadta.
+
+| tétel | mit | commit |
+|---|---|---|
+| 1. E26 | a fejlécben a végleges számok (DT1064, DT1065, DT1067); az ellenőri szakasz helyőrzőt idéző sora gépi `<!-- szamkiosztas-kihagy -->` jelölést kapott, a szövege változatlan (előzmény: a 218C átadó, `accd0e37`); a CI a pusholt fejen fut | 0df1008d, cb6871a4 |
+| 2. ISMETLES | a mondat-ismétlés kulcsa a teljes mondat (idézettel), feltétele, hogy az idézet kimaszkolása után is legalább 6 szó és sablonkarakter maradjon: az idézetszöveg ismétlése nem jelez, a csak idézetben különböző sablonmondat sem (az első, maszkolt kulcsú javítás ezt hamisan azonosnak vette: 27 → 35, ezért visszaadva) | 32d18121, 67e21f55 |
+| 3. kulcs | a találat kulcsa a helyet fedő legbelső hívás, bármely fajtájú (`proza:…`, `idezet:…` is): a 65 STRONG_SZO találat kulcsa `proza:indoklas_kh`; a leltár a hibát a legbelső sablonhíváshoz rendeli | 97fe7ed4 |
+| 4. leltár | (d) szakasz és `lapra_nem_kerult` oszlop: 1 089 lapra nem került hívás 63 kulcson (956 `nincs_lapon` + 133 horgonyjelű), ebből 60 kulcs máshol a lapon áll; legnagyobbak `s6.indok` 88, `s6.miert.forras` 80, `e2.igazolas.heber` 64 | 5db0ec41, 57d200e9 |
+| 5. zaj | ALLITAS_SZAM: a mondaton kívüli ős számos paramétere nem igazol és nem vádol; a Jelmagyarázat és a Kolofon számos paraméter nélküli statikus szövege nem találat; az „összesen” címke kimarad (az „összes” marad). SZAM_EGYEZTETES: a pontra végződő sorszám nem elemszám | 5b96eb6a |
+| 6. proveniencia | a leltár `@git:` jele a tartalmat adó kód (`eszkozok/lapgen`, `lapgen_leltar.py`) utolsó commitja, eltérő munkafánál `-dirty`; mindhárom leltárfájl első sora proveniencia-sor | 564df4fe, 57d200e9, 8674bbdd |
+| 7. `ir` | a brief `ir` listáján a `eszkozok/teszt_lapgen_leltar.py` is (a befogadó ágon, #1031) | 6a225338 |
+
+Kapuk a három lapon (T / H / I), előtte → utána: SZAMKEZDET 1/1/1 → 1/1/1; NEVELO_SZAM 1/3/3 → 1/3/3; NAGYBETU_NEVELO 0/0/0 → 0/0/0; STRONG_SZO 0/65/0 → 0/65/0; ISMETLES 12/27/15 → 11/18/11; SZAM_EGYEZTETES 3/5/10 → 3/3/9; ALLITAS_SZAM 20/22/24 → 12/14/16; összesen 37/123/53 → 28/104/40. Mindhárom lap bukik. A generátor nem változott, a lap bájtra azonos marad.
+
+Tesztek: `teszt_hibafajta` 44, `teszt_nyom` 25, `teszt_lapgen_leltar` 8, zöld (fajtánként ismert rossz és ismert helyes példa; a 2., 3. és 5. tétel új tesztjei a régi kódon bukó példák).
+
+Technikai döntések (DT920): (1) a számos paraméter nélküli „minden”/„csak” mondat az adatszakaszokban találat marad (a szám nem igazolja; pl. `s4.p9.kov.szinte`, `fej.motivum`), csak a Jelmagyarázat és a Kolofon módszertani szövege kivétel; (2) a `d12.osszesen.nev` („Összesen, minden vers egyszer számolva”) „minden” szava találat marad; (3) a main befésülve (e8a85ce6), a generátort nem érinti.
