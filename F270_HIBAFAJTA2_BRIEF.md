@@ -3,7 +3,8 @@ feladat: 270
 cim: A hibafajtánkénti javítás második köre: a 4. szakasz számokat felmondó mondatai, részmérés-ponttal (241 Z20, 2. kör)
 kod: HIBAFAJTA2
 tipus: feladat
-allapot: nem_indult
+allapot: fut
+ag: claude/f270-hibafajta2
 fazis: folyamat
 munka: folyamat
 modell: opus
