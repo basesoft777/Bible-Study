@@ -2,7 +2,7 @@
 
 *scope=a 9. gazda (i)–(ii) mondatai (`naplok/F241_Z16_jelentes.md` 6d) a három lapon, környezettel | forras=a VPS `~/jegyzetek/218c/lapok/` (a 3732c437 fejből generálva, FORRAS.txt), kereső szkript az integrátor scratchpadjában | ts=2026-12-06*
 
-**Eredmény: a 10 új mondatsorból 7 a lapon rendben; 3 sablonsor (4 előfordulás) az egy- vagy nullaelemes esetben hibás. A Z16 beolvasztását nem akadályozza (a lapok nem kiadhatók, DT-F241rv); a javítás a 241 Z20 lépésben, a mondatminták egy-, több- és nullaelemes változatával.**
+**Eredmény: a 10 új mondatsorból 7 a lapon rendben; 3 sablonsor (4 előfordulás) az egy- vagy nullaelemes esetben hibás. A Z16 beolvasztását nem akadályozza (a lapok nem kiadhatók, DT1064); a javítás a 241 Z20 lépésben, a mondatminták egy-, több- és nullaelemes változatával.**
 
 | Sablon | Lap, sor | A lapon | Hiba |
 |---|---|---|---|
