@@ -147,7 +147,27 @@ def thayer_glossza(jel, cimke, hu):
         if m:
             g = g[:m.start()].strip(' ,;:—–-') or None
             g = re.sub(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de))+$', '', g) if g else None
+    if not g and not cimke:
+        g = _idezett_jelentes(hu)   # F270.B-2 (HF31): a szakasz a görög kifejezéssel nyílik, a jelentés az idézőjelben áll
     return g if g and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', g) else None
+
+
+_IDEZET_RX = re.compile('„([^„”]{3,400})”')
+_MAGYAR_SZO_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2,}')
+
+
+def _idezett_jelentes(hu):
+    """A görög kifejezéssel nyíló Thayer-szakasz tartaléka: az első „…” idézet, amelyben nincs görög vagy héber betű és
+    legalább két magyar szó áll; a meglévő vágás- és hosszszabály (`olvasoi_glossza`) szerint. None, ha nincs ilyen
+    (a tisztán alakot közlő szakasz marad „csak alak”)."""
+    for m in _IDEZET_RX.finditer(hu or ''):
+        t = m.group(1)
+        if _GOROG_BETU_RX.search(t) or re.search('[֐-׿יִ-ﭏ]', t) or len(_MAGYAR_SZO_RX.findall(t)) < 2:
+            continue
+        g = olvasoi_glossza('', '', t)
+        if g and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{3}', g):   # a 2 betűs maradék („az”, „én”) még nem meghatározás
+            return g
+    return None
 
 
 def thayer_csak_alak(hu):
