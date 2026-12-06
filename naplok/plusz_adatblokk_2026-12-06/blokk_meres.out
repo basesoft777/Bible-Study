@@ -1,0 +1,57 @@
+## Alap: Károli-versek: ÓSZ 23204, ÚSZ 7954
+A szövegben előforduló Strong: H 8513 (H9xxx előtagok nélkül), G 5420
+
+## 1. Szövegváltozat
+TAGNT_valtozatok sor: 11777; 0 ÓSZ-vers (0.0%), 4736 ÚSZ-vers (59.5%); jelentésváltozat=igen: 3866
+típus: {'k': 1524, 'N(k)O': 2627, 'NKO': 2575, 'K': 1657, 'NK(o)': 561, 'ko': 284, 'no': 588, 'o': 110, 'NK(O)': 140, 'O': 174, 'KO': 659, 'N(K)O': 456, 'K(o)': 25, 'NO': 266, 'n(o)': 8, 'N(k)(o)': 42, 'n': 25, 'N(K)(o)': 10, 'N': 5, 'NK': 13, 'k(o)': 8, '(k)O': 1, 'K(O)': 8, 'N(k)': 1, 'N(o)': 1, 'N(O)': 2, 'N(K)(O)': 4, 'N(k)(O)': 3}
+SBLGNT_apparatus sor: 6934; 0 ÓSZ-vers (0.0%), 4467 ÚSZ-vers (56.2%)
+görög szó, amely a TR-ben megvan, az NA28-ban nincs: 3834 (1967 versben)
+Károli-szó, amely ilyen görög szóhoz párosul: 2857, 1580 versben (1580 / 7954 = 19.9%)
+fordítva: NA28-ban van, a TR-ben nincs (a Károliból hiányzó kritikai szó): 4202
+
+## 2. Targum, Vulgata, Glossa
+Targum_PD sor 15142; targum: {'Onkelos': 5846, 'Jonatan': 9296}; 15046 ÓSZ-vers (64.8%), 0 ÚSZ-vers (0.0%)
+Vulgata sor 31434; 22219 ÓSZ-vers (95.8%), 7946 ÚSZ-vers (99.9%)
+Glossa sor 12968; 7463 ÓSZ-vers (32.2%), 5006 ÚSZ-vers (62.9%); karakter: 4848401
+Glossa könyvenként (az első 10): [('Zsolt', 1872), ('Ézs', 815), ('Luk', 785), ('Mt', 755), ('Jób', 685), ('Jer', 592), ('Ján', 527), ('1Móz', 499), ('Péld', 466), ('3Móz', 452)]
+
+## 3. Egyházatyák, rabbinikus index
+Tanu_atyak_index sor 97572; atya 311; mű 21790; 12015 ÓSZ-vers (51.8%), 7799 ÚSZ-vers (98.1%)
+Tanu_atyak_mu sor 21790; kategória: [('Western & Medieval Theology', 9331), ('Eastern & Byzantine Theology', 6800), ('Early Fathers (Pre-Nicaea)', 3543), ('Syriac & Oriental Theology', 1172), ('Reformation & Modern', 383), ('Pseudonymous Works', 195)]
+Tanu_rabbinikus sor 5259; 445 ÓSZ-vers (1.9%), 0 ÚSZ-vers (0.0%); kategória: [('Midrash', 2747), ('Talmud', 1373), ('Mishnah', 697), ('Targum', 346), ('Tosefta', 96)]
+visszhang_tanuk (kártya: t.visszhang_tanuk) forrás szerint: [('chain_lineage', 14), ('glossa', 2), ('hcf', 11), ('sefaria', 1)]
+
+## 4. Egyéb kártya nélküli konkordancia-táblák
+LXX_tobblet_szakaszok sor 106; Statusz: {'KUTATASI_JELOLT': 106}; Karoli_allapot: {'VAN_TELJES': 83, 'RESZLEGES_VAGY_NEM_ELLENORIZHETO': 23}
+BDB_rokon_irasok sor 4012; Strong 1471; nyelv: [('arab', 2052), ('szír', 1425), ('etióp', 535)]
+Macula_gorog sor 275520; kiadás: {'N1904': 137779, 'SBLGNT': 137741}; 0 ÓSZ-vers (0.0%), 7940 ÚSZ-vers (99.8%)
+Macula_gorog: van angol glossza: 274533; morf: 275520
+
+## 5. Nyelvtani szavak
+grammatikai_strongok: H 61, G 65; kategória: {'kotoszo': 14, 'eloljaro': 16, 'nevmas': 39, 'partikula': 3, 'tagadoszo': 5, 'nevelo': 1, 'vonatkozo_nevmas': 3, 'targyrag': 1, 'affixum': 44}
+token-arány: héber 213201 / 469300 = 45.4% (H9xxx előtagokkal együtt), görög 66166 / 142355 = 46.5%
+héber H9xxx nyelvtani előtag-token: 169708
+
+## 6. Magyar lefedés
+glosszak_heber_hu: 8513 / 8513 = 100.0% a szövegben előforduló héber Strongból
+tbesh Strongjai, amelyhez magyar glossza van: 8176 / 9345 = 87.5%
+görög rövid magyar jelentés (TBESG): 267 / 5420 = 4.9% a szövegben előforduló görög Strongból
+BDB magyarul: 8099 / 8099 = 100.0% Strong
+Thayer magyarul: 5426 / 5426 = 100.0% Strong
+LSJ magyarul: 2 / 5522 = 0.0% Strong
+UBS_DBH magyarul: 28 / 7924 = 0.4% Strong
+UBS_DNTG magyarul: 18 / 5312 = 0.3% Strong
+SDBH magyarul: 13 / 8557 = 0.2% Strong
+SDGNT magyarul: 7 / 5312 = 0.1% Strong
+tW szócikk: 598; magyar sor: 27 Strong
+Nave téma: 27 / 5322 = 0.5% magyar címmel
+morf_kulcs_heber: 124 kód, magyarral 101
+héber token igealak-kóddal (Macula): 475911 / 475 911
+görög igealak magyar feloldása: nincs tábla (a TAGNT/Macula görög kód angol)
+TIPNR: név 2736; H 2826, G 640 Strong; 12006 ÓSZ-vers (51.7%), 2999 ÚSZ-vers (37.7%)
+Károli–Strong pár: 598715 sor
+LXX szóillesztés (token_macula lxx_szo): 373897 / 475911 = 78.6%
+BSB angol szó: 275167 sor, 21422 ÓSZ-vers (92.3%), 0 ÚSZ-vers (0.0%)
+KJV+Strong: 348705 sor, 23126 ÓSZ-vers (99.7%), 7949 ÚSZ-vers (99.9%)
+
+# proveniencia: scope=plusz-adatblokk célzott mérések | forras=friss pardes.db (main @ 602b8afc, eszkozok/sqlite_epit.py --mod teljes) + konkordancia/{TAGNT_valtozatok,SBLGNT_apparatus,Targum_PD,Vulgata_Clementina,Glossa_Ordinaria,Tanu_atyak_index,Tanu_atyak_mu,Tanu_rabbinikus_index,LXX_tobblet_szakaszok,BDB_rokon_irasok,Macula_gorog}.tsv | ts=2026-12-06

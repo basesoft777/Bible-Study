@@ -1,0 +1,134 @@
+tabla	sor	strong_oszlop	H	G	vers_oszlop	OSZ_vers	USZ_vers	oszlopok
+auditok	431							id,lepes,proveniencia,datum
+bdb	8099	strong	8099	0				strong_padded,strong_eredeti,teljes_szocikk,strong
+bdb_alias	460							masodlagos_strong,tabla_strong,bdb_id,nyelv,cimszo,szoveg_hasonlosag
+bdb_aranyminta	658	strong	32	0				strong,szakasz,resz,utvonal,szint,jel,okkod,kezdet_en,kezdet_hu,cim,megjegyzes,ellenorzes,proveniencia
+bdb_forras_javitas	47492	strong	6380	0				strong,sorszam,bdb_id,hiba,szo_sorszam,elofordulas,forras_alak,javitott_alak,allapot,indok,proveniencia,tanu
+bdb_igehely_javitas	93	strong	63	0				strong,forras_hivatkozas,javitott_hivatkozas,allapot,indok,proveniencia
+bdb_jp_sefaria	161244	strong	8027	0	mt_vers	23224	0	strong,sorszam,mt_vers,sefaria_rid,illesztes,sefaria_ut,proveniencia
+bdb_karoli	62526	strong	674	0				strong,tipus,karoli_alak,magas,alacsony,pelda_versek,tahot_elofordulas,par_db,proveniencia
+bdb_szakasz_hu	36621	strong	8090	0				strong,sorszam,bdb_id,szakasz,resz,utvonal,jel,kategoria,horgony,hu_kezdet,hu_hossz,szoveg_hu,forditas_forras_hash,proveniencia
+bdb_szakaszok	36621	strong	8090	0				strong,bdb_id,sorszam,alszocikk,szakasz,resz,utvonal,jelolo,jel,gyakorisag,szoveg,illesztes,forras,forras_hash,proveniencia,belso_fejek
+bdb_vers_jelentes	162053	strong	8028	0	karoli_vers	22894	0	strong,bdb_id,sorszam,poz,nyers,konyv_feloldas,mt_vers,karoli_vers,vers_feloldas,szakasz,resz,utvonal,okkod,szurt,csoport,csoport_jel,proveniencia,bizonyossag
+bsb	275167	strong	7635	0	igehely	21422	0	igehely,sorszam,strong,angol_szo,morf,angol_szo_allapot,szamozas,step_nyers,kk_leképezés,szosorszam_nyers
+datasetek	136							study_tipus,dataset,fajl,kotelezoseg,feltetel,allapot,megjegyzes
+dontes_hatas	10							dontes_forras,datum,erintett_fajl,tilos_minta,atmeneti_jeloles,tovabbvivo_feladat,megjegyzes
+elofordulasok	251	strong	23	16	igehely	201	45	id,igehely,kapcsolodas,pardes_szint,funkcio,gerinc_elem,strong,lexikon_szotar,lexikon_entry_id,jelentes_szam,jelentes_en,jelentes_hu,karoli_szo,azonositas_modja,megbizhatosag,proveniencia,igazolas,fo_
+elutasitasi_okok	67							sorrend,id,minta,cimke,megjegyzes,proveniencia
+forditasok	48007	strong	8099	5429				szotar,strong,entry_id,jelentes_szam,mezo,forras_hash,forditas_hu,allapot,modell,datum,terminologia_verzio,megjegyzes
+frazis_pozicio	1144551	strong	8553	5333	igehely	23202	7923	igehely,oldal,sorszam,strong,szo
+funkcio_kapcsolok	14							kapcsolo,id,allapot,szerep_cim_resz,indok,proveniencia
+generalt_nezetek	11							id,utvonal,leiras,parancs,bemenetek,utana,orzes,determinizmus,kapuk,gazda,futtato,allapot,forras
+glosszak_heber_hu	11677	strong	8718	0				strong,entry_id,kapcsolat,fo,glossza_en,forras_hash,glossza_hu,allapot,modell,datum,megjegyzes
+grammatikai_strongok	126	strong	61	65				strong,rovid_jelentes,kategoria,kizaras_oka
+heti_keret	0							het,sav,elhasznalt_szazalek,ts,forras
+heti_keret_meres	2							ts,heti_szazalek,fable_szazalek,forras
+heti_terv	18							het,sav,sorrend,tetel,cel_a_het_vegere,modell,becsult_keret_szazalek,allapot_kezi,jovahagyva,eredeti_keret_szazalek,session_minta,megjegyzes
+igehely_tartomany	1436				igehely	631	266	forras_tabla,forras_kulcs,oszlop,ertek,igehely
+ismert_helyi_bukasok	11							tesztfajl,teszt,minta,ok,feltetel,megmert
+jegyzet_leltar_kivetelek	27							fajl,ok
+jeloltek	961				igehely	598	230	id,igehely,forras_kereses,dontes,indoklas,karoli_szo,azonositas_modja,megbizhatosag,datum,jelolt_tipus,cel_id,cel_igehely,cel_alpont,dontes_ref
+kapcsolatok	86				forras_igehely	36	2	forras_igehely,cel_igehely,id,tipus,funkcio,bizonyossag,pardes_szint,indoklas
+kapu_modok	1							kapcsolo,mod,meddig,szerkeszto_szava,datum
+karoli_strong_kivonat	383	strong	157	13	igehely	269	40	igehely,step_nyers,strong,strong_nyers,karoli_szo,azonositas_modja,forras_tanulmany,megbizhatosag,szofaj,gyok_szarmaztatas
+karoli_variancia	42799				igehely	24	0	tipus,konyv,kulcs,ertek,darab,bizonyossag,id,igehely,karoli_szo,reszleges,nincs_gepi_par,mas_strong,proveniencia
+keret_munkamappa	1							munkamappa,sav,megjegyzes
+keret_sulyok	15							modell,csalad,input,cache_5m,cache_1h,cache_olvasas,output,forras
+kh	23979				igehely	8927	4205	igehely,step_nyers,cel_tol,cel_ig,cel_step_nyers,van_vers
+kiadasok	7							id,kiadas,datum,valtozas,proza_modell,forras
+kiejtes_heber_jeloltszabalyok	20							sorszam,minta,csere,megjegyzes
+kiejtes_heber_kivetelek	1	strong	1	0				strong,ertek,indok,datum
+kiejtes_kivetelek	32							nyelv,alak,kiejtes,megjegyzes
+kiejtes_szabalyok	24							sorszam,minta,csere,megjegyzes
+kjv	348705	strong	8573	5473	igehely	23126	7949	igehely,sorszam,strong,strong_nyers,angol_szo,morf,step_nyers,kk_leképezés,szosorszam_nyers
+konyv	66							kk_kod,sorrend,step_kod,teljes_nev,normalizalo_kod
+kozel_keleti_hatar	3							id,proza_emlites,forras
+kulcsszavak	0	strong	0	0	igehely	0	0	tanulmany,igehely,szo,strong,datum
+lap_atnezesek	8							id,lap_commit,datum,ki,idezet,forras
+lap_befagyasztas	8							id,ok,dontes,datum
+lap_javitasok	86							id,hely,tipus,gond,regi,uj,javasolta,jovahagyta,datum,proveniencia
+lap_kuszob	9							id,fo_elofordulas,elerte_kuszobot,proveniencia
+lapgen_bemenetek	73							id,utvonal,leiras,kotelezo,javitas,frissesseg,allapot,licenc_kulcs,olvasoi_nev_kulcs,irodalom,forras
+lapgen_ismert_bukasok	6							tesztfajl,teszt,minta,ok,feltetel,megmert
+lapgen_sablonok	1103							kulcs,mondat,parameterek,szakasz,eredet,dontes
+lexikon_hivatkozasok	68	strong	16	20				strong,szotar,entry_id,jelentes_szam,szoveg_en,forrasfajl
+licencek	65							dataset,licenc,verzio_vagy_commit,forras_hely,forras_kereskedelmi,share_alike,kotelezo_megjeloles,allapot,megjegyzes,cimke
+lsj	5522	strong	0	5522				strong_padded,strong_eredeti,teljes_szocikk,strong
+lxx_bridge	3298	strong	1861	0				hebrew_strong,greek_strong,count,strong
+lxx_dontesek	96	heber_strong	20	0	igehely	93	0	id,igehely,lxx_igehely,heber_strong,gorog_lemma,gorog_strong,lxx_pozicio,tipus,megjegyzes,bizonyossag,proveniencia
+lxx_strong_javitas	35							alak_norm,hibas_strong,helyes_strong,ok,indok,proveniencia
+lxx_token	616873	strong	0	3885	karoli_igehely	22821	0	lxx_igehely,kjv_vers,karoli_igehely,karoli_ok,pozicio,szoalak,lemma,morf,strong,strong_ok,szovegforma
+lxx_versszam	24232				karoli_igehely	23204	0	karoli_igehely,lxx_igehely,kjv_vers,forras,megjegyzes,szovegforma,terkep_ertek
+lxx_versszintu_parok	104518	strong	26	0	igehely	8764	0	heber_strong,igehely,lxx_igehely,gorog_strong,proveniencia,strong
+mcged	5303	strong	0	5303				strong,gk_szam,lemma_gorog,atirat,gyakorisag,glossza
+meta	655							kulcs,ertek
+morf_kulcs_heber	124							pozicio,nyelv,kod,jelentes_forras,jelentes_hu,forras,proveniencia
+morf_nyelv_aramai	7549							xml_id,ref,morf,nyelv
+motivum_kapcsolatok	4							id_a,igehely_a,alpont_a,id_b,igehely_b,alpont_b,tipus,funkcio,bizonyossag,pardes_szint,indoklas,dontes_ref,proveniencia
+motivumok	9							id,cim,ui_cimke,tema,pardes_szint,statusz,statusz_verzio,statusz_datum,azonossag_tipusa,negativ_kriterium,folerendelt_fogalom,sablon_verzio,forras_study,meghatarozas
+nave_basokant	85246				igehely	22834	9480	tema_id,tema,sor,sor_jel,tetel,cimke,kapcsolat,igehely,igehely_osis,hely_tipus,karoli_allapot,igehely_karoli,cel_tema,megjegyzes
+nave_tema_hu	79							tema_id,cimke_en,angol,magyar,forras_hash,allapot,modell,datum,proveniencia
+nave_vers	156214				igehely	22224	7921	forras_sor,tema_id,tema,cimke,kapcsolat,nave_hely,igehely,tartomanyos
+normalizalas_jelentes	783							tabla,nyers,ok,darab
+nyilt_angol	1207							tabla,oszlop,sorkulcs,forras_hash,forras_hu,angol,modell,datum
+nyilt_kodkonyv	450							tabla,oszlop,ertek,leiras_hu,leiras_en,cimke_en,proveniencia
+olvasoi_indoklasok	23							id,indoklas_hash,olvasoi_indoklas,proveniencia,dontes_ref
+olvasoi_nevtabla	309							tipus,kulcs,olvasoi_nev,eredet
+oshl_bdb_igehelyek	4053	strong	2814	0	vers	0	0	strong,bdb_id,sorszam,konyv,fejezet,vers
+oshl_lexikalis_index	10221	strong	8673	0				strong,strong_eredeti,twot,bdb_id,nyelv,oshl_id,lemma,atiras,szofaj,def_en,etym_tipus,etym_cel,gyok
+otlettar	36							id,sav,cim,forras,allapot,megjegyzes
+res_forras	75							id,res,fejlec,forras,tanulmany
+sdbh_domenek	22280	strong	8557	0				strong,strong_kod,osszetett,nyelv,szotar,entry_id,lemma,lexid,entry_kod,domen_kod,domen,glossza,hivatkozas_n
+sdgnt_domenek	9075	strong	0	5312				strong,strong_kod,osszetett,nyelv,szotar,entry_id,lemma,lexid,entry_kod,domen_kod,domen,glossza,hivatkozas_n
+sece_g	5523	strong	0	5523				strong_padded,strong_eredeti,teljes_szocikk,strong
+sece_h	8674	strong	8674	0				strong_padded,strong_eredeti,teljes_szocikk,strong
+strong_parok	571936							a,b,n
+strong_szotar	14347	strong	8718	5629				strong_szam,szoto,kiejtes,szofaj,gyok_szarmaztatas,jelentes,strong
+szamkiosztas_naplo	1129							helyorzo,vegleges,datum,forras
+szotar_hu_javitas	1095	strong	365	441				szotar,strong,kulcs,hibas_alak,javitott_alak,tetel,indok,dontes_ref,proveniencia
+szotar_szakasz_cimke	51	strong	14	15				szotar,strong,bdb_id,szakasz,lexikon_jelentes_szam,cimke_hu,proveniencia,megjegyzes
+szotar_szerepek	26							nyelv,sorrend,szerep,forras,allapot
+szotari_alak	66824							alak,szotari_alak,szotari_alak_mai,alapige,tovabbi_elfogadhato,modszer,szabaly_forras,regies_jegy
+szotari_kereso	72766							keresoalak,alak,mezok
+szotari_token_kotojeles	5580				igehely	1879	420	igehely,sorszam,alak,pontos_talalat
+szoveg_kjv	31085				igehely	23126	7952	igehely,sorrend,step_nyers,kk_lekepezes,szoveg,szoveg_jelolt
+szoveg_modern	31158				igehely	23204	7954	igehely,szoveg,valtozott
+tabla_licenc	133							tabla,licenc_allapot,kereskedelmi,licenc_dataset,cimke
+tanulmany	24							tanulmany_id,fajl,tipus,cim,tartomany,sorrend
+tanulmany_hivatkozas	1660				igehely	467	85	tanulmany_id,szakasz_horgony,szakasz_cim,igehely,fokozat,hivatkozas,tartomanyban
+tanulmany_szoveg	24							tanulmany_id,szoveg
+tanulmany_tartomany	26							tanulmany_id,resz,kezdo,veg,kezdo_sorrend,veg_sorrend
+tbesg	11035	strong	0	10847				strong,estrong_nyers,dstrong,ustrong,szo,atiras,morf,gloss,jelentes
+tbesh	11682	strong	9345	0				strong,estrong_nyers,dstrong,ustrong,szo,atiras,morf,gloss,jelentes
+tematikus_sajat_szo	1	strong	0	1	igehely	0	1	id,igehely,strong,forras
+tematikus_temak	116							id,forras,tema_id,tema,dontes,indok,proveniencia
+terminologia	114							angol,magyar,megjegyzes,verzio,kapu
+terv_bemenetek	4							szal,lepes,bemenet,leiras
+terv_lepesek	39							szal,lepes,leiras,allapot,hivatkozas,sorrend
+thayer	5426	strong	0	5426				strong_padded,strong_eredeti,teljes_szocikk,strong
+thayer_aranyminta	800	strong	0	517				seed,azon,reteg,strong,sorszam,gep_konyv_vers,gep_utvonal,a_konyv_vers,a_jelentespont,a_melyebb,b_konyv_vers,b_jelentespont,b_melyebb,arany_konyv_vers,arany_utvonal,itelet,osztaly,indoklas,kitolto_mod
+thayer_forras_javitas	15	strong	0	15				strong,sorszam,hiba,tsv_poz,sor_poz,elotte,javitott_alak,utana,hossz,allapot,indok,proveniencia
+thayer_sigla	255							forrasalak,gyujtes,tipus,jelentes,magyar_alak,elofordulas,szocikk,gerinc_elofordulas,pelda,allapot,besorolas_proveniencia,proveniencia
+thayer_szakaszok	17219	strong	0	5426				strong,sorszam,utvonal,jel,szoveg,illesztes,forras,forras_hash,proveniencia
+thayer_vers_jelentes	64679	strong	0	5370	karoli_vers	4557	7940	strong,sorszam,szakasz,konyv,fejezet,vers,karoli_vers,utvonal,proveniencia
+tiltott_fordulatok	3							magyar_alak,minta,ertelem,helyette,indoklas,verzio,proveniencia
+tipnr	35522	strong	2826	640	igehely	12019	3003	nev,nevvaltozat,strong,utotag,strong_nyers,nyelv,igehely,step_nyers
+token_eredeti	611396				igehely	23204	7957	igehely,sorszam,nyelv,strong_lanc,strong_nyers,alak,kiejtes,szoto,rovid_jelentes,angol_tukorford,kritikai_kiadas,forras_fajl,van_vers
+token_karoli	1210763	strong	27402	10631	igehely	23204	7954	igehely,oldal,sorszam,szo,allapot,partner_sorszam,strong,bizonyossag,forras,szo_kis
+token_macula	475911	strong	8193	0	igehely	23023	0	xml_id,igehely,sorszam,kk_mod,allapot,szo,lemma,strong,strong_nyers,strong_poz,strong_n,morf,szofaj,gloss,lxx_szo,lxx_strong,lxx_szo_forras,lxx_szo_rahlfs
+token_modern	585621				igehely	23204	7954	igehely,sorszam,alak
+token_par	598715	strong	8553	5333	igehely	23202	7923	igehely,hu_sorszam,hu_szo,er_sorszam,er_szo,strong,bizonyossag,forras,hu_szo_kis
+token_strong	611655	strong	8557	5420	igehely	23204	7957	igehely,sorszam,strong
+tsk	432442				igehely	21568	7777	igehely,cel_igehely,votes
+tw_szocikkek	598	strong	537	42				tw_id,kategoria,cim,strong,szoveg,forras_commit
+ubs_dbh_jelentesek	20182	strong	7924	0				strong,strong_kod,lemma,main_id,lexid,entry_kod,domen_kod,domen,definicio_rovid,definicio_hosszu,glosszak,megjegyzes
+ubs_dbh_referenciak	389212	strong	7924	0	igehely	23211	0	lexid,strong,igehely,szopozicio,ref_kod
+ubs_dntg_jelentesek	9075	strong	0	5312				strong,strong_kod,lemma,main_id,lexid,entry_kod,domen_kod,domen,definicio_rovid,definicio_hosszu,glosszak,megjegyzes
+ubs_dntg_referenciak	130948	strong	0	5312	igehely	0	7941	lexid,strong,igehely,szopozicio,ref_kod
+vers	31158				igehely	23204	7954	igehely,konyv,fejezet,vers,sorrend,karoli_szoveg
+vers_szamozas	23195				igehely	23195	0	igehely,osztaly,kjv_igehely,mt_igehely,szamozas,szamozas_forras,megfeleltetes_forras
+visszaeses_elfogadas	4							id,kategoria,regi,uj,ok,dontes_ref,proveniencia
+visszhang_megfelelok	284	strong	11	7	igehely	74	18	motivum,strong,igehely,forras,alak,lemma,kiejtes,jelentes,betoldas,megjegyzes,kinyeres,modell,ellenorzes,proveniencia
+visszhang_tanuk	28				igehely	11	8	motivum,igehely,tanu_hely,hagyomany,tanu,mu,kor,kapcsolat,forras,forras_url,lekerdezve,biblindex,kinyeres,modell,ellenorzes,proveniencia
+vitatott_forrasok	7							motivum,pont,szerzo,cim,megjelenes,ev,doi,url,nyilt_eleres,osszefoglalo,lekerdezes,lekerdezve,kinyeres,modell,ellenorzes,proveniencia
+# proveniencia: scope=pardes.db minden táblája | forras=friss építés a main @ 602b8afc adatából (eszkozok/sqlite_epit.py --mod teljes) | ts=2026-12-06
