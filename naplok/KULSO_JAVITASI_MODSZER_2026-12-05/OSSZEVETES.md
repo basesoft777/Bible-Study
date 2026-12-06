@@ -57,7 +57,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 1 | (egyetértés 1.) A gyökér: a kész lap mondatáról nem olvasható vissza a forrása; ezt kell megszüntetni | 241 Z17 |
 | 2 | (egyetértés 2.) A generátor jegyezze fel minden kiírt mondat forrását; ebből teljes mondatfajta-leltár a három lapról | 241 Z17, 241 Z18 |
 | 3 | (egyetértés 3.) Hibafajtánkénti javítás, gépi kapuval a kész lapon, a Tartalomjegyzékre, Jelmagyarázatra, Kolofonra is | 241 Z20 |
-| 4 | (egyetértés 4.) „Minden”, „csak” állítás csak a szám igazolásával | DT1064 |
+| 4 | (egyetértés 4.) „Minden”, „csak” állítás csak a szám igazolásával | 241 Z20e, DT1064 |
 | 5 | (egyetértés 5.) A Z16 bemegy, nem kiadható lapként; a (2) csomag a leltárral indul | 241 Z16, 241 Z20a |
 | 6 | (egyetértés 6.) Kész eszköz nem váltja ki; a helyfüggő hibát a helyén olvasó független olvasó fogja meg | 241 Z19 |
 | 7 | (eltérés) A jóváhagyás változásig érvényes, a végén teljes lapolvasás | 241 Z20c, 241 Z23 |
@@ -76,7 +76,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 20 | (3. kérdés) Gyors, a három lapot egy folyamatban generáló kapu (kb. 1,5–2 perc); a teljes tesztsor csak a végén | 241 Z17, DT1064 |
 | 21 | (3. kérdés) A leltár a három lap egyesített nyomából; a várt, de meg nem jelenő mondatok külön listán | 241 Z18 |
 | 22 | (3. kérdés) A jóváhagyás a szöveghez, a környezethez és az állítást igazoló adathoz kötve | 241 Z20c |
-| 23 | (3. kérdés) Minden kapuhoz ismerten rossz és helyes példa | ÜRES2 |
+| 23 | (3. kérdés) Minden kapuhoz ismerten rossz és helyes példa | 241 Z20d |
 | 24 | (3. kérdés) Táblára cserélés szelektíven; az indoklás és az értelmezés nem válik kóddá | 241 Z22, DT1065 |
 | 25 | (3. kérdés) Megállási pont előre rögzített mércével; bukásnál a megjelenítő réteg egyszerűsítése helyben, nem új generátor | 241 Z21, DT1065 |
 | 26 | (4. kérdés) A módszer lépései a tervlépés-táblába, a Z16-tal együtt; a két nyitott javaslat döntésre váró tételként | DT1063 |
@@ -87,7 +87,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 31 | (4. kérdés) Napi állapotsor az irány-lapra | elvetve: mindhárom modell ellenezte, a DT1063 kizárja |
 | 32 | (4. kérdés) A gazda kérdése a repóban, azonosítóval és várakozó állapottal | 241 Z24 |
 | 33 | (4. kérdés, Astra) A megállási pont mércéje előre rögzítve; folytatási küszöb, nem kiadási engedély | 241 Z21 |
-| 34 | (4. kérdés, Astra) Egy valódi átadás próbája: a következő gazda a repóból azonosítja a lépését | ÜRES3 |
+| 34 | (4. kérdés, Astra) Egy valódi átadás próbája: a következő gazda a repóból azonosítja a lépését | 241 Z24a |
 | 35 | (4. kérdés, Codex, Argon) Az irány-lap karcsúsítása | elvetve: a szerkesztő a közös magot választotta (DT1063 (a)); a karcsúsítás a (b) csomag része volt |
 | 36 | (4. kérdés, Argon) Egyetlen, felülíródó átadó a számozott lánc helyett | elvetve: az önálló átadó (E48) és a main-en álló irányító fájl (DT1063) fedi a láncban öröklődő utasítás kockázatát |
 | 37 | (4. kérdés) Az állapot a tervtáblából előállított nézet | elvetve: a DT1063 (a) a PR első sorát és a tervtáblát tartja meg, a napi állapotsort kifejezetten elveti |
