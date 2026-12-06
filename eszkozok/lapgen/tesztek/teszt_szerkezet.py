@@ -42,7 +42,8 @@ UTVONAL_KIVETEL = {
 GK05_KIVETEL = {}
 # Fájlt nyitó hívások: olvasás csak a bemeneti rétegben és a regresszióban, írás a belépési pontban.
 FAJLNYITO = {'open', 'glob', 'iglob', 'listdir', 'walk', 'scandir', 'read_text', 'read_bytes', 'isfile', 'exists'}
-FAJLNYITAS_ENGEDETT = {'bemenet/jegyzek.py', 'regresszio.py', 'hash_or_kapu.py', 'fo.py'}
+# `nyom.py`: a nyomfájl (a lap melletti mellékfájl) írása és visszaolvasása; forrásadatot nem olvas (F266, 241 Z17).
+FAJLNYITAS_ENGEDETT = {'bemenet/jegyzek.py', 'regresszio.py', 'hash_or_kapu.py', 'fo.py', 'nyom.py'}
 
 RETEGEK = ('szoveg', 'bemenet', 'szamitas', 'megjelenites')
 # melyik réteg mit importálhat a lapgenből (a konfig mindenkié)
