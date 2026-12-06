@@ -151,7 +151,7 @@ Mindhárom a bemeneten áll meg, így a Z16 új kapuiig egyik sem jut el; ezek a
 7. (apró) `munkaszo._ep`: **javítva.** Az escape-elt karakter (pl. az idézet `\*`-a) nem jelölés. Teszt: `teszt_munkaszo.test_escape_csillag_nem_jeloles`.
 
 
-FUGGETLEN_HELYE
+Könnyített zárás, a szerkesztő 2026-12-06-i döntésével: a független ellenőr és a kódátnézés elmarad, a lapok nem kiadhatók, a következő lépés minden mondatot a forrásnyommal és a leltárral újraolvas.
 
 ## Zárás
-ZARAS_HELYE
+Könnyített zárás, a szerkesztő 2026-12-06-i döntésével: a független ellenőr és a kódátnézés elmarad, a lapok nem kiadhatók, a következő lépés minden mondatot a forrásnyommal és a leltárral újraolvas.
