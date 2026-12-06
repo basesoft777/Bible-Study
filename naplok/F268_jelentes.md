@@ -1,6 +1,6 @@
 # F268 — jelentés: az olvasó újratervezése
 
-**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés kész: a hat út 40 kérdése a 134 kártyából (122 + 12 új, a szerkesztő 2026-12-06-i részdöntésével) 62-t használ, 70 nem kell, 2-ről a szerkesztő dönt; a 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; a fejezetkalauz kérdésére nincs kártya.
+**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” / „úgy vegyük figyelembe hogy le lesz forditva” / „igen újra vezessük át” — a mért eredmény (az utak átdolgozása után): a hat út 43 kérdése a 134 kártyából 63-at használ, 69 nem kell, 2 kérdés, ★ 22; korábban: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés kész: a hat út 40 kérdése a 134 kártyából (122 + 12 új, a szerkesztő 2026-12-06-i részdöntésével) 62-t használ, 70 nem kell, 2-ről a szerkesztő dönt; a 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; a fejezetkalauz kérdésére nincs kártya.
 
 ## 1. lépés — döntéstábla (2026-12-06)
 
@@ -65,3 +65,17 @@ A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a �
 - A 2.10: a Nave sorában a magyar témanevek ára (kb. 25 USD ×1,7); a BSB ajánlása változatlan.
 - Hat magyar-lefedési szám a felmérés mért értékére frissült (pl. `szo.magyar_gorog` 6,5% → 100%), „[felmérés]” jelöléssel.
 - A 3. szakasz sorsai nem változtak; a 30-as és a 32-es elem az új vers-kártyákat is hordozza.
+
+## Az utak átdolgozása a pluszunk felmérése szerint (2026-12-06)
+
+**Mért lelet:** a négy módosítással a hat út 43 kérdése (40 helyett) a 134 kártyából **63-at használ** (62 helyett; 59 blokk, 4 adatként), **69 nem kell** (70 helyett), 2 kérdés; ★ (magyarul csak nálunk) **22** (21 helyett). Az egy átsorolt kártya a `t.bdb_karoli`: a „nem kell” listáról a 2. útra került, mert a felmérés szerint a BDB idézett alakja a Károli szavával magyarul sehol nincs, és nem a `szo.karoli_alakok` fedi.
+
+- Alap: az integrátor döntése (DT-F268k), a szerkesztő szava az integrátoron át, szó szerint: „úgy vegyük figyelembe hogy le lesz forditva” (a görög rövid jelentésre) és „igen újra vezessük át”, erre a kérdésre: „Az olvasóterv-session vezesse át ezt a négy módosítást a hat úton?”. Ez nem a 4. lépés jóváhagyása; a ⛔ kérdés az átdolgozott alakkal újra a szerkesztő elé megy.
+- 1. módosítás: a 2. út új 2.2 kérdése „Mit jelent itt, ebben a versben?” (`szo.ebben` ★, `vers.jelentespont` ★, R1, 1 koppintás); a rövid jelentés 2.3 lett, ott áll elöl, ahol nincs versre érvényes pont. A teljes szócikk a kiemelt ponttal a 2.9-ben (R3, előfizetés). Javaslatom: a versre érvényes pont egy sora az ingyenesben is, mert rövid (S28).
+- 2. módosítás: a BDB idézett alakja a Károli szavával (`t.bdb_karoli` ★, adatként a magyar BDB-szócikk mögött) a 2.10 kérdés; kártya volt rá, hiányt nem kellett jelölni. A bekötése kb. 1 session-óra ×1,7.
+- 3. módosítás: a keresés útján az 5.3 „Melyik héber vagy görög szót fordítja a Károli ezzel a magyar szóval?” (`szo.karoli_alakok` ★ fordított iránya, `kereses.szo`); a formája a mockupon dől el.
+- 4. módosítás: az utak sorrendje ige (1.), szó (2.), vers szavanként (3., volt 6.), motívum (4., volt 3.), keresés (5., volt 4.), telefon (6., volt 5.); a kérdések és a 47 elem „Út” oszlopa ennek szerint átszámozva.
+- A görög rövid jelentést (`szo.szotar@g`, a `vers.eredeti` görög fele) a terv magyarnak veszi, a fordítás után; az „angol eredeti” jelölés lekerült. ★-ot nem kapott: a rövid görög jelentés magyarul részben máshol is megvan (Biblia-Felfedező; a felmérés SZ7: „részben”); ez technikai besorolás, a ⛔ kérdésben jelzem.
+- A 2.10: a Nave sorába bekerült, hogy a magyar témanevek (kb. 25 USD ×1,7) magyar pluszt adnának, mert magyarul teljes tárgymutató nincs (W6); a mérlegelés: nem kell, döntés nincs róla. A BSB indokában az „angol glossza” helyett a magyar rövid jelentés áll.
+- A 3. szakasz sorsai nem változtak (26 marad, 14 kérdés, 7 nem kell); a 19. elem (szókártya) a `szo.ebben`-t is hordozza.
+

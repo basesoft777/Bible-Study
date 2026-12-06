@@ -6,10 +6,11 @@
 
 ## 2. Utak és kínálat
 
-**Lelet:** a hat út 40 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **62-et használ** (ebből 59 önálló blokk, 3 adatként egy blokk mögött), **70 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 21 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
+**Lelet:** a hat út 43 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **63-et használ** (ebből 59 önálló blokk, 4 adatként egy blokk mögött), **69 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 22 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
 
 ### 2.1 Hogyan olvasd
 
+- **Az utak sorrendje** (az integrátor döntése, 2026-12-06, a pluszunk felmérése szerint; a szerkesztő: „igen újra vezessük át”): ige, szó, vers szavanként, motívum, keresés, telefon.
 - **A mérce** (a brief 3. szakasza): egy kártya akkor kell, ha egy út kérdésére válaszol; magyarul ad választ, vagy „angol eredeti” jelölést kap (DT991); megmondható, hány koppintásra van a Károli-szövegtől. Rangsor: ★ = magyarul csak mi adjuk; a többit az olvasó máshol is megkapja.
 - **Mélység:** rövid / tanulmányi / teljes (a tervezőtábla javasolt fokozatai; a szerkesztő még nem erősítette meg, `F268_dontesi_lista.md` 1.4).
 - **Réteg:**
@@ -44,78 +45,81 @@
 | # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
 |---|---|---|---|---|---|---|---|
 | 2.1 | Milyen héber vagy görög szó áll a Károli szava mögött? | `vers.par` ★, `szoveg.par` ★ | rövid | R1 | be | 1 | ingyenes (DT1073); az A0-n az aláhúzás alapból ki, a koppintás mindig működik |
-| 2.2 | Mit jelent röviden, magyarul? | `szo.szotar`, `szo.szotar@g`, `szo.bdb_apparatus` ★, `szo.magyar_gorog` ★ | rövid | R1 | be | 1 | a BDB és a Thayer az ingyenesben rövid (S28); a görög Strong-glossza ma 4,9% magyar: „angol eredeti” jelöléssel, amíg az N177 nem dől el |
-| 2.3 | Hogyan ejtem ki? | `szo.kiejtes` ★, `t.kiejtes_heber_kivetelek` | rövid | R1 | be | 1 | magyaros kiejtés (új kártya, a szerkesztő 2026-12-06); a kivétellista adatként |
-| 2.4 | Milyen alakban áll itt? | `vers.morf_hu` ★, `vers.macula_morf`, `vers.gorog_morf` | rövid | R1 | be (magyar feloldás), ki (kód) | 1 | a görög alak magyar kulcsa még hiányzik (`vers.gorog_morf`: kód 100%, magyar 0%) |
-| 2.5 | Hogyan fordítja a Károli máshol ezt a szót? | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★ | tanulmányi | R1 | be | 1 |  |
-| 2.6 | Hányszor és hol fordul elő? | `szo.elofordulas`, `szo.elofordulas@g`, `szo.usz` | tanulmányi | R1 | be (szám), ki (versek) | 1–2 |  |
-| 2.7 | Mi a görög megfelelője a Septuagintában, ill. a héber háttere? | `szo.lxx_bridge`, `szo.heber_hatter` | tanulmányi | R1 | ki | 1 |  |
-| 2.8 | Mit mond róla a teljes szótár? | `szo.bdb_apparatus` ★, `szo.magyar_gorog` ★ | teljes | R3 | be | 2 | előfizetés (S28: az ingyenesben rövid) |
-| 2.9 | Mit mond az eredeti angol szócikk? | `szo.bdb_angol`, `szo.thayer`, `szo.tbesh`, `szo.tbesg` | teljes | R3 | ki (lenyíló) | 2–3 | „angol eredeti” jelöléssel (DT991); máshol is megkapja |
-| 2.10 | Melyik jelentésmezőbe tartozik, mik a rokon szavai? | `szo.sdbh`, `szo.sdgnt`, `szo.ubs_dbh`, `szo.ubs_dntg`, `szo.oshl_csalad` | teljes | R3 | ki | 2–3 | az SDBH, az SDGNT és az UBS „angol eredeti” |
-| 2.11 | Mit jelentett a Biblián kívüli görögben? | `szo.lsj` | teljes | R3 | ki | 3 | „angol eredeti” |
-| 2.12 | Milyen rokon szava van az arabban, a szírben, az etiópban? | `szo.rokon_nyelvek` | teljes | R3 | ki | 2 | az angol BDB-ben megvan, a magyarból kiesett (új kártya) |
-| 2.13 | Hogyan áll a szó az összes helyén, egymás alatt, a Károli-párral és az LXX-szel? | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | teljes | R3 | ki | 2 | konkordancia (FM36–42 kérdése) |
+| 2.2 | Mit jelent itt, ebben a versben? | `szo.ebben` ★, `vers.jelentespont` ★ | rövid | R1 | be | 1 | a szókártya első sora: a versre érvényes szótári pont, forrásjelöléssel (a teljes magyar szócikkből; pontos vagy egyjelentésű: H 49,8%, G 47,5% minden szóra, a ritka szavaknál kb. 94%); ahol nincs pontos pont, a rövid jelentés (2.3) áll elöl. Javaslat: egy sor, ezért az ingyenesben is (S28: az ingyenesben rövid); a teljes szócikk a kiemelt ponttal a 2.9-ben |
+| 2.3 | Mit jelent röviden, magyarul? | `szo.szotar`, `szo.szotar@g`, `szo.bdb_apparatus` ★, `szo.magyar_gorog` ★ | rövid | R1 | be | 1 | ahol nincs versre érvényes pont, ez áll elöl; a BDB és a Thayer az ingyenesben rövid (S28); a görög Strong-glossza a terv szerint magyar, a fordítás után (ma 4,9%; a szerkesztő: „úgy vegyük figyelembe hogy le lesz forditva”; N177) |
+| 2.4 | Hogyan ejtem ki? | `szo.kiejtes` ★, `t.kiejtes_heber_kivetelek` | rövid | R1 | be | 1 | magyaros kiejtés (új kártya, a szerkesztő 2026-12-06); a kivétellista adatként |
+| 2.5 | Milyen alakban áll itt? | `vers.morf_hu` ★, `vers.macula_morf`, `vers.gorog_morf` | rövid | R1 | be (magyar feloldás), ki (kód) | 1 | a görög alak magyar kulcsa még hiányzik (`vers.gorog_morf`: kód 100%, magyar 0%) |
+| 2.6 | Hogyan fordítja a Károli máshol ezt a szót? | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★ | tanulmányi | R1 | be | 1 |  |
+| 2.7 | Hányszor és hol fordul elő? | `szo.elofordulas`, `szo.elofordulas@g`, `szo.usz` | tanulmányi | R1 | be (szám), ki (versek) | 1–2 |  |
+| 2.8 | Mi a görög megfelelője a Septuagintában, ill. a héber háttere? | `szo.lxx_bridge`, `szo.heber_hatter` | tanulmányi | R1 | ki | 1 |  |
+| 2.9 | Mit mond róla a teljes szótár, és melyik pontja érvényes ebben a versben? | `szo.bdb_apparatus` ★, `szo.magyar_gorog` ★, `vers.jelentespont` ★ | teljes | R3 | be | 2 | előfizetés (S28: az ingyenesben rövid); a versre érvényes pont a szócikkben kiemelve (javaslat; formája a mockupon) |
+| 2.10 | Hol idézi a szótár ezt a szót, és mi áll ott a Károliban? | `t.bdb_karoli` ★ | teljes | R3 | be (a szócikk igehelyeinél) | 2 | adatként a magyar BDB-szócikk mögött: a szótár idézett héber alakja mellett a Károli szava (62 526 sor, 674 héber Strong; magyarul sehol); a szócikkbe még be kell kötni (kb. 1 session-óra ×1,7, `PLUSZ_ADATBLOKK_FELMERES` 10.); előfizetés |
+| 2.11 | Mit mond az eredeti angol szócikk? | `szo.bdb_angol`, `szo.thayer`, `szo.tbesh`, `szo.tbesg` | teljes | R3 | ki (lenyíló) | 2–3 | „angol eredeti” jelöléssel (DT991); máshol is megkapja |
+| 2.12 | Melyik jelentésmezőbe tartozik, mik a rokon szavai? | `szo.sdbh`, `szo.sdgnt`, `szo.ubs_dbh`, `szo.ubs_dntg`, `szo.oshl_csalad` | teljes | R3 | ki | 2–3 | az SDBH, az SDGNT és az UBS „angol eredeti” |
+| 2.13 | Mit jelentett a Biblián kívüli görögben? | `szo.lsj` | teljes | R3 | ki | 3 | „angol eredeti” |
+| 2.14 | Milyen rokon szava van az arabban, a szírben, az etiópban? | `szo.rokon_nyelvek` | teljes | R3 | ki | 2 | az angol BDB-ben megvan, a magyarból kiesett (új kártya) |
+| 2.15 | Hogyan áll a szó az összes helyén, egymás alatt, a Károli-párral és az LXX-szel? | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | teljes | R3 | ki | 2 | konkordancia (FM36–42 kérdése) |
 
-### 2.4 3. út — Egy motívumot követ végig (kis rész)
-
-*A versnél jelzést lát, átlép a motívumra; a motívumcikk megjelenítése nem része az olvasónak (DT1074).*
-
-| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
-|---|---|---|---|---|---|---|---|
-| 3.1 | Tartozik-e ez a vers egy motívumhoz? | `vers.motivum` ★, `t.igehely_tartomany` | rövid | R2 | ki az A0-n (margójel kapcsolóval), be az R2-n | 0–1 | a tartomány-tábla adatként oldja fel a „1Móz 14:18-20” alakot |
-| 3.2 | Mi ez a motívum röviden? | `lex.kivonat` ★ | rövid | R2 | be | 2 | a lexikonlap kivonata, előnézetként |
-| 3.3 | Hova vezet innen a motívum? | `vers.kapcsolat` ★ | tanulmányi | R2 | ki | 2 |  |
-| 3.4 | Van-e tanulmány erről a versről? | `vers.tanulmany` ★ | rövid | R2 | be | 1 |  |
-| 3.5 | Hol olvashatom végig? | — | — | L | — | 2 | átlépés a lexikonlapra; a 40 lexikon-szakaszból az olvasóban csak a kivonat és a kiejtés adata |
-
-### 2.5 4. út — Keres
-
-*Igehelyet, magyar szót, kifejezést vagy eredeti szót keres.*
-
-| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
-|---|---|---|---|---|---|---|---|
-| 4.1 | Hol van ez az igehely? | — | — | A0 | be | 1 | navigáció (FM3) |
-| 4.2 | Hol szerepel ez a magyar szó vagy kifejezés? | `kereses.szo`, `kereses.frazis` | rövid | K | be | 1 | a nem fizetőnek cím- és kivonat-keresés (DT1003) |
-| 4.3 | Hol áll ez a héber vagy görög szó? | `kereses.strong`, `kereses.heber` ★ | rövid | K | be | 1 |  |
-| 4.4 | Melyik motívum szól erről? | `vers.motivum` ★ | rövid | K | be | 1 | motívum-címjegyzék (FM6) |
-
-### 2.6 5. út — Telefonon, offline olvas
-
-*Kis kijelzőn, gyakran net nélkül olvas.*
-
-| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
-|---|---|---|---|---|---|---|---|
-| 5.1 | Olvashatom-e net nélkül? | `szoveg.karoli` | rövid | A0 | be | 0 | ingyenes offline Károli (DT983) |
-| 5.2 | Mit érek el net nélkül egy szóról? | `szo.szotar`, `szo.szotar@g`, `vers.par` ★ | rövid | R1 | be | 1 | alapszótár (DT983) és Károli–Strong (DT1073); a csomag mérete mérési pont |
-| 5.3 | Olvasható-e kis kijelzőn? | — | — | A0 | be | 0 | kezelő (FM25, FM11), nincs kártya |
-
-### 2.7 6. út — Egy verset szavanként tanulmányoz (vers nézet; kibontott rész)
+### 2.4 3. út — Egy verset szavanként tanulmányoz (vers nézet; kibontott rész)
 
 *Egy verset nyit ki az apparátusával; ugyanez a réteg egész részre bekapcsolva a kibontott rész (DT-F268i). Három kapcsoló: jelentéspont, Károli-pár, LXX.*
 
 | # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
 |---|---|---|---|---|---|---|---|
-| 6.1 | Milyen szavak állnak a versben az eredetiben, sorrendben? | `vers.karoli`, `vers.heber_csempe`, `biblia.tahot`, `biblia.tagnt` | tanulmányi | R2 | be | 1 |  |
-| 6.2 | Melyik Károli-szó melyik eredeti szónak felel meg? (Károli-pár kapcsoló) | `vers.par` ★, `t.frazis_pozicio` | tanulmányi | R2 | be | 1 | a frázis-pozíció tábla adatként adja a kiemelést; a Károli-pár 78,2%-os, a maradék nagyrészt nem hiba (Fable, 2. kérdés) |
-| 6.3 | Mit jelent itt, ebben a versben ez a szó? (jelentéspont kapcsoló) | `szo.ebben` ★, `vers.jelentespont` ★, `vers.eredeti`, `vers.ubs` | tanulmányi | R2 | be a ritka és pontos jelentéspontú szavaknál, a többi ki (javaslat; az 5. lépésen a szerkesztő elé) | 1 | a versre érvényes jelentés forrásjelöléssel (új kártya; pontos vagy egyjelentésű: H 49,8%, G 47,5% minden szóra, a ritka szavaknál kb. 94%); a TAHOT-glossza és az UBS „angol eredeti”; a közelítő szavak aránya Jónás 1-ben mérési pont |
-| 6.4 | Milyen nyelvtani alakban áll, és mit tesz itt a névelő, a kötőszó, a tárgyjelölő? | `vers.morf_hu` ★, `vers.macula_morf`, `vers.gorog_morf`, `vers.nyelvtani` ★ | tanulmányi | R2 | ki | 1 | a nyelvtani szavak a tokenek kb. 45%-a: szótári pont helyett szerep (új kártya) |
-| 6.5 | Mit tett a görög fordító? (LXX kapcsoló) | `vers.lxx_csempe`, `vers.lxx_szavak`, `vers.macula_gorog`, `vers.lxx_dontes` ★, `vers.lxx_tobblet`, `biblia.lxx` | tanulmányi | R2 | ki | 1 | az LXX-párosítás 78,6%-os: valódi rés (Fable, 2. kérdés); az LXX-többlet 106 jelölt sora betöltésre vár |
-| 6.6 | Ugyanazt a görög szöveget fordította-e a Károli, mint a mai kritikai szöveg? | `vers.valtozat` ★ | tanulmányi | R2 | be, csak eltérésnél | 1 | 2 857 Károli-szó 1 580 ÚSZ-versben TR-olvasaton (új kártya); magyarul sehol nincs |
-| 6.7 | Más-e itt a versszám, mint a héberben, az angolban vagy a görögben? | `vers.versszamozas` ★, `vers.lxx_versszam` ★ | rövid | R2 | be, csak eltérésnél | 1 | a Károli–héber versmegfeleltetés egyik mockup-elemen sem állt (Fable, 1. kérdés) |
-| 6.8 | Hogyan látszik mindez egy egész részen? | — | tanulmányi | R2 | ki (rész-kapcsoló) | 1 | kibontott rész: a fenti kártyák egész részre; először Jónás 1 (DT-F268i); a görgetési hossz és a részfájl mérete mérési pont |
+| 3.1 | Milyen szavak állnak a versben az eredetiben, sorrendben? | `vers.karoli`, `vers.heber_csempe`, `biblia.tahot`, `biblia.tagnt` | tanulmányi | R2 | be | 1 |  |
+| 3.2 | Melyik Károli-szó melyik eredeti szónak felel meg? (Károli-pár kapcsoló) | `vers.par` ★, `t.frazis_pozicio` | tanulmányi | R2 | be | 1 | a frázis-pozíció tábla adatként adja a kiemelést; a Károli-pár 78,2%-os, a maradék nagyrészt nem hiba (Fable, 2. kérdés) |
+| 3.3 | Mit jelent itt, ebben a versben ez a szó? (jelentéspont kapcsoló) | `szo.ebben` ★, `vers.jelentespont` ★, `vers.eredeti`, `vers.ubs` | tanulmányi | R2 | be a ritka és pontos jelentéspontú szavaknál, a többi ki (javaslat; az 5. lépésen a szerkesztő elé) | 1 | a versre érvényes jelentés forrásjelöléssel (új kártya; pontos vagy egyjelentésű: H 49,8%, G 47,5% minden szóra, a ritka szavaknál kb. 94%); az UBS „angol eredeti”; a görög rövid jelentés magyar, a fordítás után (N177); a közelítő szavak aránya Jónás 1-ben mérési pont |
+| 3.4 | Milyen nyelvtani alakban áll, és mit tesz itt a névelő, a kötőszó, a tárgyjelölő? | `vers.morf_hu` ★, `vers.macula_morf`, `vers.gorog_morf`, `vers.nyelvtani` ★ | tanulmányi | R2 | ki | 1 | a nyelvtani szavak a tokenek kb. 45%-a: szótári pont helyett szerep (új kártya) |
+| 3.5 | Mit tett a görög fordító? (LXX kapcsoló) | `vers.lxx_csempe`, `vers.lxx_szavak`, `vers.macula_gorog`, `vers.lxx_dontes` ★, `vers.lxx_tobblet`, `biblia.lxx` | tanulmányi | R2 | ki | 1 | az LXX-párosítás 78,6%-os: valódi rés (Fable, 2. kérdés); az LXX-többlet 106 jelölt sora betöltésre vár |
+| 3.6 | Ugyanazt a görög szöveget fordította-e a Károli, mint a mai kritikai szöveg? | `vers.valtozat` ★ | tanulmányi | R2 | be, csak eltérésnél | 1 | 2 857 Károli-szó 1 580 ÚSZ-versben TR-olvasaton (új kártya); magyarul sehol nincs |
+| 3.7 | Más-e itt a versszám, mint a héberben, az angolban vagy a görögben? | `vers.versszamozas` ★, `vers.lxx_versszam` ★ | rövid | R2 | be, csak eltérésnél | 1 | a Károli–héber versmegfeleltetés egyik mockup-elemen sem állt (Fable, 1. kérdés) |
+| 3.8 | Hogyan látszik mindez egy egész részen? | — | tanulmányi | R2 | ki (rész-kapcsoló) | 1 | kibontott rész: a fenti kártyák egész részre; először Jónás 1 (DT-F268i); a görgetési hossz és a részfájl mérete mérési pont |
+
+### 2.5 4. út — Egy motívumot követ végig (kis rész)
+
+*A versnél jelzést lát, átlép a motívumra; a motívumcikk megjelenítése nem része az olvasónak (DT1074).*
+
+| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
+|---|---|---|---|---|---|---|---|
+| 4.1 | Tartozik-e ez a vers egy motívumhoz? | `vers.motivum` ★, `t.igehely_tartomany` | rövid | R2 | ki az A0-n (margójel kapcsolóval), be az R2-n | 0–1 | a tartomány-tábla adatként oldja fel a „1Móz 14:18-20” alakot |
+| 4.2 | Mi ez a motívum röviden? | `lex.kivonat` ★ | rövid | R2 | be | 2 | a lexikonlap kivonata, előnézetként |
+| 4.3 | Hova vezet innen a motívum? | `vers.kapcsolat` ★ | tanulmányi | R2 | ki | 2 |  |
+| 4.4 | Van-e tanulmány erről a versről? | `vers.tanulmany` ★ | rövid | R2 | be | 1 |  |
+| 4.5 | Hol olvashatom végig? | — | — | L | — | 2 | átlépés a lexikonlapra; a 40 lexikon-szakaszból az olvasóban csak a kivonat és a kiejtés adata |
+
+### 2.6 5. út — Keres
+
+*Igehelyet, magyar szót, kifejezést vagy eredeti szót keres.*
+
+| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
+|---|---|---|---|---|---|---|---|
+| 5.1 | Hol van ez az igehely? | — | — | A0 | be | 1 | navigáció (FM3) |
+| 5.2 | Hol szerepel ez a magyar szó vagy kifejezés? | `kereses.szo`, `kereses.frazis` | rövid | K | be | 1 | a nem fizetőnek cím- és kivonat-keresés (DT1003) |
+| 5.3 | Melyik héber vagy görög szót fordítja a Károli ezzel a magyar szóval? | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★, `kereses.szo` | rövid | K | be | 1 | fordított mutató: a Károli–Strong párosítás a magyar szó felől (kész, nyílt adat; magyarul csak szótári mélységű van, W18); formája (keresőtalálat vagy saját lap) a mockupon |
+| 5.4 | Hol áll ez a héber vagy görög szó? | `kereses.strong`, `kereses.heber` ★ | rövid | K | be | 1 |  |
+| 5.5 | Melyik motívum szól erről? | `vers.motivum` ★ | rövid | K | be | 1 | motívum-címjegyzék (FM6) |
+
+### 2.7 6. út — Telefonon, offline olvas
+
+*Kis kijelzőn, gyakran net nélkül olvas.*
+
+| # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
+|---|---|---|---|---|---|---|---|
+| 6.1 | Olvashatom-e net nélkül? | `szoveg.karoli` | rövid | A0 | be | 0 | ingyenes offline Károli (DT983) |
+| 6.2 | Mit érek el net nélkül egy szóról? | `szo.szotar`, `szo.szotar@g`, `vers.par` ★ | rövid | R1 | be | 1 | alapszótár (DT983) és Károli–Strong (DT1073); a csomag mérete mérési pont |
+| 6.3 | Olvasható-e kis kijelzőn? | — | — | A0 | be | 0 | kezelő (FM25, FM11), nincs kártya |
 
 ### 2.8 A kártya-lefedés
 
 | Csoport | Kártya | blokk | lexikon-szakasz | be nem kötött tábla | bibliaválasztó |
 |---|---|---|---|---|---|
-| kell (út kérdésére felel) | 62 | 54 | 1 | 3 | 4 |
-| nem kell | 70 | 15 | 39 | 15 | 1 |
+| kell (út kérdésére felel) | 63 | 54 | 1 | 4 | 4 |
+| nem kell | 69 | 15 | 39 | 14 | 1 |
 | kérdés a szerkesztőnek | 2 | 2 | 0 | 0 | 0 |
 | **összesen** | **134** | 71 | 40 | 18 | 5 |
 
 **Szabály a 18 be nem kötött táblára és a 40 lexikon-szakaszra** (a Fable 3. pontja):
-- *Be nem kötött tábla:* blokk egyik sem lesz; három adatként kell egy blokk mögött (`t.frazis_pozicio` a Károli-pár kiemeléséhez, `t.igehely_tartomany` a motívumjelhez, `t.kiejtes_heber_kivetelek` a kiejtéshez), a többi munkaadat, ellenőrző minta vagy a lexikonlapé.
+- *Be nem kötött tábla:* blokk egyik sem lesz; négy adatként kell egy blokk mögött (`t.frazis_pozicio` a Károli-pár kiemeléséhez, `t.igehely_tartomany` a motívumjelhez, `t.kiejtes_heber_kivetelek` a kiejtéshez, `t.bdb_karoli` a magyar BDB-szócikk igehelyeinél), a többi munkaadat, ellenőrző minta vagy a lexikonlapé.
 - *Hatástörténet:* a Targum, a Vulgata, a Glossa, az egyházatyák, a rabbinikus helyek és a versláncok a lexikonlap rétege, nem olvasói út (a szerkesztő, 2026-12-06); a versláncok engedély nélkül sehová.
 - *Lexikon-szakasz:* az olvasóban csak a `lex.kivonat` (a motívumjel előnézete) látszik; a többi a lexikonlapon él, az olvasó átlép rá (DT1074); a kiejtést a `szo.kiejtes` adja.
 
@@ -123,23 +127,23 @@
 
 | Kártya | Típus | Magyar | Utak |
 |---|---|---|---|
-| `biblia.lxx` | biblia | magyarul | 6 |
+| `biblia.lxx` | biblia | magyarul | 3 |
 | `biblia.modern` | biblia | magyarul (100%) | 1 |
-| `biblia.tagnt` | biblia | magyarul | 6 |
-| `biblia.tahot` | biblia | magyarul | 6 |
-| `kereses.frazis` | blokk | magyarul (100%) | 4 |
-| `kereses.heber` ★ | blokk | magyarul (100%) | 4 |
-| `kereses.strong` | blokk | magyarul (100%) | 4 |
-| `kereses.szo` | blokk | magyarul (100%) | 4 |
-| `lex.kivonat` ★ | szakasz | magyarul (100%) | 3 |
+| `biblia.tagnt` | biblia | magyarul | 3 |
+| `biblia.tahot` | biblia | magyarul | 3 |
+| `kereses.frazis` | blokk | magyarul (100%) | 5 |
+| `kereses.heber` ★ | blokk | magyarul (100%) | 5 |
+| `kereses.strong` | blokk | magyarul (100%) | 5 |
+| `kereses.szo` | blokk | magyarul (100%) | 5 |
+| `lex.kivonat` ★ | szakasz | magyarul (100%) | 4 |
 | `szo.bdb_angol` | blokk | angol (0%) | 2 |
 | `szo.bdb_apparatus` ★ | blokk | magyarul (100%: 8 099) [felmérés] | 2 |
-| `szo.ebben` ★ | blokk | magyarul (100%) | 6 |
+| `szo.ebben` ★ | blokk | magyarul (100%) | 2, 3 |
 | `szo.elofordulas` | blokk | magyarul | 2 |
 | `szo.elofordulas@g` | blokk | magyarul | 2 |
 | `szo.heber_hatter` | blokk | magyarul | 2 |
-| `szo.karoli_alakok` ★ | blokk | magyarul (100%) | 2 |
-| `szo.karoli_alakok@g` ★ | blokk | magyarul (100%) | 2 |
+| `szo.karoli_alakok` ★ | blokk | magyarul (100%) | 2, 5 |
+| `szo.karoli_alakok@g` ★ | blokk | magyarul (100%) | 2, 5 |
 | `szo.kiejtes` ★ | blokk, új | magyarul (100%) | 2 |
 | `szo.lsj` | blokk | angol (0%) | 2 |
 | `szo.lxx_bridge` | blokk | magyarul | 2 |
@@ -148,45 +152,46 @@
 | `szo.rokon_nyelvek` | blokk, új | magyarul | 2 |
 | `szo.sdbh` | blokk | angol (0,2%) [felmérés] | 2 |
 | `szo.sdgnt` | blokk | angol (0,1%) | 2 |
-| `szo.szotar` | blokk | magyarul (100%) | 2, 5 |
-| `szo.szotar@g` | blokk | angol (4,9%) [felmérés] | 2, 5 |
+| `szo.szotar` | blokk | magyarul (100%) | 2, 6 |
+| `szo.szotar@g` | blokk | magyar a fordítás után (ma 4,9%; N177) [felmérés] | 2, 6 |
 | `szo.tbesg` | blokk | angol (4,9% Strongra; 2,5% a 10 847 bejegyzésre) [felmérés] | 2 |
 | `szo.tbesh` | blokk | angol (87,5%) | 2 |
 | `szo.thayer` | blokk | angol (0%) | 2 |
 | `szo.ubs_dbh` | blokk | angol (0,4%) | 2 |
 | `szo.ubs_dntg` | blokk | angol (0,3%) | 2 |
 | `szo.usz` | blokk | magyarul | 2 |
-| `szoveg.karoli` | blokk | magyarul (100%) | 1, 5 |
+| `szoveg.karoli` | blokk | magyarul (100%) | 1, 6 |
 | `szoveg.par` ★ | blokk | magyarul (100%) | 2 |
-| `t.frazis_pozicio` | nem_bekotott, adatként | magyarul (100%) | 6 |
-| `t.igehely_tartomany` | nem_bekotott, adatként | magyarul | 3 |
+| `t.bdb_karoli` ★ | nem_bekotott, adatként | magyarul (100%: 62 526 sor, 674 héber Strong) [felmérés] | 2 |
+| `t.frazis_pozicio` | nem_bekotott, adatként | magyarul (100%) | 3 |
+| `t.igehely_tartomany` | nem_bekotott, adatként | magyarul | 4 |
 | `t.kiejtes_heber_kivetelek` | nem_bekotott, adatként | magyarul (100%) | 2 |
-| `vers.eredeti` | blokk | héberül magyarul (100%: 8 513), görögül 4,9% [felmérés] | 6 |
-| `vers.gorog_morf` | blokk, új | angol (0%) | 2, 6 |
-| `vers.heber_csempe` | blokk | magyarul | 6 |
-| `vers.jelentespont` ★ | blokk, új | magyarul (100%) | 6 |
-| `vers.kapcsolat` ★ | blokk | magyarul (100%) | 3 |
-| `vers.karoli` | blokk | magyarul (100%) | 6 |
+| `vers.eredeti` | blokk | héberül magyarul (100%: 8 513), görögül magyar a fordítás után (ma 4,9%) [felmérés] | 3 |
+| `vers.gorog_morf` | blokk, új | angol (0%) | 2, 3 |
+| `vers.heber_csempe` | blokk | magyarul | 3 |
+| `vers.jelentespont` ★ | blokk, új | magyarul (100%) | 2, 3 |
+| `vers.kapcsolat` ★ | blokk | magyarul (100%) | 4 |
+| `vers.karoli` | blokk | magyarul (100%) | 3 |
 | `vers.kh` ★ | blokk | magyarul | 1 |
-| `vers.lxx_csempe` | blokk | magyarul | 6 |
-| `vers.lxx_dontes` ★ | blokk | magyarul (100%) | 6 |
-| `vers.lxx_szavak` | blokk | magyarul | 2, 6 |
-| `vers.lxx_tobblet` | blokk | magyarul | 6 |
-| `vers.lxx_versszam` ★ | blokk | magyarul | 6 |
-| `vers.macula_gorog` | blokk | magyarul | 6 |
-| `vers.macula_morf` | blokk | magyarul | 2, 6 |
-| `vers.morf_hu` ★ | blokk | magyarul (98,4%) | 2, 6 |
-| `vers.motivum` ★ | blokk | magyarul (100%) | 3, 4 |
-| `vers.nyelvtani` ★ | blokk, új | magyarul (100%) | 6 |
-| `vers.par` ★ | blokk | magyarul (100%) | 2, 5, 6 |
-| `vers.tanulmany` ★ | blokk | magyarul (100%) | 3 |
+| `vers.lxx_csempe` | blokk | magyarul | 3 |
+| `vers.lxx_dontes` ★ | blokk | magyarul (100%) | 3 |
+| `vers.lxx_szavak` | blokk | magyarul | 2, 3 |
+| `vers.lxx_tobblet` | blokk | magyarul | 3 |
+| `vers.lxx_versszam` ★ | blokk | magyarul | 3 |
+| `vers.macula_gorog` | blokk | magyarul | 3 |
+| `vers.macula_morf` | blokk | magyarul | 2, 3 |
+| `vers.morf_hu` ★ | blokk | magyarul (98,4%) | 2, 3 |
+| `vers.motivum` ★ | blokk | magyarul (100%) | 4, 5 |
+| `vers.nyelvtani` ★ | blokk, új | magyarul (100%) | 3 |
+| `vers.par` ★ | blokk | magyarul (100%) | 2, 3, 6 |
+| `vers.tanulmany` ★ | blokk | magyarul (100%) | 4 |
 | `vers.tipnr` | blokk | magyarul | 1 |
 | `vers.tsk` | blokk | magyarul | 1 |
-| `vers.ubs` | blokk | angol (0,4%) | 6 |
-| `vers.valtozat` ★ | blokk, új | magyarul | 6 |
-| `vers.versszamozas` ★ | blokk | magyarul | 6 |
+| `vers.ubs` | blokk | angol (0,4%) | 3 |
+| `vers.valtozat` ★ | blokk, új | magyarul | 3 |
+| `vers.versszamozas` ★ | blokk | magyarul | 3 |
 
-*A „Magyar” oszlop a tervezőtábla 2026-11-23-i `hu_pct`-je; a „[felmérés]” jelű hat sor a 2026-12-06-i felmérés mért száma (`PLUSZ_ADATBLOKK_FELMERES` 10.). A görög Strong-glossza (`szo.szotar@g`) magyarja az N177 döntésén múlik.*
+*A „Magyar” oszlop a tervezőtábla 2026-11-23-i `hu_pct`-je; a „[felmérés]” jelű hat sor a 2026-12-06-i felmérés mért száma (`PLUSZ_ADATBLOKK_FELMERES` 10.). A görög Strong-glosszát (`szo.szotar@g`, `vers.eredeti` görög fele) a terv magyarnak veszi, a fordítás után (a szerkesztő, 2026-12-06: „úgy vegyük figyelembe hogy le lesz forditva”; N177); ★-ot nem kap, mert a rövid görög jelentés magyarul részben máshol is megvan (a Biblia-Felfedezőben).*
 
 ### 2.9 A „nem kell” lista
 
@@ -200,7 +205,7 @@
 | `szo.oshl` | blokk | TWOT- és BDB-azonosító: nyomtatott, fizetős művekre mutat; olvasói kérdés nincs rá |
 | `szo.tw_h` | blokk | angol fordítói segédlet (translationWords); egyik út kérdésére sem felel, a lexikonlapon (4.3) él |
 | `szo.tw_g` | blokk | angol fordítói segédlet (translationWords); egyik út kérdésére sem felel, a lexikonlapon (4.3) él |
-| `szo.nyelvtani` | blokk | a szó-panel szűrője; a nyelvtani szavak szerepét a versben az új `vers.nyelvtani` adja (6.4) |
+| `szo.nyelvtani` | blokk | a szó-panel szűrője; a nyelvtani szavak szerepét a versben az új `vers.nyelvtani` adja (3.4) |
 | `szo.mcged` | blokk | © Mounce, a kereskedelmi kiadásból kizárva; a Thayer és a TBESG fedi |
 | `t.strong_parok` | nem_bekotott | együtt-előfordulási statisztika; olvasói kérdés nincs rá (a felmérés értéke 2: a Logosban van, magyarul nincs; súlyozási különbség) |
 | `t.bdb_jp_sefaria` | nem_bekotott | munkaadat a BDB-illesztéshez, nem olvasói tartalom |
@@ -210,7 +215,6 @@
 | `t.karoli_variancia` | nem_bekotott | 23 vers, a kulcsai nem egyeznek a Strong-szótárral; a szo.karoli_alakok fedi (a felmérés értéke 2; súlyozási különbség) |
 | `t.bdb_forras_javitas` | nem_bekotott | a javítás már a BDB-szövegben van; proveniencia, nem blokk |
 | `t.bdb_igehely_javitas` | nem_bekotott | a javítás már a BDB-szövegben van; proveniencia, nem blokk |
-| `t.bdb_karoli` | nem_bekotott | a szo.karoli_alakok fedi (674 szó; a felmérés értéke 2, a „fedi” indokot nem cáfolja) |
 | `t.jeloltek` | nem_bekotott | belső döntésnapló; a lexikonlap 3. szakaszáé |
 | `t.lexikon_hivatkozasok` | nem_bekotott | 35 szó, angol; a lexikonlapé |
 | `t.visszhang_megfelelok` | nem_bekotott | hatástörténet: a szerkesztő 2026-12-06-i döntése szerint a lexikonlap rétege (48 versnyi, motívumhoz kötött adat; a felmérés értéke 3, magyarul sehol) |
@@ -267,8 +271,8 @@
 
 | Kártya | Ajánlás | Indok |
 |---|---|---|
-| `vers.bsb` | nem kell | angol fordítás szavanként (CC0); az eredeti szó angol glosszáját a vers.eredeti adja, a magyar olvasónak a Károli-pár felel; máshol ingyen megvan; csak a párhuzamos nézet (FM35) hordozza |
-| `vers.nave` | nem kell | angol témanevek (0,5% magyar); egyik út kérdése sem tárgymutatóé; máshol ingyen megvan; a „Témák” fül és chip (FM15, 17, 20) hordozza. Ha mégis kell: a témanevek magyarul kb. 25 USD ×1,7 (felmérés 10.) |
+| `vers.bsb` | nem kell | angol fordítás szavanként (CC0); az eredeti szó rövid jelentését magyarul a `vers.eredeti` adja (a görögét a fordítás után), a magyar olvasónak a Károli-pár felel; máshol ingyen megvan; csak a párhuzamos nézet (FM35) hordozza |
+| `vers.nave` | nem kell | angol témanevek (0,5% magyar); egyik út kérdése sem tárgymutatóé; angolul máshol ingyen megvan; a „Témák” fül és chip (FM15, 17, 20) hordozza. A témanevek magyarra fordítása (kb. 25 USD ×1,7, `PLUSZ_ADATBLOKK_FELMERES` 10.) magyar pluszt adna, mert magyarul teljes bibliai tárgymutató nincs (W6). A mérlegelés: nem kell, mert egyik út sem kérdez tárgymutatót; döntés nincs róla |
 
 ## 3. Formapárosítás: a 47 mockup-elem a kártyákra vetítve
 
@@ -278,55 +282,55 @@
 
 | FM | Elem | Eredet | Hordozott kártya | Út | Sors | Megjegyzés |
 |---|---|---|---|---|---|---|
-| 1 | Morzsa, könyv- és fejezetválasztó | navigáció / kezelő | — | 1, 4 | marad | formája a 8. lépésben |
+| 1 | Morzsa, könyv- és fejezetválasztó | navigáció / kezelő | — | 1, 5 | marad | formája a 8. lépésben |
 | 2 | Kánon-sáv (66 gomb) | navigáció / kezelő | — | 1 | marad | formája a 8. lépésben |
-| 3 | Gyorsugró: igehely | navigáció / kezelő | — | 4 | marad |  |
-| 4 | Gyorsugró: Strong-szám → szó | saját adat | `szo.szotar`, `kereses.strong` | 2, 4 | marad |  |
-| 5 | Gyorsugró: szó (jelentés) | saját adat | `kereses.szo` | 4 | marad |  |
-| 6 | Gyorsugró: motívum-javaslat | saját adat | `vers.motivum` ★ | 3, 4 | marad |  |
-| 7 | Gyorsugró: „ebben a fejezetben” | navigáció / kezelő | `kereses.frazis` | 4 | marad |  |
-| 8 | Gyorsugró: a teljes Károli szövege | saját adat | `kereses.szo`, `kereses.frazis` | 4 | marad |  |
+| 3 | Gyorsugró: igehely | navigáció / kezelő | — | 5 | marad |  |
+| 4 | Gyorsugró: Strong-szám → szó | saját adat | `szo.szotar`, `kereses.strong` | 2, 5 | marad |  |
+| 5 | Gyorsugró: szó (jelentés) | saját adat | `kereses.szo` | 5 | marad |  |
+| 6 | Gyorsugró: motívum-javaslat | saját adat | `vers.motivum` ★ | 4, 5 | marad |  |
+| 7 | Gyorsugró: „ebben a fejezetben” | navigáció / kezelő | `kereses.frazis` | 5 | marad |  |
+| 8 | Gyorsugró: a teljes Károli szövege | saját adat | `kereses.szo`, `kereses.frazis` | 5 | marad |  |
 | 9 | ‹ › fejezetlépés, `[` `]` | navigáció / kezelő | — | 1 | marad |  |
-| 10a | Nézet: Interlineáris | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti` | 6 | marad | a kibontott rész kapcsolója (DT-F268i) |
+| 10a | Nézet: Interlineáris | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti` | 3 | marad | a kibontott rész kapcsolója (DT-F268i) |
 | 10b | Nézet: Munkaasztal | navigáció / kezelő | — | — | nem kell | nincs specifikációja, kártyát nem hordoz |
-| 11 | Téma (rendszer/világos/sötét) | navigáció / kezelő | — | 5 | marad |  |
+| 11 | Téma (rendszer/világos/sötét) | navigáció / kezelő | — | 6 | marad |  |
 | 12 | Hozzáférési szint-váltó | navigáció / kezelő | — | — | nem kell | mockup-segéd: a valódi olvasóban a szintet a jogosultság adja (DT990) |
 | 14 | Forrás-, számláló- és útmutató-doboz | saját adat | — | — | kérdés | kártyát nem hordoz; ajánlás: nem kell, a forrás és az „angol eredeti” jelölés a blokk saját fejlécében áll (DT991) |
-| 15 | Jelölő-chipek: kapcsolt szavak, kereszthivatkozás, motívum, témák | saját adat | `szoveg.par` ★, `vers.kh` ★, `vers.tsk`, `vers.motivum` ★, `vers.nave` | 1, 2, 3 | marad | ezek a rétegkapcsolók; a „témák” chip a vers.nave kérdésével dől el |
-| 16 | Vers-margójelek `↗n #n Mn` | saját adat | `vers.kh` ★, `vers.tsk`, `vers.motivum` ★ | 1, 3 | marad | az A0-n alapból ki (DT-F268j); a számot a generátor írja (a mockup 3,6 MB-ot elemzett a böngészőben) |
-| 17 | Vers-műveletek: Részletek, Kereszthiv. (n), Témák (n) | saját adat | `vers.karoli`, `vers.tsk`, `vers.nave` | 1, 6 | marad | a vers nézet nyitója |
+| 15 | Jelölő-chipek: kapcsolt szavak, kereszthivatkozás, motívum, témák | saját adat | `szoveg.par` ★, `vers.kh` ★, `vers.tsk`, `vers.motivum` ★, `vers.nave` | 1, 2, 4 | marad | ezek a rétegkapcsolók; a „témák” chip a vers.nave kérdésével dől el |
+| 16 | Vers-margójelek `↗n #n Mn` | saját adat | `vers.kh` ★, `vers.tsk`, `vers.motivum` ★ | 1, 4 | marad | az A0-n alapból ki (DT-F268j); a számot a generátor írja (a mockup 3,6 MB-ot elemzett a böngészőben) |
+| 17 | Vers-műveletek: Részletek, Kereszthiv. (n), Témák (n) | saját adat | `vers.karoli`, `vers.tsk`, `vers.nave` | 1, 3 | marad | a vers nézet nyitója |
 | 18 | Másolás forrással | navigáció / kezelő | — | 1 | marad |  |
-| 19 | Szóra koppintás → lebegő szókártya | saját adat | `vers.par` ★, `szo.szotar`, `szo.bdb_apparatus` ★, `szo.karoli_alakok` ★, `szo.elofordulas` | 2, 5 | marad |  |
-| 20 | Panelfülek: Vers, Szó, Kereszthiv., Témák, Motívum | saját adat | `vers.heber_csempe`, `szo.szotar`, `vers.kh` ★, `vers.nave`, `vers.motivum` ★ | 1, 2, 3, 6 | marad | a fülek rendje a mockupon; a „Témák” fül a vers.nave kérdésével dől el |
-| 21 | Blokk-ugró, „mind össze/szét”, blokkcímre csukás | navigáció / kezelő | — | 2, 6 | marad | a mélységváltó helye |
-| 22 | Panelbeli hivatkozások | navigáció / kezelő | — | 2, 3 | marad |  |
+| 19 | Szóra koppintás → lebegő szókártya | saját adat | `szo.ebben` ★, `vers.par` ★, `szo.szotar`, `szo.bdb_apparatus` ★, `szo.karoli_alakok` ★, `szo.elofordulas` | 2, 6 | marad | elöl a versre érvényes jelentés (2.2) |
+| 20 | Panelfülek: Vers, Szó, Kereszthiv., Témák, Motívum | saját adat | `vers.heber_csempe`, `szo.szotar`, `vers.kh` ★, `vers.nave`, `vers.motivum` ★ | 1, 2, 3, 4 | marad | a fülek rendje a mockupon; a „Témák” fül a vers.nave kérdésével dől el |
+| 21 | Blokk-ugró, „mind össze/szét”, blokkcímre csukás | navigáció / kezelő | — | 2, 3 | marad | a mélységváltó helye |
+| 22 | Panelbeli hivatkozások | navigáció / kezelő | — | 2, 4 | marad |  |
 | 23 | Legutóbb (előzmények) | navigáció / kezelő | — | 1 | marad |  |
 | 24 | Billentyűk `j k [ ] / g` | navigáció / kezelő | — | 1 | marad | asztali gépen |
-| 25 | Aa: betű, sorköz, család, sorszélesség, versszám, tördelés | navigáció / kezelő | — | 5 | marad |  |
+| 25 | Aa: betű, sorköz, család, sorszélesség, versszám, tördelés | navigáció / kezelő | — | 6 | marad |  |
 | 26 | Előfordulás-kiemelés, előző/következő/törlés | más szoftver mintája (F7), saját adattal | `t.frazis_pozicio`, `szo.elofordulas` | 2 | kérdés | ajánlás: marad (egy koppintás, a Károli–Strong adatból) |
 | 27 | Jobb szélső előfordulás-sáv | más szoftver mintája (F7), saját adattal | `szo.elofordulas` | 2 | kérdés | ajánlás: nem kell (a 26 elég; telefonon nincs helye) |
 | 28 | Kereszthivatkozás-előnézet hoverre és koppintásra | más szoftver mintája (F9), saját adattal | `vers.kh` ★, `vers.tsk` | 1 | kérdés | ajánlás: marad (megspórol egy lapváltást) |
 | 29 | „Szövegek megjelenítése a hivatkozások alatt” | más szoftver mintája (F9), saját adattal | `vers.kh` ★, `vers.tsk` | 1 | kérdés | ajánlás: nem kell (a 28 elég) |
-| 30 | Interlineáris sor és kapcsoló | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.jelentespont` ★ | 6 | marad | a kibontott rész formája (DT-F268i) |
+| 30 | Interlineáris sor és kapcsoló | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.jelentespont` ★ | 3 | marad | a kibontott rész formája (DT-F268i) |
 | 31 | Fejezet-kalauz, 5 kártya, kattintható sávok | más szoftver mintája (F15) | — | 1 | kérdés | kártyája nincs a 122 között; a mockupon dől el (DT1075, DT-F268h) |
-| 32 | Elemzés fül (szavankénti táblázat) | saját adat | `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.nyelvtani` ★, `vers.gorog_morf` | 6 | marad | a 30-cal egy réteg két formája; a mockup választ |
+| 32 | Elemzés fül (szavankénti táblázat) | saját adat | `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.nyelvtani` ★, `vers.gorog_morf` | 3 | marad | a 30-cal egy réteg két formája; a mockup választ |
 | 33 | ◆ nevek és névkártya | saját adat | `vers.tipnr` | 1 | marad |  |
 | 34 | „nevek” chip | saját adat | `vers.tipnr` | 1 | marad | a 33 kapcsolója |
-| 35 | Párhuzamos nézet: 5 oszlop | más szoftver mintája (F2), saját adattal | `vers.karoli`, `biblia.tahot`, `biblia.lxx`, `vers.bsb`, `biblia.kjv` | 6 | kérdés | ajánlás: csak a bibliaválasztó oszlopai (Károli, héber, görög, LXX), angol oszlop nélkül |
-| 36 | KWIC: 8 szűrő-tengely, fazettás számlálók | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 4 | kérdés | a 36–42 együtt: ajánlás: marad a szó-lap teljes mélységén (R3), mert a Károli-pár és az LXX oszlop a mi pluszunk |
-| 37 | KWIC: aktív szűrő-címkék, „Minden szűrő törlése” | más szoftver mintája (F6), saját adattal | — | 2, 4 | kérdés | a 36-tal együtt |
-| 38 | KWIC: 6 rendezési szempont | más szoftver mintája (F6), saját adattal | — | 2, 4 | kérdés | a 36-tal együtt |
-| 39 | KWIC: kontextus 4 / 7 / 12 szó | más szoftver mintája (F6), saját adattal | — | 2, 4 | kérdés | a 36-tal együtt |
-| 40 | KWIC: oszlop-kapcsolók és „pár nélküli versek” | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 4 | kérdés | a 36-tal együtt |
-| 41 | KWIC: sor lenyitása | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 4 | kérdés | a 36-tal együtt |
-| 42 | KWIC: „Továbbiak” | más szoftver mintája (F6), saját adattal | — | 2, 4 | kérdés | a 36-tal együtt |
-| 43 | MOT: eloszlás könyvenként, könyvre szűrés | saját adat | `lex.2` | 3 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
-| 44 | MOT: ívdiagram | saját adat | — | 3 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
-| 45 | MOT: előfordulás-lista, elemző panel | saját adat | `lex.2` | 3 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
-| 46 | MOT: kizárt jelöltek indok szerint | saját adat | `lex.3` | 3 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
-| 47 | MOT: példagombok, igehely-chipek | saját adat | — | 3 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
+| 35 | Párhuzamos nézet: 5 oszlop | más szoftver mintája (F2), saját adattal | `vers.karoli`, `biblia.tahot`, `biblia.lxx`, `vers.bsb`, `biblia.kjv` | 3 | kérdés | ajánlás: csak a bibliaválasztó oszlopai (Károli, héber, görög, LXX), angol oszlop nélkül |
+| 36 | KWIC: 8 szűrő-tengely, fazettás számlálók | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 5 | kérdés | a 36–42 együtt: ajánlás: marad a szó-lap teljes mélységén (R3), mert a Károli-pár és az LXX oszlop a mi pluszunk |
+| 37 | KWIC: aktív szűrő-címkék, „Minden szűrő törlése” | más szoftver mintája (F6), saját adattal | — | 2, 5 | kérdés | a 36-tal együtt |
+| 38 | KWIC: 6 rendezési szempont | más szoftver mintája (F6), saját adattal | — | 2, 5 | kérdés | a 36-tal együtt |
+| 39 | KWIC: kontextus 4 / 7 / 12 szó | más szoftver mintája (F6), saját adattal | — | 2, 5 | kérdés | a 36-tal együtt |
+| 40 | KWIC: oszlop-kapcsolók és „pár nélküli versek” | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 5 | kérdés | a 36-tal együtt |
+| 41 | KWIC: sor lenyitása | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 5 | kérdés | a 36-tal együtt |
+| 42 | KWIC: „Továbbiak” | más szoftver mintája (F6), saját adattal | — | 2, 5 | kérdés | a 36-tal együtt |
+| 43 | MOT: eloszlás könyvenként, könyvre szűrés | saját adat | `lex.2` | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
+| 44 | MOT: ívdiagram | saját adat | — | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
+| 45 | MOT: előfordulás-lista, elemző panel | saját adat | `lex.2` | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
+| 46 | MOT: kizárt jelöltek indok szerint | saját adat | `lex.3` | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
+| 47 | MOT: példagombok, igehely-chipek | saját adat | — | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
 
-**Ami a mockupról hiányzott, és most egy úton áll** (a Fable 1. pontja): a Károli–héber versmegfeleltetés (`vers.versszamozas`, `vers.lxx_versszam`: 6.7), a magyar BDB és Thayer (`szo.bdb_apparatus`, `szo.magyar_gorog`: 2.2, 2.8), a Károli-alakok (`szo.karoli_alakok`: 2.5), az LXX-fordítói döntések (`vers.lxx_dontes`: 6.5), a kiejtés (`szo.kiejtes`: 2.3); az új kártyákból a szövegváltozat (`vers.valtozat`: 6.6), a versre érvényes jelentés (`vers.jelentespont`: 6.3) és a nyelvtani szavak (`vers.nyelvtani`: 6.4).
+**Ami a mockupról hiányzott, és most egy úton áll** (a Fable 1. pontja és a pluszunk felmérése): a Károli–héber versmegfeleltetés (`vers.versszamozas`, `vers.lxx_versszam`: 3.7), a versre érvényes jelentés a szókártyán elöl (`szo.ebben`, `vers.jelentespont`: 2.2, 3.3), a magyar BDB és Thayer (`szo.bdb_apparatus`, `szo.magyar_gorog`: 2.3, 2.9), a BDB idézett alakja a Károli szavával (`t.bdb_karoli`: 2.10), a Károli-alakok és a fordított mutató (`szo.karoli_alakok`: 2.6, 5.3), az LXX-fordítói döntések (`vers.lxx_dontes`: 3.5), a kiejtés (`szo.kiejtes`: 2.4); az új kártyákból a szövegváltozat (`vers.valtozat`: 3.6) és a nyelvtani szavak (`vers.nyelvtani`: 3.4).
 
 ## 4. A szerkesztő első döntése (⛔)
 
