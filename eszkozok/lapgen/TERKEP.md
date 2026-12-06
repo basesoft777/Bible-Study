@@ -53,7 +53,7 @@
 - **motivum_id** — más motívum azonosítója link nélkül a kész lap látható szövegében (218c, a MOTIVUM_ID tétele).
   ny: talalatok()
 - **munkaszo** — három kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
-  ny: mondat_reszek(), munkaszo_talalatok(), szamkezdet_talalatok(), tabla_ismetlesek(), kapu(), tabla_jegyzetek() · imp: ismetles, konfig, md/iro, szamitas/vizsgalat, szoveg
+  ny: maszk(), mondat_reszek(), munkaszo_talalatok(), szamkezdet_talalatok(), tabla_ismetlesek(), kapu(), tabla_jegyzetek() · imp: ismetles, konfig, md/iro, szamitas/vizsgalat, szoveg
 - **nevelo** — a lista- és táblaelem névelő-kapuja, a cella típusa szerint (F241.5b, D16 (c)).
   ny: elemek(), nevelos(), nevelo_helye(), mentes(), mentes_fv(), talalatok(), NeveloHiba, kapu() · imp: bemenet/jegyzek, szoveg
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
@@ -67,7 +67,7 @@
 - **szokincs** — a szókincs-kapu: a lapra kerülő kézi és sablonszöveg két hibája (F241.5b, D11 (1), D12, D15, D17).
   ny: talalatok(), bevezetett(), tagabb_nev()
 - **szoveg** — a lap szövegének típusai (alapszabály: DT823).
-  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
+  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
 
 ## Réteg: bemenet
 
