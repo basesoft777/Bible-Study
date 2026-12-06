@@ -28,7 +28,7 @@ Nem ellenőrzött: `olvaso.js`, `oldalak.py` (a 3. megoldásához); a motívumla
 
 *A szerkesztő kérése szó szerint: „Most nézd át a Biblia tanulmányozó szoftverek felülete - mockupjait . Mérd fel , ha lehet összegzőin tervezd meg , hogy ezeket hogyan lehet/lehetne statikusan megoldani. Kerüljön az előző terv-felmérésbe.” Modell: `claude-sonnet-5-5`. Csak dokumentum és mérés; döntés nem született, munka nem indult. Az olvasó-munka a próbalapig szünetel (`IRANY.md`), ez a felmérés a szerkesztő kérésére fut.*
 
-**Lelet:** a „Biblia tanulmányozó szoftverek felülete” session (880 üzenet) 12 mockupot készített; interaktív elemeik 47 sort adnak, ebből 29 S, 12 K, 2 A, 3 U, 1 N (15 elem nem szerepelt a [felület-felmérésben](OLVASO_FELULET_STATIKUSAN_2026-12-01.md), 32 már besorolt). A két felmérés 10 megoldás nélküli pontjából 5-re van statikus út (K vagy S), 3-ra nincs (D4 AI-keresés; F12 szabad morfológiai szűrés és F13 szerkezeti keresés, mindkettő DT1000 szerint szerveres), 2 elvetve (hang, kvíz: DT1001). Két besorolás a 12-01-hez képest megváltozik: a párhuzamos nézet K helyett S (a mockup egy fejezeti töredékből rajzolja), és a Károli-szöveg teljes keresése A helyett K (statikus index, mért 2,5 MB gzip). A mockup-technikai leírás hét szerver-töredék végpontot ír elő; ezek mindegyikének van statikus megfelelője (lent).
+**Lelet:** a „Biblia tanulmányozó szoftverek felülete” session (880 üzenet) 12 mockupot készített; interaktív elemeik 47 sort adnak, ebből 29 S, 12 K, 2 A, 3 U, 1 N (14 elem nem szerepelt a [felület-felmérésben](OLVASO_FELULET_STATIKUSAN_2026-12-01.md), 3 részben eltér tőle, 30 azonosan besorolt). A két felmérés 10 megoldás nélküli pontjából 5-re van statikus út (K vagy S), 3-ra nincs (D4 AI-keresés; F12 szabad morfológiai szűrés és F13 szerkezeti keresés, mindkettő DT1000 szerint szerveres), 2 elvetve (hang, kvíz: DT1001). Két besorolás a 12-01-hez képest megváltozik: a párhuzamos nézet K helyett S (a mockup egy fejezeti töredékből rajzolja), és a Károli-szöveg teljes keresése A helyett K (statikus index, mért 2,5 MB gzip). A mockup-technikai leírás hét szerver-töredék végpontot ír elő; ezek mindegyikének van statikus megfelelője (lent).
 
 *Proveniencia: scope=a session átirata (list_events, a saját üzenetei), a 10 artifact (get_artifact: cím és verzió), a KWIC-artifact HTML-je, a repóba archivált építő-szkriptek (`eszkozok/olvaso_mockup/`), a docs-leírás (`/r/…` végpontok), a `pardes.db` (építés 2026-11-22T17:57:40Z, csak olvasás) | forras=a sorok forrásoszlopa; mérések: `naplok/OLVASO_STATIKUS_MOCKUP_2026-12-06/mere/*.py` | ts=2026-12-06. A mockupok a `pardes.db` 2026-10-14-i építéséből készültek, a mérések újabb adatbázison futottak.*
 
@@ -109,7 +109,7 @@ Kategóriák: S, K, A, U, N, mint a 12-01-ben. A 13. számot („A mockup magyar
 | 46 | MOT: kizárt jelöltek indok szerint csoportosítva | `mot:133` | S | | új (M43 melléklete) |
 | 47 | MOT: példagombok, igehely-chipek | `mot:300, 316, 335` | S | | új |
 
-Összeg: **47 elem: 29 S, 12 K, 2 A, 3 U, 1 N.** Új a 12-01-hez képest: 6, 7, 8 (más osztállyal), 10b, 14, 16, 21, 22, 24, 29, 34, 44–47 (15 elem). A KWIC-sorok (36–42) mindkét KWIC-mockupban ugyanazok; a KWIC-artifact a leírásban szerveroldali megvalósítást ír elő (`szo.kwic` blokk, `/r/kwic/…`, SQL-lel), ez a DT990-ben szólaponkénti fájl.
+Összeg: **47 elem: 29 S, 12 K, 2 A, 3 U, 1 N.** Új a 12-01-hez képest 14 elem (6, 7, 10b, 14, 16, 21, 22, 24, 29, 34, 44–47), részben eltér 3 (8: más osztállyal; 15; 35: más osztállyal), vagyis 17 sor érinti a 12-01-et. A KWIC-sorok (36–42) mindkét KWIC-mockupban ugyanazok; a KWIC-artifact a leírásban szerveroldali megvalósítást ír elő (`szo.kwic` blokk, `/r/kwic/…`, SQL-lel), ez a DT990-ben szólaponkénti fájl.
 
 ### 3. Mérések és tervek
 
@@ -146,7 +146,7 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 
 **P7. Szókártya vers-kontextus és BDB vers-jelölés (FM32, M22, M23, D3).** A vers-töredék már tartalmazza a szavankénti sorokat (a V6 Elemzés-fül ezt mutatja be: `vers.par`, `vers.eredeti`, `vers.morf_hu`). Az „Ebben a versben” a szólap és a betöltött vers kliensoldali összeillesztése (`?ig=`); a BDB vers-jelöléshez a vers-töredékbe kerül a (Strong → jelentés-sorszám) lista, a szólap ez alapján emel ki. Az adat a db-ben megvan (`bdb_vers_jelentes`: 162 053 sor); a mérete az OFF:179 szerint 0,91 MB gzip, nem mértem újra.
 
-**P8. Fejezet-szintű összesítések (FM16, 30, 31).** A fejezet-kalauz, a margójel-számok és az interlineáris réteg adatát a generátor számolja fejezetenként, és a fejezetfájlba vagy mellé írja; a mockup a böngészőben a vers-töredékekből számol, és ez nem skálázódik. A 12-01 M28-ja ugyanezt mondta; most a mockup kódja igazolja. Méret nem mért (az interlineáris réteghez 598 715 `token_par` sor tartozik).
+**P8. Fejezet-szintű összesítések (FM16, 30, 31).** A fejezet-kalauz, a margójel-számok és az interlineáris réteg adatát a generátor számolja fejezetenként, és a fejezetfájlba vagy mellé írja; a mockup a böngészőben a vers-töredékekből számol, és ez nem skálázódik. A 12-01 M28-ja ugyanezt mondta; most a mockup kódja igazolja. Méret nem mért (az interlineáris réteghez 598 715 `token_par` sor tartozik); a technikai leírás szerint a beágyazott interlineáris réteg +20–30% lapméretet adna, ezért külön töredéket javasol (a leírás állítása, nem mért).
 
 **P9. Szabadszavas keresés a tanulmányokban (D2).** A lekérdezés-felmérés javaslata marad: építési idejű index (9 cikk, kb. 0,37 MB). Mit kereshet a nem fizető, a szerkesztő dönti (N259 (2)); nem mértem újra.
 
@@ -163,16 +163,16 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 |---|---|---|
-| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | N-F241p |
-| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | N-F241p |
-| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | N-F241q |
-| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | N-F241s |
+| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | N-F267a |
+| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | N-F267a |
+| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | N-F267b |
+| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | N-F267c |
 | 5 | A párhuzamos nézet fejezeti töredékként (S), rétegenkénti offline csomagokkal (kb. 6,85 MB gzip) | DT999 |
-| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | N-F241u |
+| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | N-F267e |
 | 7 | A szókártya vers-kontextusa és a BDB vers-jelölés a vers-töredékből, szerver nélkül | N259 |
-| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | N-F241v |
+| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | N-F267f |
 | 9 | A tanulmány-keresés építési idejű indexe és a nem fizetők hatóköre | N259 |
-| 10 | A Munkaasztal-nézet: kell-e, és mit tud | N-F241t |
+| 10 | A Munkaasztal-nézet: kell-e, és mit tud | N-F267d |
 | 11 | Az AI- és jelentés-alapú keresés | elvetve: kizárva („most ne”, ARCH:16), nincs statikus út |
 | 12 | A szabad morfológiai szűrés és a szerkezeti keresés szerveres, fizetős rétegként | DT1000 |
 | 13 | Az olvasási terv bevétele (S + U), a hang és a kvíz nem | DT1001 |
@@ -185,4 +185,4 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 - A mérések adatbázisa újabb a mockupokénál (2026-10-14 helyett 2026-11-22); más számok jöhetnek, a nagyságrend nem várható eltérőnek.
 - A docs-leírást a végpontlistáig olvastam (158 601 karakter, szkripttel kigyűjtve); a panelek tartalmi leírását nem.
 - A KWIC mérése a Macula-tokenekre (héber) vonatkozik; a mockup szerinti jelentés- és vonzat-szűrőket nem tartalmazza.
-- A javaslatok N-helyőrzői (`N-F241p`, `q`, `s`, `t`, `u`, `v`) az ág `nyitott/uj/` fájljában állnak; a betűk ütközését a CI (E26) ellenőrzi.
+- A javaslatok N-helyőrzői (`N-F267a`–`N-F267f`) az ág `nyitott/uj/` fájljában állnak; a betűk ütközését a CI (E26) ellenőrzi.
