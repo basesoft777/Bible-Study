@@ -3,8 +3,10 @@ feladat: 269
 cim: A hibafajtánkénti javítás első köre: a BDB-példa jelentéscímkeként és a nem bibliai sorrendű igehelyek (241 Z20, 1. kör)
 kod: HIBAFAJTA1
 tipus: feladat
-allapot: fut
+allapot: lezarva
 ag: claude/f269-hibafajta1
+pr: 1058
+lezarva_osszegzes: "a 21 S1-helyből 21 eltűnt (HF01 13, HF02 8), a HF113 5 helye is; négy új kész-lap kapu, a javított lapon 0/3/0 (a 3 a HF130 'Sir' adata, F241-K3: külön adat-PR); a régi hét kapu 29/109/43 változatlan; visszaesés-kapu RENDBEN; kb. 1,6 session-óra + két kapufutás, 2 gyors-próba-generálás"
 fazis: folyamat
 munka: folyamat
 modell: opus
