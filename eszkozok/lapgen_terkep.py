@@ -392,6 +392,8 @@ def terkep(gyoker=ROOT):
           '',
           '# A lapgenerátor modultérképe',
           '',
+          '**Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.',
+          '',
           '%d modul (ebből %d teszt); %d sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve %d. '
           'Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok '
           '`szakasz` mezője. Az `md/` = `megjelenites/md/`.'
