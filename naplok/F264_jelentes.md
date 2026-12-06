@@ -8,7 +8,7 @@ A gépi teszt (5 eset) a Z16 7. átadó mintamondatát, a másik átadó fájlne
 ## A menet
 - Kód: `eszkozok/ellenorzes/szabalyok.py` (E48), teszt: `test_szabalyok.py` `E48Teszt`; a SEMA 3.11 kapulistája újragenerálva.
 - Szabályszöveg: `CSAPDAK.md` „Az átadó önálló” (egy hely); a `MUNKAMENET.md` „Lépéshatári átadás” szakaszba csak egy hivatkozó tagmondat került, és az induló teher mért adata (100–120 ezer token) a `CSAPDAK.md`-be költözött, hivatkozással, így a mindig betöltött szakasz nem nőtt érdemben (integrátori feltétel, DT944/DT952).
-- A 2026-12-01-i döntés (DT1004) kivétele: `dontesek/uj/folyamat-harom-08378c.md` (DT-F264) és az `IRANY.md` kilencedik kivétel-mondata (39 sor).
+- A 2026-12-01-i döntés (DT1004) kivétele: `dontesek/uj/folyamat-harom-08378c.md` (DT1054) és az `IRANY.md` kilencedik kivétel-mondata (39 sor).
 
 ## Ellenőrzés
 `push_elott.py --gyors` 0 HIBA (a PR címe `[ELLENŐRZŐ]` előtaggal). A teljes `push_elott.py` megáll, mert a diff a lapgen-tesztsort is futtatná (F251), a helyi gépen pedig az nem megy; a teljes sort a CI futtatja. A független ellenőr jelentése alább.
