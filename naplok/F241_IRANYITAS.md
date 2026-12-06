@@ -39,6 +39,10 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A szerkesztő szava, 2026-12-06:** „Igen, Z17-től” (a kérdés: „A 20 órás megállási pont a Z17-től számoljon (mondatfajtás javítás)?”).
 - **A szabály:** a DT1065 megállási pontja (kb. 20 session-óra, Z21) munkaidőben számol, a commit-időbélyegekből; a 60 percnél hosszabb rés szünet, az éjszakai és a nappali szünet nem számít. A számolás a Z17-től indul, a Z16 nem számít bele. Eddig kb. 5,0 munkaóra: Z17–Z18 (#1035) 2,6 · Z19 (#1047) 0,8 · Z20 1. kör (#1058) 1,6. A gazda körönként a jelentésében a kör munkaidejét adja (kezdés–vég, szünetek nélkül).
 
+### D5 — gazdacsere a részmérés-pontnál, tömörítés nélkül (DT-F241g)
+- **A szerkesztő szava, 2026-12-06:** „Igen, ott cserélj” (a kérdés: „A részmérés-pontnál új, tömörítés nélküli gazda induljon?”). Előzmény: a tervező gazda (VPS) automatikusan tömörített („ran out of context”), mert a DT1067 600 ezres cserehatára nála nem volt beállítva (`PARDES_CSERE_KUSZOB`), és a tömörítés előbb jött; ezzel a kód részletes megértése, amelyet a DT1067 védett, elveszett. A szerkesztő előtte: „ne engess auto compactálni ezt a sessiont”.
+- **A teendő:** a mostani tervező gazda az F270 1. szakaszát a ⛔ részmérés-pontig (az első 7 hibafajta után) viszi; ott teljes átadót ír a `naplok/`-ba, pusholva, a köre záró üzenetének első mondata: „átadó kész: <útvonal>”, és nem folytat. Az új tervező gazda indulástól automatikus tömörítés nélkül (`DISABLE_AUTO_COMPACT=1`, ill. `autoCompactEnabled: false` a VPS-en) és beállított `PARDES_CSERE_KUSZOB`-bal indul; a cserehatár a tényleges kontextusablak alatt van (a DT1067 600 ezre, ha az ablak elbírja). A beállítást az integrátor végzi az indításnál.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
