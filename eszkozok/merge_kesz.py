@@ -99,9 +99,9 @@ def elso_hiba(futas, fut):
         return ''
     sorok = []
     for s in ki.splitlines():
-        s = re.sub(r'\x1b\[[0-9;]*m', '', s)
-        if 'HIBA' not in s and 'FAIL:' not in s:
-            continue
+        if '[36;1m' in s or ('HIBA' not in s and 'FAIL:' not in s):
+            continue   # a shell-lépés visszhangolt forrássora (színkóddal) nem hiba
+        s = re.sub(r'(?:\x1b|\^)\[[0-9;]*m', '', s)
         reszek = s.split('\t', 2)
         s = reszek[2] if len(reszek) == 3 else s
         s = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z\s*', '', s).strip()

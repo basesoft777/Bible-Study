@@ -83,6 +83,12 @@ class Tesztek(unittest.TestCase):
         self.assertTrue(sor.startswith('#1035 NEM: bukott: e2_e37, tesztek_1 — első HIBA: E37 HIBA: hiányzó fájl x | FAIL: teszt_y'), sor)
         self.assertIn(['gh', 'run', 'view', '77', '--log-failed'], f.hivasok)
 
+    def test_visszhang_es_szinkod_kiszurve(self):
+        log = ('e\tl\t2026-12-06T12:13:51.1Z ^[[36;1mgrep -F HIBA x^[[0m\n'
+               'e\tl\t2026-12-06T12:14:04.9Z - `HIBA` a.yml:0 -- cím\x1b[0m\n')
+        sor, _ = mk.fo(6, fut=Hamis([pr(ellenorzesek=[futas('e', 'FAILURE', '5')])], naplo_ki=log))
+        self.assertTrue(sor.endswith('első HIBA: - `HIBA` a.yml:0 -- cím'), sor)
+
     def test_hibaszoveg_rovidul(self):
         v = pr(ellenorzesek=[futas('e', 'FAILURE', '5')])
         f = Hamis([v], naplo_ki='\n'.join('HIBA ' + 'x' * 150 for _ in range(5)))
