@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "0cb85c42a"
+   "commit": "bf2c3f678"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8674,6 +8674,18 @@
      "🟢"
     ],
     "sor": 1006,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1079",
+    "feladat": "Gazdacsere a részmérés-pontnál, tömörítés nélkül (F241, F270; 2026-12-06)",
+    "kerdes": "A részmérés-pontnál új, tömörítés nélküli gazda induljon? A mostani tervező gazda (VPS) automatikusan tömörített („ran out of context”), mert a DT1067 600 ezres cserehatára nála nem volt beállítva (`PARDES_CSERE_KUSZOB`), és a tömörítés előbb jött; ezzel a kód részletes megértése, amelyet a DT1067 védett, elveszett.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1007,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
