@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "eef5dc8b1"
+   "commit": "03726eb19"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8595,6 +8595,18 @@
      "✅"
     ],
     "sor": 998,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1071",
+    "feladat": "Az integrátor gépi lépései nem az Opus-kontextusban futnak: szkript és olcsó alügynök (2026-12-06)",
+    "kerdes": "Az integrátor (Opus, high) munkájának nagyobb része gépi: CI-várás, merge a fejen, ősellenőrzés, jegyzet-leltár és doku-PR, helyőrző-átírás, archiválás; PR-onként 3–4 lépés, a nyers kimenet a kontextusba kerül, és az a cserét gyorsítja (az előd kontextusa kb. 2,5 óra alatt telt 300 ezerre; az utódé 217 ezer token volt kb. 1,5 óra után, ebből 140 ezer üzenet és eszközkimenet; a gépi és ítéleti rész aránya nem mért). A szerkesztő: „az integrátor sessionok is pazarlóak, opus high végez egyszerű műveleteket”.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 999,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
