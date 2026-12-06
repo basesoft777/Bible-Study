@@ -37,7 +37,13 @@ A kapuk a main lapján több helyet találnak, mint a Z19 olvasója: a HF02-nél
    - A KIZARASOK mellékletek és az olvasási naplók bájtra azonosak.
    - Más eltérés nincs.
 6. **A javított lap gyors próbája** (110,6 mp): az új kapuk 0 / 3 / 0 (a 3 = HF130), a régi hét 29 / 109 / 43, változatlan.
-7. **⛔ (a brief 3. lépés 4.).** A javított lapszöveg jóváhagyása és a HF130 adatkérdése az integrátorhoz megy: `naplok/F269_kerdes.md` (F241-K2, F241-K3, `var`).
+7. **⛔ (a brief 3. lépés 4.).** A javított lapszöveg jóváhagyása és a HF130 adatkérdése az integrátorhoz ment: `naplok/F269_kerdes.md` (F241-K2, F241-K3; köztes push f2192e88). **Válasz** (`naplok/F241_IRANYITAS.md` „Nyitott kérdések”, main 7bf1cef8, #1054):
+   - **F241-K2:** „Jóváhagyva mindhárom, a kérdésfájl példáinak alakjában”, a HF01 esési szabályával együtt. A HAMART táblasorainak helyváltozása elfogadott mellékhatás.
+   - **F241-K3:** „Javítjuk: külön, kis adat-PR, nem az F269-ben”, a gazda készíti az F269 PR-ja után.
+8. **Visszaesés-kapu** (`visszaeses_kapu.py <ID> --uj <javított lap> --regi <a main 3bbc9f9a lapja>`): mindhárom lapon RENDBEN, egyik kategóriában sincs több találat. Elfogadási sor nem kellett.
+   - A kimenet 4 `ELAVULT ELFOGADÁS` sort jelez az `adat/visszaeses_elfogadas.tsv`-ben (TEREMT ANGOL_SOR 1 → 2; HAMART ANGOL_SOR 2 → 3 és VISSZHANG 0 → 2; ISTENTISZT ANGOL_SOR 1 → 3). Ezek régebbi elfogadások, a mostani mérésben a növekedés már nincs.
+   - Ezekhez a sorokhoz nem nyúltam (nem e kör tétele); a szerkesztőre, ill. az integrátorra vár.
+9. **Teljes push előtti kapu** (f2192e88): 0 HIBA, a lapgen-tesztsorban nincs új bukás (1 609 mp). A záró dokumentum-commit után a részleges kapu ismeretlen fájl miatt teljes kaput indított; ezt a saját futásomat a válasz beírása előtt leállítottam, és a végleges fejen egyszer futtattam újra (l. Zárás).
 
 ## Technikai döntések (DT920)
 
@@ -59,7 +65,10 @@ A kapuk a main lapján több helyet találnak, mint a Z19 olvasója: a HF02-nél
 - **Tesztek:** `teszt_f269` 10 és `teszt_hibafajta` 57 teszt zöld. A teljes push előtti kapu (`push_elott.py`, f2192e88) 0 HIBA, a lapgen-tesztsorban nincs új bukás (1 609 mp).
 - **Ár:** kb. 1,6 session-óra, 2 gyors-próba-generálás (109,2 és 110,6 mp), 1 csak-kapu futás, 1 teljes lapgen-tesztsor.
 - **Könnyített zárás** (DT1064 (1), a brief 3. lépés 5.): független ellenőr nem futott. A kódot a gazda soronként átnézte, a lapot a main lapjához mérte; a mérés a lapon az integrátoré. A gép (`feladatok.py szint 269`) `teljes` szintet mond, mert a brief az `eszkozok/lapgen/`-et írja; a brief könnyített zárását követtem.
+- **Visszaesés-kapu:** mindhárom lapon RENDBEN.
+- **Kérdések:** F241-K2 jóváhagyva. F241-K3: külön adat-PR az F269 után, a gazdától.
 - **Nyitott:**
-  - F241-K2 (a javított lapszöveg jóváhagyása, ⛔) és F241-K3 (a „Sir” adat) `var` állapotban: `naplok/F269_kerdes.md`.
-  - A H8034 „folyóé” megfigyelés sorolása.
-- **Merge:** az integrátoré, az F241-K2 válasza után.
+  - a „Sir” adat-PR (F241-K3);
+  - a H8034 „folyóé” megfigyelés sorolása;
+  - a 4 elavult elfogadási sor.
+- **Merge:** az integrátoré; az integrátor a PR-on a lapot nézi.
