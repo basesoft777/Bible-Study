@@ -3,8 +3,9 @@ feladat: 267
 cim: A három próbalap friss, nem javító átolvasása és a hibafajták súlyosság szerinti sorolása (241 Z19, alapmérés)
 kod: FRISSOLVASO
 tipus: felmeres
-allapot: nem_indult
+allapot: fut
 modell: opus
+ag: claude/f267-z19-friss-olvaso
 sav: CONTENT
 alap: PR #1040 merge-e után
 merce_vakfolt: egy olvasás nem talál meg minden hibát, és a súlyosság az olvasó ítélete; a lapra nem került mondatot és a meg nem látott értékosztályt (egy-, nulla-, többelemes változat) az olvasó a lapon nem látja, azt csak a leltár listája mutatja; a sorolás nem mondja meg, mennyibe kerül a javítás
