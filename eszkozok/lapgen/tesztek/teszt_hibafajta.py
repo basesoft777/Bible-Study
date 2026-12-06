@@ -335,6 +335,60 @@ class AllitasSzam(unittest.TestCase):
         self.assertEqual(fajtak.count('SZAM_EGYEZTETES'), 1)
 
 
+class ZajSzukites(unittest.TestCase):
+    """A zajszűkítés (F266.7; 1. ellenőrzés 5.): minden pontra rossz és helyes példa."""
+
+    def test_a_statikus_jelmagyarazat_es_kolofon_nem_allit_az_adatrol(self):
+        mondat = '- **Remez** — csak felismerés/azonosítás, következtetés nélkül.'
+        self.assertNotIn('ALLITAS_SZAM', _fajta_md('## Jelmagyarázat és rövidítések\n\n' + mondat))
+        self.assertNotIn('ALLITAS_SZAM', _fajta_md('## Kolofon\n\nA módszer csak értelmezésként áll.'))
+        # rossz: ugyanez a mondat adatszakaszban állítás a szám igazolása nélkül
+        self.assertIn('ALLITAS_SZAM', _fajta_md('## 4. Szótári háttér\n\n' + mondat))
+
+    def test_a_mondaton_kivuli_os_szama_nem_igazol_es_nem_vadol(self):
+        szoveg = 'A szótár jelöl. A motívum minden előfordulása a Pentateuchban áll.'
+        k = szoveg.index('A motívum')
+        tart = ((0, len(szoveg), Fajta.SABLON),)
+        belso = (k, len(szoveg), Hivas('s.allit', 'sablon', ()), None)
+        for osztaly in ('0', 'tobb', '1'):
+            kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', (('n', 'szam', '3', osztaly),)), None)
+            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+            self.assertEqual(t, [], osztaly)
+        # rossz: ugyanaz a hívás szám nélkül (a mondaton kívüli ősnek sincs száma): találat
+        kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', ()), None)
+        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+        self.assertEqual([x.kulcs for x in t], ['s.allit'])
+        # rossz: a mondaton belüli őst fedő nullás szám vádol
+        belso_os = (k, len(szoveg), Hivas('s.allit', 'sablon', (('n', 'szam', '0', '0'),)), None)
+        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (belso_os,))]) if x.fajta == 'ALLITAS_SZAM']
+        self.assertEqual(len(t), 1)
+        self.assertIn('osztály 0', t[0].reszlet)
+
+    def test_az_osszesen_cimke_nem_allitas(self):
+        self.assertNotIn('ALLITAS_SZAM', _fajta_md('Megvizsgált versek összesen itt áll.'))
+        self.assertNotIn('ALLITAS_SZAM', _fajta_md('**Összesen** vers áll itt.'))
+        # az „összes” marad
+        self.assertIn('ALLITAS_SZAM', _fajta_md('Az összes keresés együtt áll itt.'))
+        self.assertIn('ALLITAS_SZAM', _fajta_md('Összes helyen áll itt.'))
+
+    def test_a_sorszam_nem_elemszam(self):
+        mondat_rossz = '{i} szócikk a {n} közül'
+        mondat_jo = '{i}. szócikk a {n} közül'
+        szoveg = '(H2403: 1. szócikk a 2 közül)'
+        szoveg_rossz = '(H2403: 1 szócikk a 2 közül)'
+        hivas = Hivas('K12', 'sablon', (('i', 'szam', '1', '1'), ('n', 'szam', '2', 'tobb')))
+        sor_jo = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
+        sor_rossz = Sor(szoveg_rossz, ((0, len(szoveg_rossz), Fajta.SABLON),), ((0, len(szoveg_rossz), hivas, None),))
+        t = hibafajta.talalatok([sor_jo], {'K12': mondat_jo})
+        self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
+        t = [x for x in hibafajta.talalatok([sor_rossz], {'K12': mondat_rossz}) if x.fajta == 'SZAM_EGYEZTETES']
+        self.assertEqual(len(t), 1)
+        self.assertIn('i=1', t[0].reszlet)
+        # a pontozott, számozott szakasz-hivatkozás sem elemszám
+        t = hibafajta.talalatok([sor_jo], {'K12': '{szakasz}.{i}. pontban szereplő közül {n}'})
+        self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
+
+
 class LapSzerkezet(unittest.TestCase):
     def test_tartalomjegyzek_es_kolofon(self):
         jo = ['## Tartalomjegyzék', '', '1. [A szavak](#a-szavak)', '- [Az 1Móz szakasza](#x)', '',

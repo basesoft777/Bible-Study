@@ -74,7 +74,7 @@ _IGEHELY_ELOTT_RX = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % _ROV_ALT)
 # --- a sor és a nyom --------------------------------------------------------------------------------------------------
 class _Sor:
     """Egy lapsor a mérésekhez: a tiszta (jelölés nélküli) szöveg, a SABLON- és a látható-maszk, a tábla szerepe."""
-    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom', 'nyom_mind')
+    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom', 'nyom_mind', 'szakasz')
 
     def __init__(self, n, sor):
         self.n, self.sor = n, sor
@@ -82,7 +82,7 @@ class _Sor:
         self.sablon = munkaszo._maszk(sor, (Fajta.SABLON,))
         self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
         self.idezet_nelkul = _idezet_kimaszkolva(sor, self.tiszta)
-        self.szerep, self.fej = None, None
+        self.szerep, self.fej, self.szakasz = None, None, ''
         self.nyom_mind = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _van_kulcs(e))
         self.nyom = tuple(e for e in self.nyom_mind if _sablon_hivas(e))
 
@@ -134,9 +134,12 @@ def _sablon_hivas(e):
 
 
 def _sorok(lap):
-    ki, tabla, fejsor, fejlec = [], False, None, False
+    ki, tabla, fejsor, fejlec, szakasz = [], False, None, False, ''
     for n, sor in enumerate(lap, start=1):
         cs = _Sor(n, sor)
+        if sor.szoveg.startswith('## '):
+            szakasz = sor.szoveg[3:].strip()
+        cs.szakasz = szakasz
         if sor.szoveg.lstrip().startswith('|'):
             if not tabla:
                 cs.szerep, tabla, fejsor, fejlec = 'fej', True, cs, True
@@ -436,6 +439,8 @@ def _szam_nyommal(cs, sablonok, regex_helyek):
         for nev, tipus, _kiirt, osztaly in hivas.ertekek:
             if re.search(r'\{%s(?:\|[^}]*)?\}%%' % re.escape(nev), mondat):
                 continue                     # a `{nev}%` százalék, nem elemszám
+            if re.search(r'\{%s(?:\|[^}]*)?\}\.(?:[ \t]+[a-záéíóöőúüű{]|\{)' % re.escape(nev), mondat):
+                continue                     # a `{nev}.` sorszám („1. szócikk a 2 közül”), nem elemszám
             if _szamos(tipus, tizedes=False) and osztaly in ('0', '1'):
                 ki.append((kez, '%s [%s=%s]' % (cs.kornyezet(kez, 0, 70), nev, osztaly)))
                 break
@@ -444,7 +449,7 @@ def _szam_nyommal(cs, sablonok, regex_helyek):
 
 # --- 7. ALLITAS_SZAM --------------------------------------------------------------------------------------------------
 _ALLITO_RX = re.compile(
-    r'(?<![^\W_])(?:minden\w*|mind|mindegyik\w*|mindkét\w*|valamennyi\w*|összes\w*|csak|kizárólag\w*|egyik\w* sem|'
+    r'(?<![^\W_])(?:minden\w*|mind|mindegyik\w*|mindkét\w*|valamennyi\w*|összes(?!en(?![^\W_]))\w*|csak|kizárólag\w*|egyik\w* sem|'
     r'sehol|soha|egyetlen\w*|egyedül)(?![^\W_])', re.I)
 _NEM_ELOTT_RX = re.compile(r'(?<![^\W_])nem\s+$', re.I)
 
@@ -453,6 +458,17 @@ def _szamos(tipus, tizedes=True):
     """A paraméter típusa számot hordoz-e: `szam`, `tizedes` (ha kérik) vagy `lista…` (a nyom `lista(igehely)` alakban
     írja)."""
     return tipus == 'szam' or tipus.startswith('lista') or (tizedes and tipus == 'tizedes')
+
+
+_STATIKUS_SZAKASZ_RX = re.compile(r'(?:\d+\.\s*)?(?:Jelmagyarázat|Kolofon)', re.I)
+
+
+def _mondaton_belul(cs, h, k, v):
+    """A `h` nyomtartomány (a szóközök nélkül) teljesen a `k..v` mondatba esik-e."""
+    reszek = cs.tiszta[h[0]:h[1]]
+    kezdet = h[0] + len(reszek) - len(reszek.lstrip())
+    veg = h[0] + len(reszek.rstrip())
+    return kezdet >= k and veg <= v + 1
 
 
 def _allitas_szam(cs):
@@ -470,17 +486,25 @@ def _allitas_szam(cs):
             continue
         o, szo = talalt.start(), ' '.join(talalt.group(0).split())
         hivasok = cs.hivasok(o)
+        statikus = _STATIKUS_SZAKASZ_RX.match(cs.szakasz)
         if hivasok:
-            # a legbelsőtől kifelé az első, számos paraméterrel bíró hívás dönt
-            ertekek = next(([x for x in h[2].ertekek if _szamos(x[1])] for h in hivasok
+            # a legbelsőtől kifelé az első, számos paraméterrel bíró hívás dönt, de csak az állító szót hordozó hívás és
+            # a mondaton belüli őse (amelynek a szövege teljesen a mondatba esik); a mondaton kívüli ős számos
+            # paramétere sem nem igazol, sem nem vádol
+            bent = [h for i, h in enumerate(hivasok) if i == 0 or _mondaton_belul(cs, h, k, v)]
+            kint = [h for h in hivasok if h not in bent]
+            ertekek = next(([x for x in h[2].ertekek if _szamos(x[1])] for h in bent
                             if any(_szamos(x[1]) for x in h[2].ertekek)), [])
-            if not ertekek:
-                eset = 'nincs szám'
-            elif any(x[3] == '0' for x in ertekek):
+            if ertekek:
+                if not any(x[3] == '0' for x in ertekek):
+                    continue                 # '1': a SZAM_EGYEZTETES; 'tobb': a kapu vakfoltja
                 eset = 'osztály 0'
+            elif any(_szamos(x[1]) for h in kint for x in h[2].ertekek) or statikus:
+                continue                     # nincs találat: a mondaton kívüli ős száma; a jelmagyarázat és a kolofon
+                                             # statikus módszertani szövege nem állít az adatról
             else:
-                continue                     # '1': a SZAM_EGYEZTETES; 'tobb': a kapu vakfoltja
-        elif re.search(r'\d', cs.tiszta[k:v]):
+                eset = 'nincs szám'
+        elif re.search(r'\d', cs.tiszta[k:v]) or statikus:
             continue
         else:
             eset = 'nincs szám'
