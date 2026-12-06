@@ -168,20 +168,36 @@ def _indok_ok(ok, cella_alakok):
     return proza(alak)
 
 
-def _osszevon(sorok):
+def csoportos_sor(jeloles):
+    """Igaz, ha a sor a teljességi keresés csoportos sora: a „Miért” cella maga mondja, hány versből áll itt csak az első
+    (egy versnél nincs „közülük az első”)."""
+    return jeloles.fajta is JelolesFajta.TELJESSEG and jeloles.csoport_versszam is not None \
+        and jeloles.csoport_versszam > 1
+
+
+def _lathato_hely(s, elso):
+    """A táblasor helye a lapon: a csoportos soré a csoport kánoni első verse (a „közülük itt az első szerepel” mondat
+    ezt állítja), ha a csoport tagjai igazoltak; minden más soré a döntésnapló-sor igehelye (F269, HF02). A számolás
+    (`_suly`, az egyedi kulcs, a példák) a döntésnapló-sor igehelyén marad."""
+    if csoportos_sor(s.jeloles):
+        return elso.get(s.igehely, s.igehely)
+    return s.igehely
+
+
+def _osszevon(sorok, hely=lambda s: s.igehely):
     """Az egymást követő, azonos kulcsú sorok (ugyanaz a könyv és fejezet, a következő vers) egy sorba (a régi
-    `szerep_kizart.osszevon`): [(az első sor, az utolsó versszám vagy None)]."""
+    `szerep_kizart.osszevon`): [(az első sor, az utolsó versszám vagy None)]. A `hely`: a sor látható helye."""
     ki = []
     for s in sorok:
         if ki:
             elso, utolso = ki[-1]
             if (len(s.versek) == 1 and len(utolso.versek) == 1 and s.osszevonas_kulcs == elso.osszevonas_kulcs
-                    and s.igehely.konyv == utolso.igehely.konyv and s.igehely.fejezet == utolso.igehely.fejezet
-                    and s.igehely.vers == utolso.igehely.vers + 1):
+                    and hely(s).konyv == hely(utolso).konyv and hely(s).fejezet == hely(utolso).fejezet
+                    and hely(s).vers == hely(utolso).vers + 1):
                 ki[-1] = (elso, s)
                 continue
         ki.append((s, s))
-    return [(elso, utolso.igehely.vers if utolso is not elso else None) for elso, utolso in ki]
+    return [(elso, hely(utolso).vers if utolso is not elso else None) for elso, utolso in ki]
 
 
 def _suly(s, egyedi):
@@ -208,6 +224,11 @@ def szamit(korny):
     cella_alakok = ok_cellaalakok(b)
     leiras_alakok = ok_leiras_cellaalakok(b)
     egyedi = dict(v.csoport_egyedi)
+    csoport_elso = dict(v.csoport_elso)
+
+    def hely(s):
+        return _lathato_hely(s, csoport_elso)
+
     szavak = {}
 
     def szonevek(strongok):
@@ -218,7 +239,7 @@ def szamit(korny):
 
     # a táblák sorai és az okok példái kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé
     konyvek = b63_konyvek(b)
-    kanoni = sorted(sorok_be, key=lambda s: konyvek.kanoni_kulcs(s.igehely))
+    kanoni = sorted(sorok_be, key=lambda s: konyvek.kanoni_kulcs(hely(s)))
     # az okok táblája: a vizsgálat modelljének okai versszám szerint, egyenlőségnél a címke szerint
     peldak = {}
     for s in kanoni:
@@ -251,7 +272,7 @@ def szamit(korny):
     csoportonkent = {c: [] for c in CSOPORT_REND}
     for s in kanoni:
         csoportonkent[s.csoport].append(s)
-    osszevont = {c: _osszevon(ss) for c, ss in csoportonkent.items()}
+    osszevont = {c: _osszevon(ss, hely) for c, ss in csoportonkent.items()}
     nyers = []
     for c in CSOPORT_REND:
         if c in KH_CSOPORTOK:
@@ -290,7 +311,7 @@ def szamit(korny):
             if elso.ok is not None and not elso.ok_ismetles:
                 ok = _indok_ok(elso.ok, cella_alakok)
             sorok.append(TablaSor(
-                igehely=elso.igehely, veg=veg, dontes=elso.dontes, jeloles=jeloles, ok=ok,
+                igehely=hely(elso), veg=veg, dontes=elso.dontes, jeloles=jeloles, ok=ok,
                 ok_ismetles=elso.ok_ismetles, osszesito=elso.osszesito, szerkesztoi_zaro=elso.szerkesztoi_zaro,
                 indok=tuple(indok_resz(rovid, d) for d in elso.indok), jegyzet=jegyzet,
                 eredeti=prov('[^k{}]: {}', sorszam, vizsgalt_be.proveniencia_csere(elso.jegyzet_nyers, sorszamok))))

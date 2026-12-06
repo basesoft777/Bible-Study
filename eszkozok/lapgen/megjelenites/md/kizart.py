@@ -13,6 +13,7 @@ from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
 from lapgen.szakaszok import KRITERIUM_HORGONY
+from lapgen.szamitas.kizart import csoportos_sor
 from lapgen.szoveg import MondatHiany, SablonHiba, cim_horgony, mondatkezdo, prov
 
 AZONOSITO = 'kizart'
@@ -37,8 +38,8 @@ def _szo(ny, sz):
 
 def miert_csoportos(j):
     """Igaz, ha a „Miért került a vizsgálatba” cella maga mondja, hány versből áll itt csak az első (a teljességi
-    keresés csoportos sora)."""
-    return j.fajta is JelolesFajta.TELJESSEG and j.csoport_versszam is not None and j.csoport_versszam > 1
+    keresés csoportos sora). A szabály a számításé (`szamitas.kizart.csoportos_sor`): a sor helye is ettől függ."""
+    return csoportos_sor(j)
 
 
 def miert(ny, j):
