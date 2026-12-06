@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "48f2dd96"
+   "commit": "86f66616"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8482,6 +8482,102 @@
      "✅"
     ],
     "sor": 990,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1063",
+    "feladat": "A koordináció megtartása a mondatfajtánkénti javítás alatt: a közös mag (2026-12-06)",
+    "kerdes": "A TEREMT-001 javítóköre 9 gazdát és 8 átadót fogyasztott, az integrátor 2026-12-05-én háromszor cserélt; a lépések hivatalos táblája a Z15-nél állt, a gazdáknak szóló döntések egy repón kívüli, kézzel a VPS-re másolt fájlban éltek, a VPS-session kérdése csak a záró üzenet első 400 karakterében jut át. A szerkesztő: „arra javaslat hogy mindeközben ne essen szét a koordináció”, „a külső modelektől”; a három külső modell (GPT-6.2 Astra, GPT-5.3-Codex, Gemini 4 Argon) az előd integrátor négy pontját bírálta. Mi kerüljön be?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 991,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1064",
+    "feladat": "A generátorjavítás rövidítése: könnyített Z16-zárás, gyors próba elsőként, drága modell tervez – olcsó modell ír (2026-12-06)",
+    "kerdes": "A szerkesztő: „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” (a Z16 kb. 14 óra alatt 9 gazdát és 8 átadót fogyasztott; a módszer becslése 15–30 session-óra), majd: „nincs egy olyan felállás hogy egy drága model nézi és találja ki a kódot egy olcsó model irja”. Az összevont terv pontonként a szerkesztő elé került.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 992,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1065",
+    "feladat": "A megállási pont és a táblára cserélés összevonása (2026-12-06)",
+    "kerdes": "A két nyitott javaslat (a számokat felmondó mondatfajták táblára cserélése; megállási pont kb. 20 session-óránál) — a szerkesztő: „nem tudom, lehet a magállási pontnál kellene ezt eldönteni , vélemény?”, a bukás ágára: „ez lehetne a táblázatos? vélemény?”.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 993,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1066",
+    "feladat": "Az integrátor szerepe: kimenet-ellenőr, útőr, döntés-előkészítő ajánlással; a közvetítés megszűnik (2026-12-06)",
+    "kerdes": "A szerkesztő: „továbbra sem látom hogy érdemben javító javaslataid lennének. marad a diszpécseri szolgálat. lehet feleslegesen , mert ezekkel a lépésekkel a feladatot végző session pedig mindent lát. mi ennek az oka. egy külső model átnézés rögtön változásokat hozott”, majd: „integrátorra szükség van de nem igy. tegyél javaslatot”. Az ok: a munkarend közvetítőnek írja az integrátort (nem hajt végre, nem olvas kódot és nagy naplót), a kontextusa a figyelésre és a döntésfájl másolására megy el, a szerkesztő elé lehetőséglistát visz ajánlás helyett.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 994,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1067",
+    "feladat": "A tervező gazda kontextushatára: 600 ezer token (2026-12-06)",
+    "kerdes": "A szerkesztő: „a tervező session kontextusában maradjon a kód megértése” mellé: „máshol legyen a kontextushatár ennél az ágensnél / a csere itt később másban lesz \"drágább\"”. A mondatfajtánkénti javítás tervező gazdája (Opus; a kódot olcsó alágens írja, a teszt- és kapukimenet az alágensnél marad) hosszú életű legyen; a csere nála a kód megértését veszti el.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 995,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1068",
+    "feladat": "A terv→feladat őr az összevont tervre is: a külső vélemények összevetése javaslattáblát kap, és a tervsor-hivatkozás érvényes állapot (2026-12-06)",
+    "kerdes": "A 241-es tervező gazda briefjéből és a tervsorokból öt pont kimaradt az összevont tervből; hármat a #1032 pótolt (241 Z20a–c), kettőt az előd integrátor közvetlenül a gazdának küldött. A szerkesztő: „hogyan fordult elő? teljesen megbizhatatlan, már első fordulóban elvész valami”. A javaslattábla (F255) ma csak a `naplok/` gyökerében álló `FABLE_VALASZ_*.md`-ben kötelező, a `naplok/KULSO_JAVITASI_MODSZER_2026-12-05/OSSZEVETES.md`-ben egy sincs; a puszta szálszám (#241) minden pontot átenged.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 996,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1069",
+    "feladat": "Az arany mintalap (néhány jóváhagyott laprész mint minta) a mondatfajtánkénti javításban (2026-12-06)",
+    "kerdes": "A Sol javaslata a javítási módszer összevetésében (`naplok/KULSO_JAVITASI_MODSZER_2026-12-05/OSSZEVETES.md`, „Amiben eltérnek”); a feloldás szerint „a szerkesztő dönti el, ha a javaslat előkerül”. A DT1068 visszamenőleges kitöltésében előkerült.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 997,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1070",
+    "feladat": "A lezárás nem lépéshatár: ha csak a leírás van hátra, a session maga zárja le, legfeljebb 400 ezer tokenig (2026-12-06)",
+    "kerdes": "A szerkesztő felvetése: „ilyenkor lehet jobb lenne ugyanannak a sessionnak végig vinni a feladatot” (eset: a statikus mockup-felmérő 300 ezernél megállt, pedig a mérés kész volt, csak a szakasz, a commit és a PR maradt; a folytató az átadóból dolgozott).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 998,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
