@@ -25,6 +25,16 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A (2) csomag nem indul külön tételkörként;** a tartalma az új módszer lépéseibe kerül: a nyelvi kapu a hibafajtánkénti kapuk közé (D1 (B), Z20), a Strong-számos cellák és a táblák a hibafajtánkénti javításba. A szerkesztő „Igen, most” szava érvényes, a helye változik.
 - **A teljes lapot néző nyelvi kapu** — a szerkesztő, 2026-12-05 (erre a javaslatra: a hibák csoportokban kerülnek elő, mert csak a kész lapon látjuk őket; egy, a teljes generált lapot néző nyelvi ellenőrzés egy futással megtalálná a hasonlókat): „Igen, most”. Kapu a három lap teljes generált szövegére (a szótári idézet, BDB/Thayer-szöveg kivétel): a/az névelő a szám és a könyvrövidítés előtt („az 1Móz”, „az 5.”), mondat közepén nagybetűs névelő („száma A 2”), mondatkezdő számjegy (a Z16-ban készült kapu kiterjesztése, ha még csak sablonszintű). A kapu a küszöböt elért többi motívumon is fusson, ha a lapjuk elkészül. Amit a kapu talál, az ugyanabban a lépésben javul; a pontos szöveg olvasói mondat. A csoportosítás (DT1062), a TSK-döntés és a Strong-számos cellák a hibafajtánkénti javításban. Utána az integrátor a lapon olvas át.
 
+### D3 — a Z20 sorrendje a Z19 után (az integrátor, 2026-12-06)
+- **A szerkesztő szava, 2026-12-06:** „Mehet a Z20 a gazdának”. Bemenet: a Z19 alapmérése (`naplok/F267_jelentes.md`, `naplok/F267_hibafajtak.tsv`; #1047): 309 hibás hely 134 hibafajtában, ebből 86 súlyos (S1) hely 48 fajtában. A számok forrása a hibafajta-tábla `sulyossag`, `forras` és `osszes` oszlopa (az integrátor számolása, 2026-12-06).
+- **A körök sorrendje** (egy kör = egy brief, egy PR, könnyített zárással, DT1064 (1); a gazda körönként az `origin/main`-ből olvassa ezt a szakaszt):
+  1. **HF01 és a nem bibliai sorrendű igehelyek családja** (HF02, HF113, HF130): 13 + 14 hely, ebből 21 S1; mindkettő saját, a kész lapot néző kapuval. Brief: `F269_HIBAFAJTA1_BRIEF.md`.
+  2. **A 4. szakasz számokat felmondó mondatai** (`s4.*`): 27 S1-hely 21 fajtában. Ez a kör adja a megállási pont (Z21) mérését arról, hogy a mondatfajtánkénti javítás vagy a táblára cserélés (Z22) a rövidebb út; a brief a 1. kör mért ára után készül.
+  3. **A kézi próza S1-helyei** (`proza:*`; 23 hely 12 fajtában, ebből 3 hely külső ítéletből): nem a generátor útján javul, hanem a forrásrétegben, a próza gazdájánál (`CLAUDE.md` „Rétegek”); a gazda nem nyúl hozzá.
+  4. **A zajos kapuk szűkítése** (Z20e): az ISMETLES 49 találatából 49, az ALLITAS_SZAM 42-ből 39 zaj a Z19-ben; addig a javító e két kapu találatát a lapon való ellenőrzés nélkül nem veszi hibának (F241-K1 válasza).
+- **Nem a Z20-ban:** a BDB-hivatkozás rossz könyvre oldása (`idezet:B18`, 4 S1-hely) adathiba, a BDB-maradékkal javul (N280).
+- **Kérdés a gazdától** e szakasz szerint és a fenti „Kérdés a gazdától” bekezdés útján (ágon fájl + a záró üzenet első mondata; VPS: `CSAPDAK.md` „Üzenet a VPS-ről”).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
