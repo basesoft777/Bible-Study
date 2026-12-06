@@ -35,7 +35,7 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Nem a Z20-ban:** a BDB-hivatkozás rossz könyvre oldása (`idezet:B18`, 4 S1-hely) adathiba, a BDB-maradékkal javul (N280).
 - **Kérdés a gazdától** e szakasz szerint és a fenti „Kérdés a gazdától” bekezdés útján (ágon fájl + a záró üzenet első mondata; VPS: `CSAPDAK.md` „Üzenet a VPS-ről”).
 
-### D4 — a megállási pont (Z21) órái munkaidőben, a Z17-től (DT-F241z)
+### D4 — a megállási pont (Z21) órái munkaidőben, a Z17-től (DT1078)
 - **A szerkesztő szava, 2026-12-06:** „Igen, Z17-től” (a kérdés: „A 20 órás megállási pont a Z17-től számoljon (mondatfajtás javítás)?”).
 - **A szabály:** a DT1065 megállási pontja (kb. 20 session-óra, Z21) munkaidőben számol, a commit-időbélyegekből; a 60 percnél hosszabb rés szünet, az éjszakai és a nappali szünet nem számít. A számolás a Z17-től indul, a Z16 nem számít bele. Eddig kb. 5,0 munkaóra: Z17–Z18 (#1035) 2,6 · Z19 (#1047) 0,8 · Z20 1. kör (#1058) 1,6. A gazda körönként a jelentésében a kör munkaidejét adja (kezdés–vég, szünetek nélkül).
 

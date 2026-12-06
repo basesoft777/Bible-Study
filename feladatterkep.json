@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "b50730b12"
+   "commit": "0cb85c42a"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8662,6 +8662,18 @@
      "🟢"
     ],
     "sor": 1005,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1078",
+    "feladat": "A megállási pont (Z21) óráinak számolása (F241, DT1065; 2026-12-06)",
+    "kerdes": "A DT1065 megállási pontja kb. 20 session-óra (Z21). A 20 órás megállási pont a Z17-től számoljon (mondatfajtás javítás), munkaidőben (a commit-időbélyegekből; a 60 percnél hosszabb rés szünet, az éjszakai és a nappali szünet nem számít)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1006,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
