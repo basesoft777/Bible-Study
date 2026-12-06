@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Tíz fajta van:
+(ahol a fajta másképp nincs megadva). Tizenegy fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -18,6 +18,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
    ismeretlen könyvű elem itt nem mérődik; a könyvlistát a hívó adja (`konyvek`), nélküle a kapu nem talál.
 10. `IGEHELY_KONYV` — az `igehely` vagy `lista(igehely)` értékű hívás egy elemének könyve nincs a könyvlistában (pl. „Sir”
     a „JSir” helyett; F269, HF130). A javítás adatkérdés (nem ebben a körben); a kapu csak mér.
+11. `CSOPORT_ELSO` — a csoportos sor (`k3.miert.teljesseg.halo.csoport`, `k3.miert.teljesseg.csoport`) helye nem az `n`
+    verses csoport kánoni első verse (F269, HF02). A csoportokat a hívó adja (`csoportok`); nélkülük a kapu nem talál.
 
 **Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
 
@@ -53,6 +55,7 @@ FAJTAK = (
     ('BDB_PELDA_CIMKE', 'a jelentéscímke a BDB első példájának leírásával zárul (vonatkozó mellékmondat)'),
     ('IGEHELY_SORREND', 'igehelylista nem kánoni (bibliai) sorrendben'),
     ('IGEHELY_KONYV', 'ismeretlen könyvrövidítés az igehelyben'),
+    ('CSOPORT_ELSO', 'a csoportsor helye nem a csoport kánoni első verse'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -631,16 +634,61 @@ def _igehely_konyv(cs, konyvek):
     return ki
 
 
+# --- 11. CSOPORT_ELSO -------------------------------------------------------------------------------------------------
+_CSOPORT_MONDATOK = ('k3.miert.teljesseg.halo.csoport', 'k3.miert.teljesseg.csoport')
+_HELY_HIVASOK = ('s6.hely', 'k3.hely.tartomany')
+
+
+def _ertek(hivas, nev):
+    return next((szoveg for n, _tipus, szoveg, _osztaly in hivas.ertekek if n == nev), None)
+
+
+def _csoport_elso(cs, konyvek, csoportok):
+    """A sor „közülük itt az első szerepel” mondata (a csoportos sor „Miért” cellája) igaz-e: a sor helye a megnevezett
+    elemszámú csoport kánoni első verse-e. A `csoportok` a hívótól: a motívum csoportjai, mindegyik az igehely-kódok
+    halmaza; nélkülük (vagy könyvlista nélkül) a kapu nem talál."""
+    ki = []
+    if not konyvek or not csoportok:
+        return ki
+    sorszam = {k: i for i, k in enumerate(konyvek)}
+
+    def kulcs(kod):
+        try:
+            h = Igehely(kod)
+        except SzovegHiba:
+            return (len(sorszam), 0, 0)
+        return (sorszam.get(h.konyv, len(sorszam)), h.fejezet, h.vers)
+
+    hely = next((_ertek(e[2], 'hely') for e in cs.nyom_mind if e[2].kulcs in _HELY_HIVASOK), None)
+    if hely is None:
+        return ki
+    hely = str(hely).strip()
+    for e in cs.nyom_mind:
+        if e[2].kulcs not in _CSOPORT_MONDATOK:
+            continue
+        szam = re.sub(r'\D', '', str(_ertek(e[2], 'n') or ''))
+        if not szam:
+            continue
+        n = int(szam)
+        tagja = [c for c in csoportok if len(c) == n and hely in c]
+        if any(min(c, key=kulcs) == hely for c in tagja):
+            continue
+        ki.append((e[0], '%s: %s' % (hely, 'nem az %d verses csoport első verse' % n if tagja
+                                      else 'nincs ilyen (%d verses) csoport' % n)))
+    return ki
+
+
 # --- a kapu -----------------------------------------------------------------------------------------------------------
 def _konyv_rx(konyvek):
     return _KonyvRx(tuple(konyvek or ()))
 
 
-def talalatok(sorok, sablonok=None, konyvek=None):
+def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None):
     """[Talalat]: a hét fajta találatai a kész lap sorain, sor és oszlop szerint rendezve. A `sablonok` (opcionális)
     `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához. A `konyvek` a magyar könyvrövidítések
     (a hívó adja, a bemeneti réteg `b63_konyvek`-jéből; a kapu fájlt nem olvas): nélkülük a könyvrövidítés előtti
-    névelő és az igehely előtti szám nem ismerhető fel."""
+    névelő és az igehely előtti szám nem ismerhető fel. A `csoportok` (opcionális): a motívum csoportjai, mindegyik az
+    igehely-kódok halmaza (a hívó adja; a kapu fájlt nem olvas): a 11. fajtához; nélkülük az nem talál."""
     cs_sorok = _sorok(sorok, _konyv_rx(konyvek))
     ki, lattak = [], set()
 
@@ -671,6 +719,8 @@ def talalatok(sorok, sablonok=None, konyvek=None):
             fel('IGEHELY_SORREND', cs, o, r)
         for o, r in _igehely_konyv(cs, konyvek):
             fel('IGEHELY_KONYV', cs, o, r)
+        for o, r in _csoport_elso(cs, konyvek, csoportok):
+            fel('CSOPORT_ELSO', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)

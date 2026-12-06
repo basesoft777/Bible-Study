@@ -117,11 +117,35 @@ def konyvek_be(gyoker=ROOT):
     return bemenet.b63_konyvek(bemenet.Bemenet(gyoker)).osszes()
 
 
-def kapu(lapok, sablonok, konyvek=None):
-    """{nézet: [Talalat]} a kész sorokon; `konyvek` híján a bemeneti rétegből."""
+def csoportok_be(motivum, gyoker=ROOT):
+    """A motívum csoportjai a bemeneti rétegből (F269, HF02): minden csoportos döntésnapló-sor igazolt taglistája, az
+    igehely-kódok halmazaként. A tagok szabálya a vizsgálat modelljéé (`szamitas.vizsgalat._tagok`): a külön sorként álló
+    versek nélkül, és csak ha a darabszám a sor összesítő és csoport versszámával egyezik; az igazolatlan csoport kimarad
+    (a kapu a mondatát nem tudja ellenőrizni, ezért „nincs ilyen csoport” jelzést ad). A kapu fájlt nem olvas; ez a hívó."""
+    from lapgen import bemenet
+    from lapgen.bemenet import dontes as dontes_be
+    from lapgen.szoveg import MotivumId
+    b = bemenet.Bemenet(gyoker)
+    azonosito = motivum if isinstance(motivum, MotivumId) else MotivumId(motivum)
+    jeloltek = dontes_be.b04_jeloltek(b, azonosito)
+    lista = dontes_be.b06_csoportlista(b, azonosito)
+    kulon = frozenset(j.igehely.kod for j in jeloltek if j.kulon_sor and j.osszesito_versszam is None)
+    ki = []
+    for j in jeloltek:
+        if j.csoport_versszam is None or lista is None or j.lista_blokk is None:
+            continue
+        tagok = [t for t in lista.tagok(j.lista_oszlop, j.lista_blokk, j.lista_halo) if t not in kulon]
+        if len(tagok) == j.osszesito_versszam == j.csoport_versszam:
+            ki.append(frozenset(tagok))
+    return ki
+
+
+def kapu(lapok, sablonok, konyvek=None, csoportok=None):
+    """{nézet: [Talalat]} a kész sorokon; `konyvek` híján a bemeneti rétegből. A `csoportok` a laphoz (motívumonként)
+    tartozó csoportok (`csoportok_be`); nélkülük a `CSOPORT_ELSO` kapu nem talál."""
     from lapgen import hibafajta
     konyvek = konyvek_be() if konyvek is None else konyvek
-    return {nezet: hibafajta.talalatok(sorok, sablonok, konyvek) for nezet, sorok in lapok.items()}
+    return {nezet: hibafajta.talalatok(sorok, sablonok, konyvek, csoportok) for nezet, sorok in lapok.items()}
 
 
 def osszevet_fajl(a, b):
@@ -227,9 +251,10 @@ def main(argv=None):
                   % os.path.basename(nyom_ut(kimenet, azonosito)))
         t_olv = time.perf_counter() - t0
         eredmeny = {}
+        csoportok = csoportok_be(azonosito)
         for nezet, sorok in lapok.items():
             t1 = time.perf_counter()
-            eredmeny[nezet] = kapu({nezet: sorok}, sablonok, konyvek)[nezet]
+            eredmeny[nezet] = kapu({nezet: sorok}, sablonok, konyvek, csoportok)[nezet]
             print('  %-10s %5d sor, kapu %.2f mp' % (nezet, len(sorok), time.perf_counter() - t1))
         print('  visszaolvasás (nyom oda-vissza): %.2f mp' % t_olv)
         for sor in fajta_tabla(eredmeny):
