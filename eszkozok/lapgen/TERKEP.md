@@ -108,7 +108,7 @@
 - **bemenet/kolofon** — a Kolofon saját bemenetei (S8d): a lap kiadásai, átnézései és javításai (B48), a modell- lektor kérdéslistája (B49), a közel-keleti határ motívumai (B50) és a közel-kele…
   ny: datum_ertek(), Kiadas, KiadasiAdatok, b48_kiadasi_adatok(), Lektor, b49_lektor(), KozelKeleti, b50_kozel_keleti(), b75_kozel_keleti_reteg() · imp: bemenet/jegyzek, ertekek, konfig
 - **bemenet/konyvek** — a könyvek rendje, szövetsége és teljes neve (B63).
-  ny: Konyvek, b63_konyvek() · imp: bemenet/jegyzek, szoveg
+  ny: Konyvek, b63_konyvek(), b80_karoli_konyvalak() · imp: bemenet/jegyzek, szoveg
 - **bemenet/lxx** — az „5. LXX-fordítói döntések” szakasz és a 4.6 (LXX-híd) bemenetei (S4).
   ny: ekezet_nelkul(), lxx_vers(), LxxSzo, Septuaginta, septuaginta(), Dontes, LxxDontesSorok, dontes_sorok(), Tarsitas, lxx_tarsitasok(), koznev_tulajdonnevre(), azonos_alak() · imp: bemenet/jegyzek, konfig, szoveg
 - **bemenet/motivum** — a motívum saját sora, a szavak rövid jelentése és a kézi forrás nyitott kérdései.

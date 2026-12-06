@@ -151,13 +151,13 @@ class ALapon(unittest.TestCase):
 
     def test_a_hamart_szamai(self):
         """A HAMART-lap ismert számai (a jóváhagyott lap szerint): 25 szócsalád, 2 kulcsszavas szó, 1 rejtett
-        párhuzam, 2310 hamis párhuzam."""
+        párhuzam, 2066 hamis párhuzam (F270, HF11: a héber kulcsszó csak ószövetségi versen mér; előtte 2310)."""
         szoveg13 = '\n'.join(pont('HAMART-001', 'Károli-megfelelők'))
         szoveg14 = '\n'.join(pont('HAMART-001', 'Rejtett / hamis párhuzam'))
         self.assertIn('A motívum 49 igehelyén a Károli 25 különböző magyar szót használ', szoveg13)
         self.assertIn('a motívum 15 szava közül 2-nak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
-        self.assertIn('<summary>A 2310 vers</summary>', szoveg14)
+        self.assertIn('<summary>A 2066 vers</summary>', szoveg14)
 
 
 class SzamitasSzabalyai(unittest.TestCase):

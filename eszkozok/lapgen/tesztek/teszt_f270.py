@@ -87,7 +87,7 @@ class B_SajatItelet(unittest.TestCase):
                                                  fuggoben=13, szamozas=1))
         szamok = {sz.strong.kod: sz.szamlalo.osszes() for sz in m.szavankent}
         self.assertEqual(szamok['H0779'], 4)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít
-        self.assertEqual(dict(m.szo_versek)[Strong('H0779')].count('1Móz 4:10'), 0)
+        self.assertNotIn('1Móz 4:10', [v.kod for v in dict(m.szo_versek)[Strong('H0779')]])
 
     def test_szopar_minden_szo_a_sajat_versein(self):
         b = bemenet.Bemenet(kozos.GYOKER)

@@ -141,7 +141,7 @@ class Osszevetes:
     par_nevek: Tuple[Szo, ...] = ()    # a párral bíró szavak szótári alakja (a mondatokhoz)
     fok: Optional[HidFok] = None
     nincs_gorog: bool = False
-    szo_versek: Tuple[Tuple[Strong, Tuple[str, ...]], ...] = ()   # szavanként a szó saját versei (kódok; F270)
+    szo_versek: Tuple[Tuple[Strong, Tuple[Igehely, ...]], ...] = ()   # szavanként a szó saját versei (F270)
 
 
 def _szamlalo(itelet_lista):
@@ -318,7 +318,7 @@ def _szavankent(f):
     szavain (az ószövetségi sorokban az első előfordulás rendjében) a szó versei `f.szo_versei` szerint (csak
     ószövetségi könyvből), versenként a szó saját ítélete (`vers_itelet(sajat=True)`, újraminősítéssel). Külön
     `_Szamito` példányon fut, hogy a `latott`/`_potlas` mellékhatás ne érje az 5. szakasz kiejtés-pótlását.
-    Kimenet: (SzoSzamlalo-k, {szó: a versei kódjainak listája})."""
+    Kimenet: (SzoSzamlalo-k, {szó: a versei listája})."""
     sz = _Szamito(f)
     szavak = []
     for s in f.sorok:
@@ -336,7 +336,7 @@ def _szavankent(f):
             tokenek, sor, nyers = sz.vers_itelet(vers, (h,), sajat=True)
             sor = _ujraminosit(sz, sor, tokenek, nyers)
             lista.append(sor.itelet)
-            kodok.append(vers.kod)
+            kodok.append(vers)
         ki.append(SzoSzamlalo(h, _szamlalo(lista)))
         versek_kodok[h] = kodok
     return tuple(ki), versek_kodok
@@ -375,8 +375,8 @@ def _kapu_szavankent(modell, motivum):
     van."""
     ot = {sor.vers.kod for sor in modell.sorok}
     szavas = set()
-    for _h, kodok in modell.szo_versek:
-        szavas.update(kodok)
+    for _h, versek in modell.szo_versek:
+        szavas.update(v.kod for v in versek)
     kilog = sorted(szavas - ot)
     if kilog:
         raise KapuHiba('%s: a 4.6 szavankénti számlálójának versei nincsenek az 5. szakasz versei közt: %r'

@@ -12,7 +12,6 @@ _OSZLOPOK = ('STEPBible-rövidítés', 'Magyar rövidítés', 'Teljes magyar kö
 _USZ_ELSO, _USZ_UTOLSO, _USZ_DB = 'Mat', 'Rev', 27
 _ALIAS_OSZLOPOK = ('forras', 'rovidites', 'step', 'megjegyzes')
 _ALIAS_KAROLI = 'karoli_1908'
-B80 = 'B80'
 NEV_TIPUS = 'konyv'
 
 
@@ -151,20 +150,20 @@ def b63_konyvek(b):
     # a forrás-alak csak akkor rövidítés-csere, ha maga nem magyar rövidítés (a tábla alakja mindig nyer)
     forras_alak = {a: r for a, r in forras_alak.items() if a not in sorrend}
     step_rov = {sor[step]: sor[rov] for sor in tabla.sorok}
-    return Konyvek(sorrend, ujszov, nevek, step_rov, forras_alak, _adat_lap(b, step_rov, sorrend))
+    return Konyvek(sorrend, ujszov, nevek, step_rov, forras_alak, b80_karoli_konyvalak(b, step_rov, sorrend))
 
 
-def _adat_lap(b, step_rov, sorrend):
+def b80_karoli_konyvalak(b, step_rov, sorrend):
     """A B80 `karoli_1908` soraiból {adatalak: a B63 magyar rövidítése}. A B80 csak akkor olvasódik, ha a jegyzékben
     szerepel (a tesztek minirepóinak jegyzékében nincs: üres leképezés). A B63 magyar rövidítését nem írhatja felül."""
-    if B80 not in b.jegyzek_azonositok():
+    if 'B80' not in b.jegyzek_azonositok():
         return {}
-    tabla = b._tabla(B80, oszlopok=_ALIAS_OSZLOPOK)
+    tabla = b._tabla('B80', oszlopok=_ALIAS_OSZLOPOK)
     ki = {}
     for sor in tabla.szotarak():
         if sor['forras'] != _ALIAS_KAROLI or sor['rovidites'] in sorrend:
             continue
         if sor['step'] not in step_rov:
-            raise BemenetHiba('%s: ismeretlen STEPBible-rövidítés: %s' % (B80, sor['step']))
+            raise BemenetHiba('B80: ismeretlen STEPBible-rövidítés: %s' % sor['step'])
         ki[sor['rovidites']] = step_rov[sor['step']]
     return ki
