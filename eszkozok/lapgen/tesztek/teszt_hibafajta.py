@@ -1,4 +1,4 @@
-"""A hibafajta-kapuk (lapgen.hibafajta; F266): hét fajta, kézzel épített sorokon, lapgenerálás nélkül.
+"""A hibafajta-kapuk (lapgen.hibafajta; F266): a fajták, kézzel épített sorokon, lapgenerálás nélkül.
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py hibafajta
 """
@@ -54,7 +54,7 @@ def _fajta_md(szoveg):
 class Szerkezet(unittest.TestCase):
     def test_fajtankent_minden_fajta(self):
         db = hibafajta.fajtankent([])
-        self.assertEqual(len(db), 7)
+        self.assertEqual(len(db), 8)
         self.assertEqual(set(db.values()), {0})
         self.assertEqual(list(db), [f[0] for f in hibafajta.FAJTAK])
 
@@ -493,6 +493,31 @@ class LapSzerkezet(unittest.TestCase):
                    ((0, len(szoveg3), Hivas('K1', 'sablon', ()), None), (9, 18, Hivas('idezet:B16', 'idezet', ()), None)))
         t = [x for x in _talalatok([sor3]) if x.fajta == 'NEVELO_SZAM']
         self.assertEqual([x.kulcs for x in t], ['idezet:B16'])
+
+
+class BdbPeldaCimke(unittest.TestCase):
+    """A jelentéscímke BDB-idézete nem végződhet az első példa leírásával (F269, HF01)."""
+
+    @staticmethod
+    def _sor(szoveg, resz, kod='B18', hivas='e2.jelentes.cimke'):
+        k = szoveg.index(resz)
+        nyom = ((0, len(szoveg), Hivas(hivas, 'sablon', ()), None), (k, k + len(resz), Hivas('idezet:' + kod, 'idezet', ()), None))
+        return Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), nyom)
+
+    def _t(self, szoveg, resz, **kw):
+        return [x for x in _talalatok([self._sor(szoveg, resz, **kw)]) if x.fajta == 'BDB_PELDA_CIMKE']
+
+    def test_rossz(self):
+        t = self._t('(mély) tenger, amely elborítja Tírust · 2', '(mély) tenger, amely elborítja Tírust')
+        self.assertEqual(len(t), 1)
+        self.assertIn('amely elborítja', t[0].reszlet)
+        self.assertEqual(t[0].kulcs, 'idezet:B18')
+
+    def test_jo(self):
+        self.assertEqual(self._t('(mély) tenger · 2', '(mély) tenger'), [])
+        # a kézi (nem idezet:B18) címke nem mérődik; a nem címke-hívásban álló idézet sem
+        self.assertEqual(self._t('A megművelt föld, amely táplál · 1', 'A megművelt föld, amely táplál', kod='B16'), [])
+        self.assertEqual(self._t('A tenger, amely elborít', 'A tenger, amely elborít', hivas='k1.mas'), [])
 
 
 if __name__ == '__main__':

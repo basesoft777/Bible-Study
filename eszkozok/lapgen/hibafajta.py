@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Hét fajta van:
+(ahol a fajta másképp nincs megadva). Nyolc fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -12,6 +12,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
 5. `ISMETLES` — közvetlen szóismétlés, és ugyanaz a (legalább 6 szavas) mondat kétszer egy szakaszban.
 6. `SZAM_EGYEZTETES` — egy- és nullaelemes számos mondat többes számú fordulattal („száma 1”, „közülük 0”).
 7. `ALLITAS_SZAM` — az adatról állító mondat („minden”, „csak”, …) a szám igazolása nélkül.
+8. `BDB_PELDA_CIMKE` — a jelentéscímke (`e2.jelentes.cimke`) BDB-idézete (`idezet:B18`) vonatkozó mellékmondattal zárul:
+   a szakasz első példájának leírása, nem a jelentésé (F269, HF01). A jóváhagyott (B16) címke nem mérődik.
 
 **Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
 
@@ -44,6 +46,7 @@ FAJTAK = (
     ('ISMETLES', 'szóismétlés vagy ugyanaz a mondat kétszer egy szakaszban'),
     ('SZAM_EGYEZTETES', 'egy- vagy nullaelemes szám többes számú fordulattal'),
     ('ALLITAS_SZAM', 'az adatról állító mondat a szám igazolása nélkül'),
+    ('BDB_PELDA_CIMKE', 'a jelentéscímke a BDB első példájának leírásával zárul (vonatkozó mellékmondat)'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -527,6 +530,27 @@ def _allitas_szam(cs):
     return ki
 
 
+# --- 8. BDB_PELDA_CIMKE -----------------------------------------------------------------------------------------------
+_PELDA_MELLEKMONDAT_RX = re.compile(
+    r',\s*(?:amely|amelyet|amelyben|amelynek|amelyek|aki|akit|akinek|akik|ami|amit|aminek|ahol|amikor)\b[^,]*$')
+"""A záró vonatkozó mellékmondat: a szakasz első példájának leírása, nem a jelentésé (F269, HF01). A lapgen bemeneti
+rétegének `gerinc.pelda_mellekmondat_nelkul` szabályával azonos minta (a kapu nem importálja a bemeneti réteget)."""
+_CIMKE_HIVAS = 'e2.jelentes.cimke'
+_BDB_IDEZET = 'idezet:B18'
+
+
+def _bdb_pelda_cimke(cs):
+    ki = []
+    cimkek = [e for e in cs.nyom if e[2].kulcs == _CIMKE_HIVAS]
+    for e in cs.nyom_mind:
+        if e[2].kulcs != _BDB_IDEZET or not any(c[0] <= e[0] and e[1] <= c[1] for c in cimkek):
+            continue
+        szoveg = cs.tiszta[e[0]:e[1]].strip()
+        if _PELDA_MELLEKMONDAT_RX.search(szoveg):
+            ki.append((e[0], 'vonatkozó mellékmondat a címkében: %s' % ' '.join(szoveg.split())))
+    return ki
+
+
 # --- a kapu -----------------------------------------------------------------------------------------------------------
 def _konyv_rx(konyvek):
     return _KonyvRx(tuple(konyvek or ()))
@@ -561,6 +585,8 @@ def talalatok(sorok, sablonok=None, konyvek=None):
             fel('SZAM_EGYEZTETES', cs, o, r)
         for o, r in _allitas_szam(cs):
             fel('ALLITAS_SZAM', cs, o, r)
+        for o, r in _bdb_pelda_cimke(cs):
+            fel('BDB_PELDA_CIMKE', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)
