@@ -211,6 +211,46 @@ class Ismetles(unittest.TestCase):
         self.assertEqual(_fajtak(_sor('## Első'), _sor(sablon + 'a vég.'), _sor(sablon + 'a vég.')), ['ISMETLES'])
 
 
+class IsmetlesSzotariIdezet(unittest.TestCase):
+    """A mondat-ismétlés idézetkivétele csak a szótári szöveg idézetére (B14 Thayer, B17 BDB, B18 BDB magyar; legalább 3
+    szó) áll; a licencnév (B01) és a rövid jelentésszám szövegnek számít (F266.14)."""
+
+    @staticmethod
+    def _sor_nyommal(szoveg, resz, kod, fajta=Fajta.IDEZET, tipus='idezet'):
+        k = szoveg.index(resz)
+        tart = tuple(t for t in ((0, k, Fajta.SABLON), (k, k + len(resz), fajta),
+                                 (k + len(resz), len(szoveg), Fajta.SABLON)) if t[1] > t[0])
+        nyom = ((0, len(szoveg), Hivas('s.burkolo', 'sablon', ()), None),
+                (k, k + len(resz), Hivas('%s:%s' % (tipus, kod), tipus, ()), None))
+        return Sor(szoveg, tart, nyom)
+
+    def test_licencmondat_ketszer_rossz(self):
+        m = 'Felhasználási feltétel: a szöveg licence CC BY-SA 4.0.'
+        sorok = [_sor('## Első')] + [self._sor_nyommal(m, 'CC BY-SA 4.0', 'B01') for _ in range(2)]
+        self.assertEqual(_fajtak(*sorok), ['ISMETLES'])
+
+    def test_cimke_es_rovid_szam_ketszer_rossz(self):
+        m = '- bűnért való áldozat jelentés szám 2'
+        sorok = [_sor('## Első')] + [self._sor_nyommal(m, '2', 'B17') for _ in range(2)]
+        self.assertEqual(_fajtak(*sorok), ['ISMETLES'])
+
+    def test_szotari_idezet_ismetlese_helyes(self):
+        m = '- a bűn és a vétek mint jelentés a szótárban'
+        for kod in ('B14', 'B17', 'B18'):
+            sorok = [_sor('## Első')] + [self._sor_nyommal(m, 'a bűn és a vétek mint jelentés a szótárban', kod)
+                                          for _ in range(2)]
+            with self.subTest(kod=kod):
+                self.assertEqual(_fajtak(*sorok), [])
+        # a „Hiph'il 1” és a „Qal 3.b” címke + jelentésszám (két szó), nem szótári szöveg
+        m3 = "  - Hiph'il 1 — elront, tönkretesz (termést, földet)"
+        sorok = [_sor('## Első')] + [self._sor_nyommal(m3, "Hiph'il 1", 'B17') for _ in range(2)]
+        self.assertEqual(_fajtak(*sorok), ['ISMETLES'])
+        # a rövid (3 szónál kevesebb) szótári tartomány nem szövegidézet: a mondat ismétlése találat
+        m2 = '- bűnért való áldozat jelentés szám 12'
+        sorok = [_sor('## Első')] + [self._sor_nyommal(m2, '12', 'B18') for _ in range(2)]
+        self.assertEqual(_fajtak(*sorok), ['ISMETLES'])
+
+
 class SzamEgyeztetes(unittest.TestCase):
     def test_valodi_esetek(self):
         t = _fajta_md('A vizsgált görög szócsaládok száma 1; közülük 0 esetében a Vulgata eltér a héber szövegtől.')

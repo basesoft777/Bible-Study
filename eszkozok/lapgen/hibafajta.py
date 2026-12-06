@@ -81,10 +81,10 @@ class _Sor:
         self.tiszta = jeloles_nelkul(sor.szoveg)
         self.sablon = munkaszo._maszk(sor, (Fajta.SABLON,))
         self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
-        self.idezet_nelkul = _idezet_kimaszkolva(sor, self.tiszta)
         self.szerep, self.fej, self.szakasz = None, None, ''
         self.nyom_mind = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _van_kulcs(e))
         self.nyom = tuple(e for e in self.nyom_mind if _sablon_hivas(e))
+        self.idezet_nelkul = _idezet_kimaszkolva(sor, self.tiszta, self.nyom_mind)
 
     def kulcs(self, o):
         """A hely fedő LEGBELSŐ nyomtartomány kulcsa, bármely fajtájú (`sablon`, `proza:…`, `idezet:…`): a szöveget adó
@@ -109,13 +109,34 @@ class _Sor:
         return ' '.join(self.tiszta[max(0, o - elo):o + utana].split())[:100]
 
 
-def _idezet_kimaszkolva(sor, tiszta):
-    """A tiszta szöveg, amelyben a `Fajta.IDEZET` tartományai helyén szóköz áll (azonos hosszban)."""
+SZOTARI_IDEZET_KODOK = frozenset(('B14', 'B17', 'B18'))
+"""A szótári szöveg idézetének forráskódjai (a nyom `idezet:<kód>` kulcsa): B14 Thayer, B17 BDB, B18 BDB magyar. A brief
+„a szótári idézet (BDB/Thayer) kivétel” pontja csak ezekre vonatkozik; a többi idézet (pl. B01 licencnév) szövegnek számít
+a mondat-ismétlés mérésében. A kivétel csak legalább `SZOTARI_MIN_SZO` szavas tartományra áll (a szakasz- vagy
+jelentésszám, a címke nem szövegidézet)."""
+SZOTARI_MIN_SZO = 3
+
+
+def _szotari_szavak(resz):
+    """A szóközzel elválasztott, betűt tartalmazó szakaszok száma (a „Hiph'il 1”, „Qal 3.b” címke + jelentésszám két
+    szó, nem három: az aposztróf és a pont nem választ el szót, a puszta szám nem szó)."""
+    return sum(1 for t in resz.split() if any(c.isalpha() for c in t))
+
+
+def _idezet_kimaszkolva(sor, tiszta, nyom=()):
+    """A tiszta szöveg, amelyben a mondat-ismétlés mérésének kivételes idézete helyén szóköz áll (azonos hosszban).
+    Nyommal: csak a `SZOTARI_IDEZET_KODOK` forrású, legalább `SZOTARI_MIN_SZO` szavas nyomtartomány; nyom nélküli sorban
+    (fajta-térkép nélküli lap vagy kézzel épített sor) minden `Fajta.IDEZET` tartomány."""
     ki = list(tiszta)
-    for kezdet, veg, fajta in sor.tartomanyok:
-        if fajta == Fajta.IDEZET:
-            for i in range(kezdet, min(veg, len(ki))):
-                ki[i] = ' '
+    if nyom:
+        teruletek = [(e[0], e[1]) for e in nyom
+                     if getattr(e[2], 'fajta', None) == 'idezet' and e[2].kulcs.split(':', 1)[-1] in SZOTARI_IDEZET_KODOK
+                     and _szotari_szavak(tiszta[e[0]:e[1]]) >= SZOTARI_MIN_SZO]
+    else:
+        teruletek = [(k, v) for k, v, f in sor.tartomanyok if f == Fajta.IDEZET]
+    for kezdet, veg in teruletek:
+        for i in range(kezdet, min(veg, len(ki))):
+            ki[i] = ' '
     return ''.join(ki)
 
 
