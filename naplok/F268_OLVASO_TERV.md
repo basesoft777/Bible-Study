@@ -6,7 +6,7 @@
 
 ## 2. Utak és kínálat
 
-**Lelet:** a hat út 43 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **63-et használ** (ebből 59 önálló blokk, 4 adatként egy blokk mögött), **69 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 22 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
+**Lelet:** a hat út 45 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **63-et használ** (ebből 59 önálló blokk, 4 adatként egy blokk mögött), **69 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 22 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
 
 ### 2.1 Hogyan olvasd
 
@@ -60,6 +60,7 @@
 | 2.13 | Mit jelentett a Biblián kívüli görögben? | `szo.lsj` | teljes | R3 | ki | 3 | „angol eredeti” |
 | 2.14 | Milyen rokon szava van az arabban, a szírben, az etiópban? | `szo.rokon_nyelvek` | teljes | R3 | ki | 2 | az angol BDB-ben megvan, a magyarból kiesett (új kártya) |
 | 2.15 | Hogyan áll a szó az összes helyén, egymás alatt, a Károli-párral és az LXX-szel? | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | teljes | R3 | ki | 2 | konkordancia (FM36–42 kérdése) |
+| 2.16 | Ugyanezt a magyar szót más eredeti szóra is használja-e a Károli? (hamis párhuzam) | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★ | tanulmányi | R1 | be, csak ha a magyar szó más héber vagy görög szóra is áll | 1 | ⚠ jelzés a szókártyán: a fordított mutató (5.3) a szó felől; `ADATVAGYON_TERV` 19. pont (3b) |
 
 ### 2.4 3. út — Egy verset szavanként tanulmányoz (vers nézet; kibontott rész)
 
@@ -99,6 +100,7 @@
 | 5.3 | Melyik héber vagy görög szót fordítja a Károli ezzel a magyar szóval? | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★, `kereses.szo` | rövid | K | be | 1 | fordított mutató: a Károli–Strong párosítás a magyar szó felől (kész, nyílt adat; magyarul csak szótári mélységű van, W18); formája (keresőtalálat vagy saját lap) a mockupon |
 | 5.4 | Hol áll ez a héber vagy görög szó? | `kereses.strong`, `kereses.heber` ★ | rövid | K | be | 1 |  |
 | 5.5 | Melyik motívum szól erről? | `vers.motivum` ★ | rövid | K | be | 1 | motívum-címjegyzék (FM6) |
+| 5.6 | Melyik versben áll együtt ez a két héber vagy görög szó? | `kereses.strong` | tanulmányi | K | ki (bővített keresés) | 1–2 | két Strong egy versben (`ADATVAGYON_TERV` 4. pont, C osztály: offline 1,09 MB-os index, online a mai keresés); a `t.strong_parok` statisztikája ehhez nem kell (3b) |
 
 ### 2.7 6. út — Telefonon, offline olvas
 
@@ -208,7 +210,7 @@
 | `szo.tw_g` | blokk | angol fordítói segédlet (translationWords); egyik út kérdésére sem felel, a lexikonlapon (4.3) él |
 | `szo.nyelvtani` | blokk | a szó-panel szűrője; a nyelvtani szavak szerepét a versben az új `vers.nyelvtani` adja (3.4) |
 | `szo.mcged` | blokk | © Mounce, a kereskedelmi kiadásból kizárva; a Thayer és a TBESG fedi |
-| `t.strong_parok` | nem_bekotott | együtt-előfordulási statisztika; olvasói kérdés nincs rá (a felmérés értéke 2: a Logosban van, magyarul nincs; súlyozási különbség) |
+| `t.strong_parok` | nem_bekotott | együtt-előfordulási statisztika; a két szó együttes keresését (5.6) a kereső indexből adja, a pár-statisztika nem kell (a felmérés értéke 2: a Logosban van, magyarul nincs; súlyozási különbség) |
 | `t.bdb_jp_sefaria` | nem_bekotott | munkaadat a BDB-illesztéshez, nem olvasói tartalom |
 | `t.karoli_strong_kivonat` | nem_bekotott | 308 versnyi kivonat; a vers.par a teljes párosítás |
 | `t.bdb_aranyminta` | nem_bekotott | ellenőrző minta (32 szó), nem olvasói tartalom |
@@ -284,8 +286,8 @@
 | `kereses.heber` | 1 | 5.4 · K · be · 1 |
 | `szo.bdb_apparatus` | 1 | 2.3 · R1 · be · 1; 2.9 · R3 · be · 2 |
 | `szo.ebben` | 1 | 2.2 · R1 · be · 1; 3.3 · R2 · be a ritka és pontos jelentéspontú szavaknál, a többi ki (javaslat; az 5. lépésen a szerkesztő elé) · 1 |
-| `szo.karoli_alakok` | 1 | 2.6 · R1 · be · 1; 5.3 · K · be · 1 |
-| `szo.karoli_alakok@g` | 1 | 2.6 · R1 · be · 1; 5.3 · K · be · 1 |
+| `szo.karoli_alakok` | 1 | 2.6 · R1 · be · 1; 2.16 · R1 · be, csak ha a magyar szó más héber vagy görög szóra is áll · 1; 5.3 · K · be · 1 |
+| `szo.karoli_alakok@g` | 1 | 2.6 · R1 · be · 1; 2.16 · R1 · be, csak ha a magyar szó más héber vagy görög szóra is áll · 1; 5.3 · K · be · 1 |
 | `szo.kiejtes` | 1 | 2.4 · R1 · be · 1 |
 | `szo.magyar_gorog` | 1 | 2.3 · R1 · be · 1; 2.9 · R3 · be · 2 |
 | `szoveg.par` | 1 | 2.1 · R1 · be · 1 |
@@ -380,8 +382,54 @@
 | 46 | MOT: kizárt jelöltek indok szerint | saját adat | `lex.3` | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
 | 47 | MOT: példagombok, igehely-chipek | saját adat | — | 4 | nem kell | a motívumlap (lexikonlap) mockupja, nem az olvasóé (DT1074) |
 
-**Ami a mockupról hiányzott, és most egy úton áll** (a Fable 1. pontja és a pluszunk felmérése): a Károli–héber versmegfeleltetés (`vers.versszamozas`, `vers.lxx_versszam`: 3.7), a versre érvényes jelentés a szókártyán elöl (`szo.ebben`, `vers.jelentespont`: 2.2, 3.3), a magyar BDB és Thayer (`szo.bdb_apparatus`, `szo.magyar_gorog`: 2.3, 2.9), a BDB idézett alakja a Károli szavával (`t.bdb_karoli`: 2.10), a Károli-alakok és a fordított mutató (`szo.karoli_alakok`: 2.6, 5.3), az LXX-fordítói döntések (`vers.lxx_dontes`: 3.5), a kiejtés (`szo.kiejtes`: 2.4); az új kártyákból a szövegváltozat (`vers.valtozat`: 3.6) és a nyelvtani szavak (`vers.nyelvtani`: 3.4).
+**Ami a mockupról hiányzott, és most egy úton áll** (a Fable 1. pontja és a pluszunk felmérése): a Károli–héber versmegfeleltetés (`vers.versszamozas`, `vers.lxx_versszam`: 3.7), a versre érvényes jelentés a szókártyán elöl (`szo.ebben`, `vers.jelentespont`: 2.2, 3.3), a magyar BDB és Thayer (`szo.bdb_apparatus`, `szo.magyar_gorog`: 2.3, 2.9), a BDB idézett alakja a Károli szavával (`t.bdb_karoli`: 2.10), a Károli-alakok és a fordított mutató (`szo.karoli_alakok`: 2.6, 2.16, 5.3), az LXX-fordítói döntések (`vers.lxx_dontes`: 3.5), a kiejtés (`szo.kiejtes`: 2.4); az új kártyákból a szövegváltozat (`vers.valtozat`: 3.6) és a nyelvtani szavak (`vers.nyelvtani`: 3.4).
+
+## 3b. Az adatvagyon-terv 29 olvasói lekérdezése az utakra vetítve
+
+*A szerkesztő kérése, 2026-12-06, az integrátoron át, szó szerint: „ebben benne van az adatvagyon terv lekérdezései? mert abban az előzetes felmérésben amiből kiindultunk benne volt”, majd „Igen, előtte”. Forrás: `naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md` A–D, a pontok számai az `ADATVAGYON_TERV.md` 4. szakaszából. A forrás az A osztályt 21-nek mondja; tételesen 22, mert a vers-lap (17.) és a négy mélység (22.) két pont, így jön ki a 29. A 23. pont (ritka együttállás) belső munkalap, nem olvasói.*
+
+**Lelet:** a 29 lekérdezésből **20 az olvasóban felel** (ebből 2 két új útkérdéssel: 2.16 hamis párhuzam, 5.6 két szó egy versben; 3 csak részben vagy a lexikonlappal megosztva), **6 a lexikonlapé**, **3-nek nincs helye**. A négy D-követelmény (S43) közül három az olvasóban felel (5.2, 5.4, 2.2), a negyedik (AI-keresés) kizárva.
+
+| Pont | Lekérdezés | Osztály | Hely | Út.kérdés | Kártya | Megjegyzés |
+|---|---|---|---|---|---|---|
+| 1 | Strong → összes vers | A | olvasó | 2.7, 5.4 | `szo.elofordulas`, `kereses.strong` |  |
+| 3 | Strong → Károli-szóalakok | A | olvasó | 2.6 | `szo.karoli_alakok` ★, `szo.karoli_alakok@g` ★ |  |
+| 6 | gyök és származékok | A | olvasó | 2.12 | `szo.oshl_csalad` |  |
+| 13 | szócikk magyarul, a motívum-tartomány kiemelve | A | olvasó + lexikonlap | 2.9 | `szo.bdb_apparatus` ★, `szo.magyar_gorog` ★ | az olvasóban a versre érvényes pont kiemelve; a motívum jelentéstartománya a lexikonlapé (`lex.4_2`) |
+| 14 | LXX-híd | A | olvasó | 2.8 | `szo.lxx_bridge`, `szo.heber_hatter` |  |
+| 15 | kiejtés | A | olvasó | 2.4 | `szo.kiejtes` ★ |  |
+| 18 | Károli-rejtett kapcsolat (⚠) | A | lexikonlap | (2.6) | — | motívumhoz kötött ítélet (`lex.4_14`), a lexikonlapé; az olvasóban a Károli-alakok (2.6) a nyers adatot adják |
+| 19 | hamis magyar párhuzam (⚠) | A | olvasó | 2.16, 5.3 | `szo.karoli_alakok` ★ | új útkérdés (2.16) |
+| 7 | vers → motívumok | A | olvasó | 4.1 | `vers.motivum` ★ |  |
+| 17 | vers-lap: minden egy képernyőn | A | olvasó | 3. út | `vers.karoli`, `vers.par` ★, `vers.jelentespont` ★ | a vers nézet (DT-F268i) |
+| 22 | PaRDeS négy mélység (négy sáv a vers-lapon) | A | nincs helye | — | — | kártya nincs; a motívumjel (4.1) hordozhatja a szintet, ha a motívumsor adata tartalmazza (mérendő) |
+| 9 | vers → kapcsolatok indoklással | A | olvasó | 4.3 | `vers.kapcsolat` ★ |  |
+| 11 | TSK + státusz (beépítve / elutasítva / nyitott) | A | olvasó + lexikonlap | 1.5 | `vers.tsk` | a TSK az olvasóban; a státusz a motívumvizsgálat döntése, a lexikonlapé (`lex.6_minosites`) |
+| 20 | Károli-változat eltérés (1908 ↔ modern, ↕) | A | olvasó, részben | 1.4 | `biblia.modern` | a modern szöveg bibliaválasztóként megvan; a szószintű ↕ jelzésre kártya nincs (a mai modern Károli Strong-címkéje nem mért) |
+| 21 | motívum-metszet (↔) | A | olvasó | 4.1 | `vers.motivum` ★ | ahol egy versen két motívum áll, a motívumsor mindkettőt mutatja |
+| 24 | jelentésréteg-eltolódás (◆) | A | lexikonlap | (2.2) | — | a motívum jelentéspontjához mért ítélet, a lexikonlapé; az olvasóban a versre érvényes pont (2.2) a nyers adat |
+| 25 | elutasított hagyomány | A | lexikonlap | — | — | a motívumvizsgálat döntése (`lex.3`, `lex.6_minosites`) |
+| 26 | LXX-híd mint lelet (★) | A | lexikonlap | (2.8) | — | motívumhoz kötött lelet (`lex.4_6`, `lex.4_7`) |
+| 8 | motívum → előfordulások könyvenként | A | lexikonlap | 4.5 | — | átlépés a lexikonlapra (`lex.2`; DT1074) |
+| 10 | könyv → itt nyíló motívumok | A | nincs helye | (1.3) | — | kártya nincs; az adat a `vers.motivum` alap-előfordulás jeléből könyvenként számolható; a fejezetkalauz kérdésével (1.3) együtt a mockupon dőlhet el |
+| 12 | csak lexikai kapcsolat (★ lelet-lap) | A | lexikonlap | — | — | a projekt lelete a motívumlapon (`lex.6`, `lex.7`) |
+| 11. sz. | OpenBible-rangsor | A | olvasó | 1.5 | `vers.tsk` | a kereszthivatkozások szavazat szerinti sorrendje (a `tsk` tábla `votes` oszlopa; N-F268q) |
+| 2 | magyar szó → Strong-lista | B | olvasó | 5.3 | `szo.karoli_alakok` ★, `kereses.szo` | a fordított mutató |
+| — | igehely-ugrás | B | olvasó | 5.1 | — | navigáció; böngészőben is megoldható |
+| 4 | két Strong egy versben | C | olvasó | 5.6 | `kereses.strong` | új útkérdés (5.6) |
+| 5 | frázis magyarul és héberül (D1) | D | olvasó | 5.2, 5.4 | `kereses.frazis`, `kereses.heber` ★ | **követelmény (S43)**; a mai végpont marad, offline a magyar frázis, a héber csak online (technikai) |
+| 16 | szabadszavas keresés a tanulmányokban (D2) | D | olvasó | 5.2 | `kereses.szo` | **követelmény (S43)**; a nem fizetőnek cím- és kivonat-keresés (DT1003) |
+| — | szókártya vers-kontextussal, „Ebben a versben” (D3) | D | olvasó | 2.2 | `szo.ebben` ★, `vers.jelentespont` ★ | **követelmény (S43)**; az átdolgozás óta a szókártya első sora |
+| — | AI- vagy jelentésalapú keresés (D4) | D | nincs helye | — | — | **követelmény (S43)**, de kizárva („most ne”, ARCH:16); teendő nincs |
+
+**A „nincs helye” lista** (a szerkesztő elé, ajánlással):
+
+- **22. PaRDeS négy mélység.** Ajánlás: az olvasóban nincs négy sáv; ha a motívumsor adata a szintet tartalmazza, a motívumjel (4.1) szövegként mutatja, különben a lexikonlapé. Indok: a négy sáv az alapnézetet zsúfolná (DT-F268j), és a sávok a legtöbb versen üresek.
+- **10. Könyv → itt nyíló motívumok.** Ajánlás: a fejezetkalauz kérdésével (1.3) együtt a mockupon dőljön el, adata a `vers.motivum` alap-előfordulás jeléből számolható, új kártya nélkül.
+- **D4. AI-keresés.** Ajánlás: marad kizárva („most ne”); nincs teendő.
+
+*A kutatói lekérdezések közül a rejtett kapcsolat (18.), a jelentésréteg-eltolódás (24.), az elutasított hagyomány (25.), az LXX-lelet (26.) és a ★ lelet-lap (12.) a lexikonlapé, mert motívumhoz kötött ítéletek; az olvasóban mindegyiknek a nyers adata megvan (a zárójeles út.kérdés). A motívum-metszet (21.) és a két Strong egy versben (4.) az olvasóé.*
 
 ## 4. A szerkesztő első döntése (⛔)
 
-*Vár: a hat út és a sorrendjük, a „nem kell” lista (2.9), a két kártya (2.10), az alapnézet kérdése (2.11 B, DT-F268j) és a 3. szakasz 14 kérdés-eleme. A válasz szó szerint a `naplok/F268_dontesi_lista.md` 2.3 szakaszába kerül (ott már áll a 12 új kártya részdöntése).*
+*Vár: a hat út és a sorrendjük, a „nem kell” lista (2.9), a két kártya (2.10), az alapnézet kérdése (2.11 B, DT-F268j), a 3. szakasz 14 kérdés-eleme és a 3b „nincs helye” listája. A válasz szó szerint a `naplok/F268_dontesi_lista.md` 2.3 szakaszába kerül (ott már áll a 12 új kártya részdöntése).*
