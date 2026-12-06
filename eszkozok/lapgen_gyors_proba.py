@@ -110,10 +110,18 @@ def beolvas(azonosito, kimenet):
     return lapok, False
 
 
-def kapu(lapok, sablonok):
-    """{nézet: [Talalat]} a kész sorokon."""
+def konyvek_be(gyoker=ROOT):
+    """A magyar könyvrövidítések (a normalizáló tábla 2. oszlopa) a bemeneti rétegből (`b63_konyvek`); a hibafajta-kapu
+    ezt kapja, mert maga nem olvas fájlt."""
+    from lapgen import bemenet
+    return bemenet.b63_konyvek(bemenet.Bemenet(gyoker)).osszes()
+
+
+def kapu(lapok, sablonok, konyvek=None):
+    """{nézet: [Talalat]} a kész sorokon; `konyvek` híján a bemeneti rétegből."""
     from lapgen import hibafajta
-    return {nezet: hibafajta.talalatok(sorok, sablonok) for nezet, sorok in lapok.items()}
+    konyvek = konyvek_be() if konyvek is None else konyvek
+    return {nezet: hibafajta.talalatok(sorok, sablonok, konyvek) for nezet, sorok in lapok.items()}
 
 
 def osszevet_fajl(a, b):
@@ -191,6 +199,7 @@ def main(argv=None):
         print('HIBA: az --osszevet könyvtárban nincs lexikon/ alkönyvtár: %s' % alap, file=sys.stderr)
         return 2
     sablonok = sablonok_be()
+    konyvek = konyvek_be()
     t_ossz = time.perf_counter()
     bukas, jelzes, tsv_sorok = [], [], []
     for azonosito in a.id:
@@ -220,7 +229,7 @@ def main(argv=None):
         eredmeny = {}
         for nezet, sorok in lapok.items():
             t1 = time.perf_counter()
-            eredmeny[nezet] = kapu({nezet: sorok}, sablonok)[nezet]
+            eredmeny[nezet] = kapu({nezet: sorok}, sablonok, konyvek)[nezet]
             print('  %-10s %5d sor, kapu %.2f mp' % (nezet, len(sorok), time.perf_counter() - t1))
         print('  visszaolvasás (nyom oda-vissza): %.2f mp' % t_olv)
         for sor in fajta_tabla(eredmeny):

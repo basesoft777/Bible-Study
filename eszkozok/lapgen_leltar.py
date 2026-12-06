@@ -118,6 +118,8 @@ def betolt(kimenet, azonositok, sablon):
     `hibak` {nézet: [Talalat]}."""
     from lapgen import hibafajta, nyom
     sablonok = {k: v['mondat'] for k, v in sablon.items()}
+    from lapgen_gyors_proba import konyvek_be
+    konyvek = konyvek_be()
     ki = {}
     for azon in azonositok:
         utak = {n: os.path.join(kimenet, 'lexikon', '%s_%s.md' % (azon, n)) for n in NEZETEK}
@@ -126,7 +128,7 @@ def betolt(kimenet, azonositok, sablon):
         if not utak or not os.path.exists(nyom_ut):
             raise FileNotFoundError('nincs lap vagy nyomfájl: %s (%s)' % (azon, kimenet))
         lapok, hivasok = nyom.olvas(nyom_ut, utak)
-        ki[azon] = (lapok, hivasok, {n: hibafajta.talalatok(s, sablonok) for n, s in lapok.items()})
+        ki[azon] = (lapok, hivasok, {n: hibafajta.talalatok(s, sablonok, konyvek) for n, s in lapok.items()})
     return ki
 
 

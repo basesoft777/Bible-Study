@@ -27,7 +27,6 @@ A `Talalat.sor` 1-től, az `oszlop` is 1-től számolt karakterhely a sorban (a 
 """
 import re
 from collections import namedtuple
-from pathlib import Path
 
 from lapgen import munkaszo
 from lapgen.ismetles import jeloles_nelkul
@@ -47,37 +46,32 @@ FAJTAK = (
     ('ALLITAS_SZAM', 'az adatról állító mondat a szám igazolása nélkül'),
 )
 
-_KONYV_TSV = Path(__file__).resolve().parents[2] / 'konkordancia' / 'Konyv_normalizalo_tabla.tsv'
 _NYITO = '„"»«(*_[‹'
 
 
-def _konyvrovidetesek():
-    """A magyar könyvrövidítések (a normalizáló tábla 2. oszlopa), hosszabbal előre."""
-    ki = set()
-    try:
-        for i, sor in enumerate(_KONYV_TSV.read_text(encoding='utf-8').split('\n')):
-            oszlopok = sor.split('\t')
-            if i and len(oszlopok) > 1 and oszlopok[1].strip():
-                ki.add(oszlopok[1].strip())
-    except OSError:
-        pass
-    return sorted(ki, key=lambda s: (-len(s), s))
+class _KonyvRx:
+    """A hívó által adott magyar könyvrövidítésekből épített két minta: `igehely_elott` (a mondatrész végén könyvrövidítés
+    áll) és `utan` (névelő utáni „Könyv szám”, csak névvel kezdődő rövidítéssel). A fájlt a hívó (a bemeneti réteg
+    `b63_konyvek`) olvassa; a kapu maga nem olvas fájlt. Könyvlista nélkül egyik minta sem talál."""
+    __slots__ = ('igehely_elott', 'utan')
 
-
-_ROVIDITESEK = _konyvrovidetesek()
-_NEVES_ROVIDITESEK = [r for r in _ROVIDITESEK if not r[0].isdigit()]
-_ROV_ALT = '|'.join(re.escape(r) for r in _ROVIDITESEK) or r'(?!)'
-_NEVES_ALT = '|'.join(re.escape(r) for r in _NEVES_ROVIDITESEK) or r'(?!)'
-_IGEHELY_ELOTT_RX = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % _ROV_ALT)
+    def __init__(self, konyvek):
+        rov = sorted({r.strip() for r in (konyvek or ()) if r and r.strip()}, key=lambda r: (-len(r), r))
+        neves = [r for r in rov if not r[0].isdigit()]
+        rov_alt = '|'.join(re.escape(r) for r in rov) or r'(?!)'
+        neves_alt = '|'.join(re.escape(r) for r in neves) or r'(?!)'
+        self.igehely_elott = re.compile(r'(?<![^\W_])(?:%s)\.?[ \t]+$' % rov_alt)
+        self.utan = re.compile(r'(?P<k>%s)\.?[ \t]+\d' % neves_alt)
 
 
 # --- a sor és a nyom --------------------------------------------------------------------------------------------------
 class _Sor:
     """Egy lapsor a mérésekhez: a tiszta (jelölés nélküli) szöveg, a SABLON- és a látható-maszk, a tábla szerepe."""
-    __slots__ = ('n', 'sor', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom', 'nyom_mind', 'szakasz')
+    __slots__ = ('n', 'sor', 'konyv', 'tiszta', 'sablon', 'lathato', 'idezet_nelkul', 'szerep', 'fej', 'nyom', 'nyom_mind',
+                 'szakasz')
 
-    def __init__(self, n, sor):
-        self.n, self.sor = n, sor
+    def __init__(self, n, sor, konyv):
+        self.n, self.sor, self.konyv = n, sor, konyv
         self.tiszta = jeloles_nelkul(sor.szoveg)
         self.sablon = munkaszo.maszk(sor, (Fajta.SABLON,))
         self.lathato = munkaszo.maszk(sor, (Fajta.SABLON, Fajta.PROZA))
@@ -154,10 +148,10 @@ def _sablon_hivas(e):
         return False
 
 
-def _sorok(lap):
+def _sorok(lap, konyv):
     ki, tabla, fejsor, fejlec, szakasz = [], False, None, False, ''
     for n, sor in enumerate(lap, start=1):
-        cs = _Sor(n, sor)
+        cs = _Sor(n, sor, konyv)
         if sor.szoveg.startswith('## '):
             szakasz = sor.szoveg[3:].strip()
         cs.szakasz = szakasz
@@ -236,7 +230,6 @@ def _szamkezdet(cs):
 _NEVELO_RX = re.compile(r'(?<![^\W_])([Aa]z?)[ \t]+(?=\S)')
 _EZRES_ELVALASZTO = '\u00a0\u202f\u2009'      # az ezres tagolás elválasztója (a sima szóköz nem: kétértelmű)
 _CSOPORTOS_SZAM_RX = re.compile(r'\d{1,3}(?:[%s]\d{3})+(?!\d)' % _EZRES_ELVALASZTO)
-_KONYV_UTAN_RX = re.compile(r'(?P<k>%s)\.?[ \t]+\d' % _NEVES_ALT)
 
 
 def _nevelo_szam(cs):
@@ -250,7 +243,7 @@ def _nevelo_szam(cs):
             g = _CSOPORTOS_SZAM_RX.match(utana)
             varhato = nevelo(re.sub(r'\D', '', g.group(0)) if g else utana)
         elif utana[:1].isupper():
-            k = _KONYV_UTAN_RX.match(utana)
+            k = cs.konyv.utan.match(utana)
             if k:
                 varhato = nevelo(k.group('k'))
         if varhato and m.group(1).lower() != varhato:
@@ -411,7 +404,7 @@ _KOZUL_UTAN_RX = re.compile(r'\s+\w+\s+közül(?![^\W_])')
 def _szam_tokenek(cs, k, v, rx):
     ki = []
     for m in rx.finditer(cs.tiszta[:v], k):
-        if _IGEHELY_ELOTT_RX.search(cs.tiszta[k:m.start()]) or not cs.sablon_van(m.start()):
+        if cs.konyv.igehely_elott.search(cs.tiszta[k:m.start()]) or not cs.sablon_van(m.start()):
             continue
         ki.append(m.start())
     return ki
@@ -535,10 +528,16 @@ def _allitas_szam(cs):
 
 
 # --- a kapu -----------------------------------------------------------------------------------------------------------
-def talalatok(sorok, sablonok=None):
+def _konyv_rx(konyvek):
+    return _KonyvRx(tuple(konyvek or ()))
+
+
+def talalatok(sorok, sablonok=None, konyvek=None):
     """[Talalat]: a hét fajta találatai a kész lap sorain, sor és oszlop szerint rendezve. A `sablonok` (opcionális)
-    `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához."""
-    cs_sorok = _sorok(sorok)
+    `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához. A `konyvek` a magyar könyvrövidítések
+    (a hívó adja, a bemeneti réteg `b63_konyvek`-jéből; a kapu fájlt nem olvas): nélkülük a könyvrövidítés előtti
+    névelő és az igehely előtti szám nem ismerhető fel."""
+    cs_sorok = _sorok(sorok, _konyv_rx(konyvek))
     ki = []
 
     def fel(fajta, cs, o, reszlet):

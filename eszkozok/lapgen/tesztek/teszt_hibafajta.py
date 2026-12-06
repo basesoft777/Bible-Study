@@ -31,12 +31,20 @@ def _sor(szoveg, idezet=None, proza=None, nyom=()):
     return Sor(szoveg, tuple(sorted(tart)), tuple(nyom))
 
 
+# A magyar könyvrövidítések (a kapu fájlt nem olvas: a hívó adja; élesben a bemeneti réteg `b63_konyvek`-je).
+KONYVEK = ('1Móz', '2Móz', 'Ézs', 'Zsolt', 'Jel', 'Mt', 'ApCsel', 'Sof', '1Kor', '2Kor', '1Pét', 'Jn')
+
+
+def _talalatok(sorok, sablonok=None):
+    return hibafajta.talalatok(sorok, sablonok, KONYVEK)
+
+
 def _fajtak(*sorok, sablonok=None):
-    return [t.fajta for t in hibafajta.talalatok(list(sorok), sablonok)]
+    return [t.fajta for t in _talalatok(list(sorok), sablonok)]
 
 
 def _md(szoveg):
-    return hibafajta.talalatok(hibafajta.sorok_md(szoveg))
+    return _talalatok(hibafajta.sorok_md(szoveg))
 
 
 def _fajta_md(szoveg):
@@ -108,6 +116,16 @@ class NeveloSzam(unittest.TestCase):
         self.assertIn('NEVELO_SZAM', _fajtak(_sor('Lásd a 1Móz 1', idezet='1Móz 1')))
 
 
+class KonyvekAHivotol(unittest.TestCase):
+    def test_a_konyvroviditeseket_a_hivo_adja(self):
+        sorok = hibafajta.sorok_md('A szakasz a Ézs 6:3 helyen áll.')
+        self.assertEqual([x.fajta for x in hibafajta.talalatok(sorok, None, KONYVEK)], ['NEVELO_SZAM'])
+        # könyvlista nélkül a könyvrövidítés előtti névelő nem ismerhető fel (a kapu fájlt nem olvas)
+        self.assertEqual(hibafajta.talalatok(sorok), [])
+        # a számos névelő-ellenőrzés a listától független
+        self.assertEqual([x.fajta for x in hibafajta.talalatok(hibafajta.sorok_md('a 5. pont'))], ['NEVELO_SZAM'])
+
+
 class NagybetuNevelo(unittest.TestCase):
     def test_rossz(self):
         self.assertIn('NAGYBETU_NEVELO', _fajta_md('A lap szerint A motívum itt áll.'))
@@ -133,7 +151,7 @@ class NagybetuNevelo(unittest.TestCase):
         s = '<b>A</b> lap, <b>A</b> motívum itt áll.'
         t = ((0, 3, JELOLES), (3, 4, Fajta.SABLON), (4, 8, JELOLES), (8, 14, Fajta.SABLON), (14, 17, JELOLES),
              (17, 18, Fajta.SABLON), (18, 22, JELOLES), (22, len(s), Fajta.SABLON))
-        t = [x for x in hibafajta.talalatok([Sor(s, t, ())]) if x.fajta == 'NAGYBETU_NEVELO']
+        t = [x for x in _talalatok([Sor(s, t, ())]) if x.fajta == 'NAGYBETU_NEVELO']
         self.assertEqual(len(t), 1)
         # fajta-térkép nélkül a sor eleji betűjel mondatkezdet
         self.assertNotIn('NAGYBETU_NEVELO', _fajta_md('(b) A lefordított szöveg itt áll.'))
@@ -285,27 +303,27 @@ class SzamEgyeztetes(unittest.TestCase):
         hivas = Hivas('K1', 'sablon', (('n', 'szam', '1', '1'),))
         # a regex már találja (1 + mind): a nyomos szabály nem ad másodikat
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
-        t = [x for x in hibafajta.talalatok([sor], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES']
+        t = [x for x in _talalatok([sor], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES']
         self.assertEqual(len(t), 1)
         self.assertEqual(t[0].kulcs, 'K1')
         # a regex nem találja (a szám szóval van kiírva), a nyom igen
         szoveg2 = 'A motívumot egy másik motívum köti, mind közös igehely.'
         sor2 = Sor(szoveg2, ((0, len(szoveg2), Fajta.SABLON),), ((0, len(szoveg2), hivas, None),))
-        t = [x for x in hibafajta.talalatok([sor2], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES']
+        t = [x for x in _talalatok([sor2], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES']
         self.assertEqual(len(t), 1)
         self.assertIn('n=1', t[0].reszlet)
         # a `{szazalek}%` nem elemszám: nem találat; ugyanez `{n}` százalékjel nélkül találat
         szoveg4 = 'Mindegyik téma legalább 1%-a közös.'
         sor4 = Sor(szoveg4, ((0, len(szoveg4), Fajta.SABLON),),
                    ((0, len(szoveg4), Hivas('K7', 'sablon', (('szazalek', 'szam', '1', '1'),)), None),))
-        t = hibafajta.talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek}%-a közös.'})
+        t = _talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek}%-a közös.'})
         self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
-        t = hibafajta.talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek} közös.'})
+        t = _talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek} közös.'})
         self.assertEqual(len([x for x in t if x.fajta == 'SZAM_EGYEZTETES']), 1)
         # osztály 'tobb': nem találat
         h2 = Hivas('K1', 'sablon', (('n', 'szam', '12', 'tobb'),))
         sor3 = Sor(szoveg2, ((0, len(szoveg2), Fajta.SABLON),), ((0, len(szoveg2), h2, None),))
-        self.assertEqual([x for x in hibafajta.talalatok([sor3], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES'], [])
+        self.assertEqual([x for x in _talalatok([sor3], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES'], [])
 
 
 class AllitasSzam(unittest.TestCase):
@@ -313,7 +331,7 @@ class AllitasSzam(unittest.TestCase):
         szoveg = 'A motívum minden előfordulása a Pentateuchban áll.'
         hivas = Hivas('K2', 'sablon', ())
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
-        t = [x for x in hibafajta.talalatok([sor]) if x.fajta == 'ALLITAS_SZAM']
+        t = [x for x in _talalatok([sor]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual(len(t), 1)
         self.assertIn('minden', t[0].reszlet)
         self.assertIn('nincs szám', t[0].reszlet)
@@ -321,7 +339,7 @@ class AllitasSzam(unittest.TestCase):
         szoveg0 = 'Mind a 0 hely közös igehely.'
         h0 = Hivas('K3', 'sablon', (('n', 'szam', '0', '0'),))
         sor0 = Sor(szoveg0, ((0, len(szoveg0), Fajta.SABLON),), ((0, len(szoveg0), h0, None),))
-        t = [x for x in hibafajta.talalatok([sor0]) if x.fajta == 'ALLITAS_SZAM']
+        t = [x for x in _talalatok([sor0]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual(len(t), 1)
         self.assertIn('osztály 0', t[0].reszlet)
 
@@ -333,7 +351,7 @@ class AllitasSzam(unittest.TestCase):
         szoveg = 'Mind a 12 hely közös igehely.'
         h = Hivas('K4', 'sablon', (('n', 'szam', '12', 'tobb'),))
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), h, None),))
-        self.assertNotIn('ALLITAS_SZAM', [x.fajta for x in hibafajta.talalatok([sor])])
+        self.assertNotIn('ALLITAS_SZAM', [x.fajta for x in _talalatok([sor])])
         self.assertNotIn('ALLITAS_SZAM', _fajta_md('Mind a 12 hely közös igehely.'))
         # idézetben és kézi prózában nem számít
         self.assertNotIn('ALLITAS_SZAM', _fajtak(_sor('Idézet: Mind a hely közös.', idezet='Mind a hely közös.')))
@@ -344,7 +362,7 @@ class AllitasSzam(unittest.TestCase):
         szoveg = 'Mindegyik helyen Gen 1:1 áll.'
         h = Hivas('K11', 'sablon', (('helyek', 'lista(igehely)', 'Gen 1:1', '1'),))
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), h, None),))
-        t = hibafajta.talalatok([sor], {'K11': 'Mindegyik helyen {helyek} áll.'})
+        t = _talalatok([sor], {'K11': 'Mindegyik helyen {helyek} áll.'})
         self.assertEqual([x.fajta for x in t if x.fajta == 'SZAM_EGYEZTETES'], ['SZAM_EGYEZTETES'])
 
     def test_legbelso_szamos_hivas_dont(self):
@@ -356,7 +374,7 @@ class AllitasSzam(unittest.TestCase):
         kulso_nulla = (0, len(szoveg), Hivas('K8', 'sablon', (('n', 'lista(igehely)', '', '0'),)), None)
         kulso_semmi = (0, len(szoveg), Hivas('K8', 'sablon', ()), None)
         for kulso, vart in ((kulso_tobb, 0), (kulso_nulla, 1), (kulso_semmi, 1)):
-            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
+            t = [x for x in _talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
             self.assertEqual(len(t), vart, kulso)
         self.assertEqual(t[0].kulcs, 'ertek.nev')
 
@@ -372,7 +390,7 @@ class AllitasSzam(unittest.TestCase):
         szoveg = 'Mind a 1 hely közös igehely.'
         h = Hivas('K5', 'sablon', (('n', 'szam', '1', '1'),))
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), h, None),))
-        fajtak = [x.fajta for x in hibafajta.talalatok([sor], {'K5': 'Mind a {n} hely közös igehely.'})]
+        fajtak = [x.fajta for x in _talalatok([sor], {'K5': 'Mind a {n} hely közös igehely.'})]
         self.assertNotIn('ALLITAS_SZAM', fajtak)
         self.assertEqual(fajtak.count('SZAM_EGYEZTETES'), 1)
 
@@ -394,15 +412,15 @@ class ZajSzukites(unittest.TestCase):
         benti = (k, len(szoveg), Hivas('s.allit', 'sablon', ()), None)
         for osztaly in ('0', 'tobb', '1'):
             kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', (('n', 'szam', '3', osztaly),)), None)
-            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
+            t = [x for x in _talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
             self.assertEqual(t, [], osztaly)
         # rossz: ugyanaz a hívás szám nélkül (a mondaton kívüli ősnek sincs száma): találat
         kulso = (0, len(szoveg), Hivas('s.kulso', 'sablon', ()), None)
-        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
+        t = [x for x in _talalatok([Sor(szoveg, tart, (kulso, benti))]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual([x.kulcs for x in t], ['s.allit'])
         # rossz: a mondaton belüli őst fedő nullás szám vádol
         benti_os = (k, len(szoveg), Hivas('s.allit', 'sablon', (('n', 'szam', '0', '0'),)), None)
-        t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (benti_os,))]) if x.fajta == 'ALLITAS_SZAM']
+        t = [x for x in _talalatok([Sor(szoveg, tart, (benti_os,))]) if x.fajta == 'ALLITAS_SZAM']
         self.assertEqual(len(t), 1)
         self.assertIn('osztály 0', t[0].reszlet)
 
@@ -421,13 +439,13 @@ class ZajSzukites(unittest.TestCase):
         hivas = Hivas('K12', 'sablon', (('i', 'szam', '1', '1'), ('n', 'szam', '2', 'tobb')))
         sor_jo = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
         sor_rossz = Sor(szoveg_rossz, ((0, len(szoveg_rossz), Fajta.SABLON),), ((0, len(szoveg_rossz), hivas, None),))
-        t = hibafajta.talalatok([sor_jo], {'K12': mondat_jo})
+        t = _talalatok([sor_jo], {'K12': mondat_jo})
         self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
-        t = [x for x in hibafajta.talalatok([sor_rossz], {'K12': mondat_rossz}) if x.fajta == 'SZAM_EGYEZTETES']
+        t = [x for x in _talalatok([sor_rossz], {'K12': mondat_rossz}) if x.fajta == 'SZAM_EGYEZTETES']
         self.assertEqual(len(t), 1)
         self.assertIn('i=1', t[0].reszlet)
         # a pontozott, számozott szakasz-hivatkozás sem elemszám
-        t = hibafajta.talalatok([sor_jo], {'K12': '{szakasz}.{i}. pontban szereplő közül {n}'})
+        t = _talalatok([sor_jo], {'K12': '{szakasz}.{i}. pontban szereplő közül {n}'})
         self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
 
 
@@ -450,7 +468,7 @@ class LapSzerkezet(unittest.TestCase):
         sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),),
                   ((0, len(szoveg), kulcsos, None), (k, k + 8, kulcsos_belso, None),
                    (0, 4, Hivas('X', 'proza', ()), None)))
-        t = [x for x in hibafajta.talalatok([sor]) if x.fajta == 'NEVELO_SZAM']
+        t = [x for x in _talalatok([sor]) if x.fajta == 'NEVELO_SZAM']
         self.assertEqual([x.kulcs for x in t], ['K9', 'K10'])
 
     def test_kulcs_a_legbelso_hivas_barmely_fajtaju(self):
@@ -461,19 +479,19 @@ class LapSzerkezet(unittest.TestCase):
         forras = (k, len(szoveg) - 1, Hivas('proza:indoklas_kh', 'proza', ()), None)
         sor = Sor(szoveg, ((0, k, Fajta.SABLON), (k, len(szoveg) - 1, Fajta.PROZA), (len(szoveg) - 1, len(szoveg), Fajta.SABLON)),
                   (burkolo, forras))
-        t = [x for x in hibafajta.talalatok([sor]) if x.fajta == 'STRONG_SZO']
+        t = [x for x in _talalatok([sor]) if x.fajta == 'STRONG_SZO']
         self.assertEqual([x.kulcs for x in t], ['proza:indoklas_kh'])
         # a burkolón kívüli (a forrást nem fedő) hely kulcsa a burkoló sablon
         szoveg2 = 'Az a H0006 szót mondja.'
         sor2 = Sor(szoveg2, ((0, len(szoveg2), Fajta.SABLON),),
                    ((0, len(szoveg2), Hivas('s6.indok', 'sablon', ()), None), (20, 22, Hivas('proza:x', 'proza', ()), None)))
-        t = [x for x in hibafajta.talalatok([sor2]) if x.fajta == 'STRONG_SZO']
+        t = [x for x in _talalatok([sor2]) if x.fajta == 'STRONG_SZO']
         self.assertEqual([x.kulcs for x in t], ['s6.indok'])
         # az idézet kulcsa is: a más fajta ugyanígy a legbelsőt választja
         szoveg3 = 'Sorszám: a 1Móz 1 szakasz.'
         sor3 = Sor(szoveg3, ((0, len(szoveg3), Fajta.SABLON),),
                    ((0, len(szoveg3), Hivas('K1', 'sablon', ()), None), (9, 18, Hivas('idezet:B16', 'idezet', ()), None)))
-        t = [x for x in hibafajta.talalatok([sor3]) if x.fajta == 'NEVELO_SZAM']
+        t = [x for x in _talalatok([sor3]) if x.fajta == 'NEVELO_SZAM']
         self.assertEqual([x.kulcs for x in t], ['idezet:B16'])
 
 
