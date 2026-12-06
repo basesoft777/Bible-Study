@@ -189,7 +189,8 @@ def _szamkezdet(cs):
 
 # --- 2. NEVELO_SZAM ---------------------------------------------------------------------------------------------------
 _NEVELO_RX = re.compile(r'(?<![^\W_])([Aa]z?)[ \t]+(?=\S)')
-_CSOPORTOS_SZAM_RX = re.compile(r'\d{1,3}(?:[  ]\d{3})+(?!\d)')
+_EZRES_ELVALASZTO = '\u00a0\u202f\u2009'      # az ezres tagolás elválasztója (a sima szóköz nem: kétértelmű)
+_CSOPORTOS_SZAM_RX = re.compile(r'\d{1,3}(?:[%s]\d{3})+(?!\d)' % _EZRES_ELVALASZTO)
 _KONYV_UTAN_RX = re.compile(r'(?P<k>%s)\.?[ \t]+\d' % _NEVES_ALT)
 
 
@@ -256,14 +257,16 @@ def _elozo_karakter(cs, hely):
             for i in range(k, min(v, len(szoveg))):
                 fajta[i] = f
     i, kihagyott = hely - 1, []
-    while i >= 0 and (szoveg[i] in ' \t' or i in fajta):
+    while i >= 0:
+        if szoveg[i] == '|' and not (i > 0 and szoveg[i - 1] == '\\'):
+            return True, ''                  # a nem escape-elt `|` cellaelejét jelent, fajtától függetlenül
+        if szoveg[i] not in ' \t' and i not in fajta:
+            break
         kihagyott.append(szoveg[i])
         i -= 1
     if i < 0:
         return True, ''
     if _BETUJEL_RX.search(''.join(reversed(kihagyott))) and any(j in fajta for j in range(i + 1, hely)):
-        return True, ''
-    if szoveg[i] == '|' and i in fajta:
         return True, ''
     return (szoveg[i] in '”’"»' and i > 0 and szoveg[i - 1] in '.!?…'), szoveg[i]
 
@@ -310,6 +313,9 @@ def _szoismetles(cs):
     return ki
 
 
+_FELKOVER_CIM_RX = re.compile(r'^\s*\*\*[^*]+\*\*\s*:?\s*$')     # a csak félkövér sor szerkezeti alcím
+
+
 def _mondat_ismetlesek(sorok):
     """[(sor, oszlop, reszlet)]: az ugyanabban a szakaszban (két `## ` között) legalább kétszer álló, legalább 6 szavas
     mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal."""
@@ -328,7 +334,7 @@ def _mondat_ismetlesek(sorok):
         if szoveg.startswith('## '):
             lezar()
             continue
-        if cs.szerep is not None or szoveg.lstrip().startswith('#'):
+        if cs.szerep is not None or szoveg.lstrip().startswith('#') or _FELKOVER_CIM_RX.match(szoveg):
             continue
         for k, v in _mondatok(cs):
             szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.tiszta[k:v]))
@@ -340,7 +346,8 @@ def _mondat_ismetlesek(sorok):
 
 # --- 6. SZAM_EGYEZTETES -----------------------------------------------------------------------------------------------
 def _szam_rx(szam):
-    return re.compile(r'(?<![\w.,:–/\-])%s(?![\w%%/–\-]|[.,:]\d|\.\s+[a-záéíóöőúüű])' % szam)
+    return re.compile(r'(?<![\w.,:–/\-])%s(?![\w%%/–\-]|[.,:]\d|[%s]\d{3}(?!\d)|\.\s+[a-záéíóöőúüű])'
+                      % (szam, _EZRES_ELVALASZTO))
 
 
 _NULLA_RX, _EGY_RX = _szam_rx('0'), _szam_rx('1')
@@ -372,7 +379,8 @@ def _szam_egyeztetes(cs, sablonok):
         if nullak:
             ki.append((nullak[0], 'nulla: ' + cs.kornyezet(nullak[0], 25, 55), k))
             continue
-        egyek = _szam_tokenek(cs, k, v, _EGY_RX)
+        egyek = [p for p in _szam_tokenek(cs, k, v, _EGY_RX)
+                 if cs.tiszta[k:p].count('(') <= cs.tiszta[k:p].count(')')]    # a zárójelen belüli szám nem számít
         if not egyek:
             continue
         mondat = cs.tiszta[k:v]
@@ -403,6 +411,8 @@ def _szam_nyommal(cs, sablonok, regex_helyek):
         if not isinstance(mondat, str) or not _KVANTOR_SABLON_RX.search(mondat):
             continue
         for nev, tipus, _kiirt, osztaly in hivas.ertekek:
+            if re.search(r'\{%s(?:\|[^}]*)?\}%%' % re.escape(nev), mondat):
+                continue                     # a `{nev}%` százalék, nem elemszám
             if tipus in ('szam', 'lista') and osztaly in ('0', '1'):
                 ki.append((kez, '%s [%s=%s]' % (cs.kornyezet(kez, 0, 70), nev, osztaly)))
                 break
@@ -413,6 +423,7 @@ def _szam_nyommal(cs, sablonok, regex_helyek):
 _ALLITO_RX = re.compile(
     r'(?<![^\W_])(?:minden\w*|mind|mindegyik\w*|mindkét\w*|valamennyi\w*|összes\w*|csak|kizárólag\w*|egyik\w* sem|'
     r'sehol|soha|egyetlen\w*|egyedül)(?![^\W_])', re.I)
+_NEM_ELOTT_RX = re.compile(r'(?<![^\W_])nem\s+$', re.I)
 _SZAMTIPUSOK = ('szam', 'tizedes', 'lista')
 
 
@@ -423,6 +434,8 @@ def _allitas_szam(cs):
     for k, v in _mondatok(cs, tablat_is=True):
         talalt = None
         for m in _ALLITO_RX.finditer(cs.sablon[:v], k):
+            if _NEM_ELOTT_RX.search(cs.sablon[k:m.start()]):
+                continue                     # a tagadott állítás („nem csak”, „nem kizárólagos”) nem találat
             talalt = m
             break
         if talalt is None:

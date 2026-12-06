@@ -139,6 +139,11 @@ class NagybetuNevelo(unittest.TestCase):
         self.assertNotIn('NAGYBETU_NEVELO', _fajta_md('(b) A lefordított szöveg itt áll.'))
         self.assertIn('NAGYBETU_NEVELO', _fajta_md('(b) szöveg és A lap itt áll.'))
 
+    def test_cellaeleje_fajtatol_fuggetlenul(self):
+        self.assertNotIn('NAGYBETU_NEVELO', _fajta_md('| Róm 9:15 | A Károli-fordítás kereszthivatkozása itt áll. |'))
+        self.assertNotIn('NAGYBETU_NEVELO', _fajta_md('(a Bűn gyűrűzése) | A Vulgata itt áll.'))
+        self.assertIn('NAGYBETU_NEVELO', _fajta_md('| Róm 9:15 \\| és A Károli-fordítás itt áll. |'))
+
     def test_idezet_kivetel(self):
         self.assertNotIn('NAGYBETU_NEVELO', _fajtak(_sor('Az idézet, A motívum itt áll.', idezet='A motívum itt áll.')))
 
@@ -180,6 +185,12 @@ class Ismetles(unittest.TestCase):
         self.assertNotIn('ISMETLES', _fajta_md('## Első\n\n%s\n\n## Második\n\n%s' % (mondat, mondat)))
         self.assertNotIn('ISMETLES', _fajta_md('## Első\n\nRövid mondat.\n\nRövid mondat.'))
 
+    def test_felkover_alcim_nem_ismetles(self):
+        c = '**A jelentések rendje a BDB szerint és a szótár szerint**'
+        self.assertNotIn('ISMETLES', _fajta_md('## Első\n\n%s\n\nA tartalom.\n\n%s' % (c, c)))
+        m = 'A jelentések rendje a BDB szerint és a szótár szerint áll.'
+        self.assertIn('ISMETLES', _fajta_md('## Első\n\n%s\n\nA tartalom.\n\n%s' % (m, m)))
+
     def test_idezet_kivetel(self):
         m = 'A motívum minden előfordulása ugyanazt a szerepet tölti be itt.'
         self.assertNotIn('ISMETLES', _fajtak(_sor('## Első'), _sor(m, idezet=m), _sor(m, idezet=m)))
@@ -201,6 +212,16 @@ class SzamEgyeztetes(unittest.TestCase):
             with self.subTest(szoveg=szoveg):
                 self.assertNotIn('SZAM_EGYEZTETES', _fajta_md(szoveg))
 
+    def test_ezres_szam_es_zarojel(self):
+        ez = '\u00a0'
+        self.assertNotIn('SZAM_EGYEZTETES', _fajta_md('A lap mind az 1%s784 verset érinti.' % ez))
+        self.assertIn('SZAM_EGYEZTETES', _fajta_md('A lap mind az 1 verset érinti.'))
+        self.assertNotIn('SZAM_EGYEZTETES', _fajta_md(
+            'A motívum (Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos”; további 3 kapcsolat nyitott.'))
+        self.assertIn('SZAM_EGYEZTETES', _fajta_md('A motívum (Bűn gyűrűzése), mind „szomszédos”; további 1 kapcsolat.'))
+        self.assertIn('NEVELO_SZAM', _fajta_md('a 1%s784 vers' % ez))
+        self.assertNotIn('NEVELO_SZAM', _fajta_md('az 1%s784 vers' % ez))
+
     def test_idezet_kivetel(self):
         self.assertNotIn('SZAM_EGYEZTETES', _fajtak(_sor('Idézet: száma 1', idezet='száma 1')))
 
@@ -219,6 +240,14 @@ class SzamEgyeztetes(unittest.TestCase):
         t = [x for x in hibafajta.talalatok([sor2], {'K1': mondat}) if x.fajta == 'SZAM_EGYEZTETES']
         self.assertEqual(len(t), 1)
         self.assertIn('n=1', t[0].reszlet)
+        # a `{szazalek}%` nem elemszám: nem találat; ugyanez `{n}` százalékjel nélkül találat
+        szoveg4 = 'Mindegyik téma legalább 1%-a közös.'
+        sor4 = Sor(szoveg4, ((0, len(szoveg4), Fajta.SABLON),),
+                   ((0, len(szoveg4), Hivas('K7', 'sablon', (('szazalek', 'szam', '1', '1'),)), None),))
+        t = hibafajta.talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek}%-a közös.'})
+        self.assertEqual([x for x in t if x.fajta == 'SZAM_EGYEZTETES'], [])
+        t = hibafajta.talalatok([sor4], {'K7': 'Mindegyik téma legalább {szazalek} közös.'})
+        self.assertEqual(len([x for x in t if x.fajta == 'SZAM_EGYEZTETES']), 1)
         # osztály 'tobb': nem találat
         h2 = Hivas('K1', 'sablon', (('n', 'szam', '12', 'tobb'),))
         sor3 = Sor(szoveg2, ((0, len(szoveg2), Fajta.SABLON),), ((0, len(szoveg2), h2, None),))
@@ -256,6 +285,14 @@ class AllitasSzam(unittest.TestCase):
         self.assertNotIn('ALLITAS_SZAM', _fajtak(_sor('Idézet: Mind a hely közös.', idezet='Mind a hely közös.')))
         self.assertNotIn('ALLITAS_SZAM', _fajtak(_sor('A szerkesztő: csak a szó áll itt.', proza='csak a szó áll itt.')))
         self.assertNotIn('ALLITAS_SZAM', _fajta_md('Soha többé, de ez nem a mondat része: 3 helyen.'.replace('Soha', 'Sose')))
+
+    def test_tagadott_allitas_jo(self):
+        for szoveg in ('A kapcsolat nem kizárólagos jellegű.', 'A szó nem csak itt áll.', 'Ez nem minden helyre igaz.',
+                       'A szó nemcsak itt áll.'):
+            with self.subTest(szoveg=szoveg):
+                self.assertNotIn('ALLITAS_SZAM', _fajta_md(szoveg))
+        self.assertIn('ALLITAS_SZAM', _fajta_md('A kapcsolat kizárólagos jellegű.'))
+        self.assertIn('ALLITAS_SZAM', _fajta_md('A szó csak itt áll, nem csak ott.'))
 
     def test_dedup_osztaly_1(self):
         szoveg = 'Mind a 1 hely közös igehely.'
