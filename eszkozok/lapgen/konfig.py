@@ -48,12 +48,18 @@ MINOSITES_FELE = (45, 55)  # ebben a százalék-sávban „a fele (p%)”, egyé
 CSOPORT_PELDA_DB = 5            # a csoportos ok alatt ennyi példavers áll a Károli-szöveggel
 KIZART_TABLA_OK_DB = 10         # a 3. szakasz okainak táblájában ennyi ok áll, a többi alatta egy mondatban (TABLA_OK_MAX)
 KIZART_ATLAG_HATAR = 10         # a 3. szakasz olvasói mondata e vizsgált/motívumhely arány fölött átlagot mond (a régi `kizart`)
+KIZART_KOZOS_INDOK_SOR = 3      # a 3. szakasz tábláiban ennyi sor végén álló azonos záró mondat egyszer, a tábla alatt áll (F241.Z16, O49)
+KIZART_KOZOS_INDOK_SZO = 8      # ... ha legalább ennyi szavas (rövidebb mondat ismétlése nem zavaró)
 KIZART_PELDA_DB = 2             # a 3. szakasz okainak táblájában okonként ennyi példahely áll (a régi `szerep_kizart`)
 KIZARASOK_NYITVA_HATAR = 10     # a melléklet verslistája ennyi versig nyitva áll, fölötte lenyíló
 
 # az ismétlés kapui (lapgen.ismetles): a szavak száma az ablakban
 KRITERIUM_ABLAK = 12            # a kritérium ekkora szósora a látható lapon legfeljebb egyszer állhat (BUKÁS)
 ISMETLES_ABLAK = 16             # ekkora azonos szósor kétszer: figyelmeztetés (15 szónál hosszabb ismétlés)
+TABLA_ISMETLES_CELLA = 3       # egy tábla egy oszlopának ennyi cellájában azonos mondat: BUKÁS; a mondat egyszer, a tábla alatt (F241.Z16, munkaszo; O49)
+TABLA_ISMETLES_SZO = 8         # ... ha a mondat legalább ennyi szavas
+# olvasói okból szükséges ismétlés (a mondat látható szavai kisbetűvel, szóközzel → egy sor indok); a jelentésbe is
+TABLA_ISMETLES_ELFOGADOTT = {}
 ISMETLES_IDEZET_LEGFELJEBB = 4  # az ablakban legfeljebb ennyi idézett szó állhat (a bibliai idézet nem ismétlés)
 ISMETLES_SZAM_LEGFELJEBB = 9    # az ablakban legfeljebb ennyi tiszta szám állhat (az igehely-felsorolás nem próza)
 

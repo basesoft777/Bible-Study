@@ -2,6 +2,7 @@
 
 A HAMART-lapon a pont bájtra egyezik a referenciával (a regresszió méri); itt a szabályok és a számok állnak.
 """
+import re
 import unittest
 
 import kozos
@@ -85,7 +86,8 @@ class ALapon(unittest.TestCase):
         self.assertEqual(len(temak), 7)
         self.assertIn(': 7 téma (például: átok)', sorok[2])
         for sor in temak:
-            szam = int(sor.split(' — ')[1].split(' ')[0])
+            # a sor alakja (O86): „— a motívum {n} verse a téma {m} verse közül ({p}%): <versek>”
+            szam = int(re.search(r' — a motívum (\d+) verse ', sor).group(1))
             self.assertGreaterEqual(szam, konfig.NAVE_MIN_VERS)
             self.assertEqual(szam, len(sor.rsplit('): ', 1)[1].split(', ')), sor[:60])
 

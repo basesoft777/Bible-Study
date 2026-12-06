@@ -21,6 +21,7 @@ import bdb_vj_szabaly
 
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.ertekek import PontKetesseg
+from lapgen.szoveg import Kulcs
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 
 # --- hivatkozások a szövegben (a régi `hivatkozasok_a_szovegben`, a kiemelés mércéje) --------------------------------
@@ -281,29 +282,32 @@ def kiejtes_jel(kiejtes):
 
 # --- a lánc lépései ---------------------------------------------------------------------------------------------
 def kiemel(jelolt, celok, extra, igehely):
-    """A célversek (`[(vers, azonosító)]`) előfordulásait kiemeli; a versenként k-adik előfordulás a k-adik azonosítóé;
-    az `extra` versek (a motívum minden verse) minden előfordulása is kiemelt. A jelölés a mark-pár, a vers a cím
-    adata (`igehely(vers)`). Visszaad: (kiemelt azonosítók, meg nem talált azonosítók)."""
+    """A célversek (`[(vers, azonosító)]` vagy `[(vers, azonosító, címke)]`) előfordulásait kiemeli; a versenként
+    k-adik előfordulás a k-adik azonosítóé; az `extra` versek (a motívum minden verse) minden előfordulása is kiemelt.
+    A jelölés a mark-pár, a cím adata `igehely(címke)`. A `vers` a szótár szövegében keresett alak (a BDB a héber
+    számozással idéz), a `címke` a motívum Károli-verse; címke nélkül a kettő ugyanaz (F241.Z16, O66). Az `extra`
+    halmaz (kereső = címke) vagy {kereső: címke} szótár. Visszaad: (kiemelt azonosítók, meg nem talált azonosítók)."""
     szoveg = jelolt.szoveg()
     poz = {}
     for kezd, veg, konyv, fej, v in hivatkozasok(szoveg):
         if konyv:
             poz.setdefault('%s %s:%s' % (konyv, fej, v), []).append((kezd, veg))
     csoport = {}
-    for vers, azon in celok:
-        csoport.setdefault(vers, []).append(azon)
+    for cel in celok:
+        csoport.setdefault((cel[0], cel[2] if len(cel) > 2 else cel[0]), []).append(cel[1])
     talalt, hianyzik, jelolok = [], [], {}
-    for vers, azonok in csoport.items():
+    for (vers, cimke), azonok in csoport.items():
         helyek = poz.get(vers, [])
         for i, azon in enumerate(azonok):
             if i < len(helyek):
-                jelolok.setdefault(helyek[i], vers)
+                jelolok.setdefault(helyek[i], cimke)
                 talalt.append(azon)
             else:
                 hianyzik.append(azon)
-    for vers in extra or ():
+    extra = extra or {}
+    for vers, cimke in (extra.items() if isinstance(extra, dict) else ((v, v) for v in extra)):
         for hely in poz.get(vers, []):
-            jelolok.setdefault(hely, vers)
+            jelolok.setdefault(hely, cimke)
     for (kezd, veg), vers in sorted(jelolok.items(), reverse=True):
         jelolt.burkol(kezd, veg, mark_nyit(igehely(vers)), MARK_ZAR)
     return talalt, hianyzik
@@ -352,6 +356,31 @@ def rovidites(bek, cimszo_szoveg, kezdo):
         belso = '<abbr title="%s">' % bdb_rovidites.feloldas(betu, cimszo_szoveg, kezdo)
         bek.javit(m.start(), m.end(), betu + '׳')
         bek.burkol(m.start(), m.start() + len(betu) + 1, Jeloles(JelFajta.ABBR_NYIT, Feloldas(fajta), belso), ABBR_ZAR)
+
+
+# a BDB-fordítás szakszavai, forrásjelei és rövidítései (F241.Z16, O78): (a névtábla `bdb_szakszo` kulcsa, minta);
+# a feloldás olvasói szövege a névtábláé
+SZAKSZAVAK = (
+    ('status_absolutus', re.compile(r'\bstatus absolutus\b')),
+    ('status_constructus', re.compile(r'\bstatus constructus\b')),
+    ('parhuzam', re.compile(r'\|\|')),
+    ('forras_j', re.compile(r'(?<=\ba )J(?=-ben\b)')),
+    ('forras_p', re.compile(r'(?<=\()P(?=[;)])')),
+    ('zaw', re.compile(r'\bZAW\b')),
+    ('kat', re.compile(r'\bKAT³')),
+)
+
+
+def szakszavak(bek):
+    """A szakszavak (`SZAKSZAVAK`) a feloldásukkal (abbr). Ahol a szó jelölésbe nyúlna, jelöletlen marad."""
+    talalatok = sorted(((m.start(), m.end(), kulcs) for kulcs, minta in SZAKSZAVAK
+                        for m in minta.finditer(bek.szoveg())), reverse=True)
+    for kezd, veg, kulcs in talalatok:
+        try:
+            bek.burkol(kezd, veg, Jeloles(JelFajta.ABBR_NYIT, Feloldas(FeloldasFajta.SZAKSZO, Kulcs(kulcs, 'SZAKSZAVAK')),
+                                          '<abbr title="%s">' % kulcs), ABBR_ZAR)
+        except JeloltHiba:
+            continue
 
 
 def karoli_szamozas(bek, terkep, karoli, b, strong):
@@ -541,11 +570,12 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
         else:
             p.eros.add((vers, k))
 
-    def cel(hova, keres, azon, kulcs=None):
+    def cel(hova, keres, azon, kulcs=None, cimke=None):
+        elem = (keres, azon) if cimke is None or cimke == keres else (keres, azon, cimke)
         if hova[1] == 'fej':
-            p.fej_celok.setdefault(hova[0], []).append((keres, azon))
+            p.fej_celok.setdefault(hova[0], []).append(elem)
         else:
-            p.celok.setdefault(hova, []).append((keres, azon))
+            p.celok.setdefault(hova, []).append(elem)
             p.hordozo.add(hova)
         if kulcs is not None:
             p.hordozo.add(kulcs)
@@ -575,10 +605,13 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
                     p.pont_nelkul.append(vers)
                 continue
             pont(vers, k, r)
-            keres = vers
+            keres, cimke = vers, None
             if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
                 keres = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers'])
-            cel(elnyelt.get(k, k), keres, r['sorszam'], k)
+            elif (r.get('vers_feloldas') or '').startswith('atkulcsolt') and r.get('mt_vers') \
+                    and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:   # könyvön belüli eltolás
+                keres, cimke = r['mt_vers'], vers   # a BDB a héber számozással idéz; a címke a Károli-vers (O66)
+            cel(elnyelt.get(k, k), keres, r['sorszam'], k, cimke)
     for kk in kut_kulcsok:
         k = g.kutatoi_szakasz('BDB', strong_kod, kk)
         if k:

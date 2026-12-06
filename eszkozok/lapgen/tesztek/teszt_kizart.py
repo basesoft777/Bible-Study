@@ -9,6 +9,7 @@ belső szövege (az összesítő sor eleje, a szerkesztői döntés idézete, a 
 import dataclasses
 import datetime
 import os
+import re
 import unittest
 
 import kozos
@@ -262,7 +263,8 @@ class RegiAgak(unittest.TestCase):
             kapott.setdefault(fajta, kiiras(md_kizart.miert(ny, m)).szoveg)
         tohu = kiiras(ny.s('k3.szo', alak=SZ._szonev(kiejtes, Strong('H8414')).alak,
                             kiejtes=SZ._szonev(kiejtes, Strong('H8414')).kiejtes)).szoveg
-        self.assertEqual(kapott[JelolesFajta.SZO_TSK], 'Gépi Strong-keresés: %s, egyben TSK-ajánlás' % tohu)
+        self.assertEqual(kapott[JelolesFajta.SZO_TSK], 'Szó keresése: %s; a Treasury of Scripture Knowledge '
+                                                      'kereszthivatkozása is ide mutat' % tohu)
         self.assertEqual(kapott[JelolesFajta.MOTIVUMKOZI], 'Motívumközi mérés: szomszédos vers egy másik motívumban')
         self.assertEqual(kapott[JelolesFajta.KORNYEZET], 'Gépi keresés a szó környezetében (±2 vers, a STEPBible '
                                                          'héber szövege (TAHOT))')
@@ -279,6 +281,23 @@ class RegiAgak(unittest.TestCase):
         with self.assertRaisesRegex(SablonHiba, 'nincs sablonmondata'):
             md_kizart.jegyzet(ny, SimpleNamespace(fajta=SimpleNamespace(value='ismeretlen'), korpuszok=(),
                                                   szavak=()))
+
+
+class KozosZaro(unittest.TestCase):
+    """#75 (az integrátori átolvasás; döntésfájl 2026-12-05, a 8. gazdának): a közös záró mondat csak akkor kerül a
+    táblák fölé, ha minden sor indoklása ezzel zárul; ha egy sorra nem igaz, a sorokon marad."""
+
+    MONDAT = 'A kritérium szava nélkül a versek nem tartoznak a motívumba.'
+
+    def _sor(self, szoveg):
+        return type('V', (), {'lapra': (szoveg, 'B04', 'indoklas', None), 'indok': None})()
+
+    def test_nem_minden_sorra_igaz_a_sorokon_marad(self):
+        sorok = [self._sor('Más szó áll a versben. ' + self.MONDAT) for _ in range(4)]
+        sorok.append(self._sor('A szó áll, de általános használatban, a genezisi szerkezet nélkül.'))
+        mondat, ki = vizsgalt_be.kozos_zaro(None, sorok, 3, 8)
+        self.assertIsNone(mondat)
+        self.assertTrue(all(v.indok is None for v in ki))
 
 
 class EgyVersesCsoport(unittest.TestCase):
@@ -316,7 +335,8 @@ class EgyVersesCsoport(unittest.TestCase):
         self.assertEqual(len(sor), 1, sor)
         cellak = [c.strip() for c in sor[0].strip('|').split('|')]
         self.assertEqual(cellak[1], 'Motívum szavainak teljes bibliai keresése')
-        self.assertTrue(cellak[2][:1].isupper(), cellak[2][:40])
+        # a tábla-oszlop ismétlésnél (DT-F241zze) a cellában csak a tábla alatti jegyzetek betűjele áll
+        self.assertTrue(cellak[2][:1].isupper() or re.fullmatch(r'(?:\([a-z]+\) ?)+', cellak[2]), cellak[2][:40])
 
     def test_az_indok_cellak_nagybetuvel(self):
         """A 3. szakasz tábláiban egy „Indok” cella sem kezdődik kisbetűvel (mintalapok)."""

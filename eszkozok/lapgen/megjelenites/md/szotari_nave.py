@@ -29,8 +29,8 @@ def tematikus(iro, ny, modell, keret):
         K.olvasoi_bekezdes(iro, ny.s('s4.p12.bevezeto.tagabb', n=len(m.temak), pelda=pelda, tagabb=m.tagabb_kor))
     else:
         K.olvasoi_bekezdes(iro, ny.s('s4.p12.bevezeto', n=len(m.temak), pelda=pelda))
-    iro.sor(ny.s('s4.p12.hatokor', minimum=konfig.NAVE_MIN_VERS, szazalek=konfig.NAVE_MIN_SZAZALEK, tiltott=m.tiltott,
-                 jelolt=m.szoba_johet, n=len(m.temak), dontesek=ny.nev('forras', 'B70')))
+    iro.sor(ny.s('s4.p12.hatokor', minimum=konfig.NAVE_MIN_VERS, szazalek=konfig.NAVE_MIN_SZAZALEK,
+                 jelolt=m.szoba_johet, n=len(m.temak)))
     iro.ures()
     for tema in m.temak:
         iro.sor(ny.s('s4.p12.tema', nev=_nev(ny, tema.nev), mv=len(tema.motivumversek), tv=tema.temavers,

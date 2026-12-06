@@ -37,7 +37,10 @@ def megjelenit(iro, m, keret, forrasok):
     K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
     K.olvasoi_bekezdes(iro, ny.s('irod.olvasoi'))
     kolofon = ny.s('cim.kolofon')
-    iro.sor(ny.s('irod.hogyan', kolofon=kolofon, horgony=cim_horgony(kolofon)))
+    if m.kiadott:
+        iro.sor(ny.s('irod.hogyan', kolofon=kolofon, horgony=cim_horgony(kolofon)))
+    else:
+        iro.sor(ny.s('irod.hogyan.kiadatlan'))   # a kiadatlan lap még nem idézhető (F241.Z16, O110)
     iro.ures()
     # a licences forráslista egyetlen helye a Kolofon forrástáblája; itt csak hivatkozás áll (Z13 O112, D55 16.)
     iro.sor(ny.s('irod.forrasok', kolofon=kolofon, horgony=cim_horgony(kolofon)))

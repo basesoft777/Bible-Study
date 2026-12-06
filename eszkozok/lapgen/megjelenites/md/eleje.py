@@ -11,7 +11,7 @@ from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel
 from lapgen.szamitas.szocikkek import TARTALOM_NELKULI
 from lapgen.szakaszok import KRITERIUM_HORGONY, MEGHATAROZAS_HORGONY, TAGABB_HORGONY
-from lapgen.szoveg import cim_horgony, prov
+from lapgen.szoveg import cim_horgony, mondatkezdo, mondatzaro, prov
 
 FEJ, KIVONAT, TARTALOM, JELMAGYARAZAT = 'fej', 'kivonat', 'tartalom', 'jelmagyarazat'
 SZOCIKKEK, HATASTORTENET = 'szocikkek', 'hatastortenet'
@@ -88,9 +88,10 @@ def megjelenit_fej(iro, m, keret, forrasok):
     iro.sor(horgony_jel(MEGHATAROZAS_HORGONY), motivum)
     iro.ures()
     # a kritérium egyetlen teljes helye a lap eleje; a horgonyára hivatkozik az 1.1 és a többi szakasz (DT872)
-    iro.sor(horgony_jel(KRITERIUM_HORGONY), ny.s('fej.hatar', cim=ny.s('fej.hatar.cim'), kriterium=m.kriterium))
+    kriterium = mondatzaro(mondatkezdo(m.kriterium))   # önálló mondat a cím után (F241.Z16, O3)
+    iro.sor(horgony_jel(KRITERIUM_HORGONY), ny.s('fej.hatar', cim=ny.s('fej.hatar.cim'), kriterium=kriterium))
     iro.ures()
-    iro.sor(horgony_jel(TAGABB_HORGONY), ny.s('fej.tagabb', fol=m.folerendelt))
+    iro.sor(horgony_jel(TAGABB_HORGONY), ny.s('fej.tagabb', fol=mondatkezdo(m.folerendelt)))
     iro.ures()
     iro.sor(ny.s('fej.kolofon', horgony=cim_horgony(ny.s('cim.kolofon'))))
     iro.ures()

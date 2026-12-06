@@ -124,8 +124,12 @@ def _tw_cim(ny, cim):
 def _teologiai(iro, ny, szakasz, resz, keret):
     K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.p3.bevezeto', resz.nyelv.value), licenc=resz.tw_licenc))
     for sor in resz.teologiai:
-        reszek = [_tw_cim(ny, cim) for cim in sor.cimek] or [ny.s('s4.p3.nincs')]
-        if sor.twot is not None:
+        reszek = [_tw_cim(ny, cim) for cim in sor.cimek]
+        if not reszek and sor.twot:   # csak a TWOT-szám: egy mondat, a hiány külön kimondása nélkül (F241.Z16, O70)
+            reszek = [ny.s('s4.p3.twot.csak', szamok=sor.twot)]
+        elif not reszek:
+            reszek = [ny.s('s4.p3.nincs')]
+        if sor.twot is not None and sor.cimek:
             reszek.append(ny.s('s4.p3.twot', szamok=sor.twot) if sor.twot else ny.s('s4.p3.twot.nincs'))
         _bekezdes(iro, ny.s('s4.p3.sor', szo=szo_iras(ny, sor.szo), reszek=tuple(reszek), strong=sor.szo.strong))
 

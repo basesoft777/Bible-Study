@@ -11,11 +11,11 @@ pardes_szint	Peshat	Peshat	elofordulasok.tsv pardes_szint
 pardes_szint	Remez	Remez	elofordulasok.tsv pardes_szint
 pardes_szint	Drash	Drash	elofordulasok.tsv pardes_szint
 pardes_szint	Sod	Sod	elofordulasok.tsv pardes_szint
-megbizhatosag	magas	magas	elofordulasok.tsv megbizhatosag
-megbizhatosag	közepes	közepes	elofordulasok.tsv megbizhatosag
-megbizhatosag	alacsony	alacsony	elofordulasok.tsv megbizhatosag
-azonositas_modja	tartalom-alapú	tartalom-alapú	elofordulasok.tsv azonositas_modja
-azonositas_modja	szó-szintű-gépi	szó-szintű-gépi	elofordulasok.tsv azonositas_modja
+megbizhatosag	magas	biztos	uj
+megbizhatosag	közepes	kevésbé biztos	uj
+megbizhatosag	alacsony	bizonytalan	uj
+azonositas_modja	tartalom-alapú	a vers tartalma alapján	uj
+azonositas_modja	szó-szintű-gépi	a szó gépi azonosítása alapján	uj
 azonositas_modja	kikövetkeztetett	kikövetkeztetett	elofordulasok.tsv azonositas_modja
 szotar	BDB	BDB	jelentes_cella
 szotar	Thayer	Thayer	jelentes_cella
@@ -30,11 +30,11 @@ cimke_cella	BDB|H0127|BDB109|-/4/-	A föld látható felszíne, a föld színe	a
 halo	strong	A szavak minden előfordulása	TELJESSEG_HALO_NEV
 halo	karoli	A magyar szavak	TELJESSEG_HALO_NEV
 halo	szotar	A szótárak idézőhelyei	TELJESSEG_HALO_NEV
-halo_leiras	strong	A lánc héber és görög szavai a teljes Ó- és Újszövetségben	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
-halo_leiras	karoli	A lánc szavainak magyar megfelelői a teljes Károli-fordításban	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
+halo_leiras	strong	A motívum héber és görög szavai a teljes Ó- és Újszövetségben	uj
+halo_leiras	karoli	A motívum szavainak magyar megfelelői a teljes Károli-fordításban	uj
 halo_leiras	szotar	ahol a héber és a görög szótár ezeknél a szavaknál egy verset idéz	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
 szotari_pont	1	Alapjelentés	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
-szotari_pont	2	Mélységi szócikk	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
+szotari_pont	2	Részletes szócikk	uj
 szotari_pont	3	Teológiai szócikk	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
 szotari_pont	4	Jelentésszerkezet, szemantikai mező	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
 szotari_pont	5	Tömör jelentés, előfordulás	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
@@ -97,7 +97,7 @@ azonossag	referenciális	Utalás-motívum: azonosságát az adja, hogy a helyek 
 azonossag	fogalmi	Fogalmi motívum: azonosságát egy fogalom adja, amelyet a helyek különböző szavakkal mondanak ki.	AZONOSSAG_OLVASOI
 azonossag	strukturális	Szerkezeti motívum: azonosságát nem egyetlen szó adja, hanem egy szerkezet, amelyet több szó együtt hordoz.	AZONOSSAG_OLVASOI
 szotari_pont_mondatkozi	1	alapjelentés	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
-szotari_pont_mondatkozi	2	mélységi szócikk	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
+szotari_pont_mondatkozi	2	részletes szócikk	uj
 szotari_pont_mondatkozi	3	teológiai szócikk	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
 szotari_pont_mondatkozi	4	jelentésszerkezet, szemantikai mező	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
 szotari_pont_mondatkozi	5	tömör jelentés, előfordulás	szotari_pontok_jelmagyarazat (a szerepnév mondatközi alakja: kisbetus_kezdes)
@@ -119,8 +119,8 @@ forras	B38	a visszhang-megfelelők táblája	olvasoi_forrasnev (a kézi forráss
 forras	B74	az SBL Greek New Testament apparátusa	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 kezi_forrasfajl	konkordancia/Vulgata_Clementina.tsv	a Vulgata (Clementina)	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 irod_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906)	FAJL_TELJES_NEV
-irod_szotar	konkordancia/TBESG.txt	TBESG (Translators Brief lexicon of Extended Strongs for Greek)	uj
-irod_szotar	konkordancia/TBESH.txt	TBESH (Translators Brief lexicon of Extended Strongs for Hebrew)	uj
+irod_szotar	konkordancia/TBESG.txt	TBESG (görög rövid szótár, STEPBible)	uj
+irod_szotar	konkordancia/TBESH.txt	TBESH (héber rövid szótár, STEPBible)	uj
 irod_szotar	konkordancia/UBS_DNTG_referenciak.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DNTG_jelentesek.tsv	UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/UBS_DBH_referenciak.tsv	UBS DBH (UBS Dictionary of Biblical Hebrew — Semantic Dictionary of Biblical Hebrew)	FAJL_TELJES_NEV
@@ -195,7 +195,7 @@ irod_adat	konkordancia/Karoli_KH_javitott.tsv	Károli-kereszthivatkozások javí
 irod_adat	adat/kapcsolatok.tsv	Kapcsolat-tábla	OLVASOI_FORRASNEV
 irod_adat	adat/motivum_kapcsolatok.tsv	Motívumközi kapcsolatok táblája	OLVASOI_FORRASNEV
 irod_adat	adat/visszhang_tanuk.tsv	Ókori tanúk táblája	OLVASOI_FORRASNEV
-irod_adat	konkordancia/Targum_PD.tsv	Targum (közkincs)	OLVASOI_FORRASNEV
+irod_adat	konkordancia/Targum_PD.tsv	Targum	uj
 irod_adat	konkordancia/SBLGNT_apparatus.tsv	SBL Greek New Testament apparátusa	OLVASOI_FORRASNEV
 irod_adat	adat/vitatott_forrasok.tsv	Vitatott pontok szakirodalom-táblája	OLVASOI_FORRASNEV
 irod_kulso	vulgata	Vulgata (Clementina)	OLVASOI_FORRASNEV
@@ -208,11 +208,11 @@ kiadasi_adat	lexikon_cim	Logosz-lexikon	LEXIKON_CIM_HU
 kiadasi_adat	kanonikus_alap	https://logoszlexikon.hu	KANONIKUS_ALAP_URL
 kiadasi_adat	nyilt_mag_doi	10.5281/zenodo.24141612	NYILT_MAG_DOI
 kiadasi_adat	karoli_strong_doi	10.5281/zenodo.24141884	KAROLI_STRONG_DOI
-azonossag_tipus	lexikai	lexikai	AZONOSITO_MEZOK
-azonossag_tipus	formulaikus	formulaikus	AZONOSITO_MEZOK
-azonossag_tipus	referenciális	referenciális	AZONOSITO_MEZOK
-azonossag_tipus	fogalmi	fogalmi	AZONOSITO_MEZOK
-azonossag_tipus	strukturális	strukturális	AZONOSITO_MEZOK
+azonossag_tipus	lexikai	szavas motívum	uj
+azonossag_tipus	formulaikus	fordulat-motívum	uj
+azonossag_tipus	referenciális	utalás-motívum	uj
+azonossag_tipus	fogalmi	fogalmi motívum	uj
+azonossag_tipus	strukturális	szerkezeti motívum	uj
 kolofon_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB-szótár	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/TBESG.txt	STEPBible görög rövid szótára (TBESG)	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/TBESH.txt	STEPBible héber rövid szótára (TBESH)	OLVASOI_FORRASNEV
@@ -231,7 +231,7 @@ kolofon_szotar	konkordancia/LXX_OS/*.tsv	Septuaginta szövege	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/LSJ_teljes.tsv	LSJ-szótár	OLVASOI_FORRASNEV
 kolofon_szotar	konkordancia/Thayer_teljes.tsv	Thayer-szótár	OLVASOI_FORRASNEV
 irod_kulso	macula_heber	MACULA héber nyelvi adatkészlet (Biblica)	OLVASOI_FORRASNEV
-vizsgalt_csoport	tsk	TSK-ajánlás	szerep_kizart.CSOPORTOK
+vizsgalt_csoport	tsk	TSK-kereszthivatkozás	uj
 vizsgalt_csoport	karoli	Károli-kereszthivatkozás	szerep_kizart.CSOPORTOK
 vizsgalt_csoport	kereses	A szavak keresése	szerep_kizart.CSOPORTOK (a lap cseréje: „Gépi keresés” → „A szavak keresése”)
 vizsgalt_csoport	szerkesztoi	Szerkesztői felvetés	szerep_kizart.CSOPORTOK (a lap cseréje: „Kutatói felvetés” → „Szerkesztői felvetés”)
@@ -297,8 +297,15 @@ ok_cella	a Károli mélység-szava más szót fordít	A Károli mélység-szava 
 ok_cella	a Septuaginta többlete, a héberben nincs tehóm	A Septuaginta többlete, a héberben nincs tehóm	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban, a Minősítés és a 3. szakasz táblájának „Indok” cellájában; a lapon így áll (a régi lap nagybetűsítése); DT869: a cella értéke az adatban a végleges alak
 ok_cella	a szótár hivatkozása hibás, a versben a szó nem áll	A szótár hivatkozása hibás, a versben a szó nem áll	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban, a Minősítés és a 3. szakasz táblájának „Indok” cellájában; a lapon így áll (a régi lap nagybetűsítése); DT869: a cella értéke az adatban a végleges alak
 ok_leiras_cella	csak tematikus párhuzam, lexikai kapcsolat nélkül	A kapcsolat tartalmi, a szó nem közös	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
-ok_leiras_cella	a Károli mélység-szava más szót fordít	A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος-t fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
-ok_leiras_cella	a Septuaginta többlete, a héberben nincs tehóm	A görög fordítás ἄβυσσος-t ír, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
+ok_leiras_cella	a Károli mélység-szava más szót fordít	A Károli „mély”, „mélység”, „örvény” vagy „fenékig” szava a versben nem a tehómot és nem az ἄβυσσος szót fordítja, hanem más mélység-szót (pl. a tenger mélye, verem, mély álom) vagy körülírást	uj
+ok_leiras_cella	a Septuaginta többlete, a héberben nincs tehóm	A görög fordítás az ἄβυσσος szót írja, a héber versben viszont más szó áll, vagy a görög szöveg többször írja a szót, mint a héber	uj
 ok_leiras_cella	a szótár hivatkozása hibás, a versben a szó nem áll	A szótár valójában egy másik könyv azonos számú versét idézi (a hivatkozásból a könyv neve kimaradt); ebben a versben a motívum szava nem áll	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
 forras	B22	a BDB-szótár teljes szövege	OLVASOI_FORRASNEV
 forras	B20	a Thayer-szótár szakaszai	OLVASOI_FORRASNEV
+bdb_szakszo	status_absolutus	a főnév önálló alakja (nem birtokos szerkezetben)	uj
+bdb_szakszo	status_constructus	a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja	uj
+bdb_szakszo	parhuzam	párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll	uj
+bdb_szakszo	forras_j	J: a jahvista forrás, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában (a BDB ezt a felosztást követi)	uj
+bdb_szakszo	forras_p	P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában	uj
+bdb_szakszo	zaw	Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)	uj
+bdb_szakszo	kat	Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás	uj

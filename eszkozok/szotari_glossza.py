@@ -35,6 +35,8 @@ def vegyes_cim_nelkul(jel, szoveg):
 
 _GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[֐-׿יִ-ﭏ]|\s(?:l\.|vö\.|ld\.|stb\.)(?:\s|$)|\s(?:J|E|P|D)\b')
 
+_ELSO_ZAROJEL = re.compile(r'\([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű ]{1,20}\)\s*(?=[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2})')
+
 
 def olvasoi_glossza(jel, cimke, szoveg):
     """A jelentés rövid magyar meghatározása az olvasói réteghez: a jóváhagyott címke, ennek híján a magyar szöveg
@@ -44,7 +46,10 @@ def olvasoi_glossza(jel, cimke, szoveg):
     s = vegyes_cim_nelkul(jel, jelolo_levag(szoveg or '', jel))
     s = re.sub(r'_\d+', '', re.sub(r'^\s*(?:(?:\d+|[a-z])\.\s*)+', '', s)).lstrip(' =—–-')
     s = _glossza_elotag_nelkul(s)
-    m = _GLOSSZA_VAG.search(s)
+    # a meghatározás elején álló rövid zárójeles pontosítás („(mély) tenger, amely …”) a meghatározás része: a vágás
+    # utána kezdődik, különben a pont üres maradna (F241.Z16, O39/O77: a címke nélküli BDB-pont)
+    eleje = _ELSO_ZAROJEL.match(s)
+    m = _GLOSSZA_VAG.search(s, eleje.end() if eleje else 0)
     if m:
         s = s[:m.start()]
     s = re.sub(r'\s+', ' ', s).strip(' ,.;—–-')

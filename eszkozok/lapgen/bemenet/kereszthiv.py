@@ -26,6 +26,7 @@ from lapgen.bemenet import olvasoi_indok as olvasoi_be
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.ertekek import AjanlasFajta, Dontes, Gyujtemeny
 from lapgen.szoveg import Igehely, MotivumId, Strong, SzovegHiba, prov
+from lapgen.szoveg import _nevelo as _sablon_nevelo
 
 _TSK_OSZLOPOK = ('Igehely', 'Kapcsolódó igehely', 'Votes')
 _MEGF_OSZLOPOK = ('igehely_karoli', 'igehely_kjv', 'igehely_mt', 'osztaly', 'forras')
@@ -281,6 +282,19 @@ class ProvSor:
                             (', ' + datum.group(0)) if datum else '')
 
 
+_CIMKE_SZO_RX = re.compile(r'\w{5,}')
+
+
+def cimke_tartalom_ismetles(cimke, szoveg):
+    """Igaz, ha az indoklás bárhol kimondja a címke első tagmondatának tartalmas szavait (legalább kettőt, mind):
+    ilyenkor a cellában a címke nem rakódik az indoklásra (F241.Z16, O57: „Csak tematikus párhuzam, …: … tematikus,
+    nem lexikai párhuzam”). A 3. és a 6. szakasz (Minősítés) cellájának szabálya, a `cimke_ismetles` mellett."""
+    elso = (cimke or '').split(',')[0].lower()
+    szavak = _CIMKE_SZO_RX.findall(elso)
+    tobbi = (szoveg or '').lower()
+    return len(szavak) >= 2 and all(w in tobbi for w in szavak)
+
+
 def cimke_ismetles(cimke, szoveg):
     """Igaz, ha az indoklás eleje (az első nyolc szó) a címke tartalmas szavait ismétli (a régi
     `szerep_kizart.cimke_ismetles`): ilyenkor a cellában csak az indoklás áll. A négy szónál rövidebb szöveg nem
@@ -382,9 +396,37 @@ def nem_olvasoi(szoveg):
     return m.group(0) if m else None
 
 
+# „a(z) X”: a névelő a következő szó kiejtése szerint (F241.Z16, O51/O21). A héber vagy görög írású szónál a kiejtést
+# az utána álló zárójel első szava adja („a(z) βάθος (bathosz, …)” → „a βάθος”).
+_AZ_RX = re.compile(r'\b([Aa])\(z\) (?=(\S+)(?: \(([^\s,()]+))?)')
+_MAGANHANGZO = set('aáeéiíoóöőuúüű')
+_LATIN_BETU_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]')
+
+
+def _nevelo(m):
+    szo, kiejtes = m.group(2), m.group(3)
+    alap = szo if _LATIN_BETU_RX.match(szo.lstrip('„"(')) or szo[:1].isdigit() else kiejtes
+    if not alap:
+        return m.group(0)
+    elso = alap.lstrip('„"(')[:1].lower()
+    if elso.isdigit():
+        az = _sablon_nevelo(alap) == 'az'   # a kiejtés szerint, mint a sablonnál: az 1., az 5., a 10., az 100.
+    else:
+        az = elso in _MAGANHANGZO
+    return m.group(1) + ('z ' if az else ' ')
+
+
+def nevelo_felold(szoveg):
+    """A kézi szövegben álló „a(z)” névelő a következő szó kiejtése szerint „a” vagy „az” (a kézi forrás
+    nem változik, csak a lapra kerülő alakja); ahol a kiejtés nem dönthető el, a szöveg változatlan."""
+    return _AZ_RX.sub(_nevelo, szoveg)
+
+
 def _indok(b, szoveg, igehely, b_id='B04', mezo='indoklas_kh'):
     """Az indoklás darabjai; ami nem olvasói szöveg, azon a réteg megáll (nem tisztít). A `b_id`/`mezo` a lapra
-    kerülő szöveg forrása: a döntésnapló indoklása, vagy az olvasói alakja (B76, `olvasoi_indoklas`)."""
+    kerülő szöveg forrása: a döntésnapló indoklása, vagy az olvasói alakja (B76, `olvasoi_indoklas`). A „a(z)”
+    névelő a következő szó szerint oldódik fel (`nevelo_felold`)."""
+    szoveg = nevelo_felold(szoveg)
     darabok, veg = [], 0
     for m in _MOTIVUM_HIV_RX.finditer(szoveg):
         if m.start() > veg:
@@ -445,6 +487,7 @@ def kereszthiv_jeloltek(b, motivum):
         ok = okok.besorol(b.belso('B04', 'indoklas', indok_fo)) if dontes is Dontes.ELUTASITVA else None
         ki.append(KhJelolt(
             igehely=igehely, dontes=dontes, ajanlas=_ajanlas(fo, konyvek, forras), indok=indok, ok=ok,
-            ok_ismetles=bool(ok is not None and indok and cimke_ismetles(ok.cimke.ertek, lathato)),
+            ok_ismetles=bool(ok is not None and indok and (cimke_ismetles(ok.cimke.ertek, lathato)
+                                                          or cimke_tartalom_ismetles(ok.cimke.ertek, lathato))),
             prov=ProvSor(p.group('scope'), p.group('forras'), p.group('ts')) if p else None))
     return tuple(ki)

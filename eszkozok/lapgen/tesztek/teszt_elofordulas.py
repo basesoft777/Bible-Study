@@ -297,7 +297,11 @@ class Szerkezet(unittest.TestCase):
             utolso_tablasor = max(i for i, s in enumerate(sorok) if s.startswith('| ['))
             self.assertEqual(sorok[utolso_tablasor + 1], '')
             jegyzetek = []
-            for s in szakasz[utolso_tablasor + 2:]:
+            kezd = utolso_tablasor + 2
+            if sorok[kezd].startswith('A »—« '):   # e2.ures_jel (DT-F241zze): a tábla alatt, a jegyzetek előtt
+                self.assertEqual(sorok[kezd + 1], '')
+                kezd += 2
+            for s in szakasz[kezd:]:
                 if not s.szoveg.startswith('- <span class="lj-szam"'):
                     break
                 jegyzetek.append(s)
@@ -306,9 +310,11 @@ class Szerkezet(unittest.TestCase):
             sajat = {re.search(r'id="(j-2-\d+)"', s.szoveg).group(1) for s in jegyzetek}
             self.assertEqual(hivatkozott, sajat, azonosito)
             for s in jegyzetek:
-                szoveg = re.sub(r'<[^>]+>[\d.]*</span>', '', lathato(s), count=1)[2:]
+                szoveg = re.sub(r'<[^>]+>\[?[\d.]*\]?</span>', '', lathato(s), count=1)[2:]   # „[1]” (F241.Z16)
                 self.assertLessEqual(len(szoveg), 260, szoveg)
                 self.assertRegex(szoveg, r'^[A-ZÁÉÍÓÖŐÚÜŰ].*\.$')
+                # a ponttal záródó igazolás után nincs második pont (a régi „igazolja.. H7121:”, Z16 7. gazda)
+                self.assertNotRegex(szoveg, r'(?<!\.)\.\.(?!\.)')
 
     def test_hn01_a_jegyzet_nem_ismetli_a_cellat(self):
         """HN-01: a tábla alatti jegyzet nem a rá hivatkozó cella szövegét ismétli (a jegyzet nem azonos a
@@ -317,7 +323,7 @@ class Szerkezet(unittest.TestCase):
             szakasz = [lathato(s) for s in self._szakasz(azonosito)]
             jegyzet = {}
             for s in szakasz:
-                m = re.match(r'^- <span class="lj-szam" id="(j-2-\d+)">[\d.]+</span>(.*)$', s)
+                m = re.match(r'^- <span class="lj-szam" id="(j-2-\d+)">\[?[\d.]+\]?</span>(.*)$', s)
                 if m:
                     jegyzet[m.group(1)] = m.group(2)
             for s in szakasz:
@@ -462,6 +468,33 @@ class JegyzetOsszevonas(unittest.TestCase):
         self.assertEqual(len(sorok), 1)
         self.assertEqual(lathato(sorok[0]), '')
         self.assertIn('‹E1› = forrás: kézi szerkesztés, ', sorok[0].szoveg)
+
+
+class UresJelOszlop(unittest.TestCase):
+    """A 2. tábla alatti „—” mondat (DT-F241zze; a 113. és 114. lelet): megnevezi az oszlopot, ahol a jel áll."""
+
+    @staticmethod
+    def _sor(jel=False, ubs=None):
+        import types
+        from lapgen.ertekek import JelentesFajta, UbsForras
+        jelentes = (types.SimpleNamespace(fajta=None if jel else JelentesFajta.CIMKE),)
+        tokenek = () if ubs is None else (types.SimpleNamespace(glosszak=() if ubs else ('g',), okok=()),)
+        return types.SimpleNamespace(szo_nelkul=False, sajat_szo=False, jelentes=jelentes,
+                                     ubs=types.SimpleNamespace(forras=UbsForras.DBH, tokenek=tokenek))
+
+    def test_az_oszlop_szerint(self):
+        from lapgen.megjelenites.md import elofordulas as md_e
+        self.assertIsNone(md_e.ures_jel_kulcs([self._sor(), self._sor(ubs=False)]))
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(jel=True)]), 'e2.ures_jel')
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(ubs=True)]), 'e2.ures_jel.ubs')
+        self.assertEqual(md_e.ures_jel_kulcs([self._sor(jel=True), self._sor(ubs=True)]), 'e2.ures_jel.oszlop')
+
+    def test_a_mondatok_a_sablontablaban(self):
+        sablonok = bemenet.b66_sablonok(bemenet.Bemenet(kozos.GYOKER))
+        self.assertIn('„Jelentés (a szó)”', sablonok.sor('e2.ures_jel').mondat)
+        self.assertIn('Egyesült Bibliatársaságok', sablonok.sor('e2.ures_jel.ubs').mondat)
+        self.assertIn('„Jelentés (a szó)” oszlopban és az Egyesült', sablonok.sor('e2.ures_jel.oszlop').mondat)
+
 
 
 if __name__ == '__main__':

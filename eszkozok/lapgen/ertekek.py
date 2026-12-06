@@ -109,6 +109,7 @@ class FeloldasFajta(enum.Enum):
     JAHVE = 'jahve'                  # a י׳ rövidítés
     JAHVE_CIMSZO = 'jahve_cimszo'    # a י׳, ha a címszó is י-vel kezdődik: mindkettő
     ALTALANOS = 'altalanos'          # a feloldás a szócikk szövegéből derül ki
+    SZAKSZO = 'szakszo'              # latin nyelvtani szó, forrásjel, rövidítés: a névtábla `bdb_szakszo` sora (O78)
 
 
 class Dontes(enum.Enum):

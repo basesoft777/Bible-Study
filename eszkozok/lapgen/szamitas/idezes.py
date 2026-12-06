@@ -10,6 +10,7 @@ pontok szakirodalma (B40) a szerzős sorok teljes hivatkozása.
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from lapgen.bemenet import kolofon as kolofon_be
 from lapgen.bemenet import irodalom as irodalom_be
 from lapgen.bemenet import szakirodalom as szakirodalom_be
 from lapgen.ertekek import IrodLicenc
@@ -57,6 +58,7 @@ class Idezes:
     szotarak: Tuple[SzotarSor, ...]
     szakirodalom: Tuple[Hivatkozas, ...]
     adatforrasok: Tuple[AdatSor, ...]
+    kiadott: bool = True   # van-e kiadása a lapnak (a kiadatlan lap még nem idézhető; F241.Z16, O110)
 
 
 def licenc_lista(fajlok):
@@ -99,4 +101,5 @@ def szamit(korny, elozo):
         Hivatkozas(szerzo=proza(v.szerzo_teljes), ev=v.ev, cim=idezet(v.cim), megjelenes=idezet(v.megjelenes),
                    doi=idezet(v.doi) if v.doi is not None else None, url=idezet(v.url) if v.url is not None else None)
         for v in szakirodalom_be.b40_vitatott_forrasok(korny.b, korny.motivum) if v.szerzo is not None)
-    return Idezes(szotarak=tuple(szotarak), szakirodalom=hivatkozasok, adatforrasok=tuple(adat))
+    kiadott = bool(kolofon_be.b48_kiadasi_adatok(korny.b, korny.motivum).kiadasok)
+    return Idezes(szotarak=tuple(szotarak), szakirodalom=hivatkozasok, adatforrasok=tuple(adat), kiadott=kiadott)
