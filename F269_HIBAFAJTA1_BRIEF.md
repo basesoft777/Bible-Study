@@ -3,7 +3,8 @@ feladat: 269
 cim: A hibafajtánkénti javítás első köre: a BDB-példa jelentéscímkeként és a nem bibliai sorrendű igehelyek (241 Z20, 1. kör)
 kod: HIBAFAJTA1
 tipus: feladat
-allapot: nem_indult
+allapot: fut
+ag: claude/f269-hibafajta1
 fazis: folyamat
 munka: folyamat
 modell: opus
