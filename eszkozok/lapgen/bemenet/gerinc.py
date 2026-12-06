@@ -669,6 +669,25 @@ class Gerinc:
         return [{'bdb_id': '', 'fej': fej, 'szakaszok': [s for s in szakaszok if s[0][1] != _UT_FEJ],
                  'elavult': frozenset(elavult)}], {}
 
+    def thayer_tagolatlan(self, strong_kod, forditasok, fa=None):
+        """A tagolatlan Thayer-szócikk közös döntése a kártyának és a 2. táblának (F270.B-4, HF-F270b): (a szócikknek
+        nincs számozott szakasza, de van magyar feje vagy jóváhagyott fej-címkéje; a fej-címke (B16 `('', 'fej')`,
+        kézi szöveg) vagy None; a fej glosszájának nyers szövege (`thayer_fej_glossza`) vagy None, ha címke áll vagy
+        a fej csak alakot közöl). A glossza a címke, híján a fej meghatározása. `fa`: a `thayer_fa` eredménye."""
+        szocikk = (fa or self.thayer_fa(strong_kod, forditasok))[0][0]
+        if szocikk['szakaszok']:
+            return False, None, None
+        fej = szocikk['fej']
+        fej_hu = fej[2] if fej and fej[2] else ''
+        cimke = self.cimke(SZOTAR_THAYER, strong_kod, ('', _UT_FEJ))
+        glossza = None if cimke is not None else (szotari_glossza.thayer_fej_glossza(fej_hu) if fej_hu else None)
+        return bool(fej_hu or cimke is not None), cimke, glossza
+
+    def thayer_fej_forrasszoveg(self, strong_kod, glossza):
+        """A tagolatlan Thayer-szócikk fej-glosszája szó szerinti idézetként (a fordítástábla, B14); a generátor
+        csonkoló „…” jele nélkül."""
+        return self._b.forrasszoveg('B14', 'forditas_hu', glossza.rstrip('…').rstrip(), strong_kod)
+
     def nyersjel_talalatok(self):
         """A munkamenetben betöltött szótári szócikkek nyersjel-találatai (`szotar_javitas.nyersjel_hibak` sorai),
         a szótár és a Strong rendjében. A mód szerinti döntés a hívóé (D43)."""

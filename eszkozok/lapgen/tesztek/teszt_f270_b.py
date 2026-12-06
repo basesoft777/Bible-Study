@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import kozos  # noqa: F401  (az útvonalat állítja be)
 import szotari_glossza
 from lapgen.bemenet import kartya as K
+from lapgen.szoveg import Strong
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -112,6 +113,55 @@ class B3_BdbPeldaleiras(unittest.TestCase):
         self.assertIn('bdb_olvasoi_glossza', inspect.getsource(GB.Gerinc.szakasz_glossza))
         blokkok = open(kozos.GYOKER + '/eszkozok/olvaso_szerver/blokkok.py', encoding='utf-8').read()
         self.assertIn('szotari_glossza.bdb_olvasoi_glossza(', blokkok)
+
+
+class B4_TagolatlanThayer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from lapgen import bemenet
+        from lapgen.bemenet import gerinc as GB, ubs
+        b = bemenet.Bemenet(kozos.GYOKER)
+        cls.g, cls.fd = GB.gerinc(b), ubs.b14_forditasok(b)
+        cls.f = SimpleNamespace(forditasok=cls.fd, szotar_thayer='Thayer', utvonal=lambda *a: 'x')
+
+    def _token(self, strong, vers):
+        from lapgen.szamitas import szotari_gerinc as SG
+        from lapgen.szoveg import Igehely
+        sor = SimpleNamespace(szotar=SimpleNamespace(ertek=''), jelentes_szam=SimpleNamespace(ertek=''), entry=None)
+        eredeti = SG._cimke_token
+        SG._cimke_token = lambda *a, **k: (None, '', [])     # a kutatói hozzárendelés nincs: csak a szó saját szócikke
+        try:
+            return SG.token_jelentes(self.g, self.f, sor, Strong(strong), [Igehely(vers)])
+        finally:
+            SG._cimke_token = eredeti
+
+    def test_g0012_szocikk_egesze_a_fej_cimkevel(self):
+        from lapgen.ertekek import JelentesFajta
+        for vers in ('Luk 8:31', 'Jel 20:3'):
+            t = self._token('G0012', vers)
+            self.assertIs(t.fajta, JelentesFajta.SZOCIKK_EGESZE, vers)
+            self.assertTrue(t.cimke._szegmensek[0][1].startswith('mélység'), vers)
+
+    def test_a_kartya_es_a_2_tabla_ugyanazt_a_dontest_hasznalja(self):
+        tagolatlan, cimke, glossza = self.g.thayer_tagolatlan('G0012', self.fd)
+        self.assertTrue(tagolatlan)
+        self.assertTrue(cimke is not None and glossza is None)
+        import inspect
+        from lapgen.bemenet import kartya_lap
+        self.assertIn('thayer_tagolatlan', inspect.getsource(kartya_lap._olvasoi))
+
+    def test_tagolt_thayer_szo_valtozatlan(self):
+        from lapgen.ertekek import JelentesFajta
+        self.assertEqual(self.g.thayer_tagolatlan('G1941', self.fd)[0], False)
+        self.assertIsNot(self._token('G1941', 'ApCsel 2:21').fajta, JelentesFajta.SZOCIKK_EGESZE)
+
+    def test_a_thayerben_nem_szereplo_szo_nem_tagolatlan(self):
+        self.assertFalse(self.g.thayer_tagolatlan('G9999', self.fd)[0])
+
+    def test_h2555_heber_tagolatlan_valtozatlan(self):
+        from lapgen.ertekek import JelentesFajta
+        self.assertTrue(self.g.tagolatlan('H2555')[0])
+        self.assertIs(self._token('H2555', '1Móz 6:11').fajta, JelentesFajta.SZOCIKK_EGESZE)
 
 
 if __name__ == '__main__':
