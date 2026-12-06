@@ -375,4 +375,5 @@ A kapuk összesítőjét (`lapgen_gyors_proba.py --csak-kapu`) nem futtattam, me
 - **Mérés:** 8 rész, 8 alágens; 309 hely / 134 fajta; 0 kiesett idézet; kapu: 8/134 fajta, 39/282 kiírt hely; 95/176 kapuzaj; külső ítélet: 11/21 maradt.
 - **Nem változott:** semmi a `lexikon/`, `eszkozok/`, `adat/` alatt (`git diff --stat origin/main` az ág végén).
 - **Eltérés:** a lap a mai generátor kimenete, nem a main `lexikon/`-ja (0. szakasz, integrátori döntés).
+- **PR:** #1047 (nem draft); a teljes push előtti kapu 0 HIBA a bdb1b0b1-en, a részleges 0 HIBA az 53b064ee-n. A független ellenőrzés 1 kör (ELTÉRÉS: 7 tétel), mind javítva egy javítókörben.
 - **Nyitott:** az integrátor szúrópróbája és a Z20 ütemezése (`kovetkezo`). Javítás, újragenerálás, kapumódosítás nem történt.
