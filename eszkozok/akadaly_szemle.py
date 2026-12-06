@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 akadaly_szemle.py -- gépi akadály-jelentés az integrátor napi akadály-szemléjéhez (DT1019; MUNKAMENET „Az integrátor
-munkarendje”, „Figyelés”). Csak olvas, semmit nem javít és nem ír (a `--ki` fájlon kívül).
+munkarendje”, „Az út őre”). Csak olvas, semmit nem javít és nem ír (a `--ki` fájlon kívül).
 
 Használat (a repó gyökeréből):
     python eszkozok/akadaly_szemle.py [--nap 7] [--naplo <út>]... [--ki <fájl>] [--json]

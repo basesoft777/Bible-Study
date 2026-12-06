@@ -1178,6 +1178,37 @@ class JavaslatMutatoTest(Alap):
         self.naplo(self.tabla('| 1 | a | #1 |'), 'FABLE_VALASZ_X_2026-12-03.md')
         self.assertEqual(self.hibak(), [])
 
+    def tervtabla(self):
+        with open(os.path.join(self.g.ut, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8') as f:
+            f.write('# megjegyzés\nszal\tlepes\tleiras\tallapot\thivatkozas\tsorrend\n'
+                    '241\tZ20\tx\tnyitott\t\t\n241\tZ20a\ty\tnyitott\t\t\n')
+
+    def test_tervsor_hivatkozas_ervenyes(self):
+        """DT-F241jt: a `<szál> <lépés>` létező tervsorra érvényes állapot."""
+        self.tervtabla()
+        self.naplo(self.tabla('| 1 | a | 241 Z20a |', '| 2 | b | tervsor: #241 Z20 |'))
+        self.assertEqual(self.hibak(), [])
+
+    def test_nem_letezo_tervsor_hiba_mas_hivatkozas_mellett_is(self):
+        self.tervtabla()
+        self.naplo(self.tabla('| 1 | a | 241 Z99 |', '| 2 | b | DT5, 242 Z20 |'))
+        h = self.hibak()
+        self.assertEqual(len(h), 2)
+        self.assertTrue(all('nem létező sorra' in u for _, u in h))
+
+    def test_osszevetes_tabla_nelkul_hiba_barmely_mappaban(self):
+        """DT-F241jt: a külső vélemények összevetésében is kötelező a tábla."""
+        os.makedirs(os.path.join(self.g.ut, 'naplok', 'KULSO_X'))
+        self.naplo('# Összevetés\n\n- egy pont\n', os.path.join('KULSO_X', 'OSSZEVETES.md'))
+        self.naplo('# Összevetés\n', 'OSSZEVETES_Y.md')
+        h = self.hibak()
+        self.assertEqual(sorted(f for f, _ in h), ['naplok/KULSO_X/OSSZEVETES.md', 'naplok/OSSZEVETES_Y.md'])
+        self.assertTrue(all('hiányzik' in u for _, u in h))
+        self.tervtabla()
+        self.naplo(self.tabla('| 1 | a | 241 Z20 |'), os.path.join('KULSO_X', 'OSSZEVETES.md'))
+        self.naplo(self.tabla('| 1 | a | #1 |'), 'OSSZEVETES_Y.md')
+        self.assertEqual(self.hibak(), [])
+
     def test_mas_naplo_tabla_nelkul_nem_kotelezo(self):
         self.naplo('# Felmérés\n\n- javaslat egy\n')
         self.naplo('# Kérdés\n', 'FABLE_KERDES_X.md')
