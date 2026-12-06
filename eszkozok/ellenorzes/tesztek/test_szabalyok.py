@@ -2710,6 +2710,12 @@ class KimenetiCsereTilalomTeszt(unittest.TestCase):
                                        'a lap nem változik (F241.3)',
         ('nevelo.py', 'elemek'): 'mérés: a névelő-kapu a lista- és táblaelemeket a megjegyzés kitakarásával bontja; a lap '
                                  'nem változik (F241.5b)',
+        ('hibafajta.py', '_nevelo_szam'): 'mérés: a hibafajta-kapu a csoportos szám számjegyeiből a várt névelőt veszi; a '
+                                          'kész lapot olvassa, nem írja (F266, 241 Z18)',
+        ('szoveg.py', '_hivo'): 'a nyom hívó-azonosítójának modulútja (útvonal-elválasztó); nem látható szöveg, a nyomfájlba '
+                                'megy (F266, 241 Z17)',
+        ('nyom.py', '_cella'): 'a nyomfájl egy cellájának tisztítása (tab, sortörés); a nyomfájl a lap melletti mellékfájl, '
+                               'a lap nem változik (F266, 241 Z17)',
     }
     # a 218c futó ágain készülő fájlok (F241.3, F241.5b): a merge-ükig a main-en nincsenek, a hiányuk nem hiba
     FUTO_AGON = ('lapszakasz.py', 'nevelo.py')
