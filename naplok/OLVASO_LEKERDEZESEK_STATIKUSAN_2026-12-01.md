@@ -163,16 +163,16 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 |---|---|---|
-| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | N-F267a |
-| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | N-F267a |
-| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | N-F267b |
-| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | N-F267c |
+| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | N274 |
+| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | N274 |
+| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | N275 |
+| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | N276 |
 | 5 | A párhuzamos nézet fejezeti töredékként (S), rétegenkénti offline csomagokkal (kb. 6,85 MB gzip) | DT999 |
-| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | N-F267e |
+| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | N278 |
 | 7 | A szókártya vers-kontextusa és a BDB vers-jelölés a vers-töredékből, szerver nélkül | N259 |
-| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | N-F267f |
+| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | N279 |
 | 9 | A tanulmány-keresés építési idejű indexe és a nem fizetők hatóköre | N259 |
-| 10 | A Munkaasztal-nézet: kell-e, és mit tud | N-F267d |
+| 10 | A Munkaasztal-nézet: kell-e, és mit tud | N277 |
 | 11 | Az AI- és jelentés-alapú keresés | elvetve: kizárva („most ne”, ARCH:16), nincs statikus út |
 | 12 | A szabad morfológiai szűrés és a szerkezeti keresés szerveres, fizetős rétegként | DT1000 |
 | 13 | Az olvasási terv bevétele (S + U), a hang és a kvíz nem | DT1001 |
@@ -185,4 +185,4 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 - A mérések adatbázisa újabb a mockupokénál (2026-10-14 helyett 2026-11-22); más számok jöhetnek, a nagyságrend nem várható eltérőnek.
 - A docs-leírást a végpontlistáig olvastam (158 601 karakter, szkripttel kigyűjtve); a panelek tartalmi leírását nem.
 - A KWIC mérése a Macula-tokenekre (héber) vonatkozik; a mockup szerinti jelentés- és vonzat-szűrőket nem tartalmazza.
-- A javaslatok N-helyőrzői (`N-F267a`–`N-F267f`) az ág `nyitott/uj/` fájljában állnak; a betűk ütközését a CI (E26) ellenőrzi.
+- A javaslatok N-helyőrzői (`N274`–`N279`) az ág `nyitott/uj/` fájljában állnak; a betűk ütközését a CI (E26) ellenőrzi.
