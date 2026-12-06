@@ -130,3 +130,26 @@ Mérce: ár session-órában (a becslés ×1,7-tel), API-költség (Sonnet 5.5, 
 ## 6. Kérdés a szerkesztőnek (az integrátoron át)
 
 Elfogadod-e, hogy a vers nézet javítása így induljon, amikor az olvasó újraépítése odaér: előbb a két ingyenes lépés (a funkciószavak külön jelölése és a szócikk nélküli szavak pótlása, a két oldalon együtt kb. 8 óra session-idő), utána egy 1–2 dolláros próba Jónás 1-en és Jakab 1-en, és csak jó próba után a teljes gépi besorolás (héber kb. 90–100, görög kb. 20–30 dollár, a te pénzügyi döntésed)?
+
+---
+
+## 7. A BDB-többlet felmérés (#900) szerkezetében — kiegészítés (2026-12-06)
+
+*A szerkesztő az artifact első két változata után (szó szerint): „ez nagyrészt a terv . kevés az előny: a görög oldalt is ennek a mintájára kellet volna : vagyis most ebben a doksiban tedd egységessé”; majd: „BDB_KIADVANY_TOBBLET_2026-11-30.md - ez lett volna az egységesités iránya -”; „Itt folytasd”. Az artifact (https://claude.ai/artifact/2FUyEe2EPHBdjUN1VWnnqe, rev 4) most a #900 fejezeteit követi mindkét oldalra: versenytárs-térkép, többlet T1–T9, könyvenkénti kötetek, a vers–jelentéspont tábla, kirakat (egy mondat + öt pont, példa, nézet), javítás, rangsor. Proveniencia: scope=görög oldal a #900 szerkezetében | forras=`naplok/plusz_felmeres_2026-12-06/gorog_szelet_meres.py` (`adat/thayer_szakaszok.tsv`, `adat/thayer_vers_jelentes.tsv`, `adat/forditasok.tsv` Thayer, `konkordancia/TAGNT_kivonat.tsv`) + három webes keresés, 2026-12-06 | ts=2026-12-06 | modell=claude-opus-5-5.*
+
+**Görög verssorrendes kötet** (a #900 2.3 szabálya; magyar, szöveg nélkül; A5 = karakter / 1 800):
+
+| Könyv | < 50: pontos + triviális | A5 | < 100 | A5 | minden szó | A5 |
+|---|---|---|---|---|---|---|
+| 2János | 96,0% | 9 | 90,4% | 23 | 44,9% | 79 |
+| Filemon | 100,0% | 24 | 96,6% | 34 | 47,7% | 92 |
+| Júdás | 99,3% | 48 | 97,6% | 65 | 55,2% | 145 |
+| Jakab | 96,9% | 126 | 96,4% | 171 | 52,1% | 346 |
+| Galata | 96,7% | 134 | 94,5% | 189 | 54,0% | 454 |
+| Márk | 93,0% | 380 | 87,0% | 516 | 43,6% | 979 |
+| János | 92,9% | 284 | 86,2% | 411 | 42,2% | 913 |
+| mind a 27 könyv | — | 5 028 | — | 6 826 | — | — |
+
+**Görög vers–jelentéspont tábla:** 64 679 sor; a fejben álló 17 936 sorból csak **1 307** esik többpontos szócikkre (a többi 16 629 legfeljebb egypontos: triviális), 3 768 / 5 426 szócikknek legfeljebb egy pontja van. (Strong, vers) pár Thayer-szócikkes szóra 110 340, ebből a Thayer idézi 39 149 (35,5%; héberül 41,9%), többpontos és nem idézett 51 062 (705 Strong). A Thayer teljes szövege angolul 4 428 298, magyarul 4 542 077 karakter (kb. 2 520 A5).
+
+**Görög versenytársak** (webes keresés, 2026-12-06, kivonat alapján): Burer–Miller, *A New Reader's Lexicon of the Greek New Testament* (Kregel, 2008, 512 oldal, 39,99 USD; az 50-nél ritkább szavak, BDAG-glossza; kregel.com/academic/a-new-readers-lexicon-of-the-greek-new-testament/); UBS Reader's Edition (lapalji glossza a ≤ 30-szor előforduló szavakra; cokesbury.com); Tyndale House olvasói kiadás (< 25); a Thayer ingyen a Blue Letter Bible-ön és a StudyLighton. Versre szabott Thayer-kiadványt nem találtunk [három keresés, nem teljes körű].
