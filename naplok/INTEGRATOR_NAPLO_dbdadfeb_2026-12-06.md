@@ -1,0 +1,22 @@
+# Integrátori napló — local_dbdadfeb-6560-4996-8594-257969acdd5c (2026-12-06-tól)
+
+## 2026-12-06
+- Átvétel (előd local_f71a68ff, ~300 ezer): claude-opus-5-5, high; egyezik. detach, pin.
+- Olvasva: CLAUDE.md, IRANY.md, átadó + előd naplója, MUNKAMENET „Az integrátor munkarendje” (a #1030 DT1066 szerinti szereppel: a szerkesztő szeme, az út őre, ajánló).
+- Azonosító elküldve: koord-mag (local_db8c019d), tervező gazda (local_a28284b1, VPS) — mindkettő sorban, kézbesítve.
+- #1030 (fej 26c03c71): CI háttérfigyelés indítva; zöld fejen merge (`--match-head-commit`), utána `--is-ancestor`.
+- #1030 CI zöld a 26c03c71 fejen → merge 70a6ef24, `--is-ancestor` igazolva; a koord-mag és a tervező gazda értesítve (kezdhetnek).
+- Az előd kérése (a szerkesztő: „átkerült minden a konszenzusos tervből”): három hiányzó pont tervsorként, forrás a repóban igazolva (Z16 jelentés „Leválasztás”, OSSZEVETES „Hiányzó elem” és „Kiegészítések”) → Z20a–Z20c, PR #1032 (1eb38c47; gyors próba 0 HIBA); CI háttérben, zöldnél merge. A gazda a Z20a–c-ről üzenetet kapott.
+- Az előd ajánlása (a kimaradás ellen őr): ellenőrizve — az F255 javaslattábla csak a `naplok/FABLE_VALASZ_*.md`-ben kötelező, az OSSZEVETES-ben 0 tábla; a „#241” állapot konkrét lépés nélkül átenged. A szerkesztő elé egy ajánlással (~1 session-óra, nem mért). Kérdés: „Bővítsük az őrt, hogy az összevont terv egy pontja se maradhasson állapot nélkül?” — a szerkesztő: „Igen, a koord-magba”. Átadva a koord-magnak (local_db8c019d), a döntésfájljába helyőrzővel; az elődnek jelezve.
+- #1032: ütközés a számkiosztással (DT1064 → DT1064) → újraalapozva, f07a488b; CI zöld → merge, `--is-ancestor` igazolva. A szerkesztőnek szólva.
+- Koord-mag: az őr-bővítés kész, teszttel; öt pont hely nélkül. Döntés (folyamat, nálam): 2 → Z20d, + „minden/csak” → Z20e, 3 → Z24a (#1033, CI fut); 4, 5 + gépi zár + irány-lap karcsúsítás → elvetve (DT1063 (a), E48). Az 1. (arany mintalap) a szerkesztőé (az összevetés feloldása szerint): kérdés kint, az ajánlás elvetés (Z20c + Z23 fedi).
+- #1033 CI zöld → merge, `--is-ancestor` igazolva; a koord-mag értesítve.
+- Arany mintalap: a szerkesztő „Igen, elvetve” (kérdés: „Elvessük az arany mintalapot?”) → a koord-magnak szó szerint átadva, a döntésfájljába.
+- Takarítás (a szerkesztő: „sonnet session mérje fel a szükségtelen worktreeket és sessionokat, egy haiku model ezeket törölje és archiválja”, „a pin és az utravaló marad”): felmérő local_ced620ae (Sonnet, medium), végrehajtó local_979b4ff7 (Haiku, készenlétben, jelre). Módszer: naplok/TAKARITAS_2026-12-04.md; lista: TAKARITAS_FELMERES_2026-12-06.md itt.
+- Takarítás: a felmérés kész (12 wt, 13 session törölhető/archiválható; 7+18 kétes). Átnézve: a 84458fe9/9ec523db két pusholatlan döntés-commitja a main-ben DT1037/DT1038 → hozzáadva; 3 ma nem rögzített, tiszta session hozzáadva; az 5. szakaszból 8 beolvadt PR-ú, ellenőrzéssel. Kizárva: c8cc3610, 2aca1ec8, c5bcb922, piszkos és scratchpad worktree-k. Jel a Haikunak elküldve.
+- A szerkesztő: „a Biblia tanulmányozó szoftverek felülete - session mockupjai most a felmérés tárgya” (local_ab27fc9e, rögzített, 2026-10) → felmérő session local_d9b9cd3c (Sonnet, high, saját worktree): leltár, S/K/A/U/N, összevont terv a nem S pontokra és a 12-01-i D/N sorokra; hely: naplok/OLVASO_LEKERDEZESEK_STATIKUSAN_2026-12-01.md új szakasza; PR, merge tőlem.
+- A mockup-felmérő (local_d9b9cd3c) 300 ezernél megállt, dokumentum nélkül, teljes átadóval (12 mockup, 47 elem: 29 S, 12 K, 2 A, 3 U, 1 N; átadó a local_dbdadfeb jegyzetmappában). Eseményforduló → folytató kártya (task_587d999a, Sonnet high).
+- Takarítás kész: 22 worktree törölve (helyi 14, VPS 8), 26 session archiválva, 0 kihagyva; a kaszkádosan archivált local_2aca1ec8 visszaállítva (él, nem archivált). Ellenőrizve: archivált rögzített/Útravaló session 0; a védett és a kizárt worktree-k megvannak.
+- A szerkesztő: „ilyenkor lehet jobb lenne ugyanannak a sessionnak végig vinni a feladatot”; ajánlásom: lezárási sáv. Kérdés: „Zárja le a session maga a feladatot 400 ezerig, ha csak a leírás van hátra?” — „Igen, 400-ig”. Átadva a koord-magnak (CLAUDE.md 10., MUNKAMENET, kontextus_figyelo, IRANY).
+- A szerkesztő: „a felmérő session is ezt tegye” → a folytató (local_f2100bfd) leállítva (megálló üzenet sorban: commit nélkül, a többletét jelentse); az eredeti felmérő (local_d9b9cd3c) folytatja és zárja le 400 ezerig, a saját ágán.
+- #1034 CI zöld (86f66616) → merge, `--is-ancestor` igazolva. Csere: utód local_dcbee82c (Opus high); átadó: local_dbdadfeb mappa.

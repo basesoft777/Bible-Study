@@ -8,3 +8,4 @@
 - A szerkesztő kérdése: a bíráló ügynök (C-bi, cikkírás, nem generátor; TEREMT-001-en 2× futott 2026-11-23).
 - A szerkesztő: „a biblialex.org regisztrálva” → N220 feltétele részben (a .hu/.com/.eu és a projektoldal kérdés); IRANY „Rád vár” külső lépések sora frissítendő a következő doku-kötegben.
 - 2026-12-05: #1018 (P6b) kész, CI zöld. A szerkesztő: „nem olvasóbarát…” → olvasói átírás, 18 mondat; „mehet” → a P6b-sessionnek átírásra; merge a zöld fejen. Átadó előkészítve (251 ezer).
+- 2026-12-05 09:5x: #1018 merge (9669db7b). Csere-kártya: task_62847b6a; cron törölve.
