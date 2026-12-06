@@ -54,7 +54,7 @@ def _fajta_md(szoveg):
 class Szerkezet(unittest.TestCase):
     def test_fajtankent_minden_fajta(self):
         db = hibafajta.fajtankent([])
-        self.assertEqual(len(db), 9)
+        self.assertEqual(len(db), 10)
         self.assertEqual(set(db.values()), {0})
         self.assertEqual(list(db), [f[0] for f in hibafajta.FAJTAK])
 
@@ -553,6 +553,31 @@ class IgehelySorrend(unittest.TestCase):
         sor2 = Sor('Ismét: Préd 1:13, Préd 1:2', sor.tartomanyok, ((0, 5, h, None),))
         t = self._t(sor, sor2)
         self.assertEqual([x.sor for x in t], [1])
+
+
+class IgehelyKonyv(unittest.TestCase):
+    """Ismeretlen könyvrövidítés az igehelyben (F269, HF130): a kapu csak mér, a javítás adatkérdés."""
+    KONYVEK_K = ('1Móz', 'Ézs', 'JSir')
+
+    def _t(self, szoveg, tipus, ertek, konyvek=KONYVEK_K):
+        hivas = Hivas('k3.hely', 'sablon', (('hely', tipus, ertek, ''),))
+        sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),))
+        return [x for x in hibafajta.talalatok([sor], None, konyvek) if x.fajta == 'IGEHELY_KONYV']
+
+    def test_rossz(self):
+        t = self._t('Hely: Sir 3:47', 'igehely', 'Sir 3:47')
+        self.assertEqual(len(t), 1)
+        self.assertIn('Sir 3:47', t[0].reszlet)
+        t = self._t('Helyek: 1Móz 1:1, Sir 3:47', 'lista(igehely)', '1Móz 1:1, Sir 3:47')
+        self.assertEqual(len(t), 1)
+        # a tartomány (az `Igehely` nem értelmezi) könyve is mérődik
+        self.assertEqual(len(self._t('Hely: Sir 3:47–48', 'igehely', 'Sir 3:47–48')), 1)
+        self.assertEqual(self._t('Hely: 1Móz 1:1–3', 'igehely', '1Móz 1:1–3'), [])
+
+    def test_jo(self):
+        self.assertEqual(self._t('Hely: JSir 3:47', 'igehely', 'JSir 3:47'), [])
+        self.assertEqual(self._t('Helyek: 1Móz 1:1, JSir 3:47', 'lista(igehely)', '1Móz 1:1, JSir 3:47'), [])
+        self.assertEqual(self._t('Hely: Sir 3:47', 'igehely', 'Sir 3:47', konyvek=()), [])
 
 
 if __name__ == '__main__':

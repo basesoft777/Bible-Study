@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Kilenc fajta van:
+(ahol a fajta másképp nincs megadva). Tíz fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -16,6 +16,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
    a szakasz első példájának leírása, nem a jelentésé (F269, HF01). A jóváhagyott (B16) címke nem mérődik.
 9. `IGEHELY_SORREND` — a `lista(igehely)` értékű hívás elemei nem kánoni (bibliai) sorrendben állnak (F269, HF113). Az
    ismeretlen könyvű elem itt nem mérődik; a könyvlistát a hívó adja (`konyvek`), nélküle a kapu nem talál.
+10. `IGEHELY_KONYV` — az `igehely` vagy `lista(igehely)` értékű hívás egy elemének könyve nincs a könyvlistában (pl. „Sir”
+    a „JSir” helyett; F269, HF130). A javítás adatkérdés (nem ebben a körben); a kapu csak mér.
 
 **Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
 
@@ -50,6 +52,7 @@ FAJTAK = (
     ('ALLITAS_SZAM', 'az adatról állító mondat a szám igazolása nélkül'),
     ('BDB_PELDA_CIMKE', 'a jelentéscímke a BDB első példájának leírásával zárul (vonatkozó mellékmondat)'),
     ('IGEHELY_SORREND', 'igehelylista nem kánoni (bibliai) sorrendben'),
+    ('IGEHELY_KONYV', 'ismeretlen könyvrövidítés az igehelyben'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -556,7 +559,8 @@ def _bdb_pelda_cimke(cs):
 
 # --- 9. IGEHELY_SORREND -----------------------------------------------------------------------------
 def _igehely_elemek(hivas):
-    """[(tipus, [Igehely|None])]: a hívás igehely vagy igehelylista értékei; az értelmezhetetlen elem None."""
+    """[(tipus, [(Igehely|None, nyers)])]: a hívás igehely vagy igehelylista értékei; az értelmezhetetlen (pl. tartomány)
+    elem Igehelye None."""
     ki = []
     for _nev, tipus, szoveg, _osztaly in hivas.ertekek:
         if tipus == 'igehely':
@@ -568,9 +572,9 @@ def _igehely_elemek(hivas):
         ertelmezett = []
         for x in elemek:
             try:
-                ertelmezett.append(Igehely(x.strip()))
+                ertelmezett.append((Igehely(x.strip()), x.strip()))
             except SzovegHiba:
-                ertelmezett.append(None)
+                ertelmezett.append((None, x.strip()))
         ki.append((tipus, ertelmezett))
     return ki
 
@@ -589,7 +593,7 @@ def _igehely_sorrend(cs, konyvek, lattak):
             if tipus != 'lista(igehely)':
                 continue
             elozo = None
-            for h in elemek:
+            for h, _nyers in elemek:
                 if h is None or h.konyv not in sorszam:
                     continue
                 kulcs = (sorszam[h.konyv], h.fejezet, h.vers)
@@ -598,6 +602,32 @@ def _igehely_sorrend(cs, konyvek, lattak):
                     lattak.add(id(e[2]))
                     break
                 elozo = (kulcs, h)
+    return ki
+
+
+# --- 10. IGEHELY_KONYV ---------------------------------------------------------------------------------------------
+_KONYV_NEV_RX = re.compile(r'^(\d?[^\W\d_]+)\.?\s+\d')
+
+
+def _konyv_nev(h, nyers):
+    """Az elem könyvrövidítése: az értelmezett igehelyé; a tartományé (amelyet az `Igehely` nem fogad el) az elejéről."""
+    if h is not None:
+        return h.konyv
+    m = _KONYV_NEV_RX.match(nyers)
+    return m.group(1) if m else None
+
+
+def _igehely_konyv(cs, konyvek):
+    ki = []
+    if not konyvek:
+        return ki
+    ismert = frozenset(konyvek)
+    for e in cs.nyom_mind:
+        for _tipus, elemek in _igehely_elemek(e[2]):
+            rossz = next((nyers for h, nyers in elemek if _konyv_nev(h, nyers) not in ismert | {None}), None)
+            if rossz is not None:
+                ki.append((e[0], 'ismeretlen könyv: %s' % rossz))
+                break
     return ki
 
 
@@ -639,6 +669,8 @@ def talalatok(sorok, sablonok=None, konyvek=None):
             fel('BDB_PELDA_CIMKE', cs, o, r)
         for o, r in _igehely_sorrend(cs, konyvek, lattak):
             fel('IGEHELY_SORREND', cs, o, r)
+        for o, r in _igehely_konyv(cs, konyvek):
+            fel('IGEHELY_KONYV', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)
