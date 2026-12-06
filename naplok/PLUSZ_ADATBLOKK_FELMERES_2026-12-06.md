@@ -228,7 +228,7 @@ Rangsor (érték 3): `vers.par`, `vers.motivum`, `vers.lxx_dontes`, `szoveg.par`
 
 ## 6. Új kártyák — javaslat (12)
 
-A teljes mezősor (ugyanazok a mezők, mint a 122 kártyán): `naplok/plusz_adatblokk_2026-12-06/uj_kartyak.json`. **A tervezőtábla nem változott:** a kártyák a szerkesztő jóváhagyása után kerülnek a `kartyak.json`-ba. Az öt mérce-sor a 4. pont „Új kártyák” táblájában áll.
+A teljes mezősor (ugyanazok a mezők, mint a 122 kártyán): `naplok/plusz_adatblokk_2026-12-06/uj_kartyak.json`. **Felvéve (2026-12-06, D1, a szerkesztő: „Igen, így”):** 11 kártya a tervezőtáblába (version 1796577405-2eaa, 133 kártya; a D2 után 1796577498-70d7), a `vers.verslancok` nélkül; a Targum, Vulgata, Glossa, egyházatyák és rabbinikus helyek kártyája a `lexikon` oszlopba (a lexikonlap rétege); mind `nem_bekotott` típussal; a három nem magyar szövegű kártya `hu_allapot` értéke a D2 óta `eredeti` („eredeti nyelven, jelölve”; a D1-ben átmenetileg `angol` volt). Vele az E1 számai (8 régi kártya) és a `vers.lxx_tobblet` állapota (106 jelölt sor, új kérdés). Az öt mérce-sor a 4. pont „Új kártyák” táblájában áll.
 
 | # | Kártya | Oszlop | Cím | Érték | Kész | Munka (×1,7) |
 |---|---|---|---|---|---|---|
