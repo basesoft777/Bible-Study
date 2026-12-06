@@ -207,10 +207,32 @@ def _cella_mondatok(sor, lathato):
     return ki
 
 
+def _jelzo(jel, uj):
+    """A forrásnyom jelének bővítése egy jelzővel (`athelyezett`, `vagott`; ebben a sorrendben, vesszővel)."""
+    jelzok = set(j for j in jel.split(',') if j) | {uj}
+    return ','.join(j for j in ('athelyezett', 'vagott') if j in jelzok)
+
+
 def _csere(sor, kezdet, veg, uj, fajta):
     """A sor (kezdet, vég) szakasza helyén `uj` (egy `fajta` tartomány); a többi tartomány eltolva, a szakasszal
-    átfedő tartomány a szakaszon kívüli részére vágva."""
+    átfedő tartomány a szakaszon kívüli részére vágva. A forrásnyom: a szakasz előtti marad, a utáni eltolódik, a
+    szakaszon belüli kiesik (a mondat a jegyzetbe költözik), a szakaszt körülvevő (a határokat is fedő) a bővült hosszra
+    nyúlik (`vagott`: benne van a betűjel), a részlegesen átfedő a szakaszon kívüli részére vágva (`vagott`)."""
     d = len(uj) - (veg - kezdet)
+    nyom = []
+    for x, y, h, jel in sor.nyom:
+        if y <= kezdet:
+            nyom.append((x, y, h, jel))
+        elif x >= veg:
+            nyom.append((x + d, y + d, h, jel))
+        elif x >= kezdet and y <= veg:
+            continue
+        elif x <= kezdet and y >= veg:
+            nyom.append((x, y + d, h, _jelzo(jel, 'vagott')))
+        elif x < kezdet:
+            nyom.append((x, kezdet, h, _jelzo(jel, 'vagott')))
+        else:
+            nyom.append((veg + d, y + d, h, _jelzo(jel, 'vagott')))
     tart = []
     for x, y, f in sor.tartomanyok:
         if y <= kezdet:
@@ -224,14 +246,17 @@ def _csere(sor, kezdet, veg, uj, fajta):
                 tart.append((veg + d, y + d, f))
     if uj:
         tart.append((kezdet, kezdet + len(uj), fajta))
-    return KeszSor(sor.szoveg[:kezdet] + uj + sor.szoveg[veg:], tuple(sorted(tart)))
+    return KeszSor(sor.szoveg[:kezdet] + uj + sor.szoveg[veg:], tuple(sorted(tart)),
+                   tuple(sorted(nyom, key=lambda t: (t[0], -t[1]))))
 
 
 def _resz(sor, kezdet, veg):
     """A sor (kezdet, vég) szakasza saját sorként, a fajta-térképével."""
     tart = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, f) for x, y, f in sor.tartomanyok
                  if x < veg and y > kezdet)
-    return KeszSor(sor.szoveg[kezdet:veg], tart)
+    nyom = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, h, _jelzo(jel, 'vagott') if x < kezdet or y > veg
+                  else jel) for x, y, h, jel in sor.nyom if x < veg and y > kezdet)
+    return KeszSor(sor.szoveg[kezdet:veg], tart, nyom)
 
 
 def _jegyzet_sor(szam, mondat):
@@ -246,8 +271,9 @@ def _jegyzet_sor(szam, mondat):
     elif szoveg[-1:] not in ('.', '!', '?'):
         tart.append((len(szoveg), len(szoveg) + 1, JELOLES))
         szoveg += '.'
+    nyom = tuple((x + len(jel), y + len(jel), h, _jelzo(j, 'athelyezett')) for x, y, h, j in mondat.nyom)
     return KeszSor(jel + szoveg, ((0, len(jel), JELOLES),) + tuple(
-        (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)))
+        (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)), nyom)
 
 
 def _tabla_javit(sorok, szo, cella):
