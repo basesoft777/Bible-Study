@@ -2,7 +2,7 @@
 cim: Az olvasó újratervezése: döntéstábla, olvasói utak, elrendezés mockupon, blokk-jegyzék, navigáció, építési sorrend (kód nélkül)
 kod: OLVASOTERV
 feladat: 268
-allapot: nem_indult
+allapot: dontesre_var
 tipus: felmeres
 modell: opus
 sav: SERVER
