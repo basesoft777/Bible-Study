@@ -528,13 +528,17 @@ def _kartyak(f, sajat, heber):
         szotar = kartya_lap.SZOTAR_BDB if heber else kartya_lap.SZOTAR_THAYER
         kut = []
         versek = [v.kod for v in f.szo_versei(strong)]
+        kut_versek = {}   # a vers kutatói kulcsa a kétszer álló szó pontjához (F270, HF12)
         for s in f.sorok:
             if strong in s.strongok:
                 if s.entry == strong and s.szotar.ertek == szotar:
-                    kut.append(gerinc_be.kutatoi_kulcs(s.jelentes_szam.ertek)[0])
+                    kulcs = gerinc_be.kutatoi_kulcs(s.jelentes_szam.ertek)[0]
+                    kut.append(kulcs)
+                    for v in karoli.versek(s.igehely):
+                        kut_versek[v.kod] = kulcs
         if heber:
             kartyak.append(kartya_lap.bdb_kartya(k, strong, dict.fromkeys(kut), versek, (
-                bdb_rovidites.cimszo_alak(lemma, kiejtes), bdb_rovidites.alapbetu(lemma))))
+                bdb_rovidites.cimszo_alak(lemma, kiejtes), bdb_rovidites.alapbetu(lemma)), kut_versek))
         else:
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])

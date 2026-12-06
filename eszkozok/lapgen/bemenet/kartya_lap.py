@@ -486,14 +486,15 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
     return ki
 
 
-def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo):
+def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     """Egy héber szó BDB-kártyája. `versek`: a szó motívumbeli versei (Károli-kulcsok, a sorok rendjében);
-    `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje)."""
+    `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje); `kut_versek`: {vers kódja:
+    kutatói kulcs} a kétszer álló szó pontjához (F270, HF12)."""
     g, st = k.g, strong.kod
     fa = g.kartya_fa(st)
     szocikkek, elnyelt = fa
     _tiltott_kapu(k, strong, szocikkek, SZOTAR_BDB)
-    p = K.bdb_pontok(g, st, versek, kut_kulcsok, fa)
+    p = K.bdb_pontok(g, st, versek, kut_kulcsok, fa, kut_versek)
     hiv_db = K.hivatkozas_szam(g, st, fa)
     tobb = len(szocikkek) > 1
     app = []
