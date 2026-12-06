@@ -48,7 +48,7 @@ NEZETEK = ('TUDOMANYOS', 'KIZARASOK')
 ALAP_KIMENET = os.path.join('~', '.pardes', 'gyors_proba')
 SABLONTABLA = os.path.join(ROOT, 'adat', 'lapgen_sablonok.tsv')
 OSZTALYOK = ('0', '1', 'tobb')            # a számos paraméterek osztályai (a `neg` nem várt változat)
-SZAMOS_TIPUSOK = ('szam', 'tizedes', 'lista')
+SZAMOS_TIPUSOK = ('szam', 'tizedes', 'lista')   # a típus előtagja: a nyom a listát `lista(<elemtípus>)` alakban írja
 LATHATO_FAJTAK = ('proza', 'sablon', 'idezet', 'horgony')
 PELDA_HOSSZ = 120
 URES = '-'
@@ -197,7 +197,7 @@ def felmer(adatok, sablon):
         param = collections.defaultdict(set)
         for h in hivasok_:
             for nev, tipus, _sz, osztaly in h.ertekek:
-                if tipus in SZAMOS_TIPUSOK and osztaly:
+                if tipus.startswith(SZAMOS_TIPUSOK) and osztaly:
                     param[nev].add(osztaly)
         for nev, latott in param.items():
             hianyzo = [o for o in OSZTALYOK if o not in latott]

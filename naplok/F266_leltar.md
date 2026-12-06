@@ -1,12 +1,12 @@
 # F266 Z18: a lapgenerátor mondatfajta-leltára
 
-*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:247336a8 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:08:16+01:00*
+*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:0ba19e8f | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:12:37+01:00*
 
 ## Összesítés
 
 - mondatfajta (sablonkulcs × értékosztály): **908**; sablonkulcs a lapokon: **800** (a sablontáblában: 1103)
 - a lapon álló sablon-előfordulás laponként: TEREMT-001 2504, HAMART-001 8860, ISTENTISZT-001 3345
-- (a) egyik lap által sem hívott kulcs: **300**; (b) meghívott, de lapra nem került kulcs: **3**; (c) hiányzó osztályú számos paraméter: **301**
+- (a) egyik lap által sem hívott kulcs: **300**; (b) meghívott, de lapra nem került kulcs: **3**; (c) hiányzó osztályú számos paraméter: **454**
 - lefedettség: 523217 látható karakterből 0 (0.00%) esik nyomtartományon kívülre
 
 ## Hogyan olvasd
@@ -121,7 +121,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `e2.jegyzet.mondatok.igazolassal` | mondatok=1 | 0/0/12 | - | A szó a STEPBible héber szövegében áll. Mindkét szónál (likró és besém): a BDB … |
 | `e2.jegyzet.mondatok.igazolassal` | mondatok=tobb | 0/0/2 | - | A szó a STEPBible héber szövegében áll. A vajjikrá szónál: szerkesztői hozzáren… |
 | `e2.jegyzet.szavankent.elso` | - | 0/0/8 | - | A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint |
-| `e2.jegyzet.mindket_szonal` | szavak=tobb | 0/0/5 | ALLITAS_SZAM:5 | Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll ben… |
+| `e2.jegyzet.mindket_szonal` | szavak=tobb | 0/0/5 | - | Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll ben… |
 
 ### szakasz: 2.1 (5 mondatfajta)
 
@@ -208,7 +208,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `d13.peldak` | peldak=tobb | 1/3/0 | - | <p>Így olvasható a Károli-fordításban:</p><ul><li>1Móz 2:21: <em>Bocsáta tehát … |
 | `d13.pelda` | - | 7/15/6 | - | <li>1Móz 2:21: <em>Bocsáta tehát az Úr Isten mély álmot az emberre, és ez elalu… |
 | `d13.melleklet.mind` | n=tobb | 1/3/6 | NEVELO_SZAM:2 | <p>A csoport mind a 94 verse a <a href="TEREMT-001_KIZARASOK.md#a-károli-mélysé… |
-| `d13.melleklet.egy` | - | 2/1/0 | ALLITAS_SZAM:3, ISMETLES:1 | <p>A csoport egyetlen verse a <a href="TEREMT-001_KIZARASOK.md#a-septuaginta-tö… |
+| `d13.melleklet.egy` | - | 2/1/0 | ISMETLES:1 | <p>A csoport egyetlen verse a <a href="TEREMT-001_KIZARASOK.md#a-septuaginta-tö… |
 | `d13.egyen.torzs` | versek=1 | 0/0/5 | - | <p>Versek: 2Kor 1:23.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#esk… |
 | `d13.egyen.torzs` | versek=tobb | 2/26/7 | ISMETLES:3 | <p>Versek: Jób 36:16, Zsolt 71:21.</p><p>A versek a <a href="TEREMT-001_KIZARAS… |
 | `d14.blokk` | n=1,helyek=1 | 0/6/0 | - | <details open><summary><strong>חַטָּאת (chattát) — bűn</strong> — 1 hely</summa… |
@@ -370,7 +370,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p7.fejlec.strong` | - | 2/12/3 | - | Strong-szám |
 | `s4.p7.fejlec.jelentes` | - | 2/12/3 | - | Rövid jelentés |
 | `s4.p7.szo.motivum` | - | 2/4/2 | - | **תְּהוֹם** *(a motívum szava)* |
-| `s4.p7.strongok` | strongok=tobb | 0/2/2 | ALLITAS_SZAM:4 | H5496 vagy H5497 *(a szólista csak a szóalakot közli)* |
+| `s4.p7.strongok` | strongok=tobb | 0/2/2 | - | H5496 vagy H5497 *(a szólista csak a szóalakot közli)* |
 | `s4.p7.jelentesek` | elemek=tobb | 0/2/2 | - | H5496: felbújtani / H5497: ruha |
 | `s4.p7.labjegyzet` | - | 1/1/1 | ALLITAS_SZAM:3 | *A szavak és sorrendjük a Strong-féle bővített szólistát követik; a lista nem k… |
 
@@ -432,7 +432,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 |---|---|---|---|---|
 | `s4.p8.gorog.bevezeto` | - | 1/1/1 | - | A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ). |
 | `s4.p8.gorog.nincs` | - | 1/1/0 | ALLITAS_SZAM:2 | *Az LSJ-szótárból itt csak a szó eredete szerepel.* |
-| `s4.p8.gorog.rokon` | rokon=1 | 0/0/1 | - | *Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezek… |
+| `s4.p8.gorog.rokon` | rokon=1 | 0/0/1 | SZAM_EGYEZTETES:1 | *Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezek… |
 | `s4.p8.heber.bevezeto` | - | 0/1/1 | - | A szó eredete és nyelvi háttere. |
 | `s4.p8.heber.sor` | reszek=1 | 0/9/1 | - | **אָבַל (ával)** · alapjelentés: gyászolni · forrás: a STEPBible rövid szótára |
 | `s4.p8.heber.sor` | reszek=tobb | 0/1/1 | - | **אֲדָמָה (adámá)** · alapjelentés: föld, termőföld · gyök (√): דם vö. arab […]… |
@@ -608,14 +608,14 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s5.osszesites` | mondatok=tobb | 0/1/0 | - | *Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 … |
 | `s5.vers` | - | 35/48/16 | - | 1Móz 1:2 |
 | `s5.gorog.szoveg.azonos` | - | 8/3/0 | - | ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G00… |
-| `s5.osszesites.esetek` | elemek=tobb | 1/0/1 | ALLITAS_SZAM:2 | Összesen: 30 egyező és 5 eltérő eset. |
+| `s5.osszesites.esetek` | elemek=tobb | 1/0/1 | - | Összesen: 30 egyező és 5 eltérő eset. |
 | `s5.osszesites.eset.egyezo` | n=tobb | 1/1/1 | - | 30 egyező |
 | `s5.osszesites.eset.szocsalad` | n=tobb | 0/1/1 | - | 6 azonos szócsaládba tartozó |
 | `s5.osszesites.eset.eltero` | n=1 | 0/1/0 | SZAM_EGYEZTETES:1 | 1 eltérő |
 | `s5.osszesites.eset.eltero` | n=tobb | 1/0/0 | - | 5 eltérő |
 | `s5.osszesites.eset.nincs_par` | n=tobb | 0/1/0 | - | 20 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő |
 | `s5.osszesites.eset.minusz` | n=1 | 0/0/1 | SZAM_EGYEZTETES:1 | 1 görög megfelelő nélküli |
-| `s5.osszesites.esetek.tovabba` | elemek=tobb | 0/1/0 | ALLITAS_SZAM:1 | Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 e… |
+| `s5.osszesites.esetek.tovabba` | elemek=tobb | 0/1/0 | - | Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 e… |
 | `s5.osszesites.fuggoben_szamozas` | f=tobb,s=1 | 0/1/0 | - | A megfelelő 13 esetben nincs megállapítva, 1 esetben pedig a versszámozás eltér… |
 
 ### szakasz: 4.6 (20 mondatfajta)
@@ -750,7 +750,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s8.lelet.nyitott` | n=tobb,m=tobb,motivumok=tobb,nyitott=tobb | 0/0/1 | - | A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn … |
 | `s8.motivum_db` | n=1 | 1/1/1 | - | Hádész/Seol: 1 kapcsolat |
 | `s8.motivum_db` | n=tobb | 0/0/1 | - | Hádész/Seol: 2 kapcsolat |
-| `s8.tipus.mind` | - | 1/1/1 | ALLITAS_SZAM:3 | mind „közös igehely” |
+| `s8.tipus.mind` | - | 1/1/1 | - | mind „közös igehely” |
 | `s8.kov.szomszedos` | - | 0/1/1 | ALLITAS_SZAM:2 | Ezek a kapcsolatok eddig csak szövegközelségen alapulnak, tartalmi kapcsolat mé… |
 | `s8.kov.tartalmi` | - | 1/0/0 | - | A kapcsolatok között tartalmi kapcsolat is van, nem csak szövegközelség |
 | `s8.hatokor` | - | 1/1/1 | ALLITAS_SZAM:3 | *A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívu… |
@@ -784,7 +784,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s9.versek.rovid` | versek=tobb | 1/5/0 | - | 1:2, 7:11, 8:2 |
 | `s9.osz.bevezeto.egyverses` | n=tobb,d=1,p=tobb,elso=tobb,utolso=tobb,e=tobb,m=tobb,t=tobb,v=tobb,l=tobb,egyverses=1 | 0/1/0 | - | A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált vers… |
 | `s9.osz.bevezeto.szopar` | n=tobb | 0/0/1 | - | A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívu… |
-| `s9.osz.szopar.kovet.nincs` | - | 0/0/1 | ALLITAS_SZAM:1 | Az összevetett fordítások egyike sem adja vissza az igét minden versben ugyanaz… |
+| `s9.osz.szopar.kovet.nincs` | - | 0/0/1 | - | Az összevetett fordítások egyike sem adja vissza az igét minden versben ugyanaz… |
 | `s9.nev.targum` | - | 0/1/0 | - | a Targum |
 | `s9.osz.fejlec.szo` | - | 1/1/1 | - | Héber kulcsszó · versek |
 | `s9.osz.fejlec.targum` | - | 1/1/1 | - | Targum |
@@ -878,7 +878,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `cim.s9.tanu.kozepkori` | - | 1/1/0 | - | Ókori és középkori értelmezők |
 | `s9.tanu.kor.glossa` | - | 1/1/0 | - | 12. sz. |
 | `s9.osz.bevezeto.egy` | d=1,p=tobb,elso=1,utolso=tobb,e=tobb | 1/0/0 | - | A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált vers… |
-| `s9.osz.meres.mind` | - | 1/0/0 | ALLITAS_SZAM:1 | Mindhárom fordítás minden versben ugyanazzal a szóval vagy szócsaláddal adja vi… |
+| `s9.osz.meres.mind` | - | 1/0/0 | - | Mindhárom fordítás minden versben ugyanazzal a szóval vagy szócsaláddal adja vi… |
 | `s9.usz.bevezeto.egy` | - | 1/0/0 | - | A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és … |
 | `s9.tanu.bevezeto.kozepkori` | hagyomanyok=tobb | 1/1/0 | - | Az ókori és középkori értelmezők egyes tanúi megmagyarázzák a motívum egy helyé… |
 
@@ -902,7 +902,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 |---|---|---|---|---|
 | `jm.olvasoi` | - | 1/1/1 | - | A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk… |
 | `jm.hatokor` | - | 1/1/1 | - | *Az alábbi jelek és rövidítések a szócikk egészében ugyanazt jelentik.* |
-| `jm.szotari_pontok` | szavankenti=tobb,kozos=tobb | 1/1/1 | ALLITAS_SZAM:3 | **A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelen… |
+| `jm.szotari_pontok` | szavankenti=tobb,kozos=tobb | 1/1/1 | - | **A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelen… |
 | `jm.t01` | - | 1/1/1 | - | **PaRDeS-szintek:** |
 | `jm.t02` | - | 1/1/1 | - | - **Peshat** — a szöveg szerinti, szó szerinti értelem. |
 | `jm.t03` | - | 1/1/1 | ALLITAS_SZAM:3 | - **Remez** — csak felismerés/azonosítás, következtetés nélkül. |
@@ -1041,7 +1041,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `kolofon.forras.forras` | - | 1/1/1 | - | Forrás |
 | `kolofon.forras.licenc` | - | 1/1/1 | - | Licenc |
 | `kolofon.forras.szakasz` | - | 1/1/1 | - | Szakasz |
-| `kolofon.lista` | elemek=1 | 58/63/58 | ALLITAS_SZAM:2 | közkincs |
+| `kolofon.lista` | elemek=1 | 58/63/58 | - | közkincs |
 | `kolofon.lista` | elemek=tobb | 31/28/27 | - | közkincs, magyar fordítás: minden jog fenntartva; (a) |
 | `kolofon.megjeloles` | - | 12/13/12 | - | *lxx-morph, © Seth Kushniryk, CC BY 4.0, github.com/OpenScriptorium/lxx-morph.* |
 | `kolofon.megjeloles.tw` | - | 1/1/1 | - | *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-… |
@@ -1160,16 +1160,21 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `tartalom.hatokor` | Tartalomjegyzék | n | tobb | 0, 1 |
 | `cim.szamozott` | keret | sorszam | 1, tobb | 0 |
 | `jm.t10` | Jelmagyarázat | hatas | tobb | 0, 1 |
+| `jm.t15` | Jelmagyarázat | szotarak | tobb | 0, 1 |
+| `jm.szotari_pontok` | Jelmagyarázat | szavankenti | tobb | 0, 1 |
+| `jm.szotari_pontok` | Jelmagyarázat | kozos | tobb | 0, 1 |
 | `d1.bevezeto` | 1 | osszes | tobb | 0, 1 |
 | `d1.bevezeto` | 1 | bent | tobb | 0, 1 |
 | `cim.alpont` | keret | szakasz | 1, tobb | 0 |
 | `cim.alpont` | keret | alpont | 1, tobb | 0 |
+| `d11.targy` | 1 | elemek | tobb | 0, 1 |
 | `d11.targy` | 1 | szakasz | 1 | 0, tobb |
 | `d11.targy` | 1 | forrasok | tobb | 0, 1 |
 | `d11.targy` | 1 | kiesett | tobb | 0, 1 |
 | `d11.targy` | 1 | maradt | tobb | 0, 1 |
 | `d11.elem.heber` | 1 | n | 1, tobb | 0 |
 | `d11.elem.gorog` | 1 | n | 1, tobb | 0 |
+| `d12.szavak` | 1 | szavak | tobb | 0, 1 |
 | `d1.szam` | 1 | n | tobb | 0, 1 |
 | `d1.szam.kiemelt` | 1 | n | tobb | 0, 1 |
 | `d13.osszes.miert` | 1 | szakasz | 1 | 0, tobb |
@@ -1177,19 +1182,27 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `d13.csoport.miert` | 1 | okok | tobb | 0, 1 |
 | `d13.egyen.miert` | 1 | okok | tobb | 0, 1 |
 | `d13.bent.miert` | 1 | helyek | tobb | 0, 1 |
+| `d13.ok.blokk` | 1 | torzs | 1, tobb | 0 |
 | `d13.ok.fej.csoport` | 1 | n | 1, tobb | 0 |
+| `d13.peldak` | 1 | peldak | 1, tobb | 0 |
 | `d13.melleklet.mind` | 1 | n | tobb | 0, 1 |
 | `d13.ok.fej` | 1 | n | tobb | 0, 1 |
 | `d13.ok.fej` | 1 | cs | 1, tobb | 0 |
 | `d13.ok.fej` | 1 | e | tobb | 0, 1 |
+| `d13.egyen.torzs` | 1 | versek | 1, tobb | 0 |
 | `d13.ok.fej.egyen` | 1 | n | 1, tobb | 0 |
 | `d14.blokk` | 1 | n | 1, tobb | 0 |
+| `d14.blokk` | 1 | helyek | 1, tobb | 0 |
+| `d14.nev.szavak` | 1 | szavak | 1, tobb | 0 |
 | `d14.bontas` | 1 | n | tobb | 0, 1 |
+| `d14.bontas` | 1 | reszek | tobb | 0, 1 |
 | `d14.resz.gen` | 1 | n | 1, tobb | 0 |
 | `d14.resz.osz` | 1 | n | 1, tobb | 0 |
 | `d14.bontas.egy` | 1 | n | tobb | 0, 1 |
+| `d15.hataresetek` | 1 | helyek | tobb | 0, 1 |
 | `d15.kifejtes` | 1 | e_szam | tobb | 0, 1 |
 | `d15.kifejtes` | 1 | m_szam | tobb | 0, 1 |
+| `e2.osszegzo` | 2 | mondatok | tobb | 0, 1 |
 | `e2.lelet.ket_szovetseg` | 2 | n | tobb | 0, 1 |
 | `e2.lelet.ket_szovetseg` | 2 | konyvek | tobb | 0, 1 |
 | `e2.lelet.ket_szovetseg` | 2 | osz | tobb | 0, 1 |
@@ -1199,20 +1212,36 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `e2.hatokor` | 2 | n | tobb | 0, 1 |
 | `e2.hatokor` | 2 | szakasz | tobb | 0, 1 |
 | `e2.hatokor` | 2 | alpont | 1 | 0, tobb |
+| `e2.kulcsszo` | 2 | alakok | 1, tobb | 0 |
+| `e2.pardes` | 2 | szintek | 1, tobb | 0 |
+| `e2.strong` | 2 | strongok | 1, tobb | 0 |
+| `e2.ubs.lista` | 2 | elemek | 1, tobb | 0 |
+| `e2.dbh.egyik_sem` | 2 | elemek | 1 | 0, tobb |
+| `k3.olvasoi` | 3 | reszek | tobb | 0, 1 |
 | `k3.olv.hivatkozas` | 3 | szakasz | 1 | 0, tobb |
 | `k3.olv.hivatkozas` | 3 | alpont | tobb | 0, 1 |
 | `k3.hatokor.elutasitott` | 3 | n | tobb | 0, 1 |
 | `szam` | keret | n | 1, tobb | 0 |
+| `k3.okok.peldak` | 3 | peldak | 1, tobb | 0 |
+| `k3.forras` | 3 | elemek | tobb | 0, 1 |
 | `k3.forras.honnan.kereses` | 3 | n | tobb | 0, 1 |
 | `k3.forras.honnan.szerkesztoi` | 3 | n | tobb | 0, 1 |
 | `k3.csoport.cim.vers` | 3 | n | tobb | 0, 1 |
 | `k3.csoport.cim.vers` | 3 | v | tobb | 0, 1 |
+| `k3.miert.teljesseg.halo.csoport` | 3 | halok | 1, tobb | 0 |
 | `k3.miert.teljesseg.halo.csoport` | 3 | n | tobb | 0, 1 |
+| `s6.indok` | 6 Minősítés | darabok | 1, tobb | 0 |
+| `k3.miert.teljesseg.halo` | 3 | halok | 1 | 0, tobb |
 | `k3.csoport.cim` | 3 | n | tobb | 0, 1 |
+| `s4.bevezeto` | 4 | darabok | tobb | 0, 1 |
+| `s4.bevezeto` | 4 | listak | tobb | 0, 1 |
 | `s4.bevezeto` | 4 | szakasz | tobb | 0, 1 |
 | `s4.bevezeto` | 4 | pont | tobb | 0, 1 |
+| `s4.bevezeto` | 4 | foszotarak | tobb | 0, 1 |
 | `s4.bevezeto.darab.heber` | 4 | n | 1, tobb | 0 |
 | `s4.bevezeto.darab.gorog` | 4 | n | 1, tobb | 0 |
+| `s4.bevezeto.lista.heber` | 4 | szavak | 1, tobb | 0 |
+| `s4.bevezeto.lista.gorog` | 4 | szavak | 1, tobb | 0 |
 | `s4.hatokor` | 4 | n | tobb | 0, 1 |
 | `s4.att.bevezeto` | 4 Áttekintés | n | tobb | 0, 1 |
 | `s4.att.bevezeto` | 4 Áttekintés | szakasz | tobb | 0, 1 |
@@ -1224,26 +1253,48 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s4.att.labjegyzet` | 4 Áttekintés | szakasz | tobb | 0, 1 |
 | `s4.att.labjegyzet` | 4 Áttekintés | pont | tobb | 0, 1 |
 | `s4.att.labjegyzet` | 4 Áttekintés | hat | tobb | 0, 1 |
+| `s4.nyelv.gorog` | 4 | szavak | 1, tobb | 0 |
 | `s4.nyelv.gorog` | 4 | szakasz | tobb | 0, 1 |
 | `s4.nyelv.gorog` | 4 | elso | 1 | 0, tobb |
 | `s4.nyelv.gorog` | 4 | utolso | tobb | 0, 1 |
+| `s4.p2.helyein` | 4.2 | csoportok | 1, tobb | 0 |
+| `s4.p2.helyein.csoport` | 4.2 | nevek | 1, tobb | 0 |
+| `lista.vesszo` | keret | elemek | 1, tobb | 0 |
+| `s4.p2.ubs` | 4.2 | elemek | 1, tobb | 0 |
+| `s4.p3.sor` | 4.3 | reszek | 1, tobb | 0 |
+| `s4.p4.sor` | 4.4 | domenek | 1, tobb | 0 |
+| `s4.mondatok` | 4 | mondatok | tobb | 0, 1 |
+| `s4.p7.pontos.gorog.egy` | 4.7 | szavak | 1 | 0, tobb |
+| `s4.p7.pontos.gorog.egy` | 4.7 | megfelelok | 1 | 0, tobb |
+| `s4.p7.pontos.gorog.egy` | 4.7 | helyek | tobb | 0, 1 |
 | `s4.p7.tabla_cim.gorog` | 4.7 | n | tobb | 0, 1 |
+| `s4.p8.eredet.sor` | 4.8 | reszek | tobb | 0, 1 |
 | `s4.p9.mutato` | 4.9 | szam | tobb | 0, 1 |
 | `s4.p9.sor.gorog` | 4.9 | n | 1, tobb | 0 |
+| `s4.p9.sor.gorog` | 4.9 | reszek | 1, tobb | 0 |
 | `s4.p9.egy` | 4.9 | n | 1, tobb | 0 |
 | `s4.p9.tobb` | 4.9 | n | 1, tobb | 0 |
+| `s4.nyelv.heber` | 4 | szavak | 1, tobb | 0 |
 | `s4.nyelv.heber` | 4 | szakasz | tobb | 0, 1 |
 | `s4.nyelv.heber` | 4 | elso | 1 | 0, tobb |
 | `s4.nyelv.heber` | 4 | utolso | tobb | 0, 1 |
+| `s4.p2.pont.bizonytalan` | 4.2 | okok | 1 | 0, tobb |
 | `s4.p2.jel.karoli.konyv` | 4.2 | fej | tobb | 0, 1 |
 | `s4.p2.jel.karoli.konyv` | 4.2 | vers | tobb | 0, 1 |
 | `s4.p2.jel.karoli.konyv` | 4.2 | efej | tobb | 0, 1 |
 | `s4.p2.jel.karoli.konyv` | 4.2 | evers | tobb | 0, 1 |
+| `s4.p3.twot.csak` | 4.3 | szamok | 1 | 0, tobb |
+| `s4.p6.rovid` | 4.6 | nevek | 1, tobb | 0 |
 | `s4.p6.tars` | 4.6 | n | tobb | 0, 1 |
 | `s4.p6.tars` | 4.6 | p | tobb | 0, 1 |
+| `s4.p6.tars` | 4.6 | tarsak | tobb | 0, 1 |
 | `s4.p6.tars.elem` | 4.6 | n | 1, tobb | 0 |
+| `s4.p7.pontos.heber.egy` | 4.7 | szavak | 1 | 0, tobb |
+| `s4.p7.pontos.heber.egy` | 4.7 | megfelelok | 1 | 0, tobb |
+| `s4.p7.pontos.heber.egy` | 4.7 | helyek | tobb | 0, 1 |
 | `s4.p7.tabla_cim.heber` | 4.7 | n | 1, tobb | 0 |
 | `s4.p9.sor.heber` | 4.9 | n | 1, tobb | 0 |
+| `s4.p9.sor.heber` | 4.9 | reszek | 1, tobb | 0 |
 | `s4.p9.nincs` | 4.9 | n | tobb | 0, 1 |
 | `s4.p12.bevezeto` | 4.12 | n | tobb | 0, 1 |
 | `s4.p12.hatokor` | 4.12 | minimum | tobb | 0, 1 |
@@ -1253,8 +1304,15 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s4.p12.tema` | 4.12 | mv | tobb | 0, 1 |
 | `s4.p12.tema` | 4.12 | tv | tobb | 0, 1 |
 | `s4.p12.tema` | 4.12 | szazalek | tobb | 0, 1 |
+| `s4.p12.tema` | 4.12 | versek | tobb | 0, 1 |
+| `s4.p12.altetel` | 4.12 | versek | 1, tobb | 0 |
+| `s4.forrassor` | 4 | forrasok | tobb | 0, 1 |
+| `res.forras` | rések | nevek | 1, tobb | 0 |
+| `s5.hid` | 5 | mondatok | tobb | 0, 1 |
 | `s5.hid.n` | 5 | n | tobb | 0, 1 |
+| `s5.hid.par` | 5 | nevek | 1, tobb | 0 |
 | `s5.hid.par` | 5 | n | tobb | 0, 1 |
+| `s5.hid.par` | 5 | reszek | tobb | 0, 1 |
 | `s5.hid.egyezo` | 5 | n | tobb | 0, 1 |
 | `s5.hid.eltero` | 5 | n | 1, tobb | 0 |
 | `s5.lxx` | 5 | fej | 1, tobb | 0 |
@@ -1262,19 +1320,24 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s5.lxx.elter` | 5 | fej | tobb | 0, 1 |
 | `s5.lxx.elter` | 5 | vers | 1, tobb | 0 |
 | `s5.magyarazat` | 5 | szakasz | tobb | 0, 1 |
+| `s5.osszesites` | 5 | mondatok | 1, tobb | 0 |
+| `s5.osszesites.esetek` | 5 | elemek | tobb | 0, 1 |
 | `s5.osszesites.eset.egyezo` | 5 | n | tobb | 0, 1 |
 | `s5.osszesites.eset.eltero` | 5 | n | 1, tobb | 0 |
 | `s6.olvasoi` | 6 | n | tobb | 0, 1 |
 | `s6.olvasoi` | 6 | talalt | tobb | 0, 1 |
 | `s6.olvasoi` | 6 | osszes | tobb | 0, 1 |
 | `s6.olvasoi` | 6 | szazalek | tobb | 0, 1 |
+| `s6.hatokor.keret` | 6 | mondatok | tobb | 0, 1 |
 | `s6.hatokor` | 6 | n | tobb | 0, 1 |
 | `s6.hatokor` | 6 | kuszob | tobb | 0, 1 |
 | `s6.hatokor` | 6 | talalt | tobb | 0, 1 |
 | `s6.hatokor` | 6 | osszes | tobb | 0, 1 |
 | `s6.hatokor.tobb_vers` | 6 | n | 1, tobb | 0 |
+| `s6.hatokor.tobb_vers` | 6 | helyek | 1, tobb | 0 |
 | `s6.hatokor.kihagyott` | 6 | n | tobb | 0, 1 |
 | `s6.hatokor.kihagyott` | 6 | db | tobb | 0, 1 |
+| `s6.hatokor.kihagyott` | 6 | helyek | tobb | 0, 1 |
 | `s6.utalas.tsk` | 6 | n | tobb | 0, 1 |
 | `s6.min.lelet.bol` | 6 Minősítés | osszes | tobb | 0, 1 |
 | `s6.min.lelet.bol` | 6 Minősítés | parok | tobb | 0, 1 |
@@ -1284,35 +1347,53 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s6.min.bevezeto` | 6 Minősítés | kuszob | tobb | 0, 1 |
 | `s6.min.parok` | 6 Minősítés | n | tobb | 0, 1 |
 | `s6.min.osszegzes` | 6 Minősítés | n | tobb | 0, 1 |
+| `s6.min.osszegzes` | 6 Minősítés | dontesek | 1 | 0, tobb |
 | `s6.min.osszegzes.elutasitva` | 6 Minősítés | n | tobb | 0, 1 |
 | `s7.olvasoi.ures.kereszthiv` | 7 | szakasz | tobb | 0, 1 |
 | `s8.lelet.nyitott` | 8 | n | 1, tobb | 0 |
 | `s8.lelet.nyitott` | 8 | m | 1, tobb | 0 |
+| `s8.lelet.nyitott` | 8 | motivumok | 1, tobb | 0 |
 | `s8.lelet.nyitott` | 8 | nyitott | 1, tobb | 0 |
 | `s8.motivum_db` | 8 | n | 1, tobb | 0 |
 | `s8.nyitott` | 8 | n | 1, tobb | 0 |
+| `s8.nyitott` | 8 | elemek | 1, tobb | 0 |
 | `s8.nyitott.elem` | 8 | n | 1 | 0, tobb |
 | `s9.osz.bevezeto.egy` | 9 | d | 1 | 0, tobb |
 | `s9.osz.bevezeto.egy` | 9 | p | tobb | 0, 1 |
 | `s9.osz.bevezeto.egy` | 9 | elso | 1 | 0, tobb |
 | `s9.osz.bevezeto.egy` | 9 | utolso | tobb | 0, 1 |
 | `s9.osz.bevezeto.egy` | 9 | e | tobb | 0, 1 |
+| `s9.versek.rovid` | 9 | versek | 1, tobb | 0 |
+| `s9.cella.teljes` | 9 | szavak | 1, tobb | 0 |
 | `s9.cella.teljes` | 9 | n | 1, tobb | 0 |
 | `s9.cella.teljes` | 9 | nn | 1, tobb | 0 |
+| `s9.mit` | 9 | mondatok | 1 | 0, tobb |
 | `s9.lxx.szokasos` | 9 | nn | tobb | 0, 1 |
 | `s9.lxx.szokasos` | 9 | x | tobb | 0, 1 |
 | `s9.lxx.szokasos` | 9 | p | tobb | 0, 1 |
 | `s9.osz.lab` | 9 | sz | tobb | 0, 1 |
 | `s9.osz.lab` | 9 | r | tobb | 0, 1 |
 | `s9.szakasz_link` | 9 | sz | tobb | 0, 1 |
+| `s9.usz.szavak` | 9 | szavak | 1, tobb | 0 |
+| `s9.versek` | 9 | versek | 1, tobb | 0 |
+| `s9.usz.vulg` | 9 | versek | tobb | 0, 1 |
 | `s9.usz.vulg` | 9 | n | tobb | 0, 1 |
 | `s9.usz.vulg` | 9 | nn | tobb | 0, 1 |
+| `s9.usz.vulg.vers` | 9 | alakok | 1, tobb | 0 |
+| `s9.usz.lxx` | 9 | versek | tobb | 0, 1 |
+| `s9.usz.lxx` | 9 | lemmak | 1, tobb | 0 |
 | `s9.usz.mit.egyezo` | 9 | db | tobb | 0, 1 |
+| `s9.tanu.bevezeto.kozepkori` | 9 | hagyomanyok | tobb | 0, 1 |
 | `s9.tanu.db` | 9 | h | tobb | 0, 1 |
 | `s9.tanu.db` | 9 | n | tobb | 0, 1 |
+| `s9.tanu.helyek` | 9 | helyek | 1, tobb | 0 |
+| `s9.tanu.mit.targyalt` | 9 | helyek | 1, tobb | 0 |
 | `res.szakirodalom` | 10 | ev | tobb | 0, 1 |
 | `res.szakirodalom` | 10 | szakasz | tobb | 0, 1 |
 | `irod.szakirodalom.doi` | 12 | ev | tobb | 0, 1 |
+| `kolofon.szerzoseg.kiadatlan` | Kolofon | resek | tobb | 0, 1 |
+| `kolofon.hatokor` | Kolofon | mondatok | 1, tobb | 0 |
+| `kolofon.lista` | Kolofon | elemek | 1, tobb | 0 |
 | `kolofon.forras.sajat` | Kolofon, | n | tobb | 0, 1 |
 | `kz.bevezeto` | melleklet | bent | tobb | 0, 1 |
 | `kz.bevezeto` | melleklet | kizart | tobb | 0, 1 |
@@ -1322,32 +1403,52 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `kz.ok_cim` | melleklet | n | 1, tobb | 0 |
 | `kz.lista_cim` | melleklet | n | tobb | 0, 1 |
 | `kz.konyv_sor` | melleklet | db | 1, tobb | 0 |
+| `kz.konyv_sor` | melleklet | versek | 1, tobb | 0 |
 | `kz.forrassorok.bevezeto` | melleklet | szakasz | 1 | 0, tobb |
 | `kz.forrassorok.bevezeto` | melleklet | alpont | tobb | 0, 1 |
 | `kz.forrassorok.kereses` | melleklet | n | tobb | 0, 1 |
 | `d11.elem.szopar` | 1 | n | 1, tobb | 0 |
 | `d14.resz.usz` | 1 | n | 1 | 0, tobb |
+| `d14.nev.szopar` | 1 | reszek | tobb | 0, 1 |
 | `e2.kov.sulypont` | 2 | db | tobb | 0, 1 |
 | `k3.kov.atlag` | 3 | x | tobb | 0, 1 |
 | `k3.okok.tobbi` | 3 | n | tobb | 0, 1 |
 | `k3.okok.tobbi` | 3 | v | tobb | 0, 1 |
+| `k3.okok.tobbi` | 3 | elemek | tobb | 0, 1 |
 | `k3.okok.tobbi.elem` | 3 | n | 1, tobb | 0 |
 | `k3.forras.honnan.tsk` | 3 | n | tobb | 0, 1 |
 | `k3.kh_masutt` | 3 | n | tobb | 0, 1 |
+| `k3.kh_masutt` | 3 | elemek | 1, tobb | 0 |
 | `k3.forras.elem` | 3 | n | tobb | 0, 1 |
+| `k3.miert.szo` | 3 | szavak | 1 | 0, tobb |
 | `k3.miert.teljesseg.csoport` | 3 | n | tobb | 0, 1 |
 | `k3.hely.tartomany` | 3 | veg | tobb | 0, 1 |
+| `k3.miert.szocsalad` | 3 | szavak | 1 | 0, tobb |
+| `k3.jegyzet.szokereses` | 3 | szavak | 1 | 0, tobb |
+| `k3.jegyzet.lanc` | 3 | korpuszok | tobb | 0, 1 |
+| `k3.jegyzet.kereses` | 3 | strongok | 1 | 0, tobb |
+| `k3.jegyzet.kereses` | 3 | korpuszok | 1 | 0, tobb |
+| `cim.szocikkek.nyelv.gorog` | 4 | szavak | tobb | 0, 1 |
 | `s4.p2.app.summary.tobb` | 4.2 | n | tobb | 0, 1 |
+| `s4.p2.app.summary.tobb` | 4.2 | glosszak | tobb | 0, 1 |
+| `s4.p7.pontos.gorog` | 4.7 | szavak | tobb | 0, 1 |
+| `s4.p7.pontos.gorog` | 4.7 | megfelelok | 1 | 0, tobb |
+| `s4.p7.pontos.gorog` | 4.7 | helyek | tobb | 0, 1 |
+| `s4.p7.strongok` | 4.7 | strongok | tobb | 0, 1 |
+| `s4.p7.jelentesek` | 4.7 | elemek | tobb | 0, 1 |
+| `cim.szocikkek.nyelv.heber` | 4 | szavak | tobb | 0, 1 |
 | `s4.p2.jel.karoli.fejezet` | 4.2 | fej | tobb | 0, 1 |
 | `s4.p2.jel.karoli.fejezet` | 4.2 | vers | tobb | 0, 1 |
 | `s4.p2.jel.karoli.fejezet` | 4.2 | efej | tobb | 0, 1 |
 | `s4.p2.jel.karoli.fejezet` | 4.2 | evers | tobb | 0, 1 |
 | `s4.p2.app.hiv` | 4.2 | n | tobb | 0, 1 |
+| `s4.p2.app.megjegyzes` | 4.2 | reszek | 1 | 0, tobb |
 | `s4.p2.app.tartomany` | 4.2 | veg | tobb | 0, 1 |
 | `s4.p2.app.fejcim.ures` | 4.2 | szam | tobb | 0, 1 |
 | `s4.p2.app.fejcim.ures` | 4.2 | i | 1 | 0, tobb |
 | `s4.p2.app.fejcim.ures` | 4.2 | n | tobb | 0, 1 |
 | `s4.p2.app.summary.tobb.tovabb` | 4.2 | n | tobb | 0, 1 |
+| `s4.p2.app.summary.tobb.tovabb` | 4.2 | glosszak | tobb | 0, 1 |
 | `s4.p2.app.fejcim.arami.eleje` | 4.2 | szam | tobb | 0, 1 |
 | `s4.p2.app.fejcim.arami.vege` | 4.2 | i | tobb | 0, 1 |
 | `s4.p2.app.fejcim.arami.vege` | 4.2 | n | tobb | 0, 1 |
@@ -1355,41 +1456,65 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s4.p2.app.fejcim.vege` | 4.2 | i | 1, tobb | 0 |
 | `s4.p2.app.fejcim.vege` | 4.2 | n | tobb | 0, 1 |
 | `s4.p2.olv.sor.csak_alak` | 4.2 | n | 1, tobb | 0 |
+| `s4.p3.twot` | 4.3 | szamok | 1, tobb | 0 |
 | `s4.p6.szo.nincs_par` | 4.6 | n | 1, tobb | 0 |
+| `s4.p6.szo.nincs_par` | 4.6 | reszek | 1, tobb | 0 |
 | `s4.p6.resz.fuggoben` | 4.6 | n | 1, tobb | 0 |
 | `s4.p6.resz.mas` | 4.6 | n | 1, tobb | 0 |
 | `s4.p6.szo` | 4.6 | n | tobb | 0, 1 |
+| `s4.p6.szo` | 4.6 | reszek | tobb | 0, 1 |
 | `s4.p6.resz.egyezo` | 4.6 | n | tobb | 0, 1 |
 | `s4.p6.resz.szocsalad` | 4.6 | n | tobb | 0, 1 |
 | `s4.p6.resz.szamozas` | 4.6 | n | 1 | 0, tobb |
+| `s4.p7.csalad` | 4.7 | tagok | 1, tobb | 0 |
+| `s4.p7.csalad` | 4.7 | helyek | tobb | 0, 1 |
+| `s4.p7.pontos.heber` | 4.7 | szavak | 1 | 0, tobb |
+| `s4.p7.pontos.heber` | 4.7 | megfelelok | tobb | 0, 1 |
+| `s4.p7.pontos.heber` | 4.7 | helyek | tobb | 0, 1 |
+| `s4.p8.heber.sor` | 4.8 | reszek | 1, tobb | 0 |
 | `s4.p8.heber.teljes_fej` | 4.8 | szakasz | tobb | 0, 1 |
 | `s4.p8.heber.teljes_fej` | 4.8 | pont | tobb | 0, 1 |
+| `s4.p8.rokon.nyelv` | 4.8 | alakok | 1, tobb | 0 |
+| `s4.p8.rokon.jelentesek` | 4.8 | jelentesek | 1, tobb | 0 |
 | `s4.p12.bevezeto.tagabb` | 4.12 | n | tobb | 0, 1 |
 | `s4.p13.lelet` | 4.13 | n | tobb | 0, 1 |
 | `s4.p13.lelet` | 4.13 | m | tobb | 0, 1 |
 | `s4.p13.lelet` | 4.13 | minimum | tobb | 0, 1 |
+| `s4.p13.lelet` | 4.13 | reszek | tobb | 0, 1 |
 | `s4.p13.resz` | 4.13 | db | tobb | 0, 1 |
 | `s4.p13.resz` | 4.13 | k | tobb | 0, 1 |
 | `s4.p13.tobbi` | 4.13 | k | tobb | 0, 1 |
 | `s4.p13.tobbi` | 4.13 | minimum | tobb | 0, 1 |
+| `s4.p13.kovetkeztetes` | 4.13 | reszek | 1, tobb | 0 |
+| `s4.p13.kov.allando.tobb` | 4.13 | szavak | tobb | 0, 1 |
+| `s4.p13.kov.valtozo.egy` | 4.13 | szavak | 1 | 0, tobb |
 | `s4.p13.sor` | 4.13 | n | 1, tobb | 0 |
+| `s4.p13.sor` | 4.13 | szoalakok | 1, tobb | 0 |
+| `s4.p13.sor` | 4.13 | helyek | 1, tobb | 0 |
 | `s4.p14.modszer` | 4.14 | minimum | tobb | 0, 1 |
 | `s4.p14.modszer` | 4.14 | osszes | tobb | 0, 1 |
 | `s4.p14.modszer` | 4.14 | n | tobb | 0, 1 |
+| `s4.p14.modszer` | 4.14 | nevek | tobb | 0, 1 |
 | `s4.p14.modszer` | 4.14 | szakasz | tobb | 0, 1 |
 | `s4.p14.modszer` | 4.14 | pont | tobb | 0, 1 |
+| `s4.p14.kulcs` | 4.14 | kulcsszavak | 1, tobb | 0 |
+| `s4.p14.hamis.lelet` | 4.14 | mogott | tobb | 0, 1 |
 | `s4.p14.mogott` | 4.14 | db | 1, tobb | 0 |
+| `s4.p14.kov.rejtettel` | 4.14 | kulcsszavak | tobb | 0, 1 |
 | `s4.p14.kov.rejtettel` | 4.14 | talalat | tobb | 0, 1 |
 | `s4.p14.kov.rejtettel` | 4.14 | szazalek | tobb | 0, 1 |
 | `s4.p14.kov.rejtettel` | 4.14 | rejtett | 1, tobb | 0 |
 | `s4.p14.rejtett.cim` | 4.14 | n | 1, tobb | 0 |
+| `s4.p14.rejtett.sor` | 4.14 | kulcsszavak | 1, tobb | 0 |
 | `s4.p14.hamis.cim` | 4.14 | n | tobb | 0, 1 |
 | `s4.p14.lista_cim` | 4.14 | n | tobb | 0, 1 |
+| `s4.p14.konyv_sor` | 4.14 | versek | 1, tobb | 0 |
 | `s4.p14.konyv_sor` | 4.14 | db | 1, tobb | 0 |
 | `s5.hid.szocsalad` | 5 | n | tobb | 0, 1 |
 | `s5.hid.nincs_par.tobbi` | 5 | n | tobb | 0, 1 |
 | `s5.hid.fuggoben` | 5 | n | tobb | 0, 1 |
 | `s5.hid.szamozas` | 5 | n | 1 | 0, tobb |
+| `s5.osszesites.esetek.tovabba` | 5 | elemek | tobb | 0, 1 |
 | `s5.osszesites.eset.szocsalad` | 5 | n | tobb | 0, 1 |
 | `s5.osszesites.eset.nincs_par` | 5 | n | tobb | 0, 1 |
 | `s5.osszesites.fuggoben_szamozas` | 5 | f | tobb | 0, 1 |
@@ -1399,16 +1524,21 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s6.min.lelet.bol2` | 6 Minősítés | erintett | tobb | 0, 1 |
 | `s6.min.lelet.bol2` | 6 Minősítés | n | tobb | 0, 1 |
 | `s6.min.par.tsk` | 6 Minősítés | n | tobb | 0, 1 |
+| `s6.miert.tsk` | 6 Minősítés | tobbi | 1, tobb | 0 |
+| `s6.miert.forrasok` | 6 Minősítés | elemek | 1, tobb | 0 |
+| `s6.miert.szavazat` | 6 Minősítés | ertekek | 1, tobb | 0 |
 | `s6.miert.tartomany` | 6 Minősítés | tol | 1, tobb | 0 |
 | `s6.miert.tartomany` | 6 Minősítés | ig | tobb | 0, 1 |
 | `s7.lelet` | 7 | n | tobb | 0, 1 |
 | `s7.lelet` | 7 | cs | tobb | 0, 1 |
+| `s7.lelet` | 7 | tipusok | tobb | 0, 1 |
 | `s7.lelet` | 7 | magas | tobb | 0, 1 |
 | `s7.lelet` | 7 | kozepes | tobb | 0, 1 |
 | `s7.tipus_db` | 7 | n | 1, tobb | 0 |
 | `s7.hatokor` | 7 | n | tobb | 0, 1 |
 | `s7.hatokor` | 7 | cs | tobb | 0, 1 |
 | `s7.hatokor` | 7 | szakasz | tobb | 0, 1 |
+| `s7.alat.parok` | 7 Alátámasztás | parok | 1, tobb | 0 |
 | `s9.osz.bevezeto.egyverses` | 9 | n | tobb | 0, 1 |
 | `s9.osz.bevezeto.egyverses` | 9 | d | 1 | 0, tobb |
 | `s9.osz.bevezeto.egyverses` | 9 | p | tobb | 0, 1 |
@@ -1419,38 +1549,60 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s9.osz.bevezeto.egyverses` | 9 | t | tobb | 0, 1 |
 | `s9.osz.bevezeto.egyverses` | 9 | v | tobb | 0, 1 |
 | `s9.osz.bevezeto.egyverses` | 9 | l | tobb | 0, 1 |
+| `s9.osz.bevezeto.egyverses` | 9 | egyverses | 1 | 0, tobb |
 | `s9.lxx.szokasos.szocsalad` | 9 | nn | tobb | 0, 1 |
 | `s9.lxx.szokasos.szocsalad` | 9 | x | tobb | 0, 1 |
 | `s9.lxx.szokasos.szocsalad` | 9 | p | tobb | 0, 1 |
+| `s9.cella.kulonbozo` | 9 | versek | tobb | 0, 1 |
+| `s9.cella.resz` | 9 | szavak | 1, tobb | 0 |
 | `s9.cella.resz` | 9 | n | tobb | 0, 1 |
 | `s9.cella.resz` | 9 | nn | tobb | 0, 1 |
+| `s9.cella.resz` | 9 | versek | 1, tobb | 0 |
+| `s9.lxx.elteres` | 9 | reszek | 1 | 0, tobb |
 | `s9.lxx.gyakori` | 9 | nn | tobb | 0, 1 |
 | `s9.lxx.gyakori` | 9 | x | tobb | 0, 1 |
 | `s9.lxx.gyakori` | 9 | p | tobb | 0, 1 |
+| `s9.betoldas.mit` | 9 | forditasok | 1 | 0, tobb |
 | `s9.osz.rokon` | 9 | sz | tobb | 0, 1 |
 | `s9.osz.rokon` | 9 | p | tobb | 0, 1 |
+| `s9.usz.bevezeto.tematikus` | 9 | helyek | 1 | 0, tobb |
 | `s9.usz.bevezeto.tematikus` | 9 | n | tobb | 0, 1 |
 | `s9.usz.bevezeto.tematikus` | 9 | e | 1 | 0, tobb |
+| `s9.usz.valtozatok` | 9 | valtozatok | 1 | 0, tobb |
+| `s9.usz.valt.mas` | 9 | kiadasok | tobb | 0, 1 |
+| `s9.usz.valt.mas` | 9 | hianyzik | 1 | 0, tobb |
 | `s9.usz.mit.reszben` | 9 | n | tobb | 0, 1 |
 | `s9.usz.mit.reszben` | 9 | nn | tobb | 0, 1 |
 | `s9.usz.mit.reszben` | 9 | db | tobb | 0, 1 |
 | `s9.usz.mit.reszben` | 9 | on | tobb | 0, 1 |
 | `s9.tanu.mu.hely` | 9 | fejezet | tobb | 0, 1 |
 | `s9.tanu.mu.hely` | 9 | resz | tobb | 0, 1 |
+| `kolofon.szerzoseg.ai` | Kolofon | resek | tobb | 0, 1 |
 | `kolofon.hogyan` | Kolofon | kiadas | 1, tobb | 0 |
 | `kolofon.statusz` | Kolofon | kiadas | 1, tobb | 0 |
 | `kolofon.ertek.szam` | Kolofon | n | 1, tobb | 0 |
 | `kolofon.lektor` | Kolofon | db | tobb | 0, 1 |
 | `e2.megb.mind` | 2 | magas | tobb | 0, 1 |
+| `e2.jelentes.tokenek` | 2 | tokenek | tobb | 0, 1 |
+| `e2.ubs.tokenek` | 2 | tokenek | tobb | 0, 1 |
+| `e2.jegyzet.mondatok.igazolassal` | 2 | mondatok | 1, tobb | 0 |
+| `e2.jegyzet.mindket_szonal` | 2 | szavak | tobb | 0, 1 |
 | `e2.jm.tartomany` | 2 | veg | tobb | 0, 1 |
 | `e2.jm.szerkesztoi.thayer` | 2 | n | tobb | 0, 1 |
 | `k3.forras.honnan.karoli` | 3 | n | tobb | 0, 1 |
+| `k3.miert.szopar` | 3 | szavak | tobb | 0, 1 |
+| `s4.p8.gorog.rokon` | 4.8 | rokon | 1 | 0, tobb |
 | `s4.p6.resz.minusz` | 4.6 | n | 1 | 0, tobb |
+| `s4.p14.vers.szoval` | 4.14 | szavak | 1 | 0, tobb |
 | `s5.hid.minusz` | 5 | n | 1 | 0, tobb |
 | `s5.osszesites.eset.minusz` | 5 | n | 1 | 0, tobb |
+| `s6.miert.tsk.cel` | 6 Minősítés | tobbi | 0, 1 | tobb |
+| `s6.miert.tsk.hely_nelkul` | 6 Minősítés | tobbi | 0 | 1, tobb |
 | `s6.miert.talalat` | 6 Minősítés | n | tobb | 0, 1 |
 | `s7.alat.indoklas_nelkul` | 7 Alátámasztás | n | 1 | 0, tobb |
+| `s7.alat.indoklas_nelkul` | 7 Alátámasztás | parok | 1 | 0, tobb |
 | `s9.osz.bevezeto.szopar` | 9 | n | tobb | 0, 1 |
+| `s9.cella.targum_kivul` | 9 | versek | tobb | 0, 1 |
 | `s9.szam` | 9 | n | tobb | 0, 1 |
 | `s9.usz.bevezeto.szopar` | 9 | n | 1 | 0, tobb |
 | `s9.usz.bevezeto.szopar` | 9 | e | 0 | 1, tobb |
@@ -1458,6 +1610,7 @@ Az osztályok: `0`, `1`, `tobb`. Ezek a nulla-, egy- és többelemes változat *
 | `s9.usz.mit.reszben.szopar` | 9 | nn | tobb | 0, 1 |
 | `s9.usz.mit.reszben.szopar` | 9 | db | tobb | 0, 1 |
 | `s9.usz.mit.reszben.szopar` | 9 | on | tobb | 0, 1 |
+| `s9.tanu.bevezeto` | 9 | hagyomanyok | tobb | 0, 1 |
 
 ## Kézi próza és idézet (külön összesítés, a lapon álló előfordulások kulcsonként)
 

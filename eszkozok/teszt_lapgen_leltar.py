@@ -63,7 +63,7 @@ def _fajta(szam, kezdet, veg, fajta):
 def _nyom_l1():
     ki = [nyom_fej()]
     ki.append(_hivas('h1', 'cim.szamozott', 'sablon', 'lapon', [('sorszam', 'szam', '1', '1'), ('cim', 'lathato', 'Cím', '')]))
-    ki.append(_hivas('h2', 'k.talalat', 'sablon', 'lapon', [('n', 'szam', '3', 'tobb')]))
+    ki.append(_hivas('h2', 'k.talalat', 'sablon', 'lapon', [('n', 'szam', '3', 'tobb'), ('v', 'lista(igehely)', 'Jel 9:2', '1')]))
     ki.append(_hivas('h3', 'proza:funkcio', 'proza', 'lapon'))
     ki.append(_hivas('h4', 'k.nincs', 'sablon', 'nincs_lapon', hivo='t:masik'))
     ki.append(_hivas('h5', 'k.horgony', 'sablon', 'nincs_lapon,horgony'))
@@ -77,7 +77,7 @@ def _nyom_l1():
 def _nyom_l2():
     ki = [nyom_fej()]
     ki.append(_hivas('h1', 'cim.szamozott', 'sablon', 'lapon', [('sorszam', 'szam', '1', '1'), ('cim', 'lathato', 'Cím', '')]))
-    ki.append(_hivas('h2', 'k.talalat', 'sablon', 'lapon', [('n', 'szam', '1', '1')]))
+    ki.append(_hivas('h2', 'k.talalat', 'sablon', 'lapon', [('n', 'szam', '1', '1'), ('v', 'lista(igehely)', 'Jel 9:2, Jel 9:3', 'tobb')]))
     ki.append(_hivas('h3', 'proza:funkcio', 'proza', 'lapon'))
     ki += [_fajta(1, 0, 2, 'jeloles'), _fajta(1, 2, 8, 'sablon'), _fajta(2, 0, 26, 'sablon'), _fajta(3, 0, 12, 'proza')]
     ki += [_hely(L2, 1, 'h1', 'cim.szamozott', 'sablon', 2), _hely(L2, 2, 'h2', 'k.talalat', 'sablon'),
@@ -111,16 +111,16 @@ class Leltar(unittest.TestCase):
 
     def test_mondatfajtak(self):
         m = self.adat['mondatfajta']
-        self.assertEqual(sorted(m), [('cim.szamozott', 'sorszam=1'), ('k.talalat', 'n=1'), ('k.talalat', 'n=tobb')])
-        self.assertEqual((m['k.talalat', 'n=tobb']['db']['L1'], m['k.talalat', 'n=tobb']['db']['L2']), (1, 0))
-        self.assertEqual((m['k.talalat', 'n=1']['db']['L1'], m['k.talalat', 'n=1']['db']['L2']), (0, 1))
+        self.assertEqual(sorted(m), [('cim.szamozott', 'sorszam=1'), ('k.talalat', 'n=1,v=tobb'), ('k.talalat', 'n=tobb,v=1')])
+        self.assertEqual((m['k.talalat', 'n=tobb,v=1']['db']['L1'], m['k.talalat', 'n=tobb,v=1']['db']['L2']), (1, 0))
+        self.assertEqual((m['k.talalat', 'n=1,v=tobb']['db']['L1'], m['k.talalat', 'n=1,v=tobb']['db']['L2']), (0, 1))
         self.assertEqual((m['cim.szamozott', 'sorszam=1']['db']['L1'], m['cim.szamozott', 'sorszam=1']['db']['L2']), (1, 1))
-        self.assertEqual(m['k.talalat', 'n=tobb']['pelda'], ('L1_TUDOMANYOS', 2, 'A keresés 3 verset talált.'))
+        self.assertEqual(m['k.talalat', 'n=tobb,v=1']['pelda'], ('L1_TUDOMANYOS', 2, 'A keresés 3 verset talált.'))
 
     def test_hiba_hozzarendeles(self):
         m = self.adat['mondatfajta']
-        self.assertEqual(dict(m['k.talalat', 'n=tobb']['hibak']), {'SZAM_EGYEZTETES': 1})
-        self.assertEqual(dict(m['k.talalat', 'n=1']['hibak']), {})
+        self.assertEqual(dict(m['k.talalat', 'n=tobb,v=1']['hibak']), {'SZAM_EGYEZTETES': 1})
+        self.assertEqual(dict(m['k.talalat', 'n=1,v=tobb']['hibak']), {})
 
     def test_prozak(self):
         self.assertEqual(dict(self.adat['prozak']['proza']['proza:funkcio']), {'L1': 1, 'L2': 1})
@@ -134,6 +134,7 @@ class Leltar(unittest.TestCase):
         c = {(e[0], e[2]): (e[3], e[4]) for e in self.adat['c']}
         self.assertEqual(c['k.talalat', 'n'], (['1', 'tobb'], ['0']))
         self.assertEqual(c['cim.szamozott', 'sorszam'], (['1'], ['0', 'tobb']))
+        self.assertEqual(c['k.talalat', 'v'], (['1', 'tobb'], ['0']))   # lista(igehely) is számos
         self.assertNotIn(('cim.szamozott', 'cim'), c)   # lathato paraméter nem számos
 
     def test_lefedettseg(self):
@@ -157,7 +158,7 @@ class Leltar(unittest.TestCase):
         md = L.md_szoveg(self.adat, SABLON, self.tmp.name, ts='T', git='G')
         self.assertIn('*scope=L1,L2@git:G | forras=', md)
         self.assertIn('| ts=T*', md)
-        self.assertIn('| `k.talalat` | n=tobb | 1/0 |', md)
+        self.assertIn('| `k.talalat` | n=tobb,v=1 | 1/0 |', md)
 
 
 if __name__ == '__main__':

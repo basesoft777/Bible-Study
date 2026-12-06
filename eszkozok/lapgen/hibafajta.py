@@ -25,14 +25,8 @@ fajtájúvá tesz (fajta-térkép nélküli lap): ilyenkor az idézet-kivétel n
 A `Talalat.sor` 1-től, az `oszlop` is 1-től számolt karakterhely a sorban (a jelöléssel együtt).
 """
 import re
-import sys
 from collections import namedtuple
 from pathlib import Path
-
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
-if hasattr(sys.stderr, 'reconfigure'):
-    sys.stderr.reconfigure(encoding='utf-8')
 
 from lapgen import munkaszo
 from lapgen.ismetles import jeloles_nelkul
@@ -95,8 +89,12 @@ class _Sor:
         return e[2].kulcs if e else '-'
 
     def belso(self, o):
-        jeloltek = [e for e in self.nyom if e[0] <= o < e[1]]
-        return min(jeloltek, key=lambda e: e[1] - e[0]) if jeloltek else None
+        jeloltek = self.hivasok(o)
+        return jeloltek[0] if jeloltek else None
+
+    def hivasok(self, o):
+        """A helyet fedő sablonhívások nyomtartományai, a legbelsőtől kifelé."""
+        return sorted((e for e in self.nyom if e[0] <= o < e[1]), key=lambda e: e[1] - e[0])
 
     def sablon_van(self, o):
         return 0 <= o < len(self.sablon) and not self.sablon[o].isspace()
@@ -413,7 +411,7 @@ def _szam_nyommal(cs, sablonok, regex_helyek):
         for nev, tipus, _kiirt, osztaly in hivas.ertekek:
             if re.search(r'\{%s(?:\|[^}]*)?\}%%' % re.escape(nev), mondat):
                 continue                     # a `{nev}%` százalék, nem elemszám
-            if tipus in ('szam', 'lista') and osztaly in ('0', '1'):
+            if _szamos(tipus, tizedes=False) and osztaly in ('0', '1'):
                 ki.append((kez, '%s [%s=%s]' % (cs.kornyezet(kez, 0, 70), nev, osztaly)))
                 break
     return ki
@@ -424,7 +422,12 @@ _ALLITO_RX = re.compile(
     r'(?<![^\W_])(?:minden\w*|mind|mindegyik\w*|mindkét\w*|valamennyi\w*|összes\w*|csak|kizárólag\w*|egyik\w* sem|'
     r'sehol|soha|egyetlen\w*|egyedül)(?![^\W_])', re.I)
 _NEM_ELOTT_RX = re.compile(r'(?<![^\W_])nem\s+$', re.I)
-_SZAMTIPUSOK = ('szam', 'tizedes', 'lista')
+
+
+def _szamos(tipus, tizedes=True):
+    """A paraméter típusa számot hordoz-e: `szam`, `tizedes` (ha kérik) vagy `lista…` (a nyom `lista(igehely)` alakban
+    írja)."""
+    return tipus == 'szam' or tipus.startswith('lista') or (tizedes and tipus == 'tizedes')
 
 
 def _allitas_szam(cs):
@@ -441,9 +444,11 @@ def _allitas_szam(cs):
         if talalt is None:
             continue
         o, szo = talalt.start(), ' '.join(talalt.group(0).split())
-        hivas = cs.belso(o)
-        if hivas is not None:
-            ertekek = [x for x in hivas[2].ertekek if x[1] in _SZAMTIPUSOK]
+        hivasok = cs.hivasok(o)
+        if hivasok:
+            # a legbelsőtől kifelé az első, számos paraméterrel bíró hívás dönt
+            ertekek = next(([x for x in h[2].ertekek if _szamos(x[1])] for h in hivasok
+                            if any(_szamos(x[1]) for x in h[2].ertekek)), [])
             if not ertekek:
                 eset = 'nincs szám'
             elif any(x[3] == '0' for x in ertekek):

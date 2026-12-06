@@ -286,6 +286,26 @@ class AllitasSzam(unittest.TestCase):
         self.assertNotIn('ALLITAS_SZAM', _fajtak(_sor('A szerkesztő: csak a szó áll itt.', proza='csak a szó áll itt.')))
         self.assertNotIn('ALLITAS_SZAM', _fajta_md('Soha többé, de ez nem a mondat része: 3 helyen.'.replace('Soha', 'Sose')))
 
+    def test_lista_tipus_a_nyomban(self):
+        szoveg = 'Mindegyik helyen Gen 1:1 áll.'
+        h = Hivas('K11', 'sablon', (('helyek', 'lista(igehely)', 'Gen 1:1', '1'),))
+        sor = Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), h, None),))
+        t = hibafajta.talalatok([sor], {'K11': 'Mindegyik helyen {helyek} áll.'})
+        self.assertEqual([x.fajta for x in t if x.fajta == 'SZAM_EGYEZTETES'], ['SZAM_EGYEZTETES'])
+
+    def test_legbelso_szamos_hivas_dont(self):
+        szoveg = 'A kapcsolatok közül minden szócsalád közös.'
+        k = szoveg.index('minden')
+        belso = (k, k + 6, Hivas('ertek.nev', 'sablon', ()), None)
+        tart = ((0, len(szoveg), Fajta.SABLON),)
+        kulso_tobb = (0, len(szoveg), Hivas('K8', 'sablon', (('n', 'lista(igehely)', '12', 'tobb'),)), None)
+        kulso_nulla = (0, len(szoveg), Hivas('K8', 'sablon', (('n', 'lista(igehely)', '', '0'),)), None)
+        kulso_semmi = (0, len(szoveg), Hivas('K8', 'sablon', ()), None)
+        for kulso, vart in ((kulso_tobb, 0), (kulso_nulla, 1), (kulso_semmi, 1)):
+            t = [x for x in hibafajta.talalatok([Sor(szoveg, tart, (kulso, belso))]) if x.fajta == 'ALLITAS_SZAM']
+            self.assertEqual(len(t), vart, kulso)
+        self.assertEqual(t[0].kulcs, 'ertek.nev')
+
     def test_tagadott_allitas_jo(self):
         for szoveg in ('A kapcsolat nem kizárólagos jellegű.', 'A szó nem csak itt áll.', 'Ez nem minden helyre igaz.',
                        'A szó nemcsak itt áll.'):

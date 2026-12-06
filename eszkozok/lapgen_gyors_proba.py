@@ -88,7 +88,11 @@ def general(azonosito, kimenet):
     from lapgen import fo
     puffer = io.StringIO()
     t0 = time.perf_counter()
-    kod = fo.futtat(ROOT, azonosito, kimenet, ki=puffer)
+    try:
+        kod = fo.futtat(ROOT, azonosito, kimenet, ki=puffer)
+    except Exception as hiba:   # a lap_keszit kapui (KapuHiba stb.) nem BemenetHiba: a menet a többi lappal folytatódik
+        print('  BUKÁS (%s): %s: %s' % (azonosito, type(hiba).__name__, hiba), file=puffer)
+        kod = 1
     return kod, time.perf_counter() - t0, puffer.getvalue()
 
 
