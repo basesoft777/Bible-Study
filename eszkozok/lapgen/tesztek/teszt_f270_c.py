@@ -274,9 +274,9 @@ class C3_Mondatagak(unittest.TestCase):
         ny = NYELV.nyelv(b)
         p = SK.szamit(SZ.forrasok(b, MotivumId('ISTENTISZT-001')), MotivumId('ISTENTISZT-001')).parhuzam
         szoveg = _szoveg(ny.s('s4.mondatok', mondatok=tuple(MD._kereses_mondatok(ny, p.kereses))))
-        self.assertIn('a „hív” 257 versben áll, ebből 14 a motívum helye', szoveg)
-        self.assertIn('és a motívum 6 olyan helyén nem áll, ahol az eredeti szó igen', szoveg)
-        self.assertIn('a „név” 879 versben áll, ebből 20 a motívum helye;', szoveg)
+        self.assertIn('a „hív” 257 verset ad, ebből 14 a motívum helye', szoveg)
+        self.assertIn('a motívum 6 további helyét nem találja meg', szoveg)
+        self.assertIn('a „név” 879 verset ad, ebből 20 a motívum helye;', szoveg)
         self.assertTrue(szoveg.endswith('nem a magyar fordítás alapján.'))
 
 
