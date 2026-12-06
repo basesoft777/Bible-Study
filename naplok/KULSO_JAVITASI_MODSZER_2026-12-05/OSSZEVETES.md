@@ -63,7 +63,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 7 | (eltérés) A jóváhagyás változásig érvényes, a végén teljes lapolvasás | 241 Z20c, 241 Z23 |
 | 8 | (eltérés) A forrásnyom a végső kimenethez kötve, próbával igazolva | 241 Z17 |
 | 9 | (eltérés) Gyors ellenőrzés a kész lapon a hosszú kör előtt; A és B egy körben | 241 Z17, DT1064 |
-| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | ÜRES1 |
+| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | rád vár (DT-F241ja): az ajánlás elvetés, mert a környezethez kötött jóváhagyás (241 Z20c) és a záró lapolvasás (241 Z23) fedi |
 | 11 | (eltérés) Ár: 15–30 session-óra, 4–5 kör | DT1053 |
 | 12 | (hiányzó elem, Sol) Érvényességi szabály a jóváhagyásra | 241 Z20c |
 | 13 | (hiányzó elem, Gemini) Súlyossági szűrő: mi akadályozza a kiadást, mi mehet később | 241 Z19 |
@@ -89,6 +89,6 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 33 | (4. kérdés, Astra) A megállási pont mércéje előre rögzítve; folytatási küszöb, nem kiadási engedély | 241 Z21 |
 | 34 | (4. kérdés, Astra) Egy valódi átadás próbája: a következő gazda a repóból azonosítja a lépését | ÜRES3 |
 | 35 | (4. kérdés, Codex, Argon) Az irány-lap karcsúsítása | elvetve: a szerkesztő a közös magot választotta (DT1063 (a)); a karcsúsítás a (b) csomag része volt |
-| 36 | (4. kérdés, Argon) Egyetlen, felülíródó átadó a számozott lánc helyett | ÜRES4 |
-| 37 | (4. kérdés) Az állapot a tervtáblából előállított nézet | ÜRES5 |
+| 36 | (4. kérdés, Argon) Egyetlen, felülíródó átadó a számozott lánc helyett | elvetve: az önálló átadó (E48) és a main-en álló irányító fájl (DT1063) fedi a láncban öröklődő utasítás kockázatát |
+| 37 | (4. kérdés) Az állapot a tervtáblából előállított nézet | elvetve: a DT1063 (a) a PR első sorát és a tervtáblát tartja meg, a napi állapotsort kifejezetten elveti |
 <!-- /JAVASLAT-MUTATO -->
