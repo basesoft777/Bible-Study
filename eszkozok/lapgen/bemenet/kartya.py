@@ -623,7 +623,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
             pont(vers, k, r)
             keres, cimke = vers, None
             if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
-                keres = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers'])
+                keres, cimke = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers']), vers   # a látható szöveg a forrásé, a címke a Károli-vers (HF30)
             elif (r.get('vers_feloldas') or '').startswith('atkulcsolt') and r.get('mt_vers') \
                     and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:   # könyvön belüli eltolás
                 keres, cimke = r['mt_vers'], vers   # a BDB a héber számozással idéz; a címke a Károli-vers (O66)
