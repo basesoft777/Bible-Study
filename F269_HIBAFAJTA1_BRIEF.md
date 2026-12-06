@@ -3,7 +3,7 @@ feladat: 269
 cim: A hibafajtánkénti javítás első köre: a BDB-példa jelentéscímkeként és a nem bibliai sorrendű igehelyek (241 Z20, 1. kör)
 kod: HIBAFAJTA1
 tipus: feladat
-allapot: fut
+allapot: megallt
 ag: claude/f269-hibafajta1
 fazis: folyamat
 munka: folyamat
@@ -13,7 +13,7 @@ alap: PR #1048 merge-e után
 merce_vakfolt: a kapu és a lap újraolvasása csak a két javított hibafajtát méri; hogy a javított sablon más motívum lapján vagy más értékosztályban új hibát szül-e, azt a kapuk más motívumokon csak jelzik, az olvasó nem látja; a többi 132 hibafajta e kör után változatlan
 szerkeszto_szava: „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” / „Mehet a Z20 a gazdának” (2026-12-06, chat az integrátoron át)
 ad: a súlyos (S1) helyek közül 27 eltűnik a három lapról két hibafajta-javítással, mindkettő a kész lapot néző saját kapujával; kiderül, hogy a hibafajtánkénti módszer egy kör alatt mennyibe kerül, a megállási pont (Z21) előtt
-kovetkezo: "Te: az integrátor a javított mondatokat a lapon nézi, és a 2. kört (a 4. szakasz számokat felmondó mondatai) ütemezi"
+kovetkezo: "Te: F241-K2 (a javított lapszöveg jóváhagyása, ⛔) és F241-K3 (a „Sir” adat) válasza a naplok/F241_IRANYITAS.md-ben; utána merge az integrátortól"
 olvas: [naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, eszkozok/lapgen/hibafajta.py]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, naplok/F<nn>_jelentes.md]
 fugg: [267]

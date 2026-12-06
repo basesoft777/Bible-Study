@@ -1,6 +1,6 @@
 # F269 — a hibafajtánkénti javítás első köre (241 Z20, 1. kör): jelentés
 
-**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” / „Mehet a Z20 a gazdának” — a mért eredmény: a kör célzott 21 S1-helyéből 21 eltűnt a három lapról (HF01 13, HF02 8). Négy új, a kész lapot néző kapu készült; ebből három 0 találatot ad, az `IGEHELY_KONYV` 3-at (a HF130 adatkérdés, F241-K3). A régi hét kapu találatszáma nem nőtt (29 / 109 / 43). A kör ára kb. ÓRA session-óra (a becslés 1–2), 2 gyors-próba-generálás (alapvonal és javított), egy teljes lapgen-tesztsor és egy csak-kapu futás.
+**A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” / „Mehet a Z20 a gazdának” — a mért eredmény: a kör célzott 21 S1-helyéből 21 eltűnt a három lapról (HF01 13, HF02 8). Négy új, a kész lapot néző kapu készült; ebből három 0 találatot ad, az `IGEHELY_KONYV` 3-at (a HF130 adatkérdés, F241-K3). A régi hét kapu találatszáma nem nőtt (29 / 109 / 43). A kör ára kb. 1,6 session-óra (15:05–16:40, ebből 27 perc a lapgen-tesztsor; a becslés 1–2), 2 gyors-próba-generálás (alapvonal és javított), egy teljes lapgen-tesztsor és egy csak-kapu futás.
 
 *FELADATOK #269 · a #241 Z20 lépése, 1. kör (`naplok/F241_IRANYITAS.md` D3 1.) · alap: DT1053, DT1064, DT1065, DT1067; a szerkesztő 2026-12-06: „Mehet a Z20 a gazdának” (az integrátoron át, local_72c1fb02) · brief: `F269_HIBAFAJTA1_BRIEF.md` · ág: `claude/f269-hibafajta1` · gép: VPS · modell: a terv és az ellenőrzés claude-opus-5-5, a kód claude-sonnet-5-5 (`vegrehajto-sonnet`, a modultérkép „Munkamegosztás” bekezdése)*
 
@@ -53,4 +53,13 @@ A kapuk a main lapján több helyet találnak, mint a Z19 olvasója: a HF02-nél
 
 ## Zárás
 
-PLACEHOLDER
+- **Kész:** a HF01, a HF02 és a HF113 javítva a generátorban. Négy új kapu (`BDB_PELDA_CIMKE`, `IGEHELY_SORREND`, `IGEHELY_KONYV`, `CSOPORT_ELSO`), mindegyik ismerten rossz és ismerten helyes tesztesettel.
+- **Mérés:** a 21 S1-helyből 21 eltűnt. Az új kapuk a javított lapon 0 / 3 / 0 találatot adnak; a 3 a HF130 („Sir”), amely nincs javítva. A régi hét kapu 29 / 109 / 43, változatlan.
+- **Lapeltérés:** TEREMT 24, HAMART 170, ISTENTISZT 5 sor, mind a javítás szándékolt következménye (5. pont). A KIZARASOK mellékletek és az olvasási naplók bájtra azonosak.
+- **Tesztek:** `teszt_f269` 10 és `teszt_hibafajta` 57 teszt zöld. A teljes push előtti kapu (`push_elott.py`, f2192e88) 0 HIBA, a lapgen-tesztsorban nincs új bukás (1 609 mp).
+- **Ár:** kb. 1,6 session-óra, 2 gyors-próba-generálás (109,2 és 110,6 mp), 1 csak-kapu futás, 1 teljes lapgen-tesztsor.
+- **Könnyített zárás** (DT1064 (1), a brief 3. lépés 5.): független ellenőr nem futott. A kódot a gazda soronként átnézte, a lapot a main lapjához mérte; a mérés a lapon az integrátoré. A gép (`feladatok.py szint 269`) `teljes` szintet mond, mert a brief az `eszkozok/lapgen/`-et írja; a brief könnyített zárását követtem.
+- **Nyitott:**
+  - F241-K2 (a javított lapszöveg jóváhagyása, ⛔) és F241-K3 (a „Sir” adat) `var` állapotban: `naplok/F269_kerdes.md`.
+  - A H8034 „folyóé” megfigyelés sorolása.
+- **Merge:** az integrátoré, az F241-K2 válasza után.
