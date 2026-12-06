@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "f92cdf227"
+   "commit": "4f0505c4f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8602,6 +8602,66 @@
      "✅"
     ],
     "sor": 1000,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1073",
+    "feladat": "Olvasó újraírása: a Károli–Strong párosítás megjelenítése (F268.1, S28–S31; 2026-12-06)",
+    "kerdes": "A DT623 (2026-11-05) a megjelenítést és a kényelmet fizetősnek mondta, a 2026-11-23-i tervezőtábla-jogosultság, a DT990 és a DT983 a Károli–Strong párosítást ingyenesnek (`naplok/F268_dontesi_lista.md` 1.1). Ingyenes legyen-e az olvasóban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1001,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1074",
+    "feladat": "Olvasó újraírása: a motívumok az „alap” olvasóban (F268.1, S05–S06; 2026-12-06)",
+    "kerdes": "Az IRANY 2026-11-11-i sora a motívumok megjelenítését az „alap” olvasó részének mondja, a 2026-12-06-i szó („a teljes olvasó kis része a motivum olvasó”) és az F268 hatóköre nem. Része legyen-e?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1002,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1075",
+    "feladat": "Olvasó újraírása: fejezetkalauz (F268.1, S52; 2026-12-06)",
+    "kerdes": "A DT464 (2026-10-22, a régi olvasón) kivette a fejezetkalauzt, az F268 brief 6. lépése a méretét mérné. Legyen-e fejezetkalauz az új olvasóban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1003,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1076",
+    "feladat": "Olvasó újraírása: előgenerálás (F268.1, S16; 2026-12-06)",
+    "kerdes": "A DT974 sora szerint „A statikus előgenerálás megmarad”, a DT1007 nyitva hagyja, hogy a lap előre vagy az első kérésre készül. Melyik érvényes?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1004,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1077",
+    "feladat": "Olvasó újraírása: süti és paraméteres cím (F268.1, S62; 2026-12-06)",
+    "kerdes": "A DT458 (2026-10-22, a régi olvasón) a rétegállapotot sütiben és `?reteg=` paraméterben tartja, a DT1007 sütitől független nyilvános lapot és paraméter nélküli címet ír elő. Melyik érvényes az új olvasóban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1005,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
