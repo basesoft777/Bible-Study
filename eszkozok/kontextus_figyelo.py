@@ -13,7 +13,7 @@ minden további 50 ezer; minden sessionben, az integrátorban is (a szerkesztő,
 
 A cserehatár környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 300000). Hibás vagy nem
 pozitív érték esetén az alap marad. A változót a hookot futtató folyamat környezete adja (pl. a gép felhasználói
-`~/.claude/settings.json` `env` mezője); az értéket sessionfajtánként a szerkesztő mondja meg (DT-F241ir).
+`~/.claude/settings.json` `env` mezője); az értéket sessionfajtánként a szerkesztő mondja meg (DT1066).
 
 A szkript soha nem állítja meg a munkát: hiba esetén csendben kilép 0-val. A nyers átiratot nem írja ki.
 Állapot: a küszöb, amelynél már szólt, sessionönként a rendszer ideiglenes mappájában.

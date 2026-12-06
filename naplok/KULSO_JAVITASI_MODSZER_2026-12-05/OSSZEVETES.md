@@ -47,3 +47,48 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 - **Az előd négy pontja:** (1) a lépések a tervtáblába — mind a három igen (a Z16-ot is fel kell venni; az Argon: mércével és bemeneti fájllal; a két nyitott javaslat „döntésre vár” tételként, nem elfogadottként). (2) Döntések a repóban, a repón kívüli fájl, az scp és az md5 megszűnik — mind a három igen; a döntés szövege egy helyen (Astra); az Argon szerint ne a gazda ágára commitoljon az integrátor, mert ütközik a gazda pushával. (3) Egy generátor-író — igen; a Codex gépi zárat kér, az Astra szerint a készenléti utód is foglal egy helyet a kettőből. (4) A PR első sora igen, gépi kapuval; **a napi irány-lap-sor mind a háromnál nem**: az irány-lap már túlterhelt (egy bekezdése kb. 5 000 bájt, nyolc kivétellel); az állapot a tervtáblából előállított nézet legyen.
 - **Kiegészítések:** a gazda kérdése a repóban, azonosítóval és „blokkolt” állapottal, hogy egy elveszett értesítés ne tüntesse el (Astra; az Argonnál nyitott-kérdés-tábla); a megállási pont mércéje előre (Astra: a 20. óránál minden kiírt mondatnak van nyoma, és legalább egy súlyos hibafajta minden előfordulása javult a három lapon, új súlyos hiba nélkül; ez folytatási küszöb, nem kiadási engedély); egy valódi átadás próbája: a következő gazda chat és külső jegyzet nélkül, a repóból azonosítja a lépését (Astra); az irány-lap karcsúsítása (Codex, Argon); egyetlen, felülíródó átadó a számozott lánc helyett (Argon).
 - **Ár (csak a koordináció, a generátorjavítás nélkül):** Astra 2,75–5,5, Codex 8–12,5, Argon kb. 3,5 session-óra (a saját 1–3. lépése). Az Astra: az első átadási próba után ebben a menetben ne épüljön több koordinációs eszköz.
+
+## A javaslatsorok állapota (F255; DT-F241jt, visszamenőleg)
+*Minden pont egy sor, állapottal: tervsor (`241 Z…`), döntés, vagy elvetve indokkal. A puszta megállapítás (pl. a „Kiadható lap” becslései, az „Óvatosan kezelendő” megjegyzések) nem javaslat, nincs sora.*
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot |
+| --- | --- | --- |
+| 1 | (egyetértés 1.) A gyökér: a kész lap mondatáról nem olvasható vissza a forrása; ezt kell megszüntetni | 241 Z17 |
+| 2 | (egyetértés 2.) A generátor jegyezze fel minden kiírt mondat forrását; ebből teljes mondatfajta-leltár a három lapról | 241 Z17, 241 Z18 |
+| 3 | (egyetértés 3.) Hibafajtánkénti javítás, gépi kapuval a kész lapon, a Tartalomjegyzékre, Jelmagyarázatra, Kolofonra is | 241 Z20 |
+| 4 | (egyetértés 4.) „Minden”, „csak” állítás csak a szám igazolásával | DT1064 |
+| 5 | (egyetértés 5.) A Z16 bemegy, nem kiadható lapként; a (2) csomag a leltárral indul | 241 Z16, 241 Z20a |
+| 6 | (egyetértés 6.) Kész eszköz nem váltja ki; a helyfüggő hibát a helyén olvasó független olvasó fogja meg | 241 Z19 |
+| 7 | (eltérés) A jóváhagyás változásig érvényes, a végén teljes lapolvasás | 241 Z20c, 241 Z23 |
+| 8 | (eltérés) A forrásnyom a végső kimenethez kötve, próbával igazolva | 241 Z17 |
+| 9 | (eltérés) Gyors ellenőrzés a kész lapon a hosszú kör előtt; A és B egy körben | 241 Z17, DT1064 |
+| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | ÜRES1 |
+| 11 | (eltérés) Ár: 15–30 session-óra, 4–5 kör | DT1053 |
+| 12 | (hiányzó elem, Sol) Érvényességi szabály a jóváhagyásra | 241 Z20c |
+| 13 | (hiányzó elem, Gemini) Súlyossági szűrő: mi akadályozza a kiadást, mi mehet később | 241 Z19 |
+| 14 | (hiányzó elem, Gemini) Szabály a túlterhelt sablon kettébontására | 241 Z20b |
+| 15 | (összevont javaslat) Az ANTROP-001-nél csak az új mondatfajták olvasandók | DT1053 |
+| 16 | (2. kérdés) Most nincs generátorváltás; a DT1053 végigviendő | DT1053 |
+| 17 | (2. kérdés, Sol) Az ismétlődően hibás, számokat felmondó mondatfajta táblára vagy ténycímkére cserélhető | 241 Z22 |
+| 18 | (2. kérdés, Gemini) Megállási pont 20 session-óránál vagy a második lapnál, mérés | 241 Z21 |
+| 19 | (3. kérdés) A forrásnyom a sablonhívásnál, a végső pozíció a lapíróban, mellékfájlba; a lap bájtra azonos | 241 Z17 |
+| 20 | (3. kérdés) Gyors, a három lapot egy folyamatban generáló kapu (kb. 1,5–2 perc); a teljes tesztsor csak a végén | 241 Z17, DT1064 |
+| 21 | (3. kérdés) A leltár a három lap egyesített nyomából; a várt, de meg nem jelenő mondatok külön listán | 241 Z18 |
+| 22 | (3. kérdés) A jóváhagyás a szöveghez, a környezethez és az állítást igazoló adathoz kötve | 241 Z20c |
+| 23 | (3. kérdés) Minden kapuhoz ismerten rossz és helyes példa | ÜRES2 |
+| 24 | (3. kérdés) Táblára cserélés szelektíven; az indoklás és az értelmezés nem válik kóddá | 241 Z22, DT1065 |
+| 25 | (3. kérdés) Megállási pont előre rögzített mércével; bukásnál a megjelenítő réteg egyszerűsítése helyben, nem új generátor | 241 Z21, DT1065 |
+| 26 | (4. kérdés) A módszer lépései a tervlépés-táblába, a Z16-tal együtt; a két nyitott javaslat döntésre váró tételként | DT1063 |
+| 27 | (4. kérdés) A gazdáknak szóló döntések a repóban; a repón kívüli fájl, az scp és az md5 megszűnik; az integrátor nem a gazda ágára commitol | 241 Z24 |
+| 28 | (4. kérdés) Egyszerre egy generátor-író | DT1063 |
+| 29 | (4. kérdés, Codex) Gépi zár a generátor-íróra | elvetve: a szerkesztő a közös magot választotta (DT1063 (a)); a gépi zár a (b) csomag része volt |
+| 30 | (4. kérdés) A PR első sora (Mérce · Állapot · Következő · Akadály) marad | DT1063 |
+| 31 | (4. kérdés) Napi állapotsor az irány-lapra | elvetve: mindhárom modell ellenezte, a DT1063 kizárja |
+| 32 | (4. kérdés) A gazda kérdése a repóban, azonosítóval és várakozó állapottal | 241 Z24 |
+| 33 | (4. kérdés, Astra) A megállási pont mércéje előre rögzítve; folytatási küszöb, nem kiadási engedély | 241 Z21 |
+| 34 | (4. kérdés, Astra) Egy valódi átadás próbája: a következő gazda a repóból azonosítja a lépését | ÜRES3 |
+| 35 | (4. kérdés, Codex, Argon) Az irány-lap karcsúsítása | elvetve: a szerkesztő a közös magot választotta (DT1063 (a)); a karcsúsítás a (b) csomag része volt |
+| 36 | (4. kérdés, Argon) Egyetlen, felülíródó átadó a számozott lánc helyett | ÜRES4 |
+| 37 | (4. kérdés) Az állapot a tervtáblából előállított nézet | ÜRES5 |
+<!-- /JAVASLAT-MUTATO -->

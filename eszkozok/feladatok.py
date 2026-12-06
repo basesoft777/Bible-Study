@@ -19,7 +19,8 @@ Parancsok:
                     a tervek jelolt `TERVELEM-MUTATO` tablainak minden sora feladatra, kodra,
                     dontesre vagy elavult/feltetelesen/lezarva jelolesre mutat (F82, E18);
                     a `naplok/` jelolt `JAVASLAT-MUTATO` tablainak minden sora allapotot visel,
-                    es minden `naplok/FABLE_VALASZ_*.md`-ben kotelezo ilyen tabla (F255, lent)
+                    es minden `naplok/FABLE_VALASZ_*.md`-ben es `naplok/**/OSSZEVETES*.md`-ben kotelezo
+                    ilyen tabla (F255, DT-F241jt; lent)
     fuggesek        levezetett/kezi fuggesek, utkozesek, regi fejlecek; OLVAS_HIANY
                     sor (es 1-es kilepesi kod), ha motivumot iro feladat `olvas`-aban
                     hianyzik a tanulmany vagy a naplo (F32, K3.2); MUNKA_HIANY sor (es 1-es
@@ -44,7 +45,8 @@ Parancsok:
 Kilepesi kod: 0 = rendben, 1 = szabalysertes, 2 = hiba.
 
 Javaslattabla (F255; a forma egyetlen leirasa itt all):
-    Tanacsadoi valasz (`naplok/FABLE_VALASZ_*.md`), felmeres vagy jelentes javaslatai ne
+    Tanacsadoi valasz (`naplok/FABLE_VALASZ_*.md`), kulso velemenyek osszevetese
+    (`naplok/**/OSSZEVETES*.md`), felmeres vagy jelentes javaslatai ne
     eshessenek ki a feladatcsatornabol. A javaslatok jelolt tablaba kerulnek:
 
         <!-- JAVASLAT-MUTATO -->
@@ -56,14 +58,17 @@ Javaslattabla (F255; a forma egyetlen leirasa itt all):
 
     Az ellenorzott oszlop alapbol az `állapot` (mas: `<!-- JAVASLAT-MUTATO oszlop=nev -->`).
     Ervenyes allapot (egy cellaban tobb is allhat): letezo feladat (`#nn`; a `PR #nn` nem) vagy
-    kod; dontes (`DTnnn`, a `dontesek/uj/` `DT-F<nn>` helyorzoi is; a csupasz `Dnn` nem, mert ket
+    kod; tervsor (`<szal> <lepes>`, pl. `241 Z20a`: az `adat/terv_lepesek.tsv` letezo sora; a nem
+    letezo sorra mutato hivatkozas HIBA; DT-F241jt); dontes (`DTnnn`, a `dontesek/uj/` `DT-F<nn>` helyorzoi is; a csupasz `Dnn` nem, mert ket
     nevterben el); nyitott tetel (`Nnnn`, a `nyitott/uj/` `N-F<nn>` helyorzoi is); otlettar-sor
     (`OTnnn`, `adat/otlettar.tsv`); elavult / feltételes / lezárva jeloles (a „nem lezárva”
     nem); vagy `elvetve: <indok>` (kettospont, kotojel vagy gondolatjel utan legalabb harom betu;
     az indok nelkuli „elvetve” mas hivatkozas mellett is HIBA). A „részben” csak a maradek
     helyevel (feladat, DT, N, OT) ervenyes. A „rád vár” / „szerkesztőre vár” nem onallo allapot:
     DT- vagy N-azonosito mellett all, igy a `/dontes` latja. Egy sor egy kulonallo javaslat, nem
-    egy felsorolassor. A `naplok/` gyokerebeli Fable-valaszban a tabla kotelezo (hianya HIBA);
+    egy felsorolassor. A `naplok/` gyokerebeli Fable-valaszban es a `naplok/` barmely mappajaban
+    allo `OSSZEVETES*.md`-ben (kulso modellek velemenyenek osszevetese; DT-F241jt) a tabla kotelezo
+    (hianya HIBA);
     mas `naplok/` fajlban nem kotelezo, de ha van, ugyanigy merjuk.
 """
 
@@ -487,6 +492,10 @@ def terv_mutato_hibak(briefek, gyoker=REPO):
 JAVASLAT_KEZDET = re.compile(r'^<!--\s*JAVASLAT-MUTATO(?:\s+oszlop=(.*?))?\s*-->$')
 JAVASLAT_VEGE = re.compile(r'^<!--\s*/JAVASLAT-MUTATO\s*-->$')
 JAVASLAT_KOTELEZO = re.compile(r'^FABLE_VALASZ_.*\.md$')
+# DT-F241jt: a kulso velemenyek osszevetese a naplok/ barmely mappajaban
+JAVASLAT_KOTELEZO_BARHOL = re.compile(r'^OSSZEVETES.*\.md$')
+# DT-F241jt: tervsor-hivatkozas (szal + lepes, pl. `241 Z20a`), az adat/terv_lepesek.tsv-ben ellenorizve
+JAVASLAT_TERVSOR = re.compile(r'(?<![\w])#?(\d{2,4})\s+([A-Z]{1,3}\d+[a-z]?)(?![\w])')
 JAVASLAT_N = re.compile(r'(?<![\w-])(N\d+|N-F\d+[a-z]?)(?![\w-])')
 JAVASLAT_OT = re.compile(r'(?<![\w-])(OT\d+)(?![\w-])')
 JAVASLAT_RAD_VAR = re.compile(r'rád\s+vár|szerkesztőre\s+vár', re.IGNORECASE)
@@ -507,6 +516,21 @@ def _nyitott_azonositok(gyoker):
     return set(NYITOTT_TETEL.findall(DN.nyitott_szoveg(gyoker)))
 
 
+def _tervsor_azonositok(gyoker):
+    """DT-F241jt: az adat/terv_lepesek.tsv (szal, lepes) parjai."""
+    ut = os.path.join(gyoker, 'adat', 'terv_lepesek.tsv')
+    if not os.path.exists(ut):
+        return set()
+    parok = set()
+    for s in _sorok(ut):
+        if not s.strip() or s.startswith('#'):
+            continue
+        m = s.split('\t')
+        if len(m) >= 2 and m[0].strip() != 'szal':
+            parok.add((m[0].strip(), m[1].strip()))
+    return parok
+
+
 def _otlettar_azonositok(gyoker):
     ut = os.path.join(gyoker, 'adat', 'otlettar.tsv')
     if not os.path.exists(ut):
@@ -516,8 +540,15 @@ def _otlettar_azonositok(gyoker):
 
 def javaslat_allapot_hiba(cella, ki):
     """F255: a javaslatsor allapotcellaja; None, ha ervenyes, kulonben az ok.
-    `ki`: dict(szamok, kodok, dontesek, nyitott, otlet)."""
+    `ki`: dict(szamok, kodok, dontesek, nyitott, otlet, tervsor)."""
     c = cella.replace('\\_', '_').replace('\\#', '#')
+    # DT-F241jt: tervsor-hivatkozas; a nem letezo sorra mutato hivatkozas mindig hiba
+    tervsorok = JAVASLAT_TERVSOR.findall(c)
+    rossz = ['%s %s' % t for t in tervsorok if t not in ki.get('tervsor', set())]
+    if rossz:
+        return ('a tervsor-hivatkozás (%s) nem létező sorra mutat az `adat/terv_lepesek.tsv`-ben'
+                % ', '.join(rossz))
+    tervsor = bool(tervsorok)
     # a csupasz `Dnn` ket nevterben el (FELADATOK.md es a menetnaplok), ezert itt csak a DT szamit
     dontes = any(t in ki['dontesek'] for t in MUTATO_DT.findall(c) if t.startswith('DT'))
     nyitott = any(t in ki['nyitott'] for t in JAVASLAT_N.findall(c))
@@ -525,7 +556,7 @@ def javaslat_allapot_hiba(cella, ki):
     szam = any(int(n) in ki['szamok'] for n in JAVASLAT_FELADATSZAM.findall(c))
     kod = any(re.search(r'(?<![A-Za-z0-9_])' + re.escape(k) + r'(?![A-Za-z0-9_])', c) for k in ki['kodok'])
     otlet = any(t in ki['otlet'] for t in JAVASLAT_OT.findall(c))
-    hivatkozas = dontes or nyitott or szam or kod or otlet
+    hivatkozas = dontes or nyitott or szam or kod or otlet or tervsor
     if JAVASLAT_RAD_VAR.search(c):
         if dontes or nyitott:
             return None
@@ -542,7 +573,7 @@ def javaslat_allapot_hiba(cella, ki):
         return None
     if any(not JAVASLAT_TAGADAS.search(c[:m.start()][-6:]) for m in MUTATO_JELOLES.finditer(c)):
         return None
-    return ('nincs érvényes állapota (létező #nn/kód, DT, N, OT, elavult/feltételes/lezárva, '
+    return ('nincs érvényes állapota (létező #nn/kód, tervsor `<szál> <lépés>`, DT, N, OT, elavult/feltételes/lezárva, '
             'vagy `elvetve: <indok>`)')
 
 
@@ -560,7 +591,7 @@ def javaslat_mutato_hibak(briefek, gyoker=REPO):
             ut = os.path.join(gy, nev)
             rel = os.path.relpath(ut, gyoker).replace(os.sep, '/')
             sorok = _sorok(ut)
-            kotelezo = gy == mappa and JAVASLAT_KOTELEZO.match(nev)
+            kotelezo = (gy == mappa and JAVASLAT_KOTELEZO.match(nev)) or JAVASLAT_KOTELEZO_BARHOL.match(nev)
             if not kotelezo and not any(JAVASLAT_KEZDET.match(s.strip()) or JAVASLAT_VEGE.match(s.strip())
                                         for s in sorok):
                 continue
@@ -578,13 +609,14 @@ def javaslat_mutato_hibak(briefek, gyoker=REPO):
                               'kodok': {str(b.fej['kod']) for b in briefek if b.fej.get('kod')},
                               'dontesek': _dontes_azonositok(gyoker),
                               'nyitott': _nyitott_azonositok(gyoker),
-                              'otlet': _otlettar_azonositok(gyoker)}
+                              'otlet': _otlettar_azonositok(gyoker),
+                              'tervsor': _tervsor_azonositok(gyoker)}
                     ok = javaslat_allapot_hiba(szoveg, ki)
                     if ok:
                         hibak.append(('%s:%d' % (rel, szam), 'javaslat-mutató: a(z) „%s” sor: %s: %s'
                                       % (cellak[0], ok, szoveg[:80])))
             if kotelezo and not volt_tabla:
-                hibak.append((rel, 'javaslat-mutató: a tanácsadói válaszból hiányzik a jelölt '
+                hibak.append((rel, 'javaslat-mutató: a tanácsadói válaszból vagy összevetésből hiányzik a jelölt '
                                    'javaslattábla (`<!-- JAVASLAT-MUTATO -->`; forma: feladatok.py docstring)'))
     return hibak
 
