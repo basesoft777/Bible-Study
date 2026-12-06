@@ -9,7 +9,9 @@ kész szövegen futtatja a hibafajta-kapukat (`lapgen.hibafajta`). Cél: kb. 1,5
 nyomfájl oda-vissza próbája is megvan; a kapuk a nyommal mérnek.
 
 NEHÉZ FUTÁS (kb. 3 GB), a gép sorában futtatandó (CLAUDE.md Munkamód 7.; MUNKAMENET „Menet-ellenőrzés” 5.): a
-lapgenerálás kizárólagos futás, ezért `--kizarolagos` kell (a `--csak-kapu` nem generál, az könnyű, sor nélkül is megy):
+a szabály csak a lapgen-tesztsort teszi kizárólagossá, de ez a próba is `--kizarolagos`-szal fut, mert a tesztsor csúcsa
+(14,7 GB, CSAPDAK „Két gép”) mellett a három lap generálása a gépet swapba vinné (F266, technikai döntés); a
+`--csak-kapu` nem generál, az könnyű, sor nélkül is megy:
 
     python eszkozok/gepsor.py futtat --kizarolagos --leiras "gyors próba" -- \\
         .venv/bin/python eszkozok/lapgen_gyors_proba.py [kapcsolók]

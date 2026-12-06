@@ -1,0 +1,605 @@
+lista	kulcs	szakasz	megjegyzes
+a	e2.lelet.csak_osz	2	egyik lap sem hívta meg
+a	e2.lelet.csak_usz	2	egyik lap sem hívta meg
+a	e2.kov.fokent_usz	2	egyik lap sem hívta meg
+a	e2.kov.csak_osz	2	egyik lap sem hívta meg
+a	e2.kov.csak_usz	2	egyik lap sem hívta meg
+a	e2.kov.bizonytalan	2	egyik lap sem hívta meg
+a	e21.nincs_vers	2.1	egyik lap sem hívta meg
+a	e2.kulcsszo.nincs_alak	2	egyik lap sem hívta meg
+a	e2.kulcsszo.csak_alak	2	egyik lap sem hívta meg
+a	e2.alak	2	egyik lap sem hívta meg
+a	e2.jelentes.hivatkozas	2	egyik lap sem hívta meg
+a	e2.jelentes.idezet	2	egyik lap sem hívta meg
+a	e2.jelentes.formula	2	egyik lap sem hívta meg
+a	e2.strong.nincs_lanc	2	egyik lap sem hívta meg
+a	e2.ubs.glossza.var	2	egyik lap sem hívta meg
+a	e2.ubs.nincs_g_token	2	egyik lap sem hívta meg
+a	e2.ubs.nincs_hozzarendeles	2	egyik lap sem hívta meg
+a	e2.ubs.nincs_hozzarendeles.token	2	egyik lap sem hívta meg
+a	e2.ubs.tematikus	2	egyik lap sem hívta meg
+a	e2.ubs.hivatkozas	2	egyik lap sem hívta meg
+a	e2.ubs.idezet	2	egyik lap sem hívta meg
+a	e2.ubs.formula	2	egyik lap sem hívta meg
+a	e2.dbh.nincs_h_token	2	egyik lap sem hívta meg
+a	e2.dbh.nincs_a_tablaban	2	egyik lap sem hívta meg
+a	e2.dbh.nincs_hivatkozas	2	egyik lap sem hívta meg
+a	e2.dbh.nincs_hivatkozas.okkal	2	egyik lap sem hívta meg
+a	e2.dbh.egyik_sem.okkal	2	egyik lap sem hívta meg
+a	e2.dbh.egyik_sem.ok_nelkul	2	egyik lap sem hívta meg
+a	e2.dbh.ok.nincs_megfeleltetes	2	egyik lap sem hívta meg
+a	e2.dbh.ok.nem_egy_vers	2	egyik lap sem hívta meg
+a	e2.dbh.ok.nincs_hivatkozas	2	egyik lap sem hívta meg
+a	e2.jelentes.szocikk_egesze	2	egyik lap sem hívta meg
+a	e2.jelentes.szocikk_egesze.ures	2	egyik lap sem hívta meg
+a	e2.jelentes.szocikk_egesze.cella.ures	2	egyik lap sem hívta meg
+a	e2.jelentes.nincs_cimke	2	egyik lap sem hívta meg
+a	e2.igazolas.gorog	2	egyik lap sem hívta meg
+a	e2.igazolas.nincs	2	egyik lap sem hívta meg
+a	e2.igazolas.nem_alkalmazhato	2	egyik lap sem hívta meg
+a	e2.jegyzet.csak_jelentes	2	egyik lap sem hívta meg
+a	e2.jegyzet.mondatok	2	egyik lap sem hívta meg
+a	e2.jegyzet.tematikus	2	egyik lap sem hívta meg
+a	e2.jegyzet.hivatkozas	2	egyik lap sem hívta meg
+a	e2.jegyzet.idezet	2	egyik lap sem hívta meg
+a	e2.jegyzet.formula	2	egyik lap sem hívta meg
+a	e2.jegyzet.tematikus_sajat.gorog.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.tematikus_sajat.heber	2	egyik lap sem hívta meg
+a	e2.jegyzet.tematikus_sajat.heber.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.hivatkozas_sajat.gorog	2	egyik lap sem hívta meg
+a	e2.jegyzet.hivatkozas_sajat.gorog.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.hivatkozas_sajat.heber	2	egyik lap sem hívta meg
+a	e2.jegyzet.hivatkozas_sajat.heber.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.idezet_sajat.gorog	2	egyik lap sem hívta meg
+a	e2.jegyzet.idezet_sajat.gorog.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.idezet_sajat.heber	2	egyik lap sem hívta meg
+a	e2.jegyzet.idezet_sajat.heber.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.formula_sajat.gorog	2	egyik lap sem hívta meg
+a	e2.jegyzet.formula_sajat.gorog.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jegyzet.formula_sajat.heber	2	egyik lap sem hívta meg
+a	e2.jegyzet.formula_sajat.heber.kiejtes_nelkul	2	egyik lap sem hívta meg
+a	e2.jm.nincs_lekepezve	2	egyik lap sem hívta meg
+a	e2.jm.nem_azonosithato	2	egyik lap sem hívta meg
+a	e2.jm.thayer_pelda	2	egyik lap sem hívta meg
+a	e2.jm.thayer_nem_idezi	2	egyik lap sem hívta meg
+a	kz.forras	melleklet	egyik lap sem hívta meg
+a	e2.jel.szocikkel	2	egyik lap sem hívta meg
+a	e2.jel.szocikk_sorszam	2	egyik lap sem hívta meg
+a	d11.targy.szavak_nelkul	1	egyik lap sem hívta meg
+a	d12.szo.kiejtes_nelkul	1	egyik lap sem hívta meg
+a	d13.nyitva.nev	1	egyik lap sem hívta meg
+a	d14.nev.hivatkozas	1	egyik lap sem hívta meg
+a	d14.nev.idezet	1	egyik lap sem hívta meg
+a	d14.nev.formula	1	egyik lap sem hívta meg
+a	d14.egy.osz	1	egyik lap sem hívta meg
+a	d14.hely.magyarazat_nelkul	1	egyik lap sem hívta meg
+a	d15.nincs	1	egyik lap sem hívta meg
+a	s4.forditasra_var	4	egyik lap sem hívta meg
+a	s4.felulvizsgalat	4	egyik lap sem hívta meg
+a	s4.szonezet	4	egyik lap sem hívta meg
+a	s4.att.labjegyzet.hiany	4 Áttekintés	egyik lap sem hívta meg
+a	cim.szocikkek.nyelv.gorog.ures	4	egyik lap sem hívta meg
+a	cim.szocikkek.nyelv.heber.ures	4	egyik lap sem hívta meg
+a	s4.nyelv.gorog.ures	4	egyik lap sem hívta meg
+a	s4.nyelv.heber.ures	4	egyik lap sem hívta meg
+a	s4.nyelv.gorog.ures.megjegyzes	4	egyik lap sem hívta meg
+a	s4.nyelv.heber.ures.megjegyzes	4	egyik lap sem hívta meg
+a	s4.jelentes.nincs	4.1	egyik lap sem hívta meg
+a	s4.p3.cim.var	4.3	egyik lap sem hívta meg
+a	s4.p3.cim.felulvizsgalat	4.3	egyik lap sem hívta meg
+a	s4.p3.nincs	4.3	egyik lap sem hívta meg
+a	s4.p3.twot.nincs	4.3	egyik lap sem hívta meg
+a	s4.p4.sor.nincs	4.4	egyik lap sem hívta meg
+a	s4.p4.elemzetlen	4.4	egyik lap sem hívta meg
+a	s4.szo.nevelovel.kiejtes_nelkul	4	egyik lap sem hívta meg
+a	s4.p9.bevezeto.ures	4.9	egyik lap sem hívta meg
+a	s4.p9.kivetel	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.mind.heber	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.mind.gorog	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.vegyes.heber	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.vegyes.gorog	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.egyik_sem.heber	4.9	egyik lap sem hívta meg
+a	s4.p9.lelet.egyik_sem.gorog	4.9	egyik lap sem hívta meg
+a	s4.p9.kovetkeztetessel	4.9	egyik lap sem hívta meg
+a	s4.p9.kov.fele	4.9	egyik lap sem hívta meg
+a	s4.p9.kov.keves	4.9	egyik lap sem hívta meg
+a	s4.p9.sor.nincs.heber	4.9	egyik lap sem hívta meg
+a	s4.p9.sor.nincs.gorog	4.9	egyik lap sem hívta meg
+a	s4.szo.nevelovel.nagy.kiejtes_nelkul	4	egyik lap sem hívta meg
+a	s4.p7.zaro.mind	4.7	egyik lap sem hívta meg
+a	s4.p7.tabla_cim.gorog.csak_strong	4.7	egyik lap sem hívta meg
+a	s4.p7.tabla_cim.heber.csak_strong	4.7	egyik lap sem hívta meg
+a	s4.p13.lelet.nincs	4.13	egyik lap sem hívta meg
+a	s4.p13.kov.allando.egy	4.13	egyik lap sem hívta meg
+a	s4.p13.kov.valtozo.tobb	4.13	egyik lap sem hívta meg
+a	s4.p14.nincs_kulcsszo	4.14	egyik lap sem hívta meg
+a	s4.p14.rejtett.nincs	4.14	egyik lap sem hívta meg
+a	s4.p14.hamis.nincs	4.14	egyik lap sem hívta meg
+a	s4.p14.kov.megbizhato	4.14	egyik lap sem hívta meg
+a	s4.p14.kov	4.14	egyik lap sem hívta meg
+a	s4.p8.gorog.szulo	4.8	egyik lap sem hívta meg
+a	s4.p8.gorog.szulok	4.8	egyik lap sem hívta meg
+a	s4.p8.heber.sor.ures	4.8	egyik lap sem hívta meg
+a	s4.p8.heber.nincs_fej	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.megj.biz_romlott	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.megj.iras_romlott	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.megj.iras_biz_romlott	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.nincs_sor	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.nincs_kinyeres	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.nem_talalhato	4.8	egyik lap sem hívta meg
+a	s4.p8.rokon.nincs_adat	4.8	egyik lap sem hívta meg
+a	s4.p2.szocikk.tovabbi	4.2	egyik lap sem hívta meg
+a	s4.p2.olv.tagolatlan.felkover.ures	4.2	egyik lap sem hívta meg
+a	s4.p2.olv.tagolatlan.sima.ures	4.2	egyik lap sem hívta meg
+a	s4.p2.helyein.ures	4.2	egyik lap sem hívta meg
+a	s4.p2.helyein.pont_nelkul	4.2	egyik lap sem hívta meg
+a	s4.p2.pont.jel	4.2	egyik lap sem hívta meg
+a	s4.p2.pont.tagolatlan.ures	4.2	egyik lap sem hívta meg
+a	s4.p2.pont.csak_alakkent	4.2	egyik lap sem hívta meg
+a	s4.p2.app.fejcim.ures.arami	4.2	egyik lap sem hívta meg
+a	s4.p2.app.hiv.nincs	4.2	egyik lap sem hívta meg
+a	s4.p2.app.summary.tobb.ures	4.2	egyik lap sem hívta meg
+a	s4.p2.jel.abbr.jahve_cimszo	4.2	egyik lap sem hívta meg
+a	s4.p2.jel.karoli.vers	4.2	egyik lap sem hívta meg
+a	s4.p2.jel.felulvizsgalat	4.2	egyik lap sem hívta meg
+a	s4.p2.szocikk.4	4.2	egyik lap sem hívta meg
+a	s4.p2.szocikk.5	4.2	egyik lap sem hívta meg
+a	s4.p2.szocikk.6	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.sigla_kozel	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.tobbertelmu	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.ismeretlen_alak	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.nincs_elozmeny	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.orokles_hibas	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.forras_hiba	4.2	egyik lap sem hívta meg
+a	s4.p2.bizonytalan.atkulcsolt_bizonytalan	4.2	egyik lap sem hívta meg
+a	s4.p2.olv.fej_eleje.felkover	4.2	egyik lap sem hívta meg
+a	s4.p2.olv.fej_eleje.sima	4.2	egyik lap sem hívta meg
+a	s4.p2.olv.sor.forditasra_var	4.2	egyik lap sem hívta meg
+a	s4.p2.pont.fej_eleje	4.2	egyik lap sem hívta meg
+a	s4.p2.ubs.nincs	4.2	egyik lap sem hívta meg
+a	szamnev.3	keret	egyik lap sem hívta meg
+a	szamnev.4	keret	egyik lap sem hívta meg
+a	szamnev.5	keret	egyik lap sem hívta meg
+a	szamnev.6	keret	egyik lap sem hívta meg
+a	szamnev.7	keret	egyik lap sem hívta meg
+a	szamnev.8	keret	egyik lap sem hívta meg
+a	szamnev.9	keret	egyik lap sem hívta meg
+a	szamnev.10	keret	egyik lap sem hívta meg
+a	s5.hid.par.ures	5	egyik lap sem hívta meg
+a	s5.hid.nincs_par.mind	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog.tobbi	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog.sajat	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog.minusz	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog.egyeb	5	egyik lap sem hívta meg
+a	s5.hid.nincs_gorog.egyik_sem	5	egyik lap sem hívta meg
+a	s5.jelzo.reszleges	5	egyik lap sem hívta meg
+a	s5.jelzo.gyenge	5	egyik lap sem hívta meg
+a	s4.p6.rovid.ures	4.6	egyik lap sem hívta meg
+a	s4.p6.gorog	4.6	egyik lap sem hívta meg
+a	s4.p6.gorog.egy	4.6	egyik lap sem hívta meg
+a	s4.p6.gorog.csalad_nelkul	4.6	egyik lap sem hívta meg
+a	s4.p6.gorog.egy.csalad_nelkul	4.6	egyik lap sem hívta meg
+a	s4.p6.szo.nincs_par.ures	4.6	egyik lap sem hívta meg
+a	s4.p6.szo.ures	4.6	egyik lap sem hívta meg
+a	s4.p6.tars.ures	4.6	egyik lap sem hívta meg
+a	s6.olvasoi.nincs	6	egyik lap sem hívta meg
+a	s6.ures	6	egyik lap sem hívta meg
+a	s6.min.resz.fele	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.fok.eros	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.olvasoi.nincs	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.parok.nincs	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.osszegzes.beepitve	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.osszegzes.nyitva	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.dontes.beepitve	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.dontes.nyitva	6 Minősítés	egyik lap sem hívta meg
+a	s6.min.jeloltek.nincs	6 Minősítés	egyik lap sem hívta meg
+a	s6.miert.tsk.alacsony	6 Minősítés	egyik lap sem hívta meg
+a	s6.strong.glossza_nelkul	6 Minősítés	egyik lap sem hívta meg
+a	s7.olvasoi.ures	7	egyik lap sem hívta meg
+a	s7.lelet.alacsony	7	egyik lap sem hívta meg
+a	s7.lelet.mind_magas	7	egyik lap sem hívta meg
+a	s7.szerk.lanc	7	egyik lap sem hívta meg
+a	s7.szerk.tulnyomo	7	egyik lap sem hívta meg
+a	s7.szerk.tobbfele	7	egyik lap sem hívta meg
+a	s7.biz.szinte_mind	7	egyik lap sem hívta meg
+a	s7.biz.fele	7	egyik lap sem hívta meg
+a	s7.biz.keves	7	egyik lap sem hívta meg
+a	s7.ures	7	egyik lap sem hívta meg
+a	s7.alat.nincs_indoklas	7 Alátámasztás	egyik lap sem hívta meg
+a	s8.olvasoi.nincs	8	egyik lap sem hívta meg
+a	s8.olvasoi.nincs.nyitott	8	egyik lap sem hívta meg
+a	s8.lelet	8	egyik lap sem hívta meg
+a	s8.tipus.tobb	8	egyik lap sem hívta meg
+a	s8.nincs	8	egyik lap sem hívta meg
+a	s9.szo.nev.alak	9	egyik lap sem hívta meg
+a	s9.szo.nev.strong	9	egyik lap sem hívta meg
+a	s9.osz.bevezeto	9	egyik lap sem hívta meg
+a	s9.osz.szopar.kovet	9	egyik lap sem hívta meg
+a	s9.nev.vulgata	9	egyik lap sem hívta meg
+a	s9.nev.lxx	9	egyik lap sem hívta meg
+a	s9.nev.septuaginta	9	egyik lap sem hívta meg
+a	s9.nev.nagy.targum	9	egyik lap sem hívta meg
+a	s9.nev.nagy.vulgata	9	egyik lap sem hívta meg
+a	s9.nev.nagy.lxx	9	egyik lap sem hívta meg
+a	s9.nev.nagy.tv	9	egyik lap sem hívta meg
+a	s9.szo.kiejtes_nelkul	9	egyik lap sem hívta meg
+a	s9.hiany.nincs_kinyeres	9	egyik lap sem hívta meg
+a	s9.lxx.nincs	9	egyik lap sem hívta meg
+a	s9.lxx.mas	9	egyik lap sem hívta meg
+a	s9.lxx.nincs_szo	9	egyik lap sem hívta meg
+a	s9.lxx.hianyzo.egy	9	egyik lap sem hívta meg
+a	s9.lxx.hianyzo	9	egyik lap sem hívta meg
+a	s9.lxx.gyakori.szocsalad	9	egyik lap sem hívta meg
+a	s9.lxx.ritka	9	egyik lap sem hívta meg
+a	s9.utalas	9	egyik lap sem hívta meg
+a	s9.egy.szoval	9	egyik lap sem hívta meg
+a	s9.egy.szocsaladdal	9	egyik lap sem hívta meg
+a	s9.egy.szazalek	9	egyik lap sem hívta meg
+a	s9.egy.forras	9	egyik lap sem hívta meg
+a	s9.egy.nem_merheto	9	egyik lap sem hívta meg
+a	s9.egy.szokasos	9	egyik lap sem hívta meg
+a	s9.egy.ritka	9	egyik lap sem hívta meg
+a	s9.egy.gyakori	9	egyik lap sem hívta meg
+a	s9.betoldas.hely.teljes	9	egyik lap sem hívta meg
+a	s9.betoldas.cella.kiejtes_nelkul	9	egyik lap sem hívta meg
+a	s9.usz.bevezeto	9	egyik lap sem hívta meg
+a	s9.usz.bevezeto.szo_nelkul	9	egyik lap sem hívta meg
+a	s9.usz.valt	9	egyik lap sem hívta meg
+a	s9.usz.lxx.nincs	9	egyik lap sem hívta meg
+a	s9.usz.lxx.nincs.szopar	9	egyik lap sem hívta meg
+a	s9.usz.mit.egyezo.szopar	9	egyik lap sem hívta meg
+a	s9.usz.mit.csak_usz	9	egyik lap sem hívta meg
+a	s9.tanu.nincs	9	egyik lap sem hívta meg
+a	fej.motivum.megh	fej	egyik lap sem hívta meg
+a	fej.motivum.azon	fej	egyik lap sem hívta meg
+a	fej.motivum.cim	fej	egyik lap sem hívta meg
+a	irod.szakirodalom.url	12	egyik lap sem hívta meg
+a	kolofon.szerzoseg.generalt	Kolofon	egyik lap sem hívta meg
+a	kolofon.szerzoseg.kezi	Kolofon	egyik lap sem hívta meg
+a	kolofon.jovahagyas.friss	Kolofon	egyik lap sem hívta meg
+a	kolofon.hogyan.kiadatlan	Kolofon	egyik lap sem hívta meg
+a	kolofon.mezo.sablon_verzio	Kolofon	egyik lap sem hívta meg
+a	kolofon.mezo.generalva	Kolofon	egyik lap sem hívta meg
+a	kolofon.ertek.datum	Kolofon	egyik lap sem hívta meg
+a	kolofon.ures	Kolofon	egyik lap sem hívta meg
+a	kolofon.nincs_rogzitve	Kolofon	egyik lap sem hívta meg
+a	kolofon.datum.tartomany.hosszu	Kolofon	egyik lap sem hívta meg
+a	kolofon.lektor.datum_nelkul	Kolofon	egyik lap sem hívta meg
+a	k3.olvasoi.ures	3	egyik lap sem hívta meg
+a	k3.ures	3	egyik lap sem hívta meg
+a	k3.kov.tobb	3	egyik lap sem hívta meg
+a	k3.hatokor	3	egyik lap sem hívta meg
+a	k3.okok.nincs	3	egyik lap sem hívta meg
+a	k3.nyitott	3	egyik lap sem hívta meg
+a	k3.szo.kiejtes_nelkul	3	egyik lap sem hívta meg
+a	k3.szo.szotar_nelkul	3	egyik lap sem hívta meg
+a	k3.miert.szo_tsk	3	egyik lap sem hívta meg
+a	k3.miert.motivumkozi	3	egyik lap sem hívta meg
+a	k3.miert.kornyezet	3	egyik lap sem hívta meg
+a	k3.miert.szotar	3	egyik lap sem hívta meg
+a	k3.miert.tanulmany	3	egyik lap sem hívta meg
+a	k3.miert.rokon	3	egyik lap sem hívta meg
+a	k3.miert.rokon.csoport	3	egyik lap sem hívta meg
+a	k3.miert.szakasz	3	egyik lap sem hívta meg
+a	k3.miert.gepi	3	egyik lap sem hívta meg
+a	k3.miert.visszakereses	3	egyik lap sem hívta meg
+a	k3.indok.osszesito	3	egyik lap sem hívta meg
+a	e2.jm.ketes.illesztes	2	egyik lap sem hívta meg
+a	s4.p8.eredet.thayer.nincs_szocikk	4.8	egyik lap sem hívta meg
+a	s4.p8.eredet.lsj.nincs_szocikk	4.8	egyik lap sem hívta meg
+a	e2.dbh.ok.nincs_hivatkozas.azonos	2	egyik lap sem hívta meg
+a	k3.kozos_indok	3	egyik lap sem hívta meg
+a	s5.osszesites.fuggoben	5	egyik lap sem hívta meg
+a	s5.osszesites.szamozas	5	egyik lap sem hívta meg
+a	e2.ures_jel.ubs	2	egyik lap sem hívta meg
+a	e2.jegyzet.minden_szonal	2	egyik lap sem hívta meg
+a	s5.osszesites.esetek.csak	5	egyik lap sem hívta meg
+a	s9.osz.bevezeto.egy.egyverses	9	egyik lap sem hívta meg
+a	s9.osz.meres.resz	9	egyik lap sem hívta meg
+a	s9.osz.meres.sem	9	egyik lap sem hívta meg
+a	s9.usz.bevezeto.egy.elter	9	egyik lap sem hívta meg
+b	s9.osz.forditas.targum	9	nincs a lapon; hívó: megjelenites/md/hatastortenet:_egy_meres.<locals>.<genexpr>; hívás: 1
+b	s9.osz.forditas.vulgata	9	nincs a lapon; hívó: megjelenites/md/hatastortenet:_egy_meres.<locals>.<genexpr>; hívás: 1
+b	s9.osz.forditas.septuaginta	9	nincs a lapon; hívó: megjelenites/md/hatastortenet:_egy_meres.<locals>.<genexpr>; hívás: 1
+c	tartalom.hatokor	Tartalomjegyzék	paraméter: n; látott: tobb; hiányzik: 0,1
+c	cim.szamozott	keret	paraméter: sorszam; látott: 1,tobb; hiányzik: 0
+c	jm.t10	Jelmagyarázat	paraméter: hatas; látott: tobb; hiányzik: 0,1
+c	d1.bevezeto	1	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	d1.bevezeto	1	paraméter: bent; látott: tobb; hiányzik: 0,1
+c	cim.alpont	keret	paraméter: szakasz; látott: 1,tobb; hiányzik: 0
+c	cim.alpont	keret	paraméter: alpont; látott: 1,tobb; hiányzik: 0
+c	d11.targy	1	paraméter: szakasz; látott: 1; hiányzik: 0,tobb
+c	d11.targy	1	paraméter: forrasok; látott: tobb; hiányzik: 0,1
+c	d11.targy	1	paraméter: kiesett; látott: tobb; hiányzik: 0,1
+c	d11.targy	1	paraméter: maradt; látott: tobb; hiányzik: 0,1
+c	d11.elem.heber	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d11.elem.gorog	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d1.szam	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d1.szam.kiemelt	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d13.osszes.miert	1	paraméter: szakasz; látott: 1; hiányzik: 0,tobb
+c	d13.osszes.miert	1	paraméter: alpont; látott: tobb; hiányzik: 0,1
+c	d13.csoport.miert	1	paraméter: okok; látott: tobb; hiányzik: 0,1
+c	d13.egyen.miert	1	paraméter: okok; látott: tobb; hiányzik: 0,1
+c	d13.bent.miert	1	paraméter: helyek; látott: tobb; hiányzik: 0,1
+c	d13.ok.fej.csoport	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d13.melleklet.mind	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d13.ok.fej	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d13.ok.fej	1	paraméter: cs; látott: 1,tobb; hiányzik: 0
+c	d13.ok.fej	1	paraméter: e; látott: tobb; hiányzik: 0,1
+c	d13.ok.fej.egyen	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d14.blokk	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d14.bontas	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d14.resz.gen	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d14.resz.osz	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d14.bontas.egy	1	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d15.kifejtes	1	paraméter: e_szam; látott: tobb; hiányzik: 0,1
+c	d15.kifejtes	1	paraméter: m_szam; látott: tobb; hiányzik: 0,1
+c	e2.lelet.ket_szovetseg	2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	e2.lelet.ket_szovetseg	2	paraméter: konyvek; látott: tobb; hiányzik: 0,1
+c	e2.lelet.ket_szovetseg	2	paraméter: osz; látott: tobb; hiányzik: 0,1
+c	e2.lelet.ket_szovetseg	2	paraméter: usz; látott: tobb; hiányzik: 0,1
+c	e2.megb.vegyes	2	paraméter: magas; látott: tobb; hiányzik: 0,1
+c	e2.megb.vegyes	2	paraméter: tobbi; látott: tobb; hiányzik: 0,1
+c	e2.hatokor	2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	e2.hatokor	2	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	e2.hatokor	2	paraméter: alpont; látott: 1; hiányzik: 0,tobb
+c	k3.olv.hivatkozas	3	paraméter: szakasz; látott: 1; hiányzik: 0,tobb
+c	k3.olv.hivatkozas	3	paraméter: alpont; látott: tobb; hiányzik: 0,1
+c	k3.hatokor.elutasitott	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	szam	keret	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	k3.forras.honnan.kereses	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.forras.honnan.szerkesztoi	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.csoport.cim.vers	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.csoport.cim.vers	3	paraméter: v; látott: tobb; hiányzik: 0,1
+c	k3.miert.teljesseg.halo.csoport	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.csoport.cim	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.bevezeto	4	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.bevezeto	4	paraméter: pont; látott: tobb; hiányzik: 0,1
+c	s4.bevezeto.darab.heber	4	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.bevezeto.darab.gorog	4	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.hatokor	4	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.att.bevezeto	4 Áttekintés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.att.bevezeto	4 Áttekintés	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.att.bevezeto	4 Áttekintés	paraméter: elso; látott: 1; hiányzik: 0,tobb
+c	s4.att.bevezeto	4 Áttekintés	paraméter: utolso; látott: tobb; hiányzik: 0,1
+c	s4.att.tars	4 Áttekintés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.szam	4	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.att.tars.heberul	4 Áttekintés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.att.labjegyzet	4 Áttekintés	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.att.labjegyzet	4 Áttekintés	paraméter: pont; látott: tobb; hiányzik: 0,1
+c	s4.att.labjegyzet	4 Áttekintés	paraméter: hat; látott: tobb; hiányzik: 0,1
+c	s4.nyelv.gorog	4	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.nyelv.gorog	4	paraméter: elso; látott: 1; hiányzik: 0,tobb
+c	s4.nyelv.gorog	4	paraméter: utolso; látott: tobb; hiányzik: 0,1
+c	s4.p7.tabla_cim.gorog	4.7	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p9.mutato	4.9	paraméter: szam; látott: tobb; hiányzik: 0,1
+c	s4.p9.sor.gorog	4.9	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p9.egy	4.9	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p9.tobb	4.9	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.nyelv.heber	4	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.nyelv.heber	4	paraméter: elso; látott: 1; hiányzik: 0,tobb
+c	s4.nyelv.heber	4	paraméter: utolso; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.konyv	4.2	paraméter: fej; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.konyv	4.2	paraméter: vers; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.konyv	4.2	paraméter: efej; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.konyv	4.2	paraméter: evers; látott: tobb; hiányzik: 0,1
+c	s4.p6.tars	4.6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p6.tars	4.6	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s4.p6.tars.elem	4.6	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p7.tabla_cim.heber	4.7	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p9.sor.heber	4.9	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p9.nincs	4.9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p12.bevezeto	4.12	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p12.hatokor	4.12	paraméter: minimum; látott: tobb; hiányzik: 0,1
+c	s4.p12.hatokor	4.12	paraméter: szazalek; látott: 1; hiányzik: 0,tobb
+c	s4.p12.hatokor	4.12	paraméter: jelolt; látott: tobb; hiányzik: 0,1
+c	s4.p12.hatokor	4.12	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p12.tema	4.12	paraméter: mv; látott: tobb; hiányzik: 0,1
+c	s4.p12.tema	4.12	paraméter: tv; látott: tobb; hiányzik: 0,1
+c	s4.p12.tema	4.12	paraméter: szazalek; látott: tobb; hiányzik: 0,1
+c	s5.hid.n	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.par	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.egyezo	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.eltero	5	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s5.lxx	5	paraméter: fej; látott: 1,tobb; hiányzik: 0
+c	s5.lxx	5	paraméter: vers; látott: 1,tobb; hiányzik: 0
+c	s5.lxx.elter	5	paraméter: fej; látott: tobb; hiányzik: 0,1
+c	s5.lxx.elter	5	paraméter: vers; látott: 1,tobb; hiányzik: 0
+c	s5.magyarazat	5	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s5.osszesites.eset.egyezo	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.osszesites.eset.eltero	5	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s6.olvasoi	6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.olvasoi	6	paraméter: talalt; látott: tobb; hiányzik: 0,1
+c	s6.olvasoi	6	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	s6.olvasoi	6	paraméter: szazalek; látott: tobb; hiányzik: 0,1
+c	s6.hatokor	6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.hatokor	6	paraméter: kuszob; látott: tobb; hiányzik: 0,1
+c	s6.hatokor	6	paraméter: talalt; látott: tobb; hiányzik: 0,1
+c	s6.hatokor	6	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	s6.hatokor.tobb_vers	6	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s6.hatokor.kihagyott	6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.hatokor.kihagyott	6	paraméter: db; látott: tobb; hiányzik: 0,1
+c	s6.utalas.tsk	6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol	6 Minősítés	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol	6 Minősítés	paraméter: parok; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol	6 Minősítés	paraméter: erintett; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.min.resz	6 Minősítés	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s6.min.bevezeto	6 Minősítés	paraméter: kuszob; látott: tobb; hiányzik: 0,1
+c	s6.min.parok	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.min.osszegzes	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.min.osszegzes.elutasitva	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s7.olvasoi.ures.kereszthiv	7	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s8.lelet.nyitott	8	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s8.lelet.nyitott	8	paraméter: m; látott: 1,tobb; hiányzik: 0
+c	s8.lelet.nyitott	8	paraméter: nyitott; látott: 1,tobb; hiányzik: 0
+c	s8.motivum_db	8	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s8.nyitott	8	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s8.nyitott.elem	8	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s9.osz.bevezeto.egy	9	paraméter: d; látott: 1; hiányzik: 0,tobb
+c	s9.osz.bevezeto.egy	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egy	9	paraméter: elso; látott: 1; hiányzik: 0,tobb
+c	s9.osz.bevezeto.egy	9	paraméter: utolso; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egy	9	paraméter: e; látott: tobb; hiányzik: 0,1
+c	s9.cella.teljes	9	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s9.cella.teljes	9	paraméter: nn; látott: 1,tobb; hiányzik: 0
+c	s9.lxx.szokasos	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.lxx.szokasos	9	paraméter: x; látott: tobb; hiányzik: 0,1
+c	s9.lxx.szokasos	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.osz.lab	9	paraméter: sz; látott: tobb; hiányzik: 0,1
+c	s9.osz.lab	9	paraméter: r; látott: tobb; hiányzik: 0,1
+c	s9.szakasz_link	9	paraméter: sz; látott: tobb; hiányzik: 0,1
+c	s9.usz.vulg	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.usz.vulg	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.egyezo	9	paraméter: db; látott: tobb; hiányzik: 0,1
+c	s9.tanu.db	9	paraméter: h; látott: tobb; hiányzik: 0,1
+c	s9.tanu.db	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	res.szakirodalom	10	paraméter: ev; látott: tobb; hiányzik: 0,1
+c	res.szakirodalom	10	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	irod.szakirodalom.doi	12	paraméter: ev; látott: tobb; hiányzik: 0,1
+c	kolofon.forras.sajat	Kolofon,	paraméter: n; látott: tobb; hiányzik: 0,1
+c	kz.bevezeto	melleklet	paraméter: bent; látott: tobb; hiányzik: 0,1
+c	kz.bevezeto	melleklet	paraméter: kizart; látott: tobb; hiányzik: 0,1
+c	kz.osszeadas	melleklet	paraméter: csoport; látott: tobb; hiányzik: 0,1
+c	kz.osszeadas	melleklet	paraméter: egyen; látott: tobb; hiányzik: 0,1
+c	kz.osszeadas	melleklet	paraméter: kizart; látott: tobb; hiányzik: 0,1
+c	kz.ok_cim	melleklet	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	kz.lista_cim	melleklet	paraméter: n; látott: tobb; hiányzik: 0,1
+c	kz.konyv_sor	melleklet	paraméter: db; látott: 1,tobb; hiányzik: 0
+c	kz.forrassorok.bevezeto	melleklet	paraméter: szakasz; látott: 1; hiányzik: 0,tobb
+c	kz.forrassorok.bevezeto	melleklet	paraméter: alpont; látott: tobb; hiányzik: 0,1
+c	kz.forrassorok.kereses	melleklet	paraméter: n; látott: tobb; hiányzik: 0,1
+c	d11.elem.szopar	1	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	d14.resz.usz	1	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	e2.kov.sulypont	2	paraméter: db; látott: tobb; hiányzik: 0,1
+c	k3.kov.atlag	3	paraméter: x; látott: tobb; hiányzik: 0,1
+c	k3.okok.tobbi	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.okok.tobbi	3	paraméter: v; látott: tobb; hiányzik: 0,1
+c	k3.okok.tobbi.elem	3	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	k3.forras.honnan.tsk	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.kh_masutt	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.forras.elem	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.miert.teljesseg.csoport	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.hely.tartomany	3	paraméter: veg; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.summary.tobb	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.fejezet	4.2	paraméter: fej; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.fejezet	4.2	paraméter: vers; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.fejezet	4.2	paraméter: efej; látott: tobb; hiányzik: 0,1
+c	s4.p2.jel.karoli.fejezet	4.2	paraméter: evers; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.hiv	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.tartomany	4.2	paraméter: veg; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.ures	4.2	paraméter: szam; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.ures	4.2	paraméter: i; látott: 1; hiányzik: 0,tobb
+c	s4.p2.app.fejcim.ures	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.summary.tobb.tovabb	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.arami.eleje	4.2	paraméter: szam; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.arami.vege	4.2	paraméter: i; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.arami.vege	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.eleje	4.2	paraméter: szam; látott: tobb; hiányzik: 0,1
+c	s4.p2.app.fejcim.vege	4.2	paraméter: i; látott: 1,tobb; hiányzik: 0
+c	s4.p2.app.fejcim.vege	4.2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p2.olv.sor.csak_alak	4.2	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p6.szo.nincs_par	4.6	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p6.resz.fuggoben	4.6	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p6.resz.mas	4.6	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p6.szo	4.6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p6.resz.egyezo	4.6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p6.resz.szocsalad	4.6	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p6.resz.szamozas	4.6	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s4.p8.heber.teljes_fej	4.8	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.p8.heber.teljes_fej	4.8	paraméter: pont; látott: tobb; hiányzik: 0,1
+c	s4.p12.bevezeto.tagabb	4.12	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p13.lelet	4.13	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p13.lelet	4.13	paraméter: m; látott: tobb; hiányzik: 0,1
+c	s4.p13.lelet	4.13	paraméter: minimum; látott: tobb; hiányzik: 0,1
+c	s4.p13.resz	4.13	paraméter: db; látott: tobb; hiányzik: 0,1
+c	s4.p13.resz	4.13	paraméter: k; látott: tobb; hiányzik: 0,1
+c	s4.p13.tobbi	4.13	paraméter: k; látott: tobb; hiányzik: 0,1
+c	s4.p13.tobbi	4.13	paraméter: minimum; látott: tobb; hiányzik: 0,1
+c	s4.p13.sor	4.13	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p14.modszer	4.14	paraméter: minimum; látott: tobb; hiányzik: 0,1
+c	s4.p14.modszer	4.14	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	s4.p14.modszer	4.14	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p14.modszer	4.14	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s4.p14.modszer	4.14	paraméter: pont; látott: tobb; hiányzik: 0,1
+c	s4.p14.mogott	4.14	paraméter: db; látott: 1,tobb; hiányzik: 0
+c	s4.p14.kov.rejtettel	4.14	paraméter: talalat; látott: tobb; hiányzik: 0,1
+c	s4.p14.kov.rejtettel	4.14	paraméter: szazalek; látott: tobb; hiányzik: 0,1
+c	s4.p14.kov.rejtettel	4.14	paraméter: rejtett; látott: 1,tobb; hiányzik: 0
+c	s4.p14.rejtett.cim	4.14	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s4.p14.hamis.cim	4.14	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p14.lista_cim	4.14	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p14.konyv_sor	4.14	paraméter: db; látott: 1,tobb; hiányzik: 0
+c	s5.hid.szocsalad	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.nincs_par.tobbi	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.fuggoben	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.hid.szamozas	5	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s5.osszesites.eset.szocsalad	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.osszesites.eset.nincs_par	5	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s5.osszesites.fuggoben_szamozas	5	paraméter: f; látott: tobb; hiányzik: 0,1
+c	s5.osszesites.fuggoben_szamozas	5	paraméter: s; látott: 1; hiányzik: 0,tobb
+c	s6.min.lelet.bol2	6 Minősítés	paraméter: osszes; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol2	6 Minősítés	paraméter: parok; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol2	6 Minősítés	paraméter: erintett; látott: tobb; hiányzik: 0,1
+c	s6.min.lelet.bol2	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.min.par.tsk	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s6.miert.tartomany	6 Minősítés	paraméter: tol; látott: 1,tobb; hiányzik: 0
+c	s6.miert.tartomany	6 Minősítés	paraméter: ig; látott: tobb; hiányzik: 0,1
+c	s7.lelet	7	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s7.lelet	7	paraméter: cs; látott: tobb; hiányzik: 0,1
+c	s7.lelet	7	paraméter: magas; látott: tobb; hiányzik: 0,1
+c	s7.lelet	7	paraméter: kozepes; látott: tobb; hiányzik: 0,1
+c	s7.tipus_db	7	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	s7.hatokor	7	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s7.hatokor	7	paraméter: cs; látott: tobb; hiányzik: 0,1
+c	s7.hatokor	7	paraméter: szakasz; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: d; látott: 1; hiányzik: 0,tobb
+c	s9.osz.bevezeto.egyverses	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: elso; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: utolso; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: e; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: m; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: t; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: v; látott: tobb; hiányzik: 0,1
+c	s9.osz.bevezeto.egyverses	9	paraméter: l; látott: tobb; hiányzik: 0,1
+c	s9.lxx.szokasos.szocsalad	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.lxx.szokasos.szocsalad	9	paraméter: x; látott: tobb; hiányzik: 0,1
+c	s9.lxx.szokasos.szocsalad	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.cella.resz	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.cella.resz	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.lxx.gyakori	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.lxx.gyakori	9	paraméter: x; látott: tobb; hiányzik: 0,1
+c	s9.lxx.gyakori	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.osz.rokon	9	paraméter: sz; látott: tobb; hiányzik: 0,1
+c	s9.osz.rokon	9	paraméter: p; látott: tobb; hiányzik: 0,1
+c	s9.usz.bevezeto.tematikus	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.usz.bevezeto.tematikus	9	paraméter: e; látott: 1; hiányzik: 0,tobb
+c	s9.usz.mit.reszben	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben	9	paraméter: db; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben	9	paraméter: on; látott: tobb; hiányzik: 0,1
+c	s9.tanu.mu.hely	9	paraméter: fejezet; látott: tobb; hiányzik: 0,1
+c	s9.tanu.mu.hely	9	paraméter: resz; látott: tobb; hiányzik: 0,1
+c	kolofon.hogyan	Kolofon	paraméter: kiadas; látott: 1,tobb; hiányzik: 0
+c	kolofon.statusz	Kolofon	paraméter: kiadas; látott: 1,tobb; hiányzik: 0
+c	kolofon.ertek.szam	Kolofon	paraméter: n; látott: 1,tobb; hiányzik: 0
+c	kolofon.lektor	Kolofon	paraméter: db; látott: tobb; hiányzik: 0,1
+c	e2.megb.mind	2	paraméter: magas; látott: tobb; hiányzik: 0,1
+c	e2.jm.tartomany	2	paraméter: veg; látott: tobb; hiányzik: 0,1
+c	e2.jm.szerkesztoi.thayer	2	paraméter: n; látott: tobb; hiányzik: 0,1
+c	k3.forras.honnan.karoli	3	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s4.p6.resz.minusz	4.6	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s5.hid.minusz	5	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s5.osszesites.eset.minusz	5	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s6.miert.talalat	6 Minősítés	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s7.alat.indoklas_nelkul	7 Alátámasztás	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s9.osz.bevezeto.szopar	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.szam	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.usz.bevezeto.szopar	9	paraméter: n; látott: 1; hiányzik: 0,tobb
+c	s9.usz.bevezeto.szopar	9	paraméter: e; látott: 0; hiányzik: 1,tobb
+c	s9.usz.mit.reszben.szopar	9	paraméter: n; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben.szopar	9	paraméter: nn; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben.szopar	9	paraméter: db; látott: tobb; hiányzik: 0,1
+c	s9.usz.mit.reszben.szopar	9	paraméter: on; látott: tobb; hiányzik: 0,1
