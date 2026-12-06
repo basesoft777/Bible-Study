@@ -1,3 +1,4 @@
+# scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:564df4fe | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:35:10+01:00
 lista	kulcs	szakasz	megjegyzes
 a	e2.lelet.csak_osz	2	egyik lap sem hívta meg
 a	e2.lelet.csak_usz	2	egyik lap sem hívta meg
@@ -756,3 +757,63 @@ c	s9.usz.mit.reszben.szopar	9	paraméter: nn; látott: tobb; hiányzik: 0,1
 c	s9.usz.mit.reszben.szopar	9	paraméter: db; látott: tobb; hiányzik: 0,1
 c	s9.usz.mit.reszben.szopar	9	paraméter: on; látott: tobb; hiányzik: 0,1
 c	s9.tanu.bevezeto	9	paraméter: hagyomanyok; látott: tobb; hiányzik: 0,1
+d	cim.kolofon	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 12-ből; hívó: megjelenites/md/eleje:megjelenit_fej
+d	cim.dontesi_ut	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 45-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.szamozott	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 34 az összes 498-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.elofordulasok	2	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 63-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.lxx	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 57-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.kereszthivatkozasok	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 2 az összes 46-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.ertelmezes	1	a kulcs máshol a lapon áll; lapra nem került hívás: 9 az összes 24-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.modszertan	1	a kulcs máshol a lapon áll; lapra nem került hívás: 8 az összes 20-ből; hívó: megjelenites/md/keret:_szamozott_cim
+d	cim.alpont	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 72-ből; hívó: megjelenites/md/kizart:olvasoi
+d	kz.forrassorok.cim	melleklet	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 6-ből; hívó: megjelenites/md/dontesi_ut:_forrasok
+d	cim.dontesi_ut.kiesett	1	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 6-ből; hívó: megjelenites/md/kizart:olvasoi
+d	kz.ok_cim	melleklet	a kulcs máshol a lapon áll; lapra nem került hívás: 53 az összes 106-ből; hívó: megjelenites/md/dontesi_ut:_melleklet_horgony
+d	d14.resz.gen	1	a kulcs máshol a lapon áll; lapra nem került hívás: 1 az összes 9-ből; hívó: megjelenites/md/dontesi_ut:_bontas
+d	d14.resz.osz	1	a kulcs máshol a lapon áll; lapra nem került hívás: 2 az összes 10-ből; hívó: megjelenites/md/dontesi_ut:_bontas
+d	d14.resz.usz	1	a kulcs máshol a lapon áll; lapra nem került hívás: 2 az összes 3-ből; hívó: megjelenites/md/dontesi_ut:_bontas
+d	e2.igazolas.heber	2	a kulcs máshol a lapon áll; lapra nem került hívás: 64 az összes 94-ből; hívó: megjelenites/md/elofordulas:_igazolas
+d	e2.jm.ketes.tanu	2	a kulcs máshol a lapon áll; lapra nem került hívás: 20 az összes 21-ből; hívó: megjelenites/md/elofordulas:_ketes_mondat
+d	e2.jegyzet.ketes	2	a kulcs máshol a lapon áll; lapra nem került hívás: 20 az összes 21-ből; hívó: megjelenites/md/elofordulas:_jegyzet
+d	e2.jm.bdb_pelda	2	a kulcs máshol a lapon áll; lapra nem került hívás: 26 az összes 35-ből; hívó: megjelenites/md/elofordulas:_jelentes_mondat
+d	e2.jegyzet	2	a kulcs máshol a lapon áll; lapra nem került hívás: 44 az összes 62-ből; hívó: megjelenites/md/elofordulas:_jegyzet
+d	e2.jm.tobb_token	2	a kulcs máshol a lapon áll; lapra nem került hívás: 2 az összes 5-ből; hívó: megjelenites/md/elofordulas:_hanyszor
+d	e2.igazolas.ujszovetsegi	2	a kulcs máshol a lapon áll; lapra nem került hívás: 13 az összes 17-ből; hívó: megjelenites/md/elofordulas:_igazolas
+d	e2.jegyzet.csak_igazolas	2	a kulcs máshol a lapon áll; lapra nem került hívás: 7 az összes 8-ből; hívó: megjelenites/md/elofordulas:_jegyzet
+d	szam	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 33 az összes 97-ből; hívó: megjelenites/md/kereszthiv:_szavazat
+d	s6.indok	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 88 az összes 437-ből; hívó: megjelenites/md/kereszthiv:_indok
+d	s6.min.cella	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 16 az összes 234-ből; hívó: megjelenites/md/kereszthiv:indok_cella
+d	k3.miert.teljesseg.halo	3	a kulcs máshol a lapon áll; lapra nem került hívás: 50 az összes 52-ből; hívó: megjelenites/md/kizart:miert
+d	k3.jegyzet.teljesseg_egyenkent	3	a kulcs máshol a lapon áll; lapra nem került hívás: 8 az összes 11-ből; hívó: megjelenites/md/kizart:jegyzet
+d	s9.tanu.forras.chain_lineage	9	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 8-ből; hívó: megjelenites/md/hatastortenet:_tanu_forras
+d	e2.jm.tagolatlan	2	a kulcs máshol a lapon áll; lapra nem került hívás: 13 az összes 14-ből; hívó: megjelenites/md/elofordulas:_jelentes_mondat
+d	e2.jm.kutatoi	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 8-ből; hívó: megjelenites/md/elofordulas:_kutatoi
+d	e2.jm.kutatoi.fej	2	a kulcs máshol a lapon áll; lapra nem került hívás: 2 az összes 3-ből; hívó: megjelenites/md/elofordulas:_kutatoi
+d	k3.szo	3	a kulcs máshol a lapon áll; lapra nem került hívás: 8 az összes 113-ből; hívó: megjelenites/md/kizart:_szo
+d	k3.jegyzet.szokereses	3	a kulcs máshol a lapon áll; lapra nem került hívás: 8 az összes 9-ből; hívó: megjelenites/md/kizart:jegyzet
+d	k3.miert.lanc	3	a kulcs máshol a lapon áll; lapra nem került hívás: 12 az összes 13-ből; hívó: megjelenites/md/kizart:miert
+d	k3.jegyzet.lanc	3	a kulcs máshol a lapon áll; lapra nem került hívás: 12 az összes 13-ből; hívó: megjelenites/md/kizart:jegyzet
+d	k3.jegyzet.kereses	3	a kulcs máshol a lapon áll; lapra nem került hívás: 19 az összes 21-ből; hívó: megjelenites/md/kizart:jegyzet
+d	k3.jegyzet.naplo	3	a kulcs máshol a lapon áll; lapra nem került hívás: 14 az összes 15-ből; hívó: megjelenites/md/kizart:jegyzet
+d	jel.nincs	keret	a kulcs máshol a lapon áll; lapra nem került hívás: 1 az összes 33-ből; hívó: megjelenites/md/szocikkek:_rokon_tabla
+d	s6.miert.szavazat	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 70 az összes 104-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.forras	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 80 az összes 117-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.forrasok	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 80 az összes 117-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.tsk	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 80 az összes 114-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.tartomany	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 59 az összes 67-ből; hívó: megjelenites/md/kereszthiv:_szavazat
+d	s6.strong	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 11 az összes 16-ből; hívó: megjelenites/md/kereszthiv:indok_darab
+d	s6.miert.versresz	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 12 az összes 14-ből; hívó: megjelenites/md/kereszthiv:miert.<locals>.<genexpr>
+d	e2.jegyzet.mondatok.igazolassal	2	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 20-ből; hívó: megjelenites/md/elofordulas:_jegyzet
+d	e2.jm.maga_idezi	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 9-ből; hívó: megjelenites/md/elofordulas:_tomor
+d	e2.jm.szerkesztoi	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 8-ből; hívó: megjelenites/md/elofordulas:_tomor
+d	e2.jegyzet.szavankent.elso	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 11-ből; hívó: megjelenites/md/elofordulas:_szavankent
+d	e2.jegyzet.szavankent	2	a kulcs máshol a lapon áll; lapra nem került hívás: 1 az összes 3-ből; hívó: megjelenites/md/elofordulas:_szavankent
+d	e2.jm.tartomany	2	a kulcs máshol a lapon áll; lapra nem került hívás: 1 az összes 2-ből; hívó: megjelenites/md/elofordulas:_tartomany
+d	e2.jm.tartomanyban	2	a kulcs máshol a lapon áll; lapra nem került hívás: 1 az összes 2-ből; hívó: megjelenites/md/elofordulas:_tartomany
+d	e2.jm.szerkesztoi.thayer	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 4-ből; hívó: megjelenites/md/elofordulas:_tomor
+d	e2.jegyzet.a_jelentes	2	a kulcs máshol a lapon áll; lapra nem került hívás: 3 az összes 4-ből; hívó: megjelenites/md/elofordulas:_jegyzet
+d	k3.miert.frazis	3	a kulcs máshol a lapon áll; lapra nem került hívás: 10 az összes 11-ből; hívó: megjelenites/md/kizart:miert
+d	s6.miert.karoli	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 15-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.talalat	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 10 az összes 12-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.tsk_karoli.hely_nelkul	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 6 az összes 7-ből; hívó: megjelenites/md/kereszthiv:miert
+d	s6.miert.tsk_karoli	6 Minősítés	a kulcs máshol a lapon áll; lapra nem került hívás: 11 az összes 14-ből; hívó: megjelenites/md/kereszthiv:miert
