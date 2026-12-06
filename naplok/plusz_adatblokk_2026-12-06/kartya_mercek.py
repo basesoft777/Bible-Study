@@ -173,7 +173,7 @@ U = [
      'igen: magyarul sehol; angolul csak a görög oldalon, a magyar szó nélkül (W9)', 'CC BY 4.0; réteg eldöntendő', 'kb. 3 session-óra ×1,7 = 5', 3, 'adat kész'),
     ('vers.jelentespont', 'vers', 'a szó jelentése ebben a versben, a forrás jelölésével (a szótár idézi / egy jelentése van / közelítő)',
      'pontos vagy egyjelentésű: H 49,8%, G 47,5% minden szóra; a ritka (< 50) szavaknál 94,4% / 94,9%; vak minta 94,0% / 98,0% [P]',
-     'igen: versre szabott jelentés csak a Logos Bible Sense Lexiconban, angolul, fizetősen (W16)', 'közkincs + saját; réteg eldöntendő', 'kb. 3 session-óra ×1,7 = 5 (az adat kész)', 3, 'H 50%, G 48%'),
+     'igen: versre szabott jelentés csak a `Logos Bible Sense Lexicon`ban, angolul, fizetősen (W16)', 'közkincs + saját; réteg eldöntendő', 'kb. 3 session-óra ×1,7 = 5 (az adat kész)', 3, 'H 50%, G 48%'),
     ('vers.nyelvtani', 'vers', 'a nyelvtani szavak szerepe (névelő, tárgyjelölő, kötőszó) a versben, a szótári pont helyett',
      '126 Strong; a tokenek 45,4%-a héberül (az előtagokkal), 46,5%-a görögül; a funkciószó-lista: H 46 506, G 63 999 token [P]',
      'igen: ismert szoftverben szófaj szerinti kezelés nincs (W17)', 'saját; ingyenes', 'kb. 1,5 session-óra ×1,7 = 2,5; 0 USD', 2, 'adat kész'),
