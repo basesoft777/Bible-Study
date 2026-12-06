@@ -136,3 +136,17 @@ Ezek döntésként szerepelnek a repóban, de a szerkesztő szava nem találhat�
 | DT907 | a lapgen kártyamodelljének belső felülete |
 | DT919, DT935 | folyamatszabály (gyors sáv, javítás a brief határán túl) |
 | DT375, DT690–DT693, DT750, DT751 | a lexikonlap (nem az olvasó) generált szövege és kapuja |
+
+## 2. A szerkesztő döntései az F268 menetében
+
+### 2.1 Az 1.1 öt ütközése (2026-12-06)
+
+*Az 1.1 hat ellentmondó sorának (öt ütközés) eldöntése. A kérdést az 1. lépés session-je az integrátoron át vitte a szerkesztő elé; a válasz az integrátor üzeneteiben jött (2026-12-06): négy pontot a szerkesztő, egyet (S62) az integrátor döntött a felhatalmazásával. A döntéssorok helyőrzővel: `dontesek/uj/f268-dontesek-2.md` (DT-F268a–e).*
+
+| Ütközés | Kérdés (ahogy a szerkesztő kapta) | Döntés | Forrás | Hatás az 1.1 soraira |
+|---|---|---|---|---|
+| S28–S31 | „Ingyenes legyen-e az olvasóban a Károli szövegének Strong-számos párosítása (a szóra koppintva a héber/görög szó és a rövid szótári jelentés)?” | Ingyenes; fizetős marad a teljes BDB és Thayer, a kereső többlete, a cikkek és a kötetek. | a szerkesztő, 2026-12-06: „Ingyenes (Javasolt)” (DT-F268a) | S28 érvényes; S31 megjelenítési része felülírva (a DT623 sorában jelölve), a nyílt adat és az önálló vétel része érvényes |
+| S05–S06 | „Az „alap” olvasó része legyen-e a motívumok megjelenítése (pl. egy versnél jelezni, mely motívumhoz tartozik)?” | Benne marad kis részként (jelzés, átlépés); a tervezés nem ebből indul, a teljes cikk megjelenítése későbbi lépés. | a szerkesztő, 2026-12-06: „Benne marad (Javasolt)” (DT-F268b) | S05 és S06 érvényes, ebben az olvasatban |
+| S52 | „Legyen-e fejezetkalauz (rövid áttekintés a fejezetről) az új olvasóban?” | Újra kérdés: ha egy olvasói útnak kell, a mockupon dől el; addig a 6. lépés nem méri a méretét. | a szerkesztő, 2026-12-06: „Az utak döntsék el (Javasolt)” (DT-F268c) | S52 a régi olvasóé; az új olvasóban a 2–3. lépés dönt |
+| S16 | „Az előgenerálás csak az offline csomagnál kötelező, a weblapnál a mérés dönt. Jóváhagyod?” | Az előgenerálás csak az offline csomagnál kötelező (a DT974 mondata erre szól); a weblapnál a VPS hideg mérése és az 5 000 lapos próba dönt, a blokk-jegyzék után, a terv 6. lépésében. | a szerkesztő, 2026-12-06: „Igen, jóváhagyom” (DT-F268d) | S16 a VPS + Cloudflare részben érvényes, az előgenerálás-mondata nem kötelező |
+| S62 | — (nem ment a szerkesztő elé) | A DT1007 „sütifüggetlen lap” szabálya dönt; a rétegállapot, ha megmarad, a böngésző helyi tárában él, a lap címe és tartalma attól független. | szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-06 (DT1007: „Igen, rögzítsd”) (DT-F268e) | S62 a régi olvasóé; az új olvasóban az S15 érvényes |
