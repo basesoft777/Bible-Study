@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Nyolc fajta van:
+(ahol a fajta másképp nincs megadva). Kilenc fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -14,6 +14,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
 7. `ALLITAS_SZAM` — az adatról állító mondat („minden”, „csak”, …) a szám igazolása nélkül.
 8. `BDB_PELDA_CIMKE` — a jelentéscímke (`e2.jelentes.cimke`) BDB-idézete (`idezet:B18`) vonatkozó mellékmondattal zárul:
    a szakasz első példájának leírása, nem a jelentésé (F269, HF01). A jóváhagyott (B16) címke nem mérődik.
+9. `IGEHELY_SORREND` — a `lista(igehely)` értékű hívás elemei nem kánoni (bibliai) sorrendben állnak (F269, HF113). Az
+   ismeretlen könyvű elem itt nem mérődik; a könyvlistát a hívó adja (`konyvek`), nélküle a kapu nem talál.
 
 **Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
 
@@ -34,7 +36,7 @@ from lapgen import munkaszo
 from lapgen.ismetles import jeloles_nelkul
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, KeszSor
 from lapgen.munkaszo import CELLAHATAR_RX, ELVALASZTO_RX, MONDATVEG_RX, SZAMKEZDET_RX, SZO_RX, mondat_reszek
-from lapgen.szoveg import Fajta, nevelo
+from lapgen.szoveg import Fajta, Igehely, SzovegHiba, nevelo
 
 Talalat = namedtuple('Talalat', 'fajta sor oszlop reszlet kulcs')
 
@@ -47,6 +49,7 @@ FAJTAK = (
     ('SZAM_EGYEZTETES', 'egy- vagy nullaelemes szám többes számú fordulattal'),
     ('ALLITAS_SZAM', 'az adatról állító mondat a szám igazolása nélkül'),
     ('BDB_PELDA_CIMKE', 'a jelentéscímke a BDB első példájának leírásával zárul (vonatkozó mellékmondat)'),
+    ('IGEHELY_SORREND', 'igehelylista nem kánoni (bibliai) sorrendben'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -551,6 +554,53 @@ def _bdb_pelda_cimke(cs):
     return ki
 
 
+# --- 9. IGEHELY_SORREND -----------------------------------------------------------------------------
+def _igehely_elemek(hivas):
+    """[(tipus, [Igehely|None])]: a hívás igehely vagy igehelylista értékei; az értelmezhetetlen elem None."""
+    ki = []
+    for _nev, tipus, szoveg, _osztaly in hivas.ertekek:
+        if tipus == 'igehely':
+            elemek = [szoveg]
+        elif tipus == 'lista(igehely)':
+            elemek = [x for x in str(szoveg).split(', ') if x.strip()]
+        else:
+            continue
+        ertelmezett = []
+        for x in elemek:
+            try:
+                ertelmezett.append(Igehely(x.strip()))
+            except SzovegHiba:
+                ertelmezett.append(None)
+        ki.append((tipus, ertelmezett))
+    return ki
+
+
+def _igehely_sorrend(cs, konyvek, lattak):
+    """[(hely, részlet)]: hívásonként legfeljebb egy találat, akkor is, ha a hívás több sorra esik (az első során): a
+    `lattak` a már mért hívások azonosítóinak halmaza (a hívó adja, sorokon át)."""
+    ki = []
+    if not konyvek:
+        return ki
+    sorszam = {k: i for i, k in enumerate(konyvek)}
+    for e in cs.nyom_mind:
+        if id(e[2]) in lattak:
+            continue
+        for tipus, elemek in _igehely_elemek(e[2]):
+            if tipus != 'lista(igehely)':
+                continue
+            elozo = None
+            for h in elemek:
+                if h is None or h.konyv not in sorszam:
+                    continue
+                kulcs = (sorszam[h.konyv], h.fejezet, h.vers)
+                if elozo is not None and kulcs < elozo[0]:
+                    ki.append((e[0], 'nem kánoni sorrend: %s → %s' % (elozo[1].kod, h.kod)))
+                    lattak.add(id(e[2]))
+                    break
+                elozo = (kulcs, h)
+    return ki
+
+
 # --- a kapu -----------------------------------------------------------------------------------------------------------
 def _konyv_rx(konyvek):
     return _KonyvRx(tuple(konyvek or ()))
@@ -562,7 +612,7 @@ def talalatok(sorok, sablonok=None, konyvek=None):
     (a hívó adja, a bemeneti réteg `b63_konyvek`-jéből; a kapu fájlt nem olvas): nélkülük a könyvrövidítés előtti
     névelő és az igehely előtti szám nem ismerhető fel."""
     cs_sorok = _sorok(sorok, _konyv_rx(konyvek))
-    ki = []
+    ki, lattak = [], set()
 
     def fel(fajta, cs, o, reszlet):
         ki.append(Talalat(fajta, cs.n, o + 1, reszlet[:100], cs.kulcs(o)))
@@ -587,6 +637,8 @@ def talalatok(sorok, sablonok=None, konyvek=None):
             fel('ALLITAS_SZAM', cs, o, r)
         for o, r in _bdb_pelda_cimke(cs):
             fel('BDB_PELDA_CIMKE', cs, o, r)
+        for o, r in _igehely_sorrend(cs, konyvek, lattak):
+            fel('IGEHELY_SORREND', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)

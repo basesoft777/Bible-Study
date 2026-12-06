@@ -88,11 +88,14 @@ def _tagok(jelolt, lista, kulon):
     return tagok
 
 
-def _okcsoport(ok, versszam, versek, peldak=()):
+def _okcsoport(ok, versszam, versek, konyvek, peldak=()):
+    """Az ok csoportja; a versek kánoni (bibliai) rendben, nem a döntésnapló szerinti szöveges sorrendben (F269, HF113)."""
     html_ben(ok.cimke)
     html_ben(ok.megjegyzes)
     return OkCsoport(ok=proza(ok.cimke), leiras=proza(ok.megjegyzes if ok.megjegyzes is not None else ok.cimke),
-                     versszam=versszam, versek=tuple(dontes_be.vers_igehely(v) for v in versek), peldak=tuple(peldak))
+                     versszam=versszam,
+                     versek=tuple(sorted((dontes_be.vers_igehely(v) for v in versek), key=konyvek.kanoni_kulcs)),
+                     peldak=tuple(peldak))
 
 
 def szamit(korny):
@@ -185,9 +188,9 @@ def szamit(korny):
         bent=len(bent), helyek=len(sorok), csoport=csoport, egyen=n_egyen, nyitva=nyitva,
         osszes=len(bent) + n_egyen + csoport + nyitva, ajanlas=ajanlas,
         bent_versek=tuple(dontes_be.vers_igehely(v) for v in bent),
-        csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], peldak(k))
+        csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], konyvek, peldak(k))
                            for k, n in sorted(csoport_db.items(), key=lambda x: (-x[1], x[0]))),
-        egyen_okok=tuple(_okcsoport(ok_szerint[k], len(vv), vv)
+        egyen_okok=tuple(_okcsoport(ok_szerint[k], len(vv), vv, konyvek)
                          for k, vv in sorted(egyen_versek.items(), key=lambda x: (-len(x[1]), x[0]))),
         keresesek=None if keresesek is None else tuple(
             Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor)) for k in keresesek),

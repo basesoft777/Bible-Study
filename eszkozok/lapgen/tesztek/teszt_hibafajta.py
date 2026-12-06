@@ -54,7 +54,7 @@ def _fajta_md(szoveg):
 class Szerkezet(unittest.TestCase):
     def test_fajtankent_minden_fajta(self):
         db = hibafajta.fajtankent([])
-        self.assertEqual(len(db), 8)
+        self.assertEqual(len(db), 9)
         self.assertEqual(set(db.values()), {0})
         self.assertEqual(list(db), [f[0] for f in hibafajta.FAJTAK])
 
@@ -518,6 +518,41 @@ class BdbPeldaCimke(unittest.TestCase):
         # a kézi (nem idezet:B18) címke nem mérődik; a nem címke-hívásban álló idézet sem
         self.assertEqual(self._t('A megművelt föld, amely táplál · 1', 'A megművelt föld, amely táplál', kod='B16'), [])
         self.assertEqual(self._t('A tenger, amely elborít', 'A tenger, amely elborít', hivas='k1.mas'), [])
+
+
+class IgehelySorrend(unittest.TestCase):
+    """A `lista(igehely)` értékű hívás elemeinek kánoni sorrendje (F269, HF113)."""
+    KONYVEK_K = ('1Móz', '2Móz', 'Préd', 'Zsolt')
+
+    @staticmethod
+    def _sor(szoveg, lista, tipus='lista(igehely)', hivas=None):
+        hivas = hivas or Hivas('d13.egyen.torzs', 'sablon', (('versek', tipus, lista, 'tobb'),))
+        return Sor(szoveg, ((0, len(szoveg), Fajta.SABLON),), ((0, len(szoveg), hivas, None),)), hivas
+
+    def _t(self, *sorok, konyvek=KONYVEK_K):
+        return [x for x in hibafajta.talalatok(list(sorok), None, konyvek) if x.fajta == 'IGEHELY_SORREND']
+
+    def test_rossz(self):
+        sor, _h = self._sor('Elutasított versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        t = self._t(sor)
+        self.assertEqual(len(t), 1)
+        self.assertIn('Préd 1:13 → Préd 1:2', t[0].reszlet)
+        self.assertEqual(t[0].kulcs, 'd13.egyen.torzs')
+
+    def test_jo(self):
+        sor, _h = self._sor('Versek: 1Móz 3:1, Préd 1:2, Préd 1:13', '1Móz 3:1, Préd 1:2, Préd 1:13')
+        self.assertEqual(self._t(sor), [])
+        # ismeretlen könyvű elem nem mérődik; könyvlista nélkül nincs találat
+        sor2, _h = self._sor('Versek: Sir 3:47, 1Móz 1:1', 'Sir 3:47, 1Móz 1:1')
+        self.assertEqual(self._t(sor2), [])
+        sor3, _h = self._sor('Versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        self.assertEqual(self._t(sor3, konyvek=()), [])
+
+    def test_egy_hivas_egyszer_tobb_soron(self):
+        sor, h = self._sor('Versek: Préd 1:13, Préd 1:2', 'Préd 1:13, Préd 1:2')
+        sor2 = Sor('Ismét: Préd 1:13, Préd 1:2', sor.tartomanyok, ((0, 5, h, None),))
+        t = self._t(sor, sor2)
+        self.assertEqual([x.sor for x in t], [1])
 
 
 if __name__ == '__main__':
