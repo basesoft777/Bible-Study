@@ -1,6 +1,6 @@
 # F267 — kérdések és jelentések az integrátornak (VPS-ről, CSAPDAK „Üzenet a VPS-ről”)
 
-## F267-K1 · var · Legyen-e külön feladat a repó BDB-adatának könyvfeloldási hibájára, amelyet a külső ítéletek összevetése talált?
+## F267-K1 · valaszolt · Legyen-e külön feladat a repó BDB-adatának könyvfeloldási hibájára, amelyet a külső ítéletek összevetése talált?
 
 **A kérdés.** A külső ítéletek adat-összevetésében (jelentés 1. F) három BDB-sor kiesett, mert a lap egyezik a repó adatával. Az adat maga viszont érvénytelen vagy kétértelmű hivatkozást hordoz (`konkordancia/BDB_teljes_unabridged.tsv`):
 - H0056: „gates 1 Samuel 3:26; land 1Sam 24:4”. A `Karoli_1908.tsv` szerint az 1Sám 3-nak 21 verse van, a 3:26 tehát nem létezik; a lap ezt maga is jelzi.
@@ -13,6 +13,8 @@
 - (c) Elvetve.
 
 **Javaslatom:** (a). Ez adathiba, nem a generátoré, és a hatóköre nem ismert. Ez az ág nem javít.
+
+**Válasz (integrátori döntés, 2026-12-06):** „(a), de most nem indul”. Nyitott tétel lesz helyőrzővel (`N-F267a`, `nyitott/uj/f267-z19-friss-olvaso.md`): a három példa, a feltételezett ok és a teendő (mérni az egész BDB-n, hány hivatkozás mutat nem létező Károli-versre). Indítás a BDB-maradék munkával (draft #998), a próbalapig nem (DT1004). A Z20-ban a három hely „adat-eredetű, nem generátor” jelölést kap.
 
 ## F267-J1 · tájékoztatás (az el nem jutott SendMessage-ek, 2026-12-06)
 

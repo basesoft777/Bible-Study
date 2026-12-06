@@ -297,6 +297,14 @@ Nincs nyitott tartalmi kérdés. A lapválasztás és a külső ítéletek kérd
 - a 8 megmaradt külső ítélet és a 6 kézi tábla-sor (1. F);
 - az ISMETLES 4 határesete.
 
+## Code-review
+
+Elmarad (technikai döntés, DT920; integrátori jóváhagyás 2026-12-06, DT1070). A szint `teljes`, de a diffben nincs kód, csak `naplok/`, `nyitott/uj/` és a brief fejléce. A `/code-review` hibakeresésének itt nincs tárgya; a független ellenőrzés egy körben fut.
+
+## Nyitott tétel
+
+- `N-F267a` (`nyitott/uj/f267-z19-friss-olvaso.md`): a BDB-adat könyvfeloldási hibája. Az F267-K1 integrátori válasza „(a), de most nem indul”, a BDB-maradék munkával (draft #998).
+
 ## Zárás
 
 - **Elkészült:**

@@ -34,3 +34,5 @@
   A jelentés 1. szakasza leírja a szabályaikat. Újrafuttatás nem kell.
 - A jelentés 1. F szakasza egy talált hibát a szerkesztőre bíz: a repó BDB-adatának könyvfeloldását (H0056 „1 Samuel 3:26”, H7843 „Prov 57:1”, H5771 „16:10”). Ez nem ennek az ágnak a javítása.
 - Nincs változás a `lexikon/`, `eszkozok/`, `adat/` alatt.
+
+**Frissítés (2026-12-06, DT1070):** az integrátor döntése szerint a lezárást ez a session viszi végig (teljes kapu, PR, független ellenőrzés, zárás); a `/code-review` elmarad, mert nincs kód a diffben. Az átadó jegyzet csak tartalék.
