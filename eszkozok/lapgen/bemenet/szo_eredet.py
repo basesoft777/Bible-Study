@@ -24,6 +24,7 @@ from typing import Optional, Tuple
 
 import szo_eredet as kiolvaso
 
+from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.szoveg import Strong
 
@@ -221,8 +222,36 @@ def _heber(b, strong, e):
         ki.append(Allitas(Forras.BDB_GYOK, _forras(b, B_OSHL, 'gyok', ', '.join(gyokok), strong), None,
                           frozenset(norm_heber(g) for g in gyokok)))
     else:
-        ki.append(Allitas(Forras.BDB_GYOK, None, Hallgatas.NINCS, frozenset()))
+        ki.append(_fej_gyok(b, strong) or Allitas(Forras.BDB_GYOK, None, Hallgatas.NINCS, frozenset()))
     return ki
+
+
+_FEJ_GYOK_HEBER_RX = re.compile('^[\u0590-\u05ff\ufb1d-\ufb4f]+')   # héber blokk és a héber megjelenítési alakok (שׁ egy kódponton)
+_FEJ_GYOK_KIMONDOTT = ('ismeretlen', 'kétséges')   # a B18 fej magyar alakjai: a BDB maga mondja ki, hogy a gyök nem ismert
+
+
+def _fej_gyok(b, strong):
+    """A BDB-gyök állítása a B18 szócikkfejből (F270 HF40), ha az OSHL nem ad gyököt: a fej gyök-része (`fej_rovid`)
+    akkor állítás, ha héber betűvel kezdődik (a kulcs a kezdő héber szó váza), vagy a BDB maga kimondja, hogy a gyök
+    „ismeretlen” / „kétséges” (kulcs nélkül: az összevetésbe nem kerül). Más kivonat (a `fej_alap_gyok` rossz kivágása:
+    „-ből származtatja”, „I. אלה”, „path”) nem megbízható gyök: None, a hallgatás marad. A fej alapjelentésének hibája
+    (`GerincHiba`) itt sem némul el: a 4.8 `fej_rovid` hívása ugyanezt a hibát a lapon úgyis dobja; ez az ág a
+    hallgatásnál marad."""
+    try:
+        fej = gerinc_be.gerinc(b).fej_rovid(strong)
+    except gerinc_be.GerincHiba:
+        return None
+    if fej is None or fej.gyok is None:
+        return None
+    szoveg = fej.gyok.ertek
+    heber = _FEJ_GYOK_HEBER_RX.match(szoveg)
+    if heber:
+        kulcsok = frozenset([norm_heber(heber.group(0))])
+    elif szoveg in _FEJ_GYOK_KIMONDOTT:
+        kulcsok = frozenset()
+    else:
+        return None
+    return Allitas(Forras.BDB_GYOK, fej.gyok, None, kulcsok)
 
 
 def _gorog(b, strong, e, cimszavak):
