@@ -11,6 +11,7 @@
 ### 2.1 Hogyan olvasd
 
 - **Az utak sorrendje** (az integrátor döntése, 2026-12-06, a pluszunk felmérése szerint; a szerkesztő: „igen újra vezessük át”): ige, szó, vers szavanként, motívum, keresés, telefon.
+- **Változat:** a terv a magyar változatra szól (a mérce: „magyarul ad választ”); az angol változat (biblialex.org/en) olvasójának útjai külön terv, később (N-F268r).
 - **A mérce** (a brief 3. szakasza): egy kártya akkor kell, ha egy út kérdésére válaszol; magyarul ad választ, vagy „angol eredeti” jelölést kap (DT991); megmondható, hány koppintásra van a Károli-szövegtől. Rangsor: ★ = magyarul csak mi adjuk; a többit az olvasó máshol is megkapja.
 - **Mélység:** rövid / tanulmányi / teljes (a tervezőtábla javasolt fokozatai; a szerkesztő még nem erősítette meg, `F268_dontesi_lista.md` 1.4).
 - **Réteg:**
@@ -274,6 +275,55 @@
 | `vers.bsb` | nem kell | angol fordítás szavanként (CC0); az eredeti szó rövid jelentését magyarul a `vers.eredeti` adja (a görögét a fordítás után), a magyar olvasónak a Károli-pár felel; máshol ingyen megvan; csak a párhuzamos nézet (FM35) hordozza |
 | `vers.nave` | nem kell | angol témanevek (0,5% magyar); egyik út kérdése sem tárgymutatóé; angolul máshol ingyen megvan; a „Témák” fül és chip (FM15, 17, 20) hordozza. A témanevek magyarra fordítása (kb. 25 USD ×1,7, `PLUSZ_ADATBLOKK_FELMERES` 10.) magyar pluszt adna, mert magyarul teljes bibliai tárgymutató nincs (W6). A mérlegelés: nem kell, mert egyik út sem kérdez tárgymutatót; döntés nincs róla |
 
+### 2.11 Hol látszik az erősség: a ★ kártyák koppintásszáma és alapállása
+
+*Az integrátor kérése (2026-12-06) a szerkesztő mondatára: „és igen. ami az erősség igy mélyen van”. A tábla a 2.2–2.7 soraiból generált; egy kártya több kérdésnél is állhat.*
+
+| ★ kártya | Legkisebb koppintás alapállásban | Előfordulás: kérdés · réteg · alapállás · koppintás |
+|---|---|---|
+| `kereses.heber` | 1 | 5.4 · K · be · 1 |
+| `szo.bdb_apparatus` | 1 | 2.3 · R1 · be · 1; 2.9 · R3 · be · 2 |
+| `szo.ebben` | 1 | 2.2 · R1 · be · 1; 3.3 · R2 · be a ritka és pontos jelentéspontú szavaknál, a többi ki (javaslat; az 5. lépésen a szerkesztő elé) · 1 |
+| `szo.karoli_alakok` | 1 | 2.6 · R1 · be · 1; 5.3 · K · be · 1 |
+| `szo.karoli_alakok@g` | 1 | 2.6 · R1 · be · 1; 5.3 · K · be · 1 |
+| `szo.kiejtes` | 1 | 2.4 · R1 · be · 1 |
+| `szo.magyar_gorog` | 1 | 2.3 · R1 · be · 1; 2.9 · R3 · be · 2 |
+| `szoveg.par` | 1 | 2.1 · R1 · be · 1 |
+| `vers.jelentespont` | 1 | 2.2 · R1 · be · 1; 2.9 · R3 · be · 2; 3.3 · R2 · be a ritka és pontos jelentéspontú szavaknál, a többi ki (javaslat; az 5. lépésen a szerkesztő elé) · 1 |
+| `vers.kh` | 1 | 1.5 · R2 · ki az A0-n (margójel kapcsolóval), be az R2-n · 1 |
+| `vers.lxx_dontes` | 1 | 3.5 · R2 · ki · 1 |
+| `vers.lxx_versszam` | 1 | 3.7 · R2 · be, csak eltérésnél · 1 |
+| `vers.morf_hu` | 1 | 2.5 · R1 · be (magyar feloldás), ki (kód) · 1; 3.4 · R2 · ki · 1 |
+| `vers.motivum` | 1 | 4.1 · R2 · ki az A0-n (margójel kapcsolóval), be az R2-n · 0–1; 5.5 · K · be · 1 |
+| `vers.nyelvtani` | 1 | 3.4 · R2 · ki · 1 |
+| `vers.par` | 1 | 2.1 · R1 · be · 1; 2.15 · R3 · ki · 2; 3.2 · R2 · be · 1; 6.2 · R1 · be · 1 |
+| `vers.tanulmany` | 1 | 4.4 · R2 · be · 1 |
+| `vers.valtozat` | 1 | 3.6 · R2 · be, csak eltérésnél · 1 |
+| `vers.versszamozas` | 1 | 3.7 · R2 · be, csak eltérésnél · 1 |
+| `lex.kivonat` | 2 | 4.2 · R2 · be · 2 |
+| `t.bdb_karoli` | 2 | 2.10 · R3 · be (a szócikk igehelyeinél) · 2 |
+| `vers.kapcsolat` | 2 | 4.3 · R2 · ki · 2 |
+
+**Lelet:** a 22 ★ kártyából alapállásban az alapnézeten (A0) **0 látszik**; 19 egy koppintásra van, **3 csak kettőre** (`lex.kivonat`, `t.bdb_karoli`, `vers.kapcsolat`). Egy koppintásra, de alapból kikapcsolva: `vers.kh` (az A0-n), `vers.kapcsolat`, `vers.lxx_dontes`, `vers.nyelvtani`, `vers.morf_hu` (a vers nézetben). Kérdés-szinten 2 koppintásra van a 2.9, 2.10, 2.15, 4.2 és 4.3; ezek közül a 2.9 és a 2.15 kártyái egy koppintásra máshol is megvannak.
+
+**Javaslat: hol jelenjen meg az erősség előbb**
+
+*A) A DT-F268j-n belül (az alapnézet nem változik), ajánlás:*
+
+| Mit | Most | Javaslat | Ár | Haszon |
+|---|---|---|---|---|
+| `lex.kivonat` (4.2) | 2 koppintás | 1: a vers nézet motívumsora a motívum nevét és a kivonat első mondatát azonnal mutatja | a mondat a lexikonlap generált kivonatából jön; versenként egy sor a vers nézet adatában; a mockupon egy sor | a motívumlexikon, a vállalkozás célja, a verstől egy koppintásra |
+| `vers.kapcsolat` (4.3) | 2 koppintás, ki | 1, be: ugyanebben a sorban a kapcsolódó motívumok száma („→ 3 motívum”) | egy szám a vers nézet adatában | látszik, hogy a motívum továbbvezet |
+| `szo.ebben`, `vers.jelentespont` (2.2) | 1 koppintás | marad 1, a szókártya első sora (az átdolgozás már ide tette) | — | a legerősebb plusz az első koppintásra |
+| `t.bdb_karoli` (2.10) | 2 koppintás | marad 2: teljes mélység, előfizetés; a Károli-alakok (2.6, ★) egy koppintásra már adják a Károli felőli képet | — | — |
+| `vers.lxx_dontes`, `vers.nyelvtani`, `vers.morf_hu` (3.4–3.5) | 1, ki | marad ki: a vers nézet tanulmányi kapcsolói (DT-F268i) | — | — |
+
+*B) Az alapnézetet érinti, ezért kérdés a szerkesztőnek (DT-F268j: „az alapnézet egyszerű”, az A0-n alapból csak a Károli-szöveg és a navigáció):* látsszon-e egy ★ már az alapnézeten, koppintás nélkül?
+
+- (a) **ajánlás:** a motívumjel a versmargón alapból be, csak azoknál a verseknél, amelyekhez motívum tartozik (`vers.motivum`); a szöveghez nem nyúl, a többi margójel (`vers.kh`) ki marad. Ár: a margójel számát a generátor írja (FM16, már a tervben); hány vers kap jelet Jónás 1-ben, a mockupon mérendő. Haszon: a motívumlexikon az első képernyőn látszik.
+- (b) a Károli-pár halvány aláhúzása alapból be (`vers.par`). Ár: az egész szöveg aláhúzott lesz, ez ellentmond az „egyszerű” alapnézetnek. Haszon: látszik, hogy minden szó mögött ott az eredeti.
+- (c) az alapnézet marad, ahogy a DT-F268j mondja; az erősség egy koppintásra.
+
 ## 3. Formapárosítás: a 47 mockup-elem a kártyákra vetítve
 
 **Lelet:** a 47 elemből **26 marad**, **14 kérdés** a szerkesztőnek, **7 nem kell**. Eredet: 18 saját adat, 15 más szoftver mintája (saját adattal), 14 navigáció vagy kezelő. A kérdések mind más szoftverből vett, 1–2 utat szolgáló elemek (a KWIC hét eleme egy kérdés), egy kivétel a 14. (kártyát nem hordoz).
@@ -334,4 +384,4 @@
 
 ## 4. A szerkesztő első döntése (⛔)
 
-*Vár: a hat út és a sorrendjük, a „nem kell” lista (2.9), a két kártya (2.10) és a 3. szakasz 14 kérdés-eleme. A válasz szó szerint a `naplok/F268_dontesi_lista.md` 2.3 szakaszába kerül (ott már áll a 12 új kártya részdöntése).*
+*Vár: a hat út és a sorrendjük, a „nem kell” lista (2.9), a két kártya (2.10), az alapnézet kérdése (2.11 B, DT-F268j) és a 3. szakasz 14 kérdés-eleme. A válasz szó szerint a `naplok/F268_dontesi_lista.md` 2.3 szakaszába kerül (ott már áll a 12 új kártya részdöntése).*
