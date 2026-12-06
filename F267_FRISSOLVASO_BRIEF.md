@@ -3,9 +3,11 @@ feladat: 267
 cim: A három próbalap friss, nem javító átolvasása és a hibafajták súlyosság szerinti sorolása (241 Z19, alapmérés)
 kod: FRISSOLVASO
 tipus: felmeres
-allapot: fut
+allapot: lezarva
 modell: opus
 ag: claude/f267-z19-friss-olvaso
+pr: 1047
+lezarva_osszegzes: "309 hibás hely, 134 hibafajta a három próbalapon (S1 86 hely, 48 fajta); a hét kapu 8 fajtát fog, a 85 kiírt S1-helyből 2-t; 95/176 kapuzaj; a 21 külső ítéletből 11 maradt; N-F267a nyitva (BDB-adat)"
 sav: CONTENT
 alap: PR #1040 merge-e után
 merce_vakfolt: egy olvasás nem talál meg minden hibát, és a súlyosság az olvasó ítélete; a lapra nem került mondatot és a meg nem látott értékosztályt (egy-, nulla-, többelemes változat) az olvasó a lapon nem látja, azt csak a leltár listája mutatja; a sorolás nem mondja meg, mennyibe kerül a javítás
