@@ -440,7 +440,7 @@ _DATUM_FORMA = {'': '%Y-%m-%d', 'pont': '%Y.%m.%d', 'nap': '%d'}
 _MAGANHANGZO = 'aáeéiíoóöőuúüűAÁEÉIÍOÓÖŐUÚÜŰ'
 
 
-def _nevelo(szoveg):
+def nevelo(szoveg):
     """A határozott névelő alakja a következő szó előtt: „a” vagy „az”.
 
     A szó elején álló jelölést (idézőjel, zárójel, csillag) átlépi. Számnál a kiejtett alak dönt:
@@ -569,10 +569,10 @@ def _nevelovel(kulcs, nev, szegmensek, modosito, masik_szoveg=None):
     alak = modosito.partition(':')[0]
     if alak not in ('a', 'A'):
         raise SablonHiba('%s: ismeretlen módosító a(z) %s helyőrzőn: %r' % (kulcs, nev, modosito))
-    nevelo = _nevelo(masik_szoveg if masik_szoveg is not None else ''.join(s[1] for s in szegmensek))
+    nevelo_szo = nevelo(masik_szoveg if masik_szoveg is not None else ''.join(s[1] for s in szegmensek))
     if alak == 'A':
-        nevelo = nevelo.capitalize()
-    return [(Fajta.SABLON, nevelo + ' ')] + szegmensek
+        nevelo_szo = nevelo_szo.capitalize()
+    return [(Fajta.SABLON, nevelo_szo + ' ')] + szegmensek
 
 
 def sablon(sor, **parameterek):

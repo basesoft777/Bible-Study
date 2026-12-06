@@ -97,10 +97,10 @@ class NeveloSzam(unittest.TestCase):
                 self.assertNotIn('NEVELO_SZAM', _fajta_md(szoveg))
 
     def test_nevelo_helyes_a_szoveg_modulban(self):
-        from lapgen.szoveg import _nevelo
+        from lapgen.szoveg import nevelo
         for tok, v in (('1', 'az'), ('5', 'az'), ('10', 'a'), ('100', 'a'), ('1000', 'az'), ('50', 'az'),
                        ('1Móz', 'az'), ('2Móz', 'a'), ('5.', 'az'), ('Ézs', 'az'), ('Jer', 'a')):
-            self.assertEqual(_nevelo(tok), v, tok)
+            self.assertEqual(nevelo(tok), v, tok)
 
     def test_idezet_es_nevelo_helye(self):
         # a névelő SABLON legyen: idézetbeli névelő nem találat; a következő token bármely fajta lehet

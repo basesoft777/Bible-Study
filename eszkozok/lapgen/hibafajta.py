@@ -32,8 +32,8 @@ from pathlib import Path
 from lapgen import munkaszo
 from lapgen.ismetles import jeloles_nelkul
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, KeszSor
-from lapgen.munkaszo import _CELLAHATAR_RX, _ELVALASZTO_RX, _MONDATVEG_RX, _SZAMKEZDET_RX, _SZO_RX, mondat_reszek
-from lapgen.szoveg import Fajta, _nevelo
+from lapgen.munkaszo import CELLAHATAR_RX, ELVALASZTO_RX, MONDATVEG_RX, SZAMKEZDET_RX, SZO_RX, mondat_reszek
+from lapgen.szoveg import Fajta, nevelo
 
 Talalat = namedtuple('Talalat', 'fajta sor oszlop reszlet kulcs')
 
@@ -79,8 +79,8 @@ class _Sor:
     def __init__(self, n, sor):
         self.n, self.sor = n, sor
         self.tiszta = jeloles_nelkul(sor.szoveg)
-        self.sablon = munkaszo._maszk(sor, (Fajta.SABLON,))
-        self.lathato = munkaszo._maszk(sor, (Fajta.SABLON, Fajta.PROZA))
+        self.sablon = munkaszo.maszk(sor, (Fajta.SABLON,))
+        self.lathato = munkaszo.maszk(sor, (Fajta.SABLON, Fajta.PROZA))
         self.szerep, self.fej, self.szakasz = None, None, ''
         self.nyom_mind = tuple(e for e in (getattr(sor, 'nyom', ()) or ()) if _van_kulcs(e))
         self.nyom = tuple(e for e in self.nyom_mind if _sablon_hivas(e))
@@ -164,7 +164,7 @@ def _sorok(lap):
         if sor.szoveg.lstrip().startswith('|'):
             if not tabla:
                 cs.szerep, tabla, fejsor, fejlec = 'fej', True, cs, True
-            elif fejlec and _ELVALASZTO_RX.match(sor.szoveg):
+            elif fejlec and ELVALASZTO_RX.match(sor.szoveg):
                 cs.szerep, fejlec = 'elv', False
             else:
                 cs.szerep, fejlec = 'adat', False
@@ -177,7 +177,7 @@ def _sorok(lap):
 
 def _cellak(cs):
     """[(oszlop, kezdet, vég)]: a sor cellái (a szélső `|` közötti szakaszok, a határoló nélkül)."""
-    hatarok = [m.start() for m in _CELLAHATAR_RX.finditer(cs.sor.szoveg)]
+    hatarok = [m.start() for m in CELLAHATAR_RX.finditer(cs.sor.szoveg)]
     return [(i, a + 1, b) for i, (a, b) in enumerate(zip(hatarok, hatarok[1:]))]
 
 
@@ -188,7 +188,7 @@ def _mondatok(cs, tablat_is=False):
     teruletek = [(a, b) for _o, a, b in _cellak(cs)] if cs.szerep == 'adat' else [(0, len(cs.tiszta))]
     ki = []
     for a, b in teruletek:
-        for k, v in mondat_reszek(cs.tiszta[a:b], _MONDATVEG_RX):
+        for k, v in mondat_reszek(cs.tiszta[a:b], MONDATVEG_RX):
             reszek = cs.tiszta[a + k:a + v]
             bal = len(reszek) - len(reszek.lstrip())
             jobb = len(reszek.rstrip())
@@ -216,17 +216,17 @@ def _szamkezdet(cs):
     if cs.szerep != 'adat':
         return ki
     for _o, a, b in _cellak(cs):
-        reszek = mondat_reszek(cs.tiszta[a:b], _MONDATVEG_RX)
+        reszek = mondat_reszek(cs.tiszta[a:b], MONDATVEG_RX)
         ures = [not cs.tiszta[a + k:a + v].strip() for k, v in reszek]
         for i, (k, v) in enumerate(reszek):
             resz = cs.tiszta[a + k:a + v].strip()
             if not resz:
                 continue
             kesobb = any(not u for u in ures[i + 1:])
-            mondatszeru = (resz[-1] in '.!?' and len(_SZO_RX.findall(resz)) >= 3) or kesobb
+            mondatszeru = (resz[-1] in '.!?' and len(SZO_RX.findall(resz)) >= 3) or kesobb
             if not mondatszeru:
                 continue
-            m = _SZAMKEZDET_RX.match(cs.tiszta[:a + v], a + k)
+            m = SZAMKEZDET_RX.match(cs.tiszta[:a + v], a + k)
             if m and cs.sablon_van(m.start(1)):
                 ki.append((m.start(1), cs.kornyezet(m.start(1), 0, 80)))
     return ki
@@ -248,11 +248,11 @@ def _nevelo_szam(cs):
         varhato = None
         if utana[:1].isdigit():
             g = _CSOPORTOS_SZAM_RX.match(utana)
-            varhato = _nevelo(re.sub(r'\D', '', g.group(0)) if g else utana)
+            varhato = nevelo(re.sub(r'\D', '', g.group(0)) if g else utana)
         elif utana[:1].isupper():
             k = _KONYV_UTAN_RX.match(utana)
             if k:
-                varhato = _nevelo(k.group('k'))
+                varhato = nevelo(k.group('k'))
         if varhato and m.group(1).lower() != varhato:
             ki.append((m.start(1), '„%s” helyett „%s”: %s' % (
                 m.group(1), varhato, cs.kornyezet(m.start(1), 10, 40))[:100]))
@@ -346,7 +346,7 @@ def _strong_szo(cs):
 # --- 5. ISMETLES ------------------------------------------------------------------------------------------------------
 def _szoismetles(cs):
     ki = []
-    szavak = list(_SZO_RX.finditer(cs.tiszta))
+    szavak = list(SZO_RX.finditer(cs.tiszta))
     for a, b in zip(szavak, szavak[1:]):
         if a.group(0).lower() != b.group(0).lower() or sum(c.isalpha() for c in a.group(0)) < 2:
             continue
@@ -384,8 +384,8 @@ def _mondat_ismetlesek(sorok):
         if cs.szerep is not None or szoveg.lstrip().startswith('#') or _FELKOVER_CIM_RX.match(szoveg):
             continue
         for k, v in _mondatok(cs):
-            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.tiszta[k:v]))
-            maszkolt = _SZO_RX.findall(cs.idezet_nelkul[k:v])
+            szavak = tuple(w.lower() for w in SZO_RX.findall(cs.tiszta[k:v]))
+            maszkolt = SZO_RX.findall(cs.idezet_nelkul[k:v])
             if len(maszkolt) >= 6 and cs.sablon[k:v].strip():
                 szakasz.setdefault(szavak, []).append((cs.n, k, ' '.join(cs.tiszta[k:v].split())))
     lezar()
