@@ -12,7 +12,7 @@ import hashlib
 import os
 import sys
 
-from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, munkaszo, nevelo, szerkezet
+from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, munkaszo, nevelo, nyom, szerkezet
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.szotar_javitas import KAPU_UZENET
@@ -20,7 +20,7 @@ from lapgen.bemenet.jegyzek import NEM_FAJL
 from lapgen.megjelenites.md.iro import Lapiro, lap_szoveg
 from lapgen.szakaszok import Szakaszrend
 from lapgen.szamitas import szocikkek as szocikkek_sz
-from lapgen.szoveg import MondatHiany, MotivumId, SzovegHiba, prov, prov_fuz
+from lapgen.szoveg import MondatHiany, MotivumId, SzovegHiba, nyom_gyujtes, prov, prov_fuz
 
 
 FEJ = 'fej'   # a lap eleje: a kritérium egyetlen teljes helye (a szakaszrend azonosítója)
@@ -52,14 +52,16 @@ class Keret:
 
 class Eredmeny:
     """A generálás eredménye. A `figyelmeztetesek` az ismétlés-figyelő találatai a fő nézeten (nem BUKÁS); a
-    `nyersjel` a szótári szöveg nyersjel-találatai munka módban (D43; kiadási módban ezek BUKÁS-t adnak)."""
-    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel', 'motivum_id')
+    `nyersjel` a szótári szöveg nyersjel-találatai munka módban (D43; kiadási módban ezek BUKÁS-t adnak). A `hivasok` a menet
+    alatt létrehozott szövegdarabok forrásnyoma a regisztráció sorrendjében (F266; a lap mellé a nyomfájlba kerül)."""
+    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel', 'motivum_id', 'hivasok')
 
-    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=(), motivum_id=()):
+    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=(), motivum_id=(), hivasok=()):
         self.nezetek, self.naplo, self.festo = nezetek, naplo, festo
         self.figyelmeztetesek = figyelmeztetesek
         self.nyersjel = tuple(nyersjel)
         self.motivum_id = tuple(motivum_id)   # más motívum azonosítója link nélkül (munka módban; kiadásban BUKÁS)
+        self.hivasok = tuple(hivasok)
 
 
 def szakaszrend():
@@ -102,6 +104,13 @@ def lap_keszit(gyoker, motivum, mod=Mod.MUNKA, datum=None, festek=False):
     """Egy motívum lapjának nézetei: {nézet: kész sorok}. Fájlt nem ír."""
     if not isinstance(motivum, MotivumId):
         raise SzovegHiba('lap_keszit(): a motívum MotivumId legyen')
+    with nyom_gyujtes() as hivasok:
+        eredmeny = _lap_keszit(gyoker, motivum, mod, datum, festek)
+    eredmeny.hivasok = tuple(hivasok)
+    return eredmeny
+
+
+def _lap_keszit(gyoker, motivum, mod, datum, festek):
     b = bemenet.Bemenet(gyoker, festek=festek)
     ny = bemenet.nyelv(b)
     rend = szakaszrend()
@@ -234,6 +243,8 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
             f.write('\t'.join(konfig.NAPLO_OSZLOPOK) + '\n')
             for olvasas in sorted(eredmeny.naplo, key=lambda o: (o.b_id, o.utvonal)):
                 f.write('%s\t%s\t%s\n' % (olvasas.b_id, olvasas.utvonal, olvasas.sha256))
+        # a szövegdarabok forrásnyoma a lap mellé (F266): a lap bájtjait nem érinti
+        nyom.iras(os.path.join(cel, konfig.NYOM_FAJLNEV % azonosito), eredmeny.nezetek, eredmeny.hivasok)
     if not eredmeny.nezetek:
         print('  %s: nincs kész szakasz, fájl nem készült' % azonosito, file=ki)
     if eredmeny.nyersjel:

@@ -18,6 +18,9 @@ NEZET_KIZARASOK = 'KIZARASOK'
 NAPLO_FAJLNEV = '%s_olvasasi_naplo.tsv'
 NAPLO_OSZLOPOK = ('b_id', 'utvonal', 'sha256')
 
+# A szövegdarabok forrásnyoma a lap mellett (`<ID>_nyom.tsv`, F266): a lap bájtjába nem számít.
+NYOM_FAJLNEV = '%s_nyom.tsv'
+
 # A dátum környezeti változója (YYYY-MM-DD); nélküle a `ts=` a bemenetek hash-éből képződik (GK-29).
 DATUM_VALTOZO = 'PARDES_DATUM'
 TS_HASH_JEGY = 12

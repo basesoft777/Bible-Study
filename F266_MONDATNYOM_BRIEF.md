@@ -7,14 +7,14 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: fut
 alap: PR #1030 merge-e után
 merce_vakfolt: a bájtra azonos lap és a kapuk saját próbái nem mondják meg, hogy egy mondat igaz-e vagy félrevezető, és a kapuk csak a megnevezett hibafajtákat fogják meg; az értelmi hibát és az új hibafajtát csak a Z19 friss olvasója látja a lapon
 szerkeszto_szava: „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” (2026-12-06, chat az integrátoron át: DT1053 2026-12-05 és DT1064)
 ad: a generátor minden kiírt mondatának forrása (sablonkulcs, értékek, hely a lapon, a felülírt és az elmaradó mondat is) mellékfájlban áll, a lap bájtra azonos; egy parancs a három lapot kb. 2 perc alatt generálja és a kész szövegen méri; a három lap mondatfajta-leltára és a hét hibafajta kapuja kész, a kapuk a lap nyomából a hibás sablonkulcsot is megnevezik
-kovetkezo: "Te: a draft PR áttekintése (a leltár és a kapuk találatai a lapon), utána a Z19 friss olvasója"
+kovetkezo: "Te: [elteres_kor 2/2] merge az integrátortól (#1035; előtte a leltár és a kapuk találatai a lapon), utána a Z19 friss olvasója"
 olvas: [eszkozok/lapgen/, eszkozok/general.py, eszkozok/gepsor.py, eszkozok/visszaeses_kapu.py, adat/lapgen_sablonok.tsv, adat/terv_lepesek.tsv]
-ir: [eszkozok/lapgen/szoveg.py, eszkozok/lapgen/megjelenites/md/iro.py, eszkozok/lapgen/munkaszo.py, eszkozok/lapgen/fo.py, eszkozok/lapgen/konfig.py, eszkozok/lapgen/nyom.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/tesztek/teszt_nyom.py, eszkozok/lapgen/tesztek/teszt_hibafajta.py, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen_leltar.py, eszkozok/teszt_lapgen_leltar.py]
+ir: [eszkozok/lapgen/szoveg.py, eszkozok/lapgen/megjelenites/md/iro.py, eszkozok/lapgen/munkaszo.py, eszkozok/lapgen/fo.py, eszkozok/lapgen/konfig.py, eszkozok/lapgen/nyom.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/tesztek/teszt_nyom.py, eszkozok/lapgen/tesztek/teszt_hibafajta.py, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen_leltar.py, eszkozok/teszt_lapgen_leltar.py, eszkozok/lapgen/bemenet/kereszthiv.py, eszkozok/lapgen/tesztek/teszt_szerkezet.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py]
 fugg: []
 nem_fugg: [241, 250, 263]
 ---

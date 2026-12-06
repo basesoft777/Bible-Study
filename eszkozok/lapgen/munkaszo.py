@@ -36,17 +36,17 @@ MUNKASZO = (
     r'[\w-]+\.md\b',             # fájlnév a látható szövegben
 )
 _MUNKASZO_RX = re.compile(r'(?<!\w)(?:%s)' % '|'.join(MUNKASZO), re.I)
-_SZO_RX = re.compile(r'[^\W_]+')
+SZO_RX = re.compile(r'[^\W_]+')
 _MONDATHATAR_RX = re.compile(r'(?<=[.!?;])\s+')
-_MONDATVEG_RX = re.compile(r'(?<=[.!?])\s+')   # a pontosvessző utáni tagmondat nem új mondat
+MONDATVEG_RX = re.compile(r'(?<=[.!?])\s+')   # a pontosvessző utáni tagmondat nem új mondat
 # pont után nem mondathatár: rövidítés (ill., pl., vö., l.) vagy kisbetűs folytatás (a sorszám is: „a 3. pont”)
 _ROVIDITES = frozenset(('ill', 'pl', 'vö', 'l', 'kb', 'ún', 'uo', 'ld', 'sz', 'ford', 'kr', 'e', 'u'))
 _PONT_ELOTT_RX = re.compile(r'([^\W_]+)\.$')
-_CELLAHATAR_RX = re.compile(r'(?<!\\)\|')
-_ELVALASZTO_RX = re.compile(r'^\s*\|?\s*:?-{3,}')
+CELLAHATAR_RX = re.compile(r'(?<!\\)\|')
+ELVALASZTO_RX = re.compile(r'^\s*\|?\s*:?-{3,}')
 
 
-def _maszk(sor, fajtak):
+def maszk(sor, fajtak):
     """A sor szövege, amelyben csak a `fajtak` tartományai maradnak meg (a többi helyén szóköz), jelölés nélkül."""
     tiszta = jeloles_nelkul(sor.szoveg)
     ki = [' '] * len(tiszta)
@@ -76,7 +76,7 @@ def munkaszo_talalatok(sorok):
     """[(sorszám, talált alak, környezet)]: a belső munkaszavak a sablonszövegben."""
     ki = []
     for sorszam, sor in enumerate(sorok, start=1):
-        szoveg = _maszk(sor, (Fajta.SABLON,))
+        szoveg = maszk(sor, (Fajta.SABLON,))
         for m in _MUNKASZO_RX.finditer(szoveg):
             kornyezet = ' '.join(szoveg[max(0, m.start() - 50):m.end() + 30].split())
             ki.append((sorszam, m.group(0), kornyezet))
@@ -85,7 +85,7 @@ def munkaszo_talalatok(sorok):
 
 # a mondat eleje: jelölés vagy nyitó idézőjel után a szám; a sorszám („2.”) és a könyv rövidítése („1Móz”) nem szám;
 # a zárójel nem mondatkezdet („5. – 7. (3 szakasz)”: a sorszám után álló zárójeles szám a sorszám folytatása)
-_SZAMKEZDET_RX = re.compile(r'[\s*_>„-]*(\d+)(?![\d.]|[^\W\d_])')
+SZAMKEZDET_RX = re.compile(r'[\s*_>„-]*(\d+)(?![\d.]|[^\W\d_])')
 
 
 def szamkezdet_talalatok(sorok):
@@ -96,9 +96,9 @@ def szamkezdet_talalatok(sorok):
         if sor.szoveg.lstrip().startswith(('#', '|')):
             continue
         tiszta = jeloles_nelkul(sor.szoveg)
-        sablon = _maszk(sor, (Fajta.SABLON,))
-        for k, v in mondat_reszek(tiszta, _MONDATVEG_RX):
-            m = _SZAMKEZDET_RX.match(tiszta[:v], k)
+        sablon = maszk(sor, (Fajta.SABLON,))
+        for k, v in mondat_reszek(tiszta, MONDATVEG_RX):
+            m = SZAMKEZDET_RX.match(tiszta[:v], k)
             if m and not sablon[m.start(1)].isspace():
                 ki.append((sorszam, ' '.join(tiszta[m.start(1):v].split())[:80]))
     return ki
@@ -126,10 +126,10 @@ def tabla_ismetlesek(sorok, szo=None, cella=None):
         if elso is None:
             elso, fejlec = sorszam, True
             continue                       # a fejléc sora
-        if fejlec and _ELVALASZTO_RX.match(sor.szoveg):
+        if fejlec and ELVALASZTO_RX.match(sor.szoveg):
             fejlec = False
             continue
-        for oszlop, k, v, kulcs, n, _c in _cella_mondatok(sor, _maszk(sor, (Fajta.SABLON, Fajta.PROZA))):
+        for oszlop, k, v, kulcs, n, _c in _cella_mondatok(sor, maszk(sor, (Fajta.SABLON, Fajta.PROZA))):
             if n >= szo:
                 # ugyanaz az azonosság, mint a javításé (`_tabla_javit`): a mondat teljes szövege, az idézettel
                 # és a jelöléssel együtt; ami a javítás szerint két mondat, az a kapu szerint sem ismétlés
@@ -193,7 +193,7 @@ def _cella_mondatok(sor, lathato):
     """[(oszlop, kezdet, vég, kulcs)]: a sor celláinak mondatai a kapu bontása szerint (`tabla_ismetlesek`); a
     (kezdet, vég) a mondat helye a sor szövegében, a szélső szóközök nélkül; a kulcs a látható szavak sora."""
     ki = []
-    hatarok = [m.start() for m in _CELLAHATAR_RX.finditer(sor.szoveg)]
+    hatarok = [m.start() for m in CELLAHATAR_RX.finditer(sor.szoveg)]
     for oszlop, (a, b) in enumerate(zip(hatarok, hatarok[1:])):
         darab, eleje = lathato[a + 1:b], a + 1
         for k, v in mondat_reszek(darab):
@@ -202,15 +202,37 @@ def _cella_mondatok(sor, lathato):
             jobb = len(mondat.rstrip())
             if jobb <= bal:
                 continue
-            szavak = tuple(w.lower() for w in _SZO_RX.findall(mondat))
+            szavak = tuple(w.lower() for w in SZO_RX.findall(mondat))
             ki.append((oszlop, eleje + k + bal, eleje + k + jobb, ' '.join(szavak), len(szavak), a + 1))
     return ki
 
 
+def _jelzo(jel, uj):
+    """A forrásnyom jelének bővítése egy jelzővel (`athelyezett`, `vagott`; ebben a sorrendben, vesszővel)."""
+    jelzok = set(j for j in jel.split(',') if j) | {uj}
+    return ','.join(j for j in ('athelyezett', 'vagott') if j in jelzok)
+
+
 def _csere(sor, kezdet, veg, uj, fajta):
     """A sor (kezdet, vég) szakasza helyén `uj` (egy `fajta` tartomány); a többi tartomány eltolva, a szakasszal
-    átfedő tartomány a szakaszon kívüli részére vágva."""
+    átfedő tartomány a szakaszon kívüli részére vágva. A forrásnyom: a szakasz előtti marad, a utáni eltolódik, a
+    szakaszon belüli kiesik (a mondat a jegyzetbe költözik), a szakaszt körülvevő (a határokat is fedő) a bővült hosszra
+    nyúlik (`vagott`: benne van a betűjel), a részlegesen átfedő a szakaszon kívüli részére vágva (`vagott`)."""
     d = len(uj) - (veg - kezdet)
+    nyom = []
+    for x, y, h, jel in sor.nyom:
+        if y <= kezdet:
+            nyom.append((x, y, h, jel))
+        elif x >= veg:
+            nyom.append((x + d, y + d, h, jel))
+        elif x >= kezdet and y <= veg:
+            continue
+        elif x <= kezdet and y >= veg:
+            nyom.append((x, y + d, h, _jelzo(jel, 'vagott')))
+        elif x < kezdet:
+            nyom.append((x, kezdet, h, _jelzo(jel, 'vagott')))
+        else:
+            nyom.append((veg + d, y + d, h, _jelzo(jel, 'vagott')))
     tart = []
     for x, y, f in sor.tartomanyok:
         if y <= kezdet:
@@ -224,14 +246,17 @@ def _csere(sor, kezdet, veg, uj, fajta):
                 tart.append((veg + d, y + d, f))
     if uj:
         tart.append((kezdet, kezdet + len(uj), fajta))
-    return KeszSor(sor.szoveg[:kezdet] + uj + sor.szoveg[veg:], tuple(sorted(tart)))
+    return KeszSor(sor.szoveg[:kezdet] + uj + sor.szoveg[veg:], tuple(sorted(tart)),
+                   tuple(sorted(nyom, key=lambda t: (t[0], -t[1]))))
 
 
 def _resz(sor, kezdet, veg):
     """A sor (kezdet, vég) szakasza saját sorként, a fajta-térképével."""
     tart = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, f) for x, y, f in sor.tartomanyok
                  if x < veg and y > kezdet)
-    return KeszSor(sor.szoveg[kezdet:veg], tart)
+    nyom = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, h, _jelzo(jel, 'vagott') if x < kezdet or y > veg
+                  else jel) for x, y, h, jel in sor.nyom if x < veg and y > kezdet)
+    return KeszSor(sor.szoveg[kezdet:veg], tart, nyom)
 
 
 def _jegyzet_sor(szam, mondat):
@@ -246,8 +271,9 @@ def _jegyzet_sor(szam, mondat):
     elif szoveg[-1:] not in ('.', '!', '?'):
         tart.append((len(szoveg), len(szoveg) + 1, JELOLES))
         szoveg += '.'
+    nyom = tuple((x + len(jel), y + len(jel), h, _jelzo(j, 'athelyezett')) for x, y, h, j in mondat.nyom)
     return KeszSor(jel + szoveg, ((0, len(jel), JELOLES),) + tuple(
-        (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)))
+        (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)), nyom)
 
 
 def _tabla_javit(sorok, szo, cella):
@@ -255,7 +281,7 @@ def _tabla_javit(sorok, szo, cella):
     adatsorok = [i for i in range(2, len(sorok))]
     mondatok, helyek = {}, {}
     for i in adatsorok:
-        lathato = _maszk(sorok[i], (Fajta.SABLON, Fajta.PROZA))
+        lathato = maszk(sorok[i], (Fajta.SABLON, Fajta.PROZA))
         mondatok[i] = []
         for oszlop, k, v, kulcs, n, cella_eleje in _cella_mondatok(sorok[i], lathato):
             eredeti = sorok[i].szoveg[k:v]
@@ -290,7 +316,7 @@ def tabla_jegyzetek(sorok, szo=None, cella=None):
     cella = konfig.TABLA_ISMETLES_CELLA if cella is None else cella
     ki, i, n = [], 0, len(sorok)
     while i < n:
-        if not sorok[i].szoveg.lstrip().startswith('|') or i + 1 >= n or not _ELVALASZTO_RX.match(sorok[i + 1].szoveg):
+        if not sorok[i].szoveg.lstrip().startswith('|') or i + 1 >= n or not ELVALASZTO_RX.match(sorok[i + 1].szoveg):
             ki.append(sorok[i])
             i += 1
             continue

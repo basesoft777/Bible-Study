@@ -23,9 +23,12 @@ A bemeneti rétegből érkező nyers szöveg négyféle burkolóban jön, és a 
 A festékpróba (`festek.py`) a burkolók szöveges alakját jelzőszóval látja el; a jelzőszó a kész lapon
 megmutatja, ha egy belső mező a látható szövegbe szivárgott.
 """
+import contextlib
 import datetime
 import enum
+import os
 import re
+import sys
 
 # ---------------------------------------------------------------------------
 # Hibák
@@ -303,14 +306,85 @@ class Fajta(enum.Enum):
 _ENGEDELY = object()
 
 
-class Lathato:
-    """Látható szöveg: (fajta, szöveg) szegmensek változtathatatlan sora. Nem `str`."""
-    __slots__ = ('_szegmensek',)
+class Hivas:
+    """Egy szövegdarab forrásának nyoma (F266, a #241 Z17 lépése): melyik sablonkulcs (vagy kézi próza, idézet) adta,
+    milyen paraméterértékekkel, melyik függvény hívta. A lap szövegét nem befolyásolja: a `Lathato` egyenlősége és
+    hash-e nem veszi figyelembe.
 
-    def __init__(self, szegmensek, _engedely=None):
+    `ertekek`: (név, típus, kiírt szöveg, osztály) a sablon paramétereinek sorrendjében; az osztály szám- és
+    tizedes típusnál, valamint listánál `0` / `1` / `tobb` (negatív számnál `neg`), másnál üres.
+    `hivo`: `<modul a lapgen alatt, .py nélkül>:<függvény>`. `mashol`: `horgony`, ha a szöveget `cim_horgony()`
+    dolgozta fel, `prov`, ha `_prov_resz()` (nem látható szövegként használták)."""
+    __slots__ = ('kulcs', 'fajta', 'ertekek', 'hivo', 'mashol')
+
+    def __init__(self, kulcs, fajta, ertekek, hivo):
+        self.kulcs, self.fajta, self.ertekek, self.hivo = kulcs, fajta, ertekek, hivo
+        self.mashol = set()
+
+    def __repr__(self):
+        return '<Hivas %s (%s) %s>' % (self.kulcs, self.fajta, self.hivo)
+
+
+_GYUJTOK = []   # a nyom_gyujtes() aktív listái; a legbelsőbe regisztrál a hívás
+
+
+@contextlib.contextmanager
+def nyom_gyujtes():
+    """Amíg aktív, a `sablon()`, `proza()` és `idezet()` által létrehozott minden `Hivas` bekerül a visszaadott
+    listába (beágyazott gyűjtésnél a legbelsőbe)."""
+    lista = []
+    _GYUJTOK.append(lista)
+    try:
+        yield lista
+    finally:
+        _GYUJTOK.pop()
+
+
+_LAPGEN_UT = os.path.dirname(os.path.abspath(__file__))
+_KIHAGYOTT = {os.path.abspath(__file__), os.path.join(_LAPGEN_UT, 'bemenet', 'nyelv.py')}
+_FAJL_REL = {}   # co_filename -> a modul rövid útja a lapgen alatt (None: a hívó keretek közül kihagyott)
+
+
+def _hivo():
+    """A `sablon()`/`proza()`/`idezet()` első hívó kerete, amely nem a `szoveg.py` és nem a `bemenet/nyelv.py`."""
+    keret = sys._getframe(2)
+    while keret is not None:
+        fajl = keret.f_code.co_filename
+        if fajl not in _FAJL_REL:
+            ut = os.path.abspath(fajl)
+            _FAJL_REL[fajl] = None if ut in _KIHAGYOTT else os.path.splitext(
+                os.path.relpath(ut, _LAPGEN_UT))[0].replace(os.sep, '/')
+        rel = _FAJL_REL[fajl]
+        if rel is not None:
+            kod = keret.f_code
+            return '%s:%s' % (rel, getattr(kod, 'co_qualname', kod.co_name))
+        keret = keret.f_back
+    return '-'
+
+
+def _regisztral(hivas):
+    if _GYUJTOK:
+        _GYUJTOK[-1].append(hivas)
+    return hivas
+
+
+def _nyom_rendezes(nyom):
+    return tuple(sorted(nyom, key=lambda t: (t[0], -t[1])))
+
+
+class Lathato:
+    """Látható szöveg: (fajta, szöveg) szegmensek változtathatatlan sora. Nem `str`.
+
+    A `_nyom` a szöveg forrásnyoma: (kezdet, vég, Hivas) tartományok a szegmensek összefűzött szövegében (a
+    kiiras() koordinátáival, a horgony-szegmenssel együtt), (kezdet, -vég) szerint rendezve. Az egyenlőségbe és a
+    hash-be nem számít."""
+    __slots__ = ('_szegmensek', '_nyom')
+
+    def __init__(self, szegmensek, _engedely=None, _nyom=()):
         if _engedely is not _ENGEDELY:
             raise SzovegHiba('Lathato csak a proza(), a sablon() vagy az idezet() konstruktorral készülhet')
         object.__setattr__(self, '_szegmensek', tuple(s for s in szegmensek if s[1]))
+        object.__setattr__(self, '_nyom', _nyom_rendezes(_nyom))
 
     def __setattr__(self, nev, ertek):
         raise AttributeError('változtathatatlan')
@@ -338,7 +412,8 @@ def proza(kezi):
     """A kézi forrás egy rése vagy prózamezője, változatlanul."""
     if not isinstance(kezi, Kezi):
         raise SzovegHiba('proza(): csak Kezi értékből készülhet, nem ebből: %s' % type(kezi).__name__)
-    return Lathato(((Fajta.PROZA, kezi.szoveg),), _ENGEDELY)
+    hivas = _regisztral(Hivas('proza:' + kezi.mezo, 'proza', (), _hivo()))
+    return Lathato(((Fajta.PROZA, kezi.szoveg),), _ENGEDELY, ((0, len(kezi.szoveg), hivas),) if kezi.szoveg else ())
 
 
 def idezet(forrasszoveg):
@@ -346,7 +421,9 @@ def idezet(forrasszoveg):
     if not isinstance(forrasszoveg, Forrasszoveg):
         raise SzovegHiba('idezet(): csak Forrasszoveg értékből készülhet, nem ebből: %s'
                          % type(forrasszoveg).__name__)
-    return Lathato(((Fajta.IDEZET, forrasszoveg.szoveg),), _ENGEDELY)
+    hivas = _regisztral(Hivas('idezet:' + forrasszoveg.forras, 'idezet', (), _hivo()))
+    return Lathato(((Fajta.IDEZET, forrasszoveg.szoveg),), _ENGEDELY,
+                   ((0, len(forrasszoveg.szoveg), hivas),) if forrasszoveg.szoveg else ())
 
 
 # --- sablon ----------------------------------------------------------------
@@ -363,7 +440,7 @@ _DATUM_FORMA = {'': '%Y-%m-%d', 'pont': '%Y.%m.%d', 'nap': '%d'}
 _MAGANHANGZO = 'aáeéiíoóöőuúüűAÁEÉIÍOÓÖŐUÚÜŰ'
 
 
-def _nevelo(szoveg):
+def nevelo(szoveg):
     """A határozott névelő alakja a következő szó előtt: „a” vagy „az”.
 
     A szó elején álló jelölést (idézőjel, zárójel, csillag) átlépi. Számnál a kiejtett alak dönt:
@@ -492,10 +569,10 @@ def _nevelovel(kulcs, nev, szegmensek, modosito, masik_szoveg=None):
     alak = modosito.partition(':')[0]
     if alak not in ('a', 'A'):
         raise SablonHiba('%s: ismeretlen módosító a(z) %s helyőrzőn: %r' % (kulcs, nev, modosito))
-    nevelo = _nevelo(masik_szoveg if masik_szoveg is not None else ''.join(s[1] for s in szegmensek))
+    nevelo_szo = nevelo(masik_szoveg if masik_szoveg is not None else ''.join(s[1] for s in szegmensek))
     if alak == 'A':
-        nevelo = nevelo.capitalize()
-    return [(Fajta.SABLON, nevelo + ' ')] + szegmensek
+        nevelo_szo = nevelo_szo.capitalize()
+    return [(Fajta.SABLON, nevelo_szo + ' ')] + szegmensek
 
 
 def sablon(sor, **parameterek):
@@ -511,10 +588,12 @@ def sablon(sor, **parameterek):
     if hianyzo or folos:
         raise SablonHiba('%s: hiányzó paraméter: %s; fölös paraméter: %s' % (
             sor.kulcs, ', '.join(sorted(hianyzo)) or '–', ', '.join(sorted(folos)) or '–'))
-    szegmensek = []
+    hivo = _hivo()
+    szegmensek, gyerek, pos, hely = [], [], 0, {}
     for fajta, tartalom, modosito in sor._darabok:
         if fajta == 'szoveg':
             szegmensek.append((Fajta.SABLON, tartalom))
+            pos += len(tartalom)
             continue
         tipus, arg = sor.parameterek[tartalom]
         ertek = parameterek[tartalom]
@@ -527,12 +606,20 @@ def sablon(sor, **parameterek):
             elem_tipus, _, elem_arg = arg.partition(':')
             elvalasztok = (modosito or '').split('|')
             koztes, utolso = elvalasztok[0], elvalasztok[-1]
+            elso = len(szegmensek)
             for i, elem in enumerate(ertek):
                 if isinstance(elem, str):
                     raise SzovegHiba('%s: a(z) %s lista eleme nyers szöveg' % (sor.kulcs, tartalom))
                 if i:
-                    szegmensek.append((Fajta.SABLON, utolso if i == len(ertek) - 1 else koztes))
-                szegmensek.extend(_skalar_szegmensek(sor.kulcs, tartalom, elem_tipus, elem_arg, elem, None))
+                    elv = utolso if i == len(ertek) - 1 else koztes
+                    szegmensek.append((Fajta.SABLON, elv))
+                    pos += len(elv)
+                reszek = _skalar_szegmensek(sor.kulcs, tartalom, elem_tipus, elem_arg, elem, None)
+                if elem_tipus == 'lathato':
+                    gyerek.extend((x + pos, y + pos, h) for x, y, h in elem._nyom)
+                szegmensek.extend(reszek)
+                pos += sum(len(s[1]) for s in reszek)
+            hely.setdefault(tartalom, (elso, len(szegmensek)))
         else:
             reszek = _skalar_szegmensek(sor.kulcs, tartalom, tipus, arg, ertek, modosito)
             masik_szoveg = None
@@ -543,8 +630,35 @@ def sablon(sor, **parameterek):
                 m_tipus, m_arg = sor.parameterek[masik]
                 masik_szoveg = ''.join(s[1] for s in _skalar_szegmensek(sor.kulcs, masik, m_tipus, m_arg,
                                                                          parameterek[masik], None))
-            szegmensek.extend(_nevelovel(sor.kulcs, tartalom, reszek, modosito, masik_szoveg))
-    return Lathato(_osszevon(szegmensek), _ENGEDELY)
+            kesz = _nevelovel(sor.kulcs, tartalom, reszek, modosito, masik_szoveg)
+            elotag = len(kesz) - len(reszek)   # a névelő szegmense (0 vagy 1) a paraméter szövege előtt
+            elotag_hossz = sum(len(s[1]) for s in kesz[:elotag])
+            if tipus == 'lathato':
+                gyerek.extend((x + pos + elotag_hossz, y + pos + elotag_hossz, h) for x, y, h in ertek._nyom)
+            hely.setdefault(tartalom, (len(szegmensek) + elotag, len(szegmensek) + len(kesz)))
+            szegmensek.extend(kesz)
+            pos += sum(len(s[1]) for s in kesz)
+    ertekek = []
+    for nev, (tipus, arg) in sor.parameterek.items():
+        elso, veg = hely[nev]
+        kiirt = ''.join(s[1] for s in szegmensek[elso:veg])[:_NYOM_ERTEK_HOSSZ]
+        ertekek.append((nev, 'lista(%s)' % arg if tipus == 'lista' else tipus, kiirt,
+                        _osztaly(tipus, parameterek[nev])))
+    hivas = _regisztral(Hivas(sor.kulcs, 'sablon', tuple(ertekek), hivo))
+    sajat = [(0, pos, hivas)] if pos else []
+    return Lathato(_osszevon(szegmensek), _ENGEDELY, sajat + gyerek)
+
+
+_NYOM_ERTEK_HOSSZ = 200
+
+
+def _osztaly(tipus, ertek):
+    """A paraméter értékosztálya a nyomhoz: szám/tizedes és lista esetén `0` / `1` / `tobb` (negatív: `neg`)."""
+    if tipus in ('szam', 'tizedes'):
+        return 'neg' if ertek < 0 else '0' if ertek == 0 else '1' if ertek == 1 else 'tobb'
+    if tipus == 'lista':
+        return '0' if not ertek else '1' if len(ertek) == 1 else 'tobb'
+    return ''
 
 
 def mondatkezdo(lathato):
@@ -566,7 +680,7 @@ def mondatkezdo(lathato):
             break       # a betű előtt jelölésen kívüli más jel áll
         szegmensek[i] = (fajta, szoveg[:j] + szoveg[j].upper() + szoveg[j + 1:])
         break
-    return Lathato(szegmensek, _ENGEDELY)
+    return Lathato(szegmensek, _ENGEDELY, lathato._nyom)
 
 
 def mondatzaro(lathato):
@@ -579,12 +693,16 @@ def mondatzaro(lathato):
     if not szoveg or szoveg[-1] in '.!?…*_':
         return lathato
     szegmensek = list(lathato._szegmensek)
+    p = 0
     for i in range(len(szegmensek) - 1, -1, -1):
         fajta, sz = szegmensek[i]
         if fajta is not Fajta.HORGONY and sz.strip():
             szegmensek[i] = (fajta, sz.rstrip() + '.' + sz[len(sz.rstrip()):])
+            p = sum(len(s[1]) for s in szegmensek[:i]) + len(sz.rstrip())
             break
-    return Lathato(szegmensek, _ENGEDELY)
+    # a pont a p helyére kerül: a p-n vagy után kezdődő tartomány tolódik, a p-t elérő vagy átfedő a pontot is fedi
+    nyom = [(x + 1 if x >= p else x, y + 1 if y >= p else y, h) for x, y, h in lathato._nyom]
+    return Lathato(szegmensek, _ENGEDELY, nyom)
 
 
 def _osszevon(szegmensek):
@@ -602,11 +720,12 @@ def _osszevon(szegmensek):
 
 class Kiirt:
     """A kiírt látható szöveg és a fajta-térképe: (kezdet, vég, fajta) tartományok a szövegben."""
-    __slots__ = ('szoveg', 'tartomanyok')
+    __slots__ = ('szoveg', 'tartomanyok', 'nyom')
 
-    def __init__(self, szoveg, tartomanyok):
+    def __init__(self, szoveg, tartomanyok, nyom=()):
         self.szoveg = szoveg
         self.tartomanyok = tartomanyok
+        self.nyom = nyom   # (kezdet, vég, Hivas) a szövegben (a Lathato forrásnyoma)
 
 
 def kiiras(lathato):
@@ -619,7 +738,7 @@ def kiiras(lathato):
         darabok.append(szoveg)
         tartomanyok.append((hol, hol + len(szoveg), fajta))
         hol += len(szoveg)
-    return Kiirt(''.join(darabok), tuple(tartomanyok))
+    return Kiirt(''.join(darabok), tuple(tartomanyok), lathato._nyom)
 
 
 _CIM_HORGONY_TILTOTT_RX = re.compile(r'[^\w\- ]')
@@ -640,6 +759,8 @@ def cim_horgony(cim):
     képződik), látható szöveg nem lesz belőle."""
     if not isinstance(cim, Lathato):
         raise SzovegHiba('cim_horgony(): Lathato kell')
+    for _k, _v, hivas in cim._nyom:
+        hivas.mashol.add('horgony')
     szoveg = ''.join(szegmens[1] for szegmens in cim._szegmensek)
     return Horgony(_CIM_HORGONY_TILTOTT_RX.sub('', szoveg.lower()).strip().replace(' ', '-'))
 
@@ -691,6 +812,8 @@ def _prov_resz(ertek):
     if isinstance(ertek, Nev):
         return ertek._nev
     if isinstance(ertek, Lathato):
+        for _k, _v, hivas in ertek._nyom:
+            hivas.mashol.add('prov')
         return ''.join(s[1] for s in ertek._szegmensek)
     if isinstance(ertek, enum.Enum):
         return '%s' % (ertek.value,)

@@ -26,7 +26,7 @@ from lapgen.bemenet import olvasoi_indok as olvasoi_be
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.ertekek import AjanlasFajta, Dontes, Gyujtemeny
 from lapgen.szoveg import Igehely, MotivumId, Strong, SzovegHiba, prov
-from lapgen.szoveg import _nevelo as _sablon_nevelo
+from lapgen.szoveg import nevelo as _sablon_nevelo
 
 _TSK_OSZLOPOK = ('Igehely', 'Kapcsolódó igehely', 'Votes')
 _MEGF_OSZLOPOK = ('igehely_karoli', 'igehely_kjv', 'igehely_mt', 'osztaly', 'forras')

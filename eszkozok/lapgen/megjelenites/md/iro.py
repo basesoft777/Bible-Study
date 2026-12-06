@@ -10,6 +10,7 @@ Ez az egyetlen modul, amely a `Lathato` értéket szöveggé alakítja (`kiiras`
 Nyers `str` darab nem adható át. Minden kiírt sorhoz fajta-térkép készül (melyik karakter próza,
 sablon, idézet, megjegyzés vagy jelölés); ezt használja a festékpróba és az alakosztály-kapu.
 """
+import bisect
 import re
 
 from lapgen.konfig import NEZET_KIZARASOK, NEZET_TUDOMANYOS
@@ -107,12 +108,15 @@ _CELLA_ZAR = _jel(' |')
 
 
 class KeszSor:
-    """Egy kiírt sor és a fajta-térképe: (kezdet, vég, fajta) tartományok."""
-    __slots__ = ('szoveg', 'tartomanyok')
+    """Egy kiírt sor és a fajta-térképe: (kezdet, vég, fajta) tartományok. A `nyom` a szöveg forrásnyoma:
+    (kezdet, vég, Hivas, jel) tartományok (F266); a `jel` vesszővel elválasztott jelzők (`vagott`, `athelyezett`),
+    a lap szövegébe és a fajta-térképbe nem számít."""
+    __slots__ = ('szoveg', 'tartomanyok', 'nyom')
 
-    def __init__(self, szoveg, tartomanyok):
+    def __init__(self, szoveg, tartomanyok, nyom=()):
         self.szoveg = szoveg
         self.tartomanyok = tartomanyok
+        self.nyom = nyom
 
 
 # A CommonMark 6. típusú HTML-blokkjának nyitótagjai: az ilyen tagal kezdődő sort a Markdown nem dolgozza fel.
@@ -139,15 +143,17 @@ def _kodspanban(szoveg, hol):
     return any(m.start(2) <= hol < m.end(2) for m in _KODSPAN_RX.finditer(szoveg))
 
 
-def _idezet_vedve(szoveg, tartomanyok):
+def _idezet_vedve(szoveg, tartomanyok, nyom=()):
     """Az idézett forrásszöveg `*` jele elé `\\` kerül: az adatsor alakja megmarad (pl. a Chain Lineage / BiblIndex
     műcím záró csillaga, „Capita contra Gaium (Apologia)*”), de a Markdown nem olvassa kiemelésnek, és a sablon `*{mu}*`
     dőltje nem törik el. A `\\` szerkezeti jelölés (JELOLES), az idézet tartománya a forrás szövegét fedi.
     HTML-környezetben (`_html_ben`) és kódspanban (`_kodspanban`) a `\\` betű szerint látszana, ott a csillag
-    változatlan; nyers HTML-karakterkód nem lehet (`olvasoi_kapu.NYERS_KOD_RX`)."""
+    változatlan; nyers HTML-karakterkód nem lehet (`olvasoi_kapu.NYERS_KOD_RX`).
+    A forrásnyom is tolódik: az eredeti `p` helyen álló beszúrás a `p`-n vagy után kezdődő tartományt tolja, a
+    `p`-t belül átfedő tartomány végét tolja, a `p`-ig érő tartományt nem. Visszatér: (szöveg, fajta-térkép, nyom)."""
     if '*' not in szoveg:
-        return szoveg, tartomanyok
-    reszek, uj, hol = [], [], 0
+        return szoveg, tartomanyok, nyom
+    reszek, uj, hol, beszurasok = [], [], 0, []
     for kezdet, veg, fajta in tartomanyok:
         eleje = kezdet
         if fajta is Fajta.IDEZET:
@@ -158,6 +164,7 @@ def _idezet_vedve(szoveg, tartomanyok):
                     reszek.append(szoveg[eleje:p])
                     uj.append((hol, hol + p - eleje, fajta))
                     hol += p - eleje
+                beszurasok.append(p)
                 reszek.append('\\')
                 uj.append((hol, hol + 1, JELOLES))
                 hol += 1
@@ -166,7 +173,10 @@ def _idezet_vedve(szoveg, tartomanyok):
             reszek.append(szoveg[eleje:veg])
             uj.append((hol, hol + veg - eleje, fajta))
             hol += veg - eleje
-    return ''.join(reszek), tuple(uj)
+    beszurasok.sort()
+    nyom = tuple((x + bisect.bisect_right(beszurasok, x), y + bisect.bisect_left(beszurasok, y), h, jel)
+                 for x, y, h, jel in nyom)
+    return ''.join(reszek), tuple(uj), nyom
 
 
 def _megjegyzes_szoveg(proveniencia):
@@ -184,7 +194,7 @@ class Lapiro:
 
     def sor(self, *darabok):
         """Egy sor a darabokból. Üres hívás üres sort ad."""
-        reszek, tartomanyok, hol = [], [], 0
+        reszek, tartomanyok, nyom, hol = [], [], [], 0
         for darab in darabok:
             if isinstance(darab, Lathato):
                 kiirt = kiiras(darab)
@@ -192,6 +202,7 @@ class Lapiro:
                     raise SzovegHiba('a látható szöveg nem tartalmazhat sortörést')
                 reszek.append(kiirt.szoveg)
                 tartomanyok.extend((hol + k, hol + v, f) for k, v, f in kiirt.tartomanyok)
+                nyom.extend((hol + k, hol + v, h, '') for k, v, h in kiirt.nyom)
                 hol += len(kiirt.szoveg)
             elif isinstance(darab, Proveniencia):
                 szoveg = _megjegyzes_szoveg(darab)
@@ -205,7 +216,7 @@ class Lapiro:
             else:
                 raise SzovegHiba('az író csak Lathato, Proveniencia vagy Jel darabot fogad el, nem ezt: %s'
                                  % type(darab).__name__)
-        self._sorok.append(KeszSor(*_idezet_vedve(''.join(reszek), tuple(tartomanyok))))
+        self._sorok.append(KeszSor(*_idezet_vedve(''.join(reszek), tuple(tartomanyok), tuple(nyom))))
 
     def ures(self):
         self.sor()
