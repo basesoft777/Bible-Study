@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "0321fb94"
+   "commit": "48f2dd96"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8386,6 +8386,102 @@
      "✅"
     ],
     "sor": 982,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1055",
+    "feladat": "A TEREMT-001 döntésnapló-indoklásainak két adatszöveg-hibája (O51/O21)",
+    "kerdes": "A „<szó>” csoportjának szava” és az „ἄβυσσος-t ír” adatszöveg olvasói alakja hova kerüljön?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 983,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1056",
+    "feladat": "A Károli Jób 41 versszámozása (O66 gyökere)",
+    "kerdes": "A konkordancia/Karoli_versmegfeleltetes.tsv a Jób 41 34 sorát KJV (Károli = KJV = MT) osztályban hozza, holott KJV 41:1–8 = MT 40:25–32, KJV 41:9–34 = MT 41:1–26.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 984,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1057",
+    "feladat": "A Károli 4Móz 30 és Hós 12 versszámozása (a Jób 41-gyel azonos hibafajta)",
+    "kerdes": "A konkordancia/Karoli_versmegfeleltetes.tsv a 4Móz 30 16 és a Hós 12 14 sorát KJV (Károli = KJV = MT) osztályban hozza, holott a Károli a 4Móz 29:39-be, ill. a Hós 11:11-be vonta a KJV 29:40-et (= MT 30:1), ill. a KJV 11:12-t (= MT 12:1): Károli 30:n = MT 30:n+1, Károli 12:n = MT 12:n+1. Tanú: a F146 mérése (naplok/F146_mt_felmeres.tsv, 30/30 sor `elteres`, `rendben`, J ≥ 0,75, 1-1) és a határvers első héber szava (TAHOT 4Móz 30:1 = Macula NUM 30:2, H1696; TAHOT Hós 12:1 = Macula HOS 12:2, H0669; naplok/F241_Z16_versmegf.py). Az Ézs 8 nem hibás (Károli 8:1–22 = KJV = MT 8:1–22; a Károli az MT 8:23-at a 9:1-be vonja).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 985,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1058",
+    "feladat": "A TEREMT-001 két elutasítási okának megjegyzés-alakja („ἄβυσσος-t”)",
+    "kerdes": "A 3. szakasz okainak táblájában az „ἄβυσσος-t ír/fordítja” alak a motívumadat (adat/elutasitasi_okok.tsv megjegyzés) szövege; a DT869 kapu a cellától csak kezdőbetű-eltérést enged.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 986,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1059",
+    "feladat": "Azonos mondat egy tábla oszlopában (a tábla-oszlop ismétlés)",
+    "kerdes": "Ha egy tábla egy oszlopának legalább 3 cellája azonos, legalább 8 szavas mondatot hoz, hogyan álljon a lapon?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 987,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1060",
+    "feladat": "Az 5. szakasz címe (a `lexikon2` lapon „A görög Ószövetség fordításának szóválasztásai”, a régi lapon és a mondatlistán „LXX-fordítói döntések”)",
+    "kerdes": "Milyen címen álljon a lapon a Septuaginta-összevetés szakasza?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 988,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1061",
+    "feladat": "A generátor próbája a küszöböt elért többi lexikonmotívumon a merge előtt",
+    "kerdes": "Lefusson-e a generátor a három lapon kívül más motívumon is (csak az, hogy a lap elkészül-e, vagy új ellenőrzésen megáll)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 989,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1062",
+    "feladat": "A HAMART-001 két nagy jegyzetes táblája (a 3. szakasz okai-táblája, 31 jegyzet; a kereszthivatkozásból vizsgált helyek táblája, 22 jegyzet) és minden tábla, ahol a jegyzetes alak sok jegyzetet adna",
+    "kerdes": "A tábla-oszlop ismétlés (DT1059) jegyzetes alakja a nagy táblákon nehezen követhető (az integrátor átolvasása, naplok/F241_Z16_atolvasas.md, C rész): maradjon-e, vagy más alak kell?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 990,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

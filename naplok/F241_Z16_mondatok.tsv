@@ -112,7 +112,7 @@ Ism	sablon	e2.jelentes.nincs_hozzarendeles	*(ehhez a helyhez itt nem szerepel sz
 Ism	sablon	e2.ubs.nincs_hozzarendeles	— *(ehhez a helyhez itt nem szerepel szótári jelentés)*	—	2. Előfordulások, a tábla UBS-oszlopa
 Ism	sablon	e2.ures_jel	(új kulcs)	A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt
 CR2	sablon	e2.ures_jel.oszlop	(új kulcs)	A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” más oszlopban is áll; a mai három lapon nem)
-DT-F241zzf	sablon	cim.lxx	A görög Ószövetség fordításának szóválasztásai	A Septuaginta görög megfelelői	5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla
+DT1060	sablon	cim.lxx	A görög Ószövetség fordításának szóválasztásai	A Septuaginta görög megfelelői	5. szakasz címe, tartalomjegyzék, lapon belüli hivatkozás és horgony, licenctábla
 G7-1	sablon	e2.jegyzet.mondatok.igazolassal	(új kulcs)	{igazolas} {mondatok|; }.	2 · 2. Előfordulások, a tábla alatti jegyzet (több szavas vagy szópáros sor, igazolással; ISTENTISZT-001)
 A113	sablon	e2.ures_jel.ubs	(új kulcs)	A »—« az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.	2 · 2. Előfordulások, a tábla alatt (ha a „—” csak az UBS-oszlopban áll)
 A116	sablon	e2.igazolas.heber	A STEPBible héber szövege igazolja.	A szó a STEPBible héber szövegében áll.	2. Előfordulások, a tábla alatti jegyzet
