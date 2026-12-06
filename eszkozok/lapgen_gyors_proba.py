@@ -163,14 +163,87 @@ def szo_be(gyoker=ROOT):
     return szo_all, versek
 
 
-def kapu(lapok, sablonok, konyvek=None, csoportok=None, szo=None):
+def homograf_be(gyoker=ROOT):
+    """A tulajdonnévi homográf görög Strong-számok halmaza (`{'G4195', …}`; F270, HF35–HF37): azok a G-számok, amelyek
+    B35-lemmája kisbetűs köznév, szótári alakjuk viszont tulajdonnév. A szabály a generátoré (`szamitas.lxx.
+    lemma_tulajdonnevi`, egy szabály, egy hely); a kapu fájlt nem olvas, ez a hívó."""
+    from types import SimpleNamespace
+    from lapgen import bemenet
+    from lapgen.bemenet import szavak as szavak_be
+    from lapgen.bemenet import szotari as szotari_be
+    from lapgen.szamitas import lxx
+    from lapgen.szoveg import Strong
+    b = bemenet.Bemenet(gyoker)
+    f = SimpleNamespace(kiejtes=szavak_be.kiejtes(b))
+    return frozenset(kod for kod, lemma in szotari_be.lxx_lemmak(b).items()
+                     if kod.startswith('G') and lxx.lemma_tulajdonnevi(f, Strong(kod), SimpleNamespace(ertek=lemma)))
+
+
+def motivum_versek_be(motivum, gyoker=ROOT):
+    """A motívum minden versének igehely-kódja a lap alakjában (F270, HF30): a motívum előfordulás-sorainak (B03) Károli-
+    versei, ahogy a generátor a motívum verseit veszi (`szamitas.szocikkek._Forrasok.versek`); a kapu fájlt nem olvas."""
+    from lapgen import bemenet
+    from lapgen.szoveg import MotivumId
+    b = bemenet.Bemenet(gyoker)
+    azonosito = motivum if isinstance(motivum, MotivumId) else MotivumId(motivum)
+    karoli, konyvek = bemenet.b07_karoli(b), bemenet.b63_konyvek(b)
+    return frozenset(konyvek.lap_igehely(v).kod for s in bemenet.b03_elofordulasok(b, azonosito)
+                     for v in karoli.versek(s.igehely))
+
+
+def karoli_talalat_be(gyoker=ROOT):
+    """`karoli_talalat(kulcsszó | kulcsszavak tuple-je) -> int` (F270, K8): a teljes Károliban kereső olvasó találata (a
+    `bemenet.karoli_kereso` indexéből; tuple esetén a szavak együtt keresve: a találatok metszete)."""
+    from lapgen import bemenet
+    from lapgen.bemenet import karoli_kereso as kereso_be
+    kereso = kereso_be.karoli_kereso(bemenet.Bemenet(gyoker))
+
+    def karoli_talalat(kulcsszavak):
+        szavak = (kulcsszavak,) if isinstance(kulcsszavak, str) else tuple(kulcsszavak)
+        return len(set.intersection(*(kereso.versek(k) for k in szavak)))
+
+    return karoli_talalat
+
+
+def irott_alak_be(gyoker=ROOT):
+    """`irott_alak(strong, nyelv) -> bool` (F270, HF41): a BDB-gyorsítótárban (B24) van-e írott alak a (Strong, nyelv)
+    párra (`bemenet.nyelvi_hatter.b24_irott_alakok`)."""
+    from lapgen import bemenet
+    from lapgen.bemenet import nyelvi_hatter
+    irott = nyelvi_hatter.b24_irott_alakok(bemenet.Bemenet(gyoker))
+    return lambda strong, nyelv: bool(irott.get((strong, nyelv)))
+
+
+def strong_szohoz_be(gyoker=ROOT):
+    """`strong_szohoz(szó szövege) -> héber Strong-kód | None` (F270, HF41): a „↳ szótő” sor szava (`חָמַס (chámasz)`) a
+    szótári lemmából (B10); csak ha egyetlen alap-Strong-szám tartozik hozzá (a `H6087a`/`H6087b` változat egy: `H6087`)."""
+    import unicodedata
+    from lapgen import bemenet
+    from lapgen.bemenet import szavak as szavak_be
+    pontos, _alap, _rovid = szavak_be.b10_lemmak(bemenet.Bemenet(gyoker))
+    forditott = {}
+    for kod, (lemma, _atiras) in pontos.items():
+        if kod.startswith('H'):
+            forditott.setdefault(unicodedata.normalize('NFC', lemma.split(',')[0].strip()), set()).add(kod.rstrip('abcdefgh'))
+
+    def strong_szohoz(szo):
+        kodok = forditott.get(unicodedata.normalize('NFC', szo.split(' (')[0].strip()), ())
+        return next(iter(kodok)) if len(kodok) == 1 else None
+
+    return strong_szohoz
+
+
+def kapu(lapok, sablonok, konyvek=None, csoportok=None, szo=None, hivo=None):
     """{nézet: [Talalat]} a kész sorokon; `konyvek` híján a bemeneti rétegből. A `csoportok` a laphoz (motívumonként)
     tartozó csoportok (`csoportok_be`); nélkülük a `CSOPORT_ELSO` kapu nem talál. A `szo` a (`szo_all`, `versek`) pár
-    (`szo_be`); nélküle a 12–15. fajta nem talál."""
+    (`szo_be`); nélküle a 12–15. fajta nem talál. A `hivo` a 16–22. fajta hívó-adata: szótár a `homograf`,
+    `motivum_versek`, `karoli_talalat`, `irott_alak`, `strong_szohoz` kulccsal (`homograf_be` stb.); nélküle a hívó-adatot igénylők nem
+    találnak."""
     from lapgen import hibafajta
     konyvek = konyvek_be() if konyvek is None else konyvek
     szo_all, versek = szo if szo is not None else (None, None)
-    return {nezet: hibafajta.talalatok(sorok, sablonok, konyvek, csoportok, szo_all, versek)
+    hivo = hivo or {}
+    return {nezet: hibafajta.talalatok(sorok, sablonok, konyvek, csoportok, szo_all, versek, **hivo)
             for nezet, sorok in lapok.items()}
 
 
@@ -250,6 +323,8 @@ def main(argv=None):
         return 2
     sablonok = sablonok_be()
     konyvek = konyvek_be()
+    homograf_, karoli_talalat_, irott_alak_ = homograf_be(), karoli_talalat_be(), irott_alak_be()
+    strong_szohoz_ = strong_szohoz_be()
     t_ossz = time.perf_counter()
     bukas, jelzes, tsv_sorok = [], [], []
     for azonosito in a.id:
@@ -279,9 +354,12 @@ def main(argv=None):
         eredmeny = {}
         csoportok = csoportok_be(azonosito)
         szo = szo_be()
+        hivo = {'homograf': homograf_, 'motivum_versek': motivum_versek_be(azonosito),
+                'karoli_talalat': karoli_talalat_, 'irott_alak': irott_alak_,
+                'strong_szohoz': strong_szohoz_}
         for nezet, sorok in lapok.items():
             t1 = time.perf_counter()
-            eredmeny[nezet] = kapu({nezet: sorok}, sablonok, konyvek, csoportok, szo)[nezet]
+            eredmeny[nezet] = kapu({nezet: sorok}, sablonok, konyvek, csoportok, szo, hivo)[nezet]
             print('  %-10s %5d sor, kapu %.2f mp' % (nezet, len(sorok), time.perf_counter() - t1))
         print('  visszaolvasás (nyom oda-vissza): %.2f mp' % t_olv)
         for sor in fajta_tabla(eredmeny):
