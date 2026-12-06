@@ -25,7 +25,6 @@ import re
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
-from lapgen.bemenet import elofordulas as elofordulas_be
 from lapgen.bemenet import lxx as lxx_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szamitas.szotari_tipusok import Szo
@@ -142,6 +141,7 @@ class Osszevetes:
     par_nevek: Tuple[Szo, ...] = ()    # a párral bíró szavak szótári alakja (a mondatokhoz)
     fok: Optional[HidFok] = None
     nincs_gorog: bool = False
+    szo_versek: Tuple[Tuple[Strong, Tuple[str, ...]], ...] = ()   # szavanként a szó saját versei (kódok; F270)
 
 
 def _szamlalo(itelet_lista):
@@ -224,9 +224,14 @@ class _Szamito:
     def _latott(self, lemma):
         self.latott.add(lemma.ertek)
 
-    def vers_itelet(self, vers, sor_tokenek):
-        """(heber_tokenek, LxxSor az újraminősítés előtt, a görög megfelelő nyers szövegei az összevetéshez)."""
-        tokenek = self._kulcsszo_tokenek(sor_tokenek, vers)
+    def vers_itelet(self, vers, sor_tokenek, sajat=False):
+        """(heber_tokenek, LxxSor az újraminősítés előtt, a görög megfelelő nyers szövegei az összevetéshez).
+
+        `sajat=True` (F270, a 4.6 szavankénti számlálója): a szó saját ítélete. Nincs `_kulcsszo_tokenek`-helyettesítés
+        (a sor szava marad, nem a versben álló pár-szó), az egyező csak a token saját görög megfelelője (a `_van_par`
+        mércéje: SECE-megfelelő vagy szócsaládja), a döntések a tokenre szűrve. `sajat=False`: a mai viselkedés (az 5.
+        szakasz táblája)."""
+        tokenek = sor_tokenek if sajat else self._kulcsszo_tokenek(sor_tokenek, vers)
         heber = next((h for h in (self.heber_szo(vers, t) for t in tokenek) if h is not None), None)
         szavak = self.szeptuaginta.szavak(vers)
         if szavak is None:
@@ -239,6 +244,9 @@ class _Szamito:
         # a kisbetűs lemma tulajdonnévi Strong-számon (O82, homográf) nem a motívum szava (code-review 4.)
         egyezo = [w for w in szavak if w.strong is not None and w.strong in self.gorog
                   and self._strong_lemmahoz(w.strong, w.lemma) is not None]
+        if egyezo and sajat:
+            eq = {e for t in tokenek for e in self.sece.megfelelo_strongok(t)}
+            egyezo = [w for w in egyezo if w.strong in eq or any(self.sece.csalad(e, w.strong) for e in eq)]
         if egyezo:
             # N196 (b), szerkesztői döntés: a több lemmás társítás részenként szűr
             sajat = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas
@@ -259,7 +267,7 @@ class _Szamito:
             self._latott(w.lemma)
             return tokenek, LxxSor(vers, lxx, heber, gorog, Itelet.EGYEZO), (w.alak.ertek, w.lemma.ertek)
         dontesek = self.dontesek.vershez(vers)
-        if tokenek is not sor_tokenek:
+        if sajat or tokenek is not sor_tokenek:
             dontesek = tuple(d for d in dontesek if d.heber in tokenek)
         if dontesek:
             d = dontesek[0]
@@ -305,10 +313,39 @@ def _ujraminosit(szamito, sor, tokenek, nyers):
     return sor
 
 
+def _szavankent(f):
+    """A 4.6 szavankénti számlálója szavanként, a szó saját verseiből (F270, HF13/HF14/HF32/HF33): a motívum héber
+    szavain (az ószövetségi sorokban az első előfordulás rendjében) a szó versei `f.szo_versei` szerint (csak
+    ószövetségi könyvből), versenként a szó saját ítélete (`vers_itelet(sajat=True)`, újraminősítéssel). Külön
+    `_Szamito` példányon fut, hogy a `latott`/`_potlas` mellékhatás ne érje az 5. szakasz kiejtés-pótlását.
+    Kimenet: (SzoSzamlalo-k, {szó: a versei kódjainak listája})."""
+    sz = _Szamito(f)
+    szavak = []
+    for s in f.sorok:
+        if f.konyvek.ujszovetsegi(s.igehely.konyv):
+            continue
+        for st in s.strongok:
+            if st.heber and st not in szavak:
+                szavak.append(st)
+    ki, versek_kodok = [], {}
+    for h in szavak:
+        lista, kodok = [], []
+        for vers in f.szo_versei(h):
+            if f.konyvek.ujszovetsegi(vers.konyv):
+                continue
+            tokenek, sor, nyers = sz.vers_itelet(vers, (h,), sajat=True)
+            sor = _ujraminosit(sz, sor, tokenek, nyers)
+            lista.append(sor.itelet)
+            kodok.append(vers.kod)
+        ki.append(SzoSzamlalo(h, _szamlalo(lista)))
+        versek_kodok[h] = kodok
+    return tuple(ki), versek_kodok
+
+
 def osszevetes(f):
     """Az összevetés a motívum ószövetségi sorain (a helyek kánoni rendjében, Z13, O28), versenként."""
     szamito = _Szamito(f)
-    sorok, szamolt, nyers_gorog = [], [], []
+    sorok, nyers_gorog = [], []
     for s in f.sorok:
         if f.konyvek.ujszovetsegi(s.igehely.konyv):
             continue
@@ -318,30 +355,36 @@ def osszevetes(f):
             sor = _ujraminosit(szamito, sor, tokenek, nyers)
             sorok.append(sor)
             nyers_gorog.append(nyers)
-            szamolt.append((tokenek, sor.itelet))
-    szavankent = {}
-    for tokenek, it in szamolt:
-        for h in tokenek:
-            szavankent.setdefault(h, []).append(it)
-    szamlalo = _szamlalo(it for _t, it in szamolt)
+    szavankent, szo_versek = _szavankent(f)
+    szamlalo = _szamlalo(sor.itelet for sor in sorok)
     modell = Osszevetes(
-        sorok=tuple(sorok), szamlalo=szamlalo,
-        szavankent=tuple(SzoSzamlalo(h, _szamlalo(lista)) for h, lista in szavankent.items()),
+        sorok=tuple(sorok), szamlalo=szamlalo, szavankent=szavankent,
         par_szavak=szamito.par, gorog_szavak=szamito.gorog,
-        par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo), nincs_gorog=not szamito.gorog)
-    _kapu_szavankent(modell, szamolt, f.motivum)
+        par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo), nincs_gorog=not szamito.gorog,
+        szo_versek=tuple((h, tuple(k)) for h, k in szo_versek.items()))
+    _kapu_szavankent(modell, f.motivum)
     _kapu_egyforras(szamito, modell, nyers_gorog, f.motivum)
     return modell
 
 
-def _kapu_szavankent(modell, szamolt, motivum):
-    """A szavankénti összeg egyszavas soroknál az összesítés (a régi `_lxx_ujraminosit` kapuja)."""
-    if all(len(t) == 1 for t, _i in szamolt):
-        for m in Itelet:
-            osszeg = sum(getattr(sz.szamlalo, m.value) for sz in modell.szavankent)
-            if osszeg != getattr(modell.szamlalo, m.value):
-                raise KapuHiba('%s: a 4.6 szavankénti összege (%s=%d) eltér az 5. szakasz összesítésétől (%d)'
-                               % (motivum.kod, m.value, osszeg, getattr(modell.szamlalo, m.value)))
+def _kapu_szavankent(modell, motivum):
+    """A szavankénti számláló versei az 5. szakasz versei (F270; a régi összeg-szabály helyett, mert a szó saját
+    versei nem adják ki az összesítést: a tartomány szó nélküli versét és a szópár két tagját a szavankénti
+    számláló nem számolja kétszer vagy hiányosan): (a) minden szó minden verse az 5. szakasz versei közt van; (b)
+    az 5. szakasz minden verse, amelyben a sornak van héber szava (`sor.heber`), legalább egy szó versei közt
+    van."""
+    ot = {sor.vers.kod for sor in modell.sorok}
+    szavas = set()
+    for _h, kodok in modell.szo_versek:
+        szavas.update(kodok)
+    kilog = sorted(szavas - ot)
+    if kilog:
+        raise KapuHiba('%s: a 4.6 szavankénti számlálójának versei nincsenek az 5. szakasz versei közt: %r'
+                       % (motivum.kod, kilog))
+    hianyzik = sorted({sor.vers.kod for sor in modell.sorok if sor.heber is not None} - szavas)
+    if hianyzik:
+        raise KapuHiba('%s: az 5. szakasz versei nincsenek a 4.6 szavankénti számlálójában (egyik szó versei közt sem): %r'
+                       % (motivum.kod, hianyzik))
 
 
 def _kapu_egyforras(szamito, modell, nyers_gorog, motivum):
@@ -436,26 +479,27 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
     if tarslistak and proveniencia is None:
         raise KapuHiba('4.6: a motívum egyik héber szavának sincs sora a versszintű párok táblájában; a régi lánc a '
                        'forrás-sort ekkor is kiírta: az ág nincs portolva')
-    egyezes_kapu(mondatok, osszevetes_modell.szamlalo, elofordulas_be.szopar_motivum(f.sorok), f.motivum)
+    egyezes_kapu(mondatok, osszevetes_modell.szamlalo, {h: len(k) for h, k in osszevetes_modell.szo_versek}, f.motivum)
     return LxxHid(osszevetes_modell, szavak, tuple(mondatok), tuple(tarslistak), proveniencia)
 
 
-def egyezes_kapu(mondatok, szamlalo, szopar, motivum):
-    """GK-04 (a régi `lxx_egyezes_kapu`, F212 Sz1, F194): a héber 4.6 szavankénti mondatainak versszáma az 5. szakasz
-    összesítésével egyezik. Egyes szavas motívumnál a szavankénti számok összege a versek száma; szópáros (formulaikus)
-    motívumnál a pár minden tagja minden versben áll, ezért mindegyik mondat a teljes versszámot mondja. A rövid mondatok,
-    az összegző és a görög 4.6 számai ugyanabból a számlálóból jönnek, köztük eltérés nem keletkezhet."""
+def egyezes_kapu(mondatok, szamlalo, szo_versek, motivum):
+    """GK-04 (a régi `lxx_egyezes_kapu`, F212 Sz1, F194; F270-ben átírva): a héber 4.6 szavankénti mondatának száma
+    a szó saját versszáma (`szo_versek`: {Strong: a szó verseinek száma}), és szavanként legfeljebb az 5. szakasz
+    összesítése. A régi szabály (egyszavas motívumnál az összeg, szópárnál minden mondat a teljes versszám) az új,
+    szavankénti számlálóval nem tartható: a tartomány szó nélküli verse (HF13/HF14) és a szópár két tagját hordozó
+    vers (HF33) miatt a szó saját versei nem adják ki az összesítést. A rövid mondatok, az összegző és a görög 4.6
+    számai ugyanabból a számlálóból jönnek, köztük eltérés nem keletkezhet."""
     n = szamlalo.osszes()
-    szamok = [m.szamlalo.osszes() for m in mondatok]
-    if not szamok:
-        return
-    if szopar:
-        if any(x != n for x in szamok):
-            raise KapuHiba('%s: a héber 4.6 szavankénti száma (szópár) %r eltér az 5. szakasz összesítésétől (%d)'
-                           % (motivum.kod, tuple(szamok), n))
-    elif sum(szamok) != n:
-        raise KapuHiba('%s: a héber 4.6 szavankénti összege (%d) eltér az 5. szakasz összesítésétől (%d)'
-                       % (motivum.kod, sum(szamok), n))
+    for m in mondatok:
+        db = m.szamlalo.osszes()
+        strong = m.szo.strong
+        if db != szo_versek.get(strong):
+            raise KapuHiba('%s: a héber 4.6 %s szavának mondata (%d) nem a szó versszáma (%r)'
+                           % (motivum.kod, strong.kod, db, szo_versek.get(strong)))
+        if db > n:
+            raise KapuHiba('%s: a héber 4.6 %s szavának száma (%d) nagyobb az 5. szakasz összesítésénél (%d)'
+                           % (motivum.kod, strong.kod, db, n))
 
 
 def _glossza_f(f, strong):

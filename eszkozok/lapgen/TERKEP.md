@@ -162,7 +162,7 @@
 - **szamitas/kolofon** — a Kolofon (S8d): a szakasz modellje.
   ny: Szerzoseg, ForrasNev, MegjelolesMondat, KeziRes, KolofonMezo, KiadasSor, LektorSor, ForrasSor, Megjeloles, Kolofon, licenc_meres(), licenc_hianyok(), szamit(), kapu() · imp: bemenet, bemenet/irodalom, bemenet/jegyzek, bemenet/jovahagyas, bemenet/kolofon, bemenet/motivum, ertekek, konfig, szakaszok, szamitas/idezes, szoveg
 - **szamitas/lxx** — az „5. LXX-fordítói döntések” szakasz lapmodellje és a 4.6 (LXX-híd) számai (S4).
-  ny: Itelet, GorogFajta, Kulcsszo, Gorog, LxxHely, LxxSor, Szamlalo, SzoSzamlalo, HidFok, hid_fok(), Osszevetes, osszevetes(), szamit(), SzoMondat, TarsElem, Tarslista, LxxHid, hid(), egyezes_kapu() · imp: bemenet, bemenet/elofordulas, bemenet/lxx, bemenet/szavak, konfig, szamitas/szocikkek, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
+  ny: Itelet, GorogFajta, Kulcsszo, Gorog, LxxHely, LxxSor, Szamlalo, SzoSzamlalo, HidFok, hid_fok(), Osszevetes, osszevetes(), szamit(), SzoMondat, TarsElem, Tarslista, LxxHid, hid(), egyezes_kapu() · imp: bemenet, bemenet/lxx, bemenet/szavak, konfig, szamitas/szocikkek, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/nyelvi_hatter** — a 4.8 pont (Nyelvi háttér) héber része.
   ny: HeberSzoHatter, Megjegyzes, RokonAlak, RokonNyelvSor, Hiany, RokonSzo, HeberHatter, lanc_szavak(), lanc_szo(), szamit() · imp: bemenet, bemenet/gerinc, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, konfig, szamitas/szotari_tipusok, szoveg
 - **szamitas/resek** — a kézi rések modellje (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
