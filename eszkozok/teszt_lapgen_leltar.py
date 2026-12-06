@@ -67,6 +67,8 @@ def _nyom_l1():
     ki.append(_hivas('h3', 'proza:funkcio', 'proza', 'lapon'))
     ki.append(_hivas('h4', 'k.nincs', 'sablon', 'nincs_lapon', hivo='t:masik'))
     ki.append(_hivas('h5', 'k.horgony', 'sablon', 'nincs_lapon,horgony'))
+    ki.append(_hivas('h6', 'k.talalat', 'sablon', 'nincs_lapon', [('n', 'szam', '9', 'tobb'), ('v', 'lista(igehely)', 'Jel 9:2', '1')]))
+    ki.append(_hivas('h7', 'k.talalat', 'sablon', 'nincs_lapon', [('n', 'szam', '8', 'tobb'), ('v', 'lista(igehely)', 'Jel 9:2', '1')]))
     ki += [_fajta(1, 0, 2, 'jeloles'), _fajta(1, 2, 8, 'sablon'), _fajta(2, 0, 26, 'sablon'), _fajta(3, 0, 12, 'proza'),
            _fajta(4, 0, 3, 'sablon')]   # a 4. sor sablon-fajtájú, de nyom nélkül
     ki += [_hely(L1, 1, 'h1', 'cim.szamozott', 'sablon', 2), _hely(L1, 2, 'h2', 'k.talalat', 'sablon'),
@@ -148,17 +150,29 @@ class Leltar(unittest.TestCase):
         tsv = L.tsv_sorok(self.adat, SABLON)
         self.assertEqual(len(tsv), 4)
         self.assertEqual(tsv[0].split('\t')[:6], ['kulcs', 'szakasz', 'osztaly', 'L1', 'L2', 'osszes'])
-        self.assertTrue(all(len(s.split('\t')) == 12 for s in tsv))
+        self.assertTrue(all(len(s.split('\t')) == 13 for s in tsv))
+        self.assertEqual(tsv[0].split('\t')[-1], 'lapra_nem_kerult')
         sor = [s.split('\t') for s in tsv if s.startswith('k.talalat\t1\tn=tobb')][0]
         self.assertEqual(sor[3:6], ['1', '0', '1'])   # darabszámok: L1, L2, összes
         self.assertEqual(sor[7], 'SZAM_EGYEZTETES:1')
         hiany = L.hiany_sorok(self.adat)
-        self.assertEqual({s.split('\t')[0] for s in hiany[1:]}, {'a', 'b', 'c'})
+        self.assertEqual({s.split('\t')[0] for s in hiany[1:]}, {'a', 'b', 'c', 'd'})
+        self.assertEqual([s.split('\t')[1:3] for s in hiany if s.startswith('d\t')], [['k.talalat', '1']])
+        self.assertIn('2 az összes 4-ből', [s for s in hiany if s.startswith('d\t')][0])
         self.assertTrue(all(len(s.split('\t')) == 4 for s in hiany))
         md = L.md_szoveg(self.adat, SABLON, self.tmp.name, ts='T', git='G')
         self.assertIn('*scope=L1,L2@git:G | forras=', md)
         self.assertIn('| ts=T*', md)
         self.assertIn('| `k.talalat` | n=tobb,v=1 | 1/0 |', md)
+        self.assertIn('(d) a lapra nem került sablonhívás: **4** hívás, **3** kulcson (ebből **1** kulcs máshol a lapon áll)', md)
+        self.assertIn('| `k.talalat` | 1 | 2 | 4 | t:hivo |', md)
+
+    def test_lapra_nem_kerult_hivasok(self):
+        # a k.talalat a lapon áll (a (b)-ben nincs), de L1 két hívása (h6, h7) nem került a lapra
+        self.assertEqual(self.adat['nem_lapon'], {'k.nincs': 1, 'k.horgony': 1, 'k.talalat': 2})
+        self.assertEqual([e[:4] for e in self.adat['d']], [('k.talalat', '1', 2, 4)])
+        tsv = [s.split('\t') for s in L.tsv_sorok(self.adat, SABLON)[1:]]
+        self.assertEqual({(s[0], s[-1]) for s in tsv}, {('cim.szamozott', '0'), ('k.talalat', '2')})
 
 
 if __name__ == '__main__':

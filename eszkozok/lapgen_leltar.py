@@ -19,10 +19,12 @@ Fogalmak:
     összesítésben szerepel.
   * Hibák: a `lapgen.hibafajta` találatai, amelyek helye a mondatfajta egy előfordulásába esik (a legbelső sablonhívás
     adja a mondatfajtát, akkor is, ha a találat kulcsa a benne álló `proza:…` / `idezet:…` forrás).
-  * Három hiánylista (a lapon nem megjelenő, de várt mondatok): (a) a sablontábla kulcsai, amelyeket a három lap egyike
+  * Négy hiánylista (a lapon nem megjelenő, de várt mondatok): (a) a sablontábla kulcsai, amelyeket a három lap egyike
     sem hívott meg; (b) a meghívott, de egyik lapra sem került kulcsok (a horgony- vagy proveniencia-célúak külön);
     (c) a lapon álló szám- vagy listaparaméteres kulcsok, amelyeknek valamely paraméteréből a `0` / `1` / `tobb`
-    osztály valamelyike egyik lapon sem fordult elő (a Z20 jelöltjei: nem mind lehetséges változat).
+    osztály valamelyike egyik lapon sem fordult elő (a Z20 jelöltjei: nem mind lehetséges változat); (d) a lapra nem
+    került sablonhívások száma kulcsonként (a (b) csak a lapon sehol nem álló kulcsot mutatja; a (d) a máshol a lapon
+    álló kulcsok eldobott, felülírt hívásait is: `F266_leltar.tsv` `lapra_nem_kerult` oszlop, a `hiany.tsv` `d` sorai).
   * Lefedettség (DT1065: „minden kiírt mondatnak van nyoma”): a lap látható (proza / sablon / idézet / horgony fajtájú,
     nem szóköz) karaktereinek száma, és ebből a nyomtartományon kívüliek.
 
@@ -129,11 +131,14 @@ def felmer(adatok, sablon):
     prozak = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))   # fajta ('proza' / 'idezet') -> kulcs -> Counter(lap)
     meghivott = collections.defaultdict(list)                 # sablonkulcs -> [NyomHivas] (minden hívás, a lapon kívül is)
     lapon_hivott = collections.defaultdict(list)              # sablonkulcs -> [NyomHivas] a lapon álló előfordulásokhoz
+    lapon_azon = set()                                        # (lap, hívás-azonosító): a lapra került sablonhívás
+    mind_hivas = collections.defaultdict(list)                # sablonkulcs -> [(lap, NyomHivas)]
     lefedettseg = {}
     for lap, (lapok, hivasok, hibak) in adatok.items():
         for h in hivasok.values():
             if h.fajta == 'sablon':
                 meghivott[h.kulcs].append(h)
+                mind_hivas[h.kulcs].append((lap, h))
         fed = collections.Counter()
         for nezet, sorok in lapok.items():
             cimek = _cimsorok(sorok)
@@ -152,6 +157,7 @@ def felmer(adatok, sablon):
                         if m['pelda'] is None:
                             m['pelda'] = ('%s_%s' % (lap, nezet), n, cella(sor.szoveg[kezdet:veg], PELDA_HOSSZ))
                         lapon_hivott[h.kulcs].append(h)
+                        lapon_azon.add((lap, h.id))
                         elofordulasok[n].append((kezdet, veg, h))
                     else:
                         prozak[h.fajta][h.kulcs][lap] += 1
@@ -193,6 +199,16 @@ def felmer(adatok, sablon):
         mashol = sorted({j for h in hivasok_ for j in h.jel.split(',') if j in ('horgony', 'prov')})
         hivo = collections.Counter(h.hivo for h in hivasok_).most_common(1)[0][0]
         b_lista.append((k, sablon.get(k, {}).get('szakasz', '?'), mashol, hivo, len(hivasok_)))
+    # (d) a lapra nem került sablonhívások kulcsonként (a lapon máshol álló kulcsnál is: a (b) csak a sehol sem álló kulcsot
+    # mutatja); a hívás akkor „nem került a lapra”, ha egyetlen nézetben sincs `hely` sora
+    nem_lapon = {}
+    for k, hivasok_ in mind_hivas.items():
+        db = sum(1 for lap, h in hivasok_ if (lap, h.id) not in lapon_azon)
+        if db:
+            nem_lapon[k] = db
+    d_lista = [(k, sablon.get(k, {}).get('szakasz', '?'), db, len(mind_hivas[k]),
+                collections.Counter(h.hivo for lap, h in mind_hivas[k] if (lap, h.id) not in lapon_azon).most_common(1)[0][0])
+               for k, db in nem_lapon.items() if k in lapon_hivott]
     # (c) szám- vagy listaparaméteres kulcs, amelynek valamely paraméteréből hiányzik osztály
     c_lista = []
     for k, hivasok_ in lapon_hivott.items():
@@ -206,6 +222,7 @@ def felmer(adatok, sablon):
             if hianyzo:
                 c_lista.append((k, sablon.get(k, {}).get('szakasz', '?'), nev, sorted(latott), hianyzo))
     return {'lapok': lapok_nev, 'mondatfajta': mondatfajta, 'prozak': prozak, 'a': a_lista, 'b': b_lista, 'c': c_lista,
+            'd': d_lista, 'nem_lapon': nem_lapon,
             'lefedettseg': lefedettseg, 'lapon_kulcsok': set(lapon_hivott)}
 
 
@@ -232,7 +249,7 @@ def _fajtak_rendezve(adat, sablon):
 def tsv_sorok(adat, sablon):
     lapok = adat['lapok']
     fej = ['kulcs', 'szakasz', 'osztaly'] + lapok + ['osszes', 'lapszakaszok', 'hibak', 'hivo', 'pelda_lap', 'pelda_sor',
-                                                       'pelda']
+                                                       'pelda', 'lapra_nem_kerult']
     ki = ['\t'.join(fej)]
     for kulcs, osztaly in _fajtak_rendezve(adat, sablon):
         m = adat['mondatfajta'][kulcs, osztaly]
@@ -241,7 +258,7 @@ def tsv_sorok(adat, sablon):
         pelda_lap, pelda_sor, pelda = m['pelda']
         sor = [kulcs, sablon.get(kulcs, {}).get('szakasz', '?'), osztaly] + [str(m['db'][l]) for l in lapok]
         sor += [str(sum(m['db'].values())), szakaszok, hibak, m['hivo'].most_common(1)[0][0], pelda_lap, str(pelda_sor),
-                pelda]
+                pelda, str(adat['nem_lapon'].get(kulcs, 0))]
         ki.append('\t'.join(cella(c) for c in sor))
     return ki
 
@@ -256,6 +273,9 @@ def hiany_sorok(adat):
     for kulcs, szakasz, nev, latott, hianyzo in adat['c']:
         ki.append('\t'.join(cella(c) for c in ('c', kulcs, szakasz, 'paraméter: %s; látott: %s; hiányzik: %s'
                                                 % (nev, ','.join(latott), ','.join(hianyzo)))))
+    for kulcs, szakasz, db, ossz, hivo in adat['d']:
+        ki.append('\t'.join(cella(c) for c in ('d', kulcs, szakasz, 'a kulcs máshol a lapon áll; lapra nem került hívás: '
+                                                '%d az összes %d-ből; hívó: %s' % (db, ossz, hivo))))
     return ki
 
 
@@ -301,7 +321,10 @@ def md_szoveg(adat, sablon, kimenet, ts=None, git=None):
           % (len(fajtak), len(kulcsok), len(sablon)),
           '- a lapon álló sablon-előfordulás laponként: %s' % ', '.join('%s %d' % (l, eloford[l]) for l in lapok),
           '- (a) egyik lap által sem hívott kulcs: **%d**; (b) meghívott, de lapra nem került kulcs: **%d**; '
-          '(c) hiányzó osztályú számos paraméter: **%d**' % (len(adat['a']), len(adat['b']), len(adat['c'])),
+          '(c) hiányzó osztályú számos paraméter: **%d**; (d) a lapra nem került sablonhívás: **%d** hívás, **%d** kulcson '
+          '(ebből **%d** kulcs máshol a lapon áll)'
+          % (len(adat['a']), len(adat['b']), len(adat['c']), sum(adat['nem_lapon'].values()), len(adat['nem_lapon']),
+             len(adat['d'])),
           '- lefedettség: %d látható karakterből %d (%.2f%%) esik nyomtartományon kívülre' % (o, n, 100.0 * n / o if o else 0.0),
           '', '## Hogyan olvasd', '',
           'A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mondja meg, hogy a lap egy-egy mondata '
@@ -353,6 +376,17 @@ def md_szoveg(adat, sablon, kimenet, ts=None, git=None):
             ki.append('| `%s` | %s | %s | %s | %s |' % (k, sz, nev, ', '.join(latott), ', '.join(hianyzo)))
     else:
         ki.append('(nincs)')
+    ki += ['', '## (d) A lapra nem került sablonhívások kulcsonként (a lapon máshol álló kulcsokra)', '',
+           'A (b) csak a lapon sehol nem álló kulcsot mutatja; ez a lista azokat a kulcsokat, amelyeknek a lapon áll '
+           'példánya, de egyes hívásaik (a generátor eldobta, felülírta, vagy másik helyre tette) nem kerültek a lapra. '
+           'A `hívás` a nyomfájl `hivas` sorainak száma, laponként összesítve; a `lapra nem került` az, amelyiknek egyik '
+           'nézetben sincs `hely` sora.', '']
+    if adat['d']:
+        ki += ['| kulcs | szakasz | lapra nem került | összes hívás | hívó |', '|---|---|---:|---:|---|']
+        for k, sz, db, ossz, hivo in sorted(adat['d'], key=lambda e: (-e[2], e[0])):
+            ki.append('| `%s` | %s | %d | %d | %s |' % (k, sz, db, ossz, md_cella(hivo, 60)))
+    else:
+        ki.append('(nincs)')
     ki += ['', '## Kézi próza és idézet (külön összesítés, a lapon álló előfordulások kulcsonként)', '']
     for fajta, cim in (('proza', 'Kézi próza (`proza:`)'), ('idezet', 'Idézet (`idezet:`)')):
         tabla = adat['prozak'].get(fajta, {})
@@ -390,8 +424,10 @@ def main(argv=None):
             f.write(szoveg if szoveg.endswith('\n') else szoveg + '\n')
         print('megírva: %s' % os.path.join(a.ki, nev))
     o, n = lefedettseg_osszeg(adat)
-    print('mondatfajta: %d | kulcs a lapon: %d | (a) %d | (b) %d | (c) %d | lefedettség: %d látható, %d nyom nélküli'
-          % (len(adat['mondatfajta']), len(adat['lapon_kulcsok']), len(adat['a']), len(adat['b']), len(adat['c']), o, n))
+    print('mondatfajta: %d | kulcs a lapon: %d | (a) %d | (b) %d | (c) %d | (d) %d hívás / %d kulcs (máshol a lapon: %d) '
+          '| lefedettség: %d látható, %d nyom nélküli'
+          % (len(adat['mondatfajta']), len(adat['lapon_kulcsok']), len(adat['a']), len(adat['b']), len(adat['c']),
+             sum(adat['nem_lapon'].values()), len(adat['nem_lapon']), len(adat['d']), o, n))
     return 0
 
 
