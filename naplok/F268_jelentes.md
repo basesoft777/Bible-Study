@@ -1,6 +1,6 @@
 # F268 — jelentés: az olvasó újratervezése
 
-**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés kész: a hat út 38 kérdése a 122 kártyából 56-ot használ, 64 nem kell, 2-ről a szerkesztő dönt; a 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; a fejezetkalauz kérdésére nincs kártya.
+**A szerkesztő szava:** „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” — a mért eredmény: az 1. lépés kész (a döntéstábla 70 sora, 6 ellentmondó, az öt ütközés eldöntve: DT1073–DT1077); a terv a Fable sorrendjére íródott át (9 lépés, hat olvasói út, 5 új döntés helyőrzővel: DT-F268f–j); a 2–3. lépés kész: a hat út 40 kérdése a 134 kártyából (122 + 12 új, a szerkesztő 2026-12-06-i részdöntésével) 62-t használ, 70 nem kell, 2-ről a szerkesztő dönt; a 47 mockup-elemből 26 marad, 14 kérdés, 7 nem kell; a fejezetkalauz kérdésére nincs kártya.
 
 ## 1. lépés — döntéstábla (2026-12-06)
 
@@ -54,3 +54,14 @@ A 2. lépés (négy-öt olvasói út) nem indult. Előtte érdemes a 6 ellentmon
 ## Folytatási pont
 
 A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a „nem kell” listát, a két kártyát (BSB, Nave) és a 14 kérdés-elemet; a válasz a döntési lista 2.3 szakaszába kerül. Utána az 5. lépés: a mockup a Jónás 1 két állapotával, friss adatból.
+
+## A tábla bővítése után (2026-12-06)
+
+**Mért lelet:** a 12 új kártyával a lefedés 134 kártyára szól: 62 kell (54 blokk, 4 bibliaválasztó, 1 lexikon-szakasz, 3 be nem kötött tábla adatként), 70 nem kell, 2 kérdés; ★ (magyarul csak nálunk) 21. A „nem kell” listán egy indok hamis volt: a `vers.lxx_tobblet` „ma nincs adata” a kártya mintaszövegéből jött, a felmérés 106 jelölt sort talált (`konkordancia/LXX_tobblet_szakaszok.tsv`, betöltetlen); a kártya most a 6.5 kérdésé.
+
+- Alap: a szerkesztő szava az integrátoron át (2026-12-06): „Igen, így”, a kérdés: „Bekerüljön a 11 új kártya a tervezőtáblába, és utána egyben hagyod jóvá az olvasótervet?” (döntési lista 2.3). A 4. lépés ⛔ kérdése nyitva marad.
+- Új kártyák: a 6. útra négy (`vers.valtozat` új 6.6 kérdéssel, `vers.jelentespont` a 6.3-ban a `szo.bdb_apparatus` helyett, `vers.nyelvtani` és `vers.gorog_morf` a 6.4-ben), a 2. útra kettő (`szo.kiejtes` a 2.3-ban a `lex.4_10` helyett, `szo.rokon_nyelvek` új kérdéssel); a hat hatástörténeti kártya a „nem kell” listán, a lexikonlap rétegeként.
+- A „nem kell” lista felülvizsgált sorai: `vers.lxx_tobblet` (átkerült a kell-be), `szo.nyelvtani` (az új `vers.nyelvtani` váltja), `t.visszhang_megfelelok` és `t.visszhang_tanuk` (a lexikonlap rétege, a szerkesztő döntése szerint), `t.strong_parok`, `t.karoli_variancia`, `t.bdb_karoli` (az indok áll, a felmérés értéke jelölve); `lex.4_10` most nem kell (a `szo.kiejtes` adja).
+- A 2.10: a Nave sorában a magyar témanevek ára (kb. 25 USD ×1,7); a BSB ajánlása változatlan.
+- Hat magyar-lefedési szám a felmérés mért értékére frissült (pl. `szo.magyar_gorog` 6,5% → 100%), „[felmérés]” jelöléssel.
+- A 3. szakasz sorsai nem változtak; a 30-as és a 32-es elem az új vers-kártyákat is hordozza.
