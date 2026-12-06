@@ -224,12 +224,13 @@ class _Szamito:
     def _latott(self, lemma):
         self.latott.add(lemma.ertek)
 
-    def vers_itelet(self, vers, sor_tokenek, sajat=False):
+    def vers_itelet(self, vers, sor_tokenek, sajat=False, tarsak=()):
         """(heber_tokenek, LxxSor az újraminősítés előtt, a görög megfelelő nyers szövegei az összevetéshez).
 
         `sajat=True` (F270, a 4.6 szavankénti számlálója): a szó saját ítélete. Nincs `_kulcsszo_tokenek`-helyettesítés
-        (a sor szava marad, nem a versben álló pár-szó), az egyező csak a token saját görög megfelelője (a `_van_par`
-        mércéje: SECE-megfelelő vagy szócsaládja), a döntések a tokenre szűrve. `sajat=False`: a mai viselkedés (az 5.
+        (a sor szava marad, nem a versben álló pár-szó), az egyező csak a token saját görög megfelelője (SECE-megfelelő vagy
+        szócsaládja; a csak szócsaládon át illeszkedő szó nem, ha a `tarsak` — a vers többi sorszava — közül valamelyiknek
+        közvetlen megfelelője), a döntések a tokenre szűrve. `sajat=False`: a mai viselkedés (az 5.
         szakasz táblája)."""
         tokenek = sor_tokenek if sajat else self._kulcsszo_tokenek(sor_tokenek, vers)
         heber = next((h for h in (self.heber_szo(vers, t) for t in tokenek) if h is not None), None)
@@ -246,13 +247,18 @@ class _Szamito:
                   and self._strong_lemmahoz(w.strong, w.lemma) is not None]
         if egyezo and sajat:
             eq = {e for t in tokenek for e in self.sece.megfelelo_strongok(t)}
-            egyezo = [w for w in egyezo if w.strong in eq or any(self.sece.csalad(e, w.strong) for e in eq)]
+            # a görög szó a token saját megfelelője (SECE-megfelelő vagy annak szócsaládja); a csak szócsaládon át
+            # illeszkedő szó nem a tokené, ha a vers egy másik sorszavának közvetlen megfelelője (F270, HF32: a sém
+            # SECE-megfelelője a καλέω, ennek szócsaládja az ἐπικαλέω, amely a kárá közvetlen megfelelője)
+            mas_eq = {e for t in tarsak for e in self.sece.megfelelo_strongok(t)}
+            egyezo = [w for w in egyezo if w.strong in eq or (
+                any(self.sece.csalad(e, w.strong) for e in eq) and w.strong not in mas_eq)]
         if egyezo:
             # N196 (b), szerkesztői döntés: a több lemmás társítás részenként szűr
-            sajat = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas
-                     for r in self.tarsitas[(vers.kod, t.kod)].lemmak()}
-            if sajat:
-                egyezo = [w for w in egyezo if lxx_be.ekezet_nelkul(w.lemma.ertek) in sajat]
+            tars_lemmak = {r for t in tokenek if (vers.kod, t.kod) in self.tarsitas
+                           for r in self.tarsitas[(vers.kod, t.kod)].lemmak()}
+            if tars_lemmak:
+                egyezo = [w for w in egyezo if lxx_be.ekezet_nelkul(w.lemma.ertek) in tars_lemmak]
         if egyezo:
             w = egyezo[0]
             lemma_kulcs = lxx_be.ekezet_nelkul(w.lemma.ertek)
@@ -320,20 +326,23 @@ def _szavankent(f):
     `_Szamito` példányon fut, hogy a `latott`/`_potlas` mellékhatás ne érje az 5. szakasz kiejtés-pótlását.
     Kimenet: (SzoSzamlalo-k, {szó: a versei listája})."""
     sz = _Szamito(f)
-    szavak = []
+    szavak, vers_szavai = [], {}
     for s in f.sorok:
         if f.konyvek.ujszovetsegi(s.igehely.konyv):
             continue
         for st in s.strongok:
             if st.heber and st not in szavak:
                 szavak.append(st)
+        for vers in sz.karoli.versek(s.igehely):
+            vers_szavai.setdefault(vers.kod, set()).update(st for st in s.strongok if st.heber)
     ki, versek_kodok = [], {}
     for h in szavak:
         lista, kodok = [], []
         for vers in f.szo_versei(h):
             if f.konyvek.ujszovetsegi(vers.konyv):
                 continue
-            tokenek, sor, nyers = sz.vers_itelet(vers, (h,), sajat=True)
+            tarsak = tuple(sorted(vers_szavai.get(vers.kod, set()) - {h}, key=lambda t: t.kod))
+            tokenek, sor, nyers = sz.vers_itelet(vers, (h,), sajat=True, tarsak=tarsak)
             sor = _ujraminosit(sz, sor, tokenek, nyers)
             lista.append(sor.itelet)
             kodok.append(vers)

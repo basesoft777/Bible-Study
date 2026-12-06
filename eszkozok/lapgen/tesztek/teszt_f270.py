@@ -95,9 +95,17 @@ class B_SajatItelet(unittest.TestCase):
         for sz in m.szavankent:
             self.assertEqual(sz.szamlalo.osszes(), len(dict(m.szo_versek)[sz.strong]))
         self.assertEqual(sorted(sz.strong.kod for sz in m.szavankent), ['H7121', 'H8034'])
-        # a szó saját ítélete: 2Móz 33:19 és 34:5 függőben (a görög szövegben nincs megfelelő a szó saját párjára)
+        # HF32: a sém (H8034) nem kapja a kárá ἐπικαλέω-egyezését (az ἐπικαλέω a sémhez csak a καλέω szócsaládján át
+        # illeszkedik, a kárá-nak közvetlen megfelelője); a kárá egyezése változatlan
         szamok = {sz.strong.kod: sz.szamlalo for sz in m.szavankent}
-        self.assertEqual(szamok['H8034'].fuggoben, 3)
+        self.assertEqual(szamok['H8034'].egyezo, 0)
+        self.assertEqual(szamok['H7121'].egyezo, 13)
+
+    def test_szocsaladon_at_illeszkedo_egyezes_tarsszo_nelkul_marad(self):
+        # az árar (H0779) LXX-verseiben az ἐπikατάρατος a szó szócsaládján át illeszkedik, más sorszó nincs: egyező
+        b = bemenet.Bemenet(kozos.GYOKER)
+        m = LX.osszevetes(SZ.forrasok(b, MotivumId('HAMART-001')))
+        self.assertEqual({sz.strong.kod: sz.szamlalo for sz in m.szavankent}['H0779'].egyezo, 3)
 
 
 class C_HamisParhuzam(unittest.TestCase):
