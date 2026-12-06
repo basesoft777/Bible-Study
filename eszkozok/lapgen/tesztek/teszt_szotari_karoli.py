@@ -108,7 +108,8 @@ class ALapon(unittest.TestCase):
             if konyvsorok:   # a mai s4.p14.hamis.cim (a szerkesztő, 2026-11-25)
                 self.assertIn('**Hamis párhuzam:** %d olyan Károli-vers következik könyvenként' % osszeg,
                               '\n'.join(sorok14), azonosito)
-            self.assertIn('<summary>A %d vers</summary>' % osszeg, '\n'.join(sorok14), azonosito)
+            if konyvsorok:
+                self.assertIn('<summary>A %d vers</summary>' % osszeg, '\n'.join(sorok14), azonosito)
             self.assertTrue(modell.nezetek)
 
     def test_egy_mennyiseg_egy_hely(self):

@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Tizenegy fajta van:
+(ahol a fajta másképp nincs megadva). Tizenöt fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -20,6 +20,20 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
     a „JSir” helyett; F269, HF130). A javítás adatkérdés (nem ebben a körben); a kapu csak mér.
 11. `CSOPORT_ELSO` — a csoportos sor (`k3.miert.teljesseg.halo.csoport`, `k3.miert.teljesseg.csoport`) helye nem az `n`
     verses csoport kánoni első verse (F269, HF02). A csoportokat a hívó adja (`csoportok`); nélkülük a kapu nem talál.
+12. `NEM_ALLO_SZO` — a 4.2-es kártya helyein-mondataiban (`csoport`, `nem_idezi`, `tartomany`, `pont_nelkul`) álló vers,
+    amelyben a kártya héber szava nem áll (F270, HF07). A szó állását a hívó adja (`szo_all`); nélküle a kapu nem talál.
+13. `SZO_VERSSZAM` — a 4.6 mondat (`s4.p6.szo`, `.nincs_par`, `.ures`, `.nincs_par.ures`) `n` száma nem a szó elvárt
+    versszáma: a 2. tábla soraiból, azokban a versekben, ahol a szó áll (F270, HF13/HF14/HF33). A tartomány kibontását
+    (`versek`) és a szó állását (`szo_all`) a hívó adja; nélkülük a kapu nem talál.
+14. `HAMIS_MASIK` — a 4.14 hamis listájának versében a motívum egy szava áll, de a zárójel nem nevezi meg (és nem a
+    4.14 kulcsszavas szava), vagy a zárójelben megnevezett szó a versben nem áll (F270, HF11). `szo_all` kell hozzá.
+15. `PONT_HOZZARENDELES` — a 4.2-es kártya jelentésponthoz rendel egy (szó, vers) párt, amelyet a 2. tábla „—”-val
+    jelöl (a szó a versben kétszer áll, a hozzárendelés nem azonosítható; F270, HF12). Az egyverses soroknál mér.
+
+A 12–15. fajta kereszt-soros (előbb a lap sorain gyűjt, aztán ítél), és a hívó adataira épül (`szo_all`, `versek`).
+Vakfolt: a 4.6 / 4.14 mondat szavát a 4.8 sorok `szo` szövegével párosítja (a 4.8 `szo` szövege benne van a mondat szavának
+szövegében); a bizonytalan (nulla vagy több) párosítás nem találat. A 15. fajta a többverses 2. táblasorokat nem méri
+(nem tudni, melyik versre vonatkozik a „—”).
 
 **Nincs bekötve a generálásba**: a mai lapokon bukniuk kell; a javítás a Z20-ban lesz.
 
@@ -56,6 +70,10 @@ FAJTAK = (
     ('IGEHELY_SORREND', 'igehelylista nem kánoni (bibliai) sorrendben'),
     ('IGEHELY_KONYV', 'ismeretlen könyvrövidítés az igehelyben'),
     ('CSOPORT_ELSO', 'a csoportsor helye nem a csoport kánoni első verse'),
+    ('NEM_ALLO_SZO', 'a kártya helyein-mondata olyan verset nevez, amelyben a kártya szava nem áll'),
+    ('SZO_VERSSZAM', 'a 4.6 mondat száma nem a szó versszáma'),
+    ('HAMIS_MASIK', 'a 4.14 hamis listájának zárójele a versben álló másik szót nem nevezi meg, vagy nem álló szót nevez'),
+    ('PONT_HOZZARENDELES', 'a kártya jelentésponthoz rendel egy verset, amelyet a 2. tábla „—”-val jelöl'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -678,17 +696,215 @@ def _csoport_elso(cs, konyvek, csoportok):
     return ki
 
 
+# --- 12-15. a kereszt-soros fajták (F270) ----------------------------------------------------------------------------
+_KARTYA_CIM_HEBER, _KARTYA_CIM_GOROG = 's4.p2.cim.heber', 's4.p2.cim.gorog'
+_HELYEIN = ('s4.p2.helyein.csoport', 's4.p2.helyein.nem_idezi', 's4.p2.helyein.tartomany', 's4.p2.helyein.pont_nelkul')
+_KARTYA_VERS, _KARTYA_VERS_RESZ = 's4.p2.vers', 's4.p2.vers.resz'
+_LXX_SZO = ('s4.p6.szo', 's4.p6.szo.nincs_par', 's4.p6.szo.ures', 's4.p6.szo.nincs_par.ures')
+_NYELVI_SOR = ('s4.p9.sor.heber', 's4.p9.sor.gorog')
+_HAMIS_SOR, _HAMIS_VERS = 's4.p14.konyv_sor', ('s4.p14.vers', 's4.p14.vers.szoval')
+_MONDATOK_2 = ('e2.igehely_link', 'e2.strong', 'e2.jelentes.nincs_hozzarendeles', 'e2.jelentes.tokenenkent')
+_NINCS_HOZZARENDELES = '—'
+
+
+def _poz(e):
+    return (e[0], -e[1])
+
+
+def _hivasok(cs, kulcsok):
+    """A sor nyomtartományai a megadott kulcsokkal, a sorban elfoglalt helyük szerint."""
+    return sorted((e for e in cs.nyom_mind if e[2].kulcs in kulcsok), key=_poz)
+
+
+def _szamertek(hivas, nev):
+    szam = ''.join(c for c in str(_ertek(hivas, nev) or '') if c.isdigit())
+    return int(szam) if szam else None
+
+
+def _strong_lista(szoveg):
+    return [x.strip() for x in str(szoveg or '').split('+') if x.strip()]
+
+
+def _kartya_versek(cs, e):
+    """[(oszlop, vers kódja)]: az `e` helyein-hívás tartományában álló versek (`s4.p2.vers` teljes igehely,
+    `s4.p2.vers.resz` a megelőző teljes vers könyvével)."""
+    ki, konyv = [], None
+    for x in _hivasok(cs, (_KARTYA_VERS, _KARTYA_VERS_RESZ)):
+        if not (e[0] <= x[0] and x[1] <= e[1]):
+            continue
+        szoveg = str(_ertek(x[2], 'vers') or '').strip()
+        if x[2].kulcs == _KARTYA_VERS:
+            kod = szoveg
+            konyv = kod.rsplit(' ', 1)[0] if ' ' in kod else None
+        elif konyv is not None:
+            kod = '%s %s' % (konyv, szoveg)
+        else:
+            continue
+        ki.append((x[0], kod))
+    return ki
+
+
+def _kartya_helyek(cs_sorok):
+    """[(sor, a kártya Strong-kódja, a helyein-hívás, [(oszlop, vers kódja)])]: a kártya szavát az utolsó előtte álló
+    `s4.p2.cim.heber` / `s4.p2.cim.gorog` hívás adja (a sorok rendjében)."""
+    ki, strong = [], None
+    for cs in cs_sorok:
+        for e in _hivasok(cs, (_KARTYA_CIM_HEBER, _KARTYA_CIM_GOROG) + _HELYEIN):
+            if e[2].kulcs in (_KARTYA_CIM_HEBER, _KARTYA_CIM_GOROG):
+                strong = str(_ertek(e[2], 'strong') or '').strip() or None
+            elif strong is not None:
+                ki.append((cs, strong, e, _kartya_versek(cs, e)))
+    return ki
+
+
+def _nem_allo_szo(cs_sorok, szo_all):
+    """[(sor száma, oszlop, részlet)]: a kártya helyein-mondataiban álló vers, amelyben a kártya héber szava nem áll."""
+    ki = []
+    if szo_all is None:
+        return ki
+    for cs, strong, _e, versek in _kartya_helyek(cs_sorok):
+        if not strong.startswith('H'):
+            continue
+        for o, kod in versek:
+            if not szo_all(strong, kod):
+                ki.append((cs.n, o, 'a(z) %s szó nem áll a(z) %s versben' % (strong, kod)))
+    return ki
+
+
+def _szo_parok(cs_sorok):
+    """[(a 4.8 sor szava, Strong-kód)] a 4.8 sorokból (héber és görög)."""
+    ki = []
+    for cs in cs_sorok:
+        for e in _hivasok(cs, _NYELVI_SOR):
+            szo, strong = str(_ertek(e[2], 'szo') or '').strip(), str(_ertek(e[2], 'strong') or '').strip()
+            if szo and strong:
+                ki.append((szo, strong))
+    return ki
+
+
+def _egy_strong(szoveg, parok):
+    """A szöveghez tartozó egyetlen Strong-kód a 4.8 párokból (a 4.8 `szo` szövege benne van a szövegben); None, ha
+    nulla vagy több (bizonytalan) a találat."""
+    talalt = {strong for szo, strong in parok if szo in szoveg}
+    return next(iter(talalt)) if len(talalt) == 1 else None
+
+
+def _tabla2_versek(cs_sorok, versek, szo_all):
+    """({Strong: [vers kódja, …]} a héber szavakra, {(Strong, vers)} a „—” párok): a 2. tábla soraiból. Soronként a sor
+    helye (`e2.igehely_link`) kibontva; egy szó versei: azok, amelyekben a szó áll (`szo_all`); ha a sor egyik versében
+    sem áll, a sor minden verse (konzervatív). A „—”: egyszavas sor `e2.jelentes.nincs_hozzarendeles` hívása, vagy a
+    `e2.jelentes.tokenenkent` „—” tartalmú tokenje; csak egyverses sorban."""
+    szavak, nincs = {}, set()
+    for cs in cs_sorok:
+        hely = next((_ertek(e[2], 'hely') for e in _hivasok(cs, ('e2.igehely_link',))), None)
+        if hely is None:
+            continue
+        strongok = next((_strong_lista(_ertek(e[2], 'strongok')) for e in _hivasok(cs, ('e2.strong',))), [])
+        kibontva = tuple(versek(str(hely).strip()))
+        for st in strongok:
+            if not st.startswith('H'):
+                continue
+            allo = [v for v in kibontva if szo_all(st, v)]
+            szavak.setdefault(st, []).extend(allo or kibontva)
+        if len(kibontva) != 1:
+            continue
+        for e in _hivasok(cs, ('e2.jelentes.nincs_hozzarendeles',)):
+            if len(strongok) == 1:
+                nincs.add((strongok[0], kibontva[0]))
+        for e in _hivasok(cs, ('e2.jelentes.tokenenkent',)):
+            if str(_ertek(e[2], 'tartalom') or '').strip() == _NINCS_HOZZARENDELES:
+                nincs.add((str(_ertek(e[2], 'strong') or '').strip(), kibontva[0]))
+    return szavak, nincs
+
+
+def _szo_versszam(cs_sorok, versek, szo_all):
+    """[(sor száma, oszlop, részlet)]: a 4.6 mondat `n` száma nem a szó elvárt versszáma (F270, HF13/HF14/HF33). A 4.6
+    szavát a 4.8 sorával párosítja; bizonytalan párosításnál és a 2. táblában nem álló szónál nem mér."""
+    ki = []
+    if versek is None or szo_all is None:
+        return ki
+    szavak, _nincs = _tabla2_versek(cs_sorok, versek, szo_all)
+    parok = [(szo, st) for cs in cs_sorok for e in _hivasok(cs, ('s4.p9.sor.heber',))
+             for szo, st in [(str(_ertek(e[2], 'szo') or '').strip(), str(_ertek(e[2], 'strong') or '').strip())]
+             if szo and st]
+    for cs in cs_sorok:
+        for e in _hivasok(cs, _LXX_SZO):
+            n = _szamertek(e[2], 'n')
+            strong = _egy_strong(str(_ertek(e[2], 'nev') or ''), parok)
+            if n is None or strong is None or strong not in szavak:
+                continue
+            vart = len(szavak[strong])
+            if n != vart:
+                ki.append((cs.n, e[0], 'a(z) %s szó 4.6 mondata %d verset mond, a 2. táblában %d verse van'
+                           % (strong, n, vart)))
+    return ki
+
+
+def _hamis_masik(cs_sorok, szo_all):
+    """[(sor száma, oszlop, részlet)]: a 4.14 hamis listájának versében a motívum egy szava áll, de a zárójel nem
+    nevezi meg, és nem a 4.14 kulcsszavas szava; vagy a zárójelben megnevezett szó a versben nem áll (F270, HF11)."""
+    ki = []
+    if szo_all is None:
+        return ki
+    parok = _szo_parok(cs_sorok)
+    if not parok:
+        return ki
+    kulcs_szoveg = ' '.join(str(_ertek(e[2], nev) or '') for cs in cs_sorok
+                            for e in _hivasok(cs, ('s4.p14.kulcs', 's4.p14.modszer'))
+                            for nev in ('szo', 'nevek'))
+    kulcsszavas = {st for szo, st in parok if szo in kulcs_szoveg}
+    for cs in cs_sorok:
+        for k in _hivasok(cs, (_HAMIS_SOR,)):
+            konyv = str(_ertek(k[2], 'konyv') or '').strip()
+            if not konyv:
+                continue
+            for x in _hivasok(cs, _HAMIS_VERS):
+                if not (k[0] <= x[0] and x[1] <= k[1]):
+                    continue
+                kod = '%s %s' % (konyv, str(_ertek(x[2], 'vers') or '').strip())
+                nevezett = str(_ertek(x[2], 'szavak') or '') if x[2].kulcs == 's4.p14.vers.szoval' else ''
+                for szo, st in parok:
+                    megnevezve = bool(nevezett) and szo in nevezett
+                    all_ = szo_all(st, kod)
+                    if all_ and not megnevezve and st not in kulcsszavas:
+                        ki.append((cs.n, x[0], 'a(z) %s szó a(z) %s versben áll, a zárójel nem nevezi' % (st, kod)))
+                    elif megnevezve and not all_:
+                        ki.append((cs.n, x[0], 'a zárójel a(z) %s szót nevezi, de a(z) %s versben nem áll' % (st, kod)))
+    return ki
+
+
+def _pont_hozzarendeles(cs_sorok, versek, szo_all):
+    """[(sor száma, oszlop, részlet)]: a kártya jelentésponthoz rendel egy (szó, vers) párt, amelyet a 2. tábla „—”-val
+    jelöl (F270, HF12). Csak a `s4.p2.helyein.csoport` (jelentésponthoz rendelt versek) mondatát méri."""
+    ki = []
+    if versek is None or szo_all is None:
+        return ki
+    _szavak, nincs = _tabla2_versek(cs_sorok, versek, szo_all)
+    if not nincs:
+        return ki
+    for cs, strong, e, vv in _kartya_helyek(cs_sorok):
+        if e[2].kulcs != 's4.p2.helyein.csoport':
+            continue
+        for o, kod in vv:
+            if (strong, kod) in nincs:
+                ki.append((cs.n, o, 'a 2. tábla a(z) %s szó %s versét „—”-val jelöli, a kártya jelentésponthoz rendeli'
+                           % (strong, kod)))
+    return ki
+
+
 # --- a kapu -----------------------------------------------------------------------------------------------------------
 def _konyv_rx(konyvek):
     return _KonyvRx(tuple(konyvek or ()))
 
 
-def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None):
+def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, versek=None):
     """[Talalat]: a hét fajta találatai a kész lap sorain, sor és oszlop szerint rendezve. A `sablonok` (opcionális)
     `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához. A `konyvek` a magyar könyvrövidítések
     (a hívó adja, a bemeneti réteg `b63_konyvek`-jéből; a kapu fájlt nem olvas): nélkülük a könyvrövidítés előtti
     névelő és az igehely előtti szám nem ismerhető fel. A `csoportok` (opcionális): a motívum csoportjai, mindegyik az
-    igehely-kódok halmaza (a hívó adja; a kapu fájlt nem olvas): a 11. fajtához; nélkülük az nem talál."""
+    igehely-kódok halmaza (a hívó adja; a kapu fájlt nem olvas): a 11. fajtához; nélkülük az nem talál. A `szo_all`
+    (hívható: `(strong_kod, vers_kod) -> bool`, a szó áll-e a versben) a 12–15., a `versek` (hívható: `(igehely_kod) ->
+    tuple(vers_kod)`, a tartomány Károli-versei) a 13. és 15. fajtához kell (a hívó adja); nélkülük azok nem találnak."""
     cs_sorok = _sorok(sorok, _konyv_rx(konyvek))
     ki, lattak = [], set()
 
@@ -724,6 +940,12 @@ def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None):
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)
+    for fajta, gyujto in (('NEM_ALLO_SZO', lambda: _nem_allo_szo(cs_sorok, szo_all)),
+                          ('SZO_VERSSZAM', lambda: _szo_versszam(cs_sorok, versek, szo_all)),
+                          ('HAMIS_MASIK', lambda: _hamis_masik(cs_sorok, szo_all)),
+                          ('PONT_HOZZARENDELES', lambda: _pont_hozzarendeles(cs_sorok, versek, szo_all))):
+        for n, o, r in gyujto():
+            fel(fajta, by_n[n], o, r)
     sorrend = {f[0]: i for i, f in enumerate(FAJTAK)}
     return sorted(ki, key=lambda t: (t.sor, t.oszlop, sorrend[t.fajta]))
 
