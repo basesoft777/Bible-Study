@@ -195,3 +195,52 @@ Kapuk (T / H / I): ISMETLES 11/18/11 → 12/23/14; a többi változatlan; össze
 
 - `eszkozok/ellenorzes/tesztek/test_szabalyok.py` (7dbfe9ed): a push előtti kapuban a `KimenetiCsereTilalomTeszt` bukott, mert a nyom és a kapu három függvénye (`szoveg.py:_hivo` a hívó modulútja, `nyom.py:_cella` a nyomfájl cellája, `hibafajta.py:_nevelo_szam` mérés) csere-hívást tartalmaz. Egyik sem írja a lapot; indokkal az engedélylistára kerültek (DT935: gépies, néhány sor).
 - A push előtti kapu E18 jelzése (`FELADATTERKEP.html`, `feladatterkep.json`) a kapu régi alapjából (2346aaca) jön: a befésült main változásait a PR-énak vette; a CI a friss main-hez mér.
+
+## Független ellenőrzés — 3. ellenőrzés
+
+ELTÉRÉS: 2 tétel
+
+Brief: `F266_MONDATNYOM_BRIEF.md` (befogadó ág `origin/claude/befogadas-20261206-f266`, PR #1031, fej `3e7dbf92`) · tartomány: `34dea879..4ecd21a6` (ág `claude/f241-z17-mondatnyom`, PR #1035) · 3. ellenőrzés, a 2. javítókör mércéjével.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | A fejléc `model: fable`, a session tényleges modellje Fable 5.2 (`claude-fable-5-2`). |
+| 0. a menet `modell` mezői | NEM ELLENŐRIZHETŐ | `naplok/F266_jelentes.md:5` | `git log --format='%h … %(trailers:key=Co-Authored-By…)' 34dea879..4ecd21a6`: `7dbfe9ed`, `4ecd21a6` Claude Opus 5.5; `d0abaeec`, `4f6483c2` Claude Sonnet 5.5. Ez egyezik a jelentés fejlécével (opus tervez, sonnet kódol), de a munkát végző session tényleges modelljét nem tudom lekérdezni. Adattábla `modell` mezőt a diff nem ír. |
+| szint | NEM ELLENŐRIZHETŐ | – | `python eszkozok/feladatok.py szint 266` → `NINCS #266`, kilépés 1 (a feladat ezen az ágon nincs a táblában). A jelentés „szint: teljes” sora alapján a teljes listát vettem. |
+| 2. ellenőrzés 1. tétele: CI a #1035 fején | ELTÉRÉS | futás `47640317422` | `gh run view 47640317422 --json headSha,status,conclusion,jobs`: `headSha` = `4ecd21a6…` (egyezik a fejjel), a futás `in_progress`, de az `e2_e37` job már `failure`. Zöld: `tesztek_1`, `tesztek_2`, `titokkereses`, `feladatkovetes`, `gyokerok`; az `e1` még fut. A bukott szabályt nem tudtam megnevezni: `gh run view --job 146052971797 --log` → „logs will be available when it is complete”. |
+| 3. CI-jelentés (E1–E37) | NEM ELLENŐRIZHETŐ | – | Befejezett futás a fejre nincs. A `futtat.py`-t nem futtattam, mert az E28 lapgenerálást indíthat, és a megbízás ezt tiltja. |
+| 2. tétel: az ISMETLES idézetkivétele (kód) | OK | `eszkozok/lapgen/hibafajta.py:112-140` | `git diff 34dea879 4ecd21a6 -- eszkozok/lapgen/hibafajta.py`: nyommal csak az `idezet` fajtájú, `B14`/`B17`/`B18` kódú, legalább 3 betűs szót tartalmazó tartomány maszkolódik. Nyom nélküli sorban a régi viselkedés marad (minden `Fajta.IDEZET`). |
+| 2. tétel: a licencmondat találat | OK | `kapu.tsv:16,104,159` | `.venv/bin/python eszkozok/lapgen_gyors_proba.py --csak-kapu --tsv <scratchpad>/kapu.tsv`: `s4.p3.bevezeto.gorog` „Felhasználási feltétel: CC BY-SA 4.0.” T 687/807, H 1161/1813, I 577/856. |
+| 2. tétel: a hat címkés sor találat | OK | `kapu.tsv:113,117,118,119,158,167` | Ugyanaz a futás: HAMART 1354, 1654, 1746, 1747; ISTENTISZT 538, 667, mind ISMETLES. |
+| 2. tétel: a tisztán szótári idézet ismétlése nem találat | OK (egységteszt) · NEM ELLENŐRIZHETŐ (valós lap) | `eszkozok/lapgen/tesztek/teszt_hibafajta.py:214-251` | `test_szotari_idezet_ismetlese_helyes` zöld mindhárom kódra. Valós lapon nem igazoltam: a nyomfájlt a feltételezett úton (`~/.pardes/gyors_proba/lexikon/HAMART-001_TUDOMANYOS_nyom.tsv`) nem találtam, a megengedett parancsokkal a könyvtárat nem tudom listázni, a lapot pedig nem olvasom. Hogy a három lapon van-e egyáltalán legalább 3 szavas B14/B17/B18 tartomány ismétlődő mondatban, nem mértem. |
+| G/D: „a szótári idézet (BDB/Thayer) kivétel” | OK, megjegyzéssel | `eszkozok/lapgen/hibafajta.py:117` | A 3 szavas küszöb a briefben nem áll; a jelentés megnevezi. A küszöb csak találatot ad hozzá, nem nyel el. A rövid szótári tartomány és a címke megkülönböztetése továbbra is szószám szerint történik; hogy ez tartalmilag jó-e, az integrátor kérdése (brief 3.5 ⛔). |
+| a jelentés számai: 29 / 109 / 43 | OK | `naplok/F266_jelentes.md:3,193` | A kapu kimenete: `BUKÁS TEREMT-001: 29`, `HAMART-001: 109`, `ISTENTISZT-001: 43`; a `kapu.tsv` 181 adatsor. |
+| a jelentés számai: ISMETLES 12 / 23 / 14 | OK | `naplok/F266_jelentes.md:193` | A `kapu.tsv` ISMETLES sorait megszámolva T 12, H 23, I 14. A növekmény a korábbi 11/18/11-hez +1/+5/+3 = 9, ami a 3 licencmondat és a 6 címkés sor. |
+| tesztszámok: 47 / 25 / 8 | OK | – | `.venv/bin/python eszkozok/lapgen/tesztek/teszt_hibafajta.py` → 47 OK; `…/teszt_nyom.py` → 25 OK; `.venv/bin/python eszkozok/teszt_lapgen_leltar.py` → 8 OK. |
+| a leltár `hibak` oszlopa egyezik a kapuval | OK | `naplok/F266_leltar.tsv:251,390,391` | A diff három sora: `s4.p3.bevezeto.gorog` ISMETLES:3, `s4.p2.olv.sor.gondolatjel` ISMETLES:3, `s4.p2.olv.sor.szokoz` ISMETLES:5. A `kapu.tsv`-ben ugyanezek a kulcsok 3 / 3 / 5 sorral állnak. A leltár többi sorát nem vetettem össze. |
+| 3. tétel: a #1031 E26-ja | ELTÉRÉS | `F266_MONDATNYOM_BRIEF.md:13,24` (befogadó ág) | `gh pr checks 1031`: `e2_e37` fail, `ellenorzes` fail. `gh run view 47640110921 --json headSha,conclusion,jobs`: `headSha` = `3e7dbf92…`, `failure`. A napló három sora: „`HIBA` `F266_MONDATNYOM_BRIEF.md:13` -- a DT1064 szám a main-en még nem létezik. Az ágon helyőrző kell”, ugyanez a 24. sorra DT1065 és DT1067. A javítás a helyőrzőket végleges számra írta, és az E26 most ezeken bukik. |
+| a jelentés 3. sora a javítótáblában | ELTÉRÉS (a fenti tétel része) | `naplok/F266_jelentes.md:190` | A sor a `3e7dbf92`-t javításként közli; a CI ugyanezen a commiton piros. |
+| engedélylista: `nyom.py:_cella` | OK | `eszkozok/lapgen/nyom.py` | `git diff origin/main 4ecd21a6 -- eszkozok/lapgen/nyom.py`: tabot és sortörést cserél szóközre, a `_sor` hívja a nyomfájl sorához. A lapot nem írja. |
+| engedélylista: `szoveg.py:_hivo` | OK | `eszkozok/lapgen/szoveg.py` | Ugyanígy `szoveg.py`-ra: a `.replace(os.sep, '/')` a hívó modul útján fut, a visszatérés `modul:függvény` azonosító. Hogy ez az azonosító csak a nyomba kerül, a hívási helyeken nem követtem végig. |
+| engedélylista: `hibafajta.py:_nevelo_szam` | OK | `eszkozok/lapgen/hibafajta.py` | `re.sub(r'\D', '', …)` a kész lap számjegyeiből a várt névelőt veszi, találatlistát ad vissza. A lapot nem írja. |
+| `KimenetiCsereTilalomTeszt` | OK | `eszkozok/ellenorzes/tesztek/test_szabalyok.py:2713-2718` | `.venv/bin/python eszkozok/ellenorzes/tesztek/test_szabalyok.py KimenetiCsereTilalomTeszt` → 4 teszt, OK. |
+| Diéta 3.: `teszt_futtat.py --diff` | NEM ELLENŐRIZHETŐ | – | `python eszkozok/teszt_futtat.py --diff 34dea879` megállt: „ebben a Pythonban nincs Flask, és a WSL venv sem található”. A lassú tesztekről előtte azt írta, hogy a diff a lefedett fájljaikat nem érinti. A CI `tesztek_1` és `tesztek_2` jobja a fejen zöld. |
+| A1 | OK | `naplok/F266_jelentes.md:182` | A javítókör-szakasz proveniencia-sorral áll (`scope=… \| forras=… \| ts=2026-12-06`). |
+| A1: az E18-ról szóló mondat | NEM ELLENŐRIZHETŐ | `naplok/F266_jelentes.md:197` | A push előtti kapu a megengedett parancsok körén kívül esik; a „régi alapból (2346aaca) jön” állítást nem mértem. |
+| A2 | ELTÉRÉS (a CI- és a #1031-tétel része) | `naplok/F266_jelentes.md:188,190` | Az 1. tételnél „a zöld CI zárja” áll, a 3.-nál a javítás kész; a friss lekérdezés szerint egyik sincs lezárva. |
+| A3–A6 | OK (nem érintett) | – | `git diff --numstat 34dea879 4ecd21a6`: 7 fájl, kód, teszt, napló és leltár. Motívum-, tanulmány- vagy lexikonszöveg, nevesített tanító, Remez/Sod nincs benne. Az E12–E15 figyelmeztetéseit befejezett CI híján nem láttam. |
+| lista 1.: kiszűrt vagy törölt sorok | OK | – | Találat nem esett ki: az ISMETLES +9 (3 licencmondat, 6 címkés sor), a többi hat fajta összege változatlan (172 + 9 = 181). |
+| lista 2.: kulcstartomány | NEM ELLENŐRIZHETŐ | `eszkozok/lapgen/hibafajta.py:112` | A `SZOTARI_IDEZET_KODOK` három kódot sorol. Hogy van-e más szótári forráskód (például az LSJ-é vagy a rövid szótáraké), amelynek idézete így szövegnek számít, nem kérdeztem le. |
+| lista 3.: a „nulla-diff” hatóköre | NEM ELLENŐRIZHETŐ | `naplok/F266_jelentes.md:3` | A „lap bájtra azonos (9/9 fájl)” állítás korábbi mérés; ebben a körben lapgenerálás nem futott. A tartomány `hibafajta.py`-változása csak mérőkódot érint, a lapot író modulhoz nem nyúl. |
+| lista 4.: adattáblák sorszáma | OK | – | `git diff 34dea879 4ecd21a6 --numstat -- adat konkordancia` → 0 sor, egyetlen `.tsv` sem változott, Δ = 0. A `naplok/F266_leltar.tsv` 4+/4−, a `naplok/F266_leltar_hiany.tsv` 1+/1− (fejléc-időbélyeg és három `hibak` cella), sorszámuk változatlan. |
+| lista 5.: a brief ⛔ pontja | OK | brief 3.5 | Egy ⛔ van: „Tartalmi kérdés (mi kerül a lapra, mi hiba) az integrátorhoz.” A javítókör a tételeket `mechanikus`-nak sorolta. A 3 szavas küszöb ennek a határán áll (lásd a G/D sort). |
+| a munkafa a fejen áll | OK | – | `git diff 4ecd21a6 HEAD --stat` üres; a kapu és a tesztek a fej kódján futottak. |
+
+Az eltérések súlyossági sorrendben:
+
+1. **A #1035 fején (`4ecd21a6`) az `e2_e37` job megbukott** (futás `47640317422`, a lekérdezéskor még `in_progress`). A bukott szabály a futás végéig nem olvasható ki. Feltevés, nem mérés: a jelentés 5. sora ugyanazt a DT1064, DT1065, DT1067 számot idézi, amelyen a #1031 E26-ja bukik. A futás befejeztével ez a parancs megmondja: `gh run view 47640317422 --log-failed`.
+2. **A #1031 a `3e7dbf92` fejen továbbra is piros**, E26 HIBA ×3 a brief 13. és 24. során. A 2. ellenőrzés 3. tétele így nincs javítva: a helyőrzők végleges számra írása az E26 másik ágát váltotta ki. A jelentés javítótáblája ezt késznek közli.
+
+A 2. tétel (ISMETLES) és a brief határán túli engedélylista-bővítés a mérés szerint rendben van; a kapu- és tesztszámok egyeznek a jelentéssel.
+
+A kapu kimenete: `/tmp/claude-1001/-home-biblialex-Bible-Study/3b9ed5ea-cbda-4e8e-b6c4-56921edcba4f/scratchpad/kapu.tsv`
