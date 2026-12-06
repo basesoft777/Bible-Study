@@ -14,7 +14,7 @@ szerkeszto_szava: „a generátor javitási módszere kell” / „Igen, így”
 ad: a generátor minden kiírt mondatának forrása (sablonkulcs, értékek, hely a lapon, a felülírt és az elmaradó mondat is) mellékfájlban áll, a lap bájtra azonos; egy parancs a három lapot kb. 2 perc alatt generálja és a kész szövegen méri; a három lap mondatfajta-leltára és a hét hibafajta kapuja kész, a kapuk a lap nyomából a hibás sablonkulcsot is megnevezik
 kovetkezo: "Te: a draft PR áttekintése (a leltár és a kapuk találatai a lapon), utána a Z19 friss olvasója"
 olvas: [eszkozok/lapgen/, eszkozok/general.py, eszkozok/gepsor.py, eszkozok/visszaeses_kapu.py, adat/lapgen_sablonok.tsv, adat/terv_lepesek.tsv]
-ir: [eszkozok/lapgen/szoveg.py, eszkozok/lapgen/megjelenites/md/iro.py, eszkozok/lapgen/munkaszo.py, eszkozok/lapgen/fo.py, eszkozok/lapgen/konfig.py, eszkozok/lapgen/nyom.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/tesztek/teszt_nyom.py, eszkozok/lapgen/tesztek/teszt_hibafajta.py, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen_leltar.py]
+ir: [eszkozok/lapgen/szoveg.py, eszkozok/lapgen/megjelenites/md/iro.py, eszkozok/lapgen/munkaszo.py, eszkozok/lapgen/fo.py, eszkozok/lapgen/konfig.py, eszkozok/lapgen/nyom.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/tesztek/teszt_nyom.py, eszkozok/lapgen/tesztek/teszt_hibafajta.py, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen_leltar.py, eszkozok/teszt_lapgen_leltar.py]
 fugg: []
 nem_fugg: [241, 250, 263]
 ---
