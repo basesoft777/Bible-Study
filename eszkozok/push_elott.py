@@ -196,10 +196,10 @@ RESZLEGES_LEKEPEZES = [
     # fájlt kód tölti be, az ismeretlen: teljes kapu)
     ('naplók, PR-onkénti tételek, parancsok', r'^(?:naplok|dontesek|nyitott|beerkezo|archivum|\.claude/commands|\.claude/agents)/.*\.md$',
      frozenset()),
-    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README)\.md$', frozenset()),
+    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset()),
 ]
 ZOLD_FAJL = 'push_elott_zold.json'
-ZOLD_VERZIO = 1   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
+ZOLD_VERZIO = 2   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
 
 
 def fajl_lepesei(fajl, lekepezes=None):
