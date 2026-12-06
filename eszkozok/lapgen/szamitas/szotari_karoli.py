@@ -19,7 +19,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szamitas.szotari_tipusok import Szo
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, SzovegHiba, idezet, prov, prov_fuz
 
 
 @dataclasses.dataclass(frozen=True)
@@ -117,6 +117,16 @@ def _komb(sor):
 def _kombinaciok(sorok):
     """A sorok különböző Strong-kombinációi, a Strong-számok rendjében."""
     return sorted({_komb(s) for s in sorok if s.strongok}, key=lambda k: sorted(k))
+
+
+def _szovetseg_egyezik(kombinacio, ujszovetsegi):
+    """A kombináció saját szövetségének verse-e: a csupa héber csak az ószövetségi, a csupa görög csak az
+    újszövetségi; a vegyes mindkettő (F270, HF11)."""
+    if all(x.startswith('H') for x in kombinacio):
+        return not ujszovetsegi
+    if all(x.startswith('G') for x in kombinacio):
+        return ujszovetsegi
+    return True
 
 
 class _Szamolo:
@@ -224,21 +234,39 @@ class _Szamolo:
                 ki.append((s, hiany))
         return sorted(ki, key=lambda x: self.vers_kulcs(x[0].igehely))
 
+    def _ujszovetsegi_vers(self, vers_kod):
+        """Igaz, ha a Károli-kulcsú vers újszövetségi. A Károli-kulcs könyve a lap alakján át fordul a B63 táblára (a
+        `Sir` így `JSir`); ismeretlen könyv BemenetHiba a verskóddal (nem nyeljük le csendben)."""
+        konyvek = self.f.konyvek
+        try:
+            return konyvek.ujszovetsegi(konyvek.lap_igehely(Igehely(vers_kod)).konyv)
+        except (bemenet.BemenetHiba, SzovegHiba) as hiba:
+            raise bemenet.BemenetHiba('4.14: a(z) %s Károli-vers könyve nem ismert a B63 táblában (%s)'
+                                      % (vers_kod, hiba)) from None
+
     def hamis(self, sorok, kulcs):
-        """[(vers-kód, [a versben álló motívumszó Strong-kódja])]: a motívumon kívüli Károli-vers, amelyben valamely
-        szó minden kulcsszava áll, de egyik kombináció sem teljes."""
+        """[(vers-kód, [a versben álló másik motívumszó Strong-kódja])]: a motívumon kívüli Károli-vers, amelyben
+        valamely kombináció minden kulcsszava áll, de egyik kombináció sem teljes (F270, HF11).
+
+        - A kombináció kulcsszava csak a saját szövetsége versein mér: a csupa héber (`H`) kombináció csak az
+          ószövetségi, a csupa görög (`G`) csak az újszövetségi versen; a vegyes kombináció mindkettőn.
+        - A „másik szó”: a motívum összes szava (nem csak a kulcsszavas kombinációké) a vers Strong-számai közül,
+          kivéve azoknak a kombinációknak a tagjait, amelyek a verset kiváltották (minden kulcsszavuk áll a
+          versben)."""
         tahot, tagnt = szavak_be.b08_tahot(self.b), szavak_be.b09_tagnt(self.b)
         sajat = {vers.kod for s in sorok for vers in self.karoli.versek(s.igehely)}
-        motivum_szavai = set().union(*kulcs)
+        motivum_szavai = set().union(*_kombinaciok(sorok))
         ki = []
         for vers_kod, szoveg in self.karoli.mind():
             if vers_kod in sajat:
                 continue
-            if not any(not self.hianyzo(szoveg, v) for v in kulcs.values()):
+            ujszov = self._ujszovetsegi_vers(vers_kod)
+            kivaltok = [k for k, v in kulcs.items() if not self.hianyzo(szoveg, v) and _szovetseg_egyezik(k, ujszov)]
+            if not kivaltok:
                 continue
             strongok = {t[0] for t in tahot.sorok(vers_kod)} | {t[0] for t in tagnt.sorok(vers_kod)}
             if not any(k <= strongok for k in kulcs):
-                ki.append((vers_kod, sorted(motivum_szavai & strongok)))
+                ki.append((vers_kod, sorted((motivum_szavai & strongok) - set().union(*kivaltok))))
         return ki
 
     def mogott(self, hamis, kulcs):
@@ -299,7 +327,7 @@ def _parhuzam(sz, sorok):
     hamis = sz.hamis(sorok, kulcs)
     konyvek = collections.OrderedDict()
     for vers_kod, motivum_szavai in hamis:
-        vers = Igehely(vers_kod)   # a Károli-fordítás saját verskulcsa (a könyv rövidítése a fordítás fájljáé)
+        vers = f.konyvek.lap_igehely(Igehely(vers_kod))   # a Károli-kulcs adat-alakja a lapon a B63 alakja (F270)
         konyvek.setdefault(vers.konyv, []).append(
             HamisVers(vers, tuple(f.szo(Strong(kod)) for kod in motivum_szavai)))
     mogott = []
