@@ -14,7 +14,7 @@
 
 **Javaslatom:** (a). Ez adathiba, nem a generátoré, és a hatóköre nem ismert. Ez az ág nem javít.
 
-**Válasz (integrátori döntés, 2026-12-06):** „(a), de most nem indul”. Nyitott tétel lesz helyőrzővel (`N-F267a`, `nyitott/uj/f267-z19-friss-olvaso.md`): a három példa, a feltételezett ok és a teendő (mérni az egész BDB-n, hány hivatkozás mutat nem létező Károli-versre). Indítás a BDB-maradék munkával (draft #998), a próbalapig nem (DT1004). A Z20-ban a három hely „adat-eredetű, nem generátor” jelölést kap.
+**Válasz (integrátori döntés, 2026-12-06):** „(a), de most nem indul”. Nyitott tétel lesz helyőrzővel (`N280`, `nyitott/uj/f267-z19-friss-olvaso.md`): a három példa, a feltételezett ok és a teendő (mérni az egész BDB-n, hány hivatkozás mutat nem létező Károli-versre). Indítás a BDB-maradék munkával (draft #998), a próbalapig nem (DT1004). A Z20-ban a három hely „adat-eredetű, nem generátor” jelölést kap.
 
 ## F267-J1 · tájékoztatás (az el nem jutott SendMessage-ek, 2026-12-06)
 

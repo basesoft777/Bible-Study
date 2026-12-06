@@ -3,7 +3,7 @@
 **A szerkesztő szava:** „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” — a mért eredmény: a három lapon **309 hibás hely** van (282 kiírt + 27 csak számmal jelzett), **134 hibafajtában** (forráskulcs × értékosztály × jelleg). Súlyosság szerint (a fajta súlya a legsúlyosabb helyéé): **S1 48 fajta / 86 hely, S2 40 / 128, S3 24 / 67, S4 22 / 28**. Ebből indulhat a Z20 hibafajtánkénti javítása.
 - A hét kapu **8 fajtát** fog meg, a kiírt helyekből **39/282**-t (S1: 2/85, S2: 33/98, S3: 3/65, S4: 1/34).
 - A 176 TUDOMANYOS kapu-találatból **95 zaj** (ALLITAS_SZAM 39/42, ISMETLES 49/49, SZAMKEZDET 3/3, SZAM_EGYEZTETES 4/15) és **81 valódi**; ebből **14**-et az olvasás nem jelölt.
-- Az olvasók **21 külső ítéletéből 11 maradt** lap-hibának: 8-at a repó adata igazol, 3 adat-eredetű (a lap hűen adja a hibás BDB-adatot; N-F267a). 3 kiesett (a lap egyezik az adattal), 6 ellenőrizetlen kézi tábla-sor, 1 adatból nem eldönthető.
+- Az olvasók **21 külső ítéletéből 11 maradt** lap-hibának: 8-at a repó adata igazol, 3 adat-eredetű (a lap hűen adja a hibás BDB-adatot; N280). 3 kiesett (a lap egyezik az adattal), 6 ellenőrizetlen kézi tábla-sor, 1 adatból nem eldönthető.
 
 **Mért lelet:** 309 hely / 134 hibafajta, S1 86 hely (48 fajta). Kapu fogja a 134 fajtából 8-at, a 85 kiírt S1-helyből 2-t. Egyetlen prózamező, a kizárt helyek indoklása (`proza:indoklas_kh`), 112 helyet ad (36%), 12 fajtában.
 
@@ -66,7 +66,7 @@ Az első jelölésnél 19 hely kapott `kulso` jelet; a mintalista két KJV-sort 
 | ítélet | db | helyek |
 |---|---|---|
 | **marad** (az adat igazolja) | 8 | HAMART 160 (címke; Károli-szöveg), 1794 „= 18:25” (a BDB ugyanott: 2Kin 18:25 = Isa 36:10), 1891 Karposz és 1903 Sztakhüsz (Strong-szótár: tulajdonnév), 2770 és 2796 „mezei vad” (Károli 1Móz 6:7, Sof 1:3); ISTENTISZT 880, 894 (LXX-párok: H8034 → ὄνομα 721, καλέω 116) |
-| **adat-eredetű lap-hiba** (a lap hűen adja a hibás BDB-adatot; S1, nem generátor; N-F267a) | 3 | HAMART 1334 („1 Samuel 3:26”: az 1Sám 3-nak 21 verse van), 1533 „16:10” (könyvjel nélkül), 1794 „Prov 57:1” (zsoltárfelirat) — az 1. ellenőrzés után „kiesik”-ből áthelyezve |
+| **adat-eredetű lap-hiba** (a lap hűen adja a hibás BDB-adatot; S1, nem generátor; N280) | 3 | HAMART 1334 („1 Samuel 3:26”: az 1Sám 3-nak 21 verse van), 1533 „16:10” (könyvjel nélkül), 1794 „Prov 57:1” (zsoltárfelirat) — az 1. ellenőrzés után „kiesik”-ből áthelyezve |
 | **kiesik** (a lap egyezik a repó adatával) | 3 | TEREMT 1214 (Tsumura 2021: `vitatott_forrasok.tsv`); HAMART 3056, 3061 (század: `visszhang_tanuk.tsv`). Az adat igazát ez nem dönti el, csak az olvasó állítását a lapról az adatra helyezi (1. ellenőrzés megjegyzése) |
 | **ellenőrizetlen kézi tábla-sor** (nem lap-hiba) | 6 | HAMART 2585 (Préd 9:3 → 9:5), 2599–2602 (Préd 2:11/17/22/23 → +1), 1533 (Ézs 3:10 = MT 3:9). A lap mind a hatban egyezik a versmegfeleltető táblával, a tábla sora mind a hatban `KEZI`; vö. N-F146a (Préd 2/9/10/12 a 956 igazolt eltérés között) |
 | **adatból nem eldönthető** (súlyosság nélkül) | 1 | ISTENTISZT 1435 (Targum-arány: az Onkelos csak 1–5Móz, de a próféták helyeire a Jonatan-targum ad szöveget) |
@@ -86,7 +86,7 @@ A legnagyobb fajták (a teljes lista az alábbi táblában és a `naplok/F267_hi
   - HF02 `k3.miert.teljesseg.halo.csoport` (`halok=1,n=tobb`), 8 hely (H): a csoport „első” verse betűrend szerinti, nem bibliai sorrend szerinti első.
   - HF03 + HF10 `proza:indoklas_kh` / `proza:olvasoi_indoklas`, 6 hely (T): újszövetségi versnél a héber tehóm a mérce a görög abüsszosz helyett.
   - HF04 `proza:indoklas_kh`, 4 hely (H): a kizárási ok („más szó”) ellentmond a 4. szakasznak.
-  - HF05 `idezet:B18`, 3 hely (H): BDB-hivatkozás rossz könyvre oldva, nem létező versre; adat-eredetű, nem generátor (N-F267a).
+  - HF05 `idezet:B18`, 3 hely (H): BDB-hivatkozás rossz könyvre oldva, nem létező versre; adat-eredetű, nem generátor (N280).
   - HF06 `proza:modszertan`, 3 hely (H): a számok ellentmondanak az 1.2 pontnak.
   - HF07 `s4.p2.helyein.nem_idezi`, 3 hely (H): a szótár által „nem idézett” motívumhely, ahol a szó nem is áll.
 - **S2**
@@ -304,7 +304,7 @@ Elmarad (technikai döntés, DT920). Írott nyoma: az integrátor 2026-12-06-i v
 
 ## Nyitott tétel
 
-- `N-F267a` (`nyitott/uj/f267-z19-friss-olvaso.md`): a BDB-adat könyvfeloldási hibája. Az F267-K1 integrátori válasza „(a), de most nem indul”, a BDB-maradék munkával (draft #998).
+- `N280` (`nyitott/uj/f267-z19-friss-olvaso.md`): a BDB-adat könyvfeloldási hibája. Az F267-K1 integrátori válasza „(a), de most nem indul”, a BDB-maradék munkával (draft #998).
 
 ## Független ellenőrzés — 1. ellenőrzés
 
@@ -335,7 +335,7 @@ A kapuk összesítőjét (`lapgen_gyors_proba.py --csak-kapu`) nem futtattam, me
 | A1: a 0. szakasz állítása a main lapjairól | ELTÉRÉS | `naplok/F267_jelentes.md:14` | „utolsó változásuk 1239dc82” (2026-11-30) csak a HAMART-ra áll: `git log -1 --format='%h %ad' -- lexikon/<ID>_TUDOMANYOS.md` → TEREMT `273564b0` 2026-11-05, ISTENTISZT `4c8a913e` 2026-11-12. A sorszámok egyeznek (main: 910 / 3271 / 2025 sor). |
 | D: a code-review elmaradása | ELTÉRÉS | `naplok/F267_jelentes.md:302`; `naplok/F267_atado.md:38` | A jelentés a DT1070-re hivatkozik. `git log -1 -p 0885c7f0` szerint a DT1070 szövege: „A lezárás nem lépéshatár: … a session maga zárja le, legfeljebb 400 ezer tokenig”. A code-review elhagyásáról nem szól. A teljes szinten kötelező lépés elmaradása mögött így csak egy állított integrátori jóváhagyás áll, írott nyom nélkül. |
 | D: a két briefmódosító integrátori döntés | NEM ELLENŐRIZHETŐ | `naplok/F267_jelentes.md:14,19` | A lapválasztás és az adat-összevetés csak a session saját jelentésében áll („SendMessage, 2026-12-06”). `git diff --stat 811bbf2a bdb1b0b1 -- dontesek DONTESEK.md` → üres; a `naplok/F267_kerdes.md` csak a K1-et rögzíti. Hogy a `MUNKAMENET.md` „Szereposztás” mit nevez döntésfájlnak, nem néztem meg. |
-| A2: nyitott tétel | OK (részben) | `nyitott/uj/f267-z19-friss-olvaso.md:1` | `N-F267a` helyőrzős, E26 0 találat. Az 1Sám 3:26 hiánya igazolt (fent); a BDB-sorok szövege és a #998 draft a megengedett parancsokkal nem ellenőrizhető. |
+| A2: nyitott tétel | OK (részben) | `nyitott/uj/f267-z19-friss-olvaso.md:1` | `N280` helyőrzős, E26 0 találat. Az 1Sám 3:26 hiánya igazolt (fent); a BDB-sorok szövege és a #998 draft a megengedett parancsokkal nem ellenőrizhető. |
 | A3–A5 | OK (nem érintett) | — | A diff nem ír motívumot, tanulmányt, PaRDeS-réteget vagy nevesített tanítót; a szerzőnevek a lap idézett hibahelyei. |
 | A6 | OK | — | E12–E15: 0 találat a helyi futásban. |
 | Lista 1: kiszűrt sorok | OK | — | 13 hely a számokból kizárva, a TSV-ben megtartva: 6 `kiesik`, 6 `kezi_tabla`, 1 `nem_eldontheto` (az `adat_ellenorzes` oszlopból). A jelentés szerint 7 véletlen kapu-egyezés kiesett, a KIZARASOK 5 találata ítélet nélkül maradt, és 7 leállított alágens kimenete törölve; ez utóbbi három nem ellenőrizhető. |
@@ -357,7 +357,7 @@ A kapuk összesítőjét (`lapgen_gyors_proba.py --csak-kapu`) nem futtattam, me
 ### Válasz az 1. ellenőrzéshez (javítókör, 1/1)
 
 1. **Code-review:** a hivatkozás javítva. Az elmaradás írott nyoma az integrátor szó szerinti válasza (`naplok/F267_kerdes.md` F267-K3); a DT1070 csak a lezárásra vonatkozik.
-2. **A három BDB-eredetű hely:** visszakerült a mérésbe. Új ítélet: `adat_eredetu`, fajta HF05 (S1, „adat-eredetű, nem generátor”, N-F267a). A számok: 306 → 309 hely, S1 83 → 86.
+2. **A három BDB-eredetű hely:** visszakerült a mérésbe. Új ítélet: `adat_eredetu`, fajta HF05 (S1, „adat-eredetű, nem generátor”, N280). A számok: 306 → 309 hely, S1 83 → 86.
 3. **Egyedi-szabály:** azonos kulcson az azonos kezdetű baj egy fajta lett, a „mezei vad” két helye közös jelleget kapott (HF08). Fajták: 136 → 134 (az adat-eredetű fajtával együtt).
 4. **Kapu-tábla:** a hetedik kapu (NAGYBETU_NEVELO, 0 találat) beírva.
 5. **Fajtaazonosító:** javítva; a 31 helyes fajta most HF89, mert az újraszámozás után az azonosítók eltolódtak.
