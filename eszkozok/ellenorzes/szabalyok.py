@@ -4369,6 +4369,83 @@ SZABALY_LEIRAS['E47'] = ('a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `
                          'proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka')
 
 
+# ---------------------------------------------------------------------------
+# E48 -- az átadó önálló: nem utalhat korábbi átadóra munkautasításként (F264)
+# ---------------------------------------------------------------------------
+# Mért (2026-12-05): a Z16 7. átadója a 6. és az 5. átadóra utalt vissza („Irányadó: …, a 6. átadó, az 5. átadó »Munkamód«
+# szakasza”), így minden új gazda egyre hosszabb láncot olvasott be (9 gazda, 8 átadó egy nap alatt). A kapu a diffben
+# érintett `naplok/*atado*` fájlt (kis- és nagybetűvel) méri: nem hivatkozhat másik átadó fájlra („…_ATADO_6.md”) és nem
+# nevezhet meg másik átadót sorszámmal („a 6. átadó”) vagy általánosan („az előző/korábbi átadó”). A jelentés, a döntésfájl és
+# a brief hivatkozása szabad; a szükséges munkamódot az átadó maga tartalmazza. Történeti utalás: a sor végén
+# `<!-- atado-tortenet -->` jelölő. Nem méri, hogy az átadó tartalmilag teljes-e (a szabály: CSAPDAK.md „Az átadó önálló”).
+
+E48_ATADO_FAJL = re.compile(r'(?:^|/)naplok/[^/]*atado[^/]*\.md$', re.IGNORECASE)
+E48_FAJLNEV_HIVATKOZAS = re.compile(r'[\w.\-]*atado[\w.\-]*\.md|\b(?:[A-Za-z]\w*_)?atado_\w+', re.IGNORECASE)
+E48_SORSZAMOS = re.compile(r'(?<!ez a )(?<!jelen )\b\d+\.\s*(?:gazda\s+)?átadó\w*', re.IGNORECASE)
+E48_ALTALANOS = re.compile(r'\b(?:az\s+)?(?:előző|korábbi|előbbi|legutóbbi|megelőző)\s+átadó\w*', re.IGNORECASE)
+E48_LISTAJEL = re.compile(r'^\s*(?:[-*]\s+|\d+\.\s+)')
+E48_TORTENET_JELOLO = '<!-- atado-tortenet -->'
+# Hatókör (az integrátor, 2026-12-05, DT920): csak az az átadó számít, amelynek első commitja a kapu bevezetése (2026-12-06 00:00, helyi
+# idő) utáni; a régi átadókat (és a ma futó ágak átadóit) a kapu visszamenőleg nem buktatja. A még nem commitolt fájl új.
+E48_KUSZOB = datetime.datetime(2026, 12, 6, 0, 0, 0)
+
+
+def _e48_elso_commit(root, rel):
+    """A fájl első (hozzáadó) commitjának ideje (datetime, helyi idő), vagy None, ha nincs commit (új fájl) vagy a git nem olvasható."""
+    try:
+        p = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%ct', '--', rel], cwd=root, capture_output=True,
+                           text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode != 0:
+        return None
+    ido = [int(x) for x in p.stdout.split() if x.isdigit()]
+    return datetime.datetime.fromtimestamp(min(ido)) if ido else None
+
+
+def e48_atado_onallo(fajlok=None, root=None):
+    root = root or ROOT
+    if not fajlok or '__TELJES__' in fajlok:
+        return []   # csak a diffben érintett átadóra fut; a régi átadókat a teljes futás nem bünteti
+    ki = []
+    for relut in fajlok:
+        rel = relut.replace('\\', '/')
+        if not E48_ATADO_FAJL.search(rel):
+            continue
+        sajat = rel.rsplit('/', 1)[-1].lower()
+        elso = _e48_elso_commit(root, rel)
+        if elso is not None and elso < E48_KUSZOB:
+            continue   # a kapu bevezetése előtti átadó
+        try:
+            with open(os.path.join(root, *rel.split('/')), encoding='utf-8') as f:
+                sorok = f.read().splitlines()
+        except (IOError, OSError):
+            continue
+        for i, sor in enumerate(sorok, 1):
+            if (i == 1 and sor.lstrip().startswith('#')) or E48_TORTENET_JELOLO in sor:
+                continue   # csak az első sor (a cím) mentes; a további fejezetcímek is utalhatnak
+            sor = E48_LISTAJEL.sub('', sor)   # a számozott lista jele („4. Átadó előtt: …”) nem sorszámos utalás
+            talalt = [m.group(0) for m in E48_FAJLNEV_HIVATKOZAS.finditer(sor)
+                      if m.group(0).lower() != sajat and '_brief' not in m.group(0).lower()
+                      and not sajat.startswith(m.group(0).lower().rstrip('.md'))]
+            talalt += [m.group(0) for m in E48_SORSZAMOS.finditer(sor)]
+            talalt += [m.group(0) for m in E48_ALTALANOS.finditer(sor)]
+            if talalt:
+                ki.append(Talalat('E48', SZINT['E48'], rel, i,
+                                  'az átadó korábbi átadóra utal (%s): az átadó önálló, a szükséges munkamódot maga '
+                                  'tartalmazza (jelentésre és döntésfájlra hivatkozni szabad; történeti utalás: sor végén `%s`)'
+                                  % (', '.join(talalt[:3]), E48_TORTENET_JELOLO)))
+    return ki
+
+
+SZINT['E48'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E48')
+SZABALYOK_FUGGVENYEI['E48'] = e48_atado_onallo
+SZABALY_LEIRAS['E48'] = ('a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra '
+                         'munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; '
+                         'a jelentésre és a döntésfájlra hivatkozni szabad (F264)')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')
