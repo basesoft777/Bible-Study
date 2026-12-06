@@ -226,13 +226,13 @@ def _heber(b, strong, e):
     return ki
 
 
-_FEJ_GYOK_HEBER_RX = re.compile('^[\u0590-\u05ff\ufb1d-\ufb4f]+')   # héber blokk és a héber megjelenítési alakok (שׁ egy kódponton)
+_FEJ_GYOK_HEBER_RX = re.compile('^[\u0590-\u05ff\ufb1d-\ufb4f]+$')   # csak héber szó (a héber blokk és a megjelenítési alakok, pl. שׁ egy kódponton); farokkal nem (a gazda, F270)
 _FEJ_GYOK_KIMONDOTT = ('ismeretlen', 'kétséges')   # a B18 fej magyar alakjai: a BDB maga mondja ki, hogy a gyök nem ismert
 
 
 def _fej_gyok(b, strong):
     """A BDB-gyök állítása a B18 szócikkfejből (F270 HF40), ha az OSHL nem ad gyököt: a fej gyök-része (`fej_rovid`)
-    akkor állítás, ha héber betűvel kezdődik (a kulcs a kezdő héber szó váza), vagy a BDB maga kimondja, hogy a gyök
+    akkor állítás, ha egyetlen héber szó (a kulcs a szó váza; a héber kezdetű, de magyar farokkal folytatódó kivágás nem az), vagy a BDB maga kimondja, hogy a gyök
     „ismeretlen” / „kétséges” (kulcs nélkül: az összevetésbe nem kerül). Más kivonat (a `fej_alap_gyok` rossz kivágása:
     „-ből származtatja”, „I. אלה”, „path”) nem megbízható gyök: None, a hallgatás marad. A fej alapjelentésének hibája
     (`GerincHiba`) itt sem némul el: a 4.8 `fej_rovid` hívása ugyanezt a hibát a lapon úgyis dobja; ez az ág a
