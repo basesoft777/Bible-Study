@@ -258,7 +258,7 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 
 *A `CLAUDE.md` „Munkamód” 10. pontjának részlete (a szerkesztő, 2026-11-23; F243).* Kb. 300 ezer token kontextusnál (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”)
 csere teljes átadó jegyzettel (vagy tömörítés), a végrehajtó subagenteknél is, mert minden lépés a teljes kontextust
-újraolvassa. **A lezárás nem lépéshatár** (DT-F241lz; a szerkesztő, 2026-12-06: „Igen, 400-ig”): ha a határnál már csak
+újraolvassa. **A lezárás nem lépéshatár** (DT1070; a szerkesztő, 2026-12-06: „Igen, 400-ig”): ha a határnál már csak
 a lezárás van hátra (az eredmény leírása a kontextusban lévőből, commit, PR, kapuk), a session nem cserél, maga fejezi be,
 legfeljebb 400 ezer tokenig; ha új mérés, olvasás vagy javítókör van hátra, marad a csere; 400 ezernél akkor is átad (a
 `kontextus_figyelo.py` jelzése mindkettőt kimondja; a tervező gazda határa, DT1067, változatlan). Cikkírásnál a plafon a lépéshatáron érvényes, prózaírás közben nem: az U3 a prózát egy menetben végigírja,

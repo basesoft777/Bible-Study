@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-06",
-   "commit": "a2fca6db"
+   "commit": "86f66616"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8542,6 +8542,42 @@
      "✅"
     ],
     "sor": 995,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1068",
+    "feladat": "A terv→feladat őr az összevont tervre is: a külső vélemények összevetése javaslattáblát kap, és a tervsor-hivatkozás érvényes állapot (2026-12-06)",
+    "kerdes": "A 241-es tervező gazda briefjéből és a tervsorokból öt pont kimaradt az összevont tervből; hármat a #1032 pótolt (241 Z20a–c), kettőt az előd integrátor közvetlenül a gazdának küldött. A szerkesztő: „hogyan fordult elő? teljesen megbizhatatlan, már első fordulóban elvész valami”. A javaslattábla (F255) ma csak a `naplok/` gyökerében álló `FABLE_VALASZ_*.md`-ben kötelező, a `naplok/KULSO_JAVITASI_MODSZER_2026-12-05/OSSZEVETES.md`-ben egy sincs; a puszta szálszám (#241) minden pontot átenged.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 996,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1069",
+    "feladat": "Az arany mintalap (néhány jóváhagyott laprész mint minta) a mondatfajtánkénti javításban (2026-12-06)",
+    "kerdes": "A Sol javaslata a javítási módszer összevetésében (`naplok/KULSO_JAVITASI_MODSZER_2026-12-05/OSSZEVETES.md`, „Amiben eltérnek”); a feloldás szerint „a szerkesztő dönti el, ha a javaslat előkerül”. A DT1068 visszamenőleges kitöltésében előkerült.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 997,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1070",
+    "feladat": "A lezárás nem lépéshatár: ha csak a leírás van hátra, a session maga zárja le, legfeljebb 400 ezer tokenig (2026-12-06)",
+    "kerdes": "A szerkesztő felvetése: „ilyenkor lehet jobb lenne ugyanannak a sessionnak végig vinni a feladatot” (eset: a statikus mockup-felmérő 300 ezernél megállt, pedig a mérés kész volt, csak a szakasz, a commit és a PR maradt; a folytató az átadóból dolgozott).",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "✅"
+    ],
+    "sor": 998,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

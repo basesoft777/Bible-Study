@@ -48,7 +48,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 - **Kiegészítések:** a gazda kérdése a repóban, azonosítóval és „blokkolt” állapottal, hogy egy elveszett értesítés ne tüntesse el (Astra; az Argonnál nyitott-kérdés-tábla); a megállási pont mércéje előre (Astra: a 20. óránál minden kiírt mondatnak van nyoma, és legalább egy súlyos hibafajta minden előfordulása javult a három lapon, új súlyos hiba nélkül; ez folytatási küszöb, nem kiadási engedély); egy valódi átadás próbája: a következő gazda chat és külső jegyzet nélkül, a repóból azonosítja a lépését (Astra); az irány-lap karcsúsítása (Codex, Argon); egyetlen, felülíródó átadó a számozott lánc helyett (Argon).
 - **Ár (csak a koordináció, a generátorjavítás nélkül):** Astra 2,75–5,5, Codex 8–12,5, Argon kb. 3,5 session-óra (a saját 1–3. lépése). Az Astra: az első átadási próba után ebben a menetben ne épüljön több koordinációs eszköz.
 
-## A javaslatsorok állapota (F255; DT-F241jt, visszamenőleg)
+## A javaslatsorok állapota (F255; DT1068, visszamenőleg)
 *Minden pont egy sor, állapottal: tervsor (`241 Z…`), döntés, vagy elvetve indokkal. A puszta megállapítás (pl. a „Kiadható lap” becslései, az „Óvatosan kezelendő” megjegyzések) nem javaslat, nincs sora.*
 
 <!-- JAVASLAT-MUTATO -->
@@ -63,7 +63,7 @@ A Z16 a 9. gazda javítása után, a végleges állapot zöld kapuival és függ
 | 7 | (eltérés) A jóváhagyás változásig érvényes, a végén teljes lapolvasás | 241 Z20c, 241 Z23 |
 | 8 | (eltérés) A forrásnyom a végső kimenethez kötve, próbával igazolva | 241 Z17 |
 | 9 | (eltérés) Gyors ellenőrzés a kész lapon a hosszú kör előtt; A és B egy körben | 241 Z17, DT1064 |
-| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | elvetve: a szerkesztő döntése (DT-F241ja); a környezethez és az igazoló adathoz kötött jóváhagyás (241 Z20c) és a záró teljes lapolvasás (241 Z23) ugyanezt fedi; a mintalap karbantartása többletmunka volna |
+| 10 | (eltérés) Arany mintalap: néhány jóváhagyott laprész | elvetve: a szerkesztő döntése (DT1069); a környezethez és az igazoló adathoz kötött jóváhagyás (241 Z20c) és a záró teljes lapolvasás (241 Z23) ugyanezt fedi; a mintalap karbantartása többletmunka volna |
 | 11 | (eltérés) Ár: 15–30 session-óra, 4–5 kör | DT1053 |
 | 12 | (hiányzó elem, Sol) Érvényességi szabály a jóváhagyásra | 241 Z20c |
 | 13 | (hiányzó elem, Gemini) Súlyossági szűrő: mi akadályozza a kiadást, mi mehet később | 241 Z19 |
