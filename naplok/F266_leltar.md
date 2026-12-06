@@ -1,6 +1,6 @@
 # F266 Z18: a lapgenerátor mondatfajta-leltára
 
-*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:564df4fe | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:35:10+01:00*
+*scope=TEREMT-001,HAMART-001,ISTENTISZT-001@git:67e21f55 | forras=~/.pardes/gyors_proba/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=2026-12-06T11:37:27+01:00*
 
 ## Összesítés
 
@@ -96,7 +96,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `e2.jelentes.tokenenkent` | - | 0/4/36 | - | H5496: felbújtani |
 | `e2.igazolas.heber` | - | 3/14/13 | - | A szó a STEPBible héber szövegében áll. |
 | `e2.igazolas.ujszovetsegi` | - | 1/2/1 | - | Újszövetségi hely: a szó a görög szövegben áll. |
-| `e2.jegyzet` | - | 2/16/0 | ISMETLES:3 | A szó a STEPBible héber szövegében áll. A jelentés: a BDB az 1. szakaszban maga… |
+| `e2.jegyzet` | - | 2/16/0 | - | A szó a STEPBible héber szövegében áll. A jelentés: a BDB az 1. szakaszban maga… |
 | `e2.jegyzet.csak_igazolas` | - | 1/0/0 | - | Újszövetségi hely: a szó a görög szövegben áll. |
 | `e2.jegyzet.ures` | - | 0/1/0 | - | Forrás: a motívum adattáblái. |
 | `e2.jegyzet.szavankent` | - | 0/0/2 | - | a besém szónál: a BDB maga idézi a helyet |
@@ -120,8 +120,8 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `e2.ures_jel.oszlop` | - | 1/0/0 | - | A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára sz… |
 | `e2.jegyzet.mondatok.igazolassal` | mondatok=1 | 0/0/12 | - | A szó a STEPBible héber szövegében áll. Mindkét szónál (likró és besém): a BDB … |
 | `e2.jegyzet.mondatok.igazolassal` | mondatok=tobb | 0/0/2 | - | A szó a STEPBible héber szövegében áll. A vajjikrá szónál: szerkesztői hozzáren… |
-| `e2.jegyzet.szavankent.elso` | - | 0/0/8 | ISMETLES:2 | A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint |
-| `e2.jegyzet.mindket_szonal` | szavak=tobb | 0/0/5 | ISMETLES:2 | Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll ben… |
+| `e2.jegyzet.szavankent.elso` | - | 0/0/8 | - | A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint |
+| `e2.jegyzet.mindket_szonal` | szavak=tobb | 0/0/5 | - | Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll ben… |
 
 ### szakasz: 2.1 (5 mondatfajta)
 
@@ -174,7 +174,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `d11.elem.szopar` | n=1 | 0/0/1 | - | 1 szópárra |
 | `d11.elem.szopar` | n=tobb | 0/1/0 | - | 3 szópárra |
 | `d12.szavak` | szavak=tobb | 1/1/1 | - | **A motívum szavai:** תְּהוֹם (tehóm), mélység; ἄβυσσος (abüsszosz), mélység. |
-| `d12.szo` | - | 71/322/108 | ISMETLES:1 | תְּהוֹם (tehóm) |
+| `d12.szo` | - | 71/322/108 | - | תְּהוֹם (tehóm) |
 | `d12.szo.strong` | - | 5/93/61 | - | H4688 |
 | `d12.szo.jelentessel` | - | 2/13/3 | - | תְּהוֹם (tehóm), mélység |
 | `d12.fejlec.kereses` | - | 1/1/1 | - | Keresés |
@@ -213,7 +213,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `d13.egyen.torzs` | versek=tobb | 2/26/7 | ISMETLES:3 | <p>Versek: Jób 36:16, Zsolt 71:21.</p><p>A versek a <a href="TEREMT-001_KIZARAS… |
 | `d14.blokk` | n=1,helyek=1 | 0/6/0 | - | <details open><summary><strong>חַטָּאת (chattát) — bűn</strong> — 1 hely</summa… |
 | `d14.blokk` | n=tobb,helyek=tobb | 2/9/2 | - | <details open><summary><strong>תְּהוֹם (tehóm) — mélység</strong> — 35 hely</su… |
-| `d14.nev.szavak` | szavak=1 | 2/24/6 | ISMETLES:1 | תְּהוֹם (tehóm) |
+| `d14.nev.szavak` | szavak=1 | 2/24/6 | - | תְּהוֹם (tehóm) |
 | `d14.nev.szavak` | szavak=tobb | 0/1/6 | - | קוֹץ (kóc) + דַּרְדַּר (dardar) |
 | `d14.nev.jelentessel` | - | 2/11/1 | - | תְּהוֹם (tehóm) — mélység |
 | `d14.nev.szopar` | reszek=tobb | 0/2/0 | - | szópár: málé + chámász |
@@ -276,7 +276,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `cim.szocikkek.kozos` | - | 1/1/1 | - | A motívum egészére vonatkozó adatok |
 | `s4.kozos.bevezeto` | - | 1/1/1 | - | A motívum egészéhez kapcsolódó témák, a Károli-fordítás magyar szavai, valamint… |
 | `s4.szo.nevelovel` | - | 3/20/14 | - | a תְּהוֹם (tehóm) |
-| `s4.szo.nevelovel.nagy` | - | 2/13/5 | ISMETLES:2 | Az ἄβυσσος (abüsszosz) |
+| `s4.szo.nevelovel.nagy` | - | 2/13/5 | - | Az ἄβυσσος (abüsszosz) |
 | `s4.szo.jelentessel` | - | 0/3/2 | - | καταράομαι (kataraomai) ’megátkozni’ |
 | `s4.hely` | - | 8/8/12 | - | 1Móz 1:2 |
 | `s4.tovabbiak` | - | 1/1/1 | - | … |
@@ -314,7 +314,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p3.bevezeto.heber` | - | 1/1/1 | ALLITAS_SZAM:3 | A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological … |
 | `s4.p3.bevezeto.gorog` | - | 1/1/1 | - | A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a te… |
 | `s4.p3.sor` | reszek=1 | 1/3/1 | - | **תְּהוֹם (tehóm)** — A szót a Theological Wordbook of the Old Testament tárgya… |
-| `s4.p3.sor` | reszek=tobb | 1/12/2 | ISMETLES:2 | **ἄβυσσος (abüsszosz)** — *mélység, feneketlen mélység* · *verem, csapdagödör, … |
+| `s4.p3.sor` | reszek=tobb | 1/12/2 | - | **ἄβυσσος (abüsszosz)** — *mélység, feneketlen mélység* · *verem, csapdagödör, … |
 | `s4.p3.cim` | - | 2/37/12 | - | *mélység, feneketlen mélység* |
 | `s4.p3.twot` | szamok=1 | 0/7/2 | - | A Theological Wordbook of the Old Testament szócikkszáma: 6. |
 | `s4.p3.twot` | szamok=tobb | 0/2/0 | - | A Theological Wordbook of the Old Testament szócikkszáma: 638c, 638e. |
@@ -389,7 +389,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p13.hatokor` | - | 0/1/1 | - | *A motívum igehelyein előforduló Károli-szavak: a motívum előfordulás-táblája. … |
 | `s4.p13.sor` | n=1,szoalakok=1,helyek=1 | 0/16/6 | - | - **búsul** (1) — búsul: Hós 4:1-3 |
 | `s4.p13.sor` | n=tobb,szoalakok=1,helyek=tobb | 0/3/1 | - | - **elvesztés** (2) — elvesztésére: 1Móz 9:11, 1Móz 9:15 |
-| `s4.p13.sor` | n=tobb,szoalakok=tobb,helyek=tobb | 0/6/6 | ISMETLES:1 | - **föld** (10) — föld, földbe, földet, földnek: 1Móz 3:17, 1Móz 3:19, 1Móz 3:2… |
+| `s4.p13.sor` | n=tobb,szoalakok=tobb,helyek=tobb | 0/6/6 | - | - **föld** (10) — föld, földbe, földet, földnek: 1Móz 3:17, 1Móz 3:19, 1Móz 3:2… |
 
 ### szakasz: 4.14 (18 mondatfajta)
 
@@ -434,7 +434,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p8.gorog.nincs` | - | 1/1/0 | ALLITAS_SZAM:2 | *Az LSJ-szótárból itt csak a szó eredete szerepel.* |
 | `s4.p8.gorog.rokon` | rokon=1 | 0/0/1 | SZAM_EGYEZTETES:1 | *Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezek… |
 | `s4.p8.heber.bevezeto` | - | 0/1/1 | - | A szó eredete és nyelvi háttere. |
-| `s4.p8.heber.sor` | reszek=1 | 0/9/1 | ISMETLES:1 | **אָבַל (ával)** · alapjelentés: gyászolni · forrás: a STEPBible rövid szótára |
+| `s4.p8.heber.sor` | reszek=1 | 0/9/1 | - | **אָבַל (ával)** · alapjelentés: gyászolni · forrás: a STEPBible rövid szótára |
 | `s4.p8.heber.sor` | reszek=tobb | 0/1/1 | - | **אֲדָמָה (adámá)** · alapjelentés: föld, termőföld · gyök (√): דם vö. arab […]… |
 | `s4.p8.heber.alap` | - | 0/7/2 | - | alapjelentés: föld, termőföld |
 | `s4.p8.heber.alap.rovid` | - | 0/3/0 | - | alapjelentés: gyászolni · forrás: a STEPBible rövid szótára |
@@ -462,7 +462,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p8.rokon.fonev_nincs` | - | 0/1/0 | - | A főnév itt idézett szócikkében nem szerepel rokon nyelvi adat. |
 | `s4.p8.rokon.to_szerint` | - | 0/2/0 | - | Ez a szócikk nem közöl azonosítható BDB-adatot a szó rokon nyelvi alakjairól.; … |
 | `s4.p8.eredet.bevezeto` | - | 1/2/2 | ISMETLES:2 | Honnan ered a szó? Az alábbi szótárak szerint. Ha egy szótár nem szól az eredet… |
-| `s4.p8.eredet.sor` | reszek=tobb | 1/15/3 | ISMETLES:5 | **ἄβυσσος (abüsszosz)** · eredete: Strong szerint: α, βυθος · Thayer megjegyzés… |
+| `s4.p8.eredet.sor` | reszek=tobb | 1/15/3 | ISMETLES:1 | **ἄβυσσος (abüsszosz)** · eredete: Strong szerint: α, βυθος · Thayer megjegyzés… |
 | `s4.p8.eredet.strong` | - | 1/12/2 | - | Strong szerint: α, βυθος |
 | `s4.p8.eredet.strong.nincs` | - | 0/3/0 | - | Strong nem vezeti vissza más szóra. |
 | `s4.p8.eredet.bdb_gyok` | - | 0/10/1 | - | A BDB szerint a gyöke: אבל |
@@ -488,7 +488,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p2.olv.szocikk` | - | 0/5/2 | - | - *első szócikk* |
 | `s4.p2.szocikk.arami` | - | 0/1/1 | - | második szócikk (arámi) |
 | `s4.p2.olv.tagolatlan.felkover` | - | 1/5/0 | - | - **A szócikk egésze** (nincs számozott jelentése) — mélység: a tenger mélye és… |
-| `s4.p2.olv.tagolatlan.sima` | - | 0/1/1 | ISMETLES:1 | - A szócikk egésze (nincs számozott jelentése) — bűnért való áldozat |
+| `s4.p2.olv.tagolatlan.sima` | - | 0/1/1 | - | - A szócikk egésze (nincs számozott jelentése) — bűnért való áldozat |
 | `s4.p2.olv.jel.felkover` | - | 1/16/6 | - | **1.** |
 | `s4.p2.olv.jel.szam` | - | 4/29/6 | - | 2\. |
 | `s4.p2.olv.sor.gondolatjel` | - | 0/13/32 | - | - **Qal** — gyászol, búsul |
@@ -520,14 +520,14 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p2.app.fej.eleje` | - | 2/18/4 | - | **A szócikk nyelvi bevezetője.** |
 | `s4.p2.app.szakasz.cimke` | - | 0/15/6 | - | - **1 — megront, rosszabbá tesz** |
 | `s4.p2.app.szakasz` | - | 5/2/0 | - | - **1** |
-| `s4.p2.app.idezet.eleje` | - | 5/17/6 | ISMETLES:1 | > |
+| `s4.p2.app.idezet.eleje` | - | 5/17/6 | - | > |
 | `s4.p2.app.hiv` | n=tobb | 0/9/3 | - | 6 hivatkozás |
 | `s4.p2.app.summary.egy` | - | 0/8/3 | - | 2. — földdarab, földbirtok (6 hivatkozás) |
 | `s4.p2.app.summary.egy.ures` | - | 0/1/0 | - | Pi'el (5 hivatkozás) |
 | `s4.p2.app.summary.tobb` | n=tobb,glosszak=tobb | 0/7/3 | - | 2. – 2.a (2 szakasz): elpusztítani, tönkretenni · felemészteni, a testi erőről … |
 | `s4.p2.app.summary.tobb.tovabb` | n=tobb,glosszak=tobb | 0/2/1 | - | 1.c – 5. (11 szakasz): az embereknek meg kell térniük a bűnből · Isten bánása a… |
 | `s4.p2.app.vazlat.eleje` | - | 0/50/46 | - | - 2 — |
-| `s4.p2.app.megjegyzes` | reszek=1 | 0/1/2 | ISMETLES:1 | *ⓘ Megjegyzés: Sof 1:3: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszba… |
+| `s4.p2.app.megjegyzes` | reszek=1 | 0/1/2 | - | *ⓘ Megjegyzés: Sof 1:3: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszba… |
 | `s4.p2.app.tartomany` | veg=tobb | 0/1/2 | - | Sof 1:3: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban a Sof 1:2–3 v… |
 | `s4.p2.app.teljes.heber` | - | 1/10/2 | ISMETLES:2 | *A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/H8415) · forrá… |
 | `s4.p2.jel.mark` | - | 55/75/24 | - | <mark class="motivumhely" title="a motívum helye: 1Móz 1:2"> |
@@ -556,7 +556,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `s4.p2.app.thayer_forras` | - | 1/5/1 | ISMETLES:1 | *A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítá… |
 | `s4.p2.app.teljes.gorog` | - | 1/5/1 | ISMETLES:1 | *A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/G0012) · forrá… |
 | `s4.p2.ubs` | elemek=1 | 1/0/0 | - | **Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** 1.20 mélység; a gon… |
-| `s4.p2.ubs` | elemek=tobb | 0/5/1 | ISMETLES:1 | **Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** 20.40 teljesen elpu… |
+| `s4.p2.ubs` | elemek=tobb | 0/5/1 | - | **Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** 20.40 teljesen elpu… |
 | `s4.p2.ubs.elem` | - | 1/14/4 | - | 1.20 mélység; a gonosz lelkek lakóhelye; igen mély hely |
 | `s4.p2.jel.abbr.szakszo` | - | 22/48/12 | - | <abbr class="rovidites" title="Zeitschrift für die alttestamentliche Wissenscha… |
 
@@ -1046,7 +1046,7 @@ A leltár a lapot nem helyettesíti: a lapot a helyén olvasd, a leltár azt mon
 | `kolofon.megjeloles` | - | 12/13/12 | - | *lxx-morph, © Seth Kushniryk, CC BY 4.0, github.com/OpenScriptorium/lxx-morph.* |
 | `kolofon.megjeloles.tw` | - | 1/1/1 | - | *Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-… |
 | `kolofon.megjeloles.twot` | - | 1/1/1 | - | *TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hiv… |
-| `kolofon.megjeloles.lsj` | - | 1/1/1 | ISMETLES:3 | *Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgoz… |
+| `kolofon.megjeloles.lsj` | - | 1/1/1 | - | *Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgoz… |
 | `kolofon.ertek.nev` | - | 44/45/42 | - | szavas motívum |
 
 ### szakasz: 3 (47 mondatfajta)
