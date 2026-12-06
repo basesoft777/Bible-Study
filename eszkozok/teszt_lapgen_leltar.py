@@ -160,12 +160,34 @@ class Leltar(unittest.TestCase):
         self.assertEqual([s.split('\t')[1:3] for s in hiany if s.startswith('d\t')], [['k.talalat', '1']])
         self.assertIn('2 az összes 4-ből', [s for s in hiany if s.startswith('d\t')][0])
         self.assertTrue(all(len(s.split('\t')) == 4 for s in hiany))
+        prov = L.proveniencia(['L1', 'L2'], self.tmp.name, ts='T', git='G')
+        for sorok in (L.tsv_sorok(self.adat, SABLON, prov), L.hiany_sorok(self.adat, prov)):
+            self.assertTrue(sorok[0].startswith('# scope=L1,L2@git:G | forras='), sorok[0])
+            self.assertTrue(sorok[0].endswith('| ts=T'))
+            self.assertTrue(sorok[1].startswith(('kulcs\t', 'lista\t')))
+        self.assertEqual(L.tsv_sorok(self.adat, SABLON), tsv)   # prov nélkül nincs megjegyzéssor
         md = L.md_szoveg(self.adat, SABLON, self.tmp.name, ts='T', git='G')
         self.assertIn('*scope=L1,L2@git:G | forras=', md)
         self.assertIn('| ts=T*', md)
         self.assertIn('| `k.talalat` | n=tobb,v=1 | 1/0 |', md)
         self.assertIn('(d) a lapra nem került sablonhívás: **4** hívás, **3** kulcson (ebből **1** kulcs máshol a lapon áll)', md)
         self.assertIn('| `k.talalat` | 1 | 2 | 4 | t:hivo |', md)
+
+    def test_git_jel_a_kodot_adja_nem_a_head_et(self):
+        # a jel a KOD_UTAK utolsó commitja: egyezik a `git log -1 -- <utak>` kimenetével (a `-dirty` utótagtól eltekintve),
+        # és a HEAD-től független
+        import subprocess
+        elvart = subprocess.run(['git', '-C', L.ROOT, 'log', '-1', '--format=%h', '--'] + list(L.KOD_UTAK),
+                                capture_output=True, text=True).stdout.strip()
+        jel = L.git_rovid()
+        self.assertEqual(jel.split('-dirty')[0], elvart)
+        # a `-dirty` jel a munkafa eltérésén múlik: egy nem létező útvonal nem „dirty”
+        orig = L.KOD_UTAK
+        try:
+            L.KOD_UTAK = ('nincs_ilyen_ut_xyz',)
+            self.assertEqual(L.git_rovid(), '?')
+        finally:
+            L.KOD_UTAK = orig
 
     def test_lapra_nem_kerult_hivasok(self):
         # a k.talalat a lapon áll (a (b)-ben nincs), de L1 két hívása (h6, h7) nem került a lapra

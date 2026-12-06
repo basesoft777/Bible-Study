@@ -19,6 +19,9 @@ Fogalmak:
     összesítésben szerepel.
   * Hibák: a `lapgen.hibafajta` találatai, amelyek helye a mondatfajta egy előfordulásába esik (a legbelső sablonhívás
     adja a mondatfajtát, akkor is, ha a találat kulcsa a benne álló `proza:…` / `idezet:…` forrás).
+  * Proveniencia: mindhárom fájl elején `scope=… | forras=… | ts=…` (a `.tsv`-kben `# `-es első sor); a scope `@git:` jele
+    a leltárat adó kód (`eszkozok/lapgen`, `eszkozok/lapgen_leltar.py`) utolsó commitja, `-dirty` utótaggal, ha a munkafa
+    ezeken eltér; nem a HEAD.
   * Négy hiánylista (a lapon nem megjelenő, de várt mondatok): (a) a sablontábla kulcsai, amelyeket a három lap egyike
     sem hívott meg; (b) a meghívott, de egyik lapra sem került kulcsok (a horgony- vagy proveniencia-célúak külön);
     (c) a lapon álló szám- vagy listaparaméteres kulcsok, amelyeknek valamely paraméteréből a `0` / `1` / `tobb`
@@ -82,12 +85,31 @@ def sablontabla_be(ut=SABLONTABLA):
     return ki
 
 
+KOD_UTAK = ('eszkozok/lapgen', 'eszkozok/lapgen_leltar.py')   # a leltár tartalmát adó kód (a generátor és ez a szkript)
+
+
 def git_rovid():
+    """A leltárt adó kód jelzése: a `KOD_UTAK` utolsó commitjának rövid hash-e (nem a HEAD-é), `-dirty` utótaggal, ha a
+    munkafa e fájlokon eltér a commitoltól; git nélkül `?`."""
     try:
-        return subprocess.run(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True,
-                              check=True).stdout.strip() or '?'
+        hash_ = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%h', '--'] + list(KOD_UTAK),
+                               capture_output=True, text=True, check=True).stdout.strip()
+        if not hash_:
+            return '?'
+        valtozott = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--'] + list(KOD_UTAK),
+                                   capture_output=True, text=True, check=True).stdout.strip()
+        return hash_ + ('-dirty' if valtozott else '')
     except (OSError, subprocess.CalledProcessError):
         return '?'
+
+
+def proveniencia(lapok, kimenet, ts=None, git=None):
+    """A leltár proveniencia-sora (`scope=… | forras=… | ts=…`; az `adat/SEMA.md` 1.5 alakja); a scope a lapok és a leltárat
+    adó kód utolsó commitja."""
+    ts = ts or datetime.datetime.now().astimezone().isoformat(timespec='seconds')
+    git = git or git_rovid()
+    return ('scope=%s@git:%s | forras=%s/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=%s'
+            % (','.join(lapok), git, kimenet.replace(os.path.expanduser('~'), '~'), ts))
 
 
 # --- betöltés ---------------------------------------------------------------------------------------------------------
@@ -246,7 +268,8 @@ def _fajtak_rendezve(adat, sablon):
     return sorted(adat['mondatfajta'], key=rendez)
 
 
-def tsv_sorok(adat, sablon):
+def tsv_sorok(adat, sablon, prov=None):
+    """A mondatfajta-tábla sorai; `prov` esetén az első sor a `# `-es proveniencia-sor."""
     lapok = adat['lapok']
     fej = ['kulcs', 'szakasz', 'osztaly'] + lapok + ['osszes', 'lapszakaszok', 'hibak', 'hivo', 'pelda_lap', 'pelda_sor',
                                                        'pelda', 'lapra_nem_kerult']
@@ -260,11 +283,11 @@ def tsv_sorok(adat, sablon):
         sor += [str(sum(m['db'].values())), szakaszok, hibak, m['hivo'].most_common(1)[0][0], pelda_lap, str(pelda_sor),
                 pelda, str(adat['nem_lapon'].get(kulcs, 0))]
         ki.append('\t'.join(cella(c) for c in sor))
-    return ki
+    return (['# ' + prov] if prov else []) + ki
 
 
-def hiany_sorok(adat):
-    ki = ['\t'.join(('lista', 'kulcs', 'szakasz', 'megjegyzes'))]
+def hiany_sorok(adat, prov=None):
+    ki = (['# ' + prov] if prov else []) + ['\t'.join(('lista', 'kulcs', 'szakasz', 'megjegyzes'))]
     for kulcs, szakasz in adat['a']:
         ki.append('\t'.join(cella(c) for c in ('a', kulcs, szakasz, 'egyik lap sem hívta meg')))
     for kulcs, szakasz, mashol, hivo, db in adat['b']:
@@ -306,16 +329,14 @@ def lefedettseg_osszeg(adat):
 
 def md_szoveg(adat, sablon, kimenet, ts=None, git=None):
     lapok = adat['lapok']
-    ts = ts or datetime.datetime.now().astimezone().isoformat(timespec='seconds')
-    git = git or git_rovid()
+    prov = proveniencia(lapok, kimenet, ts, git)
     szakasz_sor, _k = _sorrend(sablon)
     fajtak = _fajtak_rendezve(adat, sablon)
     kulcsok = {k for k, _o in fajtak}
     eloford = {l: sum(m['db'][l] for m in adat['mondatfajta'].values()) for l in lapok}
     o, n = lefedettseg_osszeg(adat)
     ki = ['# F266 Z18: a lapgenerátor mondatfajta-leltára', '',
-          '*scope=%s@git:%s | forras=%s/lexikon/*_nyom.tsv, adat/lapgen_sablonok.tsv | ts=%s*'
-          % (','.join(lapok), git, kimenet.replace(os.path.expanduser('~'), '~'), ts), '',
+          '*%s*' % prov, '',
           '## Összesítés', '',
           '- mondatfajta (sablonkulcs × értékosztály): **%d**; sablonkulcs a lapokon: **%d** (a sablontáblában: %d)'
           % (len(fajtak), len(kulcsok), len(sablon)),
@@ -416,9 +437,12 @@ def main(argv=None):
         return 2
     adat = felmer(adatok, sablon)
     os.makedirs(a.ki, exist_ok=True)
-    kiirando = (('F266_leltar.md', md_szoveg(adat, sablon, kimenet)),
-                ('F266_leltar.tsv', '\n'.join(tsv_sorok(adat, sablon)) + '\n'),
-                ('F266_leltar_hiany.tsv', '\n'.join(hiany_sorok(adat)) + '\n'))
+    ts = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
+    git = git_rovid()
+    prov = proveniencia(adat['lapok'], kimenet, ts, git)
+    kiirando = (('F266_leltar.md', md_szoveg(adat, sablon, kimenet, ts=ts, git=git)),
+                ('F266_leltar.tsv', '\n'.join(tsv_sorok(adat, sablon, prov)) + '\n'),
+                ('F266_leltar_hiany.tsv', '\n'.join(hiany_sorok(adat, prov)) + '\n'))
     for nev, szoveg in kiirando:
         with open(os.path.join(a.ki, nev), 'w', encoding='utf-8', newline='\n') as f:
             f.write(szoveg if szoveg.endswith('\n') else szoveg + '\n')
