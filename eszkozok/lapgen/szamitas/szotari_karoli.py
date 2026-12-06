@@ -16,6 +16,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szamitas.szotari_tipusok import Szo
@@ -91,6 +92,35 @@ class Mogott:
 
 
 @dataclasses.dataclass(frozen=True)
+class KulcsKereses:
+    """Egy kulcsszó keresése a teljes Károliban (F270, K8): a `talalat` a találati versek száma, a `motivum` ebből a
+    motívum versei, a `hiany` a motívumnak azon helyei, ahol a kulcsszó kombinációja áll, de a versben a kulcsszó nem
+    találat."""
+    kulcsszo: Lathato
+    talalat: int
+    motivum: int
+    hiany: int
+
+
+@dataclasses.dataclass(frozen=True)
+class EgyuttKereses:
+    """Egy többkulcsszavas kombináció kulcsszavai együtt: a versek, amelyekben mind áll."""
+    kulcsszavak: Tuple[Lathato, ...]
+    talalat: int
+    motivum: int
+
+
+@dataclasses.dataclass(frozen=True)
+class Kereses:
+    """A 4.14 következtető mondatának mért alapja: a Károliban kereső olvasó találata. A `zaro` igaz, ha valamelyik
+    kulcsszónál a találat nagyobb része nem a motívumhoz tartozik, vagy a motívum valamelyik helyét a keresés nem
+    találja meg."""
+    kulcsszavak: Tuple[KulcsKereses, ...]
+    egyutt: Tuple[EgyuttKereses, ...]
+    zaro: bool
+
+
+@dataclasses.dataclass(frozen=True)
 class Parhuzam:
     """A 4.14 pont. Kulcsszó nélkül (`kulcsok` üres) a vizsgálat eredménye üres: a pont csak ezt mondja ki."""
     szavak_szama: int
@@ -99,8 +129,7 @@ class Parhuzam:
     hamis_szam: int
     hamis: Tuple[HamisKonyv, ...]
     mogott: Tuple[Mogott, ...]
-    talalat: int
-    teves_szazalek: int
+    kereses: Optional[Kereses]
     eredeti: Optional[Proveniencia]
 
 
@@ -139,6 +168,7 @@ class _Szamolo:
         self._parok = None
         self._nyelvtani = None
         self._kotott = None
+        self._kereso = None
 
     def szavak(self, sor):
         return karoli_be.szavak(sor.karoli_szo.ertek) if sor.karoli_szo is not None else []
@@ -342,6 +372,56 @@ class _Szamolo:
             ki[kulcsszo] = szamlalo.most_common()
         return ki
 
+    def kereso(self):
+        """Az olvasó „szótári alakos” keresése a teljes Károliban (`bemenet.karoli_kereso`)."""
+        if self._kereso is None:
+            self._kereso = kereso_be.karoli_kereso(self.b)
+        return self._kereso
+
+    def talalat_versei(self, kulcsszo):
+        """Az olvasó keresésének találata a kulcsszóra a teljes Károliban: a versek sorszámai (a szabályt a
+        `kereso_be.KeresoIndex.versek` mondja ki)."""
+        return self.kereso().versek(kulcsszo)
+
+    def _versszamok(self, sorok):
+        """A sorok Károli-versei sorszámként (a Károliban nem álló vers kimarad)."""
+        kereso = self.kereso()
+        szamok = (kereso.sorszam(self.adat_kod(vers.kod)) for s in sorok for vers in self.karoli.versek(s.igehely))
+        return {n for n in szamok if n is not None}
+
+    def motivum_versei(self, sorok):
+        """A motívum minden sorának minden Károli-verse: a versek sorszámai a fordítás rendjében."""
+        return self._versszamok(sorok)
+
+    def kereses(self, sorok, kulcs):
+        """A 4.14 következtető mondatának mérése (F270, K8): kulcsszavanként (egyszer, a kulcsszavak rendjében) a
+        teljes Károliban kereső olvasó találata (`talalat`), ebből a motívum versei (`motivum`), és azok a
+        motívumsorok-versek, amelyek kombinációjához a kulcsszó tartozik, de a versben nem találat (`hiany`);
+        kombinációnként, ha legalább két kulcsszava van, a versek, amelyekben mind áll."""
+        sajat = self.motivum_versei(sorok)
+        talalat, sorrend = {}, []
+        for v in kulcs.values():
+            for lemma in v:
+                if lemma not in talalat:
+                    talalat[lemma] = self.talalat_versei(lemma)
+                    sorrend.append(lemma)
+        hiany = {lemma: set() for lemma in sorrend}
+        for s in sorok:
+            for lemma in kulcs.get(_komb(s), ()):
+                hiany[lemma] |= self._versszamok([s]) - talalat[lemma]
+        kulcsok = tuple(KulcsKereses(idezet(self.alakok.idezheto(lemma)), len(talalat[lemma]),
+                                     len(talalat[lemma] & sajat), len(hiany[lemma])) for lemma in sorrend)
+        egyutt, latott = [], set()
+        for v in kulcs.values():
+            if len(v) < 2 or tuple(v) in latott:
+                continue
+            latott.add(tuple(v))
+            kozos = set.intersection(*(talalat[lemma] for lemma in v))
+            egyutt.append(EgyuttKereses(tuple(idezet(self.alakok.idezheto(lemma)) for lemma in v), len(kozos),
+                                        len(kozos & sajat)))
+        zaro = any(k.talalat - k.motivum > k.motivum or k.hiany > 0 for k in kulcsok)
+        return Kereses(kulcsok, tuple(egyutt), zaro)
+
 
 def _kombo_szavak(f, k):
     return tuple(f.szo(Strong(kod)) for kod in sorted(k))
@@ -383,7 +463,7 @@ def _parhuzam(sz, sorok):
     kulcs = collections.OrderedDict((k, v) for k, v in sz.kulcsszavak(sorok).items() if v)
     szavak_szama = len(_kombinaciok(sorok))
     if not kulcs:
-        return Parhuzam(szavak_szama, (), (), 0, (), (), 0, 0, None)
+        return Parhuzam(szavak_szama, (), (), 0, (), (), None, None)
     tagok = {(k, lemma): tag for k, v in sz.kulcsszavak_tagokkal(sorok).items() for lemma, tag in v}
     rejtett = sz.rejtett(sorok, kulcs, tagok)
     hamis = sz.hamis(sorok, kulcs)
@@ -397,7 +477,6 @@ def _parhuzam(sz, sorok):
         idegen = [(st, db) for st, db in lista if not any(st in k for k in kulcs)][:1]
         if idegen:
             mogott.append(Mogott(idezet(sz.alakok.idezheto(kulcsszo)), f.szo(Strong(idegen[0][0])), idegen[0][1]))
-    talalat = sum(1 for s in sorok if _komb(s) in kulcs) - len(rejtett) + len(hamis)
     kulcs_belso = prov_fuz('; ', [prov('{}: {}', prov_fuz('+', [Strong(kod) for kod in sorted(k)]),
                                        prov_fuz(', ', [prov('„{}”', sz.alakok.idezheto(szo)) for szo in v]))
                                   for k, v in kulcs.items()])
@@ -411,8 +490,7 @@ def _parhuzam(sz, sorok):
         hamis_szam=len(hamis),
         hamis=tuple(HamisKonyv(versek[0].vers, tuple(versek)) for versek in konyvek.values()),
         mogott=tuple(mogott),
-        talalat=talalat,
-        teves_szazalek=round(100 * len(hamis) / talalat) if talalat else 0,
+        kereses=sz.kereses(sorok, kulcs),
         eredeti=prov('*(proveniencia: scope=Károli teljes ({}) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv'
                      '+TAGNT_kivonat.tsv+{}+{}+{} (eszkozok/szerep_karoli.py) | n={}', kulcs_belso,
                      f.b.jegyzek_utvonal('B03'), f.b.jegyzek_utvonal('B55'), szavak_be.parositas_konyvtara(f.b),
