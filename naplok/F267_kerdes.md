@@ -49,3 +49,15 @@ Ezzel a mért lelet: 306 hely, 136 fajta, S1 83 hely (48 fajta), kapu 8/136 fajt
 **3. Állapot.**
 - A kontextus átlépte a 300 ezres határt; átadó jegyzet: `naplok/F267_atado.md`.
 - Hátravan: a teljes push előtti kapu, a draft PR, a `/code-review high`, a független ellenőrzés és a zárás. Ezek egy új session dolga a jegyzet alapján.
+
+## F267-K2 · valaszolt · Melyik lapot olvassa a Z19: a main elavult `lexikon/` lapját vagy a mai generátor kimenetét?
+
+**Integrátori döntés (2026-12-06, SendMessage, szó szerint):** „Integrátori döntés a lapok kérdésére: a mai generátor kimenetét olvasd, vagyis a gyors próba lapjait (`~/.pardes/gyors_proba/lexikon/<ID>_TUDOMANYOS.md`, a nyomfájllal együtt), ne a main `lexikon/` fájljait. […] A brief „a main mai állapota” fordulata az én hibám, ezt így értsd: a main mai generátorának kimenete. […] A main lapjain futó alágenseket állítsd le, a találataikat ne használd fel. A részekre bontást az új lapokon kezdd újra. A jelentésben egy sorban szerepeljen ez az eltérés a brieftől, ezzel az indokkal.”
+
+## F267-K3 · valaszolt · A lezárás menete és a code-review
+
+**Integrátori döntés (2026-12-06, SendMessage, szó szerint):** „Lezárás nálad (DT1070): új session nem kell. Csak a lezárás van hátra, ezt magad viszed végig, legfeljebb 400 ezer tokenig: teljes push előtti kapu, PR (nem draft), független ellenőrzés a `fuggetlen-ellenor` alágenssel (egy kör, legfeljebb egy javítókör), zárás. A `/code-review` elmarad: a diffben nincs kód, csak `naplok/` és a brief. Ezt technikai döntésként írd a jelentésbe.”
+
+## F267-K4 · valaszolt · A külső ítéletek kezelése
+
+**Integrátori döntés (2026-12-06, SendMessage, szó szerint):** „Integrátori döntés a „külső ítéletekről”, a szerkesztő aggálya alapján („ha ezt a model menet közben akarja kitalálni”): versszámozást, igehely-átszámolást és évszámot modell nem ítélhet meg emlékezetből. Minden ilyen S1-találatot vess össze a repó adatával: versszámnál a `konkordancia/Karoli_versmegfeleltetes.tsv`-vel […]. Ha a lap egyezik a táblával, a sor nem hiba, és kiesik. Ha a tábla `KEZI` sorát kifogásolja, a sor „ellenőrizetlen kézi tábla-sor” lesz, nem lap-hiba. Amit adat nem dönt el, az „adatból nem eldönthető” jelölést kap, súlyosság nélkül. A jelentésben számold meg, hány külső ítéletből hány maradt meg.”
