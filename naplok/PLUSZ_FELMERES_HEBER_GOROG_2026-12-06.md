@@ -153,3 +153,13 @@ Elfogadod-e, hogy a vers nézet javítása így induljon, amikor az olvasó újr
 **Görög vers–jelentéspont tábla:** 64 679 sor; a fejben álló 17 936 sorból csak **1 307** esik többpontos szócikkre (a többi 16 629 legfeljebb egypontos: triviális), 3 768 / 5 426 szócikknek legfeljebb egy pontja van. (Strong, vers) pár Thayer-szócikkes szóra 110 340, ebből a Thayer idézi 39 149 (35,5%; héberül 41,9%), többpontos és nem idézett 51 062 (705 Strong). A Thayer teljes szövege angolul 4 428 298, magyarul 4 542 077 karakter (kb. 2 520 A5).
 
 **Görög versenytársak** (webes keresés, 2026-12-06, kivonat alapján): Burer–Miller, *A New Reader's Lexicon of the Greek New Testament* (Kregel, 2008, 512 oldal, 39,99 USD; az 50-nél ritkább szavak, BDAG-glossza; kregel.com/academic/a-new-readers-lexicon-of-the-greek-new-testament/); UBS Reader's Edition (lapalji glossza a ≤ 30-szor előforduló szavakra; cokesbury.com); Tyndale House olvasói kiadás (< 25); a Thayer ingyen a Blue Letter Bible-ön és a StudyLighton. Versre szabott Thayer-kiadványt nem találtunk [három keresés, nem teljes körű].
+
+**Hová jutunk — egy mércén (2026-12-06, a szerkesztő kérésére az artifact 7. pontja elé).** Mérce: a szócikkel bíró szavak hány százaléka kap vershez illő jelentést (pontos + triviális), vagy — a nyelvtani szavaknál — nyelvtani szerepet. Proveniencia: scope=ÓSZ/ÚSZ minden szó, a 2.2 pont nyelvtani szólistájával | forras=`naplok/plusz_felmeres_2026-12-06/plusz_meres2.py` „Teljes korpusz, funkciószók külön” sorai | ts=2026-12-06 | modell=claude-opus-5-5.
+
+| Állapot | Héber | Görög |
+|---|---|---|
+| Ma | 49,8% (143 057 / 287 485) | 47,5% (66 302 / 139 532) |
+| Csak szabállyal (H1 / G1) | **64,1%** ((137 783 + 46 506) / 287 485; tartalmas: 57,2%) | **84,8%** ((54 269 + 63 999) / 139 532; tartalmas: 71,8%) |
+| Gépi besorolással (H2 / G2) | kb. 94–96% [becslés: a tartalmas 93–95% a 240 979 tartalmas szón + 46 506 nyelvtani szó] | kb. 97% [becslés: 95% a 75 533 tartalmas szón + 63 999 nyelvtani szó] |
+
+A szócikk nélküli szavak (H3 / G3) nincsenek a nevezőben.
