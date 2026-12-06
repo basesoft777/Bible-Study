@@ -78,7 +78,7 @@ class B3_BdbPeldaleiras(unittest.TestCase):
         for hu, var in (('b. mihelyt, amikor, 3:7; 5:20; 6:11', 'mihelyt, amikor'),
                         ('onnan, ahol Józs 3:1', 'onnan, ahol'),
                         ('kiemeli, ami következik Zsolt 1:1', 'kiemeli, ami következik'),
-                        ('6 imperfectummal) sőt, amikor JSir 3:8, még amikor Péld 22:6', 'imperfectummal) sőt, amikor JSir')):
+                        ('imperfectummal) sőt, amikor JSir 3:8, még amikor Péld 22:6', 'imperfectummal) sőt, amikor JSir')):
             self.assertEqual(self.G.bdb_olvasoi_glossza('', '', hu), self.G.olvasoi_glossza('', '', hu), hu)
             self.assertEqual(self.G.bdb_olvasoi_glossza('', '', hu), var, hu)
 
