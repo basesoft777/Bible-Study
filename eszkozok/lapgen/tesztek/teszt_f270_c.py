@@ -1,7 +1,8 @@
 """F270.C (HF26, HF28, K8): a 4.13–4.14 Károli-szótár hibafajtái kis egységeken és a valódi adaton (lapgenerálás nélkül).
 
-C-1 (HF26) a 4.13 magyar szavai: a motívum szavához nem tartozó Károli-szó kiesik a szólistából.
-(A C-2 és a C-3 tesztje a saját commitjában érkezik.)
+C-1 (HF26) a 4.13 magyar szavai: a motívum szavához nem tartozó Károli-szó kiesik a szólistából;
+C-2 (HF28) a rejtett párhuzam sora csak a hiányzó kulcsszavak eredeti szavát nevezi meg.
+(A C-3 tesztje a saját commitjában érkezik.)
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_c
 """
@@ -104,6 +105,42 @@ class C1_MotivumSzavai(unittest.TestCase):
         sz, sorok = _valodi('HAMART-001')
         self.assertEqual({tuple(sorted(k)): v for k, v in sz.kulcsszavak(sorok).items() if v},
                          {('H0127',): ['föld'], ('H0779',): ['átkoz']})
+
+
+class C2_RejtettSor(unittest.TestCase):
+    """HF28: a rejtett párhuzam sorának „eredeti szava” csak a hiányzó kulcsszavak tagja."""
+
+    def test_valodi_2moz_33_19(self):
+        sz, sorok = _valodi('ISTENTISZT-001')
+        kulcs = {k: v for k, v in sz.kulcsszavak(sorok).items() if v}
+        tagok = {(k, lemma): tag for k, v in sz.kulcsszavak_tagokkal(sorok).items() for lemma, tag in v}
+        self.assertEqual(tagok[(frozenset({'H7121', 'H8034'}), 'név')], frozenset({'H8034'}))
+        self.assertEqual(tagok[(frozenset({'H7121', 'H8034'}), 'hív')], frozenset({'H7121'}))
+        rejtett = {s.igehely.kod: eredeti for s, _hiany, eredeti in sz.rejtett(sorok, kulcs, tagok)}
+        self.assertEqual(rejtett['2Móz 33:19'], frozenset({'H7121'}))
+        self.assertEqual(rejtett['2Móz 34:5'], frozenset({'H7121'}))
+
+    def test_egyszavas_kombinacio_valtozatlan(self):
+        sz, sorok = _valodi('HAMART-001')
+        kulcs = {k: v for k, v in sz.kulcsszavak(sorok).items() if v}
+        tagok = {(k, lemma): tag for k, v in sz.kulcsszavak_tagokkal(sorok).items() for lemma, tag in v}
+        rejtett = sz.rejtett(sorok, kulcs, tagok)
+        self.assertTrue(rejtett)
+        for s, _hiany, eredeti in rejtett:
+            self.assertEqual(eredeti, frozenset(x.kod for x in s.strongok), s.igehely.kod)
+
+    def test_szintetikus_tag_es_visszaeses(self):
+        kombo = frozenset({'H0001', 'H0002'})
+        sor = _sor('1Móz 1:1', ['H0001', 'H0002'], 'valami név')
+        sz = _szamolo([sor])
+        sz.hianyzo = lambda szoveg, kulcsszavak: [x for x in kulcsszavak if x not in szoveg]
+        kulcs = {kombo: ['hív', 'név']}
+        # csak a „hív” hiányzik: a tagja
+        tagok = {(kombo, 'hív'): frozenset({'H0001'}), (kombo, 'név'): frozenset({'H0002'})}
+        self.assertEqual(sz.rejtett([sor], kulcs, tagok)[0][2], frozenset({'H0001'}))
+        # a hiányzó kulcsszó helye nem derül ki: a teljes kombináció (nem találunk ki tagot)
+        tagok[(kombo, 'hív')] = frozenset()
+        self.assertEqual(sz.rejtett([sor], kulcs, tagok)[0][2], kombo)
 
 
 if __name__ == '__main__':

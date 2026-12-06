@@ -248,6 +248,12 @@ class _Szamolo:
 
     def kulcsszavak(self, sorok):
         """{kombináció: [kulcsszó]} a legalább `KULCS_MIN_SOR` helyen álló kombinációkra."""
+        return collections.OrderedDict((k, [lemma for lemma, _tag in v])
+                                       for k, v in self.kulcsszavak_tagokkal(sorok).items())
+
+    def kulcsszavak_tagokkal(self, sorok):
+        """{kombináció: [(kulcsszó, a kombináció azon tagjai, amelyekhez a B54 a kulcsszót nem nyelvtani párral
+        köti)]}; a tag üres, ha a kulcsszónak nincs nem nyelvtani párja (a hely nem derül ki, F270, HF28)."""
         ki = collections.OrderedDict()
         for k in _kombinaciok(sorok):
             csoport = [s for s in sorok if _komb(s) == k and self.szavak(s)]
@@ -263,7 +269,7 @@ class _Szamolo:
                          if self.alakok.lemma(magyar) == lemma and not self.nyelvtani(st)]
                 if paros and not any(st in k for st in paros):
                     continue
-                jo.append(lemma)
+                jo.append((lemma, frozenset(st for st in paros if st in k)))
             ki[k] = jo
         return ki
 
@@ -271,15 +277,22 @@ class _Szamolo:
         szavak = karoli_be.szavak(szoveg)
         return [kulcs for kulcs in kulcsszavak if not any(self.egyezik(szo, kulcs) for szo in szavak)]
 
-    def rejtett(self, sorok, kulcs):
+    def rejtett(self, sorok, kulcs, tagok):
+        """[(sor, hiányzó kulcsszavak, a hiányzó kulcsszavak eredeti szavai)]: a `tagok` a `kulcsszavak_tagokkal`
+        (kombináció, kulcsszó) → tag; az eredeti szavak a hiányzó kulcsszavak tagjai, és a sor teljes kombinációja,
+        ha valamelyik hiányzó kulcsszó helye nem derül ki."""
         ki = []
         for s in sorok:
-            v = kulcs.get(_komb(s))
+            k = _komb(s)
+            v = kulcs.get(k)
             if not v or s.karoli_szo is None or not s.karoli_szo.ertek:
                 continue
             hiany = self.hianyzo(s.karoli_szo.ertek, v)
             if hiany:
-                ki.append((s, hiany))
+                szavak = set().union(*(tagok.get((k, lemma), frozenset()) for lemma in hiany))
+                if any(not tagok.get((k, lemma)) for lemma in hiany):
+                    szavak = k
+                ki.append((s, hiany, frozenset(szavak)))
         return sorted(ki, key=lambda x: self.vers_kulcs(x[0].igehely))
 
     def _ujszovetsegi_vers(self, vers_kod):
@@ -371,7 +384,8 @@ def _parhuzam(sz, sorok):
     szavak_szama = len(_kombinaciok(sorok))
     if not kulcs:
         return Parhuzam(szavak_szama, (), (), 0, (), (), 0, 0, None)
-    rejtett = sz.rejtett(sorok, kulcs)
+    tagok = {(k, lemma): tag for k, v in sz.kulcsszavak_tagokkal(sorok).items() for lemma, tag in v}
+    rejtett = sz.rejtett(sorok, kulcs, tagok)
     hamis = sz.hamis(sorok, kulcs)
     konyvek = collections.OrderedDict()
     for vers_kod, motivum_szavai in hamis:
@@ -391,8 +405,9 @@ def _parhuzam(sz, sorok):
         szavak_szama=szavak_szama,
         kulcsok=tuple(Kulcsszavas(_kombo_szavak(f, k), tuple(idezet(sz.alakok.idezheto(szo)) for szo in v))
                       for k, v in kulcs.items()),
-        rejtett=tuple(Rejtett(s.igehely, idezet(s.karoli_szo), _kombo_szavak(f, _komb(s)),
-                              tuple(idezet(sz.alakok.idezheto(szo)) for szo in hiany)) for s, hiany in rejtett),
+        rejtett=tuple(Rejtett(s.igehely, idezet(s.karoli_szo), _kombo_szavak(f, eredeti),
+                              tuple(idezet(sz.alakok.idezheto(szo)) for szo in hiany))
+                      for s, hiany, eredeti in rejtett),
         hamis_szam=len(hamis),
         hamis=tuple(HamisKonyv(versek[0].vers, tuple(versek)) for versek in konyvek.values()),
         mogott=tuple(mogott),
