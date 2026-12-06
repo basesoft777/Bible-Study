@@ -229,6 +229,7 @@ def main():
     for ismeretlen in ('valami.xyz', 'naplok/szkript.py', 'naplok/adat.tsv', '.claude/settings.json', 'uj_konyvtar/x.md'):
         ek, ok = P.erintett_lepesek([('M', 'F223_RESZLEGES_KAPU_BRIEF.md'), ('M', ismeretlen)])
         ellenoriz(ek is None and ismeretlen in ok, 'ismeretlen fájl (%s): teljes kapu' % ismeretlen)
+    ellenoriz(P.erintett_lepesek([('M', 'IRANY.md')]) == (set(), ''), 'az IRANY.md ismert dokumentum: nem kér teljes kaput')
     for st in ('D', 'R', 'T', 'C'):
         ellenoriz(P.erintett_lepesek([(st, 'naplok/x.md')])[0] is None, 'a(z) %s státuszú változás: teljes kapu' % st)
     ellenoriz(P.fajl_lepesei('naplok\\x.md') == frozenset(), 'a Windows-útvonal perjelre normalizálódik')
