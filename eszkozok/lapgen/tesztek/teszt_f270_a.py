@@ -5,12 +5,15 @@ Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_a
 """
 import sys
 import unittest
+from types import SimpleNamespace
 
 import kozos  # noqa: F401  (az útvonalat állítja be)
 from lapgen import bemenet
 from lapgen.megjelenites.md import lxx as MD
+from lapgen.megjelenites.md import szocikkek as MDSZ
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
+from lapgen.szamitas.szocikkek import Nyelv
 from lapgen.szamitas import szotari_sece as SE
 from lapgen.szoveg import MotivumId, Strong, kiiras
 
@@ -134,6 +137,69 @@ class A2_CsaladiMegfelelok(unittest.TestCase):
         self.assertEqual([cs.szo.strong.kod for cs in se.csaladok], ['H0779'])
         self.assertEqual([t.szo.strong.kod for t in se.csaladok[0].tagok], ['G1944', 'G2671'])
         self.assertEqual(se.csaladok[0].megfelelo.szo.strong.kod, 'G2672')
+
+
+class A3_GorogCsaladmondat(unittest.TestCase):
+    """HF39: a görög rész a héber rész családjait használja; a zárómondat csak a kapcsolat nélküli szavakra marad."""
+    SEM, KARA, KALEO, EPIKALEO = A2_CsaladiMegfelelok.SEM, A2_CsaladiMegfelelok.KARA, A2_CsaladiMegfelelok.KALEO, \
+        A2_CsaladiMegfelelok.EPIKALEO
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.f = SZ.forrasok(cls.b, MotivumId('HAMART-001'))
+        cls.szavak = sorted({st for s in cls.f.sorok for st in s.strongok}, key=lambda st: st.kod)
+        cls.gorog = tuple(s for s in cls.szavak if not s.heber)
+
+    def test_heber_csaladok_a_kozos_szamitas(self):
+        sz = _szamolo({self.SEM: [self.KALEO], self.KARA: [self.EPIKALEO]}, {(self.KALEO, self.EPIKALEO)})
+        # a sém családja kiesik (HF38), a kárá-nak közvetlen megfelelője van: nincs családja
+        self.assertEqual(sz.heber_csaladok([self.SEM, self.KARA], [self.EPIKALEO]), {})
+        sz = _szamolo({self.SEM: [self.KALEO]}, {(self.KALEO, self.EPIKALEO)})
+        self.assertEqual(sz.heber_csaladok([self.SEM], [self.EPIKALEO]), {self.SEM: (self.KALEO, [self.EPIKALEO])})
+
+    def test_hamart_a_gorog_resz_az_arar_csaladjat_kapja(self):
+        se = SE.szamit(self.f, False, self.gorog, self.szavak)
+        self.assertEqual([cs.szo.strong.kod for cs in se.csaladok], ['H0779'])
+        cs = se.csaladok[0]
+        self.assertEqual(cs.megfelelo.szo.strong.kod, 'G2672')
+        self.assertEqual([t.szo.strong.kod for t in cs.tagok], ['G1944', 'G2671'])
+        self.assertIn('1Móz 3:14', [h.kod for h in cs.helyek])   # a héber szó ószövetségi helyei
+        self.assertTrue(all(not self.f.konyvek.ujszovetsegi(h.konyv) for h in cs.helyek))
+
+    def test_hamart_a_zaromondat_csak_a_tobbire_marad(self):
+        se = SE.szamit(self.f, False, self.gorog, self.szavak)
+        self.assertIs(se.maradek, SE.Maradek.TOBBI)   # a φθορά (G5356) kapcsolat nélkül
+        # a családtagok beszámítanak a `van`-ba: csak a családtagokra és a pontos párokra szűkítve nincs maradék
+        szukitett = tuple(s for s in self.gorog if s.kod != 'G5356')
+        self.assertIs(SE.szamit(self.f, False, szukitett, self.szavak).maradek, SE.Maradek.NINCS)
+
+    def test_a_heber_resz_valtozatlan(self):
+        heber = tuple(s for s in self.szavak if s.heber)
+        se = SE.szamit(self.f, True, heber, self.szavak)
+        self.assertEqual([cs.szo.strong.kod for cs in se.csaladok], ['H0779'])
+        self.assertIn('Gal 3:13-14', [h.kod for h in se.csaladok[0].helyek])   # a héber szónál az újszövetségi helyek
+
+    def test_teremt_es_istentiszt_gorog_resze_nem_valtozik(self):
+        for kod in ('TEREMT-001', 'ISTENTISZT-001'):
+            f = SZ.forrasok(self.b, MotivumId(kod))
+            szavak = sorted({st for s in f.sorok for st in s.strongok}, key=lambda st: st.kod)
+            se = SE.szamit(f, False, tuple(s for s in szavak if not s.heber), szavak)
+            self.assertEqual(se.csaladok, (), kod)
+            self.assertIs(se.maradek, SE.Maradek.NINCS, kod)
+
+    def test_a_megjelenito_a_gorog_mondatot_a_pontos_utan_irja(self):
+        se = SE.szamit(self.f, False, self.gorog, self.szavak)
+        szoveg = _szoveg(MDSZ._sece_bevezeto(bemenet.nyelv(self.b), SimpleNamespace(nyelv=Nyelv.GOROG, sece=se)))
+        mondat = szoveg[szoveg.index('(epikataratosz)'):]
+        self.assertIn('(epikataratosz) és a ', mondat)   # a névelős felsorolás: „Az … és a …”
+        self.assertIn('(katara) a ', mondat)
+        self.assertIn('(kataraomai) szócsaládjából való', mondat)
+        self.assertIn('héberül az ', mondat)
+        self.assertIn('(árar) felel meg', mondat)
+        self.assertIn('1Móz 3:14', mondat)
+        self.assertLess(szoveg.index('diaftheiró'), szoveg.index('szócsaládjából való'))   # a pontos mondat után
+        self.assertLess(szoveg.index('szócsaládjából való'), szoveg.index('A többi szónál'))   # a zárómondat előtt
 
 
 if __name__ == '__main__':

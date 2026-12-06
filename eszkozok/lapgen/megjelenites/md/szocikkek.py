@@ -200,11 +200,13 @@ def _helyek(ny, helyek, tovabbi=False):
 def _sece_bevezeto(ny, resz):
     nyelv, sece = resz.nyelv.value, resz.sece
     mondatok = [ny.s(ny.kulcs('s4.p7.bevezeto', nyelv))]
-    for cs in sece.csaladok:
-        mondatok.append(ny.s(
-            's4.p7.csalad', szo=_szo_nagy_nevelovel(ny, cs.szo),
-            megfelelo=_jelenteses(ny, cs.megfelelo, szo_iras(ny, cs.megfelelo.szo)),
-            tagok=tuple(_jelenteses(ny, t, szo_nevelovel(ny, t.szo)) for t in cs.tagok), helyek=_helyek(ny, cs.helyek)))
+    if resz.nyelv is Nyelv.HEBER:
+        for cs in sece.csaladok:
+            mondatok.append(ny.s(
+                's4.p7.csalad', szo=_szo_nagy_nevelovel(ny, cs.szo),
+                megfelelo=_jelenteses(ny, cs.megfelelo, szo_iras(ny, cs.megfelelo.szo)),
+                tagok=tuple(_jelenteses(ny, t, szo_nevelovel(ny, t.szo)) for t in cs.tagok),
+                helyek=_helyek(ny, cs.helyek)))
     for p in sece.pontosak:
         if resz.nyelv is Nyelv.HEBER:
             mondatok.append(ny.s('s4.p7.pontos.heber' if len(p.megfelelok) > 1 else 's4.p7.pontos.heber.egy',
@@ -215,6 +217,12 @@ def _sece_bevezeto(ny, resz):
                                  szavak=_alany(ny, p.szavak),
                                  megfelelok=tuple(szo_nevelovel(ny, m) for m in p.megfelelok),
                                  helyek=_helyek(ny, p.helyek, p.tovabbi)))
+    if resz.nyelv is Nyelv.GOROG:   # F270, HF39: a görög szó a héber szó megfelelőjének szócsaládjából (a pontos után)
+        for cs in sece.csaladok:
+            mondatok.append(ny.s(
+                's4.p7.csalad.gorog', tagok=_alany(ny, tuple(t.szo for t in cs.tagok)),
+                megfelelo=szo_nevelovel(ny, cs.megfelelo.szo), szo=szo_nevelovel(ny, cs.szo),
+                helyek=_helyek(ny, cs.helyek)))
     if sece.maradek.value != 'nincs':
         mondatok.append(ny.s(ny.kulcs('s4.p7.zaro', sece.maradek.value)))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
