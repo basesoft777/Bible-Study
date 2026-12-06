@@ -1,0 +1,39 @@
+# Integrátori napló — local_3c838c71-6759-4644-bd83-4eeb56afb9b6 (2026-12-05-től)
+
+## 2026-12-05
+- Átvétel kb. 15:44 (előd local_7fb5af7e, ~280 ezer): claude-opus-5-5, high, egyezik; detach, pin.
+- Döntésfájl 3. sora: én, 7fb5af7e az elődlistába (Python, CRLF, csak a 3. sor); scp a VPS-re, md5 egyezik (61364b41…).
+- Main CI: 4e8cece0 zöld. Nem draft nyitott PR: nincs (draft: #1002, #998, #981, #980, #763, #762).
+- Z16 gazda 7 (local_63998d3a) 15:44-kor átadott (d99722f9, `naplok/F241_Z16_ATADO_7.md`), tétlen. Kész: d8aa24dd (#68, #69, #71, #97–#99, #113/#114, #116). Hátra: #75 (kérdés), #90/#92/#93, B rész, mellékesek, tesztek, újragenerálás, lapok, PR.
+- Az átadó 6. pontja még a régi állapotot írta (ne nyúlj a HAMART nagy tábláihoz) → döntésfájl új szakasza a 8. gazdának: „Okonként csoportosítsunk” érvényes; #75: a mondat csak ott, ahol igaz (TEREMT: marad fölül; HAMART/ISTENTISZT: okcsoport/alcsoport fején), az (l) jegyzet elmarad. md5 ec51de5d… (helyben = VPS). A 7. gazdának üzenet (azonosító + a két pont).
+- Cron ab163db0 (7,27,47): main CI, nem draft PR-ok, Z16 gazda + ág.
+- A 8. gazda indításához a szerkesztő szava kell (az első fordulóm eseményforduló).
+- A szerkesztő (az előd üzenetével): „igen, így legyen, írd meg az új integrátornak” — a TSK-szavazatok soronként nem állnak a lapon, a 15-ös szabály egyszer, forrással; az „olvasói szavazat” szó eltűnik; a 15 alattiaknál a sorban az ok. Döntésfájl md5 eb7fe84a… (helyben = VPS). A 8. gazda ezt is viszi; átolvasáskor nézem.
+- A 7. gazda az üzenetemre rögzítette: d82aa339 (DT‑F241z16h, csoportosítás), 1107903d (#75 válasza az átadóban).
+- A szerkesztő: „Igen, írd be, és induljon a gazda” → döntésfájl: sorrend (mondatjavítások push → csoportosítás + TSK + #75 egy csomagban → lapok) és leválasztási szabály; md5 ed30b62b… (helyben = VPS).
+- Z16 gazda 8: local_c3185862-8e0a-483b-bf42-be5c07c7990d (VPS, BibliaLex, Opus medium), 1107903d-ről; a lapok után megáll, PR csak az átolvasásom után.
+- Cron ab163db0 törölve → új cron a gazda 8-ra (7,27,47).
+- 16:13 figyelőkör: main zöld (4e8cece0); nem draft PR nincs; Z16-ág feje 1107903d; lapok még a 15:18-asok; gépsor: a 7. gazda elavult teljes kapuja fut (15:19 óta, a tesztsor-szakaszban), utána a 7. gazda részfutása, a 8. gazda generálása a 3. helyen; a gazda 8 tétlen, vár.
+- 16:2x: a 7. gazda (az üzenetem nyomán még élt) két átadó-commitot tett: c1fe6a11 (push_elott 4 bukott lépése: E26 helyőrző-alak DT‑F241z16a…h, E46 TERKEP, szabálytesztek, F232 olvasó-tesztek), d5ee9a9c (részfutás 75/0). A gazda 8 1107903d-ről indult → üzenet: olvassza be. A #66 sablonmondat (adat/lapgen_sablonok.tsv), nem kézi próza: javítható. A gazda 8 a végső generálásra készül.
+- 16:33 figyelőkör: main zöld (4e8cece0); nem draft PR nincs; ág feje d5ee9a9c (a gazda 8 még nem pusholt); lapok a 15:18-asok; gépsor: a gazda 8 lapgen-tesztsora fut 16:26 óta (a 7. gazda futásai lefutottak).
+- 16:53 figyelőkör: main zöld; nem draft PR nincs; ág feje d5ee9a9c; lapok a 15:18-asok; gépsor üres (a tesztsor lefutott); a gazda 8 dolgozik.
+- 17:13 figyelőkör: main zöld; nem draft PR nincs; gazda 8 pusholt: 02690a7c (16:57, az (1) lépés: #90/#92/#93, B rész, mellékesek a TSK nélkül, #66); tesztsora fut 17:00 óta; lapok még a 15:18-asok.
+- 17:3x: gazda 8 zárt: (2) leválasztva (el sem kezdve), (1) kész 02690a7c, #75 átmeneti (a) 9ea04919, átadó 9b9b6b55; tesztsor 584/0, kapu+számlálók RENDBEN; lapok 9ea04919-ből. Kontextusa 265 ezer.
+- Lap-átolvasás (szkripttel, a helyén): az (1) minden pontja rendben. Új leletek: „száma A 2” (HAMART 9., `{n|A}`, main-en is, 156d59ea óta); számjeggyel kezdődő generált mondatok (kapcsolat-összegzés, azonosítás bizonyossága, LXX-összegzés) — Z16 PR-ban javulnak, kapuval. „a 1Móz 6:11-13” (HAMART (ac) jegyzet) és a 40 „H#### szót fordítja” cella → (2). #75 (a) elfogadva, (b)/(c) nem kell.
+- Döntésfájl: szakasz a 9. gazdának (md5 lent). A 9. gazdához a szerkesztő szava kell (eseményforduló).
+- 17:33 figyelőkör: main zöld; nem draft PR nincs; ág feje 9b9b6b55; gépsor üres; a 9. gazda a szerkesztő szavára vár.
+- 17:53 figyelőkör: változás nincs (main zöld, ág 9b9b6b55, gépsor üres); a 9. gazda a szerkesztő szavára vár.
+- 18:13 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 18:33 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 18:53 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 19:13 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 19:33 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 19:53 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 20:13 figyelőkör: változás nincs; a 9. gazda a szerkesztő szavára vár.
+- 20:22 A szerkesztő: „Igen, induljon” → Z16 gazda 9: local_d8282d7c-a603-4da9-b213-770263ab75c7 (VPS, BibliaLex, Opus medium), 9b9b6b55-ről; (i)–(ii) + kapu, lapok, utána push_elott, PR, code-review, ellenőr. Cron a592275f törölve → új a gazda 9-re.
+- 20:35 figyelőkör: main zöld; nem draft PR nincs; ág 9b9b6b55; gazda 9: tesztsor fut 20:26 óta (2 hiba látszik), mögötte a generálása; lapok a 17:27-esek.
+- 20:55 figyelőkör: változás nincs; gazda 9 tesztsora fut (20:26 óta), mögötte a generálása.
+- A szerkesztő az akadály-szemle 2–5. javaslatára (önálló átadó, elavult futás kivétele a sorból, egész lapos nyelvi kapu, az akadály-szemle VPS- és átadó-látása): „a generátor után induljanak” → IRANY-sor; pontosító kérdés: próbalap vagy a három lap kiadása után. Az 1. (készenléti következő gazda) a következő gazda-indítástól.
+- 21:01 A szerkesztő: „Igen, most” (a három gépi javítás most, helyben; a nyelvi kapu a (2) csomagban) → döntésfájl: (2) csomag szakasz, nyelvi kapu (md5 4d5f5de6…, helyben = VPS); session: Folyamatjavítások local_a40ddec0-4c94-40e1-971a-a5a2d369548b (helyi, Sonnet medium, saját worktree; #258 + két új tétel /befogad-dal). Két szál: Z16 gazda 9 + ez.
+- 21:04 Folyamatjavítások befogadása: mehet (#264 átadó-kapu E48, #265 gepsor leszed, #258 kitöltve); feltétel: MUNKAMENET-be új szabályszöveg csak hivatkozásként, a leírás a CSAPDAK-ba (DT944/DT952). Kérdés a szerkesztőnek: teljes leltár a Z16 merge után (a tételenkénti javítás helyett hibafajtánként).
+- 21:09 A szerkesztő: „komolyan nincs ettől jobb módszer, kérdezd a fable tanácsadót”. Kontextusom ~305 ezer → csere: átadó INTEGRATOR_ATADO_3c838c71_2026-12-05.md; utód local_c5bcb922-0ea6-49af-bd68-d90c88872ba1 (helyi, Opus high), első feladata a Fable-kör; a cronom (ddc3b554) törölve.

@@ -1,0 +1,38 @@
+# Integrátori napló — local_1e4722bc-5c76-4219-b9fa-4c7e8a957f2b (2026-12-05-től)
+
+## 2026-12-05
+- Átvétel kb. 10:55 (előd local_d3df99f9, ~260 ezer): claude-opus-5-5, high, egyezik; detach, pin.
+- Döntésfájl (`…\local_d1d3a081-…\INTEGRATOR_DONTESEK_218c.md`) 3. sora: én, d3df99f9 az elődlistába; csak a 3. sor tér el, CRLF megtartva; scp a VPS `~/jegyzetek/218c/`-ba, md5 a0f31ecb… (helyben = VPS). (Közben egy sed leszedte a CRLF-et, Pythonnal visszaállítva — sed -i ezen a fájlon ne.)
+- A Z16 gazda 2-nek (local_badfd258) az azonosítóm és az új md5 elküldve (sorban áll, olvasás nem igazolt). A gazda nested az előd alatt; a figyelés get_session-nel.
+- Cron 2714cafb (7,27,47): main CI, nem draft PR-ok CI-je, sessionök (főleg local_badfd258, ág claude/f241-z16-teremt001-javitokor).
+- Számkiosztás ellenőrizve: e38db85a, DT1046–zg → DT1046–DT1050, mindegyik egyszer a DONTESEK-ben, helyőrző nem maradt (csak tesztben, szándékosan). Main CI (ellenorzes) zöld az e38db85a-n.
+- Nem draft nyitott PR nincs (draft: #1002, #998, #981, #980, #763, #762).
+- Doku-köteg: a start eseményfordulóban tiltva → kártya (task_f224b342, Sonnet medium, helyi). A #1021 a domain-sort már bevitte; a KJV-rész, a DT1045 ✅ és az elvetett tesztek sora hiányzik.
+- Nyitott a szerkesztőnél: a lapgen-tesztsor gyorsítása 15:00 után (a „2”).
+- A doku-köteg kártyáját (task_f224b342) a szerkesztő elindította: local_4bf1ce95-17a6-4cef-996b-b4212b08e75a (Sonnet medium, helyi, ág claude/nice-greider-c7ae56).
+- Az előd továbbította a szerkesztő szavát („igy legyen”): a helyi session teljes próbája (lapgen-tesztsor) a VPS-en fusson; MUNKAMENET „Két gép” pontosítása (régi mondat cseréjével), gépi kapu a push_elott-ben, ha kicsi, DT-F helyőrző. Negyedik pontként üzenetben ment a doku-kötegnek. Kész sessionök archiválására a szerkesztő még nem mondott igent.
+- 11:1x figyelőkör: main zöld (e38db85a), nem draft PR nincs. A Z16 gazda 2 (local_badfd258) 250 ezernél átadott: `naplok/F241_Z16_ATADO_2.md`, fej 135ac999 (2. köteg), kapu/tesztsor/PR még nincs; a 3. gazda kell (VPS) → eseményfordulóban nem indítható, a szerkesztő szava kell.
+- Döntés (döntésfájl, md5 247488c9…, helyben = VPS): Jób 41 versszámozás JAVUL a kézi javítótáblában (Károli = KJV ≠ MT; KJV 41:1–8 = MT 40:25–32, 41:9–34 = MT 41:1–26; a táblában mind a 34 sor hibásan `KJV` osztály), a Jóel/F146 minta szerint; a Jób 40 üres MT-sorai csak jelentés-sor (szerkesztőre vár). Csere 300-nál (DT1029).
+- Doku-köteg (local_4bf1ce95) dolgozik.
+- A szerkesztő: „most készitettünk egy eltérés listát nezzük meg ezen is” → a STEPBIBLE_KJV_ELTERES.tsv (#1006) Jób 41-re nem ad sort (Károli = KJV), a héberre nem vet össze; a TAHOT Károli-kulcsú 41:1 = MT 40:25. A döntés áll, kiegészítve a láncvizsgálattal (KK1b tervezet). Döntésfájl új md5 a VPS-en is.
+- A szerkesztő: „Igen, induljon” → Z16 gazda 3 indítva: local_ce12b9b9-0c79-4d84-90af-abd3d5b3daf6 (VPS, BibliaLex preset, Opus medium); a gazda-ágról (135ac999) folytat, push HEAD:claude/f241-z16-teremt001-javitokor; csere 300-nál.
+- 11:2x: a szerkesztő: „a lokál gépen mi viszi a lemezhasználatot?” → az E: (WD Red HDD) telített; a doku-köteg 10:57-es push_elott-jének árva lapgen-tesztsora (PID 19560/17508, 6,3 GB) 11:07 óta futott, a gépsor a halott szülő miatt újabb teljes kapukat engedett (11:07, 11:16). A szerkesztő: „Igen, állítsd le” → leállítva (taskkill /T). Gépsor-hiány: a jegy a szülő PID-jéhez kötött, a gyerek túléli → akadály-szemle tétel.
+- Meghajtó a worktree-knek: C: NVMe 10 GB szabad (kevés), D: HGST 7200 HDD 1,8 TB szabad, üres; E: WD Red, telített. Javaslat: új worktree D:-re — a szerkesztő válaszára vár.
+- A doku-köteg kérdése (a saját kapuja a DT1051 döntéssor miatt — lapgen-bemenet, B51 — a lapgen-tesztsort kérné): döntés (technikai): 1. út — push az ágra, push_elott a VPS-en, venv, PARDES_DB, gépsor --hatul a gazda 3 mögött, utána PR.
+- A doku-köteg (keresztező üzenet): a 20768-ast ő állította le a tesztsor előtt. Ok: a DONTESEK.md és a dontesek/uj/*.md minden lap bemenete (lapgen_bemenetek B51), ezért bármely döntéssor-átírás lapgen-tesztsort kér. Akadály-szemle jelölt (ötlet, nem munka): a lap tartalmát nem változtató DONTESEK-állapotváltás ne kérjen tesztsort — a szerkesztő elé árral, a következő szemlében.
+- A szerkesztő: „Igen, D:-re” → a worktree-hely az appban csak kézzel állítható (Settings → Worktree location, ma E:\Claude); D:\Claude létrehozva, írható. Repóban E:-útvonal csak egy régi naplóban (adat, nem szabály). A régi worktree-k maradnak.
+- Worktree-hely átírva: D:\Claude (get_settings igazolja). Az első helyi indításnál a cwd ellenőrzendő.
+- 11:4x: Z16 gazda 3 (local_ce12b9b9) 250 ezernél átadott (115 forduló, ~30 perc): 3. köteg 485bdbf5, 11 tétel, generálással nem igazolva; átadó naplok/F241_Z16_ATADO_3.md. Jób 41 oka: KAROLI_KK1b_fejezetosztaly_general.py a KJV-osztályt csak a Károli–KJV egyezésből adja, MT-t nem néz; ugyanez a minta: 4Móz 30, Ézs 8, Hós 12 (javítótábla lefedettsége nem nézve). DT‑F241z16a/b helyőrzők.
+- Talált hiba (javítandó, DT944): a kontextus_figyelo.py 250-es szövege („A következő lépéshatárra készítsd elő a cserét”) a sessionöket 250-es cserére viszi, ellentétben DT1029-cel (csere 300) — ma 3 gazda-csere 250-nél. Javítás: szövegcsere + teszt, kis PR, a doku-köteg után (szálkorlát).
+- Akadály: a VPS-en a --hatul futás, ha már elindult, a kizárólagos helyet tartja; a gazda generálása a doku-próba mögött várt (11:33-tól). Tanulság: helyi doku-próbát a VPS-en csak akkor, ha nincs futó gazda-lapgen-igény, vagy a próba előtt kérdezni a gazdát.
+- A 4. gazda a szerkesztő szavára indul (eseményforduló).
+- A szerkesztő: „Igen, induljon” → Z16 gazda 4: local_28c69929-cf58-4c50-abc8-5c5fa7471cfe (VPS, BibliaLex, Opus medium), 485bdbf5-ről; 4Móz 30/Ézs 8/Hós 12: a futó PR-ban, ha igazolható (DT1047); csere 300-nál.
+- A szerkesztő („Kivehetjük a 250-es jelzést mindenhonnan…?” → „Igen, vegyük ki”): a 250 ezres kontextus-jelzés megszűnik, csere 300-nál, egy átadóval; CLAUDE.md 10. pont rövidül (a szerkesztő szavával). Session: local_59df084f-0164-438a-8468-3281ce035514 (helyi, Sonnet medium), készenlétben: push/próba csak jelzésemre, a doku-köteg merge-e után és amikor a VPS gépsorában nincs gazda-futás.
+- 12:4x: Z16 gazda 4 (local_28c69929) 300-nál átadott (fdb897a5, naplok/F241_Z16_ATADO_4.md): a 3. köteg a lapon igazolva, visszaesés-kapu RENDBEN mindhárom lapon, Jób 41 + 4Móz 30 + Hós 12 (64 KEZI-sor), O66, O82, munkaszó-kapu, mondatlista (107 mondat, 30 új). Hátra: teljes tesztsor, TERKEP, PR, review, ellenőr.
+- Döntések az 5. gazdának (döntésfájl): „ἄβυσσος-t” → adatszöveg javul (az ἄβυσσος szót), DT869 marad; tábla-oszlop ismétlés → O49-minta, utána BUKÁS-kapu.
+- SAJÁT HIBA: a 4Móz 30 / Hós 12 bevonását (DT1047 alapon) a DT398 („Igen, csak a Jóel”, a szerkesztő, 2026-10-28) ellenőrzése nélkül engedtem; a Jób 41 is az N-F146a része (956 sor). Szerkesztő elé.
+- A szerkesztő: „Igen, mindhárommal” → 4Móz 30, Hós 12 marad (DT398 szűkítve módosítva; N-F146a maradéka nyitott); döntésfájl md5 c88628fa…; Z16 gazda 5: local_ab19a2ec-eb66-4239-bc33-024698573f53 (VPS, Opus medium, fdb897a5-ről).
+- #1022 (doku-köteg) merge cc60e146 (--match-head-commit e91ff5df, CI zöld). A kontextus-300 jelet kapott (rebase, VPS-próba, PR).
+- A szerkesztő: „most már mindent javitani kell” (a versszámozás-eltérések: az N-F146a maradéka, ~950 sor) → az utódra: IRANY-sor + DT helyőrző, külön adat-PR a Z16 merge után.
+- Csere 301 ezernél: átadó INTEGRATOR_ATADO_1e4722bc_2026-12-05.md; a cronom (2714cafb) törölve.
+- A szerkesztő: „generátor után” (a ~950 versszámozás-eltérés javításának ideje) → átadóba írva, az utódnak elküldve.
