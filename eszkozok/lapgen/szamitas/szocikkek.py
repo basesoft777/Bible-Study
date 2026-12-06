@@ -217,6 +217,24 @@ class _Forrasok:
     def tablaban(self, burkolo):
         return tablaban(burkolo)
 
+    def szo_versei(self, strong):
+        """A szó versei a motívum sorai közül azokban a sorokban, amelyeknek `strongok`-jában a szó áll, a sorok
+        rendjében (F270, HF07). Héber szónál, több verses sornál csak azok a versek maradnak, amelyekben a szó
+        tényleg áll (TAHOT-token); ha a sor egyik versében sem áll (adathiány), a sor minden verse marad
+        (konzervatív). Egyverses sor mindig marad; görög szónál minden vers marad."""
+        karoli = bemenet.b07_karoli(self.b)
+        ki = []
+        for s in self.sorok:
+            if strong not in s.strongok:
+                continue
+            vs = tuple(karoli.versek(s.igehely))
+            if strong.heber and len(vs) > 1:
+                allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+                if allo:
+                    vs = allo
+            ki.extend(vs)
+        return tuple(ki)
+
     def lxx_osszevetes(self):
         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
         if self._lxx is None:
@@ -508,10 +526,10 @@ def _kartyak(f, sajat, heber):
         kiejtes = szotari.kiejtes.ertek if szotari.kiejtes is not None else ''
         kartya_be.latott_kulcsok(lemma, latott)
         szotar = kartya_lap.SZOTAR_BDB if heber else kartya_lap.SZOTAR_THAYER
-        versek, kut = [], []
+        kut = []
+        versek = [v.kod for v in f.szo_versei(strong)]
         for s in f.sorok:
             if strong in s.strongok:
-                versek.extend(v.kod for v in karoli.versek(s.igehely))
                 if s.entry == strong and s.szotar.ertek == szotar:
                     kut.append(gerinc_be.kutatoi_kulcs(s.jelentes_szam.ertek)[0])
         if heber:
