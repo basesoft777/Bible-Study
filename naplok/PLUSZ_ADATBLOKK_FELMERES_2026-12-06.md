@@ -270,3 +270,25 @@ A 12 új kártya együtt kb. **36 session-óra ×1,7-tel** (a 9. nélkül), fize
 1. **Bekerüljön-e a 12 új kártya a tervezőtáblába** (és vele az E1 elavult számainak frissítése, a `vers.lxx_tobblet` javítása)? A jóváhagyásig a tábla nem változik.
 2. A két 3-as értékű új blokk (szövegváltozat, versre érvényes jelentéspont) **ingyenes vagy előfizetői** réteg legyen? (A kártyák `kerdes` mezőjében is.)
 3. A görög rövid magyar jelentés (N177, „Rád vár”): a mért szövegméret alapján **kb. 5 USD ×1,7-tel**, a döntés a tiéd.
+
+## 10. Hatás az olvasóterv kártya-lefedésére (`naplok/F268_OLVASO_TERV.md` 2.8–2.10, a #1056 ágán, `claude/f268-utak-kinalat-e121e8`)
+
+*Az integrátor kérésére (2026-12-06). A sorszám a terv fájljának sora azon az ágon.*
+
+**A tábla bővül:** 122 → 134 kártya (adatkártya 82 → 94); a 12 új kártya a terv egyik listáján sincs. Útonként [értelmezés]: a 6. útra (vers szavanként) `vers.valtozat`, `vers.jelentespont`, `vers.nyelvtani`, `vers.gorog_morf`; a 2. útra (szó) `szo.rokon_nyelvek`, `szo.kiejtes`; a hatástörténeti hat (`vers.targum`, `vers.vulgata`, `vers.glossa`, `vers.atyak`, `vers.rabbinikus`, `vers.verslancok`) egyik út kérdésére sem felel közvetlenül, a terv logikája szerint a lexikonlap 9. szakaszáé vagy kutatói rétegé — ez a szerkesztő döntése.
+
+**A „nem kell” lista (2.9), ahol a felmérés mást mér:**
+| Sor | Kártya | A terv indoka | A felmérés |
+|---|---|---|---|
+| 189 | `vers.lxx_tobblet` | „ma nincs adata” | **hamis alap:** 106 jelölt sor van (`konkordancia/LXX_tobblet_szakaszok.tsv`), csak betöltetlen (E2) |
+| 195 | `szo.nyelvtani` | nem blokk, szűrő | új vers-blokk javaslat (`vers.nyelvtani`, érték 2): a tokenek 45,4% / 46,5%-a |
+| 208 | `t.visszhang_megfelelok` | a lexikonlap 9. szakaszáé | érték 3 (magyarul sehol); vers-blokként is javasolt, 1,7 session-óra |
+| 209 | `t.visszhang_tanuk` | a lexikonlap 9. szakaszáé | az új `vers.atyak` (97 572 hivatkozás) veszi át, a 28 sor marad a lapé |
+| 197 | `t.strong_parok` | olvasói kérdés nincs rá | érték 2 (571 936 pár; Logosban van, magyarul nincs) — a terv indoka erős, a különbség súlyozás |
+| 202, 205 | `t.karoli_variancia`, `t.bdb_karoli` | a `szo.karoli_alakok` fedi | érték 2-nek mértem; a terv „fedi” indokát nem cáfolja a mérés, a különbség súlyozás |
+
+A többi 2.9-sor (KJV, LXX-par, SECE, OSHL, tW, MCGED, a belső `t.*` táblák) a felmérés szerint is 1-es értékű vagy belső: nem érinti.
+
+**A szerkesztői kérdések (2.10):** sor 255 `vers.bsb` — a felmérés szerint érték 1 (ÚSZ szándékosan nincs), a „nem kell” javaslatot erősíti; sor 256 `vers.nave` — magyarul 0,5%, a témanevek és alcímkék fordítása kb. 25 USD ×1,7: ezzel a döntés bemenete változik.
+
+**A „kell” lista (2.8) elavult magyar-lefedése** (a döntést nem változtatja, a számot igen): sor 143 `szo.magyar_gorog` „angol (6,5%)” → **magyarul 100%** (5 426 / 5 426); sor 160 `vers.eredeti` „angol (0%)” → héberül 100% (8 513), görögül 4,9%; sor 134 `szo.bdb_apparatus` 99,9% → 100% (8 099); sor 148 `szo.szotar@g` 4,8% → 4,9%; sor 149 `szo.tbesg` 2,5% (a 10 847 bejegyzésre; Strongra 4,9%); sor 145 `szo.sdbh` 0,1% → 0,2%. A 2.8 számlálója (56 kell / 64 nem kell / 2 kérdés) a 12 új kártyával és a fenti hat 2.9-sor felülvizsgálatával változhat.
