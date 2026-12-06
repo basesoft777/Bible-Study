@@ -8,6 +8,7 @@ from lapgen.ertekek import KAPCSOLAT_KULCS, KAPCSOLAT_SAJAT_KULCS, HordozoFajta
 from lapgen.ertekek import DbhOk, Igazolas, IndokFajta, JegyzetFajta, JelentesFajta, PontKetesseg, SzovetsegKod, UbsForras
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import horgony_jel, lj_fej, lj_hivatkozas
+from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import prov
 
 AZONOSITO = 'elofordulasok'
@@ -148,8 +149,12 @@ def _ubs_glossza(ny, g, strong):
     return elem
 
 
-def _dbh_ok(ny, ok):
+def _dbh_ok(ny, ok, igehely):
+    """Egy ok olvasói tagmondata; a szótár által nem idézett vers héber számozása csak akkor áll ott, ha eltér a
+    Károli-verstől (F241.Z16, O38)."""
     if ok.ok is DbhOk.NINCS_HIVATKOZAS:
+        if ok.vers == igehely:
+            return ny.s('e2.dbh.ok.nincs_hivatkozas.azonos')
         return ny.s('e2.dbh.ok.nincs_hivatkozas', vers=ok.vers)
     return ny.s(_DBH_OK_SABLON[ok.ok])
 
@@ -163,17 +168,17 @@ def _ubs(ny, cella, sor):
     if dbh and not any(t.glosszak for t in cella.tokenek):
         elemek = []
         for t in cella.tokenek:
-            okok = tuple(_dbh_ok(ny, o) for o in t.okok)
-            elem = ny.s('e2.dbh.egyik_sem.okkal', okok=okok) if okok else ny.s('e2.dbh.egyik_sem.ok_nelkul')
-            if elem not in elemek:
-                elemek.append(elem)
+            okok = tuple(_dbh_ok(ny, o, sor.igehely) for o in t.okok)
+            for elem in (okok or (ny.s('e2.dbh.egyik_sem.ok_nelkul'),)):
+                if elem not in elemek:
+                    elemek.append(elem)
         return ny.s('e2.dbh.egyik_sem', elemek=tuple(elemek))
     tartalmak = []
     for t in cella.tokenek:
         if t.glosszak:
             tartalom = ny.s('e2.ubs.lista', elemek=tuple(_ubs_glossza(ny, g, t.strong) for g in t.glosszak))
         elif dbh:
-            okok = tuple(_dbh_ok(ny, o) for o in t.okok)
+            okok = tuple(dict.fromkeys(_dbh_ok(ny, o, sor.igehely) for o in t.okok))
             tartalom = ny.s('e2.dbh.nincs_hivatkozas.okkal', okok=okok) if okok else ny.s('e2.dbh.nincs_hivatkozas')
         else:
             tartalom = None
@@ -184,6 +189,38 @@ def _ubs(ny, cella, sor):
         ny.s('e2.ubs.tokenenkent', strong=strong,
              tartalom=tartalom if tartalom is not None else ny.s('e2.ubs.nincs_hozzarendeles.token'))
         for strong, tartalom in tartalmak))
+
+
+_JELENTES_VAN = (JelentesFajta.CIMKE, JelentesFajta.GLOSSZA, JelentesFajta.SZOCIKK_EGESZE, JelentesFajta.NINCS_CIMKE)
+
+
+def _jelentes_vonal(sor):
+    """A sor „Jelentés (a szó)” cellájában áll-e a „—” jel (`e2.jelentes.nincs_hozzarendeles`; a `_jelentes_token`
+    ága szerint): a szótár az adott szóhoz ezen a helyen nem rendel jelentést."""
+    return bool(not (sor.szo_nelkul or sor.sajat_szo) and sor.jelentes
+                and any(t.fajta not in _JELENTES_VAN for t in sor.jelentes))
+
+
+def _ubs_vonal(sor):
+    """A sor UBS-cellája a „—” jellel kezdődik-e (az `_ubs` ágai szerint: az egyetlen, jelentés nélküli görög szó
+    `e2.ubs.nincs_hozzarendeles`-e, ill. a héber szótár `e2.dbh.egyik_sem` mezője)."""
+    cella = sor.ubs
+    if cella.forras is UbsForras.NEM_ALKALMAZHATO or not cella.tokenek:
+        return False
+    if cella.forras is UbsForras.DBH:
+        return not any(t.glosszak for t in cella.tokenek)
+    return len(cella.tokenek) == 1 and not cella.tokenek[0].glosszak
+
+
+def ures_jel_kulcs(sorok):
+    """A tábla alatti „—” mondat kulcsa: az oszlopot (oszlopokat) megnevezi, ahol a jel áll (F241.Z16, DT-F241zze;
+    a 113. és 114. lelet); None, ha a táblában nincs ilyen cella."""
+    jel, ubs = any(_jelentes_vonal(s) for s in sorok), any(_ubs_vonal(s) for s in sorok)
+    if jel and ubs:
+        return 'e2.ures_jel.oszlop'
+    if jel:
+        return 'e2.ures_jel'
+    return 'e2.ures_jel.ubs' if ubs else None
 
 
 def _nev_vagy_jel(ny, tipus, kulcs):
@@ -309,6 +346,29 @@ def _ketes_mondat(ny, sor):
     return ny.s('e2.jm.ketes.tanu' if PontKetesseg.TANU in okok else 'e2.jm.ketes.illesztes')
 
 
+def _szo_neve(sor, strong):
+    """A szó olvasói neve a jegyzetben: a versbeli alak kiejtése (ennek híján az alak), nem a Strong-szám (a 116.
+    lelet, F241.Z16 7. gazda)."""
+    for alak in sor.alakok:
+        if alak.strong == strong:
+            return alak.kiejtes if alak.kiejtes is not None else alak.alak
+    raise KapuHiba('2.: a(z) %s szó a sor alakjai között nem áll, a jegyzet nem nevezheti meg' % (strong,))
+
+
+def _szavankent(ny, sor):
+    """A több szavas sor jegyzetének szavankénti mondatai: ha minden szónál ugyanaz a mondat, egyszer, a szavak
+    felsorolásával („Mindkét szónál (…): …”), különben szavanként („A … szónál: …; a … szónál: …”)."""
+    tagok = [(token.strong, tomor) for token in sor.jelentes for tomor in (_tomor(ny, token),) if tomor is not None]
+    if not tagok:
+        return []
+    if len(tagok) > 1 and len(tagok) == len(sor.jelentes) and all(t == tagok[0][1] for _s, t in tagok):
+        nevek = tuple(_szo_neve(sor, st) for st, _t in tagok)
+        kulcs = 'e2.jegyzet.mindket_szonal' if len(nevek) == 2 else 'e2.jegyzet.minden_szonal'
+        return [ny.s(kulcs, szavak=nevek, mondat=tagok[0][1])]
+    return [ny.s('e2.jegyzet.szavankent.elso' if i == 0 else 'e2.jegyzet.szavankent', szo=_szo_neve(sor, st),
+                 mondat=tomor) for i, (st, tomor) in enumerate(tagok)]
+
+
 def _jegyzet(ny, sor, szopar):
     """A sor jegyzetének látható mondata."""
     jegyzet = sor.jegyzet
@@ -327,15 +387,19 @@ def _jegyzet(ny, sor, szopar):
         # a kétes jelentéspontú BDB-példát a jegyzet nem mondja igazoltnak (Z13, O36, D55 7.)
         return ny.s('e2.jegyzet.ketes', igazolas=igazolas, ketes=ketes) if igazolas is not None else ketes
     if szopar or len(sor.jelentes) > 1:
-        mondatok = [igazolas] if igazolas is not None else []
-        for token in sor.jelentes:
-            tomor = _tomor(ny, token)
-            if tomor is None:
-                continue
-            if len(sor.jelentes) > 1:
-                mondatok.append(ny.s('e2.jegyzet.szavankent', strong=token.strong, mondat=tomor))
-            else:
+        mondatok = []
+        if len(sor.jelentes) > 1:
+            mondatok = _szavankent(ny, sor)
+        else:
+            tomor = _tomor(ny, sor.jelentes[0]) if sor.jelentes else None
+            if tomor is not None:
                 mondatok.append(ny.s('e2.jegyzet.a_jelentes', mondat=tomor))
+        # az igazolás ponttal záródó mondat: a szavankénti mondatok elé szóközzel áll, nem a „. ” fűzéssel
+        # (a régi „igazolja.. H7121:” kettős pontja, F241.Z16 7. gazda)
+        if igazolas is not None:
+            if not mondatok:
+                return ny.s('e2.jegyzet.csak_igazolas', igazolas=igazolas)
+            return ny.s('e2.jegyzet.mondatok.igazolassal', igazolas=igazolas, mondatok=tuple(mondatok))
         if not mondatok:
             return ny.s('e2.jegyzet.ures')
         return ny.s('e2.jegyzet.mondatok', mondatok=tuple(mondatok))
@@ -392,7 +456,7 @@ def megjelenit(iro, modell, keret, forrasok):
     K.olvasoi_bekezdes(iro, _osszegzo(ny, modell.osszegzes))
     iro.sor(ny.s('e2.hatokor', n=modell.osszegzes.helyek, tabla=ny.nev('forras', 'B03'), szakasz=szakasz,
                  alpont=ALPONT_SZOVEG, cimketabla=ny.nev('forras', 'B16'), bdb=ny.nev('forras', 'B19'),
-                 thayer=ny.nev('forras', 'B21'), datum=modell.jelentes_dontes))
+                 thayer=ny.nev('forras', 'B21')))
     iro.ures()
     jegyzetek, soronkent = _jegyzetek(ny, modell)
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC))
@@ -400,6 +464,10 @@ def megjelenit(iro, modell, keret, forrasok):
     for sor, jegyzetszam in zip(modell.sorok, soronkent):
         _tabla_sor(iro, ny, sor, szakasz, jegyzetszam)
     iro.ures()
+    ures_jel = ures_jel_kulcs(modell.sorok)   # a „—” jelentése egyszer, a tábla alatt (F241.Z16)
+    if ures_jel is not None:
+        iro.sor(ny.s(ures_jel))
+        iro.ures()
     if jegyzetek:
         for szam, mondat, eredetik in jegyzetek:
             iro.sor(lj_fej(szakasz, szam), mondat, *(prov('eredeti: {}', e) for e in eredetik))
@@ -407,8 +475,7 @@ def megjelenit(iro, modell, keret, forrasok):
     if modell.kozos_olvasoi is not None:
         iro.sor(prov('közös forrásmegjelölés: {}', modell.kozos_olvasoi), prov('eredeti: {}', modell.kozos_eredeti))
         iro.ures()
-    iro.sor(ny.s('e2.ubs_magyarazat', datum=modell.ubs_dontes, forditastabla=ny.nev('forras', 'B14'),
-                 dbh=ny.nev('forras', 'B33'), megfeleltetes=ny.nev('forras', 'B34')))
+    iro.sor(ny.s('e2.ubs_magyarazat', forditastabla=ny.nev('forras', 'B14'), megfeleltetes=ny.nev('forras', 'B34')))
     iro.ures()
     iro.cimsor(4, ny.s('cim.alpont', szakasz=szakasz, alpont=ALPONT_SZOVEG, cim=ny.s('cim.elofordulasok.szoveg')))
     iro.ures()

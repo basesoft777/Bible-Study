@@ -15,7 +15,7 @@ from lapgen.bemenet import ubs as ubs_be
 from lapgen.bemenet.jelolt import Jeloles
 from lapgen.ertekek import FeloldasFajta, JelFajta
 from lapgen.szamitas.szotari_tipusok import Szoveg
-from lapgen.szoveg import Forrasszoveg, Igehely, Kezi, Lathato, Proveniencia, Strong, idezet, prov, proza
+from lapgen.szoveg import Forrasszoveg, Igehely, Kezi, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, proza
 
 
 class OlvasoiFajta(enum.Enum):
@@ -77,6 +77,7 @@ class KartyaJel:
     karoli: Optional[Karoli] = None          # a Károli-számozás
     vers: Optional[Igehely] = None           # a kiemelés címe
     feloldas: Optional[FeloldasFajta] = None
+    szakszo: Optional[Kulcs] = None          # a szakszó névtábla-kulcsa (FeloldasFajta.SZAKSZO)
     tapadt: bool = False                     # a csonkítás jele szóköz nélkül
 
 
@@ -209,7 +210,8 @@ def darabok(b, jelolt):
         elif d.fajta is JelFajta.MARK_NYIT:
             ki.append(KartyaJel(d.fajta, vers=d.adat))
         elif d.fajta is JelFajta.ABBR_NYIT:
-            ki.append(KartyaJel(d.fajta, feloldas=d.adat.fajta))
+            ki.append(KartyaJel(d.fajta, feloldas=d.adat.fajta,
+                                szakszo=d.adat.cimszo if d.adat.fajta is FeloldasFajta.SZAKSZO else None))
         elif d.fajta is JelFajta.KAROLI:
             a = d.adat
             ki.append(KartyaJel(d.fajta, karoli=Karoli(idezet(a.konyv) if a.konyv is not None else None, a.fej,

@@ -569,6 +569,24 @@ def mondatkezdo(lathato):
     return Lathato(szegmensek, _ENGEDELY)
 
 
+def mondatzaro(lathato):
+    """A látható szöveg mondatzáró alakja: ha az utolsó látható jel nem mondatzáró írásjel, pont kerül a végére
+    (F241.Z16, O3: a kézi kritérium önálló mondatként áll a lap elején). A záró kiemelés (`*`, `_`) után nem tesz pontot,
+    hogy a kiemelés ne törjön; a záró zárójel után igen."""
+    if not isinstance(lathato, Lathato):
+        raise SzovegHiba('mondatzaro(): Lathato kell, nem ez: %s' % type(lathato).__name__)
+    szoveg = ''.join(sz for f, sz in lathato._szegmensek if f is not Fajta.HORGONY).rstrip()
+    if not szoveg or szoveg[-1] in '.!?…*_':
+        return lathato
+    szegmensek = list(lathato._szegmensek)
+    for i in range(len(szegmensek) - 1, -1, -1):
+        fajta, sz = szegmensek[i]
+        if fajta is not Fajta.HORGONY and sz.strip():
+            szegmensek[i] = (fajta, sz.rstrip() + '.' + sz[len(sz.rstrip()):])
+            break
+    return Lathato(szegmensek, _ENGEDELY)
+
+
 def _osszevon(szegmensek):
     """Az egymást követő azonos fajtájú szegmensek összevonása (a kiírt szöveg nem változik)."""
     ki = []

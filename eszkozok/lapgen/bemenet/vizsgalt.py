@@ -98,7 +98,7 @@ class VizsgaltSor:
     szövegként; `osszevonas_kulcs`: a sorok
     összevonásának kulcsa (azonos kulcsú, egymást követő versek egy sorba kerülnek)."""
     __slots__ = ('igehely', 'versek', 'dontes', 'csoport', 'jeloles', 'jegyzet', 'indok', 'osszesito',
-                 'szerkesztoi_zaro', 'ok', 'ok_ismetles', 'jegyzet_nyers', 'osszevonas_kulcs')
+                 'szerkesztoi_zaro', 'ok', 'ok_ismetles', 'jegyzet_nyers', 'osszevonas_kulcs', 'lapra')
 
 
 def nyom_lapra(dontes_ref):
@@ -249,9 +249,9 @@ def _indoklas(b, olvasoi, szoveg, igehely):
     A lapra kerülő szöveg az olvasói alak, ha van (B76, D15), különben a szókincs-kapun átmenő indoklás."""
     osszesito, zaro, szoveg = indoklas_bontas(szoveg)
     if not szoveg.strip():
-        return osszesito, zaro, (), ''
+        return osszesito, zaro, (), None
     lathato, b_id, mezo = olvasoi.lapra(szoveg, igehely)
-    return osszesito, zaro, kh._indok(b, lathato, igehely, b_id, mezo), lathato
+    return osszesito, zaro, kh._indok(b, lathato, igehely, b_id, mezo), (lathato, b_id, mezo)
 
 
 def vizsgalt_sorok(b, motivum):
@@ -278,7 +278,8 @@ def vizsgalt_sorok(b, motivum):
         fo = _NAPLO_RX.split(forras.split(_MEZO_ELVALASZTO)[0].strip())[0].strip()
         csoport, jeloles, jegyzet = _jeloles(b, fo, forras, konyvek, igehely_kod)
         indok_fo, sep, farok = sor[idx['indoklas']].partition(_MEZO_ELVALASZTO)
-        osszesito, zaro, indok, lathato = _indoklas(b, olvasoi, indok_fo, igehely_kod)
+        osszesito, zaro, indok, lapra = _indoklas(b, olvasoi, indok_fo, igehely_kod)
+        lathato = lapra[0] if lapra else ''
         if osszesito is not None and osszesito != jeloles.csoport_versszam:
             # az összesítő eleje és a forrás-mező versszáma ugyanaz az adat: eltérésnél a réteg megáll (M-NYERS)
             raise BemenetHiba('B04: %s: az indoklás összesítő eleje (%d vers) és a forrás-mező versszáma (%s) eltér'
@@ -289,8 +290,10 @@ def vizsgalt_sorok(b, motivum):
         v.versek = dontes_be.tartomany_versei(igehely_kod)
         v.dontes, v.csoport, v.jeloles, v.jegyzet, v.indok = dontes, csoport, jeloles, jegyzet, indok
         v.osszesito, v.szerkesztoi_zaro, v.ok = osszesito, zaro, ok
+        v.lapra = (lapra + (igehely_kod,)) if lapra else None
         # az összesítő sornál is (Z13, O53): ott az ok különben a cellában kétszer állt
-        v.ok_ismetles = bool(ok is not None and indok and kh.cimke_ismetles(ok.cimke.ertek, lathato))
+        v.ok_ismetles = bool(ok is not None and indok and (kh.cimke_ismetles(ok.cimke.ertek, lathato)
+                                                           or kh.cimke_tartalom_ismetles(ok.cimke.ertek, lathato)))
         nyom = nyom_lapra(sor[idx['dontes_ref']])
         lj = 'forrás: `%s`' % forras
         if sep:
@@ -301,6 +304,52 @@ def vizsgalt_sorok(b, motivum):
         v.osszevonas_kulcs = (forras, sor[idx['indoklas']], dontes, nyom)
         ki.append(v)
     return tuple(ki)
+
+
+# a mondathatár: írásjel, szóköz, nagybetűs vagy idézőjeles mondatkezdet (a záró mondat leválasztásához)
+_MONDATHATAR_RX = re.compile(r'(?<=[.!?])\s+(?=[„"A-ZÁÉÍÓÖŐÚÜŰ])')
+
+
+def _zaro_mondat(szoveg):
+    """Az indoklás utolsó mondata és az előtte álló rész: (eleje, zaró mondat); egy mondatnál (szöveg, None)."""
+    darabok = _MONDATHATAR_RX.split(szoveg.rstrip())
+    if len(darabok) < 2:
+        return szoveg, None
+    return szoveg.rstrip()[:len(szoveg.rstrip()) - len(darabok[-1])].rstrip(), darabok[-1]
+
+
+def kozos_zaro(b, sorok, min_sor, min_szo):
+    """A táblában sok sor végén álló azonos záró mondat (F241.Z16, O49): ha egy legalább `min_szo` szavas utolsó
+    mondat legalább `min_sor` sor indoklásának végén áll, és minden sor indoklása ezzel zárul (#75), a sorokról leválik, és egyszer, a tábla alatt kerül a lapra.
+    Visszaad: (a közös mondat kézi szövegként vagy None, a sorok: a leválasztottaknál új indoklás-darabokkal). Az
+    indoklás szövege nem változik, csak a lapra kerülő tagolása; a mondat a forrás saját szava."""
+    szamlalo = {}
+    for v in sorok:
+        if v.lapra is None:
+            continue
+        _eleje, zaro = _zaro_mondat(v.lapra[0])
+        if zaro is not None and len(zaro.split()) >= min_szo:
+            szamlalo[zaro] = szamlalo.get(zaro, 0) + 1
+    jeloltek = sorted((n, m) for m, n in szamlalo.items() if n >= min_sor)
+    if not jeloltek:
+        return None, sorok
+    mondat = jeloltek[-1][1]
+    # a mondat csak ott áll a táblák fölött, ahol minden sorra igaz: minden sor indoklása ezzel zárul (az integrátori
+    # átolvasás #75; döntésfájl 2026-12-05, a 8. gazdának; az (a) út, mert az „igaz” tartalmi ítélet, és a motívumlista a
+    # kódban GK-05); különben a sorokon marad, ahol a tábla-jegyzet lépés egyszer, a tábla alatt adja
+    if any(v.lapra is not None and _zaro_mondat(v.lapra[0])[1] != mondat for v in sorok):
+        return None, sorok
+    forras = None
+    for v in sorok:
+        if v.lapra is None:
+            continue
+        lathato, b_id, mezo, igehely = v.lapra
+        eleje, zaro = _zaro_mondat(lathato)
+        if zaro != mondat:
+            continue
+        forras = forras or (b_id, mezo)
+        v.indok = kh._indok(b, eleje, igehely, b_id, mezo)
+    return b.kezi(forras[0], forras[1], mondat), sorok
 
 
 def proveniencia_harmasok(szoveg):

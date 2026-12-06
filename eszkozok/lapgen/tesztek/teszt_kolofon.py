@@ -179,11 +179,12 @@ class Megjeloles(_Alap):
         # D21: a saját mondat a valódi letöltési utat mondja, a leltár dátumával; származást nem állít
         lsj = [s['kotelezo_megjeloles'] for s in _tabla('adat/licencek.tsv') if s['dataset'] == 'LSJ'][0]
         self.assertTrue(lsj.endswith('lexica/ 2026-09-07.'))
-        self.assertIn('Az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.',
+        self.assertIn('az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07.',
                       sablonok['kolofon.megjeloles.lsj']['mondat'])
-        self.assertIn('Perseus Digital Library (`lexica` repó), átdolgozott változat,', self.lap)   # D22
+        # D22; a mondat a F241.Z16 O117 cseréje szerint
+        self.assertIn('Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata,',
+                      self.lap)
         self.assertNotIn('Mounce', self.lap)   # az új generátor a Mounce-szótárt nem olvassa
-        self.assertIn('*LSJ forrás: Liddell-Scott-Jones', self.lap)
 
 
 class Kriterium(_Alap):

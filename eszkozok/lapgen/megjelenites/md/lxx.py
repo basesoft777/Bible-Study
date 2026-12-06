@@ -76,6 +76,9 @@ def _hivatkozas(ny, g):
 def _gorog(ny, g):
     if g.fajta is GorogFajta.SZOVEG:
         hiv = _hivatkozas(ny, g)
+        # a szótári alak csak akkor áll külön, ha eltér a versbeli alaktól (F241.Z16, O88)
+        if g.alak_azonos:
+            return ny.s('s5.gorog.szoveg.azonos', alak=g.alak, hiv=hiv)
         if g.alak_kiejtes is not None:
             return ny.s('s5.gorog.szoveg.potlas', alak=g.alak, potlas=g.alak_kiejtes, lemma=g.lemma, hiv=hiv)
         return ny.s('s5.gorog.szoveg', alak=g.alak, lemma=g.lemma, hiv=hiv)
@@ -117,10 +120,40 @@ def megjelenit(iro, modell, keret, forrasok):
     iro.ures()
     iro.sor(ny.s('s5.magyarazat', szakasz=keret.rend.sorszam(_HATASTORTENET)))
     iro.ures()
-    sz = modell.szamlalo
-    iro.sor(ny.s('s5.osszesites', **{it.value: getattr(sz, it.value) for it in Itelet}))
-    iro.ures()
+    mondatok = osszesites(ny, modell.szamlalo)
+    if mondatok:
+        iro.sor(ny.s('s5.osszesites', mondatok=mondatok))
+        iro.ures()
     K.blokk_zar(iro, keret, AZONOSITO)
+
+
+# az összegsor esetfajtái: a nullás fajta nem kerül a mondatba (F241.Z16, O89); a pár nélküli eset vesszős
+# tagja a keret végére kerül („…eset, továbbá n eset, ahol…”, az integrátori átolvasás #90)
+_OSSZ_ESET = (Itelet.EGYEZO, Itelet.SZOCSALAD, Itelet.ELTERO, Itelet.MINUSZ)
+_OSSZ_KULON = (Itelet.FUGGOBEN, Itelet.SZAMOZAS)
+
+
+def osszesites(ny, sz):
+    """Az 5. szakasz összegsorának mondatai: az esetfajták a nem nullás számokkal (a pár nélküli eset a keret
+    végén), a függőben maradt és a számozás miatt nem párosítható eset külön mondatban (mindkettő: egy mondat),
+    ha van; mondat nem kezdődik számjeggyel (#92/#93)."""
+    elemek = tuple(ny.s(ny.kulcs('s5.osszesites.eset', it.value), n=getattr(sz, it.value))
+                   for it in _OSSZ_ESET if getattr(sz, it.value))
+    par = ny.s('s5.osszesites.eset.nincs_par', n=sz.nincs_par) if sz.nincs_par else None
+    if elemek and par:
+        mondatok = [ny.s('s5.osszesites.esetek.tovabba', elemek=elemek, tovabba=par)]
+    elif elemek:
+        mondatok = [ny.s('s5.osszesites.esetek', elemek=elemek)]
+    elif par:
+        mondatok = [ny.s('s5.osszesites.esetek.csak', elem=par)]
+    else:
+        mondatok = []
+    if sz.fuggoben and sz.szamozas:
+        mondatok.append(ny.s('s5.osszesites.fuggoben_szamozas', f=sz.fuggoben, s=sz.szamozas))
+    else:
+        mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
+                     for it in _OSSZ_KULON if getattr(sz, it.value)]
+    return tuple(mondatok)
 
 
 # --- a 4.6 (LXX-híd) ------------------------------------------------------------------------------------------------
@@ -139,8 +172,7 @@ def rovid_mondat(ny, m, keret):
         return ny.s('s4.p6.rovid.ures', cim=cim, horgony=horgony)
     return ny.s('s4.p6.rovid', szamnev=szamnev(ny, len(m.par_nevek)),
                 nevek=tuple(szo_nevelovel(ny, szo) for szo in m.par_nevek),
-                jelzo=jelzo(ny, m.fok), a=sz.egyezo + sz.szocsalad, b=par_n, cim=cim,
-                horgony=horgony)
+                jelzo=jelzo(ny, m.fok), cim=cim, horgony=horgony)   # az arány az 5. szakaszé (F241.Z16, O71)
 
 
 def _szo_mondat(ny, mondat, szo_nagy):

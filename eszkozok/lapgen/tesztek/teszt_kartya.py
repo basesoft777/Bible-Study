@@ -47,6 +47,53 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
                          [Igehely('5Móz 8:7'), Igehely('4Móz 20:11')])
 
+    def test_heber_szamozasu_idezet_a_karoli_versre_mutat(self):
+        """O66 (F241.Z16): a BDB a héber számozással idéz (Jób 41:24 = Károli 41:32); a kiemelés a héber alakot keresi,
+        a jelölés adata a Károli-vers. Az azonos számú Károli-vers (41:24 = MT 41:16) nem kiemelt."""
+        j = _jelolt('tenger Jób 41:24; 38:16')
+        talalt, hiany = K.kiemel(j, [('Jób 41:24', 'a', 'Jób 41:32')], {'Jób 41:16': 'Jób 41:24', 'Jób 38:16': 'Jób 38:16'},
+                                 _igehely)
+        self.assertEqual((talalt, hiany), (['a'], []))
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None],
+                         [Igehely('Jób 41:32'), Igehely('Jób 38:16')])
+
+    def test_a_thayer_a_karoli_szamozassal_idez(self):
+        """O66 (F241.Z16): a Thayer (görög szótár) a Károli/angol számozással idéz („Jóel 2:32-ből”), a BDB a héberrel
+        (Jóel 3:5): a Kornyezet a szótár szerint adja a keresőt."""
+        from lapgen.bemenet import kartya_lap as KL
+        k = KL.Kornyezet.__new__(KL.Kornyezet)
+        k.motivum_versek, k.motivum_versek_karoli = {'Jóel 3:5': 'Jóel 2:32'}, {'Jóel 2:32': 'Jóel 2:32'}
+        j = _jelolt('ApCsel 2:21 (Jóel 2:32-ből)')
+        K.kiemel(j, [], k.versek(KL.SZOTAR_THAYER), _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None], [Igehely('Jóel 2:32')])
+        j = _jelolt('Jóel 3:5; 2:32')
+        K.kiemel(j, [], k.versek(KL.SZOTAR_BDB), _igehely)
+        self.assertEqual([x.adat for x in j.jelolesek() if x.adat is not None], [Igehely('Jóel 2:32')])
+
+    def test_utkozesnel_a_megfeleltetett_vers_a_cimke(self):
+        """Code-review 5. (F241.Z16): két motívumvers ugyanarra a kereső alakra esik (a Károli 2:32 a tábla szerint
+        héber 3:5, a Károli 3:5-nek nincs megfelelése): a címke a táblával megfeleltetett vers, a sorrendtől függetlenül."""
+        from lapgen.bemenet import kartya_lap as KL
+
+        class _Konyvek:
+            def ismert(self, konyv):
+                return True
+
+            def igehely(self, kod):
+                return kod
+
+        class _Mt:
+            kod = 'Jóel 3:5'
+
+        class _Versmegf:
+            def mt_vers(self, hely):
+                return (_Mt(), 'tabla') if hely == 'Jóel 2:32' else (None, 'nincs')
+
+        k = KL.Kornyezet.__new__(KL.Kornyezet)
+        k.konyvek = _Konyvek()
+        for sorrend in (['Jóel 3:5', 'Jóel 2:32'], ['Jóel 2:32', 'Jóel 3:5']):
+            self.assertEqual(k._szotari_alak(sorrend, _Versmegf()), {'Jóel 3:5': 'Jóel 2:32'})
+
     def test_a_jeloles_belsejebe_nem_lehet_beszurni(self):
         j = _jelolt('ab')
         j.beszur(1, Jeloles(JelFajta.KAROLI, None, 'XYZ'))
@@ -369,6 +416,7 @@ class HorgonnyalIllesztett(unittest.TestCase):
     def _k(self):
         k = type('K', (), {})()
         k.g, k.motivum_versek, k.igehely = self._G(), set(), Igehely
+        k.versek = lambda _szotar: k.motivum_versek
         return k
 
     def test_a_kibontott_horgonnyal_szakasz_jeloles_nelkul_all(self):

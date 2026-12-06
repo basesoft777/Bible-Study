@@ -57,7 +57,7 @@ class ALapon(unittest.TestCase):
         talalt = motivum_id.talalatok(lap, 'ISTENTISZT-001')
         self.assertEqual(talalt, [])
         szoveg = '\n'.join(s.szoveg for s in lap)
-        self.assertIn('másik motívummal (Hádész/Seol: 2 kapcsolat', szoveg)
+        self.assertIn('másik motívumhoz (Hádész/Seol: 2 kapcsolat', szoveg)
 
 
 if __name__ == '__main__':
