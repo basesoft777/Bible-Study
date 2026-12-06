@@ -200,11 +200,13 @@ class Ismetles(unittest.TestCase):
         # helyes: ugyanaz az (idézet) mondat kétszer, a mondatban egyetlen SABLON karakterrel (a felsorolásjel)
         m = 'A motívum minden előfordulása ugyanazt a szerepet tölti be itt.'
         self.assertNotIn('ISMETLES', _fajtak(_sor('## Első'), _sor('- ' + m, idezet=m), _sor('- ' + m, idezet=m)))
-        # rossz: a sablonszöveg (6+ szó) ismétlődik, az idézet különbözik
+        # helyes: azonos sablonrész (6+ szó), különböző idézet: nem ugyanaz a mondat
         sablon = 'A jelentések rendje a szótár szerint áll: '
-        t = _fajtak(_sor('## Első'), _sor(sablon + 'egy szó', idezet='egy szó'),
-                    _sor(sablon + 'másik szó', idezet='másik szó'))
-        self.assertEqual(t, ['ISMETLES'])
+        self.assertEqual(_fajtak(_sor('## Első'), _sor(sablon + 'egy szó', idezet='egy szó'),
+                                 _sor(sablon + 'másik szó', idezet='másik szó')), [])
+        # rossz: két teljesen azonos mondat, 6+ nem idézet szóval (az idézet is azonos)
+        self.assertEqual(_fajtak(_sor('## Első'), _sor(sablon + 'egy szó', idezet='egy szó'),
+                                 _sor(sablon + 'egy szó', idezet='egy szó')), ['ISMETLES'])
         # rossz: ugyanaz a mondat sablonszövegként kétszer (nincs idézet)
         self.assertEqual(_fajtak(_sor('## Első'), _sor(sablon + 'a vég.'), _sor(sablon + 'a vég.')), ['ISMETLES'])
 

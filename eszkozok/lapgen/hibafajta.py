@@ -342,9 +342,9 @@ _FELKOVER_CIM_RX = re.compile(r'^\s*\*\*[^*]+\*\*\s*:?\s*$')     # a csak félk�
 
 def _mondat_ismetlesek(sorok):
     """[(sor, oszlop, reszlet)]: az ugyanabban a szakaszban (két `## ` között) legalább kétszer álló, legalább 6 szavas
-    mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal. A mondat szavait csak a nem
-    idézet fajtájú karakterekből vesszük (a szótári idézet nem mérődik): a mondat csak akkor számít, ha az idézet
-    kimaszkolása után is legalább 6 szavas, és ugyanaz a maszkolt szósorozat ismétlődik."""
+    mondat (nem táblás sor, legalább egy SABLON karakterrel); egyszer, a sorszámokkal. A kulcs a TELJES mondat
+    szósorozata (idézettel együtt: ugyanaz a mondat kétszer); a feltétel: az idézet kimaszkolása után is legalább 6
+    szó marad (a szótári idézet nem mérődik), és van SABLON karakter. A csak idézetben különböző mondatok nem azonosak."""
     ki, szakasz = [], {}
 
     def lezar():
@@ -363,8 +363,9 @@ def _mondat_ismetlesek(sorok):
         if cs.szerep is not None or szoveg.lstrip().startswith('#') or _FELKOVER_CIM_RX.match(szoveg):
             continue
         for k, v in _mondatok(cs):
-            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.idezet_nelkul[k:v]))
-            if len(szavak) >= 6 and cs.sablon[k:v].strip():
+            szavak = tuple(w.lower() for w in _SZO_RX.findall(cs.tiszta[k:v]))
+            maszkolt = _SZO_RX.findall(cs.idezet_nelkul[k:v])
+            if len(maszkolt) >= 6 and cs.sablon[k:v].strip():
                 szakasz.setdefault(szavak, []).append((cs.n, k, ' '.join(cs.tiszta[k:v].split())))
     lezar()
     return ki
