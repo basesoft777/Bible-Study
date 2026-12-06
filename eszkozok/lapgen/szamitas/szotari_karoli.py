@@ -138,9 +138,55 @@ class _Szamolo:
         self.karoli = bemenet.b07_karoli(self.b)
         self._parok = None
         self._nyelvtani = None
+        self._kotott = None
 
     def szavak(self, sor):
         return karoli_be.szavak(sor.karoli_szo.ertek) if sor.karoli_szo is not None else []
+
+    def adat_kod(self, kod):
+        """A Károli- és párosítás-fájlok saját kulcsa: a lap alakú kód (`JSir 2:8`) adat-alakja (`Sir 2:8`)."""
+        return bemenet.b63_konyvek(self.b).adat_kod(kod)
+
+    def par_strongok(self, sor, szo):
+        """A sor Károli-szavának a sor versein párosított Strong-kódjai (a B54 minden párja, GK-19)."""
+        ki = set()
+        kis = szo.casefold()
+        for vers in self.karoli.versek(sor.igehely):
+            for magyar, strong in self.parok(self.adat_kod(vers.kod)):
+                if magyar.casefold() == kis:
+                    ki.add(strong)
+        return ki
+
+    def _kotott_lemmak(self, sorok):
+        """{szótári alak: a sor kombinációjának azon Strong-kódjai, amelyekhez a szót a B54 köti} a motívum
+        minden sorára (a `motivum_szavai` „másik sorban kötött” ágához)."""
+        if self._kotott is None or self._kotott[0] is not sorok:
+            kotott = {}
+            for s in sorok:
+                kombo = _komb(s)
+                for szo in self.szavak(s):
+                    kozos = self.par_strongok(s, szo) & kombo
+                    if kozos:
+                        kotott.setdefault(self.alakok.lemma(szo), set()).update(kozos)
+            self._kotott = (sorok, kotott)
+        return self._kotott[1]
+
+    def motivum_szavai(self, sor, sorok=None):
+        """A sor Károli-szavai közül azok, amelyek a motívum szavához tartoznak (F270, HF26): a szó marad, ha a
+        sor versében a B54 a sor kombinációjának valamelyik Strong-számához köti; akkor is marad, ha csak nyelvtani
+        párja van vagy nincs párja, és a szótári alakja a motívum egy másik sorában a kombinációhoz kötött. Ha a
+        B54 egy nem nyelvtani, a kombináción kívüli Strong-számhoz köti („úr” ← JHVH), a szó kiesik."""
+        sorok = self.f.sorok if sorok is None else sorok
+        kombo = _komb(sor)
+        kotott = self._kotott_lemmak(sorok)
+        ki = []
+        for szo in self.szavak(sor):
+            par = self.par_strongok(sor, szo)
+            if par & kombo:
+                ki.append(szo)
+            elif not any(not self.nyelvtani(st) for st in par) and kotott.get(self.alakok.lemma(szo), set()) & kombo:
+                ki.append(szo)
+        return ki
 
     def egyezik(self, szo, kulcs):
         return self.alakok.egyezik(szo, kulcs, konfig.KAROLI_ELOTAG_MARADEK)
@@ -159,12 +205,14 @@ class _Szamolo:
             self._nyelvtani = karoli_be.b69_nyelvtani(self.b)
         return strong_kod in self._nyelvtani
 
-    def megfelelok(self, sorok):
+    def megfelelok(self, sorok, szuro=False):
         """[(szótári alak, [szóalak], [igehely])] igehelyenként egyszer, gyakoriság, majd alak szerint. A ritkább
-        szótári alak beolvad a gyakoribb, legalább 3 betűs alakba, ha minden szóalakja azzal egyezik."""
+        szótári alak beolvad a gyakoribb, legalább 3 betűs alakba, ha minden szóalakja azzal egyezik. A `szuro`
+        a sor szavai közül csak a motívum szavait (`motivum_szavai`) veszi (4.13); nélküle a sor minden szavát
+        (a 4.14 kulcsszavai)."""
         hely, alak = {}, {}
         for s in sorok:
-            for szo in self.szavak(s):
+            for szo in (self.motivum_szavai(s) if szuro else self.szavak(s)):
                 lemma = self.alakok.lemma(szo)
                 if lemma in karoli_be.NEM_KULCSSZO:
                     continue
@@ -288,8 +336,8 @@ def _kombo_szavak(f, k):
 
 def _megfelelok(sz, sorok, motivum):
     f = sz.f
-    tetelek = sz.megfelelok(sorok)
-    hely_szam = sum(1 for s in sorok if s.karoli_szo is not None and s.karoli_szo.ertek)
+    tetelek = sz.megfelelok(sorok, szuro=True)
+    hely_szam = sum(1 for s in sorok if s.karoli_szo is not None and sz.motivum_szavai(s))
     if not tetelek or not hely_szam:
         return None
     csaladok = sz.szocsalad(tetelek)
@@ -297,7 +345,7 @@ def _megfelelok(sz, sorok, motivum):
     for k in _kombinaciok(sorok):
         csoport = [s for s in sorok if _komb(s) == k and sz.szavak(s)]
         if csoport:
-            szavankent.append((k, len(csoport), sz.szocsalad(sz.megfelelok(csoport))))
+            szavankent.append((k, len(csoport), sz.szocsalad(sz.megfelelok(csoport, szuro=True))))
     szavankent.sort(key=lambda x: (-x[1], sorted(x[0])))
     merheto = [x for x in szavankent if x[1] >= konfig.KAROLI_MIN_HELY]
     return Megfelelok(
