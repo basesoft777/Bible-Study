@@ -77,8 +77,20 @@ class Szabalyok(unittest.TestCase):
                                                 'alapján történt.', 'nev:lathato, strong:strong', '4'))
 
     def test_sajat_utotag_nem_szukit(self):
-        self.assertEqual(K._kizart_osztalyok('t.x.ures', {'t.x', 't.x.ures'}), set())
-        self.assertEqual(K._kizart_osztalyok('t.x', {'t.x', 't.x.ures', 't.x.egy'}), {'0', '1'})
+        self.assertEqual(K._kizart_osztalyok('t.x.ures', {'t.x', 't.x.ures'}), {})
+        self.assertEqual(K._kizart_osztalyok('t.x', {'t.x', 't.x.ures', 't.x.egy'}), {'0': {'*'}, '1': {'*'}})
+
+    def test_szukites_parameterenkent(self):
+        """A gazda 1. pontja (#1081): csak a változatból kieső számos paraméter próbája marad el."""
+        kulcsok = {'t.x': frozenset({'n', 'l'}), 't.x.ures': frozenset({'n'}), 't.x.egy': frozenset({'n', 'l'})}
+        self.assertEqual(K._kizart_osztalyok('t.x', kulcsok), {'0': {'l'}})   # az .egy mindent megtart: nincs szűkítés
+        kulcsok['t.x.egy.reszlet'] = frozenset({'l'})                        # mélyebb sor: a változathoz tartozik
+        self.assertEqual(K._kizart_osztalyok('t.x', kulcsok), {'0': {'l'}})
+
+    def test_szukites_parameterenkent_a_meresben(self):
+        sor = ('t.k', '{n} vers, mind egyenként. Lásd még {l|, }.', 'n:szam, l:lista(lathato)', '13')
+        self.assertBukik('SZAM_VALTOZAT', sor, ('t.k.egy', '{n} vers, mind egyenként.', 'n:szam', '13'))
+        self.assertAtmegy('SZAM_VALTOZAT', sor, ('t.k.egy', 'Egy vers. Lásd még {l|, }.', 'l:lista(lathato)', '13'))
 
     def test_hivatkozas(self):
         self.assertBukik('HIVATKOZAS', ('t.hv', 'A „PaRDeS-szint” oszlop mutatja.', '-', '7'), FEJ)
@@ -148,6 +160,33 @@ class IsmertLista(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as ki:
             self.assertEqual(K.main(['--kapu', '--ismert', self.ut]), 1)
         self.assertIn('elavult ismert sor', ki.getvalue())
+
+    def test_bovules(self):
+        alap = {('a.b', 'SZAM_EGYEZTETES'): 'zaj: x'}
+        ismert = dict(alap)
+        ismert[('c.d', 'KOD_NYERS')] = 'valódi: y'
+        ismert[('e.f', 'HIVATKOZAS')] = 'zaj: z; jóváhagyta: DT-F12'
+        self.assertEqual(K.bovules(ismert, alap), [('c.d', 'KOD_NYERS')])
+        self.assertEqual(K.bovules(alap, ismert), [])                  # fogyás: rendben
+
+    def test_kapu_alaphoz_kepest_bovulesre_bukik(self):
+        """A gazda 4. pontja (#1081): az alapon nem álló, jóváhagyás nélküli sor HIBA; a jóváhagyott átmegy."""
+        with open(K.ISMERT, encoding='utf-8') as f:
+            sorok = f.read().rstrip('\n').split('\n')
+        torolt = next(s for s in sorok if s and not s.startswith('#') and not s.startswith('kulcs\t'))
+        self.ir('\n'.join(s for s in sorok if s != torolt) + '\n')          # az alap: egy sorral kevesebb
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            self.assertEqual(K.main(['--kapu', '--alap-fajl', self.ut]), 1)
+        self.assertIn('bővült (csak fogyhat): %s %s' % tuple(torolt.split('\t')[:2]), ki.getvalue())
+        jovahagyott = os.path.join(self.mappa.name, 'jovahagyott.tsv')
+        with open(jovahagyott, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\n'.join(s + '; jóváhagyta: DT-F1' if s == torolt else s for s in sorok) + '\n')
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            self.assertEqual(K.main(['--kapu', '--ismert', jovahagyott, '--alap-fajl', self.ut]), 0, ki.getvalue()[-500:])
+
+    def test_alap_nem_letezo_ref_hiba(self):
+        with self.assertRaises(K.IsmertHiba):
+            K.alap_be('nincs-ilyen-ref-f275')
 
     def test_kapu_uj_talalatra_bukik(self):
         with open(K.ISMERT, encoding='utf-8') as f:

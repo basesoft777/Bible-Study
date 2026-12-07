@@ -18,7 +18,9 @@ Szabályok (a hibafajta-csoport a `naplok/S2S4_FELMERES_2026-12-07.md` 2. pontj�
 
   SZAM_EGYEZTETES   (G1) a `lapgen.hibafajta` kapuja a kitöltött sablonsoron (szám 0, 1, 2, 5, 1000; lista üres, egy-,
                     háromelemű). Az a próba, amelyhez a sornak testvér-változata van (`<szülő>.egy`, `.nulla`, `.ures`),
-                    nem fut: azt az esetet a testvérsor viszi (szűkítés, l. `_kizart_osztalyok`).
+                    nem fut: azt az esetet a testvérsor viszi. A szűkítés paraméterenként hat: csak az a számos
+                    paraméter marad 0/1 próba nélkül, amely a változatból kiesik (l. `_kizart_osztalyok`). Egyszerre
+                    egy paraméter változik, a többi az alapértékén: az ellentmondó kombináció („1 verséből 2”) zaj.
   NEVELO_SZAM       (G2) a `lapgen.hibafajta` kapuja: rossz névelő szám vagy könyvrövidítés előtt, a kitöltött soron.
   SZAM_VALTOZAT     (G1) a sor szám- vagy listaparamétert kap, a szövegében számhoz kötött szó áll (`ezek`, `közülük`,
                     `mind`, `többi`, …, vagy a lista mellett többes számú főnév), és nincs egy-/nullaelemes testvér-
@@ -34,18 +36,27 @@ Szabályok (a hibafajta-csoport a `naplok/S2S4_FELMERES_2026-12-07.md` 2. pontj�
                     a fejet állandóból írja, a mondat mást mond.
 
 Ismert bukások: `adat/sablon_osztalykapu_ismert.tsv` (SEMA 2.86); a lista csak fogyhat: új találat HIBA, a listán álló,
-de már nem bukó sor is HIBA (a sort törölni kell). A fájlnév szándékosan nem `adat/lapgen_`-kezdetű (a `push_elott.py`
+de már nem bukó sor is HIBA (a sort törölni kell). A kézi bővítést a `--alap <ref>` fogja meg (a CI-ben a cél ághoz
+mérve): a ref listáján nem álló sor HIBA, kivéve, ha az `ok` mezője a szerkesztő jóváhagyását viszi
+(`jóváhagyta: DT<nnnn>`, ágon `DT-F<nn>`). A fájlnév szándékosan nem `adat/lapgen_`-kezdetű (a `push_elott.py`
 `LAP_KOD` mintája különben a lapgen-tesztsort kérné).
 
 Mit nem lát: a valós adatból kitöltött lapot (a tartalmi hibát, a táblán kívüli értékkészletet, pl. „magas/közepes”
 a „biztos” oszlop mellett), a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11); a paraméter nélküli, rögzített
 sor számegyeztetését (pl. `s8.kov.szomszedos`: a sor nem tudja, hány elemre áll); a táblasorként (`|`-kezdetű) kiírt
-sor számegyeztetését (a `hibafajta` a táblát nem méri).
+sor számegyeztetését (a `hibafajta` a táblát nem méri); a `lathato` mezőbe beágyazott (másik sablonsorból kitöltött)
+számos szöveget (a mező próbája rögzített szó; HF60, HF85, HF91).
+
+Hol szigorúbb a lapnál: a cellába kerülő, de nem `|`-vel kezdődő sablont (pl. `s9.egy.*`) szabad mondatként méri, a
+lapon viszont a hibafajta a táblasort nem méri (`cs.szerep`). Hol durva: a `hibafajta._szam_nyommal` a mondat bármely
+kvantora miatt minden 0/1 osztályú számot jelez, a nem darabszámot (versszám, százaléklista hossza) is; ezek az
+ismert-listán „zaj (a hibafajta mintája durva)” ítéletet kapnak, a javításuk a `hibafajta.py` gazdájáé.
 """
 import argparse
 import datetime
 import os
 import re
+import subprocess
 import sys
 import time
 
@@ -197,31 +208,53 @@ NULLA_UTOTAG = ('nulla', 'ures', 'nincs')
 
 
 def _utotagok(kulcs, kulcsok):
-    """(változat-utótagok, saját utótag): a sor gyerek-változatai (`<kulcs>.<x>`), és ha a sor maga a `.tobb` változat,
-    a testvérei (`<szülő>.<x>`). A testvér más sorhoz is tartozhat (pl. `s9.usz.bevezeto.egy` a szülő egyes
-    változata, nem a `s9.usz.bevezeto.tematikus`-é), ezért csak a `.tobb` sornál számít."""
+    """{változat-utótag: {a változat sorkulcsai}}: a sor gyerek-változatai (`<kulcs>.<x>`, a mélyebb sorok is), és ha
+    a sor maga a `.tobb` változat, a testvérei (`<szülő>.<x>`). A testvér más sorhoz is tartozhat (pl.
+    `s9.usz.bevezeto.egy` a szülő egyes változata, nem a `s9.usz.bevezeto.tematikus`-é), ezért csak a `.tobb` sornál
+    számít."""
     szulo, _, sajat = kulcs.rpartition('.')
-    ki = set()
+    ki = {}
     for k in kulcsok:
         if k != kulcs and k.startswith(kulcs + '.'):
-            ki.add(k[len(kulcs) + 1:].split('.')[0])
+            ki.setdefault(k[len(kulcs) + 1:].split('.')[0], set()).add(k)
         elif sajat == 'tobb' and szulo and k != kulcs and k.startswith(szulo + '.') and k.count('.') == kulcs.count('.'):
-            ki.add(k.rpartition('.')[2])
-    return ki, sajat
-
-
-def _kizart_osztalyok(kulcs, kulcsok):
-    """A számos próbák közül azok az osztályok, amelyeket a sor változata visz (nem ez a sor): `<kulcs>.egy` /
-    `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'. Szűkítés (F275,
-    technikai): a generátor ilyenkor a változatot választja, a próba azon fut. A sor saját utótagja nem szűkít (az utótag
-    gyakran másra vonatkozik, pl. `s4.p6.tars.ures`, amely szabad `n`-nel fut; a független ellenőr 1. köre)."""
-    valtozatok, _sajat = _utotagok(kulcs, kulcsok)
-    ki = set()
-    if valtozatok & set(EGY_UTOTAG):
-        ki.add('1')
-    if valtozatok & set(NULLA_UTOTAG):
-        ki.add('0')
+            ki.setdefault(k.rpartition('.')[2], set()).add(k)
     return ki
+
+
+def szamos_parameterek(sor):
+    """A sor szám-, tizedes- és listaparamétereinek neve."""
+    return frozenset(n for n, (t, _a) in sor.parameterek.items() if t in _SZAMOS)
+
+
+def _kizart_osztalyok(kulcs, kulcsok, sajat_szamos=None):
+    """{osztály: {paraméternév}}: a számos próbák közül azok, amelyeket a sor változata visz (nem ez a sor).
+    `<kulcs>.egy` / `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'.
+    Paraméterenként (a gazda 1. pontja, #1081): csak az a számos paraméter, amely a sorban megvan, a változatban
+    (és annak mélyebb soraiban) nincs (pl. `d14.bontas` → `.egy`: a `reszek`, nem az `n`); ha a változat minden számos
+    paramétert megtart, nem tudni, melyiket rögzíti, és nincs szűkítés. A `kulcsok` {kulcs: számos paraméterek}; halmaz
+    esetén (a változatok paraméterei ismeretlenek) a sor minden számos paramétere kizárt. Szűkítés (F275, technikai): a
+    generátor ilyenkor a változatot választja, a próba azon fut. A sor saját utótagja nem szűkít (az utótag gyakran
+    másra vonatkozik, pl. `s4.p6.tars.ures`, amely szabad `n`-nel fut; a független ellenőr 1. köre)."""
+    sajat = frozenset(sajat_szamos if sajat_szamos is not None else
+                      (kulcsok.get(kulcs, ()) if isinstance(kulcsok, dict) else ()))
+    ki = {}
+    for utotag, valtozatok in _utotagok(kulcs, kulcsok).items():
+        osztaly = '1' if utotag in EGY_UTOTAG else '0' if utotag in NULLA_UTOTAG else None
+        if osztaly is None:
+            continue
+        if isinstance(kulcsok, dict):
+            megmarad = set().union(*(kulcsok[v] for v in valtozatok))
+            kiesik = sajat - megmarad
+        else:
+            kiesik = sajat or {'*'}
+        if kiesik:
+            ki.setdefault(osztaly, set()).update(kiesik)
+    return ki
+
+
+def _kizart(kizart, osztaly, nev):
+    return nev in kizart.get(osztaly, ()) or '*' in kizart.get(osztaly, ())
 
 
 # --- kitöltés és a két hibafajta-kapu ---------------------------------------------------------------------------------
@@ -232,14 +265,14 @@ def _keszsor(lathato):
 
 def kitoltesek(sor, kizart=()):
     """[(próba-leírás, osztály, KeszSor)]: az alapkitöltés, és paraméterenként a többi próbaérték (a többi paraméter
-    alapértékén). A `kizart` osztályú számos próba nem fut."""
+    alapértékén). A `kizart` ({osztály: {paraméternév}}) próbája nem fut."""
     probak = {nev: _probak(t, a) for nev, (t, a) in sor.parameterek.items()}
     alap = {nev: p[0][2] for nev, p in probak.items()}
     ki = []
     ki.append(('alap', '', _keszsor(sablon(sor, **alap))))
     for nev, lista in probak.items():
         for cimke, osztaly, ertek in lista[1:]:
-            if osztaly and osztaly in kizart:
+            if osztaly and _kizart(kizart or {}, osztaly, nev):
                 continue
             param = dict(alap)
             param[nev] = ertek
@@ -260,7 +293,7 @@ def kapu_talalatok(sor, kulcsok, konyvek, sablon_mondatok):
     számhoz kötött szó áll (`_SZAMHOZ_KOTOTT_RX`): a puszta „0” a sorban (a hibafajta „nulla:” találata) a generátor
     szűrésén múlik, a sorból nem ítélhető meg."""
     ki = {}
-    kizart = _kizart_osztalyok(sor.kulcs, kulcsok)
+    kizart = _kizart_osztalyok(sor.kulcs, kulcsok, szamos_parameterek(sor))
     for proba, osztaly, ks in kitoltesek(sor, kizart):
         if not ks.szoveg:
             continue
@@ -338,16 +371,14 @@ def _mondatok(mondat):
 def szam_valtozat(sor, kulcsok):
     """[részlet]: számhoz kötött szó a szám- vagy listamező közelében, ha az egy-/nullaelemes esetet nem viszi
     változat; egyes számú mutató, utána lista, ha a többelemű esetet nem viszi változat."""
-    kizart = _kizart_osztalyok(sor.kulcs, kulcsok)
+    kizart = _kizart_osztalyok(sor.kulcs, kulcsok, szamos_parameterek(sor))
     m = sor.mondat
     ki = []
     for a, b in _mondatok(m):
         resz = m[a:b]
         helyek = [(h, sor.parameterek.get(h.group(1), ('', ''))[0]) for h in _HELYORZO_RX.finditer(resz)]
-        szamos = _szamlalok(sor, resz)
-        if not szamos:
-            continue
-        if '1' not in kizart:
+        szamos = [h for h in _szamlalok(sor, resz) if not _kizart(kizart, '1', h.group(1))]
+        if szamos:
             maszkolt = _HELYORZO_RX.sub(lambda x: ' ' * len(x.group(0)), resz)
             for t in _TOBBES_SZO_RX.finditer(maszkolt):
                 tav = min(min(abs(t.start() - h.end()), abs(h.start() - t.end())) for h in szamos)
@@ -355,14 +386,14 @@ def szam_valtozat(sor, kulcsok):
                     ki.append('egy elemre is „%s”: %s' % (t.group(0), _kornyezet(resz, t.start(), 80)))
                     break
             for h, t in helyek:
-                if t != 'lista':
+                if t != 'lista' or _kizart(kizart, '1', h.group(1)):
                     continue
                 elo = _LISTA_ELOTT_RX.search(resz[:h.start()])
                 utan = _LISTA_UTAN_RX.match(resz[h.end():])
                 for f in (elo, utan):
                     if f and f.group(1).lower() not in _NEM_TOBBES and len(f.group(1)) > 3:
                         ki.append('egyelemű listára is „%s”: %s' % (f.group(1), _kornyezet(resz, h.start(), 80)))
-        if 'tobb' not in kizart:
+        if _szamlalok(sor, resz):
             for h, t in helyek:
                 if t == 'lista' and _EGYES_MUTATO_RX.search(_HELYORZO_RX.sub('X', resz[:h.start()])):
                     ki.append('egyes számú mutató, utána lista: %s' % _kornyezet(resz, 0, 90))
@@ -520,7 +551,12 @@ def meres(tabla=None, konyvek=None):
     nem tölthető vagy ki nem tölthető sorok [(kulcs, üzenet)]."""
     tabla = tabla if tabla is not None else tabla_be()
     konyvek = konyvek if konyvek is not None else konyvek_be()
-    kulcsok = {t[0] for t in tabla}
+    kulcsok = {}   # {kulcs: számos paraméterek}, a paraméterenkénti szűkítéshez
+    for kulcs, mondat, parameterek, szakasz in tabla:
+        try:
+            kulcsok[kulcs] = szamos_parameterek(SablonSor(kulcs, mondat, parameterek, szakasz=szakasz))
+        except (SablonHiba, SzovegHiba):
+            kulcsok[kulcs] = frozenset()
     sablon_mondatok = {t[0]: t[1] for t in tabla}
     fejek = fejlec_allandok(tabla)
     nevtabla = nevtabla_be()  # TablaHiba: a main kezeli
@@ -562,7 +598,12 @@ def ismert_be(ut=ISMERT):
     if not os.path.exists(ut):
         return {}
     with open(ut, encoding='utf-8') as f:
-        sorok = [s.rstrip('\r') for s in f.read().split('\n')]
+        return ismert_szovegbol(f.read(), ut)
+
+
+def ismert_szovegbol(szoveg, ut):
+    """Az `ismert_be` elemzése a fájl szövegén (az `ut` csak az üzenethez)."""
+    sorok = [s.rstrip('\r') for s in szoveg.split('\n')]
     sorok = [s for s in sorok if s.strip() and not s.startswith('#')]
     if not sorok or tuple(sorok[0].split('\t')) != ISMERT_FEJ:
         raise IsmertHiba('%s: a fejléc nem %s' % (ut, '\t'.join(ISMERT_FEJ)))
@@ -588,6 +629,29 @@ def osszevet(talalatok, ismert):
     uj = [t for t in talalatok if (t[0], t[1]) not in ismert]
     elavult = sorted(k for k in ismert if k not in van)
     return uj, elavult
+
+
+# a szerkesztő jóváhagyta bővítés jele az `ok` mezőben (a döntés száma, ágon a helyőrzője)
+JOVAHAGYAS_RX = re.compile(r'jóváhagyta: (?:DT\d+|DT-F[0-9A-Za-z]+)')
+
+
+def alap_be(ref, ut=ISMERT):
+    """Az ismert-lista a `ref` git-állapotban: {(kulcs, szabály): ok}, vagy None, ha ott még nincs lista. A nem
+    létező `ref` IsmertHiba (a CI ne menjen át csendben, ha az alap letöltése elmaradt)."""
+    if subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref + '^{commit}'], cwd=ROOT,
+                      capture_output=True).returncode != 0:
+        raise IsmertHiba('az alap (%s) nem érhető el a git-ben' % ref)
+    rel = os.path.relpath(ut, ROOT).replace(os.sep, '/')
+    p = subprocess.run(['git', 'show', '%s:%s' % (ref, rel)], cwd=ROOT, capture_output=True)
+    if p.returncode != 0:
+        return None
+    return ismert_szovegbol(p.stdout.decode('utf-8'), '%s:%s' % (ref, rel))
+
+
+def bovules(ismert, alap):
+    """[(kulcs, szabály)]: az ismert-lista sorai, amelyek az alapon nem álltak, és az `ok` mezőjük nem viszi a
+    szerkesztői jóváhagyás jelét (`JOVAHAGYAS_RX`). A „csak fogyhat” szabály CI-kapuja (a gazda 4. pontja, #1081)."""
+    return sorted(k for k, ok in ismert.items() if k not in alap and not JOVAHAGYAS_RX.search(ok))
 
 
 def ismert_ir(talalatok, ut=ISMERT, proveniencia=''):
@@ -627,6 +691,9 @@ def main(argv=None):
     ap.add_argument('--ismert-ir', action='store_true', help='az ismert-lista írása (csak fogyhat)')
     ap.add_argument('--tabla', default=SABLONTABLA, help=argparse.SUPPRESS)
     ap.add_argument('--ismert', default=ISMERT, help=argparse.SUPPRESS)
+    ap.add_argument('--alap', help='git-ref (a CI-ben a cél ág): az ismert-lista ehhez képest nem bővülhet, csak a '
+                                   'jóváhagyott sorral (`jóváhagyta: DT<nnnn>` az ok mezőben)')
+    ap.add_argument('--alap-fajl', help=argparse.SUPPRESS)   # a tesztnek: az alap lista fájlból
     a = ap.parse_args(argv)
 
     kezdet = time.monotonic()
@@ -656,15 +723,33 @@ def main(argv=None):
             print('ismert-lista írva: %s (%d sor)' % (os.path.relpath(a.ismert, ROOT), n))
             return 0
         ismert = ismert_be(a.ismert)
+        if a.alap_fajl:
+            alap, alap_nev = ismert_be(a.alap_fajl), a.alap_fajl
+        elif a.alap:
+            alap, alap_nev = alap_be(a.alap, a.ismert), a.alap
+        else:
+            alap = alap_nev = None
     except IsmertHiba as e:
         print('HIBA %s' % e)
         return 1
+    bovult = []
+    if alap_nev and alap is None:
+        print('az alapon (%s) nincs ismert-lista: nincs mihez mérni a bővülést' % alap_nev)
+    elif alap_nev:
+        bovult = bovules(ismert, alap)
+        print('az alaphoz (%s) képest: %d ismert sor, jóváhagyás nélküli új sor: %d' % (alap_nev, len(alap), len(bovult)))
+        for kulcs, szabaly in bovult:
+            print('HIBA az ismert-lista bővült (csak fogyhat): %s %s' % (kulcs, szabaly))
     uj, elavult = osszevet(talalatok, ismert)
     print('ismert: %d, új: %d, elavult ismert sor: %d' % (len(ismert), len(uj), len(elavult)))
     for kulcs, szabaly, proba, reszlet in uj:
         print('HIBA új találat: %s %s [%s] %s' % (kulcs, szabaly, proba, reszlet))
     for kulcs, szabaly in elavult:
         print('HIBA elavult ismert sor (a hiba eltűnt, töröld a listáról): %s %s' % (kulcs, szabaly))
+    if bovult:
+        print('A sablontábla osztálykapuja BUKOTT: az ismert-lista csak fogyhat. Új sor csak szerkesztői jóváhagyással '
+              'kerülhet rá: az `ok` mezőbe `jóváhagyta: DT<nnnn>` (ágon `DT-F<nn>`; SEMA 2.86).')
+        return 1
     if a.kapu and (uj or elavult or hibak):
         print('A sablontábla osztálykapuja BUKOTT: az új találatot javítsd a sablonsorban; az ismert-lista csak fogyhat. '
               'Az elavult sort (a hiba eltűnt) a `python eszkozok/sablon_osztalykapu.py --ismert-ir` törli a listáról.')

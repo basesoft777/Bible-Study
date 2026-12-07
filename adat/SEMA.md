@@ -3008,7 +3008,10 @@ Az első sor `# scope=… | forras=eszkozok/sablon_osztalykapu.py | ts=…` prov
 **Kulcs:** `kulcs` + `szabaly`. **Csak fogyhat:** az `--ismert-ir` új találatot nem vesz fel (HIBA, és nem ír); a meglévő sor `ok`-ja
 marad. **Kapu (`sablon_osztalykapu.py --kapu`, CI: `.github/workflows/sablon_osztalykapu.yml`):** HIBA a hibás fejléc, a mezőszám,
 az ismeretlen szabálynév, az üres `ok`, az ismétlődő kulcs; az új (listán nem álló) találat; az elavult sor (a listán áll, de már nem bukik:
-töröld). **Mit nem mér:** a lapon ténylegesen megjelenő szöveget (a próbaérték nem a lap adata; a generátor ágai, pl. a „0” vagy
+töröld). **A kézi bővítés kapuja (`--alap <ref>`, a CI-ben a cél ághoz, ill. a push előtti main-állapothoz mérve):** HIBA az a sor, amely
+az alap listáján nem állt, kivéve, ha az `ok` mezője a szerkesztő jóváhagyását viszi: `jóváhagyta: DT<nnnn>` (ágon a helyőrző,
+`DT-F<nn>`). Ez a bővítés egyetlen útja (pl. ha a kapu szabálya változik, és új, ítélt sor kell). A `zaj` ítélet alfajtája
+`zaj (ágszűrés)`, `zaj (a hibafajta mintája durva)` vagy `zaj (próbakombináció)` lehet. **Mit nem mér:** a lapon ténylegesen megjelenő szöveget (a próbaérték nem a lap adata; a generátor ágai, pl. a „0” vagy
 „1” elágazás, a táblán nem látszanak, ezért a `zaj` sor nem bizonyítja, hogy a hiba nem jön létre); a tartalmi hibát (rossz állítás,
 nem illő mondat); az adatból jövő kódot (pl. motívum-azonosító a mezőértékben).
 
