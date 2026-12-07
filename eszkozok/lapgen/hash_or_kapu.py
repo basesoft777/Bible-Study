@@ -7,7 +7,9 @@ A `<fájl>` a változott fájlok listája, soronként egy útvonal (a CI `valtoz
 `ERINTO_FAJLOK`), vagy a `naplok/F218_referencia.tsv` bármely útvonalát (a mérce bármely bemenetét: BDB-adat,
 licenc, referencialap, …; a #878, #904 szabályhiánya, DT944), a `naplok/F218_referencia.tsv` minden sorának hash-e összevetődik a fájl mai tartalmával
 (`regresszio.hash_or`); eltérésnél kiadási módban HIBA (kilépési kód 1), munka módban FIGYELMEZTETÉS (0), a megváltozott bemenetek
-listájával; a mód egy kapcsolója a `adat/kapu_modok.tsv` `hash_or` sora (218c: figyelmeztet a lezárásig), a kiadás `--mod kiadas`. Így a mérce bemenetének
+listájával; a mód egy kapcsolója a `adat/kapu_modok.tsv` `hash_or` sora (218c: figyelmeztet a lezárásig), a kiadás `--mod kiadas`. A kiadás jelei: az `adat/kiadasok.tsv` változása (új kiadás) feltétlenül kiadási mód;
+az `adat/lap_javitasok.tsv` változása az őrt futtatja, de a kapcsoló módját követi (a 218c alatt figyelmeztet; a
+kapcsoló `bukik`-re váltása után kiadási mód, HIBA; F241-K14 (2), az integrátor, 2026-12-07). Így a mérce bemenetének
 változása nem maradhat rejtve addig, amíg valaki a regressziót le nem futtatja. Ha a lista nem érinti a generátort,
 a kapu nem fut (0).
 
@@ -28,8 +30,12 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 # a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-# a kiadás jelei: ha a diff bármelyiket írja, a hash-őr kiadási módban fut (a kifejezett --mod munka sem puhítja)
-KIADAS_JELEK = ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv')
+# a kiadás jele: ha a diff az adat/kiadasok.tsv-t írja (új kiadás), a hash-őr feltétlenül kiadási módban fut (a kifejezett
+# --mod munka sem puhítja). A lapjavítás (adat/lap_javitasok.tsv) NEM feltétlen kiadási jel: a mérce referenciáját a
+# 218c végén egyszer frissítjük, addig a lapjavítás is a kapcsoló módját követi (figyelmeztet → munka mód; bukik →
+# kiadási mód); F241-K14 (2), az integrátor, 2026-12-07.
+KIADAS_JELEK = ('adat/kiadasok.tsv',)
+LAPJAVITAS_JEL = 'adat/lap_javitasok.tsv'
 ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.KAPU_MODOK_TSV)
 
 
@@ -73,9 +79,14 @@ def main(argv=None, gyoker=None):
     if args.valtozott_lista:
         with open(args.valtozott_lista, encoding='utf-8') as f:
             utvonalak = [s.strip() for s in f if s.strip()]
+        normalt = [u.replace('\\', '/') for u in utvonalak]
         # a lapkiadás (adat/kiadasok.tsv változik) gépileg kiadási mód: a kapcsoló nem puhíthatja (F0.76)
-        if any(u.replace('\\', '/') in KIADAS_JELEK for u in utvonalak):
+        if any(u in KIADAS_JELEK for u in normalt):
             mod = regresszio.MOD_KIADAS
+            utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
+        # a lapjavítás az őrt futtatja, de a módot a kapcsoló adja (a `mod` fent a kapcsolóból / --mod-ból jön;
+        # F241-K14 (2), az integrátor, 2026-12-07): a 218c alatt figyelmeztet, a `bukik`-re váltás után kiadási mód
+        elif LAPJAVITAS_JEL in normalt:
             utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
     elif mod == regresszio.MOD_KIADAS:
         utvonalak = None

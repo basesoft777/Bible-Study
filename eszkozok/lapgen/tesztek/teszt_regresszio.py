@@ -299,11 +299,43 @@ class Regresszio(unittest.TestCase):
         repo = _repo(rogzitett_bemenet='régi tartalom\n')
         self.repok.append(repo)
         lista = os.path.join(self.uj, 'lista.txt')
-        for jel in ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'):
-            with open(lista, 'w', encoding='utf-8') as f:
-                f.write('adat/be.tsv\n' + jel + '\n')
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1, jel)
+        with open(lista, 'w', encoding='utf-8') as f:
+            f.write('adat/be.tsv\nadat/kiadasok.tsv\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1)
+
+    def _kapu_futas(self, kapcsolo_mod, valtozott, **kw):
+        """A hash-őr a hamis repón: a kapcsolótábla `hash_or` sora `kapcsolo_mod`; a lista `valtozott` (a be.tsv
+        eltér a referenciától). Visszaadja: (kilépési kód, kimenet)."""
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, ('hash_or', kapcsolo_mod, 'x', 'x', '2026-12-07')))
+        lista = os.path.join(self.uj, 'lista.txt')
+        with open(lista, 'w', encoding='utf-8') as f:
+            f.write(''.join(u + '\n' for u in valtozott))
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki):
+            kod = K.main(['--valtozott-lista', lista], gyoker=repo.gyoker)
+        return kod, ki.getvalue()
+
+    def test_hash_or_lapjavitas_a_kapcsolo_modjat_koveti(self):
+        """F241-K14 (2): a lap_javitasok.tsv változása a kapcsolót követi: figyelmeztet → 0 figyelmeztetéssel;
+        bukik → kiadási mód, HIBA. A kiadasok.tsv változása a figyelmeztet kapcsolónál is kiadási mód (HIBA)."""
+        kod, ki = self._kapu_futas('figyelmeztet', ['adat/lap_javitasok.tsv'])
+        self.assertEqual(kod, 0)
+        self.assertIn('FIGYELMEZTETÉS', ki)
+        kod, ki = self._kapu_futas('bukik', ['adat/lap_javitasok.tsv'])
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
+        kod, ki = self._kapu_futas('figyelmeztet', ['adat/kiadasok.tsv'])
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
 
     def test_kapu_mod_ketszer_allo_kapcsolo_es_fejlec_nelkuli_tabla(self):
         repo = _repo()
