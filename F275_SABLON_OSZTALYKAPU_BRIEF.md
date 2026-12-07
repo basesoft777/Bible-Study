@@ -7,12 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: nem_indult
+allapot: fut
+ag: claude/f275-sablon-osztalykapu
 alap: 9df15f24
 merce_vakfolt: a kapu a sablonsor szövegét és a szintetikus kitöltést látja, a valós adatból kitöltött lapot nem; a tartalmi (nem alaktani) hibát, a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) nem fogja meg
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” (2026-12-07, chat az integrátoron át; a kérdés: „Elfogadod most a generátoros enyhe kör ajánlását?”)
 ad: a sablontábla egyeztetési, névelő-, kódszivárgási és hivatkozási hibáit másodpercek alatt, lapgenerálás nélkül megfogja, minden jövőbeli lapra; az enyhe kör fajtánkénti kapuit kiváltja
-kovetkezo: kapu + teszt, ismert bukások listája, CI-bekötés, jelentés, PR, code-review, független ellenőr
+kovetkezo: "PR-átnézés: a generátor-gazda (VPS) nézi át, merge a szerkesztőtől vagy az integrátortól"
 olvas: [adat/lapgen_sablonok.tsv, adat/SEMA.md, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen/szoveg.py, eszkozok/lapgen/nevelo.py, eszkozok/lapgen/alakosztaly.py, eszkozok/lapgen/hibafajta.py, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F241_IRANYITAS.md]
 ir: [eszkozok/sablon_osztalykapu.py, eszkozok/teszt_sablon_osztalykapu.py, adat/sablon_osztalykapu_ismert.tsv, adat/SEMA.md, .github/workflows/, naplok/F275_jelentes.md, dontesek/uj/f275-sablon-osztalykapu.md]
 fugg: []
