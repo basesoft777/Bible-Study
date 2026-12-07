@@ -1,6 +1,6 @@
 # F273 — a három próbalap kézi prózájának súlyos (S1) hibahelyei a forrásrétegben (241 Z20, 3. kör): jelentés
 
-**A szerkesztő szava:** „párhuzamosan” / „Igen, maradjon kizárva” — a mért eredmény: a Z19 23 prózai S1-helyéből a friss lapon **23 javítva, 0 maradt** (16 helyen az azonosító kifejezés eltűnt a lapról, 7 helyen a kifejezés a javított mondat része maradt, de a hibás állítás nincs a lapon); a munka a generátor-gazdával párhuzamosan, csak a forrás- és az adatrétegben folyt, a lapgen kódjához nem nyúlt. A Mt 7:16 kizárva maradt, a helyesbített indokkal a lapon. A három lap generálása hibaüzenet nélkül fut; a hibafajta-kapuk találatszáma **29/104/41** (TEREMT/HAMART/ISTENTISZT; az alap 29/109/41), egy kapunál sem nőtt.
+**A szerkesztő szava:** „párhuzamosan” / „Igen, maradjon kizárva” — a mért eredmény: a Z19 23 prózai S1-helyéből a friss lapon **23 javítva, 0 maradt** (16 helyen az azonosító kifejezés eltűnt a lapról, 7 helyen a kifejezés a javított mondat része maradt, de a hibás állítás nincs a lapon); a munka a generátor-gazdával párhuzamosan, csak a forrás- és az adatrétegben folyt, a lapgen kódjához nem nyúlt. A Mt 7:16 kizárva maradt, a helyesbített indokkal a lapon. A három lap generálása hibaüzenet nélkül fut; a hibafajta-kapuk találatszáma a javítókör után **29/103/41** (TEREMT/HAMART/ISTENTISZT; az alap 29/109/41, az 1. kör 29/104/41), egy kapunál sem nőtt. A független ellenőr 6 eltérése a javítókörben (4. szakasz, DT-F273c) javult.
 
 *Session: claude-opus-5-5 (a brief modellje opus, egyezik; a próza mindhárom forrása claude-opus-5-5-tel készült). Ág: `claude/proza-s1-bee183`, alap b3220321. Az előző session a lépéshatáron adta át (`naplok/F273_atado.md`); ez a jelentés a 4–5. lépést írja le.*
 
@@ -8,7 +8,7 @@
 
 ### 1.1 A beírás (4. lépés)
 
-A jóváhagyott szöveg egyetlen forrása a mintafájl (`~/.pardes/proza_s1_mintak.md`, M1–M13; az integrátor jóváhagyása: DT-F273a, a szerkesztőé: DT-F273b). A szövegtől sehol nem tértem el; az integrátor két kiegészítése:
+A jóváhagyott szöveg egyetlen forrása a mintafájl (`~/.pardes/proza_s1_mintak.md`, M1–M13; az integrátor jóváhagyása: DT-F273a, a szerkesztőé: DT-F273b). A lapra kerülő szövegtől sehol nem tértem el (a nem lapra kerülő részben egy eltérés volt: az M13 „régi indok” idézete a teljes régi mezőt hozta, a mintánál egy mondattal hosszabban; a javítókörben a mintához igazítva, l. 4. szakasz); az integrátor két kiegészítése:
 
 - **M8, „három” vagy „négy”:** marad a **három**. A 11-12-i mérés szóköre (`naplok/F123_teljesseg_HAMART-001.tsv`: strong=…+H0056+…+H0423+…+H6975+H7451+…, n=1392) a kócot (H6975) tartalmazza, a bogáncsot (H1863) nem; a kóc tehát a tövis–bogáncs szópár keresőszavaként áll benne, és a lap 1.2 pontja a kócot a dardarral együtt „A motívum szavai” között sorolja. A három nem lánc-szó: a ra‘ (H7451), az ával (H0056) és az álá (H0423).
 - **M13:** a záró mondat cserélve („A láncra való visszautalás nélkül a vers nem tartozik a motívumba.”); a „ezek nem a lánc szavai” fordulat kimaradt.
@@ -70,14 +70,42 @@ A HAMART-001 lapján háromféle szólista áll, és nem ugyanazt mondják. (1) 
 ## 3. Nem javított leletek (egy sorral, az integrátornak)
 
 - **A ra‘ verseinek száma:** a HAMART Módszertan „Két szó, amely kikerült” bekezdése 573 ra‘-verset mond, a lap ra‘-blokkja 571-et (S2, a próza más bekezdése; nem a 23 közül).
-- **Angol alak:** az `adat/nyilt_angol.tsv` a Jób 16:18/31:38 régi indokának angol alakját hordozza (f84f1082f6543409); a B76-csere után elavulhat.
-- **A G0173-blokk:** a 9 verses „tövis|G0173” blokk lapi képviselője a Mt 7:16 („… a G0173 szót fordítja; (l) (m)”): az indok a lapon Strong-számot hordoz (a STRONG_SZO kapu már az alapon is fogta), és ugyanannál az igehelynél áll a helyesbített G5146-sor is (mindkét sor már az alapon is ott állt). A sor tartalmilag igaz (az ἄκανθα egymagában nem a motívum szava), ezért marad; a Strong-szám olvasói alakja B76-sort kívánna (új szöveg, minta nélkül nem írtam).
+- **Angol alak:** az `adat/nyilt_angol.tsv` a Jób 16:18/31:38 régi indokának angol alakját hordozza (f84f1082f6543409); a javítókörben a döntésnapló indoka is helyesbült (4. szakasz), az angol alak tehát a régi szöveghez tartozik, és a nyílt mag következő építésénél frissítendő.
+- **Nyílt mag, a helyesbítő toldás (a nyílt mag következő építésére):** a `nyilt_mag/kizarasok.tsv` a `jeloltek.indoklas` mezőből épül; a helyesbített sorok „ | helyesbítve: F273 …; a régi indok: „…”” toldása (a javítókör után 18 sor: Jób 1:21, Zsolt 90:3, 104:2, Mt 7:16, a tövis-kép 11 sora, Jób 16:18, 31:38) a `korabbi_minosites` oszlopba esik. A `nyilt_mag/` generált fájljait ez a PR nem commitolja (G07, a main Actioné).
+- **Nyílt mag, a Mt 7:16 angolja (a nyílt mag következő építésére):** a helyesbített indok után a Mt 7:16 angol alakja elvész („gépi fordítás (claude-sonnet-5-5)” → „nincs fordítás”); a fordítás a következő építésnél pótolandó.
+- **A qalal 71 verse:** a HAMART Módszertan „Két szó, amely kikerült” bekezdése és a lap 71 verses qalal-blokkja (H7043) mellett a „Hogyan készült a lista” bekezdés az M8 után a 11-12-i szókört adja, amelyben a qalal nincs (a régi „két olyan szóét is” még fedte); a 71 vers (és a ra‘ 573 verse) a 11-02-i strong-háló N-F63e-függő listájából való (`naplok/F123_adat_HAMART-001.md` 187. sor, `naplok/F123_adat_HAMART-001_nf63e_fuggo.tsv`; a blokktáblában `halo=nf63e`). A lap nem mondja meg, melyik keresés hozta e verseket (S2-szerű, a próza más bekezdése; nem a 23 közül).
 - **Az okcsoport címkéje a Mt 7:16-nál:** a helyesbített sor a generált „Más szó áll a versben, nem a motívum lexémája:” címke alatt áll, holott az új indok szerint a tövis és a bogáncs görög szava a versben áll; a címke a blokk kulcsából jön (generátoros; a minta ezt előre jelezte, az integrátor elfogadta).
 - **Az 577 és a 42:** a HAMART Módszertan „Hogyan készült a lista” bekezdése mostantól a 11-12-i szókeresés számát (1 392) adja, a mondat második fele (577 vers általános használatban, 42 együttállás-találat) a 11-05-i blokkmérésből való; a 11-12-i szókörrel nem mértem újra (nem a 23 közül).
 
+## 4. Javítókör (az 1. ellenőrzés 6 tétele; DT-F273c)
+
+*Session: claude-opus-5-5 (a kért modell opus, egyezik); a harmadik session, az átadó (`naplok/F273_atado.md`, „Hátra: a javítókör”) után. Az integrátor (local_98e56ad9) döntései: DT-F273c.*
+
+| Tétel | Döntés | Mi változott |
+|---|---|---|
+| 1. M6 ra‘ | az átadó új mintája, változatlan szöveggel | B76 bea46dd5b2e3: „… a motívumban csak tematikus helyeken (1Móz 6:5, Jer 12:4, Jer 23:10) vagy a lánc egy másik szava mellett (1Móz 8:21, Jer 6:7) áll.” A lekérdezés igazolja: a H7451 a motívum helyei közül pontosan ezen az öt helyen áll. |
+| 2. Mt 7:16, „tövis\|G0173” | új B76-sor, feltétellel | A feltétel teljesül: a G0173 és a G5146 csak a Mt 7:16-ban és a Zsid 6:8-ban áll együtt, a blokk többi 8 versében (Ján 19:2, Luk 6:44, 8:7, 8:14, Mk 4:7, 4:18, Mt 13:22, 27:29) a G5146 nem áll; más vers nem kell a szövegbe. Új B76-sor: d5fe09a76845 (a blokksor lebontott, lapra kerülő része). A lapon a Mt 7:16 két sora már nem mond ellent egymásnak, és a Strong-szám eltűnt a sorból. |
+| 3. Nyílt mag | (a) | A döntésnapló M4 (Jób 16:18, 31:38; 400–401. sor) és M5 (a tövis-kép közös indoka, 389–399. sor, 11 vers) indoka az M12 mintájára helyesbült: új indok (a jóváhagyott M4, ill. M5 szövege) + „ \| helyesbítve: F273 (DT-F273c, 2026-12-07; manual); a régi indok: „…””. A két B76-sor kulcsa újraszámolva (099514cdd0aa → 4c5fe9b95b9c, 42e46855a1c5 → 31e7b17f8c51), a szövegük változatlan. A két nyílt mag-jelenség a 3. szakaszban külön tétel. Az M6 négy blokksorának naplóindoka nem tényszerűen hamis (belső szót hordoz), ezért a D13 (b) szerint marad. |
+| 4. A qalal | döntés nélkül | a 3. szakaszba egy sorral. |
+| 5. M13 idézet | döntés nélkül, a mintához igazítva | a 783. sor „régi indok” idézete a mintafájl alakjára rövidült („… a versekben nem áll.”); a lapra kerülő rész nem változott. Az 1.1 mondata pontosítva. |
+| 6. Code-review | döntés nélkül | a szakasz kitöltve. |
+
+Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszevetés: a `jeloltek.tsv`-ben csak a 14 várt sor `indoklas` mezője, az `olvasoi_indoklasok.tsv`-ben 3 sor változhatott, 1 új; az oszlopszám változatlan; minden HAMART-001 B76-kulcs élő naplóindoklásra mutat; a két szöveges B76-sor átmegy a szókincs-kapun).
+
+**Újragenerálás és mérés** (gyors próba a gép sorában, `~/.pardes/proza_s1_uj2`, 122,6 mp; mindhárom lap „generálás: … (kilépés 0)”, a „BUKÁS” sorok kapu-találatok): a 23 hely mérése változatlan, **23 javítva, 0 maradt** (16 kifejezés eltűnt, 7 a javított mondatban). Kapuk: **29/103/41** (az előző kör 29/104/41, az alap 29/109/41); a tartalmi összevetés szerint egyetlen különbség: eltűnt a „G0173 szót fordítja” STRONG_SZO-találat; új találat 0. A HAMART-lap tartalmi különbsége az előző körhöz képest pontosan két sor (680.: a ra‘; 805.: a Mt 7:16 G0173-sora); a 6. szakasz (Jób 16:18, 31:38, a tövis-kép) betűre ugyanaz, tehát az újrakulcsolt B76-sorok hatnak. A TEREMT és az ISTENTISZT lapján csak a `ts=b:` hash változott.
+
+*Proveniencia: scope=H7451 × adat/elofordulasok.tsv (HAMART-001) | forras=TAHOT_kivonat.tsv (eszkozok/lekerdez.py scan H7451, n=621) | ts=2026-12-07T12:01Z · scope=G0173+G5146 | forras=TAGNT_kivonat.tsv (lekerdez.py kollokacio, n=2; scan G5146, n=2) | ts=2026-12-07T12:01Z · a blokk 9 verse: scope=naplok/F123_teljesseg_HAMART-001_blokkok.tsv (blokk=tövis\|G0173) | forras=grep | n=9 | ts=2026-12-07 · a lap: scope=TEREMT-001, HAMART-001, ISTENTISZT-001 _TUDOMANYOS | forras=eszkozok/lapgen_gyors_proba.py → ~/.pardes/proza_s1_uj2, ~/.pardes/proza_s1_uj2_talalat.tsv (173 sor) | ts=2026-12-07 · a 23 hely: forras=~/.pardes/proza_s1_meres.py ~/.pardes/proza_s1_uj2 | ts=2026-12-07*
+
 ## Code-review
 
-(A `/code-review high` leletei: l. alább, a futás után.)
+A `/code-review high` a 03c280b3-on 6 leletet adott; egy-egy sorral:
+
+1. Az M4–M6 hamis indoka a döntésnaplóban marad (a B76 csak a lapot javítja) → a javítókörben az integrátor döntése (DT-F273c (a)) szerint az M4 és az M5 naplóindoka helyesbült (4. szakasz); az M6 négy blokksorának naplóindoka nem tényszerűen hamis, csak belső szót hordoz, ezért a D13 (b) szerint marad.
+2. Az 577/42 a 11-05-i mérésből, a mondat első fele a 11-12-iből → nem javítva, a 3. szakaszban áll, az integrátornak.
+3. Kettős `ts=` a Jel 19:2 `proveniencia` mezőjében → nem hiba: két, „ · ”-tal elválasztott proveniencia-sor (a 11-08-i határkör és az F273 helyesbítése), mindegyik a saját `ts=`-ével, a repó többsoros proveniencia-alakja; a `push_elott.py` nem jelez rá.
+4. „11 módosított sor” → javítva 10-re (be9c4b71).
+5. Az alap kilépési kódja hibásan állt a jelentésben → javítva (be9c4b71).
+6. Egymásba ágyazott „…” idézőjelek a helyesbítő toldásban → elvetve: a jóváhagyott minta alakja, nem lapra kerülő rész.
 
 ## Független ellenőrzés — 1. ellenőrzés
 
