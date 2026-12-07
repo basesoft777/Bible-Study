@@ -19,6 +19,7 @@ from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
 from lapgen.bemenet import hatastortenet as ht_be
+from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.motivum import lanc_mag
 from lapgen.ertekek import ForrasAllapot, TanuForras
@@ -586,12 +587,13 @@ def _usz(f, motivum, osz_tabla):
                                         _gepi(kiejtes, x.mas) if x.mas is not None else None))
                 if x.mas is not None and x.mas_tovek & cs_tovek:
                     belul = True
-        elo = [r for r in lxx if r.tovek & cs_tovek]
+        # F278, HF47: az LXX-sor az összes lemmája tövét nézi (`csalad`), nem csak az elsőét (1Kir 18:24: βοάω · ἐπικαλέω)
+        elo = [r for r in lxx if r.csalad & cs_tovek]
         elo_versek = tuple(sorted(dict.fromkeys(r.igehely for r in elo), key=konyvek.rendezo_kulcs))
         elo_lemmak, latott = [], set()
         for r in elo:
             for x in r.lemmak:
-                if x.ertek not in latott:
+                if szavak_be.gorog_alak_tovek(x.ertek) & cs_tovek and x.ertek not in latott:
                     latott.add(x.ertek)
                     elo_lemmak.append(idezet(szocikkek_sz.tablaban(x)))
         osz = [osz_vulg.get((r.strong, r.igehely)) for r in elo]

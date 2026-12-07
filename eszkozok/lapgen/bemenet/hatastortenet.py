@@ -60,11 +60,10 @@ class OkoriSor:
     `alakok`, `lemmak`, `kiejtesek`: a mező ` · `-vel tagolt részei idézetként; `csalad`: a szócsalád összevetési
     kulcsa a régi `_vh_csalad` szerint (LXX: a lemmák görög tövei; a többi forrásnál a lemma NFC alakja); `latin_csalad`:
     a lemmák első öt betűje kisbetűvel (a Vulgata szócsaládja az újszövetségi táblában; a `latin_jelek` ugyanez
-    idézetként: a lemma eleje, a lapon „*maled-*” alakban); `tovek`: a görög lemmák
-    tövei (az újszövetségi tábla LXX-oszlopához). `kiejtes_gepi`: a Targum-lemma gépi (arámi) kiejtése; a betoldás
+    idézetként: a lemma eleje, a lapon „*maled-*” alakban). `kiejtes_gepi`: a Targum-lemma gépi (arámi) kiejtése; a betoldás
     sorának `alak_kiejtes` és `jelentes` mezője a betoldás cellájához (a jelentés a mező eleje az első zárójelig)."""
     __slots__ = ('strong', 'igehely', 'forras', 'alakok', 'lemmak', 'kiejtesek', 'csalad', 'latin_csalad',
-                 'latin_jelek', 'tovek', 'kiejtes_gepi', 'alak_kiejtes', 'jelentes', 'betoldas', 'ellenorzott',
+                 'latin_jelek', 'kiejtes_gepi', 'alak_kiejtes', 'jelentes', 'betoldas', 'ellenorzott',
                  'van_alak', 'van_lemma')
 
     def __init__(self, **mezok):
@@ -122,7 +121,6 @@ def _okori_betolt(b, motivum):
             latin_jelek=tuple((x.lower()[:konfig.LATIN_CSALAD_HOSSZ],
                                b.forrasszoveg('B38', 'lemma_eleje', x.lower()[:konfig.LATIN_CSALAD_HOSSZ], hely))
                               for x in lemmak),
-            tovek=_csalad(konfig.FORRAS_LXX, lemmak[:1]) if lemmak else frozenset(),
             kiejtes_gepi=kiejtes_gepi, alak_kiejtes=alak_kiejtes,
             jelentes=b.forrasszoveg('B38', 'jelentes', jel, hely) if jel else None,
             betoldas=sor['betoldas'] == _IGEN, ellenorzott=bool(sor['ellenorzes'].strip()),
