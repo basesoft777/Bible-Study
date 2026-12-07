@@ -168,3 +168,75 @@ Proveniencia: `scope=TEREMT-001,HAMART-001,ISTENTISZT-001 | forras=lapgen_gyors_
 ### A 2. szakasz munkaideje (D4)
 
 20:55–23:05, kb. 2,2 munkaóra, szünet nélkül (a commit-időbélyegek és a gyors próbák naplója szerint). Benne a fix rész (olvasás, okkeresés, gyors próbák, jelentés, kérdés) kb. 1,0, a kód és a kapuk kb. 1,2 óra. A Z17-től eddig kb. 8,9 munkaóra.
+
+---
+
+## 3. kör: a K9–K12 válasza után (2026-12-07; a tervező gazda, claude-opus-5-5)
+
+*Alap: az integrátor válaszai (local_9a4457ef, 2026-12-07; `naplok/F270_kerdes.md` „A K9–K12 válasza”), és a szerkesztő szavai: „teljesen jó volt eddig a károli rész nem tudom mi az a zavar” / „ha csak a számok voltak rosszuk javitsuk, de szerintem a megfogalmazás jó volt” (K9 1.), „Igen, elfogadjuk” (K11). Munkaidő: 07:22–09:40, kb. 2,3 munkaóra (szünet nélkül). A Z17-től eddig kb. 8,9 + 2,3 = 11,2 munkaóra a 20-ból.*
+
+**Mért lelet:** a HF29 is eltűnt (az árar kártyáján az 1Móz 3:17 és az 5:29; a 17 pár a kártyára és a 4.6-ra került); a 4.14 következtető mondata a main megfogalmazásával, de az együtt kereső olvasó valódi találatával áll (ISTENTISZT 35 → 49, HAMART 2323 → 2543); a V7 az új lap alakján is mér; a K11 elfogadási sora bent. A javított lapon (`~/.pardes/f270/uj5`, 98f8234f; a kapuk bbcd4d60-n) a visszaesés-kapu mindhárom lapon RENDBEN, a régi kapuk egyike sem nőtt, a 2. szakasz kapui 0-t adnak.
+
+### K9 1. — a 4.14 Károli-része (F270.25–F270.30)
+
+- **Visszavonva** (F270.25): a K8 mért keresési mondata és sablonsorai (C-3, F270.18, F270.20), a `KAROLI_KERESES` kapu. A HF26, a HF28 és a K8 többi jóváhagyott pontja marad.
+- **A számok** (F270.28, a H végrehajtó; F270.27 és F270.30 a B55): a `s4.p14.kov` / `s4.p14.kov.rejtettel` szövege a main-é; a `{talalat}` a kulcsszavas kombinációk uniója, ahol egy kombináció versei azok a Károli-versek, amelyekben minden kulcsszava áll (szótári alak szerint, a teljes Károlin, a `bemenet/karoli_kereso.py` indexéből); a `{szazalek}` ebből a nem motívumversek aránya; a `{rejtett}` a kulcsszavas sorok azon versei, amelyeket a keresés nem talál. A kulcsszó-lista ismétlés nélkül (HF125).
+- **A B55 „hív”-alakjai** a forrásban (`eszkozok/szoto/hibrid.py`, kivételtábla), a B55 a generátorával újraépítve: hívni, hívák, hívám, híván (F270.27; 7 sor változott, a három igekötős alakkal: Behíván, egybehívák, összehívák — mind helyesebb), majd hívj, hívnám, hívlak (F270.30; 5 sor). A „hívás” főnév, nem a „hív”: ezért 49 az integrátor 50-ével szemben (Bír 15:19).
+- **A lapon** (régi = a main lapja, ~/.pardes/f270/alap → új = uj5):
+
+| motívum | régi | új |
+|---|---|---|
+| ISTENTISZT | `Aki a Károliban a „hív” vagy a „segítségül” vagy a „név” vagy a „hív” vagy a „segítségül” szóra keres, a 35 találat 49%-a nem a motívumhoz tartozik, és a motívum 2 helyét nem találja meg; …` | `Aki a Károliban a „hív” vagy a „segítségül” vagy a „név” szóra keres, a 49 találat 63%-a nem a motívumhoz tartozik, és a motívum 2 helyét nem találja meg; …` |
+| HAMART | `Aki a Károliban a „föld” vagy az „átkoz” szóra keres, a 2323 találat 99%-a nem a motívumhoz tartozik, és a motívum 1 helyét nem találja meg; …` | `Aki a Károliban a „föld” vagy az „átkoz” szóra keres, a 2543 találat 98%-a nem a motívumhoz tartozik; …` |
+| TEREMT | a lapon nincs Károli-pont (B53) | a `_Szamolo` szerint 68 találat, 54%, 13 rejtett (régi: 76, 58%, 11) — nem jelenik meg |
+
+- **A nem-motívum versek bontása** (`scope=ISTENTISZT-001,HAMART-001 | forras=szamitas/szotari_karoli egyutt_talalat + B54 párok (a gazda szkriptje) | ts=2026-12-07`):
+  - ISTENTISZT: 49 találat, 18 motívumvers, 31 nem; ebből 13-ban a kombináció eredeti szavai is állnak (1Krón 16:8, Zsolt 79:6, 99:6, 105:1, Ézs 64:6, Jer 10:25, JSir 3:55, Zak 13:9, ApCsel 9:14, 9:21, Róm 10:12, 10:14, 2Tim 2:22), 18-ban nem; a hamis listán 0 (a lista ezen a lapon a saját definíciója szerint üres).
+  - HAMART: 2543 találat, 40 motívumvers, 2503 nem (98%); ebből 214-ben az eredeti szó is áll, 2289-ben nem; a 2066-os hamis listán ebből 2040.
+  - A HAMART rejtett-listája 1 helyet sorol (1Móz 12:3, a `karoli_szo` szerint), a mondat nem: a vers „a ki téged átkoz” szava miatt a keresés megtalálja. A két szám más mennyiség, a lista a saját definíciójával maradt (az integrátor).
+- **A kapuk utána:** `SZAM_EGYEZTETES` HAMART 3 (a main lapján is 3; a K8 „további” jelzése a mondattal együtt eltűnt); visszaesés-kapu: TEREMT RENDBEN, HAMART RENDBEN (az elfogadott növekedésen túl: 1), ISTENTISZT RENDBEN.
+
+### K10 — HF29: a szó helyei a TAHOT szerint (F270.F-1, F-2, F270.32)
+
+- **A szabály** (`szamitas/szocikkek._Forrasok.szo_versei`, egy hely): a szó versei = a motívum azon (ószövetségi) versei, amelyekben a szó a TAHOT szerint áll, és a mai szabály versei; görög szónál a mai szabály (a `token_szam` TAGNT-tokent nem ad). A motívumsorok nem változtak.
+- **A 17 pár** (mind HAMART; a BDB idézi: 14): H0056 Jer 23:10 · H0127 1Móz 4:10, 4:11, 5:29, 12:3, 5Móz 28:18, Ez 12:19 (nem idézi) · H0779 1Móz 3:17, 5:29 · H2403 Hós 10:8 · H2555 1Móz 6:11 · H6093 1Móz 3:17 · H7451 1Móz 8:21, Jer 6:7 (nem idézi), 12:4, 23:10 · H7843 1Móz 6:13 (nem idézi).
+- **Az új értékek** (mérve, előtte → utána; a kártya és a 4.6 egyezik): H0127 11 → 17, H7451 1 → 5, H0779 4 → 6, H0056, H2403, H2555, H6093, H7843 +1; a TEREMT, az ISTENTISZT és minden görög szó változatlan. Az árar kártyája (uj5): `**A motívum helyein:** 1Móz 3:14, 3:17, 4:11, 12:3 → Qal — átkoz, átkozott · 1Móz 5:29 → Pi'el — átkozni, átok alá vetni. A szótár ezt a helyet nem idézi: 5Móz 28:18.` (régi: `1Móz 3:14, 4:11, 12:3 → Qal — átkoz, átkozott. A szótár ezt a helyet nem idézi: 5Móz 28:18.`). Az 5. szakasz táblája bájtra azonos.
+- **Technikai döntés (DT920): a 4.9 és az áttekintő tábla „hely”-e sor marad.** Ezek a motívum helyeit számolják (egy sor = egy hely, a helyenkénti szerepszöveggel, pl. „első kimondás”), nem a verseket; a K10 szerint a motívumsorok nem változnak, és a plusz versekhez nincs 2. táblás cella. A két egység más: a kártya és a 4.6 „N versében áll”, a 4.9 és az áttekintő „N hely”; mindkettő igaz. Ha az integrátor a 4.9-et és az áttekintőt is versre kéri, az külön döntés (az áttekintő egysoros, a 4.9 nem köthető verses alapra).
+- **A kapu** (F270.32): a `SZO_VERSSZAM` elvárt száma a TAHOT-szabály szerint (a szó 2. táblás versei és a motívum minden ószövetségi verse, amelyben a szó áll); a javított lapon 0, a main lapján 8.
+
+### K11 — VISSZHANG
+
+- **A V7 kiterjesztése** (F270.24, külön commit): a V7 az új lap „a vizsgált verseken kívüli N versből x versben (y%)” alakján is méri a sávot (a sávmondat a cellában vagy a jegyzetjel mögött a tábla alatt) és a számok egyezését; a V5 kiemelt-mintája az új alapvonalat elfogadja. Visszaesés-kapu a javított lapon előtte és utána azonos (TEREMT RENDBEN · HAMART BUKÁS VISSZHANG 0 → 1 · ISTENTISZT RENDBEN); szándékosan elrontott HAMART-lapon 0 → 3. `teszt_visszhang_kapu` 24/24.
+- **Az elfogadási sor** (F270.29): HAMART-001 VISSZHANG BUKÁS 0 → 1, a szerkesztő: „Igen, elfogadjuk”.
+
+### Halasztott tételek (nem esnek ki)
+
+| tétel | mi | hol |
+|---|---|---|
+| K11 javítása | a 9. szakasz „Mit mutat” oszlopának ismétlődő Septuaginta-kerete az oszlopfejbe, a cellában csak „188/197 (95%)” | a kiadás előtti táblaterv (a szerkesztő, 2026-12-07: „Igen, elfogadjuk”) |
+| K12 | a B38 négy sorának adatfrissítése (alak, kiejtés) és a H7121 arámi „romlott” jelzés | külön kis adatlépés az F270 PR-ja után, független ellenőrrel |
+| HF40 maradéka, H8034 Strong-fenntartás, az `egyezik()` igekötő-hatása | l. a kérdésfájl „Talált hibák” táblája | a következő generátoros kör bemenete (az integrátor) |
+| a 4.9 és az áttekintő tábla egysége | ha versre kell (fent, K10) | az integrátor döntése, ha kéri |
+
+### A gazda hibája ebben a körben
+
+A cf1c6557 a push előtti kapu (`push_elott.py --gyors`) HIBA-ja ellenére került az originre: a push-parancsot a kapu kimenetének ellenőrzése nélkül fűztem a futás után. A hiba a `TERKEP.md` elavulása volt (E46, az F270.32 új segédje után); a bbcd4d60 javítja, utána a `--gyors` 0 HIBA, és csak ezután ment újra push.
+
+### Párhuzamosítás ebben a körben
+
+A K10 (F, saját munkapéldányban, 07:23–07:52) párhuzamosan ment a gazda V7-javításával és a G/H lépéssel (a fő könyvtárban, 07:34–07:57); a fájlhalmazok diszjunktak voltak, az átvétel cherry-pickkel, ütközés nélkül.
+
+### Könnyített zárás (DT1064 (1); brief 10.)
+
+- **Független ellenőr nem fut:** a lapok nem kiadhatók.
+- **Ellenőrzés nélkül marad:** a kód független átnézése és a javított lap friss szemmel való olvasása.
+- **Helyette mér:** a gazda soronkénti diff- és lapösszevetése a main lapjához (a gyors próba `--osszevet`-je, a fenti régi → új sorok), a kész lapot néző kapuk (a 2. szakasz hét új fajtája és a régiek; a javított lapon a célzott kapuk 0), a visszaesés-kapu (mindhárom lap RENDBEN), a teljes `push_elott.py` a lapgen-tesztsorral (lent), és az integrátor lapnézése a PR-on (a 4.14 új száma mindhárom lapon). A záró teljes lapolvasás a Z23-ban jön, külön sessionnel.
+
+### A teljes `push_elott.py` (08:48–09:52, bbcd4d60)
+
+- **F251 lapgen-tesztsor:** `RENDBEN … nincs új bukás (lapgen_teszt_kapu.py --futtat) [2092 mp]`.
+- **HIBA, mind régi, a main fején is (mérve az `origin/main` 0c7cd0bb külön munkapéldányában, ugyanazzal az adatbázissal):**
+  - `teszt_tetelmerce` t22 (G0264, „Magyar fordítás nincs · az angol eredeti áll” helyett „Lefordítva · gépi fordítás”): az `origin/main`-en is FAIL;
+  - `teszt_sebesseg` (Zsolt 119: 371–394 ms > 300 ms; H7451: 364 ms > 250 ms): az `origin/main`-en is FAIL (372 / 364 ms), géphez kötött (load ≈ 1,1);
+  - `bekotesi_leltar --osszevet`: „nincs pardes.db” (környezet); a `PARDES_DB=/home/biblialex/pardes/pardes.db` megadásával az ágon `0 HIBA: ami az alapon látszott, az az ágon is látszik.`
+- A négy ismert helyi bukás (`teszt_angol_javitott`, `teszt_bdb_vers_jelentes`, `teszt_blokkfej`, `teszt_olvaso_javitocsomag`) a listán áll. A t22 és a sebesség nincs az `adat/ismert_helyi_bukasok.tsv`-ben; felvételük nem e kör döntése (az integrátoré).
