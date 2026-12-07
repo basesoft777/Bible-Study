@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:88143abb16243ee6a8aff1374f798af0b9f990fdcb0212bf29dec0afd037c7e2) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-10-13T17:14Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:f99bd3e72b75a68309b1eb6f7178b4e269bfc80cbbd76bb83b837bbde72d834e) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-07T08:00Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -1140,7 +1140,7 @@ Beheljada	Beheljada	Beheljada			nev
 Behor	Behor	Behor			nev		
 Behordák	behordák	behordák			lexikon		
 Behália	Behália	Behália			nev		
-Behíván	behí	behí	hí		szabaly	modell_ellenorizetlen	hatarozoi_igenev
+Behíván	behív	behív	hív		kivetel		hatarozoi_igenev
 Beillatoztam	beillatoz	beillatoz	illatoz		szabaly	modell_ellenorizetlen	
 Bejártuk	bejártuk	bejártuk			lexikon		
 Bejött	bejött	bejött			lexikon		
@@ -17640,7 +17640,7 @@ egybehívatá	egybehívatik	egybehívatik	hívatik		szabaly	modell_ellenorizetle
 egybehívja	egybehív	egybehív	hív		szabaly	modell_ellenorizetlen	
 egybehívták	egybehívták	egybehívták			lexikon		
 egybehívá	egybehív	egybehív	hív		szabaly	modell_ellenorizetlen	mult.targyas.E3
-egybehívák	egybehívák	egybehívák			lexikon		
+egybehívák	egybehív	egybehív	hív		kivetel		
 egybehívám	egybehívá	egybehívá			lexikon		
 egybekapcsolja	egybekapcsolja	egybekapcsolja			lexikon		
 egybekeltek	egybekel	egybekel	kel		szabaly	modell_ellenorizetlen	
@@ -30228,7 +30228,7 @@ hívjátok	hív	hív			szabaly	modell_ellenorizetlen
 hívlak	hívlak	hívlak			lexikon		
 hívnak	hív	hív			szabaly	modell_ellenorizetlen	
 hívnek	hív	hív			szabaly	modell_ellenorizetlen	
-hívni	hívni	hívni			lexikon		
+hívni	hív	hív			kivetel		
 hívnám	hívnám	hívnám			lexikon		
 hívnátok	hívnátok	hívnátok			lexikon		
 hívod	hív	hív			szabaly	modell_ellenorizetlen	
@@ -30254,9 +30254,9 @@ hívtok	hív	hív			szabaly	modell_ellenorizetlen
 hívták	hívták	hívták			lexikon		
 hívtál	hív	hív			szabaly	modell_ellenorizetlen	
 hívá	hív	hív			szabaly	modell_ellenorizetlen	mult.targyas.E3
-hívák	hívák	hívák			lexikon		
-hívám	hívá	hívá			lexikon		
-híván	hí	hí			szabaly	modell_ellenorizetlen	hatarozoi_igenev
+hívák	hív	hív			kivetel		
+hívám	hív	hív			kivetel		
+híván	hív	hív			kivetel		hatarozoi_igenev
 hívás	hívás	hívás			lexikon		
 hívással	hívással	hívással			lexikon		
 hívék	hív	hív			szabaly	modell_ellenorizetlen	mult.E1
@@ -65754,7 +65754,7 @@ zűrzavaruk	zűrzavaruk	zűrzavaruk			lexikon
 összehívatnak	összehívatik	összehívatik	hívatik		szabaly	modell_ellenorizetlen	
 összehívta	összehív	összehív	hív		szabaly	modell_ellenorizetlen	
 összehívá	összehív	összehív	hív		szabaly	modell_ellenorizetlen	mult.targyas.E3
-összehívák	összehívák	összehívák			lexikon		
+összehívák	összehív	összehív	hív		kivetel		
 összehúzódik	összehúzódik	összehúzódik			lexikon		
 összeirattassék	összeirattat	összeirattat	irattat		szabaly	modell_ellenorizetlen	
 összejöveteleitekben	összejöveteleitekben	összejöveteleitekben			lexikon		
