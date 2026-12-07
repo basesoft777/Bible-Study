@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "19bcb78f0"
+   "commit": "066ad9c90"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8793,6 +8793,18 @@
     ],
     "sor": 1013,
     "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1086",
+    "feladat": "A PDF-kötet védelme (BDB-kiadvány; 2026-12-07)",
+    "kerdes": "Hogyan védjük a fizetős PDF-kötetet a szivárgástól?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1014,
+    "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
   ],
