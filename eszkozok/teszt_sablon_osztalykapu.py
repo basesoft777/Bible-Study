@@ -76,8 +76,9 @@ class Szabalyok(unittest.TestCase):
         self.assertBukik('KOD_NYERS', ('t.kn', '{nev} szerint a keresés a teljes korpuszon, minden könyvben {strong} '
                                                 'alapján történt.', 'nev:lathato, strong:strong', '4'))
 
-    def test_sajat_nincs_valtozat_csak_nullat_kap(self):
-        self.assertEqual(K._kizart_osztalyok('t.x.nincs', {'t.x', 't.x.nincs'}), {'1', 'tobb'})
+    def test_sajat_utotag_nem_szukit(self):
+        self.assertEqual(K._kizart_osztalyok('t.x.ures', {'t.x', 't.x.ures'}), set())
+        self.assertEqual(K._kizart_osztalyok('t.x', {'t.x', 't.x.ures', 't.x.egy'}), {'0', '1'})
 
     def test_hivatkozas(self):
         self.assertBukik('HIVATKOZAS', ('t.hv', 'A „PaRDeS-szint” oszlop mutatja.', '-', '7'), FEJ)

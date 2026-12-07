@@ -65,12 +65,13 @@ s4.p14.kov.rejtettel	NEVELO_SZAM	valódi: rögzített névelő változó mező e
 s4.p14.kov.rejtettel	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p14.lista_cim	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p14.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-s4.p14.modszer	SZAM_EGYEZTETES	zaj: a számok egyre is helyesek (a sor HF126-a más fajta)
+s4.p14.modszer	SZAM_EGYEZTETES	valódi: egy szóra „szava közül” (a s6.hatokor mércéje szerint)
 s4.p14.modszer	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p2.app.fejcim.arami.vege	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
 s4.p2.app.fejcim.arami.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.arami.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.ures	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
+s4.p2.app.fejcim.ures	NEVELO_SZAM	valódi: „a {n} közül” 5-re, 1000-re (a {x|a} módosító kell)
 s4.p2.app.fejcim.ures	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.ures.arami	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
 s4.p2.app.fejcim.ures.arami	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
@@ -80,10 +81,11 @@ s4.p2.app.fejcim.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező 
 s4.p2.app.fejcim.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p6.gorog	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik; a „további” mondat nem nullára fut
 s4.p6.gorog.egy	SZAM_EGYEZTETES	zaj: a próbaértékek egymásnak ellentmondanak (1 verséből 2)
-s4.p6.szo.ures	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik
+s4.p6.szo.ures	SZAM_EGYEZTETES	valódi: egy versre „ezek” (a hívó szabad n-nel hívja, lxx.py)
 s4.p6.tars	SZAM_EGYEZTETES	valódi (HF129): egy versre „ezek közül”
 s4.p6.tars	SZAM_VALTOZAT	valódi (HF129): egy elemre többes számú szó, nincs .egy változat
-s4.p6.tars.ures	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik
+s4.p6.tars.ures	SZAM_EGYEZTETES	valódi: egy versre „ezek közül” (a hívó szabad n-nel hívja, lxx.py)
+s4.p6.tars.ures	SZAM_VALTOZAT	valódi (HF129 osztálya): egy versre „ezek közül”
 s4.p7.nincs_lista.gorog	KOD_NYERS	valódi (HF81): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.nincs_lista.heber	KOD_NYERS	valódi (HF61): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben

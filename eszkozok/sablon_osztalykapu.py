@@ -212,19 +212,15 @@ def _utotagok(kulcs, kulcsok):
 
 def _kizart_osztalyok(kulcs, kulcsok):
     """A számos próbák közül azok az osztályok, amelyeket a sor változata visz (nem ez a sor): `<kulcs>.egy` /
-    `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'. A saját `.egy*`
-    utótagú sor csak az '1' osztályt kapja, a `.nulla` / `.ures` / `.nincs` csak a '0'-t. Szűkítés (F275, technikai): a generátor
-    ilyenkor a változatot választja, a próba azon fut."""
-    valtozatok, sajat = _utotagok(kulcs, kulcsok)
+    `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'. Szűkítés (F275,
+    technikai): a generátor ilyenkor a változatot választja, a próba azon fut. A sor saját utótagja nem szűkít (az utótag
+    gyakran másra vonatkozik, pl. `s4.p6.tars.ures`, amely szabad `n`-nel fut; a független ellenőr 1. köre)."""
+    valtozatok, _sajat = _utotagok(kulcs, kulcsok)
     ki = set()
     if valtozatok & set(EGY_UTOTAG):
         ki.add('1')
     if valtozatok & set(NULLA_UTOTAG):
         ki.add('0')
-    if sajat in EGY_UTOTAG:
-        ki |= {'0', 'tobb'}
-    elif sajat in NULLA_UTOTAG:
-        ki |= {'1', 'tobb'}
     return ki
 
 
