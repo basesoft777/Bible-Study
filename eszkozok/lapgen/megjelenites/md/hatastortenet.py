@@ -73,24 +73,51 @@ def _versek(ny, versek, rovid):
     return ny.s('s9.versek.rovid', versek=versek) if rovid else ny.s('s9.versek', versek=versek)
 
 
+def _hiany_mondat(ny, ellenorizetlen, rovid):
+    """K19 (F278): az ellenőrizetlen versek külön, kimondva („hat vershez itt nincs ellenőrzött adat: …”)."""
+    versek = tuple(_versek(ny, (e.hely,), rovid) for e in ellenorizetlen)
+    if len(versek) == 1:
+        return ny.s('s9.cella.hiany.egy', versek=versek)
+    return ny.s('s9.cella.hiany', k=_szamszo(ny, len(versek)), versek=versek)
+
+
 def _cella(ny, c, rovid):
     if c.fajta is CellaFajta.NINCS_FORRAS:
         return ny.s('s9.nincs_targum')
     if c.fajta is CellaFajta.NINCS_ADAT:
-        szoveg = ny.s(_HIANY[c.hiany])
+        if c.hiany is Hiany.NINCS_ELLENORZOTT and c.nn > 1:   # K19: csak ellenőrizetlen vers, arány nélkül
+            szoveg = ny.s('s9.cella.hiany.csak', k=_szamszo(ny, c.nn))
+        else:
+            szoveg = ny.s(_HIANY[c.hiany])
     elif c.fajta is CellaFajta.KULONBOZO:
         szoveg = ny.s('s9.cella.kulonbozo', db=_szamszo(ny, len(c.versek)),
                       versek=tuple(_vers(ny, e, rovid) for e in c.versek))
     elif c.fajta is CellaFajta.TELJES:
         szoveg = ny.s('s9.cella.teljes', szavak=tuple(_okori_szo(ny, s) for s in c.szavak), n=c.n, nn=c.nn)
     else:
-        if c.mind_mas_szo:
-            cimke = ny.s('s9.cimke.egy_mas' if len(c.versek) == 1 else 's9.cimke.mas')
-        else:
-            cimke = ny.s('s9.cimke.egy') if len(c.versek) == 1 else ny.s('s9.cimke.tobb',
-                                                                       db=_szamszo(ny, len(c.versek)))
-        szoveg = ny.s('s9.cella.resz', szavak=tuple(_okori_szo(ny, s) for s in c.szavak), n=c.n, nn=c.nn,
-                      cimke=cimke, versek=tuple(_vers(ny, e, rovid) for e in c.versek))
+        szavak = tuple(_okori_szo(ny, s) for s in c.szavak)
+        ei, ell = c.ellenorizetlen, c.ellenorzott_elteres
+        if c.n + len(ell) != c.ellenorzott_nn:
+            raise KapuHiba('9.: a cella ellenőrzött versei (%d + %d) nem adják az ellenőrzött versek számát (%d)'
+                           % (c.n, len(ell), c.ellenorzott_nn))
+        if not ei:   # nincs ellenőrizetlen vers: a mai cella
+            if c.mind_mas_szo:
+                cimke = ny.s('s9.cimke.egy_mas' if len(c.versek) == 1 else 's9.cimke.mas')
+            else:
+                cimke = ny.s('s9.cimke.egy') if len(c.versek) == 1 else ny.s('s9.cimke.tobb',
+                                                                           db=_szamszo(ny, len(c.versek)))
+            szoveg = ny.s('s9.cella.resz', szavak=szavak, n=c.n, nn=c.nn, cimke=cimke,
+                          versek=tuple(_vers(ny, e, rovid) for e in c.versek))
+        elif not ell:   # minden ellenőrzött versben ugyanaz a szó
+            szoveg = ny.s('s9.cella.teljes.hiany', szavak=szavak, n=c.n, nn=c.ellenorzott_nn,
+                          hiany=_hiany_mondat(ny, ei, rovid))
+        else:   # a címke csak az ellenőrzött eltérő versekre, a meglévő címke-logika szerint
+            if all(e.szo is not None for e in ell):
+                cimke = ny.s('s9.cimke.egy_mas' if len(ell) == 1 else 's9.cimke.mas')
+            else:
+                cimke = ny.s('s9.cimke.egy') if len(ell) == 1 else ny.s('s9.cimke.tobb', db=_szamszo(ny, len(ell)))
+            szoveg = ny.s('s9.cella.resz.hiany', szavak=szavak, n=c.n, nn=c.ellenorzott_nn, cimke=cimke,
+                          versek=tuple(_vers(ny, e, rovid) for e in ell), hiany=_hiany_mondat(ny, ei, rovid))
     if c.targum_kivul:
         return ny.s('s9.cella.targum_kivul', cella=szoveg, versek=tuple(
             ny.s('s9.versek.rovid', versek=(v,)) if rovid else ny.s('s9.versek', versek=(v,)) for v in c.targum_kivul),
@@ -307,11 +334,26 @@ def _tanu_forras(ny, t):
 def _tanuk(iro, ny, tk):
     iro.cimsor(3, ny.s('cim.s9.tanu.kozepkori' if tk.glossa else 'cim.s9.tanu'))   # F241.Z16, O108
     iro.ures()
-    zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len({t.tanu for t in tk.sorok})) if tk.sorok else ny.s('s9.tanu.nincs')
-    hagyomanyok = tuple(ny.nev('tanu_hagyomany', h) for h in konfig.TANU_HAGYOMANYOK)
-    # a bevezető a címmel egyezően nevezi meg a tanúk korát (az integrátori átolvasás #66)
-    K.olvasoi_bekezdes(iro, ny.s('s9.tanu.bevezeto.kozepkori' if tk.glossa else 's9.tanu.bevezeto',
-                                 hagyomanyok=hagyomanyok, zaro=zaro))
+    nevek = {t.tanu for t in tk.sorok}
+    # HF46 (F278): ha a tanú több sorban áll (pl. Jeromos), a tábla sorainak és a tanúk számát külön mondja ki
+    if not tk.sorok:
+        zaro = None
+    elif len(tk.sorok) > len(nevek):
+        zaro = ny.s('s9.tanu.db.ismetlodo', h=tk.helyek, s=len(tk.sorok), n=len(nevek))
+    else:
+        zaro = ny.s('s9.tanu.db', h=tk.helyek, n=len(nevek))
+    # HF44/45 (F278): a bevezető a táblában ténylegesen szereplő hagyományokat nevezi meg, a konfig sorrendjében
+    szerepel = {t.hagyomany.ertek for t in tk.sorok}
+    hagyomanyok = tuple(ny.nev('tanu_hagyomany', h) for h in konfig.TANU_HAGYOMANYOK if h in szerepel)
+    if not hagyomanyok:
+        K.olvasoi_bekezdes(iro, ny.s('s9.tanu.nincs'))
+    else:
+        # a bevezető a címmel egyezően nevezi meg a tanúk korát (az integrátori átolvasás #66)
+        alap = 's9.tanu.bevezeto.kozepkori' if tk.glossa else 's9.tanu.bevezeto'
+        if len(hagyomanyok) == 1:
+            K.olvasoi_bekezdes(iro, ny.s(alap + '.egy', hagyomany=hagyomanyok[0], zaro=zaro))
+        else:
+            K.olvasoi_bekezdes(iro, ny.s(alap, hagyomanyok=hagyomanyok, zaro=zaro))
     if tk.sorok:
         iro.tabla_sor(tuple(ny.s(k) for k in _TANU_FEJLEC))
         iro.tabla_elvalaszto(len(_TANU_FEJLEC))

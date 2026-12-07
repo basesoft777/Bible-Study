@@ -80,6 +80,24 @@ class OkoriCella:
     mind_mas_szo: bool                  # RESZ: minden eltérő versben más szó áll
     targum_kivul: Tuple[Igehely, ...]   # a versek, amelyeket a Targum-forrás nem fed
 
+    @property
+    def ellenorizetlen(self):
+        """A RESZ cella versei közül az ellenőrizetlenek (nincs ellenőrzött sor, vagy a kinyerés nem történt meg);
+        a K19 szerint ezek nem az arány nevezőjében állnak, hanem külön (F278, HF-K19)."""
+        return tuple(e for e in self.versek
+                     if e.szo is None and e.hiany in (Hiany.NINCS_ELLENORZOTT, Hiany.NINCS_KINYERES))
+
+    @property
+    def ellenorzott_elteres(self):
+        """Az eltérő versek közül az ellenőrzöttek: más szó, vagy ellenőrzött sor alak nélkül."""
+        ei = self.ellenorizetlen
+        return tuple(e for e in self.versek if e not in ei)
+
+    @property
+    def ellenorzott_nn(self):
+        """Az ellenőrzött versek száma: a láncversek, az ellenőrizetlenek nélkül (K19: ez a nevező)."""
+        return self.nn - len(self.ellenorizetlen)
+
 
 class Sav(enum.Enum):
     """A LXX-alapvonal sávja (DT-F178d)."""
@@ -229,6 +247,12 @@ class UszSor:
     osz_db: int                          # a lánc Septuagintájának összevethető versei
     osz_n: int                           # ezek közül ennyiben áll a latin szócsalád
     csaladon_belul: bool                 # a szövegváltozat ugyanabban a görög szócsaládban marad
+    gorog_db: int                        # a görög szócsalád versei (az LXX-oszlop versei; HF48: a „db”)
+
+    @property
+    def hianyzo_latin(self):
+        """A görög szócsalád azon versei, amelyekre nincs ellenőrzött latin adat (HF48: a „k”)."""
+        return self.gorog_db - self.osz_db
 
 
 @dataclasses.dataclass(frozen=True)
@@ -611,13 +635,34 @@ def _usz(f, motivum, osz_tabla):
         sorok.append(UszSor(szavak=tuple(szavak), versek=versek, vulgata=vulg, n=n, nn=len(vv),
                             valtozatok=tuple(valt), elo_versek=elo_versek, elo_lemmak=tuple(elo_lemmak), mit=mit,
                             csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz), osz_n=osz_n,
-                            csaladon_belul=belul))
+                            csaladon_belul=belul, gorog_db=len(elo_versek)))
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
     szo_nelkul = tuple(s.igehely for s in f.sorok if s.hordozo is not None and konyvek.ujszovetsegi(s.igehely.konyv))
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,
                     tematikus=tematikus, sorok=tuple(sorok), egyezo=egyezo, peshitta=ht_be.b73_peshitta(f.b),
                     szo_nelkul=szo_nelkul)
+
+
+_RAG_EGYES = {1: 'ben', 2: 'ben', 3: 'ban', 4: 'ben', 5: 'ben', 6: 'ban', 7: 'ben', 8: 'ban', 9: 'ben'}
+_RAG_TIZES = {1: 'ben', 2: 'ban', 3: 'ban', 4: 'ben', 5: 'ben', 6: 'ban', 7: 'ben', 8: 'ban', 9: 'ben'}
+
+
+def szam_rag(n):
+    """A szám -ban/-ben ragjának magánhangzó-harmóniája (`'ban'` vagy `'ben'`; F278, HF48): a számnév utolsó
+    tagja dönt, vagyis a legalacsonyabb nem nulla helyiérték (1 egy-ben, 3 három-ban, 20 húsz-ban, 100 száz-ban,
+    1000 ezer-ben; a 0 nulla-ban). 0–9999 között értelmezett."""
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 9999:
+        raise ValueError('szam_rag(): 0 és 9999 közötti egész szám kell, nem ez: %r' % (n,))
+    if n == 0:
+        return 'ban'
+    if n % 10:
+        return _RAG_EGYES[n % 10]
+    if n % 100:
+        return _RAG_TIZES[n // 10 % 10]
+    if n % 1000:
+        return 'ban'   # száz
+    return 'ben'       # ezer
 
 
 def _gepi(kiejtes, alak):
