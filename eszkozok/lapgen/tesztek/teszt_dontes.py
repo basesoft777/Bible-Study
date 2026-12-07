@@ -53,7 +53,10 @@ class Szamok(unittest.TestCase):
             self.assertEqual(v.bent + v.csoport + v.egyen + v.nyitva, v.osszes, azonosito)
         v = melleklet('HAMART-001').vizsgalat
         self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1542, 242, 0, 1840))
-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (4, 26))
+        # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
+        # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (dontesek/uj/proza-s1-bee183.md,
+        # F241-K15), nem a mai kimenet másolata.
+        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (4, 27))
 
     def test_gk09_a_kapu_a_modellen_fut(self):
         """GK-09: a számegyezés-kapu a lapmodell számait veti össze: az elrontott modell BUKÁS, kiírt szöveg
