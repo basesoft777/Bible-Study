@@ -2,6 +2,8 @@
 
 【NAPLO: F194 ISTENTISZT-001 2. kiadás, U3 (2026-11-12, claude-opus-5-5) — a forrás nulláról, egy kézből készült (`sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`, `sablonok/9_PaRDeS_motivum_forras_sablon.md`), a mai adat és a meglévő döntések alapján: a határ DT476, DT478 és DT826–d, a meghatározás DT830, a 9. szakasz DT833 (`naplok/F194_naplo.md`). A korábbi forrás archívumban: `archivum/ISTENTISZT-001/ISTENTISZT-001_forrasreteg_1kiadas.md`; az 1. kiadás 1/a prózája: `archivum/ISTENTISZT-001/ISTENTISZT-001_1a_proza_1kiadas.tsv`; az alkalmazás- és a tanítói rész kivezetve (DT756, DT643), a szövegük az archivált forrásban áll. Mondat a régi szövegből nem költözött át. A teljesség-mérés: `naplok/F194_teljesseg_ISTENTISZT-001.md` (a mai adaton: F194.20).】
 
+【NAPLO: F273 ISTENTISZT-001 prózai S1-hely (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintája szerint, DT-F273a): a „Görög fordítás szavai” bekezdés a 49 görög megfelelőt a héber szó „Megfelelők a másik nyelven” pontjára vezeti vissza, nem a generált (elcsúszó) pontszámra (M9). A Kolofon 1. kiadásának változásjegyzéke: `adat/kiadasok.tsv`, `naplok/F273_jelentes.md`.】
+
 ## Kivonat
 
 <!-- RÉS-KEZDET: kivonat -->
@@ -58,7 +60,7 @@ Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik; az Újsz
 
 #### A görög fordítás szavai
 
-**Jelentősége:** a héber hívás-ige görög megfelelőiből a 4.7 pont szójegyzéke 49 különböző szót sorol fel, a formula helyein viszont a görög fordítás többnyire ugyanazt az igét választja. A 16 ószövetségi versből 13-ban az ἐπικαλέω (epikaleó) áll, ugyanaz, amelyet az Újszövetség használ: 12-ben egyedül, az 1Kir 18:24-ben pedig Illés hívásánál, ahol a héber hívás-ige kétszer szerepel, és a görög a Baál prófétáinak hívását a kiáltás igéjével (βοάω, boaó) adja vissza. A 2Móz 33:19-ben és a 34:5-ben ugyanennek a szócsaládnak egy másik tagja, az előtag nélküli καλέω (kaleó) áll. A Zsolt 116:17-ben az itt használt görög szövegkiadásban hiányzik a segítségül hívás mondata (l. a nyitott kérdéseket). A görög fordító tehát a formulát többnyire a segítségül hívás igéjével hozza; az Úr Mózesnek tett ígéretében és a hozzá tartozó jelenetben az előtag nélküli igét írja.
+**Jelentősége:** a héber hívás-ige görög megfelelőiből a héber szó „Megfelelők a másik nyelven” pontja 49 különböző szót sorol fel, a formula helyein viszont a görög fordítás többnyire ugyanazt az igét választja. A 16 ószövetségi versből 13-ban az ἐπικαλέω (epikaleó) áll, ugyanaz, amelyet az Újszövetség használ: 12-ben egyedül, az 1Kir 18:24-ben pedig Illés hívásánál, ahol a héber hívás-ige kétszer szerepel, és a görög a Baál prófétáinak hívását a kiáltás igéjével (βοάω, boaó) adja vissza. A 2Móz 33:19-ben és a 34:5-ben ugyanennek a szócsaládnak egy másik tagja, az előtag nélküli καλέω (kaleó) áll. A Zsolt 116:17-ben az itt használt görög szövegkiadásban hiányzik a segítségül hívás mondata (l. a nyitott kérdéseket). A görög fordító tehát a formulát többnyire a segítségül hívás igéjével hozza; az Úr Mózesnek tett ígéretében és a hozzá tartozó jelenetben az előtag nélküli igét írja.
 
 <!-- ADAT-HIV: lexikon_hivatkozasok.tsv | szotar=SECE_G; strong=G1941; entry_id=G1941; jelentes_szam=részlet -->
 
