@@ -3,7 +3,7 @@ feladat: 274
 cim: A B38 négy elavult rokon nyelvi sora a BDB írott alakjával, a H7121 arámi jelzésével (F241-K12), két kis F270-utómunkával
 kod: B38IRAS
 tipus: feladat
-allapot: nem_indult
+allapot: dontesre_var
 ag: claude/f274-b38-iras
 fazis: folyamat
 munka: adat
@@ -13,7 +13,7 @@ alap: 9af8dc0f
 merce_vakfolt: a független ellenőr a négy (öt) sor alakját a B24 és a BDB-szöveg ellenében méri, a rokon nyelvi alak nyelvészeti helyességét (pl. a vokalizációt) nem; a lapon csak a három motívum (ISTENTISZT, HAMART) látszik, más motívum lapját a sorok nem érintik
 szerkeszto_szava: „Igen, indítsd” (2026-12-07, chat az integrátoron át)
 ad: a B38 (adat/visszhang_megfelelok.tsv) négy elavult sorában (ISTENTISZT H7121 arab; HAMART H2554 arab, H6087 etióp, H6087 arab) az írott alak a B24 / BDB-szöveg szerint áll, ellenőrzés- és provenienciamezővel, és a H7121 arámi „romlott” jelzése a mai BDB-szöveghez igazodik; a lap 4.8 rokon nyelvi táblájában a négy sor írott alakkal jelenik meg; az s4.p7.csalad.gorog sablonsor döntésmezője a jóváhagyást mondja; a VPS két helyi olvasó-bukása illeszkedik az ismert helyi bukások listájára
-kovetkezo: "A gazda (VPS): a brief 1–6. lépése"
+kovetkezo: "Te: F241-K13 (E28: a kiadott HAMART-lap 4.8-a) — naplok/F274_jelentes.md „Kérdés az integrátornak”; utána a gazda: zárás, PR"
 olvas: [adat/visszhang_megfelelok.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/SEMA.md, naplok/F270_kerdes.md, naplok/F270_jelentes.md]
 ir: [adat/visszhang_megfelelok.tsv, adat/lapgen_sablonok.tsv, adat/ismert_helyi_bukasok.tsv, naplok/F274_jelentes.md, nyitott/uj/f274-b38-iras.md]
 fugg: []

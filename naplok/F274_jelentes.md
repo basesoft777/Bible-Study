@@ -1,0 +1,45 @@
+# F274 — a B38 négy elavult rokon nyelvi sora a BDB írott alakjával (F241-K12): jelentés
+
+**A szerkesztő szava:** „Igen, indítsd” — a mért eredmény: a B38 öt elavult sora (ISTENTISZT H7121 arab és arámi; HAMART H2554 arab, H6087 etióp és arab) helyett hat írott alakos sor áll (a H7121 arab két BDB-tétele két sorban), két kézzel (kinyerő claude-opus-5-5, ellenőr claude-sonnet-5-5, mind „jo”), a B38 többi 279 sora bájtra azonos; a lapon a 4.8 rokon nyelvi tábla öt sora írott alakkal és kiejtéssel áll, a H7121 arámi „romlott” megjegyzése megszűnt; a visszaesés-kapu mindhárom lapon RENDBEN. Nyitott: a független ellenőr 1. eltérése (E28: a kiadott HAMART-lap változna új kiadási sor nélkül) — az integrátor döntése; a #22 VPS-illesztése (N-F274a, az F245 fájlja).
+
+*FELADATOK #274 · brief: `F274_B38IRAS_BRIEF.md` · ág: `claude/f274-b38-iras` · gép: VPS · modell: a gazda claude-opus-5-5 (a brief `modell: opus`: egyezik); az átnéző és a végrehajtók claude-sonnet-5-5; a független ellenőr claude-fable-5-2 · a befogadás és a végrehajtás ugyanebben a sessionben: egyszeri kivétel a `/befogad` „külön session” szabálya alól (az integrátor, local_98e56ad9, 2026-12-07) · munkaidő: kb. 12:10–13:25 (a befogadástól a jelentésig, a commit-időbélyegek és a futások szerint) · proveniencia: `scope=B38 (adat/visszhang_megfelelok.tsv), ISTENTISZT-001, HAMART-001 | forras=BDB_teljes_unabridged.tsv, BDB_rokon_irasok.tsv (B24), lapgen_gyors_proba.py --osszevet ~/.pardes/f270/uj5 | ts=2026-12-07`*
+
+## A mérés
+
+| sor | régi | új (alak · kiejtés) | forrás |
+|---|---|---|---|
+| ISTENTISZT H7121 arab | alak nélkül, „írás nélkül adja” | قَرَأَ · kara'a (hangosan olvas, recitál) — és külön sor: القُرْآنُ · al-kurán (a Korán) | BDB_teljes és B24 (BDB08931); az القُرْآنُ csak a B24-ben (a BDB_teljes-ben romlott átírás) |
+| ISTENTISZT H7121 arámi | alak nélkül, „romlott” | קְרָא · kerá | B24 (Sefaria); a BDB_teljes szócikkében ma is „קְלרא” |
+| HAMART H2554 arab | alak nélkül | حَمِسَ · hamisza | BDB_teljes és B24 (BDB03196) |
+| HAMART H6087 etióp | alak nélkül | ዐጸበ · aszaba | BDB_teljes és B24 (BDB07514, I. szócikk) |
+| HAMART H6087 arab | alak nélkül | غَضِبَ · gadiba („dubious”) | BDB_teljes és B24 (BDB07514); a BDB07521 عَضَبَ-ja nem ide tartozik |
+
+- **Összevetés:** `megfelelo_kinyer.py beolvas`: 284 → 285 sor; a régi öt sor törlése szkripttel, soronként összevetve (csak a célsorok), a diff 6+/5−; `ellenoriz`: 0 hiba.
+- **A lapon** (`~/.pardes/f274/uj2`): ISTENTISZT `| קָרָא (kárá) — … | arámi קְרָא (kerá) | hív, stb. | — |`, `| … | arab القُرْآنُ (al-kurán) · قَرَأَ (kara'a) | a Korán; hangosan olvas, recitál (a Korán) | — |`; HAMART `arab حَمِسَ (hamisza)`, `etióp ዐጸበ (aszaba)`, `arab غَضِبَ (gadiba) … BDB szerint bizonytalan vagy ritka`. Az `IRAS_NELKUL` kapu 0. Visszaesés-kapu: TEREMT RENDBEN · HAMART RENDBEN (az elfogadott növekedésen túl: 1) · ISTENTISZT RENDBEN.
+- **A H7121 arab sor kettébontása:** az első gyors próbán a lap „arab قَرَأَ (kara'a) · القُرْآنُ (kara'a)” alakot írt: a generátor a nem héber írású alakokhoz a kiejtésmező első tagját adja (N-F274b). A BDB két tételt mond, ezért két sor (F274.4).
+
+## Utómunkák
+
+- `adat/lapgen_sablonok.tsv` `s4.p7.csalad.gorog`: a `dontes` mező „szerkesztői döntés (az integrátor, 2026-12-07; F241-K9 2.)” (F274.1).
+- `adat/ismert_helyi_bukasok.tsv`: új `teszt_sebesseg.py` sor, VPS-feltétellel, `megmert` 2026-12-07 main@bbb78f91; a minta a két mért útvonalra szűkítve; a `minosit` a valódi kimeneten: `ismert` (F274.3, F274.5).
+- **Nem teljesült:** a tételmérce #22 a VPS-en nem minősül ismert helyi bukásnak. Nem a minta vagy a feltétel hibája: a `*` sort a `minosit` csak azonosítatlan bukásnál nézi, a nevesített sor a `setattr`-os teszt miatt nem írható; a javítás az `eszkozok/ismert_helyi_kapu.py`-ban van, amelyet a futó F245 ír. Nyitott tétel: N-F274a.
+
+## A független ellenőrzés (DT919; claude-fable-5-2): `ELTÉRÉS: 4 tétel`
+
+| # | eltérés | besorolás | állapot |
+|---|---|---|---|
+| 1 | E28: a kiadott `lexikon/HAMART-001_TUDOMANYOS.md` tartalma változna új `adat/kiadasok.tsv`- vagy `adat/lap_javitasok.tsv`-sor nélkül (a 4.8 három sora) | az integrátor döntése (lapkiadás / lap-javítás) | **vár** |
+| 2 | a #22 a VPS-en nem minősül ismertnek | a jelentés kimondja, nyitott tétel az F245 felé | N-F274a |
+| 3 | a sebesség-sor mintája túl tág (az SQL-szám bukását is elfedné) | javítva: a minta a két útvonalra, a vakfolt az `ok` mezőben | F274.5 |
+| 4 | a H7121 arámi megjegyzése jelöletlen értelmezés („ugyanennek az arámi szónak a szír írása”) | javítva: „a BDB az arámi alatt szír betűs alakot is ad (ܩܪܳܐ)” | F274.5 |
+
+Az ellenőr megjegyzései (nem tétel): a H7121 arab jelentése a régi sorból öröklött; a lap az összevont arab sorban a főnevet teszi az ige elé (a tábla sorrendje az alak szerinti).
+
+## Kérdés az integrátornak (F241-K13)
+
+A független ellenőr 1. eltérése: a PR-on az E28 a kiadott HAMART-001 lapot védi, és a 4.8 három sora (H2554 arab, H6087 etióp és arab) a B38-javítás miatt változna. Mi legyen: `/lap-javit HAMART-001` sor a három helyre (az `adat/lap_javitasok.tsv`-be), új kiadás, vagy a lap a következő kiadásig változatlan marad (és az E28 hogyan megy át)? Az ISTENTISZT-001 befagyasztott, ott az E28 nem mér.
+
+## Talált hibák
+
+- N-F274a, N-F274b (fent).
+- A korábbi F270-sorok (HF40 maradéka, H8034 Strong-fenntartás, `egyezik()` igekötő) változatlanul a következő generátoros kör bemenete.
