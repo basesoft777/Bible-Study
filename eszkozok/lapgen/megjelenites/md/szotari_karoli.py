@@ -70,30 +70,6 @@ def megfelelok(iro, ny, modell, keret, szo_iras, szo_nevelovel):
     forrassor(iro, ny, keret, FORRASOK_MEGFELELOK, m.eredeti)
 
 
-def _kereses_mondatok(ny, kereses):
-    """A 4.14 következtető mondatai (F270, K8): a Károliban kereső olvasó mért találata kulcsszavanként (és
-    kombinációnként), majd a záró vagy a megbízhatóságot kimondó mondat."""
-    nev = lambda szo: ny.s('s4.idezett.nevelovel', idezett=_idezett(ny, szo))   # noqa: E731
-    kulcsok = kereses.kulcsszavak
-    if len(kulcsok) == 1:
-        k = kulcsok[0]
-        if k.hiany:
-            mondatok = [ny.s('s4.p14.kov.egy.hiany', kulcsszo=nev(k.kulcsszo), talalat=k.talalat, motivum=k.motivum,
-                             hiany=k.hiany)]
-        else:
-            mondatok = [ny.s('s4.p14.kov.egy', kulcsszo=nev(k.kulcsszo), talalat=k.talalat, motivum=k.motivum)]
-    else:
-        elemek = [ny.s('s4.p14.kov.elem.hiany', kulcsszo=nev(k.kulcsszo), talalat=k.talalat, motivum=k.motivum,
-                       hiany=k.hiany) if k.hiany else
-                  ny.s('s4.p14.kov.elem', kulcsszo=nev(k.kulcsszo), talalat=k.talalat, motivum=k.motivum)
-                  for k in kulcsok]
-        elemek += [ny.s('s4.p14.kov.egyutt', kulcsszavak=tuple(nev(szo) for szo in e.kulcsszavak), talalat=e.talalat,
-                        motivum=e.motivum) for e in kereses.egyutt]
-        mondatok = [ny.s('s4.p14.kov.tobb', elemek=tuple(elemek))]
-    mondatok.append(ny.s('s4.p14.kov.zaro' if kereses.zaro else 's4.p14.kov.megbizhato'))
-    return mondatok
-
-
 def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
     mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
@@ -111,7 +87,16 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
             for g in m.mogott)))
     elif not m.hamis_szam:
         mondatok.append(ny.s('s4.p14.hamis.nincs'))
-    mondatok.extend(_kereses_mondatok(ny, m.kereses))
+    if not m.rejtett and not m.hamis_szam:
+        mondatok.append(ny.s('s4.p14.kov.megbizhato'))
+    else:
+        kulcsszavak = tuple(ny.s('s4.idezett.nevelovel', idezett=_idezett(ny, szo))
+                            for k in m.kulcsok for szo in k.kulcsszavak)
+        if m.rejtett:
+            mondatok.append(ny.s('s4.p14.kov.rejtettel', kulcsszavak=kulcsszavak, talalat=m.talalat,
+                                 szazalek=m.teves_szazalek, rejtett=len(m.rejtett)))
+        else:
+            mondatok.append(ny.s('s4.p14.kov', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
 
 

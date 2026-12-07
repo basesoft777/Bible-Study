@@ -1,5 +1,5 @@
 """F270, E csoport: a kész lapot néző kapuk a 2. szakasz fajtáihoz (HOMOGRAF_SZOLAP, CSALAD_PONTOS, ZARO_CSALAD,
-MARK_MOTIVUMVERS, KAROLI_KERESES, EREDET_GYOK, IRAS_NELKUL) és a BDB_PELDA_CIMKE kiterjesztése a 4.2-es kártya olvasói
+MARK_MOTIVUMVERS, EREDET_GYOK, IRAS_NELKUL) és a BDB_PELDA_CIMKE kiterjesztése a 4.2-es kártya olvasói
 soraira. Fajtánként egy ismerten rossz és egy ismerten jó sor (a valódi lapok rövid részletei, kézzel épített nyommal).
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_e
@@ -41,10 +41,10 @@ def _t(fajta, sorok, **hivo):
 
 
 class E_Szerkezet(unittest.TestCase):
-    def test_huszonketto_fajta(self):
-        self.assertEqual(len(hibafajta.FAJTAK), 22)
+    def test_huszonegy_fajta(self):
+        self.assertEqual(len(hibafajta.FAJTAK), 21)
         self.assertEqual([f[0] for f in hibafajta.FAJTAK[15:]],
-                         ['HOMOGRAF_SZOLAP', 'CSALAD_PONTOS', 'ZARO_CSALAD', 'MARK_MOTIVUMVERS', 'KAROLI_KERESES',
+                         ['HOMOGRAF_SZOLAP', 'CSALAD_PONTOS', 'ZARO_CSALAD', 'MARK_MOTIVUMVERS',
                           'EREDET_GYOK', 'IRAS_NELKUL'])
 
 
@@ -145,71 +145,6 @@ class E4_MarkMotivumvers(unittest.TestCase):
 
     def test_hivo_nelkul_nincs_talalat(self):
         self.assertEqual(_t('MARK_MOTIVUMVERS', [self._sor('1Móz 26:35')]), [])
-
-
-def _kov(*elemek):
-    """Egy 4.14 sor a (szöveg, kulcs, értékek) elemekkel."""
-    szoveg = ' '.join(r for r, _k, _v in elemek)
-    return _sor(szoveg, *[(r, _h(k, **v)) for r, k, v in elemek])
-
-
-JO_KOV = [('a „hív” 257 verset ad, ebből 14 a motívum helye', 's4.p14.kov.elem',
-           dict(kulcsszo='a „hív”', talalat='257', motivum='14')),
-          ('a „segítségül” 67 verset ad, ebből 18 a motívum helye', 's4.p14.kov.elem',
-           dict(kulcsszo='a „segítségül”', talalat='67', motivum='18')),
-          ('a „hív” és a „segítségül” együtt keresve 40 verset ad, ebből 14 a motívum helye', 's4.p14.kov.egyutt',
-           dict(kulcsszavak='a „hív” és a „segítségül”', talalat='40', motivum='14'))]
-SZAMLALO = {'hív': 257, 'segítségül': 67, ('hív', 'segítségül'): 40}
-
-
-def _szamlalo(k):
-    return SZAMLALO[k]
-
-
-class E6_KaroliKereses(unittest.TestCase):
-    def _kov(self, modosit=None, plusz=()):
-        elemek = [list(e) for e in JO_KOV]
-        if modosit:
-            modosit(elemek)
-        return [_kov(*[tuple(e) for e in elemek], *plusz)]
-
-    def test_jo(self):
-        self.assertEqual(_t('KAROLI_KERESES', self._kov(), karoli_talalat=_szamlalo), [])
-        self.assertEqual(_t('KAROLI_KERESES', self._kov()), [])
-
-    def test_rossz_ketszer_allo_kulcsszo(self):
-        plusz = [('a „hív” 257 verset ad, ebből 14 a motívum helye', 's4.p14.kov.elem',
-                  dict(kulcsszo='a „hív”', talalat='257', motivum='14'))]
-        t = _t('KAROLI_KERESES', self._kov(plusz=plusz), karoli_talalat=_szamlalo)
-        self.assertEqual(len(t), 1)
-        self.assertIn('kétszer', t[0].reszlet)
-
-    def test_rossz_a_szam_eltér_a_keresestol(self):
-        def modosit(elemek):
-            elemek[0][2] = dict(kulcsszo='a „hív”', talalat='35', motivum='14')
-        t = _t('KAROLI_KERESES', self._kov(modosit), karoli_talalat=_szamlalo)
-        # a 35-nél több „együtt” (40) is ellentmond: a számláló és az együtt-szabály is jelez
-        self.assertEqual(len(t), 2)
-        self.assertTrue(any('257' in x.reszlet for x in t))
-
-    def test_rossz_a_motivum_tobb_a_talalatnal(self):
-        def modosit(elemek):
-            elemek[1][2] = dict(kulcsszo='a „segítségül”', talalat='67', motivum='70')
-        t = _t('KAROLI_KERESES', self._kov(modosit), karoli_talalat=_szamlalo)
-        self.assertEqual(len(t), 1)
-        self.assertIn('motívum helye', t[0].reszlet)
-
-    def test_rossz_az_egyutt_tobb_a_tagjainal(self):
-        def modosit(elemek):
-            elemek[2][2] = dict(kulcsszavak='a „hív” és a „segítségül”', talalat='90', motivum='14')
-        t = _t('KAROLI_KERESES', self._kov(modosit))
-        self.assertEqual(len(t), 1)
-        self.assertIn('együtt', t[0].reszlet)
-
-    def test_valodi_szamlalo(self):
-        import lapgen_gyors_proba as gyors
-        kereso = gyors.karoli_talalat_be()
-        self.assertEqual((kereso('hív'), kereso(('hív', 'segítségül'))), (257, 40))
 
 
 def _gyok_sorok(gyok_van, eredet_nincs):

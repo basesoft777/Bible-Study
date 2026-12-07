@@ -191,20 +191,6 @@ def motivum_versek_be(motivum, gyoker=ROOT):
                      for v in karoli.versek(s.igehely))
 
 
-def karoli_talalat_be(gyoker=ROOT):
-    """`karoli_talalat(kulcsszó | kulcsszavak tuple-je) -> int` (F270, K8): a teljes Károliban kereső olvasó találata (a
-    `bemenet.karoli_kereso` indexéből; tuple esetén a szavak együtt keresve: a találatok metszete)."""
-    from lapgen import bemenet
-    from lapgen.bemenet import karoli_kereso as kereso_be
-    kereso = kereso_be.karoli_kereso(bemenet.Bemenet(gyoker))
-
-    def karoli_talalat(kulcsszavak):
-        szavak = (kulcsszavak,) if isinstance(kulcsszavak, str) else tuple(kulcsszavak)
-        return len(set.intersection(*(kereso.versek(k) for k in szavak)))
-
-    return karoli_talalat
-
-
 def irott_alak_be(gyoker=ROOT):
     """`irott_alak(strong, nyelv) -> bool` (F270, HF41): a BDB-gyorsítótárban (B24) van-e írott alak a (Strong, nyelv)
     párra (`bemenet.nyelvi_hatter.b24_irott_alakok`)."""
@@ -237,7 +223,7 @@ def kapu(lapok, sablonok, konyvek=None, csoportok=None, szo=None, hivo=None):
     """{nézet: [Talalat]} a kész sorokon; `konyvek` híján a bemeneti rétegből. A `csoportok` a laphoz (motívumonként)
     tartozó csoportok (`csoportok_be`); nélkülük a `CSOPORT_ELSO` kapu nem talál. A `szo` a (`szo_all`, `versek`) pár
     (`szo_be`); nélküle a 12–15. fajta nem talál. A `hivo` a 16–22. fajta hívó-adata: szótár a `homograf`,
-    `motivum_versek`, `karoli_talalat`, `irott_alak`, `strong_szohoz` kulccsal (`homograf_be` stb.); nélküle a hívó-adatot igénylők nem
+    `motivum_versek`, `irott_alak`, `strong_szohoz` kulccsal (`homograf_be` stb.); nélküle a hívó-adatot igénylők nem
     találnak."""
     from lapgen import hibafajta
     konyvek = konyvek_be() if konyvek is None else konyvek
@@ -323,7 +309,7 @@ def main(argv=None):
         return 2
     sablonok = sablonok_be()
     konyvek = konyvek_be()
-    homograf_, karoli_talalat_, irott_alak_ = homograf_be(), karoli_talalat_be(), irott_alak_be()
+    homograf_, irott_alak_ = homograf_be(), irott_alak_be()
     strong_szohoz_ = strong_szohoz_be()
     t_ossz = time.perf_counter()
     bukas, jelzes, tsv_sorok = [], [], []
@@ -355,7 +341,7 @@ def main(argv=None):
         csoportok = csoportok_be(azonosito)
         szo = szo_be()
         hivo = {'homograf': homograf_, 'motivum_versek': motivum_versek_be(azonosito),
-                'karoli_talalat': karoli_talalat_, 'irott_alak': irott_alak_,
+                'irott_alak': irott_alak_,
                 'strong_szohoz': strong_szohoz_}
         for nezet, sorok in lapok.items():
             t1 = time.perf_counter()

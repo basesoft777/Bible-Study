@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Huszonkét fajta van:
+(ahol a fajta másképp nincs megadva). Huszonegy fajta van:
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -38,10 +38,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
     részen nem szerepel (F270, HF39). Nyomból mér.
 19. `MARK_MOTIVUMVERS` — a 4.2 „a motívum helye” jelölés (`s4.p2.jel.mark`) verse nem a motívum verse (F270, HF30). A
     `motivum_versek` a hívótól.
-20. `KAROLI_KERESES` — a 4.14 keresési mondata (`s4.p14.kov.*`): kétszer álló kulcsszó, `motivum > talalat`, az „együtt” elem
-    találata nagyobb a tagjaiénál, vagy a találat nem a `karoli_talalat` számlálóé (F270, K8).
-21. `EREDET_GYOK` — a 4.8-ban egy szóhoz gyöksor és „a BDB-ben nincs adat a gyökéről” is áll (F270, HF40). Nyomból mér.
-22. `IRAS_NELKUL` — a 4.8 rokon nyelvi sor „írás nélkül”, de az `irott_alak(strong, nyelv)` igaz (F270, HF41).
+20. `EREDET_GYOK` — a 4.8-ban egy szóhoz gyöksor és „a BDB-ben nincs adat a gyökéről” is áll (F270, HF40). Nyomból mér.
+21. `IRAS_NELKUL` — a 4.8 rokon nyelvi sor „írás nélkül”, de az `irott_alak(strong, nyelv)` igaz (F270, HF41).
 
 A 8. fajta (F270, HF-K4) a 4.2-es kártya olvasói soraiban álló, címke nélküli `idezet:B18` glosszát is méri.
 
@@ -94,7 +92,6 @@ FAJTAK = (
     ('CSALAD_PONTOS', 'a 4.7 szócsaládjának tagja ugyanott pontos megfelelőként is áll'),
     ('ZARO_CSALAD', 'a 4.7 zárómondata mellett a szócsalád görög tagja a görög részen nem áll'),
     ('MARK_MOTIVUMVERS', 'a 4.2 „a motívum helye” jelölés verse nem a motívum verse'),
-    ('KAROLI_KERESES', 'a 4.14 keresési mondata önmagának vagy a Károli-keresés számának ellentmond'),
     ('EREDET_GYOK', 'a 4.8 szó gyökéről is áll adat, és „a BDB-ben nincs adat a gyökéről”'),
     ('IRAS_NELKUL', 'a 4.8 rokon nyelvi sor „írás nélkül”, de a BDB-gyorsítótárban írott alak áll'),
 )
@@ -925,15 +922,12 @@ def _pont_hozzarendeles(cs_sorok, versek, szo_all):
     return ki
 
 
-# --- 16-22. a F270 2. szakaszának kapui (a kész lapot nézik) -----------------------------------------------------------
+# --- 16-21. a F270 2. szakaszának kapui (a kész lapot nézik) -----------------------------------------------------------
 _SZO_LINK_RX = re.compile(r'\(/szo/(G\d+)\)')
 _GOROG_SZO_RX = re.compile('[Ͱ-Ͽἀ-῿]+')
 _CSALAD, _PONTOS_HEBER = 's4.p7.csalad', 's4.p7.pontos.heber'
 _ZARO_GOROG = ('s4.p7.zaro.tobbi', 's4.p7.zaro.mind')
 _MARK = 's4.p2.jel.mark'
-_KOV_KULCSSZO = ('s4.p14.kov.egy', 's4.p14.kov.egy.hiany', 's4.p14.kov.elem', 's4.p14.kov.elem.hiany')
-_KOV_EGYUTT = 's4.p14.kov.egyutt'
-_IDEZETT_RX = re.compile('„([^”]+)”')
 _EREDET_NINCS_GYOK = 's4.p8.eredet.bdb_gyok.nincs'
 _IRAS_NELKUL_ELO = 's4.p8.rokon.megj.iras'
 
@@ -1008,46 +1002,6 @@ def _mark_motivumvers(cs, motivum_versek):
             for vers in [str(_ertek(e[2], 'vers') or '').strip()] if vers and vers not in motivum_versek]
 
 
-def _kulcsszo(hivas, nev='kulcsszo'):
-    m = _IDEZETT_RX.search(str(_ertek(hivas, nev) or ''))
-    return m.group(1) if m else None
-
-
-def _karoli_keres(cs, karoli_talalat):
-    """[(hely, részlet)]: a 4.14 keresési mondata (F270, K8): ugyanaz a kulcsszó kétszer nem áll; minden elemben
-    `motivum ≤ talalat`; az „együtt” elem `talalat`-ja legfeljebb a tagjaié közül a legkisebb; ha a hívó számlálót ad
-    (`karoli_talalat(kulcsszavak) -> int`, kulcsszavak: egy szó vagy a szavak tuple-je, együtt keresve), a `talalat`
-    azzal egyezik. A kulcsszavakat a nyom értékeiből veszi (az idézőjeles szavakból), nem a mondat szövegéből."""
-    ki, lattak, szamok = [], set(), {}
-    for e in _hivasok(cs, _KOV_KULCSSZO):
-        szo, talalat, motivum = _kulcsszo(e[2]), _szamertek(e[2], 'talalat'), _szamertek(e[2], 'motivum')
-        if szo is None or talalat is None:
-            continue
-        if szo in lattak:
-            ki.append((e[0], 'a(z) „%s” kulcsszó kétszer áll a mondatban' % szo))
-        lattak.add(szo)
-        szamok.setdefault(szo, talalat)
-        if motivum is not None and motivum > talalat:
-            ki.append((e[0], 'a(z) „%s” elemben a motívum helye (%d) több, mint a találat (%d)' % (szo, motivum, talalat)))
-        if karoli_talalat is not None and karoli_talalat(szo) != talalat:
-            ki.append((e[0], 'a(z) „%s” találata %d, a Károli-keresés %d' % (szo, talalat, karoli_talalat(szo))))
-    for e in _hivasok(cs, (_KOV_EGYUTT,)):
-        tagok = _IDEZETT_RX.findall(str(_ertek(e[2], 'kulcsszavak') or ''))
-        talalat, motivum = _szamertek(e[2], 'talalat'), _szamertek(e[2], 'motivum')
-        if len(tagok) != len(set(tagok)):
-            ki.append((e[0], 'az együtt keresett kulcsszavak között kétszer áll egy szó: %s' % ', '.join(tagok)))
-        if talalat is None or not tagok:
-            continue
-        if motivum is not None and motivum > talalat:
-            ki.append((e[0], 'az együtt elemben a motívum helye (%d) több, mint a találat (%d)' % (motivum, talalat)))
-        tagszamok = [szamok[t] for t in tagok if t in szamok]
-        if tagszamok and talalat > min(tagszamok):
-            ki.append((e[0], 'az együtt találata (%d) több, mint a tagjai közül a legkisebbé (%d)' % (talalat, min(tagszamok))))
-        if karoli_talalat is not None and karoli_talalat(tuple(tagok)) != talalat:
-            ki.append((e[0], 'az együtt találata %d, a Károli-keresés %d' % (talalat, karoli_talalat(tuple(tagok)))))
-    return ki
-
-
 def _benne(kulso, e):
     return kulso[0] <= e[0] and e[1] <= kulso[1]
 
@@ -1108,19 +1062,19 @@ def _konyv_rx(konyvek):
 
 
 def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, versek=None, homograf=None,
-              motivum_versek=None, karoli_talalat=None, irott_alak=None, strong_szohoz=None):
+              motivum_versek=None, irott_alak=None, strong_szohoz=None):
     """[Talalat]: a hét fajta találatai a kész lap sorain, sor és oszlop szerint rendezve. A `sablonok` (opcionális)
     `{sablonkulcs: sablonmondat}`: a nyommal mért 6. fajta (iv) pontjához. A `konyvek` a magyar könyvrövidítések
     (a hívó adja, a bemeneti réteg `b63_konyvek`-jéből; a kapu fájlt nem olvas): nélkülük a könyvrövidítés előtti
     névelő és az igehely előtti szám nem ismerhető fel. A `csoportok` (opcionális): a motívum csoportjai, mindegyik az
     igehely-kódok halmaza (a hívó adja; a kapu fájlt nem olvas): a 11. fajtához; nélkülük az nem talál. A `szo_all`
     (hívható: `(strong_kod, vers_kod) -> bool`, a szó áll-e a versben) a 12–15., a `versek` (hívható: `(igehely_kod) ->
-    tuple(vers_kod)`, a tartomány Károli-versei) a 13. és 15. fajtához kell (a hívó adja); nélkülük azok nem találnak. A 16–22. fajtához (F270, 2. szakasz) a hívó adja: `homograf` (a tulajdonnévi
+    tuple(vers_kod)`, a tartomány Károli-versei) a 13. és 15. fajtához kell (a hívó adja); nélkülük azok nem találnak. A 16–21. fajtához (F270, 2. szakasz) a hívó adja: `homograf` (a tulajdonnévi
     homográf Strong-számok halmaza, `{'G4195', …}`), `motivum_versek` (a motívum helyeinek igehely-kódjai),
-    `karoli_talalat` (`(kulcsszó | kulcsszavak tuple-je) -> int`, a kereső olvasó találata), `irott_alak`
+    `irott_alak`
     (`(Strong-kód, nyelv) -> bool`, a BDB-gyorsítótárban van-e írott alak), `strong_szohoz` (`szó szövege -> Strong-kód |
     None`: a 4.9-ben nem álló, szótő-sorbeli szóhoz); nélkülük az adott fajta nem talál (a nyomból
-    mért, hívó-adat nélküli fajták — `CSALAD_PONTOS`, `ZARO_CSALAD`, a `KAROLI_KERESES` belső ellentmondásai,
+    mért, hívó-adat nélküli fajták — `CSALAD_PONTOS`, `ZARO_CSALAD`,
     `EREDET_GYOK` — mindig mérnek)."""
     cs_sorok = _sorok(sorok, _konyv_rx(konyvek))
     ki, lattak = [], set()
@@ -1158,8 +1112,6 @@ def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, 
             fel('HOMOGRAF_SZOLAP', cs, o, r)
         for o, r in _mark_motivumvers(cs, motivum_versek):
             fel('MARK_MOTIVUMVERS', cs, o, r)
-        for o, r in _karoli_keres(cs, karoli_talalat):
-            fel('KAROLI_KERESES', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)

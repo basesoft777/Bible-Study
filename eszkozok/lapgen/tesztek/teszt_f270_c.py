@@ -1,26 +1,21 @@
 """F270.C (HF26, HF28, K8): a 4.13–4.14 Károli-szótár hibafajtái kis egységeken és a valódi adaton (lapgenerálás nélkül).
 
 C-1 (HF26) a 4.13 magyar szavai: a motívum szavához nem tartozó Károli-szó kiesik a szólistából;
-C-2 (HF28) a rejtett párhuzam sora csak a hiányzó kulcsszavak eredeti szavát nevezi meg;
-C-3 (K8) a 4.14 következtető mondata a teljes Károliban kereső olvasó mért találata.
+C-2 (HF28) a rejtett párhuzam sora csak a hiányzó kulcsszavak eredeti szavát nevezi meg.
+(A C-3 tesztje a saját commitjában érkezik.)
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_c
 """
-import importlib
 import sys
 import unittest
 from types import SimpleNamespace
 
 import kozos  # noqa: F401  (az útvonalat állítja be)
 from lapgen import bemenet
-from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
-from lapgen.megjelenites.md import szotari_karoli as MD
 from lapgen.szamitas import szocikkek as SZ
 from lapgen.szamitas import szotari_karoli as SK
-from lapgen.szoveg import Igehely, MotivumId, kiiras
-
-NYELV = importlib.import_module('lapgen.bemenet.nyelv')   # a csomag `nyelv` függvénye eltakarja a modult
+from lapgen.szoveg import Igehely, MotivumId
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -46,10 +41,6 @@ def _szamolo(sorok, parok=None, versek=None):
     sz.nyelvtani = lambda strong: strong.startswith('H9')
     sz.adat_kod = lambda kod: kod
     return sz
-
-
-def _szoveg(lathato):
-    return kiiras(lathato).szoveg
 
 
 _VALODI = {}
@@ -150,134 +141,6 @@ class C2_RejtettSor(unittest.TestCase):
         # a hiányzó kulcsszó helye nem derül ki: a teljes kombináció (nem találunk ki tagot)
         tagok[(kombo, 'hív')] = frozenset()
         self.assertEqual(sz.rejtett([sor], kulcs, tagok)[0][2], kombo)
-
-
-class C3_Kereses(unittest.TestCase):
-    """K8: a 4.14 következtető mondata a teljes Károlin mért keresés."""
-
-    @staticmethod
-    def _kicsi():
-        versek = {'1Móz 1:1': 'És hívá az Úr nevét.', '1Móz 1:2': 'Hívának őt.', '1Móz 1:3': 'A név és a hívni.',
-                  '1Móz 1:4': 'Más szó.'}
-        sorok = [_sor('1Móz 1:1', ['H0001'], 'hívá'), _sor('1Móz 1:3', ['H0001'], 'név')]
-        sz = _szamolo(sorok, versek=versek)
-        # az olvasó keresőtáblája: a „hív” a „hívá” és a „Hívának” alakokból, a „név” a „nevét”-ből
-        kereso = {'hív': {'hívá', 'Hívának'}, 'név': {'nevét'}}
-        sz._kereso = kereso_be.KeresoIndex(kereso, list(versek.items()), set())
-        return sz, sorok
-
-    def test_kulcsszavankent_talalat_motivum_hiany(self):
-        sz, sorok = self._kicsi()
-        kombo = frozenset({'H0001'})
-        ker = sz.kereses(sorok, {kombo: ['hív']})
-        (hiv,) = ker.kulcsszavak
-        self.assertEqual((hiv.talalat, hiv.motivum, hiv.hiany), (2, 1, 1))   # 1:1 és 1:2; ebből a motívumé 1:1; 1:3 hiány
-        self.assertEqual(ker.egyutt, ())
-        self.assertTrue(ker.zaro)   # a hiány > 0
-
-    def test_a_szo_maga_is_talalat_es_a_kulcsszo_egyszer_all(self):
-        sz, sorok = self._kicsi()
-        a, b = frozenset({'H0001'}), frozenset({'H0002'})
-        ker = sz.kereses(sorok, {a: ['hív', 'név'], b: ['hív']})
-        self.assertEqual([_szoveg(k.kulcsszo) for k in ker.kulcsszavak], ['hív', 'név'])   # a „hív” egyszer (HF125)
-        nev = ker.kulcsszavak[1]
-        self.assertEqual((nev.talalat, nev.motivum, nev.hiany), (2, 2, 0))   # az „nevét” a szótári alakon, a „név” maga
-
-    def test_index_kotojeles_alak_es_pontos_alak(self):
-        """Az olvasó szabálya: a kötőjeles B55-írásmódot a 2 egymás melletti szó kötőjellel összefűzve találja; a
-        szó maga (`szo_kis` szerint: kis-nagybetű és írásjel nélkül) a keresőtábla nélkül is találat."""
-        index = kereso_be.KeresoIndex({'nekünk': {'Mi-nékünk'}}, [('1Móz 1:1', 'Mi nékünk jó, Úr.'), ('1Móz 1:2', 'Más.')],
-                                      {'Mi-nékünk'})
-        self.assertEqual(index.versek('nekünk'), {0})
-        self.assertEqual(index.versek('ÚR'), {0})
-        self.assertEqual(index.versek('nincs'), set())
-        self.assertEqual((index.sorszam('1Móz 1:2'), index.sorszam('1Móz 9:9')), (1, None))
-
-    def test_egyutt(self):
-        sz, sorok = self._kicsi()
-        kombo = frozenset({'H0001'})
-        ker = sz.kereses(sorok, {kombo: ['hív', 'név']})
-        (egyutt,) = ker.egyutt
-        # a „hív” az 1:1-ben és 1:2-ben, a „név” az 1:1-ben (nevét) és az 1:3-ban (név: maga a szó): együtt az 1:1
-        self.assertEqual((egyutt.talalat, egyutt.motivum), (1, 1))
-
-    def test_valodi_istentiszt_hiv_legalabb_az_olvaso_szama(self):
-        """Valódi adat: az olvasó-szerver „hív”-ra 257, „név”-re 879, „segítségül”-re 67 verset ad; a mi mérésünk
-        nagyobb vagy egyenlő (az olvasó a 9 párosítatlan újszövetségi könyvben nem keres)."""
-        sz, sorok = _valodi('ISTENTISZT-001')
-        kulcs = {k: v for k, v in sz.kulcsszavak(sorok).items() if v}
-        ker = sz.kereses(sorok, kulcs)
-        szamok = {_szoveg(k.kulcsszo): k for k in ker.kulcsszavak}
-        self.assertEqual(list(szamok), ['hív', 'segítségül', 'név'])
-        self.assertGreaterEqual(szamok['hív'].talalat, 257)
-        self.assertGreaterEqual(szamok['név'].talalat, 879)
-        self.assertGreaterEqual(szamok['segítségül'].talalat, 67)
-        for k in ker.kulcsszavak:
-            self.assertLessEqual(k.motivum, k.talalat)
-        self.assertTrue(ker.zaro)
-
-    def test_valodi_hamart_egy_vagy_ketto(self):
-        sz, sorok = _valodi('HAMART-001')
-        kulcs = {k: v for k, v in sz.kulcsszavak(sorok).items() if v}
-        ker = sz.kereses(sorok, kulcs)
-        szamok = {_szoveg(k.kulcsszo): k for k in ker.kulcsszavak}
-        self.assertGreaterEqual(szamok['föld'].talalat, 2474)
-        self.assertGreaterEqual(szamok['átkoz'].talalat, 79)
-        self.assertEqual(ker.egyutt, ())   # egy-egy kulcsszavas kombinációk
-
-
-class _Ny:
-    """Kézi nyelv: a megjelenítő által kért sablonkulcsot és paramétereit adja vissza."""
-    def s(self, kulcs, **parameterek):
-        return (kulcs, parameterek)
-
-
-def _kulcsok(mondatok):
-    return [m[0] for m in mondatok]
-
-
-class C3_Mondatagak(unittest.TestCase):
-    def test_egy_kulcsszo_hiany_nelkul_megbizhato(self):
-        ker = SK.Kereses((SK.KulcsKereses('x', 10, 8, 0),), (), False)
-        self.assertEqual(_kulcsok(MD._kereses_mondatok(_Ny(), ker)), ['s4.p14.kov.egy', 's4.p14.kov.megbizhato'])
-
-    def test_egy_kulcsszo_hiannyal_zaro(self):
-        ker = SK.Kereses((SK.KulcsKereses('x', 10, 8, 2),), (), True)
-        mondatok = MD._kereses_mondatok(_Ny(), ker)
-        self.assertEqual(_kulcsok(mondatok), ['s4.p14.kov.egy.hiany', 's4.p14.kov.zaro'])
-        self.assertEqual(mondatok[0][1]['hiany'], 2)
-
-    def test_tobb_kulcsszo_elemek_es_egyutt(self):
-        ker = SK.Kereses((SK.KulcsKereses('x', 100, 20, 0), SK.KulcsKereses('y', 30, 20, 3)),
-                         (SK.EgyuttKereses(('x', 'y'), 25, 17),), True)
-        mondatok = MD._kereses_mondatok(_Ny(), ker)
-        self.assertEqual(_kulcsok(mondatok), ['s4.p14.kov.tobb', 's4.p14.kov.zaro'])
-        elemek = mondatok[0][1]['elemek']
-        self.assertEqual(_kulcsok(elemek), ['s4.p14.kov.elem', 's4.p14.kov.elem.hiany', 's4.p14.kov.egyutt'])
-        self.assertEqual(elemek[2][1]['talalat'], 25)
-
-    def test_zaro_feltetel(self):
-        """A záró mondat: valamelyik kulcsszónál talalat − motivum > motivum, vagy hiany > 0 (a mérő adja)."""
-        sz, sorok = C3_Kereses._kicsi()
-        kombo = frozenset({'H0001'})
-        # a „név” az 1:1-ben és az 1:3-ban áll, mindkettő a motívum helye, hiány nincs: nem záró
-        ker = sz.kereses(sorok, {kombo: ['név']})
-        self.assertEqual((ker.kulcsszavak[0].talalat, ker.kulcsszavak[0].motivum, ker.kulcsszavak[0].hiany),
-                         (2, 2, 0))
-        self.assertFalse(ker.zaro)
-        # a „hív” 2 találatából 1 a motívumé: talalat − motivum (1) nem nagyobb a motivumnál (1), de hiány van: záró
-        self.assertTrue(sz.kereses(sorok, {kombo: ['hív']}).zaro)
-
-    def test_valodi_mondat_istentiszt(self):
-        """A kész mondat a valódi ISTENTISZT-modellből, a sablontáblával renderelve."""
-        b = bemenet.Bemenet(kozos.GYOKER)
-        ny = NYELV.nyelv(b)
-        p = SK.szamit(SZ.forrasok(b, MotivumId('ISTENTISZT-001')), MotivumId('ISTENTISZT-001')).parhuzam
-        szoveg = _szoveg(ny.s('s4.mondatok', mondatok=tuple(MD._kereses_mondatok(ny, p.kereses))))
-        self.assertIn('a „hív” 257 verset ad, ebből 14 a motívum helye', szoveg)
-        self.assertIn('a motívum 6 helyét viszont nem találja meg', szoveg)
-        self.assertIn('a „név” 879 verset ad, ebből 20 a motívum helye;', szoveg)
-        self.assertTrue(szoveg.endswith('nem a magyar fordítás alapján.'))
 
 
 if __name__ == '__main__':
