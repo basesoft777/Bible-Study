@@ -31,13 +31,13 @@ Rétegenként:
 | M12 (HF20), Jób 1:21, Zsolt 90:3, Zsolt 104:2 | `jeloltek.tsv` `indoklas` (383., 387., 388. sor) | a döntésnapló helyesbítése: új indok, „ \| helyesbítve: F273 …; a régi indok: „…”” |
 | M13 (DT-F273b), Mt 7:16 | `jeloltek.tsv` `indoklas` (783. sor) | ugyanígy; a döntés (elutasítva) és a `dontes_ref` marad |
 
-Mindhárom forrás elejére egy `【NAPLO: F273 …】` sor került (a teljes forrás elolvasása után). Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszevetés: csak a várt sorok változhattak; 5 fájl, 11 módosított és 10 új sor); minden új B76-hash egy élő döntésnapló-indoklásra mutat (a szkript ellenőrizte, a generálás betöltő kapuja sem állt meg).
+Mindhárom forrás elejére egy `【NAPLO: F273 …】` sor került (a teljes forrás elolvasása után). Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszevetés: csak a várt sorok változhattak; 5 fájl, 10 módosított és 10 új sor); minden új B76-hash egy élő döntésnapló-indoklásra mutat (a szkript ellenőrizte, a generálás betöltő kapuja sem állt meg).
 
 *Proveniencia: scope=a 13 minta helyei | forras=~/.pardes/proza_s1_mintak.md (jóváhagyva: DT-F273a, DT-F273b) + adat/jeloltek.tsv, adat/olvasoi_indoklasok.tsv, adat/elofordulasok.tsv, adat/kapcsolatok.tsv, adat/kiadasok.tsv (split('\t')) | ts=2026-12-07 · a kóc a szókörben: scope=naplok/F123_teljesseg_HAMART-001.tsv (proveniencia-oszlop) | forras=split('\t') | n=3 háló (strong 1392, karoli 412, szotar 1073; ts=2026-11-12T18:20Z) | ts=2026-12-07 · a hat tematikus hely: scope=adat/elofordulasok.tsv (HAMART-001, gerinc_elem=tematikus:…) | forras=split('\t') | n=6 | ts=2026-12-07 · a ténymérések: scope=Jel 11:18, Jel 19:2 (G1311, G5351 + G1093); Mt 7:16, Zsid 6:8 (G0173 + G5146); a HAMART genezisi helyei (H0127, n=13); Jób 1:21, Zsolt 90:3, 104:2 (a lánc szavai: 0) | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv (~/.pardes/proza_s1_tenyek.py) | ts=2026-12-07 · a LXX Hós 10:8: scope=Hós 10:8 | forras=konkordancia/LXX_OS/hosea.tsv (ἄκανθα, τρίβολος) | ts=2026-12-07*
 
 ### 1.2 Újragenerálás és mérés
 
-Gyors próba a gép sorában (`eszkozok/gepsor.py futtat --kizarolagos`, `lapgen_gyors_proba.py --kimenet ~/.pardes/proza_s1_uj`, 125,6 mp). A kilépési kód 1, mint az alapon: a három „BUKÁS” sor a hibafajta-kapuk találata, nem generálási hiba; hibaüzenet, „be nem sorolható indoklás” vagy árva B76-sor nincs.
+Gyors próba a gép sorában (`eszkozok/gepsor.py futtat --kizarolagos`, `lapgen_gyors_proba.py --kimenet ~/.pardes/proza_s1_uj`, 125,6 mp). A kilépési kód 1; a három „BUKÁS” sor (az alapnapló is mindhárom lapra írja) a hibafajta-kapuk találata, nem generálási hiba; hibaüzenet, „be nem sorolható indoklás” vagy árva B76-sor nincs.
 
 **A 23 hely a friss lapon** (`~/.pardes/proza_s1_meres.py ~/.pardes/proza_s1_uj`; az alapon mind megvolt):
 
