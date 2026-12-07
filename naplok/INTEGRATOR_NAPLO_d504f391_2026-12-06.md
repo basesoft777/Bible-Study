@@ -19,7 +19,7 @@
 - A szerkesztő BSB OSIS-felvetésére: a tábla kanonikus a repóban; a BSB-nek nincs Károli-tengelye; megkérdeztem, melyik sessionre gondolt.
 - #1045 bent (F268 dontesre_var; d59c32b5 ős).
 - VPS-üzenet: a Z19 SendMessage-ét az app visszatartja. Ez már szabály (CSAPDAK „Két gép”, „Üzenet a VPS-ről”; mért kár 12-02): kérdés a záró üzenet első mondatában + ágon fájlban, válasz az F241_IRANYITAS-ban. Az én indító utasításom hibásan SendMessage-et kért → a Z19-nek javítva. A szerkesztő: „Igen, így legyen” (a meglévő szabályt erősíti, új szabály nem kell). Tanulság az utódnak: VPS-session indítóüzenetébe a CSAPDAK-út, nem SendMessage.
-- #1046 bent (DT-F146kezi; 1606992c ős).
+- #1046 bent (DT1072; 1606992c ős).
 - Z19 eredmény (ág claude/f267-z19-friss-olvaso, 4dcfc5f4, PR még nincs): 306 hely / 136 fajta; S1 48/83, S2 41/128, S3 25/67, S4 22/28; kapu 8/136 fajta, S1-ből 2/82; kapuzaj 95/176 (ISMETLES 49/49, ALLITAS_SZAM 39/42); proza:indoklas_kh 112 hely (37%); külső ítélet 21 → 8 marad, 6 KEZI. Z19 a K1-re (BDB könyvfeloldás) → (a) N-F267a helyőrző, a BDB-maradékkal indul, nem most. Lezárás a Z19-nél (DT1070), /code-review elmarad (nincs kód), egy független ellenőrzés.
 - Z19 PR #1047 (309 hely / 134 fajta; S1 86 / 48). Szúrópróba a VPS-lapon (3 S1): HAMART 3048 „9 tanú” vs 10 sor ✔; HAMART 2568 „6 pár” = 4 különböző ✔; TEREMT 199 BDB-példa címkeként ✔. Merge: Haiku-alügynök (merge_kesz).
 - S1 forrás szerint (hely): s4 27 (21 fajta), e2 14, k3 8, s9 5, kézi próza 19 (indoklas_kh 10, modszertan 3, …), BDB-adat 3. Két kulcs 21 S1-hely: HF01 e2.jelentes.cimke 13, HF02 k3…halo.csoport 8. Kapuk: ISMETLES 49/49 zaj, ALLITAS_SZAM 39/42 zaj.

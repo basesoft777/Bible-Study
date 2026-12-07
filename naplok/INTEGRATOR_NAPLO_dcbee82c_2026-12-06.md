@@ -14,7 +14,7 @@
 - Az E26-lelet (a kihagyó jelölés az érvénytelen-alak ágon nem hat): elvetve — az új kapuk a próbalapig szünetelnek (IRANY), a nem törő kötőjeles kerülő működik, 2 történeti eset.
 - Átvétel jelezve a szerkesztőnek.
 - A szerkesztő a mockup-felmérő két sessionjének archiválására: „Most még ne” → maradnak.
-- A szerkesztő: „az integrátor sessionok is pazarlóak, opus high végez egyszerű műveleteket” → ajánlás (szkript + olcsó alügynök) → „igen, mehet”. Merge-szkript session: local_040ebe08 (Sonnet medium, ág claude/integrator-merge-szkript-*). Munkarend-mondat + döntés (DT-F241ig): #1038, CI-várás és merge Haiku-alügynökkel (első ilyen), 03726eb1 ős, igazolva.
+- A szerkesztő: „az integrátor sessionok is pazarlóak, opus high végez egyszerű műveleteket” → ajánlás (szkript + olcsó alügynök) → „igen, mehet”. Merge-szkript session: local_040ebe08 (Sonnet medium, ág claude/integrator-merge-szkript-*). Munkarend-mondat + döntés (DT1071): #1038, CI-várás és merge Haiku-alügynökkel (első ilyen), 03726eb1 ős, igazolva.
 - A szerkesztő: a tervező gazda védelme → ellenőrizve: rögzített, leválasztott (detached), nem archiválódik az elődével.
 - Keretmérés (hét 12-05 14:00Z óta, 12%): integrátor kb. 42%, generátor-gazdák kb. 40%, folyamat kb. 13%, felmérés kb. 4%; Fable kb. 10%. Mérce a következő mérésre: integrátor < 20%.
 - Nyitott, a szerkesztőnél: az olvasó tervének párhuzamos indítása (ajánlás: tervező session a helyi gépen, kb. 3–5 session-óra) — nem válaszolt rá, nem indult.
