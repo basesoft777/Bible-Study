@@ -237,4 +237,10 @@ A megjegyzés (`kiadasok.tsv` toldás): az ISTENTISZT-001 sora; a lap befagyaszt
 
 ## Zárás
 
-(A független ellenőrzés után.)
+**Eredmény:** a 23 prózai S1-hely a lapgen-próbán 23/23 javítva (16 kifejezés eltűnt, 7 a javított mondatban áll), a hibafajta-kapuk 29/103/41 (alap 29/109/41), a main utolsó befésülése (3099b06c) után is, a 173 találat betűre azonos. A kiadott HAMART-001 lapon 29 látható hely változott, mind lapjavítás-sorral (DT-F273d, DT-F273h), új kiadás nélkül; az ISTENTISZT-001 két helye a 2. kiadásban jelenik meg (DT-F273i).
+
+**Független ellenőrzés:** 1. ellenőrzés ELTÉRÉS: 6 tétel (javítva, DT-F273c); 2. ellenőrzés ELTÉRÉS: 4 tétel (javítva, a fenti szakasz). Újraellenőrzés a 2. után nem futott (az indító kérése: egyszer); a javítás utáni mérés: `~/.pardes/proza_s1_uj5` (a 23 hely és a kapuk változatlanok).
+
+**Munkaidő:** 1. session — (az első átadó szerint); 2. session kb. 12:11–12:40; 3. session 13:00–17:15; 4. session kb. 19:15–21:15 (2026-12-07). Modell: claude-opus-5-5 mind a négy sessionben.
+
+**Merge:** a szerkesztő nézése után (C5); nem a menet dolga.
