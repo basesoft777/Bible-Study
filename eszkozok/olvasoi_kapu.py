@@ -1498,7 +1498,7 @@ def ell_nave_angol(sorok):
 VH_ANGOL_RX = re.compile(r"\b(?:see|so|cf|Assyrian|Arabic|Syriac|Ethiopic|Aramaic|Late Hebrew|Hiph'?il|Ecclus|"
                          r"cursed|curse|grief|corruption)\b|fordításra vár")
 VH_NEM_ROKON_RX = re.compile(r'^\s*(?:újhéber|targumi|Sirák|késői héber)', re.I)
-VH_KIEMELT_JO_RX = re.compile(r'láncon kívül.*\d+%')   # kiemelt csak alapvonallal (DT-F178d, pontosítva)
+VH_KIEMELT_JO_RX = re.compile(r'(?:láncon|vizsgált verseken) kívül.*\d+%')   # kiemelt csak alapvonallal (DT-F178d, pontosítva; az új lap alakja: F270)
 VH_FORDITASOK = ((1, 'Targum'), (2, 'Vulgata'), (3, 'LXX'))
 _VH_NEM_AZONOSITOTT = None
 
@@ -1526,9 +1526,27 @@ def _vh_cellak(t):
     return [c.strip() for c in t.strip().strip('|').split('|')]
 
 
+# V7 az új generátor lapján (F270, F241-K11): az alapvonal-mondat „a vizsgált verseken kívüli N versből x versben (y%)”
+# alakú, a sávmondat a cellában vagy a tábla alatti jegyzetben („(a) Ez a szokásos fordítás, …”) áll
+VH_JEGYZET_RX = re.compile(r'^\(([a-z])\)\s+(.+)$')
+VH_JEGYZETJEL_RX = re.compile(r'\(([a-z])\)')
+VH_UJ_SAVOK = ((80, 'szokásos fordítás'), (40, 'gyakori, de nem kizárólagos'), (0, 'szokásostól eltérő'))
+
+
+def _vh_jegyzetek(sorok):
+    """{alszakasz: {jegyzetjel: jegyzetszöveg}}: a visszhang-blokk tábla alatti jegyzetei (V7, új lap)."""
+    ki = {}
+    for s in sorok:
+        m = VH_JEGYZET_RX.match(s.szoveg.strip()) if s.fajta != 'tabla' else None
+        if m:
+            ki.setdefault(s.alszakasz, {})[m.group(1)] = m.group(2)
+    return ki
+
+
 def ell_visszhang(sorok):
     ki = []
     mondatok = {}
+    jegyzetek = _vh_jegyzetek(sorok)
     for s in sorok:
         # F183: a visszhang-blokk a 9. Hatástörténet „Ókori fordítások: Ószövetség” alcíme alatt áll (a 4.11 helyén mutató)
         if s.fajta not in ('tabla', 'proza') or not (s.alszakasz.startswith('4.11.') or
@@ -1572,10 +1590,25 @@ def ell_visszhang(sorok):
             # V7: a LXX alapvonal-mondata a sávja szerinti: ≥ 80% „szokásos”, 40–80% „gyakori, de nem kizárólagos”,
             # < 40% kiemelt „más szót választ”
             for mondat in re.split(r'(?<=\.)\s+', mit.replace('**', '')):
-                pcts = [int(x) for x in re.findall(r'(\d+)%', mondat)] if 'láncon kívül' in mondat else []
+                uj = 'vizsgált verseken kívül' in mondat
+                pcts = [int(x) for x in re.findall(r'(\d+)%', mondat)] if ('láncon kívül' in mondat or uj) else []
                 if not pcts:
                     continue
                 pct, kor = min(pcts), mondat
+                if uj:   # a sávmondat a cellában, vagy a jegyzetjel mögött a tábla alatt
+                    kell = next(m for hatar, m in VH_UJ_SAVOK if pct >= hatar)
+                    savszoveg = ' '.join([kor] + [jegyzetek.get(s.alszakasz, {}).get(j, '')
+                                                  for j in VH_JEGYZETJEL_RX.findall(kor)])
+                    if kell not in savszoveg.lower():
+                        ki.append(talalat('VISSZHANG', BUKAS, s.n, kor[:120], 'V7 az alapvonal (%d%%) mondata nem a '
+                                                                              'sávja szerinti („%s”)' % (pct, kell)))
+                    for nn, xx, yy in re.findall(r'kívüli (\d+) versből (?:csak )?(\d+) versben \((\d+)%\)', kor):
+                        nn, xx, yy = int(nn), int(xx), int(yy)
+                        if not nn or xx > nn or int(round(100.0 * xx / nn)) != yy:
+                            ki.append(talalat('VISSZHANG', BUKAS, s.n, kor[:120], 'V7 az alapvonal számai nem '
+                                                                                  'egyeznek: %d versből %d (%d%%)'
+                                                                                  % (nn, xx, yy)))
+                    continue
                 egyesit = 'mindkét héber szót' in mondat
                 kell = (('így van' if egyesit else 'szokásos fordítása') if pct >= 80 else
                         ('gyakran, de nem kizárólag' if egyesit else 'gyakori, de nem kizárólag') if pct >= 40 else

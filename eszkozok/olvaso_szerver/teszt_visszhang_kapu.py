@@ -126,6 +126,30 @@ class Rontott(unittest.TestCase):
         self.assertIn('V7', szabalyok(rossz_szam))
 
 
+    def test_v7_uj_lap_alakja(self):
+        """F270 (F241-K11): az új generátor lapján az alapvonal „a vizsgált verseken kívüli N versből x versben (y%)”,
+        a sávmondat a cellában vagy a tábla alatti jegyzetben áll; a V7 mindkettőt méri (előtte néma volt)."""
+        jo_cella = tabla(sor('Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) is ez a szó áll; '
+                             'gyakori, de nem kizárólagos fordítás.'))
+        self.assertNotIn('V7', szabalyok(jo_cella))
+        jegyzet = '\n(a) Ez a szokásos fordítás, ezért itt nem jelez különleges szóválasztást.\n'
+        jo_jegyzet = tabla(sor('Septuaginta: a vizsgált verseken kívüli 197 versből 188 versben (95%) is ez a szó '
+                               'áll; (a) ')) + jegyzet
+        self.assertNotIn('V7', szabalyok(jo_jegyzet))
+        rossz_sav = tabla(sor('Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) is ez a szó áll; '
+                              '(a) ')) + jegyzet
+        self.assertIn('V7', szabalyok(rossz_sav))
+        rossz_szam = tabla(sor('Septuaginta: a vizsgált verseken kívüli 197 versből 188 versben (96%) is ez a szó '
+                               'áll; (a) ')) + jegyzet
+        self.assertIn('V7', szabalyok(rossz_szam))
+
+    def test_v5_uj_lap_ritka_alapvonallal(self):
+        """F270: az új lap félkövér ritka sora alapvonallal áll, nem V5-találat."""
+        self.assertNotIn('V5', szabalyok(tabla(sor('**Septuaginta: a vizsgált verseken kívüli 50 versből csak 10 '
+                                                   'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
+                                                   'szóválasztás figyelhető meg.**'))))
+
+
 class GepiSzabalyok(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
