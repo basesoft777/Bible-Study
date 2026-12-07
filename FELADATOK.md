@@ -166,6 +166,7 @@ Amíg nem látjuk, mit adnak az új források, nem foglalkozunk rendereléssel (
 ## Kész (utolsó 2 hét)
 
 <!-- GENERÁLT-KEZDET: feladatok.py --cel kesz -->
+- A KJV szavankénti Strong-rétegének licence és tiszta forrása (felmérés) (#271, KJV_STRONG_LICENC): egy jelentés, amely szó szerinti forrásidézettel megmondja, honnan jön és milyen licencű a mai KJV Strong-réteg, van-e nyílt licencű helyettesítője, és saját tiszta adatból mennyi építhető újra (mért arány egy mintán, ×1,7 becslés); a végén egy út ajánlása árral és haszonnal, és hogy kell-e levél a CrossWire-nek (merge `092685d78`, 2026-12-07)
 - Terv-lépések kapuja: egy futó szál lépése ne eshessen ki némán (#247, TERV_LEPES_KAPU): a futó szálak terv- és záró-lista-lépései a repóban állnak adatként (`adat/terv_lepesek.tsv`); a mainhez képest törölt lépés, a döntés nélküli `elvetve` és a lezárt szál nyitott lépése a CI-n és a push előtti kapun bukik
 - Gépi lezárás a merge-kor — a mergelt PR briefje `lezarva`, a `lezar:` N-tételek lezárva (#219, BRIEF_LEZARAS): a main-re futó `feladatok.yml` a mergelt PR briefjét `lezarva`-ra állítja (ha csak a merge volt hátra), és a `lezar:` N-tételeit lezárja; a kapu jelent, ha egy mergelt brief nincs lezárva, vagy egy lezárt brief N-tétele nyitva maradt
 - A gépi Actionök három folyamathibája — a számkiosztás utáni E28, az F-szám ütközése, a szétszórt gépi commitok (#201, SZAMKIOSZTAS): a `szamkiosztas` workflow a csere után újragenerálja a számtól függő nézeteket; az F-szám atomi foglalása az originen; egy futás egy gépi commit
