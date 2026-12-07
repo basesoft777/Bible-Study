@@ -73,7 +73,7 @@
 11. **HF40, ISTENTISZT 4.8:** `**שֵׁם (sém)** · eredete: Strong szerint: שׂוּם · A BDB szerint a gyöke: ismeretlen` (régi: „A BDB-ben nincs adat a gyökéről.”).
 12. **HF41, 4.8 rokon nyelvi tábla:** a „A BDB az alakot írás nélkül adja” megjegyzés elmarad, ahol a BDB rokon nyelvi írásai (B24) írott alakot adnak: ISTENTISZT H7121 arab `| … | arab | hangosan olvas, recitál (a Korán); a Korán | — |`; HAMART H6087 etióp `—`, H6087 arab `BDB szerint bizonytalan vagy ritka`, H2554 arab `—`. Az alak a cellába nem kerül be (az adat a K12 kérdése).
 
-## F241-K10 — HF29: a kártya „A motívum helyein” listája a sorok vagy a héber szöveg szerint? · `var`
+## F241-K10 — HF29: a kártya „A motívum helyein” listája a sorok vagy a héber szöveg szerint? · `valaszolt`
 
 **Kérdés:** a 4.2-es kártya (és vele a 4.6, a 4.9 és az áttekintő tábla szavankénti száma) a motívumsor `strong` mezője szerint számolja-e a szó helyeit (ma), vagy a TAHOT szerint (a szó áll-e a motívum versében)?
 
@@ -89,7 +89,7 @@
 - **Ajánlás:** elfogadási sor 0 → 1, a Z13-döntés indokával („az ismétlés a táblában rejlik”). A javítás (a keret az oszlopfejbe, a cellában csak „188/197 (95%)”) új lapszöveg és táblaterv, a kiadás előtti tervezés része. Az elfogadási sort te vagy a szerkesztő írod; ha rám bízod, a kör zárásában írom.
 - **Mellékes lelet a kapun:** a V7 (a sáv- és számellenőrzés) csak a „láncon kívül” szövegre fut, az új lap „vizsgált verseken kívüli” alakjára nem, így az új generátor lapjain néma. Ma mindhárom HAMART-sor sávja helyes (visszaesést nem rejt). Javítás: a V7 mintája kiegészül (`eszkozok/olvasoi_kapu.py`, a brief határán túl): ebbe a körbe vegyem-e?
 
-## F241-K12 — a B38 négy elavult sora (HF41 adatoldala) · `var`
+## F241-K12 — a B38 négy elavult sora (HF41 adatoldala) · `valaszolt`
 
 **Kérdés:** frissüljön-e a B38 (`adat/visszhang_megfelelok.tsv`) négy sora a B24 / BDB-szöveg írott alakjával (ISTENTISZT H7121 arab قَرَأَ; HAMART H2554 arab حَمِسَ, H6087 etióp ዐጸበ, H6087 arab غَضِبَ), új ellenőrzés- és provenienciamezővel? A sorok a 2026-12-01-i Sefaria-frissítés előtt készültek; a H2554 és a H6087 írása már akkor is a BDB-szövegben volt. Ez adatjavítás, nem e kör generátor-munkája; a generátor addig nem állít hamisat (K9 12.). Ajánlás: külön, kis adatlépés (adat + független ellenőr egyszer, DT919).
 
@@ -103,3 +103,11 @@
 | 4.11, `egyezik()` | a „megátkozom” nem egyezik az „átkoz”-zal (az igekötőt a szabály nem kezeli); a hamis és a rejtett lista szabálya | az integrátorra vár: a három lapon a hatása nem mért |
 | a teljes BDB, 7 pont | a HF-K4 szabálya után „-ról/-ről” végű többszavas maradék („az emberről”, „a fazekasról”) | elvetve: hatókör-címke, nem példaleírás (az F269 esési szabálya csak a puszta „-ról/-ről” maradékra szól) |
 | HAMART 4.6, `ISMETLES` 23 → 24 | két szó pár nélküli mondata ugyanazzal a zárómondattal végződik („A görög fordításban 2 vers görög megfelelője nincs megállapítva.”) | elvetve: a zajos kapu (D3 4., F241-K1), a mondat szavanként igaz |
+
+## A K9–K12 válasza (az integrátor, local_9a4457ef, 2026-12-07; a benne álló válaszok döntések)
+
+- **F241-K9:** a 2–12. pont jóváhagyva a kérdésfájl alakjában (a szerkesztő, 2026-11-30: „a jóváhagyottból jött hiba : te hagyod jóvá!”). Az 1. pont (a 4.14 új mondata) a szerkesztő elé megy; a válaszáig a kör nem zárul. Az integrátor újramérése: „hív” 256 (a gazdáé 257, kötőjeles alak), a többi szám egyezik. · `reszben valaszolt`
+- **F241-K10:** a TAHOT szerint, a gazda ajánlásával, egy szabállyal (kártya, 4.6, 4.9, áttekintő tábla), ebben a körben. A motívumsorok nem változnak; az új elvárt értékek mérésből, a 17 pár listája a jelentésbe.
+- **F241-K11:** az elfogadási sor a szerkesztőé, addig a gazda nem írja. A V7 kiterjesztése most, külön commitban, a visszaesés-kapuval előtte és utána. · `reszben valaszolt`
+- **F241-K12:** igen, de külön kis adatlépés az F270 PR-ja után (a H7121 arámi „romlott” jelzéssel együtt), független ellenőrrel.
+- **Talált hibák:** a HF40 maradéka és a H8034 Strong-fenntartás a következő generátoros kör bemenete; az `egyezik()` igekötő-hatását az a kör méri; a két elvetés rendben.
