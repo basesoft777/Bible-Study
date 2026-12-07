@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "ece202acb"
+   "commit": "d96ad88b4"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8833,6 +8833,126 @@
      "🟢"
     ],
     "sor": 1015,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1088",
+    "feladat": "Olvasó újraírása: a terv sorrendje (F268.2; 2026-12-06)",
+    "kerdes": "A brief a 2. lépésben a 47 mockup-elemből válogatott, a saját adat (a tervezőtábla 122 kártyája) csak a 4. lépésben, a két szerkesztői döntés után jött be. A Fable-tanácsadó (`naplok/FABLE_VALASZ_OLVASOTERV_SORREND_2026-12-06.md`) a kártyákból induló „kínálat × út” táblát javasolta a mockup elé. Ezt a sorrendet követi-e a terv?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1016,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1089",
+    "feladat": "Olvasó újraírása: a hatodik olvasói út (F268.2; 2026-12-06)",
+    "kerdes": "A brief öt példaútja között nem volt a kirakat (az `IRANY.md` szerint a szakasz-, ma: vers nézet). Legyen-e hatodik út: „egy verset szavanként tanulmányoz (vers nézet; a kibontott rész ugyanez a réteg egész részre)”?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1017,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1090",
+    "feladat": "Olvasó újraírása: a fejezetkalauz kérdése az „igét olvas” útban (F268.2; 2026-12-06)",
+    "kerdes": "A DT1075 szerint a fejezetkalauzról az utak döntenek; a Fable-tanácsadó szerint a kérdésnek valamelyik útban szerepelnie kell, különben csendben kiesik. Kerüljön-e az „igét olvas” útba a „mi van ebben a fejezetben?” kérdés?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1018,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1091",
+    "feladat": "Olvasó újraírása: a kirakat egysége (F268.2; 2026-12-06)",
+    "kerdes": "Az `IRANY.md` a „szakasz-nézetet” mondja kirakatnak; a szerkesztő a vers nézetet értette, és megkérdezte a Fable-tanácsadót, melyikben látszik jobban a pluszunk. A kirakat a vers nézet legyen-e, a kibontott rész (egy egész rész versenként) ugyanennek a rétegnek a mintája?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1019,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1092",
+    "feladat": "Olvasó újraírása: az elsődleges olvasó és a rétegek (F268.2; 2026-12-06)",
+    "kerdes": "Az „elsődleges olvasó a kutató” (S19, DT129) szó szerinti idézet nélkül áll, és a hasznosság mércéje erre épül. Kié az alapnézet?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1020,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1093",
+    "feladat": "Olvasó újraírása: az utak átdolgozása a pluszunk felmérése szerint (F268.3; 2026-12-06)",
+    "kerdes": "A hat út a pluszunk legerősebb elemét, a versben érvényes jelentést, csak a vers nézetben és két koppintás mélyen adta; a BDB idézett alakja a Károli szavával a „nem kell” listán állt; a fordított mutató (Károliból az eredetihez) nem volt kérdés. Átdolgozódjanak-e az utak?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1021,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1094",
+    "feladat": "Olvasó újraírása: a saját kereszthivatkozás az olvasóban és az alapnézet jele (F268.3; 2026-12-07)",
+    "kerdes": "A terv a motívumot külön útként kezelte, és az alapnézeten semmit nem mutatott a saját adatból (DT1092). A szerkesztő szerint nem volt világos, hogy a Biblialex saját kereszthivatkozás-rendszer: a motívum igehelyei egymás kereszthivatkozásai. Hogyan jelenjen meg ez az olvasóban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1022,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1095",
+    "feladat": "Az angol változat: a Strong-számos fő szöveg (N285; 2026-12-07)",
+    "kerdes": "Az angol változat olvasójának (biblialex.org/en) melyik angol fordítás legyen a szavankénti Strong-számos fő szövege? A KJV szövege közkincs, de a szavankénti Strong-rétege ma tisztázatlan licencű (DT124/DT126; az F271 felmérése szerint nyílt licencű Strong-címkés KJV nincs, saját réteg kb. 12–14 session-óra); a BSB 2023-04-30 óta közkincs („All uses are freely permitted”, berean.bible/terms.htm, élőben 2026-12-07), szavankénti Strong-száma a repóban van (`konkordancia/BSB_Strongs.tsv`, ÓSZ 31 könyv; az ÚSZ a DT6 szerint kimaradt, a forrásban megvan); a WEB szavankénti Strong-száma nem igazolt, a neve védjegy; az ASV nem használható.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1023,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1096",
+    "feladat": "Olvasó újraírása: az olvasóterv 4. lépésének jóváhagyása (F268.3; 2026-12-07)",
+    "kerdes": "Jóváhagyja-e a szerkesztő az olvasóterv (`naplok/F268_OLVASO_TERV.md`) négy pontját: a hat utat és sorrendjüket, a Kereszthivatkozás panelt és az alapnézet jelét (a `lex.kivonat` 1 koppintásra), a „nem kell” listát (66 kártya) és a BSB és a Nave kihagyását?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1024,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1097",
+    "feladat": "Generátor: gazdacsere az F278 lezárása után (F241 D10; 2026-12-07)",
+    "kerdes": "A tervező gazda kontextusa kb. 779 ezer token az 1 millióból (mért, 2026-12-07T19:08Z); az F278 maradéka belefér, az enyhe kör (D8, 6–8 munkaóra) nem. Mikor cseréljen gazdát?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1025,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
