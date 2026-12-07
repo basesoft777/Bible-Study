@@ -769,6 +769,7 @@ s9.cella.vers	{hely}: {szo}	hely:igehely, szo:lathato	9	uj	a szerkesztő, 2026-1
 s9.cella.vers.rovid	{hely}: {szo}	hely:versresz, szo:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.cimke.egy_mas	egy versben más szó	-	9	visszhang_cella	-
 s9.cimke.mas	más szó	-	9	visszhang_cella	-
+s9.cimke.mas.tobb	{db} versben más szó	db:lathato	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K19, az integrátoron át)
 s9.cimke.egy	egy versben	-	9	visszhang_cella	-
 s9.cimke.tobb	{db} versben	db:lathato	9	visszhang_cella	-
 s9.hiany.nincs_szo	nincs megfelelő szó	-	9	visszhang_cella (DT833)	-
@@ -836,7 +837,7 @@ s9.usz.mit.egyezo	A Vulgata az újszövetségi helyeken és {konyv|a} könyvéne
 s9.usz.mit.egyezo.szopar	A Vulgata az újszövetségi helyeken és a fordulat {db} ószövetségi versében ugyanazt a latin szócsaládot használja ({csal}).	db:szam, csal:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.usz.mit.reszben	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; {konyv|a} könyvének azon {db} versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, konyv:nev(lanc_konyv), db:szam, on:szam	9	uj	var
 s9.usz.mit.reszben.szopar	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, {on} versben: a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, db:szam, on:szam	9	uj	var
-s9.usz.mit.reszben.szopar.hiany	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a {ell} ellenőrzött latin versből {on_ragos} ({hiany}): a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, db:szam, ell:szam, on_ragos:lathato, hiany:lathato	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
+s9.usz.mit.reszben.szopar.hiany	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja; a formula azon {db} ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a {ell} ellenőrzött latin versből {on}{rag} ({hiany}): a latin szóválasztás a két szövetség között csak részben egyezik.	n:szam, nn:szam, csal:lathato, db:szam, ell:szam, on:szam, rag:nev(szamrag), hiany:lathato	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 s9.usz.hiany.latin	{k} vershez itt nincs ellenőrzött latin adat	k:szam	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 s9.usz.hiany.latin.egy	egy vershez itt nincs ellenőrzött latin adat	-	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 s9.usz.mit.csak_usz	A Vulgata az újszövetségi helyeken {n}/{nn} versben {csal|a} szócsaládot használja.	n:szam, nn:szam, csal:lathato	9	blokk_hatas_usz	-

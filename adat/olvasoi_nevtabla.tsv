@@ -89,6 +89,13 @@ szamszo	2	két	SZAMSZO_VH
 szamszo	3	három	SZAMSZO_VH
 szamszo	4	négy	SZAMSZO_VH
 szamszo	5	öt	SZAMSZO_VH
+szamszo	6	hat	SZAMSZO_VH
+szamszo	7	hét	SZAMSZO_VH
+szamszo	8	nyolc	SZAMSZO_VH
+szamszo	9	kilenc	SZAMSZO_VH
+szamszo	10	tíz	SZAMSZO_VH
+szamrag	ben	-ben	F278 (F241-K17 6., a szerkesztő, 2026-12-07: „Igen, mindet”)
+szamrag	ban	-ban	F278 (F241-K17 6., a szerkesztő, 2026-12-07: „Igen, mindet”)
 tanu_hagyomany	gorog	görög	TANU_HAGYOMANY
 tanu_hagyomany	latin	latin	TANU_HAGYOMANY
 tanu_hagyomany	szir	szír	TANU_HAGYOMANY
