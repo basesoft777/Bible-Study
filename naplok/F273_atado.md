@@ -109,3 +109,34 @@ Két út: (a) a két teszt várt értéke (27, ill. 2) frissül ebben a PR-ban, 
 2. A szerkesztő szava (DT-F273d): a lapjavítás-sorok (`adat/lap_javitasok.tsv`, a K13 mintájára) és a kiadott lapok — addig nem commitolandó.
 3. Az F274 merge (DT-F273e) → `git merge origin/main` → a HAMART-lap újragenerálása a VPS Python 3.11-es futásával.
 4. A független ellenőr egyszer, a végső fejen (`/elteres 273`; a jelölő a briefben: `[elteres_kor 1/2]`); a jelentés „Zárás” szakasza a munkaidővel; `push_elott.py` (az F232 helyi hiánya DT-F273g szerint nem a PR hibája); push; a PR első sora frissül.
+
+---
+
+# F273 — negyedik lépéshatári átadó (2026-12-07, kb. 17:15; a harmadik session a 300 ezres határon)
+
+*Session: claude-opus-5-5 (a kért modell opus, egyezik); munkaidő 13:00–17:15. Az utód a brief modelljén fusson (opus). Az integrátor most cserében van: az 52ae495f leköszönt, az utódot a szál irányító fájlja (`naplok/F241_IRANYITAS.md`) nevezi meg; a VPS-ről a SendMessage a 98e56ad9 kivételével „session not found” volt, a kérdés ezért a repóba megy (F241-K15 mintájára).*
+
+## Hol áll
+
+- Ág: `claude/proza-s1-bee183`, **pusholva**, PR: #1086 (nem vázlat; az első sora Mérce · Állapot · Következő · Akadály). A main kétszer befésülve, utoljára 7028b411 (benne az F274: fe8f6e03). A fej a commit után: ez az átadó.
+- Lap (gyors próba, `~/.pardes/proza_s1_uj3`, a 7028b411-en): **23/23 javítva, kapuk 29/103/41**; a jelentés 4. szakasza leírja.
+- Döntések a döntésfájlban: DT-F273a–g. A **DT-F273d most 🟢**: a szerkesztő szava (az 52ae495f-en át, 2026-12-07): „igen” — a kérdés: „A kiadott HAMART- és ISTENTISZT-lap javított sorai lapjavításként menjenek be?”. Az integrátor hozzátette: „a sorok az adat/lap_javitasok.tsv-be kerülnek, és a kiadott lap a kolofonban kiadásszámot és változásjegyzéket kap. A merge a szerkesztő nézése után, C5 szerint.”
+- Nyitott kérdés: **F241-K15** (`naplok/F241_IRANYITAS.md`, ad43cf9b): a két lapgen-teszt — (i) `teszt_dontes.Szamok.test_gk21_a_szamok_osszeadodnak` egyen_okok 26 → 27 (az M12 új csoportja); (ii) `teszt_kapcsolatok.Szamok.test_a_hamart_szamai_a_regi_lappal_egyeznek` megjegyzések 1 → 2 (az M3 proveniencia-toldása a `kapcsolatok.tsv` 61. és 87. sorának `indoklas`-ában, „ · a funkcio helyesbítve (F273, DT-F273a; …): scope=manual | ts=2026-12-07”). Javaslat: (i) a várt érték 27; (ii) a toldás kikerül. **Válasz még nincs.**
+
+## Hátra (sorrendben)
+
+1. **Lapjavítás (DT-F273d), a lapjavítás rendjében; minta: az F274 két commitja, bfaef1dc (a sorok) és 7cdf4493 (a kiadott lap újragenerálva, Python 3.11).**
+   - Előbb a kiadott lapok újragenerálása a repó generátorával (a régi `general.py`/`generalt_nezetek.py` útja; az F274 a VPS Python 3.11-ét használta: keresd meg, melyik interpreter az; a `push_elott.py` F217-lépése `generalt_nezetek.py --ir`), a kimenetet `git diff`-fel nézd: a HAMART-001 és az ISTENTISZT-001 kiadott lapján (`lexikon/*_TUDOMANYOS.md`, `_KIZARASOK.md`) mely látható sorok változnak. **Az ISTENTISZT-001 lapja befagyasztott** (`adat/lap_befagyasztas.tsv`, DT-F194j): nézd meg, hogyan kap lapjavítást befagyasztott lap (az M10 a kolofon változásjegyzékét érinti), és ha nem egyértelmű, kérdezd az integrátort.
+   - Minden változott látható helyre egy `adat/lap_javitasok.tsv`-sor (SEMA 2.49; oszlopok: id, hely, tipus, gond, regi, uj, javasolta, jovahagyta, datum, proveniencia; `javasolta`: a tényleges modellnév, `jovahagyta`: felhasználó, `datum`: 2026.12.07, proveniencia: `scope=manual | forras=F273 (DT-F273d; a szerkesztő, 2026-12-07: „igen”; az integrátoron át) | ts=2026-12-07`). A `tipus` a hely útja szerint: próza (M7, M8, M9, M11), adat (M2, M3, M10, B76-sorok), forrás. A várt HAMART-helyek: 1.3 (a mező füve 6 → 3, új „csak tematikus párhuzam” csoport), 2.1 Jel 19:2, 3. szakasz (ra‘, álá, ával, kóc, Mt 7:16 két sora), 4. „Miért fontos” (H0127), 6. szakasz (Jób 16:18, 31:38, tövis-kép, Jób 1:21, Zsolt 90:3, 104:2), 7. Kapcsolatok (2 sor), 11. Módszertan (3 hely). A tényleges lista a `git diff`-ből jön, nem ebből.
+   - „kiadásszám és változásjegyzék a kolofonban”: az integrátor szava; nézd meg, a lapjavítás-sor magától a kolofonba kerül-e (a 7cdf4493-ban a „Szerkesztői átnézés és javítás” sor dátuma változott), vagy `adat/kiadasok.tsv`-sor kell (az új kiadás-kulcs kiadási módba teszi a hash-őrt: F241-K14). Ha kétséges, kérdés az integrátornak.
+   - Két commit (sorok; újragenerált lapok), mint az F274-ben. A nyílt mag (`nyilt_mag/`) változását ne commitold (`git checkout -- nyilt_mag/`).
+2. **F241-K15 válasza szerint** a két lapgen-teszt (külön commit).
+3. Mérés újra (gyors próba, `~/.pardes/proza_s1_meres.py`): 23/23, a kapuk nem nőhetnek (29/103/41).
+4. **A független ellenőr egyszer** a végső fejen (`/elteres 273`; a brief jelölője `[elteres_kor 1/2]`, a „újraellenőrzés függ: 2. ellenőrzés” ága; a `fuggetlen-ellenor` subagent, model paraméter nélkül; tartomány: 4e52fd66..HEAD). A jelentés változatlanul a `naplok/F273_jelentes.md` „Független ellenőrzés — 2. ellenőrzés” szakaszába, külön commitban.
+5. Jelentés „Zárás” (munkaidő: 1. session —; 2. session kb. 12:11–12:40; 3. session 13:00–17:15; az utódé), a brief fejléce, `push_elott.py` (a teljes kapu kb. 90 perc a gép sorában; háttérben, kimenet fájlba; az F232 helyi Flask-hiánya DT-F273g szerint nem a PR hibája; az F218 hash-őr az F274 után a kapcsoló módját követi), push, a PR első sorának frissítése. Merge: a szerkesztő nézése után (C5).
+
+## Tudnivalók
+
+- A `push_elott.py` a `nyilt_mag/` 7 generált fájlját módosítja: commit előtt `git checkout -- nyilt_mag/`.
+- A szkriptek a scratchpadben voltak (elvesztek); a lényeg: TSV-írás `split('\t')`-tel, írás előtt sorösszevetés; B76-hash: `lapgen.bemenet.olvasoi_indok.lathato_reszek()` + `indok_hash()`; blokksornál a lebontott (az „Összesítő sor …: ” nélküli) rész hash-e a kulcs.
+- A teljes `push_elott.py` utolsó futása (a lista-törlés előtt, 29dd12ea): 8 HIBA — F217, E28 (4), E1 11., E39 K01, E38 (mind a kiadott HAMART-lapé: az 1. lépés oldja), F218 (az F274 oldotta), F232 (környezet), F251 (a K15 és a már kész DT-F273f). Napló: `~/.pardes/proza_s1_push_elott.log`.
