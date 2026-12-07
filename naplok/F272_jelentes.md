@@ -24,3 +24,14 @@
 - `python eszkozok/push_elott.py --gyors`: 0 HIBA (az első futás két E18-hibát adott: a jelentés első sora nem idézte a kérdést is, és a brief `nem_fugg` listájában a nem létező #252 állt; mindkettő javítva, a #252 kikerült a brief fejlécéből).
 - Teljes `python eszkozok/push_elott.py` (fej `7e5ba77e`): 0 HIBA, 43 RENDBEN-sor; a lapgen-tesztsor (F251 `--futtat`) nem indult, a `--helyi-lapgen` nem kellett.
 - Megjegyzés az integrátornak: a FELADATOK.md #259 (B51_DOKU_PUSH) ugyanezt a témát érinti; az átfedést nem vizsgáltam.
+
+## Független ellenőrzés (1. kör)
+
+ELTÉRÉS: 4 tétel (az ellenőr modellje: claude-fable-5-2)
+
+1. Biztonság: a régi generátor (`lexikon_general.py` `_DT_RX`, `dontes_allapot.py`) a lapszövegben álló `DT-F…` helyőrzőt is feloldja, ezért egy meglévő helyőrző-sor ⛔/FELÜLÍRVA-változása a lapszöveget változtathatja. Besorolás: javítandó. Javítva: `_B51Valtozas.erinti` minden, az alapban már létező kulcs változására (módosult vagy törölt sor) érint; csak az alapban nem létező új `DT-F…` kulcs nem, kivéve végleges szám vagy utódcél. A docstring (59–64. sor) kimondja az okot.
+2. Folyamati: a CI-t az integrátor a push után nézi. Besorolás: folyamati, nem e PR dolga.
+3. Hatókör: a brief `ir` listájából hiányzott az `IRANY.md`, az `F259_B51_DOKU_PUSH_BRIEF.md` és az új döntésfájl. Javítva: a lista kiegészítve; a `dontesek/uj/f272-dontesfajl-kapu.md` létrejött (`DT-F272a`), az IRANY tizedik kivételében a „DT-F272a” megjelölve.
+4. Tesztek: hiányzott (i) a nem üres utódcél-halmaz melletti, nem célzott új `DT-F…` sor esete, és (ii) a `sorban()`/`kapu()` alap-átadása. Javítva: (i) és a meglévő `DT-F…` sor ⛔-re váltása és törlése új teszt (`dontesfajl_teszt`); (ii) a `sorban()` tesztje rögzíti, hogy a `dokumentum_diff` nem üres `alap`-ot kap. A `kapu()` alap-átadására nincs olcsó teszt (a függvény a teljes kapu: git, fetch, ~40 lépés), ezt a futtatott teljes kapu fedi.
+
+Újramérés az új kóddal (`1ca64f06^..1ca64f06`): `lap_erintes` `(False, [])`, `dokumentum_diff` `(True, '2 dokumentumfájl')`. A `python eszkozok/teszt_push_elott.py`: 23 F272-sor RENDBEN, bukás 0.

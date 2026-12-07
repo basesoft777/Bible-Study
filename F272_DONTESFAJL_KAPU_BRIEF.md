@@ -14,7 +14,7 @@ szerkeszto_szava: „Igen, készüljön” (2026-12-07, chat az integrátoron á
 ad: a csak dokumentumot és új döntést (helyőrzővel) hozó PR push előtti kapuja nem futtatja a 18 perces lapgen-tesztsort, és nem kell a VPS-re vinni
 kovetkezo: tesztek, push_elott, PR, független ellenőr
 olvas: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, eszkozok/lapgen/bemenet/alap.py, eszkozok/lapgen/regresszio.py, adat/lapgen_bemenetek.tsv]
-ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, naplok/F272_jelentes.md]
+ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, naplok/F272_jelentes.md, IRANY.md, F259_B51_DOKU_PUSH_BRIEF.md, dontesek/uj/f272-dontesfajl-kapu.md]
 fugg: []
 nem_fugg: [241, 270]
 ---

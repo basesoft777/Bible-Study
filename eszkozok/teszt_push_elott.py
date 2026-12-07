@@ -135,9 +135,11 @@ def sorban_teszt():
     try:
         P.kapu = lambda a: 0
         gepsor.Sor = Sor
-        P.dokumentum_diff = lambda v, **k: (True, 'teszt')
+        kapott = {}
+        P.dokumentum_diff = lambda v, **k: (kapott.update(k), (True, 'teszt'))[1]
         P.sorban(args)
         ellenoriz(belepett == [], 'sorban: dokumentum-diff: a teljes kapu nem áll sorba')
+        ellenoriz(bool(kapott.get('alap')), 'F272: a sorban() átadja az alapot a dokumentum_diff-nek (%s)' % kapott)
         P.dokumentum_diff = lambda v, **k: (False, 'teszt')
         P.sorban(args)
         ellenoriz(belepett == [1], 'sorban: más diff: a teljes kapu sorba áll')
@@ -202,10 +204,19 @@ def dontesfajl_teszt():
         fej7 = fej_commit({'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a', datum='2026-12-10') + '\n' + sor('DT-F303a') + '\n'})
         ellenoriz(erint('dontesek/uj/b.md', fej6, fej7), 'F272 (c): az utódként hivatkozott kulcs további változása: érinti')
         ellenoriz(not erint('dontesek/uj/b.md', fej7, fej7), 'F272: változatlan fájl: nem érinti')
+        # (i) nem üres utódcél-halmaz mellett egy nem célzott, új DT-F… sor nem érint
+        ir('dontesek/uj/c.md', 'fejléc\n' + sor('DT-F304a') + '\n')
+        g('add', '-A'); g('commit', '-qm', 'c'); fej9 = g('rev-parse', 'HEAD')
+        ellenoriz(not erint('dontesek/uj/c.md', fej7, fej9), 'F272 (i): nem célzott, új DT-F… sor nem üres utódcél-halmaz mellett: nem érint')
+        # meglévő DT-F… sor ⛔-re vált (a régi generátor a lapszövegben feloldja): érint
+        fej10 = fej_commit({'dontesek/uj/c.md': 'fejléc\n' + sor('DT-F304a', '⛔ érvénytelen', '**FELÜLÍRVA → DT-F305a**') + '\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej9, fej10), 'F272: meglévő DT-F… sor ⛔-re vált: érint')
+        fej11 = fej_commit({'dontesek/uj/c.md': 'fejléc\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej10, fej11), 'F272: meglévő DT-F… sor törlése: érint')
         # a törölt fájl: érint (a hívó a `git diff --name-only` útját adja)
         os.remove(os.path.join(d, 'dontesek/uj/b.md'))
         g('add', '-A'); g('commit', '-qm', 'torol'); fej8 = g('rev-parse', 'HEAD')
-        ellenoriz(erint('dontesek/uj/b.md', fej7, fej8), 'F272: törölt döntésfájl: érinti')
+        ellenoriz(erint('dontesek/uj/b.md', fej11, fej8), 'F272: törölt döntésfájl: érinti')
         # a nem B51 bemenet változatlanul működik alap mellett is
         ellenoriz(P.lap_erintes(['adat/elofordulasok.tsv'], d, alap=alap, fej=fej)[0], 'F272: a közös bemenet alappal is érinti')
 

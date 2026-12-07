@@ -58,7 +58,9 @@ csak dokumentum-diffet lát, a lapot generáló lépések maguk állnak sorba: l
 A `--reszleges` és a `--lepes` futás ugyanígy kihagyja az F217-et csak dokumentum-diffnél (a `--gyors` a saját `lap_erintes`-ével).
 A döntésfájl (B51: `DONTESEK.md`, `dontesek/uj/*.md`) tartalma szerint érinti a lapot (F272): ismert alapnál a fájl alap- és fejváltozatát a
 lapgen sorfelismerőjével bontja kulcsonként (érvényes, utód, dátum); csak akkor érinti, ha végleges számú döntés (`DT<szám>`) változott, vagy
-olyan kulcs, amelyre valamely B51-fájl fejváltozatában `FELÜLÍRVA → <kulcs>` mutat. Az új `DT-F…` helyőrző-döntés a lapot nem érinti. Ismeretlen alap,
+olyan kulcs, amelyre valamely B51-fájl fejváltozatában `FELÜLÍRVA → <kulcs>` mutat; továbbá minden olyan kulcs, amely az alapban már létezett (módosult
+vagy törölt sor): a régi generátor (`lexikon_general.py` `_DT_RX`, `dontes_allapot.py`) a lapszövegben álló `DT-F…` helyőrzőt is feloldja, ezért a meglévő
+helyőrző-sor változása (pl. ⛔) is érint. Csak az alapban nem létező, új `DT-F…` sor (a tipikus új helyőrző-döntés) nem érinti a lapot. Ismeretlen alap,
 olvashatatlan vagy törölt fájl: érinti (a biztonságos irány).
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
@@ -480,10 +482,12 @@ class _B51Valtozas:
             return True   # törölt, átnevezett vagy olvashatatlan fájl: a mai viselkedés
         fej_k, alap_k = b51_kulcsok(fsz), b51_kulcsok(bsz)
         valtozott = {k for k in set(fej_k) | set(alap_k) if fej_k.get(k) != alap_k.get(k)}
-        if any(_VEGLEGES_DONTES_RX.match(k) for k in valtozott):
-            return True
         if not valtozott:
             return False
+        if any(k in alap_k for k in valtozott):
+            return True   # a régi generátor a lapszövegben álló `DT-F…` helyőrzőt is feloldja: a meglévő sor változása (módosult, törölt) érint
+        if any(_VEGLEGES_DONTES_RX.match(k) for k in valtozott):
+            return True
         if self._utod_celok is None:
             self._utod_celok = self._fej_utod_celok(mintak)
         return self._utod_celok is None or bool(valtozott & self._utod_celok)
