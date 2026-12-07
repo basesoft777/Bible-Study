@@ -118,5 +118,5 @@ A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a �
 
 - Alap: a szerkesztő, 2026-12-07, az integrátoron át, szó szerint: „Igen, mind a négyet”, erre a kérdésre: „Jóváhagyod az olvasóterv négy pontját az ajánlás szerint?” (DT-F268n; döntési lista 2.3).
 - A tervbe írt pontosítások: a „nem kell” lista adatot nem töröl, csak az olvasói utakról hagy le (2.9 eleje); az angol szótárak tartalomként megmaradnak „angol eredeti” jelöléssel, csak az angol felület útjai későbbiek (2.1).
-- Nyitva marad: a tervezőtábla `biblia.kjv` és `vers.kjv` kártyájának licencjavítása (átadó jegyzet, 2026-12-07); az 5. lépésről (mockup) az integrátor szól.
+- A tervezőtábla `biblia.kjv` és `vers.kjv` kártyájának licencjele ugyanezen az ágon szétválasztva (795a3091, artifact-verzió 1796627466-a866). Az 5. lépésről (mockup) az integrátor szól.
 
