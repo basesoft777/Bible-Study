@@ -13,9 +13,9 @@ alap: 92d524e1
 merce_vakfolt: a kész lapot néző kapuk és a lap újraolvasása csak a javított fajtákat mérik, más hibát nem; hogy a javítás más motívum lapján új hibát szül-e, azt a kapuk nem mérik, más motívumon csak jeleznek; a Z19 után megjelent új S1-hely kimarad, ha a 2. lépés mérése nem találja meg
 szerkeszto_szava: „Igen, így” (2026-12-07, chat az integrátoron át)
 ad: a Z19 tíz, ma is álló generátoros S1-helye (HF15, HF16, HF19, HF42–HF48) eltűnik a három lapról, mindegyik a kész lapot néző saját kapujával vagy generátortesztjével; az új vagy átfogalmazott lapmondat kód előtt mintaként jóváhagyott (D7)
-kovetkezo: "Te: F241-K17 (mintaív, D7) és F241-K18 (HF16 adat, két tartalmi kérdés) — naplok/F278_kerdes.md"
+kovetkezo: "Te: F241-K21 ((1) a kiadott HAMART-lap lapjavítása a B14 miatt, (2) a HF48 pontosított mondata) — naplok/F278_kerdes.md; utána a gazda: lapjavítás, teljes kapu, PR"
 olvas: [naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, naplok/F270_jelentes.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
-ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, naplok/F278_jelentes.md, naplok/F278_kerdes.md]
+ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, naplok/F278_jelentes.md, naplok/F278_kerdes.md, adat/olvasoi_nevtabla.tsv]
 fugg: []
 ---
 
@@ -76,3 +76,4 @@ A Z19 alapmérésének (`naplok/F267_hibafajtak.tsv`) generátoros S1-fajtái k�
 - A tíz hely a Z19-tábla S1-fajtáiból (a `proza:*` és az F269/F270 által javított fajták nélkül), a mai lapon mérve (a gazda, 2026-12-07; `~/.pardes/f274/uj2`): technikai (DT920).
 - 2026-12-07, az integrátor (local_149610fb): a befogadás mehet. Kikötések: (1) új vagy átfogalmazott lapmondat a D7 szerint kód előtt mintaként (`F241-K<n>`, a három lap valódi példájával, minden változatban); (2) a Z19 fajta nélküli S1-találatai (I:1435, H:3056/3061) csak mérés, javítás az integrátor jóváhagyásáig nem; (3) a HF05/HF18 (N280) kimarad; a jelentésben a kör munkaideje a D4 szerint.
 - A befogadás a feladat ágán, külön befogadási PR nélkül (a gazda, technikai; D9: kevesebb darab; az F274 befogadási draftja a végrehajtási PR mellett fölösleges volt).
+- 2026-12-07, a gazda (technikai): az `ir` mező a független ellenőr A2-pontja szerint bővült (`adat/olvasoi_nevtabla.tsv`); az `adat/forditasok.tsv`, az `eszkozok/ellenoriz.py` és az `eszkozok/teszt_f278_b.py` (a K18 (1) javítása és kapuja, D9) nem került bele, mert a #239 olvasásán át függési kört zárna (#239 ↔ #241 ↔ #270 ↔ #274 ↔ #278).

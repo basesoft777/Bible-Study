@@ -2,7 +2,7 @@
 
 *A tervező gazda (claude-opus-5-5, VPS), ág: `claude/f278-s1-maradek`. Út: `naplok/F241_IRANYITAS.md` „Kérdés a gazdától”; a választ a „Nyitott kérdések” táblában várom, a main-en. A lapok: a main mai állapota (`~/.pardes/f278/alap`, a gyors próba ed9230cd-n; a szövegek egyeznek a `~/.pardes/f274/uj2`-vel), proveniencia: `scope=TEREMT-001,HAMART-001,ISTENTISZT-001 | forras=lapgen_gyors_proba.py, a gazda okkereső alágenseinek mérése (a generátor függvényei a valódi bemeneten) | ts=2026-12-07`.*
 
-## F241-K17 — mintaív (D7): a 3. kör új és átfogalmazott lapmondatai · `var`
+## F241-K17 — mintaív (D7): a 3. kör új és átfogalmazott lapmondatai · `valaszolt`
 
 **Kérdés:** jóváhagyod-e az alábbi mondatokat (mindegyik minden változatában, a három lap valódi kitöltésével)? Kód és sablonsor csak a jóváhagyás után készül. A szövegváltozás nélküli három javítás (HF42: „Ezek 15” → „Ezek 16 ószövetségi versében”; HF47: az 1Kir 18:24 a 9. szakasz LXX-oszlopába; HF16 (b): a tartomány-sor hamis „nem egyértelmű” jelölése elmarad) mintát nem kér, ezek közben készülnek.
 
@@ -48,7 +48,7 @@ Ma (ISTENTISZT): „… a formula azon 12 ószövetségi versében, ahol a gör�
 - k = 0: a mai mondat (HAMART „5 … 2”, TEREMT „3”), változatlan.
 - (A pontos számok a HF47 javítása után a gyors próbán mérve kerülnek a lapra; a 15 és a 12 az okkereső mérése.)
 
-## F241-K18 — tartalmi és adatkérdések (nem mondatszöveg) · `var`
+## F241-K18 — tartalmi és adatkérdések (nem mondatszöveg) · `valaszolt`
 
 1. **HF16 (a), adat (B14):** a G2671 (κατάρα, „átok”) UBS-jelentésének magyar fordítása a `adat/forditasok.tsv`-ben a G1944-é („átkozott; elátkozott”, melléknév), mert a két angol glossza betűre azonos (Louw–Nida 33.474 és 33.475). A HAMART 2. táblájában a Zsid 6:7-8 sorában ez áll. Javaslat: „átok alá vetett dolog; ami átkozott” (`manual` provenienciával). Jóváhagyod, vagy más szöveget kérsz? (Az adatkapu ötlete: azonos `forras_hash`, több Strong, eltérő `definicio_hu` — ma pontosan ez az 1 csoport.)
 2. **Az ellenőrizetlen versek a 9. szakasz számaiban** (a fajta nélküli S1-mérés, I:1411): a Targum-cella „צְלָא (celá) · 5/13” nevezője az ellenőrizetlen verseket is számolja (az ellenőrzöttekre 5/7), a Vulgata-mondat (HF48) viszont kihagyja. Egy szabály kell: a nevező az ellenőrzött versek száma legyen (és a cella mondja ki a hiányt), vagy marad? Ez nem e kör hatóköre (az integrátor kikötése (2)); javítás csak a döntésed után.
@@ -58,7 +58,7 @@ Ma (ISTENTISZT): „… a formula azon 12 ószövetségi versében, ahol a gör�
 
 (1) A G2671 33.474 glosszája: „átkozott dolog; ami átok alatt áll”, `manual`, ebben a körben, külön commitban; vele a kapu (azonos `forras_hash`, több Strong, eltérő `definicio_hu` → jelzés). (2) Egy szabály: a nevező mindenhol az ellenőrzött versek száma, és ahol van ellenőrizetlen vers, a mondat vagy a cella kimondja (a HF48 mintája szerint); a Targum-cella új alakja D7-mintaként (`F241-K19`); a javítás ebben a körben, a minta jóváhagyása után. (3) A tanútábla „kor” oszlopa: külön kis adatlépés az F278 után, a K12 mintájára; nem ebben a körben. A K17 a szerkesztőnél; a jóváhagyásáig a mondatos javításokhoz kód nem készül.
 
-## F241-K19 — mintaív (D7): a 9. szakasz cellája, ha van ellenőrizetlen vers (`s9.cella.resz` és új változata) · `var`
+## F241-K19 — mintaív (D7): a 9. szakasz cellája, ha van ellenőrizetlen vers (`s9.cella.resz` és új változata) · `valaszolt`
 
 **Kérdés:** jóváhagyod-e a cella új alakját? A K18 (2) szabálya: a nevező az ellenőrzött versek száma, az ellenőrizetlen versek külön, kimondva. A három lapon csak az ISTENTISZT kárá-sorának két cellája érintett; a HAMART és a TEREMT cellái változatlanok (mérve: a két lapon nincs „itt nincs ellenőrzött adat” cella).
 
@@ -74,7 +74,7 @@ Ma (ISTENTISZT): „… a formula azon 12 ószövetségi versében, ahol a gör�
 - A „más szó” címke a meglévő („egy versben más szó”) mintája; a mai „8 versben” / „négy versben” címke az ellenőrizetlen verseket is beszámolta.
 - Mellékhatás: a sor „Mit mutat” mondata és a 9. szakasz összegző mondatai, ha a cella arányára épülnek (a gyors próbán mérve, a jóváhagyás után).
 
-## F241-K17 pontosítás a 6. ponthoz (HF48), a HF47 javítása után mérve · `var`
+## F241-K17 pontosítás a 6. ponthoz (HF48), a HF47 javítása után mérve · a K21 2. pontja
 
 A HF47 (F278.A-2) után az ISTENTISZT LXX-oszlopa 15 verset sorol; a Vulgata-mondat mai számai 13 (a latinul ellenőrzött versek a 15-ből) és 12 (*invoco*). A K18 (2) szabálya szerint a nevező az ellenőrzött versek száma, és a mondat kimondja az ellenőrizetlent. A K17 6. pontjának mintája („azon 15 … 12 versben”) ezzel nem egyezett; a pontosított minta:
 - k ≥ 2, ISTENTISZT: `A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin versből 12-ben (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség között csak részben egyezik.`
@@ -85,7 +85,11 @@ A HF47 (F278.A-2) után az ISTENTISZT LXX-oszlopa 15 verset sorol; a Vulgata-mon
 
 Az ajánlott változatban: a HF15 „több” változata számmal, a HF43 a hosszabb („6 utalás, 4 helypár”), a HF46 a B változat, a K19 a kérdésfájl alakjában. A HF48 a 6. pont pontosított alakjában (a K18 (2) szabálya szerint; a gazda, technikai). A „12-ben” ragos szám, a „két versben más szó” és a „hat vershez” alakhoz kiegészítő táblasorok kellettek (F278.5: névtábla számszó 6–10, `szamrag`, `s9.cimke.mas.tobb`); új mondat nincs.
 
-## F241-K20 — a kiadott HAMART-001 lap: lapjavítás a B14-javítás miatt? · `var`
+## F241-K21 — (1) a kiadott HAMART-001 lap lapjavítása a B14 miatt; (2) a HF48 pontosított mondata · `var`
+
+*(Az ágon előbb „F241-K20” számon állt; a main-en a K20 az F273-é, ezért K21; a független ellenőr jelezte.)*
+
+**(1) Lapjavítás:**
 
 **Kérdés:** a K18 (1) adatjavítása (G2671 33.474: „átkozott dolog; ami átok alatt áll”) a kiadott `lexikon/HAMART-001_TUDOMANYOS.md`-n (a régi generátor, `general.py`, Python 3.11) két helyet változtat; a PR-on az E28 ezt csak új `adat/lap_javitasok.tsv`-sorral engedi. Lapjavításként menjen-e, ebben a PR-ban (az F274 / K13 mintájára)?
 - 2. tábla, Zsid 6:7-8 sor: `… | G2671 | átkozott; elátkozott [ⓘ](/szo/G2671) *(lehetséges, nem egyértelmű)* | …` → `… | G2671 | átkozott dolog; ami átok alatt áll [ⓘ](/szo/G2671) *(lehetséges, nem egyértelmű)* | …`
@@ -93,3 +97,5 @@ Az ajánlott változatban: a HF15 „több” változata számmal, a HF43 a hoss
 - A velejárók (a K14 szerint): a Kolofon „Generálva” dátuma, a „Szerkesztői átnézés és javítás” záró dátuma, a KIZARASOK dátuma, hash-megjegyzések.
 - A kiadott lapon a „(lehetséges, nem egyértelmű)” jelölés marad: a régi generátor saját logikája (a HF16 (b) az új lapgenerátorban javult).
 - Az ISTENTISZT-001 befagyasztott, a TEREMT-001-nek nincs kiadott lapja: ott az E28 nem mér.
+
+**(2) A HF48 mondata:** a K17 6. pontjának pontosított alakja (fent, a HF47 után mért számokkal) a jóváhagyáskor nem volt az originen (a push a kapun megállt), így a jóváhagyás („mind a hat a kérdésfájl alakjában”) a régi mintára szólt („azon 15 … 12 versben (2 vershez …)”). A lapon most a pontosított alak áll, mert a K18 (2) szabálya (a nevező az ellenőrzött versek száma) ezt kéri: `A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin versből 12-ben (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség között csak részben egyezik.` Jóváhagyod ezt az alakot (D7), vagy a régi minta menjen?
