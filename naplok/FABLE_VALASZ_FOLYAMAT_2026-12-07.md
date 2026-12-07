@@ -45,3 +45,15 @@ Együtt a folyamatrész becsülten 40% → 27–30%.
 5. Elveszett üzenetek száma; a gazda kérdésének várakozási ideje (`var` → `valaszolt`).
 
 **Döntési szabály:** ha az integrátor aránya nem esik legalább 5 százalékponttal, a baj szerkezeti. Akkor a következő lépés nem a cserehatár, hanem az, hogy az integrátor ne állandó session legyen, hanem naponta két-három kötegelt körre induljon.
+
+## A javaslatsorok állapota (F255)
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot |
+| --- | --- | --- |
+| 1 | Az integrátor kötegelve dolgozik: csak a szerkesztő szava és az eredményt hozó jelentés ébreszti, a várakozás alügynökön megy | DT1085 |
+| 2 | Kapuritkítás most: a teljes kapu PR-onként egyszer, az elavult fejen futó kapu gépileg leáll | #276 |
+| 3 | Egy feladat = egy session: 300 ezerbe férő brief, kód és nyers kimenet alügynökön, csere feladathatáron | DT1085 |
+| 4 | Az integrátor cserehatára ne emelkedjen 600 ezerre; hosszú kontextus csak a gazdánál és a prózánál | DT1085 |
+| 5 | Mérés két nap múlva (integrátor-arány, munka-arány, VPS-várakozás, session feladatonként) és döntési szabály | DT1085 |
+<!-- /JAVASLAT-MUTATO -->
