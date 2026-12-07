@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "2d984360e"
+   "commit": "ece202acb"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8821,6 +8821,18 @@
      "🟢"
     ],
     "sor": 1014,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1087",
+    "feladat": "A leköszönő integrátor nem archivál semmit (2026-12-07)",
+    "kerdes": "Archiválja-e magát (vagy az elődjét) a csere végén a leköszönő integrátor?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1015,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
