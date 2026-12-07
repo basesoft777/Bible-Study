@@ -81,3 +81,31 @@ A teljes futás nem ért végig, de a lefutott lépések közül ezek adtak HIBA
 - **E28: HIBA `lexikon/HAMART-001_TUDOMANYOS.md`**: a kiadott lap tartalma új kiadás nélkül változna; kell egy `adat/lap_javitasok.tsv`-sor (javítás kiadás nélkül, `/lap-javit` útja) vagy új kiadás (`/kiadas`). Ez a döntés az integrátoré (lapkiadás: C5 a szerkesztőé).
 - **E39, E38: HIBA** (a K01/K47 a fenti E1-sértésekből; az E38 részlete a naplóból nem látszott).
 - **F218 mérce hash-őr (kiadas mód): HIBA**, a mérce bemenete megváltozott (sok tábla, köztük a B76, a jeloltek és a motívumforrások); vélhetően a tartalmi javítás természetes következménye, a kapu szabálya szerint kezelendő.
+
+---
+
+# F273 — harmadik session: a javítókör állapota és az integrátornak szóló kérdés (2026-12-07, 14:52)
+
+*Session: claude-opus-5-5 (a kért modell opus, egyezik); munkaidő 13:00–14:52.* Az integrátor ettől: local_cbb18497 (az előd, local_98e56ad9 üzenete szerint); a SendMessage innen „session not found”, ezért a kérdés itt áll, és a PR első sorában.
+
+## Kész
+
+- DT-F273c (a javítókör három döntése) végrehajtva: de371f10 (ra‘ B76, G0173 B76-sor, M4/M5 naplóhelyesbítés, M13-idézet, jelentés); 917af3db (a helyesbítő toldás belső jel nélkül, az `ellenoriz.py` 29. miatt; DT-azonosító a `dontes_ref`-ben); 29dd12ea (origin/main befésülve). Lap: 23/23, kapuk 29/103/41.
+- DT-F273d–g (az integrátor négy döntése a push előtti bukásokra) szó szerint a döntésfájlban: 54d6024a. A (3) végrehajtva: 26262dc6 (4 tétel ki az `alakosztaly.py` ismert-listájából; a `teszt_kapuk.CsupaszStrong` 4/4 zöld). A (4): a jelentésben egy sor.
+- A brief fejléce: `megallt` (8a20b5c2).
+
+## Akadály — kérdés az integrátornak (a DT-F273f „állj meg és jelezd” ága)
+
+A lista-törlés után két lapgen-bukás marad; mindkettő a HAMART-001 tesztbe rögzített jóváhagyott számaival ütközik, a szándékolt tartalmi javítás miatt:
+
+- (i) `teszt_dontes.Szamok.test_gk21_a_szamok_osszeadodnak`: (csoport_okok, egyen_okok) várt (4, 26), mért (4, 27). Ok: az M12 a Jób 1:21-et, a Zsolt 90:3-at és a 104:2-t a „mező füve” csoportból (6 → 3) egy új egyenként-csoportba sorolta („csak tematikus párhuzam, lexikai kapcsolat nélkül”, 3 vers).
+- (ii) `teszt_kapcsolatok.Szamok.test_a_hamart_szamai_a_regi_lappal_egyeznek`: az alátámasztás (sorok, nelkul, megjegyzesek) várt (44, 0, 1), mért (44, 0, 2). Ok: az M3 a `kapcsolatok.tsv` 61. és 87. sorának `indoklas` mezője végére proveniencia-toldást tett; ettől a két sor „farka” eltér a többi 42-étől, és egy második megjegyzés keletkezik (a lapon csak a „Az egyezéseket … méri” sor HTML-megjegyzésében).
+
+Két út: (a) a két teszt várt értéke (27, ill. 2) frissül ebben a PR-ban, külön commitban; (b) az (i)-nél (a), a (ii)-nél a toldás kikerül a `kapcsolatok.tsv` indoklásából (a helyesbítés provenienciája a jelentésben és a DT-F273a-ban marad), így a teszt változatlan. **Javaslat: (i) (a), (ii) (b).**
+
+## Hátra (a válaszok után)
+
+1. A két lapgen-teszt a döntés szerint.
+2. A szerkesztő szava (DT-F273d): a lapjavítás-sorok (`adat/lap_javitasok.tsv`, a K13 mintájára) és a kiadott lapok — addig nem commitolandó.
+3. Az F274 merge (DT-F273e) → `git merge origin/main` → a HAMART-lap újragenerálása a VPS Python 3.11-es futásával.
+4. A független ellenőr egyszer, a végső fejen (`/elteres 273`; a jelölő a briefben: `[elteres_kor 1/2]`); a jelentés „Zárás” szakasza a munkaidővel; `push_elott.py` (az F232 helyi hiánya DT-F273g szerint nem a PR hibája); push; a PR első sora frissül.
