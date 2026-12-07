@@ -120,3 +120,12 @@ A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a �
 - A tervbe írt pontosítások: a „nem kell” lista adatot nem töröl, csak az olvasói utakról hagy le (2.9 eleje); az angol szótárak tartalomként megmaradnak „angol eredeti” jelöléssel, csak az angol felület útjai későbbiek (2.1).
 - A tervezőtábla `biblia.kjv` és `vers.kjv` kártyájának licencjele ugyanezen az ágon szétválasztva (795a3091, artifact-verzió 1796627466-a866). Az 5. lépésről (mockup) az integrátor szól.
 
+
+## 5. lépés: mockup és alulról számolás (2026-12-07)
+
+**Mért lelet:** a mockup 4 kattintható artboarddal (két változat × telefon, asztal) kész; Jónás 1-ben a tartalmas szavak 48,7%-a közelítő. A 66 „kell” kártyából 53 kész, 12 bekötendő, 1 új; a kártyamunka 48,5 session-óra (×1,7), és vele a karcsú olvasó alulról 94–126 óra a felülről becsült 47–79 helyett.
+
+- Modell: `claude-opus-5-5` (kért: Opus, medium); a mockupot Sonnet-alágens építette. Alap: DT-F268o (a szerkesztő: „Igen, induljon”).
+- Mockup: `naplok/F268_OLVASO_TERV.md` 5.; számolás: `naplok/F268_ALULROL_SZAMOLAS_2026-12-07.md`, összefoglalója a `naplok/OLVASO_KARCSU_AJANLAS_2026-12-07.md` 5.-ben.
+- A briefben adott „249 tartalmas szó” az én hibám volt (a 249 a saját hivatkozás igehelyeinek száma): Jónás 1-ben 187 tartalmas szó van; az alágens a `meres` mezőből a helyeset írta.
+- Nyitott: a görgetési hossz leolvasása, a bírálat és az akadálymentességi ellenőrzés (a brief 5. lépése szerint a változatok után). ⛔ A választott változat és a kalauz sorsa a szerkesztőé; a 6–9. lépés nem indult.

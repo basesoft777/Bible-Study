@@ -63,6 +63,8 @@ Indok:
 
 **Korlát (a szerkesztő kérdésére, 2026-12-07: „abból indul ki amit az olvasóterv 2 -ben össze sem raktunk?”):** igen. A 72–129 órás bontás és ez a tábla felülről becsült tételekből áll, nem az olvasóterv 2. lépésének kártyáiból (#1056: a hat út 47 kérdése, 66 szükséges kártya, köztük 23 ★). A terv szerkezete el is tér tőle: a nyelv nem dimenzió (az angol olvasó külön, későbbi terv), a mélység kártyánkénti jellemző, a valódi munka a 66 kártya a hat rétegen. A „blokk-jegyzék rácsa” tétel ezért valószínűleg túlbecsült, a kártyánkénti munka pedig nincs megszámolva. Alulról számolt becslés: kártyánként ma kész / bekötendő / új, a tervezőtábla `mai_hely` mezőjéből.
 
+**Alulról számolt becslés (F268, 5. lépés, 2026-12-07; részletesen: `naplok/F268_ALULROL_SZAMOLAS_2026-12-07.md`):** a 66 „kell” kártyából 53 ma kész és megjelenik, 12 bekötendő (az adat megvan), 1 új. A kártyaszintű munka 48,5 session-óra (×1,7; 1. szakasz 26,4, 2. szakasz 22,1), 11 kártya a mai lapon marad (0 óra, később 6,4). A nem-kártya tételeket változatlanul hagyva **a karcsú olvasó alulról 94–126 session-óra** (1. szakasz 54–74, 2. szakasz 40–52) a fenti 47–79 helyett; ha a kész blokkok általános megjelenítővel jönnek, 87–119. A lenti tábla felülről számolt sorai ezt nem tartalmazzák. (scope=a 66 kártya | forras=`naplok/f268_mockup/alulrol_szamolas.py`, a tervezőtábla `mai_hely` mezője, a friss `pardes.db` táblalistája; a kártyánkénti óra manual | ts=2026-12-07)
+
 A végső állapot itt a 72–129 órás bontás teljes köre. Ami azon kívül esik (app, angol olvasó, két fordítás egymás mellett, nyelvtani szűrés, szókártya offline adatként), az eddig sem volt benne, és most sem.
 
 | tétel | karcsúban | később, a végső állapothoz |
