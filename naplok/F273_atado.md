@@ -140,3 +140,32 @@ Két út: (a) a két teszt várt értéke (27, ill. 2) frissül ebben a PR-ban, 
 - A `push_elott.py` a `nyilt_mag/` 7 generált fájlját módosítja: commit előtt `git checkout -- nyilt_mag/`.
 - A szkriptek a scratchpadben voltak (elvesztek); a lényeg: TSV-írás `split('\t')`-tel, írás előtt sorösszevetés; B76-hash: `lapgen.bemenet.olvasoi_indok.lathato_reszek()` + `indok_hash()`; blokksornál a lebontott (az „Összesítő sor …: ” nélküli) rész hash-e a kulcs.
 - A teljes `push_elott.py` utolsó futása (a lista-törlés előtt, 29dd12ea): 8 HIBA — F217, E28 (4), E1 11., E39 K01, E38 (mind a kiadott HAMART-lapé: az 1. lépés oldja), F218 (az F274 oldotta), F232 (környezet), F251 (a K15 és a már kész DT-F273f). Napló: `~/.pardes/proza_s1_push_elott.log`.
+
+# F273 — negyedik session: a K15 kész, a lapjavítás megállt (2026-12-07, kb. 19:40)
+
+*Session: claude-opus-5-5 (a kért modell opus, egyezik). Munkaidő: kb. 19:15–19:45.*
+
+## Kész
+
+- **F241-K15** a válasz szerint, külön commitban (11c73909): `teszt_dontes` gk21 várt értéke 27, megjegyzéssel (az M12 egyenként-csoportja, 3 vers; a döntésfájl és a K15); a toldás kikerült a `kapcsolatok.tsv` 61. és 87. sorának `indoklas`-ából, a DT748-as proveniencia maradt. Futás a gépsorban (kizárólagos): `futtat.py dontes kapcsolatok`, 34 teszt, OK. A 7. szakasz két sorának lapjavítás-sora a lapjavítás commitjába kerül (még nincs meg).
+
+## Megállás: F241-K19 (`var`)
+
+**F241-K19 — A kiadott HAMART-lap újragenerálása a javított sorokon túl nyolc új, hibás olvasói lábjegyzetet is hoz, a négy blokksor-javítás (M6) nem éri el, az ISTENTISZT-lap befagyasztott, a kiadásszám pedig új kiadás-sort kívánna: hogyan menjen a lapjavítás?** Állapot: `var`.
+
+A próba: `python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001` a gép sorában, egy ideiglenes `lap_javitasok.tsv`-sorral (az őrzés miatt), a 11c73909 fején; utána minden visszaállítva, semmi nincs commitolva. A látható különbség (a `<!-- -->` megjegyzések nélkül): `~/.pardes/proza_s1_kiadott_HAMART_lathato_diff.txt`; a próbalap: `~/.pardes/proza_s1_kiadott_HAMART_TUD_proba.md`, `_KIZ_proba.md`.
+
+**A várt (javított) sorok változnak:** 1.3 (az egyenként-okok 26 → 27; a „mező füve” csoport 6 → 3, új „csak tematikus párhuzam” csoport), 2.1 a Jel 11:18-cal, 3. szakasz (Jób 1:21, Zsolt 90:3, 104:2; a tövis-kép 11 sora; Jób 16:18, 31:38; Mt 7:16), 3. összesítő („19 ok” → „20 ok”), 4. „Miért fontos” (H0127), 6. szakasz (ugyanezek), 7. szakasz két sora, 11. Módszertan (két bekezdés), a KIZARASOK két csoportja. A Kolofon és a dátumsorok nem változnak (a lapjavítás dátuma ma is 2026.12.07).
+
+**(1) Nem várt látható sorok: nyolc új lábjegyzet** (és ettől a 2., 3., 6. szakasz lábjegyzeteinek átszámozása). A régi generátor a toldásokat olvasói lábjegyzetbe teszi, hibás szöveggel:
+- 2.17 (az M2 toldása, `elofordulasok.tsv` Jel 19:2 `proveniencia`): „Proveniencia:; a kapcsolodas helyesbítve (szerkesztői döntés; a Jel 11:18 igéje a διαφθείρω (diaftheiró)): forrás: a STEPBible görög szövege (TAGNT) | igazolas: TAHOT-hatokoron-kivul | jelentés-címke: …” — üres „Proveniencia:;”, nyers mezőnevek (kapcsolodas, igazolas).
+- 3.1–3.3, 3.7 és 6.1–6.3 (az M4, M5, M12, M13 toldása, `jeloltek.tsv` `indoklas`): „Forrás: TSK-ajánlás (1Móz 3:18); helyesbítve (); a régi indok: „…”.” — a dátum kiesik, üres zárójel marad; a régi (hamis) indok szó szerint a lapra kerül.
+Lehetőségek: (a) a K15 (ii) elve: a toldás kikerül a lapra jutó mezőből (az M2-é az `elofordulasok.tsv` `proveniencia`-jából; az M4/M5/M12/M13-é a `jeloltek.tsv` `indoklas`-ából, ez a DT-F273c (a) „nyílt mag” döntését is visszafordítja), a nyom a lapjavítás-sor (`regi`, `uj`, `proveniencia`); (b) a toldás alakja úgy változik, hogy a régi generátor ép szöveget adjon (az M2-nél ez a nyers mezőnevek miatt kétséges); (c) a lábjegyzetek maradnak, a régi generátor javítása a gazdáé (addig a kiadott lapon hibás szöveg állna: a CLAUDE.md 5. pontja szerint nem vethető el). **Javaslat: (a)** — a K15 (ii)-vel egyező elv, és a kiadott lapon csak a javított sorok változnak.
+
+**(2) A négy blokksor (M6: ra‘, kóc, ával, álá) a kiadott lapon nem javul.** A régi generátor ezeknél nem olvassa a B76-ot; a „negatív kritérium lexémalistáján” fordulat a kiadott lap 3. szakaszában (a próbalapon a 877., 883., 954., 955. sor) marad. A 23 helyből a kiadott HAMART-lapon tehát 4 nem javul (a lapgen-próbán mind a 23 javult). Kérdés: elfogadható-e, hogy ez a négy a 3. kiadásig (új generátor) a lapon marad, lapjavítás-sor nélkül? Javaslat: igen, a jelentés 3. szakaszába egy sorral.
+
+**(3) Az ISTENTISZT-001 lapja befagyasztott** (`adat/lap_befagyasztas.tsv`, DT835: „az 1. kiadás állapotában marad”; SEMA 2.59: a generátor nem írja). A generált lapot kézzel szerkeszteni tilos, a befagyasztás feloldása a teljes lapot a régi generátorral írná újra. Javaslat: a DT-F273d az ISTENTISZT-lapra nem hajtható végre; az M9 és az M10 az ISTENTISZT 2. kiadásában (új generátor) jelenik meg; lapjavítás-sor erre a lapra nem kerül.
+
+**(4) „Kiadásszám és változásjegyzék a kolofonban”:** a Kolofon kiadásszáma és változásjegyzéke csak az `adat/kiadasok.tsv` soraiból áll (SEMA 2.46); a lapjavítás-sor nem jelenik meg benne (az F274 mintája: csak a „Szerkesztői átnézés és javítás” záró dátuma). Új kiadás-sor (HAMART-001, 3) a K14 kiegészítése szerint feltétlenül kiadási módba teszi az F218 hash-őrt, amely a 218c végéig elavult mércén HIBA-t ad. Javaslat: nincs új kiadás-sor; a HAMART-lap a 2. kiadás marad, a javítás nyoma a lapjavítás-sorok és a Kolofon javítási dátuma (az F274-gyel azonos út).
+
+A válasz után: a lapjavítás-sorok (egy commit), a HAMART-lap újragenerálva Python 3.11-gyel (egy commit), mérés, független ellenőr, „Zárás”.
