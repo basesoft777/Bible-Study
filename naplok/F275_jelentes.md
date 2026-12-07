@@ -1,6 +1,6 @@
 # F275 jelentés — Sablontábla-osztálykapu
 
-**A szerkesztő szava:** „a teljes gyorsitásos verzió kell” (2026-12-07) — a mért eredmény: a kapu az 1104 sablonsoron lapgenerálás nélkül, 1,6–2,0 s alatt fut, 140 találat: SZAM_EGYEZTETES 53, NEVELO_SZAM 18, SZAM_VALTOZAT 23, NEVELO_ROGZITETT 32, NEVELO_HIANY 5, KOD_NYERS 7, HIVATKOZAS 2. Mind a 140 találatot átnéztem: **valódi 81 (58%)**, látens 17 (12%: a szabály helyes, a mai adat nem hozza elő), zaj 42 (30%). A legzajosabb szabály a SZAM_EGYEZTETES (19 valódi az 53-ból, 36%). A felmérés 32 G1/G2/G4/G5 élő helyéből 17-et fog meg (`scope=adat/lapgen_sablonok.tsv@dacc669d | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-07`).
+**A szerkesztő szava:** „a teljes gyorsitásos verzió kell” — a mért eredmény: a kapu az 1104 sablonsoron lapgenerálás nélkül, 1,6–2,0 s alatt fut, 140 találat: SZAM_EGYEZTETES 53, NEVELO_SZAM 18, SZAM_VALTOZAT 23, NEVELO_ROGZITETT 32, NEVELO_HIANY 5, KOD_NYERS 7, HIVATKOZAS 2. Mind a 140 találatot átnéztem: **valódi 81 (58%)**, látens 17 (12%: a szabály helyes, a mai adat nem hozza elő), zaj 42 (30%). A legzajosabb szabály a SZAM_EGYEZTETES (19 valódi az 53-ból, 36%). A felmérés 32 G1/G2/G4/G5 élő helyéből 17-et fog meg (`scope=adat/lapgen_sablonok.tsv@dacc669d | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-07`).
 
 Modell: claude-opus-5-5 (kért: opus; egyezik), mindkét sessionben. Két session: az első megírta a kaput (8798d312), és a kontextusplafonnál átadóval megállt; a második (ez) végezte a mintavételt, az ismert-listát, a tesztet, a CI-t és a PR-t.
 
@@ -57,7 +57,7 @@ Az első kettő a sorból nem dönthető el. A harmadik szűkítése a valódi n
 
 ## 4. Teszt és CI
 
-- `eszkozok/teszt_sablon_osztalykapu.py`, 17 teszt, OK, kb. 5 s:
+- `eszkozok/teszt_sablon_osztalykapu.py`, 21 teszt, OK, kb. 5 s:
   - szabályonként bukó és átmenő sor;
   - a testvér-változat kizárása (SZAM_EGYEZTETES, SZAM_VALTOZAT);
   - az ismert-lista: új lista, az `ok` megmarad, csak fogyhat, `osszevet`, öt hibás listaalak;
@@ -122,6 +122,17 @@ A kimaradó 15-ből 10 tartalmi vagy adatból eredő hiba. Ilyet a sablonsor nem
 - HF92: címke mező nélkül.
 
 Ezek javításához a sablonsor paramétertípusát kellene megváltoztatni (a gazda köre).
+
+## Code-review
+
+A `/code-review high` (az `origin/main...HEAD` diffen) 7 leletet adott:
+1. Az üres, de létező ismert-lista bővülhetett az `--ismert-ir`-rel. **Javítva**: a fájl létezése dönt; teszt: `test_ures_lista_sem_bovulhet`.
+2. KOD_NYERS: a sor bármely `lathato` mezője felmentette a nyers `{strong}`-ot. **Javítva**: csak a legfeljebb 40 karakterre álló látható mező ment fel; teszt. A mai táblán ez nem hoz új találatot (140 maradt).
+3. A saját `.nincs` utótagú sor nem csak a 0 próbát kapta. **Javítva** (`NULLA_UTOTAG`); teszt.
+4. A testvér-változat felismerése a mélyebb leszármazottat (`X.egy.foo`) és a nem számos `.ures`-t is változatnak veszi. **Elvetve**: ez szándékos szűkítés (1. szűkítés), a kimaradó próba a változatsoron fut; a hamis kizárás ára egy elmaradó jelzés, a mai táblán nincs ilyen mért eset.
+5. A rövid táblasor KeyError-ral omlott. **Javítva**: `TablaHiba`, a `main` HIBA-sorral 1-gyel lép ki; teszt: `test_rovid_tablasor_hiba`.
+6. A `_TOBBES_FONEV` a -k végű egyes számú szót (pl. „alak:”) többesnek veheti. **Elvetve**: a mai táblán nincs ilyen találat (a 21 valódi SZAM_VALTOZAT-ból egyik sem ez). Új sornál a hamis jelzés egy sorral kezelhető; a lista bővítése vak találgatás volna.
+7. A sablonsort javító gazda-PR az elavult ismert sorra bukik, és az üzenet nem mondta, mi a teendő. **Javítva**: a BUKOTT üzenet megnevezi az `--ismert-ir`-t; a PR „A gazdának” szakasza leírja.
 
 ## Zárás
 

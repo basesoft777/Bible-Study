@@ -71,6 +71,14 @@ class Szabalyok(unittest.TestCase):
         self.assertBukik('KOD_NYERS', ('t.kn', 'Forrás: keresés {strongok|, }.', 'strongok:lista(strong)', 'k3'))
         self.assertAtmegy('KOD_NYERS', ('t.kn', 'Forrás: [keresés](#{strong}).', 'strong:strong', 'k3'))
 
+    def test_kod_nyers_tavoli_lathato_mezo_nem_ment_fel(self):
+        self.assertAtmegy('KOD_NYERS', ('t.kn', '**{szo}** · {strong}', 'szo:lathato, strong:strong', '4'))
+        self.assertBukik('KOD_NYERS', ('t.kn', '{nev} szerint a keresés a teljes korpuszon, minden könyvben {strong} '
+                                                'alapján történt.', 'nev:lathato, strong:strong', '4'))
+
+    def test_sajat_nincs_valtozat_csak_nullat_kap(self):
+        self.assertEqual(K._kizart_osztalyok('t.x.nincs', {'t.x', 't.x.nincs'}), {'1', 'tobb'})
+
     def test_hivatkozas(self):
         self.assertBukik('HIVATKOZAS', ('t.hv', 'A „PaRDeS-szint” oszlop mutatja.', '-', '7'), FEJ)
         self.assertAtmegy('HIVATKOZAS', ('t.hv', 'A „Bizonyosság” oszlop mutatja.', '-', '7'), FEJ)
@@ -98,6 +106,17 @@ class IsmertLista(unittest.TestCase):
         self.ir('kulcs\tszabaly\tok\na.b\tSZAM_EGYEZTETES\tvalódi (HF1): x\nc.d\tKOD_NYERS\tzaj: y\n')
         self.assertEqual(K.ismert_ir([self.T1], self.ut), 1)   # fogyhat
         self.assertEqual(K.ismert_be(self.ut), {('a.b', 'SZAM_EGYEZTETES'): 'valódi (HF1): x'})
+
+    def test_ures_lista_sem_bovulhet(self):
+        self.ir('kulcs\tszabaly\tok\n')
+        with self.assertRaises(K.IsmertHiba):
+            K.ismert_ir([self.T1], self.ut)
+
+    def test_rovid_tablasor_hiba(self):
+        self.ir('kulcs\tmondat\tparameterek\tszakasz\na.b\tSzöveg\n')
+        self.assertRaises(K.TablaHiba, K.tabla_be, self.ut)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(K.main(['--tabla', self.ut]), 1)
 
     def test_csak_fogyhat(self):
         K.ismert_ir([self.T1], self.ut)

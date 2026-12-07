@@ -142,6 +142,10 @@ def _probak(tipus, arg):
     return ki
 
 
+class TablaHiba(ValueError):
+    pass
+
+
 # --- a tábla ----------------------------------------------------------------------------------------------------------
 def tabla_be(ut=SABLONTABLA):
     """[(kulcs, mondat, parameterek, szakasz)] a sablontábla sorai (split('\\t'), a megjegyzés- és fejsor nélkül)."""
@@ -155,6 +159,8 @@ def tabla_be(ut=SABLONTABLA):
         if fej is None:
             fej = m
             continue
+        if len(m) < len(fej):
+            raise TablaHiba('%s: %r sor: %d mező (%d kell)' % (ut, m[0], len(m), len(fej)))
         d = dict(zip(fej, m))
         ki.append((d['kulcs'], d['mondat'], d['parameterek'], d.get('szakasz', '')))
     return ki
@@ -176,6 +182,8 @@ def nevtabla_be(ut=NEVTABLA):
     ki = {}
     for s in sorok[1:]:
         m = s.split('\t')
+        if len(m) <= max(ti, ni):
+            raise TablaHiba('%s: %r sor: %d mező' % (ut, m[0], len(m)))
         ki.setdefault(m[ti], []).append(m[ni])
     return {k: tuple(v) for k, v in ki.items()}
 
@@ -205,7 +213,7 @@ def _utotagok(kulcs, kulcsok):
 def _kizart_osztalyok(kulcs, kulcsok):
     """A számos próbák közül azok az osztályok, amelyeket a sor változata visz (nem ez a sor): `<kulcs>.egy` /
     `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'. A saját `.egy*`
-    utótagú sor csak az '1' osztályt kapja, a `.nulla` / `.ures` csak a '0'-t. Szűkítés (F275, technikai): a generátor
+    utótagú sor csak az '1' osztályt kapja, a `.nulla` / `.ures` / `.nincs` csak a '0'-t. Szűkítés (F275, technikai): a generátor
     ilyenkor a változatot választja, a próba azon fut."""
     valtozatok, sajat = _utotagok(kulcs, kulcsok)
     ki = set()
@@ -215,7 +223,7 @@ def _kizart_osztalyok(kulcs, kulcsok):
         ki.add('0')
     if sajat in EGY_UTOTAG:
         ki |= {'0', 'tobb'}
-    elif sajat in ('nulla', 'ures'):
+    elif sajat in NULLA_UTOTAG:
         ki |= {'1', 'tobb'}
     return ki
 
@@ -427,11 +435,12 @@ def kod_nyers(sor):
     """[részlet]: `strong` / `motivum` / `lista(strong)` paraméter a látható szövegben. Nem találat (a típus
     megjelenítője): link- vagy attribútum-cél, `<sup>`, a szótári címke („{strong} — szó”), a „Strong-szám:” címke
     utáni érték, a zárójeles címke („({strong}: …”, „„{cim}” ({motivum})”), az URL-út („/{motivum}”), és a sor, amelyben
-    a szót adó látható mező is áll („**{szo}** · {strong}”). A csak a mezőből álló sor (táblacella) nem ítélhető meg: a
+    a szót adó látható mező is áll („**{szo}** · {strong}”; legfeljebb `_KOZEL` karakterre). A csak a mezőből álló sor (táblacella) nem ítélhető meg: a
     helye a hívótól függ (vakfolt)."""
     if _HELYORZO_RX.fullmatch(sor.mondat.strip()):
         return []
-    lathato = any(t == 'lathato' for t, _a in sor.parameterek.values())
+    lathato_helyek = [h for h in _HELYORZO_RX.finditer(sor.mondat)
+                      if sor.parameterek.get(h.group(1), ('', ''))[0] == 'lathato']
     ki = []
     for m in _HELYORZO_RX.finditer(sor.mondat):
         tipus, arg = sor.parameterek.get(m.group(1), ('', ''))
@@ -444,7 +453,8 @@ def kod_nyers(sor):
             continue
         if _ZAROJELES_CIMKE_RX.search(elotte):
             continue
-        if tipus == 'strong' and lathato:
+        if tipus == 'strong' and any(min(abs(m.start() - h.end()), abs(h.start() - m.end())) <= _KOZEL
+                                     for h in lathato_helyek):
             continue
         ki.append('{%s} (%s) nyersen: %s' % (m.group(1), tipus if tipus != 'lista' else 'lista(%s)' % arg,
                                              _kornyezet(sor.mondat, m.start(), 70)))
@@ -517,7 +527,7 @@ def meres(tabla=None, konyvek=None):
     kulcsok = {t[0] for t in tabla}
     sablon_mondatok = {t[0]: t[1] for t in tabla}
     fejek = fejlec_allandok(tabla)
-    nevtabla = nevtabla_be()
+    nevtabla = nevtabla_be()  # TablaHiba: a main kezeli
     _NEVEK.clear()
     _NEVEK.update(nevtabla)
     talalatok, hibak = [], []
@@ -586,9 +596,9 @@ def osszevet(talalatok, ismert):
 
 def ismert_ir(talalatok, ut=ISMERT, proveniencia=''):
     """Az ismert-lista írása a mai találatokból. Ha a lista létezik, csak fogyhat: új sor esetén IsmertHiba, és nem ír.
-    A meglévő sor `ok`-ja marad; új fájlban az ok a találat részlete."""
+    A meglévő sor `ok`-ja marad; új fájlban az ok a találat részlete. A létező, de üres lista sem bővülhet."""
     regi = ismert_be(ut)
-    if regi:
+    if os.path.exists(ut):
         uj, _ = osszevet(talalatok, regi)
         if uj:
             raise IsmertHiba('az ismert-lista csak fogyhat; %d új találat nem vehető fel (első: %s %s)'
@@ -624,8 +634,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     kezdet = time.monotonic()
-    tabla = tabla_be(a.tabla)
-    talalatok, hibak = meres(tabla)
+    try:
+        tabla = tabla_be(a.tabla)
+        talalatok, hibak = meres(tabla)
+    except TablaHiba as e:
+        print('HIBA %s' % e)
+        return 1
     ido = time.monotonic() - kezdet
     db = _szabalyonkent(talalatok)
     print('sablon_osztalykapu: %d sor, %d találat (%s), %.1f s' % (
@@ -656,7 +670,8 @@ def main(argv=None):
     for kulcs, szabaly in elavult:
         print('HIBA elavult ismert sor (a hiba eltűnt, töröld a listáról): %s %s' % (kulcs, szabaly))
     if a.kapu and (uj or elavult or hibak):
-        print('A sablontábla osztálykapuja BUKOTT: az új találatot javítsd a sablonsorban; az ismert-lista csak fogyhat.')
+        print('A sablontábla osztálykapuja BUKOTT: az új találatot javítsd a sablonsorban; az ismert-lista csak fogyhat. '
+              'Az elavult sort (a hiba eltűnt) a `python eszkozok/sablon_osztalykapu.py --ismert-ir` törli a listáról.')
         return 1
     return 0
 
