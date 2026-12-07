@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sablon_osztalykapu.py -- F275: a sablontábla osztálykapuja, lapgenerálás nélkül (F241 D8 2., DT-F241j).
+sablon_osztalykapu.py -- F275: a sablontábla osztálykapuja, lapgenerálás nélkül (F241 D8 2., DT1083).
 
 Az `adat/lapgen_sablonok.tsv` minden sorát a paraméterei típusából képzett próbaértékekkel tölti ki, a lapgen saját
 sablonmotorján át (`lapgen.szoveg.SablonSor`, `sablon()`, `kiiras()`; importálva, nem másolva), és a kimeneten a

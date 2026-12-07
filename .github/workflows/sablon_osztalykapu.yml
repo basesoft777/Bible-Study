@@ -1,6 +1,6 @@
 name: sablon-osztalykapu
 
-# F275 (F241 D8 2., DT-F241j): a sablontabla-osztalykapu -- az `adat/lapgen_sablonok.tsv` minden sorat probaertekekkel
+# F275 (F241 D8 2., DT1083): a sablontabla-osztalykapu -- az `adat/lapgen_sablonok.tsv` minden sorat probaertekekkel
 # tolti ki a lapgen motorjan, lapgeneralas nelkul, es het szabalyt futtat (szamegyeztetes, nevelo, kodszivargas,
 # hivatkozas). Uj talalat vagy elavult ismert sor (`adat/sablon_osztalykapu_ismert.tsv`, SEMA 2.86): bukas.
 # Kulon workflow, mert az `ellenorzes` workflow lepeseit a `push_elott.py --ci-egyezes` a `push_elott.py`-jal egyezteti,

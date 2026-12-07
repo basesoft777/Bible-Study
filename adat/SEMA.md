@@ -2992,7 +2992,7 @@ azt, hogy a felmérések tényleg kihagyják-e a „nem” sorokat (ez az olvas�
 ### 2.86 `sablon_osztalykapu_ismert.tsv` — a sablontábla-osztálykapu ismert találatai, a kapu alapvonala (F275, 2026-12-07)
 
 **Félgenerált** tábla: a sorokat az `eszkozok/sablon_osztalykapu.py --ismert-ir` írja a mai találatokból, az `ok` mezőt kézzel
-töltjük (az első írásnál a találat részlete áll benne). Oka: a D8 gyorsított útja (DT-F241j; a szerkesztő, 2026-12-07: „a teljes
+töltjük (az első írásnál a találat részlete áll benne). Oka: a D8 gyorsított útja (DT1083; a szerkesztő, 2026-12-07: „a teljes
 gyorsitásos verzió kell”) lapgenerálás nélkül fogja meg a sablontábla (`lapgen_sablonok.tsv`, 2.67) osztályhibáit: a kapu minden sort
 próbaértékekkel tölt ki a lapgen motorján, és hét szabályt futtat (`SZAM_EGYEZTETES`, `NEVELO_SZAM`, `SZAM_VALTOZAT`, `NEVELO_ROGZITETT`,
 `NEVELO_HIANY`, `KOD_NYERS`, `HIVATKOZAS`; a szabályok leírása a szkript docstringjében). A ma bukó sorokat ez a lista tartja
