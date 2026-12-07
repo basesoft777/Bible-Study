@@ -1,0 +1,24 @@
+# F276 jelentés — Kapuritkítás
+
+**A szerkesztő szava:** „a teljes gyorsitásos verzió kell” (a kérdésre: „Elfogadod most a generátoros enyhe kör ajánlását?”) — a mért eredmény: a három utolsó lapgen-PR (#1058 F269, #1076 F270, #1091 F274) mindegyike `.py`-t is érintett, így a `LAP_KOD`-bontás múltbeli nyeresége 0 perc PR-onként; sablon-szöveges PR-on a tesztsor 26,8–34,9 perc (1 609 és 2 092 mp), amit a bontás megspórol; a részleges mód mostantól dokumentum-commit után nem futtatja újra a tesztsort.
+
+Modell: claude-sonnet-5-5 (kért: sonnet; egyezik). Mérés: `naplok/F276_meres_2026-12-07.md`.
+
+## 1. Egyeztetett eltérés
+A mérés a brief 2. pontja szerint megállást váltott ki (0 perc múltbeli nyereség); az integrátor (`local_149610fb`, technikai döntés a D8 szaván belül) továbbengedte, és a hatókört bővítette: (a) a sablon-only ágon az osztálykapu a `push_elott.py`-ban is fut, a `--ci-egyezes` a workflow-egyezés bővítésével (nem `EGYEZES_KIVETEL`-lel); (b) a csak dokumentumot érintő commit `--reszleges` módban ne indítson teljes kaput, teszttel mindkét útra.
+
+## 2. Mi készült (`eszkozok/push_elott.py`)
+- `sablon_csak_szoveg` / `lapgen_teszt_kell`: az `adat/lapgen_sablonok.tsv` változása nem kér tesztsort, ha csak a `mondat` oszlop tér el (fejléc, megjegyzéssorok, sorszám és -sorrend, kulcs, paraméterlista, szakasz, eredet, döntés változatlan; új, nem deklarált helyőrző sem). Alap nélkül, olvashatatlan változatnál a tábla kódnak számít.
+- `sablon-osztalykapu` lépés (`LEPES_AZON`, `ZOLD_VERZIO` 3): `sablon_osztalykapu.py --kapu`, `--kapu --alap <merge-base>`, `teszt_sablon_osztalykapu.py`; a tábla, az ismert-lista, a kapu és a `lapgen/szoveg.py`, `hibafajta.py` változása érinti (részleges és gyors mód).
+- `osztalykapu_egyezes`: a `.github/workflows/sablon_osztalykapu.yml` szkriptjei, hívásainak szövege, az `--alap` argumentum, a `continue-on-error` és `|| true` hiánya egyezik a lépéslistával (`ci_egyezes` a fájlból olvasva mindkettőt ellenőrzi).
+- `f251_kell` és zöld jegyzés (`F251` kulcs): a részleges mód a tesztsort csak az utolsó zöld futása óta változott fájlokra futtatja; a helyi gép „megáll” döntése (`lapgen_helyben_megall`) ugyanezt követi.
+- Tesztek: `teszt_push_elott.py`, `kapuritkitas_teszt`: 44 új ellenőrzés, zöld. Mért kimenet: a sablontábla szövegváltozása → `lapgen_teszt_kell` hamis; paraméterlista-változás, `.py`, más lapgen-tábla → igaz; zöld jegyzés után csak dokumentum → nem fut újra.
+- `MUNKAMENET.md` „Menet-ellenőrzés” 5.: egy mondat a PR-onkénti egyszeri teljes kapuról. **Nettó hosszabbodás egy mindig betöltött fájlban** (a mondat ~330 karakter, egy régi mondat rövidítése ~60-at spórolt); a `CLAUDE.md` méretkapuja zöld. Az integrátor dönt, kell-e még rövidíteni.
+
+## 3. Nem készült, és az ára
+- **Merge előtti gépi jelzés** („a végső fejen futott-e zöld teljes kapu”, `merge_kesz.py`): nem olcsó. A zöld jegyzés a szerző gépén, a `.git` alatt él; az integrátor gépe nem látja. Hozzá a PR-nak kellene hordoznia egy jelzést (pl. egy gép által írt PR-megjegyzés vagy státusz a végső fej sha-jával, amelyet a `push_elott.py` ír és a `merge_kesz.py` olvas), tehát `gh`-írás-jogosultság és új hamisítható jel; kb. 1 session-óra. Döntés az integrátoré.
+- Az F232 olvasó-tesztek lépése továbbra is minden részleges futáskor lefut (nem része a zöld jegyzésnek); ugyanaz a minta alkalmazható rá, külön tétel.
+- A mérés alapján a dokumentum-commit utáni „teljes kapu” pontos kiváltója az F269/F270 jelentéséből nem rekonstruálható (a mai `RESZLEGES_LEKEPEZES` a `naplok/*.md`-t és a brief-fejlécet ismeri); az igazolt ok a tesztsor újrafutása minden részleges futáskor.
+
+## 4. Merce_vakfolt
+A sablonszöveg-változás a lapgen-tesztsor nélkül megy át; ha egy sablonsor szövege olyan kódutat tör el, amelyet csak a tesztsor lát (nem az osztálykapu, nem a visszaesés-kapu), az a PR végső teljes kapujáig rejtve marad. A bontás ezt szűkíti: új, nem deklarált helyőrzőt tartalmazó szöveg nem számít puszta szövegváltozásnak, és a CI a PR-on a teljes kaput nem futtatja (csak a lapgen-mentes részt).
