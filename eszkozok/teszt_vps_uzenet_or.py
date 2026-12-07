@@ -86,6 +86,34 @@ ellenoriz([t['id'] for t in kv] == ['kor:u2'], 'kör vége: csak a fő szál zá
 ellenoriz(kv and len(kv[0]['uzenet']) == V.KOR_HOSSZ and kv[0]['cwd'] == '/home/biblialex/wt' and kv[0]['fajta'] == 'kor_vege',
           'kör vége: 600 karakter, worktree, fajta')
 
+# a VPS kimenetének bontása: U+2028 a szövegben nem tör, a rossz sor nem vész el némán, az ismeretlen idő a végére kerül
+sor1 = json.dumps({'id': 'a', 'ts': '2026-12-07T10:00:00Z', 'uzenet': 'x' + chr(0x2028) + 'y'}, ensure_ascii=False)
+sor2 = json.dumps({'id': 'b', 'ts': ''}, ensure_ascii=False)
+sor3 = json.dumps({'id': 'c', 'ts': '2026-12-06T10:00:00Z'}, ensure_ascii=False)
+import io
+import contextlib
+hiba_ki = io.StringIO()
+with contextlib.redirect_stderr(hiba_ki):
+    tl = V.talalatok_feldolgoz(chr(10).join([sor1, '{rossz json', 'zaj', sor2, sor3, '']))
+ellenoriz([t['id'] for t in tl] == ['c', 'a', 'b'], 'bontás és rendezés: %r' % [t['id'] for t in tl])
+ellenoriz(tl[1]['uzenet'] == 'x' + chr(0x2028) + 'y', 'az U+2028 a szövegben marad')
+ellenoriz('érvénytelen' in hiba_ki.getvalue(), 'az érvénytelen sor jelzést kap')
+
+# ssh-hiba: kivétel, nem néma üres lista
+class _P:
+    returncode = 255
+    stdout = ''
+    stderr = 'nincs kapcsolat'
+_eredeti = V.subprocess.run
+V.subprocess.run = lambda *a, **k: _P()
+try:
+    V.ssh_lekerdez('x', '')
+    ellenoriz(False, 'ssh-hiba után kivétel kell')
+except RuntimeError:
+    pass
+finally:
+    V.subprocess.run = _eredeti
+
 # állapotfájl
 with tempfile.TemporaryDirectory() as d:
     ut = os.path.join(d, 'al', 'latott.txt')

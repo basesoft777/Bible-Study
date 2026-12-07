@@ -87,7 +87,7 @@ def feldolgoz(sorok, naplo):
         er = eredmenyek[tid]
         if not talalat_e(to, er):
             continue
-        ki.append({"ts": ts or eredmeny_ts.get(tid, ""), "naplo": naplo, "to": to, "summary": str(inp.get("summary", "")),
+        ki.append({"ts": ts or eredmeny_ts.get(tid) or "", "naplo": naplo, "to": to, "summary": str(inp.get("summary", "")),
                    "uzenet": szoveg(inp.get("message", ""))[:HOSSZ], "id": tid})
     return ki
 
@@ -107,7 +107,7 @@ def kor_vegek(sorok, naplo, hatar_ts):
         if m.get("stop_reason") != "end_turn" or not isinstance(m.get("content"), list):
             continue
         szov = "\n".join(x.get("text", "") for x in m["content"] if isinstance(x, dict) and x.get("type") == "text").strip()
-        ts = o.get("timestamp", "")
+        ts = o.get("timestamp") or ""
         if not szov or ts < hatar_ts:
             continue
         ki[o.get("uuid")] = {"fajta": "kor_vege", "ts": ts, "naplo": naplo, "to": "", "summary": "",
@@ -185,15 +185,21 @@ def ssh_lekerdez(host, cimzett, kor_vege=False):
                        input=vps_forras(cimzett, kor_vege), capture_output=True, text=True, encoding="utf-8", timeout=300)
     if p.returncode != 0:
         raise RuntimeError("ssh hiba (%d): %s" % (p.returncode, (p.stderr or "").strip()[:300]))
+    return talalatok_feldolgoz(p.stdout)
+
+
+def talalatok_feldolgoz(kimenet):
+    """A VPS kimenetének sorai (csak LF-nél bontunk: az U+2028/U+0085 a JSON-szövegben maradhat); az érvénytelen sor a stderr-re megy, nem vész el némán."""
     talalatok = []
-    for l in p.stdout.splitlines():
+    for l in kimenet.split(chr(10)):
         l = l.strip()
-        if l.startswith("{"):
-            try:
-                talalatok.append(json.loads(l))
-            except ValueError:
-                pass
-    talalatok.sort(key=lambda t: t.get("ts", ""))
+        if not l.startswith("{"):
+            continue
+        try:
+            talalatok.append(json.loads(l))
+        except ValueError:
+            print("figyelem: érvénytelen kivonat-sor eldobva: %s" % l[:120], file=sys.stderr)
+    talalatok.sort(key=lambda t: t.get("ts") or "9999")
     return talalatok
 
 
@@ -207,7 +213,7 @@ def kiir(t):
         print()
         return
     print("--- el nem kézbesített üzenet ---")
-    print("idő:      %s" % t.get("ts", ""))
+    print("idő:      %s" % (t.get("ts") or "ismeretlen"))
     print("küldő:    %s" % t.get("naplo", ""))
     print("címzett:  %s" % t.get("to", ""))
     print("tárgy:    %s" % t.get("summary", ""))
