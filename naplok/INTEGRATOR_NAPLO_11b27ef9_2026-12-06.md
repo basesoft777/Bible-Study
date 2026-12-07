@@ -1,0 +1,41 @@
+# Integrátori napló — local_11b27ef9-34e0-4230-887a-04133a280ba2 (2026-12-06-tól)
+
+## 2026-12-06
+- Átvétel (előd local_72c1fb02, ~300 ezer): claude-opus-5-5, high; egyezik. detach, pin.
+- Olvasva: CLAUDE.md, IRANY.md, az előd átadója és naplója, MUNKAMENET „Az integrátor munkarendje”, CSAPDAK „Üzenet a VPS-ről”.
+- Értesítve (SendMessage, kérdés és záró jelentés ide): F268 utak és kínálat (local_79d11374, queued), plusz-felmérés (local_adf8c8d0, queued), VPS-gazda (local_a28284b1, delivered; az út marad: ág + záró üzenet első mondata + F241_IRANYITAS; köre végén egysoros ébresztő ide).
+- VPS-gazda állása: F269.9 commit e3f647e3, a részleges kapu a gépsorban (kb. 27 perc), utána push, PR. Nyitott F269 PR még nincs (gh pr list).
+- Szálak: 3 fut (generátor, olvasóterv, felmérés) a 2 helyett, a szerkesztő kérésére; új szál nem indul, amíg kettőre nem csökken.
+- Plusz-felmérés kész (az előd továbbította): PR #1055, artifact 2FUyEe2EPHBdjUN1VWnnqe. Napló elolvasva; független számolás (saját szkript): 299 592 vers-szó, 12 107 / 504 Strong szócikk nélkül, 8 327 alias nélkül, H5921 5 774 — egyezik.
+- Integrátori döntés (talált hiány, munkamód 5.): a 8 327 szócikk nélküli héber szó külön nyitott tétel (N281) a #1055-ben, indítás az olvasó újraépítésének sorában. Sonnet-alügynök: commit, CI-várás, merge.
+- Szerkesztő elé: a vers nézet javításának sorrendje (két ingyenes lépés, kb. 8 óra → 1–2 USD próba Jónás 1/Jakab 1 → teljes futás 90–100 + 20–30 USD a próba után). Ajánlás: elfogad, a pénzről a próba után.
+- Szálak: a felmérés lezárultával 2 fut (generátor, olvasóterv) — a határon belül.
+- #1055 bent (merge 21336c04, fej 923e41ef ős igazolva); N281 benne.
+- F268 utak és kínálat: PR #1056 (fej f663a262, CI fut). Független számolás: 56/64/2 = 122 kártya, diszjunkt, 18 ★; 47 mockup-elem: 26 marad / 14 kérdés / 7 nem kell — egyezik. A ⛔ 4. lépés kérdése a szerkesztő elé ment (ajánlás: igen, így; BSB, Nave ki; párhuzamos nézet angol oszlop nélkül; KWIC a szó-lap teljes mélységén; fejezetkalauz a mockupon). A session vár; merge a 2.3 beírása után.
+- 17:19 generátor-állapot a szerkesztőnek; a VPS-gazdát megkérdeztem a részleges kapuról (>1 óra a becsült 27 perc helyett).
+- Plusz-felmérés 2. kör (a szerkesztő közvetlenül kérte: „Itt folytasd”): PR #1057 (napló 7. pont, gorog_szelet_meres.py). Ellenőrzés: thayer_vers_jelentes 64 679 sor (független); a szkript az én worktree-mben újrafuttatva ugyanazt adja (110 340 / 39 149 = 35,5%; 5 028 A5; Jakab 52,1%). Sonnet-alügynök: CI-várás, merge. A session 300 ezer fölött, lezár; a 8 327-es tétel száma N281.
+- #1057 bent (merge 8a470d08, fej 254f75f7 ős igazolva).
+- 17:30 F269 kész: PR #1058 (fej 691819d8, CI zöld, ellenorzes is). Átnézve: jelentés + F269_kerdes (a lapon változó mondatok régi/új alakja; K2 az elődnél jóváhagyva). 21/21 S1 eltűnt; ár 1,6 session-óra (becslés 1–2). Sonnet-alügynök: merge. A gazda az új integrátornak nem tudott üzenni (VPS → helyi nem érhető el); a záró jelentés a list_events-ből olvasva.
+- Nyitott a gazdától: (a) „Sir” adat-PR (a gazda jön vele); (b) H8034 „folyóé” megfigyelés (4.2-es kártya) sorolása; (c) 4 ELAVULT elfogadási sor a visszaeses_elfogadas.tsv-ben. A (b)–(c) választ az F241_IRANYITAS-ba kell írni.
+- #1058 bent (merge eb65e2ec, fej 691819d8 ős igazolva; a main ellenorzes 47673505475 sorban állt).
+- Integrátori döntés (technikai): F241-K4 (H8034 „folyóé”) → a Z20 következő körének bemenete, a gazda méri és hibafajtaként sorolja, nem vethető el; F241-K5 (4 elavult elfogadási sor) → a „Sir” adat-PR-ban törlődik, kapu előtte-utána. Doku-PR Sonnet-alügynökkel (claude/f241-k4-k5).
+- #1059 bent (602b8afc, fej 1230f03e ős igazolva): K4, K5 valaszolt.
+- A szerkesztő (2026-12-06): „a tábbls bővülni fog és lehet újra kell értékelni a 2 fázis: kövesd nyomonm:A teljes plusz: 82 adatkártya felmérése + tábla-bővítés”. Az új session: local_e0085980 (a plusz-session indította). Üzenve neki: jelentés ide, a #1056 2.8–2.10-et érintő kártyalistával. Az F268-session (local_79d11374) állva marad, a #1056-ra nem ír.
+- VPS K6 (var): a „Sir” a repó adat-alakja (Károli 154 sor — ellenőrizve; normalizáló: Lam → JSir). Döntés (technikai): a fordítás a lapgen bemeneti rétegében, a könyvtáblán át, a Z20 következő körében; K3 adat-PR elmarad; K5 ugyanabban a körben. #1060 (plusz „Hová jutunk”; 64,1% / 84,8% számtanilag ellenőrizve) merge + K6 doku-PR: Sonnet-alügynök.
+- Szálak: generátor + olvasóterv (áll) + adatkártya-felmérés = 3, a szerkesztő kérésére.
+- #1060 bent (d481182a), #1061 K6 bent (0bda4169); ős igazolva.
+- Adatkártya-felmérés kész: PR #1062 (fej ad3c2a9b). 82 kártya: érték 3 = 12, 2 = 22, 1 = 48; 12 új kártya (vers.valtozat, vers.jelentespont a két 3-as); E2: LXX_tobblet_szakaszok.tsv 106 sor (ellenőrizve) — az F268 „nem kell” listájában a vers.lxx_tobblet indoka („nincs adata”) így pontatlan; E3: datasetek.tsv openbible_crossrefs 4 sor hianyzik (ellenőrizve) → integrátori döntés: N282 a #1062-ben, indítás a következő datasetek.tsv-t érintő adat-PR-ral. Sonnet-alügynök: commit, CI, merge.
+- Az F268 újraértékelésének köre: 12 új kártya az utakra vetítve + a vers.lxx_tobblet sora + a hu_pct-elavulás (szo.magyar_gorog: 6,5% → 100%). Ajánlás a szerkesztőnek: egy közös jóváhagyás a 12 kártyáról és a hat útról, a F268-session előbb átvezeti.
+- Az adatkártya-session pontos hatáslistája (#1062 napló 10. pont, új fej 4566464b): 12 új kártya (6 út nélküli hatástörténeti), 2.9-ben 6 sor, 2.10-ben 2, 2.8-ban 5 elavult szám → 25 hely, nem 14 (a szerkesztőnek javítva). Továbbítva az F268-sessionnek adatként, várakozással.
+- #1062 CI piros: E9 (angol „sense” a „Logos Bible Sense Lexicon” terméknévben, 3 hely). Technikai javítás (integrátor, apró, a PR határán belül): a név kódjelben, 6eebc70e; helyi E-kapu 0 HIBA. Az alügynök folytatja: CI, merge.
+- #1062 bent (f41cd376, fej 6eebc70e ős igazolva); N282 benne.
+- A szerkesztő: „Igen, így” (kérdés: „Bekerüljön a 11 új kártya a tervezőtáblába, és utána egyben hagyod jóvá az olvasótervet?”; az ajánlás: versláncok engedély nélkül ki; a hatástörténeti kártyák — Targum, Vulgata, Glossa, egyházatyák, rabbinikus — a lexikonlap rétege). Továbbítva: adatkártya-session (táblába; ha 400k alatt nem fér, átadó + jelzés), F268-session (25 hely átvezetése; a hat út ⛔ nyitva marad).
+- Generátor: a gazda K6 után tétlen, nincs brief a Z20 2. köréhez (D3 2. + K4–K6). Opus-alügynök: brief + befogadás + PR + merge; utána a gazdának indító üzenet.
+- Tervezőtábla: 1796577405-2eaa, 133 kártya (D1 a döntésfájlban, f35e5006 a #1062 már beolvadt ágán, NINCS a main-ben → új PR kell, a D2 után). Integrátori döntés: hu_allapot „angol” a Targum/Vulgata/Glossa kártyán hamis jelölés → új `eredeti` érték („eredeti nyelven, jelölve”); a session megteszi, ha 400k alatt belefér, különben átadó.
+- Utód a plusz-dokumentum 2. és 8. pontjára: kártya (task_fa667eb7; eseményforduló, start nem ment).
+- D2 kész (tábla 1796577498-70d7; 2d56ec64). Új PR a D1–D2-re: Sonnet-alügynök (CI, merge). Az adatkártya-session lezárt.
+- F270 (Z20 2. kör) brief: becslés 1,6/3×21×1,7 ≈ 19 session-óra ≈ a Z21 20 órás pontja. Integrátori döntés (út őre): mind a 21 S1-fajta a hatókörben, ⛔ részmérés kb. 7 fajta után (K4–K6 az első szakaszban), Z21-méréssel; a folytatás az integrátoré, a táblára cserélés a szerkesztőé. Alügynök folytatja.
+- F268 átvezetve (#1056, fej 6365be85, CI fut): 62/70/2 = 134, diszjunkt, 21 ★ — független számolással egyezik. A ⛔ 4. lépés kérdése a szerkesztő elé (ajánlás: igen; BSB, Nave ki; párhuzamos nézet angol oszlop nélkül; KWIC a szó-lap teljes mélységén; fejezetkalauz a mockupon).
+- #1063 bent (98f0f6e3, fej 2d56ec64 ős igazolva): D1–D2.
+- A plusz-session (adf8c8d0) a szerkesztő kérésére („bővítsd a dokumentumot a felmérés adataival - azzal egyező struktúrában - készítsd el a szónézetre vonatkozó pluszt is ha van ilyen”, „Itt csináld”) maga bővíti a dokumentumot; az utód-kártya (task_fa667eb7) visszavonva. Figyelmeztetés: 300k fölött, 400k-nál állj.
+- A szerkesztő: „Igen, indítsd” → utód integrátor: local_f2ada1df-6ed4-4f7e-986f-1c310e9378f0 (Opus, high). Az F270 alügynök eredményét egy sorban továbbítom neki.

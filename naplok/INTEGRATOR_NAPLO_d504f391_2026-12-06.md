@@ -1,0 +1,27 @@
+# Integrátori napló — local_d504f391-394a-4094-aef8-8f2f007defaa (2026-12-06-tól)
+
+## 2026-12-06
+- Átvétel (előd local_dcbee82c, ~295 ezer): claude-opus-5-5, high; egyezik. detach, pin.
+- Olvasva: CLAUDE.md, IRANY.md, átadó + előd naplója, MUNKAMENET „Futó és következő szálak” és „Az integrátor munkarendje” (origin/main).
+- F241-K1 doku-PR: #1040 (40d03d39) nyitott, CI fut, nem draft. #1039 (2a43d6df) nyitott, CI fut; a `merge_kesz.py` diffje átnézve (egy sor kimenet; merge csak zöld, változatlan fejen, `--match-head-commit`; ősellenőrzés). Mindkettő + a MUNKAMENET „Merge.” hivatkozás doku-PR-ja: Sonnet-alügynök (a doku-PR külön worktree-ben, mert a befogadó alügynök ugyanitt dolgozik).
+- Z19: brief-tervezet itt (`Z19_FRISS_OLVASO_BRIEF_tervezet.md`): felmérés, opus/medium, VPS, lapszakaszonként friss opus alágens (a lapok 76 / 487 / 243 ezer karakter), előbb vak olvasás, utána összevetés a kapukkal és a K1-mintával. Befogadás: Sonnet-alügynök, 1–4. lépés, a „mehet” tőlem (IRANY-n álló munka).
+- #1040 bent (az előd alügynöke; 40d03d39 ős, igazolva). #1039 bent (f670fd58; 2a43d6df ős), #1041 bent (MUNKAMENET „Merge.” → merge_kesz.py; 8cf45a3b ős). Helyi segédág törölve; a worktree-m ága ff az origin/main-re.
+- F267 (Z19 brief) befogadva: #1042 (9aa2edcd), integrátori jóváhagyás PR-megjegyzésben, draftból ki; merge: Haiku-alügynök, merge_kesz.py.
+- A szerkesztő kérdésére (a gazda tervez, alügynök ír — rögzítve-e?): részben (DT1064 (3), DT1067, F241_IRANYITAS D1); hiány: a generátoron dolgozók által olvasott helyen nincs. A szerkesztő: „Igen, írd be” → a modultérkép generált fejlécébe egy bekezdés (Sonnet-alügynök, ág claude/terkep-munkamegosztas). Pontosítás a szerkesztőnek: a kódnál a drága tervez, olcsó ír; a lapmondat szövegéről a DT1064 csak annyit mond, hogy egy modell egyszer írja meg a változatokat.
+- Z19 indítva: local_d4a08574 (z19-friss-olvaso), VPS (BibliaLex), opus medium, saját worktree; a #1042 bevárásával.
+- Nyitott a szerkesztőnél: az olvasó tervének párhuzamos indítása (átadó), nem válaszolt.
+- #1042 bent (908ba9b7; 9aa2edcd ős). #1043 bent (870d8b86; 09ab42d7 ős): a modultérkép fejlécében a munkamegosztás (+4 sor, 2 fájl).
+- Z19 kérdés (a main lapjai 11-30-iak): döntés — a mai generátor kimenetét (gyors próba lapjai) olvassa; a brief „main mai állapota” fordulata az én hibám; a régi alágensek leállítva. Gyors próba újragenerálás a gépsorban.
+- A szerkesztő az olvasó tervmenetére: „ha ez nem kell felülbirálni mentsük el ter menetként”. Átnézve: felülbírálat nem kell; három pontosítás (a tervezőtábla = artifact TLL6q6XUeSRyLis2Qu1r9o; a 11-30-i design-munkafolyamatot — döntés nélküli, mockup nélküli — felváltja, skilljei átjönnek; a motívumút cikk nélkül). Brief-tervezet: `OLVASO_TERV_BRIEF_tervezet.md`; befogadás + merge Sonnet-alügynökkel, „nem indult”; indítás a szerkesztő szavára (DT1004 feloldása).
+- F268 (olvasóterv) bent: #1044 (0c2c7d3e; 61b59866 ős); a 3b útpróba a szerkesztő szavára („Igen, kerüljön be”). Az `alap` a befogadáskor origin/main lett → `dontesre_var` doku-PR (Sonnet-alügynök), hogy /kovetkezo ne vegye fel.
+- KJV-számozás: a Z19 egyik alágense emlékezetből S1-et adott a Préd 2/9-re; a tábla (Karoli_versmegfeleltetes.tsv; Károli≠KJV=MT, N-F146a) szerint a lap helyes. Döntés a Z19-nek: verzió-, évszám-ítélet csak adatból; KEZI-sor kifogása „ellenőrizetlen kézi tábla-sor”. A saját fejből tett gyanúm téves volt, javítva a szerkesztőnek.
+- A szerkesztő: „Igen, vegye be” → az 547 KEZI sor szöveges igazolása a próbalap utáni N-F146a adat-PR-ban; IRANY 10. sor + NYITOTT + dontesek/uj (Sonnet-alügynök).
+- A szerkesztő BSB OSIS-felvetésére: a tábla kanonikus a repóban; a BSB-nek nincs Károli-tengelye; megkérdeztem, melyik sessionre gondolt.
+- #1045 bent (F268 dontesre_var; d59c32b5 ős).
+- VPS-üzenet: a Z19 SendMessage-ét az app visszatartja. Ez már szabály (CSAPDAK „Két gép”, „Üzenet a VPS-ről”; mért kár 12-02): kérdés a záró üzenet első mondatában + ágon fájlban, válasz az F241_IRANYITAS-ban. Az én indító utasításom hibásan SendMessage-et kért → a Z19-nek javítva. A szerkesztő: „Igen, így legyen” (a meglévő szabályt erősíti, új szabály nem kell). Tanulság az utódnak: VPS-session indítóüzenetébe a CSAPDAK-út, nem SendMessage.
+- #1046 bent (DT1072; 1606992c ős).
+- Z19 eredmény (ág claude/f267-z19-friss-olvaso, 4dcfc5f4, PR még nincs): 306 hely / 136 fajta; S1 48/83, S2 41/128, S3 25/67, S4 22/28; kapu 8/136 fajta, S1-ből 2/82; kapuzaj 95/176 (ISMETLES 49/49, ALLITAS_SZAM 39/42); proza:indoklas_kh 112 hely (37%); külső ítélet 21 → 8 marad, 6 KEZI. Z19 a K1-re (BDB könyvfeloldás) → (a) N-F267a helyőrző, a BDB-maradékkal indul, nem most. Lezárás a Z19-nél (DT1070), /code-review elmarad (nincs kód), egy független ellenőrzés.
+- Z19 PR #1047 (309 hely / 134 fajta; S1 86 / 48). Szúrópróba a VPS-lapon (3 S1): HAMART 3048 „9 tanú” vs 10 sor ✔; HAMART 2568 „6 pár” = 4 különböző ✔; TEREMT 199 BDB-példa címkeként ✔. Merge: Haiku-alügynök (merge_kesz).
+- S1 forrás szerint (hely): s4 27 (21 fajta), e2 14, k3 8, s9 5, kézi próza 19 (indoklas_kh 10, modszertan 3, …), BDB-adat 3. Két kulcs 21 S1-hely: HF01 e2.jelentes.cimke 13, HF02 k3…halo.csoport 8. Kapuk: ISMETLES 49/49 zaj, ALLITAS_SZAM 39/42 zaj.
+- #1047 bent (659cb6da; 53b064ee ős); #1048 bent (F267.3 zárás, 714fda5d ős; F267 lezarva). Z19 kész; a session archiválható a szerkesztő engedélyével.
+- Csere ~300 ezernél: utód local_72c1fb02 (Opus high); átadó: INTEGRATOR_ATADO_d504f391_2026-12-06.md; Z20 1. kör brief-tervezete: Z20_1KOR_BRIEF_tervezet.md.

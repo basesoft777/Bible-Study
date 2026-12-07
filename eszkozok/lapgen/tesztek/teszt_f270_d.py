@@ -81,25 +81,41 @@ class HF41_IrasNelkul(unittest.TestCase):
         self.assertEqual(len(nyelv), 1)
         return nyelv[0].megjegyzesek
 
+    @staticmethod
+    def _masolat(r, **felul):
+        """A valódi sor másolata, a megadott mezők átírásával (a szintetikus eset a valódi sorból indul)."""
+        mezok = {nev: getattr(r, nev) for nev in nh_be.RokonSor.__slots__}
+        mezok.update(felul)
+        return nh_be.RokonSor(**mezok)
+
     def test_a_negy_ellentmondo_sor_nem_kap_iras_nelkult(self):
+        """Az F274 óta a valódi B38 öt, korábban alak nélküli bdb sorának írott alakja van (H7121 arab, H2554 arab,
+        H6087 etióp és arab): a valódi sorok nem kapnak „írás nélkül” megjegyzést. A szabály eredeti esete (alak nélküli
+        B38-sor, de a B24-ben írott alak áll) a valódi sorból másolt, alak nélkülire állított sorral mérődik."""
         for kulcs in (('H7121', 'arab'), ('H2554', 'arab'), ('H6087', 'etióp'), ('H6087', 'arab')):
             r = self.sorok[kulcs]
-            self.assertEqual(r.alakok, (), kulcs)   # a B38 sora alak nélküli: a generátor nem tölti ki
-            self.assertTrue(r.b24_irott, kulcs)
+            self.assertNotEqual(r.alakok, (), kulcs)   # F274: a B38 sora most írott alakot hordoz
             self.assertNotIn(nh_sz.Megjegyzes.IRAS_NELKUL, self._megj(kulcs), kulcs)
+            alaktalan = self._masolat(r, alakok=(), b24_irott=True, romlott=False, bizonytalan=False)
+            self.assertEqual(nh_sz._nyelv_sorok((alaktalan,))[0].megjegyzesek, (), kulcs)
 
     def test_valoban_iras_nelkuli_sor_megtartja_a_megjegyzest(self):
-        # a mai B38-ban nincs ilyen megjelenő sor (a négy volt az összes): a jó esetet a négy sor B24-jelzőjének
-        # kikapcsolása adja, a többi mező változatlan
+        # az F274 óta a valódi B38-ban nincs ilyen megjelenő sor (az öt volt az összes): a jó esetet a valódi sorból
+        # másolt, alak nélkülire állított és B24-írás nélküli sor adja, a többi mező változatlan
         r = self.sorok[('H7121', 'arab')]
-        masolat = nh_be.RokonSor(**{nev: getattr(r, nev) for nev in nh_be.RokonSor.__slots__})
-        masolat.b24_irott = False
+        masolat = self._masolat(r, alakok=(), b24_irott=False, romlott=False)
         self.assertEqual(nh_sz._nyelv_sorok((masolat,))[0].megjegyzesek, (nh_sz.Megjegyzes.IRAS_NELKUL,))
 
     def test_romlott_sor_marad_romlott(self):
-        r = self.sorok[('H7121', 'arámi')]   # a B38 megjegyzése: az alak romlottan áll
+        # az F274 óta a valódi B38-ban az arámi sor írott alakot kap (a „romlott” jelzés a megjegyzésben megmarad,
+        # de a sor alakkal áll, ezért nincs ROMLOTT megjegyzés), és nincs más alak nélküli, romlott sor: a szabályt
+        # a valódi arámi sorból másolt, alak nélkülire állított sor méri
+        r = self.sorok[('H7121', 'arámi')]
         self.assertTrue(r.romlott)
-        self.assertEqual(self._megj(('H7121', 'arámi')), (nh_sz.Megjegyzes.ROMLOTT,))
+        self.assertNotEqual(r.alakok, ())
+        self.assertEqual(self._megj(('H7121', 'arámi')), ())
+        masolat = self._masolat(r, alakok=(), b24_irott=False)
+        self.assertEqual(nh_sz._nyelv_sorok((masolat,))[0].megjegyzesek, (nh_sz.Megjegyzes.ROMLOTT,))
 
     def test_irott_alakok(self):
         irott = nh_be.irott_alakok(self.b)

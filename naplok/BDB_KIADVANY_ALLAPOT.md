@@ -30,6 +30,7 @@ A szerkesztő (2026-11-30): „bevételi forrásra van szükségem , ha kevés n
 | A VPS marad (DT127/DT129), elé ingyenes Cloudflare-gyorsítótár | DT974 | „de a vps sokkal nagyobb szabadságot ad, és nem is óriási költség”; „Igen, maradjon” |
 | A teljes verssorrendes kötet a termék (minden szó: jelentés magyarul, Károli-pár, LXX); az ismétlés köztes: a szó teljes bejegyzése az első előfordulásnál, a későbbi fejezetekben rövid sor visszautalással | DT976 (e fájl ága) | „legyen a köztes megoldás, a teljes a termék”; „de nem akarok mutatónak egy teljes könyvet odaadni / és ne legyen két változat”. Egy változat van, tömör kiadás nincs; az ingyenes minta egy részlet (pl. Jónás 1), nem egész könyv. |
 | Fizetés (F1–F5) és angol/amerikai eladás (K1–K6): a javaslat szerint (5. pont); a K2–K4 külső lépése és fizetős tanácsadása előtt külön szó kell | DT978, DT979 (e fájl ága) | „Igen, javaslat szerint” (mindkettőre, a kérdésdobozban) |
+| A PDF-kötet védelme: személyre szóló vízjel (a vevő neve és a rendelésszám minden oldalon, rejtett azonosító a metaadatban; a név az adatkezelési tájékoztatóba) + lejáró letöltési link (72 óra, legfeljebb 3 letöltés, a Stripe-fizetés után); jelszó/másolástiltás és DRM nem; +2–3 session-óra | DT-F241zzi (e fájl ága) | „Igen, így írd be” |
 
 ## 4. Fut
 

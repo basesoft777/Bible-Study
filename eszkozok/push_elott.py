@@ -1040,7 +1040,8 @@ def kapu(args):
     lista_fajl = os.path.join(tmp, 'valtozott_fajlok.txt')
     with open(lista_fajl, 'w', encoding='utf-8') as f:
         f.write('\n'.join(fajlok) + '\n')
-    fut.lepes('F218 mérce hash-őr (hash_or_kapu.py)', [PY, 'eszkozok/lapgen/hash_or_kapu.py', '--valtozott-lista', lista_fajl])
+    fut.lepes('F218 mérce hash-őr (hash_or_kapu.py)', [PY, 'eszkozok/lapgen/hash_or_kapu.py', '--valtozott-lista', lista_fajl,
+                                                  '--alap', alap_ref])
 
     # 1/c. F243: a négy kis kapu a diffen (csv/UTF-8 wrapper, `generalt_proba/` törlése, csomag; a szint jelzés) és a
     # `CLAUDE.md` méretkapuja (mindig fut, gyors)
