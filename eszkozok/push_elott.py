@@ -56,7 +56,10 @@ Csak dokumentumot érintő diff (F252, DT1020; `dokumentum_diff`): ha a diff min
 kapu sor nélkül fut, az F217 lapgenerálása kimarad (a változás nem érinti), az E2–E39 sor nélkül fut. Ha a kapu a fetch után már nem
 csak dokumentum-diffet lát, a lapot generáló lépések maguk állnak sorba: lapgenerálás soha nem indul sor nélkül. A CI mindig teljes.
 A `--reszleges` és a `--lepes` futás ugyanígy kihagyja az F217-et csak dokumentum-diffnél (a `--gyors` a saját `lap_erintes`-ével).
-A döntésfájl (`dontesek/uj/*.md`, `adat/lapgen_bemenetek.tsv` B51) a lap bemenete: az ilyen diff sorba áll.
+A döntésfájl (B51: `DONTESEK.md`, `dontesek/uj/*.md`) tartalma szerint érinti a lapot (F272): ismert alapnál a fájl alap- és fejváltozatát a
+lapgen sorfelismerőjével bontja kulcsonként (érvényes, utód, dátum); csak akkor érinti, ha végleges számú döntés (`DT<szám>`) változott, vagy
+olyan kulcs, amelyre valamely B51-fájl fejváltozatában `FELÜLÍRVA → <kulcs>` mutat. Az új `DT-F…` helyőrző-döntés a lapot nem érinti. Ismeretlen alap,
+olvashatatlan vagy törölt fájl: érinti (a biztonságos irány).
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
 
@@ -333,8 +336,9 @@ def gyors_tesztek(fajlok, tesztek=None, olvas=None):
     return ki
 
 
-def _bemenet_mintak(gyoker=ROOT):
-    """A bemeneti jegyzék útvonalai regexként (a `<ID>` csoport: a lap azonosítója; a `*` egy útvonaltag)."""
+def _bemenet_mintak(gyoker=ROOT, kod=None):
+    """A bemeneti jegyzék útvonalai regexként (a `<ID>` csoport: a lap azonosítója; a `*` egy útvonaltag). `kod`: csak az adott azonosítójú
+    (az első oszlop) bemenet útvonalai."""
     mintak = []
     try:
         with open(os.path.join(gyoker, 'adat', 'lapgen_bemenetek.tsv'), encoding='utf-8') as f:
@@ -350,6 +354,8 @@ def _bemenet_mintak(gyoker=ROOT):
             fej = mezok
             continue
         if 'utvonal' not in fej or len(mezok) <= fej.index('utvonal'):
+            continue
+        if kod is not None and mezok[0] != kod:
             continue
         for ut in mezok[fej.index('utvonal')].split(';'):
             ut = ut.strip()
@@ -410,9 +416,82 @@ def lapgen_fuggosegek(gyoker=ROOT):
     return ki
 
 
-def lapgen_teszt_kell(fajlok, gyoker=ROOT):
+# F272: a döntésfájl (B51) tartalmi vizsgálata. A minták a `lapgen.bemenet.alap` sorfelismerőjének másolatai (a teszt veti össze őket).
+_B51_SOR_RX = re.compile(r'^\|\s*(DT-?F?\d+[a-z]{0,2})\s*\|')
+_B51_UTOD_RX = re.compile(r'\*\*FELÜLÍRVA\s*→\s*(DT-?F?\d+[a-z]{0,2})\*\*')
+_B51_DATUM_RX = re.compile(r'(20\d\d)[-.](\d\d)[-.](\d\d)')
+_B51_ERVENYTELEN_JEL = '⛔'
+_VEGLEGES_DONTES_RX = re.compile(r'^DT\d+[a-z]{0,2}$')
+
+
+def b51_kulcsok(szoveg):
+    """A döntésfájl szövegéből {kulcs: (érvényes, utód, dátum)} a lapgen `b51_dontesek` sorfelismerőjével (az utód csak érvénytelen soron)."""
+    sorok = {}
+    for sor in szoveg.split('\n'):
+        m = _B51_SOR_RX.match(sor)
+        if not m:
+            continue
+        cellak = [c.strip() for c in sor.strip().strip('|').split(' | ')]
+        allapot = cellak[5] if len(cellak) > 5 else ''
+        dontes = cellak[6] if len(cellak) > 6 else ''
+        ervenytelen = allapot.startswith(_B51_ERVENYTELEN_JEL)
+        utod = _B51_UTOD_RX.search(dontes)
+        d = _B51_DATUM_RX.search(sor)
+        sorok[m.group(1)] = (not ervenytelen, utod.group(1) if (ervenytelen and utod) else None, d.groups() if d else None)
+    return sorok
+
+
+def _git_szoveg(gyoker, ref, ut):
+    """(állapot, szöveg): 'van' + a fájl szövege a `ref`-en; 'nincs' (a fa olvasható, a fájl nincs benne); 'hiba'."""
+    r = subprocess.run(['git', 'ls-tree', ref, '--', ut], cwd=gyoker, capture_output=True, encoding='utf-8')
+    if r.returncode != 0:
+        return 'hiba', ''
+    if not r.stdout.strip():
+        return 'nincs', ''
+    r = subprocess.run(['git', 'show', '%s:%s' % (ref, ut)], cwd=gyoker, capture_output=True, encoding='utf-8')
+    return ('van', r.stdout) if r.returncode == 0 else ('hiba', '')
+
+
+class _B51Valtozas:
+    """A B51-fájlok tartalmi változása az `alap` és a `fej` közt. `erinti(fajl)`: érinti-e a változás a lapot (hibánál igen)."""
+
+    def __init__(self, gyoker, alap, fej):
+        self.gyoker, self.alap, self.fej = gyoker, alap, fej
+        self._utod_celok = None
+
+    def _fej_utod_celok(self, mintak):
+        """A fejváltozat minden B51-fájljában (jegyzék szerint) érvénytelen sor utódaként megnevezett kulcsok; None: nem állapítható meg."""
+        r = subprocess.run(['git', 'ls-tree', '-r', '--name-only', self.fej], cwd=self.gyoker, capture_output=True, encoding='utf-8')
+        if r.returncode != 0:
+            return None
+        celok = set()
+        for ut in r.stdout.splitlines():
+            if any(m.match(ut) for m in mintak):
+                allapot, szoveg = _git_szoveg(self.gyoker, self.fej, ut)
+                if allapot != 'van':
+                    return None
+                celok.update(u for _, u, _ in b51_kulcsok(szoveg).values() if u)
+        return celok
+
+    def erinti(self, fajl, mintak):
+        fa, fsz = _git_szoveg(self.gyoker, self.fej, fajl)
+        ba, bsz = _git_szoveg(self.gyoker, self.alap, fajl)
+        if fa != 'van' or ba == 'hiba':
+            return True   # törölt, átnevezett vagy olvashatatlan fájl: a mai viselkedés
+        fej_k, alap_k = b51_kulcsok(fsz), b51_kulcsok(bsz)
+        valtozott = {k for k in set(fej_k) | set(alap_k) if fej_k.get(k) != alap_k.get(k)}
+        if any(_VEGLEGES_DONTES_RX.match(k) for k in valtozott):
+            return True
+        if not valtozott:
+            return False
+        if self._utod_celok is None:
+            self._utod_celok = self._fej_utod_celok(mintak)
+        return self._utod_celok is None or bool(valtozott & self._utod_celok)
+
+
+def lapgen_teszt_kell(fajlok, gyoker=ROOT, alap=None, fej='HEAD'):
     """F251: fut-e a lapgen-tesztsor (a push előtti kapu 7. lépése): a lapot érintő diff, vagy a kapu saját fájljai."""
-    return lap_erintes(fajlok, gyoker)[0] or any(f.replace('\\', '/') in LAPGEN_KAPU_FAJLOK for f in fajlok)
+    return lap_erintes(fajlok, gyoker, alap, fej)[0] or any(f.replace('\\', '/') in LAPGEN_KAPU_FAJLOK for f in fajlok)
 
 
 def _e28_indulna(fajlok):
@@ -427,7 +506,7 @@ def _e28_indulna(fajlok):
         return True
 
 
-def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None):
+def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None, alap=None, fej='HEAD'):
     """(csak dokumentum-e, ok). F252: a `[(státusz, útvonal)]` változás csak dokumentumot érint, ha nem üres, minden fájl hozzáadás vagy
     módosítás, a `RESZLEGES_LEKEPEZES` szerint csak üres vagy E18-as sorra esik, a lap bemenetét nem érinti, és az E28-at nem indítaná.
     Ilyenkor a kapu sor nélkül futhat (lapot nem generál)."""
@@ -444,20 +523,22 @@ def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None):
         if ln is None or not ln <= {L_E18}:
             return False, '%s: nem csak dokumentum' % fajl
     fajlok = [f for _, f in valtozasok]
-    if lap_fn(fajlok)[0]:
+    if (lap_fn(fajlok) if alap is None else lap_fn(fajlok, alap=alap, fej=fej))[0]:
         return False, 'a lap bemenetét érinti'
     if e28_fn(fajlok):
         return False, 'az E28-at indítaná'
     return True, '%d dokumentumfájl' % len(fajlok)
 
 
-def lap_erintes(fajlok, gyoker=ROOT):
+def lap_erintes(fajlok, gyoker=ROOT, alap=None, fej='HEAD'):
     """(érintett-e a lap, ID-lista vagy None = minden lap). A generátor kódja, az általa importált `eszkozok/` modul (`lapgen_fuggosegek`)
     és a közös bemenet minden lapot érint; a `motivumok/<ID>.md` és az `<ID>`-s bemenet csak a sajátját. A jegyzék olvashatatlan: minden
-    lap."""
+    lap. A B51 útvonalai (döntésfájlok) ismert `alap`nál tartalom szerint (F272, `_B51Valtozas`); alap nélkül a fájl érinti."""
     mintak = _bemenet_mintak(gyoker)
     if mintak is None:
         return True, None
+    b51_mintak = _bemenet_mintak(gyoker, 'B51') or []
+    b51 = _B51Valtozas(gyoker, alap, fej) if alap else None
     idk, mind = set(), False
     fuggo = None
     for f in fajlok:
@@ -474,6 +555,8 @@ def lap_erintes(fajlok, gyoker=ROOT):
         for m in mintak:
             t = m.match(f)
             if t:
+                if b51 and m.pattern in {x.pattern for x in b51_mintak} and not b51.erinti(f, b51_mintak):
+                    continue   # F272: a döntésfájl változása nem érinti a lapot (helyőrző-döntés, prózaszerkesztés)
                 if 'id' in m.groupindex and t.group('id'):
                     idk.add(t.group('id'))
                 else:
@@ -739,14 +822,14 @@ LAPGEN_VPS_UZENET = (
     'Ha szándékosan mégis helyben (az integrátor szavára): --helyi-lapgen.')
 
 
-def lapgen_helyben_megall(fajlok, args, os_nev=None):
+def lapgen_helyben_megall(fajlok, args, os_nev=None, alap=None, fej='HEAD'):
     """A lapgen-tesztsort futtató teljes vagy részleges kapu a helyi (Windows-) gépen nem indul, hanem a VPS-re utal (a szerkesztő,
     2026-12-05); a gyors próba nem futtatja a tesztsort, a `--helyi-lapgen` felülírja. Igaz: meg kell állni."""
     if (os.name if os_nev is None else os_nev) != 'nt' or getattr(args, 'helyi_lapgen', False) or args.gyors:
         return False
     if args.lepes and args.lepes not in 'F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)':
         return False
-    return lapgen_teszt_kell(fajlok)
+    return lapgen_teszt_kell(fajlok, alap=alap, fej=fej)
 
 
 def main():
@@ -783,15 +866,16 @@ def sorban(args):
     if args.reszleges or args.lepes or args.gyors:
         return kapu(args)
     rc, alap, _ = git('merge-base', args.alap or 'origin/main', 'HEAD')
-    dok, ok = dokumentum_diff(valtozasok_git(alap, 'HEAD') if rc == 0 else None)
+    dok, ok = dokumentum_diff(valtozasok_git(alap, 'HEAD') if rc == 0 else None, alap=alap if rc == 0 else None)
     if dok:
         print('push_elott: csak dokumentum-diff (%s): a teljes kapu a gép sora nélkül fut, lapot nem generál (F252).' % ok)
         return kapu(args)
     import gepsor
     rc_d, valt, _ = git('diff', '--name-only', alap, 'HEAD')
     # kizárólagos (gépenként egy ilyen), ha a kapu lefuttatja a lapgen-tesztsort (F251); a diff hibájánál az óvatosabb irány
-    kizarolagos = True if rc_d != 0 else lapgen_teszt_kell([x for x in valt.splitlines() if x])
-    if rc_d == 0 and lapgen_helyben_megall([x for x in valt.splitlines() if x], args):
+    ag_alap = alap if rc == 0 else None
+    kizarolagos = True if rc_d != 0 else lapgen_teszt_kell([x for x in valt.splitlines() if x], alap=ag_alap)
+    if rc_d == 0 and lapgen_helyben_megall([x for x in valt.splitlines() if x], args, alap=ag_alap):
         print(LAPGEN_VPS_UZENET)
         return 3
     with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT, kizarolagos=kizarolagos):
@@ -838,7 +922,7 @@ def kapu(args):
         except (OSError, subprocess.SubprocessError):
             pass
     print('push_elott: alap %s, fej %s, %d változott fájl, PR-cím: %s' % (alap[:8], fej[:8], len(fajlok), pr_cim or '(nincs)'))
-    if lapgen_helyben_megall(fajlok, args):
+    if lapgen_helyben_megall(fajlok, args, alap=alap, fej=fej):
         print(LAPGEN_VPS_UZENET)
         return 3
     gyors_ut = None
@@ -912,8 +996,8 @@ def kapu(args):
     modositott_fajl = os.path.join(tmp, 'pr_modositott.txt')
     with open(modositott_fajl, 'w', encoding='utf-8') as f:
         f.write(modositott + '\n')
-    dok_diff = False if args.gyors else dokumentum_diff(valtozasok_git(alap, fej))[0]
-    lap_kell, lap_idk = lap_erintes(fajlok) if args.gyors else ((False, []) if dok_diff else (True, None))
+    dok_diff = False if args.gyors else dokumentum_diff(valtozasok_git(alap, fej), alap=alap, fej=fej)[0]
+    lap_kell, lap_idk = lap_erintes(fajlok, alap=alap, fej=fej) if args.gyors else ((False, []) if dok_diff else (True, None))
     if not lap_kell:
         print('KIHAGYVA F217 generált nézetek (%s: a diff nem érinti a generátort és a lap bemenetét)'
               % ('gyors próba' if args.gyors else 'csak dokumentum-diff, F252'))
@@ -1029,9 +1113,9 @@ def kapu(args):
     # `adat/lapgen_ismert_bukasok.tsv`. A lapgen-futás (501 teszt, mérve kb. 18 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban
     # áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában nem fut (a teljes kapu futtatja). A részleges módban is fut, zöld
     # jegyzés nélkül (a saját feltétele a teljes alap..fej diff), tehát ott is minden futáskor.
-    if lapgen_teszt_kell(fajlok) and args.gyors:
+    if lapgen_teszt_kell(fajlok, alap=alap, fej=fej) and args.gyors:
         print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
-    elif lapgen_teszt_kell(fajlok):
+    elif lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
         with lap_sor('F251 lapgen-tesztsor', kizarolagos=True):
             fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
                       [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])

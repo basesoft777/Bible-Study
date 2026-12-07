@@ -1,0 +1,20 @@
+# F272 — jelentés: a döntésfájl tartalma szerint döntő lapgen-kapu
+
+**A szerkesztő szava:** „Igen, készüljön” — a mért eredmény: a #1074 diffjén (`1ca64f06^..1ca64f06`: `A dontesek/uj/f241-d6-utem.md`, `M naplok/F241_IRANYITAS.md`) a `lap_erintes` `(False, [])`, a `dokumentum_diff` `(True, '2 dokumentumfájl')`; alap nélkül ugyanez `(False, 'a lap bemenetét érinti')` volt. A lapgen-tesztsor tehát a csak helyőrző-döntést hozó diffen nem indul.
+
+*Alap: `0c7cd0bb` · modell: claude-sonnet-5-5 · szint: könnyített, 1 kör · ág: `claude/f272-dontesfajl-kapu`*
+
+## 1. Mit csináltam
+
+- `eszkozok/push_elott.py`: a `lap_erintes`, a `lapgen_teszt_kell`, a `dokumentum_diff` és a `lapgen_helyben_megall` kapott `alap` (és `fej`, alap `HEAD`) paramétert; a hívók (`sorban`, `kapu`: helyi megállás, `--gyors` ág, F217-döntés, F251-feltétel) átadják az `alap`-ot és a `fej`-et.
+- A B51 útvonalait a `adat/lapgen_bemenetek.tsv` B51 sorából veszi (`_bemenet_mintak(gyoker, 'B51')`), nem kézzel írtam be.
+- Ismert alapnál a B51-fájl alap- és fejváltozatát (`git show <ref>:<út>`) a lapgen sorfelismerőjének másolatával (`b51_kulcsok`) bontja `{kulcs: (érvényes, utód, dátum)}`-ra. A fájl akkor érinti a lapot, ha egy változott (új, törölt vagy módosult) kulcs végleges számú (`^DT\d+[a-z]{0,2}$`), vagy ha egy változott kulcsra a fejváltozat bármely B51-fájljában (`git ls-tree -r`, a jegyzék mintái) `FELÜLÍRVA → <kulcs>` mutat. Változott kulcs nélkül (pl. prózaszerkesztés) nem érint.
+- Alap nélkül, ismeretlen alapnál, törölt vagy olvashatatlan fájlnál: érinti (a mai viselkedés).
+- A docstring „A döntésfájl … a lap bemenete” mondata az új szabályra javítva. A lapgen fájljaihoz nem nyúltam.
+- Tesztek: `eszkozok/teszt_push_elott.py` `dontesfajl_teszt()` (ideiglenes git-repó a valódi jegyzékkel): (a) új `DT-F…` sor új fájlban: nem érint, a `dokumentum_diff` igaz; (b) `DT272` dátumváltozása: érint; (c) `FELÜLÍRVA → DT-F…` célkulcs változása: érint (másik fájlból mutatva is); (d) alap nélkül és ismeretlen alapnál: érint; (e) a három regex és az `⛔` jel egyezik a `lapgen.bemenet.alap` mintáival; továbbá: prózaszerkesztés nem érint, új és törölt végleges sor érint, törölt fájl érint, változatlan nem érint. A meglévő tesztek zöldek (`python eszkozok/teszt_push_elott.py`: 19 új RENDBEN-sor, bukás 0).
+
+## 2. Technikai döntések (DT920)
+
+- A regexek másolata a `push_elott.py`-ban (nem import), mert a lapgen importja nehéz és a lapgen fájljához nem nyúlhatok; az egyezést a teszt őrzi.
+- Az utódcél-halmaz a lapgen szemantikáját követi: csak érvénytelen (`⛔`) soron álló `FELÜLÍRVA → …` számít.
+- Ismert korlát: a `git diff --name-only` (a kapu `fajlok` listája) átnevezés-felismeréssel a régi útvonalat nem listázza; egy B51-fájlból máshová áthelyezett végleges sor így nem látszana. Ritka, a kapu többi része is ezt a listát használja; nem változtattam rajta.
