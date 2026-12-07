@@ -73,3 +73,11 @@ Magam javítandó (döntés nélkül), még nincs kész:
 6. A „Code-review” szakasz kitöltése: a 6 lelet, egy-egy sorral — (1) az M4–M6 hamis indoka a naplóban marad → a 3. kérdés; (2) az 577/42 a 11-05-i mérésből → a 3. szakaszban már áll, az integrátornak; (3) kettős `ts=` a Jel 19:2 proveniencia-mezőjében → a `push_elott.py` igazolja vagy cáfolja; (4) „11 módosított sor” → javítva 10-re (be9c4b71); (5) az alap kilépési kódja → javítva (be9c4b71); (6) egymásba ágyazott „…” idézőjelek a helyesbítő toldásban → kihagyva, a jóváhagyott minta alakja, nem lapra kerülő rész.
 
 A javítókör után: újragenerálás és mérés ugyanazzal a két paranccsal (`naplok/F273_atado.md` „Mérés és kapuk”), az ellenőr legfeljebb még egyszer (a szint „teljes 2 kör”), a jelentés „Zárás” szakasza, benne a munkaidő (az integrátor kérése: a jelentés első sorában a munkaidő kezdete és vége; e session: kb. 12:11-től 12:40-ig), push, PR. A merge az integrátoré.
+
+## Kiegészítés: a `push_elott.py` részleges eredménye (12:45 körül; a futás a végén leállt, EXIT 143)
+
+A teljes futás nem ért végig, de a lefutott lépések közül ezek adtak HIBA-t; az utód futtassa újra, és ezeket nézze meg először:
+- **E1 (ellenoriz.py) 29. „A jelölt indoklása belső jel nélkül”: SÉRTÉS (4)**, és **11. „Rés-forrás egyezés”: SÉRTÉS (4)**. Valószínű ok (nem igazolva): a négy helyesbített `jeloltek.tsv`-sor (383., 387., 388., 783.) indoklásában a „ | helyesbítve: F273 (DT-F273a/b …)” toldás belső jelet hordoz; a szabály szerint a belső jel a `dontes_ref`-be megy (minta: `eszkozok/indoklas_szetvalaszt.py`). A toldás alakja ezért valószínűleg átírandó (pl. a DT-hivatkozás a `dontes_ref`-be, az indoklásban csak „helyesbítve, a régi indok: …”).
+- **E28: HIBA `lexikon/HAMART-001_TUDOMANYOS.md`**: a kiadott lap tartalma új kiadás nélkül változna; kell egy `adat/lap_javitasok.tsv`-sor (javítás kiadás nélkül, `/lap-javit` útja) vagy új kiadás (`/kiadas`). Ez a döntés az integrátoré (lapkiadás: C5 a szerkesztőé).
+- **E39, E38: HIBA** (a K01/K47 a fenti E1-sértésekből; az E38 részlete a naplóból nem látszott).
+- **F218 mérce hash-őr (kiadas mód): HIBA**, a mérce bemenete megváltozott (sok tábla, köztük a B76, a jeloltek és a motívumforrások); vélhetően a tartalmi javítás természetes következménye, a kapu szabálya szerint kezelendő.
