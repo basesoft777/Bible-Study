@@ -43,3 +43,13 @@ A független ellenőr 1. eltérése: a PR-on az E28 a kiadott HAMART-001 lapot v
 
 - N-F274a, N-F274b (fent).
 - A korábbi F270-sorok (HF40 maradéka, H8034 Strong-fenntartás, `egyezik()` igekötő) változatlanul a következő generátoros kör bemenete.
+
+## F241-K13 válasza és a lapjavítás állapota (2026-12-07)
+
+- **A válasz** (az integrátor, local_98e56ad9; a szerkesztő: „Igen, lapjavításként”): a HAMART-001 4.8 három sora lapjavításként, ebben a PR-ban; három sor az `adat/lap_javitasok.tsv`-be (F274.7, kész); a kiadott lap a VPS Python 3.11-es futásából újragenerálódik; ha a három soron kívül más is változik, megállás és jelzés sorszámmal. · `valaszolt`
+- **Az újragenerálás** (`python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001`, a bfaef1dc fején; nem commitolva, visszaállítva): a három sor a várt alakban változik (2108–2120. sor; a H6087 két sora helyet cserél: arab, utána etióp). **Ezen kívül változik (látható):**
+  - 3192. sor, Kolofon: `| Generálva | 2026-11-30 |` → `| Generálva | 2026-12-07 |`;
+  - 3195. sor, Kolofon: `Szerkesztői átnézés és javítás | … (2026.11.11–30)` → `… (2026.11.11–2026.12.07)` (az új `lap_javitasok.tsv`-sorok dátumából);
+  - `lexikon/HAMART-001_KIZARASOK.md`: `generálva: 2026-11-30` → `2026-12-07`.
+  - **Láthatatlan:** 18 sorban csak a `<!-- … -->` proveniencia-hash (27, 53, 110, 221, 659, 993, 2207, 2241, 2317, 2353, 2418, 2721, 2725, 2956, 2960, 2972, 3097, 3165).
+- **⛔ Megállás:** a K13 válasza szerint. Kérdés (F241-K14): a Kolofon két dátumsora és a KIZARASOK generálási dátuma ezzel a lapjavítással változhat-e, és a lap így commitolható-e?
