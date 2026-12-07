@@ -7,7 +7,8 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: nem_indult
+allapot: fut
+ag: claude/f275-sablon-osztalykapu
 alap: 9df15f24
 merce_vakfolt: a kapu a sablonsor szövegét és a szintetikus kitöltést látja, a valós adatból kitöltött lapot nem; a tartalmi (nem alaktani) hibát, a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) nem fogja meg
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” (2026-12-07, chat az integrátoron át; a kérdés: „Elfogadod most a generátoros enyhe kör ajánlását?”)
