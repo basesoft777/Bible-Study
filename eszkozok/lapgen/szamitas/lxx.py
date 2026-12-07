@@ -51,8 +51,8 @@ def tars_szo(f, strong):
     `strong`-ja a társ azonosságát hordozza, a megjelenítő nem írja ki: `tulajdonnevi` igaz). Egyébként a szótári szó."""
     lemma = szotari_be.lxx_lemmak(f.b).get(strong.kod)
     if lemma is not None:
-        forras = f.b.forrasszoveg('B35', 'lemma', lemma, strong)
-        if lemma_tulajdonnevi(f, strong, forras):
+        forras, tulajdonnevi = lxx_be.tulajdonnevi_lemma(f.b, strong, lemma, f.kiejtes.szotari(strong))
+        if tulajdonnevi:
             gepi = f.kiejtes.gorog_gepi(forras)
             return Szo(strong, idezet(f.tablaban(forras)),
                        idezet(f.tablaban(gepi)) if gepi is not None else None), True
