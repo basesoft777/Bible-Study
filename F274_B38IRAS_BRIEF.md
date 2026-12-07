@@ -15,7 +15,7 @@ szerkeszto_szava: „Igen, indítsd” (2026-12-07, chat az integrátoron át)
 ad: a B38 (adat/visszhang_megfelelok.tsv) négy elavult sorában (ISTENTISZT H7121 arab; HAMART H2554 arab, H6087 etióp, H6087 arab) az írott alak a B24 / BDB-szöveg szerint áll, ellenőrzés- és provenienciamezővel, és a H7121 arámi „romlott” jelzése a mai BDB-szöveghez igazodik; a lap 4.8 rokon nyelvi táblájában a négy sor írott alakkal jelenik meg; az s4.p7.csalad.gorog sablonsor döntésmezője a jóváhagyást mondja; a VPS két helyi olvasó-bukása illeszkedik az ismert helyi bukások listájára
 kovetkezo: "A gazda (VPS): a brief 1–6. lépése"
 olvas: [adat/visszhang_megfelelok.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/SEMA.md, naplok/F270_kerdes.md, naplok/F270_jelentes.md]
-ir: [adat/visszhang_megfelelok.tsv, adat/lapgen_sablonok.tsv, adat/ismert_helyi_bukasok.tsv, naplok/F274_jelentes.md]
+ir: [adat/visszhang_megfelelok.tsv, adat/lapgen_sablonok.tsv, adat/ismert_helyi_bukasok.tsv, naplok/F274_jelentes.md, nyitott/uj/f274-b38-iras.md]
 fugg: []
 ---
 
