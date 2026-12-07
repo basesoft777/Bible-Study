@@ -7,8 +7,10 @@ A `<fájl>` a változott fájlok listája, soronként egy útvonal (a CI `valtoz
 `ERINTO_FAJLOK`), vagy a `naplok/F218_referencia.tsv` bármely útvonalát (a mérce bármely bemenetét: BDB-adat,
 licenc, referencialap, …; a #878, #904 szabályhiánya, DT944), a `naplok/F218_referencia.tsv` minden sorának hash-e összevetődik a fájl mai tartalmával
 (`regresszio.hash_or`); eltérésnél kiadási módban HIBA (kilépési kód 1), munka módban FIGYELMEZTETÉS (0), a megváltozott bemenetek
-listájával; a mód egy kapcsolója a `adat/kapu_modok.tsv` `hash_or` sora (218c: figyelmeztet a lezárásig), a kiadás `--mod kiadas`. A kiadás jelei: az `adat/kiadasok.tsv` változása (új kiadás) feltétlenül kiadási mód;
-az `adat/lap_javitasok.tsv` változása az őrt futtatja, de a kapcsoló módját követi (a 218c alatt figyelmeztet; a
+listájával; a mód egy kapcsolója a `adat/kapu_modok.tsv` `hash_or` sora (218c: figyelmeztet a lezárásig), a kiadás `--mod kiadas`. A kiadás jele: az `adat/kiadasok.tsv` változása, ha új kiadás-kulcs (`id` + `kiadas`) kerül bele
+(`uj_kiadas_kulcsok`; az alap a `--alap` ref, alapértelmezés `origin/main`) — ez feltétlenül kiadási mód; egy meglévő
+kiadás-sor szövegének javítása vagy sor törlése a kapcsoló módját követi, mint a lapjavítás; ha az alap nem olvasható,
+a változás konzervatívan kiadási mód (F241-K14 kiegészítés, az integrátor, 2026-12-07). Az `adat/lap_javitasok.tsv` változása az őrt futtatja, de a kapcsoló módját követi (a 218c alatt figyelmeztet; a
 kapcsoló `bukik`-re váltása után kiadási mód, HIBA; F241-K14 (2), az integrátor, 2026-12-07). Így a mérce bemenetének
 változása nem maradhat rejtve addig, amíg valaki a regressziót le nem futtatja. Ha a lista nem érinti a generátort,
 a kapu nem fut (0).
@@ -18,6 +20,7 @@ frissítése külön commitban, okkal (a brief 8.1 pontja).
 """
 import argparse
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,13 +33,58 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 # a generátor kódja, a saját táblái (a jegyzék és a sablontábla előtagja) és a mérce három naplófájlja
 ERINTO_ELOTAGOK = ('eszkozok/lapgen/', 'adat/lapgen_')
-# a kiadás jele: ha a diff az adat/kiadasok.tsv-t írja (új kiadás), a hash-őr feltétlenül kiadási módban fut (a kifejezett
-# --mod munka sem puhítja). A lapjavítás (adat/lap_javitasok.tsv) NEM feltétlen kiadási jel: a mérce referenciáját a
+# a kiadás jele: ha a diff az adat/kiadasok.tsv-t írja ÉS új kiadás-kulcs (id + kiadas) kerül bele, a hash-őr feltétlenül
+# kiadási módban fut (a kifejezett --mod munka sem puhítja); egy meglévő sor szövegének javítása a kapcsolót követi
+# (F241-K14 kiegészítés, az integrátor, 2026-12-07). A lapjavítás (adat/lap_javitasok.tsv) NEM feltétlen kiadási jel: a mérce referenciáját a
 # 218c végén egyszer frissítjük, addig a lapjavítás is a kapcsoló módját követi (figyelmeztet → munka mód; bukik →
 # kiadási mód); F241-K14 (2), az integrátor, 2026-12-07.
 KIADAS_JELEK = ('adat/kiadasok.tsv',)
+KIADASOK_TSV = 'adat/kiadasok.tsv'
 LAPJAVITAS_JEL = 'adat/lap_javitasok.tsv'
 ERINTO_FAJLOK = (regresszio.REFERENCIA_TSV, regresszio.ENGEDELY_TSV, regresszio.KAPU_MODOK_TSV)
+
+
+def uj_kiadas_kulcsok(alap_szoveg, mai_szoveg):
+    """A `adat/kiadasok.tsv` azon kulcsai (`(id, kiadas)`), amelyek a mai szövegben vannak, az alapban nincsenek.
+
+    Csak az új kulcs jelent új kiadást (feltétlen kiadási mód); egy meglévő sor szövegének javítása és a sor törlése
+    nem (a kapcsoló módját követi); F241-K14 kiegészítés, az integrátor, 2026-12-07. TSV: `split('\\t')`, a `#` kezdetű
+    sorok és az `id` fejlécsor kimarad, az üres sor is."""
+    def kulcsok(szoveg):
+        ki = set()
+        for sor in szoveg.splitlines():
+            if not sor.strip() or sor.startswith('#'):
+                continue
+            mezok = sor.split('\t')
+            if mezok[0] == 'id':
+                continue
+            ki.add((mezok[0], mezok[1] if len(mezok) > 1 else ''))
+        return ki
+    return kulcsok(mai_szoveg) - kulcsok(alap_szoveg)
+
+
+def alap_kiadasok_szoveg(ref, gyoker):
+    """Az `adat/kiadasok.tsv` szövege a `ref` alapon (`git show <ref>:adat/kiadasok.tsv`); nem olvasható: None."""
+    try:
+        r = subprocess.run(['git', 'show', '%s:%s' % (ref, KIADASOK_TSV)], cwd=gyoker, capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    return r.stdout.decode('utf-8', errors='replace')
+
+
+def kiadas_jel_e(gyoker, alap_ref):
+    """Új kiadás kerül-e a `adat/kiadasok.tsv`-be. Konzervatív: ha az alap vagy a mai fájl nem olvasható, igen."""
+    alap = alap_kiadasok_szoveg(alap_ref, gyoker)
+    try:
+        with open(os.path.join(gyoker, *KIADASOK_TSV.split('/')), encoding='utf-8') as f:
+            mai = f.read()
+    except OSError:
+        mai = None
+    if alap is None or mai is None:
+        return True
+    return bool(uj_kiadas_kulcsok(alap, mai))
 
 
 def referencia_utvonalak(gyoker=None):
@@ -69,6 +117,9 @@ def main(argv=None, gyoker=None):
     p.add_argument('--mod', choices=(regresszio.MOD_MUNKA, regresszio.MOD_KIADAS), default=None,
                    help='alap: a kapcsolótábla hash_or sora; munka módban az eltérés FIGYELMEZTETÉS (0), '
                         'kiadási módban BUKÁS (a /kiadas és a lapkiadás útja)')
+    p.add_argument('--alap', default='origin/main',
+                   help='a kiadások táblájának alap-változatát adó ref (új kiadás-kulcs keresése; nem olvasható: '
+                        'a kiadasok.tsv változása feltétlen kiadási mód)')
     args = p.parse_args(argv)
     gyoker = gyoker or regresszio.GYOKER
     try:
@@ -80,13 +131,15 @@ def main(argv=None, gyoker=None):
         with open(args.valtozott_lista, encoding='utf-8') as f:
             utvonalak = [s.strip() for s in f if s.strip()]
         normalt = [u.replace('\\', '/') for u in utvonalak]
-        # a lapkiadás (adat/kiadasok.tsv változik) gépileg kiadási mód: a kapcsoló nem puhíthatja (F0.76)
+        # a lapkiadás (adat/kiadasok.tsv új kiadás-kulccsal) gépileg kiadási mód: a kapcsoló nem puhíthatja (F0.76);
+        # a meglévő sor szövegének javítása a kapcsoló módját követi (F241-K14 kiegészítés, 2026-12-07)
         if any(u in KIADAS_JELEK for u in normalt):
-            mod = regresszio.MOD_KIADAS
             utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
+            if kiadas_jel_e(gyoker, args.alap):
+                mod = regresszio.MOD_KIADAS
         # a lapjavítás az őrt futtatja, de a módot a kapcsoló adja (a `mod` fent a kapcsolóból / --mod-ból jön;
         # F241-K14 (2), az integrátor, 2026-12-07): a 218c alatt figyelmeztet, a `bukik`-re váltás után kiadási mód
-        elif LAPJAVITAS_JEL in normalt:
+        if LAPJAVITAS_JEL in normalt:
             utvonalak = utvonalak + [regresszio.REFERENCIA_TSV]
     elif mod == regresszio.MOD_KIADAS:
         utvonalak = None
