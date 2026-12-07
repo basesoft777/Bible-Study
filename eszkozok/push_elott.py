@@ -60,7 +60,7 @@ A döntésfájl (B51: `DONTESEK.md`, `dontesek/uj/*.md`) tartalma szerint érint
 lapgen sorfelismerőjével bontja kulcsonként (érvényes, utód, dátum); csak akkor érinti, ha végleges számú döntés (`DT<szám>`) változott, vagy
 olyan kulcs, amelyre valamely B51-fájl fejváltozatában `FELÜLÍRVA → <kulcs>` mutat; továbbá minden olyan kulcs, amely az alapban már létezett (módosult
 vagy törölt sor): a régi generátor (`lexikon_general.py` `_DT_RX`, `dontes_allapot.py`) a lapszövegben álló `DT-F…` helyőrzőt is feloldja, ezért a meglévő
-helyőrző-sor változása (pl. ⛔) is érint. Csak az alapban nem létező, új `DT-F…` sor (a tipikus új helyőrző-döntés) nem érinti a lapot. Ismeretlen alap,
+helyőrző-sor változása (pl. ⛔) és az új, de érvénytelen vagy utódos sor is érint. Csak az alapban nem létező, új, érvényes `DT-F…` sor (a tipikus új helyőrző-döntés) nem érinti a lapot. Ismeretlen alap,
 olvashatatlan vagy törölt fájl: érinti (a biztonságos irány).
 Bekötés-összevetés (OLVASO-GYORS, 2026-11-23): ugyanitt fut a `bekotesi_leltar.py --osszevet <alap>`: HIBA, ha az olvasóban az alapon (merge-base)
 látszó blokk, tábla vagy adatkészlet az ágon nem látszik, feltételhez kötött vagy másik fülön áll (`olvaso_szerver/merce/bekotes_kivetel.tsv`: kivétel, indokkal).
@@ -445,12 +445,12 @@ def b51_kulcsok(szoveg):
 
 def _git_szoveg(gyoker, ref, ut):
     """(állapot, szöveg): 'van' + a fájl szövege a `ref`-en; 'nincs' (a fa olvasható, a fájl nincs benne); 'hiba'."""
-    r = subprocess.run(['git', 'ls-tree', ref, '--', ut], cwd=gyoker, capture_output=True, encoding='utf-8')
+    r = subprocess.run(['git', 'ls-tree', ref, '--', ut], cwd=gyoker, capture_output=True, encoding='utf-8', errors='replace')
     if r.returncode != 0:
         return 'hiba', ''
     if not r.stdout.strip():
         return 'nincs', ''
-    r = subprocess.run(['git', 'show', '%s:%s' % (ref, ut)], cwd=gyoker, capture_output=True, encoding='utf-8')
+    r = subprocess.run(['git', 'show', '%s:%s' % (ref, ut)], cwd=gyoker, capture_output=True, encoding='utf-8', errors='replace')
     return ('van', r.stdout) if r.returncode == 0 else ('hiba', '')
 
 
@@ -463,7 +463,7 @@ class _B51Valtozas:
 
     def _fej_utod_celok(self, mintak):
         """A fejváltozat minden B51-fájljában (jegyzék szerint) érvénytelen sor utódaként megnevezett kulcsok; None: nem állapítható meg."""
-        r = subprocess.run(['git', 'ls-tree', '-r', '--name-only', self.fej], cwd=self.gyoker, capture_output=True, encoding='utf-8')
+        r = subprocess.run(['git', 'ls-tree', '-r', '--name-only', self.fej], cwd=self.gyoker, capture_output=True, encoding='utf-8', errors='replace')
         if r.returncode != 0:
             return None
         celok = set()
@@ -476,6 +476,12 @@ class _B51Valtozas:
         return celok
 
     def erinti(self, fajl, mintak):
+        try:
+            return self._erinti(fajl, mintak)
+        except (OSError, UnicodeError, subprocess.SubprocessError):
+            return True   # hibánál a biztonságos irány
+
+    def _erinti(self, fajl, mintak):
         fa, fsz = _git_szoveg(self.gyoker, self.fej, fajl)
         ba, bsz = _git_szoveg(self.gyoker, self.alap, fajl)
         if fa != 'van' or ba == 'hiba':
@@ -486,6 +492,8 @@ class _B51Valtozas:
             return False
         if any(k in alap_k for k in valtozott):
             return True   # a régi generátor a lapszövegben álló `DT-F…` helyőrzőt is feloldja: a meglévő sor változása (módosult, törölt) érint
+        if any(not fej_k[k][0] or fej_k[k][1] for k in valtozott if k in fej_k):
+            return True   # új, de érvénytelen (⛔) vagy utódos sor: a régi generátor a felülíróra cserélné
         if any(_VEGLEGES_DONTES_RX.match(k) for k in valtozott):
             return True
         if self._utod_celok is None:

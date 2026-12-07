@@ -213,6 +213,11 @@ def dontesfajl_teszt():
         ellenoriz(erint('dontesek/uj/c.md', fej9, fej10), 'F272: meglévő DT-F… sor ⛔-re vált: érint')
         fej11 = fej_commit({'dontesek/uj/c.md': 'fejléc\n'})
         ellenoriz(erint('dontesek/uj/c.md', fej10, fej11), 'F272: meglévő DT-F… sor törlése: érint')
+        # új DT-F… sor, de ⛔ + utódos: érint (a régi generátor a felülíróra cserélné)
+        fej12 = fej_commit({'dontesek/uj/c.md': 'fejléc\n' + sor('DT-F306a', '⛔ érvénytelen', '**FELÜLÍRVA → DT1080**') + '\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej11, fej12), 'F272: új, de ⛔ és utódos DT-F… sor: érint')
+        # hibakezelés: nem létező gyökér: érint
+        ellenoriz(P._B51Valtozas(os.path.join(d, 'nincs_ilyen'), alap, fej12).erinti('dontesek/uj/c.md', []), 'F272: nem létező gyökér: érint')
         # a törölt fájl: érint (a hívó a `git diff --name-only` útját adja)
         os.remove(os.path.join(d, 'dontesek/uj/b.md'))
         g('add', '-A'); g('commit', '-qm', 'torol'); fej8 = g('rev-parse', 'HEAD')
@@ -228,6 +233,9 @@ def dontesfajl_teszt():
         return
     ellenoriz(P._B51_SOR_RX.pattern == LA._DONTES_SOR_RX.pattern, 'F272 (e): a sorfelismerő regex egyezik a lapgenével')
     ellenoriz(P._B51_UTOD_RX.pattern == LA._UTOD_RX.pattern, 'F272 (e): az utód-regex egyezik a lapgenével')
+    import dontes_allapot as DA
+    ellenoriz(P._B51_SOR_RX.pattern == DA.SOR_RX.pattern and P._B51_UTOD_RX.pattern == DA.UTOD_RX.pattern,
+              'F272 (e): a regexek a dontes_allapot.py mintáival is egyeznek')
     ellenoriz(P._B51_DATUM_RX.pattern == LA._DATUM_RX.pattern, 'F272 (e): a dátum-regex egyezik a lapgenével')
     ellenoriz(P._B51_ERVENYTELEN_JEL == LA._ERVENYTELEN_JEL, 'F272 (e): az érvénytelen-jel egyezik a lapgenével')
     ellenoriz(P._bemenet_mintak(P.ROOT, 'B51') != [], 'F272: a B51 útvonalai a jegyzékből olvashatók')

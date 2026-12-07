@@ -25,6 +25,15 @@
 - Teljes `python eszkozok/push_elott.py` (fej `7e5ba77e`): 0 HIBA, 43 RENDBEN-sor; a lapgen-tesztsor (F251 `--futtat`) nem indult, a `--helyi-lapgen` nem kellett.
 - Megjegyzés az integrátornak: a FELADATOK.md #259 (B51_DOKU_PUSH) ugyanezt a témát érinti; az átfedést nem vizsgáltam.
 
+## Code-review
+
+`/code-review high` a #1075-ön (2026-12-07, az integrátor, fej `5efa2aad`): 4 lelet, mind nit. A code-review a független ellenőrzés után futott (pótlás), mert a brief a szintet tévesen könnyítettnek írta.
+
+1. Az alapban nem létező, de a fejben érvénytelen (⛔) vagy utódos új kulcs nem érintett, pedig a régi generátor a felülíróra cserélné: javítva (F272.5), teszt: új `DT-F…` sor ⛔ + `FELÜLÍRVA → DT1080` érint.
+2. A `_git_szoveg` és a `_fej_utod_celok` subprocess-hívásai `errors='replace'` nélkül, az `erinti` törzse kivételkezelés nélkül (a „hibánál igen” ígéret): javítva (F272.5), teszt: nem létező gyökér érint.
+3. A regex-egyezés tesztje a `dontes_allapot.py` `SOR_RX`/`UTOD_RX` mintáit nem vetette össze: javítva (F272.5).
+4. A brief 2. pontja nem említette a meglévő és az új-érvénytelen sor esetét: javítva (F272.5).
+
 ## Független ellenőrzés (1. kör)
 
 ELTÉRÉS: 4 tétel (az ellenőr modellje: claude-fable-5-2)
