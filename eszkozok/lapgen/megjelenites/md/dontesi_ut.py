@@ -80,6 +80,15 @@ def _melleklet_horgony(ny, ok):
     return cim_horgony(ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam))
 
 
+def _bent_miert(ny, v):
+    """A „Bent maradt” sor magyarázata: a helyek száma és az, hány hely fog át több verset (F278, HF15)."""
+    if v.tobbverses == 0:
+        return ny.s('d13.bent.miert.egyverses', helyek=v.helyek)
+    if v.tobbverses == 1:
+        return ny.s('d13.bent.miert.egy', helyek=v.helyek)
+    return ny.s('d13.bent.miert', helyek=v.helyek, n=v.tobbverses)
+
+
 def _kiesett(iro, ny, szakasz, modell, keret):
     v = modell.vizsgalat
     _alpont(iro, ny, szakasz, ALPONT_KIESETT, 'cim.dontesi_ut.kiesett')
@@ -91,7 +100,7 @@ def _kiesett(iro, ny, szakasz, modell, keret):
                    ny.s('d13.csoport.miert', okok=len(v.csoport_okok))))
     iro.tabla_sor((ny.s('d13.egyen.nev'), ny.s('d1.szam.kiemelt', n=v.egyen),
                    ny.s('d13.egyen.miert', okok=len(v.egyen_okok))))
-    iro.tabla_sor((ny.s('d13.bent.nev'), ny.s('d1.szam.kiemelt', n=v.bent), ny.s('d13.bent.miert', helyek=v.helyek)))
+    iro.tabla_sor((ny.s('d13.bent.nev'), ny.s('d1.szam.kiemelt', n=v.bent), _bent_miert(ny, v)))
     if v.nyitva:
         iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva), ny.s('jel.nincs')))
     iro.ures()

@@ -140,7 +140,8 @@ class Pillanatkep(unittest.TestCase):
         repo = self._repo(forrassor)
         repo_m = MotivumId('PROBA-001')
         keresesek = dontes_be.b05_teljesseg(repo, repo_m, mai)
-        self.assertEqual([(k.kulcs.ertek, k.versszam) for k in keresesek], [('strong', 2), ('karoli', 1)])
+        # F278 HF19: az együttes (egy versben álló) keresés külön kulcs
+        self.assertEqual([(k.kulcs.ertek, k.versszam) for k in keresesek], [('strong_egyutt', 2), ('karoli', 1)])
         # a régi (strong= nélküli) szópár-alak továbbra is BUKÁS: a kapu nem lazult
         with self.assertRaises(bemenet.BemenetHiba):
             dontes_be.b05_teljesseg(self._repo(forrassor.replace('| strong=G4151+G4152+G5590+G5591+H2416+H5315 ', '')),

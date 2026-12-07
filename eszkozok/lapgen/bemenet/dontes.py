@@ -34,6 +34,8 @@ _TARTOMANY_RX = re.compile(r'(.+ \d+):(\d+)[-–](\d+)')
 _OSSZESITO_JELOLO_RX = re.compile(r'\s*\(összesítő sor\)\s*$')
 _MINDEN_MOTIVUM = '*'
 _STRONG_HALO = 'strong'
+_STRONG_EGYUTT_HALO = 'strong_egyutt'   # az együttes (egy versben álló) szópárok keresése; a frissességi kapu a `strong` hálón marad
+_EGYUTT_RX = re.compile(r'egy versben')
 _MERT_STRONG_RX = re.compile(r'strong=([\w+]+)')
 
 
@@ -194,7 +196,12 @@ def b05_teljesseg(b, motivum, mai_strongok):
             raise BemenetHiba('B05: elavult pillanatkép: a mérés Strong-halmaza (%s) nem a motívum mai halmaza (%s); '
                               'futtasd újra a teljesség-mérést'
                               % ('+'.join(sorted(mert)), '+'.join(sorted(mai_strongok))))
-    return tuple(Kereses(b.kulcs('B05', 'halo', halo), len(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
+    def kulcs(halo):
+        # a forrássor „egy versben (H7121)+(H8034) | …” alakja együttes keresést jelent (F278, HF19)
+        if halo == _STRONG_HALO and _EGYUTT_RX.search(forrassor[halo]):
+            return _STRONG_EGYUTT_HALO
+        return halo
+    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), len(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
                  for halo, vv in versek.items())
 
 

@@ -28,9 +28,11 @@ cimke_cella	BDB|H0127|BDB109|-/1/-	A megművelt föld, amely táplál	a szótár
 cimke_cella	BDB|H0127|BDB109|-/3/-	A föld mint anyag, amelyből az ember lett	a szótári szakaszok címketáblájának címkéje (cimke_hu) cellakezdő alakban; a lapon így áll (a régi nevelo_le eredménye); a felhasználó döntése, 2026-11-13: a cella értéke az adatban a végleges alak
 cimke_cella	BDB|H0127|BDB109|-/4/-	A föld látható felszíne, a föld színe	a szótári szakaszok címketáblájának címkéje (cimke_hu) cellakezdő alakban; a lapon így áll (a régi nevelo_le eredménye); a felhasználó döntése, 2026-11-13: a cella értéke az adatban a végleges alak
 halo	strong	A szavak minden előfordulása	TELJESSEG_HALO_NEV
+halo	strong_egyutt	A szavak együttes előfordulása	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, F278 HF19)
 halo	karoli	A magyar szavak	TELJESSEG_HALO_NEV
 halo	szotar	A szótárak idézőhelyei	TELJESSEG_HALO_NEV
 halo_leiras	strong	A motívum héber és görög szavai a teljes Ó- és Újszövetségben	uj
+halo_leiras	strong_egyutt	A teljes Ó- és Újszövetség versei, amelyekben a motívum héber, ill. görög szavai együtt állnak	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, F278 HF19)
 halo_leiras	karoli	A motívum szavainak magyar megfelelői a teljes Károli-fordításban	uj
 halo_leiras	szotar	ahol a héber és a görög szótár ezeknél a szavaknál egy verset idéz	TELJESSEG_HALO_NEV (a leírás a táblacella elején álló alakban, ahogy a lapon áll)
 szotari_pont	1	Alapjelentés	szotar_szerepek.tsv szerep (a nem aktív kapcsoló címrésze nélkül)
