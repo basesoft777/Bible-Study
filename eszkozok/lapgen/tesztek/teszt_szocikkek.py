@@ -393,12 +393,14 @@ class NyelviHatterHeber(unittest.TestCase):
 
     def test_istentiszt_szopar_ut(self):
         """Az ISTENTISZT-001 rokon nyelvi táblája a formula igéjére (kárá) épül; a targumi és az újhéber sor nem áll
-        benne, a romlott alakú arámi sor a romlottság megjegyzésével áll."""
+        benne. Az F274 óta az arámi és az arab sor írott alakkal áll (a B24 Sefaria-szövegéből), ezért egyik sor sem
+        kap romlottság- vagy „írás nélkül” megjegyzést (korábban az alak nélküli arámi sor ROMLOTT-tal állt)."""
         h = self._heber('ISTENTISZT-001')
         self.assertEqual([r.szo.strong.kod for r in h.rokon], ['H7121'])
         sorok = h.rokon[0].sorok
         self.assertEqual(len(sorok), 3)
-        self.assertIn((sz.nyelvi_hatter_sz.Megjegyzes.ROMLOTT,), [s.megjegyzesek for s in sorok])
+        self.assertEqual([s.megjegyzesek for s in sorok], [(), (), ()])   # F274: mind alakkal áll
+        self.assertTrue(all(s.alakok for s in sorok))
 
 
 class RokonMegjegyzes(unittest.TestCase):

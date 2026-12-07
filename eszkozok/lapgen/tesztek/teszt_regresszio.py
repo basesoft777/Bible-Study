@@ -299,11 +299,43 @@ class Regresszio(unittest.TestCase):
         repo = _repo(rogzitett_bemenet='régi tartalom\n')
         self.repok.append(repo)
         lista = os.path.join(self.uj, 'lista.txt')
-        for jel in ('adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'):
-            with open(lista, 'w', encoding='utf-8') as f:
-                f.write('adat/be.tsv\n' + jel + '\n')
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1, jel)
+        with open(lista, 'w', encoding='utf-8') as f:
+            f.write('adat/be.tsv\nadat/kiadasok.tsv\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(K.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=repo.gyoker), 1)
+
+    def _kapu_futas(self, kapcsolo_mod, valtozott, **kw):
+        """A hash-őr a hamis repón: a kapcsolótábla `hash_or` sora `kapcsolo_mod`; a lista `valtozott` (a be.tsv
+        eltér a referenciától). Visszaadja: (kilépési kód, kimenet)."""
+        import contextlib
+        import io
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        self.repok.append(repo)
+        ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='') as f:
+            f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, ('hash_or', kapcsolo_mod, 'x', 'x', '2026-12-07')))
+        lista = os.path.join(self.uj, 'lista.txt')
+        with open(lista, 'w', encoding='utf-8') as f:
+            f.write(''.join(u + '\n' for u in valtozott))
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki):
+            kod = K.main(['--valtozott-lista', lista], gyoker=repo.gyoker)
+        return kod, ki.getvalue()
+
+    def test_hash_or_lapjavitas_a_kapcsolo_modjat_koveti(self):
+        """F241-K14 (2): a lap_javitasok.tsv változása a kapcsolót követi: figyelmeztet → 0 figyelmeztetéssel;
+        bukik → kiadási mód, HIBA. A kiadasok.tsv változása a figyelmeztet kapcsolónál is kiadási mód (HIBA)."""
+        kod, ki = self._kapu_futas('figyelmeztet', ['adat/lap_javitasok.tsv'])
+        self.assertEqual(kod, 0)
+        self.assertIn('FIGYELMEZTETÉS', ki)
+        kod, ki = self._kapu_futas('bukik', ['adat/lap_javitasok.tsv'])
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
+        kod, ki = self._kapu_futas('figyelmeztet', ['adat/kiadasok.tsv'])
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
 
     def test_kapu_mod_ketszer_allo_kapcsolo_es_fejlec_nelkuli_tabla(self):
         repo = _repo()
@@ -417,6 +449,70 @@ class HashOrKapu(unittest.TestCase):
             self.assertEqual(H.main(['--valtozott-lista', lista, '--mod', 'munka'], gyoker=gy), 0)
         finally:
             shutil.rmtree(d)
+
+    # --- F241-K14 kiegészítés (az integrátor, 2026-12-07): a kiadasok.tsv csak új kiadás-kulcsnál feltétlen kiadási jel
+    ALAP_KIADASOK = ('id\tkiadas\tdatum\tvaltozas\n'
+                     'A-001\t1\t2026.11.04\tRégi szöveg\n'
+                     'B-001\t1\t2026.11.05\tMásik\n')
+
+    def _kiadasok_futas(self, kapcsolo_mod, mai, alap):
+        """A hash-őr a hamis repón, a változott lista: adat/kiadasok.tsv. `mai`: a mai fájl szövege; `alap`: az alap-változat
+        szövege (None: nem olvasható). Visszaadja: (kilépési kód, kimenet)."""
+        import contextlib
+        import io
+        from unittest import mock
+        from lapgen import hash_or_kapu as K
+        repo = _repo(rogzitett_bemenet='régi tartalom\n')
+        d = tempfile.mkdtemp()
+        try:
+            ut = os.path.join(repo.gyoker, *R.KAPU_MODOK_TSV.split('/'))
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write(tsv('# teszt', R.KAPU_MODOK_OSZLOPOK, ('hash_or', kapcsolo_mod, 'x', 'x', '2026-12-07')))
+            with open(os.path.join(repo.gyoker, 'adat', 'kiadasok.tsv'), 'w', encoding='utf-8', newline='') as f:
+                f.write(mai)
+            lista = os.path.join(d, 'lista.txt')
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('adat/kiadasok.tsv\n')
+            ki = io.StringIO()
+            with mock.patch.object(K, 'alap_kiadasok_szoveg', return_value=alap), contextlib.redirect_stdout(ki):
+                kod = K.main(['--valtozott-lista', lista], gyoker=repo.gyoker)
+            return kod, ki.getvalue()
+        finally:
+            repo.torol()
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_uj_kiadas_kulcsok(self):
+        from lapgen import hash_or_kapu as K
+        alap = self.ALAP_KIADASOK
+        self.assertEqual(K.uj_kiadas_kulcsok(alap, alap + 'A-001\t2\t2026.12.01\tÚj\n'), {('A-001', '2')})
+        self.assertEqual(K.uj_kiadas_kulcsok(alap, alap.replace('Régi szöveg', 'Javított szöveg')), set())
+        self.assertEqual(K.uj_kiadas_kulcsok(alap, 'id\tkiadas\tdatum\tvaltozas\nA-001\t1\tx\ty\n'), set())
+        self.assertEqual(K.uj_kiadas_kulcsok('# megjegyzés\n' + alap, '# más megjegyzés\n' + alap + '\n'), set())
+
+    def test_kiadasok_uj_kulcs_feltetlen_kiadasi_mod(self):
+        mai = self.ALAP_KIADASOK + 'B-001\t2\t2026.12.01\tÚj kiadás\n'
+        kod, ki = self._kiadasok_futas('figyelmeztet', mai, self.ALAP_KIADASOK)
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
+
+    def test_kiadasok_meglevo_sor_javitasa_a_kapcsolot_koveti(self):
+        mai = self.ALAP_KIADASOK.replace('Régi szöveg', 'Javított szöveg')
+        kod, ki = self._kiadasok_futas('figyelmeztet', mai, self.ALAP_KIADASOK)
+        self.assertEqual(kod, 0)
+        self.assertIn('FIGYELMEZTETÉS', ki)
+        kod, ki = self._kiadasok_futas('bukik', mai, self.ALAP_KIADASOK)
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
+        # sor törlése sem új kiadás
+        kod, _ = self._kiadasok_futas('figyelmeztet', 'id\tkiadas\tdatum\tvaltozas\nA-001\t1\tx\ty\n', self.ALAP_KIADASOK)
+        self.assertEqual(kod, 0)
+
+    def test_kiadasok_olvashatatlan_alap_konzervativ(self):
+        mai = self.ALAP_KIADASOK.replace('Régi szöveg', 'Javított szöveg')
+        kod, ki = self._kiadasok_futas('figyelmeztet', mai, None)
+        self.assertEqual(kod, 1)
+        self.assertIn('HIBA', ki)
 
     def test_nem_erinto_lista_nem_fut(self):
         from lapgen import hash_or_kapu as H

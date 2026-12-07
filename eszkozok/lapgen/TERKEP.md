@@ -44,7 +44,7 @@
 - **fo** — az új lapgenerátor belépési pontja.
   ny: Mod, Kornyezet, Keret, Eredmeny, szakaszrend(), nyersjel_dontes(), motivum_id_dontes(), lap_keszit(), Forrasok, futtat() · imp: alakosztaly, bekotes, bemenet, bemenet/gerinc, bemenet/jegyzek, bemenet/motivum, bemenet/szotar_javitas, ismetles, konfig, md/iro, motivum_id, munkaszo, nevelo, nyom, szakaszok, szamitas/szocikkek, szerkezet, szoveg
 - **hash_or_kapu** — a regressziós mérce hash-őre a push előtti kapuban és a CI-ben (F218a, 6. ellenőrzés E1).
-  ny: referencia_utvonalak(), erintett(), main() · imp: regresszio
+  ny: uj_kiadas_kulcsok(), alap_kiadasok_szoveg(), kiadas_jel_e(), referencia_utvonalak(), erintett(), main() · imp: regresszio
 - **hibafajta** — hibafajta-kapuk a kész lap mondatain.
   ny: talalatok(), fajtankent(), sorok_md() · imp: ismetles, md/iro, munkaszo, szoveg · kulcs: e2(5), k3(3), s4(36), s6(1) · →sz 2, 3, 4.2, 4.6, 4.7, 4.8, 4.9, 4.14, 6
 - **ismetles** — az ismétlés két kapuja a kész lap látható szövegén.
