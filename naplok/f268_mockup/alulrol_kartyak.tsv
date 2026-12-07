@@ -1,0 +1,67 @@
+kartya	tipus	mai_hely	kategoria	szakasz	csoport	ora_nyers	megjegyzes
+biblia.kjv	biblia	fejezetlap, bibliaválasztó (nem regiszter-blokk)	K	1	A0 szöveg és bibliaválasztó	0.25	bibliaválasztó; a folyó szöveg közkincs (DT210)
+biblia.lxx	biblia	fejezetlap, bibliaválasztó (nem regiszter-blokk)	K	2	R2 vers nézet: LXX-kapcsoló	0.25	
+biblia.modern	biblia	fejezetlap, bibliaválasztó (nem regiszter-blokk)	K	1	A0 szöveg és bibliaválasztó	0.25	bibliaválasztó
+biblia.tagnt	biblia	fejezetlap, bibliaválasztó (nem regiszter-blokk)	K	2	R2 vers nézet: csempék	0.25	
+biblia.tahot	biblia	fejezetlap, bibliaválasztó (nem regiszter-blokk)	K	2	R2 vers nézet: csempék	0.25	
+kereses.frazis	blokk	keresőlap	K	M	Keresőlap (mai lap)	0.0	
+kereses.heber	blokk	keresőlap	K	M	Keresőlap (mai lap)	0.0	
+kereses.strong	blokk	keresőlap	K	M	Keresőlap (mai lap)	0.0	a két Strong egy versben (5.6) offline indexe nem a karcsú része
+kereses.szo	blokk	keresőlap	K	M	Keresőlap (mai lap)	0.0	a nem fizetőnek cím- és kivonat-keresés (DT1003) a jogosultság-munka része
+lex.kivonat	szakasz	a lexikonlap szakasza (új lapszerkezet, F178 v4)	B	1	Saját kereszthivatkozás: jel és panel (módosul)	1.0	a lexikonlap generált kivonatából versenként egy sor; az ALVIL-001 kivonata ma helyőrző (forráshiány, nem olvasó-munka)
+szo.bdb_angol	blokk	szó-panel · üres eredménynél rejtve	K	2	R3 előfizetői mélység: kapu mögé	0.1	„angol eredeti”; csak a jogosultság-kapu
+szo.bdb_apparatus	blokk	szó-panel	K	1	R1 szókártya, rövid	0.25	rövid alak az ingyenesben (S28); a teljes a 2. szakasz kapuja mögött
+szo.ebben	blokk	szó-panel · csak vers-kontextussal; követi: vers.ubs, vers.heber_csempe, vers.par	K	1	R1 szókártya, első sor (módosul)	1.0	a szókártya első sora a versre érvényes pont forrásjelöléssel (2.2): ma a szó-panelen követő blokk
+szo.elofordulas	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a héber példánya)	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	
+szo.elofordulas@g	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a görög példánya)	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	
+szo.heber_hatter	blokk	szó-panel	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	
+szo.karoli_alakok	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a héber példánya)	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	a mai szó-panelen; a 2.16 hamis-párhuzam jelzés új szabály: a mai lapon nem jelenik meg
+szo.karoli_alakok@g	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a görög példánya)	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	mint fent
+szo.kiejtes	nem_bekotott	nincs bekötve a szó-panelen (felvéve: szerkesztői döntés, 2026-12-06) · ma a BDB-címszónál és a lexikon 4.10-ben	B	1	R1 szókártya, kiejtés	1.0	szabálytáblák a pardes.db-ben; a szó-panelre: a felmérés 1 órája
+szo.lsj	blokk	szó-panel · lenyílóban, alapból nyitva: „Forrásszöveg (nyers, angol) megnyitása”	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.lxx_bridge	blokk	szó-panel	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	
+szo.magyar_gorog	blokk	szó-panel	K	1	R1 szókártya, rövid	0.25	mint a BDB
+szo.oshl_csalad	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.rokon_nyelvek	nem_bekotott	nincs bekötve (felvéve: szerkesztői döntés, 2026-12-06) · a pardes.db-ben nincs; konkordancia/BDB_rokon_irasok.tsv	B	2	R3 előfizetői mélység: új bekötés	1.0	adat kész, de nincs a pardes.db-ben (konkordancia/BDB_rokon_irasok.tsv): a felmérés 1 órája
+szo.sdbh	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.sdgnt	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.szotar	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a héber példánya)	K	1	R1 szókártya, rövid	0.25	alapszótár; offline
+szo.szotar@g	blokk	szó-panel · közös blokk: a héber és a görög szónézeten is áll (ez a görög példánya)	K	1	R1 szókártya, rövid	0.25	a görög glossza magyarul 4,9%: a fordítás (N177, kb. 5 USD) adatmunka, nem olvasó-munka
+szo.tbesg	blokk	szó-panel · lenyílóban, alapból nyitva: „Forrásszöveg (nyers, angol) megnyitása”	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.tbesh	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.thayer	blokk	szó-panel · lenyílóban, alapból nyitva: „Forrásszöveg (nyers, angol) megnyitása”	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.ubs_dbh	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.ubs_dntg	blokk	szó-panel	K	2	R3 előfizetői mélység: kapu mögé	0.1	mint fent
+szo.usz	blokk	szó-panel	K	M	Szó-lap, tanulmányi rész (mai lap)	0.0	
+szoveg.karoli	blokk	fejezetlap szövegoszlopa	K	1	A0 szöveg és bibliaválasztó	0.25	a fejezetlap szövegoszlopa; offline csomag része
+szoveg.par	blokk	fejezetlap szövegoszlopa	K	1	R1 szókártya, rövid	0.25	az A0 aláhúzás-kapcsolója (alapból ki)
+t.bdb_karoli	nem_bekotott	nincs bekötve (leltár 1/b) · kulcs: szó · H 674 szó (4,7%)	B	2	R3 előfizetői mélység: új bekötés	1.0	adat a pardes.db-ben (62 526 sor); a magyar BDB-szócikk igehelyeinél: a felmérés 1 órája
+t.frazis_pozicio	nem_bekotott	nincs bekötve (leltár 1/a) · kulcs: mindkettő · 31 125 vers (99,9%) · H 8 553 · G 5 333 szó	B	2	R2 vers nézet: csempék	1.0	adat a pardes.db-ben (1,1 millió sor); a Károli-pár kiemelése
+t.igehely_tartomany	nem_bekotott	nincs bekötve (leltár 1/b) · kulcs: vers · 872 vers (2,8%)	B	1	Saját kereszthivatkozás: jel és panel (módosul)	0.5	adat a pardes.db-ben (1 408 sor); az „1Móz 14:18-20” alak feloldása a jelhez
+t.kiejtes_heber_kivetelek	nem_bekotott	nincs bekötve (leltár 1/b) · kulcs: szó · H 1 szó	B	1	R1 szókártya, kiejtés	0.0	adatként a szo.kiejtes mögött (1 sor), annak órájában
+t.motivum_kapcsolatok	nem_bekotott	nincs bekötve (leltár 1/b) · kulcs: vers · 3 vers	B	1	Saját kereszthivatkozás: jel és panel (módosul)	0.5	adat a pardes.db-ben (3 sor); a panel saját részébe
+vers.eredeti	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	2	R2 vers nézet: csempék	0.25	
+vers.gorog_morf	nem_bekotott	nincs bekötve (felvéve: szerkesztői döntés, 2026-12-06) · a pardes.db-ben nincs; konkordancia/Macula_gorog.tsv	U	1	R1 szókártya, görög alak	3.0	nincs a pardes.db-ben (konkordancia/Macula_gorog.tsv); betöltés + magyar kódkulcs: a felmérés 3 órája; az első kiadás kód-feloldással is indulhat
+vers.heber_csempe	blokk	Vers fül	K	2	R2 vers nézet: csempék	0.25	
+vers.jelentespont	nem_bekotott	nincs bekötve (felvéve: szerkesztői döntés, 2026-12-06) · ma csak a szócikk-kártyák táblája · kulcs: vers	B	1	R1 szókártya, első sor (módosul)	3.0	adat kész (bdb_vers_jelentes, thayer_vers_jelentes); blokk + osztály (pontos/egyjelentésű/közelítő/nyelvtani): a felmérés 3 órája (PLUSZ_ADATBLOKK 10.)
+vers.kapcsolat	blokk	Motívum fül	K	1	Saját kereszthivatkozás: jel és panel (módosul)	0.5	a panel saját részébe, funkcióval és indoklással
+vers.karoli	blokk	Vers fül	K	2	R2 vers nézet: csempék	0.25	
+vers.kh	blokk	Kereszthiv. fül	K	1	Kereszthivatkozás panel, külső rész	0.25	a saját rész alá, forrásjelöléssel
+vers.kjv	blokk	Vers fül · kizárva a(z) kereskedelmi és nyilvános kiadásból	K	1	A0 szöveg és bibliaválasztó	0.0	kész, de a Strong-réteg licence tisztázatlan: nyilvánosan nem jelenhet meg, munka most nincs
+vers.lxx_csempe	blokk	Vers fül	K	2	R2 vers nézet: LXX-kapcsoló	0.25	
+vers.lxx_dontes	blokk	Vers fül	K	2	R2 vers nézet: LXX-kapcsoló	0.25	
+vers.lxx_szavak	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	2	R2 vers nézet: LXX-kapcsoló	0.25	a konkordancia (2.15) R3-on is
+vers.lxx_tobblet	blokk	Vers fül	B	2	R2 vers nézet: LXX-kapcsoló	1.0	a blokk kész, de az LXX_tobblet_szakaszok tábla nincs a pardes.db-ben: 106 jelölt sor betöltésre vár
+vers.lxx_versszam	blokk	Vers fül	K	2	R2 vers nézet: eltérésjelzők	0.25	mint fent
+vers.macula_gorog	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	2	R2 vers nézet: LXX-kapcsoló	0.25	
+vers.macula_morf	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	1	R1 szókártya, rövid	0.25	kód, alapból ki
+vers.morf_hu	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	1	R1 szókártya, rövid	0.25	magyar feloldás
+vers.motivum	blokk	Motívum fül	K	1	Saját kereszthivatkozás: jel és panel (módosul)	1.0	ma a Motívum fülön; új: a margójel az A0-n (249 igehely) és a panel elején
+vers.nyelvtani	nem_bekotott	nincs bekötve (felvéve: szerkesztői döntés, 2026-12-06) · ma csak szűrés (szo.nyelvtani)	B	2	R2 vers nézet: nyelvtan	1.5	adat kész (grammatikai_strongok); a felmérés 1,5 órája
+vers.par	blokk	Vers fül · lenyílóban, alapból nyitva: „Táblázatos nézet (a csempék adatai soronként)”	K	1	R1 szókártya, rövid	0.25	Károli–Strong pár; offline
+vers.tanulmany	blokk	Motívum fül · a régebbi adatbázisból hiányozhat	K	1	Saját kereszthivatkozás: jel és panel (módosul)	0.25	a motívumsor mellé
+vers.tipnr	blokk	Témák fül	K	1	A0 névjel	0.25	a „nevek” kapcsoló mögött
+vers.tsk	blokk	Kereszthiv. fül	K	1	Kereszthivatkozás panel, külső rész	0.5	szavazat szerinti sorrend (N282)
+vers.ubs	blokk	Vers fül	K	2	R2 vers nézet: csempék	0.25	„angol eredeti”
+vers.valtozat	nem_bekotott	nincs bekötve (felvéve: szerkesztői döntés, 2026-12-06) · kulcs: vers · 4 736 ÚSZ-vers	B	2	R2 vers nézet: eltérésjelzők	3.0	adat kész, de nincs a pardes.db-ben (konkordancia/TAGNT_valtozatok.tsv, SBLGNT_apparatus.tsv); betöltés + blokk: a felmérés 3 órája
+vers.versszamozas	blokk	Vers fül	K	2	R2 vers nézet: eltérésjelzők	0.5	csak eltérésnél be: feltételes megjelenítés
