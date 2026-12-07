@@ -3,8 +3,8 @@ nevezi meg), HF46 (a tanúsorok és a tanúk száma, ha egy tanú több sorban �
 versei, az ellenőrzött latin versek és a -ban/-ben rag segédje), K19 (a Targum- és Vulgata-cella nevezője az
 ellenőrzött versek száma; az ellenőrizetlenek külön).
 
-A HF48 mondata (`s9.usz.mit.reszben.szopar.hiany`) még nem kerül a lapra: a `{on_ragos}` helyőrzőbe Lathato kell,
-a „12-ben” alakot pedig sablon- vagy névtáblasor nélkül nem lehet előállítani (l. a jelentést).
+A HF48 mondata (`s9.usz.mit.reszben.szopar.hiany`, ragos számmal) és a K19 „két versben más szó” címkéje az F278.D-1
+óta a lapra kerül (a betű szerinti teszt: `teszt_f278_d`); a Targum-cella várt értéke ezért a számos címkét mutatja (F278).
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f278_c3
 """
@@ -176,7 +176,7 @@ class C5_Cella(unittest.TestCase):
     def test_istentiszt_targum(self):
         c = cellak('ISTENTISZT-001')[0]
         s = cella_szoveg(c)
-        self.assertTrue(s.startswith('צְלָא (celá) · 5/7; más szó: 2Móz 33:19: קְרָא (kerá); 2Móz 34:5: קְרָא (kerá); '), s)
+        self.assertTrue(s.startswith('צְלָא (celá) · 5/7; két versben más szó: 2Móz 33:19: קְרָא (kerá); 2Móz 34:5: קְרָא (kerá); '), s)
         self.assertIn(' vershez itt nincs ellenőrzött adat: 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, '
                       'Jóel 2:32, Sof 3:9; Zsolt 116:4, Zsolt 116:13, Zsolt 116:17: nincs Targum-forrás (', s)
         self.assertNotIn('1Kir 18:24: itt nincs', s)

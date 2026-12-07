@@ -12,7 +12,7 @@ from lapgen.megjelenites.md.dontesi_ut import ALPONT_FORRASOK
 from lapgen.megjelenites.md.iro import SORTORES
 from lapgen.megjelenites.md.szocikkek import szo_iras
 from lapgen.szamitas.hatastortenet import (BetoldasFajta, CellaFajta, Egyesites, EgyesitesFajta, Forditas, Hiany,
-                                           LxxFajta, LxxMondat, Mondat, Sav, Utalas, UszMit)
+                                           LxxFajta, LxxMondat, Mondat, Sav, Utalas, UszMit, szam_rag)
 from lapgen.szamitas.vizsgalat import KapuHiba
 
 AZONOSITO = 'hatastortenet'
@@ -112,8 +112,8 @@ def _cella(ny, c, rovid):
             szoveg = ny.s('s9.cella.teljes.hiany', szavak=szavak, n=c.n, nn=c.ellenorzott_nn,
                           hiany=_hiany_mondat(ny, ei, rovid))
         else:   # a címke csak az ellenőrzött eltérő versekre, a meglévő címke-logika szerint
-            if all(e.szo is not None for e in ell):
-                cimke = ny.s('s9.cimke.egy_mas' if len(ell) == 1 else 's9.cimke.mas')
+            if all(e.szo is not None for e in ell):   # K19: több ellenőrzött „más szó” vers: „két versben más szó”
+                cimke = ny.s('s9.cimke.egy_mas') if len(ell) == 1 else ny.s('s9.cimke.mas.tobb', db=_szamszo(ny, len(ell)))
             else:
                 cimke = ny.s('s9.cimke.egy') if len(ell) == 1 else ny.s('s9.cimke.tobb', db=_szamszo(ny, len(ell)))
             szoveg = ny.s('s9.cella.resz.hiany', szavak=szavak, n=c.n, nn=c.ellenorzott_nn, cimke=cimke,
@@ -302,8 +302,14 @@ def _usz(iro, ny, u):
             mit = ny.s('s9.usz.mit.egyezo.szopar', db=s.osz_db, csal=csal) if szopar \
                 else ny.s('s9.usz.mit.egyezo', konyv=konyv, db=s.osz_db, csal=csal)
         elif s.mit is UszMit.RESZBEN:
-            mit = ny.s('s9.usz.mit.reszben.szopar', n=s.n, nn=s.nn, csal=csal, db=s.osz_db, on=s.osz_n) if szopar \
-                else ny.s('s9.usz.mit.reszben', n=s.n, nn=s.nn, csal=csal, konyv=konyv, db=s.osz_db, on=s.osz_n)
+            if szopar and s.hianyzo_latin:   # HF48: a görög szócsalád verseinek egy része nem ellenőrzött latin
+                k = s.hianyzo_latin
+                hiany = ny.s('s9.usz.hiany.latin', k=k) if k > 1 else ny.s('s9.usz.hiany.latin.egy')
+                mit = ny.s('s9.usz.mit.reszben.szopar.hiany', n=s.n, nn=s.nn, csal=csal, db=s.gorog_db, ell=s.osz_db,
+                           on=s.osz_n, rag=ny.nev('szamrag', szam_rag(s.osz_n)), hiany=hiany)
+            else:
+                mit = ny.s('s9.usz.mit.reszben.szopar', n=s.n, nn=s.nn, csal=csal, db=s.osz_db, on=s.osz_n) if szopar \
+                        else ny.s('s9.usz.mit.reszben', n=s.n, nn=s.nn, csal=csal, konyv=konyv, db=s.osz_db, on=s.osz_n)
         elif s.mit is UszMit.CSAK_USZ:
             mit = ny.s('s9.usz.mit.csak_usz', n=s.n, nn=s.nn, csal=csal)
         else:
