@@ -45,3 +45,31 @@ A HAMART-001 lapján háromféle szólista áll: (1) a 4. szakasz áttekintő t�
 ## Zárás
 
 Jelentés: `naplok/F273_jelentes.md` (`BRIEF_SABLON.md` „Jelentés”). Független ellenőr egyszer (szint: teljes, legfeljebb 2 javítókör). `python eszkozok/ellenorzes/elojavit.py --ir` minden commit előtt; push és PR a `push_elott.py` 0 HIBA-ja után; a PR-ban a lapon látott mondatokat az integrátor még egyszer nézi; merge az integrátoré.
+
+---
+
+# F273 — második lépéshatári átadó (2026-12-07, kb. 12:40)
+
+Ok: a második session (claude-opus-5-5) kontextusa elérte a 300 ezres cserehatárt (KONTEXTUS-KAPU), és új javítókör van hátra, amelyhez az integrátor döntése kell. A szerkesztő szava változatlan: „párhuzamosan” / „Igen, maradjon kizárva” (2026-12-07, az integrátoron át).
+
+## Hol áll
+
+- Ág: `claude/proza-s1-bee183`, nincs pusholva. Commitok: 03c280b3 (a javítások), be9c4b71 (a jelentés két száma, code-review), 97e782e6 (az origin/main befésülése, két gépi commit), és ez a commit (az ellenőri jelentés és ez az átadó).
+- **Kész:** a 13 minta beírva (`naplok/F273_jelentes.md` 1.1); újragenerálás és mérés: a 23 helyből 23 javítva, a kapuk 29/104/41 (alap: 29/109/41); a code-review lefutott (6 lelet; kettő javítva a be9c4b71-ben); a független ellenőr egyszer lefutott: „ELTÉRÉS: 6 tétel”, a jelentésbe szó szerint mentve.
+- A `push_elott.py` teljes futása ennek a sessionnek a végén még futott. Az utód futtassa újra a commitok után; a munkafában a `nyilt_mag/` 7 generált fájlja a futástól módosult: **nem commitolandó** (G07, a main Actioné). Visszaállítás: `git checkout -- nyilt_mag/`.
+- Az integrátor cserélődött: az előd (local_13c2d1eb) az új integrátorra mutat (local_98e56ad9-08f4-44a8-9892-5d33752c58e2), ez a session azonban nem éri el („session not found”, más gépen/SSH-kapcsolaton fut). A három kérdés **nem ment ki** az új integrátornak.
+
+## Hátra: a javítókör (az ellenőr 6 tétele)
+
+Az integrátor döntése kell hozzá (egy üzenetben küldendő; a szöveg ez):
+
+1. **M6 ra‘** (B76 bea46dd5b2e3): a jóváhagyott minta hamis a Jer 12:4-re és a Jer 23:10-re (tematikus helyek; TAHOT H7451: 1Móz 6:5, 8:21, Jer 6:7, Jer 12:4, Jer 23:10). Új minta: „a רַע (ra‘, gonoszság, rossz) szava áll bennük, de a lánc egyik szava sem. A gonoszság szava nem tartozik a lánc szavai közé: a motívumban csak tematikus helyeken (1Móz 6:5, Jer 12:4, Jer 23:10) vagy a lánc egy másik szava mellett (1Móz 8:21, Jer 6:7) áll.”
+2. **Mt 7:16, a „tövis|G0173” blokksor** (jeloltek: HAMART-001 Ján 19:2, 9 vers, lapi képviselő a Mt 7:16): a régi, a DT-F273b szerint hamis mondatot hozza („(l) A motívum saját szava a versekben nem áll”, és a „G0173” Strong-számot), közvetlenül az új G5146-sor mellett. Javasolt új B76-sor: „a Károli „tövis”-csoport szava (tövis) ezekben a versekben az ἄκανθα (akantha, „tövis”) fordítása, a bogáncs szava nélkül; egymagában a tövis szava nem a motívum szava. A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra (l. a következő sort).” (A hash-t a `~/.pardes/proza_s1_hashek.py` mintájára kell kiírni; a látható rész a záró mondattal vagy anélkül, a `lathato_reszek` szerint.)
+3. **Nyílt mag és döntésnapló:** a `nyilt_mag/` a `jeloltek.indoklas`-ból épül, nem a B76-ból: a csak B76-on javított hamis mondatok ott maradnak („kizárólag a Zsid 6:8” 11 soron, „vér mellett” 2 soron, „nem a tehómé” 4 ÚSZ-soron), a „ | helyesbítve…” toldás a `korabbi_minosites` oszlopba esik, a Mt 7:16 angolja elvész. Javaslat: (a) az M4 és az M5 tényszerűen hamis naplóindoka is helyesbül az M12 mintájára (jeloltek 390., 400., 401. sor és a „tövis-kép” közös indokú további sorai; a régi szöveg a mezőben marad; a B76-hash ekkor megváltozik, a B76-sor kulcsát újra kell számolni), a többi a nyílt mag gazdájához a jelentésből; vagy (b) a napló marad, minden a jelentésbe.
+
+Magam javítandó (döntés nélkül), még nincs kész:
+4. A jelentés 3. szakaszába: a qalal (71 vers) és a „Két szó, amely kikerült” bekezdés az új szókör mellett nem mondja meg, melyik keresés hozta a 71 verset (S2-szerű, nem a 23 közül; az integrátornak egy sorral).
+5. A jelentés 1.1 „A szövegtől sehol nem tértem el” mondata pontosítandó: a lapra kerülő szövegtől nem; az M13 „régi indok” idézete a teljes régi mezőt hozza (a záró mondattal együtt), a mintánál egy mondattal hosszabb.
+6. A „Code-review” szakasz kitöltése: a 6 lelet, egy-egy sorral — (1) az M4–M6 hamis indoka a naplóban marad → a 3. kérdés; (2) az 577/42 a 11-05-i mérésből → a 3. szakaszban már áll, az integrátornak; (3) kettős `ts=` a Jel 19:2 proveniencia-mezőjében → a `push_elott.py` igazolja vagy cáfolja; (4) „11 módosított sor” → javítva 10-re (be9c4b71); (5) az alap kilépési kódja → javítva (be9c4b71); (6) egymásba ágyazott „…” idézőjelek a helyesbítő toldásban → kihagyva, a jóváhagyott minta alakja, nem lapra kerülő rész.
+
+A javítókör után: újragenerálás és mérés ugyanazzal a két paranccsal (`naplok/F273_atado.md` „Mérés és kapuk”), az ellenőr legfeljebb még egyszer (a szint „teljes 2 kör”), a jelentés „Zárás” szakasza, benne a munkaidő (az integrátor kérése: a jelentés első sorában a munkaidő kezdete és vége; e session: kb. 12:11-től 12:40-ig), push, PR. A merge az integrátoré.
