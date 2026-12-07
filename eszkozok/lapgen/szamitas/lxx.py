@@ -167,6 +167,7 @@ class Osszevetes:
     fok: Optional[HidFok] = None
     nincs_gorog: bool = False
     szo_versek: Tuple[Tuple[Strong, Tuple[Igehely, ...]], ...] = ()   # szavanként a szó saját versei (F270)
+    par_minusz: int = 0    # a MINUSZ ítéletű sorok száma, amelyek versében a párral bíró szó áll (F278, HF42)
 
 
 def _szamlalo(itelet_lista):
@@ -382,6 +383,7 @@ def osszevetes(f):
     """Az összevetés a motívum ószövetségi sorain (a helyek kánoni rendjében, Z13, O28), versenként."""
     szamito = _Szamito(f)
     sorok, nyers_gorog = [], []
+    par_minusz = 0
     for s in f.sorok:
         if f.konyvek.ujszovetsegi(s.igehely.konyv):
             continue
@@ -389,6 +391,8 @@ def osszevetes(f):
         for vers in szamito.karoli.versek(s.igehely):
             tokenek, sor, nyers = szamito.vers_itelet(vers, sor_tokenek)
             sor = _ujraminosit(szamito, sor, tokenek, nyers)
+            if sor.itelet is Itelet.MINUSZ and any(h in szamito.par for h in tokenek):
+                par_minusz += 1
             sorok.append(sor)
             nyers_gorog.append(nyers)
     szavankent, szo_versek = _szavankent(f)
@@ -397,7 +401,7 @@ def osszevetes(f):
         sorok=tuple(sorok), szamlalo=szamlalo, szavankent=szavankent,
         par_szavak=szamito.par, gorog_szavak=szamito.gorog,
         par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo), nincs_gorog=not szamito.gorog,
-        szo_versek=tuple((h, tuple(k)) for h, k in szo_versek.items()))
+        szo_versek=tuple((h, tuple(k)) for h, k in szo_versek.items()), par_minusz=par_minusz)
     _kapu_szavankent(modell, f.motivum)
     _kapu_egyforras(szamito, modell, nyers_gorog, f.motivum)
     return modell
