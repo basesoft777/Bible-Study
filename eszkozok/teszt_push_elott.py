@@ -370,6 +370,10 @@ def kapuritkitas_teszt():
               'F276: a workflow másik tesztet hív: HIBA')
     ellenoriz(any('--alap' in h for h in P.ci_egyezes(wf, ow.replace('--alap', '--x-alap'))), 'F276: kiesett --alap: HIBA')
     ellenoriz(any('elnémítva' in h for h in P.ci_egyezes(wf, ow.replace('--kapu\n', '--kapu || true\n', 1))), 'F276: || true: HIBA')
+    ellenoriz(any('feltétel nélküli' in h for h in P.ci_egyezes(wf, ow.replace('python eszkozok/sablon_osztalykapu.py --kapu\n', 'echo kiesett\n', 1))),
+              'F276: a sima --kapu lépés kiesik (a --alap-os marad): HIBA')
+    ellenoriz(P.L_E18 in P.gyors_lepesek(['naplok/F276_jelentes.md']) and P.L_E18 not in P.gyors_lepesek(['naplok/F276_atado.md']),
+              'F276: a gyors próba a jelentésen futtatja az E18-at (Code-review szakasz), a többi naplón nem')
     ellenoriz(any('continue-on-error' in h for h in P.ci_egyezes(wf, ow.replace('- name: A kapu tesztjei', '- name: A kapu tesztjei\n        continue-on-error: true'))),
               'F276: continue-on-error: HIBA')
     ellenoriz(any('push_elott.py osztálykapu-lépésein nincs' in h for h in P.ci_egyezes(wf, ow + '      - run: python eszkozok/uj_kapu.py\n')),

@@ -30,7 +30,7 @@ változott fájl egyik mintára sem illeszkedik, vagy a fájl törlődött/átne
 olvasható, a teljes kapu fut. A jegyzés a `git rev-parse --git-dir` alatti `push_elott_zold.json`; csak tiszta fán, teljes
 (nem `--lepes`) futás után frissül, a bukott lépésé törlődik.
 
-Gyors próba (`--gyors`; munka közben, a push előtti kapu helyett soha): csak a változáshoz kötött ellenőrzések. A változás az utolsó zöld
+Gyors próba (`--gyors`; munka közben, a push előtti kapu helyett soha; egyetlen kivétel: a csak dokumentumot érintő PR, F276 alább): csak a változáshoz kötött ellenőrzések. A változás az utolsó zöld
 gyors próba óta (a `.git` alatti `push_elott_gyors.json`; nincs, nem őse a fejnek, vagy az ág alapja (merge-base) nem őse a pontnak, mert a pont után a main-t beolvasztották: az ág teljes
 diffje, `gyors_alap`). Fut: az E2–E39 a változott
 fájlokra (a diff alapja a gyors pont), a hash-őr, és a `GYORS_LEKEPEZES` szerint érintett lépés (E1, E38–E39, kinyerő-ellenőrzés, E18); a
@@ -303,7 +303,7 @@ GYORS_LEKEPEZES = [
     (L_GYOKEROK, r'^' + _ADAT_KONYVTAR + r'/|^sablonok/|^eszkozok/ellenorzes/(?:kovetelmeny_kapu|allitas_adat)\.py$'),
     (L_TESZT_KINYER, r'^adat/|^eszkozok/visszhang/|^eszkozok/szakirodalom_kinyer\.py$'),
     (L_E18, r'^(?:F\d+_[\w]+_BRIEF|FELADATOK|CLAUDE|CSAPDAK|MUNKAMENET|BRIEF_SABLON)\.md$|^(?:FELADATTERKEP\.html|feladatterkep\.json)$'
-            r'|^eszkozok/(?:teszt_)?feladatok\.py$'),
+            r'|^eszkozok/(?:teszt_)?feladatok\.py$|^naplok/F\d+_jelentes\.md$'),   # F276: a jelentés alakját az E18 olvassa (Code-review szakasz)
     (L_OSZTALY, r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$|^eszkozok/(?:teszt_)?sablon_osztalykapu\.py$'
                 r'|^eszkozok/lapgen/(?:szoveg|hibafajta)\.py$|^\.github/workflows/sablon_osztalykapu\.yml$'),
 ]
@@ -829,6 +829,9 @@ def osztalykapu_egyezes(szoveg):
     for h in OSZTALYKAPU_HIVASOK:
         if 'python ' + h not in egy_szoveg:
             hibak.append('a sablon-osztalykapu workflow-ban a hívás szövege eltér: python %s' % h)
+    # a sima `--kapu` hívás külön lépés kell legyen (a `--kapu --alap` sor szövege tartalmazza, de feltételes: nem helyettesíti)
+    if not any(sz == 'eszkozok/sablon_osztalykapu.py' and '--kapu' in a and '--alap' not in a for sz, a in hivasok):
+        hibak.append('a sablon-osztalykapu workflow-ban hiányzik a feltétel nélküli python eszkozok/sablon_osztalykapu.py --kapu lépés')
     for sz, kotelezo in sorted(OSZTALYKAPU_ARGUMENTUMOK.items()):
         argok = ' '.join(a for s_, a in hivasok if s_ == sz)
         for k in kotelezo:
