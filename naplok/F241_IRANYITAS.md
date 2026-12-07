@@ -53,7 +53,7 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A szabály:** új vagy átfogalmazott lapmondat (az `adat/lapgen_sablonok.tsv` új sora, vagy meglévő sor szövegének változása) előbb mintaként megy a szerkesztő elé, az integrátoron át, `F241-K<n>` kérdésként: a mondat minden változata (egy-, több-, nullaelemes) a három lap egy-egy valódi, kitöltött példájával. Kód és sablonsor csak a jóváhagyás után készül. Ha csak a kitöltés (szám, lista) változik, a szöveg nem, minta nem kell. A DT1064 szerinti, lapon látott jóváhagyás megmarad.
 - **Gépi kapu:** még nincs; javaslat (az integrátor): a sablontábla új vagy szövegében változó sora csak jóváhagyási hivatkozással (`F241-K<n>` vagy `DT<szám>`) mehessen be, „jóváhagyásra vár” megjegyzéssel nem (külön kis tétel).
 
-### D8 — az enyhébb (S2–S4) generátoros hibák köre a gyorsított úton (DT-F241j)
+### D8 — az enyhébb (S2–S4) generátoros hibák köre a gyorsított úton (DT1083)
 - **A szerkesztő szava, 2026-12-07:** „a teljes gyorsitásos verzió kell” (a kérdés: „Elfogadod most a generátoros enyhe kör ajánlását?”). Alap: a felmérés (`naplok/S2S4_FELMERES_2026-12-07.md`: 214 élő hely 82 fajtában; a 62 nem prózai fajta 24 gyökérre megy vissza: 11 okcsoport, 12 egyedi, 1 adat) és három tanácsadó egybehangzó véleménye (`naplok/GYORSITAS_KERDES_2026-12-07.md`, `naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md`, `naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md`).
 - **A szabály** a generátoros S2–S4 körre (a súlyos S1-maradék változatlanul a D6 (1) szerint, hibafajtánként megy):
   1. **közös ok szerint**, nem fajtánként: egy javítás egy okcsoportot (G1–G11) vagy egy egyedi gyökeret visz; fajtánkénti új kapu csak annak készül, amit a sablontábla-osztálykapu nem lát (G6, G11);

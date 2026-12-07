@@ -24,7 +24,7 @@ nem_fugg: [241]
 *FELADATOK #276 · Modell: sonnet (medium) · v1 · 2026.12.07 · teljes szint · gép: helyi (lapgen nem fut) · az F275 után (közös: a sablonszöveg-ág az F275 kapuját hívja)*
 
 ## 1. Cél
-A szerkesztő 2026-12-07-én a gyorsított utat választotta (`naplok/F241_IRANYITAS.md` D8 4., DT-F241j). Ma minden `adat/lapgen_*` változás (a `push_elott.py` `LAP_KOD` mintája) a 18 perces lapgen-tesztsort kéri, a sablontábla puszta szövegváltozása is; a 60 perces teljes kapu körönként és javítás után újrafut. A tanácsadók (Fable, két külső modell) egybehangzóan: a teljes kapu PR-onként egyszer, a végső fejen; a tesztsor csak kódváltozásnál.
+A szerkesztő 2026-12-07-én a gyorsított utat választotta (`naplok/F241_IRANYITAS.md` D8 4., DT1083). Ma minden `adat/lapgen_*` változás (a `push_elott.py` `LAP_KOD` mintája) a 18 perces lapgen-tesztsort kéri, a sablontábla puszta szövegváltozása is; a 60 perces teljes kapu körönként és javítás után újrafut. A tanácsadók (Fable, két külső modell) egybehangzóan: a teljes kapu PR-onként egyszer, a végső fejen; a tesztsor csak kódváltozásnál.
 
 ## 2. Hatókör
 Benne:

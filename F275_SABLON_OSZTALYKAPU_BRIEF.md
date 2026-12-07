@@ -24,7 +24,7 @@ nem_fugg: [241]
 *FELADATOK #275 · Modell: opus (medium) · v1 · 2026.12.07 · teljes szint (code-review, független ellenőr) · gép: helyi (lapgen nem fut)*
 
 ## 1. Cél
-A szerkesztő 2026-12-07-én a gyorsított utat választotta az enyhébb (S2–S4) generátoros hibákra (`naplok/F241_IRANYITAS.md` D8, DT-F241j). A felmérés (`naplok/S2S4_FELMERES_2026-12-07.md` 2. pont) szerint a 62 nem prózai fajtából a G1 (szám-egyeztetés, 12 fajta), a G2 (névelő, 7), a G4 (belső azonosító az olvasói név helyén, 4) és a G5 (a mondat nem a kiírt táblához igazodik, 9), valamint a G3 hivatkozási fele osztályszinten, a sablontáblán megfogható: kb. 33 fajta. Ez a kapu ezeket egyszerre fogja meg, lapgenerálás nélkül, minden jövőbeli lapra. A kapu az enyhe kör előtt kész legyen: a gazda (VPS) a súlyos maradék után ezzel indul.
+A szerkesztő 2026-12-07-én a gyorsított utat választotta az enyhébb (S2–S4) generátoros hibákra (`naplok/F241_IRANYITAS.md` D8, DT1083). A felmérés (`naplok/S2S4_FELMERES_2026-12-07.md` 2. pont) szerint a 62 nem prózai fajtából a G1 (szám-egyeztetés, 12 fajta), a G2 (névelő, 7), a G4 (belső azonosító az olvasói név helyén, 4) és a G5 (a mondat nem a kiírt táblához igazodik, 9), valamint a G3 hivatkozási fele osztályszinten, a sablontáblán megfogható: kb. 33 fajta. Ez a kapu ezeket egyszerre fogja meg, lapgenerálás nélkül, minden jövőbeli lapra. A kapu az enyhe kör előtt kész legyen: a gazda (VPS) a súlyos maradék után ezzel indul.
 
 ## 2. Hatókör
 Benne:
