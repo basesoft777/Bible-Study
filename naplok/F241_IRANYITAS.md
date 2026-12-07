@@ -53,6 +53,17 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A szabály:** új vagy átfogalmazott lapmondat (az `adat/lapgen_sablonok.tsv` új sora, vagy meglévő sor szövegének változása) előbb mintaként megy a szerkesztő elé, az integrátoron át, `F241-K<n>` kérdésként: a mondat minden változata (egy-, több-, nullaelemes) a három lap egy-egy valódi, kitöltött példájával. Kód és sablonsor csak a jóváhagyás után készül. Ha csak a kitöltés (szám, lista) változik, a szöveg nem, minta nem kell. A DT1064 szerinti, lapon látott jóváhagyás megmarad.
 - **Gépi kapu:** még nincs; javaslat (az integrátor): a sablontábla új vagy szövegében változó sora csak jóváhagyási hivatkozással (`F241-K<n>` vagy `DT<szám>`) mehessen be, „jóváhagyásra vár” megjegyzéssel nem (külön kis tétel).
 
+### D8 — az enyhébb (S2–S4) generátoros hibák köre a gyorsított úton (DT1083)
+- **A szerkesztő szava, 2026-12-07:** „a teljes gyorsitásos verzió kell” (a kérdés: „Elfogadod most a generátoros enyhe kör ajánlását?”). Alap: a felmérés (`naplok/S2S4_FELMERES_2026-12-07.md`: 214 élő hely 82 fajtában; a 62 nem prózai fajta 24 gyökérre megy vissza: 11 okcsoport, 12 egyedi, 1 adat) és három tanácsadó egybehangzó véleménye (`naplok/GYORSITAS_KERDES_2026-12-07.md`, `naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md`, `naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md`).
+- **A szabály** a generátoros S2–S4 körre (a súlyos S1-maradék változatlanul a D6 (1) szerint, hibafajtánként megy):
+  1. **közös ok szerint**, nem fajtánként: egy javítás egy okcsoportot (G1–G11) vagy egy egyedi gyökeret visz; fajtánkénti új kapu csak annak készül, amit a sablontábla-osztálykapu nem lát (G6, G11);
+  2. **sablontábla-osztálykapu lapgenerálás nélkül** (F275): a sablontábla minden sora szintetikus kitöltéssel (0, 1, több elem; magán- és mássalhangzós kezdet) a meglévő szám- és névelőkapukon át, mellé a rögzített névelő változó mező előtt, a belső kód (Strong-szám, azonosító) nyers kiírása és a szöveges pont-/oszlophivatkozás tilalma; az ismert bukások listája csak fogyhat. Most, a gazda mellett épül, a gazda fájljaihoz nem nyúlva, hogy az enyhe kör a súlyos maradék után azonnal indulhasson;
+  3. **egy mintaív kód előtt** (D7): a kör kb. 35 új vagy átírt sablonsorának régi és új mondata a három lap valós értékeivel, egyszer a szerkesztő elé, nem körönként; ahol lehet, számsemleges fogalmazással;
+  4. **kapuritkítás** (F276, az F275 után): a 60 perces teljes push előtti kapu PR-onként egyszer, a végső fejen; a 18 perces lapgen-tesztsor csak kódváltozásnál fut, a sablontábla szövegének változásán a sablontábla-tesztek és az osztálykapu fut helyette. A visszaesés-kapu, a gyors próba, a CI és az integrátor lapnézése marad.
+- **Becslés** (manual, nem mérés): az enyhe kör kb. 6–8 munkaóra (fajtánként 21–27, közös ok szerint gyorsítás nélkül 9–12); az osztálykapu 3–4 óra egyszer. A D4 munkaóra-számolása változatlan.
+- **Nem tartozik ide** a próza 122 enyhe helye (20 fajta): erről a prózai S1 (F273) lezárása után a három tanácsadó újra véleményt ad, a mért eredményével, és ajánlás megy a szerkesztő elé (a szerkesztő, 2026-12-07: „Igen, utána”).
+- **A gazdának:** az enyhe kör a súlyos maradék után indul, ezen az úton; az első PR-jától az F275 kapuját használja, a mintaív (3.) a kör első kódja előtt megy fel kérdésként (`F241-K<n>`).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
