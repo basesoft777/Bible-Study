@@ -847,13 +847,30 @@ def _tabla2_versek(cs_sorok, versek, szo_all):
     return szavak, nincs
 
 
+def _tabla2_heber_versek(cs_sorok, versek):
+    """A 2. tábla héber szavas sorainak minden verse (kibontva, ismétlés nélkül): a motívum ószövetségi versei."""
+    ki = {}
+    for cs in cs_sorok:
+        hely = next((_ertek(e[2], 'hely') for e in _hivasok(cs, ('e2.igehely_link',))), None)
+        if hely is None:
+            continue
+        strongok = next((_strong_lista(_ertek(e[2], 'strongok')) for e in _hivasok(cs, ('e2.strong',))), [])
+        if any(st.startswith('H') for st in strongok):
+            for v in versek(str(hely).strip()):
+                ki.setdefault(v, None)
+    return tuple(ki)
+
+
 def _szo_versszam(cs_sorok, versek, szo_all):
     """[(sor száma, oszlop, részlet)]: a 4.6 mondat `n` száma nem a szó elvárt versszáma (F270, HF13/HF14/HF33). A 4.6
-    szavát a 4.8 sorával párosítja; bizonytalan párosításnál és a 2. táblában nem álló szónál nem mér."""
+    szavát a 4.8 sorával párosítja; bizonytalan párosításnál és a 2. táblában nem álló szónál nem mér. Az elvárt
+    versszám (F241-K10, a TAHOT szerint): a szó 2. táblás sorainak versei, és a motívum minden olyan ószövetségi verse,
+    amelyben a szó áll (`szo_all`), akkor is, ha a vers sora más szóé."""
     ki = []
     if versek is None or szo_all is None:
         return ki
     szavak, _nincs = _tabla2_versek(cs_sorok, versek, szo_all)
+    heber_versek = _tabla2_heber_versek(cs_sorok, versek)
     parok = [(szo, st) for cs in cs_sorok for e in _hivasok(cs, ('s4.p9.sor.heber',))
              for szo, st in [(str(_ertek(e[2], 'szo') or '').strip(), str(_ertek(e[2], 'strong') or '').strip())]
              if szo and st]
@@ -863,7 +880,7 @@ def _szo_versszam(cs_sorok, versek, szo_all):
             strong = _egy_strong(str(_ertek(e[2], 'nev') or ''), parok)
             if n is None or strong is None or strong not in szavak:
                 continue
-            vart = len(szavak[strong])
+            vart = len(set(szavak[strong]) | {v for v in heber_versek if szo_all(strong, v)})
             if n != vart:
                 ki.append((cs.n, e[0], 'a(z) %s szó 4.6 mondata %d verset mond, a 2. táblában %d verse van'
                            % (strong, n, vart)))
