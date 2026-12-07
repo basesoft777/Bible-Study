@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "bbb78f910"
+   "commit": "691e3550e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8693,6 +8693,18 @@
      "🟢"
     ],
     "sor": 1009,
+    "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1082",
+    "feladat": "Az új lapmondat kód előtt mintaként a szerkesztő elé (F241 D7; 2026-12-07)",
+    "kerdes": "Új mondat ezentúl kód előtt mintaként kerüljön eléd?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1010,
     "oszlopszam": 9,
     "fejlec_oszlopszam": 8
    }
