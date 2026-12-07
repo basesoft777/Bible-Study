@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-06",
-   "commit": "4e6f79dff"
+   "datum": "2026-12-07",
+   "commit": "1ca64f06e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8687,6 +8687,18 @@
     ],
     "sor": 1007,
     "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1080",
+    "feladat": "A javulás üteme és a megállási pont kérdése (F241, D6; 2026-12-07)",
+    "kerdes": "Elfogadható-e a javulás üteme, és mi legyen a megállási ponton?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1008,
+    "oszlopszam": 9,
     "fejlec_oszlopszam": 8
    }
   ],
