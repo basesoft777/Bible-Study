@@ -19,7 +19,8 @@ Szabályok (a hibafajta-csoport a `naplok/S2S4_FELMERES_2026-12-07.md` 2. pontj�
   SZAM_EGYEZTETES   (G1) a `lapgen.hibafajta` kapuja a kitöltött sablonsoron (szám 0, 1, 2, 5, 1000; lista üres, egy-,
                     háromelemű). Az a próba, amelyhez a sornak testvér-változata van (`<szülő>.egy`, `.nulla`, `.ures`),
                     nem fut: azt az esetet a testvérsor viszi. A szűkítés paraméterenként hat: csak az a számos
-                    paraméter marad 0/1 próba nélkül, amely a változatból kiesik (l. `_kizart_osztalyok`). Egyszerre
+                    paraméter marad 0/1 próba nélkül, amely egyedüliként esik ki a változatból (l.
+                    `_kizart_osztalyok`). Egyszerre
                     egy paraméter változik, a többi az alapértékén: az ellentmondó kombináció („1 verséből 2”) zaj.
   NEVELO_SZAM       (G2) a `lapgen.hibafajta` kapuja: rossz névelő szám vagy könyvrövidítés előtt, a kitöltött soron.
   SZAM_VALTOZAT     (G1) a sor szám- vagy listaparamétert kap, a szövegében számhoz kötött szó áll (`ezek`, `közülük`,
@@ -231,8 +232,11 @@ def _kizart_osztalyok(kulcs, kulcsok, sajat_szamos=None):
     """{osztály: {paraméternév}}: a számos próbák közül azok, amelyeket a sor változata visz (nem ez a sor).
     `<kulcs>.egy` / `.egyes` / `.egyverses` változat: az '1' próba nem fut; `.nulla` / `.ures` / `.nincs`: a '0'.
     Paraméterenként (a gazda 1. pontja, #1081): csak az a számos paraméter, amely a sorban megvan, a változatban
-    (és annak mélyebb soraiban) nincs (pl. `d14.bontas` → `.egy`: a `reszek`, nem az `n`); ha a változat minden számos
-    paramétert megtart, nem tudni, melyiket rögzíti, és nincs szűkítés. A `kulcsok` {kulcs: számos paraméterek}; halmaz
+    (és annak mélyebb soraiban) nincs (pl. `d14.bontas` → `.egy`: a `reszek`, nem az `n`). A kizárást a változat
+    tényleges paraméterei döntik el, nem az utótag (a gazda 2. átnézése, #1081): csak az a változat szűkít, amelyből
+    pontosan egy számos paraméter esik ki. Ha egy sem (a változat mindet megtartja), nem tudni, melyiket rögzíti; ha
+    több (pl. `s4.p6.tars.nincs`: `n`, `p`, `tarsak`, a „nincs adat” ág, `lxx.py` 231–232), a változat nem egy szám
+    0/1 esetét viszi, hanem másik ágat: mindkét esetben nincs szűkítés, a próba fut. A `kulcsok` {kulcs: számos paraméterek}; halmaz
     esetén (a változatok paraméterei ismeretlenek) a sor minden számos paramétere kizárt. Szűkítés (F275, technikai): a
     generátor ilyenkor a változatot választja, a próba azon fut. A sor saját utótagja nem szűkít (az utótag gyakran
     másra vonatkozik, pl. `s4.p6.tars.ures`, amely szabad `n`-nel fut; a független ellenőr 1. köre)."""
@@ -244,12 +248,12 @@ def _kizart_osztalyok(kulcs, kulcsok, sajat_szamos=None):
         if osztaly is None:
             continue
         if isinstance(kulcsok, dict):
-            megmarad = set().union(*(kulcsok[v] for v in valtozatok))
-            kiesik = sajat - megmarad
+            kiesik = sajat - set().union(*(kulcsok[v] for v in valtozatok))
+            if len(kiesik) != 1:
+                continue
         else:
             kiesik = sajat or {'*'}
-        if kiesik:
-            ki.setdefault(osztaly, set()).update(kiesik)
+        ki.setdefault(osztaly, set()).update(kiesik)
     return ki
 
 

@@ -59,7 +59,7 @@ Az ágszűrés és a kombináció a sorból nem dönthető el. A csak 0 próbár
 
 ## 4. Teszt és CI
 
-- `eszkozok/teszt_sablon_osztalykapu.py`, 26 teszt, OK, kb. 9 s (a gazda átnézése után; előtte 21):
+- `eszkozok/teszt_sablon_osztalykapu.py`, 27 teszt, OK, kb. 9 s (a gazda két átnézése után; előtte 21):
   - szabályonként bukó és átmenő sor;
   - a testvér-változat kizárása (SZAM_EGYEZTETES, SZAM_VALTOZAT), paraméterenként is;
   - a „csak fogyhat” az alaphoz képest (`bovules`, `--alap-fajl`, jóváhagyott sor, elérhetetlen alap);
@@ -198,14 +198,25 @@ Egy javítókör (a `/elteres` K-ja szerint), tételenként:
 
 A gazda négy pontja, egy javítókörben (az integrátor kérésére; a technikai döntések az enyémek):
 
-1. **A testvér-szűkítés paraméterenként: javítva.** A `_kizart_osztalyok` {osztály: {paraméternév}} szótárat ad: csak az a számos paraméter marad 0/1 próba nélkül, amely a sorban megvan, a változatban (és annak mélyebb soraiban) nincs. Technikai döntés: ha a változat minden számos paramétert megtart, nincs szűkítés (nem tudni, melyiket rögzíti; ilyen a `d14.bontas` → `.egy`-nél nincs, ott a `reszek` esik ki, az `n` nem). A mérés eredménye: 142 → 144 találat, eltűnt sor nincs. A két új sor zaj: `s5.hid.par` SZAM_EGYEZTETES (n=0 nem üres részlistával nem jön létre, `lxx.py` 40) és `s4.p7.pontos.heber` SZAM_VALTOZAT (a `.egy` változat minden paramétert megtart, a generátor a `megfelelok` hosszán választ, `szocikkek.py` 212). Az `s4.p6.szo`, `s4.p6.tars` `n=0`/`p=0` próbája most fut, és nem bukik. Teszt: `test_szukites_parameterenkent`, `test_szukites_parameterenkent_a_meresben`.
+1. **A testvér-szűkítés paraméterenként: javítva.** A `_kizart_osztalyok` {osztály: {paraméternév}} szótárat ad: csak az a számos paraméter marad 0/1 próba nélkül, amely a sorban megvan, a változatban (és annak mélyebb soraiban) nincs. Technikai döntés: ha a változat minden számos paramétert megtart, nincs szűkítés (nem tudni, melyiket rögzíti; ilyen a `d14.bontas` → `.egy`-nél nincs, ott a `reszek` esik ki, az `n` nem). A mérés eredménye: 142 → 144 találat, eltűnt sor nincs. A két új sor zaj: `s5.hid.par` SZAM_EGYEZTETES (n=0 nem üres részlistával nem jön létre, `lxx.py` 40) és `s4.p7.pontos.heber` SZAM_VALTOZAT (a `.egy` változat minden paramétert megtart, a generátor a `megfelelok` hosszán választ, `szocikkek.py` 212). Az `s4.p6.szo` `n=0` próbája most fut, és nem bukik. Az `s4.p6.tars` `n=0`/`p=0` próbája ebben a körben még nem futott (a `.nincs` testvér kizárta); ezt a 2. átnézés javította, l. lent. Teszt: `test_szukites_parameterenkent`, `test_szukites_parameterenkent_a_meresben`.
 2. **A `d14.bontas.egy` két „valódi” ítélete: javítva, zaj (ágszűrés).** A sor csak kettő- vagy többhelyű csoportra hívódik, az „egy” egyetlen részt jelent (`dontesi_ut.py` 157–172). A NEVELO_SZAM és a NEVELO_ROGZITETT ítélet („a 5 hely”) marad valódi. A valódi-szám 86 → 84. Az általános lelet (a `.egy` nem mindig n=1) az 1. pont paraméterenkénti szűkítésével megy át: a `.egy` csak a kieső paramétert zárja ki.
 3. **A SZAM_EGYEZTETES zajának indoklása: javítva.** A 33 zajsor `ok` mezője alfajtát kapott (ágszűrés 13, a hibafajta mintája durva 12, próbakombináció 8), a 2. szakasz és a SEMA 2.86 kimondja. A vakfolt (a `lathato` mezőbe ágyazott számos szöveg, HF60, 85, 91) és a lapnál szigorúbb mérés (a nem `|`-kezdetű cellasablon) a szkript docstringjében („Mit nem lát”, „Hol szigorúbb a lapnál”). A `_szam_nyommal` durvasága a `hibafajta.py` gazdájának szól; a lapgen fájljaihoz nem nyúltam.
 4. **A „csak fogyhat” CI-védelme: javítva.** Új kapcsoló: `--alap <ref>`; a ref ismert-listáján nem álló sor HIBA, kivéve, ha az `ok` mezője a szerkesztő jóváhagyását viszi (`jóváhagyta: DT<nnnn>`, ágon `DT-F<nn>`). Ez a bővítés kimondott útja (SEMA 2.86, a szkript docstringje és a BUKOTT-üzenet). A CI-lépés PR-nál a cél ágat, main-pushnál a push előtti állapotot tölti le (`git fetch --depth=1`), és `--alap FETCH_HEAD`-del fut; az elérhetetlen alap HIBA, nem csendes átmenés. Technikai döntés: ha az alapon még nincs lista (ez a PR), nincs mihez mérni, a kapu ezt kiírja és átmegy. Teszt: `test_bovules`, `test_kapu_alaphoz_kepest_bovulesre_bukik`, `test_alap_nem_letezo_ref_hiba`.
 
+## Válasz a gazda 2. átnézésére (#1081, 2026-12-07T17:55Z: „javítandó”, az 1. pont)
+
+- **A kizárást a változat tényleges paraméterei döntik el, nem az utótag: javítva** (az integrátor technikai döntése alapján). Csak az a változat szűkít, amelyből pontosan egy számos paraméter esik ki. Ha egy sem esik ki, vagy több (pl. `s4.p6.tars.nincs`: `n`, `p`, `tarsak`, a `t.versek is None` ág, `lxx.py` 231–232), a változat nem egy szám 0/1 esetét viszi: nincs szűkítés, a próba fut. Teszt: `test_tobb_parametert_ejto_valtozat_nem_szukit` (27 teszt, OK).
+- **Mérés.** 10 testvérpárnál ejt a változat több számos paramétert, és ezeknél a szűkítés megszűnt: `s4.nyelv.gorog`/`.heber` `.ures`, `s4.p13.lelet.nincs`, `s4.p2.app.summary.tobb` → `.egy`, `s4.p6.tars.nincs`, `s6.olvasoi.nincs`, `s9.osz.bevezeto.egy`, `s9.usz.bevezeto.egy`, `s9.usz.lxx.nincs`, `s9.usz.valt.nincs`. A (kulcs, szabály) párok nem változnak: továbbra is 144 találat, új és elavult sor nincs, az ítéletszám marad (84/17/43). Három, már valódinak ítélt sor kap új bukó próbát:
+  - `s4.p6.tars` SZAM_EGYEZTETES (HF129): `n=0`, `p=0` („a Septuaginta 0 versében szerepel; ezek közül 2 versben”);
+  - `s6.olvasoi`: `talalt=0`, `osszes=0`;
+  - `s9.usz.bevezeto`: `n=1`, `e=1`.
+- **Két nem blokkoló megjegyzés, javítás nélkül:**
+  - A jóváhagyási jel (`JOVAHAGYAS_RX`) csak mintára illeszt: semmi nem nézi, hogy a hivatkozott DT mögött van-e döntés.
+  - A `sablon_osztalykapu` workflow nem része a kötelező `ellenorzes` checknek; a felvétele az F276-é.
+
 ## Zárás
 
-- Kész: `eszkozok/sablon_osztalykapu.py` (7 szabály), `adat/sablon_osztalykapu_ismert.tsv` (144 sor, ítélettel), SEMA 2.86, `eszkozok/teszt_sablon_osztalykapu.py` (26 teszt, OK), `.github/workflows/sablon_osztalykapu.yml`.
+- Kész: `eszkozok/sablon_osztalykapu.py` (7 szabály), `adat/sablon_osztalykapu_ismert.tsv` (144 sor, ítélettel), SEMA 2.86, `eszkozok/teszt_sablon_osztalykapu.py` (27 teszt, OK), `.github/workflows/sablon_osztalykapu.yml`.
 - Mért: 1104 sor, 144 találat, 1,6–2,0 s; valódi 84 (58%), látens 17, zaj 43; a HF-helyekből 17 a 32-ből.
 - `python eszkozok/push_elott.py --pr-cim "[ELLENŐRZŐ] F275: …"` (teljes kapu, a javítókör előtti fejen, fb121b6a): egyetlen HIBA, az E18 (a jelentés első sorából hiányzott a fejléc második idézete). Ez javítva, az újrafuttatás eredménye a PR-ban. Lapgen-tesztsort nem kért: csak a `lapgen_teszt_kapu.py --kapu` és a `teszt_sablontabla.py` futott, 0 mp alatt.
 - Code-review (high): 7 lelet, 5 javítva, 2 elvetve; az egyik elvetést (4.) az ellenőr után javítottam. Független ellenőrzés: 1 kör, `ELTÉRÉS: 7 tétel`, 5 javítva, 2 indokkal elvetve. Új kör nem indult (takarékos irány).

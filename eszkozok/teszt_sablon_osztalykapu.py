@@ -87,6 +87,14 @@ class Szabalyok(unittest.TestCase):
         kulcsok['t.x.egy.reszlet'] = frozenset({'l'})                        # mélyebb sor: a változathoz tartozik
         self.assertEqual(K._kizart_osztalyok('t.x', kulcsok), {'0': {'l'}})
 
+    def test_tobb_parametert_ejto_valtozat_nem_szukit(self):
+        """A gazda 2. átnézése (#1081): a `.nincs` „nincs adat” ága (`s4.p6.tars.nincs`) több számos paramétert ejt:
+        nem egy szám nulla-esete, a 0 próba fut."""
+        kulcsok = {'t.x': frozenset({'n', 'p', 'l'}), 't.x.nincs': frozenset(), 't.x.ures': frozenset({'n', 'p'})}
+        self.assertEqual(K._kizart_osztalyok('t.x', kulcsok), {'0': {'l'}})
+        kulcsok = {'s4.p6.tars': frozenset({'n', 'p', 'tarsak'}), 's4.p6.tars.nincs': frozenset()}
+        self.assertEqual(K._kizart_osztalyok('s4.p6.tars', kulcsok), {})
+
     def test_szukites_parameterenkent_a_meresben(self):
         sor = ('t.k', '{n} vers, mind egyenként. Lásd még {l|, }.', 'n:szam, l:lista(lathato)', '13')
         self.assertBukik('SZAM_VALTOZAT', sor, ('t.k.egy', '{n} vers, mind egyenként.', 'n:szam', '13'))
