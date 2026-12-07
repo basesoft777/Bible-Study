@@ -36,7 +36,7 @@ A sorrend a DT972-é (generátor → alap olvasó a Károlival → szakasz-néze
 | elhagyott vagy halasztott | miért nem kell az első kiadásba | megtakarítás (óra) |
 |---|---|---|
 | Az olvasóterv 5–9. lépése teljes körben (útpróba mind a hat útra, teljes jegyzék, külön építési sorrend) | csak a két új nézet tervét kell lezárni; a 3–5. út (vers szavanként, motívum, keresés) a mai lapokon marad, átírás nélkül | 5–10 |
-| A blokk-jegyzék rácsa: mélység (3 fokozat) × nyelv (HU/EN) | a bevételhez a jogosultság és az offline-jelző elég; az angol olvasó már most is külön, későbbi terv (N-F268r) | 12–20 |
+| A blokk-jegyzék rácsa: mélység (3 fokozat) × nyelv (HU/EN) | a bevételhez a jogosultság és az offline-jelző elég; az angol olvasó már most is külön, későbbi terv | 12–20 |
 | A navigáción kívüli lapok újraírása (szó-lap, keresőlap, tanulmánylap) | működnek; csak a DT1007-sértő részük javul (paraméteres cím, süti) | 2–6 |
 | A szókártya offline adatként, kliensoldali megjelenítővel (+8–14 óra, a tanácsadó 12-01-i javaslata) | az előrenderelt töredék egy renderelővel elég; csak ha a próba szerint a letöltés sok | – (eddig sem volt benne) |
 | Saját app, UniqueBible-modul, két fordítás egymás mellett, nyelvtani szűrés, olvasási terv | már eddig is későbbre téve (DT1007 és a felület-döntések) | – |
@@ -61,7 +61,7 @@ Indok:
 
 *A szerkesztő kérdése szó szerint (2026-12-07): „de mi lesz a többletköltsége a végső állapotra hozásnak?”*
 
-**Korlát (a szerkesztő kérdésére, 2026-12-07: „abból indul ki amit az olvasóterv 2 -ben össze sem raktunk?”):** igen. A 72–129 órás bontás és ez a tábla felülről becsült tételekből áll, nem az olvasóterv 2. lépésének kártyáiból (#1056: a hat út 47 kérdése, 66 szükséges kártya, köztük 23 ★). A terv szerkezete el is tér tőle: a nyelv nem dimenzió (az angol olvasó külön, későbbi terv, N-F268r), a mélység kártyánkénti jellemző, a valódi munka a 66 kártya a hat rétegen. A „blokk-jegyzék rácsa” tétel ezért valószínűleg túlbecsült, a kártyánkénti munka pedig nincs megszámolva. Alulról számolt becslés: kártyánként ma kész / bekötendő / új, a tervezőtábla `mai_hely` mezőjéből.
+**Korlát (a szerkesztő kérdésére, 2026-12-07: „abból indul ki amit az olvasóterv 2 -ben össze sem raktunk?”):** igen. A 72–129 órás bontás és ez a tábla felülről becsült tételekből áll, nem az olvasóterv 2. lépésének kártyáiból (#1056: a hat út 47 kérdése, 66 szükséges kártya, köztük 23 ★). A terv szerkezete el is tér tőle: a nyelv nem dimenzió (az angol olvasó külön, későbbi terv), a mélység kártyánkénti jellemző, a valódi munka a 66 kártya a hat rétegen. A „blokk-jegyzék rácsa” tétel ezért valószínűleg túlbecsült, a kártyánkénti munka pedig nincs megszámolva. Alulról számolt becslés: kártyánként ma kész / bekötendő / új, a tervezőtábla `mai_hely` mezőjéből.
 
 A végső állapot itt a 72–129 órás bontás teljes köre. Ami azon kívül esik (app, angol olvasó, két fordítás egymás mellett, nyelvtani szűrés, szókártya offline adatként), az eddig sem volt benne, és most sem.
 
