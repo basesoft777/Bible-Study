@@ -53,3 +53,23 @@ Ma (ISTENTISZT): „… a formula azon 12 ószövetségi versében, ahol a gör�
 1. **HF16 (a), adat (B14):** a G2671 (κατάρα, „átok”) UBS-jelentésének magyar fordítása a `adat/forditasok.tsv`-ben a G1944-é („átkozott; elátkozott”, melléknév), mert a két angol glossza betűre azonos (Louw–Nida 33.474 és 33.475). A HAMART 2. táblájában a Zsid 6:7-8 sorában ez áll. Javaslat: „átok alá vetett dolog; ami átkozott” (`manual` provenienciával). Jóváhagyod, vagy más szöveget kérsz? (Az adatkapu ötlete: azonos `forras_hash`, több Strong, eltérő `definicio_hu` — ma pontosan ez az 1 csoport.)
 2. **Az ellenőrizetlen versek a 9. szakasz számaiban** (a fajta nélküli S1-mérés, I:1411): a Targum-cella „צְלָא (celá) · 5/13” nevezője az ellenőrizetlen verseket is számolja (az ellenőrzöttekre 5/7), a Vulgata-mondat (HF48) viszont kihagyja. Egy szabály kell: a nevező az ellenőrzött versek száma legyen (és a cella mondja ki a hiányt), vagy marad? Ez nem e kör hatóköre (az integrátor kikötése (2)); javítás csak a döntésed után.
 3. **A tanútábla „kor” oszlopa** (a fajta nélküli S1-mérés, H:3056/3061): adat (`adat/visszhang_tanuk.tsv`, B39); két forrás keveredik (HCF: a szerző halálának éve; a Chain Lineage-é nem mért), ezért Damaszkuszi János „7. sz.”, Jeromos két kommentárja fordított századdal. Adatfeladat, forrással: melyik körbe?
+
+## A K18 válasza (az integrátor, local_149610fb, 2026-12-07; technikai) · `valaszolt`
+
+(1) A G2671 33.474 glosszája: „átkozott dolog; ami átok alatt áll”, `manual`, ebben a körben, külön commitban; vele a kapu (azonos `forras_hash`, több Strong, eltérő `definicio_hu` → jelzés). (2) Egy szabály: a nevező mindenhol az ellenőrzött versek száma, és ahol van ellenőrizetlen vers, a mondat vagy a cella kimondja (a HF48 mintája szerint); a Targum-cella új alakja D7-mintaként (`F241-K19`); a javítás ebben a körben, a minta jóváhagyása után. (3) A tanútábla „kor” oszlopa: külön kis adatlépés az F278 után, a K12 mintájára; nem ebben a körben. A K17 a szerkesztőnél; a jóváhagyásáig a mondatos javításokhoz kód nem készül.
+
+## F241-K19 — mintaív (D7): a 9. szakasz cellája, ha van ellenőrizetlen vers (`s9.cella.resz` és új változata) · `var`
+
+**Kérdés:** jóváhagyod-e a cella új alakját? A K18 (2) szabálya: a nevező az ellenőrzött versek száma, az ellenőrizetlen versek külön, kimondva. A három lapon csak az ISTENTISZT kárá-sorának két cellája érintett; a HAMART és a TEREMT cellái változatlanok (mérve: a két lapon nincs „itt nincs ellenőrzött adat” cella).
+
+- **Targum, ISTENTISZT** (több ellenőrizetlen vers):
+  - ma: `צְלָא (celá) · 5/13; 8 versben: 2Móz 33:19: קְרָא (kerá); 2Móz 34:5: קְרָא (kerá); 1Kir 18:24: itt nincs ellenőrzött adat; 1Kir 18:25: itt nincs ellenőrzött adat; 1Kir 18:26: itt nincs ellenőrzött adat; 2Kir 5:11: itt nincs ellenőrzött adat; Jóel 2:32: itt nincs ellenőrzött adat; Sof 3:9: itt nincs ellenőrzött adat; Zsolt 116:4, Zsolt 116:13, Zsolt 116:17: nincs Targum-forrás (…)`
+  - új: `צְלָא (celá) · 5/7; két versben más szó: 2Móz 33:19: קְרָא (kerá); 2Móz 34:5: קְרָא (kerá); hat vershez itt nincs ellenőrzött adat: 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Jóel 2:32, Sof 3:9; Zsolt 116:4, Zsolt 116:13, Zsolt 116:17: nincs Targum-forrás (…)`
+- **Vulgata, ISTENTISZT** (több ellenőrizetlen vers):
+  - ma: `*invoco* · 12/16; négy versben: 2Móz 33:19: *voco*; Zsolt 116:4: itt nincs ellenőrzött adat; Zsolt 116:13: itt nincs ellenőrzött adat; Zsolt 116:17: itt nincs ellenőrzött adat`
+  - új: `*invoco* · 12/13; egy versben más szó: 2Móz 33:19: *voco*; három vershez itt nincs ellenőrzött adat: Zsolt 116:4, Zsolt 116:13, Zsolt 116:17`
+- **egy ellenőrizetlen vers** (a három lapon nincs; sablon): `… · 12/13; egy versben más szó: 2Móz 33:19: *voco*; egy vershez itt nincs ellenőrzött adat: Zsolt 116:4`
+- **nulla ellenőrizetlen vers** (változatlan), HAMART: `*labor* · 2/3; egy versben más szó: 3:16: *ærumna*`; TEREMT: `תְּהוֹמָא (tehómá) · 3/3`
+- **csak ellenőrizetlen vers** (a cellában nincs ellenőrzött vers; a három lapon nincs): a cella `itt nincs ellenőrzött adat` (a meglévő `s9.lxx.hianyzo` mintájára: `hat vershez itt nincs ellenőrzött adat`), arány nélkül.
+- A „más szó” címke a meglévő („egy versben más szó”) mintája; a mai „8 versben” / „négy versben” címke az ellenőrizetlen verseket is beszámolta.
+- Mellékhatás: a sor „Mit mutat” mondata és a 9. szakasz összegző mondatai, ha a cella arányára épülnek (a gyors próbán mérve, a jóváhagyás után).
