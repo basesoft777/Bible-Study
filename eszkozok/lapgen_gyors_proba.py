@@ -193,10 +193,10 @@ def motivum_versek_be(motivum, gyoker=ROOT):
 
 def irott_alak_be(gyoker=ROOT):
     """`irott_alak(strong, nyelv) -> bool` (F270, HF41): a BDB-gyorsítótárban (B24) van-e írott alak a (Strong, nyelv)
-    párra (`bemenet.nyelvi_hatter.b24_irott_alakok`)."""
+    párra (`bemenet.nyelvi_hatter.irott_alakok`)."""
     from lapgen import bemenet
     from lapgen.bemenet import nyelvi_hatter
-    irott = nyelvi_hatter.b24_irott_alakok(bemenet.Bemenet(gyoker))
+    irott = nyelvi_hatter.irott_alakok(bemenet.Bemenet(gyoker))
     return lambda strong, nyelv: bool(irott.get((strong, nyelv)))
 
 

@@ -101,8 +101,8 @@ class HF41_IrasNelkul(unittest.TestCase):
         self.assertTrue(r.romlott)
         self.assertEqual(self._megj(('H7121', 'arámi')), (nh_sz.Megjegyzes.ROMLOTT,))
 
-    def test_b24_irott_alakok(self):
-        irott = nh_be.b24_irott_alakok(self.b)
+    def test_irott_alakok(self):
+        irott = nh_be.irott_alakok(self.b)
         self.assertEqual(irott[('H7121', 'arab')], {1, 2})
         self.assertEqual(irott[('H6087', 'arab')], {1, 2})   # BDB07514 és BDB07521 (עָצַב²)
         self.assertNotIn(('H0003', 'arab'), irott)

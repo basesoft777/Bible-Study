@@ -140,48 +140,50 @@ _HEBER_BETU_RX = re.compile('[֐-׿]')
 _BIZONYTALAN_RX = re.compile(r'\?|possibly|bizonytalan|valószínűleg|kétséges|dubious|ritka')
 
 
-def b24_rokon_irasok(b):
-    """B24 — a rokon írások lekérdezésének gyorsítótára: a `# lekérdezve:` sorok szerint Strong-számonként, hány
-    BDB-szócikket azonosított a lekérdezés ({Strong kódja: szám}; a le nem kérdezett Strong hiányzik)."""
-    def betolt():
-        ki = {}
-        for sor in b._szoveg('B24').split('\n'):
-            m = _ROKON_LEKERDEZVE_RX.match(sor)
-            if m:
-                ki[m.group(1)] = int(m.group(2))
-        return ki
-    return b.egyszer('B24', betolt)
-
-
 _B24_SZOCIKK_RX = re.compile(r'([²³⁴⁵⁶⁷⁸⁹])?\s*\[BDB\d+\]\s*$')
 _B24_INDEX = {'²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9}
 _ROMAI = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5}
 _MEGJ_SZOCIKK_RX = re.compile(r'^(I{1,3}|IV|V)\.\s')
 
 
-def b24_irott_alakok(b):
-    """B24 — a rokon írások gyorsítótárának írott alakjai: {(Strong kódja, nyelv): a szócikk-sorszámok halmaza}, ahol
-    a B24-ben a (Strong, nyelv) párra van írott alakú sor. A sorszám a szócikk homonima-indexe a `sefaria_ref`-ből (a
-    „עָצַב²” szócikké 2, az index nélkülié 1). Csak ellenőrző: a generátor az alakot nem veszi át a B24-ből (a B38 az
-    ellenőrzött adat, F270 HF41)."""
+class RokonIrasok(dict):
+    """A B24 olvasata: maga a szótár a `# lekérdezve:` sorok szerint {Strong kódja: a lekérdezés által azonosított
+    BDB-szócikkek száma} (a le nem kérdezett Strong hiányzik); az `irott` a táblasorok írott alakjai: {(Strong kódja,
+    nyelv): a szócikk-sorszámok halmaza}, ahol a B24-ben a (Strong, nyelv) párra van írott alakú sor. A sorszám a
+    szócikk homonima-indexe a `sefaria_ref`-ből („עָצַב²” szócikké 2, az index nélkülié 1). Az `irott` csak
+    ellenőrző: a generátor az alakot nem veszi át a B24-ből (a B38 az ellenőrzött adat, F270 HF41)."""
+    __slots__ = ('irott',)
+
+
+def b24_rokon_irasok(b):
+    """B24 — a rokon írások lekérdezésének gyorsítótára (`RokonIrasok`): egy olvasás, a lekérdezés-számok és az
+    írott alakok együtt."""
     def betolt():
-        ki = {}
+        ki = RokonIrasok()
+        ki.irott = {}
         fejlec = None
         for sor in b._szoveg('B24').split('\n'):
+            m = _ROKON_LEKERDEZVE_RX.match(sor)
+            if m:
+                ki[m.group(1)] = int(m.group(2))
             if not sor or sor.startswith('#'):
                 continue
             mezok = sor.split('\t')
             if fejlec is None:
                 fejlec = {nev: i for i, nev in enumerate(mezok)}
                 continue
-            alak = mezok[fejlec['szoalak']].strip()
-            if not alak:
+            if not mezok[fejlec['szoalak']].strip():
                 continue
             m = _B24_SZOCIKK_RX.search(mezok[fejlec['sefaria_ref']])
             sorszam = _B24_INDEX.get(m.group(1), 1) if m else None
-            ki.setdefault((mezok[fejlec['strong']], mezok[fejlec['nyelv']]), set()).add(sorszam)
+            ki.irott.setdefault((mezok[fejlec['strong']], mezok[fejlec['nyelv']]), set()).add(sorszam)
         return ki
-    return b.egyszer('B24_irott', betolt)
+    return b.egyszer('B24', betolt)
+
+
+def irott_alakok(b):
+    """A B24 írott alakjai ({(Strong kódja, nyelv): a szócikk-sorszámok halmaza}); a `b24_rokon_irasok` olvasatából."""
+    return b24_rokon_irasok(b).irott
 
 
 def _b24_ben_irott(irott, strong, nyelv, megj):
@@ -260,7 +262,7 @@ def _alakok(b, sor, kiejtes, hely):
 def b38_visszhang(b, motivum):
     """B38 — a motívum visszhang-megfelelői (az ókori fordítások és a BDB rokon nyelvi adatai)."""
     tabla = b._tabla('B38', oszlopok=_VISSZHANG_OSZLOPOK)
-    irott = b24_irott_alakok(b)
+    irott = irott_alakok(b)
     van_forditas, rokon = False, []
     for sor in tabla.szotarak():
         if sor['motivum'] != motivum.kod:
