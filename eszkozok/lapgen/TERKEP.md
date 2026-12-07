@@ -272,7 +272,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `e2.fejlec`(8): md/elofordulas:(modul)
 - `e2.hatokor`(1), `e2.ubs_magyarazat`(1): md/elofordulas:megjelenit
 - `e2.igazolas`(5): md/elofordulas:(modul),_igazolas
-- `e2.igehely_link`(1): hibafajta:(modul),_tabla2_versek; md/elofordulas:_tabla_sor; md/hatastortenet:_tanuk
+- `e2.igehely_link`(1): hibafajta:(modul),_tabla2_heber_versek,_tabla2_versek; md/elofordulas:_tabla_sor; md/hatastortenet:_tanuk
 - `e2.jegyzet`(32): md/elofordulas:_jegyzet,_szavankent; md/kizart:jegyzet
 - `e2.jel`(3): md/elofordulas:_szakaszjel,_token_jel
 - `e2.jelentes`(13): hibafajta:(modul),_tabla2_versek; md/elofordulas:_jelentes,_jelentes_token; md/szocikkek:_sece_sor
@@ -282,7 +282,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `e2.lelet`(3), `e2.megb`(2), `e2.osszegzo`(1): md/elofordulas:_osszegzo
 - `e2.megb_cella`(1): md/elofordulas:_tabla_sor
 - `e2.pardes`(1): md/elofordulas:_tabla_sor; md/kapcsolatok:_pardes
-- `e2.strong`(2): hibafajta:(modul),_tabla2_versek; md/elofordulas:_tabla_sor
+- `e2.strong`(2): hibafajta:(modul),_tabla2_heber_versek,_tabla2_versek; md/elofordulas:_tabla_sor
 - `e2.ubs`(14): md/elofordulas:_ubs,_ubs_glossza
 - `e2.ures_jel`(3): md/elofordulas:ures_jel_kulcs
 - `e21.bevezeto`(1): md/elofordulas:megjelenit
