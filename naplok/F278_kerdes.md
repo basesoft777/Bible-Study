@@ -80,3 +80,16 @@ A HF47 (F278.A-2) után az ISTENTISZT LXX-oszlopa 15 verset sorol; a Vulgata-mon
 - k ≥ 2, ISTENTISZT: `A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin versből 12-ben (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség között csak részben egyezik.`
 - k = 1: `… a 14 ellenőrzött latin versből 13-ban (egy vershez itt nincs ellenőrzött latin adat): …`
 - k = 0: a mai mondat, változatlan (HAMART „azon 5 … 2 versben”, TEREMT „3”).
+
+## A K17/K19 válasza (a szerkesztő, 2026-12-07: „Igen, mindet”; az integrátoron át) · `valaszolt`
+
+Az ajánlott változatban: a HF15 „több” változata számmal, a HF43 a hosszabb („6 utalás, 4 helypár”), a HF46 a B változat, a K19 a kérdésfájl alakjában. A HF48 a 6. pont pontosított alakjában (a K18 (2) szabálya szerint; a gazda, technikai). A „12-ben” ragos szám, a „két versben más szó” és a „hat vershez” alakhoz kiegészítő táblasorok kellettek (F278.5: névtábla számszó 6–10, `szamrag`, `s9.cimke.mas.tobb`); új mondat nincs.
+
+## F241-K20 — a kiadott HAMART-001 lap: lapjavítás a B14-javítás miatt? · `var`
+
+**Kérdés:** a K18 (1) adatjavítása (G2671 33.474: „átkozott dolog; ami átok alatt áll”) a kiadott `lexikon/HAMART-001_TUDOMANYOS.md`-n (a régi generátor, `general.py`, Python 3.11) két helyet változtat; a PR-on az E28 ezt csak új `adat/lap_javitasok.tsv`-sorral engedi. Lapjavításként menjen-e, ebben a PR-ban (az F274 / K13 mintájára)?
+- 2. tábla, Zsid 6:7-8 sor: `… | G2671 | átkozott; elátkozott [ⓘ](/szo/G2671) *(lehetséges, nem egyértelmű)* | …` → `… | G2671 | átkozott dolog; ami átok alatt áll [ⓘ](/szo/G2671) *(lehetséges, nem egyértelmű)* | …`
+- 4.2, a κατάρα UBS-domén sora: `… · 33.474 átkozott; elátkozott` → `… · 33.474 átkozott dolog; ami átok alatt áll`
+- A velejárók (a K14 szerint): a Kolofon „Generálva” dátuma, a „Szerkesztői átnézés és javítás” záró dátuma, a KIZARASOK dátuma, hash-megjegyzések.
+- A kiadott lapon a „(lehetséges, nem egyértelmű)” jelölés marad: a régi generátor saját logikája (a HF16 (b) az új lapgenerátorban javult).
+- Az ISTENTISZT-001 befagyasztott, a TEREMT-001-nek nincs kiadott lapja: ott az E28 nem mér.
