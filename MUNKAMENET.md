@@ -196,9 +196,9 @@ felhasználóé. Tartalmi döntésnél tétel a `DONTESEK.md`-be (ágon: a `dont
 
 ### Az integrátor munkarendje
 
-*A három feladat: DT1066 (a szerkesztő, 2026-12-06: „Igen, így”); a döntési jogkör: `CLAUDE.md` „Döntés az integrátoron át”; a korábbi szavak a memória-archívumban.*
+*A három feladat: DT1066 (a szerkesztő, 2026-12-06: „Igen, így”); a döntési jogkör: `CLAUDE.md` „Döntés az integrátoron át”.*
 
-Az integrátor felső szintű, rögzített session (detach, pin). Nem hajt végre és nem közvetít: a munkát saját worktree-ben induló session végzi; az állapot a PR első sorában (Mérce · Állapot · Következő · Akadály), a tervlépés-táblában és a szál irányító fájljában él (lent, „Koordináció”). Három feladata van:
+Az integrátor felső szintű, rögzített session (detach, pin; a címe az indulás idejével: „Integrátor · indult ÉÉÉÉ-HH-NN ÓÓ:PP (<előd> után)”, a szerkesztő, 2026-12-07: „integrátor cserénél a session nevébe legyen beirva az mikor idndult”). Nem hajt végre és nem közvetít: a munkát saját worktree-ben induló session végzi; az állapot a PR első sorában (Mérce · Állapot · Következő · Akadály), a tervlépés-táblában és a szál irányító fájljában él (lent, „Koordináció”). Három feladata van:
 
 1. **A szerkesztő szeme.** Minden lépés végén maga olvassa az eredményt: a lapon, a helyén az új mondatokat, a mérést, a változás lényegét, nem a session összefoglalóját. A megállási pont mérését (DT1065) a javítótól függetlenül ő végzi. A „Rád vár” sort és a szerkesztő elé vitt állítást csak élő ellenőrzés (repó, `gh`, fájl) után írja.
 2. **Az út őre.** Minden lépéshatáron: a legrövidebb úton vagyunk-e, és mennyibe került a lépés a becsléshez képest (session-óra, újragenerálás). A becslés másfélszeresénél vagy visszatérő hibafajtánál megáll, külső átnézést kér (három külső modell, körönként kb. 0,5–1 USD; minta: `naplok/KULSO_JAVITASI_MODSZER_2026-12-05/kerdes4.py`), és ajánlással megy a szerkesztő elé. **Akadály-szemle** (DT1019; `python eszkozok/akadaly_szemle.py`) cserénként és naponta: a mért lassítók mindegyikére egy javaslat, kész eszközzel összevetve vagy saját skill, parancs írásával (az 5+ lépéses vagy hibából kilábaló eljárás a harmadik előfordulásnál); az integrátor-átadó „Javaslat a lassúság ellen” szakasza.
