@@ -71,6 +71,7 @@ A HAMART-001 lapján háromféle szólista áll, és nem ugyanazt mondják. (1) 
 
 - **A ra‘ verseinek száma:** a HAMART Módszertan „Két szó, amely kikerült” bekezdése 573 ra‘-verset mond, a lap ra‘-blokkja 571-et (S2, a próza más bekezdése; nem a 23 közül).
 - **Angol alak:** az `adat/nyilt_angol.tsv` a Jób 16:18/31:38 régi indokának angol alakját hordozza (f84f1082f6543409); a javítókörben a döntésnapló indoka is helyesbült (4. szakasz), az angol alak tehát a régi szöveghez tartozik, és a nyílt mag következő építésénél frissítendő.
+- **`adat/kiadasok.tsv` 3. sor (ISTENTISZT-001), `forras`:** a „· a valtozas helyesbítve (F273, DT-F273a; …)” toldás nyers mezőnévvel áll; a lap befagyasztott (DT-F273i), a 2. kiadás előtt a DT-F273h (1) szerint kiveendő.
 - **Nyílt mag, a helyesbítő toldás — megszűnt (DT-F273h, 5. szakasz):** a toldás kikerült a `jeloltek.indoklas` mezőből, a lenti jelenség már nem áll fenn. Az eredeti tétel: a `nyilt_mag/kizarasok.tsv` a `jeloltek.indoklas` mezőből épül; a helyesbített sorok „ | helyesbítve (2026.12.07); a régi indok: „…”” toldása (a javítókör után 17 sor: Jób 1:21, Zsolt 90:3, 104:2, Mt 7:16, a tövis-kép 11 sora, Jób 16:18, 31:38) a `korabbi_minosites` oszlopba esik. A `nyilt_mag/` generált fájljait ez a PR nem commitolja (G07, a main Actioné).
 - **Nyílt mag, a Mt 7:16 angolja (a nyílt mag következő építésére):** a helyesbített indok után a Mt 7:16 angol alakja elvész („gépi fordítás (claude-sonnet-5-5)” → „nincs fordítás”); a fordítás a következő építésnél pótolandó.
 - **F232 olvasó-tesztek (DT-F273g):** a `push_elott.py` F232-lépése a VPS-en megáll (nincs Flask, nincs `~/pardes/eszkozok/olvaso_szerver/.venv`): helyi környezeti hiány, nem a PR hibája; a pusholt fejen a CI F232-je dönt.
@@ -107,7 +108,7 @@ Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszeveté
 
 *Session: claude-opus-5-5 (a kért modell opus, egyezik); a negyedik session, a negyedik átadó után. Munkaidő: kb. 19:15–20:30.*
 
-**Mért lelet:** a kiadott HAMART-001 lapon (régi generátor, Python 3.11) **29 látható hely** változott, pontosan a 29 lapjavítás-sor helye; más látható sor és a Kolofon nem változott. A 23 S1-helyből a kiadott HAMART-lapon mind a 18 HAMART-hely javult (a négy M6-blokksor is, adat-javítással); az ISTENTISZT-lap két helye (HF24, HF25) a befagyasztás miatt a szerkesztőnél van. A lapgen-próba változatlan: **23/23, kapuk 29/103/41**, a 173 találat betűre azonos az előző méréssel.
+**Mért lelet:** a kiadott HAMART-001 lapon (régi generátor, Python 3.11) **29 látható hely** változott, pontosan a 29 lapjavítás-sor helye (a 2. ellenőrzés javítása után is 29: a forrássor kiesett, a G0173-blokksor bejött); más látható sor és a Kolofon nem változott. A 23 S1-helyből a kiadott HAMART-lapon mind a 14 HAMART-hely javult (a négy M6-blokksor és a Mt 7:16 „tövis|G0173” blokksora is, adat-javítással; a 2. ellenőrzés után); az ISTENTISZT-lap két helye (HF24, HF25) a befagyasztás miatt a szerkesztőnél van. A lapgen-próba változatlan: **23/23, kapuk 29/103/41**, a 173 találat betűre azonos az előző méréssel.
 
 - **F241-K15** (11c73909): `teszt_dontes` gk21 várt értéke 27, megjegyzéssel; a toldás ki a `kapcsolatok.tsv` 61. és 87. sorából. `futtat.py dontes kapcsolatok`: 34 teszt, OK.
 - **Az első próbagenerálás** (nem commitolva) a toldásokból nyolc új olvasói lábjegyzetet hozott, hibás szöveggel (2.17: „Proveniencia:; a kapcsolodas helyesbítve …”, nyers mezőnevekkel; 3.1–3.3, 3.7, 6.1–6.3: „helyesbítve ()”, utána a régi indok), és a négy M6-blokksor nem javult. Kérdés: F241-K19 a repóban, a táblában **F241-K20** (a K19-et a gazda használja).
@@ -192,6 +193,47 @@ Az ELTÉRÉS-ek súlyossági sorrendben:
 4. **M8 és a qalal:** a 71 qalal-vers és a „Két szó, amely kikerült” bekezdés az új szókör mellett magyarázat nélkül marad; a jelentés nem sorolja.
 5. **M13 idézet:** a „régi indok” idézete egy mondattal hosszabb a mintánál, miközben a jelentés azt írja, sehol nem tért el.
 6. **Jelentés:** a „Code-review” szakasz kitöltetlen.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 4 tétel
+
+**Brief:** `F273_PROZA_S1_BRIEF.md` · **tartomány:** `4e52fd66..78424764` · **szint:** teljes (`python eszkozok/feladatok.py szint 273` → `SZINT #273 teljes 2 kör munka: ertelmezo`) · *az ellenőr: `fuggetlen-ellenor` (claude-fable-5-2); a jelentést a session menti, rövidítve: az OK-sorok összevonva, az ELTÉRÉS- és a NEM ELLENŐRIZHETŐ-sorok szó szerint.*
+
+A fej az ellenőrzés közben `f3c9ed98`-ról `78424764`-re lépett (DT-F273i). Lapgent, lapgen-tesztet és a HAMART-001 E28-át a kérés szerint nem futtatta.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. Modell (saját) | OK | `.claude/agents/fuggetlen-ellenor.md:5` | `model: fable`; a session `claude-fable-5-2`. |
+| 0. Modell (a menet mezői) | NEM ELLENŐRIZHETŐ | `adat/lap_javitasok.tsv:92–120` | A `javasolta` mező és a 16 `F273` commit `claude-opus-5-5` / Opus 5.5; a menet tényleges modellje a repóból nem igazolható. |
+| 1. kérdés: a javítókör 1., 3., 4., 5., 6. tétele | OK | `adat/olvasoi_indoklasok.tsv:30–32`, `adat/jeloltek.tsv:389–401, 735, 783` | `lekerdez.py scan H7451` (öt hely, n=1); a 6. tétel megjegyzéssel: a Code-review 1. és 3. pontja a DT-F273h óta nem a végső állapotot írja. |
+| 1. kérdés: 2. tétel a kiadott lapon | **ELTÉRÉS** | `lexikon/HAMART-001_TUDOMANYOS.md:911` és `:919`; `adat/jeloltek.tsv:775` | A 911. sor (9 vers, köztük a Mt 7:16): „…a G0173 szót fordítja; a motívum saját szava a versekben nem áll.” A 919. sor az ellenkezőjét mondja. A régi generátor a B76-ot nem olvassa; a 775. naplósor nem változott. |
+| 2. kérdés: `teszt_dontes` gk21, `kapcsolatok.tsv` 61., 87. | OK (szöveg) / NEM ELLENŐRIZHETŐ (futás) | `teszt_dontes.py:56–59`; `kapcsolatok.tsv:61,87` | `(4, 26)` → `(4, 27)` megjegyzéssel; csak a `funkcio` változott, toldás nincs. |
+| 3. kérdés: a toldások; lebontott rész = B76 | OK | `jeloltek.tsv`, `elofordulasok.tsv:244`, `olvasoi_indoklasok.tsv:32–35` | `git grep` → egyetlen maradék toldás: `adat/kiadasok.tsv:3` (l. lent). |
+| 3. kérdés: kulcs = `indok_hash`, nincs árva kulcs | NEM ELLENŐRIZHETŐ (közvetlenül) | `olvasoi_indok.py:30–32` | Az SHA-1 a megengedett parancsokkal nem számolható; közvetett jel: `~/.pardes/proza_s1_uj4.log` kilépés 0, árva sor nincs. |
+| 3. kérdés: az ával és az álá helylistája | OK | `jeloltek.tsv:923,924` | `scan H0056`, `H0423`, `H6975`, `H1863`. |
+| 4. kérdés: a látható különbség = a lapjavítás-sorok helye; `regi`/`uj` | OK | `lexikon/HAMART-001_*`; `lap_javitasok.tsv:92–120` | Más hunk nincs, a Kolofon nem változott. |
+| 4. kérdés: a Módszertan forrássora | **ELTÉRÉS** | `lap_javitasok.tsv:118`; `TUDOMANYOS.md:3079`; `motivumok/HAMART-001.md:145` | A látható sorból eltűnt „a Thayer-szótár”, a proveniencia forrása változatlanul a Thayert is hozza; a lapjavítás-sor ezt javításként rögzíti. Valószínű ok: az M8 a `ts=` után zárójeles megjegyzést tett. |
+| 4. kérdés: ISTENTISZT-001 lap | OK | — | Nincs commit rá. |
+| 4. kérdés: `jovahagyta` = felhasználó | NEM ELLENŐRIZHETŐ | `lap_javitasok.tsv:92–120` | A szerkesztő „igen”-je (DT-F273d) a DT-F273h előtt szólt; a négy M6-sor, a „27 ok” és a forrássor akkor még nem volt a körben. A C5 szerinti nézés dönti el. |
+| 5. kérdés: oszlopszám, proveniencia, commit-üzenetek | OK | hat `adat/*.tsv` | E30: három ékezet-figyelmeztetés (mezőnév, állapotkód). |
+| G: a jelentés 5. szakaszának száma | **ELTÉRÉS** | `naplok/F273_jelentes.md:110` | „mind a 18 HAMART-hely”: az `F267_hibafajtak.tsv` szerint T 7, H 14, I 2; a helyes szám 14. |
+| D: DT-F273a, DT-F273b ↔ végső állapot | **ELTÉRÉS** (csekély) | `dontesek/uj/proza-s1-bee183.md:1–2,8`; brief 35. sor | „a régi szöveg a mezőben marad”: a fejen már nem igaz, a felülírás nincs jelölve (a DT-F273h csak a DT-F273c-t nevezi). |
+| A1, A3–A6 | OK | — | A1 megjegyzéssel: a Jel 19:2 mérésének nyoma a lapjavítás-sorban. |
+| A2 | NEM ELLENŐRIZHETŐ | `naplok/F241_IRANYITAS.md:92` | Az ágon a K15 nyitott, a K20 hiányzik (a main változata a hiteles); `nyitott/uj/` nincs, a maradó leletek csak a jelentésben. |
+| 3. CI, E28 a HAMART-re, tesztek | NEM ELLENŐRIZHETŐ | — | A fejre nincs CI; helyben `futtat.py --valtozott` (E28 szűkítve) kilépés 0. |
+| Lista 1–5 | OK | — | Adatsor nem törlődött; 23 hely lefedve (H 14 lapjavítás-sorral, I 2 a 2. kiadásra); tábla-Δ a mainhez rendben. |
+
+Megjegyzés (nem számolt tétel): az `adat/kiadasok.tsv:3` `forras` mezőjében megmaradt a „· a valtozas helyesbítve (F273, DT-F273a; …)” toldás.
+
+### A négy tétel javítása (a session, technikai döntés, DT920; a DT-F273h (2) mért okának kiterjesztése)
+
+1. **A forrássor:** az M8 proveniencia-sorában a `ts=` utáni zárójeles megjegyzés külön ` · ` szakaszba került (`motivumok/HAMART-001.md`); a régi generátor kimenetén a forrássor betűre a 2b23221f-i (eredeti) alakra állt vissza, „a Thayer-szótár”-ral. A rá vonatkozó lapjavítás-sor törölve (a sor ezen az ágon született, a mainen nem volt).
+2. **A „tövis|G0173” blokksor (Ján 19:2, 9 vers, köztük a Mt 7:16):** ugyanaz a mért ok, mint a négy M6-sornál: a `jeloltek.tsv` 775. sorának lebontott része a DT-F273c-ben jóváhagyott B76-szöveg lett, a B76-kulcs újraszámolva (d5fe09a76845 → 55f848b150a6), a szöveg változatlan; új lapjavítás-sor. A kiadott lapon a 911. és a 919. sor már nem mond ellent egymásnak, a Strong-szám eltűnt.
+3. **A szám:** 18 → 14.
+4. **Döntésfájl:** a DT-F273h kimondja, hogy a DT-F273a és a DT-F273b „a régi szöveg a mezőben marad” részét is felülírja; a brief szövege a menet alatt nem változik (a brief fejlécén kívül), a felülírás helye a döntésfájl.
+
+A megjegyzés (`kiadasok.tsv` toldás): az ISTENTISZT-001 sora; a lap befagyasztott, a 2. kiadásig nem generálódik (DT-F273i); a 2. kiadás előtt ugyanúgy kiveendő — egy sorral a 3. szakaszban. Újraellenőrzés nem futott (az indító kérése: a független ellenőr egyszer); a javítás utáni mérés lent.
 
 ## Zárás
 
