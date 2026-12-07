@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""A sablontábla-osztálykapu tesztjei (F275): szabályonként bukó és átmenő sor, az ismert-lista csak-fogyhat logikája,
+és a teljes tábla kapuja.
+
+    python eszkozok/teszt_sablon_osztalykapu.py
+"""
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import time
+import unittest
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sablon_osztalykapu as K  # noqa: E402
+
+FEJ = ('t.tabla.fejlec.biz', 'Bizonyosság', '-', '7')
+
+
+def szabalyok(*sorok):
+    """{(kulcs, szabály)} a megadott (kulcs, mondat, paraméterek, szakasz) sorok mérésén."""
+    talalatok, hibak = K.meres(list(sorok))
+    if hibak:
+        raise AssertionError(hibak)
+    return {(t[0], t[1]) for t in talalatok}
+
+
+class Szabalyok(unittest.TestCase):
+    def assertBukik(self, szabaly, *sorok):
+        self.assertIn((sorok[0][0], szabaly), szabalyok(*sorok))
+
+    def assertAtmegy(self, szabaly, *sorok):
+        self.assertNotIn((sorok[0][0], szabaly), szabalyok(*sorok))
+
+    def test_szam_egyeztetes(self):
+        self.assertBukik('SZAM_EGYEZTETES', ('t.se', 'A motívum {n} helye közül 2 helyhez kapcsolnak utalást.', 'n:szam', '6'))
+        self.assertAtmegy('SZAM_EGYEZTETES', ('t.se', 'A motívum {n} helyéhez kapcsolnak utalást.', 'n:szam', '6'))
+
+    def test_szam_egyeztetes_testver_valtozat_kizarja(self):
+        sor = ('t.se', 'A motívum {n} helye közül 2 helyhez kapcsolnak utalást.', 'n:szam', '6')
+        self.assertAtmegy('SZAM_EGYEZTETES', sor, ('t.se.egy', 'A motívum egyetlen helyéhez kapcsolnak utalást.', '-', '6'),
+                          ('t.se.nulla', 'A motívum helyeihez nem kapcsolnak utalást.', '-', '6'))
+
+    def test_nevelo_szam(self):
+        self.assertBukik('NEVELO_SZAM', ('t.ns', 'Ezt a {n} találat mutatja.', 'n:szam', '4'))
+        self.assertAtmegy('NEVELO_SZAM', ('t.ns', 'Ezt {n|a} találat mutatja.', 'n:szam', '4'))
+
+    def test_szam_valtozat(self):
+        self.assertBukik('SZAM_VALTOZAT', ('t.sv', '{n} vers, mind egyenként', 'n:szam', '13'))
+        self.assertAtmegy('SZAM_VALTOZAT', ('t.sv', '{n} vers, egyenként', 'n:szam', '13'))
+
+    def test_szam_valtozat_egy_valtozattal(self):
+        self.assertAtmegy('SZAM_VALTOZAT', ('t.sv', '{n} vers, mind egyenként', 'n:szam', '13'),
+                          ('t.sv.egy', 'Egy vers, egyenként', '-', '13'))
+
+    def test_nevelo_rogzitett(self):
+        self.assertBukik('NEVELO_ROGZITETT', ('t.nr', 'Ezt a {szo} szó mutatja.', 'szo:lathato', '9'))
+        self.assertAtmegy('NEVELO_ROGZITETT', ('t.nr', 'Ezt {szo|a} szó mutatja.', 'szo:lathato', '9'))
+
+    def test_nevelo_hiany(self):
+        self.assertBukik('NEVELO_HIANY', ('t.nh', 'A részletek {sz}.{p}. pontban olvashatók.', 'sz:szam, p:szam', '4'))
+        self.assertAtmegy('NEVELO_HIANY', ('t.nh', 'A részletek {sz|a}.{p}. pontban olvashatók.', 'sz:szam, p:szam', '4'))
+
+    def test_kod_nyers(self):
+        self.assertBukik('KOD_NYERS', ('t.kn', 'Forrás: keresés {strongok|, }.', 'strongok:lista(strong)', 'k3'))
+        self.assertAtmegy('KOD_NYERS', ('t.kn', 'Forrás: [keresés](#{strong}).', 'strong:strong', 'k3'))
+
+    def test_hivatkozas(self):
+        self.assertBukik('HIVATKOZAS', ('t.hv', 'A „PaRDeS-szint” oszlop mutatja.', '-', '7'), FEJ)
+        self.assertAtmegy('HIVATKOZAS', ('t.hv', 'A „Bizonyosság” oszlop mutatja.', '-', '7'), FEJ)
+
+
+class IsmertLista(unittest.TestCase):
+    T1 = ('a.b', 'SZAM_EGYEZTETES', '1', 'egy: …')
+    T2 = ('c.d', 'KOD_NYERS', 'statikus', 'nyersen')
+
+    def setUp(self):
+        self.mappa = tempfile.TemporaryDirectory()
+        self.ut = os.path.join(self.mappa.name, 'ismert.tsv')
+
+    def tearDown(self):
+        self.mappa.cleanup()
+
+    def ir(self, szoveg):
+        with open(self.ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def test_uj_lista_es_ok_megmarad(self):
+        self.assertEqual(K.ismert_ir([self.T1, self.T2], self.ut, 'scope=x'), 2)
+        ismert = K.ismert_be(self.ut)
+        self.assertEqual(set(ismert), {('a.b', 'SZAM_EGYEZTETES'), ('c.d', 'KOD_NYERS')})
+        self.ir('kulcs\tszabaly\tok\na.b\tSZAM_EGYEZTETES\tvalódi (HF1): x\nc.d\tKOD_NYERS\tzaj: y\n')
+        self.assertEqual(K.ismert_ir([self.T1], self.ut), 1)   # fogyhat
+        self.assertEqual(K.ismert_be(self.ut), {('a.b', 'SZAM_EGYEZTETES'): 'valódi (HF1): x'})
+
+    def test_csak_fogyhat(self):
+        K.ismert_ir([self.T1], self.ut)
+        with self.assertRaises(K.IsmertHiba):
+            K.ismert_ir([self.T1, self.T2], self.ut)
+        self.assertEqual(set(K.ismert_be(self.ut)), {('a.b', 'SZAM_EGYEZTETES')})   # nem írt
+
+    def test_osszevet_uj_es_elavult(self):
+        ismert = {('a.b', 'SZAM_EGYEZTETES'): 'x', ('e.f', 'HIVATKOZAS'): 'y'}
+        uj, elavult = K.osszevet([self.T1, self.T2], ismert)
+        self.assertEqual([t[0] for t in uj], ['c.d'])
+        self.assertEqual(elavult, [('e.f', 'HIVATKOZAS')])
+
+    def test_hibas_lista(self):
+        for szoveg in ('kulcs\tszabaly\n',                                          # fejléc
+                       'kulcs\tszabaly\tok\na.b\tSZAM_EGYEZTETES\n',               # mezőszám
+                       'kulcs\tszabaly\tok\na.b\tNINCS_ILYEN\tx\n',                # szabálynév
+                       'kulcs\tszabaly\tok\na.b\tSZAM_EGYEZTETES\t \n',            # üres ok
+                       'kulcs\tszabaly\tok\na.b\tKOD_NYERS\tx\na.b\tKOD_NYERS\ty\n'):  # ismétlődő kulcs
+            self.ir(szoveg)
+            with self.assertRaises(K.IsmertHiba, msg=szoveg):
+                K.ismert_be(self.ut)
+
+    def test_kapu_elavult_sorra_bukik(self):
+        """A teljes tábla mai ismert-listája egy már nem bukó sorral bővítve: a kapu 1-gyel lép ki."""
+        with open(K.ISMERT, encoding='utf-8') as f:
+            self.ir(f.read().rstrip('\n') + '\nnincs.ilyen.kulcs\tHIVATKOZAS\tzaj: próba\n')
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            self.assertEqual(K.main(['--kapu', '--ismert', self.ut]), 1)
+        self.assertIn('elavult ismert sor', ki.getvalue())
+
+    def test_kapu_uj_talalatra_bukik(self):
+        with open(K.ISMERT, encoding='utf-8') as f:
+            sorok = f.read().rstrip('\n').split('\n')
+        torolt = next(s for s in sorok if s and not s.startswith('#') and not s.startswith('kulcs\t'))
+        self.ir('\n'.join(s for s in sorok if s != torolt) + '\n')
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            self.assertEqual(K.main(['--kapu', '--ismert', self.ut]), 1)
+        self.assertIn('új találat: %s %s' % tuple(torolt.split('\t')[:2]), ki.getvalue())
+
+
+class TeljesTabla(unittest.TestCase):
+    def test_kapu_zold_es_gyors(self):
+        kezdet = time.monotonic()
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            rc = K.main(['--kapu'])
+        self.assertEqual(rc, 0, ki.getvalue()[-2000:])
+        self.assertLess(time.monotonic() - kezdet, 60)
+
+    def test_ismert_lista_ok_alakja(self):
+        for (kulcs, szabaly), ok in K.ismert_be().items():
+            self.assertRegex(ok, r'^(valódi|látens|zaj)\b', '%s %s' % (kulcs, szabaly))
+
+
+if __name__ == '__main__':
+    unittest.main()

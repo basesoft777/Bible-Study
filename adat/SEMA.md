@@ -31,6 +31,7 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `lap_javitasok.tsv` | `id` + `hely` + `datum` | a `/lap-javit` parancs, a jóváhagyó szavával (2.49) |
 | `lap_befagyasztas.tsv` | `id` | kézzel, a felhasználó döntésével (2.59) |
 | `lap_kuszob.tsv` | `id` | **generált** — `eszkozok/kuszob.py --ir` (2.85, DT1036) |
+| `sablon_osztalykapu_ismert.tsv` | `kulcs` + `szabaly` | félgenerált — `eszkozok/sablon_osztalykapu.py --ismert-ir`, az `ok` kézzel (2.86, F275) |
 | `visszaeses_elfogadas.tsv` | `id` + `kategoria` | kézzel, az integrátor vagy a szerkesztő döntésével (2.76) |
 
 ---
@@ -2987,6 +2988,29 @@ nem készül munka. A táblában a „nem” sor motívuma **nem kap munkát**; 
 táblában marad, kétszer álló `id`, a `fo_elofordulas` vagy az `elerte_kuszobot` eltér a mai adatból számolttól, vagy a proveniencia nem
 a fenti alakú; a `ts` nem számít, az `--ir` nem nyúl a fájlhoz, ha az adat nem változott. A kapu üzenete kimondja a szabályt. **Mit nem mér:**
 azt, hogy a felmérések tényleg kihagyják-e a „nem” sorokat (ez az olvasó felmérés dolga); a motívum lexikonstátuszát.
+
+### 2.86 `sablon_osztalykapu_ismert.tsv` — a sablontábla-osztálykapu ismert találatai, a kapu alapvonala (F275, 2026-12-07)
+
+**Félgenerált** tábla: a sorokat az `eszkozok/sablon_osztalykapu.py --ismert-ir` írja a mai találatokból, az `ok` mezőt kézzel
+töltjük (az első írásnál a találat részlete áll benne). Oka: a D8 gyorsított útja (DT-F241j; a szerkesztő, 2026-12-07: „a teljes
+gyorsitásos verzió kell”) lapgenerálás nélkül fogja meg a sablontábla (`lapgen_sablonok.tsv`, 2.67) osztályhibáit: a kapu minden sort
+próbaértékekkel tölt ki a lapgen motorján, és hét szabályt futtat (`SZAM_EGYEZTETES`, `NEVELO_SZAM`, `SZAM_VALTOZAT`, `NEVELO_ROGZITETT`,
+`NEVELO_HIANY`, `KOD_NYERS`, `HIVATKOZAS`; a szabályok leírása a szkript docstringjében). A ma bukó sorokat ez a lista tartja
+ismertnek, hogy a kapu csak az újat fogja meg.
+
+| Oszlop | Tartalom |
+|---|---|
+| `kulcs` | a sablonsor kulcsa a `lapgen_sablonok.tsv`-ben |
+| `szabaly` | a bukó szabály neve (a fenti hét egyike) |
+| `ok` | `valódi (HF<nn>): …`, `látens: …` (a szabály helyes, a mai adat nem hozza elő) vagy `zaj: …` (a próba nem jön létre a lapon); kötelező |
+
+Az első sor `# scope=… | forras=eszkozok/sablon_osztalykapu.py | ts=…` proveniencia-megjegyzés.
+**Kulcs:** `kulcs` + `szabaly`. **Csak fogyhat:** az `--ismert-ir` új találatot nem vesz fel (HIBA, és nem ír); a meglévő sor `ok`-ja
+marad. **Kapu (`sablon_osztalykapu.py --kapu`, CI: `.github/workflows/sablon_osztalykapu.yml`):** HIBA a hibás fejléc, a mezőszám,
+az ismeretlen szabálynév, az üres `ok`, az ismétlődő kulcs; az új (listán nem álló) találat; az elavult sor (a listán áll, de már nem bukik:
+töröld). **Mit nem mér:** a lapon ténylegesen megjelenő szöveget (a próbaérték nem a lap adata; a generátor ágai, pl. a „0” vagy
+„1” elágazás, a táblán nem látszanak, ezért a `zaj` sor nem bizonyítja, hogy a hiba nem jön létre); a tartalmi hibát (rossz állítás,
+nem illő mondat); az adatból jövő kódot (pl. motívum-azonosító a mezőértékben).
 
 ## 3. Integritási szabályok
 

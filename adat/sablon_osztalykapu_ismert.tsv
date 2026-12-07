@@ -1,0 +1,142 @@
+# scope=adat/lapgen_sablonok.tsv (1104 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-07T12:56:21+01:00
+kulcs	szabaly	ok
+d13.egyen.torzs	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+d13.melleklet.mind	SZAM_EGYEZTETES	valódi (HF97): egy versre „mind a … verse”
+d13.melleklet.mind	NEVELO_SZAM	valódi (HF97): rögzített névelő változó mező előtt ({x|a} kell)
+d13.melleklet.mind	SZAM_VALTOZAT	valódi (HF97): egy elemre többes számú szó, nincs .egy változat
+d13.melleklet.mind	NEVELO_ROGZITETT	valódi (HF97): rögzített névelő változó mező előtt ({x|a} kell)
+d13.ok.fej.csoport	SZAM_EGYEZTETES	valódi: egy versre „mind csoportosan”
+d13.ok.fej.csoport	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+d13.ok.fej.egyen	SZAM_EGYEZTETES	valódi (HF115): egy versre „mind egyenként”
+d13.ok.fej.egyen	SZAM_VALTOZAT	valódi (HF115): egy elemre többes számú szó, nincs .egy változat
+d14.bontas.egy	SZAM_EGYEZTETES	valódi: egy helyre „Mind a 1 hely”
+d14.bontas.egy	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+d14.bontas.egy	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+d14.bontas.egy	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+d14.resz.osz	SZAM_EGYEZTETES	zaj: a 0 a megoszlásban helyes
+e2.hatokor	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+e2.hatokor	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+e2.jegyzet.minden_szonal	SZAM_EGYEZTETES	zaj: a „mindegyik” ág csak több szóra fut
+e2.jegyzet.minden_szonal	SZAM_VALTOZAT	zaj: a „Mindegyik” ág csak több szóra fut
+e2.jegyzet.mindket_szonal	SZAM_EGYEZTETES	zaj: a „mindkét” ág csak két szóra fut
+e2.jegyzet.mindket_szonal	SZAM_VALTOZAT	zaj: a „Mindkét” ág csak két szóra fut
+e2.megb.mind	SZAM_EGYEZTETES	valódi: egy helyre „Mind az 1 hely”
+e2.megb.mind	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+e2.megb.vegyes	SZAM_EGYEZTETES	zaj: a vegyes ág csak két nem üres csoportra fut
+irod.forrasok	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, állandó
+irod.hogyan	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, állandó
+k3.forras	SZAM_EGYEZTETES	zaj: üres lista: a mondat csak nem üres listára fut
+k3.indok.osszesito	SZAM_EGYEZTETES	valódi: egy versre „közülük az első”
+k3.jegyzet.kereses	KOD_NYERS	valódi (HF57): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+k3.kh_masutt	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+k3.okok.tobbi	SZAM_EGYEZTETES	zaj: „További 1 ok” helyes
+kolofon.forras.sajat	SZAM_EGYEZTETES	zaj: „1 tábla” helyes
+kz.bevezeto	SZAM_EGYEZTETES	valódi: egy versre „mind az 1 vers”, „1 versén túl”
+kz.bevezeto	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+kz.bevezeto	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+kz.bevezeto	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+kz.forrassorok.bevezeto	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+kz.forrassorok.bevezeto	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+kz.lista_cim	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+kz.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+kz.osszeadas	SZAM_EGYEZTETES	zaj: a próbaértékek egymásnak ellentmondó összege
+s4.att.bevezeto	NEVELO_HIANY	valódi (HF102): hiányzó névelő a pontszám előtt
+s4.att.labjegyzet	NEVELO_HIANY	valódi (HF103): hiányzó névelő a pontszám előtt
+s4.att.labjegyzet.hiany	NEVELO_HIANY	valódi: hiányzó névelő a pontszám előtt
+s4.bevezeto	NEVELO_HIANY	valódi (HF93): hiányzó névelő a pontszám előtt
+s4.nyelv.gorog	NEVELO_SZAM	látens (HF94): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.nyelv.gorog	SZAM_VALTOZAT	valódi (HF94): egy elemre többes számú szó, nincs .egy változat
+s4.nyelv.gorog	NEVELO_ROGZITETT	látens (HF94): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.nyelv.heber	NEVELO_SZAM	látens (HF104): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.nyelv.heber	SZAM_VALTOZAT	valódi (HF104): egy elemre többes számú szó, nincs .egy változat
+s4.nyelv.heber	NEVELO_ROGZITETT	látens (HF104): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p12.bevezeto	SZAM_EGYEZTETES	valódi: egy témára „érintik”
+s4.p12.bevezeto.tagabb	SZAM_EGYEZTETES	valódi: egy témára „érintik”
+s4.p12.hatokor	SZAM_EGYEZTETES	valódi: egy jelöltre „közül”, „Mindegyik”
+s4.p12.hatokor	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p12.hatokor	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s4.p12.hatokor	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p12.tema	SZAM_EGYEZTETES	zaj: a számok egyre is helyesek; a 0 vers nem jön létre
+s4.p13.tobbi	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik; a „többi” ág nem üres maradékra fut
+s4.p13.tobbi	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s4.p14.kov	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.kov	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.kov.rejtettel	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.kov.rejtettel	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.lista_cim	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p14.modszer	SZAM_EGYEZTETES	zaj: a számok egyre is helyesek (a sor HF126-a más fajta)
+s4.p14.modszer	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s4.p2.app.fejcim.arami.vege	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
+s4.p2.app.fejcim.arami.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.arami.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.ures	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
+s4.p2.app.fejcim.ures	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.ures.arami	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut
+s4.p2.app.fejcim.ures.arami	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.ures.arami	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.vege	SZAM_EGYEZTETES	zaj: a „szócikk a n közül” fej csak n≥2-re fut, a 0 próba nem jön létre
+s4.p2.app.fejcim.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p2.app.fejcim.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p6.gorog	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik; a „további” mondat nem nullára fut
+s4.p6.gorog.egy	SZAM_EGYEZTETES	zaj: a próbaértékek egymásnak ellentmondanak (1 verséből 2)
+s4.p6.szo.ures	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik
+s4.p6.tars	SZAM_EGYEZTETES	valódi (HF129): egy versre „ezek közül”
+s4.p6.tars	SZAM_VALTOZAT	valódi (HF129): egy elemre többes számú szó, nincs .egy változat
+s4.p6.tars.ures	SZAM_EGYEZTETES	zaj: csak a 0 próba bukik
+s4.p7.nincs_lista.gorog	KOD_NYERS	valódi (HF81): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+s4.p7.nincs_lista.heber	KOD_NYERS	valódi (HF61): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+s4.p7.tabla_cim.gorog.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+s4.p7.tabla_cim.heber.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
+s4.p8.gorog.rokon	SZAM_EGYEZTETES	valódi: egy rokon szóra többes szám
+s4.p8.heber.nincs_fej	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p8.heber.nincs_fej	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p8.heber.teljes_fej	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p8.heber.teljes_fej	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p8.rokon.nincs_sor.to	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s4.p8.rokon.to_szerint	NEVELO_ROGZITETT	valódi (HF107): rögzített névelő változó mező előtt ({x|a} kell)
+s4.p9.lelet.vegyes.gorog	SZAM_EGYEZTETES	zaj: a vegyes ág csak két nem üres listára fut
+s4.p9.lelet.vegyes.gorog	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s4.p9.lelet.vegyes.heber	SZAM_EGYEZTETES	zaj: a vegyes ág csak két nem üres listára fut
+s4.p9.lelet.vegyes.heber	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s4.p9.mutato	NEVELO_SZAM	látens (HF51): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p9.mutato	NEVELO_ROGZITETT	látens (HF51): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s4.p9.mutato	HIVATKOZAS	valódi (HF51): nem létező oszlopnévre hivatkozik
+s5.hid.par	SZAM_VALTOZAT	valódi (HF109): egy elemre többes számú szó, nincs .egy változat
+s5.osszesites.esetek	SZAM_EGYEZTETES	zaj: a felsorolás egy elemre is helyes
+s5.osszesites.esetek.tovabba	SZAM_EGYEZTETES	zaj: a felsorolás egy elemre is helyes
+s6.hatokor	SZAM_EGYEZTETES	valódi: egy helyre „helye közül”
+s6.hatokor.kihagyott	SZAM_EGYEZTETES	zaj: egy elemre is helyes
+s6.hatokor.tobb_vers	SZAM_EGYEZTETES	valódi (HF110): egy helyre „ezek”
+s6.min.lelet.bol	SZAM_EGYEZTETES	zaj: a próbaértékek egymásnak ellentmondanak (1 utalásból 2)
+s6.min.lelet.bol2	SZAM_EGYEZTETES	zaj: a próbaértékek egymásnak ellentmondanak (1 utalásból 2)
+s6.olvasoi	SZAM_EGYEZTETES	valódi: egy helyre „helye közül”
+s7.alat.indoklas_nelkul	SZAM_EGYEZTETES	zaj: egy elemre is helyes
+s7.hatokor	HIVATKOZAS	valódi (HF62): nem létező oszlopnévre hivatkozik
+s7.olvasoi.ures.kereszthiv	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s7.olvasoi.ures.kereszthiv	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
+s8.lelet.nyitott	SZAM_EGYEZTETES	zaj: a lista és a darabszám próbája eltér, a mondat egy elemre is helyes
+s9.betoldas.mit	SZAM_EGYEZTETES	zaj: üres fordításlista nem jön létre
+s9.betoldas.mit	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s9.egy.gyakori	SZAM_EGYEZTETES	zaj: a százaléklista egy elemre is helyes
+s9.egy.gyakori	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
+s9.egy.nem_merheto	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
+s9.egy.ritka	SZAM_EGYEZTETES	zaj: a százaléklista egy elemre is helyes
+s9.egy.ritka	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
+s9.egy.szokasos	SZAM_EGYEZTETES	zaj: a százaléklista egy elemre is helyes
+s9.egy.szokasos	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
+s9.osz.bevezeto.egy.egyverses	SZAM_EGYEZTETES	zaj: az egyverses ág egy versre szól, helyes
+s9.osz.rokon	NEVELO_HIANY	valódi (HF96): hiányzó névelő a pontszám előtt
+s9.tanu.bevezeto	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s9.tanu.bevezeto.kozepkori	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s9.usz.bevezeto	SZAM_EGYEZTETES	valódi: egy szócsaládra „közül”
+s9.usz.bevezeto.szo_nelkul	SZAM_EGYEZTETES	valódi: egy helyre „helyeken”
+s9.usz.bevezeto.szo_nelkul	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s9.usz.bevezeto.szo_nelkul	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
+s9.usz.bevezeto.szopar	SZAM_EGYEZTETES	valódi: egy szócsaládra „közülük”
+s9.usz.bevezeto.szopar	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
+s9.usz.bevezeto.tematikus	SZAM_EGYEZTETES	valódi (HF112): egy helyre „helyeken”
+s9.usz.bevezeto.tematikus	SZAM_VALTOZAT	valódi (HF112): egy elemre többes számú szó, nincs .egy változat
+s9.usz.bevezeto.tematikus	NEVELO_ROGZITETT	valódi (HF112): rögzített névelő változó mező előtt ({x|a} kell)
+tartalom.hatokor	SZAM_EGYEZTETES	zaj: „száma: 1” helyes
