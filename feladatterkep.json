@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "bad502881"
+   "commit": "f665c7639"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8752,6 +8752,18 @@
     ],
     "sor": 1011,
     "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1084",
+    "feladat": "Kevesebb darab: a menet közben talált javítás a gazda futó körében (F241 D9; 2026-12-07)",
+    "kerdes": "Szűkítsük így a darabolást?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1012,
+    "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
   ],
