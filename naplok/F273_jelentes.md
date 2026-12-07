@@ -99,6 +99,10 @@ Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszeveté
 
 *Proveniencia: scope=H7451 × adat/elofordulasok.tsv (HAMART-001) | forras=TAHOT_kivonat.tsv (eszkozok/lekerdez.py scan H7451, n=621) | ts=2026-12-07T12:01Z · scope=G0173+G5146 | forras=TAGNT_kivonat.tsv (lekerdez.py kollokacio, n=2; scan G5146, n=2) | ts=2026-12-07T12:01Z · a blokk 9 verse: scope=naplok/F123_teljesseg_HAMART-001_blokkok.tsv (blokk=tövis\|G0173) | forras=grep | n=9 | ts=2026-12-07 · a lap: scope=TEREMT-001, HAMART-001, ISTENTISZT-001 _TUDOMANYOS | forras=eszkozok/lapgen_gyors_proba.py → ~/.pardes/proza_s1_uj2, ~/.pardes/proza_s1_uj2_talalat.tsv (173 sor) | ts=2026-12-07 · a 23 hely: forras=~/.pardes/proza_s1_meres.py ~/.pardes/proza_s1_uj2 | ts=2026-12-07*
 
+**A push előtti bukások (DT-F273d–g) és a main (F274) után.** A DT-F273f szerint a 4 javított tétel kikerült az `eszkozok/lapgen/alakosztaly.py` ismert-listájából (a `teszt_kapuk.CsupaszStrong` 4/4 zöld). Két lapgen-bukás marad, a HAMART-001 tesztbe rögzített számain (`teszt_dontes` gk21: egyen_okok 26 → 27, az M12 miatt; `teszt_kapcsolatok`: megjegyzések 1 → 2, az M3 toldása miatt): a kérdés az integrátornál (F241-K15, `naplok/F273_atado.md`). A main befésülése (7028b411, benne az F274: fe8f6e03) után újragenerálva (`~/.pardes/proza_s1_uj3`, 121,0 mp, mindhárom lap kilépés 0): **23 javítva, 0 maradt**, kapuk **29/103/41**, a találatok tartalmilag azonosak az előző mérésével; a lapon az előző méréshez képest csak az F274 B38-sorai (HAMART 4.8: ácav, chámasz; ISTENTISZT: kárá) és egy kolofon-dátumsor változott.
+
+*Proveniencia: scope=TEREMT-001, HAMART-001, ISTENTISZT-001 _TUDOMANYOS | forras=eszkozok/lapgen_gyors_proba.py (fej 7028b411) → ~/.pardes/proza_s1_uj3, ~/.pardes/proza_s1_uj3_talalat.tsv; ~/.pardes/proza_s1_meres.py | ts=2026-12-07 · a lapgen-tesztek: scope=teszt_dontes gk21, teszt_kapcsolatok Szamok, teszt_kapuk CsupaszStrong | forras=eszkozok/lapgen/tesztek/futtat.py (~/.pardes/proza_s1_3teszt.log, ~/.pardes/proza_s1_kaputeszt.log) | ts=2026-12-07*
+
 ## Code-review
 
 A `/code-review high` a 03c280b3-on 6 leletet adott; egy-egy sorral:
