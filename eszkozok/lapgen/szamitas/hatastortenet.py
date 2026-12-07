@@ -620,10 +620,12 @@ def _usz(f, motivum, osz_tabla):
                 if szavak_be.gorog_alak_tovek(x.ertek) & cs_tovek and x.ertek not in latott:
                     latott.add(x.ertek)
                     elo_lemmak.append(idezet(szocikkek_sz.tablaban(x)))
-        osz = [osz_vulg.get((r.strong, r.igehely)) for r in elo]
-        osz = [r for r in osz if r is not None and r.van_alak]
-        osz_n = sum(1 for r in osz if fo is not None and fo in r.latin_csalad)
-        if fo is not None and n == len(vv) and osz and osz_n == len(osz):
+        # versenként (halmazként) számol: két láncszavas versnél a Vulgata-sorok száma meghaladhatná a versekét
+        osz = [(r.igehely, osz_vulg.get((r.strong, r.igehely))) for r in elo]
+        osz = [(v, r) for v, r in osz if r is not None and r.van_alak]
+        osz_versek = frozenset(v for v, _r in osz)
+        osz_n = len(frozenset(v for v, r in osz if fo is not None and fo in r.latin_csalad))
+        if fo is not None and n == len(vv) and osz and osz_n == len(osz_versek):
             mit = UszMit.EGYEZO
             egyezo += 1
         elif fo is not None and osz:
@@ -634,7 +636,7 @@ def _usz(f, motivum, osz_tabla):
             mit = UszMit.NINCS
         sorok.append(UszSor(szavak=tuple(szavak), versek=versek, vulgata=vulg, n=n, nn=len(vv),
                             valtozatok=tuple(valt), elo_versek=elo_versek, elo_lemmak=tuple(elo_lemmak), mit=mit,
-                            csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz), osz_n=osz_n,
+                            csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz_versek), osz_n=osz_n,
                             csaladon_belul=belul, gorog_db=len(elo_versek)))
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
     szo_nelkul = tuple(s.igehely for s in f.sorok if s.hordozo is not None and konyvek.ujszovetsegi(s.igehely.konyv))

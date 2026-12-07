@@ -118,6 +118,20 @@ class C2_UszModell(unittest.TestCase):
             for s in modell(az).usz.sorok:
                 self.assertGreaterEqual(s.hianyzo_latin, 0, az)
 
+    def test_ket_soros_egyverses_vulgata_nem_ad_negativ_hianyt(self):
+        """Két láncszavas versnél az `osz_db` versenként számol (halmaz), így a hiány nem lehet negatív; a három lap
+        értékei változatlanok. Szintetikus: a modell sora két Vulgata-sor ugyanarra a versre -> a számolás 1 vers."""
+        import inspect
+        forras = inspect.getsource(HS)
+        self.assertIn('osz_versek = frozenset(', forras)
+        self.assertIn('osz_db=len(osz_versek)', forras)
+        s = modell('ISTENTISZT-001').usz.sorok[0]
+        szintetikus = dataclasses.replace(s, gorog_db=1, osz_db=len(frozenset([s.versek[0], s.versek[0]])))
+        self.assertEqual(szintetikus.hianyzo_latin, 0)
+        self.assertEqual(self._sorok('ISTENTISZT-001'), [(15, 13, 12, 2)])
+        self.assertEqual(self._sorok('HAMART-001'), [(5, 5, 2, 0), (4, 4, 4, 0)])
+        self.assertEqual(self._sorok('TEREMT-001'), [(3, 3, 3, 0)])
+
 
 class C3_TanuBevezeto(unittest.TestCase):
     """HF44/45: a hagyományok a táblában szereplők, a konfig sorrendjében."""

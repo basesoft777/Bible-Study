@@ -264,7 +264,7 @@ def kapu(m):
             raise KapuHiba('Minősítés: a %s → %s pár nem áll a 6. szakasz utalásai között' % (p.forras.kod, p.cel.kod))
     if mi.erintett > mi.n or (mi.parok and mi.erintett < 2):
         raise KapuHiba('Minősítés: az érintett helyek száma (%d) nem lehetséges' % mi.erintett)
-    if mi.parok and not 1 <= mi.helyparok <= len(mi.parok):
+    if mi.parok and mi.helyparok < 1:   # felső korlát nincs: egy tartomány-célú utalás több motívumhelyet fedhet
         raise KapuHiba('Minősítés: a helypárok száma (%d) nem lehetséges (%d utalás)' % (mi.helyparok, len(mi.parok)))
     if sum(db for _d, db in mi.dontesek) != len(mi.jeloltek):
         raise KapuHiba('Minősítés: a döntések összege nem a vizsgált helyek száma (%d)' % len(mi.jeloltek))
