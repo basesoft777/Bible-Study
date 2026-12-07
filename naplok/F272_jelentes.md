@@ -44,3 +44,7 @@ ELTÉRÉS: 4 tétel (az ellenőr modellje: claude-fable-5-2)
 4. Tesztek: hiányzott (i) a nem üres utódcél-halmaz melletti, nem célzott új `DT-F…` sor esete, és (ii) a `sorban()`/`kapu()` alap-átadása. Javítva: (i) és a meglévő `DT-F…` sor ⛔-re váltása és törlése új teszt (`dontesfajl_teszt`); (ii) a `sorban()` tesztje rögzíti, hogy a `dokumentum_diff` nem üres `alap`-ot kap. A `kapu()` alap-átadására nincs olcsó teszt (a függvény a teljes kapu: git, fetch, ~40 lépés), ezt a futtatott teljes kapu fedi.
 
 Újramérés az új kóddal (`1ca64f06^..1ca64f06`): `lap_erintes` `(False, [])`, `dokumentum_diff` `(True, '2 dokumentumfájl')`. A `python eszkozok/teszt_push_elott.py`: 23 F272-sor RENDBEN, bukás 0.
+
+## Integrátori döntés a második körről
+
+A teljes szint két ellenőrzési kört enged; a második nem fut (az integrátor, 2026-12-07, technikai döntés). Ok: az 1. kör és a code-review minden lelete a biztonságos irányba szűkített, tesztekkel (`teszt_push_elott.py`: 26 F272-sor zöld), a teljes `push_elott.py` 0 HIBA a `463fa47e` fejen, lapgen-tesztsor nélkül; a maradék kockázat (a lapgen jövőbeli más olvasása) a `merce_vakfolt` mezőben áll.

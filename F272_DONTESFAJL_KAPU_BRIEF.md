@@ -7,7 +7,8 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
+lezarva_osszegzes: a push_elott.py a döntésfájlt (B51) tartalom szerint nézi; az új, érvényes helyőrző-döntés nem kér lapgent (a #1074 diffjén mérve); code-review (4 nit) és egy független ellenőrzés (4 tétel) javítva; második ellenőrzés az integrátor döntésével nem fut
 alap: 0c7cd0bb
 merce_vakfolt: a kapu csak a lapgen B51-olvasójának (b51_dontesek) sorfelismerését követi; ha a lapgen a jövőben más módon olvasná a döntésfájlt, a regex-egyezést őrző teszt ezt nem látja
 szerkeszto_szava: „Igen, készüljön” (2026-12-07, chat az integrátoron át; a kérdés: „Elkészítsük a döntésfájlt tartalom szerint néző kaput?”)
