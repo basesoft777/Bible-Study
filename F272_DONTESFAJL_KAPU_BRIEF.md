@@ -14,14 +14,14 @@ szerkeszto_szava: „Igen, készüljön” (2026-12-07, chat az integrátoron á
 ad: a csak dokumentumot és új döntést (helyőrzővel) hozó PR push előtti kapuja nem futtatja a 18 perces lapgen-tesztsort, és nem kell a VPS-re vinni
 kovetkezo: tesztek, push_elott, PR, független ellenőr
 olvas: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, eszkozok/lapgen/bemenet/alap.py, eszkozok/lapgen/regresszio.py, adat/lapgen_bemenetek.tsv]
-ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, naplok/F272_jelentes.md, IRANY.md, F259_B51_DOKU_PUSH_BRIEF.md, dontesek/uj/f272-dontesfajl-kapu.md]
+ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, naplok/F272_jelentes.md, F259_B51_DOKU_PUSH_BRIEF.md, dontesek/uj/f272-dontesfajl-kapu.md]
 fugg: []
 nem_fugg: [241, 270]
 ---
 
 # F272_DONTESFAJL_KAPU_BRIEF.md — A döntésfájl tartalma szerint döntő lapgen-kapu
 
-*FELADATOK #272 · Modell: sonnet · v1 · 2026.12.07 · könnyített szint (1 kör)*
+*FELADATOK #272 · Modell: sonnet · v1 · 2026.12.07 · teljes szint (2 kör; a `push_elott.py` nincs a könnyített listán)*
 
 ## 1. Cél
 Mért (2026-12-07, az integrátor): 2026-11-30 óta a main 185 merge-éből 51 érint `dontesek/uj/`-t, ebből 18 csak dokumentumot; ezek mindegyikén a `push_elott.py` a döntésfájlt a lap bemenetének vette (B51), és a 18 perces lapgen-tesztsort kérte (a `--reszleges` sem kerülte el; eset: #1074). A lap a B51-ből csak a `b51_dontesek()` (`eszkozok/lapgen/bemenet/alap.py`) által felismert `| DT… |` sorok érvényességét, utódját és dátumát olvassa, és ebből is csak a hivatkozott, végleges számú döntésekét (konfig `DONTES_*`, a B46 farkának `DT\d+` számai, az utódláncon át); ugyanezt a hash-őr már kimondja (`regresszio.py`, N240). Az ágon felvett új döntés helyőrzővel (`DT-F<nn><betű>`) áll, a lapra nem kerülhet.
