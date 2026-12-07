@@ -1887,7 +1887,7 @@ def _szk_glossza(cx, n, tn, jel, al, cimke):
     ut = '%s/%s/%s' % (tn or '-', jel or '-', al or '-')
     kezi = cx['cimkek'].get(ut, '') if cimke == vj.fo else ''
     sajat = jel if not al else '%s.%s' % (jel, al)
-    gl = szotari_glossza.olvasoi_glossza(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
+    gl = szotari_glossza.bdb_olvasoi_glossza(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
     if gl == 'szemben':         # „szemben עֶרֶב …” (H1242 1.e): a cím az olvasói alak „ellentétben: X” része, a héber szóval
         m = re.match(r'\s*(%s)' % re.escape(F('szk.ellentetben', szo='')) + r'\s*\S+', szokartya_szoveg.olvasoi(n['szoveg'] or '', elotte=cx.get('sorrend')))
         gl = m.group(0).strip() if m else gl

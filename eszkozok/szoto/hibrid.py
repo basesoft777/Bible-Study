@@ -177,6 +177,9 @@ _k('jön', 'jöve', 'jövének', 'jövék', 'jőve', 'jőjön', 'jövel', 'jöjj
 _k('eszik', 'evé', 'evék', 'evének', 'egyél', 'egyetek', 'egyék', 'evett', 'evén', 'egyétek', 'egyed', 'egyem', ige=True)
 _k('iszik', 'ivá', 'ivék', 'ivának', 'igyál', 'igyatok', 'igyék', 'ivott', 'ivén', ige=True)
 _k('hisz', 'hivé', 'hivének', 'higyj', 'higyjetek', 'hitt', 'hittek', 'hivén', ige=True)
+# F270 (F241-K9 1., az integrátor mérése): a „hív” négy ritka alakja a lexikon-/szabályágon rossz tőre ment (hívni→hívni, hívák→hívák,
+# hívám→hívá, híván→hí; 1Móz 4:26, 1Kir 18:26, Zsolt 116:4, ApCsel 22:16); igekötős alakot nem érint (ige=False)
+_k('hív', 'hívni', 'hívák', 'hívám', 'híván', 'hívj', 'hívnám', 'hívlak')
 _k('visz', 'vivé', 'vivék', 'vivének', 'vigye', 'vidd', 'vitt', 'vitte', 'vivén', ige=True)
 _k('ő', 'néki', 'nékik', 'vele', 'velök', 'velük', 'őnéki', 'őnékik', 'őtet', 'őket', 'őt', 'ővele', 'ő', 'hozzá', 'reá')
 _k('én', 'nékem', 'engem', 'engemet', 'velem', 'énnékem')
@@ -207,7 +210,7 @@ JEGY['megevék'] = ''
 _j('mult.E2', 'valál')
 _j('mult.T1', 'valánk')
 _j('mult.T2', 'valátok')
-_j('hatarozoi_igenev', 'levén', 'lévén', 'vevén', 'tevén', 'menvén', 'jövén', 'evén', 'ivén', 'hivén', 'vivén')
+_j('hatarozoi_igenev', 'levén', 'lévén', 'vevén', 'tevén', 'menvén', 'jövén', 'evén', 'ivén', 'hivén', 'vivén', 'híván')
 
 # 2b. Ragos személyes névmások (3. döntés: a tő a személyes névmás): rag-tő × személyrag, a régies -ök alakkal
 _SZEM = [('én', 'em', 'am'), ('te', 'ed', 'ad'), ('ő', 'e', 'a'), ('mi', 'ünk', 'unk'), ('ti', 'etek', 'atok'),

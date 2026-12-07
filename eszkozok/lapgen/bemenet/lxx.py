@@ -186,6 +186,14 @@ def koznev_tulajdonnevre(lemma, szotari_alak):
     return l.islower() and sz.isupper()
 
 
+def tulajdonnevi_lemma(b, strong, nyers_lemma, szotari):
+    """A társ Septuaginta-lemmája (B35, nyers szöveg) forrásszövegként és a tulajdonnévi homográf döntése (GK-08a): a
+    `forrasszoveg` hívása a bemeneti rétegben marad. Kimenet: (forrásszöveg, igaz-e, hogy a kisbetűs köznév lemma
+    nagybetűs szótári alakú Strong-számra esett); `szotari`: a Strong szótári alakja vagy None."""
+    forras = b.forrasszoveg('B35', 'lemma', nyers_lemma, strong)
+    return forras, szotari is not None and koznev_tulajdonnevre(forras, szotari.alak)
+
+
 def azonos_alak(alak, lemma):
     """A versbeli alak a szótári alak-e (NFC, a szélső szóközök nélkül)."""
     return unicodedata.normalize('NFC', alak.ertek).strip() == unicodedata.normalize('NFC', lemma.ertek).strip()

@@ -103,6 +103,36 @@ class _Szamolo:
             return False
         return bool(ta & tb) or self.szarmazas.get(a.kod) == b.kod or self.szarmazas.get(b.kod) == a.kod
 
+    def csaladi_megfelelok(self, strong, tarsak, jeloltek):
+        """A `strong` szó szócsaládi kapcsolatai a `jeloltek` (a másik nyelv szavai, ill. egy vers görög szavai)
+        közt: {a szó megfelelője: [a megfelelő szócsaládjába tartozó jelöltek]}, a megfelelők szótári rendjében, a
+        tagok nélküli megfelelő nélkül. A csak szócsaládon át illeszkedő jelölt nem a szóé, ha a `tarsak` (a
+        motívum, ill. a vers többi, ugyanazon nyelvű szava) valamelyikének közvetlen megfelelője (F270, HF32/HF38: a
+        sém megfelelője a καλέω, ennek szócsaládja az ἐπικαλέω, amely a kárá közvetlen megfelelője). Egy szabály, egy
+        hely: a 4.6 versítélete (`lxx.vers_itelet`) és párja (`lxx._Szamito._van_par`) és a 4.7 családmondata
+        (`szamit`) is ezt hívja."""
+        mas = {e for t in tarsak if t != strong for e in self.megfelelo_strongok(t)}
+        ki = {}
+        for e in self.megfelelo_strongok(strong):
+            tagok = [g for g in jeloltek if self.csalad(e, g) and g not in mas]
+            if tagok:
+                ki[e] = tagok
+        return ki
+
+    def heber_csaladok(self, heberek, gorogok):
+        """A héber szavak szócsaládi kapcsolatai: {héber szó: (a görög megfelelő, a megfelelő családjába tartozó
+        görög motívumszavak)} azokra a héber szavakra, amelyeknek nincs közvetlen megfelelője a motívum görög
+        szavai (`gorogok`) közt (a `csaladi_megfelelok` kizárásával: HF38). A 4.7 héber részének családmondatai és a
+        görög rész családmondatai (HF39) ugyanebből a számításból jönnek."""
+        ki = {}
+        for h in heberek:
+            if any(e in gorogok for e in self.megfelelo_strongok(h)):
+                continue
+            csaladi = self.csaladi_megfelelok(h, heberek, gorogok)
+            if csaladi:
+                ki[h] = next(iter(csaladi.items()))
+        return ki
+
     def helyek(self, strongok, ujszovetsegi):
         """A szavak helyei a megnevezett szövetségben, kánoni rendben, ismétlés nélkül."""
         ki = []
@@ -143,10 +173,16 @@ def szamolo(f, szavak):
 
 
 def szamit(f, nyelv_heber, sajat, szavak):
-    """A pont modellje egy nyelv szavaira (`sajat`); `szavak`: a motívum minden szava."""
+    """A pont modellje egy nyelv szavaira (`sajat`); `szavak`: a motívum minden szava. A családmondatok a héber
+    szavak szócsaládi kapcsolatai (`heber_csaladok`): a héber részen a szó, ill. a megfelelő családjának
+    újszövetségi helyei, a görög részen (HF39) a családba tartozó görög motívumszavak és a héber szó ószövetségi
+    helyei."""
     sz = _Szamolo(f, szavak)
     masik = [st for st in sz.rendben if st.heber != nyelv_heber]
+    heberek, gorogok = (list(sajat), masik) if nyelv_heber else ([st for st in sz.rendben if st.heber], list(sajat))
+    csalad_adat = sz.heber_csaladok(heberek, gorogok)
     csaladok, csoportok, van = [], {}, 0
+    gorog_tagok = {g for _megfelelo, tagok in csalad_adat.values() for g in tagok}
     for strong in sajat:
         megfelelok = sz.megfelelo_strongok(strong)
         pontos = tuple(st for st in megfelelok if st in masik)
@@ -154,15 +190,14 @@ def szamit(f, nyelv_heber, sajat, szavak):
             csoportok.setdefault(pontos, []).append(strong)
             van += 1
             continue
-        if nyelv_heber:
-            csaladi = [e for e in megfelelok if any(sz.csalad(e, g) for g in masik)]
-            if csaladi:
-                tagok = [g for g in masik if sz.csalad(csaladi[0], g)]
-                csaladok.append(HidCsalad(
-                    szo=f.szo(strong), megfelelo=sz.jelenteses(csaladi[0]),
-                    tagok=tuple(sz.jelenteses(g) for g in tagok),
-                    helyek=tuple(sz.helyek(tagok, True)[:konfig.HID_HELYEK])))
-                van += 1
+        if nyelv_heber and strong in csalad_adat:
+            van += 1
+        elif not nyelv_heber and strong in gorog_tagok:
+            van += 1
+    for h, (megfelelo, tagok) in csalad_adat.items():
+        csaladok.append(HidCsalad(
+            szo=f.szo(h), megfelelo=sz.jelenteses(megfelelo), tagok=tuple(sz.jelenteses(g) for g in tagok),
+            helyek=tuple((sz.helyek(tagok, True) if nyelv_heber else sz.helyek([h], False))[:konfig.HID_HELYEK])))
     pontosak = []
     for pontos, tagok in csoportok.items():
         helyek = sz.helyek(pontos, nyelv_heber)

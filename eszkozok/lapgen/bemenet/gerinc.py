@@ -46,24 +46,13 @@ _ROMAI_LEMMA_RX = re.compile(r'\s*(?:(IV|V|VI{0,3}|I{1,3})\.\s+)?\[?([^\s\[\]]*[
 _BDB_ARAMI_ELSO = 9264
 
 
-_PELDA_MELLEKMONDAT_RX = re.compile(
-    r',\s*(?:amely|amelyet|amelyben|amelynek|amelyek|aki|akit|akinek|akik|ami|amit|aminek|ahol|amikor)\b[^,]*$')
-_ROL_SZO_RX = re.compile(r'^\S+r[óő]l$')
-
-
 def pelda_mellekmondat_nelkul(glossza, cimke=''):
-    """A címke nélküli BDB-szakasz glosszája a záró vonatkozó mellékmondat nélkül: a mellékmondat a szakasz első
-    példájának leírása, nem a jelentésé (F269, HF01). Jóváhagyott címkénél (`cimke`) és csonkolt (`…`) glosszánál
-    változatlan; ha a maradék nem tartalmaz legalább 2 betűs szót, vagy egyetlen `-ról`/`-ről` végű szó, None."""
+    """A címke nélküli BDB-glossza a záró vonatkozó mellékmondat nélkül (F269, HF01): vékony burkoló a közös
+    `szotari_glossza.mellekmondat_le` körül. Jóváhagyott címkénél (`cimke`) és csonkolt (`…`) glosszánál változatlan.
+    A szakasz kártyáján és a 2. táblában a forrást is ismerő `szotari_glossza.bdb_olvasoi_glossza` dönt (F270.B-3)."""
     if cimke or not glossza or glossza.endswith('…'):
         return glossza
-    m = _PELDA_MELLEKMONDAT_RX.search(glossza)
-    if not m:
-        return glossza
-    maradek = glossza[:m.start()].strip(' ,;—–-')
-    if not re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', maradek) or _ROL_SZO_RX.match(maradek):
-        return None
-    return maradek
+    return szotari_glossza.mellekmondat_le(glossza)
 
 
 class GerincHiba(BemenetHiba):
@@ -542,7 +531,7 @@ class Gerinc:
             for k, j, hu, _angol, _kat in sz['szakaszok']:
                 if self.kulcs_jel(SZOTAR_BDB, strong, k) == jel:
                     cimke = (self._cimke.get((SZOTAR_BDB, strong) + k) or {}).get('cimke_hu') or ''
-                    glossza = pelda_mellekmondat_nelkul(szotari_glossza.olvasoi_glossza(j, cimke, hu), cimke)
+                    glossza = szotari_glossza.bdb_olvasoi_glossza(j, cimke, hu)
                     return self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None
         return None
 
@@ -679,6 +668,25 @@ class Gerinc:
         fej = next((s for s in szakaszok if s[0][1] == _UT_FEJ), None)
         return [{'bdb_id': '', 'fej': fej, 'szakaszok': [s for s in szakaszok if s[0][1] != _UT_FEJ],
                  'elavult': frozenset(elavult)}], {}
+
+    def thayer_tagolatlan(self, strong_kod, forditasok, fa=None):
+        """A tagolatlan Thayer-szócikk közös döntése a kártyának és a 2. táblának (F270.B-4, HF-F270b): (a szócikknek
+        nincs számozott szakasza, de van magyar feje vagy jóváhagyott fej-címkéje; a fej-címke (B16 `('', 'fej')`,
+        kézi szöveg) vagy None; a fej glosszájának nyers szövege (`thayer_fej_glossza`) vagy None, ha címke áll vagy
+        a fej csak alakot közöl). A glossza a címke, híján a fej meghatározása. `fa`: a `thayer_fa` eredménye."""
+        szocikk = (fa or self.thayer_fa(strong_kod, forditasok))[0][0]
+        if szocikk['szakaszok']:
+            return False, None, None
+        fej = szocikk['fej']
+        fej_hu = fej[2] if fej and fej[2] else ''
+        cimke = self.cimke(SZOTAR_THAYER, strong_kod, ('', _UT_FEJ))
+        glossza = None if cimke is not None else (szotari_glossza.thayer_fej_glossza(fej_hu) if fej_hu else None)
+        return bool(fej_hu or cimke is not None), cimke, glossza
+
+    def thayer_fej_forrasszoveg(self, strong_kod, glossza):
+        """A tagolatlan Thayer-szócikk fej-glosszája szó szerinti idézetként (a fordítástábla, B14); a generátor
+        csonkoló „…” jele nélkül."""
+        return self._b.forrasszoveg('B14', 'forditas_hu', glossza.rstrip('…').rstrip(), strong_kod)
 
     def nyersjel_talalatok(self):
         """A munkamenetben betöltött szótári szócikkek nyersjel-találatai (`szotar_javitas.nyersjel_hibak` sorai),

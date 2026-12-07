@@ -1,0 +1,45 @@
+name: sablon-osztalykapu
+
+# F275 (F241 D8 2., DT1083): a sablontabla-osztalykapu -- az `adat/lapgen_sablonok.tsv` minden sorat probaertekekkel
+# tolti ki a lapgen motorjan, lapgeneralas nelkul, es het szabalyt futtat (szamegyeztetes, nevelo, kodszivargas,
+# hivatkozas). Uj talalat, elavult ismert sor (`adat/sablon_osztalykapu_ismert.tsv`, SEMA 2.86) vagy a lista
+# jovahagyas nelkuli bovulese az alaphoz kepest: bukas.
+# Kulon workflow, mert az `ellenorzes` workflow lepeseit a `push_elott.py --ci-egyezes` a `push_elott.py`-jal egyezteti,
+# es annak modositasa az F276 hatokore. A kapu 2 s alatt fut, a teszt kb. 10 s alatt.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sablon-osztalykapu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python telepitese
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: A sablontabla osztalykapuja
+        run: python eszkozok/sablon_osztalykapu.py --kapu
+
+      # Az ismert-lista csak fogyhat: a cel ag (PR) vagy az elozo main-allapot (push) listajahoz kepest uj, jovahagyas
+      # nelkuli sor HIBA (a gazda 4. pontja, #1081; SEMA 2.86). Ha az alap letoltese elmarad, a kapu HIBA-val all meg.
+      - name: Az ismert-lista csak fogyhat (az alaphoz kepest)
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000')
+        env:
+          ALAP: ${{ github.event_name == 'pull_request' && github.base_ref || github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$ALAP"
+          python eszkozok/sablon_osztalykapu.py --kapu --alap FETCH_HEAD
+
+      - name: A kapu tesztjei
+        run: python eszkozok/teszt_sablon_osztalykapu.py

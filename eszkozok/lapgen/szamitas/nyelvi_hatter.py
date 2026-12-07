@@ -168,8 +168,10 @@ def _nyelv_sorok(sorok):
         for r in lista:
             alakok.extend(RokonAlak(idezet(a.alak), idezet(a.kiejtes) if a.kiejtes is not None else None)
                           for a in r.alakok)
-            if not r.alakok:
-                megj.add(Megjegyzes.ROMLOTT if r.romlott else Megjegyzes.IRAS_NELKUL)
+            if not r.alakok and r.romlott:
+                megj.add(Megjegyzes.ROMLOTT)
+            elif not r.alakok and not r.b24_irott:   # a B24-ben írott alak áll: a sor nem „írás nélküli” (HF41)
+                megj.add(Megjegyzes.IRAS_NELKUL)
             if r.bizonytalan:
                 megj.add(Megjegyzes.BIZONYTALAN)
             if r.jelentes is not None and r.jelentes.ertek not in latott:

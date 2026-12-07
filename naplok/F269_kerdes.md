@@ -26,3 +26,26 @@
 - Az ok: `adat/jeloltek.tsv` 2 sora (HAMART-001 `Sir 3:47`, `Sir 2:8`; ugyanitt 1 sor `JSir` alakkal), és az F123 csoportlisták (B06): `naplok/F123_teljesseg_HAMART-001_blokkok.tsv` 13, `…ANTROP-001…` 12, `…ISTENTISZT-001…` 8, `…ALVIL-001…` 3 sor „Sir”. A tartalom a Siralmaké (H7612 csak JSir 3:47-ben áll; a JSir 2:8 a gyászoló föld helye, `LXX_kivonat_Siralmak` forrással).
 - A generátor nem javíthatja: a „Sir” a normalizáló táblában nem forrás-alak, és nem is lehet az, mert a Thayer-adatban (`adat/thayer_vers_jelentes.tsv`, 18 sor) a „Sir” Sirák könyve lehet. Kódbeli álnév tilos (GK-17).
 - **Javaslat:** külön, kis adat-PR: a `jeloltek.tsv` 2 sorában és a négy F123-listában a „Sir” „JSir”-re cserélve (gépies csere, a sorok száma előtte és utána mérve), utána a gyors próba. A határ a tiéd, mert a `naplok/` F123-listái egy lezárt feladat kimenetei.
+
+## F241-K6 — a „Sir” → „JSir” adatcsere helyett a generátor fordítson (a K3 előfeltevése téves) · `var`
+
+**Kérdés:** a K3 szerinti adatcserét nem hajtom végre, mert ütközik a repó két szabályával. Elfogadod helyette, hogy a lapgen bemeneti rétege fordítsa a táblák „Sir” alakját a lap „JSir” alakjára, a könyvtáblán át (kódbeli álnév nélkül), és ez a Z20 következő generátoros körébe kerüljön?
+
+Amit a csere előtt mértem (`claude/f269-sir-jsir`, a main b110c3a4 után; proveniencia: `scope=adat/, konkordancia/, naplok/F123_*, eszkozok/ | forras=grep, split('\t') | ts=2026-12-06`):
+
+1. **A „Sir” a repó adat-alakja, nem elírás.**
+   - A Károli-szöveg (`konkordancia/Karoli_1908.tsv`, 154 sor), a TAHOT-kivonat (2 238), a TSK (4 474) és az LXX-párok (411) mind „Sir”-t írnak a Siralmakra; „JSir” egyikben sincs.
+   - A normalizáló tábla „JSir”-je a megjelenítés alakja.
+   - A fordítást ma az eszközök végzik: `nyilt_mag_export.KONYV_ALIAS = {'Sir': 'JSir'}` (SEMA: „blokk-listák alakja a csomagban `JSir`”), `fj2/bsb_import.TAHOT_NEV` („a TAHOT-/Karoli-fajlok 'Sir'-t hasznalnak”), `proza_allitas.ADAT_KONYV`, `lekerdez.SCOPE_ADAT_KONYV`, `thayer_jelolt/vers_jelentes.KAROLI_KONYV`, `bdb_adatblokk.PAROK_KONYV_ALIAS`.
+   - A lapgen-ből ez hiányzik (`bemenet/konyvek.kanoni_kulcs` a „Sir”-t könyvtáblán kívüli könyvnek veszi). Ugyanezt a `szamitas/lxx.py` hibaüzenete is kimondja.
+2. **Az F123-listák generált fájlok.**
+   - A `naplok/F123_teljesseg_<ID>_blokkok.tsv` (B06) és a `naplok/F123_teljesseg_<ID>.tsv` (B05) első sora `# GENERÁLT: …`, ezeket kézzel szerkeszteni tilos (`CLAUDE.md` „Rétegek”).
+   - A forrásuk a TAHOT, amely „Sir”-t ír, így újragenerálva a „Sir” visszajönne.
+   - A K3 csak a B06-ot nevezte meg. A B05 is tartalmaz „Sir”-t (HAMART 21, ANTROP 16, ISTENTISZT 8, ALVIL 3 sor), és a két lista vegyes állapota a generátor csoport-ellenőrzését is megbonthatja.
+3. **A csere új, néma hibát okozna.** A lapgen Károli-olvasója (`bemenet/elofordulas.b07_karoli`) a nyers „Sir 3:47” kulcson keres. A „JSir”-re cserélt vershez nem találna szöveget, és a példa csendben kimaradna. Ez a hiba már ma is megvan a „JSir” alakú adatsornál (`jeloltek.tsv`, TEREMT-002 `JSir 2:8`).
+4. **A korábbi állításom téves volt:** a Thayer-adat „Sir”-je (`adat/thayer_vers_jelentes.tsv`, 18 sor, mind 5. fejezeten belül, `JSir` könyvoszloppal) Károli-kulcs, vagyis a Siralmak, nem Sirák. A „Sir” forrás-alakként mégsem vehető fel egyszerűen a normalizáló tábla `Forrás-alakok` oszlopába: a `thayer_api_koteg.py` ezzel az oszloppal keres a Thayer eredeti angol szövegében, ahol a „Sir.” Sirák könyve.
+
+**Javaslat:**
+- **(a)** A K3 adatcseréje elmarad.
+- **(b)** A Z20 egy generátoros körében a lapgen bemeneti rétege a könyvtáblán át fordít, kétirányúan: az adat-alakot („Sir”) a lapon „JSir”-ként írja ki és kánoni rendben rendezi, a „JSir” alakú adatsor Károli-, TAHOT- és LXX-kulcsa pedig „Sir”. A forrás egy új, egy helyen álló táblaoszlop vagy -sor a normalizáló táblában (pl. „Adat-alak”), nem a `Forrás-alakok`. A mérce: az `IGEHELY_KONYV` 0 a három lapon, és a Siralmak-verseknél nincs elmaradó Károli-szöveg.
+- **(c)** A K5 (a 4 elavult elfogadási sor törlése) ettől független: megcsinálom külön kis PR-ban, a visszaesés-kapuval előtte és utána, ha kéred; addig nem nyúlok hozzá.

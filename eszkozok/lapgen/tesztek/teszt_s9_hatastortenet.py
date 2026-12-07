@@ -189,10 +189,12 @@ class Szopar(unittest.TestCase):
         self.assertTrue(tabla.endswith('| Septuaginta: egy versben nincs megfelelő szó. |'))   # s9.lxx.elteres
         self.assertFalse([s for s in sorok if 'Genezis' in s])
 
-    def test_az_lxx_kapu_a_szopar_feltetelt_hasznalja(self):
+    def test_az_lxx_kapu_a_szo_sajat_versszamat_hasznalja(self):
+        """F270: a GK-04 a szópár-feltétel helyett a szó saját versszámát méri (HF13/HF14/HF33)."""
         import inspect
         from lapgen.szamitas import lxx as lxx_sz
-        self.assertIn('elofordulas_be.szopar_motivum(', inspect.getsource(lxx_sz.hid))
+        self.assertIn('osszevetes_modell.szo_versek', inspect.getsource(lxx_sz.hid))
+        self.assertNotIn('szopar_motivum', inspect.getsource(lxx_sz.hid))
 
     def test_tobb_lemmas_tarsitas(self):
         """A régi `TobbLemma`: a több lemmás társítás (1Kir 18:24: βοάω · ἐπικαλέω) minden lemmája külön számít."""
