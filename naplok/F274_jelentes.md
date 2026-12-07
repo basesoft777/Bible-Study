@@ -53,3 +53,11 @@ A független ellenőr 1. eltérése: a PR-on az E28 a kiadott HAMART-001 lapot v
   - `lexikon/HAMART-001_KIZARASOK.md`: `generálva: 2026-11-30` → `2026-12-07`.
   - **Láthatatlan:** 18 sorban csak a `<!-- … -->` proveniencia-hash (27, 53, 110, 221, 659, 993, 2207, 2241, 2317, 2353, 2418, 2721, 2725, 2956, 2960, 2972, 3097, 3165).
 - **⛔ Megállás:** a K13 válasza szerint. Kérdés (F241-K14): a Kolofon két dátumsora és a KIZARASOK generálási dátuma ezzel a lapjavítással változhat-e, és a lap így commitolható-e?
+
+## A push előtti kapu a lapjavítás után: F218 mérce hash-őr HIBA (2026-12-07)
+
+- `push_elott.py --gyors` a 75391dab-n: egyetlen HIBA, `F218 mérce hash-őr (kiadas mód): a mérce bemenete megváltozott: B17 …, B18 …, B19 …, B56 …, B14 …, B04 adat/jeloltek.tsv; B48 adat/lap_javitasok.tsv; B01 …; B46 …; B16 …; B52 …; B55 …; B57 …; B21 …; B38 …; B39 …; B24 …; B22 …; B34 …; motivumlog/PaRDeS_motivumok.md; lexikon/HAMART-001_KIZARASOK.md; lexikon/HAMART-001_TUDOMANYOS.md; B65 …; B66 adat/lapgen_sablonok.tsv; B68 …; B76 …` (26 bemenet).
+- **Ok:** az `adat/lap_javitasok.tsv` a hash-őr „kiadási jele” (`eszkozok/lapgen/hash_or_kapu.py` `KIADAS_JELEK`), ezért a kapu kiadási módban fut, és a `naplok/F218_referencia.tsv` minden sorát a mai fájlokkal veti össze. A referencia a main-en régóta elavult (a 26 bemenet zöme nem ennek az ágnak a változása); munka módban ez csak figyelmeztetés, ezért eddig nem állt meg semmi.
+- **A javítás útja** (a modul docstringje szerint): a regresszió futtatása (`eszkozok/lapgen/regresszio.py`), és ha a lap bájtra egyezik, a hash-sorok frissítése külön commitban, okkal. Ez a K12 hatókörén túl van (a mérce egészét érinti).
+- **A push nem ment** (a szabály: „A push ne menjen, amíg nincs 0 HIBA”); az ág helyben áll (75391dab + ez a commit).
+- **Kérdés (F241-K14, kiegészítve):** (a) a Kolofon két dátumsora és a KIZARASOK generálási dátuma változhat-e a lapjavítással; (b) az F218-mérce referenciájának frissítése ebben a PR-ban menjen-e (regresszió + hash-sorok), vagy a lapjavítás kerüljön külön PR-ba a mérce frissítése után? · `var`
