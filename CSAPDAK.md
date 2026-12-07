@@ -77,6 +77,8 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 
 **Elavuló saját futás ki a gépsorból (`gepsor.py leszed`).** Mért (2026-12-05): a VPS-en a Z16 8. gazdájának generálása kb. 24 percet (15:55–16:19) várt a 7. gazda két futása mögött, amelyek eredményét a következő gazda úgyis újrafuttatta. Átadás előtt a session leveszi a saját elavuló jegyeit: `python eszkozok/gepsor.py leszed` (a hívó munkakönyvtárának várakozó jegyei), `--futo` a saját futó folyamatot is leállítja (csak ha a pid él és az indulási idő a jegyé; más munkakönyvtár és más gép jegyéhez soha nem nyúl: `CLAUDE.md` Munkamód 7.). Az átadó-írás menete: a leszedés az átadó utolsó lépése előtt, a kimenete az átadóba kerül (mi lett levéve).
 
+**Az előd leválik (integrátor-csere).** Mért (2026-12-07): az előd integrátor által indított sessionök (F273, F275) a csere után is az elődnek jelentettek, mert az app a kör végét az indítónak küldi, és a briefjükben az előd azonosítója állt; az F273 három kérdése így az előd továbbításával, késve jutott el. Szabály: a csere végén az előd minden élő gyerekének egy sorban megírja az utód azonosítóját és indulási idejét, `detach_session`-nel leválasztja őket (különben az archiválásával velük mennének), leveszi a saját rögzítését és archiválja magát; az utód első doku-PR-ja az azonosítóját és indulási idejét a szál irányító fájljának fejlécébe írja (`naplok/F241_IRANYITAS.md`), a VPS-session onnan címez. A szerkesztő, 2026-12-07: „Igen, vezessük be így”. Gépi kapu nincs: a session-kapcsolat az app állapota, nem a repóé.
+
 ## Két gép — a helyi gép és a VPS
 
 *Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Két gép”.*
