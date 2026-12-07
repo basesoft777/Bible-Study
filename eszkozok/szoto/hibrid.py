@@ -179,7 +179,7 @@ _k('iszik', 'ivá', 'ivék', 'ivának', 'igyál', 'igyatok', 'igyék', 'ivott', 
 _k('hisz', 'hivé', 'hivének', 'higyj', 'higyjetek', 'hitt', 'hittek', 'hivén', ige=True)
 # F270 (F241-K9 1., az integrátor mérése): a „hív” négy ritka alakja a lexikon-/szabályágon rossz tőre ment (hívni→hívni, hívák→hívák,
 # hívám→hívá, híván→hí; 1Móz 4:26, 1Kir 18:26, Zsolt 116:4, ApCsel 22:16); igekötős alakot nem érint (ige=False)
-_k('hív', 'hívni', 'hívák', 'hívám', 'híván')
+_k('hív', 'hívni', 'hívák', 'hívám', 'híván', 'hívj', 'hívnám', 'hívlak')
 _k('visz', 'vivé', 'vivék', 'vivének', 'vigye', 'vidd', 'vitt', 'vitte', 'vivén', ige=True)
 _k('ő', 'néki', 'nékik', 'vele', 'velök', 'velük', 'őnéki', 'őnékik', 'őtet', 'őket', 'őt', 'ővele', 'ő', 'hozzá', 'reá')
 _k('én', 'nékem', 'engem', 'engemet', 'velem', 'énnékem')
