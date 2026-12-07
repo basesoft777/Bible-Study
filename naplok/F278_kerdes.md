@@ -73,3 +73,10 @@ Ma (ISTENTISZT): „… a formula azon 12 ószövetségi versében, ahol a gör�
 - **csak ellenőrizetlen vers** (a cellában nincs ellenőrzött vers; a három lapon nincs): a cella `itt nincs ellenőrzött adat` (a meglévő `s9.lxx.hianyzo` mintájára: `hat vershez itt nincs ellenőrzött adat`), arány nélkül.
 - A „más szó” címke a meglévő („egy versben más szó”) mintája; a mai „8 versben” / „négy versben” címke az ellenőrizetlen verseket is beszámolta.
 - Mellékhatás: a sor „Mit mutat” mondata és a 9. szakasz összegző mondatai, ha a cella arányára épülnek (a gyors próbán mérve, a jóváhagyás után).
+
+## F241-K17 pontosítás a 6. ponthoz (HF48), a HF47 javítása után mérve · `var`
+
+A HF47 (F278.A-2) után az ISTENTISZT LXX-oszlopa 15 verset sorol; a Vulgata-mondat mai számai 13 (a latinul ellenőrzött versek a 15-ből) és 12 (*invoco*). A K18 (2) szabálya szerint a nevező az ellenőrzött versek száma, és a mondat kimondja az ellenőrizetlent. A K17 6. pontjának mintája („azon 15 … 12 versben”) ezzel nem egyezett; a pontosított minta:
+- k ≥ 2, ISTENTISZT: `A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin versből 12-ben (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség között csak részben egyezik.`
+- k = 1: `… a 14 ellenőrzött latin versből 13-ban (egy vershez itt nincs ellenőrzött latin adat): …`
+- k = 0: a mai mondat, változatlan (HAMART „azon 5 … 2 versben”, TEREMT „3”).
