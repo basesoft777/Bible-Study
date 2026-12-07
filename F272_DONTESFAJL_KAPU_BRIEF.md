@@ -16,7 +16,7 @@ kovetkezo: tesztek, push_elott, PR, független ellenőr
 olvas: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, eszkozok/lapgen/bemenet/alap.py, eszkozok/lapgen/regresszio.py, adat/lapgen_bemenetek.tsv]
 ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, naplok/F272_jelentes.md]
 fugg: []
-nem_fugg: [241, 252, 270]
+nem_fugg: [241, 270]
 ---
 
 # F272_DONTESFAJL_KAPU_BRIEF.md — A döntésfájl tartalma szerint döntő lapgen-kapu

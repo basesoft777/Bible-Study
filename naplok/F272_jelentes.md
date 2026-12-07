@@ -1,6 +1,6 @@
 # F272 — jelentés: a döntésfájl tartalma szerint döntő lapgen-kapu
 
-**A szerkesztő szava:** „Igen, készüljön” — a mért eredmény: a #1074 diffjén (`1ca64f06^..1ca64f06`: `A dontesek/uj/f241-d6-utem.md`, `M naplok/F241_IRANYITAS.md`) a `lap_erintes` `(False, [])`, a `dokumentum_diff` `(True, '2 dokumentumfájl')`; alap nélkül ugyanez `(False, 'a lap bemenetét érinti')` volt. A lapgen-tesztsor tehát a csak helyőrző-döntést hozó diffen nem indul.
+**A szerkesztő szava:** „Igen, készüljön” (a kérdés: „Elkészítsük a döntésfájlt tartalom szerint néző kaput?”) — a mért eredmény: a #1074 diffjén (`1ca64f06^..1ca64f06`: `A dontesek/uj/f241-d6-utem.md`, `M naplok/F241_IRANYITAS.md`) a `lap_erintes` `(False, [])`, a `dokumentum_diff` `(True, '2 dokumentumfájl')`; alap nélkül ugyanez `(False, 'a lap bemenetét érinti')` volt. A lapgen-tesztsor tehát a csak helyőrző-döntést hozó diffen nem indul.
 
 *Alap: `0c7cd0bb` · modell: claude-sonnet-5-5 · szint: könnyített, 1 kör · ág: `claude/f272-dontesfajl-kapu`*
 
