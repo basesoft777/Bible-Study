@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "7ad256560"
+   "commit": "bbb78f910"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -1075,8 +1075,8 @@
    "cim": "A hibafajtánkénti javítás második köre: a 4. szakasz számokat felmondó mondatai, részmérés-ponttal (241 Z20, 2. kör)",
    "fazis": "folyamat",
    "allapot": "stop",
-   "brief_allapot": "nem_indult",
-   "most": "Te: az integrátor az 1. szakasz Z21-mérése után a folytatásról dönt (a táblára cserélés a szerkesztő elé megy ajánlással), és a javított mondatokat a lapon nézi",
+   "brief_allapot": "dontesre_var",
+   "most": "Te: a PR lapnézése (a 4.14 új száma mindhárom lapon) és merge; utána a K12 adatlépés (külön)",
    "fugg": "#241*, #263*, #269 (kész)",
    "tervezett": false,
    "reszletes": "",
