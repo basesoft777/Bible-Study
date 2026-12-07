@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „a teljes gyorsitásos verzió kell” (a kérdésre: „Elfogadod most a generátoros enyhe kör ajánlását?”) — a mért eredmény: a három utolsó lapgen-PR (#1058 F269, #1076 F270, #1091 F274) mindegyike `.py`-t is érintett, így a `LAP_KOD`-bontás múltbeli nyeresége 0 perc PR-onként; sablon-szöveges PR-on a tesztsor 26,8–34,9 perc (1 609 és 2 092 mp), amit a bontás megspórol; a részleges mód mostantól dokumentum-commit után nem futtatja újra a tesztsort.
 
-Modell: claude-sonnet-5-5 (kért: sonnet; egyezik). Mérés: `naplok/F276_meres_2026-12-07.md`.
+Modell: claude-sonnet-5-5 (kért: sonnet; egyezik). Mérés: `naplok/F276_meres_2026-12-07.md` (az integrátor doku-PR-ja viszi a main-re, `claude/integrator-74b74525`; ebben a PR-ban nincs).
 
 ## 1. Egyeztetett eltérés
 A mérés a brief 2. pontja szerint megállást váltott ki (0 perc múltbeli nyereség); az integrátor (`local_149610fb`, technikai döntés a D8 szaván belül) továbbengedte, és a hatókört bővítette: (a) a sablon-only ágon az osztálykapu a `push_elott.py`-ban is fut, a `--ci-egyezes` a workflow-egyezés bővítésével (nem `EGYEZES_KIVETEL`-lel); (b) a csak dokumentumot érintő commit `--reszleges` módban ne indítson teljes kaput, teszttel mindkét útra.
@@ -21,4 +21,8 @@ A mérés a brief 2. pontja szerint megállást váltott ki (0 perc múltbeli ny
 - A mérés alapján a dokumentum-commit utáni „teljes kapu” pontos kiváltója az F269/F270 jelentéséből nem rekonstruálható (a mai `RESZLEGES_LEKEPEZES` a `naplok/*.md`-t és a brief-fejlécet ismeri); az igazolt ok a tesztsor újrafutása minden részleges futáskor.
 
 ## 4. Merce_vakfolt
-A sablonszöveg-változás a lapgen-tesztsor nélkül megy át; ha egy sablonsor szövege olyan kódutat tör el, amelyet csak a tesztsor lát (nem az osztálykapu, nem a visszaesés-kapu), az a PR végső teljes kapujáig rejtve marad. A bontás ezt szűkíti: új, nem deklarált helyőrzőt tartalmazó szöveg nem számít puszta szövegváltozásnak, és a CI a PR-on a teljes kaput nem futtatja (csak a lapgen-mentes részt).
+A sablonszöveg-változás a lapgen-tesztsor nélkül megy át; ha egy sablonsor szövege olyan kódutat tör el, amelyet csak a tesztsor lát (nem az osztálykapu, nem a visszaesés-kapu), az a PR végső teljes kapujáig rejtve marad. A bontás ezt szűkíti: új, nem deklarált helyőrzőt tartalmazó szöveg nem számít puszta szövegváltozásnak; a PR végső teljes kapuja (és a CI) változatlanul fut.
+
+## 5. Ellenőrzés
+- `push_elott.py --gyors`: 0 HIBA (33b89dd4).
+- **Teljes `push_elott.py`** (d0b7d6a5, a kód- és tesztcommit utáni fej): 0 HIBA, a lapgen-tesztsor nem futott (a diff nem érinti a lapot); az új `sablon-osztalykapu` lépés három alépése RENDBEN (2 + 2 + 10 mp).
