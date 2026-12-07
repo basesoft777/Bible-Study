@@ -218,21 +218,32 @@ class _Forrasok:
         return tablaban(burkolo)
 
     def szo_versei(self, strong):
-        """A szó versei a motívum sorai közül azokban a sorokban, amelyeknek `strongok`-jában a szó áll, a sorok
-        rendjében (F270, HF07). Héber szónál, több verses sornál csak azok a versek maradnak, amelyekben a szó
-        tényleg áll (TAHOT-token); ha a sor egyik versében sem áll (adathiány), a sor minden verse marad
-        (konzervatív). Egyverses sor mindig marad; görög szónál minden vers marad."""
+        """A szó versei a motívumban, egy szabállyal (F270, HF07 és F241-K10/HF29): a motívum minden sorának
+        minden Károli-verse a sorok rendjében, ismétlés nélkül, ha (a) a sor `strongok`-jában a szó áll (a mai
+        szabály: héber szónál, több verses sornál csak azok a versek maradnak, amelyekben a szó a TAHOT szerint
+        tényleg áll; ha a sor egyik versében sem áll [adathiány], a sor minden verse marad; egyverses sor és görög
+        szó minden verse marad), vagy (b) a szó a vers forrásszövegében áll (`token_szam` > 0), akkor is, ha a
+        motívumsor másik kulcsszó sora (a sor soronként egy kulcsszót tart: az 1Móz 3:17 a H0127, az 5:29 a H6093
+        soráé, de mindkettőben áll a H0779). A (b) ág csak héber szónál van: a görög szónál a `token_szam` a TAHOT-ot
+        számolja, a TAGNT-ot nem, így ott a mai szabály marad. A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
+        használja (a 4.9 és az áttekintő tábla számai a motívum soraiból; l. a megjelenítő megjegyzését)."""
         karoli = bemenet.b07_karoli(self.b)
-        ki = []
+        ki, lattuk = [], set()
         for s in self.sorok:
-            if strong not in s.strongok:
-                continue
             vs = tuple(karoli.versek(s.igehely))
-            if strong.heber and len(vs) > 1:
-                allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
-                if allo:
-                    vs = allo
-            ki.extend(vs)
+            if strong in s.strongok:
+                if strong.heber and len(vs) > 1:
+                    allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+                    if allo:
+                        vs = allo
+            elif strong.heber:
+                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+            else:
+                continue
+            for v in vs:
+                if v.kod not in lattuk:
+                    lattuk.add(v.kod)
+                    ki.append(v)
         return tuple(ki)
 
     def lxx_osszevetes(self):

@@ -57,7 +57,7 @@ class A_SzoVersei(unittest.TestCase):
         self.assertEqual([v.kod for v in f.szo_versei(Strong('G3957'))], ['Mt 24:37', 'Mt 24:38'])
 
     def test_masik_szo_sora_nem_szamit(self):
-        f = _forrasok([_kezi_sor('1Móz 4:10', 'H0001'), _kezi_sor('1Móz 4:11', 'H0779')], lambda v, s: 1)
+        f = _forrasok([_kezi_sor('1Móz 4:10', 'H0001'), _kezi_sor('1Móz 4:11', 'H0779')], lambda v, s: 1 if v == '1Móz 4:11' and s == 'H0779' else 0)
         self.assertEqual([v.kod for v in f.szo_versei(Strong('H0779'))], ['1Móz 4:11'])
 
     def test_valodi_adat(self):
@@ -86,7 +86,8 @@ class B_SajatItelet(unittest.TestCase):
         self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
                                                  fuggoben=13, szamozas=1))
         szamok = {sz.strong.kod: sz.szamlalo.osszes() for sz in m.szavankent}
-        self.assertEqual(szamok['H0779'], 4)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít
+        # F241-K10 (HF29): 4 -> 6, mert a szó a 3:17-ben és az 5:29-ben is áll (a TAHOT szerint; a motívumsoruk más kulcsszóé)
+        self.assertEqual(szamok['H0779'], 6)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít
         self.assertNotIn('1Móz 4:10', [v.kod for v in dict(m.szo_versek)[Strong('H0779')]])
 
     def test_szopar_minden_szo_a_sajat_versein(self):
@@ -105,7 +106,7 @@ class B_SajatItelet(unittest.TestCase):
         # az árar (H0779) LXX-verseiben az ἐπikατάρατος a szó szócsaládján át illeszkedik, más sorszó nincs: egyező
         b = bemenet.Bemenet(kozos.GYOKER)
         m = LX.osszevetes(SZ.forrasok(b, MotivumId('HAMART-001')))
-        self.assertEqual({sz.strong.kod: sz.szamlalo for sz in m.szavankent}['H0779'].egyezo, 3)
+        self.assertEqual({sz.strong.kod: sz.szamlalo for sz in m.szavankent}['H0779'].egyezo, 4)   # F241-K10: 3 -> 4 (mért)
 
 
 class C_HamisParhuzam(unittest.TestCase):
