@@ -15,7 +15,7 @@
 
 ## 2. Utak és kínálat
 
-**Lelet:** a hat út 46 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **64-et használ** (ebből 59 önálló blokk, 5 adatként egy blokk mögött), **68 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 23 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
+**Lelet:** a hat út 47 kérdése a 134 kártyából (122 + a szerkesztő 2026-12-06-i döntésével 12 új) **66-et használ** (ebből 61 önálló blokk, 5 adatként egy blokk mögött), **66 nem kell**, **2 kérdés** a szerkesztőnek. A kell-kártyákból 23 olyat ad, amit magyarul csak mi adunk (★). Egy kérdésre nincs kártya: a fejezetkalauz („mi van ebben a fejezetben?”) a 122 között nem szerepel, új blokk-jelölt.
 
 ### 2.1 Hogyan olvasd
 
@@ -48,6 +48,7 @@
 | 1.6 | Ki ez a személy, hol ez a hely? | `vers.tipnr` | rövid | R1 | ki (névjel kapcsolóval) | 1 |  |
 | 1.7 | Hogyan idézem pontosan? | — | — | A0 | be | 1 | kezelő (FM18), nincs kártya |
 | 1.8 | Mit mondanak a hagyományos kereszthivatkozás-gyűjtemények? (Kereszthivatkozás panel, külső rész) | `vers.kh` ★, `vers.tsk` | rövid | R2 | be a panelen, a saját rész alatt; az A0-n a jelük ki | 1 | a Károli saját kereszthivatkozása és a TSK külső forrásként, forrásjelöléssel; a TSK szavazat szerinti sorrendben (N282) |
+| 1.9 | Hogyan szól ez a vers a King James-fordításban, és melyik angol szó melyik eredeti szónak felel meg? | `biblia.kjv`, `vers.kjv` | rövid | A0 | ki (bibliaválasztó); a szavankénti Strong-réteg az R2-n ki | 1 | a szerkesztő, 2026-12-07: „tisztázzuk a licenszet a kjv kell”. A KJV szövege közkincs és tisztázott (DT210; `adat/licencek.tsv` KJV_teljes_szoveg: `kozkincs`; a `kereskedelmi=feltetelesen` csak az Egyesült Királyságbeli nyomtatásra és behozatalra szól, a Korona szabadalmi joga). **A szavankénti Strong-réteg (`vers.kjv`) licence tisztázás alatt áll** (CrossWire, GPL-jelzés; DT124/DT126; `KJV_Strongs_teljes`: tisztázatlan); addig csak a folyó szöveg mehet nyilvánosan |
 
 ### 2.3 2. út — Egy szóra kíváncsi
 
@@ -126,8 +127,8 @@
 
 | Csoport | Kártya | blokk | lexikon-szakasz | be nem kötött tábla | bibliaválasztó |
 |---|---|---|---|---|---|
-| kell (út kérdésére felel) | 64 | 54 | 1 | 5 | 4 |
-| nem kell | 68 | 15 | 39 | 13 | 1 |
+| kell (út kérdésére felel) | 66 | 55 | 1 | 5 | 5 |
+| nem kell | 66 | 14 | 39 | 13 | 0 |
 | kérdés a szerkesztőnek | 2 | 2 | 0 | 0 | 0 |
 | **összesen** | **134** | 71 | 40 | 18 | 5 |
 
@@ -140,6 +141,7 @@
 
 | Kártya | Típus | Magyar | Utak |
 |---|---|---|---|
+| `biblia.kjv` | biblia | angol (0%) | 1 |
 | `biblia.lxx` | biblia | magyarul | 3 |
 | `biblia.modern` | biblia | magyarul (100%) | 1 |
 | `biblia.tagnt` | biblia | magyarul | 3 |
@@ -187,6 +189,7 @@
 | `vers.kapcsolat` ★ | blokk | magyarul (100%) | 1, 4 |
 | `vers.karoli` | blokk | magyarul (100%) | 3 |
 | `vers.kh` ★ | blokk | magyarul | 1 |
+| `vers.kjv` | blokk | angol (0%) | 1 |
 | `vers.lxx_csempe` | blokk | magyarul | 3 |
 | `vers.lxx_dontes` ★ | blokk | magyarul (100%) | 3 |
 | `vers.lxx_szavak` | blokk | magyarul | 2, 3 |
@@ -211,8 +214,6 @@
 
 | Kártya | Típus | Indok |
 |---|---|---|
-| `vers.kjv` | blokk | a licence tisztázatlan, a kereskedelmi és nyilvános kiadásból kizárva; angol |
-| `biblia.kjv` | biblia | ugyanaz: a KJV-licenc tisztázatlan (csak fizetős megjelenítés előtt kell); angol |
 | `vers.lxx_par` | blokk | versszintű együttelőfordulás-statisztika; a szavankénti párosítás (vers.macula_gorog) pontosabban felel ugyanarra |
 | `szo.sece_h` | blokk | a Strong angol szócikke; a Strong-szótár és a TBESH ugyanazt bővebben adja |
 | `szo.sece_g` | blokk | a Strong angol szócikke; a Strong-szótár és a TBESG ugyanazt bővebben adja |
@@ -335,7 +336,7 @@
 
 ## 3. Formapárosítás: a 47 mockup-elem a kártyákra vetítve
 
-**Lelet:** a 47 elemből **36 marad**, **10 nem kell**, **1 a mockupon dől el** (a fejezetkalauz). Eredet: 18 saját adat, 15 más szoftver mintája (saját adattal), 14 navigáció vagy kezelő. A korábbi 14 kérdés-elem az ajánlás szerint dőlt el, mert a szerkesztő 2026-12-07-én külön nem szólt róluk (a KWIC hét eleme a szó-lap teljes mélységén marad; a 35. csak a bibliaválasztó oszlopaival).
+**Lelet:** a 47 elemből **36 marad**, **10 nem kell**, **1 a mockupon dől el** (a fejezetkalauz). Eredet: 18 saját adat, 15 más szoftver mintája (saját adattal), 14 navigáció vagy kezelő. A korábbi 14 kérdés-elem az ajánlás szerint dőlt el, mert a szerkesztő 2026-12-07-én külön nem szólt róluk (a KWIC hét eleme a szó-lap teljes mélységén marad; a 35. a bibliaválasztó oszlopaival, köztük a KJV-vel).
 
 *Szabály (a Fable szerint): marad, ami legalább egy bent maradt kártyát hordoz, vagy navigáció; az 1–2 útnál többet nem szolgáló, más szoftverből vett elem kérdés. A más szoftver mintáját az F-sorok adják (`OLVASO_FELULET_STATIKUSAN` 2.: V1→F7, V2→F9, V3→F1, V5→F15, V8→F2; a KWIC→F6 saját olvasat). A 10a és a 30 más szoftver mintája, de marad: a kibontott rész kapcsolója és formája, erről a DT-F268i már döntött.*
 
@@ -375,7 +376,7 @@
 | 32 | Elemzés fül (szavankénti táblázat) | saját adat | `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.nyelvtani` ★, `vers.gorog_morf` | 3 | marad | a 30-cal egy réteg két formája; a mockup választ |
 | 33 | ◆ nevek és névkártya | saját adat | `vers.tipnr` | 1 | marad |  |
 | 34 | „nevek” chip | saját adat | `vers.tipnr` | 1 | marad | a 33 kapcsolója |
-| 35 | Párhuzamos nézet: 5 oszlop | más szoftver mintája (F2), saját adattal | `vers.karoli`, `biblia.tahot`, `biblia.lxx`, `vers.bsb`, `biblia.kjv` | 3 | marad | ajánlás: csak a bibliaválasztó oszlopai (Károli, héber, görög, LXX), angol oszlop nélkül; az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
+| 35 | Párhuzamos nézet: 5 oszlop | más szoftver mintája (F2), saját adattal | `vers.karoli`, `biblia.tahot`, `biblia.lxx`, `vers.bsb`, `biblia.kjv` | 1, 3 | marad | a bibliaválasztó oszlopai (Károli, héber, görög, LXX és a KJV: 1.9); a BSB-oszlop nélkül; az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 36 | KWIC: 8 szűrő-tengely, fazettás számlálók | más szoftver mintája (F6), saját adattal | `szo.elofordulas`, `vers.par` ★, `vers.lxx_szavak` | 2, 5 | marad | a 36–42 együtt: ajánlás: marad a szó-lap teljes mélységén (R3), mert a Károli-pár és az LXX oszlop a mi pluszunk; az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 37 | KWIC: aktív szűrő-címkék, „Minden szűrő törlése” | más szoftver mintája (F6), saját adattal | — | 2, 5 | marad | a 36-tal együtt; az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 38 | KWIC: 6 rendezési szempont | más szoftver mintája (F6), saját adattal | — | 2, 5 | marad | a 36-tal együtt; az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
