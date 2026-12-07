@@ -32,6 +32,8 @@ _EGYESITES = {EgyesitesFajta.NEM_MERHETO: 's9.egy.nem_merheto', EgyesitesFajta.S
 _OSZ_FEJLEC = ('s9.osz.fejlec.szo', 's9.osz.fejlec.targum', 's9.osz.fejlec.vulgata', 's9.osz.fejlec.lxx',
                's9.osz.fejlec.mit')
 _TANU_FEJLEC = ('s9.tanu.fejlec.hely', 's9.tanu.fejlec.tanu', 's9.tanu.fejlec.mit', 's9.tanu.fejlec.forras')
+_TANU_BEVEZETO = {False: ('s9.tanu.bevezeto', 's9.tanu.bevezeto.egy'),
+                  True: ('s9.tanu.bevezeto.kozepkori', 's9.tanu.bevezeto.kozepkori.egy')}
 _TANU_FORRAS = {TanuForras.HCF: 's9.tanu.forras.hcf', TanuForras.SEFARIA: 's9.tanu.forras.sefaria'}
 
 
@@ -355,11 +357,11 @@ def _tanuk(iro, ny, tk):
         K.olvasoi_bekezdes(iro, ny.s('s9.tanu.nincs'))
     else:
         # a bevezető a címmel egyezően nevezi meg a tanúk korát (az integrátori átolvasás #66)
-        alap = 's9.tanu.bevezeto.kozepkori' if tk.glossa else 's9.tanu.bevezeto'
+        kulcs, kulcs_egy = _TANU_BEVEZETO[tk.glossa]
         if len(hagyomanyok) == 1:
-            K.olvasoi_bekezdes(iro, ny.s(alap + '.egy', hagyomany=hagyomanyok[0], zaro=zaro))
+            K.olvasoi_bekezdes(iro, ny.s(kulcs_egy, hagyomany=hagyomanyok[0], zaro=zaro))
         else:
-            K.olvasoi_bekezdes(iro, ny.s(alap, hagyomanyok=hagyomanyok, zaro=zaro))
+            K.olvasoi_bekezdes(iro, ny.s(kulcs, hagyomanyok=hagyomanyok, zaro=zaro))
     if tk.sorok:
         iro.tabla_sor(tuple(ny.s(k) for k in _TANU_FEJLEC))
         iro.tabla_elvalaszto(len(_TANU_FEJLEC))
