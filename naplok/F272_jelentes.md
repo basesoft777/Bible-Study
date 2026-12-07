@@ -18,3 +18,9 @@
 - A regexek másolata a `push_elott.py`-ban (nem import), mert a lapgen importja nehéz és a lapgen fájljához nem nyúlhatok; az egyezést a teszt őrzi.
 - Az utódcél-halmaz a lapgen szemantikáját követi: csak érvénytelen (`⛔`) soron álló `FELÜLÍRVA → …` számít.
 - Ismert korlát: a `git diff --name-only` (a kapu `fajlok` listája) átnevezés-felismeréssel a régi útvonalat nem listázza; egy B51-fájlból máshová áthelyezett végleges sor így nem látszana. Ritka, a kapu többi része is ezt a listát használja; nem változtattam rajta.
+
+## 3. Kapu
+
+- `python eszkozok/push_elott.py --gyors`: 0 HIBA (az első futás két E18-hibát adott: a jelentés első sora nem idézte a kérdést is, és a brief `nem_fugg` listájában a nem létező #252 állt; mindkettő javítva, a #252 kikerült a brief fejlécéből).
+- Teljes `python eszkozok/push_elott.py` (fej `7e5ba77e`): 0 HIBA, 43 RENDBEN-sor; a lapgen-tesztsor (F251 `--futtat`) nem indult, a `--helyi-lapgen` nem kellett.
+- Megjegyzés az integrátornak: a FELADATOK.md #259 (B51_DOKU_PUSH) ugyanezt a témát érinti; az átfedést nem vizsgáltam.
