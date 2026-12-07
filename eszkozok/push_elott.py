@@ -22,7 +22,8 @@ Kilépési kód: 0 = 0 HIBA (push mehet), 1 = van HIBA, 2 = futási hiba.
 
 Részleges mód (F223, `--reszleges`; csak helyi, a CI mindig a teljes futás): kis változásra ne fusson újra a teljes kapu.
 Minden lépéshez (LEPES_AZON) a `RESZLEGES_LEKEPEZES` mondja meg, mely változott útvonalak teszik érintetté (egy hely).
-Egy lépés akkor fut, ha (1) nincs róla zöld jegyzés (az ág első futása: minden lépés fut), vagy (2) az utolsó zöld futása óta
+Egy lépés akkor fut, ha (1) nincs róla zöld jegyzés, és az ág alapja (origin/main merge-base) óta érintő fájl változott (egyedi `--alap`
+esetén zöld jegyzés nélkül minden lépés fut; a main hibája így nem ezen az ágon derül ki, a CI teljes futása az irányadó), vagy (2) az utolsó zöld futása óta
 (`git diff <akkori fej> HEAD`; ez a main-behozás utáni változást is tartalmazza) olyan fájl változott, amely a lépés
 mintájára illeszkedik. Az E2-E39 (futtat.py) minden változott fájlra fut: maga is diff-hatókörű. Biztonsági szabály: ha egy
 változott fájl egyik mintára sem illeszkedik, vagy a fájl törlődött/átneveződött/típust váltott, vagy a jegyzés/diff nem
@@ -558,16 +559,20 @@ def valtozasok_git(honnan, fej):
     return sorok
 
 
-def lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_git, lekepezes=None):
+def lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_git, lekepezes=None, alap=None):
     """Mely lépések futnak. `zold`: {lépés: fej-sha}. Visszaad: (futó lépések halmaza, {lépés: indok}). A lépés fut, ha nincs zöld jegyzése, ha a jegyzett fej
-    és a mostani közti változás nem értékelhető (teljes kapu), vagy ha a változás érinti."""
+    és a mostani közti változás nem értékelhető (teljes kapu), vagy ha a változás érinti. Zöld jegyzés nélkül az `alap`
+    (az ág merge-base-e az origin/main-nel, amelyet a main CI-je már igazolt) a viszonyítási pont; `alap=None`: minden lépés fut."""
     futo = {}
     cache = {}
     for l in LEPES_AZON:
         sha = zold.get(l)
-        if not sha:
-            futo[l] = 'nincs zöld jegyzés (első futás ezen az ágon)'
-            continue
+        jegyzetlen = not sha
+        if jegyzetlen:
+            if not alap:
+                futo[l] = 'nincs zöld jegyzés (első futás ezen az ágon)'
+                continue
+            sha = alap
         if sha == fej:
             continue
         if sha not in cache:
@@ -578,7 +583,8 @@ def lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_git, lekepezes=None):
         if erintett is None:
             futo[l] = ok
         elif l in erintett:
-            futo[l] = 'a(z) %s óta érintő fájl változott' % sha[:8]
+            futo[l] = ('nincs zöld jegyzés; az ág alapja (%s, origin/main) óta érintő fájl változott' if jegyzetlen
+                       else 'a(z) %s óta érintő fájl változott') % sha[:8]
     return set(futo), futo
 
 
@@ -865,7 +871,7 @@ def kapu(args):
             ', '.join(l for l in LEPES_AZON if l in futo - {L_TESZT_SZABALY, L_TESZT_KAPU}) or '-',
             ', '.join(os.path.basename(t) for t in STATIKUS_TESZTEK if t in teszt_szuro) or '-'))
     if args.reszleges:
-        futo, indokok = lepesek_futtatasa(zold, fej)
+        futo, indokok = lepesek_futtatasa(zold, fej, alap=ag_alap if not args.alap else None)
         if futo:
             print('push_elott: részleges mód, futó lépések: %s' % ', '.join(l for l in LEPES_AZON if l in futo))
             for l in LEPES_AZON:
