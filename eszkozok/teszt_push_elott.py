@@ -135,14 +135,113 @@ def sorban_teszt():
     try:
         P.kapu = lambda a: 0
         gepsor.Sor = Sor
-        P.dokumentum_diff = lambda v: (True, 'teszt')
+        kapott = {}
+        P.dokumentum_diff = lambda v, **k: (kapott.update(k), (True, 'teszt'))[1]
         P.sorban(args)
         ellenoriz(belepett == [], 'sorban: dokumentum-diff: a teljes kapu nem áll sorba')
-        P.dokumentum_diff = lambda v: (False, 'teszt')
+        ellenoriz(bool(kapott.get('alap')), 'F272: a sorban() átadja az alapot a dokumentum_diff-nek (%s)' % kapott)
+        P.dokumentum_diff = lambda v, **k: (False, 'teszt')
         P.sorban(args)
         ellenoriz(belepett == [1], 'sorban: más diff: a teljes kapu sorba áll')
     finally:
         P.kapu, P.dokumentum_diff, gepsor.Sor = regi
+
+
+def dontesfajl_teszt():
+    """F272: a döntésfájl (B51) tartalma szerint érinti a lapot (ideiglenes git-repó a valódi jegyzékkel)."""
+    import tempfile
+    # a cellák: 0 azonosító, 1-4 mezők (az 1. a dátum), 5 állapot, 6 döntés (a lapgen `b51_dontesek` oszlopai)
+    sor = lambda k, allapot='', dontes='d', datum='2026-12-07': '| %s | %s | m | m | m | %s | %s |' % (k, datum, allapot, dontes)
+    with tempfile.TemporaryDirectory(prefix='b51_') as d:
+        def g(*a):
+            r = subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                               cwd=d, capture_output=True, encoding='utf-8')
+            if r.returncode != 0:
+                raise RuntimeError('git %s: %s' % (' '.join(a), r.stderr.strip()))
+            return r.stdout.strip()
+
+        def ir(ut, szoveg):
+            os.makedirs(os.path.join(d, os.path.dirname(ut)), exist_ok=True)
+            with open(os.path.join(d, ut), 'w', encoding='utf-8', newline='') as f:
+                f.write(szoveg)
+        with open(os.path.join(P.ROOT, 'adat', 'lapgen_bemenetek.tsv'), encoding='utf-8') as f:
+            ir('adat/lapgen_bemenetek.tsv', f.read())
+        g('init', '-q')
+        ir('DONTESEK.md', 'fejléc\n' + sor('DT272') + '\n' + sor('DT-F300a') + '\n')
+        ir('dontesek/uj/a.md', 'fejléc\n' + sor('DT-F301a') + '\n')
+        g('add', '-A'); g('commit', '-qm', 'alap'); alap = g('rev-parse', 'HEAD')
+
+        def fej_commit(fajlok_tart):
+            for ut, t in fajlok_tart.items():
+                ir(ut, t)
+            g('add', '-A'); g('commit', '-qm', 'fej')
+            return g('rev-parse', 'HEAD')
+
+        def erint(ut, alap_ref, fej_ref):
+            return P.lap_erintes([ut], d, alap=alap_ref, fej=fej_ref)[0]
+        # (a) csak új DT-F sor egy új döntésfájlban: nem érint; a csak-dokumentum diff igaz
+        fej = fej_commit({'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a') + '\n'})
+        ellenoriz(not erint('dontesek/uj/b.md', alap, fej), 'F272 (a): új DT-F… sor új döntésfájlban: nem érinti a lapot')
+        ellenoriz(P.dokumentum_diff([('A', 'dontesek/uj/b.md')], lap_fn=lambda f, **k: P.lap_erintes(f, d, **k),
+                                    e28_fn=lambda f: False, alap=alap, fej=fej)[0], 'F272 (a): a csak-dokumentum diff igaz')
+        ellenoriz(P.lap_erintes(['dontesek/uj/b.md'], d)[0], 'F272 (d): alap nélkül a döntésfájl érinti (mai viselkedés)')
+        ellenoriz(P.lap_erintes(['dontesek/uj/b.md'], d, alap='nincsilyenref')[0], 'F272: ismeretlen alap: érinti')
+        # a prózaszerkesztés (nem táblasor) nem érint
+        fej2 = fej_commit({'dontesek/uj/a.md': 'fejléc, átírva\n' + sor('DT-F301a') + '\n'})
+        ellenoriz(not erint('dontesek/uj/a.md', fej, fej2), 'F272: a nem táblasor átírása: nem érinti a lapot')
+        # (b) a DT272 sor dátumváltozása: érint
+        fej3 = fej_commit({'DONTESEK.md': 'fejléc\n' + sor('DT272', datum='2026-12-08') + '\n' + sor('DT-F300a') + '\n'})
+        ellenoriz(erint('DONTESEK.md', fej2, fej3), 'F272 (b): DT272 dátumváltozása: érinti')
+        # új végleges számú sor és törölt végleges sor: érint
+        fej4 = fej_commit({'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a') + '\n' + sor('DT999') + '\n'})
+        ellenoriz(erint('dontesek/uj/b.md', fej3, fej4), 'F272: új végleges számú sor: érinti')
+        fej5 = fej_commit({'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a') + '\n'})
+        ellenoriz(erint('dontesek/uj/b.md', fej4, fej5), 'F272: a végleges számú sor törlése: érinti')
+        # (c) a DT-F sor, amelyre egy másik sor FELÜLÍRVA → kulccsal mutat: érint (a mutató sor akár másik fájlban)
+        fej6 = fej_commit({'dontesek/uj/a.md': 'fejléc, átírva\n' + sor('DT-F301a', '⛔ érvénytelen', '**FELÜLÍRVA → DT-F302a**') + '\n',
+                           'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a', datum='2026-12-09') + '\n'})
+        ellenoriz(erint('dontesek/uj/b.md', fej5, fej6), 'F272 (c): a utódként hivatkozott DT-F… sor változása: érinti')
+        fej7 = fej_commit({'dontesek/uj/b.md': 'fejléc\n' + sor('DT-F302a', datum='2026-12-10') + '\n' + sor('DT-F303a') + '\n'})
+        ellenoriz(erint('dontesek/uj/b.md', fej6, fej7), 'F272 (c): az utódként hivatkozott kulcs további változása: érinti')
+        ellenoriz(not erint('dontesek/uj/b.md', fej7, fej7), 'F272: változatlan fájl: nem érinti')
+        # (i) nem üres utódcél-halmaz mellett egy nem célzott, új DT-F… sor nem érint
+        ir('dontesek/uj/c.md', 'fejléc\n' + sor('DT-F304a') + '\n')
+        g('add', '-A'); g('commit', '-qm', 'c'); fej9 = g('rev-parse', 'HEAD')
+        ellenoriz(not erint('dontesek/uj/c.md', fej7, fej9), 'F272 (i): nem célzott, új DT-F… sor nem üres utódcél-halmaz mellett: nem érint')
+        # meglévő DT-F… sor ⛔-re vált (a régi generátor a lapszövegben feloldja): érint
+        fej10 = fej_commit({'dontesek/uj/c.md': 'fejléc\n' + sor('DT-F304a', '⛔ érvénytelen', '**FELÜLÍRVA → DT-F305a**') + '\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej9, fej10), 'F272: meglévő DT-F… sor ⛔-re vált: érint')
+        fej11 = fej_commit({'dontesek/uj/c.md': 'fejléc\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej10, fej11), 'F272: meglévő DT-F… sor törlése: érint')
+        # új DT-F… sor, de ⛔ + utódos: érint (a régi generátor a felülíróra cserélné)
+        fej12 = fej_commit({'dontesek/uj/c.md': 'fejléc\n' + sor('DT-F306a', '⛔ érvénytelen', '**FELÜLÍRVA → DT1080**') + '\n'})
+        ellenoriz(erint('dontesek/uj/c.md', fej11, fej12), 'F272: új, de ⛔ és utódos DT-F… sor: érint')
+        # hibakezelés: nem létező gyökér: érint
+        ellenoriz(P._B51Valtozas(os.path.join(d, 'nincs_ilyen'), alap, fej12).erinti('dontesek/uj/c.md', []), 'F272: nem létező gyökér: érint')
+        # a törölt fájl: érint (a hívó a `git diff --name-only` útját adja)
+        os.remove(os.path.join(d, 'dontesek/uj/b.md'))
+        g('add', '-A'); g('commit', '-qm', 'torol'); fej8 = g('rev-parse', 'HEAD')
+        ellenoriz(erint('dontesek/uj/b.md', fej11, fej8), 'F272: törölt döntésfájl: érinti')
+        # a nem B51 bemenet változatlanul működik alap mellett is
+        ellenoriz(P.lap_erintes(['adat/elofordulasok.tsv'], d, alap=alap, fej=fej)[0], 'F272: a közös bemenet alappal is érinti')
+
+    # (e) a minták egyeznek a lapgen sorfelismerőjével
+    try:
+        from lapgen.bemenet import alap as LA
+    except ImportError as e:
+        ellenoriz(False, 'F272 (e): a lapgen.bemenet.alap nem importálható: %s' % e)
+        return
+    ellenoriz(P._B51_SOR_RX.pattern == LA._DONTES_SOR_RX.pattern, 'F272 (e): a sorfelismerő regex egyezik a lapgenével')
+    ellenoriz(P._B51_UTOD_RX.pattern == LA._UTOD_RX.pattern, 'F272 (e): az utód-regex egyezik a lapgenével')
+    import dontes_allapot as DA
+    ellenoriz(P._B51_SOR_RX.pattern == DA.SOR_RX.pattern and P._B51_UTOD_RX.pattern == DA.UTOD_RX.pattern,
+              'F272 (e): a regexek a dontes_allapot.py mintáival is egyeznek')
+    ellenoriz(P._B51_DATUM_RX.pattern == LA._DATUM_RX.pattern, 'F272 (e): a dátum-regex egyezik a lapgenével')
+    ellenoriz(P._B51_ERVENYTELEN_JEL == LA._ERVENYTELEN_JEL, 'F272 (e): az érvénytelen-jel egyezik a lapgenével')
+    ellenoriz(P._bemenet_mintak(P.ROOT, 'B51') != [], 'F272: a B51 útvonalai a jegyzékből olvashatók')
+    szoveg = 'x\n' + sor('DT10') + '\n' + sor('DT-F11a', '⛔ x', '**FELÜLÍRVA → DT12**') + '\n'
+    ellenoriz(P.b51_kulcsok(szoveg) == {'DT10': (True, None, ('2026', '12', '07')), 'DT-F11a': (False, 'DT12', ('2026', '12', '07'))},
+              'F272: a kulcsonkénti bontás (érvényes, utód, dátum)')
 
 
 def main():
@@ -395,6 +494,7 @@ def main():
               'dok-diff: a valódi E28-indító (NYITOTT_FELADATOK.md) felismerve')
 
     sorban_teszt()
+    dontesfajl_teszt()
 
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
     gyors_alap_teszt()
