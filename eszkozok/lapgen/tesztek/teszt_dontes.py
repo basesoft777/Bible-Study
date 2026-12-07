@@ -54,7 +54,7 @@ class Szamok(unittest.TestCase):
         v = melleklet('HAMART-001').vizsgalat
         self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1542, 242, 0, 1840))
         # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
-        # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (dontesek/uj/proza-s1-bee183.md,
+        # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata.
         self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (4, 27))
 
