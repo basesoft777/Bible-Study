@@ -151,7 +151,7 @@ Két út: (a) a két teszt várt értéke (27, ill. 2) frissül ebben a PR-ban, 
 
 ## Megállás: F241-K19 (`var`)
 
-**F241-K19 — A kiadott HAMART-lap újragenerálása a javított sorokon túl nyolc új, hibás olvasói lábjegyzetet is hoz, a négy blokksor-javítás (M6) nem éri el, az ISTENTISZT-lap befagyasztott, a kiadásszám pedig új kiadás-sort kívánna: hogyan menjen a lapjavítás?** Állapot: `var`.
+**F241-K19 (a táblában F241-K20; válaszolva, DT-F273h) — A kiadott HAMART-lap újragenerálása a javított sorokon túl nyolc új, hibás olvasói lábjegyzetet is hoz, a négy blokksor-javítás (M6) nem éri el, az ISTENTISZT-lap befagyasztott, a kiadásszám pedig új kiadás-sort kívánna: hogyan menjen a lapjavítás?** Állapot: `valaszolt` (az integrátor, 2026-12-07: (1), (2), (4) döntés, a (3) a szerkesztőnél).
 
 A próba: `python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001` a gép sorában, egy ideiglenes `lap_javitasok.tsv`-sorral (az őrzés miatt), a 11c73909 fején; utána minden visszaállítva, semmi nincs commitolva. A látható különbség (a `<!-- -->` megjegyzések nélkül): `~/.pardes/proza_s1_kiadott_HAMART_lathato_diff.txt`; a próbalap: `~/.pardes/proza_s1_kiadott_HAMART_TUD_proba.md`, `_KIZ_proba.md`.
 
