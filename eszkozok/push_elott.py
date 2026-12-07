@@ -51,7 +51,8 @@ Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`: a
 importált `eszkozok/` modul, tranzitívan, `lapgen_fuggosegek`) vagy a kapu fájljai változtak (`lapgen_teszt_kell`), a teljes és a részleges
 kapu a gép sorában lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, 501 teszt, mérve kb. 18 perc); új bukás (az
 `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
-F276 (kapuritkítás, F241 D8 4.): (1) a sablontábla (`adat/lapgen_sablonok.tsv`) puszta szövegváltozása (csak a `mondat` oszlop: `sablon_csak_szoveg`) nem
+F276 (kapuritkítás, F241 D8 4.): (0) a csak dokumentumot érintő PR-on (`csak_dokumentum_pr`) a teljes kapu helyett a gyors próba fut, a teljes kaput a CI adja
+(`--teljes` kényszeríti). (1) a sablontábla (`adat/lapgen_sablonok.tsv`) puszta szövegváltozása (csak a `mondat` oszlop: `sablon_csak_szoveg`) nem
 kér lapgen-tesztsort; helyette a `sablon-osztalykapu` lépés fut (osztálykapu, ismert-lista csak-fogyhat, a kapu tesztje; a CI-ben külön workflow,
 amelyet a `--ci-egyezes` is egyeztet). A lapot a változás továbbra is érinti (generálás, E28). (2) A részleges módban (nem `--lepes`) a tesztsor a
 zöld jegyzés (`F251` kulcs) óta változott fájlokra szűkül (`f251_kell`): dokumentum-commit után nem fut újra.
@@ -625,6 +626,18 @@ def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None, alap=N
     return True, '%d dokumentumfájl' % len(fajlok)
 
 
+# F276 (3): a csak dokumentumot érintő PR: a teljes diff naplok/*.md, gyökérszintű *.md, dontesek/uj/*.md, nyitott/uj/*.md (hozzáadás vagy módosítás)
+DOK_PR_MINTA = re.compile(r'^(?:(?:naplok|dontesek/uj|nyitott/uj)/.+|[^/]+)\.md$')
+
+
+def csak_dokumentum_pr(valtozasok, dok_fn=None):
+    """F276 (3): igaz, ha a PR teljes diffje csak ilyen dokumentum (`DOK_PR_MINTA`), és az F252 `dokumentum_diff` szerint sem érinti a lapot, sem az E28-at.
+    Ilyenkor a helyi kapu a gyors próba (a változott fájlokra szóló E-kapukkal); a teljes kaput a CI adja, a merge zöld CI-hez kötött."""
+    if not valtozasok or any(not DOK_PR_MINTA.match(f.replace('\\', '/')) for _, f in valtozasok):
+        return False
+    return (dok_fn or dokumentum_diff)(valtozasok)[0]
+
+
 def lap_erintes(fajlok, gyoker=ROOT, alap=None, fej='HEAD'):
     """(érintett-e a lap, ID-lista vagy None = minden lap). A generátor kódja, az általa importált `eszkozok/` modul (`lapgen_fuggosegek`)
     és a közös bemenet minden lapot érint; a `motivumok/<ID>.md` és az `<ID>`-s bemenet csak a sajátját. A jegyzék olvashatatlan: minden
@@ -970,6 +983,8 @@ def main():
     ap.add_argument('--lepes', default=None, help='csak a nevében ezt a szöveget tartalmazó lépések futnak (a teljes futás a kapu)')
     ap.add_argument('--reszleges', action='store_true',
                     help='F223: csak az érintett lépések futnak (l. a modul leírását); ismeretlen fájlnál a teljes kapu')
+    ap.add_argument('--teljes', action='store_true',
+                    help='F276: a csak dokumentumot érintő PR-on is a teljes kapu fusson (alapból a gyors próba; a teljes kaput a CI adja)')
     ap.add_argument('--gyors', action='store_true',
                     help='munka közbeni gyors próba (l. a modul leírását); nem push előtti kapu')
     ap.add_argument('--helyi-lapgen', action='store_true',
@@ -997,7 +1012,15 @@ def sorban(args):
     if args.reszleges or args.lepes or args.gyors:
         return kapu(args)
     rc, alap, _ = git('merge-base', args.alap or 'origin/main', 'HEAD')
-    dok, ok = dokumentum_diff(valtozasok_git(alap, 'HEAD') if rc == 0 else None, alap=alap if rc == 0 else None)
+    valt_git = valtozasok_git(alap, 'HEAD') if rc == 0 else None
+    if rc == 0 and not getattr(args, 'teljes', False) and not args.alap and csak_dokumentum_pr(
+            valt_git, lambda v: dokumentum_diff(v, alap=alap)):
+        print('push_elott: a PR teljes diffje csak dokumentum (naplok/, gyökér-*.md, dontesek/uj/, nyitott/uj/): gyors próba a teljes kapu helyett '
+              '(F276); a teljes kaput a CI adja, a merge zöld CI-hez kötött. Kényszerítés: --teljes.')
+        args.gyors = True
+        args.dok_pr = True
+        return kapu(args)
+    dok, ok = dokumentum_diff(valt_git, alap=alap if rc == 0 else None)
     if dok:
         print('push_elott: csak dokumentum-diff (%s): a teljes kapu a gép sora nélkül fut, lapot nem generál (F252).' % ok)
         return kapu(args)
@@ -1297,7 +1320,10 @@ def kapu(args):
                     json.dump({'fej': fej}, f)
             except OSError as exc:
                 print('FIGYELEM: a gyors pont nem menthető (%s): %s' % (gyors_ut, exc))
-        print('0 HIBA a gyors próbában. Ez NEM push előtti kapu: a PR előtt egyszer a teljes `python eszkozok/push_elott.py`.')
+        if getattr(args, 'dok_pr', False):
+            print('0 HIBA a gyors próbában: a csak dokumentumot érintő PR-hoz a push mehet (F276); a teljes kaput a CI adja, a merge zöld CI-hez kötött.')
+        else:
+            print('0 HIBA a gyors próbában. Ez NEM push előtti kapu: a PR előtt egyszer a teljes `python eszkozok/push_elott.py`.')
         return 0
     if args.reszleges and len(futo) < len(LEPES_AZON):
         print('0 HIBA: a push mehet (részleges mód: a kihagyott lépések zöldek az utolsó futásuk óta, a változás nem érinti őket).')

@@ -342,6 +342,24 @@ def kapuritkitas_teszt():
     fut_, _ = P.lepesek_futtatasa(zold, 'b' * 40, lambda a, b: [('M', 'adat/lapgen_sablonok.tsv')])
     ellenoriz(P.L_OSZTALY in fut_, 'F276: a sablontábla változása után az osztálykapu fut')
 
+    # F276 (3): a csak dokumentumot érintő PR gyors próbát kap (a teljes kaput a CI adja); adatot, kódot, sablont, törlést érintő diff teljes kaput
+    nem_lap = lambda f: (False, [])
+    nem_e28 = lambda f: False
+    dok = lambda v: P.csak_dokumentum_pr(v, lambda x: P.dokumentum_diff(x, lap_fn=nem_lap, e28_fn=nem_e28))
+    ellenoriz(dok([('M', 'naplok/F276_jelentes.md'), ('A', 'dontesek/uj/f276.md'), ('A', 'nyitott/uj/f276.md'), ('M', 'IRANY.md'),
+                   ('M', 'F276_KAPURITKITAS_BRIEF.md')]), 'F276 (3) jó példa: csak naplok, gyökér-*.md, dontesek/uj, nyitott/uj: gyors út')
+    ellenoriz(not dok([('M', 'naplok/F276_jelentes.md'), ('M', 'adat/lapgen_sablonok.tsv')]), 'F276 (3) rossz példa: adatot is érintő diff: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'eszkozok/push_elott.py')]), 'F276 (3) rossz példa: kód is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'lexikon/HAMART-001_TUDOMANYOS.md')]), 'F276 (3) rossz példa: lexikon/ is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'sablonok/a.md')]), 'F276 (3) rossz példa: sablon is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.tsv')]) and not dok([('M', 'naplok/x.py')]), 'F276 (3) rossz példa: naplok/ nem .md fájlja: teljes kapu')
+    ellenoriz(not dok([('D', 'naplok/x.md')]) and not dok([('R', 'naplok/x.md')]), 'F276 (3) rossz példa: törlés, átnevezés: teljes kapu')
+    ellenoriz(not dok([]) and not P.csak_dokumentum_pr(None), 'F276 (3) rossz példa: üres, olvashatatlan diff: teljes kapu')
+    ellenoriz(not dok([('M', 'dontesek/DONTESEK_x.md')]) and not dok([('M', 'eszkozok/README.md')]),
+              'F276 (3) rossz példa: más könyvtár .md-je: teljes kapu')
+    ellenoriz(not P.csak_dokumentum_pr([('M', 'naplok/x.md')], lambda v: (True and False, '')),
+              'F276 (3) a lapot vagy E28-at érintő doc-diff (dokumentum_diff hamis): teljes kapu')
+
     # a workflow-egyezés a sablon-osztalykapu workflow-t is figyeli
     with open(P.OSZTALYKAPU_WORKFLOW, encoding='utf-8') as f:
         ow = f.read()
