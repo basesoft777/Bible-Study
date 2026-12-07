@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "f665c7639"
+   "commit": "3e49c91a9"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8764,6 +8764,18 @@
     ],
     "sor": 1012,
     "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1085",
+    "feladat": "Kevesebb folyamat: kötegelt integrátor, kapuritkítás most, egy feladat egy session (2026-12-07)",
+    "kerdes": "Elfogadod a három lépést, két nap múlva méréssel?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1013,
+    "oszlopszam": 9,
     "fejlec_oszlopszam": 8
    }
   ],

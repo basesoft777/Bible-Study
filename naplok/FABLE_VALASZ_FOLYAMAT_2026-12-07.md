@@ -51,9 +51,9 @@ Együtt a folyamatrész becsülten 40% → 27–30%.
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 | --- | --- | --- |
-| 1 | Az integrátor kötegelve dolgozik: csak a szerkesztő szava és az eredményt hozó jelentés ébreszti, a várakozás alügynökön megy | DT-F276a |
+| 1 | Az integrátor kötegelve dolgozik: csak a szerkesztő szava és az eredményt hozó jelentés ébreszti, a várakozás alügynökön megy | DT1085 |
 | 2 | Kapuritkítás most: a teljes kapu PR-onként egyszer, az elavult fejen futó kapu gépileg leáll | #276 |
-| 3 | Egy feladat = egy session: 300 ezerbe férő brief, kód és nyers kimenet alügynökön, csere feladathatáron | DT-F276a |
-| 4 | Az integrátor cserehatára ne emelkedjen 600 ezerre; hosszú kontextus csak a gazdánál és a prózánál | DT-F276a |
-| 5 | Mérés két nap múlva (integrátor-arány, munka-arány, VPS-várakozás, session feladatonként) és döntési szabály | DT-F276a |
+| 3 | Egy feladat = egy session: 300 ezerbe férő brief, kód és nyers kimenet alügynökön, csere feladathatáron | DT1085 |
+| 4 | Az integrátor cserehatára ne emelkedjen 600 ezerre; hosszú kontextus csak a gazdánál és a prózánál | DT1085 |
+| 5 | Mérés két nap múlva (integrátor-arány, munka-arány, VPS-várakozás, session feladatonként) és döntési szabály | DT1085 |
 <!-- /JAVASLAT-MUTATO -->
