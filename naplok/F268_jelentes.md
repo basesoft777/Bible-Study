@@ -125,7 +125,7 @@ A 4. lépés ⛔: a szerkesztő jóváhagyja a hat utat és a sorrendjüket, a �
 
 **Mért lelet:** a mockup 4 kattintható artboarddal (két változat × telefon, asztal) kész; Jónás 1-ben a tartalmas szavak 48,7%-a közelítő. A 66 „kell” kártyából 53 kész, 12 bekötendő, 1 új; a kártyamunka 48,5 session-óra (×1,7), és vele a karcsú olvasó alulról 94–126 óra a felülről becsült 47–79 helyett.
 
-- Modell: `claude-opus-5-5` (kért: Opus, medium); a mockupot Sonnet-alágens építette. Alap: DT-F268o (a szerkesztő: „Igen, induljon”).
+- Modell: `claude-opus-5-5` (kért: Opus, medium); a mockupot Sonnet-alágens építette. Alap: DT1098 (a szerkesztő: „Igen, induljon”).
 - Mockup: `naplok/F268_OLVASO_TERV.md` 5.; számolás: `naplok/F268_ALULROL_SZAMOLAS_2026-12-07.md`, összefoglalója a `naplok/OLVASO_KARCSU_AJANLAS_2026-12-07.md` 5.-ben.
 - A briefben adott „249 tartalmas szó” az én hibám volt (a 249 a saját hivatkozás igehelyeinek száma): Jónás 1-ben 187 tartalmas szó van; az alágens a `meres` mezőből a helyeset írta.
 - Nyitott: a görgetési hossz leolvasása, a bírálat és az akadálymentességi ellenőrzés (a brief 5. lépése szerint a változatok után). ⛔ A választott változat és a kalauz sorsa a szerkesztőé; a 6–9. lépés nem indult.

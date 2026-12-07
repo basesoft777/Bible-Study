@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-07",
-   "commit": "753acc31a"
+   "commit": "2f27dc9df"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8953,6 +8953,18 @@
      "🟢"
     ],
     "sor": 1025,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1098",
+    "feladat": "Olvasó újraírása: az 5. lépés indítása, utána az alulról számolás (F268.5; 2026-12-07)",
+    "kerdes": "A 4. lépés jóváhagyása (DT1096) után mi jöjjön: az olvasóterv mockupja (5. lépés: Jónás 1 két állapota, a saját kereszthivatkozás jele a Jón 2:3 és 2:6 versen, a fejezetkalauz egy változata), vagy előbb a karcsú olvasó alulról számolt becslése a 66 „kell” kártyából?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1026,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
