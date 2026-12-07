@@ -3,7 +3,7 @@ feladat: 271
 cim: A KJV szavankénti Strong-rétegének licence és tiszta forrása (felmérés)
 kod: KJV_STRONG_LICENC
 tipus: felmeres
-allapot: fut
+allapot: lezarva
 fazis: folyamat
 munka: folyamat
 modell: opus
@@ -14,7 +14,7 @@ szerkeszto_szava: „tisztázzuk a licenszet a kjv kell” / „Igen, most” (2
 ad: egy jelentés, amely szó szerinti forrásidézettel megmondja, honnan jön és milyen licencű a mai KJV Strong-réteg, van-e nyílt licencű helyettesítője, és saját tiszta adatból mennyi építhető újra (mért arány egy mintán, ×1,7 becslés); a végén egy út ajánlása árral és haszonnal, és hogy kell-e levél a CrossWire-nek
 kovetkezo: "Te: az integrátor a jelentés ajánlásáról dönt, a levélről, a jogászról és a licencsorról a szerkesztő"
 olvas: [naplok/KJV_SZOVEG_M0.md, naplok/FORRASKIVEZETES_M0.md, naplok/ELLENOR_KJV_SZOVEG.md, naplok/F06_licenc.tsv, naplok/F06_kjv_asv.tsv, F228_KJV_TANU_BRIEF.md, DONTESEK.md, adat/licencek.tsv, konkordancia/KJV_Strongs_teljes.tsv, konkordancia/KJV_teljes_szoveg.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, adat/datasetek.tsv]
-ir: [naplok/KJV_STRONG_LICENC_FELMERES_2026-12-07.md, naplok/F271_jelentes.md]
+ir: [naplok/KJV_STRONG_LICENC_FELMERES_2026-12-07.md, naplok/F271_jelentes.md, naplok/F271_dontesek.md]
 fugg: []
 ---
 

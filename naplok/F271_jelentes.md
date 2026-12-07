@@ -75,10 +75,30 @@ ELTÉRÉS: 5 tétel
 
 A gépi oldal számai (616, 843, a hibafajták) belsőleg hibátlanul összeadódnak, de a repón kívüli szkript miatt nem reprodukálhatók.
 
+### Javítókör (1. és egyetlen, könnyített szint)
+
+Mind az öt tétel javítva, besorolás: valódi eltérés.
+
+1. **A saját út licencbizonyossága.** A felmérés 4. pontja kimondja: a Strong-rétegre a CrossWire engedélye nem kell, de a KJV-szöveg UK-beli Korona-joga (`kereskedelmi=feltetelesen`) mind a négy útnál megmarad. A kötelező megjelölés most mind a négy forrást megnevezi: Macula, TAGNT/TAHOT (STEPBible), lxx-morph.
+2. **A döntésfájl.** Elkészült a `naplok/F271_dontesek.md` (D1: az integrátori döntés szó szerint).
+3. **A KJV-szavak aránya.** Kimondva az első sorban és a 3.2-es táblában: 843 / 1 659 = 50,8% gépi címke, 616 / 1 659 = 37,1% egyező, a mai réteg maga 890 / 1 659 = 53,6%.
+4. **Proveniencia.** A 2. pont sora: „8 jelölt és 4 további repó”, a lekérés módja és a jelöltenkénti hash hiánya kimondva. A `manual` jelentése mindkét helyen megmagyarázva: kézi vezérlésű lekérés, nem a repó lekérdezőeszköze.
+5. **Jón 1:14 „thee”.** Javítva, és a „ship” példa is pontosítva: a mérce H5600.
+
+Ezen felül a nyitott N-F117c (a Jón 2:1 versmegfeleltetés) említése bekerült a 3.1 pontba.
+
+Újraellenőrzés nincs: a könnyített szint egy kört enged. A maradékról az integrátor dönt.
+
+Az ellenőr által nem ellenőrizhető pontok: az 1 659 szó és a gépi oldal számai a repón kívüli szkriptből jönnek, a sha256-a rögzítve; a webes idézeteket nem kérte le újra.
+
 ## 3. Zárás
 
-- **Elkészült:** a brief (`F271_KJV_STRONG_LICENC_BRIEF.md`) és a felmérés (`naplok/KJV_STRONG_LICENC_FELMERES_2026-12-07.md`).
-- **Mérés:** 72 vers; 616 / 890 (69,2%) egyező, 93,1% egyezés a közösen címkézett szavakon; 0 igazoltan nyílt kész réteg.
+- **Elkészült:**
+  - a brief (`F271_KJV_STRONG_LICENC_BRIEF.md`);
+  - a felmérés (`naplok/KJV_STRONG_LICENC_FELMERES_2026-12-07.md`);
+  - a döntésfájl (`naplok/F271_dontesek.md`);
+  - egy független ellenőrzés (ELTÉRÉS: 5 tétel) és egy javítókör, mind az öt javítva.
+- **Mérés:** 72 vers, 1 659 KJV-szó; 616 / 890 (69,2%) egyező, a KJV-szavakra vetítve 50,8% gépi címke, 93,1% egyezés a közösen címkézett szavakon; 0 igazoltan nyílt kész réteg.
 - **Nem változott:** az `adat/`, a `konkordancia/`, a `licencek.tsv` és a generátor; lapgen-teszt nem futott.
 - **Nyitott, a szerkesztőé:**
   - melyik utat választjuk;
