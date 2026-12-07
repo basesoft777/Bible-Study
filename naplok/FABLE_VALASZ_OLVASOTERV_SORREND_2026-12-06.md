@@ -61,20 +61,20 @@ A teljes 4. lépést nem hoznám előre: a jogosultság és a kiszolgálás mód
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 | --- | --- | --- |
-| 1 | A teljes blokk-jegyzék helyett egy karcsú „kínálat × út” tábla a 122 kártyából, a mockup elé, az utak jóváhagyásával együtt | DT-F268f; OLVASOTERV (2. lépés) |
-| 2 | Sorrend: döntéstábla → utak és kínálat → formapárosítás → ⛔ utak és „nem kell” → mockup, útpróba, teljes jegyzék, navigáció, építési sorrend | DT-F268f |
-| 3 | A jogosultság és a kiszolgálás módja (a teljes 4. lépés) nem jön előre, a mockup után marad | DT-F268f; OLVASOTERV (7. lépés) |
+| 1 | A teljes blokk-jegyzék helyett egy karcsú „kínálat × út” tábla a 122 kártyából, a mockup elé, az utak jóváhagyásával együtt | DT1088; OLVASOTERV (2. lépés) |
+| 2 | Sorrend: döntéstábla → utak és kínálat → formapárosítás → ⛔ utak és „nem kell” → mockup, útpróba, teljes jegyzék, navigáció, építési sorrend | DT1088 |
+| 3 | A jogosultság és a kiszolgálás módja (a teljes 4. lépés) nem jön előre, a mockup után marad | DT1088; OLVASOTERV (7. lépés) |
 | 4 | A hasznosság mércéje: út kérdésére válaszol; magyarul vagy „angol eredeti” jelöléssel; koppintásszám a Károli-szövegtől; előbb az, amit magyarul csak mi adunk | OLVASOTERV (2. lépés) |
 | 5 | Az egy út kérdésére sem válaszoló kártya a „nem kell” listára, egy sor indokkal | OLVASOTERV (2. lépés) |
 | 6 | A 47 mockup-elem a kártyákra vetítve, eredetjelöléssel; marad, ami bent maradt kártyát hordoz vagy navigáció; az 1–2 útnál többet nem szolgáló, más szoftverből vett elem kérdésként a szerkesztőhöz | OLVASOTERV (3. lépés) |
-| 7 | Az „elsődleges olvasó a kutató” (S19) forrása gyenge, az utak jóváhagyásakor megerősítendő | DT-F268j |
-| 8 | A szakasz-nézet (ma: vers nézet) és a mélységváltó kerüljön az utak közé | DT-F268g; OLVASOTERV (2. lépés, mélység-oszlop) |
+| 7 | Az „elsődleges olvasó a kutató” (S19) forrása gyenge, az utak jóváhagyásakor megerősítendő | DT1092 |
+| 8 | A szakasz-nézet (ma: vers nézet) és a mélységváltó kerüljön az utak közé | DT1089; OLVASOTERV (2. lépés, mélység-oszlop) |
 | 9 | Szabály a 18 be nem kötött táblára és a 40 lexikon-szakaszra (mi látszik a motívumból az alap olvasóban) | OLVASOTERV (2. lépés, „nem kell” lista) |
-| 10 | A fejezetkalauz kérdése (FM31) egy útban szerepeljen, különben csendben kiesik | DT-F268h |
+| 10 | A fejezetkalauz kérdése (FM31) egy útban szerepeljen, különben csendben kiesik | DT1090 |
 | 11 | A mockupok adata régi (2026-10-14); az új mockupnál a lefedettségi számok frissen | OLVASOTERV (5. lépés) |
-| 12 | A kirakat egysége a vers nézet; a kibontott rész ugyanennek a rétegnek az egész részre bekapcsolt állapota, először Jónás 1-en, nem külön lapfajta | DT-F268i |
-| 13 | Szóhasználat: „szakasz-nézet” helyett „vers nézet” és „kibontott rész” (DT971) | DT-F268i |
+| 12 | A kirakat egysége a vers nézet; a kibontott rész ugyanennek a rétegnek az egész részre bekapcsolt állapota, először Jónás 1-en, nem külön lapfajta | DT1091 |
+| 13 | Szóhasználat: „szakasz-nézet” helyett „vers nézet” és „kibontott rész” (DT971) | DT1091 |
 | 14 | A réteg alapállása a ritka és pontos jelentéspontú szavakat mutatja, a többi csukva, kapcsolóval (a szerkesztő döntése) | OLVASOTERV (5. lépés, a Jónás 1 mockupján a szerkesztő elé) |
 | 15 | Három kapcsoló ugyanazon a rétegen: jelentéspont, Károli-pár, LXX | OLVASOTERV (2. lépés, 6. út) |
-| 16 | A legolcsóbb döntő mérés: Jónás 1 valós adatból két állapotban, mobilon és asztalon; a közelítő szavak aránya, a görgetési hossz, a részfájl mérete; az útpróbában „mit ad ez, amit egy ingyenes BDB nem?” | DT-F268i; OLVASOTERV (5–6. lépés) |
+| 16 | A legolcsóbb döntő mérés: Jónás 1 valós adatból két állapotban, mobilon és asztalon; a közelítő szavak aránya, a görgetési hossz, a részfájl mérete; az útpróbában „mit ad ez, amit egy ingyenes BDB nem?” | DT1091; OLVASOTERV (5–6. lépés) |
 <!-- /JAVASLAT-MUTATO -->

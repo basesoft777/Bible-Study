@@ -20,7 +20,7 @@
 ### 2.1 Hogyan olvasd
 
 - **Az utak sorrendje** (az integrátor döntése, 2026-12-06, a pluszunk felmérése szerint; a szerkesztő: „igen újra vezessük át”): ige, szó, vers szavanként, motívum, keresés, telefon.
-- **Változat:** a terv a magyar változatra szól (a mérce: „magyarul ad választ”); az angol változat (biblialex.org/en) olvasójának útjai külön terv, később (N-F268r). Az angol szótárak (BDB, Thayer, SDBH, LSJ) tartalomként a magyar változatban is megmaradnak a szó-lapon, „angol eredeti” jelöléssel (DT991); csak az angol felület útjai későbbiek.
+- **Változat:** a terv a magyar változatra szól (a mérce: „magyarul ad választ”); az angol változat (biblialex.org/en) olvasójának útjai külön terv, később (N285). Az angol szótárak (BDB, Thayer, SDBH, LSJ) tartalomként a magyar változatban is megmaradnak a szó-lapon, „angol eredeti” jelöléssel (DT991); csak az angol felület útjai későbbiek.
 - **A mérce** (a brief 3. szakasza): egy kártya akkor kell, ha egy út kérdésére válaszol; magyarul ad választ, vagy „angol eredeti” jelölést kap (DT991); megmondható, hány koppintásra van a Károli-szövegtől. Rangsor: ★ = magyarul csak mi adjuk; a többit az olvasó máshol is megkapja.
 - **Mélység:** rövid / tanulmányi / teljes (a tervezőtábla javasolt fokozatai; a szerkesztő még nem erősítette meg, `F268_dontesi_lista.md` 1.4).
 - **Réteg:**
@@ -30,9 +30,9 @@
   - `R3` — szó-lap, teljes mélység: a szókártyáról tovább
   - `K` — keresőlap
   - `L` — lexikonlap (átlépés; nem az olvasó része)
-- **Alapállás:** be/ki az adott rétegen. Az alapnézet egyszerű, az apparátus rétegenként kapcsolható, az előfizetésen belül (DT-F268j): az `A0` rétegen alapból csak a Károli-szöveg, a navigáció és a saját kereszthivatkozás jele áll (DT-F268l pontosítja).
+- **Alapállás:** be/ki az adott rétegen. Az alapnézet egyszerű, az apparátus rétegenként kapcsolható, az előfizetésen belül (DT1092): az `A0` rétegen alapból csak a Károli-szöveg, a navigáció és a saját kereszthivatkozás jele áll (DT1094 pontosítja).
 - **Koppintás:** a Károli-szövegtől számolva (0 = az alapnézeten látszik).
-- A jogosultság és a kiszolgálás módja (statikus, kliens, szerver) itt nem szerepel: a 7. lépésé (DT-F268f).
+- A jogosultság és a kiszolgálás módja (statikus, kliens, szerver) itt nem szerepel: a 7. lépésé (DT1088).
 
 ### 2.2 1. út — Igét olvas
 
@@ -42,9 +42,9 @@
 |---|---|---|---|---|---|---|---|
 | 1.1 | Mit mond a szöveg? | `szoveg.karoli` | rövid | A0 | be | 0 |  |
 | 1.2 | Hol vagyok, hogyan lépek a következő fejezetre? | — | — | A0 | be | 0 | navigáció (FM1–3, 9); a 8. lépés |
-| 1.3 | Mi van ebben a fejezetben? (fejezetkalauz, DT-F268h) | — | rövid | A0 | ki | 1 | **hiány: nincs rá kártya a 122 között**; a régi mockup (FM31) a böngészőben számolta; új blokk-jelölt, a mockupon dől el (DT1075) |
+| 1.3 | Mi van ebben a fejezetben? (fejezetkalauz, DT1090) | — | rövid | A0 | ki | 1 | **hiány: nincs rá kártya a 122 között**; a régi mockup (FM31) a böngészőben számolta; új blokk-jelölt, a mockupon dől el (DT1075) |
 | 1.4 | Mit jelent ez a régies szó mai nyelven? | `biblia.modern` | rövid | A0 | ki | 1 | bibliaválasztó |
-| 1.5 | Hova utal ez a vers máshol a Bibliában? (Kereszthivatkozás panel, saját rész) | `vers.motivum` ★, `vers.kapcsolat` ★, `t.motivum_kapcsolatok` ★ | rövid | R2 | a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT-F268l); a panel az R2-n be | 0–1 | a panel elején a saját hivatkozás: a motívum többi helye (egy motívum minden helye a többire utal), a típusos kapcsolatok funkcióval, PaRDeS-szinttel és egy sor indoklással, a motívumközi kapcsolat; ma 249 igehelyen (1. szakasz) |
+| 1.5 | Hova utal ez a vers máshol a Bibliában? (Kereszthivatkozás panel, saját rész) | `vers.motivum` ★, `vers.kapcsolat` ★, `t.motivum_kapcsolatok` ★ | rövid | R2 | a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT1094); a panel az R2-n be | 0–1 | a panel elején a saját hivatkozás: a motívum többi helye (egy motívum minden helye a többire utal), a típusos kapcsolatok funkcióval, PaRDeS-szinttel és egy sor indoklással, a motívumközi kapcsolat; ma 249 igehelyen (1. szakasz) |
 | 1.6 | Ki ez a személy, hol ez a hely? | `vers.tipnr` | rövid | R1 | ki (névjel kapcsolóval) | 1 |  |
 | 1.7 | Hogyan idézem pontosan? | — | — | A0 | be | 1 | kezelő (FM18), nincs kártya |
 | 1.8 | Mit mondanak a hagyományos kereszthivatkozás-gyűjtemények? (Kereszthivatkozás panel, külső rész) | `vers.kh` ★, `vers.tsk` | rövid | R2 | be a panelen, a saját rész alatt; az A0-n a jelük ki | 1 | a Károli saját kereszthivatkozása és a TSK külső forrásként, forrásjelöléssel; a TSK szavazat szerinti sorrendben (N282) |
@@ -75,7 +75,7 @@
 
 ### 2.4 3. út — Egy verset szavanként tanulmányoz (vers nézet; kibontott rész)
 
-*Egy verset nyit ki az apparátusával; ugyanez a réteg egész részre bekapcsolva a kibontott rész (DT-F268i). Három kapcsoló: jelentéspont, Károli-pár, LXX.*
+*Egy verset nyit ki az apparátusával; ugyanez a réteg egész részre bekapcsolva a kibontott rész (DT1091). Három kapcsoló: jelentéspont, Károli-pár, LXX.*
 
 | # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
 |---|---|---|---|---|---|---|---|
@@ -86,7 +86,7 @@
 | 3.5 | Mit tett a görög fordító? (LXX kapcsoló) | `vers.lxx_csempe`, `vers.lxx_szavak`, `vers.macula_gorog`, `vers.lxx_dontes` ★, `vers.lxx_tobblet`, `biblia.lxx` | tanulmányi | R2 | ki | 1 | az LXX-párosítás 78,6%-os: valódi rés (Fable, 2. kérdés); az LXX-többlet 106 jelölt sora betöltésre vár |
 | 3.6 | Ugyanazt a görög szöveget fordította-e a Károli, mint a mai kritikai szöveg? | `vers.valtozat` ★ | tanulmányi | R2 | be, csak eltérésnél | 1 | 2 857 Károli-szó 1 580 ÚSZ-versben TR-olvasaton (új kártya); magyarul sehol nincs |
 | 3.7 | Más-e itt a versszám, mint a héberben, az angolban vagy a görögben? | `vers.versszamozas` ★, `vers.lxx_versszam` ★ | rövid | R2 | be, csak eltérésnél | 1 | a Károli–héber versmegfeleltetés egyik mockup-elemen sem állt (Fable, 1. kérdés) |
-| 3.8 | Hogyan látszik mindez egy egész részen? | — | tanulmányi | R2 | ki (rész-kapcsoló) | 1 | kibontott rész: a fenti kártyák egész részre; először Jónás 1 (DT-F268i); a görgetési hossz és a részfájl mérete mérési pont |
+| 3.8 | Hogyan látszik mindez egy egész részen? | — | tanulmányi | R2 | ki (rész-kapcsoló) | 1 | kibontott rész: a fenti kártyák egész részre; először Jónás 1 (DT1091); a görgetési hossz és a részfájl mérete mérési pont |
 
 ### 2.5 4. út — Egy motívumot követ végig (kis rész)
 
@@ -94,7 +94,7 @@
 
 | # | Az olvasó kérdése | Válaszoló kártya | Mélység | Réteg | Alapállás | Koppintás | Megjegyzés |
 |---|---|---|---|---|---|---|---|
-| 4.1 | Tartozik-e ez a vers egy motívumhoz? | `vers.motivum` ★, `t.igehely_tartomany` | rövid | R2 | a jel az A0-n be (a saját kereszthivatkozás jele, DT-F268l), a motívumsor az R2-n be | 0–1 | a tartomány-tábla adatként oldja fel a „1Móz 14:18-20” alakot |
+| 4.1 | Tartozik-e ez a vers egy motívumhoz? | `vers.motivum` ★, `t.igehely_tartomany` | rövid | R2 | a jel az A0-n be (a saját kereszthivatkozás jele, DT1094), a motívumsor az R2-n be | 0–1 | a tartomány-tábla adatként oldja fel a „1Móz 14:18-20” alakot |
 | 4.2 | Mi ez a motívum röviden? | `lex.kivonat` ★ | rövid | R2 | be | 1 | a motívumsor a motívum nevét és a kivonat első mondatát azonnal mutatja (2.11 A; jóváhagyva 2026-12-07) |
 | 4.3 | Mely más helyek tartoznak ugyanehhez a motívumhoz, és miért? | `vers.motivum` ★, `vers.kapcsolat` ★ | rövid | R2 | be | 1 | a Kereszthivatkozás panel saját része (1.5): a motívum többi helye és a típusos kapcsolatok indoklással |
 | 4.4 | Van-e tanulmány erről a versről? | `vers.tanulmany` ★ | rövid | R2 | be | 1 |  |
@@ -296,9 +296,9 @@
 
 | ★ kártya | Legkisebb koppintás alapállásban | Előfordulás: kérdés · réteg · alapállás · koppintás |
 |---|---|---|
-| `t.motivum_kapcsolatok` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT-F268l); a panel az R2-n be · 0–1 |
-| `vers.kapcsolat` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT-F268l); a panel az R2-n be · 0–1; 4.3 · R2 · be · 1 |
-| `vers.motivum` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT-F268l); a panel az R2-n be · 0–1; 4.1 · R2 · a jel az A0-n be (a saját kereszthivatkozás jele, DT-F268l), a motívumsor az R2-n be · 0–1; 4.3 · R2 · be · 1; 5.5 · K · be · 1 |
+| `t.motivum_kapcsolatok` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT1094); a panel az R2-n be · 0–1 |
+| `vers.kapcsolat` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT1094); a panel az R2-n be · 0–1; 4.3 · R2 · be · 1 |
+| `vers.motivum` | 0 | 1.5 · R2 · a jel az A0-n be, ahol saját hivatkozás van (a szerkesztő iránya, DT1094); a panel az R2-n be · 0–1; 4.1 · R2 · a jel az A0-n be (a saját kereszthivatkozás jele, DT1094), a motívumsor az R2-n be · 0–1; 4.3 · R2 · be · 1; 5.5 · K · be · 1 |
 | `kereses.heber` | 1 | 5.4 · K · be · 1 |
 | `lex.kivonat` | 1 | 4.2 · R2 · be · 1 |
 | `szo.bdb_apparatus` | 1 | 2.3 · R1 · be · 1; 2.9 · R3 · be · 2 |
@@ -320,7 +320,7 @@
 | `vers.versszamozas` | 1 | 3.7 · R2 · be, csak eltérésnél · 1 |
 | `t.bdb_karoli` | 2 | 2.10 · R3 · be (a szócikk igehelyeinél) · 2 |
 
-**Lelet:** a 23 ★ kártyából alapállásban az alapnézeten (A0) **3 jelzéssel látszik** (`t.motivum_kapcsolatok`, `vers.kapcsolat`, `vers.motivum`: a saját kereszthivatkozás jele, DT-F268l); 19 egy koppintásra van, **1 csak kettőre** (`t.bdb_karoli`). Egy koppintásra, de csak kikapcsolt rétegen: `vers.lxx_dontes`, `vers.nyelvtani`. Kérdés-szinten 2 koppintásra van: 2.9, 2.10, 2.15.
+**Lelet:** a 23 ★ kártyából alapállásban az alapnézeten (A0) **3 jelzéssel látszik** (`t.motivum_kapcsolatok`, `vers.kapcsolat`, `vers.motivum`: a saját kereszthivatkozás jele, DT1094); 19 egy koppintásra van, **1 csak kettőre** (`t.bdb_karoli`). Egy koppintásra, de csak kikapcsolt rétegen: `vers.lxx_dontes`, `vers.nyelvtani`. Kérdés-szinten 2 koppintásra van: 2.9, 2.10, 2.15.
 
 **Javaslat: hol jelenjen meg az erősség előbb**
 
@@ -332,15 +332,15 @@
 | `vers.kapcsolat`, `t.motivum_kapcsolatok` (1.5, 4.3) | 2 koppintás, ki | **átvezetve:** 1 koppintás, be, a Kereszthivatkozás panel saját részében, funkcióval és indoklással | a panel adata versenként (86 kapcsolat-sor, 4 motívumközi sor) | a saját kereszthivatkozás egy koppintásra |
 | `szo.ebben`, `vers.jelentespont` (2.2) | 1 koppintás | marad 1, a szókártya első sora (az átdolgozás már ide tette) | — | a legerősebb plusz az első koppintásra |
 | `t.bdb_karoli` (2.10) | 2 koppintás | marad 2: teljes mélység, előfizetés; a Károli-alakok (2.6, ★) egy koppintásra már adják a Károli felőli képet | — | — |
-| `vers.lxx_dontes`, `vers.nyelvtani`, `vers.morf_hu` (3.4–3.5) | 1, ki | marad ki: a vers nézet tanulmányi kapcsolói (DT-F268i) | — | — |
+| `vers.lxx_dontes`, `vers.nyelvtani`, `vers.morf_hu` (3.4–3.5) | 1, ki | marad ki: a vers nézet tanulmányi kapcsolói (DT1091) | — | — |
 
-*B) Az alapnézet jele (a szerkesztő iránya, 2026-12-07; DT-F268l, a DT-F268j-t pontosítja):* az alapnézet egyszerű marad, de a saját kereszthivatkozás jele alapból látszik a versmargón, ahol a versnek motívuma vagy kapcsolata van: ma 249 igehelyen (246 motívumhely és 3 csak kapcsolati végpont: `1Pét 2:9`, `Ézs 24:10`, `Ézs 45:18`). A jel a szöveghez nem nyúl; a Károli-KH, a TSK és a Károli-pár aláhúzása alapból ki marad. Az „alapból be” részletét a mockup mutatja: Jónás 1-ben nincs ilyen vers, Jónás 2-ben a 2:3 és a 2:6.
+*B) Az alapnézet jele (a szerkesztő iránya, 2026-12-07; DT1094, a DT-F268j-t pontosítja):* az alapnézet egyszerű marad, de a saját kereszthivatkozás jele alapból látszik a versmargón, ahol a versnek motívuma vagy kapcsolata van: ma 249 igehelyen (246 motívumhely és 3 csak kapcsolati végpont: `1Pét 2:9`, `Ézs 24:10`, `Ézs 45:18`). A jel a szöveghez nem nyúl; a Károli-KH, a TSK és a Károli-pár aláhúzása alapból ki marad. Az „alapból be” részletét a mockup mutatja: Jónás 1-ben nincs ilyen vers, Jónás 2-ben a 2:3 és a 2:6.
 
 ## 3. Formapárosítás: a 47 mockup-elem a kártyákra vetítve
 
 **Lelet:** a 47 elemből **36 marad**, **10 nem kell**, **1 a mockupon dől el** (a fejezetkalauz). Eredet: 18 saját adat, 15 más szoftver mintája (saját adattal), 14 navigáció vagy kezelő. A korábbi 14 kérdés-elem az ajánlás szerint dőlt el, mert a szerkesztő 2026-12-07-én külön nem szólt róluk (a KWIC hét eleme a szó-lap teljes mélységén marad; a 35. a bibliaválasztó oszlopaival, köztük a KJV-vel).
 
-*Szabály (a Fable szerint): marad, ami legalább egy bent maradt kártyát hordoz, vagy navigáció; az 1–2 útnál többet nem szolgáló, más szoftverből vett elem kérdés. A más szoftver mintáját az F-sorok adják (`OLVASO_FELULET_STATIKUSAN` 2.: V1→F7, V2→F9, V3→F1, V5→F15, V8→F2; a KWIC→F6 saját olvasat). A 10a és a 30 más szoftver mintája, de marad: a kibontott rész kapcsolója és formája, erről a DT-F268i már döntött.*
+*Szabály (a Fable szerint): marad, ami legalább egy bent maradt kártyát hordoz, vagy navigáció; az 1–2 útnál többet nem szolgáló, más szoftverből vett elem kérdés. A más szoftver mintáját az F-sorok adják (`OLVASO_FELULET_STATIKUSAN` 2.: V1→F7, V2→F9, V3→F1, V5→F15, V8→F2; a KWIC→F6 saját olvasat). A 10a és a 30 más szoftver mintája, de marad: a kibontott rész kapcsolója és formája, erről a DT1091 már döntött.*
 
 | FM | Elem | Eredet | Hordozott kártya | Út | Sors | Megjegyzés |
 |---|---|---|---|---|---|---|
@@ -353,13 +353,13 @@
 | 7 | Gyorsugró: „ebben a fejezetben” | navigáció / kezelő | `kereses.frazis` | 5 | marad |  |
 | 8 | Gyorsugró: a teljes Károli szövege | saját adat | `kereses.szo`, `kereses.frazis` | 5 | marad |  |
 | 9 | ‹ › fejezetlépés, `[` `]` | navigáció / kezelő | — | 1 | marad |  |
-| 10a | Nézet: Interlineáris | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti` | 3 | marad | a kibontott rész kapcsolója (DT-F268i) |
+| 10a | Nézet: Interlineáris | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti` | 3 | marad | a kibontott rész kapcsolója (DT1091) |
 | 10b | Nézet: Munkaasztal | navigáció / kezelő | — | — | nem kell | nincs specifikációja, kártyát nem hordoz |
 | 11 | Téma (rendszer/világos/sötét) | navigáció / kezelő | — | 6 | marad |  |
 | 12 | Hozzáférési szint-váltó | navigáció / kezelő | — | — | nem kell | mockup-segéd: a valódi olvasóban a szintet a jogosultság adja (DT990) |
 | 14 | Forrás-, számláló- és útmutató-doboz | saját adat | — | — | nem kell | kártyát nem hordoz; ajánlás: nem kell, a forrás és az „angol eredeti” jelölés a blokk saját fejlécében áll (DT991); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 15 | Jelölő-chipek: kapcsolt szavak, kereszthivatkozás, motívum, témák | saját adat | `szoveg.par` ★, `vers.kh` ★, `vers.tsk`, `vers.motivum` ★, `vers.nave` | 1, 2, 4 | marad | ezek a rétegkapcsolók; a „témák” chip a vers.nave kérdésével dől el |
-| 16 | Vers-margójelek `↗n #n Mn` | saját adat | `vers.motivum` ★, `vers.kapcsolat` ★, `vers.kh` ★, `vers.tsk` | 1, 4 | marad | a saját kereszthivatkozás jele az A0-n alapból be, ahol a versnek motívuma vagy kapcsolata van (249 igehely; a szerkesztő iránya, DT-F268l); a Károli-KH és a TSK jele ki; a számot a generátor írja (a mockup 3,6 MB-ot elemzett a böngészőben) |
+| 16 | Vers-margójelek `↗n #n Mn` | saját adat | `vers.motivum` ★, `vers.kapcsolat` ★, `vers.kh` ★, `vers.tsk` | 1, 4 | marad | a saját kereszthivatkozás jele az A0-n alapból be, ahol a versnek motívuma vagy kapcsolata van (249 igehely; a szerkesztő iránya, DT1094); a Károli-KH és a TSK jele ki; a számot a generátor írja (a mockup 3,6 MB-ot elemzett a böngészőben) |
 | 17 | Vers-műveletek: Részletek, Kereszthiv. (n), Témák (n) | saját adat | `vers.karoli`, `vers.tsk`, `vers.nave` | 1, 3 | marad | a vers nézet nyitója |
 | 18 | Másolás forrással | navigáció / kezelő | — | 1 | marad |  |
 | 19 | Szóra koppintás → lebegő szókártya | saját adat | `szo.ebben` ★, `vers.par` ★, `szo.szotar`, `szo.bdb_apparatus` ★, `szo.karoli_alakok` ★, `szo.elofordulas` | 2, 6 | marad | elöl a versre érvényes jelentés (2.2) |
@@ -373,8 +373,8 @@
 | 27 | Jobb szélső előfordulás-sáv | más szoftver mintája (F7), saját adattal | `szo.elofordulas` | 2 | nem kell | ajánlás: nem kell (a 26 elég; telefonon nincs helye); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 28 | Kereszthivatkozás-előnézet hoverre és koppintásra | más szoftver mintája (F9), saját adattal | `vers.kh` ★, `vers.tsk` | 1 | marad | ajánlás: marad (megspórol egy lapváltást); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 29 | „Szövegek megjelenítése a hivatkozások alatt” | más szoftver mintája (F9), saját adattal | `vers.kh` ★, `vers.tsk` | 1 | nem kell | ajánlás: nem kell (a 28 elég); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
-| 30 | Interlineáris sor és kapcsoló | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.jelentespont` ★ | 3 | marad | a kibontott rész formája (DT-F268i) |
-| 31 | Fejezet-kalauz, 5 kártya, kattintható sávok | más szoftver mintája (F15) | — | 1 | a mockupon | kártyája nincs a 122 között; a mockupon dől el (DT1075, DT-F268h); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
+| 30 | Interlineáris sor és kapcsoló | más szoftver mintája (F1), saját adattal | `vers.heber_csempe`, `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.jelentespont` ★ | 3 | marad | a kibontott rész formája (DT1091) |
+| 31 | Fejezet-kalauz, 5 kártya, kattintható sávok | más szoftver mintája (F15) | — | 1 | a mockupon | kártyája nincs a 122 között; a mockupon dől el (DT1075, DT1090); az ajánlás szerint (a szerkesztő 2026-12-07-én külön nem szólt) |
 | 32 | Elemzés fül (szavankénti táblázat) | saját adat | `vers.par` ★, `vers.eredeti`, `vers.morf_hu` ★, `vers.nyelvtani` ★, `vers.gorog_morf` | 3 | marad | a 30-cal egy réteg két formája; a mockup választ |
 | 33 | ◆ nevek és névkártya | saját adat | `vers.tipnr` | 1 | marad |  |
 | 34 | „nevek” chip | saját adat | `vers.tipnr` | 1 | marad | a 33 kapcsolója |
@@ -411,7 +411,7 @@
 | 18 | Károli-rejtett kapcsolat (⚠) | A | lexikonlap | (2.6) | — | motívumhoz kötött ítélet (`lex.4_14`), a lexikonlapé; az olvasóban a Károli-alakok (2.6) a nyers adatot adják |
 | 19 | hamis magyar párhuzam (⚠) | A | olvasó | 2.16, 5.3 | `szo.karoli_alakok` ★ | új útkérdés (2.16) |
 | 7 | vers → motívumok | A | olvasó | 1.5, 4.1 | `vers.motivum` ★ | a Kereszthivatkozás panel saját része |
-| 17 | vers-lap: minden egy képernyőn | A | olvasó | 3. út | `vers.karoli`, `vers.par` ★, `vers.jelentespont` ★ | a vers nézet (DT-F268i) |
+| 17 | vers-lap: minden egy képernyőn | A | olvasó | 3. út | `vers.karoli`, `vers.par` ★, `vers.jelentespont` ★ | a vers nézet (DT1091) |
 | 22 | PaRDeS négy mélység (négy sáv a vers-lapon) | A | olvasó, részben | 1.5 | `vers.motivum` ★, `vers.kapcsolat` ★ | az ajánlás szerint: négy sáv nincs, a szint szövegként a saját hivatkozás sorában; mért: az előfordulás-sorok 218 / 251-én (86,9%) és a kapcsolat-sorok 86 / 86-án van szint |
 | 9 | vers → kapcsolatok indoklással | A | olvasó | 1.5, 4.3 | `vers.kapcsolat` ★ | a panel saját része; mért: 86 kapcsolat-sor, mindnek van funkciója, 71-nek indoklása |
 | 11 | TSK + státusz (beépítve / elutasítva / nyitott) | A | olvasó + lexikonlap | 1.8 | `vers.tsk` | a TSK az olvasóban; a státusz a motívumvizsgálat döntése, a lexikonlapé (`lex.6_minosites`) |
@@ -436,7 +436,7 @@
 
 ## 4. A szerkesztő döntése (⛔): jóváhagyva
 
-**Jóváhagyva:** a szerkesztő, 2026-12-07, az integrátoron át, szó szerint: „Igen, mind a négyet”, erre a kérdésre: „Jóváhagyod az olvasóterv négy pontját az ajánlás szerint?” (DT-F268n). A négy pont: (1) a hat út és sorrendjük (2.2–2.7: ige, szó, vers szavanként, motívum, keresés, telefon); (2) a Kereszthivatkozás panel (1.5, 1.8) és az alapnézet jele (2.11 B, DT-F268l), a 2.11 A szerint a `lex.kivonat` 2 → 1 koppintás; (3) a „nem kell” lista (2.9, 66 kártya); (4) a `vers.bsb` és a `vers.nave`: nem kell (2.10). A szerkesztőnek elmondott pontosítás: a „nem kell” lista adatot nem töröl (2.9 eleje); az angol szótárak tartalomként megmaradnak, csak az angol felület útjai későbbiek (2.1). A 3. szakasz 14 eleme és a 3b korábbi „nincs helye” listája az ajánlás szerint dőlt el. Az 5. lépésről (mockup) az integrátor szól.
+**Jóváhagyva:** a szerkesztő, 2026-12-07, az integrátoron át, szó szerint: „Igen, mind a négyet”, erre a kérdésre: „Jóváhagyod az olvasóterv négy pontját az ajánlás szerint?” (DT1096). A négy pont: (1) a hat út és sorrendjük (2.2–2.7: ige, szó, vers szavanként, motívum, keresés, telefon); (2) a Kereszthivatkozás panel (1.5, 1.8) és az alapnézet jele (2.11 B, DT1094), a 2.11 A szerint a `lex.kivonat` 2 → 1 koppintás; (3) a „nem kell” lista (2.9, 66 kártya); (4) a `vers.bsb` és a `vers.nave`: nem kell (2.10). A szerkesztőnek elmondott pontosítás: a „nem kell” lista adatot nem töröl (2.9 eleje); az angol szótárak tartalomként megmaradnak, csak az angol felület útjai későbbiek (2.1). A 3. szakasz 14 eleme és a 3b korábbi „nincs helye” listája az ajánlás szerint dőlt el. Az 5. lépésről (mockup) az integrátor szól.
 
 ## 5. Az elrendezés mockupon (2026-12-07)
 
