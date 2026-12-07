@@ -7,7 +7,8 @@ fazis: folyamat
 modell: opus
 sav: SYSTEMS
 munka: folyamat
-allapot: brief_kell
+allapot: lezarva
+lezarva_osszegzes: kiváltja az F272 (DONTESFAJL_KAPU, PR #1075): a döntésfájl tartalma szerint döntő lapgen-kapu; a csak helyőrző-döntést hozó doku-push sor és lapgen-tesztsor nélkül megy (a szerkesztő, 2026-12-07: „Igen, készüljön”)
 alap: PR #1002 merge-e után
 merce_vakfolt: a sor nélküli út csak a push idejét rövidíti, azt nem méri, hogy a lap a kihagyott döntéssorokból valóban nem olvas
 szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” (2026-12-03, chat, az integrátoron át)
