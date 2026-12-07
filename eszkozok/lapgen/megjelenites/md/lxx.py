@@ -190,7 +190,9 @@ def _szo_mondat(ny, mondat, szo_nagy):
 def _tars_elem(ny, elem):
     if elem.szo.alak is None or elem.szo.kiejtes is None:
         raise ValueError('4.6: a(z) %s társnak nincs szótári alakja vagy kiejtése: az ág nincs portolva' % elem.szo.strong)
-    if elem.glossza is None:
+    if elem.tulajdonnevi:   # mint az 5. szakasz `_hivatkozas`-a: Strong és szólap nélkül a kiejtés (F270, HF35–HF37)
+        hiv = elem.szo.kiejtes
+    elif elem.glossza is None:
         hiv = ny.s('s5.strong.glossza_nelkul', kiejtes=elem.szo.kiejtes, strong=elem.szo.strong)
     else:
         hiv = ny.s('s5.strong', kiejtes=elem.szo.kiejtes, strong=elem.szo.strong, glossza=elem.glossza)

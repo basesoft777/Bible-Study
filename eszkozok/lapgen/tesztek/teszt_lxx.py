@@ -36,14 +36,14 @@ class Osszevetes(unittest.TestCase):
                                                  fuggoben=13, szamozas=1))
         self.assertEqual([s.kod for s in m.par_szavak], ['H0779', 'H7843'])
 
-    def test_egy_merce_a_szavankenti_osszeg_az_osszesites(self):
-        """A 4.6 szavankénti számai ugyanabból az ítéletsorból jönnek (egyszavas soroknál az összeg a teljes)."""
+    def test_szavankent_a_szo_sajat_versein(self):
+        """F270: a 4.6 szavankénti számlálója a szó saját versein áll (a tartomány szó nélküli verse nem számít), a
+        szavankénti száma a szó versszáma, és legfeljebb az összesítés."""
         m = modell('HAMART-001')
-        for it in LX.Itelet:
-            if it is LX.Itelet.FUGGOBEN:
-                continue   # a tematikus (szó nélküli) sorok ítélete egy szóhoz sem tartozik
-            self.assertEqual(sum(getattr(sz.szamlalo, it.value) for sz in m.szavankent),
-                             getattr(m.szamlalo, it.value), it)
+        szo_versek = dict(m.szo_versek)
+        for sz in m.szavankent:
+            self.assertEqual(sz.szamlalo.osszes(), len(szo_versek[sz.strong]), sz.strong.kod)
+            self.assertLessEqual(sz.szamlalo.osszes(), m.szamlalo.osszes())
 
     def test_jellemzo_sorok(self):
         m = modell('HAMART-001')
@@ -103,19 +103,20 @@ class Gk04(unittest.TestCase):
             self.assertIn(konfig.NEZET_TUDOMANYOS, kozos.lap_keszit(azonosito).nezetek)
 
     def test_lxx_egyezes_kapu(self):
+        from lapgen.szamitas.szotari_tipusok import Szo
+        from lapgen.szoveg import Strong
         sz = LX.Szamlalo(egyezo=4, szocsalad=2, eltero=1, nincs_par=3, minusz=0, fuggoben=0, szamozas=0)   # 10 vers
-        def m(n):
-            return LX.SzoMondat(None, LX.Szamlalo(egyezo=0, szocsalad=0, eltero=0, nincs_par=n, minusz=0, fuggoben=0,
-                                                  szamozas=0), False)
+        s1, s2 = Strong('H0001'), Strong('H0002')
+        def m(strong, n):
+            return LX.SzoMondat(Szo(strong, None, None), LX.Szamlalo(egyezo=0, szocsalad=0, eltero=0, nincs_par=n,
+                                                                     minusz=0, fuggoben=0, szamozas=0), False)
         motivum = MotivumId('X-001')
-        LX.egyezes_kapu((m(6), m(4)), sz, False, motivum)            # egyes szavas: az összeg a versek száma
+        LX.egyezes_kapu((m(s1, 6), m(s2, 4)), sz, {s1: 6, s2: 4}, motivum)    # a szó saját versszáma
+        LX.egyezes_kapu((m(s1, 10), m(s2, 10)), sz, {s1: 10, s2: 10}, motivum)   # szópár: mindkét szó a 10 versben
         with self.assertRaises(LX.KapuHiba):
-            LX.egyezes_kapu((m(6), m(5)), sz, False, motivum)
-        LX.egyezes_kapu((m(10), m(10)), sz, True, motivum)           # szópáros: minden tag minden versben
+            LX.egyezes_kapu((m(s1, 6), m(s2, 5)), sz, {s1: 6, s2: 4}, motivum)   # nem a szó versszáma
         with self.assertRaises(LX.KapuHiba):
-            LX.egyezes_kapu((m(10), m(9)), sz, True, motivum)
-        with self.assertRaises(LX.KapuHiba):
-            LX.egyezes_kapu((m(5), m(5)), sz, True, motivum)        # szópárnál az összeg nem mérce
+            LX.egyezes_kapu((m(s1, 11),), sz, {s1: 11}, motivum)                 # több, mint az összesítés
 
 
 def _sz(egyezo=0, szocsalad=0, eltero=0, nincs_par=0, fuggoben=0):

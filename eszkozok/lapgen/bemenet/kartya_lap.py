@@ -189,7 +189,7 @@ class Kornyezet:
 def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
     g = k.g
     thayer = szotar == SZOTAR_THAYER
-    glossza_fn = szotari_glossza.thayer_glossza if thayer else szotari_glossza.olvasoi_glossza
+    glossza_fn = szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza
     szocikkek, _elnyelt = fa
     fa_kulcsok = {sk for sz in szocikkek for sk, _j, _h, _a, _f in sz['szakaszok']}
     kint = [(v, kk) for v, kk in p.vers_pont if kk[1] not in (_FEJ, _TAGOLATLAN) and kk not in fa_kulcsok]
@@ -214,12 +214,15 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             behuz = 1
         if not sz['szakaszok']:
             fej_hu = sz['fej'][2] if sz['fej'] else ''
-            cimke = g.cimke(szotar, strong.kod, (sz['bdb_id'], _FEJ))
+            if thayer:     # a 2. táblával közös döntés (F270.B-4): a fej-címke, híján a fej meghatározása
+                _tag, cimke, gl = g.thayer_tagolatlan(strong.kod, k.forditasok, fa)
+            else:
+                cimke, gl = g.cimke(szotar, strong.kod, (sz['bdb_id'], _FEJ)), None
+                if cimke is None:
+                    gl = gerinc_be._fej_glossza(fej_hu or '')
             if cimke is not None:            # a tagolatlan szócikk jóváhagyott meghatározása (B16; O62)
                 gl = cimke
             else:
-                gl = (szotari_glossza.thayer_fej_glossza(fej_hu or '') if thayer
-                      else gerinc_be._fej_glossza(fej_hu or ''))
                 gl = _forras_ertek(k, szotar, strong, gl, fej_hu, _fv(sz, sz['fej'])) if gl else None
             kk = (sz['bdb_id'], _TAGOLATLAN)
             nevek[kk] = PontNev('tagolatlan', szocikk=szocikk, glossza=gl)
@@ -461,7 +464,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.olvasoi_glossza)(jel, cimke, hu)
+            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
             if not gl and not thayer:
                 gl = K.gondolatjel_utani_glossza(hu)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None
@@ -486,14 +489,15 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
     return ki
 
 
-def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo):
+def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     """Egy héber szó BDB-kártyája. `versek`: a szó motívumbeli versei (Károli-kulcsok, a sorok rendjében);
-    `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje)."""
+    `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje); `kut_versek`: {vers kódja:
+    kutatói kulcs} a kétszer álló szó pontjához (F270, HF12)."""
     g, st = k.g, strong.kod
     fa = g.kartya_fa(st)
     szocikkek, elnyelt = fa
     _tiltott_kapu(k, strong, szocikkek, SZOTAR_BDB)
-    p = K.bdb_pontok(g, st, versek, kut_kulcsok, fa)
+    p = K.bdb_pontok(g, st, versek, kut_kulcsok, fa, kut_versek)
     hiv_db = K.hivatkozas_szam(g, st, fa)
     tobb = len(szocikkek) > 1
     app = []

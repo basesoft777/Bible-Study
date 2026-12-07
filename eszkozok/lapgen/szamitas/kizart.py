@@ -226,8 +226,11 @@ def szamit(korny):
     egyedi = dict(v.csoport_egyedi)
     csoport_elso = dict(v.csoport_elso)
 
+    konyvek = b63_konyvek(b)
+
     def hely(s):
-        return _lathato_hely(s, csoport_elso)
+        # a lapra a B63 könyvalakja kerül (a Károli-fájl `Sir` alakja `JSir`; F270, F241-K6)
+        return konyvek.lap_igehely(_lathato_hely(s, csoport_elso))
 
     szavak = {}
 
@@ -238,15 +241,15 @@ def szamit(korny):
         return tuple(szavak[st] for st in strongok)
 
     # a táblák sorai és az okok példái kánoni sorrendben (F241.Z16, O52); a döntésnapló sorrendje a számításé
-    konyvek = b63_konyvek(b)
     kanoni = sorted(sorok_be, key=lambda s: konyvek.kanoni_kulcs(hely(s)))
     # az okok táblája: a vizsgálat modelljének okai versszám szerint, egyenlőségnél a címke szerint
     peldak = {}
     for s in kanoni:
         if s.ok is not None:
             lista = peldak.setdefault(s.ok.cimke.ertek, [])
-            if s.igehely not in lista and len(lista) < konfig.KIZART_PELDA_DB:
-                lista.append(s.igehely)
+            lap = konyvek.lap_igehely(s.igehely)
+            if lap not in lista and len(lista) < konfig.KIZART_PELDA_DB:
+                lista.append(lap)
     okcsoportok = {}
     for o in v.csoport_okok + v.egyen_okok:
         kulcs = o.ok

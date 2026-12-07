@@ -96,7 +96,8 @@ def _okcsoport(ok, versszam, versek, konyvek, peldak=()):
     html_ben(ok.megjegyzes)
     return OkCsoport(ok=proza(ok.cimke), leiras=proza(ok.megjegyzes if ok.megjegyzes is not None else ok.cimke),
                      versszam=versszam,
-                     versek=tuple(sorted((dontes_be.vers_igehely(v) for v in versek), key=konyvek.kanoni_kulcs)),
+                     versek=tuple(konyvek.lap_igehely(h) for h in sorted((dontes_be.vers_igehely(v) for v in versek),
+                                                                         key=konyvek.kanoni_kulcs)),
                      peldak=tuple(peldak))
 
 
@@ -184,13 +185,13 @@ def szamit(korny):
         for hely in sorted(csoport_peldak[kulcs], key=konyvek.kanoni_kulcs)[:konfig.CSOPORT_PELDA_DB]:
             szoveg = karoli.szoveg(hely)
             if szoveg is not None:
-                ki.append(Pelda(hely, idezet(html_ben(szoveg))))
+                ki.append(Pelda(konyvek.lap_igehely(hely), idezet(html_ben(szoveg))))
         return ki
 
     return Vizsgalat(
         bent=len(bent), helyek=len(sorok), csoport=csoport, egyen=n_egyen, nyitva=nyitva,
         osszes=len(bent) + n_egyen + csoport + nyitva, ajanlas=ajanlas,
-        bent_versek=tuple(dontes_be.vers_igehely(v) for v in bent),
+        bent_versek=tuple(konyvek.lap_igehely(dontes_be.vers_igehely(v)) for v in bent),
         csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], konyvek, peldak(k))
                            for k, n in sorted(csoport_db.items(), key=lambda x: (-x[1], x[0]))),
         egyen_okok=tuple(_okcsoport(ok_szerint[k], len(vv), vv, konyvek)

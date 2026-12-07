@@ -555,9 +555,16 @@ def ketes_pont(r):
 BIZONYTALAN_PONT = 'ketes_pont'
 
 
-def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
+def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
     """A BDB-kártya pontjai a versekre (a motívum versei a szó soraiból, a sorok rendjében) és a szerkesztői
-    jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye."""
+    jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye.
+
+    `kut_versek` ({vers kódja: kutatói kulcs}; F270, HF12): a kétszer (vagy többször) álló szónál a kártya ugyanazt
+    mondja, mint a 2. tábla (`szotari_gerinc._cimke_token`, `TOBB_TOKEN`): ha a versben a szó legalább kétszer áll,
+    a példahely-sor pontja csak akkor kerül a pontokhoz, ha a vers kutatói kulcsa megvan, leképezhető a BDB
+    szakaszára, és a sor szakasza ez alá esik (a fej-sornál a fej-kulcs); különben a vers pont nélkül áll."""
+    from lapgen.bemenet import gerinc as gerinc_be   # a gerinc a kartya-modult importálja: késői import
+    kut_versek = kut_versek or {}
     szocikkek, elnyelt = fa
     teljes_ut = {(k[0], utvonal_vag(k[1])): k for sz in szocikkek for k, _j, _h, _a, _f in sz['szakaszok']}
     p = Pontok()
@@ -582,6 +589,10 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
 
     for vers in dict.fromkeys(versek):
         sorok = g.vers_sorok(strong_kod, vers)
+        tobb_token = bool(sorok) and g.token_szam(vers, strong_kod) >= 2
+        kut_k = None
+        if tobb_token and kut_versek.get(vers):
+            kut_k = g.kutatoi_szakasz('BDB', strong_kod, kut_versek[vers])
         if not sorok:
             tart = g.tartomanyban(strong_kod, vers)
             if tart:
@@ -593,6 +604,11 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
             if b_id is None:
                 p.pont_nelkul.append(vers)
                 continue
+            if tobb_token:
+                sor_k = (b_id, 'fej') if r['utvonal'] == 'fej' else teljes_ut.get((b_id, utvonal_vag(r['utvonal'])))
+                if kut_k is None or sor_k is None or not gerinc_be.kulcs_ala_esik(sor_k, kut_k):
+                    p.pont_nelkul.append(vers)
+                    continue
             if r['utvonal'] == 'fej':
                 pont(vers, (b_id, 'fej'), r)
                 cel(elnyelt.get((b_id, 'fej'), (b_id, 'fej')), vers, r['sorszam'])
@@ -607,7 +623,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa):
             pont(vers, k, r)
             keres, cimke = vers, None
             if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
-                keres = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers'])
+                keres, cimke = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers']), vers   # a látható szöveg a forrásé, a címke a Károli-vers (HF30)
             elif (r.get('vers_feloldas') or '').startswith('atkulcsolt') and r.get('mt_vers') \
                     and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:   # könyvön belüli eltolás
                 keres, cimke = r['mt_vers'], vers   # a BDB a héber számozással idéz; a címke a Károli-vers (O66)

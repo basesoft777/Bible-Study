@@ -217,6 +217,35 @@ class _Forrasok:
     def tablaban(self, burkolo):
         return tablaban(burkolo)
 
+    def szo_versei(self, strong):
+        """A szó versei a motívumban, egy szabállyal (F270, HF07 és F241-K10/HF29): a motívum minden sorának
+        minden Károli-verse a sorok rendjében, ismétlés nélkül, ha (a) a sor `strongok`-jában a szó áll (a mai
+        szabály: héber szónál, több verses sornál csak azok a versek maradnak, amelyekben a szó a TAHOT szerint
+        tényleg áll; ha a sor egyik versében sem áll [adathiány], a sor minden verse marad; egyverses sor és görög
+        szó minden verse marad), vagy (b) a szó a vers forrásszövegében áll (`token_szam` > 0), akkor is, ha a
+        motívumsor másik kulcsszó sora (a sor soronként egy kulcsszót tart: az 1Móz 3:17 a H0127, az 5:29 a H6093
+        soráé, de mindkettőben áll a H0779). A (b) ág csak héber szónál van: a görög szónál a `token_szam` a TAHOT-ot
+        számolja, a TAGNT-ot nem, így ott a mai szabály marad. A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
+        használja (a 4.9 és az áttekintő tábla számai a motívum soraiból; l. a megjelenítő megjegyzését)."""
+        karoli = bemenet.b07_karoli(self.b)
+        ki, lattuk = [], set()
+        for s in self.sorok:
+            vs = tuple(karoli.versek(s.igehely))
+            if strong in s.strongok:
+                if strong.heber and len(vs) > 1:
+                    allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+                    if allo:
+                        vs = allo
+            elif strong.heber:
+                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+            else:
+                continue
+            for v in vs:
+                if v.kod not in lattuk:
+                    lattuk.add(v.kod)
+                    ki.append(v)
+        return tuple(ki)
+
     def lxx_osszevetes(self):
         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
         if self._lxx is None:
@@ -356,7 +385,7 @@ def _attekintes(f, szavak):
             tars = t.heber_tars(strong, heberek)
         ki.append(AttekintoSor(
             szo=f.szo(strong), jelentes=f.jelentes(strong),
-            tars=f.szo(tars[0]) if tars is not None else None, tars_versek=tars[1] if tars is not None else 0,
+            tars=lxx_sz.tars_szo(f, tars[0])[0] if tars is not None else None, tars_versek=tars[1] if tars is not None else 0,
             helyek=sum(1 for s in f.sorok if strong in s.strongok)))
     return tuple(ki)
 
@@ -508,15 +537,19 @@ def _kartyak(f, sajat, heber):
         kiejtes = szotari.kiejtes.ertek if szotari.kiejtes is not None else ''
         kartya_be.latott_kulcsok(lemma, latott)
         szotar = kartya_lap.SZOTAR_BDB if heber else kartya_lap.SZOTAR_THAYER
-        versek, kut = [], []
+        kut = []
+        versek = [v.kod for v in f.szo_versei(strong)]
+        kut_versek = {}   # a vers kutatói kulcsa a kétszer álló szó pontjához (F270, HF12)
         for s in f.sorok:
             if strong in s.strongok:
-                versek.extend(v.kod for v in karoli.versek(s.igehely))
                 if s.entry == strong and s.szotar.ertek == szotar:
-                    kut.append(gerinc_be.kutatoi_kulcs(s.jelentes_szam.ertek)[0])
+                    kulcs = gerinc_be.kutatoi_kulcs(s.jelentes_szam.ertek)[0]
+                    kut.append(kulcs)
+                    for v in karoli.versek(s.igehely):
+                        kut_versek[v.kod] = kulcs
         if heber:
             kartyak.append(kartya_lap.bdb_kartya(k, strong, dict.fromkeys(kut), versek, (
-                bdb_rovidites.cimszo_alak(lemma, kiejtes), bdb_rovidites.alapbetu(lemma))))
+                bdb_rovidites.cimszo_alak(lemma, kiejtes), bdb_rovidites.alapbetu(lemma)), kut_versek))
         else:
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])

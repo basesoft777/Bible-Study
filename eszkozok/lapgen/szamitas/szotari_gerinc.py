@@ -259,6 +259,13 @@ def token_jelentes(g, f, sor, strong, versek):
         if tagolatlan:
             return TokenJelentes(strong, JelentesFajta.SZOCIKK_EGESZE, idezet(glossza) if glossza else None, None,
                                  tuple(indokok))
+    if not jel and not strong.heber:
+        # a tagolatlan Thayer-szócikk (HF-F270b): a kártyával közös döntés — a szócikk egésze, a fej glosszájával
+        tagolatlan, cimke, glossza = g.thayer_tagolatlan(st, f.forditasok)
+        if tagolatlan:
+            szoveg = proza(cimke) if cimke is not None else (
+                idezet(g.thayer_fej_forrasszoveg(st, glossza)) if glossza else None)
+            return TokenJelentes(strong, JelentesFajta.SZOCIKK_EGESZE, szoveg, None, tuple(indokok))
     if jel:
         return TokenJelentes(strong, JelentesFajta.NINCS_CIMKE, None, jel_lathato, tuple(indokok),
                              jel_szotar=jel_szotar)
