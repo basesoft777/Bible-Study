@@ -88,6 +88,7 @@ class MinJelolt:
 @dataclasses.dataclass(frozen=True)
 class Minosites:
     parok: Tuple[MinPar, ...]
+    helyparok: int                 # a különböző helypárok száma, irány nélkül (F278 HF43)
     erintett: int
     n: int
     osszes: int
@@ -153,14 +154,14 @@ def _kozos(jeloltek):
 
 def _parok(sorok, utalasok):
     """A motívum két saját helyét összekötő utalások (a motívum sorainak rendjében, a TSK a forrás sorrendjében,
-    utána a Károli) és az érintett helyek halmaza. Egy hely: a Minősítés és a 7. szakasz is ezt olvassa (Z13, O94)."""
+    utána a Károli) az érintett helyek halmaza és a különböző (irány nélküli) helypárok halmaza. Egy hely: a Minősítés és a 7. szakasz is ezt olvassa (Z13, O94)."""
     # helyillesztés tartomány-átfedéssel (Z13, O91): a cél versei közül bármelyik a motívum helye (1Móz 49:22-26
     # a motívum 1Móz 49:25-ét fedi); az érintett hely a motívum helye, nem a tartomány
     versbol = {}
     for sor in sorok:
         for v in dontes_be.tartomany_versei(sor.igehely.kod):
             versbol.setdefault(v, set()).add(sor.igehely)
-    parok, latott, erintett = [], set(), set()
+    parok, latott, erintett, helyparok = [], set(), set(), set()
     for sor in sorok:
         a = sor.igehely
         for u in utalasok.get(a, ()):
@@ -171,12 +172,13 @@ def _parok(sorok, utalasok):
                 parok.append(MinPar(a, u.cel, u.gyujtemeny, u.szavazat))
                 erintett.add(a)
                 erintett.update(fedett)
-    return parok, erintett
+                helyparok.update(frozenset((a, h)) for h in fedett)   # irány nélkül (F278 HF43)
+    return parok, erintett, helyparok
 
 
 def _minosites(b, motivum, sorok, utalasok, osszes):
     """A Minősítés: a motívum két saját helyét összekötő utalások és a kereszthivatkozásból vizsgált helyek."""
-    parok, erintett = _parok(sorok, utalasok)
+    parok, erintett, helyparok = _parok(sorok, utalasok)
     jeloltek_be = kh_be.kereszthiv_jeloltek(b, motivum)
     cella = ok_cellaalakok(b)
     rovid = motivum_be.rovid_jelentes(b)
@@ -194,7 +196,7 @@ def _minosites(b, motivum, sorok, utalasok, osszes):
     szazalek = _szazalek(len(erintett), len(sorok))
     fok = (MegerositesFok.EROS if arany >= konfig.MINOSITES_EROS
            else MegerositesFok.KOZEPES if arany >= konfig.MINOSITES_KOZEPES else MegerositesFok.GYENGE)
-    return Minosites(parok=tuple(parok), erintett=len(erintett), n=len(sorok), osszes=osszes,
+    return Minosites(parok=tuple(parok), helyparok=len(helyparok), erintett=len(erintett), n=len(sorok), osszes=osszes,
                      jeloltek=tuple(jeloltek), dontesek=tuple(x for x in dontesek if x[1]),
                      kozos_olvasoi=kozos_olvasoi, kozos_eredeti=kozos_eredeti, szazalek=szazalek,
                      fele=konfig.MINOSITES_FELE[0] <= szazalek <= konfig.MINOSITES_FELE[1], fok=fok)
@@ -262,6 +264,8 @@ def kapu(m):
             raise KapuHiba('Minősítés: a %s → %s pár nem áll a 6. szakasz utalásai között' % (p.forras.kod, p.cel.kod))
     if mi.erintett > mi.n or (mi.parok and mi.erintett < 2):
         raise KapuHiba('Minősítés: az érintett helyek száma (%d) nem lehetséges' % mi.erintett)
+    if mi.parok and not 1 <= mi.helyparok <= len(mi.parok):
+        raise KapuHiba('Minősítés: a helypárok száma (%d) nem lehetséges (%d utalás)' % (mi.helyparok, len(mi.parok)))
     if sum(db for _d, db in mi.dontesek) != len(mi.jeloltek):
         raise KapuHiba('Minősítés: a döntések összege nem a vizsgált helyek száma (%d)' % len(mi.jeloltek))
     return m
