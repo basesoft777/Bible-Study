@@ -1,8 +1,8 @@
 """F270.C (HF26, HF28, K8): a 4.13–4.14 Károli-szótár hibafajtái kis egységeken és a valódi adaton (lapgenerálás nélkül).
 
 C-1 (HF26) a 4.13 magyar szavai: a motívum szavához nem tartozó Károli-szó kiesik a szólistából;
-C-2 (HF28) a rejtett párhuzam sora csak a hiányzó kulcsszavak eredeti szavát nevezi meg.
-(A C-3 tesztje a saját commitjában érkezik.)
+C-2 (HF28) a rejtett párhuzam sora csak a hiányzó kulcsszavak eredeti szavát nevezi meg;
+C-3 (F241-K9 1.) a 4.14 következtető mondatának számai az együtt kereső olvasó találatai a teljes Károlin.
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_c
 """
@@ -15,7 +15,9 @@ from lapgen import bemenet
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.szamitas import szocikkek as SZ
 from lapgen.szamitas import szotari_karoli as SK
-from lapgen.szoveg import Igehely, MotivumId
+from lapgen.bemenet.karoli_kereso import KeresoIndex
+from lapgen.megjelenites.md import szotari_karoli as MK
+from lapgen.szoveg import Igehely, MotivumId, kiiras
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -141,6 +143,52 @@ class C2_RejtettSor(unittest.TestCase):
         # a hiányzó kulcsszó helye nem derül ki: a teljes kombináció (nem találunk ki tagot)
         tagok[(kombo, 'hív')] = frozenset()
         self.assertEqual(sz.rejtett([sor], kulcs, tagok)[0][2], kombo)
+
+
+class C3_EgyuttKereses(unittest.TestCase):
+    """F241-K9 1.: a 4.14 `talalat`, `szazalek` és `rejtett` az együtt kereső olvasó találata."""
+
+    @staticmethod
+    def _index():
+        versek = [('A 1:1', 'hívni segítségül név'), ('A 1:2', 'hívni nevet'), ('A 1:3', 'segítségül név')]
+        kereso = {'hív': {'hívni'}, 'segítségül': {'segítségül'}, 'név': {'név'}}
+        return KeresoIndex(kereso, versek, set())
+
+    def test_szintetikus_metszet_es_unio(self):
+        """A kombináció versei a kulcsszavak találatainak metszete, a találat a kombinációk uniója."""
+        talalat = self._index().versek
+        self.assertEqual(SK.egyutt_versek({frozenset({'H1'}): ['hív', 'név']}, talalat), {0})
+        self.assertEqual(SK.egyutt_versek({frozenset({'H1'}): ['hív', 'segítségül'],
+                                           frozenset({'H1', 'H2'}): ['név', 'hív', 'segítségül']}, talalat), {0})
+        self.assertEqual(SK.egyutt_versek({frozenset({'H1'}): ['hív'], frozenset({'H2'}): ['név']}, talalat), {0, 1, 2})
+        self.assertEqual(SK.egyutt_versek({}, talalat), set())
+
+    def test_istentiszt_valodi(self):
+        """Valódi adat: a találat a motívumversekből (18) és a nem a motívumhoz tartozókból áll; a két rejtett hely
+        (2Móz 33:19 és 34:5, „kiált”) kimarad. A teljes szám a B55 „hív” alakjaitól függ (az alak-javítás után: 45; a
+        hívj, hívnám, hívlak, hívás lemmái a B55-ben még rosszak: l. a jelentést)."""
+        sz, sorok = _valodi('ISTENTISZT-001')
+        m = SK._parhuzam(sz, sorok)
+        kulcs = {k: v for k, v in sz.kulcsszavak(sorok).items() if v}
+        talalat, sajat = sz.egyutt_talalat(kulcs), sz.versszamok(sorok)
+        self.assertEqual(len(talalat & sajat), 18)
+        self.assertEqual(m.talalat, len(talalat))
+        self.assertEqual(m.teves_szazalek, round(100 * len(talalat - sajat) / len(talalat)))
+        self.assertEqual(m.rejtett_szam, 2)
+        self.assertGreaterEqual(m.talalat, 45)
+        # a „hív” négy B55-alakja (1Móz 4:26, 1Kir 18:26, Zsolt 116:4, ApCsel 22:16) találat
+        kereso = sz.kereso()
+        for vers in ('1Móz 4:26', '1Kir 18:26', 'Zsolt 116:4', 'ApCsel 22:16'):
+            self.assertIn(kereso.sorszam(vers), kereso.versek('hív'), vers)
+
+    def test_a_mondat_kulcsszavai_ismetles_nelkul(self):
+        """HF125: a „hív” és a „segítségül” két kombinációban áll, a mondatban egyszer; sorrend: az első előfordulás."""
+        sz, sorok = _valodi('ISTENTISZT-001')
+        szoveg = kiiras(MK.kovetkezo(bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER)), SK._parhuzam(sz, sorok))).szoveg
+        for szo in ('hív', 'segítségül', 'név'):
+            self.assertEqual(szoveg.count(szo), 1, szoveg)
+        self.assertLess(szoveg.index('hív'), szoveg.index('segítségül'))
+        self.assertLess(szoveg.index('segítségül'), szoveg.index('név'))
 
 
 if __name__ == '__main__':

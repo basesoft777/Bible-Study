@@ -16,6 +16,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szamitas.szotari_tipusok import Szo
@@ -101,6 +102,7 @@ class Parhuzam:
     mogott: Tuple[Mogott, ...]
     talalat: int
     teves_szazalek: int
+    rejtett_szam: int
     eredeti: Optional[Proveniencia]
 
 
@@ -139,6 +141,7 @@ class _Szamolo:
         self._parok = None
         self._nyelvtani = None
         self._kotott = None
+        self._kereso = None
 
     def szavak(self, sor):
         return karoli_be.szavak(sor.karoli_szo.ertek) if sor.karoli_szo is not None else []
@@ -342,6 +345,34 @@ class _Szamolo:
             ki[kulcsszo] = szamlalo.most_common()
         return ki
 
+    def kereso(self):
+        """Az olvasó „szótári alakos” keresése a teljes Károliban (`bemenet.karoli_kereso`)."""
+        if self._kereso is None:
+            self._kereso = kereso_be.karoli_kereso(self.b)
+        return self._kereso
+
+    def versszamok(self, sorok):
+        """A sorok Károli-versei sorszámként (a fordítás rendjében; a Károliban nem álló vers kimarad)."""
+        kereso = self.kereso()
+        szamok = (kereso.sorszam(self.adat_kod(vers.kod)) for s in sorok for vers in self.karoli.versek(s.igehely))
+        return {n for n in szamok if n is not None}
+
+    def egyutt_talalat(self, kulcs):
+        """Az együtt kereső olvasó találata (F270, F241-K9 1.): a kulcsszavas kombinációk versei, ahol egy kombináció
+        versei azok a Károli-versek, amelyekben a kombináció minden kulcsszava áll (`kereso_be.KeresoIndex.versek`);
+        a találat a kombinációk uniója, a Károli teljes szövegén."""
+        return egyutt_versek(kulcs, self.kereso().versek)
+
+
+def egyutt_versek(kulcs, talalat_versei):
+    """{kombináció: [kulcsszó]} és a kulcsszó találati verseit adó függvény → az együtt kereső olvasó találati versei:
+    kombinációnként a kulcsszavak találatainak metszete, a kombinációk uniója."""
+    ki = set()
+    for kulcsszavak in kulcs.values():
+        if kulcsszavak:
+            ki |= set.intersection(*(set(talalat_versei(lemma)) for lemma in kulcsszavak))
+    return ki
+
 
 def _kombo_szavak(f, k):
     return tuple(f.szo(Strong(kod)) for kod in sorted(k))
@@ -383,7 +414,7 @@ def _parhuzam(sz, sorok):
     kulcs = collections.OrderedDict((k, v) for k, v in sz.kulcsszavak(sorok).items() if v)
     szavak_szama = len(_kombinaciok(sorok))
     if not kulcs:
-        return Parhuzam(szavak_szama, (), (), 0, (), (), 0, 0, None)
+        return Parhuzam(szavak_szama, (), (), 0, (), (), 0, 0, 0, None)
     tagok = {(k, lemma): tag for k, v in sz.kulcsszavak_tagokkal(sorok).items() for lemma, tag in v}
     rejtett = sz.rejtett(sorok, kulcs, tagok)
     hamis = sz.hamis(sorok, kulcs)
@@ -397,7 +428,10 @@ def _parhuzam(sz, sorok):
         idegen = [(st, db) for st, db in lista if not any(st in k for k in kulcs)][:1]
         if idegen:
             mogott.append(Mogott(idezet(sz.alakok.idezheto(kulcsszo)), f.szo(Strong(idegen[0][0])), idegen[0][1]))
-    talalat = sum(1 for s in sorok if _komb(s) in kulcs) - len(rejtett) + len(hamis)
+    talalat_versek = sz.egyutt_talalat(kulcs)
+    sajat_versek = sz.versszamok(sorok)
+    talalat = len(talalat_versek)
+    rejtett_versek = sz.versszamok([s for s in sorok if _komb(s) in kulcs]) - talalat_versek
     kulcs_belso = prov_fuz('; ', [prov('{}: {}', prov_fuz('+', [Strong(kod) for kod in sorted(k)]),
                                        prov_fuz(', ', [prov('„{}”', sz.alakok.idezheto(szo)) for szo in v]))
                                   for k, v in kulcs.items()])
@@ -412,7 +446,8 @@ def _parhuzam(sz, sorok):
         hamis=tuple(HamisKonyv(versek[0].vers, tuple(versek)) for versek in konyvek.values()),
         mogott=tuple(mogott),
         talalat=talalat,
-        teves_szazalek=round(100 * len(hamis) / talalat) if talalat else 0,
+        teves_szazalek=round(100 * len(talalat_versek - sajat_versek) / talalat) if talalat else 0,
+        rejtett_szam=len(rejtett_versek),
         eredeti=prov('*(proveniencia: scope=Károli teljes ({}) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv'
                      '+TAGNT_kivonat.tsv+{}+{}+{} (eszkozok/szerep_karoli.py) | n={}', kulcs_belso,
                      f.b.jegyzek_utvonal('B03'), f.b.jegyzek_utvonal('B55'), szavak_be.parositas_konyvtara(f.b),

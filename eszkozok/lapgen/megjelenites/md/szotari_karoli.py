@@ -70,6 +70,19 @@ def megfelelok(iro, ny, modell, keret, szo_iras, szo_nevelovel):
     forrassor(iro, ny, keret, FORRASOK_MEGFELELOK, m.eredeti)
 
 
+def kovetkezo(ny, m):
+    """A 4.14 következtető mondata: a megbízhatóságot kimondó, vagy az együtt kereső olvasó találata (F270, F241-K9 1.)."""
+    if not m.rejtett and not m.hamis_szam:
+        return ny.s('s4.p14.kov.megbizhato')
+    # a kulcsszavak lapított listája az első előfordulás rendjében, ismétlés nélkül (a „hív” két kombinációban áll)
+    kulcsszavak = tuple(ny.s('s4.idezett.nevelovel', idezett=_idezett(ny, szo))
+                        for szo in dict.fromkeys(szo for k in m.kulcsok for szo in k.kulcsszavak))
+    if m.rejtett_szam:
+        return ny.s('s4.p14.kov.rejtettel', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek,
+                    rejtett=m.rejtett_szam)
+    return ny.s('s4.p14.kov', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek)
+
+
 def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
     mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
@@ -87,16 +100,7 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
             for g in m.mogott)))
     elif not m.hamis_szam:
         mondatok.append(ny.s('s4.p14.hamis.nincs'))
-    if not m.rejtett and not m.hamis_szam:
-        mondatok.append(ny.s('s4.p14.kov.megbizhato'))
-    else:
-        kulcsszavak = tuple(ny.s('s4.idezett.nevelovel', idezett=_idezett(ny, szo))
-                            for k in m.kulcsok for szo in k.kulcsszavak)
-        if m.rejtett:
-            mondatok.append(ny.s('s4.p14.kov.rejtettel', kulcsszavak=kulcsszavak, talalat=m.talalat,
-                                 szazalek=m.teves_szazalek, rejtett=len(m.rejtett)))
-        else:
-            mondatok.append(ny.s('s4.p14.kov', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek))
+    mondatok.append(kovetkezo(ny, m))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
 
 
