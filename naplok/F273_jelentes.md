@@ -114,7 +114,7 @@ Az adatírás egy szkripttel futott (`split('\t')`, írás előtt sorösszeveté
 - **DT-F273h** (587e536b): (1) a toldás kikerül az `elofordulasok.tsv` Jel 19:2-sorának `proveniencia`-jából és a `jeloltek.tsv` 17 sorának `indoklas`-ából; a régi proveniencia marad, a nyom a lapjavítás-sor; a DT-F273c (a) nyílt mag-része ezzel megszűnt. (2) **A mért ok:** a régi generátor a blokksor szövegét a `jeloltek.tsv` `indoklas`-ából veszi, a B76-ot nem olvassa; a négy sor (735., 741., 923., 924.) lebontott része a jóváhagyott M6-szöveg lett (az összesítő eleje és a szerkesztői záró mondat marad), a négy B76-kulcs újraszámolva, a szövegük változatlan. Nyitott tétel nem kell. (4) Új `kiadasok.tsv`-sor nincs (az F274 útja).
 - **Lapjavítás-sorok** (585f9fb0): 29 sor az `adat/lap_javitasok.tsv`-be (`regi`/`uj` a lap látható szövege, `javasolta` claude-opus-5-5, `jovahagyta` felhasználó; proveniencia: DT-F273d, F241-K15, F241-K20).
 - **A kiadott lap** (1434103f): `python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001` a gép sorában; a kimenet betűre azonos a lapjavítás-sorok alapjául szolgáló próbával.
-- **ISTENTISZT-001:** befagyasztott lap (DT835); az integrátor a szerkesztő elé viszi; ezen az ágon az ISTENTISZT-lapra nincs commit.
+- **ISTENTISZT-001:** a két javítás (M9, M10) az ISTENTISZT-001 2. kiadásában jelenik meg; a befagyasztás marad, a kiadott lap nem változik (DT-F273i; a szerkesztő, 2026-12-07: „Igen, a 2. kiadásban”).
 
 **Nyílt mag (a következő építésre):** az `adat/nyilt_angol.tsv` a négy M6-blokksor régi indoklásának angol alakját hordozza; az új indoklás angolja a nyílt mag következő építésénél pótolandó (a `nyilt_mag/` itt nincs commitolva).
 
