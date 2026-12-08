@@ -20,7 +20,7 @@ Kérdés a szerkesztőnek (javaslat, egy mondatban): „Jóváhagyod a mintaív 
 
 **A lánc (mérve):**
 1. A szamkiosztás előtt a lap bájtra azonos a commitolttal (TUDOMANYOS, KIZARASOK: nincs eltérés).
-2. A `szamkiosztas.py --ir` tíz helyőrzőt oszt ki (`DT-F241ic` → DT1099, `DT-F273a…i` → DT1100–DT1108); a `jeloltek.tsv` 22 cseréje közt a HAMART-001 hat sorának `dontes_ref` mezője: pl. a Jób 16:18-é `DT683 · DT-F273c` → `DT683 · DT1102`.
+2. A `szamkiosztas.py --ir` tíz helyőrzőt oszt ki (a `DT-F241ic` és a #1086 `DT-F273a…i` helyőrzője kap végleges számot); a `jeloltek.tsv` 22 cseréje közt a HAMART-001 hat sorának `dontes_ref` mezője: pl. a Jób 16:18-é `DT683 · DT-F273c` → `DT683 · <a DT-F273c végleges száma>`.
 3. A régi generátor (`eszkozok/szerep_kizart.py` `nyom_lapra`, és a 6. szakasz jelölt-táblája a `lexikon_general.py`-ben) a döntés nyomából a **helyőrzőt kihagyja** (a lapon helyőrző nem állhat, `ellenoriz.py` 21. szabály (i)). Helyőrzős állapotban a hat sor jegyzete így csak a sor cellájában már álló forrást ismétli („Forrás: TSK-ajánlás (1Móz 4:11).”), és a `tablajegyzet.ismetlo_jegyzet` (F212 I4) elhagyja; feloldott állapotban a jegyzet „…; szerkesztői döntés.” lesz, nem ismétlő, ezért megjelenik.
 4. Az eltérés tehát nem csak DT-szám: az `orzes_sertes` (`generalt_nezetek.py` 359.) nem írja ki a lapot, a K01/E39 a régi lapon bukik. A KIZARASOK azonos dátummal azonos (ott csak a dátumszabály változtat).
 

@@ -11,12 +11,13 @@ allapot: fut
 ag: claude/f280-enyhe-kor
 alap: 2f0dca03
 merce_vakfolt: a sablontábla-osztálykapu a valós adatból kitöltött lapot nem látja (tartalmi hiba, táblán kívüli értékkészlet), a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) sem; a gyors próba és a kapuk csak a három próbalapot mérik, más motívum lapján csak jeleznek; a mintaív a három lap értékeivel készül, a más motívumon előálló kitöltést a szintetikus próba (F275) fedi
-szerkeszto_szava: „a teljes gyorsitásos verzió kell” (2026-12-07, D8/DT1083) és „folytassuk a generátort” (2026-12-08, az integrátoron át)
+szerkeszto_szava: „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” (2026-12-08, chat az integrátoron át; az első 2026-12-07, D8, DT1083)
 ad: a generátoros S2–S4 hibák (a felmérés 62 nem prózai fajtája, 24 gyökér) közös ok szerint javulnak, okcsoportonként egy javítással és a kapujával; az új vagy átírt lapmondatok egy mintaíven, kód előtt jóváhagyva (D7); előtte a main `feladatok-frissites` futása zöld
 kovetkezo: "a mintaív (naplok/F280_MINTAIV.md) az integrátoron át a szerkesztő elé (F241-K22); a CI-javítás az F278 merge-e után"
 olvas: [naplok/F241_IRANYITAS.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_KERDES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F267_hibafajtak.tsv, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
-fugg: [278]
+fugg: []
+nem_fugg: [241, 270, 278]
 ---
 
 # Az enyhébb generátoros hibák köre a gyorsított úton
