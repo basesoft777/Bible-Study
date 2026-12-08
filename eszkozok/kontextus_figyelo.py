@@ -20,6 +20,12 @@ ha már csak a lezárás van hátra (az eredmény leírása a kontextusban lév�
 legfeljebb 400 ezer tokenig; 400 ezertől a figyelmeztetés a cserét kötelezőként kéri. Ha a cserehatár 400 ezer vagy több
 (pl. a tervező gazdáé), kivétel nincs: az első figyelmeztetés is kötelező.
 
+Nagy eszközválasz (DT-F241ia, DT-F241ib; a szerkesztő, 2026-12-08: „menjen a két szabály az új integrátorhoz”): ha a hook-bemenet
+`tool_response` mezője (JSON-szerializálva, ha nem szöveg) a küszöbnél hosszabb, a hook minden ilyen válasznál (állapot nélkül)
+jelez: a felmérést, olvasást, elemzést alügynök végezze, a sessionlista szűrve, nagy fájlból csak a kellő szakasz. A küszöb
+karakterben a `PARDES_VALASZ_KUSZOB` környezeti változóból (alap 40000); hibás vagy nem pozitív érték esetén az alap. Ha a
+kontextus-küszöb is jelez ugyanabban a hívásban, a két szöveg egy `additionalContext`-ben követi egymást.
+
 A szkript soha nem állítja meg a munkát: hiba esetén csendben kilép 0-val. A nyers átiratot nem írja ki.
 Állapot: a küszöb, amelynél már szólt, sessionönként a rendszer ideiglenes mappájában.
 
@@ -37,6 +43,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 CSERE_KUSZOB = 300000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
 KUSZOB_VALTOZO = 'PARDES_CSERE_KUSZOB'
 LEPES = 50000
+VALASZ_KUSZOB = 40000  # alapérték karakterben; felülírja a PARDES_VALASZ_KUSZOB (DT-F241ia/ib)
+VALASZ_VALTOZO = 'PARDES_VALASZ_KUSZOB'
 LEZARAS_PLAFON = 400000  # DT-F241lz: eddig fejezheti be a session a lezárást a cserehatár után
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
 
@@ -124,8 +132,33 @@ def mar_szolt(fajl):
         return 0
 
 
-def futtat(bemenet):
-    """A hook kimenete (szöveg) vagy None."""
+def valasz_kuszob():
+    """A nagy eszközválasz határa karakterben: a PARDES_VALASZ_KUSZOB, ha pozitív egész; különben az alap (40000)."""
+    nyers = os.environ.get(VALASZ_VALTOZO, '').strip()
+    try:
+        ertek = int(nyers)
+    except ValueError:
+        return VALASZ_KUSZOB
+    return ertek if ertek > 0 else VALASZ_KUSZOB
+
+
+def valasz_hossz(bemenet):
+    """A tool_response szöveges hossza karakterben (nem szöveg esetén JSON-szerializálva); hiányzónál 0."""
+    valasz = bemenet.get('tool_response')
+    if valasz is None:
+        return 0
+    if not isinstance(valasz, str):
+        valasz = json.dumps(valasz, ensure_ascii=False)
+    return len(valasz)
+
+
+def valasz_uzenet(hossz):
+    return ('Nagy eszközválasz (%d karakter): felmérés, olvasás, elemzés alügynökön, csak a következtetés jöjjön vissza; '
+            'sessionlista szűrve, nagy fájlból a kellő szakasz (MUNKAMENET.md „Keret”, DT-F241ia, DT-F241ib).' % hossz)
+
+
+def kontextus_jelzes(bemenet):
+    """A kontextus-küszöb jelzése (szöveg) vagy None; a küszöbállapotot is frissíti."""
     atirat = bemenet.get('transcript_path')
     if not atirat:
         return None
@@ -141,9 +174,23 @@ def futtat(bemenet):
             f.write(str(szint))
     except OSError:
         pass
+    return uzenet(tokenek, szint)
+
+
+def futtat(bemenet):
+    """A hook kimenete (szöveg) vagy None."""
+    reszek = []
+    jelzes = kontextus_jelzes(bemenet)
+    if jelzes:
+        reszek.append(jelzes)
+    hossz = valasz_hossz(bemenet)
+    if hossz > valasz_kuszob():
+        reszek.append(valasz_uzenet(hossz))
+    if not reszek:
+        return None
     return json.dumps({'hookSpecificOutput': {
         'hookEventName': bemenet.get('hook_event_name') or 'PostToolUse',
-        'additionalContext': uzenet(tokenek, szint)}}, ensure_ascii=False)
+        'additionalContext': ' '.join(reszek)}}, ensure_ascii=False)
 
 
 def main(argv):
