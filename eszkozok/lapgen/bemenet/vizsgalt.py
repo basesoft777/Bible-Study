@@ -301,9 +301,15 @@ def vizsgalt_sorok(b, motivum):
         if nyom:
             lj += ' · a döntés nyoma: `%s`' % nyom
         v.jegyzet_nyers = b.belso('B04', 'jegyzet_nyers', lj).szoveg
-        v.osszevonas_kulcs = (forras, sor[idx['indoklas']], dontes, nyom)
+        v.osszevonas_kulcs = osszevonas_kulcs(forras, sor[idx['indoklas']], dontes, sor[idx['dontes_ref']])
         ki.append(v)
     return tuple(ki)
+
+
+def osszevonas_kulcs(forras, indoklas, dontes, dontes_ref):
+    """A sor-összevonás kulcsa (F280.12): a nyers `dontes_ref` áll, nem a lapra kerülő nyom, mert a helyőrző kihagyása
+    az összevonást a döntés számozásától tenné függővé; a helyőrző és a végleges szám egy-egyértelmű."""
+    return (forras, indoklas, dontes, dontes_ref)
 
 
 # a mondathatár: írásjel, szóköz, nagybetűs vagy idézőjeles mondatkezdet (a záró mondat leválasztásához)
