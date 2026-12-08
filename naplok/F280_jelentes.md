@@ -18,7 +18,7 @@
 1. A mintaív (`naplok/F280_MINTAIV.md`) az F278 ágának gyors próbájából (`~/.pardes/f278/uj`) és a forrásnyomból; okcsoportonként, a G3 döntésével és a javítási sorrenddel.
 2. A CI-lánc igazolása friss klónon (a gazda scratchpadje: `ci_repro.py`, `lj_proba.py`): a `szerep_kizart.nyom_lapra` a helyőrzőt kihagyja, ezért helyőrzős állapotban a hat sor jegyzete csak a cellát ismétli, és a `tablajegyzet.ismetlo_jegyzet` (F212 I4) elhagyja; feloldott állapotban a „; szerkesztői döntés” végződés miatt megjelenik.
 3. A kérdés (F241-K22 → K23, a K22 az elődé); a (2) válasza: az (a) út (DT-F280a, az integrátor, local_9045ea14, technikai).
-4. A javítás (F280.5, `vegrehajto-sonnet`): az `ismetlo_jegyzet` a minták előtt levágja a „; szerkesztői döntés” (dátumos) végződést; a teszt (`eszkozok/teszt_f280_ismetlo.py`, 7 eset: a hat sor mindkét alakban, a dátumos alak, négy negatív eset, és a `tabla_ala` szintjén a két állapot kimenetének egyezése), bekötve a `push_elott.py` listájába és a CI-ba (F280.6).
+4. A javítás (F280.5, `vegrehajto-sonnet`): az `ismetlo_jegyzet` a minták előtt levágja a „; szerkesztői döntés” (dátumos) végződést; a teszt (`eszkozok/teszt_f280_ismetlo.py`, 7 eset: a hat sor mindkét alakban, a dátumos alak, négy negatív eset, és a `tabla_ala` szintjén a két állapot kimenetének egyezése), bekötve a `push_elott.py` listájába (F280.6). A CI-lépés (`.github/workflows/ellenorzes.yml`) kimaradt: a VPS tokenje workflow-fájlt nem pusholhat (`workflow` scope nélkül a push elutasítva); a lépés felvétele az integrátoré.
 5. A bájtra összevetés a javított fejen (fent).
 
 ## Technikai döntések (DT920)
@@ -45,7 +45,7 @@
 | 4 | a mintaív 6.1 sorszáma (H:2584) | javítva: H:2573–2574 |
 | 5 | a jelentés két pontatlansága („6 sorral”, „két negatív eset”) | javítva: 8 táblasor jegyzetjele, 6 új jegyzet; négy negatív eset |
 
-Mellette: az E16 miatt a PR címe `[ELLENŐRZŐ]` előtagú (a teljes kapu ezzel a címmel fut); a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk futása írta), visszaállítva, nem commitolva (a main-en az Action generálja); a F280.6 (a teszt bekötése, két sor) a gazda kezéből (opus), nem a `vegrehajto-sonnet`-ből.
+Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk futása írta), visszaállítva, nem commitolva (a main-en az Action generálja); a F280.6 (a teszt bekötése, két sor) a gazda kezéből (opus), nem a `vegrehajto-sonnet`-ből.
 
 ## Munkaidő (D4)
 

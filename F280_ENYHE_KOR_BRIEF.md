@@ -15,7 +15,7 @@ szerkeszto_szava: „a teljes gyorsitásos verzió kell” / „folytassuk a gen
 ad: a generátoros S2–S4 hibák (a felmérés 62 nem prózai fajtája, 24 gyökér) közös ok szerint javulnak, okcsoportonként egy javítással és a kapujával; az új vagy átírt lapmondatok egy mintaíven, kód előtt jóváhagyva (D7); előtte a main `feladatok-frissites` futása zöld
 kovetkezo: "a PR (az 1. rész: mintaív és CI-javítás) merge-e az integrátortól; a mintaív (F241-K23 (1)) a szerkesztőre vár, utána a sablonsorok okcsoportonként"
 olvas: [naplok/F241_IRANYITAS.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_KERDES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F267_hibafajtak.tsv, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
-ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/tablajegyzet.py, eszkozok/teszt_f280_ismetlo.py, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, dontesek/uj/f280-enyhe-kor.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
+ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/tablajegyzet.py, eszkozok/teszt_f280_ismetlo.py, eszkozok/push_elott.py, dontesek/uj/f280-enyhe-kor.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
 fugg: []
 nem_fugg: [241, 270, 278]
 ---
