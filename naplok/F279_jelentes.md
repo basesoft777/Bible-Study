@@ -23,4 +23,4 @@ A VPS-en a projekt-hook fut (`CSAPDAK.md` „Két gép”), tehát a kapu ott ak
 Eredmény: `ELTÉRÉS: 7 tétel` (a szint a gépi szabály szerint teljes, mert a `pgrep_hurok_or.py` nincs a könnyített listán). Javítva (21 teszt zöld): `-c` mint számláló (nem nyel argumentumot); abszolút útú `pgrep` (`/usr/bin/pgrep`); shellnek adott here-document (`bash <<EOF`) nem esik ki; `do` nélküli „while/until” szó nem hurok (téves pozitív); a projekt-hook parancsa `… || true` (a kapu saját hibája, pl. relatív út, nem blokkolhat); a `CSAPDAK.md` vakfolt-mondata kiegészítve. A `-u<név>` egybeírt argumentum finomsága nincs javítva. A brief `allapot: nem_indult` fejlécét a lezáráskor az integrátor állítja. `teszt_futtat.py --diff`: kilépés 0.
 
 ## Nyitva
-- A teszt nincs a `push_elott.py` `STATIKUS_TESZTEK` listájában és a CI-ban (a brief `ir` mezőjén kívül; mint az F277-nél).
+- Megoldva (az integrátor döntése, 2026-12-08): a teszt bekerült a `push_elott.py` `STATIKUS_TESZTEK` listájába és a CI-ba (`pgrep_hurok_or tesztek` lépés; `--ci-egyezes` rendben). A `-u<név>` finomság elvetve (a mért kárhoz nem kell). A merge és a VPS-bekötés az integrátoré.
