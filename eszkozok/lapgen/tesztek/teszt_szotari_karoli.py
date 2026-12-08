@@ -156,7 +156,8 @@ class ALapon(unittest.TestCase):
         szoveg13 = '\n'.join(pont('HAMART-001', 'Károli-megfelelők'))
         szoveg14 = '\n'.join(pont('HAMART-001', 'Rejtett / hamis párhuzam'))
         self.assertIn('A motívum 48 igehelyén a Károli 23 különböző magyar szót használ', szoveg13)
-        self.assertIn('a motívum 15 szava közül 2-nak van', szoveg14)
+        # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
+        self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
         self.assertIn('<summary>A 2066 vers</summary>', szoveg14)
 

@@ -116,7 +116,7 @@ class D2_Halo(unittest.TestCase):
 
 
 _HID = ('A motívum ószövetségi helyei 16 versre terjednek. A görög Ószövetség és az Újszövetség szavai %s szón keresztül '
-        'kapcsolódnak össze: a קָרָא (kárá). Ezek %s ószövetségi versében a görög fordítás %s. %s Ez a kapcsolat erős.')
+        'kapcsolódnak össze: a קָרָא (kárá). E szó %s ószövetségi versében a görög fordítás %s. %s Ez a kapcsolat erős.')
 
 
 class D2_HidOsszeg(unittest.TestCase):

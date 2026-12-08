@@ -43,7 +43,7 @@ def olvasoi(ny, m):
 def _hatokor(ny, m):
     mondatok = [ny.s('s6.hatokor', n=m.n, kuszob=m.kuszob, talalt=len(m.helyek), osszes=m.osszes)]
     if m.nem_vizsgalhato:
-        mondatok.append(ny.s('s6.hatokor.tobb_vers', n=len(m.nem_vizsgalhato), helyek=m.nem_vizsgalhato))
+        mondatok.append(ny.s('s6.hatokor.tobb_vers', helyek=m.nem_vizsgalhato))
     if m.kihagyott:
         mondatok.append(ny.s('s6.hatokor.kihagyott', n=len(m.kihagyott), db=sum(db for _h, db in m.kihagyott),
                              helyek=tuple(h for h, _db in m.kihagyott)))

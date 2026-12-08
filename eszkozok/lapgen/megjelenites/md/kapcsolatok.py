@@ -153,12 +153,19 @@ def olvasoi_kapcsolodo(ny, m):
         tipus = ny.s('s8.tipus.mind', tipus=ny.nev(_MK_TIPUS, m.tipusok[0]))
     else:
         tipus = ny.s('s8.tipus.tobb', tipusok=tuple(ny.nev(_MK_TIPUS, t) for t in m.tipusok))
-    if m.nyitott_ossz:
+    if len(m.sorok) == 1:   # egy kapcsolat: „egy kapcsolat köti egy másik motívumhoz”, nem „mind” (DT-F280b, HF85)
+        mas = dict(m.nevek)[m.motivumok[0][0]]
+        tip = ny.nev(_MK_TIPUS, m.tipusok[0])
+        if m.nyitott_ossz:
+            lelet = ny.s('s8.lelet.egy.nyitott', motivum=mas, tipus=tip, nyitott=m.nyitott_ossz)
+        else:
+            lelet = ny.s('s8.lelet.egy', motivum=mas, tipus=tip)
+    elif m.nyitott_ossz:
         lelet = ny.s('s8.lelet.nyitott', n=len(m.sorok), m=len(m.motivumok), motivumok=motivumok, tipus=tipus,
                      nyitott=m.nyitott_ossz)
     else:
         lelet = ny.s('s8.lelet', n=len(m.sorok), m=len(m.motivumok), motivumok=motivumok, tipus=tipus)
-    kov = ny.s('s8.kov.szomszedos' if m.csak_szomszedos else 's8.kov.tartalmi')
+    kov = ny.s('s8.kov')   # a közös fejezet vagy vers csak szövegközelség, a kapcsolattípustól függetlenül (DT-F280b)
     return ny.s('s8.olvasoi', lelet=lelet, kov=kov)
 
 

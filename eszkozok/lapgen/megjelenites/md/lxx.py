@@ -38,8 +38,12 @@ def hid_bekezdes(ny, m):
         reszek = tuple(ny.s(k, n=db) for k, db in (('s5.hid.egyezo', sz.egyezo), ('s5.hid.szocsalad', sz.szocsalad),
                                                     ('s5.hid.eltero', sz.eltero)) if db)
         szn = szamnev(ny, len(nevek))
-        mondatok.append(ny.s('s5.hid.par', szamnev=szn, nevek=nevek, n=par_vers, reszek=reszek) if reszek
-                        else ny.s('s5.hid.par.ures', szamnev=szn, nevek=nevek, n=par_vers))
+        if not reszek:
+            mondatok.append(ny.s('s5.hid.par.ures', szamnev=szn, nevek=nevek, n=par_vers))
+        elif len(nevek) == 1:   # „E szó” (DT-F280b, HF109)
+            mondatok.append(ny.s('s5.hid.par.egy', nevek=nevek, n=par_vers, reszek=reszek))
+        else:
+            mondatok.append(ny.s('s5.hid.par', szamnev=szn, nevek=nevek, n=par_vers, reszek=reszek))
     if sz.nincs_par:
         mondatok.append(ny.s('s5.hid.nincs_par.tobbi' if nevek else 's5.hid.nincs_par.mind', n=sz.nincs_par))
     # önálló, ponttal záródó mondatok: az `s5.hid` szóközzel fűzi őket (F241r; a régi `s5.hid.tobbi` vesszővel és
@@ -232,8 +236,13 @@ def hid(iro, ny, keret, hid_modell, szo_iras, szo_nagy, bekezdes):
         if t.versek is None:
             bekezdes(iro, ny.s('s4.p6.tars.nincs', szo=szo, strong=t.szo.strong))
         elif t.tarsak:
-            bekezdes(iro, ny.s('s4.p6.tars', szo=szo, n=t.versek, p=t.parral,
-                               tarsak=tuple(_tars_elem(ny, e) for e in t.tarsak), strong=t.szo.strong))
+            tarsak = tuple(_tars_elem(ny, e) for e in t.tarsak)
+            if t.parral == t.versek:   # „mindegyikben”, nem „ezek közül N-ben” (DT-F280b, HF129)
+                bekezdes(iro, ny.s('s4.p6.tars.mind', szo=szo, n=t.versek, tarsak=tarsak, strong=t.szo.strong))
+            else:
+                bekezdes(iro, ny.s('s4.p6.tars', szo=szo, n=t.versek, p=t.parral, tarsak=tarsak, strong=t.szo.strong))
+        elif t.parral == t.versek:
+            bekezdes(iro, ny.s('s4.p6.tars.ures.mind', szo=szo, n=t.versek, strong=t.szo.strong))
         else:
             bekezdes(iro, ny.s('s4.p6.tars.ures', szo=szo, n=t.versek, p=t.parral, strong=t.szo.strong))
     if hid_modell.proveniencia is not None:
