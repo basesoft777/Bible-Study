@@ -121,6 +121,45 @@ class KuszobTeszt(unittest.TestCase):
                     except OSError:
                         pass
 
+    def test_nagy_eszkozvalasz(self):
+        """DT-F241ia/ib: 40000 karakter fölötti tool_response jelzést ad, a számmal; alatta nincs; az env felülírja."""
+        os.environ.pop(kf.VALASZ_VALTOZO, None)
+        try:
+            self.assertEqual(kf.valasz_kuszob(), 40000)
+            self.assertIsNone(kf.futtat({'tool_response': 'a' * 40000}))
+            ki = kf.futtat({'tool_response': 'a' * 40001, 'hook_event_name': 'PostToolUse'})
+            self.assertIn('Nagy eszközválasz (40001 karakter)', json.loads(ki)['hookSpecificOutput']['additionalContext'])
+            # nem szöveges válasz: JSON-szerializálva mérjük
+            ki = kf.futtat({'tool_response': {'k': 'b' * 50000}})
+            self.assertIn('Nagy eszközválasz (', json.loads(ki)['hookSpecificOutput']['additionalContext'])
+            # nincs állapot: másodszor is jelez
+            self.assertIsNotNone(kf.futtat({'tool_response': 'a' * 50000}))
+            os.environ[kf.VALASZ_VALTOZO] = '100'
+            self.assertEqual(kf.valasz_kuszob(), 100)
+            self.assertIsNone(kf.futtat({'tool_response': 'a' * 100}))
+            self.assertIn('(101 karakter)', json.loads(kf.futtat({'tool_response': 'a' * 101}))
+                          ['hookSpecificOutput']['additionalContext'])
+            for hibas in ('', 'abc', '0', '-5'):
+                os.environ[kf.VALASZ_VALTOZO] = hibas
+                self.assertEqual(kf.valasz_kuszob(), 40000, hibas)
+        finally:
+            os.environ.pop(kf.VALASZ_VALTOZO, None)
+
+    def test_valasz_es_kontextus_egy_uzenetben(self):
+        with tempfile.TemporaryDirectory() as d:
+            sid = 'teszt-vk-%d' % os.getpid()
+            try:
+                ki = kf.futtat({'transcript_path': atirat(d, 310000), 'session_id': sid, 'cwd': d,
+                                'tool_response': 'a' * 50000})
+                ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
+                self.assertIn('300 ezres cserehatár', ctx)
+                self.assertTrue(ctx.index('KONTEXTUS-KAPU') < ctx.index('Nagy eszközválasz'))
+            finally:
+                try:
+                    os.remove(kf.allapot_fajl(sid))
+                except OSError:
+                    pass
+
 
 if __name__ == '__main__':
     unittest.main()
