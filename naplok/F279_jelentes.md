@@ -19,5 +19,8 @@ A kapu csak a parancs szövegét látja: szkriptfájlba rejtett vagy változób�
 ## VPS (az integrátornak)
 A VPS-en a projekt-hook fut (`CSAPDAK.md` „Két gép”), tehát a kapu ott akkor él, ha a generátor-gazda worktree-je tartalmazza ezt a PR-t (merge után új ág a `main`-ről / `git pull`). A VPS felhasználói beállításához nem nyúltam. Ha a már futó VPS-sessionökre is rá akarja kapcsolni: a VPS `~/.claude/settings.json`-ba PreToolUse/`Bash` hook, amely `python3 <worktree>/eszkozok/pgrep_hurok_or.py`-t hív (vagy a helyi `pgrep_hurok_indito.py` másolata, `python3`-ra igazítva). A már futó árva hurkokat ez nem állítja le (azokhoz a VPS-gazda nyúl, `CLAUDE.md` Munkamód 7.). Nem ellenőrzött: a hook élő futása a VPS-en.
 
+## Független ellenőr (egy kör) és a javítás
+Eredmény: `ELTÉRÉS: 7 tétel` (a szint a gépi szabály szerint teljes, mert a `pgrep_hurok_or.py` nincs a könnyített listán). Javítva (21 teszt zöld): `-c` mint számláló (nem nyel argumentumot); abszolút útú `pgrep` (`/usr/bin/pgrep`); shellnek adott here-document (`bash <<EOF`) nem esik ki; `do` nélküli „while/until” szó nem hurok (téves pozitív); a projekt-hook parancsa `… || true` (a kapu saját hibája, pl. relatív út, nem blokkolhat); a `CSAPDAK.md` vakfolt-mondata kiegészítve. A `-u<név>` egybeírt argumentum finomsága nincs javítva. A brief `allapot: nem_indult` fejlécét a lezáráskor az integrátor állítja. `teszt_futtat.py --diff`: kilépés 0.
+
 ## Nyitva
 - A teszt nincs a `push_elott.py` `STATIKUS_TESZTEK` listájában és a CI-ban (a brief `ir` mezőjén kívül; mint az F277-nél).
