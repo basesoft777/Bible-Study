@@ -130,11 +130,13 @@ def sorban_teszt():
         def __exit__(self, *e):
             return False
 
-    regi = (P.kapu, P.dokumentum_diff, gepsor.Sor)
+    regi = (P.kapu, P.dokumentum_diff, gepsor.Sor, P.csak_dokumentum_pr)
     args = argparse.Namespace(reszleges=False, lepes=None, gyors=False, alap=None, helyi_lapgen=True)
     try:
         P.kapu = lambda a: 0
         gepsor.Sor = Sor
+        # a valódi ág diffje ne döntsön: csak dokumentumot érintő PR-on a CI-ben a sorban() a gyors útra ment (F276)
+        P.csak_dokumentum_pr = lambda *a, **k: False
         kapott = {}
         P.dokumentum_diff = lambda v, **k: (kapott.update(k), (True, 'teszt'))[1]
         P.sorban(args)
@@ -144,7 +146,7 @@ def sorban_teszt():
         P.sorban(args)
         ellenoriz(belepett == [1], 'sorban: más diff: a teljes kapu sorba áll')
     finally:
-        P.kapu, P.dokumentum_diff, gepsor.Sor = regi
+        P.kapu, P.dokumentum_diff, gepsor.Sor, P.csak_dokumentum_pr = regi
 
 
 def dontesfajl_teszt():
