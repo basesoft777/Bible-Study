@@ -1,6 +1,6 @@
 # F280 — az enyhe kör, 1. rész: a mintaív és a main CI zöldítése: jelentés
 
-**A szerkesztő szava:** „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” — a mért eredmény: a kör mintaíve kód előtt elkészült (61 sablonsor 38 tételben, F241-K23 (1), a szerkesztőre vár, sablonsor még nem készült); a main `feladatok-frissites` bukásának oka igazolva, és a javítás után a kiadott HAMART-001 lap a számkiosztás előtt és után is bájtra azonos a commitolttal (TUDOMANYOS és KIZARASOK, 2 × 2 összevetés, 0 eltérés; a javítás előtt a feloldott állapot 6 sorral és 6 jegyzettel tért el).
+**A szerkesztő szava:** „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” — a mért eredmény: a kör mintaíve kód előtt elkészült (39 tétel, 38 jóváhagyandó mondat, F241-K23 (1), a szerkesztőre vár, sablonsor még nem készült); a main `feladatok-frissites` bukásának oka igazolva, és a javítás után a kiadott HAMART-001 lap a számkiosztás előtt és után is bájtra azonos a commitolttal (TUDOMANYOS és KIZARASOK, 2 × 2 összevetés, 0 eltérés; a javítás előtt a feloldott állapotban 8 táblasor kapott jegyzetjelet és 6 új jegyzet jelent meg).
 
 *FELADATOK #280 · brief: `F280_ENYHE_KOR_BRIEF.md` · ág: `claude/f280-enyhe-kor` · gép: VPS · modell: a gazda claude-opus-5-5 (a brief `modell: opus`: egyezik); a kódot claude-sonnet-5-5 (`vegrehajto-sonnet`) írta · a kérdések: `naplok/F280_kerdes.md` (F241-K23) · proveniencia: `scope=friss klón (2f0dca03, ill. 4b22093b), Python 3.11, lexikon/HAMART-001 | forras=generalt_nezetek.lap_ujragen a szamkiosztas.py --ir előtt és után, azonos dátummal; cmp | ts=2026-12-08`*
 
@@ -18,11 +18,12 @@
 1. A mintaív (`naplok/F280_MINTAIV.md`) az F278 ágának gyors próbájából (`~/.pardes/f278/uj`) és a forrásnyomból; okcsoportonként, a G3 döntésével és a javítási sorrenddel.
 2. A CI-lánc igazolása friss klónon (a gazda scratchpadje: `ci_repro.py`, `lj_proba.py`): a `szerep_kizart.nyom_lapra` a helyőrzőt kihagyja, ezért helyőrzős állapotban a hat sor jegyzete csak a cellát ismétli, és a `tablajegyzet.ismetlo_jegyzet` (F212 I4) elhagyja; feloldott állapotban a „; szerkesztői döntés” végződés miatt megjelenik.
 3. A kérdés (F241-K22 → K23, a K22 az elődé); a (2) válasza: az (a) út (DT-F280a, az integrátor, local_9045ea14, technikai).
-4. A javítás (F280.5, `vegrehajto-sonnet`): az `ismetlo_jegyzet` a minták előtt levágja a „; szerkesztői döntés” (dátumos) végződést; a teszt (`eszkozok/teszt_f280_ismetlo.py`, 7 eset: a hat sor mindkét alakban, a dátumos alak, két negatív eset, és a `tabla_ala` szintjén a két állapot kimenetének egyezése), bekötve a `push_elott.py` listájába és a CI-ba (F280.6).
+4. A javítás (F280.5, `vegrehajto-sonnet`): az `ismetlo_jegyzet` a minták előtt levágja a „; szerkesztői döntés” (dátumos) végződést; a teszt (`eszkozok/teszt_f280_ismetlo.py`, 7 eset: a hat sor mindkét alakban, a dátumos alak, négy negatív eset, és a `tabla_ala` szintjén a két állapot kimenetének egyezése), bekötve a `push_elott.py` listájába és a CI-ba (F280.6).
 5. A bájtra összevetés a javított fejen (fent).
 
 ## Technikai döntések (DT920)
 
+- A javítás hatóköre a három ismétlő jegyzetminta (TSK-ajánlás, szókeresés, csoportos kizárás); a más jegyzetek számozásfüggése vakfolt (a független ellenőr 1. tétele).
 - A teszt a `tabla_ala` szintjén méri a két állapotot, nem a teljes hívási láncon (`szerep_kizart` → `lexikon_general`); a teljes láncot a bájtra összevetés méri (lapgen-osztályú futás, a gép sorában, nem tesztsor).
 - A mintaív a main + F278 állapotú lapokból készült (az F278 ágának gyors próbája), nem a main 41ca0d45 saját futásából; a kettő az F278 merge-e után ugyanaz a kód.
 
@@ -33,6 +34,18 @@
 | TEREMT 8. szakasz, `s8.kov.tartalmi` | „A kapcsolatok között tartalmi kapcsolat is van, nem csak szövegközelség.” hamis (a típus csak szomszédos vagy közös igehely, SEMA 2.33) | a mintaív 1.3-a, a szerkesztő elé (K23 (1)) |
 | `s4.p14.modszer` „{n}-nak” | az „1-nak”, „5-nak” rossz rag; a három lapon ma nem jelenik meg | a mintaív 1.9-e |
 | a KONTEXTUS-KAPU hook | a tervező gazdánál 300/400 ezernél cserét kér, a D5 szerint cserehatár nincs | az integrátornak jelezve (a `PARDES_CSERE_KUSZOB` beállítása) |
+
+## A független ellenőrzés (DT919; claude-fable-5-2): `ELTÉRÉS: 5 tétel`
+
+| # | lelet | besorolás |
+|---|---|---|
+| 1 | a javítás tüneti: a számozásfüggés gyökere (a `dontes_ref` ` · ` elválasztója egyben az `olvasoi_jegyzet` szegmenshatára, így a feloldott második elem csupasz „szerkesztői döntés” szegmensként marad) megmarad; nem ismétlő jegyzetű sor többelemű, helyőrzős nyommal a main futását újra megbuktathatja; a mai adaton nincs ilyen (mérve: a lapok azonosak) | **az integrátorra vár** (F241-K23 kiegészítés): a gyökérjavítás (a döntés nyoma egy szegmens, a lapon nem áll) most, ebben a PR-ban, vagy az enyhe kör első tételeként; addig vakfolt, a docstring és ez a jelentés a hatókört a három ismétlő mintára szűkíti |
+| 2 | a mintaív számai nem reprodukálhatók (38, 45, 9) | javítva: 39 számozott tétel, 38 jóváhagyandó mondat, 16 új sor, 5 számsemleges tétel (felsorolva); a 1.2 fejéből a változatlan `s8.tipus.mind` kikerült |
+| 3 | a brief `kovetkezo` és `ir` mezője elavult | javítva |
+| 4 | a mintaív 6.1 sorszáma (H:2584) | javítva: H:2573–2574 |
+| 5 | a jelentés két pontatlansága („6 sorral”, „két negatív eset”) | javítva: 8 táblasor jegyzetjele, 6 új jegyzet; négy negatív eset |
+
+Mellette: az E16 miatt a PR címe `[ELLENŐRZŐ]` előtagú (a teljes kapu ezzel a címmel fut); a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk futása írta), visszaállítva, nem commitolva (a main-en az Action generálja); a F280.6 (a teszt bekötése, két sor) a gazda kezéből (opus), nem a `vegrehajto-sonnet`-ből.
 
 ## Munkaidő (D4)
 

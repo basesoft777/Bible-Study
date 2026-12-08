@@ -6,7 +6,7 @@
 
 ### (1) A mintaív (D7)
 
-61 sablonsor 38 jóváhagyandó tételben (45 meglévő sor szövege változik, 16 új változatsor; 9 tétel számsemleges), okcsoportonként (G1, G2, G4, G5, G7, G8, G9, G11, egyedi), a három lap valós értékeivel; mellette 10 szövegváltozás nélküli javítás és a javítási sorrend.
+39 számozott tétel (38 jóváhagyandó mondat, 16 új változatsor, 5 számsemleges tétel), okcsoportonként (G1, G2, G4, G5, G7, G8, G9, G11, egyedi), a három lap valós értékeivel; mellette 10 szövegváltozás nélküli javítás és a javítási sorrend.
 
 Döntést kér, a mondatok előtt: **G3 (a 4. szakasz kettős 4.x számozása)** — (A) a számozás marad (jóváhagyott szerkezet, Z13 O70), a hivatkozás megnevezi a nyelvi részt („a héber rész 4.2. pontja”), ajánlott; vagy (B) folytonos számozás (görög 4.1–4.7, héber 4.8–4.15, közös 4.16–4.18). A mintaív (A) szerint készült.
 

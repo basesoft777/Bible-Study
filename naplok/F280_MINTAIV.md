@@ -11,7 +11,7 @@
 - A **jóváhagyandó** az új mondat szövege. A kitöltés (szám, lista, név) a lapon a mai adatból jön; ahol a kitöltés a javítással együtt változik, az külön jelölve.
 - A **G3** (a 4. szakasz kettős számozása) döntés, nem mondat: az eleje alatt kérdésként áll, mert a G2 hivatkozó mondatai rajta múlnak.
 
-**Összesen:** 61 sablonsor 38 jóváhagyandó tételben: 45 meglévő sor szövege változik (ebből kettő egy sorrá vonódik össze, 1.3), 16 új sor (főleg egy- és mindelemes változat). Ebből 9 tétel számsemleges (egy sor minden számra). Mellette a G3 döntése (0.) és 10 szövegváltozás nélküli javítás (10.; a kitöltés, a kód vagy az adat változik, minta nem kell). A felmérés „kb. 35 sor” becslésénél több, mert a változatokat és az F278 bemenetét is soroltam.
+**Összesen:** 39 számozott tétel; ebből 38 jóváhagyandó mondat (a 9.7-ben csak a kitöltés változik). 16 új sor (főleg egy- és mindelemes változat); a többi tételben meglévő sorok szövege változik, a kulcsuk a tétel fejében áll. 5 tétel számsemleges (1.1, 1.3, 1.6, 1.8, 2.6: egy sor minden számra). Mellette a G3 döntése (0.) és a szövegváltozás nélküli javítások (10.). A felmérés „kb. 35 sor” becslésénél több, mert a változatokat és az F278 bemenetét is soroltam.
 
 ## 0. Döntés a mondatok előtt: a 4. szakasz kettős számozása (G3, HF67)
 
@@ -33,7 +33,7 @@ Az (A) a jóváhagyott szerkezetet nem bontja, és a hiba a hivatkozásban van, 
   - I:699: „… A szótár nem idézi: 1Móz 13:4, 21:33, 26:25, Zsolt 116:4, 116:13, 116:17, Jóel 2:32, Sof 3:9. Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:25.”
   - (A mondat így a mellette álló, már jóváhagyott „Csak egy verstartomány részeként idézi …: 1Kir 18:25.” mintáját követi.)
 
-**1.2 `s8.lelet`, `s8.lelet.nyitott`, `s8.tipus.mind`** (HF85, egy elemre „mind”)
+**1.2 `s8.lelet`, `s8.lelet.nyitott`** (HF85, egy elemre „mind”; a `s8.tipus.mind` változatlan, az egy kapcsolatos sor nem hívja)
 - régi (T:1074): „A motívumot 1 kapcsolat köti 1 másik motívumhoz (Hádész/Seol: 1 kapcsolat), **mind** „közös igehely”; további 1 kapcsolat megítélése nyitott.”
 - új, két új sorral (`s8.lelet.egy`, `s8.lelet.egy.nyitott`):
   - egy kapcsolat (T:1074): „A motívumot egy kapcsolat köti egy másik motívumhoz (Hádész/Seol), típusa „közös igehely”; további 1 kapcsolat megítélése nyitott.”
@@ -197,10 +197,10 @@ Az (A) a jóváhagyott szerkezetet nem bontja, és a hiba a hivatkozásban van, 
 ## 6. G8 — a kereszthivatkozás „innen” mezője (3 fajta, 12 hely)
 
 **6.1 `s6.miert.tsk`, `.cel`, `.hely_nelkul`** (HF50) — a szavazatszám zárójelbe kerül, versszámnak nem olvasható
-- régi (H:2584): „A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5**, 20, 21** olvasói szavazat.”
+- régi (H:2573–2574): „A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5**, 20, 21** olvasói szavazat.”
 - új:
   - egy utalás (H:2571): „A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 25; a Károli-kereszthivatkozások között is szerepel).”
-  - több utalás ugyanonnan (H:2584): „A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (két utalás, olvasói szavazat: 20, 21).”
+  - több utalás ugyanonnan (H:2573–2574): „A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (két utalás, olvasói szavazat: 20, 21).”
   - célhellyel (I:1182 körül): „A Treasury of Scripture Knowledge utalása innen: az 1Krón 16:8, ide: a Zsolt 105:15 (olvasói szavazat: 22).”
   - (I): „… innen: a Róm 10:12 (három utalás, olvasói szavazat: 15, 18, 15).”
 
