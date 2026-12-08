@@ -50,3 +50,23 @@ Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk f
 ## Munkaidő (D4)
 
 2026-12-08 kb. 10:00–10:45 (kb. 0,75 munkaóra, a kérdés és a gépsor várakozásaival).
+
+# 2. rész: a gyökérjavítás (az enyhe kör első tétele; F241-K23 kiegészítés)
+
+**Mért lelet:** a kiadott HAMART-001 lap (TUDOMANYOS és KIZARASOK) a gyökérjavítással a számkiosztás előtti állapotban (#1112 merge, eaa80efe, helyőrzőkkel) és a számkiosztás után is bájtra azonos a commitolttal: 4 összevetés, 0 eltérés; a lap a mai dátummal sem változik (`lap_ujragen`: `valtozott: False` mindkét állapotban). A kiadott lap tehát nem változik, C5 nem kell.
+
+`scope=friss klón: eaa80efe + az F280.12 (a03a0e4a) cherry-pickje, Python 3.11, lexikon/HAMART-001 | forras=generalt_nezetek.lap_ujragen a szamkiosztas.py --ir előtt és után; cmp | ts=2026-12-08`
+
+## Az ok és a javítás helye (az integrátor (iii) feltétele)
+
+- **A régi generátor** (a kiadott HAMART-lapé): a jegyzet a `tablajegyzet.olvasoi_jegyzet`-ben ` · ` mentén szegmensekre bomlik, és a döntésnyom (`döntés: DT683 · DT1113`) második eleme külön szegmensként a látható jegyzetbe került (a nyomkövetés szerint ezen a ponton „DT1113`” alakban, a „szerkesztői döntés” csere később jön). Helyőrzős állapotban a `nyom_lapra` a helyőrzőt kihagyja, ezért ez a szegmens hiányzott: a lap a döntés számozásától függött. **Itt javul:** a „döntés:” szegmenst követő, csak döntés-azonosítót hordozó szegmensek is kiesnek (`_DONTES_AZON_RX`); a nem a döntésnyomhoz tartozó „szerkesztői döntés K12” forrásszegmens marad. Az F280.5 (DT1107) levágása védőhálóként marad.
+- **Az új generátor** (`lapgen/bemenet/vizsgalt.py`): a döntésnyom ott csak belső jegyzetbe megy (`b.belso`), a látható szövegbe nem; a számozásfüggés a sor-összevonás kulcsában volt (`osszevonas_kulcs` a helyőrző nélküli nyomból). **Itt is javul:** a kulcs a nyers `dontes_ref`-ből képződik (a helyőrző és a végleges szám egy-egyértelmű, így az összevonás mindkét állapotban azonos). A mai main-en helyőrző nincs, a kulcs ott változatlan.
+- **Melyik a helyes viselkedés:** a döntésnyom belső adat (a jelölt-naplóé), az olvasónak új adatot nem ad; mindkét generátorban az a helyes, hogy a látható szöveg és a tagolás ne függjön tőle. Az új generátor ezt a szövegben már tudta, a régi nem; a javítás a régit igazítja az újhoz, és az újban a kulcsot teszi állapotfüggetlenné.
+
+## Kapu
+
+`eszkozok/teszt_f280_gyoker.py` (F280.12, a `vegrehajto-sonnet`): (a) nem ismétlő jegyzetű, több elemű, helyőrzős döntésnyomú sor a valódi láncon át (lj → `jelolt_labjegyzet_olvasoi` → `tablajegyzet`), helyőrzős és három feloldott alakkal, a látható szöveg és a `tabla_ala` kimenete egyezik; (b) ugyanez az ismétlő mintán; (c) negatív: a döntésnyomhoz nem tartozó „szerkesztői döntés” forrásszegmens marad; (d) a `vizsgalt.osszevonas_kulcs` mindkét állapotban ugyanazt a csoportosítást adja. A javítás nélkül 5-ből 3 hiba és 1 kivétel, vele 5/5 OK. Mellette: `teszt_f280_ismetlo` 7, `teszt_f212_cs3` 24, `teszt_f194_szopar` 19, `lapgen/tesztek/teszt_kizart.py` 22: mind OK. **Bekötés:** a teszt a `push_elott.py` listájába és a CI-workflow-ba az integrátortól (a VPS tokenje workflow-fájlt nem pusholhat).
+
+## Munkaidő (D4)
+
+2026-12-08 kb. 11:15–11:45 (kb. 0,5 munkaóra).
