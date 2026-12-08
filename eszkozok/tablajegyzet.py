@@ -169,19 +169,19 @@ def _szopar_jegyzet(t, ujszov):
     return '. '.join(m.rstrip('.') for m in mondatok) + '.'
 
 
-# F280.12: a döntésnyom egy egység; a „döntés:” szegmens után a nyom többi eleme (DT-szám, helyőrző, N-szám, vagy a
-# belőlük lett „szerkesztői döntés[, dátum]”) szintén kiesik; a lap így nem függ a döntés számozásától
-_DONTES_AZON_RX = re.compile(r'(?:(?:DT|N|D)-?F?\d+[a-z]*|szerkesztői döntés(?:, \d{4}-\d{2}-\d{2}(?: \([a-z]\))?)?)')
+# F280.15: a döntésnyom-blokk (a „döntés:” / „a döntés nyoma:” címke és az utána álló backtickes `…` blokk) egészében
+# kiesik a látható jegyzetből, akármilyen elemekből áll; a lap így nem függ a döntés számozásától
+_DONTES_BLOKK_RX = re.compile(r'(?:\s·\s)?(?:a döntés nyoma|döntés):\s*`[^`]*`')
 
 
 def olvasoi_jegyzet(lathato, ujszov=False, szopar=False):
     """Egy lábjegyzet látható szövegéből az olvasói jegyzet: forrás és jelentés, műhelyszöveg nélkül. A `szopar` a
     szópáros motívum lapja (F194): a 2. tábla jegyzete szavanként egy mondat, a cella ismétlése nélkül.
 
-    F280.12 (a gyökér): a döntésnyom egy egység; a „döntés:” szegmens után álló azonosító-szegmensek is kiesnek, így a
-    helyőrzős („DT683 · DT-F273c” → „DT683”) és a feloldott („DT683 · DT1113”) nyom ugyanazt a látható jegyzetet adja.
+    F280.15 (a gyökér): a döntésnyom-blokk (címke + backtickes blokk) a szegmentálás előtt egészében kiesik, így a
+    helyőrzős és a feloldott nyom (és bármely eleme: N-szám, #szám, fájlnév) ugyanazt a látható jegyzetet adja.
     A `tablajegyzet.ismetlo_jegyzet` „; szerkesztői döntés” levágása (F280.5) ezért már csak védőháló."""
-    t = _KOMMENT_RX.sub('', lathato).strip()
+    t = _DONTES_BLOKK_RX.sub('', _KOMMENT_RX.sub('', lathato)).strip()
     if 'a sornak nincs Strong-száma' in t:
         return 'Tematikus hely: a versben a lánc szava nem áll.'
     if szopar:
@@ -196,12 +196,8 @@ def olvasoi_jegyzet(lathato, ujszov=False, szopar=False):
     forras_elotag = t.startswith('forrás:')
     t = re.sub(r'^(?:Forrás|forrás):\s*', '', t)
     ki = []
-    dontes_nyom = False     # F280.12: a „döntés:” szegmenst követő, csak azonosítót hordozó szegmensek a nyom részei
     for seg in [x.strip() for x in t.split(' · ')]:
         seg = re.sub(r'^(?:Forrás|forrás):\s*', '', seg).strip()
-        if dontes_nyom and _DONTES_AZON_RX.fullmatch(seg.strip('`')):
-            continue
-        dontes_nyom = seg.startswith('döntés:')
         if not seg or _KOD_RX.fullmatch(seg) or seg.startswith(('döntés:', 'lap-javit', 'a lap teljesség-mérése')) \
                 or 'versszám-felmérése' in seg or re.match(r'U\d:', seg):
             continue
