@@ -122,7 +122,7 @@ class Kapcsolodo(unittest.TestCase):
         self.assertEqual(len(m.sorok), 1)
         t = szoveg(KM.olvasoi_kapcsolodo(_NY, dataclasses.replace(m, nyitott_ossz=1)))
         self.assertTrue(t.startswith('A motívumot egy kapcsolat köti egy másik motívumhoz ('), t)
-        self.assertIn('), típusa „', t)
+        self.assertIn('(Névbe vetett segítségülhívás), típusa „szomszédos”; további 1 ', t)
         self.assertIn('”; további 1 kapcsolat megítélése nyitott. Ez a szövegközelség (ugyanaz a fejezet vagy ugyanaz '
                       'a vers) tartalmi kapcsolatot még nem igazol.', t)
         self.assertNotIn('mind „', t)
@@ -131,6 +131,7 @@ class Kapcsolodo(unittest.TestCase):
     def test_egy_kapcsolat_nyitott_nelkul(self):
         t = szoveg(KM.olvasoi_kapcsolodo(_NY, dataclasses.replace(self.hamart, nyitott_ossz=0)))
         self.assertTrue(t.startswith('A motívumot egy kapcsolat köti egy másik motívumhoz ('), t)
+        self.assertIn('(Névbe vetett segítségülhívás), típusa „szomszédos”. Ez a szövegközelség ', t)
         self.assertNotIn('nyitott', t)
         self.assertTrue(t.endswith('tartalmi kapcsolatot még nem igazol.'), t)
 
@@ -337,6 +338,33 @@ class UszBevezeto(unittest.TestCase):
         (t,) = self._bevezeto(u)
         self.assertIn('A vizsgált 2 görög szócsalád közül 1 esetében a Vulgata az Ó- és az Újszövetségben ugyanazt a '
                       'latin szócsaládot használja.', t)
+
+
+class UszSzoparBevezeto(unittest.TestCase):
+    """1.7: a szópáros (ISTENTISZT-001) újszövetségi bevezetője: a nulla egyezés a `.szopar.nulla` mondatát adja."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.u = HS.szamit(_Korny('ISTENTISZT-001')).usz
+
+    def _bevezeto(self, u):
+        iro = Lapiro()
+        HM._usz(iro, _NY, u)
+        return [s for s in sorok(iro) if 'a fordulat görög szavai állnak' in s]
+
+    def test_szopar_nulla(self):
+        self.assertTrue(self.u.szopar)
+        n = len(self.u.sorok)
+        (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=0))
+        self.assertIn('A vizsgált görög szócsaládok száma %d; a Vulgata egyiknél sem használja mindkét szövetségben '
+                      'ugyanazt a latin szócsaládot.' % n, t)
+        self.assertNotIn('közülük 0', t)
+
+    def test_szopar_nem_nulla(self):
+        n = len(self.u.sorok)
+        (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=1))
+        self.assertIn('A vizsgált görög szócsaládok száma %d; közülük 1 esetében a Vulgata mindkét szövetségben '
+                      'ugyanazt a latin szócsaládot használja.' % n, t)
 
 
 if __name__ == '__main__':
