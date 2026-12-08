@@ -128,6 +128,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_jegyzet_leltar.py',
     'eszkozok/teszt_brief_lezaras.py',
     'eszkozok/teszt_lepes_jelzes.py',
+    'eszkozok/teszt_f280_ismetlo.py',
     'eszkozok/teszt_generalt_nezetek.py',
     'eszkozok/olvaso_szerver/teszt_tervor.py',
     'eszkozok/teszt_lsj_forras_javit.py',
