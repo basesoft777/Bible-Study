@@ -132,8 +132,6 @@ s9.egy.szokasos	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): a „mindkét�
 s9.egy.szokasos	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
 s9.osz.bevezeto.egy.egyverses	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): az `elso=1` versszám, nem darabszám; az egyverses ág egy versre szól, helyes (`_szam_nyommal`)
 s9.osz.rokon	NEVELO_HIANY	valódi (HF96): hiányzó névelő a pontszám előtt
-s9.tanu.bevezeto	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
-s9.tanu.bevezeto.kozepkori	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s9.usz.bevezeto	SZAM_EGYEZTETES	valódi: egy szócsaládra „közül”
 s9.usz.bevezeto.szo_nelkul	SZAM_EGYEZTETES	valódi: egy helyre „helyeken”
 s9.usz.bevezeto.szo_nelkul	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
@@ -144,3 +142,7 @@ s9.usz.bevezeto.tematikus	SZAM_EGYEZTETES	valódi (HF112): egy helyre „helyeke
 s9.usz.bevezeto.tematikus	SZAM_VALTOZAT	valódi (HF112): egy elemre többes számú szó, nincs .egy változat
 s9.usz.bevezeto.tematikus	NEVELO_ROGZITETT	valódi (HF112): rögzített névelő változó mező előtt ({x|a} kell)
 tartalom.hatokor	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „száma: 1” helyes
+d13.bent.miert	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük n”; a generátor ezt a változatot nem hívja (n ≥ 2 csak legalább 2 helynél); jóváhagyta: DT-F278a (F241-K21 (3))
+d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”; a generátor nem hívja (egy több verses hely mellett legalább 2 hely); jóváhagyta: DT-F278a (F241-K21 (3))
+d13.bent.miert.egyverses	SZAM_EGYEZTETES	zaj: helyek=0 mellett; a motívumnak legalább egy helye van; jóváhagyta: DT-F278a (F241-K21 (3))
+d13.bent.miert.egyverses	SZAM_VALTOZAT	látens, enyhe kör bemenete: egyhelyes motívumnál „1 igehely, mindegyik egyetlen vers.”; a három lapon nem jelenik meg; jóváhagyta: DT-F278a (F241-K21 (3))

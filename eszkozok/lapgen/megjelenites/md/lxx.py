@@ -32,13 +32,14 @@ def hid_bekezdes(ny, m):
         return ny.s('s5.hid', mondatok=(nincs_gorog_mondat(ny, sz),))
     mondatok = [ny.s('s5.hid.n', n=n)]
     par_n = sz.egyezo + sz.szocsalad + sz.eltero
+    par_vers = par_n + m.par_minusz   # a párral bíró szó versei: a görögből hiányzó is (F278, HF42)
     nevek = tuple(szo_nevelovel(ny, szo) for szo in m.par_nevek)
     if nevek:
         reszek = tuple(ny.s(k, n=db) for k, db in (('s5.hid.egyezo', sz.egyezo), ('s5.hid.szocsalad', sz.szocsalad),
                                                     ('s5.hid.eltero', sz.eltero)) if db)
         szn = szamnev(ny, len(nevek))
-        mondatok.append(ny.s('s5.hid.par', szamnev=szn, nevek=nevek, n=par_n, reszek=reszek) if reszek
-                        else ny.s('s5.hid.par.ures', szamnev=szn, nevek=nevek, n=par_n))
+        mondatok.append(ny.s('s5.hid.par', szamnev=szn, nevek=nevek, n=par_vers, reszek=reszek) if reszek
+                        else ny.s('s5.hid.par.ures', szamnev=szn, nevek=nevek, n=par_vers))
     if sz.nincs_par:
         mondatok.append(ny.s('s5.hid.nincs_par.tobbi' if nevek else 's5.hid.nincs_par.mind', n=sz.nincs_par))
     # önálló, ponttal záródó mondatok: az `s5.hid` szóközzel fűzi őket (F241r; a régi `s5.hid.tobbi` vesszővel és

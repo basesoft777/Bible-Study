@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Huszonegy fajta van:
+(ahol a fajta másképp nincs megadva). Harmincegy fajta van (a 22–31. a F278 3. köre, a kész lap szövegét nézi):
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -40,6 +40,23 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
     `motivum_versek` a hívótól.
 20. `EREDET_GYOK` — a 4.8-ban egy szóhoz gyöksor és „a BDB-ben nincs adat a gyökéről” is áll (F270, HF40). Nyomból mér.
 21. `IRAS_NELKUL` — a 4.8 rokon nyelvi sor „írás nélkül”, de az `irott_alak(strong, nyelv)` igaz (F270, HF41).
+22. `BENT_TOBBVERSES` — az 1.3 „A motívumhoz tartozik” sor mondata nem a 2. tábla kötőjeles igehely-linkjeinek száma szerint
+    szól (F278, HF15).
+23. `UBS_EGYERTELMU` — a 2. tábla UBS-cellájában egyetlen jelentés mellett „(lehetséges, nem egyértelmű)” áll (F278, HF16 b).
+24. `HALO_MIN` — az 1.2 „A szavak minden előfordulása” száma kisebb a 4. szakasz egy „a Septuaginta K versében szerepel”
+    számánál (F278, HF19).
+25. `HID_OSSZEG` — az 5. szakasz hídmondatának `n` értéke nem a gyerek-hívások (és egy szónál a „minusz”) összege (F278, HF42).
+26. `MIN_PAROK` — a „Külső megerősítés” fejléc utalás- vagy helypár-száma nem a felsorolásból számolt (F278, HF43).
+27. `TANU_HAGYOMANY` — a tanútábla bevezetőjének hagyomány-listája nem a tábla hagyományai (F278, HF44/45).
+28. `TANU_DB` — a tanúszám-mondat száma nem a tábla sorainak / különböző tanúinak száma (F278, HF46).
+29. `USZ_LXX` — az 5. szakasz egy verse, amelynek görög szava a 9. szakasz LXX-oszlopának lemmái közt van, nem áll az oszlopban
+    (F278, HF47).
+30. `USZ_DB` — a 9. szakasz „Mit mutat” mondatának görögszócsalád-versszáma nem a szomszédos LXX-cella versszáma (F278, HF48).
+31. `CELLA_ELLENORZOTT` — a Targum-/Vulgata-cella nevezője + az „itt nincs ellenőrzött adat” versek nem a vizsgált versek száma
+    (F278, K19).
+
+A 22–31. fajta a lap szövegét nézi (a táblák fejléce és a mondatok szövege szerint), hívó-adat nem kell hozzájuk; a nyom
+nélküli (`sorok_md`) lapon is mérnek. Az 5. szakasz vers→lemma párjait (29.) a lap 5. szakasza adja.
 
 A 8. fajta (F270, HF-K4) a 4.2-es kártya olvasói soraiban álló, címke nélküli `idezet:B18` glosszát is méri.
 
@@ -94,6 +111,16 @@ FAJTAK = (
     ('MARK_MOTIVUMVERS', 'a 4.2 „a motívum helye” jelölés verse nem a motívum verse'),
     ('EREDET_GYOK', 'a 4.8 szó gyökéről is áll adat, és „a BDB-ben nincs adat a gyökéről”'),
     ('IRAS_NELKUL', 'a 4.8 rokon nyelvi sor „írás nélkül”, de a BDB-gyorsítótárban írott alak áll'),
+    ('BENT_TOBBVERSES', 'az 1.3 „A motívumhoz tartozik” mondata nem a kötőjeles igehely-linkek számát mondja'),
+    ('UBS_EGYERTELMU', 'egyetlen UBS-jelentés mellett „(lehetséges, nem egyértelmű)”'),
+    ('HALO_MIN', 'az 1.2 „minden előfordulás” száma kisebb egy szó Septuaginta-versszámánál'),
+    ('HID_OSSZEG', 'az 5. szakasz hídmondatának vers-száma nem a gyerek-hívások összege'),
+    ('MIN_PAROK', 'a „Külső megerősítés” fejléc száma nem a felsorolás sorainak / különböző helypárjainak száma'),
+    ('TANU_HAGYOMANY', 'a tanútábla bevezetőjének hagyomány-listája nem a tábla hagyományai'),
+    ('TANU_DB', 'a tanúszám-mondat száma nem a tábla sorainak / különböző tanúinak száma'),
+    ('USZ_LXX', 'az 5. szakasz verse, amelynek görög szava az LXX-oszlop lemmái közt van, nem áll az oszlopban'),
+    ('USZ_DB', 'a 9. szakasz „Mit mutat” mondatának vers-száma nem a szomszédos LXX-cella versszáma'),
+    ('CELLA_ELLENORZOTT', 'a Targum-/Vulgata-cella nevezője + az ellenőrizetlen versek nem a vizsgált versek száma'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -1073,6 +1100,387 @@ def _iras_nelkul(cs_sorok, irott_alak, strong_szohoz=None):
     return ki
 
 
+# --- 22-31. a F278 3. körének kapui (a kész lap szövegét nézik; hívó-adat nem kell) ------------------------------------
+_SZAM_RX = r'(\d{1,3}(?:[   ]\d{3})+|\d+)'
+_GOROG_LEMMA_RX = re.compile(r'([Ͱ-Ͽἀ-῿]+) \(\[[^\]]*\]\(/szo/G')
+_IGEHELY_TABLA2 = '| Igehely | Kulcsszó |'
+_UBS_FEJ = 'Az Egyesült Bibliatársaságok szótára szerinti jelentés'
+_UBS_NEM_EGY = '(lehetséges, nem egyértelmű)'
+_UBS_INFO = '[ⓘ](/szo/'
+
+
+def _szam(szoveg):
+    return int(''.join(re.findall(r'\d', szoveg)))
+
+
+def _tablak(cs_sorok):
+    """[(fejsor, [adatsorok])]: a lap táblái a fejsor szerint."""
+    adat = {}
+    for cs in cs_sorok:
+        if cs.szerep == 'adat':
+            adat.setdefault(cs.fej.n, []).append(cs)
+    return [(cs, adat.get(cs.n, [])) for cs in cs_sorok if cs.szerep == 'fej']
+
+
+def _cella_hely(cs):
+    """[(szöveg, kezdet)]: a sor cellái a szélső szóközök nélkül; a kezdet a cella első nem szóköz karaktere."""
+    ki = []
+    for _o, a, b in _cellak(cs):
+        reszlet = cs.sor.szoveg[a:b]   # a nyers sorszöveg: a cellahatárok is ebben vannak (a `tiszta` rövidebb lehet)
+        bal = len(reszlet) - len(reszlet.lstrip())
+        ki.append((reszlet.strip(), a + bal))
+    return ki
+
+
+def _fej_oszlop(fej, kezdet):
+    """A fejsor azon cellájának indexe, amelynek szövege `kezdet`-tel kezdődik; híján None."""
+    return next((i for i, (sz, _k) in enumerate(_cella_hely(fej)) if sz.startswith(kezdet)), None)
+
+
+def _vers_lista(szoveg):
+    return [x.strip() for x in szoveg.split(',') if x.strip()]
+
+
+def _tabla_ige(cs_sorok):
+    """A 2. tábla (fejsor, adatsorok) vagy None."""
+    return next(((f, sorok) for f, sorok in _tablak(cs_sorok) if f.tiszta.lstrip().startswith(_IGEHELY_TABLA2)), None)
+
+
+_BENT_SOR = '**A motívumhoz tartozik**'
+_BENT_N = re.compile(r'közülük ' + _SZAM_RX + r' több verset fog át')
+_KOTOJELES_LINK = re.compile(r'\[[^\]]*\d[-–‒][^\]]*\d[^\]]*\]\(#ige-')
+
+
+def _bent_tobbverses(cs_sorok):
+    """[(sor, oszlop, részlet)]: az 1.3 tábla „A motívumhoz tartozik” sorának mondata (`d13.bent.miert*`) a 2. tábla
+    kötőjeles igehely-linkjeinek számával egyezik (0 → „mindegyik egyetlen vers”, 1 → „közülük egy”, n → „közülük n”);
+    a régi „egyes hivatkozások …” mondat 0 kötőjeles linknél hiba (F278, HF15)."""
+    ki = []
+    ige = _tabla_ige(cs_sorok)
+    if ige is None:
+        return ki
+    kotojeles = sum(1 for cs in ige[1] if _KOTOJELES_LINK.search(cs.sor.szoveg))
+    for cs in cs_sorok:
+        if cs.szerep != 'adat':
+            continue
+        cellak = _cella_hely(cs)
+        if len(cellak) < 3 or cellak[0][0] != _BENT_SOR:
+            continue
+        mondat, kezdet = cellak[2]
+        m = _BENT_N.search(mondat)
+        if 'mindegyik egyetlen vers' in mondat:
+            mondott, alak = 0, 'mindegyik egyetlen vers'
+        elif 'közülük egy több verset fog át' in mondat:
+            mondott, alak = 1, 'közülük egy'
+        elif m:
+            mondott, alak = _szam(m.group(1)), 'közülük %s' % _szam(m.group(1))
+        elif 'egyes hivatkozások' in mondat:
+            if kotojeles == 0:
+                ki.append((cs.n, kezdet, 'a mondat „egyes hivatkozások”-ot mond, a 2. táblában nincs kötőjeles igehely-link'))
+            continue
+        else:
+            continue
+        if mondott != kotojeles:
+            ki.append((cs.n, kezdet, 'a mondat (%s) ≠ a 2. tábla kötőjeles linkjeinek száma (%d)' % (alak, kotojeles)))
+    return ki
+
+
+def _ubs_egyertelmu(cs_sorok):
+    """[(sor, oszlop, részlet)]: a 2. tábla UBS-cellájának egy szavánál (a cella ` · ` szerinti szakaszánál) egyetlen
+    jelentés (egy `[ⓘ]` hivatkozás) mellett „(lehetséges, nem egyértelmű)” áll (F278, HF16 b)."""
+    ki = []
+    ige = _tabla_ige(cs_sorok)
+    if ige is None:
+        return ki
+    oszlop = _fej_oszlop(ige[0], _UBS_FEJ)
+    if oszlop is None:
+        return ki
+    for cs in ige[1]:
+        cellak = _cella_hely(cs)
+        if len(cellak) <= oszlop:
+            continue
+        szoveg, kezdet = cellak[oszlop]
+        for szakasz in szoveg.split(' · '):
+            if _UBS_NEM_EGY in szakasz and szakasz.count(_UBS_INFO) == 1:
+                ki.append((cs.n, kezdet + szoveg.index(szakasz), 'egyetlen UBS-jelentés mellett „%s”' % _UBS_NEM_EGY))
+    return ki
+
+
+_LXX_VERS = re.compile(r'a Septuaginta ' + _SZAM_RX + r' versében szerepel')
+
+
+def _halo_min(cs_sorok):
+    """[(sor, oszlop, részlet)]: az 1.2 tábla „A szavak minden előfordulása” sorának száma kisebb, mint a 4. szakasz
+    valamelyik „a Septuaginta K versében szerepel” száma (F278, HF19)."""
+    ki, legtobb = [], 0
+    for cs in cs_sorok:
+        for m in _LXX_VERS.finditer(cs.tiszta):
+            legtobb = max(legtobb, _szam(m.group(1)))
+    if not legtobb:
+        return ki
+    for cs in cs_sorok:
+        if cs.szerep != 'adat':
+            continue
+        cellak = _cella_hely(cs)
+        if len(cellak) >= 2 and cellak[0][0] == 'A szavak minden előfordulása' and re.search(r'\d', cellak[1][0]):
+            if _szam(cellak[1][0]) < legtobb:
+                ki.append((cs.n, cellak[1][1], 'a szavak minden előfordulása (%d) < egy szó Septuaginta-versszáma (%d)'
+                           % (_szam(cellak[1][0]), legtobb)))
+    return ki
+
+
+_HID_PAR = re.compile(r'(\bEzek ' + _SZAM_RX + r' ószövetségi versében)')
+_HID_GYEREK = (re.compile(_SZAM_RX + r' versben ugyanazt a szót használja, mint az Újszövetség'),
+               re.compile(_SZAM_RX + r' versben ugyanannak a szócsaládnak egy másik tagját'),
+               re.compile(_SZAM_RX + r' versben mást'))
+_HID_MINUSZ = re.compile(r'A szónak ' + _SZAM_RX + r' versben nincs görög megfelelője')
+
+
+def _hid_osszeg(cs_sorok):
+    """[(sor, oszlop, részlet)]: az 5. szakasz hídmondatában (`s5.hid.par`) az „Ezek n ószövetségi versében” n nem
+    egyenlő a gyerek-hívások (`s5.hid.egyezo`, `.szocsalad`, `.eltero`) összegével, egyetlen szón keresztüli kapcsolatnál
+    a testvér `s5.hid.minusz` értékével együtt (F278, HF42)."""
+    ki = []
+    for cs in cs_sorok:
+        m = _HID_PAR.search(cs.tiszta)
+        if not m or 'szón keresztül kapcsolódnak össze' not in cs.tiszta:
+            continue
+        n = _szam(m.group(2))
+        resz = cs.tiszta[m.end():]
+        osszeg = sum(_szam(g.group(1)) for rx in _HID_GYEREK for g in rx.finditer(resz))
+        egy_szo = 'egy szón keresztül kapcsolódnak össze' in cs.tiszta
+        minusz = _HID_MINUSZ.search(resz)
+        plusz = _szam(minusz.group(1)) if (egy_szo and minusz) else 0
+        if osszeg + plusz != n:
+            ki.append((cs.n, m.start(), 'n = %d, a gyerekek összege %d%s' % (
+                n, osszeg, ' + %d (nincs görög megfelelő)' % plusz if plusz else '')))
+    return ki
+
+
+_MIN_FEJ = re.compile(r'^\*\*Külső megerősítés\*\* \((.+)\):\s*$')
+_MIN_UTALAS_PAR = re.compile(_SZAM_RX + r' utalás, ' + _SZAM_RX + r' helypár')
+_MIN_PAR = re.compile(_SZAM_RX + r' pár')
+_MIN_SOR = re.compile(r'^- (.+?) → (.+?) — ')
+
+
+def _min_parok(cs_sorok):
+    """[(sor, oszlop, részlet)]: a „Külső megerősítés” fejléc utalásszáma nem a felsorolás sorainak száma, vagy a
+    helypár-szám nem a különböző (irány nélküli) igehelypárok száma; a mai „(n pár)” alak hiba, ha n ≠ a különböző párok
+    száma (F278, HF43)."""
+    ki = []
+    for i, cs in enumerate(cs_sorok):
+        m = _MIN_FEJ.match(cs.tiszta)
+        if not m:
+            continue
+        sorok, j = [], i + 1
+        while j < len(cs_sorok) and not cs_sorok[j].tiszta.strip():
+            j += 1
+        while j < len(cs_sorok) and cs_sorok[j].tiszta.startswith('- '):
+            sorok.append(cs_sorok[j].tiszta)
+            j += 1
+        parok = set()
+        for s in sorok:
+            p = _MIN_SOR.match(s)
+            if p:
+                parok.add(frozenset((p.group(1).strip(), p.group(2).strip())))
+        kul = len(parok)
+        uj, regi = _MIN_UTALAS_PAR.search(m.group(1)), _MIN_PAR.fullmatch(m.group(1))
+        if uj:
+            if _szam(uj.group(1)) != len(sorok):
+                ki.append((cs.n, 0, 'a fejléc %s utalást mond, a felsorolás %d sor' % (_szam(uj.group(1)), len(sorok))))
+            if _szam(uj.group(2)) != kul:
+                ki.append((cs.n, 0, 'a fejléc %s helypárt mond, a különböző helypár %d' % (_szam(uj.group(2)), kul)))
+        elif regi and _szam(regi.group(1)) != kul:
+            ki.append((cs.n, 0, 'a fejléc %s párt mond (%d sor), a különböző helypár %d'
+                       % (_szam(regi.group(1)), len(sorok), kul)))
+    return ki
+
+
+_TANU_HAGYOMANY_LISTA = re.compile(r'Az itt szereplő hagyományo?k?: (.+?)\.(?: Helyenként|$)')
+_TANU_DB = re.compile(r'A motívum ' + _SZAM_RX + r' helyén ' + _SZAM_RX + r' értelmező tanú szerepel')
+_TANU_DB_ISMETLODO = re.compile(r'A táblázat a motívum ' + _SZAM_RX + r' helyéhez ' + _SZAM_RX + r' tanút sorol fel, '
+                                + _SZAM_RX + r' értelmezőtől')
+
+
+def _tanu_tablak(cs_sorok):
+    """[(fejsor száma, [(tanú neve, hagyomány)])]: a „Tanú · hagyomány · kor” oszlopú táblák (a tanú neve a mű
+    címe előtti rész, a hagyomány a ` · ` szerinti második szakasz)."""
+    ki = []
+    for fej, sorok in _tablak(cs_sorok):
+        oszlop = _fej_oszlop(fej, 'Tanú · hagyomány · kor')
+        if oszlop is None:
+            continue
+        sorok_ki = []
+        for cs in sorok:
+            cellak = _cella_hely(cs)
+            if len(cellak) <= oszlop:
+                continue
+            reszek = cellak[oszlop][0].split(' · ')
+            nev = re.split(r',\s*\*', reszek[0])[0].strip()
+            sorok_ki.append((nev, reszek[1].strip() if len(reszek) > 1 else None))
+        ki.append((fej.n, sorok_ki))
+    return ki
+
+
+def _kovetkezo_tanutabla(tablak, sor):
+    return next((t for n, t in tablak if n > sor), None)
+
+
+def _tanu_hagyomany(cs_sorok):
+    """[(sor, oszlop, részlet)]: a tanútábla bevezetőjének hagyomány-listája nem egyezik a tábla „Tanú · hagyomány · kor”
+    celláiból kinyert hagyományok halmazával (F278, HF44/45)."""
+    ki, tablak = [], _tanu_tablak(cs_sorok)
+    for cs in cs_sorok:
+        m = _TANU_HAGYOMANY_LISTA.search(cs.tiszta)
+        tabla = _kovetkezo_tanutabla(tablak, cs.n) if m else None
+        if not m or tabla is None:
+            continue
+        mondott = {x.strip() for x in re.split(r',| és ', m.group(1)) if x.strip()}
+        valos = {h for _n, h in tabla if h}
+        if mondott != valos:
+            ki.append((cs.n, m.start(), 'a bevezető: %s; a táblában: %s' % (', '.join(sorted(mondott)),
+                                                                           ', '.join(sorted(valos)))))
+    return ki
+
+
+def _tanu_db(cs_sorok):
+    """[(sor, oszlop, részlet)]: a `s9.tanu.db` mondat tanúszáma nem a tábla sorainak száma, vagy a
+    `s9.tanu.db.ismetlodo` mondat `s`/`n` értéke nem a sorszám / a különböző tanúnév (F278, HF46)."""
+    ki, tablak = [], _tanu_tablak(cs_sorok)
+    for cs in cs_sorok:
+        tabla = None
+        m, mi = _TANU_DB.search(cs.tiszta), _TANU_DB_ISMETLODO.search(cs.tiszta)
+        if m or mi:
+            tabla = _kovetkezo_tanutabla(tablak, cs.n)
+        if tabla is None:
+            continue
+        sorok, nevek = len(tabla), len({n for n, _h in tabla})
+        if m and _szam(m.group(2)) != sorok:
+            ki.append((cs.n, m.start(), 'a mondat %d tanút mond, a táblának %d sora van' % (_szam(m.group(2)), sorok)))
+        if mi:
+            if _szam(mi.group(2)) != sorok:
+                ki.append((cs.n, mi.start(), 'a mondat %d tanút mond, a táblának %d sora van' % (_szam(mi.group(2)), sorok)))
+            if _szam(mi.group(3)) != nevek:
+                ki.append((cs.n, mi.start(), 'a mondat %d értelmezőt mond, a táblában %d különböző tanúnév áll'
+                           % (_szam(mi.group(3)), nevek)))
+    return ki
+
+
+_USZ_FEJ0, _USZ_FEJ3, _USZ_FEJ4 = 'Görög szó · helyek', 'Ugyanez a szó a ', 'Mit mutat'
+
+
+def _usz_tabla(cs_sorok):
+    """(adatsorok) a 9. szakasz újszövetségi tábláján (a fejléc: „Görög szó · helyek” … „Ugyanez a szó a …”)."""
+    for fej, sorok in _tablak(cs_sorok):
+        cellak = _cella_hely(fej)
+        if len(cellak) >= 5 and cellak[0][0] == _USZ_FEJ0 and cellak[3][0].startswith(_USZ_FEJ3):
+            return sorok
+    return []
+
+
+def _lxx_cella(szoveg):
+    """(versek, lemmák): a 9. szakasz LXX-oszlopának „v1, v2 (lemma, lemma)” cellája; (None, None), ha nincs ilyen alak."""
+    if not szoveg.endswith(')') or ' (' not in szoveg:
+        return None, None
+    versek, lemmak = szoveg[:-1].rsplit(' (', 1)
+    return _vers_lista(versek), {unicodedata.normalize('NFC', x.strip()) for x in lemmak.split(',') if x.strip()}
+
+
+def _lxx_parok(cs_sorok):
+    """{vers: {lemma}}: az 5. szakasz tábláján („Igehely (Károli)” · „Septuaginta-igehely”) a görög megfelelő szótári
+    alakjai (a Strong-hivatkozással álló szó)."""
+    ki = {}
+    for fej, sorok in _tablak(cs_sorok):
+        cellak = _cella_hely(fej)
+        if len(cellak) < 4 or cellak[0][0] != 'Igehely (Károli)' or not cellak[1][0].startswith('Septuaginta-igehely'):
+            continue
+        for cs in sorok:
+            c = _cella_hely(cs)
+            if len(c) >= 4:
+                ki.setdefault(c[0][0], set()).update(
+                    unicodedata.normalize('NFC', x) for x in _GOROG_LEMMA_RX.findall(c[3][0]))
+    return ki
+
+
+def _usz_lxx(cs_sorok):
+    """[(sor, oszlop, részlet)]: az 5. szakasz egy verse, amelynek görög megfelelője a 9. szakasz LXX-oszlopának
+    zárójeles lemmái között van, nem szerepel az oszlop felsorolásában (F278, HF47). A vers→lemma párokat a lap 5.
+    szakasza adja. Csak a teljes („1Kir 18:24”) versjelű cellát méri; a rövid („1:2”) versjelű cella (a lánc könyvének
+    versei) könyvnév nélkül nem párosítható."""
+    ki = []
+    parok = _lxx_parok(cs_sorok)
+    if not parok:
+        return ki
+    for cs in _usz_tabla(cs_sorok):
+        cellak = _cella_hely(cs)
+        versek, lemmak = _lxx_cella(cellak[3][0]) if len(cellak) >= 5 else (None, None)
+        if not versek or any(re.match(r'\d+:\d', v) for v in versek):
+            continue   # a rövid („1:2”) versjelű cella a lánc könyvének versei, könyvnév nélkül: nem párosítható az 5. szakasszal
+        hianyzik = [v for v, lem in parok.items() if lem & lemmak and v not in versek]
+        if hianyzik:
+            ki.append((cs.n, cellak[3][1], 'az 5. szakasz verse nem szerepel az oszlopban: %s' % ', '.join(hianyzik)))
+    return ki
+
+
+_USZ_DB = (re.compile(r'azon ' + _SZAM_RX + r' (?:ószövetségi )?versében'),
+           re.compile(r'a fordulat ' + _SZAM_RX + r' ószövetségi versében ugyanazt'))
+
+
+def _usz_db(cs_sorok):
+    """[(sor, oszlop, részlet)]: a 9. szakasz újszövetségi táblájának „Mit mutat” mondatában a görögszócsalád-versek
+    száma (`db`) nem a szomszédos LXX-cella verseinek száma (F278, HF48)."""
+    ki = []
+    for cs in _usz_tabla(cs_sorok):
+        cellak = _cella_hely(cs)
+        versek, _lemmak = _lxx_cella(cellak[3][0]) if len(cellak) >= 5 else (None, None)
+        if not versek:
+            continue
+        for rx in _USZ_DB:
+            m = rx.search(cellak[4][0])
+            if m and _szam(m.group(1)) != len(versek):
+                ki.append((cs.n, cellak[4][1] + m.start(), 'a mondat %d verset mond, az LXX-cella %d versből áll'
+                           % (_szam(m.group(1)), len(versek))))
+    return ki
+
+
+_OSZ_FEJ0 = 'Héber kulcsszó · versek'
+_CELLA_NEV = re.compile(r'(\d+)/(\d+)')
+_HIANY_LISTA = re.compile(r'vershez itt nincs ellenőrzött adat: ([^;]*)')
+_HIANY_REGI = ': itt nincs ellenőrzött adat'
+_TARGUM_KIVUL = re.compile(r'(?:^|; )([^;]*?): nincs Targum-forrás')
+
+
+def _cella_ellenorzott(cs_sorok):
+    """[(sor, oszlop, részlet)]: a 9. szakasz ószövetségi táblájának Targum- és Vulgata-cellájában, ahol „itt nincs
+    ellenőrzött adat” vers áll, az `n/nn` nevezője + ezek versek száma nem a cella vizsgált verseinek száma (a sor
+    verseiből a „nincs Targum-forrás” versek nélkül) — vagyis az ilyen vers a nevezőbe számít (F278, K19)."""
+    ki = []
+    for fej, sorok in _tablak(cs_sorok):
+        fejcellak = _cella_hely(fej)
+        if not fejcellak or fejcellak[0][0] != _OSZ_FEJ0:
+            continue
+        oszlopok = [i for i, (sz, _k) in enumerate(fejcellak) if sz in ('Targum', 'Vulgata')]
+        for cs in sorok:
+            cellak = _cella_hely(cs)
+            if len(cellak) <= max(oszlopok, default=0) or '<br>' not in cellak[0][0]:
+                continue
+            sor_versek = len(_vers_lista(cellak[0][0].split('<br>', 1)[1]))
+            for i in oszlopok:
+                szoveg, kezdet = cellak[i]
+                m = _CELLA_NEV.search(szoveg)
+                lista = _HIANY_LISTA.search(szoveg)
+                hiany = len(_vers_lista(lista.group(1))) if lista else szoveg.count(_HIANY_REGI)
+                if not m or not hiany:
+                    continue
+                kivul = _TARGUM_KIVUL.search(szoveg)
+                vizsgalt = sor_versek - (len(_vers_lista(kivul.group(1))) if kivul else 0)
+                nev = int(m.group(2))
+                if nev + hiany != vizsgalt:
+                    ki.append((cs.n, kezdet, '%s: a nevező %d + %d ellenőrizetlen vers ≠ %d vizsgált vers'
+                               % (fejcellak[i][0], nev, hiany, vizsgalt)))
+    return ki
+
+
 # --- a kapu -----------------------------------------------------------------------------------------------------------
 def _konyv_rx(konyvek):
     return _KonyvRx(tuple(konyvek or ()))
@@ -1139,7 +1547,17 @@ def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, 
                           ('CSALAD_PONTOS', lambda: _csalad_pontos(cs_sorok)),
                           ('ZARO_CSALAD', lambda: _zaro_csalad(cs_sorok)),
                           ('EREDET_GYOK', lambda: _eredet_gyok(cs_sorok)),
-                          ('IRAS_NELKUL', lambda: _iras_nelkul(cs_sorok, irott_alak, strong_szohoz))):
+                          ('IRAS_NELKUL', lambda: _iras_nelkul(cs_sorok, irott_alak, strong_szohoz)),
+                          ('BENT_TOBBVERSES', lambda: _bent_tobbverses(cs_sorok)),
+                          ('UBS_EGYERTELMU', lambda: _ubs_egyertelmu(cs_sorok)),
+                          ('HALO_MIN', lambda: _halo_min(cs_sorok)),
+                          ('HID_OSSZEG', lambda: _hid_osszeg(cs_sorok)),
+                          ('MIN_PAROK', lambda: _min_parok(cs_sorok)),
+                          ('TANU_HAGYOMANY', lambda: _tanu_hagyomany(cs_sorok)),
+                          ('TANU_DB', lambda: _tanu_db(cs_sorok)),
+                          ('USZ_LXX', lambda: _usz_lxx(cs_sorok)),
+                          ('USZ_DB', lambda: _usz_db(cs_sorok)),
+                          ('CELLA_ELLENORZOTT', lambda: _cella_ellenorzott(cs_sorok))):
         for n, o, r in gyujto():
             fel(fajta, by_n[n], o, r)
     sorrend = {f[0]: i for i, f in enumerate(FAJTAK)}

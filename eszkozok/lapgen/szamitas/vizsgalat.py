@@ -8,6 +8,7 @@ A kapu (`kapu`) a modellen fut, nem a kiírt szövegen: a számok összeadódnak
 igazolja a versszámot, egy vers sem áll kétszer, és a motívum verse nem áll a kizártak között.
 """
 import dataclasses
+import re
 from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
@@ -63,6 +64,7 @@ class Kereses:
 class Vizsgalat:
     bent: int                                   # a motívum versei (a tartomány-sorok versenként)
     helyek: int                                 # a motívum helyei (előfordulás-sorok)
+    tobbverses: int                             # a helyek közül azok száma, amelyek több verset fognak át (F278, HF15)
     csoport: int                                # csoportosan kizárt versek
     egyen: int                                  # egyenként elbírált és elutasított versek
     nyitva: int                                 # döntésre váró versek
@@ -75,6 +77,11 @@ class Vizsgalat:
     csoport_egyedi: Tuple[Tuple[Igehely, int], ...] = ()   # a csoportos sorok egyedi versszáma (igehely, szám)
     csoport_elso: Tuple[Tuple[Igehely, Igehely], ...] = ()  # a csoportos sor igehelye → a csoport kánoni első tagja
                                                             # (csak igazolt taglistánál; F269, HF02)
+
+
+def _tobbverses(kod):
+    """Több verset fog át az igehely: a tartomány kibontva több vers, vagy a kódban tartomány-kötőjel áll (F278, HF15)."""
+    return len(dontes_be.tartomany_versei(kod)) > 1 or bool(re.search(r':\d+[-–]', kod))
 
 
 def _tagok(jelolt, lista, kulon):
@@ -189,7 +196,8 @@ def szamit(korny):
         return ki
 
     return Vizsgalat(
-        bent=len(bent), helyek=len(sorok), csoport=csoport, egyen=n_egyen, nyitva=nyitva,
+        bent=len(bent), helyek=len(sorok), tobbverses=sum(1 for sor in sorok if _tobbverses(sor.igehely.kod)),
+        csoport=csoport, egyen=n_egyen, nyitva=nyitva,
         osszes=len(bent) + n_egyen + csoport + nyitva, ajanlas=ajanlas,
         bent_versek=tuple(konyvek.lap_igehely(dontes_be.vers_igehely(v)) for v in bent),
         csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], konyvek, peldak(k))
@@ -218,6 +226,9 @@ def kapu(v):
     if frozenset(kizartak) & frozenset(v.bent_versek):
         raise KapuHiba('a vizsgálat számai nem egyeznek: %d vers a motívumhoz is tartozik, és kizártként is áll'
                        % len(frozenset(kizartak) & frozenset(v.bent_versek)))
+    if not 0 <= v.tobbverses <= v.helyek:
+        raise KapuHiba('a vizsgálat számai nem egyeznek: a több verses helyek száma (%d) nem fér a helyek számába (%d)'
+                       % (v.tobbverses, v.helyek))
     if len(v.bent_versek) != v.bent or v.bent + v.csoport + v.egyen + v.nyitva != v.osszes:
         raise KapuHiba('a vizsgálat számai nem egyeznek: %d + %d + %d + %d nem %d'
                        % (v.bent, v.csoport, v.egyen, v.nyitva, v.osszes))
