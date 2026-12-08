@@ -84,3 +84,17 @@ Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk f
 ## Munkaidő (D4)
 
 2026-12-08 kb. 11:15–12:45 (kb. 1,0 munkaóra, a gépsor várakozásaival).
+
+# 3. rész: G1 + G9 (a mintaív 1.1–1.10 és 7.1; DT-F280b)
+
+**Mért lelet:** a gyors próba hibafajta-találatai a jóváhagyott mondatokkal TEREMT 31 → 28, HAMART 103 → 102, ISTENTISZT 40 → 33 (a main 13ab10b5 alapvonalához; `~/.pardes/f280/alap` és `~/.pardes/f280/uj`); a KIZARASOK nézet mindhárom lapon változatlan; a visszaesés-kapu új romlást nem jelez (a HAMART VISSZHANG 0 → 1 az F241-K11 elfogadott sora); az osztálykapu `ismert: 146, új: 0, elavult: 0` (16 elavult sor törölve, 16 új `jóváhagyta: DT-F280b` okkal: 4 NEVELO_HIANY-zaj a „görög rész 4.1–4.7. pontjában” alaknál, 8 zaj a lapon elő nem forduló 0-ás próbáknál, 4 látens szélső eset, lent).
+
+- **A kód** (`vegrehajto-sonnet`, F280.19): a sablonsorok a mintaív szerint betűre; a kiválasztás a megjelenítőkben (`md/kapcsolatok.py`, `szocikkek.py`, `lxx.py`, `kereszthiv.py`, `hatastortenet.py`, `szotari_karoli.py`), a számítás nem változott; a `hibafajta.py` az „E szó”/„E szavak” alakot is ismeri. Új teszt: `eszkozok/lapgen/tesztek/teszt_f280_g1.py` (29); a várt érték négy tesztben az új mondatra (DT-F280b): `teszt_f278_a`, `teszt_f278_d`, `teszt_s9_hatastortenet`, `teszt_szotari_karoli`.
+- **Az állítás-ellenőr** (`eszkozok/ellenorzes/allitas_adat.py`, F280.21): a K13 és a K14 mintája az új mondatra; e nélkül a két állítás-ellenőrzés a lapon néma maradt volna. Ezért a PR `[ELLENŐRZŐ]` előtagú (E16).
+- **Nyitott (a szerkesztőre, az integrátoron át):** a `s4.p14.modszer.mind` („mindegyik szavának”) egy szavú motívumnál és a `s4.p6.tars.mind` („mindegyikben”) egy versben szereplő szónál: a mintaív erre nem ad változatot, az osztálykapu látensként tartja (a három lapon nem jelenik meg); egy mondat kell rá.
+- **Megjegyzés:** a `s9.usz.bevezeto.szo_nelkul` mondata a mintaív „ugyanígy” utasítása szerint „…kivéve, ahol a kapcsolat a motívum jellegzetes szava nélküli, e szavak nélkül: {helyek}.” — a három lapon nem jelenik meg; ha az „e szavak nélkül” felesleges, egy szó törlése.
+- **Talált, a körön kívüli:** az `eszkozok/teszt_szotari_gerinc.py` a main-en is 13 hibával és 1 kivétellel bukik (a régi generátort méri); nem ebben a körben.
+
+## Munkaidő (D4)
+
+2026-12-08 kb. 13:00–14:30 (kb. 1,5 munkaóra, a kódíró alágens futásával).
