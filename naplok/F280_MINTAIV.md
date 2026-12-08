@@ -1,4 +1,4 @@
-# F280 — mintaív az enyhe kör lapmondataihoz (D7, D8 3.; F241-K22)
+# F280 — mintaív az enyhe kör lapmondataihoz (D7, D8 3.; F241-K23)
 
 `scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), a felmérés 62 nem prózai S2–S4 fajtája és az F278 jelentésének „Az enyhe kör (D8) bemenete” sorai | forras=a lapok és a forrásnyom: ~/.pardes/f278/uj/lexikon (az F278 ágának gyors próbája, 2026-12-07 22:14; a main + az F278 S1-javításai); a sablonsorok: az F278 ágának adat/lapgen_sablonok.tsv-je (cc6c981c); a fajták: naplok/F267_hibafajtak.tsv, naplok/S2S4_FELMERES_2026-12-07.md | ts=2026-12-08`
 
@@ -270,7 +270,7 @@ A javítás első fele szabály, nem mondat: ahol a BDB a helyet maga idézi az 
 
 | sor | tétel | kapu | megjegyzés |
 |---|---|---|---|
-| 0 | a main CI zöldítése (első kódtétel) | a helyőrzős és a feloldott állapot lapja csak DT-számban tér el | a `naplok/F280_kerdes.md` F241-K22 (2) |
+| 0 | a main CI zöldítése (első kódtétel) | a helyőrzős és a feloldott állapot lapja csak DT-számban tér el | a `naplok/F280_kerdes.md` F241-K23 (2) |
 | 1 | G1 + G9 (1.1–1.10, 7.1) | F275 `SZAM_EGYEZTETES`, `SZAM_VALTOZAT`: az ismert-lista fogy | sablonszöveg; a lapgen-tesztsor helyett a sablontábla-tesztek (F276) |
 | 2 | G3 (A) + G2 (2.1–2.7) | F275 `NEVELO_*` | a 4.x hivatkozás horgonnyal |
 | 3 | G4 (3.1–3.2) | F275 `KOD_NYERS` | a szóírás a meglévő megjelenítőn át |

@@ -1,8 +1,8 @@
 # F280 — kérdések az integrátornak
 
-## F241-K22 (`var`, 2026-12-08) — a mintaív kész, és a main CI-bukásának oka: lapváltozás a kiadott HAMART-lapon
+## F241-K23 (`var`, 2026-12-08) — a mintaív kész, és a main CI-bukásának oka: lapváltozás a kiadott HAMART-lapon
 
-**F241-K22: a mintaív kész: `naplok/F280_MINTAIV.md`.** Két rész: (1) a mintaív a szerkesztő elé (D7, D8 3.); (2) a main CI-bukásának igazolt oka és a javítás két útja: (a) a lap nem változik (ajánlott, technikai), (b) a kiadott HAMART-lap változik (a lap-diff betűre lent, C5).
+**F241-K23: a mintaív kész: `naplok/F280_MINTAIV.md`.** Két rész: (1) a mintaív a szerkesztő elé (D7, D8 3.); (2) a main CI-bukásának igazolt oka és a javítás két útja: (a) a lap nem változik (ajánlott, technikai), (b) a kiadott HAMART-lap változik (a lap-diff betűre lent, C5).
 
 ### (1) A mintaív (D7)
 
@@ -43,3 +43,5 @@ Kérdés a szerkesztőnek (javaslat, egy mondatban): „Jóváhagyod a mintaív 
 Az (a) mellett szól, hogy a jegyzet az olvasónak új adatot nem ad, a lap nem változik, és a CI szerkesztői nézés nélkül zöldül; a (b) mellett, hogy a döntés nyoma a lapon jegyzetként is látszana. Ha az (a)-t választod, az integrátor döntése elég (technikai: a lap nem változik); a (b) lapváltozás, a szerkesztő nézi (C5). Hamis lapjavítás-sor egyik úton sem készül.
 
 Addig a main `feladatok-frissites` futása piros marad (a #1104 utáni futás is). A gazda a (2) válaszáig a CI-javítást nem kezdi, a mintaív válaszáig sablonsort nem ír.
+
+**Válasz a (2)-re** (az integrátor, local_9045ea14, 2026-12-08; technikai, DT920): az (a) út (DT-F280a); a kérdés száma F241-K23 (a K22 az elődé). Az (1) a szerkesztő elé megy; addig sablonsor nem készül.

@@ -13,7 +13,7 @@ alap: 2f0dca03
 merce_vakfolt: a sablontábla-osztálykapu a valós adatból kitöltött lapot nem látja (tartalmi hiba, táblán kívüli értékkészlet), a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) sem; a gyors próba és a kapuk csak a három próbalapot mérik, más motívum lapján csak jeleznek; a mintaív a három lap értékeivel készül, a más motívumon előálló kitöltést a szintetikus próba (F275) fedi
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” (2026-12-08, chat az integrátoron át; az első 2026-12-07, D8, DT1083)
 ad: a generátoros S2–S4 hibák (a felmérés 62 nem prózai fajtája, 24 gyökér) közös ok szerint javulnak, okcsoportonként egy javítással és a kapujával; az új vagy átírt lapmondatok egy mintaíven, kód előtt jóváhagyva (D7); előtte a main `feladatok-frissites` futása zöld
-kovetkezo: "a mintaív (naplok/F280_MINTAIV.md) az integrátoron át a szerkesztő elé (F241-K22); a CI-javítás az F278 merge-e után"
+kovetkezo: "a mintaív (naplok/F280_MINTAIV.md) az integrátoron át a szerkesztő elé (F241-K23); a CI-javítás az F278 merge-e után"
 olvas: [naplok/F241_IRANYITAS.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_KERDES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F267_hibafajtak.tsv, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
 fugg: []
@@ -42,7 +42,7 @@ Előtte, a kör első kódtételeként (D9 (1): ugyanaz a terület): a main `fel
 ## 3. Lépések (⛔ a kötelező megállások)
 
 1. Modell-ellenőrzés; a `naplok/F241_IRANYITAS.md` az `origin/main`-ből (indításkor, lépéshatáron, commit előtt).
-2. A mintaív (`naplok/F280_MINTAIV.md`): a mai lap (az F278 ágának gyors próbája) értékeivel, okcsoport és egyedi gyökér szerint, a javítási sorrenddel. ⛔ **Kérdés (D7):** `F241-K22` (`var`), pusholva; a köröd záró üzenetének első mondata. Sablonsor és mondatot változtató kód csak a jóváhagyás után.
+2. A mintaív (`naplok/F280_MINTAIV.md`): a mai lap (az F278 ágának gyors próbája) értékeivel, okcsoport és egyedi gyökér szerint, a javítási sorrenddel. ⛔ **Kérdés (D7):** `F241-K23` (`var`), pusholva; a köröd záró üzenetének első mondata. Sablonsor és mondatot változtató kód csak a jóváhagyás után.
 3. A CI-lánc igazolása egy friss klónon (Python 3.11): a szamkiosztás előtti és utáni lap összevetése; a legkisebb helyes javítás terve. Ha a kiadott lapnak most is változnia kell, az lapváltozás: ⛔ a lap-diff betűre a kérdésben, a szerkesztő nézi. Hamis lapjavítás-sor az őr kijátszására nem írható.
 4. Az F278 merge-e (`git merge-base --is-ancestor <az F278 fej> origin/main`); ha még nincs bent, a kör a mintaív kérdésével zárul (nincs várakozó hurok).
 5. A main befésülése; a CI-javítás (`vegrehajto-sonnet`), a kapujával.
@@ -61,3 +61,4 @@ Előtte, a kör első kódtételeként (D9 (1): ugyanaz a terület): a main `fel
 | dátum | döntés | ki |
 |---|---|---|
 | 2026-12-08 | indítás az integrátor briefje szerint (local_499ba731) | az integrátor |
+| 2026-12-08 | a kérdés száma F241-K23 (a K22 az elődé); a CI-javítás útja az (a): a csak döntésre utaló jegyzet ismétlő, a kiadott lap nem változik (DT-F280a) | az integrátor (local_9045ea14) |
