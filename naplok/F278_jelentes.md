@@ -67,8 +67,8 @@
 
 | # | eltérés | besorolás | állapot |
 |---|---|---|---|
-| 1 | E28: a kiadott HAMART-lap a B14-javítás miatt változna lapjavítás-sor nélkül; az ág kérdése „F241-K20” számon állt, a main-en a K20 az F273-é | kérdés az integrátornak, új számon | F241-K21 (1), **vár** |
-| 2 | a HF48 pontosított mondata nem igazolt jóváhagyás (a pontosítás a jóváhagyáskor nem volt az originen) | kérdés | F241-K21 (2), **vár** |
+| 1 | E28: a kiadott HAMART-lap a B14-javítás miatt változna lapjavítás-sor nélkül; az ág kérdése „F241-K20” számon állt, a main-en a K20 az F273-é | kérdés az integrátornak, új számon | F241-K21 (1): lapjavítás (a szerkesztő: „Igen, mindkettő”), F278.12–13 |
+| 2 | a HF48 pontosított mondata nem igazolt jóváhagyás (a pontosítás a jóváhagyáskor nem volt az originen) | kérdés | F241-K21 (2): jóváhagyva (az integrátor) |
 | 3 | E46: a `TERKEP.md` elavult | javítva | F278.E-1 (42b42662) |
 | 4 | a HF48 `reszben`/`egyezo` k ≥ 1 változata hiányzik; a latin hiány negatív lehet | a hiány nem lehet negatív (az `osz_db` versenként): javítva; a két hiányzó változat új mondat (D7): vakfolt, az enyhe kör bemenete (a három lapon nem fordul elő) | F278.E-1 |
 | 5 | a helypár-kapu felső korlátja tartomány-célnál hamis | javítva (`helyparok ≥ 1`); a `hibafajta.MIN_PAROK` a kiírt szövegpárból számol: tartomány-célnál vakfolt | F278.E-1 |
@@ -77,3 +77,18 @@
 | 8 | a brief fejléce és a kérdésfájl állapotjelei elavultak | javítva (`kovetkezo`, `ir`; a K17–K19 `valaszolt`) | F278.7 |
 
 Az ellenőr további megjegyzései: a PR címe „[ELLENŐRZŐ]” előtaggal (E16); az új kapuk bukását a teljes main lapon a gazda mérje (a D végrehajtó mérte: a „Mérce” tábla „main” oszlopa); a main F275-kapuja az új sablonsorokon a main összefésülése után fut; a HAMART és a TEREMT tanútábláján „Gabalai Szeveriánosz” / „Szeverianosz” (adat, a kör hatókörén kívül).
+
+## A K21 válasza és a zárás (2026-12-08)
+
+- **A main befésülése** (F278.8, F278.10: az F275 kapuja, a #1086). **A main F275-ös sablon-osztálykapuja** az új sorokon: a HF48 sorának rögzített névelője „a {ell}” → `{ell|a}` (F278.9; a lapon „a 13” nem változik); a négy `d13.bent.miert*`-találat az ismert-listára (F278.11, DT-F278a): három zaj (helyek = 0/1, a generátor nem hívja), egy látens. Utána: `ismert: 146, új: 0`, jóváhagyás nélküli új sor 0.
+- **A kiadott HAMART-lap** (F278.12–13): két `lap_javitasok.tsv`-sor; `python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001`: a 2. tábla Zsid 6:7-8 sorának és a 4.2 UBS-domén sorának új fordítása, a Kolofon két dátuma (2026-12-08), a KIZARASOK dátuma, hash-sorok; más látható sor nem változott. A `nyilt_mag/` újragenerált fájljait nem commitoltam (a main-en az Action generálja).
+
+## Az enyhe kör (D8) bemenete ebből a körből
+
+| hely | lelet |
+|---|---|
+| TEREMT 4.7 (G0012, 8/8 egyértelmű) | a lap „szinte mindenütt egyértelmű”-t ír; „mindenütt” változat nincs (új mondat, D7) |
+| `d13.bent.miert.egyverses` | egyhelyes motívumnál „1 igehely, mindegyik egyetlen vers.” — a három lapon nem jelenik meg (az ismert-listán „enyhe kör bemenete”) |
+| HF48 `reszben` / `egyezo`, k ≥ 1 | nincs jóváhagyott mondat; a három lapon nem fordul elő |
+| `hibafajta.MIN_PAROK` | tartomány-célú utalásnál a kiírt szövegpárból számol (vakfolt) |
+| a névtábla `szamszo 6–10` | más 9. szakaszbeli cellák kitöltése számról szóra válthat (más motívumon nem mért) |

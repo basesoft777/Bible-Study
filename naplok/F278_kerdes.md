@@ -85,7 +85,7 @@ A HF47 (F278.A-2) után az ISTENTISZT LXX-oszlopa 15 verset sorol; a Vulgata-mon
 
 Az ajánlott változatban: a HF15 „több” változata számmal, a HF43 a hosszabb („6 utalás, 4 helypár”), a HF46 a B változat, a K19 a kérdésfájl alakjában. A HF48 a 6. pont pontosított alakjában (a K18 (2) szabálya szerint; a gazda, technikai). A „12-ben” ragos szám, a „két versben más szó” és a „hat vershez” alakhoz kiegészítő táblasorok kellettek (F278.5: névtábla számszó 6–10, `szamrag`, `s9.cimke.mas.tobb`); új mondat nincs.
 
-## F241-K21 — (1) a kiadott HAMART-001 lap lapjavítása a B14 miatt; (2) a HF48 pontosított mondata · `var`
+## F241-K21 — (1) a kiadott HAMART-001 lap lapjavítása a B14 miatt; (2) a HF48 pontosított mondata · `valaszolt`
 
 *(Az ágon előbb „F241-K20” számon állt; a main-en a K20 az F273-é, ezért K21; a független ellenőr jelezte.)*
 
@@ -104,3 +104,7 @@ Az ajánlott változatban: a HF15 „több” változata számmal, a HF43 a hoss
 - `d13.bent.miert`, `.egy`, `.egyverses` SZAM_EGYEZTETES `helyek=0` / `helyek=1` mellett (pl. „0 igehely; közülük 2 több verset fog át.”) — a generátor ilyet nem hív (a motívumnak legalább egy helye van, a „közülük n” ág n ≥ 2, az „egy” ág a több verses hely mellett legalább 2 helyet jelent);
 - `d13.bent.miert.egyverses` SZAM_VALTOZAT: „{helyek} igehely, mindegyik egyetlen vers.” egy helyre is „mindegyik” — ez egyhelyes motívumnál valódi (ma nincs ilyen motívum).
 A kapu az ismert-listát csak jóváhagyási hivatkozással bővíti. Kérdés: (a) a három SZAM_EGYEZTETES-találat zajként (lehetetlen kombináció) kerüljön-e az ismert-listára a K17 jóváhagyására hivatkozva, és (b) az egyhelyes eset kapjon-e saját mondatot (pl. `d13.bent.miert.egyverses.egy`: „1 igehely, egyetlen vers.” — új mondat, D7), vagy az is az ismert-listára?
+
+## A K21 válasza (az integrátor, local_5ab5a3dd, 2026-12-08; a main `naplok/F241_IRANYITAS.md` K21 sora) · `valaszolt`
+
+(1) Lapjavításként, ebben a PR-ban (a szerkesztő, 2026-12-08: „Igen, mindkettő”); előbb a main befésülése (#1086), utána az újragenerálás Python 3.11-gyel. (2) A pontosított alak jóváhagyva (a jóváhagyott mintából jött javítás: az integrátoré). (3) A három zajos találat az ismert-listára; az egyhelyes mondat a három lapon nem jelenik meg, ezért az ismert-listára „enyhe kör bemenete” jelöléssel, és a jelentésben külön sor. Végrehajtva: F278.10–F278.13 (DT-F278a az ágon).

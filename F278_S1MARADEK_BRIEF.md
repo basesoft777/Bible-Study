@@ -13,7 +13,7 @@ alap: 92d524e1
 merce_vakfolt: a kész lapot néző kapuk és a lap újraolvasása csak a javított fajtákat mérik, más hibát nem; hogy a javítás más motívum lapján új hibát szül-e, azt a kapuk nem mérik, más motívumon csak jeleznek; a Z19 után megjelent új S1-hely kimarad, ha a 2. lépés mérése nem találja meg
 szerkeszto_szava: „Igen, így” (2026-12-07, chat az integrátoron át)
 ad: a Z19 tíz, ma is álló generátoros S1-helye (HF15, HF16, HF19, HF42–HF48) eltűnik a három lapról, mindegyik a kész lapot néző saját kapujával vagy generátortesztjével; az új vagy átfogalmazott lapmondat kód előtt mintaként jóváhagyott (D7)
-kovetkezo: "Te: F241-K21 ((1) a kiadott HAMART-lap lapjavítása a B14 miatt, (2) a HF48 pontosított mondata) — naplok/F278_kerdes.md; utána a gazda: lapjavítás, teljes kapu, PR"
+kovetkezo: "Te: a PR lapnézése (C5: a kiadott HAMART-lap két sora) és merge"
 olvas: [naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, naplok/F270_jelentes.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, naplok/F278_jelentes.md, naplok/F278_kerdes.md, adat/olvasoi_nevtabla.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/lap_javitasok.tsv]
 fugg: []
