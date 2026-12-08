@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-08",
-   "commit": "74a05abc9"
+   "commit": "5b89f95ca"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -1188,7 +1188,7 @@
    "fazis": "folyamat",
    "allapot": "run",
    "brief_allapot": "fut",
-   "most": "a PR (az 1. rész: mintaív és CI-javítás) merge-e az integrátortól; a mintaív (F241-K23 (1)) a szerkesztőre vár, utána a sablonsorok okcsoportonként",
+   "most": "a gyökérjavítás PR-ja (az integrátor merge-e); utána a mintaív 11. szakaszának sorrendje (F241-K23 (1) jóváhagyva, (A) számozás)",
    "fugg": "#263*, #274*",
    "tervezett": false,
    "reszletes": "",
