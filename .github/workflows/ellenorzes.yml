@@ -585,3 +585,5 @@ jobs:
         run: python eszkozok/teszt_lepes_jelzes.py
       - name: F280 ismetlo teszt
         run: python eszkozok/teszt_f280_ismetlo.py
+      - name: F280 gyoker teszt
+        run: python eszkozok/teszt_f280_gyoker.py
