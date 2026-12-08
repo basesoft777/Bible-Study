@@ -55,6 +55,8 @@ alatt van, a wrapper `sys.`-használata `NameError`-ral bukik, mielőtt bármi
 lefutna. Dokumentált eset: `lekerdez.py`, `grammatikai_strongok_general.py`,
 `tahot_lefedettseg_ellenoriz.py`, l. `F4_BRIEF.md` „Tétel E".)
 
+**Várakozó hurok: `pgrep -f` csak karakterosztályos mintával (F279).** A `pgrep -f` a teljes parancssort illeszti, a hurkot futtató `bash -c` parancssora pedig a mintát is tartalmazza: `while/until pgrep -f "futtat.py"` önmagát találja, és soha nem ér véget. *Mért kár (2026-12-08): a VPS-en a generátor-gazda (F278) alügynöke 10 ilyen háttérhurkot indított (2 perc – 34 óra, 0% CPU; élő ellenőrzés 08:11Z), és 08:16Z-kor újabb indult (`until ! pgrep -f "futtat.py regresszio"`).* Helyette: PID-re várj (`while kill -0 <pid> 2>/dev/null; do sleep 30; done`), vagy `[f]uttat.py` alakú mintát használj, vagy a figyelt parancsot indítsd `run_in_background`-dal. Gépi kapu: `eszkozok/pgrep_hurok_or.py`, PreToolUse-hook a Bash-hívásra (projekt `.claude/settings.json`; helyben a felhasználói `~/.claude/settings.json` `pgrep_hurok_indito.py` indítója, mert az asztali app a projekt-hookot helyben nem futtatja; a VPS-en a projekt-hook fut); teszt: `eszkozok/teszt_pgrep_hurok_or.py`. Vakfolt: csak a parancs szövegét látja, a szkriptfájlba rejtett vagy változóból épített mintát nem fogja; a hurok törzsében álló `pgrep -f` nem számít; az `[f]uttat.py` sem segít, ha a parancs máshol a nyers `futtat.py` szöveget is tartalmazza.
+
 ## Az olvasó-szerver tesztjei
 
 *Szabály: `CLAUDE.md` „Shell”.*

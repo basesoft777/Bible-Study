@@ -555,6 +555,10 @@ jobs:
       - name: helyorzo_atiras tesztek
         run: python eszkozok/teszt_helyorzo_atiras.py
 
+      # F279: a pgrep-hurok kapu (PreToolUse hook) tesztje
+      - name: pgrep_hurok_or tesztek
+        run: python eszkozok/teszt_pgrep_hurok_or.py
+
       # F245: az ismert helyi tesztbukasok listaja (adat/ismert_helyi_bukasok.tsv) csak csokkenhet; a kapu es tesztje
       - name: F245 -- ismert helyi bukasok listaja
         run: |
