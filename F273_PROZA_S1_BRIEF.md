@@ -54,4 +54,4 @@ A Z19 felmérése (`naplok/F267_hibafajtak.tsv`) szerint a három próbalap kéz
 
 ## 5. Döntésnapló
 
-A tartalmi döntések az integrátortól (a felhasználó felhatalmazásával), egy a szerkesztőtől; a döntésfájl: `dontesek/uj/proza-s1-bee183.md` (DT-F273a, DT-F273b).
+A tartalmi döntések az integrátortól (a felhasználó felhatalmazásával), egy a szerkesztőtől; a döntésfájl: `dontesek/uj/proza-s1-bee183.md` (DT1111, DT1112).

@@ -61,4 +61,4 @@ Előtte, a kör első kódtételeként (D9 (1): ugyanaz a terület): a main `fel
 | dátum | döntés | ki |
 |---|---|---|
 | 2026-12-08 | indítás az integrátor briefje szerint (local_499ba731) | az integrátor |
-| 2026-12-08 | a kérdés száma F241-K23 (a K22 az elődé); a CI-javítás útja az (a): a csak döntésre utaló jegyzet ismétlő, a kiadott lap nem változik (DT-F280a) | az integrátor (local_9045ea14) |
+| 2026-12-08 | a kérdés száma F241-K23 (a K22 az elődé); a CI-javítás útja az (a): a csak döntésre utaló jegyzet ismétlő, a kiadott lap nem változik (DT1107) | az integrátor (local_9045ea14) |

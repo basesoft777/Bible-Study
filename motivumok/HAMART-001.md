@@ -12,7 +12,7 @@
 
 【NAPLO: lap-javit HAMART-001 (2026-11-12, claude-opus-5-5; a felhasználó v8-átnézése, 4. szabály, az orkesztrátor továbbításában): pontcsere — a „lap” szó az oldal önmagára utalásaként nem áll az olvasói szövegben; csak a „lap” szót tartalmazó tagmondat változott, a legkisebb módosítással (20 csere); a Kivonat második bekezdésének első mondata a felhasználó szövege. Tartalom, szám, határ nem változik.】
 
-【NAPLO: F273 HAMART-001 prózai S1-helyek (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintái szerint, DT-F273a): a Miért fontos föld-bekezdése (H0127) kimondja, miért számol az áttekintő táblázat kevesebb helyet a föld szavánál, mint ahány versben a szó áll (M7); a Módszertan „Hogyan készült a lista” bekezdése a lap 1.2 táblájának 2026-11-12-i mérésére áll át (1 392 és 1 073 vers, a három nem lánc-szó; a tematikus helyek száma hat), a proveniencia-sorral együtt (M8). Határ nem változik; a kézi adatmezők és a döntésnapló helyesbítései: `naplok/F273_jelentes.md`.】
+【NAPLO: F273 HAMART-001 prózai S1-helyek (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintái szerint, DT1111): a Miért fontos föld-bekezdése (H0127) kimondja, miért számol az áttekintő táblázat kevesebb helyet a föld szavánál, mint ahány versben a szó áll (M7); a Módszertan „Hogyan készült a lista” bekezdése a lap 1.2 táblájának 2026-11-12-i mérésére áll át (1 392 és 1 073 vers, a három nem lánc-szó; a tematikus helyek száma hat), a proveniencia-sorral együtt (M8). Határ nem változik; a kézi adatmezők és a döntésnapló helyesbítései: `naplok/F273_jelentes.md`.】
 
 ## Kivonat
 

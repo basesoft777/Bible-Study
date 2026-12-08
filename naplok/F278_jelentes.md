@@ -80,7 +80,7 @@ Az ellenőr további megjegyzései: a PR címe „[ELLENŐRZŐ]” előtaggal (E
 
 ## A K21 válasza és a zárás (2026-12-08)
 
-- **A main befésülése** (F278.8, F278.10: az F275 kapuja, a #1086). **A main F275-ös sablon-osztálykapuja** az új sorokon: a HF48 sorának rögzített névelője „a {ell}” → `{ell|a}` (F278.9; a lapon „a 13” nem változik); a négy `d13.bent.miert*`-találat az ismert-listára (F278.11, DT-F278a): három zaj (helyek = 0/1, a generátor nem hívja), egy látens. Utána: `ismert: 146, új: 0`, jóváhagyás nélküli új sor 0.
+- **A main befésülése** (F278.8, F278.10: az F275 kapuja, a #1086). **A main F275-ös sablon-osztálykapuja** az új sorokon: a HF48 sorának rögzített névelője „a {ell}” → `{ell|a}` (F278.9; a lapon „a 13” nem változik); a négy `d13.bent.miert*`-találat az ismert-listára (F278.11, DT1106): három zaj (helyek = 0/1, a generátor nem hívja), egy látens. Utána: `ismert: 146, új: 0`, jóváhagyás nélküli új sor 0.
 - **A kiadott HAMART-lap** (F278.12–13): két `lap_javitasok.tsv`-sor; `python3.11 eszkozok/generalt_nezetek.py --ir --id HAMART-001`: a 2. tábla Zsid 6:7-8 sorának és a 4.2 UBS-domén sorának új fordítása, a Kolofon két dátuma (2026-12-08), a KIZARASOK dátuma, hash-sorok; más látható sor nem változott. A `nyilt_mag/` újragenerált fájljait nem commitoltam (a main-en az Action generálja).
 
 ## Az enyhe kör (D8) bemenete ebből a körből

@@ -107,4 +107,4 @@ A kapu az ismert-listát csak jóváhagyási hivatkozással bővíti. Kérdés: 
 
 ## A K21 válasza (az integrátor, local_5ab5a3dd, 2026-12-08; a main `naplok/F241_IRANYITAS.md` K21 sora) · `valaszolt`
 
-(1) Lapjavításként, ebben a PR-ban (a szerkesztő, 2026-12-08: „Igen, mindkettő”); előbb a main befésülése (#1086), utána az újragenerálás Python 3.11-gyel. (2) A pontosított alak jóváhagyva (a jóváhagyott mintából jött javítás: az integrátoré). (3) A három zajos találat az ismert-listára; az egyhelyes mondat a három lapon nem jelenik meg, ezért az ismert-listára „enyhe kör bemenete” jelöléssel, és a jelentésben külön sor. Végrehajtva: F278.10–F278.13 (DT-F278a az ágon).
+(1) Lapjavításként, ebben a PR-ban (a szerkesztő, 2026-12-08: „Igen, mindkettő”); előbb a main befésülése (#1086), utána az újragenerálás Python 3.11-gyel. (2) A pontosított alak jóváhagyva (a jóváhagyott mintából jött javítás: az integrátoré). (3) A három zajos találat az ismert-listára; az egyhelyes mondat a három lapon nem jelenik meg, ezért az ismert-listára „enyhe kör bemenete” jelöléssel, és a jelentésben külön sor. Végrehajtva: F278.10–F278.13 (DT1106 az ágon).

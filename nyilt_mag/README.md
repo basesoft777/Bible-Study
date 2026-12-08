@@ -19,7 +19,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `kizaras_csoportok.tsv` | every verse of the summary-row groups | 4,139 |
 | `kapcsolatok.tsv` | relations between passages within a motif | 86 |
 | `motivum_kapcsolatok.tsv` | relations between two motifs | 4 |
-| `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 19 |
+| `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 23 |
 | `visszhang_megfelelok.tsv` | the counterparts of the anchor words in the Targum, the Vulgate and the Septuagint | 231 |
 | `visszhang_tanuk.tsv` | patristic, rabbinic and Glossa Ordinaria witnesses, without quotation | 14 |
 | `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 7 |
@@ -42,7 +42,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 - 9 motifs. Closed releases: 1; earlier processing, being rewritten: 8, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
 - 584 exclusion rows with 65 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,139 verses.
-- 86 relations between passages, 4 relations between motifs, 19 public editorial decisions.
+- 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
 - In the echo layer: 231 counterparts, 14 witnesses, 7 disputed points and 58 apparatus notes.
 
 **Known issues:** `KNOWN_ISSUES.md`. **Methods:** `METHODS.md`.

@@ -58,12 +58,12 @@ Az olvasó újraépítésének terve, mielőtt bármi épülne. A tervezés nem 
 
 ## 6. Javítás (2026-12-08)
 
-A 2. fázis tartalmi elfogadási feltétel nélkül futott (mérve és a két F268-session válaszával: `naplok/F268_JAVITAS_2026-12-08.md` 2.). A szerkesztő 2026-12-08-i döntései (DT-F268p–DT-F268v, `dontesek/uj/f268-olvasoterv-javitas.md`; szó szerint a napló 3. szakaszában) a menetet így módosítják:
+A 2. fázis tartalmi elfogadási feltétel nélkül futott (mérve és a két F268-session válaszával: `naplok/F268_JAVITAS_2026-12-08.md` 2.). A szerkesztő 2026-12-08-i döntései (DT1099–DT1105, `dontesek/uj/f268-olvasoterv-javitas.md`; szó szerint a napló 3. szakaszában) a menetet így módosítják:
 
-- **5. lépés, újra:** a mockup mind a hat olvasói útra, egy felületen; a Design vásznon utanként képsor (asztal, telefon), mellette gépi ütközéstábla (képernyőhely × út); a vers nézetben a DT-F268p jelentéspont-szabálya; a kirakat két fejezete (Jónás 1 a BDB-vel, Máté 12 a Thayerrel), angolul is (DT-F268q), és ott minden elérhető (DT-F268s). Az adatpótlás listája: a napló 5. szakasza.
-- **Új elfogadási feltétel (DT-F268u):** a 7. lépés blokk-jegyzéke (az 5. lépés előtt elkészítve a mockup adatához) a napló 4. szakasza szerint; sorrend: gépi kapu → mintaolvasás → böngészős nézés → bírálat és akadálymentesség → a szerkesztő. Mockup ellenőrizetlenül nem megy a szerkesztő elé.
+- **5. lépés, újra:** a mockup mind a hat olvasói útra, egy felületen; a Design vásznon utanként képsor (asztal, telefon), mellette gépi ütközéstábla (képernyőhely × út); a vers nézetben a DT1099 jelentéspont-szabálya; a kirakat két fejezete (Jónás 1 a BDB-vel, Máté 12 a Thayerrel), angolul is (DT1100), és ott minden elérhető (DT1102). Az adatpótlás listája: a napló 5. szakasza.
+- **Új elfogadási feltétel (DT1104):** a 7. lépés blokk-jegyzéke (az 5. lépés előtt elkészítve a mockup adatához) a napló 4. szakasza szerint; sorrend: gépi kapu → mintaolvasás → böngészős nézés → bírálat és akadálymentesség → a szerkesztő. Mockup ellenőrizetlenül nem megy a szerkesztő elé.
 - **6. lépés (útpróba):** a hat út mindegyikén, a leletei az ütközéstáblába.
-- **9. lépés, kiegészítve (DT-F268r):** a kirakat a statikus olvasó mérése; a döntési szabály a mérés előtt a szerkesztő elé.
+- **9. lépés, kiegészítve (DT1101):** a kirakat a statikus olvasó mérése; a döntési szabály a mérés előtt a szerkesztő elé.
 - Nyitva: az A vagy B elrendezés és a fejezetkalauz, a pótolt mockupon.
 
 ## 5. Elfogadási feltételek
@@ -73,4 +73,4 @@ A 2. fázis tartalmi elfogadási feltétel nélkül futott (mérve és a két F2
 - A 122 kártya mindegyike vagy egy út kérdésére válaszol (réteggel, alapállással, koppintásszámmal), vagy a „nem kell” listán áll, egy sor indokkal; a 47 mockup-elem mindegyikének van eredetjelölése és sorsa (marad / kérdés / nem kell).
 - A blokk-jegyzék minden sora kitölti a négy dimenziót és a forrást; a tervezőtábla kitöltött döntései változatlanul átkerülnek.
 - Minden méret, amelyre építési döntés épül, mérési pontként jelölve, nem becsült értékként.
-- (2026-12-08, DT-F268u) Minden blokk, a szükségesnek besorolt lekérdezés és mockup-elem sora kitölti a „mit mutat”, „mi nem állhat benne” és „mi áll, ha nincs adat” oszlopot; a mockup a gépi kapun, a mintaolvasáson és a böngészős nézésen átment, mielőtt a szerkesztő elé kerül.
+- (2026-12-08, DT1104) Minden blokk, a szükségesnek besorolt lekérdezés és mockup-elem sora kitölti a „mit mutat”, „mi nem állhat benne” és „mi áll, ha nincs adat” oszlopot; a mockup a gépi kapun, a mintaolvasáson és a böngészős nézésen átment, mielőtt a szerkesztő elé kerül.

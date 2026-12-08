@@ -20,7 +20,7 @@ Kérdés a szerkesztőnek (javaslat, egy mondatban): „Jóváhagyod a mintaív 
 
 **A lánc (mérve):**
 1. A szamkiosztás előtt a lap bájtra azonos a commitolttal (TUDOMANYOS, KIZARASOK: nincs eltérés).
-2. A `szamkiosztas.py --ir` tíz helyőrzőt oszt ki (a `DT-F241ic` és a #1086 `DT-F273a…i` helyőrzője kap végleges számot); a `jeloltek.tsv` 22 cseréje közt a HAMART-001 hat sorának `dontes_ref` mezője: pl. a Jób 16:18-é `DT683 · DT-F273c` → `DT683 · <a DT-F273c végleges száma>`.
+2. A `szamkiosztas.py --ir` tíz helyőrzőt oszt ki (a `DT1108` és a #1086 `DT1111…i` helyőrzője kap végleges számot); a `jeloltek.tsv` 22 cseréje közt a HAMART-001 hat sorának `dontes_ref` mezője: pl. a Jób 16:18-é `DT683 · DT1113` → `DT683 · <a DT1113 végleges száma>`.
 3. A régi generátor (`eszkozok/szerep_kizart.py` `nyom_lapra`, és a 6. szakasz jelölt-táblája a `lexikon_general.py`-ben) a döntés nyomából a **helyőrzőt kihagyja** (a lapon helyőrző nem állhat, `ellenoriz.py` 21. szabály (i)). Helyőrzős állapotban a hat sor jegyzete így csak a sor cellájában már álló forrást ismétli („Forrás: TSK-ajánlás (1Móz 4:11).”), és a `tablajegyzet.ismetlo_jegyzet` (F212 I4) elhagyja; feloldott állapotban a jegyzet „…; szerkesztői döntés.” lesz, nem ismétlő, ezért megjelenik.
 4. Az eltérés tehát nem csak DT-szám: az `orzes_sertes` (`generalt_nezetek.py` 359.) nem írja ki a lapot, a K01/E39 a régi lapon bukik. A KIZARASOK azonos dátummal azonos (ott csak a dátumszabály változtat).
 
@@ -44,4 +44,4 @@ Az (a) mellett szól, hogy a jegyzet az olvasónak új adatot nem ad, a lap nem 
 
 Addig a main `feladatok-frissites` futása piros marad (a #1104 utáni futás is). A gazda a (2) válaszáig a CI-javítást nem kezdi, a mintaív válaszáig sablonsort nem ír.
 
-**Válasz a (2)-re** (az integrátor, local_9045ea14, 2026-12-08; technikai, DT920): az (a) út (DT-F280a); a kérdés száma F241-K23 (a K22 az elődé). Az (1) a szerkesztő elé megy; addig sablonsor nem készül.
+**Válasz a (2)-re** (az integrátor, local_9045ea14, 2026-12-08; technikai, DT920): az (a) út (DT1107); a kérdés száma F241-K23 (a K22 az elődé). Az (1) a szerkesztő elé megy; addig sablonsor nem készül.

@@ -2,7 +2,7 @@
 
 【NAPLO: F194 ISTENTISZT-001 2. kiadás, U3 (2026-11-12, claude-opus-5-5) — a forrás nulláról, egy kézből készült (`sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`, `sablonok/9_PaRDeS_motivum_forras_sablon.md`), a mai adat és a meglévő döntések alapján: a határ DT476, DT478 és DT826–d, a meghatározás DT830, a 9. szakasz DT833 (`naplok/F194_naplo.md`). A korábbi forrás archívumban: `archivum/ISTENTISZT-001/ISTENTISZT-001_forrasreteg_1kiadas.md`; az 1. kiadás 1/a prózája: `archivum/ISTENTISZT-001/ISTENTISZT-001_1a_proza_1kiadas.tsv`; az alkalmazás- és a tanítói rész kivezetve (DT756, DT643), a szövegük az archivált forrásban áll. Mondat a régi szövegből nem költözött át. A teljesség-mérés: `naplok/F194_teljesseg_ISTENTISZT-001.md` (a mai adaton: F194.20).】
 
-【NAPLO: F273 ISTENTISZT-001 prózai S1-hely (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintája szerint, DT-F273a): a „Görög fordítás szavai” bekezdés a 49 görög megfelelőt a héber szó „Megfelelők a másik nyelven” pontjára vezeti vissza, nem a generált (elcsúszó) pontszámra (M9). A Kolofon 1. kiadásának változásjegyzéke: `adat/kiadasok.tsv`, `naplok/F273_jelentes.md`.】
+【NAPLO: F273 ISTENTISZT-001 prózai S1-hely (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintája szerint, DT1111): a „Görög fordítás szavai” bekezdés a 49 görög megfelelőt a héber szó „Megfelelők a másik nyelven” pontjára vezeti vissza, nem a generált (elcsúszó) pontszámra (M9). A Kolofon 1. kiadásának változásjegyzéke: `adat/kiadasok.tsv`, `naplok/F273_jelentes.md`.】
 
 ## Kivonat
 

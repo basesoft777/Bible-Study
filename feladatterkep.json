@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-07",
-   "commit": "2f27dc9df"
+   "datum": "2026-12-08",
+   "commit": "eaa80efeb"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -62,22 +62,22 @@
   {
    "kulcs": "stop",
    "cimke": "Megállt, rád vár",
-   "db": 18
+   "db": 20
   },
   {
    "kulcs": "run",
    "cimke": "Fut",
-   "db": 8
+   "db": 9
   },
   {
    "kulcs": "ready",
    "cimke": "Indítható most",
-   "db": 7
+   "db": 6
   },
   {
    "kulcs": "wait",
    "cimke": "Függésre vár",
-   "db": 21
+   "db": 22
   },
   {
    "kulcs": "plan",
@@ -213,7 +213,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "a #123 motívumonkénti lezárásai után indul (az ISTENTISZT-001 lezárva: 1. kiadás, 2026-11-02; a hét másik lapot a #123 új cikk-menete zárja le, U6 + C5, DT546); első lépés a P előfeltétel-ellenőrzés, utána L0 és a zárómérés",
-   "fugg": "#8 (kész), #9 (kész), #11 (kész), #113 (kész), #123*, #156*, #239*, #240*, #241*",
+   "fugg": "#8 (kész), #9 (kész), #11 (kész), #113 (kész), #123*, #156*, #239*, #240*, #241*, #273*",
    "tervezett": false,
    "reszletes": "A 8 lexikonoldal mérhető feltételek (L1–L7) szerinti lezárása. Briefet még nem kapott; előtte el kell döntened az L6 és L7 feltételt (DT2), és meg kell lennie a #9-nek és a #11-nek.",
    "roviden": "A 8 kész lexikonoldal hivatalos lezárása.",
@@ -306,10 +306,10 @@
    "kod": "SZOTAR_S26",
    "cim": "ISTENTISZT-001 2/b a tanulmányban (S2.6)",
    "fazis": "2",
-   "allapot": "ready",
+   "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "befagyasztva a #11 1. lépcsőjéig (DT74 (3): a régi forrásréteg és az éles lexikon nem bővül a régi szerkezet szerint); a #9 után, a közös fájl miatt a #55 után; a Strong-szerinti alszakaszok a #78 vázához igazítandók",
-   "fugg": "#9 (kész)",
+   "fugg": "#9 (kész), #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -341,7 +341,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "/kovetkezo (a #74 lezárása után): T0 ⛔ (a DT61 öt esete); a DT254 eldöntve (1., tartalmi javítás megengedett, két korláttal)",
-   "fugg": "#37 (kész), #74*, #123*, #205*, #239*, #241*, #262*",
+   "fugg": "#37 (kész), #74*, #123*, #205*, #239*, #241*, #262*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -357,7 +357,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "/kovetkezo (a DT261 🟢, 2026-10-19)",
-   "fugg": "#65 (kész), #123*, #138*, #239*, #240*, #241*, #262*",
+   "fugg": "#65 (kész), #123*, #138*, #239*, #240*, #241*, #262*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -373,7 +373,7 @@
    "allapot": "stop",
    "brief_allapot": "dontesre_var",
    "most": "Te: döntés a DT-F86a–g pontokról (5. szakasz), utána a 3.1 lépés",
-   "fugg": "#7*, #52*, #76 (kész), #79 (kész), #123*, #153*, #154*, #239*, #240*, #241*",
+   "fugg": "#7*, #52*, #76 (kész), #79 (kész), #123*, #153*, #154*, #239*, #240*, #241*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -437,7 +437,7 @@
    "allapot": "stop",
    "brief_allapot": "megallt",
    "most": "A HAMART-001 kész: PR #639 a main-en (2026-11-08), ez az új arany. Következik az ISTENTISZT-001, méréssel; a további motívumlapok az új lapgenerátorra (F218, S8–S9) épülnek, ezért annak lezárása után folytatódik.",
-   "fugg": "#11 (kész), #12 (kész), #126 (kész), #127 (kész), #156*, #157*, #239*, #240*, #241*, #262*",
+   "fugg": "#11 (kész), #12 (kész), #126 (kész), #127 (kész), #156*, #157*, #239*, #240*, #241*, #262*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -613,7 +613,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "/kovetkezo, M0 (a kész-kritérium az ISTENTISZT-001-en), ⛔ DT-F<nn>b a mérés után",
-   "fugg": "#239*, #240*, #241*, #251*",
+   "fugg": "#239*, #240*, #241*, #251*, #273*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -629,7 +629,7 @@
    "allapot": "stop",
    "brief_allapot": "megallt",
    "most": "/kovetkezo, 0. ellenőrzés (db capability), M0",
-   "fugg": "#239*, #241*",
+   "fugg": "#239*, #241*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -661,7 +661,7 @@
    "allapot": "stop",
    "brief_allapot": "megallt",
    "most": "A kézirat-rész kész (F171.1 mérés, F171.2 kéziratok; draft PR, a felhasználó átolvasására vár). A 4. lépés (generátorsablon, nyilt_mag OLVASSEL/README) a #170 merge-e után, frissített ágon; a független ellenőr a teljes tétel végén",
-   "fugg": "#239*",
+   "fugg": "#239*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -693,7 +693,7 @@
    "allapot": "stop",
    "brief_allapot": "megallt",
    "most": "Áll. Kész: M0–M3 (a #752 a main-en: a tanulmany_kinyer.py és a blokkok; 2026-11-22: a proza_allitas.py --tanulmany módja, az ir a proza_allitas párral bővítve, függési kör nélkül). Hátra: M5 (SEMA 2.4 és a 9. sablon cikkszabálya, a general.py és az ellenoriz.py az ir-ben) — az F218a után; előtte az ir visszabővítése és a fuggesek újramérése.",
-   "fugg": "#123*, #125 (kész), #239*, #240*, #241*, #243*, #274*",
+   "fugg": "#123*, #125 (kész), #239*, #240*, #241*, #243*, #273*, #274*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -757,7 +757,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "a #231 (olvasó egyben, 2026-11-22) fedi; a maradék a #231 lezárása után nézendő",
-   "fugg": "#123*, #231 (kész), #233, #241*",
+   "fugg": "#123*, #231 (kész), #233, #241*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -789,7 +789,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "A B0 (lapgen-felület) közvetlenül a #218 (F218.13) merge-e után fut, az F231 3. lépése megvárja (DT907); a B-M0–B5 a #231, a #233 és a #235 merge-e után; az M0 bemenetenként méri a számítás helyét (DT905; ha bármely bemenet a (b) változatot kéri: ⛔ az orkesztrátornál)",
-   "fugg": "#218 (kész), #231 (kész), #233, #235*, #237, #239*, #241*, #263*, #270*, #274*",
+   "fugg": "#218 (kész), #231 (kész), #233, #235*, #237, #239*, #241*, #263*, #270*, #274*, #278*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -805,7 +805,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "A #218 (F218.13) merge-e után azonnal; az F231 3. lépése megvárja (DT907)",
-   "fugg": "#218 (kész), #239*, #241*, #263*, #270*, #274*",
+   "fugg": "#218 (kész), #239*, #241*, #263*, #270*, #274*, #278*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -821,7 +821,7 @@
    "allapot": "wait",
    "brief_allapot": "fut",
    "most": "Folytatás: az U6 kész (naplok/F239_atado_U6.md; a hibahely-tábla a naplok/F239_jelentes.md „U6” szakaszában): a szerkesztő a változásnézetet nézi, a szó szerinti jóváhagyás után az adat/lap_javitasok.tsv sorai; utána U7 ⛔ — az 1. kiadás a 218c (N243, #241) és a #240 után",
-   "fugg": "#262*",
+   "fugg": "#262*, #273*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -853,7 +853,7 @@
    "allapot": "wait",
    "brief_allapot": "fut",
    "most": "Folytatás: F241.5b a D16 sorrendje és a D18 kiadási minimuma szerint, részenként kis PR-ral: (1) #855 (a main-re igazítva, merge zöld CI után); (2) claude/f241-5b-2 (Kolofon-mondat, „A szócikk teljességmérése”, névelő-kapu a cella típusa szerint, a D20 (1), D21, D22 licencmondatai; mérve, PR a #855 merge-e után); (3) a két szakszó, csak ahol a három lapon félrevezető (a lapon-mérés kész, l. az átadót); (4) ⛔ a sablontábla három lapon megjelenő sorai az integrátorhoz; a többi kiadás után (N248); átadó: naplok/F241_atado_F241.5b.md",
-   "fugg": "#217 (kész), #218 (kész), #239*",
+   "fugg": "#217 (kész), #218 (kész), #239*, #273*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -869,7 +869,7 @@
    "allapot": "run",
    "brief_allapot": "fut",
    "most": "Indul a kis adatjavítás (F240) lezárása után, az IRANY „Következő szálak” sorrendje szerint; utána jön a push előtti kapu kettévágása",
-   "fugg": "#263*, #277*",
+   "fugg": "#263*, #277*, #279*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -885,7 +885,7 @@
    "allapot": "run",
    "brief_allapot": "fut",
    "most": "Indítás után a main-en mért bukások felvétele (F245.1)",
-   "fugg": "#241*, #275*, #277*",
+   "fugg": "#241*, #275*, #277*, #279*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -933,7 +933,7 @@
    "allapot": "run",
    "brief_allapot": "fut",
    "most": "három kis PR (1: tesztsor-kapu; 2: Explore + code-review a folyamatban; 3: jegyzetfájlok + leltár-szkript), mindegyiken /code-review high és független ellenőr, merge-kérés az integrátornak",
-   "fugg": "#241*, #263*, #270*",
+   "fugg": "#241*, #263*, #270*, #278*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -949,7 +949,7 @@
    "allapot": "idle",
    "brief_allapot": "brief_kell",
    "most": "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255",
-   "fugg": "#243*, #245*, #246*, #251*, #276*",
+   "fugg": "#243*, #245*, #246*, #251*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1045,7 +1045,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "tesztek, push_elott, PR, független ellenőr",
-   "fugg": "#243*, #277*",
+   "fugg": "#243*, #277*, #279*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1061,7 +1061,7 @@
    "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "tesztek, push_elott, PR, független ellenőr",
-   "fugg": "#277*",
+   "fugg": "#277*, #279*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1077,7 +1077,23 @@
    "allapot": "stop",
    "brief_allapot": "dontesre_var",
    "most": "Te: a PR lapnézése (a 4.14 új száma mindhárom lapon) és merge; utána a K12 adatlépés (külön)",
-   "fugg": "#241*, #263*, #269 (kész), #274*",
+   "fugg": "#241*, #263*, #269 (kész), #274*, #280*",
+   "tervezett": false,
+   "reszletes": "",
+   "roviden": "",
+   "leiras_forras": null,
+   "leiras_hiany": true
+  },
+  {
+   "kulcs": "PROZA_S1",
+   "szam": 273,
+   "kod": "PROZA_S1",
+   "cim": "A három próbalap kézi prózájának súlyos (S1) hibahelyei a forrásrétegben (241 Z20, 3. kör)",
+   "fazis": "folyamat",
+   "allapot": "stop",
+   "brief_allapot": "dontesre_var",
+   "most": "Te: a PR lapnézése (C5: a kiadott HAMART-001 lap 29 lapjavítás-sora, naplok/F273_jelentes.md 5. szakasz) és merge",
+   "fugg": "#267 (kész)",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1109,23 +1125,7 @@
    "allapot": "run",
    "brief_allapot": "fut",
    "most": "PR-átnézés: a generátor-gazda (VPS) nézi át, merge a szerkesztőtől vagy az integrátortól",
-   "fugg": "#263*, #270*, #274*",
-   "tervezett": false,
-   "reszletes": "",
-   "roviden": "",
-   "leiras_forras": null,
-   "leiras_hiany": true
-  },
-  {
-   "kulcs": "KAPURITKITAS",
-   "szam": 276,
-   "kod": "KAPURITKITAS",
-   "cim": "Kapuritkítás: a 60 perces teljes kapu PR-onként egyszer, a 18 perces lapgen-tesztsor csak kódváltozásnál",
-   "fazis": "folyamat",
-   "allapot": "wait",
-   "brief_allapot": "nem_indult",
-   "most": "a mai futások mérése, a LAP_KOD kettébontása, a menetszabály a MUNKAMENET-ben, tesztek, PR, független ellenőr",
-   "fugg": "#275*",
+   "fugg": "#263*, #270*, #273*, #274*, #278*, #280*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1138,10 +1138,58 @@
    "kod": "VPS_UZENETOR",
    "cim": "VPS-üzenetőr: a VPS-ről a helyi sessionöknek küldött, el nem kézbesített üzenetek helyi háttérőre",
    "fazis": "folyamat",
-   "allapot": "ready",
+   "allapot": "wait",
    "brief_allapot": "nem_indult",
    "most": "szkript, egységteszt, CSAPDAK-bekezdés, élő --egyszer próba, PR, független ellenőr",
+   "fugg": "#279*",
+   "tervezett": false,
+   "reszletes": "",
+   "roviden": "",
+   "leiras_forras": null,
+   "leiras_hiany": true
+  },
+  {
+   "kulcs": "S1MARADEK",
+   "szam": 278,
+   "kod": "S1MARADEK",
+   "cim": "A generátoros S1-maradék hibafajtánként (241 Z20, 3. kör): a 2. tábla, a Kolofon-előtti tanútábla, az 5. és a 6. szakasz tíz súlyos helye",
+   "fazis": "folyamat",
+   "allapot": "stop",
+   "brief_allapot": "dontesre_var",
+   "most": "Te: a PR lapnézése (C5: a kiadott HAMART-lap két sora) és merge",
+   "fugg": "#241*, #263*, #274*, #280*",
+   "tervezett": false,
+   "reszletes": "",
+   "roviden": "",
+   "leiras_forras": null,
+   "leiras_hiany": true
+  },
+  {
+   "kulcs": "PGREP_HUROK_KAPU",
+   "szam": 279,
+   "kod": "PGREP_HUROK_KAPU",
+   "cim": "Gépi kapu az önmagát megtaláló pgrep -f várakozó hurok ellen (PreToolUse hook a Bash-hívásra)",
+   "fazis": "folyamat",
+   "allapot": "ready",
+   "brief_allapot": "nem_indult",
+   "most": "szkript, egységteszt, bekötés (projekt-hook és helyi felhasználói indító), CSAPDAK-bekezdés, élő próba, PR, független ellenőr",
    "fugg": "—",
+   "tervezett": false,
+   "reszletes": "",
+   "roviden": "",
+   "leiras_forras": null,
+   "leiras_hiany": true
+  },
+  {
+   "kulcs": "ENYHE_KOR",
+   "szam": 280,
+   "kod": "ENYHE_KOR",
+   "cim": "Az enyhébb (S2–S4) generátoros hibák köre a gyorsított úton (241 Z20, enyhe kör), előtte a main CI zöldítése",
+   "fazis": "folyamat",
+   "allapot": "run",
+   "brief_allapot": "fut",
+   "most": "a PR (az 1. rész: mintaív és CI-javítás) merge-e az integrátortól; a mintaív (F241-K23 (1)) a szerkesztőre vár, utána a sablonsorok okcsoportonként",
+   "fugg": "#263*, #274*",
    "tervezett": false,
    "reszletes": "",
    "roviden": "",
@@ -1276,14 +1324,17 @@
    "ATADO_ONALLO",
    "GEPSOR_LESZED",
    "HIBAFAJTA2",
+   "PROZA_S1",
    "B38IRAS",
    "SABLON_OSZTALYKAPU",
-   "KAPURITKITAS",
    "VPS_UZENETOR",
+   "S1MARADEK",
+   "PGREP_HUROK_KAPU",
+   "ENYHE_KOR",
    "TERV_BEFOGAD"
   ]
  },
- "terkep": "flowchart LR\n  classDef stop fill:#d93025,stroke:#8c1d18,color:#ffffff,stroke-width:2px\n  classDef run fill:#1e8e3e,stroke:#0d5226,color:#ffffff,stroke-width:2px\n  classDef ready fill:#1a73e8,stroke:#0b3d91,color:#ffffff,stroke-width:2px\n  classDef wait fill:#f9ab00,stroke:#a86f00,color:#2b1d00,stroke-width:2px\n  classDef plan fill:#8e44ad,stroke:#5b2470,color:#ffffff,stroke-width:2px,stroke-dasharray:6 3\n  classDef idle fill:#80868b,stroke:#4a4f54,color:#ffffff\n  classDef dt fill:#ff6d00,stroke:#a34500,color:#ffffff,stroke-width:2px\n\n  P_MCP_BUROK[\"MCP_BUROK\"]:::plan\n  P_SZPA_AUDIT[\"SZPA_AUDIT\"]:::plan\n  P_TERV_BEFOGAD[\"TERV_BEFOGAD\"]:::plan\n  T10[\"#10 LEXIKON_LEZARAS\"]:::wait\n  T101[\"#101 ADATBAZIS_FRISSITES\"]:::stop\n  T106[\"#106 BDB_MAGYARAZAT\"]:::wait\n  T122[\"#122 KJV_MEGJELENITES\"]:::wait\n  T123[\"#123 MIGRACIO2\"]:::stop\n  T129[\"#129 BDB_KIADAS\"]:::stop\n  T13[\"#13 1Móz 17-től a…\"]:::idle\n  T133[\"#133 BDB_FEJLEC_DT\"]:::wait\n  T134[\"#134 OLVASO_ALAPNEZET\"]:::stop\n  T135[\"#135 OLVASO_VPS\"]:::wait\n  T137[\"#137 KAROLI_MODERN_DB\"]:::idle\n  T138[\"#138 ALAPJELENTES_JAVITAS\"]:::wait\n  T139[\"#139 SZOLAP_FEJLEC\"]:::wait\n  T147[\"#147 OLVASO_KERESO\"]:::stop\n  T153[\"#153 THAYER_KAROLI_TELJES\"]:::stop\n  T154[\"#154 BDB_H7585_PELD_15_11_HU\"]:::wait\n  T156[\"#156 MUHELY_FEED_STASH\"]:::wait\n  T157[\"#157 LEKTOR_FELULET\"]:::stop\n  T164[\"#164 OLVASO_MOTIVUM_LAP\"]:::stop\n  T171[\"#171 KAROLI_HANGSULY\"]:::stop\n  T173[\"#173 KAROLI_PAROSITAS_JAVITAS\"]:::ready\n  T205[\"#205 IGESZAKASZ_ELOKESZITES\"]:::stop\n  T228[\"#228 KJV_TANU\"]:::stop\n  T229[\"#229 CSAK_SZOVEGEK_KAROLI\"]:::stop\n  T233[\"#233 OLVASO_SZOCSOPORT_DESIGN\"]:::wait\n  T234[\"#234 FELMERES_MARADEK\"]:::wait\n  T235[\"#235 OLVASO_SEBESSEG\"]:::ready\n  T236[\"#236 GENERATOR_UJ_B\"]:::wait\n  T237[\"#237 GENERATOR_UJ_B0\"]:::wait\n  T239[\"#239 TEREMT001_CIKK\"]:::wait\n  T240[\"#240 LXXBDB\"]:::run\n  T241[\"#241 GENERATOR_UJ_C\"]:::wait\n  T243[\"#243 RENDSZER_KARCSU\"]:::run\n  T245[\"#245 ISMERT_HELYI_BUKASOK\"]:::run\n  T246[\"#246 UTKOZES_KAPU\"]:::stop\n  T249[\"#249 TERV_BEMENET_KAPU\"]:::run\n  T25[\"#25 OLVASOI_HTML\"]:::idle\n  T251[\"#251 FOLYAMAT_KIVETEL4\"]:::run\n  T256[\"#256 PUSH_PR_SZKRIPT\"]:::idle\n  T257[\"#257 GEPSOR_HATASMERES\"]:::idle\n  T258[\"#258 VPS_GEPSOR_NAPLO\"]:::ready\n  T260[\"#260 KERET_ISMERETLEN\"]:::idle\n  T262[\"#262 SZOEREDET_KIOLVASO\"]:::run\n  T263[\"#263 SZOEREDET_GENERATOR\"]:::run\n  T264[\"#264 ATADO_ONALLO\"]:::wait\n  T265[\"#265 GEPSOR_LESZED\"]:::wait\n  T270[\"#270 HIBAFAJTA2\"]:::stop\n  T274[\"#274 B38IRAS\"]:::stop\n  T275[\"#275 SABLON_OSZTALYKAPU\"]:::run\n  T276[\"#276 KAPURITKITAS\"]:::wait\n  T277[\"#277 VPS_UZENETOR\"]:::ready\n  T48[\"#48 KJV_REGI_KIVEZETES\"]:::wait\n  T52[\"#52 TERV_SZINKRON\"]:::stop\n  T59[\"#59 SZOSZEDET\"]:::ready\n  T7[\"#7 THAYER_ELES\"]:::stop\n  T70[\"#70 SZOTAR_S26\"]:::ready\n  T74[\"#74 TANULMANY_JAVITAS_GEPI\"]:::ready\n  T75[\"#75 TANULMANY_JAVITAS\"]:::wait\n  T81[\"#81 KAROLI_UJJLENYOMAT\"]:::wait\n  T86[\"#86 ELOFIZETES_FEED\"]:::stop\n  D_DT_M3{{\"DT-M3\"}}:::dt\n  D_DT_M5{{\"DT-M5\"}}:::dt\n  D_DT_M7{{\"DT-M7\"}}:::dt\n  D_DT_M8{{\"DT-M8\"}}:::dt\n  D_DT1011{{\"DT1011\"}}:::dt\n  D_DT1012{{\"DT1012\"}}:::dt\n  D_DT1013{{\"DT1013\"}}:::dt\n  D_DT1014{{\"DT1014\"}}:::dt\n  D_DT1015{{\"DT1015\"}}:::dt\n  D_DT2{{\"DT2\"}}:::dt\n  D_DT245{{\"DT245\"}}:::dt\n  D_DT246{{\"DT246\"}}:::dt\n  D_DT247{{\"DT247\"}}:::dt\n  D_DT254{{\"DT254\"}}:::dt\n  D_DT292{{\"DT292\"}}:::dt\n  D_DT293{{\"DT293\"}}:::dt\n  D_DT294{{\"DT294\"}}:::dt\n  D_DT295{{\"DT295\"}}:::dt\n  D_DT296{{\"DT296\"}}:::dt\n  D_DT297{{\"DT297\"}}:::dt\n  D_DT298{{\"DT298\"}}:::dt\n  D_DT357{{\"DT357\"}}:::dt\n  D_DT358{{\"DT358\"}}:::dt\n  D_DT359{{\"DT359\"}}:::dt\n  D_DT365{{\"DT365\"}}:::dt\n  D_DT458{{\"DT458\"}}:::dt\n  D_DT459{{\"DT459\"}}:::dt\n  D_DT460{{\"DT460\"}}:::dt\n  D_DT461{{\"DT461\"}}:::dt\n  D_DT462{{\"DT462\"}}:::dt\n  D_DT463{{\"DT463\"}}:::dt\n  D_DT464{{\"DT464\"}}:::dt\n  D_DT465{{\"DT465\"}}:::dt\n  D_DT466{{\"DT466\"}}:::dt\n  D_DT467{{\"DT467\"}}:::dt\n  D_DT468{{\"DT468\"}}:::dt\n  D_DT469{{\"DT469\"}}:::dt\n  D_DT543{{\"DT543\"}}:::dt\n  D_DT546{{\"DT546\"}}:::dt\n  D_DT547{{\"DT547\"}}:::dt\n  D_DT548{{\"DT548\"}}:::dt\n  D_DT549{{\"DT549\"}}:::dt\n  D_DT553{{\"DT553\"}}:::dt\n  D_DT554{{\"DT554\"}}:::dt\n  D_DT555{{\"DT555\"}}:::dt\n  D_DT563{{\"DT563\"}}:::dt\n  D_DT573{{\"DT573\"}}:::dt\n  D_DT574{{\"DT574\"}}:::dt\n  D_DT74{{\"DT74\"}}:::dt\n  D_DT759{{\"DT759\"}}:::dt\n  D_DT77{{\"DT77\"}}:::dt\n  D_DT78{{\"DT78\"}}:::dt\n  D_DT803{{\"DT803\"}}:::dt\n  D_DT846{{\"DT846\"}}:::dt\n  D_DT90{{\"DT90\"}}:::dt\n  D_DT905{{\"DT905\"}}:::dt\n  D_DT906{{\"DT906\"}}:::dt\n  D_DT907{{\"DT907\"}}:::dt\n  D_DT908{{\"DT908\"}}:::dt\n  D_DT909{{\"DT909\"}}:::dt\n  D_DT916{{\"DT916\"}}:::dt\n  D_DT917{{\"DT917\"}}:::dt\n  D_DT956{{\"DT956\"}}:::dt\n  D_DT957{{\"DT957\"}}:::dt\n\n  P_MCP_BUROK --> D_DT_M3\n  P_MCP_BUROK --> D_DT_M5\n  P_MCP_BUROK --> D_DT_M7\n  P_SZPA_AUDIT --> D_DT77\n  P_TERV_BEFOGAD --> D_DT_M8\n  T10 --> D_DT2\n  T10 --> D_DT245\n  T10 --> D_DT246\n  T10 --> D_DT247\n  T10 --> D_DT547\n  T10 --> D_DT553\n  T10 --> D_DT555\n  T10 --> D_DT74\n  T10 --> D_DT759\n  T10 --> T123\n  T10 --> T156\n  T10 --> T239\n  T10 --> T240\n  T10 --> T241\n  T101 --> D_DT916\n  T101 --> D_DT917\n  T101 --> T134\n  T106 --> D_DT297\n  T106 --> T123\n  T106 --> T240\n  T106 --> T241\n  T122 --> T101\n  T122 --> T235\n  T122 --> T240\n  T122 --> T241\n  T122 --> T270\n  T123 --> D_DT543\n  T123 --> D_DT546\n  T123 --> D_DT547\n  T123 --> D_DT548\n  T123 --> D_DT549\n  T123 --> D_DT563\n  T123 --> D_DT573\n  T123 --> D_DT574\n  T123 --> T156\n  T123 --> T157\n  T123 --> T239\n  T123 --> T240\n  T123 --> T241\n  T123 --> T262\n  T129 --> T123\n  T129 --> T133\n  T129 --> T153\n  T129 --> T154\n  T129 --> T239\n  T129 --> T240\n  T129 --> T241\n  T129 --> T270\n  T13 --> T10\n  T133 --> T123\n  T133 --> T241\n  T133 --> T243\n  T134 --> D_DT292\n  T134 --> D_DT293\n  T134 --> D_DT294\n  T134 --> D_DT295\n  T134 --> D_DT296\n  T134 --> D_DT298\n  T134 --> D_DT458\n  T134 --> D_DT459\n  T134 --> D_DT460\n  T134 --> D_DT461\n  T134 --> D_DT462\n  T134 --> D_DT463\n  T134 --> D_DT464\n  T134 --> D_DT465\n  T134 --> D_DT466\n  T134 --> D_DT467\n  T134 --> D_DT468\n  T134 --> D_DT469\n  T135 --> T101\n  T135 --> T122\n  T135 --> T235\n  T135 --> T240\n  T135 --> T52\n  T137 --> T101\n  T137 --> T235\n  T137 --> T240\n  T138 --> T134\n  T138 --> T239\n  T138 --> T240\n  T138 --> T241\n  T139 --> T134\n  T139 --> T138\n  T147 --> T101\n  T147 --> T122\n  T147 --> T134\n  T147 --> T137\n  T147 --> T139\n  T147 --> T164\n  T147 --> T235\n  T147 --> T241\n  T147 --> T270\n  T153 --> T239\n  T153 --> T240\n  T153 --> T241\n  T153 --> T270\n  T154 --> T239\n  T154 --> T240\n  T154 --> T241\n  T156 --> D_DT553\n  T156 --> D_DT554\n  T156 --> D_DT555\n  T156 --> D_DT846\n  T156 --> T239\n  T156 --> T240\n  T156 --> T241\n  T156 --> T251\n  T157 --> T239\n  T157 --> T241\n  T164 --> T123\n  T164 --> T52\n  T171 --> T239\n  T205 --> D_DT803\n  T205 --> T123\n  T205 --> T239\n  T205 --> T240\n  T205 --> T241\n  T205 --> T243\n  T205 --> T274\n  T228 --> T240\n  T228 --> T48\n  T229 --> T171\n  T229 --> T241\n  T233 --> T101\n  T233 --> T122\n  T233 --> T139\n  T233 --> T147\n  T233 --> T164\n  T233 --> T235\n  T234 --> T123\n  T234 --> T233\n  T234 --> T241\n  T236 --> D_DT905\n  T236 --> D_DT906\n  T236 --> D_DT907\n  T236 --> D_DT908\n  T236 --> D_DT909\n  T236 --> T233\n  T236 --> T235\n  T236 --> T237\n  T236 --> T239\n  T236 --> T241\n  T236 --> T263\n  T236 --> T270\n  T236 --> T274\n  T237 --> T239\n  T237 --> T241\n  T237 --> T263\n  T237 --> T270\n  T237 --> T274\n  T239 --> D_DT1011\n  T239 --> D_DT1012\n  T239 --> D_DT1013\n  T239 --> D_DT1014\n  T239 --> D_DT1015\n  T239 --> T262\n  T240 --> D_DT956\n  T240 --> D_DT957\n  T240 --> T239\n  T240 --> T241\n  T241 --> T239\n  T243 --> T263\n  T243 --> T277\n  T245 --> T241\n  T245 --> T275\n  T245 --> T277\n  T246 --> T239\n  T249 --> T241\n  T249 --> T251\n  T251 --> T241\n  T251 --> T263\n  T251 --> T270\n  T256 --> T243\n  T256 --> T245\n  T256 --> T246\n  T256 --> T251\n  T256 --> T276\n  T257 --> T258\n  T257 --> T265\n  T263 --> T262\n  T264 --> T243\n  T264 --> T277\n  T265 --> T277\n  T270 --> T241\n  T270 --> T263\n  T270 --> T274\n  T274 --> T239\n  T275 --> T263\n  T275 --> T270\n  T275 --> T274\n  T276 --> T275\n  T48 --> T138\n  T52 --> D_DT78\n  T52 --> D_DT90\n  T7 --> T154\n  T7 --> T239\n  T7 --> T240\n  T7 --> T241\n  T7 --> T270\n  T70 --> D_DT74\n  T75 --> D_DT254\n  T75 --> T123\n  T75 --> T205\n  T75 --> T239\n  T75 --> T241\n  T75 --> T262\n  T75 --> T74\n  T81 --> T123\n  T81 --> T138\n  T81 --> T239\n  T81 --> T240\n  T81 --> T241\n  T81 --> T262\n  T86 --> D_DT298\n  T86 --> D_DT357\n  T86 --> D_DT358\n  T86 --> D_DT359\n  T86 --> D_DT365\n  T86 --> T123\n  T86 --> T153\n  T86 --> T154\n  T86 --> T239\n  T86 --> T240\n  T86 --> T241\n  T86 --> T52\n  T86 --> T7",
+ "terkep": "flowchart LR\n  classDef stop fill:#d93025,stroke:#8c1d18,color:#ffffff,stroke-width:2px\n  classDef run fill:#1e8e3e,stroke:#0d5226,color:#ffffff,stroke-width:2px\n  classDef ready fill:#1a73e8,stroke:#0b3d91,color:#ffffff,stroke-width:2px\n  classDef wait fill:#f9ab00,stroke:#a86f00,color:#2b1d00,stroke-width:2px\n  classDef plan fill:#8e44ad,stroke:#5b2470,color:#ffffff,stroke-width:2px,stroke-dasharray:6 3\n  classDef idle fill:#80868b,stroke:#4a4f54,color:#ffffff\n  classDef dt fill:#ff6d00,stroke:#a34500,color:#ffffff,stroke-width:2px\n\n  P_MCP_BUROK[\"MCP_BUROK\"]:::plan\n  P_SZPA_AUDIT[\"SZPA_AUDIT\"]:::plan\n  P_TERV_BEFOGAD[\"TERV_BEFOGAD\"]:::plan\n  T10[\"#10 LEXIKON_LEZARAS\"]:::wait\n  T101[\"#101 ADATBAZIS_FRISSITES\"]:::stop\n  T106[\"#106 BDB_MAGYARAZAT\"]:::wait\n  T122[\"#122 KJV_MEGJELENITES\"]:::wait\n  T123[\"#123 MIGRACIO2\"]:::stop\n  T129[\"#129 BDB_KIADAS\"]:::stop\n  T13[\"#13 1Móz 17-től a…\"]:::idle\n  T133[\"#133 BDB_FEJLEC_DT\"]:::wait\n  T134[\"#134 OLVASO_ALAPNEZET\"]:::stop\n  T135[\"#135 OLVASO_VPS\"]:::wait\n  T137[\"#137 KAROLI_MODERN_DB\"]:::idle\n  T138[\"#138 ALAPJELENTES_JAVITAS\"]:::wait\n  T139[\"#139 SZOLAP_FEJLEC\"]:::wait\n  T147[\"#147 OLVASO_KERESO\"]:::stop\n  T153[\"#153 THAYER_KAROLI_TELJES\"]:::stop\n  T154[\"#154 BDB_H7585_PELD_15_11_HU\"]:::wait\n  T156[\"#156 MUHELY_FEED_STASH\"]:::wait\n  T157[\"#157 LEKTOR_FELULET\"]:::stop\n  T164[\"#164 OLVASO_MOTIVUM_LAP\"]:::stop\n  T171[\"#171 KAROLI_HANGSULY\"]:::stop\n  T173[\"#173 KAROLI_PAROSITAS_JAVITAS\"]:::ready\n  T205[\"#205 IGESZAKASZ_ELOKESZITES\"]:::stop\n  T228[\"#228 KJV_TANU\"]:::stop\n  T229[\"#229 CSAK_SZOVEGEK_KAROLI\"]:::stop\n  T233[\"#233 OLVASO_SZOCSOPORT_DESIGN\"]:::wait\n  T234[\"#234 FELMERES_MARADEK\"]:::wait\n  T235[\"#235 OLVASO_SEBESSEG\"]:::ready\n  T236[\"#236 GENERATOR_UJ_B\"]:::wait\n  T237[\"#237 GENERATOR_UJ_B0\"]:::wait\n  T239[\"#239 TEREMT001_CIKK\"]:::wait\n  T240[\"#240 LXXBDB\"]:::run\n  T241[\"#241 GENERATOR_UJ_C\"]:::wait\n  T243[\"#243 RENDSZER_KARCSU\"]:::run\n  T245[\"#245 ISMERT_HELYI_BUKASOK\"]:::run\n  T246[\"#246 UTKOZES_KAPU\"]:::stop\n  T249[\"#249 TERV_BEMENET_KAPU\"]:::run\n  T25[\"#25 OLVASOI_HTML\"]:::idle\n  T251[\"#251 FOLYAMAT_KIVETEL4\"]:::run\n  T256[\"#256 PUSH_PR_SZKRIPT\"]:::idle\n  T257[\"#257 GEPSOR_HATASMERES\"]:::idle\n  T258[\"#258 VPS_GEPSOR_NAPLO\"]:::ready\n  T260[\"#260 KERET_ISMERETLEN\"]:::idle\n  T262[\"#262 SZOEREDET_KIOLVASO\"]:::run\n  T263[\"#263 SZOEREDET_GENERATOR\"]:::run\n  T264[\"#264 ATADO_ONALLO\"]:::wait\n  T265[\"#265 GEPSOR_LESZED\"]:::wait\n  T270[\"#270 HIBAFAJTA2\"]:::stop\n  T273[\"#273 PROZA_S1\"]:::stop\n  T274[\"#274 B38IRAS\"]:::stop\n  T275[\"#275 SABLON_OSZTALYKAPU\"]:::run\n  T277[\"#277 VPS_UZENETOR\"]:::wait\n  T278[\"#278 S1MARADEK\"]:::stop\n  T279[\"#279 PGREP_HUROK_KAPU\"]:::ready\n  T280[\"#280 ENYHE_KOR\"]:::run\n  T48[\"#48 KJV_REGI_KIVEZETES\"]:::wait\n  T52[\"#52 TERV_SZINKRON\"]:::stop\n  T59[\"#59 SZOSZEDET\"]:::ready\n  T7[\"#7 THAYER_ELES\"]:::stop\n  T70[\"#70 SZOTAR_S26\"]:::wait\n  T74[\"#74 TANULMANY_JAVITAS_GEPI\"]:::ready\n  T75[\"#75 TANULMANY_JAVITAS\"]:::wait\n  T81[\"#81 KAROLI_UJJLENYOMAT\"]:::wait\n  T86[\"#86 ELOFIZETES_FEED\"]:::stop\n  D_DT_M3{{\"DT-M3\"}}:::dt\n  D_DT_M5{{\"DT-M5\"}}:::dt\n  D_DT_M7{{\"DT-M7\"}}:::dt\n  D_DT_M8{{\"DT-M8\"}}:::dt\n  D_DT1011{{\"DT1011\"}}:::dt\n  D_DT1012{{\"DT1012\"}}:::dt\n  D_DT1013{{\"DT1013\"}}:::dt\n  D_DT1014{{\"DT1014\"}}:::dt\n  D_DT1015{{\"DT1015\"}}:::dt\n  D_DT2{{\"DT2\"}}:::dt\n  D_DT245{{\"DT245\"}}:::dt\n  D_DT246{{\"DT246\"}}:::dt\n  D_DT247{{\"DT247\"}}:::dt\n  D_DT254{{\"DT254\"}}:::dt\n  D_DT292{{\"DT292\"}}:::dt\n  D_DT293{{\"DT293\"}}:::dt\n  D_DT294{{\"DT294\"}}:::dt\n  D_DT295{{\"DT295\"}}:::dt\n  D_DT296{{\"DT296\"}}:::dt\n  D_DT297{{\"DT297\"}}:::dt\n  D_DT298{{\"DT298\"}}:::dt\n  D_DT357{{\"DT357\"}}:::dt\n  D_DT358{{\"DT358\"}}:::dt\n  D_DT359{{\"DT359\"}}:::dt\n  D_DT365{{\"DT365\"}}:::dt\n  D_DT458{{\"DT458\"}}:::dt\n  D_DT459{{\"DT459\"}}:::dt\n  D_DT460{{\"DT460\"}}:::dt\n  D_DT461{{\"DT461\"}}:::dt\n  D_DT462{{\"DT462\"}}:::dt\n  D_DT463{{\"DT463\"}}:::dt\n  D_DT464{{\"DT464\"}}:::dt\n  D_DT465{{\"DT465\"}}:::dt\n  D_DT466{{\"DT466\"}}:::dt\n  D_DT467{{\"DT467\"}}:::dt\n  D_DT468{{\"DT468\"}}:::dt\n  D_DT469{{\"DT469\"}}:::dt\n  D_DT543{{\"DT543\"}}:::dt\n  D_DT546{{\"DT546\"}}:::dt\n  D_DT547{{\"DT547\"}}:::dt\n  D_DT548{{\"DT548\"}}:::dt\n  D_DT549{{\"DT549\"}}:::dt\n  D_DT553{{\"DT553\"}}:::dt\n  D_DT554{{\"DT554\"}}:::dt\n  D_DT555{{\"DT555\"}}:::dt\n  D_DT563{{\"DT563\"}}:::dt\n  D_DT573{{\"DT573\"}}:::dt\n  D_DT574{{\"DT574\"}}:::dt\n  D_DT74{{\"DT74\"}}:::dt\n  D_DT759{{\"DT759\"}}:::dt\n  D_DT77{{\"DT77\"}}:::dt\n  D_DT78{{\"DT78\"}}:::dt\n  D_DT803{{\"DT803\"}}:::dt\n  D_DT846{{\"DT846\"}}:::dt\n  D_DT90{{\"DT90\"}}:::dt\n  D_DT905{{\"DT905\"}}:::dt\n  D_DT906{{\"DT906\"}}:::dt\n  D_DT907{{\"DT907\"}}:::dt\n  D_DT908{{\"DT908\"}}:::dt\n  D_DT909{{\"DT909\"}}:::dt\n  D_DT916{{\"DT916\"}}:::dt\n  D_DT917{{\"DT917\"}}:::dt\n  D_DT956{{\"DT956\"}}:::dt\n  D_DT957{{\"DT957\"}}:::dt\n\n  P_MCP_BUROK --> D_DT_M3\n  P_MCP_BUROK --> D_DT_M5\n  P_MCP_BUROK --> D_DT_M7\n  P_SZPA_AUDIT --> D_DT77\n  P_TERV_BEFOGAD --> D_DT_M8\n  T10 --> D_DT2\n  T10 --> D_DT245\n  T10 --> D_DT246\n  T10 --> D_DT247\n  T10 --> D_DT547\n  T10 --> D_DT553\n  T10 --> D_DT555\n  T10 --> D_DT74\n  T10 --> D_DT759\n  T10 --> T123\n  T10 --> T156\n  T10 --> T239\n  T10 --> T240\n  T10 --> T241\n  T10 --> T273\n  T101 --> D_DT916\n  T101 --> D_DT917\n  T101 --> T134\n  T106 --> D_DT297\n  T106 --> T123\n  T106 --> T240\n  T106 --> T241\n  T122 --> T101\n  T122 --> T235\n  T122 --> T240\n  T122 --> T241\n  T122 --> T270\n  T123 --> D_DT543\n  T123 --> D_DT546\n  T123 --> D_DT547\n  T123 --> D_DT548\n  T123 --> D_DT549\n  T123 --> D_DT563\n  T123 --> D_DT573\n  T123 --> D_DT574\n  T123 --> T156\n  T123 --> T157\n  T123 --> T239\n  T123 --> T240\n  T123 --> T241\n  T123 --> T262\n  T123 --> T273\n  T129 --> T123\n  T129 --> T133\n  T129 --> T153\n  T129 --> T154\n  T129 --> T239\n  T129 --> T240\n  T129 --> T241\n  T129 --> T270\n  T13 --> T10\n  T133 --> T123\n  T133 --> T241\n  T133 --> T243\n  T134 --> D_DT292\n  T134 --> D_DT293\n  T134 --> D_DT294\n  T134 --> D_DT295\n  T134 --> D_DT296\n  T134 --> D_DT298\n  T134 --> D_DT458\n  T134 --> D_DT459\n  T134 --> D_DT460\n  T134 --> D_DT461\n  T134 --> D_DT462\n  T134 --> D_DT463\n  T134 --> D_DT464\n  T134 --> D_DT465\n  T134 --> D_DT466\n  T134 --> D_DT467\n  T134 --> D_DT468\n  T134 --> D_DT469\n  T135 --> T101\n  T135 --> T122\n  T135 --> T235\n  T135 --> T240\n  T135 --> T52\n  T137 --> T101\n  T137 --> T235\n  T137 --> T240\n  T138 --> T134\n  T138 --> T239\n  T138 --> T240\n  T138 --> T241\n  T139 --> T134\n  T139 --> T138\n  T147 --> T101\n  T147 --> T122\n  T147 --> T134\n  T147 --> T137\n  T147 --> T139\n  T147 --> T164\n  T147 --> T235\n  T147 --> T241\n  T147 --> T270\n  T153 --> T239\n  T153 --> T240\n  T153 --> T241\n  T153 --> T270\n  T154 --> T239\n  T154 --> T240\n  T154 --> T241\n  T156 --> D_DT553\n  T156 --> D_DT554\n  T156 --> D_DT555\n  T156 --> D_DT846\n  T156 --> T239\n  T156 --> T240\n  T156 --> T241\n  T156 --> T251\n  T156 --> T273\n  T156 --> T280\n  T157 --> T239\n  T157 --> T241\n  T157 --> T273\n  T164 --> T123\n  T164 --> T52\n  T171 --> T239\n  T171 --> T273\n  T205 --> D_DT803\n  T205 --> T123\n  T205 --> T239\n  T205 --> T240\n  T205 --> T241\n  T205 --> T243\n  T205 --> T273\n  T205 --> T274\n  T228 --> T240\n  T228 --> T48\n  T229 --> T171\n  T229 --> T241\n  T233 --> T101\n  T233 --> T122\n  T233 --> T139\n  T233 --> T147\n  T233 --> T164\n  T233 --> T235\n  T234 --> T123\n  T234 --> T233\n  T234 --> T241\n  T234 --> T280\n  T236 --> D_DT905\n  T236 --> D_DT906\n  T236 --> D_DT907\n  T236 --> D_DT908\n  T236 --> D_DT909\n  T236 --> T233\n  T236 --> T235\n  T236 --> T237\n  T236 --> T239\n  T236 --> T241\n  T236 --> T263\n  T236 --> T270\n  T236 --> T274\n  T236 --> T278\n  T236 --> T280\n  T237 --> T239\n  T237 --> T241\n  T237 --> T263\n  T237 --> T270\n  T237 --> T274\n  T237 --> T278\n  T237 --> T280\n  T239 --> D_DT1011\n  T239 --> D_DT1012\n  T239 --> D_DT1013\n  T239 --> D_DT1014\n  T239 --> D_DT1015\n  T239 --> T262\n  T239 --> T273\n  T240 --> D_DT956\n  T240 --> D_DT957\n  T240 --> T239\n  T240 --> T241\n  T241 --> T239\n  T241 --> T273\n  T241 --> T280\n  T243 --> T263\n  T243 --> T277\n  T243 --> T279\n  T245 --> T241\n  T245 --> T275\n  T245 --> T277\n  T245 --> T279\n  T246 --> T239\n  T249 --> T241\n  T249 --> T251\n  T251 --> T241\n  T251 --> T263\n  T251 --> T270\n  T251 --> T278\n  T251 --> T280\n  T256 --> T243\n  T256 --> T245\n  T256 --> T246\n  T256 --> T251\n  T257 --> T258\n  T257 --> T265\n  T263 --> T262\n  T264 --> T243\n  T264 --> T277\n  T264 --> T279\n  T265 --> T277\n  T265 --> T279\n  T270 --> T241\n  T270 --> T263\n  T270 --> T274\n  T270 --> T280\n  T274 --> T239\n  T275 --> T263\n  T275 --> T270\n  T275 --> T273\n  T275 --> T274\n  T275 --> T278\n  T275 --> T280\n  T277 --> T279\n  T278 --> T241\n  T278 --> T263\n  T278 --> T274\n  T278 --> T280\n  T280 --> T263\n  T280 --> T274\n  T48 --> T138\n  T52 --> D_DT78\n  T52 --> D_DT90\n  T7 --> T154\n  T7 --> T239\n  T7 --> T240\n  T7 --> T241\n  T7 --> T270\n  T70 --> D_DT74\n  T70 --> T273\n  T75 --> D_DT254\n  T75 --> T123\n  T75 --> T205\n  T75 --> T239\n  T75 --> T241\n  T75 --> T262\n  T75 --> T273\n  T75 --> T74\n  T81 --> T123\n  T81 --> T138\n  T81 --> T239\n  T81 --> T240\n  T81 --> T241\n  T81 --> T262\n  T81 --> T273\n  T86 --> D_DT298\n  T86 --> D_DT357\n  T86 --> D_DT358\n  T86 --> D_DT359\n  T86 --> D_DT365\n  T86 --> T123\n  T86 --> T153\n  T86 --> T154\n  T86 --> T239\n  T86 --> T240\n  T86 --> T241\n  T86 --> T273\n  T86 --> T52\n  T86 --> T7",
  "dontesek": {
   "nyitott": [
    {
@@ -6542,6 +6593,16 @@
      "🟢"
     ],
     "sor": 954
+   },
+   {
+    "id": "DT1118",
+    "feladat": "A kiadott HAMART-001 lapjavításának útja: a toldások kikerülnek, a négy M6-blokksor a döntésnaplóban javul, nincs új kiadás-sor (F273, F241-K20; 2026-12-07)",
+    "kerdes": "A kiadott lap próbagenerálása (régi generátor, Python 3.11) a toldásokból nyolc új, hibás olvasói lábjegyzetet hozott („Proveniencia:;”, nyers mezőnevek, „helyesbítve ()”), a négy M6-blokksor (ra‘, kóc, ával, álá) nem javult rajta, és kérdés volt, kell-e új kiadás-sor: mi legyen?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1046
    }
   ],
   "javasolt": [],
@@ -8965,6 +9026,246 @@
      "🟢"
     ],
     "sor": 1026,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1099",
+    "feladat": "Olvasó újraírása: jelentéspont a vers nézetben (F268 javítás; 2026-12-08; a DT971 pontosítása)",
+    "kerdes": "A DT971 minden szóra versre szóló jelentéspontot írt; a mockupon a gyakori szavak „közelítő” pontja sokszor a szócikk nyelvtani fejrésze. Melyik szónál álljon nyitva a versre szóló jelentés?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1027,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1100",
+    "feladat": "Olvasó újraírása: a kirakat két fejezete és az angol oldal (F268 javítás; 2026-12-08)",
+    "kerdes": "A kirakat csak Jónás 1 (BDB) legyen, vagy Thayer-minta és angol oldal is?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1028,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1101",
+    "feladat": "Olvasó újraírása: a kirakat helye és a statikus olvasó mérése (F268 javítás; 2026-12-08; a DT1091-et és a `naplok/KIRAKAT_TERV_2026-12-07.md` K4-ét pontosítja)",
+    "kerdes": "Az olvasóterv szerint a kirakat az olvasó vers nézete, a kirakat-terv szerint külön statikus oldal („az olvasó nem változik”). Melyik?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1029,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1102",
+    "feladat": "Olvasó újraírása: jogosultság a kirakatban (F268 javítás; 2026-12-08)",
+    "kerdes": "A két kirakatfejezetben mi érhető el a nem fizetőnek?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1030,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1103",
+    "feladat": "Olvasó újraírása: mockup mind a hat útra (F268 javítás; 2026-12-08)",
+    "kerdes": "Egy elrendezés-mockup egy fejezeten, vagy a hat olvasói út végigjárható mockupja, amelyből a végső felület összeáll?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1031,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1104",
+    "feladat": "Olvasó újraírása: tartalmi elfogadási feltétel (F268 javítás; 2026-12-08)",
+    "kerdes": "A terv megmondta, melyik blokk kell, de azt nem, mit kell mutatnia; a mockup ellenőrizetlenül ment a szerkesztő elé. Legyen-e tartalmi feltétel és ellenőrzési sor?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1032,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1105",
+    "feladat": "Görög rövid jelentés magyarul (N177; 2026-12-08)",
+    "kerdes": "A görög rövid jelentések (2026-11-12-én 5 334 Strong angolul) fordítása most induljon-e, Batch API-n?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1033,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1106",
+    "feladat": "A sablon-osztálykapu ismert-listája az F278 négy d13-találatával (F278; 2026-12-08)",
+    "kerdes": "A jóváhagyott `d13.bent.miert*` sorok négy osztálykapu-találata (három SZAM_EGYEZTETES helyek = 0/1 mellett, egy SZAM_VALTOZAT egyhelyes esetre) javítandó, vagy az ismert-listára kerül?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1034,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1107",
+    "feladat": "A main CI zöldítése: a csak döntésre utaló jegyzet ismétlő (F280; 2026-12-08)",
+    "kerdes": "A régi generátor a döntés nyomából a helyőrzőt kihagyja, ezért a kiadott HAMART-lap hat kizárt sorának jegyzete a számkiosztás után megjelenik („…; szerkesztői döntés.”), az őrzött lap nem íródik ki, a main `feladatok-frissites` futása bukik: (a) a csak „; szerkesztői döntés” végződést hozzátevő jegyzet ismétlőnek számít, a lap nem változik; vagy (b) a jegyzet megjelenik, lapjavításként (C5)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1035,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1108",
+    "feladat": "BDB-kiadvány: a PDF-kötet egyelőre elvetve (2026-12-08)",
+    "kerdes": "A forrásolt kutatás szerint a PDF másolása ellen nincs műszaki védelem; a vízjel nyomozhatóságot ad, fellépni csak a vevő ellen lehet (ÁSZF), a gépi fordítás szerzői jogi védelme valószínűtlen. Készüljön-e most a PDF-kötet a DT1086 védelmével?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1036,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1109",
+    "feladat": "Integrátor: felmérés, olvasás, elemzés mindig alügynökön (2026-12-08)",
+    "kerdes": "Az integrátor kontextusa kb. egy óra alatt betelt; a fő ok becslés szerint, nem mérve, hogy a felmérést és az elemzést a fő szálban végezte (nagy fájlok, elemző szkriptek kimenete). Menjen-e minden felmérés, olvasás, elemzés alügynökre, csak a következtetéssel vissza?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1037,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1110",
+    "feladat": "Integrátor: sessionlista csak szűrve, nagy fájlból csak a kellő szakasz (2026-12-08)",
+    "kerdes": "Néhány hívás eleve nagy választ ad (a szűretlen sessionlista 40 session teljes adatával, az `IRANY.md` és a munkarend együtt 37 KB). Kérje-e az integrátor a sessionlistát csak szűrve (`linked`, `limit`), és olvasson-e nagy fájlból csak szakaszt?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1038,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1111",
+    "feladat": "A három próbalap prózai S1-helyeinek javító szövegei és a döntésnapló két helyesbítése (F273; 2026-12-07)",
+    "kerdes": "Mehetnek-e a mintaszövegek (M1–M13), és helyesbülhet-e a döntésnapló tényszerűen hamis indoka?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1039,
+    "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1112",
+    "feladat": "A Mt 7:16 a HAMART-001-ből kizárva marad, pontos indokkal (F273, D4; 2026-12-07)",
+    "kerdes": "A tövis és a bogáncs görög szava együtt áll a Mt 7:16-ban: bekerül-e a vers a motívumba?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1040,
+    "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1113",
+    "feladat": "Az F273 javítókörének három kérdése: a ra‘ blokksorának új mintája, a Mt 7:16 „tövis\\|G0173” blokksorának olvasói alakja, a döntésnapló M4–M5 helyesbítése (F273; 2026-12-07)",
+    "kerdes": "A független ellenőr 1. ellenőrzésének (ELTÉRÉS: 6 tétel) 1–3. tétele: milyen szöveggel javul a ra‘-sor, a G0173-blokksor és a nyílt mag forrása?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1041,
+    "oszlopszam": 11,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1114",
+    "feladat": "A kiadott HAMART-001 lapjának és az ISTENTISZT-001 kolofonjának változása lapjavításként a szerkesztő elé (F273; 2026-12-07)",
+    "kerdes": "Az F273 forrás- és adatjavítása a kiadott HAMART-001 lapját (és az M10 miatt az ISTENTISZT-001 kolofonját) megváltoztatná új kiadás nélkül (E28 (4), F217, E1 11., E39, E38): kiadás vagy lapjavítás?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1042,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1115",
+    "feladat": "Az F218 mérce hash-őre nem az F273 PR-jában javul (F273; 2026-12-07)",
+    "kerdes": "A `kiadasok.tsv` M10-javítása miatt a hash-őr kiadási módban fut, és a mainen elmozdult mérce-bemenetekre HIBA-t ad: ki javítja?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1043,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1116",
+    "feladat": "A forrásban javított 4 tétel törlése az `alakosztaly.py` ismert csupasz Strong-listájából (F273; 2026-12-07)",
+    "kerdes": "A lapgen-tesztsor `CsupaszStrong` tesztje szerint a mintalapon már nem álló tétel törlendő az ismert listából: az F273 PR-ja törli-e a G0173, G5146 és az N235 H7451/H7043 tételét?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1044,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1117",
+    "feladat": "Az F232 olvasó-tesztek helyi bukása környezeti hiány (F273; 2026-12-07)",
+    "kerdes": "A `push_elott.py` F232-lépése a VPS-en Flask nélkül megáll: a PR hibája-e?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1045,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1119",
+    "feladat": "Az ISTENTISZT-001 két javított sora (M9, M10) a 2. kiadásban jelenik meg, a befagyasztás feloldása nélkül (F273, F241-K20 (3); 2026-12-07)",
+    "kerdes": "Az ISTENTISZT-001 kiadott lapja befagyasztott (DT835), a DT1114 lapjavítást mondott rá: mi legyen a két javított sorral?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1047,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
