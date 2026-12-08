@@ -76,7 +76,7 @@ KAROLI_DB = 6                      # a mankó Károli-alakjai (a leggyakoribbak)
 EGYENERTEK_DB = 3
 # Becslés (manual, mérés nélkül): bemenet ~2,4 karakter/token; kimenet egységenként ~350 token gondolkodással.
 KAR_TOKEN = 2.4
-KI_EGYSEG = 350
+KI_EGYSEG = 70                     # N177 mérés: 100 TBESG-rövid egységen 5192 kimeneti token (52/egység, gondolkodással); 350 volt a becslés
 EGYSEG_FEJLEC = ['id', 'keres', 'szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forras',
                  'helyorzok']
 BUKOTT_FEJLEC = ['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'kapu', 'ok', 'probalkozas',

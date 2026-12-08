@@ -373,23 +373,34 @@ def szojegyzek_ellenorzes(sor, angol, tabla):
     return ('egyezik', '%d elem egyezik' % van) if van else ('nincs_adat', '')
 
 
+_KAROLI_IDX = {}
+
+
+def _karoli_index(mappa):
+    """N177: a #22 párosítás egyszeri beolvasása Strong szerint ({cel: Counter}); korábban minden hívás újraolvasta a 133 fájlt
+    (~2 mp / Strong, a 5000 egységes futásnál 80 perc)."""
+    if mappa not in _KAROLI_IDX:
+        idx = {}
+        for fn in sorted(os.listdir(mappa)):
+            if not fn.startswith('parok_'):
+                continue
+            with open(os.path.join(mappa, fn), encoding='utf-8') as f:
+                for l in f:
+                    if l.startswith('#') or l.startswith('vers\t'):
+                        continue
+                    m = l.rstrip('\n').split('\t')
+                    if len(m) > 5 and len(m[5]) >= 5 and m[5][1:5].isdigit():
+                        idx.setdefault(m[5][0] + str(int(m[5][1:5])), Counter())[m[2].lower()] += 1
+        _KAROLI_IDX[mappa] = idx
+    return _KAROLI_IDX[mappa]
+
+
 def karoli_alakok_strongra(strong, mappa=None):
     """Counter(kisbetűs Károli-alak) a #22 párosításból (adat/karoli_strong/parok_*.tsv) — H és G Strongra is; a Strong
-    nullával kitöltött és kitöltetlen alakja is egyezik (H0430 ~ H430)."""
+    nullával kitöltött és kitöltetlen alakja is egyezik (H0430 ~ H430). Az index egyszer épül (N177)."""
     mappa = mappa or KAROLI_PAROK
     cel = strong[0] + str(int(strong[1:5]))
-    c = Counter()
-    for fn in sorted(os.listdir(mappa)):
-        if not fn.startswith('parok_'):
-            continue
-        with open(os.path.join(mappa, fn), encoding='utf-8') as f:
-            for l in f:
-                if l.startswith('#') or l.startswith('vers\t'):
-                    continue
-                m = l.rstrip('\n').split('\t')
-                if len(m) > 5 and len(m[5]) >= 5 and m[5][1:5].isdigit() and m[5][0] + str(int(m[5][1:5])) == cel:
-                    c[m[2].lower()] += 1
-    return c
+    return Counter(_karoli_index(mappa).get(cel, ()))
 
 
 def karoli_ellenorzes(sor, karoli):
