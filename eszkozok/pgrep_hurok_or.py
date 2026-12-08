@@ -29,9 +29,9 @@ sys.stderr.reconfigure(encoding='utf-8')
 HUROK_KULCS = re.compile(r'(?<![\w./-])(?:while|until)(?![\w-])')
 DO_KULCS = re.compile(r'(?:[;\n]|&&)\s*do(?![\w-])')
 HEREDOC = re.compile(r"<<-?\s*([\"']?)([A-Za-z_]\w*)\1[^\n]*\n.*?^\s*\2\s*$", re.DOTALL | re.MULTILINE)
-PGREP = re.compile(r'(?<![\w./-])pgrep((?:\s+(?:"[^"]*"|\'[^\']*\'|[^\s;|&<>()`]+))*)')
+PGREP = re.compile(r'(?<![\w.-])pgrep((?:\s+(?:"[^"]*"|\'[^\']*\'|[^\s;|&<>()`]+))*)')
 # a pgrep azon rövid kapcsolói, amelyek a következő szót argumentumként viszik
-ARGUMENTUMOS = set('uUgGPstTcF')
+ARGUMENTUMOS = set('uUgGPstTF')  # a -c számláló, nem visz argumentumot
 
 OK = ('A `pgrep -f` a teljes parancssort illeszti, és ennek a hívásnak a parancssora a mintát is tartalmazza: '
       'a hurok önmagát találja, és soha nem ér véget (mért: 10 ilyen hurok a VPS-en, 2 perc – 34 óra, 0% CPU).')
@@ -96,11 +96,19 @@ def vizsgal(parancs):
     """A hibás hurkok listája: (minta, feltétel-részlet). Üres lista: átmegy."""
     talalatok = []
     # a here-document törzse adat (pl. jelentésfájl szövege), nem végrehajtott hurok; az önillesztés a teljes parancson mér
-    kod = HEREDOC.sub(lambda m: m.group(0).split('\n', 1)[0] + '\n', parancs)
+    def kiesik(m):
+        elotte = parancs[parancs.rfind('\n', 0, m.start()) + 1:m.start()]
+        # shellnek adott here-document (bash <<EOF) valóban lefut: azt nem hagyjuk ki
+        if re.search(r'\b(?:ba|z|da|k)?sh\b', elotte):
+            return m.group(0)
+        return m.group(0).split('\n', 1)[0] + '\n'
+    kod = HEREDOC.sub(kiesik, parancs)
     for h in HUROK_KULCS.finditer(kod):
         indul = h.end()
         d = DO_KULCS.search(kod, indul)
-        feltetel = kod[indul:d.start()] if d else kod[indul:]
+        if not d:
+            continue  # `do` nélküli szó (pl. szövegben álló „until”): nem hurok
+        feltetel = kod[indul:d.start()]
         for p in PGREP.finditer(feltetel):
             eredmeny = pgrep_minta(p.group(1))
             if not eredmeny:

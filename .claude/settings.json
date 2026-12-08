@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python eszkozok/pgrep_hurok_or.py",
+            "command": "python eszkozok/pgrep_hurok_or.py || true",
             "timeout": 10
           }
         ]

@@ -80,6 +80,17 @@ class KapuTeszt(unittest.TestCase):
     def test_heredoc_utan_valodi_hurok_bukik(self):
         self.bukik("cat > j.md <<EOF\nszoveg\nEOF\nwhile pgrep -f futtat.py; do sleep 1; done")
 
+    def test_abszolut_ut_es_shell_heredoc_bukik(self):
+        self.bukik('while /usr/bin/pgrep -f futtat.py; do sleep 1; done')
+        self.bukik("bash <<'EOF'\nuntil ! pgrep -f futtat.py; do sleep 1; done\nEOF")
+
+    def test_szoveg_do_nelkul_atmegy(self):
+        self.atmegy('echo until x; pgrep -f futtat.py')
+
+    def test_c_szamlalo_nem_visz_argumentumot(self):
+        self.bukik('while [ "$(pgrep -fc futtat.py)" -gt 0 ]; do sleep 1; done')
+        self.bukik('while [ "$(pgrep -c -f futtat.py)" -gt 0 ]; do sleep 1; done')
+
     def test_rossz_bemenet_atmegy(self):
         for nyers in (b'', b'nem json', b'[]', b'{"tool_input": 5}', b'{"tool_name":"Bash"}', '\xff'.encode('latin-1')):
             self.assertIsNone(kapu.feldolgoz(nyers))
