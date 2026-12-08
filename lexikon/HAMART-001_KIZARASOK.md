@@ -339,14 +339,6 @@ a föld szava elbeszélésben áll, átok nélkül
 
 - **1Móz** (8): 4:2, 4:3, 6:1, 6:20, 8:8, 8:13, 9:2, 9:20
 
-### a mező füve mint táplálék, nem a tövis-átok — 6 vers
-
-a mező füve mint táplálék, nem az átkozott föld tövise
-
-- **Jób** (1): 1:21
-- **Zsolt** (4): 90:3, 104:2, 104:14, 104:15
-- **Róm** (1): 14:2
-
 ### a romlás igéje a szövetséges nép hűtlenségére, az egyetemes szerkezet nélkül — 6 vers
 
 a romlás igéje Izrael hűtlenségéről, az egész emberiségre kiterjedő ítélet nélkül
@@ -406,6 +398,13 @@ a bujdosás büntetés, de a föld szava nem áll a versben
 - **Jer** (2): 20:3, 20:4
 - **Hós** (1): 9:17
 
+### a mező füve mint táplálék, nem a tövis-átok — 3 vers
+
+a mező füve mint táplálék, nem az átkozott föld tövise
+
+- **Zsolt** (2): 104:14, 104:15
+- **Róm** (1): 14:2
+
 ### az „Isten előtt” kifejezés, nem a motívum — 3 vers
 
 az „Isten előtt” kifejezés miatt felhozott hely
@@ -413,6 +412,13 @@ az „Isten előtt” kifejezés miatt felhozott hely
 - **2Krón** (1): 34:27
 - **Luk** (1): 1:6
 - **Róm** (1): 2:13
+
+### csak tematikus párhuzam, lexikai kapcsolat nélkül — 3 vers
+
+a kapcsolat tartalmi, a szó nem közös
+
+- **Jób** (1): 1:21
+- **Zsolt** (2): 90:3, 104:2
 
 ### az öröklött bűnösség kérdése, amelyet ez a vizsgálat nem dönt el — 2 vers
 
