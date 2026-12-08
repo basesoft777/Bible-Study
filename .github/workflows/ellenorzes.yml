@@ -559,6 +559,10 @@ jobs:
       - name: pgrep_hurok_or tesztek
         run: python eszkozok/teszt_pgrep_hurok_or.py
 
+      # F280 (DT-F280a): a csak döntésre utaló jegyzet ismétlő; a lap ne függjön a döntés számozásától
+      - name: f280_ismetlo tesztek
+        run: python eszkozok/teszt_f280_ismetlo.py
+
       # F245: az ismert helyi tesztbukasok listaja (adat/ismert_helyi_bukasok.tsv) csak csokkenhet; a kapu es tesztje
       - name: F245 -- ismert helyi bukasok listaja
         run: |

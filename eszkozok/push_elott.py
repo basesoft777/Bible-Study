@@ -135,6 +135,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_kontextus_figyelo.py',
     'eszkozok/teszt_helyorzo_atiras.py',
     'eszkozok/teszt_pgrep_hurok_or.py',
+    'eszkozok/teszt_f280_ismetlo.py',
 ]
 STATIKUS_HIVASOK = [
     'eszkozok/ellenorzes/kovetelmeny_kapu.py HAMART-001 --szigoru',
