@@ -154,7 +154,7 @@ def valasz_hossz(bemenet):
 
 def valasz_uzenet(hossz):
     return ('Nagy eszközválasz (%d karakter): felmérés, olvasás, elemzés alügynökön, csak a következtetés jöjjön vissza; '
-            'sessionlista szűrve, nagy fájlból a kellő szakasz (MUNKAMENET.md „Keret”, DT1087, DT1097).' % hossz)
+            'sessionlista szűrve, nagy fájlból a kellő szakasz (MUNKAMENET.md „Az integrátor munkarendje”, „Keret”).' % hossz)
 
 
 def kontextus_jelzes(bemenet):
