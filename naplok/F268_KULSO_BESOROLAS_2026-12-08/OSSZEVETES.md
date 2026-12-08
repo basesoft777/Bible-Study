@@ -126,3 +126,15 @@ TSV-sorok modellenként: GPT-6.2 Astra 134/134 (hiányzik az eldöntöttek köz�
 9. **`vers.nyelvtani`** — Tehermentesíti a szótári nézetet azáltal, hogy a viszonyszavakat (névelő, kötőszó, tárgyjelölő) funkciójuk szerint magyarázza a versben.
 10. **`vers.kh`** — A Károli saját, történetileg hitelesített kereszthivatkozás-rendszerét adja vissza közvetlenül a szöveg mellett.
 
+
+## Javaslatok
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot |
+| --- | --- | --- |
+| 1 | a 19 vitatott kártya kipróbálása a kísérleti olvasófelület vitatott csoportjában | #268 |
+| 2 | a négy angol szótár (szo.tbesg, szo.tbesh, szo.ubs_dbh, szo.ubs_dntg) és a vers.ubs szükségességének újranézése a kísérleti felületen | #268 |
+| 3 | kártya a hamis párhuzam (2.16) és a „két szó egy versben” (5.6) kérdéshez a t.karoli_variancia, ill. a t.strong_parok adatából | #268 |
+| 4 | a szo.nyelvtani visszavétele a kell-kártyák közé | elvetve: a vers.nyelvtani helyettesíti (naplok/F268_OLVASO_TERV.md 2.9), a modellek ezt nem látták |
+| 5 | a bibliaválasztók (biblia.tahot, biblia.tagnt, biblia.lxx) elhagyása | elvetve: a választó navigáció, nem tartalom; a csempe nem helyettesíti |
+<!-- /JAVASLAT-MUTATO -->

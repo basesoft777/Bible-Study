@@ -104,3 +104,13 @@ Az információs architektúra gerince – a két külön termékrész (olvasó 
 
 ### 1. A 29 olvasói lekérdezés besorolása (TSV)
 
+
+## Javaslatok
+
+<!-- JAVASLAT-MUTATO -->
+| # | javaslat | állapot |
+| --- | --- | --- |
+| 1 | a 6 vitatott lekérdezés kipróbálása a kísérleti felület vitatott csoportjában | #268 |
+| 2 | a 18 vitatott mockup-elem kipróbálása a kísérleti felület vitatott csoportjában | #268 |
+| 3 | felületi elem a versszám-eltéréshez (3.7), a KJV-szópárosításhoz (1.9), a pontos idézéshez (1.7), a funkciószavak nyelvtanához (3.4) és az offline állapothoz (6.1–6.2) | #268 |
+<!-- /JAVASLAT-MUTATO -->
