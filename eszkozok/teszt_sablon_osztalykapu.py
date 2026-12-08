@@ -181,7 +181,8 @@ class IsmertLista(unittest.TestCase):
         """A gazda 4. pontja (#1081): az alapon nem álló, jóváhagyás nélküli sor HIBA; a jóváhagyott átmegy."""
         with open(K.ISMERT, encoding='utf-8') as f:
             sorok = f.read().rstrip('\n').split('\n')
-        torolt = next(s for s in sorok if s and not s.startswith('#') and not s.startswith('kulcs\t'))
+        torolt = next(s for s in sorok if s and not s.startswith('#') and not s.startswith('kulcs\t')
+                      and not K.JOVAHAGYAS_RX.search(s.split('\t')[2]))     # az első jóváhagyás nélküli sor
         self.ir('\n'.join(s for s in sorok if s != torolt) + '\n')          # az alap: egy sorral kevesebb
         with contextlib.redirect_stdout(io.StringIO()) as ki:
             self.assertEqual(K.main(['--kapu', '--alap-fajl', self.ut]), 1)
