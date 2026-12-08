@@ -169,10 +169,19 @@ def _szopar_jegyzet(t, ujszov):
     return '. '.join(m.rstrip('.') for m in mondatok) + '.'
 
 
+# F280.15: a döntésnyom-blokk (a „döntés:” / „a döntés nyoma:” címke és az utána álló backtickes `…` blokk) egészében
+# kiesik a látható jegyzetből, akármilyen elemekből áll; a lap így nem függ a döntés számozásától
+_DONTES_BLOKK_RX = re.compile(r'(?:\s·\s)?(?:a döntés nyoma|döntés):\s*`[^`]*`')
+
+
 def olvasoi_jegyzet(lathato, ujszov=False, szopar=False):
     """Egy lábjegyzet látható szövegéből az olvasói jegyzet: forrás és jelentés, műhelyszöveg nélkül. A `szopar` a
-    szópáros motívum lapja (F194): a 2. tábla jegyzete szavanként egy mondat, a cella ismétlése nélkül."""
-    t = _KOMMENT_RX.sub('', lathato).strip()
+    szópáros motívum lapja (F194): a 2. tábla jegyzete szavanként egy mondat, a cella ismétlése nélkül.
+
+    F280.15 (a gyökér): a döntésnyom-blokk (címke + backtickes blokk) a szegmentálás előtt egészében kiesik, így a
+    helyőrzős és a feloldott nyom (és bármely eleme: N-szám, #szám, fájlnév) ugyanazt a látható jegyzetet adja.
+    A `tablajegyzet.ismetlo_jegyzet` „; szerkesztői döntés” levágása (F280.5) ezért már csak védőháló."""
+    t = _DONTES_BLOKK_RX.sub('', _KOMMENT_RX.sub('', lathato)).strip()
     if 'a sornak nincs Strong-száma' in t:
         return 'Tematikus hely: a versben a lánc szava nem áll.'
     if szopar:

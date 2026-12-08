@@ -8,14 +8,14 @@ munka: folyamat
 modell: opus
 sav: CONTENT
 allapot: fut
-ag: claude/f280-enyhe-kor
-alap: 2f0dca03
+ag: claude/f280-gyoker
+alap: 0ae86509
 merce_vakfolt: a sablontábla-osztálykapu a valós adatból kitöltött lapot nem látja (tartalmi hiba, táblán kívüli értékkészlet), a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) sem; a gyors próba és a kapuk csak a három próbalapot mérik, más motívum lapján csak jeleznek; a mintaív a három lap értékeivel készül, a más motívumon előálló kitöltést a szintetikus próba (F275) fedi
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” (2026-12-08, chat az integrátoron át; az első 2026-12-07, D8, DT1083)
 ad: a generátoros S2–S4 hibák (a felmérés 62 nem prózai fajtája, 24 gyökér) közös ok szerint javulnak, okcsoportonként egy javítással és a kapujával; az új vagy átírt lapmondatok egy mintaíven, kód előtt jóváhagyva (D7); előtte a main `feladatok-frissites` futása zöld
-kovetkezo: "a PR (az 1. rész: mintaív és CI-javítás) merge-e az integrátortól; a mintaív (F241-K23 (1)) a szerkesztőre vár, utána a sablonsorok okcsoportonként"
+kovetkezo: "a gyökérjavítás PR-ja (az integrátor merge-e); utána a mintaív 11. szakaszának sorrendje (F241-K23 (1) jóváhagyva, (A) számozás)"
 olvas: [naplok/F241_IRANYITAS.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_KERDES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F267_hibafajtak.tsv, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
-ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/tablajegyzet.py, eszkozok/teszt_f280_ismetlo.py, dontesek/uj/f280-enyhe-kor.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
+ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/tablajegyzet.py, eszkozok/teszt_f280_ismetlo.py, eszkozok/teszt_f280_gyoker.py, dontesek/uj/f280-enyhe-kor.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
 fugg: []
 nem_fugg: [241, 270, 278]
 ---
@@ -62,3 +62,4 @@ Előtte, a kör első kódtételeként (D9 (1): ugyanaz a terület): a main `fel
 |---|---|---|
 | 2026-12-08 | indítás az integrátor briefje szerint (local_499ba731) | az integrátor |
 | 2026-12-08 | a kérdés száma F241-K23 (a K22 az elődé); a CI-javítás útja az (a): a csak döntésre utaló jegyzet ismétlő, a kiadott lap nem változik (DT1107) | az integrátor (local_9045ea14) |
+| 2026-12-08 | a mintaív jóváhagyva a (A) számozással és az 5.1 bevezető sorának pontosításával (F241-K23 (1), a szerkesztő: „jóváhagyom”); a gyökérjavítás az enyhe kör első tétele, külön PR-ban | az integrátor (local_faea29c9) |

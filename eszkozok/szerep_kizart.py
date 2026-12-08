@@ -429,13 +429,19 @@ def _hely_reszek(hely):
 def osszevon(sorok_c):
     """F152 B.3: a csoport egymást követő sorai, ha egymást követő versek (ugyanaz a könyv és fejezet), és a „miért
     lett jelölt”, a döntés és az indok, valamint a lábjegyzet szövege azonos: egy sor, tartományként („1Móz
-    25:21–26”). A lábjegyzet egyszer áll (azonos szövegű volt minden soron), az adat nem változik."""
+    25:21–26”). A lábjegyzet egyszer áll (azonos szövegű volt minden soron), az adat nem változik.
+
+    F280.15: a sor 5. eleme (ha van) az összevonás lábjegyzet-kulcsa: a lábjegyzet a döntésnyom helyén a nyers
+    `dontes_ref`-fel; így az összevonás nem függ a döntés számozásától (helyőrző és végleges szám egy-egyértelmű). A
+    kimenet 4 elemű sor (a lapra a nyom-alakú lábjegyzet kerül)."""
+    def kulcs(t):
+        return (t[1], t[2], t[4] if len(t) > 4 else t[3])
     ki = []
     for t in sorok_c:
         if ki:
             elozo, utolso = ki[-1]
             a, b = _hely_reszek(utolso), _hely_reszek(t[0])
-            if a and b and a[:2] == b[:2] and b[2] == a[2] + 1 and elozo[1:] == t[1:]:
+            if a and b and a[:2] == b[:2] and b[2] == a[2] + 1 and kulcs(elozo) == kulcs(t):
                 ki[-1] = (elozo, t[0])
                 continue
         ki.append((t, t[0]))
@@ -443,7 +449,7 @@ def osszevon(sorok_c):
     for t, utolso in ki:
         if utolso != t[0]:
             t = ('%s–%d' % (t[0], _hely_reszek(utolso)[2]),) + tuple(t[1:])
-        eredmeny.append(t)
+        eredmeny.append(t[:4])
     return eredmeny
 
 
@@ -480,18 +486,20 @@ def blokk_torzs(sorok, motivum_id, okok_ut=None, strong_cim=None, csoport_n=None
             dontes = '**elutasítva** — %s' % ok
         olv = olvasoi_indok(fo_ind)
         lj = 'forrás: `%s`%s' % (r.get('forras_kereses') or '—', (' · ' + farok) if farok else '')
+        lj_kulcs = lj + ' · a döntés nyoma: `%s`' % (r.get('dontes_ref') or '')   # F280.15: az összevonás kulcsa a nyers ref
         if nyom_lapra(r.get('dontes_ref')):   # F123.INDOKLAS: a döntés gépi nyoma
             lj += ' · a döntés nyoma: `%s`' % nyom_lapra(r.get('dontes_ref'))
         if olv != fo_ind:
             lj += ' · indoklás (nyers): %s' % _cella(fo_ind)
+            lj_kulcs += ' · indoklás (nyers): %s' % _cella(fo_ind)
         if olv is None:
-            csop[c].append((r['igehely'], _cella(miert), dontes, lj))
+            csop[c].append((r['igehely'], _cella(miert), dontes, lj, lj_kulcs))
         elif r.get('dontes') != 'nyitva' and cimke_ismetles(ok, olv):
             # F194: az indoklás maga mondja ki a címkét; a cellában egyszer áll
             csop[c].append((r['igehely'], _cella(miert), '**elutasítva** — %s' % (
-                indok_strong(_cella(olv), strong_cim) or '—'), lj))
+                indok_strong(_cella(olv), strong_cim) or '—'), lj, lj_kulcs))
         else:
-            csop[c].append((r['igehely'], _cella(miert), '%s: %s' % (dontes, indok_strong(_cella(olv), strong_cim) or '—'), lj))
+            csop[c].append((r['igehely'], _cella(miert), '%s: %s' % (dontes, indok_strong(_cella(olv), strong_cim) or '—'), lj, lj_kulcs))
     ki = []
     for c, sorok_c in csop.items():
         if not sorok_c:
