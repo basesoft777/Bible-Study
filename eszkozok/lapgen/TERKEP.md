@@ -136,7 +136,7 @@
 - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
 - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
-  ny: Jeloles, Jegyzet, VizsgaltSor, nyom_lapra(), indoklas_bontas(), vizsgalt_sorok(), kozos_zaro(), proveniencia_harmasok(), proveniencia_csere(), prov_olvasoi() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/kereszthiv, bemenet/konyvek, bemenet/nyelv, bemenet/olvasoi_indok, ertekek, szoveg
+  ny: Jeloles, Jegyzet, VizsgaltSor, nyom_lapra(), indoklas_bontas(), vizsgalt_sorok(), osszevonas_kulcs(), kozos_zaro(), proveniencia_harmasok(), proveniencia_csere(), prov_olvasoi() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/kereszthiv, bemenet/konyvek, bemenet/nyelv, bemenet/olvasoi_indok, ertekek, szoveg
 
 ## Réteg: számítás
 
