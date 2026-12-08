@@ -10,7 +10,7 @@ alap: origin/main
 merce_vakfolt: a terv olvasói utakat és elrendezést tervez; hogy megtalálja-e benne az olvasó, amit keres, azt csak egy friss alágens útpróbája méri a mockupon, valódi olvasó nem (próbaolvasó csak később, külső közléssel), és a becsült méretek (interlineáris réteg, fejezetkalauz) a terv végén is csak mérési pontok, nem mért értékek
 szerkeszto_szava: „a biblia navigációt teljes mértékben újra kell irni” / „a teljes olvasó kis része a motivum olvasó” / „ha ez nem kell felülbirálni mentsük el ter menetként” / „Igen, kerüljön be” / „Igen, mehet” / „a fable tanácsadó véleményét elfogadva inditsuk az olvasó második fázist és cseréljünk integrátort” / „úgy vegyük figyelembe hogy le lesz forditva” / „igen újra vezessük át” / „és igen. ami az erősség igy mélyen van” / „Igen, később” / „ebben benne van az adatvagyon terv lekérdezései? mert abban az előzetes felmérésben amiből kiindultunk benne volt” / „Igen, előtte” / „az nem volt világos az olvasóban, hogy nem csak a motivumot olvassuk, hanem ez egy sajár keszthivatkozás rendszer?” / „dolgozza át a tervet, a motivum igehelyei kereszthivatkozás alkotnak” / „tisztázzuk a licenszet a kjv kell” / „Igen, mind a négyet” (2026-12-06, chat az integrátoron át; a navigációé 2026-11-30; a terv átírására és a második fázisra a „Igen, mehet” és a fable-mondat, DT1088; az utak átdolgozására a „le lesz forditva”, az „újra vezessük át” és az „erősség” mondat, DT1093; az angol változat tervére az „Igen, később”, N285; a 29 lekérdezés vetítésére az „adatvagyon” és az „Igen, előtte”, 3b; a saját kereszthivatkozás szerinti átdolgozásra a „dolgozza át” és az előtte álló mondat, 2026-12-07, DT1094; a KJV-re a „tisztázzuk” mondat; a 4. lépés jóváhagyására az utolsó, 2026-12-07, DT1096)
 ad: egy tervdokumentum és egy döntési lista kód nélkül, amelyből a generátortól független részek (navigáció, fejezetlap, szókártya, keresés) külön indíthatók; a szerkesztőtől két döntés: az olvasói utak és az elrendezés
-kovetkezo: "Te: a mockup változata (A vagy B), a fejezetkalauz és a jelentéspont alapállása (5. lépés, naplok/F268_OLVASO_TERV.md 5.); a karcsú olvasó alulról: naplok/F268_ALULROL_SZAMOLAS_2026-12-07.md"
+kovetkezo: "A javított menet (6. szakasz, naplok/F268_JAVITAS_2026-12-08.md): a mockup pótlása a hat útra, tartalmi feltétellel és kapuval, amikor szál szabadul; utána te: az A vagy B elrendezés és a fejezetkalauz"
 olvas: [naplok/OLVASO_ARCHITEKTURA_VELEMENY_2026-11-30.md, naplok/OLVASO_OFFLINE_JOGOSULTSAG_TERV_2026-11-30.md, naplok/OLVASO_FELULET_STATIKUSAN_2026-12-01.md, naplok/OLVASO_STATIKUS_UJRAVIZSGALAT_2026-12-01.md, naplok/OLVASO_DESIGN_MUNKAFOLYAMAT_2026-11-30.md, naplok/OLVASO_BEKOTESI_leltar.md, DONTESEK.md, IRANY.md]
 ir: [naplok/F268_OLVASO_TERV.md, naplok/F268_dontesi_lista.md, naplok/F268_jelentes.md]
 fugg: []
@@ -56,6 +56,16 @@ Az olvasó újraépítésének terve, mielőtt bármi épülne. A tervezés nem 
 
 **Viszony a 2026-11-30-i design-munkafolyamathoz:** az a mockup nélküli, kódban tervezést írta elő, és nem született róla döntés. Ezt a menet váltja fel, a skilljeit (bírálat, akadálymentesség, feliratok, átadás) az 5. és a 9. lépésbe véve; a jegyzet „Döntésre” pontjai közül a navigációé a 8. lépésbe kerül.
 
+## 6. Javítás (2026-12-08)
+
+A 2. fázis tartalmi elfogadási feltétel nélkül futott (mérve és a két F268-session válaszával: `naplok/F268_JAVITAS_2026-12-08.md` 2.). A szerkesztő 2026-12-08-i döntései (DT-F268p–DT-F268v, `dontesek/uj/f268-olvasoterv-javitas.md`; szó szerint a napló 3. szakaszában) a menetet így módosítják:
+
+- **5. lépés, újra:** a mockup mind a hat olvasói útra, egy felületen; a Design vásznon utanként képsor (asztal, telefon), mellette gépi ütközéstábla (képernyőhely × út); a vers nézetben a DT-F268p jelentéspont-szabálya; a kirakat két fejezete (Jónás 1 a BDB-vel, Máté 12 a Thayerrel), angolul is (DT-F268q), és ott minden elérhető (DT-F268s). Az adatpótlás listája: a napló 5. szakasza.
+- **Új elfogadási feltétel (DT-F268u):** a 7. lépés blokk-jegyzéke (az 5. lépés előtt elkészítve a mockup adatához) a napló 4. szakasza szerint; sorrend: gépi kapu → mintaolvasás → böngészős nézés → bírálat és akadálymentesség → a szerkesztő. Mockup ellenőrizetlenül nem megy a szerkesztő elé.
+- **6. lépés (útpróba):** a hat út mindegyikén, a leletei az ütközéstáblába.
+- **9. lépés, kiegészítve (DT-F268r):** a kirakat a statikus olvasó mérése; a döntési szabály a mérés előtt a szerkesztő elé.
+- Nyitva: az A vagy B elrendezés és a fejezetkalauz, a pótolt mockupon.
+
 ## 5. Elfogadási feltételek
 
 - A döntéstábla minden sorának van forrása; az ellentmondó vagy elavult sor jelölve.
@@ -63,3 +73,4 @@ Az olvasó újraépítésének terve, mielőtt bármi épülne. A tervezés nem 
 - A 122 kártya mindegyike vagy egy út kérdésére válaszol (réteggel, alapállással, koppintásszámmal), vagy a „nem kell” listán áll, egy sor indokkal; a 47 mockup-elem mindegyikének van eredetjelölése és sorsa (marad / kérdés / nem kell).
 - A blokk-jegyzék minden sora kitölti a négy dimenziót és a forrást; a tervezőtábla kitöltött döntései változatlanul átkerülnek.
 - Minden méret, amelyre építési döntés épül, mérési pontként jelölve, nem becsült értékként.
+- (2026-12-08, DT-F268u) Minden blokk, a szükségesnek besorolt lekérdezés és mockup-elem sora kitölti a „mit mutat”, „mi nem állhat benne” és „mi áll, ha nincs adat” oszlopot; a mockup a gépi kapun, a mintaolvasáson és a böngészős nézésen átment, mielőtt a szerkesztő elé kerül.
