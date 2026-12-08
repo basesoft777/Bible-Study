@@ -583,3 +583,5 @@ jobs:
       # F0.33 (DT952): a tobb lepeses PR / allo draft jelzes (lepes_jelzes.yml) tesztje
       - name: lepes_jelzes.py tesztek
         run: python eszkozok/teszt_lepes_jelzes.py
+      - name: F280 ismetlo teszt
+        run: python eszkozok/teszt_f280_ismetlo.py
