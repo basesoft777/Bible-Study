@@ -244,6 +244,142 @@ def dontesfajl_teszt():
               'F272: a kulcsonkénti bontás (érvényes, utód, dátum)')
 
 
+def kapuritkitas_teszt():
+    """F276: a sablontábla puszta szövegváltozása nem kér lapgen-tesztsort; a részleges mód nem futtatja újra a tesztsort dokumentum-commit után;
+    az osztálykapu lépés és a workflow-egyezés."""
+    import tempfile
+    fej = '# megjegyzés\nkulcs\tmondat\tparameterek\tszakasz\teredet\tdontes\n'
+    sor = lambda k, m, p='n:szam', sz='2': '%s\t%s\t%s\t%s\tuj\t-\n' % (k, m, p, sz)
+    alap = fej + sor('a.egy', 'Egy hely: {n}.') + sor('a.tobb', 'Több hely: {n}.')
+    cs = P.sablon_csak_szoveg
+    ellenoriz(cs(alap, alap.replace('Több hely', 'Több igehely')), 'F276: csak a mondat szövege változott: szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('a.tobb', 'a.sok')), 'F276: a kulcs (változatjelölő) változott: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('n:szam', 'n:szam, m:szam', 1)), 'F276: a paraméterlista változott: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('\t2\t', '\t3\t', 1)), 'F276: a szakasz változott: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap + sor('b', 'Új.')), 'F276: új sor: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('# megjegyzés', '# más')), 'F276: a megjegyzéssor változott: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('mondat\t', 'szoveg\t', 1)), 'F276: a fejléc változott: nem szövegváltozás')
+    ellenoriz(not cs(alap, alap.replace('Több hely: {n}', 'Több hely: {m}')), 'F276: új, nem deklarált helyőrző: nem szövegváltozás')
+    ellenoriz(cs(alap, alap.replace('Egy hely: {n}', 'Egy hely')), 'F276: elhagyott helyőrző: szövegváltozás')
+    ellenoriz(not cs('', ''), 'F276: üres tábla: nincs fejléc: nem szövegváltozás (a tesztsor fut)')
+
+    regi_root = P.ROOT
+    with tempfile.TemporaryDirectory(prefix='kapuritk_') as d:
+        def g(*a):
+            r = subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                               cwd=d, capture_output=True, encoding='utf-8')
+            if r.returncode != 0:
+                raise RuntimeError('git %s: %s' % (' '.join(a), r.stderr.strip()))
+            return r.stdout.strip()
+
+        def commit(fajlok):
+            for ut, tart in fajlok.items():
+                os.makedirs(os.path.join(d, os.path.dirname(ut)), exist_ok=True)
+                with open(os.path.join(d, ut), 'w', encoding='utf-8') as f:
+                    f.write(tart)
+                g('add', ut)
+            g('commit', '-q', '-m', 'c')
+            return g('rev-parse', 'HEAD')
+
+        T = P.LAP_SABLON_TABLA
+        g('init', '-q', '-b', 'main')
+        c0 = commit({T: alap, 'adat/lapgen_bemenetek.tsv': 'kod\tutvonal\nB1\tadat/elofordulasok.tsv\n'})
+        c_szoveg = commit({T: alap.replace('Több hely', 'Több igehely')})
+        c_param = commit({T: alap.replace('n:szam', 'n:szam, m:szam', 1)})
+        P.ROOT = d
+        try:
+            kell = lambda fajlok, a, f: P.lapgen_teszt_kell(fajlok, d, a, f)
+            ellenoriz(not kell([T], c0, c_szoveg), 'F276: a sablontábla szövegváltozása nem kér lapgen-tesztsort')
+            ellenoriz(kell([T], c_szoveg, c_param), 'F276: a sablontábla paraméterlista-változása kéri a tesztsort')
+            ellenoriz(kell([T], None, 'HEAD'), 'F276: alap nélkül a tábla kódnak számít: a tesztsor fut')
+            ellenoriz(kell([T, 'eszkozok/lapgen/szamitas/x.py'], c0, c_szoveg), 'F276: szöveg + .py: a tesztsor fut')
+            ellenoriz(kell([T, 'adat/lapgen_bemenetek.tsv'], c0, c_szoveg), 'F276: szöveg + más lapgen-tábla: a tesztsor fut')
+            ellenoriz(kell(['adat/lapgen_ismert_bukasok.tsv'], c0, c_szoveg), 'F276: a kapu ismert-listája továbbra is kéri')
+            ellenoriz(P.lap_erintes([T], d)[0], 'F276: a szövegváltozás a lapot érinti (a generálás nem marad ki, csak a tesztsor)')
+            ellenoriz(kell([T], c0, 'nincs-ilyen-ref'), 'F276: olvashatatlan fej: a tesztsor fut (biztonságos irány)')
+
+            # a részleges mód: az utolsó zöld tesztsor óta változott fájlok döntenek
+            class _A:
+                def __init__(self, **k):
+                    self.reszleges = k.get('reszleges', True)
+                    self.lepes = k.get('lepes')
+                    self.gyors = k.get('gyors', False)
+                    self.helyi_lapgen = False
+            py = 'eszkozok/lapgen/szamitas/x.py'
+            c_py = commit({py: 'x = 1\n'})
+            c_dok = commit({'naplok/F276_jelentes.md': 'jelentés\n'})
+            c_dok2 = commit({'naplok/F276_masik.md': 'más\n'})
+            teljes = [py, 'naplok/F276_jelentes.md', 'naplok/F276_masik.md']
+            f = lambda zold, a=None, fej_=None, **k: P.f251_kell(teljes, a or _A(**k), c0, fej_ or c_dok2, d, zold)
+            ellenoriz(not f({P.F251_KULCS: c_py}), 'F276: zöld tesztsor a .py után, azóta csak dokumentum: a tesztsor nem fut újra')
+            ellenoriz(f({}), 'F276: nincs zöld jegyzés: a tesztsor fut')
+            ellenoriz(f({P.F251_KULCS: c0}), 'F276: a zöld jegyzés óta .py változott: a tesztsor fut')
+            ellenoriz(f({P.F251_KULCS: 'f' * 40}), 'F276: a jegyzett fej nincs meg: a tesztsor fut')
+            ellenoriz(f({P.F251_KULCS: c_py}, reszleges=False), 'F276: teljes kapu (nem részleges): a tesztsor fut a jegyzés ellenére is')
+            ellenoriz(f({P.F251_KULCS: c_py}, lepes='F251'), 'F276: --lepes: a teljes diff dönt')
+            ellenoriz(not f({P.F251_KULCS: c_dok2}), 'F276: a jegyzés a fej: nincs mit futtatni')
+            ellenoriz(not P.f251_kell(['naplok/x.md'], _A(), c0, c_dok2, d, {}), 'F276: dokumentum-diff, jegyzés nélkül sem kell')
+            # a helyi gép megállása ugyanazt a döntést követi (a jegyzés a .git alatt)
+            P.zold_ment(P.zold_utvonal(), {P.F251_KULCS: c_py})
+            ellenoriz(P.zold_beolvas(P.zold_utvonal()) == {P.F251_KULCS: c_py}, 'F276: a zöld jegyzés őrzi az F251 kulcsot')
+            ellenoriz(not P.lapgen_helyben_megall(teljes, _A(), 'nt', alap=c0, fej=c_dok2),
+                      'F276: részleges mód, a zöld tesztsor óta csak dokumentum: a helyi gép sem áll meg')
+            ellenoriz(P.lapgen_helyben_megall(teljes, _A(reszleges=False), 'nt', alap=c0, fej=c_dok2),
+                      'F276: teljes kapu: a helyi gép megáll (a tesztsor fut)')
+        finally:
+            P.ROOT = regi_root
+
+    # az osztálykapu a lépéslistán: a sablontábla és a kapu fájljai érintik, a dokumentum nem
+    ellenoriz(P.L_OSZTALY in P.LEPES_AZON, 'F276: az osztálykapu kihagyható lépés (részleges mód)')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('adat/lapgen_sablonok.tsv'), 'F276: a sablontábla érinti az osztálykaput')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/sablon_osztalykapu.py'), 'F276: a kapu kódja érinti az osztálykaput')
+    ellenoriz(P.L_OSZTALY not in P.fajl_lepesei('naplok/F276_jelentes.md'), 'F276: a jelentés nem érinti az osztálykaput')
+    ellenoriz(P.L_OSZTALY in P.gyors_lepesek(['adat/lapgen_sablonok.tsv']), 'F276: a gyors próba futtatja az osztálykaput a tábla változásán')
+    ellenoriz(P.L_OSZTALY not in P.gyors_lepesek(['naplok/F276_jelentes.md']), 'F276: a gyors próba nem futtatja dokumentumon')
+    zold = {l: 'a' * 40 for l in P.LEPES_AZON}
+    fut_, _ = P.lepesek_futtatasa(zold, 'b' * 40, lambda a, b: [('M', 'naplok/F276_jelentes.md'), ('M', 'F276_X_BRIEF.md')])
+    ellenoriz(fut_ == {P.L_E18}, 'F276: jelentés + brief-fejléc után csak az E18 fut (%s)' % sorted(fut_))
+    fut_, _ = P.lepesek_futtatasa(zold, 'b' * 40, lambda a, b: [('M', 'adat/lapgen_sablonok.tsv')])
+    ellenoriz(P.L_OSZTALY in fut_, 'F276: a sablontábla változása után az osztálykapu fut')
+
+    # F276 (3): a csak dokumentumot érintő PR gyors próbát kap (a teljes kaput a CI adja); adatot, kódot, sablont, törlést érintő diff teljes kaput
+    nem_lap = lambda f: (False, [])
+    nem_e28 = lambda f: False
+    dok = lambda v: P.csak_dokumentum_pr(v, lambda x: P.dokumentum_diff(x, lap_fn=nem_lap, e28_fn=nem_e28))
+    ellenoriz(dok([('M', 'naplok/F276_jelentes.md'), ('A', 'dontesek/uj/f276.md'), ('A', 'nyitott/uj/f276.md'), ('M', 'IRANY.md'),
+                   ('M', 'F276_KAPURITKITAS_BRIEF.md')]), 'F276 (3) jó példa: csak naplok, gyökér-*.md, dontesek/uj, nyitott/uj: gyors út')
+    ellenoriz(not dok([('M', 'naplok/F276_jelentes.md'), ('M', 'adat/lapgen_sablonok.tsv')]), 'F276 (3) rossz példa: adatot is érintő diff: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'eszkozok/push_elott.py')]), 'F276 (3) rossz példa: kód is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'lexikon/HAMART-001_TUDOMANYOS.md')]), 'F276 (3) rossz példa: lexikon/ is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.md'), ('M', 'sablonok/a.md')]), 'F276 (3) rossz példa: sablon is: teljes kapu')
+    ellenoriz(not dok([('M', 'naplok/x.tsv')]) and not dok([('M', 'naplok/x.py')]), 'F276 (3) rossz példa: naplok/ nem .md fájlja: teljes kapu')
+    ellenoriz(not dok([('D', 'naplok/x.md')]) and not dok([('R', 'naplok/x.md')]), 'F276 (3) rossz példa: törlés, átnevezés: teljes kapu')
+    ellenoriz(not dok([]) and not P.csak_dokumentum_pr(None), 'F276 (3) rossz példa: üres, olvashatatlan diff: teljes kapu')
+    ellenoriz(not dok([('M', 'dontesek/DONTESEK_x.md')]) and not dok([('M', 'eszkozok/README.md')]),
+              'F276 (3) rossz példa: más könyvtár .md-je: teljes kapu')
+    ellenoriz(not P.csak_dokumentum_pr([('M', 'naplok/x.md')], lambda v: (True and False, '')),
+              'F276 (3) a lapot vagy E28-at érintő doc-diff (dokumentum_diff hamis): teljes kapu')
+
+    # a workflow-egyezés a sablon-osztalykapu workflow-t is figyeli
+    with open(P.OSZTALYKAPU_WORKFLOW, encoding='utf-8') as f:
+        ow = f.read()
+    wf = valos_workflow()
+    ellenoriz(P.ci_egyezes(wf, ow) == [], 'F276: a valódi sablon-osztalykapu workflow egyezik a lépéslistával')
+    ellenoriz(P.ci_egyezes(wf) == [], 'F276: a második workflow nélkül (szöveg megadva) nincs mit egyeztetni')
+    ellenoriz(any('teszt_sablon_osztalykapu' in h for h in P.ci_egyezes(wf, ow.replace('teszt_sablon_osztalykapu.py', 'teszt_masik.py'))),
+              'F276: a workflow másik tesztet hív: HIBA')
+    ellenoriz(any('--alap' in h for h in P.ci_egyezes(wf, ow.replace('--alap', '--x-alap'))), 'F276: kiesett --alap: HIBA')
+    ellenoriz(any('elnémítva' in h for h in P.ci_egyezes(wf, ow.replace('--kapu\n', '--kapu || true\n', 1))), 'F276: || true: HIBA')
+    ellenoriz(any('feltétel nélküli' in h for h in P.ci_egyezes(wf, ow.replace('python eszkozok/sablon_osztalykapu.py --kapu\n', 'echo kiesett\n', 1))),
+              'F276: a sima --kapu lépés kiesik (a --alap-os marad): HIBA')
+    ellenoriz(P.L_E18 in P.gyors_lepesek(['naplok/F276_jelentes.md']) and P.L_E18 not in P.gyors_lepesek(['naplok/F276_atado.md']),
+              'F276: a gyors próba a jelentésen futtatja az E18-at (Code-review szakasz), a többi naplón nem')
+    ellenoriz(any('continue-on-error' in h for h in P.ci_egyezes(wf, ow.replace('- name: A kapu tesztjei', '- name: A kapu tesztjei\n        continue-on-error: true'))),
+              'F276: continue-on-error: HIBA')
+    ellenoriz(any('push_elott.py osztálykapu-lépésein nincs' in h for h in P.ci_egyezes(wf, ow + '      - run: python eszkozok/uj_kapu.py\n')),
+              'F276: új szkript a workflow-ban, a lépéslistán kívül: HIBA')
+
+
 def main():
     wf = valos_workflow()
 
@@ -498,6 +634,7 @@ def main():
 
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
     gyors_alap_teszt()
+    kapuritkitas_teszt()
 
     print()
     if HIBAK:

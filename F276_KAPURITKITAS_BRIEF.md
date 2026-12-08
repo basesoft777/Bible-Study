@@ -7,12 +7,15 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
+pr: 1097
+lezarva_osszegzes: a doku-PR helyi kapuja 625 mp-ről 19 mp-re; a sablontábla szövegváltozása nem kér lapgen-tesztsort (osztálykapu fut helyette, a tesztsor a következő kódos PR-on bukhat); a részleges mód a tesztsort dokumentum-commit után nem futtatja újra; code-review (7 lelet) és egy független ellenőrzés (5 tétel) javítva, újraellenőrzés nem futott; a merge előtti gépi jelzés nincs megvalósítva (ára a jelentésben)
+ag: claude/f276-kapuritkitas
 alap: 9df15f24
 merce_vakfolt: a sablonszöveg-változás a lapgen-tesztsor nélkül megy át; ha egy sablonsor szövege olyan kódutat tör el, amelyet csak a tesztsor lát (nem az osztálykapu, nem a visszaesés-kapu), az a PR végső teljes kapujáig rejtve marad
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” (2026-12-07, chat az integrátoron át; a kérdés: „Elfogadod most a generátoros enyhe kör ajánlását?”)
 ad: az enyhe kör sablonszöveg-PR-jai körönként nem várnak a 18 perces tesztsorra, és a 60 perces teljes kapu PR-onként egyszer fut
-kovetkezo: a mai futások mérése, a LAP_KOD kettébontása, a menetszabály a MUNKAMENET-ben, tesztek, PR, független ellenőr
+kovetkezo: "PR-átnézés és merge az integrátortól"
 olvas: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, eszkozok/sablon_osztalykapu.py, MUNKAMENET.md, naplok/F241_IRANYITAS.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md]
 ir: [eszkozok/push_elott.py, eszkozok/teszt_push_elott.py, MUNKAMENET.md, naplok/F276_jelentes.md, dontesek/uj/f276-kapuritkitas.md]
 fugg: [275]

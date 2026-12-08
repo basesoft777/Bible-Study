@@ -30,7 +30,7 @@ változott fájl egyik mintára sem illeszkedik, vagy a fájl törlődött/átne
 olvasható, a teljes kapu fut. A jegyzés a `git rev-parse --git-dir` alatti `push_elott_zold.json`; csak tiszta fán, teljes
 (nem `--lepes`) futás után frissül, a bukott lépésé törlődik.
 
-Gyors próba (`--gyors`; munka közben, a push előtti kapu helyett soha): csak a változáshoz kötött ellenőrzések. A változás az utolsó zöld
+Gyors próba (`--gyors`; munka közben, a push előtti kapu helyett soha; egyetlen kivétel: a csak dokumentumot érintő PR, F276 alább): csak a változáshoz kötött ellenőrzések. A változás az utolsó zöld
 gyors próba óta (a `.git` alatti `push_elott_gyors.json`; nincs, nem őse a fejnek, vagy az ág alapja (merge-base) nem őse a pontnak, mert a pont után a main-t beolvasztották: az ág teljes
 diffje, `gyors_alap`). Fut: az E2–E39 a változott
 fájlokra (a diff alapja a gyors pont), a hash-őr, és a `GYORS_LEKEPEZES` szerint érintett lépés (E1, E38–E39, kinyerő-ellenőrzés, E18); a
@@ -51,6 +51,11 @@ Lapgen-tesztsor (F251, D48 2. kapu): ha az ág a lapot érinti (`lap_erintes`: a
 importált `eszkozok/` modul, tranzitívan, `lapgen_fuggosegek`) vagy a kapu fájljai változtak (`lapgen_teszt_kell`), a teljes és a részleges
 kapu a gép sorában lefuttatja a lapgen-tesztsort (`lapgen_teszt_kapu.py --futtat`, 501 teszt, mérve kb. 18 perc); új bukás (az
 `adat/lapgen_ismert_bukasok.tsv`-n nem álló vagy más okból bukó teszt) HIBA. Csak helyi, a gyors próbában nem fut.
+F276 (kapuritkítás, F241 D8 4.): (0) a csak dokumentumot érintő PR-on (`csak_dokumentum_pr`) a teljes kapu helyett a gyors próba fut, a teljes kaput a CI adja
+(`--teljes` kényszeríti). (1) a sablontábla (`adat/lapgen_sablonok.tsv`) puszta szövegváltozása (csak a `mondat` oszlop: `sablon_csak_szoveg`) nem
+kér lapgen-tesztsort; helyette a `sablon-osztalykapu` lépés fut (osztálykapu, ismert-lista csak-fogyhat, a kapu tesztje; a CI-ben külön workflow,
+amelyet a `--ci-egyezes` is egyeztet). A lapot a változás továbbra is érinti (generálás, E28). (2) A részleges módban (nem `--lepes`) a tesztsor a
+zöld jegyzés (`F251` kulcs) óta változott fájlokra szűkül (`f251_kell`): dokumentum-commit után nem fut újra.
 Csak dokumentumot érintő diff (F252, DT1020; `dokumentum_diff`): ha a diff minden fájlja hozzáadás/módosítás, és a `RESZLEGES_LEKEPEZES`
 üres vagy csak E18-as sorára esik, a lap bemenetét nem érinti (`lap_erintes`), és az E28-at sem indítaná (`szabalyok._e28_indul`), a teljes
 kapu sor nélkül fut, az F217 lapgenerálása kimarad (a változás nem érinti), az E2–E39 sor nélkül fut. Ha a kapu a fetch után már nem
@@ -90,6 +95,10 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'ellenorzes.yml')
+# F276: a sablontábla osztálykapujának külön workflow-ja (F275); a `--ci-egyezes` ezt is egyezteti a lépéslistával
+OSZTALYKAPU_WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'sablon_osztalykapu.yml')
+OSZTALYKAPU_HIVASOK = ['eszkozok/sablon_osztalykapu.py --kapu', 'eszkozok/teszt_sablon_osztalykapu.py']
+OSZTALYKAPU_ARGUMENTUMOK = {'eszkozok/sablon_osztalykapu.py': ['--alap']}   # a futási adattól függő (FETCH_HEAD) hívás kötelező argumentuma
 PY = sys.executable
 
 # A CI-ben a futtat.py jelentésében a szabályonkénti minta (alap: 3) a HIBA-sorok megjelenítéséhez kevés lehet.
@@ -176,7 +185,8 @@ L_TESZT_SZABALY = 'teszt-szabaly'  # test_szabalyok.py, test_tanulmany.py
 L_TESZT_KAPU = 'teszt-kapuk'      # teszt_ellenoriz_3x, gyokerok_kapuk, hatastortenet, proza_allitas, push_elott, brief_lezaras
 L_TESZT_KINYER = 'teszt-kinyer'   # tanu_kinyer.py / szakirodalom_kinyer.py ellenoriz
 L_E18 = 'E18'                     # feladatok.py ellenoriz + tesztjei
-LEPES_AZON = (L_E1, L_GYOKEROK, L_TESZT_SZABALY, L_TESZT_KAPU, L_TESZT_KINYER, L_E18)
+L_OSZTALY = 'sablon-osztalykapu'  # F276: a sablontábla osztálykapuja és tesztje (a CI-ben külön workflow: OSZTALYKAPU_WORKFLOW)
+LEPES_AZON = (L_E1, L_GYOKEROK, L_TESZT_SZABALY, L_TESZT_KAPU, L_TESZT_KINYER, L_E18, L_OSZTALY)
 
 _MIND = frozenset(LEPES_AZON)
 _ADAT_KONYVTAR = (r'(?:adat|konkordancia|lexikon|motivumok|motivumlog|tematikus_lezart|genezis|ujszovetseg|melyelemzesek|'
@@ -203,9 +213,11 @@ RESZLEGES_LEKEPEZES = [
     ('naplók, PR-onkénti tételek, parancsok', r'^(?:naplok|dontesek|nyitott|beerkezo|archivum|\.claude/commands|\.claude/agents)/.*\.md$',
      frozenset()),
     ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset()),
+    # F276: a sablontábla és az ismert-lista: az adatkapuk mellett az osztálykapu is (az `eszkozok/` minden lépést érint, az osztálykapu is)
+    ('sablontábla és ismert-lista', r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$', frozenset({L_OSZTALY})),
 ]
 ZOLD_FAJL = 'push_elott_zold.json'
-ZOLD_VERZIO = 2   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
+ZOLD_VERZIO = 3   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
 
 
 def fajl_lepesei(fajl, lekepezes=None):
@@ -291,7 +303,9 @@ GYORS_LEKEPEZES = [
     (L_GYOKEROK, r'^' + _ADAT_KONYVTAR + r'/|^sablonok/|^eszkozok/ellenorzes/(?:kovetelmeny_kapu|allitas_adat)\.py$'),
     (L_TESZT_KINYER, r'^adat/|^eszkozok/visszhang/|^eszkozok/szakirodalom_kinyer\.py$'),
     (L_E18, r'^(?:F\d+_[\w]+_BRIEF|FELADATOK|CLAUDE|CSAPDAK|MUNKAMENET|BRIEF_SABLON)\.md$|^(?:FELADATTERKEP\.html|feladatterkep\.json)$'
-            r'|^eszkozok/(?:teszt_)?feladatok\.py$'),
+            r'|^eszkozok/(?:teszt_)?feladatok\.py$|^naplok/F\d+_jelentes\.md$'),   # F276: a jelentés alakját az E18 olvassa (Code-review szakasz)
+    (L_OSZTALY, r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$|^eszkozok/(?:teszt_)?sablon_osztalykapu\.py$'
+                r'|^eszkozok/lapgen/(?:szoveg|hibafajta)\.py$|^\.github/workflows/sablon_osztalykapu\.yml$'),
 ]
 GYORS_FAJL = 'push_elott_gyors.json'
 # a lapgenerátor saját kódja és táblái (a tesztsor-kapu ismert bukásainak listája nem: az a lapot nem változtatja, `lapgen_teszt_kell`);
@@ -299,6 +313,12 @@ GYORS_FAJL = 'push_elott_gyors.json'
 LAP_KOD = r'^eszkozok/(?:lapgen/|general\.py$|generalt_nezetek\.py$)|^adat/(?:lapgen_(?!ismert_bukasok\.tsv$)|generalt_nezetek\.tsv$)'
 # a lapgen-tesztsor kapujának saját fájljai (F251): változásuk a tesztsort futtatja, a lapot nem generálja
 LAPGEN_KAPU_FAJLOK = ('eszkozok/lapgen_teszt_kapu.py', 'adat/lapgen_ismert_bukasok.tsv')
+# F276: a sablontábla (a lap gépi mondatai). A `LAP_KOD` az `adat/lapgen_` mintával ezt is kódnak veszi; a tábla puszta szövegváltozása
+# (csak a `mondat` oszlop) nem kér lapgen-tesztsort: helyette a sablontábla tesztjei és az osztálykapu (`sablon_osztalykapu.py`) fut.
+LAP_SABLON_TABLA = 'adat/lapgen_sablonok.tsv'
+SABLON_SZOVEG_OSZLOP = 'mondat'
+# a zöld jegyzés kulcsa a lapgen-tesztsorhoz (nem kihagyható lépés-azonosító: csak a részleges mód használja, F276)
+F251_KULCS = 'F251'
 _IMPORT_SOR = re.compile(r'^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w., ]+))', re.MULTILINE)
 
 
@@ -501,9 +521,73 @@ class _B51Valtozas:
         return self._utod_celok is None or bool(valtozott & self._utod_celok)
 
 
+_SABLON_HELYORZO_RX = re.compile(r'\{([A-Za-z_]\w*)')
+
+
+def sablon_csak_szoveg(alap_szoveg, fej_szoveg):
+    """F276: igaz, ha a sablontábla két változata csak a `mondat` oszlop szövegében tér el. Változatlan marad: a fejléc és a megjegyzéssorok,
+    a sorok száma és sorrendje, minden más oszlop (a kulcs és ezzel a változatjelölő, a paraméterlista, a szakasz, az eredet, a döntés).
+    Az új szöveg nem használhat olyan helyőrzőt, amely nincs a sor paraméterei közt és a régi szövegben sem állt (az paraméterlista-
+    változás: a sablonmotor a lapgenerálásnál hibázna). Bármi más eltérés, vagy olvashatatlan fejléc: hamis (a tesztsor fut)."""
+    a_sorok, f_sorok = alap_szoveg.splitlines(), fej_szoveg.splitlines()
+    if len(a_sorok) != len(f_sorok):
+        return False
+    oszlopok = None
+    for a, f in zip(a_sorok, f_sorok):
+        if oszlopok is None and a and not a.startswith('#'):
+            oszlopok = a.split('\t')   # a fejléc: az első nem megjegyzés sor
+            if a != f or SABLON_SZOVEG_OSZLOP not in oszlopok:
+                return False
+            continue
+        if a == f:
+            continue
+        if oszlopok is None or a.startswith('#') or f.startswith('#'):
+            return False
+        ak, fk = a.split('\t'), f.split('\t')
+        if len(ak) != len(oszlopok) or len(fk) != len(oszlopok):
+            return False
+        i = oszlopok.index(SABLON_SZOVEG_OSZLOP)
+        if any(x != y for j, (x, y) in enumerate(zip(ak, fk)) if j != i):
+            return False
+        pnevek = {p.split(':')[0].strip() for p in ak[oszlopok.index('parameterek')].split(',')} if 'parameterek' in oszlopok else set()
+        if set(_SABLON_HELYORZO_RX.findall(fk[i])) - pnevek - set(_SABLON_HELYORZO_RX.findall(ak[i])):
+            return False
+    return oszlopok is not None
+
+
+def sablon_szoveg_valtozas(gyoker, alap, fej):
+    """F276: a sablontábla az `alap` és a `fej` közt csak a szövegoszlopában változott-e (olvashatatlan változat: hamis)."""
+    a_all, a_sz = _git_szoveg(gyoker, alap, LAP_SABLON_TABLA)
+    f_all, f_sz = _git_szoveg(gyoker, fej, LAP_SABLON_TABLA)
+    return a_all == 'van' and f_all == 'van' and sablon_csak_szoveg(a_sz, f_sz)
+
+
 def lapgen_teszt_kell(fajlok, gyoker=ROOT, alap=None, fej='HEAD'):
-    """F251: fut-e a lapgen-tesztsor (a push előtti kapu 7. lépése): a lapot érintő diff, vagy a kapu saját fájljai."""
-    return lap_erintes(fajlok, gyoker, alap, fej)[0] or any(f.replace('\\', '/') in LAPGEN_KAPU_FAJLOK for f in fajlok)
+    """F251: fut-e a lapgen-tesztsor (a push előtti kapu 7. lépése): a lapot érintő diff, vagy a kapu saját fájljai.
+    F276: a sablontábla puszta szövegváltozása nem kér tesztsort (ismert `alap` kell az összevetéshez; nélküle a tábla kódnak számít)."""
+    fajlok = [f.replace('\\', '/') for f in fajlok]
+    if LAP_SABLON_TABLA in fajlok and alap and sablon_szoveg_valtozas(gyoker, alap, fej):
+        fajlok = [f for f in fajlok if f != LAP_SABLON_TABLA]
+    return lap_erintes(fajlok, gyoker, alap, fej)[0] or any(f in LAPGEN_KAPU_FAJLOK for f in fajlok)
+
+
+def f251_kell(fajlok, args, alap, fej, gyoker=ROOT, zold=None):
+    """F276: kell-e a lapgen-tesztsor ennél a futásnál. A részleges módban (nem `--lepes`) az utolsó zöld tesztsor óta (zöld jegyzés `F251`,
+    a mostani fej őse) változott fájlokra szűkül: egy csak dokumentumot érintő commit nem indítja újra a 18–35 perces sort. Jegyzés nélkül,
+    nem őse a fejnek, vagy nem olvasható diffnél a teljes alap..fej diff dönt (a korábbi viselkedés)."""
+    kell = lapgen_teszt_kell(fajlok, gyoker, alap, fej)
+    if not kell or not getattr(args, 'reszleges', False) or getattr(args, 'lepes', None):
+        return kell
+    if zold is None:
+        ut = zold_utvonal()
+        zold = zold_beolvas(ut) if ut else {}
+    sha = zold.get(F251_KULCS)
+    if not sha or sha == fej or git('merge-base', '--is-ancestor', sha, fej)[0] != 0:
+        return kell and sha != fej
+    rc, valt, _ = git('diff', '--name-only', sha, fej)
+    if rc != 0:
+        return kell
+    return lapgen_teszt_kell([x for x in valt.splitlines() if x], gyoker, sha, fej)
 
 
 def _e28_indulna(fajlok):
@@ -540,6 +624,18 @@ def dokumentum_diff(valtozasok, lekepezes=None, lap_fn=None, e28_fn=None, alap=N
     if e28_fn(fajlok):
         return False, 'az E28-at indítaná'
     return True, '%d dokumentumfájl' % len(fajlok)
+
+
+# F276 (3): a csak dokumentumot érintő PR: a teljes diff naplok/*.md, gyökérszintű *.md, dontesek/uj/*.md, nyitott/uj/*.md (hozzáadás vagy módosítás)
+DOK_PR_MINTA = re.compile(r'^(?:(?:naplok|dontesek/uj|nyitott/uj)/.+|[^/]+)\.md$')
+
+
+def csak_dokumentum_pr(valtozasok, dok_fn=None):
+    """F276 (3): igaz, ha a PR teljes diffje csak ilyen dokumentum (`DOK_PR_MINTA`), és az F252 `dokumentum_diff` szerint sem érinti a lapot, sem az E28-at.
+    Ilyenkor a helyi kapu a gyors próba (a változott fájlokra szóló E-kapukkal); a teljes kaput a CI adja, a merge zöld CI-hez kötött."""
+    if not valtozasok or any(not DOK_PR_MINTA.match(f.replace('\\', '/')) for _, f in valtozasok):
+        return False
+    return (dok_fn or dokumentum_diff)(valtozasok)[0]
 
 
 def lap_erintes(fajlok, gyoker=ROOT, alap=None, fej='HEAD'):
@@ -631,7 +727,7 @@ def zold_beolvas(ut):
         return {}
     if not isinstance(adat, dict) or adat.get('verzio') != ZOLD_VERZIO or not isinstance(adat.get('lepesek'), dict):
         return {}
-    return {k: v for k, v in adat['lepesek'].items() if k in LEPES_AZON and isinstance(v, str)}
+    return {k: v for k, v in adat['lepesek'].items() if (k in LEPES_AZON or k == F251_KULCS) and isinstance(v, str)}
 
 
 def zold_ment(ut, jegyzes):
@@ -719,14 +815,51 @@ def lepesek_szerint(szoveg):
     return re.split(r'(?m)^\s*- name:', megjegyzes_nelkul(szoveg))[1:]
 
 
-def ci_egyezes(szoveg=None):
-    """A lépéslista és a workflow egyezése (szoveg: a workflow szövege; alap: a fájl). Visszaadja a hibák listáját."""
+def osztalykapu_egyezes(szoveg):
+    """F276: a sablon-osztalykapu workflow és a push_elott.py osztálykapu-lépései egyezése (a hibák listája): ugyanazok a szkriptek, a
+    hívások szövege szó szerint, a kötelező `--alap` argumentum, és a lépés tényleg bukhat (nincs `continue-on-error`, nincs `|| true`)."""
+    hivasok = python_hivasok(szoveg)
+    egy_szoveg = re.sub(r'\s+', ' ', megjegyzes_nelkul(szoveg))
+    vart = {h.split()[0] for h in OSZTALYKAPU_HIVASOK}
+    hibak = []
+    for sz in sorted({h[0] for h in hivasok} - vart):
+        hibak.append('a sablon-osztalykapu workflow-ban van, a push_elott.py osztálykapu-lépésein nincs: %s' % sz)
+    for sz in sorted(vart - {h[0] for h in hivasok}):
+        hibak.append('a push_elott.py osztálykapu-lépésén van, a sablon-osztalykapu workflow-ban nincs: %s' % sz)
+    for h in OSZTALYKAPU_HIVASOK:
+        if 'python ' + h not in egy_szoveg:
+            hibak.append('a sablon-osztalykapu workflow-ban a hívás szövege eltér: python %s' % h)
+    # a sima `--kapu` hívás külön lépés kell legyen (a `--kapu --alap` sor szövege tartalmazza, de feltételes: nem helyettesíti)
+    if not any(sz == 'eszkozok/sablon_osztalykapu.py' and '--kapu' in a and '--alap' not in a for sz, a in hivasok):
+        hibak.append('a sablon-osztalykapu workflow-ban hiányzik a feltétel nélküli python eszkozok/sablon_osztalykapu.py --kapu lépés')
+    for sz, kotelezo in sorted(OSZTALYKAPU_ARGUMENTUMOK.items()):
+        argok = ' '.join(a for s_, a in hivasok if s_ == sz)
+        for k in kotelezo:
+            if not re.search(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', argok):
+                hibak.append('a sablon-osztalykapu workflow-ban a(z) %s hívásából hiányzik: %s' % (sz, k))
+    if re.search(r'continue-on-error:\s*true', megjegyzes_nelkul(szoveg)):
+        hibak.append('a sablon-osztalykapu workflow bukó lépése nem bukhat (continue-on-error: true)')
+    for sz, a in hivasok:
+        if re.search(r'\|\|\s*(true|:|exit\s+0)(?!\w)', a):
+            hibak.append('a sablon-osztalykapu workflow-ban a hívás kilépési kódja elnémítva (|| true): python %s' % sz)
+    return hibak
+
+
+def ci_egyezes(szoveg=None, osztaly_szoveg=None):
+    """A lépéslista és a workflow egyezése (szoveg: a workflow szövege; alap: a fájl). Visszaadja a hibák listáját.
+    F276: a sablon-osztalykapu workflow-t is egyezteti (`osztaly_szoveg`; a fájlból olvasva, ha a `szoveg` is a fájlból jön)."""
     if szoveg is None:
         try:
             with open(WORKFLOW, encoding='utf-8') as f:
                 szoveg = f.read()
         except OSError as exc:
             return ['a workflow nem olvasható: %s' % exc]
+        if osztaly_szoveg is None:
+            try:
+                with open(OSZTALYKAPU_WORKFLOW, encoding='utf-8') as f:
+                    osztaly_szoveg = f.read()
+            except OSError as exc:
+                return ['a sablon-osztalykapu workflow nem olvasható: %s' % exc]
     hivasok = python_hivasok(szoveg)
     ci_szkriptek = {h[0] for h in hivasok}
     egy_szoveg = re.sub(r'\s+', ' ', megjegyzes_nelkul(szoveg))
@@ -770,6 +903,8 @@ def ci_egyezes(szoveg=None):
     for kv in ('E2E16_KILEPES', 'E1_KILEPES', 'TESZT_KILEPES'):
         if not re.search(r'\$%s' % kv, felt):
             hibak.append('a bukás-lépés feltételében hiányzik: %s' % kv)
+    if osztaly_szoveg is not None:
+        hibak.extend(osztalykapu_egyezes(osztaly_szoveg))
     return hibak
 
 
@@ -841,7 +976,7 @@ def lapgen_helyben_megall(fajlok, args, os_nev=None, alap=None, fej='HEAD'):
         return False
     if args.lepes and args.lepes not in 'F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)':
         return False
-    return lapgen_teszt_kell(fajlok, alap=alap, fej=fej)
+    return f251_kell(fajlok, args, alap, fej)
 
 
 def main():
@@ -851,6 +986,8 @@ def main():
     ap.add_argument('--lepes', default=None, help='csak a nevében ezt a szöveget tartalmazó lépések futnak (a teljes futás a kapu)')
     ap.add_argument('--reszleges', action='store_true',
                     help='F223: csak az érintett lépések futnak (l. a modul leírását); ismeretlen fájlnál a teljes kapu')
+    ap.add_argument('--teljes', action='store_true',
+                    help='F276: a csak dokumentumot érintő PR-on is a teljes kapu fusson (alapból a gyors próba; a teljes kaput a CI adja)')
     ap.add_argument('--gyors', action='store_true',
                     help='munka közbeni gyors próba (l. a modul leírását); nem push előtti kapu')
     ap.add_argument('--helyi-lapgen', action='store_true',
@@ -878,7 +1015,15 @@ def sorban(args):
     if args.reszleges or args.lepes or args.gyors:
         return kapu(args)
     rc, alap, _ = git('merge-base', args.alap or 'origin/main', 'HEAD')
-    dok, ok = dokumentum_diff(valtozasok_git(alap, 'HEAD') if rc == 0 else None, alap=alap if rc == 0 else None)
+    valt_git = valtozasok_git(alap, 'HEAD') if rc == 0 else None
+    if rc == 0 and not getattr(args, 'teljes', False) and not args.alap and csak_dokumentum_pr(
+            valt_git, lambda v: dokumentum_diff(v, alap=alap)):
+        print('push_elott: a PR teljes diffje csak dokumentum (naplok/, gyökér-*.md, dontesek/uj/, nyitott/uj/): gyors próba a teljes kapu helyett '
+              '(F276); a teljes kaput a CI adja, a merge zöld CI-hez kötött. Kényszerítés: --teljes.')
+        args.gyors = True
+        args.dok_pr = True
+        return kapu(args)
+    dok, ok = dokumentum_diff(valt_git, alap=alap if rc == 0 else None)
     if dok:
         print('push_elott: csak dokumentum-diff (%s): a teljes kapu a gép sora nélkül fut, lapot nem generál (F252).' % ok)
         return kapu(args)
@@ -1083,6 +1228,13 @@ def kapu(args):
     if not args.gyors or any(f in ('eszkozok/feladatok.py', 'eszkozok/teszt_feladatok.py') for f in fajlok):
         kihagyhato(L_E18, 'feladatok.py tesztek', [PY, 'eszkozok/teszt_feladatok.py'])
 
+    # 5/b. F276: a sablontábla osztálykapuja (lapgenerálás nélkül, kb. 12 s): a tábla és az ismert-lista (az alaphoz képest csak fogyhat) és
+    # a kapu tesztje. A CI-ben külön workflow (`.github/workflows/sablon_osztalykapu.yml`; a `--ci-egyezes` azt is egyezteti).
+    kihagyhato(L_OSZTALY, 'F275 sablontábla osztálykapuja (sablon_osztalykapu.py --kapu)', [PY, 'eszkozok/sablon_osztalykapu.py', '--kapu'])
+    kihagyhato(L_OSZTALY, 'F275 ismert-lista csak fogyhat (sablon_osztalykapu.py --kapu --alap)',
+               [PY, 'eszkozok/sablon_osztalykapu.py', '--kapu', '--alap', ag_alap])
+    kihagyhato(L_OSZTALY, 'F275 osztálykapu tesztjei (teszt_sablon_osztalykapu.py)', [PY, 'eszkozok/teszt_sablon_osztalykapu.py'])
+
     # 6. F232 (DT-F232a (b)): az olvasó tesztjei és mércéje helyben, a helyi `pardes.db`-n, ha az ág az olvasó kódját érinti.
     # A CI ezeket nem futtatja (nincs teszt-adatbázis; N-F232a: útvonal-szűrt CI a TSV-ből épített DB-n), ezért ez a kapu az
     # egyetlen védelem: piros olvasó-teszttel az ág nem jut át. Orkesztrátori döntés (2026-11-22): a kapu `--gyors` módban fut (a lassú
@@ -1126,12 +1278,19 @@ def kapu(args):
     # `adat/lapgen_ismert_bukasok.tsv`. A lapgen-futás (501 teszt, mérve kb. 18 perc, 3–4 GB) a gép sorában (a teljes kapuban már sorban
     # áll). Csak helyi: a CI-ben nincs lapgen-futás. A gyors próbában nem fut (a teljes kapu futtatja). A részleges módban is fut, zöld
     # jegyzés nélkül (a saját feltétele a teljes alap..fej diff), tehát ott is minden futáskor.
-    if lapgen_teszt_kell(fajlok, alap=alap, fej=fej) and args.gyors:
+    # F276: a sablontábla puszta szövegváltozása nem kér tesztsort (`lapgen_teszt_kell`: a sablon-osztalykapu lépés fut helyette); a részleges
+    # módban a sor csak az utolsó zöld tesztsor óta változott fájlokra fut (`f251_kell`, zöld jegyzés `F251`): egy dokumentum-commit nem indítja újra.
+    f251 = f251_kell(fajlok, args, alap, fej, zold=zold)
+    if args.gyors and lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
         print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
-    elif lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
+    elif f251:
         with lap_sor('F251 lapgen-tesztsor', kizarolagos=True):
-            fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
-                      [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
+            rc_251, _ = fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
+                                  [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
+        if not args.lepes:
+            lepes_eredmeny[F251_KULCS] = rc_251 == 0
+    elif args.reszleges and lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
+        print('KIHAGYVA F251 lapgen-tesztsor (részleges mód: az utolsó zöld tesztsor óta a lapot érintő fájl nem változott)')
 
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad
@@ -1164,7 +1323,10 @@ def kapu(args):
                     json.dump({'fej': fej}, f)
             except OSError as exc:
                 print('FIGYELEM: a gyors pont nem menthető (%s): %s' % (gyors_ut, exc))
-        print('0 HIBA a gyors próbában. Ez NEM push előtti kapu: a PR előtt egyszer a teljes `python eszkozok/push_elott.py`.')
+        if getattr(args, 'dok_pr', False):
+            print('0 HIBA a gyors próbában: a csak dokumentumot érintő PR-hoz a push mehet (F276); a teljes kaput a CI adja, a merge zöld CI-hez kötött.')
+        else:
+            print('0 HIBA a gyors próbában. Ez NEM push előtti kapu: a PR előtt egyszer a teljes `python eszkozok/push_elott.py`.')
         return 0
     if args.reszleges and len(futo) < len(LEPES_AZON):
         print('0 HIBA: a push mehet (részleges mód: a kihagyott lépések zöldek az utolsó futásuk óta, a változás nem érinti őket).')
