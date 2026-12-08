@@ -10,7 +10,7 @@ sav: SYSTEMS
 allapot: nem_indult
 alap: a220002a
 merce_vakfolt: a kapu csak a parancs szövegét látja; a `while/until pgrep -f` alakot és a szó szerint benne álló mintát fogja, a szkriptfájlba rejtett vagy változóból épített mintát nem
-szerkeszto_szava: „Igen, készüljön” (2026-12-08, chat az integrátoron át; a kérdés: „Készüljön gépi kapu (hook) az önmagát megtaláló várakozó hurok ellen?”; a felhasználói settings-módosítást is jóváhagyta)
+szerkeszto_szava: „Igen, készüljön” (2026-12-08, az integrátoron át)
 ad: a Bash-hívás előtt elutasítódik az olyan várakozó hurok, amelynek `pgrep -f` mintája a hurok saját parancssorában is áll, így soha nem érne véget
 kovetkezo: szkript, egységteszt, bekötés (projekt-hook és helyi felhasználói indító), CSAPDAK-bekezdés, élő próba, PR, független ellenőr
 olvas: [CSAPDAK.md, eszkozok/kontextus_figyelo.py]
@@ -37,4 +37,4 @@ Nincs benne: a VPS-beállítás módosítása, `MUNKAMENET.md`-módosítás.
 Egységteszt zöld; élő próba helyben: önmagát megtaláló hurkot tartalmazó Bash-hívás elutasítódik; `push_elott.py` zöld.
 
 ## 4. Döntésnapló
-- 2026-12-08 (szerkesztő, az integrátoron át): „Igen, készüljön”.
+- 2026-12-08 (szerkesztő, az integrátoron át): „Igen, készüljön” (a kérdés: „Készüljön gépi kapu (hook) az önmagát megtaláló várakozó hurok ellen?”); a felhasználói settings-módosítást is jóváhagyta.
