@@ -398,9 +398,15 @@ _ISMETLO_RX = (
     (re.compile(r'^Forrás: csoportos kizárás, (\d+) vers\.$'), lambda m, sor: (' %s vers' % m.group(1)) in sor),
 )
 
+_DONTES_VEG_RX = re.compile(r'; szerkesztői döntés(?:, \d{4}-\d{2}-\d{2})?\.$')
+
 
 def ismetlo_jegyzet(lathato, sor):
-    """Igaz, ha a jegyzet csak a sor cellájában már álló jelölési forrást ismétli (I4)."""
+    """Igaz, ha a jegyzet csak a sor cellájában már álló jelölési forrást ismétli (I4).
+
+    DT-F280a: a csak „; szerkesztői döntés” (vagy dátumos) végződést hozzátevő jegyzet is ismétlő, hogy a lap ne függjön
+    a döntés számozásától (a helyőrzős és a feloldott döntésnyom ugyanazt a lapot adja)."""
+    lathato = _DONTES_VEG_RX.sub('.', lathato)
     for rx, feltetel in _ISMETLO_RX:
         m = rx.match(lathato)
         if m:
