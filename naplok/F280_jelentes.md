@@ -104,4 +104,4 @@ Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk f
 
 ## Munkaidő (D4)
 
-2026-12-08 kb. 13:00–14:30 (kb. 1,5 munkaóra, a kódíró alágens futásával).
+2026-12-08 kb. 13:00–14:30 (kb. 1,5 munkaóra, a kódíró alágens futásával). Az eltérések javítóköre (a tervező gazda 4, F280.25–F280.28): 2026-12-08 kb. 19:45–20:40 (kb. 0,9 munkaóra, a gyors próbával és a kódíró alágenssel); a teljes kapu ezen felül.
