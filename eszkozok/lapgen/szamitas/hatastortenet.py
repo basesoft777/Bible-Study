@@ -19,6 +19,7 @@ from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
 from lapgen.bemenet import hatastortenet as ht_be
+from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.motivum import lanc_mag
 from lapgen.ertekek import ForrasAllapot, TanuForras
@@ -78,6 +79,24 @@ class OkoriCella:
     versek: Tuple[Elteres, ...]         # KULONBOZO: minden vers; RESZ: az eltérő versek
     mind_mas_szo: bool                  # RESZ: minden eltérő versben más szó áll
     targum_kivul: Tuple[Igehely, ...]   # a versek, amelyeket a Targum-forrás nem fed
+
+    @property
+    def ellenorizetlen(self):
+        """A RESZ cella versei közül az ellenőrizetlenek (nincs ellenőrzött sor, vagy a kinyerés nem történt meg);
+        a K19 szerint ezek nem az arány nevezőjében állnak, hanem külön (F278, HF-K19)."""
+        return tuple(e for e in self.versek
+                     if e.szo is None and e.hiany in (Hiany.NINCS_ELLENORZOTT, Hiany.NINCS_KINYERES))
+
+    @property
+    def ellenorzott_elteres(self):
+        """Az eltérő versek közül az ellenőrzöttek: más szó, vagy ellenőrzött sor alak nélkül."""
+        ei = self.ellenorizetlen
+        return tuple(e for e in self.versek if e not in ei)
+
+    @property
+    def ellenorzott_nn(self):
+        """Az ellenőrzött versek száma: a láncversek, az ellenőrizetlenek nélkül (K19: ez a nevező)."""
+        return self.nn - len(self.ellenorizetlen)
 
 
 class Sav(enum.Enum):
@@ -228,6 +247,12 @@ class UszSor:
     osz_db: int                          # a lánc Septuagintájának összevethető versei
     osz_n: int                           # ezek közül ennyiben áll a latin szócsalád
     csaladon_belul: bool                 # a szövegváltozat ugyanabban a görög szócsaládban marad
+    gorog_db: int                        # a görög szócsalád versei (az LXX-oszlop versei; HF48: a „db”)
+
+    @property
+    def hianyzo_latin(self):
+        """A görög szócsalád azon versei, amelyekre nincs ellenőrzött latin adat (HF48: a „k”)."""
+        return self.gorog_db - self.osz_db
 
 
 @dataclasses.dataclass(frozen=True)
@@ -586,18 +611,21 @@ def _usz(f, motivum, osz_tabla):
                                         _gepi(kiejtes, x.mas) if x.mas is not None else None))
                 if x.mas is not None and x.mas_tovek & cs_tovek:
                     belul = True
-        elo = [r for r in lxx if r.tovek & cs_tovek]
+        # F278, HF47: az LXX-sor az összes lemmája tövét nézi (`csalad`), nem csak az elsőét (1Kir 18:24: βοάω · ἐπικαλέω)
+        elo = [r for r in lxx if r.csalad & cs_tovek]
         elo_versek = tuple(sorted(dict.fromkeys(r.igehely for r in elo), key=konyvek.rendezo_kulcs))
         elo_lemmak, latott = [], set()
         for r in elo:
             for x in r.lemmak:
-                if x.ertek not in latott:
+                if szavak_be.gorog_alak_tovek(x.ertek) & cs_tovek and x.ertek not in latott:
                     latott.add(x.ertek)
                     elo_lemmak.append(idezet(szocikkek_sz.tablaban(x)))
-        osz = [osz_vulg.get((r.strong, r.igehely)) for r in elo]
-        osz = [r for r in osz if r is not None and r.van_alak]
-        osz_n = sum(1 for r in osz if fo is not None and fo in r.latin_csalad)
-        if fo is not None and n == len(vv) and osz and osz_n == len(osz):
+        # versenként (halmazként) számol: két láncszavas versnél a Vulgata-sorok száma meghaladhatná a versekét
+        osz = [(r.igehely, osz_vulg.get((r.strong, r.igehely))) for r in elo]
+        osz = [(v, r) for v, r in osz if r is not None and r.van_alak]
+        osz_versek = frozenset(v for v, _r in osz)
+        osz_n = len(frozenset(v for v, r in osz if fo is not None and fo in r.latin_csalad))
+        if fo is not None and n == len(vv) and osz and osz_n == len(osz_versek):
             mit = UszMit.EGYEZO
             egyezo += 1
         elif fo is not None and osz:
@@ -608,14 +636,35 @@ def _usz(f, motivum, osz_tabla):
             mit = UszMit.NINCS
         sorok.append(UszSor(szavak=tuple(szavak), versek=versek, vulgata=vulg, n=n, nn=len(vv),
                             valtozatok=tuple(valt), elo_versek=elo_versek, elo_lemmak=tuple(elo_lemmak), mit=mit,
-                            csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz), osz_n=osz_n,
-                            csaladon_belul=belul))
+                            csalad=idezet(jelek[fo]) if fo is not None else None, osz_db=len(osz_versek), osz_n=osz_n,
+                            csaladon_belul=belul, gorog_db=len(elo_versek)))
     tematikus = tuple(s.igehely for s in f.sorok if s.tematikus and konyvek.ujszovetsegi(s.igehely.konyv))
     szo_nelkul = tuple(s.igehely for s in f.sorok if s.hordozo is not None and konyvek.ujszovetsegi(s.igehely.konyv))
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,
                     tematikus=tematikus, sorok=tuple(sorok), egyezo=egyezo, peshitta=ht_be.b73_peshitta(f.b),
                     szo_nelkul=szo_nelkul)
+
+
+_RAG_EGYES = {1: 'ben', 2: 'ben', 3: 'ban', 4: 'ben', 5: 'ben', 6: 'ban', 7: 'ben', 8: 'ban', 9: 'ben'}
+_RAG_TIZES = {1: 'ben', 2: 'ban', 3: 'ban', 4: 'ben', 5: 'ben', 6: 'ban', 7: 'ben', 8: 'ban', 9: 'ben'}
+
+
+def szam_rag(n):
+    """A szám -ban/-ben ragjának magánhangzó-harmóniája (`'ban'` vagy `'ben'`; F278, HF48): a számnév utolsó
+    tagja dönt, vagyis a legalacsonyabb nem nulla helyiérték (1 egy-ben, 3 három-ban, 20 húsz-ban, 100 száz-ban,
+    1000 ezer-ben; a 0 nulla-ban). 0–9999 között értelmezett."""
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 9999:
+        raise ValueError('szam_rag(): 0 és 9999 közötti egész szám kell, nem ez: %r' % (n,))
+    if n == 0:
+        return 'ban'
+    if n % 10:
+        return _RAG_EGYES[n % 10]
+    if n % 100:
+        return _RAG_TIZES[n // 10 % 10]
+    if n % 1000:
+        return 'ban'   # száz
+    return 'ben'       # ezer
 
 
 def _gepi(kiejtes, alak):

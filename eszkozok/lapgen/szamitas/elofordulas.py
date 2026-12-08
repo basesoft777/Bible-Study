@@ -211,11 +211,11 @@ def _glossza(f, szotar, strong, lexid, jelentes_szam, angol, hely):
 
 def _ubs_dntg(igehely, strongok, usz_versek, f):
     """Újszövetségi sor: szavanként az UBS görög szótár versre hivatkozott jelentései."""
-    tartomany = len(usz_versek) > 1
     tokenek = []
     for strong in strongok:
         lexidek = f.dntg.lexidek(usz_versek, strong.kod)
-        egyertelmu = len(lexidek) == 1 and not tartomany
+        # F278, HF16 (b): a tartomány-sor egyértelmű, ha a versekre összesen egy UBS-jelentés van
+        egyertelmu = len(lexidek) == 1
         glosszak = []
         for lexid in lexidek:
             jelentes = f.dntg.jelentes(strong.kod, lexid, igehely)
