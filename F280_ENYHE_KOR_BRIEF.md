@@ -8,8 +8,8 @@ munka: folyamat
 modell: opus
 sav: CONTENT
 allapot: fut
-ag: claude/f280-enyhe-kor
-alap: 2f0dca03
+ag: claude/f280-gyoker
+alap: 0ae86509
 merce_vakfolt: a sablontábla-osztálykapu a valós adatból kitöltött lapot nem látja (tartalmi hiba, táblán kívüli értékkészlet), a kártya jelentésfáját (G6) és a pont-hozzárendelést (G11) sem; a gyors próba és a kapuk csak a három próbalapot mérik, más motívum lapján csak jeleznek; a mintaív a három lap értékeivel készül, a más motívumon előálló kitöltést a szintetikus próba (F275) fedi
 szerkeszto_szava: „a teljes gyorsitásos verzió kell” / „folytassuk a generátort” (2026-12-08, chat az integrátoron át; az első 2026-12-07, D8, DT1083)
 ad: a generátoros S2–S4 hibák (a felmérés 62 nem prózai fajtája, 24 gyökér) közös ok szerint javulnak, okcsoportonként egy javítással és a kapujával; az új vagy átírt lapmondatok egy mintaíven, kód előtt jóváhagyva (D7); előtte a main `feladatok-frissites` futása zöld

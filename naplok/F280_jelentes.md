@@ -55,18 +55,32 @@ Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk f
 
 **Mért lelet:** a kiadott HAMART-001 lap (TUDOMANYOS és KIZARASOK) a gyökérjavítással a számkiosztás előtti állapotban (#1112 merge, eaa80efe, helyőrzőkkel) és a számkiosztás után is bájtra azonos a commitolttal: 4 összevetés, 0 eltérés; a lap a mai dátummal sem változik (`lap_ujragen`: `valtozott: False` mindkét állapotban). A kiadott lap tehát nem változik, C5 nem kell.
 
-`scope=friss klón: eaa80efe + az F280.12 (a03a0e4a) cherry-pickje, Python 3.11, lexikon/HAMART-001 | forras=generalt_nezetek.lap_ujragen a szamkiosztas.py --ir előtt és után; cmp | ts=2026-12-08`
+`scope=friss klón: eaa80efe + az F280.12 és az F280.15 (a03a0e4a, 57a45d16) cherry-pickje, Python 3.11, lexikon/HAMART-001 | forras=generalt_nezetek.lap_ujragen a szamkiosztas.py --ir előtt és után; cmp | ts=2026-12-08`
 
 ## Az ok és a javítás helye (az integrátor (iii) feltétele)
 
-- **A régi generátor** (a kiadott HAMART-lapé): a jegyzet a `tablajegyzet.olvasoi_jegyzet`-ben ` · ` mentén szegmensekre bomlik, és a döntésnyom (`döntés: DT683 · DT1113`) második eleme külön szegmensként a látható jegyzetbe került (a nyomkövetés szerint ezen a ponton „DT1113`” alakban, a „szerkesztői döntés” csere később jön). Helyőrzős állapotban a `nyom_lapra` a helyőrzőt kihagyja, ezért ez a szegmens hiányzott: a lap a döntés számozásától függött. **Itt javul:** a „döntés:” szegmenst követő, csak döntés-azonosítót hordozó szegmensek is kiesnek (`_DONTES_AZON_RX`); a nem a döntésnyomhoz tartozó „szerkesztői döntés K12” forrásszegmens marad. Az F280.5 (DT1107) levágása védőhálóként marad.
-- **Az új generátor** (`lapgen/bemenet/vizsgalt.py`): a döntésnyom ott csak belső jegyzetbe megy (`b.belso`), a látható szövegbe nem; a számozásfüggés a sor-összevonás kulcsában volt (`osszevonas_kulcs` a helyőrző nélküli nyomból). **Itt is javul:** a kulcs a nyers `dontes_ref`-ből képződik (a helyőrző és a végleges szám egy-egyértelmű, így az összevonás mindkét állapotban azonos). A mai main-en helyőrző nincs, a kulcs ott változatlan.
+- **A régi generátor** (a kiadott HAMART-lapé): a jegyzet a `tablajegyzet.olvasoi_jegyzet`-ben ` · ` mentén szegmensekre bomlik, és a döntésnyom (`döntés: DT683 · DT1113`) második eleme külön szegmensként a látható jegyzetbe került (a nyomkövetés szerint ezen a ponton „döntés: `DT683 · DT1113`” alakban, backtickes blokkban). Helyőrzős állapotban a `nyom_lapra` a helyőrzőt kihagyja, ezért ez a szegmens hiányzott: a lap a döntés számozásától függött. Ugyanez a függés a sor-összevonásban is megvolt (`szerep_kizart.osszevon`: a kulcs a nyomot tartalmazó lábjegyzet; két szomszédos vers helyőrzős nyommal egy sorba vonódott, feloldva kettőbe — a független ellenőr mérése). **Itt javul (F280.12, F280.15):** a döntésnyom-blokk (címke és backtickes blokk) a szegmentálás előtt egészében kiesik a látható jegyzetből (`_DONTES_BLOKK_RX`), bármilyen elemekből áll; az összevonás kulcsa a nyers `dontes_ref` (`lj_kulcs`), a lapra kerülő rejtett jegyzet változatlan. A 6. szakasz útján (`lexikon_general`) összevonás nincs. Az F280.5 (DT1107) levágása védőhálóként marad.
+- **Az új generátor** (`lapgen/bemenet/vizsgalt.py`): a döntésnyom ott csak belső jegyzetbe megy (`b.belso`), a látható szövegbe nem; a számozásfüggés a sor-összevonás kulcsában volt (`osszevonas_kulcs` a helyőrző nélküli nyomból). **Itt is javul:** a kulcs a nyers `dontes_ref`-ből képződik (a helyőrző és a végleges szám egy-egyértelmű, így az összevonás mindkét állapotban azonos). A mai main-en az `adat/jeloltek.tsv` 5 sorának `dontes_ref`-je tartalmaz helyőrzőt (`N-F63a`, `DT-F123d (#123)`, `N-F63e`); a kulcs értéke ezeken más, a csoportosítás azonos (a független ellenőr mérése: 704 csoport előtte és utána).
 - **Melyik a helyes viselkedés:** a döntésnyom belső adat (a jelölt-naplóé), az olvasónak új adatot nem ad; mindkét generátorban az a helyes, hogy a látható szöveg és a tagolás ne függjön tőle. Az új generátor ezt a szövegben már tudta, a régi nem; a javítás a régit igazítja az újhoz, és az újban a kulcsot teszi állapotfüggetlenné.
 
 ## Kapu
 
-`eszkozok/teszt_f280_gyoker.py` (F280.12, a `vegrehajto-sonnet`): (a) nem ismétlő jegyzetű, több elemű, helyőrzős döntésnyomú sor a valódi láncon át (lj → `jelolt_labjegyzet_olvasoi` → `tablajegyzet`), helyőrzős és három feloldott alakkal, a látható szöveg és a `tabla_ala` kimenete egyezik; (b) ugyanez az ismétlő mintán; (c) negatív: a döntésnyomhoz nem tartozó „szerkesztői döntés” forrásszegmens marad; (d) a `vizsgalt.osszevonas_kulcs` mindkét állapotban ugyanazt a csoportosítást adja. A javítás nélkül 5-ből 3 hiba és 1 kivétel, vele 5/5 OK. Mellette: `teszt_f280_ismetlo` 7, `teszt_f212_cs3` 24, `teszt_f194_szopar` 19, `lapgen/tesztek/teszt_kizart.py` 22: mind OK. **Bekötés:** a teszt a `push_elott.py` listájába és a CI-workflow-ba az integrátortól (a VPS tokenje workflow-fájlt nem pusholhat).
+`eszkozok/teszt_f280_gyoker.py` (F280.12, F280.15, a `vegrehajto-sonnet`), 11 eset: a látható jegyzet a független ellenőr hat nyomalakján (köztük nem azonosító elemekkel: fájlnév, `#123`, `N-F63a`) mindkét állapotban azonos, és nyomtöredék nem marad benne; a régi generátor valódi `blokk_torzs`/`osszevon` útja két szomszédos versen mindkét állapotban azonos összevonást ad; az új generátor hívási helye (AST): a `vizsgalt.py` a nyers `dontes_ref`-et adja át. A javítás nélkül 4 teszt bukik, vele 11/11 OK. Mellette: `teszt_f280_ismetlo` 7, `teszt_f212_cs3` 24, `teszt_f194_szopar` 19, `teszt_szerep_kizart` 33, `lapgen/tesztek/teszt_kizart.py` 22: mind OK. A lap bájt-összevetése (fent) kézi mérés, nem kapu: a lap szintjén a kapu a main `feladatok-frissites` futása (E39/őrzött lap). **Bekötés:** a teszt a `push_elott.py` listájába és a CI-workflow-ba az integrátortól (a VPS tokenje workflow-fájlt nem pusholhat).
+
+## Függvényszintű hatás a többi motívumra (mérve, lapgen nélkül)
+
+`scope=adat/jeloltek.tsv 961 sora, a valódi lj-építéssel, a régi és az új olvasoi_jegyzet | forras=a vegrehajto-sonnet mérése (F280.15) | ts=2026-12-08`: a jegyzet olvasói alakja 231 sorban változik (HAMART-001 128, ISTENTISZT-001 56, TEREMT-001 34, ANTROP-001 8, ALVIL-001 3, KIRALY-001 2); mindenütt a döntésnyom töredékei esnek ki (`scope=manual; forras=…; ts=`, fájlnév). A kiadott HAMART-lapra ebből semmi nem jut (bájtra azonos, fent): a lapra a jegyzet a további szűrés után kerül, a mai lapon egyik jegyzetben sincs ilyen töredék. A sor-összevonás a 961 soron motívumonként azonos. A nem kiadott lapok (a main-en a G01 generálja őket) a következő main-futáson változhatnak; az ISTENTISZT-001 befagyasztott.
+
+## A független ellenőrzés (DT919; claude-fable-5-2): `ELTÉRÉS: 5 tétel`
+
+| # | lelet | besorolás |
+|---|---|---|
+| 1 | a régi generátor sor-összevonása a számozástól függ (`szerep_kizart.osszevon`) | javítva (F280.15), teszttel |
+| 2 | nem azonosító elemű nyomnál a feloldott szám a látható jegyzetbe kerül | javítva (F280.15): a nyomblokk egészében kiesik |
+| 3 | a jelentés „a mai main-en helyőrző nincs” állítása hamis (5 sor) | javítva (fent, a mérés számaival) |
+| 4 | a kapu-teszt nem a valódi láncot és nem a hívási helyet méri | javítva (F280.15): valódi `blokk_torzs`/`osszevon` út, AST a hívási helyre; a lap bájt-összevetése kézi mérés marad (fent) |
+| 5 | a brief `ag`/`alap` mezője elavult | javítva |
 
 ## Munkaidő (D4)
 
-2026-12-08 kb. 11:15–11:45 (kb. 0,5 munkaóra).
+2026-12-08 kb. 11:15–12:45 (kb. 1,0 munkaóra, a gépsor várakozásaival).
