@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-142 modul (ebből 47 teszt); 1104 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1073. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+147 modul (ebből 52 teszt); 1118 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1087. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -148,7 +148,7 @@
 - **szamitas/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont lapmodellje.
   ny: Osszegzes, VersSzoveg, IgehelyTetel, SzoAlak, UbsGlossza, UbsOk, UbsToken, UbsCella, SorJegyzet, ElofordulasSor, ElofordulasSzakasz, ubs_cellak(), szamit() · imp: bemenet, bemenet/elofordulas, bemenet/gerinc, bemenet/szavak, bemenet/ubs, ertekek, konfig, szamitas/szotari_gerinc, szoveg
 - **szamitas/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
-  ny: Forditas, Hiany, CellaFajta, OkoriSzo, Elteres, OkoriCella, Sav, Alapvonal, LxxFajta, LxxMondat, EgyesitesFajta, Egyesites, Utalas, Mondat, OszSor, BetoldasFajta, BetoldasCella, BetoldasSor, OszTabla, UszVulgata, UszValtozat, UszMit, UszSor, UszTabla, Tanu, Tanuk, Hatastortenet, szamit() · imp: bemenet, bemenet/hatastortenet, bemenet/motivum, bemenet/szotari, ertekek, konfig, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/szotari_tipusok, szoveg
+  ny: Forditas, Hiany, CellaFajta, OkoriSzo, Elteres, OkoriCella, Sav, Alapvonal, LxxFajta, LxxMondat, EgyesitesFajta, Egyesites, Utalas, Mondat, OszSor, BetoldasFajta, BetoldasCella, BetoldasSor, OszTabla, UszVulgata, UszValtozat, UszMit, UszSor, UszTabla, Tanu, Tanuk, Hatastortenet, szam_rag(), szamit() · imp: bemenet, bemenet/hatastortenet, bemenet/motivum, bemenet/szavak, bemenet/szotari, ertekek, konfig, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/szotari_tipusok, szoveg
 - **szamitas/idezes** — „12. Irodalom és idézés” (S8c): a szakasz modellje.
   ny: Licenc, SzotarSor, AdatSor, Hivatkozas, Idezes, licenc_lista(), szamit() · imp: bemenet/irodalom, bemenet/kolofon, bemenet/szakirodalom, ertekek, szoveg
 - **szamitas/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz lapmodellje (S6).
@@ -191,13 +191,13 @@
 - **megjelenites/__init__**
 - **md/__init__**
 - **md/dontesi_ut** — az „1. Döntési út” szakasz (1.1–1.5).
-  ny: megjelenit() · imp: ertekek, md/keret, szakaszok, szoveg · kulcs: cim(6), d1(3), d11(5), d12(13), d13(21), d14(17), d14.nev.*, d15(5), ertek(1), fej(1), jel(1), kz(2) · →sz 1, fej, keret, melleklet
+  ny: megjelenit() · imp: ertekek, md/keret, szakaszok, szoveg · kulcs: cim(6), d1(3), d11(5), d12(13), d13(23), d14(17), d14.nev.*, d15(5), ertek(1), fej(1), jel(1), kz(2) · →sz 1, fej, keret, melleklet
 - **md/eleje** — a lap kerete, első rész (S8a): a lap eleje, a Kivonat, a Tartalomjegyzék és a Jelmagyarázat.
   ny: megjelenit_fej(), megjelenit_kivonat(), tartalom_elemek(), megjelenit_tartalom(), megjelenit_jelmagyarazat() · imp: konfig, md/iro, md/keret, szakaszok, szamitas/szocikkek, szoveg · kulcs: cim(4), fej(9), jm(39), kivonat(1), tartalom(3) · →sz Jelmagyarázat, Kivonat, Tartalomjegyzék, fej, keret
 - **md/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont.
   ny: ures_jel_kulcs(), megjelenit() · imp: ertekek, md/iro, md/keret, szamitas/vizsgalat, szoveg · kulcs: cim(2), e2(101), e2.jelentes.*, e2.ubs.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
 - **md/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
-  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(140) · →sz 2, 4.8, 9, keret
+  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(152) · →sz 2, 4.8, 9, keret
 - **md/idezes** — „12. Irodalom és idézés” (S8c).
   ny: licenc_szoveg(), megjelenit() · imp: ertekek, md/keret, szoveg · kulcs: cim(1), irod(7), irod.licenc.* · →sz 12, keret
 - **md/iro** — a Markdown-lap írója.
@@ -229,7 +229,7 @@
 
 ## Tesztek (`eszkozok/lapgen/tesztek/`)
 
-futtat, kozos, teszt_bemenet, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_festek, teszt_futas, teszt_hibafajta, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szotar_javitas, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
+futtat, kozos, teszt_bemenet, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_festek, teszt_futas, teszt_hibafajta, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szotar_javitas, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
 
 ## Fordított mutató: kulcscsoport → modul:függvény
 
@@ -257,7 +257,8 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `d12.ajanlas`(2), `d12.forrassorok`(1), `d12.osszesen`(2), `d12.szavak`(1): md/dontesi_ut:_forrasok
 - `d12.fejlec`(3): md/dontesi_ut:(modul)
 - `d12.szo`(4): md/dontesi_ut:_forrasok,_szo; md/lxx:_heber; md/szocikkek:_sece_sor,_szo_nagy_nevelovel,szo_iras,szo_nevelovel
-- `d13.bent`(2), `d13.csoport`(2), `d13.nyitva`(1), `d13.osszes`(2): md/dontesi_ut:_kiesett; regresszio:(modul)
+- `d13.bent`(4): md/dontesi_ut:_bent_miert,_kiesett; regresszio:(modul)
+- `d13.csoport`(2), `d13.nyitva`(1), `d13.osszes`(2): md/dontesi_ut:_kiesett; regresszio:(modul)
 - `d13.egyen`(3): md/dontesi_ut:_egyen_torzs,_kiesett; regresszio:(modul)
 - `d13.fejlec`(3): md/dontesi_ut:(modul)
 - `d13.melleklet`(2), `d13.pelda`(1), `d13.peldak`(1): md/dontesi_ut:_csoport_torzs
@@ -385,8 +386,8 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s8.kov`(2), `s8.lelet`(2), `s8.motivum_db`(1), `s8.olvasoi`(3), `s8.tipus`(2): md/kapcsolatok:olvasoi_kapcsolodo
 - `s9.betoldas`(7), `s9.mit`(1), `s9.szakasz_link`(1): md/hatastortenet:_osz
 - `s9.bevezeto`(1): md/hatastortenet:megjelenit
-- `s9.cella`(6): md/hatastortenet:_cella,_vers
-- `s9.cimke`(4), `s9.nincs_targum`(1): md/hatastortenet:_cella
+- `s9.cella`(11): md/hatastortenet:_cella,_hiany_mondat,_vers
+- `s9.cimke`(5), `s9.nincs_targum`(1): md/hatastortenet:_cella
 - `s9.egy`(8): md/hatastortenet:(modul),_egyesites
 - `s9.hiany`(3): md/hatastortenet:(modul),_osz
 - `s9.lxx`(14): md/hatastortenet:(modul),_lxx_mondat
@@ -394,8 +395,8 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s9.osz`(21): md/hatastortenet:(modul),_egy_meres,_osz,_osz_bevezeto
 - `s9.szam`(1): md/hatastortenet:_szamszo
 - `s9.szo`(6): md/hatastortenet:_okori_szo,_osz,_szo_nev
-- `s9.tanu`(22): md/hatastortenet:(modul),_tanu_forras,_tanuk
-- `s9.usz`(32): md/hatastortenet:_usz
+- `s9.tanu`(25): md/hatastortenet:(modul),_tanu_forras,_tanuk
+- `s9.usz`(35): md/hatastortenet:_usz
 - `s9.utalas`(1): md/hatastortenet:_mondat
 - `s9.versek`(2): md/hatastortenet:_cella,_usz,_versek
 - `szam`(1): md/kereszthiv:_szavazat; md/kizart:_okok; md/lxx:szamnev

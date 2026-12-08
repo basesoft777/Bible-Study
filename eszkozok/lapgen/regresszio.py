@@ -666,8 +666,8 @@ def szamlalok(motivum, uj_konyvtar, gyoker=GYOKER):
         ki.append(('LXX: LXX-minusz (5.)', ertek.get('LXX-minusz'), len(minusz)))
         m2 = _MEGALLAPITOTT_RX.search(otodik)
         if m2:
-            ki.append(('LXX: megállapított = egyező + szócsalád + eltérő (5.)', int(m2.group(1)),
-                       ertek['egyező'] + ertek['ugyanaz a szócsalád'] + ertek['eltérő']))
+            ki.append(('LXX: megállapított = egyező + szócsalád + eltérő + LXX-minusz (5.)', int(m2.group(1)),
+                       ertek['egyező'] + ertek['ugyanaz a szócsalád'] + ertek['eltérő'] + ertek['LXX-minusz']))
     # a szópár-lánc: a szópár első (ige) tagja a héber szövegben
     par = next((r['gerinc_elem'].split('+')[0] for r in elof if '+' in r.get('gerinc_elem', '')), None)
     m = _IGE_VERSEK_RX.search(_szakasz_szovege(lap, 9))

@@ -1012,6 +1012,41 @@ def lap_strongok(adat_dir):
     return ki
 
 
+def forditas_hash_csoport_jelzesek(sorok):
+    """F278.B-2 (F241-K18 (1)): JELZÉS, ha a forditasok.tsv `glosszak_hu` soraiban azonos forras_hash es azonos fordítás
+    (egy hash-csoport egy fordítást kap) több Strongot fed, és a Strongok ugyanazon jelentés-egységének `definicio_hu`-ja
+    eltér (a szófaj vagy a jelentés más). Egy szabály, egy hely: itt él (a 13. szabály jelentésébe fut be); az `elavult` sor
+    kimarad; a definíciót a glossza-sor kulcsának (szotar, strong, entry_id, jelentes_szam) `definicio_hu` sora adja
+    (kezi és gépi sor együtt; Strongonként a saját definíciók, a csoport egészében >1 eltérő szöveg számít).
+    Visszatérés: a jelzések szövegei (üres lista: nincs)."""
+    defin = {}
+    for sor in sorok:
+        if sor.get('mezo') == 'definicio_hu' and sor.get('allapot') != 'elavult':
+            k = (sor.get('szotar'), sor.get('strong'), sor.get('entry_id'), sor.get('jelentes_szam'))
+            defin.setdefault(k, set()).add(sor.get('forditas_hu') or '')
+    csoportok = {}
+    for sor in sorok:
+        if sor.get('mezo') != 'glosszak_hu' or sor.get('allapot') == 'elavult' or not sor.get('forras_hash'):
+            continue
+        k = (sor.get('szotar'), sor.get('strong'), sor.get('entry_id'), sor.get('jelentes_szam'))
+        if k not in defin:
+            continue
+        cs = csoportok.setdefault((sor.get('forras_hash'), sor.get('forditas_hu') or ''), {})
+        cs.setdefault(sor.get('strong'), set()).update(defin[k])
+    jelzesek = []
+    for (h, ford), strongok in sorted(csoportok.items(), key=lambda p: sorted(p[1])):
+        if len(strongok) < 2:
+            continue
+        defek = set()
+        for d in strongok.values():
+            defek |= d
+        if len(defek) > 1:
+            jelzesek.append('azonos forras_hash (%s…) és fordítás („%s”) %d Strongnál, eltérő definicio_hu: %s' % (
+                h[:8], ford, len(strongok),
+                '; '.join('%s: %s' % (st, ' / '.join(sorted(strongok[st]))) for st in sorted(strongok))))
+    return jelzesek
+
+
 def szabaly13_forditasi_gyorsitotar(adat_dir):
     """F05_SZOTAR_BRIEF.md S1.5, 13. szabaly: a forditasok.tsv kulcsa egyedi, a tarolt forras_hash a forrasszoveg
     ujraszamolt SHA-1-e, az `sz<n>` sorok a Strong szakaszait fedik. A szabaly szovege es sulyossaga (F186, N-F186c: az
@@ -1099,6 +1134,10 @@ def szabaly13_forditasi_gyorsitotar(adat_dir):
                           'allapot=elavult javasolt' % (
                               kulcs, sor.get('forras_hash'), ujra_hash))
     jelentes = []
+    hash_jelzesek = forditas_hash_csoport_jelzesek(sorok)
+    if hash_jelzesek:
+        jelentes.append('%d hash-csoport azonos fordítással, de eltérő definicio_hu-val (F278.B-2): %s' % (
+            len(hash_jelzesek), ' | '.join(hash_jelzesek)))
     if elavult_var:
         jelentes.append('%d elavult sor (eltérő forras_hash) újrafordításra vár' % elavult_var)
     if tagsor_db:
@@ -1108,7 +1147,8 @@ def szabaly13_forditasi_gyorsitotar(adat_dir):
     if hibas:
         return Sor(cim, 'SÉRTÉS', len(hibas), hibas, megjegyzes='; '.join(jelentes) or None)
     if jelentes:
-        return Sor(cim, 'JELENTÉS', elavult_var + len(jelentes_lefedes), jelentes_lefedes,
+        return Sor(cim, 'JELENTÉS', elavult_var + len(jelentes_lefedes) + len(hash_jelzesek),
+                   jelentes_lefedes + hash_jelzesek,
                    megjegyzes='; '.join(jelentes))
     return Sor(cim, 'RENDBEN')
 

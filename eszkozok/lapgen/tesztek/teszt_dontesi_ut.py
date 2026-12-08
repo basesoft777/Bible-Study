@@ -131,10 +131,12 @@ class Lap(unittest.TestCase):
         olvasói nevével, mindkét lapon; a belső kulcs nem."""
         for azonosito in MINTALAPOK:
             sorok = [lathato(s) for s in szakasz(azonosito)]
-            for nev in ('| A szavak minden előfordulása | ', '| A magyar szavak | ', '| A szótárak idézőhelyei | ',
+            strong = ('| A szavak együttes előfordulása | ' if azonosito == 'ISTENTISZT-001'    # F278, HF19: az együttes keresés
+                      else '| A szavak minden előfordulása | ')
+            for nev in (strong, '| A magyar szavak | ', '| A szótárak idézőhelyei | ',
                         '| **Összesen, minden vers egyszer számolva** | '):
                 self.assertEqual(sum(1 for s in sorok if s.startswith(nev)), 1, '%s: %s' % (azonosito, nev))
-            self.assertFalse([s for s in sorok if re.match(r'^\| (strong|karoli|szotar) \|', s)], azonosito)
+            self.assertFalse([s for s in sorok if re.match(r'^\| (strong|strong_egyutt|karoli|szotar) \|', s)], azonosito)
             self.assertIsNotNone(modell(azonosito).vizsgalat.keresesek, azonosito)
 
     def test_a_mellekletre_mutato_linkek_letezo_cimsorra_mutatnak(self):

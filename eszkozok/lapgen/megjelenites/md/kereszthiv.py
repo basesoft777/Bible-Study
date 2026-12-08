@@ -142,7 +142,7 @@ def _minosites(iro, ny, mi, keret, forrasok, kuszob):
     iro.sor(ny.s('s6.min.bevezeto', kuszob=kuszob))
     iro.ures()
     if mi.parok:
-        iro.sor(ny.s('s6.min.parok', n=len(mi.parok)))
+        iro.sor(ny.s('s6.min.parok', n=len(mi.parok), p=mi.helyparok))
         iro.ures()
         for p in mi.parok:
             iro.sor(_par(ny, p))
