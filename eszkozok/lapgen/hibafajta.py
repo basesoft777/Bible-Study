@@ -1110,7 +1110,7 @@ _UBS_INFO = '[ⓘ](/szo/'
 
 
 def _szam(szoveg):
-    return int(re.sub(r'\D', '', szoveg))
+    return int(''.join(re.findall(r'\d', szoveg)))
 
 
 def _tablak(cs_sorok):
