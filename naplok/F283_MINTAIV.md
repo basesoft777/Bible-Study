@@ -45,6 +45,7 @@ A `jeloltek.tsv` nem változik (DT28, D13 (b)). Az új alak a B76 táblába ker�
 - *ma:* a Károli „erőszak”-csoport szava (erőszak) ezekben a versekben a G0971 szót fordítja; (l) (m) (n)
   *(n) Ugyanez a vers a teljes keresés egy másik csoportjában is szerepel.*
 - *új:* a Károli „erőszak” szócsaládjába tartozó szó ebben a versben a βιάζω (biadzó, „erőszakkal tör”) szót fordítja; a motívum saját szava nem áll a versben. A kritérium szava nélkül a vers nem tartozik a motívumba. Ez a vers egy másik Károli-szó keresésében is előkerül.
+- *talált hiba (a javítókörben, DT-F283f):* a záró mondat hamis. A másik csoport mind az öt szövegnél ugyanaz a Károli-szó, csak más héber/görög szóval (itt erőszak\|G0973, βιαστής). Régi: „Ez a vers egy másik Károli-szó keresésében is előkerül.” → új: „A versben az „erőszak” szócsaládnak egy másik görög szava is áll.” (héber szónál „héber szava”; a kétversű Mik 7:4-csoportsoron „A Mik 7:4-ben a „tövis” szócsaládnak egy másik héber szava is áll.”). A másik szó mind az öt versben áll (TAHOT/TAGNT).
 
 *A záró mondat öt szövegben áll. A „teljes keresés egy másik csoportja” belső fogalom; az új alak ugyanazt mondja olvasói szóval.*
 
