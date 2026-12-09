@@ -215,6 +215,64 @@ Megjegyzések, nem eltérések:
 - **Elavult docstring:** a `Miert` (`szamitas/kereszthiv.py:51`) még „(tól, ig) párok”-at ír; a mező már egész számok sora.
 - **Saját eljárásom:** a megengedett körön túl egyszer `git grep`-et futtattam, és a `git diff --no-index … | grep` alakot a diffen kívüli fájlokra is használtam (próbalapok, `adat/visszhang_tanuk.tsv`, a mintaív). Mind csak olvasás. A próbalapokból csak a G8 celláit néztem.
 
+## Független ellenőrzés — 3. ellenőrzés
+
+*A `fuggetlen-ellenor` (claude-fable-5-2) jelentése szó szerint, a `27a5eb8e..d647856b` tartományon (a 2. javítókör); a hívó session mentette, változtatás nélkül.*
+
+ELTÉRÉS: 2 tétel
+
+Brief: `F284_A_CSOMAG_BRIEF.md` · tartomány: `27a5eb8e..d647856b` (F284.22–F284.27) · szint: `teljes` (`python eszkozok/feladatok.py szint 284` → `SZINT #284 teljes 2 kör`) · munkafa: `/home/biblialex/Bible-Study/.claude/worktrees/f284-a-csomag-75081a`
+
+A 2. ellenőrzés négy tétele a DT-F284b szerint javult. Az egyik eltérés ugyanaz a hibaosztály egy másik cellafajtán (a vegyes „TSK és Károli” cellák az ISTENTISZT-lapon), a másik dokumentációs.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | A kért modell `fable`, a session Fable 5.2 (`claude-fable-5-2`). A diff adattábláiban nincs `modell` mező. Társszerző-sorok (`git log --format='%h %(trailers:key=Co-Authored-By,valueonly)' 27a5eb8e..d647856b`): 4× Claude Sonnet 5.5, 2× Claude Opus 5.5; a tényleges modell innen nem igazolható. |
+| 3. CI | NEM ELLENŐRIZHETŐ | — | `gh run list --commit d647856bc456…` és `--branch claude/f284-a-csomag` → `[]`: a fejre nincs CI-futás. A `futtat.py`-t nem futtattam: generátorváltozásnál az E28 nem szűkíthető, a hívó nehéz futást tiltott. Az E1–E48, a teljes E28, az E46 (térkép) és az osztálykapu a záró kapura marad. |
+| 2. ell. 1. tétel (csak igazolt forráshely; DT-F284b (1)) | OK | `eszkozok/lapgen/szamitas/kereszthiv.py:127-144` | A nem igazolt forráshely kiesik; ha egy sem igazolt, minden forráshely marad szavazat nélkül. A vege4 HAMART-lapon a 14 sor mind egy forráshelyet mond, a saját szavazatával. `python eszkozok/lekerdez.py tsk "1Móz 4:11"` → 5Móz 28:15, 28:20 = 3; 29:19, 29:21 = 2. `tsk "1Móz 4:12"` → 3Móz 26:20, 26:36 = 4; 5Móz 28:23, 28:24 = 3; 28:65, 28:66 = 2. `tsk "1Móz 6:12"` → 1Pét 3:19, 3:20 = 3; 2Pét 2:5 = 4. `tsk "1Móz 6:13"` → Zsid 11:7 = 2. A lap ugyanezt írja. |
+| A lapon minden „TSK utalása innen” cella (HAMART) | OK | `~/.pardes/f284/vege4/lexikon/HAMART-001_TUDOMANYOS.md:2572-2718` | A 99 soros tábla minden TSK-celláját és közös jegyzetét összevetettem a `tsk` kimenetével (1Móz 3:17, 3:18, 4:11, 4:12, 6:5, 6:11, 6:12, 6:13): forráshely és szavazat mind egyezik. Két forráshelyes cella és „… utalás,” darabszám nem maradt (szűrt keresés a lapon: 0 találat). |
+| A lapon minden „TSK utalása innen” cella (ISTENTISZT, TEREMT) | OK | `…/vege4/lexikon/ISTENTISZT-001_TUDOMANYOS.md:1182-1268` | Róm 10:12 → Fil 4:19 = 18, Jel 17:14 = 15, Róm 3:22 = 15; 1Krón 16:8 → Zsolt 105:15 = 22; Jóel 2:32 → Róm 10:11 = 19; Zak 13:9 és 2Tim 2:22 mind a 12 célsora megvan a `tsk` kimenetében. A TEREMT-lapon nincs TSK-cella. |
+| Vegyes „TSK és Károli” cellák (ISTENTISZT) | ELTÉRÉS | `eszkozok/lapgen/megjelenites/md/kereszthiv.py:92-94`; `szamitas/kereszthiv.py:128` | A javítás csak a szavazatlistás TSK-fajtára fut; a `TSK_KAROLI` fajta ellenőrzés nélkül megy a lapra. A lapon 21 sor mondja: „A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: …”. `tsk` és `python eszkozok/lekerdez.py karoli` a hat forráshelyre: mindkettő csak 4 sorban igaz, 7 sorban egyik sem (részletek a táblázat alatt). |
+| 2. ell. 2. tétel (negatív és nulla szavazat; DT-F284b (2)) | OK | `megjelenites/md/kereszthiv.py:78-81,99`; `adat/lapgen_sablonok.tsv:673` | A lapon: „(e) … az 1Móz 3:17 (olvasói szavazat: −1).” U+2212 jellel, és „Róm 14:2 … az 1Móz 3:18 (olvasói szavazat: 0).” `tsk "1Móz 3:17"` → Zsolt 90:7, 90:9, Mt 22:12 = −1; `tsk "1Móz 3:18"` → Róm 14:2 = 0. Teszt: `test_negativ_szavazat_tipografiai_minusszal_a_nulla_nulla`. |
+| Az új jelölősor és `dontes` mezője | OK | `adat/lapgen_sablonok.tsv:673` | `s6.miert.szavazat.negativ`, sablon `−{n}`, paraméter `n:szam`, szakasz „6 Minősítés”. A `dontes`: „szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-09; DT-F284b (2) …)”; nem a szerkesztő „jóváhagyom” szavát viseli. A helyőrzőt a számkiosztás ebben a táblában is cseréli (`git log -S'DT-F' -- adat/lapgen_sablonok.tsv` → `4122cd05 szamkiosztas: DT-F280b → DT1120`). Az osztálykaput nem futtattam. |
+| Hívók | OK | `szamitas/kereszthiv.py:214`, `szamitas/kizart.py:135`, `megjelenites/md/kizart.py:55` | Az `ajanlas_miert` két hívója `b`-vel és verssel hív; a 3. szakasz ugyanazt a `miert()` megjelenítőt használja. Az új sablonkulcs egyetlen hívója a `_szavazat`. A küszöbös utalások (`s6.utalas.tsk`, `s6.min.par.tsk`) legalább 15 szavazatúak, negatív oda nem jut. |
+| Tesztek | OK | `eszkozok/lapgen/tesztek/teszt_kereszthiv.py:241-284` | Magam futtattam: `python eszkozok/lapgen/tesztek/teszt_kereszthiv.py` → `Ran 36 tests … OK`; `teszt_sablontabla.py` → `Ran 10 tests … OK`. A `teszt_futtat.py --diff` nem futott (nehéz futás tiltva). |
+| `Miert` docstring | OK | `szamitas/kereszthiv.py:51-52` | A mai alakot írja (igazolt forráshelyek, egész szavazatok). |
+| 2. ell. 3. tétel (döntések rögzítése) | OK | `dontesek/uj/f284-a-csomag.md:2`, `F284_A_CSOMAG_BRIEF.md:57-59` | A DT-F284b mind a négy elemmel a döntésfájlban áll, `scope=manual` provenienciával; a brief döntésnaplója három új sort kapott. |
+| 2. ell. 4. tétel (leletek forrás-sorral) | OK | `naplok/F284_jelentes.md:61-62` | Mindkét lelet proveniencia-sort kapott. A 14 soros lista (6 + 4 + 3 + 1) a fenti `tsk` lekérdezésekkel egyezik. |
+| A1 | ELTÉRÉS (enyhe) | `naplok/F284_jelentes.md:63` | Az új „Negatív és nulla szavazat” lelet lekérdezett adatot mond, proveniencia-sor és `manual` jelölés nélkül. Az értékek helyesek. |
+| A2 | OK | — | `git diff --numstat 27a5eb8e..d647856b -- NYITOTT_FELADATOK.md FELADATOK.md nyitott DONTESEK.md` üres. A kiesett forráshelyek a DT-F284b szerint lelet a jelentésben, nem nyitott tétel. |
+| A3–A5 | OK (nem érintett) | — | A diff számító- és megjelenítőkód, egy jelölősor, teszt és dokumentum; tematikus párhuzam, Remez/Sod réteg, nevesített tanító nincs benne. |
+| A6 | NEM ELLENŐRIZHETŐ | — | Az E12–E15 a fejen nem futott. |
+| G: helyszám ≥ 30 | NEM ELLENŐRIZHETŐ | `naplok/F284_meres.tsv:1` | A helyszám szkriptjét nem futtattam. Közvetve: a mérésfájlban csak a fejlécsor változott (1/1). A vege4 a `0ffbb800`-on készült; `git diff --stat 0ffbb800..d647856b` csak a briefet, a döntésfájlt, a jelentést, a mérés fejlécét és a sablontábla egy `dontes` mezőjét érinti. |
+| G: a kiadott lap nem változik | OK | — | `git diff --numstat 27a5eb8e..d647856b -- lexikon nyilt_mag .github` üres. |
+| ⛔ 3. (új lapmondat → kérdés) | OK | `adat/lapgen_sablonok.tsv:673` | Az egyetlen új lapszöveg a „−{n}”; az integrátor döntése (DT-F284b (2)) fedi. |
+| Lista 1.: törölt sorok | OK | — | Adatsor nem törlődött. Egy teszt átnevezve és átírva, egy teszt bemenete cserélve (a régi bemenet az új szabály szerint szavazatot adna). |
+| Lista 2.: kulcstartomány | OK | `eszkozok/lapgen/TERKEP.md:7,210,371,404` | 1143 → 1144 sablonkulcs, `s6` 54 → 55, `s6.miert` 16 → 17; egyezik a +1 sorral. |
+| Lista 3.: a „nulla-diff” hatóköre | OK | — | A „vege3-mal helyre azonos” a helyszámra szól. A lapszöveg a vege3 → vege4 között a HAMART Minősítés-táblájában változott (14 cella, a mínuszjel, a jegyzetbetűk); a TEREMT- és az ISTENTISZT-lapon csak a `ts=` jelölők. |
+| Lista 4.: táblák sorszáma | OK | — | A tartományban: `adat/lapgen_sablonok.tsv` +1; minden más `adat/` és `konkordancia/` tábla 0. Az ág egészén (`git diff --numstat f430c2bc..d647856b`): `lapgen_sablonok.tsv` 23/15 = +8, `sablon_osztalykapu_ismert.tsv` 1/6 = −5; küszöb alatt, a bontás a jelentés 160. sorában a számmal egyezik. |
+| Lista 5.: ⛔ pontok | OK | — | L. a „⛔ 3.” sort. |
+
+Az eltérések súlyossági sorrendben:
+
+1. **A vegyes „TSK és Károli” cellák az ISTENTISZT-lapon nem igazoltak.** A forráshelyüket ez az ág adta nekik (F284.4), a DT-F284b (1) szerinti ellenőrzés rájuk nem fut. A 21 sor bontása a `tsk` és a `karoli` lekérdezés szerint:
+   - **Mindkettő igazolja (4 sor):** 1Kor 6:11, Róm 2:10, Róm 2:11, Zsid 12:28.
+   - **Csak a TSK (5 sor):** ApCsel 2:38, Mk 16:15, Mk 16:16, ApCsel 10:34, ApCsel 10:35.
+   - **Csak a Károli (5 sor):** Gal 4:6 és Róm 2:6–2:9 az 1Pét 1:17-ből; a Gal 1:23-nál a TSK csak a Gal 1:13 és 1:24 sort adja.
+   - **Egyik sem (7 sor):** 1Sám 13:13, 13:14, Zsolt 89:21, 89:22 az ApCsel 9:14-ből; Jón 1:5 az ApCsel 22:16-ból; 1Móz 3:15 a Róm 10:14-ből. A Károli-oldalon ezeknél „0 kapcsolódó igehely (megerősített)”, 1–2 nem megerősített sor kihagyva.
+   
+   Az adat forrásmezője csoportszintű „TSK/Károli-KH <hely>”. Az érintett kód a tartományon kívül esik, de a lapállítás ennek az ágnak a terméke. Hogy a DT-F284b ezekre is kiterjed-e, az integrátor döntése.
+2. **A „Negatív és nulla szavazat” lelet proveniencia-sor nélkül áll** (`naplok/F284_jelentes.md:63`).
+
+Megjegyzések, nem eltérések:
+
+- **Róm 10:12 sora (ISTENTISZT):** az adat két forráshelyet ad szavazattal (Zak 13:9 = 18, ApCsel 2:21 = 29), a lap csak az elsőt írja, szavazat nélkül. A `tsk` mindkettőt igazolja. Az állítás igaz, de hiányos; a kiolvasás a tartomány előtti kód.
+- **„A forráshelyen 46 / 7 TSK-találat”:** a szám az adatból jön, és a legalább 15 szavazatú utalásokat számolja (kézzel megszámolva egyezik); a `tsk` összesen 52, illetve 28 sort ad. A mondat a küszöböt nem mondja ki; régi sablonsor, a diff nem érinti.
+- **`ajanlas_miert` docstringje** (`szamitas/kereszthiv.py:124-125`) még azt írja, „Ahol a pár a táblában nincs, szavazat nélküli a cella”; ez ma csak akkor igaz, ha egy forráshely sem igazolt.
+- **Negatív szavazat tesztje:** kézzel épített modellen fut; valós adatú sorra (pl. Zsolt 90:7 az 1Móz 3:17-ből) nincs teszt. A vege4 lap helyesen adja.
+- **A brief `kovetkezo` mezője** még a 2. ellenőrzésre hivatkozik; a jelentésben a 2. kör besorolásának nincs külön szakasza, a tételek a „Mit tartalmaz a PR” táblában és a leletekben állnak.
+- **Saját eljárásom:** a megengedett körön túl `git diff --no-index … | grep` alakot használtam a diffen kívüli fájlokra (`adat/jeloltek.tsv`, `szamitas/kizart.py`, `megjelenites/md/kizart.py`, a próbalapok), és a próbalapokból a Minősítés tábláit olvastam ki. Mind csak olvasás. A `teszt_kereszthiv.py` futása 115 másodpercig tartott.
+
 <!-- FUGGETLEN -->
 
 ## Zárás
