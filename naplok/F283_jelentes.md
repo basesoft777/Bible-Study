@@ -1,6 +1,6 @@
 # F283 — jelentés: a kizárt helyek indoklásának olvasói alakjai (B76)
 
-**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: a módszerváltás 2. lépése (DT-F241y) kész. A három próbalapon a kizárt helyek indoklásában lapsoronként mérve: HAMART-001-en HF49 59 → 0, HF89 31 → 0, HF52 1 → 0. TEREMT-001: 0 → 0, ISTENTISZT-001: 0 → 0 (mindhárom fajtában).
+**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: a módszerváltás 2. lépése (DT1123) kész. A három próbalapon a kizárt helyek indoklásában lapsoronként mérve: HAMART-001-en HF49 59 → 0, HF89 31 → 0, HF52 1 → 0. TEREMT-001: 0 → 0, ISTENTISZT-001: 0 → 0 (mindhárom fajtában).
 
 *Alap: `f7913634` (a mérés alapja a main `385f160a`) · modell: claude-opus-5-5 · ág: `claude/f283-indoklas-olvasoi` · a mintaív a szerkesztőnél: „Igen, mehet” (DT-F283d); a 2–4. pont az integrátoré (DT-F283a–c)*
 
