@@ -11,39 +11,55 @@ nem számít, a kimenetben külön sorban áll.
 A döntés (helyenként)
     ÉL            az `idezet` normalizálva a lap látható szövegében áll (alapszabály). A normalizálás: HTML-megjegyzés és
                   -jelölés kiesik, a markdown-jelölés (`*`, `` ` ``, `|`, hivatkozás-cél) kiesik, az entitások feloldódnak,
-                  a szóközök összevonódnak. Tartalék: a nyers (csak szóköz-összevont) idézet a nyers lapban (a helylista a
-                  hibás jelölést magát is idézheti, pl. `>22:16</mark>>;`).
-    JAVÍTVA       az idézet eltűnt, és ez igazolható (forrásosztályonként; egyik út elég):
-                  sablon         a kulcs mai sablonmondata eltér a Z19-kori (908ba9b7) sablonmondattól, vagy a kulcs a lap
-                                 mai nyomában már nem áll;
+                  a szóközök összevonódnak; a lábjegyzet- és jegyzetjelek maszkolva az idézetben és a lapon is (E2: `(a)`..`(z)`,
+                  `[n]`, `<sup class="lj">`, `‹K1›`: a jel a szerkesztéssel csúszik, a hely élete nem azon múlik). Tartalék: a nyers
+                  (csak szóköz-összevont, maszkolt) idézet a nyers lapban (a helylista a hibás jelölést magát is idézheti).
+                  HELYTÁVÚ a számlálás (E5): egy csoport = (lap, kulcs, normalizált idézet); a csoportból annyi hely ÉL (a Z19-kori
+                  sor szerint az első n egyedi sor), ahány előfordulása az idézetnek a mai lapon ugyanannak a kulcsnak a soraiban van
+                  (a kulcs sorait a `<ID>_nyom.tsv` adja); a többi az eltűnt úton megy tovább. `-` kulcsú, vagy a mai nyomban nem
+                  álló kulcsú hely LAPTÁVÚ (`ok`: laptávú).
+    JAVÍTVA       az idézet eltűnt, és ez a MÉRT LAP saját állapotából igazolható (E6; egyik út elég):
+                  minden osztály   a kulcs a mai nyomban már nem áll (a hely kulcsa eltűnt a lapról);
+                  sablon         a kulcs a mai nyomban áll, de az idézet a soraiban nem: a kulcs mondata megváltozott;
+                                 (opcionálisan, `--sablon-tabla`: a mai táblabeli mondat a Z19-koritól eltér);
                   indoklas_mezo, proza
-                                 a mező a nyomban már nem áll, vagy a mező Z19-kori szövege (a Z19 nyom azonos sor+kulcs
-                                 sora) a mai lapon már nem áll (a mező forrása megváltozott);
-                  adat           az `idezet:B<nn>` bemenet sha256-ja az olvasási naplóban eltér a Z19-koritól, vagy a kulcs a
-                                 nyomban már nem áll.
-    ELTŰNT, OK NEM IGAZOLT  egyik út sem igazol; külön számot kap (nem_igazolt).
-Fajtánkénti felülírás: `FELTETELEK` (HF-azonosító -> függvény); jelenleg nincs olyan fajta, amelynél az alapszabály
-biztosan rosszat mondana (l. a táblát és az F282 jelentést).
+                                 a mező Z19-kori szövege (a Z19 nyom azonos sor+kulcs sora) a mai lapon már nem áll
+                                 (a mező forrása megváltozott);
+                  adat           az `idezet:B<nn>` bemenet sha256-ja az olvasási naplóban eltér a Z19-koritól.
+    ELTŰNT, OK NEM IGAZOLT  egyik út sem igazol; külön számot kap (nem_igazolt). A kapu a növekedését JELZÉSSEL listázza (nem HIBA).
+Fajtánkénti felülírás: `FELTETELEK` (HF-azonosító vagy `idezet=<címke>` -> függvény). Jelenleg egy sor van: az `ISMETLODO`
+gyűjtősor (HAMART 779: „összesen 56 hely”, 852: „összesen 31 hely”): az idézet nem szöveg, a minta (`baj`: `grep-minta: …`) a lapon
+való ismétlődése dönt: ÉL, ha a minta a mai lapon legalább 2-szer áll; az `ok` a mai és a Z19-kori előfordulásszámot írja.
 
 Forrásosztály (a helylista `kulcs` mezőjéből; az `osztaly`/`jelleg` csak a fajta azonosítására szolgál)
     adat           `idezet:B<nn>` (idézett adatszöveg: BDB, Károli stb.)
-    indoklas_mezo  `proza:indoklas*`, `proza:olvasoi_indoklas` (a döntésnapló indoklás-szövege a lapon, B76)
+    indoklas_mezo  `proza:indoklas*` (a `jeloltek.tsv` indoklása a lapon, B04, pl. `proza:indoklas_kh`) és `proza:olvasoi_indoklas`
+                   (az olvasói indoklás, B76)
     proza          egyéb `proza:<mező>`
-    sablon         a kulcs a mai vagy a Z19-kori sablontáblában áll
+    sablon         a kulcs a mai vagy a Z19-kori sablontáblában áll (az osztályozáshoz; a javítottságot a nyom igazolja)
     ismeretlen     minden más (`-` kulcs, nem sablontáblás kulcs)
 
 Használat
-    python eszkozok/lapgen_helyszam.py [--lapok DIR] [--ir] [--kapu] [--pr-torzs FILE]
-    --lapok DIR       a gyors próba kimeneti könyvtára: DIR/lexikon/<ID>_TUDOMANYOS.md és <ID>_nyom.tsv (alap: ~/.pardes/gyors_proba)
+    python eszkozok/lapgen_helyszam.py [--lapok DIR] [--general] [--ir] [--kapu] [--pr-torzs FILE]
+    --lapok DIR       a gyors próba kimeneti könyvtára: DIR/lexikon/<ID>_TUDOMANYOS.md és <ID>_nyom.tsv (alap: ~/.pardes/gyors_proba;
+                      `--general`-nál a munkafa saját könyvtára, `~/.pardes/helyszam/<munkafa>_<hash>`)
+    --general         a három lapot maga generálja a gyors próbával (`lapgen_gyors_proba.py`) a `--lapok` könyvtárba, a régi lapok
+                      törlése után; NEHÉZ FUTÁS (3 GB, gépsor kell: a push_elott.py teljes kapuja már sorban áll). A gyors próba
+                      kilépési kódja itt nem számít, csak a lapok megléte.
     --z19-lapok DIR   a Z19-kori lap könyvtára (alap: ~/.pardes/f267_gyors): a prózamező és az adat előző állapota
     --z19-ref REF     a Z19-kori sablontábla git-hivatkozása (alap: 908ba9b7)
-    --sablon-tabla F, --z19-sablon-tabla F, --helylista F, --tabla F
+    --sablon-tabla F  OPCIONÁLIS: a sablonmondat összevetése a Z19-kori táblával (alapból nincs: a nyom igazol). Ha megadod, az
+                      osztályozás is ezt a táblát használja (a futtató munkafa táblája nem biztos, hogy a lapot generált ágé!)
+    --z19-sablon-tabla F, --helylista F, --tabla F
                       a bemenetek és a kimenet útja (alap: a repó fájljai; főleg a teszthez)
     --hianyzo-kihagy  ha a --lapok alatt nincs mind a három lap és nyom: kilépés 0 „KIHAGYVA” üzenettel (a push_elott.py gyors
                       próbája); nélküle hívási hiba (2): a teljes kapu a friss lapot kéri (előbb a gyors próba)
     --ir              az `adat/lapgen_helyszam.tsv` megírása (a meglévő `ok` cellák megmaradnak)
     --kapu            a mai szám a commitolt táblához mérve: laponként az `elo` nem nőhet. Növekedés HIBA (1), kivéve, ha a
-                      munkafabeli tábla az érintett lap `osszes` sorának `ok` oszlopában `jóváhagyta: DT<n>`-t mond.
+                      munkafabeli tábla az érintett lap `osszes/osszes` sorának `ok` oszlopa jóváhagyást mond, a SZÁMHOZ KÖTVE (E4):
+                      `jóváhagyta: DT1234 (lap jóváhagyott száma: N)`; ágon a helyőrzős `DT-F<nn><betű>` is jó. A jóváhagyás csak
+                      addig érvényes, amíg az élő szám <= N; a szám nélküli alak nem érvényes; az `--ir` törli, ha az új szám N alá esik.
+                      A `nem_igazolt` helyek számának növekedése JELZÉS (nem HIBA), helyenként egy sorral.
                       Fogyás átmegy, és kiírja, hogy `--ir` kell. A viszonyítási tábla a `--alap-ref` (alap: origin/main)
                       és a HEAD merge-base-ének `adat/lapgen_helyszam.tsv`-je (hiányában a munkafabeli).
     --alap-ref REF    a `--kapu` viszonyítási ága
@@ -93,7 +109,9 @@ Z19_LAPOK = os.path.join('~', '.pardes', 'f267_gyors')
 Z19_REF = '908ba9b7'
 OSZLOPOK = ('lap', 'forrasosztaly', 'sulyossag', 'elo', 'javitva', 'nem_igazolt', 'kulso', 'ok')
 HELY_OSZLOPOK = ('konyvtar', 'lap', 'sor', 'kulcs', 'fajtak', 'sulyossag', 'osztaly', 'allapot', 'ok')
-JOVAHAGYAS_RX = re.compile(r'j[óo]v[áa]hagyta:\s*DT\d+')
+# A jóváhagyás alakja az `ok` cellában: `jóváhagyta: DT1234 (lap jóváhagyott száma: 5)`; ágon a helyőrzős `DT-F282a` is jó. A jóváhagyás
+# csak addig érvényes, amíg az élő szám <= a jóváhagyott szám; a szám nélküli (régi) alak nem érvényes.
+JOVAHAGYAS_RX = re.compile(r'j[óo]v[áa]hagyta:\s*(DT(?:\d+|-F\d+[a-z]?))\s*\(\s*(?:lap )?j[óo]v[áa]hagyott sz[áa]ma:\s*(\d+)\s*\)')
 MERCE_RX = re.compile(r'^Mérce:\s*hibahely\s+T/H/I\s+(\d+)/(\d+)/(\d+)\s*$')
 
 # Fajtánkénti felülírás: {'HF..': függvény(hely, kontextus) -> 'elo' | 'javitva' | 'nem_igazolt' | None}, egy sor indokkal.
@@ -109,20 +127,36 @@ def ws(szoveg):
     return re.sub(r'\s+', ' ', szoveg).strip()
 
 
+# A lábjegyzet- és jegyzetjelek maszkja (E2): a jel a szerkesztéssel csúszik (`(o)` -> `(p)`), a hely élete nem a jelen múlik.
+MASZK_RX = (
+    re.compile(r'\(\s*[a-z]{1,2}\s*\)'),              # (a)..(z), (aa): jegyzetjel a cellában vagy a szövegben
+    re.compile(r'\[\s*\d+\s*\]'),                      # [n]: lábjegyzetjel
+    re.compile(r'‹\s*[A-Z]{1,2}\d+\s*›'),               # ‹K1›, ‹E2›: közös-proveniencia jel
+)
+
+
+def maszk(szoveg):
+    for rx in MASZK_RX:
+        szoveg = rx.sub('', szoveg)
+    return ws(szoveg)
+
+
 def latszo(szoveg):
-    """A lap látható szövege: HTML-megjegyzés és -jelölés, markdown-jelölés ki, entitások fel, szóközök össze, NFC."""
+    """A lap látható szövege: HTML-megjegyzés és -jelölés, markdown-jelölés ki, entitások fel, szóközök össze, NFC; a lábjegyzet- és
+    jegyzetjelek maszkolva (`maszk`)."""
     s = re.sub(r'<!--.*?-->', '', szoveg, flags=re.S)
+    s = re.sub(r'<sup class="lj".*?</sup>', '', s, flags=re.S)   # a lábjegyzetjel (a `[n]` a linkben áll)
     s = re.sub(r'<br\s*/?>', ' ', s, flags=re.I)
     s = re.sub(r'<[^>]*>', '', s)
     s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
     s = re.sub(r'(?m)^\s*(?:#{1,6}\s+|>\s?)', '', s)
     s = re.sub(r'[*`|]', '', s)
     s = html.unescape(s)
-    return unicodedata.normalize('NFC', ws(s))
+    return unicodedata.normalize('NFC', maszk(ws(s)))
 
 
 def nyers(szoveg):
-    return unicodedata.normalize('NFC', ws(html.unescape(szoveg)))
+    return unicodedata.normalize('NFC', maszk(ws(html.unescape(szoveg))))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -202,20 +236,43 @@ def naplo_be(ut):
 
 
 class Lap:
-    """Egy lap egy könyvtárból: látható és nyers szöveg, nyom (kulcs-halmaz, (sor,kulcs)->szövegek), olvasási napló."""
+    """Egy lap egy könyvtárból: látható és nyers szöveg, sorai, nyom (kulcs-halmaz, kulcsonként a sorok, (sor,kulcs)->szövegek),
+    olvasási napló."""
 
     def __init__(self, konyvtar, azonosito):
         lex = os.path.join(os.path.expanduser(konyvtar), 'lexikon')
         md = olvas(os.path.join(lex, '%s_TUDOMANYOS.md' % azonosito))
         self.latszo = latszo(md)
         self.nyers = nyers(md)
+        self.sorok = md.split('\n')
         nyom = nyom_be(os.path.join(lex, '%s_nyom.tsv' % azonosito))
         self.van_nyom = nyom is not None
         self.kulcsok = {k for _s, k, _t in nyom} if nyom else set()
+        self.kulcs_sorok = {}
         self.mezok = {}
         for s, k, t in nyom or ():
             self.mezok.setdefault((s, k), []).append(t)
+            if s.isdigit():
+                self.kulcs_sorok.setdefault(k, set()).add(int(s))
         self.naplo = naplo_be(os.path.join(lex, '%s_olvasasi_naplo.tsv' % azonosito))
+        self._sor_cache = {}
+
+    def sor_latszo(self, n):
+        """Az `n`-edik (1-től) sor látható szövege, (látszó, nyers) párban."""
+        if n not in self._sor_cache:
+            nyers_sor = self.sorok[n - 1] if 0 < n <= len(self.sorok) else ''
+            self._sor_cache[n] = (latszo(nyers_sor), nyers(nyers_sor))
+        return self._sor_cache[n]
+
+    def kulcs_darab(self, kulcs, h):
+        """Az idézet előfordulásainak száma a `kulcs` soraiban (E5: a hely „élő darabjai” a kulcs soraiban)."""
+        q, n = latszo(h['idezet']), nyers(h['idezet'])
+        ossz_l = ossz_n = 0
+        for sor in self.kulcs_sorok.get(kulcs, ()):
+            l, ny = self.sor_latszo(sor)
+            ossz_l += l.count(q) if q else 0
+            ossz_n += ny.count(n) if n else 0
+        return ossz_l or ossz_n
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -234,18 +291,23 @@ def forrasosztaly(kulcs, sablon_mai, sablon_z19):
     return 'ismeretlen'
 
 
-def javitva_ok(h, osztaly, mai, z19, sablon_mai, sablon_z19):
-    """Az eltűnt idézet javítottságának igazolása: (igaz/hamis, indok). Egy út elég."""
+def javitva_ok(h, osztaly, mai, z19, sablon_mai, sablon_z19, tabla_osszevet=False):
+    """Az eltűnt idézet javítottságának igazolása: (igaz/hamis, indok). Egy út elég. Az igazolás a MÉRT LAP saját nyomából jön
+    (E6): a sablonmondat összevetése a Z19-kori táblával csak `tabla_osszevet` esetén (az a futtató munkafa táblája, nem a lapot
+    generált ágé)."""
     kulcs = h['kulcs']
     if kulcs in ('', '-'):
         return False, ''   # a helylistában nincs kulcs: a kulcsra épülő igazolás nem alkalmazható
     if mai.van_nyom and kulcs not in mai.kulcsok:
-        return True, 'a kulcs a mai nyomban már nem áll'
+        return True, 'a kulcs nem áll a lapon (a mai nyomban nincs)'
     if osztaly == 'sablon':
-        if kulcs in sablon_mai and kulcs in sablon_z19 and sablon_mai[kulcs] != sablon_z19[kulcs]:
-            return True, 'a sablonmondat megváltozott a Z19 óta'
-        if kulcs not in sablon_mai:
-            return True, 'a kulcs a mai sablontáblában nincs'
+        if mai.van_nyom and kulcs in mai.kulcsok:
+            return True, 'a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)'
+        if tabla_osszevet:
+            if kulcs in sablon_mai and kulcs in sablon_z19 and sablon_mai[kulcs] != sablon_z19[kulcs]:
+                return True, 'a sablonmondat megváltozott a Z19 óta (táblaösszevetés)'
+            if kulcs not in sablon_mai:
+                return True, 'a kulcs a megadott sablontáblában nincs'
     elif osztaly in ('proza', 'indoklas_mezo'):
         if z19 is not None:
             regi = [latszo(t) for t in z19.mezok.get((h['sor'], kulcs), ()) if t.strip()]
@@ -258,25 +320,88 @@ def javitva_ok(h, osztaly, mai, z19, sablon_mai, sablon_z19):
     return False, ''
 
 
-def dont(h, osztaly, hf, mai, z19, sablon_mai, sablon_z19):
-    """(állapot, ok) egy helyre: 'elo' / 'javitva' / 'nem_igazolt'."""
-    if hf in FELTETELEK:
-        v = FELTETELEK[hf](h, mai)
-        if v is not None:
-            return v, 'FELTETELEK[%s]' % hf
+def minta_darab(lap, minta):
+    """A gyűjtősor mintájának előfordulásszáma a lap látható szövegében (regex; ha nem fordul, szó szerinti)."""
+    if lap is None:
+        return None
+    try:
+        return len(re.findall(minta, lap.latszo))
+    except re.error:
+        return lap.latszo.count(minta)
+
+
+def ismetlodo_minta(h):
+    """A gyűjtősor mintája a helylista `baj` (vagy `reszlet`) mezőjéből: a `grep-minta:` utáni rész a következő `;`-ig, a záró
+    zárójeles magyarázat nélkül. None, ha nincs."""
+    for mezo in ('baj', 'reszlet'):
+        m = re.search(r'grep-minta:\s*([^;]+)', h.get(mezo, ''))
+        if m:
+            minta = re.sub(r'\s*\([^)]*\)\s*$', '', m.group(1)).strip()
+            if minta:
+                return minta
+    return None
+
+
+def ismetlodo_feltetel(h, mai, z19):
+    """E3: az `ISMETLODO` gyűjtősor (a „minta a lapon ismétlődik” hely) ÉL, ha a minta a mai lapon legalább 2-szer áll. Az `ok`
+    a mai és a Z19-kori előfordulásszámot írja. Ha a minta a Z19-lapon sem ismétlődött, a minta nem igazolható: nem_igazolt."""
+    minta = ismetlodo_minta(h)
+    if minta is None:
+        return None
+    ma, regi = minta_darab(mai, minta), minta_darab(z19, minta)
+    ok = 'minta %r: mai %d×, Z19-kori %s×' % (minta, ma, '?' if regi is None else regi)
+    if regi is not None and regi < 2:
+        return 'nem_igazolt', ok + ' (a Z19-lapon sem ismétlődött: a minta nem igazolható)'
+    if ma >= 2:
+        return 'elo', ok
+    return 'javitva', ok + ' (az ismétlés megszűnt)'
+
+
+# Fajtánkénti felülírás: {kulcs: függvény(h, mai, z19) -> (állapot, ok) | None}; a kulcs `HF..` (a fajta azonosítója) vagy
+# `idezet=<szöveg>` (a fajtátlan gyűjtősorok: az idézet mezőjük egy címke). Az alapszabály (idézet a lapon áll) helyett dönt, ha nem
+# None-t ad. Új sor csak az indokával együtt kerülhet ide.
+FELTETELEK = {
+    # HAMART 779 és 852 (összesen 56, ill. 31 hely): az idézet `ISMETLODO`, nem szöveg: a minta (`baj`) a lapon való ismétlődése dönt,
+    # nem az idézet állása; a hely egynek számít, ahogy a helylista sora.
+    'idezet=ISMETLODO': ismetlodo_feltetel,
+}
+
+
+def feltetel(h, hf):
+    return FELTETELEK.get(hf) or FELTETELEK.get('idezet=%s' % h['idezet'].strip())
+
+
+def talalt(h, mai):
+    """Az idézet (normalizálva) a lap látható szövegében áll-e."""
     q = latszo(h['idezet'])
-    if (q and q in mai.latszo) or (h['idezet'].strip() and nyers(h['idezet']) in mai.nyers):
-        return 'elo', ''
-    ok, indok = javitva_ok(h, osztaly, mai, z19, sablon_mai, sablon_z19)
+    return bool((q and q in mai.latszo) or (h['idezet'].strip() and nyers(h['idezet']) in mai.nyers))
+
+
+def dont(h, osztaly, hf, mai, z19, sablon_mai, sablon_z19, tabla_osszevet=False):
+    """(állapot, ok, talált) egy helyre: 'elo' / 'javitva' / 'nem_igazolt'; `talált`: az idézet a lapon áll (az E5 csoportosítás
+    ebből indul). A csoportszabály (E5) a `merd`-ben követi."""
+    f = feltetel(h, hf)
+    if f is not None:
+        v = f(h, mai, z19)
+        if v is not None:
+            return v[0], v[1], False
+    if talalt(h, mai):
+        return 'elo', '', True
+    ok, indok = javitva_ok(h, osztaly, mai, z19, sablon_mai, sablon_z19, tabla_osszevet)
     if ok:
-        return 'javitva', indok
-    return 'nem_igazolt', 'eltűnt, igazolás nélkül'
+        return 'javitva', indok, False
+    return 'nem_igazolt', 'eltűnt, igazolás nélkül', False
 
 
 def merd(lapok_dir, helyek=None, fajtak=None, z19_dir=Z19_LAPOK, z19_ref=Z19_REF, sablon_mai=None, sablon_z19=None,
-         azonositok=LAPOK):
+         azonositok=LAPOK, tabla_osszevet=False):
     """[{lap, sor, kulcs, fajtak, sulyossag, osztaly, allapot, ok, hf}] minden helyre (a `kulso` helyek `allapot=kulso`).
-    A lapok hiánya BemenetHiba."""
+    A lapok hiánya BemenetHiba.
+
+    Csoportszabály (E5): az ÉL a kulcs soraiban mért darabszám szerint helytávú. Egy csoport = (lap, kulcs, normalizált idézet),
+    ahol a kulcs nem `-`, és a mai nyomban áll. A csoportból annyi hely ÉL, ahány helyen az idézet a mai lapon a kulcs soraiban
+    áll; a Z19-kori (sor szerinti) sorrendben az első n egyedi sor kap ÉL-t (az azonos soron lévő, azonos idézetű találatok egy helynek számítanak az előfordulás szempontjából), a többi az eltűnt-úton megy tovább (javítva / nem igazolt).
+    Kulcs nélküli (`-`) vagy a nyomban nem álló kulcsú hely laptávú (`ok`: laptávú)."""
     helyek = helylista_be() if helyek is None else helyek
     fajtak = fajta_terkep() if fajtak is None else fajtak
     sablon_mai = sablon_szovegek(olvas(SABLONTABLA)) if sablon_mai is None else sablon_mai
@@ -289,21 +414,43 @@ def merd(lapok_dir, helyek=None, fajtak=None, z19_dir=Z19_LAPOK, z19_ref=Z19_REF
         except BemenetHiba:
             z19[i] = None
     ki = []
+    csoportok = {}
     for h in helyek:
         if h['lap'] not in mai:
             continue
         osztaly = forrasosztaly(h['kulcs'], sablon_mai, sablon_z19)
         hf = fajtak.get((h['kulcs'], h['osztaly'], h['jelleg']), '')
         if h['alap'] == 'kulso':
-            allapot, ok = 'kulso', 'nem a lapon látszik'
+            allapot, ok, van = 'kulso', 'nem a lapon látszik', False
         else:
-            allapot, ok = dont(h, osztaly, hf, mai[h['lap']], z19[h['lap']], sablon_mai, sablon_z19)
-        tobbszor = mai[h['lap']].latszo.count(latszo(h['idezet'])) if latszo(h['idezet']) else 0
-        if allapot == 'elo' and tobbszor > 1:
-            ok = 'többértelmű: az idézet %d× áll a lapon' % tobbszor
-        ki.append({'lap': h['lap'], 'sor': h['sor'], 'kulcs': h['kulcs'], 'fajtak': h['fajtak'],
-                   'sulyossag': h['sulyossag'], 'osztaly': osztaly, 'allapot': allapot, 'ok': ok, 'hf': hf,
-                   'tobbszor': tobbszor})
+            allapot, ok, van = dont(h, osztaly, hf, mai[h['lap']], z19[h['lap']], sablon_mai, sablon_z19, tabla_osszevet)
+        d = {'lap': h['lap'], 'sor': h['sor'], 'kulcs': h['kulcs'], 'fajtak': h['fajtak'], 'sulyossag': h['sulyossag'],
+             'osztaly': osztaly, 'allapot': allapot, 'ok': ok, 'hf': hf}
+        ki.append(d)
+        if van:
+            m = mai[h['lap']]
+            if h['kulcs'] in ('', '-') or not m.van_nyom or h['kulcs'] not in m.kulcsok:
+                d['ok'] = 'laptávú'
+            else:
+                csoportok.setdefault((h['lap'], h['kulcs'], latszo(h['idezet'])), []).append((d, h))
+    for (lap, kulcs, _q), tagok in csoportok.items():
+        m = mai[lap]
+        n = m.kulcs_darab(kulcs, tagok[0][1])
+        tagok.sort(key=lambda t: int(t[1]['sor']) if t[1]['sor'].isdigit() else 0)   # a rendezés stabil: a Z19-kori sorrend
+        elo_sorok = []   # a Z19-kori sor szerinti egyedi helyek (két találat ugyanazon a soron ugyanazon idézeten egy előfordulás)
+        for _d, h in tagok:
+            if h['sor'] not in elo_sorok:
+                elo_sorok.append(h['sor'])
+        elo_sorok = set(elo_sorok[:n])
+        for d, h in tagok:
+            if h['sor'] in elo_sorok:
+                continue
+            ok, indok = javitva_ok(h, d['osztaly'], m, z19[lap], sablon_mai, sablon_z19, tabla_osszevet)
+            szoveg = 'a csoportban (%d hely) az idézet a kulcs soraiban a mai lapon %d× áll' % (len(tagok), n)
+            if ok:
+                d['allapot'], d['ok'] = 'javitva', '%s; %s' % (szoveg, indok)
+            else:
+                d['allapot'], d['ok'] = 'nem_igazolt', '%s, igazolás nélkül' % szoveg
     return ki
 
 
@@ -332,6 +479,14 @@ def osszesit(dontesek, lapok=LAPOK):
     return szam, kulso
 
 
+def jovahagyas_torol(ok, elo):
+    """Az `--ir` szabálya (E4): a jóváhagyás törlődik, ha az új szám kisebb a jóváhagyottnál (ne ragadjon a következő növekedésre)."""
+    m = JOVAHAGYAS_RX.search(ok)
+    if m and elo < int(m.group(2)):
+        return ws((ok[:m.start()] + ok[m.end():]).strip(' ;,'))
+    return ok
+
+
 def sorok_keszit(dontesek, regi_ok=None, lapok=LAPOK):
     """A táblasorok (listák) a fejléc nélkül. `regi_ok`: {(lap, osztaly, sulyossag): ok} a megőrzendő cellákhoz."""
     regi_ok = regi_ok or {}
@@ -344,7 +499,7 @@ def sorok_keszit(dontesek, regi_ok=None, lapok=LAPOK):
                 if not v and not (o == 'osszes' and s == 'osszes'):
                     continue
                 v = v or [0, 0, 0]
-                sorok.append([l, o, s, v[0], v[1], v[2], '-', regi_ok.get((l, o, s), '')])
+                sorok.append([l, o, s, v[0], v[1], v[2], '-', jovahagyas_torol(regi_ok.get((l, o, s), ''), v[0])])
         for s in SULYOK + ('osszes',):
             if kulso.get((l, s)):
                 sorok.append([l, 'kulso', s, '-', '-', '-', kulso[(l, s)], regi_ok.get((l, 'kulso', s), '')])
@@ -361,13 +516,22 @@ def tabla_szoveg(dontesek, lapok_dir, regi_ok=None, ts=None):
 
 
 def tabla_be(szoveg):
-    """({lap: elo} az `osszes/osszes` sorokból, {(lap, osztaly, sulyossag): ok})."""
+    """({lap: elo} az `osszes/osszes` sorokból, {(lap, osztaly, sulyossag): ok}); a `nem_igazolt` számokat a `tabla_nem_igazolt` adja."""
     elo, ok = {}, {}
     for s in tsv_be(szoveg):
         ok[(s['lap'], s['forrasosztaly'], s['sulyossag'])] = s.get('ok', '')
         if s['forrasosztaly'] == 'osszes' and s['sulyossag'] == 'osszes' and s['elo'].isdigit():
             elo[s['lap']] = int(s['elo'])
     return elo, ok
+
+
+def tabla_nem_igazolt(szoveg):
+    """{lap: nem_igazolt} a tábla `osszes/osszes` soraiból."""
+    ki = {}
+    for s in tsv_be(szoveg):
+        if s['forrasosztaly'] == 'osszes' and s['sulyossag'] == 'osszes' and s['nem_igazolt'].isdigit():
+            ki[s['lap']] = int(s['nem_igazolt'])
+    return ki
 
 
 def elo_laponkent(dontesek):
@@ -394,8 +558,10 @@ def alap_tabla_szoveg(alap_ref, tabla_ut):
     return olvas(tabla_ut), 'a munkafabeli tábla (az alapon még nincs tábla)'
 
 
-def kapu_dont(mai_elo, alap_elo, munka_ok, leiras=''):
-    """(kilépési kód, üzenetek): laponként az `elo` nem nőhet; növekedés csak a munkafabeli tábla `jóváhagyta: DT…` jegyével."""
+def kapu_dont(mai_elo, alap_elo, munka_ok, leiras='', dontesek=None, alap_nem_igazolt=None, mai_nem_igazolt=None):
+    """(kilépési kód, üzenetek): laponként az `elo` nem nőhet; növekedés csak a munkafabeli tábla `jóváhagyta: DT… (lap jóváhagyott
+    száma: N)` jegyével, és csak amíg az élő szám <= N (E4). A `nem_igazolt` növekedése JELZÉS (nem HIBA): `dontesek` nem üres, akkor
+    helyenként egy sor (E6)."""
     uzenetek, kod, fogyott = [], 0, False
     for l in LAPOK:
         if l not in alap_elo:
@@ -404,18 +570,31 @@ def kapu_dont(mai_elo, alap_elo, munka_ok, leiras=''):
             continue
         m, a = mai_elo.get(l, 0), alap_elo[l]
         if m > a:
-            if JOVAHAGYAS_RX.search(munka_ok.get((l, 'osszes', 'osszes'), '')):
-                uzenetek.append('RENDBEN  %s: %d -> %d (nőtt, de a táblában „%s”)' % (
-                    l, a, m, munka_ok[(l, 'osszes', 'osszes')]))
+            ok = munka_ok.get((l, 'osszes', 'osszes'), '')
+            j = JOVAHAGYAS_RX.search(ok)
+            if j and m <= int(j.group(2)):
+                uzenetek.append('RENDBEN  %s: %d -> %d (nőtt, de a táblában „%s”, és %d <= %s)' % (l, a, m, j.group(0), m, j.group(2)))
+            elif j:
+                uzenetek.append('HIBA  %s: az élő hibahelyek száma nőtt: %d -> %d, és a jóváhagyás (%s) csak %s-ig érvényes' % (
+                    l, a, m, j.group(1), j.group(2)))
+                kod = 1
             else:
                 uzenetek.append('HIBA  %s: az élő hibahelyek száma nőtt: %d -> %d, jóváhagyás nélkül (a tábla `ok` oszlopában '
-                                '`jóváhagyta: DT…` kell)' % (l, a, m))
+                                '`jóváhagyta: DT… (lap jóváhagyott száma: N)` kell)' % (l, a, m))
                 kod = 1
         elif m < a:
             fogyott = True
             uzenetek.append('RENDBEN  %s: %d -> %d (fogyott)' % (l, a, m))
         else:
             uzenetek.append('RENDBEN  %s: %d (változatlan)' % (l, m))
+    for l in LAPOK:
+        mai_n = (mai_nem_igazolt or {}).get(l)
+        alap_n = (alap_nem_igazolt or {}).get(l)
+        if mai_n is not None and alap_n is not None and mai_n > alap_n:
+            uzenetek.append('JELZÉS  %s: a „nem igazolt” helyek száma nőtt: %d -> %d (nem HIBA; a helyek lent)' % (l, alap_n, mai_n))
+            for d in dontesek or ():
+                if d['lap'] == l and d['allapot'] == 'nem_igazolt':
+                    uzenetek.append('JELZÉS    %s sor %s [%s] %s: %s' % (l, d['sor'], d['kulcs'], d['fajtak'], d['ok']))
     if fogyott and kod == 0:
         uzenetek.append('A szám fogyott: `python eszkozok/lapgen_helyszam.py --lapok <DIR> --ir` kell a tábla frissítéséhez.')
     return kod, uzenetek
@@ -488,7 +667,8 @@ def main(argv=None):
     ap.add_argument('--general', action='store_true', help='a három lapot maga generálja a gyors próbával a `--lapok` (alap: a munkafa saját) könyvtárba')
     ap.add_argument('--z19-lapok', default=Z19_LAPOK)
     ap.add_argument('--z19-ref', default=Z19_REF)
-    ap.add_argument('--sablon-tabla', default=SABLONTABLA, help='a mai sablontábla (teszthez)')
+    ap.add_argument('--sablon-tabla', default=None,
+                    help='opcionális: a sablonmondat összevetése e mai táblával a Z19-kori táblával; alapból nincs (a javítottságot a mért lap nyoma igazolja)')
     ap.add_argument('--z19-sablon-tabla', help='a Z19-kori sablontábla fájlja a git-hivatkozás helyett (teszthez)')
     ap.add_argument('--helylista', default=HELYLISTA)
     ap.add_argument('--tabla', default=TABLA)
@@ -523,7 +703,8 @@ def main(argv=None):
         helyek = helylista_be(a.helylista)
         z19_sablon_ = sablon_szovegek(olvas(a.z19_sablon_tabla)) if a.z19_sablon_tabla else None
         dontesek = merd(lapok_dir, helyek=helyek, z19_dir=os.path.expanduser(a.z19_lapok), z19_ref=a.z19_ref,
-                        sablon_mai=sablon_szovegek(olvas(a.sablon_tabla)), sablon_z19=z19_sablon_)
+                        sablon_mai=sablon_szovegek(olvas(a.sablon_tabla or SABLONTABLA)), sablon_z19=z19_sablon_,
+                        tabla_osszevet=bool(a.sablon_tabla))
     except BemenetHiba as hiba:
         print('HIBA: %s' % hiba, file=sys.stderr)
         return 2
@@ -554,7 +735,9 @@ def main(argv=None):
             print('HIBA: %s' % hiba, file=sys.stderr)
             return 2
         print('kapu: viszonyítás: %s; a lapok kora: %s' % (leiras, lap_kor(lapok_dir)), file=ki)
-        k, uzenetek = kapu_dont(elo, tabla_be(alap_szoveg)[0], munka_ok, leiras)
+        szam_, _k = osszesit(dontesek)
+        mai_ni = {l: szam_.get((l, 'osszes', 'osszes'), [0, 0, 0])[2] for l in LAPOK}
+        k, uzenetek = kapu_dont(elo, tabla_be(alap_szoveg)[0], munka_ok, leiras, dontesek, tabla_nem_igazolt(alap_szoveg), mai_ni)
         for u in uzenetek:
             print(u, file=ki)
         kod = max(kod, k)
