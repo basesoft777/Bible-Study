@@ -1,18 +1,18 @@
 # F284 — az enyhe kör A csomagja (K25 + G4 + G5 + G8; a G7 az F285-be): jelentés
 
-**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: az A csomag a saját alapjához (D13) 172 → 138 élő helyet hagy a három lapon, ebből **33 igazoltan eltűnt** (≥ 30), a G7 nélkül (DT-F284a); a G4, G5, G8 egyetlen helye sem maradt élő.
+**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: az A csomag a saját alapjához (D13) 172 → 140 élő helyet hagy a három lapon, ebből **32 igazoltan eltűnt** (≥ 30), a G7 nélkül (DT-F284a); a G4, G5, G8 egyetlen helye sem maradt élő, a lapon minden „… kereszthivatkozása innen: X” forráshelyét a megnevezett tábla igazolja (gépi kapu, DT-F284c).
 
-`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/vege4 (0ffbb800, a csomag végső kódja; a vege3-mal (dfbb39f2) helyre azonos); helyenként: naplok/F284_meres.tsv | ts=2026-12-09T16:20`
+`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/vege5 (1be5dd43, a csomag végső kódja, a K29-kör után); helyenként: naplok/F284_meres.tsv | ts=2026-12-09T16:07`
 
 | lap | alap élő | vége élő | igazoltan eltűnt | „nem igazolt” lett |
 |---|---|---|---|---|
 | TEREMT-001 | 22 | 18 | 4 | 0 |
 | HAMART-001 | 129 | 109 | 20 | 0 |
-| ISTENTISZT-001 | 21 | 11 | 9 | 1 |
-| összesen | 172 | 138 | **33** | 1 |
+| ISTENTISZT-001 | 21 | 13 | 8 | 0 |
+| összesen | 172 | 140 | **32** | 0 |
 
-- Okcsoportonként (köztes próbák, élő T/H/I): alap 22/129/21 → K25 22/129/21 → G4 22/125/20 → G5 18/118/14 → G8 18/109/11. Az élő hely fogyása: G4 5, G5 17, G8 12 (ebből 1 „nem igazolt”); a mintaív becslése G4 6, G5 17, G8 12 volt. A javítókör után (vege3) a helyállapot egyetlen helyen sem változott a G8 utánihoz képest.
-- A „nem igazolt” hely (ISTENTISZT, 1Móz 25:21, „nem derül ki, melyik helyről mutat ide”) a lapon kézzel nézve javult: a cella közös jegyzetbe került, „(f) A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.”; a helyszám a jegyzetszöveget nem igazolja, ezért nem számít (F241-K27).
+- Okcsoportonként (köztes próbák, élő T/H/I): alap 22/129/21 → K25 22/129/21 → G4 22/125/20 → G5 18/118/14 → G8 18/109/11 → 1. és 2. javítókör 18/109/11 → K29-kör 18/109/13. Az élő hely fogyása: G4 5, G5 17, G8 12; a mintaív becslése G4 6, G5 17, G8 12 volt.
+- A K29-kör két ISTENTISZT-helyet visszaadott az élők közé, helyesen: a „nem derül ki, melyik helyről mutat ide” helyeken (1Móz 25:21 ← ApCsel 2:21, Károli-cella; és a 1286. sor, `s6.miert.tsk_karoli.hely_nelkul`) a G8 a jelölt-adat forráshelyét tette ki, de azt a megnevezett tábla nem igazolja, ezért a forráshely ismét nem jelenik meg (DT-F284c). Előtte a 33-ból az egyik ilyen hely számított eltűntnek, a másik „nem igazolt” volt.
 - Élő maradt a csomag területén: a G7 négy helye (`kolofon.megjeloles`, TEREMT 3, HAMART 1; F241-K28) és a G10 két helye (`s9.tanu.ki.kor`, adatlépés, nem e csomagé).
 - A régi detektorok bukásszáma minden próbán változatlan: 3/65/7.
 - A kiadott `lexikon/` lap nem változott (a diff nem érinti).
@@ -39,6 +39,8 @@
 | F284.22 | 2. ellenőrzés 1. | a TSK-cellában csak a TSK-ból igazolt forráshely áll (DT-F284b (1)) |
 | F284.23 | 2. ellenőrzés 2. | tipográfiai mínuszjel a szavazatban (`s6.miert.szavazat.negativ` jelölősor; DT-F284b (2)) |
 | F284.24 | 2. ellenőrzés | a `Miert` docstring |
+| F284.26–F284.29 | dokumentum | DT-F284b, a mérés, a 3. ellenőrzés jelentése, F241-K29 |
+| F284.30–F284.31 | F241-K29 (DT-F284c) | a vegyes TSK–Károli és a Károli-cellák címkéje az igazoló gyűjteményt mondja (TSK: `b44_par_szavazatok`; Károli-KH: `b43_karoli_kh` megerősített sorai), különben forráshely nélkül; gépi kapu (`szamitas/kereszthiv._forras_kapu`, `KapuHiba`) minden „… innen: X” cellára; teszt: `teszt_kereszthiv.CimkeEsKapu` |
 | F284.15, F284.19, F284.25 | térkép | `TERKEP.md` |
 
 Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
@@ -60,7 +62,7 @@ Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 - **Mintaíven kívüli esetek, a három lapon nem jelennek meg:** üres tanútáblánál a tanúk forrásmondata elmarad (korábban akkor is kiíródott); a 4.7 két nem jóváhagyott kombinációjánál és a szótári alak nélküli SECE-sornál (3.2) a generátor `KapuHiba`-val megáll, a mondat ilyenkor mintaként a szerkesztő elé megy. A 3.2 javasolt mondatmintája (`s4.p7.nincs_lista.<nyelv>.csak_strong`: „**{strong}** — *a forrás nem tárgyalja* *(a SECE szólista nem ad hozzá héber/görög megfelelőt)*”) a B csomag mintaívére vár.
 - **A TSK-tábla kulcsa KJV-számozású.** `scope=Préd 9:3–9:6 | forras=konkordancia/Karoli_versmegfeleltetes.tsv (KEZI sorok) és konkordancia/TSK_kereszthivatkozasok.tsv (1Móz 6:5 sorai) | ts=2026-12-09` A Préd 9:5 (Károli) a KJV 9:3-nak felel meg (`konkordancia/Karoli_versmegfeleltetes.tsv`), ezért az „1Móz 6:5 → Préd 9:3 = 21” a Préd 9:5 sor szavazata: helyes, nem adateltérés (az 1. ellenőrzés és a besorolás ezt félreolvasta).
 - **Több forráshelyes TSK-sorok: a jelölt-adat egyik forráshelye a TSK-táblában nem igazolt** `scope=HAMART-001, TSK-forrású minősítési sorok | forras=adat/jeloltek.tsv × konkordancia/TSK_kereszthivatkozasok.tsv a B34-megfeleltetéssel (bemenet/kereszthiv.b44_par_szavazatok), a végrehajtó sorlistája a c2f83e32 után | ts=2026-12-09` — 14 sor; a cellából a nem igazolt forráshely kiesett (F284.22, DT-F284b (1)), az adat nem változott (lelet): az 1Móz 4:11 esett ki a 3Móz 26:20, 26:36, 5Móz 28:23, 28:24, 28:65, 28:66 sorából; az 1Móz 4:12 az 5Móz 28:15, 28:20, 29:19, 29:21 sorából; az 1Móz 6:13 az 1Pét 3:19, 3:20, 2Pét 2:5 sorából; az 1Móz 6:12 a Zsid 11:7 sorából. A TEREMT-001 és az ISTENTISZT-001 sorain forráshely nem esett ki.
-- **Negatív és nulla szavazat** (DT-F284b (2)): a HAMART-on a Zsolt 90:7, 90:9, Mt 22:12 sora „… az 1Móz 3:17 (olvasói szavazat: −1).”, a Róm 14:2 sora „… az 1Móz 3:18 (olvasói szavazat: 0).”; a TSK-tábla igazolt értékei, tipográfiai mínuszjellel.
+- **Negatív és nulla szavazat** (DT-F284b (2)) `scope=HAMART-001, az 1Móz 3:17 és 3:18 TSK-utalásai | forras=konkordancia/TSK_kereszthivatkozasok.tsv (eszkozok/lekerdez.py tsk) és a vege4 próbalap | ts=2026-12-09`: a HAMART-on a Zsolt 90:7, 90:9, Mt 22:12 sora „… az 1Móz 3:17 (olvasói szavazat: −1).”, a Róm 14:2 sora „… az 1Móz 3:18 (olvasói szavazat: 0).”; a TSK-tábla igazolt értékei, tipográfiai mínuszjellel.
 
 ## A G7 (F241-K28)
 
@@ -273,14 +275,28 @@ Megjegyzések, nem eltérések:
 - **A brief `kovetkezo` mezője** még a 2. ellenőrzésre hivatkozik; a jelentésben a 2. kör besorolásának nincs külön szakasza, a tételek a „Mit tartalmaz a PR” táblában és a leletekben állnak.
 - **Saját eljárásom:** a megengedett körön túl `git diff --no-index … | grep` alakot használtam a diffen kívüli fájlokra (`adat/jeloltek.tsv`, `szamitas/kizart.py`, `megjelenites/md/kizart.py`, a próbalapok), és a próbalapokból a Minősítés tábláit olvastam ki. Mind csak olvasás. A `teszt_kereszthiv.py` futása 115 másodpercig tartott.
 
-<!-- FUGGETLEN -->
+## A K29-kör (a javítókör-korlát fölött, DT-F284c)
+
+*Az integrátor döntése (local_06616e3b, a felhasználó felhatalmazásával): „(A). A hamis forráshelyet ez az ág tette a lapra, ezért ez a PR nem mehet be vele.” Új független ellenőrzés nem indul; a bizonyíték a gépi kapu, a gyors próba és a helyszám. Tartomány: `05001651..1be5dd43` (F284.30–F284.31, egy commitban: a címke és a kapu ugyanabban a függvényben köt össze).*
+
+`scope=a három lap minden „… kereszthivatkozása innen: X” cellája | forras=a gyors próba ~/.pardes/f284/vege5 (1be5dd43; a kapu a generálásban fut) és a végrehajtó cellalistája | ts=2026-12-09T16:05`
+
+- A gépi kapu (`_forras_kapu`) a három lapon nem bukott; `teszt_kereszthiv.py` 42 OK (a `CimkeEsKapu`: a négy címkeág, a Károli-cella két esete, a kapu 3 átmenő és 4 bukó esete), `teszt_kizart.py` 31 OK; osztálykapu: új 0, elavult 0, jóváhagyás nélküli új sor 0; új sablonsor nincs.
+- Az ISTENTISZT-en 28 cella változott (a TEREMT és a HAMART cellái nem): TSK-ra váltott 5 (ApCsel 2:38; Mk 16:15, 16:16; ApCsel 10:34, 10:35); Károli-ra váltott 6 (Gal 1:23 ← ApCsel 9:21; Gal 4:6, Róm 2:6–2:9 ← 1Pét 1:17); forráshely nélküli „TSK és Károli” 6 (1Sám 13:13, 13:14, Zsolt 89:21, 89:22, Jón 1:5, 1Móz 3:15); forráshely nélküli Károli-cella 11 (Róm 3:13, Jak 3:8, 2Sám 7:9, Zsolt 113:3, 114:2, 1Móz 25:21–26). A „mindkettő igazolja” 4 sor (1Kor 6:11, Róm 2:10, 2:11, Zsid 12:28) változatlan.
+- A 3. ellenőrzés 2. tétele (a negatív szavazat lelet forrás-sora) ebben a körben javult.
+
 
 ## Zárás
 
-<!-- ZARAS -->
+- **Mi készült:** K25 (az ANTROP-001 bemenete 0 hibás), G4, G5, G8; két javítókör (1. ellenőrzés 7, 2. ellenőrzés 4 tétel) és a K29-kör; a G7 az F285-be (DT-F284a; a címkék: F241-K28 (A)).
+- **Mérce:** 172 → 140 élő hely, 32 igazoltan eltűnt (≥ 30, D13); a régi detektorok 3/65/7, változatlan; a kiadott `lexikon/` nem változott.
+- **Ellenőrzés:** 3 független ellenőrzés (ELTÉRÉS 7 → 4 → 2); a korlát fölötti K29-kör bizonyítéka a gépi kapu és a gyors próba; a `/code-review high` a 2. ellenőrzés előtt (sorrend-eltérés, l. „Code-review”).
+- **Döntések:** DT-F284a, DT-F284b, DT-F284c (`dontesek/uj/f284-a-csomag.md`).
+- **Nyitott:** a G7 és a 3.2 `.csak_strong` mondatmintája (F285 mintaíve); a HF83 (F283); a kiesett, nem igazolt forráshelyek a jelölt-adatban (lelet, F286).
+- **Teljes kapu:** egyszer, a végső fejen; a kimenete a PR leírásában. **Merge:** az integrátoré (DT1127 nem teljesül).
 
 ## Munkaidő (D4, a tervező gazda 5)
 
 | nap | idő | tartalom |
 |---|---|---|
-| 2026-12-09 | 13:33– | indulás, átadó, alap; a kód (Sonnet) 13:36–14:20; mérés, K28 |
+| 2026-12-09 | 13:33–16:10 | indulás, átadó, alap; a kód (Sonnet) 13:36–14:20; mérés, K28; 1. ellenőrzés és javítókör (14:40–15:30); 2. ellenőrzés és kör (15:30–15:55); 3. ellenőrzés, K29-kör (15:55–16:07) |

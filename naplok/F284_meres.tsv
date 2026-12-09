@@ -1,4 +1,4 @@
-# scope=helyenkénti döntés az F282 helylistája (294 hely) minden helyére, két lapkönyvtáron (TUDOMANYOS nézet): f284_alap (f430c2bc, külön munkafa, ~/.pardes/f284/alap) és f284_vege (0ffbb800, a csomag végső kódja; utána csak dokumentum és a sablontábla egy dontes mezője változik; ~/.pardes/f284/vege4) | forras=naplok/F267_olvasoi_talalatok.tsv × <lapok>/lexikon/<ID>_TUDOMANYOS.md + _nyom.tsv, eszkozok/lapgen_helyszam.py --hely-tsv | ts=2026-12-09T16:20
+# scope=helyenkénti döntés az F282 helylistája (294 hely) minden helyére, két lapkönyvtáron (TUDOMANYOS nézet): f284_alap (f430c2bc, külön munkafa, ~/.pardes/f284/alap) és f284_vege (1be5dd43, a csomag végső kódja, a K29-kör után; ~/.pardes/f284/vege5) | forras=naplok/F267_olvasoi_talalatok.tsv × <lapok>/lexikon/<ID>_TUDOMANYOS.md + _nyom.tsv, eszkozok/lapgen_helyszam.py --hely-tsv | ts=2026-12-09T16:07
 konyvtar	lap	sor	kulcs	fajtak	sulyossag	osztaly	allapot	ok
 f284_alap	TEREMT-001	7	proza:negativ_kriterium	proza	S2	proza	elo	
 f284_alap	TEREMT-001	23	proza:kivonat	proza	S1	proza	elo	
@@ -569,8 +569,8 @@ f284_vege	ISTENTISZT-001	1062	s4.p14.hamis.cim	sablon	S2	sablon	javitva	a kulcs 
 f284_vege	ISTENTISZT-001	1099	proza:miert_fontos	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
 f284_vege	ISTENTISZT-001	1107	s5.hid.par	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
 f284_vege	ISTENTISZT-001	1130	s5.magyarazat	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
-f284_vege	ISTENTISZT-001	1230	-	jeloles,sablon	S2	ismeretlen	nem_igazolt	eltűnt, igazolás nélkül
-f284_vege	ISTENTISZT-001	1286	s6.miert.tsk_karoli.hely_nelkul	jeloles,sablon;atfedes	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1230	-	jeloles,sablon	S2	ismeretlen	elo	laptávú
+f284_vege	ISTENTISZT-001	1286	s6.miert.tsk_karoli.hely_nelkul	jeloles,sablon;atfedes	S2	sablon	elo	
 f284_vege	ISTENTISZT-001	1292	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
 f284_vege	ISTENTISZT-001	1306	s7.hatokor	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
 f284_vege	ISTENTISZT-001	1388	proza:indoklas	proza	S2	indoklas_mezo	elo	
