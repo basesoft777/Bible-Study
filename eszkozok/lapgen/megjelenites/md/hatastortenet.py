@@ -357,10 +357,16 @@ def _tanu_lab(ny, sorok):
     többes számú alak."""
     szerepel = {t.forras for t in sorok}
     nevek = tuple(ny.s(kulcs) for f, kulcs in _TANU_LAB_FORRAS if f in szerepel)
-    kulcs = 's9.tanu.lab.verslanc' if TanuForras.CHAIN_LINEAGE in szerepel else 's9.tanu.lab'
-    if len(nevek) == 1:
-        return ny.s(kulcs + '.egy', forras=nevek[0])
-    return ny.s(kulcs, forrasok=nevek)
+    egy, verslanc = len(nevek) == 1, TanuForras.CHAIN_LINEAGE in szerepel
+    # a mintaív (F280, 4.7) két alakot hagyott jóvá: egy forrás verslánc nélkül, több forrás verslánccal; a másik két
+    # kombináció mondata nincs jóváhagyva: a generátor nem találgat, a kérdés a szerkesztőé (1. ellenőrzés 5.)
+    if egy and not verslanc:
+        return ny.s('s9.tanu.lab.egy', forras=nevek[0])
+    if not egy and verslanc:
+        return ny.s('s9.tanu.lab.verslanc', forrasok=nevek)
+    raise KapuHiba('9.: a tanúk forrásmondata a(z) %s forráskombinációra a mintaívben nincs (jóváhagyott alak: egy '
+                   'forrás verslánc nélkül, több forrás verslánccal); a szerkesztő elé megy, a generátor nem találgat'
+                   % ', '.join(sorted(f.value for f in szerepel)))
 
 
 def _tanuk(iro, ny, tk):

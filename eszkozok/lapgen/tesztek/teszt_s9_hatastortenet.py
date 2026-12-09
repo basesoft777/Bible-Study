@@ -345,12 +345,26 @@ class TanuForrasMondat(unittest.TestCase):
         self.assertIn('a HistoricalChristianFaith kommentár-adatbázis, a Sefaria, a Glossa Ordinaria jegyzetei és a '
                       'Chain Lineage Browser.', lab)
 
-    def test_egy_forras_verslanccal_es_tobb_forras_anelkul(self):
-        self.assertTrue(self._lab(TanuForras.CHAIN_LINEAGE).startswith('*A tanúk forrása: a Chain Lineage Browser. '))
-        self.assertIn('a versláncok adata', self._lab(TanuForras.CHAIN_LINEAGE))
-        lab = self._lab(TanuForras.HCF, TanuForras.SEFARIA)
-        self.assertTrue(lab.startswith('*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis és a Sefaria. '))
-        self.assertNotIn('verslánc', lab)
+    def test_a_ket_jovahagyatlan_kombinacio_megall(self):
+        """Egy forrás verslánccal (csak a Chain Lineage Browser) és több forrás verslánc nélkül: a mondat a mintaívben
+        nincs, a generátor egyértelmű hibával megáll (1. ellenőrzés 5.)."""
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        for forrasok in ((TanuForras.CHAIN_LINEAGE,), (TanuForras.HCF, TanuForras.SEFARIA),
+                         (TanuForras.HCF, TanuForras.GLOSSA)):
+            with self.assertRaises(KapuHiba) as hiba:
+                self._lab(*forrasok)
+            self.assertIn('a mintaívben nincs', str(hiba.exception))
+            self.assertIn('a szerkesztő elé megy', str(hiba.exception))
+
+    def test_a_jovahagyatlan_sablonsorok_nincsenek_a_tablaban(self):
+        ny_ = ny()
+        for kulcs in ('s9.tanu.lab', 's9.tanu.lab.verslanc.egy'):
+            self.assertFalse(ny_.s.van(kulcs), kulcs)
+
+    def test_a_harom_lap_jovahagyott_alakban_all(self):
+        for azonosito in ('TEREMT-001', HAMART, ISTENTISZT):
+            sorok = [lathato(s) for s in szakasz_sorai(azonosito) if '*A tanúk forrás' in lathato(s)]
+            self.assertEqual(len(sorok), 1, azonosito)
 
 
 class Mondatok(unittest.TestCase):
