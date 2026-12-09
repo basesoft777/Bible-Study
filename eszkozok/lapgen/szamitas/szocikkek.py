@@ -443,6 +443,10 @@ def _versenkenti(f, nyelv, sajat):
     hozzarendelt = sum(s.egy + s.tobb for s in vannak)
     if vannak and hozzarendelt and max(s.helyek for s in vannak) > konfig.VERSENKENTI_KIS:
         kovetkeztetes = fok(sum(s.egy for s in vannak) / hozzarendelt)
+        # a „minden helyén” (mintaív 9.5) csak akkor, ha minden hely egy jelentésű: a hozzárendelés nélküli hely
+        # kizárja, és a régi fok-sor felső foka áll (F291, T:853: a tehóm 33 egy + 2 nem rendelt helye)
+        if kovetkeztetes is Fok.MIND and sum(s.egy for s in vannak) != sum(s.helyek for s in vannak):
+            kovetkeztetes = Fok.SZINTE
     return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes)
 
 
@@ -555,7 +559,7 @@ def _kartyak(f, sajat, heber):
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])
     kartya_lap.kiejtes_menet(kartyak, latott, f.kiejtes.szoveg_heber_kiejtes if heber
-                             else f.kiejtes.szoveg_gorog_kiejtes)
+                             else f.kiejtes.szoveg_kartya_kiejtes_gorog)
     forras = None if heber else kartya_sz.thayer_forras(f.forditasok)
     return tuple(kartya_sz.modell(f.b, kk, None if heber else kartya_sz.ubs_sor(f, kk.strong), forras)
                  for kk in kartyak)
