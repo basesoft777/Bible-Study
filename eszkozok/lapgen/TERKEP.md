@@ -122,7 +122,7 @@
 - **bemenet/nyelvi_hatter** — a 4.8 pont (Nyelvi háttér) görög részének bemenetei.
   ny: Hivatkozasok, b25_hivatkozasok(), modul_hash(), Lsj, b26_lsj(), b77_lsj_forras_javitas(), LxxDontesek, b37_lxx_dontesek(), RokonIrasok, b24_rokon_irasok(), irott_alakok(), RokonAlak, RokonSor, Visszhang, b38_visszhang() · imp: bemenet/jegyzek, bemenet/szavak, konfig, szoveg
 - **bemenet/olvasoi_indok** — B76: a döntésnapló indoklásának kézzel írt olvasói alakja (F241.5b, D15 (1)).
-  ny: indok_hash(), lathato_reszek(), OlvasoiIndoklasok, b76_olvasoi_indoklasok() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/nyelv, bemenet/vizsgalt, szokincs · kulcs: fej(1) · →sz fej
+  ny: indok_hash(), lathato_reszek(), egyversu(), olvasoi_hibak(), OlvasoiIndoklasok, b76_olvasoi_indoklasok() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/nyelv, bemenet/vizsgalt, szokincs · kulcs: fej(1) · →sz fej
 - **bemenet/szakirodalom** — a vitatott pontok lektorált szakirodalma (B40, `adat/vitatott_forrasok.tsv`).
   ny: VitatottForras, b40_vitatott_forrasok() · imp: bemenet/jegyzek
 - **bemenet/szavak** — a héber és a görög szöveg szavai a kiejtésükkel: egy kiejtés-szolgáltatás.
