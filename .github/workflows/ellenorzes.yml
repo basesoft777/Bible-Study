@@ -589,3 +589,5 @@ jobs:
         run: python eszkozok/teszt_f280_gyoker.py
       - name: F283 olvasoi indoklas kapu teszt
         run: python eszkozok/teszt_f283_indoklas.py
+      - name: F282 helyszam teszt
+        run: python eszkozok/teszt_lapgen_helyszam.py

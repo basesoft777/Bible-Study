@@ -44,6 +44,7 @@ A mintaív 11. szakaszának 6–7. sora és az adatlépések (G6, G11: 8.1–8.2
 ## 4. Elfogadási feltételek
 
 - Az F282 helyszáma laponként fogy; a csomag fajtáinak helyei 0-ra, vagy a maradék kérdésként a jelentésben.
+- **Menet (DT1126):** az új lapmondatok egy mintaíven mennek a szerkesztő elé; ugyanaz a gazda-vonal, mint az F284-é; merge a gazdától a DT1127 feltételeivel, különben az integrátortól. A visszamérés küszöbét az F284 eredménye után az integrátor írja ide.
 - A régi kapuk találata nem nő; a kiadott HAMART-lap nem változik (ha változna: ⛔ C5); CI zöld.
 
 ## 5. Döntésnapló
