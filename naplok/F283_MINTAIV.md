@@ -35,6 +35,7 @@ A `jeloltek.tsv` nem változik (DT28, D13 (b)). Az új alak a B76 táblába ker�
 - *ma:* a Károli „romlás”-csoport szava (romlás) ezekben a versekben a H4893 szót fordítja; (l) (m)
   *(l) A motívum saját szava a versekben nem áll. (m) A kritérium szava nélkül a versek nem tartoznak a motívumba.*
 - *új:* a Károli „romlás” szócsaládjába tartozó szó ebben a versben a מִשְׁחַת (mischat, „romlottság”) szót fordítja; a motívum saját szava nem áll a versben. A kritérium szava nélkül a vers nem tartozik a motívumba.
+- *talált hiba (a javítókörben, az 1. ellenőrzés 2. tétele):* a példa szótári alakja rossz homonima. A 3Móz 22:25-ben a מָשְׁחָת (máschát, H4893b) áll, a מִשְׁחַת a H4893a (Ézs 52:14). A tábla sora a helyes alakot viseli; a minta elve nem változott.
 
 **2. példa: csoport (4Móz 5:21, a közös ok alapján kizárt 8 vers)**
 - *ma:* a Károli „átok”-csoport szava (átok) ezekben a versekben a H0423 szót fordítja; (l) (m)
