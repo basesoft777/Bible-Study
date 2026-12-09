@@ -458,6 +458,9 @@ _TAKARITAS = (
     (re.compile(r',\s*,'), ','),
     (re.compile(r'(?<=\S)[ \t]{2,}'), ' '),
     (re.compile(r'(?<=\S)\s+([,.;:)])'), r'\1'),
+    # a Thayer-forrás félvers- és hasábjele kapcsos zárójelben („1Kor 3:17{b}”, „1231{b}. o.”): a betű a számhoz tapad
+    # (F241 D19, F286 H:1119, H:1148)
+    (re.compile(r'(?<=\d)\{([a-d])\}'), r'\1'),
 )
 
 

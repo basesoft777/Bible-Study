@@ -269,6 +269,10 @@ def lxx_lemmak(b):
 _SECE_OSZLOPOK = ('Strong_padded', 'Teljes_szocikk')
 _SECE_MEZO_RX = {'G': re.compile(r'\sHebrew:\s(.*?)\sDerivation:'), 'H': re.compile(r'\sGreek:\s(.*?)\sDerivation:')}
 _SECE_CIMSZO_VEG = ' ('
+# A SECE szólistájának forráshibái (F241 D19, F286 H:1216): {(Strong, a forrás alakja): a javított alak}. A κατάρα héber
+# megfelelője a forrásban עָלָה („felmenni”, H5927); a Macula (héber kötetei) a κατάρα-t 23-szor a קְלָלָה-hoz (H7045),
+# 2-szer az אָלָה-hoz (H0423), 2-szer a מְאֵרָה-hoz illeszti, a H5927-hez egyszer sem: a forrás az alef helyett ajint írt.
+_SECE_JAVITAS = {('G2671', 'עָלָה'): 'אָלָה'}
 _ALAP_HOSSZ = 5
 _SZARMAZAS_RX = re.compile(r'\((G\d{4})\)')
 
@@ -307,8 +311,9 @@ def b28_sece(b):
                     continue
                 lista = []
                 for elem in m.group(1).split(','):
-                    if elem.strip() and elem.strip() not in lista:
-                        lista.append(elem.strip())
+                    elem = _SECE_JAVITAS.get((sor[st], elem.strip()), elem.strip())
+                    if elem and elem not in lista:
+                        lista.append(elem)
                 if lista:
                     megfelelok[sor[st]] = tuple(lista)
         return Sece(b, megfelelok, tuple(cimszavak))
