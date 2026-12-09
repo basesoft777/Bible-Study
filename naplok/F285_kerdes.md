@@ -16,3 +16,13 @@
 **Ajánlás:** a küszöb **20** eltűnt élő hely a három lapon összesen (a becslés közepének kb. 77%-a, az F284 arányával), a D13 szabályaival: a csomag saját alapjához mérve, „nem igazolt” hely nem számít bele (F241-K27), az F283 helyei sem.
 
 **Ha más a válasz:** a küszöböt ide és az IRANYITAS-ba kérem; addig a kódot nem indítom, csak olvasok, és az F284 merge-ére várok.
+
+## F241-K31 — a mintaív 10. adatfajtái és a brief `ir` listája · `var` · 2026-12-09
+
+**Kérdés.** A mintaív 10. szakasza négy adatfajtát a csomagba sorol (HF56: a Thayer-szócikk tagolása, B14; HF82: a BDB-gyök töredéke; HF95: ragozott igealak a szótári alak helyén; HF116: a kiejtés „epikaleomai”), de a brief `ir` listájában adattábla csak az `adat/visszhang_tanuk.tsv`. Javíthatom-e ezek hordozó tábláját?
+
+**Miért most:** a csomag élő helyei az F284 végső lapjain (`~/.pardes/f284/vege5_helyek.tsv`, manual összevetés) kb. 26, ebből 6 ezen a négy fajtán áll (H:1147, I:555, H:2042, H:2190, H:2199, I:922). Nélkülük a csomag elérhető hozama kb. 20, épp a küszöb (F241-K30); a D14 13 indoklás-helyéből csak az számít, amit a csomag okcsoportja javít.
+
+**Ajánlás:** (1) ha a mérés szerint az ok a generátorban van, a kódban javul (`eszkozok/lapgen/` az `ir`-ben); (2) ha az ok adat, a javítás csak az `adat/` alatti javító- vagy kivételtáblába kerül (`manual` proveniencia, írás előtt sor-összevetés), a `konkordancia/` nyers forrása nem változik; a konkrét tábla és sor a jelentésbe kerül. (3) Ha a javítás a hat helyen túl más motívum lapját is érintené, az ⛔.
+
+**Addig:** a négy fajtához nem nyúlok; a csomag többi része megy.
