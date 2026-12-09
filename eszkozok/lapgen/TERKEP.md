@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-149 modul (ebből 54 teszt); 1143 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1112. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+149 modul (ebből 54 teszt); 1144 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1113. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -207,7 +207,7 @@
 - **md/kartya** — a 4.2 Mélységi szócikk kártyái.
   ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(75), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
 - **md/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés (S5).
-  ny: olvasoi(), min_olvasoi(), miert(), indok_darab(), indok_cella(), megjelenit() · imp: ertekek, konfig, md/iro, md/keret, md/lxx, szoveg · kulcs: cim(1), k3(1), s6(54), s6.min.lelet.*, szam(1) · →sz 3, 6, 6 Minősítés, keret
+  ny: olvasoi(), min_olvasoi(), miert(), indok_darab(), indok_cella(), megjelenit() · imp: ertekek, konfig, md/iro, md/keret, md/lxx, szoveg · kulcs: cim(1), k3(1), s6(55), s6.min.lelet.*, szam(1) · →sz 3, 6, 6 Minősítés, keret
 - **md/keret** — a szakaszok közös kerete: címsor, a generált blokk nyitó és záró jelölője.
   ny: szamozott_cim(), szakasz_cim(), szakasz_horgony(), blokk_nyit(), blokk_zar(), olvasoi_bekezdes() · imp: konfig, md/iro, szoveg · kulcs: cim(1) · →sz keret
 - **md/kizarasok** — a kizárt és vizsgált versek melléklete (külön nézet: `<ID>_KIZARASOK.md`).
@@ -368,7 +368,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s6.hatokor`(4): md/kereszthiv:_hatokor
 - `s6.hely`(1): hibafajta:(modul); md/kereszthiv:_minosites,megjelenit; md/kizart:_hely
 - `s6.indok`(1): md/kereszthiv:_indok; md/kizart:indok_cella
-- `s6.miert`(16): md/kereszthiv:(modul),miert
+- `s6.miert`(17): md/kereszthiv:(modul),_szavazat,miert
 - `s6.min`(26): md/kereszthiv:(modul),_minosites,_par,indok_cella,min_olvasoi; md/kizart:(modul),indok_cella
 - `s6.motivum`(1), `s6.strong`(2): md/kereszthiv:indok_darab
 - `s6.olvasoi`(2): md/kereszthiv:olvasoi
@@ -401,7 +401,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s9.usz`(39): md/hatastortenet:_usz
 - `s9.utalas`(1): md/hatastortenet:_mondat
 - `s9.versek`(2): md/hatastortenet:_cella,_usz,_versek
-- `szam`(1): md/kereszthiv:miert; md/kizart:_okok; md/lxx:szamnev
+- `szam`(1): md/kereszthiv:_szavazat; md/kizart:_okok; md/lxx:szamnev
 - `szamnev.*` (10): csak előtaggal: `szamnev.*`
 - `tartalom.*` (3): md/eleje:megjelenit_tartalom
 
