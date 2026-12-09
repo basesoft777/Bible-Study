@@ -427,6 +427,14 @@ class Kiejtes:
             return None
         return self._b.forrasszoveg('B13' if gepi else 'B12', 'kiejtes', ' '.join(ki), szo)
 
+    def szoveg_kartya_kiejtes_gorog(self, szo):
+        """A görög (Thayer-) kártya kiejtés-pótlásának kiejtője: a szövegben álló héber szó a héber kiejtővel, a többi a
+        görög kiejtővel (F291, HF56, I:555: a görög átíró a héber betűket változatlanul adta vissza, így a lapon
+        „פ עַל פ (פ על פ)”, „שֵׁם נִקְרָא (שם נקרא)” állt)."""
+        if re.match(kiejtes_szoveg.HEBER, szo):
+            return self.szoveg_heber_kiejtes(szo)
+        return self.szoveg_gorog_kiejtes(szo)
+
     def szoveg_gorog_kiejtes(self, szo):
         """Egy szövegben álló görög szó vagy szókapcsolat kiejtése szavanként (a régi `kiejtes_szoveg.gorog_kiejtes`): ha
         a szó a rövid szótár vagy a kétnyelvű szótár címszava (egyetlen Strong-számmal, és a kiírt alak maga a lemma),
