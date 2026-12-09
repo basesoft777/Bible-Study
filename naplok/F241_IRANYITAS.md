@@ -85,6 +85,11 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Javítandó a G2 PR első commitjában** (ugyanaz a fájl, D9): a `jóváhagyta: DT-F280b` szó nem állhat olyan sor ok-jában, amelynek mondatát a mintaív nem hagyta jóvá, mert az osztálykapu bővülés-tesztje a jóváhagyás szerint válogat. Az ágon a 69., 88., 92. sor (`s4.p14.modszer.mind`, `s4.p6.tars.mind`, `s4.p6.tars.ures.mind` VALTOZAT, az egyelemű eset, N-F280a) és a 138., 144. sor (`s9.usz.bevezeto.nulla`, `.szopar.nulla`: csak a záró mondat a mintaívé, az első kettő a régi bevezető): az ok a jóváhagyott részt nevezze meg (pl. „a .mind mondat: DT-F280b; az egyelemű eset: N-F280a”), a „jóváhagyta” szó nélkül. A 91. sor (`s4.p6.tars.ures.mind` EGYEZT) ok-ja: „analógia; a mintaív szó szerint nem írja le”.
 - **Ellenőrizendő:** a mintaív a `.nulla` mondatot n=1 példával mutatja (I:1421), a kód a nem tematikus n=1 esetet a `.egy`/`.egy.elter` sorra küldi (`hatastortenet.py` 278–279), így a `.nulla` csak n≥2-re fut; ha a mintaív példája így a lapon nem jelenhet meg, a jelentés egy sora mondja ki.
 
+### D13 — az F284 visszamérése a saját alapjához (az integrátor, local_06616e3b, 2026-12-09)
+- **A lista** (DT1126): az F282 merge-kori élő helyei (#1143, `adat/lapgen_helyszam.tsv`): T/H/I 22/129/21, a HAMART-ból 82 az indoklás-mezőé (F283, #1135).
+- **A „legalább 30 eltűnt hely”** az F284 saját hozama: a csomag elején mért alap (a `F284_VEGREHAJTO_BRIEF.md` `~/.pardes/f284/alap`, a kiinduló fejen) és a vége közti különbség, a három lapon összesen. Az F283 indoklás-helyei ebbe nem számítanak, akkor sem, ha az F283 a csomag előtt vagy közben megy be; az alap ezért a kiinduló fejen mérődik, és az ág menet közben nem rebase-el a main-re (ha mégis kell, az alap újramérendő, és a jelentés mindkettőt mutatja). A „nem igazolt” hely nem számít bele (F241-K27).
+- **A jelentés első sora:** alap → vége laponként, és a különbség a 30-hoz mérve. 30 alatt ⛔ megállás, a kérdés ide (`F241-K<n>`, `var`).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
