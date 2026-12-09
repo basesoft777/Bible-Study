@@ -32,6 +32,7 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `lap_befagyasztas.tsv` | `id` | kézzel, a felhasználó döntésével (2.59) |
 | `lap_kuszob.tsv` | `id` | **generált** — `eszkozok/kuszob.py --ir` (2.85, DT1036) |
 | `sablon_osztalykapu_ismert.tsv` | `kulcs` + `szabaly` | félgenerált — `eszkozok/sablon_osztalykapu.py --ismert-ir`, az `ok` kézzel (2.86, F275) |
+| `lapgen_helyszam.tsv` | `lap` + `forrasosztaly` + `sulyossag` | félgenerált — `eszkozok/lapgen_helyszam.py --ir`, az `ok` kézzel (2.87, F282) |
 | `visszaeses_elfogadas.tsv` | `id` + `kategoria` | kézzel, az integrátor vagy a szerkesztő döntésével (2.76) |
 
 ---
@@ -3014,6 +3015,32 @@ az alap listáján nem állt, kivéve, ha az `ok` mezője a szerkesztő jóváha
 `zaj (ágszűrés)`, `zaj (a hibafajta mintája durva)` vagy `zaj (próbakombináció)` lehet. **Mit nem mér:** a lapon ténylegesen megjelenő szöveget (a próbaérték nem a lap adata; a generátor ágai, pl. a „0” vagy
 „1” elágazás, a táblán nem látszanak, ezért a `zaj` sor nem bizonyítja, hogy a hiba nem jön létre); a tartalmi hibát (rossz állítás,
 nem illő mondat); az adatból jövő kódot (pl. motívum-azonosító a mezőértékben).
+
+### 2.87 `lapgen_helyszam.tsv` — a lapon látható, még élő hibahelyek száma, a kapu alapvonala (F282, 2026-12-09)
+
+**Félgenerált** tábla: a számokat az `eszkozok/lapgen_helyszam.py --ir` írja, az `ok` mezőt kézzel töltjük (csak a jóváhagyás).
+Oka: a kör mércéje (DT1123) nem a gyors próba hibafajta-találata, hanem a Z19 friss olvasás helylistájának
+(`naplok/F267_olvasoi_talalatok.tsv`) azon helyei, amelyek a mai lapon még látszanak. A szkript a helylista minden sorára (a `kulso`
+alapú, nem a lapon látszó helyek kivételével) három lap `TUDOMANYOS` nézetén és `<ID>_nyom.tsv`-jén dönt: `elo` / `javitva` /
+`nem_igazolt` (eltűnt, ok nem igazolt). Az `elo` helytávú: egy (lap, kulcs, idézet) csoportból annyi hely él, ahány előfordulása
+az idézetnek a mai lapon ugyanannak a kulcsnak a soraiban áll; a szabály és a döntés részletei a szkript docstringjében.
+
+| Oszlop | Tartalom |
+|---|---|
+| `lap` | `TEREMT-001`, `HAMART-001`, `ISTENTISZT-001`, vagy az `OSSZES` pseudo-lap |
+| `forrasosztaly` | `sablon` / `indoklas_mezo` / `proza` / `adat` / `ismeretlen` (a helylista `kulcs`-ából), `kulso` (a nem a lapon látszó helyek külön sora), `osszes` (osztályonkénti összeg) |
+| `sulyossag` | `S1`..`S4` vagy `osszes` |
+| `elo`, `javitva`, `nem_igazolt` | a helyek száma állapotonként (`kulso` sornál `-`) |
+| `kulso` | a `kulso` helyek száma (a többi sornál `-`) |
+| `ok` | üres, vagy a jóváhagyás: `jóváhagyta: DT<nnnn> (lap jóváhagyott száma: N)` (ágon a helyőrző `DT-F<nn><betű>`); csak a lap `osszes/osszes` sorában értelmes |
+
+Az első sor `# scope=… | forras=… | ts=…` proveniencia-megjegyzés.
+**Kulcs:** `lap` + `forrasosztaly` + `sulyossag`. **Kapu (`lapgen_helyszam.py --kapu`, push_elott.py F282):** laponként az `elo`
+(a `osszes/osszes` sor) az alap (a merge-base) táblájához mérve nem nőhet; a növekedés HIBA, kivéve, ha a munkafabeli tábla `ok`
+cellája számhoz kötött jóváhagyást visz, és az élő szám nem haladja meg a jóváhagyott `N`-t. Az `--ir` a jóváhagyást törli, ha az új
+szám `N` alá esik. A `nem_igazolt` növekedése JELZÉS (nem HIBA). **Mit nem mér:** a lap tartalmi helyességét; a helylista (Z19) nem
+tartalmaz új hibát (az új hibát a gyors próba hibafajta-kapui mérik); a sorszám-eltolódás miatti átfedéseket (két találat ugyanazon a soron
+egy helynek számít).
 
 ## 3. Integritási szabályok
 

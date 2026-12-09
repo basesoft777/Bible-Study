@@ -7,13 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: fut
 ag: claude/f282-helyszam-merce
 alap: e43de6aa
 merce_vakfolt: a lista után keletkezett új hibahelyet a szám nem látja (a Z19 helylistát követi); azt csak a záró friss olvasás (F286) hozza
 szerkeszto_szava: „túl keveset javult” / „tarthatatlan hogy órákig tartó folyamatok során csak néhány hiba tűnik el, valahol rossz a módszer” / „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: egyetlen, gépileg számolt, laponként csak fogyó szám a lapon látható élő hibahelyekről, lap × forrásosztály szerint; minden generátor-PR első sora ezt mondja, és a CI veti össze
-kovetkezo: "indítás: a 241 generátor-gazda 4 (VPS), a G2 PR-ja után"
+kovetkezo: "az integrátor: a workflow-sor rátolása az ágra (naplok/F282_jelentes.md „A CI-bekötés”), a K27 válasza, utána a merge"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/KULSO_MODSZER_2026-12-09/fable_valasz.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/F267_olvasoi_talalatok.tsv, naplok/F267_hibafajtak.tsv, naplok/F267_jelentes.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/TERKEP.md]
 ir: [naplok/F282_jelentes.md, naplok/F282_kerdes.md, eszkozok/lapgen_helyszam.py, eszkozok/teszt_lapgen_helyszam.py, adat/lapgen_helyszam.tsv, eszkozok/lapgen_gyors_proba.py, eszkozok/push_elott.py, dontesek/uj/f282-helyszam-merce.md]
 fugg: []
