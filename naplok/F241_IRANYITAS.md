@@ -90,6 +90,10 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A „legalább 30 eltűnt hely”** az F284 saját hozama: a csomag elején mért alap (a `F284_VEGREHAJTO_BRIEF.md` `~/.pardes/f284/alap`, a kiinduló fejen) és a vége közti különbség, a három lapon összesen. Az F283 indoklás-helyei ebbe nem számítanak, akkor sem, ha az F283 a csomag előtt vagy közben megy be; az alap ezért a kiinduló fejen mérődik, és az ág menet közben nem rebase-el a main-re (ha mégis kell, az alap újramérendő, és a jelentés mindkettőt mutatja). A „nem igazolt” hely nem számít bele (F241-K27).
 - **A jelentés első sora:** alap → vége laponként, és a különbség a 30-hoz mérve. 30 alatt ⛔ megállás, a kérdés ide (`F241-K<n>`, `var`).
 
+### D14 — az F283 (#1135) után maradt 13 indoklás-mező-hely a gazda-vonalé (az integrátor, local_06616e3b, 2026-12-09)
+- **Mért** (az F283 folytató, a `lapgen_helyszam.py` az ág lapjain, a main `adat/lapgen_helyszam.tsv`-jéhez mérve): a HAMART-001 élő helye 129 → 66; az indoklás-mezőé 75 → 13 (S2 33 → 2, S3 38 → 8, S4 4 → 3). Az F283 ígérete (HF49, HF89, HF52 → 0) teljesült; a maradék 13 más fajta. (Az F282 PR-ja 82 indoklás-helyet írt, az ág mérése 75-öt; az eltérést nem vizsgáltuk.)
+- **Döntés:** a 13 hely a DT1126 listáján élő marad; a gazda-vonal viszi. Az F285 briefjének első lépése (a G6 és a G11 okának mérése) ezeket is besorolja: ami a B csomag okcsoportjába tartozik, ott javul; a többi külön sorként a jelentésbe kerül, és ide kérdés (`F241-K<n>`, `var`). A lap kiadhatóságához (DT1126) ezek is kellenek. Az F284-et nem érinti (D13).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
