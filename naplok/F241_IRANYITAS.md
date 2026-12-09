@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_b40a6dd8-b440-44a1-89b3-4e56e4901acf (indult 2026-12-09 18:19; előd: local_06616e3b). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_4ac5f7b6-3bf7-4f5b-9013-303c45477db9 (indult 2026-12-09 22:56; előd: local_b40a6dd8). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -110,6 +110,17 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **A szerkesztő:** „vezényeld le este az generátor javitást”. A K34 kérdéseire: (1) „Igen, ma este”; (2) „Latin, különben eredeti”; (3) „Igen, javítsuk” (a kérdések szövege: `F291_C_CSOMAG_BRIEF.md` 3.).
 - **A sorrend:** az F285 (#1156) merge-e → a gazda 6 egyszer lefuttatja a teljes kaput a main-en (új bukásnál előbb javító PR) → a gazda 6 az F291-et (C csomag) viszi, közben az F286 olvasó (local_8fa02b6f, VPS) a main-en olvas. A két session a VPS gépsorában sorban fut, egymás folyamatát nem állítja le.
 - **Az F291 menete** (technikai döntések, az integrátor, local_b40a6dd8): a küszöb a C.0-ban mért „eltűnik” helyek száma (a K32 tanulsága: előbb az ok, utána a küszöb); egy független ellenőrzés csak az adatdiffre, legfeljebb egy javítókör; a teljes kapu egyszer, a PR előtt (generált adattábla, a három lapon túl hat; DT919). A D16 ellenőr nélküli menete csak az F285-re szólt.
+
+### D18 — a kiadott HAMART-001 javító kiadása soron kívül (szerkesztői döntés, az integrátoron át, 2026-12-09)
+- **Mért (az integrátor, local_b40a6dd8):** a `lexikon/` lapjait az új generátor írja (`general.py --cel lexikon`, F241.2); az F286 20 igazolt hamis HAMART-S1 helyéből 17 szó szerint áll a kiadott `lexikon/HAMART-001_TUDOMANYOS.md`-ben; az ISTENTISZT 6 és a TEREMT 1 igazolt hamis S1-e a kiadott változatukban szó szerint nem áll.
+- **A szerkesztő:** „de a hamart már úgyis ki lett adva”; a kérdésre („Javítsuk a kiadott HAMART 17 hamis állítását soron kívül, egy javító kiadással az F291 után?”): „Igen, soron kívül”.
+- **A menet:** `F292_HAMART_JAVITO_KIADAS_BRIEF.md`, mind a 20 hely; a kiadás a C5 szerint a szerkesztő nézésével. A menetet a D19 felülírja: a javítás az okonkénti menetbe olvad. A K35 többi része (a mérce bővítése, a többi S1) a szerkesztőre vár.
+
+### D19 — okonkénti javítás a teljes F286-listán, egy gazda-láncon, reggelig (szerkesztői döntés, 2026-12-09 kb. 21:50) — felülírja a D17 F291-menetét és a D18 menetét
+- **A szerkesztő:** „most komolyan? aza cél javitsuk már ki a lapokat és a generátort. és pár darab javitással elszórakozunk több oldalt. érdekes most rögtön éátni a hibákat amikert eddig nem”; „miért most derül ki?”; „reggelre legyen javitva a generátor és az oldalak”.
+- **A menet** (a DT1053 „mondatfajtánként, nem észrevett hibánként” visszaállítása; az integrátor, local_b40a6dd8): egy gazda-lánc (gazda 7, local_b334e914; csere esetén gazda 8, local_3708bc6f) a teljes F286-listán (`naplok/F286_olvasoi_talalatok.tsv`, 185 látható hely) és az F291 tételein, okok szerint csoportosítva, a sok helyet vivő okkal kezdve, a kiadott HAMART-tal előre. Nincs csomagonkénti küszöb, brief-kör és független ellenőr; okcsoportonként commit + push, a végén egy teljes kapu és egy PR. Az F292 ebbe olvad; a HAMART kiadása (C5) a menet végén, a szerkesztő reggeli nézésével.
+- **Új lapmondat** csak a hamis mondat helyére; az integrátor hagyja jóvá (IRANY 1. pont: „te hagyod jóvá”), a szerkesztő reggel a listán látja. A PR leírása okcsoportonként sorolja a lap új vagy megváltozott mondatait az adatforrásukkal; az integrátor a merge előtt mindegyik adatállítását a lap adatával veti össze.
+- **Utána:** záró friss olvasás (záró olvasó 2, local_6345ba79, VPS, az F286 módszerével) a merge után.
 
 ## Nyitott kérdések
 

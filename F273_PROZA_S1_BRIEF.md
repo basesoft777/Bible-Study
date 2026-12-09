@@ -17,7 +17,7 @@ kovetkezo: "Te: a PR lapnézése (C5: a kiadott HAMART-001 lap 29 lapjavítás-s
 olvas: [naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, adat/SEMA.md, adat/olvasoi_indoklasok.tsv, adat/elutasitasi_okok.tsv, tematikus_lezart/HAMART-001*, tematikus_lezart/naplok/HAMART-001*, tematikus_lezart/TEREMT-001*, tematikus_lezart/naplok/TEREMT-001*, tematikus_lezart/ISTENTISZT-001*, tematikus_lezart/naplok/ISTENTISZT-001*]
 ir: [motivumok/HAMART-001.md, motivumok/TEREMT-001.md, motivumok/ISTENTISZT-001.md, adat/olvasoi_indoklasok.tsv, adat/jeloltek.tsv, adat/elofordulasok.tsv, adat/kapcsolatok.tsv, adat/kiadasok.tsv, dontesek/uj/proza-s1-bee183.md, naplok/F273_jelentes.md, naplok/F273_atado.md, adat/lap_javitasok.tsv, lexikon/HAMART-001_TUDOMANYOS.md, lexikon/HAMART-001_KIZARASOK.md, eszkozok/lapgen/tesztek/teszt_dontes.py, eszkozok/lapgen/alakosztaly.py]
 fugg: [267]
-nem_fugg: [123, 239, 241]
+nem_fugg: [123, 239, 241, 292]
 ---
 
 # A három próbalap kézi prózájának súlyos hibahelyei (241 Z20, 3. kör)
