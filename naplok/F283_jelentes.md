@@ -48,6 +48,21 @@ A TEREMT-001 és az ISTENTISZT-001 lapja csak a `ts=b:` bemenet-hash jelölőben
 
 *Menetsorrend:* a szint `teljes` (`feladatok.py szint 283`: 2 kör). A „Code-review” szakasznak (`/code-review high`) a független ellenőrzés előtt kellett volna futnia; ez kimaradt. Pótlása az utód dolga (átadó: `naplok/F283_atado.md`).
 
+## Code-review
+
+*Pótolva a javítókörben (`/code-review high`, a `f7913634..8b638c70` tartományon, 2026-12-09; modell: claude-opus-5-5). A független ellenőrzés előtt kellett volna futnia; ez a menetsorrend-hiba nem pótolható, a lelet-sorsokat a javítókör viszi.*
+
+| # | lelet | súly | sors |
+|---|---|---|---|
+| 1 | Öt sor záró mondata („Ez a vers egy másik Károli-szó keresésében is előkerül.”) hamis: a blokklista (`naplok/F123_teljesseg_HAMART-001_blokkok.tsv`) szerint a másik csoport mind az öt esetben ugyanaz a Károli-szó, más héber/görög szóval (4Móz 33:55 tövis\|H7899, Ez 2:6 tövis\|H5621, Jer 22:17 erőszak\|H6233, Mik 7:4 tövis\|H4534, Mt 11:12 erőszak\|G0973) | fontos (olvasói tartalom) | a javítókörben, az integrátor döntésével (DT-F283f) |
+| 2 | A Mik 7:4 + Péld 15:19 csoportsoron az „Ez a vers” nem azonosít (= az 1. ellenőrzés 5. tétele) | fontos | az 1. lelettel együtt |
+| 3 | A többes-szám kapu három fordulatot fog, a „a versekben nem áll” egyversű soron átmegy (= az 1. ellenőrzés 4. tétele) | apró | a javítókörben (DT-F283e (3)) |
+| 4 | A `lapra()` ismeretlen hashnél (`_egy.get(h, False)`) kihagyja a többes-szám ellenőrzést | apró | elvetve: mindkét hívó (`vizsgalt._indoklas`, `kereszthiv` 485. sor) a `lathato_reszek` egyik szövegét adja, ezért a hash mindig a térképben van |
+| 5 | Az `egyversu()` a verstartományos igehelyet (pl. „5Móz 9:26-27”) egyversűnek veszi | apró | elvetve: a teljes `jeloltek.tsv`-ben 0 ilyen sor van többes számmal (a `split('\t')`-es szkenneléssel mérve) |
+| 6 | A Strong-minta az 1–2 jegyű, nullával ki nem töltött számot (H8, G26) átengedi | apró | elvetve: a brief mintája `[HG]\d{3,4}`, és a teljes `jeloltek.tsv`-ben 0 ilyen szöveg van |
+
+`scope=adat/jeloltek.tsv minden lathato_reszek-szövege | forras=split('\t'), olvasoi_indok.egyversu, _TOBBES_RX, [HG]\d{1,2} | ts=2026-12-09`
+
 ## 2. Független ellenőrzés — 1. ellenőrzés
 
 ELTÉRÉS: 7 tétel
