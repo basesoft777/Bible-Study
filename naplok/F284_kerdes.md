@@ -69,7 +69,7 @@ Kérdés a szerkesztőnek (javaslat, egy mondatban): „A Kolofon-megjelölések
 
 ## F241-K29 (`var`, 2026-12-09) — a vegyes „TSK és Károli” cellák (ISTENTISZT, 21 sor) igazolatlan forráshelye; a javítókör korlátja betelt
 
-**F241-K29: a 3. ellenőrzés szerint az ISTENTISZT 21 „A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: …” cellájából 7-et egyik tábla sem igazol, 10-et csak az egyik; a forráshelyet ez az ág tette ki (F284.4), a javítókör korlátja (2/2) betelt — kiterjed-e a DT-F284b ezekre, és egy szűk 3. körben vagy az F285-ben javuljon?**
+**F241-K29: a 3. ellenőrzés szerint az ISTENTISZT 21 „A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: …” cellájából 7-et egyik tábla sem igazol, 10-et csak az egyik; a forráshelyet ez az ág tette ki (F284.4), a javítókör korlátja (2/2) betelt — kiterjed-e a DT1137 ezekre, és egy szűk 3. körben vagy az F285-ben javuljon?**
 
 `scope=ISTENTISZT-001, TSK_KAROLI fajtájú minősítési sorok (21) | forras=a 3. ellenőrzés (naplok/F284_jelentes.md „Független ellenőrzés — 3. ellenőrzés” 1. tétel): eszkozok/lekerdez.py tsk és karoli a hat forráshelyre | ts=2026-12-09`
 
@@ -81,7 +81,7 @@ Kérdés a szerkesztőnek (javaslat, egy mondatban): „A Kolofon-megjelölések
 Előtte (az alapon) ezek a sorok forráshely nélkül álltak („nem derül ki, honnan”); az F284.4 a forrás-mező helyének kiolvasását javította, így a jelölt-adat csoportszintű „TSK/Károli-KH <hely>” forráshelye került a lapra.
 
 **Javaslat (a tervezőé):**
-- **(A) ajánlott — a DT-F284b (1) kiterjesztése, egy szűk, az integrátor engedélyezte 3. javítókörben az F284-ben:** a cella címkéje a ténylegesen igazoló gyűjteményt mondja, a meglévő sablonsorokkal: mindkettő → a mai „TSK és Károli” mondat; csak TSK → a „TSK utalása innen: …” mondat (szavazattal, a DT-F284b szerint); csak Károli-KH → a „Károli-fordítás kereszthivatkozása innen: …” mondat; egyik sem → a forráshely nélküli „TSK és Károli” alak (a mai alap alakja), a 7 sor lelet. Új lapmondat nem kell; ha mégis, ⛔. Utána 4. ellenőrzés csak e kör tartományán.
+- **(A) ajánlott — a DT1137 (1) kiterjesztése, egy szűk, az integrátor engedélyezte 3. javítókörben az F284-ben:** a cella címkéje a ténylegesen igazoló gyűjteményt mondja, a meglévő sablonsorokkal: mindkettő → a mai „TSK és Károli” mondat; csak TSK → a „TSK utalása innen: …” mondat (szavazattal, a DT1137 szerint); csak Károli-KH → a „Károli-fordítás kereszthivatkozása innen: …” mondat; egyik sem → a forráshely nélküli „TSK és Károli” alak (a mai alap alakja), a 7 sor lelet. Új lapmondat nem kell; ha mégis, ⛔. Utána 4. ellenőrzés csak e kör tartományán.
 - **(B)** — az F284 a mostani állapotban zár (a merge az integrátoré, mert a független ellenőr nem zárt eltérés nélkül; DT1127), és a fenti javítás az F285 első tételei közé kerül a G7 mellé. A három próbalap nincs kiadva, de a 7 hamis forráshely addig a main-en generált lapon állna.
 
 A 3. ellenőrzés 2. tétele (a „Negatív és nulla szavazat” lelet forrás-sora) mechanikus; a korlát miatt nem javítottam, az (A)-ban együtt megy.

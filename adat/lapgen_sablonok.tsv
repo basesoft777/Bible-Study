@@ -670,7 +670,7 @@ s6.miert.versresz	{hely}	hely:versresz	6 Minősítés	szerep_kizart.jeloles_oka 
 s6.miert.forrasok	{elemek|, | és }	elemek:lista(lathato)	6 Minősítés	szerep_kizart.jeloles_oka (több forrásvers)	-
 s6.miert.szavazat	olvasói szavazat: {ertekek|, }	ertekek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s6.miert.szavazat.tobb	{darab} utalás, olvasói szavazat: {ertekek|, }	darab:lathato, ertekek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
-s6.miert.szavazat.negativ	−{n}	n:szam	6 Minősítés	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-09; DT-F284b (2): a negatív szavazat tipográfiai mínuszjellel)
+s6.miert.szavazat.negativ	−{n}	n:szam	6 Minősítés	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-09; DT1137 (2): a negatív szavazat tipográfiai mínuszjellel)
 s6.miert.talalat	, a forráshelyen {n} TSK-találat	n:szam	6 Minősítés	szerep_kizart.jeloles_oka (_tsk_reszlet)	-
 s6.miert.karoli_is	a Károli-kereszthivatkozások között is szerepel	-	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s6.miert.reszlet	 ({elemek|; })	elemek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
