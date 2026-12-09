@@ -17,7 +17,7 @@ kovetkezo: "Te: a PR lapnézése (C5: a kiadott HAMART-lap két sora) és merge"
 olvas: [naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, naplok/F270_jelentes.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, naplok/F278_jelentes.md, naplok/F278_kerdes.md, adat/olvasoi_nevtabla.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/lap_javitasok.tsv]
 fugg: []
-nem_fugg: [291]
+nem_fugg: [291, 292]
 ---
 
 # A generátoros S1-maradék hibafajtánként (241 Z20, 3. kör)

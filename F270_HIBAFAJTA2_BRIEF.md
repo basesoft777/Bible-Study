@@ -17,7 +17,7 @@ kovetkezo: "Te: a PR lapnézése (a 4.14 új száma mindhárom lapon) és merge;
 olvas: [naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F269_jelentes.md, naplok/F241_IRANYITAS.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, eszkozok/lapgen/hibafajta.py, konkordancia/Konyv_normalizalo_tabla.tsv, eszkozok/szotari_glossza.py, adat/visszaeses_elfogadas.tsv]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/visszaeses_elfogadas.tsv, konkordancia/Konyv_normalizalo_tabla.tsv]
 fugg: [269]
-nem_fugg: [291]
+nem_fugg: [291, 292]
 ---
 
 # A hibafajtánkénti javítás második köre (241 Z20, 2. kör)

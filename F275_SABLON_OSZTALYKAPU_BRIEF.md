@@ -17,7 +17,7 @@ kovetkezo: "PR-átnézés: a generátor-gazda (VPS) nézi át, merge a szerkeszt
 olvas: [adat/lapgen_sablonok.tsv, adat/SEMA.md, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen/szoveg.py, eszkozok/lapgen/nevelo.py, eszkozok/lapgen/alakosztaly.py, eszkozok/lapgen/hibafajta.py, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F241_IRANYITAS.md]
 ir: [eszkozok/sablon_osztalykapu.py, eszkozok/teszt_sablon_osztalykapu.py, adat/sablon_osztalykapu_ismert.tsv, adat/SEMA.md, .github/workflows/, naplok/F275_jelentes.md, dontesek/uj/f275-sablon-osztalykapu.md]
 fugg: []
-nem_fugg: [241]
+nem_fugg: [241, 292]
 ---
 
 # F275_SABLON_OSZTALYKAPU_BRIEF.md — Sablontábla-osztálykapu lapgenerálás nélkül
