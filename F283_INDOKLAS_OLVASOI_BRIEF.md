@@ -13,7 +13,7 @@ alap: e43de6aa
 merce_vakfolt: a más motívumok indoklás-mezőjét a mintaív nem látja (csak a három próbalapét); azt csak a szókincs-kapu jelzi, ha a lapjuk generálódik
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: a HAMART-lap (és a másik két próbalap) kizárt helyeinek indoklása olvasói alakban áll a lapon: nincs Strong-szám a szó helyén (HF49), nincs „ezekben a versekben” egyetlen versre (HF89), HF52; a szókincs-kapu a Strong-szám mintát is tiltja
-kovetkezo: "a mintaív (naplok/F283_MINTAIV.md) a szerkesztő elé az integrátoron át; a jóváhagyás után a B76-sorok és a kapu"
+kovetkezo: "Te: [elteres_kor 0/2] a DT-F283f (a „másik csoport” záró mondata, az 1. ellenőrzés 5. tétele is) az integrátornál; a döntés után a javítókör vége és az újraellenőrzés"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/KULSO_MODSZER_2026-12-09/fable_valasz.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/F267_olvasoi_talalatok.tsv, naplok/F267_hibafajtak.tsv, adat/olvasoi_indoklasok.tsv, eszkozok/lapgen/bemenet/olvasoi_indok.py, adat/SEMA.md, eszkozok/lapgen/TERKEP.md]
 ir: [naplok/F283_jelentes.md, naplok/F283_MINTAIV.md, naplok/F283_kerdes.md, adat/olvasoi_indoklasok.tsv, eszkozok/lapgen/bemenet/olvasoi_indok.py, eszkozok/teszt_f283_indoklas.py, dontesek/uj/f283-indoklas-olvasoi.md]
 fugg: []
