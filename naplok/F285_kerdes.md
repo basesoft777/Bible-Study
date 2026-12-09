@@ -10,7 +10,7 @@
 
 **A számok (manual, a meglévő mérésekből):**
 - Az F284-nél a becslés 39 hely volt, a küszöb 30 (≈ 77%); a mért hozam 32 (172 → 140, `naplok/F284_meres.tsv`, a `claude/f284-a-csomag` ágon).
-- Az F285 briefjének becslése 18–26 hely (G6, G11, 9.1–9.7, 10., G10, HF56). Ehhez jön a G7 négy élő helye (`kolofon.megjeloles`), amely a DT-F284a szerint átkerült ide: összesen kb. 22–30.
+- Az F285 briefjének becslése 18–26 hely (G6, G11, 9.1–9.7, 10., G10, HF56). Ehhez jön a G7 négy élő helye (`kolofon.megjeloles`), amely a DT1136 szerint átkerült ide: összesen kb. 22–30.
 - A D14 13 indoklás-mező-helye közül csak az számít bele, amelyik a B csomag okcsoportjában javul; a többi külön sorként kerül a jelentésbe, kérdéssel.
 
 **Ajánlás:** a küszöb **20** eltűnt élő hely a három lapon összesen (a becslés közepének kb. 77%-a, az F284 arányával), a D13 szabályaival: a csomag saját alapjához mérve, „nem igazolt” hely nem számít bele (F241-K27), az F283 helyei sem.

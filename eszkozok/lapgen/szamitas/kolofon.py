@@ -196,7 +196,7 @@ def _cimke_kapu(kulcs, i, resz, cimkek):
     licencadót adja (a címke → adatkészlet állítás a licencleltár minden hordozó sorával egyezik)."""
     cimke = konfig.KOLOFON_MEGJELOLES_CIMKE.get((kulcs, i))
     if cimke is None:
-        raise BemenetHiba('Kolofon (G7, DT-F285a): a licencleltár `%s` forrásának %d. megjelölés-mondatához nincs '
+        raise BemenetHiba('Kolofon (G7, F241-K28 (1)): a licencleltár `%s` forrásának %d. megjelölés-mondatához nincs '
                           'licencadói címke a konfig.KOLOFON_MEGJELOLES_CIMKE-ben: %r' % (kulcs, i + 1, resz.ertek[:60]))
     cimke = MegjelolesCimke(cimke)
     elozo = cimkek.setdefault(resz.ertek, cimke)
