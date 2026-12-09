@@ -70,3 +70,12 @@ Az integrátor: `local_162b810f-ee7a-41f2-9179-e36d27b6e060`; az `origin/main` `
    - Ha a kapu tévesen jelezne, egy sor indokkal elvetjük.
 
 A cserét az integrátor jóváhagyta, és az utódot ő indítja; ez a session rögzítve marad.
+
+## Az utód állapota (2026-12-09, a lezárás előtt; a 300 ezres határnál)
+
+*Utód: local F283-session (claude-opus-5-5), worktree `D:\Claude\Bible-Study\focused-hugle-8739af`, a fej `aaceeec2` (pusholva).*
+
+- Kész: a javítókör (1. kör) és a 2. ellenőrzés tételének javítása (DT-F283e–g), N-F283a; a jelentés 3–5. szakasza.
+- Vár: az integrátor átnézi a DT-F283f/g sorait (régi → új alakban elküldve).
+- Vár: a VPS `push_elott` (`/home/biblialex/f283_proba2`, a fej `aaceeec2`, log: `/home/biblialex/f283_proba2_push_elott.log`, a gépsor 3. helyén). A worktree-t a futás után le kell szedni: `git worktree remove /home/biblialex/f283_proba2`.
+- Hátra: a Zárás kiegészítése (a VPS-eredmény, `lezarva_osszegzes`), a brief fejléce (`allapot: lezarva`, `pr`), a PR `[ELLENŐRZŐ]` előtaggal; az első sor: Mérce · Állapot · Következő · Akadály (HAMART HF49 59 → 0, HF89 31 → 0, HF52 1 → 0). A merge az integrátoré.
