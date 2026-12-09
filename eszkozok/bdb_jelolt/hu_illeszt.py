@@ -108,18 +108,6 @@ SIGLUM_ELOTT = re.compile(r'\^[ivx]+\.\s?$')
 #  (5) R2 (F144, DT-F144a): a vesszős kötetszámú siglum („CIS^iv, 1, 37 1. 2”, H0001) utáni számsor sem jelölő — a vessző- és
 #      számsor végéig (naplok/BDB_SZAKASZ_HU_JAVITAS_naplo.md, naplok/BDB_SZAKASZ_HU_JAVITAS_M0_hatas.py).
 SIGLUM_SOR = re.compile(r'\^[ivx]+,(?:\s?\d+[.,]?)+\s$')
-#  (6) F291 (HF76, H7843): az alaktani személyjel („1. egyes szám”, „2. hímnemű többes szám”, az angol „1 singular”,
-#      „2masculine plural”) nem jelölő — a forrásoldal a `forditas_kapuk._NYELVTANI` szavaival szűri, a magyar oldal eddig
-#      nem, ezért a H7843 Hiph'il 1/2 szakaszhatára a ragozási sorba került. A magyar pár szűkebb, mert a valódi jelölő is
-#      kezdődhet számmal és nyelvtani szóval („2 többes szám: urak”, H0113; „7 többes szám חֻקִּים”, H2706; „2. hímnemű
-#      főnév”, H0441): csak az 1–3. személy, ragozási sorban (vessző, pontosvessző vagy „+”, ill. igeidő-név után), nem és szám,
-#      utána (a „suffixummal”, „cohortativus”, „consecutivummal” után) közvetlenül a héber alak. A szűrés csak akkor él, ha
-#      a Strong illesztése tőle nem romlik (nem lesz több elakadt vagy horgonnyal illesztett sor; `strong_illeszt`): ahol a
-#      magyar fordítás a valódi jelölőt nem írja ki („Szakmai értelemben 3 présben”, H1869), a szűrés a mohó illesztést a
-#      szócikk végéig csúsztatná.
-NYELVTANI_HU = re.compile(r'[123]\.? (?:(?:hímnemű|nőnemű|közös nemű) )?(?:egyes|többes|kettes) számú? '
-                          r'(?:(?:suffixummal|cohortativus|consecutivummal) )*[\u0590-\u05FF]')
-NYELVTANI_HU_ELOTT = re.compile(r'(?:[;,+]|perfectum|imperfectum|imperativus|infinitivus|participium|cohortativus|jussivus) $')
 
 
 def torzs_kulcs(nev):
@@ -150,8 +138,8 @@ def forras_jelolok(jel):
     return ki
 
 
-def magyar_jelolok(hu, nyelvtani=True):
-    """A magyar szöveg jelölői pozícióval (a tagolás-kapu jelei + a törzsnevek); `nyelvtani`: a (6) szűrés él-e."""
+def magyar_jelolok(hu):
+    """A magyar szöveg jelölői pozícióval (a tagolás-kapu jelei + a törzsnevek)."""
     ki = list(kapu.jelolok_pozicioval(hu, False))
     for m in TORZS_HU.finditer(hu):
         ki.append((m.start(), 'T:' + torzs_kulcs(m.group(1))))
@@ -163,9 +151,6 @@ def magyar_jelolok(hu, nyelvtani=True):
         ki.append((m.start(), m.group(1)))
     ki = [(p, j) for p, j in ki if j.startswith('T:') or not (SIGLUM_ELOTT.search(hu[max(0, p - 12):p])
                                                                or SIGLUM_SOR.search(hu[max(0, p - 40):p]))]
-    if nyelvtani:
-        ki = [(p, j) for p, j in ki if not (j.isdigit() and NYELVTANI_HU.match(hu, p)
-                                            and NYELVTANI_HU_ELOTT.search(hu[max(0, p - 14):p]))]
     return sorted(set(ki))
 
 
@@ -225,18 +210,8 @@ def szakasz_egyezes(hasznalt, szak):
 
 
 def strong_illeszt(sorok, hu):
-    """Soronként (kategória, horgony, hu_kezdet) és a Strong-szintű szigorú / horgonyos kategória. A (6) szűréssel
-    (`NYELVTANI_HU`), ha attól nem lesz több nem illeszkedő jelölős sor, különben nélküle (F291, HF76)."""
-    szurt = _strong_illeszt(sorok, hu, True)
-    nyers = _strong_illeszt(sorok, hu, False)
-
-    def rossz(e):
-        return sum(1 for r in e[0] if r[0] in ('elakad', 'horgonnyal'))
-    return szurt if rossz(szurt) <= rossz(nyers) else nyers
-
-
-def _strong_illeszt(sorok, hu, nyelvtani):
-    mj = magyar_jelolok(hu, nyelvtani)
+    """Soronként (kategória, horgony, hu_kezdet) és a Strong-szintű szigorú / horgonyos kategória."""
+    mj = magyar_jelolok(hu)
     # F144, DT-F144a: a forrás szövege a sorok előtt (`jel` + `szoveg`, címkék nélkül) — az R4 / R3x törzsnév-indexéhez
     en_elotte, acc = [], ''
     for x in sorok:
