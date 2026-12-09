@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_06616e3b-5e1c-461a-a2fd-848549ecfb74 (indult 2026-12-09 13:13; előd: local_162b810f). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_b40a6dd8-b440-44a1-89b3-4e56e4901acf (indult 2026-12-09 18:19; előd: local_06616e3b). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
