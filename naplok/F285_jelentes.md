@@ -1,12 +1,12 @@
-# F285 — a B csomag jelentése (a küszöb alatt, DT-F285d szerint bemegy)
+# F285 — a B csomag jelentése (a küszöb alatt, DT1142 szerint bemegy)
 
 **A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: a B csomag a javaslat szerint, egy menetben ment (G7, G11, G6, egyedi 9.1–9.6, HF127, HF128); a három lap élő hibahelye 77 → 73, további 10 javított hely a mércén nem látszik (F286).
 
-**Mért lelet (F282 helyszám, a csomag saját alapjához, D13): T/H/I élő 18/46/13 → 16/45/12 az ág fején, 77 → 73: 4 hely igazoltan eltűnt (a küszöb 20, F241-K30) — ⛔ F241-K32; a válasz (DT-F285d, a szerkesztő: „Igen, menjen be”): a PR megnyílik, a 10 nem látott hely az F286 olvasójáé.** A javított, de a mércén nem látszó hely 10 (lent, 2.), velük is 14 < 20. Javítókör: 0 (független ellenőr nincs, DT-F285c); teljes kapu: nem futott (a PR előtt nem fut, DT-F285c 2. kiegészítés).
+**Mért lelet (F282 helyszám, a csomag saját alapjához, D13): T/H/I élő 18/46/13 → 16/45/12 az ág fején, 77 → 73: 4 hely igazoltan eltűnt (a küszöb 20, F241-K30) — ⛔ F241-K32; a válasz (DT1142, a szerkesztő: „Igen, menjen be”): a PR megnyílik, a 10 nem látott hely az F286 olvasójáé.** A javított, de a mércén nem látszó hely 10 (lent, 2.), velük is 14 < 20. Javítókör: 0 (független ellenőr nincs, DT1141); teljes kapu: nem futott (a PR előtt nem fut, DT1141 2. kiegészítés).
 
 `scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py --hely-tsv a két gyors próbán: alap ~/.pardes/f285/alap (22fde53a, a #1151 merge-e utáni main, külön munkafa), vége ~/.pardes/f285/vege (2ddf8cae, külön munkafa); az ág fejének (b7390454) száma a vége mínusz a visszavett HF133-hely (H:3052) | ts=2026-12-09T19:05`
 
-*A 241-es tervező gazda 6 (claude-opus-5-5, VPS) írta. Kód: a gazda maga (DT-F285c). Falióra: 18:12 (az F284 merge-e) → 19:10.*
+*A 241-es tervező gazda 6 (claude-opus-5-5, VPS) írta. Kód: a gazda maga (DT1141). Falióra: 18:12 (az F284 merge-e) → 19:10.*
 
 ## 1. Helyszám laponként
 
@@ -48,7 +48,7 @@ A 9.4 (HF119, T:1226) a 12. szakasz mondatát javította; a Kolofon sora a minta
 | D14: 23 indoklás-mező-hely (T 7, H 13, I 3) | — | egyik sem a B csomag okcsoportja (névelő, ismétlés, csonka folytatás, belső megjegyzés, Strong-szám az indoklásban) | F241-K34 (4) |
 | K18 (3) | a tanúk „kor” oszlopa | forrásolt évszázad kell soronként (külső forrás), nem a mintaív 10. tétele | F241-K34 (5) |
 
-## 4. Az adatállítás-kapu (DT-F285b) lefedettsége
+## 4. Az adatállítás-kapu (DT1140) lefedettsége
 
 `szamitas/vizsgalat.adatallitas` (grep `adatallitas(`): (1) a K29-kapu (`kereszthiv._forras_kapu`, 6. szakasz); (2) G7: a megjelölés-mondat címkéje ugyanaz minden hordozó forrásnál (`kolofon._cimke_kapu`), hiányzó címkénél a generátor megáll; (3) G11 8.2: a „két helyen más-más jelentéspontot ad” mondat csak pontosan két idéző pontnál áll (`szotari_gerinc._ketesseg`), máskor KapuHiba. A G6 szülősora meglévő mondat (`kulon`), adatot nem állít; a félkövér a meglévő szabályból jön.
 

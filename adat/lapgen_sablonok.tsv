@@ -1036,19 +1036,19 @@ kolofon.megjeloles	*{szoveg}*	szoveg:lathato	Kolofon	blokk_kolofon (megjelolesek
 kolofon.megjeloles.tw	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.*	megjeloles:lathato	Kolofon	uj	var
 kolofon.megjeloles.twot	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.*	megjeloles:lathato	Kolofon	uj	var
 kolofon.megjeloles.lsj	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}*	cimke:lathato, megjeloles:lathato	Kolofon	uj	var
-kolofon.megjeloles.bevezeto	**A licencek előírt forrásmegjelölései** (a licencadó szövegével, eredeti nyelven):	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.licencado	*{cimke}:* {mondatok}	cimke:lathato, mondatok:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.folytatas.pont	{elozo} {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.folytatas.kozep	{elozo} · {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.karoli	Károli-fordítás (1908)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.lxx_morph	lxx-morph	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.stepbible	STEPBible-adatok	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.ubs_dbh	UBS Dictionary of Biblical Hebrew	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.ubs_dntg	UBS Dictionary of New Testament Greek	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.open_scriptures	Open Scriptures	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.sblgnt	SBL Greek New Testament apparátusa	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.macula	MACULA héber nyelvi adatkészlet (Biblica)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
-kolofon.megjeloles.cimke.sefaria	Sefaria kapcsolat-adata	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.bevezeto	**A licencek előírt forrásmegjelölései** (a licencadó szövegével, eredeti nyelven):	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.licencado	*{cimke}:* {mondatok}	cimke:lathato, mondatok:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.folytatas.pont	{elozo} {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.folytatas.kozep	{elozo} · {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.karoli	Károli-fordítás (1908)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.lxx_morph	lxx-morph	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.stepbible	STEPBible-adatok	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.ubs_dbh	UBS Dictionary of Biblical Hebrew	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.ubs_dntg	UBS Dictionary of New Testament Greek	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.open_scriptures	Open Scriptures	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.sblgnt	SBL Greek New Testament apparátusa	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.macula	MACULA héber nyelvi adatkészlet (Biblica)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
+kolofon.megjeloles.cimke.sefaria	Sefaria kapcsolat-adata	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT1139, az integrátoron át)
 kolofon.ertek.nev	{nev}	nev:nev	Kolofon	blokk_kolofon (a forrás és az azonosság típusa a cellában)	-
 k3.olvasoi	{reszek|}	reszek:lista(lathato)	3	olvasoi_kovetkeztetes.kizart_uj (a mondat részei)	-
 k3.olvasoi.ures	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)

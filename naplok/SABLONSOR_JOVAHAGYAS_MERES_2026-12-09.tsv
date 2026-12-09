@@ -1,0 +1,488 @@
+kulcs	eredet	dontes	ertelmezes	lap	nezet	kulcs_laponkent_sorok	kulcs_laponkent_helyek	pelda
+cim.s9.tanu.kozepkori	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Ókori és középkori értelmezők
+cim.s9.tanu.kozepkori	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Ókori és középkori értelmezők
+d11.elem.gorog	uj (DT872)	var	A	TEREMT-001	TUDOMANYOS	1	1	1 görög szóra
+d11.elem.gorog	uj (DT872)	var	A	HAMART-001	TUDOMANYOS	1	1	5 görög szóra
+d11.elem.gorog	uj (DT872)	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	1 görög szóra
+d11.elem.heber	uj (DT872)	var	A	TEREMT-001	TUDOMANYOS	1	1	1 héber szóra
+d11.elem.heber	uj (DT872)	var	A	HAMART-001	TUDOMANYOS	1	1	8 héber szóra
+d11.elem.heber	uj (DT872)	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	2 héber szóra
+d11.elem.szopar	uj (DT872)	var	A	HAMART-001	TUDOMANYOS	1	1	3 szópárra
+d11.elem.szopar	uj (DT872)	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	1 szópárra
+d12.ajanlas.mit	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai, amelyek a motívum igehelyeiről más versekre 
+d12.ajanlas.mit	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai, amelyek a motívum igehelyeiről más versekre 
+d12.ajanlas.nev	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Kereszthivatkozások
+d12.ajanlas.nev	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	Kereszthivatkozások
+d12.osszesen.mit	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d12.osszesen.mit	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d12.osszesen.mit	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d13.egyen.torzs	uj	var	A	TEREMT-001	TUDOMANYOS	2	2	<p>Versek: Jób 36:16, Zsolt 71:21.</p><p>A versek a <a href="TEREMT-001_KIZARASOK.md#a-septuaginta-többlete-a-héberben-n
+d13.egyen.torzs	uj	var	A	HAMART-001	TUDOMANYOS	27	27	<p>Versek: 1Móz 27:29, 1Móz 49:7, 2Móz 22:28, 4Móz 5:18, 4Móz 5:19, 4Móz 5:22, 4Móz 5:24, 4Móz 5:27, 4Móz 22:6, 4Móz 22:
+d13.egyen.torzs	uj	var	A	ISTENTISZT-001	TUDOMANYOS	12	12	<p>Versek: 1Móz 3:15, 1Sám 13:13, 1Sám 13:14, 2Sám 7:9, Zsolt 66:1, Zsolt 66:2, Zsolt 66:3, Zsolt 66:4, Zsolt 66:5, Zsol
+d15.hataresetek	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	**Határesetek** (a nem biztos azonosítású helyek): [Jób 41:32](#ige-jób-41-32) (kevésbé biztos), [Zsolt 33:7](#ige-zsolt
+d15.hataresetek	uj	var	A	HAMART-001	TUDOMANYOS	1	1	**Határesetek** (a nem biztos azonosítású helyek): [1Móz 6:5](#ige-1móz-6-5) (kevésbé biztos), [Ézs 24:5-6](#ige-ézs-24-
+e2.dbh.egyik_sem	uj	var	A	TEREMT-001	TUDOMANYOS	2	2	— *(a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva)*
+e2.dbh.ok.szamozas_elteres	uj	var	A	TEREMT-001	TUDOMANYOS	2	2	a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva
+e2.hatokor	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*A táblázat a motívum 43 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.hatokor	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*A táblázat a motívum 49 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.hatokor	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*A táblázat a motívum 20 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.igazolas.heber	uj	var	A	TEREMT-001	TUDOMANYOS	7	7	A szó a STEPBible héber szövegében áll.
+e2.igazolas.heber	uj	var	A	HAMART-001	TUDOMANYOS	14	14	A szó a STEPBible héber szövegében áll.
+e2.igazolas.heber	uj	var	A	ISTENTISZT-001	TUDOMANYOS	13	13	A szó a STEPBible héber szövegében áll.
+e2.jegyzet.mindket_szonal	uj	var	A	ISTENTISZT-001	TUDOMANYOS	5	5	Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll benne, ezért nem példahely
+e2.jegyzet.mondatok.igazolassal	uj	var	A	ISTENTISZT-001	TUDOMANYOS	14	14	A szó a STEPBible héber szövegében áll. Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll benn
+e2.jegyzet.szavankent	uj	var	A	ISTENTISZT-001	TUDOMANYOS	2	2	a besém szónál: a BDB maga idézi a helyet
+e2.jegyzet.szavankent.elso	uj	var	A	ISTENTISZT-001	TUDOMANYOS	8	8	A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint
+e2.jelentes.nincs_hozzarendeles	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	—
+e2.jelentes.nincs_hozzarendeles	uj	var	A	ISTENTISZT-001	TUDOMANYOS	11	11	—
+e2.megb.mind	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	Mind a 20 hely azonosítása biztos.
+e2.megb.vegyes	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A helyek közül 38 biztosabban, 5 kevésbé biztosan azonosítható.
+e2.megb.vegyes	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A helyek közül 42 biztosabban, 7 kevésbé biztosan azonosítható.
+e2.ures_jel	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.
+e2.ures_jel.oszlop	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hog
+jm.t22	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+jm.t22	uj	var	A	HAMART-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+jm.t22	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+k3.forras	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A kizárt versek közül a szavak keresése 98 verset és szerkesztői felvetés 2 verset hozott a vizsgálatba.
+k3.forras	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A kizárt versek közül a Treasury of Scripture Knowledge kereszthivatkozásai 99 verset, a szavak keresése 1654 verset és 
+k3.forras	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A kizárt versek közül a Treasury of Scripture Knowledge kereszthivatkozásai 19 verset, a Károli-fordítás kereszthivatkoz
+k3.forras.honnan.karoli	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	a Károli-fordítás kereszthivatkozásai 42 verset
+k3.forras.honnan.kereses	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	a szavak keresése 98 verset
+k3.forras.honnan.kereses	uj	var	A	HAMART-001	TUDOMANYOS	1	1	a szavak keresése 1654 verset
+k3.forras.honnan.kereses	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	a szavak keresése 508 verset
+k3.forras.honnan.szerkesztoi	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	szerkesztői felvetés 2 verset
+k3.forras.honnan.szerkesztoi	uj	var	A	HAMART-001	TUDOMANYOS	1	1	szerkesztői felvetés 31 verset
+k3.forras.honnan.szerkesztoi	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	szerkesztői felvetés 10 verset
+k3.forras.honnan.tsk	uj	var	A	HAMART-001	TUDOMANYOS	1	1	a Treasury of Scripture Knowledge kereszthivatkozásai 99 verset
+k3.forras.honnan.tsk	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	a Treasury of Scripture Knowledge kereszthivatkozásai 19 verset
+k3.jegyzet.lanc	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Forrás: két vizsgált szó keresése egy versben vagy a szomszédos versben; a STEPBible héber szövege (TAHOT); a STEPBible 
+k3.miert.tematikus	uj (a régi „a tematikus tanulmány felvetése (C-minta)”: a minta belső jelölése nem kerül a lapra)	var	A	ISTENTISZT-001	TUDOMANYOS	9	9	Tematikus tanulmány felvetése
+kolofon.forras.sajat	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (13 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.forras.sajat	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (15 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.forras.sajat	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (15 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.hogyan.kiadatlan.datum_nelkul	uj (kolofon_kozlemenyek: megadott generálási dátum nélkül a dátum kimarad)	var	A	TEREMT-001	TUDOMANYOS	1	1	**Hogyan idézd.** Demeter Tamás: *Logosz-lexikon*, „Tehóm (תְּהוֹם) — Abüsszosz (ἄβυσσος): a mélység motívuma” (TEREMT-0
+kolofon.megjeloles.lsj	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.lsj	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.lsj	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.tw	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.tw	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.tw	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.twot	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.megjeloles.twot	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.megjeloles.twot	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.mezo.azonossag	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.mezo.azonossag	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.mezo.azonossag	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.modell.kiadatlan	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A kiadással együtt kerül ide
+s4.p12.bevezeto	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 4 téma
+s4.p12.bevezeto.tagabb	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 7 téma
+s4.p12.bevezeto.tagabb	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 5 téma
+s4.p12.hatokor	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 4 téma szerepel itt a 14 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p12.hatokor	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 7 téma szerepel itt a 31 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p12.hatokor	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 5 téma szerepel itt a 11 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p2.app.tartomany	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Sof 1:3: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban a Sof 1:2–3 verstartomány belsejében (a BDB-ben: „Zeph
+s4.p2.app.tartomany	uj	var	A	ISTENTISZT-001	TUDOMANYOS	2	2	1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a B
+s4.p2.jel.abbr.szakszo	uj	var	A	TEREMT-001	TUDOMANYOS	5	22	<abbr class="rovidites" title="Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)">
+s4.p2.jel.abbr.szakszo	uj	var	A	HAMART-001	TUDOMANYOS	21	48	<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rok
+s4.p2.jel.abbr.szakszo	uj	var	A	ISTENTISZT-001	TUDOMANYOS	4	12	<abbr class="rovidites" title="a főnév önálló alakja (nem birtokos szerkezetben)">
+s4.p3.bevezeto.heber	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.bevezeto.heber	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.bevezeto.heber	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.twot.csak	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: 2495a.
+s4.p3.twot.csak	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: 1666e.
+s4.p6.forras	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.forras	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.forras	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.rovid	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata egy szónál (a תְּהוֹם (tehóm)) erős; a versenkénti összeveté
+s4.p6.rovid	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata két szónál (az אָרַר (árar) és a שָׁחַת (sáchat)) erős; a ve
+s4.p6.rovid	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata egy szónál (a קָרָא (kárá)) erős; a versenkénti összevetés é
+s4.p8.heber.alap.rovid	uj	var	A	HAMART-001	TUDOMANYOS	3	3	alapjelentés: gyászolni · forrás: a STEPBible rövid szótára
+s4.p9.nincs	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	2 helyhez a szótár nem rendel jelentést
+s5.gorog.szoveg	uj	var	A	TEREMT-001	TUDOMANYOS	15	15	ἀβύσσου, szótári alakja ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup>)
+s5.gorog.szoveg	uj	var	A	ISTENTISZT-001	TUDOMANYOS	5	5	ἐπεκαλέσατο, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezn
+s5.gorog.szoveg.azonos	uj	var	A	TEREMT-001	TUDOMANYOS	8	8	ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup>)
+s5.gorog.szoveg.azonos	uj	var	A	HAMART-001	TUDOMANYOS	3	3	ἐπικατάρατος ([epikataratosz](/szo/G1944)<sup class="strong" title="G1944 · átkozott">G1944</sup>)
+s5.gorog.szoveg.potlas	uj	var	A	TEREMT-001	TUDOMANYOS	7	7	ἀβύσσου (abüsszú), szótári alakja ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup
+s5.gorog.szoveg.potlas	uj	var	A	HAMART-001	TUDOMANYOS	4	4	ἐφθάρη (eftharé), szótári alakja φθείρω ([ftheiró](/szo/G5351)<sup class="strong" title="G5351 · elpusztítani">G5351</su
+s5.gorog.szoveg.potlas	uj	var	A	ISTENTISZT-001	TUDOMANYOS	8	8	ἐπικαλεῖσθαι (epikaleiszthai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (
+s5.hid.fuggoben	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Ez a szócikk 13 vers görög megfelelőjét nem állapítja meg.
+s5.hid.minusz	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A szónak 1 versben nincs görög megfelelője.
+s5.hid.szamozas	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A versszámozás eltérése miatt 1 verset ez a szócikk nem párosít.
+s5.lxx.elter	uj	var	A	TEREMT-001	TUDOMANYOS	11	11	Jób 41:24
+s5.lxx.elter	uj	var	A	HAMART-001	TUDOMANYOS	3	3	Zsolt 13:1
+s5.lxx.elter	uj	var	A	ISTENTISZT-001	TUDOMANYOS	4	4	Zsolt 114:4
+s5.osszesites	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Összesen: 30 egyező és 5 eltérő eset.*
+s5.osszesites	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög szó a motívum újszövet
+s5.osszesites	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.*
+s5.osszesites.eset.egyezo	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	30 egyező
+s5.osszesites.eset.egyezo	uj	var	A	HAMART-001	TUDOMANYOS	1	1	7 egyező
+s5.osszesites.eset.egyezo	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	13 egyező
+s5.osszesites.eset.eltero	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	5 eltérő
+s5.osszesites.eset.eltero	uj	var	A	HAMART-001	TUDOMANYOS	1	1	1 eltérő
+s5.osszesites.eset.minusz	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	1 görög megfelelő nélküli
+s5.osszesites.eset.nincs_par	uj	var	A	HAMART-001	TUDOMANYOS	1	1	20 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő
+s5.osszesites.eset.szocsalad	uj	var	A	HAMART-001	TUDOMANYOS	1	1	6 azonos szócsaládba tartozó
+s5.osszesites.eset.szocsalad	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	2 azonos szócsaládba tartozó
+s5.osszesites.esetek	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Összesen: 30 egyező és 5 eltérő eset.
+s5.osszesites.esetek	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.
+s5.osszesites.esetek.tovabba	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög szó a motívum újszövets
+s5.osszesites.fuggoben_szamozas	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A megfelelő 13 esetben nincs megállapítva, 1 esetben pedig a versszámozás eltérése miatt nincs párosítás.
+s6.hatokor	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A motívum 43 helye közül 16 helyhez összesen 36 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás k
+s6.hatokor	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A motívum 49 helye közül 25 helyhez összesen 120 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás 
+s6.hatokor	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum 20 helye közül 8 helyhez összesen 19 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás ke
+s6.hatokor.kihagyott	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A Károli-utalások közül 16 (11 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomta
+s6.hatokor.kihagyott	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A Károli-utalások közül 8 (5 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtato
+s6.hatokor.kihagyott	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A Károli-utalások közül 7 (5 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtato
+s6.olvasoi	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A motívum 43 helye közül 16 helyhez, a helyek 37%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyű
+s6.olvasoi	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A motívum 49 helye közül 25 helyhez, a helyek 51%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyű
+s6.olvasoi	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum 20 helye közül 8 helyhez, a helyek 40%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűj
+s8.lelet.nyitott	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos
+s8.olvasoi	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A motívumot egy kapcsolat köti egy másik motívumhoz (Hádész/Seol), típusa „közös igehely”; további 1 kapcsolat megítélés
+s8.olvasoi	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A motívumot egy kapcsolat köti egy másik motívumhoz (Névbe vetett segítségülhívás), típusa „szomszédos”; további 1 kapcs
+s8.olvasoi	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos
+s9.lxx.gyakori	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) is ez a szó áll; gyakori, de nem kizárólagos fordítá
+s9.lxx.nem_merheto	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Septuaginta: a héber szó a vizsgált verseken kívül nem fordul elő, így nem ítélhető meg, hogy ez-e a szokásos fordítása.
+s9.lxx.szokasos	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Septuaginta: a vizsgált verseken kívüli 32 versből 27 versben (84%) is ez a szó áll; ez a szokásos fordítás, ezért itt n
+s9.lxx.szokasos	uj	var	A	HAMART-001	TUDOMANYOS	2	2	Septuaginta: a vizsgált verseken kívüli 197 versből 188 versben (95%) is ez a szó áll; (a)
+s9.lxx.szokasos.szocsalad	uj	var	A	HAMART-001	TUDOMANYOS	2	2	Septuaginta: a vizsgált verseken kívüli 48 versből 40 versben (83%) is ez a szócsalád szerepel; (a)
+s9.nincs_targum	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	nincs Targum-forrás (a szabad Targum-szöveg ezt a könyvet nem tartalmazza)
+s9.osz.bevezeto.egy	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált verseiben mindenütt ugyanazzal a szóval adja-
+s9.osz.bevezeto.egyverses	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált verseiben mindenütt ugyanazzal a szóval adja-
+s9.osz.bevezeto.szopar	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívum ószövetségi helyein. A formulát két szó
+s9.osz.lab	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.lab	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.lab	uj	var	A	ISTENTISZT-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.meres.mind	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Mindhárom fordítás minden versben ugyanazzal a szóval vagy szócsaláddal adja vissza.
+s9.tanu.forras.chain_lineage	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser)
+s9.tanu.forras.chain_lineage	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser)
+s9.tanu.forras.chain_lineage.biblindex	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex
+s9.tanu.forras.chain_lineage.biblindex	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex
+s9.tanu.forras.hcf	uj	var	A	TEREMT-001	TUDOMANYOS	4	4	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.hcf	uj	var	A	HAMART-001	TUDOMANYOS	4	4	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.hcf	uj	var	A	ISTENTISZT-001	TUDOMANYOS	2	2	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.sefaria	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Sefaria
+s9.tanu.kor.glossa	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	12. sz.
+s9.tanu.kor.glossa	uj	var	A	HAMART-001	TUDOMANYOS	1	1	12. sz.
+s9.usz.bevezeto.egy	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és az ismert szövegváltozatokkal vethetjük ö
+s9.usz.fejlec.lxx	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	Ugyanez a szó a Genezis könyvének görög fordításában
+s9.usz.fejlec.lxx	uj	var	A	HAMART-001	TUDOMANYOS	1	1	Ugyanez a szó a Genezis könyvének görög fordításában
+s9.usz.lab	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	*A Vulgata oszlopában a versben álló latin szó, és hogy a versek közül hányban áll a fő latin szócsalád (például 9/9: mi
+s9.usz.lab	uj	var	A	HAMART-001	TUDOMANYOS	1	1	*A Vulgata oszlopában a versben álló latin szó, és hogy a versek közül hányban áll a fő latin szócsalád (például 9/9: mi
+s9.usz.mit.egyezo	uj	var	A	TEREMT-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken és a Genezis könyvének 3 versében ugyanazt a latin szócsaládot használja (*abyss-*).
+s9.usz.mit.egyezo	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken és a Genezis könyvének 4 versében ugyanazt a latin szócsaládot használja (*maled-*).
+s9.usz.mit.reszben	uj	var	A	HAMART-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken 3/3 versben a *corru-* szócsaládot használja; a Genezis könyvének azon 5 versében, ah
+cim.alpont	uj_cimek_alkalmaz	-	B	TEREMT-001	TUDOMANYOS	21	21	1.1. A keresés tárgya
+cim.alpont	uj_cimek_alkalmaz	-	B	HAMART-001	TUDOMANYOS	24	24	1.1. A keresés tárgya
+cim.alpont	uj_cimek_alkalmaz	-	B	ISTENTISZT-001	TUDOMANYOS	24	24	1.1. A keresés tárgya
+cim.s9.tanu.kozepkori	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Ókori és középkori értelmezők
+cim.s9.tanu.kozepkori	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Ókori és középkori értelmezők
+cim.szamozott	uj_cimek_alkalmaz	-	B	TEREMT-001	TUDOMANYOS	70	160	1. Döntési út
+cim.szamozott	uj_cimek_alkalmaz	-	B	HAMART-001	TUDOMANYOS	72	155	1. Döntési út
+cim.szamozott	uj_cimek_alkalmaz	-	B	ISTENTISZT-001	TUDOMANYOS	69	150	1. Döntési út
+cim.szocikkek.nyelv.gorog	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	Görög szavak: διαφθείρω (diaftheiró), ἐπικατάρατος (epikataratosz), κατάρα (katara), φθείρω (ftheiró), φθορά (fthora)
+cim.szocikkek.nyelv.gorog.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	Görög szó: ἄβυσσος (abüsszosz)
+cim.szocikkek.nyelv.gorog.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Görög szó: ἐπικαλέω (epikaleó)
+cim.szocikkek.nyelv.heber	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	Héber szavak: אָבַל (ával), אֲדָמָה (adámá), אָלָה (álá), אָרַר (árar), חַטָּאת (chattát), חָמָס (chámász), עִצָּבוֹן (i
+cim.szocikkek.nyelv.heber	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Héber szavak: קָרָא (kárá), שֵׁם (sém)
+cim.szocikkek.nyelv.heber.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	Héber szó: תְּהוֹם (tehóm)
+d11.elem.gorog	uj (DT872)	var	B	TEREMT-001	TUDOMANYOS	1	1	1 görög szóra
+d11.elem.gorog	uj (DT872)	var	B	HAMART-001	TUDOMANYOS	1	1	5 görög szóra
+d11.elem.gorog	uj (DT872)	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	1 görög szóra
+d11.elem.heber	uj (DT872)	var	B	TEREMT-001	TUDOMANYOS	1	1	1 héber szóra
+d11.elem.heber	uj (DT872)	var	B	HAMART-001	TUDOMANYOS	1	1	8 héber szóra
+d11.elem.heber	uj (DT872)	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	2 héber szóra
+d11.elem.szopar	uj (DT872)	var	B	HAMART-001	TUDOMANYOS	1	1	3 szópárra
+d11.elem.szopar	uj (DT872)	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	1 szópárra
+d12.ajanlas.mit	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai, amelyek a motívum igehelyeiről más versekre 
+d12.ajanlas.mit	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai, amelyek a motívum igehelyeiről más versekre 
+d12.ajanlas.nev	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Kereszthivatkozások
+d12.ajanlas.nev	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	Kereszthivatkozások
+d12.osszesen.mit	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d12.osszesen.mit	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d12.osszesen.mit	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít
+d13.egyen.torzs	uj	var	B	TEREMT-001	TUDOMANYOS	2	2	<p>Versek: Jób 36:16, Zsolt 71:21.</p><p>A versek a <a href="TEREMT-001_KIZARASOK.md#a-septuaginta-többlete-a-héberben-n
+d13.egyen.torzs	uj	var	B	HAMART-001	TUDOMANYOS	27	27	<p>Versek: 1Móz 27:29, 1Móz 49:7, 2Móz 22:28, 4Móz 5:18, 4Móz 5:19, 4Móz 5:22, 4Móz 5:24, 4Móz 5:27, 4Móz 22:6, 4Móz 22:
+d13.egyen.torzs	uj	var	B	ISTENTISZT-001	TUDOMANYOS	12	12	<p>Versek: 1Móz 3:15, 1Sám 13:13, 1Sám 13:14, 2Sám 7:9, Zsolt 66:1, Zsolt 66:2, Zsolt 66:3, Zsolt 66:4, Zsolt 66:5, Zsol
+d13.ok.blokk	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)	B	TEREMT-001	TUDOMANYOS	4	4	<details><summary><strong>a Károli mélység-szava más szót fordít</strong> — 94 vers, csoportosan kizárva</summary><p>Így
+d13.ok.blokk	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)	B	HAMART-001	TUDOMANYOS	30	30	<details><summary><strong>más szó áll a versben, nem a motívum lexémája</strong> — 925 vers, csoportosan kizárva</summar
+d13.ok.blokk	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)	B	ISTENTISZT-001	TUDOMANYOS	16	16	<details><summary><strong>a hívás igéje a név nélkül</strong> — 246 vers, csoportosan kizárva</summary><p>Így olvasható 
+d13.ok.fej	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)	B	TEREMT-001	TUDOMANYOS	1	1	3 vers (ebből csoportosan 1, egyenként 2)
+d13.ok.fej	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)	B	HAMART-001	TUDOMANYOS	1	1	10 vers (ebből csoportosan 1, egyenként 9)
+d13.ok.fej	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)	B	ISTENTISZT-001	TUDOMANYOS	2	2	36 vers (ebből csoportosan 14, egyenként 22)
+d14.bontas.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	Mind a 8 hely az Újszövetségben
+d14.bontas.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	3	3	Mind a 2 hely a Genezisben
+d14.bontas.egy	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Mind a 4 hely az Újszövetségben
+d14.hely.gen	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	a Genezisben
+d14.hely.osz	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	2	2	az Ószövetség többi könyvében
+d14.hely.usz	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	az Újszövetségben
+d14.hely.usz	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	az Újszövetségben
+d15.hataresetek	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	**Határesetek** (a nem biztos azonosítású helyek): [Jób 41:32](#ige-jób-41-32) (kevésbé biztos), [Zsolt 33:7](#ige-zsolt
+d15.hataresetek	uj	var	B	HAMART-001	TUDOMANYOS	1	1	**Határesetek** (a nem biztos azonosítású helyek): [1Móz 6:5](#ige-1móz-6-5) (kevésbé biztos), [Ézs 24:5-6](#ige-ézs-24-
+d15.kerdes	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 5., Z13 O31): csak a kérdéscí	B	TEREMT-001	TUDOMANYOS	6	6	- [**A tehóm és Tiámat.**](#10-értelmezés)
+d15.kerdes	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 5., Z13 O31): csak a kérdéscí	B	HAMART-001	TUDOMANYOS	7	7	- [**Az 1Móz 8:21 hatóköre.**](#10-értelmezés)
+d15.kerdes	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 5., Z13 O31): csak a kérdéscí	B	ISTENTISZT-001	TUDOMANYOS	4	4	- [**A 2Móz 34:5: ki kiált a néven.**](#10-értelmezés)
+e2.dbh.egyik_sem	uj	var	B	TEREMT-001	TUDOMANYOS	2	2	— *(a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva)*
+e2.dbh.ok.szamozas_elteres	uj	var	B	TEREMT-001	TUDOMANYOS	2	2	a héber szótár (DBH) hivatkozása itt nem vizsgálható, mert a vers héber szöveg szerinti megfelelője nincs megadva
+e2.hatokor	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*A táblázat a motívum 43 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.hatokor	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*A táblázat a motívum 49 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.hatokor	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*A táblázat a motívum 20 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Ká
+e2.igazolas.heber	uj	var	B	TEREMT-001	TUDOMANYOS	7	7	A szó a STEPBible héber szövegében áll.
+e2.igazolas.heber	uj	var	B	HAMART-001	TUDOMANYOS	14	14	A szó a STEPBible héber szövegében áll.
+e2.igazolas.heber	uj	var	B	ISTENTISZT-001	TUDOMANYOS	13	13	A szó a STEPBible héber szövegében áll.
+e2.igazolas.ujszovetsegi	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	TEREMT-001	TUDOMANYOS	1	1	Újszövetségi hely: a szó a görög szövegben áll.
+e2.igazolas.ujszovetsegi	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	HAMART-001	TUDOMANYOS	2	2	Újszövetségi hely: a szó a görög szövegben áll.
+e2.igazolas.ujszovetsegi	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	ISTENTISZT-001	TUDOMANYOS	1	1	Újszövetségi hely: a szó a görög szövegben áll.
+e2.jegyzet	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	TEREMT-001	TUDOMANYOS	5	5	A szó a STEPBible héber szövegében áll. A jelentés: a BDB a 3. szakaszban maga idézi a helyet.
+e2.jegyzet	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	HAMART-001	TUDOMANYOS	16	16	A szó a STEPBible héber szövegében áll. A jelentés: a BDB a Qal szakaszban maga idézi a helyet.
+e2.jegyzet.csak_igazolas	uj	szerkesztői döntés (az integrátor, 2026-12-01; Z13 talált hiba: e2-jegyzet írásj	B	TEREMT-001	TUDOMANYOS	1	1	Újszövetségi hely: a szó a görög szövegben áll.
+e2.jegyzet.ketes	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)	B	TEREMT-001	TUDOMANYOS	2	2	A szó a STEPBible héber szövegében áll. *A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem
+e2.jegyzet.mindket_szonal	uj	var	B	ISTENTISZT-001	TUDOMANYOS	5	5	Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll benne, ezért nem példahely
+e2.jegyzet.mondatok.igazolassal	uj	var	B	ISTENTISZT-001	TUDOMANYOS	14	14	A szó a STEPBible héber szövegében áll. Mindkét szónál (likró és besém): a BDB idézi a verset, de a szó kétszer áll benn
+e2.jegyzet.szavankent	uj	var	B	ISTENTISZT-001	TUDOMANYOS	2	2	a besém szónál: a BDB maga idézi a helyet
+e2.jegyzet.szavankent.elso	uj	var	B	ISTENTISZT-001	TUDOMANYOS	8	8	A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint
+e2.jelentes.nincs_hozzarendeles	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	—
+e2.jelentes.nincs_hozzarendeles	uj	var	B	ISTENTISZT-001	TUDOMANYOS	11	11	—
+e2.jm.ketes.illesztes	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)	B	TEREMT-001	TUDOMANYOS	1	1	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*
+e2.jm.masutt_is	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; 	B	HAMART-001	TUDOMANYOS	1	1	a BDB a helyet a 3. szakaszban is idézi
+e2.kov.fokent_osz	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	TEREMT-001	TUDOMANYOS	1	1	A motívum főként ószövetségi.
+e2.kov.fokent_osz	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	A motívum főként ószövetségi.
+e2.kov.sulypont	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	A motívum súlypontja Mózes első könyve (23 hely).
+e2.megb.mind	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	Mind a 20 hely azonosítása biztos.
+e2.megb.vegyes	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A helyek közül 38 biztosabban, 5 kevésbé biztosan azonosítható.
+e2.megb.vegyes	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A helyek közül 42 biztosabban, 7 kevésbé biztosan azonosítható.
+e2.osszegzo	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	TEREMT-001	TUDOMANYOS	1	1	A motívum 43 igehelyen fordul elő, 14 bibliai könyvben (35 ószövetségi, 8 újszövetségi hely). A helyek közül 38 biztosab
+e2.osszegzo	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	A motívum 49 igehelyen fordul elő, 14 bibliai könyvben (43 ószövetségi, 6 újszövetségi hely). A helyek közül 42 biztosab
+e2.osszegzo	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum 20 igehelyen fordul elő, 10 bibliai könyvben (16 ószövetségi, 4 újszövetségi hely). Mind a 20 hely azonosítása
+e2.ures_jel	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.
+e2.ures_jel.oszlop	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A »—« a „Jelentés (a szó)” oszlopban és az Egyesült Bibliatársaságok szótára szerinti jelentés oszlopában azt jelzi, hog
+fej.cim	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	📖 Tehóm (תְּהוֹם) — Abüsszosz (ἄβυσσος): a mélység motívuma
+fej.cim	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	📖 A bűn következményeinek gyűrűzése — átok, föld és romlás
+fej.cim	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	📖 Segítségül hívni az Úr nevét
+irod.forrasok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 16., Z13 O112; „a lap” → „a s	B	TEREMT-001	TUDOMANYOS	1	1	**Felhasznált források:** a szócikk forrásait licencükkel a [Kolofon](#kolofon) forrástáblája sorolja fel.
+irod.forrasok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 16., Z13 O112; „a lap” → „a s	B	HAMART-001	TUDOMANYOS	1	1	**Felhasznált források:** a szócikk forrásait licencükkel a [Kolofon](#kolofon) forrástáblája sorolja fel.
+irod.forrasok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 16., Z13 O112; „a lap” → „a s	B	ISTENTISZT-001	TUDOMANYOS	1	1	**Felhasznált források:** a szócikk forrásait licencükkel a [Kolofon](#kolofon) forrástáblája sorolja fel.
+jm.szotari_pontok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70; önreferencia-ka	B	TEREMT-001	TUDOMANYOS	1	1	**A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelentés; részletes szócikk; teológiai szócikk
+jm.szotari_pontok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70; önreferencia-ka	B	HAMART-001	TUDOMANYOS	1	1	**A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelentés; részletes szócikk; teológiai szócikk
+jm.szotari_pontok	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70; önreferencia-ka	B	ISTENTISZT-001	TUDOMANYOS	1	1	**A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelentés; részletes szócikk; teológiai szócikk
+jm.t01	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	**PaRDeS-szintek:**
+jm.t01	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	**PaRDeS-szintek:**
+jm.t01	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	**PaRDeS-szintek:**
+jm.t12	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	**Funkció:** a vers szerepe a motívum ívében —
+jm.t12	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	**Funkció:** a vers szerepe a motívum ívében —
+jm.t12	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	**Funkció:** a vers szerepe a motívum ívében —
+jm.t13	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	szabad megnevezés, nincs előre rögzített listája; az alábbi táblákban a motívum
+jm.t13	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	szabad megnevezés, nincs előre rögzített listája; az alábbi táblákban a motívum
+jm.t13	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	szabad megnevezés, nincs előre rögzített listája; az alábbi táblákban a motívum
+jm.t15	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	TEREMT-001	TUDOMANYOS	1	1	**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH (héber rövid szótár, STEPBible), TBESG (görög rövid szótár, STEPBible)
+jm.t15	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	HAMART-001	TUDOMANYOS	1	1	**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH (héber rövid szótár, STEPBible), TBESG (görög rövid szótár, STEPBible)
+jm.t15	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	ISTENTISZT-001	TUDOMANYOS	1	1	**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH (héber rövid szótár, STEPBible), TBESG (görög rövid szótár, STEPBible)
+jm.t16	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	TEREMT-001	TUDOMANYOS	1	1	Thayer (Thayer's Greek Lexicon),
+jm.t16	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	HAMART-001	TUDOMANYOS	1	1	Thayer (Thayer's Greek Lexicon),
+jm.t16	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D54; 218c O12)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Thayer (Thayer's Greek Lexicon),
+jm.t22	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+jm.t22	uj	var	B	HAMART-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+jm.t22	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (Kin
+jm.t27	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	mondat a forrásokat és a mérés módját adja meg; olvasáskor átugorható.
+jm.t27	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	mondat a forrásokat és a mérés módját adja meg; olvasáskor átugorható.
+jm.t27	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	mondat a forrásokat és a mérés módját adja meg; olvasáskor átugorható.
+jm.t28	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): honnan és mikor
+jm.t28	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): honnan és mikor
+jm.t28	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): honnan és mikor
+jm.t30	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	forrássor a szócikk forrásszövegében áll. Az ellenőrzéshez való, olvasáskor átugorható.
+jm.t30	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	forrássor a szócikk forrásszövegében áll. Az ellenőrzéshez való, olvasáskor átugorható.
+jm.t30	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	forrássor a szócikk forrásszövegében áll. Az ellenőrzéshez való, olvasáskor átugorható.
+k3.forras	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A kizárt versek közül a szavak keresése 98 verset és szerkesztői felvetés 2 verset hozott a vizsgálatba.
+k3.forras	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A kizárt versek közül a Treasury of Scripture Knowledge kereszthivatkozásai 99 verset, a szavak keresése 1654 verset és 
+k3.forras	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A kizárt versek közül a Treasury of Scripture Knowledge kereszthivatkozásai 19 verset, a Károli-fordítás kereszthivatkoz
+k3.forras.honnan.karoli	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	a Károli-fordítás kereszthivatkozásai 42 verset
+k3.forras.honnan.kereses	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	a szavak keresése 98 verset
+k3.forras.honnan.kereses	uj	var	B	HAMART-001	TUDOMANYOS	1	1	a szavak keresése 1654 verset
+k3.forras.honnan.kereses	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	a szavak keresése 508 verset
+k3.forras.honnan.szerkesztoi	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	szerkesztői felvetés 2 verset
+k3.forras.honnan.szerkesztoi	uj	var	B	HAMART-001	TUDOMANYOS	1	1	szerkesztői felvetés 31 verset
+k3.forras.honnan.szerkesztoi	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	szerkesztői felvetés 10 verset
+k3.forras.honnan.tsk	uj	var	B	HAMART-001	TUDOMANYOS	1	1	a Treasury of Scripture Knowledge kereszthivatkozásai 99 verset
+k3.forras.honnan.tsk	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	a Treasury of Scripture Knowledge kereszthivatkozásai 19 verset
+k3.hatokor.elutasitott	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 8., Z13 O47)	B	TEREMT-001	TUDOMANYOS	1	1	*A táblázat 32 elutasított vizsgált esetet tartalmaz (forrás: a vizsgált helyek döntésnaplója); egy eset több versre is 
+k3.hatokor.elutasitott	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 8., Z13 O47)	B	HAMART-001	TUDOMANYOS	1	1	*A táblázat 296 elutasított vizsgált esetet tartalmaz (forrás: a vizsgált helyek döntésnaplója); egy eset több versre is
+k3.hatokor.elutasitott	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 8., Z13 O47)	B	ISTENTISZT-001	TUDOMANYOS	1	1	*A táblázat 115 elutasított vizsgált esetet tartalmaz (forrás: a vizsgált helyek döntésnaplója); egy eset több versre is
+k3.jegyzet.lanc	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Forrás: két vizsgált szó keresése egy versben vagy a szomszédos versben; a STEPBible héber szövege (TAHOT); a STEPBible 
+k3.kov.atlag	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	 A motívum minden helyére átlagosan 36 vizsgált vers jut.
+k3.kov.atlag	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	 A motívum minden helyére átlagosan 29 vizsgált vers jut.
+k3.kov.hatar	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	TEREMT-001	TUDOMANYOS	1	1	 A leggyakoribb elutasítási ok: „a Károli mélység-szava más szót fordít”.
+k3.kov.hatar	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	 A leggyakoribb elutasítási ok: „más szó áll a versben, nem a motívum lexémája”.
+k3.kov.hatar	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	 A leggyakoribb elutasítási ok: „a hívás igéje a név nélkül”.
+k3.miert.tematikus	uj (a régi „a tematikus tanulmány felvetése (C-minta)”: a minta belső jelölése nem kerül a lapra)	var	B	ISTENTISZT-001	TUDOMANYOS	9	9	Tematikus tanulmány felvetése
+k3.olv.hivatkozas	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 2., Z13 O20)	B	TEREMT-001	TUDOMANYOS	1	1	A vizsgált versek számát és megoszlását [az 1.3. pont](#13-mi-esett-ki-és-miért) adja; ez a szakasz az elutasítás okait 
+k3.olv.hivatkozas	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 2., Z13 O20)	B	HAMART-001	TUDOMANYOS	1	1	A vizsgált versek számát és megoszlását [az 1.3. pont](#13-mi-esett-ki-és-miért) adja; ez a szakasz az elutasítás okait 
+k3.olv.hivatkozas	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 2., Z13 O20)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A vizsgált versek számát és megoszlását [az 1.3. pont](#13-mi-esett-ki-és-miért) adja; ez a szakasz az elutasítás okait 
+kolofon.cim.motivum	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	TEREMT-001	TUDOMANYOS	1	1	A motívum
+kolofon.cim.motivum	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	HAMART-001	TUDOMANYOS	1	1	A motívum
+kolofon.cim.motivum	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum
+kolofon.cim.tagabb	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	TEREMT-001	TUDOMANYOS	1	1	A tágabb kör
+kolofon.cim.tagabb	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	HAMART-001	TUDOMANYOS	1	1	A tágabb kör
+kolofon.cim.tagabb	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A tágabb kör
+kolofon.ertek.lap_eleje	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	TEREMT-001	TUDOMANYOS	2	2	A lap elején olvasható: [A motívum](#a-motivum).
+kolofon.ertek.lap_eleje	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	HAMART-001	TUDOMANYOS	2	2	A lap elején olvasható: [A motívum](#a-motivum).
+kolofon.ertek.lap_eleje	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 17., Z13 O115)	B	ISTENTISZT-001	TUDOMANYOS	2	2	A lap elején olvasható: [A motívum](#a-motivum).
+kolofon.forras.sajat	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (13 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.forras.sajat	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (15 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.forras.sajat	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A lexikon további belső munkatáblái (15 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és e
+kolofon.hatokor.alap	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (
+kolofon.hatokor.alap	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (
+kolofon.hatokor.alap	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (
+kolofon.hogyan.kiadatlan.datum_nelkul	uj (kolofon_kozlemenyek: megadott generálási dátum nélkül a dátum kimarad)	var	B	TEREMT-001	TUDOMANYOS	1	1	**Hogyan idézd.** Demeter Tamás: *Logosz-lexikon*, „Tehóm (תְּהוֹם) — Abüsszosz (ἄβυσσος): a mélység motívuma” (TEREMT-0
+kolofon.megjeloles.lsj	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.lsj	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.lsj	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Elir
+kolofon.megjeloles.tw	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.tw	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.tw	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése ere
+kolofon.megjeloles.twot	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.megjeloles.twot	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.megjeloles.twot	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scrip
+kolofon.mezo.azonossag	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.mezo.azonossag	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.mezo.azonossag	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum fajtája
+kolofon.modell.kiadatlan	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A kiadással együtt kerül ide
+kolofon.modszer	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban viss
+kolofon.modszer	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban viss
+kolofon.modszer	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban viss
+res.szakirodalom.hiany	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	2	2	*Szakirodalom:* A kérdésről (a Jel 20:3 és az 1Móz 8:2 bezárásának kapcsolata) lektorált forrás a vizsgált adatbázisokba
+res.szakirodalom.hiany	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	2	2	*Szakirodalom:* A kérdésről (visszavonja-e az 1Móz 8:21 a 3:17 földátkát) lektorált forrás a vizsgált adatbázisokban nem
+s4.att.tars.heberul	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	héber megfelelője: תְּהוֹם (tehóm) · 30 vers
+s4.att.tars.heberul	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	3	3	héber megfelelője: שָׁחַת (sáchat) · 48 vers
+s4.att.tars.heberul	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	héber megfelelője: קָרָא (kárá) · 108 vers
+s4.p12.bevezeto	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 4 téma
+s4.p12.bevezeto.tagabb	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 7 téma
+s4.p12.bevezeto.tagabb	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 5 téma
+s4.p12.hatokor	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 4 téma szerepel itt a 14 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p12.hatokor	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 7 téma szerepel itt a 31 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p12.hatokor	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Nave bibliai tárgymutatójából (1897) 5 téma szerepel itt a 11 vizsgált téma közül. Mindegyik legalább 2 motívumverset é
+s4.p12.nev	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; 	B	TEREMT-001	TUDOMANYOS	10	10	<span title="angol eredeti: PIT">verem</span>
+s4.p12.nev	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; 	B	HAMART-001	TUDOMANYOS	22	22	<span title="angol eredeti: CURSE">átok</span>
+s4.p12.nev	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-02; 	B	ISTENTISZT-001	TUDOMANYOS	11	11	<span title="angol eredeti: REVIVALS">ébredések</span>
+s4.p14.hamis.lelet	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55, Z13 4.14 (A1))	B	HAMART-001	TUDOMANYOS	1	1	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): a „föld” mögött leggyakrabban az אֶ֫רֶ
+s4.p14.kov	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	Aki a Károliban a „föld” vagy az „átkoz” szóra keres, a 2543 találat 98%-a nem a motívumhoz tartozik; a motívum ezért ez
+s4.p14.kov.rejtettel	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Aki a Károliban a „hív” vagy a „segítségül” vagy a „név” szóra keres, a 49 találat 63%-a nem a motívumhoz tartozik, és a
+s4.p2.app.tartomany	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Sof 1:3: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban a Sof 1:2–3 verstartomány belsejében (a BDB-ben: „Zeph
+s4.p2.app.tartomany	uj	var	B	ISTENTISZT-001	TUDOMANYOS	2	2	1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a B
+s4.p2.jel.abbr.szakszo	uj	var	B	TEREMT-001	TUDOMANYOS	5	22	<abbr class="rovidites" title="Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)">
+s4.p2.jel.abbr.szakszo	uj	var	B	HAMART-001	TUDOMANYOS	21	48	<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rok
+s4.p2.jel.abbr.szakszo	uj	var	B	ISTENTISZT-001	TUDOMANYOS	4	12	<abbr class="rovidites" title="a főnév önálló alakja (nem birtokos szerkezetben)">
+s4.p3.bevezeto.heber	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.bevezeto.heber	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.bevezeto.heber	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszám
+s4.p3.twot.csak	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: 2495a.
+s4.p3.twot.csak	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A szót a Theological Wordbook of the Old Testament tárgyalja, szócikkszáma: 1666e.
+s4.p6.forras	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.forras	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.forras	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*
+s4.p6.rovid	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata egy szónál (a תְּהוֹם (tehóm)) erős; a versenkénti összeveté
+s4.p6.rovid	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata két szónál (az אָרַר (árar) és a שָׁחַת (sáchat)) erős; a ve
+s4.p6.rovid	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A Septuaginta és az Újszövetség szóhasználatának kapcsolata egy szónál (a קָרָא (kárá)) erős; a versenkénti összevetés é
+s4.p7.csalad.gorog	uj	szerkesztői döntés (az integrátor, 2026-12-07; F241-K9 2.)	B	HAMART-001	TUDOMANYOS	1	1	Az ἐπικατάρατος (epikataratosz) és a κατάρα (katara) a καταράομαι (kataraomai) szócsaládjából való; a kétnyelvű szótár s
+s4.p8.heber.alap.rovid	uj	var	B	HAMART-001	TUDOMANYOS	3	3	alapjelentés: gyászolni · forrás: a STEPBible rövid szótára
+s4.p8.heber.teljes_fej	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivat	B	HAMART-001	TUDOMANYOS	1	1	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a [4.2 pontban](#szotari-heber-2) áll.
+s4.p8.heber.teljes_fej	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 10., Z13 O70: horgonyos hivat	B	ISTENTISZT-001	TUDOMANYOS	1	1	A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a [4.2 pontban](#szotari-heber-2) áll.
+s4.p9.kov.szinte	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet 	B	HAMART-001	TUDOMANYOS	1	1	A szavak jelentése a motívum helyein szinte mindenütt egyértelmű.
+s4.p9.kov.szinte	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet 	B	ISTENTISZT-001	TUDOMANYOS	1	1	A szavak jelentése a motívum helyein szinte mindenütt egyértelmű.
+s4.p9.nincs	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	2 helyhez a szótár nem rendel jelentést
+s5.gorog.szoveg	uj	var	B	TEREMT-001	TUDOMANYOS	15	15	ἀβύσσου, szótári alakja ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup>)
+s5.gorog.szoveg	uj	var	B	ISTENTISZT-001	TUDOMANYOS	5	5	ἐπεκαλέσατο, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezn
+s5.gorog.szoveg.azonos	uj	var	B	TEREMT-001	TUDOMANYOS	8	8	ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup>)
+s5.gorog.szoveg.azonos	uj	var	B	HAMART-001	TUDOMANYOS	3	3	ἐπικατάρατος ([epikataratosz](/szo/G1944)<sup class="strong" title="G1944 · átkozott">G1944</sup>)
+s5.gorog.szoveg.potlas	uj	var	B	TEREMT-001	TUDOMANYOS	7	7	ἀβύσσου (abüsszú), szótári alakja ἄβυσσος ([abüsszosz](/szo/G0012)<sup class="strong" title="G0012 · mélység">G0012</sup
+s5.gorog.szoveg.potlas	uj	var	B	HAMART-001	TUDOMANYOS	4	4	ἐφθάρη (eftharé), szótári alakja φθείρω ([ftheiró](/szo/G5351)<sup class="strong" title="G5351 · elpusztítani">G5351</su
+s5.gorog.szoveg.potlas	uj	var	B	ISTENTISZT-001	TUDOMANYOS	8	8	ἐπικαλεῖσθαι (epikaleiszthai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (
+s5.hid.fuggoben	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Ez a szócikk 13 vers görög megfelelőjét nem állapítja meg.
+s5.hid.kov	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	TEREMT-001	TUDOMANYOS	1	1	Ez a kapcsolat erős.
+s5.hid.kov	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	Ez a kapcsolat erős.
+s5.hid.kov	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	Ez a kapcsolat erős.
+s5.hid.minusz	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A szónak 1 versben nincs görög megfelelője.
+s5.hid.szamozas	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A versszámozás eltérése miatt 1 verset ez a szócikk nem párosít.
+s5.lxx.elter	uj	var	B	TEREMT-001	TUDOMANYOS	11	11	Jób 41:24
+s5.lxx.elter	uj	var	B	HAMART-001	TUDOMANYOS	3	3	Zsolt 13:1
+s5.lxx.elter	uj	var	B	ISTENTISZT-001	TUDOMANYOS	4	4	Zsolt 114:4
+s5.osszesites	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Összesen: 30 egyező és 5 eltérő eset.*
+s5.osszesites	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög szó a motívum újszövet
+s5.osszesites	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.*
+s5.osszesites.eset.egyezo	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	30 egyező
+s5.osszesites.eset.egyezo	uj	var	B	HAMART-001	TUDOMANYOS	1	1	7 egyező
+s5.osszesites.eset.egyezo	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	13 egyező
+s5.osszesites.eset.eltero	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	5 eltérő
+s5.osszesites.eset.eltero	uj	var	B	HAMART-001	TUDOMANYOS	1	1	1 eltérő
+s5.osszesites.eset.minusz	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	1 görög megfelelő nélküli
+s5.osszesites.eset.nincs_par	uj	var	B	HAMART-001	TUDOMANYOS	1	1	20 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő
+s5.osszesites.eset.szocsalad	uj	var	B	HAMART-001	TUDOMANYOS	1	1	6 azonos szócsaládba tartozó
+s5.osszesites.eset.szocsalad	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	2 azonos szócsaládba tartozó
+s5.osszesites.esetek	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Összesen: 30 egyező és 5 eltérő eset.
+s5.osszesites.esetek	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.
+s5.osszesites.esetek.tovabba	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög szó a motívum újszövets
+s5.osszesites.fuggoben_szamozas	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A megfelelő 13 esetben nincs megállapítva, 1 esetben pedig a versszámozás eltérése miatt nincs párosítás.
+s6.hatokor	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A motívum 43 helye közül 16 helyhez összesen 36 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás k
+s6.hatokor	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A motívum 49 helye közül 25 helyhez összesen 120 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás 
+s6.hatokor	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum 20 helye közül 8 helyhez összesen 19 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás ke
+s6.hatokor.kihagyott	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A Károli-utalások közül 16 (11 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomta
+s6.hatokor.kihagyott	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A Károli-utalások közül 8 (5 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtato
+s6.hatokor.kihagyott	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A Károli-utalások közül 7 (5 helyhez tartozó) nem szerepel az összevetésben, mert a Károli-fordítás ellenőrzött nyomtato
+s6.miert.szavazat.negativ	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával, 2026-12-09; 	B	HAMART-001	TUDOMANYOS	1	1	−1
+s6.min.lelet.bol	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	TEREMT-001	TUDOMANYOS	1	1	A 36 utalásból 3 a motívum két saját helyét köti össze; ez a 43 hely közül 6 helyet érint.
+s6.min.lelet.bol	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	ISTENTISZT-001	TUDOMANYOS	1	1	A 19 utalásból 9 a motívum két saját helyét köti össze; ez a 20 hely közül 7 helyet érint.
+s6.min.lelet.bol2	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	HAMART-001	TUDOMANYOS	1	1	A 120 utalásból 6 a motívum két saját helyét köti össze; ez a 49 hely közül 8 helyet érint.
+s6.min.olvasoi	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	TEREMT-001	TUDOMANYOS	1	1	A 36 utalásból 3 a motívum két saját helyét köti össze; ez a 43 hely közül 6 helyet érint. Ez a motívum helyeinek a 14%-
+s6.min.olvasoi	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	HAMART-001	TUDOMANYOS	1	1	A 120 utalásból 6 a motívum két saját helyét köti össze; ez a 49 hely közül 8 helyet érint. Ez a motívum helyeinek a 16%
+s6.min.olvasoi	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)	B	ISTENTISZT-001	TUDOMANYOS	1	1	A 19 utalásból 9 a motívum két saját helyét köti össze; ez a 20 hely közül 7 helyet érint. Ez a motívum helyeinek a 35%-
+s6.min.resz	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	TEREMT-001	TUDOMANYOS	1	1	a 14%-a
+s6.min.resz	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	HAMART-001	TUDOMANYOS	1	1	a 16%-a
+s6.min.resz	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D53; Z13 O91, a névelő a me	B	ISTENTISZT-001	TUDOMANYOS	1	1	a 35%-a
+s6.olvasoi	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A motívum 43 helye közül 16 helyhez, a helyek 37%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyű
+s6.olvasoi	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A motívum 49 helye közül 25 helyhez, a helyek 51%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyű
+s6.olvasoi	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívum 20 helye közül 8 helyhez, a helyek 40%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűj
+s7.olvasoi.ures.kereszthiv	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 13., Z13 O94)	B	TEREMT-001	TUDOMANYOS	1	1	A kapcsolattábla ennél a motívumnál nem rögzít értelmezett kapcsolatot; a helyek közti kereszthivatkozásokat a 6. szakas
+s8.hatokor	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája; minden sort a 
+s8.hatokor	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája; minden sort a 
+s8.hatokor	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	1	1	*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája; minden sort a 
+s8.lelet.nyitott	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos
+s8.motivum	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	Hádész/Seol
+s8.motivum	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	Névbe vetett segítségülhívás
+s8.motivum	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	ISTENTISZT-001	TUDOMANYOS	3	3	Hádész/Seol
+s8.olvasoi	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A motívumot egy kapcsolat köti egy másik motívumhoz (Hádész/Seol), típusa „közös igehely”; további 1 kapcsolat megítélés
+s8.olvasoi	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A motívumot egy kapcsolat köti egy másik motívumhoz (Névbe vetett segítségülhívás), típusa „szomszédos”; további 1 kapcs
+s8.olvasoi	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos
+s9.lxx.gyakori	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) is ez a szó áll; gyakori, de nem kizárólagos fordítá
+s9.lxx.nem_merheto	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Septuaginta: a héber szó a vizsgált verseken kívül nem fordul elő, így nem ítélhető meg, hogy ez-e a szokásos fordítása.
+s9.lxx.szokasos	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Septuaginta: a vizsgált verseken kívüli 32 versből 27 versben (84%) is ez a szó áll; ez a szokásos fordítás, ezért itt n
+s9.lxx.szokasos	uj	var	B	HAMART-001	TUDOMANYOS	2	2	Septuaginta: a vizsgált verseken kívüli 197 versből 188 versben (95%) is ez a szó áll; (a)
+s9.lxx.szokasos.szocsalad	uj	var	B	HAMART-001	TUDOMANYOS	2	2	Septuaginta: a vizsgált verseken kívüli 48 versből 40 versben (83%) is ez a szócsalád szerepel; (a)
+s9.nincs_targum	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	nincs Targum-forrás (a szabad Targum-szöveg ezt a könyvet nem tartalmazza)
+s9.osz.bevezeto.egy	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált verseiben mindenütt ugyanazzal a szóval adja-
+s9.osz.bevezeto.egyverses	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogy az ókori fordító a Genezis könyvének vizsgált verseiben mindenütt ugyanazzal a szóval adja-
+s9.osz.bevezeto.szopar	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívum ószövetségi helyein. A formulát két szó
+s9.osz.lab	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.lab	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.lab	uj	var	B	ISTENTISZT-001	TUDOMANYOS	1	1	*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindhá
+s9.osz.meres.mind	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Mindhárom fordítás minden versben ugyanazzal a szóval vagy szócsaláddal adja vissza.
+s9.tanu.forras.chain_lineage	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser)
+s9.tanu.forras.chain_lineage	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser)
+s9.tanu.forras.chain_lineage.biblindex	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex
+s9.tanu.forras.chain_lineage.biblindex	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex
+s9.tanu.forras.hcf	uj	var	B	TEREMT-001	TUDOMANYOS	4	4	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.hcf	uj	var	B	HAMART-001	TUDOMANYOS	4	4	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.hcf	uj	var	B	ISTENTISZT-001	TUDOMANYOS	2	2	HistoricalChristianFaith kommentár-adatbázis
+s9.tanu.forras.sefaria	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Sefaria
+s9.tanu.glossa	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	TEREMT-001	TUDOMANYOS	1	1	A Glossa Ordinaria (a Vulgata középkori kommentárja; Migne, 1880, közkincs) a táblázatban ott áll tanúként, ahol jegyzet
+s9.tanu.glossa	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)	B	HAMART-001	TUDOMANYOS	1	1	A Glossa Ordinaria (a Vulgata középkori kommentárja; Migne, 1880, közkincs) a táblázatban ott áll tanúként, ahol jegyzet
+s9.tanu.helyek	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 15., Z13 O104)	B	TEREMT-001	TUDOMANYOS	11	11	[1Móz 1:2](#ige-1móz-1-2), [Péld 8:24](#ige-péld-8-24)
+s9.tanu.helyek	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 15., Z13 O104)	B	HAMART-001	TUDOMANYOS	10	10	[1Móz 4:10-11](#ige-1móz-4-10-11)
+s9.tanu.helyek	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 15., Z13 O104)	B	ISTENTISZT-001	TUDOMANYOS	2	2	[Jóel 2:32](#ige-jóel-2-32)
+s9.tanu.kor.glossa	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	12. sz.
+s9.tanu.kor.glossa	uj	var	B	HAMART-001	TUDOMANYOS	1	1	12. sz.
+s9.usz.bevezeto.egy	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A motívum újszövetségi helyeinek görög szavait a latin Vulgata fordításával és az ismert szövegváltozatokkal vethetjük ö
+s9.usz.fejlec.lxx	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	Ugyanez a szó a Genezis könyvének görög fordításában
+s9.usz.fejlec.lxx	uj	var	B	HAMART-001	TUDOMANYOS	1	1	Ugyanez a szó a Genezis könyvének görög fordításában
+s9.usz.lab	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	*A Vulgata oszlopában a versben álló latin szó, és hogy a versek közül hányban áll a fő latin szócsalád (például 9/9: mi
+s9.usz.lab	uj	var	B	HAMART-001	TUDOMANYOS	1	1	*A Vulgata oszlopában a versben álló latin szó, és hogy a versek közül hányban áll a fő latin szócsalád (például 9/9: mi
+s9.usz.mit.egyezo	uj	var	B	TEREMT-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken és a Genezis könyvének 3 versében ugyanazt a latin szócsaládot használja (*abyss-*).
+s9.usz.mit.egyezo	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken és a Genezis könyvének 4 versében ugyanazt a latin szócsaládot használja (*maled-*).
+s9.usz.mit.reszben	uj	var	B	HAMART-001	TUDOMANYOS	1	1	A Vulgata az újszövetségi helyeken 3/3 versben a *corru-* szócsaládot használja; a Genezis könyvének azon 5 versében, ah

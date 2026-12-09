@@ -17,7 +17,7 @@ kovetkezo: "a gyökérjavítás PR-ja (az integrátor merge-e); utána a mintaí
 olvas: [naplok/F241_IRANYITAS.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/GYORSITAS_KERDES_2026-12-07.md, naplok/GYORSITAS_VALASZ_FABLE_2026-12-07.md, naplok/GYORSITAS_VALASZ_KULSO_2026-12-07.md, naplok/F267_hibafajtak.tsv, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/F280_kerdes.md, eszkozok/tablajegyzet.py, eszkozok/teszt_f280_ismetlo.py, eszkozok/teszt_f280_gyoker.py, dontesek/uj/f280-enyhe-kor.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, eszkozok/lexikon_general.py, eszkozok/generalt_nezetek.py, adat/lap_javitasok.tsv]
 fugg: []
-nem_fugg: [241, 270, 278]
+nem_fugg: [241, 270, 278, 291]
 ---
 
 # Az enyhébb generátoros hibák köre a gyorsított úton

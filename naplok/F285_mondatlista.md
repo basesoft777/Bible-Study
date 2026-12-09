@@ -1,4 +1,4 @@
-# F285 — a lapon új vagy megváltozott mondatok (az integrátor olvasásához, DT-F285c kiegészítés)
+# F285 — a lapon új vagy megváltozott mondatok (az integrátor olvasásához, DT1141 kiegészítés)
 
 `scope=a három lap TUDOMANYOS nézete, ~/.pardes/f285/alap (22fde53a) → ~/.pardes/f285/vege (2ddf8cae), HTML-megjegyzés nélkül, difflib; a vége-próba H:3048 sora (HF133) az ágon visszavéve, itt nem áll | forras=a gazda szkriptje (mondatdiff.py) | ts=2026-12-09T19:05`
 
