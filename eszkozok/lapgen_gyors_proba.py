@@ -26,8 +26,15 @@ Kapcsolók:
     --tsv FILE      minden találat: lap nezet fajta sor oszlop kulcs reszlet
     --peldak N      fajtánként és lapon az első N találat kiírása (alap 5)
 
-Kilépési kód: 1, ha a BUKIK lapok bármelyikén van találat, az --osszevet eltérést talált, vagy a generálás bukott;
-más lap találata csak JELZÉS; 2 hívási hiba; különben 0.
+Zajos detektorok (F282): az `ISMETLES`, `ALLITAS_SZAM` és `SZAMKEZDET` találatai nem számítanak a laponkénti összegbe és a
+BUKÁS-döntésbe (a mért zaj: a három lapon kb. 90 találat, jórészt nem hiba); a kimenetben külön sorban megmaradnak
+(„zajos detektor, nem számít: …”), a `--tsv` fájlban is. A fajtatábla ezeket `*`-gal jelöli.
+
+Helyszám (F282): a lapok kész szövegére a `lapgen_helyszam` is lefut (a Z19 helylista még élő helyei, laponként), és a végén kiírja
+a laponkénti `elo` számot. Ez tájékoztató sor, nem kapu: a kapu a `lapgen_helyszam.py --kapu` (push_elott.py).
+
+Kilépési kód: 1, ha a BUKIK lapok bármelyikén van (nem zajos) találat, az --osszevet eltérést talált, vagy a generálás bukott;
+más lap találata csak JELZÉS; 2 hívási hiba; különben 0. (F282 óta a zajos detektor találata nem ad 1-et; előtte adott.)
 """
 import argparse
 import io
@@ -46,6 +53,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LAPOK = ('TEREMT-001', 'HAMART-001', 'ISTENTISZT-001')
 BUKIK = LAPOK   # ezeken a lapokon a találat bukás; más lapon csak jelzés
+# F282: a zajos detektorok (a találatuk jórészt nem hiba); nem számítanak az összegbe és a bukás-döntésbe, a kimenetben külön sorban állnak
+ZAJOS = ('ISMETLES', 'ALLITAS_SZAM', 'SZAMKEZDET')
 NEZETEK = ('TUDOMANYOS', 'KIZARASOK')
 ALAP_KIMENET = os.path.join('~', '.pardes', 'gyors_proba')
 SABLONTABLA = os.path.join(ROOT, 'adat', 'lapgen_sablonok.tsv')
@@ -286,8 +295,38 @@ def fajta_tabla(talalatok_nezetenkent):
     sorok = ['    %-18s %s %8s' % ('fajta', ' '.join('%11s' % n for n in nezetek), 'összes')]
     for fajta, _leiras in hibafajta.FAJTAK:
         db = [szamok[n][fajta] for n in nezetek]
-        sorok.append('    %-18s %s %8d' % (fajta, ' '.join('%11d' % d for d in db), sum(db)))
+        sorok.append('    %-18s %s %8d' % (fajta + (' *' if fajta in ZAJOS else ''), ' '.join('%11d' % d for d in db), sum(db)))
+    sorok.append('    (* zajos detektor: nem számít az összegbe és a bukásba)')
     return sorok
+
+
+def zajos_szamok(eredmeny):
+    """({fajta: db} a zajos detektorokra, a nem zajos találatok száma) a nézetenkénti találatokból."""
+    zaj = {f: 0 for f in ZAJOS}
+    nem_zaj = 0
+    for talalatok_ in eredmeny.values():
+        for t in talalatok_:
+            if t.fajta in ZAJOS:
+                zaj[t.fajta] += 1
+            else:
+                nem_zaj += 1
+    return zaj, nem_zaj
+
+
+def helyszam_kiir(kimenet, azonositok):
+    """F282: a Z19 helylista még élő helyei a kész lapokon, laponként (`lapgen_helyszam`); tájékoztató sor, nem kapu."""
+    azonositok = [i for i in azonositok if i in LAPOK]
+    if not azonositok:
+        return
+    try:
+        import lapgen_helyszam
+        d = lapgen_helyszam.merd(kimenet, azonositok=tuple(azonositok))
+        elo = lapgen_helyszam.elo_laponkent(d)
+    except (lapgen_helyszam.BemenetHiba, OSError) as hiba:
+        print('FIGYELEM helyszám nem mérhető: %s' % hiba)
+        return
+    print('HELYSZÁM (a Z19 helylista még élő helyei a lapon): %s' % ', '.join(
+        '%s %d' % (lapgen_helyszam.LAP_BETU[i], elo[i]) for i in azonositok))
 
 
 def main(argv=None):
@@ -312,7 +351,7 @@ def main(argv=None):
     homograf_, irott_alak_ = homograf_be(), irott_alak_be()
     strong_szohoz_ = strong_szohoz_be()
     t_ossz = time.perf_counter()
-    bukas, jelzes, tsv_sorok = [], [], []
+    bukas, jelzes, tsv_sorok, feldolgozott = [], [], [], []
     for azonosito in a.id:
         print('=== %s ===' % azonosito)
         if not a.csak_kapu:
@@ -350,18 +389,20 @@ def main(argv=None):
         print('  visszaolvasás (nyom oda-vissza): %.2f mp' % t_olv)
         for sor in fajta_tabla(eredmeny):
             print(sor)
-        osszes = sum(len(t) for t in eredmeny.values())
+        zaj, osszes = zajos_szamok(eredmeny)
+        print('  zajos detektor, nem számít: %s' % ', '.join('%s %d' % (f, n) for f, n in zaj.items()))
         for nezet, talalatok_ in eredmeny.items():
             for t in talalatok_:
                 tsv_sorok.append((azonosito, nezet, t.fajta, t.sor, t.oszlop, t.kulcs, t.reszlet))
-        if a.peldak > 0 and osszes:
+        if a.peldak > 0 and (osszes or any(zaj.values())):
             from lapgen import hibafajta
             for fajta, _l in hibafajta.FAJTAK:
                 kijelolt = [(n, t) for n, ts in eredmeny.items() for t in ts if t.fajta == fajta][:a.peldak]
                 for nezet, t in kijelolt:
                     print('    %s %s sor %d  [%s]  %s' % (fajta, nezet[0], t.sor, t.kulcs, t.reszlet))
         if osszes:
-            (bukas if azonosito in BUKIK else jelzes).append('%s: %d találat' % (azonosito, osszes))
+            (bukas if azonosito in BUKIK else jelzes).append('%s: %d találat (a zajos detektorok nélkül)' % (azonosito, osszes))
+        feldolgozott.append(azonosito)
         if alap:
             for fajlnev, allapot, reszlet in osszevet(azonosito, kimenet, alap):
                 print('  összevetés %-34s %s %s' % (fajlnev, allapot, reszlet))
@@ -373,6 +414,7 @@ def main(argv=None):
             for sor in tsv_sorok:
                 f.write('\t'.join(str(c).replace('\t', ' ').replace('\n', ' ') for c in sor) + '\n')
         print('találatok: %s (%d sor)' % (a.tsv, len(tsv_sorok)))
+    helyszam_kiir(kimenet, feldolgozott)
     print('=== összidő: %.1f mp ===' % (time.perf_counter() - t_ossz))
     for j in jelzes:
         print('JELZÉS %s' % j)
