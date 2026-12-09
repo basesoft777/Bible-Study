@@ -5,6 +5,7 @@ A HAMART-001 mai lapjának 6. szakasza: a motívum 49 helyéből 25 ad utalást 
 5 hely 8 Károli-utalása nem megerősített. A Minősítés: 5 pár, 6 érintett hely, 99 vizsgált hely (mind elutasítva).
 """
 import datetime
+import os
 import unittest
 
 import kozos
@@ -185,6 +186,71 @@ class Ajanlas(unittest.TestCase):
     def test_az_ismeretlen_forrasforma_megall(self):
         with self.assertRaises(bemenet.BemenetHiba):
             self.a('kollokacio H0779+H0127')
+
+
+class MiertMondat(unittest.TestCase):
+    """F284, G8: a „Miért került a vizsgálatba” cella a szavazatszámot zárójelben mondja (versszámnak nem olvasható:
+    HF50), és a forráshelyet a belső nagybetűs könyvrövidítésnél („ApCsel”) is kiolvassa (6.2: HF68, HF84)."""
+
+    @classmethod
+    def setUpClass(cls):
+        b = bemenet.Bemenet(kozos.GYOKER)
+        cls.konyvek, cls.ny = bemenet.b63_konyvek(b), bemenet.nyelv(b)
+
+    def _m(self, fo_):
+        from lapgen.megjelenites.md import kereszthiv as MD
+        from lapgen.szoveg import kiiras
+        return kiiras(MD.miert(self.ny, KB._ajanlas(fo_, self.konyvek))).szoveg
+
+    def test_egy_utalas(self):
+        self.assertEqual(self._m('TSK 1Móz 6:5 (25); Károli-KH is'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 25; a '
+                         'Károli-kereszthivatkozások között is szerepel).')
+
+    def test_tobb_utalas_ugyanonnan(self):
+        self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21)'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (két utalás, olvasói szavazat: '
+                         '20, 21).')
+        self.assertEqual(self._m('TSK Róm 10:12 (15, 18, 15)'),
+                         'A Treasury of Scripture Knowledge utalása innen: a Róm 10:12 (három utalás, olvasói '
+                         'szavazat: 15, 18, 15).')
+
+    def test_celhellyel(self):
+        self.assertEqual(self._m('TSK 1Krón 16:8 → Zsolt 105:15 (22)'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Krón 16:8, ide: a Zsolt 105:15 '
+                         '(olvasói szavazat: 22).')
+
+    def test_tartomany_szavazatnal_nincs_darabszam(self):
+        szoveg = self._m('TSK 1Móz 4:11, 4:12 (2-4)')
+        self.assertIn('(olvasói szavazat: 2–4)', szoveg)
+        self.assertNotIn('utalás,', szoveg)
+
+    def test_nincs_szavazat_a_forrasvers_szamok_mellett(self):
+        """A szavazatszám nem állhat a forrásversek felsorolásában („az 1Móz 6:5, 20, 21 olvasói szavazat”)."""
+        for fo_ in ('TSK 1Móz 6:5 (20, 21)', 'TSK 1Móz 4:11, 4:12 (2-4)'):
+            self.assertNotRegex(self._m(fo_), r'\d, \d+(, \d+)* olvasói szavazat')
+
+    def test_a_belso_nagybetus_konyvrovidites_helye_kitoltodik(self):
+        self.assertEqual(self._m('TSK/Károli-KH ApCsel 9:14; napló: valami.md §Tartalmi minősítés'),
+                         'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az ApCsel 9:14.')
+        self.assertEqual(self._m('Károli-KH ApCsel 2:21; napló: valami.md §Tartalmi minősítés'),
+                         'A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.')
+
+    def test_az_adat_egyetlen_forras_nelkuli_utalasa_sem_marad(self):
+        """6.2 mérése: az ISTENTISZT-001 és a többi motívum minden TSK/Károli utalásának kiinduló helye az adatban áll,
+        a kiolvasás mind megtalálja."""
+        with open(os.path.join(kozos.GYOKER, 'adat', 'jeloltek.tsv'), encoding='utf-8') as f:
+            sorok = [s.rstrip('\r\n').split('\t') for s in f if s.strip() and not s.startswith('#')]
+        fej = sorok[0]
+        ix = fej.index('forras_kereses')
+        hely_nelkul = []
+        for sor in sorok[1:]:
+            fo_ = sor[ix].split(' | ')[0]
+            if KB.ajanlasbol(fo_):
+                a = KB._ajanlas(fo_, self.konyvek)
+                if a.fajta in (KB.AjanlasFajta.TSK_KAROLI, KB.AjanlasFajta.KAROLI, KB.AjanlasFajta.TSK) and not a.forrasok:
+                    hely_nelkul.append((sor[0], sor[1], fo_[:60]))
+        self.assertEqual(hely_nelkul, [])
 
 
 class Indoklas(unittest.TestCase):

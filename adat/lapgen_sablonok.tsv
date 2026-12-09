@@ -668,10 +668,12 @@ s6.miert.tsk.alacsony	A Treasury of Scripture Knowledge kevés olvasói szavazat
 s6.miert.forras	{hely|a}	hely:igehely	6 Minősítés	szerep_kizart.jeloles_oka (_ahol)	-
 s6.miert.versresz	{hely}	hely:versresz	6 Minősítés	szerep_kizart.jeloles_oka (több forrásvers)	-
 s6.miert.forrasok	{elemek|, | és }	elemek:lista(lathato)	6 Minősítés	szerep_kizart.jeloles_oka (több forrásvers)	-
-s6.miert.szavazat	, {ertekek|, } olvasói szavazat	ertekek:lista(lathato)	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s6.miert.szavazat	olvasói szavazat: {ertekek|, }	ertekek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
+s6.miert.szavazat.tobb	{darab} utalás, olvasói szavazat: {ertekek|, }	darab:lathato, ertekek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s6.miert.tartomany	{tol}–{ig}	tol:szam, ig:szam	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.miert.talalat	, a forráshelyen {n} TSK-találat	n:szam	6 Minősítés	szerep_kizart.jeloles_oka (_tsk_reszlet)	-
-s6.miert.karoli_is	 (a Károli-kereszthivatkozások között is szerepel)	-	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s6.miert.karoli_is	a Károli-kereszthivatkozások között is szerepel	-	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
+s6.miert.reszlet	 ({elemek|; })	elemek:lista(lathato)	6 Minősítés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s6.miert.tsk_karoli	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: {hely|a}.	hely:igehely	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.miert.tsk_karoli.hely_nelkul	A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása.	-	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.miert.karoli	A Károli-fordítás kereszthivatkozása innen: {hely|a}.	hely:igehely	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)

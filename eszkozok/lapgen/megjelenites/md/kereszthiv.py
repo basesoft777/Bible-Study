@@ -7,6 +7,7 @@ from lapgen import konfig
 from lapgen.ertekek import AjanlasFajta, Dontes, Gyujtemeny, MegerositesFok
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import DETAILS_NYIT, DETAILS_ZAR, SUMMARY_NYIT, SUMMARY_ZAR
+from lapgen.megjelenites.md.lxx import szamnev
 from lapgen.szoveg import prov, prov_fuz
 
 AZONOSITO = 'kereszthivatkozasok'
@@ -89,13 +90,21 @@ def miert(ny, a):
     if a.fajta in _KAROLI_MIERT:
         helyrol, hely_nelkul = _KAROLI_MIERT[a.fajta]
         return ny.s(helyrol, hely=a.forrasok[0]) if a.forrasok else ny.s(hely_nelkul)
-    tobbi = []
+    tobbi, reszletek = [], []
     if a.szavazatok is not None:
-        tobbi.append(ny.s('s6.miert.szavazat', ertekek=tuple(_szavazat(ny, t, i) for t, i in a.szavazatok)))
+        # a szavazatszám zárójelben áll, versszámnak nem olvasható (HF50); az utalások számát csak akkor mondja ki,
+        # ha minden szavazat egy utalásé (tartomány-érték mellett a darabszám nem állapítható meg)
+        ertekek = tuple(_szavazat(ny, t, i) for t, i in a.szavazatok)
+        if len(a.szavazatok) > 1 and all(i is None for _t, i in a.szavazatok):
+            reszletek.append(ny.s('s6.miert.szavazat.tobb', darab=szamnev(ny, len(a.szavazatok)), ertekek=ertekek))
+        else:
+            reszletek.append(ny.s('s6.miert.szavazat', ertekek=ertekek))
     elif a.talalat is not None:
         tobbi.append(ny.s('s6.miert.talalat', n=a.talalat))
     if a.karoli_is:
-        tobbi.append(ny.s('s6.miert.karoli_is'))
+        reszletek.append(ny.s('s6.miert.karoli_is'))
+    if reszletek:
+        tobbi.append(ny.s('s6.miert.reszlet', elemek=tuple(reszletek)))
     if not a.forrasok:
         return ny.s('s6.miert.tsk.hely_nelkul', tobbi=tuple(tobbi))
     elemek = (ny.s('s6.miert.forras', hely=a.forrasok[0]),) + tuple(

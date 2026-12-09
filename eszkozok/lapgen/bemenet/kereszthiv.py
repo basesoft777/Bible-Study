@@ -43,7 +43,9 @@ _MEZO_ELVALASZTO = ' | '
 _NAPLO_RX = re.compile(r';\s*napló:')
 
 # a forrás-mező szerkezete (a régi `szerep_kizart.jeloles_oka` kereszthivatkozásos ágai)
-_HELY_RX = re.compile(r'\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6} \d+:\d+(?:-\d+)?')
+# a könyvrövidítés belső nagybetűje („ApCsel”) megengedett: a 14 forráshely nélkülinek látszó ISTENTISZT-001-sor oka ez volt
+# (F284, 6.2; az adat a helyet rögzíti)
+_HELY_RX = re.compile(r'\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}(?:[A-Z][a-záéíóöőúüű]{1,5})? \d+:\d+(?:-\d+)?')
 _TOBB_RX = re.compile(r'TSK (%s(?:,\s*\d+:\d+(?:-\d+)?)+)' % _HELY_RX.pattern)
 _ZAROJEL_RX = re.compile(r'\(([^)]*)\)')
 _VOTES_RX = re.compile(r'Votes=(-?\d+)')
