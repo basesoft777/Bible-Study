@@ -17,7 +17,9 @@
 
 **Ha más a válasz:** a küszöböt ide és az IRANYITAS-ba kérem; addig a kódot nem indítom, csak olvasok, és az F284 merge-ére várok.
 
-## F241-K31 — a mintaív 10. adatfajtái és a brief `ir` listája · `var` · 2026-12-09
+## F241-K31 — a mintaív 10. adatfajtái és a brief `ir` listája · `valaszolt` · 2026-12-09
+
+**Válasz** (technikai döntés, az integrátor, local_06616e3b, 2026-12-09, SendMessage; szó szerint): „igen, az ajánlásod (1)–(3) szerint, a brief `ir` listája ezzel bővül. Kiegészítés: (2)-nél a javító- vagy kivételtábla minden fogyasztóját ellenőrizd (melyik eszköz olvassa még: `grep` a tábla nevére), és ha az olvasó-szerver vagy más motívum lapja is olvassa, a jelentés egy sora mondja ki, mi változik ott; a nyers `konkordancia/` nem változik. Ha egy HF-fajta oka nem dönthető el gépileg (generátor vagy adat), mechanikusan ne találgass: a jelentésben lelet, az F286-ra.”
 
 **Kérdés.** A mintaív 10. szakasza négy adatfajtát a csomagba sorol (HF56: a Thayer-szócikk tagolása, B14; HF82: a BDB-gyök töredéke; HF95: ragozott igealak a szótári alak helyén; HF116: a kiejtés „epikaleomai”), de a brief `ir` listájában adattábla csak az `adat/visszhang_tanuk.tsv`. Javíthatom-e ezek hordozó tábláját?
 
