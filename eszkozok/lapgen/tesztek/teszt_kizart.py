@@ -10,6 +10,7 @@ import dataclasses
 import datetime
 import os
 import re
+import unicodedata
 import unittest
 
 import kozos
@@ -406,6 +407,103 @@ class Lap(unittest.TestCase):
                     fej.append(int(teljes.split('id="j-3-')[1].split('"')[0]))
             self.assertEqual(fej, list(range(1, len(fej) + 1)), azonosito)
             self.assertEqual(hivatkozott, set(fej), azonosito)
+
+
+class _SorMasolat:
+    """Egy nem csoportos döntésnapló-sor a súly méréséhez: csak a `_suly` által olvasott mezők."""
+    def __init__(self, versek):
+        self.versek = versek
+        self.igehely = None
+        self.jeloles = type('J', (), {'csoport_versszam': None})()
+
+
+class G4Mondatok(unittest.TestCase):
+    """F284, G4 (HF57, HF61, HF81): a keresett szó és a SECE-sor a lap szóírásával áll (nem nyers Strong-kóddal);
+    szótári alak híján a 3.1 kódja is névelővel áll (1. ellenőrzés 2., 3.)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen.bemenet import szavak as szavak_be
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.ny = bemenet.nyelv(cls.b)
+        cls.kiejtes = szavak_be.kiejtes(cls.b)
+
+    def _szavak(self, *kodok):
+        from lapgen.szoveg import Strong
+        return tuple(SZ._szonev(self.kiejtes, Strong(k)) for k in kodok)
+
+    def _jegyzet(self, *kodok):
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md import kizart as md_kizart
+        from lapgen.szoveg import kiiras
+        g = SimpleNamespace(fajta=VizsgaltJegyzetFajta.KERESES_KORPUSZ, szavak=self._szavak(*kodok),
+                            korpuszok=(self.b.kulcs('B04', 'korpusz', 'TAGNT'),))
+        return unicodedata.normalize('NFC', kiiras(md_kizart.jegyzet(self.ny, g)).szoveg)
+
+    def test_a_3_1_egy_szo(self):
+        self.assertEqual(self._jegyzet('G1941'),
+                         'Forrás: keresés az ἐπικαλέω (epikaleó) szóra; a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_1_tobb_szo(self):
+        szoveg = self._jegyzet('G1941', 'G2704')
+        self.assertEqual(szoveg, 'Forrás: keresés az ἐπικαλέω (epikaleó) és a καταφθείρω (kataftheiró) szóra; '
+                                 'a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_1_szotari_alak_nelkul_a_kod_nevelovel_all(self):
+        self.assertEqual(self._jegyzet('G9999'), 'Forrás: keresés a G9999 szóra; a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_2_a_sece_sor_gorog_es_heber(self):
+        from lapgen.megjelenites.md.szocikkek import szo_iras
+        from lapgen.szoveg import Strong, kiiras
+        for kod, kulcs, vart in (
+                ('G1944', 's4.p7.nincs_lista.gorog',
+                 '**ἐπικατάρατος (epikataratosz)**<sup class="strong" title="G1944">G1944</sup> — *a forrás nem '
+                 'tárgyalja* *(a SECE szólista nem ad hozzá héber megfelelőt)*'),
+                ('H0423', 's4.p7.nincs_lista.heber',
+                 '**אָלָה (álá)**<sup class="strong" title="H0423">H0423</sup> — *a forrás nem tárgyalja* '
+                 '*(a SECE szólista nem ad hozzá görög megfelelőt)*')):
+            szo = SZ._szonev(self.kiejtes, Strong(kod))
+            szoveg = kiiras(self.ny.s(kulcs, szo=szo_iras(self.ny, szo), strong=szo.strong)).szoveg
+            self.assertEqual(unicodedata.normalize('NFC', szoveg), unicodedata.normalize('NFC', vart))
+
+    def test_a_3_2_szotari_alak_nelkuli_sece_sor_megall(self):
+        """A szótári alak nélküli SECE-sor mondata a mintaívben nincs: a generátor KapuHibával megáll."""
+        from types import SimpleNamespace
+        from unittest import mock
+        from lapgen.megjelenites.md import szocikkek as md_sz
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        from lapgen.szoveg import Strong
+        szo = SimpleNamespace(alak=None, kiejtes=None, strong=Strong('G9999'))
+        resz = SimpleNamespace(nyelv=SimpleNamespace(value='gorog'),
+                               sece=SimpleNamespace(tablak=(SimpleNamespace(sorok=None, szo=szo),)))
+        with mock.patch.object(md_sz, '_sece_bevezeto', return_value=self.ny.s('jel.nincs')):
+            with self.assertRaises(KapuHiba) as hiba:
+                md_sz._masik_nyelv(Lapiro(), self.ny, 4, resz, None)
+        self.assertIn('a mintaívben nincs', str(hiba.exception))
+        self.assertIn('a szerkesztő elé megy', str(hiba.exception))
+
+
+class MotivumVersSuly(unittest.TestCase):
+    """F241-K25: a nem csoportos sor súlya a vizsgálat modellje szerint számol: a motívum versei nélkül, és egy vers
+    egyszer (a Júd 1:19-20 elutasított sor a motívum Júd 1:19 versét nem számolhatja)."""
+
+    def test_a_tartomany_sor_a_motivum_versen_kivul_szamit(self):
+        sor = _SorMasolat(('Júd 1:19', 'Júd 1:20'))
+        self.assertEqual(SZ._suly(sor, {}, frozenset({'Júd 1:19'}), set()), 1)
+
+    def test_a_mar_szamolt_vers_nem_szamit_ujra(self):
+        latott = set()
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:19', 'Júd 1:20')), {}, frozenset(), latott), 2)
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:20', 'Júd 1:21')), {}, frozenset(), latott), 1)
+
+    def test_motivum_vers_nelkul_a_sor_versszama(self):
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:3',)), {}, frozenset({'Júd 1:19'}), set()), 1)
+
+    def test_az_antrop001_3_szakasz_kapuja_atmegy(self):
+        """A bukás oka (a forrásösszeg 1730, a vizsgált versek 1729) megszűnt: a kapu nem dob."""
+        modell = SZ.kapu(SZ.szamit(_Korny('ANTROP-001')))
+        self.assertEqual(sum(n for _c, n in modell.forrasok), modell.egyen + modell.csoport + modell.nyitva)
 
 
 if __name__ == '__main__':

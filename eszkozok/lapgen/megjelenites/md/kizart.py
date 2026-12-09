@@ -12,6 +12,7 @@ from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import dontesi_ut
 from lapgen.megjelenites.md.iro import lj_fej, lj_hivatkozas
+from lapgen.megjelenites.md.szocikkek import szo_nevelovel
 from lapgen.szakaszok import KRITERIUM_HORGONY
 from lapgen.szamitas.kizart import csoportos_sor
 from lapgen.szoveg import MondatHiany, SablonHiba, cim_horgony, mondatkezdo, prov
@@ -74,6 +75,14 @@ def miert(ny, j):
                       'szerkesztő hagyja jóvá)' % j.fajta.value)
 
 
+def _szo_nevelovel(ny, sz):
+    """A keresett szó határozott névelővel; szótári alak híján a Strong-szám áll, ugyanazzal a névelővel (a meglévő
+    `s4.szo.nevelovel.kiejtes_nelkul` sor, a Strong-szám mint a szó írása; 1. ellenőrzés 2.)."""
+    if sz.alak is None:
+        return ny.s('s4.szo.nevelovel.kiejtes_nelkul', alak=ny.s('d12.szo.strong', strong=sz.strong))
+    return szo_nevelovel(ny, sz)
+
+
 def jegyzet(ny, g):
     """A sor jegyzetének mondata."""
     if g.fajta is VizsgaltJegyzetFajta.SZOKERESES:
@@ -81,7 +90,8 @@ def jegyzet(ny, g):
                     megszoritas=ny.nev('kereses_megszoritas', g.megszoritas))
     korpuszok = tuple(ny.nev('korpusz', k) for k in g.korpuszok)
     if g.fajta is VizsgaltJegyzetFajta.KERESES_KORPUSZ:
-        return ny.s('k3.jegyzet.kereses', strongok=tuple(sz.strong for sz in g.szavak),
+        # a keresett szó a lap szóírásával, határozott névelővel (a Strong-szám a szócikk címkéjében áll; HF57)
+        return ny.s('k3.jegyzet.kereses', szavak=tuple(_szo_nevelovel(ny, sz) for sz in g.szavak),
                     korpuszok=korpuszok)
     if g.fajta is VizsgaltJegyzetFajta.LANC:
         return ny.s('k3.jegyzet.lanc', korpuszok=korpuszok)

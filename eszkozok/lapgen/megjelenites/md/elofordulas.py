@@ -13,8 +13,9 @@ from lapgen.szoveg import prov
 
 AZONOSITO = 'elofordulasok'
 ALPONT_SZOVEG = 1   # a 2.1 pont sorszáma a szakaszon belül
-FEJLEC = ('e2.fejlec.igehely', 'e2.fejlec.kulcsszo', 'e2.fejlec.jelentes', 'e2.fejlec.funkcio', 'e2.fejlec.pardes',
-          'e2.fejlec.strong', 'e2.fejlec.ubs', 'e2.fejlec.megbizhatosag')
+FEJLEC_PARDES, FEJLEC_UBS = 'e2.fejlec.pardes', 'e2.fejlec.ubs'   # a mondatok ezeken át nevezik meg az oszlopot (F284, G5)
+FEJLEC = ('e2.fejlec.igehely', 'e2.fejlec.kulcsszo', 'e2.fejlec.jelentes', 'e2.fejlec.funkcio', FEJLEC_PARDES,
+          'e2.fejlec.strong', FEJLEC_UBS, 'e2.fejlec.megbizhatosag')
 
 _SZOVETSEG_SABLON = {
     SzovetsegKod.FOKENT_OSZ: 'e2.kov.fokent_osz',
