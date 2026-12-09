@@ -29,7 +29,9 @@
 
 **Addig:** a négy fajtához nem nyúlok; a csomag többi része megy.
 
-## F241-K32 — a mért hozam a küszöb alatt · `var` · 2026-12-09
+## F241-K32 — a mért hozam a küszöb alatt · `valaszolt` · 2026-12-09
+
+**Válasz** (szerkesztői döntés, az integrátor, local_b40a6dd8, a felhasználó felhatalmazásával, 2026-12-09, SendMessage): a szerkesztő a kérdésre („Bemehet az F285 így, és a mérce által nem látott 10 helyet az F286 olvasója döntse el (F241-K32)?”): „Igen, menjen be”. Az (A) szerint: a PR a mostani tartalommal megnyílik; a 4 + 10 nem éri el a 20-at, a döntés ezt elfogadja, a 10 hely az F286 olvasójáé (mint a K27 négy „nem igazolt” helye); a mérce nem íródik át.
 
 **Kérdés.** Az F285 mért hozama 4 eltűnt élő hely (T/H/I 18/46/13 → 16/45/12, 77 → 73), a küszöb 20 (F241-K30): megnyithatom-e így a PR-t, vagy mi a teendő?
 
@@ -37,13 +39,17 @@
 
 **Ajánlás (A):** a PR megnyílik a mostani tartalommal (`push_elott.py --gyors`, CI), a 10 „a mérce nem látja” hely a jelentés táblájával és a mondatlistával (`naplok/F285_mondatlista.md`) igazolva; a küszöb ebben a csomagban 4 + 10. **(B):** a mércét javítani (a helyszám a kulcs mondatának változását is nézze), külön feladatként, és utána mérni. **(C):** a csomag nem megy be.
 
-## F241-K33 — a 9.7 alakja új sorváltozatot kér · `var` · 2026-12-09
+## F241-K33 — a 9.7 alakja új sorváltozatot kér · `valaszolt` · 2026-12-09
+
+**Válasz** (az integrátor, local_b40a6dd8, 2026-12-09): a szerkesztő elé mintaként, egy későbbi körben; a lapra most nem kerül.
 
 **Kérdés.** A mintaív 9.7-e (I:1411, kárá „Mit mutat”) ezt kéri, „a meglévő sorokkal”: „Septuaginta: a vizsgált verseken kívüli {n} versből {m} versben ({p}%) is ez a szó áll; {minősítés}; egy versben nincs megfelelő szó.” A meglévő szokásos-mondatok (`s9.lxx.szokasos` stb.) ponttal zárulnak és önálló „Septuaginta:” kezdetük van, ezért az összefűzés új, pont nélküli sorváltozatot kér (soronként egy új sablonsor). Emellett a kárá LXX-cellájában három görög szó áll (ἐπικαλέω, καλέω, βοάω, 15/16): az alapvonal ma csak egy szóra (vagy szócsaládra) mér. Mehet-e új sorváltozattal, és melyik szóra mérjen?
 
 **Ajánlás:** a 9.7 a mintaívvel együtt, egy következő körben, a szerkesztő elé mintaként (D7), a három szó mérésének szabályával.
 
-## F241-K34 — a csomag tartalmi maradéka · `var` · 2026-12-09
+## F241-K34 — a csomag tartalmi maradéka · `valaszolt` · 2026-12-09
+
+**Válasz** (az integrátor, local_b40a6dd8, 2026-12-09): (1) HF76 szegmentáló → külön feladat (technikai döntés); (2) a műcímek nyelve és (3) a HF133 `/lap-javit` útja → a szerkesztőre vár; (4) a 23 indoklás-hely élő marad, az F283-vonalé; (5) a tanúk „kor” oszlopa → külön adatlépés. A PR-nak nem akadálya; az IRANYITAS táblájába az integrátor írja.
 
 1. **HF76 (H:1788):** az ok nem a mintaív szerinti (futam-összevonás a kódban), hanem a generált `adat/bdb_szakaszok.tsv` szegmentálója (H7843, sorszám 8–9: az alaktani „1. egyes szám” és „2. hímnemű többes szám” pontjelként). A javítás a szegmentálóban (`eszkozok/bdb_jelolt/`) és a tábla újragenerálásával: minden BDB-lapot érinthet. Ajánlás: külön feladat.
 2. **HF132 (T:1124):** a tanútábla műcímei vegyesen magyarul, latinul és angolul állnak. Melyik nyelv legyen a szabály? Ajánlás: a latin standard cím (Clavis-alak), ahol van, különben a forrás nyelvén, dőlten — a szerkesztő döntése.

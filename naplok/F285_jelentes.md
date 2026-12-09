@@ -1,6 +1,6 @@
-# F285 — a B csomag jelentése (⛔ a küszöb alatt)
+# F285 — a B csomag jelentése (a küszöb alatt, DT-F285d szerint bemegy)
 
-**Mért lelet (F282 helyszám, a csomag saját alapjához, D13): T/H/I élő 18/46/13 → 16/45/12 az ág fején, 77 → 73: 4 hely igazoltan eltűnt (a küszöb 20, F241-K30) — ⛔ F241-K32.** A javított, de a mércén nem látszó hely 10 (lent, 2.), velük is 14 < 20. Javítókör: 0 (független ellenőr nincs, DT-F285c); teljes kapu: nem futott (a PR előtt nem fut, DT-F285c 2. kiegészítés).
+**Mért lelet (F282 helyszám, a csomag saját alapjához, D13): T/H/I élő 18/46/13 → 16/45/12 az ág fején, 77 → 73: 4 hely igazoltan eltűnt (a küszöb 20, F241-K30) — ⛔ F241-K32; a válasz (DT-F285d, a szerkesztő: „Igen, menjen be”): a PR megnyílik, a 10 nem látott hely az F286 olvasójáé.** A javított, de a mércén nem látszó hely 10 (lent, 2.), velük is 14 < 20. Javítókör: 0 (független ellenőr nincs, DT-F285c); teljes kapu: nem futott (a PR előtt nem fut, DT-F285c 2. kiegészítés).
 
 `scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py --hely-tsv a két gyors próbán: alap ~/.pardes/f285/alap (22fde53a, a #1151 merge-e utáni main, külön munkafa), vége ~/.pardes/f285/vege (2ddf8cae, külön munkafa); az ág fejének (b7390454) száma a vége mínusz a visszavett HF133-hely (H:3052) | ts=2026-12-09T19:05`
 
