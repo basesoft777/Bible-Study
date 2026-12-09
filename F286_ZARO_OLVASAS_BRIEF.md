@@ -7,7 +7,7 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: fut
 ag: claude/f286-zaro-olvasas
 alap: e43de6aa
 merce_vakfolt: egy olvasó egy menete; a próza értelmezési hibáit nem keresi, csak a lapon látható hibát
