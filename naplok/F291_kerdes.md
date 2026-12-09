@@ -20,3 +20,5 @@ Két hely új lapmondatot kér (D7), ezért az ágon nincs javítva:
 Egy hely a generátor nagyobb változását kéri (a brief szerint ⛔):
 
 - **H:263** (HF63) — a saját szavú tematikus sor (Jel 22:3, κατάθεμα) „Jelentés (a szó)” cellája. Mérve: a jelentés-tokent a `szamitas/elofordulas._sor` csak a `sor.strongok`-ra építi, a saját szó ebben nincs; a token építése a görög saját szónál kutatói entry nélkül üres szótárral futna (`szotari_gerinc.token_jelentes`), azaz „—” lenne a tematikus mondat helyén. A javításhoz a Thayer-ág kell a kutatói entry nélküli görög tokenre; mehet-e a következő körbe?
+
+A „(2nd éd.)” lapjavítása (HF133) kiadásszám nélkül ment: a `/lap-javit` útja a kiadási sort (`adat/kiadasok.tsv`) csak kifejezett kiadás-kérésre írja, a szerkesztő ezt az utat hagyta jóvá („Igen, javítsuk”), a kolofonban a lapjavítás a „Szerkesztői átnézés és javítás” sor dátumtartományában jelenik meg (2026.11.11–2026.12.09). A brief 4. lépése „kiadásszámot” is említ (a független ellenőr ELTÉRÉS-e). Ha új kiadásszám kell, az a `/kiadas HAMART-001` útja (C5), ebben az ágban nincs benne.
