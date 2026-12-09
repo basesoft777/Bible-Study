@@ -2737,7 +2737,12 @@ szakaszának Indok cellájában ennek a táblának a kézzel írt mondata áll (
 szókincs-kapun; a fölérendelt fogalomra csak a lap fejének neve áll („tágabb kör”, a sablontábla `fej.tagabb`
 sora); minden sor hash-e a motívum egy élő döntésnapló-indoklására mutat (árva sor: hiba — az indoklás változott,
 az olvasói alak elavult). Ha a lapra kerülő indoklásnak nincs olvasói alakja, és belső szót hordoz, a generálás
-megáll. A tábla a szerzői jóváhagyás tárgya (`konfig.JOVAHAGYAS_BEMENETEK`); a mondatai az első kiadásuk nézési
+megáll. Az olvasói kapu (F283, DT-F283d) az olvasói mondaton és az olvasói alak nélkül lapra kerülő indokláson
+egyaránt fut: nem állhat benne Strong-szám a szó helyén (`[HG]` és 3–4 jegy, betűs változattal; a `/szo/` link nem
+számít), és ha a hash minden döntésnapló-sora egyetlen versre szól (nincs „Összesítő sor N versre” előtagja N>1-gyel),
+nem állhat benne „ezekben a versekben”, „e versekben”, „bennük”; különben a generálás megáll. Az F283 olvasói
+mondatai a Strong-szám helyén a szótári alakot (gépi kiejtéssel és jelentéssel), a versek számát a sor szerint
+adják (a minták: `naplok/F283_MINTAIV.md`). A tábla a szerzői jóváhagyás tárgya (`konfig.JOVAHAGYAS_BEMENETEK`); a mondatai az első kiadásuk nézési
 csomagjának változáslistájába kerülnek.
 
 ### 2.75 `lsj_forras_javitas.tsv` — az LSJ pótszöveg-soraihoz rendelt döntés (F0.43, 2026-11-24)
