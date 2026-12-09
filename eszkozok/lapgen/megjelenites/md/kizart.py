@@ -75,6 +75,14 @@ def miert(ny, j):
                       'szerkesztő hagyja jóvá)' % j.fajta.value)
 
 
+def _szo_nevelovel(ny, sz):
+    """A keresett szó határozott névelővel; szótári alak híján a Strong-szám áll, ugyanazzal a névelővel (a meglévő
+    `s4.szo.nevelovel.kiejtes_nelkul` sor, a Strong-szám mint a szó írása; 1. ellenőrzés 2.)."""
+    if sz.alak is None:
+        return ny.s('s4.szo.nevelovel.kiejtes_nelkul', alak=ny.s('d12.szo.strong', strong=sz.strong))
+    return szo_nevelovel(ny, sz)
+
+
 def jegyzet(ny, g):
     """A sor jegyzetének mondata."""
     if g.fajta is VizsgaltJegyzetFajta.SZOKERESES:
@@ -83,7 +91,7 @@ def jegyzet(ny, g):
     korpuszok = tuple(ny.nev('korpusz', k) for k in g.korpuszok)
     if g.fajta is VizsgaltJegyzetFajta.KERESES_KORPUSZ:
         # a keresett szó a lap szóírásával, határozott névelővel (a Strong-szám a szócikk címkéjében áll; HF57)
-        return ny.s('k3.jegyzet.kereses', szavak=tuple(szo_nevelovel(ny, sz) for sz in g.szavak),
+        return ny.s('k3.jegyzet.kereses', szavak=tuple(_szo_nevelovel(ny, sz) for sz in g.szavak),
                     korpuszok=korpuszok)
     if g.fajta is VizsgaltJegyzetFajta.LANC:
         return ny.s('k3.jegyzet.lanc', korpuszok=korpuszok)
