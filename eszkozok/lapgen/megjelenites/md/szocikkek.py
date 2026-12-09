@@ -74,6 +74,14 @@ def _hiv(keret, pont, nyelvek=_NYELVEK):
     raise KapuHiba('4.: a hivatkozott %d. pont a lapon nem áll' % pont)
 
 
+def _hiv_nyelv(keret, pont, nyelvek=_NYELVEK):
+    """Az a nyelvrész, amelyre `_hiv` a pontot hivatkozza (a hivatkozó mondat megnevezi: G3 (A), DT1120)."""
+    for nyelv in nyelvek:
+        if (nyelv, pont) in keret.pontok:
+            return nyelv
+    raise KapuHiba('4.: a hivatkozott %d. pont a lapon nem áll' % pont)
+
+
 def _nyelvi_szamok(keret, nyelv=None):
     return [sz for (ny_, _), sz in keret.pontok.items() if ny_ != KOZOS and (nyelv is None or ny_ == nyelv)]
 
@@ -82,11 +90,15 @@ def _nyelvi_szamok(keret, nyelv=None):
 
 
 def _attekintes(iro, ny, szakasz, modell, keret):
-    nyelvi = _nyelvi_szamok(keret)
+    nyelvek = {resz.nyelv for resz in modell.nyelvek}
+    if not nyelvek:
+        raise KapuHiba('4.: a lapon nincs nyelvi rész')
     iro.cimsor(3, ny.s('cim.szocikkek.attekintes'))
     iro.ures()
-    K.olvasoi_bekezdes(iro, ny.s('s4.att.bevezeto', n=len(modell.attekintes), szakasz=szakasz, elso=min(nyelvi),
-                                 utolso=max(nyelvi)))
+    # a mondat megnevezi a nyelvi részt: a pontok számozása nyelvrészenként 1-től indul (G3 (A), DT1120)
+    reszek = ny.s('s4.att.resz.mind' if len(nyelvek) == 2 else
+                  's4.att.resz.heber' if Nyelv.HEBER in nyelvek else 's4.att.resz.gorog')
+    K.olvasoi_bekezdes(iro, ny.s('s4.att.bevezeto', n=len(modell.attekintes), reszek=reszek))
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_ATTEKINTES))
     iro.tabla_elvalaszto(len(FEJLEC_ATTEKINTES))
     hiany = False
@@ -100,7 +112,8 @@ def _attekintes(iro, ny, szakasz, modell, keret):
         iro.tabla_sor((szo_iras(ny, sor.szo), sor.jelentes.magyar if sor.jelentes.magyar is not None
                        else ny.s('jel.nincs'), tars, ny.s('s4.szam', n=sor.helyek)))
     iro.ures()
-    _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz,
+    resz = ny.s('s4.att.labjegyzet.resz.' + _hiv_nyelv(keret, konfig.PONT_LXX_HID))
+    _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz, resz=resz,
                         **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(HATASTORTENET),
                         hat_nev=ny.s('cim.hatastortenet.rovid')))
 
@@ -345,7 +358,9 @@ def _rokon_tabla(iro, ny, rokon):
         elif r.hiany is not None and r.to_sorok:
             elo = ny.s('s4.p8.rokon.fonev_nincs' if r.hiany is Hiany.NINCS_ADAT else _HIANY[r.hiany])
             to = szo_iras(ny, r.to)
-            iro.tabla_sor((cim, ny.s('s4.p8.rokon.to_szerint', elo=elo, to=to), nincs, nincs))
+            # mondatkezdő névelővel („Az עָצַב (ácav) ige…”); az `elo` maga végzi a mondatot (HF107, HF108)
+            iro.tabla_sor((cim, ny.s('s4.p8.rokon.to_szerint', elo=elo, to=_szo_nagy_nevelovel(ny, r.to)),
+                           nincs, nincs))
             for sor in r.to_sorok:
                 iro.tabla_sor(_rokon_cellak(ny, ny.s('s4.p8.rokon.to.cim', to=to), sor))
         elif r.hiany is not None:
@@ -505,21 +520,37 @@ def _kozos(iro, ny, szakasz, modell, keret):
         szotari_karoli.parhuzam(iro, ny, szakasz, modell.karoli.parhuzam, keret, szo_iras, szo_nevelovel)
 
 
-def megjelenit(iro, modell, keret, forrasok):
-    ny = keret.ny
-    szakasz = keret.rend.sorszam(AZONOSITO)
-    K.szakasz_cim(iro, keret, AZONOSITO)
-    K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
-    darabok, listak, foszotarak = [], [], []
+def _bevezeto(ny, modell, szakasz, keret):
+    """A 4. szakasz bevezető mondata: a szavak, és a szótári jelentések nyelvi részenként megnevezett pontja."""
+    darabok, listak, hivatkozasok, foszotarak = [], [], [], []
+    szotarak = []   # (nyelv, szótár): a mélységi pontot hordozó nyelvrészek, a héber az első
     for nyelv, szotar in ((Nyelv.HEBER, konfig.FO_SZOTAR_HEBER), (Nyelv.GOROG, konfig.FO_SZOTAR_GOROG)):
         szavak = tuple(szo for szo in modell.szavak if szo.strong.heber == (nyelv is Nyelv.HEBER))
         if szavak:
             darabok.append(ny.s(ny.kulcs('s4.bevezeto.darab', nyelv.value), n=len(szavak)))
             listak.append(ny.s(ny.kulcs('s4.bevezeto.lista', nyelv.value),
                                szavak=tuple(szo_iras(ny, szo) for szo in szavak)))
-            foszotarak.append(ny.s(ny.kulcs('s4.bevezeto.fo', nyelv.value), szotar=ny.nev('szotar', szotar)))
-    K.olvasoi_bekezdes(iro, ny.s('s4.bevezeto', darabok=tuple(darabok), listak=tuple(listak), szakasz=szakasz,
-                                 **_hiv(keret, konfig.PONT_MELYSEGI), foszotarak=tuple(foszotarak)))
+            if (nyelv.value, konfig.PONT_MELYSEGI) in keret.pontok:
+                szotarak.append((nyelv, szotar))
+    if not szotarak:
+        raise KapuHiba('4.: a hivatkozott %d. pont a lapon nem áll' % konfig.PONT_MELYSEGI)
+    # a hivatkozás megnevezi a nyelvi részt és annak saját pontját, horgonyát (G3 (A), DT1120)
+    for nyelv, szotar in szotarak:
+        hivatkozasok.append(ny.s(ny.kulcs('s4.bevezeto.hiv', nyelv.value), szakasz=szakasz,
+                                 **_hiv(keret, konfig.PONT_MELYSEGI, (nyelv.value,))))
+        # két nyelvnél „héberül a BDB, görögül a Thayer”, egynél csak „a BDB” (DT1120)
+        foszotarak.append(ny.s(ny.kulcs('s4.bevezeto.fo', nyelv.value) if len(szotarak) == 2
+                               else ny.kulcs('s4.bevezeto.fo.egy', nyelv.value), szotar=ny.nev('szotar', szotar)))
+    return ny.s('s4.bevezeto', darabok=tuple(darabok), listak=tuple(listak), hivatkozasok=tuple(hivatkozasok),
+                foszotarak=tuple(foszotarak))
+
+
+def megjelenit(iro, modell, keret, forrasok):
+    ny = keret.ny
+    szakasz = keret.rend.sorszam(AZONOSITO)
+    K.szakasz_cim(iro, keret, AZONOSITO)
+    K.blokk_nyit(iro, keret, AZONOSITO, forrasok)
+    K.olvasoi_bekezdes(iro, _bevezeto(ny, modell, szakasz, keret))
     _bekezdes(iro, ny.s('s4.hatokor', n=len(modell.szavak)))
     _attekintes(iro, ny, szakasz, modell, keret)
     for resz in modell.nyelvek:

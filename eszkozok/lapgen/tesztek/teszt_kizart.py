@@ -334,7 +334,7 @@ class EgyVersesCsoport(unittest.TestCase):
         sor = [l for l, _ in _szakasz('HAMART-001') if l.startswith('| 2Móz 21:27 |')]
         self.assertEqual(len(sor), 1, sor)
         cellak = [c.strip() for c in sor[0].strip('|').split('|')]
-        self.assertEqual(cellak[1], 'Motívum szavainak teljes bibliai keresése')
+        self.assertEqual(cellak[1], 'A motívum szavainak teljes bibliai keresése')
         # a tábla-oszlop ismétlésnél (DT-F241zze) a cellában csak a tábla alatti jegyzetek betűjele áll
         self.assertTrue(cellak[2][:1].isupper() or re.fullmatch(r'(?:\([a-z]+\) ?)+', cellak[2]), cellak[2][:40])
 
