@@ -261,6 +261,9 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
     K.olvasoi_bekezdes(iro, _sece_bevezeto(ny, resz))
     for tabla in resz.sece.tablak:
         if tabla.sorok is None:
+            if tabla.szo.alak is None:   # a mintaív (F280, 3.2) csak a szótári alakos sort hagyta jóvá (1. ellenőrzés 2.)
+                raise KapuHiba('4.7: a szótári alak nélküli SECE-sor (%s) mondata a mintaívben nincs; a szerkesztő elé '
+                               'megy, a generátor nem találgat' % tabla.szo.strong.kod)
             _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), szo=szo_iras(ny, tabla.szo),
                                 strong=tabla.szo.strong))
             continue

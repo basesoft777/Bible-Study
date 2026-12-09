@@ -466,6 +466,23 @@ class G4Mondatok(unittest.TestCase):
             szoveg = kiiras(self.ny.s(kulcs, szo=szo_iras(self.ny, szo), strong=szo.strong)).szoveg
             self.assertEqual(unicodedata.normalize('NFC', szoveg), unicodedata.normalize('NFC', vart))
 
+    def test_a_3_2_szotari_alak_nelkuli_sece_sor_megall(self):
+        """A szótári alak nélküli SECE-sor mondata a mintaívben nincs: a generátor KapuHibával megáll."""
+        from types import SimpleNamespace
+        from unittest import mock
+        from lapgen.megjelenites.md import szocikkek as md_sz
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        from lapgen.szoveg import Strong
+        szo = SimpleNamespace(alak=None, kiejtes=None, strong=Strong('G9999'))
+        resz = SimpleNamespace(nyelv=SimpleNamespace(value='gorog'),
+                               sece=SimpleNamespace(tablak=(SimpleNamespace(sorok=None, szo=szo),)))
+        with mock.patch.object(md_sz, '_sece_bevezeto', return_value=self.ny.s('jel.nincs')):
+            with self.assertRaises(KapuHiba) as hiba:
+                md_sz._masik_nyelv(Lapiro(), self.ny, 4, resz, None)
+        self.assertIn('a mintaívben nincs', str(hiba.exception))
+        self.assertIn('a szerkesztő elé megy', str(hiba.exception))
+
 
 class MotivumVersSuly(unittest.TestCase):
     """F241-K25: a nem csoportos sor súlya a vizsgálat modellje szerint számol: a motívum versei nélkül, és egy vers
