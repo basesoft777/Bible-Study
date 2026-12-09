@@ -19,6 +19,9 @@ Lezárási kivétel (DT-F241lz; a szerkesztő, 2026-12-06: „Igen, 400-ig”): 
 ha már csak a lezárás van hátra (az eredmény leírása a kontextusban lévőből, commit, PR, kapuk), a session maga fejezi be,
 legfeljebb 400 ezer tokenig; 400 ezertől a figyelmeztetés a cserét kötelezőként kéri. Ha a cserehatár 400 ezer vagy több
 (pl. a tervező gazdáé), kivétel nincs: az első figyelmeztetés is kötelező.
+Csere előtti becslés (DT-F287a; a szerkesztő, 2026-12-09: „ez szabály”): a kivétel-sávban a figyelmeztetés kéri, hogy a
+csere-jelzés tartalmazza a hátralévő munka becsült tokenigényét és azt, van-e benne új értelmező munka (részlet:
+`CSAPDAK.md` „Az átadó önálló”).
 
 Nagy eszközválasz (DT-F241ia, DT-F241ib; a szerkesztő, 2026-12-08: „menjen a két szabály az új integrátorhoz”): ha a hook-bemenet
 `tool_response` mezője (JSON-szerializálva, ha nem szöveg) a küszöbnél hosszabb, a hook minden ilyen válasznál (állapot nélkül)
@@ -111,7 +114,10 @@ def uzenet(tokenek, szint):
                 'Új lépést ne kezdj. Ha már csak a lezárás van hátra (az eredmény leírása a kontextusban lévőből, '
                 'commit, PR, kapuk), fejezd be magad, legfeljebb %d ezer tokenig; ha új mérés, olvasás vagy javítókör '
                 'van hátra, írd meg a teljes átadó jegyzetet, és jelezd a cserét az indító sessionnek vagy a '
-                'szerkesztőnek.' % (ezer, csere // 1000, LEZARAS_PLAFON // 1000))
+                'szerkesztőnek. A csere-jelzésbe írd bele: hány ezer token kell becslésed szerint a hátralévő '
+                'munkához, és van-e benne új értelmező munka; 100 ezer alatt és értelmező munka nélkül az integrátor '
+                'a %d ezerig folytatást ajánlja a szerkesztőnek (CSAPDAK.md „Az átadó önálló”).'
+                % (ezer, csere // 1000, LEZARAS_PLAFON // 1000, LEZARAS_PLAFON // 1000))  # DT-F287a
     hatar = csere if csere >= LEZARAS_PLAFON else LEZARAS_PLAFON
     return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres határ fölött. '
             'A csere most kötelező: a mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd '

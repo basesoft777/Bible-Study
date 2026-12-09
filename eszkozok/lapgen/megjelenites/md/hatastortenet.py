@@ -13,6 +13,7 @@ from lapgen.megjelenites.md.iro import SORTORES
 from lapgen.megjelenites.md.szocikkek import szo_iras
 from lapgen.szamitas.hatastortenet import (BetoldasFajta, CellaFajta, Egyesites, EgyesitesFajta, Forditas, Hiany,
                                            LxxFajta, LxxMondat, Mondat, Sav, Utalas, UszMit, szam_rag)
+from lapgen.szamitas.szocikkek import pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba
 
 AZONOSITO = 'hatastortenet'
@@ -245,8 +246,9 @@ def _osz(iro, ny, o, keret):
     iro.sor(ny.s('s9.osz.meres', link=link))
     iro.ures()
     rokon = keret.pontok.get(('heber', konfig.PONT_NYELVI_HATTER))   # a héber 4.8 lapon álló száma (Z13 O70)
-    if rokon is not None:
-        iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=rokon))
+    if rokon is not None:   # a mondat a héber részt nevezi meg, a saját pontjának horgonyával (G3 (A), DT1120)
+        iro.sor(ny.s('s9.osz.rokon', sz=keret.rend.sorszam(SZOCIKKEK), p=rokon,
+                     horgony=pont_horgony('heber', konfig.PONT_NYELVI_HATTER)))
         iro.ures()
 
 

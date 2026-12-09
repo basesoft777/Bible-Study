@@ -139,7 +139,7 @@ def _csoport_torzs(ny, ok, keret):
     if ok.versszam == 1:
         melleklet = ny.s('d13.melleklet.egy', motivum=keret.motivum, horgony=horgony)
     else:
-        melleklet = ny.s('d13.melleklet.mind', n=ok.versszam, motivum=keret.motivum, horgony=horgony)
+        melleklet = ny.s('d13.melleklet.mind', motivum=keret.motivum, horgony=horgony)
     peldak = tuple(ny.s('d13.pelda', hely=p.igehely, szoveg=p.szoveg) for p in ok.peldak)
     return ((ny.s('d13.peldak', peldak=peldak),) if peldak else ()) + (melleklet,)
 
