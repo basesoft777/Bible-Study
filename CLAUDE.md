@@ -65,7 +65,7 @@ Az `adat/*.tsv` és a `konkordancia/*.tsv` olvasása `split('\t')`, írása `'\t
 
 ## Git
 
-- Alapág a `main`; a munka külön `claude/<slug>` ágon, PR-rel megy. Push csak kérésre. **Merge csak a szerkesztőtől vagy az integrátortól**, a gazdától a saját PR-ján is, ha a CI zöld, a független ellenőr eltérés nélkül zárt, és kiadott lapot nem érint (DT-F289b); rövid sávnál és lapkiadásnál (C5) csak a szerkesztő nézése, ill. jóváhagyása után.
+- Alapág a `main`; a munka külön `claude/<slug>` ágon, PR-rel megy. Push csak kérésre. **Merge csak a szerkesztőtől vagy az integrátortól**, a gazdától a saját PR-ján is, ha a CI zöld, a független ellenőr eltérés nélkül zárt, és kiadott lapot nem érint (DT1127); rövid sávnál és lapkiadásnál (C5) csak a szerkesztő nézése, ill. jóváhagyása után.
 - Commit: magyarul, tétel-azonosítóval kezdve (`F3.1: …`, tétel-, nem fázis-szinten), a végén a tényleges modell `Co-Authored-By` sora; az üzenet UTF-8 fájlból: `git -c i18n.commitEncoding=UTF-8 commit -F <utf8-fájl>`, soha `-m`.
 - Fájlt áthelyező, átnevező vagy törlő commit ugyanott frissíti a rá mutató hivatkozásokat (`FELADATOK.md`, `NYITOTT_FELADATOK.md`, a briefek `olvas` mezője; CI: E27).
 - Új döntés és nyitott tétel ágon csak helyőrzővel (`DT-F<nn>`, `N-F<nn>`), a `dontesek/uj/<ágnév>.md`, ill. `nyitott/uj/<ágnév>.md` fájlba; végleges számot ágon ne írj (CI: E26). Teljes szabály: `BRIEF_SABLON.md` „Új döntés és nyitott tétel”.

@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "1d10d24fe"
+   "commit": "0b57933ef"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9440,6 +9440,30 @@
      "🟢"
     ],
     "sor": 1053,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1126",
+    "feladat": "A „kész” véges a három próbalapon (218c, F241; 2026-12-09)",
+    "kerdes": "A gyökérok-elemzés (`naplok/JAVITASI_FOLYAMAT_GYOKEROK_2026-12-09.md`) szerint a „kész” sosem volt véges, és a koordináció felemészti az időt: rögzítsük-e a listát, a visszamérést és a menetet?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1054,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1127",
+    "feladat": "A gazda a saját PR-ját beolvaszthatja (2026-12-09)",
+    "kerdes": "A merge csak az integrátoron át megy, és a VPS üzenete nem ér át hozzá: PR-onként egy oda-vissza kör. Beolvaszthatja-e a gazda a saját PR-ját?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1055,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
