@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "86a232aee"
+   "commit": "1cbb1316a"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9284,6 +9284,18 @@
     ],
     "sor": 1047,
     "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1120",
+    "feladat": "Az enyhe kör mintaíve (F280; 2026-12-08)",
+    "kerdes": "Jóváhagyja-e a szerkesztő a `naplok/F280_MINTAIV.md` (41a90dca) mondatait, és a 4. szakasz számozásánál melyik utat: (A) a számozás marad, a hivatkozás megnevezi a nyelvi részt, vagy (B) folytonos számozás?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1048,
+    "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
   ],
