@@ -1,0 +1,53 @@
+---
+feladat: 284
+cim: Az enyhe kör A csomagja: G4+G5+G7+G8 egy PR-ban (DT-F241y 3. lépés)
+kod: A_CSOMAG
+tipus: feladat
+fazis: folyamat
+munka: folyamat
+modell: opus
+sav: CONTENT
+allapot: nem_indult
+ag: claude/f284-a-csomag
+alap: e43de6aa
+merce_vakfolt: a Z19 helylista utáni új hibát az F282 helyszáma nem látja; azt csak a záró olvasás (F286) hozza
+szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
+ad: a mintaív (`naplok/F280_MINTAIV.md`) G4, G5, G7, G8 okcsoportjának jóváhagyott mondatai a három lapon; kb. 39 látható hibahely eltűnik, egy PR-ban, egy teljes kapuval és egy független ellenőrrel
+kovetkezo: "indítás: a 241 generátor-gazda 4 (VPS), az F282 után"
+olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/S2S4_FELMERES_2026-12-07.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv]
+ir: [naplok/F284_jelentes.md, naplok/F284_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/f284-a-csomag.md]
+fugg: [282]
+nem_fugg: [236, 237, 241, 251, 263, 270, 274, 275, 278, 280, 283, 285, 286]
+---
+
+# Az enyhe kör A csomagja (G4+G5+G7+G8)
+
+*FELADATOK #284 · Modell: opus (tervez és ellenőriz), a kódot a `vegrehajto-sonnet` írja · v1 · 2026.12.09 · a módszerváltás 3. lépése (DT-F241y) · a 241 generátor-gazda 4 (VPS) · **becslés** (manual): 2–4 session-óra*
+
+## 1. Cél
+
+A mintaív 11. szakaszának 3–5. sora (G4: nyers kód a szövegben, 3.1–3.2; G5: hivatkozás, táblafej, 4.1–4.7; G7, G8: 5.1, 6.1–6.2) egy csomagban, a szerkesztő 2026-12-08-i jóváhagyásával (DT1120; a mondatok nem változnak). A DT-F241y szerint a körítés csomagonként egyszer fut, nem okcsoportonként.
+
+## 2. Hatókör
+
+**Benne van:** a négy okcsoport javítása okcsoportonként egy commitban, a saját gépi kapujával (F275 `KOD_NYERS`, `HIVATKOZAS`, a táblafej-állandó; a 6.2 előbb mérve, mintaív „Nem mért”); a menet közben talált azonos területű hiba.
+**Nincs benne:** G6, G11, egyedi tételek, adatlépések (F285); az indoklás-mező (F283); új mondat (ha kell: ⛔ mintaként a szerkesztő elé, D7).
+
+## 3. Lépések (⛔ a kötelező megállások)
+
+1. Modell-ellenőrzés; a `naplok/F241_IRANYITAS.md` az `origin/main`-ből; az F282 bent (`--is-ancestor`), a helyszám szkriptje a main-en.
+2. Okcsoportonként: kód, kapu, célzott teszt, gyors próba (a gép sorában); commit. Teljes kapu és független ellenőr okcsoportonként **nem** fut.
+3. ⛔ Új vagy a jóváhagyottól eltérő lapmondat: kérdés (`F241-K<n>`, `var`), a mondatmintával.
+4. Zárás: a teljes `push_elott.py` egyszer, a végső fejen; független ellenőr egyszer; egy javítókör; jelentés (`naplok/F284_jelentes.md`, első sor: az F282 helyszáma laponként előtte → utána, és a falióra kezdés → PR); PR (első sor: Mérce = a helyszám); merge az integrátoré.
+
+## 4. Elfogadási feltételek
+
+- Az F282 helyszáma laponként fogy, a G4, G5, G7, G8 fajták helyei 0-ra (mérve); a kapu zöld.
+- Az osztálykapu ismert-listájának valódi sorai fogynak (a nettó szám nem mérce).
+- A régi kapuk találata nem nő; a visszaesés-kapuban nincs indokolatlan romlás; a kiadott HAMART-lap nem változik (ha változna: ⛔ C5); CI zöld.
+
+## 5. Döntésnapló
+
+| dátum | döntés | ki |
+|---|---|---|
+| 2026-12-09 | indítás az integrátor briefje szerint (DT-F241y, 3. lépés), az F282 után | az integrátor (local_a7d847a4) |
