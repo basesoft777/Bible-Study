@@ -14,7 +14,7 @@ merce_vakfolt: az F282 helyszáma az idézet szó szerinti jelenlétén dönt; a
 szerkeszto_szava: „vezényeld le este az generátor javitást” / „Igen, ma este” / „Latin, különben eredeti” / „Igen, javítsuk” (2026-12-09, chat az integrátoron át; az utolsó három az F241-K34 1., 2., 3. pontjára)
 ad: az F285 jelentésének 3. táblájából 9 hely (H:1788, H:2190, H:2199, H:1147, I:555, I:922, H:263, T:1124, H:3052) okonként mérve és javítva; a kiadott HAMART-lap egy tanú-sora a lapjavító úton
 kovetkezo: "indítás: a 241 tervező gazda 6 (VPS), az F285 merge-e és a main-en futó teljes kapu után; az F286 olvasással párhuzamosan"
-olvas: [naplok/F241_IRANYITAS.md, naplok/F285_jelentes.md, naplok/F285_kerdes.md, eszkozok/lapgen/TERKEP.md, .claude/commands/lap-javit.md, adat/SEMA.md, motivumok/HAMART-001.md, archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_tematikus.md, archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md]
+olvas: [naplok/F241_IRANYITAS.md, naplok/F285_jelentes.md, naplok/F285_kerdes.md, eszkozok/lapgen/TERKEP.md, .claude/commands/lap-javit.md, adat/SEMA.md, tematikus_lezart/HAMART-001*, tematikus_lezart/naplok/HAMART-001*, motivumok/HAMART-001.md, archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_tematikus.md, archivum/HAMART-001/Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md]
 ir: [naplok/F291_jelentes.md, naplok/F291_kerdes.md, eszkozok/bdb_jelolt/, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/bdb_szakaszok.tsv, adat/szoto/, adat/szotar_hu_javitas.tsv, adat/visszhang_tanuk.tsv, adat/lap_javitasok.tsv, adat/lapgen_sablonok.tsv, lexikon/HAMART-001_TUDOMANYOS.md, dontesek/uj/f291-c-csomag.md]
 fugg: [285]
 nem_fugg: [286]

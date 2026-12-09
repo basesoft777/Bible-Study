@@ -1,10 +1,10 @@
 # F291 — a C csomag jelentése (⛔ F241-K36: három adatjavítás a kiadott HAMART-lap miatt visszatartva)
 
-**A szerkesztő szava:** „vezényeld le este az generátor javitást” — a mért eredmény: helyszám T/H/I 16/45/12 → 15/44/10 (73 → 69); a C.0 küszöbe 4 „eltűnik” hely, eltűnt 4 (3 igazoltan, az I:922 „ok nem igazolt” besorolással, mert az F267-sorának nincs kulcsa); javítókör: __JAVITOKOR__. A 12 helyből 6 javult (a 4 eltűnt hely, plusz a T:853 és a mondat körül az I:555 kiejtése), 6 ⛔ (F241-K36): 3 adatjavítás a kiadott HAMART-lapot is változtatná, 2 új mondatot kér, 1 a generátor nagyobb változását.
+**A szerkesztő szava:** „vezényeld le este az generátor javitást” / „Igen, ma este” / „Latin, különben eredeti” / „Igen, javítsuk” — a mért eredmény: helyszám T/H/I 16/45/12 → 15/44/10 (73 → 69); a C.0 küszöbe 4 „eltűnik” hely, eltűnt 4 (3 igazoltan, az I:922 „ok nem igazolt” besorolással, mert az F267-sorának nincs kulcsa); javítókör: 1. A 12 helyből 6 javult (a 4 eltűnt hely, plusz a T:853 és a mondat körül az I:555 kiejtése), 6 ⛔ (F241-K36): 3 adatjavítás a kiadott HAMART-lapot is változtatná, 2 új mondatot kér, 1 a generátor nagyobb változását.
 
 `scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py --hely-tsv a két gyors próbán: alap ~/.pardes/f291/alap (c4fdaf44, a #1161 merge-e, külön munkafa), vége ~/.pardes/f291/vege (677957ac, külön munkafa) | ts=2026-12-09`
 
-*A 241-es tervező gazda 7 (claude-opus-5-5, VPS; local_b334e914) írta, a kódot is (a brief 5. pontja). Falióra: 22:44 → __VEGE__.*
+*A 241-es tervező gazda 7 (claude-opus-5-5, VPS; local_b334e914) írta, a kódot is (a brief 5. pontja). Falióra: 22:44 → 00:30.*
 
 ## 1. C.0 — okmérés a kód előtt, és a vége
 
@@ -53,9 +53,9 @@ A latin címek forrása soronként (a `proveniencia` toldása): CPL 589 (Jeromos
 
 ## 4. Kapuk
 
-- célzott tesztek: __CELZOTT__
-- független ellenőrzés (csak az adatdiffre és a kiadott lap őrére): __ELLENOR__
-- teljes kapu (`push_elott.py --teljes`, egyszer, a PR előtt): __KAPU__
+- célzott tesztek: `futtat.py f291 f285 szocikkek kartya szotari_karoli elofordulas`: 130 teszt, OK (438 mp, a gépsorban)
+- független ellenőrzés (csak az adatdiffre és a kiadott lap őrére): `fuggetlen-ellenor`, ELTÉRÉS: 2 tétel → egy javítókör (F291.5): (1) a brief 4. lépésének „kiadásszáma” nincs: a `/lap-javit` útja kiadási sort csak kifejezett kiadás-kérésre ír, a szerkesztő ezt az utat hagyta jóvá → kérdésként a K36-ba; (2) a SEMA 2.57 `mu` meghatározása nem ismerte a latin címet → kiegészítve, DT-F291a. Megjegyzése (javítás nélkül, lelet): a `tanu_kinyer.py` újrafuttatása a kézzel javított `mu`-t a forrás alakjára írná vissza (a SEMA 2.57 kimondja). A kiadott lap őre és az adatdiff hatóköre: rendben. `/code-review high` nem futott (a D17 egy ellenőrzésre szűkítette a menetet).
+- teljes kapu (`push_elott.py --teljes`, egyszer, a PR előtt): `push_elott.py --teljes --alap c4fdaf44`: 53 lépésből 50 RENDBEN, 3 HIBA (E46 elavult `TERKEP.md`, és vele a `test_szabalyok.py` két tesztje; E18: a jelentés első sora nem idézte mind a négy szerkesztői mondatot, és az `olvas` mezőből hiányzott a kötelező `tematikus_lezart/HAMART-001*` minta) → javítva (F291.6), a három lépés újrafuttatva: lent; az F251 lapgen-tesztsor (2209 mp) és az F282 helyszám-kapu RENDBEN
 
 ## 5. A menet és a technikai döntések (DT920)
 
@@ -71,4 +71,4 @@ A latin címek forrása soronként (a `proveniencia` toldása): CPL 589 (Jeromos
 | nap | idő | tartalom |
 |---|---|---|
 | 2026-12-09 | 22:44–23:00 | indulás, olvasás, alap, HF76 mérés és javítás |
-| 2026-12-09 | 23:00–__VEGE__ | a kiadott lap őre, C.0, generátoros javítások, C.2–C.3, vége-próba, ellenőrzés, kapu, PR |
+| 2026-12-09 | 23:00–00:30 | a kiadott lap őre, C.0, generátoros javítások, C.2–C.3, vége-próba, ellenőrzés, kapu, PR |
