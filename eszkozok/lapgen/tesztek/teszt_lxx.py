@@ -272,3 +272,7 @@ class NemaAgak(unittest.TestCase):
         self.assertEqual(lxx_be._vers_index([('LXX_OS/karoli_fejezet_dontes.tsv', fejlec, [])]), {})
         with self.assertRaises(BemenetHiba):
             lxx_be._vers_index([('LXX_OS/uj_tabla.tsv', fejlec, [])])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)
