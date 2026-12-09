@@ -50,6 +50,77 @@ Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 
 A kérdés és a javaslat: `naplok/F284_kerdes.md`. A 2. kérdésre az integrátor döntött (DT-F284a): az F284 a G7 nélkül zár, a G7 az F285 első tétele; az 1. kérdésre a szerkesztő (az integrátoron át, a kérdés: „A Kolofon licenc-megjelölései licencadónként, a mintaív címkéivel álljanak (A)?”): „Igen, az A szerint”. A döntés helyőrzővel az F285 ágának döntésfájljába kerül; a G7 kódja ott készül.
 
+## Független ellenőrzés — 1. ellenőrzés
+
+*A `fuggetlen-ellenor` (claude-fable-5-2) jelentése szó szerint, a `f430c2bc..d646e048` tartományon; a hívó session mentette, változtatás nélkül.*
+
+ELTÉRÉS: 7 tétel
+
+Brief: `F284_A_CSOMAG_BRIEF.md` (végrehajtó: `naplok/F284_VEGREHAJTO_BRIEF.md`) · tartomány: `f430c2bc..d646e048` · szint: `teljes` (`python eszkozok/feladatok.py szint 284` → `SZINT #284 teljes 2 kör`) · munkafa: `/home/biblialex/Bible-Study/.claude/worktrees/f284-a-csomag-75081a`
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | A kért modell `fable`, a session Fable 5.2 (`claude-fable-5-2`). A diff adattábláiban nincs `modell` mező. A commitok társszerző-sora (`git log --format='%h %(trailers:key=Co-Authored-By,valueonly)'`): 5× Claude Sonnet 5.5, 1× Claude Opus 5.5; ez a brief szereposztásával egyezik, a tényleges modellt innen nem tudom igazolni. |
+| 3. CI | NEM ELLENŐRIZHETŐ | — | `gh run list --commit d646e048` és `--branch claude/f284-a-csomag` üres: a fejre nincs CI-futás. Helyette magam futtattam: `PARDES_E28_CSAK=HAMART-001 python eszkozok/ellenorzes/futtat.py --valtozott <a diff 20 fájlja> --diff-alap f430c2bc --diff-fej d646e048` → rc=0, HIBA 0. E2–E16, E19, E20, E26, E28, E29, E31–E33, E35–E48: 0 találat. JELENTÉS: E25 (2), E27 (45), E34 (13), E30 (2: ékezet a 23e7270f és az 5598ba5f üzenetében). Az E28 szűkítve futott, mert a hívó nehéz futást tiltott; generátorváltozásnál a szabály szerint nem szűkíthető, a teljes E28 a CI-re marad. Az E17 a kimenetben nem szerepel. |
+| Hívó 1.: sablonsorok a mintaív szerint (3.1, 3.2, 4.1–4.6, 6.1 alapesetei) | OK | `adat/lapgen_sablonok.tsv` | `git diff f430c2bc..d646e048 -- adat/lapgen_sablonok.tsv` és `git diff --no-index -U0 ~/.pardes/f284/alap/lexikon/<ID>_TUDOMANYOS.md ~/.pardes/f284/g8/…` mindhárom lapra. Betűre egyeznek a mintaívvel és a g8 lapon így állnak. A 3.2 `<sup class="strong">` alakja a `s4.p6.tars.nincs` sorát követi, ahogy a mintaív kéri. |
+| Hívó 1.: mintaívben nem szereplő változat (4.7) | ELTÉRÉS | `adat/lapgen_sablonok.tsv:889`, `:892` | A `s9.tanu.lab` (több forrás, verslánc nélkül) és a `s9.tanu.lab.verslanc.egy` (egy forrás, verslánccal) kombinációt a mintaív 4.7 nem írja le; ott csak „egy forrás verslánc nélkül” és „több forrás verslánccal” áll. A három lapon egyik sem jelenik meg. A brief 3. ⛔ pontja szerinti kérdés nem készült róluk. |
+| Hívó 5.: `dontes` mezők (D12) | ELTÉRÉS | `adat/lapgen_sablonok.tsv:889`, `:892` | A fenti két sor `dontes` mezője „szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; … DT1120 …)”. A D12 elve szerint a jóváhagyás szava nem állhat a mintaív által le nem írt változaton („analógia; a mintaív szó szerint nem írja le”). A többi új `dontes` sor mintaív-mondatot vagy annak darabját hordozza. Az ismert-lista: `git diff … -- adat/sablon_osztalykapu_ismert.tsv` → 5 sor törölve (KOD_NYERS ×3, HIVATKOZAS ×2), új sor 0, új „jóváhagyta” 0. |
+| Hívó 2.: K25 számolás | OK | `eszkozok/lapgen/szamitas/kizart.py:203-215`, `szamitas/vizsgalat.py:125-128,176-182` | Kódolvasás: a `_suly` nem csoportos ága a vizsgálat `egyen` szótárával azonos (a `bent_halmaz` nélkül, versenként egyszer); a csoportos ág változatlan. `teszt_kizart.py` → 26 teszt OK, köztük az ANTROP-001 kapuja. `~/.pardes/f284/k25_meres.tsv`: `hiba összesen: 0`. `git diff --no-index --numstat alap/… k0/…` a három lap TUDOMANYOS és KIZARASOK fájljára üres: a K25 után a lapok betűre azonosak. |
+| Hívó 2.: a `latott` hatása más adatnál | OK (megjegyzéssel) | `szamitas/kizart.py:232,302` | A három lap mai számai nem változhatnak, mert eddig a kapu megbukott volna ott, ahol a `latott` vagy a `bent` szűr. Más adatnál a csoportonkénti versszám a `CSOPORT_REND` sorrendjétől függ: a két csoportban álló vers az elsőnél számít, a második fejléce („n eset, v vers”) kevesebbet mond a sorai celláinál. Csak motívum-versekből álló sor súlya 0. Kétszer felvett vers eddig kapuhibát adott, most némán összevonódik. Ez megfelel a végrehajtó briefnek; ilyen esetre teszt nincs. |
+| Hívó 3.: G8 darabszám | ELTÉRÉS | `eszkozok/lapgen/megjelenites/md/kereszthiv.py:97-101` | A „két/három utalás” a jelölt-sor szavazatlistájának hossza, nem a sor versére mutató utalások száma. `adat/jeloltek.tsv`: a Préd 7:29 és a Préd 9:5 sor egyaránt `TSK 1Móz 6:5 (20, 21)`. `konkordancia/TSK_kereszthivatkozasok.tsv`: `1Móz 6:5 → Préd 7:29 = 20`, `1Móz 6:5 → Préd 9:3 = 21`. A g8 lapon mindkét sorban „az 1Móz 6:5 (két utalás, olvasói szavazat: 20, 21)” áll, pedig egy-egy utalás mutat rájuk. Ugyanígy: Jób 16:18 és 31:38 „(két utalás … 4, 2)” (TSK: 4, ill. 2); 2Pét 3:10 és 3:12 „(két utalás … 4, 5)” (TSK: mindkettő 5; a 4 a 2Pét 3:6–7-é). A mondat betűre a mintaív 6.1-é, a kitöltés a sorra nézve félrevezető. A közös jegyzetben (ISTENTISZT (n): Róm 10:12, 15/18/15 három sorra) az állítás helytálló. |
+| Hívó 3.: több forráshely + darabszám | ELTÉRÉS (az előző része) | HAMART g8 lap, (s) jegyzet | „az 1Móz 6:12 és 6:13 (három utalás, olvasói szavazat: 3, 4, 2)”: a mintaív változata „több utalás ugyanonnan”; a két forráshelyes eset nincs benne. |
+| Hívó 3.: tartomány-érték, `_HELY_RX` | OK | `bemenet/kereszthiv.py:48`, `megjelenites/md/kereszthiv.py:98` | Tartománynál nincs darabszám: lapon „(olvasói szavazat: 2–4)”, teszt `test_tartomany_szavazatnal_nincs_darabszam`. Az „ApCsel” kiolvasása: ISTENTISZT g8-on 14 sor kap forráshelyet. `teszt_kereszthiv.py` → 27 teszt OK, köztük a teljes `adat/jeloltek.tsv`-n futó hely-nélküli mérés (0). A normalizáló táblában belső nagybetűs magyar rövidítés csak az `ApCsel`; a „JSir” lap-alakot a minta továbbra sem olvasná, a mai adatban ilyen nincs. |
+| Hívó 4.: 4.7 a modellből | OK | `megjelenites/md/hatastortenet.py:349-363` | A lista `{t.forras for t in tk.sorok}`, ugyanaz a mező, amelyből a „Forrás” oszlop készül. A `TanuForras` négy értéke mind le van fedve, a sorrend a mintaívé. `teszt_s9_hatastortenet.py` → 25 teszt OK. A g8 lapokon T, H, I a mintaív szerint áll. |
+| Hívó 4.: üres tanútábla | ELTÉRÉS (enyhe) | `megjelenites/md/hatastortenet.py:410-412` | Üres `tk.sorok` mellett a forrásmondat kimarad, de az `iro.ures()` lefut az `olvasoi_bekezdes` saját üres sora után, így két üres sor keletkezik. Erre az ágra nincs teszt. |
+| Hívó 6.: tiltott fájlok, `lexikon/` | OK | — | `git diff --numstat f430c2bc..d646e048 -- adat konkordancia lexikon nyilt_mag .github eszkozok/lapgen/alakosztaly.py eszkozok/lapgen/bemenet/olvasoi_indok.py` → csak `adat/lapgen_sablonok.tsv` (24/14) és `adat/sablon_osztalykapu_ismert.tsv` (1/6). Az `adat/olvasoi_indoklasok.tsv` és az `adat/olvasoi_nevtabla.tsv` nem változott. E28 (HAMART-001): 0 találat. |
+| Hívó 7.: G4 hiány-ága | ELTÉRÉS | `megjelenites/md/szocikkek.py:264-265`; `megjelenites/md/kizart.py:86` | 3.2: ha `tabla.szo.alak is None`, a `szo_iras` a Strong-számot adja, a sor `**G1944**<sup …>G1944</sup> — …` lesz (kétszer a nyers kód). A szomszédos `tabla_cim` ágnak van `csak_strong` változata, ennek nincs. 3.1: szótári alak nélkül a `szo_nevelovel` a `d12.szo.strong` ágra esik, a mondat „Forrás: keresés G2704 szóra; …”, névelő nélkül, nyers kóddal. A három lapon egyik sem áll. |
+| Hívó 7.: G4 tesztje | ELTÉRÉS | `eszkozok/lapgen/tesztek/` | Az F284.1 commit tesztet nem hozott. A tesztfájlokban sem a `k3.jegyzet.kereses` új mondatára, sem a `s4.p7.nincs_lista` új alakjára nincs állítás (keresés a tesztfájlokban: csak `teszt_kizart.py:203`, az a jegyzet fajtáját nézi, nem a szövegét). Fedetlen: az egy- és a több szavas mondat, valamint mindkét hiány-ág. |
+| Hívó 7.: a `teszt_lxx.py` közvetlen futtatása | ELTÉRÉS | `eszkozok/lapgen/tesztek/teszt_lxx.py` (fájlvég) | A fájlban nincs `if __name__ == '__main__': unittest.main()`. A brief szerinti közvetlen futtatás (`…/.venv/bin/python eszkozok/lapgen/tesztek/teszt_lxx.py`) rc=0, üres kimenettel, 0 tesztet futtat, így a 4.3 új `TablaMagyarazat` osztálya sem fut. `python -m unittest teszt_lxx` (a `tesztek/` könyvtárból) → 22 teszt OK. A hiány korábbi, de a commit ide tett új teszteket. |
+| Hívó 7.: a többi tesztfájl | OK | — | Közvetlen futtatás: `teszt_kizart.py` 26 OK, `teszt_kereszthiv.py` 27 OK, `teszt_kapcsolatok.py` 21 OK, `teszt_s9_hatastortenet.py` 25 OK. A `python eszkozok/teszt_futtat.py --diff f430c2bc` nem futott (a hívó nehéz futást tiltott). Két tesztfutásom rövid ideig átfedte egymást. |
+| G: helyszám ≥ 30 (DT1126, D13) | OK | `~/.pardes/f284/alap_helyszam.txt`, `g8_helyszam.txt` | Élő T/H/I 22/129/21 → 18/109/11; „javítva” 97 → 130 (+33); „nem igazolt” 4 → 5. A g8 a 23e7270f-en készült; `git diff --stat 23e7270f..d646e048` csak a `TERKEP.md`-t, a briefet és a kérdésfájlt érinti. A helyszám szkriptjét nem futtattam újra. |
+| G: az ismert-lista valódi sorai fogynak | OK | `adat/sablon_osztalykapu_ismert.tsv` | 5 „valódi” sor törölve, új 0. A kaput (`sablon_osztalykapu.py --kapu`) nem futtattam: NEM ELLENŐRIZHETŐ, hogy „új 0, elavult 0”. |
+| ⛔ 3. (új lapmondat → kérdés) | részben | `naplok/F284_kerdes.md` | A G7-re megvan (F241-K28, `var`; a brief döntésnaplójában is). A 4.7 két változatára és a 6.1 két forráshelyes esetére nincs (l. fent). |
+| D: döntésnapló | OK | `F284_A_CSOMAG_BRIEF.md:55-56` | Két sor; `allapot: dontesre_var`. A `dontesek/uj/f284-a-csomag.md` és a `naplok/F284_jelentes.md` a diffben nincs (a zárás még hátra van). |
+| A1 | OK | `naplok/F284_kerdes.md:7,54` | A kérdésfájl mindkét mérése proveniencia-sort visel. |
+| A2 | OK | — | `git diff --stat … -- NYITOTT_FELADATOK.md FELADATOK.md nyitott dontesek` üres; nyitott tételt a diff nem érint. |
+| A3–A5 | OK (nem érintett) | — | A diff nem hoz tematikus párhuzamot, Remez/Sod réteget vagy nevesített tanítót; sablon- és megjelenítőkód változik. |
+| A6 | OK | — | E12–E15: 0 találat a saját futásban. |
+| Lista 1.: törölt vagy kiszűrt sorok | OK | — | Sablontábla: 14 sor szövege cserélődött (törlés + új alak), tényleges sortörlés 0. Ismert-lista: 5 sor törölve (KOD_NYERS: `k3.jegyzet.kereses`, `s4.p7.nincs_lista.gorog`, `.heber`; HIVATKOZAS: `s4.p9.mutato`, `s7.hatokor`), plusz a fejléc cseréje. |
+| Lista 2.: kulcstartomány | OK | — | A `megbizhatosag` névtábla mindhárom kulcsa megvan (`magas` → biztos, `közepes` → kevésbé biztos, `alacsony` → bizonytalan). A négy `TanuForras`-értékhez négy `s9.tanu.lab.forras.*` sor tartozik. |
+| Lista 3.: a „nulla-diff” hatóköre | OK | — | A K25 utáni azonosság a három próbalap `~/.pardes/f284/alap` és `k0` kimenetére szól (TUDOMANYOS és KIZARASOK). Nem szól az ANTROP-001 lapra és más motívumra. A kiadott `lexikon/` a diffben érintetlen. |
+| Lista 4.: táblák sorszáma | ELTÉRÉS (enyhe) | `adat/lapgen_sablonok.tsv` | `git diff --numstat … -- 'adat/*.tsv' 'konkordancia/*.tsv'`: `lapgen_sablonok.tsv` +24/−14 = **+10 sor**; `sablon_osztalykapu_ismert.tsv` +1/−6 = **−5 sor**; `konkordancia/` 0. A +10 eléri a küszöböt, bontási napló a diffben nincs. A saját bontásom: `s5.magyarazat.tobb_sor` 1; `s6.miert.szavazat.tobb`, `s6.miert.reszlet` 2; `s9.tanu.lab.egy`, `.verslanc`, `.verslanc.egy` 3; `s9.tanu.lab.forras.*` 4. |
+| Lista 5.: ⛔ pontok | részben | — | L. a „⛔ 3.” sort. |
+
+Az eltérések súlyossági sorrendben:
+
+1. **G8 darabszám** (`/home/biblialex/Bible-Study/.claude/worktrees/f284-a-csomag-75081a/eszkozok/lapgen/megjelenites/md/kereszthiv.py:97-101`): a „két/három utalás” a napló-csoport szavazatlistájának hossza, soronként kiírva. A Préd 7:29, Préd 9:5, Jób 16:18, Jób 31:38, 2Pét 3:10 és 2Pét 3:12 sorában így a lap több utalást és idegen szavazatot mond, mint amennyi a TSK szerint arra a versre mutat. A mondat a mintaívé, ezért a kitöltés sorsa a szerkesztőé.
+2. **G4 hiány-ágai**: szótári alak nélkül a 3.2 sora kétszer írja ki a Strong-számot, a 3.1 mondata névelő nélküli nyers kódot ad. A mai három lapon nem áll elő.
+3. **G4 teszt nélkül** ment be (3.1, 3.2).
+4. **`teszt_lxx.py`** közvetlenül futtatva 0 tesztet futtat; a 4.3 tesztjei csak `python -m unittest`-tel futnak (úgy zöldek).
+5. **4.7 két változata** (`s9.tanu.lab` többes alakja verslánc nélkül, `s9.tanu.lab.verslanc.egy`) nincs a mintaívben, mégis „jóváhagyom” hivatkozást visel, és kérdés nem készült róla.
+6. **Üres tanútábla**: kettős üres sor, teszt nélkül.
+7. **Bontási napló** hiányzik a sablontábla +10 sorához.
+
+Megjegyzések, nem eltérések:
+- A 7. szakasz bekezdésében a lelet most „30 kevésbé biztos”-t mond, a következtetés (`s7.biz.kozepes_tobbseg`, változatlan) ugyanott „közepes bizonyosságú”-t. A mintaív 4.5 csak a leletet érinti.
+- A mintaív 3.1 H:921 példaszava (καταράομαι) nem a G2704-é. A `konkordancia/TBESG.txt` szerint G2704 = καταφθείρω; a lap az adat szerint helyesen ezt írja.
+- A `megjelenites/md/lxx.py` `_HATASTORTENET` állandóját a fájl már nem használja.
+- A fejre nincs CI-futás; a teljes E28 és a `teszt_futtat.py --diff` a záró kapura marad.
+
+### Az 1. ellenőrzés besorolása (az `/elteres` 1. köre)
+
+*Az integrátor döntése (local_06616e3b, 2026-12-09): „a besorolás mehet, mind a 7 tétel mechanikus”; az 1. tételnél a lapon csak a TSK-táblából igazolt darabszám és szavazat állhat, az adateltérés (Préd 9:5 ← 1Móz 6:5) lelet, nem javítás; az 5. tételnél a két jóváhagyatlan változat kikerül, a generátor megáll (ha a három lap valamelyikén előfordulna: ⛔).*
+
+| # | kategória | javítás |
+|---|---|---|
+| 1 | mechanikus | a sor szavazata és darabszáma a TSK-táblából (B44), a forráshely → a sor verse pár szerint |
+| 2 | mechanikus | a G4 hiány-ágai: a Strong-szám egyszer, a kódos visszaesés névelővel |
+| 3 | mechanikus | tesztek a 3.1-re és a 3.2-re |
+| 4 | mechanikus | `teszt_lxx.py` `__main__` |
+| 5 | mechanikus | a két jóváhagyatlan 4.7-változat ki; ilyen kombinációnál a generátor megáll |
+| 6 | mechanikus | üres tanútábla: egy üres sor; teszt |
+| 7 | mechanikus | a sablontábla sorszámának bontása a jelentésben |
+
 <!-- FUGGETLEN -->
 
 ## Zárás
