@@ -44,7 +44,7 @@ A mintaív 11. szakaszának 3–5. sora (G4: nyers kód a szövegben, 3.1–3.2;
 
 - Az F282 helyszáma laponként fogy, a G4, G5, G7, G8 fajták helyei 0-ra (mérve); a kapu zöld.
 - **Visszamérés (DT-F289a):** a csomag végén a három lapon összesen legalább 30 eltűnt élő hely (az F282 helylistáján, a merge-kori alaphoz). Ha kevesebb: ⛔ megállás, a jelentés első sora a szám és az ok, a szerkesztő elé az integrátoron át.
-- **Menet (DT-F289a):** az új lapmondatok egy mintaíven, egyszerre mennek a szerkesztő elé (nem mondatonként); az F284 és az F285 ugyanazon a gazda-vonalon fut, csere csak a két csomag között (indulás előtt becslés a tokenigényről, DT-F287a); merge a gazdától, ha a CI zöld, a független ellenőr eltérés nélkül zárt és kiadott lap nem változik (DT-F289b), különben az integrátortól.
+- **Menet (DT-F289a):** az új lapmondatok egy mintaíven, egyszerre mennek a szerkesztő elé (nem mondatonként); az F284 és az F285 ugyanazon a gazda-vonalon fut, csere csak a két csomag között (indulás előtt becslés a tokenigényről, DT1125); merge a gazdától, ha a CI zöld, a független ellenőr eltérés nélkül zárt és kiadott lap nem változik (DT-F289b), különben az integrátortól.
 - Az osztálykapu ismert-listájának valódi sorai fogynak (a nettó szám nem mérce).
 - A régi kapuk találata nem nő; a visszaesés-kapuban nincs indokolatlan romlás; a kiadott HAMART-lap nem változik (ha változna: ⛔ C5); CI zöld.
 
