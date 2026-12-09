@@ -100,6 +100,12 @@ class Attekintes(unittest.TestCase):
         s = ' '.join(self._sorok(modell('H7121', nyelvek=(Nyelv.HEBER,)), KERET_HEBER))
         self.assertIn('A részletek a héber rész pontjaiban olvashatók.', s)
 
+    def test_bevezeto_ket_nyelvresz_csak_heber_szo(self):
+        # a valós modell mindkét nyelvrészt hordozza, szavak nélkül is (pl. TEREMT-002, csak héber)
+        s = ' '.join(self._sorok(modell('H7121', nyelvek=(Nyelv.HEBER, Nyelv.GOROG)), KERET_HEBER))
+        self.assertIn('A részletek a héber rész pontjaiban olvashatók.', s)
+        self.assertNotIn('görög', s.split('A részletek')[1].split('.')[0])
+
     def test_bevezeto_gorog_szimmetrikus(self):
         s = ' '.join(self._sorok(modell('G1941', nyelvek=(Nyelv.GOROG,)), KERET_GOROG))
         self.assertIn('A részletek a görög rész pontjaiban olvashatók.', s)

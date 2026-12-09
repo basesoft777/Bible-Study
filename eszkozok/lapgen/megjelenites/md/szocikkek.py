@@ -90,7 +90,8 @@ def _nyelvi_szamok(keret, nyelv=None):
 
 
 def _attekintes(iro, ny, szakasz, modell, keret):
-    nyelvek = {resz.nyelv for resz in modell.nyelvek}
+    # a nyelvi részt a szavak nyelve adja, mint a `_bevezeto`-ben: a modell mindkét nyelvrészt hordozza, szavak nélkül is
+    nyelvek = {Nyelv.HEBER if szo.strong.heber else Nyelv.GOROG for szo in modell.szavak}
     if not nyelvek:
         raise KapuHiba('4.: a lapon nincs nyelvi rész')
     iro.cimsor(3, ny.s('cim.szocikkek.attekintes'))
