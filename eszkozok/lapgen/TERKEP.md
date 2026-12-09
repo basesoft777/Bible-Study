@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-149 modul (ebből 54 teszt); 1139 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1108. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+149 modul (ebből 54 teszt); 1136 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1105. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -221,7 +221,7 @@
 - **md/resek** — a kézi rések (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
   ny: megjelenit_miert_fontos(), megjelenit_ertelmezes(), megjelenit_modszertan() · imp: ertekek, md/keret, szamitas/resek · kulcs: cim(1), res(6) · →sz 4 Miért fontos, 10, 11, rések
 - **md/szocikkek** — a „Szótári háttér” szakasz: a váz, az áttekintő tábla és a szótári pontok.
-  ny: szo_iras(), szoveg_allapottal(), jelentes(), szo_nevelovel(), megjelenit() · imp: konfig, md/iro, md/kartya, md/keret, md/lxx, md/szotari_karoli, md/szotari_nave, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(5), cim.szocikkek.nyelv.*, d12(3), e2(1), ertek(1), jel(1), s4(115), s4.att.labjegyzet.resz.*, s4.bevezeto.darab.*, s4.bevezeto.fo.*, s4.bevezeto.fo.egy.*, s4.bevezeto.hiv.*, s4.bevezeto.lista.*, s4.nyelv.*, s4.p1.bevezeto.*, s4.p3.bevezeto.*, s4.p7.bevezeto.*, s4.p7.nincs_lista.*, s4.p7.tabla_cim.*, s4.p7.zaro.*, s4.p9.kov.*, s4.p9.sor.*, s4.p9.sor.nincs.* · →sz 1, 2, 4, 4 Áttekintés, 4.1, 4.3, 4.4, 4.7, 4.8, 4.9, keret
+  ny: szo_iras(), szoveg_allapottal(), jelentes(), szo_nevelovel(), megjelenit() · imp: konfig, md/iro, md/kartya, md/keret, md/lxx, md/szotari_karoli, md/szotari_nave, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(5), cim.szocikkek.nyelv.*, d12(3), e2(1), ertek(1), jel(1), s4(114), s4.att.labjegyzet.resz.*, s4.bevezeto.darab.*, s4.bevezeto.fo.*, s4.bevezeto.fo.egy.*, s4.bevezeto.hiv.*, s4.bevezeto.lista.*, s4.nyelv.*, s4.p1.bevezeto.*, s4.p3.bevezeto.*, s4.p7.bevezeto.*, s4.p7.nincs_lista.*, s4.p7.tabla_cim.*, s4.p7.zaro.*, s4.p9.kov.*, s4.p9.sor.*, s4.p9.sor.nincs.* · →sz 1, 2, 4, 4 Áttekintés, 4.1, 4.3, 4.4, 4.7, 4.8, 4.9, keret
 - **md/szotari_karoli** — a 4.13 (Károli-megfelelők) és a 4.14 (rejtett és hamis párhuzam) pont.
   ny: forrassor(), megfelelok(), kovetkezo(), parhuzam() · imp: konfig, md/iro, md/keret, szoveg · kulcs: d14(1), ertek(1), s4(35) · →sz 1, 4, 4.13, 4.14, keret
 - **md/szotari_nave** — a 4.12 pont (tematikus index: témák és igehely-hivatkozások).
@@ -329,8 +329,8 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `res.forras`(1): md/resek:_torzs
 - `res.olvasoi`(3): md/resek:megjelenit_ertelmezes,megjelenit_miert_fontos,megjelenit_modszertan
 - `res.szakirodalom`(2): md/resek:_szakirodalom
-- `s4.att`(14): md/szocikkek:(modul),_attekintes
-- `s4.bevezeto`(11): md/szocikkek:_bevezeto
+- `s4.att`(12): md/szocikkek:(modul),_attekintes
+- `s4.bevezeto`(10): md/szocikkek:_bevezeto
 - `s4.felulvizsgalat`(1): md/kartya:_gl; md/szocikkek:jelentes,szoveg_allapottal
 - `s4.forditasra_var`(1): md/szocikkek:jelentes,szoveg_allapottal; md/szotari_nave:_nev,_pelda
 - `s4.forrassor`(1): md/szotari_karoli:forrassor
@@ -414,10 +414,10 @@ Előtaggal elért kulcsok:
 - `irod.licenc.*` (5): md/idezes:licenc_szoveg
 - `k3.forras.honnan.*` (4): md/kizart:megjelenit
 - `kolofon.mezo.*` (16): md/kolofon:_tabla
-- `s4.att.labjegyzet.resz.*` (2): md/szocikkek:_attekintes
+- `s4.att.labjegyzet.resz.*` (1): md/szocikkek:_attekintes
 - `s4.bevezeto.darab.*` (2): md/szocikkek:_bevezeto
-- `s4.bevezeto.fo.*` (4): md/szocikkek:_bevezeto
-- `s4.bevezeto.fo.egy.*` (2): md/szocikkek:_bevezeto
+- `s4.bevezeto.fo.*` (3): md/szocikkek:_bevezeto
+- `s4.bevezeto.fo.egy.*` (1): md/szocikkek:_bevezeto
 - `s4.bevezeto.hiv.*` (2): md/szocikkek:_bevezeto
 - `s4.bevezeto.lista.*` (2): md/szocikkek:_bevezeto
 - `s4.nyelv.*` (8): md/szocikkek:_nyelvresz

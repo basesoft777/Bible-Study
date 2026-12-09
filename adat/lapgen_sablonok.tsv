@@ -238,7 +238,6 @@ s4.bevezeto.lista.gorog	görögül: {szavak|, | és }	szavak:lista(lathato)	4	bl
 s4.bevezeto.fo.heber	héberül {szotar|a}	szotar:nev(szotar)	4	blokk_szocikkek	-
 s4.bevezeto.fo.gorog	görögül {szotar|a}	szotar:nev(szotar)	4	blokk_szocikkek	-
 s4.bevezeto.fo.egy.heber	{szotar|a}	szotar:nev(szotar)	4	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
-s4.bevezeto.fo.egy.gorog	{szotar|a}	szotar:nev(szotar)	4	uj (szimmetrikus változat a DT1120 héber egynyelvű alakjának mintájára; jóváhagyásra az integrátornál)	var
 s4.hatokor	*A szakasz a motívum {n} szavát tárgyalja, szavanként a szótári pontok rendjében (forrás: a lexikon szótári hivatkozástáblája).*	n:szam	4	blokk_szocikkek (az olvasói átírás utáni alak)	-
 s4.szam	{n}	n:szam	4	attekinto_tabla	-
 s4.forditasra_var	{szoveg} *(magyar fordítása itt még nem szerepel)*	szoveg:lathato	4	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -248,7 +247,6 @@ cim.szocikkek.attekintes	Áttekintés: a motívum szavai	-	4 Áttekintés	ATTEKI
 s4.att.bevezeto	A motívum {n} szavának kiejtését, alapjelentését és előfordulásainak számát a táblázat foglalja össze. Héber szavaknál azt a görög szót is feltünteti, amely a Septuaginta megfelelő verseiben gyakran társul hozzájuk. A részletek {reszek} pontjaiban olvashatók.	n:szam, reszek:lathato	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.att.resz.mind	a görög és a héber rész	-	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.att.resz.heber	a héber rész	-	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
-s4.att.resz.gorog	a görög rész	-	4 Áttekintés	uj (szimmetrikus változat a DT1120 héber egynyelvű alakjának mintájára; jóváhagyásra az integrátornál)	var
 s4.att.fejlec.szo	Szó (kiejtés)	-	4 Áttekintés	attekinto_tabla	-
 s4.att.fejlec.jelentes	Alapjelentés	-	4 Áttekintés	attekinto_tabla	-
 s4.att.fejlec.lxx	Görög szó a Septuaginta megfelelő verseiben	-	4 Áttekintés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -258,7 +256,6 @@ s4.att.tars.heberul	héber megfelelője: {szo} · {n} vers	szo:lathato, n:szam	4
 s4.att.labjegyzet	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján {resz} [{szakasz}.{pont}. pontja](#{horgony}) mutatja; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet.*	szakasz:szam, pont:szam, resz:lathato, hat:szam, hat_nev:lathato, horgony:horgony	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.att.labjegyzet.hiany	*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján {resz} [{szakasz}.{pont}. pontja](#{horgony}) mutatja; a motívumhoz tartozó versek görög szavait {hat|a}. szakasz ({hat_nev}) ismerteti. Ezért a két adat eltérhet. A gondolatjel azt jelzi, hogy itt még nem szerepel rövid magyar alapjelentés.*	szakasz:szam, pont:szam, resz:lathato, hat:szam, hat_nev:lathato, horgony:horgony	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.att.labjegyzet.resz.heber	a héber rész	-	4 Áttekintés	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
-s4.att.labjegyzet.resz.gorog	a görög rész	-	4 Áttekintés	uj (szimmetrikus változat a DT1120 héber egynyelvű alakjának mintájára; jóváhagyásra az integrátornál)	var
 cim.szocikkek.nyelv.gorog	Görög szavak: {szavak|, }	szavak:lista(lathato)	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 cim.szocikkek.nyelv.gorog.egy	Görög szó: {szo}	szo:lathato	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 cim.szocikkek.nyelv.heber	Héber szavak: {szavak|, }	szavak:lista(lathato)	4	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)

@@ -1,7 +1,6 @@
 """F280, 2. sor (G2 + G3 (A)): a névelő és a 4.x hivatkozás (DT1120; a `naplok/F280_MINTAIV.md` 2.1–2.7 pontja). A
 hivatkozó mondat a nyelvi részt nevezi meg (a 4. szakasz számozása nyelvrészenként 1-től marad), a kitöltött mondat a
-jóváhagyott szöveg betűre. A csak görög szavú változatok a héber egynyelvű változat szimmetrikus cseréi (a mintaív
-csak a hébert adja; jóváhagyásra az integrátornak).
+jóváhagyott szöveg betűre.
 
 Futtatás: python eszkozok/lapgen/tesztek/teszt_f280_g2.py
 """
@@ -77,11 +76,6 @@ class Bevezeto(unittest.TestCase):
         self.assertTrue(t.endswith('A szavak szótári jelentéseit a héber rész [4.2. pontja](#szotari-heber-2) '
                                    'tárgyalja részletesen, elsősorban a BDB alapján.'), t)
 
-    def test_gorog_egynyelvu_szimmetrikus(self):
-        t = self._mondat(modell('G1941'), KERET_GOROG)
-        self.assertTrue(t.endswith('A szavak szótári jelentéseit a görög rész [4.2. pontja](#szotari-gorog-2) '
-                                   'tárgyalja részletesen, elsősorban a Thayer alapján.'), t)
-
 
 class Attekintes(unittest.TestCase):
     """2.3 `s4.att.bevezeto` és 2.4 `s4.att.labjegyzet`, `.hiany`."""
@@ -100,10 +94,6 @@ class Attekintes(unittest.TestCase):
         s = ' '.join(self._sorok(modell('H7121', nyelvek=(Nyelv.HEBER,)), KERET_HEBER))
         self.assertIn('A részletek a héber rész pontjaiban olvashatók.', s)
 
-    def test_bevezeto_gorog_szimmetrikus(self):
-        s = ' '.join(self._sorok(modell('G1941', nyelvek=(Nyelv.GOROG,)), KERET_GOROG))
-        self.assertIn('A részletek a görög rész pontjaiban olvashatók.', s)
-
     def test_labjegyzet_heber_resz(self):
         s = ' '.join(self._sorok(modell('H7121', 'G1941'), KERET_MIND))
         self.assertIn('A szavak társulását valamennyi ószövetségi előfordulásuk alapján a héber rész '
@@ -119,10 +109,6 @@ class Attekintes(unittest.TestCase):
             s = ' '.join(self._sorok(m, KERET_MIND))
         self.assertIn('alapján a héber rész [4.5. pontja](#szotari-heber-6) mutatja;', s)
         self.assertIn('A gondolatjel azt jelzi', s)
-
-    def test_labjegyzet_gorog_szimmetrikus(self):
-        s = ' '.join(self._sorok(modell('G1941', nyelvek=(Nyelv.GOROG,)), KERET_GOROG))
-        self.assertIn('alapján a görög rész [4.5. pontja](#szotari-gorog-6) mutatja;', s)
 
 
 class Szocikkek(unittest.TestCase):
