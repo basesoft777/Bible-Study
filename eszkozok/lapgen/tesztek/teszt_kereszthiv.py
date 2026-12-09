@@ -238,12 +238,10 @@ class MiertMondat(unittest.TestCase):
         with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=parok):
             return self._m(fo_, vers)
 
-    def test_ket_forrashely_egyik_par_hianyzik_szavazat_nelkul(self):
-        """A szavazat nem köthető a forráshelyhez, ha csak az egyiknek van párja (code-review 1.)."""
-        szoveg = self._m('TSK 1Móz 6:12, 6:13 (3, 4, 2)', '1Pét 3:20')   # valós adat: 6:12 → 3, 6:13 → nincs
-        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
-        self.assertEqual(self._parokkal(((), (4,))),
-                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
+    def test_ket_forrashely_valos_adaton_csak_az_igazolt_marad(self):
+        """Valós adat: 6:12 → 1Pét 3:20 = 3, 6:13 → nincs: csak a 6:12 áll, a saját szavazatával."""
+        self.assertEqual(self._m('TSK 1Móz 6:12, 6:13 (3, 4, 2)', '1Pét 3:20'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 (olvasói szavazat: 3).')
 
     def test_ket_forrashely_mindket_par_megvan_sorrendben(self):
         self.assertEqual(self._parokkal(((3,), (4,))),
@@ -255,8 +253,27 @@ class MiertMondat(unittest.TestCase):
         self.assertNotIn('szavazat', szoveg)
         self.assertNotIn('utalás,', szoveg)
 
+    def test_csak_az_igazolt_forrashely_all_a_cellaban(self):
+        """2. ellenőrzés 1.: két forráshely, egy igazolt: csak az marad, a saját szavazatával."""
+        self.assertEqual(self._parokkal(((), (4,))),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:13 (olvasói szavazat: 4).')
+        self.assertEqual(self._parokkal(((3,), ())),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 (olvasói szavazat: 3).')
+
+    def test_ket_igazolt_forrashely_mindketto_marad(self):
+        self.assertEqual(self._parokkal(((3,), (4,))),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (olvasói szavazat: '
+                         '3, 4).')
+
+    def test_egy_sem_igazolt_a_mai_alak(self):
+        self.assertEqual(self._parokkal(((), ())),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
+
+    def test_a_megmaradt_forrashely_tobb_parja_darabszammal(self):
+        self.assertIn('az 1Móz 6:13 (két utalás, olvasói szavazat: 4, 5)', self._parokkal(((), (4, 5))))
+
     def test_karoli_tars_szavazat_nelkul_is_marad(self):
-        szoveg = self._parokkal(((), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
+        szoveg = self._parokkal(((3, 5), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
         self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (a '
                                  'Károli-kereszthivatkozások között is szerepel).')
 

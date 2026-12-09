@@ -124,8 +124,15 @@ def ajanlas_miert(a, b=None, vers=None):
     darabszám csak akkor áll, ha egyetlen forráshelyről a TSK-tábla szerint több utalás mutat erre a versre. Ahol a
     pár a táblában nincs, szavazat nélküli a cella. `b`/`vers` nélkül (nem TSK-s ok) a modell szavazat nélküli."""
     szavazatok = utalas_db = None
+    forrasok = tuple(a.forrasok)
     if a.szavazatok is not None and b is not None and vers is not None and a.forrasok:
         parok = kh_be.b44_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
+        # a cellában csak a TSK-ból igazolt forráshely áll (2. ellenőrzés 1.); ha egyik sem igazolt, a jelölt minden
+        # forráshelye marad, szavazat nélkül
+        igazolt = [(f, p) for f, p in zip(a.forrasok, parok) if p]
+        if igazolt:
+            forrasok = tuple(f for f, _p in igazolt)
+            parok = tuple(p for _f, p in igazolt)
         # szavazat csak akkor áll, ha a forráshelyhez kötése egyértelmű: egy forráshelynél legalább egy igazolt pár
         # (több pár: darabszámmal), több forráshelynél mindegyiknek pontosan egy igazolt párja (code-review 1.)
         if len(parok) == 1 and parok[0]:
@@ -134,7 +141,7 @@ def ajanlas_miert(a, b=None, vers=None):
                 utalas_db = len(parok[0])
         elif len(parok) > 1 and all(len(p) == 1 for p in parok):
             szavazatok = tuple(p[0] for p in parok)
-    return Miert(a.fajta, tuple(a.forrasok), a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
+    return Miert(a.fajta, forrasok, a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
 
 
 def indok_resz(rovid, d):
