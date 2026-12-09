@@ -206,9 +206,11 @@ class CsupaszStrong(unittest.TestCase):
         self.assertEqual(fajtak('H0779 — אָרַר (árar)'), [nev])
         self.assertEqual(fajtak('#### a H0779 szó'), [nev])
         # ismert eltérés: csak a megnevezett szövegrészben, csak a megnevezett számra
-        self.assertEqual(fajtak('szót, de nem a H6093 iccávón-t — a három'), [])
-        self.assertEqual(fajtak('szót, de nem a H6093 iccávón-t, és a H6093 máshol'), [nev])
-        self.assertEqual(fajtak('de nem a H6094 iccávón-t'), [nev])
+        self.assertEqual(fajtak('a kapcsolat azonos H7121+H8034 pár — a két vers'), [])
+        self.assertEqual(fajtak('azonos H7121+H8034 pár, és a H7121 máshol'), [nev])
+        self.assertEqual(fajtak('azonos H7122+H8035 pár'), [nev, nev])
+        # a javított, listáról törölt tétel (F283, DT-F283h) újra tilos
+        self.assertEqual(fajtak('szót, de nem a H6093 iccávón-t'), [nev])
         # a zárójeles alak (GK-A10) és a link nem csupasz; a nem négyjegyű és a betű-utótagos alak igen
         self.assertEqual(fajtak('[עֶצֶב](/szo/H6089)'), [])
         self.assertEqual(fajtak('a H7451A és a H779 szó'), [nev, nev])
@@ -220,7 +222,7 @@ class CsupaszStrong(unittest.TestCase):
         """Az ismert eltérés a megengedett darabszám fölött a kapun BUKÁS (új cella ugyanazzal a fordulattal)."""
         def sor(szoveg):
             return KeszSor(szoveg, ((0, len(szoveg), Fajta.PROZA),))
-        b = 'ezekben a versekben a G0331 szót fordítja'
+        b = 'a kapcsolat azonos H7121+H8034 pár'
         alakosztaly.kapu({'TUDOMANYOS': [sor(b)]})
         with self.assertRaises(BemenetHiba):
             alakosztaly.kapu({'TUDOMANYOS': [sor(b), sor(b)]})
