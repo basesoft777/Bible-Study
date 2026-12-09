@@ -105,3 +105,74 @@ Mellette: a munkafában a `nyilt_mag/` generált fájljai módosultak (a kapuk f
 ## Munkaidő (D4)
 
 2026-12-08 kb. 13:00–14:30 (kb. 1,5 munkaóra, a kódíró alágens futásával). Az eltérések javítóköre (a tervező gazda 4, F280.25–F280.28): 2026-12-08 kb. 19:45–20:40 (kb. 0,9 munkaóra, a gyors próbával és a kódíró alágenssel); a teljes kapu ezen felül.
+
+# 4. rész: G3 (A) + G2 (a mintaív 2.1–2.7; DT1120) és a D12
+
+**Mért lelet:**
+- A három lap látható változása a mintaív 2.1–2.7. tétele, más nincs. Az összevetés a G2 fejének és a main a8428cd0-nak gyors próbája között ment (`~/.pardes/f280/g2` és `~/.pardes/f280/g2_alap`); a GENERÁLT-fejlécek hash-ét nem számolom.
+  - TEREMT: 20 sor változott, HAMART: 34, ISTENTISZT: 28.
+  - A KIZARASOK nézet mindhárom lapon változatlan.
+- A hibafajta-kapuk találata változatlan (TEREMT 28, HAMART 102, ISTENTISZT 33). A G2 hibái (HF92, HF93, HF96, HF97, HF102, HF103, HF107) az osztálykapun mérhetők.
+- Az osztálykapu ismert-listája 146 → 141 sor: 7 sor törölve, 2 új zaj-sor.
+- A nyelvrész-mérés szerint a TEREMT-002 görög nyelvrésze üres, pedig a szavainak görög iránya az adatban megvan (F241-K26, lent).
+
+- **A D12 (F280.32, a tervező):** az ismert-lista hat ok-mezőjéből kikerült a „jóváhagyta” szó ott, ahol a mintaív a mondatot nem hagyta jóvá. A `.mind` egyelemű esete N286. A `.nulla` bevezetőknél csak a záró mondat a mintaívé. A `.ures.mind` EGYEZT: „analógia”.
+- **A D12 ellenőrzése:** a mintaív I:1421-es példája (`.nulla`, egy szócsalád) a lapon a `s9.usz.bevezeto.szopar.nulla` soron át jelenik meg. A szópáros ág ugyanis megelőzi az n = 1 ágat (`hatastortenet.py` 269–282). A sima `s9.usz.bevezeto.nulla` csak n ≥ 2-re fut, így a mintaív n = 1-es példája ezen a soron nem jelenhet meg.
+- **A kód** (`vegrehajto-sonnet`, F280.33–F280.34):
+  - 2.1 `k3.miert.teljesseg`: csak sablonszöveg.
+  - 2.2 `s4.bevezeto`: új `_bevezeto` függvény. A hivatkozás nyelvi részenként a saját horgonyával áll; új sorok: `.hiv.heber`, `.hiv.gorog`, `.fo.egy.heber`.
+  - 2.3 `s4.att.bevezeto`: a pontszámok kiestek; új sorok: `s4.att.resz.mind`, `.heber`.
+  - 2.4 `s4.att.labjegyzet`, `.hiany`: a `{resz}` mezővel, `_hiv_nyelv`.
+  - 2.5 `s9.osz.rokon`: horgonnyal.
+  - 2.6 `d13.melleklet.mind`: az `n` paraméter kiesett.
+  - 2.7 `s4.p8.rokon.to_szerint`: a nagybetűs névelőt a meglévő `_szo_nagy_nevelovel` adja. A pont nem a sablonban áll, mert az `elo` mondatai pontra végződnek; a „.;” hiba megszűnt.
+- **Tesztek:**
+  - Új: `eszkozok/lapgen/tesztek/teszt_f280_g2.py`, 10 eset.
+  - A régi tesztek közül csak a `teszt_kizart.py` 337. sorának várt értéke változott (2.1).
+- **Az egynyelvű ág.** A szerkesztő 2026-12-09-én, az integrátoron át: „nincs egynyelvű motivum”, és „ez nem tudom honnan ered, minden szónak , mintdkét nyelvi irányból van kapcsolata.”
+  - A független ellenőr közepes tétele elvetve, egy sor indokkal: nincs egynyelvű motívum (a szerkesztő, 2026-12-09). Az egynyelvű ágra nem kerül javítás: az F280.35 visszavonva (F280.37).
+  - A három „szimmetrikus”, csak görög mondatváltozat nem került a PR-ba (F280.38).
+  - A DT1120-ban jóváhagyott héber egynyelvű sorok (`s4.bevezeto.fo.egy.heber`, `s4.att.resz.heber`) maradnak. Ma nem érhetők el, mert a modell mindig mindkét nyelvrészt hordozza (`szamitas/szocikkek.py` 571).
+
+**A független ellenőr eltérései** (`ELTÉRÉS: 5 tétel`, F280.35–F280.38):
+
+| tétel | súly | ítélet |
+|---|---|---|
+| (1) az egynyelvű ág halott | közepes | elvetve: nincs egynyelvű motívum (a szerkesztő, 2026-12-09); a javítás visszavonva |
+| (2) elavult kódsorszámok az ismert-listán | enyhe | javítva (F280.36) |
+| (3) a szimmetrikus sorok jelölése | jelzés | tárgytalan: a sorok kikerültek (F280.38) |
+| (4) `to_szerint` szótári alak nélkül | jelzés | mérve: ma egy motívumon sem fordul elő (csak a HAMART-001-en fut, ott mindkét `to`-nak van szótári alakja); a G4 (KOD_NYERS) sorában |
+| (5) a `.hiany` ok-ja | jelzés | javítva: az ok a jóváhagyott alapmondatot nevezi meg, „jóváhagyta” nélkül (F280.36) |
+
+**A nyelvrész-mérés:** a 4. szakasz modellje motívumonként, a gép sorában (`naplok/F280_G2_nyelvresz_meres.py`, kimenet: `naplok/F280_G2_nyelvresz_meres.tsv`).
+
+`scope=adat/elofordulasok.tsv minden motívuma | forras=lapgen.szamitas.szocikkek.szamit, lapgen.bemenet.szotari.b36_lxx_parok | ts=2026-12-09`
+
+| motívum | héber szó | görög szó |
+|---|---|---|
+| ISTENTISZT-001 | 2 | 1 |
+| TEREMT-001 | 1 | 1 |
+| ALVIL-001 | 1 | 1 |
+| ANTROP-001 | 2 | 4 |
+| HAMART-001 | 10 | 5 |
+| TEREMT-002 | 2 | **0** |
+| KIRALY-001, MENNY-001, HODIT-001 | küszöb alatt (DT1036); a MENNY és a HODIT modellje GerincHiba B18-on áll (H5303) | |
+
+### Kérdés az integrátornak (F241-K26, `var`)
+
+**F241-K26 (2026-12-09, a tervező gazda 4):** A TEREMT-002 görög nyelvrésze üres, pedig a szavainak görög iránya az adatban megvan. A javítás és a fagyasztott adat a te döntésed (a szerkesztőé az adatnál); én nem javítottam.
+
+- **Honnan jön a nyelvrész szólistája:** kizárólag az `adat/elofordulasok.tsv` `strong` mezőjéből. A kódút: `szamitas/szocikkek.py` 201–202 (`b03_elofordulasok`) → 310–312 (`motivum_szavai`) → 571 (`szamit`) → 488 (`_nyelvresz`, a szavak nyelv szerint).
+- **Miért üres:** a TEREMT-002 mindhárom sorában a `strong` mező `H8414+H0922`, G-szám nincs benne.
+- **Ami az adatban megvan:**
+  - A forrás (`motivumok/TEREMT-002.md` 89–90) Septuaginta-részt tárgyal: ἀόρατος (G0517), a Jer 4:23-nál οὐθέν (G3762).
+  - A B36 (`b36_lxx_parok`, `bemenet/szotari.py` 212) a H8414 19 versében társítja a G3762-t (7 vers) és a G0517-et (1), a H0922-nél a G0517-et (1).
+  - A modell ezt csak a 4.5/4.6 LXX-hídhoz és az áttekintő tábla társ-oszlopához használja (`szocikkek.py` 322–370), a nyelvrész szólistájához nem.
+- **A kérdés:** a görög irány a nyelvrész szavai közé tartozzon-e? Két út van:
+  - (a) adat: az `adat/elofordulasok.tsv` TEREMT-002 sorai kapják meg a görög Strong-számot. Ez fagyasztott motívum, a szerkesztőé.
+  - (b) generátor: a nyelvrész a B36-ból vagy a forrás Septuaginta-részéből is vegyen szavakat. Ez szabály a szó határáról (melyik görög szó a motívumé), tehát szintén a szerkesztőé.
+- **A három próbalapot nem érinti:** mindegyiknek van görög szava a `strong` mezőben.
+
+## Munkaidő (D4, a 4. rész)
+
+2026-12-09 kb. 07:00–09:30 (kb. 2,0 munkaóra a gépsor- és alágens-várakozásokkal; benne az ANTROP-tételek is, #1127).
