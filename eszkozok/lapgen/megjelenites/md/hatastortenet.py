@@ -413,9 +413,9 @@ def _tanuk(iro, ny, tk):
             iro.tabla_sor((ny.s('s9.tanu.helyek', helyek=helyek), ki, mit,
                            _tanu_forras(ny, t)))
         iro.ures()
-    if tk.sorok:
+    if tk.sorok:   # az üres sor a kiírt mondat után áll: üres táblánál nincs mondat, nincs kettős üres sor
         iro.sor(_tanu_lab(ny, tk.sorok))
-    iro.ures()
+        iro.ures()
     if tk.glossa:
         iro.sor(ny.s('s9.tanu.glossa'))
         iro.ures()

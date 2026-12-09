@@ -367,6 +367,21 @@ class TanuForrasMondat(unittest.TestCase):
             self.assertEqual(len(sorok), 1, azonosito)
 
 
+class UresTanutabla(unittest.TestCase):
+    """1. ellenőrzés 6.: üres tanútáblánál nincs forrásmondat és nincs kettős üres sor."""
+
+    def test_nincs_kettos_ures_sor(self):
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md.iro import Lapiro
+        iro = Lapiro()
+        MD._tanuk(iro, ny(), SimpleNamespace(sorok=(), glossa=False, helyek=0))
+        sorok = [s.szoveg for s in iro.kesz()]
+        self.assertFalse(any('A tanúk forrás' in x for x in sorok), sorok)
+        for elozo, kovetkezo in zip(sorok, sorok[1:]):
+            self.assertFalse(elozo == '' and kovetkezo == '', sorok)
+        self.assertEqual(sorok[-1], '')
+
+
 class Mondatok(unittest.TestCase):
     """A „Mit mutat” cella mondatai, a két mintalapon nem álló ágakkal együtt (a régi `_egyesites_mondat`,
     `_visszhang_mondat_lxx`)."""
