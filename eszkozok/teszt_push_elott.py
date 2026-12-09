@@ -591,6 +591,17 @@ def main():
             ['adat/lapgen_ismert_bukasok.tsv'], td), 'F251: az ismert lista: a tesztsor fut, a lap nem generálódik')
         ellenoriz(P.lapgen_teszt_kell(['eszkozok\\lapgen_teszt_kapu.py'], td), 'F251: a kapu kódja (Windows-úttal is): a tesztsor fut')
 
+        # F282/E1: a helyszám-kapu csak a lapot érintő diffnél fut, saját (munkafánkénti) lapkönyvtárral; a gyors próbában nem
+        ellenoriz(P.helyszam_parancs(['naplok/F282_jelentes.md', 'CLAUDE.md'], None, 'HEAD', False, 'origin/main', td) is None,
+                  'F282: nem lapot érintő diffnél a helyszám-kapu nem fut')
+        hp = P.helyszam_parancs(['eszkozok/lexikon_general.py'], None, 'HEAD', False, 'origin/main', td)
+        ellenoriz(hp is not None and '--general' in hp and '--kapu' in hp, 'F282: lapot érintő diffnél a helyszám-kapu fut, maga generál')
+        ellenoriz(hp is not None and hp[hp.index('--lapok') + 1].replace('\\', '/').split('/')[-2:-1] == ['helyszam'] and
+                  os.path.basename(td.rstrip('/\\')) in hp[hp.index('--lapok') + 1],
+                  'F282: a helyszám-kapu a munkafa saját lapkönyvtárát adja át (nem a közös gyors_proba-t)')
+        ellenoriz(P.helyszam_parancs(['eszkozok/lexikon_general.py'], None, 'HEAD', True, 'origin/main', td) is None,
+                  'F282: a gyors próbában a helyszám-kapu kihagyva')
+
     # a lapgen-tesztsor helyben nem indul (két gép, 2026-12-05): megáll, felülíró kapcsolóval megy
     class _A:
         def __init__(self, **k):

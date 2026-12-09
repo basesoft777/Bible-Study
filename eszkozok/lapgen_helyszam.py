@@ -62,6 +62,7 @@ Kimenet (`--ir`: `adat/lapgen_helyszam.tsv`; különben stdout): első sora `# s
 """
 import argparse
 import datetime
+import hashlib
 import html
 import os
 import re
@@ -87,6 +88,7 @@ SABLONTABLA = os.path.join(ROOT, 'adat', 'lapgen_sablonok.tsv')
 TABLA = os.path.join(ROOT, 'adat', 'lapgen_helyszam.tsv')
 TABLA_REL = 'adat/lapgen_helyszam.tsv'
 ALAP_LAPOK = os.path.join('~', '.pardes', 'gyors_proba')
+HELYSZAM_KIMENETEK = os.path.join('~', '.pardes', 'helyszam')
 Z19_LAPOK = os.path.join('~', '.pardes', 'f267_gyors')
 Z19_REF = '908ba9b7'
 OSZLOPOK = ('lap', 'forrasosztaly', 'sulyossag', 'elo', 'javitva', 'nem_igazolt', 'kulso', 'ok')
@@ -434,6 +436,35 @@ def pr_torzs_ellenor(szoveg, mai_elo):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def munkafa_kimenet(gyoker=ROOT):
+    """A `--general` kimeneti könyvtára: munkafánként saját (a munkafa neve és az útja hash-e), hogy a közös, akár napokkal régebbi
+    `~/.pardes/gyors_proba`-t ne mérje a kapu, és két munkafa ne írja egymás lapját (E1)."""
+    gyoker = os.path.abspath(gyoker)
+    return os.path.join(HELYSZAM_KIMENETEK, '%s_%s' % (os.path.basename(gyoker) or 'gyoker',
+                                                       hashlib.sha1(gyoker.encode('utf-8')).hexdigest()[:8]))
+
+
+def lapot_general(lapok_dir):
+    """A három lap generálása a gyors próbával a `lapok_dir`-be (a régi lapok előbb törlődnek: a bukott generálás ne maradjon észrevétlen).
+    A gyors próba kilépési kódja nem számít (a hibafajta-találat nem a helyszám hibája); az számít, hogy a lapok és nyomok megvannak.
+    Visszaad: None, ha kész, különben a hibaüzenet."""
+    lex = os.path.join(os.path.expanduser(lapok_dir), 'lexikon')
+    for i in LAPOK:
+        for v in ('TUDOMANYOS.md', 'nyom.tsv'):
+            try:
+                os.remove(os.path.join(lex, '%s_%s' % (i, v)))
+            except OSError:
+                pass
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'eszkozok', 'lapgen_gyors_proba.py'), '--kimenet', os.path.expanduser(lapok_dir),
+                        '--peldak', '0'], cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace')
+    hianyzik = [i for i in LAPOK for v in ('TUDOMANYOS.md', 'nyom.tsv')
+                if not os.path.exists(os.path.join(lex, '%s_%s' % (i, v)))]
+    if hianyzik:
+        return 'a lapok generálása nem sikerült (a gyors próba kilépési kódja %d): %s' % (
+            r.returncode, (r.stderr or r.stdout).strip()[-300:])
+    return None
+
+
 def lap_kor(lapok_dir):
     """A három TUDOMANYOS lap közül a legrégebbi életkora (a kapu a gyors próba kimenetét méri: az elavult lap hamis számot ad)."""
     import time
@@ -453,7 +484,8 @@ def hely_tsv_ir(ut, dontesek, cimke, hozzaad):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description='A lapon látható, még élő hibahelyek gépi száma (F282).')
-    ap.add_argument('--lapok', default=ALAP_LAPOK)
+    ap.add_argument('--lapok', default=None, help='a lapok könyvtára (alap: ~/.pardes/gyors_proba; `--general`-nál a munkafa saját könyvtára)')
+    ap.add_argument('--general', action='store_true', help='a három lapot maga generálja a gyors próbával a `--lapok` (alap: a munkafa saját) könyvtárba')
     ap.add_argument('--z19-lapok', default=Z19_LAPOK)
     ap.add_argument('--z19-ref', default=Z19_REF)
     ap.add_argument('--sablon-tabla', default=SABLONTABLA, help='a mai sablontábla (teszthez)')
@@ -470,7 +502,13 @@ def main(argv=None):
     ap.add_argument('--hozzaad', action='store_true')
     ap.add_argument('--cimke')
     a = ap.parse_args(argv)
+    a.lapok = a.lapok or (munkafa_kimenet() if a.general else ALAP_LAPOK)
     lapok_dir = os.path.expanduser(a.lapok)
+    if a.general:
+        hiba_ = lapot_general(lapok_dir)
+        if hiba_:
+            print('HIBA: %s' % hiba_, file=sys.stderr)
+            return 2
     hianyzik = [os.path.join(lapok_dir, 'lexikon', '%s_%s' % (i, v)) for i in LAPOK for v in ('TUDOMANYOS.md', 'nyom.tsv')
                 if not os.path.exists(os.path.join(lapok_dir, 'lexikon', '%s_%s' % (i, v)))]
     if hianyzik:
