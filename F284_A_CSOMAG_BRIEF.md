@@ -7,13 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: dontesre_var
+allapot: megallt
 ag: claude/f284-a-csomag
 alap: e43de6aa
 merce_vakfolt: a Z19 helylista utáni új hibát az F282 helyszáma nem látja; azt csak a záró olvasás (F286) hozza
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: a mintaív (`naplok/F280_MINTAIV.md`) G4, G5, G7, G8 okcsoportjának jóváhagyott mondatai a három lapon; kb. 39 látható hibahely eltűnik, egy PR-ban, egy teljes kapuval és egy független ellenőrrel
-kovetkezo: "indítás: a 241 generátor-gazda 4 (VPS), az F282 után"
+kovetkezo: "Te: [elteres_kor 1/2] /elteres 284 — újraellenőrzés függ: 2. ellenőrzés"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/S2S4_FELMERES_2026-12-07.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv]
 ir: [naplok/F284_jelentes.md, naplok/F284_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/f284-a-csomag.md]
 fugg: [282]

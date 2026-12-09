@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: az A csomag a saját alapjához (D13) 172 → 138 élő helyet hagy a három lapon, ebből **33 igazoltan eltűnt** (≥ 30), a G7 nélkül (DT-F284a); a G4, G5, G8 egyetlen helye sem maradt élő.
 
-`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/<vege> (a csomag végső kódja); helyenként: naplok/F284_meres.tsv | ts=2026-12-09`
+`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/vege3 (dfbb39f2, a csomag végső kódja; a d826417f csak a TERKEP.md-ben tér el); helyenként: naplok/F284_meres.tsv | ts=2026-12-09T15:30`
 
 | lap | alap élő | vége élő | igazoltan eltűnt | „nem igazolt” lett |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@
 | ISTENTISZT-001 | 21 | 11 | 9 | 1 |
 | összesen | 172 | 138 | **33** | 1 |
 
-- Okcsoportonként (köztes próbák, élő T/H/I): alap 22/129/21 → K25 22/129/21 → G4 22/125/20 → G5 18/118/14 → G8 18/109/11. Az élő hely fogyása: G4 5, G5 17, G8 12 (ebből 1 „nem igazolt”); a mintaív becslése G4 6, G5 17, G8 12 volt.
+- Okcsoportonként (köztes próbák, élő T/H/I): alap 22/129/21 → K25 22/129/21 → G4 22/125/20 → G5 18/118/14 → G8 18/109/11. Az élő hely fogyása: G4 5, G5 17, G8 12 (ebből 1 „nem igazolt”); a mintaív becslése G4 6, G5 17, G8 12 volt. A javítókör után (vege3) a helyállapot egyetlen helyen sem változott a G8 utánihoz képest.
 - A „nem igazolt” hely (ISTENTISZT, 1Móz 25:21, „nem derül ki, melyik helyről mutat ide”) a lapon kézzel nézve javult: a cella közös jegyzetbe került, „(f) A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.”; a helyszám a jegyzetszöveget nem igazolja, ezért nem számít (F241-K27).
 - Élő maradt a csomag területén: a G7 négy helye (`kolofon.megjeloles`, TEREMT 3, HAMART 1; F241-K28) és a G10 két helye (`s9.tanu.ki.kor`, adatlépés, nem e csomagé).
 - A régi detektorok bukásszáma minden próbán változatlan: 3/65/7.
@@ -27,6 +27,15 @@
 | F284.4 | G8 (6.1–6.2) | a szavazatszám zárójelben (`s6.miert.szavazat`, `.tobb`, `s6.miert.reszlet`); a forráshely kiolvasása az „ApCsel” alakú rövidítésnél (`bemenet/kereszthiv._HELY_RX`) |
 | F284.5 | térkép | `eszkozok/lapgen/TERKEP.md` (`lapgen_terkep.py --ir`) |
 | F284.6 | F241-K28 | a G7 kérdése (`naplok/F284_kerdes.md`) |
+| F284.7–F284.8 | dokumentum | DT-F284a, a jelentés váza, az 1. ellenőrzés jelentése |
+| F284.9 | 1. ellenőrzés 1. | a szavazat és a darabszám a TSK-táblából (`bemenet/kereszthiv.b44_par_szavazatok`, `szamitas/kereszthiv.ajanlas_miert`), nem a jelölt-sor csoportszintű listájából |
+| F284.10, F284.16 | 1. ellenőrzés 2. | a 3.1 kódos visszaesése névelővel; a 3.2 szótári alak nélküli SECE-sora megáll (`KapuHiba`) |
+| F284.11–F284.12 | 1. ellenőrzés 3.–4. | G4-tesztek (`teszt_kizart.G4Mondatok`); `teszt_lxx.py` `unittest.main()` |
+| F284.13 | 1. ellenőrzés 5. | a `s9.tanu.lab` (több forrás, verslánc nélkül) és a `s9.tanu.lab.verslanc.egy` sor ki; ilyen kombinációnál a generátor megáll |
+| F284.14 | 1. ellenőrzés 6. | üres tanútábla: nincs kettős üres sor |
+| F284.17 | code-review 1. | több forráshelynél szavazat csak forráshelyenként pontosan egy igazolt párral |
+| F284.18 | code-review 2. | a hívatlan `s6.miert.tartomany` sablonsor ki |
+| F284.15, F284.19 | térkép | `TERKEP.md` |
 
 Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 
@@ -44,11 +53,23 @@ Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 
 - **HF83** (a mintaív: „a mai lapon nem áll”): áll — a HAMART 6. szakaszában kétszer, „Egy másik motívum tárgya: … motívum (TEREMT-002) tagja” (Jer 4:23, 4:28). Az indoklás-mezőben van, az F283 területe: itt nem javítva; az F283-nak és az F286 záró olvasásának jelezve.
 - **A mintaív 3.1 példaszava** (H:921 „καταράομαι”): a lapon az adat szerinti „καταφθείρω (kataftheiró)” áll; a mondat helyes, a példa volt téves. Nincs teendő.
-- **Mintaíven kívüli esetek, a három lapon nem jelennek meg:** üres tanútáblánál a `s9.tanu.lab` forrásmondat elmarad (korábban akkor is kiíródott); tartomány-értékű szavazatnál (pl. `2–4`) a darabszám nem áll. Új mondat egyikhez sem kellett.
+- **Mintaíven kívüli esetek, a három lapon nem jelennek meg:** üres tanútáblánál a tanúk forrásmondata elmarad (korábban akkor is kiíródott); a 4.7 két nem jóváhagyott kombinációjánál és a szótári alak nélküli SECE-sornál (3.2) a generátor `KapuHiba`-val megáll, a mondat ilyenkor mintaként a szerkesztő elé megy. A 3.2 javasolt mondatmintája (`s4.p7.nincs_lista.<nyelv>.csak_strong`: „**{strong}** — *a forrás nem tárgyalja* *(a SECE szólista nem ad hozzá héber/görög megfelelőt)*”) a B csomag mintaívére vár.
+- **A TSK-tábla kulcsa KJV-számozású.** A Préd 9:5 (Károli) a KJV 9:3-nak felel meg (`konkordancia/Karoli_versmegfeleltetes.tsv`), ezért az „1Móz 6:5 → Préd 9:3 = 21” a Préd 9:5 sor szavazata: helyes, nem adateltérés (az 1. ellenőrzés és a besorolás ezt félreolvasta).
+- **Több forráshelyes TSK-sorok egyik párja hiányzik a TSK-táblából** (HAMART, 14 sor: 3Móz 26:20, 26:36; 5Móz 28:15, 28:20, 28:23, 28:24, 28:65, 28:66, 29:19, 29:21 — forráshely 1Móz 4:11/4:12; 1Pét 3:19, 3:20, 2Pét 2:5, Zsid 11:7 — 1Móz 6:12/6:13). A cella ezért szavazat nélküli (F284.17). A jelölt-adat a két forráshelyet a csoport szintjén rögzíti; lelet, nem javítás (az integrátor döntése), az F286 záró olvasásának.
 
 ## A G7 (F241-K28)
 
 A kérdés és a javaslat: `naplok/F284_kerdes.md`. A 2. kérdésre az integrátor döntött (DT-F284a): az F284 a G7 nélkül zár, a G7 az F285 első tétele; az 1. kérdésre a szerkesztő (az integrátoron át, a kérdés: „A Kolofon licenc-megjelölései licencadónként, a mintaív címkéivel álljanak (A)?”): „Igen, az A szerint”. A döntés helyőrzővel az F285 ágának döntésfájljába kerül; a G7 kódja ott készül.
+
+## Code-review
+
+*A `/code-review high` (a tervező, claude-opus-5-5) a `f430c2bc..f871b726` tartományon. **Sorrend-eltérés:** a `teljes` szint a független ellenőrzés elé kéri (BRIEF_SABLON „Jelentés” 1b); elmaradt, ezért az 1. ellenőrzés után, a javítókör végén, a 2. ellenőrzés előtt futott (az integrátor, 2026-12-09: „A pótolt `/code-review` sorrendjét a jelentés jelezze”).*
+
+| # | lelet | súly | kimenet |
+|---|---|---|---|
+| 1 | több forráshelynél a TSK-szavazat nem köthető a forráshoz (`szamitas/kereszthiv.py` `ajanlas_miert`, a lapított lista): „az 1Móz 4:11 és 4:12 (olvasói szavazat: 4)”, HAMART 14 sor | fontos | javítva (F284.17): szavazat csak forráshelyenként pontosan egy igazolt párral |
+| 2 | a `s6.miert.tartomany` sablonsor a `_szavazat` törlése óta hívatlan | apró | javítva (F284.18): a sor ki; hivatkozás nem volt rá |
+| 3 | a K25 `latott_versek` halmaza csoportokon átível: más adatnál a második csoport fejléce kevesebb verset mondhat a sorainál | apró | elvetve: a brief K25-szabálya („a vizsgálatban már számolt versek nélkül”) és a kapu egyezése ezt kéri; a három lapon nem fordul elő |
 
 ## Független ellenőrzés — 1. ellenőrzés
 
@@ -120,6 +141,19 @@ Megjegyzések, nem eltérések:
 | 5 | mechanikus | a két jóváhagyatlan 4.7-változat ki; ilyen kombinációnál a generátor megáll |
 | 6 | mechanikus | üres tanútábla: egy üres sor; teszt |
 | 7 | mechanikus | a sablontábla sorszámának bontása a jelentésben |
+
+### A javítókör (1. kör, F284.9–F284.19)
+
+- Mind a hét tétel javítva (a 7.: lent, „Táblák sorszáma”); a 2. tétel 3.2-fele a tervező technikai döntésével (az 5. tétel szabálya szerint): új sablonsor helyett megállás.
+- Tesztek (közvetlen futtatás, a végrehajtó): `teszt_kereszthiv.py` 31 OK, `teszt_kizart.py` (benne `G4Mondatok` 5) OK, `teszt_lxx.py` 22 OK, `teszt_s9_hatastortenet.py` 28 OK, `teszt_sablontabla.py` 10 OK; osztálykapu: új 0, elavult 0, jóváhagyás nélküli új sor 0.
+- A lapon (vege3 a g8-hoz): csak a G8 cellái változtak (pl. „Préd 7:29 … az 1Móz 6:5 (olvasói szavazat: 20).”); „két/három utalás” egyik lapon sem maradt; a régi detektorok 3/65/7, változatlan.
+
+### Táblák sorszáma (1. ellenőrzés 7.)
+
+`scope=adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv | forras=git diff --numstat f430c2bc..d826417f és a kulcsok bontása | ts=2026-12-09`
+
+- `adat/lapgen_sablonok.tsv`: +22/−15 = **+7 sor**. Új 9: `s5.magyarazat.tobb_sor`; `s6.miert.reszlet`, `s6.miert.szavazat.tobb`; `s9.tanu.lab.egy`, `s9.tanu.lab.verslanc`; `s9.tanu.lab.forras.hcf`, `.sefaria`, `.glossa`, `.chain_lineage`. Törölt 2: `s6.miert.tartomany` (hívatlan), `s9.tanu.lab` (a mintaív nem írja le a több forrás, verslánc nélkül alakot). Szövegében változott 13: `e2.ubs_magyarazat`, `k3.jegyzet.kereses`, `k3.kh_masutt`, `s4.p7.nincs_lista.gorog`, `.heber`, `s4.p9.mutato`, `s5.magyarazat`, `s6.miert.karoli_is`, `s6.miert.szavazat`, `s7.hatokor`, `s7.lelet`, `.alacsony`, `.mind_magas`.
+- `adat/sablon_osztalykapu_ismert.tsv`: +1/−6 = **−5 sor** (KOD_NYERS 3, HIVATKOZAS 2; a +1/−1 a fejléc proveniencia-sora).
 
 <!-- FUGGETLEN -->
 

@@ -1,0 +1,590 @@
+# scope=helyenkénti döntés az F282 helylistája (294 hely) minden helyére, két lapkönyvtáron (TUDOMANYOS nézet): f284_alap (f430c2bc, külön munkafa, ~/.pardes/f284/alap) és f284_vege (dfbb39f2, a csomag végső kódja; a d826417f csak a TERKEP.md-ben tér el; ~/.pardes/f284/vege3) | forras=naplok/F267_olvasoi_talalatok.tsv × <lapok>/lexikon/<ID>_TUDOMANYOS.md + _nyom.tsv, eszkozok/lapgen_helyszam.py --hely-tsv | ts=2026-12-09T15:30
+konyvtar	lap	sor	kulcs	fajtak	sulyossag	osztaly	allapot	ok
+f284_alap	TEREMT-001	7	proza:negativ_kriterium	proza	S2	proza	elo	
+f284_alap	TEREMT-001	23	proza:kivonat	proza	S1	proza	elo	
+f284_alap	TEREMT-001	181	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	182	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	187	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	188	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	193	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	194	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	196	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	197	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	198	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	199	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	205	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	210	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	211	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	212	idezet:B09	idezet,jeloles,proza,sablon	S1	adat	nem_igazolt	eltűnt, igazolás nélkül
+f284_alap	TEREMT-001	214	e2.ubs.nem_egyertelmu	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	TEREMT-001	223	e2.jm.ketes.tanu	sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	572	proza:olvasoi_indoklas	proza	S2	indoklas_mezo	elo	
+f284_alap	TEREMT-001	574	k3.miert.teljesseg	jeloles,sablon;atfedes	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	589	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	590	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	591	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	592	proza:olvasoi_indoklas	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	593	proza:olvasoi_indoklas	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	594	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_alap	TEREMT-001	623	s4.bevezeto	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	629	s4.att.bevezeto	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	636	s4.att.labjegyzet	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	640	s4.nyelv.gorog	idezet,sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	TEREMT-001	734	s4.p9.mutato	sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	740	s4.nyelv.heber	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	TEREMT-001	744	ertek.nev	jeloles,sablon;atfedes	S2	sablon	elo	
+f284_alap	TEREMT-001	762	s4.p2.olv.sor.szokoz	idezet,sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	768	s4.p2.helyein.csoport	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	768	s4.p2.pont.bizonytalan	sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	827	s4.p6.tars.elem	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	849	s4.p9.mutato	sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	906	s5.hid.par	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	TEREMT-001	948	s5.magyarazat	sablon	S4	sablon	elo	
+f284_alap	TEREMT-001	960	s6.hatokor.tobb_vers	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	1072	s8.olvasoi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	1114	s9.tanu.bevezeto.kozepkori	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	TEREMT-001	1124	s9.tanu.ki.kor	idezet,sablon	S4	sablon	elo	
+f284_alap	TEREMT-001	1132	s9.tanu.lab	sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	1214	irod.szakirodalom.doi	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	TEREMT-001	1226	kolofon.hogyan.kiadatlan.datum_nelkul	sablon	S4	sablon	elo	
+f284_alap	TEREMT-001	1315	kolofon.megjeloles	idezet,sablon	S4	sablon	elo	
+f284_alap	TEREMT-001	1317	kolofon.megjeloles	idezet,sablon	S2	sablon	elo	
+f284_alap	TEREMT-001	1329	kolofon.megjeloles	idezet,sablon	S2	sablon	elo	
+f284_alap	HAMART-001	144	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	146	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	149	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	155	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	160	proza:cimke	proza	S1	proza	kulso	nem a lapon látszik
+f284_alap	HAMART-001	160	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	260	e2.ubs.nem_egyertelmu	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	263	e2.jelentes.tematikus	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	285	e2.ubs_magyarazat	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	463	proza:kapcsolodas	proza	S4	proza	elo	
+f284_alap	HAMART-001	465	proza:funkcio	proza	S3	proza	elo	
+f284_alap	HAMART-001	470	proza:kapcsolodas	proza	S4	proza	elo	
+f284_alap	HAMART-001	623	proza:kapcsolodas	proza	S3	proza	elo	
+f284_alap	HAMART-001	630	proza:kapcsolodas	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	672	k3.kh_masutt	sablon	S4	sablon	elo	
+f284_alap	HAMART-001	691	k3.miert.teljesseg	jeloles,sablon;atfedes	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	692	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	692	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	695	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	695	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	697	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	702	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	706	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	706	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	709	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	709	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	717	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	717	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	723	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	723	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	723	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	724	proza:indoklas_kh	proza	S2	indoklas_mezo	nem_igazolt	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll, igazolás nélkül
+f284_alap	HAMART-001	724	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	725	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	726	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	726	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	726	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	726	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	728	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	734	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	736	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	736	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	736	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	736	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	736	proza:indoklas_kh	proza	S3	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	738	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	739	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	741	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	741	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	742	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	746	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	748	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	748	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	749	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	749	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	751	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	752	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	753	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	754	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	754	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	755	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	755	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	756	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	756	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	757	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	758	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	759	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	761	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	761	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	762	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	762	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	763	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	763	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	767	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	767	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	769	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	769	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	771	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	772	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	772	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	773	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	778	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	778	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	793	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	794	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	802	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	803	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	805	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	807	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	809	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	810	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	820	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	821	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	834	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	839	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	840	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	852	s6.hely	jeloles,sablon;atfedes	S4	sablon	elo	
+f284_alap	HAMART-001	911	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	915	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_alap	HAMART-001	921	k3.jegyzet.kereses	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	927	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	953	s4.bevezeto	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1059	s4.p2.helyein.nem_idezi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1076	s4.p2.ubs	idezet,sablon	S4	sablon	elo	
+f284_alap	HAMART-001	1084	s4.p2.helyein.nem_idezi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1147	idezet:B14	idezet	S2	adat	elo	
+f284_alap	HAMART-001	1193	s4.p7.zaro.tobbi	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	1207	s4.p7.nincs_lista.gorog	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1265	s4.p9.mutato	sablon	S4	sablon	elo	
+f284_alap	HAMART-001	1267	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1269	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1271	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1323	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1323	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1334	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1416	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1459	s4.p2.helyein	idezet,proza,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1459	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1533	s4.p2.jel.karoli.konyv	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1533	idezet:B18	idezet	S1	adat	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1788	s4.p2.app.vazlat.eleje	idezet,proza,sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1794	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1794	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1867	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1871	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1873	s4.p6.szo	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1877	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1879	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	1885	s4.p6.szo	idezet,sablon	S1	sablon	elo	
+f284_alap	HAMART-001	1891	s4.p6.tars.elem	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1903	s4.p6.tars.elem	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	HAMART-001	1934	s4.p7.nincs_lista.heber	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	1972	s4.p7.nincs_lista.heber	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2042	s4.p8.heber.gyok	idezet,sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2069	s4.p8.rokon.to_szerint	idezet,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2080	s4.p8.rokon.to_szerint	idezet,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2112	s4.p9.mutato	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2175	s4.p13.tobbi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2190	s4.p13.sor	idezet,sablon	S3	sablon	elo	
+f284_alap	HAMART-001	2199	s4.p13.sor	idezet,sablon	S3	sablon	elo	
+f284_alap	HAMART-001	2211	s4.p14.modszer	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2217	s4.p14.hamis.cim	sablon	S1	sablon	elo	
+f284_alap	HAMART-001	2246	s4.p14.konyv_sor	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2295	proza:miert_fontos	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	2374	s5.magyarazat	sablon	S4	sablon	elo	
+f284_alap	HAMART-001	2568	s6.min.parok	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	2584	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2585	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2585	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2599	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2599	proza:indoklas_kh	proza	S4	indoklas_mezo	elo	
+f284_alap	HAMART-001	2600	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2601	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2602	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2617	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_alap	HAMART-001	2634	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2635	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	2635	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2657	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_alap	HAMART-001	2676	s6.indok	proza,sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2677	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_alap	HAMART-001	2679	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2680	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2694	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	2702	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2716	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2722	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	HAMART-001	2736	s7.lelet	sablon	S4	sablon	elo	
+f284_alap	HAMART-001	2738	s7.hatokor	sablon	S4	sablon	elo	
+f284_alap	HAMART-001	2770	proza:funkcio	proza	S1	proza	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2796	proza:funkcio	proza	S1	proza	kulso	nem a lapon látszik
+f284_alap	HAMART-001	2934	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2939	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2941	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2942	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2956	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2957	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2959	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_alap	HAMART-001	2995	s8.kov.szomszedos	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	HAMART-001	3033	s9.osz.rokon	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	3037	s9.usz.bevezeto.tematikus	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	HAMART-001	3048	s9.tanu.db	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	HAMART-001	3052	s9.tanu.ki.kor	idezet,sablon	S4	sablon	elo	
+f284_alap	HAMART-001	3054	proza:kapcsolat	proza	S4	proza	elo	
+f284_alap	HAMART-001	3056	s9.tanu.ki.kor	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	HAMART-001	3061	s9.tanu.ki.kor	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	HAMART-001	3183	proza:valtozas	proza	S2	proza	elo	
+f284_alap	HAMART-001	3184	proza:valtozas	proza	S2	proza	elo	
+f284_alap	HAMART-001	3260	kolofon.megjeloles	idezet,sablon	S4	sablon	elo	
+f284_alap	ISTENTISZT-001	124	-	jeloles,sablon	S1	ismeretlen	nem_igazolt	eltűnt, igazolás nélkül
+f284_alap	ISTENTISZT-001	139	d13.bent.miert	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	143	d13.melleklet.mind	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	152	d13.ok.fej.egyen	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	401	k3.kh_masutt	sablon	S4	sablon	elo	
+f284_alap	ISTENTISZT-001	466	k3.jegyzet.kereses	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	512	s4.nyelv.gorog	idezet,sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	535	s4.p2.olv.sor.csak_alak.ures	idezet,sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	555	idezet:B14	idezet,sablon	S2	adat	elo	
+f284_alap	ISTENTISZT-001	563	s4.p2.jel.mark	idezet,sablon	S4	sablon	elo	
+f284_alap	ISTENTISZT-001	628	s4.p9.mutato	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	659	s4.p2.olv.sor.csak_alak	idezet,sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	699	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	795	s4.p2.olv.sor.szokoz	idezet,sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	804	s4.p2.helyein.csoport	idezet,proza,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	804	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	827	s4.p2.jel.mark	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	880	s4.p6.szo	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	ISTENTISZT-001	884	s4.p6.tars	sablon	S4	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	894	s4.p7.csalad	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	ISTENTISZT-001	922	-	idezet,jeloles,sablon	S4	ismeretlen	elo	laptávú
+f284_alap	ISTENTISZT-001	979	s4.p8.rokon.megj.iras	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	987	s4.p8.eredet.bdb_gyok.nincs	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	995	s4.p9.mutato	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1031	s4.p13.lelet	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	1055	s4.p14.modszer	sablon	S4	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1055	s4.p14.kov.rejtettel	idezet,sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	1055	s4.p14.mogott	idezet,sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1059	s4.p14.rejtett.sor	idezet,sablon	S1	sablon	elo	
+f284_alap	ISTENTISZT-001	1062	s4.p14.hamis.cim	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1099	proza:miert_fontos	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_alap	ISTENTISZT-001	1107	s5.hid.par	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1130	s5.magyarazat	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1230	-	jeloles,sablon	S2	ismeretlen	elo	laptávú
+f284_alap	ISTENTISZT-001	1286	s6.miert.tsk_karoli.hely_nelkul	jeloles,sablon;atfedes	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1292	s6.miert.tsk	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1306	s7.hatokor	sablon	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1388	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_alap	ISTENTISZT-001	1389	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_alap	ISTENTISZT-001	1390	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_alap	ISTENTISZT-001	1435	s9.cella.resz	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_alap	ISTENTISZT-001	1435	s9.lxx.nincs_szo.egy	jeloles,sablon;atfedes	S2	sablon	elo	
+f284_alap	ISTENTISZT-001	1441	s9.osz.rokon	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	1449	s9.usz.mit.reszben.szopar	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1449	s9.usz.mit.reszben.szopar	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_alap	ISTENTISZT-001	1449	s9.usz.lxx	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	1455	s9.tanu.bevezeto	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_alap	ISTENTISZT-001	1462	s9.tanu.lab	sablon	S4	sablon	elo	
+f284_alap	ISTENTISZT-001	1565	proza:valtozas	proza	S1	proza	nem_igazolt	eltűnt, igazolás nélkül
+f284_alap	ISTENTISZT-001	1565	proza:valtozas	proza	S2	proza	elo	
+f284_alap	HAMART-001	779	-	-	S2	ismeretlen	elo	minta 'a [HG][0-9]{4} szót fordítja': mai 54×, Z19-kori 56×
+f284_alap	HAMART-001	852	-	-	S3	ismeretlen	elo	minta 'ezekben a versekben': mai 57×, Z19-kori 57×
+f284_vege	TEREMT-001	7	proza:negativ_kriterium	proza	S2	proza	elo	
+f284_vege	TEREMT-001	23	proza:kivonat	proza	S1	proza	elo	
+f284_vege	TEREMT-001	181	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	182	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	187	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	188	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	193	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	194	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	196	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	197	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	198	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	199	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	205	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	210	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	211	e2.jelentes.cimke	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	212	idezet:B09	idezet,jeloles,proza,sablon	S1	adat	nem_igazolt	eltűnt, igazolás nélkül
+f284_vege	TEREMT-001	214	e2.ubs.nem_egyertelmu	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	TEREMT-001	223	e2.jm.ketes.tanu	sablon	S2	sablon	elo	
+f284_vege	TEREMT-001	572	proza:olvasoi_indoklas	proza	S2	indoklas_mezo	elo	
+f284_vege	TEREMT-001	574	k3.miert.teljesseg	jeloles,sablon;atfedes	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	589	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	590	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	591	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	592	proza:olvasoi_indoklas	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	593	proza:olvasoi_indoklas	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	594	proza:indoklas_kh	proza	S1	indoklas_mezo	elo	
+f284_vege	TEREMT-001	623	s4.bevezeto	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	629	s4.att.bevezeto	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	636	s4.att.labjegyzet	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	640	s4.nyelv.gorog	idezet,sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	TEREMT-001	734	s4.p9.mutato	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	740	s4.nyelv.heber	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	TEREMT-001	744	ertek.nev	jeloles,sablon;atfedes	S2	sablon	elo	
+f284_vege	TEREMT-001	762	s4.p2.olv.sor.szokoz	idezet,sablon	S2	sablon	elo	
+f284_vege	TEREMT-001	768	s4.p2.helyein.csoport	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	768	s4.p2.pont.bizonytalan	sablon	S2	sablon	elo	
+f284_vege	TEREMT-001	827	s4.p6.tars.elem	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	849	s4.p9.mutato	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	906	s5.hid.par	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	TEREMT-001	948	s5.magyarazat	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	960	s6.hatokor.tobb_vers	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	1072	s8.olvasoi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	1114	s9.tanu.bevezeto.kozepkori	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	TEREMT-001	1124	s9.tanu.ki.kor	idezet,sablon	S4	sablon	elo	
+f284_vege	TEREMT-001	1132	s9.tanu.lab	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	TEREMT-001	1214	irod.szakirodalom.doi	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	TEREMT-001	1226	kolofon.hogyan.kiadatlan.datum_nelkul	sablon	S4	sablon	elo	
+f284_vege	TEREMT-001	1315	kolofon.megjeloles	idezet,sablon	S4	sablon	elo	
+f284_vege	TEREMT-001	1317	kolofon.megjeloles	idezet,sablon	S2	sablon	elo	
+f284_vege	TEREMT-001	1329	kolofon.megjeloles	idezet,sablon	S2	sablon	elo	
+f284_vege	HAMART-001	144	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	146	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	149	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	155	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	160	proza:cimke	proza	S1	proza	kulso	nem a lapon látszik
+f284_vege	HAMART-001	160	d13.egyen.torzs	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	260	e2.ubs.nem_egyertelmu	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	263	e2.jelentes.tematikus	sablon	S2	sablon	elo	
+f284_vege	HAMART-001	285	e2.ubs_magyarazat	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	463	proza:kapcsolodas	proza	S4	proza	elo	
+f284_vege	HAMART-001	465	proza:funkcio	proza	S3	proza	elo	
+f284_vege	HAMART-001	470	proza:kapcsolodas	proza	S4	proza	elo	
+f284_vege	HAMART-001	623	proza:kapcsolodas	proza	S3	proza	elo	
+f284_vege	HAMART-001	630	proza:kapcsolodas	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	672	k3.kh_masutt	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	691	k3.miert.teljesseg	jeloles,sablon;atfedes	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	692	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	692	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	695	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	695	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	697	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	702	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	706	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	706	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	709	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	709	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	717	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	717	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	723	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	723	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	723	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	724	proza:indoklas_kh	proza	S2	indoklas_mezo	nem_igazolt	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll, igazolás nélkül
+f284_vege	HAMART-001	724	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	725	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	726	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	726	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	726	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	726	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	728	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	734	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	736	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	736	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a csoportban (5 hely) az idézet a kulcs soraiban a mai lapon 1× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	736	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	736	proza:indoklas_kh	proza	S2	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	736	proza:indoklas_kh	proza	S3	indoklas_mezo	javitva	a csoportban (1 hely) az idézet a kulcs soraiban a mai lapon 0× áll; a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	738	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	739	k3.miert.teljesseg.halo.csoport	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	741	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	741	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	742	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	746	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	748	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	748	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	749	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	749	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	751	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	752	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	753	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	754	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	754	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	755	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	755	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	756	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	756	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	757	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	758	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	759	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	761	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	761	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	762	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	762	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	763	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	763	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	767	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	767	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	769	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	769	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	771	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	772	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	772	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	773	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	778	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	778	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	793	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	794	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	802	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	803	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	805	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	807	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	809	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	810	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	820	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	821	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	834	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	839	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	840	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	852	s6.hely	jeloles,sablon;atfedes	S4	sablon	elo	
+f284_vege	HAMART-001	911	proza:indoklas_kh	proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	915	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_vege	HAMART-001	921	k3.jegyzet.kereses	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	927	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	953	s4.bevezeto	horgony,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1059	s4.p2.helyein.nem_idezi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1076	s4.p2.ubs	idezet,sablon	S4	sablon	elo	
+f284_vege	HAMART-001	1084	s4.p2.helyein.nem_idezi	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1147	idezet:B14	idezet	S2	adat	elo	
+f284_vege	HAMART-001	1193	s4.p7.zaro.tobbi	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	1207	s4.p7.nincs_lista.gorog	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1265	s4.p9.mutato	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1267	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_vege	HAMART-001	1269	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_vege	HAMART-001	1271	s4.p9.tobb	sablon	S2	sablon	elo	
+f284_vege	HAMART-001	1323	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1323	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1334	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1416	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1459	s4.p2.helyein	idezet,proza,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1459	s4.p2.helyein.nem_idezi	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1533	s4.p2.jel.karoli.konyv	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1533	idezet:B18	idezet	S1	adat	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1788	s4.p2.app.vazlat.eleje	idezet,proza,sablon	S2	sablon	elo	
+f284_vege	HAMART-001	1794	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1794	idezet:B18	idezet,sablon	S1	adat	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1867	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1871	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1873	s4.p6.szo	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1877	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1879	s4.p6.szo.nincs_par	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1885	s4.p6.szo	idezet,sablon	S1	sablon	elo	
+f284_vege	HAMART-001	1891	s4.p6.tars.elem	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1903	s4.p6.tars.elem	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	HAMART-001	1934	s4.p7.nincs_lista.heber	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	1972	s4.p7.nincs_lista.heber	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2042	s4.p8.heber.gyok	idezet,sablon	S2	sablon	elo	
+f284_vege	HAMART-001	2069	s4.p8.rokon.to_szerint	idezet,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2080	s4.p8.rokon.to_szerint	idezet,sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2112	s4.p9.mutato	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2175	s4.p13.tobbi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2190	s4.p13.sor	idezet,sablon	S3	sablon	elo	
+f284_vege	HAMART-001	2199	s4.p13.sor	idezet,sablon	S3	sablon	elo	
+f284_vege	HAMART-001	2211	s4.p14.modszer	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2217	s4.p14.hamis.cim	sablon	S1	sablon	elo	
+f284_vege	HAMART-001	2246	s4.p14.konyv_sor	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2295	proza:miert_fontos	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	2374	s5.magyarazat	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2568	s6.min.parok	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2584	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2585	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2585	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2599	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2599	proza:indoklas_kh	proza	S4	indoklas_mezo	elo	
+f284_vege	HAMART-001	2600	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2601	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2602	proza:indoklas_kh	proza	S1	indoklas_mezo	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2617	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_vege	HAMART-001	2634	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2635	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	2635	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2657	proza:indoklas_kh	jeloles,proza;atfedes	S4	indoklas_mezo	elo	
+f284_vege	HAMART-001	2676	s6.indok	proza,sablon	S2	sablon	elo	
+f284_vege	HAMART-001	2677	proza:indoklas_kh	proza	S2	indoklas_mezo	elo	
+f284_vege	HAMART-001	2679	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2680	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2694	proza:indoklas_kh	proza	S1	indoklas_mezo	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	2702	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2716	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2722	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2736	s7.lelet	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2738	s7.hatokor	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	2770	proza:funkcio	proza	S1	proza	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2796	proza:funkcio	proza	S1	proza	kulso	nem a lapon látszik
+f284_vege	HAMART-001	2934	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2939	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2941	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2942	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2956	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2957	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2959	proza:indoklas	jeloles,proza	S3	indoklas_mezo	elo	
+f284_vege	HAMART-001	2995	s8.kov.szomszedos	sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	HAMART-001	3033	s9.osz.rokon	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	3037	s9.usz.bevezeto.tematikus	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	HAMART-001	3048	s9.tanu.db	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	HAMART-001	3052	s9.tanu.ki.kor	idezet,sablon	S4	sablon	elo	
+f284_vege	HAMART-001	3054	proza:kapcsolat	proza	S4	proza	elo	
+f284_vege	HAMART-001	3056	s9.tanu.ki.kor	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	HAMART-001	3061	s9.tanu.ki.kor	idezet,proza,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	3111	proza:modszertan	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	HAMART-001	3183	proza:valtozas	proza	S2	proza	elo	
+f284_vege	HAMART-001	3184	proza:valtozas	proza	S2	proza	elo	
+f284_vege	HAMART-001	3260	kolofon.megjeloles	idezet,sablon	S4	sablon	elo	
+f284_vege	ISTENTISZT-001	124	-	jeloles,sablon	S1	ismeretlen	nem_igazolt	eltűnt, igazolás nélkül
+f284_vege	ISTENTISZT-001	139	d13.bent.miert	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	143	d13.melleklet.mind	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	152	d13.ok.fej.egyen	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	401	k3.kh_masutt	sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	466	k3.jegyzet.kereses	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	512	s4.nyelv.gorog	idezet,sablon	S3	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	535	s4.p2.olv.sor.csak_alak.ures	idezet,sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	555	idezet:B14	idezet,sablon	S2	adat	elo	
+f284_vege	ISTENTISZT-001	563	s4.p2.jel.mark	idezet,sablon	S4	sablon	elo	
+f284_vege	ISTENTISZT-001	628	s4.p9.mutato	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	659	s4.p2.olv.sor.csak_alak	idezet,sablon	S2	sablon	elo	
+f284_vege	ISTENTISZT-001	699	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	795	s4.p2.olv.sor.szokoz	idezet,sablon	S2	sablon	elo	
+f284_vege	ISTENTISZT-001	804	s4.p2.helyein.csoport	idezet,proza,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	804	s4.p2.helyein.nem_idezi	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	827	s4.p2.jel.mark	idezet,sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	880	s4.p6.szo	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	ISTENTISZT-001	884	s4.p6.tars	sablon	S4	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	894	s4.p7.csalad	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	ISTENTISZT-001	922	-	idezet,jeloles,sablon	S4	ismeretlen	elo	laptávú
+f284_vege	ISTENTISZT-001	979	s4.p8.rokon.megj.iras	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	987	s4.p8.eredet.bdb_gyok.nincs	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	995	s4.p9.mutato	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1031	s4.p13.lelet	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1055	s4.p14.modszer	sablon	S4	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1055	s4.p14.kov.rejtettel	idezet,sablon	S4	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1055	s4.p14.mogott	idezet,sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1059	s4.p14.rejtett.sor	idezet,sablon	S1	sablon	elo	
+f284_vege	ISTENTISZT-001	1062	s4.p14.hamis.cim	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1099	proza:miert_fontos	proza	S1	proza	javitva	a mező Z19-kori szövege a mai lapon nincs (a forrás megváltozott)
+f284_vege	ISTENTISZT-001	1107	s5.hid.par	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1130	s5.magyarazat	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1230	-	jeloles,sablon	S2	ismeretlen	nem_igazolt	eltűnt, igazolás nélkül
+f284_vege	ISTENTISZT-001	1286	s6.miert.tsk_karoli.hely_nelkul	jeloles,sablon;atfedes	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1292	s6.miert.tsk	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1306	s7.hatokor	sablon	S2	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1388	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_vege	ISTENTISZT-001	1389	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_vege	ISTENTISZT-001	1390	proza:indoklas	proza	S2	indoklas_mezo	elo	
+f284_vege	ISTENTISZT-001	1435	s9.cella.resz	idezet,sablon	S1	sablon	kulso	nem a lapon látszik
+f284_vege	ISTENTISZT-001	1435	s9.lxx.nincs_szo.egy	jeloles,sablon;atfedes	S2	sablon	elo	
+f284_vege	ISTENTISZT-001	1441	s9.osz.rokon	sablon	S3	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1449	s9.usz.mit.reszben.szopar	sablon	S1	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1449	s9.usz.mit.reszben.szopar	sablon	S2	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1449	s9.usz.lxx	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1455	s9.tanu.bevezeto	sablon	S1	sablon	javitva	a kulcs mondata megváltozott (a kulcs a mai nyomban áll, az idézet a soraiban nem)
+f284_vege	ISTENTISZT-001	1462	s9.tanu.lab	sablon	S4	sablon	javitva	a kulcs nem áll a lapon (a mai nyomban nincs)
+f284_vege	ISTENTISZT-001	1565	proza:valtozas	proza	S1	proza	nem_igazolt	eltűnt, igazolás nélkül
+f284_vege	ISTENTISZT-001	1565	proza:valtozas	proza	S2	proza	elo	
+f284_vege	HAMART-001	779	-	-	S2	ismeretlen	elo	minta 'a [HG][0-9]{4} szót fordítja': mai 54×, Z19-kori 56×
+f284_vege	HAMART-001	852	-	-	S3	ismeretlen	elo	minta 'ezekben a versekben': mai 57×, Z19-kori 57×
