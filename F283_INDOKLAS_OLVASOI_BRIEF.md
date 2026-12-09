@@ -60,4 +60,4 @@ A három próbalapon élő enyhe hibák kb. fele (12-07: 214-ből 102) nem a gen
 | dátum | döntés | ki |
 |---|---|---|
 | 2026-12-09 | indítás az integrátor briefje szerint (DT-F241y, 2. lépés) | az integrátor (local_a7d847a4) |
-| 2026-12-09 | a 2–4. kérdés eldöntve (DT-F283a–c): 64 sor, egy kézben, a DT1055-sor kiejtése is javul; az 1. kérdés (a minták) a szerkesztőnél | az integrátor (local_162b810f) |
+| 2026-12-09 | a 2–4. kérdés eldöntve (DT1128–c): 64 sor, egy kézben, a DT1055-sor kiejtése is javul; az 1. kérdés (a minták) a szerkesztőnél | az integrátor (local_162b810f) |

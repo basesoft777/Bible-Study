@@ -1,6 +1,6 @@
 # F283 — kérdés a szerkesztőnek (az integrátoron át)
 
-*2026-12-09 · modell: claude-opus-5-5 · ág: `claude/f283-indoklas-olvasoi` · állapot: `eldöntve` (DT-F283a–d: az 1. pont a szerkesztőé, „Igen, mehet”; a 2–4. az integrátoré)*
+*2026-12-09 · modell: claude-opus-5-5 · ág: `claude/f283-indoklas-olvasoi` · állapot: `eldöntve` (DT1128–d: az 1. pont a szerkesztőé, „Igen, mehet”; a 2–4. az integrátoré)*
 
 A HAMART-lap kizárt helyeinek indoklásában ma 59 sorban Strong-szám áll a szó helyén, 31 egyversű sorban „ezekben a versekben”, egy sorban önismétlő fordulat; mögöttük 61 szöveg van négy vázban. A javasolt olvasói alakok valós példákkal: `naplok/F283_MINTAIV.md`. Négy kérdés, mindegyik javaslattal:
 

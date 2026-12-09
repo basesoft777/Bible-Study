@@ -3,11 +3,11 @@
 *Átadó: a helyi F283-session (claude-opus-5-5), kb. 300 ezer tokennél (CLAUDE.md „Munkamód” 10.). Ág: `claude/f283-indoklas-olvasoi`, a fej `7930ee25` (pusholva). Worktree: `D:\Claude\Bible-Study\upbeat-payne-677491`. Az utód első lépése: modell-ellenőrzés (kért: opus).*
 
 **A szerkesztő szava (a brief `szerkeszto_szava` mezője, szó szerint):** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
-**A mintaív jóváhagyása:** „Igen, mehet” (2026-12-09, a szerkesztő az integrátoron át; DT-F283d).
+**A mintaív jóváhagyása:** „Igen, mehet” (2026-12-09, a szerkesztő az integrátoron át; DT1131).
 
 ## Ami kész
 
-- **Mintaív:** `naplok/F283_MINTAIV.md`. Döntések: `dontesek/uj/f283-indoklas-olvasoi.md`, DT-F283a–d.
+- **Mintaív:** `naplok/F283_MINTAIV.md`. Döntések: `dontesek/uj/f283-indoklas-olvasoi.md`, DT1128–d.
 - **A 64 sor és a javított sor:**
   - 64 új B76-sor és 1 javított (`33cd40dc38a5`, „ábad” → „ávad”) az `adat/olvasoi_indoklasok.tsv`-ben.
   - Bontás: M1 54, M2 5, M3 4, M4 1.
@@ -43,10 +43,10 @@
    - **(1) E46, a `TERKEP.md` elavult:** a brief határa szerint a `lapgen/` más fájlja nem változhat. A térkép generált, a `python eszkozok/lapgen_terkep.py --ir` írja. Ez az integrátor kérdése, `SendMessage`-dzsel: a javaslat, hogy a térkép az ágon újragenerálódik (az E46 különben piros).
    - **(6) A2:**
      - a brief `allapot` mezője legyen `fut`, majd a PR-nál a `kovetkezo` frissüljön;
-     - a `naplok/F283_kerdes.md` állapota „eldöntve (DT-F283a–d)”;
+     - a `naplok/F283_kerdes.md` állapota „eldöntve (DT1128–d)”;
      - a bontás (M1 54, M2 5, M3 4, M4 1) a jelentés Zárásába.
    - **(7) `adat/SEMA.md` 2.74 „Kapuk”:** egy mondat az F283-kapuról (Strong-szám; egyversű többes szám, az „Összesítő sor N versre” előtag szerint).
-   - **Megfigyelés, Mt 7:16 `55f848b150a6` (DT1113):** még a régi „„tövis”-csoport szava (tövis)” alakot viseli. A DT-F283d M1 elve szerint egységesíthető, de a 64 sor határán kívül esik: az integrátor kérdése, az E46-tal egy üzenetben.
+   - **Megfigyelés, Mt 7:16 `55f848b150a6` (DT1113):** még a régi „„tövis”-csoport szava (tövis)” alakot viseli. A DT1131 M1 elve szerint egységesíthető, de a 64 sor határán kívül esik: az integrátor kérdése, az E46-tal egy üzenetben.
 4. **A javítás után:**
    - újragenerálás a gép sorában: `python eszkozok/gepsor.py futtat --kizarolagos -- python eszkozok/lapgen_gyors_proba.py --kimenet ~/.pardes/f283_uj2 --tsv …`;
    - mérés: a `meres.py`-vel, majd az `/elteres` újraellenőrzése;
@@ -61,10 +61,10 @@
 
 Az integrátor: `local_162b810f-ee7a-41f2-9179-e36d27b6e060`; az `origin/main` `naplok/F241_IRANYITAS.md` fejléce az irányadó.
 
-## Az integrátor döntése a két határkérdésben és a kapuról (2026-12-09, DT-F283e)
+## Az integrátor döntése a két határkérdésben és a kapuról (2026-12-09, DT1132)
 
 1. A `TERKEP.md` az ágon újragenerálódik: `python eszkozok/lapgen_terkep.py --ir`. Ez gépi lenyomat, nem lépi túl a brief határát.
-2. A Mt 7:16-sor (`55f848b150a6`) ebben a PR-ban egységesül, a DT-F283d M1-elve szerint („szócsaládjába tartozó szó”, a vers szerinti szám).
+2. A Mt 7:16-sor (`55f848b150a6`) ebben a PR-ban egységesül, a DT1131 M1-elve szerint („szócsaládjába tartozó szó”, a vers szerinti szám).
 3. A többes-szám kapu tágítása (a fenti 3. pont (4) tétele) **nincs elvetve.** Előbb a TEREMT-001 érintett DT1111-sorait kell megnézni.
    - Ha a lapon egy versről valóban többes számban beszélnek (pl. „a tehóm és az ἄβυσσος a versekben nem áll” egyversű soron, lábjegyzetben is), akkor a sorok javulnak, és a kapu ebben a PR-ban tágul („a versekben”, „a versek nem tartoznak” stb.).
    - Ha a kapu tévesen jelezne, egy sor indokkal elvetjük.
@@ -75,7 +75,7 @@ A cserét az integrátor jóváhagyta, és az utódot ő indítja; ez a session 
 
 *Utód: local F283-session (claude-opus-5-5), worktree `D:\Claude\Bible-Study\focused-hugle-8739af`, a fej `aaceeec2` (pusholva).*
 
-- Kész: a javítókör (1. kör) és a 2. ellenőrzés tételének javítása (DT-F283e–g), N-F283a; a jelentés 3–5. szakasza.
-- Vár: az integrátor átnézi a DT-F283f/g sorait (régi → új alakban elküldve).
+- Kész: a javítókör (1. kör) és a 2. ellenőrzés tételének javítása (DT1132–g), N291; a jelentés 3–5. szakasza.
+- Vár: az integrátor átnézi a DT1133/g sorait (régi → új alakban elküldve).
 - Vár: a VPS `push_elott` (`/home/biblialex/f283_proba2`, a fej `aaceeec2`, log: `/home/biblialex/f283_proba2_push_elott.log`, a gépsor 3. helyén). A worktree-t a futás után le kell szedni: `git worktree remove /home/biblialex/f283_proba2`.
 - Hátra: a Zárás kiegészítése (a VPS-eredmény, `lezarva_osszegzes`), a brief fejléce (`allapot: lezarva`, `pr`), a PR `[ELLENŐRZŐ]` előtaggal; az első sor: Mérce · Állapot · Következő · Akadály (HAMART HF49 59 → 0, HF89 31 → 0, HF52 1 → 0). A merge az integrátoré.
