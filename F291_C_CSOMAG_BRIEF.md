@@ -61,7 +61,7 @@ Az F285 a 9 alábbi helyet azért nem javította, mert az okuk nem a mintaív sz
 
 ## 5. A menet
 
-- **A HAMART forrása** (a gazda 7, technikai döntés): az `olvas` mező `tematikus_lezart/HAMART-001*` mintái egy fájlra sem illenek, de az E18 kapu megköveteli őket; a valódi forrás a `motivumok/HAMART-001.md` és az `archivum/HAMART-001/` tematikus tanulmánya és kereszthivatkozás-naplója. Ezek az `olvas` mezőbe nem kerülhetnek: a függésszámítás kört rajzolna (#291 ↔ a `motivumok/HAMART-001.md`-t író feladatok).
+- **A HAMART forrása** (a gazda 7, technikai döntés): az `olvas` mező `tematikus_lezart/HAMART-001*` mintái egy fájlra sem illenek, de az E18 kapu megköveteli őket; az olvasnivaló (a szerkesztő: „lexikon könyvtár alatt vannak a lexikon cikkek. a hamart is”, az integrátoron át) a kiadott cikk, `lexikon/HAMART-001_TUDOMANYOS.md` és `lexikon/HAMART-001_KIZARASOK.md`, és a forrása, `motivumok/HAMART-001.md`; az `archivum/HAMART-001/` csak kérdés eldöntéséhez. A három fájl az `olvas` mezőbe nem kerülhet: a `feladatok.py ellenoriz` függési kört jelez (#123 ↔ … ↔ #291; „a döntés a felhasználóé”), ezért itt áll.
 - A gazda maga kódol; a mechanikus besorolást és javítást maga dönti el (DT920), és a jelentésbe írja; kérdés csak tartalmi tételnél, küszöb alatt, új lapmondatnál és kiadott lap nem engedett változásánál.
 - A gyors próba és a helyszám kétszer fut (alap és vége); okonként célzott teszt.
 - A független ellenőr és a teljes kapu azért van benne (a D16-tal ellentétben), mert ez a csomag generált adattáblát ír, amely a három lapon túl hat (DT919). A szűkítés: egy ellenőrzés, csak az adatdiffre, egy javítókör.
