@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "7702dabe3"
+   "commit": "e3d580707"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9319,6 +9319,18 @@
      "🟢"
     ],
     "sor": 1050,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1123",
+    "feladat": "A generátor javítási módszerének váltása (F280 enyhe kör; 2026-12-09)",
+    "kerdes": "A szerkesztő szerint a módszer rossz („túl keveset javult”; „tarthatatlan hogy órákig tartó folyamatok során csak néhány hiba tűnik el, valahol rossz a módszer”); a négy vélemény (Fable, astra, codex, argon) összevetése után mehet-e az új rend?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1051,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }

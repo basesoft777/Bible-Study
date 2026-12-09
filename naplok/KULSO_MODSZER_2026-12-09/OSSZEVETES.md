@@ -70,9 +70,9 @@ A vélemények pontatlanságai (szúrópróba): az Argon a 59 HAMART Strong-szá
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 | --- | --- | --- |
-| 1 | a lapon látható hibahelyek gépileg számolt, laponként csak fogyó száma (CI-kapuval); a két zajos detektor ki az összegből | DT-F241y |
-| 2 | az indoklás-mező (`indoklas_kh`) olvasói alakjai a B76 táblában, párhuzamos sessionben | DT-F241y |
-| 3 | A csomag: G4+G5+G7+G8 egy PR-ban, egy teljes kapuval, egy ellenőrrel | DT-F241y |
-| 4 | B csomag: G6+G11+egyedi+adat, a G6 és G11 oka előbb mérve | DT-F241y |
-| 5 | záró friss olvasás a három lapon | DT-F241y |
+| 1 | a lapon látható hibahelyek gépileg számolt, laponként csak fogyó száma (CI-kapuval); a két zajos detektor ki az összegből | DT1123 |
+| 2 | az indoklás-mező (`indoklas_kh`) olvasói alakjai a B76 táblában, párhuzamos sessionben | DT1123 |
+| 3 | A csomag: G4+G5+G7+G8 egy PR-ban, egy teljes kapuval, egy ellenőrrel | DT1123 |
+| 4 | B csomag: G6+G11+egyedi+adat, a G6 és G11 oka előbb mérve | DT1123 |
+| 5 | záró friss olvasás a három lapon | DT1123 |
 <!-- /JAVASLAT-MUTATO -->
