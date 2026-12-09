@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "71a644b39"
+   "commit": "b13308fab"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9579,6 +9579,54 @@
      "🟢"
     ],
     "sor": 1066,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1139",
+    "feladat": "A Kolofon forrásmegjelölései licencadónként (F241-K28, 1. kérdés; G7, mintaív 5.1; 2026-12-09)",
+    "kerdes": "A mintaív 5.1 szabálya (adatkészletenként, forrástábla-névvel) és három példája (licencadó szerinti összevonás, „lxx-morph”, „STEPBible-adatok”) ellentmond, hét megjelölés-mondatnak nincs címkéje. Licencadónként (A) vagy adatkészletenként (B)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1067,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1140",
+    "feladat": "Előre épített adatállítás-kapu az F285 elején (2026-12-09)",
+    "kerdes": "Bekerüljön a gazda 6 briefjébe az előre épített adatállítás-kapu? (Ok, mért, F284: a gazda keretének kb. fele a 3 ellenőrzésre és 2 javítókörre ment, mind ugyanazt a hibafajtát találta: a lap olyat állít egy adatról — darabszám, szavazat, forráshely —, amit a tábla nem igazol; a kapu csak a 3. kör után készült; a teljes kapu kétszer futott, az első 4 előre kiszűrhető hibán bukott.)",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1068,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1141",
+    "feladat": "Az F285 menete: a gazda 6 maga kódol, egy ellenőrzés, egy kapu (2026-12-09)",
+    "kerdes": "Az F285-öt a gazda 6 maga kódolja, egy ellenőrzéssel és egy kapuval a végén? (Mért ok: az F284 kb. 5 óra volt 33 helyért, a kód kb. 14:35-re kész volt; a többit 3 ellenőrzés, 2 javítókör, 2 teljes kapu és a tervező–Sonnet–ellenőr átadások vitték.)",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1069,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1142",
+    "feladat": "Az F285 a küszöb alatti mért hozammal megy be (F241-K32; 2026-12-09)",
+    "kerdes": "A mért hozam 4 eltűnt élő hely (77 → 73), a küszöb 20 (F241-K30); további 10 javított hely a mércén nem látszik (az F267-idézet a lapon maradt). Bemehet-e így?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1070,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
