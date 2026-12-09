@@ -7,13 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: fut
 ag: claude/f284-a-csomag
 alap: e43de6aa
 merce_vakfolt: a Z19 helylista utáni új hibát az F282 helyszáma nem látja; azt csak a záró olvasás (F286) hozza
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: a mintaív (`naplok/F280_MINTAIV.md`) G4, G5, G7, G8 okcsoportjának jóváhagyott mondatai a három lapon; kb. 39 látható hibahely eltűnik, egy PR-ban, egy teljes kapuval és egy független ellenőrrel
-kovetkezo: "indítás: a 241 generátor-gazda 4 (VPS), az F282 után"
+kovetkezo: "az integrátor: a PR merge-e (DT1127 nem teljesül; DT1138); utána az F285 (a G7 az első tétele), ugyanazon a gazda-vonalon"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/S2S4_FELMERES_2026-12-07.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv]
 ir: [naplok/F284_jelentes.md, naplok/F284_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/f284-a-csomag.md]
 fugg: [282]
@@ -53,3 +53,8 @@ A mintaív 11. szakaszának 3–5. sora (G4: nyers kód a szövegben, 3.1–3.2;
 | dátum | döntés | ki |
 |---|---|---|
 | 2026-12-09 | indítás az integrátor briefje szerint (DT-F241y, 3. lépés), az F282 után | az integrátor (local_a7d847a4) |
+| 2026-12-09 | a G7 (mintaív 5.1) ⛔: a címkék nincsenek a mintaívben; kérdés F241-K28 (`naplok/F284_kerdes.md`), a többi okcsoport kész | a tervező gazda 5 (claude-opus-5-5) |
+| 2026-12-09 | DT1136: az F284 a G7 nélkül zár (33 ≥ 30, D13); a G7 az F285 első tétele (F241-K28, 2.) | az integrátor (local_06616e3b), technikai |
+| 2026-12-09 | F241-K28, 1.: a Kolofon-megjelölések licencadónként, a javasolt címkékkel (A); a döntésfájl az F285 ágán | a szerkesztő, az integrátoron át: „Igen, az A szerint” |
+| 2026-12-09 | DT1137: a javítókör szabályai — a lapon csak a TSK-táblából igazolt forráshely, darabszám és szavazat (tipográfiai mínuszjellel); a jóváhagyatlan 4.7-változatoknál a generátor megáll | az integrátor (local_06616e3b), a felhasználó felhatalmazásával |
+| 2026-12-09 | DT1138 (F241-K29): a vegyes TSK–Károli és a Károli-cellák címkéje az igazoló gyűjteményt mondja, különben forráshely nélkül; gépi kapu; új ellenőrzés nem indul, a merge az integrátoré | az integrátor (local_06616e3b), a felhasználó felhatalmazásával |

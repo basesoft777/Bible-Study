@@ -5,6 +5,7 @@ A HAMART-001 mai lapjának 5. szakasza 48 vers; az ítéletek és az összesít�
 nincs megállapítva 13, versszámozás miatt nem párosítva 1).
 """
 import re
+import sys
 import unittest
 
 import kozos
@@ -13,6 +14,11 @@ from lapgen.bemenet import lxx as lxx_be
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
 from lapgen.szoveg import MotivumId, kiiras
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 _MODELL = {}
 
@@ -225,6 +231,36 @@ class HidTobbi(unittest.TestCase):
         self.assertNotIn('. és', szoveg)
 
 
+class TablaMagyarazat(unittest.TestCase):
+    """F284, 4.3: versenként egy sor az alap; ha egy vers több sorban áll, a mondat ezt is kimondja."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _s(self, *versek):
+        from lapgen.megjelenites.md import lxx as MD
+        return kiiras(MD.magyarazat(self.ny, [type('S', (), {'vers': v})() for v in versek])).szoveg
+
+    def test_versenkent_egy_sor(self):
+        alap = ('*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a versben, '
+                'a fordítás szóválasztása látható.*')
+        self.assertEqual(self._s('Gen 1:1', 'Gen 1:2'), alap)
+        self.assertEqual(self._s(), alap)
+
+    def test_egy_vers_tobb_sorban(self):
+        self.assertEqual(self._s('Gen 1:1', 'Gen 1:1'),
+                         '*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a '
+                         'versben, a fordítás szóválasztása látható. Ha egy versben a motívum több szava áll, mindegyik '
+                         'külön sorban szerepel.*')
+
+    def test_a_lapon_versenkent_egy_sor_all(self):
+        """A három próbalap táblájában ismétlődő vers nincs (a mérés a javítás alapja)."""
+        for azonosito in ('TEREMT-001', 'HAMART-001', 'ISTENTISZT-001'):
+            m = modell(azonosito)
+            self.assertEqual(len({s.vers for s in m.sorok}), len(m.sorok), azonosito)
+
+
 class NemaAgak(unittest.TestCase):
     """A 6. ellenőrzés E7 tétele: a régi lánctól eltérő néma ágak kimondott hibával állnak meg."""
 
@@ -242,3 +278,7 @@ class NemaAgak(unittest.TestCase):
         self.assertEqual(lxx_be._vers_index([('LXX_OS/karoli_fejezet_dontes.tsv', fejlec, [])]), {})
         with self.assertRaises(BemenetHiba):
             lxx_be._vers_index([('LXX_OS/uj_tabla.tsv', fejlec, [])])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

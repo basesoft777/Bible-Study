@@ -315,6 +315,73 @@ class ForrasAllapotMondat(unittest.TestCase):
             HB.b73_peshitta(b)
 
 
+class TanuForrasMondat(unittest.TestCase):
+    """F284, 4.7: a tábla alatti forrásmondat csak a „Forrás” oszlopban ténylegesen álló forrásokat nevezi meg; egy
+    forrásnál „forrása”, többnél „forrásai”; a verslánc-mondat csak a Chain Lineage Browser mellett áll."""
+
+    @staticmethod
+    def _sorok(*forrasok):
+        return [type('T', (), {'forras': f})() for f in forrasok]
+
+    def _lab(self, *forrasok):
+        return szoveg(MD._tanu_lab(ny(), self._sorok(*forrasok)))
+
+    def test_egy_forras_verslanc_nelkul(self):
+        self.assertEqual(self._lab(TanuForras.HCF, TanuForras.HCF),
+                         '*A tanúk forrása: a HistoricalChristianFaith kommentár-adatbázis. Az összefoglaló mondat a '
+                         'forrásszövegen ellenőrizve áll a táblázatban. A tanúk szövegét a szócikk nem idézi.*')
+
+    def test_tobb_forras_verslanccal(self):
+        lab = self._lab(TanuForras.HCF, TanuForras.GLOSSA, TanuForras.CHAIN_LINEAGE)
+        self.assertTrue(lab.startswith('*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis, a Glossa '
+                                       'Ordinaria jegyzetei és a Chain Lineage Browser. '), lab)
+        self.assertIn('a versláncok adata (szerző, mű, század, nyelv, az együtt idézett versek) a lekérdezés '
+                      'megismétlésével ellenőrizve. A tanúk szövegét a szócikk nem idézi. A Chain Lineage Browser '
+                      'bibliai hivatkozásai a BiblIndexből valók', lab)
+        self.assertNotIn('Sefaria', lab)
+
+    def test_a_sefaria_a_masodik(self):
+        lab = self._lab(TanuForras.CHAIN_LINEAGE, TanuForras.GLOSSA, TanuForras.SEFARIA, TanuForras.HCF)
+        self.assertIn('a HistoricalChristianFaith kommentár-adatbázis, a Sefaria, a Glossa Ordinaria jegyzetei és a '
+                      'Chain Lineage Browser.', lab)
+
+    def test_a_ket_jovahagyatlan_kombinacio_megall(self):
+        """Egy forrás verslánccal (csak a Chain Lineage Browser) és több forrás verslánc nélkül: a mondat a mintaívben
+        nincs, a generátor egyértelmű hibával megáll (1. ellenőrzés 5.)."""
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        for forrasok in ((TanuForras.CHAIN_LINEAGE,), (TanuForras.HCF, TanuForras.SEFARIA),
+                         (TanuForras.HCF, TanuForras.GLOSSA)):
+            with self.assertRaises(KapuHiba) as hiba:
+                self._lab(*forrasok)
+            self.assertIn('a mintaívben nincs', str(hiba.exception))
+            self.assertIn('a szerkesztő elé megy', str(hiba.exception))
+
+    def test_a_jovahagyatlan_sablonsorok_nincsenek_a_tablaban(self):
+        ny_ = ny()
+        for kulcs in ('s9.tanu.lab', 's9.tanu.lab.verslanc.egy'):
+            self.assertFalse(ny_.s.van(kulcs), kulcs)
+
+    def test_a_harom_lap_jovahagyott_alakban_all(self):
+        for azonosito in ('TEREMT-001', HAMART, ISTENTISZT):
+            sorok = [lathato(s) for s in szakasz_sorai(azonosito) if '*A tanúk forrás' in lathato(s)]
+            self.assertEqual(len(sorok), 1, azonosito)
+
+
+class UresTanutabla(unittest.TestCase):
+    """1. ellenőrzés 6.: üres tanútáblánál nincs forrásmondat és nincs kettős üres sor."""
+
+    def test_nincs_kettos_ures_sor(self):
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md.iro import Lapiro
+        iro = Lapiro()
+        MD._tanuk(iro, ny(), SimpleNamespace(sorok=(), glossa=False, helyek=0))
+        sorok = [s.szoveg for s in iro.kesz()]
+        self.assertFalse(any('A tanúk forrás' in x for x in sorok), sorok)
+        for elozo, kovetkezo in zip(sorok, sorok[1:]):
+            self.assertFalse(elozo == '' and kovetkezo == '', sorok)
+        self.assertEqual(sorok[-1], '')
+
+
 class Mondatok(unittest.TestCase):
     """A „Mit mutat” cella mondatai, a két mintalapon nem álló ágakkal együtt (a régi `_egyesites_mondat`,
     `_visszhang_mondat_lxx`)."""

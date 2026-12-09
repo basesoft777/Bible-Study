@@ -1,4 +1,4 @@
-# scope=adat/lapgen_sablonok.tsv (1130 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-08T20:28:20+01:00
+# scope=adat/lapgen_sablonok.tsv (1144 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-09T13:52:29+01:00
 kulcs	szabaly	ok
 d13.bent.miert	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük n”; a generátor ezt a változatot nem hívja (n ≥ 2 csak legalább 2 helynél); jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”; a generátor nem hívja (egy több verses hely mellett legalább 2 hely); jóváhagyta: DT1106 (F241-K21 (3))
@@ -23,7 +23,6 @@ irod.forrasok	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, álland�
 irod.hogyan	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, állandó
 k3.forras	SZAM_EGYEZTETES	zaj (ágszűrés): üres lista: a mondat csak nem üres listára fut
 k3.indok.osszesito	SZAM_EGYEZTETES	valódi: egy versre „közülük az első”
-k3.jegyzet.kereses	KOD_NYERS	valódi (HF57): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 k3.kh_masutt	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 k3.okok.tobbi	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „További 1 ok” helyes
 kolofon.forras.sajat	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „1 tábla” helyes
@@ -86,8 +85,6 @@ s4.p6.tars.ures	SZAM_EGYEZTETES	valódi: n=1, p=0 esetén (egy versben szereplő
 s4.p6.tars.ures	SZAM_VALTOZAT	valódi: n=1, p=0 esetén „ezek közül 0 versben” egy versre (a .mind ág csak p == n-re ágazik, lxx.py 244–247; HF129 osztálya)
 s4.p6.tars.ures.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); analógia; a mintaív szó szerint nem írja le
 s4.p6.tars.ures.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondat: DT1120 (analógia); az egyelemű eset: N286
-s4.p7.nincs_lista.gorog	KOD_NYERS	valódi (HF81): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
-s4.p7.nincs_lista.heber	KOD_NYERS	valódi (HF61): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.pontos.heber	SZAM_VALTOZAT	zaj: az egy megfelelős esetet a `.egy` változat viszi (`szocikkek.py` 226), de az minden paramétert megtart, ezért a paraméterenkénti szűkítés nem tudja, melyikre szól
 s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.gorog.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
@@ -104,7 +101,6 @@ s4.p9.lelet.vegyes.heber	SZAM_EGYEZTETES	zaj (ágszűrés): a vegyes ág csak k�
 s4.p9.lelet.vegyes.heber	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p9.mutato	NEVELO_SZAM	látens (HF51): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s4.p9.mutato	NEVELO_ROGZITETT	látens (HF51): szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
-s4.p9.mutato	HIVATKOZAS	valódi (HF51): nem létező oszlopnévre hivatkozik
 s5.osszesites.esetek	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): a felsorolás egy elemre is helyes
 s5.osszesites.esetek.tovabba	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): a felsorolás egy elemre is helyes
 s6.hatokor	SZAM_EGYEZTETES	valódi: egy helyre „helye közül”
@@ -113,7 +109,6 @@ s6.min.lelet.bol	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egy
 s6.min.lelet.bol2	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondanak (1 utalásból 2)
 s6.olvasoi	SZAM_EGYEZTETES	valódi: egy helyre „helye közül”
 s7.alat.indoklas_nelkul	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „közül 1 esetében” helyes; a kvantor a mondatban minden 0/1 számot jelez
-s7.hatokor	HIVATKOZAS	valódi (HF62): nem létező oszlopnévre hivatkozik
 s7.olvasoi.ures.kereszthiv	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s7.olvasoi.ures.kereszthiv	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s8.lelet.egy.nyitott	SZAM_EGYEZTETES	zaj: a nyitott=0 próba nem fordul elő (a .nyitott sor csak legalább 1 nyitott kapcsolatra fut); jóváhagyta: DT1120

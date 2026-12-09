@@ -8,6 +8,7 @@ PaRDeS-szint olvasói neve a névtáblából. A forrás- és a proveniencia-jel�
 from lapgen import konfig
 from lapgen.ertekek import KapcsolatBiztossag, KapcsolatSzerkezet
 from lapgen.megjelenites.md import keret as K
+from lapgen.megjelenites.md.elofordulas import FEJLEC_PARDES
 from lapgen.megjelenites.md.iro import (DETAILS_NYIT, DETAILS_ZAR, KOD_ZAR, LINK_NYIT, MERMAID_CSUCS_ZAR, MERMAID_GRAF,
                                         MERMAID_NYIT, SUMMARY_NYIT, SUMMARY_ZAR, lap_link_zar, mermaid_csucs_nyit,
                                         mermaid_el_nyit, mermaid_el_zar)
@@ -18,8 +19,9 @@ AZONOSITO_KAPCSOLODO = 'kapcsolodo'
 ELOFORDULASOK = 'elofordulasok'   # a helyek saját PaRDeS-szintje itt áll (a hatókör-mondat hivatkozik rá)
 KERESZTHIV = 'kereszthivatkozasok'   # üres táblánál a helyek közti kereszthivatkozások helye (Z13, O94)
 _TIPUS, _TIPUS_MONDAT, _MK_TIPUS = 'kapcsolat_tipus', 'kapcsolat_tipus_mondat', 'motivumkozi_tipus'
+FEJLEC_SZINT = 's7.fejlec.pardes'   # a hatókör-mondat ezen át nevezi meg az oszlopot (F284, G5)
 _FEJLEC = ('s7.fejlec.forras', 's7.fejlec.cel', 's7.fejlec.tipus', 's7.fejlec.funkcio', 's7.fejlec.bizonyossag',
-           's7.fejlec.pardes')
+           FEJLEC_SZINT)
 _ALAT_FEJLEC = ('s7.alat.fejlec.kapcsolat', 's7.alat.fejlec.alatamasztas')
 _MK_FEJLEC = ('s8.fejlec.motivum', 's8.fejlec.itt', 's8.fejlec.ott', 's8.fejlec.tipus', 's8.fejlec.funkcio',
               's8.fejlec.bizonyossag', 's8.fejlec.pardes', 's8.fejlec.indoklas')
@@ -44,6 +46,11 @@ def _nev(ny, tipus, kulcs):
     return ny.s('ertek.nev', n=ny.nev(tipus, kulcs))
 
 
+def _bizonyossag_nev(ny, kulcs):
+    """A Bizonyosság oszlop szava (a névtábla `megbizhatosag` sorából): a lelet-mondat ugyanezeket a szavakat mondja."""
+    return ny.nev('megbizhatosag', kulcs)
+
+
 def olvasoi(ny, m, kh_szakasz=None):
     """A 7. szakasz olvasói bekezdése (a régi `olvasoi_kovetkeztetes.kapcsolatok`, az új szerkezetű lap alakjában).
     Üres táblánál, ha a lap a 6. szakaszban helyeket köt össze, a mondat oda utal (Z13, O94; `kh_szakasz`: a
@@ -54,12 +61,15 @@ def olvasoi(ny, m, kh_szakasz=None):
         return ny.s('s7.olvasoi.ures')
     tipusok = tuple(ny.s('s7.tipus_db', n=db, tipus=ny.nev(_TIPUS_MONDAT, t)) for t, db in m.tipusok)
     if m.n == m.magas:
-        lelet = ny.s('s7.lelet.mind_magas', n=m.n, cs=len(m.csomopontok), tipusok=tipusok, magas=m.magas)
+        lelet = ny.s('s7.lelet.mind_magas', n=m.n, cs=len(m.csomopontok), tipusok=tipusok, magas=m.magas,
+                     magas_nev=_bizonyossag_nev(ny, 'magas'))
     elif m.alacsony:
         lelet = ny.s('s7.lelet.alacsony', n=m.n, cs=len(m.csomopontok), tipusok=tipusok, magas=m.magas,
-                     kozepes=m.kozepes, alacsony=m.alacsony)
+                     kozepes=m.kozepes, alacsony=m.alacsony, magas_nev=_bizonyossag_nev(ny, 'magas'),
+                     kozepes_nev=_bizonyossag_nev(ny, 'közepes'), alacsony_nev=_bizonyossag_nev(ny, 'alacsony'))
     else:
-        lelet = ny.s('s7.lelet', n=m.n, cs=len(m.csomopontok), tipusok=tipusok, magas=m.magas, kozepes=m.kozepes)
+        lelet = ny.s('s7.lelet', n=m.n, cs=len(m.csomopontok), tipusok=tipusok, magas=m.magas, kozepes=m.kozepes,
+                     magas_nev=_bizonyossag_nev(ny, 'magas'), kozepes_nev=_bizonyossag_nev(ny, 'közepes'))
     if m.szerkezet is KapcsolatSzerkezet.TULNYOMO:
         szerk = ny.s('s7.szerk.tulnyomo', tipus=ny.nev(_TIPUS_MONDAT, m.fo_tipus))
     else:
@@ -123,7 +133,8 @@ def megjelenit(iro, modell, keret, forrasok):
     kh_szakasz = keret.rend.sorszam(KERESZTHIV) if not m.n and m.kereszthiv_parok else None
     K.olvasoi_bekezdes(iro, olvasoi(ny, m, kh_szakasz))
     if m.n:
-        iro.sor(ny.s('s7.hatokor', n=m.n, cs=len(m.csomopontok), szakasz=keret.rend.sorszam(ELOFORDULASOK)))
+        iro.sor(ny.s('s7.hatokor', n=m.n, cs=len(m.csomopontok), szakasz=keret.rend.sorszam(ELOFORDULASOK),
+                     szint=ny.s('s4.idezett', szo=ny.s(FEJLEC_SZINT)), pardes=ny.s(FEJLEC_PARDES)))
         iro.ures()
         iro.tabla_sor(tuple(ny.s(k) for k in _FEJLEC))
         iro.tabla_elvalaszto(len(_FEJLEC))
