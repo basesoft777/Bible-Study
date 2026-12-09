@@ -60,3 +60,13 @@
 ## Kapcsolat
 
 Az integrátor: `local_162b810f-ee7a-41f2-9179-e36d27b6e060`; az `origin/main` `naplok/F241_IRANYITAS.md` fejléce az irányadó.
+
+## Az integrátor döntése a két határkérdésben és a kapuról (2026-12-09, DT-F283e)
+
+1. A `TERKEP.md` az ágon újragenerálódik: `python eszkozok/lapgen_terkep.py --ir`. Ez gépi lenyomat, nem lépi túl a brief határát.
+2. A Mt 7:16-sor (`55f848b150a6`) ebben a PR-ban egységesül, a DT-F283d M1-elve szerint („szócsaládjába tartozó szó”, a vers szerinti szám).
+3. A többes-szám kapu tágítása (a fenti 3. pont (4) tétele) **nincs elvetve.** Előbb a TEREMT-001 érintett DT1111-sorait kell megnézni.
+   - Ha a lapon egy versről valóban többes számban beszélnek (pl. „a tehóm és az ἄβυσσος a versekben nem áll” egyversű soron, lábjegyzetben is), akkor a sorok javulnak, és a kapu ebben a PR-ban tágul („a versekben”, „a versek nem tartoznak” stb.).
+   - Ha a kapu tévesen jelezne, egy sor indokkal elvetjük.
+
+A cserét az integrátor jóváhagyta, és az utódot ő indítja; ez a session rögzítve marad.
