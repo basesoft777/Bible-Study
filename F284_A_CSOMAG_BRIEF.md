@@ -54,3 +54,6 @@ A mintaív 11. szakaszának 3–5. sora (G4: nyers kód a szövegben, 3.1–3.2;
 |---|---|---|
 | 2026-12-09 | indítás az integrátor briefje szerint (DT-F241y, 3. lépés), az F282 után | az integrátor (local_a7d847a4) |
 | 2026-12-09 | a G7 (mintaív 5.1) ⛔: a címkék nincsenek a mintaívben; kérdés F241-K28 (`naplok/F284_kerdes.md`), a többi okcsoport kész | a tervező gazda 5 (claude-opus-5-5) |
+| 2026-12-09 | DT-F284a: az F284 a G7 nélkül zár (33 ≥ 30, D13); a G7 az F285 első tétele (F241-K28, 2.) | az integrátor (local_06616e3b), technikai |
+| 2026-12-09 | F241-K28, 1.: a Kolofon-megjelölések licencadónként, a javasolt címkékkel (A); a döntésfájl az F285 ágán | a szerkesztő, az integrátoron át: „Igen, az A szerint” |
+| 2026-12-09 | DT-F284b: a javítókör szabályai — a lapon csak a TSK-táblából igazolt forráshely, darabszám és szavazat (tipográfiai mínuszjellel); a jóváhagyatlan 4.7-változatoknál a generátor megáll | az integrátor (local_06616e3b), a felhasználó felhatalmazásával |

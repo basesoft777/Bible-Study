@@ -35,7 +35,11 @@
 | F284.14 | 1. ellenőrzés 6. | üres tanútábla: nincs kettős üres sor |
 | F284.17 | code-review 1. | több forráshelynél szavazat csak forráshelyenként pontosan egy igazolt párral |
 | F284.18 | code-review 2. | a hívatlan `s6.miert.tartomany` sablonsor ki |
-| F284.15, F284.19 | térkép | `TERKEP.md` |
+| F284.20–F284.21 | dokumentum | a javítókör jelentése, a mérés, a 2. ellenőrzés jelentése |
+| F284.22 | 2. ellenőrzés 1. | a TSK-cellában csak a TSK-ból igazolt forráshely áll (DT-F284b (1)) |
+| F284.23 | 2. ellenőrzés 2. | tipográfiai mínuszjel a szavazatban (`s6.miert.szavazat.negativ` jelölősor; DT-F284b (2)) |
+| F284.24 | 2. ellenőrzés | a `Miert` docstring |
+| F284.15, F284.19, F284.25 | térkép | `TERKEP.md` |
 
 Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 
@@ -54,8 +58,9 @@ Az F284.3 (G7) szándékosan hiányzik (DT-F284a).
 - **HF83** (a mintaív: „a mai lapon nem áll”): áll — a HAMART 6. szakaszában kétszer, „Egy másik motívum tárgya: … motívum (TEREMT-002) tagja” (Jer 4:23, 4:28). Az indoklás-mezőben van, az F283 területe: itt nem javítva; az F283-nak és az F286 záró olvasásának jelezve.
 - **A mintaív 3.1 példaszava** (H:921 „καταράομαι”): a lapon az adat szerinti „καταφθείρω (kataftheiró)” áll; a mondat helyes, a példa volt téves. Nincs teendő.
 - **Mintaíven kívüli esetek, a három lapon nem jelennek meg:** üres tanútáblánál a tanúk forrásmondata elmarad (korábban akkor is kiíródott); a 4.7 két nem jóváhagyott kombinációjánál és a szótári alak nélküli SECE-sornál (3.2) a generátor `KapuHiba`-val megáll, a mondat ilyenkor mintaként a szerkesztő elé megy. A 3.2 javasolt mondatmintája (`s4.p7.nincs_lista.<nyelv>.csak_strong`: „**{strong}** — *a forrás nem tárgyalja* *(a SECE szólista nem ad hozzá héber/görög megfelelőt)*”) a B csomag mintaívére vár.
-- **A TSK-tábla kulcsa KJV-számozású.** A Préd 9:5 (Károli) a KJV 9:3-nak felel meg (`konkordancia/Karoli_versmegfeleltetes.tsv`), ezért az „1Móz 6:5 → Préd 9:3 = 21” a Préd 9:5 sor szavazata: helyes, nem adateltérés (az 1. ellenőrzés és a besorolás ezt félreolvasta).
-- **Több forráshelyes TSK-sorok egyik párja hiányzik a TSK-táblából** (HAMART, 14 sor: 3Móz 26:20, 26:36; 5Móz 28:15, 28:20, 28:23, 28:24, 28:65, 28:66, 29:19, 29:21 — forráshely 1Móz 4:11/4:12; 1Pét 3:19, 3:20, 2Pét 2:5, Zsid 11:7 — 1Móz 6:12/6:13). A cella ezért szavazat nélküli (F284.17). A jelölt-adat a két forráshelyet a csoport szintjén rögzíti; lelet, nem javítás (az integrátor döntése), az F286 záró olvasásának.
+- **A TSK-tábla kulcsa KJV-számozású.** `scope=Préd 9:3–9:6 | forras=konkordancia/Karoli_versmegfeleltetes.tsv (KEZI sorok) és konkordancia/TSK_kereszthivatkozasok.tsv (1Móz 6:5 sorai) | ts=2026-12-09` A Préd 9:5 (Károli) a KJV 9:3-nak felel meg (`konkordancia/Karoli_versmegfeleltetes.tsv`), ezért az „1Móz 6:5 → Préd 9:3 = 21” a Préd 9:5 sor szavazata: helyes, nem adateltérés (az 1. ellenőrzés és a besorolás ezt félreolvasta).
+- **Több forráshelyes TSK-sorok: a jelölt-adat egyik forráshelye a TSK-táblában nem igazolt** `scope=HAMART-001, TSK-forrású minősítési sorok | forras=adat/jeloltek.tsv × konkordancia/TSK_kereszthivatkozasok.tsv a B34-megfeleltetéssel (bemenet/kereszthiv.b44_par_szavazatok), a végrehajtó sorlistája a c2f83e32 után | ts=2026-12-09` — 14 sor; a cellából a nem igazolt forráshely kiesett (F284.22, DT-F284b (1)), az adat nem változott (lelet): az 1Móz 4:11 esett ki a 3Móz 26:20, 26:36, 5Móz 28:23, 28:24, 28:65, 28:66 sorából; az 1Móz 4:12 az 5Móz 28:15, 28:20, 29:19, 29:21 sorából; az 1Móz 6:13 az 1Pét 3:19, 3:20, 2Pét 2:5 sorából; az 1Móz 6:12 a Zsid 11:7 sorából. A TEREMT-001 és az ISTENTISZT-001 sorain forráshely nem esett ki.
+- **Negatív és nulla szavazat** (DT-F284b (2)): a HAMART-on a Zsolt 90:7, 90:9, Mt 22:12 sora „… az 1Móz 3:17 (olvasói szavazat: −1).”, a Róm 14:2 sora „… az 1Móz 3:18 (olvasói szavazat: 0).”; a TSK-tábla igazolt értékei, tipográfiai mínuszjellel.
 
 ## A G7 (F241-K28)
 
@@ -152,7 +157,7 @@ Megjegyzések, nem eltérések:
 
 `scope=adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv | forras=git diff --numstat f430c2bc..d826417f és a kulcsok bontása | ts=2026-12-09`
 
-- `adat/lapgen_sablonok.tsv`: +22/−15 = **+7 sor**. Új 9: `s5.magyarazat.tobb_sor`; `s6.miert.reszlet`, `s6.miert.szavazat.tobb`; `s9.tanu.lab.egy`, `s9.tanu.lab.verslanc`; `s9.tanu.lab.forras.hcf`, `.sefaria`, `.glossa`, `.chain_lineage`. Törölt 2: `s6.miert.tartomany` (hívatlan), `s9.tanu.lab` (a mintaív nem írja le a több forrás, verslánc nélkül alakot). Szövegében változott 13: `e2.ubs_magyarazat`, `k3.jegyzet.kereses`, `k3.kh_masutt`, `s4.p7.nincs_lista.gorog`, `.heber`, `s4.p9.mutato`, `s5.magyarazat`, `s6.miert.karoli_is`, `s6.miert.szavazat`, `s7.hatokor`, `s7.lelet`, `.alacsony`, `.mind_magas`.
+- `adat/lapgen_sablonok.tsv`: +22/−15 = **+7 sor** (a 2. körrel +23/−15 = **+8**: a `s6.miert.szavazat.negativ` jelölősor). Új 9 (+1): `s5.magyarazat.tobb_sor`; `s6.miert.reszlet`, `s6.miert.szavazat.tobb`; `s9.tanu.lab.egy`, `s9.tanu.lab.verslanc`; `s9.tanu.lab.forras.hcf`, `.sefaria`, `.glossa`, `.chain_lineage`. Törölt 2: `s6.miert.tartomany` (hívatlan), `s9.tanu.lab` (a mintaív nem írja le a több forrás, verslánc nélkül alakot). Szövegében változott 13: `e2.ubs_magyarazat`, `k3.jegyzet.kereses`, `k3.kh_masutt`, `s4.p7.nincs_lista.gorog`, `.heber`, `s4.p9.mutato`, `s5.magyarazat`, `s6.miert.karoli_is`, `s6.miert.szavazat`, `s7.hatokor`, `s7.lelet`, `.alacsony`, `.mind_magas`.
 - `adat/sablon_osztalykapu_ismert.tsv`: +1/−6 = **−5 sor** (KOD_NYERS 3, HIVATKOZAS 2; a +1/−1 a fejléc proveniencia-sora).
 
 ## Független ellenőrzés — 2. ellenőrzés
