@@ -61,7 +61,7 @@ A 9.4 (HF119, T:1226) a 12. szakasz mondatát javította; a Kolofon sora a minta
 
 ## 6. Kapuk
 
-- célzott tesztek: `teszt_f285` (16, OK), `teszt_kartya`, `teszt_kolofon`, `teszt_f285`, `teszt_szerkezet`, `teszt_elofordulas`, `teszt_szotari_karoli` (129, OK, a 9.x előtti állapoton); `teszt_sablontabla`, `teszt_kereszthiv` (OK);
+- célzott tesztek az ág fején (b7390454): `teszt_f285`, `teszt_kartya`, `teszt_kolofon`, `teszt_szerkezet`, `teszt_elofordulas`, `teszt_szotari_karoli`, `teszt_szocikkek`, `teszt_dontesi_ut`, `teszt_szotar_javitas`, `teszt_s9_hatastortenet`, `teszt_sablontabla`: 242 teszt, OK (594 mp); `teszt_kereszthiv` (az F285.0 után): OK;
 - `sablon_osztalykapu.py --kapu`: új 0, elavult 0 (a `d13.bent.miert.egyverses SZAM_VALTOZAT` ismert sor a 9.6-tal eltűnt, törölve), jóváhagyás nélküli új sor 0;
 - `kis_kapuk.py --alap origin/main`: 0 HIBA; `lapgen_terkep.py --ellenoriz`: naprakész;
 - `push_elott.py --gyors` és a GitHub CI: nem futott (⛔, PR nincs);
