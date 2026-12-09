@@ -136,3 +136,50 @@ Kiegészítés a fenti jelentéshez: a háttérben futó teszt lezárult, így a
 | tesztek: `teszt_futtat.py --diff` | OK | `eszkozok/teszt_futtat.py` | `python eszkozok/teszt_futtat.py --diff f79136341628cee168d2a05694fb8e4a33303029` → kilépési kód 0. A lassú `teszt_szintek.py` is lefutott (175,6 mp, zöld), mert a diff az `adat/` alatt változtat. A futás négy ismert helyi bukást jelez, amelyet maga a futtató nem számít bukásnak, mert a main-en is buknak: `teszt_angol_javitott.py`, `teszt_bdb_vers_jelentes.py`, `teszt_blokkfej.py`, `teszt_pilot_aranymintaval.py`. Azt, hogy ezek a main-en valóban buknak, nem ellenőriztem külön. |
 
 A másik két nyitott pont változatlan: a héber kiejtés gépi (`kiejt()`) összevetése és az E28 HAMART-ága továbbra is NEM ELLENŐRIZHETŐ.
+
+## 3. Javítókör (1. kör, `[elteres_kor 1/2]`)
+
+*A javítókört az utód végezte (claude-opus-5-5; az előd a kontextus-plafonnál átadott, `naplok/F283_atado.md`). A besorolás az integrátoré: a DT-F283e és a DT-F283f, valamint az indító üzenet. Szint: `teljes` (K = 2); egy javítókör volt a cél.*
+
+| tétel (1. ellenőrzés) | besorolás | mit tettünk | commit |
+|---|---|---|---|
+| 1. E46, `TERKEP.md` | mechanikus (DT-F283e (1)) | `python eszkozok/lapgen_terkep.py --ir` | F283.6 |
+| 2. 3Móz 22:25, rossz homonima | mechanikus | מִשְׁחַת (mischat) → מָשְׁחָת (máschát), H4893b; a mintaívben egy sor a talált hibáról | F283.5, F283.8 |
+| 3. Zsolt 35:8, rossz homonima | mechanikus | שׁוֹא (só) → שׁוֹאָה (sóá), H7722b | F283.5 |
+| 4. a többes-szám kapu szűk | tartalmi (DT-F283e (3)) | **elvetve**: a TEREMT-lapon a „A tehóm és az ἄβυσσος a versekben nem áll” mondat a kizárt-tábla közös (b) lábjegyzetébe kerül, amelyet csoportsorok (1Móz 2:21: 6, 3Móz 13:3: 15 vers) is hivatkoznak, ezért a lapon a többes szám helyes; egy szövegszintű kapu ezt nem látja, és a 4 DT1111-sort, valamint 8 további egyversű TEREMT-indoklást tévesen buktatná | – |
+| 5. Mik 7:4 + Péld 15:19, „Ez a vers” | tartalmi (DT-F283f) | l. a következő tételt; a csoportsoron „A Mik 7:4-ben …” | F283.12 |
+| 6. A2: brief, kérdésfájl, bontás | mechanikus | a kérdésfájl állapota `eldöntve`; a brief fejléce; a bontás a Zárásban | F283.9, F283.10, ez a commit |
+| 7. SEMA 2.74 | mechanikus | egy bekezdés az olvasói kapuról | F283.7 |
+| megfigyelés: Mt 7:16, DT1113-sor | mechanikus (DT-F283e (2)) | „„tövis”-csoport szava (tövis)” → „„tövis” szócsaládjába tartozó szó” | F283.5 |
+
+**Külön tétel: a „másik csoport” záró mondata hamis volt (talált hiba, DT-F283f).** A jóváhagyott M1-minta öt sorában ez állt: „Ez a vers egy másik Károli-szó keresésében is előkerül.” A blokklista (`naplok/F123_teljesseg_HAMART-001_blokkok.tsv`) szerint azonban a másik csoport mind az öt esetben ugyanaz a Károli-szó, csak más héber/görög szóval. Az integrátor jóváhagyta az új alakot, és a másik szó mind az öt versben ott áll:
+
+| sor | a másik csoport | a szó a versben (TAHOT/TAGNT) | új záró mondat |
+|---|---|---|---|
+| 4Móz 33:55 (`6dc9594f3491`) | tövis\|H7899 | שֵׂךְ | „A versben a „tövis” szócsaládnak egy másik héber szava is áll.” |
+| Ez 2:6 (`171ef8a95332`) | tövis\|H5621 | סָרָב | ugyanez |
+| Jer 22:17 (`229dd6ee6883`) | erőszak\|H6233 | עֹשֶׁק | „A versben az „erőszak” szócsaládnak egy másik héber szava is áll.” |
+| Mik 7:4 csoportsor, Péld 15:19-cel (`7eb00fcea0d9`) | tövis\|H4534 | מְסוּכָה | „A Mik 7:4-ben a „tövis” szócsaládnak egy másik héber szava is áll.” |
+| Mt 11:12 (`fab76b7f0d52`) | erőszak\|G0973 | βιαστής (minden kritikai kiadásban) | „A versben az „erőszak” szócsaládnak egy másik görög szava is áll.” |
+
+Elmaradt mondat nincs. A Jer 22:17 és a Mt 11:12 sorában a saját szócsalád neve áll, nem a „tövis”.
+`scope=a négy héber és az egy görög vers, a másik csoport Strong-száma | forras=konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, kulcs szerint (split('\t')) | ts=2026-12-09`
+
+**Az M1-szótári alakok újranézése.** Mind az 54 M1-sort, a DT-F283c-sort (ávad) és a Mt 7:16-sort összevetettem a sor versének (csoportsornál a csoport minden versének) TAHOT/TAGNT-szótövével, a TBESH/TBESG bővített számával és a gépi kiejtéssel (`heber_kiejtes.kiejt`, `kiejtes.atir`). Csak a két ismert homonima tért el. Az ellenőr „NEM ELLENŐRIZHETŐ” héber kiejtése ezzel gépileg is lezárult: mind a 41 héber alak egyezik a `kiejt()` kimenetével, a 15 görög a `kiejtes.atir()`-ével.
+`scope=adat/olvasoi_indoklasok.tsv HAMART-001 M1-sorai (56) × jeloltek.tsv hash → igehely, F123-blokklista | forras=TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, TBESH.txt, TBESG.txt, heber_kiejtes.kiejt, kiejtes.atir | ts=2026-12-09`
+
+**Mérés a javítás után** (`~/.pardes/f283_uj2/lexikon`, a gép sorában, 74 mp; mérőszkript: `meres.py`, a csoport közös jegyzetmappájában):
+
+| lap | HF49 | HF89 | HF52 | a régi kapuk találata |
+|---|---|---|---|---|
+| HAMART-001 | 59 → 0 | 31 → 0 | 1 → 0 | 102 → 43 |
+| TEREMT-001 | 0 → 0 | 0 → 0 | 0 → 0 | 28 → 28 |
+| ISTENTISZT-001 | 0 → 0 | 0 → 0 | 0 → 0 | 33 → 33 |
+
+A HAMART-lap az előző mérés óta (`f283_uj`) csak a javított sorokban és a lábjegyzetbetűkben változott. A régi (o) lábjegyzet („Ez a vers…”) megszűnt, mert az öt új mondat soronként más, ezért a betűk eggyel lejjebb tolódtak (indoklás-sor: 277 → 276). A TEREMT- és az ISTENTISZT-lap tartalma bájtra azonos (`git diff --no-index`, a `ts=b:` jelölőn kívül 0 sor).
+`scope=három próbalap TUDOMANYOS | forras=lapgen_gyors_proba.py az ág 66cfad2c-jén → ~/.pardes/f283_uj2/lexikon; meres.py | ts=2026-12-09`
+
+## Zárás
+
+- **Bontás (DT-F283a):** 64 új B76-sor, mind HAMART-001: M1 54, M2 5, M3 4 (a Bír 2:3 és a három csoportsor: romlás 86, erőszak 11, átok 15 vers), M4 1. Ezen felül két javított régi sor: a DT1055 2Móz 10:7-sora (DT-F283c) és a DT1113 Mt 7:16-sora (DT-F283e (2)).
+- A `jeloltek.tsv`, a `lexikon/` és a kiadott HAMART-lap nem változott.
