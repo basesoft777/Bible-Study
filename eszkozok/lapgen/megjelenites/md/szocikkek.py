@@ -260,7 +260,8 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
     K.olvasoi_bekezdes(iro, _sece_bevezeto(ny, resz))
     for tabla in resz.sece.tablak:
         if tabla.sorok is None:
-            _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), strong=tabla.szo.strong))
+            _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), szo=szo_iras(ny, tabla.szo),
+                                strong=tabla.szo.strong))
             continue
         if tabla.szo.alak is None:
             cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv, 'csak_strong'), strong=tabla.szo.strong, n=len(tabla.sorok))

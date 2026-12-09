@@ -1,4 +1,4 @@
-# scope=adat/lapgen_sablonok.tsv (1130 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-08T20:28:20+01:00
+# scope=adat/lapgen_sablonok.tsv (1136 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-09T13:41:11+01:00
 kulcs	szabaly	ok
 d13.bent.miert	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük n”; a generátor ezt a változatot nem hívja (n ≥ 2 csak legalább 2 helynél); jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”; a generátor nem hívja (egy több verses hely mellett legalább 2 hely); jóváhagyta: DT1106 (F241-K21 (3))
@@ -23,7 +23,6 @@ irod.forrasok	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, álland�
 irod.hogyan	NEVELO_ROGZITETT	zaj: a {kolofon} értéke „Kolofon”, állandó
 k3.forras	SZAM_EGYEZTETES	zaj (ágszűrés): üres lista: a mondat csak nem üres listára fut
 k3.indok.osszesito	SZAM_EGYEZTETES	valódi: egy versre „közülük az első”
-k3.jegyzet.kereses	KOD_NYERS	valódi (HF57): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 k3.kh_masutt	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 k3.okok.tobbi	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „További 1 ok” helyes
 kolofon.forras.sajat	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „1 tábla” helyes
@@ -86,8 +85,6 @@ s4.p6.tars.ures	SZAM_EGYEZTETES	valódi: n=1, p=0 esetén (egy versben szereplő
 s4.p6.tars.ures	SZAM_VALTOZAT	valódi: n=1, p=0 esetén „ezek közül 0 versben” egy versre (a .mind ág csak p == n-re ágazik, lxx.py 244–247; HF129 osztálya)
 s4.p6.tars.ures.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); analógia; a mintaív szó szerint nem írja le
 s4.p6.tars.ures.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondat: DT1120 (analógia); az egyelemű eset: N286
-s4.p7.nincs_lista.gorog	KOD_NYERS	valódi (HF81): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
-s4.p7.nincs_lista.heber	KOD_NYERS	valódi (HF61): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.pontos.heber	SZAM_VALTOZAT	zaj: az egy megfelelős esetet a `.egy` változat viszi (`szocikkek.py` 226), de az minden paramétert megtart, ezért a paraméterenkénti szűkítés nem tudja, melyikre szól
 s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.gorog.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben

@@ -332,8 +332,8 @@ s4.p7.tabla_cim.gorog	**{strong} — {szo}** · A Strong-féle bővített szóli
 s4.p7.tabla_cim.heber	**{strong} — {szo}** · A Strong-féle bővített szólista görög megfelelői ({n}):	strong:strong, szo:lathato, n:szam	4.7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p7.tabla_cim.gorog.csak_strong	**{strong}** · A Strong-féle bővített szólista héber megfelelői ({n}):	strong:strong, n:szam	4.7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p7.tabla_cim.heber.csak_strong	**{strong}** · A Strong-féle bővített szólista görög megfelelői ({n}):	strong:strong, n:szam	4.7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p7.nincs_lista.gorog	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs héber megfelelő-lista)*	strong:strong	4.7	_tartalom_sece	-
-s4.p7.nincs_lista.heber	**{strong}** · *a forrás nem tárgyalja* *(SECE: nincs görög megfelelő-lista)*	strong:strong	4.7	_tartalom_sece	-
+s4.p7.nincs_lista.gorog	**{szo}**<sup class="strong" title="{strong}">{strong}</sup> — *a forrás nem tárgyalja* *(a SECE szólista nem ad hozzá héber megfelelőt)*	szo:lathato, strong:strong	4.7	_tartalom_sece	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
+s4.p7.nincs_lista.heber	**{szo}**<sup class="strong" title="{strong}">{strong}</sup> — *a forrás nem tárgyalja* *(a SECE szólista nem ad hozzá görög megfelelőt)*	szo:lathato, strong:strong	4.7	_tartalom_sece	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p7.fejlec.szo	Szó	-	4.7	sece_tabla	-
 s4.p7.fejlec.kiejtes	Kiejtés	-	4.7	sece_tabla	-
 s4.p7.fejlec.strong	Strong-szám	-	4.7	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1079,7 +1079,7 @@ k3.miert.szakasz	Gépi jelöltkeresés az igeszakasz szavaiban: {szakasz}	szakas
 k3.miert.gepi	Gépi keresés	-	3	uj	a szerkesztő, 2026-12-03 („mehetnek”; DT1028, F241r javaslatlista)
 k3.miert.visszakereses	Gépi visszakeresés: {korpuszok|; }	korpuszok:lista(nev:korpusz)	3	uj	szerkesztői döntés (az integrátor, 2026-12-03; DT1028, F241r: a jóváhagyottból jött hiba, a szerkesztő felhatalmazásával)
 k3.jegyzet.szokereses	Forrás: szókeresés: {szavak|, } {megszoritas}.	szavak:lista(lathato), megszoritas:nev(kereses_megszoritas)	3	tablajegyzet.olvasoi_jegyzet	-
-k3.jegyzet.kereses	Forrás: keresés {strongok|, }; {korpuszok|; }.	strongok:lista(strong), korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	-
+k3.jegyzet.kereses	Forrás: keresés {szavak|, | és } szóra; {korpuszok|; }.	szavak:lista(lathato), korpuszok:lista(nev:korpusz)	3	tablajegyzet.olvasoi_jegyzet	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 k3.jegyzet.lanc	Forrás: két vizsgált szó keresése egy versben vagy a szomszédos versben; {korpuszok|; }.	korpuszok:lista(nev:korpusz)	3	uj	var
 k3.jegyzet.teljesseg_egyenkent	Forrás: a motívum szavainak teljes bibliai keresése, egyenkénti döntés.	-	3	tablajegyzet.olvasoi_jegyzet	-
 k3.jegyzet.naplo	Forrás: a motívum korábbi kereszthivatkozás-naplója.	-	3	tablajegyzet.olvasoi_jegyzet	-
