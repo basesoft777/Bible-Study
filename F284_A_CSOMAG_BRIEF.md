@@ -7,7 +7,7 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: dontesre_var
 ag: claude/f284-a-csomag
 alap: e43de6aa
 merce_vakfolt: a Z19 helylista utáni új hibát az F282 helyszáma nem látja; azt csak a záró olvasás (F286) hozza
@@ -53,3 +53,4 @@ A mintaív 11. szakaszának 3–5. sora (G4: nyers kód a szövegben, 3.1–3.2;
 | dátum | döntés | ki |
 |---|---|---|
 | 2026-12-09 | indítás az integrátor briefje szerint (DT-F241y, 3. lépés), az F282 után | az integrátor (local_a7d847a4) |
+| 2026-12-09 | a G7 (mintaív 5.1) ⛔: a címkék nincsenek a mintaívben; kérdés F241-K28 (`naplok/F284_kerdes.md`), a többi okcsoport kész | a tervező gazda 5 (claude-opus-5-5) |
