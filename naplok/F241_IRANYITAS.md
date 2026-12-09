@@ -94,6 +94,11 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Mért** (az F283 folytató, a `lapgen_helyszam.py` az ág lapjain, a main `adat/lapgen_helyszam.tsv`-jéhez mérve): a HAMART-001 élő helye 129 → 66; az indoklás-mezőé 75 → 13 (S2 33 → 2, S3 38 → 8, S4 4 → 3). Az F283 ígérete (HF49, HF89, HF52 → 0) teljesült; a maradék 13 más fajta. (Az F282 PR-ja 82 indoklás-helyet írt, az ág mérése 75-öt; az eltérést nem vizsgáltuk.)
 - **Döntés:** a 13 hely a DT1126 listáján élő marad; a gazda-vonal viszi. Az F285 briefjének első lépése (a G6 és a G11 okának mérése) ezeket is besorolja: ami a B csomag okcsoportjába tartozik, ott javul; a többi külön sorként a jelentésbe kerül, és ide kérdés (`F241-K<n>`, `var`). A lap kiadhatóságához (DT1126) ezek is kellenek. Az F284-et nem érinti (D13).
 
+### D15 — az F285 elején gépi adatállítás-kapu; a teljes kapu csak zöld gyors próba után (szerkesztői döntés, az integrátoron át, 2026-12-09)
+- **Mért ok (F284):** a gazda keretének kb. fele a 3 független ellenőrzésre és 2 javítókörre ment; mind ugyanazt a hibafajtát találta (a lap olyat állít egy adatról — darabszám, szavazat, forráshely —, amit a tábla nem igazol), a kapu csak a 3. kör után készült (K29); a teljes kapu kétszer futott, az első 4 előre kiszűrhető hibán bukott.
+- **A szerkesztő** a kérdésre („Bekerüljön a gazda 6 briefjébe az előre épített adatállítás-kapu?”): „Igen, kerüljön be”.
+- **A menet:** az F285 a kód előtt (F285.0) gépi kaput vagy tesztet kap minden új vagy változó lapmondatra: amit a mondat egy adatról állít (szám, forrás, hivatkozott hely, címke → adatkészlet), azt a hivatkozott tábla igazolja, különben bukik (a K29-kapu bővítése, nem párhuzamos kapu); a független ellenőr egy körben a maradékot nézi; a teljes kapu egyszer fut, csak zöld `--gyors`, célzott lapgen-tesztek és helyszám után; a jelentés első sorai a helyszám és a javítókörök száma (cél: legfeljebb egy). Becsült ár 0,5–1 session-óra.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
