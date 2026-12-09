@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "385f160ae"
+   "commit": "f7a3d5462"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9428,6 +9428,18 @@
      "🟢"
     ],
     "sor": 1052,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1125",
+    "feladat": "Csere előtt becslés a hátralévő munkáról (session-csere 300 és 400 ezer között; 2026-12-09)",
+    "kerdes": "Csere előtt kell-e tudni, mennyi munka van hátra, és mikor maradjon a session a 400 ezres plafonig?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1053,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
