@@ -3019,7 +3019,7 @@ nem illő mondat); az adatból jövő kódot (pl. motívum-azonosító a mezőé
 ### 2.87 `lapgen_helyszam.tsv` — a lapon látható, még élő hibahelyek száma, a kapu alapvonala (F282, 2026-12-09)
 
 **Félgenerált** tábla: a számokat az `eszkozok/lapgen_helyszam.py --ir` írja, az `ok` mezőt kézzel töltjük (csak a jóváhagyás).
-Oka: a kör mércéje (DT-F241y) nem a gyors próba hibafajta-találata, hanem a Z19 friss olvasás helylistájának
+Oka: a kör mércéje (DT1123) nem a gyors próba hibafajta-találata, hanem a Z19 friss olvasás helylistájának
 (`naplok/F267_olvasoi_talalatok.tsv`) azon helyei, amelyek a mai lapon még látszanak. A szkript a helylista minden sorára (a `kulso`
 alapú, nem a lapon látszó helyek kivételével) három lap `TUDOMANYOS` nézetén és `<ID>_nyom.tsv`-jén dönt: `elo` / `javitva` /
 `nem_igazolt` (eltűnt, ok nem igazolt). Az `elo` helytávú: egy (lap, kulcs, idézet) csoportból annyi hely él, ahány előfordulása

@@ -10,6 +10,7 @@
 | összesen | 183 | 172 | 17 | 11 | 45 · 22 |
 
 - A Z19-kori lapon 49/177/47 hely élt; a G2 ágáig 83 + 11 = 94 hely tűnt el.
+- Az `adat/lapgen_helyszam.tsv` alapvonala a main (a G2 merge-e után, 10ae4621) és az F282 friss lapja (`lapgen_helyszam.py --general --ir`, 2026-12-09): élő 22/129/21, javítva 26/47/24, nem igazolt 1/1/2.
 - A blokkszám és a helyhozam azért tér el, mert egy blokk több változást is tartalmaz, és sok blokk nem a helylista helye.
 
 `scope=naplok/F267_olvasoi_talalatok.tsv (294 hely, ebből 21 külső) × öt gyors-próba kimenet (~/.pardes/f267_gyors, ~/.pardes/f280/alap, uj, g2_alap, g2) | forras=eszkozok/lapgen_helyszam.py (d119656a) | ts=2026-12-09` (a helyenkénti döntés: `naplok/F282_meres.tsv`)
