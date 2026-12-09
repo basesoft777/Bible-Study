@@ -111,3 +111,13 @@ Három dolog nem zárult le: a héber kiejtést a `kiejt()` futtatása nélkül,
 - **Mt 7:16 (`…f283_uj…:805`, hash `55f848b150a6`, DT1113):** a lapon ez az egyetlen sor, amely a régi „„tövis”-csoport szava (tövis)” fordulatot viseli. Az M1 (3) ezt a többi 55 sorban lecserélte. Kívül esik a 64 soron; a mérőszkript nem látja.
 - **M4 (`79a549fce8c8`):** a „qalal” kiejtés a forrásból jön, nem a gépi szabályból. A mintaív szó szerint így hagyta jóvá.
 - **Bír 2:3 (`…f283_uj…:727`):** a generátor előtagjával együtt a mondat ismétel („Más szó áll a versben, nem a motívum lexémája: … szó áll a versben, de nem a motívum héber szavát fordítja: a versben…”). A „lexémája” előtag a generátoré, nem e diffé; a kizárt-tábla kb. 60 sorában áll.
+
+### Az 1. ellenőrzés kiegészítése (az ellenőr háttérfutása után)
+
+Kiegészítés a fenti jelentéshez: a háttérben futó teszt lezárult, így a „tesztek” sor nyitott része lezárható. A tételszám nem változik (ELTÉRÉS: 7 tétel).
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| tesztek: `teszt_futtat.py --diff` | OK | `eszkozok/teszt_futtat.py` | `python eszkozok/teszt_futtat.py --diff f79136341628cee168d2a05694fb8e4a33303029` → kilépési kód 0. A lassú `teszt_szintek.py` is lefutott (175,6 mp, zöld), mert a diff az `adat/` alatt változtat. A futás négy ismert helyi bukást jelez, amelyet maga a futtató nem számít bukásnak, mert a main-en is buknak: `teszt_angol_javitott.py`, `teszt_bdb_vers_jelentes.py`, `teszt_blokkfej.py`, `teszt_pilot_aranymintaval.py`. Azt, hogy ezek a main-en valóban buknak, nem ellenőriztem külön. |
+
+A másik két nyitott pont változatlan: a héber kiejtés gépi (`kiejt()`) összevetése és az E28 HAMART-ága továbbra is NEM ELLENŐRIZHETŐ.
