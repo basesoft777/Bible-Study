@@ -48,6 +48,10 @@ class KuszobTeszt(unittest.TestCase):
         self.assertIn('csak a lezárás van hátra', u)
         self.assertIn('legfeljebb 400 ezer', u)
         self.assertNotIn('kötelező', u)
+        # DT-F287a: a csere-jelzés a hátralévő munka becslését és az értelmező munka jelzését kéri
+        self.assertIn('hány ezer token kell', u)
+        self.assertIn('új értelmező munka', u)
+        self.assertIn('100 ezer alatt', u)
         self.assertEqual(kf.kuszob_szint(399999), 350000)
         self.assertEqual(kf.kuszob_szint(400000), 400000)
         u = kf.uzenet(400000, 400000)
