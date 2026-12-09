@@ -124,9 +124,7 @@ def _kapcsolat_kulcs(sor):
 
 
 def _jelentes(ny, sor):
-    # mintaív 10. (HF63): a saját szavú tematikus sor „Jelentés (a szó)” cellája a szó jelentését adja, ha van; a
-    # „tematikus” besorolás a Funkció oszlopban áll
-    if sor.szo_nelkul or (sor.sajat_szo and not sor.jelentes):
+    if sor.szo_nelkul or sor.sajat_szo:
         kulcs = _kapcsolat_kulcs(sor)
         if _kapcsolat(sor) is HordozoFajta.TEMATIKUS:
             return ny.s('e2.jelentes.tematikus')
