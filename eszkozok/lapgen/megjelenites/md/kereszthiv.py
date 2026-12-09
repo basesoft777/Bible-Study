@@ -75,10 +75,6 @@ def _par(ny, p):
     return ny.s('s6.min.par.karoli', a=p.forras, b=p.cel)
 
 
-def _szavazat(ny, tol, ig):
-    return ny.s('szam', n=tol) if ig is None else ny.s('s6.miert.tartomany', tol=tol, ig=ig)
-
-
 def miert(ny, a):
     """A „Miért került a vizsgálatba” cella (a régi `szerep_kizart.jeloles_oka` kereszthivatkozásos ágai, a lap
     végleges alakjában)."""
@@ -92,11 +88,11 @@ def miert(ny, a):
         return ny.s(helyrol, hely=a.forrasok[0]) if a.forrasok else ny.s(hely_nelkul)
     tobbi, reszletek = [], []
     if a.szavazatok is not None:
-        # a szavazatszám zárójelben áll, versszámnak nem olvasható (HF50); az utalások számát csak akkor mondja ki,
-        # ha minden szavazat egy utalásé (tartomány-érték mellett a darabszám nem állapítható meg)
-        ertekek = tuple(_szavazat(ny, t, i) for t, i in a.szavazatok)
-        if len(a.szavazatok) > 1 and all(i is None for _t, i in a.szavazatok):
-            reszletek.append(ny.s('s6.miert.szavazat.tobb', darab=szamnev(ny, len(a.szavazatok)), ertekek=ertekek))
+        # a szavazatszám zárójelben áll, versszámnak nem olvasható (HF50); a modellben csak a TSK-táblából igazolt
+        # szavazat áll, és a darabszám is csak akkor, ha a tábla szerint több utalás mutat erre a versre ugyanonnan
+        ertekek = tuple(ny.s('szam', n=x) for x in a.szavazatok)
+        if a.utalas_db:
+            reszletek.append(ny.s('s6.miert.szavazat.tobb', darab=szamnev(ny, a.utalas_db), ertekek=ertekek))
         else:
             reszletek.append(ny.s('s6.miert.szavazat', ertekek=ertekek))
     elif a.talalat is not None:

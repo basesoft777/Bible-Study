@@ -53,9 +53,10 @@ class Miert:
     fajta: AjanlasFajta
     forrasok: Tuple[Igehely, ...]
     cel: Optional[Igehely]
-    szavazatok: Optional[Tuple[Tuple[int, Optional[int]], ...]]
+    szavazatok: Optional[Tuple[int, ...]]   # a TSK-táblából igazolt szavazatok, a forráshelyek sorrendjében
     talalat: Optional[int]
     karoli_is: bool
+    utalas_db: Optional[int] = None   # a TSK-tábla szerint egy forráshelyről erre a versre mutató utalások száma, ha több
 
 
 @dataclasses.dataclass(frozen=True)
@@ -117,8 +118,20 @@ def _utalas(u):
     return KhUtalas(u.cel, u.gyujtemeny, u.szavazat)
 
 
-def ajanlas_miert(a):
-    return Miert(a.fajta, tuple(a.forrasok), a.cel, a.szavazatok, a.talalat, a.karoli_is)
+def ajanlas_miert(a, b=None, vers=None):
+    """A jelölés oka a cellához. A szavazat és az utalások száma a TSK-táblából jön (`b44_par_szavazatok`: a forráshely
+    → a sor verse pár), nem a jelölt-sor forrás-mezőjének csoportszintű listájából (F284, 1. ellenőrzés 1.): a
+    darabszám csak akkor áll, ha egyetlen forráshelyről a TSK-tábla szerint több utalás mutat erre a versre. Ahol a
+    pár a táblában nincs, szavazat nélküli a cella. `b`/`vers` nélkül (nem TSK-s ok) a modell szavazat nélküli."""
+    szavazatok = utalas_db = None
+    if a.szavazatok is not None and b is not None and vers is not None and a.forrasok:
+        parok = kh_be.b44_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
+        lapos = tuple(x for p in parok for x in p)
+        if lapos:
+            szavazatok = lapos
+            if len(parok) == 1 and len(parok[0]) > 1:
+                utalas_db = len(parok[0])
+    return Miert(a.fajta, tuple(a.forrasok), a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
 
 
 def indok_resz(rovid, d):
@@ -188,7 +201,7 @@ def _minosites(b, motivum, sorok, utalasok, osszes):
         if j.ok is not None and not j.ok_ismetles:
             alak = cella.get(j.ok.cimke.ertek)
             ok = proza(alak if alak is not None else j.ok.cimke)
-        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas), j.dontes, ok, tuple(indok_resz(rovid, d) for d in j.indok)))
+        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas, b, j.igehely), j.dontes, ok, tuple(indok_resz(rovid, d) for d in j.indok)))
     dontesek = tuple((d, sum(1 for j in jeloltek if j.dontes is d))
                      for d in (Dontes.BEEPITVE, Dontes.ELUTASITVA, Dontes.NYITVA))
     kozos_olvasoi, kozos_eredeti = _kozos(jeloltek_be)

@@ -160,6 +160,24 @@ def b44_tsk(b, vers, kuszob):
     return tuple(ki)
 
 
+def b44_par_szavazatok(b, forrasok, vers_kodok):
+    """B44 — a forráshelyek → a sor verse(i) párjainak szavazatai a TSK-táblából, forráshelyenként a tábla sorrendjében:
+    ({forráshely} -> a pár szavazatai). A lapon csak ez állhat szavazatként és darabszámként (F284, 1. ellenőrzés 1.);
+    a nem szereplő pár üres listát ad. A tábla Károli-kulcsra váltva, mint a `b44_tsk`-ban."""
+    megf = _megfeleltetes(b)
+    index = b.egyszer('B44', lambda: _tsk_epit(b))
+    ki = []
+    for forras in forrasok:
+        kjv = megf.karoli_kjv(forras.kod)
+        szavazatok = []
+        if kjv is not None and forras.kod in megf.kjv_karoli(kjv):
+            for cel_kjv, szavazat in index.get(kjv, ()):
+                if any(v in megf.kjv_karoli(cel_kjv) for v in vers_kodok):
+                    szavazatok.append(szavazat)
+        ki.append(tuple(szavazatok))
+    return tuple(ki)
+
+
 # --- B43 + B72: a Károli-KH megerősített sorai ---------------------------------------------------------------------
 
 class _KarolKh:

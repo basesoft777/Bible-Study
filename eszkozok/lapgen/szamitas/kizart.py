@@ -124,9 +124,9 @@ def _szonev(kiejtes, strong):
                   idezet(vizsgalat.html_ben(szo.kiejtes)) if szo.kiejtes is not None else None)
 
 
-def jeloles_modell(j, szonevek):
+def jeloles_modell(j, szonevek, b=None, vers=None):
     """A bemenet jelölése (`bemenet.vizsgalt.Jeloles`) a cella modelljébe; `szonevek`: Strong-számok → `SzoNev`-ek."""
-    return Jeloles(fajta=j.fajta, ajanlas=ajanlas_miert(j.ajanlas) if j.ajanlas is not None else None,
+    return Jeloles(fajta=j.fajta, ajanlas=ajanlas_miert(j.ajanlas, b, vers) if j.ajanlas is not None else None,
                    szavak=szonevek(j.strongok), halok=j.halok, csoport_versszam=j.csoport_versszam,
                    szocsoportok=tuple(szonevek(g) for g in j.szocsoportok), ablak=j.ablak, korpuszok=j.korpuszok,
                    szakasz=j.szakasz)
@@ -308,7 +308,7 @@ def szamit(korny):
         sorok = []
         for elso, veg in osszevont[c]:
             sorszam += 1
-            jeloles = jeloles_modell(elso.jeloles, szonevek)
+            jeloles = jeloles_modell(elso.jeloles, szonevek, b, elso.igehely)
             jegyzet = None
             if elso.jegyzet is not None:
                 g = elso.jegyzet

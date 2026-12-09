@@ -190,50 +190,63 @@ class Ajanlas(unittest.TestCase):
 
 class MiertMondat(unittest.TestCase):
     """F284, G8: a „Miért került a vizsgálatba” cella a szavazatszámot zárójelben mondja (versszámnak nem olvasható:
-    HF50), és a forráshelyet a belső nagybetűs könyvrövidítésnél („ApCsel”) is kiolvassa (6.2: HF68, HF84)."""
+    HF50); a szavazat és a darabszám csak a TSK-táblából igazolt (forráshely → a sor verse pár; 1. ellenőrzés 1.);
+    a forráshelyet a belső nagybetűs könyvrövidítésnél („ApCsel”) is kiolvassa (6.2: HF68, HF84)."""
 
     @classmethod
     def setUpClass(cls):
-        b = bemenet.Bemenet(kozos.GYOKER)
-        cls.konyvek, cls.ny = bemenet.b63_konyvek(b), bemenet.nyelv(b)
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.konyvek, cls.ny = bemenet.b63_konyvek(cls.b), bemenet.nyelv(cls.b)
 
-    def _m(self, fo_):
+    def _m(self, fo_, vers, miert=None):
         from lapgen.megjelenites.md import kereszthiv as MD
-        from lapgen.szoveg import kiiras
-        return kiiras(MD.miert(self.ny, KB._ajanlas(fo_, self.konyvek))).szoveg
+        from lapgen.szoveg import Igehely, kiiras
+        a = KB._ajanlas(fo_, self.konyvek)
+        modell = miert if miert is not None else KH.ajanlas_miert(a, self.b, Igehely(vers))
+        return kiiras(MD.miert(self.ny, modell)).szoveg
 
-    def test_egy_utalas(self):
-        self.assertEqual(self._m('TSK 1Móz 6:5 (25); Károli-KH is'),
-                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 25; a '
+    def test_egy_utalas_a_csoport_idegen_szavazataival(self):
+        """A Préd 7:29 sora a csoport (20, 21) listáját viseli a jelölt-naplóban; a TSK-táblában a 20 az övé, a 21 a
+        Préd 9:3-é: a lapon csak a sajátja áll, darabszám nélkül."""
+        self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21)', 'Préd 7:29'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 20).')
+        self.assertIn('(olvasói szavazat: 21)', self._m('TSK 1Móz 6:5 (20, 21)', 'Préd 9:5'))
+
+    def test_karoli_tars(self):
+        self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21); Károli-KH is', 'Préd 7:29'),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 20; a '
                          'Károli-kereszthivatkozások között is szerepel).')
 
-    def test_tobb_utalas_ugyanonnan(self):
-        self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21)'),
-                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (két utalás, olvasói szavazat: '
-                         '20, 21).')
-        self.assertEqual(self._m('TSK Róm 10:12 (15, 18, 15)'),
-                         'A Treasury of Scripture Knowledge utalása innen: a Róm 10:12 (három utalás, olvasói '
-                         'szavazat: 15, 18, 15).')
-
     def test_celhellyel(self):
-        self.assertEqual(self._m('TSK 1Krón 16:8 → Zsolt 105:15 (22)'),
+        self.assertEqual(self._m('TSK 1Krón 16:8 → Zsolt 105:15 (22)', 'Zsolt 105:15'),
                          'A Treasury of Scripture Knowledge utalása innen: az 1Krón 16:8, ide: a Zsolt 105:15 '
                          '(olvasói szavazat: 22).')
 
-    def test_tartomany_szavazatnal_nincs_darabszam(self):
-        szoveg = self._m('TSK 1Móz 4:11, 4:12 (2-4)')
-        self.assertIn('(olvasói szavazat: 2–4)', szoveg)
+    def test_valoban_tobb_utalas_ugyanonnan(self):
+        """A darabszám csak akkor áll, ha a TSK-tábla szerint több utalás mutat a versre ugyanonnan (a mai három lapon
+        ilyen pár nincs: a tábla párjai egyediek, ezért a modellt a teszt építi)."""
+        a = KB._ajanlas('TSK 1Móz 6:5 (20, 21)', self.konyvek)
+        modell = KH.Miert(a.fajta, a.forrasok, a.cel, (20, 21), None, False, 2)
+        self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21)', 'Préd 7:29', modell),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (két utalás, olvasói szavazat: '
+                         '20, 21).')
+        modell = KH.Miert(a.fajta, a.forrasok, a.cel, (15, 18, 15), None, False, 3)
+        self.assertIn('(három utalás, olvasói szavazat: 15, 18, 15)', self._m('TSK 1Móz 6:5 (20, 21)', 'Róm 10:12', modell))
+
+    def test_ket_forrashely_szavazatai_sorrendben_darabszam_nelkul(self):
+        szoveg = self._m('TSK 1Móz 6:12, 6:13 (3, 4, 2)', '1Pét 3:20')
+        self.assertIn('innen: az 1Móz 6:12 és 6:13 (olvasói szavazat: 3)', szoveg)
         self.assertNotIn('utalás,', szoveg)
 
-    def test_nincs_szavazat_a_forrasvers_szamok_mellett(self):
-        """A szavazatszám nem állhat a forrásversek felsorolásában („az 1Móz 6:5, 20, 21 olvasói szavazat”)."""
-        for fo_ in ('TSK 1Móz 6:5 (20, 21)', 'TSK 1Móz 4:11, 4:12 (2-4)'):
-            self.assertNotRegex(self._m(fo_), r'\d, \d+(, \d+)* olvasói szavazat')
+    def test_a_tsk_tablaban_nem_allo_par_szavazat_nelkul_all(self):
+        """Ha a (forráshely → vers) pár a TSK-táblában nincs, a szavazat nélküli alak áll."""
+        szoveg = self._m('TSK 1Móz 6:5 (20, 21)', 'Zsolt 86:5')
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5.')
 
     def test_a_belso_nagybetus_konyvrovidites_helye_kitoltodik(self):
-        self.assertEqual(self._m('TSK/Károli-KH ApCsel 9:14; napló: valami.md §Tartalmi minősítés'),
+        self.assertEqual(self._m('TSK/Károli-KH ApCsel 9:14; napló: valami.md §Tartalmi minősítés', '1Sám 13:13'),
                          'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az ApCsel 9:14.')
-        self.assertEqual(self._m('Károli-KH ApCsel 2:21; napló: valami.md §Tartalmi minősítés'),
+        self.assertEqual(self._m('Károli-KH ApCsel 2:21; napló: valami.md §Tartalmi minősítés', '1Móz 25:21'),
                          'A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.')
 
     def test_az_adat_egyetlen_forras_nelkuli_utalasa_sem_marad(self):
