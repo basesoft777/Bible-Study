@@ -118,7 +118,65 @@ def _utalas(u):
     return KhUtalas(u.cel, u.gyujtemeny, u.szavazat)
 
 
+def _karoli_igazolja(b, forras, vers_kodok):
+    """A Károli-KH megerősített sorai (B43 + B72, a lap Károli-kereszthivatkozásainak bemenete) szerint a forráshelyről
+    (tartomány-célnál is) mutat utalás a sor verse(i) valamelyikére."""
+    utalasok, _elvetett = kh_be.b43_karoli_kh(b, forras)
+    return any(v in dontes_be.tartomany_versei(u.cel.kod) for u in utalasok for v in vers_kodok)
+
+
+def _vegyes_miert(a, b, vers_kodok):
+    """A `TSK_KAROLI` és a `KAROLI` jelölés címkéje a ténylegesen igazoló gyűjteményt nevezi meg (F241-K29): mindkettő →
+    „TSK és Károli”, csak a TSK → a TSK-mondat (szavazattal), csak a Károli-KH → a Károli-mondat; egyik sem → a
+    forráshely nélküli alak (a forráshely nem igazolt, nem áll a cellában)."""
+    forras = a.forrasok[0]
+    kar = _karoli_igazolja(b, forras, vers_kodok)
+    tsk = kh_be.b44_par_szavazatok(b, (forras,), vers_kodok)[0] if a.fajta is AjanlasFajta.TSK_KAROLI else ()
+    if a.fajta is AjanlasFajta.KAROLI:
+        return Miert(a.fajta, (forras,) if kar else (), a.cel, None, a.talalat, a.karoli_is)
+    if tsk and kar:
+        return Miert(a.fajta, (forras,), a.cel, None, a.talalat, a.karoli_is)
+    if tsk:
+        return Miert(AjanlasFajta.TSK, (forras,), None, tsk, None, False, len(tsk) if len(tsk) > 1 else None)
+    if kar:
+        return Miert(AjanlasFajta.KAROLI, (forras,), None, None, None, False)
+    return Miert(a.fajta, (), a.cel, None, a.talalat, a.karoli_is)
+
+
+def _forras_kapu(b, m, vers_kodok):
+    """Gépi kapu (F241-K29): minden „… kereszthivatkozása innen: X” cella X-ét (minden forráshelyét) a címkében megnevezett
+    tábla igazolja, különben a generálás bukik."""
+    for f in m.forrasok:
+        tsk = bool(kh_be.b44_par_szavazatok(b, (f,), vers_kodok)[0])
+        kar = _karoli_igazolja(b, f, vers_kodok)
+        if m.fajta is AjanlasFajta.TSK_KAROLI:
+            ok, tabla = tsk and kar, 'a TSK-táblában és a Károli-KH megerősített soraiban'
+        elif m.fajta is AjanlasFajta.TSK:
+            ok, tabla = tsk, 'a TSK-táblában'
+        elif m.fajta is AjanlasFajta.KAROLI:
+            ok, tabla = kar, 'a Károli-KH megerősített soraiban'
+        else:
+            continue
+        if not ok:
+            raise KapuHiba('6.: a cella forráshelye (%s → %s) nincs igazolva %s (a címke: %s)'
+                           % (f.kod, ', '.join(vers_kodok), tabla, m.fajta.value))
+
+
 def ajanlas_miert(a, b=None, vers=None):
+    """A cella modellje; a gépi kapu (`_forras_kapu`) minden forráshelyet a címkében megnevezett táblával vet össze.
+    `b`/`vers` nélkül a modell kapu nélküli."""
+    if b is None or vers is None:
+        return _ajanlas_miert(a, b, vers)
+    vers_kodok = dontes_be.tartomany_versei(vers.kod)
+    if a.fajta in (AjanlasFajta.TSK_KAROLI, AjanlasFajta.KAROLI) and a.forrasok:
+        m = _vegyes_miert(a, b, vers_kodok)
+    else:
+        m = _ajanlas_miert(a, b, vers)
+    _forras_kapu(b, m, vers_kodok)
+    return m
+
+
+def _ajanlas_miert(a, b=None, vers=None):
     """A jelölés oka a cellához. A szavazat és az utalások száma a TSK-táblából jön (`b44_par_szavazatok`: a forráshely
     → a sor verse pár), nem a jelölt-sor forrás-mezőjének csoportszintű listájából (F284, 1. ellenőrzés 1.): a
     darabszám csak akkor áll, ha egyetlen forráshelyről a TSK-tábla szerint több utalás mutat erre a versre. Ahol a

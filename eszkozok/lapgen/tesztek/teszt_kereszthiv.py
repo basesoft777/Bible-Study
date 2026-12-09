@@ -235,7 +235,10 @@ class MiertMondat(unittest.TestCase):
 
     def _parokkal(self, parok, fo_='TSK 1Móz 6:12, 6:13 (3, 4, 2)', vers='1Pét 3:20'):
         from unittest import mock
-        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=parok):
+        forrasok = KB._ajanlas(fo_, self.konyvek).forrasok
+        tabla = {f.kod: p for f, p in zip(forrasok, parok)}
+        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok',
+                               side_effect=lambda _b, fs, _v: tuple(tabla[f.kod] for f in fs)):
             return self._m(fo_, vers)
 
     def test_ket_forrashely_valos_adaton_csak_az_igazolt_marad(self):
@@ -265,9 +268,11 @@ class MiertMondat(unittest.TestCase):
                          'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (olvasói szavazat: '
                          '3, 4).')
 
-    def test_egy_sem_igazolt_a_mai_alak(self):
-        self.assertEqual(self._parokkal(((), ())),
-                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
+    def test_egy_sem_igazolt_forrashely_a_kapun_megbukik(self):
+        """Ha a TSK-cella egyik forráshelyét sem igazolja a tábla, a gépi kapu megállítja a generálást (F241-K29)."""
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        with self.assertRaises(KapuHiba):
+            self._parokkal(((), ()))
 
     def test_a_megmaradt_forrashely_tobb_parja_darabszammal(self):
         self.assertIn('az 1Móz 6:13 (két utalás, olvasói szavazat: 4, 5)', self._parokkal(((), (4, 5))))
@@ -285,16 +290,18 @@ class MiertMondat(unittest.TestCase):
         self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (a '
                                  'Károli-kereszthivatkozások között is szerepel).')
 
-    def test_a_tsk_tablaban_nem_allo_par_szavazat_nelkul_all(self):
-        """Ha a (forráshely → vers) pár a TSK-táblában nincs, a szavazat nélküli alak áll."""
-        szoveg = self._m('TSK 1Móz 6:5 (20, 21)', 'Zsolt 86:5')
-        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5.')
+    def test_a_tsk_tablaban_nem_allo_par_a_kapun_megbukik(self):
+        """Ha a (forráshely → vers) pár a TSK-táblában nincs, a cella nem állhat a lapon."""
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        with self.assertRaises(KapuHiba):
+            self._m('TSK 1Móz 6:5 (20, 21)', 'Zsolt 86:5')
 
-    def test_a_belso_nagybetus_konyvrovidites_helye_kitoltodik(self):
-        self.assertEqual(self._m('TSK/Károli-KH ApCsel 9:14; napló: valami.md §Tartalmi minősítés', '1Sám 13:13'),
-                         'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az ApCsel 9:14.')
-        self.assertEqual(self._m('Károli-KH ApCsel 2:21; napló: valami.md §Tartalmi minősítés', '1Móz 25:21'),
-                         'A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.')
+    def test_a_belso_nagybetus_konyvrovidites_helye_kiolvasodik(self):
+        """6.2: a forrás-mező „ApCsel” alakú könyvrövidítése is kiolvasódik (a cellában való megjelenése a táblák
+        igazolásán múlik: l. CimkeEsKapu)."""
+        for fo_, vart in (('TSK/Károli-KH ApCsel 9:14; napló: valami.md §Tartalmi minősítés', 'ApCsel 9:14'),
+                          ('Károli-KH ApCsel 2:21; napló: valami.md §Tartalmi minősítés', 'ApCsel 2:21')):
+            self.assertEqual([h.kod for h in KB._ajanlas(fo_, self.konyvek).forrasok], [vart])
 
     def test_az_adat_egyetlen_forras_nelkuli_utalasa_sem_marad(self):
         """6.2 mérése: az ISTENTISZT-001 és a többi motívum minden TSK/Károli utalásának kiinduló helye az adatban áll,
@@ -311,6 +318,75 @@ class MiertMondat(unittest.TestCase):
                 if a.fajta in (KB.AjanlasFajta.TSK_KAROLI, KB.AjanlasFajta.KAROLI, KB.AjanlasFajta.TSK) and not a.forrasok:
                     hely_nelkul.append((sor[0], sor[1], fo_[:60]))
         self.assertEqual(hely_nelkul, [])
+
+
+class CimkeEsKapu(unittest.TestCase):
+    """F241-K29: a vegyes (TSK–Károli) és a csak-Károli cella címkéje a ténylegesen igazoló gyűjteményt nevezi meg; a
+    gépi kapu minden forráshelyet a címkében megnevezett táblával vet össze."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.konyvek = bemenet.b63_konyvek(cls.b)
+        cls.ny = bemenet.nyelv(cls.b)
+
+    def _modell(self, fo_, vers, tsk, karoli):
+        """A cella szövege és modellje; `tsk`: a pár szavazatai a TSK-ból, `karoli`: igazolja-e a Károli-KH."""
+        from types import SimpleNamespace
+        from unittest import mock
+        from lapgen.megjelenites.md import kereszthiv as MD
+        from lapgen.szoveg import Igehely, kiiras
+        a = KB._ajanlas(fo_, self.konyvek)
+        van = (SimpleNamespace(cel=Igehely(vers)),) if karoli else ()
+        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=(tuple(tsk),)), \
+                mock.patch.object(KH.kh_be, 'b43_karoli_kh', return_value=(van, 0)):
+            m = KH.ajanlas_miert(a, self.b, Igehely(vers))
+        return kiiras(MD.miert(self.ny, m)).szoveg, m
+
+    def test_mindket_gyujtemeny_igazolja(self):
+        szoveg, m = self._modell('TSK/Károli-KH ApCsel 9:14', '1Sám 13:13', (15,), True)
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az ApCsel 9:14.')
+
+    def test_csak_a_tsk_igazolja(self):
+        szoveg, m = self._modell('TSK/Károli-KH ApCsel 22:16', 'ApCsel 2:38', (15,), False)
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az ApCsel 22:16 (olvasói szavazat: 15).')
+
+    def test_csak_a_karoli_igazolja(self):
+        szoveg, m = self._modell('TSK/Károli-KH ApCsel 9:21', 'Gal 1:23', (), True)
+        self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása innen: az ApCsel 9:21.')
+
+    def test_egyik_sem_igazolja_forrashely_nelkuli_vegyes_alak(self):
+        szoveg, m = self._modell('TSK/Károli-KH ApCsel 9:14', 'Jón 1:5', (), False)
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása.')
+        self.assertEqual(m.forrasok, ())
+
+    def test_karoli_cella_igazolt_es_nem_igazolt(self):
+        szoveg, _m = self._modell('Károli-KH ApCsel 2:21', '1Móz 25:21', (), True)
+        self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.')
+        szoveg, m = self._modell('Károli-KH ApCsel 2:21', '1Móz 25:21', (), False)
+        self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása.')
+        self.assertEqual(m.forrasok, ())
+
+    def test_a_kapu_igazolt_esetben_atmegy_nem_igazoltban_bukik(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        from lapgen.szoveg import Igehely
+        f = Igehely('1Móz 6:5')
+        for fajta, tsk, kar, igazolt in (
+                (KB.AjanlasFajta.TSK, (20,), False, True), (KB.AjanlasFajta.TSK, (), True, False),
+                (KB.AjanlasFajta.KAROLI, (), True, True), (KB.AjanlasFajta.KAROLI, (20,), False, False),
+                (KB.AjanlasFajta.TSK_KAROLI, (20,), True, True), (KB.AjanlasFajta.TSK_KAROLI, (20,), False, False),
+                (KB.AjanlasFajta.TSK_KAROLI, (), True, False)):
+            m = KH.Miert(fajta, (f,), None, None, None, False)
+            van = (SimpleNamespace(cel=Igehely('Préd 7:29')),) if kar else ()
+            with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=(tsk,)), \
+                    mock.patch.object(KH.kh_be, 'b43_karoli_kh', return_value=(van, 0)):
+                if igazolt:
+                    KH._forras_kapu(self.b, m, ['Préd 7:29'])
+                else:
+                    with self.assertRaises(KapuHiba, msg=(fajta, tsk, kar)):
+                        KH._forras_kapu(self.b, m, ['Préd 7:29'])
 
 
 class Indoklas(unittest.TestCase):
