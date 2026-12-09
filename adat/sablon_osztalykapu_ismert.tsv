@@ -5,10 +5,6 @@ d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”;
 d13.bent.miert.egyverses	SZAM_EGYEZTETES	zaj: helyek=0 mellett; a motívumnak legalább egy helye van; jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egyverses	SZAM_VALTOZAT	látens, enyhe kör bemenete: egyhelyes motívumnál „1 igehely, mindegyik egyetlen vers.”; a három lapon nem jelenik meg; jóváhagyta: DT1106 (F241-K21 (3))
 d13.egyen.torzs	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
-d13.melleklet.mind	SZAM_EGYEZTETES	valódi (HF97): egy versre „mind a … verse”
-d13.melleklet.mind	NEVELO_SZAM	valódi (HF97): rögzített névelő változó mező előtt ({x|a} kell)
-d13.melleklet.mind	SZAM_VALTOZAT	valódi (HF97): egy elemre többes számú szó, nincs .egy változat
-d13.melleklet.mind	NEVELO_ROGZITETT	valódi (HF97): rögzített névelő változó mező előtt ({x|a} kell)
 d14.bontas.egy	SZAM_EGYEZTETES	zaj (ágszűrés): a sor csak két- vagy többhelyű csoportra fut, az „egy” egyetlen részt jelent, nem egy helyet (`megjelenites/md/dontesi_ut.py` 157–172; az egyhelyes csoport a `d14.egy.*` sorokra megy; a gazda, #1081)
 d14.bontas.egy	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 d14.bontas.egy	SZAM_VALTOZAT	zaj (ágszűrés): a „Mind” csak két- vagy többhelyű csoportra fut (`dontesi_ut.py` 157–172; a gazda, #1081)
@@ -40,10 +36,10 @@ kz.forrassorok.bevezeto	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mez�
 kz.lista_cim	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 kz.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 kz.osszeadas	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondó összege
-s4.att.bevezeto	NEVELO_HIANY	valódi (HF102): hiányzó névelő a pontszám előtt
-s4.att.labjegyzet	NEVELO_HIANY	valódi (HF103): hiányzó névelő a pontszám előtt
-s4.att.labjegyzet.hiany	NEVELO_HIANY	valódi: hiányzó névelő a pontszám előtt
-s4.bevezeto	NEVELO_HIANY	valódi (HF93): hiányzó névelő a pontszám előtt
+s4.att.labjegyzet	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.5. pontja”; a {resz} mezőben), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
+s4.att.labjegyzet.hiany	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.5. pontja”; a {resz} mezőben), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; az alapmondat a mintaív 2.4-e (DT1120), a záró mondat a régi szöveg
+s4.bevezeto.hiv.gorog	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a görög rész 4.2. pontja”; a mondat szövegében), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
+s4.bevezeto.hiv.heber	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.2. pontja”; a mondat szövegében), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
 s4.nyelv.gorog	NEVELO_HIANY	zaj: a névelő a „görög/héber rész” előtt áll („a görög rész 4.1–4.7. pontjában”), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
 s4.nyelv.gorog.egy	NEVELO_HIANY	zaj: a névelő a „görög/héber rész” előtt áll („a görög rész 4.1–4.7. pontjában”), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
 s4.nyelv.heber	NEVELO_HIANY	zaj: a névelő a „görög/héber rész” előtt áll („a görög rész 4.1–4.7. pontjában”), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
@@ -66,7 +62,7 @@ s4.p14.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező 
 s4.p14.modszer	SZAM_EGYEZTETES	valódi: egy szóra „szava közül” (a s6.hatokor mércéje szerint)
 s4.p14.modszer	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p14.modszer.mind	SZAM_EGYEZTETES	zaj: a minimum=1 és a nevek=0 próba nem fordul elő (a minimum állandó 3, a sor legalább egy kulcsszavas szóra fut); jóváhagyta: DT1120
-s4.p14.modszer.mind	SZAM_VALTOZAT	látens: szélső eset: egy szavú motívumnál (n == osszes == 1) „mindegyik szavának”; a .mind mondatot jóváhagyta: DT1120, az egyelemű eset mondata nincs eldöntve: N286
+s4.p14.modszer.mind	SZAM_VALTOZAT	látens: szélső eset: egy szavú motívumnál (n == osszes == 1) „mindegyik szavának”; a .mind mondat: DT1120; az egyelemű eset: N286
 s4.p2.app.fejcim.arami.vege	SZAM_EGYEZTETES	zaj (ágszűrés): a „szócikk a n közül” fej csak n≥2-re fut
 s4.p2.app.fejcim.arami.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.arami.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
@@ -85,14 +81,14 @@ s4.p6.szo.ures	SZAM_EGYEZTETES	valódi: egy versre „ezek” (a hívó szabad n
 s4.p6.tars	SZAM_EGYEZTETES	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); n=0 nem fordul elő (versek None esetén a s4.p6.tars.nincs sor áll, lxx.py 236–237); a statikus próba a hívó ágát nem látja
 s4.p6.tars	SZAM_VALTOZAT	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); a statikus próba a hívó ágát nem látja
 s4.p6.tars.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); jóváhagyta: DT1120
-s4.p6.tars.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondatot jóváhagyta: DT1120, az egyelemű eset mondata nincs eldöntve: N286
+s4.p6.tars.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondat: DT1120; az egyelemű eset: N286
 s4.p6.tars.ures	SZAM_EGYEZTETES	valódi: n=1, p=0 esetén (egy versben szereplő szó, amelyben nincs számításba vett görög szó) „1 versében szerepel; ezek közül 0 versben” — a .mind ág csak p == n-re ágazik (lxx.py 244–247), a p=0 nem; n=0 nem fordul elő (versek None esetén a s4.p6.tars.nincs sor áll, lxx.py 236–237)
 s4.p6.tars.ures	SZAM_VALTOZAT	valódi: n=1, p=0 esetén „ezek közül 0 versben” egy versre (a .mind ág csak p == n-re ágazik, lxx.py 244–247; HF129 osztálya)
-s4.p6.tars.ures.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); jóváhagyta: DT1120
-s4.p6.tars.ures.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondatot jóváhagyta: DT1120, az egyelemű eset mondata nincs eldöntve: N286
+s4.p6.tars.ures.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); analógia; a mintaív szó szerint nem írja le
+s4.p6.tars.ures.mind	SZAM_VALTOZAT	látens: szélső eset: egy versben szereplő szónál (n == p == 1) „mindegyikben”; a .mind mondat: DT1120 (analógia); az egyelemű eset: N286
 s4.p7.nincs_lista.gorog	KOD_NYERS	valódi (HF81): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.nincs_lista.heber	KOD_NYERS	valódi (HF61): nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
-s4.p7.pontos.heber	SZAM_VALTOZAT	zaj: az egy megfelelős esetet a `.egy` változat viszi (`szocikkek.py` 212), de az minden paramétert megtart, ezért a paraméterenkénti szűkítés nem tudja, melyikre szól
+s4.p7.pontos.heber	SZAM_VALTOZAT	zaj: az egy megfelelős esetet a `.egy` változat viszi (`szocikkek.py` 226), de az minden paramétert megtart, ezért a paraméterenkénti szűkítés nem tudja, melyikre szól
 s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.gorog.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.heber.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
@@ -102,7 +98,6 @@ s4.p8.heber.nincs_fej	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőb
 s4.p8.heber.teljes_fej	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s4.p8.heber.teljes_fej	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s4.p8.rokon.nincs_sor.to	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-s4.p8.rokon.to_szerint	NEVELO_ROGZITETT	valódi (HF107): rögzített névelő változó mező előtt ({x|a} kell)
 s4.p9.lelet.vegyes.gorog	SZAM_EGYEZTETES	zaj (ágszűrés): a vegyes ág csak két nem üres listára fut
 s4.p9.lelet.vegyes.gorog	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p9.lelet.vegyes.heber	SZAM_EGYEZTETES	zaj (ágszűrés): a vegyes ág csak két nem üres listára fut
@@ -133,16 +128,16 @@ s9.egy.ritka	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsal�
 s9.egy.szokasos	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): a „mindkét” kvantor miatt a százaléklista hosszát (nem darabszám) is jelzi (`_szam_nyommal`)
 s9.egy.szokasos	NEVELO_ROGZITETT	zaj: a {mivel} értéke „szóval”/„szócsaláddal”, mássalhangzó
 s9.osz.bevezeto.egy.egyverses	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): az `elso=1` versszám, nem darabszám; az egyverses ág egy versre szól, helyes (`_szam_nyommal`)
-s9.osz.rokon	NEVELO_HIANY	valódi (HF96): hiányzó névelő a pontszám előtt
-s9.usz.bevezeto	SZAM_EGYEZTETES	zaj: n=1 a s9.usz.bevezeto.egy / .egy.elter sorra, n=0 (e=0) a s9.usz.bevezeto.nulla sorra ágazik (DT1120, hatastortenet.py 277–280); a statikus próba a hívó ágát nem látja
-s9.usz.bevezeto.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); az „egyiknél sem” n ≥ 1-re a mintaív szerinti (I:1421); jóváhagyta: DT1120
-s9.usz.bevezeto.szo_nelkul	SZAM_EGYEZTETES	valódi: n=1 szócsaládra „száma 1; közülük 1 esetében” (a szo_nelkul ág az n == 1 .egy ágat megelőzi, hatastortenet.py 271–273, nincs .egy változata); az n=0 a .nulla sorra ágazik (DT1120)
-s9.usz.bevezeto.szo_nelkul	SZAM_VALTOZAT	valódi: n=1 szócsaládra „közülük” (a szo_nelkul ág az n == 1 .egy ágat megelőzi, hatastortenet.py 271–273, nincs .egy változata)
+s9.osz.rokon	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.7. pontja”; a mondat szövegében), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
+s9.usz.bevezeto	SZAM_EGYEZTETES	zaj: n=1 a s9.usz.bevezeto.egy / .egy.elter sorra, n=0 (e=0) a s9.usz.bevezeto.nulla sorra ágazik (DT1120, hatastortenet.py 279–282); a statikus próba a hívó ágát nem látja
+s9.usz.bevezeto.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); csak a záró mondat („egyiknél sem”) a mintaívé (DT1120, I:1421), az első kettő a régi bevezető
+s9.usz.bevezeto.szo_nelkul	SZAM_EGYEZTETES	valódi: n=1 szócsaládra „száma 1; közülük 1 esetében” (a szo_nelkul ág az n == 1 .egy ágat megelőzi, hatastortenet.py 273–275, nincs .egy változata); az n=0 a .nulla sorra ágazik (DT1120)
+s9.usz.bevezeto.szo_nelkul	SZAM_VALTOZAT	valódi: n=1 szócsaládra „közülük” (a szo_nelkul ág az n == 1 .egy ágat megelőzi, hatastortenet.py 273–275, nincs .egy változata)
 s9.usz.bevezeto.szo_nelkul.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); az „egyiknél sem” n ≥ 1-re a mintaív szerinti (I:1421); jóváhagyta: DT1120
 s9.usz.bevezeto.szopar	SZAM_EGYEZTETES	valódi: egy szócsaládra „közülük”
 s9.usz.bevezeto.szopar	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
-s9.usz.bevezeto.szopar.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); az „egyiknél sem” n ≥ 1-re a mintaív szerinti (I:1421); jóváhagyta: DT1120
-s9.usz.bevezeto.tematikus	SZAM_EGYEZTETES	valódi: n=1 szócsaládra „száma 1; közülük 1 esetében” (a tematikus ág az n == 1 .egy ágat megelőzi, hatastortenet.py 274–276, nincs .egy változata); az n=0 a .nulla sorra ágazik (DT1120)
-s9.usz.bevezeto.tematikus	SZAM_VALTOZAT	valódi: n=1 szócsaládra „közülük” (a tematikus ág az n == 1 .egy ágat megelőzi, hatastortenet.py 274–276, nincs .egy változata)
+s9.usz.bevezeto.szopar.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); csak a záró mondat („egyiknél sem”) a mintaívé (DT1120, I:1421), az első kettő a régi bevezető
+s9.usz.bevezeto.tematikus	SZAM_EGYEZTETES	valódi: n=1 szócsaládra „száma 1; közülük 1 esetében” (a tematikus ág az n == 1 .egy ágat megelőzi, hatastortenet.py 276–278, nincs .egy változata); az n=0 a .nulla sorra ágazik (DT1120)
+s9.usz.bevezeto.tematikus	SZAM_VALTOZAT	valódi: n=1 szócsaládra „közülük” (a tematikus ág az n == 1 .egy ágat megelőzi, hatastortenet.py 276–278, nincs .egy változata)
 s9.usz.bevezeto.tematikus.nulla	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (legalább egy görög szócsalád van); az „egyiknél sem” n ≥ 1-re a mintaív szerinti (I:1421); jóváhagyta: DT1120
 tartalom.hatokor	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „száma: 1” helyes
