@@ -206,6 +206,17 @@ def main():
             kod = H.main(['--lapok', os.path.join(t.tmp, 'nincs'), '--helylista', t.helylista, '--tabla', t.tabla,
                           '--z19-sablon-tabla', t.sablon_z19, '--sablon-tabla', t.sablon_mai])
         t.egyenlo('hiányzó lapkönyvtár: 2-es kilépés', kod, 2)
+        # a lap nélküli hívás: --hianyzo-kihagy nélkül 2, vele 0 (KIHAGYVA)
+        ki, hiba = io.StringIO(), io.StringIO()
+        ures = os.path.join(t.tmp, 'ures')
+        os.makedirs(ures)
+        with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(hiba):
+            kod = H.main(['--lapok', ures, '--helylista', t.helylista, '--tabla', t.tabla, '--kapu'])
+        t.egyenlo('friss lap nélkül a kapu hívási hiba', kod, 2)
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(io.StringIO()):
+            kod = H.main(['--lapok', ures, '--helylista', t.helylista, '--tabla', t.tabla, '--kapu', '--hianyzo-kihagy'])
+        t.egyenlo('--hianyzo-kihagy: 0 és KIHAGYVA', (kod, 'KIHAGYVA' in ki.getvalue()), (0, True))
     finally:
         t.torol()
     if t.hibak:

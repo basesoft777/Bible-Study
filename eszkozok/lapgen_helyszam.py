@@ -39,6 +39,8 @@ Használat
     --z19-ref REF     a Z19-kori sablontábla git-hivatkozása (alap: 908ba9b7)
     --sablon-tabla F, --z19-sablon-tabla F, --helylista F, --tabla F
                       a bemenetek és a kimenet útja (alap: a repó fájljai; főleg a teszthez)
+    --hianyzo-kihagy  ha a --lapok alatt nincs mind a három lap és nyom: kilépés 0 „KIHAGYVA” üzenettel (a push_elott.py gyors
+                      próbája); nélküle hívási hiba (2): a teljes kapu a friss lapot kéri (előbb a gyors próba)
     --ir              az `adat/lapgen_helyszam.tsv` megírása (a meglévő `ok` cellák megmaradnak)
     --kapu            a mai szám a commitolt táblához mérve: laponként az `elo` nem nőhet. Növekedés HIBA (1), kivéve, ha a
                       munkafabeli tábla az érintett lap `osszes` sorának `ok` oszlopában `jóváhagyta: DT<n>`-t mond.
@@ -432,6 +434,13 @@ def pr_torzs_ellenor(szoveg, mai_elo):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def lap_kor(lapok_dir):
+    """A három TUDOMANYOS lap közül a legrégebbi életkora (a kapu a gyors próba kimenetét méri: az elavult lap hamis számot ad)."""
+    import time
+    kor = [time.time() - os.path.getmtime(os.path.join(lapok_dir, 'lexikon', '%s_TUDOMANYOS.md' % i)) for i in LAPOK]
+    return '%.1f óra' % (max(kor) / 3600.0)
+
+
 def hely_tsv_ir(ut, dontesek, cimke, hozzaad):
     uj = not (hozzaad and os.path.exists(ut) and os.path.getsize(ut) > 0)
     with open(ut, 'a' if hozzaad else 'w', encoding='utf-8', newline='\n') as f:
@@ -451,6 +460,7 @@ def main(argv=None):
     ap.add_argument('--z19-sablon-tabla', help='a Z19-kori sablontábla fájlja a git-hivatkozás helyett (teszthez)')
     ap.add_argument('--helylista', default=HELYLISTA)
     ap.add_argument('--tabla', default=TABLA)
+    ap.add_argument('--hianyzo-kihagy', action='store_true')
     ap.add_argument('--ir', action='store_true')
     ap.add_argument('--kapu', action='store_true')
     ap.add_argument('--alap-ref', default='origin/main')
@@ -461,6 +471,16 @@ def main(argv=None):
     ap.add_argument('--cimke')
     a = ap.parse_args(argv)
     lapok_dir = os.path.expanduser(a.lapok)
+    hianyzik = [os.path.join(lapok_dir, 'lexikon', '%s_%s' % (i, v)) for i in LAPOK for v in ('TUDOMANYOS.md', 'nyom.tsv')
+                if not os.path.exists(os.path.join(lapok_dir, 'lexikon', '%s_%s' % (i, v)))]
+    if hianyzik:
+        uzenet = ('nincs friss lap a(z) %s alatt (hiányzik: %d fájl, pl. %s); előbb a gyors próba: '
+                  'python eszkozok/lapgen_gyors_proba.py' % (lapok_dir, len(hianyzik), os.path.basename(hianyzik[0])))
+        if a.hianyzo_kihagy:
+            print('KIHAGYVA helyszám: %s' % uzenet)
+            return 0
+        print('HIBA: %s' % uzenet, file=sys.stderr)
+        return 2
     try:
         helyek = helylista_be(a.helylista)
         z19_sablon_ = sablon_szovegek(olvas(a.z19_sablon_tabla)) if a.z19_sablon_tabla else None
@@ -495,7 +515,7 @@ def main(argv=None):
         except BemenetHiba as hiba:
             print('HIBA: %s' % hiba, file=sys.stderr)
             return 2
-        print('kapu: viszonyítás: %s' % leiras, file=ki)
+        print('kapu: viszonyítás: %s; a lapok kora: %s' % (leiras, lap_kor(lapok_dir)), file=ki)
         k, uzenetek = kapu_dont(elo, tabla_be(alap_szoveg)[0], munka_ok, leiras)
         for u in uzenetek:
             print(u, file=ki)

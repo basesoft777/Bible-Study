@@ -137,6 +137,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_kontextus_figyelo.py',
     'eszkozok/teszt_helyorzo_atiras.py',
     'eszkozok/teszt_pgrep_hurok_or.py',
+    'eszkozok/teszt_lapgen_helyszam.py',
 ]
 STATIKUS_HIVASOK = [
     'eszkozok/ellenorzes/kovetelmeny_kapu.py HAMART-001 --szigoru',
@@ -963,6 +964,9 @@ class Futas:
         return r.returncode, kimenet
 
 
+# F282: a helyszám-kapu saját fájljai (változásuk a kaput akkor is futtatja, ha a diff a lapot nem érinti)
+HELYSZAM_FAJLOK = ('eszkozok/lapgen_helyszam.py', 'eszkozok/teszt_lapgen_helyszam.py', 'adat/lapgen_helyszam.tsv')
+
 LAPGEN_VPS_UZENET = (
     'push_elott: MEGÁLL: ez a diff a lapgen-tesztsort is futtatná (F251: 3–4 GB, egy mag, kb. 18 perc), a helyi gépen pedig a lapgen-futás\n'
     'nem megy (két gép: `MUNKAMENET.md` „Két gép”). Futtasd a VPS-en: pushold az ágat, majd\n'
@@ -1237,6 +1241,17 @@ def kapu(args):
     kihagyhato(L_OSZTALY, 'F275 ismert-lista csak fogyhat (sablon_osztalykapu.py --kapu --alap)',
                [PY, 'eszkozok/sablon_osztalykapu.py', '--kapu', '--alap', ag_alap])
     kihagyhato(L_OSZTALY, 'F275 osztálykapu tesztjei (teszt_sablon_osztalykapu.py)', [PY, 'eszkozok/teszt_sablon_osztalykapu.py'])
+
+    # 5/c. F282: a lapon látható, még élő hibahelyek száma laponként csak fogyhat (`lapgen_helyszam.py --kapu`: a Z19 helylista még élő helyei
+    # a gyors próba kimenetén, `~/.pardes/gyors_proba`, a commitolt `adat/lapgen_helyszam.tsv`-hez (az alap merge-base-éhez) mérve; növekedés
+    # csak `jóváhagyta: DT…` jeggyel). Fut, ha a diff a lapot érinti (`lap_kell`) vagy a kapu saját fájlja változott; saját feltétele van (mint az
+    # F251-nek), nem kihagyható lépés-azonosító. Friss lap nélkül a teljes kapuban HIBA (előbb a gyors próba), a gyors próbában KIHAGYVA.
+    # Csak helyi: a CI-ben nincs lap (a workflow-ba csak a teszt kerül: `teszt_lapgen_helyszam.py`).
+    if lap_kell or any(f in HELYSZAM_FAJLOK for f in fajlok):
+        fut.lepes('F282 élő hibahelyek száma laponként csak fogyhat (lapgen_helyszam.py --kapu)',
+                  [PY, 'eszkozok/lapgen_helyszam.py', '--kapu', '--alap-ref', alap_ref] + (['--hianyzo-kihagy'] if args.gyors else []))
+    else:
+        print('KIHAGYVA F282 helyszám-kapu (a diff nem érinti a lapot)')
 
     # 6. F232 (DT-F232a (b)): az olvasó tesztjei és mércéje helyben, a helyi `pardes.db`-n, ha az ág az olvasó kódját érinti.
     # A CI ezeket nem futtatja (nincs teszt-adatbázis; N-F232a: útvonal-szűrt CI a TSV-ből épített DB-n), ezért ez a kapu az
