@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "02da038c8"
+   "commit": "a6319c3c5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9307,6 +9307,18 @@
      "🟢"
     ],
     "sor": 1049,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1122",
+    "feladat": "A lapgen bemenet-kapuja: mikor épüljön (F241-K25; 2026-12-09)",
+    "kerdes": "Épüljön-e most, a G2 után a bemenet-kapu (`eszkozok/lapgen_bemenet_kapu.py`: egy futással egy motívum összes bemenethibája, ismert-listával, amely csak fogyhat; kb. 1–1,5 session-óra, négy motívumra kb. 3 perc a VPS-en; javaslat: `naplok/F241_ANTROP001_bemenet_2026-12-08.md` „Javaslat: bemenet-kapu”)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1050,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
