@@ -34,6 +34,7 @@ from lapgen.bemenet.jegyzek import IRODALOM_NINCS, BemenetHiba
 from lapgen.ertekek import IrodLicenc, Jovahagyas
 from lapgen.szakaszok import Szakaszrend
 from lapgen.szamitas.idezes import Licenc, licenc_lista
+from lapgen.szamitas.vizsgalat import adatallitas
 from lapgen.szoveg import Kulcs, Lathato, idezet, proza
 
 
@@ -56,6 +57,20 @@ class MegjelolesMondat(enum.Enum):
     LSJ = 'lsj'
     TW = 'tw'
     TWOT = 'twot'
+
+
+class MegjelolesCimke(enum.Enum):
+    """A licencadó címkéje a kötelező megjelölések sorában (`kolofon.megjeloles.cimke.<érték>` sablonsor; G7,
+    F241-K28 (1), DT-F285a). A mondat → címke hozzárendelés a `konfig.KOLOFON_MEGJELOLES_CIMKE`."""
+    KAROLI = 'karoli'
+    LXX_MORPH = 'lxx_morph'
+    STEPBIBLE = 'stepbible'
+    UBS_DBH = 'ubs_dbh'
+    UBS_DNTG = 'ubs_dntg'
+    OPEN_SCRIPTURES = 'open_scriptures'
+    SBLGNT = 'sblgnt'
+    MACULA = 'macula'
+    SEFARIA = 'sefaria'
 
 
 class KeziRes(enum.Enum):
@@ -103,12 +118,16 @@ class ForrasSor:
 
 @dataclass(frozen=True)
 class Megjeloles:
-    """Egy kötelező forrásmegjelölés: szó szerinti idézet a licencleltárból (`szoveg`), önálló sorban; vagy a lap
-    saját mondata a forrásról (`sablon`: a `kolofon.megjeloles.<sablon>` sor, a `cimke` a licencleltár címkéje, ha a
-    mondat kéri), amely a `szoveg` idézetet a `{megjeloles}` helyén hordozza (D20 (1))."""
+    """Egy kötelező forrásmegjelölés: a lap saját mondata a forrásról (`sablon`: a `kolofon.megjeloles.<sablon>` sor, a
+    `cimke` a licencleltár címkéje, ha a mondat kéri), amely a `szoveg` idézetet a `{megjeloles}` helyén hordozza
+    (D20 (1)); vagy egy licencadó sora (`licencado`, G7, DT-F285a): a licencadó címkéje alatt a licencleltár
+    megjelölés-mondatai szó szerint (`mondatok`, az első előfordulás rendjében)."""
     szoveg: Optional[Lathato]
     sablon: Optional[MegjelolesMondat]
     cimke: Optional[Lathato]
+    licencado: Optional[MegjelolesCimke] = None
+    mondatok: Tuple[Lathato, ...] = ()
+    zaro_pont: Tuple[bool, ...] = ()    # mondatonként: ponttal zárul-e (a sorbeli elválasztó, mintaív 5.1)
 
 
 @dataclass(frozen=True)
@@ -171,11 +190,29 @@ def _bemenet_licencei(b, b_id):
     return ((lk,) if lk != '-' else ()) + konfig.LICENC_TARS.get(b_id, ())
 
 
+def _cimke_kapu(kulcs, i, resz, cimkek):
+    """G7 (DT-F285a): a mondat licencadói címkéje a `konfig.KOLOFON_MEGJELOLES_CIMKE`-ből; hiányzó címkénél a generátor
+    megáll. Az adatállítás-kapu (DT-F285b): ha ugyanazt a mondatot több forrás is hordozza, mindegyik ugyanazt a
+    licencadót adja (a címke → adatkészlet állítás a licencleltár minden hordozó sorával egyezik)."""
+    cimke = konfig.KOLOFON_MEGJELOLES_CIMKE.get((kulcs, i))
+    if cimke is None:
+        raise BemenetHiba('Kolofon (G7, DT-F285a): a licencleltár `%s` forrásának %d. megjelölés-mondatához nincs '
+                          'licencadói címke a konfig.KOLOFON_MEGJELOLES_CIMKE-ben: %r' % (kulcs, i + 1, resz.ertek[:60]))
+    cimke = MegjelolesCimke(cimke)
+    elozo = cimkek.setdefault(resz.ertek, cimke)
+    adatallitas(elozo is cimke, 'Kolofon', 'a licencleltár minden hordozó sorában',
+                'a megjelölés licencadója %s, a forrás: %s; a mondat korábbi hordozójáé: %s', cimke.value, kulcs,
+                elozo.value)
+    return cimke
+
+
 def _megjelolesek(korny, kulcsok):
     """A kötelező megjelölések a `konfig.KOLOFON_MEGJELOLES` rendjében, a lap adatát adó források (`kulcsok`) közül;
-    az ismétlődő mondat egyszer. Visszaad: (megjelölések, az idézett mondatok nyers szövegének halmaza)."""
+    az ismétlődő mondat egyszer. Elöl a saját mondatú források sorai, utánuk licencadónként egy sor (G7, DT-F285a), a
+    licencadók első előfordulásának rendjében. Visszaad: (megjelölések, az idézett mondatok nyers szövegének
+    halmaza)."""
     licencek = b01_licencek(korny.b)
-    ki, latott = [], set()
+    ki, latott, csoportok, cimkek = [], set(), {}, {}
     for kulcs, sablon in konfig.KOLOFON_MEGJELOLES:
         if kulcs not in kulcsok:
             continue
@@ -189,10 +226,14 @@ def _megjelolesek(korny, kulcsok):
             ki.append(Megjeloles(szoveg=idezet(reszek[0]), sablon=MegjelolesMondat(sablon),
                                  cimke=idezet(licencek.cimke(kulcs))))
             continue
-        for resz in licencek.megjeloles(kulcs):
+        for i, resz in enumerate(licencek.megjeloles(kulcs)):
+            cimke = _cimke_kapu(kulcs, i, resz, cimkek)
             if resz.ertek not in latott:
                 latott.add(resz.ertek)
-                ki.append(Megjeloles(szoveg=idezet(resz), sablon=None, cimke=None))
+                csoportok.setdefault(cimke, []).append((idezet(resz), resz.ertek.endswith('.')))
+    ki.extend(Megjeloles(szoveg=None, sablon=None, cimke=None, licencado=c, mondatok=tuple(i for i, _p in m),
+                         zaro_pont=tuple(p for _i, p in m))
+              for c, m in csoportok.items())
     return tuple(ki), latott
 
 

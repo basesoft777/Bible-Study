@@ -22,7 +22,7 @@ from thayer_jelolt import thayer_bemenet
 
 from lapgen.bemenet import frissesseg
 from lapgen.bemenet.jegyzek import BemenetHiba
-from lapgen.bemenet.kartya import ketes_pont
+from lapgen.bemenet.kartya import idezo_pontok, ketes_pont
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.bemenet.nyelv import cimke_cellaalakok
 from lapgen.bemenet.szavak import b08_tahot
@@ -219,12 +219,14 @@ class Peldahely:
     """A BDB egy saját példahelye egy versre. `kulcs`: a példahely szakaszkulcsa, vagy None, ha nem
     azonosítható, melyik szócikk idézi a helyet (az `ok` ilyenkor a belső magyarázat); `idezett`: a hely a
     forrás saját alakjában (idézhető); `sorszam`, `karoli_vers`: belső mezők (csak megjegyzésbe kerülhetnek)."""
-    __slots__ = ('kulcs', 'sorszam', 'idezett', 'karoli_vers', 'forras_javitott', 'ok', 'ketes')
+    __slots__ = ('kulcs', 'sorszam', 'idezett', 'karoli_vers', 'forras_javitott', 'ok', 'ketes', 'idezo_pontok')
 
-    def __init__(self, kulcs, sorszam, idezett, karoli_vers, forras_javitott, ok, ketes=None):
+    def __init__(self, kulcs, sorszam, idezett, karoli_vers, forras_javitott, ok, ketes=None, idezo_pontok=0):
         self.kulcs, self.sorszam, self.idezett = kulcs, sorszam, idezett
         self.karoli_vers, self.forras_javitott, self.ok = karoli_vers, forras_javitott, ok
         self.ketes = ketes      # a jelentéspont kétessége (`kartya.ketes_pont`; Z13, O36), None: biztos
+        # hány pont alatt idézi a BDB a verset (a fej és a cím nélkül; G11): az `e2.jm.ketes.tanu` állításának mércéje
+        self.idezo_pontok = idezo_pontok
 
 
 class ThayerPelda:
@@ -410,7 +412,8 @@ class Gerinc:
     def bdb_peldak(self, strong, vers):
         """A BDB saját példahelyei a versre, a fej és a cím nélkül: `Peldahely` értékek."""
         ki = []
-        for r in self._bdb_vj.get((strong, vers), []):
+        vers_sorai = self._bdb_vj.get((strong, vers), [])
+        for r in vers_sorai:
             if r['utvonal'] in (_UT_FEJ, _UT_CIM):
                 continue
             bdb_id, ok = self.pelda_szocikk(strong, r)
@@ -421,7 +424,7 @@ class Gerinc:
                 karoli_vers=self._b.belso('B19', 'karoli_vers', r['karoli_vers']),
                 forras_javitott=forras_javitott(r),
                 ok=self._b.belso('B19', 'szocikk_azonositas', ok),
-                ketes=ketes_pont(r)))
+                ketes=ketes_pont(r, vers_sorai), idezo_pontok=len(idezo_pontok(vers_sorai))))
         return ki
 
     def _sor_utvonal(self, strong, bdb_id, vag_ut):

@@ -276,7 +276,12 @@ def modell(b, k, ubs=None, forras=None):
 def ubs_sor(f, strong):
     """A görög kártya alatti UBS-doménsor: a szó jelentései a tábla rendjében, a magyar glosszával (a fordítástábla
     útján; híján az angol, „fordításra vár” jelöléssel)."""
-    ki = []
+    ki, latott = [], set()
     for kod, angol, lexid in ubs_be.b32_ubs_dntg(f.b).szo_jelentesei_burkolva(strong):
+        # mintaív 10. (HF128): ugyanaz a jelentéskör ugyanazzal az angol meghatározással egyszer áll (a tábla két
+        # jelentése azonos elemet adna)
+        if (kod.ertek, angol.ertek) in latott:
+            continue
+        latott.add((kod.ertek, angol.ertek))
         ki.append(UbsElem(idezet(kod), f.forditott(konfig.SZOTAR_UBS_DNTG, strong.kod, lexid, kod.ertek, angol, strong)))
     return tuple(ki)

@@ -48,7 +48,8 @@ class Nyelv(enum.Enum):
 
 
 class Fok(enum.Enum):
-    """Egy arány fokozata a következtetés mondatához (a küszöbök: `konfig.FOKOK`)."""
+    """Egy arány fokozata a következtetés mondatához (a küszöbök: `konfig.FOKOK`; a `mind` a teljes arány, mintaív 9.5)."""
+    MIND = 'mind'
     SZINTE = 'szinte'
     TOBBSEG = 'tobbseg'
     FELE = 'fele'
