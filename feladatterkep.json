@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-09",
-   "commit": "4122cd054"
+   "commit": "a6319c3c5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9295,6 +9295,30 @@
      "🟢"
     ],
     "sor": 1048,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1121",
+    "feladat": "Az ANTROP-001 `ertelmezes` résének forrássora: valódi Thayer-lekérdezés (B47; 2026-12-09)",
+    "kerdes": "A fagyasztott ANTROP-001 forrássora (`motivumok/ANTROP-001.md` 97. sor, a „Vitatott pont” proveniencia-sora, ma csak az archívumot nevezi, ezért a lapgen B47-en bukik) kapjon-e valódi Thayer-lekérdezést, a próza változatlanul?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1049,
+    "oszlopszam": 10,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1122",
+    "feladat": "A lapgen bemenet-kapuja: mikor épüljön (F241-K25; 2026-12-09)",
+    "kerdes": "Épüljön-e most, a G2 után a bemenet-kapu (`eszkozok/lapgen_bemenet_kapu.py`: egy futással egy motívum összes bemenethibája, ismert-listával, amely csak fogyhat; kb. 1–1,5 session-óra, négy motívumra kb. 3 perc a VPS-en; javaslat: `naplok/F241_ANTROP001_bemenet_2026-12-08.md` „Javaslat: bemenet-kapu”)?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1050,
     "oszlopszam": 10,
     "fejlec_oszlopszam": 8
    }
