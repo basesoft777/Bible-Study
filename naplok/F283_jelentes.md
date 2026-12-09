@@ -183,3 +183,60 @@ A HAMART-lap az előző mérés óta (`f283_uj`) csak a javított sorokban és a
 
 - **Bontás (DT-F283a):** 64 új B76-sor, mind HAMART-001: M1 54, M2 5, M3 4 (a Bír 2:3 és a három csoportsor: romlás 86, erőszak 11, átok 15 vers), M4 1. Ezen felül két javított régi sor: a DT1055 2Móz 10:7-sora (DT-F283c) és a DT1113 Mt 7:16-sora (DT-F283e (2)).
 - A `jeloltek.tsv`, a `lexikon/` és a kiadott HAMART-lap nem változott.
+
+## 4. Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 1 tétel
+
+**Brief:** `F283_INDOKLAS_OLVASOI_BRIEF.md` · **tartomány:** `4def31ba..a381449be12339bc60eb7ba6aa572f60e07d5412` (F283.5–F283.13, 9 commit) · **szint:** `teljes` (`python eszkozok/feladatok.py szint 283` → `SZINT #283 teljes 2 kör`)
+
+Három dolog nem zárult le: a `kiejt()` nem futott (fájlt nem írhatok, a modulnak nincs parancssori belépője), a head-re nincs CI-futás, és az E28 HAMART-ága nem futott. A generált lapot és a helyben mért próbalapokat nem olvastam.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | Kért: `fable`; tényleges: `claude-fable-5-2`. A menet: `git log --format='%h %(trailers:key=Co-Authored-By,valueonly)' 4def31ba..a381449b` → mind a 9 commit „Claude Opus 5.5”; a jelentés javítókör-szakasza „claude-opus-5-5”; a brief `modell: opus`. A táblában nincs `modell` oszlop. |
+| 3. CI | NEM ELLENŐRIZHETŐ | – | `gh run list --commit a381449b… --json …` → `[]`, és `gh run list --branch claude/f283-indoklas-olvasoi` → `[]`. Helyben futtattam: `PARDES_E28_CSAK=NINCS-000 python eszkozok/ellenorzes/futtat.py --valtozott <a 8 fájl> --diff-alap 4def31ba --diff-fej a381449b` → kilépési kód 0, HIBA 0. |
+| CI: E46, E26, E27, E16 | OK | `eszkozok/lapgen/TERKEP.md` | Ugyanaz a futás: E46 0 találat (az 1. ellenőrzésben HIBA volt), E26 0, E16 0, E12–E15 0, E29 0. E27 45 és E25 2, E34 13, E36 1 JELENTÉS, a mutatott sorok egyike sem a diff fájlja. Külön „K6 idézet-kapu” nevű szabály a kimenetben nincs. |
+| CI: E28 | NEM ELLENŐRIZHETŐ | – | „szűkítve (PARDES_E28_CSAK=NINCS-000); kihagyva: HAMART-001”. A diff HAMART-sorokat érint, de lapot nem generáltam (a gépen egyszerre egy lapgen-futás mehet); a „kiadott lap őrzése” ág így nem futott. |
+| 1. ell. 1. tétel: E46, `TERKEP.md` | OK | `eszkozok/lapgen/TERKEP.md:125` | A diff 1 sor: `egyversu(), olvasoi_hibak()` bekerült; E46 zöld. Felhatalmazás: DT-F283e (1). |
+| 1. ell. 2. tétel: 3Móz 22:25, `0d05c574abcc` | OK | `adat/olvasoi_indoklasok.tsv:53` | `python eszkozok/lekerdez.py scan H4893 --szakasz "3Móz 22:25"` → n=1. Grep `H4893` a `konkordancia/TAHOT_kivonat.tsv`-ben: `:69506` szótő `מָשְׁחָת` („corruption”), az Ézs 52:14 (`:342030`) `מִשְׁחַת`. `TBESH.txt:6603` H4893b `מָשְׁחָת`. A tábla sora kódpontra ezt viseli (Grep `\x{05DE}\x{05B8}\x{05E9}[\x{05B0}\x{05C1}]{2}\x{05D7}\x{05B8}\x{05EA} \(máschát` → 1 találat). |
+| 1. ell. 3. tétel: Zsolt 35:8, `0c847491977f` | OK | `adat/olvasoi_indoklasok.tsv:92` | `scan H7722 --szakasz "Zsolt 35:8"` → 1 igehely, 2 előfordulás; `TAHOT_kivonat.tsv:292417,292428` szótő `שׁוֹאָה`; `TBESH.txt:10422` H7722b. A tábla sora kódpontra egyezik (Grep `\x{05E9}\x{05C1}\x{05D5}\x{05B9}\x{05D0}\x{05B8}\x{05D4} \(sóá` → 1). |
+| a két homonima kiejtése a `kiejt()` szerint | NEM ELLENŐRIZHETŐ | `eszkozok/heber_kiejtes.py:99–231` | Futtatás nem volt. A kódot kézzel követve: `מָשְׁחָת` → „máschát” (a kámec á, a sevá hosszú magánhangzó után meteg nélkül néma, 206–207. sor), `שׁוֹאָה` → „sóá” (holam male, szóvégi néma hé). Mindkettő egyezik a táblával, de ez kódolvasás, nem kimenet. A jelentés „mind a 41 héber alak egyezik” állítását nem igazoltam. |
+| 1. ell. 4. tétel: többes-szám kapu | OK (elvetve, döntéssel) | `dontesek/uj/f283-indoklas-olvasoi.md:5` | DT-F283e (3) eredménye „elvetve”, indokkal. A kapu kódja a tartományban nem változott (`git diff --numstat`: nincs `.py`). Az indok ténybeli alapját (a TEREMT-lap közös lábjegyzete) nem néztem: generált lap. |
+| 1. ell. 5. tétel: Mik 7:4-csoportsor | OK | `adat/olvasoi_indoklasok.tsv:78` | „A Mik 7:4-ben a „tövis” szócsaládnak egy másik héber szava is áll.” `scan H4534 --szakasz "Mik 7:4"` → n=1; `--szakasz "Péld 15:19"` → n=0. A mondat a jó verset nevezi meg. |
+| 1. ell. 6. tétel: A2 | OK | `F283_INDOKLAS_OLVASOI_BRIEF.md:10,16`; `naplok/F283_kerdes.md:3`; `naplok/F283_jelentes.md` „Zárás” | `allapot: megallt`; `kovetkezo: "Te: [elteres_kor 1/2] /elteres 283 — újraellenőrzés függ: 2. ellenőrzés"`; a kérdésfájl `eldöntve`; a bontás a Zárásban (M1 54, M2 5, M3 4, M4 1 = 64). |
+| 1. ell. 7. tétel: SEMA 2.74 | OK | `adat/SEMA.md:2740–2745` | A bekezdés egyezik a kóddal: `olvasoi_indok.py:34` `[HG]\d{3,4}[a-zA-Z]?`, a `/` előtag kizárva; `:35` „ezekben a versekben\|e versekben\|bennük”. |
+| DT-F283f: a másik csoport ugyanaz a Károli-szó, más Strong-számmal | OK | `naplok/F123_teljesseg_HAMART-001_blokkok.tsv:1379–1380, 1406–1407, 1418–1419, 1444–1446, 1449–1450` | Grep az öt igehelyre: tövis\|H6796 + tövis\|H7899; tövis\|H5544 + tövis\|H5621; erőszak\|H4835 + erőszak\|H6233; tövis\|H2312 (Mik 7:4, Péld 15:19) + tövis\|H4534 (csak Mik 7:4); erőszak\|G0971 + erőszak\|G0973. |
+| DT-F283f: a másik szó áll a versben | OK | `konkordancia/TAHOT_kivonat.tsv:96063, 381861, 358176, 427261`; `TAGNT_kivonat.tsv:5921` | `scan H7899 --szakasz "4Móz 33:55"`, `H5621 "Ez 2:6"`, `H6233 "Jer 22:17"`, `H4534 "Mik 7:4"`, `G0973 "Mt 11:12"` → mind n=1. Szótövek: שֵׂךְ, סָרָב, עֹשֶׁק, מְסוּכָה, βιαστής (NA28+…+Byz). |
+| DT-F283f: a mondat alakja | OK | `adat/olvasoi_indoklasok.tsv:56, 64, 70, 78, 80` | Grep `szócsaládnak egy másik (héber\|görög) szava is áll\.\t` → 5. „a „tövis”” háromszor, „az „erőszak”” kétszer, „görög szava” csak a Mt 11:12-n. A régi mondatra (`Károli-szó keresésében`) 0 találat. A `dontes_ref` mind az ötön `DT-F283d · DT-F283f`. |
+| DT-F283f: a mondat tartalma a Károli-szöveg szerint | ELTÉRÉS | `adat/olvasoi_indoklasok.tsv:56, 64, 70` | L. lent. `python eszkozok/lekerdez.py karoli "<vers>"` az öt versre, és `scan H7899` / `H5621` → 1–1 előfordulás az egész Bibliában. |
+| DT-F283e (2): Mt 7:16, `55f848b150a6` | OK | `adat/olvasoi_indoklasok.tsv:36` | „„tövis”-csoport szava (tövis)” → „„tövis” szócsaládjába tartozó szó”; a mondat többi része változatlan. A proveniencia bővült, `ts` 12-07 → 12-09, `dontes_ref` + `DT-F283e`. A „-csoport szava” már csak ennek a sornak a proveniencia-oszlopában áll (Grep → 1, `:36`). |
+| más sor a táblában | OK | `adat/olvasoi_indoklasok.tsv` | `git diff --numstat 4def31ba..a381449b` → 8+/8−; a diff 8 hash-e pontosan a megnevezett nyolc. |
+| G: `jeloltek.tsv`, `lexikon/` változatlan | OK | – | `git diff --numstat 4def31ba..a381449b -- adat/jeloltek.tsv lexikon 'adat/*.tsv' 'konkordancia/*.tsv'` → csak `olvasoi_indoklasok.tsv`. `git diff --numstat origin/main...a381449b` ugyanarra → csak ez a tábla, 66+/2−. |
+| G: HF49 és HF89 = 0; a régi kapuk találata nem nő | NEM ELLENŐRIZHETŐ | `naplok/F283_jelentes.md` „Mérés a javítás után” | A számok (59 → 0, 31 → 0, 102 → 43) helyben generált próbalapokon, a repón kívüli `meres.py`-jal készültek; nem mértem újra. |
+| G: a kapu elbuktatja a Strong-mintát | OK | `eszkozok/teszt_f283_indoklas.py` | `python eszkozok/teszt_f283_indoklas.py` → `Ran 9 tests … OK`. |
+| tesztek | OK | `eszkozok/lapgen/tesztek/teszt_olvasoi_indok.py` | `cd eszkozok/lapgen/tesztek && python -m unittest teszt_olvasoi_indok` → `Ran 12 tests … OK`. A `teszt_futtat.py --diff` nem futott: a tartomány nem érint `.py` fájlt. |
+| A1 | OK | `adat/olvasoi_indoklasok.tsv` | Mind a 8 változott sor `scope=manual`; a TAHOT/TAGNT-állítás lekérdezés-provenienciája a jelentésben áll. |
+| A2: a mintaív két „talált hiba” sora | OK | `naplok/F283_MINTAIV.md:38, 48` | Az 1. példa sora (H4893b a 3Móz 22:25-ben, H4893a az Ézs 52:14-ben) egyezik a TAHOT-tal; a 3. példa sora (erőszak\|G0973, βιαστής) a blokklistával és a TAGNT-tal. |
+| A2: megfigyelés a briefről | OK, megjegyzéssel | `F283_INDOKLAS_OLVASOI_BRIEF.md:18, 56–61` | Az `ir` mezőben nincs `adat/SEMA.md` és `eszkozok/lapgen/TERKEP.md`, pedig a javítókör írta őket (DT-F283e (1), illetve az 1. ellenőrzés 7. tétele alapján). Az 5. Döntésnapló a DT-F283d–f sorait nem viseli. Kapu egyikre sem jelzett. |
+| A3–A5 | OK (nem érintett) | – | A diff nem hoz párhuzamot, Remez/Sod réteget vagy nevesített tanítót. |
+| A6 | OK | – | E12–E15: 0 találat a helyi futásban. |
+| lista 1: kiszűrt vagy törölt sorok | OK | – | 0 törölt, 0 új, 8 módosított: 2 homonima, 5 záró mondat, 1 M1-egységesítés. |
+| lista 2: lefedettség | OK | – | A kért 8 hash mind a diffben; a régi záró mondat 5 sorból 5-ben cserélve, a forrásban is 5 ilyen szöveg van (Grep `teljes keresés egy másik csoportjában` az `adat/jeloltek.tsv`-ben → `:756, 764, 770, 781, 784`). |
+| lista 3: a nulla-diff hatóköre | OK | – | Nulla: `adat/jeloltek.tsv`, `lexikon/`, minden `.py`, minden más tábla. Nem nulla: 8 táblasor, `TERKEP.md` 1 sor, `SEMA.md`, a brief, a döntésfájl és három napló. A helyben generált próbalapokra nem terjed ki. |
+| lista 4: táblák sorszáma | OK | `adat/olvasoi_indoklasok.tsv` | A tartományban minden tábla Δ = 0. A main-hez képest csak ez a tábla: +64 (≥ 10); a bontás a jelentés Zárásában áll. |
+| lista 5: megállási pontok | OK (kiadott lap) | – | A `lexikon/` nem változott. A 3. lépés megállása a tartomány előtti. |
+
+**Az ELTÉRÉS**
+
+1. **A DT-F283f záró mondata három versben csak a blokklista értelmében igaz (alacsony–közepes; olvasói tartalom).** A sor előbb „a Károli „tövis” szócsaládjába tartozó szót” mond, a záró mondat pedig azt, hogy a szócsaládnak „egy másik héber szava is áll” a versben. A Károli-szöveg szerint a másik szót ott nem a szócsalád szava fordítja:
+   - **4Móz 33:55** (`6dc9594f3491`): „szálkákká lesznek a ti szemeitekben, és tövisekké a ti oldalaitokban”. A שֵׂךְ (H7899) a „szálka”, a „tövis” a צָנִין. A H7899 egyetlen bibliai előfordulása ez, vagyis a Károli sehol sem fordítja „tövis”-szóval.
+   - **Ez 2:6** (`171ef8a95332`): „bogácsok és tövisek”. A סָרָב (H5621) a „bogács”; ez is egyetlen előfordulás.
+   - **Jer 22:17** (`229dd6ee6883`): „ragadozásra és erőszak elkövetésére”. Az עֹשֶׁק (H6233) a „ragadozás”.
+   - A **Mt 11:12**-ben („erőszakoskodnak … az erőszakoskodók”) és a **Mik 7:4**-ben („tövisbokor” = מְסוּכָה) a mondat a Károli-szöveg szerint is igaz.
+
+   A sorok szó szerint követik a döntés szövegét, tehát ez nem a végrehajtás hibája: a döntés „ugyanaz a Károli-szó” előfeltevése a gépi blokklistára áll, a fordításra három versben nem. Az integrátornak kell eldöntenie, hogy a mondat így maradhat-e.
+
+**Megfigyelés, nem számolt tétel**
+
+- **Mik 7:4, a `7eb00fcea0d9` sor főmondata** (a tartományban nem változott): „a Károli „tövis” szócsaládjába tartozó szó ezekben a versekben a חֵדֶק szót fordítja”. A Mik 7:4-ben a Károli a חֵדֶק-et „tüske”-nek adja, a „tövisbokor” a מְסוּכָה. A főmondat így csak a Péld 15:19-re („tövises sövény”) áll biztosan. A forrás (`adat/jeloltek.tsv:781`) is így szól.
