@@ -12,6 +12,11 @@ csere nincs.
 A tábla kapuja betöltéskor fut: az olvasói alak átmegy a szókincs-kapun; a fölérendelt fogalomra csak a lap fejének
 neve („a tágabb kör”, a sablontábla `fej.tagabb` sora) áll; minden sor a döntésnapló egy élő sorára mutat (a
 motívum valamely indoklásának hash-ére).
+
+Az olvasói kapu (F283, DT-F241y 2. lépés): a lapra kerülő szövegben (olvasói alakban és olvasói alak nélküli
+indoklásban egyaránt) nem állhat Strong-szám a szó helyén (H vagy G és három-négy számjegy; HF49), és ha a szöveg minden döntésnapló-sora
+egyetlen versre szól (nincs „Összesítő sor N versre” előtagja N>1-gyel), nem állhat benne a versek többes száma
+(„ezekben a versekben”, „bennük”; HF89).
 """
 import hashlib
 import re
@@ -25,6 +30,9 @@ _HASH_RX = re.compile(r'[0-9a-f]{12}')
 _MEZO_ELVALASZTO = ' | '
 _HASH_HOSSZ = 12
 _TAGABB_RX = re.compile(r'(?<!\w)tágabb\s+\w+', re.I)
+# F283: a Strong-szám a szó helyén (HF49) és a versek többes száma egyetlen versre (HF89)
+_STRONG_RX = re.compile(r'(?<![\w/])[HG]\d{3,4}[a-zA-Z]?(?!\w)')
+_TOBBES_RX = re.compile(r'(?<!\w)(?:ezekben a versekben|e versekben|bennük)(?!\w)', re.I)
 
 
 def indok_hash(szoveg):
@@ -44,11 +52,27 @@ def lathato_reszek(indoklas_mezo):
     return {s for s in ki if s}
 
 
-class OlvasoiIndoklasok:
-    """A motívum olvasói indoklásai: hash → Kezi szöveg."""
+def egyversu(indoklas_mezo):
+    """Igaz, ha a döntésnapló-sor indoklása egyetlen versre szól: nincs „Összesítő sor N versre” előtagja N>1-gyel."""
+    from lapgen.bemenet import vizsgalt as vizsgalt_be   # körkörös import ellen
+    n, _zaro, _szoveg = vizsgalt_be.indoklas_bontas(indoklas_mezo.partition(_MEZO_ELVALASZTO)[0])
+    return n is None or n <= 1
 
-    def __init__(self, b, motivum, alakok):
-        self._b, self._motivum, self._alakok = b, motivum, alakok
+
+def olvasoi_hibak(szoveg, egy_vers):
+    """A lapra kerülő indoklás olvasói hibái (F283): Strong-szám a szó helyén; egyetlen versre szóló szövegben a versek
+    többes száma. Üres lista: a szöveg átmegy."""
+    ki = ['Strong-szám a szó helyén: %s' % m.group(0) for m in _STRONG_RX.finditer(szoveg)]
+    if egy_vers:
+        ki += ['többes szám egyetlen versre: „%s”' % m.group(0) for m in _TOBBES_RX.finditer(szoveg)]
+    return ki
+
+
+class OlvasoiIndoklasok:
+    """A motívum olvasói indoklásai: hash → Kezi szöveg; `egy`: a hash minden döntésnapló-sora egyetlen versre szól."""
+
+    def __init__(self, b, motivum, alakok, egy=None):
+        self._b, self._motivum, self._alakok, self._egy = b, motivum, alakok, egy or {}
 
     def lapra(self, szoveg, igehely):
         """(a lapra kerülő szöveg, bemenet, mező): az olvasói alak, ha van; különben az indoklás, ha átmegy a
@@ -56,6 +80,11 @@ class OlvasoiIndoklasok:
         h = indok_hash(szoveg)
         if h in self._alakok:
             return self._alakok[h], 'B76', 'olvasoi_indoklas'
+        hibak = olvasoi_hibak(szoveg, self._egy.get(h, False))
+        if hibak:
+            raise BemenetHiba('B76: %s %s: a lapra kerülő indoklásnak nincs olvasói alakja (hash %s), és olvasói hibát '
+                              'hordoz (%s): az olvasói-indoklás táblába (B76) kell a kézzel írt olvasói mondat (F283)'
+                              % (self._motivum.kod, igehely, h, '; '.join(hibak)))
         talalt = szokincs.talalatok(szoveg)
         if talalt:
             raise BemenetHiba('B76: %s %s: a lapra kerülő indoklásnak nincs olvasói alakja (hash %s), és belső szót '
@@ -75,12 +104,15 @@ def b76_olvasoi_indoklasok(b, motivum):
     if tagabb is None or tagabb not in szokincs.MASODIK_NEV:
         raise BemenetHiba('B76: a fölérendelt fogalom olvasói neve (a sablontábla fej.tagabb sora: %r) nem a '
                           'szókincs-kapu bevezetett neve (lapgen/szokincs.py MASODIK_NEV)' % tagabb)
-    elo = {}
+    elo, egy = {}, {}
     naplo = dontes_be.jeloltnaplo_tabla(b)
     i_id, i_ind = naplo.oszlop('id'), naplo.oszlop('indoklas')
     for sor in naplo.sorok:
+        egy_sor = egyversu(sor[i_ind])
         for resz in lathato_reszek(sor[i_ind]):
-            elo.setdefault(sor[i_id], set()).add(indok_hash(resz))
+            h = indok_hash(resz)
+            elo.setdefault(sor[i_id], set()).add(h)
+            egy[(sor[i_id], h)] = egy.get((sor[i_id], h), True) and egy_sor
     alakok, latott = {}, set()
     for sor in tabla.szotarak():
         azon, h, szoveg = sor['id'], sor['indoklas_hash'], sor['olvasoi_indoklas'].strip()
@@ -94,6 +126,10 @@ def b76_olvasoi_indoklasok(b, motivum):
                               'változott: az olvasói alak elavult)' % (azon, h))
         if not szoveg:
             raise BemenetHiba('B76: %s %s: üres olvasói indoklás' % (azon, h))
+        hibak = olvasoi_hibak(szoveg, egy[(azon, h)])
+        if hibak:
+            raise BemenetHiba('B76: %s %s: az olvasói indoklás olvasói hibát hordoz (F283): %s'
+                              % (azon, h, '; '.join(hibak)))
         talalt = szokincs.talalatok(szoveg)
         if talalt:
             raise BemenetHiba('B76: %s %s: az olvasói indoklás belső szót vagy egy fogalom második nevét hordoz: %s'
@@ -104,4 +140,4 @@ def b76_olvasoi_indoklasok(b, motivum):
                                   % (azon, h, tagabb, m.group(0)))
         if azon == motivum.kod:
             alakok[h] = szoveg
-    return OlvasoiIndoklasok(b, motivum, alakok)
+    return OlvasoiIndoklasok(b, motivum, alakok, {h: e for (azon, h), e in egy.items() if azon == motivum.kod})
