@@ -240,3 +240,10 @@ Három dolog nem zárult le: a `kiejt()` nem futott (fájlt nem írhatok, a modu
 **Megfigyelés, nem számolt tétel**
 
 - **Mik 7:4, a `7eb00fcea0d9` sor főmondata** (a tartományban nem változott): „a Károli „tövis” szócsaládjába tartozó szó ezekben a versekben a חֵדֶק szót fordítja”. A Mik 7:4-ben a Károli a חֵדֶק-et „tüske”-nek adja, a „tövisbokor” a מְסוּכָה. A főmondat így csak a Péld 15:19-re („tövises sövény”) áll biztosan. A forrás (`adat/jeloltek.tsv:781`) is így szól.
+
+## 5. A 2. ellenőrzés tételének javítása (DT-F283g; új ellenőrzés nélkül, K = 2 kimerült, az integrátor döntése)
+
+- A 4Móz 33:55, az Ez 2:6 és a Jer 22:17 sorában a DT-F283f záró mondata elmarad (a másik héber szót a Károli „szálka”, „bogács”, „ragadozás” szóval fordítja); a Mik 7:4 és a Mt 11:12 sorában marad. A három sor főmondata a Károli szerint igaz (צָנִין „tövisek”, סַלּוֹן „tövisek”, מְרוּצָה „erőszak”).
+- A Mik 7:4 + Péld 15:19 csoportsor főmondata a két versre külön szól (az ellenőr megfigyelése): „a Károli „tövis” szócsaládjába tartozó szó a Péld 15:19-ben („tövises sövény”) a חֵדֶק (chédek, „tüskebokor”) szót fordítja; a Mik 7:4-ben ugyanezt a szót „tüske” fordítja, a szócsalád szava („tövisbokor”) ott egy másik héber szót ad vissza. …” A חֵדֶק jelentése „tövisbokor” → „tüskebokor”, hogy ne ütközzön a Mik 7:4 „tövisbokor”-ával; a régi záró mondat a főmondatba olvadt.
+- A csoportépítési ok forrásszintű: N-F283a (`nyitott/uj/f283-indoklas-olvasoi.md`).
+`scope=4Móz 33:55, Ez 2:6, Jer 22:17, Mik 7:4, Péld 15:19, Mt 11:12 | forras=lekerdez.py karoli (Karoli_1908.tsv), TAHOT_kivonat.tsv | ts=2026-12-09`
