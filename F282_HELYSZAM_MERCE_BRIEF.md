@@ -17,7 +17,7 @@ kovetkezo: "az integrátor: a workflow-sor rátolása az ágra (naplok/F282_jele
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/KULSO_MODSZER_2026-12-09/fable_valasz.md, naplok/S2S4_FELMERES_2026-12-07.md, naplok/F267_olvasoi_talalatok.tsv, naplok/F267_hibafajtak.tsv, naplok/F267_jelentes.md, eszkozok/lapgen_gyors_proba.py, eszkozok/lapgen/hibafajta.py, eszkozok/lapgen/TERKEP.md]
 ir: [naplok/F282_jelentes.md, naplok/F282_kerdes.md, eszkozok/lapgen_helyszam.py, eszkozok/teszt_lapgen_helyszam.py, adat/lapgen_helyszam.tsv, eszkozok/lapgen_gyors_proba.py, eszkozok/push_elott.py, dontesek/uj/f282-helyszam-merce.md]
 fugg: []
-nem_fugg: [241, 245, 246, 251, 256, 263, 270, 278, 280, 283, 284, 285, 286]
+nem_fugg: [241, 245, 246, 251, 256, 263, 270, 278, 280, 283, 284, 285, 286, 291]
 ---
 
 # A lapon látható hibahelyek gépi száma (az új mérce)
