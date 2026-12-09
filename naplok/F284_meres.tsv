@@ -1,4 +1,4 @@
-# scope=helyenkénti döntés az F282 helylistája (294 hely) minden helyére, két lapkönyvtáron (TUDOMANYOS nézet): f284_alap (f430c2bc, külön munkafa, ~/.pardes/f284/alap) és f284_vege (dfbb39f2, a csomag végső kódja; a d826417f csak a TERKEP.md-ben tér el; ~/.pardes/f284/vege3) | forras=naplok/F267_olvasoi_talalatok.tsv × <lapok>/lexikon/<ID>_TUDOMANYOS.md + _nyom.tsv, eszkozok/lapgen_helyszam.py --hely-tsv | ts=2026-12-09T15:30
+# scope=helyenkénti döntés az F282 helylistája (294 hely) minden helyére, két lapkönyvtáron (TUDOMANYOS nézet): f284_alap (f430c2bc, külön munkafa, ~/.pardes/f284/alap) és f284_vege (0ffbb800, a csomag végső kódja; utána csak dokumentum és a sablontábla egy dontes mezője változik; ~/.pardes/f284/vege4) | forras=naplok/F267_olvasoi_talalatok.tsv × <lapok>/lexikon/<ID>_TUDOMANYOS.md + _nyom.tsv, eszkozok/lapgen_helyszam.py --hely-tsv | ts=2026-12-09T16:20
 konyvtar	lap	sor	kulcs	fajtak	sulyossag	osztaly	allapot	ok
 f284_alap	TEREMT-001	7	proza:negativ_kriterium	proza	S2	proza	elo	
 f284_alap	TEREMT-001	23	proza:kivonat	proza	S1	proza	elo	

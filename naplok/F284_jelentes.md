@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: az A csomag a saját alapjához (D13) 172 → 138 élő helyet hagy a három lapon, ebből **33 igazoltan eltűnt** (≥ 30), a G7 nélkül (DT-F284a); a G4, G5, G8 egyetlen helye sem maradt élő.
 
-`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/vege3 (dfbb39f2, a csomag végső kódja; a d826417f csak a TERKEP.md-ben tér el); helyenként: naplok/F284_meres.tsv | ts=2026-12-09T15:30`
+`scope=TEREMT-001, HAMART-001, ISTENTISZT-001 (TUDOMANYOS nézet), az F282 helylistája (294 hely) | forras=eszkozok/lapgen_helyszam.py a gyors próbákon: ~/.pardes/f284/alap (f430c2bc, külön munkafában) és ~/.pardes/f284/vege4 (0ffbb800, a csomag végső kódja; a vege3-mal (dfbb39f2) helyre azonos); helyenként: naplok/F284_meres.tsv | ts=2026-12-09T16:20`
 
 | lap | alap élő | vége élő | igazoltan eltűnt | „nem igazolt” lett |
 |---|---|---|---|---|
