@@ -12,7 +12,7 @@ from lapgen.megjelenites.md.elofordulas import FEJLEC_PARDES
 from lapgen.megjelenites.md.iro import (DETAILS_NYIT, DETAILS_ZAR, KOD_ZAR, LINK_NYIT, MERMAID_CSUCS_ZAR, MERMAID_GRAF,
                                         MERMAID_NYIT, SUMMARY_NYIT, SUMMARY_ZAR, lap_link_zar, mermaid_csucs_nyit,
                                         mermaid_el_nyit, mermaid_el_zar)
-from lapgen.szoveg import prov, prov_fuz
+from lapgen.szoveg import mondatkezdo, prov, prov_fuz
 
 AZONOSITO = 'kapcsolatok'
 AZONOSITO_KAPCSOLODO = 'kapcsolodo'
@@ -140,7 +140,9 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.tabla_elvalaszto(len(_FEJLEC))
         for s in m.sorok:
             iro.tabla_sor((ny.s('s7.hely', hely=s.forras), ny.s('s7.hely', hely=s.cel), _nev(ny, _TIPUS, s.tipus),
-                           _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes)))
+                           # a cella mondatkezdő alakban (F241 D19, F286 H:2763, H:2779–2791)
+                           _vagy_jel(ny, mondatkezdo(s.funkcio) if s.funkcio is not None else None),
+                           _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes)))
         iro.ures()
         _graf(iro, ny, m)
     # üres kapcsolattáblánál a „nincs” egyszer áll, az olvasói bekezdésben, és az Alátámasztás nem készül:

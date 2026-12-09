@@ -405,6 +405,9 @@ def _tanuk(iro, ny, tk):
                 else ny.s('s9.tanu.ki', tanu=t.tanu, mu=mu, hagyomany=hagyomany)
             if t.forras is TanuForras.CHAIN_LINEAGE:
                 mit = ny.s('s9.tanu.mit.egyutt', kapcsolat=t.kapcsolat)
+            elif len(t.targyalt) == 1:
+                # egy hely: egyes szám (F241 D19, F286 H:3049, H:3056)
+                mit = ny.s('s9.tanu.mit.targyalt.egy', kapcsolat=t.kapcsolat, hely=t.targyalt[0])
             elif t.targyalt:
                 mit = ny.s('s9.tanu.mit.targyalt', kapcsolat=t.kapcsolat, helyek=t.targyalt)
             else:

@@ -885,6 +885,7 @@ s9.tanu.ki	{tanu}, *{mu}* · {hagyomany}	tanu:lathato, mu:lathato, hagyomany:nev
 s9.tanu.ki.kor	{tanu}, *{mu}* · {hagyomany} · {kor}	tanu:lathato, mu:lathato, hagyomany:nev(tanu_hagyomany), kor:lathato	9	blokk_hatas_tanuk	-
 s9.tanu.mu.hely	{mu} {fejezet}.{resz}	mu:lathato, fejezet:szam, resz:szam	9	blokk_hatas_tanuk (a rabbinikus hivatkozás „fejezet.szakasz” alakja)	-
 s9.tanu.mit.targyalt	{kapcsolat} (Az értelmezett helyek: {helyek|; }.)	kapcsolat:lathato, helyek:lista(igehely)	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s9.tanu.mit.targyalt.egy	{kapcsolat} (Az értelmezett hely: {hely}.)	kapcsolat:lathato, hely:igehely	9	uj	F241 D19 (az egy helyes változat, F286 H:3049, H:3056; a gazda 8, az integrátor a PR-ban hagyja jóvá)
 s9.tanu.mit.egyutt	{kapcsolat} *(a helyeket együtt idézi)*	kapcsolat:lathato	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.tanu.forras.chain_lineage	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser)	-	9	uj	var
 s9.tanu.forras.chain_lineage.biblindex	Blidstein és munkatársai bibliai versláncokat gyűjtő adatbázisa (Chain Lineage Browser) és a BiblIndex	-	9	uj	var

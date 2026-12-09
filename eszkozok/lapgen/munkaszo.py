@@ -302,8 +302,25 @@ def _tabla_javit(sorok, szo, cella):
     for i in adatsorok:
         for k, v, azon in sorted(mondatok[i], reverse=True):
             if len(helyek[azon]) >= cella:
-                uj[i] = _csere(uj[i], k, v, _betujel(szamok[azon[1]]), JELOLES)
+                jel = _betujel(szamok[azon[1]])
+                uj[i] = _csere(uj[i], k, v, jel, JELOLES)
+                if sorok[i].szoveg[k:v].rstrip()[-1:] in (';', ',', '.'):
+                    uj[i] = _utana_nagybetu(uj[i], k + len(jel))
     return uj, jegyzetek
+
+
+_JEL_UTAN_RX = re.compile(r'(?:\s*\([a-z]{1,2}\))*\s*')
+
+
+def _utana_nagybetu(sor, poz):
+    """A jegyzetbe áthelyezett tagmondat után a cellában folytatódó szöveg új mondat (a jegyzet ponttal zárul): az első
+    betűje nagybetű (F241 D19, F286 H:2930–2955: „(e) szó szerint visszatér”). A hossz nem változik."""
+    m = _JEL_UTAN_RX.match(sor.szoveg, poz)
+    j = m.end()
+    c = sor.szoveg[j:j + 1]
+    if not c.islower() or len(c.upper()) != 1:
+        return sor
+    return KeszSor(sor.szoveg[:j] + c.upper() + sor.szoveg[j + 1:], sor.tartomanyok, sor.nyom)
 
 
 def tabla_jegyzetek(sorok, szo=None, cella=None):
