@@ -272,6 +272,14 @@ class MiertMondat(unittest.TestCase):
     def test_a_megmaradt_forrashely_tobb_parja_darabszammal(self):
         self.assertIn('az 1Móz 6:13 (két utalás, olvasói szavazat: 4, 5)', self._parokkal(((), (4, 5))))
 
+    def test_negativ_szavazat_tipografiai_minusszal_a_nulla_nulla(self):
+        """2. ellenőrzés 2.: −1 (U+2212) és 0; a globális számformázó nem változik."""
+        a = KB._ajanlas('TSK 1Móz 6:5 (1)', self.konyvek)
+        for ertek, vart in ((-1, '\u22121'), (0, '0')):
+            modell = KH.Miert(a.fajta, a.forrasok, a.cel, (ertek,), None, False, None)
+            self.assertIn('(olvasói szavazat: %s)' % vart, self._m('TSK 1Móz 6:5 (1)', 'Préd 7:29', modell))
+        self.assertNotIn('\u2212', self._m('TSK 1Móz 6:5 (1)', 'Préd 7:29'))
+
     def test_karoli_tars_szavazat_nelkul_is_marad(self):
         szoveg = self._parokkal(((3, 5), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
         self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (a '

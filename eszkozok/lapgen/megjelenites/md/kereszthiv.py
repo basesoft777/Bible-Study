@@ -75,6 +75,12 @@ def _par(ny, p):
     return ny.s('s6.min.par.karoli', a=p.forras, b=p.cel)
 
 
+def _szavazat(ny, x):
+    """A szavazat a lapon: a negatív érték tipográfiai mínuszjellel (U+2212, „−1”), a nulla „0”; csak itt, a globális
+    számformázó nem változik."""
+    return ny.s('szam', n=x) if x >= 0 else ny.s('s6.miert.szavazat.negativ', n=-x)
+
+
 def miert(ny, a):
     """A „Miért került a vizsgálatba” cella (a régi `szerep_kizart.jeloles_oka` kereszthivatkozásos ágai, a lap
     végleges alakjában)."""
@@ -90,7 +96,7 @@ def miert(ny, a):
     if a.szavazatok is not None:
         # a szavazatszám zárójelben áll, versszámnak nem olvasható (HF50); a modellben csak a TSK-táblából igazolt
         # szavazat áll, és a darabszám is csak akkor, ha a tábla szerint több utalás mutat erre a versre ugyanonnan
-        ertekek = tuple(ny.s('szam', n=x) for x in a.szavazatok)
+        ertekek = tuple(_szavazat(ny, x) for x in a.szavazatok)
         if a.utalas_db:
             reszletek.append(ny.s('s6.miert.szavazat.tobb', darab=szamnev(ny, a.utalas_db), ertekek=ertekek))
         else:
