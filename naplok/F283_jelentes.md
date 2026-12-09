@@ -50,7 +50,7 @@ A TEREMT-001 és az ISTENTISZT-001 lapja csak a `ts=b:` bemenet-hash jelölőben
 
 ## Code-review
 
-*Pótolva a javítókörben (`/code-review high`, a `f7913634..8b638c70` tartományon, 2026-12-09; modell: claude-opus-5-5). A független ellenőrzés előtt kellett volna futnia; ez a menetsorrend-hiba nem pótolható, a lelet-sorsokat a javítókör viszi.*
+*Pótolva a javítókörben (`/code-review high`, a `f7913634..05637c8c` tartományon (az F283.8 feje), 2026-12-09; modell: claude-opus-5-5). A független ellenőrzés előtt kellett volna futnia; ez a menetsorrend-hiba nem pótolható, a lelet-sorsokat a javítókör viszi.*
 
 | # | lelet | súly | sors |
 |---|---|---|---|
