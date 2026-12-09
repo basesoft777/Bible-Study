@@ -366,7 +366,7 @@ def _tanu_lab(ny, sorok):
         return ny.s('s9.tanu.lab.verslanc', forrasok=nevek)
     raise KapuHiba('9.: a tanúk forrásmondata a(z) %s forráskombinációra a mintaívben nincs (jóváhagyott alak: egy '
                    'forrás verslánc nélkül, több forrás verslánccal); a szerkesztő elé megy, a generátor nem találgat'
-                   % ', '.join(sorted(f.value for f in szerepel)))
+                   % (tuple(sorted(f.value for f in szerepel)),))
 
 
 def _tanuk(iro, ny, tk):

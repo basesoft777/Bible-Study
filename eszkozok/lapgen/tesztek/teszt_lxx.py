@@ -5,6 +5,7 @@ A HAMART-001 mai lapjának 5. szakasza 48 vers; az ítéletek és az összesít�
 nincs megállapítva 13, versszámozás miatt nem párosítva 1).
 """
 import re
+import sys
 import unittest
 
 import kozos
@@ -13,6 +14,11 @@ from lapgen.bemenet import lxx as lxx_be
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
 from lapgen.szoveg import MotivumId, kiiras
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 _MODELL = {}
 

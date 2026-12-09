@@ -237,7 +237,7 @@ class MiertMondat(unittest.TestCase):
         from unittest import mock
         forrasok = KB._ajanlas(fo_, self.konyvek).forrasok
         tabla = {f.kod: p for f, p in zip(forrasok, parok)}
-        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok',
+        with mock.patch.object(KH.kh_be, 'tsk_par_szavazatok',
                                side_effect=lambda _b, fs, _v: tuple(tabla[f.kod] for f in fs)):
             return self._m(fo_, vers)
 
@@ -338,7 +338,7 @@ class CimkeEsKapu(unittest.TestCase):
         from lapgen.szoveg import Igehely, kiiras
         a = KB._ajanlas(fo_, self.konyvek)
         van = (SimpleNamespace(cel=Igehely(vers)),) if karoli else ()
-        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=(tuple(tsk),)), \
+        with mock.patch.object(KH.kh_be, 'tsk_par_szavazatok', return_value=(tuple(tsk),)), \
                 mock.patch.object(KH.kh_be, 'b43_karoli_kh', return_value=(van, 0)):
             m = KH.ajanlas_miert(a, self.b, Igehely(vers))
         return kiiras(MD.miert(self.ny, m)).szoveg, m
@@ -380,7 +380,7 @@ class CimkeEsKapu(unittest.TestCase):
                 (KB.AjanlasFajta.TSK_KAROLI, (), True, False)):
             m = KH.Miert(fajta, (f,), None, None, None, False)
             van = (SimpleNamespace(cel=Igehely('Préd 7:29')),) if kar else ()
-            with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=(tsk,)), \
+            with mock.patch.object(KH.kh_be, 'tsk_par_szavazatok', return_value=(tsk,)), \
                     mock.patch.object(KH.kh_be, 'b43_karoli_kh', return_value=(van, 0)):
                 if igazolt:
                     KH._forras_kapu(self.b, m, ['Préd 7:29'])

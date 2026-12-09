@@ -43,7 +43,7 @@ _MEZO_ELVALASZTO = ' | '
 _NAPLO_RX = re.compile(r';\s*napló:')
 
 # a forrás-mező szerkezete (a régi `szerep_kizart.jeloles_oka` kereszthivatkozásos ágai)
-# a könyvrövidítés belső nagybetűje („ApCsel”) megengedett: a 14 forráshely nélkülinek látszó ISTENTISZT-001-sor oka ez volt
+# a könyvrövidítés belső nagybetűje („ApCsel”) megengedett: a 14 forráshely nélkülinek látszó próbalap-sor oka ez volt
 # (F284, 6.2; az adat a helyet rögzíti)
 _HELY_RX = re.compile(r'\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}(?:[A-Z][a-záéíóöőúüű]{1,5})? \d+:\d+(?:-\d+)?')
 _TOBB_RX = re.compile(r'TSK (%s(?:,\s*\d+:\d+(?:-\d+)?)+)' % _HELY_RX.pattern)
@@ -160,7 +160,7 @@ def b44_tsk(b, vers, kuszob):
     return tuple(ki)
 
 
-def b44_par_szavazatok(b, forrasok, vers_kodok):
+def tsk_par_szavazatok(b, forrasok, vers_kodok):
     """B44 — a forráshelyek → a sor verse(i) párjainak szavazatai a TSK-táblából, forráshelyenként a tábla sorrendjében:
     ({forráshely} -> a pár szavazatai). A lapon csak ez állhat szavazatként és darabszámként (F284, 1. ellenőrzés 1.);
     a nem szereplő pár üres listát ad. A tábla Károli-kulcsra váltva, mint a `b44_tsk`-ban."""

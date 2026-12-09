@@ -131,7 +131,7 @@ def _vegyes_miert(a, b, vers_kodok):
     forráshely nélküli alak (a forráshely nem igazolt, nem áll a cellában)."""
     forras = a.forrasok[0]
     kar = _karoli_igazolja(b, forras, vers_kodok)
-    tsk = kh_be.b44_par_szavazatok(b, (forras,), vers_kodok)[0] if a.fajta is AjanlasFajta.TSK_KAROLI else ()
+    tsk = kh_be.tsk_par_szavazatok(b, (forras,), vers_kodok)[0] if a.fajta is AjanlasFajta.TSK_KAROLI else ()
     if a.fajta is AjanlasFajta.KAROLI:
         return Miert(a.fajta, (forras,) if kar else (), a.cel, None, a.talalat, a.karoli_is)
     if tsk and kar:
@@ -147,7 +147,7 @@ def _forras_kapu(b, m, vers_kodok):
     """Gépi kapu (F241-K29): minden „… kereszthivatkozása innen: X” cella X-ét (minden forráshelyét) a címkében megnevezett
     tábla igazolja, különben a generálás bukik."""
     for f in m.forrasok:
-        tsk = bool(kh_be.b44_par_szavazatok(b, (f,), vers_kodok)[0])
+        tsk = bool(kh_be.tsk_par_szavazatok(b, (f,), vers_kodok)[0])
         kar = _karoli_igazolja(b, f, vers_kodok)
         if m.fajta is AjanlasFajta.TSK_KAROLI:
             ok, tabla = tsk and kar, 'a TSK-táblában és a Károli-KH megerősített soraiban'
@@ -159,7 +159,7 @@ def _forras_kapu(b, m, vers_kodok):
             continue
         if not ok:
             raise KapuHiba('6.: a cella forráshelye (%s → %s) nincs igazolva %s (a címke: %s)'
-                           % (f.kod, ', '.join(vers_kodok), tabla, m.fajta.value))
+                           % (f.kod, tuple(vers_kodok), tabla, m.fajta.value))
 
 
 def ajanlas_miert(a, b=None, vers=None):
@@ -177,14 +177,14 @@ def ajanlas_miert(a, b=None, vers=None):
 
 
 def _ajanlas_miert(a, b=None, vers=None):
-    """A jelölés oka a cellához. A szavazat és az utalások száma a TSK-táblából jön (`b44_par_szavazatok`: a forráshely
+    """A jelölés oka a cellához. A szavazat és az utalások száma a TSK-táblából jön (`tsk_par_szavazatok`: a forráshely
     → a sor verse pár), nem a jelölt-sor forrás-mezőjének csoportszintű listájából (F284, 1. ellenőrzés 1.): a
     darabszám csak akkor áll, ha egyetlen forráshelyről a TSK-tábla szerint több utalás mutat erre a versre. Ahol a
     pár a táblában nincs, szavazat nélküli a cella. `b`/`vers` nélkül (nem TSK-s ok) a modell szavazat nélküli."""
     szavazatok = utalas_db = None
     forrasok = tuple(a.forrasok)
     if a.szavazatok is not None and b is not None and vers is not None and a.forrasok:
-        parok = kh_be.b44_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
+        parok = kh_be.tsk_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
         # a cellában csak a TSK-ból igazolt forráshely áll (2. ellenőrzés 1.); ha egyik sem igazolt, a jelölt minden
         # forráshelye marad, szavazat nélkül
         igazolt = [(f, p) for f, p in zip(a.forrasok, parok) if p]
