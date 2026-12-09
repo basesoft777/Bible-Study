@@ -233,10 +233,32 @@ class MiertMondat(unittest.TestCase):
         modell = KH.Miert(a.fajta, a.forrasok, a.cel, (15, 18, 15), None, False, 3)
         self.assertIn('(három utalás, olvasói szavazat: 15, 18, 15)', self._m('TSK 1Móz 6:5 (20, 21)', 'Róm 10:12', modell))
 
-    def test_ket_forrashely_szavazatai_sorrendben_darabszam_nelkul(self):
-        szoveg = self._m('TSK 1Móz 6:12, 6:13 (3, 4, 2)', '1Pét 3:20')
-        self.assertIn('innen: az 1Móz 6:12 és 6:13 (olvasói szavazat: 3)', szoveg)
+    def _parokkal(self, parok, fo_='TSK 1Móz 6:12, 6:13 (3, 4, 2)', vers='1Pét 3:20'):
+        from unittest import mock
+        with mock.patch.object(KH.kh_be, 'b44_par_szavazatok', return_value=parok):
+            return self._m(fo_, vers)
+
+    def test_ket_forrashely_egyik_par_hianyzik_szavazat_nelkul(self):
+        """A szavazat nem köthető a forráshelyhez, ha csak az egyiknek van párja (code-review 1.)."""
+        szoveg = self._m('TSK 1Móz 6:12, 6:13 (3, 4, 2)', '1Pét 3:20')   # valós adat: 6:12 → 3, 6:13 → nincs
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
+        self.assertEqual(self._parokkal(((), (4,))),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13.')
+
+    def test_ket_forrashely_mindket_par_megvan_sorrendben(self):
+        self.assertEqual(self._parokkal(((3,), (4,))),
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (olvasói szavazat: '
+                         '3, 4).')
+
+    def test_tobb_forrashely_az_egyiknek_tobb_parja_szavazat_nelkul(self):
+        szoveg = self._parokkal(((3, 5), (4,)))
+        self.assertNotIn('szavazat', szoveg)
         self.assertNotIn('utalás,', szoveg)
+
+    def test_karoli_tars_szavazat_nelkul_is_marad(self):
+        szoveg = self._parokkal(((), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (a '
+                                 'Károli-kereszthivatkozások között is szerepel).')
 
     def test_a_tsk_tablaban_nem_allo_par_szavazat_nelkul_all(self):
         """Ha a (forráshely → vers) pár a TSK-táblában nincs, a szavazat nélküli alak áll."""

@@ -126,11 +126,14 @@ def ajanlas_miert(a, b=None, vers=None):
     szavazatok = utalas_db = None
     if a.szavazatok is not None and b is not None and vers is not None and a.forrasok:
         parok = kh_be.b44_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
-        lapos = tuple(x for p in parok for x in p)
-        if lapos:
-            szavazatok = lapos
-            if len(parok) == 1 and len(parok[0]) > 1:
+        # szavazat csak akkor áll, ha a forráshelyhez kötése egyértelmű: egy forráshelynél legalább egy igazolt pár
+        # (több pár: darabszámmal), több forráshelynél mindegyiknek pontosan egy igazolt párja (code-review 1.)
+        if len(parok) == 1 and parok[0]:
+            szavazatok = parok[0]
+            if len(parok[0]) > 1:
                 utalas_db = len(parok[0])
+        elif len(parok) > 1 and all(len(p) == 1 for p in parok):
+            szavazatok = tuple(p[0] for p in parok)
     return Miert(a.fajta, tuple(a.forrasok), a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
 
 
