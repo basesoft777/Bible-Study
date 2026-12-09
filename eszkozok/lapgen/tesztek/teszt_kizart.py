@@ -408,5 +408,35 @@ class Lap(unittest.TestCase):
             self.assertEqual(hivatkozott, set(fej), azonosito)
 
 
+class _SorMasolat:
+    """Egy nem csoportos döntésnapló-sor a súly méréséhez: csak a `_suly` által olvasott mezők."""
+    def __init__(self, versek):
+        self.versek = versek
+        self.igehely = None
+        self.jeloles = type('J', (), {'csoport_versszam': None})()
+
+
+class MotivumVersSuly(unittest.TestCase):
+    """F241-K25: a nem csoportos sor súlya a vizsgálat modellje szerint számol: a motívum versei nélkül, és egy vers
+    egyszer (a Júd 1:19-20 elutasított sor a motívum Júd 1:19 versét nem számolhatja)."""
+
+    def test_a_tartomany_sor_a_motivum_versen_kivul_szamit(self):
+        sor = _SorMasolat(('Júd 1:19', 'Júd 1:20'))
+        self.assertEqual(SZ._suly(sor, {}, frozenset({'Júd 1:19'}), set()), 1)
+
+    def test_a_mar_szamolt_vers_nem_szamit_ujra(self):
+        latott = set()
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:19', 'Júd 1:20')), {}, frozenset(), latott), 2)
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:20', 'Júd 1:21')), {}, frozenset(), latott), 1)
+
+    def test_motivum_vers_nelkul_a_sor_versszama(self):
+        self.assertEqual(SZ._suly(_SorMasolat(('Júd 1:3',)), {}, frozenset({'Júd 1:19'}), set()), 1)
+
+    def test_az_antrop001_3_szakasz_kapuja_atmegy(self):
+        """A bukás oka (a forrásösszeg 1730, a vizsgált versek 1729) megszűnt: a kapu nem dob."""
+        modell = SZ.kapu(SZ.szamit(_Korny('ANTROP-001')))
+        self.assertEqual(sum(n for _c, n in modell.forrasok), modell.egyen + modell.csoport + modell.nyitva)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

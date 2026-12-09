@@ -200,15 +200,19 @@ def _osszevon(sorok, hely=lambda s: s.igehely):
     return [(elso, hely(utolso).vers if utolso is not elso else None) for elso, utolso in ki]
 
 
-def _suly(s, egyedi):
-    """A sor versszáma a forráscsoport összegéhez: csoportos sornál a csoport egyedi versei (a vizsgálat modellje
-    szerint: a más csoportban is álló vers egyszer számít), különben a versek (a tartomány kibontva). A cella a
-    csoportos sor saját versszámát mondja (a forrás-mező szerint)."""
+def _suly(s, egyedi, bent, latott):
+    """A sor versszáma a forráscsoport összegéhez, a vizsgálat modellje szerint: csoportos sornál a csoport egyedi
+    versei (a más csoportban is álló vers egyszer számít); különben a sor versei (a tartomány kibontva) a motívum
+    versei nélkül (`bent`), és az a vers, amelyet más sor már számolt (`latott`), nem számít újra (F241-K25: a Júd
+    1:19-20 sor a motívum Júd 1:19 versét nem számolhatja). A cella a sor saját versszámát mondja (a forrás-mező
+    szerint), ezt a súly nem érinti."""
     if s.jeloles.csoport_versszam is not None:
         if s.igehely not in egyedi:
             raise KapuHiba('a 3. szakasz csoportos sora (%s) nincs a vizsgálat modelljében' % s.igehely.kod)
         return egyedi[s.igehely]
-    return len(s.versek)
+    uj = [vers for vers in dict.fromkeys(s.versek) if vers not in bent and vers not in latott]
+    latott.update(uj)
+    return len(uj)
 
 
 def szamit(korny):
@@ -225,6 +229,7 @@ def szamit(korny):
     leiras_alakok = ok_leiras_cellaalakok(b)
     egyedi = dict(v.csoport_egyedi)
     csoport_elso = dict(v.csoport_elso)
+    latott_versek = set()
 
     konyvek = b63_konyvek(b)
 
@@ -294,7 +299,7 @@ def szamit(korny):
     for c in CSOPORT_REND:
         if not csoportonkent[c]:
             continue
-        versszam = sum(_suly(s, egyedi) for s in csoportonkent[c])
+        versszam = sum(_suly(s, egyedi, v.bent_kodok, latott_versek) for s in csoportonkent[c])
         forrasok.append((c, versszam))
         if c in KH_CSOPORTOK:
             tablak.append(CsoportTabla(csoport=c, sorok_szama=len(csoportonkent[c]), versszam=versszam, sorok=(),
