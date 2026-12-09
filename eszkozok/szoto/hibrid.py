@@ -180,6 +180,10 @@ _k('hisz', 'hivé', 'hivének', 'higyj', 'higyjetek', 'hitt', 'hittek', 'hivén'
 # F270 (F241-K9 1., az integrátor mérése): a „hív” négy ritka alakja a lexikon-/szabályágon rossz tőre ment (hívni→hívni, hívák→hívák,
 # hívám→hívá, híván→hí; 1Móz 4:26, 1Kir 18:26, Zsolt 116:4, ApCsel 22:16); igekötős alakot nem érint (ige=False)
 _k('hív', 'hívni', 'hívák', 'hívám', 'híván', 'hívj', 'hívnám', 'hívlak')
+# F241-K36 (HF95, H:2190, H:2199): a lexikon-ág önmagára vitte az „elveszessek” alakot, a szabály-ág a „ragadománynyal”
+# -nyal ragját nem választotta le (a mai alak „ragadománnyal” lett); a HAMART-001 4.10 címszava ragozott alak volt
+_k('elveszt', 'elveszessek', ige=True)
+_k('ragadomány', 'ragadománynyal')
 _k('visz', 'vivé', 'vivék', 'vivének', 'vigye', 'vidd', 'vitt', 'vitte', 'vivén', ige=True)
 _k('ő', 'néki', 'nékik', 'vele', 'velök', 'velük', 'őnéki', 'őnékik', 'őtet', 'őket', 'őt', 'ővele', 'ő', 'hozzá', 'reá')
 _k('én', 'nékem', 'engem', 'engemet', 'velem', 'énnékem')

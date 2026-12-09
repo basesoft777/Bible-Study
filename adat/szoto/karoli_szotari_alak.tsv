@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:c7078d005f1c2f95c4cf7875a1087934991ac5091854ecb47171903b8397e6ff) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-07T06:58Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:87de45b100bc65ec0e6f3a91fc074b49f4fc6913ae969144b25ecd3441aa38d0) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-09T23:31Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -19974,7 +19974,7 @@ elveszem	elvesz	elvesz	vesz		szabaly	modell_ellenorizetlen
 elveszendőnek	elveszendőnek	elveszendőnek			lexikon		
 elveszesse	elveszesse	elveszesse			lexikon		
 elveszessed	elveszesse	elveszesse			lexikon		
-elveszessek	elveszessek	elveszessek			lexikon		
+elveszessek	elveszt	elveszt			kivetel		
 elveszessem	elveszesse	elveszesse			lexikon		
 elveszessen	elveszesse	elveszesse			lexikon		
 elveszessenek	elveszesse	elveszesse			lexikon		
@@ -49292,7 +49292,7 @@ ragadnak	ragad	ragad			szabaly	modell_ellenorizetlen
 ragadod	ragad	ragad			szabaly	modell_ellenorizetlen	
 ragadomány	ragadomány	ragadomány			lexikon		
 ragadománya	ragadomány	ragadomány			lexikon		
-ragadománynyal	ragadománynyal	ragadománnyal			szabaly	modell_ellenorizetlen	
+ragadománynyal	ragadomány	ragadomány			kivetel		
 ragadománynyá	ragadomány	ragadomány			szabaly	modell_ellenorizetlen	
 ragadományokat	ragadomány	ragadomány			lexikon		
 ragadományra	ragadomány	ragadomány			lexikon		
