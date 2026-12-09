@@ -1,6 +1,6 @@
 # F286 — záró friss olvasás a három próbalapon: jelentés
 
-**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: a lapon látható hibahelyek száma laponként **TEREMT 16 → 24, HAMART 45 → 115, ISTENTISZT 12 → 55 (73 → 194)**. A friss olvasás **144 új helyet** talált (T 19, H 80, I 45), ebből **36 S1**. A Z19-lista mérce szerint élő 73 helyéből 24 valójában javult, csak a mérce nem látja; 49 él tovább, és él a mérce által „nem igazolt” H:2599 is (50).
+**A szerkesztő szava:** „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” — a mért eredmény: a lapon látható hibahelyek száma laponként **TEREMT 16 → 24, HAMART 45 → 115, ISTENTISZT 12 → 55 (73 → 194)**. A friss olvasás **144 új helyet** talált (T 19, H 80, I 45), ebből **36 S1**. **A 36 S1-ből 27 igazolt hamis**, 9 nem hamis, 0 nem eldönthető (9.). A 9 nem hamis hely nélkül a szám 185 (T/H/I 22/110/53). A Z19-lista mérce szerint élő 73 helyéből 24 valójában javult, csak a mérce nem látja; 49 él tovább, és él a mérce által „nem igazolt” H:2599 is (50).
 
 **Mért lelet:** 194 látható hibahely a három lapon (73-at mutatott a mérce). A növekedés oka nem romlás. 133 új hely már a Z19-kori lapon is ott állt, csak a Z19 olvasása nem jelölte. 11 új hely a Z19 óta került a lapra; ebből 3 S1 (T:853, I:808, I:1423). ⛔ F241-K35 (lent, 6.).
 
@@ -155,6 +155,66 @@ A DT1126 szerint egyik lap sem kiadható: a listájukon élő hely van.
 - A 33 nem ellenőrzött S1 az olvasó ítélete.
 - A KIZARASOK nézetet nem olvastam: a brief és a Z19 is a TUDOMANYOS nézetet kérte.
 
+## 9. Az új S1 helyek ellenőrzése a repó adatával (az integrátor kérésére, F241-K35 után)
+
+`scope=a 36 új S1 hely (naplok/F286_olvasoi_talalatok.tsv, s1_itelet oszlop) | forras=élő lekérés helyenként: a mai lap sora (~/.pardes/f286/main), adat/elofordulasok.tsv, jeloltek.tsv, kapcsolatok.tsv, konkordancia/TAHOT_kivonat.tsv, Karoli_1908.tsv, BDB_teljes_unabridged.tsv, Strong_szotar.tsv, Macula héber, SECE, tW, TSK, Vulgata_Clementina; 3 friss opus alágens, azonos utasítással | ts=2026-12-09`
+
+**Eredmény: 36 S1-ből 27 igazolt hamis, 9 nem hamis, 0 nem eldönthető a repóból.**
+
+Forrásosztály szerint:
+
+| osztály | igazolt hamis | nem hamis |
+|---|---|---|
+| adat (BDB/Thayer/SECE-idézet, `idezet:B<nn>`) | 12 | 3 |
+| sablon | 6 | 3 |
+| próza | 6 | 1 |
+| indoklás-mező | 1 | 0 |
+| ismeretlen (kulcs nélkül) | 2 | 2 |
+| **összesen** | **27** | **9** |
+
+- **Az adat-eredetű igazolt hamis helyek:** a H:1094, H:1335, H:1480 és a H:1804 két helye. A lap itt hűen adja a forrás hibás alakját (BDB-könyvfeloldás, Thayer-elírás), a javítás az adat-konverzió dolga (vö. N280).
+- **A H:964–972 öt táblasora:** a 4. szakasz áttekintő táblája. Az adat `strong` mezőjében fő szóként álló sorokat számolja, a TAHOT viszont a szót több motívumhelyen igazolja. Ez a K10 számolási szabályának (a TAHOT szerint) megsértése.
+- **A 9 nem hamis hely:** az olvasó tévedett. A 2. és a 4. szakasz számaiban benne maradnak, a 185-ös szám nélkülük számol.
+
+| hely | osztály | ítélet | forrás | indok |
+|---|---|---|---|---|
+| H:457 | `proza` | **igazolt hamis** | adat/elofordulasok.tsv: HAMART-001 5Móz 28:18; lap 7., 664., 931. sor | Az adat felveszi az 5Móz 28:18-at (a föld szavával, 664., 931. sor), a 7. sor viszont kivétel nélkül kizárja a szövetség rendjében kimondott átkot: a lap két helye ellentmond, a hamis mondat a 7. sorban áll. |
+| H:675 | `sablon` | **igazolt hamis** | lap 679–853. sor (a táblázat sorai) | A cím alatti táblázatnak 176 adatsora van (egy eset egy sor), a „182 eset” nem egyezik a látható táblázattal. |
+| H:662 | `proza` | **igazolt hamis** | adat/jeloltek.tsv: HAMART-001 Luk 12:33; konkordancia/Karoli_1908.tsv: Luk 12:33 | A Luk 12:33 indoka „Moly rágása…”, a Károli-vers „sem a moly meg nem emészti”: a test enyészetéről szóló oszlopba nem illik példának. |
+| H:939 | `indoklas_mezo` | **igazolt hamis** | konkordancia/Karoli_1908.tsv: Róm 8:20, Róm 8:21 | A Károliban a 8:21 folytatja a 8:20-at („Azzal a reménységgel…”), nem fordítva. |
+| H:954 | `sablon` | **igazolt hamis** | adat/elofordulasok.tsv: HAMART-001 strong mező; lap 680., 692., 695. sor | A ra, az álá és az ával csak tematikus helyek strong-értéke, a 680., 692. és 695. sor szerint nem a motívum lexémái: a „hordozza” ellentmond a lapnak és az adatnak. |
+| H:964 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: Jer 12:4, Jer 23:10, Hós 4:3 (H0056) | A TAHOT szerint a szó három motívumhelyen áll (az 1324. sor is), a tábla 2-t ír, mert az adatban csak 2 sor fő szava a H0056. |
+| H:965 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Móz 4:11, 5:29, 12:3, 5Móz 28:18, Ez 12:19 (H0127) | A TAHOT további motívumhelyeken is igazolja a szót (az 1363. sor 17-et sorol), a „10” csak a fő szavas sorok száma. |
+| H:967 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Móz 3:17, 5:29 (H0779) | A TAHOT szerint a szó az 1Móz 3:17-ben és az 5:29-ben is áll: 6 hely (1469. sor), nem 4. |
+| H:968 | `ismeretlen` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: Hós 10:8 H2403; adat/elofordulasok.tsv: HAMART-001 Hós 10:8 | A TAHOT szerint a chattát a Hós 10:8-ban is áll, 2 helyen, nem 1-en; az 1 abból jön, hogy az adat strong mezőjében a Hós 10:8-nál H6975 áll. |
+| H:969 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Móz 6:11 (H2555) | A TAHOT szerint a szó az 1Móz 6:11-ben is áll (fő szava H7843): 13 hely (1587. sor), nem 12. |
+| H:970 | `ismeretlen` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Móz 3:17 H6093; adat/elofordulasok.tsv: HAMART-001 1Móz 3:16 | A TAHOT szerint az iccávón az 1Móz 3:17-ben is áll, az adat is „mindháromszor ebben a láncban (1Móz 3:16, 3:17, 5:29)”: 3 hely, nem 2. |
+| H:972 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Móz 8:21, Jer 6:7, 12:4, 23:10 (H7451) | A TAHOT szerint a szó további négy motívumhelyen áll, a tábla „1” értéke hamis. |
+| H:975 | `ismeretlen` | **nem hamis** | adat/elofordulasok.tsv: HAMART-001 Gal 3:13-14 | Az adatban a Gal 3:13-14 egyetlen hely; az 1060. sor ugyanennek két versét sorolja, az 1 hely helyes. |
+| H:976 | `ismeretlen` | **nem hamis** | adat/elofordulasok.tsv: HAMART-001 Zsid 6:7-8 | Az adatban a Zsid 6:7-8 egyetlen hely; az 1085. sor ugyanennek két versét sorolja, az 1 hely helyes. |
+| H:1094 | `adat` | **igazolt hamis** | konkordancia/Strong_szotar.tsv: H7045; Macula héber: G2671 megfeleltetés | A Thayer-forrás כְּלָלָה-t ír, ilyen lemma nincs; a Macula a κατάρα-t 23-szor a H7045 קְלָלָה-hoz illeszti: elírás (adat-eredetű). |
+| H:1200 | `adat` | **igazolt hamis** | konkordancia/BDB_teljes_unabridged.tsv: H2254 „II. חָבַל act corruptly”; Macula: Mik 2:10, Préd 5:5 | A διαφθείρω-hoz illesztett előfordulás a II. חָבַל („romlottan cselekszik”), a „zálogba venni” a rossz homonim jelentése. |
+| H:1216 | `adat` | **igazolt hamis** | konkordancia/SECE_G_teljes.tsv: G2671; Macula: G2671 megfeleltetés | A Macula a κατάρα-t a H0423 אָלָה-hoz illeszti, a H5927-hez egyszer sem: a lap a SECE עָלָה alakját rossz Strong-számhoz kötötte. |
+| H:1335 | `adat` | **igazolt hamis** | konkordancia/Karoli_1908.tsv: Ézs 3:27; konkordancia/TAHOT_kivonat.tsv: Ézs 3:27 H0056 | Az 1Sám 3 a 21. versnél véget ér; a kapuk gyásza az Ézs 3:26 (Károli 3:27): a BDB-forrás „1 Samuel” könyvfeloldása hibás (adat-eredetű). |
+| H:1480 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 1Sám 26:19 H0779 | Az 1Sám 26:29 nincs, az אָרַר az 1Sám 26:19-ben áll (a lap 734. sora is): adat-eredetű elírás. |
+| H:1804 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: 2Kir 18:25 H7843; BDB: H7843 | A BDB „Isa 36:10 … = 18:25” helye a 2Kir 18:25, a lap Ézsaiáshoz köti („nincs ilyen vers”). |
+| H:1804 | `adat` | **igazolt hamis** | konkordancia/TAHOT_kivonat.tsv: Zsolt 57:1 H0516 | A Példabeszédeknek nincs 57. fejezete; az altashét-felirat a Zsolt 57:1: a BDB-forrás „Prov” feloldása hibás. |
+| H:1835 | `adat` | **nem hamis** | konkordancia/tW_szocikkek.tsv: kt/justice (H2555) | A címke a tW szócikk címe, amely a H2555-öt felsorolja; a 4.3 a címkéket szócikkcímként adja, nem jelentésként. |
+| H:1843 | `adat` | **nem hamis** | konkordancia/tW_szocikkek.tsv: other/lust (H7843) | A tW „lust, passion, desire” szócikke felsorolja a H7843-at; szócikkcím, nem jelentés. |
+| H:2374 | `sablon` | **nem hamis** | adat/elofordulasok.tsv: HAMART-001 (49 sor) | Az adatban 49 hely van, a 2309. sor 48-a ószövetségi vers, nem hely: nincs ellentmondás. |
+| H:3077 | `proza` | **igazolt hamis** | adat/elofordulasok.tsv: HAMART-001 Ez 7:23, 8:17, 12:19, 28:16 | Az adatban Ezékieltől négy hely tartozik a motívumhoz, az Ez 28:16 negyedik tárggyal: a „három tárggyal” hamis. |
+| I:808 | `sablon` | **igazolt hamis** | konkordancia/BDB_teljes_unabridged.tsv: H8034 (lap 831. és 835. sor) | A BDB H8034-szócikke az 1Móz 4:26-ot a 3. pontban, az 1Kir 18:24-et a 4. pontban idézi (a lap 831. és 835. sora is), így a jelentéspont azonosítható. |
+| I:831 | `adat` | **nem hamis** | konkordancia/BDB_teljes_unabridged.tsv: H8034 („26:35”); lap 210. sor | A BDB szövegében „26:35” áll, a lap betű szerint idézi, és a jelölés címe (1Móz 26:25) meg a 210. sori lábjegyzet kimondja, hogy sajtóhiba. |
+| I:1050 | `sablon` | **igazolt hamis** | konkordancia/Karoli_1908.tsv: 2Móz 33:19, 2Móz 34:5; ISTENTISZT-001_nyom.tsv: s4.p14.rejtett.sor | A 2 „meg nem talált” hely a 2Móz 33:19 és a 34:5, a Károliban ott „az Úr nevét”, ill. „nevén kiáltá” áll, a „név” szóra keresés mindkettőt megtalálja. |
+| I:1071 | `proza` | **igazolt hamis** | adat/elofordulasok.tsv: ISTENTISZT-001 1Kir 18:24–26; lap 835. sor | Az 1Kir 18:25–26 a Baál nevével is előfordulás, a BDB 4. pontja az Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez sorolja: a két határ nem ugyanaz. |
+| I:1450 | `proza` | **igazolt hamis** | adat/elofordulasok.tsv: ISTENTISZT-001 1Kir 18:25, 18:26 | Az adat a motívumban tartja az 1Kir 18:25–26-ot, ahol a név után nem az Úr neve áll (a lap 1482. sora: „kimondott kivétel”), a mondat kivétel nélküli szabályként hamis. |
+| I:1454 | `proza` | **igazolt hamis** | adat/kapcsolatok.tsv: ISTENTISZT-001 2Móz 33:19 → 2Móz 34:5 | A magas bizonyosságú kapcsolatok között a 2Móz 33:19 → 34:5 nem genezisbeli, és több genezisbeli kapcsolat a Genezisen belül marad. |
+| I:1186 | `sablon` | **nem hamis** | konkordancia/TSK_kereszthivatkozasok.tsv: Zak 13:9 → Róm 10:12; adat/jeloltek.tsv: ISTENTISZT-001 Róm 10:12 | A TSK-ban a Zak 13:9 → Róm 10:12 (18) és az ApCsel 2:21 → Róm 10:12 (29) is áll, a jelölt sor forrásai közt mindkettő; a mondat igaz, az egyiket nevezi meg. |
+| I:1423 | `sablon` | **igazolt hamis** | konkordancia/Vulgata_Clementina.tsv: 1Móz 4:26, 1Móz 12:8, Jóel 2:32, ApCsel 2:21; lap 1426. sor | A Vulgata mindkét szövetségben az invoc- szócsaládot használja (ApCsel 2:21, Jóel 2:32 „invocaverit”, 1Móz 4:26 „invocare”), a lap táblázata szerint is 4/4 és 12/13. |
+| T:150 | `sablon` | **nem hamis** | adat/elofordulasok.tsv: TEREMT-001 Luk 8:31, Jel 9:11, 11:7, 17:8 (funkcio) | Az adat funkció-mezője mind a négy helyen „bezárt mélység”; a 19. sor a verscselekményről szól, a hely kategóriáját nem cáfolja. |
+| T:853 | `sablon` | **igazolt hamis** | adat/elofordulasok.tsv: TEREMT-001 Jób 38:16, Jób 38:30, Zsolt 42:8 (jelentes_szam) | A három hely jelentes_szam mezője üres (a lap 857. sora: 2 helyhez nincs jelentés), a Zsolt 135:6 bizonytalan (774. sor): nem minden helyen egyértelmű. |
+| T:1152 | `proza` | **nem hamis** | konkordancia/Karoli_1908.tsv: 1Móz 1:2, Péld 8:27 | A kifejezés az 1Móz 1:2-ben és a Péld 8:27-ben áll; a megjelölés kétértelmű (a Péld 8:24-ben nincs), de nem hamis. |
+
 ## Zárás
 
 - **Elkészült:** `naplok/F286_olvasoi_talalatok.tsv` (207 sor), `adat/lapgen_helyszam.tsv` (a mai lapon: 16/45/12, a K27-döntésekkel az `ok` cellákban), ez a jelentés.
@@ -165,5 +225,6 @@ A DT1126 szerint egyik lap sem kiadható: a listájukon élő hely van.
   - K27: 4/4 eltűnt (a H:2599 él);
   - K32: 9/10 javult, a H:3260 él.
 - **Kapuk:** `lapgen_helyszam.py --kapu` a mai lapon: rendben. A `push_elott.py --gyors` eredménye a PR-ban.
-- **Nyitott:** F241-K35 (`var`).
+- **S1-ellenőrzés (9.):** 36-ból 27 igazolt hamis, 9 nem hamis.
+- **F241-K35:** (2a) T:853, I:808, I:1423 → F291 (az integrátor); (1) és (2b) a szerkesztőre vár; a mérce nem bővül.
 - **PR:** a merge az integrátoré.
