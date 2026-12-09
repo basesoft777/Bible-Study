@@ -26,15 +26,16 @@ Kapcsolók:
     --tsv FILE      minden találat: lap nezet fajta sor oszlop kulcs reszlet
     --peldak N      fajtánként és lapon az első N találat kiírása (alap 5)
 
-Zajos detektorok (F282): az `ISMETLES`, `ALLITAS_SZAM` és `SZAMKEZDET` találatai nem számítanak a laponkénti összegbe és a
-BUKÁS-döntésbe (a mért zaj: a három lapon kb. 90 találat, jórészt nem hiba); a kimenetben külön sorban megmaradnak
+Zajos detektorok (F282): az `ISMETLES` és az `ALLITAS_SZAM` találatai nem számítanak a laponkénti összegbe és a
+BUKÁS-döntésbe (a mért zaj: a három lapon kb. 90 találat, jórészt nem hiba); a `SZAMKEZDET` az összegben marad (F282.7:
+a mai 3 találata, a `d13.bent.miert*` sorok táblacellái, nem az F241-K1 (3) zaja: valódi mondatkezdő számok); a kimenetben külön sorban megmaradnak
 („zajos detektor, nem számít: …”), a `--tsv` fájlban is. A fajtatábla ezeket `*`-gal jelöli.
 
 Helyszám (F282): a lapok kész szövegére a `lapgen_helyszam` is lefut (a Z19 helylista még élő helyei, laponként), és a végén kiírja
 a laponkénti `elo` számot. Ez tájékoztató sor, nem kapu: a kapu a `lapgen_helyszam.py --kapu` (push_elott.py).
 
 Kilépési kód: 1, ha a BUKIK lapok bármelyikén van (nem zajos) találat, az --osszevet eltérést talált, vagy a generálás bukott;
-más lap találata csak JELZÉS; 2 hívási hiba; különben 0. (F282 óta a zajos detektor találata nem ad 1-et; előtte adott.)
+más lap találata csak JELZÉS; 2 hívási hiba; különben 0. (F282 óta az `ISMETLES` és az `ALLITAS_SZAM` találata nem ad 1-et; előtte adott.)
 """
 import argparse
 import io
@@ -53,8 +54,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LAPOK = ('TEREMT-001', 'HAMART-001', 'ISTENTISZT-001')
 BUKIK = LAPOK   # ezeken a lapokon a találat bukás; más lapon csak jelzés
-# F282: a zajos detektorok (a találatuk jórészt nem hiba); nem számítanak az összegbe és a bukás-döntésbe, a kimenetben külön sorban állnak
-ZAJOS = ('ISMETLES', 'ALLITAS_SZAM', 'SZAMKEZDET')
+# F282: a zajos detektorok (a találatuk jórészt nem hiba; a SZAMKEZDET nem, l. a modul docstringjét); nem számítanak az összegbe és a bukás-döntésbe, a kimenetben külön sorban állnak
+ZAJOS = ('ISMETLES', 'ALLITAS_SZAM')
 NEZETEK = ('TUDOMANYOS', 'KIZARASOK')
 ALAP_KIMENET = os.path.join('~', '.pardes', 'gyors_proba')
 SABLONTABLA = os.path.join(ROOT, 'adat', 'lapgen_sablonok.tsv')
@@ -314,7 +315,8 @@ def zajos_szamok(eredmeny):
 
 
 def helyszam_kiir(kimenet, azonositok):
-    """F282: a Z19 helylista még élő helyei a kész lapokon, laponként (`lapgen_helyszam`); tájékoztató sor, nem kapu."""
+    """F282: a Z19 helylista még élő helyei a kész lapokon, laponként (`lapgen_helyszam`); tájékoztató sor, nem kapu. Bármilyen hiba
+    (import, hiányos nyom `KeyError`-ja, olvasás) egy „HELYSZÁM: nem mérhető (…)” sor; a gyors próba nem szakad meg."""
     azonositok = [i for i in azonositok if i in LAPOK]
     if not azonositok:
         return
@@ -322,11 +324,11 @@ def helyszam_kiir(kimenet, azonositok):
         import lapgen_helyszam
         d = lapgen_helyszam.merd(kimenet, azonositok=tuple(azonositok))
         elo = lapgen_helyszam.elo_laponkent(d)
-    except (lapgen_helyszam.BemenetHiba, OSError) as hiba:
-        print('FIGYELEM helyszám nem mérhető: %s' % hiba)
+        szoveg = ', '.join('%s %d' % (lapgen_helyszam.LAP_BETU[i], elo[i]) for i in azonositok)
+    except Exception as hiba:   # a tájékoztató sor semmilyen hibánál sem dönthet a próba kimenetéről
+        print('HELYSZÁM: nem mérhető (%s: %s)' % (type(hiba).__name__, hiba))
         return
-    print('HELYSZÁM (a Z19 helylista még élő helyei a lapon): %s' % ', '.join(
-        '%s %d' % (lapgen_helyszam.LAP_BETU[i], elo[i]) for i in azonositok))
+    print('HELYSZÁM (a Z19 helylista még élő helyei a lapon): %s' % szoveg)
 
 
 def main(argv=None):
