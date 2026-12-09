@@ -10,6 +10,7 @@ import dataclasses
 import datetime
 import os
 import re
+import unicodedata
 import unittest
 
 import kozos
@@ -414,6 +415,56 @@ class _SorMasolat:
         self.versek = versek
         self.igehely = None
         self.jeloles = type('J', (), {'csoport_versszam': None})()
+
+
+class G4Mondatok(unittest.TestCase):
+    """F284, G4 (HF57, HF61, HF81): a keresett szó és a SECE-sor a lap szóírásával áll (nem nyers Strong-kóddal);
+    szótári alak híján a 3.1 kódja is névelővel áll (1. ellenőrzés 2., 3.)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen.bemenet import szavak as szavak_be
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.ny = bemenet.nyelv(cls.b)
+        cls.kiejtes = szavak_be.kiejtes(cls.b)
+
+    def _szavak(self, *kodok):
+        from lapgen.szoveg import Strong
+        return tuple(SZ._szonev(self.kiejtes, Strong(k)) for k in kodok)
+
+    def _jegyzet(self, *kodok):
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md import kizart as md_kizart
+        from lapgen.szoveg import kiiras
+        g = SimpleNamespace(fajta=VizsgaltJegyzetFajta.KERESES_KORPUSZ, szavak=self._szavak(*kodok),
+                            korpuszok=(self.b.kulcs('B04', 'korpusz', 'TAGNT'),))
+        return unicodedata.normalize('NFC', kiiras(md_kizart.jegyzet(self.ny, g)).szoveg)
+
+    def test_a_3_1_egy_szo(self):
+        self.assertEqual(self._jegyzet('G1941'),
+                         'Forrás: keresés az ἐπικαλέω (epikaleó) szóra; a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_1_tobb_szo(self):
+        szoveg = self._jegyzet('G1941', 'G2704')
+        self.assertEqual(szoveg, 'Forrás: keresés az ἐπικαλέω (epikaleó) és a καταφθείρω (kataftheiró) szóra; '
+                                 'a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_1_szotari_alak_nelkul_a_kod_nevelovel_all(self):
+        self.assertEqual(self._jegyzet('G9999'), 'Forrás: keresés a G9999 szóra; a STEPBible görög szövege (TAGNT).')
+
+    def test_a_3_2_a_sece_sor_gorog_es_heber(self):
+        from lapgen.megjelenites.md.szocikkek import szo_iras
+        from lapgen.szoveg import Strong, kiiras
+        for kod, kulcs, vart in (
+                ('G1944', 's4.p7.nincs_lista.gorog',
+                 '**ἐπικατάρατος (epikataratosz)**<sup class="strong" title="G1944">G1944</sup> — *a forrás nem '
+                 'tárgyalja* *(a SECE szólista nem ad hozzá héber megfelelőt)*'),
+                ('H0423', 's4.p7.nincs_lista.heber',
+                 '**אָלָה (álá)**<sup class="strong" title="H0423">H0423</sup> — *a forrás nem tárgyalja* '
+                 '*(a SECE szólista nem ad hozzá görög megfelelőt)*')):
+            szo = SZ._szonev(self.kiejtes, Strong(kod))
+            szoveg = kiiras(self.ny.s(kulcs, szo=szo_iras(self.ny, szo), strong=szo.strong)).szoveg
+            self.assertEqual(unicodedata.normalize('NFC', szoveg), unicodedata.normalize('NFC', vart))
 
 
 class MotivumVersSuly(unittest.TestCase):
