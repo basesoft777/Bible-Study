@@ -46,22 +46,23 @@ class A1_ParralBiroVersek(unittest.TestCase):
     def test_ismert_rossz_kezi_eset_16(self):
         m = self.modell['ISTENTISZT-001']
         sz = dataclasses.replace(m.szamlalo, egyezo=13, szocsalad=2, eltero=0, minusz=1)
-        self.assertIn('Ezek 16 ószövetségi versében', self._szoveg(dataclasses.replace(m, szamlalo=sz, par_minusz=1)))
+        self.assertIn('E szó 16 ószövetségi versében', self._szoveg(dataclasses.replace(m, szamlalo=sz, par_minusz=1)))
         # a par_minusz nélkül (a régi viselkedés) 15
-        self.assertIn('Ezek 15 ószövetségi versében', self._szoveg(dataclasses.replace(m, szamlalo=sz, par_minusz=0)))
+        self.assertIn('E szó 15 ószövetségi versében', self._szoveg(dataclasses.replace(m, szamlalo=sz, par_minusz=0)))
 
     def test_valodi_istentiszt_16(self):
         m = self.modell['ISTENTISZT-001']
         self.assertEqual(m.par_minusz, 1)
         sz = m.szamlalo
         self.assertEqual(sz.egyezo + sz.szocsalad + sz.eltero + sz.minusz, 16)
-        self.assertIn('Ezek 16 ószövetségi versében', self._szoveg(m))
+        self.assertIn('E szó 16 ószövetségi versében', self._szoveg(m))
 
     def test_ismert_jo_hamart_es_teremt_valtozatlan(self):
-        for az, n in (('HAMART-001', 14), ('TEREMT-001', 35)):
+        # DT-F280b (F280.19, 1.5): egy szónál „E szó”, több szónál „E szavak” az „Ezek” helyett
+        for az, n, e in (('HAMART-001', 14, 'E szavak'), ('TEREMT-001', 35, 'E szó')):
             m = self.modell[az]
             self.assertEqual(m.par_minusz, 0, az)
-            self.assertIn('Ezek %d ószövetségi versében' % n, self._szoveg(m), az)
+            self.assertIn('%s %d ószövetségi versében' % (e, n), self._szoveg(m), az)
 
     def test_a_hid_foka_a_regi_szamon(self):
         m = self.modell['ISTENTISZT-001']

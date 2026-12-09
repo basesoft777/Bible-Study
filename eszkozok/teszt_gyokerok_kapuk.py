@@ -88,6 +88,21 @@ class AllitasAdat(unittest.TestCase):
         e = A.meres_szoveg('Ehhez a motívumhoz nincs rögzített kapcsolat.', AlAdat({'kapcs': 0}))
         self.assertEqual(allapotok(e), [('NINCS_KAPCS', 0, 0, A.EGYEZIK)])
 
+    def test_k13_k14_regi_es_uj_mondat(self):
+        """F280.25: a 4.13/4.14 mondata a régi és az új generátor alakjában is mérve (régi többes, új többes, új egyes)."""
+        ad = AlAdat({'k13_keves': 11, 'k14_osszes': 15, 'k14_kulcs': 2})
+        regi = A.meres_szoveg('A többi 11 szó 3 helynél kevesebben áll, ezért nem következtetünk.\n'
+                              'Ilyen kulcsszava a motívum 15 szava közül 2-nak van: x.\n', ad)
+        self.assertEqual(allapotok(regi), [('K13_KEVES', 11, 11, A.EGYEZIK), ('K14_KULCS', 15, 15, A.EGYEZIK),
+                                           ('K14_KULCS', 2, 2, A.EGYEZIK)])
+        uj = A.meres_szoveg('A többi 11 szó egyenként kevesebb mint 3 helyen áll, ezért nem.\n'
+                            'Ilyen kulcsszava a motívum 15 szava közül 2 szónak van: x.\n', ad)
+        self.assertEqual(allapotok(uj), allapotok(regi))
+        egy = A.meres_szoveg('A maradék egy szó kevesebb mint 3 helyen áll, ezért nem.\n', AlAdat({'k13_keves': 1}))
+        self.assertEqual(allapotok(egy), [('K13_KEVES_EGY', 1, 1, A.EGYEZIK)])
+        rossz = A.meres_szoveg('A maradék egy szó kevesebb mint 3 helyen áll.\n', AlAdat({'k13_keves': 2}))
+        self.assertEqual(allapotok(rossz), [('K13_KEVES_EGY', 1, 2, A.ELTER)])
+
     def test_kapcsolat_osszegzes_es_tipusok(self):
         szov = ('56 kapcsolat 42 helyet köt össze: 43 párhuzam, 7 kontraszt, 6 variáns; 26 magas, 30 alacsonyabb '
                 'bizonyosságú.')

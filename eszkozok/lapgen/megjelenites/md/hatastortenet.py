@@ -261,18 +261,23 @@ def _usz(iro, ny, u):
         raise KapuHiba('9.: az újszövetségi tábla a lánc ószövetségi táblája nélkül nem nevezheti meg a láncot')
     konyv = ny.nev(_LANC_KONYV, u.mag_hely.konyv) if not szopar else None
     n, e = len(u.sorok), u.egyezo
+    # a záró mondat nulla esete (e == 0) külön sor: „a Vulgata egyiknél sem …”, nem „közülük 0 esetében” (DT-F280b, HF112);
+    # a nulla sorban nincs `e` paraméter
+    szamok = dict(n=n, e=e) if e else dict(n=n)
     if szopar:
         if u.tematikus or u.szo_nelkul:
             raise KapuHiba('9.: a szópáros újszövetségi bevezető a szó nélküli helyek kimaradását nem tudja kimondani')
-        bevezeto = ny.s('s9.usz.bevezeto.szopar', n=n, e=e)
+        bevezeto = ny.s('s9.usz.bevezeto.szopar' if e else 's9.usz.bevezeto.szopar.nulla', **szamok)
     elif any(h not in u.tematikus for h in u.szo_nelkul):   # nem tematikus szó nélküli kapcsolat is (DT1028, F241r)
-        bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul', helyek=u.szo_nelkul, konyv=konyv, n=n, e=e)
+        bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul' if e else 's9.usz.bevezeto.szo_nelkul.nulla',
+                        helyek=u.szo_nelkul, konyv=konyv, **szamok)
     elif u.tematikus:
-        bevezeto = ny.s('s9.usz.bevezeto.tematikus', helyek=u.tematikus, konyv=konyv, n=n, e=e)
+        bevezeto = ny.s('s9.usz.bevezeto.tematikus' if e else 's9.usz.bevezeto.tematikus.nulla',
+                        helyek=u.tematikus, konyv=konyv, **szamok)
     elif n == 1:   # egy szócsalád: a „közül 1 esetében” keret helyett (az integrátori átolvasás B része)
         bevezeto = ny.s('s9.usz.bevezeto.egy' if e else 's9.usz.bevezeto.egy.elter', konyv=konyv)
     else:
-        bevezeto = ny.s('s9.usz.bevezeto', konyv=konyv, n=n, e=e)
+        bevezeto = ny.s('s9.usz.bevezeto' if e else 's9.usz.bevezeto.nulla', konyv=konyv, **szamok)
     K.olvasoi_bekezdes(iro, bevezeto)
     fejlec = (ny.s('s9.usz.fejlec.szo'), ny.s('s9.usz.fejlec.vulgata'), ny.s('s9.usz.fejlec.valtozat'),
               ny.s('s9.usz.fejlec.lxx.szopar') if szopar else ny.s('s9.usz.fejlec.lxx', konyv=konyv),

@@ -924,7 +924,7 @@ def _hamis_masik(cs_sorok, szo_all):
     if not parok:
         return ki
     kulcs_szoveg = ' '.join(str(_ertek(e[2], nev) or '') for cs in cs_sorok
-                            for e in _hivasok(cs, ('s4.p14.kulcs', 's4.p14.modszer'))
+                            for e in _hivasok(cs, ('s4.p14.kulcs', 's4.p14.modszer', 's4.p14.modszer.mind'))
                             for nev in ('szo', 'nevek'))
     kulcsszavas = {st for szo, st in parok if szo in kulcs_szoveg}
     for cs in cs_sorok:
@@ -1229,7 +1229,7 @@ def _halo_min(cs_sorok):
     return ki
 
 
-_HID_PAR = re.compile(r'(\bEzek ' + _SZAM_RX + r' ószövetségi versében)')
+_HID_PAR = re.compile(r'(\bE(?:zek| szavak| szó) ' + _SZAM_RX + r' ószövetségi versében)')
 _HID_GYEREK = (re.compile(_SZAM_RX + r' versben ugyanazt a szót használja, mint az Újszövetség'),
                re.compile(_SZAM_RX + r' versben ugyanannak a szócsaládnak egy másik tagját'),
                re.compile(_SZAM_RX + r' versben mást'))

@@ -50,7 +50,10 @@ def megfelelok(iro, ny, modell, keret, szo_iras, szo_nevelovel):
     else:
         mondatok = [ny.s('s4.p13.lelet.nincs', n=m.hely_szam, m=len(m.csaladok), legfeljebb=konfig.KAROLI_MIN_HELY - 1)]
     if m.tobbi:
-        mondatok.append(ny.s('s4.p13.tobbi', k=m.tobbi, minimum=konfig.KAROLI_MIN_HELY))
+        if m.tobbi == 1:   # „A maradék egy szó” (DT-F280b, HF105)
+            mondatok.append(ny.s('s4.p13.tobbi.egy', minimum=konfig.KAROLI_MIN_HELY))
+        else:
+            mondatok.append(ny.s('s4.p13.tobbi', k=m.tobbi, minimum=konfig.KAROLI_MIN_HELY))
     if m.merheto:
         kov = []
         if m.allando:
@@ -85,11 +88,13 @@ def kovetkezo(ny, m):
 
 def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
-    mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
-                     nevek=tuple(ny.s('s4.p14.kulcs', szo=nevelovel(k.szavak),
-                                      kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
-                                 for k in m.kulcsok),
-                     szakasz=szakasz, pont=pont)]
+    nevek = tuple(ny.s('s4.p14.kulcs', szo=nevelovel(k.szavak), kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
+                  for k in m.kulcsok)
+    if m.kulcsok and len(m.kulcsok) == m.szavak_szama:   # minden szónak van kulcsszava: a „többi szó” mondata elmarad (DT-F280b, HF126)
+        mondatok = [ny.s('s4.p14.modszer.mind', minimum=konfig.KAROLI_KULCS_MIN_SOR, nevek=nevek)]
+    else:
+        mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
+                         nevek=nevek, szakasz=szakasz, pont=pont)]
     # egy mennyiség, egy hely (az integrátor, 2026-12-01, 4.14 (A1)): a rejtett és a hamis párhuzam száma csak a
     # törzsben áll; a bevezető a hiányt mondja ki, és a hamis párhuzamnál a csak itt álló mögött-adatot adja
     if not m.rejtett:

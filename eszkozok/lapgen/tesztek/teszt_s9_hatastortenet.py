@@ -132,10 +132,11 @@ class Szamok(unittest.TestCase):
         u = modell(HAMART).usz
         self.assertEqual([h.kod for h in u.szo_nelkul], ['Jel 22:3'])
         (tem,) = bevezeto(u)
-        self.assertIn('a Jel 22:3 helyeken a kapcsolat tematikus, ezek nélkül.', tem)
+        # DT-F280b (F280.19, 1.7): „kivéve, ahol a kapcsolat tematikus, e szavak nélkül: Jel 22:3.”
+        self.assertIn('kivéve, ahol a kapcsolat tematikus, e szavak nélkül: Jel 22:3.', tem)
         (szn,) = bevezeto(dataclasses.replace(u, szo_nelkul=(Igehely('Mt 5:3'), Igehely('Jel 22:3'))))
-        self.assertIn('a Mt 5:3, Jel 22:3 helyeken a kapcsolat a motívum jellegzetes szava nélküli, ezek nélkül.', szn)
-        self.assertEqual(tem.split(' ezek nélkül. ', 1)[1], szn.split(' ezek nélkül. ', 1)[1])
+        self.assertIn('kivéve, ahol a kapcsolat a motívum jellegzetes szava nélküli, e szavak nélkül: Mt 5:3, Jel 22:3.', szn)
+        self.assertEqual(tem.split(' nélkül: Jel 22:3. ', 1)[1], szn.split(' nélkül: Mt 5:3, Jel 22:3. ', 1)[1])
 
 
 # A korábbi `Regresszio.test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap` törölve (az integrátor, 2026-12-01): a régi

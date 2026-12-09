@@ -474,9 +474,12 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
         iro.cimsor(3, ny.s(ny.kulcs('cim.szocikkek.nyelv', nyelv),
                            szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak)))
     iro.ures()
-    K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
-                                 szakasz=szakasz, elso=min(_nyelvi_szamok(keret, nyelv)),
-                                 utolso=max(_nyelvi_szamok(keret, nyelv))))
+    pontok = dict(szakasz=szakasz, elso=min(_nyelvi_szamok(keret, nyelv)), utolso=max(_nyelvi_szamok(keret, nyelv)))
+    if len(resz.szavak) == 1:   # „A motívumot hordozó görög szó” (DT-F280b, HF94, HF104)
+        K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv, 'egy'), szo=szo_iras(ny, resz.szavak[0]), **pontok))
+    else:
+        K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
+                                     **pontok))
     for pont in resz.pontok:
         if pont not in _PONTOK:
             continue   # a pont megjelenítője még nem készült el (részleges lap); a láthatóságot a modell adja (O70)
