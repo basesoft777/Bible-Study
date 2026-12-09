@@ -112,7 +112,7 @@ def _attekintes(iro, ny, szakasz, modell, keret):
         iro.tabla_sor((szo_iras(ny, sor.szo), sor.jelentes.magyar if sor.jelentes.magyar is not None
                        else ny.s('jel.nincs'), tars, ny.s('s4.szam', n=sor.helyek)))
     iro.ures()
-    resz = ny.s('s4.att.labjegyzet.resz.' + _hiv_nyelv(keret, konfig.PONT_LXX_HID))
+    resz = ny.s(ny.kulcs('s4.att.labjegyzet.resz', _hiv_nyelv(keret, konfig.PONT_LXX_HID)))
     _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz, resz=resz,
                         **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(HATASTORTENET),
                         hat_nev=ny.s('cim.hatastortenet.rovid')))
