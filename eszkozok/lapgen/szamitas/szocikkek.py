@@ -247,6 +247,20 @@ class _Forrasok:
                     ki.append(v)
         return tuple(ki)
 
+    def szo_helyei(self, strong):
+        """A motívum azon helyeinek (sorainak) száma, amelyeken a szó áll, a `szo_versei` szabályával (F241 D19, F286
+        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál a sor valamelyik versében a TAHOT
+        szerint áll (a fő-szó mező soronként egy kulcsszót tart). A görög szónál a TAGNT nem számol: a mai szabály marad."""
+        return sum(1 for s in self.sorok if self.szo_soron(s, strong))
+
+    def szo_soron(self, sor, strong):
+        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy héber szónál a sor valamelyik versében a TAHOT
+        szerint."""
+        if strong in sor.strongok:
+            return True
+        karoli = bemenet.b07_karoli(self.b)
+        return strong.heber and any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
+
     def lxx_osszevetes(self):
         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
         if self._lxx is None:
@@ -387,7 +401,7 @@ def _attekintes(f, szavak):
         ki.append(AttekintoSor(
             szo=f.szo(strong), jelentes=f.jelentes(strong),
             tars=lxx_sz.tars_szo(f, tars[0])[0] if tars is not None else None, tars_versek=tars[1] if tars is not None else 0,
-            helyek=sum(1 for s in f.sorok if strong in s.strongok)))
+            helyek=f.szo_helyei(strong)))
     return tuple(ki)
 
 
@@ -423,7 +437,8 @@ def _versenkenti(f, nyelv, sajat):
         helyek = egy = tobb = 0
         nem_egy = []
         for sor, cella in cellak:
-            if strong not in sor.strongok:
+            # a hely a `szo_helyei` szabályával számít (F241 D19, F286 H:2140: a 4.9 és az áttekintő tábla száma egyezik)
+            if not f.szo_soron(sor, strong):
                 continue
             helyek += 1
             jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]

@@ -134,8 +134,17 @@ def _jelentes(ny, sor):
     if len(sor.jelentes) == 1:
         return _jelentes_token(ny, sor.jelentes[0], True)
     return ny.s('e2.jelentes.tokenek', tokenek=tuple(
-        ny.s('e2.jelentes.tokenenkent', strong=t.strong, tartalom=_jelentes_token(ny, t, False))
+        _tokenenkent(ny, sor, 'e2.jelentes.tokenenkent', t.strong, _jelentes_token(ny, t, False))
         for t in sor.jelentes))
+
+
+def _tokenenkent(ny, sor, kulcs, strong, tartalom):
+    """Egy szó tartalma a több szavas cellában: a szó a versbeli alakjával és kiejtésével (a Kulcsszó oszlop alakja), ha a
+    sorban áll; különben a Strong-számmal (F241 D19, F286 I:184–199: a Strong-szám a szó helyén nem olvasható)."""
+    alak = next((a for a in sor.alakok if a.strong == strong), None)
+    if alak is None:
+        return ny.s(kulcs, strong=strong, tartalom=tartalom)
+    return ny.s(ny.kulcs(kulcs, 'szo'), szo=_alak(ny, alak), tartalom=tartalom)
 
 
 def _ubs_glossza(ny, g, strong):
@@ -187,8 +196,8 @@ def _ubs(ny, cella, sor):
     if len(tartalmak) == 1:
         return tartalmak[0][1] if tartalmak[0][1] is not None else ny.s('e2.ubs.nincs_hozzarendeles')
     return ny.s('e2.ubs.tokenek', tokenek=tuple(
-        ny.s('e2.ubs.tokenenkent', strong=strong,
-             tartalom=tartalom if tartalom is not None else ny.s('e2.ubs.nincs_hozzarendeles.token'))
+        _tokenenkent(ny, sor, 'e2.ubs.tokenenkent', strong,
+                     tartalom if tartalom is not None else ny.s('e2.ubs.nincs_hozzarendeles.token'))
         for strong, tartalom in tartalmak))
 
 
