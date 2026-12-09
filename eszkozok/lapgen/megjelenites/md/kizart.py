@@ -179,11 +179,13 @@ def _okok(iro, ny, m):
 def _tabla(iro, ny, t, szakasz, jegyzetek):
     """Egy forráscsoport táblája és alatta a jegyzetei. `jegyzetek`: [(mondat, sorszám, megjegyzések)] a szakaszra
     folyamatos számozással (a hívó listája; itt bővül)."""
-    if t.versszam != t.sorok_szama:
-        iro.sor(ny.s('k3.csoport.cim.vers', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=t.sorok_szama,
-                     v=t.versszam))
+    # az eset a tábla látható sora: az összevont döntésnapló-sorok egy esetet adnak (F241 D19, F286 H:675: „182 eset” a 176
+    # soros tábla fölött)
+    n = len(t.sorok) or t.sorok_szama
+    if t.versszam != n:
+        iro.sor(ny.s('k3.csoport.cim.vers', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=n, v=t.versszam))
     else:
-        iro.sor(ny.s('k3.csoport.cim', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=t.sorok_szama))
+        iro.sor(ny.s('k3.csoport.cim', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=n))
     iro.ures()
     iro.tabla_sor(tuple(ny.s(k) for k in _TABLA_FEJLEC))
     iro.tabla_elvalaszto(len(_TABLA_FEJLEC))
