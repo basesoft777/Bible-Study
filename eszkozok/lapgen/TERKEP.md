@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-149 modul (ebből 54 teszt); 1144 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1112. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+149 modul (ebből 54 teszt); 1143 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1112. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -368,7 +368,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s6.hatokor`(4): md/kereszthiv:_hatokor
 - `s6.hely`(1): hibafajta:(modul); md/kereszthiv:_minosites,megjelenit; md/kizart:_hely
 - `s6.indok`(1): md/kereszthiv:_indok; md/kizart:indok_cella
-- `s6.miert`(17): md/kereszthiv:(modul),miert
+- `s6.miert`(16): md/kereszthiv:(modul),miert
 - `s6.min`(26): md/kereszthiv:(modul),_minosites,_par,indok_cella,min_olvasoi; md/kizart:(modul),indok_cella
 - `s6.motivum`(1), `s6.strong`(2): md/kereszthiv:indok_darab
 - `s6.olvasoi`(2): md/kereszthiv:olvasoi
