@@ -110,6 +110,13 @@ def _heber(ny, h):
     return ny.s('d12.szo', alak=h.alak, kiejtes=h.kiejtes)
 
 
+def magyarazat(ny, sorok):
+    """A tábla alatti magyarázat: versenként egy sor az alap; ha egy vers több sorban áll, a mondat ezt is kimondja
+    (F284, 4.3)."""
+    tobb_sor = len({sor.vers for sor in sorok}) < len(sorok)
+    return ny.s('s5.magyarazat.tobb_sor' if tobb_sor else 's5.magyarazat')
+
+
 def megjelenit(iro, modell, keret, forrasok):
     ny = keret.ny
     K.szakasz_cim(iro, keret, AZONOSITO)
@@ -123,7 +130,7 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.tabla_sor((ny.s('s5.vers', vers=sor.vers), _lxx(ny, sor), _heber(ny, sor.heber), _gorog(ny, sor.gorog),
                        ny.s(ny.kulcs('s5.itelet', sor.itelet.value))))
     iro.ures()
-    iro.sor(ny.s('s5.magyarazat', szakasz=keret.rend.sorszam(_HATASTORTENET)))
+    iro.sor(magyarazat(ny, modell.sorok))
     iro.ures()
     mondatok = osszesites(ny, modell.szamlalo)
     if mondatok:

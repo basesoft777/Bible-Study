@@ -315,6 +315,44 @@ class ForrasAllapotMondat(unittest.TestCase):
             HB.b73_peshitta(b)
 
 
+class TanuForrasMondat(unittest.TestCase):
+    """F284, 4.7: a tábla alatti forrásmondat csak a „Forrás” oszlopban ténylegesen álló forrásokat nevezi meg; egy
+    forrásnál „forrása”, többnél „forrásai”; a verslánc-mondat csak a Chain Lineage Browser mellett áll."""
+
+    @staticmethod
+    def _sorok(*forrasok):
+        return [type('T', (), {'forras': f})() for f in forrasok]
+
+    def _lab(self, *forrasok):
+        return szoveg(MD._tanu_lab(ny(), self._sorok(*forrasok)))
+
+    def test_egy_forras_verslanc_nelkul(self):
+        self.assertEqual(self._lab(TanuForras.HCF, TanuForras.HCF),
+                         '*A tanúk forrása: a HistoricalChristianFaith kommentár-adatbázis. Az összefoglaló mondat a '
+                         'forrásszövegen ellenőrizve áll a táblázatban. A tanúk szövegét a szócikk nem idézi.*')
+
+    def test_tobb_forras_verslanccal(self):
+        lab = self._lab(TanuForras.HCF, TanuForras.GLOSSA, TanuForras.CHAIN_LINEAGE)
+        self.assertTrue(lab.startswith('*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis, a Glossa '
+                                       'Ordinaria jegyzetei és a Chain Lineage Browser. '), lab)
+        self.assertIn('a versláncok adata (szerző, mű, század, nyelv, az együtt idézett versek) a lekérdezés '
+                      'megismétlésével ellenőrizve. A tanúk szövegét a szócikk nem idézi. A Chain Lineage Browser '
+                      'bibliai hivatkozásai a BiblIndexből valók', lab)
+        self.assertNotIn('Sefaria', lab)
+
+    def test_a_sefaria_a_masodik(self):
+        lab = self._lab(TanuForras.CHAIN_LINEAGE, TanuForras.GLOSSA, TanuForras.SEFARIA, TanuForras.HCF)
+        self.assertIn('a HistoricalChristianFaith kommentár-adatbázis, a Sefaria, a Glossa Ordinaria jegyzetei és a '
+                      'Chain Lineage Browser.', lab)
+
+    def test_egy_forras_verslanccal_es_tobb_forras_anelkul(self):
+        self.assertTrue(self._lab(TanuForras.CHAIN_LINEAGE).startswith('*A tanúk forrása: a Chain Lineage Browser. '))
+        self.assertIn('a versláncok adata', self._lab(TanuForras.CHAIN_LINEAGE))
+        lab = self._lab(TanuForras.HCF, TanuForras.SEFARIA)
+        self.assertTrue(lab.startswith('*A tanúk forrásai: a HistoricalChristianFaith kommentár-adatbázis és a Sefaria. '))
+        self.assertNotIn('verslánc', lab)
+
+
 class Mondatok(unittest.TestCase):
     """A „Mit mutat” cella mondatai, a két mintalapon nem álló ágakkal együtt (a régi `_egyesites_mondat`,
     `_visszhang_mondat_lxx`)."""
