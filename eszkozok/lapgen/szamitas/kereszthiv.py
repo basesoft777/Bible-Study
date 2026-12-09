@@ -48,8 +48,8 @@ class MinPar:
 
 @dataclasses.dataclass(frozen=True)
 class Miert:
-    """A jelölés oka: a gyűjtemény, a forrásverse(i), a célhely, a szavazatszámok ((tól, ig) párok), a forráshely
-    TSK-találatainak száma, és hogy a Károli is ajánlja-e."""
+    """A jelölés oka: a gyűjtemény, a forrásverse(i) (TSK-nál a táblából igazoltak), a célhely, a szavazatok (a TSK-táblából
+    igazolt egész számok), a forráshely TSK-találatainak száma, és hogy a Károli is ajánlja-e."""
     fajta: AjanlasFajta
     forrasok: Tuple[Igehely, ...]
     cel: Optional[Igehely]
