@@ -17,6 +17,7 @@ kovetkezo: "Te: a PR lapnézése (HAMART 4.8 három sora, a Kolofon dátumai) é
 olvas: [adat/visszhang_megfelelok.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/SEMA.md, naplok/F270_kerdes.md, naplok/F270_jelentes.md]
 ir: [adat/visszhang_megfelelok.tsv, adat/lapgen_sablonok.tsv, adat/ismert_helyi_bukasok.tsv, naplok/F274_jelentes.md, nyitott/uj/f274-b38-iras.md]
 fugg: []
+nem_fugg: [292]
 ---
 
 # A B38 négy elavult sora a BDB írott alakjával (F241-K12)

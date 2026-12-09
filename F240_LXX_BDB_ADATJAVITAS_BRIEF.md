@@ -14,7 +14,7 @@ munka: adat
 olvas: [IRANY.md, adat/SEMA.md, adat/grammatikai_strongok.tsv, adat/kulso/lxx_bridge.tsv, adat/forditasok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_aranyminta.tsv, konkordancia/BDB_teljes_unabridged.tsv, "konkordancia/Macula_heber_*.tsv", konkordancia/LXX_OS/, konkordancia/Strong_szotar.tsv, eszkozok/grammatikai_strongok_general.py, eszkozok/sqlite_epit.py, eszkozok/bdb_adatblokk.py, eszkozok/bdb_psi_javit.py, eszkozok/bdb_jelolt/hu_illeszt.py, eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/bdb_vers_jelentes.py, adat/bdb_szakaszok.tsv, naplok/F34_M0_felmeres.md]
 ir: [F240_LXX_BDB_ADATJAVITAS_BRIEF.md, naplok/F240_dontesek.md, adat/grammatikai_strongok.tsv, adat/lxx_strong_javitas.tsv, adat/forditasok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_aranyminta.tsv, adat/SEMA.md, konkordancia/BDB_teljes_unabridged.tsv, eszkozok/grammatikai_strongok_general.py, eszkozok/lxx_strong_javitas.py, eszkozok/bdb_konyvketto_javit.py, eszkozok/olvaso_szerver/bdb_vers_jelentes.py, adat/bdb_vers_jelentes.tsv, eszkozok/sqlite_epit.py, eszkozok/bdb_adatblokk.py, eszkozok/ellenoriz.py, "eszkozok/teszt_lxxbdb*.py", "naplok/LXXBDB_*", naplok/F240_jelentes.md, nyitott/uj/lxx-bdb-adatjavitas-213252.md, dontesek/uj/lxx-bdb-adatjavitas-213252.md]
 fugg: []
-nem_fugg: [7, 101, 106, 122, 133, 134, 135, 137, 138, 139, 147, 153, 154, 164, 231, 233, 235, 236]
+nem_fugg: [7, 101, 106, 122, 133, 134, 135, 137, 138, 139, 147, 153, 154, 164, 231, 233, 235, 236, 292]
 helyi_gep: igen
 ---
 

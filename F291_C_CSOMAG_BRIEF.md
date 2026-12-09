@@ -17,7 +17,7 @@ kovetkezo: "indítás: a 241 tervező gazda 6 (VPS), az F285 merge-e és a main-
 olvas: [naplok/F241_IRANYITAS.md, naplok/F285_jelentes.md, naplok/F285_kerdes.md, eszkozok/lapgen/TERKEP.md, .claude/commands/lap-javit.md, adat/SEMA.md, tematikus_lezart/HAMART-001*, tematikus_lezart/naplok/HAMART-001*]
 ir: [naplok/F291_jelentes.md, naplok/F291_kerdes.md, eszkozok/bdb_jelolt/, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/bdb_szakaszok.tsv, adat/szoto/, adat/szotar_hu_javitas.tsv, adat/visszhang_tanuk.tsv, adat/lap_javitasok.tsv, adat/lapgen_sablonok.tsv, lexikon/HAMART-001_TUDOMANYOS.md, dontesek/uj/f291-c-csomag.md]
 fugg: [285]
-nem_fugg: [286]
+nem_fugg: [286, 292]
 ---
 
 # A C csomag: az F285 után maradt adatoldali okok (F241-K34)
