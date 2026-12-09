@@ -248,3 +248,4 @@ Három dolog nem zárult le: a `kiejt()` nem futott (fájlt nem írhatok, a modu
 - A csoportépítési ok forrásszintű: N-F283a (`nyitott/uj/f283-indoklas-olvasoi.md`).
 `scope=4Móz 33:55, Ez 2:6, Jer 22:17, Mik 7:4, Péld 15:19, Mt 11:12 | forras=lekerdez.py karoli (Karoli_1908.tsv), TAHOT_kivonat.tsv | ts=2026-12-09`
 - Az integrátor átnézése után két szóváltozás a Mik 7:4-csoportsoron (új ellenőrzés nélkül, az integrátor döntése): a חֵדֶק jelentése „tüskebokor” → „tövis” (az `adat/glosszak_heber_hu.tsv` fő glosszája, H2312; a „tövisbokor” csak Károli-szóként marad), és „ugyanezt a szót „tüske” fordítja” → „Károli ugyanezt a szót „tüske” szóval fordítja”.
+- PR: #1135 (draft, `[ELLENŐRZŐ]`). A VPS teljes `push_elott` (lapgen-tesztsor) a `/home/biblialex/f283_proba2` worktree-ben, a végleges adat-fejen (`ed59e465`) a gépsorban vár; az eredménye a PR-ba kerül. A merge az integrátoré.
