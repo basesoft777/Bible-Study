@@ -13,6 +13,7 @@ from lapgen import bemenet, fo
 from lapgen.bemenet import kapcsolat as KB
 from lapgen.ertekek import KapcsolatBiztossag, KapcsolatSzerkezet, KapcsolatTipus, Megbizhatosag
 from lapgen.megjelenites.md import kapcsolatok as MD
+from lapgen.megjelenites.md.elofordulas import FEJLEC_PARDES
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, Lapiro
 from lapgen.szamitas import kapcsolatok as KS
 from lapgen.szoveg import MotivumId, kiiras
@@ -163,12 +164,25 @@ class Megjelenites(unittest.TestCase):
             (dict(szerkezet=KapcsolatSzerkezet.TOBBFELE), 'egyik sem uralkodó'),
             (dict(biztossag=KapcsolatBiztossag.SZINTE_MIND), 'szinte mind biztosak'),
             (dict(biztossag=KapcsolatBiztossag.KEVES), 'kevesebb mint fele magas'),
-            (dict(magas=56, kozepes=0, alacsony=0), '56 magas bizonyosságú.'),
-            (dict(magas=20, kozepes=30, alacsony=6), '20 magas, 30 közepes, 6 alacsony bizonyosságú.'),
+            (dict(magas=56, kozepes=0, alacsony=0), 'bizonyosság szerint 56 biztos.'),
+            (dict(magas=20, kozepes=30, alacsony=6), 'bizonyosság szerint 20 biztos, 30 kevésbé biztos, 6 bizonytalan.'),
         ]
         for valtozas, vart in esetek:
             self.assertIn(vart, szoveg(MD.olvasoi(n, dataclasses.replace(m, **valtozas))), valtozas)
         self.assertIn('43 párhuzam, 7 kontraszt, 6 variáns', szoveg(MD.olvasoi(n, m)))
+
+    def test_a_lelet_a_bizonyossag_oszlop_szavait_mondja(self):
+        """F284, 4.5: a leletmondat a Bizonyosság oszlop szavaival (a névtábla `megbizhatosag` sorai) mondja a számokat."""
+        m, n = modell('HAMART-001'), ny()
+        self.assertTrue(m.magas and m.kozepes and not m.alacsony)
+        self.assertIn('bizonyosság szerint %d biztos, %d kevésbé biztos.' % (m.magas, m.kozepes),
+                      szoveg(MD.olvasoi(n, m)))
+
+    def test_a_hatokor_mondat_a_tablafej_neveit_hasznalja(self):
+        """F284, 4.4: a hatókör-mondat a két tábla oszlopfejét a táblafej-állandóból nevezi meg."""
+        sor = next(lathato(s) for s in szakasz_sorai('HAMART-001') if 'A táblázat a motívum ' in lathato(s))
+        self.assertIn('Az „%s” oszlop a kapcsolat jellegét' % szoveg(ny().s(MD.FEJLEC_SZINT)), sor)
+        self.assertIn('a 2. szakasz táblázatának „%s” oszlopában áll' % szoveg(ny().s(FEJLEC_PARDES)), sor)
 
     def test_ures_ag_sablonjai(self):
         """A kapcsolat nélküli motívum ágai (a két mintalapon nem futnak) kimondott mondatot adnak."""

@@ -346,6 +346,29 @@ def _tanu_forras(ny, t):
     return ny.s(_TANU_FORRAS[t.forras])
 
 
+_TANU_LAB_FORRAS = ((TanuForras.HCF, 's9.tanu.lab.forras.hcf'), (TanuForras.SEFARIA, 's9.tanu.lab.forras.sefaria'),
+                    (TanuForras.GLOSSA, 's9.tanu.lab.forras.glossa'),
+                    (TanuForras.CHAIN_LINEAGE, 's9.tanu.lab.forras.chain_lineage'))
+
+
+def _tanu_lab(ny, sorok):
+    """A tábla alatti forrásmondat: csak a „Forrás” oszlopban ténylegesen álló források (F284, 4.7); a verslánc-mondat
+    csak akkor áll, ha a Chain Lineage Browser forrása a táblának. `forras` (egy) és `forrasok` (több): egyes és
+    többes számú alak."""
+    szerepel = {t.forras for t in sorok}
+    nevek = tuple(ny.s(kulcs) for f, kulcs in _TANU_LAB_FORRAS if f in szerepel)
+    egy, verslanc = len(nevek) == 1, TanuForras.CHAIN_LINEAGE in szerepel
+    # a mintaív (F280, 4.7) két alakot hagyott jóvá: egy forrás verslánc nélkül, több forrás verslánccal; a másik két
+    # kombináció mondata nincs jóváhagyva: a generátor nem találgat, a kérdés a szerkesztőé (1. ellenőrzés 5.)
+    if egy and not verslanc:
+        return ny.s('s9.tanu.lab.egy', forras=nevek[0])
+    if not egy and verslanc:
+        return ny.s('s9.tanu.lab.verslanc', forrasok=nevek)
+    raise KapuHiba('9.: a tanúk forrásmondata a(z) %s forráskombinációra a mintaívben nincs (jóváhagyott alak: egy '
+                   'forrás verslánc nélkül, több forrás verslánccal); a szerkesztő elé megy, a generátor nem találgat'
+                   % (tuple(sorted(f.value for f in szerepel)),))
+
+
 def _tanuk(iro, ny, tk):
     iro.cimsor(3, ny.s('cim.s9.tanu.kozepkori' if tk.glossa else 'cim.s9.tanu'))   # F241.Z16, O108
     iro.ures()
@@ -390,8 +413,9 @@ def _tanuk(iro, ny, tk):
             iro.tabla_sor((ny.s('s9.tanu.helyek', helyek=helyek), ki, mit,
                            _tanu_forras(ny, t)))
         iro.ures()
-    iro.sor(ny.s('s9.tanu.lab'))
-    iro.ures()
+    if tk.sorok:   # az üres sor a kiírt mondat után áll: üres táblánál nincs mondat, nincs kettős üres sor
+        iro.sor(_tanu_lab(ny, tk.sorok))
+        iro.ures()
     if tk.glossa:
         iro.sor(ny.s('s9.tanu.glossa'))
         iro.ures()

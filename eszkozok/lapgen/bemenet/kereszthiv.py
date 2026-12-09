@@ -43,7 +43,9 @@ _MEZO_ELVALASZTO = ' | '
 _NAPLO_RX = re.compile(r';\s*napló:')
 
 # a forrás-mező szerkezete (a régi `szerep_kizart.jeloles_oka` kereszthivatkozásos ágai)
-_HELY_RX = re.compile(r'\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6} \d+:\d+(?:-\d+)?')
+# a könyvrövidítés belső nagybetűje („ApCsel”) megengedett: a 14 forráshely nélkülinek látszó próbalap-sor oka ez volt
+# (F284, 6.2; az adat a helyet rögzíti)
+_HELY_RX = re.compile(r'\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}(?:[A-Z][a-záéíóöőúüű]{1,5})? \d+:\d+(?:-\d+)?')
 _TOBB_RX = re.compile(r'TSK (%s(?:,\s*\d+:\d+(?:-\d+)?)+)' % _HELY_RX.pattern)
 _ZAROJEL_RX = re.compile(r'\(([^)]*)\)')
 _VOTES_RX = re.compile(r'Votes=(-?\d+)')
@@ -155,6 +157,24 @@ def b44_tsk(b, vers, kuszob):
             continue
         for cel in megf.kjv_karoli(cel_kjv):
             ki.append(Utalas(konyvek.igehely(cel), Gyujtemeny.TSK, szavazat))
+    return tuple(ki)
+
+
+def tsk_par_szavazatok(b, forrasok, vers_kodok):
+    """B44 — a forráshelyek → a sor verse(i) párjainak szavazatai a TSK-táblából, forráshelyenként a tábla sorrendjében:
+    ({forráshely} -> a pár szavazatai). A lapon csak ez állhat szavazatként és darabszámként (F284, 1. ellenőrzés 1.);
+    a nem szereplő pár üres listát ad. A tábla Károli-kulcsra váltva, mint a `b44_tsk`-ban."""
+    megf = _megfeleltetes(b)
+    index = b.egyszer('B44', lambda: _tsk_epit(b))
+    ki = []
+    for forras in forrasok:
+        kjv = megf.karoli_kjv(forras.kod)
+        szavazatok = []
+        if kjv is not None and forras.kod in megf.kjv_karoli(kjv):
+            for cel_kjv, szavazat in index.get(kjv, ()):
+                if any(v in megf.kjv_karoli(cel_kjv) for v in vers_kodok):
+                    szavazatok.append(szavazat)
+        ki.append(tuple(szavazatok))
     return tuple(ki)
 
 

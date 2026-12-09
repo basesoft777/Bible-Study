@@ -77,6 +77,8 @@ class Vizsgalat:
     csoport_egyedi: Tuple[Tuple[Igehely, int], ...] = ()   # a csoportos sorok egyedi versszáma (igehely, szám)
     csoport_elso: Tuple[Tuple[Igehely, Igehely], ...] = ()  # a csoportos sor igehelye → a csoport kánoni első tagja
                                                             # (csak igazolt taglistánál; F269, HF02)
+    bent_kodok: frozenset = frozenset()         # a motívum versei döntésnapló-kódként (a nem csoportos sor súlyához,
+                                                # F241-K25: a `bent_versek` lap-alakja nem vethető össze a sor verseivel)
 
 
 def _tobbverses(kod):
@@ -207,7 +209,7 @@ def szamit(korny):
         keresesek=None if keresesek is None else tuple(
             Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor)) for k in keresesek),
         csoport_egyedi=tuple((egyedi_hely[kod], n) for kod, (n, _tagok) in egyedi.items()),
-        csoport_elso=tuple(elso_tag.values()))
+        csoport_elso=tuple(elso_tag.values()), bent_kodok=bent_halmaz)
 
 
 def kapu(v):

@@ -48,14 +48,15 @@ class MinPar:
 
 @dataclasses.dataclass(frozen=True)
 class Miert:
-    """A jelölés oka: a gyűjtemény, a forrásverse(i), a célhely, a szavazatszámok ((tól, ig) párok), a forráshely
-    TSK-találatainak száma, és hogy a Károli is ajánlja-e."""
+    """A jelölés oka: a gyűjtemény, a forrásverse(i) (TSK-nál a táblából igazoltak), a célhely, a szavazatok (a TSK-táblából
+    igazolt egész számok), a forráshely TSK-találatainak száma, és hogy a Károli is ajánlja-e."""
     fajta: AjanlasFajta
     forrasok: Tuple[Igehely, ...]
     cel: Optional[Igehely]
-    szavazatok: Optional[Tuple[Tuple[int, Optional[int]], ...]]
+    szavazatok: Optional[Tuple[int, ...]]   # a TSK-táblából igazolt szavazatok, a forráshelyek sorrendjében
     talalat: Optional[int]
     karoli_is: bool
+    utalas_db: Optional[int] = None   # a TSK-tábla szerint egy forráshelyről erre a versre mutató utalások száma, ha több
 
 
 @dataclasses.dataclass(frozen=True)
@@ -117,8 +118,88 @@ def _utalas(u):
     return KhUtalas(u.cel, u.gyujtemeny, u.szavazat)
 
 
-def ajanlas_miert(a):
-    return Miert(a.fajta, tuple(a.forrasok), a.cel, a.szavazatok, a.talalat, a.karoli_is)
+def _karoli_igazolja(b, forras, vers_kodok):
+    """A Károli-KH megerősített sorai (B43 + B72, a lap Károli-kereszthivatkozásainak bemenete) szerint a forráshelyről
+    (tartomány-célnál is) mutat utalás a sor verse(i) valamelyikére."""
+    utalasok, _elvetett = kh_be.b43_karoli_kh(b, forras)
+    return any(v in dontes_be.tartomany_versei(u.cel.kod) for u in utalasok for v in vers_kodok)
+
+
+def _vegyes_miert(a, b, vers_kodok):
+    """A `TSK_KAROLI` és a `KAROLI` jelölés címkéje a ténylegesen igazoló gyűjteményt nevezi meg (F241-K29): mindkettő →
+    „TSK és Károli”, csak a TSK → a TSK-mondat (szavazattal), csak a Károli-KH → a Károli-mondat; egyik sem → a
+    forráshely nélküli alak (a forráshely nem igazolt, nem áll a cellában)."""
+    forras = a.forrasok[0]
+    kar = _karoli_igazolja(b, forras, vers_kodok)
+    tsk = kh_be.tsk_par_szavazatok(b, (forras,), vers_kodok)[0] if a.fajta is AjanlasFajta.TSK_KAROLI else ()
+    if a.fajta is AjanlasFajta.KAROLI:
+        return Miert(a.fajta, (forras,) if kar else (), a.cel, None, a.talalat, a.karoli_is)
+    if tsk and kar:
+        return Miert(a.fajta, (forras,), a.cel, None, a.talalat, a.karoli_is)
+    if tsk:
+        return Miert(AjanlasFajta.TSK, (forras,), None, tsk, None, False, len(tsk) if len(tsk) > 1 else None)
+    if kar:
+        return Miert(AjanlasFajta.KAROLI, (forras,), None, None, None, False)
+    return Miert(a.fajta, (), a.cel, None, a.talalat, a.karoli_is)
+
+
+def _forras_kapu(b, m, vers_kodok):
+    """Gépi kapu (F241-K29): minden „… kereszthivatkozása innen: X” cella X-ét (minden forráshelyét) a címkében megnevezett
+    tábla igazolja, különben a generálás bukik."""
+    for f in m.forrasok:
+        tsk = bool(kh_be.tsk_par_szavazatok(b, (f,), vers_kodok)[0])
+        kar = _karoli_igazolja(b, f, vers_kodok)
+        if m.fajta is AjanlasFajta.TSK_KAROLI:
+            ok, tabla = tsk and kar, 'a TSK-táblában és a Károli-KH megerősített soraiban'
+        elif m.fajta is AjanlasFajta.TSK:
+            ok, tabla = tsk, 'a TSK-táblában'
+        elif m.fajta is AjanlasFajta.KAROLI:
+            ok, tabla = kar, 'a Károli-KH megerősített soraiban'
+        else:
+            continue
+        if not ok:
+            raise KapuHiba('6.: a cella forráshelye (%s → %s) nincs igazolva %s (a címke: %s)'
+                           % (f.kod, tuple(vers_kodok), tabla, m.fajta.value))
+
+
+def ajanlas_miert(a, b=None, vers=None):
+    """A cella modellje; a gépi kapu (`_forras_kapu`) minden forráshelyet a címkében megnevezett táblával vet össze.
+    `b`/`vers` nélkül a modell kapu nélküli."""
+    if b is None or vers is None:
+        return _ajanlas_miert(a, b, vers)
+    vers_kodok = dontes_be.tartomany_versei(vers.kod)
+    if a.fajta in (AjanlasFajta.TSK_KAROLI, AjanlasFajta.KAROLI) and a.forrasok:
+        m = _vegyes_miert(a, b, vers_kodok)
+    else:
+        m = _ajanlas_miert(a, b, vers)
+    _forras_kapu(b, m, vers_kodok)
+    return m
+
+
+def _ajanlas_miert(a, b=None, vers=None):
+    """A jelölés oka a cellához. A szavazat és az utalások száma a TSK-táblából jön (`tsk_par_szavazatok`: a forráshely
+    → a sor verse pár), nem a jelölt-sor forrás-mezőjének csoportszintű listájából (F284, 1. ellenőrzés 1.): a
+    darabszám csak akkor áll, ha egyetlen forráshelyről a TSK-tábla szerint több utalás mutat erre a versre. Ahol a
+    pár a táblában nincs, szavazat nélküli a cella. `b`/`vers` nélkül (nem TSK-s ok) a modell szavazat nélküli."""
+    szavazatok = utalas_db = None
+    forrasok = tuple(a.forrasok)
+    if a.szavazatok is not None and b is not None and vers is not None and a.forrasok:
+        parok = kh_be.tsk_par_szavazatok(b, a.forrasok, dontes_be.tartomany_versei(vers.kod))
+        # a cellában csak a TSK-ból igazolt forráshely áll (2. ellenőrzés 1.); ha egyik sem igazolt, a jelölt minden
+        # forráshelye marad, szavazat nélkül
+        igazolt = [(f, p) for f, p in zip(a.forrasok, parok) if p]
+        if igazolt:
+            forrasok = tuple(f for f, _p in igazolt)
+            parok = tuple(p for _f, p in igazolt)
+        # szavazat csak akkor áll, ha a forráshelyhez kötése egyértelmű: egy forráshelynél legalább egy igazolt pár
+        # (több pár: darabszámmal), több forráshelynél mindegyiknek pontosan egy igazolt párja (code-review 1.)
+        if len(parok) == 1 and parok[0]:
+            szavazatok = parok[0]
+            if len(parok[0]) > 1:
+                utalas_db = len(parok[0])
+        elif len(parok) > 1 and all(len(p) == 1 for p in parok):
+            szavazatok = tuple(p[0] for p in parok)
+    return Miert(a.fajta, forrasok, a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
 
 
 def indok_resz(rovid, d):
@@ -188,7 +269,7 @@ def _minosites(b, motivum, sorok, utalasok, osszes):
         if j.ok is not None and not j.ok_ismetles:
             alak = cella.get(j.ok.cimke.ertek)
             ok = proza(alak if alak is not None else j.ok.cimke)
-        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas), j.dontes, ok, tuple(indok_resz(rovid, d) for d in j.indok)))
+        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas, b, j.igehely), j.dontes, ok, tuple(indok_resz(rovid, d) for d in j.indok)))
     dontesek = tuple((d, sum(1 for j in jeloltek if j.dontes is d))
                      for d in (Dontes.BEEPITVE, Dontes.ELUTASITVA, Dontes.NYITVA))
     kozos_olvasoi, kozos_eredeti = _kozos(jeloltek_be)

@@ -6,6 +6,7 @@ hiányzik a `_PONTOK` táblából: a lap ilyenkor részleges, a pont kimarad.
 """
 from lapgen import konfig
 from lapgen.megjelenites.md import keret as K
+from lapgen.megjelenites.md.elofordulas import FEJLEC_UBS
 from lapgen.megjelenites.md import kartya as kartya_md
 from lapgen.megjelenites.md import szotari_karoli, szotari_nave
 from lapgen.szamitas.nyelvi_hatter import Hiany, Megjegyzes
@@ -260,7 +261,11 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
     K.olvasoi_bekezdes(iro, _sece_bevezeto(ny, resz))
     for tabla in resz.sece.tablak:
         if tabla.sorok is None:
-            _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), strong=tabla.szo.strong))
+            if tabla.szo.alak is None:   # a mintaív (F280, 3.2) csak a szótári alakos sort hagyta jóvá (1. ellenőrzés 2.)
+                raise KapuHiba('4.7: a szótári alak nélküli SECE-sor (%s) mondata a mintaívben nincs; a szerkesztő elé '
+                               'megy, a generátor nem találgat' % tabla.szo.strong.kod)
+            _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), szo=szo_iras(ny, tabla.szo),
+                                strong=tabla.szo.strong))
             continue
         if tabla.szo.alak is None:
             cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv, 'csak_strong'), strong=tabla.szo.strong, n=len(tabla.sorok))
@@ -293,7 +298,7 @@ def _versenkent(iro, ny, szakasz, resz, keret):
     bevezeto = _versenkenti_bevezeto(ny, nyelv, v)
     if bevezeto is not None:
         K.olvasoi_bekezdes(iro, bevezeto)
-    _bekezdes(iro, ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK),
+    _bekezdes(iro, ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK), oszlop=ny.s(FEJLEC_UBS),
                         cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)),
                         horgony=K.szakasz_horgony(keret, ELOFORDULASOK),
                         forras=ny.nev('forras', 'B32' if resz.nyelv is Nyelv.GOROG else 'B33')))
