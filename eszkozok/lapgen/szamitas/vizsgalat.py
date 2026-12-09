@@ -22,6 +22,17 @@ class KapuHiba(bemenet.BemenetHiba):
     """BUKÁS: a lapmodell számai nem egyeznek. A lap nem íródik ki."""
 
 
+def adatallitas(igazolt, szakasz, tabla, allitas, *ertekek):
+    """Az adatállítás-kapu (F285.0, DT-F285b; a K29-kapu általánosítása): amit a lap egy mondata egy adatról állít
+    (szám, forrás, hivatkozott hely, címke → adatkészlet), azt a megnevezett tábla (`tabla`) igazolja, különben a
+    generálás bukik. A hívó maga veti össze az állítást a táblával (`igazolt`); ez a függvény a bukás egységes formája
+    (az állítás leírása: `allitas` minta az `ertekek`-kel), és a kapu lefedettségének egy helye: a hívói az
+    `adatallitas(` hívások (`grep`). Visszaadja az `igazolt` értéket."""
+    if not igazolt:
+        raise KapuHiba('%s: a lap állítása (%s) nincs igazolva %s' % (szakasz, allitas % ertekek, tabla))
+    return igazolt
+
+
 _HTML_JELEK = ('<', '>', '&')
 
 

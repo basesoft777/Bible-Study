@@ -186,6 +186,28 @@ class Kornyezet:
 
 
 # --- az olvasói réteg (a régi `bdb_olvasoi_reteg`) ---------------------------------------------------------------
+def _hianyzo_szulok(g, szotar, strong, kk, utak, behuz):
+    """G6 (mintaív 10., HF77, HF79): a jelentésfa szülőpontja akkor is áll, ha a szótár a szülőnek nem ad önálló
+    meghatározást („2. a. …”, „Qal 1. a. …”): a hiányzó ősök sorai a pont elé, külön meghatározás nélküli sorként (a
+    meglévő `kulon` alak). `utak`: a szócikk eddig kiírt útvonalai (bővül). Visszaad: az új sorok, a fa rendjében."""
+    ut = gerinc_be.utvonal_vag(kk[1])
+    reszek = ut.split('/')
+    ki = []
+    for i in range(2, len(reszek)):
+        szulo = '/'.join(reszek[:i])
+        szulo_jel = gerinc_be.szakasz_jel(szulo)
+        if szulo in utak or reszek[i - 1] in ('', '-'):
+            continue
+        utak.add(szulo)
+        sk = (kk[0], szulo)
+        ki.append(OlvasoiSor('szakasz', behuzas=behuz + max(0, _melyseg(szulo_jel)), felkover=False,
+                             jel=g.jel(szotar, strong.kod, sk, prozai=True), jel_nyers=g.jel(szotar, strong.kod, sk),
+                             jel_szam=szulo_jel.isdigit(), gondolatjel=False, tartalom='kulon', glossza=None,
+                             hely_db=0))
+    utak.add(ut)
+    return ki
+
+
 def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
     g = k.g
     thayer = szotar == SZOTAR_THAYER
@@ -236,11 +258,13 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             nevek[kk] = PontNev('fej_eleje', glossza=fej_ertek)
             sorok.append(OlvasoiSor('fej_eleje', behuzas=behuz, felkover=any(kk in lista for lista in pontok.values()),
                                     glossza=fej_ertek))
+        utak = set()
         for elem in sz['szakaszok']:
             kk, jel, hu, _angol, _kat = elem
             if kk in lat:
                 continue
             lat.add(kk)
+            sorok.extend(_hianyzo_szulok(g, szotar, strong, kk, utak, behuz))
             cimke = g.cimke_nyers(szotar, strong.kod, kk)
             gl = glossza_fn(jel, cimke, hu)
             tartalom, n = 'glossza', 0

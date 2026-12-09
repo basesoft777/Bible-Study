@@ -83,6 +83,8 @@ def _melleklet_horgony(ny, ok):
 def _bent_miert(ny, v):
     """A „Bent maradt” sor magyarázata: a helyek száma és az, hány hely fog át több verset (F278, HF15)."""
     if v.tobbverses == 0:
+        if v.helyek == 1:     # mintaív 9.6: egy helynél a „mindegyik” elmarad
+            return ny.s('d13.bent.miert.egyverses.egy')
         return ny.s('d13.bent.miert.egyverses', helyek=v.helyek)
     if v.tobbverses == 1:
         return ny.s('d13.bent.miert.egy', helyek=v.helyek)

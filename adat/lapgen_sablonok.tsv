@@ -48,7 +48,7 @@ e2.strong.nincs_lanc	A motívum jellegzetes szava nem áll a versben.	-	2	uj	a s
 e2.megb_cella	{megb} · {mod}	megb:lathato, mod:lathato	2	blokk_elofordulasok	-
 e2.ubs.glossza	{glossza} [ⓘ](/szo/{strong})	glossza:lathato, strong:strong	2	ubs_glossza_cella	-
 e2.ubs.glossza.var	{glossza} *(magyar fordítása még nem szerepel itt)* [ⓘ](/szo/{strong})	glossza:lathato, strong:strong	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-e2.ubs.nem_egyertelmu	{elem} *(lehetséges, nem egyértelmű)*	elem:lathato	2	ubs_jelentes_cella	-
+e2.ubs.nem_egyertelmu	{elem} *(a szótár szerint lehetséges, de nem egyértelmű jelentés)*	elem:lathato	2	ubs_jelentes_cella	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 e2.ubs.mt	{elem} *(a héber szöveg versszámozása szerint: {vers})*	elem:lathato, vers:igehely	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 e2.ubs.lista	{elemek|; }	elemek:lista(lathato)	2	ubs_jelentes_cella	-
 e2.ubs.tokenek	{tokenek| · }	tokenek:lista(lathato)	2	ubs_jelentes_cella	-
@@ -189,6 +189,7 @@ d13.bent.nev	**A motívumhoz tartozik**	-	1	blokk_dontesi_ut	-
 d13.bent.miert	{helyek} igehely; közülük {n} több verset fog át.	helyek:szam, n:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 d13.bent.miert.egy	{helyek} igehely; közülük egy több verset fog át.	helyek:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 d13.bent.miert.egyverses	{helyek} igehely, mindegyik egyetlen vers.	helyek:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
+d13.bent.miert.egyverses.egy	1 igehely, egyetlen vers.	-	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 d13.nyitva.nev	**Döntésre vár**	-	1	blokk_dontesi_ut	-
 d13.ok.blokk	<details><summary><strong>{ok}</strong> — {fej}</summary>{torzs|}</details>	ok:lathato, fej:lathato, torzs:lista(lathato)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3. és 9., Z13 O25, O48)
 d13.ok.fej	{n} vers (ebből csoportosan {cs}, egyenként {e})	n:szam(ezres), cs:szam(ezres), e:szam(ezres)	1	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 3., Z13 O25)
@@ -301,6 +302,7 @@ s4.p9.lelet.egyik_sem.heber	A héber szavak egyikének jelentése sem egyértelm
 s4.p9.lelet.egyik_sem.gorog	A görög szavak egyikének jelentése sem egyértelmű a helyén: {tobb|, | és }; ezeknél a vers dönt.	tobb:lista(lathato)	4.9	olvasoi_kovetkeztetes.versenkenti_csoport	-
 s4.p9.kovetkeztetessel	{lelet} **Következtetés:** {kov}.	lelet:lathato, kov:lathato	4.9	olvasoi_kovetkeztetes.versenkenti_csoport	-
 s4.p9.kov.szinte	A szavak jelentése a motívum helyein szinte mindenütt egyértelmű.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
+s4.p9.kov.mind	A szavak jelentése a motívum minden helyén egyértelmű.	-	4.9	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p9.kov.tobbseg	A szavak jelentése a motívum helyeinek többségén egyértelmű.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
 s4.p9.kov.fele	A szavak jelentése a helyek felén-kétharmadán egyértelmű; a többinél a vers dönt.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
 s4.p9.kov.keves	A szavak jelentését a motívum helyeinek többségén a vers dönti el.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
@@ -310,7 +312,7 @@ s4.p9.sor.gorog	**{szo}** · {strong} · {n} újszövetségi hely: {reszek|, } �
 s4.p9.sor.nincs.heber	**{szo}** · {strong} · a motívumnak nincs ószövetségi helye ezzel a szóval.	szo:lathato, strong:strong	4.9	_tartalom_ubs_oszlop	-
 s4.p9.sor.nincs.gorog	**{szo}** · {strong} · a motívumnak nincs újszövetségi helye ezzel a szóval.	szo:lathato, strong:strong	4.9	_tartalom_ubs_oszlop	-
 s4.p9.egy	{n} helyen egy jelentés	n:szam	4.9	_tartalom_ubs_oszlop	-
-s4.p9.tobb	{n} helyen több	n:szam	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O76, háromágú sor)
+s4.p9.tobb	{n} helyen több lehetséges jelentés	n:szam	4.9	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p9.nincs	{n} helyhez a szótár nem rendel jelentést	n:szam	4.9	uj	var
 s4.szo.nevelovel.nagy	{alak|A:kiejtes} ({kiejtes})	alak:lathato, kiejtes:lathato	4	_szo_irassal_nevelovel + _nagy_kezdo	-
 s4.szo.nevelovel.nagy.kiejtes_nelkul	{alak|A}	alak:lathato	4	_szo_irassal_nevelovel + _nagy_kezdo	-
@@ -468,7 +470,7 @@ s4.p2.pont.szocikkel	{szocikk}, {pont}	szocikk:lathato, pont:lathato	4.2	bdb_olv
 s4.p2.pont.tagolatlan	a szócikk egésze — {glossza}	glossza:lathato	4.2	bdb_olvasoi_reteg	-
 s4.p2.pont.tagolatlan.ures	a szócikk egésze	-	4.2	bdb_olvasoi_reteg	-
 s4.p2.pont.csak_alakkent	a szótár csak alakként idézi	-	4.2	CSAK_ALAKKENT	-
-s4.p2.pont.bizonytalan	{pont} *(lehetséges jelentés; a hivatkozás bizonytalan: {okok|; })*	pont:lathato, okok:lista(lathato)	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.pont.bizonytalan	{pont} *(lehetséges jelentés: {okok|; })*	pont:lathato, okok:lista(lathato)	4.2	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p2.app.cim	A teljes szótári szócikk	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.eleje	**A BDB-szótár {szam}. szócikke · 	szam:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.vege	** *({strong}: {i}. szócikk a {n} közül)*	strong:strong, i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1034,6 +1036,19 @@ kolofon.megjeloles	*{szoveg}*	szoveg:lathato	Kolofon	blokk_kolofon (megjelolesek
 kolofon.megjeloles.tw	*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: {megjeloles}. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.*	megjeloles:lathato	Kolofon	uj	var
 kolofon.megjeloles.twot	*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, {megjeloles}), a mű szövegét ez a szócikk nem idézi.*	megjeloles:lathato	Kolofon	uj	var
 kolofon.megjeloles.lsj	*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, {cimke}; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: {megjeloles}*	cimke:lathato, megjeloles:lathato	Kolofon	uj	var
+kolofon.megjeloles.bevezeto	**A licencek előírt forrásmegjelölései** (a licencadó szövegével, eredeti nyelven):	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.licencado	*{cimke}:* {mondatok}	cimke:lathato, mondatok:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.folytatas.pont	{elozo} {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.folytatas.kozep	{elozo} · {kovetkezo}	elozo:lathato, kovetkezo:lathato	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.karoli	Károli-fordítás (1908)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.lxx_morph	lxx-morph	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.stepbible	STEPBible-adatok	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.ubs_dbh	UBS Dictionary of Biblical Hebrew	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.ubs_dntg	UBS Dictionary of New Testament Greek	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.open_scriptures	Open Scriptures	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.sblgnt	SBL Greek New Testament apparátusa	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.macula	MACULA héber nyelvi adatkészlet (Biblica)	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
+kolofon.megjeloles.cimke.sefaria	Sefaria kapcsolat-adata	-	Kolofon	uj	szerkesztői döntés (a szerkesztő, 2026-12-09: „Igen, az A szerint”; F241-K28 (1), DT-F285a, az integrátoron át)
 kolofon.ertek.nev	{nev}	nev:nev	Kolofon	blokk_kolofon (a forrás és az azonosság típusa a cellában)	-
 k3.olvasoi	{reszek|}	reszek:lista(lathato)	3	olvasoi_kovetkeztetes.kizart_uj (a mondat részei)	-
 k3.olvasoi.ures	A vizsgált helyek között ez a szócikk nem tart nyilván elutasított vagy nyitva maradt helyet.	-	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1093,7 +1108,7 @@ k3.jegyzet.teljesseg_egyenkent	Forrás: a motívum szavainak teljes bibliai kere
 k3.jegyzet.naplo	Forrás: a motívum korábbi kereszthivatkozás-naplója.	-	3	tablajegyzet.olvasoi_jegyzet	-
 k3.indok.osszesito	Az indok {n} versre vonatkozik; közülük az első szerepel itt: {indok}	n:szam, indok:lathato	3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 k3.indok.szerkesztoi_zaro	{indok} A szerkesztő ezeket a verseket együtt zárta ki.	indok:lathato	3	lexikon_general (F194: a szerkesztői döntés záró mondata)	-
-e2.jm.ketes.tanu	*A jelölt sor jelentéspontja bizonytalan: a szótár két független tagolása más pontot ad.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
+e2.jm.ketes.tanu	*A lábjegyzettel ellátott sor jelentéspontja bizonytalan: a szótár szövege két helyen más-más jelentéspontot ad ehhez a vershez.*	-	2	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 e2.jm.ketes.illesztes	*A jelölt sor jelentéspontja bizonytalan: a hely a szótár szövegében gépileg nem rendelhető biztosan egyik ponthoz sem.*	-	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., második ág, Z13 O36)
 e2.jegyzet.ketes	{igazolas} {ketes}	igazolas:lathato, ketes:lathato	2	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 7., Z13 O36)
 s7.olvasoi.ures.kereszthiv	A kapcsolattábla ennél a motívumnál nem rögzít értelmezett kapcsolatot; a helyek közti kereszthivatkozásokat a {szakasz}. szakasz sorolja fel.	szakasz:szam	7	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 13., Z13 O94)
@@ -1108,7 +1123,7 @@ k3.forras.honnan.karoli	a Károli-fordítás kereszthivatkozásai {n} verset	n:s
 s5.gorog.szoveg.azonos	{alak} ({hiv})	alak:lathato, hiv:lathato	5	uj	var
 cim.s9.tanu.kozepkori	Ókori és középkori értelmezők	-	9	uj	var
 s9.tanu.kor.glossa	12. sz.	-	9	uj	var
-irod.hogyan.kiadatlan	**Hogyan hivatkozz:** a szócikk még nincs kiadva; a kiadás előtti változat idézési formája a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll, a végleges forma a kiadással kerül oda.	-	12	uj	var
+irod.hogyan.kiadatlan	**Hogyan hivatkozz:** a szócikk még nincs kiadva, ezért még nem idézhető; a kiadás előtti változat azonosítója a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll, a végleges idézési forma a kiadással kerül oda.	-	12	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 kolofon.forras.sajat	A lexikon további belső munkatáblái ({n} tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és egyéb belső nyilvántartások)	n:szam	Kolofon,	uj	var
 kolofon.modell.kiadatlan	A kiadással együtt kerül ide	-	Kolofon,	uj	var
 k3.kozos_indok	*{mondat} Ez az alábbi táblák minden sorára érvényes.*	mondat:lathato	3	uj	var

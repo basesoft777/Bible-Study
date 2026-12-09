@@ -12,6 +12,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen.bemenet import gerinc as G
+from lapgen.szamitas.vizsgalat import adatallitas
 from lapgen.ertekek import IndokFajta, JelentesFajta, PontKetesseg
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz, proza
 
@@ -53,11 +54,21 @@ class Indok:
 
 
 def _ketesseg(peldak):
-    """A választott példahelyek kétessége: a tanú-ok előbb áll (az olvasónak az a pontosabb), None: mind biztos."""
+    """A választott példahelyek kétessége: a tanú-ok előbb áll (az olvasónak az a pontosabb), None: mind biztos.
+    Az adatállítás-kapu (DT-F285b; G11, mintaív 8.2): a tanú-kétesség jegyzete azt mondja, hogy a szótár szövege két
+    helyen más-más jelentéspontot ad a versre; ezt a példahely-sorok igazolják (pontosan két idéző pont), különben a
+    mondat a mintaívben nem szereplő változat, és a generálás megáll."""
     okok = {r.ketes for _k, r in peldak if r.ketes is not None}
     if not okok:
         return None
-    return PontKetesseg.TANU if PontKetesseg.TANU in okok else PontKetesseg.ILLESZTES
+    if PontKetesseg.TANU in okok:
+        for _k, r in peldak:
+            if r.ketes is PontKetesseg.TANU:
+                adatallitas(r.idezo_pontok == 2, '2.', 'a BDB példahely-soraiban (bdb_vers_jelentes)',
+                            'a szótár két helyen más-más jelentéspontot ad a versre: %s, az idéző pontok száma: %d',
+                            r.karoli_vers, r.idezo_pontok)
+        return PontKetesseg.TANU
+    return PontKetesseg.ILLESZTES
 
 
 @dataclasses.dataclass(frozen=True)

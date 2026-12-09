@@ -529,27 +529,45 @@ class Pontok:
         self.nem_idezett, self.tartomanyban, self.pont_nelkul = [], [], []
 
 
-def bizonytalan_kodok(r):
-    """A példahely-sor bizonytalanságának kódjai (a régi `vj_bizonytalan` szabálya); üres: biztos sor."""
+def bizonytalan_kodok(r, vers_sorai=None):
+    """A példahely-sor bizonytalanságának kódjai (a régi `vj_bizonytalan` szabálya); üres: biztos sor.
+    `vers_sorai`: a szó minden BDB-példahely-sora erre a versre (a G11 szabályához, `ketes_pont`)."""
     kodok = [o for o in (r.get('okkod') or '').split(',') if o in bdb_vj_szabaly.BIZONYTALAN_OK]
     if r.get('vers_feloldas') in bdb_vj_szabaly.BIZONYTALAN_VERS:
         kodok.append(r['vers_feloldas'])
-    if ketes_pont(r) is not None:
+    if ketes_pont(r, vers_sorai) is not None:
         kodok.append(BIZONYTALAN_PONT)
     return kodok
 
 
 _TANU_OKOK = ('ketes:jp_tanu_elter', 'ketes:jp_tanu_sefaria')
+_NEM_PONT = ('fej', 'cim')
 
 
-def ketes_pont(r):
+def idezo_pontok(vers_sorai):
+    """A pontok ((szócikk, útvonal)), amelyek alatt a BDB a verset maga idézi: a szó példahely-sorai erre a versre, a fej
+    és a cím nélkül (G11, mintaív 8.)."""
+    return {(s['bdb_id'], s['utvonal']) for s in vers_sorai if s['utvonal'] not in _NEM_PONT}
+
+
+def ketes_pont(r, vers_sorai=None):
     """A jelentéspont kétessége (SEMA 2.29 `bizonyossag`): egy predikátum minden blokknak (Z13, O36, D55 7.).
     None: biztos; `PontKetesseg.TANU`: független tanú más pontot ad; `PontKetesseg.ILLESZTES`: a hely gépileg nem
-    rendelhető biztosan ponthoz (`jp_illesztes`, `jp_hatar`, `jp_tavol`)."""
+    rendelhető biztosan ponthoz (`jp_illesztes`, `jp_hatar`, `jp_tavol`).
+
+    G11 (mintaív 8., F285; mérve: a három lap tanú-kétes soraiból 98-nál a BDB a verset egyetlen pont alatt idézi): ahol
+    a BDB a helyet maga idézi az adott pont alatt, és a szó soraiban a vers más pont alatt nem áll (`vers_sorai`), a
+    tanú eltérése nem teszi kétessé a pontot: None. Ahol a vers két pont alatt is áll, a tanú-kétesség marad (a 2. tábla
+    jegyzete ezt mondja: `e2.jm.ketes.tanu`). A gépi illesztés kétessége marad."""
     b = (r.get('bizonyossag') or '').strip()
     if not b.startswith('ketes'):
         return None
-    return PontKetesseg.TANU if b in _TANU_OKOK else PontKetesseg.ILLESZTES
+    if b not in _TANU_OKOK:
+        return PontKetesseg.ILLESZTES
+    if vers_sorai is not None and r['utvonal'] not in _NEM_PONT \
+            and idezo_pontok(vers_sorai) == {(r['bdb_id'], r['utvonal'])}:
+        return None
+    return PontKetesseg.TANU
 
 
 BIZONYTALAN_PONT = 'ketes_pont'
@@ -571,7 +589,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
 
     def pont(vers, k, r):
         p.vers_pont.append((vers, k))
-        okok = bizonytalan_kodok(r)
+        okok = bizonytalan_kodok(r, g.vers_sorok(strong_kod, vers))
         if okok:
             p.gyenge.setdefault((vers, k), set()).update(okok)
         else:

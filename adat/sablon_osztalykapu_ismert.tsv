@@ -1,9 +1,8 @@
-# scope=adat/lapgen_sablonok.tsv (1144 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-09T13:52:29+01:00
+# scope=adat/lapgen_sablonok.tsv (1159 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-09T18:41:49+01:00
 kulcs	szabaly	ok
 d13.bent.miert	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük n”; a generátor ezt a változatot nem hívja (n ≥ 2 csak legalább 2 helynél); jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”; a generátor nem hívja (egy több verses hely mellett legalább 2 hely); jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egyverses	SZAM_EGYEZTETES	zaj: helyek=0 mellett; a motívumnak legalább egy helye van; jóváhagyta: DT1106 (F241-K21 (3))
-d13.bent.miert.egyverses	SZAM_VALTOZAT	látens, enyhe kör bemenete: egyhelyes motívumnál „1 igehely, mindegyik egyetlen vers.”; a három lapon nem jelenik meg; jóváhagyta: DT1106 (F241-K21 (3))
 d13.egyen.torzs	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 d14.bontas.egy	SZAM_EGYEZTETES	zaj (ágszűrés): a sor csak két- vagy többhelyű csoportra fut, az „egy” egyetlen részt jelent, nem egy helyet (`megjelenites/md/dontesi_ut.py` 157–172; az egyhelyes csoport a `d14.egy.*` sorokra megy; a gazda, #1081)
 d14.bontas.egy	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)

@@ -17,7 +17,7 @@ from lapgen.bemenet import kereszthiv as kh_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.nyelv import ok_cellaalakok
 from lapgen.ertekek import AjanlasFajta, Dontes, Gyujtemeny, MegerositesFok  # noqa: F401 (a megjelenítő innen veszi)
-from lapgen.szamitas.vizsgalat import KapuHiba
+from lapgen.szamitas.vizsgalat import KapuHiba, adatallitas
 from lapgen.szoveg import Igehely, Lathato, MotivumId, Proveniencia, Strong, idezet, prov, prov_fuz, proza
 
 
@@ -157,9 +157,8 @@ def _forras_kapu(b, m, vers_kodok):
             ok, tabla = kar, 'a Károli-KH megerősített soraiban'
         else:
             continue
-        if not ok:
-            raise KapuHiba('6.: a cella forráshelye (%s → %s) nincs igazolva %s (a címke: %s)'
-                           % (f.kod, tuple(vers_kodok), tabla, m.fajta.value))
+        adatallitas(ok, '6.', tabla, 'a cella forráshelye %s → %s, a címke: %s', f.kod, tuple(vers_kodok),
+                    m.fajta.value)
 
 
 def ajanlas_miert(a, b=None, vers=None):

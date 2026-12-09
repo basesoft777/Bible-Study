@@ -156,7 +156,17 @@ class Megjeloles(_Alap):
         vart_sablon = [s for k, s in konfig.KOLOFON_MEGJELOLES if k in olvasott and s is not None]
         self.assertEqual([m.sablon.value for m in self.modell.megjelolesek if m.sablon], vart_sablon)
         for m in self.modell.megjelolesek:
-            if m.sablon is None:
+            if m.licencado is not None:
+                # G7 (DT-F285a): a licencadói sor minden mondata egy olvasott forrás mezőjének mondata, és a forrás
+                # (licenckulcs, sorszám) párja a konfig szerint ehhez a licencadóhoz tartozik
+                for mondat in m.mondatok:
+                    parok = [(k, i) for k, s in konfig.KOLOFON_MEGJELOLES if k in olvasott and s is None
+                             for i, r in enumerate(alap_be._MEGJELOLES_HATAR_RX.split(mezo[k]))
+                             if r.strip() == kiir(mondat)]
+                    self.assertTrue(parok, kiir(mondat))
+                    self.assertEqual({konfig.KOLOFON_MEGJELOLES_CIMKE[p] for p in parok}, {m.licencado.value})
+                    self.assertIn(kiir(mondat), self.lap)
+            elif m.sablon is None:
                 self.assertTrue(any(m.szoveg is not None and kiir(m.szoveg) in mezo[k]
                                     for k, s in konfig.KOLOFON_MEGJELOLES if k in olvasott and s is None))
             else:

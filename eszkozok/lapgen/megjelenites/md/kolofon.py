@@ -169,9 +169,28 @@ def _szakasz_nev(ny, keret, azonosito):
     return K.szamozott_cim(keret, azonosito)
 
 
+def _mondatsor(ny, mj):
+    """G7 (mintaív 5.1): egy licencadó mondatai egy sorban, a mintaív két példája szerint: ponttal záruló mondat után
+    szóköz, más után „ · ” (`kolofon.megjeloles.folytatas.*`)."""
+    sor = mj.mondatok[0]
+    for pont, kovetkezo in zip(mj.zaro_pont, mj.mondatok[1:]):
+        sor = ny.s(ny.kulcs('kolofon.megjeloles.folytatas', 'pont' if pont else 'kozep'), elozo=sor,
+                   kovetkezo=kovetkezo)
+    return sor
+
+
 def _megjelolesek(iro, ny, m):
+    bevezeto = False
     for mj in m.megjelolesek:
-        if mj.sablon is None:
+        if mj.licencado is not None:
+            if not bevezeto:     # G7 (F241-K28 (1)): a licencadói sorok fölött egyszer
+                iro.sor(ny.s('kolofon.megjeloles.bevezeto'))
+                iro.ures()
+                bevezeto = True
+            iro.sor(ny.s('kolofon.megjeloles.licencado',
+                         cimke=ny.s(ny.kulcs('kolofon.megjeloles.cimke', mj.licencado.value)),
+                         mondatok=_mondatsor(ny, mj)))
+        elif mj.sablon is None:
             iro.sor(ny.s('kolofon.megjeloles', szoveg=mj.szoveg))
         else:
             kulcs = ny.kulcs('kolofon.megjeloles', mj.sablon.value)

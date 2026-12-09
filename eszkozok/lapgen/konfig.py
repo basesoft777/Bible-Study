@@ -160,7 +160,7 @@ TANU_HAGYOMANYOK = ('gorog', 'latin', 'szir', 'rabbinikus')
 TANU_SZINTEK = ('Remez', 'Sod')
 
 # Az arány fokozatai a következtetés mondatához: (alsó határ, fokozat), csökkenő rendben
-FOKOK = ((0.90, 'szinte'), (0.67, 'tobbseg'), (0.50, 'fele'), (0.0, 'keves'))
+FOKOK = ((1.0, 'mind'), (0.90, 'szinte'), (0.67, 'tobbseg'), (0.50, 'fele'), (0.0, 'keves'))
 VERSENKENTI_KIS = 2     # ha minden szó legfeljebb ennyi helyen áll, a versenkénti pont nem von le következtetést
 
 # 4.12 (tematikus index): a régi `szerep_nave.py` küszöbei
@@ -223,6 +223,19 @@ KOLOFON_MEGJELOLES = (('LSJ', 'lsj'), ('Karoli_versmegfeleltetes', None), ('LXX_
                       ('TBESH', None), ('TBESG', None), ('Strong_szotar', None), ('LXX_OS', None),
                       ('SBLGNT_apparatus', None), ('Macula_heber', None), ('Karoli_KH_javitott', None),
                       ('Tanu_rabbinikus_index', None))
+# G7 (F241-K28 (1), DT-F285a): a licencleltár megjelölés-mondatainak licencadói címkéje, (licenckulcs, a mondat
+# sorszáma a `kotelezo_megjeloles` mezőben, 0-tól) → `kolofon.megjeloles.cimke.<érték>`. A saját mondatú forrásnak
+# (a KOLOFON_MEGJELOLES második eleme nem None) nincs itt sora. Hiányzó pár: a generátor megáll; ugyanannak a mondatnak
+# két hordozója két címkét ad: az adatállítás-kapu bukik.
+KOLOFON_MEGJELOLES_CIMKE = {('Karoli_versmegfeleltetes', 0): 'lxx_morph', ('Karoli_versmegfeleltetes', 1): 'stepbible',
+                            ('LXX_versszintu_parok', 0): 'lxx_morph', ('LXX_versszintu_parok', 1): 'stepbible',
+                            ('TAHOT', 0): 'stepbible', ('UBS_DBH', 0): 'ubs_dbh', ('UBS_DNTG', 0): 'ubs_dntg',
+                            ('TBESH', 0): 'stepbible', ('TBESH', 1): 'stepbible', ('TBESH', 2): 'stepbible',
+                            ('TBESG', 0): 'stepbible', ('TBESG', 1): 'stepbible', ('TBESG', 2): 'stepbible',
+                            ('Strong_szotar', 0): 'open_scriptures', ('Strong_szotar', 1): 'open_scriptures',
+                            ('LXX_OS', 0): 'lxx_morph', ('LXX_OS', 1): 'open_scriptures',
+                            ('SBLGNT_apparatus', 0): 'sblgnt', ('Macula_heber', 0): 'macula',
+                            ('Karoli_KH_javitott', 0): 'karoli', ('Tanu_rabbinikus_index', 0): 'sefaria'}
 # a szerzőségi mondatban felsorolt értelmező rések (a kézi forrásból jövő rések), a lapon álló sorrendben; a rés neve a
 # szakaszrend címe
 SZERZOSEG_RESEK = ('kivonat', 'miert_fontos', 'minosites', 'alatamasztas', 'ertelmezes', 'modszertan')
