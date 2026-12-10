@@ -180,6 +180,7 @@ Amíg nem látjuk, mit adnak az új források, nem foglalkozunk rendereléssel (
 ## Kész (utolsó 2 hét)
 
 <!-- GENERÁLT-KEZDET: feladatok.py --cel kesz -->
+- Egységes koordinációs munkafolyamat és a kontextusátadás hasznának mérése (#296, KOORDINACIOS_WORKFLOW): egyetlen, végrehajtható koordinációs folyamat, amely megőrzi az eredeti célt, kezeli a párhuzamosságot és az átadást, és mérhetővé teszi a ráfordítást és eredményt (merge `f9e361782`, 2026-12-10)
 - A folt-kapu és a teljes szabály — javítósor csak okhoz kötve, számlálóval igazolva (#294, FOLT_KAPU): a javítótáblák és kódbeli javítószótárak új sora csak okhoz kötve, számlálóval igazolva mehet be (E49), és a szabály egy helyen áll, a mért kárral
 - Terv-lépések kapuja: egy futó szál lépése ne eshessen ki némán (#247, TERV_LEPES_KAPU): a futó szálak terv- és záró-lista-lépései a repóban állnak adatként (`adat/terv_lepesek.tsv`); a mainhez képest törölt lépés, a döntés nélküli `elvetve` és a lezárt szál nyitott lépése a CI-n és a push előtti kapun bukik
 - Gépi lezárás a merge-kor — a mergelt PR briefje `lezarva`, a `lezar:` N-tételek lezárva (#219, BRIEF_LEZARAS): a main-re futó `feladatok.yml` a mergelt PR briefjét `lezarva`-ra állítja (ha csak a merge volt hátra), és a `lezar:` N-tételeit lezárja; a kapu jelent, ha egy mergelt brief nincs lezárva, vagy egy lezárt brief N-tétele nyitva maradt
