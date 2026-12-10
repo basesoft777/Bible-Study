@@ -301,6 +301,7 @@ def ok_karoli_szotari_alak(gy):
     os.chdir(gy)
     try:
         spec.loader.exec_module(h)
+        h.valtozat('CK')   # a kiadott tövező (DT-F94e; `szoto/szotari_alak_epit.py`), simplemma nélkül
         sorok = tsv(os.path.join(gy, 'adat', 'elofordulasok.tsv'))
         fej = sorok[0]
         i_k = fej.index('karoli_szo')
