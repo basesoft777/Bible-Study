@@ -112,7 +112,7 @@ A javító kiadáskor változó sorok: `naplok/F241_D19_kiadott_lap_valtozasai.m
 **`nyilt_mag/`:** a G07 a merge után, a main Actionben az új adatból újragenerálja (a kapu közben 9–12 fájlt jelzett: `kizarasok.tsv`, `visszhang_tanuk.tsv`, `kodkonyv.tsv`, `KIADAS.txt` stb.). Ha a nyílt magnak a javító kiadásig a main mai állapotán kell maradnia, azt a merge előtt kell eldönteni: ez a PR a G07-et nem tartja vissza.
 
 ## Maradék (okonként, nem javítva)
-- **H:457 (S1):** a szerkesztő döntése szerint (2026-12-10) az 5Móz 28:18 a HAMART-001-ben marad: a 2026-11-08-i határdöntés (DT-F123hc; `naplok/HATAR_HAMART-001.md` 75. sor) szándékosan hagyta bent. A K37 visszavonva; a hely él.
+- **H:457 (S1):** a szerkesztő döntése szerint (2026-12-10) az 5Móz 28:18 a HAMART-001-ben marad: a 2026-11-08-i határdöntés (DT685; `naplok/HATAR_HAMART-001.md` 75. sor) szándékosan hagyta bent. A K37 visszavonva; a hely él.
 - **Látszólag eltűnt, de él:** #107 H:3172 (csak a dátum lépett 12.08 → 12.09; a szerkesztői átnézés dátuma továbbra is a kiadásé után van), #137 I:555 (a héber minta ma is szétesett: „פ עַל פ… שֵׁם נִקְרָא (sém nikrá)… mintájára, „valaki…”).
 - **B18 héber irányhiba (DT445 felülírása, a szerkesztőé):** I:724, I:746, I:831 („י-ról ׳מַלְאַךָ”, „שְׁמִיעַל”), I:840, T:781, T:785, H:1748.
 - **H:1200 (S1):** a SECE-sor a H2254 fő (A) glosszáját adja („zálogba venni”); a διαφθείρω-hoz a H2254B („elpusztítani”) illik. Javaslat: homonim alsorú Strongnál a Macula-pár szerinti alsor.
