@@ -14,6 +14,7 @@
 - munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
+- a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;
 - új dataset, licenc → `Rendszerfejlesztesi_playbook.md` 2. pont; rendszer-átalakítás → `ATALAKITASI_TERV.md.md` (fázisok: 6. szakasz).
 
 Máshol csak hivatkozás áll.
@@ -97,6 +98,17 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 **Mért kár (2026-12-09/10, éjjel).** A 12-09-i mérce (DT1123, DT1126: a három próbalapon látható helyek száma) és a helylistás briefek a látott helyek foltozására ösztönöztek. Egy éjszaka alatt (`claude/f241-okonkent`, 8e42e1157, 66e467616): 7 egyedi Thayer-javítósor a B78-ban, egy SECE-javítás egy helyre (`_SECE_JAVITAS`, egy kulcs), kézi B78-sorok egyenként. A folt-kapu próbafuttatása ezen az ágon 334 ok nélküli új kulcsot talál (331 B78-sor, köztük a 3aaaee4ee 322 könyvfeloldási sora, amely táblaszintű, egy okhoz köthető javítás; 1 SECE-, 2 kivételszótár-kulcs). A szerkesztő, 2026-12-10: „de én sosem ezt kértem , hanem hogy a generátor javuljon”; „több mint egy hete ezt kértem , miért nem ezt történt?”
 
 **Miért esett ki (F243, 2026-11-30).** A szabály a memóriában állt („generált hibát a generátorban javíts és kapuval őrizd, nem laponként foltozd”). Az F243 karcsúsításakor a tanulságfájl sorplafonja (≤30 sor) miatt a sora csak a „teljes lánc” felét tartotta meg (`naplok/F243_TANULSAG_TERVEZET.md`: „Hiba okát a teljes láncban keresd …”), és az F243 ellenőrzése a szabály nevét grep-pelte, nem a tartalmát (`naplok/F243_memoria_tabla.md` 22. sor: a név megvan, tehát „igazolt”). A szabálynak nem volt sem szabályhelye, sem gépi kapuja. Tanulság: szabályt csak tartalom szerint lehet áthelyezettnek igazolni, és a szabály addig él, amíg kapu védi.
+## A szerkesztő mondata nem rövidíthető
+
+*Szabály: ez a szakasz (egy hely); a mindig betöltött fájlokban nem áll újabb bekezdés (DT952), a kapu a diffet méri (F295; a szerkesztő, 2026-12-10: „ilyen ne történhet meg hogy a saját szavaimat karcsúsitod”).*
+
+**Szabály.** A szerkesztő szó szerinti mondata („…” idézőjelben, a szerkesztőre mutató szóval: „a szerkesztő”, „a te szavad”) rövidítéskor, átfogalmazáskor és archiváláskor nem változhat és nem eshet ki. Ha a hely szűk, a mondat a szabályhelyére költözik, változatlanul, a régi hely pedig hivatkozik rá. A tanulságfájl (a felhasználói memóriamappa) ugyanígy védett. A szerkesztő szavát csak a szerkesztő javíthatja; az elírás javítása is az ő szava.
+
+**Mért kár.** A szerkesztő 11-03-i kérése („ez nagy hiba”): a generált hibát a generátorban javítsd és kapuval őrizd, ne laponként foltozd. A 11-30-i karcsúsításkor (F243) a tanulságfájl legfeljebb 30 soros plafonja miatt kb. 60 tanulság 24 sorba került, és ez a kérés félig kiesett. Az ellenőrzés (D1) a szabály **nevét** kereste (`naplok/F243_memoria_tabla.md`, 22. sor: a név a szabályhelyen áll), nem a tartalmát, és a jóváhagyás soronkénti összevetés nélkül történt. Utána, 12-09-én a lapi mérce laponkénti foltra ösztönzött.
+
+**Gépi kapu (E50, `eszkozok/szerkesztoi_idezet.py`).** HIBA, ha a diff a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött idézetet kivesz vagy megváltoztat. Átmegy, ha az idézet szó szerint, teljes egészében megmarad másik fájlban, és a régi hely új szövege hivatkozik arra a fájlra (többször nevezi meg, mint a régi; törölt fájlnál elég, hogy az idézet máshol megvan). Felismerés: „…” idézet legalább 3 szóból és 15 karakterből, előtte ugyanabban a sorban 100 karakteren belül „szerkesztő” (a szerkesztőbizottság nem), „a te szavad / mondatod / kérésed”, vagy 85 karakteren belül „felhasználó” (a régi szóhasználat). Nem méri: a jelöletlenül átvett vagy átfogalmazva rögzített kérést, a több sorra tört idézetet, az eredeti idézés hűségét. Mért arányok: `naplok/F295_jelentes.md`.
+
+**A tanulságfájl helyi őre.** `python eszkozok/szerkesztoi_idezet.py --memoria <memóriamappa>` a mappa `.szerkesztoi_idezetek.json` főkönyvéhez méri a mai állapotot (ugyanaz a szabály: kiesett vagy megváltozott idézet HIBA, kivéve ha máshol szó szerint megvan, és a régi hely új hivatkozást vett fel rá); a `--rogzit` csak rendben lévő állapotot ír vissza a főkönyvbe. A memóriamappát író lépés előtt és után futtatandó; hook-ként bekötése beállítás-módosítás, az integrátor dönt róla.
 
 ## Két gép — a helyi gép és a VPS
 

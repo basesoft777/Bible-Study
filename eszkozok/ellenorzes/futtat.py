@@ -445,6 +445,8 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E45'] = SZ.e45_terv_lepesek(root=None, base_ref=None if teljes else diff_alap, esemeny=esemeny)
     # E49 (F294): folt-kapu -- az új javítósor okhoz kötve; base..head kell, --teljes módban nincs
     nyers['E49'] = [] if teljes else SZ.e49_folt_kapu(diff_alap, diff_fej, esemeny)
+    # E50 (F295): a szerkesztő szó szerinti idézete a védett szabályfájlokból nem eshet ki; base..head kell, --teljes módban nincs
+    nyers['E50'] = [] if teljes else SZ.e50_szerkesztoi_idezet(diff_alap, diff_fej)
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja
     nyers['E35'] = SZ.e35_nyilt_mag_naprakesz(valtozott_fajlok, teljes)
     # E16: push-esemenynel nincs PR-cim, ezert nem ertelmezett (a PR-en fut)
