@@ -7,3 +7,4 @@ ANTROP-001	új cikkként, nulláról készül újra (F123), később	a felhaszn�
 HODIT-001	új cikkként, nulláról készül újra (F123), később	a felhasználó: „Igen, így” (2026-11-12); DT816	2026-11-12
 TEREMT-002	új cikkként, nulláról készül újra (F123), később	a felhasználó: „Igen, így” (2026-11-12); DT816	2026-11-12
 ISTENTISZT-001	az ISTENTISZT-001 2. kiadása az újraírt generátorral készül; a forrás és az adat ezen az ágon kész, a lap az 1. kiadás állapotában marad	az orkesztrátor közvetítésével a felhasználó: „Igen, az újjal” (2026-11-13); DT835	2026-11-13
+HAMART-001	A HAMART-001 javító kiadása (F292/D18) az okszámlálók (D20) után készül; addig a kiadott lap a 2. kiadás állapotában marad, a forrás és az adat az ágakon javul	az integrátor (local_9b379ab5) közvetítésével a szerkesztő: „felesleges nézni ennyi hibával és generálni is” (2026-12-10)	2026-12-10
