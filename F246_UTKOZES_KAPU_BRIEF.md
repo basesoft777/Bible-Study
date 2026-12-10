@@ -16,6 +16,7 @@ kovetkezo: Te: a befogadó PR áttekintése, utána /kovetkezo
 olvas: [eszkozok/dontes_nezet.py, eszkozok/push_elott.py, adat/SEMA.md, konkordancia/BDB_rokon_irasok.tsv]
 ir: [eszkozok/utkozes_osszefesul.py, eszkozok/sema_nezet.py, sema/uj/, naplok/F246_jelentes.md, eszkozok/push_elott.py, eszkozok/ellenorzes/szabalyok.py, .github/workflows/, adat/SEMA.md]
 fugg: []
+nem_fugg: [294]
 ---
 
 # F246_UTKOZES_KAPU_BRIEF.md — Ütközés-kapu

@@ -15,6 +15,7 @@ ad: a push előtti kapu, a push és a draft PR nyitása (első sor: Mérce · Á
 kovetkezo: "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
 olvas: [eszkozok/push_elott.py, .claude/commands/kovetkezo.md, MUNKAMENET.md]
 ir: [eszkozok/push_pr.py]
+nem_fugg: [294]
 ---
 
 # F256_PUSH_PR_SZKRIPT_BRIEF — csonk

@@ -16,7 +16,7 @@ kovetkezo: tesztek, push_elott, PR, független ellenőr
 olvas: [MUNKAMENET.md, CSAPDAK.md, eszkozok/ellenorzes/szabalyok.py, naplok/F241_Z16_ATADO_7.md]
 ir: [eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek, dontesek/uj/folyamat-harom-08378c.md, naplok/F264_jelentes.md]
 fugg: []
-nem_fugg: [123, 239, 240, 241, 245, 246, 249, 250, 251, 257, 258, 265]
+nem_fugg: [123, 239, 240, 241, 245, 246, 249, 250, 251, 257, 258, 265, 294]
 ---
 
 # F264_ATADO_ONALLO_BRIEF.md — Az átadó önálló

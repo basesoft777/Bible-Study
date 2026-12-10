@@ -3047,6 +3047,50 @@ szám `N` alá esik. A `nem_igazolt` növekedése JELZÉS (nem HIBA). **Mit nem 
 tartalmaz új hibát (az új hibát a gyors próba hibafajta-kapui mérik); a sorszám-eltolódás miatti átfedéseket (két találat ugyanazon a soron
 egy helynek számít).
 
+### 2.88 `hibaokok.tsv` — a generált és adathibák okai, számlálóval (F294, 2026-12-10)
+
+**Kézi** tábla (a szerkesztő, 2026-12-10: „de én sosem ezt kértem , hanem hogy a generátor javuljon”). Egy sor egy hibaok: az a
+pont a láncban (nyers forrás → konverzió → tábla → generátor), ahol a hiba keletkezik, és az a parancs, amely az ok **összes**
+előfordulását megszámolja a teljes adaton, ill. minden generált lapon. A javítótáblák sorai ehhez kötődnek (2.89). A szabály egy
+helye: `CSAPDAK.md` „Az ok javul, nem a lap”.
+
+| Oszlop | Tartalom |
+|---|---|
+| `ok_id` | egyedi azonosító (pl. `BDB-KONYVFELOLDAS`) |
+| `leiras` | egy mondat: mi a hiba, és hol keletkezik |
+| `lanc_pont` | `nyers` · `konverzio` · `tabla` · `generator` |
+| `szamlalo` | a futtatható parancs (a repó gyökeréből), amely az ok összes előfordulását számolja; az utolsó kiírt egész szám a mért érték |
+| `elotte` | a számláló értéke a javítás előtt (nemnegatív egész) |
+| `utana` | a számláló értéke a javítás után (nemnegatív egész; a javítósorral javított, de a forrásban álló hibát a számláló a javítás utáni kimeneten méri) |
+| `allapot` | `nyitott` (az ok még él, a javítás folyik) · `kesz` (az ok javítva) · `egyedi` (a hiba csak a kötött sorokon áll: `elotte` ≤ a kötött sorok száma) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `ok_id`. **Kapu:** E49 (`eszkozok/folt_kapu.py`; a fej-állapotban a séma mindig, az új
+javítósor okának kitöltöttsége a diffre). A számlálót a kapu nem futtatja; a `python eszkozok/folt_kapu.py --futtat [--minden]`
+lefuttatja, és az `utana` értékkel veti össze. **Mit nem mér:** hogy a számláló valóban az ok minden előfordulását számolja-e (a
+parancs helyessége a beíró felelőssége, a független ellenőr nézi); a régi, a kapu előtti javítósorokat.
+
+### 2.89 `javitosor_ok.tsv` — a javítósor és az oka (F294, 2026-12-10)
+
+**Kézi** kötőtábla: a leltározott javítótábla vagy kódbeli javítószótár egy sora → az oka (2.88). A javítótáblák sémája nem változik.
+
+| Oszlop | Tartalom |
+|---|---|
+| `tabla` | a javítótábla útvonala (pl. `adat/szotar_hu_javitas.tsv`), vagy a kódbeli szótár `<fájl>:<név>` alakban (pl. `eszkozok/lapgen/bemenet/szotari.py:_SECE_JAVITAS`) |
+| `kulcs` | a sor kulcsa: a tábla kulcsoszlopainak értéke `\|`-lel összefűzve, ill. a szótárkulcs (tuple-kulcsnál az elemek `\|`-lel) |
+| `ok_id` | a `hibaokok.tsv` egy sora |
+
+**Kulcs:** `tabla` + `kulcs`. **A leltár** (a táblák kulcsoszlopai, a kódbeli szótárak mintája és kizárásai) egy helyen áll: az
+`eszkozok/folt_kapu.py` `LELTAR_TABLAK`, `KOD_NEV_RX`, `KOD_HIVASOS`, `KOD_KIZART` (kiírás: `python eszkozok/folt_kapu.py --leltar`).
+A mai leltár: a `szotar_hu_javitas` (B78), `thayer_forras_javitas`, `bdb_forras_javitas`, `bdb_igehely_javitas`, `lsj_forras_javitas`,
+`lxx_strong_javitas`, `kiejtes_kivetelek`, `kiejtes_heber_kivetelek` és a `konkordancia/Karoli_versmegfeleltetes_javitas.tsv`; az
+`eszkozok/lapgen/` modulszintű `*_JAVITAS*`/`*_KIVETEL*` szótárai (a `HASH_OR_KIVETEL` kapu-kivétel, kizárva); a
+`karoli_szotari_alak` kivételei (`eszkozok/szoto/hibrid.py` `KIVETEL`, a `_k(…)` hívások alakjai). Nem tartozik ide a prózajavítás
+(`lap_javitasok.tsv`, /lap-javit) és a generált `Karoli_KH_javitott.tsv`. **Kapu (E49):** a diff (base..head) új kulcsa a leltárban
+csak itt kötve mehet be; a meglévő sor módosítása nem új sor, a kulcsoszlop módosítása új kulcs. **Hatály:** a kapu merge-e utáni új
+sorok; a régi sorokat nem kell visszamenőleg bekötni. **Mit nem mér:** a modulszinten kívül (függvényben, `update()`-tel) bővített
+szótárt; a leltáron kívüli új javítótáblát (új tábla a leltárba kerül, ugyanabban a PR-ban).
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3399,6 +3443,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 | E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |
+| E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

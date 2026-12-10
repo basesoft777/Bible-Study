@@ -14,6 +14,7 @@ munka: folyamat
 olvas: [CLAUDE.md, IRANY.md, MUNKAMENET.md, BRIEF_SABLON.md, CSAPDAK.md, NYITOTT_FELADATOK.md, sablonok/KESZ_LAP_KOVETELMENY.md, RENDER_BRIEF.md, .claude/commands/kovetkezo.md, .claude/agents/vegrehajto-sonnet.md, eszkozok/szamkiosztas.py, eszkozok/brief_lezaras.py]
 ir: [CLAUDE.md, CSAPDAK.md, MUNKAMENET.md, BRIEF_SABLON.md, sablonok/KESZ_LAP_KOVETELMENY.md, .claude/commands/kovetkezo.md, archivum/NYITOTT_FELADATOK_lezart.md, eszkozok/indulo_teher.py, eszkozok/teszt_indulo_teher.py, eszkozok/szamkiosztas.py, .github/workflows/ellenorzes.yml]
 fugg: []
+nem_fugg: [294]
 ---
 
 # F243_RENDSZER_KARCSU_BRIEF.md — A rendszer karcsúsítása
