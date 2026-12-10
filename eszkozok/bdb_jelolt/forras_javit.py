@@ -311,6 +311,15 @@ KEZI_HEBER_SORREND = [
      'a hivatkozott vers (3Móz 16:4, „כְּתֹנֶת־בַּד קֹדֶשׁ”) a javított szórendet adja; a DT445 bármely-vers-próbája a forrás '
      'alakját a 3Móz 23:8-ban találta, a rövidítés 8 betűs résével (véletlen egyezés), ezért lett valodi_sorrend'),
 ]
+# F0.81 BDB-maradék (2026-12-10, DT445 B): a külső modell (`eszkozok/bdb_heber_jelolt_itelet.py`, naplok/BDB_HEBER_JELOLT_itelet.tsv)
+# ítélete JELÖLT; `javitva` csak itt, és csak ha a generátor a megnevezett TAHOT-versben maga is igazolja (itelet_versen == helyes:
+# a javasolt alak a vers vázában egybefüggően áll, a forrásé nem). (strong, forrás alak) -> a modell által megnevezett vers.
+# A független ellenőr (#1171) a H2403 sorszam 5 (`בח ׳הלך`, 2Móz 21:19) tételt hamis egyezésnek találta: a `ח׳` a címszó (חַטָּאת)
+# rövidítése, nem a „בַּחוּץ”; a versben nincs H2403. Ezért a szótár üres, és a kapu geresszel rövidített futamra nem alkalmazható.
+KULSO_IGAZOLT_HEBER_SORREND = {
+}
+
+
 def heber_jel(c):
     """Héber betű (a prezentációs alak is), pontozás vagy geres / gerszajim: a kifejezés ezzel nem határos."""
     return 'א' <= c <= 'ת' or '\ufb1d' <= c <= '\ufb4f' or '֑' <= c <= 'ׇ' or c in '׳״'
@@ -404,6 +413,14 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
                                'a hivatkozott vers igazolja: a javított szórend a TAHOT %s versében áll, a forrás alakja nem '
                                '(R_hib%s; a bármely-vers-próba nem döntött)' % (
                                    v, ', a BDB.lexicon darabhatára szerint' if HS.G in js and dar is not None else ''),
+                               prov_vers % (r['strong'], ts_vers or ts)])
+                    continue
+                kv = KULSO_IGAZOLT_HEBER_SORREND.get((r['strong'], unicodedata.normalize('NFC', js)))
+                if kv and HS.G not in js and HS.itelet_versen(bib, js, uj, kv) == 'helyes':
+                    stat['heber_sorrend_kulso_javitva'] += 1
+                    ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, uj, 'javitva',
+                               'külső modell ítélete (jelölt) + gépi igazolás: a javított szórend a TAHOT %s versében áll, a forrás '
+                               'alakja nem (R_hib; F0.81 BDB-maradék, naplok/BDB_HEBER_JELOLT_itelet.tsv)' % kv,
                                prov_vers % (r['strong'], ts_vers or ts)])
                     continue
                 allapot, jav = 'jelolt_marad', ''

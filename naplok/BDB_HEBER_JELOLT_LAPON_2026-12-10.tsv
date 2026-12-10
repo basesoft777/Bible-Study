@@ -1,0 +1,55 @@
+strong	sorszam	bdb_id	szo_sorszam	elofordulas	forras_alak	javasolt_alak	lapok	proveniencia
+H0127	5	BDB109		1	עָפָר אֵפֶר,	אֵפֶר, עָפָר	lexikon\HAMART-001_TUDOMANYOS.md	scope=H0127 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0127	5	BDB109		1	הָאֲדֻמָּה בַּמְּעָרָה	בַּמְּעָרָה הָאֲדֻמָּה	lexikon\HAMART-001_TUDOMANYOS.md	scope=H0127 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0127	6	BDB109		1	הָא ׳רֶמֶס	רֶמֶס הָא׳	lexikon\HAMART-001_TUDOMANYOS.md	scope=H0127 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0414	10	BDB427		1	אֱלֹהִים אֱלוֺהַּ,	אֱלוֺהַּ, אֱלֹהִים	generalt_proba\F09_szotar_s2_proba\lexikon\MENNY-001_TUDOMANYOS.md	scope=H0414 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0430	2	BDB430		1	אֱלֹהִים אֱלוֺהַּ, אֵל,	אֵל, אֱלוֺהַּ, אֱלֹהִים	generalt_proba\F09_szotar_s2_proba\lexikon\MENNY-001_TUDOMANYOS.md	scope=H0430 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0779	3	BDB782		1	אָרוֺתִיהָ וְאָרוֺתִ֫י,	וְאָרוֺתִ֫י, אָרוֺתִיהָ	lexikon\HAMART-001_TUDOMANYOS.md	scope=H0779 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H0779	3	BDB782		1	אֹרוּ אוֺרוּ,	אוֺרוּ, אֹרוּ	lexikon\HAMART-001_TUDOMANYOS.md	scope=H0779 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H1121	2	BDB1160		1	בֵּן בִּן,	בִּן, בֵּן	generalt_proba\F09_szotar_s2_proba\lexikon\MENNY-001_TUDOMANYOS.md	scope=H1121 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H1697	34	BDB1816		1	דבר עשׂה	עשׂה דבר	lexikon\HAMART-001_TUDOMANYOS.md	scope=H1697 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2403	5	BDB2699		1	בח ׳הלך	הלך בח׳	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2403 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2403	5	BDB2699		1	בח ׳דבק	דבק בח׳	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2403 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2403	5	BDB2699		1	ח על ׳יסף	יסף על ח׳	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2403 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2403	5	BDB2699		1	ח ׳מגני	מגני ח׳	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2403 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2403	5	BDB2699		1	ח ׳אחר הלך	אחר ח׳ הלך	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2403 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2416	11	BDB2717		1	וּ אַחַי	אַחַי וּ	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H2416 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2416	24	BDB2721		1	ח ׳שְׁנֵי	שְׁנֵי ח׳	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H2416 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2416	24	BDB2721		1	ח ׳יְמֵי	יְמֵי ח׳	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H2416 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2416	30	BDB9523		1	חֵיוָה חֵיוָא,	חֵיוָא, חֵיוָה	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H2416 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2555	2	BDB2873		1	׳ח בארץ	ח׳ בארץ	generalt_proba\tematikus_lezart\Bun_kovetkezmenyeinek_gyuruzese_tematikus_1_pont_GENERALT.md	scope=H2555 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2555	2	BDB2873		1	׳ח בְּיָדַיִם	ח׳ בְּיָדַיִם	generalt_proba\tematikus_lezart\Bun_kovetkezmenyeinek_gyuruzese_tematikus_1_pont_GENERALT.md	scope=H2555 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H2555	2	BDB2873		1	חָמָס וִיפֵהַ שֶׁקֶר עֵדֵי	עֵדֵי שֶׁקֶר וִיפֵהַ חָמָס	lexikon\HAMART-001_TUDOMANYOS.md	scope=H2555 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H3548	2	BDB3931		1	כַּהֲנָא כָּהֵין,	כָּהֵין, כַּהֲנָא	generalt_proba\F09_szotar_s2_proba\lexikon\KIRALY-001_TUDOMANYOS.md	scope=H3548 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H3678	2	BDB4107		1	כִּסֵּה כִּסֵּא,	כִּסֵּא, כִּסֵּה	generalt_proba\F09_szotar_s2_proba\lexikon\KIRALY-001_TUDOMANYOS.md	scope=H3678 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H5315	4	BDB5310		1	בָּשָׂר וְעַד מִנֶּפֶשׁ ׃בָּשָׂר	׃בָּשָׂר מִנֶּפֶשׁ וְעַד בָּשָׂר	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H5315 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H5315	9	BDB5310		1	נ ׳יְחַיֶּה	יְחַיֶּה נ׳	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H5315 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H5315	37	BDB5310		1	נפשׁ ובכל לבב בכל	בכל לבב ובכל נפשׁ	lexikon\ANTROP-001_TUDOMANYOS.md	scope=H5315 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H6975	3	BDB7382		1	קוֺצִים בְּאֵשׁ	בְּאֵשׁ קוֺצִים	lexikon\HAMART-001_TUDOMANYOS.md	scope=H6975 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7043	2	BDB7448		1	קִלֵּל קַל,	קַל, קִלֵּל	generalt_proba\F09_szotar_s2_proba\lexikon\HAMART-001_TUDOMANYOS.md	scope=H7043 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7121	8	BDB7550		1	׳ק י ׳בְּשֵׁם	ק׳ בְּשֵׁם י׳	generalt_proba\F09_szotar_s2_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_A3_res_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_B4_kapcsolodo_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F78_szerepmatrix_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H7121 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7121	12	BDB7550		1	׳ק צוֺם	ק׳ צוֺם	generalt_proba\F09_szotar_s2_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_A3_res_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_B4_kapcsolodo_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F78_szerepmatrix_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H7121 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7121	15	BDB7550		1	לֵאמֹר אָמַר,	אָמַר, לֵאמֹר	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H7121 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7121	32	BDB7550		1	אַחֵר שֵׁם	שֵׁם אַחֵר	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H7121 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7451	5	BDB8032		1	פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח	עָשָׂח רָ֔ע בְּעֵינֵי סַרְנֵי פְלשְׁתִּים	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7451 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7451	14	BDB8032		1	רע אושׁ	אושׁ רע	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7451 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7451	15	BDB8032		1	הָרָע הַלֵּב	הַלֵּב הָרָע	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7451 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7451	16	BDB8032		1	הרע (כ)דבר עשׂה	עשׂה (כ)דבר הרע	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7451 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7585	3	BDB8375		1	שְׁאֹל שְׁאוֺל,	שְׁאוֺל, שְׁאֹל	generalt_proba\F09_szotar_s2_proba\lexikon\ALVIL-001_TUDOMANYOS.md	scope=H7585 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7585	4	BDB8375		1	׳מִשּׁ מִ֑טָּה	מִשּׁ׳ מִ֑טָּה	lexikon\ALVIL-001_TUDOMANYOS.md	scope=H7585 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7585	6	BDB8375		1	לִשְׁא֑וֺלָה יָשׁוּבוּ	יָשׁוּבוּ לִשְׁא֑וֺלָה	lexikon\ALVIL-001_TUDOMANYOS.md	scope=H7585 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7843	5	BDB8615		1	׳וְשׁ אַרְצָה	וְשׁ׳ אַרְצָה	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7843 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7843	8	BDB8615		1	׳הִשׁ דַּיָּם	הִשׁ׳ דַּיָּם	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7843 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7843	8	BDB8615		1	דָּוִד בֵּית	בֵּית דָּוִד	lexikon\HAMART-001_TUDOMANYOS.md	scope=H7843 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H7843	10	BDB8615		1	עֲלִילָה הִתְעִיבוּ ׳הִשׁ	הִתְעִיבוּ עֲלִילָה הִשׁ׳	generalt_proba\tematikus_lezart\Bun_kovetkezmenyeinek_gyuruzese_tematikus_1_pont_GENERALT.md;lexikon\HAMART-001_TUDOMANYOS.md	scope=H7843 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	2	BDB8776		1	שְׁמָא שֵׁם,	שֵׁם, שְׁמָא	generalt_proba\F09_szotar_s2_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_A3_res_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_B4_kapcsolodo_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F78_szerepmatrix_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	2	BDB8776		1	שֻׁם שׁוּם,	שׁוּם, שֻׁם	generalt_proba\F09_szotar_s2_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_A3_res_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;generalt_proba\F127_B4_kapcsolodo_proba\lexikon\ISTENTISZT-001_TUDOMANYOS.md;lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	8	BDB8776		1	לוֺ עָשָׁה	עָשָׁה לוֺ	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	לְעֹלָם שְּׁמִי וֶה	וֶה שְּׁמִי לְעֹלָם	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	שְׁמֶ֑ךָ יֹדְעֵי	יֹדְעֵי שְׁמֶ֑ךָ	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	בֵּרַח הוֺדָה, הִןכִּיר, חִלֵּל,	חִלֵּל, הִןכִּיר, הוֺדָה, בֵּרַח	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	אֲוַמֵּר לְשִׁמְךָ	לְשִׁמְךָ אֲוַמֵּר	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	׳חָבוּלי שְׁמוֺ כְּבוֺד	חָבוּלי׳ כְּבוֺד שְׁמוֺ	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	שׁ ׳קֹרְאֵי	קֹרְאֵי שׁ׳	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8034	9	BDB8776		1	בִשׁ ׳קָרָנוּ	קָרָנוּ בִשׁ׳	lexikon\ISTENTISZT-001_TUDOMANYOS.md	scope=H8034 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
+H8414	3	BDB9112		1	יְצָרָתּ לָשֶׁבֶת	לָשֶׁבֶת יְצָרָתּ	lexikon\TEREMT-002_TUDOMANYOS.md	scope=H8414 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=2026-12-10
