@@ -1,17 +1,17 @@
-**Mérce:** F286 idézetmérő: 162 → 77 élő hely (T/H/I 15/45/17). A mérő 13 javított helyet élőnek lát, 2 élő helyet eltűntnek, így valójában 66 él. Régi helyszám-mérce: T/H/I 16/45/12 → 15/26/6. **Állapot:** a D19 okcsoportjai, a K37 (az 5Móz 28:18 kikerült, DT-F241x) és a tesztek bent. Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig (F292/D18) be van fagyasztva. **Következő:** zöld CI után az integrátor merge-e (DT1127); utána a D20 a `claude/f241-d20-okszamlalo` ágon. **Akadály:** az F232 egyetlen bukása környezeti (a main-en is bukik); a `nyilt_mag/` a merge után a main Actionben újragenerálódik (l. lent). Az E49 zöld: a 334 új javítósor 10 okhoz kötve, számlálóval.
+**Mérce:** F286 idézetmérő: 162 → 78 élő hely (T/H/I 15/46/17). A mérő 13 javított helyet élőnek lát, 2 élő helyet eltűntnek, így valójában 67 él. Régi helyszám-mérce: T/H/I 16/45/12 → 15/26/6. **Állapot:** a D19 okcsoportjai és a tesztek bent. A K37 (az 5Móz 28:18 kivétele) visszavonva: a szerkesztő döntése szerint a vers marad (9bb31930). Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig (F292/D18) be van fagyasztva. **Következő:** zöld CI után az integrátor merge-e (DT1127); utána a D20 a `claude/f241-d20-okszamlalo` ágon. **Akadály:** az F232 egyetlen bukása környezeti (a main-en is bukik); a `nyilt_mag/` a merge után a main Actionben újragenerálódik (l. lent). Az E49 zöld: a 334 új javítósor 10 okhoz kötve, számlálóval.
 
 **A szerkesztő szava:** „reggelre legyen javitva a generátor és az oldalak” (D19). 2026-12-10 reggel: „felesleges nézni ennyi hibával és generálni is”. Ezért a PR a kiadott lapot nem változtatja.
 
 **A szerkesztő szava:** „reggelre legyen javitva a generátor és az oldalak” — a menet a DT1053 szerint „mondatfajtánként, nem észrevett hibánként” (D19). Ez a PR a gazda 7 (d5a6c3bc után: K36 HF76, HF95) és a gazda 8 okonkénti javítása a három próbalapon.
 
-**Mért eredmény:** a 162 számolt F286-helyből (dontes=el, a 9 nem hamis S1 nélkül) a gyors próbán **77** (valójában 66; a H:457 a K37-tel eltűnt) él (`python3 eszkozok/f286_meres.py <lapok>`, az idézet a lap látható szövegében); az idézetmérő 13 javított helyet élőnek lát, mert az idézett szó a helyes mondatban is áll (H:939, H:964, 965, 967, 968, 969, 970, 972, H:2773, H:2776, H:2938, I:1050, T:853 héber része). A 185-ös számból a régi mérce (F267-lista) 23 helye külön: `lapgen_helyszam.py`. A gyors próba BUKÁS-száma T/H/I 3/6/7, változatlan a gazda 7 végéhez képest (nem ebből az ágból jön).
+**Mért eredmény:** a 162 számolt F286-helyből (dontes=el, a 9 nem hamis S1 nélkül) a gyors próbán **78** (valójában 67) él (`python3 eszkozok/f286_meres.py <lapok>`, az idézet a lap látható szövegében); az idézetmérő 13 javított helyet élőnek lát, mert az idézett szó a helyes mondatban is áll (H:939, H:964, 965, 967, 968, 969, 970, 972, H:2773, H:2776, H:2938, I:1050, T:853 héber része). A 185-ös számból a régi mérce (F267-lista) 23 helye külön: `lapgen_helyszam.py`. A gyors próba BUKÁS-száma T/H/I 3/6/7, változatlan a gazda 7 végéhez képest (nem ebből az ágból jön).
 
 ## Kapu
 
 A teljes push előtti kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/pardes/pardes.db`) a 33631ede-n futott, a javítás után a részleges kapu a 70f6150e-n (minden lépés zöld az F232 környezeti bukásán kívül) és az F251 a aa0b86bf-n.
 - **Javítva a kapu után (70f6150e, aa0b86bf):**
   - F244/E26: a gazda 8 átadójában a döntés-helyőrző átírása a végleges DT1143-ra;
-  - F251: a K37 számaihoz (49 → 48 hely, 56 → 55 vers, 242 → 243 elutasított vers, 56 → 55 kapcsolat, az árar 6 → 5 helye) igazított lapgen-tesztek: kettő az ismert listán állt (most zöld), 13 a régi HAMART-számokat rögzítette (a részleges kapu találta meg; igazítva: a aa0b86bf-n az F251 lapgen-tesztsor zöld, nincs új bukás).
+  - F251: két, az ismert listán álló lapgen-teszt most zöld; a lapgen-tesztsor (F251) zöld, nincs új bukás.
 - **Második teljes kapu (013d6d74, a main behúzása és az E49 után), majd részleges kapu (93f97bbc):** minden lépés zöld, egyetlen kivétel az F232 környezeti bukása. Zöld: F244, E2–E39 (E26), E1 (a 44. szabály: a számláló a Macula görög párját a segéden át olvassa), E38, E39, E49 (`folt_kapu.py` és `--futtat`), F251 lapgen-tesztsor (nincs új bukás), F282, bekötés.
 - **A main behúzása (ab3fcf97):** az `adat/bdb_szakasz_hu.tsv` a merge-ölt kóddal újragenerálva (`hu_illeszt.py --ts 2026-11-11`: a HF76 és a main DT995-je együtt). Az `adat/bdb_vers_jelentes.tsv` B19 fejléc-hashe a main `bdb_forras_javitas.tsv`-jéhez igazítva; a main-en is elavult volt, sor nem változott.
 - **E1, E38, E39, E28/F217: zöld.** A kiadott HAMART-001 lapot a befagyasztás (`adat/lap_befagyasztas.tsv`, F212) kiveszi a generálásból és az összevetésből. A friss HAMART-lappal eldobható munkafában is mértem: E1 0 SÉRTÉS, E38 145/145, E39 zöld.
@@ -107,29 +107,12 @@ A számláló korlátai a leírásban állnak: a THAYER-FORRAS-OCR a lemmaalakú
 
 **Ez a PR kiadott lapot nem változtat.** A HAMART-001 a javító kiadásig (F292/D18) be van fagyasztva (`adat/lap_befagyasztas.tsv`, 33631ede; a szerkesztő: „felesleges nézni ennyi hibával és generálni is”). Az ISTENTISZT-001 már be volt fagyasztva (DT835).
 
-A javító kiadáskor változó sorok a K37 előtti állapoton: `naplok/F241_D19_kiadott_lap_valtozasai.md`. Ez a HAMART-001 TUDOMANYOS 54 sora és KIZARASOK 3 sora okcsoportonként, régi → új; ebből 20 csak a generálás dátuma. A K37 ehhez hozzáadja az 5Móz 28:18 sorát és a rá épülő hét forrásmondatot (b970617a, a778bd92).
+A javító kiadáskor változó sorok: `naplok/F241_D19_kiadott_lap_valtozasai.md`. Ez a HAMART-001 TUDOMANYOS 54 sora és KIZARASOK 3 sora, okcsoportonként, régi → új alakban; ebből 20 csak a generálás dátuma.
 
 **`nyilt_mag/`:** a G07 a merge után, a main Actionben az új adatból újragenerálja (a kapu közben 9–12 fájlt jelzett: `kizarasok.tsv`, `visszhang_tanuk.tsv`, `kodkonyv.tsv`, `KIADAS.txt` stb.). Ha a nyílt magnak a javító kiadásig a main mai állapotán kell maradnia, azt a merge előtt kell eldönteni: ez a PR a G07-et nem tartja vissza.
 
-## K37: az 5Móz 28:18 kikerül (DT-F241x; F286 H:457)
-
-A szerkesztő: „kikerül”. Az adatváltozás:
-- az `adat/jeloltek.tsv` 5Móz 28:18 sora elutasítva (ok: szövetségi rend; `scope=manual`), a 1Móz 3:17 → 5Móz 28:18 kapcsolat-jelölt elutasítva;
-- az `adat/elofordulasok.tsv` és az `adat/kapcsolatok.tsv` sora kikerült (49 → 48 hely, 56 → 55 vers).
-
-A `motivumok/HAMART-001.md` rá épülő mondatai, régi → új:
-- Kivonat: „A motívum 49 helyen, 56 versben áll: 23 a Genezisben, 20 az Ószövetség többi könyvében … a törvény átkai közül azt az egyet, amely a föld termésére szól (5Móz 28:18); a próféták mondatait …” → „A motívum 48 helyen, 55 versben áll: 23 a Genezisben, 19 az Ószövetség többi könyvében … a próféták mondatait …”
-- Kivonat: „Kizárt helyek például a törvény átok-kimondásai (5Móz 27:15-26), és …” → „… (5Móz 27:15-26), a szövetség átkai a föld termésére szóló átokkal együtt (5Móz 28:16-19), és …”
-- 1. szakasz: „A 49 hely …” → „A 48 hely …”; „a föld termésére szóló törvényi átok, a zsoltárok romlás-mondata” → „a zsoltárok romlás-mondata”; a Tartományok bekezdéséből kimarad a „szövetség átkai közül (5Móz 28:16-19) csak az a vers áll a listán …” példa.
-- H0779: „A törvény átok-formulái közül ezért csak az áll a listán, amely a föld termésére szól (5Móz 28:18).” → „A törvény átok-formulái ezért nem állnak a listán: a szövetség rendjében, a szövetség megszegésének büntetéseként hangzanak el, akkor is, ha az átok a föld termésére szól (5Móz 28:18).”
-- Remez: kimarad „az átok és a föld a törvény átkai között (5Móz 28:18)”.
-- Sod: „…, Lámek a föld átkaként nevezi meg (1Móz 5:29), és a törvény a föld termésére is kimondja (5Móz 28:18).” → „…, és Lámek a föld átkaként nevezi meg (1Móz 5:29).”
-- Módszertan, a második ellenőrzés: kiegészül: „…; a szövetség átkai közül a föld termésére szóló 5Móz 28:18 később szintén kikerült, mert a szövetség rendjében kimondott átok a motívum határán kívül esik.”
-
-Igazoló adat: `adat/motivumok.tsv` HAMART-001 `negativ_kriterium` („… és az sem, amely az átkot vagy a föld elvesztését a szövetség rendjében, a szövetség megszegésének büntetéseként mondja ki”); `adat/elofordulasok.tsv` (48 sor, 55 vers).
-
 ## Maradék (okonként, nem javítva)
-- **H:457:** a K37-tel megoldva (DT-F241x): az 5Móz 28:18 kikerült; a hely eltűnt.
+- **H:457 (S1):** a szerkesztő döntése szerint (2026-12-10) az 5Móz 28:18 a HAMART-001-ben marad: a 2026-11-08-i határdöntés (DT-F123hc; `naplok/HATAR_HAMART-001.md` 75. sor) szándékosan hagyta bent. A K37 visszavonva; a hely él.
 - **Látszólag eltűnt, de él:** #107 H:3172 (csak a dátum lépett 12.08 → 12.09; a szerkesztői átnézés dátuma továbbra is a kiadásé után van), #137 I:555 (a héber minta ma is szétesett: „פ עַל פ… שֵׁם נִקְרָא (sém nikrá)… mintájára, „valaki…”).
 - **B18 héber irányhiba (DT445 felülírása, a szerkesztőé):** I:724, I:746, I:831 („י-ról ׳מַלְאַךָ”, „שְׁמִיעַל”), I:840, T:781, T:785, H:1748.
 - **H:1200 (S1):** a SECE-sor a H2254 fő (A) glosszáját adja („zálogba venni”); a διαφθείρω-hoz a H2254B („elpusztítani”) illik. Javaslat: homonim alsorú Strongnál a Macula-pár szerinti alsor.
@@ -150,6 +133,5 @@ Igazoló adat: `adat/motivumok.tsv` HAMART-001 `negativ_kriterium` („… és a
 | I:1423, T, H | `s9.usz.*.nulla` | „… a Vulgata egyiknél sem használja mindkét szövetségben mindenütt ugyanazt a latin szócsaládot.” | a 9. szakasz táblája: *invoc-* ÚSZ 4/4, ÓSZ 12/13 |
 | I:1427 | `s9.usz` (HF48) | „… a 13 ellenőrzött latin versből 12-ben szintén ezt használja (2 vershez itt nincs ellenőrzött latin adat) …” | ugyanaz |
 | H:3049, H:3054, H:3056 | `s9.tanu.mit.targyalt.egy` | „(Az értelmezett hely: Gal 3:13.)” | `adat/visszhang_tanuk.tsv` |
-| HAMART-001 forrás | K37 | a fenti K37-szakasz hét mondata | `adat/motivumok.tsv` `negativ_kriterium`; `adat/elofordulasok.tsv` |
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
