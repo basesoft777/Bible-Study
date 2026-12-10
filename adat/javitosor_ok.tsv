@@ -334,3 +334,4 @@ adat/szotar_hu_javitas.tsv	BDB|H8034|7|Jastr^s.see	BDB-ROVIDITES-NYERS
 eszkozok/lapgen/bemenet/szotari.py:_SECE_JAVITAS	G2671|עָלָה	SECE-HEBER-BETUCSERE
 eszkozok/szoto/hibrid.py:KIVETEL	elveszessek	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	ragadománynyal	KAROLI-SZOTARI-ALAK
+eszkozok/lapgen/bemenet/szotari.py:_SECE_HOMONIM_JAVITAS	G1311|H2254	SECE-HOMONIM-G1311-H2254

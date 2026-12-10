@@ -163,11 +163,15 @@ class _Szamolo:
             # a kiejtés is a motívum szaváé (F291, HF116, I:922: „ἐπικαλέω” mellett nem a szólista „ἐπικαλέομαι”
             # alakjának „epikaleomai”-a, hanem a lap többi részén álló „epikaleó”)
             sajat_kiejtes = motszo.kiejtes if motszo is not None and szo is not None else None
+            jelentesek = tuple(
+                self.f.jelentes_alsor(st, szotari_be._SECE_HOMONIM_JAVITAS[(strong.kod, st.kod)])
+                if (strong.kod, st.kod) in szotari_be._SECE_HOMONIM_JAVITAS else self.f.jelentes(st)
+                for st in strongok)
             sorok.append(SeceSor(
                 szo=szo if szo is not None else idezet(self.f.tablaban(alak)), motivum_szava=bool(sajat),
                 kiejtes=sajat_kiejtes if sajat_kiejtes is not None
                 else idezet(self.f.tablaban(kiejtes)) if kiejtes is not None else None,
-                strongok=strongok, jelentesek=tuple(self.f.jelentes(st) for st in strongok)))
+                strongok=strongok, jelentesek=jelentesek))
         return SeceTabla(self.f.szo(strong), tuple(sorok))
 
 

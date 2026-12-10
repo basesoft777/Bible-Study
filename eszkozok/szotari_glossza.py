@@ -33,7 +33,7 @@ def vegyes_cim_nelkul(jel, szoveg):
     return szoveg or ''
 
 
-_GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[֐-׿יִ-ﭏ]|\s(?:l\.|vö\.|ld\.|stb\.)(?:\s|$)|\s(?:J|E|P|D)\b')
+_GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[֐-׿יִ-ﭏ](?![֐-׿יִ-ﭏ]*\s*\+)|\s(?:l\.|vö\.|ld\.|stb\.)(?:\s|$)|\s(?:J|E|P|D)\b')
 
 _ELSO_ZAROJEL = re.compile(r'\([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű ]{1,20}\)\s*(?=[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2})')
 
@@ -83,7 +83,10 @@ def _glossza_elotag_nelkul(s):
         if m and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
             return s[m.end():]
     m = _HEBER_ELOTAG.match(s)
-    if m and re.search('[֐-׿יִ-ﭏ]', m.group(0)) and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
+    # A héber elöljáró a „+ személy/dolog” szerkezetben a jelentés része (pl. ל + személy,
+    # אֶל + személy); ne dobjuk el úgy, mint a héber címszót a magyar glossza elől.
+    if m and not s[m.end():].lstrip().startswith('+') and re.search('[֐-׿יִ-ﭏ]', m.group(0)) and \
+            re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
         # a héber kifejezés utáni magyar meghatározás; a benne álló zárójeles magyarázat elmarad („gonosz (ártalmas) tervet”)
         return re.sub(r'\s*\([^()]*\)', '', s[m.end():], count=1)
     return s

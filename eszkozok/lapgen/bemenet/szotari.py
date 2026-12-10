@@ -273,6 +273,11 @@ _SECE_CIMSZO_VEG = ' ('
 # megfelelője a forrásban עָלָה („felmenni”, H5927); a Macula (héber kötetei) a κατάρα-t 23-szor a קְלָלָה-hoz (H7045),
 # 2-szer az אָלָה-hoz (H0423), 2-szer a מְאֵרָה-hoz illeszti, a H5927-hez egyszer sem: a forrás az alef helyett ajint írt.
 _SECE_JAVITAS = {('G2671', 'עָלָה'): 'אָלָה'}
+# A SECE G1311 חָבַל megfelelőt H2254-re oldja, de a H2254 fő glosszája A
+# (to pledge). A Macula H2254+G1311 tokenpárja Mik 2:10 és Préd 5:5 helyen
+# H2254B (to destroy) értelmet igazol; a lexikon-generátor ehhez a bejegyzéshez
+# választ rövid glosszát. Ez konkrét alsor-hozzárendelés, nem általános szabály.
+_SECE_HOMONIM_JAVITAS = {('G1311', 'H2254'): 'H2254B'}
 _ALAP_HOSSZ = 5
 _SZARMAZAS_RX = re.compile(r'\((G\d{4})\)')
 
