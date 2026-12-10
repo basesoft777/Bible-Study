@@ -2,11 +2,31 @@
 
 *A tervező gazda 9 (claude-opus-5-5, high, VPS) jegyzete. Indult 2026-12-10 07:32-kor az integrátor (local_4ac5f7b6) briefjével: a D19 zárása új javítás nélkül, egy teljes kapuval és egy PR-ral. Önálló jegyzet.*
 
-## ⛔ Megálltam: a D20 felülírja a D19-et
+## Az irány (2026-12-10 délelőtt, az integrátor local_4ac5f7b6, majd local_9b379ab5)
 
-A main `naplok/F241_IRANYITAS.md` 2026-12-10 reggeli bejegyzései szerint a **D20** (szerkesztői döntés) a mércét okonkénti gépi számlálóra cseréli, a teljes adaton, és okonkénti adatjavítást ír elő a gazda 9-nek. Egy ok akkor kész, ha a számlálója 0. A **K37** szerint a H:457 ügyében az 5Móz 28:18 kikerül a HAMART-001-ből; ezt is a gazda 9 hajtja végre. A briefem („a D19 zárása, új javítás nélkül, PR”) ezzel ütközik, ezért a teljes kaput és a PR-t nem indítottam el.
+A D20 és a K37 szerint dolgozom tovább ezen az ágon:
+- a K37 kész (b970617a és a778bd92: az 5Móz 28:18 kikerült, DT-F241x);
+- ezután okonként gépi számláló a teljes adaton és minden generált lapon, javítás az okon, és a teljes kapu meg a PR csak a végén.
 
-**Kérdés az integrátorhoz:** a D19-zárás PR-ját nyissam meg most a mai állapottal, és a D20 külön menet legyen? Vagy a D20 szerint dolgozzak tovább ezen az ágon (okonkénti számláló, adatjavítás, K37), és a kapu meg a PR a végén jöjjön?
+### Becslés a PR-ig (az integrátor kérdésére): 9–12 session-óra
+
+(1) A D20-as számláló még nem futott. Az okonkénti számlálók váza (`eszkozok/hibaok_szamlalo.py`, okonként egy függvény, teljes tábla + minden generált lap) kb. 1,5 session-óra múlva lesz kész az első darabszámokkal.
+
+(2) A 0-ig, okonként:
+- SECE homonim alsor (H:1200): 1–1,5 óra;
+- nyers BDB-/Thayer-rövidítések (B18, a DT445 nélkül): 2–3 óra;
+- jelentés nélküli pontcím (B17): 1 óra;
+- az éjszakai foltok okká bővítése (7 Thayer B78-sor, κατάρα SECE, 3 kézi B78): 1,5–2 óra;
+- a sablonmondatok S2–S4 okonként: 1,5–2 óra;
+- próza és indoklás S2–S4: ez nem gépi ok, csak egy kézből, kb. 1 óra;
+- a teljes kapu és a PR: 1,5 óra.
+
+(3) Bizonytalan:
+- hány előfordulást talál a rövidítés-számláló a teljes BDB-/Thayer-szövegen (lehet több ezer; akkor kivétellista vagy a konverzió javítása kell);
+- a gép sora (lapgen-futás egyszerre csak egy);
+- a kontextusom: kb. 230 ezer token, a 600 ezres határig egy átadással számolok.
+
+Külső modellre (Batch/OpenRouter) csak az okba sorolásnál lenne értelme; ha kell, száraz futást készítek.
 
 ## Ami elkészült (az ágon, pusholva)
 
