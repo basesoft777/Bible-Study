@@ -68,7 +68,7 @@ def main():
     if a.ir and ok:
         with open(JAVITAS, 'a', encoding='utf-8', newline='\n') as f:
             for (sz, st, kulcs), h, j in ok:
-                f.write('\t'.join([sz, st, kulcs, h, j, 'N-F081k', 'hiányzó záró „)” a szakasz végén: gépi igazolás (eszkozok/nyersjel_zarojel_zaro_igazol.py, DT995: az angol zárójel a szakasz végén zár, a nyelvfüggetlen tokenek megvannak)',
+                f.write('\t'.join([sz, st, kulcs, h, j, 'BDB-maradek', 'hiányzó záró „)” a szakasz végén: gépi igazolás (eszkozok/nyersjel_zarojel_zaro_igazol.py, DT995: az angol zárójel a szakasz végén zár, a nyelvfüggetlen tokenek megvannak)',
                                   'DT995', 'manual | scope=%s %s %s | forras=eszkozok/nyersjel_zarojel_zaro_igazol.py | ts=2026-12-10' % (sz, st, kulcs)]) + '\n')
         print('írva: %s' % JAVITAS)
 
