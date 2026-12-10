@@ -109,6 +109,11 @@ CSERE = [
     ('H2205', '1Kin 8:1, 32Chronicles 5:2, 4', '1Kin 8:1, 3 2Chronicles 5:2, 4',
      [('1Kir 8:1, 32Chronicles 5:2, 4', '1Kir 8:1, 3 2Chronicles 5:2, 4')],
      'TAHOT: H2205 az 1Kir 8:3-ban, a 2Krón 5:2-ben és 5:4-ben áll; a 3. vers száma a 2Chronicles könyvnevéhez tapadt (N256)'),
+    # F0.81 N256 (a független ellenőr ELTÉRÉSE): a hosszú „2Chronicles” könyvnevet a vers→jelentés feloldó nem ismeri, ezért az 5:2 és a
+    # „, 4” az előző (1Kir) könyvet örökölte, hamis verssel; a rövid „2Chr” alakot ismeri (mint a többi 8 sor)
+    ('H2205', '1Kin 8:1, 3 2Chronicles 5:2, 4', '1Kin 8:1, 3 2Chr 5:2, 4',
+     [('1Kir 8:1, 3 2Chronicles 5:2, 4', '1Kir 8:1, 3 2Chr 5:2, 4')],
+     'a „2Chronicles” könyvnevet a bdb_vers_jelentes.py nem oldja fel, a „2Chr”-t igen (TAHOT: 2Krón 5:2 és 5:4; N256)'),
 ]
 
 # A minta nem hiba-előfordulásai: (Strong, fejezet:vers) → indok
