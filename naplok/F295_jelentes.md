@@ -12,7 +12,7 @@
 | a mag | `eszkozok/szerkesztoi_idezet.py` (repó-kapu `--alap`, memória-őr `--memoria [--rogzit]`) |
 | tesztek | `eszkozok/ellenorzes/tesztek/test_szabalyok.py`, `E50Teszt`, 21 teszt (a meglévő 377 `test_szabalyok`-teszt a javítás után zöld; kivett, átírt, megrövidített idézet → bukik; áthelyezett és hivatkozott → átmegy; hivatkozás nélkül → bukik; törölt fájl; nem védett fájl; memória-főkönyv) |
 | szabály, mért kár | `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, a „Hol áll egy szabály” tábla új sora |
-| döntés | `dontesek/uj/f295-szerkesztoi-idezet-or.md` (DT-F295a, technikai, DT920) |
+| döntés | `dontesek/uj/f295-szerkesztoi-idezet-or.md` (DT1145, technikai, DT920) |
 
 ## 2. A határ és a mérés (az idézet felismerése, hamis riasztás, hamis átengedés)
 
