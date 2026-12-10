@@ -314,8 +314,9 @@ KEZI_HEBER_SORREND = [
 # F0.81 BDB-maradék (2026-12-10, DT445 B): a külső modell (`eszkozok/bdb_heber_jelolt_itelet.py`, naplok/BDB_HEBER_JELOLT_itelet.tsv)
 # ítélete JELÖLT; `javitva` csak itt, és csak ha a generátor a megnevezett TAHOT-versben maga is igazolja (itelet_versen == helyes:
 # a javasolt alak a vers vázában egybefüggően áll, a forrásé nem). (strong, forrás alak) -> a modell által megnevezett vers.
+# A független ellenőr (#1171) a H2403 sorszam 5 (`בח ׳הלך`, 2Móz 21:19) tételt hamis egyezésnek találta: a `ח׳` a címszó (חַטָּאת)
+# rövidítése, nem a „בַּחוּץ”; a versben nincs H2403. Ezért a szótár üres, és a kapu geresszel rövidített futamra nem alkalmazható.
 KULSO_IGAZOLT_HEBER_SORREND = {
-    ('H2403', 'בח ׳הלך'): '2Móz 21:19',
 }
 
 
@@ -415,7 +416,7 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
                                prov_vers % (r['strong'], ts_vers or ts)])
                     continue
                 kv = KULSO_IGAZOLT_HEBER_SORREND.get((r['strong'], unicodedata.normalize('NFC', js)))
-                if kv and HS.itelet_versen(bib, js, uj, kv) == 'helyes':
+                if kv and HS.G not in js and HS.itelet_versen(bib, js, uj, kv) == 'helyes':
                     stat['heber_sorrend_kulso_javitva'] += 1
                     ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, uj, 'javitva',
                                'külső modell ítélete (jelölt) + gépi igazolás: a javított szórend a TAHOT %s versében áll, a forrás '

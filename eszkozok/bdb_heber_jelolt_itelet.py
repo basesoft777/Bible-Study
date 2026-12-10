@@ -170,7 +170,8 @@ def main():
             j = {'itelet': 'hibas_valasz', 'vers': '', 'indok': ''}
         it, vers, indok = str(j.get('itelet', '')), str(j.get('vers', '')), str(j.get('indok', '')).replace('\t', ' ').replace('\n', ' ')
         igazolt = 'nem'
-        if it == 'javasolt' and vers in versek:
+        rovid = G in fa or G in ja   # geresszel rövidített futam: a váz + 8 betűs rés bármely szóra illik, a kapu nem véd
+        if it == 'javasolt' and vers in versek and not rovid:
             egyedi = [k for k in cand if bib.van_versben(ja, k) is True]
             if bib.van_versben(ja, vers) is True and bib.van_versben(fa, vers) is False and egyedi == [vers]:
                 igazolt = 'igen'
