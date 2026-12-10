@@ -73,14 +73,14 @@ def lathato(sor):
 class Szamok(unittest.TestCase):
     def test_a_hamart_szamai_a_regi_lappal_egyeznek(self):
         m = modell('HAMART-001')
-        self.assertEqual((m.n, len(m.csomopontok), m.magas, m.kozepes, m.alacsony), (55, 41, 25, 30, 0))   # F241 D19 (K37): az 5Móz 28:18 kikerült, így kapcsolat 56 → 55, csomópont 42 → 41, magas 26 → 25.
-        self.assertEqual(m.tipusok, ((KapcsolatTipus.PARHUZAM, 42), (KapcsolatTipus.KONTRASZT, 7),
+        self.assertEqual((m.n, len(m.csomopontok), m.magas, m.kozepes, m.alacsony), (56, 42, 26, 30, 0))
+        self.assertEqual(m.tipusok, ((KapcsolatTipus.PARHUZAM, 43), (KapcsolatTipus.KONTRASZT, 7),
                                      (KapcsolatTipus.VARIANS, 6)))
         self.assertEqual((m.szerkezet, m.biztossag),
                          (KapcsolatSzerkezet.TULNYOMO_PARHUZAM, KapcsolatBiztossag.KOZEPES_TOBBSEG))
         a = m.alatamasztas
         self.assertEqual((len(a.sorok), len(a.nelkul), len(a.megjegyzesek)), (44, 0, 1))
-        self.assertEqual(sum(len(s.parok) for s in a.sorok), 55)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így 56 → 55.
+        self.assertEqual(sum(len(s.parok) for s in a.sorok), 56)
         KS.kapu(m)
 
     def test_az_istentiszt_szamai(self):
@@ -165,12 +165,12 @@ class Megjelenites(unittest.TestCase):
             (dict(szerkezet=KapcsolatSzerkezet.TOBBFELE), 'egyik sem uralkodó'),
             (dict(biztossag=KapcsolatBiztossag.SZINTE_MIND), 'szinte mind biztosak'),
             (dict(biztossag=KapcsolatBiztossag.KEVES), 'kevesebb mint fele biztos'),
-            (dict(magas=55, kozepes=0, alacsony=0), 'bizonyosság szerint 55 biztos.'),   # F241 D19 (K37): 56 → 55 kapcsolat
+            (dict(magas=56, kozepes=0, alacsony=0), 'bizonyosság szerint 56 biztos.'),
             (dict(magas=20, kozepes=30, alacsony=6), 'bizonyosság szerint 20 biztos, 30 kevésbé biztos, 6 bizonytalan.'),
         ]
         for valtozas, vart in esetek:
             self.assertIn(vart, szoveg(MD.olvasoi(n, dataclasses.replace(m, **valtozas))), valtozas)
-        self.assertIn('42 párhuzam, 7 kontraszt, 6 variáns', szoveg(MD.olvasoi(n, m)))
+        self.assertIn('43 párhuzam, 7 kontraszt, 6 variáns', szoveg(MD.olvasoi(n, m)))
 
     def test_a_lelet_a_bizonyossag_oszlop_szavait_mondja(self):
         """F284, 4.5: a leletmondat a Bizonyosság oszlop szavaival (a névtábla `megbizhatosag` sorai) mondja a számokat."""
@@ -198,9 +198,9 @@ class Megjelenites(unittest.TestCase):
         sorok = [s.szoveg for s in szakasz_sorai('HAMART-001')]
         eleje, vege = sorok.index('```mermaid'), sorok.index('```')
         graf = sorok[eleje + 2:vege]
-        self.assertEqual(sum(1 for s in graf if s.endswith('"]')), 41)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így csomópont 42 → 41.
-        self.assertEqual(sum(1 for s in graf if ' -->|' in s), 55)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így él 56 → 55.
-        self.assertIn('    n3 -->|Kontraszt| n41', graf)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így n42 → n41 (Jel 22:3 a megmaradt utolsó csomópont).
+        self.assertEqual(sum(1 for s in graf if s.endswith('"]')), 42)
+        self.assertEqual(sum(1 for s in graf if ' -->|' in s), 56)
+        self.assertIn('    n3 -->|Kontraszt| n42', graf)
 
     def test_a_link_a_masik_motivum_lapjara_mutat_a_cel_jeloles(self):
         # D34 (O95): a link felirata a másik motívum olvasói neve (B02 `ui_cimke`), nem az azonosítója

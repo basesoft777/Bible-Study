@@ -163,10 +163,9 @@ class Hid(unittest.TestCase):
         self.assertNotIn('Ezek ', t)
 
     def test_tobb_szo(self):
-        # F241 D19 (K37): az 5Móz 28:18 kikerült, így 14 → 13 vers, ebből az egyező 7 → 6.
         t = szoveg(LM.hid_bekezdes(_NY, self.m['HAMART-001']))
         self.assertIn('szavai két szón keresztül kapcsolódnak össze: ', t)
-        self.assertIn(' E szavak 13 ószövetségi versében a görög fordítás 6 versben', t)
+        self.assertIn(' E szavak 14 ószövetségi versében a görög fordítás 7 versben', t)
         self.assertNotIn('Ezek ', t)
 
 

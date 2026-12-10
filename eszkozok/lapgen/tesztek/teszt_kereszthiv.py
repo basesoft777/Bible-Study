@@ -68,7 +68,7 @@ class EgyMennyiseg(unittest.TestCase):
 class Szamok(unittest.TestCase):
     def test_a_hamart_szamai_a_regi_lappal_egyeznek(self):
         m = modell('HAMART-001')
-        self.assertEqual((m.n, len(m.helyek), m.osszes), (48, 25, 120))   # F241 D19 (K37): az 5Móz 28:18 kikerült, így hely 49 → 48.
+        self.assertEqual((m.n, len(m.helyek), m.osszes), (49, 25, 120))
         self.assertEqual([h.kod for h in m.nem_vizsgalhato],
                          ['1Móz 4:10-11', 'Ézs 24:5-6', 'Hós 4:1-3', 'Sof 1:2-3', 'Gal 3:13-14', 'Zsid 6:7-8'])
         self.assertEqual([h.kod for h, _db in m.kihagyott], ['Jer 6:7', 'Jer 51:46', 'Ez 12:19', 'Mik 6:12', 'Sof 1:9'])
@@ -76,7 +76,7 @@ class Szamok(unittest.TestCase):
         mi = m.minosites
         # O91 (integrátori döntés, 2026-12-01): a pár tartomány-átfedéssel illeszt; a régi lap 5 pár / 6 érintett
         # helye alulszámolt, a mai 6 / 8 az elfogadott érték (nem visszaesés).
-        self.assertEqual((len(mi.parok), mi.erintett, mi.n, len(mi.jeloltek)), (6, 8, 48, 99))   # F241 D19 (K37): az 5Móz 28:18 kikerült, így n 49 → 48.
+        self.assertEqual((len(mi.parok), mi.erintett, mi.n, len(mi.jeloltek)), (6, 8, 49, 99))
         self.assertEqual(mi.dontesek, ((KH.Dontes.ELUTASITVA, 99),))
         KH.kapu(m)
 

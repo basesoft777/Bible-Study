@@ -68,7 +68,7 @@ class B_ValodiAdat(unittest.TestCase):
         self.assertIn('1Móz 3:17', kodok)
         self.assertIn('1Móz 5:29', kodok)
         self.assertNotIn('1Móz 4:10', kodok)
-        self.assertEqual(len(kodok), 5)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így 6 → 5.
+        self.assertEqual(len(kodok), 6)
 
     def test_teremt_szo_valtozatlan(self):
         f = SZ.forrasok(self.b, MotivumId('TEREMT-001'))
