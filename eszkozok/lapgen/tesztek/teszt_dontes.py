@@ -229,8 +229,9 @@ class Megjelenites(unittest.TestCase):
             for tiltott in ('scope=', 'forras=', '.tsv', 'naplok/'):
                 self.assertNotIn(tiltott, szoveg, azonosito)
             self.assertIn('scope=', '\n'.join(sor.szoveg for sor in sorok), azonosito)
+        # F241 D19 (K37): az 5Móz 28:18 kikerült, így 242 → 243 egyenként elutasított vers
         szoveg = '\n'.join(lathato(sor) for sor in melleklet_lap('HAMART-001'))
-        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 242 egyenként elutasított = 1 784 vers.',
+        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 243 egyenként elutasított = 1 785 vers.',
                       szoveg)
         self.assertIn('## Csoportosan kizárt versek, okonként', szoveg)
 
