@@ -496,6 +496,22 @@ _BDB_CSERE = (
     (re.compile('ֿ'), ''),
     (re.compile(r'(?<=[^\s,]),,'), ','),
     (re.compile(r' ?(?<!\[)\^ ?'), ' '),
+    # a BDB szövegtanúinak gót betűs jelei a digitalizálásban betű+szám alakban (𝔊 = ᵐ5, 𝔖 = ᵑ6, 𝔗 = ᵑ7, 𝔙 = ᵑ9,
+    # 𝔐 = ᵑ0; a ᵑ7^Jer a jeruzsálemi targum): olvasói névvel (F241 D19, F286 H:1480, H:1804, I:831; a ᵑ8 két
+    # előfordulása bizonytalan, marad)
+    (re.compile(r'ᵐ5(?=[^\s,;.)\]])'), 'Septuaginta '),
+    (re.compile('ᵐ5'), 'Septuaginta'),
+    (re.compile(r'ᵑ6(?=[^\s,;.)\]])'), 'Pesitta '),
+    (re.compile('ᵑ6'), 'Pesitta'),
+    (re.compile(r'ᵑ7(?=[^\s,;.)\]])'), 'Targum '),
+    (re.compile('ᵑ7'), 'Targum'),
+    (re.compile(r'ᵑ9(?=[^\s,;.)\]])'), 'Vulgata '),
+    (re.compile('ᵑ9'), 'Vulgata'),
+    (re.compile(r'ᵑ0(?=[^\s,;.)\]])'), 'maszoréta szöveg '),
+    (re.compile('ᵑ0'), 'maszoréta szöveg'),
+    # a ketív (írott) és a keré (olvasott) alak rövidítése (F286 H:1573)
+    (re.compile(r'(?<![\w])Kt(?![\w])'), 'ketív'),
+    (re.compile(r'(?<![\w])Qr(?![\w])'), 'keré'),
 )
 
 
