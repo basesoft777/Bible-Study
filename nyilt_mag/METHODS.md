@@ -87,9 +87,9 @@ assignment was traced back item by item on the Hebrew text of TAHOT (`igazolas`)
 
 A motif is a closed release if its lexicon page was released under the current standard for a finished page (this
 standard has applied since 2026-11-11) and passed the reader check without error. The number of such motifs in
-this release is 1: HAMART-001.
+this release is 0: .
 
-The other motifs, 8 in number, are earlier processing, being rewritten. They were built at an earlier stage of
+The other motifs, 9 in number, are earlier processing, being rewritten. They were built at an earlier stage of
 the work with an older procedure, and their lexicon pages are being rewritten to the current standard. Their data
 stay in the package, follow the current schema and pass the package's own automated check just as the closed motifs
 do; the reviews of the release procedure, however, do not yet apply to them, so their data may change during the
@@ -125,7 +125,7 @@ Column names and values are Hungarian; English parallel columns stand next to th
 - **Closed values:** next to every closed-vocabulary column, `…_en`, with the edited English label of the codebook.
 - **Free text** (rationale, function, the definition of the motif, the decision log): an `…_en` parallel field, a
   **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`). The `forditas_modja` column of the row names the model and states any gap
-  (the translation is missing wholly or in part in 479 rows).
+  (the translation is missing wholly or in part in 480 rows).
 
 ## 9. Licence filtering
 
@@ -163,7 +163,7 @@ program or a language model.
 
 ## 12. Limitations
 
-- The number of closed releases is only 1. The other motifs, 8 in number, are earlier processing,
+- The number of closed releases is only 0. The other motifs, 9 in number, are earlier processing,
   being rewritten, and their data may change during the rewrite (section 6).
 - Completeness is not proven. The searches measure how much the list catches on lexical features; they do not measure
   thematic connection.

@@ -1,4 +1,4 @@
-kiadas_azonosito: 2026-11-23-b935e422e7eea8e7
+kiadas_azonosito: 2026-11-23-b414f973880342d8
 adatallapot_datuma: 2026-11-23
-tartalmi_hash_sha256: b935e422e7eea8e72186541c3cb6e47be5517c47056a4556016459befcf7985b
+tartalmi_hash_sha256: b414f973880342d883ac67b2555b430a0ee0b772750ecc78bc64dbe160e40563
 kozzeteteli_hely: https://doi.org/10.5281/zenodo.24141612

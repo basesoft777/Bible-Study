@@ -6,7 +6,7 @@ Mikor tartozik egy vers egy bibliai motívumhoz, és mikor nem? A Logosz-lexikon
 adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, hanem azt is, mely helyeket vizsgáltuk meg,
 és miért hagytuk ki őket.
 
-**Mi van benne.** 9 motívum, köztük „A bűn következményeinek gyűrűzése — átok, föld és romlás”, összesen 251 előfordulással. Minden előfordulás a héber
+**Mi van benne.** 9 motívum, köztük , összesen 251 előfordulással. Minden előfordulás a héber
 vagy a görög szöveg egy szaván áll, és mellette ott van a Károli-fordítás megfelelő szava. A kizárások ugyanilyen
 részletesek: 456 egyenként eldöntött hely és 4 139 csoportban elutasított vers, 65 okkal és
 indoklással.
@@ -24,8 +24,8 @@ döntésből. Ahol pedig a keresés üres volt, az adat is üres marad, mert az 
 Septuagintában, egyházatyai és rabbinikus tanúkkal együtt. A tanúk idézet nélkül állnak, és minden forrás mellett
 ott a licence.
 
-**Állapot.** Lezárt kiadás 1 motívum: a lexikonlapja a kész lap mai mércéje szerint jelent meg, és hiba nélkül
-átment az olvasói kapun. A többi, szám szerint 8, korábbi feldolgozás, újraírás alatt: a lexikonlapjukat a mai
+**Állapot.** Lezárt kiadás 0 motívum: a lexikonlapja a kész lap mai mércéje szerint jelent meg, és hiba nélkül
+átment az olvasói kapun. A többi, szám szerint 9, korábbi feldolgozás, újraírás alatt: a lexikonlapjukat a mai
 mérce szerint újraírjuk, az adatuk a csomagban marad, de az újraírás során változhat. Az állapot motívumonként az
 adatban áll, így a lezárt anyag külön is használható.
 

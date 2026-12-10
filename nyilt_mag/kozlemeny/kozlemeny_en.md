@@ -6,7 +6,7 @@ When does a verse belong to a biblical motif, and when does it not? The Logosz L
 research under an open licence. These data record not only where a motif occurs, but also which passages we examined
 and why we left them out.
 
-**What is in it.** 9 motifs, among them “The rippling out of the consequences of sin — curse, earth and corruption”, with 251 occurrences in all. Every occurrence rests on
+**What is in it.** 9 motifs, among them , with 251 occurrences in all. Every occurrence rests on
 a word of the Hebrew or Greek text, with the corresponding word of the Károli translation beside it. The exclusions
 are just as detailed: 456 passages decided one by one and 4,139 verses rejected in groups, with
 65 reasons and a rationale.
@@ -25,8 +25,8 @@ stay empty, because an empty result is a result too.
 Septuagint are included as well, together with patristic and rabbinic witnesses. The witnesses stand without
 quotation, and every source carries its licence.
 
-**Status.** The number of closed releases is 1: the lexicon page of such a motif was released under the
-current standard for a finished page and passed the reader check without error. The other motifs, 8 in
+**Status.** The number of closed releases is 0: the lexicon page of such a motif was released under the
+current standard for a finished page and passed the reader check without error. The other motifs, 9 in
 number, are earlier processing, being rewritten:
 their lexicon pages are being rewritten to the current standard, and their data stay in the package but may change
 during the rewrite. The status of each motif is part of the data, so the closed material can also be used on its

@@ -39,7 +39,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 
 ## In numbers
 
-- 9 motifs. Closed releases: 1; earlier processing, being rewritten: 8, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
+- 9 motifs. Closed releases: 0; earlier processing, being rewritten: 9, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
 - 584 exclusion rows with 65 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,139 verses.
 - 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
@@ -56,7 +56,7 @@ Three questions, step by step, on the motif `HAMART-001`. The numbers in the ans
 1. Open `elofordulasok.tsv` and filter the `motivum_azonosito` column on `HAMART-001`.
 2. The result is 49 rows: each row is one passage (`igehely`), a verse or a range of verses.
 3. The `horgony` column gives the Hebrew or Greek word (Strong's number or word combination) the verse rests on: `H0127` (10 rows), `H7843` (7 rows), `málé + chámász` (6 rows), and 13 further anchors. The `karoli_szo` column gives the corresponding word of the Károli translation (e.g. 1Móz 12:3: "megátkozom").
-4. The processing stage of the motif is in the `feldolgozasi_allapot` column of `motivumok.tsv`: "lezárt kiadás".
+4. The processing stage of the motif is in the `feldolgozasi_allapot` column of `motivumok.tsv`: "korábbi feldolgozás, újraírás alatt".
 
 ### 2. Why is 1Móz 9:25 not included?
 
