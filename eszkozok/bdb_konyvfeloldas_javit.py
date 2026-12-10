@@ -88,6 +88,32 @@ CSERE = [
      'TAHOT: H2518 a Neh 8:4, 12:7, 12:21-ben áll (a szócikk „Neh 4:8; 12:7, 21” sora számcsere), a Neh 4:8-ban nem (N251 (1))'),
     ('H6981', '(קֹרֵא); 22Chr 31:4', '(קֹרֵא); 2 2Chr 31:14', [('2 2Krón 31:4', '2 2Krón 31:14')],
      'TAHOT: H6981 a 2Krón 31:14-ben áll, a 31:4-ben nem; a jelentésszám („2”) a hivatkozáshoz tapadt, az 1 számjegy a versből kiesett (N251 (2))'),
+    # F0.81 N256: a jelentésszám a hivatkozás könyvjeléhez tapadt („32Chr 29:12” = „3 2Chr 29:12”); a magyar sorokban már jól áll
+    ('H2155', '32Chr 29:12', '3 2Chr 29:12', [],
+     'TAHOT: H2155 a 2Krón 29:12-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H3562', '12Chr 31:12-13', '1 2Chr 31:12-13', [],
+     'TAHOT: H3562 a 2Krón 31:12-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H3562', '22Chr 35:9', '2 2Chr 35:9', [],
+     'TAHOT: H3562 a 2Krón 35:9-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H4317', '92Chr 21:2', '9 2Chr 21:2', [],
+     'TAHOT: H4317 a 2Krón 21:2-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H4318', '62Chr 18:14', '6 2Chr 18:14', [],
+     'TAHOT: H4318 a 2Krón 18:14-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H4318', '72Chr 34:20', '7 2Chr 34:20', [],
+     'TAHOT: H4318 a 2Krón 34:20-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H6262', '32Chr 11:20', '3 2Chr 11:20', [],
+     'TAHOT: H6262 a 2Krón 11:20-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    ('H8070', '22Chr 17:8', '2 2Chr 17:8', [],
+     'TAHOT: H8070 a 2Krón 17:8-ben áll; a jelentésszám a hivatkozás könyvjeléhez tapadt (N256)'),
+    # F0.81 N256 (az ellenőri ELTÉRÉS): a vers számjegye a következő hivatkozás könyvjeléhez tapadt („8:1, 32Chronicles 5:2” = „8:1, 3 2Chronicles 5:2”)
+    ('H2205', '1Kin 8:1, 32Chronicles 5:2, 4', '1Kin 8:1, 3 2Chronicles 5:2, 4',
+     [('1Kir 8:1, 32Chronicles 5:2, 4', '1Kir 8:1, 3 2Chronicles 5:2, 4')],
+     'TAHOT: H2205 az 1Kir 8:3-ban, a 2Krón 5:2-ben és 5:4-ben áll; a 3. vers száma a 2Chronicles könyvnevéhez tapadt (N256)'),
+    # F0.81 N256 (a független ellenőr ELTÉRÉSE): a hosszú „2Chronicles” könyvnevet a vers→jelentés feloldó nem ismeri, ezért az 5:2 és a
+    # „, 4” az előző (1Kir) könyvet örökölte, hamis verssel; a rövid „2Chr” alakot ismeri (mint a többi 8 sor)
+    ('H2205', '1Kin 8:1, 3 2Chronicles 5:2, 4', '1Kin 8:1, 3 2Chr 5:2, 4',
+     [('1Kir 8:1, 3 2Chronicles 5:2, 4', '1Kir 8:1, 3 2Chr 5:2, 4')],
+     'a „2Chronicles” könyvnevet a bdb_vers_jelentes.py nem oldja fel, a „2Chr”-t igen (TAHOT: 2Krón 5:2 és 5:4; N256)'),
 ]
 
 # A minta nem hiba-előfordulásai: (Strong, fejezet:vers) → indok
@@ -213,7 +239,7 @@ def main():
                     p[ix['forditas_hu']] = p[ix['forditas_hu']].replace(hr, hn)
                     talalt += n
                     hu_uj[i] = p
-        if not talalt:
+        if not talalt and hu:
             sys.exit('%s: a magyar fordításban a régi alak nem található' % st)
         hu_db += talalt
     print('angol: %d csere %d szócikkben; magyar: %d csere %d sorban' % (len(CSERE), len(erintett), hu_db, len(hu_uj)))
