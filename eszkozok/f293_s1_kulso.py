@@ -14,6 +14,7 @@ Lépések (alapból minden SZÁRAZ: hálózat és kulcs nélkül, a kéréseket 
   --eles --batch            az Anthropic Batch API (PARDES_API, eszkozok/karoli_strong/api_koteg.py), beküldés
   --begyujt                 a beküldött batchek eredménye (--batch-hez)
   --egyesit                 a külső ítélet oszlopai a naplok/F293_olvasoi_talalatok.tsv mellé
+Üres/hibás válasz: legfeljebb 2 újrapróba, utána az ítélet `hiba` (nem ítélet; a következő futás újra kéri).
 Kapcsolók: --minta N (N egyenletesen szórt sor), --plafon USD (alap 5: a futásnapló összegével együtt),
 --ar-be/--ar-ki (USD / 1M token; alap 1,0 / 5,0 = óvatos felső), --ujra.
 
@@ -224,7 +225,7 @@ def ido():
 
 # --------------------------------------------------------------------- ítélet
 def itelet_bont(szoveg):
-    """(itelet, indok) a modell válaszából; hibás alak -> ('nem eldönthető', 'hibás válasz: ...')."""
+    """(itelet, indok) a modell válaszából; üres vagy hibás alak -> ('hiba', 'hibás válasz: ...') (nem ítélet)."""
     t = (szoveg or '').strip()
     if t.startswith('```'):
         t = t.split('\n', 1)[1] if '\n' in t else ''
@@ -236,7 +237,7 @@ def itelet_bont(szoveg):
             return it, egysor(d.get('indok', ''))
     except (ValueError, AttributeError):
         pass
-    return 'nem eldönthető', 'hibás válasz: ' + egysor(t)[:200]
+    return 'hiba', 'hibás válasz: ' + egysor(t)[:200]
 
 
 def prov(ut, modell, ts):
@@ -253,7 +254,7 @@ def kesz_azonok(modell):
     if not os.path.exists(EREDMENY):
         return set()
     _, sorok = tsv_olvas(EREDMENY)
-    return {s['azon'] for s in sorok if s['modell'] == modell}
+    return {s['azon'] for s in sorok if s['modell'] == modell and s['kulso_itelet'] != 'hiba'}
 
 
 # --------------------------------------------------------------------- éles hívások
@@ -266,6 +267,7 @@ def openrouter(args, kerel):
     h = {'Authorization': 'Bearer ' + kulcs, 'Content-Type': 'application/json'}
     ossz = koltseg_osszeg()
     n = 0
+    hibak = 0
     for azon, p, k in kerel:
         if azon in kesz:
             continue
@@ -275,7 +277,37 @@ def openrouter(args, kerel):
                   file=sys.stderr)
             return 3
         torzs = {'model': args.modell, 'messages': [{'role': 'user', 'content': p}], 'max_tokens': MAX_TOKENS,
-                 'temperature': 0, 'usage': {'include': True}}
+                 'temperature': 0, 'usage': {'include': True},
+                 'reasoning': {'enabled': False}}   # a gondolkodás elnyelte a max_tokens-t -> üres tartalom (F293)
+        for forma_kiserlet in range(3):             # üres/hibás válasz: legfeljebb 2 újrapróba
+            v = hivas_openrouter(torzs, h)
+            if isinstance(v, int):
+                return v
+            d = v.json()
+            u = d.get('usage') or {}
+            be, ki = u.get('prompt_tokens', 0), u.get('completion_tokens', 0)
+            usd = float(u.get('cost', (be * args.ar_be + ki * args.ar_ki) / 1e6))
+            szoveg = ((d.get('choices') or [{}])[0].get('message') or {}).get('content', '')
+            it, indok = itelet_bont(szoveg)
+            modell_valasz = d.get('model') or args.modell
+            if it != 'hiba' or forma_kiserlet == 2:
+                break
+            koltseg_ir('openrouter', modell_valasz, 1, be, ki, usd, azon + ' ÚJRAPRÓBA (üres/hibás válasz)')
+            ossz += usd
+        if it == 'hiba':
+            hibak += 1
+        eredmeny_ir(k, it, indok, modell_valasz, 'openrouter', be, ki, usd)
+        koltseg_ir('openrouter', modell_valasz, 1, be, ki, usd, azon)
+        ossz += usd
+        n += 1
+    print('kész: %d hívás, ebből hiba (újrapróbák után is) %d, összes költség a naplóban %.4f USD' % (n, hibak, ossz))
+    return 0
+
+
+def hivas_openrouter(torzs, h):
+    """Egy OpenRouter-hívás újrapróbákkal; Response, vagy int kilépési kód."""
+    import requests
+    if True:
         for kiserlet in range(3):
             try:
                 v = requests.post(OR_API, headers=h, data=json.dumps(torzs, ensure_ascii=False).encode('utf-8'), timeout=300)
@@ -294,19 +326,7 @@ def openrouter(args, kerel):
         if v.status_code >= 400:
             print('API-HIBA %d: %s' % (v.status_code, v.text[:400]), file=sys.stderr)
             return 4
-        d = v.json()
-        u = d.get('usage') or {}
-        be, ki = u.get('prompt_tokens', 0), u.get('completion_tokens', 0)
-        usd = float(u.get('cost', (be * args.ar_be + ki * args.ar_ki) / 1e6))
-        szoveg = ((d.get('choices') or [{}])[0].get('message') or {}).get('content', '')
-        it, indok = itelet_bont(szoveg)
-        modell_valasz = d.get('model') or args.modell
-        eredmeny_ir(k, it, indok, modell_valasz, 'openrouter', be, ki, usd)
-        koltseg_ir('openrouter', modell_valasz, 1, be, ki, usd, azon)
-        ossz += usd
-        n += 1
-    print('kész: %d hívás, összes költség a naplóban %.4f USD' % (n, ossz))
-    return 0
+        return v
 
 
 def batch_import():
@@ -405,7 +425,7 @@ def onteszt():
     assert sorszamok('a 3086, 3108 és 3118. sor, ill. a 692. sor') == [3086, 3108, 3118, 692]
     assert itelet_bont('```json\n{"itelet": "Hamis", "indok": "a 12. sor"}\n```') == ('hamis', 'a 12. sor')
     assert itelet_bont('{"itelet": "nem_eldontheto", "indok": "x"}')[0] == 'nem eldönthető'
-    assert itelet_bont('nem JSON')[0] == 'nem eldönthető'
+    assert itelet_bont('nem JSON')[0] == 'hiba' and itelet_bont('')[0] == 'hiba'
     assert kivalaszt(list(range(44)), 5) == [0, 8, 17, 26, 35]
     print('önteszt rendben')
 
