@@ -3397,5 +3397,167 @@ class E47Teszt(unittest.TestCase):
         self.assertIn('E47', SZ.SZABALYOK_FUGGVENYEI)
 
 
+class E50Teszt(unittest.TestCase):
+    """E50: a szerkesztő szó szerinti idézete a védett szabályfájlból nem eshet ki (F295)."""
+
+    IDEZET = 'a generált hibát a generátorban javítsd és kapuval őrizd'
+    REGI = ('# Szabály\n\nA szerkesztő, 2026-11-03: „%s”, laponként nem foltozunk.\n'
+            'Más sor, rövid „idézet” szerkesztő nélkül.\n' % IDEZET)
+
+    def _repo(self, fajlok):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        self._git(gy, 'init', '-q', '-b', 'main')
+        self._ir(gy, fajlok)
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'alap')
+        return gy
+
+    def _git(self, gy, *a):
+        subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@invalid'] + list(a), cwd=gy, check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def _ir(self, gy, fajlok):
+        for rel, szoveg in fajlok.items():
+            ut = os.path.join(gy, *rel.split('/'))
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(szoveg)
+
+    def _fut(self, gy, valtozas, torol=()):
+        self._git(gy, 'checkout', '-q', '-b', 'ag')
+        self._ir(gy, valtozas)
+        for rel in torol:
+            os.remove(os.path.join(gy, *rel.split('/')))
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'valtozas')
+        return SZ.e50_szerkesztoi_idezet('main', 'ag', root=gy)
+
+    def test_kivett_idezet_bukik(self):
+        gy = self._repo({'CSAPDAK.md': self.REGI})
+        ki = self._fut(gy, {'CSAPDAK.md': '# Szabály\n\nA szerkesztő kérte, hogy ne foltozzunk laponként.\n'})
+        self.assertEqual([t.szabaly for t in ki], ['E50'])
+        self.assertEqual(ki[0].fajl, 'CSAPDAK.md')
+
+    def test_atirt_idezet_bukik(self):
+        gy = self._repo({'IRANY.md': self.REGI})
+        ki = self._fut(gy, {'IRANY.md': self.REGI.replace('javítsd', 'javítsad')})
+        self.assertEqual(len(ki), 1)
+
+    def test_rovidites_az_idezeten_belul_bukik(self):
+        gy = self._repo({'MUNKAMENET.md': self.REGI})
+        ki = self._fut(gy, {'MUNKAMENET.md': self.REGI.replace(' és kapuval őrizd', '')})
+        self.assertEqual(len(ki), 1)
+
+    def test_athelyezett_idezet_hivatkozassal_atmegy(self):
+        gy = self._repo({'CSAPDAK.md': self.REGI})
+        ki = self._fut(gy, {'CSAPDAK.md': '# Szabály\n\nA szerkesztő kérése: l. `naplok/F9_IRANYITAS.md`.\n',
+                            'naplok/F9_IRANYITAS.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(ki, [])
+
+    def test_athelyezett_idezet_hivatkozas_nelkul_bukik(self):
+        gy = self._repo({'CSAPDAK.md': self.REGI})
+        ki = self._fut(gy, {'CSAPDAK.md': '# Szabály\n\nÜres.\n',
+                            'naplok/F9_IRANYITAS.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(len(ki), 1)
+        self.assertIn('hivatkozást nem vett fel', ki[0].reszlet)
+
+    def test_azonos_fajlon_belul_athelyezett_idezet_atmegy(self):
+        gy = self._repo({'IRANY.md': self.REGI})
+        ki = self._fut(gy, {'IRANY.md': '# Új hely\n\nSzerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(ki, [])
+
+    def test_torolt_fajl_masutt_megmaradt_idezettel_atmegy(self):
+        gy = self._repo({'F9_REGI_BRIEF.md': self.REGI})
+        ki = self._fut(gy, {'archivum/F9_REGI_BRIEF.md': self.REGI}, torol=['F9_REGI_BRIEF.md'])
+        self.assertEqual(ki, [])
+
+    def test_torolt_fajl_idezettel_bukik(self):
+        gy = self._repo({'F9_REGI_BRIEF.md': self.REGI})
+        ki = self._fut(gy, {'NAPLO.md': 'semmi\n'}, torol=['F9_REGI_BRIEF.md'])
+        self.assertEqual(len(ki), 1)
+
+    def test_nem_szerkesztoi_vagy_rovid_idezet_kimarad(self):
+        gy = self._repo({'CSAPDAK.md': 'A „határ nem a meghatározás” elve; a szerkesztő „igen” szava.\n'})
+        ki = self._fut(gy, {'CSAPDAK.md': 'Üres.\n'})
+        self.assertEqual(ki, [])
+
+    def test_nem_vedett_fajl_kimarad(self):
+        gy = self._repo({'naplok/jegyzet.md': self.REGI})
+        self.assertEqual(self._fut(gy, {'naplok/jegyzet.md': 'Üres.\n'}), [])
+
+    def test_hozzaadott_idezet_es_mas_valtozas_atmegy(self):
+        gy = self._repo({'CSAPDAK.md': self.REGI})
+        ki = self._fut(gy, {'CSAPDAK.md': self.REGI + 'A szerkesztő: „egy új és hosszú szerkesztői mondat”\n'})
+        self.assertEqual(ki, [])
+
+    def test_teljes_modban_nincs_mit_merni(self):
+        self.assertEqual(SZ.e50_szerkesztoi_idezet(None, None), [])
+
+    def test_memoria_fokonyv(self):
+        M = SZ._szerkesztoi_idezet_modul()
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        self._ir(gy, {'MEMORY.md': 'A szerkesztő: „%s” — l. archivum/a.md\n' % self.IDEZET})
+        self.assertEqual(M.memoria_hibak(gy), [])          # főkönyv nélkül nincs mihez mérni
+        self.assertEqual(M.memoria_rogzit(gy), 1)
+        self.assertEqual(M.memoria_hibak(gy), [])
+        self._ir(gy, {'MEMORY.md': 'Karcsúsított sor, idézet nélkül.\n'})
+        self.assertEqual(len(M.memoria_hibak(gy)), 1)       # kiesett
+        self._ir(gy, {'MEMORY.md': 'Karcsúsított; l. archivum/a.md és archivum/a.md\n',
+                      'archivum/a.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(M.memoria_hibak(gy), [])           # átkerült, hivatkozik
+
+    def test_meglevo_hivatkozas_nem_szamit_ujnak(self):
+        # a régi hely már említette a fájlt: az áthelyezés új hivatkozás nélkül nem védett
+        regi = self.REGI + 'L. még `naplok/F9_IRANYITAS.md`.\n'
+        gy = self._repo({'CSAPDAK.md': regi})
+        ki = self._fut(gy, {'CSAPDAK.md': '# Szabály\n\nL. még `naplok/F9_IRANYITAS.md`.\n',
+                            'naplok/F9_IRANYITAS.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(len(ki), 1)
+
+    def test_tobbszor_megnevezett_fajl_atmegy(self):
+        regi = self.REGI + 'L. még `naplok/F9_IRANYITAS.md`.\n'
+        gy = self._repo({'CSAPDAK.md': regi})
+        ki = self._fut(gy, {'CSAPDAK.md': '# Szabály\n\nL. `naplok/F9_IRANYITAS.md` és `naplok/F9_IRANYITAS.md`.\n',
+                            'naplok/F9_IRANYITAS.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(ki, [])
+
+    def test_pontosvesszo_nem_mondathatar(self):
+        gy = self._repo({'IRANY.md': 'A szerkesztő döntése; B47: „egy hosszabb szerkesztői mondat”\n'})
+        ki = self._fut(gy, {'IRANY.md': 'Üres.\n'})
+        self.assertEqual(len(ki), 1)
+
+    def test_uj_mondat_megszakitja_a_kotest(self):
+        gy = self._repo({'IRANY.md': 'A szerkesztő dönt. Az MI-nyilatkozat mondata („adatbázis és szócikkek MI-segített gyűjteménye”)\n'})
+        ki = self._fut(gy, {'IRANY.md': 'Üres.\n'})
+        self.assertEqual(ki, [])
+
+    def test_szerkesztobizottsag_nem_szerkeszto(self):
+        gy = self._repo({'IRANY.md': 'Külső szerkesztőbizottság nélkül „motívum-adatbázis szócikkekkel” a név\n'})
+        ki = self._fut(gy, {'IRANY.md': 'Üres.\n'})
+        self.assertEqual(ki, [])
+
+    def test_rovid_de_haromszavas_idezet_vedett(self):
+        gy = self._repo({'CSAPDAK.md': 'A szerkesztő, 2026-11-03: „ez nagy hiba”, és ennyi.\n'})
+        ki = self._fut(gy, {'CSAPDAK.md': 'Üres.\n'})
+        self.assertEqual(len(ki), 1)
+
+    def test_memoria_meglevo_hivatkozas_nem_szamit_ujnak(self):
+        M = SZ._szerkesztoi_idezet_modul()
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        self._ir(gy, {'MEMORY.md': 'A szerkesztő: „%s” — l. archivum/a.md\n' % self.IDEZET, 'archivum/a.md': 'Régi.\n'})
+        M.memoria_rogzit(gy)
+        self._ir(gy, {'MEMORY.md': 'Karcsú; l. archivum/a.md\n',
+                      'archivum/a.md': 'A szerkesztő: „%s”\n' % self.IDEZET})
+        self.assertEqual(len(M.memoria_hibak(gy)), 1)
+
+    def test_a_kapu_regisztralva_van(self):
+        self.assertEqual(SZ.SZINT['E50'], 'HIBA')
+        self.assertIn('E50', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E50', SZ.SZABALY_LEIRAS)
+
+
 if __name__ == '__main__':
     unittest.main()

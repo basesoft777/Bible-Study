@@ -1,0 +1,2 @@
+# A javítósorok oka (F294): a leltározott javítótábla vagy kódbeli javítószótár egy sora (tabla = útvonal, ill. <fájl>:<szótárnév>; kulcs = a kulcsoszlopok |-lel) -> ok_id az adat/hibaokok.tsv-ben. Séma: adat/SEMA.md 2.89; kapu: E49.
+tabla	kulcs	ok_id

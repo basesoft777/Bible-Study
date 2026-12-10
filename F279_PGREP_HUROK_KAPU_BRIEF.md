@@ -16,7 +16,7 @@ kovetkezo: szkript, egységteszt, bekötés (projekt-hook és helyi felhasznál�
 olvas: [CSAPDAK.md, eszkozok/kontextus_figyelo.py]
 ir: [eszkozok/pgrep_hurok_or.py, eszkozok/teszt_pgrep_hurok_or.py, .claude/settings.json, CSAPDAK.md, naplok/F279_jelentes.md]
 fugg: []
-nem_fugg: [243, 245, 251, 264, 265, 277]
+nem_fugg: [243, 245, 251, 264, 265, 277, 294]
 ---
 
 # F279_PGREP_HUROK_KAPU_BRIEF.md — pgrep-hurok kapu

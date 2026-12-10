@@ -311,6 +311,15 @@ KEZI_HEBER_SORREND = [
      'a hivatkozott vers (3Móz 16:4, „כְּתֹנֶת־בַּד קֹדֶשׁ”) a javított szórendet adja; a DT445 bármely-vers-próbája a forrás '
      'alakját a 3Móz 23:8-ban találta, a rövidítés 8 betűs résével (véletlen egyezés), ezért lett valodi_sorrend'),
 ]
+# F0.81 BDB-maradék (2026-12-10, DT445 B): a külső modell (`eszkozok/bdb_heber_jelolt_itelet.py`, naplok/BDB_HEBER_JELOLT_itelet.tsv)
+# ítélete JELÖLT; `javitva` csak itt, és csak ha a generátor a megnevezett TAHOT-versben maga is igazolja (itelet_versen == helyes:
+# a javasolt alak a vers vázában egybefüggően áll, a forrásé nem). (strong, forrás alak) -> a modell által megnevezett vers.
+# A független ellenőr (#1171) a H2403 sorszam 5 (`בח ׳הלך`, 2Móz 21:19) tételt hamis egyezésnek találta: a `ח׳` a címszó (חַטָּאת)
+# rövidítése, nem a „בַּחוּץ”; a versben nincs H2403. Ezért a szótár üres, és a kapu geresszel rövidített futamra nem alkalmazható.
+KULSO_IGAZOLT_HEBER_SORREND = {
+}
+
+
 def heber_jel(c):
     """Héber betű (a prezentációs alak is), pontozás vagy geres / gerszajim: a kifejezés ezzel nem határos."""
     return 'א' <= c <= 'ת' or '\ufb1d' <= c <= '\ufb4f' or '֑' <= c <= 'ׇ' or c in '׳״'
@@ -404,6 +413,14 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
                                'a hivatkozott vers igazolja: a javított szórend a TAHOT %s versében áll, a forrás alakja nem '
                                '(R_hib%s; a bármely-vers-próba nem döntött)' % (
                                    v, ', a BDB.lexicon darabhatára szerint' if HS.G in js and dar is not None else ''),
+                               prov_vers % (r['strong'], ts_vers or ts)])
+                    continue
+                kv = KULSO_IGAZOLT_HEBER_SORREND.get((r['strong'], unicodedata.normalize('NFC', js)))
+                if kv and HS.G not in js and HS.itelet_versen(bib, js, uj, kv) == 'helyes':
+                    stat['heber_sorrend_kulso_javitva'] += 1
+                    ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, uj, 'javitva',
+                               'külső modell ítélete (jelölt) + gépi igazolás: a javított szórend a TAHOT %s versében áll, a forrás '
+                               'alakja nem (R_hib; F0.81 BDB-maradék, naplok/BDB_HEBER_JELOLT_itelet.tsv)' % kv,
                                prov_vers % (r['strong'], ts_vers or ts)])
                     continue
                 allapot, jav = 'jelolt_marad', ''
@@ -624,6 +641,20 @@ def hivatkozas_sorok(stat, ts):
             k = len(token_elofordulas(elotte + ' ' + x, x)) if x else 0
             poz = token_elofordulas(nezet, x) if x else []
             sor = next((h[2] for h in hatar if poz and len(poz) >= k and h[0] <= poz[k - 1] < h[1]), None)
+            if sor is None and x:
+                # F0.81 N256/N258: a nyers JSON-ban a jelentésszám a hivatkozás könyvjeléhez tapadt („22Chr 31:4.”), a szakasztábla
+                # a számot a `jel` mezőbe bontja („2” + „2Chr 31:4.”), ezért a nézetben „2 2Chr 31:4.” áll: a javított alak első
+                # tokenje (a jelentésszám) a szétválasztás helye; csak egyetlen előfordulásnál horgonyzunk
+                szam = y.split(' ')[0] if y and ' ' in y else ''
+                if szam.isdigit() and x.startswith(szam) and x[len(szam):len(szam) + 1].isdigit():
+                    x2 = szam + ' ' + x[len(szam):]
+                    if x2 == y:
+                        continue          # a szakasztábla már a szétválasztott (jó) alakot mutatja: a nézeten nincs javítanivaló
+                    poz2 = token_elofordulas(nezet, x2)
+                    if len(poz2) == 1:
+                        sor = next((h[2] for h in hatar if h[0] <= poz2[0] < h[1]), None)
+                        if sor is not None:
+                            x, k = x2, 1
             # az új hivatkozás: ha a szakasz csak könyvnév, a fejezet:vers a TSV következő tokenje
             if not y:
                 # F240 L3: tiszta törlés („Joel Joel 4:14” → „Joel 4:14”, „Joel Dan 4:14” → „Joel 4:14”): a megmaradt hivatkozás

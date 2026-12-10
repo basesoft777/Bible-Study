@@ -16,7 +16,7 @@ kovetkezo: három kis PR (1: tesztsor-kapu; 2: Explore + code-review a folyamatb
 olvas: [IRANY.md, MUNKAMENET.md, eszkozok/ismert_helyi_kapu.py, eszkozok/push_elott.py, eszkozok/lapgen/tesztek/futtat.py, .claude/commands/kovetkezo.md, BRIEF_SABLON.md]
 ir: [eszkozok/lapgen_teszt_kapu.py, eszkozok/teszt_lapgen_teszt_kapu.py, adat/lapgen_ismert_bukasok.tsv, adat/terv_lepesek.tsv, adat/SEMA.md, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, MUNKAMENET.md, CSAPDAK.md, .claude/commands/kovetkezo.md, BRIEF_SABLON.md, eszkozok/feladatok.py, eszkozok/teszt_feladatok.py, eszkozok/jegyzet_leltar.py, eszkozok/teszt_jegyzet_leltar.py, adat/jegyzet_leltar_kivetelek.tsv, naplok/, naplok/F251_jelentes.md]
 fugg: []
-nem_fugg: [292]
+nem_fugg: [292, 294]
 ---
 
 # F251_FOLYAMAT_KIVETEL4_BRIEF.md — A negyedik kivétel négy része

@@ -13,7 +13,7 @@ kovetkezo: /kovetkezo (a #11 lezárása után; a PR #420 a main-en, bfd94bdb: a 
 olvas: [naplok/TANULMANY_ELLENORZES_utofeladat.md, naplok/TANULMANY_AUDIT.md, eszkozok/ellenorzes/tanulmany_audit.py, eszkozok/ellenorzes/futtat.py, eszkozok/igazolas_migracio.py, sablonok/1_PaRDeS_alap_sablon.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, sablonok/Javasolt_sablon_kiegeszites_BDB_arnyalat.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_12v1-20_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_3v1-6_bovitett.md, genezis/1Moz_3v7-24_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md]
 ir: [genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_12v1-20_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_3v1-6_bovitett.md, genezis/1Moz_3v7-24_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, sablonok/1_PaRDeS_alap_sablon.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, archivum/sablonok/1_PaRDeS_alap_sablon.md, eszkozok/f74_e8_csere.py]
 fugg: [11, 37]
-nem_fugg: [75]
+nem_fugg: [75, 294]
 ---
 
 # F74_TANULMANY_JAVITAS_GEPI_BRIEF.md — A régi tanulmányok gépi javítása
