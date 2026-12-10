@@ -1,0 +1,32 @@
+# A 241-es generátor tervező gazda 9 állapota (VPS, 2026-12-10)
+
+*A tervező gazda 9 (claude-opus-5-5, high, VPS) jegyzete. Indult 2026-12-10 07:32-kor az integrátor (local_4ac5f7b6) briefjével: a D19 zárása új javítás nélkül, egy teljes kapuval és egy PR-ral. Önálló jegyzet.*
+
+## ⛔ Megálltam: a D20 felülírja a D19-et
+
+A main `naplok/F241_IRANYITAS.md` 2026-12-10 reggeli bejegyzései szerint a **D20** (szerkesztői döntés) a mércét okonkénti gépi számlálóra cseréli, a teljes adaton, és okonkénti adatjavítást ír elő a gazda 9-nek. Egy ok akkor kész, ha a számlálója 0. A **K37** szerint a H:457 ügyében az 5Móz 28:18 kikerül a HAMART-001-ből; ezt is a gazda 9 hajtja végre. A briefem („a D19 zárása, új javítás nélkül, PR”) ezzel ütközik, ezért a teljes kaput és a PR-t nem indítottam el.
+
+**Kérdés az integrátorhoz:** a D19-zárás PR-ját nyissam meg most a mai állapottal, és a D20 külön menet legyen? Vagy a D20 szerint dolgozzak tovább ezen az ágon (okonkénti számláló, adatjavítás, K37), és a kapu meg a PR a végén jöjjön?
+
+## Ami elkészült (az ágon, pusholva)
+
+- **7e20e064, az F251 négy bukása:** a tesztek a szándékosan megváltoztatott viselkedéshez igazodnak („F241 D19: …”): f270_c C1 (24 → 22, HF95), f270_c C3 (I:1050), f270_f (K10 `szo_soron`), f278_d (I:1427), f280_g1 ×3 (I:1423).
+- **7e20e064, valódi visszaesés javítva:** a GK-31 (egy lap ≤ 60 s) az ágon bukott. A HAMART generálása 114 s volt, a main-en a két lap együtt 94 s. Az ok: a K10-es `_Forrasok.szo_soron` minden hívásra újraépítette a B07-et (1159 × 0,19 s). Most a B07 egyszer épül, és a kimenet nem változik.
+- **b52dcda6, elírás az 5. okcsoportban:** „A„megtelt erőszakkal”” → „A „megtelt erőszakkal”” (`adat/kapcsolatok.tsv`, 2 sor). A kiadott lap őre mutatta meg.
+- **A kapu maradéka:**
+  - E1, E38, E39: mindhárom hibája a ki nem írt kiadott HAMART-lapból jön. A frissen generált lappal eldobható munkafában mindhárom zöld: E1 SÉRTÉS 0, E38 145/145, E39 0. Ezek a C5-ös javító kiadással oldódnak meg, a szerkesztő nézésével.
+  - Bekötés-összevetés: `PARDES_DB=~/pardes/pardes.db`-vel 0 HIBA.
+  - F232: a venv Pythonnal fut. Egy bukás maradt (`teszt_tetelmerce` #22), ez a main-en is ugyanígy bukik a 12-03-i adatbázissal: környezeti ok.
+- **Mérés** (gyors próba `~/.pardes/g9/p1`, b52dcda6-állapot):
+  - F286 idézetmérő: 162 → **78 élő** (T/H/I 15/46/17).
+  - Valódi élő: **67**. A mérő 13 javított helyet élőnek lát, és 2 helyet eltűntnek, holott élnek: #107 H:3172, ahol csak a dátum lépett; #137 I:555, ahol a héber minta ma is szétesett.
+  - `lapgen_helyszam`: T/H/I 16/45/12 → 15/26/6. A tábla az `adat/lapgen_helyszam.tsv`-ben frissítve.
+  - BUKÁS T/H/I: 3/6/7, változatlan.
+- **Eltűnt helyek okcsoportonként (84):** K36 1, (1) 7, (2) 18, (3) 6, (4) 10, (5) 23, (6) 2 (#95, #201), (8) 9, (9) 6, besorolás nélkül 2 (a fenti látszólagos #107 és #137).
+- **A kiadott lap változó sorai:** `naplok/F241_D19_kiadott_lap_valtozasai.md`. Csak a HAMART-001 változik: TUD 54 sor (ebből 19 csak dátum), KIZ 3 sor. Az ISTENTISZT-001 be van fagyasztva.
+
+## Hátra (bármelyik út)
+
+- Teljes kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/pardes/pardes.db`).
+- A main 8 új commitjának behúzása.
+- A PR-törzs kitöltése a `naplok/F241_D19_PR_torzs_vazlat.md`-ből.
