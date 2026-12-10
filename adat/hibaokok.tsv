@@ -1,0 +1,2 @@
+# A generált és adathibák okai (F294; a szerkesztő, 2026-12-10: „de én sosem ezt kértem , hanem hogy a generátor javuljon”). Egy sor egy ok; a javítósor ehhez kötődik (adat/javitosor_ok.tsv). Séma: adat/SEMA.md 2.88; kapu: E49 (eszkozok/folt_kapu.py).
+ok_id	leiras	lanc_pont	szamlalo	elotte	utana	allapot	proveniencia

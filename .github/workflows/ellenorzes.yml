@@ -591,3 +591,5 @@ jobs:
         run: python eszkozok/teszt_f283_indoklas.py
       - name: F282 helyszam teszt
         run: python eszkozok/teszt_lapgen_helyszam.py
+      - name: F294 folt-kapu (E49) teszt
+        run: python eszkozok/teszt_folt_kapu.py

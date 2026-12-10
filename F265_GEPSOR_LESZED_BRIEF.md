@@ -16,7 +16,7 @@ kovetkezo: tesztek, push_elott, PR, független ellenőr
 olvas: [eszkozok/gepsor.py, eszkozok/teszt_gepsor.py, MUNKAMENET.md, CSAPDAK.md]
 ir: [eszkozok/gepsor.py, eszkozok/teszt_gepsor.py, naplok/F265_jelentes.md]
 fugg: []
-nem_fugg: [123, 205, 241, 243, 245, 251, 257, 258, 264]
+nem_fugg: [123, 205, 241, 243, 245, 251, 257, 258, 264, 294]
 ---
 
 # F265_GEPSOR_LESZED_BRIEF.md — Elavult futás ki a gépsorból

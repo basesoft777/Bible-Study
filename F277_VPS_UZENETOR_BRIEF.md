@@ -16,7 +16,7 @@ kovetkezo: szkript, egységteszt, CSAPDAK-bekezdés, élő --egyszer próba, PR,
 olvas: [CSAPDAK.md]
 ir: [eszkozok/vps_uzenet_or.py, eszkozok/teszt_vps_uzenet_or.py, CSAPDAK.md, naplok/F277_jelentes.md]
 fugg: []
-nem_fugg: [243, 245, 251, 264, 265]
+nem_fugg: [243, 245, 251, 264, 265, 294]
 ---
 
 # F277_VPS_UZENETOR_BRIEF.md — VPS-üzenetőr
