@@ -11,14 +11,11 @@
 - a main behúzása (ab3fcf97: `bdb_szakasz_hu.tsv` újragenerálva, a B19 fejléc-hash);
 - E49 (ea8980de, 6eabca0e): a 334 új javítósor 10 okhoz kötve, számlálóval (`eszkozok/folt_szamlalo.py`). A 334 mind a D19 saját sora, a main-en egy sem állt. A `folt_kapu.py` és a `--futtat` is RENDBEN.
 
-**Következő lépés:**
-1. teljes kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/pardes/pardes.db`, napló: `~/.pardes/g9/kapu4.log`);
-2. a #1173 törzsének frissítése (E49-szakasz, új számok);
-3. jelentés az integrátornak.
+**Kapu:** a második teljes kapu (013d6d74) és a részleges kapu (93f97bbc) után minden lépés zöld, az F232 környezeti bukásán kívül (`teszt_tetelmerce` #22, a main-en is bukik). A #1173 törzse frissítve (E49-szakasz). Napló: `~/.pardes/g9/kapu4.log`, `kapu5.log`.
 
-A D20 okszámlálóját (`hibaok_szamlalo.py`) a MiniMax írja; ezt a gazda 9 nem kezdi el.
+**Következő lépés:** az integrátor nézése és a merge (DT1127). A D20 számlálóváza a MiniMaxé; a gazda 9 a jelére folytat.
 
-**Futó háttérfolyamat, gépsor-jegy:** a teljes kapu indul (kizárólagos jegy a gép sorában). Ha a keret elfogy, a kaput újra kell futtatni; részeredmény a naplóban.
+**Futó háttérfolyamat, gépsor-jegy:** nincs.
 
 **A B18 és a #998 viszonya:** még nem vizsgáltam; a D20-ban, a `naplok/BDB_KIADVANY_ALLAPOT.md` és a #998 mérői alapján.
 

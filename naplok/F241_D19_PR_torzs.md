@@ -1,4 +1,4 @@
-**Mérce:** F286 idézetmérő: 162 → 77 élő hely (T/H/I 15/45/17). A mérő 13 javított helyet élőnek lát, 2 élő helyet eltűntnek, így valójában 66 él. Régi helyszám-mérce: T/H/I 16/45/12 → 15/26/6. **Állapot:** a D19 okcsoportjai, a K37 (az 5Móz 28:18 kikerült, DT-F241x) és a tesztek bent. Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig (F292/D18) be van fagyasztva. **Következő:** zöld CI után az integrátor merge-e (DT1127); utána a D20 a `claude/f241-d20-okszamlalo` ágon. **Akadály:** az F232 egyetlen bukása környezeti (a main-en is bukik); a `nyilt_mag/` a merge után a main Actionben újragenerálódik (l. lent).
+**Mérce:** F286 idézetmérő: 162 → 77 élő hely (T/H/I 15/45/17). A mérő 13 javított helyet élőnek lát, 2 élő helyet eltűntnek, így valójában 66 él. Régi helyszám-mérce: T/H/I 16/45/12 → 15/26/6. **Állapot:** a D19 okcsoportjai, a K37 (az 5Móz 28:18 kikerült, DT-F241x) és a tesztek bent. Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig (F292/D18) be van fagyasztva. **Következő:** zöld CI után az integrátor merge-e (DT1127); utána a D20 a `claude/f241-d20-okszamlalo` ágon. **Akadály:** az F232 egyetlen bukása környezeti (a main-en is bukik); a `nyilt_mag/` a merge után a main Actionben újragenerálódik (l. lent). Az E49 zöld: a 334 új javítósor 10 okhoz kötve, számlálóval.
 
 **A szerkesztő szava:** „reggelre legyen javitva a generátor és az oldalak” (D19). 2026-12-10 reggel: „felesleges nézni ennyi hibával és generálni is”. Ezért a PR a kiadott lapot nem változtatja.
 
@@ -12,6 +12,8 @@ A teljes push előtti kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/
 - **Javítva a kapu után (70f6150e, aa0b86bf):**
   - F244/E26: a gazda 8 átadójában a döntés-helyőrző átírása a végleges DT1143-ra;
   - F251: a K37 számaihoz (49 → 48 hely, 56 → 55 vers, 242 → 243 elutasított vers, 56 → 55 kapcsolat, az árar 6 → 5 helye) igazított lapgen-tesztek: kettő az ismert listán állt (most zöld), 13 a régi HAMART-számokat rögzítette (a részleges kapu találta meg; igazítva: a aa0b86bf-n az F251 lapgen-tesztsor zöld, nincs új bukás).
+- **Második teljes kapu (013d6d74, a main behúzása és az E49 után), majd részleges kapu (93f97bbc):** minden lépés zöld, egyetlen kivétel az F232 környezeti bukása. Zöld: F244, E2–E39 (E26), E1 (a 44. szabály: a számláló a Macula görög párját a segéden át olvassa), E38, E39, E49 (`folt_kapu.py` és `--futtat`), F251 lapgen-tesztsor (nincs új bukás), F282, bekötés.
+- **A main behúzása (ab3fcf97):** az `adat/bdb_szakasz_hu.tsv` a merge-ölt kóddal újragenerálva (`hu_illeszt.py --ts 2026-11-11`: a HF76 és a main DT995-je együtt). Az `adat/bdb_vers_jelentes.tsv` B19 fejléc-hashe a main `bdb_forras_javitas.tsv`-jéhez igazítva; a main-en is elavult volt, sor nem változott.
 - **E1, E38, E39, E28/F217: zöld.** A kiadott HAMART-001 lapot a befagyasztás (`adat/lap_befagyasztas.tsv`, F212) kiveszi a generálásból és az összevetésből. A friss HAMART-lappal eldobható munkafában is mértem: E1 0 SÉRTÉS, E38 145/145, E39 zöld.
 - **Olvasó bekötés-összevetés:** 0 HIBA.
 - **F232 olvasó-tesztek:** a venv Pythonnal futnak. Egyetlen bukás: `teszt_tetelmerce` #22 (`/szo/G0264`). A main-en (0744310a) ugyanígy bukik ugyanezzel a `pardes.db`-vel (2026-12-03), tehát környezeti, nem az ág hibája.
@@ -81,6 +83,25 @@ Ok: az F46 (`naplok/BDB_KONYVFELOLDAS_csere.tsv`) csak a „csere” sorokat jav
 ### (9) Próza S2–S4 (f562a198)
 *Eltűnt F286-hely: 6 — #1 H:21, #10 H:466, #17 H:912, #97 H:3050, #134 I:420, #202 T:1127*
 H:21 „Kizárt hely például” → „Kizárt helyek például”; H:466 „senki sincs kivétel” → „senki sem kivétel”; H:912 „nem a 1Móz 6:11-13” → „nem az 1Móz 6:11-13” (7 sor); I:420 „az Ő nevét” → „az ő nevét”; T:1127 „a LXX szerinti” → „a Septuaginta szerinti”; H:3050 „Lámekh” → „Lámek”.
+
+## E49: a javítósorok okai (F294 folt-kapu)
+
+A D19 334 új javítósor-kulcsa (mind a D19 saját sora, a main-en egy sem állt) 10 okhoz kötve: `adat/hibaokok.tsv` és `adat/javitosor_ok.tsv`. A számláló: `python eszkozok/folt_szamlalo.py --ok <ok>`, a teljes adaton. Az előtte-érték a main fáján (bcd6aa0e), az utána-érték a fejen mérve. A `folt_kapu.py` és a `folt_kapu.py --futtat` is RENDBEN. Egyedi ok nincs.
+
+| Ok | Lánc | Kötött sor | Előtte → utána | Állapot |
+|---|---|---|---|---|
+| BDB-KONYVFELOLDAS: az F46 javaslata a magyar szövegben | konverzió | 322 | 640 → 317 | nyitott |
+| THAYER-FORRAS-OCR: OCR- és írásirány-hiba a digitális Thayerben | nyers | 3 | 323 → 321 | nyitott |
+| THAYER-NEVALAK-ANGOL: angol szerzőnév (Aeschylus) | konverzió | 1 | 678 → 677 | nyitott |
+| THAYER-ZAROJEL-SZETES: „( Bölcs 3:13 )”, „>;” | konverzió | 1 | 179 → 177 | nyitott |
+| THAYER-SZORA: „for” → „szóra” | konverzió | 1 | 19 → 18 | nyitott |
+| THAYER-IDEZOJEL-ANGOL: 'x' a „x” helyett | konverzió | 1 | 780 → 779 | nyitott |
+| BDB-ROVIDITES-NYERS: „s.see” | konverzió | 1 | 1 → 0 | kész |
+| BDB-ZAROJEL: páratlan zárójel (a régi F0.81-sor új kulcsa) | konverzió | 1 | 598 → 598 | nyitott |
+| SECE-HEBER-BETUCSERE: egy betűben eltérő héber megfelelő | nyers | 1 | 797 → 796 | nyitott |
+| KAROLI-SZOTARI-ALAK: ragot viselő tő | konverzió | 2 | 7 → 6 | nyitott |
+
+A számláló korlátai a leírásban állnak: a THAYER-FORRAS-OCR a lemmaalakú fordított kifejezést (G1941) nem mindig látja; a KAROLI-SZOTARI-ALAK a hibás, de ragtalan igetőt („elveszessek” → „elvész”) nem látja. A nyitott okok javítása a D20 dolga (okonkénti számláló a 0-ig).
 
 ## Kiadott lapok
 
