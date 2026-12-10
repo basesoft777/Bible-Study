@@ -37,9 +37,9 @@ def _sor(m, vers):
 class Osszevetes(unittest.TestCase):
     def test_az_osszesites_a_regi_lappal_egyezik(self):
         m = modell('HAMART-001')
-        self.assertEqual(len(m.sorok), 48)
-        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
-                                                 fuggoben=13, szamozas=1))
+        self.assertEqual(len(m.sorok), 47)   # F241 D19 (K37): az 5Móz 28:18 kikerült, így vers 48 → 47.
+        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=6, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
+                                                 fuggoben=13, szamozas=1))   # egyező 7 → 6 (K37)
         self.assertEqual([s.kod for s in m.par_szavak], ['H0779', 'H7843'])
 
     def test_szavankent_a_szo_sajat_versein(self):

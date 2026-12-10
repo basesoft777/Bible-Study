@@ -81,7 +81,8 @@ class Modell(unittest.TestCase):
                              (mv.bent, mv.csoport, mv.egyen, mv.nyitva, mv.osszes), azonosito)
         v = modell('HAMART-001').vizsgalat
         self.assertEqual((v.osszes, v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.ajanlas),
-                         (1840, 56, 49, 1542, 242, 0, 99))
+                         (1840, 55, 48, 1542, 243, 0, 99))
+        # F241 D19 (K37): az 5Móz 28:18 kikerült, így bent 56 → 55, helyek 49 → 48, egyenként 242 → 243.
 
     def test_gk09_a_kapu_a_modellen_megfogja_az_elterest(self):
         """GK-09: a kapu a modellen fut: hiányzó hely vagy hibás megoszlás KapuHiba, a kiírt szöveg nélkül."""

@@ -52,7 +52,8 @@ class Szamok(unittest.TestCase):
             v = vizsgalat.kapu(melleklet(azonosito).vizsgalat)
             self.assertEqual(v.bent + v.csoport + v.egyen + v.nyitva, v.osszes, azonosito)
         v = melleklet('HAMART-001').vizsgalat
-        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1542, 242, 0, 1840))
+        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (55, 48, 1542, 243, 0, 1840))
+        # F241 D19 (K37): az 5Móz 28:18 kikerült, így bent 56 → 55, helyek 49 → 48, egyenként 242 → 243.
         # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata.

@@ -83,11 +83,11 @@ class B_SajatItelet(unittest.TestCase):
     def test_az_5_szakasz_tablaja_nem_valtozik(self):
         b = bemenet.Bemenet(kozos.GYOKER)
         m = LX.osszevetes(SZ.forrasok(b, MotivumId('HAMART-001')))
-        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
-                                                 fuggoben=13, szamozas=1))
+        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=6, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
+                                                 fuggoben=13, szamozas=1))   # F241 D19 (K37): az 5Móz 28:18 kikerült, így egyező 7 → 6.
         szamok = {sz.strong.kod: sz.szamlalo.osszes() for sz in m.szavankent}
         # F241-K10 (HF29): 4 -> 6, mert a szó a 3:17-ben és az 5:29-ben is áll (a TAHOT szerint; a motívumsoruk más kulcsszóé)
-        self.assertEqual(szamok['H0779'], 6)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít
+        self.assertEqual(szamok['H0779'], 5)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít; F241 D19 (K37): az 5Móz 28:18 kikerült, így 6 → 5.
         self.assertNotIn('1Móz 4:10', [v.kod for v in dict(m.szo_versek)[Strong('H0779')]])
 
     def test_szopar_minden_szo_a_sajat_versein(self):
@@ -106,7 +106,7 @@ class B_SajatItelet(unittest.TestCase):
         # az árar (H0779) LXX-verseiben az ἐπikατάρατος a szó szócsaládján át illeszkedik, más sorszó nincs: egyező
         b = bemenet.Bemenet(kozos.GYOKER)
         m = LX.osszevetes(SZ.forrasok(b, MotivumId('HAMART-001')))
-        self.assertEqual({sz.strong.kod: sz.szamlalo for sz in m.szavankent}['H0779'].egyezo, 4)   # F241-K10: 3 -> 4 (mért)
+        self.assertEqual({sz.strong.kod: sz.szamlalo for sz in m.szavankent}['H0779'].egyezo, 3)   # F241-K10: 3 -> 4 (mért); F241 D19 (K37): az 5Móz 28:18 kikerült, így 4 → 3.
 
 
 class C_HamisParhuzam(unittest.TestCase):

@@ -58,8 +58,9 @@ class A1_ParralBiroVersek(unittest.TestCase):
         self.assertIn('E szó 16 ószövetségi versében', self._szoveg(m))
 
     def test_ismert_jo_hamart_es_teremt_valtozatlan(self):
+        # F241 D19 (K37): az 5Móz 28:18 kikerült, így a HAMART-001 14 → 13 vers.
         # DT-F280b (F280.19, 1.5): egy szónál „E szó”, több szónál „E szavak” az „Ezek” helyett
-        for az, n, e in (('HAMART-001', 14, 'E szavak'), ('TEREMT-001', 35, 'E szó')):
+        for az, n, e in (('HAMART-001', 13, 'E szavak'), ('TEREMT-001', 35, 'E szó')):
             m = self.modell[az]
             self.assertEqual(m.par_minusz, 0, az)
             self.assertIn('%s %d ószövetségi versében' % (e, n), self._szoveg(m), az)
