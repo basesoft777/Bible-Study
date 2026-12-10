@@ -4473,12 +4473,53 @@ def e49_folt_kapu(base_ref, head_ref, esemeny='', root=None):
     return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in FK.ellenoriz(base_ref, head_ref, root)]
 
 
+# ---------------------------------------------------------------------------
+# E50 -- a szerkesztő szó szerinti idézetét rövidítés nem érintheti (F295)
+# ---------------------------------------------------------------------------
+# A szerkesztő, 2026-12-10: „ilyen ne történhet meg hogy a saját szavaimat karcsúsitod”. Mért kár: a 11-03-i kérése
+# az F243 karcsúsításakor félig kiesett, mert az ellenőrzés a szabály nevét nézte, nem a tartalmát. A kapu a védett
+# szabályfájlok (CLAUDE.md, IRANY.md, MUNKAMENET.md, CSAPDAK.md, DONTESEK.md, naplok/F*_IRANYITAS.md, briefek) diffjében
+# a szerkesztőhöz kötött „…” idézetet keresi (`eszkozok/szerkesztoi_idezet.py`): ha kiesik vagy megváltozik, HIBA, kivéve ha
+# szó szerint, teljes egészében megmarad másik fájlban ÉS a régi hely hivatkozik rá. Nem méri a jelöletlenül átvett vagy
+# átfogalmazott kérést, a több sorra tört idézetet és az eredeti idézés hűségét. Szabály: `CSAPDAK.md` „A szerkesztő mondata
+# nem rövidíthető”.
+
+def _szerkesztoi_idezet_modul():
+    """A szerkesztoi_idezet modul (a kód mellől, nem a -- tesztben átállított -- ROOT-ból)."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import szerkesztoi_idezet
+    return szerkesztoi_idezet
+
+
+def e50_szerkesztoi_idezet(base_ref, head_ref, root=None):
+    """E50: a base..head diffben védett fájlból elveszett szerkesztői idézet. Base/head nélkül (--teljes) nincs mit mérni."""
+    if not base_ref or not head_ref:
+        return []
+    M = _szerkesztoi_idezet_modul()
+    try:
+        hibak = M.repo_hibak(base_ref, head_ref, gyoker=root or ROOT)
+    except RuntimeError:
+        return []   # a ref nem oldható fel (pl. a futtató önteszt ál-refjei): nincs diff, nincs mit mérni (mint az E5)
+    return [Talalat('E50', SZINT['E50'], fajl, 0,
+                    'a szerkesztő idézete kiesett vagy megváltozott (%s): „%s”; a mondat a szabályhelyére költözik, '
+                    'változatlanul, a régi hely hivatkozik rá (CSAPDAK.md „A szerkesztő mondata nem rövidíthető”)'
+                    % (ok, q[:100])) for fajl, q, ok in hibak]
+
+
 SZINT['E49'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E49')
 SZABALY_LEIRAS['E49'] = ('folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve '
                          '(`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel '
                          'és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: '
                          'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294)')
+SZINT['E50'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E50')
+SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, '
+                         '`DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött „…” idézet nem esik ki és '
+                         'nem változik; csak akkor szabad, ha szó szerint, teljes egészében megmarad másik fájlban, és a régi hely '
+                         'hivatkozik rá (F295)')
 
 
 if __name__ == '__main__':
