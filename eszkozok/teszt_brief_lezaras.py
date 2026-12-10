@@ -289,7 +289,17 @@ class LezarMezo(Alap):
         self.assertEqual([h for h in hibak if 'lezar' in h[1]], [])
 
     def test_cli_jelentes_nem_hiba(self):
-        self.pr_merge('claude/proba-x', 701, {'F900_PROBA_BRIEF.md': self.fejjel(lezar=['N200'])})
+        kov = 'KOV-F900-1'
+        kov_sor = 'id\tidezet\tcel\tkorlat\telfogadas\tbizonyitek\n%s\ta próba legyen rövid\tpróba cél\tcsak próba\tsiker\tteszt\n' % kov
+        nyomvonal = ('\n## Követelmény-nyomvonal\n\n'
+                     '| Azonosító | Értelmezett cél | Kötelező korlát | Elfogadási feltétel | Bizonyíték |\n'
+                     '| --- | --- | --- | --- | --- |\n'
+                     '| %s | próba cél | csak próba | siker | teszt |\n' % kov)
+        brief_szoveg = self.fejjel(lezar=['N200']).replace('sav: SYSTEMS',
+                                                          'sav: SYSTEMS\nkovetelmeny: [%s]' % kov) + nyomvonal
+        os.makedirs(os.path.join(self.r, 'adat'), exist_ok=True)
+        self.ir('adat/kovetelmenyek.tsv', kov_sor)
+        self.pr_merge('claude/proba-x', 701, {'F900_PROBA_BRIEF.md': brief_szoveg})
         p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'feladatok.py'),
                             '--gyoker', self.r, 'ellenoriz'], capture_output=True)
         ki = p.stdout.decode('utf-8')

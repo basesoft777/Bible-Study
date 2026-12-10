@@ -3091,6 +3091,64 @@ csak itt kötve mehet be; a meglévő sor módosítása nem új sor, a kulcsoszl
 sorok; a régi sorokat nem kell visszamenőleg bekötni. **Mit nem mér:** a modulszinten kívül (függvényben, `update()`-tel) bővített
 szótárt; a leltáron kívüli új javítótáblát (új tábla a leltárba kerül, ugyanabban a PR-ban).
 
+### 2.90 `kovetelmenyek.tsv` — forrásigénytől a bizonyítékig (F296, 2026-12-10)
+
+**Kézi kötőtábla:** egy feladat egy vagy több eredeti szerkesztői igényét köti a briefben rögzített célhoz, korláthoz,
+elfogadási feltételhez és a lezárás bizonyítékához. Az idézet forrása/dátuma a brief `szerkeszto_szava` mezőjében áll;
+itt az idézett mondat szövege szerepel, idézőjelek nélkül.
+
+| Oszlop | Tartalom |
+|---|---|
+| `id` | stabil, egyedi `KOV-…` azonosító |
+| `idezet` | az eredeti igény pontos szövege, a brief `szerkeszto_szava` idézetével egyezően |
+| `cel` | az igény értelmezett, megfigyelhető eredménye |
+| `korlat` | kötelező feltétel vagy kizárás |
+| `elfogadas` | a teljesülés elfogadási feltétele |
+| `bizonyitek` | konkrét fájl, mérés vagy ellenőrző megállapítás, amely a teljesülést alátámasztja |
+
+**Kulcs:** `id`. A #295 utáni `feladat`, `naplozas` és `felmeres` brief `kovetelmeny` mezője az azonosítókat sorolja;
+a brief `Követelmény-nyomvonal` táblázata a többi négy mezőt karakterre egyezően átveszi. A `feladatok.py ellenoriz`
+ellenőrzi a tábla sémáját, az egyediséget, az idézet egyezését, a mátrix teljességét, a jelentésben az azonosító jelenlétét,
+és az átadó jegyzetben, ha készült. Lezárt feladathoz jelentés kötelező. **Mit nem mér:** hogy az értelmezett cél hű-e az eredeti kéréshez, a bizonyíték elégséges-e,
+vagy az eredmény ténylegesen teljesíti-e a célt; ezt az integrátor és a független ellenőr bírálja el.
+
+### 2.91 `koordinacios_menetek.tsv` — átadásos és átadás nélküli menetek mérése (F296, 2026-12-10)
+
+**Kézi mérési napló:** egy sor egy lezárt, a koordinációs pilotba bevont feladatmenet. Az azonos `par_id` két összehasonlítható,
+azonos munkafajtájú menetet köt össze: egy átadásosat és egy átadás nélkülit. A feladatokat csak akkor párosítsuk, ha a munka
+mérete és tartalma érdemben összevethető, és mindkét út biztonságos; a minőségkapuk nem lazíthatók a mérés kedvéért.
+
+| Oszlop | Tartalom |
+|---|---|
+| `menet_id` | egyedi mérési azonosító |
+| `par_id` | párosítási azonosító; egy teljes párban két sor van |
+| `feladat` | a FELADATOK száma |
+| `munka` | `adat`, `ertelmezo` vagy `folyamat` |
+| `meret_ora` | a brief induláskor rögzített becsült aktív sessionórája; a pár csak akkor érvényes, ha a két becslés aránya legfeljebb 1,5 |
+| `atadas` | `igen` vagy `nem`; tényleges sessionváltás történt-e a feladat közben |
+| `session_ids` | az érintett session-azonosítók, több esetén `\|` jellel |
+| `kezdet` | a session/menet kezdete ISO `ÉÉÉÉ-HH-NN` alakban; az átirat-olvasás alsó határa |
+| `munkaido_perc` | a feladat aktív session-munkaideje; forrás és korlát a provenienciában |
+| `varakozas_perc` | gépsor-/külső várakozás; ha nem mérhető, üres, nem nulla |
+| `elso_hasznos_perc` | feladatindítástól az első ellenőrizhető, feladathoz tartozó változtatásig eltelt perc |
+| `elfogadas` | `igen`, `reszben`, `nem` vagy `nyitott` |
+| `ellenor_leletek` | független ellenőr leleteinek száma |
+| `javitokorok` | tényleges javítókörök száma |
+| `kapufutasok` | teljes kapufutások száma |
+| `proveniencia` | a tokenforrás, időmérés, PR/átadó/jelentés pontos útvonala és mérési idő |
+| `megjegyzes` | eltérő feladatméret, blokkoló kérdés vagy hiányzó adat oka |
+
+**A tokenadatot** a `koordinacios_meres.py` a Claude Code átiratok `usage` mezőiből számolja a felsorolt session ID-kre;
+input, gyorsítótár-olvasás/írás és output külön jelenik meg. Az azonos üzenet-azonosítóval többször szereplő rekordot egyszer
+számolja. A mező hiánya nem nulla: az eszköz `NINCS_ATIRAT` jelzést ad. Az egy munkameneten belül több feladatot végző session
+nem alkalmas erre a mérésre, mert tokenjei nem rendelhetők szét megbízhatóan.
+
+**Kiértékelés:** egy `par_id` csak két sorral, azonos `munka` értékkel és egy-egy `atadas=igen`/`nem` sorral érvényes.
+Legalább három teljes pár alatt csak adathiány/korai jelzés jelenik meg; három pár után is leíró összevetés, nem oksági bizonyíték.
+Tokent, munkaperceket, várakozást, első hasznos változtatást, elfogadást, leleteket és javítóköröket külön kell közölni;
+ár-egyenérték nem helyettesíti a tokendarabszámot. **Mit nem mér:** az összehasonlíthatatlan munkák ellenpéldáját,
+a nem naplózott emberi várakozást, illetve azt, hogy az átadó konkrétan mely hibát előzte meg.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

@@ -1,0 +1,3 @@
+id	idezet	cel	korlat	elfogadas	bizonyitek
+KOV-F296-1	csináld meg	teljes koordinációs munkafolyamat megvalósítása	csak repo-módosítások, nincs push vagy merge	dokumentált folyamat és gépi nyomvonal-ellenőrzés működik; a tesztek zöldek	diff, MUNKAMENET, brief-ellenőrző tesztfutás
+KOV-F296-2	vizsgáld meg igazolt e a kontextus átadás haszna	az átadás hasznának bizonyíték-alapú értékelése és mérési eszköz	nettó oksági hatás nem állítható kontrollált összevetés nélkül	a meglévő bizonyítékok és korlátaik dokumentáltak; a nettó haszon nincs bizonyítottnak feltüntetve; jövőbeli pilot nem lezárási feltétel	F296 zárójelentés, mérési séma, repo-források

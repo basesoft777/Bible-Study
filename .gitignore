@@ -11,6 +11,8 @@ __pycache__/
 .claude/*
 !.claude/agents/
 !.claude/commands/
+!.claude/skills/
+!.claude/skills/**
 !.claude/launch.json
 # F0.64: a kontextus-kapu hookja minden sessionre (a settings.local.json tovabbra sem verziozott)
 !.claude/settings.json
