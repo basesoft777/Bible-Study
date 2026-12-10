@@ -231,7 +231,7 @@ d15.nincs	A vizsgált helyek között nem szerepel határeset vagy nyitott kérd
 cim.szocikkek	Szótári háttér	-	keret	UJ_SZAKASZOK	-
 cim.hatastortenet	Hatástörténet: ókori fordítások és értelmezők	-	keret	UJ_SZAKASZOK	-
 cim.hatastortenet.rovid	Hatástörténet	-	keret	visszhang_beszur (a szakasz rövid neve a hivatkozásban)	-
-s4.bevezeto	A motívum helyeihez {darabok| és } tartozik: {listak|; }. A szavak szótári jelentéseit {hivatkozasok| és } tárgyalja részletesen, elsősorban {foszotarak|, } alapján.	darabok:lista(lathato), listak:lista(lathato), hivatkozasok:lista(lathato), foszotarak:lista(lathato)	4	uj	F241 D19 (a hamis „hordozza” helyére; F286 H:954; a gazda 8, az integrátor a PR-ban hagyja jóvá)
+s4.bevezeto	A motívum helyeihez tartozó szókészlet: {darabok| és }; {listak|; }. A szavak szótári jelentéseit {hivatkozasok| és } tárgyalja részletesen, elsősorban {foszotarak|, } alapján.	darabok:lista(lathato), listak:lista(lathato), hivatkozasok:lista(lathato), foszotarak:lista(lathato)	4	uj	F241 D19 (a hamis „hordozza” helyére; F286 H:954; a gazda 8, az integrátor a PR-ban hagyja jóvá)
 s4.bevezeto.hiv.heber	a héber rész [{szakasz}.{pont}. pontja](#{horgony})	szakasz:szam, pont:szam, horgony:horgony	4	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.bevezeto.hiv.gorog	a görög rész [{szakasz}.{pont}. pontja](#{horgony})	szakasz:szam, pont:szam, horgony:horgony	4	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.bevezeto.darab.heber	{n} héber szó	n:szam	4	blokk_szocikkek	-
