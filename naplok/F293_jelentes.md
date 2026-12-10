@@ -56,3 +56,36 @@
 `naplok/F293_olvasoi_talalatok.tsv`: az első sor a proveniencia, utána a fejléc. A `tipus` oszlop értékei:
 - `olvaso` (185 sor): az `osszevetes` oszlop `maradt:<eredet>:<lap>:<sor>` vagy `uj:regi_szoveg` / `uj:uj_szoveg`.
 - `f286_alapvonal` (186 sor): az `osszevetes` oszlop `eltunt:idezet_nincs`, `maradt:olvaso_sor_<n>` vagy `nem_jelolt:kezi`. A `sor` oszlop a mai lap sorait adja, ahol az idézet áll.
+
+## 5. A 44 S1 külső ítélete és a saját ellenőrzés (az integrátor kérésére)
+
+`scope=F293 44 új S1 olvasói gyanú, kivonat naplok/F293_s1_kivonatok.tsv | forras=openrouter:deepseek/deepseek-v4-flash (az integrátor futtatta helyben, 0,0057 USD) | ts=2026-12-10`; a saját ellenőrzés: `naplok/F293_s1_ellenorzes.tsv`, élő lekérés a repó adatából (claude-sonnet-5-5).
+
+**Mért lelet:** a külső modell 44 S1 gyanúból 35-öt jelölt `hamis`-nak, 7-et `igaz`-nak, 2-t `nem eldönthető`-nek. A `hamis` ítéletek 10-es mintájából **6/10 egyezik a repó adatával**, 4/10 nem. A 2 `nem eldönthető` hely mindkettő igazolt hamis.
+
+| minta (35 hamisból 10, egyenletesen szórva) | külső | saját |
+|---|---|---|
+| H:2381 | hamis | igazolt hamis* |
+| H:297 | hamis | igazolt hamis |
+| H:1085 | hamis | **nem hamis** |
+| H:1441 | hamis | igazolt hamis |
+| H:1887 | hamis | igazolt hamis* |
+| H:3022 | hamis | igazolt hamis |
+| H:3232 | hamis | igazolt hamis |
+| I:1427 | hamis | **nem hamis** |
+| T:150 | hamis | **nem hamis** (kategória-címke) |
+| T:1213 | hamis | **nem hamis** |
+
+\* A lapon az ellentmondás valódi és az adat is igazolja, de a hibás szám a *társ* mondatban áll (H:2381: a jelölt „49” helyes, a hibás a 2193. sor „48”-a; H:1887: a jelölt „17” helyes, a hibás a 965. és 2134. sor „15”-e). A szigorú mérce (a jelölt mondat hamis-e) szerint 4/10; a megengedő (a lapon van a jelzett ellentmondás) szerint 6/10.
+
+- **Pótlás a mintán kívül:** H:1371 igazolt hamis (a 17 helyes, a tábla 15; a modell indoka más volt).
+- **A 2 nem eldönthető:** H:3226 és T:1290 igazolt hamis: a forrástábla szakasz-oszlopa nem veszi fel a 10. és 11. szakaszt, pedig azok forrássora (TAHOT, TAGNT) megnevezi a forrást.
+- **A modell hibáiról:** a H:1085-nél a tartományos adatsort (`Zsid 6:7-8`) két helynek vette; az I:1427 „a fordulat szavát” a név utáni szóra értette; a T:150 az adat kategória-címkéjét (`bezárt mélység`) a lap verscselekmény-leírásával állította szembe. A T:150 kategória-ítélete (nem hamis) egyezik az F286-éval.
+
+**Okforrás a gazda 9-nek (a minta alapján, javítási ágra bontva):**
+- **`kolofon.lista` (sablon): 11 hely.** A Kolofon forrástáblájának szakasz-oszlopa a 7., 10. és 11. szakaszt nem veszi fel, pedig forrássoruk megnevezi a forrást: H:3193, 3202, 3203, 3221, 3224, 3226, 3232 és T:1269, 1287, 1290, 1292. Közvetlenül igazoltam a H:3232, H:3226, H:3221 és T:1290 helyet; a többi ugyanazt a sorszerkezetet viseli. Egy javítás (a szakaszlista számítása) mind a 11-et megszünteti.
+- **Számlálás-eltérés (sablon): H:2381 / 2193 (49 ↔ 48), H:1887 / 965 / 2134 / 1371 (17 ↔ 15).** A TAHOT és az adat a 49-et és a 17-et igazolja; a 4.10 „48 igehelyén” és az áttekintő tábla „15” hamis. Kulcsok: `s4.mondatok`, `d12.szo`, `s4.p9.sor.heber`.
+- **Adat-eredetű: H:297** (az `elofordulasok.tsv` 1Móz 3:14 `funkcio` mezője, „minden későbbi tagja erre a szóra épül”) és **H:1441** (a BDB-forrás „24:11”-e, `idezet:B18`). A generátor javítása nem szünteti meg: az adat, ill. a BDB-konverzió dolga.
+- **H:3022:** a 4.8 táblázat versszűrése kihagyja az 1Móz 9:25-öt (árar, TAHOT H0779), sablonszámítás (`s9`).
+
+**Amit ez nem mutat meg:** a 35 `hamis` közül csak 10-et és az S1 `igaz` 7 helyet nem néztem meg; a 22 többi `hamis` sorára a 6/10 érték becslés, nem mérés. A mintavétel determinisztikus (a 35-ös lista 2., 5., 11., 13., 16., 19., 22., 27., 29., 33. sora), nem véletlen.
