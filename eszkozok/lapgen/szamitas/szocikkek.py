@@ -258,7 +258,10 @@ class _Forrasok:
         szerint."""
         if strong in sor.strongok:
             return True
-        karoli = bemenet.b07_karoli(self.b)
+        # a B07 egyszer épül (a `b07_karoli` minden hívásra újraépít; a soronkénti hívás a lapot 60 s fölé vitte: GK-31)
+        karoli = getattr(self, '_karoli', None)
+        if karoli is None:
+            karoli = self._karoli = bemenet.b07_karoli(self.b)
         return strong.heber and any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
 
     def lxx_osszevetes(self):

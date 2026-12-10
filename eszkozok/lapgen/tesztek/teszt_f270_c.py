@@ -94,9 +94,11 @@ class C1_MotivumSzavai(unittest.TestCase):
         self.assertNotIn('ott', csaladok)
 
     def test_hamart_ketto_kiesik(self):
-        """Valódi adat: a HAMART 25 szócsaládja 23-ra szűkül, a „színe” és az „elátkoz” kiesik."""
+        """Valódi adat: a HAMART 24 szócsaládja 22-re szűkül, a „színe” és az „elátkoz” kiesik.
+        F241 D19 (K36, HF95): az „elveszessek” szótári alakja „elveszt”, így az „elvesztésére” családjába olvad (előtte
+        25 → 23; l. teszt_szotari_karoli)."""
         elotte, utana = _csaladok('HAMART-001', False), _csaladok('HAMART-001', True)
-        self.assertEqual((len(elotte), len(utana)), (25, 23))
+        self.assertEqual((len(elotte), len(utana)), (24, 22))
         self.assertEqual(set(elotte) - set(utana), {'színe', 'elátkoz'})
 
     def test_a_414_kulcsszavai_nem_valtoznak(self):
@@ -182,13 +184,14 @@ class C3_EgyuttKereses(unittest.TestCase):
             self.assertIn(kereso.sorszam(vers), kereso.versek('hív'), vers)
 
     def test_a_mondat_kulcsszavai_ismetles_nelkul(self):
-        """HF125: a „hív” és a „segítségül” két kombinációban áll, a mondatban egyszer; sorrend: az első előfordulás."""
+        """HF125: egy kombináción belül minden kulcsszó egyszer áll.
+        F241 D19 (F286 I:1050): a találat az együtt kereső olvasóé, ezért a mondat kombinációnként sorolja a kulcsszavakat
+        (a „hív” és a „segítségül” két kombinációban áll, így a mondatban kétszer); a kombinációk sorrendje a
+        kulcsszavak táblájáé."""
         sz, sorok = _valodi('ISTENTISZT-001')
         szoveg = kiiras(MK.kovetkezo(bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER)), SK._parhuzam(sz, sorok))).szoveg
-        for szo in ('hív', 'segítségül', 'név'):
-            self.assertEqual(szoveg.count(szo), 1, szoveg)
-        self.assertLess(szoveg.index('hív'), szoveg.index('segítségül'))
-        self.assertLess(szoveg.index('segítségül'), szoveg.index('név'))
+        self.assertIn('együtt keres („hív” és „segítségül”, ill. „név”, „hív” és „segítségül”)', szoveg)
+        self.assertEqual(szoveg.count('„név”'), 1, szoveg)
 
 
 if __name__ == '__main__':
