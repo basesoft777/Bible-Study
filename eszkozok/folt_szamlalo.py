@@ -250,17 +250,13 @@ def ok_sece_heber_betucsere(gy):
             javitas = getattr(m, '_SECE_JAVITAS', {})
         except Exception:
             javitas = {}
-    par = collections.Counter()
+    # a Macula görög párja csak a segéden át (F240 L1, `lxx_strong_javitas`: a javítótábla cseréivel)
+    import lxx_strong_javitas as LXJ
     kd = os.path.join(gy, 'konkordancia')
-    for fn in sorted(os.listdir(kd)):
-        if not fn.startswith('Macula_heber_'):
-            continue
-        sorok = tsv(os.path.join(kd, fn))
-        fej = sorok[0]
-        i_l, i_g = fej.index('lemma'), fej.index('gorog_strong')
-        for s in sorok[1:]:
-            if len(s) > i_g and s[i_g]:
-                par[(s[i_g], massalhangzo(s[i_l]))] += 1
+    par = collections.Counter()
+    for r, g, _javitva in LXJ.macula_tokenek(kd, LXJ.javitasok(gy)):
+        if g:
+            par[(g, massalhangzo(r['lemma']))] += 1
     gorog_lemmak = collections.defaultdict(set)
     for (g, l), _n in par.items():
         gorog_lemmak[g].add(l)

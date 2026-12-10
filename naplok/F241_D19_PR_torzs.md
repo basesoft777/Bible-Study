@@ -10,7 +10,7 @@
 
 A teljes push előtti kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/pardes/pardes.db`) a 33631ede-n futott, a javítás után a részleges kapu a 70f6150e-n (minden lépés zöld az F232 környezeti bukásán kívül) és az F251 a aa0b86bf-n.
 - **Javítva a kapu után (70f6150e, aa0b86bf):**
-  - F244/E26: a gazda 8 átadójában a DT-F291a → DT1143 átírás;
+  - F244/E26: a gazda 8 átadójában a döntés-helyőrző átírása a végleges DT1143-ra;
   - F251: a K37 számaihoz (49 → 48 hely, 56 → 55 vers, 242 → 243 elutasított vers, 56 → 55 kapcsolat, az árar 6 → 5 helye) igazított lapgen-tesztek: kettő az ismert listán állt (most zöld), 13 a régi HAMART-számokat rögzítette (a részleges kapu találta meg; igazítva: a aa0b86bf-n az F251 lapgen-tesztsor zöld, nincs új bukás).
 - **E1, E38, E39, E28/F217: zöld.** A kiadott HAMART-001 lapot a befagyasztás (`adat/lap_befagyasztas.tsv`, F212) kiveszi a generálásból és az összevetésből. A friss HAMART-lappal eldobható munkafában is mértem: E1 0 SÉRTÉS, E38 145/145, E39 zöld.
 - **Olvasó bekötés-összevetés:** 0 HIBA.
