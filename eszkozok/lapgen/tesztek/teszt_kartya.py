@@ -537,17 +537,22 @@ class AtvettTetelek(unittest.TestCase):
     def test_gk_a12_nem_letezo_karoli_vers_jellel_link_nelkul(self):
         """GK-A12: a BDB-hivatkozásból képzett igehely csak akkor link, ha a vers a Károliban létezik. A HAMART-001
         8 esete (N146: a szótár vagy a fordítás könyvnév-hibája) a lapon a „nincs ilyen vers” jellel áll, és egyik sem
-        link. (A könyvnév-hiba javítása az N146 tétele.)"""
+        link. (A könyvnév-hiba javítása az N146 tétele.)
+        F241 D19: a BDB-hivatkozás javítósorai (F241-D19-BDBHIV) 6 esetet feloldanak (1Sám 3:26 → Ézs 3:26, 1Sám
+        26:29 → 1Sám 26:19, Péld 57–59:1 → Zsolt 57–59:1); a jellel 2 marad (Jób 14:23, Jer 12:18)."""
         import re
         szoveg = self.lap['HAMART-001']
         jel = '*(a Károli-fordításban nincs ilyen vers'   # s4.p2.jel.nincs_karoli
-        for vers in ('1Sám 3:26', '1Sám 26:29', 'Jób 14:23', 'Jer 12:18', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
-            helyek = [m.end() for m in re.finditer(r'(?<![\w:])%s(?![\d])' % re.escape(vers), szoveg)]
+        minta = lambda vers: r'(?<![\w:])%s(?![\d])' % re.escape(vers)   # noqa: E731
+        for vers in ('Jób 14:23', 'Jer 12:18'):
+            helyek = [m.end() for m in re.finditer(minta(vers), szoveg)]
             self.assertTrue(helyek, vers)
             for h in helyek:
                 self.assertTrue(szoveg[h:h + len(jel) + 1].lstrip().startswith(jel), vers)
             self.assertNotIn('[%s]' % vers, szoveg)
-        self.assertEqual(szoveg.count(jel), 8)
+        for vers in ('1Sám 3:26', '1Sám 26:29', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
+            self.assertIsNone(re.search(minta(vers), szoveg), vers)
+        self.assertEqual(szoveg.count(jel), 2)
 
 
 class Thayer(unittest.TestCase):

@@ -11,6 +11,7 @@ import unittest
 import kozos
 from lapgen import bemenet, fo, konfig, regresszio
 from lapgen.bemenet import motivum as motivum_be
+from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.megjelenites.md import szocikkek as md_szocikkek
@@ -38,6 +39,15 @@ def szoveg(lathato):
     return kiiras(lathato).szoveg
 
 
+def szo_a_soron(b, sor, strong):
+    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál
+    a sor valamelyik versében a TAHOT szerint áll."""
+    if strong in sor.strongok:
+        return True
+    kiejtes = szavak_be.kiejtes(b)
+    return strong.heber and any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
+
+
 class Vaz(unittest.TestCase):
     def test_a_pontok_rendje_a_tablabol_jon(self):
         """A nyelvek saját pontjai és a nyelvfüggetlen pontok a szótári pontok táblájából jönnek; minden pontnak
@@ -62,12 +72,13 @@ class Vaz(unittest.TestCase):
             sz.kapu(m)
 
     def test_a_helyek_szama_az_elofordulas_sorokbol(self):
-        """Az áttekintő tábla „Helyek a motívumban” száma: ahány előfordulás-sorban a szó áll (saját számlálás)."""
+        """Az áttekintő tábla „Helyek a motívumban” száma: ahány előfordulás-sorban a szó áll (saját számlálás).
+        F241 D19: a sor a K10-szabállyal számít (héber szónál a sor versében a TAHOT szerint álló szó is)."""
         for azonosito in kozos.MINTALAPOK:
             m, b = modell(azonosito)
             sorok = bemenet.b03_elofordulasok(b, MotivumId(azonosito))
             for sor in m.attekintes:
-                self.assertEqual(sor.helyek, sum(1 for s in sorok if sor.szo.strong in s.strongok))
+                self.assertEqual(sor.helyek, sum(1 for s in sorok if szo_a_soron(b, s, sor.szo.strong)))
 
 
 class Glossza(unittest.TestCase):
@@ -180,7 +191,9 @@ class SeptuagintaMegfelelo(unittest.TestCase):
 class Versenkenti(unittest.TestCase):
     def test_a_szamok_a_2_tabla_ubs_cellajabol(self):
         """A versenkénti pont számai a 2. tábla UBS-cellájának modelljéből jönnek: szavanként a helyek száma a szó
-        nyelvének szövetségében (saját számlálás), és a három részszám kiadja a helyek számát."""
+        nyelvének szövetségében (saját számlálás), és a három részszám kiadja a helyek számát.
+        F241 D19: a hely a K10-szabállyal számít (`szo_a_soron`; az áttekintő tábla száma ugyanez); így van hozzárendelés
+        nélküli hely is, ezért a `nem_egy` a több jelentésű helyek száma, nem a helyek − egy."""
         for azonosito in kozos.MINTALAPOK:
             m, b = modell(azonosito)
             sorok = bemenet.b03_elofordulasok(b, MotivumId(azonosito))
@@ -188,22 +201,26 @@ class Versenkenti(unittest.TestCase):
             for resz in m.nyelvek:
                 heber = resz.nyelv is sz.Nyelv.HEBER
                 for s in resz.versenkent.szavak:
-                    sajat = sum(1 for sor in sorok if s.szo.strong in sor.strongok
+                    sajat = sum(1 for sor in sorok if szo_a_soron(b, sor, s.szo.strong)
                                 and konyvek.ujszovetsegi(sor.igehely.konyv) != heber)
                     self.assertEqual(s.helyek, sajat, (azonosito, s.szo.strong))
                     self.assertGreaterEqual(s.helyek - s.egy - s.tobb, 0)
-                    self.assertEqual(len(s.nem_egy), s.helyek - s.egy)
+                    self.assertEqual(len(s.nem_egy), s.tobb)   # a hozzárendelés nélküli hely nem kétértelmű (O76)
 
     def test_kovetkeztetes_csak_eleg_helynel(self):
         """Ha minden szó legfeljebb `VERSENKENTI_KIS` helyen áll, a pont nem von le következtetést; különben a
-        fokozat az egy jelentésű helyek arányából jön."""
+        fokozat az egy jelentésű helyek arányából jön.
+        F241 D19: a K10-szabállyal a hozzárendelés nélküli helyek is számítanak; az arány a hozzárendelt (egy + több
+        jelentésű) helyekből jön (D55), és a „minden helyén” csak akkor, ha minden hely egy jelentésű (F291)."""
         m, _b = modell('HAMART-001')
         gorog, heber = m.nyelvek
         self.assertIsNone(gorog.versenkent.fok)
         self.assertLessEqual(max(s.helyek for s in gorog.versenkent.szavak), konfig.VERSENKENTI_KIS)
         vannak = [s for s in heber.versenkent.szavak if s.helyek]
-        self.assertEqual(heber.versenkent.fok,
-                         sz.fok(sum(s.egy for s in vannak) / sum(s.helyek for s in vannak)))
+        vart = sz.fok(sum(s.egy for s in vannak) / sum(s.egy + s.tobb for s in vannak))
+        if vart is sz.Fok.MIND and sum(s.egy for s in vannak) != sum(s.helyek for s in vannak):
+            vart = sz.Fok.SZINTE
+        self.assertEqual(heber.versenkent.fok, vart)
         self.assertIs(sz.fok(0.95), sz.Fok.SZINTE)
         self.assertIs(sz.fok(0.67), sz.Fok.TOBBSEG)
         self.assertIs(sz.fok(0.5), sz.Fok.FELE)
@@ -213,11 +230,13 @@ class Versenkenti(unittest.TestCase):
 class MasikNyelv(unittest.TestCase):
     def test_a_hid_a_motivum_szavai_kozott(self):
         """A kétnyelvű szótár hídja: a megfelelő a motívum saját szava (pontos), vagy héber szónál a görög megfelelő
-        szócsaládjából áll a motívum szava az Újszövetségben; a helyek listája legfeljebb `HID_HELYEK` elemű."""
+        szócsaládjából áll a motívum szava az Újszövetségben; a helyek listája legfeljebb `HID_HELYEK` elemű.
+        F241 D19: a κατάρα (G2671) SECE-listájában a forrás עָלָה-ja javítva אָלָה (H0423), így a G2671 is pontos híd."""
         m, _b = modell('HAMART-001')
         gorog, heber = m.nyelvek
-        self.assertEqual([[x.strong.kod for x in p.szavak] for p in gorog.sece.pontosak], [['G1311', 'G5351']])
-        self.assertEqual([[x.strong.kod for x in p.megfelelok] for p in gorog.sece.pontosak], [['H7843']])
+        self.assertEqual([[x.strong.kod for x in p.szavak] for p in gorog.sece.pontosak],
+                         [['G1311', 'G5351'], ['G2671']])
+        self.assertEqual([[x.strong.kod for x in p.megfelelok] for p in gorog.sece.pontosak], [['H7843'], ['H0423']])
         self.assertTrue(gorog.sece.pontosak[0].tovabbi)
         self.assertEqual(len(gorog.sece.pontosak[0].helyek), konfig.HID_HELYEK)
         # F270 HF39: a görög rész a héber rész családjait használja (az ἐπικατάρατος és a κατάρα az אָרַר-é)

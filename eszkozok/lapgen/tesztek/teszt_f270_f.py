@@ -103,11 +103,14 @@ class C_Fogyasztok(unittest.TestCase):
             self.assertEqual(n, len(self.f.szo_versei(Strong(strong))), strong)
 
     def test_4_9_es_attekintes_a_sorokat_szamolja_egymassal_egyezik(self):
+        """F241 D19: a sor a K10-szabállyal számít (`_Forrasok.szo_soron`: a `strongok`-ban, vagy héber szónál a sor
+        versében a TAHOT szerint álló szó is; F286 H:964–972); a 4.9 és az áttekintő tábla továbbra is sort számol, és
+        egyezik."""
         n49 = {s.szo.strong.kod: s.helyek for ny in self.m.nyelvek for s in ny.versenkent.szavak}
         for sor in self.m.attekintes:
             kod = sor.szo.strong.kod
             self.assertEqual(sor.helyek, n49[kod], kod)
-            self.assertEqual(sor.helyek, sum(1 for s in self.f.sorok if sor.szo.strong in s.strongok), kod)
+            self.assertEqual(sor.helyek, sum(1 for s in self.f.sorok if self.f.szo_soron(s, sor.szo.strong)), kod)
 
 
 if __name__ == '__main__':

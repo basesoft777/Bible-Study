@@ -453,15 +453,16 @@ class G4Mondatok(unittest.TestCase):
         self.assertEqual(self._jegyzet('G9999'), 'Forrás: keresés a G9999 szóra; a STEPBible görög szövege (TAGNT).')
 
     def test_a_3_2_a_sece_sor_gorog_es_heber(self):
+        """F241 D19: a szólista neve az olvasói szövegben „Strong-féle bővített szólista” (`s4.p7.nincs_lista.*`)."""
         from lapgen.megjelenites.md.szocikkek import szo_iras
         from lapgen.szoveg import Strong, kiiras
         for kod, kulcs, vart in (
                 ('G1944', 's4.p7.nincs_lista.gorog',
                  '**ἐπικατάρατος (epikataratosz)**<sup class="strong" title="G1944">G1944</sup> — *a forrás nem '
-                 'tárgyalja* *(a SECE szólista nem ad hozzá héber megfelelőt)*'),
+                 'tárgyalja* *(a Strong-féle bővített szólista nem ad hozzá héber megfelelőt)*'),
                 ('H0423', 's4.p7.nincs_lista.heber',
                  '**אָלָה (álá)**<sup class="strong" title="H0423">H0423</sup> — *a forrás nem tárgyalja* '
-                 '*(a SECE szólista nem ad hozzá görög megfelelőt)*')):
+                 '*(a Strong-féle bővített szólista nem ad hozzá görög megfelelőt)*')):
             szo = SZ._szonev(self.kiejtes, Strong(kod))
             szoveg = kiiras(self.ny.s(kulcs, szo=szo_iras(self.ny, szo), strong=szo.strong)).szoveg
             self.assertEqual(unicodedata.normalize('NFC', szoveg), unicodedata.normalize('NFC', vart))

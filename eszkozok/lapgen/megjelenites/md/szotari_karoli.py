@@ -77,13 +77,14 @@ def kovetkezo(ny, m):
     """A 4.14 következtető mondata: a megbízhatóságot kimondó, vagy az együtt kereső olvasó találata (F270, F241-K9 1.)."""
     if not m.rejtett and not m.hamis_szam:
         return ny.s('s4.p14.kov.megbizhato')
-    # a kulcsszavak lapított listája az első előfordulás rendjében, ismétlés nélkül (a „hív” két kombinációban áll)
-    kulcsszavak = tuple(ny.s('s4.idezett.nevelovel', idezett=_idezett(ny, szo))
-                        for szo in dict.fromkeys(szo for k in m.kulcsok for szo in k.kulcsszavak))
+    # a találat az együtt kereső olvasóé: egy kombináció minden kulcsszava a versben áll (`egyutt_talalat`), ezért a
+    # mondat kombinációnként sorolja a kulcsszavakat, nem „vagy”-gyal lapítva (F241 D19, F286 I:1050)
+    kombok = tuple(ny.s('s4.p14.kov.kombo', szavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
+                   for k in m.kulcsok)
     if m.rejtett_szam:
-        return ny.s('s4.p14.kov.rejtettel', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek,
+        return ny.s('s4.p14.kov.rejtettel', kombok=kombok, talalat=m.talalat, szazalek=m.teves_szazalek,
                     rejtett=m.rejtett_szam)
-    return ny.s('s4.p14.kov', kulcsszavak=kulcsszavak, talalat=m.talalat, szazalek=m.teves_szazalek)
+    return ny.s('s4.p14.kov', kombok=kombok, talalat=m.talalat, szazalek=m.teves_szazalek)
 
 
 def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):

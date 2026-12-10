@@ -19,11 +19,13 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 class D1_Bekotes(unittest.TestCase):
     def test_istentiszt_hf48_betura(self):
+        """F241 D19: a 8. okcsoport (F286 I:1427) után a második tagmondatnak saját állítmánya van („12-ben szintén ezt
+        használja”)."""
         szov = ' '.join(sorok(MD._usz, modell('ISTENTISZT-001').usz))
         self.assertIn(
             'A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 '
             'ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin '
-            'versből 12-ben (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség '
+            'versből 12-ben szintén ezt használja (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség '
             'között csak részben egyezik.', szov)
 
     def test_istentiszt_targum_k19_betura(self):

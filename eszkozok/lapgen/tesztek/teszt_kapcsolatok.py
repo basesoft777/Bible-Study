@@ -156,6 +156,7 @@ class ZaroDontes(unittest.TestCase):
 
 class Megjelenites(unittest.TestCase):
     def test_a_kovetkeztetes_agai(self):
+        """F241 D19: a `s7.biz.keves` a tábla fokozatának szavával mondja („… kevesebb mint fele biztos”)."""
         m, n = modell('HAMART-001'), ny()
         esetek = [
             (dict(szerkezet=KapcsolatSzerkezet.LANC), 'az újszövetségi beteljesedésig vezetnek'),
@@ -163,7 +164,7 @@ class Megjelenites(unittest.TestCase):
              'túlnyomórészt kontraszt figyelhető meg'),   # s7.szerk.tulnyomo
             (dict(szerkezet=KapcsolatSzerkezet.TOBBFELE), 'egyik sem uralkodó'),
             (dict(biztossag=KapcsolatBiztossag.SZINTE_MIND), 'szinte mind biztosak'),
-            (dict(biztossag=KapcsolatBiztossag.KEVES), 'kevesebb mint fele magas'),
+            (dict(biztossag=KapcsolatBiztossag.KEVES), 'kevesebb mint fele biztos'),
             (dict(magas=56, kozepes=0, alacsony=0), 'bizonyosság szerint 56 biztos.'),
             (dict(magas=20, kozepes=30, alacsony=6), 'bizonyosság szerint 20 biztos, 30 kevésbé biztos, 6 bizonytalan.'),
         ]

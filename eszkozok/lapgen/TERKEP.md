@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-151 modul (ebből 56 teszt); 1159 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1128. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+151 modul (ebből 56 teszt); 1163 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1131. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -197,7 +197,7 @@
 - **md/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont.
   ny: ures_jel_kulcs(), megjelenit() · imp: ertekek, md/iro, md/keret, szamitas/vizsgalat, szoveg · kulcs: cim(2), e2(101), e2.jelentes.*, e2.ubs.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
 - **md/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
-  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(161) · →sz 2, 4.8, 9, keret
+  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(162) · →sz 2, 4.8, 9, keret
 - **md/idezes** — „12. Irodalom és idézés” (S8c).
   ny: licenc_szoveg(), megjelenit() · imp: ertekek, md/keret, szoveg · kulcs: cim(1), irod(7), irod.licenc.* · →sz 12, keret
 - **md/iro** — a Markdown-lap írója.
@@ -276,7 +276,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `e2.igehely_link`(1): hibafajta:(modul),_tabla2_heber_versek,_tabla2_versek; md/elofordulas:_tabla_sor; md/hatastortenet:_tanuk
 - `e2.jegyzet`(32): md/elofordulas:_jegyzet,_szavankent; md/kizart:jegyzet
 - `e2.jel`(3): md/elofordulas:_szakaszjel,_token_jel
-- `e2.jelentes`(13): hibafajta:(modul),_tabla2_versek; md/elofordulas:_jelentes,_jelentes_token; md/szocikkek:_sece_sor
+- `e2.jelentes`(14): hibafajta:(modul),_tabla2_versek; md/elofordulas:_jelentes,_jelentes_token; md/szocikkek:_sece_sor
 - `e2.jm`(18): md/elofordulas:_hanyszor,_jelentes_mondat,_ketes_mondat,_kutatoi,_tartomany,_tomor
 - `e2.kov`(6): md/elofordulas:(modul),_osszegzo
 - `e2.kulcsszo`(3): md/elofordulas:_kulcsszo
@@ -284,7 +284,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `e2.megb_cella`(1): md/elofordulas:_tabla_sor
 - `e2.pardes`(1): md/elofordulas:_tabla_sor; md/kapcsolatok:_pardes
 - `e2.strong`(2): hibafajta:(modul),_tabla2_heber_versek,_tabla2_versek; md/elofordulas:_tabla_sor
-- `e2.ubs`(14): md/elofordulas:_ubs,_ubs_glossza
+- `e2.ubs`(15): md/elofordulas:_ubs,_ubs_glossza
 - `e2.ures_jel`(3): md/elofordulas:ures_jel_kulcs
 - `e21.bevezeto`(1): md/elofordulas:megjelenit
 - `e21.funkcio`(1), `e21.igehely`(1), `e21.nincs_vers`(1), `e21.vers`(1): md/elofordulas:_tetel
@@ -336,7 +336,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.forrassor`(1): md/szotari_karoli:forrassor
 - `s4.hatokor`(1): md/szocikkek:megjelenit
 - `s4.hely`(1), `s4.tovabbiak`(1): md/szocikkek:_helyek
-- `s4.idezett`(2): md/kapcsolatok:megjelenit; md/szotari_karoli:_idezett,kovetkezo
+- `s4.idezett`(2): md/kapcsolatok:megjelenit; md/szotari_karoli:_idezett
 - `s4.jelentes`(1): md/szocikkek:jelentes
 - `s4.kozos`(1): md/szocikkek:_kozos
 - `s4.mondatok`(1): md/szocikkek:_sece_bevezeto; md/szotari_karoli:_bevezeto,megfelelok
@@ -344,7 +344,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.p1`(3): md/szocikkek:_alapjelentes
 - `s4.p12`(6): md/szotari_nave:_nev,tematikus
 - `s4.p13`(13): md/szotari_karoli:megfelelok
-- `s4.p14`(18): hibafajta:(modul),_hamis_masik; md/szotari_karoli:_bevezeto,kovetkezo,parhuzam
+- `s4.p14`(19): hibafajta:(modul),_hamis_masik; md/szotari_karoli:_bevezeto,kovetkezo,parhuzam
 - `s4.p2`(102): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_versek,darabok,kartya
 - `s4.p3`(10): md/szocikkek:_teologiai,_tw_cim
 - `s4.p4`(4): md/szocikkek:_domen
@@ -397,7 +397,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s9.osz`(21): md/hatastortenet:(modul),_egy_meres,_osz,_osz_bevezeto
 - `s9.szam`(1): md/hatastortenet:_szamszo
 - `s9.szo`(6): md/hatastortenet:_okori_szo,_osz,_szo_nev
-- `s9.tanu`(30): md/hatastortenet:(modul),_tanu_forras,_tanu_lab,_tanuk
+- `s9.tanu`(31): md/hatastortenet:(modul),_tanu_forras,_tanu_lab,_tanuk
 - `s9.usz`(39): md/hatastortenet:_usz
 - `s9.utalas`(1): md/hatastortenet:_mondat
 - `s9.versek`(2): md/hatastortenet:_cella,_usz,_versek
@@ -410,8 +410,8 @@ Előtaggal elért kulcsok:
 - `cim.*` (41): lapszakasz:terkep; md/kolofon:_szerzoseg; szakaszok:Szakaszrend.cim_kulcs
 - `cim.szocikkek.nyelv.*` (6): md/szocikkek:_nyelvresz
 - `d14.nev.*` (7): md/dontesi_ut:_csoport_nev
-- `e2.jelentes.*` (13): md/elofordulas:_jelentes
-- `e2.ubs.*` (14): md/elofordulas:_ubs
+- `e2.jelentes.*` (14): md/elofordulas:_jelentes
+- `e2.ubs.*` (15): md/elofordulas:_ubs
 - `irod.licenc.*` (5): md/idezes:licenc_szoveg
 - `k3.forras.honnan.*` (4): md/kizart:megjelenit
 - `kolofon.megjeloles.cimke.*` (9): md/kolofon:_megjelolesek

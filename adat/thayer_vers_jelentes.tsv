@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/thayer_jelolt/vers_jelentes.py --ts 2026-11-30 — kézzel nem szerkesztendő (F132; séma: adat/SEMA.md, thayer_vers_jelentes.tsv).
-# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.81 A1: Filemon-átkulcsolás) + kód@1493f83ca7e5
+# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.81 A1: Filemon-átkulcsolás) + kód@64d97fa807cd
 strong	sorszam	szakasz	konyv	fejezet	vers	karoli_vers	utvonal	proveniencia
 G0001	1	2	Jel	1	8	Jel 1:8	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G0001	2	2	Jel	1	11	Jel 1:11	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
@@ -61603,9 +61603,9 @@ G5356	5	3	1Kor	15	42	1Kor 15:42	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_je
 G5356	6	3	1Kor	15	50	1Kor 15:50	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G5356	7	3	Kol	2	22	Kol 2:22	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G5356	8	3	Gal	6	8	Gal 6:8	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G5356	9	3	2Pét	1	4	2Pét 1:4	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G5356	10	3	2Pét	2	12	2Pét 2:12	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
-G5356	11	3	2Pét	2	19	2Pét 2:19	-/1/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G5356	9	4	2Pét	1	4	2Pét 1:4	-/2/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G5356	10	4	2Pét	2	12	2Pét 2:12	-/2/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+G5356	11	4	2Pét	2	19	2Pét 2:19	-/2/-	scope=G5356 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G5357	1	2	Jel	5	8	Jel 5:8	fej	scope=G5357 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G5357	2	2	Jel	15	7	Jel 15:7	fej	scope=G5357 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
 G5357	3	2	Jel	16	1	Jel 16:1	fej	scope=G5357 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30

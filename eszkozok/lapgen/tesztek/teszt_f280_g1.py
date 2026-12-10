@@ -318,9 +318,10 @@ class UszBevezeto(unittest.TestCase):
                       'ugyanazt a latin szócsaládot használja.', t)
 
     def test_tematikus_nulla(self):
+        """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”."""
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=0))
         self.assertIn('A vizsgált görög szócsaládok száma 2; a Vulgata egyiknél sem használja mindkét szövetségben '
-                      'ugyanazt a latin szócsaládot.', t)
+                      'mindenütt ugyanazt a latin szócsaládot.', t)
         self.assertNotIn('közülük 0', t)
 
     def test_szo_nelkul_nulla(self):
@@ -330,10 +331,11 @@ class UszBevezeto(unittest.TestCase):
         self.assertIn('száma 2; a Vulgata egyiknél sem használja', t)
 
     def test_nem_tematikus_alap_nulla(self):
+        """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”."""
         u = dataclasses.replace(self.u, egyezo=0, tematikus=(), szo_nelkul=())
         (t,) = self._bevezeto(u)
         self.assertIn('A vizsgált görög szócsaládok száma 2; a Vulgata egyiknél sem használja mindkét szövetségben '
-                      'ugyanazt a latin szócsaládot.', t)
+                      'mindenütt ugyanazt a latin szócsaládot.', t)
         u = dataclasses.replace(self.u, egyezo=1, tematikus=(), szo_nelkul=())
         (t,) = self._bevezeto(u)
         self.assertIn('A vizsgált 2 görög szócsalád közül 1 esetében a Vulgata az Ó- és az Újszövetségben ugyanazt a '
@@ -353,11 +355,12 @@ class UszSzoparBevezeto(unittest.TestCase):
         return [s for s in sorok(iro) if 'a fordulat görög szavai állnak' in s]
 
     def test_szopar_nulla(self):
+        """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”."""
         self.assertTrue(self.u.szopar)
         n = len(self.u.sorok)
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=0))
         self.assertIn('A vizsgált görög szócsaládok száma %d; a Vulgata egyiknél sem használja mindkét szövetségben '
-                      'ugyanazt a latin szócsaládot.' % n, t)
+                      'mindenütt ugyanazt a latin szócsaládot.' % n, t)
         self.assertNotIn('közülük 0', t)
 
     def test_szopar_nem_nulla(self):
