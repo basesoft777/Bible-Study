@@ -28,9 +28,11 @@ _Hely = collections.namedtuple('_Hely', 'konyv n')
 
 
 def _f(cellak):
+    """F241 D19: a `_versenkenti` a hely számát a `szo_soron`-nal dönti el; a fake versszöveg nélkül a `strongok` szerint."""
     return SimpleNamespace(ubs_cellak=lambda: cellak,
                            konyvek=SimpleNamespace(ujszovetsegi=lambda konyv: False),
-                           szo=lambda strong: strong)
+                           szo=lambda strong: strong,
+                           szo_soron=lambda sor, strong: strong in sor.strongok)
 
 
 def _cella(n, glosszak):
