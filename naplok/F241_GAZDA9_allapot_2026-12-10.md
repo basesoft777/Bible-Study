@@ -2,6 +2,26 @@
 
 *A tervező gazda 9 (claude-opus-5-5, high, VPS) jegyzete. Indult 2026-12-10 07:32-kor az integrátor (local_4ac5f7b6) briefjével: a D19 zárása új javítás nélkül, egy teljes kapuval és egy PR-ral. Önálló jegyzet.*
 
+## Zárás (2026-12-10; ezt olvasd elsőként)
+
+**Bent van:** a #1173 a main-en (merge d8e63dd0). Tartalma:
+- a D19 okcsoportjai (F286: 162 → 78 élő hely, valójában 67; helyszám T/H/I 16/45/12 → 15/26/6);
+- a GK-31 futásidő-javítás;
+- az F251 tesztjei az új viselkedéshez;
+- a HAMART-001 befagyasztása a javító kiadásig (`adat/lap_befagyasztas.tsv`);
+- az E49: a 334 javítósor 10 okhoz kötve, számlálóval (`eszkozok/folt_szamlalo.py`, `adat/hibaokok.tsv`; 9 ok nyitott, 1 kész).
+
+A K37 visszavonva: az 5Móz 28:18 a HAMART-001-ben marad.
+
+**Megállás:** a heti keret elfogyott; a szerkesztő: „új kör ne induljon”. A D20 nem kezdődött el.
+
+**A D20 kezdőpontja:**
+- a MiniMax okszámlálója (`eszkozok/hibaok_szamlalo.py`) a helyi gépen, a `claude/f241-d20-okszamlalo` ágon áll: átnézetlen, nincs pusholva;
+- az okok és az előtte-értékek: `adat/hibaokok.tsv`;
+- nyitott kérdés: a B18 ugyanaz-e, mint az L7, ill. a #998 maradéka (`naplok/BDB_KIADVANY_ALLAPOT.md`, `eszkozok/nyersjel_meres.py`).
+
+**Futó háttérfolyamat, gépsor-jegy:** nincs.
+
 ## Állapot (2026-12-10 este; ezt olvasd elsőként)
 
 **A K37 visszavonva** (9bb31930; a szerkesztő: „akkor mégis kell, nem adtad ezt a magyarázatot a kérdésnél”). Az 5Móz 28:18 a HAMART-001-ben marad; a K37 döntés-helyőrzője törölve, a 15 teszt a K37 előtti számokra visszaállítva (a 11 érintett modul: 231/0/0). Gyors próba (`~/.pardes/g9/p2`): F286 162 → 78 (valójában 67), helyszám T/H/I 15/26/6, BUKÁS 3/6/7. A PR-törzsből a K37-rész kikerült. Futó háttérfolyamat és gépsor-jegy nincs. Következő: az integrátor merge-e a zöld CI után.
