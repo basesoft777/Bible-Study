@@ -7,13 +7,13 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 ag: claude/f294-folt-kapu
 alap: 0744310a
 merce_vakfolt: a kapu csak azt nézi, hogy az új javítósor okhoz kötött-e és az ok számlálója ki van-e töltve; azt nem fogja meg, ha a számláló hamisan keveset számol, ha a generátor valójában nem javult, és a kapu előtti régi foltokat sem nézi
 szerkeszto_szava: „de én sosem ezt kértem , hanem hogy a generátor javuljon” / „Igen, vidd be” (2026-12-10, chat az integrátoron át)
 ad: a javítótáblák és kódbeli javítószótárak új sora csak okhoz kötve, számlálóval igazolva mehet be (E49), és a szabály egy helyen áll, a mért kárral
-kovetkezo: "Te: a draft PR áttekintése és merge-e"
+kovetkezo: "lezárva: a PR #1170 mergelve (2026-12-10, gépi lezárás: eszkozok/brief_lezaras.py)"
 olvas: [CSAPDAK.md, adat/SEMA.md, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/futtat.py, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, adat/szotar_hu_javitas.tsv, adat/thayer_forras_javitas.tsv, adat/bdb_forras_javitas.tsv, adat/bdb_igehely_javitas.tsv, adat/lsj_forras_javitas.tsv, adat/lxx_strong_javitas.tsv, adat/kiejtes_kivetelek.tsv, adat/kiejtes_heber_kivetelek.tsv, konkordancia/Karoli_versmegfeleltetes_javitas.tsv, eszkozok/lapgen/, eszkozok/szoto/hibrid.py]
 ir: [adat/hibaokok.tsv, adat/javitosor_ok.tsv, adat/SEMA.md, eszkozok/folt_kapu.py, eszkozok/teszt_folt_kapu.py, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/futtat.py, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, CSAPDAK.md, naplok/F294_jelentes.md, dontesek/uj/f294-folt-kapu.md]
 fugg: []
@@ -39,7 +39,7 @@ A szerkesztő többször kérte, hogy a generált és adathibát az okán (gener
 2. **Új tábla:** `adat/hibaokok.tsv` (ok_id, leiras, lanc_pont: nyers|konverzio|tabla|generator, szamlalo: a parancs, amely az ok összes előfordulását a teljes adaton/minden generált lapon számolja, elotte, utana, allapot: nyitott|kesz|egyedi, proveniencia) és `adat/javitosor_ok.tsv` (tabla, kulcs, ok_id); a javítótáblák sémája NEM változik; SEMA-leírás mindkettőhöz.
 3. **Kapu** (új E-szám, a `push_elott.py`-ban és a CI-ben, a meglévő kapuk mintájára, a változott fájlokra): a diffben új sor bármely leltározott javítótáblában (vagy új kulcs egy javítószótárban) csak akkor mehet be, ha a `javitosor_ok.tsv`-ben ok_id-hez kötött, és az ok a `hibaokok.tsv`-ben kitöltött számlálóval és `utana` értékkel áll; `egyedi` állapotú oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok (a régi sorokat nem kell visszamenőleg bekötni). Teszt: `eszkozok/teszt_folt_kapu.py` (jó és rossz eset). A számlálót a kapu nem futtatja, csak `--futtat` kapcsolóval.
 4. **A szabály egy helyen** (`CSAPDAK.md` új szakasz, a „Hol áll egy szabály” listába is), a mért kárral (a 11-03-i BDB-eset, a 12-09/10-i éjszakai foltok) és a kiesés okával (F243); a szerkesztő mondatai szó szerint.
-5. **Döntésfájl:** `dontesek/uj/f294-folt-kapu.md`, helyőrző DT-F294a; forrás: „szerkesztői döntés (a szerkesztő, 2026-12-10: „Igen, vidd be”)”.
+5. **Döntésfájl:** `dontesek/uj/f294-folt-kapu.md`, helyőrző DT1144; forrás: „szerkesztői döntés (a szerkesztő, 2026-12-10: „Igen, vidd be”)”.
 6. **Zárás:** `push_elott.py`, commit tétel-azonosítóval UTF-8 fájlból, push, PR; a PR-törzs első sora `Mérce: … · Állapot: … · Következő: merge · Akadály: …`. A merge az integrátoré.
 
 ## 4. Elfogadási feltételek
@@ -50,4 +50,4 @@ A szerkesztő többször kérte, hogy a generált és adathibát az okán (gener
 
 ## 5. Döntésnapló
 
-- DT-F294a (`dontesek/uj/f294-folt-kapu.md`): a folt-kapu és a szabály helye.
+- DT1144 (`dontesek/uj/f294-folt-kapu.md`): a folt-kapu és a szabály helye.
