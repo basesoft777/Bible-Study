@@ -3,7 +3,7 @@ Mért lelet: bevitt javítás 15 sor a #1169-ben (N256 9 tapadt jelentésszám, 
 # BDB-maradék, 2026-12-10 (a BDB-maradék végrehajtója, Sonnet 5.5)
 
 ## 1. PR #1169 — a #998 kész javításai
-A #998 nyolc commitjából hét átvéve (cherry-pick -x; a main-beolvasztó commit kihagyva). Az `adat/bdb_vers_jelentes.tsv` ütközését a generátor újrafuttatása oldotta (`--ts 2026-11-10`). A #878 állapota (felmérés 43. sor): beolvasztva 2026-11-30. A független ellenőr 5 eltérést talált; egy javítókör: a H2205 „2Chronicles” → „2Chr” (a feloldó a hosszú nevet nem ismerte, az 5:2 és „, 4” hamis 1Kir-versre oldódott; most 2Krón 5:2), a #878-sor utolsó oszlopa, N-F081a (H1788 sz3), N-F081b (H7969). Nem javítva, az integrátornak: a `bdb_szakasz_hu.tsv` fejléc-hash-ének egyezése a mai mainnel (az ellenőr szerint a main is elavult). A régi #998 drafton hivatkozás-megjegyzés; nem töröltem.
+A #998 nyolc commitjából hét átvéve (cherry-pick -x; a main-beolvasztó commit kihagyva). Az `adat/bdb_vers_jelentes.tsv` ütközését a generátor újrafuttatása oldotta (`--ts 2026-11-10`). A #878 állapota (felmérés 43. sor): beolvasztva 2026-11-30. A független ellenőr 5 eltérést talált; egy javítókör: a H2205 „2Chronicles” → „2Chr” (a feloldó a hosszú nevet nem ismerte, az 5:2 és „, 4” hamis 1Kir-versre oldódott; most 2Krón 5:2), a #878-sor utolsó oszlopa, N293 (H1788 sz3), N294 (H7969). Nem javítva, az integrátornak: a `bdb_szakasz_hu.tsv` fejléc-hash-ének egyezése a mai mainnel (az ellenőr szerint a main is elavult). A régi #998 drafton hivatkozás-megjegyzés; nem töröltem.
 
 ## 2. PR #1171 — héber szórend
 (a) Mérés: `eszkozok/bdb_heber_jelolt_lapon_meres.py` (szó szerinti NFD-előfordulás a `lexikon/` és `generalt_proba/` 80 lapján; a sziglumsorok, pl. „ᵑ6 ᵐ5”, nem héber futamok, kiszűrve). A tételek: `naplok/BDB_HEBER_JELOLT_LAPON_2026-12-10.tsv`.
@@ -14,7 +14,7 @@ Az ellenőri javítókör: a H2403 sor visszavonva (`KULSO_IGAZOLT_HEBER_SORREND
 
 ## 3. Páratlan zárójelek és L8 — mérve, nincs PR
 - **Zárójelek:** a #1169 `F0.81_D_zarojel_besorolas.tsv` (1 436 szakasz) szerint 1 338 szakaszhatár-műtermék, 52 az angolhoz képest eltérő, 46 fordítási hiba, **gépileg igazolt 0**; a DT995-szabály csak a hiányzó „)” 8 esetére alkalmazható. A külső modell tehát nem hozna igazolható javítást; PR nem készült. Kérdés az integrátornak: a 8 eset kézi, gépi kapus javítása megéri-e külön PR-t.
-- **Hiányzó „)” (integrátori döntés, #1171):** `eszkozok/nyersjel_zarojel_zaro_igazol.py` kapuja (az angol zárójel a szakasz végén zár, a nyelvfüggetlen tokenek a magyar farokban megvannak, a „)” hiánya egyetlen): a 8 esetből **1 igazolt** (BDB H0558 sz2, `adat/szotar_hu_javitas.tsv`), 7 marad (N-F081c).
+- **Hiányzó „)” (integrátori döntés, #1171):** `eszkozok/nyersjel_zarojel_zaro_igazol.py` kapuja (az angol zárójel a szakasz végén zár, a nyelvfüggetlen tokenek a magyar farokban megvannak, a „)” hiánya egyetlen): a 8 esetből **1 igazolt** (BDB H0558 sz2, `adat/szotar_hu_javitas.tsv`), 7 marad (N-F081k).
 - **L8:** a Sefaria teljes kör már lefutott (`naplok/F0.81_B_jelentes.md` 5. pont: 1 152 jelölő cserélve, 2 479 `[…]` maradt, 1 258 nincs illeszkedés, 1 040 nincs Sefaria-sor). Ahol nincs elsődleges forrás, a jelölés marad (CLAUDE.md 3. szabály); modell nem találja ki. Új Sefaria-futás nem indult.
 
 ## Költség
