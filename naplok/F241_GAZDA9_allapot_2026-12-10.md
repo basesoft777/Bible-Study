@@ -4,14 +4,14 @@
 
 ## Állapot (2026-12-10 este; ezt olvasd elsőként)
 
-**A K37 visszavonva** (9bb31930; a szerkesztő: „akkor mégis kell, nem adtad ezt a magyarázatot a kérdésnél”). Az 5Móz 28:18 a HAMART-001-ben marad; a DT-F241x törölve, a 15 teszt a K37 előtti számokra visszaállítva (a 11 érintett modul: 231/0/0). Gyors próba (`~/.pardes/g9/p2`): F286 162 → 78 (valójában 67), helyszám T/H/I 15/26/6, BUKÁS 3/6/7. A PR-törzsből a K37-rész kikerült. Futó háttérfolyamat és gépsor-jegy nincs. Következő: az integrátor merge-e a zöld CI után.
+**A K37 visszavonva** (9bb31930; a szerkesztő: „akkor mégis kell, nem adtad ezt a magyarázatot a kérdésnél”). Az 5Móz 28:18 a HAMART-001-ben marad; a K37 döntés-helyőrzője törölve, a 15 teszt a K37 előtti számokra visszaállítva (a 11 érintett modul: 231/0/0). Gyors próba (`~/.pardes/g9/p2`): F286 162 → 78 (valójában 67), helyszám T/H/I 15/26/6, BUKÁS 3/6/7. A PR-törzsből a K37-rész kikerült. Futó háttérfolyamat és gépsor-jegy nincs. Következő: az integrátor merge-e a zöld CI után.
 
 ## Állapot (2026-12-10 délután; ezt olvasd elsőként)
 
 **PR #1173** (https://github.com/basesoft777/Bible-Study/pull/1173), ág `claude/f241-okonkent`. Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig be van fagyasztva (`adat/lap_befagyasztas.tsv`).
 
 **Kész:**
-- a D19 okcsoportjai, a K37 (DT-F241x), a tesztek (15 a K37 számaihoz);
+- a D19 okcsoportjai, a K37 és a 15 teszt a K37 számaihoz (később visszavonva);
 - a main behúzása (ab3fcf97: `bdb_szakasz_hu.tsv` újragenerálva, a B19 fejléc-hash);
 - E49 (ea8980de, 6eabca0e): a 334 új javítósor 10 okhoz kötve, számlálóval (`eszkozok/folt_szamlalo.py`). A 334 mind a D19 saját sora, a main-en egy sem állt. A `folt_kapu.py` és a `--futtat` is RENDBEN.
 
@@ -26,7 +26,7 @@
 ## Az irány (2026-12-10 délelőtt, az integrátor local_4ac5f7b6, majd local_9b379ab5)
 
 A D20 és a K37 szerint dolgozom tovább ezen az ágon:
-- a K37 kész (b970617a és a778bd92: az 5Móz 28:18 kikerült, DT-F241x);
+- a K37 kész (b970617a és a778bd92: az 5Móz 28:18 kikerült; később visszavonva, 9bb31930);
 - ezután okonként gépi számláló a teljes adaton és minden generált lapon, javítás az okon, és a teljes kapu meg a PR csak a végén.
 
 ### Becslés a PR-ig (az integrátor kérdésére): 9–12 session-óra
