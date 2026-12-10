@@ -140,6 +140,10 @@ BELSO_SZAM = re.compile(r'(?<=[.;:)][\s\x00])(\d{1,2})\.(?=\s+[\x00A-Za-z])')
 NEM_FEJ_ELOTT = {'i', 'e', 'p', 'pp', 'l', 'cf', 'see', 'comp', 'vol', 'ed', 'no', 'ch', 'sq', 'ff', 'sub', 'under', 'art',
                  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
                  'Rev', 'ad', 'et', 'ib', 'ibid', 'op', 'cit', 'loc', 'viz', 'q', 'v', 's', 'u', 'an'}
+# F241 D19 (K36 HF56, F286 H:1147; az integrátor döntése: bekerül): a rövidítés utáni számfej kivételei, a fej előtti és
+# utáni szöveggel horgonyozva. A G5356 1. pontja a „cf. Schott ad loc.” hivatkozással zárul, utána a 2. pont nyit („2. in
+# the N. T. in an ethical sense”); a „loc” a NEM_FEJ_ELOTT-ben van, ezért a fej elnyelődött.
+SZAMFEJ_KIVETEL = (('Schott ad loc. ', '2. in the N. T. in an ethical sense'),)
 # F203 K1d (N125; seed-203 V007, G5547 „Act 19:4 Rec. b. ὁ Χριστός is a proper name”): a „Rec.” (Textus Receptus) a hivatkozás
 # végén áll, utána új mondat és fej nyílhat; kizáró előzményként a korpuszon 10 szócikkben valódi fejet nyelt el (G1209 d.,
 # G2632 b., G3768 b., G4160 f. …; naplok/F203_jelentes.md), ezért nincs a listában.
@@ -345,7 +349,8 @@ def belso_fejek(raw, t, kezdet=0):
                 continue
             # a szám előtt egybetűs vagy ismert rövidítés („orac. def. c. 1.”, „§ 27, 6 N. 1.”): fejezet-/jegyzetszám
             _, szo = _elozo(tk, p)
-            if len(szo) == 1 or szo in NEM_FEJ_ELOTT or _zarojel_melyseg(tk, p):
+            kivetel = any(tk[p - len(e):p + len(u)] == e + u for e, u in SZAMFEJ_KIVETEL)
+            if not kivetel and (len(szo) == 1 or szo in NEM_FEJ_ELOTT or _zarojel_melyseg(tk, p)):
                 continue
         t[szint] = ertek
         for x in TOROL[szint]:
