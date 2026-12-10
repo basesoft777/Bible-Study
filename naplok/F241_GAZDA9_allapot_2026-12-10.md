@@ -2,6 +2,26 @@
 
 *A tervező gazda 9 (claude-opus-5-5, high, VPS) jegyzete. Indult 2026-12-10 07:32-kor az integrátor (local_4ac5f7b6) briefjével: a D19 zárása új javítás nélkül, egy teljes kapuval és egy PR-ral. Önálló jegyzet.*
 
+## Állapot (2026-12-10 délután; ezt olvasd elsőként)
+
+**PR #1173** (https://github.com/basesoft777/Bible-Study/pull/1173), ág `claude/f241-okonkent`. Kiadott lapot nem változtat: a HAMART-001 a javító kiadásig be van fagyasztva (`adat/lap_befagyasztas.tsv`).
+
+**Kész:**
+- a D19 okcsoportjai, a K37 (DT-F241x), a tesztek (15 a K37 számaihoz);
+- a main behúzása (ab3fcf97: `bdb_szakasz_hu.tsv` újragenerálva, a B19 fejléc-hash);
+- E49 (ea8980de, 6eabca0e): a 334 új javítósor 10 okhoz kötve, számlálóval (`eszkozok/folt_szamlalo.py`). A 334 mind a D19 saját sora, a main-en egy sem állt. A `folt_kapu.py` és a `--futtat` is RENDBEN.
+
+**Következő lépés:**
+1. teljes kapu (`push_elott.py --teljes`, venv Python, `PARDES_DB=~/pardes/pardes.db`, napló: `~/.pardes/g9/kapu4.log`);
+2. a #1173 törzsének frissítése (E49-szakasz, új számok);
+3. jelentés az integrátornak.
+
+A D20 okszámlálóját (`hibaok_szamlalo.py`) a MiniMax írja; ezt a gazda 9 nem kezdi el.
+
+**Futó háttérfolyamat, gépsor-jegy:** a teljes kapu indul (kizárólagos jegy a gép sorában). Ha a keret elfogy, a kaput újra kell futtatni; részeredmény a naplóban.
+
+**A B18 és a #998 viszonya:** még nem vizsgáltam; a D20-ban, a `naplok/BDB_KIADVANY_ALLAPOT.md` és a #998 mérői alapján.
+
 ## Az irány (2026-12-10 délelőtt, az integrátor local_4ac5f7b6, majd local_9b379ab5)
 
 A D20 és a K37 szerint dolgozom tovább ezen az ágon:
