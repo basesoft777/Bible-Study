@@ -194,6 +194,48 @@ közléshez és végleges törléshez kell. A `CLAUDE.md` „Munkamód” 1., 2.
 `/befogad`-dal kerül be; a jóváhagyás az `IRANY.md`-ben szereplő munkánál az integrátoré, új irányú munkánál a
 felhasználóé. Tartalmi döntésnél tétel a `DONTESEK.md`-be (ágon: a `dontesek/uj/<ágnév>.md`-be), majd megállás („A4 és B5”).
 
+### Koordinációs munkafolyamat (F296)
+
+```mermaid
+flowchart TD
+  I[Igény és forrás] --> K[KOV követelmény]
+  K --> B[Brief és mérce]
+  B --> D[Függés, írási terület, kapacitás]
+  D --> X[Végrehajtás és bizonyíték]
+  X --> C{Kell sessionváltás?}
+  C -->|igen| A[Önálló átadó és forrásellenőrzés]
+  A --> X
+  C -->|nem| E[Független ellenőrzés és kapuk]
+  E --> P{Készül PR?}
+  P -->|igen| M[Review, merge, main-ellenőrzés]
+  P -->|nem| L[Helyi jelentés és lezárás]
+  M --> L
+```
+
+| Szakasz | Felelős | Kötelező kimenet / megállás |
+|---|---|---|
+| 1. Igény | integrátor; szerkesztői döntésnél a szerkesztő | szó szerinti igény és forrás; `KOV-…` cél/korlát/elfogadás/bizonyíték; mérce-vakfolt. Eltérő vagy többértelmű cél: brief nem indul. |
+| 2. Brief | integrátor | alap, hatókör, olvas/ír, függés, munkafajta, modell/effort, megállási pontok, mérés és következő lépés. `/befogad` ad végleges feladatszámot; a generált `FELADATOK.md`-t a session nem szerkeszti. |
+| 3. Kiosztás | integrátor | egy gazda; fájlgazdák, függőségek, gépsor és kapuk. Egyszerre legfeljebb két munkasession; párhuzamosítás csak független bemenet és nem ütköző írás mellett. |
+| 4. Végrehajtás | gazda | változás és mérés az eredeti követelmény-ID-hez kötve; technikai döntés indokkal naplózva; briefhatárt vagy szerkesztői döntést érintő kérdésnél megállás, `F<nn>-K<n>`/DT/N azonosítóval. |
+| 5. Folytatás vagy átadás | gazda, irány integrátor | aktuális állapot és hátralévő munka tokenbecslése. Csere előtt kész brief/indítási csomag, önálló átadó, forráshivatkozások, nyitott kérdések. Döntésanyagot nem rekonstruálhat az utód pusztán összefoglalóból (DT1124). Az automatikus tömörítés és szerepspecifikus küszöb az aktív döntés szerint marad. |
+| 6. Ellenőrzés | független ellenőr; integrátor a tartalmi döntés gazdája | diff + követelmény/bizonyíték ellenőrzése; minden lelet javítva, indokkal elvetve vagy döntésre állítva. Gépi kapu csak a ténylegesen mért feltételt igazolja. |
+| 7. Merge és lezárás | gazda vagy integrátor, a `CLAUDE.md` szerint | a pontos PR-fej CI-je, lezárt review és nyitott pontok; merge után main-ellenőrzés; első jelentéssor az eredeti igényre felel, a végén költség, mérés, becslés és maradék. |
+
+**Szerephatár.** A szerkesztő őrzi az irányt, a felhasználói célt és a fenntartott döntéseket. Az integrátor felveszi és ütemezi a munkát, a döntési csatornát vezeti, tartalmi kérdésben az érvényes felhatalmazás szerint dönt, és a szerkesztőnek mérésre épülő ajánlást ad. A gazda felel a brief eredményéért, a saját ágáért és jelentéséért. Az író alügynök csak határolt részfeladatot kap, nem módosíthatja a célt. A független ellenőr nem írja át az ellenőrzött diffet; jelentése szó szerint kerül a feladatjelentésbe.
+
+**Célőrző proaktivitás.** Az elfogadott brief teljes célja a felhatalmazás, nem csak az aktuális részlépés. Ezt a gazda közvetlenül a projekt szabályából követi, függetlenül attól, hogy a munkát a `/kovetkezo` parancs indította-e; többlépéses KOV/brief esetén a `.claude/skills/celorzo/SKILL.md` eljárását is alkalmazza. Minden mérföldkőnél az eredeti KOV-igényt és elfogadási pontot veti össze az állapottal; ha a briefen belül van még szükséges lépés, azt megnevezi, és végrehajtja újabb „mehet” kérése nélkül. Ha a következő lépés új hatókört, tartalmi/fenntartott döntést vagy a briefben nem engedélyezett visszafordíthatatlan műveletet igényel, megáll: röviden közli a bizonyítékot, az ajánlott döntést és a várható költséget. Így a „csak a kért lépés” szabály nem szakítja szét a már engedélyezett teljes feladatot; az új ötlet továbbra sem lesz önálló munka.
+
+**Modellbontás — elsőként az alügynöki út.** A F241 DT1064 már jóváhagyta a magasabb ítélőképességű Opus tervező/ellenőrző és az olcsóbb Sonnet kódoló szétválasztását (`naplok/F241_IRANYITAS.md`, „D9” és DT1064); az F285 külön engedélyezett kivételként maga kódolt. Generátorjavításnál ezért az Opus maradjon a tartós kódterületet ismerő gazda: használja a kanonikus modultérképet, rögzítse a gyökérokot, a függéseket, az írandó fájlokat és az elfogadási próbát, majd ezt a szűk végrehajtói csomagot adja a Sonnet alügynöknek. A Sonnet csak a kijelölt fájlokat módosítsa; az Opus a kódot és a bizonyítékot ellenőrizze, a feladat szerinti független review pedig külön marad. Így az Opusnak nem kell minden gépi kódírást maga végeznie, és a Sonnet nem kezd teljes, ismételt repo-feltérképezéssel. A rövid átadó továbbra is költség, ezért a feladat össztokenjét mérni kell; megtakarítás automatikusan nem állítható.
+
+**Agent Teams alkalmassága — a több szál koordinációs terhére célzott kiegészítés.** A F241 generátor munkájánál több gazdamenet ugyanazt a nagy kódfelületet tanulta újra, majd részletes átadókban rögzítette az állapotot (`naplok/F241_GAZDA5_atado_2026-12-09.md`, `naplok/F241_GAZDA6_atado_2026-12-09.md`; az F241 irányítás 2026-12-06-i tömörítésvesztési esete). A szerkesztő repo-n kívüli tapasztalata szerint több szál mellett az integrátori kontextus gyorsan megtelt és sok tokent vitt el; a heti mérés külön igazolja az integrátor-sessionök jelentős költségét, bár nem méri közvetlenül a Team hatását (`naplok/FOLYAMAT_VS_MUNKA_MERES_2026-12-07.md`). Teamet akkor használj, ha a vezető–Sonnet végrehajtó párosnál több, egymással is egyeztetendő technikai munkaszál van: a kódgazda közvetlenül megosztja a térképet, függéseket és bizonyítékot a fejlesztőkkel, elemzőkkel és tesztelőkkel; ők egymásnak is jelezhetnek. Ez nemcsak az integrátor közvetítését csökkentheti, hanem a valóban független részek párhuzamosításával a feladat falióra szerinti idejét is; ezt az összidő, javítókör és elfogadási pont mérésével kell ellenőrizni. A Team-tagok kontextusa különálló, ezért az első kódgazda tudása nem válik automatikusan közössé; a kódtérkép, az explicit átadás és az egyfájlos írásgazda továbbra is szükséges. Egyetlen soros, egy fájlos javításnál maradjon Opus→Sonnet alügynöki bontás vagy egy gazda.
+
+Az integrátor marad a team lead, a cél, a KOV-követelmények, az ütemezés, a felhasználói döntések és a lezárás gazdája. A társak közvetlenül egyeztethetnek technikai függésről és eredményről; minden üzenet nevezze meg a brief/KOV azonosítót, az érintett fájlt vagy mérési bizonyítékot és a következő lépést. A tartalmi határ, a brief bővítése és a fenntartott döntés továbbra is az integrátori/szerkesztői útvonalon megy (`CLAUDE.md`, „Döntés az integrátoron át”). Minden fájlnak egy írója van; az auditor nem lehet az adott változtatás szerzője. A Team létszámát a kiosztott, valóban független részek határozzák meg, nem a szereptábla sorainak száma.
+
+Az Agent Teams kísérleti és alapból kikapcsolt Claude Code-funkció. A projekt közös `.claude/settings.json` fájljában ne kapcsold be automatikusan: a bekapcsolás a szokásos alügynök-delegálást is Teamként indíthatja, és a Team külön sessionök miatt többlettokenbe kerül. Ha a brief megfelel a fenti feltételeknek, az integrátor az adott interaktív indításnál engedélyezze a funkciót, kérjen névvel és elkülönített írási területtel Team-tagokat, és ellenőrizze, hogy ténylegesen Team jött létre. Ha a részek nem választhatók szét, maradjon az egygazdás menet vagy a már dokumentált subagent/csomagmód.
+
+**Átadásmérés.** Az összehasonlítás mérési korlátai, mezői és futtatása az F296 briefben és a SEMA 2.91-ben vannak; ezt a pilotot nem kell minden munkamenetben betölteni.
+
 ### Az integrátor munkarendje
 
 *A három feladat: DT1066 (a szerkesztő, 2026-12-06: „Igen, így”); a döntési jogkör: `CLAUDE.md` „Döntés az integrátoron át”.*
@@ -201,6 +243,7 @@ felhasználóé. Tartalmi döntésnél tétel a `DONTESEK.md`-be (ágon: a `dont
 Az integrátor felső szintű, rögzített session (detach, pin; a címe az indulás idejével: „Integrátor · indult ÉÉÉÉ-HH-NN ÓÓ:PP (<előd> után)”, a szerkesztő, 2026-12-07: „integrátor cserénél a session nevébe legyen beirva az mikor idndult”). Nem hajt végre és nem közvetít: a munkát saját worktree-ben induló session végzi; az állapot a PR első sorában (Mérce · Állapot · Következő · Akadály), a tervlépés-táblában és a szál irányító fájljában él (lent, „Koordináció”). Három feladata van:
 
 1. **A szerkesztő szeme.** Minden lépés végén maga olvassa az eredményt: a lapon, a helyén az új mondatokat, a mérést, a változás lényegét, nem a session összefoglalóját. A megállási pont mérését (DT1065) a javítótól függetlenül ő végzi. A „Rád vár” sort és a szerkesztő elé vitt állítást csak élő ellenőrzés (repó, `gh`, fájl) után írja.
+   - **Követelmény-nyomvonal (F296).** Indításkor a brief minden `KOV-…` sorát összeveti a szerkesztő szó szerinti mondatával: cél, kötelező korlát, elfogadás és bizonyíték. Minden lépéshatárnál az állapotot és a következő bizonyítékot az azonosítóhoz köti; lezáráskor a független ellenőr külön kimondja, hogy az eredmény a célmondatot teljesíti-e. A gépi ellenőrzés csak azt igazolja, hogy a nyomvonal minden állomása jelen van és azonosítóval hivatkozott; tartalmi megfelelést nem állapít meg.
 2. **Az út őre.** Minden lépéshatáron: a legrövidebb úton vagyunk-e, és mennyibe került a lépés a becsléshez képest (session-óra, újragenerálás). A becslés másfélszeresénél vagy visszatérő hibafajtánál megáll, külső átnézést kér (három külső modell, körönként kb. 0,5–1 USD; minta: `naplok/KULSO_JAVITASI_MODSZER_2026-12-05/kerdes4.py`), és ajánlással megy a szerkesztő elé. **Akadály-szemle** (DT1019; `python eszkozok/akadaly_szemle.py`) cserénként és naponta: a mért lassítók mindegyikére egy javaslat, kész eszközzel összevetve vagy saját skill, parancs írásával (az 5+ lépéses vagy hibából kilábaló eljárás a harmadik előfordulásnál); az integrátor-átadó „Javaslat a lassúság ellen” szakasza.
 3. **Döntés-előkészítő.** A szerkesztő elé egy ajánlás megy árral és haszonnal, nem lehetőséglista; a szerkesztő szavát szó szerint idézi. A technikai és az `IRANY.md`-n már álló kérdést maga dönti el, és utólag jelzi (kérdés, döntés, ok, melyik session). Munkánként egy végső átnézés kerül a szerkesztő elé, benne az addigi döntések táblában. Az `IRANY.md`-sor pontos azonosítóval, móddal és a döntés dátumával áll; fejből írt sort előbb az eredeti döntéssel vet össze.
 

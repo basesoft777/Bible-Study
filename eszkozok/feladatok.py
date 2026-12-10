@@ -107,7 +107,7 @@ SAV_ATMENET_KIVETEL = (217, 218)
 KULCSOK = ('feladat', 'cim', 'kod', 'tipus', 'fazis', 'modell', 'allapot', 'ad',
            'kovetkezo', 'olvas', 'ir', 'fugg', 'nem_fugg', 'helyi_gep', 'ag', 'pr',
            'forras', 'lezarva_osszegzes', 'munka', 'motivum_kesz', 'sav', 'lezar', 'alap', 'merce_vakfolt',
-           'szerkeszto_szava')
+           'szerkeszto_szava', 'kovetelmeny')
 # DT952 elso alkalmazasa (a #842 esete, 2026-11-23): a brief kiindulo allapota (commit, cimke vagy
 # `PR #<n> merge-e után`). A #241 utani feladat/naplozas/felmeres briefnel kotelezo; a regieknel nem.
 ALAP_KUSZOB = 241
@@ -117,6 +117,10 @@ ALAP_MINTA = re.compile(r'^(?:[0-9a-f]{7,40}|[A-Za-z][A-Za-z0-9._/-]*|PR #\d+ me
 # helyett), és ezt a szerkesztő nem láthatta. Ezért a #243 utáni feladat/naplozas/felmeres brief egy olvasói
 # mondatban kimondja, mit NEM fog meg a mércéje; a régi briefekre nem visszamenőleg.
 MERCE_VAKFOLT_KUSZOB = 243
+KOVETELMENY_KUSZOB = 295
+# F296 saját nyomvonalát is ellenőrizzük; a korábbi briefekre nem visszamenőleg.
+KOVETELMENY_MINTA = re.compile(r'^KOV-[A-Z0-9]+(?:-[A-Z0-9]+)*$')
+KOVETELMENY_FEJLEC = ('id', 'idezet', 'cel', 'korlat', 'elfogadas', 'bizonyitek')
 # belső szakszavak: a vakfolt-mondatban nem számítanak olvasói szónak (a mondatnak e nélkül is értelmesnek kell lennie)
 MERCE_BELSO_SZAVAK = frozenset((
     'hash', 'diff', 'regresszió', 'regresszio', 'bájt', 'bájtra', 'bájtos', 'kapu', 'kapuk', 'kapuja', 'kapun',
@@ -140,7 +144,7 @@ CEL_TOLTELEK = frozenset(('fontos', 'legyen', 'innen', 'szerintem', 'kellene', '
                           'amikor', 'mert', 'hogy', 'most', 'csak', 'lesz', 'igaz', 'ahol', 'nincs', 'kell', 'már'))
 CEL_SZOTO = 5
 CEL_DARAB = 3
-LISTA_KULCSOK = ('olvas', 'ir', 'fugg', 'nem_fugg', 'motivum_kesz', 'lezar')
+LISTA_KULCSOK = ('olvas', 'ir', 'fugg', 'nem_fugg', 'motivum_kesz', 'lezar', 'kovetelmeny')
 # F219 (DT-F219a): a `lezar` azoknak az N-tetelnek a listaja, amelyeket a brief teljesit; a merge-kor a
 # `feladatok.yml` gepi lepese (eszkozok/brief_lezaras.py) zarja le oket a NYITOTT_FELADATOK.md-ben.
 LEZAR_AZON = re.compile(r'^N(?:\d+|-F\d+[a-z]*)$')
@@ -659,6 +663,98 @@ def szerkeszto_idezetek(ertek):
     return SZERKESZTO_IDEZET_RX.findall(ertek or '')
 
 
+def kovetelmeny_nyomvonal_hibak(b, gyoker=REPO, jegyzek=None):
+    """A követelményjegyzék, a brief mátrixa és a feladat átadási/eredményfájljai közti szerkezeti kapcsolatot méri.
+
+    Tartalmi igazságot nem ítél meg; azt a független ellenőr és az integrátor végzi.
+    """
+    if b.szam is None or b.szam <= KOVETELMENY_KUSZOB or b.fej.get('tipus') not in ('feladat', 'naplozas', 'felmeres'):
+        return []
+    hibak = []
+    azonositok = b.fej.get('kovetelmeny', [])
+    if not azonositok:
+        return ['hiányzó kötelező mező: kovetelmeny (legalább egy KOV-azonosító)']
+    duplak = sorted({x for x in azonositok if azonositok.count(x) > 1})
+    if duplak:
+        hibak.append('kovetelmeny: ismétlődő azonosító(k): %s' % ', '.join(duplak))
+    rossz = [x for x in azonositok if not KOVETELMENY_MINTA.match(x)]
+    if rossz:
+        hibak.append('kovetelmeny: hibás azonosító (KOV-… kell): %s' % ', '.join(rossz))
+
+    tabla = jegyzek or os.path.join(gyoker, 'adat', 'kovetelmenyek.tsv')
+    if not os.path.isfile(tabla):
+        return hibak + ['hiányzó követelményjegyzék: adat/kovetelmenyek.tsv']
+    with open(tabla, encoding='utf-8-sig', errors='replace') as f:
+        sorok = [s.rstrip('\r\n').split('\t') for s in f]
+    if not sorok or tuple(sorok[0]) != KOVETELMENY_FEJLEC:
+        return hibak + ['adat/kovetelmenyek.tsv fejléc: %s' % '\t'.join(KOVETELMENY_FEJLEC)]
+    rekordok = {}
+    for n, sor in enumerate(sorok[1:], 2):
+        if not any(sor):
+            continue
+        if len(sor) != len(KOVETELMENY_FEJLEC):
+            hibak.append('adat/kovetelmenyek.tsv %d. sor: 6 oszlop kell' % n)
+            continue
+        az = sor[0]
+        if az in rekordok:
+            hibak.append('adat/kovetelmenyek.tsv %d. sor: ismétlődő azonosító: %s' % (n, az))
+            continue
+        rekordok[az] = sor
+        if not KOVETELMENY_MINTA.match(az) or any(not x.strip() for x in sor):
+            hibak.append('adat/kovetelmenyek.tsv %d. sor: hibás azonosító vagy üres mező' % n)
+
+    idezetek = szerkeszto_idezetek(b.fej.get('szerkeszto_szava'))
+    matrix = {}
+    szakasz = False
+    fejlec_ok = False
+    for sor in b.torzs.splitlines():
+        if sor.strip().lower() == '## követelmény-nyomvonal'.lower():
+            szakasz = True
+            continue
+        if szakasz and sor.startswith('## '):
+            szakasz = False
+        if not szakasz or not sor.strip().startswith('|'):
+            continue
+        cellak = [c.strip() for c in sor.strip().strip('|').split('|')]
+        if not fejlec_ok and cellak and cellak[0] == 'Azonosító':
+            fejlec_ok = cellak == ['Azonosító', 'Értelmezett cél', 'Kötelező korlát',
+                                   'Elfogadási feltétel', 'Bizonyíték']
+            continue
+        if cellak and cellak[0] in azonositok and len(cellak) == 5:
+            if cellak[0] in matrix:
+                hibak.append('kovetelmeny %s: a Követelmény-nyomvonal táblázatban ismétlődik' % cellak[0])
+            matrix[cellak[0]] = cellak[1:]
+    if not fejlec_ok:
+        hibak.append('hiányzó vagy hibás Követelmény-nyomvonal táblázatfejléc')
+    for az in azonositok:
+        rekord = rekordok.get(az)
+        if not rekord:
+            hibak.append('kovetelmeny: nincs ilyen sor az adat/kovetelmenyek.tsv táblában: %s' % az)
+            continue
+        if rekord[1] not in idezetek:
+            hibak.append('kovetelmeny %s: az idezet nem egyezik a szerkeszto_szava egyik szó szerinti idézetével' % az)
+        if matrix.get(az) != rekord[2:]:
+            hibak.append('kovetelmeny %s: a brief Követelmény-nyomvonal sora hiányzik vagy eltér a jegyzéktől' % az)
+
+    for ut in sorted(glob.glob(os.path.join(gyoker, 'naplok', 'F%d_atado*.md' % b.szam))):
+        with open(ut, encoding='utf-8', errors='replace') as f:
+            szoveg = f.read()
+        for az in azonositok:
+            if az not in szoveg:
+                hibak.append('az átadó jegyzet (%s) nem hivatkozik erre: %s' %
+                             (os.path.relpath(ut, gyoker).replace(os.sep, '/'), az))
+    jel = os.path.join(gyoker, 'naplok', 'F%d_jelentes.md' % b.szam)
+    if os.path.isfile(jel):
+        with open(jel, encoding='utf-8', errors='replace') as f:
+            szoveg = f.read()
+        for az in azonositok:
+            if az not in szoveg:
+                hibak.append('a jelentés (naplok/F%d_jelentes.md) nem hivatkozik erre: %s' % (b.szam, az))
+    elif b.allapot == 'lezarva':
+        hibak.append('lezárt feladathoz hiányzik a jelentés: naplok/F%d_jelentes.md' % b.szam)
+    return hibak
+
+
 def _szavak(szoveg):
     return re.findall(r'[^\W\d_]+', (szoveg or '').lower())
 
@@ -816,6 +912,8 @@ def ellenoriz(briefek, gyoker=REPO):
         if fej.get('szerkeszto_szava'):
             for uzenet in szerkeszto_szava_naplohibak(b, gyoker):
                 hibak.append((b.fajl, uzenet))
+        for uzenet in kovetelmeny_nyomvonal_hibak(b, gyoker):
+            hibak.append((b.fajl, uzenet))
         for uzenet in code_review_hibak(b, gyoker):
             hibak.append((b.fajl, uzenet))
         for azon in fej.get('lezar', []):
@@ -2009,6 +2107,12 @@ def main(argv=None):
     jv.add_argument('feladatok', nargs='*', type=int, metavar='SZAM')
     jv.add_argument('--extra', action='append', default=[], metavar='FAJL',
                     help='a befogadandó brief (a repón kívüli fájl, fejléccel)')
+    kv = alp.add_parser('kovetelmeny', help='KOV-nyomvonal ellenőrzése meglévő vagy befogadásra váró briefen')
+    kv.add_argument('feladatok', nargs='*', type=int, metavar='SZAM')
+    kv.add_argument('--extra', action='append', default=[], metavar='FAJL',
+                    help='a befogadásra váró teljes brief; szám nélküli fejlécnél a következő szabad számot kapja')
+    kv.add_argument('--jegyzek', metavar='FAJL',
+                    help='ideiglenes követelményjegyzék az egyeztetéshez; alapból adat/kovetelmenyek.tsv')
     sz = alp.add_parser('szint', help='F188 T5: az ellenőrzési szint és a javítókör-korlát (munka/ir mezőből)')
     sz.add_argument('feladatok', nargs='*', type=int, metavar='SZAM')
     sz.add_argument('--extra', action='append', default=[], metavar='FAJL',
@@ -2040,6 +2144,25 @@ def main(argv=None):
             for fajl, uzenet in brief_lezaras.kapu_jelentesek(arg.gyoker):
                 print('JELENTÉS\t%s\t%s' % (fajl, uzenet))
             print('%d brief, %d hiba, %d figyelmeztetés' % (len(briefek), len(hibak), len(fig)))
+            return 1 if hibak else 0
+        if arg.parancs == 'kovetelmeny':
+            if arg.extra:
+                briefek = extra_hozzaad(briefek, arg.extra)
+                celok = {b.szam for b in briefek[-len(arg.extra):]}
+            else:
+                celok = set(arg.feladatok)
+            valasztott = [b for b in briefek if b.szam in celok]
+            if not valasztott:
+                print('HIBA\tnincs megadott vagy megtalált feladatbrief')
+                return 2
+            hibak = []
+            for b in valasztott:
+                for uzenet in kovetelmeny_nyomvonal_hibak(b, arg.gyoker, arg.jegyzek):
+                    hibak.append((b.fajl, uzenet))
+            for fajl, uzenet in hibak:
+                print('HIBA\t%s\t%s' % (fajl, uzenet))
+            if not hibak:
+                print('RENDBEN\tKOV-nyomvonal: %s' % ', '.join('F%d' % b.szam for b in valasztott))
             return 1 if hibak else 0
         if arg.parancs == 'fuggesek':
             briefek = extra_hozzaad(briefek, arg.extra)

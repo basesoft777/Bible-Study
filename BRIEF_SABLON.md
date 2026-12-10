@@ -17,6 +17,7 @@ allapot: nem_indult
 alap: a3405522
 merce_vakfolt: a bájtra azonos kimenet nem veszi észre a régi lap hibáit
 szerkeszto_szava: „fontos hogy most már visszaesés ne legyen innen” (2026-11-08, chat)
+kovetelmeny: [KOV-F296-1]
 ad: mit ad, ha kész (egy mondat)
 kovetkezo: következő lépés (egy sor; „Te:” kezdetű, ha felhasználói lépés; „Folytatás:” kezdetű, ha `fut` állapotban félbemaradt)
 munka: adat
@@ -41,6 +42,7 @@ Soronként `kulcs: érték`; lista `[a, b]`; idézőjel csak glob mintánál. A 
 | `alap` | a #241 utáni `feladat`, `naplozas`, `felmeres` briefnél | a kiinduló állapot: commit-hash, címke (pl. `olvaso-alapvonal-2026-11-23`) vagy `PR #<n> merge-e után` (ekkor a session a merge után indul). Összevetés a mai main-nel a brief `olvas` útjain: `python eszkozok/feladatok.py alap <szám>` (`AZONOS` / `ELTER` / `VAR`); a kimenet első sora is megnevezi az alapot (DT952, a #842 esete) |
 | `merce_vakfolt` | a #243 utáni `feladat`, `naplozas`, `felmeres` briefnél | egy olvasói mondat a brief mércéje mellé (elfogadási feltétel, regresszió, kapu): mit **nem** fog meg a mérce, pl. „a bájtra azonos kimenet nem veszi észre a régi lap hibáit”. A `feladatok.py ellenoriz` hibát ad, ha hiányzik, üres, csak belső szakszóból áll (kódjelölés, azonosító, „hash”, „regresszió” …), vagy nem mondja ki, mit nem fog meg; a `/befogad` a szerkesztőnek szóló kérdésben szó szerint idézi (DT952, a 218c esete: a „ne legyen visszaesés” helyett bájtra azonos regresszió). **Elbírálás:** ha a vakfolt a `szerkeszto_szava` magját érinti (a mondat tartalmi szava vagy legalább háromszavas darabja a vakfoltban áll), a mérce nem „kész”: a `feladatok.py jovahagyando` `SZERKESZTOI_KERDES` sort ad, a `/befogad` kötelező kérdést tesz fel a szerkesztőnek, a tartalmi ítéletet az integrátor mondja ki |
 | `szerkeszto_szava` | a #243 utáni `feladat`, `naplozas`, `felmeres` briefnél | a szerkesztő célmondata **szó szerint**, dátummal és forrással: `„<idézet>” (ÉÉÉÉ-HH-NN, <forrás: chat, IRANY …>)`, több idézet `/`-rel. A mérce ehhez mér, nem a helyettesítőjéhez. Az átadó jegyzet és a jelentés első sora változatlanul idézi (lent). A `feladatok.py ellenoriz` hibát ad, ha hiányzik, ha nem ilyen alakú, ha egy `naplok/F<nn>_atado*.md` nem idézi szó szerint, vagy ha a `naplok/F<nn>_jelentes.md` első tartalmi sora nem `**A szerkesztő szava:** „…”` (DT952: a cél átírásról átírásra csúszott, és a jelentés a helyettesítő mércéről szólt) |
+| `kovetelmeny` | a #295 utáni `feladat`, `naplozas`, `felmeres` briefnél | egy vagy több stabil `KOV-…` azonosító az `adat/kovetelmenyek.tsv` táblából. A követelmény-nyomvonal táblájának minden sora ugyanazt az idézetet, célt, korlátot, elfogadási feltételt és bizonyítékot köti össze; a jelentés, és ha készült, az átadó jegyzet is hivatkozik az azonosítóra. A `feladatok.py ellenoriz` szerkezetileg ellenőrzi a kapcsolatot, a tartalmi hűséget nem ítéli meg. |
 | `allapot` | igen | `nem_indult` · `brief_kell` · `fut` · `dontesre_var` · `megallt` · `lezarva` |
 | `ad` | igen* | „Mit ad, ha kész” |
 | `kovetkezo` | igen* | „Következő lépés”; „Te:” = a felhasználóra vár; „Folytatás:” (`fut` állapotban) = félbemaradt, a `/kovetkezo` folytatási jelöltként ajánlja |
@@ -80,6 +82,14 @@ Közös koordinációs fájlok (`FELADATOK.md`, `DONTESEK.md`, `NYITOTT_FELADATO
 ## 4. Elfogadási feltételek
 ## 5. Döntésnapló
 ```
+
+## Követelmény-nyomvonal
+
+Minden `kovetelmeny`-azonosítóhoz pontosan egy sor tartozik; a négy tartalmi cellának karakterre egyeznie kell az `adat/kovetelmenyek.tsv` megfelelő mezőivel. A mátrix a cél teljesítésének útját mutatja, nem helyettesíti a tartalmi ellenőrzést.
+
+| Azonosító | Értelmezett cél | Kötelező korlát | Elfogadási feltétel | Bizonyíték |
+| --- | --- | --- | --- | --- |
+| KOV-… | … | … | … | … |
 
 **Jelentés (F184 D4, F188 T1).** Feladatonként egy jelentésfájl: `naplok/F<nn>_jelentes.md`. Az első tartalmi sora (a cím után), ha a briefnek van `szerkeszto_szava` mezője: `**A szerkesztő szava:** „<idézet>” — a mért eredmény: <hogyan felel rá>`; a helyettesítő mérce eredménye csak utána jöhet (gépi ellenőrzés: `feladatok.py ellenoriz`). `szerkeszto_szava` nélkül az első tartalmi sor a mért lelet, számmal (`**Mért lelet:** <szám> <egység> — <eredmény>`; F243, a `CLAUDE.md` „Munkamód” utáni sora; gépi ellenőrzése nincs); a nulla, a bukás és a kellemetlen eredmény sem kerülhet „mellékes” megjegyzésbe. Benne, külön szakaszokban:
 

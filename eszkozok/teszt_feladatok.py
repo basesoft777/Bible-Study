@@ -1287,6 +1287,9 @@ from test_heti_beosztas import (KeretHetTest, TablaTest, AllapotTest, ModellTest
 # keretfogyás-mérés (F222): súlyozás, deduplikálás, sávhoz rendelés, kalibrálás, ugyanígy
 from test_keret_meres import (SulyozasTest, BeolvasasTest, SavTest as KeretSavTest,  # noqa: E402,F401
                               OsszesitesTest)
+# F296: a követelmény-nyomvonal és az átadási mérés integrációs esetei.
+from test_feladatok_kovetelmeny import KovetelmenyNyomvonalTest  # noqa: E402,F401
+from test_koordinacios_meres import AdatEllenorzesTest  # noqa: E402,F401
 
 
 if __name__ == '__main__':
