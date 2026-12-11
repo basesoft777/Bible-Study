@@ -274,8 +274,14 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             elif not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
                     jel, szotari_glossza.jelolo_levag(hu, jel))):
                 gl = K.alak_utani_glossza(hu)
+                if not gl and not thayer:
+                    gl = _bdb_morfo_glossza(jel, hu)
                 if not gl:
                     tartalom, n = 'csak_alak', hiv_db.get(kk, 0)
+            elif not gl and hu and not thayer:
+                gl = _bdb_morfo_glossza(jel, hu)
+                if not gl:
+                    tartalom = 'kulon'
             elif not gl and not hu and thayer:
                 tartalom = 'forditasra_var'
             elif not gl:

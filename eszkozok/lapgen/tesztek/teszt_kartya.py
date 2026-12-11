@@ -417,6 +417,7 @@ class HorgonnyalIllesztett(unittest.TestCase):
         k = type('K', (), {})()
         k.g, k.motivum_versek, k.igehely = self._G(), set(), Igehely
         k.versek = lambda _szotar: k.motivum_versek
+        k.b = type('B', (), {'forrasszoveg': lambda self, _bid, _mezo, szoveg, _strong: szoveg})()
         return k
 
     def test_a_kibontott_horgonnyal_szakasz_jeloles_nelkul_all(self):
@@ -431,6 +432,34 @@ class HorgonnyalIllesztett(unittest.TestCase):
         idezet = ki[0].adat[2]
         self.assertEqual(idezet.idezet_szoveg(), szoveg)
         self.assertNotIn('horgony', idezet.idezet_szoveg())
+        self.assertEqual(ki[0].adat[1].reszek, (szoveg,))
+
+
+class BdbOlvasoiMorfoGlossza(unittest.TestCase):
+    def test_a_pontcim_es_az_olvasoi_sor_ugyanazt_a_forrasglosszát_kapja(self):
+        from lapgen.bemenet import kartya_lap as KL
+
+        class G:
+            def cimke_nyers(self, _szotar, _strong, _kulcs):
+                return ''
+
+            def jel(self, _szotar, _strong, kulcs, prozai=False):
+                return kulcs[1]
+
+        class B:
+            def forrasszoveg(self, _bid, _mezo, szoveg, _strong):
+                return szoveg
+
+        k = type('K', (), {'g': G(), 'b': B(), 'igehely': lambda self, hely: hely})()
+        strong = type('S', (), {'kod': 'H0559'})()
+        kk = ('BDB559', "Hiph'il/-/-")
+        hu = "Hiph\x60il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17"
+        sz = {'bdb_id': kk[0], 'fej': None, 'szakaszok': [(kk, "Hiph\x60il", hu, '', 'illeszkedik')],
+              'elavult': set()}
+        p = type('P', (), {'vers_pont': [], 'pont_nelkul': [], 'gyenge': {}, 'eros': set(),
+                           'hordozo': set(), 'nem_idezett': [], 'tartomanyban': []})()
+        sorok, *_ = KL._olvasoi(k, strong, ([sz], {}), p, {})
+        self.assertEqual(sorok[0].glossza.reszek, ('kijelenteni, ünnepélyesen elismerni',))
 
 
 class TiltottFordulat(unittest.TestCase):
