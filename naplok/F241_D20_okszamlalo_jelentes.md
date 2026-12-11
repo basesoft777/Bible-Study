@@ -91,3 +91,15 @@ Az előző bekezdések négy F286-leletre tett állítása történeti állapot:
 Az eredeti BDB.lexicon HTML-ben az angol jelentések és más szövegek kiemelése megmaradt, amelyet a sima szöveges adat elveszít. H0270/3 esetén a „grasp, take hold of” kiemelt, a téves első „mint” megfelelője nem; a kiemelés máskor példafordítást vagy alakot is jelöl, ezért csak a szakaszhoz és magyar fordításhoz bizonyíthatóan illesztve használható. A DT225 forráskorlátja is ellenőrzendő. A H0113 ellenpéldát a kártyateszt védi; a `teszt_kartya.py` 37 próbája sikeres.
 
 Másik igazolt gyökérok: a HAMART tövises kizárásainál közös B76-szövegben szerepel a csak Jób 31:40-re vonatkozó rész; a Zsolt 127:2 saját megjegyzése is más versekhez tartozó közös szövegben ismétlődik. A közös és versenkénti indoklásokat az adatmodellben kell szétválasztani, a döntési forrás és a hash-kapu megtartásával. Ezt itt még nem módosítottam.
+
+## 2026-12-11 — az egyes és többes szám utáni BDB-jelentés
+
+A párhuzamos forrásvizsgálat pontosította az előző bekezdést: a Jób 31:40 és a Zsolt 127:2 mondata a döntési indokban közös, tényszerű példa, amely több soron ismétlődik. Az ismétlés önmagában nem bizonyítja, hogy a mondat a többi versről állít valótlan dolgot; a jóváhagyott döntésnaplót emiatt nem írtuk át. Ha később külön olvasói változat készül, a hash és az igehely együttes ellenőrzésére, valamint az eltérő olvasói szövegek összevonásának megakadályozására is szükség van.
+
+A H0113 forrása viszont konkrét glosszakinyerési hibát mutat: a magyar BDB „egyes szám: úr, gazda” szerkezetéből az olvasói szabály a nyelvtani előtag miatt nem vette át a jelentést, más tartalék pedig később a „korábban” szót találhatta meg. A közös BDB-glosszafüggvény most felismeri a közvetlenül „egyes szám:” vagy „többes szám:” után álló jelentést; a forrásszöveget, a címke elsőbbségét és a forrásrészlet-kaput megőrzi. Az eredeti angol és magyar szakasz egyaránt igazolja a H0113 „úr, gazda” és „urak, királyok” jelentéseit.
+
+Az illesztett, nem üres és nem fej/cím BDB-szakaszok teljes összevetése 7 változó sort adott: H0113/3 és /4, H1697/30, H2450/6, H2708/3 és /4, H6666/14. A kinyert jelentések a megfelelő angol BDB-szakaszokkal összhangban állnak; az üres „többes szám:” példa továbbra sem kap jelentést, a „status constructus” nem lesz a glossza része. Ez 7 érintett sor, nem a teljes B17-hibaszám. A `teszt_f270_b.py` 19 tesztje és a két érintett kibontottkártya-teszt sikeres; új lapelőnézet nem készült.
+
+A kibővített ellenőrzésben a teljes `teszt_kartya.py` 37 tesztje is sikeres.
+
+A nyers BDB.lexicon kiemelésein alapuló további ötletet nem kötöttük be: DT225 szerint e forrás a szakasztáblához csak azonosító- és osztály-metaadatként használható, a szöveg és a bekezdéstörés forrása DictBDB.json (DONTESEK.md). A kiemelés emellett példafordítást is jelölhet.

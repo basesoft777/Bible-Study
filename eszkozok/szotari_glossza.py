@@ -195,6 +195,8 @@ _IGEHELY_KEZDET_RX = re.compile(r'(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-z�
 _BIRTOKOS_TETEL_RX = re.compile(r'(?<![\w])([^\W\d_]{2,}é)\s+(?:(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
 _BIRTOKOS_ABLAK = 300
 _MELLEKMONDAT_MIN_SZO = 3
+_SZAM_GLOSSZA_ELOTAG = re.compile(r'^(?:egyes|többes)\s+szám\s*:\s*', re.IGNORECASE)
+_ZARO_ALAKTANI_ADAT = re.compile(r'\s*,?\s+status\s+(?:constructus|absolutus)\s*$', re.IGNORECASE)
 
 
 def mellekmondat_le(glossza):
@@ -219,6 +221,15 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
         üres vagy `-ról/-ről` végű maradéknál None (a `mellekmondat_le` szabálya). Jóváhagyott címkénél, csonkolt (`…`)
         glosszánál és más vágásnál (zárójel, kettőspont, rövidítés) változatlan."""
     g = olvasoi_glossza(jel, cimke, szoveg)
+    if not g and not cimke:
+        # A magyar BDB-ben a szám megnevezése és a kettőspont után a
+        # meghatározás következhet: „egyes szám: úr, gazda”.
+        s = vegyes_cim_nelkul(jel, jelolo_levag(szoveg or '', jel)).strip()
+        m = _SZAM_GLOSSZA_ELOTAG.match(s)
+        if m:
+            g = olvasoi_glossza('', '', s[m.end():])
+            if g:
+                g = _ZARO_ALAKTANI_ADAT.sub('', g).strip(' ,') or None
     if cimke or not g:
         return g
     s, vag = _glossza_nyers(jel, szoveg)

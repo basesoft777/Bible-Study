@@ -442,7 +442,7 @@ class HorgonnyalIllesztett(unittest.TestCase):
               'a háztartás felügyelője 1Móz 45:8; ׳הָא ׳י צֻבָאוֺת, korábban Ézs 1:24')
         ki = KL._szakasz_lista(self._k(), type('S', (), {'kod': 'H0113'})(),
                                [(kk, '1', hu, '', 'illeszkedik')], p, {}, {})
-        self.assertIsNone(ki[0].adat[1])
+        self.assertEqual(ki[0].adat[1].reszek, ('úr, gazda',))
         self.assertEqual(ki[0].adat[2].idezet_szoveg(), hu[2:])
 
 

@@ -64,6 +64,19 @@ class B2_ThayerIdezettJelentes(unittest.TestCase):
 class B3_BdbPeldaleiras(unittest.TestCase):
     G = szotari_glossza
 
+    def test_szam_megnevezese_utani_jelentes_es_ures_alak(self):
+        cases = (
+            ('1', '1 egyes szám: úr, gazda (1) emberekre vonatkozóan:', 'úr, gazda'),
+            ('2', '2 többes szám: urak, királyok 5Móz 10:17;', 'urak, királyok'),
+            ('2', '2 többes szám: tettek, status constructus דִּבְרֵי 1Kir 11:41;', 'tettek'),
+            ('3', '3 többes szám:', None),
+        )
+        for jel, hu, vart in cases:
+            with self.subTest(hu=hu):
+                self.assertEqual(self.G.bdb_olvasoi_glossza(jel, '', hu), vart)
+        self.assertEqual(self.G.bdb_olvasoi_glossza('1', 'jóváhagyott címke', cases[0][1]),
+                         'jóváhagyott címke')
+
     def test_h8415_2_a_mellekmondat_nelkul(self):
         hu = '2 (mély) tenger, amely elborítja Tírust Ez 26:19 (|| הָרַבִּים הַמַּיִם), a teofániánál zúg Hab 3:10;'
         self.assertEqual(self.G.olvasoi_glossza('2', '', hu), '(mély) tenger, amely elborítja Tírust')   # az alap nem változik
