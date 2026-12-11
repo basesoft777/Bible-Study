@@ -43,6 +43,7 @@ KONK = os.path.join(GYOKER, 'konkordancia')
 OK_SZOTARI_JEL = 'szotari_jel'
 OK_PONTCIM = 'pontcim'
 OK_PONTCIM_MARKER = 'pontcim_marker'
+OK_PONTCIM_LAP_JELOLT = 'pontcim_lap_jelolt'
 OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 
@@ -182,7 +183,8 @@ def szamol_pontcim():
     """A B17 a renderelt pontcím jelentésének hiánya; a TSV-marker join nem méri."""
     raise NotImplementedError(
         'A B17 teljes mérőszabálya még nincs meg: a marker-join 0, de nem fedi '
-        'a pontcím-generátor hibáit. Négy F286-lelet van, mind befagyasztott lapon.'
+        'a pontcím-generátor hibáit. Négy F286-címhiány javítva és a négy '
+        'előnézeten visszaellenőrizve; ez nem teljes adattáblás mérés.'
     )
 
 
@@ -235,6 +237,35 @@ def szamol_pontcim_marker():
     # A pontjelölő táblaillesztési mező; a lapokon nincs hozzá stabil nyers minta.
     lap_db = 0
     return tabla_db, lap_db, peldak
+
+
+def szamol_pontcim_lap_jelolt():
+    """Négy előnézetben a BDB-apparátus olyan félkövér címeit számolja, amelyek
+    csak pontjelet mutatnak. Ez laphatás-jelölt, nem szemantikailag igazolt hiba;
+    a teljes adattáblás `pontcim` számlálót nem helyettesíti."""
+    utak = lap_utak()
+    if utak is None:
+        return None, None, []
+    lap_db, peldak = 0, []
+    for ut in utak:
+        aktiv = False
+        with open(ut, 'r', encoding='utf-8', newline='\n') as f:
+            for sor in f:
+                if sor.startswith('<!-- APPARATUS-KEZDET: H'):
+                    aktiv = True
+                    continue
+                if sor.startswith('<!-- APPARATUS-VÉGE: H'):
+                    aktiv = False
+                    continue
+                if not aktiv:
+                    continue
+                m = re.match(r'^- \*\*([^*]+)\*\*$', sor.rstrip('\n'))
+                if m and not re.search(r'\s[—–]\s', m.group(1)):
+                    lap_db += 1
+                    if len(peldak) < 3:
+                        rel = os.path.relpath(ut, GYOKER).replace('\\', '/')
+                        peldak.append('%s: %s' % (rel, m.group(1)))
+    return None, lap_db, peldak
 
 
 # --- (c) SECE homonim alsor ---
@@ -290,17 +321,18 @@ def szamol_sece_homonim_g1311_h2254():
 def szamol_sece_homonim():
     """A SECE homonim alsorainak gépi mintája nem egyértelmű.
 
-    Az átadójegyzet H2254-et említi: a SECE-tábla egy sorban több jelentést
-    közöl, de nincs benne A/B alsorazonosító. A H1200 rekord külön címszó
-    ("burning"), ezért nem használható homonim példaként. A méréshez előbb
-    forrásszintű alsor-hozzárendelési szabály kell.
+    A korábbi jegyzet 1 597 jelöltpárja nem reprodukálható, mert a jelöltképzés
+    szabálya nincs dokumentálva. A 39 Macula_heber táblában 14 990 különböző,
+    nem üres G–H Strong-pár található; ez a tág nyers jelölthalmaz sem
+    homonim- vagy hibaszám. A méréshez forrásszintű B15 alsor-hozzárendelési
+    szabály kell.
     """
     raise NotImplementedError(
-        'SECE homonim alsor: nem merheto; a dokumentalt H2254-es esetben '
-        'a SECE_H_teljes.tsv egy sorban osszevon tobb jelentest, A/B '
-        'alsorazonosito nelkul. A H1200 kulon "burning" cimszo, nem homonim '
-        'minta. A teljes 1 597-es Macula-jelolthalmazbol csak egy par kapott bizonyitott hozzarendelest; a meresi '
-        'mezoket uresen kell hagyni, nem nullakent.'
+        'SECE homonim alsor: nem merheto; az atadojegyzet 1 597 jeloltparja '
+        'nem reprodukalhato. A 39 Macula_heber tablaban 14 990 kulonbozo, '
+        'nem ures G-H Strong-par van, de ez sem hibaszam. B15 alsorhoz '
+        'forrasolt G-H hozzarendeles nelkul a meresi mezok uresen maradnak, '
+        'nem nullakent.'
     )
 
 
@@ -309,6 +341,7 @@ REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
     OK_PONTCIM: szamol_pontcim,
     OK_PONTCIM_MARKER: szamol_pontcim_marker,
+    OK_PONTCIM_LAP_JELOLT: szamol_pontcim_lap_jelolt,
     OK_SECE_HOMONIM: szamol_sece_homonim,
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
 }
@@ -335,6 +368,14 @@ def prov_sor(scope, forras, ts=None):
     return 'scope=%s | forras=%s | ts=%s' % (scope, forras, ts or iras_ts())
 
 
+def meresi_scope(ok_nev):
+    """A számláló valódi területe; a laphatás-jelölt nem teljes adatleltár."""
+    lap = ','.join(CEL_LAPOK) if LAP_KIMENET else 'nincs megadva'
+    if ok_nev == OK_PONTCIM_LAP_JELOLT:
+        return 'csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=' + lap
+    return 'teljes adattábla' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
+
+
 def ir_egy_ok(ok_nev, fajl=None):
     """Egy ok teljes kimenete a stdout-ra (vagy a megadott fájlba). A
     NotImplementedError NINCS elkapva: a szkript 1-es kilépési kóddal áll meg,
@@ -345,11 +386,14 @@ def ir_egy_ok(ok_nev, fajl=None):
     out = sys.stdout if fajl is None else open(fajl, 'w', encoding='utf-8', newline='\n')
     try:
         out.write(sor_4col(ok_nev, tabla_db, lap_db, peldak) + '\n')
-        scope = 'teljes adattábla' + ('; lapelőnézet=' + ','.join(CEL_LAPOK) if LAP_KIMENET else '')
+        scope = meresi_scope(ok_nev)
         out.write(prov_sor(scope, 'eszkozok/hibaok_szamlalo.py') + '\n')
-        # A D20 mércéje az adattábla teljes okonkénti száma. A laphatás külön
-        # mutató; nem adjuk hozzá, mert ugyanaz az adat több lapon is megjelenhet.
-        out.write('%d\n' % tabla_db)
+        # A D20 mércéje az adattábla teljes okonkénti száma. A kizárólag
+        # laphatás-jelölt számlálónál a lap_db kerül utolsó értékként; a két
+        # mérték soha nem adódik össze.
+        vegso = tabla_db if tabla_db is not None else lap_db
+        if vegso is not None:
+            out.write('%d\n' % vegso)
     finally:
         if fajl is not None:
             out.close()
@@ -375,7 +419,7 @@ def ir_osszes(fajl):
                 tabla_db, lap_db, peldak = '', '', []
                 megj = 'NotImplementedError: %s' % str(e).split('\n')[0][:120]
                 sys.stderr.write('[%s] %s\n' % (ok_nev, megj))
-            scope = 'teljes adattábla' + ('; lapelőnézet=' + ','.join(CEL_LAPOK) if LAP_KIMENET else '')
+            scope = meresi_scope(ok_nev)
             sor = [ok_nev, '' if tabla_db is None else str(tabla_db), '' if lap_db is None else str(lap_db),
                    '; '.join(peldak[:3]), prov_sor(scope, 'eszkozok/hibaok_szamlalo.py'), megj]
             out.write('\t'.join(sor) + '\n')
