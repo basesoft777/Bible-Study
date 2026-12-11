@@ -147,14 +147,14 @@ def _tokenenkent(ny, sor, kulcs, strong, tartalom):
     return ny.s(ny.kulcs(kulcs, 'szo'), szo=_alak(ny, alak), tartalom=tartalom)
 
 
-def _ubs_glossza(ny, g, strong):
+def _ubs_glossza(ny, g, strong, kozos_mt=False):
     if g.glossza is None:
         return ny.s('e2.dbh.nincs_a_tablaban')
     kulcs = 'e2.ubs.glossza.var' if g.forditasra_var else 'e2.ubs.glossza'
     elem = ny.s(kulcs, glossza=g.glossza, strong=strong)
     if g.nem_egyertelmu:
         elem = ny.s('e2.ubs.nem_egyertelmu', elem=elem)
-    if g.mt_vers is not None:
+    if g.mt_vers is not None and not kozos_mt:
         elem = ny.s('e2.ubs.mt', elem=elem, vers=g.mt_vers)
     return elem
 
@@ -183,10 +183,20 @@ def _ubs(ny, cella, sor):
                 if elem not in elemek:
                     elemek.append(elem)
         return ny.s('e2.dbh.egyik_sem', elemek=tuple(elemek))
+    glosszak = [g for t in cella.tokenek for g in t.glosszak]
+    # Csak akkor közös a megjegyzés, ha minden token minden látható jelentése
+    # ugyanarra a héber versre vonatkozik. Vegyes vagy hiányos adatnál a
+    # megjegyzés a saját jelentése mellett marad.
+    kozos_mt = (glosszak[0].mt_vers if len(glosszak) > 1
+                and all(t.glosszak for t in cella.tokenek)
+                and all(g.glossza is not None and g.mt_vers is not None
+                        and g.mt_vers == glosszak[0].mt_vers for g in glosszak)
+                else None)
     tartalmak = []
     for t in cella.tokenek:
         if t.glosszak:
-            tartalom = ny.s('e2.ubs.lista', elemek=tuple(_ubs_glossza(ny, g, t.strong) for g in t.glosszak))
+            tartalom = ny.s('e2.ubs.lista', elemek=tuple(
+                _ubs_glossza(ny, g, t.strong, kozos_mt is not None) for g in t.glosszak))
         elif dbh:
             okok = tuple(dict.fromkeys(_dbh_ok(ny, o, sor.igehely) for o in t.okok))
             tartalom = ny.s('e2.dbh.nincs_hivatkozas.okkal', okok=okok) if okok else ny.s('e2.dbh.nincs_hivatkozas')
@@ -194,11 +204,13 @@ def _ubs(ny, cella, sor):
             tartalom = None
         tartalmak.append((t.strong, tartalom))
     if len(tartalmak) == 1:
-        return tartalmak[0][1] if tartalmak[0][1] is not None else ny.s('e2.ubs.nincs_hozzarendeles')
-    return ny.s('e2.ubs.tokenek', tokenek=tuple(
-        _tokenenkent(ny, sor, 'e2.ubs.tokenenkent', strong,
-                     tartalom if tartalom is not None else ny.s('e2.ubs.nincs_hozzarendeles.token'))
-        for strong, tartalom in tartalmak))
+        eredmeny = tartalmak[0][1] if tartalmak[0][1] is not None else ny.s('e2.ubs.nincs_hozzarendeles')
+    else:
+        eredmeny = ny.s('e2.ubs.tokenek', tokenek=tuple(
+            _tokenenkent(ny, sor, 'e2.ubs.tokenenkent', strong,
+                         tartalom if tartalom is not None else ny.s('e2.ubs.nincs_hozzarendeles.token'))
+            for strong, tartalom in tartalmak))
+    return ny.s('e2.ubs.mt', elem=eredmeny, vers=kozos_mt) if kozos_mt is not None else eredmeny
 
 
 _JELENTES_VAN = (JelentesFajta.CIMKE, JelentesFajta.GLOSSZA, JelentesFajta.SZOCIKK_EGESZE, JelentesFajta.NINCS_CIMKE)
