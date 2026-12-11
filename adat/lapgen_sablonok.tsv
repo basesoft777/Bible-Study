@@ -140,10 +140,10 @@ kz.osszeadas	**Összesen:** {csoport} közös ok alapján kizárt + {egyen} egye
 kz.cim.csoport	Csoportosan kizárt versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.cim.egyen	Egyenként elutasított versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.ok_cim	{ok} — {n} vers	ok:lathato, n:szam(ezres)	melleklet	kizarasok_cim	-
-kz.lista_cim	A {n} vers	n:szam(ezres)	melleklet	kizarasok_melleklet	-
+kz.lista_cim	{n|A} vers	n:szam(ezres)	melleklet	kizarasok_melleklet	-
 kz.konyv_sor	- **{konyv}** ({db}): {versek|, }	konyv:konyvrov, db:szam, versek:lista(versresz)	melleklet	_konyvenkent	-
 kz.forrassorok.cim	A teljesség-mérés forrássorai	-	melleklet	TELJESSEG_CIM	-
-kz.forrassorok.bevezeto	A {szakasz}.{alpont}. pontban szereplő versszámok keresésenként:	szakasz:szam, alpont:szam	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+kz.forrassorok.bevezeto	{szakasz|A}.{alpont}. pontban szereplő versszámok keresésenként:	szakasz:szam, alpont:szam	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 kz.forrassorok.kereses	- **{kereses}** ({n} vers)	kereses:nev(halo), n:szam(ezres)	melleklet	uj	var
 kz.forras	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: {datum}.*	datum:datum	melleklet	kizarasok_melleklet	-
 kz.forras.datum_nelkul	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája).*	-	melleklet	kizarasok_melleklet (a dátum nélküli alak)	-

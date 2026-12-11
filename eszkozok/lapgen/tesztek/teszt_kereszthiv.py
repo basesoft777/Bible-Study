@@ -423,6 +423,14 @@ class CimkeIsmetles(unittest.TestCase):
         self.assertFalse(KB.cimke_tartalom_ismetles(
             'csak az egyik szó vagy más szó áll a versben',
             'A héber szópár egy versben áll, a görög szópár nélkül; más szó is szerepel.'))
+        from lapgen import szerkezet
+        cimke = 'fizikai pusztítás, nem erkölcsi megromlás'
+        indok = 'Fizikai pusztítás: a vers leírja az eseményt.'
+        self.assertFalse(KB.cimke_ismetles(cimke, indok))
+        self.assertFalse(szerkezet._ismetli(cimke, indok))
+        self.assertTrue(szerkezet._ismetli(cimke, cimke + ': indoklás'))
+        self.assertTrue(szerkezet._ismetli(
+            'a formula nincs a versben', 'Nincs meg a formula a versben: indoklás'))
 
     def test_hn02_a_cimke_nem_ismetlodik(self):
         """HN-02: „A formula nincs a versben: Nincs meg a formula a versben…” — a cellában csak az indoklás áll."""
