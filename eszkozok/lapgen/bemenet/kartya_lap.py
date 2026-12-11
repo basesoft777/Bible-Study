@@ -557,11 +557,15 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
         idezet = _jelolt(k, strong, szotari_glossza.jelolo_levag(hu, jel), szotar, fv)
         K.kiemel(idezet, p.celok.get(kk, []), k.versek(szotar), k.igehely)
         cim, cim_ertek = cimke, (g.cimke(szotar, strong.kod, kk) if cimke else None)
-        # A címke nélküli, kibontott pontoknál is kerüljön a fejlécbe a
-        # forrásrészlet-kapuval ellenőrzött glossza. Enélkül például a „6”
-        # vagy az „1.b” marad a fejlécben, noha a jelentés az idézett sorban áll.
+        # A kibontott címben csak a szakasz elején álló meghatározás, illetve
+        # az explicit morfológiai szerkezetből kiolvasható jelentés állhat.
+        # A tetszőleges későbbi alak utáni szöveg lehet példafordítás vagy
+        # nyelvtani megjegyzés is, még ha szó szerint szerepel is a forrásban.
         if not cimke:
-            cim = _szakasz_glossza(jel, '', hu, thayer)
+            cim = (szotari_glossza.thayer_glossza if thayer else
+                   szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
+            if not cim and not thayer:
+                cim = _bdb_morfo_glossza(jel, hu)
             cim_ertek = _forras_ertek(k, szotar, strong, cim, hu, fv) if cim else None
         bek = K.Bekezdes([_kibontott_keret(jel, cim), idezet])
         ki.append(AppElem('szakasz', bek, (g.jel(szotar, strong.kod, kk), cim_ertek, idezet)))

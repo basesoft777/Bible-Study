@@ -81,3 +81,13 @@ Az egész `_szakasz_glossza` út átvétele 460 olvasói sort módosított volna
 Ellenőrzés: a teljes illesztett BDB-szakasztábla összevetése a morfológiai szabályból 7 új olvasói értéket talált; a `teszt_kartya.py` 36 próbája sikeres. A régebbi címjavítás miatt a horgonnyal illesztett szakasz próbájának forrásrészlet-kapu bemenetét is pótoltam. A 460 eltérésből 454-et a korábbi `gondolatjel_utani_glossza` tartalék adna; ez a szabály vegyesen talál valódi jelentést és nem jelentés jellegű mondatrészt, ezért külön, bizonyítékos gyökérok-vizsgálatot igényel.
 
 Az előnézetek a `D:\Claude\Bible-Study\mm-okszamlalo-D20-preview-20261210\lexikon\` mappában készülnek. Nem írjuk felül a `lexikon/` kiadott lapjait. A D20 javítási munka nem része a dokumentációs köteg-PR-nak, a külső modell-összevetésnek vagy a HAMART C5 javító kiadásának.
+
+## 2026-12-11 — a kibontott cím túl tág tartalékának visszavonása
+
+Az a7d3fadbd a korábbi tartalékot újonnan a kibontott BDB-pontok címéhez is bekötötte. A teljes forrássorban kereső tartalék helyes jelentés mellett nyelvtani megjegyzést vagy versfordítást is találhat: H0113/3-ban az „úr, gazda” helyett „korábban”, H0270/3-ban a „megragad, megfog” helyett „mint” az eredmény. A szó szerinti B18-részlet kapuja ezt a jelentésbeli tévedést nem szűri ki. Az új kiterjesztést visszavettem: a kibontott BDB-cím a forrás elején felismert jelentést vagy az explicit morfológiai szerkezetből kinyert glosszát kapja.
+
+Az előző bekezdések négy F286-leletre tett állítása történeti állapot: a szűkítés után a HAMART H0127 és H2403 címe megmarad, a H0779 Pi'el „átkozni, átok alá vetni” kibontott cím **ismét hiányzik**; az idézet megmarad. Az ISTENTISZT H7121 korábbi, elöljárót megtartó javítása ettől független. A három lapon új előnézet vagy friss helyszám e módosítás után nem készült. A régebbi, összecsukott ágon meglévő tartalék külön felülvizsgálatot igényel.
+
+Az eredeti BDB.lexicon HTML-ben az angol jelentések és más szövegek kiemelése megmaradt, amelyet a sima szöveges adat elveszít. H0270/3 esetén a „grasp, take hold of” kiemelt, a téves első „mint” megfelelője nem; a kiemelés máskor példafordítást vagy alakot is jelöl, ezért csak a szakaszhoz és magyar fordításhoz bizonyíthatóan illesztve használható. A DT225 forráskorlátja is ellenőrzendő. A H0113 ellenpéldát a kártyateszt védi; a `teszt_kartya.py` 37 próbája sikeres.
+
+Másik igazolt gyökérok: a HAMART tövises kizárásainál közös B76-szövegben szerepel a csak Jób 31:40-re vonatkozó rész; a Zsolt 127:2 saját megjegyzése is más versekhez tartozó közös szövegben ismétlődik. A közös és versenkénti indoklásokat az adatmodellben kell szétválasztani, a döntési forrás és a hash-kapu megtartásával. Ezt itt még nem módosítottam.

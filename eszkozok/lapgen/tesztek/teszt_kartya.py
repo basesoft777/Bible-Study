@@ -434,6 +434,17 @@ class HorgonnyalIllesztett(unittest.TestCase):
         self.assertNotIn('horgony', idezet.idezet_szoveg())
         self.assertEqual(ki[0].adat[1].reszek, (szoveg,))
 
+    def test_a_kesobbi_pelda_nem_lesz_a_kibontott_pont_jelentese(self):
+        from lapgen.bemenet import kartya_lap as KL
+        kk = ('BDB125', '-/1/-')
+        p = type('P', (), {'hordozo': {kk}, 'celok': {}})()
+        hu = ('1 egyes szám: úr, gazda (1) emberekre vonatkozóan: '
+              'a háztartás felügyelője 1Móz 45:8; ׳הָא ׳י צֻבָאוֺת, korábban Ézs 1:24')
+        ki = KL._szakasz_lista(self._k(), type('S', (), {'kod': 'H0113'})(),
+                               [(kk, '1', hu, '', 'illeszkedik')], p, {}, {})
+        self.assertIsNone(ki[0].adat[1])
+        self.assertEqual(ki[0].adat[2].idezet_szoveg(), hu[2:])
+
 
 class BdbOlvasoiMorfoGlossza(unittest.TestCase):
     def test_a_pontcim_es_az_olvasoi_sor_ugyanazt_a_forrasglosszát_kapja(self):
