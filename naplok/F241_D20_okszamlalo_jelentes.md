@@ -103,3 +103,15 @@ Az illesztett, nem üres és nem fej/cím BDB-szakaszok teljes összevetése 7 v
 A kibővített ellenőrzésben a teljes `teszt_kartya.py` 37 tesztje is sikeres.
 
 A nyers BDB.lexicon kiemelésein alapuló további ötletet nem kötöttük be: DT225 szerint e forrás a szakasztáblához csak azonosító- és osztály-metaadatként használható, a szöveg és a bekezdéstörés forrása DictBDB.json (DONTESEK.md). A kiemelés emellett példafordítást is jelölhet.
+
+## 2026-12-11 — alak utáni BDB-jelentés és a Zsolt 69:3 indoklása
+
+A BDB-szakasz elején álló explicit nyelvtani alak és egyetlen héber alak közvetlenül utáni magyar meghatározást a közös glosszaszabály most akkor olvassa ki, ha azt közvetlen igehely követi. Az alaktani „consecutivummal” és „suffixummal” nem jelentés. Az illesztett BDB-szakaszok teljes összevetése 12 új értéket talált: H0398/14, H0779/4–6, H0954/14, H1058/10, H1431/23, H1540/23, H2114/11, H2603/15, H3885/11, H7646/18. A 12 sort a megfelelő angol BDB-vel egyenként összevetettük; a hasonló 6 „consecutivummal” sor nem kap jelentést. Más szerkezetekre az eredmény nem általánosítható.
+
+A külső `D:/Claude/Bible-Study/D20-root-preview/lexikon/HAMART-001_TUDOMANYOS.md` előnézetben H0779 Pi'el kibontott címe ismét „átkozni, átok alá vetni” (1497. sor), a szó szerinti B18-részlet-kapu mellett. A `teszt_f270_b.py` 20, a `teszt_kartya.py` 37 próbája sikeres.
+
+A TEREMT-001 1Sám 17:49-et és Zsolt 69:3-at összesítő B04-indoklásában a Zsolt „örvény” szavához hibásan a שִׁבֹּלֶת (sibbólet) volt rendelve. A Károli, TAHOT és Macula alapján a „mély” a מְצוֹלָה, az „örvény” a מַעֲמַקִּים, az „áradat” a שִׁבֹּלֶת megfelelője. A döntés forrásindoklását javítottuk az `adat/jeloltek.tsv` TEREMT-001 / 1Sám 17:49 sorában; a két versre vonatkozó kizárási döntés változatlan. Az eredeti szöveg a git előző állapotában visszakereshető; nincs a sorhoz kapcsolt B76-hash.
+
+A TEREMT előtte–utána külső előnézetei a `D:/Claude/Bible-Study/D20-root-preview/lexikon/` és `D:/Claude/Bible-Study/D20-root-after/lexikon/` alatt vannak. A javított mondat az új előnézetben megjelenik; a látható összevetésben a külön „A Károli mélység-szava más szót fordít” okcímke elmarad, mert a meglévő címkeismétlés-szabály a részszó-egyezéseket ismétlésnek veszi. Az indoklás és a kizárás marad; a címkeismétlés általános felülvizsgálata nyitott. A B76-kapu 12 tesztje sikeres. A kiadott lap nem változott.
+
+A SECE-homonim párszintű általánosítást külön ellenpélda korlátozza: a Macula G2326–H7105 párjánál az aratás és az ág/lombozat BDB-homonimja is előfordul. A görög–héber tokenpárok és a B15–BDB alsorok teljes forrásolt megfeleltetése nem ismert. A G1311–H2254 → H2254B jelenlegi egyedi javítását a két megtalált Macula-token és a görög szó szótári jelentése támogatja, de e két tanú nem bizonyít teljes SECE-lefedettséget. A teljes SECE-számláló továbbra sem nulla, hanem nincs implementálva.

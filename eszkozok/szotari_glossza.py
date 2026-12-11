@@ -197,6 +197,13 @@ _BIRTOKOS_ABLAK = 300
 _MELLEKMONDAT_MIN_SZO = 3
 _SZAM_GLOSSZA_ELOTAG = re.compile(r'^(?:egyes|többes)\s+szám\s*:\s*', re.IGNORECASE)
 _ZARO_ALAKTANI_ADAT = re.compile(r'\s*,?\s+status\s+(?:constructus|absolutus)\s*$', re.IGNORECASE)
+_ALAK_ES_JELENTES = re.compile(
+    r'^\s*(?:(?:perfectum|imperfectum|participium|infinitivus|imperativus|'
+    r'\d+\.|hímnemű|nőnemű|egyes|többes|szám|suffixummal|absolutus|constructus)\s+)+'
+    r'[\u0590-\u05ff\ufb1d-\ufb4f]+\s+'
+    r'(?P<gl>[a-záéíóöőúüű][a-záéíóöőúüű, ]{2,85}?)\s+'
+    r'(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}\s+)?\d+:\d+')
+_ALAKTANI_MEGJEGYZES = re.compile(r'(?i)^(?:consecutivummal|suffixummal)$')
 
 
 def mellekmondat_le(glossza):
@@ -230,6 +237,12 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
             g = olvasoi_glossza('', '', s[m.end():])
             if g:
                 g = _ZARO_ALAKTANI_ADAT.sub('', g).strip(' ,') or None
+        if not g:
+            m = _ALAK_ES_JELENTES.match(s)
+            if m:
+                jelolt = m.group('gl').strip(' ,')
+                if not _ALAKTANI_MEGJEGYZES.fullmatch(jelolt):
+                    g = jelolt
     if cimke or not g:
         return g
     s, vag = _glossza_nyers(jel, szoveg)

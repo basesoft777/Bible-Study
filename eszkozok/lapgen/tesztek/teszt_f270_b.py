@@ -77,6 +77,18 @@ class B3_BdbPeldaleiras(unittest.TestCase):
         self.assertEqual(self.G.bdb_olvasoi_glossza('1', 'jóváhagyott címke', cases[0][1]),
                          'jóváhagyott címke')
 
+    def test_alak_utan_kozvetlenul_allo_jelentes(self):
+        cases = (
+            ("Pi\x60el", "Pi\x60el 3. hímnemű egyes szám suffixummal אֵרֲרָהּ átkozni, átok alá vetni 1Móz 5:29",
+             'átkozni, átok alá vetni'),
+            ("Hoph\x60al", "Hoph\x60al imperfectum יוּאָ֑ר átkozottnak lenni 4Móz 22:6",
+             'átkozottnak lenni'),
+            ("Niph\x60al", "Niph\x60al perfectum וְנֶאֱבַל consecutivummal 2Móz 22:5", None),
+        )
+        for jel, hu, vart in cases:
+            with self.subTest(hu=hu):
+                self.assertEqual(self.G.bdb_olvasoi_glossza(jel, '', hu), vart)
+
     def test_h8415_2_a_mellekmondat_nelkul(self):
         hu = '2 (mély) tenger, amely elborítja Tírust Ez 26:19 (|| הָרַבִּים הַמַּיִם), a teofániánál zúg Hab 3:10;'
         self.assertEqual(self.G.olvasoi_glossza('2', '', hu), '(mély) tenger, amely elborítja Tírust')   # az alap nem változik
