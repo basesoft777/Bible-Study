@@ -349,6 +349,17 @@ def _fv(sz, elem):
     return bool(elem) and elem[4] in sz.get('elavult', ())
 
 
+def _szakasz_glossza(jel, cimke, hu, thayer):
+    """A BDB/Thayer szakasz glosszája, a BDB-ben az alakkövető szabállyal."""
+    gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
+    if not gl and not thayer:
+        gl = K.gondolatjel_utani_glossza(hu)
+        if not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
+                jel, szotari_glossza.jelolo_levag(hu, jel))):
+            gl = K.alak_utani_glossza(hu)
+    return gl
+
+
 def _forras_ertek(k, szotar, strong, szoveg, forras, felulvizsgalat=False):
     """A szótár magyar szövegének részlete idézetként: a BDB-nél a szakasztábla fordítása (B18), a Thayernél a
     fordítástábla (B14). Részlet-kapu: a meghatározás (a generátor csonkoló „…” jele nélkül) szóköz-normalizálva a
@@ -488,9 +499,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
-            if not gl and not thayer:
-                gl = K.gondolatjel_utani_glossza(hu)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None
             futam.append((jel, kk, kiemelt, gl, hiv_db.get(kk, 0), gl_ertek, vazlat))
             continue
@@ -504,8 +513,11 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
         idezet = _jelolt(k, strong, szotari_glossza.jelolo_levag(hu, jel), szotar, fv)
         K.kiemel(idezet, p.celok.get(kk, []), k.versek(szotar), k.igehely)
         cim, cim_ertek = cimke, (g.cimke(szotar, strong.kod, kk) if cimke else None)
-        if not cimke and thayer:
-            cim = szotari_glossza.thayer_glossza(jel, '', hu)
+        # A címke nélküli, kibontott pontoknál is kerüljön a fejlécbe a
+        # forrásrészlet-kapuval ellenőrzött glossza. Enélkül például a „6”
+        # vagy az „1.b” marad a fejlécben, noha a jelentés az idézett sorban áll.
+        if not cimke:
+            cim = _szakasz_glossza(jel, '', hu, thayer)
             cim_ertek = _forras_ertek(k, szotar, strong, cim, hu, fv) if cim else None
         bek = K.Bekezdes([_kibontott_keret(jel, cim), idezet])
         ki.append(AppElem('szakasz', bek, (g.jel(szotar, strong.kod, kk), cim_ertek, idezet)))
