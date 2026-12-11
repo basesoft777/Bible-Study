@@ -184,7 +184,9 @@ def szamol_pontcim():
     raise NotImplementedError(
         'A B17 teljes mérőszabálya még nincs meg: a marker-join 0, de nem fedi '
         'a pontcím-generátor hibáit. Négy F286-címhiány javítva és a négy '
-        'előnézeten visszaellenőrizve; ez nem teljes adattáblás mérés.'
+        'előnézeten visszaellenőrizve; hat új, szó szerinti morfológiai glossza '
+        'kinyerése javítva. A 479 glossza nélküli forrássor nem hibaszám; ez '
+        'nem teljes adattáblás mérés.'
     )
 
 

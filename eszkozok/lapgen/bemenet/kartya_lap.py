@@ -357,6 +357,44 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
         if not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
                 jel, szotari_glossza.jelolo_levag(hu, jel))):
             gl = K.alak_utani_glossza(hu)
+        if not gl:
+            gl = _bdb_morfo_glossza(jel, hu)
+    return gl
+
+
+_BDB_MORFO_CIMKEK = frozenset((
+    'Qal', 'Niph`al', 'Pi`el', 'Pu`al', 'Hiph`il', 'Hoph`al', 'Haph`el', 'Pe`al',
+    'Hithpa`el', 'Hithpalpel', 'Hithpo`el', 'Nithpa`el', 'Pilpel', 'Po`el',
+))
+_BDB_HEBER_BETU = r'[\u0590-\u05ff\ufb1d-\ufb4f]'
+_BDB_MORFO_ALAK = r'(?:perfectum|imperfectum|participium|infinitivus|imperativus|status|suffixum|jussivus|cohortativus)'
+_BDB_MORFO_GLOSSZA_ELUTTE = re.compile(
+    r'^\s*(?:\([^()]*\)\s*)+(?P<gl>[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű][^:;.!?]{1,90}?)\s*:\s*'
+    r'(?=' + _BDB_MORFO_ALAK + r'\b)', re.IGNORECASE)
+_BDB_MORFO_GLOSSZA_UTANA = re.compile(
+    r'^\s*' + _BDB_MORFO_ALAK + r'\s*:\s*'
+    r'(?P<gl>[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű][^;.!?]{1,90}?)'
+    r'(?=\s*(?:' + _BDB_HEBER_BETU + r'|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,8})?\s*\d+:\d+|;|$))',
+    re.IGNORECASE)
+
+
+def _bdb_morfo_glossza(jel, hu):
+    """Csak a morfológiai BDB-címke utáni, explicit morfológia-glosszát emeli ki.
+
+    Két forrásszerkezetet fed le: zárójeles eredetmagyarázat után a glossza áll
+    közvetlenül a morfológiai alaklista előtt („… elpusztítani: imperfectum…”),
+    vagy az alaklista címkéje után („perfectum: kijelenteni … 5Móz…”). A hívó
+    `_forras_ertek` kapuja szó szerinti B18-részletként ellenőrzi a találatot.
+    """
+    if jel not in _BDB_MORFO_CIMKEK or not hu:
+        return None
+    s = szotari_glossza.vegyes_cim_nelkul(jel, szotari_glossza.jelolo_levag(hu, jel))
+    m = _BDB_MORFO_GLOSSZA_ELUTTE.match(s) or _BDB_MORFO_GLOSSZA_UTANA.match(s)
+    if not m:
+        return None
+    gl = re.sub(r'\s+', ' ', m.group('gl')).strip(' ,;:')
+    if re.search(_BDB_HEBER_BETU + r'|\d', gl) or len(gl) < 3:
+        return None
     return gl
 
 

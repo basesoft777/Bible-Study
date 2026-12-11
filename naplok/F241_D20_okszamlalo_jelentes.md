@@ -45,9 +45,21 @@ Az ANTROP kimenetben maradt 9 szótári nyersjel-figyelmeztetés és 19 ismétl�
 
 ## Nyitott munka
 
-- A B17 teljes, renderelt pontcím mércéjének megtervezése és a négy F286-megfigyelés visszakövetése.
+- A B17 teljes, renderelt pontcím mércéje még nyitott: a teljes BDB-sorhalmazon külön kell azonosítani a valódi glosszahiányt, a morfológiai/alaklistás szerkezetet és az igehely utáni glosszát. A hat új morfológiai minta javítása és a négy F286-lelet önmagában nem ad teljes okonkénti számot.
 - A SECE-homonim teljes leltára forrásbizonyítékkal, állapotokkal és lefedettséggel. A korábbi 1 597 jelöltpár-szám nem reprodukálható: nincs dokumentált képzési szabálya. A 39 `Macula_heber_*.tsv` táblában 14 990 különböző, nem üres G–H Strong-pár van; ez tág jelölthalmaz, nem hibaszám. A 1 597-es és a 14 990-es érték eltérő scope, egyik sem a hibaok mértéke.
 - Mintavételi jelölt: G1311–H2717. A teljes Macula-adatban két pontos Strong-pár van (Bír 16:7!11, 16:8!10), mindkettő „they.have/had.been.dried”. A H2717B („pusztává lenni; elpusztítani”) érvényes szótári jelentés; a tokenek nem igazolják a teljes G–H sor B15 alsorának hibáját. Új globális felülírást nem indokolt alkalmazni. A H2254 mintában a G1311|H2254 → H2254B hozzárendelést két konkrét tokenhely és a B15 A/B glosszakülönbsége igazolja; ez marad a külön, kész okcsoport.
 - A THAYER-SZORA 18 mintatalálat mondatszintű vizsgálata. A regex-találat nem automatikusan hiba; a D19-ben javított G1941-es eset nem maradt a 18 között.
+
+## 2026-12-11 — B17: morfológiai glosszakihagyások
+
+A teljes `bdb_szakasz_hu.tsv` táblában 5 158 nem üres, illesztett szakaszsor van a vizsgált scope-ban. A korábbi glosszakivonó 485 sorra nem adott címezhető glosszát. Ez csak forrásjelölt-leltár: alakragozási és pusztán szerkezeti sorok is vannak köztük, ezért nem hibaszám. A 704-es markerheurisztikát továbbra sem használjuk.
+
+A `kartya_lap.py` új, szűk BDB-morfológiai tartalékszabálya két forrásszerkezetből vesz át glosszát: zárójeles eredetmagyarázat után a morfológiai alaklista előtt álló jelentésből, illetve a morfológiai alaknév után kettősponttal bevezetett jelentésből. A szabály csak a felsorolt BDB igei címkéknél fut, és a meglévő `_forras_ertek` kapu minden glosszát szó szerinti B18-részletként ellenőriz. Hat új sort emel ki: H0006 Haph'el „elpusztítani”, H0006 Hoph'al „elpusztíttatni”, H0559 Hiph'il „kijelenteni, ünnepélyesen elismerni”, H3045 Pu'al „ismert”, H4390 Pu'al „megtöltött, azaz drágakövekkel kirakott” és H5800 Pu'al „elhagyatottnak lenni, városról”. A B18-forrássorokat nem módosítottam.
+
+A hat újonnan felismert sor mindegyikénél kézzel ellenőriztem, hogy a glossza a forrássor szó szerinti részlete. Ez célzott szabályellenőrzés, nem teljes adattáblás B17-mérés és nem teljes tesztfutás. A négy D20-előnézetben ezek a Strong-számok nem fordulnak elő BDB-kártyaként, így ez a javítás nem változtat a négy lap hatásmutatóján; a lapokat e változás miatt nem generáltam újra. Kiadott `lexikon/` laphoz nem nyúltam.
+
+A többi, glossza nélkül maradó sor nem minősíthető automatikusan hibásnak. További kézi ellenőrzés viszont talált olyan lehetséges kihagyást, ahol a magyar jelentés az igehely után áll: H3885 Hithpalpel „lakik, megmarad, a sasról”, H0270 Pi'el „tárgyesettel körülzár, beborít” és H2790 Hiph'il „gonoszságot kovácsol ellene”. Ezeket a BDB angol forrással egyeztettem. Nem került rájuk automatikus szabály: az igehely utáni magyar szöveg lehet jelentés, de más sorokban versfordítás is (például H3427 Hoph'al). Ezt a teljes mintát külön kell mérni és osztályozni.
+
+A `pontcim` teljes adattáblás számlálója ezért továbbra is `NotImplementedError`, nem nulla. A négy F286-oldali B17-lelet javítva van, és a hat új forrásszerkezetű jelöltnél a generátor glosszát ad; ez még nem zárja le a teljes B17 okcsoportot.
 
 Az előnézetek a `D:\Claude\Bible-Study\mm-okszamlalo-D20-preview-20261210\lexikon\` mappában készülnek. Nem írjuk felül a `lexikon/` kiadott lapjait. A D20 javítási munka nem része a dokumentációs köteg-PR-nak, a külső modell-összevetésnek vagy a HAMART C5 javító kiadásának.
