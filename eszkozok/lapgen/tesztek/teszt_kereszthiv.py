@@ -408,6 +408,22 @@ class Indoklas(unittest.TestCase):
 
 
 class CimkeIsmetles(unittest.TestCase):
+    def test_a_teljes_cimke_kifejezett_ismetlese(self):
+        self.assertTrue(KB.cimke_tartalom_ismetles(
+            'csak tematikus párhuzam, lexikai kapcsolat nélkül',
+            'A megállapítás: Csak tematikus párhuzam – lexikai kapcsolat nélkül.'))
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'csak tematikus párhuzam, lexikai kapcsolat nélkül',
+            'Csak tematikus párhuzam: van lexikai kapcsolat.'))
+
+    def test_a_szetszort_reszszavak_nem_ismetelnek_allitast(self):
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'a Károli mélység-szava más szót fordít',
+            'A Károli „mélyede” szava fordítása valaminek. Az örvény mélységek fordítása.'))
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'csak az egyik szó vagy más szó áll a versben',
+            'A héber szópár egy versben áll, a görög szópár nélkül; más szó is szerepel.'))
+
     def test_hn02_a_cimke_nem_ismetlodik(self):
         """HN-02: „A formula nincs a versben: Nincs meg a formula a versben…” — a cellában csak az indoklás áll."""
         self.assertTrue(KB.cimke_ismetles('a formula nincs a versben',

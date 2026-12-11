@@ -302,17 +302,19 @@ class ProvSor:
                             (', ' + datum.group(0)) if datum else '')
 
 
-_CIMKE_SZO_RX = re.compile(r'\w{5,}')
+_CIMKE_SZO_RX = re.compile(r'[^\W_]+')
 
 
 def cimke_tartalom_ismetles(cimke, szoveg):
-    """Igaz, ha az indoklás bárhol kimondja a címke első tagmondatának tartalmas szavait (legalább kettőt, mind):
-    ilyenkor a cellában a címke nem rakódik az indoklásra (F241.Z16, O57: „Csak tematikus párhuzam, …: … tematikus,
-    nem lexikai párhuzam”). A 3. és a 6. szakasz (Minősítés) cellájának szabálya, a `cimke_ismetles` mellett."""
-    elso = (cimke or '').split(',')[0].lower()
-    szavak = _CIMKE_SZO_RX.findall(elso)
-    tobbi = (szoveg or '').lower()
-    return len(szavak) >= 2 and all(w in tobbi for w in szavak)
+    """A teljes címke egymás melletti szavai megjelennek az indoklásban.
+
+    Írásjel és kis/nagybetű eltérhet. A különböző mondatrészekben megtalált
+    részszavak nem bizonyítják a címke teljes állításának ismétlését.
+    """
+    cim = _CIMKE_SZO_RX.findall((cimke or '').casefold())
+    indok = _CIMKE_SZO_RX.findall((szoveg or '').casefold())
+    return len(cim) >= 2 and any(indok[i:i + len(cim)] == cim
+                                 for i in range(len(indok) - len(cim) + 1))
 
 
 def cimke_ismetles(cimke, szoveg):
