@@ -314,7 +314,13 @@ def sece_betucsere_jeloltek(gy):
         # A javítás kulcsa a SECE-elem nyers alakja, NFC nélkül, ahogy a generátor hasonlít (B82): a csak NFC-ben
         # egyező kulcs nem számít javítottnak. Az NFC csak a javítás után, a Macula-összevetéshez kell.
         nyersek = [e.strip() for e in m.group(1).split(',')]
-        elemek = [(nyers, nfc(javitas.get((s[0], nyers), nyers))) for nyers in nyersek]
+        # A generátor (`szotari.py` b28_sece) a javítás utáni nyers alakra egyedít: az ismétlődő elem egyszer számít.
+        elemek, latott = [], set()
+        for nyers in nyersek:
+            jav = javitas.get((s[0], nyers), nyers)
+            if jav and jav not in latott:
+                latott.add(jav)
+                elemek.append((nyers, nfc(jav)))
         lista = {massalhangzo(e) for _n, e in elemek}
         for nyers, elem in elemek:
             l = massalhangzo(elem)

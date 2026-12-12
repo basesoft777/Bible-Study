@@ -406,6 +406,12 @@ class SeceBetucsereTeszt(unittest.TestCase):
         self._tabla([('G2664', H_BALA_NEM_NFC, H_KALA)])
         self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), [])
 
+    def test_ismetlodo_sece_elem_egyszer_szamit(self):
+        # A generátor a SECE-lista ismétlődő elemét kiejti; a számláló sem számolhatja kétszer (a javítás nélkül 2).
+        self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671')])
+        self._sece([('G2671', [H_ALA_HIBAS, H_ALA_HIBAS])])
+        self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 1)
+
     def test_s1_kizarva(self):
         # A Macula-alak maga is a SECE-lista eleme: külön tétel, nem betűcsere (a régi definíció 1-et adott).
         self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671')])
