@@ -443,5 +443,21 @@ class SeceBetucsereTeszt(unittest.TestCase):
         self.assertFalse(FS.sece_valtozat('עלה', 'אלה', {}))
 
 
+class GondolatjelNemJelentesTeszt(unittest.TestCase):
+    """DT-F241tm11: a `gondolatjel_nem_jelentes` számláló oka és a valós adat nulla."""
+
+    def test_oka(self):
+        import hibaok_szamlalo as H
+        hu = 'x [vö. a francia en — en honnête homme] y'
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka(hu, 'en honnête homme]'), 'zarojelben')
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka('— a Qal szenvedő alakja', 'a Qal szenvedő alakja'), 'nyelvtani_alak')
+        self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal — befal, elzár;', 'befal, elzár'))
+        self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal', None))
+
+    def test_valos_adat_nulla(self):
+        import hibaok_szamlalo as H
+        self.assertEqual(H.szamol_gondolatjel_nem_jelentes()[0], 0)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

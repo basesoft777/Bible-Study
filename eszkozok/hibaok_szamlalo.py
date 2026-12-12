@@ -46,6 +46,7 @@ OK_SZOTARI_JEL = 'szotari_jel'
 OK_PONTCIM = 'pontcim'
 OK_PONTCIM_MARKER = 'pontcim_marker'
 OK_PONTCIM_LAP_JELOLT = 'pontcim_lap_jelolt'
+OK_GONDOLATJEL_NEM_JELENTES = 'gondolatjel_nem_jelentes'
 OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
@@ -601,12 +602,75 @@ def szamol_sece_homonim():
         len(jeloltek), sum(1 for j in jeloltek if (j[0], j[1]) in feloldott), len(nyitott))] + hiba[:2]
 
 
+# --- Gondolatjeles tartalék, nem jelentés (DT-F241tm11) ---
+# A számláló a generátor szabályától függetlenül, a kimenet alakjából dönt: a hiba a glossza, amely (1) a forrásban
+# zárójel vagy szögletes zárójel belsejében áll, (2) kiegyensúlyozatlan zárójelű, (3) nyelvtani alakot ír le (törzsnév,
+# „alakja”, passzív/aktív/szenvedő, igealak-név), vagy (4) nem magyar idegen szó („en honnête”-féle: ékezetes
+# nem magyar betű), vagy (5) a K47 nem-jelentés szólistájának eleme.
+_GJ_TORZS = re.compile(r"(?i)\b(?:qal|niph\W?al|pi\W?el|pu\W?al|hiph\W?il|hoph\W?al|hithpa\W?el|hithpo\W?el|po\W?el|"
+                       r"pe\W?al|pa\W?el|aph\W?el|haph\W?el|pilpel|polel)\b")
+_GJ_NYELVTANI = re.compile(r"(?i)\balakja\b|\bpassz[ií]v|\baktív\b|\bszenved[őo]\b|\b(?:perfectum|imperfectum|participium|"
+                           r"infinitivus|imperativus|jussivus|cohortativus|consecutivummal|suffixummal)\b")
+_GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
+_GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+
+
+def gondolatjel_nem_jelentes_oka(hu, gl):
+    """A tartalék-glossza hibaoka (rövid szöveg) vagy None, ha jelentésnek elfogadható."""
+    if not gl:
+        return None
+    hol = hu.find(gl)
+    if hol >= 0:
+        elotte = hu[:hol]
+        if elotte.count('[') > elotte.count(']') or elotte.count('(') > elotte.count(')'):
+            return 'zarojelben'
+    if gl.count('[') != gl.count(']') or gl.count('(') != gl.count(')') or ']' in gl or ')' in gl:
+        return 'zarojel_egyensuly'
+    if _GJ_TORZS.search(gl) or _GJ_NYELVTANI.search(gl):
+        return 'nyelvtani_alak'
+    if _GJ_IDEGEN.search(gl.lower()):
+        return 'idegen_szo'
+    if gl.lower().strip(' .') in _GJ_SZOLISTA:
+        return 'nem_jelentes_szo'
+    return None
+
+
+def szamol_gondolatjel_nem_jelentes():
+    """A BDB-szakasz tartalék-glosszái közül a gondolatjeles ág (`kartya.gondolatjel_utani_glossza`) kimenete, amely a
+    `gondolatjel_nem_jelentes_oka` szerint nem jelentés. Hatókör: a teljes BDB-szakasztábla (illeszkedik és szakasz kategória, nem cím/fej,
+    nincs kézi címke), a `bdb_olvasoi_glossza` üres, a gondolatjeles ág nem üres. A tábla db a hibák száma; a példák az
+    első hibák (strong|sorszam: glossza [ok])."""
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen.bemenet import kartya
+    import szotari_glossza
+    cimke = {(s[1], s[3]) for s in tsv_sorok(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:]
+             if len(s) > 3 and s[0] == 'BDB'}
+    sorok = tsv_sorok(os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
+    i = {k: n for n, k in enumerate(sorok[0])}
+    hibak = []
+    for s in sorok[1:]:
+        if len(s) <= i['szoveg_hu'] or s[i['kategoria']] not in ('illeszkedik', 'szakasz') or not s[i['szoveg_hu']].strip():
+            continue
+        ut = s[i['utvonal']]
+        if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
+            continue
+        hu = s[i['szoveg_hu']]
+        if szotari_glossza.bdb_olvasoi_glossza(s[i['jel']], None, hu):
+            continue
+        gl = kartya.gondolatjel_utani_glossza(hu)
+        ok = gondolatjel_nem_jelentes_oka(hu, gl)
+        if ok:
+            hibak.append('%s|%s: %s [%s]' % (s[i['strong']], s[i['sorszam']], gl, ok))
+    return len(hibak), None, hibak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
     OK_PONTCIM: szamol_pontcim,
     OK_PONTCIM_MARKER: szamol_pontcim_marker,
     OK_PONTCIM_LAP_JELOLT: szamol_pontcim_lap_jelolt,
+    OK_GONDOLATJEL_NEM_JELENTES: szamol_gondolatjel_nem_jelentes,
     OK_SECE_HOMONIM: szamol_sece_homonim,
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,

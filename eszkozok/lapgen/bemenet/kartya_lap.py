@@ -359,6 +359,10 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
         gl = K.gondolatjel_utani_glossza(hu)
         if not gl:
             gl = _bdb_morfo_glossza(jel, hu)
+        if not gl:
+            # DT-F241tm10, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
+            # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
+            gl = szotari_glossza.alaklista_utani_glossza(jel, hu)
     return gl
 
 
