@@ -10,6 +10,10 @@ javítósorral javított, de a forrásban álló hibát a javítás utáni kimen
 A kód ebből a repóból fut, az adatot a `--gyoker` adja: az `elotte` érték a main fáján (a D19 előtt), az `utana` a
 fej-állapoton mérve. Az utolsó kiírt egész szám a mért érték (a `folt_kapu.py --futtat` ezt olvassa).
 
+Kivételek (`adat/hibaok_kivetel.tsv`, SEMA 2.93): az a találat, amelynek azonosítója egy kivételsor kulcsa, nem számít a fő értékbe,
+de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat:
+`elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
+
 Használat:
     python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
     python eszkozok/folt_szamlalo.py --lista
@@ -392,6 +396,32 @@ OKOK = collections.OrderedDict([
 ])
 
 
+KIVETEL_TABLA = os.path.join('adat', 'hibaok_kivetel.tsv')
+
+
+def kivetelek(gy, ok_id):
+    """A kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93) kulcsai az adott okra: a nyers forrásban álló, szándékosan nem
+    javított találatok azonosítói (a számláló találat-azonosítójával pontosan egyezők). Hiányzó tábla: nincs kivétel."""
+    ut = os.path.join(gy, KIVETEL_TABLA)
+    if not os.path.isfile(ut):
+        return set()
+    sorok = tsv(ut)
+    if not sorok:
+        return set()
+    fej = sorok[0]
+    i_ok, i_k = fej.index('ok_id'), fej.index('kulcs')
+    return {s[i_k] for s in sorok[1:] if len(s) > i_k and s[i_ok] == ok_id}
+
+
+def kivetel_szetvalaszt(talalat, kulcsok):
+    """(fő találatok, kivételes találatok, elavult kivételkulcsok): a kivételes találat azonosítója pontosan egyezik egy
+    kivételkulccsal; az elavult kulcshoz nincs találat."""
+    fo = [t for t in talalat if t not in kulcsok]
+    kivett = [t for t in talalat if t in kulcsok]
+    elavult = sorted(set(kulcsok) - set(talalat))
+    return fo, kivett, elavult
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ok', choices=list(OKOK))
@@ -403,9 +433,16 @@ def main():
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
         return 0
-    talalat = OKOK[a.ok](os.path.abspath(a.gyoker))
+    gy = os.path.abspath(a.gyoker)
+    talalat, kivett, elavult = kivetel_szetvalaszt(OKOK[a.ok](gy), kivetelek(gy, a.ok))
     for t in talalat[:a.peldak]:
         print('  ' + t)
+    # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
+    print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
+    if elavult:
+        print('elavult kivétel: %d' % len(elavult))
+        for k in elavult[:a.peldak]:
+            print('  ' + k)
     print('%s: %d' % (a.ok, len(talalat)))
     print(len(talalat))
     return 0

@@ -3165,6 +3165,26 @@ Kézi, forrásolt crosswalk (B81). A SECE B28 a két szótár Strong-szintű meg
 
 A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrendszer, mint a B15 `entry_id` betűje; a kapcsolat a B15 alsor jelentése szerint áll, nem a Macula-betű szerint. Token-tanú nélküli, csak a SECE-definícióból következtetett sor `indok` mezője ezt kimondja (`Következtetés, token-tanú nélkül: …`).
 
+### 2.93 `hibaok_kivetel.tsv` — a hibaok számlálójának kivételei (F241-D20, 2026-12-12)
+
+**Kézi** tábla (DT-F241x, DT-F241y). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
+javítás helye nem állapítható meg), de nem is álpozitívok: a számláló a fő értékből kiveszi őket, és **külön sorban** kiírja
+(`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat: `elavult kivétel: <n>`; mindkettő a záró szám
+előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kivétel **nem nulla**: amíg az oknak van kivétele, a
+`hibaokok.tsv` `allapot`-a `nyitott`, nem `kesz`. A bizonyított álpozitív (a szűkítés) nem ide, hanem a számlálóba kerül.
+
+| Oszlop | Tartalom |
+|---|---|
+| `ok_id` | a `hibaokok.tsv` egy sora (2.88) |
+| `kulcs` | a számláló találat-azonosítója pontosan, ahogy a kiírás adja (pl. `H0734` a `BDB-ZAROJEL`-nél, `H0303 Judges 1:37` a `BDB-KONYVFELOLDAS`-nál: a `strong` és a `forras_alak`) |
+| `indok` | mért indok: miért nem javítható (pl. a nyers angol BDB-szakasz is páratlan, a zárójelszámokkal; nincs egyedi javítási cél) |
+| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT-F241y (F241-K43)`) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `ok_id` + `kulcs`. A kulcs pontos egyezést jelent; több azonos azonosítójú találat (a
+`BDB_KONYVFELOLDAS_csere.tsv` azonos `strong` + `forras_alak` sorai) egy kivételsorral esik ki. **Mit nem mér:** hogy a kivétel indoka
+igaz-e (a beíró felelőssége, a független ellenőr nézi); az elavult kivételt a számláló jelzi, de nem törli.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
