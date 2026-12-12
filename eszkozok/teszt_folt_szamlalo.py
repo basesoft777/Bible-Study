@@ -92,6 +92,23 @@ class OcrTeszt(unittest.TestCase):
         self.assertTrue(FS.heber_ismeretlen('שכינה', self.ALAKOK | {'ינה'}))
 
 
+class K40AdatTeszt(unittest.TestCase):
+    """DT-F241t (F241-K40): a B78 javítósorai után a G2288 sz3 és a G1909 sz8 magyar szövegében nincs fordított héber
+    futam, és a G1286 sz2 betűhibája eltűnt (a javítósorok nélkül bukik)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.hu = FS.thayer_hu(GYOKER)
+        cls.alakok, cls.parok = FS._macula_heber(GYOKER)
+
+    def test_forditott_futam_javitva(self):
+        for k in (('G2288', 'sz3'), ('G1909', 'sz8')):
+            self.assertEqual(FS.heber_forditott_parok(self.hu[k], self.parok), [], k)
+
+    def test_betu_ocr_javitva(self):
+        tok = [FS.massalhangzo(t) for t in FS._heber_tokenek(self.hu[('G1286', 'sz2')])]
+        self.assertNotIn('הפחיר', tok)
+
+
 class NevalakTeszt(unittest.TestCase):
     def test_klasszikus_szerzo_talalat(self):
         for s in ('Diodorus 18, 46', 'Sophocles Antig. 1204', 'Aelian v. h. 5, 4', 'Euripides, Hec. 571'):
