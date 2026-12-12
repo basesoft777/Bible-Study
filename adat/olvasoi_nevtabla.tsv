@@ -328,3 +328,7 @@ bdb_szakszo	forras_j	J: a jahvista forrás, Mózes öt könyvének egyik feltét
 bdb_szakszo	forras_p	P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában	uj
 bdb_szakszo	zaw	Zeitschrift für die alttestamentliche Wissenschaft (ószövetségi szakfolyóirat)	uj
 bdb_szakszo	kat	Die Keilinschriften und das Alte Testament (az ékírásos források és az Ószövetség), 3. kiadás	uj
+ok_leiras_cella	szótári összevető hely, a szó nem áll benne	A szótár a szócikkében idézi a verset, de a szó nem áll benne	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (DT-F241tm12, a szerkesztő döntése)
+ok_cella	a Septuaginta többlete, a héberben nincs seól	A Septuaginta többlete, a héberben nincs seól	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban, a Minősítés és a 3. szakasz táblájának „Indok” cellájában; a TEREMT-001 azonos sorának mintájára (DT-F241tm12 folytatása); DT869: a cella értéke az adatban a végleges alak
+ok_leiras_cella	a Septuaginta többlete, a héberben nincs seól	A görög fordítás ᾍδης-t hoz, a héber szövegben nem a seól áll	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában; a TEREMT-001 azonos okának mintájára (DT-F241tm12 folytatása)
+ok_cella	a Károli-szó itt más szót fordít	A Károli-szó itt más szót fordít	az elutasítási ok címkéje (adat/elutasitasi_okok.tsv) cellakezdő alakban (DT-F241tm12 folytatása, az ALVIL-001 névtábla-lánca)
