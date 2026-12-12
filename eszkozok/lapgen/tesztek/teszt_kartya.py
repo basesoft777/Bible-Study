@@ -639,6 +639,55 @@ class Thayer(unittest.TestCase):
         self.assertGreater(mert, 0)
 
 
+class HelyeinCimke(unittest.TestCase):
+    """DT-F241k (F241-K38): a „A motívum helyein:” címke akkor is áll, ha csak tartomány vagy pont nélküli hely van;
+    az „egyiket sem idézi” csak akkor, ha a szótár a motívum egyik versét sem idézi."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen import bemenet
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=()):
+        import types
+        from lapgen.megjelenites.md import kartya as md_kartya
+        from lapgen.megjelenites.md.iro import Lapiro
+        k = types.SimpleNamespace(helyein=helyein, nem_idezett=nem_idezett, tartomanyban=tartomanyban,
+                                  pont_nelkul=pont_nelkul)
+        iro = Lapiro()
+        md_kartya._helyein(iro, self.ny, k)
+        return iro.kesz()[0].szoveg
+
+    def test_csak_pont_nelkul(self):
+        sor = self._sor(pont_nelkul=(_igehely('1Móz 2:7'),))
+        self.assertTrue(sor.startswith('**A motívum helyein:**'), sor)
+        self.assertNotIn('egyiket sem idézi', sor)
+        self.assertIn('A szótár idézi a verset', sor)
+
+    def test_csak_tartomanyban(self):
+        sor = self._sor(tartomanyban=(_igehely('1Móz 2:7'),))
+        self.assertTrue(sor.startswith('**A motívum helyein:**'), sor)
+        self.assertNotIn('egyiket sem idézi', sor)
+        self.assertIn('verstartomány', sor)
+
+    def test_csak_nem_idezett_megtartja_az_ures_sort(self):
+        sor = self._sor(nem_idezett=(_igehely('1Móz 2:7'),))
+        self.assertIn('egyiket sem idézi', sor)
+        self.assertIn('A szótár nem idézi:', sor)
+
+    def test_minden_ures(self):
+        self.assertEqual(self._sor(), '**A motívum helyein:** a szótár egyiket sem idézi.')
+
+    def test_helyein_es_pont_nelkul_egy_cimke(self):
+        import types
+        from lapgen.szamitas.kartya import PontFajta
+        nev = types.SimpleNamespace(fajta=PontFajta.CSAK_ALAKKENT, szocikk_sorszam=None, bizonytalan=())
+        cs = types.SimpleNamespace(versek=(_igehely('1Móz 1:1'),), nevek=(nev,))
+        sor = self._sor(helyein=(cs,), pont_nelkul=(_igehely('1Móz 2:7'),))
+        self.assertEqual(sor.count('**A motívum helyein:**'), 1, sor)
+        self.assertNotIn('egyiket sem idézi', sor)
+
+
 class KetesPont(unittest.TestCase):
     """Z13, O36 (D55 7.): a kétes jelentéspont egy predikátum; a kártya gyenge jelölése és a 2. tábla jegyzete is ezt
     olvassa, a jegyzet két ága az ok szerint."""

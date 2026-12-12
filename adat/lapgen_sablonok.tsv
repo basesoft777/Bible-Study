@@ -461,6 +461,7 @@ s4.p2.olv.sor.csak_alak.ures	- {jel} — a szótár csak alakot közöl	jel:lath
 s4.p2.olv.sor.kulon	- {jel} *(külön meghatározás nélkül)*	jel:lathato	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein	**A motívum helyein:** {csoportok| · }.	csoportok:lista(lathato)	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein.ures	**A motívum helyein:** a szótár egyiket sem idézi.	-	4.2	bdb_olvasoi_reteg	-
+s4.p2.helyein.cimke	**A motívum helyein:**	-	4.2	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával; DT-F241k, F241-K38)
 s4.p2.helyein.csoport	{versek} → {nevek|; }	versek:lathato, nevek:lista(lathato)	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein.nem_idezi	 A szótár nem idézi: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p2.helyein.tartomany	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg (DT382 (A))	-
