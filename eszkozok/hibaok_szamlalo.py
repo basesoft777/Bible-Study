@@ -65,6 +65,13 @@ SECE_ALSOR_REFERENCIA = (
 # cellájában való előfordulásként számoljuk.
 SIGLA_MINTAK = ('ᵐ5', 'ᵑ6', 'Kt', 'Qr', 'Jastr', 'We', 'Dy')
 SZOTARAK = ('BDB', 'Thayer')
+# A K48 (F241-D20) szűkítése: a mintán (80 tétel, rétegzett, seed 42;
+# naplok/F241_D20_team_jegyzetek/szotari_jel/minta_itelettel.tsv) a 7 645 nyers előfordulásból 0 volt hiba: a
+# forráshű jel, amelyet a megjelenítés felold, nem hiba; a részsztring („Weiss”, „Dyck”) álpozitív. Hiba tehát az
+# a jel, amelyet egyik megjelenítő réteg sem old fel: sem a lapgen `_BDB_CSERE`-je (eszkozok/lapgen/bemenet/kartya.py),
+# sem a BDB-jelmagyarázat (eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv; ez csak a BDB-szöveget oldja fel, a Thayert
+# nem). Az `elavult` sor a lapra nem kerül (SEMA 2.14), nem számít.
+BDB_JELEK_UT = os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver', 'konfig', 'bdb_jelek.tsv')
 
 # A lap-hatásmutató kizárólag frissen generált külső előnézeteket olvas. A három
 # kiadott mérőlap és az ANTROP próbalap szerepel; küszöb alatti ID nincs köztük.
@@ -109,17 +116,20 @@ def lap_utak():
     return utvonalak
 
 
+def minta_helyek(szoveg, minta):
+    """A minta kezdőhelyei: a rövid ASCII sigla teljes szóként, a speciális jelalak szó szerint."""
+    helyek = [t.start() for t in re.finditer(re.escape(minta), szoveg)] if minta else []
+    if minta and minta[0].isascii() and minta[0].isalpha():
+        vege = len(minta)
+        return [i for i in helyek
+                if not (i and szoveg[i - 1].isalpha())
+                and not (i + vege < len(szoveg) and szoveg[i + vege].isalpha())]
+    return helyek
+
+
 def minta_db(szoveg, minta):
     """A rövid ASCII siglát teljes szóként, a speciális jelalakot szó szerint számolja."""
-    if minta and minta[0].isascii() and minta[0].isalpha():
-        db = 0
-        for talalat in re.finditer(re.escape(minta), szoveg):
-            bal = szoveg[talalat.start() - 1] if talalat.start() else ''
-            jobb = szoveg[talalat.end()] if talalat.end() < len(szoveg) else ''
-            if not (bal and bal.isalpha()) and not (jobb and jobb.isalpha()):
-                db += 1
-        return db
-    return szoveg.count(minta)
+    return len(minta_helyek(szoveg, minta))
 
 
 def szamlalo_lapokon(minta):
@@ -155,9 +165,38 @@ def szamlalo_lapokon(minta):
 
 
 # --- (a) Nyers BDB/Thayer szövegkritikai jel/rövidítés a magyar szótári szövegben ---
+def bdb_jelmagyarazat(ut=None):
+    """A BDB-jelmagyarázat (`bdb_jelek.tsv`) jelei; a fájl hiánya hiba (nem néma üres halmaz)."""
+    sorok = tsv_sorok(ut or BDB_JELEK_UT)
+    i_jel = sorok[0].index('jel')
+    return {s[i_jel] for s in sorok[1:] if len(s) > i_jel and s[i_jel]}
+
+
+def lapgen_feloldja(jel):
+    """Igaz, ha a lapgen BDB-cseréje (`kartya._BDB_CSERE`) a jelet önmagában is lecseréli (ᵐ5, ᵑ6, Kt, Qr)."""
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen.bemenet.kartya import _BDB_CSERE
+    return any(rx.sub(uj, jel) != jel for rx, uj in _BDB_CSERE)
+
+
+def feloldott_jelek(szotar, jelmagyarazat):
+    """A szótár szövegében a megjelenítés által feloldott minták: a lapgen-csere mindkét szótárra, a
+    jelmagyarázat csak a BDB-re."""
+    return {m for m in SIGLA_MINTAK if lapgen_feloldja(m) or (szotar == 'BDB' and m in jelmagyarazat)}
+
+
 def szamol_szotari_jel():
-    """Megszámolja a SIGLA_MINTAK minták előfordulását a `forditasok.tsv` `forditas_hu`
-    oszlopában (BDB és Thayer sorok), valamint az összes generált lapon."""
+    """K48 (F241-D20): a SIGLA_MINTAK fel nem oldott, szóhatáros előfordulásai (`minta_db`) a `forditasok.tsv`
+    `forditas_hu` oszlopának nem `elavult` BDB- és Thayer-soraiban. A régi definíció (minden részsztring, minden
+    sor, feloldottak is: 7 645) leltár volt, nem hibaszám. A lapmutató a nyers, szóhatáros előfordulás."""
+    jelmagyarazat = bdb_jelmagyarazat()
+    feloldott = {sz: feloldott_jelek(sz, jelmagyarazat) for sz in SZOTARAK}
+    # A B78 (`adat/szotar_hu_javitas.tsv`) cseréi a lapgen módján (a folt-számláló `javit`-ja): a javítósorral
+    # javított jel nem számít.
+    sys.path.insert(0, ESZKOZOK)
+    import folt_szamlalo as FSZ
+    b78_ut = os.path.join(ADAT, 'szotar_hu_javitas.tsv')
+    jav = FSZ.b78(GYOKER) if os.path.isfile(b78_ut) else {}
     tabla_db = 0
     peldak = []
     ut = os.path.join(ADAT, 'forditasok.tsv')
@@ -167,40 +206,107 @@ def szamol_szotari_jel():
         idx_szotar = fej.index('szotar')
         idx_mezo = fej.index('mezo')
         idx_forditas = fej.index('forditas_hu')
+        idx_allapot = fej.index('allapot')
     except ValueError as e:
         raise RuntimeError('forditasok.tsv fejlece nem tartalmazza a szukseges oszlopot: %s' % e)
     for sor in sorok[1:]:
-        if len(sor) <= max(idx_szotar, idx_mezo, idx_forditas):
+        if len(sor) <= max(idx_szotar, idx_mezo, idx_forditas, idx_allapot):
             continue
         if sor[idx_szotar] not in SZOTARAK:
             continue
-        if sor[idx_mezo] != 'forditas_hu':
+        if sor[idx_mezo] != 'forditas_hu' or sor[idx_allapot] == 'elavult':
             continue
-        forras = sor[idx_forditas]
+        strong = sor[fej.index('strong')]
+        if sor[idx_szotar] == 'Thayer' and re.match(r'^G\d{1,3}$', strong):
+            strong = 'G%04d' % int(strong[1:])
+        forras = FSZ.javit(jav, (sor[idx_szotar], strong, sor[fej.index('jelentes_szam')]), sor[idx_forditas])
         for m in SIGLA_MINTAK:
-            # A D20 adattábla-mércéje a 7 645 nyers jel-előfordulás; a
-            # részsztring-téves találatokat mintavétellel külön dokumentáljuk.
-            tabla_db += forras.count(m)
-        if any(m in forras for m in SIGLA_MINTAK) and len(peldak) < 3:
-            peldak.append('%s %s %s: %s' % (
-                sor[idx_szotar], sor[fej.index('strong')], sor[fej.index('entry_id')],
-                forras[:80].replace('\t', ' ')
-            ))
+            if m in feloldott[sor[idx_szotar]]:
+                continue
+            helyek = minta_helyek(forras, m)
+            tabla_db += len(helyek)
+            if helyek and len(peldak) < 3:
+                i = helyek[0]
+                peldak.append('%s %s %s %s: …%s…' % (
+                    sor[idx_szotar], sor[fej.index('strong')], sor[fej.index('jelentes_szam')], m,
+                    forras[max(0, i - 40):i + 40].replace('\t', ' ')))
     lap_db, lap_peldak = szamlalo_lapokon(SIGLA_MINTAK)
     peldak.extend(lap_peldak[:max(0, 3 - len(peldak))])
     return tabla_db, lap_db, peldak
 
 
 # --- (b) Jelentés nélküli pontcím (B17) ---
+def itelet_tabla(nev, ertelmezo_nev):
+    """Az `adat/<nev>` ítélettábla a lapgen tiszta értelmezőjével (`lapgen.bemenet.szotari.<ertelmezo_nev>`; hibánál
+    BemenetHiba, nem néma {}); a tábla hiánya: {}."""
+    ut = os.path.join(ADAT, nev)
+    if not os.path.isfile(ut):
+        return {}
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen.bemenet import szotari
+    with open(ut, encoding='utf-8') as f:
+        return getattr(szotari, ertelmezo_nev)(f.read())
+
+
+# A nem hiba, nem nulla tételek (DT-F241tm1, DT-F241tm6): okonként a legutóbbi mérés név szerinti listája; a kimenet
+# külön „nyitott” sorban adja.
+NYITOTT = {}
+
+
+def pontcim_jeloltek():
+    """A B17 jelöltjei a teljes BDB-szakasztáblán (a 2026-12-11-i leltár szabálya,
+    naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv fejléce): `kategoria=illeszkedik`, nem üres `szoveg_hu`,
+    az `utvonal` nem cím/fej, nincs kézi szakaszcímke (`szotar_szakasz_cimke.tsv`), és a generátor glosszaszabálya
+    (`lapgen.bemenet.kartya_lap._szakasz_glossza`) üres glosszát ad: [(strong, sorszam, bdb_id, utvonal, jel)]."""
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen.bemenet import kartya_lap
+    cimke = {(s[1], s[3]) for s in tsv_sorok(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:]
+             if len(s) > 3 and s[0] == 'BDB'}
+    sorok = tsv_sorok(os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
+    i = {k: n for n, k in enumerate(sorok[0])}
+    ki = []
+    for s in sorok[1:]:
+        if len(s) <= i['szoveg_hu'] or s[i['kategoria']] != 'illeszkedik' or not s[i['szoveg_hu']].strip():
+            continue
+        ut = s[i['utvonal']]
+        if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
+            continue
+        if not kartya_lap._szakasz_glossza(s[i['jel']], None, s[i['szoveg_hu']], False):
+            ki.append((s[i['strong']], s[i['sorszam']], s[i['bdb_id']], ut, s[i['jel']]))
+    return ki
+
+
 def szamol_pontcim():
-    """A B17 a renderelt pontcím jelentésének hiánya; a TSV-marker join nem méri."""
-    raise NotImplementedError(
-        'A B17 teljes mérőszabálya még nincs meg: a marker-join 0, de nem fedi '
-        'a pontcím-generátor hibáit. Négy F286-címhiány javítva és a négy '
-        'előnézeten visszaellenőrizve; hat új, szó szerinti morfológiai glossza '
-        'kinyerése javítva. A 479 glossza nélküli forrássor nem hibaszám; ez '
-        'nem teljes adattáblás mérés.'
-    )
+    """B17 (jelentés nélküli pontcím), DT-F241tm6 (c): a jelöltek (`pontcim_jeloltek`) a pontcím-ítélettábla
+    (`adat/pontcim_itelet.tsv`, SEMA 2.96, kulcs strong + sorszam) szerint: `hiba` → hiba; `alak_szerkezeti` → kizárva;
+    `kontextusfuggo`, `nem_eldontheto` → nyitott (név szerint). Amíg van besorolatlan jelölt, a mért szám a jelöltek
+    száma, „jelölt, nem hibaszám” jelöléssel (a példák első eleme); a tanú (`bdb_id`, `utvonal`) eltérése és a
+    jelöltlistán kívüli ítéletsor elavult sorként jelenik meg."""
+    jeloltek = pontcim_jeloltek()
+    itelet = itelet_tabla('pontcim_itelet.tsv', 'pontcim_itelet_ertelmez')
+    hiba, nyitott, besorolatlan, elavult = [], [], [], []
+    kulcsok = set()
+    for strong, sorszam, bdb_id, ut, jel in jeloltek:
+        kulcsok.add((strong, sorszam))
+        nev = '%s|%s %s' % (strong, sorszam, ut)
+        t = itelet.get((strong, sorszam))
+        if t is None:
+            besorolatlan.append(nev)
+            continue
+        if (t[0], t[1]) != (bdb_id, ut):
+            elavult.append(nev + ' (tanú: %s %s)' % (t[0], t[1]))
+            continue
+        if t[3] == 'hiba':
+            hiba.append(nev)
+        elif t[3] in ('kontextusfuggo', 'nem_eldontheto'):
+            nyitott.append(nev + ' [%s]' % t[3])
+    elavult += ['%s|%s (nem jelölt)' % k for k in itelet if k not in kulcsok]
+    NYITOTT[OK_PONTCIM] = nyitott
+    fej = 'jeloltek=%d; hiba=%d; nyitott=%d; besorolatlan=%d; elavult_itelet=%d' % (
+        len(jeloltek), len(hiba), len(nyitott), len(besorolatlan), len(elavult))
+    if besorolatlan or elavult:
+        return len(jeloltek), None, ['jelölt, nem hibaszám: ' + fej] + (elavult + besorolatlan)[:2]
+    return len(hiba), None, [fej] + hiba[:2]
 
 
 def szamol_pontcim_marker():
@@ -396,22 +502,103 @@ def szamol_sece_homonim_alsor():
     return tabla_db, lap_db, [kozos] + peldak[:2]
 
 
-def szamol_sece_homonim():
-    """A SECE homonim alsorainak gépi mintája nem egyértelmű.
+_GLOSSZA_SZO_RX = re.compile(r'[a-z]+')
+_GLOSSZA_TOLTELEK = frozenset(('to', 'be', 'a', 'an', 'the', 'of', 'oneself', 's'))
 
-    A korábbi jegyzet 1 597 jelöltpárja nem reprodukálható, mert a jelöltképzés
-    szabálya nincs dokumentálva. A 39 Macula_heber táblában 14 990 különböző,
-    nem üres G–H Strong-pár található; ez a tág nyers jelölthalmaz sem
-    homonim- vagy hibaszám. A méréshez forrásszintű B15 alsor-hozzárendelési
-    szabály kell.
-    """
-    raise NotImplementedError(
-        'SECE homonim alsor: nem merheto; az atadojegyzet 1 597 jeloltparja '
-        'nem reprodukalhato. A 39 Macula_heber tablaban 14 990 kulonbozo, '
-        'nem ures G-H Strong-par van, de ez sem hibaszam. B15 alsorhoz '
-        'forrasolt G-H hozzarendeles nelkul a meresi mezok uresen maradnak, '
-        'nem nullakent.'
-    )
+
+def glossza_tovek(glossza):
+    """Egy B15-glossza (`glossza_en`) változatai szótőként: a `/ : ; ,` szerint bontva, a zárójeles rész, a töltelékszó
+    („to”, „the” …) nélkül; a 3 betűnél hosszabb szó végső e/y/d-je levágva (dry ~ dried, profane ~ profaning)."""
+    ki = []
+    for v in re.split(r'[/:;,]', re.sub(r'\[[^\]]*\]|\([^)]*\)', '', glossza.lower())):
+        szavak = [w for w in _GLOSSZA_SZO_RX.findall(v) if w not in _GLOSSZA_TOLTELEK]
+        if szavak:
+            ki.append(tuple(w[:-1] if len(w) > 3 and w[-1] in 'eyd' else w for w in szavak))
+    return ki
+
+
+def glossza_illik(tovek, token_szavak):
+    """Igaz, ha a glossza valamelyik változatának minden szótöve a token-glossza egy szavának eleje."""
+    return any(all(any(t.startswith(sz) for t in token_szavak) for sz in v) for v in tovek)
+
+
+def _lexema_fej(glossza):
+    v = glossza_tovek(glossza.split(':')[0])
+    return v[0] if v else ()
+
+
+def sece_homonim_jeloltek():
+    """A SECE homonim-alsor jelöltjei a teljes adaton (DT-F241tm6 (a)): (G, H) pár, ha (1) a SECE G-szócikkének héber
+    listája tartalmazza a H valamelyik Macula-lemmáját (mássalhangzókra); (2) H-nak több B15-alsora van, és pontosan
+    egy fő (`fo=igen`); (3) a teljes Macula G–H tokenjeinek glosszái közül egy NEM fő, más lexémájú alsor (a `:` előtti
+    fej eltér a főétől: a fő lexéma alpontja nem homonim) glosszájára több token illik, mint a főére. A jelölt alsora a
+    legtöbb tokenű ilyen alsor. [(G, H, alsor_entry_id, fo_entry_id, token_db, alsor_db, fo_db)]."""
+    sys.path.insert(0, ESZKOZOK)
+    import folt_szamlalo as FSZ
+    import lxx_strong_javitas as LXJ
+    sorok = tsv_sorok(os.path.join(ADAT, 'glosszak_heber_hu.tsv'))
+    i = {k: n for n, k in enumerate(sorok[0])}
+    alsor = {}
+    for s in sorok[1:]:
+        alsor.setdefault(s[i['strong']], []).append((s[i['entry_id']], s[i['glossza_en']], s[i['fo']] == 'igen'))
+    tobb = {h for h, a in alsor.items() if len(a) > 1}
+    token = {}
+    lemma = {}
+    for r, g, _jv in LXJ.macula_tokenek(KONK, LXJ.javitasok(GYOKER)):
+        h = r.get('strong', '')
+        if h not in tobb:
+            continue
+        lemma.setdefault(h, set()).add(FSZ.massalhangzo(r.get('lemma', '')))
+        if g:
+            szavak = tuple(_GLOSSZA_SZO_RX.findall(r.get('gloss', '').lower().replace('_', ' ')))
+            c = token.setdefault((g, h), {})
+            c[szavak] = c.get(szavak, 0) + 1
+    rx = re.compile(r'\sHebrew:\s(.*?)\sDerivation:')
+    sece = {}
+    for s in tsv_sorok(os.path.join(KONK, 'SECE_G_teljes.tsv'))[1:]:
+        m = rx.search(' ' + s[2] + ' ') if len(s) > 2 and re.match(r'^G\d{4}$', s[0]) else None
+        if m:
+            sece[s[0]] = {FSZ.massalhangzo(e.strip()) for e in m.group(1).split(',')}
+    ki = []
+    for (g, h), c in sorted(token.items()):
+        if not lemma.get(h, set()) & sece.get(g, set()):
+            continue
+        fo = [a for a in alsor[h] if a[2]]
+        if len(fo) != 1:
+            continue
+        fo = fo[0]
+
+        def db(glossza):
+            tv = glossza_tovek(glossza)
+            return sum(n for szavak, n in c.items() if glossza_illik(tv, szavak))
+        fo_db = db(fo[1])
+        mas = [(db(gl), e) for e, gl, f in alsor[h] if not f and _lexema_fej(gl) != _lexema_fej(fo[1])]
+        mas = sorted((m for m in mas if m[0] > fo_db), key=lambda m: (-m[0], m[1]))
+        if mas:
+            ki.append((g, h, mas[0][1], fo[0], sum(c.values()), mas[0][0], fo_db))
+    return ki
+
+
+def szamol_sece_homonim():
+    """SECE homonim-alsor (DT-F241tm6 (b)): hiba = jelölt (`sece_homonim_jeloltek`) − a B81-ben feloldott (G, H) pár
+    − az ítélettábla (`adat/sece_homonim_itelet.tsv`, SEMA 2.95, kulcs G + H + a jelölt alsora) `nem_hiba` sora; a
+    `nem_eldontheto` nem hiba és nem nulla: név szerint a nyitott sorban. A lapmutató nincs (a B81-es párok lapmérése
+    a `sece_homonim_alsor` ok)."""
+    feloldott = {(g, h) for g, h, _e in b81_sorok()}
+    itelet = itelet_tabla('sece_homonim_itelet.tsv', 'sece_homonim_itelet_ertelmez')
+    hiba, nyitott = [], []
+    jeloltek = sece_homonim_jeloltek()
+    for g, h, e, fo, n, n_alsor, n_fo in jeloltek:
+        if (g, h) in feloldott:
+            continue
+        nev = '%s|%s→%s (fő %s; token %d, alsor %d, fő %d)' % (g, h, e, fo, n, n_alsor, n_fo)
+        t = (itelet.get((g, h, e)) or ('',))[0]
+        if t == 'nem_hiba':
+            continue
+        (nyitott if t == 'nem_eldontheto' else hiba).append(nev)
+    NYITOTT[OK_SECE_HOMONIM] = nyitott
+    return len(hiba), None, ['jelöltek=%d; B81-ben feloldott=%d; nyitott=%d' % (
+        len(jeloltek), sum(1 for j in jeloltek if (j[0], j[1]) in feloldott), len(nyitott))] + hiba[:2]
 
 
 # --- Fő futtatás ---
@@ -470,6 +657,10 @@ def ir_egy_ok(ok_nev, fajl=None):
         # A D20 mércéje az adattábla teljes okonkénti száma. A kizárólag
         # laphatás-jelölt számlálónál a lap_db kerül utolsó értékként; a két
         # mérték soha nem adódik össze.
+        if ok_nev in NYITOTT:
+            for t in NYITOTT[ok_nev]:
+                out.write('nyitott: %s\n' % t)
+            out.write('%s nyitott: %d\n' % (ok_nev, len(NYITOTT[ok_nev])))
         vegso = tabla_db if tabla_db is not None else lap_db
         if vegso is not None:
             out.write('%d\n' % vegso)

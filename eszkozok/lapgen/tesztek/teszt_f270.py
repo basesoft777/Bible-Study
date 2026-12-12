@@ -268,7 +268,7 @@ def _talalatok(fajta, sorok, szo_all=None, versek=None):
 
 class F_Szerkezet(unittest.TestCase):
     def test_tizenot_fajta(self):
-        self.assertEqual(len(hibafajta.FAJTAK), 31)   # 16–21.: F270 (teszt_f270_e); 22–31.: F278 (teszt_f278_d)
+        self.assertEqual(len(hibafajta.FAJTAK), 33)   # 16–21.: F270 (teszt_f270_e); 22–31.: F278 (teszt_f278_d); 32–33.: F241-D20 (teszt_hibafajta_d20)
         self.assertEqual([f[0] for f in hibafajta.FAJTAK[11:15]],
                          ['NEM_ALLO_SZO', 'SZO_VERSSZAM', 'HAMIS_MASIK', 'PONT_HOZZARENDELES'])
 

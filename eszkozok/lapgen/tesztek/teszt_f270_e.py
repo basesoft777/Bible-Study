@@ -42,7 +42,7 @@ def _t(fajta, sorok, **hivo):
 
 class E_Szerkezet(unittest.TestCase):
     def test_harmincegy_fajta(self):
-        self.assertEqual(len(hibafajta.FAJTAK), 31)   # a 22–31. fajta: F278 (teszt_f278_d)
+        self.assertEqual(len(hibafajta.FAJTAK), 33)   # a 22–31. fajta: F278 (teszt_f278_d); 32–33.: F241-D20 (teszt_hibafajta_d20)
         self.assertEqual([f[0] for f in hibafajta.FAJTAK[15:21]],
                          ['HOMOGRAF_SZOLAP', 'CSALAD_PONTOS', 'ZARO_CSALAD', 'MARK_MOTIVUMVERS',
                           'EREDET_GYOK', 'IRAS_NELKUL'])

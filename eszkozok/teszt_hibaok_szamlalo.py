@@ -2,12 +2,14 @@
 # -*- coding: utf-8 -*-
 """teszt_hibaok_szamlalo.py -- F241-D20: a `hibaok_szamlalo.py` egységtesztje.
 
-Szintetikus TSV- és lap-mappákon ellenőrzi a három ok számlálóját:
-- (a) szotari_jel: mintaillesztés a forditasok.tsv `forditas_hu` oszlopában
-  és a lapokon.
-- (b) pontcim: a `bdb_szakasz_hu.tsv` jelöletlen sorai (kategoria = jelolo_nelkul,
-  utvonal = 'cim' vagy '-/N/-', szoveg_hu üres).
-- (c) sece_homonim: NotImplementedError, ha a függvény a SECE táblán fut.
+Szintetikus TSV- és lap-mappákon ellenőrzi az okok számlálóit:
+- (a) szotari_jel (K48): a fel nem oldott, szóhatáros jel a nem elavult BDB/Thayer `forditas_hu` sorokban, a B78
+  után; a lapokon a nyers, szóhatáros előfordulás.
+- (b) pontcim (DT-F241tm6 (c)): a jelöltek a pontcím-ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem
+  hibaszám”.
+- (c) sece_homonim (DT-F241tm6 (b)): jelölt − B81 − nem_hiba; a nem_eldontheto nyitott.
+- (d) a B81 két oka; a folt_szamlalo.py SECE-HEBER-BETUCSERE része (B82-tábla nyers kulccsal, S1/VALTOZAT,
+  ítélettábla, DT-F241tm1).
 
 A teszt ideiglenes mappát épít, és a `hibaok_szamlalo` modul `GYOKER`,
 `ADAT`, `KONK`, `LEXIKON`, `PROBA` konstansait monkey-patcheli, így a
@@ -89,10 +91,46 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         ])
         self._ir_lapok()
         tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
-        # Kt (1) + Qr (1) + Jastr (1) + We (1) = 4 a táblában; a TBESG-sor nem számít
-        self.assertEqual(tabla_db, 4)
+        # K48: a BDB Kt/Qr-ját a lapgen-csere feloldja; a Thayer Jastr/We-jét semmi (a jelmagyarázat csak BDB):
+        # 2 a táblában (a régi, nyers definíció 4-et adott); a TBESG-sor nem számít
+        self.assertEqual(tabla_db, 2)
         self.assertEqual(lap_db, 0)
-        self.assertEqual(len(peldak), 2)  # két forrás-sorból jönnek a példák
+        self.assertEqual(len(peldak), 2)  # a Thayer-sor két jele
+
+    def _ir_jelek(self, jelek):
+        ut = os.path.join(self.root, 'bdb_jelek.tsv')
+        _ir(ut, '# x\njel\tfeloldas\tcsoport\tproveniencia\tolvasoi\n'
+            + ''.join('%s\tf\tszerző\tmanual\t\n' % j for j in jelek))
+        regi = HS.BDB_JELEK_UT
+        HS.BDB_JELEK_UT = ut
+        self.addCleanup(setattr, HS, 'BDB_JELEK_UT', regi)
+
+    def test_a_k48_jelmagyarazat_hianya_hiba(self):
+        # A jelmagyarázatban nem álló BDB-sigla hiba; a felvett nem (Dy: a K48 mintájának „c” ítélete).
+        self._ir_forditasok(['BDB\tH0001\tH0001\tsz1\tforditas_hu\th\tolv. Dy Che We szerint\tsonnet\t\t\t\t'])
+        self._ir_jelek(['We', 'Che'])
+        self.assertEqual(HS.szamol_szotari_jel()[0], 1)
+        self._ir_jelek(['We', 'Che', 'Dy'])
+        self.assertEqual(HS.szamol_szotari_jel()[0], 0)
+
+    def test_a_k48_b78_javitas_kivon(self):
+        # A B78 javítósora a lapgen módján javít: utána a jel nem számít (a B78 nélkül 1).
+        self._ir_jelek([])
+        self._ir_forditasok(['Thayer\tG647\tG647\tsz4\tforditas_hu\th\tLightfoot, We egy másolata.\tsonnet\t\t\t\t'])
+        self.assertEqual(HS.szamol_szotari_jel()[0], 1)
+        _ir(os.path.join(HS.ADAT, 'szotar_hu_javitas.tsv'),
+            'szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n'
+            'Thayer\tG0647\tsz4\tWe egy másolata\tközöljük egy másolatát\n')
+        self.assertEqual(HS.szamol_szotari_jel()[0], 0)
+
+    def test_a_k48_reszsztring_es_elavult_nem_szamit(self):
+        # A régi `forras.count` itt 3-at adott: Weiss, Dyck (részsztring) és az elavult sor Dy-ja.
+        self._ir_jelek([])
+        self._ir_forditasok([
+            'BDB\tH0001\tH0001\tsz1\tforditas_hu\th\tWeiss és Van Dyck szerint\tsonnet\t\t\t\t',
+            'BDB\tH0001\tH0001\tsz2\tforditas_hu\th\tolv. Dy szerint\telavult\t\t\t\t',
+        ])
+        self.assertEqual(HS.szamol_szotari_jel()[0], 0)
 
     def test_a_talalat_a_lapon(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
@@ -110,30 +148,8 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(tabla_db, 0)
         self.assertEqual(lap_db, 0)
 
-    # --- (b) pontcim
-    def test_b_pontcim_nem_merheto_a_vart_allapot(self):
-        # A B17 teljes mérőszabálya hiányzik: a nem mérhetőség a várt állapot
-        # (NotImplementedError), nem 0 -- a marker-join 0-ja nem pontcím-mérés.
-        self._ir_bdb([
-            'H0001\t1\tBDB17\t\t\tcim\t\tjelolo_nelkul\t\t\t\t\thash\tscope=H0001',
-        ])
-        with self.assertRaises(NotImplementedError):
-            HS.szamol_pontcim()
-
-    def test_b_pontcim_nem_merheto_talalat_nelkul_sem_nulla(self):
-        self._ir_bdb([
-            'H0001\t1\tBDB17\t\t\t-/1/-\t1\tilleszkedik\t1\t100\t50\tszöveg\thash\tscope=H0001',
-        ])
-        with self.assertRaises(NotImplementedError):
-            HS.szamol_pontcim()
-
-    # --- (c) sece_homonim
-    def test_c_notimplemented(self):
-        # A SECE homonim számláló mindig NotImplementedError-t dob, amíg a
-        # szerkesztői döntés meg nem születik a homonim fogalmáról.
-        self._ir_lap('BARMELY.md', 'H1200 szócikk')
-        with self.assertRaises(NotImplementedError):
-            HS.szamol_sece_homonim()
+    # --- (b) pontcim, (c) sece_homonim: a DT-F241tm6 óta mérnek (a régi NotImplementedError-tesztek helyett l. lent:
+    # test_pontcim_*, test_sece_homonim_*).
 
     # --- (d) B81: sece_homonim_g1311_h2254 és sece_homonim_alsor
     def _valos_adat(self):
@@ -229,6 +245,87 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(lap_db, 0)
         self.assertEqual(len(peldak), 3)
 
+    # --- pontcim (DT-F241tm6 (c)): ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem hibaszám”
+    def _pontcim(self, jeloltek, itelet_sorok):
+        regi = HS.pontcim_jeloltek
+        HS.pontcim_jeloltek = lambda: jeloltek
+        self.addCleanup(setattr, HS, 'pontcim_jeloltek', regi)
+        _ir(os.path.join(HS.ADAT, 'pontcim_itelet.tsv'),
+            '# x\nstrong\tsorszam\tbdb_id\tutvonal\tpontcim_alak\titelet\tindoklas\tproveniencia\n'
+            + ''.join('%s\t%s\t%s\t%s\tcím\t%s\tteszt\tmanual\n' % s for s in itelet_sorok))
+        return HS.szamol_pontcim()
+
+    def test_pontcim_iteletek(self):
+        j = [('H0001', '1', 'BDB1', 'Qal/-/-', 'Qal'), ('H0001', '2', 'BDB1', '-/2/-', '2'),
+             ('H0002', '3', 'BDB2', '-/1/-', '1'), ('H0003', '4', 'BDB3', '-/1/-', '1')]
+        tabla, lap, peldak = self._pontcim(j, [('H0001', '1', 'BDB1', 'Qal/-/-', 'hiba'),
+                                               ('H0001', '2', 'BDB1', '-/2/-', 'alak_szerkezeti'),
+                                               ('H0002', '3', 'BDB2', '-/1/-', 'kontextusfuggo'),
+                                               ('H0003', '4', 'BDB3', '-/1/-', 'nem_eldontheto')])
+        self.assertEqual(tabla, 1)
+        self.assertEqual(len(HS.NYITOTT[HS.OK_PONTCIM]), 2)
+        self.assertNotIn('jelölt, nem hibaszám', peldak[0])
+
+    def test_pontcim_besorolatlan_jelolt_nem_hibaszam(self):
+        j = [('H0001', '1', 'BDB1', 'Qal/-/-', 'Qal'), ('H0001', '2', 'BDB1', '-/2/-', '2')]
+        tabla, _lap, peldak = self._pontcim(j, [('H0001', '1', 'BDB1', 'Qal/-/-', 'hiba')])
+        self.assertEqual(tabla, 2)
+        self.assertTrue(peldak[0].startswith('jelölt, nem hibaszám'))
+
+    def test_pontcim_elavult_tanu(self):
+        # A tanú (utvonal) eltér: elavult ítéletsor, a szám jelölt marad.
+        j = [('H0001', '1', 'BDB1', 'Qal/-/-', 'Qal')]
+        tabla, _lap, peldak = self._pontcim(j, [('H0001', '1', 'BDB1', 'Niph`al/-/-', 'hiba')])
+        self.assertEqual(tabla, 1)
+        self.assertIn('elavult_itelet=1', peldak[0])
+
+    # --- sece_homonim (DT-F241tm6 (b)): jelölt − B81 − nem_hiba; nem_eldontheto nyitott
+    def _homonim_adat(self, itelet_sorok=(), b81=()):
+        _ir(os.path.join(HS.ADAT, 'lxx_strong_javitas.tsv'),
+            'alak_norm\thibas_strong\thelyes_strong\tok\tindok\tproveniencia\n')
+        _ir(os.path.join(HS.ADAT, 'glosszak_heber_hu.tsv'),
+            'strong\tentry_id\tkapcsolat\tfo\tglossza_en\tforras_hash\tglossza_hu\tallapot\tmodell\tdatum\tmegjegyzes\n'
+            'H2896\tH2896A\t\tigen\tpleasant\th\tkellemes\ts\tm\td\t\n'
+            'H2896\tH2896B\t\t\tgood\th\tjó\ts\tm\td\t\n'
+            'H7218\tH7218A\t\tigen\thead\th\tfej\ts\tm\td\t\n'
+            'H7218\tH7218I\t\t\thead: top\th\tcsúcs\ts\tm\td\t\n')
+        lemma_tob, lemma_ros = 'טוב', 'ראש'
+        _ir(os.path.join(HS.KONK, 'Macula_heber_Proba.tsv'),
+            'lemma\tstrong\tgloss\tgorog_lxx\tgorog_strong\n'
+            + '%s\tH2896\t[is].good\tx\tG0018\n' % lemma_tob * 3
+            + '%s\tH7218\ttop\tx\tG2776\n' % lemma_ros * 3)
+        _ir(os.path.join(HS.KONK, 'SECE_G_teljes.tsv'),
+            'Strong_padded\tStrong_eredeti\tTeljes_szocikk\n'
+            'G0018\tG18\tx Hebrew: %s Derivation: y\nG2776\tG2776\tx Hebrew: %s Derivation: y\n' % (lemma_tob, lemma_ros))
+        _ir(os.path.join(HS.ADAT, 'sece_homonim_alsor.tsv'),
+            'gorog_strong\theber_strong\tb15_entry_id\tforras\tindok\n' + ''.join('%s\t%s\t%s\tf\ti\n' % b for b in b81))
+        _ir(os.path.join(HS.ADAT, 'sece_homonim_itelet.tsv'),
+            '# x\ngorog_strong\theber_strong\tb15_entry_id\titelet\tindoklas\tproveniencia\n'
+            + ''.join('%s\t%s\t%s\t%s\tteszt\tmanual\n' % s for s in itelet_sorok))
+
+    def test_sece_homonim_jelolt_es_fo_lexema_alpontja(self):
+        # G0018–H2896: a tokenek a „good” (H2896B) alsorra illenek, a fő „pleasant”-re nem: jelölt.
+        # G2776–H7218: a „head: top” a fő lexéma alpontja, nem homonim: nem jelölt.
+        self._homonim_adat()
+        jeloltek = HS.sece_homonim_jeloltek()
+        self.assertEqual([(j[0], j[1], j[2]) for j in jeloltek], [('G0018', 'H2896', 'H2896B')])
+        self.assertEqual(HS.szamol_sece_homonim()[0], 1)
+
+    def test_sece_homonim_nem_hiba_kizar_nem_eldontheto_nyitott_b81_feloldva(self):
+        self._homonim_adat(itelet_sorok=[('G0018', 'H2896', 'H2896B', 'nem_hiba')])
+        self.assertEqual(HS.szamol_sece_homonim()[0], 0)
+        self._homonim_adat(itelet_sorok=[('G0018', 'H2896', 'H2896B', 'nem_eldontheto')])
+        self.assertEqual(HS.szamol_sece_homonim()[0], 0)
+        self.assertEqual(len(HS.NYITOTT[HS.OK_SECE_HOMONIM]), 1)
+        self._homonim_adat(b81=[('G0018', 'H2896', 'H2896B')])
+        self.assertEqual(HS.szamol_sece_homonim()[0], 0)
+
+    def test_glossza_tovek(self):
+        self.assertEqual(HS.glossza_tovek('to plow/plot'), [('plow',), ('plot',)])
+        self.assertTrue(HS.glossza_illik(HS.glossza_tovek('to profane'), ('profaning',)))
+        self.assertTrue(HS.glossza_illik(HS.glossza_tovek('to dry'), ('it', 'will', 'become', 'dry')))
+        self.assertFalse(HS.glossza_illik(HS.glossza_tovek('to destroy'), ('it', 'will', 'become', 'dry')))
+
     # --- Segédfüggvények
     def test_prov_sor(self):
         s = HS.prov_sor('adat+lex', 'eszkozok/hibaok_szamlalo.py', ts='2026-12-10T00:00:00Z')
@@ -241,6 +338,109 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
     def test_iras_ts(self):
         ts = HS.iras_ts()
         self.assertRegex(ts, r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$')
+
+
+# --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
+import folt_szamlalo as FS  # noqa: E402
+
+# Héber alakok kódpontokkal (CLAUDE.md „Shell”): ע/א + qamec, lamed, he.
+H_ALA_HIBAS = 'עָלָה'      # forrásbeli hibás alak (ajin)
+H_ALA_JO = 'אָלָה'         # a Macula lemmája (alef)
+H_KALA = 'כָּלָה'      # kaf + qamec + dages (NFC-sorrend)
+H_BALA_NEM_NFC = 'בָּלָה'  # bet + dages + qamec: NEM NFC
+H_BALA_NFC = 'בָּלָה'
+
+
+class SeceBetucsereTeszt(unittest.TestCase):
+    """Szintetikus gyökér: Macula-token, SECE-sor, B82-tábla; a számláló a gyökér `adat/`, `konkordancia/` fájljait
+    olvassa."""
+
+    def setUp(self):
+        self.gy = tempfile.mkdtemp(prefix='sece_bc_')
+        _ir(os.path.join(self.gy, 'adat', 'lxx_strong_javitas.tsv'),
+            'alak_norm\thibas_strong\thelyes_strong\tok\tindok\tproveniencia\n')
+
+    def tearDown(self):
+        shutil.rmtree(self.gy, ignore_errors=True)
+
+    def _macula(self, tokenek):
+        sorok = ['lemma\tstrong\tgorog_lxx\tgorog_strong'] + ['\t'.join(t) for t in tokenek]
+        _ir(os.path.join(self.gy, 'konkordancia', 'Macula_heber_Proba.tsv'), '\n'.join(sorok) + '\n')
+
+    def _sece(self, sorok):
+        _ir(os.path.join(self.gy, 'konkordancia', 'SECE_G_teljes.tsv'),
+            'Strong_padded\tStrong_eredeti\tTeljes_szocikk\n'
+            + ''.join('%s\t%s\tx Hebrew: %s Derivation: y\n' % (g, g, ', '.join(h)) for g, h in sorok))
+
+    def _tabla(self, sorok):
+        _ir(os.path.join(self.gy, 'adat', 'sece_javitas.tsv'),
+            '# megjegyzés\nstrong\tforras_alak\tjavitott_alak\tindoklas\tproveniencia\n'
+            + ''.join('%s\t%s\t%s\tteszt\tmanual\n' % s for s in sorok))
+
+    def test_tabla_nelkul_jelolt(self):
+        self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671')])
+        self._sece([('G2671', [H_ALA_HIBAS])])
+        self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 1)
+
+    def test_b82_tabla_javit(self):
+        # A régi út a `szotari.py` `_SECE_JAVITAS`-át olvasta; a tábla nélkül itt 1 lenne.
+        self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671')])
+        self._sece([('G2671', [H_ALA_HIBAS])])
+        self._tabla([('G2671', H_ALA_HIBAS, H_ALA_JO)])
+        self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), [])
+
+    def test_nfc_kulcs_nem_javit(self):
+        # A forrás nem-NFC alakot hordoz, a tábla kulcsa NFC: a generátor nyersen hasonlít, így nem javít;
+        # a számláló sem számolhatja javítottnak (a régi `nfc(elem)`-kulcs 0-t adott volna).
+        self.assertNotEqual(H_BALA_NEM_NFC, H_BALA_NFC)
+        self._macula([(H_KALA, 'H3615', 'x', 'G2664')])
+        self._sece([('G2664', [H_BALA_NEM_NFC])])
+        self._tabla([('G2664', H_BALA_NFC, H_KALA)])
+        self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 1)
+        self._tabla([('G2664', H_BALA_NEM_NFC, H_KALA)])
+        self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), [])
+
+    def test_s1_kizarva(self):
+        # A Macula-alak maga is a SECE-lista eleme: külön tétel, nem betűcsere (a régi definíció 1-et adott).
+        self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671')])
+        self._sece([('G2671', [H_ALA_HIBAS, H_ALA_JO])])
+        jeloltek = FS.sece_betucsere_jeloltek(self.gy)
+        self.assertEqual([ok for _j, ok in jeloltek], ['S1'])
+        self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), [])
+
+    def _itelet(self, sorok):
+        _ir(os.path.join(self.gy, 'adat', 'sece_betucsere_itelet.tsv'),
+            '# megjegyzés\nstrong\tsece_alak\tmacula_alak\titelet\tindoklas\tproveniencia\n'
+            + ''.join('%s\t%s\t%s\t%s\tteszt\tmanual\n' % s for s in sorok))
+
+    def test_itelet_nem_hiba_kizar_nem_eldontheto_nyitott(self):
+        # DT-F241tm1: a nem_hiba kizár; a nem_eldontheto nem hiba, de nem is nulla: név szerint a nyitott sorban.
+        self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671'), (H_KALA, 'H3615', 'x', 'G2664')])
+        self._sece([('G2671', [H_ALA_HIBAS]), ('G2664', [H_BALA_NFC])])
+        self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 2)
+        self._itelet([('G2671', H_ALA_HIBAS, FS.massalhangzo(H_ALA_JO), 'nem_hiba'),
+                      ('G2664', H_BALA_NFC, FS.massalhangzo(H_KALA), 'nem_eldontheto')])
+        self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), [])
+        nyitott = FS.nyitott_sece_heber_betucsere(self.gy)
+        self.assertEqual(len(nyitott), 1)
+        self.assertTrue(nyitott[0].startswith('G2664: ' + H_BALA_NFC))
+
+    def test_itelet_nyers_kulcs(self):
+        # A nem-NFC forráselemre csak a nyers kulcsú ítélet illik; az NFC-kulcsú nem zár ki.
+        self._macula([(H_KALA, 'H3615', 'x', 'G2664')])
+        self._sece([('G2664', [H_BALA_NEM_NFC])])
+        self._itelet([('G2664', H_BALA_NFC, FS.massalhangzo(H_KALA), 'nem_hiba')])
+        self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 1)
+
+    def test_valtozat_teljes_maculan(self):
+        lemma_strong = {'שימ': {'H7760'}, 'חטאת': {'H2403'},
+                        'חטאה': {'H2401'}}
+        # ו/י, a SECE-alak egyetlen Macula-lemma sem: változat.
+        self.assertTrue(FS.sece_valtozat('שומ', 'שימ', lemma_strong))
+        # ת/ה, de a SECE-alak másik Strong-számú Macula-lemma: nem igazolt, bent marad.
+        self.assertFalse(FS.sece_valtozat('חטאה', 'חטאת', lemma_strong))
+        # Más betűpár (א/ע): soha nem változat.
+        self.assertFalse(FS.sece_valtozat('עלה', 'אלה', {}))
 
 
 if __name__ == '__main__':

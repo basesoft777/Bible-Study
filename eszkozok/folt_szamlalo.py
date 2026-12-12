@@ -240,27 +240,66 @@ def ok_bdb_zarojel(gy):
     return [st for st, r in sorted(szocikk.items()) if zarojel_hibak(' '.join(t for _n, t in sorted(r)))]
 
 
-def ok_sece_heber_betucsere(gy):
-    """A SECE görög kötetének héber megfelelője egy betűben eltér attól a szótól, amelyhez a Macula a görög szót
-    illeszti, és ehhez a görög szóhoz a Macula maga egyszer sem illeszti (κατάρα: עָלָה ↔ אָלָה). A lapgenerátor
-    `_SECE_JAVITAS` cseréjével mér."""
-    sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
-    javitas = {}
-    if os.path.isfile(os.path.join(gy, 'eszkozok', 'lapgen', 'bemenet', 'szotari.py')):
-        spec = importlib.util.spec_from_file_location('szotari_gy', os.path.join(gy, 'eszkozok', 'lapgen', 'bemenet', 'szotari.py'))
-        try:
-            m = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(m)
-            javitas = getattr(m, '_SECE_JAVITAS', {})
-        except Exception:
-            javitas = {}
+def sece_javitas_tabla(gy):
+    """A SECE-javítótábla (`adat/sece_javitas.tsv`, B82, SEMA 2.93): {(Strong, a forrás alakja): a javított alak}.
+    Ha a `gy` fáján a tábla megvan, a fájlt ez a függvény olvassa (utf-8), és a szövegét a lapgen
+    `sece_javitas_ertelmez` tiszta függvénye értelmezi (hibás táblánál BemenetHiba, nem néma {}). A tábla előtti fán
+    (a D19-es `elotte` mérés) a régi út él: a `szotari.py` modulszintű `_SECE_JAVITAS`-a, hiányában {}."""
+    ut = os.path.join(gy, 'adat', 'sece_javitas.tsv')
+    if os.path.isfile(ut):
+        sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
+        from lapgen.bemenet.szotari import sece_javitas_ertelmez
+        with open(ut, encoding='utf-8') as f:
+            return sece_javitas_ertelmez(f.read())
+    regi = os.path.join(gy, 'eszkozok', 'lapgen', 'bemenet', 'szotari.py')
+    if not os.path.isfile(regi):
+        return {}
+    spec = importlib.util.spec_from_file_location('szotari_gy', regi)
+    try:
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return dict(getattr(m, '_SECE_JAVITAS', {}))
+    except Exception:
+        return {}
+
+
+# A helyesírási váltakozás betűpárjai (matres lectionis ו/י; nőnemű végződés ת/ה): itt az eltérés csak akkor nem
+# betűcsere, ha a teljes Macula igazolja (l. `sece_valtozat`); a mintán (S2, S3 réteg) mind nem_hiba volt.
+SECE_VALTOZAT_PAROK = (frozenset('וי'), frozenset('תה'))
+
+
+def sece_valtozat(sece, macula, lemma_strong):
+    """Igaz, ha a SECE-alak és a Macula-alak egyetlen eltérése ו/י vagy ת/ה, és a teljes Macula szerint ez helyesírási
+    változat: a SECE-alak a Macula egyetlen lemmája sem (nem másik szó), vagy a két alak közös héber Strong-számot
+    visel. Más betűpárnál, vagy ha a SECE-alak a Maculában másik Strong-szám lemmája, hamis (a jelölt bent marad)."""
+    elteres = [frozenset((a, b)) for a, b in zip(sece, macula) if a != b]
+    if len(elteres) != 1 or elteres[0] not in SECE_VALTOZAT_PAROK:
+        return False
+    s_sece = lemma_strong.get(sece, set())
+    return not s_sece or bool(s_sece & lemma_strong.get(macula, set()))
+
+
+def sece_betucsere_jeloltek(gy):
+    """A SECE-HEBER-BETUCSERE jelöltjei rétegenként: (jelölt, kizárás oka vagy None) párok. Rétegek (a mintavétel,
+    `naplok/F241_D20_team_jegyzetek/sece_betucsere/minta.tsv`; az integrátor döntése, 2026-12-12):
+    S1 — a Macula-alak maga is a SECE-lista eleme: külön listatétel, nem betűcsere (mintán 12/12 nem_hiba);
+    VALTOZAT — ו/י vagy ת/ה, a teljes Maculán igazolt helyesírási változat (`sece_valtozat`);
+    NEM_HIBA, NYITOTT — az ítélettábla (`adat/sece_betucsere_itelet.tsv`, SEMA 2.94; DT-F241tm1) `nem_hiba`, ill.
+    `nem_eldontheto` sora; kulcs: (görög Strong, a SECE-elem nyers alakja, a Macula-alak mássalhangzói)."""
+    javitas = sece_javitas_tabla(gy)
+    itelet = sece_itelet_tabla(gy)
     # a Macula görög párja csak a segéden át (F240 L1, `lxx_strong_javitas`: a javítótábla cseréivel)
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
     import lxx_strong_javitas as LXJ
     kd = os.path.join(gy, 'konkordancia')
     par = collections.Counter()
+    lemma_strong = collections.defaultdict(set)
     for r, g, _javitva in LXJ.macula_tokenek(kd, LXJ.javitasok(gy)):
+        l = massalhangzo(r['lemma'])
+        if r.get('strong'):
+            lemma_strong[l].add(r['strong'])
         if g:
-            par[(g, massalhangzo(r['lemma']))] += 1
+            par[(g, l)] += 1
     gorog_lemmak = collections.defaultdict(set)
     for (g, l), _n in par.items():
         gorog_lemmak[g].add(l)
@@ -272,17 +311,54 @@ def ok_sece_heber_betucsere(gy):
         m = rx.search(' ' + s[2] + ' ')
         if not m:
             continue
-        for elem in m.group(1).split(','):
-            elem = nfc(elem.strip())
-            elem = javitas.get((s[0], elem), elem)
+        # A javítás kulcsa a SECE-elem nyers alakja, NFC nélkül, ahogy a generátor hasonlít (B82): a csak NFC-ben
+        # egyező kulcs nem számít javítottnak. Az NFC csak a javítás után, a Macula-összevetéshez kell.
+        nyersek = [e.strip() for e in m.group(1).split(',')]
+        elemek = [(nyers, nfc(javitas.get((s[0], nyers), nyers))) for nyers in nyersek]
+        lista = {massalhangzo(e) for _n, e in elemek}
+        for nyers, elem in elemek:
             l = massalhangzo(elem)
             if not l or par[(s[0], l)]:
                 continue
-            for masik in gorog_lemmak[s[0]]:
+            for masik in sorted(gorog_lemmak[s[0]]):
                 if len(masik) == len(l) and sum(1 for a, b in zip(masik, l) if a != b) == 1:
-                    ki.append('%s: %s ~ %s' % (s[0], elem, masik))
+                    if masik in lista:
+                        ok = 'S1'
+                    elif sece_valtozat(l, masik, lemma_strong):
+                        ok = 'VALTOZAT'
+                    else:
+                        ok = {'nem_hiba': 'NEM_HIBA', 'nem_eldontheto': 'NYITOTT'}.get(
+                            (itelet.get((s[0], nyers, masik)) or ('',))[0])
+                    ki.append(('%s: %s ~ %s' % (s[0], nyers, masik), ok))  # nyers: az ítélettábla kulcsa
                     break
     return ki
+
+
+def sece_itelet_tabla(gy):
+    """Az ítélettábla (`adat/sece_betucsere_itelet.tsv`): {(Strong, nyers SECE-alak, Macula-mássalhangzók): (ítélet,
+    indoklás, proveniencia)}; a fájlt ez olvassa, a lapgen `sece_itelet_ertelmez` értelmezi (hibánál BemenetHiba).
+    A tábla előtti fán {}."""
+    ut = os.path.join(gy, 'adat', 'sece_betucsere_itelet.tsv')
+    if not os.path.isfile(ut):
+        return {}
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
+    from lapgen.bemenet.szotari import sece_itelet_ertelmez
+    with open(ut, encoding='utf-8') as f:
+        return sece_itelet_ertelmez(f.read())
+
+
+def nyitott_sece_heber_betucsere(gy):
+    """A `nem_eldontheto` ítéletű SECE-jelöltek név szerint (Strong + alak): nem hiba és nem nulla, külön sor."""
+    return [j for j, ok in sece_betucsere_jeloltek(gy) if ok == 'NYITOTT']
+
+
+def ok_sece_heber_betucsere(gy):
+    """A SECE görög kötetének héber megfelelője egy betűben eltér attól a szótól, amelyhez a Macula a görög szót
+    illeszti, és ehhez a görög szóhoz a Macula maga egyszer sem illeszti (κατάρα: עָלָה ↔ אָלָה). Az
+    `adat/sece_javitas.tsv` (B82) cseréivel mér. Nem számít: a Macula-alak maga is a SECE-lista eleme (S1), és a teljes
+    Maculán igazolt ו/י, ת/ה helyesírási változat, és az ítélettábla `nem_hiba` sora; a `nem_eldontheto` sor nem hiba
+    és nem is nulla: a `nyitott` sorban áll (`nyitott_sece_heber_betucsere`)."""
+    return [j for j, ok in sece_betucsere_jeloltek(gy) if ok is None]
 
 
 RAG_RX = re.compile(r'(nyal|nyel|nnal|nnel|val|vel|ban|ben|nak|nek|ról|ről|hoz|hez|höz|tól|től)$')
@@ -330,6 +406,10 @@ OKOK = collections.OrderedDict([
 ])
 
 
+# Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tm1).
+NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ok', choices=list(OKOK))
@@ -344,6 +424,11 @@ def main():
     talalat = OKOK[a.ok](os.path.abspath(a.gyoker))
     for t in talalat[:a.peldak]:
         print('  ' + t)
+    if a.ok in NYITOTT:
+        nyitott = NYITOTT[a.ok](os.path.abspath(a.gyoker))
+        for t in nyitott:
+            print('  nyitott: ' + t)
+        print('%s nyitott: %d' % (a.ok, len(nyitott)))
     print('%s: %d' % (a.ok, len(talalat)))
     print(len(talalat))
     return 0

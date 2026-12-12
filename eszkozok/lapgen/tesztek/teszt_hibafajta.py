@@ -54,7 +54,7 @@ def _fajta_md(szoveg):
 class Szerkezet(unittest.TestCase):
     def test_fajtankent_minden_fajta(self):
         db = hibafajta.fajtankent([])
-        self.assertEqual(len(db), 31)
+        self.assertEqual(len(db), 33)   # 32–33.: F241-D20 (teszt_hibafajta_d20)
         self.assertEqual(set(db.values()), {0})
         self.assertEqual(list(db), [f[0] for f in hibafajta.FAJTAK])
 

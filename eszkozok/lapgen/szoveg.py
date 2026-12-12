@@ -641,7 +641,9 @@ def sablon(sor, **parameterek):
     ertekek = []
     for nev, (tipus, arg) in sor.parameterek.items():
         elso, veg = hely[nev]
-        kiirt = ''.join(s[1] for s in szegmensek[elso:veg])[:_NYOM_ERTEK_HOSSZ]
+        kiirt = ''.join(s[1] for s in szegmensek[elso:veg])
+        if arg != 'igehely' and tipus != 'igehely':
+            kiirt = kiirt[:_NYOM_ERTEK_HOSSZ]
         ertekek.append((nev, 'lista(%s)' % arg if tipus == 'lista' else tipus, kiirt,
                         _osztaly(tipus, parameterek[nev])))
     hivas = _regisztral(Hivas(sor.kulcs, 'sablon', tuple(ertekek), hivo))
@@ -649,6 +651,9 @@ def sablon(sor, **parameterek):
     return Lathato(_osszevon(szegmensek), _ENGEDELY, sajat + gyerek)
 
 
+# A nyom értékének csonkítása (a nyomfájl mérete miatt). Az igehely és az igehelylista értéke nem csonkul: a csonka
+# utolsó elemet („Róm 3:1” a „Róm 3:13” helyett) a hibafajta-kapu (IGEHELY_SORREND, IGEHELY_KONYV) hamisan olvasná
+# (F241-D20 smoke-vakfolt; a lap szövege ettől nem változik).
 _NYOM_ERTEK_HOSSZ = 200
 
 
