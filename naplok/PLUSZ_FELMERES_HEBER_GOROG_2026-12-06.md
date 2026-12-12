@@ -163,3 +163,9 @@ Elfogadod-e, hogy a vers nézet javítása így induljon, amikor az olvasó újr
 | Gépi besorolással (H2 / G2) | kb. 94–96% [becslés: a tartalmas 93–95% a 240 979 tartalmas szón + 46 506 nyelvtani szó] | kb. 97% [becslés: 95% a 75 533 tartalmas szón + 63 999 nyelvtani szó] |
 
 A szócikk nélküli szavak (H3 / G3) nincsenek a nevezőben.
+
+**Szónézet-példa (2026-12-06, a dokumentum 6.4 pontjához).** Proveniencia: scope=H1486 *gōrāl*, G0536 ἀπαρχή | forras=`naplok/plusz_felmeres_2026-12-06/szonezet_pelda.py` (`adat/karoli_strong/parok_*.tsv`, `adat/bdb_szakaszok.tsv`, `adat/thayer_szakaszok.tsv`, `adat/bdb_vers_jelentes.tsv`, `adat/thayer_vers_jelentes.tsv`, `konkordancia/Macula_heber_*.tsv`), kimenet: `szonezet_pelda.out` | ts=2026-12-06 | modell=claude-opus-5-5.
+
+- *gōrāl*: 81 Károli-pár, 67 vers, 18 könyv; a „sors” alakjai 74-szer, „része” / „részed” / „örökségünk” 4-szer. A BDB által idézett három ilyen vers (4Móz 36:3, Józs 15:1, Ézs 57:6) mind a 3. pont (kiosztott rész, főként föld); a Józs 16:1 „része” nincs idézve. BDB 13 pont; LXX: κλῆρος (a leggyakoribb öt alak 57-szer).
+- ἀπαρχή: 9 pár, 8 vers; a „zsenge” alakjai, az 1Kor 15:23-ban az „első” párosítva; Thayer 3 pont (a 6, b 1, c 1 vers).
+- Párosítási zaj: a Józs 15:1-ben a „sors által való része” több szava (által, való) is a héber szóhoz kötve.
