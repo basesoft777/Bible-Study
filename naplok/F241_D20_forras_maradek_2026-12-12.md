@@ -31,8 +31,15 @@ Modell: claude-opus-5-5 (főszál); alágensek: Sonnet. Állapot: részleges, az
 
 A szerkesztői döntés (DT-F241fm) szerint a 705, 716, 723, 729. sor `forras_kereses` mezőjébe `; külön sor` került; minden más mező és sor változatlan.
 
+## 5. Árva munka (csak olvasva; ajánlás, végrehajtás nélkül)
+
+- (a) A fő munkafa `eszkozok/thayer_jelolt/teszt_bont.py` +9 sora (`test_g5356_schott_ad_loc_utan_uj_pont`; `git log --all -S` üres) változatlanul átvéve, az ágon zöld (7f4f8a8fb). A fő munkafa példánya érintetlen; sorsáról a szerkesztő dönt (az ág beolvasztása után eldobható). A teljes `teszt_bont.py`-ban a `Javitas.test_forras_javit_ellenoriz` bukik (`ELTÉR: adat/thayer_forras_javitas.tsv`); ez az ág diffjától független (66baab292..HEAD a Thayer-adatot és -kódot nem érinti), a Thayer–BDB-session területe.
+- (b) `E:/Claude/Bible-Study/thayer-a10-075149`: a commitolatlan `forditas/thayer_api/adag710/` (8 fájl) a lemondott, duplikált `adag710`-indítás (main `THAYER_ELES_naplo.md` 160–162); a main-en a valódi futás 24 fájlja áll, a közös fájlok hash szerint azonosak, `begyujtve_*` nincs. A staged `naplok/THAYER_ELES_bukottak_kezi.md` a 19 kétszer bukott Strong kézi listája, sehol nincs meg, de a `THAYER_ELES_dontesek.md` D2 szerint a munka kész (23/23). Ajánlás: mindkettő eldobható; ha a történeti nyom kell, `git mv` az `archivum/` alá ARCHÍV fejléccel.
+- (c) `kwt`, `mwt`: nem találhatók (`git worktree list`, `.git/worktrees`, Temp, `git fsck --unreachable` üres). Ajánlás: útvonal vagy merge-hash nélkül nincs mit megtartani.
+- (d) `betu-szin-valaszto-a1599e`: 6 commit (`git cherry main`: mind `+`), PR nincs, távoli tárolóban sincs; az F268 S12 szerint nem merge-eljük, a hasznosat átültetjük. Ajánlás: megtartani (egyetlen példány, rögzített session), a szerkesztő szavára pusholni vagy archív taggel menteni. `competent-murdock-2598f0` (ág `nervous-kare-local`, a main őse): 27 generált fájl elavult újragenerálása. Ajánlás: eldobható a szerkesztő jóváhagyásával. `f275-sablon-osztalykapu-c7f27a`: mindkét commit patch-egyenértékű a main-nel (`git cherry`: `-`), a PR #1081 beolvasztva, a main-en újabb változat áll. Ajánlás: eldobható a szerkesztő jóváhagyásával.
+
 ## Nyitott
 
 - A két lap újramérése (helyi gépsor) nem futott.
-- SECE homonima-utómunka és az árva munkák felmérése: alágens futott, az eredmény nem került be ebbe a lezárásba.
+- SECE homonima-utómunka: alágens fut, az eredmény külön commitban jön.
 - Független ellenőrzés nem futott.
