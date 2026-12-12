@@ -332,7 +332,7 @@ A független találatonkénti smoke-audit 15 előző jelzésből 1 valós kódhi
 
 ## 2026-12-12 — Thayer–BDB kör (`claude/f241-d20-thayer-bdb-9b0c2c`): számlálópontosítás és a szerkesztőre váró javítások
 
-**Mért lelet:** a hét Thayer/BDB-okból egy sem ért 0-ra; négy számláló a bizonyított álpozitívok kizárásával pontosabb (OCR 321 → 283, SZORA 18 → 13, NEVALAK 677 → 533, KONYVFELOLDAS 317 → 309), három változatlan (IDEZOJEL 779, ZAROJEL-SZETES 177, BDB-ZAROJEL 598). A maradék javítása vagy szerkesztői döntést (K38–K45), vagy `eszkozok/lapgen/` kódot kíván, amelyet ez az ág nem ír (az indító session hatókör-szűkítése, 2026-12-12); adat- és lapszöveg nem változott, ezért négylapos próba nem futott.
+**Mért lelet:** a hét Thayer/BDB-okból egy sem ért 0-ra; négy számláló a bizonyított álpozitívok kizárásával pontosabb (OCR 321 → 283, SZORA 18 → 13, NEVALAK 677 → 533, KONYVFELOLDAS 317 → 309), három változatlan (IDEZOJEL 779, ZAROJEL-SZETES 177, BDB-ZAROJEL 598). A maradék javítása vagy szerkesztői döntést (K39–K46), vagy `eszkozok/lapgen/` kódot kíván, amelyet ez az ág nem ír (az indító session hatókör-szűkítése, 2026-12-12); adat- és lapszöveg nem változott, ezért négylapos próba nem futott.
 
 - **Hatókör.** Az ANTROP-001 4.2 „egyiket sem idézi” hibája és a BDB-réteg két tesztrése (`szotari_glossza` „héber + személy”, `kartya_lap.py:546`) az indító session 2026-12-12-i szűkítésével a generátorvonalhoz került; az `eszkozok/lapgen/` és az `eszkozok/szotari_glossza.py` itt nem módosul.
 - **Mérés** (négy csak olvasó alágens, a teljes találathalmazon, gépi osztályozással; részletes táblák a session jegyzetmappájában: `A_thayer_idezojel_nevalak.md`, `B_thayer_ocr_szora.md`, `C_zarojel.md`, `D_bdb.md`):
@@ -350,7 +350,7 @@ A független találatonkénti smoke-audit 15 előző jelzésből 1 valós kódhi
 
 ### Kérdések a szerkesztőnek (az azonosító ágon foglalt; ütközésnél átszámozandó)
 
-- **F241-K38** (IDEZOJEL): a Thayer `'…'` idézetei a lapon `„…”` alakban álljanak-e (a DT537 (a) felülírása)? Ha igen, a 178 fordítatlan idegen idézet is?
+- **F241-K46** (IDEZOJEL; eredetileg K38, átszámozva: a K38 a generátorvonalé): a Thayer `'…'` idézetei a lapon `„…”` alakban álljanak-e (a DT537 (a) felülírása)? Ha igen, a 178 fordítatlan idegen idézet is?
 - **F241-K39** (NEVALAK): a görög szerzők magyar alakja a lapon (javasolt: Aiszkhülosz, Szophoklész, Euripidész, Diodórosz, Aelianus, Démoszthenész, Arisztophanész, Sztrabón, Theophrasztosz, Pindarosz, Hésziodosz); és a listán kívüli kb. 700 latinos név a D20 része-e?
 - **F241-K40** (FORRAS-OCR): a 126 fordított héber futam és 13 betű-OCR helyet a magyar Thayer-szövegben javítsuk-e (B78-sorok az okhoz kötve, determinisztikus, újrafordítás nélkül, a Macula a helyes sorrendet igazolja)? A BDB héber szórendje (DT445) nálad van; ez a Thayer-oldali rokona.
 - **F241-K41** (SZORA): a 13 ige nélküli „… szóra” mondat javuljon-e a D19 G1941 mintájára (új lapszöveg), vagy a D19 egyedi eset volt?
