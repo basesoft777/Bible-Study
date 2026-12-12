@@ -1,0 +1,45 @@
+lap	sor	itelet	reteg	ok	bizonyitek
+HAMART-001	264	HAMIS			A lap a 3111. sorban (mérce-szakasz) kimondja: a STEPBible TR-adatában κατάθεμα áll, a Thayer a κατανάθεμα alakot veszi címszónak; a 638. sor csak „egyes kiadásaiban” mondja a κατανάθεμα-t.
+HAMART-001	297	IGAZOLT	adat	UNIVERZALIS-ALLITAS-SABLON	adat/elofordulasok.tsv funkció-oszlop (1Móz 3:14): „minden későbbi tagja erre a szóra épül”, miközben a lap hat szót nevez a lánc hordozójának.
+HAMART-001	403	HAMIS			A lap 6:11-12-je szerint a föld romlott meg, mert minden test megrontotta útját; „az ember a földet megrontotta” tömörítés, nem ellentmondás.
+HAMART-001	408	IGAZOLT	adat	LAPON-BELUL-ELLENTMOND	Az idézett 6:17 tárgya „minden test”, a kapcsolódás-szöveg (adat/elofordulasok.tsv) célnak a „megromlott föld elvesztését” mondja.
+HAMART-001	486	IGAZOLT	próza	LAPON-BELUL-ELLENTMOND	A kizárási mérce (adat/motivumok.tsv) a szövetség megszegésének büntetését kizárja; az Ézs 24:5 ezt mondja, a motivumok/HAMART-001.md „Hat hely” sora pedig ok nélkül felveszi.
+HAMART-001	650	IGAZOLT	generátor	HELYSZAM-ESETSZAM-EGYEZES	A fej-render 675. sora 176 esetet ad: 99+176+15=290, a 650. sor 296-ot állít; a 6 eltérést a lap nem magyarázza.
+HAMART-001	680	IGAZOLT	generátor	KATEGORIA-NEM-LEXEMA-ELLENTMOND	A 4. szakasz „a motívumot 10 héber szó hordozza” listáján a רַע is áll, a 3. szakasz szerint viszont nem a lánc szava (csak tematikus helyeken áll).
+HAMART-001	692	IGAZOLT	generátor	KATEGORIA-NEM-LEXEMA-ELLENTMOND	Az אָלָה a 4. szakaszban „a motívum szava” (1224. sor), a 3. szakasz kizárási indoka szerint „a lánc szavai között nincs”.
+HAMART-001	695	IGAZOLT	generátor	KATEGORIA-NEM-LEXEMA-ELLENTMOND	Az אָבַל a 4. szakasz szólistájában 3 hellyel szerepel, a kizárási indok szerint nem a lánc szava.
+HAMART-001	806	IGAZOLT	sablon	KATEGORIA-NEM-LEXEMA-ELLENTMOND	A (j) kategória „más szó, nem a motívum lexémája” áll az Mt 7:16-nál, miközben az indok szerint a tövis–bogáncs szópár (a motívum szópárja) áll benne.
+HAMART-001	1085	IGAZOLT	generátor	HELYSZAM-ESETSZAM-EGYEZES	Az „A motívum helyein” sor Zsid 6:8-at és (nem idézettként) 6:7-et is felsorolja, a táblázat és a 4.7 pont 1 helyet ír; két számlálási alap, magyarázat nélkül.
+HAMART-001	1371	IGAZOLT	generátor	HELYSZAM-ESETSZAM-EGYEZES	Az אֲדָמָה sora 15 idézett + 2 nem idézett helyet (Ez 12:19, Sof 1:3) sorol, az áttekintő táblázat 15-öt ír.
+HAMART-001	1441	IGAZOLT	adat	VERSSZAM-ELIRAS-IDEZET	A BDB-forrás (konkordancia/BDB_teljes_unabridged.tsv, H0423) maga „24:11 +” alakot ad; a lap többi helye az 1Móz 24:41-et nevezi; adatforrás-elírás.
+HAMART-001	1744	IGAZOLT	generátor	BDB-ROVIDITES-MAGYARAZAT	A 3. BDB-szócikk (רָעָה) rövidítésének hover-címe „a címszó: רַע (ra)”; a rövidítés-magyarázat a Strong-szintű szót adja, nem a szócikk címszavát.
+HAMART-001	1756	IGAZOLT	generátor	BDB-ROVIDITES-MAGYARAZAT	Ugyanaz a hiba a רָעָה szócikk második előfordulásánál.
+HAMART-001	1887	IGAZOLT	generátor	HELYSZAM-ESETSZAM-EGYEZES	Az אֲדָמָה: 4.8 szöveg 17 vers, 4.8 szótári sor 15 hely (10+5), 4.10 „10 helyéből”; három szám, a különböző alapokat a lap nem mondja ki.
+HAMART-001	2128	HAMIS			A sablonmondat az egyértelműségről szól (a több-jelentéses helyek ritkák: ra 1, sáchat 1, diaftheiró 1); a szótár-hozzárendelés hiánya külön kérdés.
+HAMART-001	2381	IGAZOLT	generátor	HELYSZAM-ESETSZAM-EGYEZES	A lap mindenhol 49 helyet ír, csak a 4.10 Károli-szakasz mond 48 igehelyet, magyarázat nélkül.
+HAMART-001	3018	IGAZOLT	sablon	UNIVERZALIS-ALLITAS-SABLON	A bevezető „azon versek, amelyekben a kulcsszó a héber szövegben áll” hamis: az 1Móz 4:2-3, 9:20 (adámá) és 9:25 (árar) áll a szövegben, de kizárt hely; a lista csak a motívum helyeit adja.
+HAMART-001	3022	IGAZOLT	sablon	UNIVERZALIS-ALLITAS-SABLON	Az árar sora 4 verset ad (1Móz 9:25 kizárt hely, adat: nincs a motívum helyei közt), a 4/4 a motívumversekre igaz, a bevezető mondat viszont az összesre állítja.
+HAMART-001	3226	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A TAHOT sora 1-5, 9; a 10. és 11. szakasz forrássora (pl. 3097, 3107, 3122 a f283-renderben) és a 7. „Alátámasztás” is a héber szöveget nevezi.
+HAMART-001	3224	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A TAGNT sorában nincs 11.; a 11. szakasz forrássora (3113) a TAGNT-t nevezi.
+HAMART-001	3202	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A Károli sorából hiányzik a 10-11. szakasz, pedig a 10. és 11. szakasz forrássora a Károli-fordítást nevezi.
+HAMART-001	3221	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A Septuaginta sorában nincs 7.; a 7. szakasz Alátámasztás-sora (2990) a Septuagintát nevezi mérőforrásnak.
+HAMART-001	3232	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A TSK sora csak a 6. szakaszt adja; a 7. Alátámasztás (2923, 2968, 2990) a TSK szavazatait idézi.
+HAMART-001	3203	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A Károli-kereszthivatkozások sora csak a 6.-at adja; a 7. szakasz (2970, 2990) is használja.
+HAMART-001	3193	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A BDB (és a Thayer, 3229) sorából hiányzik a 11. szakasz, amelynek forrássora (3107/3118) a BDB-t és a Thayert is nevezi.
+ISTENTISZT-001	898	IGAZOLT	sablon	UNIVERZALIS-ALLITAS-SABLON	A SECE_H H8034 (שֵׁם) sora görög megfelelőként az ὄνομα-t adja, a lap 505. sora és az újszövetségi formula is ὄνομα; a rögzített mondat („a többi szónál nincs”) hamis.
+ISTENTISZT-001	1035	IGAZOLT	sablon	LAPON-BELUL-ELLENTMOND	Az 1035. sor „magyarul is követhetők”, az 1050. sor „nem a magyar fordítás alapján kereshető” (63% idegen találat); két mérőszám, a lap nem hidalja át.
+ISTENTISZT-001	1041	HAMIS			A lista a קָרָא+שֵׁם szó 16 ószövetségi helyét adja; az újszövetségi „nevét” (1Kor 1:2) az ἐπικαλέω szóhoz (4/4 „hív”) tartozik, nem ehhez a szóhoz.
+ISTENTISZT-001	1050	IGAZOLT	sablon	LAPON-BELUL-ELLENTMOND	„Hamis párhuzam nincs” és „a 49 találat 63%-a nem a motívumhoz tartozik” ugyanabban a bekezdésben; a „hamis párhuzam” fogalmát a lap nem határozza meg.
+ISTENTISZT-001	1427	HAMIS			A sor az igére (ἐπικαλέω) vonatkozik; az 1486. sor maga mondja, hogy a görög igét érintő változat nincs, az ApCsel 22:16 eltérése a név utáni szót érinti.
+ISTENTISZT-001	1515	NEM ELDÖNTHETŐ			A kolofon „korábbi változat” szövege önmagában következetes; hiányzik: a 2. határkör (22->20) ideje és szerkesztői jóváhagyása a döntésnaplóban, a változásjegyzék csak az 1. kört említi.
+TEREMT-001	150	IGAZOLT	adat	FUNKCIO-BEZART-MELYSEG	A 4 hely funkciója adat/elofordulasok.tsv-ben „bezárt mélység”, a motivumok/TEREMT-001.md 15. sora szerint nem a bezárásról van szó (a 31. sor viszont a bezárt mélységbe sorolja).
+TEREMT-001	212	IGAZOLT	adat	FUNKCIO-BEZART-MELYSEG	Luk 8:31: funkció „bezárt mélység”, a lap kivonata szerint a démonok nem akarnak oda menni.
+TEREMT-001	215	IGAZOLT	adat	FUNKCIO-BEZART-MELYSEG	Jel 9:11: funkció „bezárt mélység”, a kivonat szerint a mélység angyala a sáskák királya, nem bezárás.
+TEREMT-001	216	IGAZOLT	adat	FUNKCIO-BEZART-MELYSEG	Jel 11:7: a mélységből feljövő fenevad, a kivonat szerint nem a bezárásról van szó.
+TEREMT-001	217	IGAZOLT	adat	FUNKCIO-BEZART-MELYSEG	Jel 17:8: ugyanaz az ellentmondás.
+TEREMT-001	896	IGAZOLT	próza	LAPON-BELUL-ELLENTMOND	motivumok/TEREMT-001.md: „két jelentést különít el”, de a lap Thayer-táblája szerint a szócikknek nincs számozott jelentése, 8 helyen egy jelentés; a Thayer-szöveg két használatot nevez, nem jelentéspontot.
+TEREMT-001	1213	NEM ELDÖNTHETŐ			A sablon (irod.hogyan.kiadatlan) „azonosítóját” ígér; a kolofon csak „kiadás előtti változat”-ot és URL-t ad (dátum nélküli forma); hiányzik: a fej-render kolofonja és az URL érvényessége; a mondatot a szerkesztő jóváhagyta (DT1120).
+TEREMT-001	1269	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A Károli sora 1-5, 9; a 10-11. szakasz forrássora (pl. f283: 1162, 1182, 1194, 1201) a Károli-fordítást nevezi.
+TEREMT-001	1287	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A Septuaginta sorából hiányzik a 10-11. szakasz (forrássor: 1156, 1182, 1194).
+TEREMT-001	1290	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A TAGNT sorából hiányzik a 10-11. szakasz (forrássor: 1156, 1162, 1182, 1194, 1201).
+TEREMT-001	1292	IGAZOLT	generátor	SZAKASZLISTA-HIANY	A TAHOT sorából hiányzik a 10-11. szakasz (1150, 1162, 1182, 1194, 1201); a BDB- és Thayer-sorból a 11. (1194).
