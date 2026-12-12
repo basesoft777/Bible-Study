@@ -194,15 +194,24 @@ def heber_ismeretlen(t, alakok):
 
 
 def heber_forditott_parok(hu, parok):
-    """A magyar szövegben szóközzel szomszédos két héber szó, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
-    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért csak a két token
-    közti szakasz kizárólag szóköz (egy vagy több) lehet; a maqaf nem szóköz, ott a tokenek össze sem tartoznak
-    „fordított” párként."""
-    tok = [(massalhangzo(nfc(m.group(0))), m.start(), m.end()) for m in HEBER_RX.finditer(hu)]
+    """A magyar szövegben szóközzel szomszédos két héber egység, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
+    Egység: a maqaffal (U+05BE) összekötött szavak sora (`אֶת־נֶפֶשׁ`); a fordított futamban az egység belső sorrendje
+    megmarad, ezért a próba a két egység határán: fordított = (B utolsó, A első) a Maculában, álló = (A utolsó, B első)
+    nem (független ellenőrzés, 2026-12-12: e nélkül 8 valódi maqafos futam tűnt el, pl. G1909 sz8 `עַל־פִּי יָקוּם`).
+    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért a két egység közti
+    szakasz kizárólag szóköz lehet. Kimenet: (A utolsó, B első) párok."""
+    egysegek = []
+    for m in HEBER_RX.finditer(hu):
+        t = massalhangzo(nfc(m.group(0)))
+        if egysegek and hu[egysegek[-1][2]:m.start()] == '\u05be':
+            egysegek[-1][0].append(t)
+            egysegek[-1][2] = m.end()
+        else:
+            egysegek.append([[t], m.start(), m.end()])
     ki = []
-    for (x, _s1, e1), (y, s2, _e2) in zip(tok, tok[1:]):
-        if hu[e1:s2].strip(' \u00a0\t') == '' and e1 != s2 and (y, x) in parok and (x, y) not in parok:
-            ki.append((x, y))
+    for (a, _s1, e1), (b, s2, _e2) in zip(egysegek, egysegek[1:]):
+        if e1 != s2 and hu[e1:s2].strip(' \u00a0\t') == '' and (b[-1], a[0]) in parok and (a[-1], b[0]) not in parok:
+            ki.append((a[-1], b[0]))
     return ki
 
 
@@ -230,7 +239,7 @@ NEVEK = ('Aeschylus', 'Euripides', 'Sophocles', 'Herodotus', 'Thucydides', 'Xeno
          'Aristophanes', 'Theophrastus', 'Aelian', 'Epictetus')
 
 
-# A modern szótárak nem szerzőnév-találatok (A-jegyzet: 17 `Lex. <név>` cím + 124 E. A. Sophocles modern szótára +
+# A modern szótárak nem szerzőnév-találatok (mért: 22 `Lex. <név>` cím + 122 E. A. Sophocles modern szótára, köztük
 # `Sophocles professzor`; a `thayer_sigla.tsv` a modern szerzőket és a `Lex.` címet változatlannak veszi): `Lex. Homer`,
 # `Ebeling, Lex. Homer`; `Sophocles' Lexicon`, `Sophocles' Glossary`, `Sophocles Lex.`/`Gloss`, `Sophocles (Lexicon`,
 # `Sophocles professzor`, `Sophocles pedig Lex.-ében`. A klasszikus szerző (Diodorus, Sophocles Antig. 1204) számít.
@@ -241,7 +250,7 @@ NEVALAK_RX = re.compile(r"(?<!Lex\. )(?<!Lexicon )\b(%s)\b(?!'?s? ?,? ?(?:Lexico
 def ok_thayer_nevalak_angol(gy):
     """Görög vagy zsidó szerző angol névalakja a Thayer magyar szövegében (a magyar alak helyett: Aeschylus →
     Aiszkhülosz). Nem számít a modern szótár: `Lex. <név>` cím és E. A. Sophocles szótára / „Sophocles professzor”
-    (`NEVALAK_RX`, A-jegyzet: a bizonyított álpozitív 143-as osztály)."""
+    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály)."""
     rx = NEVALAK_RX
     return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 

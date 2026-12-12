@@ -73,6 +73,13 @@ class OcrTeszt(unittest.TestCase):
         for s in ('יוּמָת, מות', 'יוּמָת és מות', 'יוּמָת (a következőből מות', 'יוּמָת־מות', 'יוּמָת; מות'):
             self.assertEqual(FS.heber_forditott_parok(s, parok), [], s)
 
+    def test_maqafos_egyseg_forditott_futam_talalat(self):
+        # G1909 sz8: `עַל־פִּי יָקוּם` a `יָקוּם עַל־פִּי` helyett; a Macula a (יקום, על) párt ismeri
+        parok = {('יקום', 'על'), ('על', 'פי')}
+        self.assertEqual(FS.heber_forditott_parok('עַל־פִּי יָקוּם', parok), [('פי', 'יקום')])
+        # helyes sorrendben nincs találat
+        self.assertEqual(FS.heber_forditott_parok('יָקוּם עַל־פִּי', parok), [])
+
     def test_valodi_betu_ocr_jelolt_talalat(self):
         # G1286 sz2: הִפְחִיר a הִפְחִיד helyett (ד→ר); az alak a Maculában nincs
         self.assertTrue(FS.heber_ismeretlen('הפחיר', self.ALAKOK))
