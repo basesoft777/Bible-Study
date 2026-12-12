@@ -21,6 +21,8 @@ dokumentáljuk a hiányt.
 Futtatás (a repó gyökeréből):
     python eszkozok/hibaok_szamlalo.py                  # minden regisztrált ok, mérési TSV
     python eszkozok/hibaok_szamlalo.py --ok szotari_jel # egy ok részletesen
+    python eszkozok/hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet <előnézet-gyökér>
+                                                        # a B81 öt forrásolt G–H páros alsor-hibája (tábla + lap)
     python eszkozok/hibaok_szamlalo.py --ir <path>      # kimenet fájlba (TSV)
 """
 import argparse
@@ -46,6 +48,17 @@ OK_PONTCIM_MARKER = 'pontcim_marker'
 OK_PONTCIM_LAP_JELOLT = 'pontcim_lap_jelolt'
 OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
+OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
+
+# A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
+# (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
+SECE_ALSOR_REFERENCIA = (
+    ('G1311', 'H2254', 'H2254B'),
+    ('G5351', 'H2254', 'H2254B'),
+    ('G5356', 'H2256', 'H2256D'),
+    ('G1311', 'H2717', 'H2717A'),
+    ('G5590', 'H2416', 'H2416E'),
+)
 
 # (a) Nyers BDB/Thayer szövegkritikai jel/rövidítés a magyar szótári szövegben.
 # A gazda 9 kéri ezeket a mintákat; a mért számot az adott sor forditas_hu
@@ -271,53 +284,116 @@ def szamol_pontcim_lap_jelolt():
 
 
 # --- (c) SECE homonim alsor ---
-def szamol_sece_homonim_g1311_h2254():
-    """A bizonyított G1311–H2254 pár entry_id-ját és a 4 külső előnézet kimenetét méri."""
-    from lapgen.bemenet.szotari import _SECE_HOMONIM_JAVITAS
-    entry_id = _SECE_HOMONIM_JAVITAS.get(('G1311', 'H2254'))
+def b81_sorok():
+    """A B81 (`adat/sece_homonim_alsor.tsv`) sorai közvetlenül a TSV-ből:
+    (gorog_strong, heber_strong, b15_entry_id) hármasok."""
+    sorok = tsv_sorok(os.path.join(ADAT, 'sece_homonim_alsor.tsv'))
+    fej = sorok[0]
+    ig, ih, ie = fej.index('gorog_strong'), fej.index('heber_strong'), fej.index('b15_entry_id')
+    return [(s[ig], s[ih], s[ie]) for s in sorok[1:]]
+
+
+def vart_glossza(heber_strong, entry_id):
+    """A várt magyar glossza a `glosszak_heber_hu.tsv`-ből (strong + entry_id egyezés, nem üres
+    glossza_hu); hiány vagy többértelműség esetén None."""
     sorok = tsv_sorok(os.path.join(ADAT, 'glosszak_heber_hu.tsv'))
     fej = sorok[0]
-    idx_strong, idx_entry = fej.index('strong'), fej.index('entry_id')
-    idx_hu = fej.index('glossza_hu')
-    illeszkedo = [s for s in sorok[1:] if s[idx_strong] == 'H2254' and s[idx_entry] == 'H2254B']
-    if not entry_id or len(illeszkedo) != 1 or not illeszkedo[0][idx_hu]:
-        raise RuntimeError('A G1311–H2254 → H2254B forrásolt javítás vagy glosszasor hiányzik.')
-    vart = illeszkedo[0][idx_hu]
-    # A forrásból igazolt szabály: G1311|H2254 → H2254B. Ennek hiánya egy adatoldali hiba.
-    tabla_db = int(entry_id != 'H2254B')
+    i_strong, i_entry, i_hu = fej.index('strong'), fej.index('entry_id'), fej.index('glossza_hu')
+    illeszkedo = [s[i_hu] for s in sorok[1:]
+                  if s[i_strong] == heber_strong and s[i_entry] == entry_id and s[i_hu]]
+    return illeszkedo[0] if len(illeszkedo) == 1 else None
+
+
+def glossza_cellabol(strong_cella, glossza_cella, heber_strong):
+    """A lapsor 3. (strong) és 4. (glossza) cellájából a heber_strong-hoz tartozó glossza.
+    Egy-strongos cellánál a 4. cella maga; több strongnál a 4. cella ' / ' szerinti darabjai
+    közül a `H####: glossza` alakú, a heber_strong-hoz tartozó. Kiolvashatatlan: RuntimeError."""
+    if strong_cella == heber_strong:
+        return glossza_cella
+    for darab in glossza_cella.split(' / '):
+        m = re.match(r'^(H\d{4}[A-Z]?):\s*(.+)$', darab.strip())
+        if m and m.group(1) == heber_strong:
+            return m.group(2).strip()
+    raise RuntimeError('A lapsor %s glosszája nem olvasható ki a %s cellákból: strong=%r; glossza=%r'
+                       % (heber_strong, 'strong/glossza', strong_cella, glossza_cella))
+
+
+def lap_par_latott(gorog_strong, heber_strong):
+    """A négy előnézeten a `**G#### —` blokkban látott glosszák: [(lap_azon, glossza), ...].
+    A blokk G-száma == gorog_strong; a `|`-kezdetű táblasor 3. cellája tartalmazza a heber_strong-ot."""
     utak = lap_utak()
     if utak is None:
-        return tabla_db, None, ['G1311|H2254 → %s; várt=%s' % (entry_id, vart)]
-    hibas_kimenetek, peldak, latott = 0, [], 0
+        return None
+    talalat = []
+    rx_strong = re.compile(re.escape(heber_strong) + r'(?![0-9A-Za-z])')
     for ut in utak:
         azon = os.path.basename(ut).split('_TUDOMANYOS.md')[0]
         with open(ut, 'r', encoding='utf-8', newline='\n') as f:
             sorok = f.read().splitlines()
         aktiv = False
-        talalatok = []
         for sor in sorok:
             m = re.match(r'^\*\*(G\d{4})\s+[—–-]', sor)
             if m:
-                aktiv = m.group(1) == 'G1311'
+                aktiv = m.group(1) == gorog_strong
                 continue
-            if aktiv and sor.startswith('|') and 'H2254' in sor:
+            if aktiv and sor.startswith('|'):
                 cellak = [c.strip() for c in sor.strip().strip('|').split('|')]
-                if len(cellak) >= 4 and cellak[2] == 'H2254':
-                    talalatok.append(cellak[3])
-        if azon == 'HAMART-001' and len(talalatok) != 1:
-            raise RuntimeError('A friss HAMART-előnézetben a G1311–H2254 sornak pontosan egyszer kell állnia; '
-                               'találat=%d' % len(talalatok))
-        for szoveg in talalatok:
-            latott += 1
-            if szoveg != vart:
-                hibas_kimenetek += 1
-                if len(peldak) < 3:
-                    peldak.append('%s G1311|H2254: várt=%s; lapon=%s' % (azon, vart, szoveg))
-    if not latott:
+                if len(cellak) >= 4 and rx_strong.search(cellak[2]):
+                    talalat.append((azon, glossza_cellabol(cellak[2], cellak[3], heber_strong)))
+    return talalat
+
+
+def szamol_sece_homonim_g1311_h2254():
+    """A bizonyított G1311–H2254 pár entry_id-ját (B81) és a 4 külső előnézet kimenetét méri."""
+    entry_id = next((e for g, h, e in b81_sorok() if (g, h) == ('G1311', 'H2254')), None)
+    vart = vart_glossza('H2254', 'H2254B')
+    # A forrásból igazolt szabály: G1311|H2254 → H2254B. Ennek hiánya egy adatoldali hiba.
+    tabla_db = int(entry_id != 'H2254B' or not vart)
+    talalatok = lap_par_latott('G1311', 'H2254')
+    if talalatok is None:
+        return tabla_db, None, ['G1311|H2254 → %s; várt=%s' % (entry_id, vart)]
+    if not vart:
+        raise RuntimeError('A G1311–H2254 → H2254B glosszasor hiányzik; a lap-hatás nem mérhető.')
+    hamart = [t for t in talalatok if t[0] == 'HAMART-001']
+    if len(hamart) != 1:
+        raise RuntimeError('A friss HAMART-előnézetben a G1311–H2254 sornak pontosan egyszer kell állnia; '
+                           'találat=%d' % len(hamart))
+    if not talalatok:
         raise RuntimeError('A négy előnézet egyikében sem található G1311–H2254 sor; a lap-hatás nem mérhető.')
+    peldak = ['%s G1311|H2254: várt=%s; lapon=%s' % (azon, vart, szoveg)
+              for azon, szoveg in talalatok if szoveg != vart][:3]
+    hibas = sum(1 for _, szoveg in talalatok if szoveg != vart)
     if not peldak:
         peldak.append('HAMART-001 G1311|H2254: H2254B → %s' % vart)
-    return tabla_db, hibas_kimenetek, peldak
+    return tabla_db, hibas, peldak
+
+
+def szamol_sece_homonim_alsor():
+    """A B81 öt forrásolt G–H párja: tábla (hiányzó/más entry_id, hiányzó glossza) és a lapok
+    eltérő sorai. A B81 referencián kívüli sorait is méri a lapon."""
+    b81 = b81_sorok()
+    tabla_db = 0
+    for g, h, e in SECE_ALSOR_REFERENCIA:
+        sorok = [x for x in b81 if x[0] == g and x[1] == h]
+        if not (len(sorok) == 1 and sorok[0][2] == e and vart_glossza(h, e)):
+            tabla_db += 1
+    kivul = [x for x in b81 if (x[0], x[1], x[2]) not in SECE_ALSOR_REFERENCIA]
+    kozos = 'B81 referencián kívüli sor: %d' % len(kivul)
+    if lap_utak() is None:
+        return tabla_db, None, [kozos]
+    lap_db, peldak = 0, []
+    for g, h, e in b81:
+        vart = vart_glossza(h, e)
+        if not vart:
+            raise RuntimeError('A B81 %s|%s → %s glosszasora hiányzik; a lap-hatás nem mérhető.' % (g, h, e))
+        latott = lap_par_latott(g, h)
+        if not latott:
+            raise RuntimeError('A négy előnézet egyikében sem található %s–%s sor; a lap-hatás nem mérhető.' % (g, h))
+        for azon, szoveg in latott:
+            if szoveg != vart:
+                lap_db += 1
+                peldak.append('%s %s|%s: várt=%s; lapon=%s' % (azon, g, h, vart, szoveg))
+    return tabla_db, lap_db, [kozos] + peldak[:2]
 
 
 def szamol_sece_homonim():
@@ -346,6 +422,7 @@ REGISZTER = {
     OK_PONTCIM_LAP_JELOLT: szamol_pontcim_lap_jelolt,
     OK_SECE_HOMONIM: szamol_sece_homonim,
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
+    OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
 }
 
 

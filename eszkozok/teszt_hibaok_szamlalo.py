@@ -15,6 +15,7 @@ számláló a szintetikus fájlokon dolgozik.
 
 Futtatás: python eszkozok/teszt_hibaok_szamlalo.py
 """
+import inspect
 import os
 import shutil
 import sys
@@ -46,7 +47,8 @@ FEJ_BDB_SZAKASZ = 'strong\tsorszam\tbdb_id\tszakasz\tresz\tutvonal\tjel\tkategor
 class HibaokSzamlaloTeszt(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp(prefix='hibaok_sz_')
-        self._regi = (HS.GYOKER, HS.ADAT, HS.KONK, HS.LEXIKON, HS.PROBA)
+        self._regi = (HS.GYOKER, HS.ADAT, HS.KONK, getattr(HS, 'LEXIKON', None), getattr(HS, 'PROBA', None))
+        self._regi_lap = HS.LAP_KIMENET
         HS.GYOKER = self.root
         HS.ADAT = os.path.join(self.root, 'adat')
         HS.KONK = os.path.join(self.root, 'konkordancia')
@@ -55,6 +57,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
 
     def tearDown(self):
         HS.GYOKER, HS.ADAT, HS.KONK, HS.LEXIKON, HS.PROBA = self._regi
+        HS.LAP_KIMENET = self._regi_lap
         shutil.rmtree(self.root, ignore_errors=True)
 
     def _ir_forditasok(self, sorok):
@@ -64,6 +67,15 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
     def _ir_bdb(self, sorok):
         tartalom = '# fejlec-komment\n%s\n%s\n' % (FEJ_BDB_SZAKASZ, '\n'.join(sorok))
         _ir(os.path.join(HS.ADAT, 'bdb_szakasz_hu.tsv'), tartalom)
+
+    def _ir_lapok(self, tartalom_elso='nincs itt semmi'):
+        """A négy előnézeti lap (CEL_LAPOK) a LAP_KIMENET alatt; az elsőnek a
+        megadott tartalma van, a többi semleges. A lapmutató csak így mér."""
+        kimenet = os.path.join(self.root, 'elonezet')
+        for i, azon in enumerate(HS.CEL_LAPOK):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'),
+                tartalom_elso if i == 0 else 'nincs itt semmi')
+        HS.LAP_KIMENET = kimenet
 
     def _ir_lap(self, nev, tartalom):
         _ir(os.path.join(HS.LEXIKON, nev), tartalom)
@@ -75,6 +87,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
             'Thayer\tG0001\tG0001\t1\tforditas_hu\thash2\tJastr is We látszik\tkezi\t\t\t\t',
             'TBESG\tG0001\tG0001\t1\tforditas_hu\thash3\tnincs jel itt\tkezi\t\t\t\t',  # nem BDB/Thayer
         ])
+        self._ir_lapok()
         tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
         # Kt (1) + Qr (1) + Jastr (1) + We (1) = 4 a táblában; a TBESG-sor nem számít
         self.assertEqual(tabla_db, 4)
@@ -83,7 +96,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
 
     def test_a_talalat_a_lapon(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
-        self._ir_lap('MINTA.md', '# Lap\nKt előfordul és Jastr is.')
+        self._ir_lapok('# Lap\nKt előfordul és Jastr is.')
         tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
         self.assertEqual(tabla_db, 0)
         self.assertEqual(lap_db, 2)  # Kt + Jastr
@@ -92,32 +105,27 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
 
     def test_a_nincs_talalat(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg, jelek nélkül\tkezi\t\t\t\t'])
-        self._ir_lap('URES.md', 'nincs itt semmi')
+        self._ir_lapok('nincs itt semmi')
         tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
         self.assertEqual(tabla_db, 0)
         self.assertEqual(lap_db, 0)
 
     # --- (b) pontcim
-    def test_b_talalat_a_tablaban(self):
-        # Minden sornak 14 mezőt kell tartalmaznia (a fejléccel egyezően).
-        # A pontcím-sorok: utvonal='cim' vagy '-/N/-', kategoria='jelolo_nelkul',
-        # szoveg_hu üres. A 3 utolsó tab után jön a forditas_forras_hash, majd a
-        # proveniencia, a valódi tábla formátumát követve.
+    def test_b_pontcim_nem_merheto_a_vart_allapot(self):
+        # A B17 teljes mérőszabálya hiányzik: a nem mérhetőség a várt állapot
+        # (NotImplementedError), nem 0 -- a marker-join 0-ja nem pontcím-mérés.
         self._ir_bdb([
             'H0001\t1\tBDB17\t\t\tcim\t\tjelolo_nelkul\t\t\t\t\thash\tscope=H0001',
-            'H0001\t2\tBDB17\t\t\t-/1/-\t1\tilleszkedik\t1\t100\t50\tvalami szöveg\thash\tscope=H0001',
-            'H0001\t3\tBDB17\t\t\t-/4/-\t\tjelolo_nelkul\t\t\t\t\thash\tscope=H0001',
-            'H0001\t4\tBDB17\t\t\t-/5/-\t5\tjelolo_nelkul\t5\t200\t30\trövid szöveg\thash\tscope=H0001',
         ])
-        tabla_db, lap_db, peldak = HS.szamol_pontcim()
-        self.assertEqual(tabla_db, 2)  # a két jelöletlen sor
+        with self.assertRaises(NotImplementedError):
+            HS.szamol_pontcim()
 
-    def test_b_nincs_talalat(self):
+    def test_b_pontcim_nem_merheto_talalat_nelkul_sem_nulla(self):
         self._ir_bdb([
             'H0001\t1\tBDB17\t\t\t-/1/-\t1\tilleszkedik\t1\t100\t50\tszöveg\thash\tscope=H0001',
         ])
-        tabla_db, lap_db, _ = HS.szamol_pontcim()
-        self.assertEqual(tabla_db, 0)
+        with self.assertRaises(NotImplementedError):
+            HS.szamol_pontcim()
 
     # --- (c) sece_homonim
     def test_c_notimplemented(self):
@@ -126,6 +134,60 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self._ir_lap('BARMELY.md', 'H1200 szócikk')
         with self.assertRaises(NotImplementedError):
             HS.szamol_sece_homonim()
+
+    # --- (d) B81: sece_homonim_g1311_h2254 és sece_homonim_alsor
+    def _valos_adat(self):
+        """A valós repó adat/ mappája (a setUp ideiglenesre állította át az ADAT-ot)."""
+        HS.ADAT = self._regi[1]
+
+    def test_d_g1311_nem_importal_lapgenbol(self):
+        forras = inspect.getsource(HS.szamol_sece_homonim_g1311_h2254)
+        self.assertNotIn('lapgen', forras)
+        self.assertNotIn('_SECE_HOMONIM_JAVITAS', inspect.getsource(HS))
+
+    def test_d_g1311_valos_adat_nulla(self):
+        self._valos_adat()
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_g1311_h2254()
+        self.assertEqual(tabla_db, 0)
+        self.assertIsNone(lap_db)  # lap-kimenet nélkül nincs lapmérés
+
+    def test_d_alsor_valos_adat_nulla(self):
+        self._valos_adat()
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        self.assertEqual(tabla_db, 0)
+        self.assertIsNone(lap_db)
+        self.assertIn('B81 referencián kívüli sor: 0', peldak[0])
+
+    def test_d_tobbstrongos_cella_bontasa(self):
+        self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(a szólista csak a szóalakot közli)*',
+                                             'H2416: élet / H2417: élő', 'H2416'), 'élet')
+        self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(x)*', 'H2416: élet / H2417: élő', 'H2417'), 'élő')
+        self.assertEqual(HS.glossza_cellabol('H2254', 'elpusztítani', 'H2254'), 'elpusztítani')
+
+    def test_d_kiolvashatatlan_cella_hibat_dob(self):
+        with self.assertRaises(RuntimeError):
+            HS.glossza_cellabol('H2416 vagy H2417', 'élet, élő', 'H2416')
+        with self.assertRaises(RuntimeError):
+            HS.glossza_cellabol('H2416 vagy H2417', 'H2417: élő', 'H2416')
+
+    def test_d_hianyzo_b81_sor_tabla_hiba(self):
+        # B81 csak fejléccel: egyik pár sem áll benne.
+        _ir(os.path.join(HS.ADAT, 'sece_homonim_alsor.tsv'),
+            'gorog_strong\theber_strong\tb15_entry_id\tforras\tindok\n')
+        glosszak = ['H2254\tH2254B\t\tigen\tto destroy\th\telpusztítani\tsonnet\tm\td\t']
+        _ir(os.path.join(HS.ADAT, 'glosszak_heber_hu.tsv'),
+            'strong\tentry_id\tkapcsolat\tfo\tglossza_en\tforras_hash\tglossza_hu\tallapot\tmodell\tdatum\tmegjegyzes\n'
+            + '\n'.join(glosszak) + '\n')
+        self.assertEqual(HS.szamol_sece_homonim_g1311_h2254()[0], 1)
+        self.assertEqual(HS.szamol_sece_homonim_alsor()[0], 5)
+
+    def test_d_masik_entry_id_tabla_hiba(self):
+        _ir(os.path.join(HS.ADAT, 'sece_homonim_alsor.tsv'),
+            'gorog_strong\theber_strong\tb15_entry_id\tforras\tindok\nG1311\tH2254\tH2254A\tf\ti\n')
+        _ir(os.path.join(HS.ADAT, 'glosszak_heber_hu.tsv'),
+            'strong\tentry_id\tkapcsolat\tfo\tglossza_en\tforras_hash\tglossza_hu\tallapot\tmodell\tdatum\tmegjegyzes\n'
+            'H2254\tH2254B\t\tigen\tto destroy\th\telpusztítani\tsonnet\tm\td\t\n')
+        self.assertEqual(HS.szamol_sece_homonim_g1311_h2254()[0], 1)
 
     # --- Segédfüggvények
     def test_prov_sor(self):
