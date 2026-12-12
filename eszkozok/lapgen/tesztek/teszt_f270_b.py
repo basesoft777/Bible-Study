@@ -189,5 +189,27 @@ class B4_TagolatlanThayer(unittest.TestCase):
         self.assertIs(self._token('H2555', '1Móz 6:11').fajta, JelentesFajta.SZOCIKK_EGESZE)
 
 
+class HeberPluszSzemely(unittest.TestCase):
+    """fcdad130a: a „héber + személy” szerkezet a jelentés része; a héber elöljáró nem vágódik le és nem vész el
+    (H7121 Qal 5.a). Régi kimenet: '+ személy' / 'hívni valakit'."""
+    G = szotari_glossza
+
+    def test_heber_eloljaro_plusz_szemely_a_glossza(self):
+        cases = (
+            ('a. ל + személy: 1Móz 12:18; 20:8-9', 'ל + személy'),
+            ('אֶל + személy: 1Móz 3:9', 'אֶל + személy'),
+        )
+        for hu, vart in cases:
+            with self.subTest(hu=hu):
+                self.assertEqual(self.G.bdb_olvasoi_glossza('', '', hu), vart)
+
+    def test_magyar_glossza_utan_heber_plusz_szemely_nem_vagodik(self):
+        self.assertEqual(self.G.bdb_olvasoi_glossza('', '', 'hívni valakit ל + személy 1Móz 12:18'),
+                         'hívni valakit ל + személy')
+
+    def test_negativ_kontroll_heber_utan_nincs_plusz(self):
+        self.assertEqual(self.G.bdb_olvasoi_glossza('', '', 'גדל nagynak lenni 1Móz 3:9'), 'nagynak lenni')
+
+
 if __name__ == '__main__':
     unittest.main()

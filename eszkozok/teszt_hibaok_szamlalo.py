@@ -189,6 +189,46 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
             'H2254\tH2254B\t\tigen\tto destroy\th\telpusztítani\tsonnet\tm\td\t\n')
         self.assertEqual(HS.szamol_sece_homonim_g1311_h2254()[0], 1)
 
+    # --- minta_db: szóhatár (fcdad130a; régen szoveg.count)
+    def test_minta_db_szohatar(self):
+        # A régi nem szóhatáros számlálás 2-t adott ('We' a 'Weiss'-ben is).
+        self.assertEqual(HS.minta_db('Weiss és We', 'We'), 1)
+        self.assertEqual(HS.minta_db('Weiss és We', 'We'), 1)
+        self.assertEqual(HS.minta_db('Kt, Ktisis, aKt, (Kt)', 'Kt'), 2)
+        self.assertEqual(HS.minta_db('We', 'We'), 1)
+        self.assertEqual(HS.minta_db('Weiss', 'We'), 0)
+
+    def test_minta_db_nem_ascii_jel_szo_szerint(self):
+        # A speciális jelalak nem szóhatáros: betű mellett is számít.
+        self.assertEqual(HS.minta_db('xᵐ5 ᵐ5y ᵐ5', 'ᵐ5'), 3)
+
+    # --- pontcim_marker
+    def test_pontcim_marker_darabszam(self):
+        fej_forras = 'strong\tsorszam\tjelolo\tjel'
+        _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([
+            fej_forras,
+            'H1\t1\tpoint\ta',      # hibás: forrásban jel, magyarban nincs
+            'H1\t2\tsection\tI',    # hibás
+            'H1\t3\tremarks\tb',    # hibás
+            'H1\t4\tpoint\tc',      # magyarban van jel: nem hiba
+            'H1\t5\tcim\td',        # nem pont/szakasz/megjegyzés jelölő
+            'H1\t6\tpoint\t',       # forrásban nincs jel
+        ]) + '\n')
+        sorok = [
+            'H1\t1\tB\t\t\tp1\t\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t2\tB\t\t\tp2\t\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t3\tB\t\t\tp3\t\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t4\tB\t\t\tp4\tc\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t5\tB\t\t\tp5\t\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t6\tB\t\t\tp6\t\tx\t\t\t\tszöveg\thash\tscope',
+            'H1\t7\tB\t\t\tp7\t\tx\t\t\t\tszöveg\thash\tscope',  # nincs forrássor
+        ]
+        self._ir_bdb(sorok)
+        tabla_db, lap_db, peldak = HS.szamol_pontcim_marker()
+        self.assertEqual(tabla_db, 3)
+        self.assertEqual(lap_db, 0)
+        self.assertEqual(len(peldak), 3)
+
     # --- Segédfüggvények
     def test_prov_sor(self):
         s = HS.prov_sor('adat+lex', 'eszkozok/hibaok_szamlalo.py', ts='2026-12-10T00:00:00Z')

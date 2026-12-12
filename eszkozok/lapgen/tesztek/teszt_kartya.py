@@ -473,6 +473,37 @@ class BdbOlvasoiMorfoGlossza(unittest.TestCase):
         self.assertEqual(sorok[0].glossza.reszek, ('kijelenteni, ünnepélyesen elismerni',))
 
 
+class SzakaszGlosszaAgak(unittest.TestCase):
+    """A `_szakasz_glossza` futam-ága és a kibontott pont címe: a `4f67d2b4b` morfo-tartaléka a futam-ágban és a
+    kibontott címben is él; a `3e0dbe07b` szűkítése a kibontott címben nem enged tetszőleges alak utáni szót."""
+
+    def test_futam_agi_morfo_glossza_zarojeles_eredet_utan(self):
+        from lapgen.bemenet import kartya_lap as KL
+        hu = 'Haph`el (óarámi האבד Lzb^205) elpusztítani: imperfectum 2. hímnemű egyes szám אַלתְּֿהוֺבֵד'
+        self.assertEqual(KL._szakasz_glossza('Haph`el', '', hu, False), 'elpusztítani')
+
+    def test_futam_agi_morfo_glossza_alaklista_cimkeje_utan(self):
+        from lapgen.bemenet import kartya_lap as KL
+        hu = 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17'
+        self.assertEqual(KL._szakasz_glossza('Hiph`il', '', hu, False), 'kijelenteni, ünnepélyesen elismerni')
+
+    def _kibontott(self, jel, hu):
+        from lapgen.bemenet import kartya_lap as KL
+        kk = ('BDB1', '-/1/-')
+        k = HorgonnyalIllesztett()._k()
+        p = type('P', (), {'hordozo': {kk}, 'celok': {}})()
+        ki = KL._szakasz_lista(k, type('S', (), {'kod': 'H0001'})(), [(kk, jel, hu, '', 'illeszkedik')], p, {}, {})
+        return ki[0].adat[1]
+
+    def test_kibontott_cim_nem_veszi_a_kesobbi_alak_utani_szot(self):
+        # a szűkítés nélkül (régi `_szakasz_glossza`) a címglossza „mint” lenne
+        self.assertIsNone(self._kibontott('Qal', 'Qal perfectum אָחַז 2Móz 15:14; — mint ׳פ gutturális'))
+
+    def test_kibontott_cim_morfo_aga(self):
+        cim = self._kibontott('Hiph`il', 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17')
+        self.assertEqual(cim.reszek, ('kijelenteni, ünnepélyesen elismerni',))
+
+
 class TiltottFordulat(unittest.TestCase):
     """GK-06 (az 5. ellenőrzés E4 tétele): a tiltott fordulatot tartalmazó kártyaszöveg kimondott hibával megáll."""
 
