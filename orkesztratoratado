@@ -1,0 +1,9 @@
+Készíts átadót az orkesztrátori sessionről a projekt koordinációs szabályai szerint. Először ellenőrizd az aktuális munkafát, a friss origin/main-t, a futó munkaszálakat, PR-okat és CI-állapotot.  
+
+Rögzítsd röviden:
+- mi a projekt aktuális célja és melyik feladat van most engedélyezve;
+- mely sessionök és munkaszálak futnak, ki a gazdájuk, hol tartanak;
+- a fontos döntéseket, nyitott kérdéseket és akadályokat, hivatkozással az irányítási fájlokra, briefekre vagy bizonyítékokra;
+- a kipróbált, de elvetett megoldásokat, ha ezek újbóli kipróbálása kockázatot jelent;
+- az utód első konkrét ellenőrzési és munkalépéseit.
+Az alágenseknek ne készíts külön, részletes átadót: tőlük a projekt szerinti rövid, hivatkozott eredményjelentés szükséges. A tartós szálállapotot a megfelelő naplok/F<szám>_IRANYITAS.md fájlban vezesd. Az átadó legyen pillanatfelvétel, és ne írja felül az időközben változott állapotot. A végén add meg az átadó fájljának helyét.
