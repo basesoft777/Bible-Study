@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-10",
-   "commit": "f9e361782"
+   "datum": "2026-12-12",
+   "commit": "2503e593f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9714,6 +9714,18 @@
      "🟢"
     ],
     "sor": 1073,
+    "oszlopszam": 11,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1146",
+    "feladat": "KONTEXTUS-600 (a kontextus-plafon; 2026-12-12)",
+    "kerdes": "Kötelező-e a 300 ezer tokenes csere és átadó jegyzet, és mi legyen a 400 ezres lezárási kivétellel?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1074,
     "oszlopszam": 11,
     "fejlec_oszlopszam": 8
    }
