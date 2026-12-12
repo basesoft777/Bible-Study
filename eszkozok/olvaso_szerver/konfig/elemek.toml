@@ -1326,6 +1326,8 @@ tulajdonsag = [
 ]
 
 [kizart]
+bdb-szabaly = "F241-K45 (DT-F241z): a nyelvtani szó szerepe és glosszája „A BDB besorolása” dobozban (szabály, nem jelentéspont); a .bdb-ebben tokenjein"
+bdb-szabaly-pont = "F241-K45 (DT-F241z): a szabály szerinti besorolás (a pont maga idézi a fordulatot) a .bdb-ebben dobozban, külön felirattal; a .bdb-ebben tokenjein"
 bdb-vonatkozhat = "a szókártya szövegében a lap verse, ha a 2.29 sora kétes (F104; F231: a pont jelölése elmaradt, DT914): a kiemelés a .szk-szoveg a.bdb-itt szabályé"
 szo-szamok = "a szó-lap számkártyáinak sora a lapfej alatt (F231 #56; flex)"
 szo-szam = "egy számkártya (szám + felirat; F231 #56)"

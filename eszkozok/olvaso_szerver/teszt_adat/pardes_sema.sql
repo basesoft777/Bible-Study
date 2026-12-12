@@ -234,6 +234,10 @@ CREATE TABLE "ubs_dntg_referenciak" ("lexid" TEXT, "strong" TEXT, "igehely" TEXT
 -- ;;
 CREATE TABLE "vers" ("igehely" TEXT, "konyv" TEXT, "fejezet" INTEGER, "vers" INTEGER, "sorrend" INTEGER, "karoli_szoveg" TEXT)
 -- ;;
+CREATE TABLE "vers_nyelvtani_lista" ("nyelv" TEXT, "strong" TEXT, "valtozat" TEXT, "szerep" TEXT, "glossza" TEXT, "forras" TEXT, "proveniencia" TEXT)
+-- ;;
+CREATE TABLE "vers_szabaly_pont" ("nyelv" TEXT, "strong" TEXT, "karoli_vers" TEXT, "token" TEXT, "alak" TEXT, "szabaly" TEXT, "valtozat" TEXT, "szerep" TEXT, "glossza" TEXT, "pont_sorszam" TEXT, "szakasz" TEXT, "resz" TEXT, "utvonal" TEXT, "bizonyitek" TEXT, "idezett" TEXT, "egyezik" TEXT, "bizonyossag" TEXT, "proveniencia" TEXT)
+-- ;;
 CREATE TABLE "vers_szamozas" ("igehely" TEXT, "osztaly" TEXT, "kjv_igehely" TEXT, "mt_igehely" TEXT, "szamozas" TEXT, "szamozas_forras" TEXT, "megfeleltetes_forras" TEXT)
 -- ;;
 CREATE TABLE "visszhang_megfelelok" ("motivum" TEXT, "strong" TEXT, "igehely" TEXT, "forras" TEXT, "alak" TEXT, "lemma" TEXT, "kiejtes" TEXT, "jelentes" TEXT, "betoldas" TEXT, "megjegyzes" TEXT, "kinyeres" TEXT, "modell" TEXT, "ellenorzes" TEXT, "proveniencia" TEXT)

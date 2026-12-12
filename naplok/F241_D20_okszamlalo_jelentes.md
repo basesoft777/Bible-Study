@@ -373,3 +373,10 @@ A session jegyzetmappájában, `dontes_ref = F241-K<n> (függő)`:
 - **K41** `K41_szora_b78_sortervezet.tsv`: 13 + 6 sor („… szóra” → „… fordítására használja”, ill. „… fordítására”). Próbán SZORA 13 → 0; a 6 ugyanolyan mellékhelyet a számláló nem fogja.
 - **K43** `K43_bdb_zarojel_b78_sortervezet.tsv`: 4 sor (H0734, H4197, H6285, H7723), BDB-ZAROJEL 598 → 594. A H4984 nem fordítási veszteség: a D19 egy B78-sora felfedte a forrás árva „)” jelét. Szerkesztői pont: a „(” helye vagy az árva jel törlése.
 - **K39** `K39_nevalak_sigla_sortervezet.tsv`: 11 `thayer_sigla.tsv`-sor `javaslat` állapottal. A magyar alakok a meglévő gyakorlatból (pl. Aiszkhülosz 400×, Diodórosz 251×; versengő: Aelianus/Ailianosz, Sztrabón/Strabón). A tábla önmagában a lapot nem javítja: a csere a generátor normalizálóján múlik (generátorvonal), soronkénti B78 533 sor lenne.
+
+### 2026-12-12 késő — K40–K48 végrehajtás, K45 és nyitott pontok
+
+- Mért: OCR 283 → 133 (K40, 148 sor), SZORA 13 → 0 kész (K41), BDB-ZAROJEL 598 → 61 + 533 kivétel (K43), KONYVFELOLDAS 309 → 34 + 275 kivétel (K44), két „We”-hely (K48) 2 → 0. Négylapos próba (K40 után): nem zajos 2/4/4/4 változatlan, egyetlen látható változás ISTENTISZT 555. sor (G1941 sz4 szórend).
+- K39/K42/K46: a normalizáló specifikációja (2. változat) a generátor-gazdánál; a „>” helyszáma a négy lapon 4, nem 123 (a korábbi szám HTML-zárókat számolt).
+- K45 (DT-F241z): `eszkozok/vers_szabaly_pont.py`, `adat/vers_szabaly_pont.tsv` (3037 sor), `adat/vers_nyelvtani_lista.tsv`, SEMA 2.94, olvasó-fogyasztó; héber 49,8 → 64,4%, görög 47,5 → 84,8%; a pānîm benne (összetétel Macula-morfológiával, 97,3% egyezés); a malʾak-szabály elvetve (70,2%). Jóváhagyandó: a két új felirat (`szk.szabaly_nyelvtani`, `szk.szabaly_pont`); kérdés: átutalás a צָבָא szócikkre, wehāyâ-bővítés. Nyitott: a közös `pardes.db` újraépítése (a `teszt_tervor` sémateszt addig piros helyben; a CI kihagyja).
+- Örökölt: `thayer_forras_javitas.tsv` kód-hash (javítva, `4434bd123`); `teszt_sqlite_epit.py` `test_11_res_forras_egyezes` a változtatás nélkül is hibát ad (nem vizsgálva).

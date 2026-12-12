@@ -13,6 +13,8 @@ szk.besorolas_pont	A szótár ezt a helyet ebbe a jelentésbe sorolja:
 szk.besorolas_heber_szamozas	(a BDB a héber versszámozással: %(mt)s)	
 szk.besorolas_ketes	A BDB idézi ezt a verset, de a jelentéspont gépi besorolása kétes, vagy a hely a szócikk fejében, illetve tagolatlan részén áll: jelentéspontot nem jelölünk.	
 szk.besorolas_nem_idezi	A BDB ezt a verset nem idézi; jelentéspontot idézet nélkül nem jelölünk.	
+szk.szabaly_nyelvtani	Nyelvtani szó (%(szerep)s): %(glossza)s. A szó szerepét adjuk, jelentéspontot nem jelölünk.	
+szk.szabaly_pont	Szabály szerinti besorolás, nem idézet: a BDB ezt a verset nem idézi, de ez a jelentéspont maga a versben álló fordulatot írja le:	
 szk.besorolas_torzs	A szó igetörzse ebben a versben:	
 szk.besorolas_nincs_tabla	A vers → jelentés tábla ebben az adatbázisban nem érhető el; a szócikk jelölés nélkül áll.	
 szk.besorolas_jelzes	a BDB besorolása ennél a versnél	
