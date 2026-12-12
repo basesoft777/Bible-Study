@@ -73,9 +73,17 @@ Az olvasó-szerver tesztjei (`eszkozok/olvaso_szerver/teszt_*.py`) csak `python 
 
 **A zárfájl (`~/.pardes/ellenorzes.zar`) törlése.** Elavult zárat csak akkor törölsz, ha a törlés pillanatában benne álló pid nem él. Egy hívásban kiolvasod a pid-et és megnézed, él-e (`Get-Process -Id`); a törlés a következő hívásban jön, közvetlenül előtte újraolvasva. Élő pidnél a törlés tilos, várni kell; ha mégis törlés történt, jelezd. *Mért kár (2026-11-21, F218a): a saját árva futás leállítása után azonnali törlés; közben a független ellenőr `futtat.py`-ja átvette a zárat, így az ő élő zárja tűnt el, és a futása egy ideig zár nélkül ment.*
 
+## A kontextus-plafon története
+
+*Szabály: `CLAUDE.md` „Munkamód” 10. (a szerkesztő, 2026-12-12: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést ez általános szabály”). A régi, felváltott szabály szerkesztői mondatai itt állnak szó szerint (E50); hivatkozik rájuk: `MUNKAMENET.md` „Lépéshatári átadás”, `IRANY.md` „Így dolgozunk”.*
+
+A kötelező csere kb. 300 ezer tokennél: a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”. A lezárási kivétel: a szerkesztő, 2026-12-06: „Igen, 400-ig” (ha a határnál már csak a lezárás van hátra, a session maga fejezi be, legfeljebb 400 ezerig). A hook (`eszkozok/kontextus_figyelo.py`) ezek helyett egyetlen, 600 ezres figyelmeztetést ad.
+
 ## Az átadó önálló
 
 *Szabály: ez a szakasz (egy hely); a `MUNKAMENET.md` „Lépéshatári átadás” csak hivatkozik rá (F264, F265; a szerkesztő, 2026-12-05: „Igen, most”).*
+
+*2026-12-12 óta (`CLAUDE.md` „Munkamód” 10., `CSAPDAK.md` „A kontextus-plafon története”): csere és átadó csak a szerkesztő kérésére van; az alábbi, a 300 ezres cserehatárra és a 400 ezres sávra épülő szabályok (becslés, brief az átadás előtt) csak ilyen kérésnél érvényesek, küszöb nélkül. A hook már nem kér becslést; az átadó tartalmi követelményei maradnak.*
 
 **Az átadó önálló (E48).** Mért (2026-12-05): a Z16 7. átadója a 6. és az 5. átadóra utalt vissza munkautasításként („Irányadó: …, a 6. átadó, az 5. átadó »Munkamód« szakasza”), így minden új gazda egyre hosszabb láncot olvasott be; aznap 9 gazda dolgozott a Z16-on, 8 átadó készült 10:47–17:28 között. Az induló teher minden sessionben kb. 100–120 ezer token (mérve 2026-11-30), a lánc ezt növeli. Szabály: az átadó a szükséges munkamódot maga tartalmazza; a jelentésre (`naplok/F<nn>_jelentes.md`) és a döntésfájlra hivatkozni szabad, másik átadóra nem. Gépi kapu: **E48** (HIBA, fájlszintű) a diffben érintett `naplok/*atado*` fájlra (kis- és nagybetűvel): bukik, ha másik átadó fájlnevét, sorszámos („a 6. átadó”) vagy általános („az előző/korábbi átadó”) utalást talál; a fejlécsor és a saját sorszám („ez a 8. átadó”) nem számít; történeti utalás a sor végén `<!-- atado-tortenet -->` jelölővel. Hatóköre: csak az az átadó, amelynek első commitja 2026-12-06 00:00 (helyi idő) utáni (az integrátor, 2026-12-05): a régi átadókat nem kell átírni. A kapu a hivatkozás alakját méri, azt nem, hogy az átadó tartalmilag teljes-e.
 
