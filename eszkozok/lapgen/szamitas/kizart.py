@@ -253,8 +253,13 @@ def szamit(korny):
         if s.ok is not None:
             lista = peldak.setdefault(s.ok.cimke.ertek, [])
             lap = konyvek.lap_igehely(s.igehely)
-            if lap not in lista and len(lista) < konfig.KIZART_PELDA_DB:
+            if lap not in lista:
                 lista.append(lap)
+    # A sorokat a látható helyük szerint rendezzük, de csoportos soroknál ez a csoport első versét jelenti, nem a
+    # példaként kiírt döntésnapló-helyet. A kiválasztott példákat ezért a saját igehelyük szerint kell rendezni,
+    # és csak ezután szabad a megjelenített darabszámra vágni.
+    peldak = {ok: tuple(sorted(helyek, key=konyvek.kanoni_kulcs)[:konfig.KIZART_PELDA_DB])
+              for ok, helyek in peldak.items()}
     okcsoportok = {}
     for o in v.csoport_okok + v.egyen_okok:
         kulcs = o.ok

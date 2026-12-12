@@ -3149,6 +3149,22 @@ Tokent, munkaperceket, várakozást, első hasznos változtatást, elfogadást, 
 ár-egyenérték nem helyettesíti a tokendarabszámot. **Mit nem mér:** az összehasonlíthatatlan munkák ellenpéldáját,
 a nem naplózott emberi várakozást, illetve azt, hogy az átadó konkrétan mely hibát előzte meg.
 
+### 2.92 `sece_homonim_alsor.tsv` — SECE G–H és B15 alsor-kapcsolatok (F241-D20, 2026-12-11)
+
+Kézi, forrásolt crosswalk (B81). A SECE B28 a két szótár Strong-szintű megfeleltetéseit adja, a B15 pedig egy héber Stronghoz több magyarított alsort rendelhet. Ez a tábla csak azokat a G–H kapcsolatokat rögzíti, amelyeknél a megfelelő B15 alsor forrásból ellenőrizhető; a generátor általános feloldója a görög oldali táblában a héber glosszához ezt az `entry_id`-t használja. Az adatbázis hiánya nem bizonyítja, hogy a default alsor helyes. Az alakindex több Strong-jelöltet adhat; az ellenirányú B28-lista eltérése vagy a `[Arc]` nyelvcímke önmagában nem bizonyítja, hogy a SECE-lexikai kapcsolat hibás, ezért a generátor ezeket automatikusan nem szűri ki. Az arámi/héber jelentéskülönbséget és a nyelvközi megfelelést forrással és a motívum szerepével kell vizsgálni.
+
+| Oszlop | Tartalom |
+|---|---|
+| `gorog_strong` | görög Strong-kód (`G####`) |
+| `heber_strong` | héber Strong-kód (`H####`) |
+| `b15_entry_id` | a megjelenítendő héber alsor azonosítója; a `heber_strong` kódjával kezdődik (pl. `H2254B`) |
+| `forras` | a forrásfájlok és a hivatkozott sor/igehely, `;`-vel elválasztva |
+| `indok` | rövid magyarázat, miért támasztja alá a forrás ezt az alsort |
+
+**Kulcs:** `gorog_strong` + `heber_strong`; ismétlődő pár kapuhiba. A loader kötelezően ellenőrzi a fejlécet, a G/H előtagokat, az alsor-prefixet, a forrás és indok ürességét, valamint a duplikált párt. A hiányzó kapcsolatnál a régi alapértelmezett glosszaút marad, de ez nem tekinthető ellenőrzött diszambiguálásnak. Teszt: `eszkozok/lapgen/tesztek/teszt_szocikkek.py`.
+
+A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrendszer, mint a B15 `entry_id` betűje; a kapcsolat a B15 alsor jelentése szerint áll, nem a Macula-betű szerint. Token-tanú nélküli, csak a SECE-definícióból következtetett sor `indok` mezője ezt kimondja (`Következtetés, token-tanú nélkül: …`).
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

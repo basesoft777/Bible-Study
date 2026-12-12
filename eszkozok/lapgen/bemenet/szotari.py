@@ -273,11 +273,7 @@ _SECE_CIMSZO_VEG = ' ('
 # megfelelője a forrásban עָלָה („felmenni”, H5927); a Macula (héber kötetei) a κατάρα-t 23-szor a קְלָלָה-hoz (H7045),
 # 2-szer az אָלָה-hoz (H0423), 2-szer a מְאֵרָה-hoz illeszti, a H5927-hez egyszer sem: a forrás az alef helyett ajint írt.
 _SECE_JAVITAS = {('G2671', 'עָלָה'): 'אָלָה'}
-# A SECE G1311 חָבַל megfelelőt H2254-re oldja, de a H2254 fő glosszája A
-# (to pledge). A Macula H2254+G1311 tokenpárja Mik 2:10 és Préd 5:5 helyen
-# H2254B (to destroy) értelmet igazol; a lexikon-generátor ehhez a bejegyzéshez
-# választ rövid glosszát. Ez konkrét alsor-hozzárendelés, nem általános szabály.
-_SECE_HOMONIM_JAVITAS = {('G1311', 'H2254'): 'H2254B'}
+_SECE_ALSOR_OSZLOPOK = ('gorog_strong', 'heber_strong', 'b15_entry_id', 'forras', 'indok')
 _ALAP_HOSSZ = 5
 _SZARMAZAS_RX = re.compile(r'\((G\d{4})\)')
 
@@ -289,8 +285,12 @@ def nfc(szoveg):
 class Sece:
     """A kétnyelvű szótár (SECE): szavanként a másik nyelvi megfelelők listája, és a szócikkek címszavai."""
 
-    def __init__(self, b, megfelelok, cimszavak):
-        self._b, self._megfelelok, self.cimszavak = b, megfelelok, cimszavak
+    def __init__(self, b, megfelelok, cimszavak, alsorok):
+        self._b, self._megfelelok, self.cimszavak, self.alsorok = b, megfelelok, cimszavak, alsorok
+
+    def alsor(self, gorog_strong, heber_strong):
+        """Forrásolt G–H → B15 alsor-kapcsolat; hiányzó kapcsolatnál None, default fallback marad."""
+        return self.alsorok.get((gorog_strong, heber_strong))
 
     def megfelelok(self, strong):
         """A szó másik nyelvi megfelelői a szótár rendjében, ismétlés nélkül, idézhető forrásszövegként; None, ha a
@@ -321,8 +321,30 @@ def b28_sece(b):
                         lista.append(elem)
                 if lista:
                     megfelelok[sor[st]] = tuple(lista)
-        return Sece(b, megfelelok, tuple(cimszavak))
+        alsorok = b81_sece_homonim_alsor(b)
+        return Sece(b, megfelelok, tuple(cimszavak), alsorok)
     return b.egyszer('B28', betolt)
+
+
+def b81_sece_homonim_alsor(b):
+    """B81 — forrásolt G–H Strong-pár → B15 `entry_id` kapcsolat; egy pár csak egyszer, indoklással szerepelhet."""
+    def betolt():
+        tabla = b._tabla('B81', oszlopok=_SECE_ALSOR_OSZLOPOK)
+        alsorok = {}
+        for sor in tabla.sorok:
+            kulcs = sor[tabla.oszlop('gorog_strong')], sor[tabla.oszlop('heber_strong')]
+            entry_id = sor[tabla.oszlop('b15_entry_id')]
+            forras = sor[tabla.oszlop('forras')]
+            indok = sor[tabla.oszlop('indok')]
+            if not (re.fullmatch(r'G\d{4}', kulcs[0]) and re.fullmatch(r'H\d{4}', kulcs[1])
+                    and re.fullmatch(re.escape(kulcs[1]) + r'[A-Za-z]?', entry_id)
+                    and forras.strip() and indok.strip()):
+                raise BemenetHiba('B81: hibás vagy nem bizonyított SECE-alsor kapcsolat: %r' % (sor,))
+            if kulcs in alsorok:
+                raise BemenetHiba('B81: ismétlődő SECE-alsor kapcsolat: %r' % (kulcs,))
+            alsorok[kulcs] = entry_id
+        return alsorok
+    return b.egyszer('B81', betolt)
 
 
 def b42_szarmazas(b):

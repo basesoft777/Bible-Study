@@ -390,6 +390,7 @@ s4.p12.nev	<span title="angol eredeti: {angol}">{magyar}</span>	angol:lathato, m
 s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	-	4.8	SZEREP_BEVEZETO[gorog, 8]	-
 s4.p8.gorog.nincs	*Az LSJ-szótárból itt csak a szó eredete szerepel.*	-	4.8	PR-C: a régi mondat hamis volt (naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md 3–4. pont)	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.gorog.rokon	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezekhez van LSJ-szócikk a lexikon adatai között: {rokon|, }.*	rokon:lista(lathato)	4.8	PR-C: a régi mondat („a motívum szavaihoz nem ad adatot”) hamis volt	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
+s4.p8.gorog.rokon.egy	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a felsorolt rokon szó LSJ-szócikke a lexikon adatai között található: {rokon|, }.*	rokon:lista(lathato)	4.8	az egyetlen rokon szóhoz egyes számú egyeztetés kell	-
 s4.p8.gorog.szulo	{szo}: {jelzes}	szo:lathato, jelzes:lathato	4.8	PR-C: a forrás-javítás perseus_szulo sora (B77); a jelzés a szerkesztő mondata	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.gorog.szulok	*{szulok| }*	szulok:lista(lathato)	4.8	PR-C	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.heber.bevezeto	A szó eredete és nyelvi háttere.	-	4.8	SZEREP_BEVEZETO[heber, 8]	-

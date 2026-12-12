@@ -90,10 +90,16 @@ class _Szamolo:
                      if kod.startswith('H') == masik_heber)
 
     def megfelelo_strongok(self, strong):
-        """A szó megfelelőinek Strong-számai a szótár rendjében, ismétlés nélkül."""
+        """A szó megfelelőinek Strong-számai a szótár rendjében, ismétlés nélkül.
+
+        A lemma-Strong index egy írásképet több Stronghoz is feloldhat (homográfia). A generátor az alakindex összes
+        jelöltjét megtartja; az ellenirányú B28-lista eltérése vagy a `[Arc]` nyelvcímke önmagában nem bizonyítja,
+        hogy a kapcsolat téves.
+        """
         ki = []
         for alak in self.sece.megfelelok(strong) or ():
             ki.extend(st for st in self.parosul(alak, not strong.heber) if st not in ki)
+
         return ki
 
     def csalad(self, a, b):
@@ -163,10 +169,13 @@ class _Szamolo:
             # a kiejtés is a motívum szaváé (F291, HF116, I:922: „ἐπικαλέω” mellett nem a szólista „ἐπικαλέομαι”
             # alakjának „epikaleomai”-a, hanem a lap többi részén álló „epikaleó”)
             sajat_kiejtes = motszo.kiejtes if motszo is not None and szo is not None else None
-            jelentesek = tuple(
-                self.f.jelentes_alsor(st, szotari_be._SECE_HOMONIM_JAVITAS[(strong.kod, st.kod)])
-                if (strong.kod, st.kod) in szotari_be._SECE_HOMONIM_JAVITAS else self.f.jelentes(st)
-                for st in strongok)
+            def jelentes(st):
+                # A crosswalk a B15 héber (megjelenített) szó jelentéspontját választja; a fordított,
+                # héber saját-szó táblában a megjelenített görög glosszát nem szabad ezzel felülírni.
+                kapcsolat = self.sece.alsor(strong.kod, st.kod) if st.heber else None
+                return self.f.jelentes_alsor(st, kapcsolat) if kapcsolat is not None else self.f.jelentes(st)
+
+            jelentesek = tuple(jelentes(st) for st in strongok)
             sorok.append(SeceSor(
                 szo=szo if szo is not None else idezet(self.f.tablaban(alak)), motivum_szava=bool(sajat),
                 kiejtes=sajat_kiejtes if sajat_kiejtes is not None
