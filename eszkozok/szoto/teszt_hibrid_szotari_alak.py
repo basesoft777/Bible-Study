@@ -66,5 +66,50 @@ class SzotariAlak(unittest.TestCase):
         self.egyezik('lévita', 'lévita')
 
 
+class HasonultValVel(unittest.TestCase):
+    """A -val/-vel hasonult alakja (kettőzött tővégi mássalhangzó + -al/-el; F241-D20, a `torokkal` gyökéroka): a CK
+    változat a javítás előtt önmagára vitte (torokkal → torokkal)."""
+
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_torokkal_es_tarsai(self):
+        for alak, vart in (('torokkal', 'torok'), ('lélekkel', 'lélek'), ('kézzel', 'kéz'), ('tűzzel', 'tűz'),
+                           ('farokkal', 'farok'), ('kakassal', 'kakas'), ('leánynyal', 'leány'), ('Istennel', 'Isten'),
+                           ('Jézussal', 'Jézus'), ('atyjukkal', 'atya')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+
+    def test_ellenpeldak(self):
+        # lexikalizált határozószó: önmaga a szótári alak
+        for alak in ('azonnal', 'ezennel', 'nappal', 'bizonnyal'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+        # a -vá/-vé hasonult alakja és a nem hasonult -val/-vel változatlan
+        self.assertEqual(hibrid.to('torkával'), 'torok')
+
+    def test_mert_teves_tovek_kizarva(self):
+        # a B55 testvéralak-próbája szerint ezeken a szabály másik szóra vinne (félszemmel ↛ félsz): a régi érték marad
+        for alak in ('félszemmel', 'figyelemmel', 'ismeretekkel', 'sártökkel', 'karommal', 'öveddel', 'étkemmel'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+
+
+class NeviBirtokosArany(unittest.TestCase):
+    """Ragtalan névről a birtokos jel csak akkor válik le, ha a tő legalább harmadannyiszor áll nagybetűvel, mint a név
+    (F241-D20, a `Lévita → Lévit` gyökéroka; a `_csupasz` mércéje)."""
+
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_nev_marad(self):
+        for alak in ('Lévita', 'Abija', 'Semája', 'Nóa', 'Sinai', 'Éli'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+
+    def test_ellenpeldak(self):
+        self.assertEqual(hibrid.to('Lévinek'), 'Lévi')           # ragos név: változatlan szabály
+        self.assertEqual(hibrid.to('Filiszteusok'), 'Filiszteus')  # többes jel: az arány nem köti
+        self.assertEqual(hibrid.to('Káldeusok'), 'Káldeus')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

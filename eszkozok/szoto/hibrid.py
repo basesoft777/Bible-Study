@@ -246,6 +246,17 @@ TOVALTO = {
     'tork': 'torok',  # F241-D20 (KAROLI-SZOTARI-ALAK): torkában, torkát — a fark/farok, ajk/ajak mintájára
 }
 
+_TOVALTO_SZOTARI = set(TOVALTO.values())
+# a -val/-vel ragos alakból lexikalizált határozószó: szótári alakja önmaga (azonnal ↛ azon, nappal ↛ nap)
+_HATAROZOSZO_VAL = {'azonnal', 'ezennel', 'nappal', 'bizonnyal'}
+# a hasonult -val/-vel szabály mért téves tövei (a helyes alak másik szóra menne: félszemmel ↛ félsz, figyelemmel ↛ figyel);
+# a szabály ezekre nem fut, a régi érték marad. Mérés: a B55 régi → új testvéralak-próbája, 1123 változó sorból 7
+# (naplok/F241_D20_team_jegyzetek/b55_meres.md; DT-F241tm3). A javítás iránya (nyitott lelet): a hasonult tőre a birtokos
+# és többes jel leválasztása csak a tő igazolt szófajával.
+_HASONULT_TEVES = {'félszemmel', 'figyelemmel', 'ismeretekkel', 'sártökkel', 'karommal', 'öveddel', 'étkemmel'}
+# a birtokos listában álló többes jel: a ragtalan névről a gyakorisági arány nélkül is leválik (Filiszteusok -> Filiszteus)
+_TOBBES = ('ok', 'ek', 'ök', 'ak')
+
 # 4. Rag- és birtokosjel-listák a névszói leválasztáshoz
 RAG = ['éi', 'é', 'nak', 'nek', 'ban', 'ben', 'ból', 'ből', 'tól', 'től', 'hoz', 'hez', 'höz', 'ról', 'ről', 'nál', 'nél', 'val',
        'vel', 'ért', 'ként', 'ig', 'ba', 'be', 'ra', 're', 'vá', 'vé', 'on', 'en', 'ön', 'at', 'et', 'ot', 'öt', 't', 'n']
@@ -514,10 +525,15 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
     if not szigoru:
         alapok += [(w[:-len(r)], len(r)) for r in RAG if w.endswith(r) and len(w) - len(r) >= 2]
         alapok += [(_hosszitas_vissza(a), 0) for a, h in alapok if h and _hosszitas_vissza(a) != a]
-    m = None if szigoru else re.match(r'^(.*)(nny|ssz|zzs|ggy|tty|lly|ccs|bb|dd|ff|gg|kk|ll|mm|nn|pp|rr|ss|tt|vv|zz)[áé]$', w)
+    # a -vá/-vé és a -val/-vel hasonult alakja: a v a tővégi mássalhangzóvá válik (kővé ↛, házzá -> ház; F241-D20:
+    # torokkal -> torok, lélekkel -> lélek); a tő csak attesztálva fogadható el (l. lent), igekötő nem lehet (fellel ↛ fel)
+    m = None if szigoru else re.match(
+        r'^(.*)(nny|ssz|zzs|ggy|tty|lly|ccs|bb|dd|ff|gg|kk|ll|mm|nn|pp|rr|ss|tt|vv|zz)([áé]|al|el)$', w)
     if m:
-        alapok.append((m.group(1) + {'nny': 'ny', 'ssz': 'sz', 'zzs': 'zs', 'ggy': 'gy', 'tty': 'ty', 'lly': 'ly',
-                                     'ccs': 'cs'}.get(m.group(2), m.group(2)[0]), -1))
+        _ah = m.group(1) + {'nny': 'ny', 'ssz': 'sz', 'zzs': 'zs', 'ggy': 'gy', 'tty': 'ty', 'lly': 'ly',
+                            'ccs': 'cs'}.get(m.group(2), m.group(2)[0])
+        if _ah not in IGEKOTO and w not in _HATAROZOSZO_VAL and w not in _HASONULT_TEVES:
+            alapok.append((_ah, -1))
     for a, rhossz in alapok:
         # az -m/-d birtokos jel kötőhangzó nélkül csak magánhangzó után áll (atyá-m; föld ↛ föl + -d)
         lista = [(a, 0)] + [(a[:-len(b)], len(b)) for b in BIRT if a.endswith(b) and len(a) - len(b) >= 2 and not (
@@ -526,7 +542,8 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
         for t, bh in lista:
             if a == w and bh == 0:
                 continue
-            if bh == 0 and rhossz == -1 and (t in NAGY_BELUL if nev else t in KIS):
+            # a tőváltó névszó szótári alakja (torok) önállóan ritka a Károliban, de a tábla igazolja (F241-D20)
+            if bh == 0 and rhossz == -1 and (t in NAGY_BELUL if nev else (t in KIS or t in _TOVALTO_SZOTARI)):
                 jeloltek.append(t)
             for t2 in dict.fromkeys((t, _hosszitas_vissza(t))):  # rendezett (a halmaz bejárása hash-függő volt)
                 kulcs = t2.lower()
@@ -537,7 +554,10 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
                     if len(t2) >= 4 and t2 in KIS and _gyak(t2) >= 3 * max(_gyak(w), 1):
                         jeloltek.append(t2)
                 elif nev:
-                    if t2 in NAGY_BELUL and len(t2) >= 2:
+                    # ragtalan névről a birtokos jel csak akkor válik le, ha a tő legalább harmadannyiszor áll, mint a név
+                    # (a `_csupasz` mércéje; F241-D20: Lévita 12 ↛ Lévit 1, Lévinek -> Lévi)
+                    if t2 in NAGY_BELUL and len(t2) >= 2 and (
+                            a != w or bh == 0 or a[len(t):] in _TOBBES or 3 * NAGY_BELUL[t2] >= NAGY_BELUL.get(w, 0)):
                         jeloltek.append(t2)
                 elif (laza and _VALTOZAT != 'A' and bh and len(t2) >= 5 and KIS.get(t2, 0) < 2
                       and re.search(r'(ás|és|ság|ség)$', t2)):
