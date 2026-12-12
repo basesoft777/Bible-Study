@@ -144,6 +144,13 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Döntés:** a szerkesztő: „elfogadom az ajánlást”. Megválaszolja az F241-K51-et.
 - **Szabály:** egy ok akkor kész, ha a gépi számlálója 0, és a megmaradt, hibának nem számító nyitott tételek név szerint listázva vannak az `adat/hibaokok.tsv`-ben (példák: SECE 227 nem eldönthető tétele, `pontcim` 210 kontextusfüggő tétele, BDB-kivételek). Ezek nyitottak maradnak, nem nullázódnak.
 
+### D23 — a záró olvasás igazolt leletei új D20-okok, a generátor-PR utáni körben (szerkesztői döntés, 2026-12-12)
+- **Döntés:** a szerkesztő: „Igen, következő körben”.
+- **Mért:** az F293 44 S1-es leletéből a független ellenőrzés (Sonnet-alágens) szerint 37 igazolt, 5 hamis, 2 nem eldönthető; ítélettábla: `naplok/F293_S1_fuggetlen_itelet_2026-12-12.tsv`.
+- **Korlát:** a main kiadott lapjai régi renderek, a leletek az új generátorkimeneten állnak, ezért a következő kiadás (C5) előtt javítandók.
+- **Ok-csoportok:** a 8 ok-csoport (SZAKASZLISTA-HIANY 11, HELYSZAM-ESETSZAM-EGYEZES 5, FUNKCIO-BEZART-MELYSEG 5, LAPON-BELUL-ELLENTMOND 5, KATEGORIA-NEM-LEXEMA-ELLENTMOND 4, UNIVERZALIS-ALLITAS-SABLON 4, BDB-ROVIDITES-MAGYARAZAT 2, VERSSZAM-ELIRAS-IDEZET 1) D20-ok lesz számlálóval, a generátor-PR merge-e utáni körben, nem a mostani PR-ban.
+- **Rétegek:** 27 generátor/sablon, 8 adat, 2 kézi próza (HAMART 486, TEREMT 896); a próza a próza gazdájáé, a TEREMT-001 befagyasztott, a TEREMT 896-ról a szerkesztő dönt. Új lapmondat (sablon) a D7 szerint mintaként a szerkesztő elé kerül.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
