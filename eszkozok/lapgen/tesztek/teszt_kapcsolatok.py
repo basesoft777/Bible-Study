@@ -194,6 +194,32 @@ class Megjelenites(unittest.TestCase):
         self.assertTrue(szoveg(MD.olvasoi_kapcsolodo(n, dataclasses.replace(h, sorok=(), nyitott_ossz=0)))
                         .endswith('más motívummal.'))
 
+    @staticmethod
+    def _kapcsolodo_sorai(m):
+        """A 8. szakasz megjelenítője közvetlenül, a kész lap nélkül: a látható sorok szövege."""
+        b = bemenet.Bemenet(kozos.GYOKER)
+        keret = fo.Keret(bemenet.nyelv(b), MotivumId('HAMART-001'), fo.szakaszrend(), 'ts=2026-11-13', fo.Mod.MUNKA, b)
+        iro = Lapiro()
+        MD.megjelenit_kapcsolodo(iro, m, keret, fo._forrasok(b, None, frozenset()))
+        return [lathato(s) for s in iro.kesz()]
+
+    def test_ures_kapcsolatlistanal_nincs_hatokor_sor_es_a_nincs_mondat_egyszer_all(self):
+        """F241-D20: tábla nélkül nincs „A táblázat…” hatókör-sor, és a „nem mutat be …” mondat egyszer áll."""
+        h = modell('HAMART-001', kapcsolodo=True)
+        for ures in (dataclasses.replace(h, sorok=()), dataclasses.replace(h, sorok=(), nyitott_ossz=0, nyitott=())):
+            sorok = self._kapcsolodo_sorai(ures)
+            self.assertEqual(sum('nem mutat be ' in s for s in sorok), 1, sorok)
+            self.assertFalse([s for s in sorok if s.startswith('*A táblázat')], sorok)
+            self.assertFalse([s for s in sorok if s.startswith('|')], sorok)
+
+    def test_nem_ures_kapcsolatlistanal_a_hatokor_sor_es_a_tabla_megvan(self):
+        h = modell('HAMART-001', kapcsolodo=True)
+        self.assertTrue(h.sorok)
+        sorok = self._kapcsolodo_sorai(h)
+        self.assertEqual(len([s for s in sorok if s.startswith('*A táblázat')]), 1, sorok)
+        self.assertEqual(len([s for s in sorok if s.startswith('|')]), 2 + len(h.sorok), sorok)
+        self.assertFalse([s for s in sorok if 'nem mutat be ' in s], sorok)
+
     def test_a_graf_csomopontjai_es_elei(self):
         sorok = [s.szoveg for s in szakasz_sorai('HAMART-001')]
         eleje, vege = sorok.index('```mermaid'), sorok.index('```')
