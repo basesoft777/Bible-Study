@@ -319,3 +319,13 @@ A független találatonkénti smoke-audit 15 előző jelzésből 1 valós kódhi
 - **B19 hash-eltérés:** örökölt, az `origin/main`-en is fennáll (`naplok/F218_referencia.tsv:6` a 2026-11-30-i hash-t tartja, az `ab3fcf974` óta a fájl 119 bájttal hosszabb); a referencia frissítése az integrátor/szerkesztő döntése, előtte regresszió-futás. **Lektori jelentés:** 2026-12-10 utáni nincs; a legutóbbiak: TEREMT 2026-11-23, HAMART 2026-11-12, ISTENTISZT 2026-11-13, ANTROP-hoz jelentés nincs.
 
 *Proveniencia: scope=TEREMT-001/HAMART-001/ISTENTISZT-001/ANTROP-001 négy előnézete; a 118 zajos és 14 nem zajos smoke-jelzés; B81 öt sora; c63684686..munkafa | forras=lapgen_gyors_proba.py; hibaok_szamlalo.py --ok sece_homonim_alsor / sece_homonim_g1311_h2254; teszt_kapcsolatok.py; teszt_hibaok_szamlalo.py; teszt_folt_kapu.py; sablon_osztalykapu.py --kapu; lapgen_terkep.py --ellenoriz; független ellenőr jelentése | ts=2026-12-12.*
+
+## 2026-12-12 — a 14 régi commit ellenőrzésének technikai javítóköre
+
+- A `teszt_hibaok_szamlalo.py` bekötve a CI-be (`ellenorzes.yml`, a folt-kapu tesztje után); helyben 16/16.
+- A `SECE-HOMONIM-G1311-H2254` sor proveniencia-mezője most a számlálót nevezi meg: az `elotte=1` a B81-sor nélküli állapot (c63684686) értéke a B81-alapú számláló definíciója szerint (a hiányzó sor esetét a teszt d-csoportja méri), az `utana=0` a mai futás.
+- Tesztlefedettség: a `fcdad130a` SECE-ága (`szotari_sece` → `jelentes_alsor` → `heber_entry_jelentes`) a `teszt_szocikkek.py` SECE-tesztjein át lefedett (a G1311–H2254 „elpusztítani” elvárás a fő glosszával bukna). A `szotari_glossza` „héber + személy” szabálya és a `3e0dbe07b` részleges visszavonása (`kartya_lap.py:546`) a BDB-rétegben van: teszt és javítás a szerkesztő BDB-engedélyére vár.
+- `jeloltek.tsv` TEREMT-001 / 1Sám 17:49: a `de73a95ac` csak az `indoklas` szó-megfeleltetését pontosította (az „áradat” a שִׁבֹּלֶת megfelelője); a döntés (`elutasítva`, 2026.11.23, F239 U2) nem változott. A döntéssort nem írtam újra; a nyom ez a bekezdés. Hogy hány összesítő sorban áll hasonló téves szó-megfeleltetés, nem mértem.
+- A szerkesztőre vár: a `szotari_jel` ok elhagyása (mérceváltozás), az ANTROP-001 határ-bekezdésének átírása (`fcdad130a`, DT938), a címkeismétlés-szabály kimeneti lazítása (129 visszatérő címke, a kiadott HAMART-ot is érinti, C5), a commit-forma (11 commit trailer nélkül; nincs pusholva).
+
+*Proveniencia: scope=c63684686..93731c431 ellenőrzése, javítás a munkafán | forras=független ellenőr jelentése 2026-12-12; teszt_hibaok_szamlalo.py; git show | ts=2026-12-12.*
