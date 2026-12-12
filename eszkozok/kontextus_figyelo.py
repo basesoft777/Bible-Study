@@ -1,27 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kontextus_figyelo.py -- gépi kapu a lépéshatári cseréhez (CLAUDE.md „Munkamód” 10.; MUNKAMENET.md „Lépéshatári átadás”).
+kontextus_figyelo.py -- a kontextus-figyelmeztetés (CLAUDE.md „Munkamód” 10.; MUNKAMENET.md „Lépéshatári átadás”).
 
 Claude Code PostToolUse-hook. Az asztali app a projekt `.claude/settings.json` hookját nem futtatja (mérve 2026-11-30),
 ezért a felhasználói `~/.claude/settings.json` hívja egy indítón át (`~/.claude/hooks/kontextus_figyelo_indito.py`), amely
 a hook-bemenet `cwd` mezőjéből megkeresi ezt a szkriptet a worktree-ben. A hook bemenete (stdin, JSON) megadja a session átiratát
 (`transcript_path`); a szkript az átirat végéről kiolvassa az utolsó asszisztens-üzenet `usage` mezőjét, és ebből a
-mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus átlép egy küszöböt (300 ezer, utána
-minden további 50 ezer; minden sessionben, az integrátorban is (a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”)), egyszer figyelmeztet: a figyelmeztetés `additionalContext`-ként a modellhez jut. Küszöb alatt
+mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus eléri a 600 ezer tokent, egyszer figyelmeztet:
+a figyelmeztetés `additionalContext`-ként a modellhez jut, és egy sorban a szerkesztőnek szól. Más küszöb nincs, csere
+vagy átadó nincs (a szerkesztő, 2026-12-12: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést
+ez általános szabály”; a régi 300/400 ezres szabály szavai: `CSAPDAK.md` „A kontextus-plafon története”). Küszöb alatt
 és ismételt lépésnél nem ír semmit.
 
-A cserehatár környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 300000). Hibás vagy nem
+A küszöb környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 600000). Hibás vagy nem
 pozitív érték esetén az alap marad. A változót a hookot futtató folyamat környezete adja (pl. a gép felhasználói
-`~/.claude/settings.json` `env` mezője); az értéket sessionfajtánként a szerkesztő mondja meg (a tervező gazdáé: DT1067).
-
-Lezárási kivétel (DT-F241lz; a szerkesztő, 2026-12-06: „Igen, 400-ig”): a cserehatárnál a figyelmeztetés kimondja, hogy
-ha már csak a lezárás van hátra (az eredmény leírása a kontextusban lévőből, commit, PR, kapuk), a session maga fejezi be,
-legfeljebb 400 ezer tokenig; 400 ezertől a figyelmeztetés a cserét kötelezőként kéri. Ha a cserehatár 400 ezer vagy több
-(pl. a tervező gazdáé), kivétel nincs: az első figyelmeztetés is kötelező.
-Csere előtti becslés (DT-F287a; a szerkesztő, 2026-12-09: „ez szabály”): a kivétel-sávban a figyelmeztetés kéri, hogy a
-csere-jelzés tartalmazza a hátralévő munka becsült tokenigényét és azt, van-e benne új értelmező munka (részlet:
-`CSAPDAK.md` „Az átadó önálló”).
+`~/.claude/settings.json` `env` mezője).
 
 Nagy eszközválasz (DT-F241ia, DT-F241ib; a szerkesztő, 2026-12-08: „menjen a két szabály az új integrátorhoz”): ha a hook-bemenet
 `tool_response` mezője (JSON-szerializálva, ha nem szöveg) a küszöbnél hosszabb, a hook minden ilyen válasznál (állapot nélkül)
@@ -43,12 +37,10 @@ import tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-CSERE_KUSZOB = 300000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
+CSERE_KUSZOB = 600000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
 KUSZOB_VALTOZO = 'PARDES_CSERE_KUSZOB'
-LEPES = 50000
 VALASZ_KUSZOB = 40000  # alapérték karakterben; felülírja a PARDES_VALASZ_KUSZOB (DT-F241ia/ib)
 VALASZ_VALTOZO = 'PARDES_VALASZ_KUSZOB'
-LEZARAS_PLAFON = 400000  # DT-F241lz: eddig fejezheti be a session a lezárást a cserehatár után
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
 
 
@@ -81,7 +73,7 @@ def utolso_kontextus(atirat):
 
 
 def csere_kuszob():
-    """A cserehatár tokenben: a PARDES_CSERE_KUSZOB, ha pozitív egész; különben az alap (300000)."""
+    """A figyelmeztetési küszöb tokenben: a PARDES_CSERE_KUSZOB, ha pozitív egész; különben az alap (600000)."""
     nyers = os.environ.get(KUSZOB_VALTOZO, '').strip()
     try:
         ertek = int(nyers)
@@ -91,38 +83,16 @@ def csere_kuszob():
 
 
 def kuszob_szint(tokenek):
-    """0 = küszöb alatt; különben a legutóbb átlépett küszöb."""
+    """0 = küszöb alatt; különben a küszöb (egyetlen szint: egyszer szól)."""
     hatar = csere_kuszob()
-    if tokenek < hatar:
-        return 0
-    szint = hatar + ((tokenek - hatar) // LEPES) * LEPES
-    if hatar < LEZARAS_PLAFON <= tokenek:  # DT-F241lz: a 400 ezer mindig külön szint (ott kötelező a csere)
-        szint = max(szint, LEZARAS_PLAFON)
-    return szint
-
-
-def lezarasi_kivetel(tokenek):
-    """DT-F241lz: igaz, ha a cserehatár fölött még a lezárási kivétel érvényes (a cserehatár és a 400 ezer között)."""
-    return csere_kuszob() <= tokenek < LEZARAS_PLAFON
+    return hatar if tokenek >= hatar else 0
 
 
 def uzenet(tokenek, szint):
     ezer = tokenek // 1000
-    csere = csere_kuszob()
-    if lezarasi_kivetel(tokenek):
-        return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres cserehatár fölött. '
-                'Új lépést ne kezdj. Ha már csak a lezárás van hátra (az eredmény leírása a kontextusban lévőből, '
-                'commit, PR, kapuk), fejezd be magad, legfeljebb %d ezer tokenig; ha új mérés, olvasás vagy javítókör '
-                'van hátra, írd meg a teljes átadó jegyzetet, és jelezd a cserét az indító sessionnek vagy a '
-                'szerkesztőnek. A csere-jelzésbe írd bele: hány ezer token kell becslésed szerint a hátralévő '
-                'munkához, és van-e benne új értelmező munka; 100 ezer alatt és értelmező munka nélkül az integrátor '
-                'a %d ezerig folytatást ajánlja a szerkesztőnek (CSAPDAK.md „Az átadó önálló”).'
-                % (ezer, csere // 1000, LEZARAS_PLAFON // 1000, LEZARAS_PLAFON // 1000))  # DT-F287a
-    hatar = csere if csere >= LEZARAS_PLAFON else LEZARAS_PLAFON
-    return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token, a %d ezres határ fölött. '
-            'A csere most kötelező: a mostani lépést fejezd be, újat ne kezdj; írd meg a teljes átadó jegyzetet, és jelezd '
-            'a cserét az indító sessionnek vagy a szerkesztőnek. Minden további lépés a teljes kontextust újraolvassa.'
-            % (ezer, hatar // 1000))
+    return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token; a szerkesztő szabálya szerint figyelmeztetés, '
+            'átadó csak kérésre (CLAUDE.md „Munkamód” 10.). Jelezd a szerkesztőnek egy sorban, és dolgozz tovább; '
+            'átadót vagy cserét ne indíts.' % ezer)
 
 
 def allapot_fajl(session_id):

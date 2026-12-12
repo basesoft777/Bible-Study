@@ -3,9 +3,10 @@
 """
 teszt_kontextus_figyelo.py -- a kontextus-kapu (eszkozok/kontextus_figyelo.py) küszöbei.
 
-Minden sessionben, az integrátorban is: 250 ezernél nincs jelzés, 300 ezer a cserehatár (az első jelzés), utána 50 ezrenként
-(a szerkesztő, 2026-11-30: „300 ezernél”; „Igen, mindenkinél”). Egy küszöbnél egyszer szól.
-A cserehatár a PARDES_CSERE_KUSZOB környezeti változóval felülírható; hibás vagy nem pozitív értéknél az alap marad.
+Minden sessionben, az integrátorban is: 550 ezernél nincs jelzés, 600 ezer az egyetlen küszöb (egy figyelmeztetés, csere és
+átadó nélkül; a szerkesztő, 2026-12-12: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést ez
+általános szabály”). Egy küszöbnél egyszer szól.
+A küszöb a PARDES_CSERE_KUSZOB környezeti változóval felülírható; hibás vagy nem pozitív értéknél az alap marad.
 
 Futtatás: python eszkozok/teszt_kontextus_figyelo.py
 """
@@ -41,43 +42,29 @@ class KuszobTeszt(unittest.TestCase):
         if self._regi is not None:
             os.environ[kf.KUSZOB_VALTOZO] = self._regi
 
-    def test_lezarasi_kivetel_400_ezerig(self):
-        """DT-F241lz: 300 és 400 ezer között a lezárás befejezhető; 400-tól kötelező a csere."""
-        u = kf.uzenet(310000, 300000)
-        self.assertIn('300 ezres cserehatár', u)
-        self.assertIn('csak a lezárás van hátra', u)
-        self.assertIn('legfeljebb 400 ezer', u)
-        self.assertNotIn('kötelező', u)
-        # DT-F287a: a csere-jelzés a hátralévő munka becslését és az értelmező munka jelzését kéri
-        self.assertIn('hány ezer token kell', u)
-        self.assertIn('új értelmező munka', u)
-        self.assertIn('100 ezer alatt', u)
-        self.assertEqual(kf.kuszob_szint(399999), 350000)
-        self.assertEqual(kf.kuszob_szint(400000), 400000)
-        u = kf.uzenet(400000, 400000)
-        self.assertIn('csere most kötelező', u)
-        self.assertIn('400 ezres határ', u)
-        self.assertNotIn('lezárás van hátra', u)
-        # 400 ezer mindig külön szint, akkor is, ha a cserehatár nem 50 ezres rácsra esik
-        os.environ[kf.KUSZOB_VALTOZO] = '320000'
-        self.assertEqual(kf.kuszob_szint(405000), 400000)
-        self.assertEqual(kf.kuszob_szint(425000), 420000)
-        # a 400 ezres vagy nagyobb cserehatárnál (pl. a tervező gazda) nincs kivétel
-        os.environ[kf.KUSZOB_VALTOZO] = '600000'
-        self.assertEqual(kf.kuszob_szint(450000), 0)
+    def test_egy_szint_figyelmeztetes(self):
+        """600 ezer az egyetlen küszöb; az üzenet figyelmeztetés, nem kér cserét vagy átadót."""
         u = kf.uzenet(610000, 600000)
-        self.assertIn('600 ezres határ', u)
-        self.assertIn('csere most kötelező', u)
+        self.assertIn('kb. 610 ezer token', u)
+        self.assertIn('figyelmeztetés', u)
+        self.assertIn('átadó csak kérésre', u)
+        self.assertIn('dolgozz tovább', u)
+        self.assertNotIn('kötelező', u)
+        self.assertNotIn('írd meg a teljes átadó', u)
+        self.assertEqual(kf.kuszob_szint(599999), 0)
+        self.assertEqual(kf.kuszob_szint(600000), 600000)
+        self.assertEqual(kf.kuszob_szint(650000), 600000)  # nincs további szint
+        self.assertEqual(kf.kuszob_szint(900000), 600000)
 
-    def test_hook_400_ezernel_ujra_szol(self):
+    def test_hook_egyszer_szol_nincs_masodik_szint(self):
         with tempfile.TemporaryDirectory() as d:
-            sid = 'teszt-lz-%d' % os.getpid()
+            sid = 'teszt-egy-%d' % os.getpid()
             try:
-                for tokenek, vart in ((310000, 'lezárás van hátra'), (360000, 'lezárás van hátra'),
-                                      (380000, None), (400500, 'csere most kötelező')):
+                for tokenek, vart in ((300000, None), (400000, None), (599000, None),
+                                      (610000, 'figyelmeztetés'), (660000, None), (900000, None)):
                     ki = kf.futtat({'transcript_path': atirat(d, tokenek), 'session_id': sid, 'cwd': d})
                     if vart is None:
-                        self.assertIsNone(ki)
+                        self.assertIsNone(ki, tokenek)
                     else:
                         self.assertIn(vart, json.loads(ki)['hookSpecificOutput']['additionalContext'])
             finally:
@@ -87,43 +74,16 @@ class KuszobTeszt(unittest.TestCase):
                     pass
 
     def test_kornyezeti_kuszob(self):
-        self.assertEqual(kf.csere_kuszob(), 300000)
+        self.assertEqual(kf.csere_kuszob(), 600000)
         os.environ[kf.KUSZOB_VALTOZO] = '150000'
         self.assertEqual(kf.csere_kuszob(), 150000)
         self.assertEqual(kf.kuszob_szint(149999), 0)
         self.assertEqual(kf.kuszob_szint(150000), 150000)
-        self.assertEqual(kf.kuszob_szint(210000), 200000)
-        self.assertIn('150 ezres cserehatár', kf.uzenet(160000, 150000))
+        self.assertEqual(kf.kuszob_szint(210000), 150000)
+        self.assertIn('kb. 160 ezer token', kf.uzenet(160000, 150000))
         for hibas in ('', 'abc', '0', '-5', '1.5e5'):
             os.environ[kf.KUSZOB_VALTOZO] = hibas
-            self.assertEqual(kf.csere_kuszob(), 300000, hibas)
-
-    def test_kuszobok(self):
-        self.assertEqual(kf.kuszob_szint(200000), 0)
-        self.assertEqual(kf.kuszob_szint(249999), 0)
-        self.assertEqual(kf.kuszob_szint(250000), 0)
-        self.assertEqual(kf.kuszob_szint(299999), 0)
-        self.assertEqual(kf.kuszob_szint(300000), 300000)
-        self.assertEqual(kf.kuszob_szint(360000), 350000)
-
-    def test_hook_egyszer_szol(self):
-        with tempfile.TemporaryDirectory() as d:
-            for tokenek, vart in ((200000, None), (260000, None), (299000, None), (310000, '300 ezres cserehatár')):
-                sid = 'teszt-%d-%d' % (tokenek, os.getpid())
-                bemenet = {'transcript_path': atirat(d, tokenek), 'session_id': sid, 'cwd': d,
-                           'hook_event_name': 'PostToolUse'}
-                try:
-                    ki = kf.futtat(bemenet)
-                    if vart is None:
-                        self.assertIsNone(ki)
-                        continue
-                    self.assertIn(vart, json.loads(ki)['hookSpecificOutput']['additionalContext'])
-                    self.assertIsNone(kf.futtat(bemenet))  # második hívás: nem szól újra
-                finally:
-                    try:
-                        os.remove(kf.allapot_fajl(sid))
-                    except OSError:
-                        pass
+            self.assertEqual(kf.csere_kuszob(), 600000, hibas)
 
     def test_nagy_eszkozvalasz(self):
         """DT-F241ia/ib: 40000 karakter fölötti tool_response jelzést ad, a számmal; alatta nincs; az env felülírja."""
@@ -153,10 +113,10 @@ class KuszobTeszt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             sid = 'teszt-vk-%d' % os.getpid()
             try:
-                ki = kf.futtat({'transcript_path': atirat(d, 310000), 'session_id': sid, 'cwd': d,
+                ki = kf.futtat({'transcript_path': atirat(d, 610000), 'session_id': sid, 'cwd': d,
                                 'tool_response': 'a' * 50000})
                 ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
-                self.assertIn('300 ezres cserehatár', ctx)
+                self.assertIn('kb. 610 ezer token', ctx)
                 self.assertTrue(ctx.index('KONTEXTUS-KAPU') < ctx.index('Nagy eszközválasz'))
             finally:
                 try:
