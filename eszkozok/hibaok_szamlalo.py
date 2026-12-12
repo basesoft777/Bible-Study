@@ -621,8 +621,9 @@ def gondolatjel_nem_jelentes_oka(hu, gl):
         return None
     hol = hu.find(gl)
     if hol >= 0:
-        elotte = hu[:hol]
-        if elotte.count('[') > elotte.count(']') or elotte.count('(') > elotte.count(')'):
+        sys.path.insert(0, ESZKOZOK)
+        from lapgen.bemenet.kartya import _zarojelben_van  # egy szabály, egy hely: ugyanaz, mint a generátor kapuja
+        if _zarojelben_van(hu, hol):
             return 'zarojelben'
     if gl.count('[') != gl.count(']') or gl.count('(') != gl.count(')') or ']' in gl or ')' in gl:
         return 'zarojel_egyensuly'

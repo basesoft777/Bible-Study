@@ -37,6 +37,11 @@ H7776_2 = ('I. שׁוּעָל hímnemű főnév^Én 2:15 róka, talán sakál is
            'שׁוּעָלִים Bír 15:4 +, ׳שֻׁ Ez 13:4; Én 2:15 b; — róka (valószínűleg) Neh 3:25; Én 2:15 (a versben kétszer)')
 
 
+H7378_4 = ('Qal perfectum 3. hímnemű egyes szám רָב Bír 11:25; imperfectum 3. hímnemű egyes szám יָרִיב Bír 6:31 +, '
+           'jussivus יָרֵב Hós 4:4; 1Sám 24:16, לוֺ(בּוֺׅ יָ֫רֶב Bír 6:31-32, וַיָּ֫רֶב 1Móz 31:36 +; infinitivus absolutus '
+           'רִיב Jer 50:34 (Ges^§ 73d Kö^i. 509 Ba^NB 80); constructus רִיב Ézs 3:13; participium רָב Ézs 19:20 +; — küzd:')
+
+
 class NemJelentes(unittest.TestCase):
     def test_alak_utani_ag_nem_ad_glosszat(self):
         # a régi út: „consecutivummal”, ill. „forrásé”
@@ -51,6 +56,13 @@ class NemJelentes(unittest.TestCase):
 
 
 class ValodiJelentesMarad(unittest.TestCase):
+    def test_be_nem_zart_ocr_zarojel_nem_nyit_zarojelet(self):
+        # H7378/4: a héber betűk közti soha be nem zárt „(” nem teszi zárójelbelivé a szakasz végi „— küzd:”-t
+        self.assertEqual(K.gondolatjel_utani_glossza(H7378_4), 'küzd')
+
+    def test_lezart_zarojelben_a_gondolatjel_nem_jelentes(self):
+        self.assertIsNone(K.gondolatjel_utani_glossza('alak (vö. a francia en — en honnête homme) stb.'))
+
     def test_gondolatjel_utani_jelentes(self):
         self.assertEqual(KL._szakasz_glossza('Niph`al', '', H2973_3, False), 'bolondul tesz vagy cselekszik')
         self.assertEqual(K.gondolatjel_utani_glossza(H7776_2), 'róka')

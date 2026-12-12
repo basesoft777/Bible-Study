@@ -465,6 +465,8 @@ class GondolatjelNemJelentesTeszt(unittest.TestCase):
         self.assertEqual(H.gondolatjel_nem_jelentes_oka('— a Qal szenvedő alakja', 'a Qal szenvedő alakja'), 'nyelvtani_alak')
         self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal — befal, elzár;', 'befal, elzár'))
         self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal', None))
+        # H7378/4: a héber betűk közti be nem zárt „(” nem zárójel
+        self.assertIsNone(H.gondolatjel_nem_jelentes_oka('יָרֵב לוֺ(בּוֺׅ יָ֫רֶב Bír 6:31; participium רָב Ézs 19:20 +; — küzd:', 'küzd'))
 
     def test_valos_adat_nulla(self):
         import hibaok_szamlalo as H

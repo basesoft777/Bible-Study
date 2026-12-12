@@ -139,6 +139,22 @@ _GJ_NEM_JELENTES = re.compile(
     r"\b(?:perfectum|imperfectum|participium|infinitivus|imperativus|jussivus|cohortativus|absolutus|constructus)\b")
 
 
+def _zarojelben_van(szoveg, poz):
+    """Igaz, ha a `poz` zárójelben áll: lezárt „( … )” vagy „[ … ]” páron belül, vagy egy be nem zárt nyitó után. A
+    héber betű közvetlenül előtti, be nem zárt nyitó (OCR-zaj: „לוֺ(בּוֺׅ”, H7378/4) nem zár körbe semmit."""
+    for nyito, zaro in (('(', ')'), ('[', ']')):
+        verem = []
+        for n, c in enumerate(szoveg):
+            if c == nyito:
+                verem.append(n)
+            elif c == zaro and verem and verem.pop() < poz < n:
+                return True
+        for n in verem:
+            if n < poz and not (n and re.match(r'[֐-׿יִ-ﭏ]', szoveg[n - 1])):
+                return True
+    return False
+
+
 def gondolatjel_utani_glossza(hu):
     """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
     nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
@@ -150,8 +166,8 @@ def gondolatjel_utani_glossza(hu):
     for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
         # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
         # szakasz jelentését vezeti be (F241-D20, DT-F241tm11)
-        elotte = (hu or '')[:m.start()]
-        if elotte.count('(') > elotte.count(')') or elotte.count('[') > elotte.count(']'):
+        # csak a lezárt pár számít: a soha be nem zárt nyitó zárójel (OCR-zaj: „לוֺ(בּוֺׅ”) nem zár körbe semmit (H7378/4)
+        if _zarojelben_van(hu or '', m.start()):
             continue
         if jo(m.group(1).strip(' ,')):
             return m.group(1).strip(' ,')
