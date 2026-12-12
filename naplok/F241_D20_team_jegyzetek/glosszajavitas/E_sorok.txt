@@ -1,0 +1,84 @@
+H0369|21 [S3] jel=c. ID='= nélkül, vagy úgy, hogy nem . . .'
+   FORRAS: c. לְאֵין (α) a לוֺ אֵין לַאֲשֶׁר helyett Ézs 40:29; a késői prózában 2Krón 14:10; Neh 8:10. (β) abban az állapotban, hogy nem . . . (az állapot ל-je, l. lent ל) = nélkül, vagy úgy, hogy nem . . . (a Krónikák sajátja), 1Krón 22:4 c
+   GL=None
+H0428|5 [S3] jel=d. ID='= ilyenek, mint ezek'
+   FORRAS: d. A אלה egyaránt mutathat a következőre, 1Móz 6:9; 10:1; 25:7, 12, 13; Zsolt 42:5; vagy a megelőzőre, 1Móz 9:19; 10:20, 31, 32; 25:4; 3Móz 21:14; 22:22; Zsolt 15:5; = ilyenek, mint ezek (τοιαῦτα), 73:12; Jób 18:21.
+   GL=None
+H0430|14 [S3] jel=4 ID='= Isten'
+   FORRAS: 4 אֱלֹהִים = Isten ׳י אֱמֶת אֱלֹהִים = Jahve az igaz Isten Jer 10:10.
+   GL=None
+H1121|5 [S3] jel=b. ID='= unokatestvérek'
+   FORRAS: b. דֹדֵיהֶן בְּנֵי = unokatestvérek 4Móz 36:11.
+   GL=None
+H1121|9 [S3] jel=f. ID='= unokád'
+   FORRAS: f. בֶּןבִּֿנְךָ = unokád 2Móz 10:2; 5Móz 6:2; Bír 8:22, vö. Jer 27:7; többes szám 2Móz 34:7; 5Móz 4:9; 4:25; Bír 12:14; 2Kir 17:41; 2Krón 8:40; Jób 42:16; Zsolt 128:6; Péld 13:22; 17:6; Ez 37:25; a בֵּן önmagában is hasonló vonatk
+   GL=None
+H1323|10 [S3] jel=g. ID='= leányunokák'
+   FORRAS: g. בָּנָיו בְּנוֺת = leányunokák 1Móz 46:7 (P), vö. 3Móz 18:10 és 18:17 (H); vö. még 1Móz 37:35, ahol a בנותיו-nak a tulajdonképpeni leányokon kívül másokat is magában kell foglalnia.
+   GL=None
+H1323|16 [S3] jel=4 ID='többes szám = falvak'
+   FORRAS: 4 többes szám = falvak, város neve után, וּבְכָלבְּֿנֹתֶיהָ וּבְחֶשְׁבּוֺן 4Móz 21:25, vö. 21:32; 32:42 (E) Józs 15:45, 47 (a versben kétszer) (J E ?) és 15:28 ᵐ5 Di, 17:11 (6-szor) 17:16 (J) = Bír 1:27 (a versben 4-szer); 11:26 (a
+   GL=None
+H1323|18 [S3] jel=6 ID='= strucc'
+   FORRAS: 6 יַעֲנָה בַּת = strucc 3Móz 11:16 = 5Móz 14:15; többes szám יַעֲנָה בְּנוֺת Jób 30:29; Mik 1:8; Ézs 13:21; 34:13; 43:20; Jer 50:39 (l. יַעֲנָה); בַּתעַֿיִן a szem pupillája JSir 2:18, vö. etióp […], l. még אישׁוֺן
+   GL=None
+H1323|7 [S3] jel=d. ID='= lánytestvér'
+   FORRAS: d. בַּתאָֿבִיו = lánytestvér Ez 22:11 (értelmező אחזתו); féltestvér is 1Móz 20:12 בַתאִֿמִּי לֹא אַךְ בַּתאָֿבִי, vö. 3Móz 18:9 és 18:11 אָבִיךָ בַּתאֵֿשֶׁת, 20:17.
+   GL=None
+H1323|8 [S3] jel=e. ID='= unokatestvér'
+   FORRAS: e. בַּתדֹּֿדוֺ = unokatestvér Eszt 2:7.
+   GL=None
+H1818|11 [S3] jel=g. ID='= a vérontás bűne, vérbűn'
+   FORRAS: g. דָּמִים = a vérontás bűne, vérbűn 2Móz 22:1, majd általánosabban halálos bűn (RS^OTJC 417, 2. kiad. 441, vö. Ez 18:13) Zsolt 51:16 (vö. Hós 12:15); továbbá בְדָמִים בּוֺא 1Sám 25:26, 33.
+   GL=None
+H3205|5 [S3] jel=a. ID='= gyermeket szülni'
+   FORRAS: a. (az anya gyermeket,) így általában, kb. 208-szor; utána tárgyeset 1Móz 3:16; 4:1 és állandóan; a tárgyeset elhagyva 6:2 stb. = gyermeket szülni, 1Kir 3:17-18, 2Kir 19:3 = Ézs 37:3 (közmondásban tagadással, azaz az emberi erő ki
+   GL=None
+H3478|11 [S3] jel=e. ID='= a világiak, a papokkal stb. szemben'
+   FORRAS: e. ׳יִשׂ = a világiak, a papokkal stb. szemben (késői): Ezsd 10:25; Neh 11:3; 1Krón 9:2; ׳כָּליִֿשׂ Ezsd 2:70; 10:5; יִשׂ ׳הָעָם 9:1; יִשׂ ׳בְּנֵי Neh 10:40, vö. יִשׂ ׳שְׁאָר Neh 11:20.
+   GL=None
+H3678|4 [S3] jel=1. a. ID='királyé = trón'
+   FORRAS: 1. a. királyé = trón 1Móz 41:40 (E), 2Móz 11:5; 12:29 (mindkettő J) 1Kir 2:19; Ézs 47:1; Ez 26:16; az anyakirálynéé 1Kir 2:19 b; ׳כ מַלְכוּתוֺ Eszt 5:1: királyi trónja; az eljövendő (messiási) fejedelemé Zak 6:13 a (a v^b-ben olv.
+   GL=None
+H3678|8 [S3] jel=b. ID='= királyi méltósága, uralkodói hatalma'
+   FORRAS: b. a י ׳(אלהים) trónja = királyi méltósága, uralkodói hatalma, JSir 5:19; Zsolt 93:2; 103:19 (כ ׳הֵכִין; || מַלְכוּת); ׳כ כְבוֺדֶ֑ךָ Jer 14:21; עַלכֿ ׳יָשַׁב קָדְשׁוֺ Zsolt 47:9; כִּסְאֶ֑ךָ מְכוֺן וּמִשְׁמָּט צֶדֶק 89:15; vö. 97:2.
+   GL=None
+H5414|18 [S3] jel=l. ID='szentelni, odaszánni'
+   FORRAS: l. = a ׳י-nak (לְׅ szentelni, odaszánni 1Sám 1:11; 2Móz 22:29 (E).
+   GL=None
+H5795|13 [S3] jel=4 ID='= kecskeszőr, mint anyag'
+   FORRAS: 4 עִזִּים = kecskeszőr, mint anyag 1Sám 19:13, 16; 2Móz 25:4 összesen 6-szor P (35:26 a טָווּ tárgya!).
+   GL=None
+H5892|13 [S3] jel=g. ID='= Jeruzsálem'
+   FORRAS: g. ׳ע (הָ)אֱלֹהִים = Jeruzsálem: Zsolt 46:5; 87:3, vö. 48:2; 48:9; ׳ע ׳י Ézs 60:14; Zsolt 101:8; ׳ע ׳י צְבָאוֺת 48:9.
+   GL=None
+H6106|5 [S3] jel=b. ID='= test'
+   FORRAS: b. ׳ע + בָּשָׂר = test, Jób 2:5, többes szám = testalkat Jer 20:9 (hasonlat), végtagok, tagok, לַעֲצָמֶיהָ Bír 9:29 azaz tagonként (GFM); az életerő székhelyeként Jób 20:11, stb.
+   GL=None
+H6106|7 [S3] jel=d. ID='= egész lényünk'
+   FORRAS: d. többes szám, amely az egész személyt képviseli = egész lényünk, (különösen a megszemélyesített Izráelről) Zsolt 6:3 (|| נֶפֶשׁ 6:4), 35:10 (|| נֶפֶשׁ 35:9), Ézs 66:14; az egyénről (testit és erkölcsit egyaránt magában foglalva) P
+   GL=None
+H6381|8 [S3] jel=4 ID='csodálatos tettei az ítéletben és a megváltásban'
+   FORRAS: 4 נִפְלָאוֺת = ׳י csodálatos tettei az ítéletben és a megváltásban, 2Móz 3:20 (J) Bír 6:13; Jer 21:2; 1Krón 16:9, 24; Zsolt 9:2; 26:7 összesen 15-ször a Zsoltárokban; továbbá נ ׳עשׂה 2Móz 34:10; Józs 3:5 (J) Jób 5:9 = 9:10, + 9-sze
+   GL=None
+H6918|6 [S3] jel=c. ID='= isteni név'
+   FORRAS: c. יִשְׂרָאֵל קְדוֺשׁ = isteni név (a trisagionból ered, Ézs 6:3) 1:4; 5:19, 24; 10:20; 12:6; 17:7; 29:19; 30:11-12, 15; 31:1; Is :2; 41:14, 16, 20; 43:3, 14; 45:11; 47:4; 48:17; 49:7; 54:5; 55:5; 60:9, 14 másutt csak 2Kir 19:22 = É
+   GL=None
+H6921|6 [S3] jel=b. ID='= kelet'
+   FORRAS: b. קָדִ֫ימָה = kelet: הַקּ ׳דֶּרֶךְ Ez 40:6; קָדִימָה גְּבוּל 45:7; 48:21 (+ nyugat); קָדִימָה מְּאַת 47:18, + nyugat 48:3 8-szor, + észak, dél, nyugat, 48:32.
+   GL=None
+H7223|9 [S3] jel=3. a. ID='= azelőtt, korábban'
+   FORRAS: 3. a. nőnemű, elöljáróval határozói kifejezésként: (1) időre vonatkozóan, בָּרִאשֹׁנָה 1Móz 13:4 (J), = azelőtt, korábban, így Józs 8:5-6, (JE), 2Sám 7:10; 20:18; Jer 7:12; Ézs 52:4, ׳לָר = azelőtt, korábban, 1Móz 28:19 (J), Bír 18
+   GL=None
+H7676|11 [S3] jel=5 ID='= a szombatévben termő (magától növekvő) termés'
+   FORRAS: 5 הָאָ֫רֶץ שַׁבַּת 3Móz 25:6 (H) = a szombatévben termő (magától növekvő) termés.
+   GL=None
+H8085|26 [S3] jel=e. ID='= meghallgatni (és teljesíteni)'
+   FORRAS: e. ׳שׁ בְּקוֺל = meghallgatni (és teljesíteni) 1Móz 30:6 (J) és még 6-szor. f.meghallgatni és felelni, a város stb.
+   GL=None
+H8147|7 [S3] jel=b. ID='= két dolog'
+   FORRAS: b. status absolutus (1) שְׁנַ֫יִם (90-szer), többes számú főnév előtt Bír 11:37 összesen 26-szor; többes számú főnév után 2Sám 1:1; 2Móz 29:1 és még 21-szer (rendszerint P, Krónikák), egyes számú (gyűjtő) főnévvel 1Móz 46:27; 4Móz 
+   GL=None
+H8548|9 [S3] jel=c. ID='= napi (reggeli és esti) égőáldozat'
+   FORRAS: c. (késői) ׳הַת egyedül = napi (reggeli és esti) égőáldozat (Now^Archaeology ii. 222 k.) Dán 8:11-12, 13; 11:31; 12:11 (így a Talmud, még többes számban is תְּמִידִין).
+   GL=None

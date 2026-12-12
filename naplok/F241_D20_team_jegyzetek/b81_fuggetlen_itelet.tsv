@@ -1,0 +1,55 @@
+# A SECE homonima-utómunka 53 B81-tervezetsorának független ellenőrzése (DT-F241tm4). Ellenőr: friss kontextusú alágens (claude-opus-5-5), csak olvasott. Ítélet: 30 igazolt, 23 nem igazolt. | scope=konkordancia/Macula_heber_*.tsv (39 fájl, pontos gorog_strong×strong pár, lemma/szofaj/morf/strong_x/gloss) × adat/glosszak_heber_hu.tsv (entry_id) × konkordancia/TBESH.txt (alsor-lemma és szófaj) × konkordancia/SECE_G_teljes.tsv | forras=az ellenőr saját olvasó szkriptjei (scratchpad/ellenor/e1.py, e2.py, e3.py) | ts=2026-12-12T17:23:18+01:00
+gorog_strong	heber_strong	b15_entry_id	itelet	tokenpar_db	tanu	indok
+G0018	H2896	H2896B	nem_igazolt	304	Macula_heber_Birak.tsv#JDG 9:2!8; Macula_heber_Kiralyok_1.tsv#1KI 12:7!16; Macula_heber_Samuel_2.tsv#2SA 7:28!14	A 304 tokenből 299 melléknév (Aam/Aaf), ez a TBESH szerint H2896A, 44 טוֹבָה lemma H2896C; a „good” glossza nem választja el a B főnévi alsort.
+G0019	H2896	H2896B	nem_igazolt	11	Macula_heber_Birak.tsv#JDG 9:16!10; Macula_heber_Kronikak_2.tsv#2CH 24:16!8; Macula_heber_Zsoltarok.tsv#PSA 52:5!3	10/11 token טוֹבָה lemma (H2896C), 1 טוֹב melléknév (H2896A); H2896B főnévi tanú nincs.
+G0172	H0441	H0441A	igazolt	1	Macula_heber_Jeremias.tsv#JER 11:19!3	Az egyetlen pontos pár „a.tame.one” (melléknév) = H0441A „tame”; „chief” glosszájú token nincs.
+G0228	H2896	H2896B	nem_igazolt	1	Macula_heber_Ezsaias.tsv#ISA 65:2!11	Az egyetlen token melléknév (Aam) = H2896A.
+G0318	H6862	H6862B	igazolt	1	Macula_heber_Job.tsv#JOB 36:19!4	Az egyetlen pár „distress” = H6862B (a Macula melléknévnek címkézi; a glossza dönt).
+G0343	H5753	H5753A	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 24:1!6	„he.will.twist” (Piel) = H5753A „to twist”; „pervert/iniquity” token nincs.
+G0552	H6160	H6160L	igazolt	1	Macula_heber_Jeremias.tsv#JER 2:6!13	Köznév (Ncf) „desert.plain” = H6160L, nem a H6160G tulajdonnév.
+G0700	H2896	H2896B	nem_igazolt	3	Macula_heber_Jozsue.tsv#JOS 9:25!4; Macula_heber_Kiralyok_1.tsv#1KI 21:2!26; Macula_heber_Numeri.tsv#NUM 36:6!9	Mindhárom token melléknév (Aam) = H2896A.
+G0701	H2896	H2896B	nem_igazolt	1	Macula_heber_Ezsaias.tsv#ISA 38:3!13	Melléknév (Aam) = H2896A.
+G0722	H2790	H2790A	igazolt	4	Macula_heber_Deuteronomium.tsv#DEU 22:10!2; Macula_heber_Ezsaias.tsv#ISA 28:24!4; Macula_heber_Mikeas.tsv#MIC 3:12!5	4/4 „plow” = H2790A; „be quiet” nincs.
+G0770	H2844	H2844B	igazolt	1	Macula_heber_Samuel_1.tsv#1SA 2:4!3	Melléknév „shattered” = H2844B; a H2844A „terror” nincs tanúsítva.
+G0791	H2896	H2896B	nem_igazolt	1	Macula_heber_Exodus.tsv#EXO 2:2!8	Melléknév (Aam) = H2896A.
+G0906	H3384	H3384A	igazolt	2	Macula_heber_Ezsaias.tsv#ISA 37:33!14; Macula_heber_Kronikak_2.tsv#2CH 26:15!11	2/2 „shoot” = H3384A; „show/teach” nincs.
+G0953	H2490	H2490H	igazolt	37	Macula_heber_Amos.tsv#AMO 2:7!16; Macula_heber_Ezekiel.tsv#EZK 20:9!5; Macula_heber_Numeri.tsv#NUM 30:3!14	33/37 „profane/violate”, 4 csonka (semleges), „begin/bore/flute” nincs = H2490H.
+G0957	H2896	H2896B	nem_igazolt	3	Macula_heber_Genezis.tsv#GEN 29:19!3; Macula_heber_Numeri.tsv#NUM 14:3!15; Macula_heber_Peldabeszedek.tsv#PRO 8:19!1	Melléknév (Aam) = H2896A.
+G0979	H2416	H2416E	igazolt	1	Macula_heber_Peldabeszedek.tsv#PRO 31:12!7	חַיִּים „life” = H2416E; „alive” nincs.
+G1122	H5608	H5608B	nem_igazolt	25	Macula_heber_Ezsaias.tsv#ISA 36:3!10; Macula_heber_Eszter.tsv#EST 3:12!2; Macula_heber_Job.tsv#JOB 37:20!1	24 „scribe/secretary” (B), de 1 ige „it.be.recounted?” (H5608A): vegyes tanú.
+G1199	H6781	H6781B	igazolt	1	Macula_heber_Numeri.tsv#NUM 19:15!6	„a.cover” = H6781B; „bracelet” nincs.
+G1234	H3885	H3885B	igazolt	8	Macula_heber_Exodus.tsv#EXO 15:24!1; Macula_heber_Exodus.tsv#EXO 16:7!15; Macula_heber_Exodus.tsv#EXO 16:8!18	8/8 „grumble” = H3885B; „lodge” nincs.
+G1343	H2896	H2896B	nem_igazolt	1	Macula_heber_Zsoltarok.tsv#PSA 38:21!9	Melléknév (Aam) = H2896A.
+G1349	H2742	H2742B	igazolt	2	Macula_heber_Joel.tsv#JOL 4:14!4; Macula_heber_Joel.tsv#JOL 4:14!10	2/2 „decision” = H2742B.
+G1380	H2896	H2896B	nem_igazolt	3	Macula_heber_Eszter.tsv#EST 1:19!4; Macula_heber_Eszter.tsv#EST 5:4!6; Macula_heber_Eszter.tsv#EST 8:8!5	Melléknév (Aam) = H2896A.
+G1484	H6635	H6635A	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 13:4!15	„an.army” = H6635A; nem Istennév, nem „war/duty”.
+G1587	H2717	H2717A	igazolt	3	Macula_heber_Ezsaias.tsv#ISA 19:5!5; Macula_heber_Genezis.tsv#GEN 8:13!9; Macula_heber_Genezis.tsv#GEN 8:13!20	3/3 „dry” = H2717A; „destroy/slay” nincs.
+G1587	H6658	H6658B	igazolt	1	Macula_heber_Sofonias.tsv#ZEP 3:6!9	„laid.waste” (Niphal) = H6658B; „ambush” nincs.
+G2048	H6160	H6160L	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 35:1!5	Köznév „desert.plain” = H6160L.
+G2222	H2416	H2416E	nem_igazolt	136	Macula_heber_Birak.tsv#JDG 16:30!26; Macula_heber_Ezekiel.tsv#EZK 32:23!18; Macula_heber_Ezekiel.tsv#EZK 1:20!16	116 „life” (E), de 12 „living” (H2416A) és 3 „living.creature” (H2416C): vegyes.
+G2226	H2416	H2416C	nem_igazolt	13	Macula_heber_Ezekiel.tsv#EZK 1:5!4; Macula_heber_Genezis.tsv#GEN 1:21!9; Macula_heber_Zsoltarok.tsv#PSA 145:16!6	10 „creature(s)” (C), 3 „living” (H2416A): vegyes; a tervezet „13/13 Ez 1” állítása nem áll.
+G2240	H2778	H2778B	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 18:6!14	„pass.the.winter” = H2778B; „taunt” nincs.
+G2325	H2790	H2790A	igazolt	1	Macula_heber_Samuel_1.tsv#1SA 8:12!7	„plow” = H2790A.
+G2347	H6862	H6862B	nem_igazolt	10	Macula_heber_Ezsaias.tsv#ISA 26:16!2; Macula_heber_Zakarias.tsv#ZEC 8:10!17; Macula_heber_Peldabeszedek.tsv#PRO 24:10!4	6 „distress” (B), 3 „foe” (C), 1 „narrow” (A): vegyes.
+G2480	H7114	H7114A	igazolt	2	Macula_heber_Ezsaias.tsv#ISA 50:2!9; Macula_heber_Ezsaias.tsv#ISA 59:1!3	2/2 „short” = H7114A; „reap” nincs.
+G2573	H2896	H2896B	nem_igazolt	4	Macula_heber_Genezis.tsv#GEN 26:29!12; Macula_heber_Hoseas.tsv#HOS 2:9!17; Macula_heber_Zsoltarok.tsv#PSA 128:2!6	3 melléknév (A), 1 ige-címkés; B főnévi tanú nincs.
+G2908	H2896	H2896B	nem_igazolt	21	Macula_heber_Exodus.tsv#EXO 14:12!15; Macula_heber_Birak.tsv#JDG 8:2!8; Macula_heber_Kiralyok_1.tsv#1KI 19:4!24	21/21 melléknév = H2896A.
+G2909	H2896	H2896B	nem_igazolt	3	Macula_heber_Ezsaias.tsv#ISA 56:5!7; Macula_heber_Peldabeszedek.tsv#PRO 3:14!2; Macula_heber_Peldabeszedek.tsv#PRO 25:24!1	3/3 melléknév = H2896A.
+G3037	H6872	H6872B	igazolt	1	Macula_heber_Samuel_2.tsv#2SA 17:13!22	„a.pebble” = H6872B; „bundle” nincs.
+G3392	H2490	H2490H	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 43:28!1	„I.will.profane” = H2490H.
+G3664	H4915	H4915A	igazolt	1	Macula_heber_Job.tsv#JOB 41:25!4	„likeness” = H4915A; „dominion” nincs.
+G3681	H2617	H2617B	igazolt	1	Macula_heber_Leviticus.tsv#LEV 20:17!18	„[is].a.shame” = H2617B; „kindness” nincs.
+G3706	H4853	H4853B	igazolt	2	Macula_heber_Ezsaias.tsv#ISA 13:1!1; Macula_heber_Ezsaias.tsv#ISA 19:1!1	2/2 „the.oracle” = H4853B; „burden” nincs.
+G4077	H5869	H5869M	nem_igazolt	12	Macula_heber_Genezis.tsv#GEN 16:7!9; Macula_heber_Exodus.tsv#EXO 15:27!6; Macula_heber_Peldabeszedek.tsv#PRO 4:21!3	11 „spring(s)” (M), 1 „eyes” (H5869A): vegyes.
+G4171	H6635	H6635H	nem_igazolt	5	Macula_heber_Kronikak_2.tsv#2CH 28:12!21; Macula_heber_Kronikak_2.tsv#2CH 17:18!9; Macula_heber_Deuteronomium.tsv#DEU 24:5!8	3 „war” (H), 2 „army” (A): vegyes.
+G4487	H4853	H4853B	igazolt	1	Macula_heber_Ezsaias.tsv#ISA 14:28!6	„oracle” = H4853B.
+G4522	H2764	H2764B	igazolt	1	Macula_heber_Habakuk.tsv#HAB 1:16!4	„net” = H2764B; „devoted thing” nincs.
+G4756	H6635	H6635A	nem_igazolt	10	Macula_heber_Kiralyok_1.tsv#1KI 11:15!9; Macula_heber_Kronikak_1.tsv#1CH 12:24!5; Macula_heber_Kronikak_1.tsv#1CH 20:1!12	8 „army/host” (A), 2 „war” (H): vegyes.
+G4851	H2896	H2896B	nem_igazolt	1	Macula_heber_Jeremias.tsv#JER 26:14!6	Melléknév (Aam) = H2896A.
+G5411	H4060	H4060B	igazolt	1	Macula_heber_Nehemias.tsv#NEH 5:4!6	„the.tribute” = H4060B; „measure” nincs.
+G5538	H4853	H4853B	igazolt	1	Macula_heber_Peldabeszedek.tsv#PRO 31:1!4	„an.oracle” = H4853B.
+G5543	H2896	H2896B	nem_igazolt	22	Macula_heber_Jeremias.tsv#JER 24:2!4; Macula_heber_Jeremias.tsv#JER 24:3!12; Macula_heber_Jeremias.tsv#JER 52:32!3	21 melléknév (A), 1 טוֹבָה (C); B tanú nincs.
+G5544	H2896	H2896B	nem_igazolt	7	Macula_heber_Zsoltarok.tsv#PSA 14:1!13; Macula_heber_Zsoltarok.tsv#PSA 21:4!4; Macula_heber_Zsoltarok.tsv#PSA 37:3!4	7/7 melléknév (Aam) = H2896A; a „good.thing[s]” nem egyértelmű.
+G5553	H2742	H2742D	igazolt	4	Macula_heber_Peldabeszedek.tsv#PRO 8:19!3; Macula_heber_Zakarias.tsv#ZEC 9:3!8; Macula_heber_Zsoltarok.tsv#PSA 68:14!11	4/4 „gold” = H2742D.
+G5568	H7692	H7692G	igazolt	1	Macula_heber_Zsoltarok.tsv#PSA 7:1!1	„a.shiggaion” (egyes szám) = H7692G.
+G1941	H7760	H7760H	nem_igazolt	0		0 pontos G1941–H7760 pár; LXX-következtetés, nem tokenbizonyíték (DT-F241tm4: nem kerül be).

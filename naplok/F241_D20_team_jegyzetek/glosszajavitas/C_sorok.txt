@@ -1,0 +1,336 @@
+H0270|3 [S1] jel=Qal ID='megragad, megfog'
+   FORRAS: Qal perfectum אָחַז 2Móz 15:14 +; אָֽחֲזָה Jób 23:11; Ézs 33:14; suffixummal אֲחָזַנִי 2Sám 1:9; 1. egyes szám suffixummal אֲחַזְתִּיו Én 3:4, stb.; imperfectum יאֹחֵז Jób 17:9 +; וַיּ֫אֹחֶז 2Sám 6:6; 3. nőnemű egyes szám תּאֹחֵז 
+   GL=None
+H0270|4 [S1] jel=Niph`al ID='megfogatik'
+   FORRAS: Niph`al perfectum 3. többes szám נאֹחֲזוּ Józs 22:9; ׳וְנאֹ (consecutivummal) 4Móz 32:30; imperfectum וַיֵּאָחֲזוּ 1Móz 47:27; imperativus הֵאָֽחֲזוּ 34:10; Józs 22:19; participium נֶאֱחָז 1Móz 22:13; נֶאֱחָזִים Préd 9:12; — megfo
+   GL=None
+H0270|5 [S1] jel=Pi`el ID='körülzár, beborít'
+   FORRAS: Pi`el participium מְאַחֵז Jób 26:9 tárgyesettel körülzár, beborít (így asszír Dl^W, 294. o., vö. arab […], bezár).
+   GL=None
+H0270|6 [S1] jel=Hoph`al ID='rögzített valamihez, amelyet לְ követ'
+   FORRAS: Hoph`al participium többes szám מָאֳחָזִים 2Krón 9:18 rögzített valamihez, amelyet לְ követ.
+   GL=None
+H0559|7 [S1] jel=Niph`al ID='mondatik, elmondatik'
+   FORRAS: Niph`al perfectum נֶאֱמַר Dán 8:26; imperfectum יֵאָמֵר 1Móz 22:14 és máshol; לוֺ יֵאָ֫מֶר Ézs 4:3; יֵאָמַ֑ר 1Móz 10:9 és máshol; וַיֵּאָמַ֑ר Józs 2:2; mondatik, elmondatik 1Móz 10:9; 22:14; Zsolt 87:5; Jer 4:11; 16:14 (mind abszo
+   GL=None
+H0622|18 [S1] jel=Pu`al ID='összegyűjtetni, emberekről'
+   FORRAS: Pu`al perfectum וְאֻסַּף (consecutivummal) Ézs 33:4; Zak 14:14 stb.; participium מְאֻסָּף Ez 38:12 — összegyűjtetni, emberekről Ézs 24:22; Hós 10:10 (utána עַל: ellen), Ez 38:12; zsákmányról Ézs 33:4; vagyonról Zak 14:14.
+   GL=None
+H0622|19 [S1] jel=Hithpa`el ID='összegyűlni'
+   FORRAS: Hithpa`el infinitivus הִתְאַסֵּף 5Móz 33:5 összegyűlni.
+   GL=None
+H0982|21 [S1] jel=Hiph`il ID='bizalomra késztet, biztonságba helyez'
+   FORRAS: Hiph`il perfectum הִבְטַחְתָּ Jer 28:15; imperfectum יַבְטַח Ézs 36:15 összesen 2-szer; participium מַבְטִיחִי Zsolt 22:10; bizalomra késztet, biztonságba helyez, abszolút használatban 22:10; עַל -val Jer 28:15; 29:31; אֶל -val 2K
+   GL=None
+H1245|25 [S1] jel=Pu`al ID='keresik'
+   FORRAS: Pu`al imperfectum יְבֻקַּשׁ Jer 50:20, ׳וַיְב Eszt 2:23; תֲּבֻקְשִׁי Ez 26:21 keresik.
+   GL=None
+H1431|31 [S1] jel=Hithpa`el ID='megmagasztalom magam, nagynak és hatalmasnak mutatom magam (Istenről); … felmagasztalja magát valaki ellen'
+   FORRAS: Hithpa`el perfectum וְהִתְגַּדִּלְתִּ֫י Ez 38:23 megmagasztalom magam, nagynak és hatalmasnak mutatom magam (Istenről); imperfectum יִתְגַּדֵּל, עַל -val rossz értelemben, felmagasztalja magát valaki ellen Ézs 10:15; Dán 11:36; יִ
+   GL=None
+H1481|6 [S2] jel=Hithpolel ID='vendégszeretetet keres valakinél'
+   FORRAS: Hithpolel participium מִתְגּוֺרֵר 1Kir 17:20 vendégszeretetet keres valakinél, amelyet עִם követ (vö. arab x); יִתְגּוֺרָ֖רוּ Hós 7:14 kétséges (vö. II. גור); AE Ki Thes Wü AV RV they assemble themselves, de a szöveg valószínűleg 
+   GL=None
+H1540|24 [S1] jel=Hiph`il ID='fogságba vinni, száműzetésbe hurcolni'
+   FORRAS: Hiph`il_39 perfectum הֶגְלָה 2Kir 17:11 és máshol, הִגְלָה 24:14, הֶגְלָם 1Krón 8:7, הִגְלָם Jer 20:4; imperfectum וַיֶּגֶל 2Kir 17:6 összesen 3-szor; suffixummal וַיַּגְלֶהָ 16:9, וַיַּגְלֵם 15:29; 1Krón 5:26, יַגְלוּם 8:6: infin
+   GL=None
+H1540|25 [S1] jel=Hoph`al ID='fogságba vitt'
+   FORRAS: Hoph`al perfectum הָגְלָה Eszt 2:6; nőnemű הָגְלְתָה 2:6, הָגְלוּ 1Krón 9:1; Jer 40:7, הָגְלָת13:19 (a versben kétszer) (Ges^§ 75, R. 1); passzív participium מֻגְלִים 40:1 fogságba vitt.
+   GL=None
+H1540|30 [S1] jel=Pe`il ID='kijelentetett'
+   FORRAS: Pe`il perfectum גְַּלִי Dán 2:19, גֱּלִי 2:30, kijelentetett (W^CG 225 Nö^LCB, 1896, 703); — titokról, ל és a személy
+   GL=None
+H1696|5 [S1] jel=Niph`al ID='beszélni egymással, társalogni'
+   FORRAS: Niph`al_4 perfectum נִדְבְּרוּ Mal 3:16, נִדְבָּ֑רוּ Zsolt 119:23, נִדְבַּרְנוּ Mal 3:13; participium הַנִּדְבָּרִים Ez 33:30; kölcsönös értelemben: beszélni egymással, társalogni, abszolút használatban Mal 3:16; בְּ-val: valaki e
+   GL=None
+H2026|13 [S2] jel=Pu`al ID='megölettetik'
+   FORRAS: Pu`al perfectum 3. hímnemű egyes szám הֹרָ֑ג Ézs 27:7 megölettetik (a Qal 1 b passzívuma); vö. 1. többes szám הֹרַגְנוּ Zsolt 44:23 (|| טִבְחָה כְּצאֹן נֶחְשַׁבְּנוּ).
+   GL=None
+H2114|10 [S1] jel=Niph`al ID='elidegenedik'
+   FORRAS: Niph`al perfectum נָז֫רֹוּ Ézs 1:4; Ez 14:5; elidegenedik Ézs 1:4, sűrítve, amelyet אָחוֺר követ (vö. RV); מֵעַל Ez 14:5.
+   GL=None
+H2199|11 [S1] jel=Niph`al ID='egybehívatik = hadi szolgálatra hívatik'
+   FORRAS: Niph`al perfectum 2. hímnemű egyes szám נִזְעָ֑קְתָּ Bír 18:23; 3. hímnemű többes szám נִזְעֲקוּ 18:22; imperfectum וַיִּזָּעֵק 6:34 összesen 2-szer; וַיִּזָּעֲקוּ Józs 8:16; — egybehívatik **= hadi szolgálatra hívatik, a Hiph`il 
+   GL=None
+H2342|19 [S2] jel=Hiph`il ID='gyötrelmet okoz'
+   FORRAS: Hiph`il imperfectum יָחִיל Zsolt 29:8 (a versben kétszer) gyötrelmet okoz, tárgyesettel מִדְבָּר, alany ׳י.
+   GL=None
+H2342|20 [S2] jel=Hoph`al ID='megszületik'
+   FORRAS: Hoph`al imperfectum יוּחַל Ézs 66:8 megszületik (= vajúdtatik, Che), alany אֶרֶץ (|| גוי יִוָּלֵד).
+   GL=None
+H2342|23 [S2] jel=3 ID='várj sóvárogva'
+   FORRAS: 3 imperativus הִתְחוֺלֵל Zsolt 37:7 várj sóvárogva, לְ követi: valamire, || דּוֺם.
+   GL=None
+H2490|10 [S2] jel=Qal ID='az énekesek éppúgy, mint a sípon játszók'
+   FORRAS: Qal participium többes szám כְּחֹלֲלִים וְשָׁרִים Zsolt 87:7 az énekesek éppúgy, mint a sípon játszók, vö. AV; < RV Pe De Che Bae és mások
+   GL=None
+H2490|5 [S2] jel=Pi`el ID='a téged megsebzők kezében'
+   FORRAS: Pi`el többes szám participium (Baer) מְחַללֶי֑ךָ בְּיַד Ez 28:9 a téged megsebzők kezében (Sm Co olv. מְחוֺלְלֶ֑ךָ).
+   GL=None
+H2490|8 [S2] jel=Po`al ID='átdöfött, megsebzett'
+   FORRAS: Po`al participium מִמְּשָׁעֵינוּ מֲחֹלָל Ézs 53:5 átdöfött, megsebzett vétkeink miatt (az ׳י szolgájáról, || מֵעֲוֺנֹתֵינוּ מְדֻכָּא).
+   GL=None
+H2505|24 [S2] jel=Hiph`il ID='részt kapni'
+   FORRAS: Hiph`il infinitivus לַחֲלִק Jer 37:12; részt kapni (denominativum a חֵלֶק szóból), de kétséges
+   GL=None
+H2505|27 [S1] jel=Hiph`il ID='simává tesz'
+   FORRAS: Hiph`il perfectum הֶחֱלִיק Zsolt 36:3, הֶחֱלִיקָה Péld 2:16; 7:5; imperfectum יַחֲלִיקוּן Zsolt 5:10; participium מַחֲלִיק Péld 28:23 2-szer; simává tesz:
+   GL=None
+H2603|12 [S1] jel=Niph`al ID='megkönyörülnek rajtad'
+   FORRAS: Niph`al perfectum 2. nőnemű egyes szám נֵחַנְתְּ Jer 22:23 megkönyörülnek rajtad (vö. נֵאַר √ארר) de ᵑ9 ᵑ6 ᵐ5 sóhajtást fejez ki (azaz נֶאֱנַחְתְּ), amit a szövegösszefüggés támogat, és Hi Ew Gf Gie és mások elfogadják
+   GL=None
+H2734|11 [S1] jel=Niph`al ID='haragszik valakire'
+   FORRAS: Niph`al perfectum נִחֲרוּֿ amelyet בְּ követ Én 1:6 (Bö^ii. 379 De Kö^1. 551 szerint) haragszik valakire; participium בְּ הַנֶּחֱרִים ׳כֹּל mindazok, akik felgerjedtek (ellened) Ézs 41:11, így 45:24.
+   GL=None
+H2734|13 [S2] jel=Hithpa`el ID='felhevül bosszúságában'
+   FORRAS: Hithpa`el imperfectum תִּתְחַר אַל Zsolt 37:1; 37:7; 37:8; Péld 24:19 felhevül bosszúságában. — A következő alakok némileg kétségesek: imperfectum 2. hímnemű egyes szám אֶתהַֿסּוּסִים תְּתַחֲרֶה אֵיךְ Jer 12:5 hogyan versenyezhets
+   GL=None
+H2790|8 [S2] jel=Hiph`il ID='gonoszságot kovácsol ellene'
+   FORRAS: Hiph`il participium עַלֿ רָעָה מַחֲרִישׁ 1Sám 23:9 gonoszságot kovácsol ellene (l. Dr, és vö. We).
+   GL=None
+H3045|30 [S1] jel=Hiph`il ID='tudtul adni, kijelenteni, dologra vonatkozó tárgyesettel'
+   FORRAS: Hiph`il perfectum הוֺדִיעַ Zsolt 98:2; הוֺדִיעַ֫נִי Jer 11:18; הוֺדַ֫עְתָּ 1Kir 1:27 összesen 2-szer; הוֺדָ֑עְתָּ Jób 26:3 stb.; imperfectum יוֺדִיעַ Zsolt 103:7; Ézs 38:19; jussivus יֹדַ֫ע 4Móz 16:5; וַיֹּדַע Bír 8:16; יוֺדִיעֶנּ
+   GL=None
+H3045|34 [S1] jel=Pe`al ID='tudni, dologra vonatkozó tárgyesettel'
+   FORRAS: Pe`al perfectum 3. hímnemű egyes szám ׳י Dán 5:21; 6:11, 2. hímnemű egyes szám יְדַ֫עָתָּ 5:22, 1s. יִדְעֵת 4:6; imperfectum 2. hímnemű egyes szám תִּנְדַּע (K^§ 11, 4. b) β)) Ezsd 4:15 és máshol stb.; Imu. דַּע hímnemű egyes szám
+   GL=None
+H3205|19 [S2] jel=Hoph`al ID='a megszületés napja = születésnap'
+   FORRAS: Hoph`al infinitivus חֻלֶּ֫דֶת 1Móz 40:20; Ez 16:5; הוּלֶּ֫דֶת 16:4 (Co mint az előző); csak ה ׳יוֺם אֶתֿ 1Móz 40:20; Ez 16:4-5, a megszületés napja = születésnap.
+   GL=None
+H3289|5 [S2] jel=Hithpa`el ID='összeesküszik ellen'
+   FORRAS: Hithpa`el imperfectum יִתְיָעֲצוּ Zsolt 83:4 összeesküszik ellen, amelyet עַל követ (|| על סוֺד יַעֲרִימוּ).
+   GL=None
+H3318|45 [S1] jel=Hoph`al ID='kihozatni 1Móz 38:25'
+   FORRAS: Hoph`al perfectum 3. nőnemű egyes szám הוּצָ֑אָה Ez 38:8 (törli Co); participium nőnemű egyes szám מוּצֵאת 1Móz 38:25; hímnemű többes szám מוּצָאִים 14:22; 47:8 (de l. lent); nőnemű többes szám מוּצָאוֺת Jer 38:22; — kihozatni 1Mó
+   GL=None
+H3372|21 [S1] jel=Piel. ID='megijeszteni, rémíteni'
+   FORRAS: Piel._5 perfectum 3. hímnem suffixummal יֵָֽרְאֻנִי 2Sám 14:15; infinitivus suffixummal לְיָָֽרְאֵנִי Neh 6:19; לְיָֽרְאָם 2Krón 32:18; participium többes szám מְיָָֽרְאִים Neh 6:9, 14 megijeszteni, rémíteni, tárgyesettel
+   GL=None
+H3427|12 [S1] jel=Niph`al ID='lakottnak lenni, országról'
+   FORRAS: Niph`al perfectum 3. nőnemű egyes szám נוֺשָׁ֑בָה Jer 6:8; 3. többes szám וְנָֽשְׁבוּ consecutivummal Ez 36:10, נוֺשָׂ֑בוּ 26:19, נוֺשָׁ֑בֻ֯ה Jer 22:6; participium nőnemű נוֺשֶׁבֶת Ez 26:17 ( < ᵐ5 נִשְׁבַּתְּ Co, √ שׁבת), נוֺשָׁ֑בֶת 2Móz 
+   GL=None
+H3498|3 [S2] jel=Qal ID='a maradék'
+   FORRAS: Qal participium הַיּוֺתֵר 1Sám 15:15 a maradék .
+   GL=None
+H3615|23 [S1] jel=Pu`al ID='befejeztetni, véget érni'
+   FORRAS: Pu`al perfectum 3. többes szám כָּלּוּ Zsolt 72:20 befejeztetni, véget érni; imperfectum 3. hímnemű többes szám וַיְכֻלּוּ 1Móz 2:1 elkészíttetni (P).
+   GL=None
+H3847|19 [S1] jel=Haph`el ID='felöltöztet valakit (ל) valamivel (tárgyeset)'
+   FORRAS: Haph`el perfectum 3. hímnemű többes szám הַלְבִּ֫שׁוּ Dán 5:29 felöltöztet valakit (ל) valamivel (tárgyeset).
+   GL=None
+H3885|12 [S2] jel=Hithpalpel ID='lakik, megmarad, a sasról'
+   FORRAS: Hithpalpel imperfectum יִתְלֹנָ֑ן Jób 39:28 lakik, megmarad, a sasról; átvitt értelemben שַׁדַּי בְּצֵל יִתְלוֺנָ֑ן Zsolt 91:1 arról, aki bízik ׳י -ban.
+   GL=None
+H3885|14 [S1] jel=Niph`al ID='zúgolódik valaki ellen'
+   FORRAS: Niph`al imperfectum 3. hímnemű többes szám וַיִּלּוֺ֫נוּ 2Móz 15:24 összesen 3-szor + 16:2 Qr (Kt וילינו) + 4Móz 14:36 Kt (Qr וַיַּלִּי֫נוּ, Hiph`il); 2. hímnemű többes szám תִּלּוֺ֫נוּ 2Móz 16:7; 4Móz 16:11, mindkettő Kt (Qr תַּל
+   GL=None
+H3885|16 [S1] jel=Hiph`il ID='zúgolódásra késztet'
+   FORRAS: Hiph`il perfectum 2. hímnemű többes szám הֲלִינֹתֶם 4Móz 14:29; imperfectum וַיָּ֫לֶן 2Móz 17:3; וַיַּלִּי֫נוּ 16:2 Kt, 4Móz 14:36 Qr; 2. hímnemű többes szám תַּלִּי֫נוּ 2Móz 16:7 Qr, 4Móz 16:11 Qr (mindegyikről l. fent); particip
+   GL=None
+H3898|6 [S1] jel=Qal ID='eszik'
+   FORRAS: Qal perfectum 3. többes szám לָֽחֲמוּ Péld 4:17; imperfectum 2. hímnemű egyes szám תִּלְחַם 23:6, 1. egyes szám אֶלְחַם Zsolt 141:4; imperativus hímnemű többes szám לַחֲמוּ Péld 9:5; infinitivus constructus לְחוֺם 23:1; passzív pa
+   GL=None
+H3925|3 [S1] jel=Qal ID='tanul valamit, tárgyesettel'
+   FORRAS: Qal perfectum 3. hímnemű egyes szám ׳ל Ézs 26:10; 1. egyes szám לָמַדְתִּי Péld 30:3 összesen 3-szor perfectum; imperfectum 3. hímnemű egyes szám יִלְמַד 5Móz 17:19; 1. egyes szám אֶלְמְדָה Zsolt 119:73; 3. többes szám יִלְמְדוּן 
+   GL=None
+H3925|4 [S1] jel=Piel ID='tanít'
+   FORRAS: Piel perfectum 3. hímnemű egyes szám לִמַּד Préd 12:9; 2. hímnemű suffixummal לִמַּדְתָּנִי Zsolt 71:17 összesen 7-szer perfectum; imperfectum יְלַמֵּד 25:9; יְלַמֶּדֿ Jób 21:22; 2. hímnemű egyes szám suffixummal תְּלַמְּדֶנּוּ Zs
+   GL=None
+H3925|5 [S1] jel=Pual ID='kiképzett, mint katonák'
+   FORRAS: Pual perfectum 3. hímnemű egyes szám לֻמָּ֑ד Jer 31:18; participium többes szám status constructus מְלֻמְּדֵי 1Krón 25:7; Én 3:8; nőnemű מְלֻמָּדָה Ézs 29:13; Hós 10:11; — kiképzett, mint katonák Én 3:8; énekesek 1Krón 25:7; a bor
+   GL=None
+H4116|3 [S1] jel=Niph`al ID='siettetik = aggódó, megzavart'
+   FORRAS: Niph`al perfectum 3. nőnemű egyes szám נִמְהָ֑רָה Jób 5:13; participium נִמְהָר Hab 1:6; többes szám נִמְהָרִים Ézs 32:4; constructus נִמְהֲרֵי 35:4; — siettetik = aggódó, megzavart נְמְהֲרֵילֵֿב 35:4; hirtelen, elhamarkodott, ala
+   GL=None
+H4376|4 [S1] jel=Niph`al ID='eladatik'
+   FORRAS: Niph`al perfectum נִמְכַּר 3Móz 25:48 összesen 5-ször, stb.; imperfectum יִמָּכֵר 25:34 összesen 3-szor, stb.; infinitivus הִמָּֽכְרוֺ 25:50; participium többes szám נִמְכָּרִים Neh 5:8; — eladatik, földről 3Móz 25:23, 34; állatró
+   GL=None
+H4376|5 [S1] jel=Hithpa`el ID='eladja magát rabszolgának'
+   FORRAS: Hithpa`el perfectum הִתְמַכֵּר 1Kir 21:25; וְהִתְמַכַּרְתֶּם consecutivummal 5Móz 28:68; וַיִּתְמַכְּרוּ 2Kir 17:17; infinitivus הִתְמַכֶּרְךָ 1Kir 21:20; eladja magát rabszolgának 5Móz 28:68; átvitt értelemben 1Kir 21:20, 25; 2Ki
+   GL=None
+H4427|4 [S1] jel=Hiph`il ID='királlyá vagy királynővé tenni, uralkodóvá tenni'
+   FORRAS: Hiph`il perfectum הִמְלִיךְ 1Sám 15:35 összesen 2-szer; הִמְלַ֫כְתָּ 1Kir 3:7 stb.; imperfectum וַיַּמְלֵךְ 2Kir 23:34 [BDB: 2Kir 33:34] összesen 4-szer; וַיַּמְלִיכוּ Bír 9:6 és máshol stb.; infinitivus constructus הַמְלִיךְ 1Kir
+   GL=None
+H4886|9 [S1] jel=Niph`al ID='felkenetik'
+   FORRAS: Niph`al perfectum 3. hímnemű egyes szám נִמְשַׁח 1Krón 14:8; infinitivus הִמָּשַׁח 3Móz 6:13 összesen 3-szor; — felkenetik, ישׂראל כל על למלך 1Krón 14:8; Áron és fiai 3Móz 6:13 (P); oltár 4Móz 7:10, 84, 88.
+   GL=None
+H4908|12 [S1] jel=Pe`al ID='lakik, a madarakról'
+   FORRAS: Pe`al imperfectum 3. nőnemű többes szám יִשְׁכְּנָן Dán 4:18 lakik, a madarakról, ב helyhatározó
+   GL=None
+H4910|7 [S1] jel=Hiph`il ID='uralkodni késztet'
+   FORRAS: Hiph`il perfectum 3. hímnemű egyes szám suffixummal consecutivummal וְהִמְשִׁילָם Dán 11:39; imperfectum 2. hímnemű egyes szám suffixummal תַּמְשִׁילֵהוּ Zsolt 8:7; infinitivus absolutus הַמְשֵׁל Jób 25:2; — uralkodni késztet, a szem
+   GL=None
+H5027|3 [S1] jel=Pi`el ID='néz (szó szerint)'
+   FORRAS: Pi`el perfectum consecutivummal וְנִבַּט Ézs 5:30 néz (szó szerint), amelyet לְ követ.
+   GL=None
+H5046|3 [S1] jel=Hiph`il ID='kijelenteni, elmondani'
+   FORRAS: Hiph`il_328 perfectum הִגִּיד 1Móz 3:11 és máshol, 3. nőnemű egyes szám הִגִּ֫ידָה 1Sám 25:19 és máshol, הִגַּדְתָּ 1Móz 12:8 és máshol stb.; imperfectum יַגִּיד 1Sám 9:6 és máshol; וַיַּגֵּד 1Móz 9:22 és máshol; suffixummal יַגִּ
+   GL=None
+H5046|9 [S1] jel=Hoph`al ID='elmondatni, bejelentetni, hírül adatni'
+   FORRAS: Hoph`al perfectum הֻגַּד Józs 9:24 és máshol; imperfectum וַיֻּגַּד 1Móz 22:20 és máshol; infinitivus absolutus הֻגֵּד Józs 9:24; Ruth 2:11; — elmondatni, bejelentetni, hírül adatni, mindig לְ elöljáróval (néha személytelenül, a l
+   GL=None
+H5060|11 [S1] jel=Pi`el ID='megüt (poklossággal, 2 tárgyeset)'
+   FORRAS: Pi`el perfectum suffixummal נִגְּעוֺ 2Krón 26:20 megüt (poklossággal, 2 tárgyeset), alany ׳י; így imperfectum וַיְנַגַּע 2Kir 15:5; 1Móz 12:17 (alany ׳י; a személy tárgyesete + rokon jelentésű tárgyeset).
+   GL=None
+H5060|9 [S1] jel=Niph`al ID='megvertetik, legyőzetik (csatában)'
+   FORRAS: Niph`al imperfectum וַיִּנָָּֽנְעוּ Józs 8:15 megvertetik, legyőzetik (csatában), azaz színleli, hogy az, de olv. valószínűleg וַיִּנָָּֽגְפוּ, l. נגף
+   GL=None
+H5066|11 [S2] jel=Hithpa`el ID=''
+   FORRAS: Hithpa`el imperativus hímnemű többes szám הִתְנַגְּשׁוּ Ézs 45:20 jöjjetek közel! (|| יָבֹאוּ הִקָּֽבְצוּ). נֵד l. II. נדד. נֹד l. נוד.
+   GL=None
+H5066|3 [S1] jel=Qal ID='közel húzódik vagy közel jön'
+   FORRAS: Qal_68 imperfectum יִגַּשׁ 2Móz 24:14 és máshol, יִגָּ֑שׁ Zsolt 91:7, וַיִּגַּשׁ 1Móz 18:23 és máshol; 3. nőnemű egyes szám וַתִּגַּשׁ 33:7; 2. hímnemű egyes szám תִּגַּשֿׁ Ézs 65:5; 3. hímnemű többes szám יִגְּשׁוּ 41:1 és máshol, יִג
+   GL=None
+H5066|8 [S1] jel=Hiph`il ID='közelébe hoz, odavisz, odahoz'
+   FORRAS: Hiph`il perfectum 3. hímnemű egyes szám suffixummal consecutivummal וְהִגִּישׁוֺ 2Móz 21:6 (a versben kétszer), וְהִגִּישָׁהּ 3Móz 2:8; 3. többes szám הִגִּ֫ישׁוּ 2Sám 17:29; 2. hímnemű többes szám הִגַּשְׁתֶּם Ámós 5:25; imperfectum 
+   GL=None
+H5157|12 [S1] jel=Hithpa`el ID='földet (tárgyeset) magáénak vesz'
+   FORRAS: Hithpa`el perfectum 3. többes szám suffixummal הִתְנַחֲלוּם Ézs 24:2; 2. hímnemű többes szám הִתְנַחַלְתֶּם 3Móz 25:46; 4Móz 33:54; imperfectum תִּתְנַחֲלוּ 34:13; Ez 47:13; תִּתְנֶחָ֑לוּ 4Móz 33:54; infinitivus הִתְנַחֵל 32:18; f
+   GL=None
+H5157|18 [S1] jel=Hoph`al ID='birtoklásra kényszerítettem'
+   FORRAS: Hoph`al perfectum 1. egyes szám הָנְחַלְתּי Jób 7:3 birtoklásra kényszerítettem, a dolog tárgyesetével, pl. a hiábavalóság hónapjai.
+   GL=None
+H5162|7 [S1] jel=Piel ID='megvigasztal, megnyugtat'
+   FORRAS: Piel perfectum נִחַם Ézs 49:13; 8-szor perfectum; imperfectum יְנַחֵם Jób 29:25; 3. hímnemű többes szám יְנַחֲמוּ 42:11; יְנַחֵמ֑וּן Zak 10:2 összesen 13-szor imperfectum; imperativus נַחֲמוּ Ézs 40:1 (a versben kétszer); infiniti
+   GL=None
+H5162|8 [S1] jel=Pual ID='megvigasztaltatik, megnyugtattatik'
+   FORRAS: Pual perfectum נֻחָ֑מָה Ézs 54:11; imperfectum תְּנֻחָ֑מוּ 66:13; megvigasztaltatik, megnyugtattatik. Hithpa. perfectum 1. egyes szám וְהִנֶּחָ֑מְתּי (׳הִתְנ helyett; de Co kihagyja) Ez 5:13; imperfectum יִתְנֶחָ֑ם 5Móz 32:36 össz
+   GL=None
+H5193|6 [S1] jel=Niph`al ID='beültetnek, képletesen, = megalapíttatnak'
+   FORRAS: Niph`al perfectum 3. többes szám נִטָּ֑עוּ Ézs 40:24 beültetnek, képletesen, = megalapíttatnak.
+   GL=None
+H5221|5 [S1] jel=Pu`al ID='leveretni a jégeső által'
+   FORRAS: Pu`al perfectum 3. nőnemű egyes szám נֻכָּ֑תָה 2Móz 9:31; 3. többes szám נֻכּוּ 9:32 (J), mindkettő: leveretni a jégeső által.
+   GL=None
+H5337|19 [S2] jel=Hoph`al ID='mint a tűzből kiragadott üszök'
+   FORRAS: Hoph`al participium מֻצּל; — מִשְּׂרֵטָה מֻצָּל כְּאוּד Ámós 4:11 mint a tűzből kiragadott üszök; מֵאֵשׁ Zak 3:2 a tűzből.
+   GL=None
+H5375|3 [S2] jel=Pe`al ID='elvinni (a szélről, a dolog tárgyesetével)'
+   FORRAS: Pe`al perfectum 3. hímnemű egyes szám ׳נ Dán 2:35 elvinni (a szélről, a dolog tárgyesetével); imperativus hímnemű egyes szám שֵׂא Ezsd 5:15 vedd (tárgyeset: edények). Hithpa. felkelést, lázadást támasztani: participium nőnemű egyes
+   GL=None
+H5608|7 [S1] jel=Niph`al ID='megszámláltatik, számba vétetik'
+   FORRAS: Niph`al imperfectum 3. hímnemű egyes szám יִסָּפֵר Hós 2:1 összesen 4-szer; 3. hímnemű többes szám יִסָּֽפְרוּ 1Kir 8:5; 2Krón 5:6, וַיִּסָּֽפְרוּ 1Krón 23:3; — megszámláltatik, számba vétetik, rendszerint tagadással, a sokaság je
+   GL=None
+H5641|7 [S2] jel=Pu`al ID='gondosan elrejtett szeretet'
+   FORRAS: Pu`al participium nőnemű egyes szám מְסֻתָּ֑רֶת אַהֲבָה Péld 27:5 gondosan elrejtett szeretet.
+   GL=None
+H5647|24 [S1] jel=Hoph`al ID='arra vezettetni vagy csábíttatni, hogy más isteneket szolgáljon'
+   FORRAS: Hoph`al imperfectum 2. hímnemű egyes szám suffixummal תָּֽעָבְדֵם 2Móz 20:5 = 5Móz 5:9; 2Móz 23:24; 1. többes szám suffixummal נָָֽעָבְדֵם 5Móz 13:3 (Kö^i. 259 Sta^§ 549 g Thes; < Nes^Marg. 12 k. rendellenesen pontozott Qal (vö. W
+   GL=None
+H5769|9 [S2] jel=e. ID='a régi idők évei'
+   FORRAS: e. többes szám עולמים שְׁנוֺת Zsolt 77:6 a régi idők évei; עולמים דורות Ézs 51:9; לעלמים Préd 1:10 = a régi időkben.
+   GL=None
+H5782|3 [S1] jel=Qal ID='cselekvésre ébred'
+   FORRAS: Qal imperfectum 3. hímnemű egyes szám suffixummal יְעוּרֶנּוּ Jób 41:2 Baer Ginsb, és Qr van d. H., de Kt יעירנו (Hiph`il), babiloni Maszora (l. Baer^o. 58), így Ginsb^margin van d. H.; így olvasandó, vagy יְעוֺרְרֶנּוּ (Po`l.) Bu
+   GL=None
+H5782|4 [S1] jel=Niph`al ID='felébresztetik'
+   FORRAS: Niph`al perfectum 3. hímnemű egyes szám נֵעוֺר Zak 2:17; imperfectum 3. hímnemű egyes szám יֵעוֺר Jer 6:22; Zak 4:1; 3. hímnemű többes szám יֵעֹרוּ Jer 50:41; Jób 14:12, יֵעוֺרוּ Jóel 4:12; — felébresztetik Zak 4:1 (az [מִן] álomb
+   GL=None
+H5782|5 [S1] jel=Po`el. ID='felkelt, cselekvésre indít'
+   FORRAS: Po`el. perfectum 3. hímnemű egyes szám עוֺרֵר 2Sám 23:18 és máshol, ׳וְע consecutivummal Ézs 10:26, 1. egyes szám וְעוֺרַרְתִּ֫י Zak 9:13, suffixummal עוֺרַרְתִּיךָ Én 8:5; imperfectum 3. nőnemű egyes szám תְּעֹרֵר Péld 10:12, 2. 
+   GL=None
+H5826|3 [S1] jel=Qal ID='segít, a személy tárgyesetével'
+   FORRAS: Qal perfectum 3. hímnemű egyes szám suffixummal עֲזָרָ֑נִי Zsolt 118:13, עֲזָָֽרְךָ 1Krón 12:19; 3. többes szám suffixummal עֲזָרֻם 12:20, stb., imperfectum 3. hímnemű egyes szám יַעֲזָרֿ Ézs 50:7, 9, suffixummal יַעְזְרֶךָּ 44:2-
+   GL=None
+H5975|58 [S2] jel=Hoph`al ID='eléállíttatni (bakról)'
+   FORRAS: Hoph`al imperfectum 3. hímnemű egyes szám יָעֳמַדֿ 3Móz 16:10 eléállíttatni (bakról), és י ׳לִפְנֵי; participium מָעֳמָד הָיָה 1Kir 22:35 állva tartották, azaz feltámasztották (ב) a szekerében, így olvasandó a || 2Krón 18:34 is (m
+   GL=None
+H6030|22 [S1] jel=Qal ID='énekelni, dallamosan szólni'
+   FORRAS: Qal perfectum 3. hímnemű egyes szám וְעָנוּ consecutivummal Jer 51:14; imperfectum 3. hímnemű egyes szám יַעַנֶה 25:30; 3. nőnemű egyes szám וַתַּעַן 2Móz 15:21; 3. nőnemű többes szám וַתַּעֲנֶינָה 1Sám 18:7 stb.; imperativus עֱנו
+   GL=None
+H6031|20 [S1] jel=Hiph`il ID='sanyargat, fegyelmezésben'
+   FORRAS: Hiph`il imperfectum 2. hímnemű egyes szám suffixummal תַּעֲנֵם 1Kir 8:35 2Krón 6:26 sanyargat, fegyelmezésben.
+   GL=None
+H6327|3 [S1] jel=Qal ID='szétszóródik, szétoszlik'
+   FORRAS: Qal imperfectum 3. hímnemű többes szám יָפוּצוּ Zsolt 68:2, יָפֻצוּ Ez 48:16 +; 3. nőnemű többes szám וַתְּפוּצֶינָה 34:5 +, וּתְפוּצֶינָה Zak 13:7, stb.; imperativus hímnemű többes szám מֻּצוּ 1Sám 14:34; passzív participium több
+   GL=None
+H6381|9 [S2] jel=Pi`el ID='különös fogadalmi áldozatot tesz'
+   FORRAS: Pi`el infinitivus constructus נֶדֶר לְפַלֵּא különös fogadalmi áldozatot tesz, 3Móz 22:21; 4Móz 15:3, 8 (P).
+   GL=None
+H6437|15 [S1] jel=Pi`el ID='eltávolít, útból félretesz, a személy tárgyesetével'
+   FORRAS: Pi`el perfectum 3. hímnemű egyes szám מִּנָּה Sof 3:15, stb.; imperativus hímnemű többes szám מַּנּוּ Ézs 40:3 összesen 2-szer; — eltávolít, útból félretesz, a személy tárgyesetével Sof 3:15 (|| הֵסִיר); innen kitisztít, tárgyeset
+   GL=None
+H6605|12 [S2] jel=Pu`al ID='a pecsét vésetével bevésett kövek'
+   FORRAS: Pu`al participium nőnemű többes szám חוֺתָם פִתּוּחֵי מְפֻתָּחֹת 2Móz 39:9 (P) a pecsét vésetével bevésett kövek.
+   GL=None
+H6605|3 [S1] jel=Qal ID='kinyit zsákot'
+   FORRAS: Qal perfectum 3. hímnemű egyes szám ׳פ 2Kir 15:16 és máshol, stb.; imperfectum 3. hímnemű egyes szám יִפְתַּח 2Móz 21:33 és máshol; 3. hímnemű többes szám suffixummal יִפְתָּחוּם Neh 13:19, stb.; imperativus hímnemű egyes szám מְּ
+   GL=None
+H6605|5 [S1] jel=Niph`al ID='megnyílik, az övről'
+   FORRAS: Niph`al perfectum 3. hímnemű egyes szám נִפְתַּח Ézs 5:27, stb.; imperfectum 3. hímnemű egyes szám יִמָּתַח Ez 24:27, יִמָּתֵ֑חַ 44:2 és máshol, stb.; infinitivus constructus הִמָּתֵחַ Ézs 51:14; participium נִפְתָּח Zak 13:1; — m
+   GL=None
+H6680|22 [S1] jel=Pu`al ID='parancsot kapni, azaz parancsot fogadni'
+   FORRAS: Pu`al perfectum 3. hímnemű egyes szám צֻוָּה 4Móz 3:16; 36:2; 2. hímnemű egyes szám צֻוֵּיתָה 1Móz 45:19 stb.; imperfectum 3. hímnemű egyes szám יְצֻוֶּה 2Móz 34:34; — parancsot kapni, azaz parancsot fogadni, alanya személy, 1Móz 
+   GL=None
+H6743|3 [S1] jel=Qal ID='ront, rátör'
+   FORRAS: Qal perfectum 3. nőnemű egyes szám וְצָֽלְחָה consecutivummal 1Sám 10:6; 3. többes szám צָֽלְחוּ 2Sám 19:18; imperfectum 3. hímnemű egyes szám יִצְלַח Ámós 5:6 (l. alább), 3. nőnemű egyes szám וַתִּצְלַח Bír 14:6 +; — ront, rátör,
+   GL=None
+H6743|5 [S1] jel=Qal ID='boldogul, a gonoszok útjáról'
+   FORRAS: Qal perfectum 3. nőnemű egyes szám צָלֵ֑חָה Jer 12:1; imperfectum 3. hímnemű egyes szám יִצְלַח 13:7 +, stb.; imperativus hímnemű egyes szám צְלַח; — boldogul, a gonoszok útjáról 12:1 vö. 4Móz 14:41; Ézs 53:10; 54:17; Ez 17:9-10, 
+   GL=None
+H6912|3 [S1] jel=Qal ID='eltemet, a személy tárgyesetével'
+   FORRAS: Qal_86 perfectum 3. hímnemű egyes szám ׳ק 1Móz 23:19; 2. hímnemű egyes szám suffixummal consecutivummal וּקְבַרְתַּנְי 47:30, stb.; imperfectum 3. hímnemű egyes szám וַיִּקְבֹּד 5Móz 34:6; 2Kir 21:26, stb.; imperativus קְבֹר 1Móz 
+   GL=None
+H6912|5 [S1] jel=Niph`al ID='eltemettetik'
+   FORRAS: Niph`al_30 imperfectum 3. hímnemű egyes szám יִקָּבֵר Jer 22:19, stb.; — eltemettetik 1Móz 15:15Jer 8:2; 16:4-5, 25:33 (+ אסף), így olv. talán Ez 29:5 תִּקָּבֵץ helyett (+ ua.); יִקּ חֲמוֺר ׳קְבֻרַת Jer 22:19; többnyire ב helyhatá
+   GL=None
+H6965|62 [S1] jel=Hoph`al ID='felemeltetni'
+   FORRAS: Hoph`al perfectum 3. hímnemű egyes szám הֻ֫קַםעָ֑ל 2Sám 23:1 felemeltetni (a הֻ֫קַּם van d. H.-ról l. Dr); הוּקַם felállíttatni 2Móz 40:17 (a hajlékról); פ אֶתדִּֿבְרֵי ׳הוּקַם Jer 35:14 fenntartatni (Ges^§ 121a), azaz megtartatni
+   GL=None
+H6965|96 [S1] jel=Hoph`al ID='állíttatni'
+   FORRAS: Hoph`al perfectum 3. nőnemű egyes szám הֳקִימַת (változatok Str-nél; vö. K^§ 45, 5; nem hebraizmus Nö^GGA 1867, 1784; W^CG 225, 253) Dán 7:4 állíttatni עַלרַגְיִן.
+   GL=None
+H6999|5 [S2] jel=Pu`al ID='mirhával füstölve'
+   FORRAS: Pu`al participium וגו מֹר ׳מְקֻטֶּרֶת Én 3:6 mirhával füstölve, stb. (Aq ᵑ9 Schlottm מִקְּטֹרֶת).
+   GL=None
+H7235|25 [S2] jel=Qal ID='íjjal lövő'
+   FORRAS: Qal participium קַשָּׁ֑ת רֹבֶה 1Móz 21:20 < קָ֑שֶׁת רֹבֵה, Kn Di és mások, de valószínűleg olv. ק ׳דֹמֵה Ol Ball, íjjal lövő. רְבִיבִים רַבִּית, רִבּוֺ(אׅ, רַבָּה,, l. רבב.
+   GL=None
+H7291|13 [S1] jel=Pi`el ID='hevesen üldöz, a személy tárgyesetével'
+   FORRAS: Pi`el perfectum 3. nőnemű egyes szám consecutivummal וְרִדְּפָה Hós 2:9; imperfectum 3. hímnemű egyes szám יְרַדֶּףֿ Náh 1:8 (Zsolt 7:6 l. Qal); 3. nőnemű egyes szám תְּרַדֵּף Péld 13:21; participium מְרֵדֵּףֿ 11:19 és máshol; — h
+   GL=None
+H7311|21 [S1] jel=Po`lal ID='felemeltetnek, a szarvakról'
+   FORRAS: Po`lal imperfectum 3. nőnemű többes szám תְּרוֺמַמְנָה Zsolt 75:11 felemeltetnek, a szarvakról (vö. Qal 2 b); perfectum 3. hímnemű egyes szám וְרוֺמַם Zsolt 66:17 és magasztaltatott (így Ki és mások; de l. lent רוֺמָם); participiu
+   GL=None
+H7364|6 [S1] jel=Pu`al ID='megmosatott'
+   FORRAS: Pu`al perfectum 3. hímnemű egyes szám רֻחָ֑ץ Péld 30:12 megmosatott (+ מִן a szennytől, átvitt értelemben); 2. nőnemű egyes szám רֻחַצְתְּ לֹא בְּמַיִם Ez 16:4 (átvitt értelemben).
+   GL=None
+H7665|3 [S1] jel=Qal ID='tör, szó szerint'
+   FORRAS: Qal_53 perfectum 3. hímnemű egyes szám ׳שׁ 1Kir 13:28; Ézs 14:5, stb.; imperfectum 3. hímnemű egyes szám יִשְׁבֹּר Jer 19:11, בּוֺר- Ézs 42:3; 3. nőnemű egyes szám תִּשְׁבָּרֿ Péld 25:15, stb.; imperativus hímnemű egyes szám שְׁבֹר Zs
+   GL=None
+H7665|5 [S1] jel=Niph`al ID='eltörik, a nyakról'
+   FORRAS: Niph`al_57 perfectum 3. hímnemű egyes szám נִשְׁבַּר 2Móz 22:9 és máshol, stb.; imperfectum 3. hímnemű egyes szám יִשָּׁבֵר 3Móz 6:21 és máshol, 3. nőnemű egyes szám וְתִשָּׁ֫בֶר Préd 12:6, 2. hímnemű egyes szám תִּשָּׁבֵר Ez 29:7,
+   GL=None
+H7665|6 [S1] jel=Pi`el ID='összetör, széttör, táblák'
+   FORRAS: Pi`el_36 perfectum 3. hímnemű egyes szám שִׁבַּר Ézs 21:9 és máshol, שִׁבֵּ֑ר 2Móz 9:25, stb.; imperfectum 3. hímnemű egyes szám יְשַׁבֵּר Zsolt 46:10 és máshol, 2. hímnemű többes szám תְּשַׁבֵּר֑וּן 2Móz 34:13, stb.; infinitivus abso
+   GL=None
+H7812|3 [S1] jel=Qal ID='hajolj le'
+   FORRAS: Qal imperativus nőnemű egyes szám שְׁחִי Ézs 51:23 hajolj le.
+   GL=None
+H7819|8 [S1] jel=Niph`al ID='leölik'
+   FORRAS: Niph`al imperfectum 3. hímnemű egyes szám יִשָּׁחֵט 4Móz 11:22 (J) élelemnek leölik (alany állat); 3. nőnemű egyes szám תִּשָּׁחֵט 3Móz 6:18 (a versben kétszer) (P) leölik, az áldozatról.
+   GL=None
+H7919|3 [S1] jel=Qal ID='okos, megfontolt lenni'
+   FORRAS: Qal perfectum 3. hímnemű egyes szám ׳שׂ 1Sám 18:30 okos, megfontolt lenni (SS HPS); Kit Buhl Gerber és mások boldogul.
+   GL=None
+H7999|18 [S1] jel=Qal ID='légy békében (szövetségben)'
+   FORRAS: Qal imperativus שְׁלָ֑ם Jób 22:21 légy békében (szövetségben); participium suffixummal שׁוֺלְמִי Zsolt 7:5 azaz szövetségesem, barátom (vö. 41:10); passzív participium status constructus שְׁלֻמֵי 2Sám 20:19, olv. ᵐ5 שָׂמוּ Ew^G iii. 2
+   GL=None
+H7999|19 [S1] jel=Pu`al ID='békeszövetségben álló'
+   FORRAS: Pu`al participium מְשֻׁלָּם Ézs 42:19 békeszövetségben álló (׳י -val; de משְׁלָם ᵐ5 uralkodójuk, így Che^Hpt; Ges Hi Ew és mások: alávetett (Istennek), olv. akkor מָשְׁלָם, vö. √, arab […] IV.; Krochm Grä Marti מְשֻׁלָּחַי).
+   GL=None
+H7999|23 [S1] jel=Hoph`al ID='békében él valakivel'
+   FORRAS: Hoph`al perfectum 3. nőnemű egyes szám הָשְׁלְאָה Jób 5:23 békében él valakivel, לְ (|| ברית).
+   GL=None
+H8210|12 [S1] jel=Pu`al ID='kiontatik, a vérről'
+   FORRAS: Pu`al perfectum 3. hímnemű egyes szám consecutivummal וְשֻׁמַּח Sof 1:17 kiöntetik כֶּעָפָר, a vérről; שֻׁמַּח 4Móz 35:33 (P) kiontatik, a vérről; 3. nőnemű egyes szám שֻׁמְּכָה Zsolt 73:2 Kt lépéseim megcsúsztak (Qr שֻׁמְּכוּ).
+   GL=None
+H8313|8 [S1] jel=Pi`el ID='az ő égetője'
+   FORRAS: Pi`el participium suffixummal מְסָֽרְפוֺ Ámós 6:10 az ő égetője, rendszerint aki őt égeti, de valószínűleg érte fűszereket égető, l. Dr és vö. Qal fent
+   GL=None
+H8552|18 [S1] jel=Hithpa`el ID='egyenesen bánik valakivel'
+   FORRAS: Hithpa`el imperfectum 2. hímnemű egyes szám תִּתַּמָּם 2Sám 22:26, a עִם szóval egyenesen bánik valakivel = Zsolt 18:26 (késői, l. Qal 6).
+   GL=None
+H8610|7 [S1] jel=Qal ID='elfoglaltatik, erődről, városról'
+   FORRAS: Qal infinitivus absolutus תִּתָּפֵשׂ תָּפשֹׁ Jer 34:3; elfoglaltatik, erődről, városról 48:41 (mindkettő || נִלְכַּד), 50:46, vö. 51:32; képletesen Zsolt 10:2 fogjanak meg őket (ב) a tervekben, amelyeket kieszeltek.
+   GL=None

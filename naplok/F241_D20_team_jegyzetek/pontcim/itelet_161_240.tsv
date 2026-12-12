@@ -1,0 +1,81 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+161	H3198	13	kontextusfuggo			HU és EN csak versfordításokat ad („jöjjetek hát és vitatkozzunk együtt”, „ott egy egyenes ember vitatkozhatna vele”, „és te igazoltatol…”), önálló glossza nincs.
+162	H3198	14	kontextusfuggo			Egyetlen véges igés versfordítás („Izráellel vitatkozni fog”, EN „with Israel he will argue”), saját glossza nélkül.
+163	H3201	4	alak_szerkezeti			Teljes Qal alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.
+164	H3205	5	hiba	S3	= gyermeket szülni	A „(az anya gyermeket,)” előtag csak használat, de a szakasz közepén „= gyermeket szülni” (EN „= be delivered of a child”) kimondott glossza; az útmutató példája S6-ot ad, a glossza ténylegesen az = után áll.
+165	H3205	11	nem_eldontheto			A szakasz saját tartalma használati leírás („mindkét szülőről”), a „= gyermek” (EN „= child”) csak a passzív participiumra vonatkozik; nem dönthető el, hogy ez a szakasz glosszája-e vagy egy alalak jelentése.
+166	H3205	19	hiba	S2	a megszületés napja = születésnap	A szakaszt meghatározó ה ׳יוֺם אֶתֿ kifejezés + igehelyek után főnévi fordítás áll (EN „day of one's being born = birthday”).
+167	H3220	14	alak_szerkezeti			Héber kifejezés (עַדיָֿם מִיָּם) igehelyekkel, fordítás nélkül; EN ugyanígy.
+168	H3282	11	alak_szerkezeti			כִּי יַען kifejezés és igehelyek fordítás nélkül, HU és EN egyezően.
+169	H3335	3	alak_szerkezeti			Csak Qal alaklista igehelyekkel, az EN is.
+170	H3335	11	kontextusfuggo			Csak versfordítás („előttem nem formáltatott (teremtetett) isten”), EN ugyanígy.
+171	H3335	13	kontextusfuggo			Csak véges igés versfordítás („semmilyen ellened formált fegyver nem boldogul”), EN ugyanígy.
+172	H3372	3	alak_szerkezeti			Teljes Qal alaklista gyakorisággal, glossza nélkül, az EN is.
+173	H3372	14	alak_szerkezeti			Niph`al alaklista igehelyekkel, glossza nélkül, az EN is.
+174	H3372	21	hiba	S1	megijeszteni, rémíteni	Az alaklista végén, a Neh 6:9, 14 igehely után áll az igeneves glossza (EN „make afraid, terrify”).
+175	H3381	22	kontextusfuggo			„a (valahonnan vagy valahová) lemenő határról” a szülő „lemenni” jelentés használati köre, saját glossza nélkül.
+176	H3414	10	alak_szerkezeti			Csak igehely és „talán=12:34” igehely-azonosítás, jelentés nélkül.
+177	H3427	20	kontextusfuggo			Két véges igés versfordítás („egyedül lakatnak…”, „lakott lesz”) és „l. Qal 4” utalás, önálló glossza nélkül.
+178	H3467	4	alak_szerkezeti			Niph`al alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül; EN ugyanígy.
+179	H3467	7	alak_szerkezeti			Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+180	H3478	9	alak_szerkezeti			A ׳יִשׂ בֵּית kifejezés fordítás nélkül áll; az „ahol = Júda” csak az ezékieli előfordulások referenciáját azonosítja, nem a kifejezés jelentése.
+181	H3478	11	hiba	S3	= a világiak, a papokkal stb. szemben	Egyenlőségjel utáni glossza a szakasz elején (EN „= the laity, opposed to priests”).
+182	H3498	3	hiba	S2	a maradék	A héber alak + 1Sám 15:15 után főnévi glossza áll (EN „the remainder”).
+183	H3498	5	alak_szerkezeti			Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+184	H3499	3	alak_szerkezeti			A HU csak „1”, az EN üres.
+185	H3513	3	alak_szerkezeti			Qal alaklista és alaktani megjegyzés, glossza nélkül; EN ugyanígy.
+186	H3513	8	alak_szerkezeti			Niph`al alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+187	H3513	13	alak_szerkezeti			Pi`el alaklista gyakorisággal, glossza nélkül; EN ugyanígy.
+188	H3513	22	alak_szerkezeti			Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+189	H3513	26	alak_szerkezeti			Hithpa`el alaklista, glossza nélkül; EN ugyanígy.
+190	H3519	12	kontextusfuggo			„emberekről, ami az apát megilleti” a szülő „tisztesség” jelentés használati szűkítése; a „tisztességet adni valakinek” csak egy alkifejezés fordítása.
+191	H3559	3	alak_szerkezeti			Niph`al alaklista, a zárás („passzív vagy semleges, és (ritkábban) visszaható értelemben”) igenemleírás, nem jelentés; EN ugyanígy.
+192	H3559	34	hiba	S5	megerősíttetni	Az alakcímke utáni pontosvessző után áll az igeneves glossza (EN „be established”), mellette „= helyreállíttatni” és „megállni, megvetni a lábát” is.
+193	H3615	13	alak_szerkezeti			A HU csak „1”, az EN üres.
+194	H3615	23	hiba	S1	befejeztetni, véget érni	Az alaklistában a Zsolt 72:20 igehely után igeneves glossza áll (EN „be finished, ended”), majd „elkészíttetni”.
+195	H3627	9	hiba	S2	harci szekereinek felszerelése	A szakaszt meghatározó רִכְכּוֺ כְּלֵי + igehely után főnévi fordítás (EN „his chariot-equipments”).
+196	H3651	13	alak_szerkezeti			Csak igehely és héber idézet, fordítás nélkül; EN ugyanígy.
+197	H3651	19	kontextusfuggo			Versengő értelmezések („egyesek szerint … vagy (De) …”) és utalás, nem egyetlen glossza.
+198	H3678	8	hiba	S3	= királyi méltósága, uralkodói hatalma	A szakasz elején „a י trónja = királyi méltósága, uralkodói hatalma” egyenlőségjeles glossza (EN „= his royal dignity, sovereign”).
+199	H3680	7	alak_szerkezeti			Pi`el alaklista gyakorisággal, glossza nélkül; EN ugyanígy.
+200	H3680	15	alak_szerkezeti			Pual alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+201	H3709	12	hiba	S2	a pálmafák kéz alakú ágai (vagy levelei)	A תְּמָרִים כַּמּוֺת + igehely után főnévi fordítás (EN „hand-shaped branches (or fronds) of palm-trees”).
+202	H3709	13	hiba	S2	a zár (hajlított) fogantyúi	A הַמַּנְעוּל כַּמּוֺת + Én 5:5 után főnévi fordítás (EN „the (bent) handles of the bolt”).
+203	H3782	3	alak_szerkezeti			Qal alaklista Kt/Qr-megjegyzésekkel, glossza nélkül; EN ugyanígy.
+204	H3782	6	alak_szerkezeti			Niph`al alaklista szövegkritikai megjegyzésekkel, glossza nélkül; EN ugyanígy.
+205	H3847	3	alak_szerkezeti			Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+206	H3847	18	alak_szerkezeti			Pe`al imperfectumalakok a tárgyesettel (אַרְנְּוָנָא), fordítás nélkül; EN ugyanígy.
+207	H3885	12	hiba	S2	lakik, megmarad, a sasról	A héber alak + Jób 39:28 után külön glossza áll (EN „dwell, abide, of eagle”), a Zsolt 91:1 használati megjegyzéstől függetlenül.
+208	H3898	6	hiba	S1	eszik	Az alaklista végén, az utolsó igehely után áll a glossza (EN „eat (mostly Proverbs)”).
+209	H3920	3	alak_szerkezeti			Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+210	H3920	7	alak_szerkezeti			Niph`al alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+211	H3920	11	kontextusfuggo			Két véges igés versfordítás („megragadják egymást…”, „a mélység színe összeáll”), önálló glossza nélkül; EN ugyanígy.
+212	H3966	7	alak_szerkezeti			Héber kifejezés utalással (l. לְ עַד) és igehellyel, fordítás nélkül.
+213	H4100	11	kontextusfuggo			A szakasz használati leírás (szónoki kérdés, „szónoki tagadással egyenértékű”), több alpontos példafordítással, egyetlen saját glossza nélkül; az EN csonka.
+214	H4100	24	hiba	S2	mi miatt ?	A szakaszt meghatározó מֶה יַעַן + Hag 1:9 után kérdőszós fordítás (EN „because of what ?”).
+215	H4100	28	hiba	S4	meddig ? mennyi ideig ?	A עַדמָֿה kifejezés (és zárójeles változata) után, az igehelyek előtt kérdőszós glossza (EN „until when ? how long ?”).
+216	H4116	3	hiba	S1	siettetik = aggódó, megzavart	Az alaklista végén, a „—” után áll a glossza-sor (EN „be hurried = anxious, disturbed”; „hirtelen, elhamarkodott”, „indulatos”).
+217	H4116	4	alak_szerkezeti			Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+218	H4191	3	alak_szerkezeti			Qal alaklista (a HU itt csonka, a folytatás a 219. sorban), glossza nélkül; az EN teljes listája is glossza nélküli.
+219	H4191	4	hiba	S1	meghalni, természetes vagy más okból	A HU-ban az átcsúszott alaklista végén, igehely után áll az „1 meghalni” glossza; az EN ugyanezt mondja („die, of natural or other causes”).
+220	H4191	8	hiba	S2	a holtak (bálványok) áldozatai	A מֵתִים זִבְחֵי + Zsolt 106:28 után főnévi fordítás (EN „sacrifices to the dead (idols)”).
+221	H4191	16	hiba	S7	EN: kill, put to death	Az EN-ben az alaklista végén „— kill, put to death” glossza áll, a HU itt csonka, a glossza a 222. sorba csúszott át.
+222	H4191	17	kontextusfuggo			A szakasz saját tartalma (EN) használati leírás („absolute…, elsewhere with accusative, subject man”); a HU „megölni, halálra adni” a szülő Hiph`il átcsúszott glosszája.
+223	H4196	6	kontextusfuggo			A הָעֹלָה מִזְבַּח fordítás nélkül áll, utána tárgyi leírás (akácfából, rézzel bevonva…); az „=” héber kifejezéssel azonosít, nem jelentést ad.
+224	H4310	3	kontextusfuggo			Használati leírás („a מִי ritkán áll dolgokról”), versfordítás-példákkal, saját glossza nélkül.
+225	H4325	17	kontextusfuggo			„a kitörő erőről” a szülő átvitt használat körének megnevezése („-ról” használati leírás), nem önálló glossza.
+226	H4325	18	kontextusfuggo			„a rohanó népekről” használati leírás, nem önálló glossza.
+227	H4325	20	kontextusfuggo			„(mint ami elfolyik) a szívről félénkségben” használati leírás, nem önálló glossza.
+228	H4325	23	kontextusfuggo			„a nyugalom és a béke képében” képhasználat-leírás, nem önálló glossza.
+229	H4325	25	kontextusfuggo			Átvitt használatok felsorolása („a menyasszonyról”, „a saját feleség élvezetéről”, „lopott vizek” szó szerinti fordítás), saját glossza nélkül.
+230	H4390	3	alak_szerkezeti			Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+231	H4390	12	alak_szerkezeti			Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+232	H4390	19	nem_eldontheto			Az „összecsődülnek ellenem” (EN „mass themselves against me”) egyetlen előfordulás fordítása: véges igés és versfüggő („ellenem”), de BDB-szerűen a törzs glosszája is lehet; a határszabály szerint kétséges.
+233	H4390	21	alak_szerkezeti			Egyetlen Pe`al alak igehellyel és „(tárgyesettel)” megjegyzéssel, glossza nélkül.
+234	H4397	7	hiba	S2	Istentől való követ, aki tolmácsként jár el, és kijelenti, ami helyes	A || מֵלִיץ + Jób 33:23 után főnévi glossza (EN „a messenger from God acting as an interpreter”).
+235	H4422	8	alak_szerkezeti			Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.
+236	H4422	12	alak_szerkezeti			Két Hiph`il alak igehellyel, glossza nélkül; EN ugyanígy.
+237	H4422	15	alak_szerkezeti			Két Hithpa`el alak igehellyel, glossza nélkül; EN ugyanígy.
+238	H4427	5	alak_szerkezeti			Hoph`al alak héber kifejezésben igehellyel, fordítás nélkül; EN ugyanígy.
+239	H4428	5	kontextusfuggo			„a ׳י-ról mint Izráel királyáról” a szülő „király” jelentés használati szűkítése, saját glossza nélkül.
+240	H4428	8	alak_szerkezeti			Héber kifejezések igehelyekkel és zárójeles referens-megjegyzésekkel („az asszír királyról”), fordítás nélkül; EN ugyanígy.

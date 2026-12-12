@@ -1,0 +1,81 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+81	H1992	10	kontextusfuggo			A HU „(Az alanyt nyomatékkal felvéve)” és az EN „Resuming the subject with emphasis” a névmás nyelvtani használatát írja le, saját jelentés nélkül; utána csak igehelyek.
+82	H1992	11	alak_szerkezeti			HU és EN is csak igehelylista (Ézs 30:7; Ez 27:13…), glossza nélkül.
+83	H1992	15	alak_szerkezeti			Héber kifejezés igehelyekkel, fordítás nélkül, az EN ugyanígy.
+84	H1992	25	alak_szerkezeti			Elöljárós alakok (בָּהֵנָּה, כָּהֵנָּה, לָהֵנָּה, מֵהֵנָּה) felsorolása igehelyekkel, a HU-ban és az EN-ben sincs jelentés.
+85	H1992	26	alak_szerkezeti			Elöljárós alakok listája és szövegkritikai megjegyzés; a „( = ezért)” csak a לָהֵן alakot fordítja, nem a szakaszt.
+86	H2015	25	kontextusfuggo			A HU-ban csak a Jób 30:15 versfordítása áll („rám fordultak a rettegések”), az EN-ben is csak a vers.
+87	H2026	12	kontextusfuggo			A HU csak utal rá („a Qal 1 a passzívuma”), és egy kérdő versfordítást ad („vajon megölik-e a papot…”); az EN ugyanígy.
+88	H2026	13	hiba	S2	megölettetik	A „megölettetik” (EN „be slain”) a héber alak és az Ézs 27:7 után álló önálló igei glossza.
+89	H2076	3	alak_szerkezeti			A Qal teljes alaklistája igehelyekkel és gyakorisággal, az EN is csak alakokat ad.
+90	H2076	7	alak_szerkezeti			Héber kifejezések igehelyekkel, fordítás nélkül, az EN ugyanígy.
+91	H2077	3	hiba	S8	a lakomákon elfogyasztott áldozatok általános neve	Az EN szerint a szakasz saját glosszája „general name for all sacrifices eaten at feasts”; a HU-ban ez a szócikkfej teljes alak- és leírásszövege után, az ismételt „I.” jel mögött áll.
+92	H2114	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+93	H2114	4	hiba	S5	elidegenedik	A HU „1 perfectum elidegenedik Zsolt 58:4” (EN „become estranged”) a glosszát a „perfectum” alakcímke után adja.
+94	H2142	38	alak_szerkezeti			A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.
+95	H2142	46	alak_szerkezeti			A HU csonka alaklista; az EN teljes Hiph'il-alaklista, abban sincs glossza.
+96	H2142	57	alak_szerkezeti			A HU csak a „Hiph`il” jel, az EN üres.
+97	H2181	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+98	H2181	9	alak_szerkezeti			A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.
+99	H2199	4	hiba	S8	hív, segítségül	A HU „1. R 1); — 1 hív, segítségül” (EN „call, to one's aid”): a glossza a szakasz elejére került hivatkozásmaradék („R 1); —”) és az ismételt jel után áll.
+100	H2199	13	alak_szerkezeti			A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.
+101	H2199	19	alak_szerkezeti			Egy alak, egy igehely és szerkezeti megjegyzés („ב a hangról”, EN „ב of voice”), jelentés nélkül.
+102	H2308	6	kontextusfuggo			A „hagyjam-e magam rávenni, hogy elhagyjam” (EN „should I be made to leave”) a Bír 9:9 egyes szám első személyű kérdő versfordítása, nem önálló glossza.
+103	H2308	7	alak_szerkezeti			Csak tudósnév-hivatkozás, szerkezeti megjegyzés és igehely, az EN ugyanígy.
+104	H2342	12	alak_szerkezeti			A Po'lel alaklistája és utalás („l. alább”, „l. חלל”), az EN ugyanígy.
+105	H2342	16	alak_szerkezeti			A Po'lal alaklistája igehelyekkel, az EN is csak alakokat ad.
+106	H2342	20	hiba	S2	megszületik	A „megszületik (= vajúdtatik, Che)” (EN „be born”) a יוּחַל Ézs 66:8 után álló önálló igei glossza.
+107	H2342	24	kontextusfuggo			A HU csak az Eszt 4:4 versfordítását adja („és vonaglott aggodalmában”), az EN is csak a verset.
+108	H2342	26	kontextusfuggo			A HU két versfordítást ad („jóléte nem szilárd”, „útjai mindig szilárdak”), a törzsnek nincs külön glosszája, az EN-ben sem.
+109	H2421	15	alak_szerkezeti			A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.
+110	H2421	23	alak_szerkezeti			A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.
+111	H2450	6	hiba	S5	a tanult és okos emberek osztálya	A HU „4 többes szám: a tanult és okos emberek osztálya” (EN „class of learned and shrewd men”): a glossza a „többes szám:” alakcímke és kettőspont után áll.
+112	H2490	5	hiba	S2	a téged megsebzők kezében	A szakaszt meghatározó kifejezés nem mondatszerű fordítása (EN „the ones wounding thee”) a héber alak és az Ez 28:9 után áll.
+113	H2490	7	kontextusfuggo			Két véges igés versfordítás („keze átdöfte a menekülő kígyót”, „aki átdöfte a sárkányt”), külön glossza nélkül, az EN-ben is.
+114	H2490	8	hiba	S2	átdöfött, megsebzett	Az „átdöfött, megsebzett” (EN „pierced, wounded”) a héber kifejezés és az Ézs 53:5 után álló melléknévi igeneves glossza.
+115	H2490	10	hiba	S2	az énekesek éppúgy, mint a sípon játszók	A meghatározó kifejezés nem mondatszerű fordítása (EN „the pipe-players”) a Zsolt 87:7 után áll; az utána jelölt eltérés („< RV Pe De…”) a gyök besorolását vitatja, nem a jelentést.
+116	H2490	12	kontextusfuggo			A HU csak az 1Kir 1:40 versfordítását adja („és a nép sípokkal játszott”), az EN is csak a verset.
+117	H2490	15	alak_szerkezeti			A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.
+118	H2490	20	alak_szerkezeti			A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.
+119	H2490	29	kontextusfuggo			A HU csak a versfordítás („az én nagy nevem, amely megszentségtelenített”), véges igés mellékmondattal, az EN ugyanígy.
+120	H2490	30	kontextusfuggo			A HU csak az Ez 39:7 véges igés versfordítását adja („nem hagyom többé megszentségteleníteni”), az EN ugyanígy.
+121	H2505	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+122	H2505	9	alak_szerkezeti			A Niph'al alaklistája és utalás („vö. Be és alább Pi`el”), az EN ugyanígy.
+123	H2505	24	hiba	S2	részt kapni	A „részt kapni” (EN „to receive a portion”) a לַחֲלִק Jer 37:12 és a pontosvessző után áll, „de kétséges” megjegyzéssel, de kimondott glossza.
+124	H2505	27	hiba	S1	simává tesz	A HU alaklistája végén, a Péld 28:23 után áll a „simává tesz:” (EN „make smooth”).
+125	H2543	13	hiba	S2	a szamár temetése	A meghatározó kifejezés nem mondatszerű fordítása (EN „burial of an ass”) a héber kifejezés és a Jer 22:19 után áll.
+126	H2603	5	kontextusfuggo			A HU csak a Bír 21:22 felszólító versfordítását adja („kegyeskedj nekünk velük”), az EN ugyanígy.
+127	H2603	7	alak_szerkezeti			Csak „לְ Zsolt 109:12”, elöljáró és egy igehely, jelentés nélkül.
+128	H2603	13	hiba	S5	kegyessé, kedvezővé tesz	Az „imperfectum 3. hímnemű egyes szám” alakcímke után áll a „kegyessé, kedvezővé tesz” (EN „make gracious, favourable”), a héber alak előtt.
+129	H2603	21	alak_szerkezeti			A Pa'el részben csak alak, igehely és utalás áll; a „kegyet kér” a beleolvadt Hithpa. törzsé, nem a Pa'el szakaszé, az EN csonka.
+130	H2654	3	alak_szerkezeti			A Qal alaklistája és utalás („l. alább”), az EN ugyanígy.
+131	H2654	11	kontextusfuggo			Szerkezeti leírás („imperfectum alannyal”) és véges igés versfordítás („Jahve tetszését lelte…”), az EN ugyanígy.
+132	H2654	13	kontextusfuggo			A HU csak a Jób 40:17 véges igés versfordítását adja („lehajlítja… farkát”), az EN is („he bendeth down…”), a törzsnek nincs glosszája.
+133	H2706	3	hiba	S8	előírt feladat, Izráelnek kiszabva	A HU „1 R 7); חֻקָּו֯ Jób 14:5 … — 1 előírt feladat” (EN „prescribed task”): a glossza a szakasz elejére került alaklista-maradék és az ismételt jel után áll.
+134	H2708	3	hiba	S5	törvény, különleges szertartási törvényekről	A HU „1 egyes szám: törvény” (EN „singular statute”): a glossza a „egyes szám:” alakcímke és kettőspont után áll.
+135	H2708	4	hiba	S5	törvények	A HU „2 többes szám: törvények:” (EN „plural statutes”): a glossza a „többes szám:” alakcímke és kettőspont után áll.
+136	H2708	8	kontextusfuggo			Párhuzamos kifejezések és használati körök felsorolása („a Dávid által ismert törvényről”, „a D, H, P… előírásairól”), amely a szülő „törvények” jelentését szűkíti.
+137	H2719	11	hiba	S2	a kard (által ejtett) foglyai	A meghatározó kifejezés nem mondatszerű fordítása (EN „captives of (taken by) sword”) a héber kifejezés és az 1Móz 31:26 után áll.
+138	H2734	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+139	H2734	9	alak_szerkezeti			Héber szerkezet (לְ חרה) igehelyekkel és megoszlási megjegyzés, fordítás nélkül, az EN ugyanígy.
+140	H2790	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+141	H2790	7	kontextusfuggo			A HU csak a Mik 3:12 alanyos versfordítását adja („Sion, mint mező megszántatik”), az EN ugyanígy.
+142	H2790	8	hiba	S2	gonoszságot kovácsol ellene	A szakasz egyetlen kifejezésének alany nélküli, szótári alakú fordítása (EN „fabricating mischief against”) az 1Sám 23:9 után áll.
+143	H2790	11	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+144	H2790	20	kontextusfuggo			A HU csak a Bír 16:2 versfordítását adja („és csendben maradtak”), az EN ugyanígy.
+145	H2803	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+146	H2803	14	alak_szerkezeti			A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.
+147	H2803	18	alak_szerkezeti			A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.
+148	H2803	22	kontextusfuggo			A HU csak a 4Móz 23:9 véges igés versfordítását adja („a nemzetek között nem számítja magát”), az EN ugyanígy.
+149	H2891	3	alak_szerkezeti			A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.
+150	H2930	17	kontextusfuggo			A HU csak az Ez 4:14 versfordítását adja („én magam nem vagyok beszennyezve”), az EN ugyanígy.
+151	H2930	19	kontextusfuggo			A HU csak az 5Móz 24:4 mellékmondatos versfordítását adja („miután beszennyeződött (nemileg)”) és alaktani utalást, az EN ugyanígy.
+152	H2975	4	alak_szerkezeti			A HU csak „2 többes szám:”, az EN csak „plural:”; a jelentés az alszakaszokban áll.
+153	H2975	8	kontextusfuggo			A „יְאֹר, egyes szám, a Tigrisről” (EN „of Tigris”) a szülő „folyó” jelentését szűkítő használati leírás.
+154	H3034	5	kontextusfuggo			Két versfordítás („és követ… vetettek rám”, „hogy ledobják (a nemzetek szarvait)”), külön glossza nélkül, az EN ugyanígy.
+155	H3034	12	kontextusfuggo			A meghatározó פשׁע kifejezés fordítatlan; a „megvallja és elhagyja (vétkeit…)” a Péld 28:13 példa versfordítása, a szülő „megvall” jelentésén belül.
+156	H3034	13	alak_szerkezeti			A Hithpa'el alaklistája igehelyekkel, az EN is csak alakokat ad.
+157	H3091	10	hiba	S4	gyakran előforduló lévita nemzetségnév	A névszakasz saját azonosítása (EN „a Levitical family-name of frequent occurrence”) a héber név és a zárójeles ᵐ5-megjegyzés után áll, igehely nélkül.
+158	H3091	11	alak_szerkezeti			A HU és az EN is csak igehelylista.
+159	H3190	3	alak_szerkezeti			Megjegyzés a perfectum hiányáról, alaklista és utalás („l. טוֺב”), glossza nélkül; az EN csonka.
+160	H3198	3	alak_szerkezeti			A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.

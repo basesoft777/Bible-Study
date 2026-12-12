@@ -1,0 +1,170 @@
+fajl	sor	kulcs	itelet	indok_egy_mondat
+minta2_veletlen_40.tsv	1	H2836|8	reszben	A jelentés jó, de az „egyezésben” csonka, nyelvtani maradék.
+minta2_veletlen_40.tsv	2	H3576|4	reszben	Az idézett alak fordítása, a „reménye” a kontextushoz kötött; a jelentés („megcsalttá válik”) benne van.
+minta2_veletlen_40.tsv	3	H2853|4	tiszta	A szakasz saját fordítása.
+minta2_veletlen_40.tsv	4	H8444|4	reszben	Az idézett kifejezés fordítása; a jelentés (forrás) benne van, de a kifejezéshez kötött.
+minta2_veletlen_40.tsv	5	H5312|3	reszben	Jó jelentés, de a „főnévi igenévvel” nyelvtani megjegyzés.
+minta2_veletlen_40.tsv	6	H8505|5	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	7	H4959|5	teves	Idézett mondat fordítása (Lábán), nem a szakasz glosszája.
+minta2_veletlen_40.tsv	8	H5849|7	reszben	A „koronaosztó” jó, de „általában Tírusz” kontextus és vélemény tapad hozzá.
+minta2_veletlen_40.tsv	9	H7442|11	teves	Nyelvtani töredék („személytelen”), a jelentés a mögötte álló „nem adatik csengő kiáltás” lenne.
+minta2_veletlen_40.tsv	10	H4911|3	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	11	H8317|3	teves	Nem jelentés: forráskritikai megjegyzés („a Hexateuchban”).
+minta2_veletlen_40.tsv	12	H8444|5	reszben	Az idézett kifejezés fordítása; a jelentés (menekvés) benne van, de kötött.
+minta2_veletlen_40.tsv	13	H5869|18	tiszta	A kifejezés jelentése („kacsint”).
+minta2_veletlen_40.tsv	14	H8210|12	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	15	H1589|3	teves	Nem jelentés: forráskritikai megjegyzés („a Hexateuchban”).
+minta2_veletlen_40.tsv	16	H0422|6	teves	Nyelvtani töredék („főnévi igenév”); a jelentés a „megesket”.
+minta2_veletlen_40.tsv	17	H3474|12	teves	Idézett mondat fordítása, nem a Hiph`il jelentése.
+minta2_veletlen_40.tsv	18	H2318|5	teves	Nyelvtani töredék („főnévi igenév”).
+minta2_veletlen_40.tsv	19	H3256|16	teves	Idézett mondat fordítása (névmással).
+minta2_veletlen_40.tsv	20	H7460|4	teves	Idézett mondat fordítása („remegve álltam”).
+minta2_veletlen_40.tsv	21	H1540|26	tiszta	A szakasz saját fordítása.
+minta2_veletlen_40.tsv	22	H0954|8	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	23	H0167|3	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	24	H0981|4	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	25	H1417|4	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	26	H7200|24	reszben	Jó jelentés, de a „felkiáltás” leíró címke tapad hozzá.
+minta2_veletlen_40.tsv	27	H6743|3	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	28	H8367|3	teves	Nem jelentés: alanyra vonatkozó megjegyzés („a tengerről”); a jelentés (elcsendesedik) kimaradt.
+minta2_veletlen_40.tsv	29	H7363|5	teves	Kontextusleírás (a keselyűről), nem a szakasz glosszája.
+minta2_veletlen_40.tsv	30	H2318|8	teves	Nyelvtani töredék („számú alannyal”).
+minta2_veletlen_40.tsv	31	H3543|3	reszben	Jó jelentés, de „a szemről” használati megjegyzés tapad hozzá.
+minta2_veletlen_40.tsv	32	H5258|7	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	33	H0676|7	teves	Használati megjegyzés („az összes ujjról”), nem jelentés.
+minta2_veletlen_40.tsv	34	H2717|6	teves	Kontextus („friss íjhúrokról”), a jelentés (kiszárad) hiányzik.
+minta2_veletlen_40.tsv	35	H7364|6	tiszta	A szakasz saját fordítása.
+minta2_veletlen_40.tsv	36	H6059|3	teves	Idézett mondat fordítása („a gőg nyaklánc nekik”).
+minta2_veletlen_40.tsv	37	H1129|12	teves	Idézett mondat fordítása („és épített a dombon”).
+minta2_veletlen_40.tsv	38	H1713|5	tiszta	A szakasz saját jelentése.
+minta2_veletlen_40.tsv	39	H0184|3	reszben	Az idézett alak fordítása (2. személyű felszólítás), a jelentés („kijelöl”) benne van.
+minta2_veletlen_40.tsv	40	H5423|16	reszben	Az idézett alak fordítása helyhatározóval, a jelentés („elvonatik”) benne van.
+minta2_C.tsv	1	H0270|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	2	H0270|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	3	H0559|7	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	4	H0622|18	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	5	H0622|19	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	6	H0982|21	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	7	H1245|25	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	8	H1481|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	9	H1540|24	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	10	H1540|25	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	11	H1540|30	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	12	H2026|13	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	13	H2114|10	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	14	H2342|19	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	15	H2342|20	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	16	H2342|23	reszben	A jelentés jó, de felszólító alak fordítása („várj”), nem szótári alak.
+minta2_C.tsv	17	H2490|8	reszben	A jelentés jó, de „vétkeink miatt” az idézetből tapad hozzá.
+minta2_C.tsv	18	H2505|24	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	19	H2734|13	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	20	H2790|8	reszben	A jelentés jó, de „ellene” az idézetből tapad hozzá.
+minta2_C.tsv	21	H3045|30	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	22	H3289|5	reszben	A jelentés jó, de a lógó „ellen” vonzat-maradék.
+minta2_C.tsv	23	H3318|45	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	24	H3372|21	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	25	H3427|12	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	26	H3498|3	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	27	H3615|23	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	28	H3885|12	reszben	A jelentés jó, de „a sasról” használati megjegyzés.
+minta2_C.tsv	29	H3898|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	30	H3925|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	31	H3925|5	reszben	A jelentés jó, de „mint katonák” kontextus.
+minta2_C.tsv	32	H4376|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	33	H4886|9	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	34	H4908|12	reszben	A jelentés jó, de „a madarakról” használati megjegyzés.
+minta2_C.tsv	35	H5046|9	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	36	H5060|11	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	37	H5060|9	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	38	H5066|8	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	39	H5162|8	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	40	H5375|3	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	41	H5641|7	reszben	A jelentés jó, de az idézett kifejezés fordítása („szeretet” nem a szó jelentése).
+minta2_C.tsv	42	H5769|9	reszben	A jelentés jó, de az idézett kifejezés fordítása; a jelentés (régi idők) benne van.
+minta2_C.tsv	43	H5782|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	44	H5782|5	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	45	H5975|58	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	46	H6030|22	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	47	H6031|20	reszben	A jelentés jó, de „fegyelmezésben” kontextus-maradék.
+minta2_C.tsv	48	H6327|3	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	49	H6381|9	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	50	H6437|15	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	51	H6605|12	reszben	A jelentés jó, de az idézett kifejezés fordítása („kövek”).
+minta2_C.tsv	52	H6605|5	reszben	A jelentés jó, de „az övről” használati megjegyzés.
+minta2_C.tsv	53	H6680|22	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	54	H6743|3	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	55	H6743|5	reszben	A jelentés jó, de „a gonoszok útjáról” használati megjegyzés.
+minta2_C.tsv	56	H6912|5	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	57	H6965|62	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	58	H7291|13	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	59	H7311|21	reszben	A jelentés jó, de „a szarvakról” használati megjegyzés.
+minta2_C.tsv	60	H7364|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	61	H7665|5	reszben	A jelentés jó, de „a nyakról” használati megjegyzés.
+minta2_C.tsv	62	H7665|6	reszben	A jelentés jó, de „táblák” tárgy-maradék.
+minta2_C.tsv	63	H7812|3	reszben	A jelentés jó, de felszólító alak fordítása („hajolj le”).
+minta2_C.tsv	64	H7819|8	reszben	A jelentés jó, de „élelemnek” kontextus.
+minta2_C.tsv	65	H7919|3	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	66	H7999|18	reszben	A jelentés jó, de felszólító alak fordítása („légy”).
+minta2_C.tsv	67	H7999|19	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	68	H7999|23	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	69	H8210|12	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_C.tsv	70	H8610|7	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	1	H0310|17	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	2	H0430|14	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	3	H0441|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	4	H0631|11	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	5	H0954|7	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	6	H0954|8	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	7	H0996|10	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	8	H1121|5	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	9	H1121|9	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	10	H1323|10	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	11	H1323|18	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	12	H1323|7	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	13	H1323|8	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	14	H1368|4	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	15	H1540|26	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	16	H1730|5	reszben	A jelentés jó, de „elvont” használati címke tapad hozzá.
+minta2_DH.tsv	17	H1768|6	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	18	H1818|11	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	19	H2114|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	20	H2342|21	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	21	H2490|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	22	H2505|22	reszben	A jelentés jó, de „a földről” használati megjegyzés.
+minta2_DH.tsv	23	H2603|13	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	24	H3034|4	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	25	H3478|11	reszben	A jelentés jó, de csonka: a „szemben” lemaradt.
+minta2_DH.tsv	26	H3559|33	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	27	H3627|9	reszben	A jelentés jó, de az idézett kifejezés fordítása birtokos raggal.
+minta2_DH.tsv	28	H3680|6	reszben	A jelentés jó, de „hullámokkal” kontextus.
+minta2_DH.tsv	29	H4100|23	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	30	H4100|24	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	31	H4908|8	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	32	H4941|19	reszben	A jelentés jó, de az idézett kifejezés fordítása, a „fiú” nem a szó jelentése.
+minta2_DH.tsv	33	H5060|12	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	34	H5750|6	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	35	H5795|13	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	36	H5892|10	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	37	H5892|13	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	38	H5927|27	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	39	H5927|50	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	40	H5975|50	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	41	H6106|11	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	42	H6285|6	reszben	A jelentés jó, de birtokos rag az idézetből.
+minta2_DH.tsv	43	H6381|7	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	44	H6381|8	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	45	H6471|12	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	46	H6918|11	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	47	H6918|6	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	48	H6921|6	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	49	H6924|7	reszben	A jelentés jó, de az idézett kifejezés fordítása („hegyek”).
+minta2_DH.tsv	50	H6924|8	reszben	A jelentés jó, de torzult: a forrás „ősi napokban”, a kifejezéshez kötött.
+minta2_DH.tsv	51	H6965|31	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	52	H6965|81	reszben	A jelentés jó, de a lógó „Talán” nem jelentés.
+minta2_DH.tsv	53	H6965|82	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	54	H7023|13	reszben	A jelentés jó, de birtokos rag az idézetből.
+minta2_DH.tsv	55	H7235|21	ures	Nem vett ki glosszát, pedig a szakasznak van saját jelentése (kimaradás).
+minta2_DH.tsv	56	H7307|4	reszben	A jelentés jó, de birtokos rag az idézetből.
+minta2_DH.tsv	57	H7843|11	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	58	H8085|26	tiszta	A szakasz saját jelentése, szó szerint.
+minta2_DH.tsv	59	H8605|6	tiszta	A szakasz saját jelentése, szó szerint.

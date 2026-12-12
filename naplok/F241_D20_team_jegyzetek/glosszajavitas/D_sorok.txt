@@ -1,0 +1,120 @@
+H0310|17 [S2] jel=c. ID='mellett, valaminek a hátánál'
+   FORRAS: c. עַלאַֿחֲרֵי Ez 41:15 mellett, valaminek a hátánál.
+   GL=None
+H0319|5 [S2] jel=c. ID='a nemzetek utolsó, leghátsó'
+   FORRAS: c. ׳א הַגּוֺיִם Jer 50:12 a nemzetek utolsó, leghátsó (Babilonról), szemben a הגוים ראשׁית szóval Ámós 6:1 (Izráel) vö. 4Móz 24:20 (Amalék) a nemzetek feje.
+   GL=None
+H0398|22 [S2] jel=3 ID='azaz rágalmazták őket'
+   FORRAS: 3 a ׳א ק־רְצֵיהוֺן szólásban Dán 3:8 megették a darabjaikat, azaz rágalmazták őket, vö. 6:25 (l. קְרַץ).
+   GL=None
+H0441|5 [S2] jel=3 ID='(azaz tehenek)'
+   FORRAS: 3 i. q. I. אֶלֶף; מְסֻבָּלִים אַלּוּפֵינוּ Zsolt 144:14 (azaz tehenek).
+   GL=None
+H0954|8 [S1] jel=Hiph`il 1. ID='megszégyenít'
+   FORRAS: Hiph`il 1. הֱבִישׁוֺתָ Zsolt 44:8; הֱבִישֹׁתָה 53:6; imperfectum 2. hímnemű egyes szám suffixummal תְּבִישֵׁנִי 119:31; 119:116; תָּבִישׁוּ 14:6; megszégyenít, participium מֵבִישׁ Péld 10:5; 14:35; 19:26; 29:15; aki szégyent okoz vagy 
+   GL='megszégyenít, participium'
+H0996|10 [S2] jel=b. ID='valaminek a közepén, között'
+   FORRAS: b. בְּבֵן Ézs 44:4 valaminek a közepén, között (ᵐ5 Ew Di Che חָצִיר מַיִם כְּבֵין).
+   GL=None
+H1121|3 [S1] jel=1 ID='fiú, fiúgyermek'
+   FORRAS: 1. 57; különösen a bin-bin, unoka alakban COT^Gloss, vö. alább Dl; arámi בַּר, , többes szám בְּנִין, ; vö. palmürai, különösen Vog^No. 21. 31. 36a és mások; talán eredetileg összefügg a בנה építeni igével, így Thes, vö. asszír bâ
+   GL=None
+H1768|19 [S2] jel=d. ID='azon felül, ami ...'
+   FORRAS: d. דִּי עַל Dán 3:19 nem kötőszó, hanem azt jelenti: azon felül, ami ...
+   GL=None
+H1818|7 [S2] jel=c. ID='a megöltek vére'
+   FORRAS: c. חָלָל דַּם 5Móz 32:42 (ének) a megöltek vére; ׳ד חֲלָלִים 2Sám 1:22, így 4Móz 23:24 (JE), a שָׁתָה tárgyaként, Izráelről az oroszlán képében; vö. még Ez 39:17-18, 19, és 2Sám 23:17 = 1Krón 11:19 (הָאֲנָשִׁים דַּם túlzás a veszély
+   GL=None
+H2063|24 [S2] jel=h. ID='éppen most'
+   FORRAS: h. זֶה עַתָּה, 1Kir 17:24 יָדַעְתִּי זֶה עַתָּה most tudom, hogy . . ., 2Kir 5:22 éppen most. Továbbá
+   GL=None
+H2543|13 [S2] jel=6 ID='a szamár temetése'
+   FORRAS: 6 ה ׳קְבוּרַת Jer 22:19 a szamár temetése, a holttesttel való gyalázatos bánásmód képében.
+   GL=None
+H2719|11 [S2] jel=i. ID='a kard (által ejtett) foglyai'
+   FORRAS: i. ח ׳שְׁבֻיוֺת 1Móz 31:26 a kard (által ejtett) foglyai.
+   GL=None
+H3289|4 [S1] jel=Niph`al ID='együtt tanácskozik, tanácsot cserél'
+   FORRAS: Niph`al (visszaható vagy kölcsönös) perfectum נוֺעַץ Ézs 40:14; נוֺעֲצוּ Zsolt 71:10; 83:6; imperfectum וַיִּוָּעַץ 1Kir 12:6 összesen 10-szer; יִוָָּֽעֲצוּ Ézs 45:21; וַיִּוָָּֽעֲצוּ 2Krón 30:23; נִוָָּֽעֲצָה Neh 6:7; participium
+   GL=None
+H3627|9 [S2] jel=e. ID='harci szekereinek felszerelése'
+   FORRAS: e. רִכְכּוֺ כְּלֵי 1Sám 8:22 harci szekereinek felszerelése.
+   GL=None
+H3709|12 [S2] jel=d. ID='a pálmafák kéz alakú ágai (vagy levelei)'
+   FORRAS: d. תְּמָרִים כַּמּוֺת 3Móz 23:40 +? a pálmafák kéz alakú ágai (vagy levelei).
+   GL=None
+H3709|13 [S2] jel=e. ID='a zár (hajlított) fogantyúi'
+   FORRAS: e. הַמַּנְעוּל כַּמּוֺת Én 5:5 a zár (hajlított) fogantyúi.
+   GL=None
+H4100|24 [S2] jel=b. ID='mi miatt ?'
+   FORRAS: b. מֶה יַעַן Hag 1:9 mi miatt ?
+   GL=None
+H4100|27 [S2] jel=d. ID='mi okból ? miért?'
+   FORRAS: d. לָמָ֫ה לָ֫מָּה, (לָמָ֫ה többnyire a ע ה, א és ׳י [azaz אֲדֹנָי] torokhangok előtt, de ezenkívül kétszer, Zsolt 42:10; 43:2; a לָ֫מָּה is előfordul torokhang előtt, öt helyen, amelyeket a maszoréták a 43:2-nél feljegyeztek, ti. 
+   GL=None
+H4191|8 [S2] jel=d. ID='a holtak (bálványok) áldozatai'
+   FORRAS: d. מֵתִים זִבְחֵי Zsolt 106:28 a holtak (bálványok) áldozatai.
+   GL=None
+H4397|7 [S2] jel=d. ID='Istentől való követ, aki tolmácsként jár el, és kijelenti, ami helyes'
+   FORRAS: d. || מֵלִיץ Jób 33:23, Istentől való követ, aki tolmácsként jár el, és kijelenti, ami helyes (az RV angel szava túl szűk).
+   GL=None
+H4941|19 [S2] jel=c. ID='miféle fiú'
+   FORRAS: c. משׁפט מה Bír 13:12 miféle fiú, vö. 2Kir 1:7.
+   GL=None
+H5712|3 [S2] jel=1 ID='Él gyülekezete, angyalok csapatáról'
+   FORRAS: 1 עֲדַתאֵֿל Zsolt 82:1 Él gyülekezete, angyalok csapatáról ׅ || אלהים (בקרב; ׳ע לְאֻמִּים 7:8 népek gyülekezete; ׳ע צַדִּיקִים 1:5 az igazak gyülekezete; || יְשָׁרִים סוֺד 111:1; || קהל Péld 5:14; כָּלעֲֿדָתִי Jób 16:7 (Jób környez
+   GL=None
+H5795|12 [S2] jel=f. ID='egyetlen nőstény kecske'
+   FORRAS: f. ע ׳שְׂעִיר חַטָּאת, Ez 43:22; 45:23; 3Móz 4:23 összesen 3-szor a 3Mózesben; 4Móz 7:16 összesen 19-szer a 4Mózesben; עִזִּים שְׂעִירַת egyetlen nőstény kecske 3Móz 4:28; 5:6; זִּים עְפִרֵי 2Krón 29:21 bakok.
+   GL=None
+H5892|10 [S2] jel=d. ID='királyi városok'
+   FORRAS: d. הַמַּמְלָכָה עָרֵי Józs 10:2 (JE) királyi városok (azaz királlyal, vö. Tel Amarna al šarri), így egyes számban 1Sám 27:5, a עָרֵי הַשָּׁדֶה 27:5 vidéki városok ellentéteként; ׳ע הַמְּלוּכָה 2Sám 12:26 (de ׳ע הַמַּיִם olvasandó 
+   GL=None
+H5892|11 [S2] jel=e. ID='raktárvárosok'
+   FORRAS: e. מִסְכְּנוֺת עֶרֵי 2Móz 1:11 raktárvárosok, így 1Kir 9:19 2Krón 8:6, 4; 17:12; a ׳מ ׳ע נַפְתָּלִי16:4 helyett valószínűleg עֵלוֿגו ׳כִּנְרוֺת olvasandó (mint 1Kir 15:20; Be Kit Buhl); vö. ׳ע הֶרֶכֶב 9:19; 10:26 2Krón 8:6; 9:25; 
+   GL=None
+H5975|50 [S2] jel=a. ID='merev tekintettel nézni'
+   FORRAS: a. ׳ע אֶתמָּֿנָיו 2Kir 8:11 merev tekintettel nézni.
+   GL=None
+H6285|6 [S2] jel=b. ID='arcának oldala (széle)'
+   FORRAS: b. מָּנָיו מְּאַת 3Móz 13:41 arcának oldala (széle) (homlok és halánték; P). פאם l. פימה
+   GL=None
+H6471|12 [S2] jel=e. ID='most ... most, egyszer ... máskor'
+   FORRAS: e. מָּ֑עַם ֗֗֗ מַּעַם Péld 7:12 most ... most, egyszer ... máskor.
+   GL=None
+H6529|3 [S2] jel=1 ID='a föld gyümölcse, a termés általában'
+   FORRAS: 1 הָאֲרָמָה מְּרִי 1Móz 4:3 (J), a föld gyümölcse, a termés általában, így 5Móz 7:13 összesen 9-szer a Deuteronomiumban + 3-szor; ׳פ הָאֶרֶץ 4Móz 13:20, 26, 27 (JE) + 5-ször, vö. Ez 25:4; a szőlőskert gyümölcse 2Kir 19:29 = Ézs 37
+   GL=None
+H6918|11 [S2] jel=d. ID='szent víz'
+   FORRAS: d. קדשׁים מים 4Móz 5:17 szent víz.
+   GL=None
+H6924|7 [S2] jel=a. ID='ősi hegyek'
+   FORRAS: a. ק ׳הַרְרֵי 5Móz 33:15 ősi hegyek, vö. ק ׳אֱלֹהֵי 33:27, ׳מַלְכֵיקֿ Ézs 19:11, שְׁמֵיקֿ ׳בִּשְׁמֵי Zsolt 68:34.
+   GL=None
+H6924|8 [S2] jel=b. ID='ősi napokban'
+   FORRAS: b. ק ׳כִּימֵי Zsolt 44:2 ősi napokban; vö. ק ׳מִימֵי ősidők óta Ézs 23:7; Mik 7:20; JSir 1:7; 2:17; Ézs 37:26 = ק ׳לְמִימֵי) 2Kir 19:25 (l. מִן 9b (2)); ק ׳כִּימֵי Ézs 51:9; Jer 46:26; ק ׳יַרְחֵי Jób 29:2 régi hónapok.
+   GL=None
+H6965|31 [S2] jel=i. ID='őt képviseli'
+   FORRAS: i. אָחִיו עַלאשֵׁם יָקוּם 5Móz 25:6 meghalt testvére nevére áll, őt képviseli.
+   GL=None
+H6965|81 [S2] jel=a. ID='helyet adni (teret engedni) valakinek'
+   FORRAS: a. מ ׳נָתַן לְ Bír 20:36 helyet adni (teret engedni) valakinek. Talán
+   GL=None
+H6965|82 [S2] jel=b. ID='folyók helyett'
+   FORRAS: b. ׳בִּמְ יֵאָמֵר אֲשֶׁר Hós 2:1 ahelyett, hogy mondanák (vö. תַּחַת); נְחָרִים מְקוֺם Ézs 33:21 folyók helyett (azaz azok pótlására). — מְקוֺמָהּ Náh 1:8 (|| אֹיְבָיו) olv. מִקָּמָיו vagy ׳בְּק Buhl^ZAW v (1885), 181, מִתְקוֺמְמָו
+   GL=None
+H7023|13 [S2] jel=5 ID='szívem falai'
+   FORRAS: 5 לִכִּי קִירוֺת Jer 4:19 szívem falai (mint a fájdalom székhelye).
+   GL=None
+H7121|14 [S2] jel=c. ID='a földbirtokok fölött kihirdetni (vele) a nevet, birtokot igényelni'
+   FORRAS: c. ׳ק עֲלֵי׳בֵּשׁ Zsolt 49:12: a földbirtokok fölött kihirdetni (vele) a nevet, birtokot igényelni (Hup Bae); a saját nevét hirdetni Ruth 4:11 = híressé lenni; a passzív participium: kihirdetett, azaz híres Ez 23:23.
+   GL=None
+H7138|6 [S2] jel=a. ID='a hozzá legközelebbi'
+   FORRAS: a. + אֶל személy 1Móz 45:10; 5Móz 13:8; 22:2; Józs 9:16; 1Krón 12:41 (van d. H. v40); ׳הַקּ אֶל 2Móz 12:4 a hozzá legközelebbi; suffixummal קְרֹבוֺ 32:27, azaz szomszédja.
+   GL=None
+H7307|4 [S2] jel=a. ID='szájának lehelete'
+   FORRAS: a. מִּיו רוּחַ Jób 15:30 szájának lehelete, vö. 19:17; אַמֵּינוּ רוּחַ JSir 4:20 (átvitt értelemben a királyról), bálványokról בָּם רוּחַ לֹא Jer 10:14 = 51:17, Hab 2:19; Zsolt 135:17; vö. Jób 9:18.
+   GL=None
+H8605|6 [S2] jel=d. ID='imádság háza (templom)'
+   FORRAS: d. ת ׳בית Ézs 56:7 (a versben kétszer) imádság háza (templom); igével + ׳אֶליֿ + אלהֿיכל Jón 2:8; igével + קדשׁו למעון 2Krón 30:27.
+   GL=None
