@@ -125,16 +125,25 @@ def alak_utani_glossza(szoveg):
     return None
 
 
+# A gondolatjel vagy a kettőspontos fej után álló szó, amely nem jelentés: a szakasz végi „— csak” csonk (a szöveg a
+# következő szakaszban folytatódik), a szövegkritikai „olv.”, az utaló „vö.”, „l.”, „így”, „stb.” (F241-D20 K47:
+# a 4 376 tartaléksor mintájában 9/51 a gondolatjeles ágon).
+_NEM_JELENTES = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+
+
 def gondolatjel_utani_glossza(hu):
-    """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None."""
+    """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
+    nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
+    (F241-D20, DT-F241tm7); a nem jelentés (`_NEM_JELENTES`) None."""
     def jo(g):
-        return g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
+        return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
+                and g.lower() not in _NEM_JELENTES)
     for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
         if jo(m.group(1).strip(' ,')):
             return m.group(1).strip(' ,')
     m = re.search(r'^\S+:\s+([a-záéíóöőúüű][^;(.:]*?)(?=,\s*(?:perfectum|imperfectum|participium|infinitivus)|[;(.:]|$)',
                   hu or '')
-    g = m.group(1).strip(' ,') if m else (alak_utani_glossza(hu) or '')
+    g = m.group(1).strip(' ,') if m else ''
     return g if jo(g) else None
 
 

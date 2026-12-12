@@ -69,10 +69,45 @@ def nyersjel_talalatok(szoveg):
     return ki
 
 
-def zarojel_hibak(szoveg):
-    """[(fajta, pozíció)] a párban nem álló zárójelekre: „zaro” a nyitó nélküli záró, „nyito” a lezáratlan nyitó."""
+# A BDB arámi szócikkeinek nyelvtani utalása (Kautzsch, Marti: „K^§ 57 b) 7))”, „[בִּאישׁ K^§ 11, 8b)]”) a pontot
+# és az alpontot egyoldalú „)”-lel jelöli; ez nem zárójel (F241-D20, BDB-ZAROJEL (d)). Csak ezekben a láncokban:
+# a Gesenius-, Driver-, Stade-, Olshausen-utalás („Ges^§ 67v)”, „Dr^§ 141, 142)”) „)”-je valódi zárójel.
+_UTALAS_LANC_ELEJE = re.compile(r'(?:\b[KM][\^:]|\?\^|\()\s*$')
+_UTALAS_LANC = re.compile(r'^(?:[\s\d,.;:)§]|\b\d*[a-zα-ω]\b|Beisp\.|Anm\.)*$')
+_UTALAS_BETUJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{0,3}[a-zα-ω]$')
+_UTALAS_SZAMJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{1,3}$')
+_UTALAS_UTANA = re.compile(r'\s?(?:\)|\d{0,3}[a-zα-ω]\))')
+_UTALAS_LANC_HOSSZ = 40
+
+
+def utalasjelek(szoveg):
+    """A „)” pozíciói, amelyek a Kautzsch/Marti-utalás pont- vagy alpontjelei: betűjel („b)”, „8b)”, „β)”), vagy
+    szám, amelyet újabb „)” vagy betűjel követ („7))”, „1) a)”); a jel a „K^§”/„M^§” (vagy „(§”) óta álló,
+    csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”-ből és „Anm.”-ből álló láncban áll."""
+    t = szoveg or ''
+    ki = []
+    for i, c in enumerate(t):
+        if c != ')':
+            continue
+        elotte = t[max(0, i - 6):i]
+        if not (_UTALAS_BETUJEL.search(elotte) or (_UTALAS_SZAMJEL.search(elotte) and _UTALAS_UTANA.match(t, i + 1))):
+            continue
+        p = t.rfind('§', 0, i)
+        if p < 0 or i - p > _UTALAS_LANC_HOSSZ or not _UTALAS_LANC.match(t[p + 1:i]):
+            continue
+        eleje = p
+        while eleje > 0 and t[eleje - 1] in '§ ':
+            eleje -= 1
+        if _UTALAS_LANC_ELEJE.search(t[max(0, eleje - 4):eleje]):
+            ki.append(i)
+    return ki
+
+
+def _zarojel_verem(szoveg, kihagy=frozenset()):
     verem, ki = [], []
     for i, c in enumerate(szoveg or ''):
+        if i in kihagy:
+            continue
         if c == '(':
             verem.append(i)
         elif c == ')':
@@ -81,6 +116,18 @@ def zarojel_hibak(szoveg):
             else:
                 ki.append(('zaro', i))
     return ki + [('nyito', i) for i in verem]
+
+
+def zarojel_hibak(szoveg):
+    """[(fajta, pozíció)] a párban nem álló zárójelekre: „zaro” a nyitó nélküli záró, „nyito” a lezáratlan nyitó.
+    A Kautzsch/Marti-utalás egyoldalú jelei (`utalasjelek`) nem zárójelek: ha nélkülük a szöveg zárójelei párban
+    állnak, nincs hiba; ha nem, a hiba az eredeti szöveg szerint áll (a jelek kihagyása valódi hibát nem takar el)."""
+    hibak = _zarojel_verem(szoveg)
+    if hibak:
+        jelek = frozenset(utalasjelek(szoveg))
+        if jelek and not _zarojel_verem(szoveg, jelek):
+            return []
+    return hibak
 
 
 def nyersjel_kapu(szotar, strong, sorok, szocikk_szovegek):

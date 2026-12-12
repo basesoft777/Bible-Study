@@ -356,13 +356,12 @@ def _fv(sz, elem):
 
 
 def _szakasz_glossza(jel, cimke, hu, thayer):
-    """A BDB/Thayer szakasz glosszája, a BDB-ben az alakkövető szabállyal."""
+    """A BDB/Thayer szakasz glosszája; a BDB-ben a gondolatjel utáni és a morfológiai tartalékkal. Az alak-utáni
+    tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
+    nem-jelentést adta (F241-D20, DT-F241tm7); az üres glossza jobb a tévesnél."""
     gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
     if not gl and not thayer:
         gl = K.gondolatjel_utani_glossza(hu)
-        if not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
-                jel, szotari_glossza.jelolo_levag(hu, jel))):
-            gl = K.alak_utani_glossza(hu)
         if not gl:
             gl = _bdb_morfo_glossza(jel, hu)
     return gl
