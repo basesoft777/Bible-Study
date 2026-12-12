@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:87de45b100bc65ec0e6f3a91fc074b49f4fc6913ae969144b25ecd3441aa38d0) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-09T23:31Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:0f74ae35257872990bd40350e90cebf7b9f8fa1eb8a13ab1ac6d30b516b14862) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-12T16:11Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -50883,7 +50883,7 @@ senkire	senki	senki			lexikon
 senkit	senki	senki			lexikon		
 senkitől	senki	senki			lexikon		
 senkivel	senki	senki			lexikon		
-seolban	seolban	seolban			lexikon		
+seolban	Seol	Seol			nev		
 seprejében	seprejében	seprejében			lexikon		
 seprejét	seprejét	seprejét			lexikon		
 seprejévé	seprejévé	seprejévé			lexikon		
@@ -54865,7 +54865,7 @@ sátraitokba	sátrait	sátrait			lexikon
 sátrakat	sátor	sátor			szabaly	korpusz_strong	
 sátrában	sátor	sátor			szabaly	korpusz_strong	
 sátrának	sátor	sátor			szabaly	korpusz_strong	
-sátánnak	sátánnak	sátánnak			lexikon		
+sátánnak	Sátán	Sátán			nev		
 sérelem	sérelem	sérelem			lexikon		
 sérelmet	sérelmet	sérelmet			lexikon		
 sértett	sértett	sértett			lexikon		
@@ -57150,16 +57150,16 @@ topáz	topáz	topáz			lexikon
 topáza	topáz	topáz			lexikon		
 topázba	topáz	topáz			lexikon		
 topázzal	topázzal	topázzal			lexikon		
-torkig	torkig	torkig			lexikon		
-torkodat	torkodat	torkodat			lexikon		
-torkodra	torkodra	torkodra			lexikon		
-torkom	torkom	torkom			lexikon		
-torkuk	torkuk	torkuk			lexikon		
-torkukban	torkuk	torkuk			lexikon		
+torkig	torok	torok			szabaly	modell_ellenorizetlen	
+torkodat	torok	torok			szabaly	modell_ellenorizetlen	
+torkodra	torok	torok			szabaly	modell_ellenorizetlen	
+torkom	torok	torok			szabaly	modell_ellenorizetlen	
+torkuk	torok	torok			szabaly	modell_ellenorizetlen	
+torkukban	torok	torok			szabaly	modell_ellenorizetlen	
 torkukkal	torkukkal	torkukkal			lexikon		
-torkában	torkában	torkában			lexikon		
-torkából	torkából	torkából			lexikon		
-torkát	torkát	torkát			lexikon		
+torkában	torok	torok			szabaly	modell_ellenorizetlen	
+torkából	torok	torok			szabaly	modell_ellenorizetlen	
+torkát	torok	torok			szabaly	modell_ellenorizetlen	
 tornya	torony	torony			szabaly	korpusz_strong	
 tornyaidat	torony	torony			szabaly	korpusz_strong	
 tornyaidban	torony	torony			szabaly	korpusz_strong	
