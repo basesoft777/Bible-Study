@@ -1,0 +1,1 @@
+- **N-F241a** — A Thayer-normalizáló (`eszkozok/lapgen/bemenet/thayer_normalizalo.py`, DT-F241aa/ab/ac/ad, K39/K42/K46) bekötése az olvasó-szerverbe: az olvasó újraépítésének tétele (DT-F241af); addig az olvasó a nyers Thayer-szöveget mutatja. (F241-D20, 2026-12-12)
