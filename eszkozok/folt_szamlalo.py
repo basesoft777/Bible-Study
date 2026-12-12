@@ -32,7 +32,9 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ITT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HEBER_RX = re.compile(r'[א-ת][֑-ׇא-ת]*')
+# A maqaf (U+05BE) szóhatár: a két összekötött szó két token, nem egy (B-jegyzet A1: a `massalhangzo` a maqafot törölné,
+# és az egybeolvadt alak a Maculában nincs).
+HEBER_RX = re.compile('[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea]*')
 NIQQUD_RX = re.compile(r'[֑-ׇ]')
 
 
@@ -111,9 +113,22 @@ def _f46():
     return m
 
 
+def konyvfeloldas_kihagy(r):
+    """Igaz, ha a napló sora nem számít a BDB-KONYVFELOLDAS okba: `csere` vagy elvetett döntés (a javaslat a forrásba
+    került / nem hiba), VAGY a „listaszám-tapadás” bizonyított álpozitív osztálya (D-jegyzet 2. pont: 8 sor, pl.
+    „32Chr 35:9” = 3. jelentés + 2Chr 35:9; a hibatípus `osszeolvadt_alak`, az `ok` „jelentesszam tapadt a szamozott
+    konyvhoz”: a forrás egy listaszámot tapasztott a könyvnévhez, a hely helyes, a Strong a versben áll). Csak ez az
+    osztály; a H5553 / H6040 egyedi esetei és minden más létező hely továbbra is számít."""
+    d = r.get('dt_f46', '')
+    if d.startswith('csere') or 'elvetve' in d:
+        return True
+    return r.get('hibatipus', '') == 'osszeolvadt_alak' and r.get('ok', '').startswith('jelentesszam tapadt')
+
+
 def ok_bdb_konyvfeloldas(gy):
     """Az F46 könyvfeloldási naplójának nem `csere` sorai (a javaslat a forrásba nem került át), amelyek hibás
-    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll."""
+    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll; a listaszám-tapadás osztály nélkül
+    (`konyvfeloldas_kihagy`)."""
     f46 = _f46()
     hu = collections.defaultdict(list)
     for (st, _sz), szoveg in bdb_hu(gy).items():
@@ -123,8 +138,7 @@ def ok_bdb_konyvfeloldas(gy):
     ki = []
     for s in naplo[1:]:
         r = dict(zip(fej, s))
-        d = r.get('dt_f46', '')
-        if d.startswith('csere') or 'elvetve' in d:
+        if konyvfeloldas_kihagy(r):
             continue
         fo = f46.hu_hiv(r.get('forras_alak', ''))
         if not fo:
@@ -167,6 +181,31 @@ def _macula_heber(gy):
     return alakok, parok
 
 
+ELOTAGOK = '\u05d5\u05d4\u05d1\u05db\u05dc\u05de\u05e9'   # ו ה ב כ ל מ ש
+
+
+def heber_ismeretlen(t, alakok):
+    """Igaz, ha a mássalhangzós héber token (hosszabb 2 betűnél) sem önmagában, sem egy előtag (ו ה ב כ ל מ ש) lehúzása
+    után nem áll a Macula alakjai között. A többszörös előtag lehúzását nem vezettük be: a mai adaton egyetlen bizonyított
+    álpozitívot sem zárna ki, a tágabb lánc viszont valódi gyanút rejtene el (B-jegyzet A3; „שכינה” ← ש+כ+ינה)."""
+    if len(t) <= 2 or t in alakok:
+        return False
+    return not (t[0] in ELOTAGOK and t[1:] in alakok)
+
+
+def heber_forditott_parok(hu, parok):
+    """A magyar szövegben szóközzel szomszédos két héber szó, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
+    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért csak a két token
+    közti szakasz kizárólag szóköz (egy vagy több) lehet; a maqaf nem szóköz, ott a tokenek össze sem tartoznak
+    „fordított” párként."""
+    tok = [(massalhangzo(nfc(m.group(0))), m.start(), m.end()) for m in HEBER_RX.finditer(hu)]
+    ki = []
+    for (x, _s1, e1), (y, s2, _e2) in zip(tok, tok[1:]):
+        if hu[e1:s2].strip(' \u00a0\t') == '' and e1 != s2 and (y, x) in parok and (x, y) not in parok:
+            ki.append((x, y))
+    return ki
+
+
 def ok_thayer_forras_ocr(gy):
     """A digitális Thayer-forrás OCR- és írásirány-hibája, amely a magyar szövegbe is átment: héber szó, amely a Macula
     héber szóalakjai és lemmái között nem áll (כְּלָלָה a קְלָלָה helyett); két szomszédos héber szó fordított sorrendben
@@ -175,13 +214,11 @@ def ok_thayer_forras_ocr(gy):
     alakok, parok = _macula_heber(gy)
     ki = []
     for k, hu in thayer_hu(gy).items():
-        tok = [massalhangzo(t) for t in _heber_tokenek(hu)]
-        for t in tok:
-            if len(t) > 2 and t not in alakok and not (t[0] in '\u05d5\u05d4\u05d1\u05db\u05dc\u05de\u05e9' and t[1:] in alakok):
+        for t in [massalhangzo(t) for t in _heber_tokenek(hu)]:
+            if heber_ismeretlen(t, alakok):
                 ki.append('%s %s: ismeretlen %s' % (k[0], k[1], t))
-        for x, y in zip(tok, tok[1:]):
-            if (y, x) in parok and (x, y) not in parok:
-                ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
+        for x, y in heber_forditott_parok(hu, parok):
+            ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
         for m in re.finditer(r'német ([^)]*)', hu):
             for t in re.findall(r'[A-ZÄÖÜ][a-zäöüß]*fi[uü][a-zäöüß]*', m.group(1)):
                 ki.append('%s %s: %s' % (k[0], k[1], t))
@@ -193,10 +230,19 @@ NEVEK = ('Aeschylus', 'Euripides', 'Sophocles', 'Herodotus', 'Thucydides', 'Xeno
          'Aristophanes', 'Theophrastus', 'Aelian', 'Epictetus')
 
 
+# A modern szótárak nem szerzőnév-találatok (A-jegyzet: 17 `Lex. <név>` cím + 124 E. A. Sophocles modern szótára +
+# `Sophocles professzor`; a `thayer_sigla.tsv` a modern szerzőket és a `Lex.` címet változatlannak veszi): `Lex. Homer`,
+# `Ebeling, Lex. Homer`; `Sophocles' Lexicon`, `Sophocles' Glossary`, `Sophocles Lex.`/`Gloss`, `Sophocles (Lexicon`,
+# `Sophocles professzor`, `Sophocles pedig Lex.-ében`. A klasszikus szerző (Diodorus, Sophocles Antig. 1204) számít.
+NEVALAK_RX = re.compile(r"(?<!Lex\. )(?<!Lexicon )\b(%s)\b(?!'?s? ?,? ?(?:Lexicon|Glossary|Lex\b|Gloss))(?! \(Lexicon)(?! professzor)(?! pedig Lex)"
+                        % '|'.join(NEVEK))
+
+
 def ok_thayer_nevalak_angol(gy):
     """Görög vagy zsidó szerző angol névalakja a Thayer magyar szövegében (a magyar alak helyett: Aeschylus →
-    Aiszkhülosz)."""
-    rx = re.compile(r'\b(%s)\b' % '|'.join(NEVEK))
+    Aiszkhülosz). Nem számít a modern szótár: `Lex. <név>` cím és E. A. Sophocles szótára / „Sophocles professzor”
+    (`NEVALAK_RX`, A-jegyzet: a bizonyított álpozitív 143-as osztály)."""
+    rx = NEVALAK_RX
     return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 
@@ -207,13 +253,20 @@ def ok_thayer_zarojel_szetes(gy):
     return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 
+# B-jegyzet 1.: ha a „Septuaginta/LXX”-tól a mondatrész végéig (`.` `;` `)`) ige áll (használ / adja / visszaad), a mondat
+# teljes („a LXX ezt a X szóra használja”), nem a D19-ben javított csonka alak („a Septuaginta nagyon gyakran a קָרָא
+# szóra;”); az 5 ilyen találat bizonyított álpozitív. A csonka (ige nélküli) alak, a régi G1941 sz2, továbbra is találat.
+SZORA_RX = re.compile(r'(Septuaginta|LXX)(?![^.;)]*(?:használ|adja|visszaad))[^.;]{0,80}? szóra[;,.]')
+
+
 def ok_thayer_szora(gy):
-    """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”.
+    """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”, ige nélkül (a D19-ben javított G1941 sz2
+    szerkezete). Nem számít a teljes mondat, amelyben ige áll (`SZORA_RX`, B-jegyzet 1.).
 
     Ez a minta nem bizonyít önmagában fordítási hibát; a találatokat
     mondatszerkezet szerint kell ellenőrizni.
     """
-    rx = re.compile(r'(Septuaginta|LXX)[^.;]{0,80}? szóra[;,.]')
+    rx = SZORA_RX
     return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 

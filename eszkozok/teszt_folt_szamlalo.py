@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_folt_szamlalo.py -- F241-D20: a `folt_szamlalo.py` négy szűkítésének egységtesztje.
+
+Mindegyik szűkítésre van (a) álpozitív eset, amely a szűkítés nélkül találatot adna, és (b) valódi eset, amely továbbra is
+találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hívja, nem a teljes adaton fut.
+- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja (az `adat/szotar_hu_javitas.tsv`
+  sorából), álpozitív az ige-t tartalmazó teljes mondat.
+- OCR (B-jegyzet 2.): maqaf-szóhatár (`_heber_tokenek`), szomszédos pár (`heber_forditott_parok`), egyszeres előtag
+  (`heber_ismeretlen`); valódi: G2288 sz3 `יוּמָת מות`, G1286 `הִפְחִיר`.
+- NEVALAK (A-jegyzet): `NEVALAK_RX`; valódi: Diodorus, klasszikus Sophocles-hely.
+- KONYVFELOLDAS (D-jegyzet 2.): `konyvfeloldas_kihagy`; valódi: nem létező hivatkozás.
+
+Futtatás: python eszkozok/teszt_folt_szamlalo.py
+"""
+import os
+import sys
+import unittest
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ESZKOZOK)
+import folt_szamlalo as FS  # noqa: E402
+
+GYOKER = os.path.dirname(ESZKOZOK)
+
+
+def _g1941_sz2_regi():
+    """A B78 javítótábla G1941 sz2 sorának `hibas_alak` mezője (a D19 előtti, csonka szöveg)."""
+    with open(os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv'), encoding='utf-8') as f:
+        for s in f:
+            m = s.rstrip('\n').split('\t')
+            if len(m) > 3 and m[0] == 'Thayer' and m[1] == 'G1941' and m[2] == 'sz2':
+                return m[3]
+    raise AssertionError('a G1941 sz2 javítósor hiányzik')
+
+
+class SzoraTeszt(unittest.TestCase):
+    def test_regi_g1941_alak_tovabbra_is_talalat(self):
+        regi = _g1941_sz2_regi()
+        self.assertIsNotNone(FS.SZORA_RX.search(regi), regi)
+
+    def test_csonka_elliptikus_alak_talalat(self):
+        self.assertIsNotNone(FS.SZORA_RX.search('a Septuaginta a שִׁחֵת szóra;'))
+
+    def test_teljes_mondat_igevel_nem_talalat(self):
+        for s in ('a Septuaginta ezt a שִׁחֵת szóra használja;',
+                  'a LXX a קָרָא szóra használja,',
+                  'a Septuaginta adja a X szóra.',
+                  'a LXX visszaadja a X szóra;'):
+            self.assertIsNone(FS.SZORA_RX.search(s), s)
+
+
+class OcrTeszt(unittest.TestCase):
+    ALAKOK = {'הפחיד', 'מלך', 'ביתו', 'אלהים'}
+
+    def test_maqaf_szohatar(self):
+        tok = [FS.massalhangzo(t) for t in FS._heber_tokenek('אֱלֹהִים־בֵּיתוֹ')]
+        self.assertEqual(tok, ['אלהים', 'ביתו'])
+        # a két szó külön-külön ismert: a maqafos összetétel nem ismeretlen
+        self.assertFalse(any(FS.heber_ismeretlen(t, self.ALAKOK) for t in tok))
+
+    def test_valodi_fordito_par_szokozzel_talalat(self):
+        parok = {('מות', 'יומת')}
+        self.assertEqual(FS.heber_forditott_parok('G2288 sz3: יוּמָת מות', parok), [('יומת', 'מות')])
+
+    def test_nem_szomszedos_par_nem_talalat(self):
+        parok = {('מות', 'יומת')}
+        for s in ('יוּמָת, מות', 'יוּמָת és מות', 'יוּמָת (a következőből מות', 'יוּמָת־מות', 'יוּמָת; מות'):
+            self.assertEqual(FS.heber_forditott_parok(s, parok), [], s)
+
+    def test_valodi_betu_ocr_jelolt_talalat(self):
+        # G1286 sz2: הִפְחִיר a הִפְחִיד helyett (ד→ר); az alak a Maculában nincs
+        self.assertTrue(FS.heber_ismeretlen('הפחיר', self.ALAKOK))
+        self.assertFalse(FS.heber_ismeretlen('הפחיד', self.ALAKOK))
+
+    def test_egyszeres_elotag_es_rovid_maradek(self):
+        # egyszeres előtag (az eredeti logika) feloldja; a többszörös lánc nem (nincs bizonyított álpozitív)
+        self.assertFalse(FS.heber_ismeretlen('במלך', self.ALAKOK))
+        self.assertTrue(FS.heber_ismeretlen('ובמלך', self.ALAKOK))
+        self.assertTrue(FS.heber_ismeretlen('שכינה', self.ALAKOK | {'ינה'}))
+
+
+class NevalakTeszt(unittest.TestCase):
+    def test_klasszikus_szerzo_talalat(self):
+        for s in ('Diodorus 18, 46', 'Sophocles Antig. 1204', 'Aelian v. h. 5, 4', 'Euripides, Hec. 571'):
+            self.assertIsNotNone(FS.NEVALAK_RX.search(s), s)
+
+    def test_modern_szotar_nem_talalat(self):
+        for s in ("Sophocles' Lexicon, a címszónál", "Sophocles' Glossary", 'Ebeling, Lex. Homer', 'Lex. Polybius',
+                  'Ellendt, Lex. Sophocles', 'Sophocles professzor, bár', 'Sophocles pedig Lex.-ében',
+                  'Sophocles Lex. s. v.', 'Sophocles (Lexicon, 19)'):
+            self.assertIsNone(FS.NEVALAK_RX.search(s), s)
+
+
+class KonyvfeloldasTeszt(unittest.TestCase):
+    def test_listaszam_tapadas_kihagyva(self):
+        r = {'hibatipus': 'osszeolvadt_alak', 'dt_f46': '—',
+             'ok': 'jelentesszam tapadt a szamozott konyvhoz (2Chr 35:9); a konyv nem hibas'}
+        self.assertTrue(FS.konyvfeloldas_kihagy(r))
+
+    def test_nem_letezo_hivatkozas_szamit(self):
+        r = {'hibatipus': 'vers_tullepes', 'dt_f46': '—', 'ok': 'nincs olyan konyv/vers, ahol a hely letezik'}
+        self.assertFalse(FS.konyvfeloldas_kihagy(r))
+
+    def test_egyedi_es_mas_osszeolvadt_szamit(self):
+        # nem listaszám-tapadás: ugyanaz a hibatípus, más ok (H0371 „1Sam 01:640”) -- tovább számít
+        r = {'hibatipus': 'osszeolvadt_alak', 'dt_f46': '—', 'ok': 'nincs olyan konyv/vers, ahol a hely letezik'}
+        self.assertFalse(FS.konyvfeloldas_kihagy(r))
+        # létező, más könyvbe eső hely (H5553-féle egyedi eset)
+        r = {'hibatipus': 'mas_konyv_ervenyes_fejezettel', 'dt_f46': '—', 'ok': ''}
+        self.assertFalse(FS.konyvfeloldas_kihagy(r))
+
+    def test_csere_es_elvetve_kihagyva(self):
+        self.assertTrue(FS.konyvfeloldas_kihagy({'hibatipus': 'vers_tullepes', 'dt_f46': 'csere', 'ok': ''}))
+        self.assertTrue(FS.konyvfeloldas_kihagy({'hibatipus': 'vers_tullepes', 'dt_f46': 'elvetve', 'ok': ''}))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
