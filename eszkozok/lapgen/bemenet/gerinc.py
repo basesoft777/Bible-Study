@@ -27,6 +27,7 @@ from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.bemenet.nyelv import cimke_cellaalakok
 from lapgen.bemenet.szavak import b08_tahot
 from lapgen.bemenet.szotar_javitas import b78_szotar_hu_javitas, nyersjel_hibak
+from lapgen.bemenet.thayer_normalizalo import normalizal as thayer_normalizal
 
 SZOTAR_BDB = 'BDB'
 SZOTAR_THAYER = 'Thayer'
@@ -662,6 +663,7 @@ class Gerinc:
                  or forditasok.nyers('Thayer', strong_kod, strong_kod[0] + str(int(strong_kod[1:])), kulcs,
                                      'forditas_hu'))
             hu = jav.javit('Thayer', strong_kod, kulcs, f[0]) if f and f[0] else None
+            hu = thayer_normalizal(hu)   # K39/K42/K46: a B78 UTÁN (a B78 a nyers szövegre illeszkedik)
             if hu and f[1] == 'elavult':
                 elavult.add(kulcs)
             angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()

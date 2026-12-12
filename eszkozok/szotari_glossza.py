@@ -133,7 +133,24 @@ _THAYER_META = re.compile(r'(?i)Septuaginta|használ|\bidő\b|aoriszt|alakban|sz
                           r'írásokban|\bvö\.|\bl\.\s|nőnemű|hímnemű|semlegesnemű|főnév|ige\b|^\s*csak\b')
 
 
+def _nyers(hu):
+    """A Thayer-szöveg normalizálás előtti alakja (DT-F241ab, DT-F241tm2): a lapgen normalizálója
+    (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
+    return getattr(hu, 'nyers', hu)
+
+
+def _normalizalt(hu, g):
+    """A nyersből kinyert glossza a normalizált szöveg alakjában (a kiválasztás nem változik, csak a normalizáló saját
+    cseréi látszanak); nem normalizált szövegnél változatlan."""
+    return hu.reszlet(g) if g and hasattr(hu, 'reszlet') else g
+
+
 def thayer_fej_glossza(hu):
+    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`). """
+    return _normalizalt(hu, _thayer_fej_glossza(_nyers(hu)))
+
+
+def _thayer_fej_glossza(hu):
     """A Thayer-szócikk fejének magyar meghatározása: a zárójelek nélküli szöveg „:” és „;” határolta első olyan része, amelyben
     nincs görög vagy héber betű, igehely és nyelvtani/forrásmegjegyzés („átkozott, utálatos, … Isten átka alatt álló”). None,
     ha a fej csak alakot és forrást közöl."""
@@ -149,6 +166,13 @@ def thayer_fej_glossza(hu):
 
 
 def thayer_glossza(jel, cimke, hu):
+    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`); a jóváhagyott
+    címke változatlan."""
+    g = _thayer_glossza(jel, cimke, _nyers(hu))
+    return g if cimke else _normalizalt(hu, g)
+
+
+def _thayer_glossza(jel, cimke, hu):
     """A Thayer-szakasz olvasói meghatározása: a jóváhagyott címke, ennek híján a magyar szöveg első tagmondata (mint a
     BDB-nél), a görög szó előtt elvágva."""
     g = olvasoi_glossza(jel, cimke, hu)
@@ -182,7 +206,7 @@ def _idezett_jelentes(hu):
 
 def thayer_csak_alak(hu):
     """A meghatározás nélküli Thayer-szakasz kimondott ténye (F187, T5): párhuzamot vagy alakot közöl."""
-    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(hu or '') else 'a szótár csak alakot közöl'
+    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(_nyers(hu) or '') else 'a szótár csak alakot közöl'
 
 
 # --- a BDB-glossza első tagmondata példaleírás (F270.B-3, HF-K4; az F269 HF01 szabálya a forrás ismeretében) -------
@@ -218,6 +242,61 @@ def mellekmondat_le(glossza):
     return maradek
 
 
+# DT-F241tm7: a szófaj-előtagos BDB-fej („[גָּלַשׁ] ige ülni, felülni …”, „I. סִיר főnév hímnemű^Jer 1:13 fazék (…”):
+# a lemma (héber alak, szögletes zárójelben is), utána a szófaj, a nem, a törzs és a nyelvtani igehely; a jelentés ezek
+# után áll. Csak a lemma + legalább egy szófaj után, és csak akkor, ha a meglévő szabályok nem adtak glosszát.
+_FEJ_LEMMA_RX = re.compile(r'^[\[(]?[\u0591-\u05F4\uFB1D-\uFB4F]+[\]),]*$')
+_FEJ_ROMAI_RX = re.compile(r'^(?:I{1,3}|IV|VI{0,3}|IX|X)\.$')
+_FEJ_TORZS_RX = re.compile(r"^(?:Qal|Niph`?al|Pi`?el|Pu`?al|Hiph`?il|Hoph`?al|Hithpa`?el|Hithpo`?el|Hithpolel|Hithpalpel|"
+                           r"Pilpel|Pilel|Polel|Pol`?al|Po`?el|Pe`?al|Pa`?el|Aph`?el|Haph`?el|Hithpe`?el|Ithpe`?el|"
+                           r"Ithpa`?al|Hishtaphel)(?:_\d+)?$")
+_FEJ_SZOFAJ = frozenset(('ige', 'főnév', 'melléknév', 'határozószó'))
+_FEJ_JEGY = _FEJ_SZOFAJ | frozenset(('hímnemű', 'nőnemű', 'és', 'sorszámnév', 'denominativum'))
+_FEJ_HELY_RX = re.compile(r'^\d+:\d+[,;]?$')
+_FEJ_NEM_JELENTES_RX = re.compile(
+    r'(?i)^(?:tulajdonnév|helynév|személynév|népnév|csak|olv|l|vö|így|stb|ua|denominativum|collectivum|többes|egyes|'
+    r'status|suffixummal|consecutivummal|perfectum|imperfectum|participium|infinitivus|imperativus|absolutus|'
+    r'constructus|nagyon bizonytalan|bizonytalan|kétes|kétséges|összesen)\b')
+
+
+def _szofaj_fej_vege(s):
+    """A „[lemma] szófaj (nem, törzs, ^igehely)” fej utáni első szó helye az `s`-ben, vagy None (a fejben lemma és
+    legalább egy szófaj kell, és utána szöveg)."""
+    tok = [(m.group(), m.start()) for m in re.finditer(r'\S+', s)]
+    i = 1 if tok and tok[0][0] == "'" else 0                 # a szöveg eleji magányos „'” (a forrás jele)
+    i += 1 if i < len(tok) and _FEJ_ROMAI_RX.match(tok[i][0]) else 0
+    lemma, zarojel = i, False
+    while i < len(tok) and (_FEJ_LEMMA_RX.match(tok[i][0]) or (zarojel and tok[i][0] == 'vagy')):
+        zarojel = (zarojel or tok[i][0].startswith('[')) and ']' not in tok[i][0]   # „[לוּעַ, vagy לָעַע]”
+        i += 1
+    if i == lemma:
+        return None
+    szofaj = False
+    while i < len(tok):
+        alap, _jel, hiv = tok[i][0].partition('^')
+        alap = alap.strip(',:;').strip('[]')
+        if not (alap in _FEJ_JEGY or _FEJ_TORZS_RX.match(alap)):
+            break
+        szofaj = szofaj or alap in _FEJ_SZOFAJ
+        i += 1
+        if hiv and i < len(tok) and _FEJ_HELY_RX.match(tok[i][0]):
+            i += 1
+    return tok[i][1] if szofaj and i < len(tok) else None
+
+
+def szofaj_fej_glossza(s):
+    """A szófaj-előtagos fej utáni jelentés (`olvasoi_glossza` szabályával), vagy None: ha nincs ilyen fej, ha a fej után
+    nem jelentés (tulajdonnév, nyelvtani megjegyzés, „csak”, „bizonytalan”), vagy nem marad legalább 3 betűs szó."""
+    v = _szofaj_fej_vege(s or '')
+    if v is None or not re.match(r'[a-záéíóöőúüű(]', s[v:]):
+        return None
+    g = olvasoi_glossza('', '', s[v:])
+    g = re.sub(r',\s*csak$', '', g) if g else g       # a szakasz végi „, csak” a következő szakasz bevezetője
+    if not g or _FEJ_NEM_JELENTES_RX.match(g) or not re.search(r'[a-záéíóöőúüű]{3}', g):
+        return None
+    return g
+
+
 def bdb_olvasoi_glossza(jel, cimke, szoveg):
     """A BDB-szakasz olvasói meghatározása: az `olvasoi_glossza` eredménye, címke nélkül két további szabállyal (a
     szakasz első példájának leírása nem a jelentés):
@@ -243,6 +322,8 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
                 jelolt = m.group('gl').strip(' ,')
                 if not _ALAKTANI_MEGJEGYZES.fullmatch(jelolt):
                     g = jelolt
+        if not g:
+            g = szofaj_fej_glossza(s)   # DT-F241tm7
     if cimke or not g:
         return g
     s, vag = _glossza_nyers(jel, szoveg)
