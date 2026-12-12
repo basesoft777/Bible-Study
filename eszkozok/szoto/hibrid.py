@@ -243,6 +243,7 @@ TOVALTO = {
     'ajk': 'ajak', 'fark': 'farok', 'dolg': 'dolog', 'torny': 'torony', 'esztendej': 'esztendő', 'idej': 'idő',
     'mezej': 'mező', 'tetej': 'tető', 'fi': 'fiú', 'kegyelm': 'kegyelem', 'félelm': 'félelem', 'értelm': 'értelem',
     'szerelm': 'szerelem', 'eg': 'ég', 'kötel': 'kötél', 'atyj': 'atya',
+    'tork': 'torok',  # F241-D20 (KAROLI-SZOTARI-ALAK): torkában, torkát — a fark/farok, ajk/ajak mintájára
 }
 
 # 4. Rag- és birtokosjel-listák a névszói leválasztáshoz
@@ -718,6 +719,17 @@ def to(alak):
         _NYOM.append(('K', w, None))
         return K[w][0]
     nev = alak[:1].isupper() and _kivetel(w) is None and NAGY_BELUL.get(alak, 0) > KIS.get(w, 0)
+    if not nev and alak[:1].islower() and _kivetel(w) is None:
+        # F241-D20 (KAROLI-SZOTARI-ALAK): kisbetűsített tulajdonnévi alak (seolban, baálnak): a nagybetűs ikre mondatbelseji
+        # nagybetűvel gyakoribb, a leválasztott tő a Károliban kisbetűvel soha nem áll (nem köznév: istennek ↛ Isten), legalább
+        # olyan gyakori nagybetűs név, mint a ragos alak (lévita ↛ Lévit), és a köznévi ág az alakot változatlanul hagyta
+        # (atyátoknak: atya marad)
+        cap = alak[:1].upper() + alak[1:]
+        if NAGY_BELUL.get(cap, 0) > KIS.get(w, 0):
+            r = _nevszo_to(cap, nev=True)
+            del _NYOM[:]
+            if r and r != cap and r.lower() not in KIS and NAGY_BELUL.get(r, 0) >= NAGY_BELUL[cap] and _to_koznev(w) == w:
+                nev, alak = True, cap
     if nev:
         del _NYOM[:]
         _NYOM.append(('N', None, None))
