@@ -365,3 +365,11 @@ A független találatonkénti smoke-audit 15 előző jelzésből 1 valós kódhi
 
 - Párhuzamosan futott: a hét ok mérése négy csak olvasó alágensben, a plusz-felmérés lépésének felmérése egy ötödikben, a független ellenőrzés; most két alágens a döntés utáni javítósorokat tervezi előre (K40 OCR; K39/K41/K43), csak a jegyzetmappába írva.
 - Sorban maradt: a `folt_szamlalo.py` + `hibaokok.tsv` írása (egy közös fájl, egy író); a B78-sorok beírása (közös javítótábla, és szerkesztői döntésre vár); a négylapos próba (a gépsor, és csak a generátorvonal ága után, rebase-szel).
+
+### Előkészített javítósorok (nem alkalmazva; a döntés után azonnal beírhatók)
+
+A session jegyzetmappájában, `dontes_ref = F241-K<n> (függő)`:
+- **K40** `K40_ocr_b78_tervezet.tsv`: 148 B78-sor (135 héber sorrend-futam, köztük a 8 maqafos; 13 betű-OCR a Macula alakjával). Próbán: OCR 283 → 133, új találat 0. Nem tervezhető 2 (G1909 sz41 részben bizonyított, G2476 sz6 felsorolás). A G4750 sz3-nál csak az első két egység cserél (4Móz 12:8).
+- **K41** `K41_szora_b78_sortervezet.tsv`: 13 + 6 sor („… szóra” → „… fordítására használja”, ill. „… fordítására”). Próbán SZORA 13 → 0; a 6 ugyanolyan mellékhelyet a számláló nem fogja.
+- **K43** `K43_bdb_zarojel_b78_sortervezet.tsv`: 4 sor (H0734, H4197, H6285, H7723), BDB-ZAROJEL 598 → 594. A H4984 nem fordítási veszteség: a D19 egy B78-sora felfedte a forrás árva „)” jelét. Szerkesztői pont: a „(” helye vagy az árva jel törlése.
+- **K39** `K39_nevalak_sigla_sortervezet.tsv`: 11 `thayer_sigla.tsv`-sor `javaslat` állapottal. A magyar alakok a meglévő gyakorlatból (pl. Aiszkhülosz 400×, Diodórosz 251×; versengő: Aelianus/Ailianosz, Sztrabón/Strabón). A tábla önmagában a lapot nem javítja: a csere a generátor normalizálóján múlik (generátorvonal), soronkénti B78 533 sor lenne.
