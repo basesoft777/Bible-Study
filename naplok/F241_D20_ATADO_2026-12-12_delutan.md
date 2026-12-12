@@ -1,6 +1,6 @@
 # F241/D20 átadó — 2026-12-12 délután (Opus 5.5 orkesztrátor után)
 
-Előző átadó: `naplok/F241_D20_CLAUDE_ATADO_2026-12-12.md` (Codex). Ez azt folytatja; ami ott áll és itt nem változott, érvényes.
+Előző átadó: `naplok/F241_D20_CLAUDE_ATADO_2026-12-12.md` (Codex). Ez azt folytatja; ami ott áll és itt nem változott, érvényes. <!-- atado-tortenet -->
 
 ## Állapot
 
@@ -33,7 +33,7 @@ A két új hibafajta (szakaszon belül kétszer álló mondat; „nem idézi” 
 ## Gép
 
 - A marveen (Ubuntu WSL) le van állítva, a systemd-egységei letiltva (`systemctl --user enable …` visszakapcsolja); az Ubuntu az alapértelmezett disztró maradt.
-- A főmunkafa (`C:\Users\bases\Desktop\Bible-Study`, `main` @ `4ad740613`) gazdátlan helyi fájljai érintetlenek: `eszkozok/thayer_jelolt/teszt_bont.py`, `naplok/F241_D20_smoke_jeloltek_szerepmatrix_2026-12-11.md`, `naplok/INTEGRATOR_ATADO_2026-12-12.md`.
+- A főmunkafa (`C:\Users\bases\Desktop\Bible-Study`, `main` @ `4ad740613`) gazdátlan helyi fájljai érintetlenek: `eszkozok/thayer_jelolt/teszt_bont.py`, `naplok/F241_D20_smoke_jeloltek_szerepmatrix_2026-12-11.md`, `naplok/INTEGRATOR_ATADO_2026-12-12.md`. <!-- atado-tortenet -->
 
 *Proveniencia: scope=claude/f241-d20-okszamlalo 93731c431..HEAD; négy előnézet | forras=git log; folt_kapu.py; kis_kapuk.py; lapgen_terkep.py; célzott tesztek; lapgen_gyors_proba.py | ts=2026-12-12.*
 
