@@ -172,7 +172,13 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
         self.assertEqual(tabla_db, 0)
         self.assertIsNone(lap_db)
-        self.assertIn('B81 referencián kívüli sor: 0', peldak[0])
+        # A B81 a 8de119aa6 óta 5 referenciasor + 30 független ellenőrzésen átment sor (DT-F241tm4/tm9): a
+        # referencián kívüli sorok száma a mai TSV-ből számolt, és mindegyiknek van egyértelmű várt glosszája.
+        b81 = HS.b81_sorok()
+        self.assertEqual(len(set((g, h) for g, h, _ in b81)), len(b81))  # egy pár, egy sor
+        self.assertTrue(all(r in b81 for r in HS.SECE_ALSOR_REFERENCIA))
+        self.assertEqual(peldak[0], 'B81 referencián kívüli sor: %d' % (len(b81) - len(HS.SECE_ALSOR_REFERENCIA)))
+        self.assertEqual([x for x in b81 if not HS.vart_glossza(x[1], x[2])], [])
 
     def test_d_tobbstrongos_cella_bontasa(self):
         self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(a szólista csak a szóalakot közli)*',
