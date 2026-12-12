@@ -1,0 +1,3 @@
+# A SECE (B28) szólistájának forráshibái: a SECE-szócikk megfelelő-listájának egy eleme (strong + forras_alak) -> a javított alak. Séma: adat/SEMA.md 2.93; betölti: eszkozok/lapgen/bemenet/szotari.py (B82).
+strong	forras_alak	javitott_alak	indoklas	proveniencia
+G2671	עָלָה	אָלָה	átköltöztetve a szotari.py-ból (F241 D19, F286 H:1216; a kódbeli megjegyzés változatlanul): a κατάρα héber megfelelője a forrásban עָלָה („felmenni”, H5927); a Macula (héber kötetei) a κατάρα-t 23-szor a קְלָלָה-hoz (H7045), 2-szer az אָלָה-hoz (H0423), 2-szer a מְאֵרָה-hoz illeszti, a H5927-hez egyszer sem: a forrás az alef helyett ajint írt	manual

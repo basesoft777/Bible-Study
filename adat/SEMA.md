@@ -3165,6 +3165,95 @@ Kézi, forrásolt crosswalk (B81). A SECE B28 a két szótár Strong-szintű meg
 
 A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrendszer, mint a B15 `entry_id` betűje; a kapcsolat a B15 alsor jelentése szerint áll, nem a Macula-betű szerint. Token-tanú nélküli, csak a SECE-definícióból következtetett sor `indok` mezője ezt kimondja (`Következtetés, token-tanú nélkül: …`).
 
+### 2.93 `sece_javitas.tsv` — a SECE szólistájának forráshibái (F241-D20, 2026-12-12)
+
+**Kézi javítótábla (B82):** a kétnyelvű szótár (SECE, B28) egy szócikkének megfelelő-listájában álló hibás elem → a
+javított alak. A görög kötet `Hebrew:`, a héber kötet `Greek:` mezőjére hat, a generátor a lista építésekor cseréli (az
+ismétlés-szűrés előtt). Előzménye a `szotari.py` `_SECE_JAVITAS` kódbeli szótára; az 1 sora `manual` proveniencia mellett,
+változatlan tartalommal került át.
+
+| Oszlop | Tartalom |
+|---|---|
+| `strong` | a szócikk Strong-kódja, nullával kitöltve (`G2671`, `H0423`; `^[GH]\d{4}$`), a SECE `Strong_padded` oszlopa szerint |
+| `forras_alak` | a megfelelő-lista egy eleme úgy, ahogy a forrásban áll: `,` mentén bontva, a szélső szóköz nélkül, **NFC-normalizálás nélkül** (a generátor nyersen hasonlít; a SECE görög kötetének elemei közt nem NFC alak is van) |
+| `javitott_alak` | a lapra kerülő alak; nem üres, és nem azonos a `forras_alak`-kal |
+| `indoklas` | miért hibás a forrás alakja, és mi igazolja a javítást (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `strong` + `forras_alak`. **Betöltő:** `eszkozok/lapgen/bemenet/szotari.py`
+`sece_javitas_ertelmez(szoveg)` (tiszta függvény; a lapgen a `b82_sece_javitas`-on át, a folt-számláló a tábla saját
+olvasásával hívja): hibás fejléc, mezőszám vagy Strong-kód, üres, szóközzel szegélyezett vagy változatlan alak, üres
+indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`. A folt-kapu leltárában (`eszkozok/folt_kapu.py`
+`LELTAR_TABLAK`) áll, ezért minden új sor az `adat/javitosor_ok.tsv`-ben okhoz kötve mehet be (2.89, E49). Teszt:
+`eszkozok/lapgen/tesztek/teszt_sece_javitas.py`. **Mit nem mér:** hogy a javított alak helyes-e (az `indoklas` és
+a proveniencia a beíró felelőssége).
+
+### 2.94 `sece_betucsere_itelet.tsv` — a SECE betűcsere-gyanúinak ítélete (F241-D20, DT-F241tm1, 2026-12-12)
+
+**Kézi ítélettábla, nem javítótábla:** a folt-számláló `SECE-HEBER-BETUCSERE` okának (`eszkozok/folt_szamlalo.py`
+`ok_sece_heber_betucsere`) egy találata, vagyis egy SECE-elem, amely egy betűben eltér egy Macula-lemmától, és annak
+ítélete. A lapra nem hat, a lapgen nem olvassa; a valódi forráshiba javítása a B82-be (2.93) kerül, nem ide. Fejléccel
+indul; a sorokat a forrásvizsgálat írja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `strong` | a SECE görög szócikkének Strong-kódja, nullával kitöltve (`^G\d{4}$`) |
+| `sece_alak` | a szócikk `Hebrew:` listájának eleme, nyersen, NFC nélkül (mint a 2.93 `forras_alak`-ja) |
+| `macula_alak` | az a Macula-lemma, amelytől a SECE-elem egy betűben eltér, mássalhangzós alakban (a számláló `massalhangzo()` kimenete) |
+| `itelet` | `nem_hiba` (a SECE-alak helyes, a számláló kizárja) · `nem_eldontheto` (nyitott tétel marad) |
+| `indoklas` | a forrás (Macula-token, szótár), amely az ítéletet alátámasztja (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `strong` + `sece_alak` + `macula_alak` (egy SECE-elem két Macula-lemmához is
+illeszkedhet). **Értelmező:** `eszkozok/lapgen/bemenet/szotari.py` `sece_itelet_ertelmez(szoveg)` (tiszta függvény;
+hibás fejléc, mezőszám, Strong-kód vagy ítélet, üres vagy szóközzel szegélyezett alak, üres indoklás, hibás
+proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu leltárában nem áll (ítélet, nem javítósor). Teszt:
+`eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
+
+### 2.95 `sece_homonim_itelet.tsv` — a SECE homonim-alsor gyanúinak ítélete (F241-D20, DT-F241tm6, 2026-12-12)
+
+**Kézi ítélettábla, nem javítótábla:** egy SECE G–H pár és a B15 héber alsor (a homonim-feloldás gyanúja) ítélete. A
+javítás (forrásolt alsor-kapcsolat) a B81-be (2.92) kerül, nem ide; a lapgen ezt a táblát nem olvassa. Fejléccel
+indul; a sorokat a forrásvizsgálat írja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `gorog_strong` | görög Strong-kód (`G####`) |
+| `heber_strong` | héber Strong-kód (`H####`) |
+| `b15_entry_id` | a gyanús, nem fő B15 alsor, amelyre a Macula-tokenek glosszája mutat (a homonim-számláló `mas_alsor` jelöltje): a `heber_strong` kódja, legfeljebb egy betűvel (`H2254B`; a B81 szabálya) |
+| `itelet` | `nem_hiba` (a pár és az alsor helyes) · `nem_eldontheto` (nyitott tétel marad) |
+| `indoklas` | a forrás (Macula-token, B15-sor, SECE-szócikk), amely az ítéletet alátámasztja (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `gorog_strong` + `heber_strong` + `b15_entry_id`. **Értelmező:**
+`eszkozok/lapgen/bemenet/szotari.py` `sece_homonim_itelet_ertelmez(szoveg)` (tiszta függvény; hibás fejléc, mezőszám,
+Strong-pár, `b15_entry_id`, ítélet, üres indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu
+leltárában nem áll. Teszt: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
+
+### 2.96 `pontcim_itelet.tsv` — a B17 pontcím-gyanúinak ítélete (F241-D20, DT-F241tm6, 2026-12-12)
+
+**Kézi ítélettábla, nem javítótábla:** a `pontcim` ok (`adat/hibaokok.tsv`; B17: jelentés nélküli pontcím a szótári
+kártyán) egy gyanús sora, a `bdb_szakasz_hu.tsv` egy sora, és annak ítélete. A lapgen nem olvassa. Fejléccel indul; a
+sorokat a pontcím-vizsgálat írja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `strong` | a `bdb_szakasz_hu.tsv` sorának `strong` mezője (`H####`, betűutótaggal is) |
+| `sorszam` | a sor `sorszam` mezője (pozitív egész) |
+| `bdb_id` | a sor `bdb_id` mezője, tanúként (üres vagy `BDB<szám>`; a táblában 491 sornál üres) |
+| `utvonal` | a sor `utvonal` mezője, tanúként (nem üres) |
+| `pontcim_alak` | a vizsgált pontcím szövege bájtra nyersen, NFC nélkül (nem üres) |
+| `itelet` | `hiba` · `alak_szerkezeti` (csak szerkezeti jelölő, jelentés nem várható) · `kontextusfuggo` · `nem_eldontheto` |
+| `indoklas` | mi igazolja az ítéletet (BDB-forrássor, a kártya környezete; nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `strong` + `sorszam` (a `bdb_szakasz_hu.tsv`-ben egyedi: 36 621 sor, 0
+ismétlés, 2026-12-12 mérve; a számláló is ezzel a párral azonosít); a `bdb_id` és az `utvonal` tanú: a hívó veti össze
+a táblával, eltérésnél a sor elavult. **Értelmező:** `eszkozok/lapgen/bemenet/szotari.py`
+`pontcim_itelet_ertelmez(szoveg)` (tiszta függvény; hibás fejléc, mezőszám, kulcs, `bdb_id`, `utvonal`, alak, ítélet,
+üres indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu leltárában nem áll. Teszt:
+`eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

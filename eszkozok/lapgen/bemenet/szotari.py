@@ -269,10 +269,20 @@ def lxx_lemmak(b):
 _SECE_OSZLOPOK = ('Strong_padded', 'Teljes_szocikk')
 _SECE_MEZO_RX = {'G': re.compile(r'\sHebrew:\s(.*?)\sDerivation:'), 'H': re.compile(r'\sGreek:\s(.*?)\sDerivation:')}
 _SECE_CIMSZO_VEG = ' ('
-# A SECE szólistájának forráshibái (F241 D19, F286 H:1216): {(Strong, a forrás alakja): a javított alak}. A κατάρα héber
-# megfelelője a forrásban עָלָה („felmenni”, H5927); a Macula (héber kötetei) a κατάρα-t 23-szor a קְלָלָה-hoz (H7045),
-# 2-szer az אָלָה-hoz (H0423), 2-szer a מְאֵרָה-hoz illeszti, a H5927-hez egyszer sem: a forrás az alef helyett ajint írt.
-_SECE_JAVITAS = {('G2671', 'עָלָה'): 'אָלָה'}
+# A SECE szólistájának forráshibái (F241 D19, F286 H:1216) a B82 javítótáblában (SEMA 2.93); a sorok indoklása ott áll.
+_SECE_JAVITAS_OSZLOPOK = ('strong', 'forras_alak', 'javitott_alak', 'indoklas', 'proveniencia')
+_SECE_JAVITAS_STRONG_RX = re.compile(r'^[GH]\d{4}$')
+_SECE_JAVITAS_PROV_RX = re.compile(r'^(manual|scope=[^|]+\| forras=[^|]+\| ts=\S.*)$')
+# A SECE betűcsere-ítéletei (SEMA 2.94): ítélettábla, nem javítás; a lapgen nem olvassa, a folt-számláló hívja.
+_SECE_ITELET_OSZLOPOK = ('strong', 'sece_alak', 'macula_alak', 'itelet', 'indoklas', 'proveniencia')
+_SECE_ITELETEK = ('nem_hiba', 'nem_eldontheto')
+_SECE_ITELET_STRONG_RX = re.compile(r'^G\d{4}$')   # a görög kötet szócikke (a betűcsere-ok csak ott mér)
+# A SECE homonim-alsor gyanúinak ítéletei (SEMA 2.95, DT-F241tm6): ítélettábla, a lapgen nem olvassa.
+_HOMONIM_ITELET_OSZLOPOK = ('gorog_strong', 'heber_strong', 'b15_entry_id', 'itelet', 'indoklas', 'proveniencia')
+# A B17 pontcím-gyanúinak ítéletei (SEMA 2.96, DT-F241tm6): ítélettábla, a lapgen nem olvassa.
+_PONTCIM_ITELET_OSZLOPOK = ('strong', 'sorszam', 'bdb_id', 'utvonal', 'pontcim_alak', 'itelet', 'indoklas',
+                            'proveniencia')
+_PONTCIM_ITELETEK = ('hiba', 'alak_szerkezeti', 'kontextusfuggo', 'nem_eldontheto')
 _SECE_ALSOR_OSZLOPOK = ('gorog_strong', 'heber_strong', 'b15_entry_id', 'forras', 'indok')
 _ALAP_HOSSZ = 5
 _SZARMAZAS_RX = re.compile(r'\((G\d{4})\)')
@@ -301,11 +311,152 @@ class Sece:
         return tuple(self._b.forrasszoveg('B28', 'megfelelo', szo, strong) for szo in lista)
 
 
+def sece_javitas_ertelmez(szoveg):
+    """A SECE-javítótábla (SEMA 2.93) szövegéből {(Strong, a forrás alakja): a javított alak}. Tiszta függvény (fájlt
+    nem nyit): a lapgen a B82-n át, a folt-számláló a tábla saját olvasásával hívja. A `#`-sorok és az üres sorok
+    kimaradnak; a mezők `split('\\t')`-vel, változatlanul (a kulcs a SECE-listaelem pontos alakja). Hibás fejléc,
+    mezőszám, Strong-szám, üres vagy azonos alak, üres indoklás, hibás proveniencia és ismétlődő kulcs: BemenetHiba."""
+    fejlec, ki = None, {}
+    for n, sor in enumerate(szoveg.split('\n'), 1):
+        sor = sor.rstrip('\r')
+        if not sor.strip() or sor.startswith('#'):
+            continue
+        mezok = sor.split('\t')
+        if fejlec is None:
+            fejlec = tuple(mezok)
+            if fejlec != _SECE_JAVITAS_OSZLOPOK:
+                raise BemenetHiba('B82: hibás fejléc: %r (várt: %r)' % (fejlec, _SECE_JAVITAS_OSZLOPOK))
+            continue
+        if len(mezok) != len(fejlec):
+            raise BemenetHiba('B82 %d. sor: %d mező, %d várt: %r' % (n, len(mezok), len(fejlec), sor))
+        strong, forras_alak, javitott, indoklas, proveniencia = mezok
+        if not _SECE_JAVITAS_STRONG_RX.match(strong):
+            raise BemenetHiba('B82 %d. sor: hibás Strong-szám: %r' % (n, strong))
+        if not forras_alak or forras_alak != forras_alak.strip() or not javitott or javitott != javitott.strip():
+            raise BemenetHiba('B82 %d. sor: üres vagy szóközzel kezdődő/végződő alak: %r' % (n, sor))
+        if forras_alak == javitott:
+            raise BemenetHiba('B82 %d. sor: a javított alak azonos a forrás alakjával: %r' % (n, sor))
+        if not indoklas.strip():
+            raise BemenetHiba('B82 %d. sor: üres indoklás: %r' % (n, sor))
+        if not _SECE_JAVITAS_PROV_RX.match(proveniencia):
+            raise BemenetHiba('B82 %d. sor: hibás proveniencia (`manual` vagy `scope=… | forras=… | ts=…`): %r'
+                              % (n, proveniencia))
+        if (strong, forras_alak) in ki:
+            raise BemenetHiba('B82 %d. sor: ismétlődő kulcs: %r' % (n, (strong, forras_alak)))
+        ki[(strong, forras_alak)] = javitott
+    if fejlec is None:
+        raise BemenetHiba('B82: nincs fejlécsor')
+    return ki
+
+
+def _itelet_tabla(szoveg, nev, oszlopok, kulcs_db, iteletek, mezo_hiba):
+    """A kézi ítélettáblák közös értelmezője: {a kulcsoszlopok (az első `kulcs_db`) értéke: a többi mező, sorrendben}.
+    A `#`-sorok és az üres sorok kimaradnak; a mezők `split('\\t')`-vel, változatlanul (az alak bájtra nyers, NFC
+    nélkül). Közös kapuk: a fejléc pontosan `oszlopok`; a mezőszám; minden kulcsmező nem üres és nincs szélső szóköze;
+    az `itelet` a megengedettek egyike; az `indoklas` nem üres; a `proveniencia` `manual` vagy `scope=… | forras=… |
+    ts=…`; a kulcs nem ismétlődik. A `mezo_hiba(mezők szótára)` a tábla saját mezőkapuja: hibaszöveg vagy None.
+    Hibánál BemenetHiba."""
+    fejlec, ki = None, {}
+    for n, sor in enumerate(szoveg.split('\n'), 1):
+        sor = sor.rstrip('\r')
+        if not sor.strip() or sor.startswith('#'):
+            continue
+        mezok = sor.split('\t')
+        if fejlec is None:
+            fejlec = tuple(mezok)
+            if fejlec != oszlopok:
+                raise BemenetHiba('%s: hibás fejléc: %r (várt: %r)' % (nev, fejlec, oszlopok))
+            continue
+        if len(mezok) != len(fejlec):
+            raise BemenetHiba('%s %d. sor: %d mező, %d várt: %r' % (nev, n, len(mezok), len(fejlec), sor))
+        m = dict(zip(fejlec, mezok))
+        kulcs = tuple(mezok[:kulcs_db])
+        if any(not k or k != k.strip() for k in kulcs):
+            raise BemenetHiba('%s %d. sor: üres vagy szóközzel kezdődő/végződő kulcsmező: %r' % (nev, n, sor))
+        hiba = mezo_hiba(m)
+        if hiba:
+            raise BemenetHiba('%s %d. sor: %s: %r' % (nev, n, hiba, sor))
+        if m['itelet'] not in iteletek:
+            raise BemenetHiba('%s %d. sor: az ítélet %r, várt: %s' % (nev, n, m['itelet'], ' / '.join(iteletek)))
+        if not m['indoklas'].strip():
+            raise BemenetHiba('%s %d. sor: üres indoklás: %r' % (nev, n, sor))
+        if not _SECE_JAVITAS_PROV_RX.match(m['proveniencia']):
+            raise BemenetHiba('%s %d. sor: hibás proveniencia (`manual` vagy `scope=… | forras=… | ts=…`): %r'
+                              % (nev, n, m['proveniencia']))
+        if kulcs in ki:
+            raise BemenetHiba('%s %d. sor: ismétlődő kulcs: %r' % (nev, n, kulcs))
+        ki[kulcs] = tuple(mezok[kulcs_db:])
+    if fejlec is None:
+        raise BemenetHiba('%s: nincs fejlécsor' % nev)
+    return ki
+
+
+def _sece_itelet_mezok(m):
+    if not _SECE_ITELET_STRONG_RX.match(m['strong']):
+        return 'hibás Strong-szám (görög, `G####`)'
+    return None
+
+
+def sece_itelet_ertelmez(szoveg):
+    """A SECE betűcsere-ítéleteinek táblája (`sece_betucsere_itelet.tsv`, SEMA 2.94) szövegéből
+    {(Strong, a SECE alakja, a Macula alakja): (ítélet, indoklás, proveniencia)}. Tiszta függvény (fájlt nem nyit; a
+    lapgen nem olvassa, a folt-számláló hívja). A `sece_alak` nyers (NFC nélkül), mint a B82 `forras_alak`-ja. Hibás
+    fejléc, mezőszám, Strong-kód, ítélet, üres vagy szóközzel szegélyezett alak, üres indoklás, hibás proveniencia és
+    ismétlődő kulcs: BemenetHiba."""
+    return _itelet_tabla(szoveg, 'SECE-ítélet', _SECE_ITELET_OSZLOPOK, 3, _SECE_ITELETEK, _sece_itelet_mezok)
+
+
+def _homonim_itelet_mezok(m):
+    if not re.fullmatch(r'G\d{4}', m['gorog_strong']) or not re.fullmatch(r'H\d{4}', m['heber_strong']):
+        return 'hibás Strong-pár (`G####`, `H####`)'
+    if not re.fullmatch(re.escape(m['heber_strong']) + r'[A-Za-z]?', m['b15_entry_id']):
+        return 'a `b15_entry_id` nem a `heber_strong` kódjával kezdődik (`H####` vagy `H####<betű>`)'
+    return None
+
+
+def sece_homonim_itelet_ertelmez(szoveg):
+    """A SECE homonim-alsor gyanúinak ítélettáblája (`sece_homonim_itelet.tsv`, SEMA 2.95) szövegéből
+    {(görög Strong, héber Strong, B15 entry_id): (ítélet, indoklás, proveniencia)}. Tiszta függvény (fájlt nem nyit;
+    a lapgen nem olvassa). Az `entry_id` a B81 szabályával: a héber Strong kódja, legfeljebb egy betűvel. Hibás fejléc,
+    mezőszám, Strong-pár, entry_id, ítélet, üres indoklás, hibás proveniencia és ismétlődő kulcs: BemenetHiba."""
+    return _itelet_tabla(szoveg, 'SECE-homonim-ítélet', _HOMONIM_ITELET_OSZLOPOK, 3, _SECE_ITELETEK,
+                         _homonim_itelet_mezok)
+
+
+def _pontcim_itelet_mezok(m):
+    if not re.fullmatch(r'H\d{4}[a-z]?', m['strong']) or not re.fullmatch(r'[1-9]\d*', m['sorszam']):
+        return 'hibás kulcs (`strong`: `H####`, `sorszam`: pozitív egész)'
+    if m['bdb_id'] and not re.fullmatch(r'BDB\d+', m['bdb_id']):
+        return 'hibás `bdb_id` (üres vagy `BDB<szám>`)'
+    if not m['utvonal'] or m['utvonal'] != m['utvonal'].strip():
+        return 'üres vagy szóközzel szegélyezett `utvonal`'
+    if not m['pontcim_alak'] or m['pontcim_alak'] != m['pontcim_alak'].strip():
+        return 'üres vagy szóközzel szegélyezett `pontcim_alak`'
+    return None
+
+
+def pontcim_itelet_ertelmez(szoveg):
+    """A B17 pontcím-gyanúinak ítélettáblája (`pontcim_itelet.tsv`, SEMA 2.96) szövegéből
+    {(Strong, sorszám): (bdb_id, útvonal, a pontcím alakja, ítélet, indoklás, proveniencia)}. A kulcs a
+    `bdb_szakasz_hu.tsv` sorának azonosítója (`strong` + `sorszam`, a mai adaton egyedi); a `bdb_id` és az `utvonal`
+    ugyanannak a sornak a tanúja (a hívó veti össze a táblával), a `pontcim_alak` bájtra nyers. Tiszta függvény (fájlt
+    nem nyit; a lapgen nem olvassa). Hibás fejléc, mezőszám, kulcs, `bdb_id`, `utvonal`, alak, ítélet, üres indoklás,
+    hibás proveniencia és ismétlődő kulcs: BemenetHiba."""
+    return _itelet_tabla(szoveg, 'pontcím-ítélet', _PONTCIM_ITELET_OSZLOPOK, 2, _PONTCIM_ITELETEK,
+                         _pontcim_itelet_mezok)
+
+
+def b82_sece_javitas(b):
+    """B82 — a SECE szólistájának forráshibái: {(Strong, a forrás alakja): a javított alak} (SEMA 2.93)."""
+    return b.egyszer('B82', lambda: sece_javitas_ertelmez(b._szoveg('B82')))
+
+
 def b28_sece(b):
     """B28 — a kétnyelvű szótár (SECE) görög és héber kötete: a görög szócikk `Hebrew:`, a héber szócikk `Greek:`
     mezőjének szólistája, és a szócikkek címszava (a szócikk szövegének eleje az első zárójelig)."""
     def betolt():
         megfelelok, cimszavak = {}, []
+        javitas = b82_sece_javitas(b)
         for utvonal in b._utvonalak('B28'):
             tabla = b._tabla('B28', utvonal=utvonal, oszlopok=_SECE_OSZLOPOK)
             st, sz = (tabla.oszlop(o) for o in _SECE_OSZLOPOK)
@@ -316,7 +467,7 @@ def b28_sece(b):
                     continue
                 lista = []
                 for elem in m.group(1).split(','):
-                    elem = _SECE_JAVITAS.get((sor[st], elem.strip()), elem.strip())
+                    elem = javitas.get((sor[st], elem.strip()), elem.strip())
                     if elem and elem not in lista:
                         lista.append(elem)
                 if lista:

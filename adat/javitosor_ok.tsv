@@ -331,7 +331,7 @@ adat/szotar_hu_javitas.tsv	Thayer|G1941|sz2|a Septuaginta nagyon gyakran a קָ�
 adat/szotar_hu_javitas.tsv	Thayer|G1941|sz7|Hebraizmusként (mint a יְהוָה בְּשֵׁם קָרָא	THAYER-FORRAS-OCR
 adat/szotar_hu_javitas.tsv	Thayer|G0012|sz2|Innen: 'a mélység' tengere:	THAYER-IDEZOJEL-ANGOL
 adat/szotar_hu_javitas.tsv	BDB|H8034|7|Jastr^s.see	BDB-ROVIDITES-NYERS
-eszkozok/lapgen/bemenet/szotari.py:_SECE_JAVITAS	G2671|עָלָה	SECE-HEBER-BETUCSERE
+adat/sece_javitas.tsv	G2671|עָלָה	SECE-HEBER-BETUCSERE
 eszkozok/szoto/hibrid.py:KIVETEL	elveszessek	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	ragadománynyal	KAROLI-SZOTARI-ALAK
 adat/sece_homonim_alsor.tsv	G1311|H2254	SECE-HOMONIM-G1311-H2254
