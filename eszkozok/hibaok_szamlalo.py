@@ -400,14 +400,14 @@ def szamol_sece_homonim():
     """A SECE homonim alsorainak gépi mintája nem egyértelmű.
 
     A korábbi jegyzet 1 597 jelöltpárja nem reprodukálható, mert a jelöltképzés
-    szabálya nincs dokumentálva. A 39 Macula_heber táblában 14 990 különböző,
+    szabálya nincs dokumentálva. A 39 Macula héber táblában 14 990 különböző,
     nem üres G–H Strong-pár található; ez a tág nyers jelölthalmaz sem
     homonim- vagy hibaszám. A méréshez forrásszintű B15 alsor-hozzárendelési
     szabály kell.
     """
     raise NotImplementedError(
         'SECE homonim alsor: nem merheto; az atadojegyzet 1 597 jeloltparja '
-        'nem reprodukalhato. A 39 Macula_heber tablaban 14 990 kulonbozo, '
+        'nem reprodukalhato. A 39 Macula heber tablaban 14 990 kulonbozo, '
         'nem ures G-H Strong-par van, de ez sem hibaszam. B15 alsorhoz '
         'forrasolt G-H hozzarendeles nelkul a meresi mezok uresen maradnak, '
         'nem nullakent.'
