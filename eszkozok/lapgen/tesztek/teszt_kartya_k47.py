@@ -7,6 +7,10 @@ glosszát, 3 935 üres (az üres jobb a tévesnél). A valós szövegek az `adat
 
 * nem-jelentés → None: H5774/3 „consecutivummal”, H7061/3 „forrásé” (alak-utáni ág), H1570/2 „— csak” csonk;
 * a gondolatjel utáni valódi jelentés megmarad: H2973/3 „bolondul tesz vagy cselekszik”, H7776/2 „róka”.
+
+DT-F241tm8: a jelentések rendje (`kartya_lap._olvasoi`) a 276. sor körül még hívta az `alak_utani_glossza`-t, így
+ugyanarra a szóra a rendben glossza maradt („consecutivummal”), a summaryban üres (H7843-típus); a rend és a summary
+ugyanazt a `_szakasz_glossza`-t kapja, a konzisztencia-próba a kettőt veti össze.
 """
 import os
 import sys
@@ -50,6 +54,57 @@ class ValodiJelentesMarad(unittest.TestCase):
     def test_gondolatjel_utani_jelentes(self):
         self.assertEqual(KL._szakasz_glossza('Niph`al', '', H2973_3, False), 'bolondul tesz vagy cselekszik')
         self.assertEqual(K.gondolatjel_utani_glossza(H7776_2), 'róka')
+
+
+def _rend_glossza(jel, hu):
+    """A jelentések rendjének (`_olvasoi`) glosszája egy BDB-szakaszra, kis, kézzel épített bemeneten."""
+    class G:
+        def cimke_nyers(self, _szotar, _strong, _kulcs):
+            return ''
+
+        def jel(self, _szotar, _strong, kulcs, prozai=False):
+            return kulcs[1]
+
+    class B:
+        def forrasszoveg(self, _bid, _mezo, szoveg, _strong):
+            return szoveg
+
+    k = type('K', (), {'g': G(), 'b': B(), 'igehely': lambda self, hely: hely})()
+    strong = type('S', (), {'kod': 'H0000'})()
+    kk = ('BDB0', jel + '/-/-')
+    sz = {'bdb_id': kk[0], 'fej': None, 'szakaszok': [(kk, jel, hu, '', 'illeszkedik')], 'elavult': set()}
+    p = type('P', (), {'vers_pont': [], 'pont_nelkul': [], 'gyenge': {}, 'eros': set(),
+                       'hordozo': set(), 'nem_idezett': [], 'tartomanyban': []})()
+    sor = KL._olvasoi(k, strong, ([sz], {}), p, {})[0][0]
+    return None if sor.glossza is None else ' '.join(r if isinstance(r, str) else r.idezet_szoveg()
+                                                     for r in sor.glossza.reszek)
+
+
+class RendEsOsszegzesEgyezik(unittest.TestCase):
+    """DT-F241tm8: a jelentések rendje is kimarad az alak-utáni tartalékból, és a rend meg a summary ugyanazt adja."""
+    ESETEK = (('Qal', H5774_3), ('Qal', H7061_3), ('Niph`al', H2973_3),
+              ('Hiph`il', 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17'),
+              ('Hoph`al', 'Hoph`al perfectum 3. hímnemű egyes szám וְשֻׁחַת elrontott, tönkretett, forrásról Péld 25:26'))
+
+    def test_a_rendben_nincs_alak_utani_nem_jelentes(self):
+        self.assertIsNone(_rend_glossza('Qal', H5774_3))      # „consecutivummal” volt
+        self.assertIsNone(_rend_glossza('Qal', H7061_3))      # „forrásé” volt
+
+    def test_a_rend_nem_hivja_az_alak_utani_tartalekot(self):
+        regi, K.alak_utani_glossza = K.alak_utani_glossza, lambda *_: self.fail('az alak_utani_glossza hívva')
+        try:
+            for jel, hu in self.ESETEK:
+                _rend_glossza(jel, hu)
+        finally:
+            K.alak_utani_glossza = regi
+
+    def test_a_rend_es_a_summary_egyezik(self):
+        for jel, hu in self.ESETEK:
+            summary = KL._szakasz_glossza(jel, '', hu, False)
+            self.assertEqual(_rend_glossza(jel, hu), summary, hu[:40])
+
+    def test_a_gondolatjeles_jelentes_a_rendben_is_marad(self):
+        self.assertEqual(_rend_glossza('Niph`al', H2973_3), 'bolondul tesz vagy cselekszik')
 
 
 if __name__ == '__main__':

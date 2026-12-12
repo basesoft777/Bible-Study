@@ -211,7 +211,6 @@ def _hianyzo_szulok(g, szotar, strong, kk, utak, behuz):
 def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
     g = k.g
     thayer = szotar == SZOTAR_THAYER
-    glossza_fn = szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza
     szocikkek, _elnyelt = fa
     fa_kulcsok = {sk for sz in szocikkek for sk, _j, _h, _a, _f in sz['szakaszok']}
     kint = [(v, kk) for v, kk in p.vers_pont if kk[1] not in (_FEJ, _TAGOLATLAN) and kk not in fa_kulcsok]
@@ -266,22 +265,18 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             lat.add(kk)
             sorok.extend(_hianyzo_szulok(g, szotar, strong, kk, utak, behuz))
             cimke = g.cimke_nyers(szotar, strong.kod, kk)
-            gl = glossza_fn(jel, cimke, hu)
+            # A jelentések rendje és az összegzés ugyanazt a glosszát adja (F241-D20, DT-F241tm8): egy függvény,
+            # az `alak_utani_glossza`-tartalék itt sincs (a szakasz üres glosszája nem kap alak-utáni szót).
+            gl = _szakasz_glossza(jel, cimke, hu, thayer)
             tartalom, n = 'glossza', 0
             if not gl and hu and thayer:
                 tartalom = 'csak_parhuzam' if szotari_glossza.thayer_csak_alak(hu).endswith('párhuzamot közöl') \
                     else 'csak_alak_thayer'
             elif not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
                     jel, szotari_glossza.jelolo_levag(hu, jel))):
-                gl = K.alak_utani_glossza(hu)
-                if not gl and not thayer:
-                    gl = _bdb_morfo_glossza(jel, hu)
-                if not gl:
-                    tartalom, n = 'csak_alak', hiv_db.get(kk, 0)
+                tartalom, n = 'csak_alak', hiv_db.get(kk, 0)
             elif not gl and hu and not thayer:
-                gl = _bdb_morfo_glossza(jel, hu)
-                if not gl:
-                    tartalom = 'kulon'
+                tartalom = 'kulon'
             elif not gl and not hu and thayer:
                 tartalom = 'forditasra_var'
             elif not gl:
