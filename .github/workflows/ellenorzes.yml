@@ -425,7 +425,10 @@ jobs:
           # INTEGRATOR-GEP: a merge_kesz.py (PR-olvasztas es oseellenorzes egy sorban) tesztje, gh/git helyettesitve
           python eszkozok/teszt_merge_kesz.py
           K21=$?
-          if [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # alagens-modell jelzo hook (CSAPDAK.md: Alagens modell nelkul)
+          python eszkozok/teszt_alagens_modell_figyelo.py
+          K22=$?
+          if [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ] || [ "$K22" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
