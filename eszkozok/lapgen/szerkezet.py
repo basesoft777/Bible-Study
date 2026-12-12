@@ -11,7 +11,6 @@ A szakaszrendet a szakaszmodell adja (GK-10), a kapu csak azt nézi, hogy a szá
 import re
 
 from lapgen.bemenet.jegyzek import BemenetHiba
-from lapgen import cimke_ismetles
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES
 from lapgen.szoveg import Fajta
 
@@ -21,6 +20,7 @@ _FUNKCIO = 'Funkció: '
 _JEGYZET_RX = re.compile(r'^- <span class="lj-szam" id="j-(\d+-\d+)">')
 _HIVATKOZAS_RX = re.compile(r'<sup class="lj"><a href="#j-(\d+-\d+)">')
 _SZO_RX = re.compile(r'\w+')
+_CIMKE_TILTOTT_RX = re.compile(r'[\d\[\]→#(]')
 _CELLA_CIMKE_RX = re.compile(r'^([^:|]{3,90}): (.+)$')
 _FORRAS_ELOTAG = 'Forrás: '
 
@@ -51,8 +51,21 @@ def _cellak(sor):
 
 
 def _ismetli(cimke, szoveg):
-    """A teljes címke ismétlése a kész cella indoklásának elején."""
-    return cimke_ismetles.elejen(cimke, szoveg)
+    """Igaz, ha a szöveg eleje (az első nyolc szó) a címke tartalmas szavait ismétli (a régi `cimke_ismetles`)."""
+    cim = cimke.strip().lower()
+    if not cim or _CIMKE_TILTOTT_RX.search(cim):
+        return False
+    tobbi = _SZO_RX.findall(szoveg.lower())
+    if len(tobbi) < 4:
+        return False
+    cim_szavai = _SZO_RX.findall(cim)
+    if len(cim_szavai) >= 2 and tobbi[:2] == cim_szavai[:2]:
+        return True
+    # a kimeneti kapu szigorúbb a régi szabálynál: egyetlen közös szó (pl. a címke kulcsszava a meghatározásban)
+    # nem ismétlés; legalább két tartalmas szónak kell visszatérnie (a kalibrálás a második mintalap 3. szakaszán)
+    szavak = [w for w in cim_szavai if len(w) > 3]
+    eleje = ' '.join(tobbi[:8])
+    return len(szavak) >= 2 and sum(w in eleje for w in szavak) >= max(2, len(szavak) - 1)
 
 
 def _normal(szoveg):

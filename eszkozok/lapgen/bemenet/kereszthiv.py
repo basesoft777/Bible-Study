@@ -67,6 +67,8 @@ _STRONG_HIV_RX = re.compile(r'(?<![\w+/])(?<![+/]\s)(?P<strong>[HG]\d{4}[a-z]?)\
 _NEM_OLVASOI_RX = re.compile(
     r'"|`|\[ID:|\bscope=|\bforras=|(?<![\w-])DT-?F?\d+|(?<![\w/.#-])(?:F\d{2,3}|N-?F?\d+[a-z]?)\b|(?<![\w&/])#\d{2,3}\b'
     r'|\.(?:tsv|py|md)\b|\(\s*[HG]\d{4}[a-z]?\s*\)|\borkesztrátor|\bstudy\b|\bscan|Strong-keresés|\||\n')
+_SZO_RX = re.compile(r'\w+')
+_CIMKE_TILTOTT_RX = re.compile(r'[\d\[\]→#(]')
 _NAPLO_FORRAS_RX = re.compile(r'_kereszthivatkozas_naplo\.md$')
 _MANUAL = 'manual'
 _NAPLO_NEV, _KEZI_NEV, _MUNKAANYAG_NEV = 'a motívum korábbi kereszthivatkozás-naplója', 'kézi szerkesztés', 'a lap munkaanyaga'
@@ -311,8 +313,21 @@ def cimke_tartalom_ismetles(cimke, szoveg):
 
 
 def cimke_ismetles(cimke, szoveg):
-    """Biztos címkeismétlés az indoklás elején, a szerkezeti kapuval közös szabály."""
-    return cimke_szabaly.elejen(cimke, szoveg)
+    """Igaz, ha az indoklás eleje (az első nyolc szó) a címke tartalmas szavait ismétli (a régi
+    `szerep_kizart.cimke_ismetles`): ilyenkor a cellában csak az indoklás áll. A négy szónál rövidebb szöveg nem
+    indoklás; a számot, zárójelet vagy nyilat tartalmazó címke nem hasonlítható."""
+    cim = (cimke or '').strip().lower()
+    if not cim or _CIMKE_TILTOTT_RX.search(cim):
+        return False
+    tobbi = _SZO_RX.findall((szoveg or '').lower())
+    if len(tobbi) < 4:
+        return False
+    cim_szavai = _SZO_RX.findall(cim)
+    if len(cim_szavai) >= 2 and tobbi[:2] == cim_szavai[:2]:
+        return True
+    szavak = [w for w in cim_szavai if len(w) > 3]
+    eleje = ' '.join(tobbi[:8])
+    return bool(szavak) and sum(w in eleje for w in szavak) >= max(1, len(szavak) - 1)
 
 
 def _igehely(nyers, konyvek):
