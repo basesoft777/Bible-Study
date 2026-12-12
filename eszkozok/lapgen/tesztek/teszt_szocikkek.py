@@ -578,5 +578,62 @@ class ReszlegesRegresszio(unittest.TestCase):
         self.assertNotIn('4. Szótári háttér', self._eredeti)   # az S8b óta a 4. szakasz egészben mérődik
 
 
+class AlsorHibak(unittest.TestCase):
+    """A héber homonim-alsor jelentése (B15 entry_id): a rossz bemenet hangosan bukik, a hiányt és az elavulást a
+    `jelentes_alsor` az állapotba jelzi (a `jelentes` testvér mintájára)."""
+
+    def _forrasok(self, rovid):
+        """Egy _Forrasok, amelynek rövid-jelentés forrása a megadott helyettes; a többi mező nem kell."""
+        _m, b = modell('HAMART-001')
+        f = object.__new__(sz._Forrasok)
+        f.b, f.rovid, f.allapot = b, rovid, sz.ForditasAllapot()
+        return f, b
+
+    class _Helyettes:
+        def __init__(self, rovid):
+            self._rovid = rovid
+
+        def heber_entry_jelentes(self, strong, entry_id):
+            return self._rovid
+
+    def test_gorog_strong_alsorhoz_hibat_ad(self):
+        _m, b = modell('HAMART-001')
+        with self.assertRaisesRegex(BemenetHiba, 'héber alsorhoz héber Strong'):
+            motivum_be.rovid_jelentes(b).heber_entry_jelentes(Strong('G1311'), 'H2254B')
+
+    def test_nem_letezo_alsor_hibat_ad(self):
+        _m, b = modell('HAMART-001')
+        rovid = motivum_be.rovid_jelentes(b)
+        self.assertIsNotNone(rovid.heber_entry_jelentes(Strong('H2254'), 'H2254B').magyar)
+        with self.assertRaises(BemenetHiba):
+            rovid.heber_entry_jelentes(Strong('H2254'), 'H2254Z')
+
+    def test_hianyzo_magyar_alsor_hianyzik_jelzest_ad(self):
+        _m, b = modell('HAMART-001')
+        strong = Strong('H2254')
+        angol = b.forrasszoveg('B15', 'glossza_en', 'to destroy', strong)
+        f, _ = self._forrasok(self._Helyettes(motivum_be.Rovid(None, angol)))
+        jelentes = f.jelentes_alsor(strong, 'H2254B')
+        self.assertIsNone(jelentes.magyar)
+        self.assertIsNotNone(jelentes.angol)
+        self.assertEqual([j.fajta for j in f.allapot.tetelek()], [sz.ForditasFajta.HIANYZIK])
+
+    def test_elavult_alsor_elavult_jelzest_ad(self):
+        _m, b = modell('HAMART-001')
+        strong = Strong('H2254')
+        magyar = b.forrasszoveg('B15', 'glossza_hu', 'elpusztítani', strong)
+        f, _ = self._forrasok(self._Helyettes(motivum_be.Rovid(magyar, None, True)))
+        jelentes = f.jelentes_alsor(strong, 'H2254B')
+        self.assertTrue(jelentes.elavult)
+        self.assertEqual([j.fajta for j in f.allapot.tetelek()], [sz.ForditasFajta.ELAVULT])
+
+    def test_rendes_alsor_nem_jelez(self):
+        _m, b = modell('HAMART-001')
+        f = sz._Forrasok(b, MotivumId('HAMART-001'))
+        jelentes = f.jelentes_alsor(Strong('H2254'), 'H2254B')
+        self.assertEqual(szoveg(jelentes.magyar), 'elpusztítani')
+        self.assertEqual(f.allapot.tetelek(), ())
+
+
 if __name__ == '__main__':
     unittest.main()
