@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "7020db686"
+   "commit": "4311840d5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7099,6 +7099,16 @@
      "🟢"
     ],
     "sor": 1110
+   },
+   {
+    "id": "DT1183",
+    "feladat": "A gépsor-jegy a munkakönyvtár HEAD-jéhez kötődik (F296; 2026-12-13)",
+    "kerdes": "Futhat-e egy kapu vagy várakozhat-e a gépsorban elavult fejen, ha az ág feje a beadás óta elmozdult?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1111
    }
   ],
   "javasolt": [],
