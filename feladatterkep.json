@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "987f64893"
+   "commit": "4625466ea"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7259,6 +7259,16 @@
      "🟢"
     ],
     "sor": 1126
+   },
+   {
+    "id": "DT1199",
+    "feladat": "Az orkesztrátor effortja legalább `high` (F241)",
+    "kerdes": "Milyen reasoning effort kötelező az orkesztrátori session indításakor?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1127
    }
   ],
   "javasolt": [],
