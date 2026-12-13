@@ -222,7 +222,7 @@ class Javitas(unittest.TestCase):
                           # F202.4 (N102): a H1004 könyvnév-hibás helyei, a javított alak a könyvvel
                           ('H1004', '17', '1', '10:20', '1Kir 12:20'), ('H1004', '17', '1', '10:26', '1Kir 12:26'),
                           ('H1004', '17', '1', '13:2', '1Kir 13:2'), ('H1004', '17', '1', '14:8', '1Kir 14:8'),
-                          # F241-D20 (DT-F241ah): a BDB-KONYVFELOLDAS könyvnév- és számjegyhibái (a H5462 12:14 a független
+                          # F241-D20 (D20-KONYVFELOLDAS): a BDB-KONYVFELOLDAS könyvnév- és számjegyhibái (a H5462 12:14 a független
                           # visszakövetés után nyitott marad: az egyetlen igazolás a könyvön belüli egyetlen token)
                           ('H0215', '7', '1', '42:24', '41:24'), ('H1369', '3', '1', '9:16', 'Préd 9:16'),
                           ('H1389', '5', '1', '4:18', 'Jóel 4:18'), ('H2530', '9', '1', '10:3', 'Dán 10:3'),

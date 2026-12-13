@@ -1,6 +1,6 @@
 # F241-D20 Thayer–BDB gazda — átadó, 2026-12-13 (Opus 5.5, kontextuscsere ~400 ezernél)
 
-Ág: `claude/f241-d20-thayer-bdb-9b0c2c`, munkafa `D:\Claude\Bible-Study\f241-d20-thayer-bdb-9b0c2c`, **rebase-elve az `origin/main`-re** (`eab5848f5`; azóta a main 2 committal előrébb), pusholva (force-with-lease után normál push). PR nincs. A részletes történet: `naplok/F241_D20_okszamlalo_jelentes.md` utolsó szakaszai; döntések: `dontesek/uj/f241-d20-thayer-bdb-9b0c2c.md` (DT-F241t … DT-F241ah), nyitott: `nyitott/uj/…` (N-F241a). A session jegyzetmappája (mérések, tervezetek, spec): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\`.
+Ág: `claude/f241-d20-thayer-bdb-9b0c2c`, munkafa `D:\Claude\Bible-Study\f241-d20-thayer-bdb-9b0c2c`, **rebase-elve az `origin/main`-re** (`eab5848f5`; azóta a main 2 committal előrébb), pusholva (force-with-lease után normál push). PR nincs. A részletes történet: `naplok/F241_D20_okszamlalo_jelentes.md` utolsó szakaszai; döntések: `dontesek/uj/f241-d20-thayer-bdb-9b0c2c.md` (DT-F241t … DT-F241ah), nyitott: `nyitott/uj/…` (N-F241ab). A session jegyzetmappája (mérések, tervezetek, spec): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\`.
 
 ## Okonként (élő, a fejen; `python eszkozok/folt_szamlalo.py --ok <OK>`)
 

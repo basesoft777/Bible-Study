@@ -196,7 +196,7 @@ def vers_egyjegyu_valtozatai(v):
 
 
 def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
-    """Igaz, ha a napló sora NEM számít a BDB-KONYVFELOLDAS okba (DT-F241ah (2), F241-D20): a forráshely létezik (Macula MT
+    """Igaz, ha a napló sora NEM számít a BDB-KONYVFELOLDAS okba (D20-KONYVFELOLDAS (2), F241-D20): a forráshely létezik (Macula MT
     ∪ TAHOT), ÉS sem a vers egyjegyű változata (törlés, beszúrás, csere) ugyanabban a könyvben és fejezetben, sem más
     könyv azonos fejezet:verse nem hordozza a szócikk Strongját (a `BDB_strong_alias.tsv` Strongjaival együtt): nincs
     hely, amelyre a hivatkozás javítható volna, tehát a forrás szövege (szövegkritikai, kapcsolódó-szó, kt/qr, alias-

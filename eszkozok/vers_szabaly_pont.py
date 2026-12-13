@@ -364,7 +364,7 @@ def general(ts, macula_utak=None):
         d['bizonyossag'] = 'szabaly'
         d['proveniencia'] = 'scope=%s:%s | forras=eszkozok/vers_szabaly_pont.py (Macula_heber + bdb_szakaszok) | ts=%s' % (
             d['szabaly'], d['strong'], ts)
-    fej = ['# GENERÁLT: eszkozok/vers_szabaly_pont.py --ts %s — kézzel nem szerkesztendő (F241-K45, DT-F241z; séma: adat/SEMA.md 2.94).' % ts,
+    fej = ['# GENERÁLT: eszkozok/vers_szabaly_pont.py --ts %s — kézzel nem szerkesztendő (F241-K45, szabályréteg; séma: adat/SEMA.md 2.94).' % ts,
            '# forras: konkordancia/Macula_heber_*.tsv (%d fájl)@%s + adat/bdb_szakaszok.tsv@%s + adat/bdb_vers_jelentes.tsv@%s + '
            'adat/vers_nyelvtani_lista.tsv@%s + kód@%s' % (len(macula_utak), hash12(macula_utak), hash12([SZAKASZOK]), hash12([VJ]),
                                                         hash12([LISTA]), hash12([os.path.abspath(__file__)])),

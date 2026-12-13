@@ -213,7 +213,7 @@ class _HamisBiz:
 
 
 class KonyvfeloldasSzukitTeszt(unittest.TestCase):
-    """DT-F241ah (2) (F241-D20): a BDB-KONYVFELOLDAS számláló szűkítése. Nem számít a sor, ha a forráshely létezik, és sem a vers
+    """D20-KONYVFELOLDAS (2) (F241-D20): a BDB-KONYVFELOLDAS számláló szűkítése. Nem számít a sor, ha a forráshely létezik, és sem a vers
     egyjegyű változata, sem más könyv azonos fejezet:verse nem hordozza a Strongot; különben (jelölt hely van, vagy a hely nem
     létezik) tovább számít. A szűkítés nélküli (régi) kóddal a `konyvfeloldas_szukit` hiányzik: a teszt bukik."""
     def test_egyjegyu_valtozatok(self):
