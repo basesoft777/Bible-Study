@@ -1,7 +1,7 @@
 # A „forras” tag átadója (2026-12-12, leállás). A részletek: forras_jelentes.md, b55_meres.md, sece_besorolas/ne_bontas.md.
 
 - **ALVIL-001 névtábla-lánc.** Az `adat/olvasoi_nevtabla.tsv`-be beírt sorok:
-  - (1) `ok_leiras_cella` | szótári összevető hely… | „A szótár a szócikkében idézi a verset, de a szó nem áll benne” | a `külön sor` okozta (a B56-megjegyzés is erre változott, DT-F241tml (B));
+  - (1) `ok_leiras_cella` | szótári összevető hely… | „A szótár a szócikkében idézi a verset, de a szó nem áll benne” | a `külön sor` okozta (a B56-megjegyzés is erre változott, DT1182 (B));
   - (2) `ok_cella` | a Septuaginta többlete, a héberben nincs seól | „A Septuaginta többlete, a héberben nincs seól” | `külön sor`;
   - (3) `ok_leiras_cella` | ugyanez az ok | „A görög fordítás ᾍδης-t hoz, a héber szövegben nem a seól áll” | `külön sor`;
   - (4) `ok_cella` | a Károli-szó itt más szót fordít | „A Károli-szó itt más szót fordít” | régi hiány (a ciklus 1. köre).

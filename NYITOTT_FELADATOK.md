@@ -1119,6 +1119,7 @@ Korábbi frissítés: 2026.09.23 (RENDER_BRIEF.md v5, 2. menet — R2.1–R2.7: 
 - **N299** — K45 olvasói doboz: ha a szó nyelvtani, és a szótár a verset jelentéspontba is sorolja (H3605 Józs 8:24, G1722 Gal 4:19), a doboz a két mondatot egymás után írja (eszkozok/olvaso_szerver/blokkok.py). (F241-D20, 2026-12-13)
 - **N300** — A közös `pardes.db` (épült 2026-11-22) újraépítése: hiányzik belőle a `vers_szabaly_pont` és a `vers_nyelvtani_lista` tábla és a két `ix_vers_szabaly_pont` index. Amíg nincs újraépítve: a `teszt_tervor.py` `test_sema_egyezik_az_adatbazissal` (PARDES_DB-vel), a `teszt_tetelmerce.py` `test_t22` (G0264 javított Thayer-fordítás) és a VPS-kapu „olvasó bekötés-összevetés” lépése (nincs pardes.db a kapu munkafájában) a helyi/VPS gépen piros; CI-ben PARDES_DB nélkül kimaradnak. Az újraépítés közös, nem ágfüggő lépés. (F241-D20, 2026-12-13)
 - **N301** — A `eszkozok/bdb_jelolt/teszt_bont.py` 3 bukása (`test_allapotok`, `test_hivatkozas_sorok` F240.L8-sora, `test_nezet_csak_jovahagyott_elteres` „egyeb”): az átadó szerint örökölt, a main-en nem igazolt, a CI nem futtatja. Igazolás: a teszt futtatása a main-en. (F241-D20, 2026-12-13)
+- **N302** — A KAROLI-SZOTARI-ALAK számlálójának (`eszkozok/folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK`) bővítése a teljes Károli-lexikonra, a találatok név szerinti listájával (DT1170); ma a számláló a motívumszavakat méri (0), a teljes lexikonon a mért 2847 egyszeri mérés (forras-maradék). (F241-D20, 2026-12-13)
 <!-- NYITOTT-UJ-HELY -->
 
 

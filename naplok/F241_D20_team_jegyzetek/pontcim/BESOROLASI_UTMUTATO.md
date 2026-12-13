@@ -1,6 +1,6 @@
 # B17 (`pontcim`) — besorolási útmutató a 478 soros leltárhoz
 
-*DT-F241tmf. Leltár: `naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv` (478 adatsor; kulcs: `strong` + `sorszam`, a `bdb_szakasz_hu.tsv` sora). Sávfájlok: `sav_AAA_BBB.md` ebben a mappában (HU = B18 `szoveg_hu`, EN = `adat/bdb_szakaszok.tsv` `szoveg`, kulcs strong+bdb_id+sorszam; plusz a megelőző 3 szakasz HU-eleje). Proveniencia: scope=B17-leltár 478 sor | forras=naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv + adat/bdb_szakaszok.tsv + adat/bdb_szakasz_hu.tsv | ts=2026-12-12.*
+*DT1176. Leltár: `naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv` (478 adatsor; kulcs: `strong` + `sorszam`, a `bdb_szakasz_hu.tsv` sora). Sávfájlok: `sav_AAA_BBB.md` ebben a mappában (HU = B18 `szoveg_hu`, EN = `adat/bdb_szakaszok.tsv` `szoveg`, kulcs strong+bdb_id+sorszam; plusz a megelőző 3 szakasz HU-eleje). Proveniencia: scope=B17-leltár 478 sor | forras=naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv + adat/bdb_szakaszok.tsv + adat/bdb_szakasz_hu.tsv | ts=2026-12-12.*
 
 ## A kérdés
 

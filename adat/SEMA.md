@@ -3249,7 +3249,7 @@ indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`. A folt-kapu
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`. **Mit nem mér:** hogy a javított alak helyes-e (az `indoklas` és
 a proveniencia a beíró felelőssége).
 
-### 2.96 `sece_betucsere_itelet.tsv` — a SECE betűcsere-gyanúinak ítélete (F241-D20, DT-F241tma, 2026-12-12)
+### 2.96 `sece_betucsere_itelet.tsv` — a SECE betűcsere-gyanúinak ítélete (F241-D20, DT1171, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** a folt-számláló `SECE-HEBER-BETUCSERE` okának (`eszkozok/folt_szamlalo.py`
 `ok_sece_heber_betucsere`) egy találata, vagyis egy SECE-elem, amely egy betűben eltér egy Macula-lemmától, és annak
@@ -3271,7 +3271,7 @@ hibás fejléc, mezőszám, Strong-kód vagy ítélet, üres vagy szóközzel sz
 proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu leltárában nem áll (ítélet, nem javítósor). Teszt:
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
 
-### 2.97 `sece_homonim_itelet.tsv` — a SECE homonim-alsor gyanúinak ítélete (F241-D20, DT-F241tmf, 2026-12-12)
+### 2.97 `sece_homonim_itelet.tsv` — a SECE homonim-alsor gyanúinak ítélete (F241-D20, DT1176, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** egy SECE G–H pár és a B15 héber alsor (a homonim-feloldás gyanúja) ítélete. A
 javítás (forrásolt alsor-kapcsolat) a B81-be (2.92) kerül, nem ide; a lapgen ezt a táblát nem olvassa. Fejléccel
@@ -3291,7 +3291,7 @@ Az első sor `#` megjegyzés. **Kulcs:** `gorog_strong` + `heber_strong` + `b15_
 Strong-pár, `b15_entry_id`, ítélet, üres indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu
 leltárában nem áll. Teszt: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
 
-### 2.98 `pontcim_itelet.tsv` — a B17 pontcím-gyanúinak ítélete (F241-D20, DT-F241tmf, 2026-12-12)
+### 2.98 `pontcim_itelet.tsv` — a B17 pontcím-gyanúinak ítélete (F241-D20, DT1176, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** a `pontcim` ok (`adat/hibaokok.tsv`; B17: jelentés nélküli pontcím a szótári
 kártyán) egy gyanús sora, a `bdb_szakasz_hu.tsv` egy sora, és annak ítélete. A lapgen nem olvassa. Fejléccel indul; a

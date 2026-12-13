@@ -36,7 +36,7 @@ A P3-at a gondolatjeles rétegen is mértem (a pótminta 40 sora): H 17, R 6, N 
 
 Nem a `szotar_javitas.py`, hanem az `eszkozok/lapgen/bemenet/kartya.py` (`gondolatjel_utani_glossza`, `alak_utani_glossza`) és az `eszkozok/lapgen/bemenet/kartya_lap.py` (`_szakasz_glossza`, 358–368. sor). Ezek nem az én fájljaim, ezért nem javítottam: a mérést és a javaslatot a vezetőnek küldtem. A szófaj-előtag („[lemma] ige meghajlít”) a `szotari_glossza.bdb_olvasoi_glossza` felől is kezelhető (a „normalizalo” fájlja). Ezzel az R sorok egy része tiszta H lenne; ezt nem mértem.
 
-## A javítás (DT-F241tmg, P3) és az újramérés
+## A javítás (DT1177, P3) és az újramérés
 
 **Lelet:** a javított kóddal a 4 376 tartaléksorból 441 kap glosszát, 3 935 üres; ez pontosan a P3 mért száma. *Proveniencia: scope=a 4 376 sor (a HEAD-beli `kartya.py` és a még változatlan `szotari_glossza.py` szerint), a valódi `kartya_lap._szakasz_glossza` hívással, monkeypatch nélkül | forras=scratchpad k47_ujra.py | ts=2026-12-12.*
 
@@ -71,4 +71,4 @@ Nem a `szotar_javitas.py`, hanem az `eszkozok/lapgen/bemenet/kartya.py` (`gondol
 
 Kiürül 6 glossza, ebből a kiadott lapokon ma egy látszik glosszaként (HAMART-001 H7843/11 summary). A régi szótár-állapottal a HAMART-001 H0056/2 „ige gyászolni” is kiürült volna; a normalizalo javítása után ezt a `bdb_olvasoi_glossza` adja („gyászolni”). A pontos lapkép csak lapgen-futással igazolható; ilyet nem futtattam (gépsor, egyszerre egy).
 
-Mellékes lelet: a `kartya_lap.py` 276. sora körüli, a jelentések rendjét adó út ugyanazt a túl tág `alak_utani_glossza`-t hívja, kapuval. Ez a DT-F241tmg hatókörén kívül esik, nem nyúltam hozzá. Ha ott marad, a HAMART-001 H7843 listaeleme és a summary eltérhet.
+Mellékes lelet: a `kartya_lap.py` 276. sora körüli, a jelentések rendjét adó út ugyanazt a túl tág `alak_utani_glossza`-t hívja, kapuval. Ez a DT1177 hatókörén kívül esik, nem nyúltam hozzá. Ha ott marad, a HAMART-001 H7843 listaeleme és a summary eltérhet.

@@ -12,7 +12,7 @@ A session modellje: claude-opus-5-5 (a kért modell az opus volt).
     - 731. sor: Ez 26:20, 18 → 15;
     - 732. sor: 1Kir 13:31, 68 → 67.
   - Ezután két okhoz kellett névtábla-sor, mindkettő a jelölés következménye:
-    - „szótári összevető hely”: a B56-megjegyzés a szerkesztő szövegére változott (DT-F241tml (B));
+    - „szótári összevető hely”: a B56-megjegyzés a szerkesztő szövegére változott (DT1182 (B));
     - „Septuaginta többlete…seól”: két cella, a meglévő címke és megjegyzés cellaalakja.
   - Mai megállás: `ok_cella` az „a Károli-szó itt más szót fordít” okhoz (`jeloltek.tsv` 720–722). Ezt nem a jelölésünk okozza; megálltam.
 - **(b) SECE**
@@ -46,6 +46,6 @@ A session modellje: claude-opus-5-5 (a kért modell az opus volt).
 - B55, csonka tövek (8): munkatársaim, prédikálásom, szarvait, gonoszságuk, trombiták, Arábiabeliek, drágaságok, esedezések. A javítás iránya: a hasonult tőre is fusson a `_csupasz` menet.
 - B55, három ismert minta (régi → végleges): ismeret*→ismer 1 → 1, erőd*→erőd 3 → 4, fiaik*→fiaik 6 → 7.
 - SECE: 227 nem eldönthető tétel. Az א/ע-pár egytokenes csoportja (47) mintavétellel szabályosítható lehet.
-- B81: a 15 H2896-os sor és 8 vegyes tanú. A „vagy”-vakfolt: a jelölt tanúja nélkül a „vagy” alak marad (DT-F241tme).
-- Nem eldönthető, B81-sor nélkül (DT-F241tme): G2374, G1386.
+- B81: a 15 H2896-os sor és 8 vegyes tanú. A „vagy”-vakfolt: a jelölt tanúja nélkül a „vagy” alak marad (DT1175).
+- Nem eldönthető, B81-sor nélkül (DT1175): G2374, G1386.
 - A `teszt_bont.py` `test_forras_javit_ellenoriz` bukása nem a mi területünk (a Thayer–BDB-sessioné).

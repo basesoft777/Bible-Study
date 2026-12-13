@@ -1,6 +1,6 @@
 # F241-D20 — forrás- és adatmaradék (2026-12-12)
 
-KAROLI-SZOTARI-ALAK: 6 → 0 (`python eszkozok/folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK`); SECE-HEBER-BETUCSERE: a 796-ból 31 javítósor-tervezet tiszta Macula-bizonyítékkal, 3 lexikai jelölt, 53 helyesírási változat kizárva, 279 nem eldönthető; TEREMT-002: 3 megállás adatként javítva; ALVIL-001: 4 sor `külön sor` jelet kapott (DT-F241fm). A két lap újramérése nem futott.
+KAROLI-SZOTARI-ALAK: 6 → 0 (`python eszkozok/folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK`); SECE-HEBER-BETUCSERE: a 796-ból 31 javítósor-tervezet tiszta Macula-bizonyítékkal, 3 lexikai jelölt, 53 helyesírási változat kizárva, 279 nem eldönthető; TEREMT-002: 3 megállás adatként javítva; ALVIL-001: 4 sor `külön sor` jelet kapott (DT1169). A két lap újramérése nem futott.
 
 Modell: claude-opus-5-5 (főszál); alágensek: Sonnet. Állapot: részleges, az integrátor átszervezése (2026-12-12) miatt a lépéshatáron megállva.
 
@@ -29,7 +29,7 @@ Modell: claude-opus-5-5 (főszál); alágensek: Sonnet. Állapot: részleges, az
 
 ## 4. ALVIL-001
 
-A szerkesztői döntés (DT-F241fm) szerint a 705, 716, 723, 729. sor `forras_kereses` mezőjébe `; külön sor` került; minden más mező és sor változatlan.
+A szerkesztői döntés (DT1169) szerint a 705, 716, 723, 729. sor `forras_kereses` mezőjébe `; külön sor` került; minden más mező és sor változatlan.
 
 ## 4b. SECE homonima-utómunka (tervezet; az `adat/`-ba nem került)
 
