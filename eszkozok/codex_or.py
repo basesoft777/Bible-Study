@@ -6,7 +6,7 @@ codex_or.py -- gépi kapu: a Codex csak olvasó bírálatra, a `codex_biralat.py
 Claude Code PreToolUse-hook a Bash és a PowerShell hívásra (mint a push_or.py). Ha a parancsban a `codex` parancs (vagy `@openai/codex`)
 szerepel, csak ezek engedettek: `python eszkozok/codex_biralat.py …`, `codex --version`, `codex login status`, `codex --help`.
 Minden más közvetlen `codex` hívás deny (JSON `permissionDecision`), így az `npx @openai/codex` (a `--version` is), a `node …/codex.js`,
-`cmd /c`, `bash -c`, `powershell -Command`, `env`/`timeout`/`xargs`/`nohup`/`Start-Process` mögötti hívás is; a sortörés parancselválasztó. Bármilyen saját hibánál átenged.
+`cmd /c`, `bash -c`, `powershell -Command`, `env`/`timeout`/`xargs`/`nohup`/`Start-Process` mögötti hívás is; a sortörés parancselválasztó. Elemezhetetlen (shlex-hibás) parancs `codex` említésével deny; egyéb saját hibánál átenged.
 NEM biztonsági határ, hanem a véletlen közvetlen hívást fékező őr (a kerülő, pl. más indító vagy szkript nem akad el); a valódi garancia a wrapper:
 read-only sandbox, repón kívüli ideiglenes mappa, csak a megadott részlet.
 
@@ -23,7 +23,11 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 UZENET = 'A Codex csak olvasó bírálatra, a `codex_biralat.py`-n át; a szerkesztő, 2026-12-13. %s'
 SEP = set('&|;()<>')
-HEREDOC = re.compile(r"<<-?\s*([\"']?)([A-Za-z_]\w*)\1[^\n]*\n.*?^[ \t]*\2[ \t]*$", re.DOTALL | re.MULTILINE)
+HEREDOC = re.compile(r"<<-?\s*([\"']?)([A-Za-z_]\w*)\1([^\n]*)\n.*?^[ \t]*\2[ \t]*$", re.DOTALL | re.MULTILINE)  # a nyitó sor maradéka (\3) megmarad
+SHELL_HEREDOC = re.compile(r"\b(?:bash|sh|zsh|dash|pwsh|powershell)(?:\.exe)?\b[^\n;|&]*?<<-?\s*([\"']?)([A-Za-z_]\w*)\1[^\n]*\n(.*?)^[ \t]*\2[ \t]*$",
+                           re.DOTALL | re.MULTILINE | re.IGNORECASE)
+IEX_HERESTRING = re.compile(r"\b(?:iex|invoke-expression)\b\s*@(['\"])\s*\n(.*?)\n\1@", re.DOTALL | re.IGNORECASE)
+CODEX_SZO = re.compile(r"\bcodex\b|@openai/codex", re.IGNORECASE)
 HERE_STRING = re.compile(r"@(['\"])\s*\n.*?\n\1@", re.DOTALL)
 ENGEDETT_ARG = (['--version'], ['login', 'status'], ['--help'])
 OLVASO = {'grep', 'rg', 'egrep', 'fgrep', 'select-string', 'findstr', 'echo', 'write-output', 'cat', 'type', 'ls', 'dir', 'git',
@@ -43,7 +47,7 @@ def _nev(sz):
 
 
 def _szavak(parancs, powershell):
-    parancs = HERE_STRING.sub(' "" ', HEREDOC.sub(' ', parancs))
+    parancs = HERE_STRING.sub(' "" ', HEREDOC.sub(lambda m: ' ' + m.group(3), parancs))
     parancs = parancs.replace('\r\n', ' ; ').replace('\n', ' ; ').replace('\r', ' ; ')  # a sortörés parancselválasztó
     if powershell:
         parancs = parancs.replace('\\', '/')
@@ -62,13 +66,16 @@ def vizsgal(parancs, powershell=False, melyseg=0):
     """None, ha átmehet; egyébként a magyar elutasító üzenet."""
     if melyseg > 3 or not re.search(r'codex', parancs, re.IGNORECASE):
         return None
+    for m in list(SHELL_HEREDOC.finditer(parancs)) + list(IEX_HERESTRING.finditer(parancs)):
+        if CODEX_SZO.search(m.group(m.lastindex)):
+            return UZENET % 'Shellnek (bash, sh, powershell, iex) átadott heredoc/here-string codex hívással nem engedett.'
     try:
         szavak = _szavak(parancs, powershell)
     except ValueError:
-        return None
+        return UZENET % 'A parancs nem elemezhető (nem záródó idézőjel), a `codex` említése miatt elutasítva.'
     szeg = []
     for sz in szavak + [';']:
-        if set(sz) <= SEP:
+        if sz and set(sz) <= SEP:
             if szeg:
                 u = vizsgal_szegmens(szeg, powershell, melyseg)
                 if u:

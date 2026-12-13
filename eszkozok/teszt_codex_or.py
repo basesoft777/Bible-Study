@@ -30,6 +30,18 @@ class Kapu(unittest.TestCase):
         self.assertIsNotNone(co.vizsgal('& codex exec x', powershell=True))
         self.assertIsNotNone(co.vizsgal('powershell -Command "codex exec x"'))
 
+    def test_heredoc_es_hibas_idezet(self):
+        for p in ('cat <<EOF > k.md && codex exec x\nszoveg\nEOF', 'bash <<EOF\ncodex exec x\nEOF', 'sh <<\'X\'\ncd a; codex exec x\nX',
+                  'codex exec "x', "codex exec 'x", 'echo "a\ncodex exec'):
+            self.assertIsNotNone(co.vizsgal(p), p)
+        self.assertIsNotNone(co.vizsgal("iex @'\ncodex exec x\n'@", powershell=True))
+        self.assertIsNotNone(co.vizsgal('codex exec "" ; codex exec x'))
+
+    def test_heredoc_ertelmes_atmegy(self):
+        for p in ('cat <<EOF > k.md\ncodex exec x\nEOF', 'git commit -F - <<EOF\nF241: codex exec szabaly\nEOF',
+                  'python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py <<EOF\nx\nEOF'):
+            self.assertIsNone(co.vizsgal(p), p)
+
     def test_allow(self):
         for p in ('python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py', 'codex --version', 'codex login status', 'codex --help',
                   'cd D:/x && python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py', 'git log\npython eszkozok/codex_biralat.py --kerdes k.md --fajl a.py',

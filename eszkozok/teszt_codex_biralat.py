@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """teszt_codex_biralat.py -- a codex_biralat.py egységtesztje (a codex hívás mockolt). Futtatás: python eszkozok/teszt_codex_biralat.py"""
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -145,9 +146,69 @@ class Proba(unittest.TestCase):
         with self.assertRaises(cb.Megall):
             cb.feloldott(p, lambda n: None, 'linux')
 
+    def test_json_flag_a_parancsban(self):
+        self.assertIn('--json', cb.codex_parancs('T', 'V'))
+
+    def test_parameter_ellenorzes(self):
+        for m in ('a b', 'x&calc', 'm"1', 'x;y', ''):
+            with self.assertRaises(cb.Megall, msg=m):
+                cb.ellenoriz_parameterek(m, None)
+        for e in ('extreme', 'high&x', ''):
+            with self.assertRaises(cb.Megall, msg=e):
+                cb.ellenoriz_parameterek(None, e)
+        cb.ellenoriz_parameterek('gpt-6.3-astra', 'xhigh')
+        cb.ellenoriz_parameterek(None, None)
+
+    def test_tiltolista_git_es_local(self):
+        for f in ('.git/config', 'a/.git/HEAD', '.claude/settings.local.json'):
+            self.assertTrue(cb.tiltott(f), f)
+        self.assertFalse(cb.tiltott('.gitignore'))
+
+    def test_szabad_ut(self):
+        ut = os.path.join(self.repo, 'v.md')
+        self.assertEqual(cb.szabad_ut(ut), ut)
+        open(ut, 'w').close()
+        self.assertEqual(cb.szabad_ut(ut), os.path.join(self.repo, 'v_2.md'))
+
+    def test_kifele_olvasas_esemenyekbol(self):
+        tmp = os.path.join(self.repo, 'tmp')
+        def ev(cmd):
+            return json.dumps({'type': 'item.completed', 'item': {'type': 'command_execution', 'command': cmd}})
+        jsonl = '\n'.join([ev('bash -lc "cat a/x.py"'), ev('bash -lc "cat ../kint/jelzo.txt"'), ev('type ..\\\\kint\\\\b.txt'),
+                           ev('cat C:/Windows/win.ini'), ev('cat /etc/passwd'), ev('cat ' + tmp.replace('\\', '/') + '/a/x.py'),
+                           'nem json', json.dumps({'type': 'agent_message', 'text': 'Kész.'})]).encode('utf-8')
+        ki = cb.kifele_olvasas(jsonl, tmp)
+        self.assertTrue(any('jelzo.txt' in k for k in ki), ki)
+        self.assertTrue(any('b.txt' in k for k in ki), ki)
+        self.assertTrue(any('win.ini' in k for k in ki), ki)
+        self.assertIn('/etc/passwd', ki)
+        self.assertFalse(any('x.py' in k for k in ki), ki)
+        self.assertEqual(cb.kifele_olvasas(ev('bash -lc "cat a/x.py"').encode(), tmp), [])
+
+    def test_kifele_olvasas_fejlecben_es_kilepeskod(self):
+        def hamis(parancs, **kw):
+            open(parancs[parancs.index('-o') + 1], 'w', encoding='utf-8').write('VÁLASZ\n')
+            return type('R', (), {'returncode': 0, 'stderr': b'', 'stdout': json.dumps(
+                {'item': {'command': 'cat ../kint/jelzo.txt'}}).encode()})()
+
+        ki = os.path.join(self.repo, 'o2.md')
+        args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=ki, modell=None, effort=None)
+        _, kifele = cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
+        self.assertTrue(kifele)
+        sorok = open(ki, encoding='utf-8').read().split('\n')
+        self.assertTrue(sorok[0].startswith('KÜLSŐ VÉLEMÉNY'))
+        self.assertTrue(sorok[1].startswith('KIFELÉ-OLVASÁS: '))
+        self.assertIn('VÁLASZ', sorok)
+        orig = cb.futtat
+        cb.futtat = lambda a: (ki, kifele)
+        try:
+            self.assertEqual(cb.main(['--kerdes', self.kerdes, '--fajl', 'a/x.py']), 3)
+        finally:
+            cb.futtat = orig
+
     def test_alap_ki(self):
         import datetime
-        self.assertEqual(cb.alap_ki(['a/Ez a.py'], datetime.date(2026, 12, 13)).replace('\\', '/'), 'naplok/KULSO_CODEX_2026-12-13_Ez_a.md')
+        self.assertEqual(cb.alap_ki(['a/Ez a.py'], datetime.datetime(2026, 12, 13, 21, 5)).replace('\\', '/'), 'naplok/KULSO_CODEX_2026-12-13_2105_Ez_a.md')
 
 
 if __name__ == '__main__':
