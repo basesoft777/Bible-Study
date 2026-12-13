@@ -37,9 +37,9 @@ def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
 
 
 def opus_e(modell):
-    """Igaz, ha a (idézőjel nélküli, kisbetűs) érték `opus`, vagy `opus` szóelem (`claude-opus-5-5`, `opus[1m]`)."""
+    """Igaz, ha a (idézőjel nélküli, kisbetűs) érték `opus`, `opus[…]` vagy `claude-opus-…` (pl. `claude-opus-5-5`, `opus[1m]`)."""
     m = modell.strip().strip('"\'').strip().lower()
-    return m == 'opus' or re.search(r'(?<![a-z0-9])opus(?![a-z0-9])', m) is not None
+    return re.fullmatch(r'(?:claude-)?opus(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m) is not None
 
 
 def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):

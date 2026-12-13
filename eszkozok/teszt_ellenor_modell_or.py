@@ -31,7 +31,8 @@ class EllenorModell(unittest.TestCase):
     def test_teljes_azonosito_es_idezojel(self):
         for m in ('claude-opus-5-5', 'opus[1m]', '"opus"', "'Opus'", 'claude-opus-4-1[1m]'):
             self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', m))[0], m)
-        for m in ('claude-sonnet-5-5', 'sonnet[1m]', '"sonnet"', 'claude-fable-1', 'claude-haiku-4-5', 'opusx'):
+        for m in ('claude-sonnet-5-5', 'sonnet[1m]', '"sonnet"', 'claude-fable-1', 'claude-haiku-4-5', 'opusx',
+                  'notopus', 'sonnet-opus-proba', 'haiku opus', 'claude-sonnet-opus'):
             self.assertIsNotNone(em.feldolgoz(be('fuggetlen-ellenor', m))[0], m)
 
     def test_uzenet_az_agent_nevevel(self):
