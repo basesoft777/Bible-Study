@@ -154,9 +154,31 @@ def verstartomany_e(lista, extra):
     return all(any(k == k2 and c == c2 and abs(v - v2) == 1 for (k2, c2, v2) in l) for (k, c, v) in e)
 
 
+RANGE = re.compile(r'^(.+?) (\d+):(\d+)-(\d+)$')
+
+
+def hely_terkep(elofordulas, az):
+    """K55: {(konyv, fejezet, vers): a motivum helye (igehely-szoveg)} a lap motivumanak tobbverses helyeire."""
+    t = {}
+    for r in elofordulas:
+        if r[0] != az:
+            continue
+        m = RANGE.match(r[1].strip())
+        if m:
+            for v in range(int(m.group(3)), int(m.group(4)) + 1):
+                t[(m.group(1), int(m.group(2)), v)] = r[1].strip()
+    return t
+
+
+def hely_szam(refs, terkep):
+    """K55 (a szerkesztő, 2026-12-13): a többverses hely versei egy helynek szamitanak."""
+    return len({terkep.get(x, x) for x in refs})
+
+
 def szamol_helyszam(ctx):
     hely = []
     for lap, sorok in ctx['lapok'].items():
+        terkep = hely_terkep(ctx['elofordulas'], lap + '-001')
         # (a) a 3. szakasz eset-osszege: "A tablazat N elutasitott ... eset" vs a reszek osszege
         ossz = None
         for i, s in enumerate(sorok, 1):
@@ -202,7 +224,9 @@ def szamol_helyszam(ctx):
                 n_lista = sum(szam_hivatkozasok(u) for u in tagok)
                 n_extra = szam_hivatkozasok(extra) if extra.strip() else 0
                 n_extra += szam_hivatkozasok(extra2) if extra2.strip() else 0
-                if n_extra and n_lista + n_extra != att[szo]:
+                # K55: a hely-szam a motivum helyeit szamolja (a tartomany verse nem kulon hely)
+                refs = hivatkozasok_konyvvel(' , '.join(tagok) + ' , ' + extra + ' , ' + extra2)
+                if n_extra and hely_szam(refs, terkep) != att[szo]:
                     vt = 'igen' if verstartomany_e(lista, (extra.strip() + ' ' + extra2.strip()).strip()) else 'nem'
                     hely.append((lap, i, f'{szo}: sor {n_lista}+{n_extra} nem idezett hely vs attekinto {att[szo]}', i, vt))
         # (c) szavankenti szam: attekinto vs 4.x "A W a motivum N osszovetsegi versében"

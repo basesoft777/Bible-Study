@@ -28,10 +28,12 @@ def darabok(ny, jelek, szo_fn):
         elif d.fajta is JelFajta.MARK_NYIT:
             ki.append(ny.s('s4.p2.jel.mark', vers=d.vers))
         elif d.fajta is JelFajta.ABBR_NYIT:
+            # D23 BDB-ROVIDITES-MAGYARAZAT: az al-szócikk rövidítése a saját címszavát jelenti
+            szo = (lambda: d.cimszo) if d.cimszo is not None else szo_fn
             if d.feloldas is FeloldasFajta.CIMSZO:
-                ki.append(ny.s('s4.p2.jel.abbr.cimszo', szo=szo_fn()))
+                ki.append(ny.s('s4.p2.jel.abbr.cimszo', szo=szo()))
             elif d.feloldas is FeloldasFajta.JAHVE_CIMSZO:
-                ki.append(ny.s('s4.p2.jel.abbr.jahve_cimszo', szo=szo_fn()))
+                ki.append(ny.s('s4.p2.jel.abbr.jahve_cimszo', szo=szo()))
             elif d.feloldas is FeloldasFajta.SZAKSZO:   # F241.Z16, O78
                 ki.append(ny.s('s4.p2.jel.abbr.szakszo', magyarazat=ny.nev('bdb_szakszo', d.szakszo)))
             else:

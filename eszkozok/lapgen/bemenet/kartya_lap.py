@@ -13,8 +13,10 @@ bemeneti réteg része; a kimenet burkolókból (idézet, kézi szöveg) és jel
 """
 import dataclasses
 import re
+import unicodedata
 from typing import Optional, Tuple
 
+import bdb_rovidites
 import szotari_glossza
 
 from lapgen.bemenet import gerinc as gerinc_be
@@ -576,6 +578,11 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
     return ki
 
 
+def _massalhangzok(szo):
+    """A héber szó mássalhangzói (NFD, a pontozás nélkül): a címszavak összevetéséhez."""
+    return ''.join(c for c in unicodedata.normalize('NFD', szo or '') if 'א' <= c <= 'ת')
+
+
 def tartomany_bontas(k, nem_idezett, versek):
     """F241-K55 (D23; a szerkesztő, 2026-12-13: „az ajánlásod szerint”): ha a lap verstartományt listáz (Gal 3:13-14), és a
     szótár annak csak egyik versét nem idézi, az a vers nem külön hely: kikerül a „nem idézi” felsorolásból, és a mondat a
@@ -603,9 +610,17 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     hiv_db = K.hivatkozas_szam(g, st, fa)
     tobb = len(szocikkek) > 1
     app = []
+    hatarok = []   # D23 BDB-ROVIDITES-MAGYARAZAT: (az első bekezdés indexe, a szócikk saját címszava a rövidítéshez)
     for i, sz in enumerate(szocikkek, 1):
+        hatarok.append((len(app), cimszo))
         if tobb:
             szam, cimszo_nyers, arami = g.szocikk_fejcim(st, sz['bdb_id'])
+            if cimszo_nyers and _massalhangzok(cimszo_nyers) != _massalhangzok(cimszo[0].split(' (', 1)[0]):
+                # a több szócikkes szó al-szócikkének rövidítése (ר׳) a saját címszavát jelenti, nem a Strong-szintű
+                # szót (HAMART: a רָעָה szócikkében nem a רַע)
+                hatarok[-1] = (len(app), (bdb_rovidites.cimszo_alak(cimszo_nyers, ''),
+                                          bdb_rovidites.alapbetu(cimszo_nyers),
+                                          Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)))
             keretek = _fejcim_keretek(szam, arami, st, i, len(szocikkek), bool(cimszo_nyers))
             if cimszo_nyers:
                 cimszo_j = Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)
@@ -624,10 +639,11 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
         app.extend(_szakasz_lista(k, strong, sz['szakaszok'], p, elnyelt, hiv_db))
     # a kártya-lánc a régi bekezdéseken (a rövidítés, a Károli-számozás)
     terkep = g.karoli_terkep(st)
-    for elem in app:
+    for n, elem in enumerate(app):
         K.forrasjavitas(elem.bek, st, g.javitasok)
         K.izolal(elem.bek)
-        K.rovidites(elem.bek, cimszo[0], cimszo[1])
+        sajat = next(c for h, c in reversed(hatarok) if h <= n)
+        K.rovidites(elem.bek, sajat[0], sajat[1], sajat[2] if len(sajat) > 2 else None)
         K.szakszavak(elem.bek)
         K.karoli_szamozas(elem.bek, terkep, k.karoli.halmaz(), k.b, strong)
         K.azonosito_kapu(elem.bek)
