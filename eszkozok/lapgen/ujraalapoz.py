@@ -10,7 +10,7 @@ Mit csinál:
    mellett).
 3. **A referencia-tábla** (`naplok/F218_referencia.tsv`) újraírva: a `referencia` sorok a jóváhagyott lap
    (`lexikon/<ID>_{TUDOMANYOS,KIZARASOK}.md`) hash-ei — ez az ismert állapot; a `bemenet` sorok az olvasási naplóból,
-   a hash a fájl sorvég-normalizált tartalmából (`regresszio._olvas` + sha256), és egyeznie kell a naplóéval (különben
+   a hash a fájl sorvég-normalizált tartalmából (`regresszio.olvas` + sha256), és egyeznie kell a naplóéval (különben
    a bemenet a generálás óta változott: megáll). A naplóban nem álló régi bemenet kiesik, az új bekerül; a hash-őr
    kivétele (B51) és a nem fájl olvasás (`-`) nem kerül be. A fejléc: `scope=… | forras=<commit> | ts=<dátum>`.
 4. **Az engedélyfájl** (`naplok/F218_elteres_engedely.tsv`) kiürül: csak a fejléc marad, az új (okhoz kötött) sémával.
