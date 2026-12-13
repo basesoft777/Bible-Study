@@ -216,10 +216,14 @@ def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
     return not any(hordoz(kk, c, v) for kk in konyvek if kk != k)
 
 
-def ok_bdb_konyvfeloldas(gy):
-    """Az F46 könyvfeloldási naplójának nem `csere` sorai (a javaslat a forrásba nem került át), amelyek hibás
-    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll; a listaszám-tapadás osztály nélkül
-    (`konyvfeloldas_kihagy`) és a jelölt hely nélküli, létező forráshelyek nélkül (`konyvfeloldas_szukit`)."""
+# Név szerint nyitott tétel (nem hiba és nem nulla; DT1166): a hely nem eldönthető, ezért nincs javítás, de a számláló sem
+# viseli. Kulcs: ahogy a számláló a találatot írja („<Strong> <forrás-alak>”). A kulcs elavul, ha a hivatkozás kikerül a
+# magyar szövegből: akkor a nyitott sorban sem szerepel.
+KONYVFELOLDAS_NYITOTT = {'H5462 Eccl 12:14': 'DT1166 (egyetlen H5462-token a Prédikátorban; a szócikk a 12:4-et máshol nem idézi)'}
+
+
+def konyvfeloldas_jeloltek(gy):
+    """Az `ok_bdb_konyvfeloldas` összes jelöltje (a hiba és a név szerint nyitott együtt), a napló sorrendjében."""
     f46 = _f46()
     hu = collections.defaultdict(list)
     for (st, _sz), szoveg in bdb_hu(gy).items():
@@ -241,6 +245,19 @@ def ok_bdb_konyvfeloldas(gy):
                 continue
             ki.append('%s %s' % (r['strong'], r['forras_alak']))
     return ki
+
+
+def ok_bdb_konyvfeloldas(gy):
+    """Az F46 könyvfeloldási naplójának nem `csere` sorai (a javaslat a forrásba nem került át), amelyek hibás
+    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll; a listaszám-tapadás osztály nélkül
+    (`konyvfeloldas_kihagy`), a jelölt hely nélküli, létező forráshelyek nélkül (`konyvfeloldas_szukit`) és a név szerint
+    nyitott tétel nélkül (`KONYVFELOLDAS_NYITOTT`, DT1166; `nyitott_bdb_konyvfeloldas`)."""
+    return [j for j in konyvfeloldas_jeloltek(gy) if j not in KONYVFELOLDAS_NYITOTT]
+
+
+def nyitott_bdb_konyvfeloldas(gy):
+    """A név szerint nyitott tételek (nem hiba és nem nulla, külön sor), ha a hibás hivatkozás még áll a magyar szövegben."""
+    return [j for j in konyvfeloldas_jeloltek(gy) if j in KONYVFELOLDAS_NYITOTT]
 
 
 def _heber_tokenek(s):
@@ -595,7 +612,7 @@ def kivetel_szetvalaszt(talalat, kulcsok):
 
 
 # Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tma).
-NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere}
+NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere, 'BDB-KONYVFELOLDAS': nyitott_bdb_konyvfeloldas}
 
 
 def main():

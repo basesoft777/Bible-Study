@@ -507,6 +507,13 @@ adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4955|2|mint az (fűszerek) égetései; vö. √	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	Thayer|G0647|sz4|a helyen, We egy ilyennek a másolata.	szotari_jel
 adat/szotar_hu_javitas.tsv	Thayer|G3857|sz2|Delitzsch, We lag das Paradies?	szotari_jel
+adat/szotar_hu_javitas.tsv	BDB|H3063|11|Jóel 4:30	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H4480|20|1Sám 24:28	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5186|13|2Sám 9:15	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5930|2|2Móz 29:28	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H7725|50|3Móz 5:33	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H8319|2|3Móz 2:15-16	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0215|7|Jób 42:24	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1369|3|2Móz 9:16	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1389|5|Józs 4:18	BDB-KONYVFELOLDAS
@@ -521,6 +528,12 @@ adat/szotar_hu_javitas.tsv	BDB|H5352|9|Józs 4:21	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5591|2|Jóel 1:4	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H6605|12|2Móz 39:9	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7043|13|2Móz 21:27	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H3063|11|BDB3477||1|4:30	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H4480|20|||1|24:28	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5186|13|BDB5153||1|9:15	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5930|3|BDB6072||1|29:28	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H7725|50|BDB8502||1|5:33	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H8319|2|BDB9046||1|2:15	BDB-KONYVFELOLDAS
 adat/bdb_forras_javitas.tsv	H0215|7|BDB236||1|42:24	BDB-KONYVFELOLDAS
 adat/bdb_forras_javitas.tsv	H1369|3|BDB1466||1|9:16	BDB-KONYVFELOLDAS
 adat/bdb_forras_javitas.tsv	H1389|5|BDB1452||1|4:18	BDB-KONYVFELOLDAS

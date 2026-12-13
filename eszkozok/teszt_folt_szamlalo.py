@@ -275,6 +275,16 @@ class KonyvfeloldasSzukitAdatTeszt(unittest.TestCase):
         self.assertEqual(marad, self.MARAD)
 
 
+class KonyvfeloldasNyitottTeszt(unittest.TestCase):
+    """F241 (DT1165 (a) kiterjesztése, DT1166): a 7 javított tétel kiesik a számlálóból, a H5462 név szerint nyitott."""
+
+    def test_nulla_hiba_egy_nyitott(self):
+        fo, kivett, _ = FS.kivetel_szetvalaszt(FS.ok_bdb_konyvfeloldas(GYOKER), FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'))
+        self.assertEqual((fo, len(kivett)), ([], 279))
+        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
+        self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
+
+
 class KivetelTeszt(unittest.TestCase):
     """DT-F241x/y (F241-K43/K44): a kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93). A kivételes találat nem számít a fő
     értékbe, de a kivételszám kiíródik; az elavult kivétel külön sor. A régi kóddal (kivétel nélkül) bukik."""
