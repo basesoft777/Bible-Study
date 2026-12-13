@@ -263,6 +263,59 @@ class MasikNyelv(unittest.TestCase):
                         if not sor.strongok:
                             self.assertIsNone(sor.kiejtes)
 
+    def test_sece_g5351_h2254_a_destroy_jelentest_hasznalja(self):
+        """A B28 G5351–H2254 pár a H2254B „to destroy” alsorra mutat; a javítás csak erre a párra érvényes."""
+        m, b = modell('HAMART-001')
+        gorog = next(r for r in m.nyelvek if r.nyelv is sz.Nyelv.GOROG)
+        tabla = {t.szo.strong.kod: t for t in gorog.sece.tablak}
+        self.assertIn('B81', {o.b_id for o in b.olvasasi_naplo()})
+
+        def jelentessel(strong_kod, masik_kod):
+            for sor in tabla[strong_kod].sorok or ():
+                for strong, jelentes in zip(sor.strongok, sor.jelentesek):
+                    if strong.kod == masik_kod:
+                        return szoveg(jelentes.magyar)
+            self.fail(f"Nincs {strong_kod}–{masik_kod} SECE-sor")
+
+        self.assertEqual(jelentessel('G5351', 'H2254'), 'elpusztítani')
+        self.assertEqual(jelentessel('G1311', 'H2254'), 'elpusztítani')
+        # A G5356–H2256 pár a forrásolt crosswalk szerint a H2256D pusztulás-alsor.
+        self.assertEqual(jelentessel('G5356', 'H2256'), 'pusztulás')
+        # A Bír 16:7–8 G1311–H2717 tokenjei a kiszáradás jelentést támogatják.
+        self.assertEqual(jelentessel('G1311', 'H2717'), 'kiszáradni')
+        # A G5351 másik héber megfelelőjét nem érinti a H2254-re célzott javítás.
+        self.assertEqual(jelentessel('G5351', 'H1238'), 'kiüríteni')
+        # Az azonos H2254 partnerkód sem elég: a javítás csak a forrásolt G párokra vonatkozik.
+        from lapgen.szamitas import szotari_sece
+        f = sz._Forrasok(b, MotivumId('HAMART-001'))
+        g1195 = Strong('G1195')
+        g1195_sece = szotari_sece.szamit(f, False, (g1195,), (g1195,))
+        g1195_tablak = {t.szo.strong.kod: t for t in g1195_sece.tablak}
+        g1195_tabla = g1195_tablak['G1195']
+        h2254_sor = next(sor for sor in g1195_tabla.sorok or ()
+                         if any(st.kod == 'H2254' for st in sor.strongok))
+        h2254_jelentes = next(szoveg(jelentes.magyar) for st, jelentes in
+                              zip(h2254_sor.strongok, h2254_sor.jelentesek) if st.kod == 'H2254')
+        self.assertEqual(h2254_jelentes, 'zálogba venni')
+
+    def test_sece_g5590_h2416_elet_alsort_valaszt(self):
+        """A három pontos G5590–H2416 Macula-tanú a B15 H2416E élet alsorát támogatja."""
+        m, _b = modell('ANTROP-001')
+        gorog = next(r for r in m.nyelvek if r.nyelv is sz.Nyelv.GOROG)
+        tabla = next(t for t in gorog.sece.tablak if t.szo.strong.kod == 'G5590')
+        sor = next(s for s in tabla.sorok or () if any(x.kod == 'H2416' for x in s.strongok))
+        i = next(i for i, x in enumerate(sor.strongok) if x.kod == 'H2416')
+        self.assertEqual(szoveg(sor.jelentesek[i].magyar), 'élet')
+
+    def test_sece_heberes_homografok_kozt_tanuzott_arami_jelolt_is_megmarad(self):
+        """A רוּחַ H7306/H7307/H7308 jelöltjei megmaradnak; H7308-at Dán 5:12 és 6:4 tokenje tanúsítja."""
+        m, _b = modell('ANTROP-001')
+        gorog = next(r for r in m.nyelvek if r.nyelv is sz.Nyelv.GOROG)
+        tabla = next(t for t in gorog.sece.tablak if t.szo.strong.kod == 'G4151')
+        sor = next(s for s in tabla.sorok if any(x.kod in ('H7306', 'H7307', 'H7308') for x in s.strongok))
+        alakazonos_jeloltek = {x.kod for x in sor.strongok if x.kod in ('H7306', 'H7307', 'H7308')}
+        self.assertEqual(alakazonos_jeloltek, {'H7306', 'H7307', 'H7308'})
+
     def test_a_kiirt_gorog_alak_gepi_atirasa(self):
         """A szótári alaktól eltérő, forrásban kiírt görög alak kiejtése a kiírt alak gépi átírásából jön."""
         from lapgen.bemenet import szavak
@@ -347,7 +400,7 @@ class NyelviHatterGorog(unittest.TestCase):
         """A két mintalap görög 4.8 pontja: a bevezető és az eset igaz mondata; a régi hamis mondatok („nem ad
         adatot”, „csak az alapigére utal”) és a fájlnév, a Strong-szám, a nyers modul-szöveg nem áll a lapon."""
         for azonosito, mondat in (('HAMART-001', 'Az LSJ-szótárból itt csak a szó eredete szerepel.'),
-                                  ('ISTENTISZT-001', 'a rokon szavak közül ezekhez van LSJ-szócikk')):
+                                  ('ISTENTISZT-001', 'a felsorolt rokon szó LSJ-szócikke')):
             eredmeny = fo.lap_keszit(kozos.GYOKER, MotivumId(azonosito))
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
             gorog = next(i for i, s in enumerate(sorok) if s.startswith(('### Görög szavak', '### Görög szó')))
@@ -360,6 +413,40 @@ class NyelviHatterGorog(unittest.TestCase):
             self.assertFalse([s for s in pont if 'LSJ_teljes' in s or 'Middle voice' in s or 'G2564' in s
                               or 'nem ad adatot' in s or 'alapigére utal' in s or 'laphoz' in s])
             self.assertTrue({'B25', 'B26', 'B37', 'B77'} <= {o.b_id for o in eredmeny.naplo})
+
+    def test_rokon_lsj_mondat_szama_egyezik_a_lista_hosszaval(self):
+        """Egy rokon LSJ-szóhoz egyes számú mutató kell; több tételnél megmarad a többes szám."""
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+        szo = ny.s('s4.p8.gorog.nincs')
+        egy = szoveg(ny.s('s4.p8.gorog.rokon.egy', rokon=(szo,)))
+        tobb = szoveg(ny.s('s4.p8.gorog.rokon', rokon=(szo, szo)))
+        self.assertIn('a felsorolt rokon szó LSJ-szócikke', egy)
+        self.assertIn('ezekhez van LSJ-szócikk', tobb)
+
+    def test_a_megjelenito_a_rokon_lista_hossza_szerint_valaszt_sablont(self):
+        """A valódi választó (`_gorog_hatter`): egy rokon szónál az egyes számú, két rokon szónál a többes számú
+        LSJ-mondat áll, és minden rokon szó megjelenik (a sablont nem közvetlenül hívjuk)."""
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szamitas.szotari_tipusok import Szo
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+        def hatter_sorai(rokon):
+            resz = SimpleNamespace(gorog_hatter=sz.GorogHatter(fajta=sz.HatterFajta.ROKON, szulok=(), rokon=rokon))
+            iro = Lapiro()
+            md_szocikkek._gorog_hatter(iro, ny, resz)
+            return '\n'.join(s.szoveg for s in iro.kesz())
+
+        egy_szo, masik_szo = Szo(Strong('G2564'), None, None), Szo(Strong('G1941'), None, None)
+        egy = hatter_sorai((egy_szo,))
+        self.assertIn('a felsorolt rokon szó LSJ-szócikke', egy)
+        self.assertNotIn('ezekhez van LSJ-szócikk', egy)
+        self.assertIn('G2564', egy)
+        tobb = hatter_sorai((egy_szo, masik_szo))
+        self.assertIn('ezekhez van LSJ-szócikk', tobb)
+        self.assertNotIn('a felsorolt rokon szó LSJ-szócikke', tobb)
+        self.assertIn('G2564', tobb)
+        self.assertIn('G1941', tobb)
 
 
 class NyelviHatterHeber(unittest.TestCase):
@@ -489,6 +576,63 @@ class ReszlegesRegresszio(unittest.TestCase):
         _jelentes, kint, _h = regresszio.osszevet('TUDOMANYOS', regi, uj, [])
         self.assertGreater(len(kint), 0)
         self.assertNotIn('4. Szótári háttér', self._eredeti)   # az S8b óta a 4. szakasz egészben mérődik
+
+
+class AlsorHibak(unittest.TestCase):
+    """A héber homonim-alsor jelentése (B15 entry_id): a rossz bemenet hangosan bukik, a hiányt és az elavulást a
+    `jelentes_alsor` az állapotba jelzi (a `jelentes` testvér mintájára)."""
+
+    def _forrasok(self, rovid):
+        """Egy _Forrasok, amelynek rövid-jelentés forrása a megadott helyettes; a többi mező nem kell."""
+        _m, b = modell('HAMART-001')
+        f = object.__new__(sz._Forrasok)
+        f.b, f.rovid, f.allapot = b, rovid, sz.ForditasAllapot()
+        return f, b
+
+    class _Helyettes:
+        def __init__(self, rovid):
+            self._rovid = rovid
+
+        def heber_entry_jelentes(self, strong, entry_id):
+            return self._rovid
+
+    def test_gorog_strong_alsorhoz_hibat_ad(self):
+        _m, b = modell('HAMART-001')
+        with self.assertRaisesRegex(BemenetHiba, 'héber alsorhoz héber Strong'):
+            motivum_be.rovid_jelentes(b).heber_entry_jelentes(Strong('G1311'), 'H2254B')
+
+    def test_nem_letezo_alsor_hibat_ad(self):
+        _m, b = modell('HAMART-001')
+        rovid = motivum_be.rovid_jelentes(b)
+        self.assertIsNotNone(rovid.heber_entry_jelentes(Strong('H2254'), 'H2254B').magyar)
+        with self.assertRaises(BemenetHiba):
+            rovid.heber_entry_jelentes(Strong('H2254'), 'H2254Z')
+
+    def test_hianyzo_magyar_alsor_hianyzik_jelzest_ad(self):
+        _m, b = modell('HAMART-001')
+        strong = Strong('H2254')
+        angol = b.forrasszoveg('B15', 'glossza_en', 'to destroy', strong)
+        f, _ = self._forrasok(self._Helyettes(motivum_be.Rovid(None, angol)))
+        jelentes = f.jelentes_alsor(strong, 'H2254B')
+        self.assertIsNone(jelentes.magyar)
+        self.assertIsNotNone(jelentes.angol)
+        self.assertEqual([j.fajta for j in f.allapot.tetelek()], [sz.ForditasFajta.HIANYZIK])
+
+    def test_elavult_alsor_elavult_jelzest_ad(self):
+        _m, b = modell('HAMART-001')
+        strong = Strong('H2254')
+        magyar = b.forrasszoveg('B15', 'glossza_hu', 'elpusztítani', strong)
+        f, _ = self._forrasok(self._Helyettes(motivum_be.Rovid(magyar, None, True)))
+        jelentes = f.jelentes_alsor(strong, 'H2254B')
+        self.assertTrue(jelentes.elavult)
+        self.assertEqual([j.fajta for j in f.allapot.tetelek()], [sz.ForditasFajta.ELAVULT])
+
+    def test_rendes_alsor_nem_jelez(self):
+        _m, b = modell('HAMART-001')
+        f = sz._Forrasok(b, MotivumId('HAMART-001'))
+        jelentes = f.jelentes_alsor(Strong('H2254'), 'H2254B')
+        self.assertEqual(szoveg(jelentes.magyar), 'elpusztítani')
+        self.assertEqual(f.allapot.tetelek(), ())
 
 
 if __name__ == '__main__':

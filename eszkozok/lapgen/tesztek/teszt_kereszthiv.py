@@ -408,6 +408,46 @@ class Indoklas(unittest.TestCase):
 
 
 class CimkeIsmetles(unittest.TestCase):
+    def test_a_teljes_cimke_kifejezett_ismetlese(self):
+        self.assertTrue(KB.cimke_tartalom_ismetles(
+            'csak tematikus párhuzam, lexikai kapcsolat nélkül',
+            'A megállapítás: Csak tematikus párhuzam – lexikai kapcsolat nélkül.'))
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'csak tematikus párhuzam, lexikai kapcsolat nélkül',
+            'Csak tematikus párhuzam: van lexikai kapcsolat.'))
+
+    def test_a_szetszort_reszszavak_nem_ismetelnek_allitast(self):
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'a Károli mélység-szava más szót fordít',
+            'A Károli „mélyede” szava fordítása valaminek. Az örvény mélységek fordítása.'))
+        self.assertFalse(KB.cimke_tartalom_ismetles(
+            'csak az egyik szó vagy más szó áll a versben',
+            'A héber szópár egy versben áll, a görög szópár nélkül; más szó is szerepel.'))
+        from lapgen import szerkezet
+        cimke = 'fizikai pusztítás, nem erkölcsi megromlás'
+        indok = 'Fizikai pusztítás: a vers leírja az eseményt.'
+        self.assertTrue(szerkezet._ismetli(cimke, cimke + ': indoklás'))
+        self.assertTrue(szerkezet._ismetli(
+            'a formula nincs a versben', 'Nincs meg a formula a versben: indoklás'))
+
+    def test_a_kimeneti_kapu_a_regi_kalibralt_szabalyt_hasznalja(self):
+        """A kimeneti kapu (`szerkezet._ismetli`) a régi, kalibrált kezdetszabályt tartja: a címke első két szavának
+        egyezése az indoklás elején elnyomja a címkét (a generátoroldali közös szabály ezt nem teszi)."""
+        from lapgen import szerkezet
+        cimke = 'fizikai pusztítás, nem erkölcsi megromlás'
+        indok = 'Fizikai pusztítás: a vers leírja az eseményt.'
+        self.assertTrue(szerkezet._ismetli(cimke, indok))
+
+    def test_a_generator_a_regi_kalibralt_cimkeismetlest_hasznalja(self):
+        """A generátor (`kereszthiv.cimke_ismetles`) a régi kezdetszabályt tartja, egyezően a kimeneti kapuval: a címke
+        első két szavának egyezése az indoklás elején elnyomja a címkét; a közös `cimke_ismetles.elejen` ezt nem tenné."""
+        from lapgen import cimke_ismetles, szerkezet
+        cimke = 'fizikai pusztítás, nem erkölcsi megromlás'
+        indok = 'Fizikai pusztítás: a vers leírja az eseményt.'
+        self.assertFalse(cimke_ismetles.elejen(cimke, indok))
+        self.assertTrue(KB.cimke_ismetles(cimke, indok))
+        self.assertEqual(KB.cimke_ismetles(cimke, indok), szerkezet._ismetli(cimke, indok))
+
     def test_hn02_a_cimke_nem_ismetlodik(self):
         """HN-02: „A formula nincs a versben: Nincs meg a formula a versben…” — a cellában csak az indoklás áll."""
         self.assertTrue(KB.cimke_ismetles('a formula nincs a versben',

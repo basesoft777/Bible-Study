@@ -417,6 +417,7 @@ class HorgonnyalIllesztett(unittest.TestCase):
         k = type('K', (), {})()
         k.g, k.motivum_versek, k.igehely = self._G(), set(), Igehely
         k.versek = lambda _szotar: k.motivum_versek
+        k.b = type('B', (), {'forrasszoveg': lambda self, _bid, _mezo, szoveg, _strong: szoveg})()
         return k
 
     def test_a_kibontott_horgonnyal_szakasz_jeloles_nelkul_all(self):
@@ -431,6 +432,76 @@ class HorgonnyalIllesztett(unittest.TestCase):
         idezet = ki[0].adat[2]
         self.assertEqual(idezet.idezet_szoveg(), szoveg)
         self.assertNotIn('horgony', idezet.idezet_szoveg())
+        self.assertEqual(ki[0].adat[1].reszek, (szoveg,))
+
+    def test_a_kesobbi_pelda_nem_lesz_a_kibontott_pont_jelentese(self):
+        from lapgen.bemenet import kartya_lap as KL
+        kk = ('BDB125', '-/1/-')
+        p = type('P', (), {'hordozo': {kk}, 'celok': {}})()
+        hu = ('1 egyes szám: úr, gazda (1) emberekre vonatkozóan: '
+              'a háztartás felügyelője 1Móz 45:8; ׳הָא ׳י צֻבָאוֺת, korábban Ézs 1:24')
+        ki = KL._szakasz_lista(self._k(), type('S', (), {'kod': 'H0113'})(),
+                               [(kk, '1', hu, '', 'illeszkedik')], p, {}, {})
+        self.assertEqual(ki[0].adat[1].reszek, ('úr, gazda',))
+        self.assertEqual(ki[0].adat[2].idezet_szoveg(), hu[2:])
+
+
+class BdbOlvasoiMorfoGlossza(unittest.TestCase):
+    def test_a_pontcim_es_az_olvasoi_sor_ugyanazt_a_forrasglosszát_kapja(self):
+        from lapgen.bemenet import kartya_lap as KL
+
+        class G:
+            def cimke_nyers(self, _szotar, _strong, _kulcs):
+                return ''
+
+            def jel(self, _szotar, _strong, kulcs, prozai=False):
+                return kulcs[1]
+
+        class B:
+            def forrasszoveg(self, _bid, _mezo, szoveg, _strong):
+                return szoveg
+
+        k = type('K', (), {'g': G(), 'b': B(), 'igehely': lambda self, hely: hely})()
+        strong = type('S', (), {'kod': 'H0559'})()
+        kk = ('BDB559', "Hiph'il/-/-")
+        hu = "Hiph\x60il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17"
+        sz = {'bdb_id': kk[0], 'fej': None, 'szakaszok': [(kk, "Hiph\x60il", hu, '', 'illeszkedik')],
+              'elavult': set()}
+        p = type('P', (), {'vers_pont': [], 'pont_nelkul': [], 'gyenge': {}, 'eros': set(),
+                           'hordozo': set(), 'nem_idezett': [], 'tartomanyban': []})()
+        sorok, *_ = KL._olvasoi(k, strong, ([sz], {}), p, {})
+        self.assertEqual(sorok[0].glossza.reszek, ('kijelenteni, ünnepélyesen elismerni',))
+
+
+class SzakaszGlosszaAgak(unittest.TestCase):
+    """A `_szakasz_glossza` futam-ága és a kibontott pont címe: a `4f67d2b4b` morfo-tartaléka a futam-ágban és a
+    kibontott címben is él; a `3e0dbe07b` szűkítése a kibontott címben nem enged tetszőleges alak utáni szót."""
+
+    def test_futam_agi_morfo_glossza_zarojeles_eredet_utan(self):
+        from lapgen.bemenet import kartya_lap as KL
+        hu = 'Haph`el (óarámi האבד Lzb^205) elpusztítani: imperfectum 2. hímnemű egyes szám אַלתְּֿהוֺבֵד'
+        self.assertEqual(KL._szakasz_glossza('Haph`el', '', hu, False), 'elpusztítani')
+
+    def test_futam_agi_morfo_glossza_alaklista_cimkeje_utan(self):
+        from lapgen.bemenet import kartya_lap as KL
+        hu = 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17'
+        self.assertEqual(KL._szakasz_glossza('Hiph`il', '', hu, False), 'kijelenteni, ünnepélyesen elismerni')
+
+    def _kibontott(self, jel, hu):
+        from lapgen.bemenet import kartya_lap as KL
+        kk = ('BDB1', '-/1/-')
+        k = HorgonnyalIllesztett()._k()
+        p = type('P', (), {'hordozo': {kk}, 'celok': {}})()
+        ki = KL._szakasz_lista(k, type('S', (), {'kod': 'H0001'})(), [(kk, jel, hu, '', 'illeszkedik')], p, {}, {})
+        return ki[0].adat[1]
+
+    def test_kibontott_cim_nem_veszi_a_kesobbi_alak_utani_szot(self):
+        # a szűkítés nélkül (régi `_szakasz_glossza`) a címglossza „mint” lenne
+        self.assertIsNone(self._kibontott('Qal', 'Qal perfectum אָחַז 2Móz 15:14; — mint ׳פ gutturális'))
+
+    def test_kibontott_cim_morfo_aga(self):
+        cim = self._kibontott('Hiph`il', 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17')
+        self.assertEqual(cim.reszek, ('kijelenteni, ünnepélyesen elismerni',))
 
 
 class TiltottFordulat(unittest.TestCase):
@@ -597,6 +668,55 @@ class Thayer(unittest.TestCase):
                         mert += 1
                         self.assertNotIn(angol[:40], lap, '%s %s#%s' % (azonosito, kod, r['sorszam']))
         self.assertGreater(mert, 0)
+
+
+class HelyeinCimke(unittest.TestCase):
+    """DT-F241k (F241-K38): a „A motívum helyein:” címke akkor is áll, ha csak tartomány vagy pont nélküli hely van;
+    az „egyiket sem idézi” csak akkor, ha a szótár a motívum egyik versét sem idézi."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen import bemenet
+        cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+
+    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=()):
+        import types
+        from lapgen.megjelenites.md import kartya as md_kartya
+        from lapgen.megjelenites.md.iro import Lapiro
+        k = types.SimpleNamespace(helyein=helyein, nem_idezett=nem_idezett, tartomanyban=tartomanyban,
+                                  pont_nelkul=pont_nelkul)
+        iro = Lapiro()
+        md_kartya._helyein(iro, self.ny, k)
+        return iro.kesz()[0].szoveg
+
+    def test_csak_pont_nelkul(self):
+        sor = self._sor(pont_nelkul=(_igehely('1Móz 2:7'),))
+        self.assertTrue(sor.startswith('**A motívum helyein:**'), sor)
+        self.assertNotIn('egyiket sem idézi', sor)
+        self.assertIn('A szótár idézi a verset', sor)
+
+    def test_csak_tartomanyban(self):
+        sor = self._sor(tartomanyban=(_igehely('1Móz 2:7'),))
+        self.assertTrue(sor.startswith('**A motívum helyein:**'), sor)
+        self.assertNotIn('egyiket sem idézi', sor)
+        self.assertIn('verstartomány', sor)
+
+    def test_csak_nem_idezett_megtartja_az_ures_sort(self):
+        sor = self._sor(nem_idezett=(_igehely('1Móz 2:7'),))
+        self.assertIn('egyiket sem idézi', sor)
+        self.assertIn('A szótár nem idézi:', sor)
+
+    def test_minden_ures(self):
+        self.assertEqual(self._sor(), '**A motívum helyein:** a szótár egyiket sem idézi.')
+
+    def test_helyein_es_pont_nelkul_egy_cimke(self):
+        import types
+        from lapgen.szamitas.kartya import PontFajta
+        nev = types.SimpleNamespace(fajta=PontFajta.CSAK_ALAKKENT, szocikk_sorszam=None, bizonytalan=())
+        cs = types.SimpleNamespace(versek=(_igehely('1Móz 1:1'),), nevek=(nev,))
+        sor = self._sor(helyein=(cs,), pont_nelkul=(_igehely('1Móz 2:7'),))
+        self.assertEqual(sor.count('**A motívum helyein:**'), 1, sor)
+        self.assertNotIn('egyiket sem idézi', sor)
 
 
 class KetesPont(unittest.TestCase):

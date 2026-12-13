@@ -114,6 +114,22 @@ class Szamlalok(unittest.TestCase):
             szamok = [o.versszam for o in modell.okok]
             self.assertEqual(szamok, sorted(szamok, reverse=True), azonosito)
 
+    def test_okpelda_kononi_rendben_a_negy_mintalapon(self):
+        """A csoportos sor látható helye egyik próbalapnál sem írhatja felül az okpéldák saját igehelyének sorrendjét."""
+        from lapgen.bemenet.konyvek import b63_konyvek
+        from lapgen.szoveg import kiiras
+        for azonosito in (*MINTALAPOK, 'ANTROP-001'):
+            korny = _Korny(azonosito)
+            modell = SZ.szamit(korny)
+            konyvek = b63_konyvek(korny.b)
+            for ok in modell.okok:
+                self.assertEqual(ok.peldak, tuple(sorted(ok.peldak, key=konyvek.kanoni_kulcs)),
+                                 '%s: %r' % (azonosito, ok.ok))
+            if azonosito == 'ANTROP-001':
+                cel = next(ok for ok in modell.okok
+                           if kiiras(ok.ok).szoveg == 'csak az egyik szó vagy más szó áll a versben')
+                self.assertEqual([h.kod for h in cel.peldak], ['1Kir 1:12', '1Kir 1:29'])
+
 
 class Jeloles(unittest.TestCase):
     def test_a_tsk_sornak_nincs_jegyzete(self):
@@ -362,6 +378,14 @@ class Mondatkezdo(unittest.TestCase):
 
 
 class Lap(unittest.TestCase):
+    def test_antrop_osszesito_ok_cellahoz_van_olvasoi_nev(self):
+        """Az ANTROP összesítő kizárási címkéje megjelenik; a belső „összesítő sor” jelölés nem szivárog ki."""
+        sorok = _szakasz('ANTROP-001')
+        cellak = [lathato for lathato, _teljes in sorok
+                  if 'Csak az egyik szó vagy más szó áll a versben' in lathato]
+        self.assertTrue(cellak, 'az ANTROP-001 összesítő okcímkéje hiányzik a 3. szakaszból')
+        self.assertTrue(all('összesítő sor' not in lathato for lathato in cellak))
+
     def test_ism_a_3_szakasz_utal_nem_ismetel(self):
         """DT872: a „3. Kizárt és vizsgált helyek” szakasz végi „Negatív kritérium” bekezdése helyett utalás áll a
         lap eleji meghatározásra, a szakasz elején (az okok táblája előtt)."""

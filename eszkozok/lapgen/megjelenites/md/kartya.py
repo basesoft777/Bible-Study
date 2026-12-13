@@ -144,6 +144,9 @@ def _helyein(iro, ny, kartya):
         csop = tuple(ny.s('s4.p2.helyein.csoport', versek=_versek(ny, c.versek),
                           nevek=tuple(_pont_nev(ny, n) for n in c.nevek)) for c in kartya.helyein)
         reszek = [ny.s('s4.p2.helyein', csoportok=csop)]
+    elif kartya.tartomanyban or kartya.pont_nelkul:
+        # DT-F241k (F241-K38): ha a szótár idézi a verset, de nincs jelentéspontos hely, nem áll a „egyiket sem idézi”
+        reszek = [ny.s('s4.p2.helyein.cimke')]
     else:
         reszek = [ny.s('s4.p2.helyein.ures')]
     for kulcs, versek in (('nem_idezi', kartya.nem_idezett), ('tartomany', kartya.tartomanyban),

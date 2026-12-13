@@ -33,7 +33,7 @@ def vegyes_cim_nelkul(jel, szoveg):
     return szoveg or ''
 
 
-_GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[֐-׿יִ-ﭏ]|\s(?:l\.|vö\.|ld\.|stb\.)(?:\s|$)|\s(?:J|E|P|D)\b')
+_GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[֐-׿יִ-ﭏ](?![֐-׿יִ-ﭏ]*\s*\+)|\s(?:l\.|vö\.|ld\.|stb\.)(?:\s|$)|\s(?:J|E|P|D)\b')
 
 _ELSO_ZAROJEL = re.compile(r'\([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű ]{1,20}\)\s*(?=[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2})')
 
@@ -83,7 +83,10 @@ def _glossza_elotag_nelkul(s):
         if m and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
             return s[m.end():]
     m = _HEBER_ELOTAG.match(s)
-    if m and re.search('[֐-׿יִ-ﭏ]', m.group(0)) and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
+    # A héber elöljáró a „+ személy/dolog” szerkezetben a jelentés része (pl. ל + személy,
+    # אֶל + személy); ne dobjuk el úgy, mint a héber címszót a magyar glossza elől.
+    if m and not s[m.end():].lstrip().startswith('+') and re.search('[֐-׿יִ-ﭏ]', m.group(0)) and \
+            re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s[m.end():]):
         # a héber kifejezés utáni magyar meghatározás; a benne álló zárójeles magyarázat elmarad („gonosz (ártalmas) tervet”)
         return re.sub(r'\s*\([^()]*\)', '', s[m.end():], count=1)
     return s
@@ -192,6 +195,15 @@ _IGEHELY_KEZDET_RX = re.compile(r'(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-z�
 _BIRTOKOS_TETEL_RX = re.compile(r'(?<![\w])([^\W\d_]{2,}é)\s+(?:(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
 _BIRTOKOS_ABLAK = 300
 _MELLEKMONDAT_MIN_SZO = 3
+_SZAM_GLOSSZA_ELOTAG = re.compile(r'^(?:egyes|többes)\s+szám\s*:\s*', re.IGNORECASE)
+_ZARO_ALAKTANI_ADAT = re.compile(r'\s*,?\s+status\s+(?:constructus|absolutus)\s*$', re.IGNORECASE)
+_ALAK_ES_JELENTES = re.compile(
+    r'^\s*(?:(?:perfectum|imperfectum|participium|infinitivus|imperativus|'
+    r'\d+\.|hímnemű|nőnemű|egyes|többes|szám|suffixummal|absolutus|constructus)\s+)+'
+    r'[\u0590-\u05ff\ufb1d-\ufb4f]+\s+'
+    r'(?P<gl>[a-záéíóöőúüű][a-záéíóöőúüű, ]{2,85}?)\s+'
+    r'(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}\s+)?\d+:\d+')
+_ALAKTANI_MEGJEGYZES = re.compile(r'(?i)^(?:consecutivummal|suffixummal)$')
 
 
 def mellekmondat_le(glossza):
@@ -216,6 +228,21 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
         üres vagy `-ról/-ről` végű maradéknál None (a `mellekmondat_le` szabálya). Jóváhagyott címkénél, csonkolt (`…`)
         glosszánál és más vágásnál (zárójel, kettőspont, rövidítés) változatlan."""
     g = olvasoi_glossza(jel, cimke, szoveg)
+    if not g and not cimke:
+        # A magyar BDB-ben a szám megnevezése és a kettőspont után a
+        # meghatározás következhet: „egyes szám: úr, gazda”.
+        s = vegyes_cim_nelkul(jel, jelolo_levag(szoveg or '', jel)).strip()
+        m = _SZAM_GLOSSZA_ELOTAG.match(s)
+        if m:
+            g = olvasoi_glossza('', '', s[m.end():])
+            if g:
+                g = _ZARO_ALAKTANI_ADAT.sub('', g).strip(' ,') or None
+        if not g:
+            m = _ALAK_ES_JELENTES.match(s)
+            if m:
+                jelolt = m.group('gl').strip(' ,')
+                if not _ALAKTANI_MEGJEGYZES.fullmatch(jelolt):
+                    g = jelolt
     if cimke or not g:
         return g
     s, vag = _glossza_nyers(jel, szoveg)

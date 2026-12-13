@@ -52,6 +52,39 @@ def _q(szoveg):
     return idezet(Forrasszoveg(szoveg, 'm', 'B', None))
 
 
+class UbsVersszam(unittest.TestCase):
+    def test_a_kozos_mt_megjegyzes_csak_egyszer_all(self):
+        from lapgen.ertekek import UbsForras
+        from lapgen.megjelenites.md import elofordulas as md
+        from lapgen.szamitas.elofordulas import UbsCella, UbsGlossza, UbsToken
+
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+        st = Strong('H7121')
+        mt = Igehely('Jóel 3:5')
+        mas = Igehely('Jóel 3:6')
+        sor = type('Sor', (), {'alakok': (), 'igehely': Igehely('Jóel 2:32')})()
+
+        def cella(versek):
+            glosszak = tuple(UbsGlossza(_q('jelentés'), False, False, v) for v in versek)
+            return UbsCella(UbsForras.DBH, (UbsToken(st, glosszak, ()),))
+
+        egy_vers = kiiras(md._ubs(ny, cella((mt, mt, mt)), sor)).szoveg
+        self.assertEqual(egy_vers.count('Jóel 3:5'), 1)
+        vegyes = kiiras(md._ubs(ny, cella((mt, mas, None)), sor)).szoveg
+        self.assertEqual(vegyes.count('Jóel 3:5'), 1)
+        self.assertEqual(vegyes.count('Jóel 3:6'), 1)
+        egy = kiiras(md._ubs(ny, cella((mt,)), sor)).szoveg
+        self.assertEqual(egy.count('Jóel 3:5'), 1)
+        ketto = UbsCella(UbsForras.DBH, (
+            UbsToken(st, (UbsGlossza(_q('jelentés'), False, False, mt),), ()),
+            UbsToken(Strong('H8034'), (UbsGlossza(_q('név'), False, False, mt),), ())))
+        self.assertEqual(kiiras(md._ubs(ny, ketto, sor)).szoveg.count('Jóel 3:5'), 1)
+        hianyos = UbsCella(UbsForras.DBH, (
+            UbsToken(st, (UbsGlossza(_q('jelentés'), False, False, mt),), ()),
+            UbsToken(Strong('H8034'), (), ())))
+        self.assertEqual(kiiras(md._ubs(ny, hianyos, sor)).szoveg.count('Jóel 3:5'), 1)
+
+
 class Modositok(unittest.TestCase):
     def test_a_cella_modosito_megszunt(self):
         """A cellakezdő alak nem a sablonmondat dolga (az is csere volna): `cella` módosító nincs."""

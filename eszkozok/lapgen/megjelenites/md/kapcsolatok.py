@@ -187,9 +187,9 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
     K.szakasz_cim(iro, keret, AZONOSITO_KAPCSOLODO)
     K.blokk_nyit(iro, keret, AZONOSITO_KAPCSOLODO, forrasok)
     K.olvasoi_bekezdes(iro, olvasoi_kapcsolodo(ny, m))
-    iro.sor(ny.s('s8.hatokor', datum=m.dontes_datum))
-    iro.ures()
     if m.sorok:
+        iro.sor(ny.s('s8.hatokor', datum=m.dontes_datum))
+        iro.ures()
         iro.tabla_sor(tuple(ny.s(k) for k in _MK_FEJLEC))
         iro.tabla_elvalaszto(len(_MK_FEJLEC))
         for s in m.sorok:
@@ -197,9 +197,8 @@ def megjelenit_kapcsolodo(iro, modell, keret, forrasok):
             iro.tabla_sor((link, ny.s('s7.hely', hely=s.itt), ny.s('s7.hely', hely=s.ott), _nev(ny, _MK_TIPUS, s.tipus),
                            _vagy_jel(ny, s.funkcio), _nev(ny, 'megbizhatosag', s.bizonyossag), _pardes(ny, s.pardes),
                            _vagy_jel(ny, s.indok)))
-    else:
-        iro.sor(ny.s('s8.nincs'))
-    iro.ures()
+        iro.ures()
+    # üres kapcsolatlistánál nincs hatókör-sor és tábla: a „nincs” egyszer áll, az olvasói bekezdésben
     if m.nyitott:
         iro.sor(ny.s('s8.nyitott', n=m.nyitott_ossz,
                      elemek=tuple(ny.s('s8.nyitott.elem', motivum=dict(m.nevek)[mot], n=db) for mot, db in m.nyitott)))

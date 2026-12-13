@@ -451,7 +451,8 @@ def _gorog_hatter(iro, ny, resz):
     if h.fajta is HatterFajta.NINCS:
         _bekezdes(iro, ny.s('s4.p8.gorog.nincs'))
     elif h.fajta is HatterFajta.ROKON:
-        _bekezdes(iro, ny.s('s4.p8.gorog.rokon', rokon=tuple(szo_iras(ny, szo) for szo in h.rokon)))
+        kulcs = 's4.p8.gorog.rokon.egy' if len(h.rokon) == 1 else 's4.p8.gorog.rokon'
+        _bekezdes(iro, ny.s(kulcs, rokon=tuple(szo_iras(ny, szo) for szo in h.rokon)))
     else:
         szulok = tuple(ny.s('s4.p8.gorog.szulo', szo=szo_iras(ny, sz.szo), jelzes=sz.jelzes) for sz in h.szulok)
         _bekezdes(iro, ny.s('s4.p8.gorog.szulok', szulok=szulok))

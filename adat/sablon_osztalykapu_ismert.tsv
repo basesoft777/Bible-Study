@@ -1,4 +1,4 @@
-# scope=adat/lapgen_sablonok.tsv (1159 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-09T18:41:49+01:00
+# scope=adat/lapgen_sablonok.tsv (1164 sor) | forras=eszkozok/sablon_osztalykapu.py | ts=2026-12-11T17:04:36+01:00
 kulcs	szabaly	ok
 d13.bent.miert	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük n”; a generátor ezt a változatot nem hívja (n ≥ 2 csak legalább 2 helynél); jóváhagyta: DT1106 (F241-K21 (3))
 d13.bent.miert.egy	SZAM_EGYEZTETES	zaj: helyek=0/1 mellett „közülük egy”; a generátor nem hívja (egy több verses hely mellett legalább 2 hely); jóváhagyta: DT1106 (F241-K21 (3))
@@ -29,10 +29,6 @@ kz.bevezeto	SZAM_EGYEZTETES	valódi: egy versre „mind az 1 vers”, „1 vers�
 kz.bevezeto	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 kz.bevezeto	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 kz.bevezeto	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
-kz.forrassorok.bevezeto	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
-kz.forrassorok.bevezeto	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
-kz.lista_cim	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-kz.lista_cim	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 kz.osszeadas	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondó összege
 s4.att.labjegyzet	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.5. pontja”; a {resz} mezőben), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; jóváhagyta: DT1120
 s4.att.labjegyzet.hiany	NEVELO_HIANY	zaj: a névelő a nyelvi rész nevében áll („a héber rész 4.5. pontja”; a {resz} mezőben), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a mintaív szó szerinti mondata; az alapmondat a mintaív 2.4-e (DT1120), a záró mondat a régi szöveg
@@ -88,7 +84,7 @@ s4.p7.pontos.heber	SZAM_VALTOZAT	zaj: az egy megfelelős esetet a `.egy` változ
 s4.p7.strongok	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.gorog.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
 s4.p7.tabla_cim.heber.csak_strong	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben
-s4.p8.gorog.rokon	SZAM_EGYEZTETES	valódi: egy rokon szóra többes szám
+s4.p8.gorog.rokon	SZAM_EGYEZTETES	látens: a statikus kapu egyelemű listával is próbálja a többes sablont; futáskor az egy elemű lista a .egy ágat választja
 s4.p8.heber.nincs_fej	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s4.p8.heber.nincs_fej	NEVELO_ROGZITETT	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell
 s4.p8.heber.teljes_fej	NEVELO_SZAM	látens: szakasz- vagy pontszám a mezőben; ma nem 1-gyel vagy 5-tel kezdődik, a {x|a} módosító kell

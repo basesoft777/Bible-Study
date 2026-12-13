@@ -274,8 +274,14 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             elif not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
                     jel, szotari_glossza.jelolo_levag(hu, jel))):
                 gl = K.alak_utani_glossza(hu)
+                if not gl and not thayer:
+                    gl = _bdb_morfo_glossza(jel, hu)
                 if not gl:
                     tartalom, n = 'csak_alak', hiv_db.get(kk, 0)
+            elif not gl and hu and not thayer:
+                gl = _bdb_morfo_glossza(jel, hu)
+                if not gl:
+                    tartalom = 'kulon'
             elif not gl and not hu and thayer:
                 tartalom = 'forditasra_var'
             elif not gl:
@@ -347,6 +353,55 @@ def reszletek(mag, forras, legfeljebb=3):
 def _fv(sz, elem):
     """Igaz, ha a szakasz (vagy a fej) magyar szövege elavult fordítás (T5): a szócikk `elavult` halmaza szerint."""
     return bool(elem) and elem[4] in sz.get('elavult', ())
+
+
+def _szakasz_glossza(jel, cimke, hu, thayer):
+    """A BDB/Thayer szakasz glosszája, a BDB-ben az alakkövető szabállyal."""
+    gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
+    if not gl and not thayer:
+        gl = K.gondolatjel_utani_glossza(hu)
+        if not gl and hu and K.alakkal_nyilik(szotari_glossza.vegyes_cim_nelkul(
+                jel, szotari_glossza.jelolo_levag(hu, jel))):
+            gl = K.alak_utani_glossza(hu)
+        if not gl:
+            gl = _bdb_morfo_glossza(jel, hu)
+    return gl
+
+
+_BDB_MORFO_CIMKEK = frozenset((
+    'Qal', 'Niph`al', 'Pi`el', 'Pu`al', 'Hiph`il', 'Hoph`al', 'Haph`el', 'Pe`al',
+    'Hithpa`el', 'Hithpalpel', 'Hithpo`el', 'Nithpa`el', 'Pilpel', 'Po`el',
+))
+_BDB_HEBER_BETU = r'[\u0590-\u05ff\ufb1d-\ufb4f]'
+_BDB_MORFO_ALAK = r'(?:perfectum|imperfectum|participium|infinitivus|imperativus|status|suffixum|jussivus|cohortativus)'
+_BDB_MORFO_GLOSSZA_ELUTTE = re.compile(
+    r'^\s*(?:\([^()]*\)\s*)+(?P<gl>[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű][^:;.!?]{1,90}?)\s*:\s*'
+    r'(?=' + _BDB_MORFO_ALAK + r'\b)', re.IGNORECASE)
+_BDB_MORFO_GLOSSZA_UTANA = re.compile(
+    r'^\s*' + _BDB_MORFO_ALAK + r'\s*:\s*'
+    r'(?P<gl>[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű][^;.!?]{1,90}?)'
+    r'(?=\s*(?:' + _BDB_HEBER_BETU + r'|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,8})?\s*\d+:\d+|;|$))',
+    re.IGNORECASE)
+
+
+def _bdb_morfo_glossza(jel, hu):
+    """Csak a morfológiai BDB-címke utáni, explicit morfológia-glosszát emeli ki.
+
+    Két forrásszerkezetet fed le: zárójeles eredetmagyarázat után a glossza áll
+    közvetlenül a morfológiai alaklista előtt („… elpusztítani: imperfectum…”),
+    vagy az alaklista címkéje után („perfectum: kijelenteni … 5Móz…”). A hívó
+    `_forras_ertek` kapuja szó szerinti B18-részletként ellenőrzi a találatot.
+    """
+    if jel not in _BDB_MORFO_CIMKEK or not hu:
+        return None
+    s = szotari_glossza.vegyes_cim_nelkul(jel, szotari_glossza.jelolo_levag(hu, jel))
+    m = _BDB_MORFO_GLOSSZA_ELUTTE.match(s) or _BDB_MORFO_GLOSSZA_UTANA.match(s)
+    if not m:
+        return None
+    gl = re.sub(r'\s+', ' ', m.group('gl')).strip(' ,;:')
+    if re.search(_BDB_HEBER_BETU + r'|\d', gl) or len(gl) < 3:
+        return None
+    return gl
 
 
 def _forras_ertek(k, szotar, strong, szoveg, forras, felulvizsgalat=False):
@@ -488,9 +543,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
-            if not gl and not thayer:
-                gl = K.gondolatjel_utani_glossza(hu)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None
             futam.append((jel, kk, kiemelt, gl, hiv_db.get(kk, 0), gl_ertek, vazlat))
             continue
@@ -504,8 +557,15 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
         idezet = _jelolt(k, strong, szotari_glossza.jelolo_levag(hu, jel), szotar, fv)
         K.kiemel(idezet, p.celok.get(kk, []), k.versek(szotar), k.igehely)
         cim, cim_ertek = cimke, (g.cimke(szotar, strong.kod, kk) if cimke else None)
-        if not cimke and thayer:
-            cim = szotari_glossza.thayer_glossza(jel, '', hu)
+        # A kibontott címben csak a szakasz elején álló meghatározás, illetve
+        # az explicit morfológiai szerkezetből kiolvasható jelentés állhat.
+        # A tetszőleges későbbi alak utáni szöveg lehet példafordítás vagy
+        # nyelvtani megjegyzés is, még ha szó szerint szerepel is a forrásban.
+        if not cimke:
+            cim = (szotari_glossza.thayer_glossza if thayer else
+                   szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
+            if not cim and not thayer:
+                cim = _bdb_morfo_glossza(jel, hu)
             cim_ertek = _forras_ertek(k, szotar, strong, cim, hu, fv) if cim else None
         bek = K.Bekezdes([_kibontott_keret(jel, cim), idezet])
         ki.append(AppElem('szakasz', bek, (g.jel(szotar, strong.kod, kk), cim_ertek, idezet)))

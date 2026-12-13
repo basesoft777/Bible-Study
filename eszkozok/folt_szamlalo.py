@@ -208,7 +208,11 @@ def ok_thayer_zarojel_szetes(gy):
 
 
 def ok_thayer_szora(gy):
-    """A Septuaginta-megfelelés angol „for” szava szó szerint „szóra” fordítva („a קָרָא szóra;”)."""
+    """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”.
+
+    Ez a minta nem bizonyít önmagában fordítási hibát; a találatokat
+    mondatszerkezet szerint kell ellenőrizni.
+    """
     rx = re.compile(r'(Septuaginta|LXX)[^.;]{0,80}? szóra[;,.]')
     return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 

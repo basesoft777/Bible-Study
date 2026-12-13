@@ -154,6 +154,7 @@ class RovidJelentes:
 
     def __init__(self, b, heber, forditasok, angol):
         self._b, self._heber, self._forditasok, self._angol = b, heber, forditasok, angol
+        self._heber_entryk = None
 
     def jelentes(self, strong):
         """A szó rövid jelentése (`Rovid`): a magyar szöveg, vagy az angol eredeti, vagy egyik sem."""
@@ -171,6 +172,23 @@ class RovidJelentes:
     def magyar(self, strong):
         """A szó rövid magyar jelentése, vagy None (angol szöveg innen nem jön)."""
         return self.jelentes(strong).magyar
+
+    def heber_entry_jelentes(self, strong, entry_id):
+        """Egy forrással igazolt héber homonim-alsor glosszája a B15 entry_id-ja szerint."""
+        if not strong.heber:
+            raise BemenetHiba('B15: héber alsorhoz héber Strong-kód kell (%s)' % strong.kod)
+        if self._heber_entryk is None:
+            tabla = self._b._tabla('B15', oszlopok=('strong', 'entry_id', 'glossza_hu', 'glossza_en'))
+            self._heber_entryk = {
+                (sor['strong'], sor['entry_id']): sor for sor in tabla.szotarak()
+            }
+        sor = self._heber_entryk.get((strong.kod, entry_id))
+        if sor is None:
+            raise BemenetHiba('B15: nincs %s alsor a(z) %s Strong-számhoz' % (entry_id, strong.kod))
+        magyar, angol = sor['glossza_hu'], sor['glossza_en']
+        return Rovid(
+            self._b.forrasszoveg('B15', 'glossza_hu', magyar, strong) if magyar else None,
+            self._b.forrasszoveg('B15', 'glossza_en', angol, strong) if angol else None)
 
 
 def b15_heber_glosszak(b):

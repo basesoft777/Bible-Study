@@ -140,10 +140,10 @@ kz.osszeadas	**Összesen:** {csoport} közös ok alapján kizárt + {egyen} egye
 kz.cim.csoport	Csoportosan kizárt versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.cim.egyen	Egyenként elutasított versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.ok_cim	{ok} — {n} vers	ok:lathato, n:szam(ezres)	melleklet	kizarasok_cim	-
-kz.lista_cim	A {n} vers	n:szam(ezres)	melleklet	kizarasok_melleklet	-
+kz.lista_cim	{n|A} vers	n:szam(ezres)	melleklet	kizarasok_melleklet	-
 kz.konyv_sor	- **{konyv}** ({db}): {versek|, }	konyv:konyvrov, db:szam, versek:lista(versresz)	melleklet	_konyvenkent	-
 kz.forrassorok.cim	A teljesség-mérés forrássorai	-	melleklet	TELJESSEG_CIM	-
-kz.forrassorok.bevezeto	A {szakasz}.{alpont}. pontban szereplő versszámok keresésenként:	szakasz:szam, alpont:szam	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+kz.forrassorok.bevezeto	{szakasz|A}.{alpont}. pontban szereplő versszámok keresésenként:	szakasz:szam, alpont:szam	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 kz.forrassorok.kereses	- **{kereses}** ({n} vers)	kereses:nev(halo), n:szam(ezres)	melleklet	uj	var
 kz.forras	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: {datum}.*	datum:datum	melleklet	kizarasok_melleklet	-
 kz.forras.datum_nelkul	*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája).*	-	melleklet	kizarasok_melleklet (a dátum nélküli alak)	-
@@ -390,6 +390,7 @@ s4.p12.nev	<span title="angol eredeti: {angol}">{magyar}</span>	angol:lathato, m
 s4.p8.gorog.bevezeto	A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).	-	4.8	SZEREP_BEVEZETO[gorog, 8]	-
 s4.p8.gorog.nincs	*Az LSJ-szótárból itt csak a szó eredete szerepel.*	-	4.8	PR-C: a régi mondat hamis volt (naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md 3–4. pont)	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.gorog.rokon	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a rokon szavak közül ezekhez van LSJ-szócikk a lexikon adatai között: {rokon|, }.*	rokon:lista(lathato)	4.8	PR-C: a régi mondat („a motívum szavaihoz nem ad adatot”) hamis volt	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
+s4.p8.gorog.rokon.egy	*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; a felsorolt rokon szó LSJ-szócikke a lexikon adatai között található: {rokon|, }.*	rokon:lista(lathato)	4.8	az egyetlen rokon szóhoz egyes számú egyeztetés kell	-
 s4.p8.gorog.szulo	{szo}: {jelzes}	szo:lathato, jelzes:lathato	4.8	PR-C: a forrás-javítás perseus_szulo sora (B77); a jelzés a szerkesztő mondata	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.gorog.szulok	*{szulok| }*	szulok:lista(lathato)	4.8	PR-C	F241 D23 (az integrátor, a felhasználó felhatalmazásával, 2026-11-24)
 s4.p8.heber.bevezeto	A szó eredete és nyelvi háttere.	-	4.8	SZEREP_BEVEZETO[heber, 8]	-
@@ -460,6 +461,7 @@ s4.p2.olv.sor.csak_alak.ures	- {jel} — a szótár csak alakot közöl	jel:lath
 s4.p2.olv.sor.kulon	- {jel} *(külön meghatározás nélkül)*	jel:lathato	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein	**A motívum helyein:** {csoportok| · }.	csoportok:lista(lathato)	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein.ures	**A motívum helyein:** a szótár egyiket sem idézi.	-	4.2	bdb_olvasoi_reteg	-
+s4.p2.helyein.cimke	**A motívum helyein:**	-	4.2	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával; DT-F241k, F241-K38)
 s4.p2.helyein.csoport	{versek} → {nevek|; }	versek:lathato, nevek:lista(lathato)	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein.nem_idezi	 A szótár nem idézi: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
 s4.p2.helyein.tartomany	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg (DT382 (A))	-

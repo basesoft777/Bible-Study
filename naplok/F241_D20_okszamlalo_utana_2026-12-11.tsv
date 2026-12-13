@@ -1,0 +1,8 @@
+# F241-D20 mérés (2026-12-11T06:55:00Z)
+ok_id	tabla_db	lap_db	pelda	proveniencia	megjegyzes
+szotari_jel	7645	9	Thayer G1941 G1941: G1941 — ἐπικαλέω (epikaleó), ἐπικαλῶ (epikaló): 1. aorisztosz ἐπεκαλεσα (epekale; BDB H7121 H7121: H7121. qara I. קָרָא_724 ige: hívni, kihirdetni, olvasni (késői héber ua., felol; BDB H1121 H1121: H1121. ben בֵּן_4870 hímnemű főnév: fiú (MI föníciai בן; így szabeus CIS^iv. No.	scope=teljes adattábla; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	kesz
+pontcim				scope=teljes adattábla; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	NotImplementedError: A B17 teljes mérőszabálya még nincs meg: a marker-join 0, de nem fedi a pontcím-generátor hibáit. Négy F286-címhiány jav
+pontcim_marker	0	0		scope=teljes adattábla; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	kesz
+pontcim_lap_jelolt		0		scope=csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	kesz
+sece_homonim				scope=teljes adattábla; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	NotImplementedError: SECE homonim alsor: nem merheto; az atadojegyzet 1 597 jeloltparja nem reprodukalhato. A 39 Macula_heber tablaban 14 990
+sece_homonim_g1311_h2254	0	0	HAMART-001 G1311|H2254: H2254B → elpusztítani	scope=teljes adattábla; lapelőnézet=HAMART-001,ISTENTISZT-001,TEREMT-001,ANTROP-001 | forras=eszkozok/hibaok_szamlalo.py | ts=2026-12-11T06:55:01Z	kesz

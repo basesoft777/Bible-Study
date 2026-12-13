@@ -302,6 +302,18 @@ class _Forrasok:
             angol=idezet(tablaban(rovid.angol)) if rovid.magyar is None and rovid.angol is not None else None,
             elavult=rovid.elavult)
 
+    def jelentes_alsor(self, strong, entry_id):
+        """Forrással igazolt homonim jelentés a B15 entry_id-ja alapján (pl. SECE G–H pár)."""
+        rovid = self.rovid.heber_entry_jelentes(strong, entry_id)
+        if rovid.magyar is None and rovid.angol is not None:
+            self.allapot.jelez(ForditasFajta.HIANYZIK, konfig.SZOTAR_ROVID, strong, konfig.MEZO_ROVID_JELENTES)
+        if rovid.elavult:
+            self.allapot.jelez(ForditasFajta.ELAVULT, konfig.SZOTAR_ROVID, strong, konfig.MEZO_ROVID_JELENTES)
+        return Jelentes(
+            magyar=idezet(tablaban(rovid.magyar)) if rovid.magyar is not None else None,
+            angol=idezet(tablaban(rovid.angol)) if rovid.magyar is None and rovid.angol is not None else None,
+            elavult=rovid.elavult)
+
     def forditott(self, szotar, strong_kod, szocikk, jelentes_szam, angol, hely):
         """Egy rövid forrásszöveg magyarul a fordítástáblából; ha nincs, az angol eredeti (fordításra vár)."""
         forditas = self.forditasok.forditas(szotar, strong_kod, szocikk, jelentes_szam, konfig.UBS_GLOSSZA_MEZO, hely)
