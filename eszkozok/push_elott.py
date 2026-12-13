@@ -136,6 +136,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_lsj_forras_javit.py',
     'eszkozok/lapgen/tesztek/teszt_sablontabla.py',
     'eszkozok/teszt_kontextus_figyelo.py',
+    'eszkozok/teszt_alagens_modell_figyelo.py',
     'eszkozok/teszt_helyorzo_atiras.py',
     'eszkozok/teszt_pgrep_hurok_or.py',
     'eszkozok/teszt_lapgen_helyszam.py',
