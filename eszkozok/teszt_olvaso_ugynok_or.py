@@ -44,6 +44,26 @@ class OlvasoUgynok(unittest.TestCase):
                   'rm %s/a.txt' % SP, 'cp a %s/b' % SP, 'python x.py > NUL', 'sed -n 1,5p f.md', 'git merge-base a b'):
             self.engedett(p)
 
+    def test_burkolt_romboló_tiltva(self):
+        for p in ('ls | xargs rm', 'find . -name x | xargs rm -f', 'sudo rm -rf x', 'bash -c "rm -rf x"', "sh -c 'rm x'",
+                  'bash -lc "rm x"', 'echo $(rm x)', 'echo `rm x`', 'echo "$(rm x)"', 'find . -name x -delete',
+                  'find . -exec rm {} ;', 'find . -execdir mv {} y ;', 'python -c "import shutil; shutil.rmtree(\'x\')"',
+                  'python3 -c "import os; os.remove(\'x\')"', 'gh pr merge 5', 'gh pr merge 5 --squash', 'gh pr close 5',
+                  'env rm x', 'nohup rm x', 'git branch -D x', 'git branch newag', 'git stash drop', 'git stash', 'git tag -d v1',
+                  'git worktree remove x', 'ls && bash -c "rm x"', 'node -e "require(\'fs\').rmSync(\'x\')"'):
+            self.tilos(p)
+        self.tilos('Remove-Item x; echo $(Remove-Item y)', eszkoz='PowerShell')
+
+    def test_hamis_tiltas_nincs(self):
+        for p in ('git branch -r', 'git branch -a', 'git branch', 'git branch --list "claude/*"', 'git branch -vv',
+                  'git branch --contains abc', 'git stash list', 'git stash show -p', 'git tag', 'git tag -l "v*"',
+                  'git worktree list', 'git remote -v', 'git config --get user.name',
+                  'grep "a > b" fájl', "grep 'a >> b' f.md", 'echo "x > y"', "echo 'rm -rf x; mv a b'", 'grep "rm -rf" CSAPDAK.md',
+                  'git log --grep="a; rm b"', 'echo "a && git push"', "grep '$(x)' f", 'find . -name "*.md" -exec grep -l x {} ;',
+                  'find . -name x', 'python -c "print(1+1)"', 'gh pr view 5', 'gh pr checks 5', 'gh pr list', 'gh api repos/x/y',
+                  'ls | xargs grep x', 'ls | xargs wc -l', 'sort a | uniq', 'env', 'time ls'):
+            self.engedett(p)
+
     def test_mas_ugynok_es_fo_szal_atmegy(self):
         self.engedett('rm -rf x', tipus='fuggetlen-ellenor')
         self.engedett('rm -rf x', tipus=None)
