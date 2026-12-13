@@ -160,10 +160,17 @@ def elemez(parancs, cwd=None, powershell=False, melyseg=0, alias_fn=alias_felold
             if j < len(szavak) and (szavak[j] == 'push' or szavak[j] in alias):
                 args = list(alias.get(szavak[j], []))
                 j += 1
-                while j < len(szavak) and not set(szavak[j]) <= SEP:
-                    if szavak[j].isdigit() and j + 1 < len(szavak) and szavak[j + 1][:1] in '<>':
-                        break  # fájlleíró-átirányítás (`2>&1`, `2>/dev/null`): a szám nem argumentum, a szegmens ott véget ér
-                    args.append(szavak[j])
+                while j < len(szavak):
+                    t = szavak[j]
+                    if t and set(t) <= SEP:
+                        if '<' not in t and '>' not in t:
+                            break  # `|`, `&&`, `;`, `(`, `)`: a push-szegmens vége
+                        j += 2  # átirányítás (`>`, `>>`, `>&`, `&>`, `<`): a jel és a célja kimarad, a mögötte álló argumentumok számítanak
+                        continue
+                    if t.isdigit() and j + 1 < len(szavak) and szavak[j + 1] and set(szavak[j + 1]) <= SEP and ('<' in szavak[j + 1] or '>' in szavak[j + 1]):
+                        j += 1  # fájlleíró-szám az átirányítás előtt (`2>&1`, `2>/dev/null`): nem argumentum
+                        continue
+                    args.append(t)
                     j += 1
                 talalat.append((args, gwd, felulir))
                 i = j - 1

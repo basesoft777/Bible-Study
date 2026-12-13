@@ -202,6 +202,12 @@ class KuszobTeszt(unittest.TestCase):
             self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', m))
         self.assertEqual(kf.ablak_kuszob(400000, None)[1], 368000)
 
+    def test_1m_arany_minden_modellre(self):
+        """F241 javítókör: 1M-en minden modellcsaládra 0,97 (a Sonnet/Haiku/Fable sor 0,92-je nem írja felül); 400k-n 0,92."""
+        for m in ('claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-4-5', 'claude-fable-1'):
+            self.assertEqual(kf.ablak_kuszob(1000000, m)[1], 970000, m)
+            self.assertEqual(kf.ablak_kuszob(400000, m)[1], 368000, m)
+
     def test_kemeny_850(self):
         """1 milliós ablakon (env) a gazda első üzenete 850 ezerig enged, 850-nél kemény jelzés; 400 ezres ablakon nincs 850-es ág."""
         with tempfile.TemporaryDirectory() as d:

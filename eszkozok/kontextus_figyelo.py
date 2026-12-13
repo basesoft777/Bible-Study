@@ -244,8 +244,8 @@ def tabla_sor(modell, ablak=None):
     if isinstance(sor, dict):
         try:
             arany = float(sor.get('tomorites_arany') or tom)
-            if ablak and ablak >= 1000000 and sor.get('tomorites_arany_1m'):
-                arany = float(sor['tomorites_arany_1m'])
+            if ablak and ablak >= 1000000:  # 1M-en minden modellre a mért 97% (a sor 0,92-je a 400 ezres ablaké)
+                arany = float(sor.get('tomorites_arany_1m') or nagy or arany)
         except (TypeError, ValueError):
             arany = tom
         return token_szam(sor.get('ablak')), arany

@@ -76,31 +76,36 @@ def modell_csalad(modell, ablakok):
     return None
 
 
-def effort_hiba(sz, effort):
+def effort_hiba(sz, effort, context=None):
     """Elutasító üzenet, ha a szerep `effort_min`-je nem null, és az `effort` hiányzik, ismeretlen vagy kisebb; különben None."""
     minimum = sz.get('effort_min')
     if minimum is None:
         return None
+    minimum = str(minimum).strip().lower()
     if minimum not in EFFORT_SOR:
         return ('A „%s” szerep `effort_min` értéke („%s”) érvénytelen az eszkozok/modell_szerepek.json-ban (null vagy: %s).'
                 % (sz['szerep'], minimum, ' / '.join(EFFORT_SOR)))
+    if str(context or '').strip().strip('"\'').lower() == 'fork':
+        return ('A „%s” szerep effortja legalább `%s` (eszkozok/modell_szerepek.json „effort_min”), de a `context: "fork"` indítás az `effort` mezőt '
+                'figyelmen kívül hagyja, így a minimum nem teljesíthető. Teendő: indítsd `context: "fresh"` móddal, `effort: "%s"` (vagy nagyobb) megadásával.'
+                % (sz['szerep'], minimum, minimum))
     e = str(effort).strip().strip('"\'').strip().lower() if isinstance(effort, str) else ''
     if e in EFFORT_SOR and EFFORT_SOR.index(e) >= EFFORT_SOR.index(minimum):
         return None
     return ('A „%s” szerep effortja legalább `%s` (eszkozok/modell_szerepek.json „effort_min”; a szerkesztő, 2026-12-13: „Oreksztrátor mindig high.”); '
             'a hívás `effort` mezője %s. Teendő: add meg `effort: "%s"` (vagy nagyobbat: %s), és hívd újra. A start_session effortja legfeljebb '
             'a hívó sessioné lehet: ha a hívó session effortja kisebb, előbb `set_session_effort self %s`. Az `effort` csak `context: "fresh"` '
-            'indításnál adható (fork-indításnál nem), ezért az orkesztrátor-utód csak fresh-sel indul.'
+            'indításnál adható (fork-indításnál nem), ezért effort-minimumos szerep csak fresh-sel indul.'
             % (sz['szerep'], minimum, 'hiányzik' if not e else '„%s”' % effort, minimum, ' / '.join(EFFORT_SOR[EFFORT_SOR.index(minimum) + 1:]), minimum))
 
 
-def vizsgal(cim, modell, szerepek, ablakok=None, effort=None):
+def vizsgal(cim, modell, szerepek, ablakok=None, effort=None, context=None):
     """(elutasító üzenet vagy None, figyelmeztetés vagy None). Előbb a modell (és ablak), csak helyes modellnél az effort."""
     uzenet, figy = modell_vizsgal(cim, modell, szerepek, ablakok)
     if uzenet:
         return uzenet, None
     sz = szerep_a_cimbol(cim, szerepek)
-    effort_uzenet = effort_hiba(sz, effort) if sz else None
+    effort_uzenet = effort_hiba(sz, effort, context) if sz else None
     if effort_uzenet:
         return effort_uzenet, None
     return None, figy
@@ -151,10 +156,13 @@ def feldolgoz(nyers, szerepek=None):
         if szerepek is None:
             try:
                 szerepek, ablakok = betolt()
+            except json.JSONDecodeError as hiba:  # nem olvasható tábla: nincs szerep, nincs vizsgálat (nem effort_min-hiba)
+                sys.stderr.write('FIGYELEM: a modell_szerepek.json nem olvasható (%s); a szerep-kapu nem fut.\n' % hiba)
+                return None, None
             except ValueError as hiba:  # érvénytelen effort_min: a modell-vizsgálat így is fut, az effort-vizsgálat tábla-hibát jelez
                 sys.stderr.write('FIGYELEM: %s\n' % hiba)
                 szerepek, ablakok = betolt(szigoru=False)
-        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok, eszkoz.get('effort'))
+        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok, eszkoz.get('effort'), eszkoz.get('context'))
     except Exception:
         return None, None
 

@@ -55,6 +55,16 @@ class Push(unittest.TestCase):
                   'git push origin main 2>/dev/null && echo x'):
             self.assertIsNotNone(v(p), p)
 
+    def test_atiranyitas_mogotti_refspec(self):
+        """F241 javítókör: az átirányítás nem állítja meg a gyűjtést; a mögötte álló refspec is számít."""
+        for p in ('git push origin 2>&1 main', 'git push origin 2>/dev/null HEAD:main', 'git push 2>&1 origin main',
+                  'git push origin 2 > ki.txt main', "git push origin 1 '' main", 'git push origin >f main',
+                  'git push origin &>f main', 'git push origin 2>&1 feature/x'):
+            self.assertIsNotNone(v(p), p)
+        for p in ('git push 2>&1 origin claude/x', 'git push origin 2>/dev/null claude/x', 'git push origin >f claude/x',
+                  'git push origin claude/x 2>&1 | tail -3'):
+            self.assertIsNone(v(p), p)
+
     def test_force(self):
         self.assertIsNotNone(v('git push --force origin claude/x'))
         self.assertIsNotNone(v('git push -f origin claude/x'))
