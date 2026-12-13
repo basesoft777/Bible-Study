@@ -146,8 +146,13 @@ def sor_ellenorzes(ok_sor, meres_sorok, n=None, kuszob=KUSZOB, min_n=MIN_N, kusz
     tartozó csoportra szűrés nélkül: a mérés egy okra szól); `n` a `meres` mező mintaszáma."""
     ok_id = ok_sor.get('ok_id', '?')
     ki = []
-    # több okot fedő mérésnél csak az ok saját csoportja számít; ha a csoportmező nem az ok_id, a mérés egészére szól
-    s = szamol(meres_sorok, ok_id if any(r['csoport'] == ok_id for r in meres_sorok) else None)
+    # több okot fedő mérésnél csak az ok saját csoportja számít, módonként (pontossági és teljességi sorok) külön
+    # eldöntve: ha egy mód sorai közül egy sem az ok_id csoportjában áll (pl. alcsoport-névvel), az a mód egészére szól
+    pont = [r for r in meres_sorok if r['itelet'] in PONTOSSAGI]
+    telj = [r for r in meres_sorok if r['itelet'] not in PONTOSSAGI]
+    sajat = [r for resz in (pont, telj)
+             for r in ([x for x in resz if x['csoport'] == ok_id] if any(x['csoport'] == ok_id for x in resz) else resz)]
+    s = szamol(sajat)
     talalat = _talalatszam(ok_sor, n)
     if talalat is None:
         ki.append((HIBA, '%s: a találatszám nem állapítható meg (nincs `n=` és az `utana` nem egész)' % ok_id))

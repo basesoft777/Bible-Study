@@ -91,6 +91,12 @@ class SorEllenorzes(unittest.TestCase):
         m = SP.meres_sorai(meres_tsv(*[SP.VALODI] * 10))
         self.assertEqual(self._hibak(SP.sor_ellenorzes(self._sor(utana='300', pontossag='1.00'), m, n=10)), [])
 
+    def test_alcsoportos_pontossag_es_ok_id_teljesseg(self):
+        szoveg = meres_tsv(*[SP.VALODI] * 10, csoport='alcsoport-1') + '\t'.join(
+            ('L', '99', 'OK-A', SP.ALNEGATIV, 'generátor', 'b')) + '\n'
+        self.assertEqual(self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='1.00', teljesseg='0.00'),
+                                                       SP.meres_sorai(szoveg))), [])
+
     def test_rossz_pontossag(self):
         m = SP.meres_sorai(meres_tsv(*([SP.VALODI] * 9 + [SP.ALPOZITIV])))
         h = self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='0.95'), m))
