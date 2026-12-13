@@ -97,7 +97,7 @@ class KuszobTeszt(unittest.TestCase):
             with open(os.path.join(d, '.claude', 'settings.json'), 'w', encoding='utf-8') as f:
                 json.dump({'modelSettings': {'claude-opus-5-5': {'autoCompactWindow': 1000000}}}, f)
             self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (1000000, 'settings'))
-            self.assertEqual(kf.ablak_kuszob(1000000, 'claude-opus-5-5'), (600000, 970000))
+            self.assertEqual(kf.ablak_kuszob(1000000, 'claude-opus-5-5'), (600000, 920000))
             self._sorozat(d, 'teszt-1m-%d' % os.getpid(), 'claude-opus-5-5',
                           ((590000, None), (610000, 'KONTEXTUS-600: 610 ezer / 1000 ezer. Gazda:'), (650000, None)))
 
@@ -174,20 +174,28 @@ class KuszobTeszt(unittest.TestCase):
                     except OSError:
                         pass
             self.assertEqual(kf.cim_szerep('orkesztrátor: régi alak'), 'orkesztrator')
+            self.assertEqual(kf.cim_szerep('Integrátor · F241-D20 beolvasztások'), 'orkesztrator')  # a session_cim_or előtti cím
+            self.assertEqual(kf.cim_szerep('F296 gazda, integrátor-kérdés'), 'gazda')
             self.assertIsNone(kf.cim_szerep(''))
             self.assertIsNone(kf.session_cim(os.path.join(d, 'nincs.jsonl')))
 
     def test_opus_settings_nelkul(self):
-        """Opus a táblából (settings nélkül): 1 millió, 0,97; 590 ezernél nincs jelzés, 610-nél van."""
+        """Opus settings nélkül (pl. VPS): a tábla biztonságos 400 ezre, 330 ezernél jelez; settings-szel (1M) 590-nél nem."""
         os.environ.pop(kf.ABLAK_VALTOZO, None)
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (1000000, 'tabla'))
+            self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (400000, 'tabla'))
             self._sorozat(d, 'teszt-opus-%d' % os.getpid(), 'claude-opus-5-5',
+                          ((310000, None), (330000, 'KONTEXTUS-320: 330 ezer / 400 ezer')))
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, '.claude'))
+            with open(os.path.join(d, '.claude', 'settings.json'), 'w', encoding='utf-8') as f:
+                json.dump({'modelSettings': {'claude-opus-5-5': {'autoCompactWindow': 1000000}}}, f)
+            self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (1000000, 'settings'))
+            self._sorozat(d, 'teszt-opus2-%d' % os.getpid(), 'claude-opus-5-5',
                           ((590000, None), (610000, 'KONTEXTUS-600: 610 ezer / 1000 ezer')))
 
     def test_kemeny_850(self):
-        """1 milliós ablakon a gazda első üzenete 850 ezerig enged, 850-nél kemény jelzés; 400 ezres ablakon nincs 850-es ág."""
-        os.environ.pop(kf.ABLAK_VALTOZO, None)
+        """1 milliós ablakon (env) a gazda első üzenete 850 ezerig enged, 850-nél kemény jelzés; 400 ezres ablakon nincs 850-es ág."""
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(kf.kemeny_ervenyes(1000000, 'claude-opus-5-5'))
             self.assertFalse(kf.kemeny_ervenyes(400000, 'claude-sonnet-5'))
@@ -201,7 +209,7 @@ class KuszobTeszt(unittest.TestCase):
             kemeny = kf.uzenet(860000, 850000, 1000000, 'gazda', 'claude-opus-5-5')
             self.assertEqual(kemeny, 'KONTEXTUS-850: 860 ezer / 1000 ezer. Gazda: állj meg a lépés végén; a handoff legyen '
                                      'kész, szólj az orkesztrátornak.')
-            self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
+            self.assertIn('tömörítés kb. 920 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
             self._sorozat(d, 'teszt-850-%d' % os.getpid(), 'claude-opus-5-5',
                           ((610000, 'legfeljebb 850 ezerig'), (700000, None), (849000, None),
                            (851000, 'KONTEXTUS-850: 851 ezer'), (900000, None)))

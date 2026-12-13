@@ -32,15 +32,16 @@ asszisztens-üzenet `message.model` mezője), és ebből a tömörítési ablako
 változó > a settings-fájlok (felhasználói, projekt, helyi) `modelSettings.<modell>.autoCompactWindow`, ill. `autoCompactWindow`
 mezője > a `eszkozok/kontextus_ablak.json` tábla (leghosszabb egyező előtag) > a tábla `alap_ablak`-ja (400 ezer). A hook-bemenet
 modellt és ablakot nem ad (a SessionStart kivételével), ezért ez becslés; a tábla a Claude Code dokumentációján és a 2026-12-13-i
-mérésen áll. A tábla modellenként a tömörítési arányt is adja (Opus: 1 millió, 0,97; Sonnet: 400 ezer, 0,92; ismeretlen:
-400 ezer, 0,92). A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
+mérésen áll. A tábla modellenként a tömörítési arányt is adja (Opus, Sonnet, ismeretlen: 400 ezer, 0,92; az Opus 1 milliós ablakát
+a settings `autoCompactWindow` adja). A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
 indítható (a szerkesztő nincs jelen), a lépése végéig folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön
 (`KONTEXTUS-850`: állj meg a lépés végén; a szerkesztő, 2026-12-13: „mehet mind a négy”). Ha a
 küszöb az ablak miatt 600 ezer alatt van, a jelzés neve a küszöbbel nő/csökken (`KONTEXTUS-320` a 400 ezres ablakon).
 Szerepek (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”): a gazda a küszöbnél befejezi a mostani lépését,
 handoffot ír (`/csere` alapmód) és szól az orkesztrátornak; az orkesztrátor csak figyelmeztet, és szól a gazdáknak, hogy új kört
 ne indítsanak. A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
-`eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Orkesztrátor”-ral kezdődő cím →
+`eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Orkesztrátor”-ral (vagy a régi
+„Integrátor”-ral) kezdődő cím →
 orkesztrátor-üzenet; más cím → gazda-üzenet; ha cím nincs vagy nem olvasható → a kétszerepes üzenet.
 
 PreCompact-ág (`hook_event_name` = `PreCompact`, `trigger` = `auto`): a hook nem blokkol (a blokkolt tömörítés a kontextushibánál
@@ -145,10 +146,10 @@ def session_cim(atirat):
 
 
 def cim_szerep(cim):
-    """'orkesztrator' (a cím „Orkesztrátor”-ral kezdődik), 'gazda' (más cím) vagy None (nincs cím)."""
+    """'orkesztrator' (a cím „Orkesztrátor”-ral vagy a régi „Integrátor”-ral kezdődik), 'gazda' (más cím) vagy None."""
     if not cim:
         return None
-    return 'orkesztrator' if cim.lower().startswith('orkesztrátor') else 'gazda'
+    return 'orkesztrator' if cim.lower().startswith(('orkesztrátor', 'integrátor')) else 'gazda'
 
 
 def token_szam(ertek):
