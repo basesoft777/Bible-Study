@@ -547,3 +547,5 @@ adat/sece_homonim_alsor.tsv	G5604|H2256	sece_homonim
 adat/szotar_hu_javitas.tsv	BDB|H0423|2|24:11 +	VERSSZAM-ELIRAS-IDEZET
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4561|Hiph'il/1/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4734|Hiph'il/-/-	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB6895|Qal/-/-	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8053|Pi'el/-/-	pontcim

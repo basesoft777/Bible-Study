@@ -364,6 +364,8 @@ def _fv(sz, elem):
 _PONTCIM_REGI_KIMENET_KIVETEL = {
     ('BDB4561', "Hiph'il/1/-"): '',     # H4191/17: téves horgony, a szülő Hiph`il gondolatjeles glosszája („megölni, halálra adni”)
     ('BDB4734', "Hiph'il/-/-"): '',     # H4529/3: „feloldódni, olvadni késztet, jég” — a „jég” a 147:18 példaszava
+    ('BDB6895', 'Qal/-/-'): '',         # H6626/3: „infinitivus absolutus kenyér ׃…” — a „kenyér” a kifejezés fordítása, nem a „széttör”
+    ('BDB8053', "Pi'el/-/-"): '',       # H7502/5: „perfectum 1. a heverő déli oldala” — az OCR-hibás EN-ből fordított kifejezés
 }
 
 
@@ -396,7 +398,7 @@ def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
             # hagyhat egyetlen igealakot: „felemeltetnek, a szarvakról” → „felemeltetnek”)
             if szotari_glossza.versfordites_gyanus(nyers, True) or _zarojelnel_csonka(g, hu):
                 continue
-            if g != nyers and szotari_glossza.versfordites_gyanus(g, True, kihagy=('egyszavas_ige',)):
+            if g != nyers and szotari_glossza.versfordites_gyanus(g, True):
                 continue
             return g
         return None
