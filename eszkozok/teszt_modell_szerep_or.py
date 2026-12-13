@@ -72,9 +72,30 @@ class ModellSzerep(unittest.TestCase):
         self.assertEqual(ms.feldolgoz(b''), (None, None))
 
     def test_tabla_ervenyes(self):
-        for sz in ms.betolt():
+        for sz in ms.betolt()[0]:
             self.assertTrue(sz['kulcsszavak'] and sz['elfogadott'])
             self.assertTrue(set(sz['ajanlott']) <= set(sz['elfogadott']))
+
+    def test_szerep_csak_a_cim_elejebol(self):
+        def sz(c):
+            r = ms.szerep_a_cimbol(c, ms.betolt()[0])
+            return r['szerep'].split(' ')[0] if r else None
+        self.assertEqual(sz('F297 kódoló · E28 ellenőrző kapu'), 'kódoló')
+        self.assertEqual(sz('Orkesztrátor · indult x (F296 ellenőrzés után)'), 'orkesztrátor')
+        self.assertIsNone(sz('F300 gazdaságos tesztfutás'))
+        self.assertEqual(sz('F297 mérő programozása (F241 gazda terve)'), 'kódoló')
+        self.assertEqual(sz('Orkesztrátor (F241 gazda után) · indult x'), 'orkesztrátor')
+        self.assertIsNone(ms.feldolgoz(be('F300 gazdaságos tesztfutás', 'sonnet'))[0])
+        self.assertIsNone(ms.feldolgoz(be('F297 kódoló · E28 ellenőrző kapu', 'sonnet'))[0])
+
+    def test_deny_uzenet_a_brief_elsobbsegevel(self):
+        self.assertIn('kódoló', ms.feldolgoz(be(GAZDA, 'sonnet'))[0])
+
+    def test_mert_ablak(self):
+        sz, ab = ms.betolt()
+        self.assertIsNotNone(ms.vizsgal(GAZDA, 'opus', sz, {'opus': '200k'})[0])
+        self.assertEqual(ms.vizsgal(GAZDA, 'opus', sz, ab), (None, None))
+        self.assertEqual(ms.vizsgal(GAZDA, 'opus[1m]', sz, {'opus': '200k'}), (None, None))
 
 
 if __name__ == '__main__':

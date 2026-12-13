@@ -1,8 +1,9 @@
 {
-  "_megjegyzes": "A szerepenkénti kért modell és minimális ablak egyetlen gépi helye (a MUNKAMENET.md „Szereposztás” hivatkozik rá; kapu: eszkozok/modell_szerep_or.py). A sorrend számít: az első találó kulcsszó nyer. elfogadott: ezen kívül a start_session elutasítva; ajanlott: az elfogadottak közül ez az elsődleges, a többi figyelmeztetést ad; ablak: a kért minimális kontextusablak (1M = 1 000 000 token).",
+  "_megjegyzes": "A szerepenkénti kért modell és minimális ablak egyetlen gépi helye (a MUNKAMENET.md „Szereposztás” hivatkozik rá; kapu: eszkozok/modell_szerep_or.py). A szerepet a cím első „ · ” előtti, zárójel nélküli része dönti el (szóhatáros kulcsszó; az első találó sor nyer, ezért a kódoló/mérő/végrehajtó megelőzi az ellenőrt és a gazdát). elfogadott: ezen kívül a start_session elutasítva; ajanlott: az elfogadottak közül az elsődleges, a többi figyelmeztetést ad; ablak: a kért minimális kontextusablak. A brief `modell` mezője elsőbb: a cím szerepe ahhoz igazodik.",
+  "modell_ablak": {"_megjegyzes": "modellenkénti mért ablak ebben a környezetben (az orkesztrátor-session contextWindow-ja: claude-opus-5-5 natívan 1M, a [1m] utótag nem kell; a Sonnet 400k)", "opus": "1M", "sonnet": "400k"},
   "szerepek": [
-    {"szerep": "független ellenőr / állítás-ellenőr", "kulcsszavak": ["ellenőr", "ellenor", "ellenőrz"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "200k"},
-    {"szerep": "kódoló (kész tervből)", "kulcsszavak": ["kódoló", "kodolo", "kódolás", "kodolas"], "elfogadott": ["sonnet", "opus"], "ajanlott": ["sonnet"], "ablak": "200k"},
+    {"szerep": "kódoló / mérő / végrehajtó (kész tervből)", "kulcsszavak": ["kódoló", "kodolo", "mérő", "mero", "végrehajtó", "vegrehajto"], "elfogadott": ["sonnet", "opus"], "ajanlott": ["sonnet"], "ablak": "200k"},
+    {"szerep": "független ellenőr / állítás-ellenőr", "kulcsszavak": ["ellenőr", "ellenor"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "200k"},
     {"szerep": "orkesztrátor", "kulcsszavak": ["orkesztrátor", "orkesztrator", "integrátor", "integrator"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "1M"},
     {"szerep": "gazda / generátor-gazda / utód", "kulcsszavak": ["generátor-gazda", "generator-gazda", "gazda", "utód", "utod"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "1M"}
   ]
