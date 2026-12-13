@@ -153,6 +153,9 @@ def _helyein(iro, ny, kartya):
                           ('pont_nelkul', kartya.pont_nelkul)):
         if versek:
             reszek.append(ny.s(ny.kulcs('s4.p2.helyein', kulcs), versek=_versek(ny, versek)))
+        if kulcs == 'nem_idezi':   # F241-K55 (D23): a tartomány nem idézett verse a tartomány nevével
+            reszek.extend(ny.s('s4.p2.helyein.nem_idezi.tartomany', tartomany=h, vers=v.vers)
+                          for h, v in kartya.nem_idezett_tartomanyban)
     iro.sor(*reszek)
     iro.ures()
 

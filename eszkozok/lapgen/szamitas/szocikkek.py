@@ -561,8 +561,11 @@ def _kartyak(f, sajat, heber):
     rendjében)."""
     g = gerinc_be.gerinc(f.b)
     karoli = bemenet.b07_karoli(f.b)
+    # F241-K55 (D23): a motívum többverses helyeinek versei → a hely (a „nem idézi” mondat a tartományt nevezi)
+    tartomany = {v.kod: s.igehely for s in f.sorok for vv in (tuple(karoli.versek(s.igehely)),) if len(vv) > 1
+                 for v in vv}
     k = kartya_lap.Kornyezet(f.b, g, karoli, (v.kod for v in f.versek), f.konyvek, f.forditasok,
-                             ubs_be.b34_versmegfeleltetes(f.b))
+                             ubs_be.b34_versmegfeleltetes(f.b), hely_tartomany=tartomany)
     kartyak, latott = [], set()
     for strong in sajat:
         szotari = f.kiejtes.szotari(strong, f.versek)

@@ -464,6 +464,7 @@ s4.p2.helyein.ures	**A motívum helyein:** a szótár egyiket sem idézi.	-	4.2	
 s4.p2.helyein.cimke	**A motívum helyein:**	-	4.2	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával; DT1147, F241-K38)
 s4.p2.helyein.csoport	{versek} → {nevek|; }	versek:lathato, nevek:lista(lathato)	4.2	bdb_olvasoi_reteg	-
 s4.p2.helyein.nem_idezi	 A szótár nem idézi: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
+s4.p2.helyein.nem_idezi.tartomany	 A szótár a {tartomany} tartomány {vers}. versét nem idézi.	tartomany:igehely, vers:szam	4.2	F241-D23 (K55)	szerkesztői döntés (a szerkesztő, 2026-12-13: „Indítsd a D23-kört, a K55-öt az ajánlásod szerint”; F241-K55, az integrátoron át)
 s4.p2.helyein.tartomany	 Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: {versek}.	versek:lathato	4.2	bdb_olvasoi_reteg (DT382 (A))	-
 s4.p2.helyein.pont_nelkul	 A szótár idézi a verset, de a motívum szavának jelentéspontja ebből nem azonosítható biztosan: {versek}.	versek:lathato	4.2	uj	F241 D19 (a hamis mondat helyére: a kétszer álló szónál a szótár pontja nem a motívum szaváé; F286 I:808; a gazda 8, az integrátor a PR-ban hagyja jóvá)
 s4.p2.vers	{vers}	vers:igehely	4.2	_versek_rovid	-

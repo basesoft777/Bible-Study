@@ -117,6 +117,9 @@ class Kartya:
     apparatus: Tuple[AppElem, ...]
     megjegyzes: Tuple[object, ...]          # (vers, Tartomany, pontos jel Forrasszoveg)
     elavult: Tuple[str, ...] = ()           # az elavult fordítású szakaszok kulcsai (`sz<n>`; T5)
+    # F241-K55 (D23): a lap többverses helyének az a verse, amelyet a szótár nem idéz, miközben a hely másik versét
+    # idézi: (a hely, a vers); nem külön hely, a mondat a tartományt nevezi
+    nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -150,8 +153,10 @@ def _helyek_pontjai(vers_pont, szocikkek):
 class Kornyezet:
     """A kártyák közös bemenetei: a gerinc, a Károli-szöveg, a motívum versei, a könyvek, a fordítástábla."""
 
-    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None):
+    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None, hely_tartomany=None):
         self.g, self.b, self.karoli, self.konyvek, self.forditasok = g, b, karoli, konyvek, forditasok
+        # F241-K55 (D23): {a motívum többverses helyének egy verse (Károli-kulcs): a hely (Igehely, pl. Gal 3:13-14)}
+        self.hely_tartomany = dict(hely_tartomany or {})
         motivum_versek = list(motivum_versek)   # egyszer bejárható is lehet: két kereső épül belőle
         self.motivum_versek = self._szotari_alak(motivum_versek, versmegf)
         # a Thayer (görög szótár) a Károli/angol számozással idéz: ott a kereső a Károli-vers (F241.Z16, O66)
@@ -571,6 +576,21 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
     return ki
 
 
+def tartomany_bontas(k, nem_idezett, versek):
+    """F241-K55 (D23; a szerkesztő, 2026-12-13: „az ajánlásod szerint”): ha a lap verstartományt listáz (Gal 3:13-14), és a
+    szótár annak csak egyik versét nem idézi, az a vers nem külön hely: kikerül a „nem idézi” felsorolásból, és a mondat a
+    tartományt nevezi. Visszaad: (a megmaradó nem idézett versek, ((a hely, a vers), …))."""
+    kihagyott = {i.kod for i in nem_idezett}
+    sima, tart = [], []
+    for i in nem_idezett:
+        h = k.hely_tartomany.get(i.kod)
+        if h is not None and any(v not in kihagyott and k.hely_tartomany.get(v) == h for v in versek):
+            tart.append((h, i))
+        else:
+            sima.append(i)
+    return tuple(sima), tuple(tart)
+
+
 def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     """Egy héber szó BDB-kártyája. `versek`: a szó motívumbeli versei (Károli-kulcsok, a sorok rendjében);
     `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje); `kut_versek`: {vers kódja:
@@ -623,8 +643,9 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
                 raise JeloltHiba('a(z) %s tartomány-megjegyzése több szócikkes szakaszra mutat: a megnevezése nincs '
                                  'portolva' % st)
             megj.append((k.igehely(vers), t, g.jel(SZOTAR_BDB, st, t.kulcs, prozai=True)))
+    nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_BDB, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app),
-                  tuple(megj))
+                  tuple(megj), nem_idezett_tartomanyban=nem_tart)
 
 
 def thayer_kartya(k, strong, kut_kulcsok, versek):
@@ -655,8 +676,9 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
         K.takaritas(elem.bek)
         K.belso_jelek_torlese(elem.bek)
     olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul = _olvasoi(k, strong, fa, p, hiv_db, SZOTAR_THAYER)
+    nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
-                  tuple(sorted(elavult, key=lambda x: int(x[2:]))))
+                  tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart)
 
 
 def kiejtes_menet(kartyak, latott, kiejto):

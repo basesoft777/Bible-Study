@@ -180,6 +180,8 @@ class Kartya:
     megjegyzes: Tuple[Megjegyzes, ...]
     ubs: Optional[Tuple[UbsElem, ...]] = None
     forras: Optional[Proveniencia] = None    # a görög kártya forrássora (megjegyzésbe)
+    # F241-K55 (D23): a lap többverses helyének nem idézett verse (a hely, a vers), ha a hely másik versét a szótár idézi
+    nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
 
 
 # --- a bemenet eredményéből a lapmodell ----------------------------------------------------------------------------
@@ -270,7 +272,7 @@ def modell(b, k, ubs=None, forras=None):
         apparatus=tuple(_app(b, e) for e in k.apparatus),
         megjegyzes=tuple(Megjegyzes(vers, _l(jel), t.kezdo_vers, t.veg, _l(t.nyers), _l(t.folytatas_idezet))
                          for vers, t, jel in k.megjegyzes),
-        ubs=ubs, forras=forras)
+        ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban)
 
 
 def ubs_sor(f, strong):
