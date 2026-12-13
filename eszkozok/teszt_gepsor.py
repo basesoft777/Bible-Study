@@ -739,5 +739,119 @@ class LeszedTeszt(unittest.TestCase):
         self.assertEqual([s['esemeny'] for s in sorok], ['vege'])
 
 
+class ElavultTeszt(unittest.TestCase):
+    """Az elavult várakozó jegyek kiesése (újabb `futtat` jegy ugyanarra a célra); ál-jegyekkel."""
+    setUp, tearDown, _jegy, _sor = GepsorTeszt.setUp, GepsorTeszt.tearDown, GepsorTeszt._jegy, GepsorTeszt._sor
+
+    def _futtat_sor(self, **kw):
+        kw.setdefault('futtat', True)
+        return self._sor(**kw)
+
+    def test_uj_futtat_jegy_kivaltja_a_regi_varakozot(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, kizarolagos=True, futtat=True,
+                   munkakonyvtar='W1', ag='claude/x')            # az élő "futó" (a teszt folyamata)
+        self._jegy('00000000000000000002_2_bb.jegy', pid=os.getpid(), indulas=None, kizarolagos=False, futtat=True,
+                   munkakonyvtar='W1', ag='claude/x')            # a régi várakozó
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, kizarolagos=False, futtat=True,
+                   munkakonyvtar='W1', ag='claude/x')            # az új jegy
+        s = self._futtat_sor(ag='claude/x')
+        s.jegy = '00000000000000000002_2_bb.jegy'
+        s._naplo_jegy = '00000000000000000002_2_bb'
+        self.assertEqual(s._valtja(), '00000000000000000003_3_cc')
+        with self.assertRaises(gepsor.Elavult) as cm:
+            s._elavult_kilep(s._valtja())
+        self.assertIn('elavult, kiváltotta: 00000000000000000003_3_cc', str(cm.exception))
+        self.assertNotIn('00000000000000000002_2_bb.jegy', gepsor.jegyek(self.kv))
+        naplo = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([(n['esemeny'], n['leiras']) for n in naplo], [('elavult', 'elavult, kiváltotta: 00000000000000000003_3_cc')])
+        self.assertTrue(any('elavult, kiváltotta' in u for u in self.uzenetek))
+
+    def test_varakozo_belepes_kozben_kilep_elavult_kivetellel(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, kizarolagos=True, futtat=True, munkakonyvtar='W1')
+        ujak = []
+
+        def alvas(mp):                     # a várakozás alatt új jegy érkezik ugyanarra a munkakönyvtárra
+            if not ujak:
+                ujak.append(self._jegy('99999999999999999999_9_zz.jegy', pid=os.getpid(), indulas=None, kizarolagos=False,
+                                       futtat=True, munkakonyvtar=os.getcwd()))
+        s = self._futtat_sor(alvas=alvas, kizarolagos=True)
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, kizarolagos=True, futtat=True,
+                   munkakonyvtar='W1')
+        with self.assertRaises(gepsor.Elavult):
+            with s:
+                self.fail('a kiváltott jegy nem futhat')
+        self.assertEqual(gepsor.jegyek(self.kv), ['00000000000000000001_1_aa.jegy', '99999999999999999999_9_zz.jegy'])
+
+    def test_masik_munkakonyvtar_es_masik_ag_nem_valt(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W1', ag='a')
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W2', ag='b')
+        s = self._futtat_sor(ag='a')
+        s.jegy = '00000000000000000001_1_aa.jegy'
+        self.assertIsNone(s._valtja())
+
+    def test_azonos_ag_masik_munkakonyvtarral_is_valt(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W1', ag='a')
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W2', ag='a')
+        s = self._futtat_sor(ag='a')
+        s.jegy = '00000000000000000001_1_aa.jegy'
+        self.assertEqual(s._valtja(), '00000000000000000003_3_cc')
+
+    def test_nem_valt_es_nem_futtat_jegy_erintetlen(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, nem_valt=True, munkakonyvtar='W1')
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W1')
+        s = self._futtat_sor(nem_valt=True)         # a régi viselkedés kapcsolóval
+        s.jegy = '00000000000000000001_1_aa.jegy'
+        self.assertIsNone(s._valtja())
+        # az újabb jegy nem `futtat` (kódból belépő Sor), vagy maga `nem_valt`: nem vált ki
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, munkakonyvtar='W1')
+        s2 = self._futtat_sor()
+        s2.jegy = '00000000000000000001_1_aa.jegy'
+        self.assertIsNone(s2._valtja())
+        self._jegy('00000000000000000003_3_cc.jegy', pid=os.getpid(), indulas=None, futtat=True, nem_valt=True, munkakonyvtar='W1')
+        self.assertIsNone(s2._valtja())
+
+    def test_halott_ujabb_jegy_nem_valt(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W1')
+        self._jegy('00000000000000000003_3_cc.jegy', pid=4242, indulas=1, futtat=True, munkakonyvtar='W1')
+        s = self._futtat_sor(folyamat_fn=lambda pid: (pid == os.getpid(), None))
+        s.jegy = '00000000000000000001_1_aa.jegy'
+        self.assertIsNone(s._valtja())
+
+    def test_futo_elavult_jegyet_nem_allitja_le_csak_jelez(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, kizarolagos=False, futtat=True,
+                   munkakonyvtar=os.getcwd(), leiras='régi futás')
+        with self._futtat_sor(ag='', helyek=2) as s:
+            self.assertTrue(any('elavult FUTÓ jegy' in u and 'régi futás' in u for u in self.uzenetek), self.uzenetek)
+            self.assertIn('00000000000000000001_1_aa.jegy', gepsor.jegyek(self.kv))   # a régi jegy érintetlen
+
+    def test_futtat_kilepesi_kod_elavultnal_3(self):
+        self.assertEqual(gepsor.ELAVULT_KOD, 3)
+        env = dict(os.environ, PARDES_ZAR_KONYVTAR=self.tmp)
+        env.pop('GITHUB_ACTIONS', None)
+        env.pop(gepsor.TARTVA_VALTOZO, None)
+        env.pop(gepsor.ZAR_TARTVA_VALTOZO, None)
+        sor_kv = os.path.join(self.tmp, 'gepsor')
+        os.makedirs(sor_kv, exist_ok=True)
+        with open(os.path.join(sor_kv, '00000000000000000001_1_aa.jegy'), 'w', encoding='utf-8') as f:
+            json.dump({'pid': os.getpid(), 'indulas': None, 'gep': GEP, 'platform': PLAT, 'leiras': 'foglalt', 'ts': time.time(),
+                       'munkakonyvtar': 'x', 'kizarolagos': True}, f)
+        p = subprocess.Popen([sys.executable, os.path.join(ITT, 'gepsor.py'), 'futtat', '--leiras', 'régi', '--', sys.executable, '-c', 'pass'],
+                             env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=self.tmp)
+        deadline = time.time() + 30
+        while time.time() < deadline and len(gepsor.jegyek(sor_kv)) < 2:
+            time.sleep(0.2)
+        with open(os.path.join(sor_kv, '99999999999999999999_9_zz.jegy'), 'w', encoding='utf-8') as f:
+            json.dump({'pid': os.getpid(), 'indulas': None, 'gep': GEP, 'platform': PLAT, 'leiras': 'új', 'ts': time.time(),
+                       'munkakonyvtar': os.path.realpath(self.tmp), 'kizarolagos': False, 'futtat': True}, f)
+        try:
+            p.communicate(timeout=30)
+            kod = p.returncode
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.communicate()
+        self.assertEqual(kod, 3)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
