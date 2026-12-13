@@ -12,6 +12,7 @@
   - generált vagy adathiba javítása: az ok javul, nem a lap (javítósor csak okhoz kötve, számlálóval) → ez a fájl, „Az ok javul, nem a lap”; gép: E49, táblák: `adat/SEMA.md` 2.88–2.89;
   - a küszöb alatti lexikonmotívumokkal nem foglalkozunk (DT1036) → `adat/SEMA.md` 2.85, gép: E47;
 - munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
+- ellenőrzőt érintő PR címe „[ELLENŐRZŐ]” előtagú → gép: `szabalyok.py` E16 és a `gh pr create|edit` előtti hook `eszkozok/pr_cim_or.py`; a session címe indulás-időpontos → `eszkozok/session_cim_or.py`;
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
 - a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;
