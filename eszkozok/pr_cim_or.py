@@ -7,7 +7,7 @@ Claude Code PreToolUse-hook a Bash és a PowerShell hívásra. Visszatérő hiba
 eszkozok/ellenoriz.py, .github/, .claude/agents/fuggetlen-ellenor.md) címe „[ELLENŐRZŐ]” nélkül ment ki, és csak a CI E16-ja
 bukott rajta. A kapu a `gh pr create` / `gh pr edit --title` hívás előtt megnézi a diffet (`git diff --name-only origin/main...HEAD`
 a parancs munkakönyvtárában; `cd <út> &&` vagy `git -C <út>` esetén ott), a mintákat és az egyezést az E16-ból veszi
-(egy hely: `ellenorzes.szabalyok.e16_ellenorzo_onmodositas`), és kilép 2-vel, ha a diff érinti az ellenőrzőt, de a cím nem jó
+(egy hely: `ellenorzes.szabalyok.e16_ellenorzo_onmodositas`), és elutasít (JSON `permissionDecision: deny`, 0-s kilépés, mint a pgrep_hurok_or.py), ha a diff érinti az ellenőrzőt, de a cím nem jó
 (vagy nincs explicit cím: `--fill`, `--web`). A `gh pr edit` cím nélkül átmegy. Bármilyen saját hibánál (nem git repó, értelmezhetetlen
 parancs, elérhetetlen alap) átenged: a kapu soha nem akasztja meg a munkát.
 
@@ -42,10 +42,23 @@ def _ut(ut, cwd):
     return ut if os.path.isabs(ut) else os.path.join(cwd or os.getcwd(), ut)
 
 
-def elemez(parancs, cwd=None):
+HEREDOC = re.compile(r"<<-?\s*([\"']?)([A-Za-z_]\w*)\1[^\n]*\n.*?^[ \t]*\2[ \t]*$", re.DOTALL | re.MULTILINE)
+HERE_STRING = re.compile(r"@(['\"])\s*\n.*?\n\1@", re.DOTALL)
+
+
+def elotisztit(parancs, powershell=False):
+    """A heredoc / PowerShell here-string törzse nem parancs: levágjuk, hogy a törzs szövege ne adjon `gh pr create`-et."""
+    parancs = HEREDOC.sub(' ', parancs)
+    parancs = HERE_STRING.sub(' "" ', parancs)
+    if powershell:
+        parancs = parancs.replace('\\', '/')
+    return parancs
+
+
+def elemez(parancs, cwd=None, powershell=False):
     """A parancsból a `gh pr create|edit` hívások: [(mod, cim|None, munkakonyvtar)]; hibánál üres lista."""
     try:
-        lex = shlex.shlex(parancs, posix=True, punctuation_chars=True)
+        lex = shlex.shlex(elotisztit(parancs, powershell), posix=True, punctuation_chars=True)
         lex.whitespace_split = True
         lex.commenters = ''
         szavak = list(lex)
@@ -81,6 +94,10 @@ def elemez(parancs, cwd=None):
 
 
 def valtozott_fajlok(wd):
+    try:  # a régi helyi origin/main téves diffet adna; sikertelen frissítésnél megy tovább
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=wd or None, capture_output=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        pass
     r = subprocess.run(['git', 'diff', '--name-only', 'origin/main...HEAD'], cwd=wd or None,
                        capture_output=True, encoding='utf-8', timeout=20)
     if r.returncode != 0:
@@ -88,9 +105,9 @@ def valtozott_fajlok(wd):
     return [s for s in r.stdout.splitlines() if s]
 
 
-def vizsgal(parancs, cwd=None, fajlok_fn=valtozott_fajlok):
+def vizsgal(parancs, cwd=None, fajlok_fn=valtozott_fajlok, powershell=False):
     """None, ha átmehet; egyébként a magyar elutasító üzenet."""
-    for mod, cim, wd in elemez(parancs, cwd):
+    for mod, cim, wd in elemez(parancs, cwd, powershell):
         if mod == 'edit' and cim is None:
             continue
         if cim is not None and '$' in cim and not cim.strip().startswith(ELOTAG):
@@ -119,7 +136,7 @@ def feldolgoz(nyers):
         parancs = eszkoz.get('command') if isinstance(eszkoz, dict) else None
         if not isinstance(parancs, str) or not GH_PR.search(parancs):
             return None
-        return vizsgal(parancs, bemenet.get('cwd'))
+        return vizsgal(parancs, bemenet.get('cwd'), powershell=bemenet.get('tool_name') == 'PowerShell')
     except Exception:
         return None
 
@@ -131,8 +148,8 @@ def main(argv):
         nyers = sys.stdin.buffer.read()
     uzenet = feldolgoz(nyers)
     if uzenet:
-        sys.stderr.write(uzenet + '\n')
-        return 2
+        sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
+                                                            'permissionDecisionReason': uzenet}}, ensure_ascii=False))
     return 0
 
 

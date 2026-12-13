@@ -6,7 +6,7 @@ session_cim_or.py -- gépi kapu: a session címe tartalmazza az indulás időpon
 Claude Code PreToolUse-hook az `mcp__ccd_session__start_session` és az `mcp__ccd_session_mgmt__set_session_title` hívásra.
 Szabály (a szerkesztő, 2026-12-13: „Ne integrátor név legyen a sessionban hanem orkesztrátor . A session nevében legyen benne
 az inditás időpontja: ez szabály.”; MUNKAMENET.md „Az integrátor munkarendje”): a `title` mezőben kötelező az
-`indult ÉÉÉÉ-HH-NN ÓÓ:PP` minta, és a szerepnévként álló „Integrátor” helyett „Orkesztrátor” áll. Hibánál kilép 2-vel,
+`indult ÉÉÉÉ-HH-NN ÓÓ:PP` minta, és a szerepnévként álló „Integrátor” helyett „Orkesztrátor” áll. Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés),
 magyar üzenettel; ha nincs `title` mező, vagy a bemenet értelmezhetetlen, átenged.
 
 Kézi próba:
@@ -21,7 +21,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZOK = ('mcp__ccd_session__start_session', 'mcp__ccd_session_mgmt__set_session_title')
 IDOPONT = re.compile(r'indult\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}')
-INTEGRATOR = re.compile(r'^\W*integrátor(?![\wáéíóöőúüű])', re.IGNORECASE)  # szerepnévként, a cím elején
+INTEGRATOR = re.compile(r'^[\s\W]*integrátor(?=\s|·|$)', re.IGNORECASE)  # szerepnévként, a cím elején
 MINTA = 'Orkesztrátor · indult ÉÉÉÉ-HH-NN ÓÓ:PP (<előd> után)'
 
 
@@ -59,8 +59,8 @@ def main(argv):
         nyers = sys.stdin.buffer.read()
     uzenet = feldolgoz(nyers)
     if uzenet:
-        sys.stderr.write(uzenet + '\n')
-        return 2
+        sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
+                                                            'permissionDecisionReason': uzenet}}, ensure_ascii=False))
     return 0
 
 

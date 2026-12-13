@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python eszkozok/pr_cim_or.py",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/pr_cim_or.py\" || true",
             "timeout": 15
           }
         ]
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python eszkozok/session_cim_or.py",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/session_cim_or.py\" || true",
             "timeout": 10
           }
         ]
