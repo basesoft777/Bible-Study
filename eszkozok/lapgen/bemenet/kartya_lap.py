@@ -362,22 +362,53 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
     tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
     nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél."""
     gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
-    tartalek = False
     if not gl and not thayer:
-        tartalek = True
-        gl = K.gondolatjel_utani_glossza(hu)
-        if not gl:
-            gl = _bdb_morfo_glossza(jel, hu)
-        if not gl:
-            # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
-            # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
-            gl = szotari_glossza.alaklista_utani_glossza(jel, hu)
-        if not gl:
-            # F241-D20, `pontcim` ok (G4): az egyenlőségjel utáni magyar meghatározás („= test”, „királyé = trón”)
-            gl = szotari_glossza.egyenlosegjel_utani_glossza(jel, hu)
-    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, tartalek):
+        # a tartalék-ágak sorban; az első ág, amelynek (a záró tisztító után) a kimenete átmegy a szűrőkön, nyer: a szűrő
+        # által elutasított jelölt után a következő ág még glosszát adhat („ragaszkodik, csak átvitt értelemben …” → „ragaszkodik”)
+        ujak = (lambda: K.gondolatjel_utani_glossza(hu),
+                lambda: _bdb_morfo_glossza(jel, hu),
+                # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
+                # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
+                lambda: szotari_glossza.alaklista_utani_glossza(jel, hu),
+                # F241-D20, `pontcim` ok (G4): az egyenlőségjel utáni magyar meghatározás („= test”, „királyé = trón”)
+                lambda: szotari_glossza.egyenlosegjel_utani_glossza(jel, hu))
+        for ag in ujak:
+            nyers = ag()
+            g = szotari_glossza.zaro_tisztito(nyers)
+            if not g:
+                continue
+            if cimke:
+                return g
+            # a szűrő előbb a nyers jelöltet nézi; a tisztított alakot is, de az egyszavas igealak-szabály nélkül (a tisztítás
+            # hagyhat egyetlen igealakot: „felemeltetnek, a szarvakról” → „felemeltetnek”)
+            if szotari_glossza.versfordites_gyanus(nyers, True) or _zarojelnel_csonka(g, hu):
+                continue
+            if g != nyers and szotari_glossza.versfordites_gyanus(g, True, kihagy=('egyszavas_ige',)):
+                continue
+            return g
+        return None
+    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, False):
         gl = None            # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál
+    if gl and not cimke and not thayer and _zarojelnel_csonka(gl, hu):
+        gl = None
     return gl
+
+
+_ZAROJEL_FOLYTATAS = re.compile(r'\s*\([^()]{1,60}\)\s+[a-záéíóöőúüű]')
+
+
+def _zarojelnel_csonka(gl, hu):
+    """Igaz, ha a glossza a forrásban egy zárójel előtt ér véget, és a zárójel után a névszói csoport kisbetűvel
+    folytatódik („a kard (által ejtett) foglyai” → „a kard”): a vágás a kifejezés közepén történt, a csonka glossza
+    hamis (F241-D20, `pontcim` kör, a független ellenőr S2-lelete). Csak az egybefüggő, utolsó előfordulásra néz."""
+    # csak a névelő + egy szó alakú glosszán: a „palást, köpeny (…) …”, „úr, gazda (…) …” zárójele magyarázat, a
+    # glossza teljes (a mérés szerint a tág változat 285 helyes glosszát vitt el)
+    # (a névelőre / „egy” / „az ő” szóra végződő glosszák: „repül (a támadásra) lovon”, „egy (söprő) zúgó
+    # forgószél”, „ne cselekedjék árulóan az ő (a király) szája …” — a vágás a kifejezés közepén történt)
+    if not (re.fullmatch(r'(?:a|az) [^\W\d_]+', gl) or re.search(r'\s(?:egy|az ő|a|az)$', gl) or gl == 'egy'):
+        return False
+    n = (hu or '').find(gl)
+    return n >= 0 and bool(_ZAROJEL_FOLYTATAS.match(hu, n + len(gl)))
 
 
 _BDB_MORFO_CIMKEK = frozenset((

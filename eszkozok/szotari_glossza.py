@@ -415,6 +415,7 @@ _VF_MONDATSZO = frozenset(('voltak', 'megvan', 'általam'))
 _VF_MG = 'bcdfghjklmnpqrstvwxzsz'
 _VF_IGEALAK = re.compile(
     r'(?:^|(?<=[\s,]))\w{4,}(?:fte|rte|lte|kte|rta|lta|kta|gta|rtem|ltem|ktem|gtem)(?=[\s,;.!?]|$)|'
+    r'(?:^|(?<=[\s,]))\w{2,}zte(?=[\s,;.!?]|$)|'
     r'(?:^|(?<=[\s,]))\w{4,}(?:jetek|jatok|játok|jétek|zunk|zünk|szunk|junk|jünk|hatsz|hetsz)(?=[\s,;.!?]|$)|'
     r'^\w{5,}(?:ott|ett|ött) (?:a|az) ')
 _VF_IGEI_ELOTAG = ('szét', 'meg', 'el', 'be', 'ki', 'fel', 'le', 'át', 'vissza', 'össze')
@@ -433,15 +434,55 @@ def _vf_3szavas_ige(g):
     return len(sz) == 3 and sz[0] in ('a', 'az') and sz[2].startswith(_VF_IGEI_ELOTAG) and sz[2].endswith(('ed', 'ad', 'od', 'öd', 'ik', 'ul', 'ül'))
 
 
+_VF_KOTOSZO_GLOSSZA = frozenset(('hogy ha', 'és nem', 'és pedig', 'és hogy', 'és ha', 'hogy nem'))
+_VF_BIZONYTALAN = frozenset(('talán', 'valószínűleg', 'többnyire', 'teljesen'))
+_VF_BIZONYTALAN_META = frozenset(('olv', 'határozószó', 'denominativum', 'felcserélve', 'csonka', 'korábbi', 'ugyanaz', 'utána', 'átvitt',
+                                  'gyűjtőnévi', 'többes', 'egyes', 'kétséges', 'azaz', 'ami', 'értelemben', 'főnév', 'ige', 'melléknév',
+                                  'tulajdonnév', 'helynév', 'néha', 'gyakran', 'főleg', 'mint', 'amely', 'amelyet', 'ez', 'ezt', 'az', 'azt',
+                                  'jelentése', 'tárgyesettel', 'igével', 'szóval', 'participium', 'infinitivus', 'abszolút'))
+_VF_FOLNEV = re.compile(r'\b(?:napkelte|napnyugta|napkeltekor)\b')
+_VF_SZEMELYRAG = re.compile(r'(?:tam|tem|tál|tél|tunk|tünk|tatok|tetek|ték|ták|ottam|ettem|unk|ünk)$')
+
+
+def _vf_elso_szo_kivetel(g):
+    """Igaz, ha az `elso_szo` szabály találata mégis valódi glossza: kötőszó-glossza („hogy ha”, „és nem”, „És, amely …”,
+    „hogy, következményt kifejezve …”) vagy bizonytalanságot jelző első szó + 1–3 kisbetűs magyar szó („talán szövet,
+    szőnyeg”, „többnyire dicsér”, „teljesen kiderít, kutat”), amelyben nincs nyelvtani/meta szó, -ról/-ről, -ként, igei személyrag."""
+    g = (g or '').strip()
+    szavak = _vf_szavak(g)
+    if ' '.join(szavak) in _VF_KOTOSZO_GLOSSZA:
+        return True
+    if re.match(r'^(?:hogy|és),\s+(?:következményt|amely)\b', g.lower()):
+        return True
+    if len(szavak) < 2 or len(szavak) > 6 or szavak[0] not in _VF_BIZONYTALAN or (szavak[0] == 'talán' and len(szavak) < 3):
+        return False
+    rest = szavak[1:]
+    if re.search(r'[\d()<>=+?!…]|\.\s*$', g) or any(ch.isupper() for ch in g[1:] if ch.isalpha()):
+        return False
+    if rest[0] in ('a', 'az') and szavak[0] != 'talán':
+        return False
+    if set(rest) & _VF_BIZONYTALAN_META:
+        return False
+    return not any(w.endswith(('ról', 'ről', 'ként', 'ban', 'ben', 'nál', 'nél')) or _VF_SZEMELYRAG.search(w) for w in rest)
+
+
 # (név, predikátum): a hamis olvasói tartalom jelei, minden BDB-glosszára. A szabályok egyenként mérhetők
 # (`eszkozok/pontcim_mero.py`): a szűk szabály célja, hogy a nem-jelentés szó vagy az igehely-fordítás ne kerüljön a lapra,
 # és a valódi jelentés ne essen ki vele.
 _VF_SZABALYOK = (
     # az önmagában álló „hogy” a kötőszó (דִּי, כִּי) valódi glosszája (H1768/11, „hogy (quod)”), nem mellékmondat-kezdet
-    ('elso_szo', lambda g: bool(_vf_szavak(g)) and _vf_szavak(g)[0] in _VF_ELSO_SZO and _vf_szavak(g) != ['hogy']),
+    # a vesszős felsorolás első tagjaként („talán, esetleg”: אוּלַי, H0194/4) a határozószó maga a jelentés; a kötőszó-glosszák
+    # („hogy ha”, „és nem”, „és pedig”, „És, amely összekapcsol szavakat”, „hogy, következményt kifejezve, …”) és a bizonytalanságot
+    # jelző előtag + rövid, kisbetűs tárgyi szó („talán szövet, szőnyeg”, „valószínűleg ablakrács”, „többnyire dicsér”, „teljesen
+    # kiderít, kutat”) a szótár valódi glosszája (`_vf_elso_szo_kivetel`)
+    ('elso_szo', lambda g: bool(_vf_szavak(g)) and _vf_szavak(g)[0] in _VF_ELSO_SZO and _vf_szavak(g) != ['hogy']
+     and not re.match(r'^(?:talán|valószínűleg),\s', (g or '').lower()) and not _vf_elso_szo_kivetel(g)),
     ('ertelemben', lambda g: re.match(r'^átvitt értelemben a [^\W\d_]+(?:ról|ről)$', (g or '').lower()) is not None),
     ('mondatszo', lambda g: bool(_VF_MONDATSZO.intersection(_vf_szavak(g)))),
-    ('igealak', lambda g: bool(_VF_IGEALAK.search((g or '').lower()))),
+    # a főnévként használt „napkelte” nem igealak; a „főnév, a/amely … ige” alakú meghatározás (a főnév és a hozzá tartozó
+    # jelzői tagmondat: „fazekasáru, a fazekas formálta”, „vésőeszköz, amellyel Áron megformálta”) a szótár glosszája
+    ('igealak', lambda g: bool(_VF_IGEALAK.search(_VF_FOLNEV.sub('', (g or '').lower()))) and
+     re.match(r'^[^\W\d_]+, (?:a|az|amel\w*) ', (g or '').lower()) is None),
     ('birtokos', lambda g: bool(re.search(r'\b\w+(?:ságom|ségem|ságod|ségeted)\b|\b(?:kezed|szemed|lábad|szád|fülöd|fejed)(?:et|at|ot)?\b',
                                           (g or '').lower()))),
     ('egyszavas_ige', lambda g: len(_vf_szavak(g)) == 1 and len(_vf_szavak(g)[0]) >= 10 and _vf_szavak(g)[0].endswith(('nak', 'nek'))),
@@ -452,25 +493,148 @@ _VF_SZABALYOK = (
     ('a_noun_ige', lambda g: _vf_3szavas_ige(g)),
     # jövő idő „fog” segédigével („szorongani fognak egy keveset a teher miatt”): igehely-fordítás, a szótári glossza
     # főnévi igenév vagy jelen idő
-    ('jovo_ido', lambda g: bool({'fog', 'fogok', 'fogsz', 'fogunk', 'fogtok', 'fognak'} & set(_vf_szavak(g)))),
+    # mai helynév-azonosítás („mai Beit ±Ûr el-fôqa”): tulajdonnév, nem a címszó jelentése
+    ('visszahato', lambda g: _vf_visszahato_mult(g)),
+    ('alany_ige', lambda g: _vf_alany_ige(g)),
+    # „a városnak 100 marad”: névelő + kisbetűs szó + szám + kisbetűs szó („a városnak 100 marad”) (igehely-fordítás)
+    ('szam_mondat', lambda g: re.match(r'^(?:a|az) [a-záéíóöőúüű]+ \d+ [a-záéíóöőúüű]+$', g or '') is not None),
+    ('mai_helynev', lambda g: re.match(r'^mai [A-ZÁÉÍÓÖŐÚÜŰ±]', g or '') is not None),
+    # csak főnévi igenévvel együtt („szorongani fognak”); önmagában a „fog” a megfog, tart ige („fog vagy tart valamit”, „fog”)
+    ('jovo_ido', lambda g: bool({'fog', 'fogok', 'fogsz', 'fogunk', 'fogtok', 'fognak'} & set(_vf_szavak(g)))
+     and any(w.endswith('ni') and len(w) > 4 for w in _vf_szavak(g))),
+    ('fogjak', lambda g: bool(re.search(r'\bfog(?:ják|ja|jam|jad|játok|juk|od|om)\b', (g or '').lower()))),
 )
 # Csak a tartalék-ágak (gondolatjel, morfológia, alaklista) kimenetére: nyelvtani megjegyzés, amely a régi ágban nem fordult elő.
 _VF_NYELVTAN = frozenset(('abs', 'emphaticus', 'számban', 'kérdő', 'partikulával', 'partikulaként', 'általában'))
 _VF_NYELVTAN_KENT = re.compile(r'^[^\W\d_]*(?:névként|szóként|nemként)$')
+_TART_NYELVTANI_TOVE = ('apok', 'apoc', 'metaplaszt', 'suffix', 'gyűjtőnév', 'szinonim', 'infinitiv', 'participi', 'perfect', 'imperfect',
+                        'imperativ', 'causat', 'körülírt', 'eszközhatároz', 'rokon', 'egyeztet', 'igeragoz')
+_TART_NYELVTANI_BARHOL = ('egyeztet', 'igeragoz', 'körülírt')      # a glossza bármely szava
+_TART_NYELVTANI_SZO = frozenset(('absolute', 'cstr', 'coh', 'pass', 'személytelenül', 'tárgyesettel', 'önállóan', 'ritkán', 'rendszerint', 'másutt',
+                                 'különösen', 'képletesen', 'ua', 'jelentése'))
+_TART_ALTALANOS_EGYSZO = frozenset(('személy', 'név', 'főnév', 'hely'))
+_TART_META_RESZ = ('metafor', 'hasonlat', 'megszemélyesít', 'kétséges', 'alakokra', 'mindkettőben')
+_VF_NEVUTO = frozenset(('előtte', 'utánad', 'hozzád', 'tőled', 'neked', 'nekünk', 'rajtad'))
+_VF_IGEKOTO = ('meg', 'el', 'be', 'ki', 'fel', 'le', 'át', 'vissza', 'össze', 'szét')
+
+
+def _tart_nyelvtani_kezdo(g):
+    sz = _vf_szavak(g)
+    if not sz:
+        return False
+    return (sz[0] in _TART_NYELVTANI_SZO or sz[0].startswith(_TART_NYELVTANI_TOVE) or any(w.startswith(_TART_NYELVTANI_BARHOL) for w in sz) or (len(sz) == 1 and sz[0] in _TART_ALTALANOS_EGYSZO)
+            or (sz[0] == 'hely' and len(sz) > 1) or ' '.join(sz) == 'származik innen'
+            or any(m in (g or '').lower() for m in _TART_META_RESZ))
+
+
+def _vf_visszahato_mult(g):
+    """„megfojtotta magát”, „kedvesnek mutatod magad”, „ajkaival leplezi magát a gyűlölködő”: a visszaható névmás igehely-fordításban
+    (múlt idejű vagy 2. személyű igével, vagy a névmás után álló alannyal)."""
+    t = (g or '').lower()
+    if not re.search(r'\bmag(?:át|ad|am)\b', t):
+        return False
+    return bool(re.search(r'\b\w*(?:otta|ette|ötte|tta|tte|ttad|tted|tod|töd|ttál|ttél)\b|\bmag(?:át|ad|am)\s+(?:a|az)\s+[^\W\d_]+$', t))
+
+
+_VF_TESTRESZ = ('test', 'szem', 'kez', 'láb', 'szív', 'lelk', 'fej', 'arc', 'ajk', 'csont', 'hús', 'bőr', 'torok', 'nyelv', 'vér')
+_VF_BIRTOKOS_TEST = re.compile(r'^(?:' + '|'.join(_VF_TESTRESZ) + r')(?:em|am|om|öm|aim|eim|jaim|jeim|jai|jei)$')
+
+
+def _vf_alany_ige(g):
+    """Igehely-fordítás (alany + ige), amelyet a szótári glossza nem ad: a testrész birtokos alakja + ige („testem lesoványodott …”,
+    „szemem elsorvadt a bánattól”, „csontjai szabaddá váltak”), többes szám múlt idő („leveleket küldtek”), 2. többes személy múlt
+    („kifaragtattatok”), „a főnév + igekötős múlt” („a próba megtörtént”), „ige + személyes névmási névutó” („leborul előtte”)."""
+    sz = _vf_szavak(g)
+    if _VF_BIRTOKOS_TEST.match(sz[0] if sz else '') and (len(sz) >= 3 or (len(sz) == 2 and sz[1] in ('után', 'előtt', 'alatt', 'felett'))):
+        return True
+    if len(sz) == 2 and sz[0].endswith(('ket', 'kat')) and re.search(r'(?:ottak|ettek|öttek|ltek|ldtek)$', sz[1]):
+        return True      # „leveleket küldtek”: tárgy + többes szám múlt
+    if len(sz) >= 3 and sz[-1] in ('váltak', 'lettek'):
+        return True
+    if any(re.search(r'(?:tatok|tetek|ttatok|ttetek|tátok|tétek)$', w) for w in sz):
+        return True
+    if len(sz) == 3 and sz[0] in ('a', 'az') and sz[2].startswith(_VF_IGEKOTO) and re.search(r'(?:ént|élt|ott|ett|ött|ult|ült)$', sz[2]):
+        return True
+    return len(sz) >= 2 and sz[-1] in _VF_NEVUTO
+
+
 _VF_TARTALEK_SZABALYOK = (
     ('nyelvtan', lambda g: bool(_VF_NYELVTAN.intersection(_vf_szavak(g)))),
-    ('nyelvtan_kent', lambda g: len(_vf_szavak(g)) == 1 and _VF_NYELVTAN_KENT.match(_vf_szavak(g)[0]) is not None),
+    ('nyelvtan_kent', lambda g: (len(_vf_szavak(g)) == 1 and _VF_NYELVTAN_KENT.match(_vf_szavak(g)[0]) is not None)
+     or re.fullmatch(r'(?:elvont|konkrét|egyes|gyűjtő) [^\W\d_]*(?:névként|szóként|nemként)', _vf_szoveg(g)) is not None),
     ('utana', lambda g: bool(_vf_szavak(g)) and _vf_szavak(g)[0] in ('utána', 'némileg', 'mindig', 'gyakran', 'néha')),
     ('szemelyes', lambda g: bool(set(_vf_szavak(g)) & {'ők', 'őt', 'őket', 'ez', 'ezek', 'én'}) and g.rstrip().endswith('?')),
-    ('ertelemben', lambda g: bool(re.search(r'\bértelemben\b', (g or '').lower()))),
+    # a használati leírás („átvitt értelemben a tűzről”) nem glossza; a lista végi vagy a „csak átvitt értelemben” megjegyzés
+    # a glossza része marad („folyik, árad csak átvitt értelemben”, „sugároz, ragyogó, átvitt értelemben az örömről”), a
+    # tisztító és a következő ág dönt
+    ('ertelemben', lambda g: re.match(r'^(?:[^\W\d_]+ )?értelemben\b', (g or '').lower()) is not None
+     or re.search(r',\s*(?:csak )?(?:[^\W\d_]+ )?értelemben$', (g or '').lower()) is not None),
+    ('nyelvtani_kezdo', _tart_nyelvtani_kezdo),
+    ('jel_a_glosszaban', lambda g: bool(re.search(r'[<>?]|\d|\s-\w|\s[IVX]{1,3}$|\s[A-Z]\.?$|[a-záéíóöőúüű][A-Z]', g or ''))),
 )
 
 
-def versfordites_gyanus(g, tartalek=False):
+# A tartalék-ágak glosszájának záró tisztítója (F241-D20, `pontcim` kör, a független ellenőr S1-lelete): a glossza a forrásban a
+# jelentés után vesszővel folytatódó nyelvtani/használati taggal („, alany …”, „, tárgyesettel”, „, suffixum követi”, „, a
+# Nílusról …”, „, esőről”, „, ||”, „, képletesen”) vagy nyelvtani előtaggal („gerundivum, …”, „főnév …”, „tranzitív …”) együtt
+# került ki. A jelzett tagtól a vég elmarad (a mag marad); a nyelvtani előtag és a használati előtag („a földről, süllyed”) elmarad.
+_ZT_JELZO = re.compile(r'tárgyeset|tárgyas\b|\btárgya\b|\bkövetve\b|\bkövetik?\b|\bsuffixum|\bstatus\b|\balanya?\b|beleértve|'
+                       r'Hexateuch|állítmány|\bazaz\b|\bszerint\b|\bhasonlít')
+_ZT_ROL = re.compile(r'[^\W\d_]+(?:ról|ről)\b')
+_ZT_META_RESZ = frozenset(('képletesen', 'átvitten', 'különösen', 'önállóan', 'műszó', 'áttételes', 'kivéve', '||', '+', '**', 'ritkán',
+                           'rendszerint', 'másutt', 'költői', 'késői', 'mindig', 'többnyire', 'általában', 'és', 'vagy'))
+_ZT_ELOTAG_RESZ = frozenset(('gerundivum', 'elvont főnévként', 'főnévként', 'melléknévként', 'tranzitív', 'intranzitív', 'reflexív',
+                             'főnév', 'melléknév', 'határozószó'))
+_ZT_ELOTAG_SZO = ('főnév', 'tranzitív', 'intranzitív', 'gerundivum', 'melléknév')
+_ZT_NAGYBETUS_RESZ = re.compile(r'^[A-ZÁÉÍÓÖŐÚÜŰ][^\W\d_]+\s+\S')
+_ZT_ZAROJEL_VEG = re.compile(r'\s*\((?:utána |késői|költői|ritka)?[^()]{0,20}tárgyeset[^()]*\)$|\s*\((?:késői|költői|ritka)\)$')
+
+
+def zaro_tisztito(g):
+    """A tartalék-ág glosszájának tisztított alakja (lásd fent), vagy None, ha semmi sem marad."""
+    g = re.sub(r'\s+', ' ', g or '').strip()
+    if not g:
+        return None
+    g = re.sub(r'(?:^|\s+)id quod$', '', g).strip()
+    g = _ZT_ZAROJEL_VEG.sub('', g)
+    g = re.sub(r',?\s+(?:csak\s+)?(?:[^\W\d_]+\s+)?értelemben\s*=.*$', '', g).strip(' ,')
+    g = re.sub(r'[.\s*|+]+$', '', g)
+    reszek = [r.strip() for r in g.split(',')]
+    # a nyelvtani előtag („gerundivum, …”, „elvont főnévként, …”) és a használati előtag („a földről, süllyed”)
+    while len(reszek) > 1 and (reszek[0].lower() in _ZT_ELOTAG_RESZ or re.fullmatch(r'(?:(?:a|az) )?[^\W\d_]+(?:ról|ről)', reszek[0])):
+        reszek = reszek[1:]
+    if 0 < len(reszek) <= 2 and reszek[0].split(' ')[0].lower() in _ZT_ELOTAG_SZO and len(reszek[0].split(' ')) > 1:
+        reszek[0] = ' '.join(reszek[0].split(' ')[1:])
+    ki = [reszek[0]] if reszek else []
+    for n, r in enumerate(reszek[1:], 1):
+        t = r.lower()
+        if t in _ZT_META_RESZ and n + 1 < len(reszek) and reszek[n + 1].startswith('='):
+            ki.append(r)                  # „beültetnek, képletesen, = megalapíttatnak”: az egyenlőségjel előtti tag a glossza része
+            continue
+        m = re.fullmatch(r'(.+?)\s+tárgyesett?(?:el|ével)', r)
+        if m and not _ZT_JELZO.search(m.group(1).lower()):
+            ki.append(m.group(1))         # „átugrik tárgyesettel”: a szó marad, a vonzatmegjegyzés elmarad
+            break
+        if _ZT_JELZO.search(t):
+            break                         # a jelzett tagtól a vég: „alany …”, „tárgyesettel …”, „suffixum követi”
+        if t in _ZT_META_RESZ or (_ZT_ROL.search(re.sub(r'\([^)]*\)', '', t)) and 'értelemben' not in t) or t.startswith(('mint ', 'amely', 'amilyen')) or _ZT_NAGYBETUS_RESZ.match(r) or not t:
+            continue
+        ki.append(r)
+    g = ', '.join(ki).strip(' ,')
+    # vessző nélküli használati farok: „megvilágosodni a hajnalról”, „lopni dolgot tárgyesettel”, „felnyal (utána tárgyesettel)”
+    m = re.match(r'^([^\W\d_]+ni)\s+(?:(?:a|az)\s+)?[^\W\d_]+(?:ról|ről)$', g)
+    if m:
+        g = m.group(1)
+    g = re.sub(r'\s+tárgyesett?(?:el|ével)$', '', g)
+    return g.strip(' ,') or None
+
+
+def versfordites_gyanus(g, tartalek=False, kihagy=()):
     """Igaz, ha a glossza nem a címszó jelentése („fordított”: nem-jelentés szó, nyelvtani megjegyzés vagy igehely-fordítás,
     lásd fent); a hívó üresre cseréli. A szabályok a `_VF_SZABALYOK` (minden glosszára) és a `_VF_TARTALEK_SZABALYOK` (csak a
     tartalék-ágak kimenetére, `tartalek=True`) táblában, egyenként mérhetők."""
-    return any(f(g) for _nev, f in _VF_SZABALYOK) or (tartalek and any(f(g) for _nev, f in _VF_TARTALEK_SZABALYOK))
+    return any(f(g) for nev, f in _VF_SZABALYOK if nev not in kihagy) or \
+        (tartalek and any(f(g) for nev, f in _VF_TARTALEK_SZABALYOK if nev not in kihagy))
 
 
 # DT-F241tmj, C csoport: az alakcímkével nyíló BDB-szakasz („perfectum יִשְׁבֹּר Jer 19:11, stb.; … — megfog”), amelyben a

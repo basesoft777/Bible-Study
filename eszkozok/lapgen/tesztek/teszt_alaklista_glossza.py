@@ -149,6 +149,47 @@ class PontcimGyokerokok(unittest.TestCase):
         self.assertTrue(S.versfordites_gyanus('határozószóként', tartalek=True))
         self.assertFalse(S.versfordites_gyanus('határozószóként', tartalek=False))     # a régi (nem tartalék) ágban ez már előfordult
 
+    # a záró tisztító (F241-D20, `pontcim` kör, S1-lelet): a jelentés után vesszővel folytatódó nyelvtani/használati tag elmarad
+    def test_zaro_tisztito_farok(self):
+        for nyers, vart in (('kíván, alanya rendszerint', 'kíván'), ('hosszú, alany', 'hosszú'), ('ugrik, átugrik tárgyesettel', 'ugrik, átugrik'),
+                            ('felnyal (utána tárgyesettel)', 'felnyal'), ('ömlik, esőről', 'ömlik'), ('betörni, suffixum követi', 'betörni'),
+                            ('uralkodók, hatalmasok, ||', 'uralkodók, hatalmasok'), ('megvilágosodni a hajnalról', 'megvilágosodni'),
+                            ('őröl, asszonyi munka, tárgyesettel, malomkövekkel', 'őröl, asszonyi munka'),
+                            ('gerundivum, dicsérendő, dicséretre méltó', 'dicsérendő, dicséretre méltó'), ('főnév kereskedő, árus', 'kereskedő, árus'),
+                            ('leselkedők id quod', 'leselkedők'), ('a földről, süllyed', 'süllyed'),
+                            ('beültetnek, képletesen, = megalapíttatnak', 'beültetnek, képletesen, = megalapíttatnak'),
+                            ('kiszolgáltatva, kirendelve (harcosokról)', 'kiszolgáltatva, kirendelve (harcosokról)')):
+            self.assertEqual(S.zaro_tisztito(nyers), vart, nyers)
+        self.assertIsNone(S.zaro_tisztito('id quod'))
+
+    def test_tartalek_nyelvtani_szo_ures(self):    # H1624/6, H2363/4, H5956/3, H0888/3, H3569/3, H3039/5
+        hu = 'Qal imperfectum 3. hímnemű egyes szám יֵלֶךְ Gen 1:1 apokopéval, stb.'
+        for g in ('apokopéval', 'cstr', 'coh', 'személytelenül', 'a főnévvel egyeztetve', 'elvont főnévként', 'rokon értelmű', 'ritkán', 'személy'):
+            self.assertTrue(S.versfordites_gyanus(g, tartalek=True), g)
+        for g in ('kíván', 'a nemzetek utolsó, leghátsó', 'elvont szerelem', 'megbetegít, az igével rokon értelmű'):
+            self.assertFalse(S.versfordites_gyanus(g, tartalek=True), g)
+
+    def test_versforditas_visszahato_birtokos_szam(self):    # H2614/3, H2616/3, H3584/3, H8192/4, H7971/21, H7604/10, H0974/11
+        for g in ('megfojtotta magát', 'kedvesnek mutatod magad', 'testem lesoványodott (elfogyott) a kövérségtől', 'csontjai szabaddá váltak',
+                  'leveleket küldtek', 'a városnak 100 marad', 'a próba megtörtént', 'leborul előtte', 'bőröm után'):
+            self.assertTrue(S.versfordites_gyanus(g), g)
+        for g in ('megbetegíti magát', 'felemeli magát, mint az oroszlán', 'akik idegen feleséget vettek', 'hazatért számkivetettek',
+                  'a Qal 2 passzívja', 'a 15. osztály papja'):
+            self.assertFalse(S.versfordites_gyanus(g), g)
+
+    # a fordított-szűrő szűkítése (az Opus-minősítő „elveszett” osztálya): a valódi glossza nem esik ki
+    def test_forditott_szuro_szukitese(self):    # H2388/44, H8127/3, H3588/25, H3808/20, H9000/9, H4672/12, H7639/3, H1984/10, H2747/3, H4217/3
+        for g in ('fog vagy tart valamit', 'fog', 'hogy ha', 'és nem', 'és pedig', 'És, amely összekapcsol szavakat', 'teljesen kiderít, kutat',
+                  'valószínűleg ablakrács', 'többnyire dicsér', 'talán szövet, szőnyeg', 'vésőeszköz, amellyel Áron megformálta',
+                  'fazekasáru, a fazekas formálta', 'napkelte mindig az égbolt tájáról'):
+            self.assertFalse(S.versfordites_gyanus(g), g)
+        for g in ('talán', 'talán körülzár', 'valószínűleg Jabboktól délre', 'teljesen kiűzte a zsidókat', 'mégis fel fogják', 'szorongani fognak egy keveset'):
+            self.assertTrue(S.versfordites_gyanus(g), g)
+
+    def test_szakasz_glossza_tartalek_tovabblep(self):    # H2836/3: a szűrő által elutasított gondolatjeles jelölt után az alaklista-ág ad glosszát
+        hu = ('Qal perfectum ׳ח 5Móz 7:7 összesen 4-szer; חָֽשְׁקָה 1Móz 34:8; — ragaszkodik, csak átvitt értelemben = szeret, egy nőt בְּ követ 1Móz 34:8')
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'ragaszkodik')
+
 
 if __name__ == '__main__':
     unittest.main()

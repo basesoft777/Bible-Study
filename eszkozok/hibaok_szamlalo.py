@@ -745,11 +745,13 @@ def gondolatjel_nem_jelentes_oka(hu, gl):
     """A tartalék-glossza hibaoka (rövid szöveg) vagy None, ha jelentésnek elfogadható."""
     if not gl:
         return None
-    hol = hu.find(gl)
-    if hol >= 0:
+    # minden előfordulás számít: a „hozzátesz” első találata a zárójeles „(… hozzáteszi …)” szóban állhat, a glossza
+    # pedig a gondolatjel utáni, zárójelen kívüli helyről jön (H3254/3; F241-D20, pontcim-kör)
+    helyek = [m.start() for m in re.finditer(re.escape(gl), hu)]
+    if helyek:
         sys.path.insert(0, ESZKOZOK)
         from lapgen.bemenet.kartya import _zarojelben_van  # egy szabály, egy hely: ugyanaz, mint a generátor kapuja
-        if _zarojelben_van(hu, hol):
+        if all(_zarojelben_van(hu, hol) for hol in helyek):
             return 'zarojelben'
     if gl.count('[') != gl.count(']') or gl.count('(') != gl.count(')') or ']' in gl or ')' in gl:
         return 'zarojel_egyensuly'

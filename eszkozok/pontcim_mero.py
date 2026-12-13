@@ -34,14 +34,16 @@ def tsv(ut):
         return [s.rstrip('\n').split('\t') for s in f if not s.startswith('#')]
 
 
-def jelolheto_sorok():
-    """[(strong, sorszam, jel, hu)] a `pontcim_jeloltek` előszűrője szerint (a glossza-próba nélkül)."""
+def jelolheto_sorok(csak_illeszkedik=False):
+    """[(strong, sorszam, jel, hu)]: a lapgen B18-ja minden kategóriát olvas (`gerinc.b18_bdb_szakasz_hu`), ezért alapból
+    minden nem üres, nem cím/fej, kézi címke nélküli sor; `csak_illeszkedik`: a `pontcim_jeloltek` előszűrője (a
+    független ellenőr S1-lelete, F241-D20: a csak illesztett sorokra szűkített mérés 468 lapi változást nem látott)."""
     cimke = {(s[1], s[3]) for s in tsv(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:] if len(s) > 3 and s[0] == 'BDB'}
     sorok = tsv(os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
     i = {k: n for n, k in enumerate(sorok[0])}
     ki = []
     for s in sorok[1:]:
-        if len(s) <= i['szoveg_hu'] or s[i['kategoria']] != 'illeszkedik' or not s[i['szoveg_hu']].strip():
+        if len(s) <= i['szoveg_hu'] or (csak_illeszkedik and s[i['kategoria']] != 'illeszkedik') or not s[i['szoveg_hu']].strip():
             continue
         ut = s[i['utvonal']]
         if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
@@ -70,9 +72,10 @@ def main():
     ap.add_argument('--pillanatkep')
     ap.add_argument('--alap')
     ap.add_argument('--reszlet', action='store_true', help='soronkénti lista')
+    ap.add_argument('--csak-illeszkedik', action='store_true', help='csak a B17-jelölhető (illesztett) sorok')
     a = ap.parse_args()
     from lapgen.bemenet import kartya_lap as KL
-    sorok = jelolheto_sorok()
+    sorok = jelolheto_sorok(a.csak_illeszkedik)
     ki = {(st, sz): (KL._szakasz_glossza(j, None, hu, False) or '') for st, sz, j, hu in sorok}
     if a.pillanatkep:
         with open(a.pillanatkep, 'w', encoding='utf-8', newline='\n') as f:

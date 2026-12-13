@@ -166,7 +166,7 @@ _GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszo
                            'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'azaz', 'szó', 'mindig', 'gyakran', 'néha'))
 _GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$')
 _GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'a', 'az', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
-                           'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé'))
+                           'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé', 'mai'))   # „mai Beit …”: helynév-azonosítás (H1032/5)
 
 
 _GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
