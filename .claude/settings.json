@@ -18,6 +18,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/pr_cim_or.py\" || true",
             "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/push_or.py\" || true",
+            "timeout": 40
           }
         ]
       },
