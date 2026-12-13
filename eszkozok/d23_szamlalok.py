@@ -551,8 +551,10 @@ def szamol_versszam(ctx):
             continue
         verse = ctx['tahot'].get(st, set())
         for konyv, fe, ve, nyers in bdb_fej_hivatkozasok(sz):
+            # a B78-sor csak akkor veszi ki, ha a hibás alakja maga ez a könyv nélküli hivatkozás („24:11 +”); egy
+            # könyvnevet is tartalmazó (pl. „Józs 4:21”) vagy más szövegű javítás nem (a független ellenőr E3-a)
             if f'{konyv} {fe}:{ve}' not in verse and not any(
-                    re.search(r'(?<![\d:])' + re.escape(nyers) + r'(?!\d)', h) for h in javitott.get(st, ())):
+                    re.fullmatch(r'\s*' + re.escape(nyers) + r'\s*\+?\s*', h) for h in javitott.get(st, ())):
                 bajos.append((st, f'{konyv} {fe}:{ve}', nyers))
     hely = []
     for lap, sorok in ctx['lapok'].items():

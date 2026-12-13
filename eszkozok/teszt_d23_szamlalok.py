@@ -104,6 +104,14 @@ class D23SzamlalokTeszt(unittest.TestCase):
              'BDB\tH0999\t2\t4:11 +\t4:41 +\tT\ti\td\tmanual'])
         self.assertEqual(self._tabla_db(), 2)
 
+    def test_b78_konyvnevvel_vagy_tobb_szoveggel_nem_kivetel(self):
+        # a független ellenőr E3-a: csak a pontosan könyv nélküli hibás alak („24:11 +”) vesz ki
+        _ir(os.path.join(self.repo, 'adat', 'szotar_hu_javitas.tsv'),
+            ['szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\ttetel\tindok\tdontes_ref\tproveniencia',
+             'BDB\tH0423\t2\tJózs 24:11\tJózs 24:41\tT\ti\td\tmanual',
+             'BDB\tH0423\t3\tlásd 24:11 + itt\tlásd 24:41 + itt\tT\ti\td\tmanual'])
+        self.assertEqual(self._tabla_db(), 2)
+
     def test_helyszam_4_10_vs_attekintes(self):
         lap = ['# lap', '## 4. Szavak', '',
                '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',
