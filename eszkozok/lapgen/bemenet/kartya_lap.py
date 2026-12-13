@@ -357,10 +357,10 @@ def _fv(sz, elem):
     return bool(elem) and elem[4] in sz.get('elavult', ())
 
 
-# A pontcim ok (F241-D20) név szerinti kivételei: e szakaszokon a régi (2026-12-13 előtti) szabály kimenete áll — mindkettő üres
-# —, mert az új szabály kimenete itt romlás a régi laphoz képest, és szerkezeti szabály nem választja el a helyes esetektől
-# (az orkesztrátor, 2026-12-13: „e két helyen maradjon a régi szabály kimenete (egyedi kivétel a régi viselkedésre, okhoz
-# kötve)”). Kulcs: (bdb_id, utvonal); érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
+# A pontcim ok (F241-D20) név szerinti kivételei: e négy szakaszon a régi (2026-12-13 előtti) szabály kimenete áll — mind a
+# négy üres —, mert az új szabály kimenete itt romlás a régi laphoz képest, és szerkezeti szabály nem választja el a helyes
+# esetektől (az orkesztrátor, 2026-12-13, az első kettőre: „e két helyen maradjon a régi szabály kimenete (egyedi kivétel a
+# régi viselkedésre, okhoz kötve)”; a második kettő a független ellenőr 2. körének lelete, ugyanígy). Kulcs: (bdb_id, utvonal); érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
 _PONTCIM_REGI_KIMENET_KIVETEL = {
     ('BDB4561', "Hiph'il/1/-"): '',     # H4191/17: téves horgony, a szülő Hiph`il gondolatjeles glosszája („megölni, halálra adni”)
     ('BDB4734', "Hiph'il/-/-"): '',     # H4529/3: „feloldódni, olvadni késztet, jég” — a „jég” a 147:18 példaszava

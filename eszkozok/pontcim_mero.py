@@ -35,7 +35,7 @@ def tsv(ut):
 
 
 def jelolheto_sorok(csak_illeszkedik=False):
-    """[(strong, sorszam, jel, hu)]: a lapgen B18-ja minden kategóriát olvas (`gerinc.b18_bdb_szakasz_hu`), ezért alapból
+    """[(strong, sorszam, jel, hu, (bdb_id, utvonal))]: a lapgen B18-ja minden kategóriát olvas (`gerinc.b18_bdb_szakasz_hu`), ezért alapból
     minden nem üres, nem cím/fej, kézi címke nélküli sor; `csak_illeszkedik`: a `pontcim_jeloltek` előszűrője (a
     független ellenőr S1-lelete, F241-D20: a csak illesztett sorokra szűkített mérés 468 lapi változást nem látott)."""
     cimke = {(s[1], s[3]) for s in tsv(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:] if len(s) > 3 and s[0] == 'BDB'}
