@@ -40,6 +40,16 @@
             "timeout": 40
           }
         ]
+      },
+      {
+        "matcher": "mcp__ccd_session__start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/modell_szerep_or.py\" || true",
+            "timeout": 40
+          }
+        ]
       }
     ],
     "PostToolUse": [
