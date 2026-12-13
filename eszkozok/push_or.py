@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-push_or.py -- gépi kapu: `git push` csak a session saját `claude/…` ágára (CLAUDE.md „Git”; döntés: dontesek/uj/push-sajat-ag.md).
+push_or.py -- gépi kapu: `git push` csak a session saját `claude/…` ágára (CLAUDE.md „Git”; döntés: DT-Fpush).
 
 Claude Code PreToolUse-hook a Bash és a PowerShell hívásra. Elutasít (JSON `permissionDecision: deny`, 0-s kilépés, mint a pr_cim_or.py),
 ha a push célja `main`/`master` (`HEAD:main`, `refs/heads/main`, `+main`), nem `claude/` kezdetű ág, `--all`/`--mirror`/`--tags`-szerű
