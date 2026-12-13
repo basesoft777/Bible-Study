@@ -4522,6 +4522,35 @@ SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokbó
                          'hivatkozik rá (F295)')
 
 
+# ---------------------------------------------------------------------------
+# E51 -- számláló-pontossági kapu: az ok mért pontossággal és teljességgel (F241-K54) -- MA KAPCSOLATLAN
+# ---------------------------------------------------------------------------
+# Egy 0-s számláló nem bizonyítja, hogy jól számol (F241 D26). A logika az `eszkozok/szamlalo_pontossag.py`-ban; itt csak
+# a base..head hívás, az E49 mintájára. KAPCSOLATLAN: a `SZINT`, a `SZABALY_LEIRAS`, a `FAJLSZINTU_SZABALYOK`, a
+# `push_elott.py` és a CI-workflow bekötése a három D20-ág merge-e után jön (a `hibaokok.tsv` séma-bővítésével, SEMA
+# 2.88/3.11 együtt). A küszöb (≥0,8, n≥10) szerkesztői döntés: addig a kapu csak figyelmeztet rá.
+
+def _szamlalo_pontossag_modul():
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import szamlalo_pontossag
+    return szamlalo_pontossag
+
+
+def e51_szamlalo_pontossag(base_ref, head_ref, esemeny='', root=None):
+    """E51 (kapcsolatlan): a diff új vagy `kesz`-re váltó okai mért pontossággal és teljességgel (F241-K54)."""
+    root = root or ROOT
+    if not base_ref or not head_ref or esemeny == 'push':
+        return []
+    SP = _szamlalo_pontossag_modul()
+    try:
+        talalatok = SP.ellenoriz(base_ref, head_ref, root)
+    except RuntimeError:
+        return []   # a ref nem oldható fel: nincs diff, nincs mit mérni (mint az E50)
+    return [Talalat('E51', szint, f, n, u) for szint, f, n, u in talalatok]
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-160 modul (ebből 63 teszt); 1165 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1133. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+161 modul (ebből 63 teszt); 1165 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1133. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -63,7 +63,7 @@
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
   ny: iras(), olvas() · imp: md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).
-  ny: MerceHiba, tsv_sorok(), sor_hash(), kapu_mod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · kulcs: d13(5), s5(8) · →sz 1, 5
+  ny: MerceHiba, tsv_sorok(), sor_hash(), kapu_mod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · kulcs: d13(5), s5(8) · →sz 1, 5
 - **szakaszok** — a lap szakaszmodellje: a szakaszok rendje, száma, nézete és a hozzájuk tartozó számító és megjelenítő függvény.
   ny: SzakaszLeiro, Szakaszrend · imp: konfig, szoveg · kulcs: cim.*
 - **szerkezet** — a pozitív szerkezeti kapu a kész lapon (GK-25 futásidejű része; a GK-26 mutációs próba kapuja a fajta-térkép nélkül felismerhető hibákra).
@@ -72,6 +72,8 @@
   ny: talalatok(), bevezetett(), tagabb_nev()
 - **szoveg** — a lap szövegének típusai (alapszabály: DT823).
   ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
+- **ujraalapoz** — a B19 lapszintű regresszió újraalapozása (F241-K57; D25: a jóváhagyott lap az ismert állapot).
+  ny: tiszta_munkafa(), aktualis_commit(), general(), referencia_sorok(), referencia_szoveg(), engedely_szoveg(), ujraalapoz(), main() · imp: regresszio
 
 ## Réteg: bemenet
 

@@ -1,0 +1,6 @@
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	1244	SECE-HOMONIM-ALSOR	ÁLNEGATÍV	generátor	G1311|H2254 lapon zálogba venni, várt elpusztítani (B81 H2254B); alapértelmezett hívás 0, lap-oszlop üres; hiányzó feltétel: lap-olvasás a committolt lexikon/-ból
+HAMART-001	1270	SECE-HOMONIM-ALSOR	ÁLNEGATÍV	generátor	G5351|H2254 lapon zálogba venni, várt elpusztítani; ugyanaz a hiányzó feltétel; --lap-kimenet <repó> mellett mutatja
+HAMART-001	1245	SECE-HOMONIM-ALSOR	ÁLNEGATÍV	generátor	G1311|H2717 lapon pusztává lenni; elpusztítani, B81/H2717A glossza kiszáradni; ugyanaz a feltétel (csak sorszám-szinten a számláló 5 lapi eltérést ad repó-gyökérrel, a példákból csak az első kettőt listázza)
+HAMART-001	1280	SECE-HOMONIM-ALSOR	ÁLNEGATÍV	generátor	G5356|H2256 lapon kötél, várt H2256D pusztulás; ugyanaz a feltétel
+ANTROP-001	551	SECE-HOMONIM-ALSOR	NEM ELDÖNTHETŐ	-	G5590 sor: H2416 vagy H2417 (a SECE csak szóalakot ad), lapon élő; a várt H2416E élet; a számláló összes 5 eltérése közül a G5590 sort nem listázta ki, ezt külön nem azonosítottam

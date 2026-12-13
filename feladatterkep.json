@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "413f3a9c6"
+   "commit": "b2d441618"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6939,6 +6939,26 @@
      "🟢"
     ],
     "sor": 1094
+   },
+   {
+    "id": "DT1167",
+    "feladat": "MODELL-SZEREP-KAPU: a session modellje és minimális ablaka szerepenként, gépi táblából és kapuból (F296)",
+    "kerdes": "Az orkesztrátor 4. javaslata, a szerkesztő 2026-12-13-án: „mehet mind a négy”. Ok: egy Sonnet-gazda 400 ezres ablakkal indult (a 600 ezres szabály így nem érvényesült), egy kész tervből kódoló session fölöslegesen Opust kapott; a szerkesztő: „az ellenőr mindig opus”, a kódolásra: „de ez csak egy mérő programozása volt”.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1095
+   },
+   {
+    "id": "DT1168",
+    "feladat": "KONTEXTUS-KÜSZÖB: az orkesztrátor 600 ezernél figyelmeztet, a gazda a küszöbnél (600 ezer vagy a kisebb ablak 80%-a) handoffot ír és cserél; gépi kapu",
+    "kerdes": "A szerkesztő 2026-12-13-án: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja jól működött egy auto compactal nem kellene tudást vesziteni”; és az 1 milliós ablakra: „az integrátotnál, a gazdák cserélnek”. Mérve 2026-12-13: a Sonnet-gazda tömörítési ablaka 400 ezer, az automatikus tömörítés kb. 368 ezernél jön, a 600 ezres figyelmeztetés (DT a 2026-12-12-i szabályhoz) előtt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1096
    }
   ],
   "javasolt": [],

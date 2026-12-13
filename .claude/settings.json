@@ -40,6 +40,16 @@
             "timeout": 40
           }
         ]
+      },
+      {
+        "matcher": "mcp__ccd_session__start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/modell_szerep_or.py\" || true",
+            "timeout": 40
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -50,6 +60,30 @@
             "type": "command",
             "command": "python eszkozok/kontextus_figyelo.py",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kontextus_figyelo.py\" || true",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kontextus_figyelo.py\" || true",
+            "timeout": 20
           }
         ]
       }
