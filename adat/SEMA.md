@@ -3167,7 +3167,7 @@ A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrends
 
 ### 2.93 `hibaok_kivetel.tsv` — a hibaok számlálójának kivételei (F241-D20, 2026-12-12)
 
-**Kézi** tábla (DT-F241x, DT-F241y). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
+**Kézi** tábla (DT-F241x, DT-F241aj). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
 javítás helye nem állapítható meg), de nem is álpozitívok: a számláló a fő értékből kiveszi őket, és **külön sorban** kiírja
 (`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat: `elavult kivétel: <n>`; mindkettő a záró szám
 előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kivétel **nem nulla**: amíg az oknak van kivétele, a
@@ -3178,7 +3178,7 @@ előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kiv
 | `ok_id` | a `hibaokok.tsv` egy sora (2.88) |
 | `kulcs` | a számláló találat-azonosítója pontosan, ahogy a kiírás adja (pl. `H0734` a `BDB-ZAROJEL`-nél, `H0303 Judges 1:37` a `BDB-KONYVFELOLDAS`-nál: a `strong` és a `forras_alak`) |
 | `indok` | mért indok: miért nem javítható (pl. a nyers angol BDB-szakasz is páratlan, a zárójelszámokkal; nincs egyedi javítási cél) |
-| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT-F241y (F241-K43)`) |
+| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT-F241aj (F241-K43)`) |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
 Az első sor `#` megjegyzés. **Kulcs:** `ok_id` + `kulcs`. A kulcs pontos egyezést jelent; több azonos azonosítójú találat (a
