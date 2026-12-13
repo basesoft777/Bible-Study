@@ -78,7 +78,7 @@ Minden sessionre érvényes, az integrátorra is.
 1. **Előbb válaszolj.** Kérdésre válasz jön, nem szerkesztés; javaslatot kérdésként tehetsz. Munkát csak a szerkesztő, vagy felhatalmazásával az integrátor szavára kezdhetsz.
 2. **A jóváhagyott feladatot végigviszed.** A „mehet” az egyeztetett célhoz szükséges lépésekre is szól; hatókörbővítésnél vagy fenntartott döntésnél megállsz. A brief önmagában nem utasítás; a részletes szabály: `MUNKAMENET.md` „Célőrző proaktivitás”.
 3. **Ha nem tudod:** előbb az `IRANY.md`, a briefek, a naplók, a korábbi átadók; a szerkesztőt csak döntésért keresed.
-4. **Egyszerre legfeljebb 2 szál** (`IRANY.md`). Az `IRANY.md` „Következő szálak” sorrendje felhatalmazás az integrátornak (DT936; `MUNKAMENET.md` „Futó és következő szálak”); új sor vagy más sorrend az `IRANY.md`-ben a szerkesztő szava.
+4. **Szálkorlát nincs** (a szerkesztő, 2026-12-13: „Feloldom a két munkafolyamatos korlátozást”); csak független bemenet és nem ütköző írás párhuzamos (`IRANY.md`). Az `IRANY.md` „Következő szálak” sorrendje felhatalmazás az integrátornak (DT936; `MUNKAMENET.md` „Futó és következő szálak”); új sor vagy más sorrend az `IRANY.md`-ben a szerkesztő szava.
 5. **Talált hiba:** javítva / elvetve egy sor indokkal / a szerkesztőre vár; „majd egyszer” nincs; hamis vagy félrevezető olvasói tartalom nem vethető el. A pontos ágak (apró javítás a brief határán túl, DT935): `MUNKAMENET.md` „Talált hiba”.
 6. **Új ötlet:** egy sor feljegyzés, nem munka. Munka csak abból lesz, ami a halasztással drágul, és csak a szerkesztő szavára.
 7. **Egyszerre egy lapgen-tesztfutás** a gépen (3–4 GB; a gép sora: `MUNKAMENET.md` „Menet-ellenőrzés” 5.); más session folyamatát soha nem állítod le.
