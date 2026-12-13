@@ -204,15 +204,25 @@ Forrás: az orkesztrátor jegyzete (`ORKESZTRATOR_DONTESEK_IRANYITASBA_2026-12-1
 - **Négy folyamatváltozás** (a szerkesztő, 2026-12-13: „mehet mind a négy”): (1) távollétben az 1M-es gazda a lépés végéig, legfeljebb ~850 ezerig folytathat, a handoff a küszöbnél megíródik (#1204); (2) a gépsor-jegy commithoz kötve, elmozdult fejnél törlődik (`claude/gepsor-fej-kotes`); (3) merge, amint egy PR kész (kapu + CI + Opus-ellenőr), nincs előre rögzített sorrend (orkesztrátori munkarend); (4) szerepenkénti modelltábla és indítási hook (`claude/modell-szerep-kapu`).
 - **Nyitott apróság (#1204 után):** 1M-es Opus-ablakon a `KONTEXTUS-850` üzenet a tömörítést 920 ezerre írja a mért 970 ezer helyett (az arány a táblából jön, nem a settingsből); javítás a következő eszköz-PR-ban.
 
-### Szálállapot — 2026-12-13 10:35 (pillanatkép; az élő állapot az irányadó)
-- **Thayer–BDB PR:** ág `claude/f241-d20-thayer-bdb-9b0c2c`, fej `560cae8df`; a VPS-kapu a régi `843def427`-en fut, valószínűleg elavult; első lépés a gazdával tisztázni, utána független ellenőr, C5-lista, PR „[ELLENŐRZŐ]”, merge nélkül.
-- **Csapat-ág beolvasztás:** ág `claude/f241-d20-team-merge-c414d6`, fej `a41c8882f`; a Thayer–BDB `63787c4fd`-jére épül, az új fejre újra rá kell építeni; számlálók zöldek; a csak-VPS `claude/f241-d20-team-ci` (`a6f32a838`) ebben a PR-ban pusholandó.
-- **D23-generátorkör:** ág `claude/f241-d23-generator`, fej `768ea18aa`; M1–M6, K1–K5, K55 commitolva; hátra az M7b és a közös kereső, négylapos próba, újramérés, ellenőr, C5-lista, PR; az új okok addig az `adat/hibaokok_d23_jelolt.tsv`-ben.
-- **#1190 (apparátus-visszaesés):** rövid olvasó-sáv, CI zöld; a szerkesztő merge-szót még nem adott; a Thayer–BDB után rebase-szel (mindkettő a `blokkok.py`-t írja).
-- **#1194 (független ellenőr → opus):** #1194 bent (5279b08f).
-- **Eszközök 3:** ág `claude/integrator-eszkozok-3`, fej `f0804c64e`; gépsor: elavult jegyek kiszűrése; kontextus-kapu hook 300 → 600.
-- **Integrátori sorrend** (a Thayer–BDB merge-e után): (1) #1190 rebase + merge; (2) görög nyelvtani lista (D25); (3) a csapat-ág PR. A három ág merge-e után: a D23-okok beemelése a `hibaokok.tsv`-be, a K5 javítósora, a számláló-pontossági kapu (K54), a `pontcim` és a `sece_homonim` maradéka. A következő C5 előtt: a B19 gépi újraalapozása (K57).
-- Részletes átadó: `naplok/INTEGRATOR_ATADO_2026-12-13.md`.
+### D28 — a 2026-12-13 esti döntések (az orkesztrátor átvezetése)
+- **A K3-leírás a D23-ágon, 4.10:** a HAMART 4.10 számai a csak egy szóval/szókapcsolattal hordozott helyekre vonatkoznak; a minősítés hiányzik, ezért új lapmondat kell (a szerkesztőé, D7; javaslat az orkesztrátori átadó 4. pontjában); addig a HELYSZAM ok nyitott (4), a generátorjavítás vár.
+- **F241-K37 nincs végrehajtva** (a szerkesztő, 2026-12-10: „kikerül”): az 5Móz 28:18 az adatban és a kézi prózában áll; végrehajtja a „HAMART K37-végrehajtás gazda” session (a szerkesztő indította); a változás az összevont C5-be.
+- **`pontcim` kétirányú számláló** (az orkesztrátor, a felhasználó felhatalmazásával): a fordított hibát (glossza ott, ahol nem kell; 33 eset) is számolja; mérce a javító körre: **0 romlás** a régi laphoz (a szerkesztő visszaesés-szabálya).
+- **`sece_homonim`:** a számláló szűkítése két bizonyított álpozitív-osztályra (lexéma, név); a definíció-cella változhat, a régi és az új a provenienciában.
+- **DT1186 pontosítás:** a számozott döntés szövege nem változik; keltezett pontosító mondat a végén (B78 magyar javítótábla).
+- **A K54 kapu-döntései:** kész ok 0/0 teljessége „nem értelmezett” (nem hiba); nyitott ok 0-s számlálóval HIBA; a vak számlálók a bekötés előtt rendezendők (`naplok/K54_meres/OSSZESITO.md`).
+- **Folyamat** (a szerkesztő: „mehet mind a négy”; „igen, mehet”; „Igen, pusholhatod”): a CI futtatja a `teszt_szerkezet`-et (#1215); push csak saját `claude/` ágra, a hook őrzi (#1213; a `-e`/`-ec` PowerShell-rövidítés dekódolatlan maradéka egy sor indokkal elvetve: véletlen push nem így jön, a main végső védelme a GitHub ágvédelme); a független ellenőr kódos diffnél `/code-review medium`-ot futtat (#1216); `/pr-kor` és `hibaok-kereso` (#1210, nyitott, 3 eltérés).
+- **A számkiosztó `.py`-bejárása elvetve** (#1214): a helyőrzőnevek újrahasznosulnak; helyette N-F296a (egyszeri, ellenőrzött migráció + E26 `*.py`-ra).
+- **Kiadási mód:** a K57 száraz futása szerint a generálás kiadási módban 2 + 101 figyelmeztetéssel bukik — a kiadás előtti külön gyökérok-kör.
+
+### Szálállapot — 2026-12-13 kb. 20:40 (pillanatkép; az élő állapot az irányadó)
+- **D23-okok beemelése + K5:** gazda „D23-gazda utód” (local_33ec7824, Opus); helyi ág `claude/f241-d23-okok-beemeles` @ `7a1efbd9`, pusholatlan, PR nincs; kapu és második Opus-ellenőr; utána push, PR.
+- **Pontcím-javítás:** gazda local_6927182b (Opus); helyi `claude/f241-pontcim` @ `de4989da`; a romlások (legutóbb 7 + 15) gyökérok szerinti szűkítése; mérce 0 romlás.
+- **SECE-homonim javítás:** gazda local_384f9509 (Opus); helyi `claude/f241-sece-homonim` @ `a21a9f1a`; 82 → 0, 18 név szerint nyitott; teljes kapu a helyi gépen.
+- **HAMART K37-végrehajtás:** gazda local_a44a0990 (Opus); a helyi gépsorban vár.
+- **#1210** (`/pr-kor`, `hibaok-kereso`): pusholva (`f06864462`), CONFLICTING, CI nem futott, 3 eltérés.
+- **Ezek után:** K54-bekötés → a kiadási mód figyelmeztetései → B19-újraalapozás (K57) → összevont C5 → új kiadás.
+- Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-13.md`.
 
 ## Nyitott kérdések
 
