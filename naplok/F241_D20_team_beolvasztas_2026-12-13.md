@@ -42,7 +42,7 @@ C5: a szerkesztőé. A TEREMT-001 és az ISTENTISZT-001 kiadott lapja szerkezeti
 
 ## Független ellenőr (opus, `fa9b2873a..9b3b5ad30`): ELTÉRÉS: 7 tétel — javítókör
 
-1. E26: a `DT-F241tm1–tm12` helyőrző-alak érvénytelen → `DT-F241tma–tml`, minden hivatkozással (42 fájl). Javítva.
+1. E26: a csapat `DT-F241tm<szám>` alakú helyőrzői (1–12) érvénytelenek → `DT-F241tma–tml`, minden hivatkozással (42 fájl). Javítva.
 2. E43: `motivumok/TEREMT-002.md` — a NAPLO-blokk Kivonat-résen kívülre mozgatása (`f1c671c69`) visszhang-sor nélkül érinti a rést → a main állapota vissza; a mozgatás a rés gazdájánál, a visszhang-sorok után mehet (nyitott). Javítva (visszaállítással).
 3. E9: 11 angol BDB-sor a `pontcim` sávjegyzeteiben → idézetsor (`> EN …`). Javítva.
 4. KAROLI: a szerkesztő döntése (2026-12-13: „Igen, a teljes lexikon”) a döntésfájlba (DT-F241tmm), a számláló bővítése nyitott tétel (N-F241tma). Javítva.
