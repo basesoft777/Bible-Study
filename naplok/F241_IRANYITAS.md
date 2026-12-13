@@ -183,7 +183,7 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Csapat-ág beolvasztás:** ág `claude/f241-d20-team-merge-c414d6`, fej `a41c8882f`; a Thayer–BDB `63787c4fd`-jére épül, az új fejre újra rá kell építeni; számlálók zöldek; a csak-VPS `claude/f241-d20-team-ci` (`a6f32a838`) ebben a PR-ban pusholandó.
 - **D23-generátorkör:** ág `claude/f241-d23-generator`, fej `768ea18aa`; M1–M6, K1–K5, K55 commitolva; hátra az M7b és a közös kereső, négylapos próba, újramérés, ellenőr, C5-lista, PR; az új okok addig az `adat/hibaokok_d23_jelolt.tsv`-ben.
 - **#1190 (apparátus-visszaesés):** rövid olvasó-sáv, CI zöld; a szerkesztő merge-szót még nem adott; a Thayer–BDB után rebase-szel (mindkettő a `blokkok.py`-t írja).
-- **#1194 (független ellenőr → opus):** ág a PR-ban, CI: 1 bukás, a bukó lépést megnézni.
+- **#1194 (független ellenőr → opus):** #1194 bent (5279b08f).
 - **Eszközök 3:** ág `claude/integrator-eszkozok-3`, fej `f0804c64e`; gépsor: elavult jegyek kiszűrése; kontextus-kapu hook 300 → 600.
 - **Integrátori sorrend** (a Thayer–BDB merge-e után): (1) #1190 rebase + merge; (2) görög nyelvtani lista (D25); (3) a csapat-ág PR. A három ág merge-e után: a D23-okok beemelése a `hibaokok.tsv`-be, a K5 javítósora, a számláló-pontossági kapu (K54), a `pontcim` és a `sece_homonim` maradéka. A következő C5 előtt: a B19 gépi újraalapozása (K57).
 - Részletes átadó: `naplok/INTEGRATOR_ATADO_2026-12-13.md`.

@@ -16,7 +16,7 @@
 | Csapat-ág beolvasztás | [d20-team-merge](#local_66f5aca7-b175-4722-88d2-92c9a6bed39c), Opus | `claude/f241-d20-team-merge-c414d6` @ `a41c8882f` | A Thayer–BDB `63787c4fd`-re épül; a Thayer új fejére újra rá kell építeni. Számlálók zöldek (Thayer-okok 0, `szotari_jel` 0, BDB-ZAROJEL 24 név szerint). C5 és kapu vár. A csak-VPS `claude/f241-d20-team-ci` (`a6f32a838`, workflow) a helyi gépről pusholandó ebben a PR-ban. |
 | D23-generátorkör | [d23-generator](#local_ab0f9c30-8eaa-4851-8119-9e3a48219f9b), Opus | `claude/f241-d23-generator` @ `768ea18aa` (09:58) | M1–M6, K1–K5, K55, arámi rövidítés commitolva; az M7b és a közös kereső (szerkesztő: „Mindkettő mehet”) commitja, utána négylapos próba helyben, újramérés, ellenőr, C5-lista, PR. Az új okok a két ág merge-éig külön fájlban (`adat/hibaokok_d23_jelolt.tsv`), a K5-javítósor a merge után. |
 | Apparátus-visszaesés | (alágens volt) | PR [#1190](https://github.com/basesoft777/Bible-Study/pull/1190), CI zöld | Rövid olvasó-sáv; a szerkesztő látta az előnézetet, merge-szót még nem adott. A Thayer–BDB után, rebase-szel (mindkettő a `blokkok.py`-t írja). |
-| Független ellenőr → Opus | (alágens) | PR [#1194](https://github.com/basesoft777/Bible-Study/pull/1194) | ⚠ CI: 1 FAILURE — megnézni, mi bukott; a szerkesztő: „opus legyen”. |
+| Független ellenőr → Opus | (alágens) | PR [#1194](https://github.com/basesoft777/Bible-Study/pull/1194) | #1194 bent (5279b08f); a CI-bukás csak a hiányzó „[ELLENŐRZŐ]” címelőtag volt. |
 | Eszközök 3 | (alágens fut) | `claude/integrator-eszkozok-3` | gépsor: elavult jegyek kiszűrése; kontextus-kapu hook 300 → 600 (a szerkesztő: „mehet mind a három”). |
 
 **VPS:** a gépsorban csak a Thayer–BDB-kapu fut. Claude-folyamatok: a feloszlatott VPS-Team-vezető (`d20-team` munkafa, tétlen, a csapat-ág merge-éig marad), és egy 17 órás, kézi bash-ból indított `claude --model claude-opus-5-5` (pid 4102190, ismeretlen gazda — a szerkesztőt kérdezni, mielőtt bárki hozzányúl).
@@ -42,8 +42,7 @@
 
 1. Modell-ellenőrzés; az `allapot-felmero` agent hívása (`origin/main`, a fenti öt ág és a PR-ok, VPS kérésre); a fő munkafa `git merge --ff-only origin/main` (ma reggel 67 commitot állt).
 2. A Thayer–BDB-gazdától: a `560cae8df` fej végleges-e, és fut-e rajta kapu; a régi (`843def427`) jegy kivonása.
-3. A #1194 bukó CI-lépése: ok, javítás.
-4. A futó szálak jelentéseinek fogadása; PR-ok C5-listái a szerkesztő elé (ajánlással).
-5. A közös jegyzet még be nem vitt döntéseinek doku-PR-ja (a `/doku-pr` skill).
+3. A futó szálak jelentéseinek fogadása; PR-ok C5-listái a szerkesztő elé (ajánlással).
+4. A közös jegyzet még be nem vitt döntéseinek doku-PR-ja (a `/doku-pr` skill).
 
 **Szabályok, amelyeket ma tanultunk:** átadó csak a szerkesztő kérésére, 600 ezernél egy figyelmeztetés (a hook még 300-at ír; javítás folyamatban); csere: repóbeli átadó + `handoff`-mutató (`/csere`); a gazdák minden gépi lépést kifejezett modellű alágensre bíznak, ellenőrzés: `atirat-ellenor`; határkérdés a megnyitott cikkeknél csak új bizonyítékkal, előtte `adat/jeloltek.tsv`.
