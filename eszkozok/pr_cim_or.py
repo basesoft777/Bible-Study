@@ -95,7 +95,7 @@ def elemez(parancs, cwd=None, powershell=False):
 
 def valtozott_fajlok(wd):
     try:  # a régi helyi origin/main téves diffet adna; sikertelen frissítésnél megy tovább
-        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=wd or None, capture_output=True, timeout=15)
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=wd or None, capture_output=True, timeout=10)
     except (OSError, subprocess.SubprocessError):
         pass
     r = subprocess.run(['git', 'diff', '--name-only', 'origin/main...HEAD'], cwd=wd or None,
