@@ -65,7 +65,6 @@ ENGEDELY_OSZLOPOK = ('id', 'fajl', 'szakasz', 'mechanizmus', 'kotes', 'regi', 'u
 ENGEDELY_OSZLOPOK_UJ = ('id', 'fajl', 'szakasz', 'ok_id', 'kotes', 'regi', 'uj', 'elvart_db', 'dontes_ref',
                         'proveniencia')
 UJ_KOTESEK = ('minta', 'ok')
-HIBAOKOK_TSV = 'adat/hibaokok.tsv'
 REFERENCIA_OSZLOPOK = ('tipus', 'b_id', 'utvonal', 'sha256', 'meret')
 NAPLO_FAJLNEV = '%s_olvasasi_naplo.tsv'   # egyezik a `konfig.NAPLO_FAJLNEV` értékével (teszt őrzi)
 NAPLO_OSZLOPOK = ('b_id', 'utvonal', 'sha256')
@@ -97,6 +96,24 @@ class MerceHiba(Exception):
 def _olvas(utvonal):
     with open(utvonal, 'rb') as f:
         return f.read().replace(b'\r\n', b'\n')
+
+
+# A mérce fájlműveletei a modulon kívüli hívóknak (az újraalapozó, F241-K57): a lapgenben fájlt csak a bemeneti réteg, a
+# regresszió és a belépési pont nyit (GK-01), nyers (`_`) hozzáférés a modulon kívül nincs (GK-02).
+def olvas(utvonal):
+    """A fájl sorvég-normalizált bájtjai (minden CRLF → LF): a mérce hash-einek alapja."""
+    return _olvas(utvonal)
+
+
+def van_fajl(utvonal):
+    return os.path.isfile(utvonal)
+
+
+def szoveget_ir(utvonal, szoveg):
+    """A mérce naplófájljának írása (UTF-8, LF), a könyvtárat is létrehozva."""
+    os.makedirs(os.path.dirname(utvonal), exist_ok=True)
+    with open(utvonal, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(szoveg)
 
 
 def _tsv(utvonal, oszlopok):
@@ -329,11 +346,21 @@ def _fejlec(utvonal):
     raise MerceHiba('%s: nincs fejlécsor' % utvonal)
 
 
+def hibaok_tabla():
+    """A hibaok-tábla repó-relatív útvonala a gazdájától (`eszkozok/folt_kapu.py`, E49)."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import folt_kapu
+    return folt_kapu.HIBAOKOK
+
+
 def hibaok_azonositok(gyoker=GYOKER):
-    """Az `adat/hibaokok.tsv` `ok_id`-jai (az új engedélyséma FK-ja); hiányzó tábla MerceHiba."""
-    ut = os.path.join(gyoker, *HIBAOKOK_TSV.split('/'))
+    """Az `adat/hibaokok.tsv` `ok_id`-jai (az új engedélyséma FK-ja); hiányzó tábla MerceHiba. Az útvonal a tábla
+    gazdájáé (`folt_kapu.HIBAOKOK`, E49), nem a lapgené: a tábla nem a generátor bemenete (GK-01)."""
+    ut = os.path.join(gyoker, *hibaok_tabla().split('/'))
     if not os.path.isfile(ut):
-        raise MerceHiba('hiányzik a hibaok-tábla (%s): az új sémájú engedély okhoz kötött' % HIBAOKOK_TSV)
+        raise MerceHiba('hiányzik a hibaok-tábla (%s): az új sémájú engedély okhoz kötött' % hibaok_tabla())
     return {r.get('ok_id', '') for r in _tabla_sorai(ut)}
 
 
@@ -354,7 +381,7 @@ def engedelyek_betolt(gyoker=GYOKER):
                                 % (ENGEDELY_TSV, '/'.join(UJ_KOTESEK), sor['kotes'], sor['id']))
             if sor['ok_id'] not in okok:
                 raise MerceHiba('%s: ismeretlen ok_id (%r, %s): nincs a %s-ben'
-                                % (ENGEDELY_TSV, sor['ok_id'], sor['id'], HIBAOKOK_TSV))
+                                % (ENGEDELY_TSV, sor['ok_id'], sor['id'], hibaok_tabla()))
             sor['ok'] = sor['ok_id']
     else:
         sorok = _tsv(utvonal, ENGEDELY_OSZLOPOK)
