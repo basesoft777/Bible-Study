@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-13",
-   "commit": "aa1b2748b"
+   "datum": "2026-12-14",
+   "commit": "668cbf7fc"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -10257,6 +10257,18 @@
     ],
     "sor": 1074,
     "oszlopszam": 11,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1200",
+    "feladat": "`/pr-kor` parancs és `hibaok-kereso` alágens (F296; 2026-12-13)",
+    "kerdes": "Hogyan vigye az orkesztrátor egy PR ellenőrzés- és merge-körét egy hívásban, és hogyan keressen gyökérokot a tesztbukáshoz biztonságosan?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1128,
+    "oszlopszam": 5,
     "fejlec_oszlopszam": 8
    }
   ],
