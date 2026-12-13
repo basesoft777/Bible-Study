@@ -772,7 +772,7 @@ def main(argv=None):
     p.add_argument('--uj', required=True, help='az új generátor kimeneti könyvtára')
     p.add_argument('--teljes', action='store_true', help='a hiányzó szakasz is BUKÁS (teljes lap)')
     p.add_argument('--reszletes', help='az engedély nélküli diff-sorok ebbe a fájlba kerülnek')
-    p.add_argument('--hash-mod', choices=(MOD_MUNKA, MOD_KIADAS), default=None,
+    p.add_argument('--hash-mod', '--mod', dest='hash_mod', choices=(MOD_MUNKA, MOD_KIADAS), default=None,
                    help='a hash-őr módja (alap: a kapcsolótábla hash_or sora); munka módban az eltérés figyelmeztetés')
     p.add_argument('--hash-or-nelkul', action='store_true', help='csak fejlesztés közben: a hash-őr kihagyása')
     p.add_argument('--szamlalok', action='store_true',

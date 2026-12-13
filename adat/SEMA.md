@@ -3315,6 +3315,35 @@ a táblával, eltérésnél a sor elavult. **Értelmező:** `eszkozok/lapgen/bem
 üres indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu leltárában nem áll. Teszt:
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
 
+### 2.99 `F218_elteres_engedely.tsv` — a B19 regresszió okhoz kötött engedélytáblája (F241-K57, 2026-12-13)
+
+**Napló, nem adattábla** (`naplok/F218_elteres_engedely.tsv`): a jóváhagyott lap a regresszió (B19, `eszkozok/lapgen/regresszio.py`)
+ismert állapota; az engedélytábla csak azt a diff-sort engedi át, amelynek ismert, a `hibaokok.tsv`-ben nyilvántartott oka
+van. Az **újraalapozás** (`eszkozok/lapgen/ujraalapoz.py`) a hash-referenciát a jóváhagyott laphoz igazítja, és az engedélyfájlból
+csak az új fejlécet hagyja meg (üres tábla). A régi séma (`id fajl szakasz mechanizmus kotes regi uj elvart_db ok`, 156
+`sor`-kötésű sor: a soronkénti sha256-kötés minden újragenerálással elavult) az újraalapozásig érvényes; a betöltő és az
+E52 kapu a fejlécből ismeri fel.
+
+| Oszlop | Tartalom |
+|---|---|
+| `id` | az engedély egyedi azonosítója (nem üres, a fájlban egyedi) |
+| `fajl` | a nézet: `TUDOMANYOS` vagy `KIZARASOK` |
+| `szakasz` | a szakasz címe vagy `*` |
+| `ok_id` | **kötelező, FK** az `adat/hibaokok.tsv` `ok_id` oszlopára; ismeretlen ok `MerceHiba` (futáskor) és E52 HIBA (kapu) |
+| `kotes` | `minta` (a `regi` reguláris kifejezés, a `uj` a behelyettesítés) · `ok` (a `regi` és az `uj` a sor oldalait írja le, `*` = bármi); a `sor` kötés megszűnt |
+| `regi`, `uj` | a kötés szerint értelmezett minta-/oldalmező |
+| `elvart_db` | hányszor kell az engedélynek illenie (nemnegatív egész); az eltérés `engedely_hiba` |
+| `dontes_ref` | a döntés vagy tétel, amely az engedélyt indokolja (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés lehet; a fejléc az első nem megjegyzés sor. **Kulcs:** `id`. **Betöltő:** `eszkozok/lapgen/regresszio.py`
+`engedelyek_betolt` (két séma; az újban a sor `ok` kulcsa az `ok_id`). **Kapu: E52** (`eszkozok/ellenorzes/szabalyok.py`
+`e52_engedely_sema`; a `futtat.py`-on át a `push_elott.py` és a CI is futtatja): a fejléc a régi vagy pontosan az új séma;
+az újban a mezőszám, az `id` egyedisége, a `fajl` (`TUDOMANYOS`/`KIZARASOK`), a `kotes` (`minta`/`ok`), az `ok_id` FK, az `elvart_db`
+(ASCII számjegyek), a `regi`/`uj` reguláris kifejezés fordíthatósága, a `dontes_ref` és a proveniencia alakja. **Kiadás:** a `/kiadas` és az összevont C5 lépése `python eszkozok/lapgen/regresszio.py --id HAMART-001
+--uj <a friss lap könyvtára> --teljes --mod kiadas`; elvárt eredmény: 0 engedély nélküli sor. Teszt: `eszkozok/ellenorzes/tesztek/test_szabalyok.py`
+(`E52Teszt`), `eszkozok/lapgen/tesztek/teszt_regresszio.py`.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3669,6 +3698,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |
 | E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294) | `eszkozok/ellenorzes/szabalyok.py` |
 | E50 | HIBA | szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött „…” idézet nem esik ki és nem változik; csak akkor szabad, ha szó szerint, teljes egészében megmarad másik fájlban, és a régi hely hivatkozik rá (F295) | `eszkozok/ellenorzes/szabalyok.py` |
+| E52 | HIBA | a B19 regresszió engedélytáblája (`naplok/F218_elteres_engedely.tsv`) az újraalapozás után okhoz kötött: a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---
