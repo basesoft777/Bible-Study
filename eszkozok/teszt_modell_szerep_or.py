@@ -13,12 +13,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modell_szerep_or as ms  # noqa: E402
 
 
-def be(cim, modell=None, eszkoz=ms.ESZKOZ, effort=None):
+def be(cim, modell=None, eszkoz=ms.ESZKOZ, effort=None, context=None):
     m = {'title': cim, 'prompt': 'x'}
     if modell is not None:
         m['model'] = modell
     if effort is not None:
         m['effort'] = effort
+    if context is not None:
+        m['context'] = context
     return json.dumps({'tool_name': eszkoz, 'tool_input': m}).encode('utf-8')
 
 
@@ -143,6 +145,56 @@ class ModellSzerep(unittest.TestCase):
         self.assertEqual(ms.feldolgoz(be(GAZDA, 'opus', effort='low')), (None, None))
         self.assertEqual(ms.feldolgoz(be(KODOLO, 'sonnet', effort='medium')), (None, None))
 
+
+    def test_effort_min_kisbetusites(self):
+        """F241: a tábla `effort_min` értéke kis/nagybetűtől függetlenül érvényes (mint a betöltő ellenőrzése)."""
+        sz = [dict(x) for x in ms.betolt()[0]]
+        for x in sz:
+            if x['effort_min'] is not None:
+                x['effort_min'] = x['effort_min'].upper()
+        ork = 'Orkesztrátor · indult x'
+        self.assertIsNone(ms.vizsgal(ork, 'opus', sz, None, 'high')[0])
+        self.assertIn('effort: "high"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
+
+    def test_effort_deny_nincs_idezet(self):
+        """F241: az általános effort-deny a táblából hivatkozik az effort_min-re, szerkesztői idézet nélkül."""
+        u, _ = ms.feldolgoz(be('Orkesztrátor · indult x', 'opus', effort='low'))
+        self.assertIn('`effort_min`-je: high', u)
+        self.assertNotIn('Oreksztrátor mindig', u)
+
+    def test_fork_effort_min_deny(self):
+        """F241: `context: "fork"` + effort-minimumos szerep: deny (a fork az effortot figyelmen kívül hagyja); szerepfüggetlen szöveg."""
+        ork = 'Orkesztrátor · indult x'
+        u, f = ms.feldolgoz(be(ork, 'opus', effort='high', context='fork'))
+        self.assertIn('fork', u)
+        self.assertIn('fresh', u)
+        self.assertNotIn('orkesztrátor-utód', u)
+        self.assertEqual(ms.feldolgoz(be(ork, 'opus', effort='high', context='fresh')), (None, None))
+        self.assertEqual(ms.feldolgoz(be(GAZDA, 'opus', context='fork')), (None, None))
+        u2, _ = ms.feldolgoz(be(ork, 'opus', effort='low', context='fresh'))
+        self.assertNotIn('orkesztrátor-utód', u2)
+
+    def test_hibas_tabla_json_nem_effort_hiba(self):
+        """F241: nem olvasható (hibás JSON) tábla: nincs deny, és a stderr nem effort_min-hibát hamisít."""
+        import io
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ut = os.path.join(d, 'rossz.json')
+            with open(ut, 'w', encoding='utf-8') as fh:
+                fh.write('{ nem json')
+            regi, ms.TABLA = ms.TABLA, ut
+            orig = ms.betolt.__defaults__
+            ms.betolt.__defaults__ = (ut, True)
+            hiba, sys.stderr = sys.stderr, io.StringIO()
+            try:
+                self.assertEqual(ms.feldolgoz(be('Orkesztrátor · indult x', 'opus', effort='low')), (None, None))
+                kimenet = sys.stderr.getvalue()
+            finally:
+                sys.stderr = hiba
+                ms.betolt.__defaults__ = orig
+                ms.TABLA = regi
+            self.assertNotIn('effort_min', kimenet)
+            self.assertIn('nem olvasható', kimenet)
 
 if __name__ == '__main__':
     unittest.main()
