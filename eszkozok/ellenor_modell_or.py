@@ -36,6 +36,12 @@ def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
         return None
 
 
+def opus_e(modell):
+    """Igaz, ha a (idézőjel nélküli, kisbetűs) érték `opus`, vagy `opus` szóelem (`claude-opus-5-5`, `opus[1m]`)."""
+    m = modell.strip().strip('"\'').strip().lower()
+    return m == 'opus' or re.search(r'(?<![a-z0-9])opus(?![a-z0-9])', m) is not None
+
+
 def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):
     """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
     if tipus not in OPUS_ELLENOROK:
@@ -44,9 +50,9 @@ def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):
     dm = definicio_modellje(tipus, mappa)
     if dm is not None and dm != 'opus':
         figy = 'FIGYELEM: a `%s` ügynök-definíciója `model: %s`, a szabály szerint `opus` kell (a szerkesztő, 2026-12-13).' % (tipus, dm)
-    if isinstance(modell, str) and modell.strip() and modell.strip().lower() != 'opus':
-        return ('A független ellenőr mindig Opus (a szerkesztő, 2026-12-13: „az ellenőr mindig opus”; MUNKAMENET.md '
-                '„Modell-ellenőrzés szerepenként”): a `%s` hívás `model` mezője „%s”. Teendő: hagyd el a `model` mezőt '
+    if isinstance(modell, str) and modell.strip().strip('"\'').strip() and not opus_e(modell):
+        return ('A `%s` ügynök mindig Opus (a szerkesztő, 2026-12-13: „az ellenőr mindig opus”; MUNKAMENET.md '
+                '„Modell-ellenőrzés szerepenként”): a hívás `model` mezője „%s”. Teendő: hagyd el a `model` mezőt '
                 '(a definíció `model: opus`), vagy add meg: `opus`; és hívd újra.' % (tipus, modell)), figy
     return None, figy
 

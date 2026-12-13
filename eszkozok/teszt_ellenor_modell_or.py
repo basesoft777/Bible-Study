@@ -28,6 +28,17 @@ class EllenorModell(unittest.TestCase):
         self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'opus'))[0])
         self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'Opus'))[0])
 
+    def test_teljes_azonosito_es_idezojel(self):
+        for m in ('claude-opus-5-5', 'opus[1m]', '"opus"', "'Opus'", 'claude-opus-4-1[1m]'):
+            self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', m))[0], m)
+        for m in ('claude-sonnet-5-5', 'sonnet[1m]', '"sonnet"', 'claude-fable-1', 'claude-haiku-4-5', 'opusx'):
+            self.assertIsNotNone(em.feldolgoz(be('fuggetlen-ellenor', m))[0], m)
+
+    def test_uzenet_az_agent_nevevel(self):
+        u = em.feldolgoz(be('allitas-ellenor', 'sonnet'))[0]
+        self.assertIn('`allitas-ellenor`', u)
+        self.assertNotIn('A független ellenőr', u)
+
     def test_sonnet_es_fable_deny(self):
         for m in ('sonnet', 'fable', 'haiku'):
             u = em.feldolgoz(be('fuggetlen-ellenor', m))[0]
