@@ -4551,6 +4551,88 @@ def e51_szamlalo_pontossag(base_ref, head_ref, esemeny='', root=None):
     return [Talalat('E51', szint, f, n, u) for szint, f, n, u in talalatok]
 
 
+# ---------------------------------------------------------------------------
+# E52 -- a B19 regresszió engedélytáblájának séma- és FK-kapuja (F241-K57)
+# ---------------------------------------------------------------------------
+# A lapszintű regresszió (`eszkozok/lapgen/regresszio.py`, B19) engedélyfájlja (`naplok/F218_elteres_engedely.tsv`) az
+# újraalapozás után okhoz kötött: a soronkénti hash-kötés (`sor`) megszűnt, minden sor `ok_id`-ja az `adat/hibaokok.tsv`-ben
+# áll (SEMA 2.99). A kapu a fej-állapotot méri (nem a diffet): a fejléc vagy a régi (az újraalapozásig álló) séma, vagy
+# pontosan az új; az új sémában a mezőszám, az `id` egyedisége, a `kotes` (`minta` | `ok`), az `ok_id` FK, az `elvart_db`
+# (nemnegatív egész), a nem üres `dontes_ref` és a proveniencia alakja. A régi séma addig érvényes, amíg az újraalapozás
+# (`eszkozok/lapgen/ujraalapoz.py`) le nem fut; a futás a fejlécet váltja, onnan a kapu az újat követeli. A kapu a
+# regresszió betöltőjének (`regresszio.engedelyek_betolt`) ugyanazt a szabályát méri statikusan, futtatás nélkül.
+
+E52_ENGEDELY = 'naplok/F218_elteres_engedely.tsv'
+E52_REGI_FEJLEC = ('id', 'fajl', 'szakasz', 'mechanizmus', 'kotes', 'regi', 'uj', 'elvart_db', 'ok')
+E52_UJ_FEJLEC = ('id', 'fajl', 'szakasz', 'ok_id', 'kotes', 'regi', 'uj', 'elvart_db', 'dontes_ref', 'proveniencia')
+E52_UJ_KOTESEK = ('minta', 'ok')
+E52_PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
+
+
+def e52_engedely_sema(root=None):
+    """E52: az engedélytábla új sémája (fejléc, mezők, `kotes`, `ok_id` FK) rendben van; a régi séma addig elfogadott."""
+    root = root or ROOT
+    ut = os.path.join(root, *E52_ENGEDELY.split('/'))
+    if not os.path.isfile(ut):
+        return []
+    with open(ut, 'rb') as f:
+        sorok = [(n, s) for n, s in enumerate(f.read().decode('utf-8').replace('\r\n', '\n').split('\n'), 1)
+                 if s and not s.startswith('#')]
+    if not sorok:
+        return [Talalat('E52', SZINT['E52'], E52_ENGEDELY, 1, 'az engedélytáblában nincs fejlécsor')]
+    fejlec = tuple(sorok[0][1].split('\t'))
+    if fejlec == E52_REGI_FEJLEC:
+        return []   # az újraalapozás (F241-K57) előtti állapot: a soronkénti hash-kötésű engedélyek ismert, elavuló séma
+    if fejlec != E52_UJ_FEJLEC:
+        return [Talalat('E52', SZINT['E52'], E52_ENGEDELY, sorok[0][0],
+                        'a fejléc sem a régi, sem az új séma (várt: %s), kapott: %s'
+                        % ('\t'.join(E52_UJ_FEJLEC), '\t'.join(fejlec)))]
+    FK = _folt_kapu_modul()
+    hibaok_ut = os.path.join(root, *FK.HIBAOKOK.split('/'))
+    okok = None
+    if os.path.isfile(hibaok_ut):
+        with open(hibaok_ut, 'rb') as f:
+            hs = [s for s in f.read().decode('utf-8').replace('\r\n', '\n').split('\n') if s and not s.startswith('#')]
+        if hs:
+            okok = {s.split('\t')[0] for s in hs[1:]}
+    talalatok, latott = [], set()
+
+    def hiba(n, uzenet):
+        talalatok.append(Talalat('E52', SZINT['E52'], E52_ENGEDELY, n, uzenet))
+
+    for n, sor in sorok[1:]:
+        mezok = sor.split('\t')
+        if len(mezok) != len(E52_UJ_FEJLEC):
+            hiba(n, 'mezőszám %d, várt %d' % (len(mezok), len(E52_UJ_FEJLEC)))
+            continue
+        m = dict(zip(E52_UJ_FEJLEC, mezok))
+        if not m['id'] or m['id'] in latott:
+            hiba(n, 'az `id` üres vagy ismétlődik: %r' % m['id'])
+        latott.add(m['id'])
+        if m['kotes'] not in E52_UJ_KOTESEK:
+            hiba(n, 'a `kotes` csak %s lehet (a `sor` kötés megszűnt), nem %r (%s)'
+                 % (' vagy '.join(E52_UJ_KOTESEK), m['kotes'], m['id']))
+        if okok is None:
+            hiba(n, 'hiányzik vagy üres a %s: az `ok_id` FK nem ellenőrizhető (%s)' % (FK.HIBAOKOK, m['id']))
+        elif m['ok_id'] not in okok:
+            hiba(n, 'ismeretlen `ok_id` %r (%s): nincs a %s-ben' % (m['ok_id'], m['id'], FK.HIBAOKOK))
+        if not (m['elvart_db'].isdigit()):
+            hiba(n, 'az `elvart_db` nemnegatív egész kell legyen, nem %r (%s)' % (m['elvart_db'], m['id']))
+        if not m['dontes_ref'].strip():
+            hiba(n, 'a `dontes_ref` üres (%s): az engedély döntéshez kötött' % m['id'])
+        if not E52_PROVENIENCIA_RX.match(m['proveniencia']):
+            hiba(n, 'a `proveniencia` nem `manual` és nem `scope=… | forras=… | ts=…` (%s)' % m['id'])
+    return talalatok
+
+
+SZINT['E52'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E52')
+SZABALY_LEIRAS['E52'] = ('a B19 regresszió engedélytáblája (`naplok/F218_elteres_engedely.tsv`) az újraalapozás után okhoz kötött: '
+                         'a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref '
+                         'proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben '
+                         'áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57)')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

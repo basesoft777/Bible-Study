@@ -3559,5 +3559,93 @@ class E50Teszt(unittest.TestCase):
         self.assertIn('E50', SZ.SZABALY_LEIRAS)
 
 
+class E52Teszt(unittest.TestCase):
+    """E52: a B19 regresszió engedélytáblájának séma- és FK-kapuja (F241-K57; SEMA 2.99)."""
+
+    UJ_FEJ = '\t'.join(SZ.E52_UJ_FEJLEC)
+    REGI_FEJ = '\t'.join(SZ.E52_REGI_FEJLEC)
+    HIBAOK_FEJ = 'ok_id\tleiras\tlanc_pont\tszamlalo\telotte\tutana\tallapot\tproveniencia'
+
+    def _repo(self, engedely=None, okok=('OK-A', 'OK-B')):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        fajlok = {}
+        if engedely is not None:
+            fajlok[SZ.E52_ENGEDELY] = engedely
+        if okok is not None:
+            fajlok['adat/hibaokok.tsv'] = '# teszt\n' + self.HIBAOK_FEJ + '\n' + ''.join(
+                '%s\tl\tgenerator\tx\t1\t0\tnyitott\tmanual\n' % o for o in okok)
+        for rel, szoveg in fajlok.items():
+            ut = os.path.join(gy, *rel.split('/'))
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(szoveg)
+        return gy
+
+    def _tabla(self, *sorok, fej=None):
+        return '# teszt\n' + (fej or self.UJ_FEJ) + '\n' + ''.join('\t'.join(s) + '\n' for s in sorok)
+
+    JO = ('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '2', 'D26', 'manual')
+
+    def _fut(self, *sorok, **kw):
+        return SZ.e52_engedely_sema(root=self._repo(self._tabla(*sorok), **kw))
+
+    def test_jo_uj_sema_nem_ad_talalatot(self):
+        self.assertEqual(self._fut(self.JO), [])
+        self.assertEqual(self._fut(self.JO[:3] + ('OK-B', 'minta', 'a', 'b', '1', 'DT1', 'scope=x | forras=y | ts=z')), [])
+
+    def test_ures_uj_sema_rendben(self):
+        self.assertEqual(self._fut(), [])
+        self.assertEqual(self._fut(okok=None), [])   # sor nincs, az FK-tábla sem kell
+
+    def test_nincs_engedelyfajl_rendben(self):
+        self.assertEqual(SZ.e52_engedely_sema(root=self._repo(None)), [])
+
+    def test_regi_sema_az_ujraalapozasig_elfogadott(self):
+        regi = self._tabla(('S1', 'TUDOMANYOS', '*', 'GK-07', 'sor', 'aaaa', 'bbbb', '1', 'ok'), fej=self.REGI_FEJ)
+        self.assertEqual(SZ.e52_engedely_sema(root=self._repo(regi)), [])
+
+    def test_ismeretlen_ok_id_bukik(self):
+        ki = self._fut(self.JO[:3] + ('OK-X',) + self.JO[4:])
+        self.assertEqual([t.szabaly for t in ki], ['E52'])
+        self.assertIn('ismeretlen `ok_id`', ki[0].reszlet)
+
+    def test_sor_kotes_bukik(self):
+        ki = self._fut(self.JO[:4] + ('sor', 'aaaa', 'bbbb') + self.JO[7:])
+        self.assertEqual(len(ki), 1)
+        self.assertIn('`sor` kötés megszűnt', ki[0].reszlet)
+
+    def test_hianyzo_hibaok_tabla_bukik(self):
+        ki = self._fut(self.JO, okok=None)
+        self.assertEqual(len(ki), 1)
+        self.assertIn('FK nem ellenőrizhető', ki[0].reszlet)
+
+    def test_rossz_mezok_bukik(self):
+        self.assertIn('mezőszám', self._fut(self.JO[:9])[0].reszlet)
+        self.assertIn('elvart_db', self._fut(self.JO[:7] + ('-1',) + self.JO[8:])[0].reszlet)
+        self.assertIn('dontes_ref', self._fut(self.JO[:8] + ('',) + self.JO[9:])[0].reszlet)
+        self.assertIn('proveniencia', self._fut(self.JO[:9] + ('ellenőrizve',))[0].reszlet)
+
+    def test_ismetlodo_id_bukik(self):
+        ki = self._fut(self.JO, self.JO)
+        self.assertEqual(len(ki), 1)
+        self.assertIn('ismétlődik', ki[0].reszlet)
+
+    def test_ismeretlen_fejlec_bukik(self):
+        rossz = self._tabla(self.JO[:9], fej='id\tfajl\tszakasz\tok')
+        ki = SZ.e52_engedely_sema(root=self._repo(rossz))
+        self.assertEqual(len(ki), 1)
+        self.assertIn('sem a régi, sem az új', ki[0].reszlet)
+
+    def test_a_kapu_regisztralva_van(self):
+        self.assertEqual(SZ.SZINT['E52'], 'HIBA')
+        self.assertIn('E52', SZ.FAJLSZINTU_SZABALYOK)
+        self.assertIn('E52', SZ.SZABALY_LEIRAS)
+
+    def test_a_futtat_bekotese(self):
+        with open(os.path.join(os.path.dirname(SZ.__file__), 'futtat.py'), encoding='utf-8') as f:
+            self.assertIn("nyers['E52'] = SZ.e52_engedely_sema()", f.read())
+
+
 if __name__ == '__main__':
     unittest.main()
