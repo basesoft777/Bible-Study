@@ -140,7 +140,7 @@ A kötelező csere kb. 300 ezer tokennél: a szerkesztő, 2026-11-30: „300 eze
 
 Alapérték: `-m gpt-6.3-astra -c model_reasoning_effort=high` (a gép `~/.codex/config.toml`-jához nem nyúlunk); a fejléc a ténylegesen átadott értéket írja.
 
-**Kapu.** A `codex_or.py` (PreToolUse, Bash és PowerShell) minden közvetlen `codex` hívást elutasít (`codex exec`, `apply`, `npx @openai/codex`, `cmd /c codex …`, bármilyen sandbox-felülírás); átengedi a wrappert és a `codex --version`, `codex login status`, `codex --help` hívást. A hookot a kerülő (rosszhiszemű) hívás nem akadályozza meg; a véletlen ellen véd.
+**Kapu.** A `codex_or.py` (PreToolUse, Bash és PowerShell; a sortörés is parancselválasztó) elutasítja a közvetlen `codex` hívást, és az indítókon át (`npx @openai/codex` minden alparancssal, `node …/codex.js`, `cmd /c`, `bash -c`, `powershell -Command`, `env`/`timeout`/`xargs`/`nohup`, `Start-Process`) is; átengedi a wrappert és a `codex --version`, `codex login status`, `codex --help` hívást. A kapu NEM biztonsági határ, csak a véletlen közvetlen hívást fékezi (a szándékos kerülőt, pl. szkriptbe csomagolt hívást nem akadályozza); a valódi garancia a wrapper: read-only sandbox, repón kívüli ideiglenes mappa, csak a megadott részlet. A wrapper Windowson a `shutil.which`-csel feloldott shim mögötti node-belépési pontot hívja, a kérdésfájl neve is a tiltólistára megy, és a mérete beleszámít a 200 KB-ba.
 
 **Vállalás.** A repóból csak a kérdéshez szükséges fájl(részlet) megy ki, a teljes repó soha (a kód nem nyílt). Ez külső közlés: a wrappert a szerkesztő szavára vagy a feladat kifejezett kérésére futtatjuk.
 

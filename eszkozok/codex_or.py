@@ -5,8 +5,10 @@ codex_or.py -- gépi kapu: a Codex csak olvasó bírálatra, a `codex_biralat.py
 
 Claude Code PreToolUse-hook a Bash és a PowerShell hívásra (mint a push_or.py). Ha a parancsban a `codex` parancs (vagy `@openai/codex`)
 szerepel, csak ezek engedettek: `python eszkozok/codex_biralat.py …`, `codex --version`, `codex login status`, `codex --help`.
-Minden más közvetlen `codex` hívás deny (JSON `permissionDecision`). Bármilyen saját hibánál átenged. Az ellenőrzés a lexikai
-tokenekre épül, hogy a `cmd /c codex …`, `npx @openai/codex …`, `bash -c "codex …"` is elakadjon; a `grep codex fájl` nem.
+Minden más közvetlen `codex` hívás deny (JSON `permissionDecision`), így az `npx @openai/codex` (a `--version` is), a `node …/codex.js`,
+`cmd /c`, `bash -c`, `powershell -Command`, `env`/`timeout`/`xargs`/`nohup`/`Start-Process` mögötti hívás is; a sortörés parancselválasztó. Bármilyen saját hibánál átenged.
+NEM biztonsági határ, hanem a véletlen közvetlen hívást fékező őr (a kerülő, pl. más indító vagy szkript nem akad el); a valódi garancia a wrapper:
+read-only sandbox, repón kívüli ideiglenes mappa, csak a megadott részlet.
 
 Kézi próba:
     python eszkozok/codex_or.py --proba "codex exec x"
@@ -26,6 +28,10 @@ HERE_STRING = re.compile(r"@(['\"])\s*\n.*?\n\1@", re.DOTALL)
 ENGEDETT_ARG = (['--version'], ['login', 'status'], ['--help'])
 OLVASO = {'grep', 'rg', 'egrep', 'fgrep', 'select-string', 'findstr', 'echo', 'write-output', 'cat', 'type', 'ls', 'dir', 'git',
           'sed', 'awk', 'head', 'tail', 'wc', 'sls'}
+HEJAK = {'cmd', 'bash', 'sh', 'zsh', 'dash', 'powershell', 'pwsh', 'invoke-expression', 'iex'}
+# Olyan előtagok és indítók, amelyek mögött a codex közvetlen hívás marad: bármelyik codex-szerű szó a szegmensben tiltott.
+INDITOK = {'npx', 'pnpx', 'bunx', 'npm', 'pnpm', 'yarn', 'node', 'nodejs', 'env', 'sudo', 'time', 'timeout', 'xargs', 'nohup', 'start',
+           'start-process', 'call', 'exec', 'command', 'nice', 'stdbuf', 'watch', 'invoke-command', 'icm', 'saps', 'wsl', 'busybox'}
 
 
 def _nev(sz):
@@ -38,6 +44,7 @@ def _nev(sz):
 
 def _szavak(parancs, powershell):
     parancs = HERE_STRING.sub(' "" ', HEREDOC.sub(' ', parancs))
+    parancs = parancs.replace('\r\n', ' ; ').replace('\n', ' ; ').replace('\r', ' ; ')  # a sortörés parancselválasztó
     if powershell:
         parancs = parancs.replace('\\', '/')
     lex = shlex.shlex(parancs, posix=True, punctuation_chars=True)
@@ -47,7 +54,8 @@ def _szavak(parancs, powershell):
 
 
 def _codex_e(sz):
-    return _nev(sz) == 'codex' or sz.lower().startswith('@openai/codex')
+    n = re.split(r'[\\/]', sz)[-1].lower()
+    return _nev(sz) == 'codex' or n == 'codex.js' or '@openai/codex' in sz.lower().replace('\\', '/')
 
 
 def vizsgal(parancs, powershell=False, melyseg=0):
@@ -58,25 +66,16 @@ def vizsgal(parancs, powershell=False, melyseg=0):
         szavak = _szavak(parancs, powershell)
     except ValueError:
         return None
-    i = 0
-    while i < len(szavak):
-        sz = szavak[i]
+    szeg = []
+    for sz in szavak + [';']:
         if set(sz) <= SEP:
-            i += 1
-            continue
-        # parancs-pozíció: a sor/szegmens eleje után
-        elso = i == 0 or set(szavak[i - 1]) <= SEP
-        if elso:
-            vege = i
-            while vege < len(szavak) and not set(szavak[vege]) <= SEP:
-                vege += 1
-            szeg = szavak[i:vege]
-            u = vizsgal_szegmens(szeg, powershell, melyseg)
-            if u:
-                return u
-            i = vege
-            continue
-        i += 1
+            if szeg:
+                u = vizsgal_szegmens(szeg, powershell, melyseg)
+                if u:
+                    return u
+            szeg = []
+        else:
+            szeg.append(sz)
     return None
 
 
@@ -90,33 +89,27 @@ def vizsgal_szegmens(szeg, powershell, melyseg):
         return None
     if n in ('python', 'python3', 'py') and len(szeg) >= 2 and re.split(r'[\\/]', szeg[1])[-1] == 'codex_biralat.py':
         return None  # a wrapper maga
-    # beágyazott shell: cmd /c, bash -c, powershell -Command
-    if n in ('cmd', 'bash', 'sh', 'zsh', 'dash', 'powershell', 'pwsh'):
+    if n in HEJAK:  # beágyazott shell: a belső parancsot vizsgáljuk
         for j in range(1, len(szeg) - 1):
-            k = szeg[j].lstrip('-/').lower()
-            if k in ('c', 'k', 'command', 'comm', 'co', 'com', 'comma', 'comman', 'lc') or re.match(r'^[a-z]*c[a-z]*$', k) and szeg[j][0] in '-/':
-                belso = ' '.join(szeg[j + 1:]) if n == 'cmd' else szeg[j + 1]
-                return vizsgal(belso, n in ('powershell', 'pwsh'), melyseg + 1)
-        return None
-    # wrapper-indítók: npx, npm exec, env, call operator (&), start, time, sudo
-    kezdo = 0
-    while kezdo < len(szeg) and (_nev(szeg[kezdo]) in ('npx', 'pnpx', 'bunx', 'env', 'sudo', 'time', 'start', 'call', '&', 'exec', 'nohup', 'command')
-                                 or szeg[kezdo] in ('&', '.')
-                                 or (szeg[kezdo].startswith('-') and kezdo > 0) or (_nev(szeg[kezdo]) in ('npm', 'pnpm', 'yarn') and False)):
-        kezdo += 1
-    if _nev(szeg[0]) in ('npm', 'pnpm', 'yarn') and len(szeg) > 1 and szeg[1] in ('exec', 'dlx', 'x'):
-        kezdo = 2
-    if kezdo >= len(szeg):
-        return None
-    if not _codex_e(szeg[kezdo]):
-        return None
-    arg = szeg[kezdo + 1:]
-    if _nev(szeg[kezdo]) != 'codex':  # npx @openai/codex …: csak a „codex” név szerint engedett, csomagnévvel nem
-        return UZENET % 'Közvetlen `@openai/codex` hívás nem engedett.'
-    for e in ENGEDETT_ARG:
-        if arg == e:
+            k = szeg[j]
+            if n in ('invoke-expression', 'iex') or (k[0] in '-/' and k.lstrip('-/').lower() in ('c', 'k', 'lc', 'ic', 'command', 'comm', 'co', 'com', 'comma', 'comman', 'cm')) \
+                    or (n in ('bash', 'sh', 'zsh', 'dash') and re.match(r'^-[a-z]*c[a-z]*$', k)):
+                u = vizsgal(' '.join(szeg[j + 1:]) if n in ('cmd', 'powershell', 'pwsh', 'invoke-expression', 'iex') else szeg[j + 1],
+                            n in ('powershell', 'pwsh', 'invoke-expression', 'iex'), melyseg + 1)
+                if u:
+                    return u
+                break
+        if n in ('invoke-expression', 'iex') and len(szeg) > 1:
+            return vizsgal(' '.join(szeg[1:]), True, melyseg + 1)
+    if _codex_e(szeg[0]):
+        if n == 'codex' and szeg[1:] in [list(e) for e in ENGEDETT_ARG] and re.split(r'[\\/]', szeg[0])[-1].lower().rsplit('.', 1)[0] == 'codex':
             return None
-    return UZENET % 'Engedett: `python eszkozok/codex_biralat.py …`, `codex --version`, `codex login status`, `codex --help`.'
+        return UZENET % 'Engedett: `python eszkozok/codex_biralat.py …`, `codex --version`, `codex login status`, `codex --help`.'
+    if n in INDITOK or n in HEJAK:
+        for sz in szeg[1:]:
+            if _codex_e(sz):
+                return UZENET % 'Közvetlen `codex`, `codex.js` vagy `@openai/codex` hívás indítón át (npx, node, env, timeout, xargs, nohup, Start-Process…) nem engedett.'
+    return None
 
 
 def feldolgoz(nyers):

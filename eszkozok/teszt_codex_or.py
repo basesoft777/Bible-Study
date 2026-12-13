@@ -20,16 +20,24 @@ class Kapu(unittest.TestCase):
                   'bash -c "codex exec x"', 'FOO=1 codex exec x', 'echo a | codex exec -', 'codex --version && codex exec x',
                   'codex login', 'npm exec @openai/codex -- exec x'):
             self.assertIsNotNone(co.vizsgal(p), p)
+        for p in ('npx @openai/codex --version', 'npx -y @openai/codex@latest exec x', 'node C:/x/node_modules/@openai/codex/bin/codex.js exec x',
+                  'powershell -NoProfile -Command "codex exec x"', 'pwsh -c "codex exec x"', 'bash -lc "codex exec x"', 'sh -c "cd x; codex exec y"',
+                  'timeout 5 codex exec x', 'echo a | xargs codex exec', 'env FOO=1 codex exec x', 'nohup codex exec x &', 'cd x\ncodex exec y',
+                  'cd x\r\ncodex exec y', 'git log\ncodex apply', 'Start-Process codex -ArgumentList exec', 'iex "codex exec x"',
+                  'cmd /c "cd x && codex exec y"'):
+            self.assertIsNotNone(co.vizsgal(p), p)
+        self.assertIsNotNone(co.vizsgal('Start-Process codex -ArgumentList exec', powershell=True))
         self.assertIsNotNone(co.vizsgal('& codex exec x', powershell=True))
         self.assertIsNotNone(co.vizsgal('powershell -Command "codex exec x"'))
 
     def test_allow(self):
         for p in ('python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py', 'codex --version', 'codex login status', 'codex --help',
-                  'cd D:/x && python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py'):
+                  'cd D:/x && python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py', 'git log\npython eszkozok/codex_biralat.py --kerdes k.md --fajl a.py',
+                  'env X=1 python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py'):
             self.assertIsNone(co.vizsgal(p), p)
 
     def test_egyeb_nem_akad(self):
-        for p in ('git log', 'grep codex fajl', 'git commit -F msg.txt', 'python eszkozok/teszt_codex_or.py', 'ls', 'echo codex exec'):
+        for p in ('git log', 'grep codex fajl', 'git commit -F msg.txt', 'python eszkozok/teszt_codex_or.py', 'ls', 'echo codex exec', 'git log\ngrep codex x', 'bash -c "ls"', 'timeout 5 ls'):
             self.assertIsNone(co.vizsgal(p), p)
 
     def test_hook_json(self):

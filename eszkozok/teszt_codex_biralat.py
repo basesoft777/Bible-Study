@@ -77,7 +77,7 @@ class Proba(unittest.TestCase):
 
         ki = os.path.join(self.repo, 'out', 'v.md')
         args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=ki, modell=None)
-        cb.futtat(args, run=hamis, repo=self.repo)
+        cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
         self.assertEqual(lattott['fajlok'], ['a/x.py'])
         self.assertNotEqual(os.path.commonpath([os.path.realpath(lattott['tmp']), os.path.realpath(self.repo)]), os.path.realpath(self.repo))
         self.assertTrue(lattott['input'].startswith('Csak olvasó bíráló vagy'))
@@ -96,9 +96,54 @@ class Proba(unittest.TestCase):
 
         args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=os.path.join(self.repo, 'o.md'), modell=None)
         with self.assertRaises(cb.Megall):
-            cb.futtat(args, run=hamis, repo=self.repo)
+            cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
         self.assertFalse(os.path.exists(lattott['tmp']))
         self.assertFalse(os.path.exists(os.path.join(self.repo, 'o.md')))
+
+    def test_kerdesfajl_tiltolista_es_meret(self):
+        tilos = os.path.join(self.repo, 'my_token.md')
+        open(tilos, 'w', encoding='utf-8').write('x')
+        args = argparse.Namespace(kerdes=tilos, fajl=['a/x.py'], ki=None, modell=None)
+        with self.assertRaises(cb.Megall):
+            cb.futtat(args, run=None, repo=self.repo, felold=lambda p: p)
+        with self.assertRaises(cb.Megall):  # a kérdés mérete is számít
+            cb.ellenoriz_fajlok(['a/nagy.txt'], self.repo, extra_bajt=100 * 1024)
+
+    def test_benne_van_masik_meghajto(self):
+        self.assertTrue(cb.benne_van(os.path.join(self.repo, 'a', 'x.py'), self.repo))
+        self.assertTrue(cb.benne_van(os.path.join(self.repo, 'a', 'x.py').upper(), self.repo) or os.name != 'nt')
+        self.assertFalse(cb.benne_van(self.repo + '_masik', self.repo))
+        if os.name == 'nt':
+            self.assertFalse(cb.benne_van('Z:\\masik', self.repo))  # eltérő meghajtón nem dob
+
+    def test_valaszfajl_hibanal_torlodik(self):
+        lattott = {}
+
+        def hamis(parancs, **kw):
+            lattott['v'] = parancs[parancs.index('-o') + 1]
+            open(lattott['v'], 'w').write('x')
+            return type('R', (), {'returncode': 1, 'stderr': b''})()
+
+        args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=None, modell=None)
+        with self.assertRaises(cb.Megall):
+            cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
+        self.assertFalse(os.path.exists(lattott['v']))
+
+    def test_feloldas_windows(self):
+        cmd = 'C:\\n\\codex.CMD'
+        belep = os.path.join('C:\\n', 'node_modules', '@openai', 'codex', 'bin', 'codex.js')
+        which = lambda n: {'codex': cmd, 'node': 'C:\\node.exe'}.get(n)  # noqa: E731
+        p = ['codex', 'exec', '-']
+        orig = os.path.isfile
+        os.path.isfile = lambda x: x == belep
+        try:
+            self.assertEqual(cb.feloldott(p, which, 'win32')[:2], ['C:\\node.exe', belep])
+        finally:
+            os.path.isfile = orig
+        self.assertEqual(cb.feloldott(p, which, 'win32', 'CMD.EXE'), ['CMD.EXE', '/c', cmd, 'exec', '-'])
+        self.assertEqual(cb.feloldott(p, lambda n: '/usr/bin/codex', 'linux'), ['/usr/bin/codex', 'exec', '-'])
+        with self.assertRaises(cb.Megall):
+            cb.feloldott(p, lambda n: None, 'linux')
 
     def test_alap_ki(self):
         import datetime
