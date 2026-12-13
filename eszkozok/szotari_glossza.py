@@ -492,10 +492,10 @@ _VF_SZABALYOK = (
     # versfordítás
     ('birtokos', lambda g: bool(re.search(r'\b\w+(?:ságom|ségem|ságod|ségeted)\b|\b(?:kezed|szemed|lábad|szád|fülöd|fejed)(?:et|at|ot)?\b',
                                           (g or '').lower())) and not re.match(r'^az (?:én|te) ', (g or '').lower())),
-    ('egyszavas_ige', lambda g: len(_vf_szavak(g)) == 1 and len(_vf_szavak(g)[0]) >= 10 and _vf_szavak(g)[0].endswith(('nak', 'nek'))),
     ('is_eszkoz', lambda g: re.match(r'^[^\W\d_]+(?:al|el) is [^\W\d_]+$', _vf_szoveg(g)) is not None),
     ('ige_targy', lambda g: re.match(r'^[^\W\d_]+[bcdfgjklmnprstvz]d (?:a|az) [^\W\d_]+t$', _vf_szoveg(g)) is not None),
-    ('ik_mint', lambda g: re.match(r'^[^\W\d_]+ik, mint\b', (g or '').lower()) is not None),
+    # legalább kétszavas hasonlat („elűzik, mint a hegyek pelyváját”); a „kimérik, mint árat” (H8254/9) a szótár glosszája
+    ('ik_mint', lambda g: re.match(r'^[^\W\d_]+ik, mint\s+\S+\s+\S', (g or '').lower()) is not None),
     ('mult_eszkoz', lambda g: re.match(r'^[^\W\d_]+(?:elt|alt|olt|ölt) [^\W\d_]*(?:([bcdfgjklmnprstvz])\1al|([bcdfgjklmnprstvz])\2el|val|vel)$', _vf_szoveg(g)) is not None),
     ('a_noun_ige', lambda g: _vf_3szavas_ige(g)),
     # jövő idő „fog” segédigével („szorongani fognak egy keveset a teher miatt”): igehely-fordítás, a szótári glossza
@@ -610,7 +610,7 @@ _ZT_META_RESZ = frozenset(('képletesen', 'átvitten', 'különösen', 'önáll�
                            'rendszerint', 'másutt', 'költői', 'késői', 'többnyire', 'általában', 'és', 'vagy'))
 _ZT_ELOTAG_RESZ = frozenset(('gerundivum', 'elvont főnévként', 'főnévként', 'melléknévként', 'tranzitív', 'intranzitív', 'reflexív',
                              'főnév', 'melléknév', 'határozószó'))
-_ZT_ELOTAG_SZO = ('főnév', 'tranzitív', 'intranzitív', 'gerundivum', 'melléknév')
+_ZT_ELOTAG_SZO = ('főnév', 'tranzitív', 'intranzitív', 'gerundivum', 'melléknév', 'műveltető')
 _ZT_NAGYBETUS_RESZ = re.compile(r'^[A-ZÁÉÍÓÖŐÚÜŰ][^\W\d_]+\s+\S')
 _ZT_ZAROJEL_VEG = re.compile(r'\s*\((?:utána |késői|költői|ritka)?[^()]{0,20}tárgyeset[^()]*\)$|\s*\((?:késői|költői|ritka)\)$')
 
@@ -638,8 +638,10 @@ def zaro_tisztito(g):
             continue
         m = re.fullmatch(r'(.+?)\s+tárgyesett?(?:el|ével)', r)
         if m and not _ZT_JELZO.search(m.group(1).lower()):
-            if ' ' not in m.group(1):
-                ki.append(m.group(1))     # „átugrik tárgyesettel”: a szó marad, a vonzatmegjegyzés elmarad
+            if ' ' not in m.group(1) and re.search(r'(?:ik|ni|ít|ul|ül|z|t|l|g|d)$', m.group(1)) and \
+                    m.group(1).lower() not in ('személy', 'dolog', 'állatok', 'ember'):
+                ki.append(m.group(1))     # „átugrik tárgyesettel”: a szó marad, a vonzatmegjegyzés elmarad; a tárgyat
+                                          # megnevező főnév („…, személy tárgyesetével”) nem glossza
             break                         # „a termés tárgyesetével”: a névszói csoport a vonzat része, nem marad csonkán („a termés”)
         if _ZT_JELZO.search(t):
             break                         # a jelzett tagtól a vég: „alany …”, „tárgyesettel …”, „suffixum követi”

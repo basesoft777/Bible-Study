@@ -131,10 +131,10 @@ class PontcimGyokerokok(unittest.TestCase):
 
     def test_forditott_nem_jelentes_szo(self):
         for g in ('talán', 'valószínűleg csonka tulajdonnév', 'és máshol', 'összesen 142-szer', 'teljesen kétséges', 'többnyire folyamokról értik',
-                  'ismertem őt', 'ifjúságom vétkei', 'szétszóródnak', 'elűzik, mint a hegyek pelyváját'):
+                  'ismertem őt', 'ifjúságom vétkei', 'elűzik, mint a hegyek pelyváját'):
             self.assertTrue(S.versfordites_gyanus(g), g)
         for g in ('megragad, megfog', 'kihúzatik, eltávolíttatik', 'a szövetség ládája', 'szertartásilag tiszta', 'átszúrt, halálosan megsebesített',
-                  'felemeltetnek, a szarvakról', 'próféta', 'időtartam mértékeként'):
+                  'felemeltetnek, a szarvakról', 'próféta', 'időtartam mértékeként', 'elsüllyesztetnek', 'kimérik, mint árat'):
             self.assertFalse(S.versfordites_gyanus(g), g)
 
     def test_gazda_javitasai(self):
