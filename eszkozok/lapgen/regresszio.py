@@ -35,6 +35,9 @@ a tétel azonosítója), soronkénti engedély nélkül. A `regi` és az `uj` ol
 hiányozhat), `-` nincs ilyen oldal, egyéb reguláris kifejezés, amelynek az adott oldal sorára illenie kell. Az `ok`
 sor csak arra a diff-sorra illik, amelyre `sor` vagy `minta` kötésű sor nem; a nem okhoz kötött eltérést a pontos
 darabszám (`elvart_db`) és a szakasz jelzi.
+**Új séma (F241-K57):** `id` · `fajl` · `szakasz` · `ok_id` · `kotes` (`minta` | `ok`) · `regi` · `uj` · `elvart_db` ·
+`dontes_ref` · `proveniencia`; a `sor` kötés megszűnik, az `ok_id` FK az `adat/hibaokok.tsv`-re (ismeretlen ok MerceHiba).
+A betöltő a fejlécből ismeri fel a sémát; a régi fájl változatlanul olvasható. Az újraalapozás: `ujraalapoz.py`.
 
 Kilépési kód: 0 rendben, 1 BUKÁS, 2 a mérce nem futtatható (hash-őr, hiányzó fájl).
 """
@@ -57,6 +60,12 @@ REFERENCIA_KONYVTAR = 'lexikon'
 NEZETEK = ('TUDOMANYOS', 'KIZARASOK')
 ELOSZO = '(a lap eleje)'
 ENGEDELY_OSZLOPOK = ('id', 'fajl', 'szakasz', 'mechanizmus', 'kotes', 'regi', 'uj', 'elvart_db', 'ok')
+# Az újraalapozás (F241-K57) sémája: okhoz kötött engedély, a soronkénti hash-kötés (`sor`) megszűnik; az `ok_id` FK az
+# `adat/hibaokok.tsv`-re. A betöltő a két sémát a fejlécből ismeri fel (`engedelyek_betolt`).
+ENGEDELY_OSZLOPOK_UJ = ('id', 'fajl', 'szakasz', 'ok_id', 'kotes', 'regi', 'uj', 'elvart_db', 'dontes_ref',
+                        'proveniencia')
+UJ_KOTESEK = ('minta', 'ok')
+HIBAOKOK_TSV = 'adat/hibaokok.tsv'
 REFERENCIA_OSZLOPOK = ('tipus', 'b_id', 'utvonal', 'sha256', 'meret')
 NAPLO_FAJLNEV = '%s_olvasasi_naplo.tsv'   # egyezik a `konfig.NAPLO_FAJLNEV` értékével (teszt őrzi)
 NAPLO_OSZLOPOK = ('b_id', 'utvonal', 'sha256')
@@ -312,11 +321,43 @@ def osszevet(fajl, referencia_szoveg, uj_szoveg, engedelyek, teljes=False):
     return jelentes, engedely_nelkul, hasznalat
 
 
+def _fejlec(utvonal):
+    """A tábla fejléce (az első nem megjegyzés sor), tuple-ként; üres táblánál MerceHiba."""
+    for sor in _olvas(utvonal).decode('utf-8').split('\n'):
+        if sor and not sor.startswith('#'):
+            return tuple(sor.split('\t'))
+    raise MerceHiba('%s: nincs fejlécsor' % utvonal)
+
+
+def hibaok_azonositok(gyoker=GYOKER):
+    """Az `adat/hibaokok.tsv` `ok_id`-jai (az új engedélyséma FK-ja); hiányzó tábla MerceHiba."""
+    ut = os.path.join(gyoker, *HIBAOKOK_TSV.split('/'))
+    if not os.path.isfile(ut):
+        raise MerceHiba('hiányzik a hibaok-tábla (%s): az új sémájú engedély okhoz kötött' % HIBAOKOK_TSV)
+    return {r.get('ok_id', '') for r in _tabla_sorai(ut)}
+
+
 def engedelyek_betolt(gyoker=GYOKER):
+    """Az engedélyfájl sorai. Két séma (F241-K57): a régi (`ENGEDELY_OSZLOPOK`, `sor`/`minta`/`ok` kötés) változatlanul;
+    az új (`ENGEDELY_OSZLOPOK_UJ`) csak `minta` és `ok` kötést enged, és minden sor `ok_id`-ja az `adat/hibaokok.tsv`-ben
+    áll (FK). Az új sémájú sor `ok` kulcsa az `ok_id` (a jelentés és a régi hívók egységesen olvassák)."""
     utvonal = os.path.join(gyoker, *ENGEDELY_TSV.split('/'))
     if not os.path.isfile(utvonal):
         return []
-    sorok = _tsv(utvonal, ENGEDELY_OSZLOPOK)
+    fej = _fejlec(utvonal)
+    if fej == ENGEDELY_OSZLOPOK_UJ:
+        sorok = _tsv(utvonal, ENGEDELY_OSZLOPOK_UJ)
+        okok = hibaok_azonositok(gyoker) if sorok else set()
+        for sor in sorok:
+            if sor['kotes'] not in UJ_KOTESEK:
+                raise MerceHiba('%s: az új sémában a kötés csak %s lehet, nem %r (%s)'
+                                % (ENGEDELY_TSV, '/'.join(UJ_KOTESEK), sor['kotes'], sor['id']))
+            if sor['ok_id'] not in okok:
+                raise MerceHiba('%s: ismeretlen ok_id (%r, %s): nincs a %s-ben'
+                                % (ENGEDELY_TSV, sor['ok_id'], sor['id'], HIBAOKOK_TSV))
+            sor['ok'] = sor['ok_id']
+    else:
+        sorok = _tsv(utvonal, ENGEDELY_OSZLOPOK)
     for sor in sorok:
         sor['elvart_db'] = int(sor['elvart_db'])
     return sorok
