@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-13",
-   "commit": "a4dc9977a"
+   "datum": "2026-12-14",
+   "commit": "df2f1dc0a"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7269,6 +7269,16 @@
      "🟢"
     ],
     "sor": 1127
+   },
+   {
+    "id": "DT1201",
+    "feladat": "CODEX-BIRALAT: a Codex CLI csak olvasó külső bírálatra, wrapperen és gépi kapun át (F241)",
+    "kerdes": "A szerkesztő 2026-12-13 este: „Telepítsd a Codex CLI-t, csak olvasó bírálatra”. Hogyan tartsuk a használatot csak olvasóra, és mi mehet ki a repóból?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1129
    }
   ],
   "javasolt": [],
