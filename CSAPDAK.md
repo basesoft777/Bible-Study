@@ -14,6 +14,7 @@
 - munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
 - ellenőrzőt érintő PR címe „[ELLENŐRZŐ]” előtagú → gép: `szabalyok.py` E16 és a `gh pr create|edit` előtti hook `eszkozok/pr_cim_or.py`; a session címe indulás-időpontos → `eszkozok/session_cim_or.py`;
 - a független ellenőr (és az állítás-ellenőr) subagent mindig Opus (a szerkesztő, 2026-12-13) → gép: az `Agent|Task` előtti hook `eszkozok/ellenor_modell_or.py` (más `model`-nél elutasít; teszt: `eszkozok/teszt_ellenor_modell_or.py`);
+- kontextus-figyelmeztetés (600 ezer; kisebb tömörítési ablakon az ablak 80%-a, handoff a tömörítés előtt; a szerkesztő, 2026-12-13) → gép: a PostToolUse- és PreCompact-hook `eszkozok/kontextus_figyelo.py` (ablaktábla: `eszkozok/kontextus_ablak.json`; teszt: `eszkozok/teszt_kontextus_figyelo.py`); a szöveg: `MUNKAMENET.md` „Lépéshatári átadás”;
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
 - a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;

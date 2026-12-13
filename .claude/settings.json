@@ -53,6 +53,18 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python eszkozok/kontextus_figyelo.py",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
