@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "237cfbf55"
+   "commit": "afc0c5e83"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6769,6 +6769,16 @@
      "🟢"
     ],
     "sor": 1077
+   },
+   {
+    "id": "DT1150",
+    "feladat": "ELLENOR-MODELL-KAPU: a független ellenőr subagent mindig Opus, gépi kapu (F296)",
+    "kerdes": "A szerkesztő 2026-12-13-án: „az ellenőr mindig opus , erre figyelmeztesd a sessionokat”.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1078
    }
   ],
   "javasolt": [],
