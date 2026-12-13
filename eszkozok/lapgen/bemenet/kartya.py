@@ -163,12 +163,15 @@ _GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*(?=[a-záéíóöő�
 _GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d֐-׿יִ-ﭏ])|\s[—–]\s|\s\+|[֐-׿יִ-ﭏ]|\d|'
                      r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
 _GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'főleg', 'többnyire', 'tárgya',
-                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'azaz', 'szó', 'mindig', 'gyakran', 'néha'))
+                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'mindig', 'gyakran', 'néha'))
 _GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$')
 _GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'a', 'az', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
                            'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé', 'mai'))   # „mai Beit …”: helynév-azonosítás (H1032/5)
 
 
+# „a csecsemő tagjainak vak mozgásairól, kirúg”: a névelővel nyíló -ról/-ről használati előtag után további tag áll (a
+# régi lapon helyes glossza; `pontcim` 3. kör, A2) — nem a névelős igehely-fordítás
+_GJ_ROL_ELOTAG = re.compile(r'^(?:a|az) [^,;]+(?:ról|ről), [a-záéíóöőúüű]')
 _GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
 
 
@@ -208,7 +211,7 @@ def gondolatjel_utani_glossza(hu):
     (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None. A jelölt kivágása: `_gj_jelolt`."""
     def jo(g):
         return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
-                and g.lower() not in _NEM_JELENTES and g.split(' ')[0].lower() not in _GJ_KULSO_SZO
+                and g.lower() not in _NEM_JELENTES and (g.split(' ')[0].lower() not in _GJ_KULSO_SZO or _GJ_ROL_ELOTAG.match(g))
                 and not _GJ_NEM_JELENTES.search(g)
                 and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
     for m in _GJ_KEZDET.finditer(hu or ''):

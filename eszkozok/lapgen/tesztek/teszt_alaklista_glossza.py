@@ -190,6 +190,71 @@ class PontcimGyokerokok(unittest.TestCase):
         hu = ('Qal perfectum ׳ח 5Móz 7:7 összesen 4-szer; חָֽשְׁקָה 1Móz 34:8; — ragaszkodik, csak átvitt értelemben = szeret, egy nőt בְּ követ 1Móz 34:8')
         self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'ragaszkodik')
 
+    # `pontcim` 3. kör (a maradék romlás szűkítéssel): a záró tisztító igei vagy „azaz”-os tagot nem vág, a nem-jelentés előtag a
+    # glosszát nem dobja, a tartalék-ág idézett példa-szava nem glossza
+    def test_zaro_tisztito_nem_vag_igei_es_azaz_tagot(self):    # A1: H4390/18, H1826/7, H1819/3, H3932/3, H7114/8, H1644/5, H3932/4
+        for nyers, vart in (('megtöltött, azaz drágakövekkel kirakott', 'megtöltött, azaz drágakövekkel kirakott'),
+                            ('elnémíttatik, azaz elpusztíttatik', 'elnémíttatik, azaz elpusztíttatik'),
+                            ('hasonló, hasonlít', 'hasonló, hasonlít'),
+                            ('gúnyol, kigúnyol, csúfra tart, Jeruzsálemről, amint diadalmaskodik az ellenségen', 'gúnyol, kigúnyol, csúfra tart'),
+                            ('aratni, a termés tárgyesetével', 'aratni'),
+                            ('kiűzni, elűzni, a Hexateuchban mind J E, beleértve', 'kiűzni, elűzni'),
+                            ('nép, amelynek nyelve dadogó', 'nép, amelynek nyelve dadogó')):
+            self.assertEqual(S.zaro_tisztito(nyers), vart, nyers)
+
+    def test_elotag_nem_dobja_a_glosszat(self):    # A2: H1659/3, H3803/5, H4864/10, H0947/5, H1801/3
+        for g in ('ua., tapogatózni, valami után tapogatózni', 'kétséges, koronákat vet ki'):
+            self.assertFalse(S.versfordites_gyanus(g, tartalek=True), g)
+        self.assertFalse(S.versfordites_gyanus('talán általánosabban is, ajándék, adomány elöljárótól'))
+        self.assertTrue(S.versfordites_gyanus('talán általánosabban is'))
+        hu = 'Qal participium דּוֺלֵג Sof 1:9 ugráló, névelővel az ugráló עלהַֿמִּפְתָּן; ᵐ5 1Sám 5:5 ὑπερβαίνοντες'
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'ugráló, névelővel az ugráló')
+        hu = 'Hithpolel participium nőnemű מִתְבּוֺסֶסֶת Ez 16:6, 22 — a csecsemő tagjainak vak mozgásairól, kirúg (erre-arra), átvitt értelemben Jeruzsálemről.'
+        self.assertEqual(KL._szakasz_glossza('Hithpolel', None, hu, False), 'a csecsemő tagjainak vak mozgásairól, kirúg')
+
+    def test_zarojel_a_kifejezes_kozepen(self):    # H4842/5, H5127/7, H1641/7: a rövid zárójeles megjegyzés elmarad, a folytatás a glossza része
+        for jel, hu, vart in (('2', '2 ׳בְּמ 2Krón 16:14 kenőcstartóban (?), vagy kenőcskeverékként.', 'kenőcstartóban, vagy kenőcskeverékként'),
+                              ('4', '4 ׳נ עַלסֿוּס Ézs 30:16 repül (a támadásra) lovon.', 'repül lovon'),
+                              ('Hithpo`el', 'Hithpo`el מִתְגּוֺרֵ֑ר סַעַר Jer 36:23 egy (söprő) zúgó forgószél (|| 23:19 מִתְחוֺלֵל áll).', 'egy zúgó forgószél')):
+            self.assertEqual(KL._szakasz_glossza(jel, None, hu, False), vart)
+
+    def test_idezett_pelda_nem_glossza(self):    # B: H5301/5, H7096/5, H2232/15, H2696/3, H1602/5, H6617/4, H5640/7, H4105/4
+        for jel, hu in (('Pu`al', 'Pu`al perfectum נֻמָּ֑ח לֹא אֵשׁ Jób 20:26 tűz, amelyet nem fújt (semmilyen emberi lehelet). Így talán 4Móz 21:30 is'),
+                        ('Hiph`il', 'Hiph`il perfectum 3. többes szám הִקְצוּ 3Móz 14:41, tárgyesettel por; infinitivus constructus הִקְצוֺת 14:43'),
+                        ('e.', 'e. יִקְצֹ֑רוּ בְּרִנָּה בדמעה הזרעים Zsolt 126:5 a szenvedés metaforája, amelyet öröm követ.'),
+                        ('a.', 'a. חֶצְרוֺן Józs 15:3 hely Júda legszélső déli részén, + אַדָּ֫רָה = חֲצַראַֿדָּר (l. ott) 4Móz 34:4.'),
+                        ('Niph`al', 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'),
+                        ('Hithpa`el', 'Hithpa`el imperfectum 2. hímnemű egyes szám תִּתְמַּתָּ֑ל עִקֵּשׁ עִםֿ Zsolt 18:27 a csavarttal csavarosan bánsz = 2Sám 22:27'),
+                        ('Pi`el', 'Pi`el perfectum 3. többes szám suffixummal סִתְּמוּם 1Móz 26:16; imperfectum וַיְסַתְּמוּם 26:18, mindkettő kutak teljes betömésére (R^JE).'),
+                        ('2.', '2. hímnemű a hamis próféta Semája őse Neh 6:10.')):
+            self.assertIsNone(KL._szakasz_glossza(jel, None, hu, False), hu)
+
+    def test_ures_tisztitas_a_regi_ertek_marad(self):    # B: a vesszővel záruló szó, amelyet nem mellékmondat követ, valódi glossza (H0954/8, H8610/7)
+        hu = 'Hiph`il 1. הֱבִישׁוֺתָ Zsolt 44:8; imperfectum תָּבִישׁוּ 14:6; megszégyenít, participium מֵבִישׁ Péld 10:5'
+        self.assertEqual(S.alaklista_utani_glossza('Hiph`il 1.', hu), 'megszégyenít')
+
+    # a gazda 3. körös szabályai (pontcim, 0 romlás a régi laphoz)
+    def test_pelda_farok_ragos_tag(self):
+        hu = 'Qal perfectum גָּדַע JSir 2:3; — levág, kettévág, botot Zak 11:10, 14; metaforikusan'
+        self.assertEqual(KL._pelda_farok_le('levág, kettévág, botot', hu), 'levág, kettévág')
+        # a rag nélküli szinonima marad (H1197/19)
+        hu2 = 'Niph`al participium נִבְעָרָ֑ה Ézs 19:11; — balga, esztelen 19:11 (עצה)'
+        self.assertEqual(KL._pelda_farok_le('balga, esztelen', hu2), 'balga, esztelen')
+
+    def test_hivatkozo_mondat(self):
+        hu = 'infinitivus לְדַאֲבָה Jer 31:12; — 31:25-ben דָּֽאֲבָה נֶפֶשׁ áll, éhségről (|| עֲיֵפָ֑ה נֶפֶשׁ)'
+        self.assertTrue(KL._hivatkozo_mondatban('áll', hu))
+
+    def test_tobbnyire_elotag_utan(self):
+        self.assertEqual(KL._elotag_utani_glossza('többnyire a személy tárgyesetével összegyűjt, egybehív, +'), 'összegyűjt, egybehív')
+        self.assertEqual(KL._elotag_utani_glossza('többnyire az eljövendő időtartamról, jövőbeli kor'), 'jövőbeli kor')
+        self.assertIsNone(KL._elotag_utani_glossza('többnyire folyamokról értik'))
+        self.assertIsNone(KL._elotag_utani_glossza('többnyire többes számban'))
+
+    def test_birtokos_nevmassal(self):
+        self.assertFalse(S.versfordites_gyanus('az én dicsőségem, költőien a tisztesség székhelye a belső emberben'))
+        self.assertTrue(S.versfordites_gyanus('ifjúságom vétkei'))
+
 
 if __name__ == '__main__':
     unittest.main()

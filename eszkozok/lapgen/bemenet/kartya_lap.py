@@ -374,8 +374,8 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
                 lambda: szotari_glossza.egyenlosegjel_utani_glossza(jel, hu))
         for ag in ujak:
             nyers = ag()
-            g = szotari_glossza.zaro_tisztito(nyers)
-            if not g:
+            g = _pelda_farok_le(szotari_glossza.zaro_tisztito(nyers), hu)
+            if not g or _hivatkozo_mondatban(g, hu):
                 continue
             if cimke:
                 return g
@@ -387,11 +387,82 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
                 continue
             return g
         return None
-    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, False):
-        gl = None            # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál
+    if gl and not cimke and not thayer:
+        gl = re.sub(r'[.\s]*\*+\s*$', '', gl) or None      # a forrás záró „**” jele nem a meghatározás („…, azaz sorba rendezve. **”)
+    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, False, igehely_utan=_igehely_utan_all(gl, hu)):
+        # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál; a „többnyire” határozó és a
+        # vonzat-előtag („a személy tárgyesetével”) után álló valódi glossza azonban megmarad (a régi lap ezt — zajjal — mutatta:
+        # „többnyire a városfal kifejezése”, „többnyire … összegyűjt, egybehív”; pontcim 3. kör, A2)
+        gl = _elotag_utani_glossza(gl)
     if gl and not cimke and not thayer and _zarojelnel_csonka(gl, hu):
         gl = None
     return gl
+
+
+_ELOTAG_HATAROZO = re.compile(r'^többnyire\s+(?:mint\s+)?(?:a személy tárgyesetével\s+)?')
+
+
+def _elotag_utani_glossza(gl):
+    """A „többnyire …” glossza előtag nélküli maradéka, ha az a záró tisztító után is átmegy a szűrőkön (a tartalék-ágak
+    szigorúbb szűrőjén is), különben None."""
+    m = _ELOTAG_HATAROZO.match(gl or '')
+    if not m:
+        return None
+    g = szotari_glossza.zaro_tisztito(gl[m.end():])
+    if not g or szotari_glossza.versfordites_gyanus(g, True):
+        return None
+    reszek = [r.strip() for r in g.split(',')]
+    # a vezető használati tag („az eljövendő időtartamról, jövőbeli kor”) nem a jelentés
+    while len(reszek) > 1 and re.search(r'(?:ról|ről)$', reszek[0]):
+        reszek = reszek[1:]
+    g = ', '.join(reszek)
+    if szotari_glossza._ALAKLISTA_LEIRO.search(g) or re.search(r'\b(?:főnév\w*|szám\w*|helyzet\w*|utána|értik)\b|'
+                                                                 r'(?:ról|ről)\b|\w(?:ban|ben)$', g):
+        return None
+    return g or None
+
+
+_PELDA_UTAN = re.compile(r'\s*(?:[֐-׿יִ-ﭏ]|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
+_IGEI_VEG = re.compile(r'(?:ni|ik|ul|ül|ódik|ődik|ozik|ezik|özik)$')
+_PELDA_RAG = re.compile(r'(?:[aáeéoóöő]t|val|vel|([bcdfghjklmnprstvz])\1(?:al|el)|ra|re)$')
+
+
+def _pelda_farok_le(g, hu):
+    """A tartalék-glossza utolsó vesszős tagja elmarad, ha a forrásban közvetlenül héber szó vagy igehely követi, és nem
+    igei tag: az a mögötte álló példa fordítása, nem a jelentés („megszentségtelenedik, a kezek vérrel בַּדָּם”,
+    „levág, kettévág, botot Zak 11:10”, „feloldódni, olvadni késztet, jég 147:18”; F241-D20, pontcim 3. kör)."""
+    if not g or ',' not in g:
+        return g
+    n = (hu or '').find(g)
+    if n < 0 or not _PELDA_UTAN.match(hu, n + len(g)):
+        return g
+    eleje, utolso = g.rsplit(',', 1)
+    szo = utolso.strip().split(' ')[-1]
+    # csak a ragos (tárgy-, eszköz-, irány-) példatag: a szinonima („porrá tör, megporlaszt”, „hajcsár, munkafelügyelő”)
+    # marad (a mérés szerint a rag nélküli változat 8 szinonimát vitt el)
+    # a rag nélküli egyszavas tag marad: a „…, jég 147:18” példaszót szerkezetileg nem lehet elválasztani a „balga,
+    # esztelen 1Sám …” szinonimától (a mérés szerint az utóbbit is elvitte; H4529/3 név szerinti kivétel)
+    if _IGEI_VEG.search(szo) or not _PELDA_RAG.search(szo):
+        return g
+    return eleje.strip(' ,') or g
+
+
+def _hivatkozo_mondatban(g, hu):
+    """Igaz, ha a jelölt egy igehelyre hivatkozó mondatban áll („— 31:25-ben דָּֽאֲבָה נֶפֶשׁ áll, éhségről”): az „áll” itt a
+    mondat állítmánya, nem a címszó jelentése (F241-D20, pontcim 3. kör)."""
+    n = (hu or '').find(g)
+    return n > 0 and re.search(r'\d+:\d+-(?:ben|ban)\b[^—;.]*$', hu[max(0, n - 80):n]) is not None
+
+
+_IGEHELY_VEGE = re.compile(r'\d+:\d+[,;.]?\s*$')
+
+
+def _igehely_utan_all(gl, hu):
+    """Igaz, ha a glossza a forrásban közvetlenül egy igehely után áll („Zsolt 126:5 a szenvedés metaforája …”): a régi lapon az ilyen
+    szakasz üres volt (az igehelyet levágó előtag-tisztító hozza elő), ezért a szigorúbb szűrő érvényes rá."""
+    f, g = _norm(hu), _norm((gl or '').rstrip('…'))
+    n = f.find(g) if g else -1
+    return n > 0 and _IGEHELY_VEGE.search(f[:n]) is not None
 
 
 _ZAROJEL_FOLYTATAS = re.compile(r'\s*\([^()]{1,60}\)\s+[a-záéíóöőúüű]')
