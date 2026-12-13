@@ -2,7 +2,7 @@
 
 A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot és a Kolofont is), és **listát ad**
 (`Talalat`), nem dob kivételt. A szótári idézet (`Fajta.IDEZET`) soha nem mérődik; a mért szöveg a `SABLON` fajta
-(ahol a fajta másképp nincs megadva). Harmincegy fajta van (a 22–31. a F278 3. köre, a kész lap szövegét nézi):
+(ahol a fajta másképp nincs megadva). Harminchárom fajta van (a 22–31. a F278 3. köre, a 32–33. az F241-D20-é; a kész lap szövegét nézik):
 
 1. `SZAMKEZDET` — számjeggyel kezdődő mondat (a nem táblás sorokon a `munkaszo.szamkezdet_talalatok`; a tábla
    adatcelláin a cella mondatai).
@@ -15,7 +15,8 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
 8. `BDB_PELDA_CIMKE` — a jelentéscímke (`e2.jelentes.cimke`) BDB-idézete (`idezet:B18`) vonatkozó mellékmondattal zárul:
    a szakasz első példájának leírása, nem a jelentésé (F269, HF01). A jóváhagyott (B16) címke nem mérődik.
 9. `IGEHELY_SORREND` — a `lista(igehely)` értékű hívás elemei nem kánoni (bibliai) sorrendben állnak (F269, HF113). Az
-   ismeretlen könyvű elem itt nem mérődik; a könyvlistát a hívó adja (`konyvek`), nélküle a kapu nem talál.
+   ismeretlen könyvű elem itt nem mérődik; a könyvlistát a hívó adja (`konyvek`), nélküle a kapu nem talál. A
+   pontosvesszős lista (a tanúlista: a forrás idézési rendje, nem kánoni; F241-D20) itt egy elemnek számít, szándékosan.
 10. `IGEHELY_KONYV` — az `igehely` vagy `lista(igehely)` értékű hívás egy elemének könyve nincs a könyvlistában (pl. „Sir”
     a „JSir” helyett; F269, HF130). A javítás adatkérdés (nem ebben a körben); a kapu csak mér.
 11. `CSOPORT_ELSO` — a csoportos sor (`k3.miert.teljesseg.halo.csoport`, `k3.miert.teljesseg.csoport`) helye nem az `n`
@@ -54,8 +55,18 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
 30. `USZ_DB` — a 9. szakasz „Mit mutat” mondatának görögszócsalád-versszáma nem a szomszédos LXX-cella versszáma (F278, HF48).
 31. `CELLA_ELLENORZOTT` — a Targum-/Vulgata-cella nevezője + az „itt nincs ellenőrzött adat” versek nem a vizsgált versek száma
     (F278, K19).
+32. `MONDAT_KETTOZES` — ugyanaz a mondat szó szerint (szóközre normalizálva, legalább 4 szó) kétszer ugyanabban a
+    szakaszblokkban: két címsor (bármely szintű `#`) között, csak a bekezdéssorokon (nem tábla, nem lista, nem `<details>`,
+    nem csak félkövér alcím), és a két előfordulást KÜLÖNBÖZŐ forrás (a nyom legbelső kulcsa) adja. Az `ISMETLES`
+    mondatágának szűkített, nem zajos párja (F241-D20; az integrátor döntése, 2026-12-12): az elemenként ismétlődő
+    sablon (ugyanaz a kulcs: `s4.p8.eredet.sor`, `res.szakirodalom.hiany`, egy próza ismételt mondata) nem kettőzés.
+    Mért eset: a 8. szakasz olvasói blokkja, `s8.olvasoi.nincs` + `s8.nincs` (javítás `fd3100803`). Vakfolt: nyom nélküli lapon
+    (`sorok_md`) a forrás nem ismert, a fajta nem talál.
+33. `IDEZI_ELLENTMONDAS` — egy soron (bekezdésen) belül általános tagadás („egyiket sem idézi”, „egyetlen …-t sem idézi”)
+    és tagadás nélküli „idézi” mondat. A versek listájával tagadó „nem idézi: …” nem általános, nem számít. Mért hiba:
+    a 4.2 kártya „a szótár egyiket sem idézi. A szótár idézi a verset …” (javítás `7246e08e3`).
 
-A 22–31. fajta a lap szövegét nézi (a táblák fejléce és a mondatok szövege szerint), hívó-adat nem kell hozzájuk; a nyom
+A 22–33. fajta a lap szövegét nézi (a táblák fejléce és a mondatok szövege szerint), hívó-adat nem kell hozzájuk; a nyom
 nélküli (`sorok_md`) lapon is mérnek. Az 5. szakasz vers→lemma párjait (29.) a lap 5. szakasza adja.
 
 A 8. fajta (F270, HF-K4) a 4.2-es kártya olvasói soraiban álló, címke nélküli `idezet:B18` glosszát is méri.
@@ -121,6 +132,8 @@ FAJTAK = (
     ('USZ_LXX', 'az 5. szakasz verse, amelynek görög szava az LXX-oszlop lemmái közt van, nem áll az oszlopban'),
     ('USZ_DB', 'a 9. szakasz „Mit mutat” mondatának vers-száma nem a szomszédos LXX-cella versszáma'),
     ('CELLA_ELLENORZOTT', 'a Targum-/Vulgata-cella nevezője + az ellenőrizetlen versek nem a vizsgált versek száma'),
+    ('MONDAT_KETTOZES', 'ugyanaz a mondat szó szerint kétszer ugyanabban a szakaszblokkban (bekezdéssorokon)'),
+    ('IDEZI_ELLENTMONDAS', 'egy bekezdésben „egyiket sem idézi” és állító „idézi” mondat'),
 )
 
 _NYITO = '„"»«(*_[‹'
@@ -462,6 +475,70 @@ def _mondat_ismetlesek(sorok):
     return ki
 
 
+# --- 32. MONDAT_KETTOZES ------------------------------------------------------------------------------------------------
+_LISTA_SOR_RX = re.compile(r'^\s*(?:[-*+]|\d+[.)])\s')
+MONDAT_KETTOZES_MIN_SZO = 4
+
+
+def _bekezdes_sor(szoveg):
+    """A sor bekezdés (nem cím, nem tábla, nem lista, nem `<details>`/HTML-blokk, nem csak félkövér alcím)."""
+    t = szoveg.lstrip()
+    return bool(t) and not (t.startswith(('#', '|', '<')) or _LISTA_SOR_RX.match(szoveg) or _FELKOVER_CIM_RX.match(szoveg))
+
+
+def _mondat_kettozes(sorok):
+    """[(sor, oszlop, reszlet)]: a szakaszblokkban (két címsor között) a bekezdéssorokon szó szerint (szóközre
+    normalizálva) legalább kétszer álló, legalább `MONDAT_KETTOZES_MIN_SZO` szavas mondat, amelyet legalább két
+    különböző nyomkulcs ad; egyszer, a második forrás első előfordulásának helyén, a sorszámokkal."""
+    ki, blokk = [], {}
+
+    def lezar():
+        for mondat, helyek in blokk.items():
+            kulcsok = [h[2] for h in helyek if h[2] != '-']
+            if len(set(kulcsok)) >= 2:
+                n, o, _k = next(h for h in helyek if h[2] != kulcsok[0] and h[2] != '-')
+                ki.append((n, o, ('sorok: %s — %s' % (', '.join(str(h[0]) for h in helyek[:6]), mondat))[:100]))
+        blokk.clear()
+
+    for cs in sorok:
+        szoveg = cs.sor.szoveg
+        if szoveg.lstrip().startswith('#'):
+            lezar()
+            continue
+        if cs.szerep is not None or not _bekezdes_sor(szoveg):
+            continue
+        for k, v in _mondatok(cs):
+            mondat = ' '.join(cs.tiszta[k:v].split())
+            if len(SZO_RX.findall(mondat)) >= MONDAT_KETTOZES_MIN_SZO:
+                blokk.setdefault(mondat, []).append((cs.n, k, cs.kulcs(k)))
+    lezar()
+    return ki
+
+
+# --- 33. IDEZI_ELLENTMONDAS ---------------------------------------------------------------------------------------------
+_IDEZI_RX = re.compile(r'(?<![^\W_])idézi(?![^\W_])')
+_IDEZI_MIND_TAGAD_RX = re.compile(r'(?<![^\W_])(?:egyiket|egyiküket|egyetlen\s+\w+)\s+sem\s+idézi(?![^\W_])', re.I)
+_IDEZI_TAGAD_ELOTT_RX = re.compile(r'(?<![^\W_])(?:nem|sem)\s+$', re.I)
+
+
+def _idezi_ellentmondas(cs):
+    """[(hely, részlet)]: a soron belül általános tagadás és tagadás nélküli „idézi” mondat; soronként legfeljebb egy."""
+    if cs.szerep in ('fej', 'elv'):
+        return []
+    mondatok = [cs.tiszta[k:v] for k, v in _mondatok(cs, tablat_is=True)]
+    tagado = [m for m in mondatok if _IDEZI_MIND_TAGAD_RX.search(m)]
+    if not tagado:
+        return []
+    for k, v in _mondatok(cs, tablat_is=True):
+        m = cs.tiszta[k:v]
+        if _IDEZI_MIND_TAGAD_RX.search(m):
+            continue
+        for t in _IDEZI_RX.finditer(m):
+            if not _IDEZI_TAGAD_ELOTT_RX.search(m[:t.start()]):
+                return [(k + t.start(), '„%s” mellett: %s' % (' '.join(tagado[0].split())[:40], cs.kornyezet(k, 0, 60)))]
+    return []
+
+
 # --- 6. SZAM_EGYEZTETES -----------------------------------------------------------------------------------------------
 def _szam_rx(szam):
     return re.compile(r'(?<![\w.,:–/\-])%s(?![\w%%/–\-]|[.,:]\d|[%s]\d{3}(?!\d)|\.\s+[a-záéíóöőúüű])'
@@ -636,23 +713,33 @@ def _bdb_pelda_cimke(cs):
 
 
 # --- 9. IGEHELY_SORREND -----------------------------------------------------------------------------
-def _igehely_elemek(hivas):
+_FEJEZET_VERS_RX = re.compile(r'^\d+:\d')
+
+
+def _igehely_elemek(hivas, pontosvesszo=False):
     """[(tipus, [(Igehely|None, nyers)])]: a hívás igehely vagy igehelylista értékei; az értelmezhetetlen (pl. tartomány)
-    elem Igehelye None."""
+    elem Igehelye None. A lista elemei `, ` szerint; a `pontosvesszo` mellett a `; ` is elemhatár (a tanúlisták
+    forrásrendű, pontosvesszős listája, F241-D20 smoke-vakfolt), és a könyv nélküli `fejezet:vers` elem az előző elem
+    könyvét örökli („Zsolt 33:7; 104:6”)."""
     ki = []
     for _nev, tipus, szoveg, _osztaly in hivas.ertekek:
         if tipus == 'igehely':
             elemek = [szoveg]
         elif tipus == 'lista(igehely)':
-            elemek = [x for x in str(szoveg).split(', ') if x.strip()]
+            elemek = [x for x in re.split(r', |; ' if pontosvesszo else ', ', str(szoveg)) if x.strip()]
         else:
             continue
-        ertelmezett = []
+        ertelmezett, konyv = [], None
         for x in elemek:
+            x = x.strip()
+            if pontosvesszo and konyv and _FEJEZET_VERS_RX.match(x):
+                x = '%s %s' % (konyv, x)
             try:
-                ertelmezett.append((Igehely(x.strip()), x.strip()))
+                h = Igehely(x)
+                konyv = h.konyv
+                ertelmezett.append((h, x))
             except SzovegHiba:
-                ertelmezett.append((None, x.strip()))
+                ertelmezett.append((None, x))
         ki.append((tipus, ertelmezett))
     return ki
 
@@ -685,24 +772,27 @@ def _igehely_sorrend(cs, konyvek, lattak):
 
 # --- 10. IGEHELY_KONYV ---------------------------------------------------------------------------------------------
 _KONYV_NEV_RX = re.compile(r'^(\d?[^\W\d_]+)\.?\s+\d')
+_KONYV_NEV_BELUL_RX = re.compile(r'(?:^|(?<=[\s–—-]))(\d?[^\W\d_]+)\.?\s+\d')
 
 
-def _konyv_nev(h, nyers):
-    """Az elem könyvrövidítése: az értelmezett igehelyé; a tartományé (amelyet az `Igehely` nem fogad el) az elejéről."""
+def _konyv_nevek(h, nyers):
+    """Az elem könyvrövidítései: az értelmezett igehelyé; a tartományé (amelyet az `Igehely` nem fogad el) minden
+    könyvnév alakú része, nem csak az első („1Móz 50:26–2Móz 1:1”: mindkettő; F241-D20 smoke-vakfolt)."""
     if h is not None:
-        return h.konyv
-    m = _KONYV_NEV_RX.match(nyers)
-    return m.group(1) if m else None
+        return [h.konyv]
+    return [m.group(1) for m in _KONYV_NEV_BELUL_RX.finditer(nyers)]
 
 
 def _igehely_konyv(cs, konyvek):
+    """A pontosvesszős (tanú-) lista elemeit is méri; a könyvet a tartomány minden részén nézi."""
     ki = []
     if not konyvek:
         return ki
     ismert = frozenset(konyvek)
     for e in cs.nyom_mind:
-        for _tipus, elemek in _igehely_elemek(e[2]):
-            rossz = next((nyers for h, nyers in elemek if _konyv_nev(h, nyers) not in ismert | {None}), None)
+        for _tipus, elemek in _igehely_elemek(e[2], pontosvesszo=True):
+            rossz = next((nyers for h, nyers in elemek
+                          if any(k not in ismert for k in _konyv_nevek(h, nyers))), None)
             if rossz is not None:
                 ki.append((e[0], 'ismeretlen könyv: %s' % rossz))
                 break
@@ -1537,6 +1627,8 @@ def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, 
             fel('HOMOGRAF_SZOLAP', cs, o, r)
         for o, r in _mark_motivumvers(cs, motivum_versek):
             fel('MARK_MOTIVUMVERS', cs, o, r)
+        for o, r in _idezi_ellentmondas(cs):
+            fel('IDEZI_ELLENTMONDAS', cs, o, r)
     by_n = {cs.n: cs for cs in cs_sorok}
     for n, o, r in _mondat_ismetlesek(cs_sorok):
         fel('ISMETLES', by_n[n], o, r)
@@ -1557,7 +1649,8 @@ def talalatok(sorok, sablonok=None, konyvek=None, csoportok=None, szo_all=None, 
                           ('TANU_DB', lambda: _tanu_db(cs_sorok)),
                           ('USZ_LXX', lambda: _usz_lxx(cs_sorok)),
                           ('USZ_DB', lambda: _usz_db(cs_sorok)),
-                          ('CELLA_ELLENORZOTT', lambda: _cella_ellenorzott(cs_sorok))):
+                          ('CELLA_ELLENORZOTT', lambda: _cella_ellenorzott(cs_sorok)),
+                          ('MONDAT_KETTOZES', lambda: _mondat_kettozes(cs_sorok))):
         for n, o, r in gyujto():
             fel(fajta, by_n[n], o, r)
     sorrend = {f[0]: i for i, f in enumerate(FAJTAK)}

@@ -8,7 +8,7 @@ and why we left them out.
 
 **What is in it.** 9 motifs, among them , with 251 occurrences in all. Every occurrence rests on
 a word of the Hebrew or Greek text, with the corresponding word of the Károli translation beside it. The exclusions
-are just as detailed: 456 passages decided one by one and 4,139 verses rejected in groups, with
+are just as detailed: 456 passages decided one by one and 4,135 verses rejected in groups, with
 65 reasons and a rationale.
 
 **How.** Every motif starts with four questions, and the most important of them is this: what is the smallest

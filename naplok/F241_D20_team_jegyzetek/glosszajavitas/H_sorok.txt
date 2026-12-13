@@ -1,0 +1,27 @@
+H0935|5 [S6] jel=a. ID='kimenni és bejönni'
+   FORRAS: a. a יָצָא ellentéteként: kimenni és bejönni (szabeus בהאם או וצֿאם Hal^152) Józs 6:1; 2Kir 11:8 2Krón 23:7; különösen abban az értelemben, hogy valaki a maga dolgai után jár (minden vállalkozását beleértve) 5Móz 28:6, 19; Zak 8:1
+   GL=None
+H1167|12 [S6] jel=3 ID='a nagy úr, a fenséges tulajdonos'
+   FORRAS: 3 a הַבְּעָלִים emphaticus többes szám (vö. האדונים האלהים,) a nagy úr, a fenséges tulajdonos Bír 2:11; 3:7; 8:33; 10:6, 10; 1Sám 7:4; 12:10; 1Kir 18:18; 2Krón 17:3; 24:7; 28:2; 33:3; 34:4; Jer 2:23; 9:13; Hós 2:15; 2:19; 11:2 (va
+   GL=None
+H1768|6 [S6] jel=b. ID='akárki, akármi'
+   FORRAS: b. דִּי מָה דִּי, מָן (vö. a késői héberben מַה ׳מַהשֶּֿׁ, 1e b) akárki, akármi, így 3:6, 11 ָ(מןדִּֿילָֿא יִמֵּל aki nem borul le, 4:14 יִצְבֵּא דִּי לְמָן akinek akarja, 4:22; 4:29; 5:21; דִי מָה akármi (vagy egyszerűen: ami), 2
+   GL=None
+H5439|14 [S6] jel=a. ID='hímnemű értelemben: a körülöttük levők'
+   FORRAS: a. סְבִיבִים: (a) hímnemű értelemben: a körülöttük levők, Zsolt 76:12 שַׁי יֹבִילוּ כָּלסְֿבִיבָיו, 89:8; Jer 48:17, 39. (b) semleges értelemben: a környező részek, 49:5 ירושׁלם בִּסְבִיבֵי מִכָּלסְֿבִיבָ֑יִךְ, 32:44; 33:13; 21:14 כ
+   GL=None
+H5750|6 [S6] jel=a. ID='még, mindig'
+   FORRAS: a. (a) a folytatódást, kitartást kifejezve, rendszerint a múltban vagy jelenben: még, mindig, 1Móz 18:22 עמֵד עודנו ואברהם és A. még ott állt a ׳י előtt (vö., hogy gyakran így áll a עוֺדֶנּוּ casus pendens után, 44:14; 1Sám 13:7; 
+   GL=None
+H5927|27 [S6] jel=c. ID='felemeltetni, elvitetni'
+   FORRAS: c. (1) szenvedő értelemben: felemeltetni, elvitetni, a felhőről (felhőoszlopról), utána מֵעַל a hajlékról 2Móz 40:36; 4Móz 9:17; 10:11 (P); abszolút használatban 2Móz 40:37 (a versben kétszer); 4Móz 9:21 (a versben kétszer); 9:22 
+   GL=None
+H6083|11 [S6] jel=h. ID='(vas-)érc'
+   FORRAS: h. (vas-)érc Jób 28:2; זָהָב עַפְרֹת 28:6 aranypor (de l. סַמִּיר).
+   GL=None
+H6440|64 [S6] jel=a. ID='valami miatt, valamitől való félelmében'
+   FORRAS: a. (gyakran okozati mellékjelentéssel (l. מִן 2d, e, f): valami miatt, valamitől való félelmében [így AV RV Bír 9:21; 1Sám 21:11; 23:26; Jer 35:11 (a versben kétszer); 37:11; 41:9; 50:16]) elrejtőzést jelentő igék után 1Móz 3:8; 4
+   GL=None
+H7121|27 [S6] jel=a. ID='valakinek a nevét (שֵׁם) így és így nevezni'
+   FORRAS: a. (korai és leggyakoribb használat) valakinek a nevét (שֵׁם) így és így nevezni, két tárgyesettel: személyről 1Móz 3:20; 4:25-26, 5:2-3, 29; Mózes első könyvében összesen 34-szer; 2Móz 2:10, 22; Hós 1:4, 6, 9; Ézs 7:14; 8:3; 9:5, 
+   GL=None

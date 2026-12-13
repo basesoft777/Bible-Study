@@ -1,0 +1,81 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+1	H0006	3	alak_szerkezeti			A HU és az EN is csak a Qal alaklistáját adja igehelyekkel, jelentés nélkül.
+2	H0006	11	alak_szerkezeti			A HU és az EN is csak Hiph'il alaklista, jelentést a Pi'el-alszakaszok hordoznak.
+3	H0113	4	hiba	S5	urak, királyok	A „többes szám:” alakcímke után a szakasz saját glosszát mond ki (EN: lords, kings), a cím mégis üres; a hely a szakasz elején van.
+4	H0214	5	alak_szerkezeti			Csak a puszta héber kifejezés (אוֺצָר בֵּית) áll, fordítás nélkül, az EN-ben is.
+5	H0270	5	hiba	S1	körülzár, beborít	A glossza a participium + Jób 26:9 után áll (EN: enclose, overlay).
+6	H0310	16	alak_szerkezeti			A héber kifejezés igehelyekkel áll, fordítás nélkül; az EN ugyanígy.
+7	H0310	17	hiba	S2	mellett, valaminek a hátánál	A héber kifejezés és az Ez 41:15 után kifejezés-fordítás áll (EN: beside, at the back of).
+8	H0398	19	alak_szerkezeti			Csak Pe'al alaklista igehelyekkel, a HU-ban és az EN-ben is.
+9	H0430	14	hiba	S3	= Isten	A szakaszt meghatározó אֱלֹהִים után „= Isten” egyenértékesítés áll (EN: = God).
+10	H0441	4	hiba	S5	barát, bizalmas	A „hímnemű főnév” alakcímke után a szakasz saját glosszája áll (EN: friend, intimate); a hely a szakasz elején van.
+11	H0441	5	hiba	S2	(azaz tehenek)	Az „i. q. I. אֶלֶף” utalás mellett a héber kifejezés és a Zsolt 144:14 után kimondott jelentés áll (EN: i.e. cows).
+12	H0622	3	alak_szerkezeti			Csak a Qal alaklistája szerepel, a HU-ban és az EN-ben is glossza nélkül.
+13	H0622	8	alak_szerkezeti			Csak Niph'al alaklista, a jelentés az 1–3. alszakaszban áll.
+14	H0622	14	alak_szerkezeti			Csak Pi'el alaklista, a jelentés a Pi'el 1–3. alszakaszban áll.
+15	H0622	19	hiba	S1	összegyűlni	A glossza az infinitivus + 5Móz 33:5 után, az alaklista végén áll (EN: gather themselves).
+16	H0631	3	alak_szerkezeti			Csak a Qal alaklistája szerepel, HU-ban és EN-ben is.
+17	H0631	11	hiba	S5	fogságba esik	A „perfectum” alakcímke után, a héber alak előtt glossza áll (EN: be taken prisoner); a hely a szakasz elején van.
+18	H0669	7	alak_szerkezeti			A héber kifejezés (Efraim erdeje) mellett csak helymegjelölés és szövegkritikai megjegyzés áll, jelentés nem.
+19	H0727	9	alak_szerkezeti			A héber kifejezés gyakorisággal és könyvekkel áll, fordítás nélkül; az EN ugyanígy.
+20	H0727	10	alak_szerkezeti			A héber kifejezés igehelyekkel és szövegkritikai megjegyzéssel áll, fordítás nélkül.
+21	H0727	14	alak_szerkezeti			A héber kifejezés egy igehellyel áll, fordítás nélkül.
+22	H0935	37	alak_szerkezeti			Csak Hoph'al alaklista, a HU-ban és az EN-ben is.
+23	H0954	3	alak_szerkezeti			Csak a Qal alaklistája szerepel, gyakorisággal.
+24	H0954	9	alak_szerkezeti			Csak Hiph'il alakok és alaktani megjegyzés; a jelentés a Hiph'il 1-ben áll.
+25	H0977	3	alak_szerkezeti			Csak a Qal alaklistája szerepel gyakorisággal.
+26	H0982	3	alak_szerkezeti			Csak a Qal alaklistája szerepel gyakorisággal.
+27	H0982	21	hiba	S1	bizalomra késztet, biztonságba helyez	A glossza az alaklista végén, a Zsolt 22:10 után áll (EN: cause to trust, make secure).
+28	H0990	5	alak_szerkezeti			A héber kifejezés igehellyel és párhuzammal áll, fordítás nélkül.
+29	H0996	10	hiba	S2	valaminek a közepén, között	A héber kifejezés és az Ézs 44:4 után kifejezés-fordítás áll (EN: in the midst of, amongst).
+30	H1035	3	alak_szerkezeti			A helynév mellett csak földrajzi azonosítás (Zebulonban, = Beit Lahm) áll, jelentés nem.
+31	H1060	6	alak_szerkezeti			Csak „többes szám” és igehelyek, glossza nélkül.
+32	H1060	7	alak_szerkezeti			A héber kifejezés igehelylistával áll, fordítás nélkül.
+33	H1060	11	alak_szerkezeti			Csak a többes számú alak igehelyekkel, glossza nélkül.
+34	H1121	5	hiba	S3	= unokatestvérek	A héber kifejezés után „= unokatestvérek” egyenértékesítés áll (EN: = cousins).
+35	H1245	3	alak_szerkezeti			Csak Pi'el alaklista gyakorisággal.
+36	H1245	17	alak_szerkezeti			A tárgyként álló héber szavak (יהוה, אלהים, דבר, שׁמך) igehelyekkel szerepelnek, fordítás nélkül; az EN ugyanígy.
+37	H1245	25	hiba	S1	keresik	A glossza az alaklista végén, az Ez 26:21 után áll (EN: be sought).
+38	H1272	3	alak_szerkezeti			Csak a Qal alaklistája szerepel.
+39	H1272	7	alak_szerkezeti			Csak a Hiph'il alaklistája szerepel.
+40	H1323	8	hiba	S3	= unokatestvér	A héber kifejezés után „= unokatestvér” áll (EN: = cousin).
+41	H1323	16	hiba	S3	többes szám = falvak	Az alakcímke után „= falvak” egyenértékesítés áll (EN: plural = villages).
+42	H1323	18	hiba	S3	= strucc	A szakaszt meghatározó יַעֲנָה בַּת után „= strucc” áll, mellette „a szem pupillája” (EN: = ostrich; pupil of the eye).
+43	H1350	3	alak_szerkezeti			Csak a Qal alaklistája szerepel gyakorisággal.
+44	H1350	15	alak_szerkezeti			Csak a Niph'al alaklistája szerepel.
+45	H1431	3	alak_szerkezeti			Csak a Qal alaklistája szerepel.
+46	H1431	17	alak_szerkezeti			Csak Pi'el alaklista, szövegkritikai megjegyzéssel.
+47	H1431	24	alak_szerkezeti			Csak Hiph'il alaklista.
+48	H1431	31	hiba	S1	megmagasztalom magam, nagynak és hatalmasnak mutatom magam (Istenről); … felmagasztalja magát valaki ellen	Az alakok és igehelyek után a törzs saját glosszája áll; az EN második helye nem mondatszerű (magnify oneself against).
+49	H1481	8	alak_szerkezeti			Csak a Qal alaklistája, utalással („vö. alább”).
+50	H1481	13	alak_szerkezeti			Csak a Qal alaklistája szerepel.
+51	H1516	3	alak_szerkezeti			A helynév-kifejezés mellett a „= Jotapata” helyazonosítás, nem jelentés; a többi földrajzi és szakirodalmi adat.
+52	H1516	4	alak_szerkezeti			A héber kifejezés egy igehellyel áll, fordítás nélkül.
+53	H1516	5	alak_szerkezeti			A helynév-kifejezés mellett igehelyek és földrajzi fekvés állnak, jelentés nem.
+54	H1516	6	alak_szerkezeti			A helynév-kifejezés mellett csak földrajzi fekvés áll.
+55	H1516	7	alak_szerkezeti			A helynév-kifejezések mellett csak földrajzi fekvés és szövegkritikai olvasat áll.
+56	H1516	9	nem_eldontheto			A הִנֹּם גֵּי mellett „a Jeruzsálemtől délnyugatra és délre eső völgy …, ahol tömjént égettek” főnévi leírás áll; nem dönthető el, hogy jelentés-glossza vagy földrajzi-enciklopédikus azonosítás.
+57	H1540	3	alak_szerkezeti			Csak a Qal alaklistája szerepel.
+58	H1540	7	alak_szerkezeti			Csak a Niph'al alaklistája szerepel.
+59	H1540	17	alak_szerkezeti			Csak a Pi'el alaklistája szerepel.
+60	H1540	25	hiba	S1	fogságba vitt	A glossza a passzív participium + 40:1 után, az alaklista végén áll (EN: carried into exile).
+61	H1732	5	alak_szerkezeti			A héber kifejezés igehelyekkel és utalással (vö. בַּיִת 5c) áll, fordítás nélkül.
+62	H1732	6	alak_szerkezeti			A héber kifejezés igehellyel és utalással áll, fordítás nélkül.
+63	H1732	8	alak_szerkezeti			A héber kifejezés igehelyekkel és utalásokkal áll, fordítás nélkül.
+64	H1732	9	alak_szerkezeti			A héber kifejezés igehelyekkel és utalással áll, fordítás nélkül.
+65	H1732	10	alak_szerkezeti			A héber kifejezés egy igehellyel áll, fordítás nélkül.
+66	H1732	11	alak_szerkezeti			A héber kifejezés egy igehellyel áll, fordítás nélkül.
+67	H1732	12	alak_szerkezeti			A héber kifejezés igehellyel és utalással áll, fordítás nélkül.
+68	H1755	10	kontextusfuggo			A „(jelen és jövő)” a szülő „nemzedék” jelentés használati szűkítése, saját glossza nélkül.
+69	H1768	19	hiba	S5	azon felül, ami ...	A héber kifejezés és a Dán 3:19 után „azt jelenti:” kettőspont után áll a glossza (EN: above that which).
+70	H1818	7	hiba	S2	a megöltek vére	A héber kifejezés és az 5Móz 32:42 (ének) után kifejezés-fordítás áll (EN: blood of slain).
+71	H1818	11	hiba	S3	= a vérontás bűne, vérbűn	A דָּמִים után „=” egyenértékesítés áll (EN: = guilt of bloodshed, blood-guiltiness).
+72	H1847	12	alak_szerkezeti			A héber kifejezések igehelyekkel és szövegkritikai megjegyzéssel állnak, fordítás nélkül.
+73	H1869	3	alak_szerkezeti			Csak a Qal alaklistája szerepel; a HU csonkabb, mint az EN, de egyikben sincs glossza.
+74	H1869	4	hiba	S7	EN: tread, march, march forth	A HU-ban a Qal alaklista elcsúszott folytatása áll, az EN-ben a szakasz saját glosszája van.
+75	H1869	5	hiba	S7	EN: tread upon (land)	A HU-ban alaklista-töredék áll, az EN-ben a szakasz saját glosszája (tread upon … tread in a path).
+76	H1869	8	alak_szerkezeti			Csak a Hiph'il alaklistája szerepel; a HU csonkabb az EN-nél, glossza egyikben sincs.
+77	H1869	9	hiba	S1	tapos, letipor	A HU-ban az alaklista vége után („— 1”) áll a glossza (EN: tread, tread down).
+78	H1934	4	alak_szerkezeti			Csak Pe'al alaklista nyelvtani hivatkozásokkal.
+79	H1992	6	alak_szerkezeti			Csak igehelyek és héber kifejezések, fordítás nélkül.
+80	H1992	8	alak_szerkezeti			Csak igehelylista.

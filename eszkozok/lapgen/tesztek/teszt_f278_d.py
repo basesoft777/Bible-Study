@@ -314,8 +314,8 @@ class D2_CellaEllenorzott(unittest.TestCase):
 
 class D2_Szerkezet(unittest.TestCase):
     def test_harmincegy_fajta(self):
-        self.assertEqual(len(hibafajta.FAJTAK), 31)
-        self.assertEqual([f[0] for f in hibafajta.FAJTAK[21:]],
+        self.assertEqual(len(hibafajta.FAJTAK), 33)   # 32–33.: F241-D20 (teszt_hibafajta_d20)
+        self.assertEqual([f[0] for f in hibafajta.FAJTAK[21:31]],
                          ['BENT_TOBBVERSES', 'UBS_EGYERTELMU', 'HALO_MIN', 'HID_OSSZEG', 'MIN_PAROK', 'TANU_HAGYOMANY',
                           'TANU_DB', 'USZ_LXX', 'USZ_DB', 'CELLA_ELLENORZOTT'])
 

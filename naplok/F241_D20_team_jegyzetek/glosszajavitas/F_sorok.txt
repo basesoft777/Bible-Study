@@ -1,0 +1,78 @@
+H0369|7 [S4] jel=1 ID='mint a semmi'
+   FORRAS: 1 Ézs 40:23 לְאָ֑יִן רוֺזְנִים הַנּוֺתֵן aki a fejedelmeket semmivé teszi; כְּאַיִן mint a semmi, ugyanott 40:17; 41:11-12, Hag 2:3; Zsolt 39:6; majdnem (|| כִּמְעַט) 73:2; מֵאַיִן semmiből Ézs 41:24.
+   GL=None
+H0681|4 [S4] jel=b. ID='közelségből, mellől'
+   FORRAS: b. b. a מֵאֵצֶל מִן szóval, közelségből, mellől (vö. מֵעִם מֵאֵת,): 1Sám 20:41 (olvasandó הָאַרְגָּב מֵאֵצֶל ᵐ5 a domb mellől); Ez 40:7 szomszédos, mellett (מִן 3c); suffixummal 1Sám 17:30 מֵאֶצְלוֺ וַיָּסָב és elfordult mellőle, 
+   GL=None
+H0727|12 [S4] jel=f. ID='a szövetség ládája'
+   FORRAS: f. a בְּרִית szóval összetételben, nagyrészt D-ben és D hatása alatt; הַבְּרִית ארון a szövetség ládája Józs 3:6 (a versben kétszer); 3:8; 4:9; 6:6 (mind J E D); ׳א יהוה בְּרִית 4Móz 10:33; 14:44 (mindkettő J) 5Móz 10:8; 31:9, 25;
+   GL=None
+H1961|7 [S4] jel=a. ID='és lőn, hogy'
+   FORRAS: a. ( I) וַיְהִי és lőn, hogy, leggyakrabban (kb. 292-szer) követi (a) imperfectum consecutivummal: a. infinitivusszal, időhatározói כְּ-val 1Móz 12:14; 19:17 (mindkettő J) és még 75-ször és Eszt 3:4 Qr (a Hexateuchusban főleg J, —
+   GL=None
+H2063|30 [S4] jel=c. ID='így meg így'
+   FORRAS: c. כָּזֶה (a) 1Móz 41:38 ֗֗֗ אשׁר אִישׁ כָזֶה הֲנִמְצָא, Ézs 56:12; 58:5; Jer 5:9 כָּזֶה אֲשֶׁר גּוֺי (így 5:29; 9:8). (β) וְכָזֶה כָּזֹה így meg így, Bír 18:4; 2Sám 11:25; 1Kir 14:5.
+   GL=None
+H2342|21 [S4] jel=Hithpo`el 1. ID='forgó'
+   FORRAS: Hithpo`el 1. participium מִתְחוֺלֵל forgó מתח ׳סַעַר Jer 23:19 ( = מִתְגּוֺרֵר סער 30:23).
+   GL='forgó'
+H2490|11 [S4] jel=Polel ID='táncosok'
+   FORRAS: Polel participium az 1. חוּל táncosok.
+   GL=None
+H2490|6 [S4] jel=Pu`al ID='karddal átdöfött'
+   FORRAS: Pu`al participium חֶרֶב מְחֻלֲלֵי karddal átdöfött Ez 32:26.
+   GL='karddal átdöfött'
+H2891|14 [S4] jel=Pu`al ID='meg nem tisztított föld'
+   FORRAS: Pu`al perfectum 3. hímnemű egyes szám טֹהַר 1Sám 20:26 (így olvasandó ᵐ5 טהור ᵑ0 helyett, We Dr: nem tiszta, mert nem tisztították meg); participium מְטֹהָרָה לֹא אֶרֶץ meg nem tisztított föld Ez 22:24 (de ᵐ5 Hi Ew Co SS olvasása:
+   GL=None
+H3034|4 [S4] jel=Qal ID='nyilat lő rá'
+   FORRAS: Qal imperativus אֶלֿ יְדוּ nyilat lő rá Jer 50:14 (olv. valószínűleg, néhány kézirattal יְרוּ).
+   GL='nyilat lő rá'
+H3045|26 [S4] jel=Pi`el ID='tudatni, utána 2 tárgyeset'
+   FORRAS: Pi`el perfectum 2. hímnemű egyes szám יִדַּ֫עְתָּ, csak מקֹמוֺ שַׁחַר ידעתה Jób 38:12 Kt; olv. a Qr szerint הַשַּׁחַר יִדַּעְתָּ tudatni, utána 2 tárgyeset; így Zsolt 104:19 Bae szerint, aki יִדַּע-t olvas, Aq Symm. nyomán. Po. per
+   GL=None
+H3045|7 [S4] jel=c. ID='ismerd fel és lásd'
+   FORRAS: c. || ראה, imperativus וראה דע ismerd fel és lásd 1Sám 12:17; 24:12; derítsd ki és vedd észre 14:38; 23:22; fordított sorrendben, ודעו ראו csak 23:23 (l. fent a), Jer 5:1 (l. Dr^Sm). — L. még g lent
+   GL=None
+H3091|10 [S4] jel=6 ID='gyakran előforduló lévita nemzetségnév'
+   FORRAS: 6 יֵשׁוּעַ (ᵐ5 Ἰησοῦς stb.), gyakran előforduló lévita nemzetségnév:
+   GL=None
+H3651|17 [S4] jel=a. ID='azaz azután'
+   FORRAS: a. מֵאַחֲרֵיכֵֿן אַחֲרֵיכֵֿן, אַחַרכֵּֿן,, szó szerint: így után, azaz azután: l. אַחַר.
+   GL=None
+H3680|6 [S4] jel=Niph`al ID='betakart'
+   FORRAS: Niph`al perfectum 3. nőnemű egyes szám נִכְסָ֑תָּה, betakart, hullámokkal Jer 51:42; infinitivus constructus הִכָּסוֺת Ez 24:8, (vér) nem takarandó be.
+   GL='betakart, hullámokkal'
+H4100|23 [S4] jel=a. ID='miben ?'
+   FORRAS: a. בַּמָּה_9, בַּמֶּה_19 miben ? 2Móz 22:26; Bír 16:5; 1Sám 14:38 (függő kérdés; We בְּמִי); és így a בְּ különböző jelentései szerint: mi által ? 1Móz 15:8; 2Móz 33:16; Mal 1:2, 6, 7; 2:17; 3:7-8; mivel ? 1Sám 6:2; 2Sám 21:3; Mik
+   GL=None
+H4100|28 [S4] jel=e. ID='meddig ? mennyi ideig ?'
+   FORRAS: e. עַדמָֿה (Zsolt 4:3 עַדמֶֿה) meddig ? mennyi ideig ? 4Móz 24:22 (aposiopesis), Zsolt 4:3; 79:5; 89:47; függő kérdésben, 74:9 (vö. מתי עד אנה, עד).
+   GL=None
+H5060|12 [S4] jel=Pu`al ID='betegségektől sújtott'
+   FORRAS: Pu`al imperfectum יְנֻגָּע֑וּ betegségektől sújtott (?; vö. Pi`el és נֶגַע 2. 3. különösen 2Sám 7:14) Zsolt 73:5.
+   GL='betegségektől sújtott'
+H5771|10 [S4] jel=a. ID='a vétek bűnössége valakin'
+   FORRAS: a. ׳ע בְ: a vétek bűnössége valakin 4Móz 15:31 (P) 1Sám 20:8; 2Sám 14:32; ע ׳לא לִי Jób 33:9 (|| זַךְ); בליעֿון Zsolt 59:5 vétkem nélkül.
+   GL=None
+H5892|9 [S4] jel=c. ID='a hozzá tartozó városok'
+   FORRAS: c. a עָרֶיה a hozzá tartozó városok Józs 13:17 (P), Jer 19:15.
+   GL=None
+H6310|18 [S4] jel=b. ID='valakinek a parancsa szerint'
+   FORRAS: b. כְּפִי: (a) valakinek a parancsa szerint, 1Krón 12:23; (b) valakinek a szája szerint, azaz arányában (vö. asszír ki-i pi-i, Dl^HWB 325), 2Móz 16:21 összeszedték אָכְלוֺ כְּפִי אִישׁ mindegyik evése arányában (16:16; 16:18 לְפִי)
+   GL=None
+H6310|22 [S4] jel=d. ID='valakinek a szája szerint'
+   FORRAS: d. מִּי עַל: (1) valakinek a szája szerint (עַל 1f a), azaz (a) parancsa szerint, 1Móz 41:40; 45:21; 2Móz 17:1; 38:21; 4Móz 3:16, 39 és máshol (különösen P), 2Kir 23:35; (β) tanúvallomása vagy ítélete szerint, 5Móz 17:6 אֶחָד עֵד 
+   GL=None
+H6311|8 [S4] jel=d. ID='hol?'
+   FORRAS: d. a אֵיפֹה אֵי kérdőszóval, hol?.
+   GL=None
+H6440|57 [S4] jel=5 ID='valami elől'
+   FORRAS: 5 מִלִּפְנֵי_73: valami elől: —
+   GL=None
+H6471|8 [S4] jel=a. ID='egyszer, egy alkalommal'
+   FORRAS: a. ׳מ אֶחָ֑ת [אַחַת] egyszer, egy alkalommal Józs 6:3, 11, 14 (JE), 10:42 (D) + 3-szor +2Sám 23:8 Qr (>Kt אחד); מַּעֲמָ֑יִם kétszer 1Móz 41:32 összesen 6-szor; ׳פ Náh 1:9 második alkalommal; פ ׳אַרְבַּע Neh 6:4 négyszer; פ שֵׁשׁ אוֺ
+   GL=None
+H7495|19 [S4] jel=Hithpa`el ID='szó szerint, hogy meggyógyuljon'
+   FORRAS: Hithpa`el infinitivus constructus célhatározói, לְהִתְרַמֵּא, szó szerint, hogy meggyógyuljon, + a sebek מִן szava 2Kir 8:29 = 9:15, így || 2Krón 22:6 (olvasandó מִן -val ᵐ5 a כִּי helyett, vö. Be Kau Benz).
+   GL=None

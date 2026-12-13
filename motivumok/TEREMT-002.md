@@ -16,9 +16,9 @@ A motívum nem az ítélet vagy a pusztulás általában, hanem a föld egy megn
 
 A Septuaginta a párt mindhárom helyen másként fordítja: ἀόρατος καὶ ἀκατασκεύαστος (aoratosz kai akataszkeuasztosz), οὐθέν (úthen), illetve σπαρτίον γεωμετρίας ἐρήμου (szpartion geómetriasz erémú), és az Ézs 34:11 „semmiség köveinek” nincs görög megfelelője.[^lxx-gen][^lxx-jer][^lxx-ezs] Görög lexikai híd az Újszövetség felé nem mutatható ki: az ἀκατασκεύαστος, a σπαρτίον (szpartion) és a γεωμετρίας (geómetriasz) az LXX_OS-ben Strong-szám nélkül áll, így újszövetségi előfordulásuk nem számolható — ez üres eredmény, nem negatív lelet;[^lxx-gen][^lxx-ezs] a Strong-számmal bíró szavak újszövetségi előfordulásai értelmezés szerint nem a föld állapotáról szólnak (2. pont, „Septuaginta”).
 
-【NAPLO: F12.6, 2026-11-02 — a Kivonat 2–3. bekezdése a 9_ sablon v0.4 két határ-eleme szerint: a negatív kritérium szó szerint ellenőrizhető alakja (`motivumok.tsv` `negativ_kriterium`) és a fölérendelt fogalom olvasói mondata (`folerendelt_fogalom`), az ISTENTISZT-001 (P) mintájára. A kizárt példahelyek a `motivumok.tsv` saját példái; mindegyik `elutasítva` jelölt (`jeloltek.tsv`). A Zsolt 107:40 Károli-szava a jelölt `karoli_szo` mezőjéből és a friss `karoli` futásból.】
-
 <!-- RÉS-VÉGE: kivonat -->
+
+【NAPLO: F12.6, 2026-11-02 — a Kivonat 2–3. bekezdése a 9_ sablon v0.4 két határ-eleme szerint: a negatív kritérium szó szerint ellenőrizhető alakja (`motivumok.tsv` `negativ_kriterium`) és a fölérendelt fogalom olvasói mondata (`folerendelt_fogalom`), az ISTENTISZT-001 (P) mintájára. A kizárt példahelyek a `motivumok.tsv` saját példái; mindegyik `elutasítva` jelölt (`jeloltek.tsv`). A Zsolt 107:40 Károli-szava a jelölt `karoli_szo` mezőjéből és a friss `karoli` futásból.】
 
 <!-- INAKTÍV: 0. Forrás-összegyűjtés a meglévő anyagból — a feltétel nem áll fenn: natív motívum, előzményanyag (bővített 🔗-blokk, örökölt napló-audit, kockázat-riport) nélkül (DT66 c; naplok/MOTIVUM_FORRAS_lekepezes.tsv) -->
 

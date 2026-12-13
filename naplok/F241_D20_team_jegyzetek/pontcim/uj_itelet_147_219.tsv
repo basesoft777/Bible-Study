@@ -1,0 +1,74 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+U147	H3427	13	kontextusfuggo			Versfordítás („és táboraikat benned ütik fel”); EN alannyal: „they shall set their encampments”; a „lakni” csak a változat-olvasat.
+U148	H3427	14	alak_szerkezeti			Csak perfectum/imperfectum/imperativus/participium alaklista igehelyekkel, jelentés nélkül (EN ugyanígy).
+U149	H3467	10	kontextusfuggo			Használati leírás („Istenről, aki külső bajokból megmenti népét”), amely a szülő glosszáját szűkíti; EN: „of God, who saves his people”.
+U150	H3478	7	nem_eldontheto			Tulajdonnév (Izráel) több értelemszakaszos enciklopédikus leírása („az osztatlan királyság”, „= az északi törzsek”, „a déli királyságról”), HU és EN egyező; útmutató 6. pont.
+U151	H3541	4	kontextusfuggo			A képlet használata versfordításokkal („így szólj”, „így szól az Úr”); EN személyes alannyal: „thus shalt thou say”.
+U152	H3548	4	hiba	S8	más vallások papjai	A szakasz elején a sorszám után álló főnévi glossza; EN: „priests of other religions than YHWH's”.
+U153	H3559	13	alak_szerkezeti			Igealak-lista igehelyekkel; a zárójeles „a Krónikák kedvelt szava” megjegyzés nem glossza.
+U154	H3559	23	alak_szerkezeti			Hoph'al perfectum/participium alaklista igehelyekkel; EN ugyanígy.
+U155	H3559	33	hiba	S5	megerősíttetni	A „perfectum:” kettőspont után névszótlan szenvedő glossza; EN: „be established”, „be prepared”.
+U156	H3615	3	alak_szerkezeti			Qal alaklista igehelyekkel, jelentés nélkül.
+U157	H3615	11	alak_szerkezeti			Pi'el alaklista igehelyekkel (a HU-sor „—”-ra végződik), glossza sem HU-ban, sem EN-ben.
+U158	H3651	6	hiba	S5	becsületes (emberek)	Alakcímke után („többes szám, konkrétan:”) álló glossza; EN: „plural concrete honest (men)” (útmutató 2. pont).
+U159	H3651	8	kontextusfuggo			Vers-példák fordítással („így vesszenek el ellenségeid”), saját glossza nélkül; EN véges igés: „so perish thy enemies”.
+U160	H3651	9	kontextusfuggo			Használati leírás („az erejét a szövegkörnyezetből kell kihámozni”), példa-fordításokkal.
+U161	H3651	10	kontextusfuggo			Szólás-használatok versfordításokkal („és úgy lett”, „ha így van”), egyetlen glossza nélkül.
+U162	H3651	12	kontextusfuggo			Szerkezetleírás (kötőszó-párok) rövid versfordítással („szavaitok szerint, úgy legyen”), nincs saját glossza.
+U163	H3651	14	kontextusfuggo			Kötőszó-szerkezet példák, alhasználati megjegyzéssel („minél inkább … annál inkább”), nem önálló glossza.
+U164	H3651	15	kontextusfuggo			Szerkezetleírás és szövegkritikai-használati megjegyzések („ugyanolyan arányban”), glossza nélkül.
+U165	H3651	17	hiba	S4	azaz azután	A héber kifejezések után a „szó szerint: így után, azaz azután” kimondja a jelentést; EN: „literally after so, i.e. afterwards”.
+U166	H3678	4	hiba	S3	királyé = trón	Az „=” után a címszó jelentése („trón”); EN: „of king = throne” (útmutató 3. pont).
+U167	H3678	5	kontextusfuggo			Használati leírás („a Jóisten mint mennyei király trónja”), a szülő glosszáját szűkíti; versfordítás: „az ég az én trónusom”.
+U168	H3680	6	hiba	S4	betakart	A héber alak után, igehely előtt álló glossza; EN: „covered, with waves”, „(blood) not to be covered”.
+U169	H3701	16	kontextusfuggo			Szólások és igék listája külön-külön fordítással, egyetlen saját jelentés nélkül.
+U170	H3782	14	alak_szerkezeti			Hiph'il alaklista igehelyekkel; glossza nincs (EN is csak alakok).
+U171	H3820	16	kontextusfuggo			Szókapcsolatok listája fordítással („megtört szívű”, „tiszta szív”, „új szív”), egyetlen saját glossza nélkül.
+U172	H3824	22	kontextusfuggo			Használati leírás („örömé, vigasságé, vágyé”), a szülő glosszáját szűkíti; EN: „of joy … gladness … desire”.
+U173	H3847	19	hiba	S1	felöltöztet valakit (ל) valamivel (tárgyeset)	Igehely után álló glossza; EN alanytalan: „clothe one (ל) with (accusative)”.
+U174	H3885	3	alak_szerkezeti			Qal alaklista igehelyekkel, csonka; glossza nincs.
+U175	H3885	14	hiba	S1	zúgolódik valaki ellen	Alaklista után „—” jellel álló glossza; az EN-sor csonka, a HU-ban egyértelmű.
+U176	H3885	16	hiba	S1	zúgolódásra késztet	Alaklista után „—” jellel álló glossza (és „zúgolódik = Niph`al”); EN: „cause to murmur”.
+U177	H3899	11	kontextusfuggo			Szókapcsolatok fordításai és vitatott értelmezések („szokásos értelmezése … De és mások”), nem egyetlen jelentés.
+U178	H3925	3	hiba	S1	tanul valamit, tárgyesettel	Alaklista után „—” jellel álló glossza; EN: „learn something, with accusative”.
+U179	H3925	4	hiba	S1	tanít	Alaklista után „—” jellel álló glossza; EN: „teach”.
+U180	H3925	5	hiba	S1	kiképzett, mint katonák	Alaklista után „—” jellel álló glossza; EN: „trained, as soldiers … taught”.
+U181	H3988	3	alak_szerkezeti			Qal alaklista igehelyekkel, szövegkritikai megjegyzésekkel, glossza nélkül.
+U182	H4100	23	hiba	S4	miben ?	A héber kifejezés után, igehely előtt kérdő fordítás; EN: „wherein ?”, „whereby ?”.
+U183	H4100	27	hiba	S2	mi okból ? miért?	A héber kifejezés + igehely után álló kérdő glossza; EN: „for what reason ? why?”.
+U184	H4191	5	kontextusfuggo			Használati leírás („emberről”, „átvitt értelemben”) versfordításokkal („és kilehelte lelkét, és meghalt”).
+U185	H4196	3	kontextusfuggo			Elbeszélő-leíró szakasz az oltárépítésekről, jelentés-glossza nélkül.
+U186	H4196	24	kontextusfuggo			Használati leírás (az alap szerepe a vétekáldozat rituáléjában), glossza nélkül.
+U187	H4310	9	kontextusfuggo			Használati/fordítástani megjegyzés („néha akárki-nek fordítható, de nem ezt jelenti”) versfordításokkal.
+U188	H4325	26	kontextusfuggo			Használati leírás („a Jóisten kiöntött haragjáról”), a szülő glosszáját szűkíti.
+U189	H4376	4	hiba	S1	eladatik	Alaklista után „—” jellel álló glossza; EN: „be sold”.
+U190	H4376	5	hiba	S1	eladja magát rabszolgának	Igehely után álló glossza; EN: „sell oneself as slave”.
+U191	H4390	22	kontextusfuggo			Egyetlen versfordítás („megtelt haraggal”); EN múlt idejű, versre szabott: „was filled with rage”.
+U192	H4422	4	alak_szerkezeti			Niph'al alaklista igehelyekkel („—” a végén), glossza nélkül.
+U193	H4427	4	hiba	S1	királlyá vagy királynővé tenni, uralkodóvá tenni	Alaklista után „—” jellel álló glossza; EN: „make king, or queen, cause to reign”.
+U194	H4427	7	kontextusfuggo			Versfordítás első személyben („alaposan megfontoltam”); EN: „I considered carefully”.
+U195	H4592	3	kontextusfuggo			Vers-példák fordítással („a kevés, ami neked volt”), használati csoportosítás, önálló glossza nélkül.
+U196	H4616	5	kontextusfuggo			Vers-példák fordítással („az 50 igazért”, „önmagamért”), saját glossza nélkül; a „for the sake of” csak a szülőben áll.
+U197	H4616	10	kontextusfuggo			Egyetlen versre szabott célhatározói fordítás („azért, hogy megparancsolja”); EN alannyal: „to the end that he might command”; a sor csonka.
+U198	H4720	9	kontextusfuggo			Használati leírás („a Jóisten jövendő szentélyéről”) és vitatott értelmezés („ez nem a ׳מ jelentése”).
+U199	H4886	3	alak_szerkezeti			Qal alaklista igehelyekkel és szövegkritikai megjegyzésekkel, glossza nélkül.
+U200	H4886	9	hiba	S1	felkenetik	Alaklista után „—” jellel álló glossza; EN: „be anointed”.
+U201	H4908	8	hiba	S5	lakóhelyek (csak költészetben)	Alakcímke után („többes szám …,”) álló glossza; EN: „plural …, dwellings (only in poetry)”.
+U202	H4908	12	hiba	S1	lakik, a madarakról	Igehely után álló glossza; EN alanytalan: „dwell, of birds”.
+U203	H4910	3	alak_szerkezeti			Qal alaklista igehelyekkel, glossza nélkül.
+U204	H4910	7	hiba	S1	uralkodni késztet	Alaklista után „—” jellel álló glossza; EN: „cause to rule”.
+U205	H4941	11	hiba	S5	igazságosság, jog, egyenesség	A „tulajdonsága:” kettőspont után felsorolt szinonimák; EN: „justice, right, rectitude”.
+U206	H4941	14	hiba	S8	által kihirdetett rendelkezés	A szakasz elején a sorszám után álló főnévi meghatározás; EN: „ordinance promulgated by …”.
+U207	H4941	15	hiba	S8	döntése jogi ügyben	A szakasz elején a sorszám után álló főnévi meghatározás; EN: „decision … in a case of law”.
+U208	H5027	3	hiba	S1	néz (szó szerint)	Igehely után álló glossza; EN: „look (literally)”.
+U209	H5046	3	hiba	S1	kijelenteni, elmondani	Alaklista után „—” jellel álló glossza; EN: „declare, tell”.
+U210	H5046	9	hiba	S1	elmondatni, bejelentetni, hírül adatni	Alaklista után „—” jellel álló glossza; EN: „be told, announced, reported”.
+U211	H5060	5	kontextusfuggo			Használati leírás („a Jóisten földet, hegyeket érintéséről”), a szülő „megérint” glosszáját szűkíti.
+U212	H5060	11	hiba	S1	megüt (poklossággal, 2 tárgyeset)	Igehely után álló glossza; EN alanytalan: „strike (with leprosy, 2 accusative)”.
+U213	H5060	12	hiba	S4	betegségektől sújtott	A héber alak után, igehely előtt álló glossza (kérdőjellel jelölve); EN: „be sticken by diseases (?”.
+U214	H5066	3	hiba	S1	közel húzódik vagy közel jön	Alaklista után „—” jellel álló glossza; EN: „draw or come near”.
+U215	H5066	7	kontextusfuggo			Vonzat- és használatlista („papi közeledésről”, „képesen az imádatról”), saját glossza nélkül.
+U216	H5066	8	hiba	S1	közelébe hoz, odavisz, odahoz	Alaklista után „—” jellel álló glossza; EN: „cause to approach, bring near, bring”.
+U217	H5066	10	kontextusfuggo			Versfordítások alannyal („lábaid nem lettek közel hozva”, „bemutatják az én nevemnek”); EN: „thy feet have not been brought near”.
+U218	H5104	4	kontextusfuggo			Vitatott olvasatok és értelmezések („többnyire földalatti folyamokról értik”, javaslatok), nem egyetlen jelentés.
+U219	H5157	12	hiba	S1	földet (tárgyeset) magáénak vesz	Az infinitivus-igehely után álló glossza; EN: „possess oneself of land (accusative)”.

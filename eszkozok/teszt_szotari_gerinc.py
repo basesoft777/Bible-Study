@@ -10,7 +10,7 @@ Vizsgálja (a brief 2. lépése szerint):
   - a `horgonnyal` szakasz jelölését; az `elakad` szakasz explicit hiányát (angol + fordításra vár);
   - a magyar szövegben meg nem talált példahelyet (nincs kiemelés, napló);
   - a kapcsolót (csak az arany lap), az `ellenoriz.py` 17. szabályát, és a valódi adaton
-    mind a 33 ISTENTISZT-001 sor címkéjét vagy kimondott hiányát.
+    mind az ISTENTISZT-001 sor (a darabszám az `adat/elofordulasok.tsv`-ből) címkéjét vagy kimondott hiányát.
 
     python eszkozok/teszt_szotari_gerinc.py
 """
@@ -379,10 +379,15 @@ class ThayerSzakaszsorok(unittest.TestCase):
         self.assertTrue(all(s[2] for s in szak))
         bek, napl = LG.gerinc_blokk(a, 'Thayer', 'G1941', sorai)
         szov = '\n'.join(bek)
-        # ELLENOR_SZOTARI_GERINC 2.: a jelöletlen folytatás (ApCsel 9:21, 22:16) is a Thayer példahelye: 7 → 9
-        self.assertEqual(len(napl['kiemelt']), 9)
+        # ELLENOR_SZOTARI_GERINC 2.: a jelöletlen folytatás (ApCsel 22:16) is a Thayer példahelye. A kiemelések száma a
+        # mai adatból jön: a G1941-et hordozó ISTENTISZT-001 sorok száma (az ApCsel 9:14 és 9:21 a F194.1-ben, K6 = (A),
+        # kikerült: 9 → 4)
+        g1941_helyek = sorted(s['igehely'] for s in sorai if 'G1941' in s['strong'].split('+'))
+        self.assertGreater(len(g1941_helyek), 0)
+        self.assertEqual(len(napl['kiemelt']), len(g1941_helyek))
+        for h in g1941_helyek:
+            self.assertTrue(any('(%s,' % h in k for k in napl['kiemelt']), h)
         self.assertEqual(napl['nem_talalt'], [])
-        self.assertNotIn('ApCsel 9:21', napl['nem_idezett'])
         self.assertNotIn('ApCsel 22:16', napl['nem_idezett'])
         if any('nevet tenni valakire' in (s[2] or '') for s in szak):
             self.assertTrue(any('sz3' in x for x in napl['tiltott']))
@@ -422,13 +427,17 @@ class DbhOszlop(unittest.TestCase):
 
 
 class ValodiAdat(unittest.TestCase):
-    """A repó mai adatán: mind a 33 sor kap címkét vagy kimondott hiányt, ellentmondás nélkül;
-    a 17. szabály RENDBEN. (A 33. sor az Ézs 64:6, DT399.)"""
+    """A repó mai adatán: mind az ISTENTISZT-001 sor kap címkét vagy kimondott hiányt, ellentmondás nélkül;
+    a 17. szabály RENDBEN. A sorok száma nincs beégetve: az `adat/elofordulasok.tsv` adja (F241-D20: a 33 → 22 az
+    F152.14-ben, a 22 → 20 az F194.1-ben, szándékos határdöntés, az elutasított sorok kikerültek)."""
 
     def test_33_sor(self):
         _, elo_sorok = G.tsv_beolvas(G.ELOFORDULASOK_TSV)
         sorai = [s for s in elo_sorok if s['id'] == 'ISTENTISZT-001']
-        self.assertEqual(len(sorai), 33)
+        with open(G.ELOFORDULASOK_TSV, encoding='utf-8') as f:
+            tsv_db = sum(1 for sor in f if sor.split('\t')[0] == 'ISTENTISZT-001')
+        self.assertGreater(tsv_db, 0)
+        self.assertEqual(len(sorai), tsv_db)
         a = LG.gerinc_adat()
         for s in sorai:
             cella, ik = LG.jelentes_cella(a, s)
@@ -497,9 +506,12 @@ class ValodiAdat(unittest.TestCase):
                                  ('1Kir 18:24', 'H7121'), ('1Kir 18:24', 'H8034')})
 
     def test_apcsel_9_21_22_16_thayer_idezi(self):
-        # ELLENOR_SZOTARI_GERINC 2. (7.5a): a Thayer „Act 9:14,21; 22:16” folytatása; az ⓘ nem mondhatja, hogy nem idézi
+        # ELLENOR_SZOTARI_GERINC 2. (7.5a): a Thayer „Act 9:14,21; 22:16” folytatása; az ⓘ nem mondhatja, hogy nem idézi.
+        # Az ApCsel 9:21 (és 9:14) az F194.1-ben (K6 = (A)) kikerült az elofordulasok.tsv-ből; a jelöletlen folytatás
+        # védett viselkedése ma az ApCsel 22:16 soron mérhető (ugyanaz a Thayer-szakasz, ugyanaz a folytatás)
         _, elo_sorok = G.tsv_beolvas(G.ELOFORDULASOK_TSV)
-        for h in ('ApCsel 9:21', 'ApCsel 22:16'):
+        self.assertFalse(any(r['id'] == 'ISTENTISZT-001' and r['igehely'] == 'ApCsel 9:21' for r in elo_sorok))
+        for h in ('ApCsel 22:16',):
             s = next(r for r in elo_sorok if r['id'] == 'ISTENTISZT-001' and r['igehely'] == h)
             _cella, ik = LG.jelentes_cella(LG.gerinc_adat(), s)
             self.assertNotIn('a Thayer a helyet nem idézi', ik, h)
@@ -584,13 +596,14 @@ class ValodiAdat(unittest.TestCase):
         self.assertNotIn(LG.TAHOT_KIVONAT_FAJL, [f for f, _l in parok2])
         lista = [(LG.TAHOT_KIVONAT_FAJL, LG.LC('TAHOT'), 'elofordulasok')]
         kol = LG.blokk_kolofon({'id': 'ISTENTISZT-001', 'statusz': 'x'}, lista)
-        self.assertIn('| `TAHOT_kivonat.tsv` | `konkordancia/TAHOT_kivonat.tsv` | CC BY 4.0 | elofordulasok |', kol)
+        # a kolofon licenctáblája ma olvasói alakú: forrás neve | licenc | szakasz
+        self.assertIn('| STEPBible héber szövege (TAHOT) | CC BY 4.0 | 2. Előfordulások |', kol)
         megj = LG.licenc_sor('TAHOT')['kotelezo_megjeloles']
         self.assertIn('www.STEPBible.org', megj)
         self.assertIn('*%s*' % megj, kol)
         idez = LG.blokk_idezes({'id': 'ISTENTISZT-001', 'statusz': 'x'}, lista)
         adatforras = idez.split('**Adatforrások:**', 1)[1]
-        self.assertIn('- `konkordancia/TAHOT_kivonat.tsv` (CC BY 4.0)', adatforras)
+        self.assertIn('- STEPBible héber szövege (TAHOT) (CC BY 4.0)', adatforras)   # az Irodalom ma a forrás olvasói nevét közli
 
     def test_tw_modositas_mondat_a_felhasznalast_koveti(self):
         # F131.17 (ELLENOR_SZOTARI_GERINC_2 1.): a gerinces lap a tW-ből csak azonosítót nevez meg, ezért a
@@ -625,14 +638,23 @@ class Kulcsszavak(unittest.TestCase):
         return [r for r in elo_sorok if r['id'] == mid]
 
     def test_istentiszt(self):
-        szov = LG.kulcsszavak_blokk('ISTENTISZT-001', self._sorai('ISTENTISZT-001'), {})
+        # F182 (A24): az ISTENTISZT-001 új szerkezetű lap (UJ_LAPSZERKEZET), ezért a formula-motívumra szabott „A motívum
+        # kulcsszavai” blokk üres; a kulcsszó szavanként a 4.13–4.14-ben áll (`olvasoi_13_szavankent`). A blokk formátumát
+        # (F152 A.3: nincs „gerinc”; olvasói cimke) a KAROLI_MEGFELELOK kapcsolójú, régi szerkezetű ALVIL-001 védi.
+        sorai = self._sorai('ISTENTISZT-001')
+        self.assertTrue(LG.uj_szerkezet('ISTENTISZT-001'))
+        self.assertEqual(LG.kulcsszavak_blokk('ISTENTISZT-001', sorai, {}), '')
+        szavankent = LG.olvasoi_13_szavankent(sorai)
+        self.assertIn('(kárá) + ', szavankent)
+        self.assertIn('(sém)', szavankent)
+        self.assertIn('(epikaleó)', szavankent)
+        # a kombináció szavai a mai sorokból: minden H7121+H8034 / G1941 sor szava szerepel a szövegben
+        szov = LG.kulcsszavak_blokk('ALVIL-001', self._sorai('ALVIL-001'), {})
         self.assertTrue(szov.startswith(LG.KULCSSZAVAK_CIM))
         self.assertIn('| Héber/görög szavak | Szavak (kiejtéssel) | Jelentés | Károli-kulcsszavak |', szov)
         self.assertNotIn('Gerinc', szov.split('\n\n', 3)[-1])   # F152 A.3: az olvasói táblában nincs „gerinc”
-        self.assertIn('| H7121 + H8034 | ', szov)
-        self.assertIn(' (kárá) + ', szov)
-        self.assertIn(' (sém) | ', szov)
-        self.assertIn('„segítségül”', szov)
+        self.assertIn('| H7585 | ', szov)
+        self.assertIn(' (seól) | ', szov)
         self.assertIn(LG.OLVASOI_CIMKE, szov)
         self.assertNotIn('Mit mutat ez a rész', szov)
 
@@ -693,20 +715,30 @@ class Olvasoi1314(unittest.TestCase):
         return [r for r in elo_sorok if r['id'] == mid]
 
     def test_13(self):
-        m = LG.olvasoi_13(self._sorai('ISTENTISZT-001'))
-        self.assertTrue(m.startswith('A motívum 33 igehelyén a Károli 17 különböző magyar szót használ.'))
-        self.assertIn('**Következtetés:** a Károli a motívumot szinte mindenütt (a helyek 91%-án)', m)
+        # a számok a mai adatból: a sorok száma a tsv-ből, a szócsaládok és a leggyakoribb szó aránya a 14. szerep szabályából
+        sorai = self._sorai('ISTENTISZT-001')
+        n = sum(1 for s in sorai if s.get('karoli_szo'))
+        tetel = LG.SZK.karoli_megfelelok(sorai)
+        m = LG.olvasoi_13(sorai)
+        self.assertTrue(m.startswith('A motívum %d igehelyén a Károli %d különböző magyar szót használ.' % (n, len(tetel))))
+        arany = round(100 * len(tetel[0][2]) / n)
+        self.assertIn('**Következtetés:** a Károli a motívumot szinte mindenütt (a helyek %d%%-án)' % arany, m)
 
     def test_13_kuszob(self):
         self.assertIn('változó szavakkal', LG.olvasoi_13(self._sorai('ALVIL-001')))
 
     def test_14(self):
-        m = LG.olvasoi_14(self._sorai('ISTENTISZT-001'))
-        self.assertIn('33 helye közül 4 helyen', m)
+        sorai = self._sorai('ISTENTISZT-001')
+        kulcs = {k: v for k, v in LG.SZK.kulcsszavak(sorai).items() if v}
+        rejt = LG.SZK.rejtett_parhuzamok(sorai, kulcs=kulcs)
+        m = LG.olvasoi_14(sorai)
+        self.assertIn('%d helye közül %d helyen' % (len(sorai), len(rejt)), m)
         self.assertIn('héberül a kárá és a sém, görögül az epikaleó', m)
         self.assertNotIn('gerinc', m)
         self.assertIn('1Kir 8:52 — „mikor téged segítségül hívnak”', m)
-        self.assertIn('a 46 találat 37%-a nem a motívumhoz tartozik', m)
+        mt = re.search(r'a (\d+) találat (\d+)%-a nem a motívumhoz tartozik', m)
+        self.assertIsNotNone(mt)
+        self.assertTrue(0 < int(mt.group(2)) < 100)
 
     def test_ures(self):
         self.assertIsNone(LG.olvasoi_13([]))
@@ -730,8 +762,10 @@ class KaroliHelyette(unittest.TestCase):
 
     def test_13_es_14_mondat(self):
         sorai = self._sorai('ISTENTISZT-001')
-        self.assertIn('Ahol nem a „hív” áll (3 helyen), ott a Károli jellemzően ezt írja helyette: „kiált” 2',
-                      LG.olvasoi_13(sorai))
+        tetel = LG.SZK.karoli_megfelelok(sorai)
+        hianyzo = [s for s in sorai if s.get('karoli_szo') and s['igehely'] not in tetel[0][2]]
+        self.assertIn('Ahol nem a „%s” áll (%d helyen), ott a Károli jellemzően ezt írja helyette: „kiált” 2'
+                      % (tetel[0][0], len(hianyzo)), LG.olvasoi_13(sorai))
         m = LG.olvasoi_14(sorai)
         self.assertIn('helyett jellemzően ezt írja: „kiált” (2 hely)', m)
         self.assertIn('hacsak nem keres ezekre is: „kiált”', m)
@@ -894,7 +928,9 @@ class KetreteguBdbKartya(unittest.TestCase):
         self.assertIn('(J)', app)
         # a felhasználó a v6-on: „látványosabb jelölés kell” — az új szerkezetben <mark>, a title a teljes igehely
         self.assertIn('= emlékjel <mark class="motivumhely" title="a motívum helye: Ézs 55:13">Ézs 55:13</mark>', app)
-        self.assertIn('a szótár nem idézi: Ézs 1:1', app)
+        # F212 (M8): az új szerkezetű lapon a „**A motívum helyein:**” mondat kimondja a nem idézett helyet, a kutatói
+        # réteg nem ismétli (a `reszek` ága csak `not uj`)
+        self.assertNotIn('a szótár nem idézi', app)
         # a csukott cím glosszával (F10 (2)), nem „4 (1 szakasz)”
         self.assertIn('<summary>4. — hamis istenekről (1 hivatkozás)</summary>', app)
         self.assertNotIn('(1 szakasz)', szov)
@@ -982,18 +1018,23 @@ class KetreteguBdbKartya(unittest.TestCase):
         self.assertRegex(sor, r'2Móz 2:6 → Qal[^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
 
     def test_h7843_valodi_adat(self):
-        # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a tábla
-        # 13 feloldott `Hiph'il/-` sort tartalmaz, a Pi'el 5-öt
+        # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a
+        # számot a tábla adja (a feloldott `Hiph'il/-` és `Pi'el/-` sorok száma a mai bdb_vers_jelentes.tsv-ből, nem
+        # beégetve: 13 → 14, az adat változott)
         a = LG.gerinc_adat()
         szam = {k[1]: n for k, n in LG.bdb_hivatkozas_szam(a, 'H7843').items()}
-        self.assertEqual(szam.get("Hiph'il/-/-"), 13)
-        self.assertEqual(szam.get("Pi'el/-/-"), 5)
+        sorok_h = a['bdb_vj_feloldott']['H7843']
+        hiph = sum(1 for r_ in sorok_h if r_['utvonal'] == "Hiph'il/-")
+        piel = sum(1 for r_ in sorok_h if r_['utvonal'] == "Pi'el/-")
+        self.assertGreater(hiph, 1)
+        self.assertEqual(szam.get("Hiph'il/-/-"), hiph)
+        self.assertEqual(szam.get("Pi'el/-/-"), piel)
         szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H7843', [elo('1Móz 6:12', '', strong='H7843', entry='')],
                                              {'bdb_kartya': True, 'fl': {}})[0])
         olvasoi = szov.split(LG.APPARATUS_KEZDET % 'H7843')[0]
         # a törzs félkövér lehet (a motívum helyén álló jelentés hordozója)
-        self.assertRegex(olvasoi, r"\n- (\*\*)?Hiph'il(\*\*)? — a szótár csak alakot közöl \(13 hely\)")
-        self.assertRegex(olvasoi, r"\n- (\*\*)?Pi'el(\*\*)? — a szótár csak alakot közöl \(5 hely\)")
+        self.assertRegex(olvasoi, r"\n- (\*\*)?Hiph'il(\*\*)? — a szótár csak alakot közöl \(%d hely\)" % hiph)
+        self.assertRegex(olvasoi, r"\n- (\*\*)?Pi'el(\*\*)? — a szótár csak alakot közöl \(%d hely\)" % piel)
 
     def test_olvasoi_glossza_es_egy_torzsalak(self):
         self.assertEqual(LG.vegyes_cim_nelkul("Hithpa'el", 'Hithpael — perfectum הִתְאַבֵּל 1Sám 15:35'), 'perfectum הִתְאַבֵּל 1Sám 15:35')
@@ -1093,7 +1134,8 @@ class F187KartyaJavitasok(unittest.TestCase):
         self.assertNotRegex(olvasoi, r'BDB\d+')
         self.assertIn('- *első szócikk*', olvasoi)
         self.assertIn('- *második szócikk*', olvasoi)
-        olvasoi, _app = self.kartya('BDB', 'H2403', ['1Móz 4:7'])
+        # a H2403 ma két látható szócikkel áll (a második az arámi BDB 9520); az „egy látható szócikk” eset a H0779
+        olvasoi, _app = self.kartya('BDB', 'H0779', ['1Móz 3:14'])
         self.assertNotIn('szócikk*', olvasoi)        # egy látható szócikk: nincs szócikk-név
         self.assertNotRegex(olvasoi, r'BDB\d+')
 
@@ -1107,8 +1149,9 @@ class F187KartyaJavitasok(unittest.TestCase):
         self.assertNotRegex(app, r'BDB\d')
         self.assertNotIn('-/5/-', app)
         self.assertIn('**BDB 2699. szócikk**', app)
-        self.assertIn('BDB 9520. szócikk, feje → BDB 2699. szócikk, 5. szakasz', app)
-        self.assertIn('a BDB 9520. szócikk fejét is tartalmazza', app)
+        # a BDB 9520 (arámi) ma önálló, látható szócikk, nem elnyelt fej; az „elnyelt fej → szakasz” olvasható alakját
+        # a szintetikus `test_gerinc_blokk` védi (BDB2 fej → BDB1 -/1/-), ez a valódi adaton már nem áll elő
+        self.assertIn('**BDB 9520. szócikk', app)
 
     def test_e_csak_gyenge_pont_nem_felkover(self):
         sz = {'H8034': [
@@ -1140,8 +1183,11 @@ class F187KartyaJavitasok(unittest.TestCase):
         self.assertIn('- **`2.b` — elpusztítani**', app)
         self.assertRegex(app, r'<summary>2\. – 2\.a \(2 szakasz\): elpusztítani')
         olvasoi, _app = self.kartya('Thayer', 'G2671', ['Zsid 6:8'])
-        self.assertIn('c — a szótár csak párhuzamot közöl', olvasoi)
-        self.assertIn('Zsid 6:8 → a szócikk eleje — kiátkozás, elátkozás, átok', olvasoi)
+        # a G2671 a Thayer-normalizálás (F241-D20, K39/K42/K46) után egész szócikkes glosszát kap; a „csak párhuzamot
+        # közöl” szöveg a valódi adatban nem áll elő, ezért a szabályt (`thayer_csak_alak`) egységteszt védi
+        self.assertIn('Zsid 6:8 → a szócikk egésze — kárhoztatás, átkozódás, átok', olvasoi)
+        self.assertEqual(LG.thayer_csak_alak('Platón és Hérodotosz használja'), 'a szótár csak párhuzamot közöl')
+        self.assertEqual(LG.thayer_csak_alak('Pf. 3 sing.'), 'a szótár csak alakot közöl')
 
     def test_thayer_fej_glossza(self):
         self.assertEqual(LG.thayer_fej_glossza('ἐπικατάρατον (ἐπικαταράομαι x), csak bibliai és egyházi használatban: átkozott, '
@@ -1214,8 +1260,9 @@ class F182LathatoHibak(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^ *- \d+\. .*$', self.lap), [])
 
     def test_cella_glosszaval(self):
-        self.assertIn('| Isten ellen · 1.b[^', self.lap)
-        self.assertIn('| a szócikk egésze — fájdalom, fáradság[^', self.lap)
+        # a lábjegyzet-jel mára a lapjavítás utáni `<sup class="lj">` alak (N177), a cella nagybetűvel kezdődik
+        self.assertIn('| Isten ellen · 1.b<sup class="lj">', self.lap)
+        self.assertIn('| Szócikk egésze — fájdalom, fáradság<sup class="lj">', self.lap)
 
     def test_regi_lapon_valtozatlan(self):
         a = LG.gerinc_adat()

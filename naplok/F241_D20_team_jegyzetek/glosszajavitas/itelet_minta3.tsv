@@ -1,0 +1,157 @@
+fajl	sor	kulcs	itelet	indok_egy_mondat
+minta3_veletlen_40.tsv	1	H1516|3	teves	módosítószó („talán”), nem jelentés; helynév-szakasz.
+minta3_veletlen_40.tsv	2	H3867|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	3	H4480|47	teves	zárójeles nyelvtani megjegyzés töredéke, csonkán („**a”).
+minta3_veletlen_40.tsv	4	H1310|7	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	5	H0973|3	reszben	jó jelentés, de az idézett hely ragozott, tárgyas fordítása („tőlem”).
+minta3_veletlen_40.tsv	6	H2976|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	7	H2254|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	8	H7912|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	9	H1396|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	10	H3707|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	11	H6601|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	12	H1234|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	13	H7537|3	teves	használati címke („átvitt értelemben”), nem jelentés.
+minta3_veletlen_40.tsv	14	H6584|11	reszben	jó jelentés, de az idézett vers ragozott fordítása („ruhájából”).
+minta3_veletlen_40.tsv	15	H0686|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	16	H1792|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	17	H1760|5	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_veletlen_40.tsv	18	H7227|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	19	H7243|4	teves	kötőszó („ugyancsak”), nem a sorszámnév jelentése.
+minta3_veletlen_40.tsv	20	H8539|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	21	H6789|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	22	H0954|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	23	H6238|3	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_veletlen_40.tsv	24	H5230|5	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_veletlen_40.tsv	25	H2470|21	teves	szerkezeti megjegyzés („követi”), a valódi jelentés („engesztel”) kimaradt.
+minta3_veletlen_40.tsv	26	H1254|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	27	H2330|3	teves	határozószó („mindig”) a használati megjegyzésből, nem jelentés.
+minta3_veletlen_40.tsv	28	H1652|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	29	H2490|8	reszben	jó jelentés, de az idézetből tapad hozzá „vétkeink miatt”.
+minta3_veletlen_40.tsv	30	H0865|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	31	H7737|5	reszben	az első igehely ragozott fordítása tárggyal („felszínét”).
+minta3_veletlen_40.tsv	32	H6327|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	33	H7323|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	34	H1234|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_veletlen_40.tsv	35	H2717|20	reszben	jó jelentés, de az idézett mondat alanyával („a város”).
+minta3_veletlen_40.tsv	36	H7663|3	teves	nyelvtani megjegyzés („tárggyal”), nem jelentés.
+minta3_veletlen_40.tsv	37	H2567|3	reszben	jó jelentés, de a kötőszó („és”) az idézet-fordításból tapad.
+minta3_veletlen_40.tsv	38	H6751|4	reszben	participium + az idézett főnév („erdő”), a jelentés csak részben.
+minta3_veletlen_40.tsv	39	H7368|4	reszben	jó jelentés, de nem-jelentés („tekintetében”) tapad elé.
+minta3_veletlen_40.tsv	40	H1716|3	reszben	jó jelentés, de az igehelyhez kötött kiegészítés („az árnyékába”).
+minta3_C.tsv	1	H0270|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	2	H0270|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	3	H0559|7	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	4	H0622|18	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	5	H0622|19	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	6	H0982|21	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	7	H1245|25	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_C.tsv	8	H1481|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	9	H1540|24	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	10	H1540|25	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	11	H1540|30	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_C.tsv	12	H2026|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	13	H2114|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	14	H2342|19	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	15	H2342|20	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	16	H2342|23	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	17	H2490|8	reszben	jó jelentés, de az idézetből tapad hozzá „vétkeink miatt”.
+minta3_C.tsv	18	H2505|24	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	19	H2734|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	20	H2790|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	21	H3045|30	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	22	H3289|5	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	23	H3318|45	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	24	H3372|21	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	25	H3427|12	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	26	H3498|3	reszben	a participium idézet-fordítása névelővel, a Qal jelentése („megmarad”) nem áll.
+minta3_C.tsv	27	H3615|23	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	28	H3885|12	reszben	jó jelentés, de használati megjegyzés tapad („a sasról”).
+minta3_C.tsv	29	H3898|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	30	H3925|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	31	H3925|5	reszben	jó jelentés, de használati megjegyzés tapad („mint katonák”).
+minta3_C.tsv	32	H4376|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	33	H4886|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	34	H5046|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	35	H5060|11	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	36	H5060|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	37	H5066|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	38	H5162|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	39	H5375|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	40	H5641|7	reszben	jó jelentés, de az idézett főnév is benne van („szeretet”).
+minta3_C.tsv	41	H5769|9	reszben	az idézett szerkezet fordítása; a jelentés („régi idők”) mellé „évei” tapad.
+minta3_C.tsv	42	H5782|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	43	H5782|5	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	44	H5975|58	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	45	H6030|22	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	46	H6031|20	reszben	jó jelentés, de használati megjegyzés tapad („fegyelmezésben”).
+minta3_C.tsv	47	H6327|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	48	H6381|9	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	49	H6437|15	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	50	H6605|12	teves	az idézett kifejezés fordítása; a jelentés („bevésett”) csak benne rejlik.
+minta3_C.tsv	51	H6680|22	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	52	H6743|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	53	H6743|5	reszben	jó jelentés, de használati megjegyzés tapad („a gonoszok útjáról”).
+minta3_C.tsv	54	H6912|5	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	55	H6965|62	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	56	H7291|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	57	H7364|6	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_C.tsv	58	H7665|6	reszben	jó jelentés, de az első tárgy („táblák”) tapad hozzá.
+minta3_C.tsv	59	H7812|3	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_C.tsv	60	H7819|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	61	H7919|3	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	62	H7999|18	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_C.tsv	63	H7999|19	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	64	H7999|23	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	65	H8210|12	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_C.tsv	66	H8610|7	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	1	H0310|17	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	2	H0430|14	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	3	H0954|7	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	4	H0954|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	5	H0996|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	6	H1121|5	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	7	H1121|9	reszben	jó jelentés, de az idézet birtokos ragjával („unokád”).
+minta3_DH.tsv	8	H1323|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	9	H1323|18	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	10	H1323|7	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	11	H1323|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	12	H1368|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	13	H1540|26	tiszta	a szakasz saját jelentése (ragozott alakban, de önállóan érthető).
+minta3_DH.tsv	14	H1768|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	15	H1818|11	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	16	H2342|21	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	17	H2490|6	reszben	jó jelentés, de az idézett főnév tapad („karddal”).
+minta3_DH.tsv	18	H3034|4	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	19	H3478|11	reszben	csonka: a „szemben” lemaradt, így félrevezető („a papokkal”).
+minta3_DH.tsv	20	H3559|33	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	21	H3627|9	reszben	az idézett szerkezet birtokos fordítása („szekereinek”).
+minta3_DH.tsv	22	H3680|6	reszben	jó jelentés, de igehelyhez kötött kiegészítés tapad („hullámokkal”).
+minta3_DH.tsv	23	H4100|23	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	24	H4100|24	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	25	H4908|8	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	26	H4941|19	reszben	a jelentés „miféle”, a „fiú” az idézett versből tapad.
+minta3_DH.tsv	27	H5060|12	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	28	H5750|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	29	H5795|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	30	H5892|10	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	31	H5892|13	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	32	H5927|27	reszben	jó jelentés, de használati megjegyzés tapad („a felhőről”), és csak az (1) alpont.
+minta3_DH.tsv	33	H5975|50	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	34	H6285|6	reszben	az idézet birtokos fordítása („arcának”).
+minta3_DH.tsv	35	H6381|8	reszben	birtokos szerkezet csonkán: a birtokos (׳י) kimaradt („tettei”).
+minta3_DH.tsv	36	H6471|12	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	37	H6918|11	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	38	H6918|6	teves	besorolás („isteni név”), nem jelentés; a jelentés „Izrael Szentje”.
+minta3_DH.tsv	39	H6921|6	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	40	H6924|7	reszben	a jelentés „ősi”, a „hegyek” az idézett szerkezetből tapad.
+minta3_DH.tsv	41	H6924|8	reszben	a jelentés „ősi (idők)”, ragozott idézet-fordítás („napokban”).
+minta3_DH.tsv	42	H6965|31	reszben	jó jelentés, de az idézet birtokos fordítása („testvére”).
+minta3_DH.tsv	43	H6965|81	reszben	jó jelentés, de a következő mondat kezdete tapad („Talán”).
+minta3_DH.tsv	44	H6965|82	reszben	a jelentés „ahelyett”, az idézetből „hogy mondanák” tapad.
+minta3_DH.tsv	45	H7023|13	reszben	az idézet birtokos fordítása („szívem”); a jelentés „(szív) falai”.
+minta3_DH.tsv	46	H7235|21	reszben	jó jelentés, de ismétlés és „=” jel tapad hozzá.
+minta3_DH.tsv	47	H7307|4	reszben	az idézet birtokos fordítása („szájának”); a jelentés „lehelet”.
+minta3_DH.tsv	48	H7843|11	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	49	H8085|26	tiszta	a szakasz saját jelentése, szó szerint, ép.
+minta3_DH.tsv	50	H8605|6	tiszta	a szakasz saját jelentése, szó szerint, ép.

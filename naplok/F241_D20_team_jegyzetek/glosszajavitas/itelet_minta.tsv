@@ -1,0 +1,172 @@
+fajl	sor	kulcs	itelet	indok_egy_mondat
+minta_veletlen_40	1	H2603|21	teves	Nyelvtani címke („személyi suffixummal”), a szakasz jelentése (kegyet kér) nem szerepel benne.
+minta_veletlen_40	2	H2846|3	tiszta	A gondolatjel utáni jelentés („elkap”), szó szerint.
+minta_veletlen_40	3	H2707|3	reszben	A jelentés „faragott alak”, a „a falon” az idézett hely kontextusa.
+minta_veletlen_40	4	H1323|7	tiszta	A „=” utáni egyenértékes („lánytestvér”).
+minta_veletlen_40	5	H7912|3	tiszta	A gondolatjel utáni jelentés („megtaláltatik”).
+minta_veletlen_40	6	H7811|4	teves	Az idézett Zsolt 6:7 mondatfordítása, nem a Hiph`il jelentése.
+minta_veletlen_40	7	H1809|3	tiszta	A gondolatjel utáni jelentés két alakja („lóg, 'függ'”).
+minta_veletlen_40	8	H6231|7	tiszta	A participium jelentése („összezúzott”) az egyetlen hely alapján.
+minta_veletlen_40	9	H5892|10	tiszta	A szakaszt meghatározó kifejezés fordítása („királyi városok”).
+minta_veletlen_40	10	H8444|5	tiszta	A szakaszt meghatározó kifejezés fordítása.
+minta_veletlen_40	11	H4864|4	tiszta	A szakaszt meghatározó kifejezés fordítása („füst felszállása”).
+minta_veletlen_40	12	H5826|6	tiszta	A passzív jelentés („megsegítettek”), szó szerint.
+minta_veletlen_40	13	H5230|3	tiszta	A participium jelentése („csaló”).
+minta_veletlen_40	14	H5685|3	teves	Az idézett Jóel 1:17 mondatfordítása (alany + ige), nem lexikai jelentés.
+minta_veletlen_40	15	H5892|13	tiszta	A „=” utáni egyenértékes („Jeruzsálem”).
+minta_veletlen_40	16	H7096|3	reszben	A jelentés „levágás”, a „sok nép” az idézett hely tárgya.
+minta_veletlen_40	17	H0228|3	teves	Nyelvtani megjegyzés zárójel-töredéke („tárgyeset), suffixummal”).
+minta_veletlen_40	18	H1234|13	reszben	A jelentés „szétrepedni”, a „tömlőkről” használati megjegyzés; a második jelentés („szétválni”) kimaradt.
+minta_veletlen_40	19	H1641|6	reszben	A jelentés „fűrészelt”, a „fűrésszel” az idézett helyből.
+minta_veletlen_40	20	H3467|4	teves	Szövegkritikai zárójel-töredék („helyett)”), nem jelentés.
+minta_veletlen_40	21	H6687|4	tiszta	A szakasz jelentése („elárasztani”).
+minta_veletlen_40	22	H4513|3	tiszta	A gondolatjel utáni jelentés („visszatart”).
+minta_veletlen_40	23	H2342|21	tiszta	A participium jelentése („forgó”).
+minta_veletlen_40	24	H6668|4	reszben	A jelentés „csiszolt”, a „bronz” az idézett hely főneve.
+minta_veletlen_40	25	H7543|3	tiszta	A gondolatjel utáni jelentés („kever, készít”).
+minta_veletlen_40	26	H4916|12	reszben	A kifejezés jelentése „adományok küldése”, az „egymásnak” az idézett mondat része.
+minta_veletlen_40	27	H8130|10	tiszta	A passzív jelentés („gyűlölt”).
+minta_veletlen_40	28	H7307|4	reszben	A kifejezés fordítása helyes, de a birtokos személyjel („szájának”) az idézett versből jön.
+minta_veletlen_40	29	H3559|33	tiszta	A szakasz jelentése („megerősíttetni”).
+minta_veletlen_40	30	H2734|13	tiszta	A Hithpa`el jelentése („felhevül bosszúságában”).
+minta_veletlen_40	31	H5391|6	teves	Az 5Móz 23:20 mondatrészének fordítása, nem a Qal jelentése (kamatot ad / kamatot hoz).
+minta_veletlen_40	32	H1323|18	tiszta	A „=” utáni egyenértékes („strucc”).
+minta_veletlen_40	33	H5046|9	tiszta	A gondolatjel utáni jelentéssor.
+minta_veletlen_40	34	H3993|8	teves	A „stb.” utaló szakasz töredéke, nincs jelentés.
+minta_veletlen_40	35	H5258|11	teves	A Zsolt 2:6 mondatfordítása (személyes alak + tárgy), nem lexikai jelentés.
+minta_veletlen_40	36	H6979|5	reszben	A jelentés („ás”) helyes, de az idézett hely 1. személyű alakjában („ástam”).
+minta_veletlen_40	37	H4911|3	tiszta	A gondolatjel utáni jelentés („hasonló lenni”).
+minta_veletlen_40	38	H5971|19	tiszta	A „=” utáni egyenértékes.
+minta_veletlen_40	39	H2567|3	reszben	A jelentés („ötödöl”) helyes, de az idézett mondat „és” kötőszavával, ragozott alakban.
+minta_veletlen_40	40	H7554|4	teves	Az Ézs 40:19 mondatfordítása (alany + tárgy + ige), nem lexikai jelentés.
+minta_C_csoportsorok	1	H0270|4	tiszta	A gondolatjel utáni jelentés („megfogatik”).
+minta_C_csoportsorok	2	H0270|6	tiszta	A participium jelentése.
+minta_C_csoportsorok	3	H0559|7	tiszta	A jelentéspár, szó szerint.
+minta_C_csoportsorok	4	H0622|18	reszben	A jelentés jó, a „emberekről” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	5	H0622|19	tiszta	A Hithpa`el jelentése.
+minta_C_csoportsorok	6	H0982|21	tiszta	A jelentéspár, szó szerint.
+minta_C_csoportsorok	7	H1245|25	tiszta	A passzív jelentés személytelen alakban („keresik”).
+minta_C_csoportsorok	8	H1481|6	tiszta	A Hithpolel jelentése.
+minta_C_csoportsorok	9	H1540|24	tiszta	A gondolatjel utáni jelentéspár.
+minta_C_csoportsorok	10	H1540|25	tiszta	A passzív jelentés („fogságba vitt”).
+minta_C_csoportsorok	11	H1540|30	tiszta	A Pe`il jelentése („kijelentetett”).
+minta_C_csoportsorok	12	H2026|13	tiszta	A Pu`al jelentése („megölettetik”).
+minta_C_csoportsorok	13	H2114|10	tiszta	A Niph`al jelentése („elidegenedik”).
+minta_C_csoportsorok	14	H2342|19	tiszta	A Hiph`il jelentése („gyötrelmet okoz”).
+minta_C_csoportsorok	15	H2342|20	tiszta	A Hoph`al jelentése („megszületik”).
+minta_C_csoportsorok	16	H2342|23	reszben	A jelentés jó, de az idézett hely felszólító alakjában („várj”).
+minta_C_csoportsorok	17	H2490|8	reszben	A jelentés „átdöfött, megsebzett”, a „vétkeink miatt” az Ézs 53:5 szövege.
+minta_C_csoportsorok	18	H2505|24	tiszta	A Hiph`il jelentése („részt kapni”).
+minta_C_csoportsorok	19	H2734|13	tiszta	A Hithpa`el jelentése.
+minta_C_csoportsorok	20	H2790|8	reszben	A jelentés „(gonoszt) kovácsol”, az „ellene” az idézett hely elöljárójának fordítása.
+minta_C_csoportsorok	21	H3045|30	reszben	A jelentéspár jó, a záró „dologra vonatkozó” használati címke tapad hozzá.
+minta_C_csoportsorok	22	H3289|5	reszben	A jelentés jó, a lógó „ellen” (עַל) vonzat-töredék tapad hozzá.
+minta_C_csoportsorok	23	H3318|45	tiszta	A gondolatjel utáni jelentés („kihozatni”).
+minta_C_csoportsorok	24	H3372|21	tiszta	A jelentéspár, a „tárgyesettel” már levágva.
+minta_C_csoportsorok	25	H3427|12	reszben	A jelentés jó, az „országról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	26	H3498|3	tiszta	A participium főnévi jelentése („a maradék”).
+minta_C_csoportsorok	27	H3615|23	tiszta	A jelentéspár (az első használat), szó szerint.
+minta_C_csoportsorok	28	H3885|12	reszben	A jelentés jó, a „a sasról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	29	H3898|6	tiszta	A Qal jelentése („eszik”).
+minta_C_csoportsorok	30	H3925|4	tiszta	A Piel jelentése („tanít”).
+minta_C_csoportsorok	31	H3925|5	reszben	A jelentés „kiképzett”, a „mint katonák” az első használati példa.
+minta_C_csoportsorok	32	H4376|4	reszben	A jelentés jó, a „földről” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	33	H4886|9	tiszta	A Niph`al jelentése („felkenetik”).
+minta_C_csoportsorok	34	H4908|12	reszben	A jelentés jó, a „a madarakról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	35	H5046|9	tiszta	A gondolatjel utáni jelentéssor.
+minta_C_csoportsorok	36	H5060|11	tiszta	A Pi`el jelentése („megüt”).
+minta_C_csoportsorok	37	H5060|9	tiszta	A jelentéspár, szó szerint.
+minta_C_csoportsorok	38	H5066|8	tiszta	A Hiph`il jelentéssora.
+minta_C_csoportsorok	39	H5157|18	reszben	A jelentés jó, de az idézett hely 1. személyű alakjában.
+minta_C_csoportsorok	40	H5162|8	tiszta	A Pual jelentéspár.
+minta_C_csoportsorok	41	H5375|3	tiszta	A Pe`al első jelentése („elvinni”).
+minta_C_csoportsorok	42	H5641|7	reszben	A jelentés „(gondosan) elrejtett”, a „szeretet” az idézett hely főneve.
+minta_C_csoportsorok	43	H5769|9	tiszta	A szakaszt meghatározó kifejezés fordítása.
+minta_C_csoportsorok	44	H5782|4	tiszta	A gondolatjel utáni jelentés.
+minta_C_csoportsorok	45	H5782|5	tiszta	A Po`el jelentéspár.
+minta_C_csoportsorok	46	H5975|58	tiszta	A Hoph`al jelentése („eléállíttatni”).
+minta_C_csoportsorok	47	H6030|22	tiszta	A Qal jelentéspár.
+minta_C_csoportsorok	48	H6031|20	reszben	A jelentés „sanyargat”, a „fegyelmezésben” értelmező megjegyzés.
+minta_C_csoportsorok	49	H6327|3	tiszta	A gondolatjel utáni jelentéspár.
+minta_C_csoportsorok	50	H6381|9	tiszta	A szakaszt meghatározó kifejezés jelentése.
+minta_C_csoportsorok	51	H6437|15	tiszta	A gondolatjel utáni jelentéspár.
+minta_C_csoportsorok	52	H6605|12	teves	A 2Móz 39:9 kifejezésének teljes fordítása, nem a Pu`al jelentése („bevésett”).
+minta_C_csoportsorok	53	H6605|5	reszben	A jelentés jó, az „az övről” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	54	H6680|22	tiszta	A gondolatjel utáni jelentés („parancsot kapni”).
+minta_C_csoportsorok	55	H6743|3	tiszta	A gondolatjel utáni jelentéspár.
+minta_C_csoportsorok	56	H6743|5	reszben	A jelentés jó, a „a gonoszok útjáról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	57	H6912|5	tiszta	A Niph`al jelentése („eltemettetik”).
+minta_C_csoportsorok	58	H6965|62	tiszta	A Hoph`al első jelentése.
+minta_C_csoportsorok	59	H7291|13	tiszta	A Pi`el jelentése („hevesen üldöz”).
+minta_C_csoportsorok	60	H7311|21	reszben	A jelentés jó, a „a szarvakról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	61	H7364|6	tiszta	A Pu`al jelentése („megmosatott”).
+minta_C_csoportsorok	62	H7665|5	reszben	A jelentés jó, a „a nyakról” használati megjegyzés tapad hozzá.
+minta_C_csoportsorok	63	H7665|6	reszben	A jelentéspár jó, a „táblák” használati példa tapad hozzá.
+minta_C_csoportsorok	64	H7812|3	reszben	A jelentés jó, de az idézett hely felszólító alakjában („hajolj le”).
+minta_C_csoportsorok	65	H7819|8	reszben	A jelentés „leölik”, az „élelemnek” az idézett helyből.
+minta_C_csoportsorok	66	H7919|3	tiszta	A Qal jelentése („okos, megfontolt lenni”).
+minta_C_csoportsorok	67	H7999|18	reszben	A jelentés jó, de az idézett hely felszólító alakjában („légy békében”).
+minta_C_csoportsorok	68	H7999|19	tiszta	A Pu`al participium jelentése.
+minta_C_csoportsorok	69	H7999|23	tiszta	A Hoph`al jelentése.
+minta_C_csoportsorok	70	H8210|12	tiszta	A Pu`al jelentése („kiöntetik”).
+minta_C_csoportsorok	71	H8610|7	reszben	A jelentés jó, az „erődről, városról” használati megjegyzés tapad hozzá.
+minta_DH_csoportsorok	1	H0310|17	tiszta	A kifejezés jelentéspárja.
+minta_DH_csoportsorok	2	H0430|14	tiszta	A „=” utáni egyenértékes („Isten”).
+minta_DH_csoportsorok	3	H0441|4	tiszta	A főnévi jelentéspár.
+minta_DH_csoportsorok	4	H0631|11	tiszta	A Pu`al jelentése.
+minta_DH_csoportsorok	5	H0954|7	tiszta	A Polel jelentése („késlekedik”).
+minta_DH_csoportsorok	6	H0954|8	tiszta	A Hiph`il jelentése („megszégyenít”).
+minta_DH_csoportsorok	7	H0996|10	tiszta	A kifejezés jelentéspárja.
+minta_DH_csoportsorok	8	H1121|5	tiszta	A „=” utáni egyenértékes.
+minta_DH_csoportsorok	9	H1121|9	reszben	A jelentés „unoka”, de az idézett hely birtokos személyjelével („unokád”).
+minta_DH_csoportsorok	10	H1323|10	tiszta	A „=” utáni egyenértékes.
+minta_DH_csoportsorok	11	H1323|18	tiszta	A „=” utáni egyenértékes („strucc”).
+minta_DH_csoportsorok	12	H1323|7	tiszta	A „=” utáni egyenértékes.
+minta_DH_csoportsorok	13	H1323|8	tiszta	A „=” utáni egyenértékes.
+minta_DH_csoportsorok	14	H1368|4	tiszta	A főnévi jelentés.
+minta_DH_csoportsorok	15	H1540|26	tiszta	A Hithpa`el jelentése („felfedetett”).
+minta_DH_csoportsorok	16	H1730|5	reszben	A jelentés „szerelem”, az „elvont” a forrás jellemző címkéje („elvont értelemben”), nem a jelentés része.
+minta_DH_csoportsorok	17	H1768|6	tiszta	A kifejezés jelentéspárja.
+minta_DH_csoportsorok	18	H1818|11	tiszta	A „=” utáni egyenértékes pár.
+minta_DH_csoportsorok	19	H2114|4	tiszta	A perfectum jelentése („elidegenedik”).
+minta_DH_csoportsorok	20	H2342|21	tiszta	A participium jelentése („forgó”).
+minta_DH_csoportsorok	21	H2490|6	reszben	A jelentés „átdöfött”, a „karddal” az idézett kifejezésből.
+minta_DH_csoportsorok	22	H2505|22	reszben	A jelentés jó, a „a földről” használati megjegyzés tapad hozzá.
+minta_DH_csoportsorok	23	H2603|13	tiszta	A Pi`el jelentéspár.
+minta_DH_csoportsorok	24	H3034|4	tiszta	A Qal jelentése („nyilat lő rá”).
+minta_DH_csoportsorok	25	H3478|11	reszben	Csonka és félrevezető: a „szemben” lemaradt, így „a világiak, a papokkal” ellentétes értelmet sugall.
+minta_DH_csoportsorok	26	H3559|33	tiszta	A szakasz jelentése („megerősíttetni”).
+minta_DH_csoportsorok	27	H3627|9	reszben	A kifejezés fordítása, de a birtokos személyjel („szekereinek”) az idézett versből.
+minta_DH_csoportsorok	28	H3680|6	reszben	A jelentés „betakart”, a „hullámokkal” az idézett helyből.
+minta_DH_csoportsorok	29	H4100|23	tiszta	A kifejezés első jelentése („miben?”); a szóköz a kérdőjel előtt formai apróság.
+minta_DH_csoportsorok	30	H4100|24	tiszta	A kifejezés jelentése („mi miatt?”).
+minta_DH_csoportsorok	31	H4908|8	tiszta	A többes számú jelentés („lakóhelyek”).
+minta_DH_csoportsorok	32	H4941|19	reszben	A kifejezés jelentése „miféle”, a „fiú” az idézett hely kontextusa.
+minta_DH_csoportsorok	33	H5060|12	tiszta	A Pu`al jelentése (a forrás „(?)” kétségjele nélkül).
+minta_DH_csoportsorok	34	H5750|6	tiszta	A jelentéspár („még, mindig”).
+minta_DH_csoportsorok	35	H5795|13	reszben	A jelentés „kecskeszőr”, a „mint anyag” használati megjegyzés.
+minta_DH_csoportsorok	36	H5892|10	tiszta	A szakaszt meghatározó kifejezés fordítása.
+minta_DH_csoportsorok	37	H5892|13	tiszta	A „=” utáni egyenértékes („Jeruzsálem”).
+minta_DH_csoportsorok	38	H5927|27	reszben	A jelentéspár jó, a „a felhőről” használati megjegyzés tapad hozzá.
+minta_DH_csoportsorok	39	H5927|50	tiszta	A szenvedő jelentés („bemutattatni”); a forrás előtte rontott („33. hímnemű”), de a glossza ép.
+minta_DH_csoportsorok	40	H5975|50	tiszta	A kifejezés jelentése.
+minta_DH_csoportsorok	41	H6106|11	tiszta	A jelentéspár („lényeg, maga”).
+minta_DH_csoportsorok	42	H6285|6	reszben	A kifejezés fordítása, de a birtokos személyjel („arcának”) az idézett versből.
+minta_DH_csoportsorok	43	H6381|7	tiszta	A participium főnévi jelentése.
+minta_DH_csoportsorok	44	H6381|8	reszben	A „׳י” birtokos lemaradt, így a „tettei” lóg; különben a jelentés jó.
+minta_DH_csoportsorok	45	H6471|12	tiszta	A kifejezés jelentéspárja.
+minta_DH_csoportsorok	46	H6918|11	tiszta	A kifejezés fordítása („szent víz”).
+minta_DH_csoportsorok	47	H6918|6	reszben	Kategória-címke („isteni név”), nem a kifejezés fordítása (Izrael Szentje); kontextus nélkül nem érthető.
+minta_DH_csoportsorok	48	H6921|6	tiszta	A „=” utáni egyenértékes („kelet”).
+minta_DH_csoportsorok	49	H6924|7	tiszta	A kifejezés fordítása („ősi hegyek”).
+minta_DH_csoportsorok	50	H6924|8	tiszta	A kifejezés fordítása („ősi napokban”).
+minta_DH_csoportsorok	51	H6965|31	tiszta	A szólás jelentése.
+minta_DH_csoportsorok	52	H6965|81	reszben	A jelentés jó, de a következő mondat „Talán” szava tapad hozzá (mondathatár-hiba).
+minta_DH_csoportsorok	53	H6965|82	reszben	A jelentés „ahelyett, hogy”, a „mondanák” az idézett Hós 2:1 szövege.
+minta_DH_csoportsorok	54	H7023|13	reszben	A kifejezés fordítása, de a birtokos személyjel („szívem”) az idézett versből.
+minta_DH_csoportsorok	55	H7235|21	reszben	A jelentés jó, de ismétlés és a „=” jel tapad hozzá.
+minta_DH_csoportsorok	56	H7307|4	reszben	A kifejezés fordítása, de a birtokos személyjel („szájának”) az idézett versből.
+minta_DH_csoportsorok	57	H7495|19	teves	Nyelvtani címke („célhatározói”), nem jelentés.
+minta_DH_csoportsorok	58	H7843|11	reszben	A jelentéspár jó, a „forrásról” használati megjegyzés tapad hozzá.
+minta_DH_csoportsorok	59	H8085|26	tiszta	A „=” utáni egyenértékes („meghallgatni”).
+minta_DH_csoportsorok	60	H8605|6	tiszta	A kifejezés fordítása („imádság háza”).

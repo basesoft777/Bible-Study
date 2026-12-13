@@ -125,16 +125,55 @@ def alak_utani_glossza(szoveg):
     return None
 
 
+# A gondolatjel vagy a kettőspontos fej után álló szó, amely nem jelentés: a szakasz végi „— csak” csonk (a szöveg a
+# következő szakaszban folytatódik), a szövegkritikai „olv.”, az utaló „vö.”, „l.”, „így”, „stb.” (F241-D20 K47:
+# a 4 376 tartaléksor mintájában 9/51 a gondolatjeles ágon).
+_NEM_JELENTES = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+
+
+# A gondolatjel utáni szöveg, amely nyelvtani alakot ír le vagy törzsnevet említ („a Qal szenvedő alakja”, „szenvedő
+# alakban”, „az alak esetleg Pi`el”): utalás az alakra, nem a szakasz jelentése (F241-D20, DT-F241tm11).
+_GJ_NEM_JELENTES = re.compile(
+    r"(?i)\b(?:qal|niph\W?al|pi\W?el|pu\W?al|hiph\W?il|hoph\W?al|hithpa\W?el|hithpo\W?el|po\W?el|pe\W?al|pa\W?el|"
+    r"aph\W?el|haph\W?el|pilpel|polel)\b|\balak(?:ja|ban|ot|ok)?\b|\bpassz[ií]v|\baktív\b|\bszenved[őo]\b|"
+    r"\b(?:perfectum|imperfectum|participium|infinitivus|imperativus|jussivus|cohortativus|absolutus|constructus)\b")
+
+
+def _zarojelben_van(szoveg, poz):
+    """Igaz, ha a `poz` zárójelben áll: lezárt „( … )” vagy „[ … ]” páron belül, vagy egy be nem zárt nyitó után. A
+    héber betű közvetlenül előtti, be nem zárt nyitó (OCR-zaj: „לוֺ(בּוֺׅ”, H7378/4) nem zár körbe semmit."""
+    for nyito, zaro in (('(', ')'), ('[', ']')):
+        verem = []
+        for n, c in enumerate(szoveg):
+            if c == nyito:
+                verem.append(n)
+            elif c == zaro and verem and verem.pop() < poz < n:
+                return True
+        for n in verem:
+            if n < poz and not (n and re.match(r'[֐-׿יִ-ﭏ]', szoveg[n - 1])):
+                return True
+    return False
+
+
 def gondolatjel_utani_glossza(hu):
-    """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None."""
+    """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
+    nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
+    (F241-D20, DT-F241tm7); a nem jelentés (`_NEM_JELENTES`) None."""
     def jo(g):
-        return g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
+        return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
+                and g.lower() not in _NEM_JELENTES and not _GJ_NEM_JELENTES.search(g)
+                and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
     for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
+        # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
+        # szakasz jelentését vezeti be (F241-D20, DT-F241tm11)
+        # csak a lezárt pár számít: a soha be nem zárt nyitó zárójel (OCR-zaj: „לוֺ(בּוֺׅ”) nem zár körbe semmit (H7378/4)
+        if _zarojelben_van(hu or '', m.start()):
+            continue
         if jo(m.group(1).strip(' ,')):
             return m.group(1).strip(' ,')
     m = re.search(r'^\S+:\s+([a-záéíóöőúüű][^;(.:]*?)(?=,\s*(?:perfectum|imperfectum|participium|infinitivus)|[;(.:]|$)',
                   hu or '')
-    g = m.group(1).strip(' ,') if m else (alak_utani_glossza(hu) or '')
+    g = m.group(1).strip(' ,') if m else ''
     return g if jo(g) else None
 
 

@@ -1,0 +1,79 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+401	H7307	4	hiba	S2	szájának lehelete	HU: a szakaszt nyitó héber kifejezés + Jób 15:30 után rövid főnévi fordítás áll („szájának lehelete”, EN „breath of his mouth”), a többi tétel ennek használati köre.
+402	H7311	11	alak_szerkezeti			HU: csak Po`el alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.
+403	H7311	22	alak_szerkezeti			HU és EN: teljes Hiph`il alaklista igehelyekkel, glossza nélkül.
+404	H7311	36	kontextusfuggo			HU: csak versfordítások véges igével („és felmagasztalja és felnagyítja magát…”, „felemelkedem”), saját glossza nélkül; EN ugyanígy.
+405	H7350	6	alak_szerkezeti			HU: „2. hímnemű főnév mindig egyes számban:” csak nyelvtani címke; EN ugyanígy.
+406	H7364	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+407	H7364	6	hiba	S1	megmosatott	HU: az alak + Péld 30:12 után egyszavas jelentés áll („megmosatott”, EN „be washed”), nem mondatszerű fordítás.
+408	H7364	7	kontextusfuggo			HU: csak versfordítás („ha hóban mosakodnám”); EN „if I washed myself in snow” ugyanígy.
+409	H7378	11	alak_szerkezeti			HU: csak a „Hiph`il” címke, EN üres; nincs saját szöveg.
+410	H7392	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+411	H7392	8	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+412	H7462	3	alak_szerkezeti			HU: Qal alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.
+413	H7462	18	alak_szerkezeti			HU: „Zsolt 78:72 van d. H., l. fent 1c” csak utalás; EN ugyanígy.
+414	H7489	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+415	H7489	9	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+416	H7489	19	nem_eldontheto			HU és EN egyaránt a „perfectum 3. nőnemű egyes szám +” ponton megszakad (sérült szakasz), így nem dönthető el, volt-e glossza.
+417	H7592	17	alak_szerkezeti			HU és EN: Pe`al alaklista igehelyekkel, glossza nélkül.
+418	H7604	3	kontextusfuggo			HU: csak versfordítás véges igés mondattal („a legkisebb még megvan”); EN ugyanígy.
+419	H7604	4	alak_szerkezeti			HU és EN: Niph`al alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül.
+420	H7604	7	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+421	H7637	4	kontextusfuggo			HU: a hímnemű használat jelzett főnevei („7. nap”, „hónap”, „sors”) a szülő „hetedik” jelentés használati köre, saját glossza nélkül.
+422	H7637	5	kontextusfuggo			HU: a nőnemű használat jelzett főnevei („7. év”, „szombat”, „idő”) a szülő „hetedik” jelentés használati köre, saját glossza nélkül.
+423	H7650	9	alak_szerkezeti			HU: Hiph`il alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.
+424	H7676	11	hiba	S3	= a szombatévben termő (magától növekvő) termés	HU: a szakaszt meghatározó kifejezés + igehely után „=” utáni főnévi glossza; EN „= produce in sabbath year”.
+425	H7760	4	hiba	S7	EN: put, set (often || נָתַן	HU: az alaklista a 3. többes számnál megszakad; az EN a teljes alaklista után „— put, set” glosszát ad, ez a HU-ból hiányzik.
+426	H7760	35	alak_szerkezeti			HU és EN: Pe`al alaklista igehelyekkel, glossza nélkül.
+427	H7760	39	kontextusfuggo			HU: csak versfordítás véges igés mondattal („általam rendelet adatik ki”); EN „from me a decree is made” ugyanígy.
+428	H7812	3	hiba	S1	hajolj le	HU: az egyetlen alak + Ézs 51:23 után rövid, nem mondatszerű jelentés („hajolj le”, EN „bow down”), amely a törzs egyetlen glosszája.
+429	H7819	8	hiba	S1	leölik	HU: az alakok + igehely után rövid jelentés használati megszorítással („élelemnek leölik”, „leölik, az áldozatról”; EN „be slaughtered”, „be slain”).
+430	H7843	4	alak_szerkezeti			HU és EN: Pi`el alaklista igehelyekkel, glossza nélkül.
+431	H7843	7	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+432	H7911	3	hiba	S7	EN: forget	HU: az alaklista a 2. nőnemű egyes számnál megszakad; az EN a lista végén „— forget:” glosszát ad, ez a HU-ból hiányzik.
+433	H7911	15	kontextusfuggo			HU: csak versfordítás véges igés mellékmondattal („hogy elfeledtesse népemmel nevemet”); EN ugyanígy.
+434	H7911	16	kontextusfuggo			HU: csak versfordítás véges igés mondattal („elfelejtették őket a városban”); EN ugyanígy.
+435	H7919	3	hiba	S1	okos, megfontolt lenni	HU: az alak + 1Sám 18:30 után igeneves glossza („okos, megfontolt lenni”), alternatív értelmezéssel („boldogul”); EN „be prudent, circumspect”.
+436	H7919	4	alak_szerkezeti			HU és EN: Hiph`il alaklista, végén csak a megjegyzés, hogy a jelentések nehezen osztályozhatók; saját glossza nincs.
+437	H7931	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül.
+438	H7931	15	alak_szerkezeti			HU: csonka alaklista; az EN teljes alaklistája sem ad glosszát.
+439	H7931	18	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+440	H7999	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+441	H7999	6	alak_szerkezeti			HU és EN: Pi`el alaklista igehelyekkel, glossza nélkül.
+442	H7999	12	alak_szerkezeti			HU és EN: Pu`al alaklista igehelyekkel, glossza nélkül.
+443	H7999	18	hiba	S1	légy békében (szövetségben)	HU: az alak + Jób 22:21 után rövid, nem mondatszerű jelentés („légy békében (szövetségben)”, EN „be at peace”), továbbá „szövetségesem, barátom”.
+444	H7999	19	hiba	S1	békeszövetségben álló	HU: az alak + Ézs 42:19 után igeneves glossza („békeszövetségben álló”, EN „one in covenant of peace”), utána alternatív olvasatok.
+445	H7999	20	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+446	H7999	23	hiba	S1	békében él valakivel	HU: az alak + Jób 5:23 után rövid jelentés vonzattal („békében él valakivel, לְ”), EN „live in peace with”.
+447	H8034	3	kontextusfuggo			HU: a szülő „név” jelentés használati köre („folyóé”, „állatoké”, „városé”), saját glossza nélkül.
+448	H8085	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+449	H8085	22	kontextusfuggo			HU: vonzatleírás („tárgyesettel… rendszerint a kegy mellékgondolatával”), a szülő „hallani” (Isten alannyal) jelentését szűkíti, saját glossza nélkül.
+450	H8085	26	hiba	S3	= meghallgatni (és teljesíteni)	HU: a szakaszt meghatározó kifejezés után „=” utáni igeneves glossza; EN „= hear (and grant)”; a HU végére az f. szakasz eleje is becsúszott.
+451	H8085	30	alak_szerkezeti			HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.
+452	H8085	37	kontextusfuggo			HU: csak versfordítás véges igés mondattal („hallatott a néppel…, azaz összegyűjtötte őket”); EN ugyanígy.
+453	H8085	38	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+454	H8104	3	alak_szerkezeti			HU és EN: Qal alaklista, végén csak szinonima-utalás; glossza nincs.
+455	H8104	20	alak_szerkezeti			HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.
+456	H8104	25	kontextusfuggo			HU: csak versfordítás véges igés mellékmondattal („akik hamis hiábavalóságokra ügyelnek”); EN ugyanígy.
+457	H8104	26	kontextusfuggo			HU: versfordítás („megőriztem magamat stb.”) és szövegkritikai olvasat („megtartod, követed”), saját glossza nélkül.
+458	H8199	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+459	H8199	15	alak_szerkezeti			HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.
+460	H8210	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+461	H8210	7	alak_szerkezeti			HU: héber tárgyszó igehelyekkel, fordítás nélkül; EN ugyanígy.
+462	H8210	13	kontextusfuggo			HU: versfordítások („lelkem kiárad rajtam”, „kilehelik lelküket”) és képhasználati megjegyzés, saját glossza nélkül.
+463	H8248	6	kontextusfuggo			HU: csak versfordítás véges igés mondattal („csontjainak velője meg van öntözve”), majd utalás; EN ugyanígy.
+464	H8313	8	hiba	S1	az ő égetője	HU: az alak + Ámós 6:10 után főnévi glossza („az ő égetője”, EN „his burner”); az utána következő alternatívák a vonatkoztatást vitatják, nem a glosszát.
+465	H8354	3	alak_szerkezeti			HU: csonka alaklista; az EN teljes alaklistája sem ad glosszát.
+466	H8478	21	alak_szerkezeti			HU: héber kötőszói kifejezés igehelyekkel és szövegkritikai megjegyzéssel, fordítás nélkül; EN ugyanígy.
+467	H8478	27	nem_eldontheto			HU és EN: csak a héber összetétel és egy görög egyenértékes („= ὑπ’ ἐκ”), magyar vagy angol glossza nélkül; nem dönthető el, hogy a görög egyenértékes címbe való glossza-e.
+468	H8548	9	hiba	S3	= napi (reggeli és esti) égőáldozat	HU: a szakaszt meghatározó kifejezés után „=” utáni főnévi glossza; EN „= daily (morning and evening) burnt-offering”.
+469	H8552	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+470	H8552	11	alak_szerkezeti			HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.
+471	H8552	18	hiba	S1	egyenesen bánik valakivel	HU: az alak + igehely után igei glossza vonzattal („a עִם szóval egyenesen bánik valakivel”), EN „deal in integrity with”.
+472	H8605	5	alak_szerkezeti			HU: héber szerkezetek és vonzatok igehelyekkel, fordítás nélkül; EN ugyanígy.
+473	H8605	6	hiba	S2	imádság háza (templom)	HU: a szakaszt meghatározó kifejezés + Ézs 56:7 után főnévi glossza; EN „house of prayer (temple)”.
+474	H8610	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+475	H8628	3	alak_szerkezeti			HU és EN: Qal alaklista igehelyekkel, glossza nélkül.
+476	H8628	7	nem_eldontheto			HU és EN egyaránt a „imperfectum 3. hímnemű egyes szám” ponton megszakad (sérült szakasz), így nem dönthető el, volt-e glossza.
+477	H9003	46	alak_szerkezeti			HU: bevezető fejszakasz („bizonyos igecsoportokkal is használatos… tudniillik”), saját jelentés nélkül, a jelentés az alszakaszokban áll; EN ugyanígy.
+478	H9004	11	hiba	S7	EN: repeated, כְּכְּ, to signify the completeness of the correspondency between two objects	HU sérült („2 R. n.”), az EN kimondja a megismételt elöljáró jelentését (a két tárgy közti megfelelés teljessége), ez a HU-ból hiányzik.
