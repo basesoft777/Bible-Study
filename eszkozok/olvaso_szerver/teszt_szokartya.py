@@ -139,6 +139,27 @@ class Szokartya(unittest.TestCase):
         self.assertIn('<details class="szk-alakok"><summary>Alakok</summary>', b)
         self.assertIn('<details class="szk-rokon"><summary>Rokon nyelvek és eredet</summary>', b)
 
+    def test_alakok_sor_apparatusa_megjelenik(self):
+        """HF76-visszaesés (2026-12-13, F231.1/#810): a törzs jel nélküli alaktani pontja („Alakok” sor) után is megjelenik a pont
+        apparátusa (forrásjel és megjegyzés), mint az egyben-ágban; H3615 és H1934 apparátusa az Alakok-sorokon is múlik."""
+        def alakok_apparatus(strong):
+            h = blokk(self.get('/szo/' + strong))
+            ki = []
+            for m in re.finditer(r'<p class="szk-torzs-alakok jsz"[^>]*>.*?</p>\s*(<div class="szk-also">\s*<details class="szk-app">.*?</details>)?', h, re.S):
+                if m.group(1):
+                    ki.append(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1))))
+            return h, ki
+        h, ki = alakok_apparatus('H3615')
+        self.assertIn('szk-torzs-alakok', h)
+        self.assertIn('Apparátus és szövegkritika', h)
+        egy = ' '.join(ki)
+        self.assertIn('forrásjel', egy)                                  # a forrásjel a helyével
+        self.assertIn('megjegyzés', egy)                                 # és az apparátus-megjegyzés
+        self.assertRegex(egy, r'Dr\s*§\s*171-173')
+        h, ki = alakok_apparatus('H1934')
+        self.assertIn('szk-torzs-alakok', h)
+        self.assertRegex(' '.join(ki), r'K\s*§\s*47')
+
     def test_tartalomjegyzek_a_reszfa_szama(self):
         """Átnézés (2026-11-12): a jelentés száma a tartalomjegyzékben a saját és az alpontjai hivatkozásaié (H1242 1.: csak alpontos)."""
         b = blokk(self.get('/szo/H1242'))

@@ -2017,6 +2017,10 @@ def _szk_torzsek(cx, tl, elotag, cimke):
                 # a törzs alakjai (jel nélküli alaktani pont): a törzs „Alakok” sora, nem jelentéspont
                 alakok += Markup('<p class="szk-torzs-alakok jsz" id="%s"><b>%s</b> %s</p>') % (
                     jid, F('szk.alakok_sor'), _szk_inline(cx, j['szoveg'], jid, cimke))
+                # az Alakok-sor forrásjele és apparátus-megjegyzése sem veszhet el (az egyben-ággal azonos gyűjtés)
+                app = _szk_apparatus(cx, [jid], [j['szoveg']])
+                if app:
+                    alakok += Markup('<div class="szk-also">%s</div>') % app
                 continue
             gl, kezi, pot = _szk_glossza(cx, j, t['nev'], j['jel'], '', cimke)
             if pot and j['al'] and not j['szoveg']:
