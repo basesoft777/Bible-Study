@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "22159ad26"
+   "commit": "ab4cd2d5c"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7239,6 +7239,16 @@
      "🟢"
     ],
     "sor": 1124
+   },
+   {
+    "id": "DT1197",
+    "feladat": "A független ellenőr a `/code-review` skillt használja kódos diffnél (F296)",
+    "kerdes": "Beépíthető-e a `/code-review` skill a `fuggetlen-ellenor`-ba?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1125
    }
   ],
   "javasolt": [],
