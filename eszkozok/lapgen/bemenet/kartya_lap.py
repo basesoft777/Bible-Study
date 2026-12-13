@@ -583,6 +583,12 @@ def _massalhangzok(szo):
     return ''.join(c for c in unicodedata.normalize('NFD', szo or '') if 'א' <= c <= 'ת')
 
 
+def sajat_cimszo_kell(cimszo_nyers, arami, strong_cimszo):
+    """D23 BDB-ROVIDITES-MAGYARAZAT: a több szócikkes szó al-szócikkének rövidítése a saját címszavát nevezi-e, nem a
+    Strong-szintű szót: ha a mássalhangzók eltérnek, vagy az al-szócikk arámi (azonos mássalhangzókkal is más szó)."""
+    return bool(arami) or _massalhangzok(cimszo_nyers) != _massalhangzok(strong_cimszo)
+
+
 def tartomany_bontas(k, nem_idezett, versek):
     """F241-K55 (D23; a szerkesztő, 2026-12-13: „az ajánlásod szerint”): ha a lap verstartományt listáz (Gal 3:13-14), és a
     szótár annak csak egyik versét nem idézi, az a vers nem külön hely: kikerül a „nem idézi” felsorolásból, és a mondat a
@@ -615,9 +621,10 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
         hatarok.append((len(app), cimszo))
         if tobb:
             szam, cimszo_nyers, arami = g.szocikk_fejcim(st, sz['bdb_id'])
-            if cimszo_nyers and _massalhangzok(cimszo_nyers) != _massalhangzok(cimszo[0].split(' (', 1)[0]):
+            if cimszo_nyers and sajat_cimszo_kell(cimszo_nyers, arami, cimszo[0].split(' (', 1)[0]):
                 # a több szócikkes szó al-szócikkének rövidítése (ר׳) a saját címszavát jelenti, nem a Strong-szintű
-                # szót (HAMART: a רָעָה szócikkében nem a רַע)
+                # szót (HAMART: a רָעָה szócikkében nem a רַע); az arámi al-szócikk azonos mássalhangzókkal is saját
+                # címszavú (ISTENTISZT H8034: a שֻׁם szócikk, nem a שֵׁם)
                 hatarok[-1] = (len(app), (bdb_rovidites.cimszo_alak(cimszo_nyers, ''),
                                           bdb_rovidites.alapbetu(cimszo_nyers),
                                           Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)))

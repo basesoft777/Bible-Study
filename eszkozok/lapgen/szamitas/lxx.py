@@ -465,6 +465,7 @@ class SzoMondat:
     szo: Szo
     szamlalo: Szamlalo
     van_par: bool
+    helyek: Optional[int] = None   # a szó helyei a motívumban (`szo_helyei`, mint az Áttekintés „Helyek a motívumban” oszlopa; F241-D23 M1)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -509,7 +510,7 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
         if s not in szamlalok or not szamlalok[s].osszes():
             raise KapuHiba('4.6: a(z) %s szónak nincs sora az 5. szakaszban: az ág nincs portolva' % s.kod)
         van_par = s in osszevetes_modell.par_szavak
-        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par))
+        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, f.szo_helyei(s)))
         versek = tarsulas.parok_versek(s)
         if versek is None:
             tarslistak.append(Tarslista(f.szo(s), None, 0, ()))

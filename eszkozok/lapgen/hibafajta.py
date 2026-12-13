@@ -23,7 +23,7 @@ A kapu a kész lap minden sorát nézi (a Tartalomjegyzéket, a Jelmagyarázatot
     verses csoport kánoni első verse (F269, HF02). A csoportokat a hívó adja (`csoportok`); nélkülük a kapu nem talál.
 12. `NEM_ALLO_SZO` — a 4.2-es kártya helyein-mondataiban (`csoport`, `nem_idezi`, `tartomany`, `pont_nelkul`) álló vers,
     amelyben a kártya héber szava nem áll (F270, HF07). A szó állását a hívó adja (`szo_all`); nélküle a kapu nem talál.
-13. `SZO_VERSSZAM` — a 4.6 mondat (`s4.p6.szo`, `.nincs_par`, `.ures`, `.nincs_par.ures`) `n` száma nem a szó elvárt
+13. `SZO_VERSSZAM` — a 4.6 mondat (`s4.p6.szo`, `.nincs_par`, `.ures`, `.nincs_par.ures`, és ezek `.helyek` változata) `n` száma nem a szó elvárt
     versszáma: a 2. tábla soraiból, azokban a versekben, ahol a szó áll (F270, HF13/HF14/HF33). A tartomány kibontását
     (`versek`) és a szó állását (`szo_all`) a hívó adja; nélkülük a kapu nem talál.
 14. `HAMIS_MASIK` — a 4.14 hamis listájának versében a motívum egy szava áll, de a zárójel nem nevezi meg (és nem a
@@ -847,7 +847,8 @@ def _csoport_elso(cs, konyvek, csoportok):
 _KARTYA_CIM_HEBER, _KARTYA_CIM_GOROG = 's4.p2.cim.heber', 's4.p2.cim.gorog'
 _HELYEIN = ('s4.p2.helyein.csoport', 's4.p2.helyein.nem_idezi', 's4.p2.helyein.tartomany', 's4.p2.helyein.pont_nelkul')
 _KARTYA_VERS, _KARTYA_VERS_RESZ = 's4.p2.vers', 's4.p2.vers.resz'
-_LXX_SZO = ('s4.p6.szo', 's4.p6.szo.nincs_par', 's4.p6.szo.ures', 's4.p6.szo.nincs_par.ures')
+_LXX_SZO = ('s4.p6.szo', 's4.p6.szo.nincs_par', 's4.p6.szo.ures', 's4.p6.szo.nincs_par.ures',
+            's4.p6.szo.helyek', 's4.p6.szo.nincs_par.helyek', 's4.p6.szo.ures.helyek', 's4.p6.szo.nincs_par.ures.helyek')
 _NYELVI_SOR = ('s4.p9.sor.heber', 's4.p9.sor.gorog')
 _HAMIS_SOR, _HAMIS_VERS = 's4.p14.konyv_sor', ('s4.p14.vers', 's4.p14.vers.szoval')
 _MONDATOK_2 = ('e2.igehely_link', 'e2.strong', 'e2.jelentes.nincs_hozzarendeles', 'e2.jelentes.tokenenkent')

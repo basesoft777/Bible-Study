@@ -46,6 +46,7 @@ class Megfelelok:
     """A 4.13 pont. A `merheto` a legalább `KAROLI_MIN_HELY` helyen álló szavak; közülük az `allando` szavakat a
     Károli többnyire ugyanazzal a magyar szóval fordítja, a `valtozo` szavakat váltakozó szavakkal."""
     hely_szam: int
+    osszes_hely: int   # a motívum összes helye (a lap többi részén álló szám); a `hely_szam` ennek a Károli-szavas része
     csaladok: Tuple[Megfelelo, ...]
     merheto: Tuple[SzoMeres, ...]
     tobbi: int
@@ -394,6 +395,7 @@ def _megfelelok(sz, sorok, motivum):
     merheto = [x for x in szavankent if x[1] >= konfig.KAROLI_MIN_HELY]
     return Megfelelok(
         hely_szam=hely_szam,
+        osszes_hely=len(sorok),
         csaladok=tuple(Megfelelo(idezet(sz.alakok.idezheto(lemma)),
                                  tuple(idezet(karoli_be.szoalak(f.b, szo)) for szo in a),
                                  tuple(h)) for lemma, a, h in csaladok),

@@ -291,7 +291,9 @@ def szamol_lapon_belul(ctx):
     (c) kezi proza 'két jelentést különít el' + a lap Thayer-kartyaja 'nincs számozott jelentése'."""
     hely = []
     for lap, sorok in ctx['lapok'].items():
-        A = [i for i, s in enumerate(sorok, 1) if re.search(r'magyarul is követhetők', s)]
+        # D23 M3 (DT-F241t): a 'motivum helyein ... a teljes Karoliban' alak athidalja a ket merest, nem ellentmondas
+        A = [i for i, s in enumerate(sorok, 1) if re.search(r'magyarul is követhetők', s)
+             and not re.search(r'a motívum helyein magyarul is követhet\w+; a teljes Károliban', s)]
         B = [i for i, s in enumerate(sorok, 1) if re.search(r'nem a magyar fordítás alapján', s)]
         # v2: csak ha az A-mondat es a B-sor ugyanarra a (heber/gorog) szocsoportra vonatkozik: a ket oldal
         # nevezett idegen szavainak metszete nem ures (az A-nal csak a 'kovetheto' tagmondat, a ';' elotti resz).
@@ -336,7 +338,8 @@ def szamol_kategoria(ctx):
             if sz[i - 1] != 3 or not s.startswith('|'):
                 continue
             m = re.search(r'az?\s+(\S+) \([^)]*\) szava áll bennük, de a lánc egyik szava sem', s)
-            if m and csupasz(m.group(1)) in lanc:
+            # D23 K3 (DT-F241t): csak a 'mas szo, nem a motivum lexemaja' cimkeju sor ellentmondas
+            if m and csupasz(m.group(1)) in lanc and 'Más szó áll a versben, nem a motívum lexémája' in s:
                 hely.append((lap, i, f'{m.group(1)}: nem lanc-szo a 3.-ban, de a 4. szakasz szavai kozott', i))
                 continue
             if 'Más szó áll a versben, nem a motívum lexémája' in s:
@@ -365,7 +368,9 @@ def szamol_univerzalis(ctx):
             if m and UNIV_FUNKCIO.search(m.group(1)):
                 hely.append((lap, i, 'funkcio: univerzalis allitas', i))
         # (b) ookori fordito-tabla: 'azon versek, amelyekben a kulcsszo a heber szovegben all' + hianyzo vers a sorbol
-        bevezeto = [i for i, s in enumerate(sorok, 1) if 'a kulcsszó a héber szövegben áll' in s]
+        # D23 M5 (DT-F241t): a 'motivum helyei' bevezeto csak a motivum helyeit allitja
+        bevezeto = [i for i, s in enumerate(sorok, 1) if 'a kulcsszó a héber szövegben áll' in s
+                    and 'A vizsgált versek a motívum helyei' not in s]
         sorhibas = []
         if bevezeto and ctx['tahot'] is not None:
             strongs = {}
@@ -392,7 +397,7 @@ def szamol_univerzalis(ctx):
         #     amely a lap meghatarozasaban (az elso 12 sor) a motivum gorog szavakent all
         defin = '\n'.join(sorok[:12])
         for i, s in enumerate(sorok, 1):
-            if 'A többi szónál a szótár nem ad ilyen kapcsolatot' in s:
+            if 'A többi szónál a szótár nem ad ilyen kapcsolatot' in s or 'A többi szó szótári görög megfelelője nem tartozik' in s:
                 fejek = [j for j, t in enumerate(sorok, 1) if re.match(r'^\*\*H\d{4} — ', t)]
                 for k, j in enumerate(fejek):
                     veg = fejek[k + 1] if k + 1 < len(fejek) else j + 80
@@ -408,19 +413,32 @@ def szamol_univerzalis(ctx):
 
 
 # ---------------------------------------------------------------- 7. BDB-ROVIDITES-MAGYARAZAT
+_KANTALO = re.compile('[\u0591-\u05af\u05bd\u05bf\u05c0\u05c3-\u05c5]')
+
+
+def magyhangzos_nfd(s):
+    """A cimszo magánhangzos alakja kantalojelek (teamim, meteg, paszek) nelkul, NFD-ben: az arami al-szocikk
+    cimszava es az abbr cime magánhangzoin is elter (שֻׁם != שֵׁם), amit a mássalhangzo-váz nem lat."""
+    return _KANTALO.sub('', unicodedata.normalize('NFD', s)).replace('־', '')
+
+
 def szamol_bdb_rovidites(ctx):
     """Egy `<abbr class="rovidites" title="a címszó: X (t)">` cime nem annak a BDB-szocikknek a cimszavat adja,
-    amelyben all (a Strong-szintu cimszo kerul az al-szocikk helyere)."""
+    amelyben all (a Strong-szintu cimszo kerul az al-szocikk helyere). Arami al-szocikkben (a fejlec `· arámi`
+    jelzoje) a magánhangzos alak elteresei is talalat (azonos mássalhangzokkal is mas szo)."""
     hely = []
     for lap, sorok in ctx['lapok'].items():
         fej = None  # az aktualis szocikk (kartya vagy 'A BDB-szotar NNNN. szocikke') cimszava
+        fej_mag = None  # ugyanaz magánhangzosan, csak arami al-szocikkben
         for i, s in enumerate(sorok, 1):
             m = re.match(r'^##### H\d{4} — (\S+) \(', s)
             if m:
                 fej = csupasz_nfd(m.group(1))
-            m = re.match(r'^\*\*A BDB-szótár \d+\. szócikke · (\S+)\*\*', s)
+                fej_mag = None
+            m = re.match(r'^\*\*A BDB-szótár \d+\. szócikke · (\S+)(?: \([^)]*\))?( · arámi)?\*\*', s)
             if m:
                 fej = csupasz_nfd(m.group(1))
+                fej_mag = magyhangzos_nfd(m.group(1)) if m.group(2) else None
             m = re.match(r'^\*\*A szócikk nyelvi bevezetője\.\*\* (?:[IVX]+\. )?(?:\[)?(\S+?)(?:\])? ', s)
             if m and re.match(r'[א-ת]', csupasz_nfd(m.group(1)) or ' '):
                 fej = csupasz_nfd(m.group(1))
@@ -429,6 +447,9 @@ def szamol_bdb_rovidites(ctx):
             for t in re.findall(r'title="a címszó: (\S+) \([^)]*\)"', s):
                 if csupasz_nfd(t) != fej:
                     hely.append((lap, i, f'abbr cimszo {t} != szocikk cimszava {fej}', i))
+                    break
+                if fej_mag is not None and magyhangzos_nfd(t) != fej_mag:
+                    hely.append((lap, i, f'abbr cimszo {t} != arami szocikk cimszava (magánhangzosan) {fej_mag}', i))
                     break
     return {'tabla': None, 'lap': hely}
 

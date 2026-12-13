@@ -190,13 +190,17 @@ def rovid_mondat(ny, m, keret):
 def _szo_mondat(ny, mondat, szo_nagy):
     sz = mondat.szamlalo
     n, nev = sz.osszes(), szo_nagy(ny, mondat.szo)
+    # a szó helyeinek és verseinek száma eltér (a tartomány két verse egy hely): a mondat mindkettőt mondja (F241-D23 M1)
+    hely = '' if mondat.helyek is None or mondat.helyek == n else '.helyek'
+    kul = {'h': mondat.helyek} if hely else {}
     if not mondat.van_par:
         reszek = ((ny.s('s4.p6.resz.mas', n=sz.nincs_par + sz.eltero),) if sz.nincs_par + sz.eltero else ()) + tuple(
             ny.s(k, n=getattr(sz, m)) for k, m in _RESZ_NINCS_PAR if getattr(sz, m))
-        return (ny.s('s4.p6.szo.nincs_par', nev=nev, n=n, reszek=reszek) if reszek
-                else ny.s('s4.p6.szo.nincs_par.ures', nev=nev, n=n))
+        return (ny.s('s4.p6.szo.nincs_par' + hely, nev=nev, n=n, reszek=reszek, **kul) if reszek
+                else ny.s('s4.p6.szo.nincs_par.ures' + hely, nev=nev, n=n, **kul))
     reszek = tuple(ny.s(k, n=getattr(sz, m)) for k, m in _RESZ_PAR if getattr(sz, m))
-    return ny.s('s4.p6.szo', nev=nev, n=n, reszek=reszek) if reszek else ny.s('s4.p6.szo.ures', nev=nev, n=n)
+    return (ny.s('s4.p6.szo' + hely, nev=nev, n=n, reszek=reszek, **kul) if reszek
+            else ny.s('s4.p6.szo.ures' + hely, nev=nev, n=n, **kul))
 
 
 def _tars_elem(ny, elem):

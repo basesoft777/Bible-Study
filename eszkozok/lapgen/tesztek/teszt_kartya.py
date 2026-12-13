@@ -740,5 +740,22 @@ class KetesPont(unittest.TestCase):
         self.assertEqual(K.bizonytalan_kodok({'bizonyossag': 'ketes:jp_hatar'}), [K.BIZONYTALAN_PONT])
 
 
+class SajatCimszoAlSzocikknek(unittest.TestCase):
+    """D23 BDB-ROVIDITES-MAGYARAZAT: az al-szócikk rövidítése a saját címszavát nevezi, ha a mássalhangzók eltérnek,
+    vagy ha az al-szócikk arámi (ISTENTISZT H8034: a 9963. szócikk שֻׁם, nem a Strong-szintű שֵׁם)."""
+
+    def test_arami_azonos_massalhangzokkal_sajat_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertTrue(KL.sajat_cimszo_kell('שֻׁם', True, 'שֵׁם'))
+
+    def test_nem_arami_azonos_massalhangzokkal_strong_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertFalse(KL.sajat_cimszo_kell('שֻׁם', False, 'שֵׁם'))
+
+    def test_eltero_massalhangzok_sajat_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertTrue(KL.sajat_cimszo_kell('רָעָה', False, 'רַע'))
+
+
 if __name__ == '__main__':
     unittest.main()
