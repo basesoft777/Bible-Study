@@ -176,7 +176,7 @@ KAROLI_KULCS_ARANY = 0.5       # a kulcsszó a szó helyeinek legalább ekkora h
 KAROLI_ELOTAG_MARADEK = 3      # a kulcsszóval kezdődő szóalak egyezik, ha utána legfeljebb ennyi betű áll
 KAROLI_OLVADAS_MIN = 3         # a ritkább szótári alak a legalább ennyi betűs gyakoribb alakba olvad
 KAROLI_CSALAD_MIN = 5          # a ragozott maradék a legalább ennyi betűs szótári alakba olvad (szócsalád)
-KAROLI_HAMIS_NYITVA = 10       # a hamis párhuzam listája ennyi versig nyitva áll, fölötte lenyíló
+KAROLI_HAMIS_NYITVA = 5        # a hamis párhuzam listája ennyi versig nyitva áll, fölötte összegző mondat és lenyíló (F241 D23, DT-F241y)
 
 # 4.7 (Megfelelők a másik nyelven): a híd mondatában ennyi igehely áll; a görög szócsalád előtagjai és a tő hossza
 HID_HELYEK = 4

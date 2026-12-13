@@ -20,7 +20,7 @@ from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szamitas.szotari_tipusok import Szo
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, SzovegHiba, idezet, prov, prov_fuz
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz
 
 
 @dataclasses.dataclass(frozen=True)
@@ -120,16 +120,6 @@ def _komb(sor):
 def _kombinaciok(sorok):
     """A sorok különböző Strong-kombinációi, a Strong-számok rendjében."""
     return sorted({_komb(s) for s in sorok if s.strongok}, key=lambda k: sorted(k))
-
-
-def _szovetseg_egyezik(kombinacio, ujszovetsegi):
-    """A kombináció saját szövetségének verse-e: a csupa héber csak az ószövetségi, a csupa görög csak az
-    újszövetségi; a vegyes mindkettő (F270, HF11)."""
-    if all(x.startswith('H') for x in kombinacio):
-        return not ujszovetsegi
-    if all(x.startswith('G') for x in kombinacio):
-        return ujszovetsegi
-    return True
 
 
 class _Szamolo:
@@ -299,36 +289,28 @@ class _Szamolo:
                 ki.append((s, hiany, frozenset(szavak)))
         return sorted(ki, key=lambda x: self.vers_kulcs(x[0].igehely))
 
-    def _ujszovetsegi_vers(self, vers_kod):
-        """Igaz, ha a Károli-kulcsú vers újszövetségi. A Károli-kulcs könyve a lap alakján át fordul a B63 táblára (a
-        `Sir` így `JSir`); ismeretlen könyv BemenetHiba a verskóddal (nem nyeljük le csendben)."""
-        konyvek = self.f.konyvek
-        try:
-            return konyvek.ujszovetsegi(konyvek.lap_igehely(Igehely(vers_kod)).konyv)
-        except (bemenet.BemenetHiba, SzovegHiba) as hiba:
-            raise bemenet.BemenetHiba('4.14: a(z) %s Károli-vers könyve nem ismert a B63 táblában (%s)'
-                                      % (vers_kod, hiba)) from None
-
     def hamis(self, sorok, kulcs):
         """[(vers-kód, [a versben álló másik motívumszó Strong-kódja])]: a motívumon kívüli Károli-vers, amelyben
         valamely kombináció minden kulcsszava áll, de egyik kombináció sem teljes (F270, HF11).
 
-        - A kombináció kulcsszava csak a saját szövetsége versein mér: a csupa héber (`H`) kombináció csak az
-          ószövetségi, a csupa görög (`G`) csak az újszövetségi versen; a vegyes kombináció mindkettőn.
+        - A kulcsszavak az együtt kereső olvasó alapján, a Károli teljes szövegén keresnek (`egyutt_versek`, a
+          `kereso_be.KeresoIndex.versek`); szövetségi szűrés nincs (F241 D23, DT-F241w: a hamis párhuzam és az együtt
+          keresés találata azonos alapú).
         - A „másik szó”: a motívum összes szava (nem csak a kulcsszavas kombinációké) a vers Strong-számai közül,
           kivéve azoknak a kombinációknak a tagjait, amelyek a verset kiváltották (minden kulcsszavuk áll a
           versben)."""
         tahot, tagnt = szavak_be.b08_tahot(self.b), szavak_be.b09_tagnt(self.b)
         sajat = {vers.kod for s in sorok for vers in self.karoli.versek(s.igehely)}
         motivum_szavai = set().union(*_kombinaciok(sorok))
+        kereso = self.kereso()
+        kodok = [kod for kod, _szoveg in self.karoli.mind()]   # a sorszám a fordítás rendje (`KeresoIndex`)
+        kombo_versek = {k: egyutt_versek({k: v}, kereso.versek) for k, v in kulcs.items()}
         ki = []
-        for vers_kod, szoveg in self.karoli.mind():
+        for n in sorted(set().union(*kombo_versek.values())):
+            vers_kod = kodok[n]
             if vers_kod in sajat:
                 continue
-            ujszov = self._ujszovetsegi_vers(vers_kod)
-            kivaltok = [k for k, v in kulcs.items() if not self.hianyzo(szoveg, v) and _szovetseg_egyezik(k, ujszov)]
-            if not kivaltok:
-                continue
+            kivaltok = [k for k, versek in kombo_versek.items() if n in versek]
             strongok = {t[0] for t in tahot.sorok(vers_kod)} | {t[0] for t in tagnt.sorok(vers_kod)}
             if not any(k <= strongok for k in kulcs):
                 ki.append((vers_kod, sorted((motivum_szavai & strongok) - set().union(*kivaltok))))

@@ -91,6 +91,20 @@ def kovetkezo(ny, m):
     return ny.s('s4.p14.kov', kombok=kombok, talalat=m.talalat, szazalek=m.teves_szazalek)
 
 
+def _hamis_vers(ny, szo_iras, v):
+    """Egy hamis versszám a lap alakján: a motívum másik szavával, ha a versben áll."""
+    if v.szavak:
+        return ny.s('s4.p14.vers.szoval', vers=v.vers, szavak=tuple(szo_iras(ny, szo) for szo in v.szavak))
+    return ny.s('s4.p14.vers', vers=v.vers)
+
+
+def _hamis_peldak(ny, szo_iras, konyvek):
+    """A hamis párhuzam első `KAROLI_HAMIS_NYITVA` verse kánoni sorrendben (az összegző mondat példái)."""
+    versek = [v for konyv in konyvek for v in konyv.versek]
+    return tuple(ny.s('s4.p14.hamis.pelda.szoval', hely=v.vers, szavak=tuple(szo_iras(ny, szo) for szo in v.szavak))
+                 if v.szavak else ny.s('s4.p14.hamis.pelda', hely=v.vers) for v in versek[:konfig.KAROLI_HAMIS_NYITVA])
+
+
 def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
     nevek = tuple(ny.s('s4.p14.kulcs', szo=nevelovel(k.szavak), kulcsszavak=tuple(_idezett(ny, szo) for szo in k.kulcsszavak))
@@ -104,6 +118,9 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     # törzsben áll; a bevezető a hiányt mondja ki, és a hamis párhuzamnál a csak itt álló mögött-adatot adja
     if not m.rejtett:
         mondatok.append(ny.s('s4.p14.rejtett.nincs'))
+    if m.hamis_szam > konfig.KAROLI_HAMIS_NYITVA:   # az első versek példaként, a teljes lista a lenyílóban (F241 D23, M7)
+        mondatok.append(ny.s('s4.p14.hamis.osszegzo', n=m.hamis_szam,
+                             peldak=_hamis_peldak(ny, szo_iras, m.hamis)))
     if m.hamis_szam and m.mogott:
         mondatok.append(ny.s('s4.p14.hamis.lelet', mogott=tuple(
             ny.s('s4.p14.mogott', idezett=_idezett(ny, g.kulcsszo), eredeti=nevelovel((g.szo,)), db=g.versek)
@@ -139,8 +156,7 @@ def parhuzam(iro, ny, szakasz, modell, keret, szo_iras, szo_nevelovel):
             iro.sor(SUMMARY_NYIT, ny.s('s4.p14.lista_cim', n=m.hamis_szam), SUMMARY_ZAR)
             iro.ures()
         for konyv in m.hamis:
-            versek = tuple(ny.s('s4.p14.vers.szoval', vers=v.vers, szavak=tuple(szo_iras(ny, szo) for szo in v.szavak))
-                           if v.szavak else ny.s('s4.p14.vers', vers=v.vers) for v in konyv.versek)
+            versek = tuple(_hamis_vers(ny, szo_iras, v) for v in konyv.versek)
             iro.sor(ny.s('s4.p14.konyv_sor', konyv=konyv.elso, versek=versek, db=len(konyv.versek)))
         iro.ures()
         if hosszu:

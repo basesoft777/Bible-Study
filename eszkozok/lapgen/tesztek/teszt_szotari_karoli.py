@@ -151,7 +151,7 @@ class ALapon(unittest.TestCase):
 
     def test_a_hamart_szamai(self):
         """A HAMART-lap ismert számai (a jóváhagyott lap szerint): 23 szócsalád (F270, HF26: a motívum szavához nem
-        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2067 hamis párhuzam (F241-D20 B55: 2066 → 2067, az 5Móz 31:4 „földjökkel”)
+        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2066 hamis párhuzam
         (F270, HF11: a héber kulcsszó csak ószövetségi versen mér; előtte 2310).
         F241 D19 (K36, HF95): 22 szócsalád — az „elveszessek” szótári alakja „elveszt”, így az „elvesztésére”
         családjába olvad (előtte 23)."""
@@ -162,7 +162,11 @@ class ALapon(unittest.TestCase):
         # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
-        self.assertIn('<summary>A 2067 vers</summary>', szoveg14)
+        # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289;
+        # M7 (DT-F241y): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
+        self.assertIn('<summary>A 2289 vers</summary>', szoveg14)
+        self.assertIn('A Károliban 2289 vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata '
+                      'nem; például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)
 
 
 class SzamitasSzabalyai(unittest.TestCase):

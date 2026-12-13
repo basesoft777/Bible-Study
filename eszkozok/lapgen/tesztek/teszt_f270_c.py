@@ -6,6 +6,7 @@ C-3 (F241-K9 1.) a 4.14 következtető mondatának számai az együtt kereső ol
 
 Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_c
 """
+import dataclasses
 import sys
 import unittest
 from types import SimpleNamespace
@@ -17,6 +18,7 @@ from lapgen.szamitas import szocikkek as SZ
 from lapgen.szamitas import szotari_karoli as SK
 from lapgen.bemenet.karoli_kereso import KeresoIndex
 from lapgen.megjelenites.md import szotari_karoli as MK
+from lapgen.megjelenites.md.szocikkek import szo_iras, szo_nevelovel
 from lapgen.szoveg import Igehely, MotivumId, kiiras
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -192,6 +194,42 @@ class C3_EgyuttKereses(unittest.TestCase):
         szoveg = kiiras(MK.kovetkezo(bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER)), SK._parhuzam(sz, sorok))).szoveg
         self.assertIn('együtt keres („hív” és „segítségül”, ill. „név”, „hív” és „segítségül”)', szoveg)
         self.assertEqual(szoveg.count('„név”'), 1, szoveg)
+
+
+class C4_HamisOsszegzo(unittest.TestCase):
+    """F241 D23 M7 (DT-F241y): a 4.14 bevezetője 5 vers fölött összegző mondatot ad (a vers száma és legfeljebb 5
+    példa kánoni sorrendben); 5 versig a mai tételes megjelenítés marad."""
+
+    @staticmethod
+    def _bevezeto(hamis_szam):
+        sz, sorok = _valodi('ISTENTISZT-001')
+        m = dataclasses.replace(SK._parhuzam(sz, sorok), hamis_szam=hamis_szam)
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+        return kiiras(MK._bevezeto(ny, 4, m, szo_iras, szo_nevelovel, 14)).szoveg, m
+
+    def test_ot_versig_nincs_osszegzo(self):
+        szoveg, _m = self._bevezeto(5)
+        self.assertNotIn('vers van, amelyben a magyar kulcsszó', szoveg)
+
+    def test_ot_vers_fole_osszegzo_ot_peldaval(self):
+        szoveg, m = self._bevezeto(6)
+        self.assertIn('A Károliban 6 vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata '
+                      'nem; például ', szoveg)
+        resz = szoveg.split('például ', 1)[1].split('. **Hamis párhuzam** (', 1)[0]
+        elso = [v for k in m.hamis for v in k.versek][:5]
+        self.assertGreaterEqual(resz.count(", "), 3, resz)
+        self.assertEqual(resz.count(' és '), 1, resz)
+        for v in elso:
+            self.assertIn(v.vers.kod, resz)
+        # a mai „leggyakrabban” mondat változatlanul utána áll
+        self.assertIn('mögött leggyakrabban', szoveg.split(resz, 1)[1])
+
+    def test_az_ures_mogott_nev_nem_ad_mondatot(self):
+        """A „név” kulcsszó mögött-listája üres: a modell nem sorolja fel, a mondat nem hibás és nem üres."""
+        szoveg, m = self._bevezeto(18)
+        self.assertNotIn('a „név” mögött', szoveg)
+        self.assertIn('a „hív” mögött leggyakrabban', szoveg)
+        self.assertNotIn('; .', szoveg)
 
 
 if __name__ == '__main__':
