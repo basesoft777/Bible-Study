@@ -12,7 +12,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import push_or as po  # noqa: E402
 
-SAJAT = lambda wd: 'claude/saját-ág'  # noqa: E731
+SAJAT = lambda wd: 'claude/x'  # noqa: E731
 MAIN = lambda wd: 'main'  # noqa: E731
 
 
@@ -35,7 +35,7 @@ class Push(unittest.TestCase):
         self.assertIsNotNone(v('git push -u origin HEAD:release'))
 
     def test_sajat_ag_atmegy(self):
-        self.assertIsNone(v('git push origin claude/push-sajat-ag'))
+        self.assertIsNone(v('git push origin claude/x'))
         self.assertIsNone(v('git push -u origin claude/x'))
         self.assertIsNone(v('git push origin HEAD:claude/x'))
         self.assertIsNone(v('git push origin HEAD'))
@@ -80,6 +80,42 @@ class Push(unittest.TestCase):
     def test_hibanal_atenged(self):
         self.assertIsNone(v('git push origin "main', SAJAT))
         self.assertIsNone(v('git push', lambda wd: None))
+
+    def test_plusz_refspec_bukik(self):
+        self.assertIsNotNone(v('git push origin +claude/x'))
+        self.assertIsNotNone(v('git push origin +HEAD:claude/x'))
+
+    def test_prune_bukik(self):
+        self.assertIsNotNone(v('git push --prune origin claude/x'))
+
+    def test_masik_claude_ag_bukik(self):
+        self.assertIsNotNone(v('git push origin HEAD:claude/masik'))
+        self.assertIsNotNone(v('git push origin claude/masik'))
+        self.assertIsNone(v('git push origin claude/x'))
+
+    def test_git_exe_es_abszolut_ut(self):
+        self.assertIsNotNone(v('git.exe push origin main'))
+        self.assertIsNotNone(v('/usr/bin/git push origin main'))
+        self.assertIsNotNone(v('C:/Program Files/Git/cmd/git.exe push origin main'))
+        self.assertIsNotNone(v('"C:\\Program Files\\Git\\cmd\\git.exe" push origin main', ps=True))
+        self.assertIsNone(v('git.exe push origin claude/x'))
+
+    def test_shell_belseje(self):
+        self.assertIsNotNone(v('bash -c "git push origin main"'))
+        self.assertIsNotNone(v("sh -c 'cd /d/x && git push --force origin claude/x'"))
+        self.assertIsNotNone(v('powershell -Command "git push origin main"', ps=True))
+        self.assertIsNotNone(v('pwsh -NoProfile -Command "git push origin master"', ps=True))
+        self.assertIsNone(v('bash -c "git push origin claude/x"'))
+
+    def test_alias(self):
+        self.assertIsNotNone(v('git -c alias.x=push x origin main'))
+        self.assertIsNone(v('git -c alias.x=push x origin claude/x'))
+
+    def test_push_option_ertek_nem_remote(self):
+        self.assertIsNone(v('git push -o ci.skip origin claude/x'))
+        self.assertIsNone(v('git push --push-option ci.skip origin claude/x'))
+        self.assertIsNone(v('git push -o ci.skip'))
+        self.assertIsNotNone(v('git push -o ci.skip origin main'))
 
     def test_hook_bemenet(self):
         be = json.dumps({'tool_name': 'Bash', 'tool_input': {'command': 'git push origin main'}}).encode()
