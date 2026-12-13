@@ -92,9 +92,17 @@ def main():
         alap = {(s[0], s[1]): (s[2] if len(s) > 2 else '') for s in tsv(a.alap)[1:]}
     it = itelet()
     hu = {(st, sz): h for st, sz, j, h, _kk in sorok}
-    db = dict(hiba_ures=0, hiba_pontos=0, hiba_resz=0, hiba_elter=0, forditott=0, kivul_valtozott=0,
-              nem_reszlet=0, uj_glossza=0, eltunt_glossza=0)
+    db = dict(hiba_ures=0, hiba_pontos=0, hiba_resz=0, hiba_elter=0, hiba_arany_nelkul=0, forditott=0, kivul_valtozott=0,
+              belul_valtozott=0, nem_reszlet=0, uj_glossza=0, eltunt_glossza=0, kiesett_alapbol=0, uj_kulcs=0)
     sorlista = []
+    # a mérés kulcskészlete az alap és a mai kulcsok uniója: az alapból kieső sor glosszavesztése is látszik (külső bírálat 9.)
+    for k in sorted(set(alap) - set(ki)):
+        db['kiesett_alapbol'] += 1
+        sorlista.append(('KIESETT_ALAPBOL', k, '', alap[k]))
+    if alap:
+        for k in sorted(set(ki) - set(alap)):
+            db['uj_kulcs'] += 1
+            sorlista.append(('UJ_KULCS', k, ki[k], ''))
     for k, g in ki.items():
         if g and not KL.reszletek(g[:-1] if g.endswith('…') else g, hu[k]):
             db['nem_reszlet'] += 1
@@ -113,10 +121,18 @@ def main():
                 sorlista.append(('KIVUL_VALTOZOTT', k, g, regi))
             continue
         ite, arany = t
+        # az ítélettáblán belüli sor változása az alaphoz képest is listázódik (az arany-egyezés a romlást nem mutatja:
+        # külső bírálat 1. és 8.)
+        if regi is not None and regi != g:
+            db['belul_valtozott'] += 1
+            sorlista.append(('BELUL_VALTOZOTT:' + ite, k, g, regi))
         if ite == 'hiba':
             if not g:
                 db['hiba_ures'] += 1
                 sorlista.append(('HIBA_URES', k, '', arany))
+            elif not norm(arany):
+                db['hiba_arany_nelkul'] += 1           # az üres arany nem adhat részleges egyezést (külső bírálat 10.)
+                sorlista.append(('HIBA_ARANY_NELKUL', k, g, ''))
             elif norm(g) == norm(arany):
                 db['hiba_pontos'] += 1
             elif norm(g) in norm(arany) or norm(arany) in norm(g):
