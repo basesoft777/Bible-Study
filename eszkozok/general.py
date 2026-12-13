@@ -1971,7 +1971,7 @@ def main():
             from lapgen import fo as lapgen_fo
             import gepsor   # a lapgenerálás (3–4 GB) a gép közös sorában (MUNKAMENET „Menet-ellenőrzés” 5. pont)
             print('--- cél: %s ---' % cel)
-            with gepsor.Sor('general.py --cel %s --id %s (%s)' % (cel, args.id or 'mind', ROOT)):
+            with gepsor.Sor('general.py --cel %s --id %s (%s)' % (cel, args.id or 'mind', ROOT), fej_kotes=False):   # DT-F296: a lapot a munkafa tartalma adja, nem a HEAD
                 vegso_kod = max(vegso_kod, lapgen_fo.futtat(ROOT, args.id, args.kimenet, args.mod))
             continue
 

@@ -1013,7 +1013,11 @@ def main():
     ap.add_argument('--helyi-lapgen', action='store_true',
                     help='a lapgen-tesztsort a helyi (Windows-) gépen is futtatja (alapból megáll, és a VPS-re utal)')
     ap.add_argument('--ci-egyezes', action='store_true', help='csak a lépéslista és a workflow egyezését ellenőrzi')
+    ap.add_argument('--fej-kotes-nelkul', action='store_true',
+                    help='a gép sorában a jegy nem köti magát a munkakönyvtár HEAD-jéhez (különben elmozdult fejnél kilép: kód 4)')
     args = ap.parse_args()
+    if args.fej_kotes_nelkul:
+        os.environ['PARDES_SOR_FEJ_KOTES_NELKUL'] = '1'
 
     if args.ci_egyezes:
         hibak = ci_egyezes()
@@ -1023,7 +1027,12 @@ def main():
             return 1
         print('RENDBEN: a push_elott.py lépéslistája és a workflow egyezik.')
         return 0
-    return sorban(args)
+    import gepsor
+    try:
+        return sorban(args)
+    except gepsor.ElavultFej as exc:
+        print(str(exc), file=sys.stderr)
+        return gepsor.ELAVULT_FEJ_KOD
 
 
 def sorban(args):
@@ -1062,7 +1071,22 @@ def sorban(args):
 def lap_sor(nev, kizarolagos=False):
     """A lapot generáló lépés sora (a teljes kapuban már sorban áll: akkor nem csinál semmit). A lapgen-tesztsor `kizarolagos`."""
     import gepsor
-    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT), kizarolagos=kizarolagos)
+    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT), kizarolagos=kizarolagos, fej_kotes=False)   # DT-F296: a futás közbeni fejmozdulás a futót nem szakítja meg; a zöld jegyzés előtti fej-őr védi
+
+
+def zold_jegyez(zold, lepes_eredmeny, fej, ma_fej_git):
+    """A zöld jegyzés frissítése a kapu végén (F223). DT-F296: ha a fej futás közben elmozdult (`ma_fej_git`: a `git('rev-parse', 'HEAD')`
+    eredménye), a kapu nem szakad meg, de nem jegyez (a zöld a mozdulás előtti fejhez tartozna), és egy sort ír. Visszaad: jegyzett-e."""
+    rc_fej, ma_fej, _ = ma_fej_git
+    if rc_fej == 0 and ma_fej and ma_fej != fej:
+        print('a fej futás közben elmozdult: %s → %s; zöld jegyzés nem történt' % (fej[:9], ma_fej[:9]))
+        return False
+    for l, ok in lepes_eredmeny.items():
+        if ok:
+            zold[l] = fej
+        else:
+            zold.pop(l, None)
+    return True
 
 
 def kapu(args):
@@ -1337,11 +1361,7 @@ def kapu(args):
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad
     if zold_ut and not args.lepes and not args.gyors and not nem_commitolt:
-        for l, ok in lepes_eredmeny.items():
-            if ok:
-                zold[l] = fej
-            else:
-                zold.pop(l, None)
+        zold_jegyez(zold, lepes_eredmeny, fej, git('rev-parse', 'HEAD'))
         try:
             zold_ment(zold_ut, zold)
         except OSError as exc:
