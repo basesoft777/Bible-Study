@@ -19,7 +19,7 @@
 - a session modellje és minimális ablaka szerepenként (a szerkesztő, 2026-12-13) → `eszkozok/modell_szerepek.json` (az egy hely); gép: a `start_session` előtti hook `eszkozok/modell_szerep_or.py` (teszt: `eszkozok/teszt_modell_szerep_or.py`);
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
-- session-üzenet az orkesztrátornak (első szó `ÁLLAPOT:`/`KÉSZ:`/`KÉRDÉS:`, 2/2/6 sor; a szerkesztő, 2026-12-13) → `MUNKAMENET.md` „Koordinációs munkafolyamat”, indok: `CSAPDAK.md` „Üzenetforgalom” (gépi kapu nincs);
+- session-üzenet az orkesztrátornak (első szó `ÁLLAPOT:`/`KÉSZ:`/`KÉRDÉS:`, 2/2/6 sor; a szerkesztő, 2026-12-13) → `MUNKAMENET.md` „Koordinációs munkafolyamat (F296)”, indok: `CSAPDAK.md` „Üzenetforgalom” (gépi kapu nincs);
 - a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;
 - új dataset, licenc → `Rendszerfejlesztesi_playbook.md` 2. pont; rendszer-átalakítás → `ATALAKITASI_TERV.md.md` (fázisok: 6. szakasz).
 
