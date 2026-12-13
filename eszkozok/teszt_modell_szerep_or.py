@@ -156,6 +156,12 @@ class ModellSzerep(unittest.TestCase):
         self.assertIsNone(ms.vizsgal(ork, 'opus', sz, None, 'high')[0])
         self.assertIn('effort: "high"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
 
+    def test_effort_deny_nincs_idezet(self):
+        """F241: az általános effort-deny a táblából hivatkozik az effort_min-re, szerkesztői idézet nélkül."""
+        u, _ = ms.feldolgoz(be('Orkesztrátor · indult x', 'opus', effort='low'))
+        self.assertIn('`effort_min`-je: high', u)
+        self.assertNotIn('Oreksztrátor mindig', u)
+
     def test_fork_effort_min_deny(self):
         """F241: `context: "fork"` + effort-minimumos szerep: deny (a fork az effortot figyelmen kívül hagyja); szerepfüggetlen szöveg."""
         ork = 'Orkesztrátor · indult x'

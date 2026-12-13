@@ -42,7 +42,7 @@ def betolt(ut=TABLA, szigoru=True):
     with open(ut, encoding='utf-8') as f:
         t = json.load(f)
     for sz in t['szerepek'] if szigoru else ():
-        if sz.get('effort_min') is not None and str(sz['effort_min']).lower() not in EFFORT_SOR:
+        if sz.get('effort_min') is not None and str(sz['effort_min']).strip().lower() not in EFFORT_SOR:
             raise ValueError('érvénytelen effort_min a „%s” szerepnél: %r' % (sz.get('szerep'), sz['effort_min']))
     return t['szerepek'], {k: v for k, v in t.get('modell_ablak', {}).items() if not k.startswith('_')}
 
@@ -92,11 +92,11 @@ def effort_hiba(sz, effort, context=None):
     e = str(effort).strip().strip('"\'').strip().lower() if isinstance(effort, str) else ''
     if e in EFFORT_SOR and EFFORT_SOR.index(e) >= EFFORT_SOR.index(minimum):
         return None
-    return ('A „%s” szerep effortja legalább `%s` (eszkozok/modell_szerepek.json „effort_min”; a szerkesztő, 2026-12-13: „Oreksztrátor mindig high.”); '
+    return ('A „%s” szerep effortja legalább `%s` (a szerep `effort_min`-je: %s, eszkozok/modell_szerepek.json); '
             'a hívás `effort` mezője %s. Teendő: add meg `effort: "%s"` (vagy nagyobbat: %s), és hívd újra. A start_session effortja legfeljebb '
             'a hívó sessioné lehet: ha a hívó session effortja kisebb, előbb `set_session_effort self %s`. Az `effort` csak `context: "fresh"` '
             'indításnál adható (fork-indításnál nem), ezért effort-minimumos szerep csak fresh-sel indul.'
-            % (sz['szerep'], minimum, 'hiányzik' if not e else '„%s”' % effort, minimum, ' / '.join(EFFORT_SOR[EFFORT_SOR.index(minimum) + 1:]), minimum))
+            % (sz['szerep'], minimum, minimum, 'hiányzik' if not e else '„%s”' % effort, minimum, ' / '.join(EFFORT_SOR[EFFORT_SOR.index(minimum) + 1:]), minimum))
 
 
 def vizsgal(cim, modell, szerepek, ablakok=None, effort=None, context=None):

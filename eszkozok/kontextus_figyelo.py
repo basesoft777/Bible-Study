@@ -231,8 +231,8 @@ def ablak_tabla():
 
 def tabla_sor(modell, ablak=None):
     """(ablak vagy None, tömörítési arány) a tábla modellsorából; nincs sor: (None, alap arány). F296: ha a sor
-    `tomorites_arany_1m` mezőt ad és az ablak legalább 1 millió, az az arány (mért 2026-12-13: Opus 1 milliós ablak,
-    tömörítés kb. 97%-nál; a 0,92 a 400 ezres ablak mért aránya, ott marad)."""
+    `tomorites_arany_1m` mezőt ad, vagy a táblának `alap_tomorites_arany_1m` értéke van, és az ablak legalább 1 millió, az az
+    arány minden modellre (mért 2026-12-13: Opus 1 milliós ablak, tömörítés kb. 97%-nál); a 0,92 a 400 ezres ablak mért aránya, ott marad."""
     _, tom, _, modellek = ablak_tabla()
     nagy = _json(ABLAK_TABLA).get('alap_tomorites_arany_1m')  # ismeretlen modellre 1 milliós ablakon (mért 2026-12-13: 97%)
     try:
