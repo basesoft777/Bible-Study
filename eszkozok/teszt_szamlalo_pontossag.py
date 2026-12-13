@@ -112,6 +112,12 @@ class SorEllenorzes(unittest.TestCase):
         m = SP.meres_sorai(meres_tsv(SP.VALODI, SP.VALODI, SP.VALODI))
         t = SP.sor_ellenorzes(self._sor(utana='3', pontossag='1.00'), m)
         self.assertEqual(t, [(SP.FIGYELMEZTETES, 'OK-A: kis minta (n=3 < 10)')])
+        self.assertEqual(SP.FIGYELMEZTETES, 'FIGYELMEZTETES')   # a kapukeret szintneve (ellenorzes/kozos.py)
+
+    def test_tobb_okot_fedo_meres(self):
+        szoveg = meres_tsv(*[SP.VALODI] * 10) + '\t'.join(('L', '99', 'OK-B', SP.ALPOZITIV, '-', 'b')) + '\n'
+        self.assertEqual(self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='1.00'),
+                                                       SP.meres_sorai(szoveg))), [])
 
     def test_kuszob_nincs_elesitve(self):
         m = SP.meres_sorai(meres_tsv(*([SP.VALODI] * 5 + [SP.ALPOZITIV] * 5)))
@@ -186,6 +192,19 @@ class Kapu(unittest.TestCase):
         a = self._commit({SP.HIBAOKOK: tabla(UJ_FEJ), 'naplok/m.tsv': meres_tsv(SP.VALODI)})
         b = self._commit({SP.HIBAOKOK: tabla(UJ_FEJ, ok_sor(utana='1', pontossag='1.00', meres='naplok/m.tsv'))})
         self.assertIn('nem szerepel a diffben', self._hibak(a, b)[0][3])
+
+    def test_torolt_merofajl(self):
+        a = self._commit({SP.HIBAOKOK: tabla(UJ_FEJ), 'naplok/m.tsv': meres_tsv(SP.VALODI)})
+        self._git('rm', '-q', 'naplok/m.tsv')
+        b = self._commit({SP.HIBAOKOK: tabla(UJ_FEJ, ok_sor(utana='1', pontossag='1.00', meres='naplok/m.tsv'))})
+        self.assertIn('hiányzik a mérő TSV', self._hibak(a, b)[0][3])
+
+    def test_ekezetes_merofajl(self):
+        a = self._alap()
+        b = self._commit({SP.HIBAOKOK: tabla(UJ_FEJ, ok_sor(utana='10', pontossag='1.00',
+                                                             meres='naplok/mérés_á.tsv')),
+                          'naplok/mérés_á.tsv': meres_tsv(*[SP.VALODI] * 10)})
+        self.assertEqual(self._hibak(a, b), [])
 
     def test_rossz_meres_mezo(self):
         a = self._alap()

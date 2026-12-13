@@ -785,3 +785,21 @@ class Ujraalapozas(unittest.TestCase):
             f.write('változás\n')
         with self.assertRaises(R.MerceHiba):
             self.U.tiszta_munkafa(g)
+
+    def test_generalas_az_uj_generatorral(self):
+        """Az alapút (`--uj` nélkül) az új lapgenerátort hívja (`--cel lexikon2`): a `lexikon` a nem átállt motívumra a
+        régi generátor, amely olvasási naplót nem ír (a független ellenőr lelete, F241-K57)."""
+        import subprocess
+        hivas = []
+
+        class _Kesz:
+            returncode = 0
+
+        eredeti = subprocess.run
+        subprocess.run = lambda args, **kw: hivas.append(args) or _Kesz()
+        try:
+            cel = self.U.general(self.repo.gyoker, 'PROBA-001', self.uj)
+        finally:
+            subprocess.run = eredeti
+        self.assertEqual(hivas[0][2:], ['--cel', 'lexikon2', '--id', 'PROBA-001', '--kimenet', self.uj])
+        self.assertEqual(cel, os.path.join(self.uj, 'lexikon'))

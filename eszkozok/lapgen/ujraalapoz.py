@@ -6,7 +6,7 @@ Mit csinál:
 1. **Tiszta munkafa.** Piszkos munkafán (`git status --porcelain` nem üres) megáll: a hash-ek a commitolt állapotot
    rögzítik, a fejléc `forras=` mezője ezt a commitot nevezi meg.
 2. **Újragenerálás olvasási naplóval.** `--uj` nélkül a lapot repón kívüli ideiglenes könyvtárba generálja
-   (`general.py --cel lexikon`, a gép sorában); `--uj`-val egy kész kimenetet olvas (`<ID>_olvasasi_naplo.tsv` a lap
+   (`general.py --cel lexikon2`, az új lapgenerátor, a gép sorában); `--uj`-val egy kész kimenetet olvas (`<ID>_olvasasi_naplo.tsv` a lap
    mellett).
 3. **A referencia-tábla** (`naplok/F218_referencia.tsv`) újraírva: a `referencia` sorok a jóváhagyott lap
    (`lexikon/<ID>_{TUDOMANYOS,KIZARASOK}.md`) hash-ei — ez az ismert állapot; a `bemenet` sorok az olvasási naplóból,
@@ -40,7 +40,10 @@ if _ESZKOZOK not in sys.path:
 
 from lapgen import regresszio as R  # noqa: E402
 
-GENERALO_CEL = 'lexikon'   # a `general.py --cel lexikon` kimenete a `<kimenet>/lexikon/` alá kerül (konfig.CEL_NEV)
+GENERALO_CEL = 'lexikon'   # a generátor kimenete a `<kimenet>/lexikon/` alá kerül (konfig.CEL_NEV)
+# `lexikon2`, nem `lexikon`: a `--cel lexikon` a nem átállt motívumra (ma mind, `ATALLT_MOTIVUMOK = ()`) a régi
+# generátort futtatja, amely olvasási naplót nem ír; a `lexikon2` mindig az új lapgenerátor (general.py, F241.2)
+GENERALO_PARANCS = 'lexikon2'
 
 
 def tiszta_munkafa(gyoker):
@@ -60,7 +63,7 @@ def aktualis_commit(gyoker):
 
 def general(gyoker, motivum, cel):
     """A lap generálása repón kívüli könyvtárba olvasási naplóval; visszaadja a lap könyvtárát."""
-    p = subprocess.run([sys.executable, os.path.join(gyoker, 'eszkozok', 'general.py'), '--cel', 'lexikon',
+    p = subprocess.run([sys.executable, os.path.join(gyoker, 'eszkozok', 'general.py'), '--cel', GENERALO_PARANCS,
                         '--id', motivum, '--kimenet', cel], cwd=gyoker)
     if p.returncode != 0:
         raise R.MerceHiba('a generálás nem sikerült (kilépési kód %d)' % p.returncode)

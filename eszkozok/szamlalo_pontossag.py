@@ -52,7 +52,7 @@ KESZ = 'kesz'
 NINCS = '-'
 KUSZOB = 0.8        # javaslat; szerkesztői döntés (F241-K54), a döntésig nem élesítve
 MIN_N = 10          # javaslat; alatta csak „kis minta” jelzés
-HIBA, FIGYELMEZTETES = 'HIBA', 'FIGYELMEZTETÉS'
+HIBA, FIGYELMEZTETES = 'HIBA', 'FIGYELMEZTETES'   # a kapukeret szintnevei (ellenorzes/kozos.py Talalat)
 _MERES_RX = re.compile(r'^(?P<ut>naplok/\S+\.tsv)(?:\s+n=(?P<n>\d+))?$')
 
 
@@ -146,7 +146,8 @@ def sor_ellenorzes(ok_sor, meres_sorok, n=None, kuszob=KUSZOB, min_n=MIN_N, kusz
     tartozó csoportra szűrés nélkül: a mérés egy okra szól); `n` a `meres` mező mintaszáma."""
     ok_id = ok_sor.get('ok_id', '?')
     ki = []
-    s = szamol(meres_sorok)
+    # több okot fedő mérésnél csak az ok saját csoportja számít; ha a csoportmező nem az ok_id, a mérés egészére szól
+    s = szamol(meres_sorok, ok_id if any(r['csoport'] == ok_id for r in meres_sorok) else None)
     talalat = _talalatszam(ok_sor, n)
     if talalat is None:
         ki.append((HIBA, '%s: a találatszám nem állapítható meg (nincs `n=` és az `utana` nem egész)' % ok_id))
@@ -223,7 +224,7 @@ def ellenoriz(alap, fej, root=None, kuszob=KUSZOB, min_n=MIN_N, kuszob_eles=Fals
     if uj_fej is None or not set(UJ_OSZLOPOK) <= set(uj_fej):
         return []
     _regi_fej, regi = ok_tabla(fajl_refnel(root, alap, HIBAOKOK))
-    valtozott = set(git(root, 'diff', '--name-only', alap, fej).split())
+    valtozott = set(git(root, '-c', 'core.quotePath=false', 'diff', '--name-only', alap, fej).split('\n'))
     sorszam = {r.split('\t')[0]: i for i, r in enumerate(uj_szoveg.replace('\r\n', '\n').split('\n'), 1)}
     ki = []
     for ok_id in hatalyos_sorok(regi, uj):
@@ -236,7 +237,7 @@ def ellenoriz(alap, fej, root=None, kuszob=KUSZOB, min_n=MIN_N, kuszob_eles=Fals
         if ut not in valtozott:
             ki.append((HIBA, HIBAOKOK, n_sor, '%s: a mérő TSV (%s) nem szerepel a diffben' % (ok_id, ut)))
             continue
-        szoveg = fajl_refnel(root, fej, ut)
+        szoveg = fajl_refnel(root, fej, ut)   # a diff törölheti is: akkor a fej-állapotban nincs
         if szoveg is None:
             ki.append((HIBA, HIBAOKOK, n_sor, '%s: hiányzik a mérő TSV: %s' % (ok_id, ut)))
             continue
@@ -282,7 +283,7 @@ def main(argv=None):
         print('HIBA: %s' % hiba)
         return 2
     for sz, f, n, u in talalatok:
-        print('%s %s:%d %s' % (sz, f, n, u))
+        print('%s %s:%d %s' % ('FIGYELMEZTETÉS' if sz == FIGYELMEZTETES else sz, f, n, u))
     hiba = any(sz == HIBA for sz, _f, _n, _u in talalatok)
     print('E51: %s' % ('HIBA' if hiba else 'RENDBEN'))
     return 1 if hiba else 0
