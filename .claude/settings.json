@@ -27,16 +27,6 @@
         ]
       },
       {
-        "matcher": "Bash|PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/olvaso_ugynok_or.py\" || true",
-            "timeout": 40
-          }
-        ]
-      },
-      {
         "matcher": "Agent|Task",
         "hooks": [
           {

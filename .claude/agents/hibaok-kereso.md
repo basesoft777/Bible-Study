@@ -13,7 +13,7 @@ model: sonnet
 
 **Nincs Bash-eszközöd** (`tools: Read, Grep, Glob`): fájlt nem írhatsz, nem törölhetsz, nem mozgathatsz, parancsot nem futtathatsz. Szöveges Bash-szűrő nem biztonsági határ (3. független ellenőrzés), ezért a felület hiányzik, nem szűrt. Amihez parancs kellene (`git log -S`/`blame`, `gh pr view`, `python eszkozok/teszt_futtat.py …`), azt **a hívó futtatja, és a kimenetet beadja**; te `Read`-del, `Grep`-pel és `Glob`-bal olvasod a repó fájljait és a beadott kimenetet. Ha a lánc egy szintje parancs nélkül nem követhető, az a „Nem mérve” sorba kerül, és megnevezed a hívónak, melyik parancs kimenete kellene (pontos parancsszöveggel).
 
-Az `eszkozok/olvaso_ugynok_or.py` hook a más csak-olvasó ügynökökre és a véletlen hibákra szóló őr (`eszkozok/modell_szerepek.json` „csak_olvaso_ugynokok”), nem a te védelmed. Indok: 2026-12-13-án egy általános alágens tévesen `rm -rf /mnt`-et írt (az engedélyező, auto mód megállította). **Ha a feladat megoldása íráshoz jutna, megállsz**, és jelented, mit írna a hívó.
+Indok: 2026-12-13-án egy általános alágens tévesen `rm -rf /mnt`-et írt (az engedélyező, auto mód megállította). **Ha a feladat megoldása íráshoz jutna, megállsz**, és jelented, mit írna a hívó.
 
 TSV-t `split('\t')`-tel olvasol (`csv` modul nem); a magyar, héber vagy görög szöveget `Read`-del és `Grep`-pel kezeled.
 
