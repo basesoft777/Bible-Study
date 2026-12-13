@@ -14,6 +14,7 @@ from unittest import mock
 import kozos  # noqa: F401  (az útvonalat állítja be)
 from lapgen import bemenet, hibafajta
 from lapgen.bemenet import kartya as K
+from lapgen.bemenet.karoli_kereso import KeresoIndex
 from lapgen.bemenet.konyvek import Konyvek
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
@@ -110,17 +111,20 @@ class B_SajatItelet(unittest.TestCase):
 
 
 class C_HamisParhuzam(unittest.TestCase):
-    def _szamolo(self, versek, strongok):
+    """A hamis párhuzam a Károli teljes szövegén keres, az együtt kereső olvasó alapján (F241 D23, DT-F241w): a
+    kombináció kulcsszavai a `KeresoIndex.versek` találatainak metszetei, szövetségi szűrés nélkül."""
+
+    def _szamolo(self, versek, kulcsszavak):
         sz = object.__new__(SK._Szamolo)
         sz.f = SimpleNamespace(konyvek=bemenet.b63_konyvek(bemenet.Bemenet(kozos.GYOKER)))
         sz.b = None
         sz.karoli = SimpleNamespace(mind=lambda: list(versek.items()), versek=lambda h: (h,))
-        sz.hianyzo = lambda szoveg, kulcsszavak: [k for k in kulcsszavak if k not in szoveg]
-        self._strongok = strongok
+        index = KeresoIndex({k: {k} for k in kulcsszavak}, list(versek.items()), set())
+        sz.kereso = lambda: index
         return sz
 
     def _hamis(self, versek, strongok, kulcs, sorok):
-        sz = self._szamolo(versek, strongok)
+        sz = self._szamolo(versek, {k for v in kulcs.values() for k in v})
         tabla = SimpleNamespace(sorok=lambda kod: [(s, 0, 0, 0) for s in strongok.get(kod, ())])
         with mock.patch.object(SK.szavak_be, 'b08_tahot', return_value=tabla), \
                 mock.patch.object(SK.szavak_be, 'b09_tagnt', return_value=SimpleNamespace(sorok=lambda kod: [])):
@@ -131,19 +135,19 @@ class C_HamisParhuzam(unittest.TestCase):
         return [SimpleNamespace(igehely=Igehely('Gal 9:9'), strongok=tuple(SimpleNamespace(kod=k) for k in komb))
                 for komb in kombok]
 
-    def test_hebraj_kulcs_nem_mer_ujszovetseg_versen(self):
+    def test_hebraj_kulcs_az_ujszovetseg_versen_is_mer(self):
         kombo = frozenset({'H0001', 'H0009'})
         versek = {'Zsolt 1:1': 'a hív szó', 'Mt 1:1': 'a hív szó'}
         strongok = {'Zsolt 1:1': ['H0001'], 'Mt 1:1': ['H0001']}
         hamis = self._hamis(versek, strongok, {kombo: ['hív']}, self._sorok(kombo))
-        self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1'])
+        self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1', 'Mt 1:1'])
 
-    def test_gorog_kulcs_csak_ujszovetseg_versen(self):
+    def test_gorog_kulcs_az_oszovetseg_versen_is_mer(self):
         kombo = frozenset({'G0002', 'G0008'})
         versek = {'Zsolt 1:1': 'a kiált szó', 'Mt 1:1': 'a kiált szó'}
         strongok = {'Zsolt 1:1': ['G0002'], 'Mt 1:1': ['G0002']}
         hamis = self._hamis(versek, strongok, {kombo: ['kiált']}, self._sorok(kombo))
-        self.assertEqual([v for v, _ in hamis], ['Mt 1:1'])
+        self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1', 'Mt 1:1'])
 
     def test_vegyes_kombinacio_mindket_szovetsegen_mer(self):
         kombo = frozenset({'H0001', 'G0002'})
@@ -152,6 +156,20 @@ class C_HamisParhuzam(unittest.TestCase):
         hamis = self._hamis(versek, strongok, {kombo: ['hív']}, self._sorok(kombo))
         self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1', 'Mt 1:1'])
 
+    def test_egyutt_keres_minden_kulcsszo_kell(self):
+        """Két kulcsszavú kombináció: csak az a vers hamis, amelyben mindkettő áll (az olvasó együtt keresése)."""
+        kombo = frozenset({'H0001', 'H0009'})
+        versek = {'Zsolt 1:1': 'a hív név', 'Zsolt 1:2': 'a hív szó', 'Zsolt 1:3': 'a név'}
+        hamis = self._hamis(versek, {}, {kombo: ['hív', 'név']}, self._sorok(kombo))
+        self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1'])
+
+    def test_a_motivum_sajat_verse_es_a_teljes_kombinacio_kimarad(self):
+        kombo = frozenset({'H0001', 'H0009'})
+        versek = {'Gal 9:9': 'a hív szó', 'Zsolt 1:1': 'a hív szó', 'Zsolt 1:2': 'a hív szó'}
+        strongok = {'Zsolt 1:1': ['H0001'], 'Zsolt 1:2': ['H0001', 'H0009']}
+        hamis = self._hamis(versek, strongok, {kombo: ['hív']}, self._sorok(kombo))
+        self.assertEqual([v for v, _ in hamis], ['Zsolt 1:1'])
+
     def test_masik_szo_a_motivum_minden_szava_a_kivaltok_tagjai_nelkul(self):
         egyik, masik = frozenset({'H0001', 'H0009'}), frozenset({'H0005', 'H0006'})
         versek = {'Zsolt 1:1': 'a hív szó'}
@@ -159,12 +177,6 @@ class C_HamisParhuzam(unittest.TestCase):
         strongok = {'Zsolt 1:1': ['H0001', 'H0005']}
         hamis = self._hamis(versek, strongok, {egyik: ['hív']}, self._sorok(egyik, masik))
         self.assertEqual(hamis, [('Zsolt 1:1', ['H0005'])])
-
-    def test_ismeretlen_konyv_hibat_ad_a_verskoddal(self):
-        kombo = frozenset({'H0001', 'H0009'})
-        with self.assertRaises(bemenet.BemenetHiba) as hiba:
-            self._hamis({'Nincs 1:1': 'hív'}, {}, {kombo: ['hív']}, self._sorok(kombo))
-        self.assertIn('Nincs 1:1', str(hiba.exception))
 
 
 class D_KetszerAlloSzo(unittest.TestCase):

@@ -13,8 +13,10 @@ bemeneti réteg része; a kimenet burkolókból (idézet, kézi szöveg) és jel
 """
 import dataclasses
 import re
+import unicodedata
 from typing import Optional, Tuple
 
+import bdb_rovidites
 import szotari_glossza
 
 from lapgen.bemenet import gerinc as gerinc_be
@@ -117,6 +119,9 @@ class Kartya:
     apparatus: Tuple[AppElem, ...]
     megjegyzes: Tuple[object, ...]          # (vers, Tartomany, pontos jel Forrasszoveg)
     elavult: Tuple[str, ...] = ()           # az elavult fordítású szakaszok kulcsai (`sz<n>`; T5)
+    # F241-K55 (D23): a lap többverses helyének az a verse, amelyet a szótár nem idéz, miközben a hely másik versét
+    # idézi: (a hely, a vers); nem külön hely, a mondat a tartományt nevezi
+    nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -150,8 +155,10 @@ def _helyek_pontjai(vers_pont, szocikkek):
 class Kornyezet:
     """A kártyák közös bemenetei: a gerinc, a Károli-szöveg, a motívum versei, a könyvek, a fordítástábla."""
 
-    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None):
+    def __init__(self, b, g, karoli, motivum_versek, konyvek, forditasok, versmegf=None, hely_tartomany=None):
         self.g, self.b, self.karoli, self.konyvek, self.forditasok = g, b, karoli, konyvek, forditasok
+        # F241-K55 (D23): {a motívum többverses helyének egy verse (Károli-kulcs): a hely (Igehely, pl. Gal 3:13-14)}
+        self.hely_tartomany = dict(hely_tartomany or {})
         motivum_versek = list(motivum_versek)   # egyszer bejárható is lehet: két kereső épül belőle
         self.motivum_versek = self._szotari_alak(motivum_versek, versmegf)
         # a Thayer (görög szótár) a Károli/angol számozással idéz: ott a kereső a Károli-vers (F241.Z16, O66)
@@ -571,6 +578,32 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
     return ki
 
 
+def _massalhangzok(szo):
+    """A héber szó mássalhangzói (NFD, a pontozás nélkül): a címszavak összevetéséhez."""
+    return ''.join(c for c in unicodedata.normalize('NFD', szo or '') if 'א' <= c <= 'ת')
+
+
+def sajat_cimszo_kell(cimszo_nyers, arami, strong_cimszo):
+    """D23 BDB-ROVIDITES-MAGYARAZAT: a több szócikkes szó al-szócikkének rövidítése a saját címszavát nevezi-e, nem a
+    Strong-szintű szót: ha a mássalhangzók eltérnek, vagy az al-szócikk arámi (azonos mássalhangzókkal is más szó)."""
+    return bool(arami) or _massalhangzok(cimszo_nyers) != _massalhangzok(strong_cimszo)
+
+
+def tartomany_bontas(k, nem_idezett, versek):
+    """F241-K55 (D23; a szerkesztő, 2026-12-13: „az ajánlásod szerint”): ha a lap verstartományt listáz (Gal 3:13-14), és a
+    szótár annak csak egyik versét nem idézi, az a vers nem külön hely: kikerül a „nem idézi” felsorolásból, és a mondat a
+    tartományt nevezi. Visszaad: (a megmaradó nem idézett versek, ((a hely, a vers), …))."""
+    kihagyott = {i.kod for i in nem_idezett}
+    sima, tart = [], []
+    for i in nem_idezett:
+        h = k.hely_tartomany.get(i.kod)
+        if h is not None and any(v not in kihagyott and k.hely_tartomany.get(v) == h for v in versek):
+            tart.append((h, i))
+        else:
+            sima.append(i)
+    return tuple(sima), tuple(tart)
+
+
 def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     """Egy héber szó BDB-kártyája. `versek`: a szó motívumbeli versei (Károli-kulcsok, a sorok rendjében);
     `cimszo`: (a címszó és kiejtése a rövidítés feloldásához, a címszó első alapbetűje); `kut_versek`: {vers kódja:
@@ -583,9 +616,18 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     hiv_db = K.hivatkozas_szam(g, st, fa)
     tobb = len(szocikkek) > 1
     app = []
+    hatarok = []   # D23 BDB-ROVIDITES-MAGYARAZAT: (az első bekezdés indexe, a szócikk saját címszava a rövidítéshez)
     for i, sz in enumerate(szocikkek, 1):
+        hatarok.append((len(app), cimszo))
         if tobb:
             szam, cimszo_nyers, arami = g.szocikk_fejcim(st, sz['bdb_id'])
+            if cimszo_nyers and sajat_cimszo_kell(cimszo_nyers, arami, cimszo[0].split(' (', 1)[0]):
+                # a több szócikkes szó al-szócikkének rövidítése (ר׳) a saját címszavát jelenti, nem a Strong-szintű
+                # szót (HAMART: a רָעָה szócikkében nem a רַע); az arámi al-szócikk azonos mássalhangzókkal is saját
+                # címszavú (ISTENTISZT H8034: a שֻׁם szócikk, nem a שֵׁם)
+                hatarok[-1] = (len(app), (bdb_rovidites.cimszo_alak(cimszo_nyers, ''),
+                                          bdb_rovidites.alapbetu(cimszo_nyers),
+                                          Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)))
             keretek = _fejcim_keretek(szam, arami, st, i, len(szocikkek), bool(cimszo_nyers))
             if cimszo_nyers:
                 cimszo_j = Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)
@@ -604,10 +646,11 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
         app.extend(_szakasz_lista(k, strong, sz['szakaszok'], p, elnyelt, hiv_db))
     # a kártya-lánc a régi bekezdéseken (a rövidítés, a Károli-számozás)
     terkep = g.karoli_terkep(st)
-    for elem in app:
+    for n, elem in enumerate(app):
         K.forrasjavitas(elem.bek, st, g.javitasok)
         K.izolal(elem.bek)
-        K.rovidites(elem.bek, cimszo[0], cimszo[1])
+        sajat = next(c for h, c in reversed(hatarok) if h <= n)
+        K.rovidites(elem.bek, sajat[0], sajat[1], sajat[2] if len(sajat) > 2 else None)
         K.szakszavak(elem.bek)
         K.karoli_szamozas(elem.bek, terkep, k.karoli.halmaz(), k.b, strong)
         K.azonosito_kapu(elem.bek)
@@ -623,8 +666,9 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
                 raise JeloltHiba('a(z) %s tartomány-megjegyzése több szócikkes szakaszra mutat: a megnevezése nincs '
                                  'portolva' % st)
             megj.append((k.igehely(vers), t, g.jel(SZOTAR_BDB, st, t.kulcs, prozai=True)))
+    nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_BDB, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app),
-                  tuple(megj))
+                  tuple(megj), nem_idezett_tartomanyban=nem_tart)
 
 
 def thayer_kartya(k, strong, kut_kulcsok, versek):
@@ -655,8 +699,9 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
         K.takaritas(elem.bek)
         K.belso_jelek_torlese(elem.bek)
     olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul = _olvasoi(k, strong, fa, p, hiv_db, SZOTAR_THAYER)
+    nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
-                  tuple(sorted(elavult, key=lambda x: int(x[2:]))))
+                  tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart)
 
 
 def kiejtes_menet(kartyak, latott, kiejto):

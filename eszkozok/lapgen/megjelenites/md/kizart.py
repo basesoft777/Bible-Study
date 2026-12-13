@@ -176,12 +176,19 @@ def _okok(iro, ny, m):
         iro.ures()
 
 
+def _esetek(t):
+    """Egy forráscsoport eseteinek száma: a tábla látható sorai (az összevont döntésnapló-sorok egy esetet adnak), a
+    sor nélküli (máshol álló) táblánál a döntésnapló-sorok (F241 D19; D23 HELYSZAM-ESETSZAM-EGYEZES: a fej és a
+    részcímek ugyanezt az alapot számolják)."""
+    return len(t.sorok) or t.sorok_szama
+
+
 def _tabla(iro, ny, t, szakasz, jegyzetek):
     """Egy forráscsoport táblája és alatta a jegyzetei. `jegyzetek`: [(mondat, sorszám, megjegyzések)] a szakaszra
     folyamatos számozással (a hívó listája; itt bővül)."""
     # az eset a tábla látható sora: az összevont döntésnapló-sorok egy esetet adnak (F241 D19, F286 H:675: „182 eset” a 176
     # soros tábla fölött)
-    n = len(t.sorok) or t.sorok_szama
+    n = _esetek(t)
     if t.versszam != n:
         iro.sor(ny.s('k3.csoport.cim.vers', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=n, v=t.versszam))
     else:
@@ -223,7 +230,7 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.ures()
     else:
         K.olvasoi_bekezdes(iro, olvasoi(ny, modell, keret))
-        iro.sor(ny.s('k3.hatokor' if modell.nyitva else 'k3.hatokor.elutasitott', n=modell.sorok_szama,
+        iro.sor(ny.s('k3.hatokor' if modell.nyitva else 'k3.hatokor.elutasitott', n=sum(_esetek(t) for t in modell.tablak),
                     tabla=ny.nev('forras', 'B04')))   # nyitott eset nélkül nincs „eldöntetlen” (Z13 O47)
         iro.ures()
         iro.sor(ny.s('k3.kriterium', cim=ny.s('fej.hatar.cim'), horgony=KRITERIUM_HORGONY))
@@ -240,8 +247,8 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.ures()
         masutt = [t for t in modell.tablak if t.masutt]
         if masutt:
-            iro.sor(ny.s('k3.kh_masutt', n=sum(t.sorok_szama for t in masutt), elemek=tuple(
-                ny.s('k3.forras.elem', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=t.sorok_szama)
+            iro.sor(ny.s('k3.kh_masutt', n=sum(_esetek(t) for t in masutt), elemek=tuple(
+                ny.s('k3.forras.elem', csoport=ny.nev('vizsgalt_csoport', t.csoport), n=_esetek(t))
                 for t in masutt), cim=K.szamozott_cim(keret, md_kh.AZONOSITO),
                 horgony=K.szakasz_horgony(keret, md_kh.AZONOSITO), minosites=ny.s('cim.minosites')))
             iro.ures()

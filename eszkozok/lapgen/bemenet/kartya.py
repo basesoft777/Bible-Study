@@ -380,9 +380,10 @@ def izolal(bek):
         bek.beszur(m.start(), LRM)
 
 
-def rovidites(bek, cimszo_szoveg, kezdo):
+def rovidites(bek, cimszo_szoveg, kezdo, sajat=None):
     """Az egybetűs rövidítések („׳י” a forrás alakja, „י׳” a javított) a feloldással; a betű és a geres sorrendje a
-    javított alak (forrásjavítás, DT-F131z)."""
+    javított alak (forrásjavítás, DT-F131z). `sajat`: a több szócikkes szó al-szócikkének címszava (Jelolt), ha az nem
+    a Strong-szintű szó: a címszó-feloldás ezt nevezi (D23 BDB-ROVIDITES-MAGYARAZAT)."""
     for m in reversed(list(bdb_rovidites._EGYUTT_RE.finditer(bek.szoveg()))):
         betu = m.group(1) or m.group(2)
         b = bdb_rovidites.alapbetu(betu)
@@ -394,7 +395,9 @@ def rovidites(bek, cimszo_szoveg, kezdo):
             fajta = FeloldasFajta.ALTALANOS
         belso = '<abbr title="%s">' % bdb_rovidites.feloldas(betu, cimszo_szoveg, kezdo)
         bek.javit(m.start(), m.end(), betu + '׳')
-        bek.burkol(m.start(), m.start() + len(betu) + 1, Jeloles(JelFajta.ABBR_NYIT, Feloldas(fajta), belso), ABBR_ZAR)
+        cimszo = sajat if fajta in (FeloldasFajta.CIMSZO, FeloldasFajta.JAHVE_CIMSZO) else None
+        bek.burkol(m.start(), m.start() + len(betu) + 1, Jeloles(JelFajta.ABBR_NYIT, Feloldas(fajta, cimszo), belso),
+                   ABBR_ZAR)
 
 
 # a BDB-fordítás szakszavai, forrásjelei és rövidítései (F241.Z16, O78): (a névtábla `bdb_szakszo` kulcsa, minta);

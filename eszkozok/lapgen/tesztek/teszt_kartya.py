@@ -679,15 +679,22 @@ class HelyeinCimke(unittest.TestCase):
         from lapgen import bemenet
         cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
 
-    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=()):
+    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=(), nem_idezett_tartomanyban=()):
         import types
         from lapgen.megjelenites.md import kartya as md_kartya
         from lapgen.megjelenites.md.iro import Lapiro
         k = types.SimpleNamespace(helyein=helyein, nem_idezett=nem_idezett, tartomanyban=tartomanyban,
-                                  pont_nelkul=pont_nelkul)
+                                  pont_nelkul=pont_nelkul, nem_idezett_tartomanyban=nem_idezett_tartomanyban)
         iro = Lapiro()
         md_kartya._helyein(iro, self.ny, k)
         return iro.kesz()[0].szoveg
+
+    def test_k55_tartomany_nem_idezett_verse(self):
+        """F241-K55 (D23): a tartomány nem idézett verse a tartomány nevével áll, nem külön helyként."""
+        from lapgen.szoveg import Igehely
+        sor = self._sor(nem_idezett_tartomanyban=((Igehely('Gal 3:13-14'), Igehely('Gal 3:14')),))
+        self.assertIn('A szótár a Gal 3:13-14 tartomány 14. versét nem idézi.', sor)
+        self.assertNotIn('nem idézi: Gal 3:14', sor)
 
     def test_csak_pont_nelkul(self):
         sor = self._sor(pont_nelkul=(_igehely('1Móz 2:7'),))
@@ -731,6 +738,23 @@ class KetesPont(unittest.TestCase):
         for ok in ('jp_illesztes', 'jp_hatar', 'jp_tavol'):
             self.assertIs(K.ketes_pont({'bizonyossag': 'ketes:' + ok}), PontKetesseg.ILLESZTES)
         self.assertEqual(K.bizonytalan_kodok({'bizonyossag': 'ketes:jp_hatar'}), [K.BIZONYTALAN_PONT])
+
+
+class SajatCimszoAlSzocikknek(unittest.TestCase):
+    """D23 BDB-ROVIDITES-MAGYARAZAT: az al-szócikk rövidítése a saját címszavát nevezi, ha a mássalhangzók eltérnek,
+    vagy ha az al-szócikk arámi (ISTENTISZT H8034: a 9963. szócikk שֻׁם, nem a Strong-szintű שֵׁם)."""
+
+    def test_arami_azonos_massalhangzokkal_sajat_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertTrue(KL.sajat_cimszo_kell('שֻׁם', True, 'שֵׁם'))
+
+    def test_nem_arami_azonos_massalhangzokkal_strong_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertFalse(KL.sajat_cimszo_kell('שֻׁם', False, 'שֵׁם'))
+
+    def test_eltero_massalhangzok_sajat_cimszo(self):
+        from lapgen.bemenet import kartya_lap as KL
+        self.assertTrue(KL.sajat_cimszo_kell('רָעָה', False, 'רַע'))
 
 
 if __name__ == '__main__':

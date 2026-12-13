@@ -78,6 +78,7 @@ class KartyaJel:
     vers: Optional[Igehely] = None           # a kiemelés címe
     feloldas: Optional[FeloldasFajta] = None
     szakszo: Optional[Kulcs] = None          # a szakszó névtábla-kulcsa (FeloldasFajta.SZAKSZO)
+    cimszo: Optional[Lathato] = None         # az al-szócikk saját címszava a rövidítés feloldásához (D23); None: a kártya szava
     tapadt: bool = False                     # a csonkítás jele szóköz nélkül
 
 
@@ -180,6 +181,8 @@ class Kartya:
     megjegyzes: Tuple[Megjegyzes, ...]
     ubs: Optional[Tuple[UbsElem, ...]] = None
     forras: Optional[Proveniencia] = None    # a görög kártya forrássora (megjegyzésbe)
+    # F241-K55 (D23): a lap többverses helyének nem idézett verse (a hely, a vers), ha a hely másik versét a szótár idézi
+    nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
 
 
 # --- a bemenet eredményéből a lapmodell ----------------------------------------------------------------------------
@@ -210,8 +213,14 @@ def darabok(b, jelolt):
         elif d.fajta is JelFajta.MARK_NYIT:
             ki.append(KartyaJel(d.fajta, vers=d.adat))
         elif d.fajta is JelFajta.ABBR_NYIT:
+            sajat = None
+            if d.adat.fajta is not FeloldasFajta.SZAKSZO and d.adat.cimszo is not None:
+                reszek = [x for x in darabok(b, d.adat.cimszo) if x.fajta is JelFajta.IDEZET]
+                if len(reszek) != 1:
+                    raise ValueError('a rövidítés al-szócikk-címszava nem egy idézet-darab (D23): %r' % (reszek,))
+                sajat = reszek[0].ertek
             ki.append(KartyaJel(d.fajta, feloldas=d.adat.fajta,
-                                szakszo=d.adat.cimszo if d.adat.fajta is FeloldasFajta.SZAKSZO else None))
+                                szakszo=d.adat.cimszo if d.adat.fajta is FeloldasFajta.SZAKSZO else None, cimszo=sajat))
         elif d.fajta is JelFajta.KAROLI:
             a = d.adat
             ki.append(KartyaJel(d.fajta, karoli=Karoli(idezet(a.konyv) if a.konyv is not None else None, a.fej,
@@ -270,7 +279,7 @@ def modell(b, k, ubs=None, forras=None):
         apparatus=tuple(_app(b, e) for e in k.apparatus),
         megjegyzes=tuple(Megjegyzes(vers, _l(jel), t.kezdo_vers, t.veg, _l(t.nyers), _l(t.folytatas_idezet))
                          for vers, t, jel in k.megjegyzes),
-        ubs=ubs, forras=forras)
+        ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban)
 
 
 def ubs_sor(f, strong):

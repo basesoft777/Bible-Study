@@ -199,7 +199,7 @@ class A3_GorogCsaladmondat(unittest.TestCase):
         self.assertIn('(árar) felel meg', mondat)
         self.assertIn('1Móz 3:14', mondat)
         self.assertLess(szoveg.index('diaftheiró'), szoveg.index('szócsaládjából való'))   # a pontos mondat után
-        self.assertLess(szoveg.index('szócsaládjából való'), szoveg.index('A többi szónál'))   # a zárómondat előtt
+        self.assertLess(szoveg.index('szócsaládjából való'), szoveg.index('A többi szó szótári görög megfelelője'))   # a zárómondat előtt (DT-F241x, M6)
 
 
 class A4_VanPar(unittest.TestCase):

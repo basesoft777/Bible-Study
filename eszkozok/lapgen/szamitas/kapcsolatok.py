@@ -54,6 +54,11 @@ class Alatamasztas:
     nelkul: Tuple[Tuple[Igehely, Igehely], ...]   # a rögzített indoklás nélküli kapcsolatok
     megjegyzesek: Tuple[Proveniencia, ...]        # az indoklások döntés- és forrásmegjelölése a döntések dátumával
 
+    @property
+    def nevezett_bemenetek(self):
+        """D23 SZAKASZLISTA-HIANY: a táblát kísérő módszermondat (`s7.alat.modszer`) nevezett forrásai, ha a tábla áll."""
+        return frozenset(konfig.ALATAMASZTAS_FORRASOK) if self.sorok else frozenset()
+
 
 @dataclasses.dataclass(frozen=True)
 class KapcsolatSzakasz:
@@ -70,6 +75,11 @@ class KapcsolatSzakasz:
     biztossag: Optional[KapcsolatBiztossag]
     alatamasztas: Alatamasztas
     kereszthiv_parok: int = 0   # üres táblánál: a 6. szakasz hány utalással köt össze motívumhelyeket (Z13, O94)
+
+    @property
+    def nevezett_bemenetek(self):
+        """A lapon nevezett, de a szakasz által nem olvasott bemenetek (a Kolofon forrástáblájához, D23)."""
+        return self.alatamasztas.nevezett_bemenetek
 
 
 @dataclasses.dataclass(frozen=True)

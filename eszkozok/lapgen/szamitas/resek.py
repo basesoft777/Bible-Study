@@ -49,6 +49,13 @@ class ResElem:
 class Res:
     elemek: Tuple[ResElem, ...]
 
+    @property
+    def nevezett_bemenetek(self):
+        """D23 SZAKASZLISTA-HIANY: a kézi forrássorokban nevezett jegyzékbeli bemenetek B-azonosítói (a szakasz ezeket nem
+        olvassa, a lapon mégis nevezi őket: a Kolofon forrástáblájában a szakasz forrásai)."""
+        return frozenset(f.kulcs.ertek for e in self.elemek if e.fajta is ResElemFajta.FORRAS
+                         for f in e.bemenetek if f.jegyzekbeli)
+
 
 _URES = ResElem(ResElemFajta.URES)
 

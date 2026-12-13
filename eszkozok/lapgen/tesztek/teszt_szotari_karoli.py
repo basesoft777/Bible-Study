@@ -151,17 +151,39 @@ class ALapon(unittest.TestCase):
 
     def test_a_hamart_szamai(self):
         """A HAMART-lap ismert számai (a jóváhagyott lap szerint): 23 szócsalád (F270, HF26: a motívum szavához nem
-        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2067 hamis párhuzam (F241-D20 B55: 2066 → 2067, az 5Móz 31:4 „földjökkel”)
+        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2066 hamis párhuzam
         (F270, HF11: a héber kulcsszó csak ószövetségi versen mér; előtte 2310).
         F241 D19 (K36, HF95): 22 szócsalád — az „elveszessek” szótári alakja „elveszt”, így az „elvesztésére”
         családjába olvad (előtte 23)."""
         szoveg13 = '\n'.join(pont('HAMART-001', 'Károli-megfelelők'))
         szoveg14 = '\n'.join(pont('HAMART-001', 'Rejtett / hamis párhuzam'))
-        self.assertIn('A motívum 48 igehelyén a Károli 22 különböző magyar szót használ', szoveg13)
+        self.assertIn('A motívum 49 helye közül 48 helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli 22 '
+                      'különböző magyar szót használ', szoveg13)   # F241-D23 M2
         # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
-        self.assertIn('<summary>A 2067 vers</summary>', szoveg14)
+        # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289; a csapat-ág
+        # (#1198) Károli-adata után 2294 (a main régi, szövetségi alapú értéke ugyanott 2066 -> 2067);
+        # M7 (DT-F241zy): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
+        self.assertIn('<summary>A 2294 vers</summary>', szoveg14)
+        # DT-F241zzj: a HAMART kombinációi egyszavasak, ezért az „eredetiben nem a motívum szava” alak áll
+        self.assertIn('A Károliban 2294 vers van, amelyben a magyar kulcsszó áll, de az eredetiben nem a motívum szava; '
+                      'például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)
+        self.assertIn('**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): ', szoveg14)
+        self.assertIn('a hozzá tartozó eredeti szó nem.', szoveg14)
+
+    def test_a_hamis_parhuzam_szoveg_a_kombinacio_szoarany_szerint(self):
+        """F241 D23 (DT-F241zzj, integrátori döntés 2026-12-13): egyszavas kombináció (HAMART; a TEREMT-lapon a pont nem áll) → „nem a motívum
+        szava”, többszavas kombináció (ISTENTISZT: קָרָא + שֵׁם; vegyes lapon is) → „a motívum szókapcsolata nem”;
+        a címke, a listafej és az összegző mondat együtt vált."""
+        kapcs = ('de az eredetiben a motívum szókapcsolata nem', 'a hozzá tartozó eredeti szókapcsolat nem.')
+        szo = ('de az eredetiben nem a motívum szava', 'a hozzá tartozó eredeti szó nem.')
+        for azonosito, varazs, tiltott in (('ISTENTISZT-001', kapcs, szo), ('HAMART-001', szo, kapcs)):
+            szoveg = '\n'.join(pont(azonosito, 'Rejtett / hamis párhuzam'))
+            for resz in varazs:
+                self.assertIn(resz, szoveg, azonosito)
+            for resz in tiltott:
+                self.assertNotIn(resz, szoveg, azonosito)
 
 
 class SzamitasSzabalyai(unittest.TestCase):

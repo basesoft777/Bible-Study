@@ -19,8 +19,9 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.szotari_tipusok import Szo
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, SzovegHiba, idezet, prov, prov_fuz
+from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz
 
 
 @dataclasses.dataclass(frozen=True)
@@ -46,6 +47,7 @@ class Megfelelok:
     """A 4.13 pont. A `merheto` a legalább `KAROLI_MIN_HELY` helyen álló szavak; közülük az `allando` szavakat a
     Károli többnyire ugyanazzal a magyar szóval fordítja, a `valtozo` szavakat váltakozó szavakkal."""
     hely_szam: int
+    osszes_hely: int   # a motívum összes helye (a lap többi részén álló szám); a `hely_szam` ennek a Károli-szavas része
     csaladok: Tuple[Megfelelo, ...]
     merheto: Tuple[SzoMeres, ...]
     tobbi: int
@@ -119,16 +121,6 @@ def _komb(sor):
 def _kombinaciok(sorok):
     """A sorok különböző Strong-kombinációi, a Strong-számok rendjében."""
     return sorted({_komb(s) for s in sorok if s.strongok}, key=lambda k: sorted(k))
-
-
-def _szovetseg_egyezik(kombinacio, ujszovetsegi):
-    """A kombináció saját szövetségének verse-e: a csupa héber csak az ószövetségi, a csupa görög csak az
-    újszövetségi; a vegyes mindkettő (F270, HF11)."""
-    if all(x.startswith('H') for x in kombinacio):
-        return not ujszovetsegi
-    if all(x.startswith('G') for x in kombinacio):
-        return ujszovetsegi
-    return True
 
 
 class _Szamolo:
@@ -298,36 +290,28 @@ class _Szamolo:
                 ki.append((s, hiany, frozenset(szavak)))
         return sorted(ki, key=lambda x: self.vers_kulcs(x[0].igehely))
 
-    def _ujszovetsegi_vers(self, vers_kod):
-        """Igaz, ha a Károli-kulcsú vers újszövetségi. A Károli-kulcs könyve a lap alakján át fordul a B63 táblára (a
-        `Sir` így `JSir`); ismeretlen könyv BemenetHiba a verskóddal (nem nyeljük le csendben)."""
-        konyvek = self.f.konyvek
-        try:
-            return konyvek.ujszovetsegi(konyvek.lap_igehely(Igehely(vers_kod)).konyv)
-        except (bemenet.BemenetHiba, SzovegHiba) as hiba:
-            raise bemenet.BemenetHiba('4.14: a(z) %s Károli-vers könyve nem ismert a B63 táblában (%s)'
-                                      % (vers_kod, hiba)) from None
-
     def hamis(self, sorok, kulcs):
         """[(vers-kód, [a versben álló másik motívumszó Strong-kódja])]: a motívumon kívüli Károli-vers, amelyben
         valamely kombináció minden kulcsszava áll, de egyik kombináció sem teljes (F270, HF11).
 
-        - A kombináció kulcsszava csak a saját szövetsége versein mér: a csupa héber (`H`) kombináció csak az
-          ószövetségi, a csupa görög (`G`) csak az újszövetségi versen; a vegyes kombináció mindkettőn.
+        - A kulcsszavak az együtt kereső olvasó alapján, a Károli teljes szövegén keresnek (`egyutt_versek`, a
+          `kereso_be.KeresoIndex.versek`); szövetségi szűrés nincs (F241 D23, DT-F241w: a hamis párhuzam és az együtt
+          keresés találata azonos alapú).
         - A „másik szó”: a motívum összes szava (nem csak a kulcsszavas kombinációké) a vers Strong-számai közül,
           kivéve azoknak a kombinációknak a tagjait, amelyek a verset kiváltották (minden kulcsszavuk áll a
           versben)."""
         tahot, tagnt = szavak_be.b08_tahot(self.b), szavak_be.b09_tagnt(self.b)
         sajat = {vers.kod for s in sorok for vers in self.karoli.versek(s.igehely)}
         motivum_szavai = set().union(*_kombinaciok(sorok))
+        kereso = self.kereso()
+        kodok = [kod for kod, _szoveg in self.karoli.mind()]   # a sorszám a fordítás rendje (`KeresoIndex`)
+        kombo_versek = {k: egyutt_versek({k: v}, kereso.versek) for k, v in kulcs.items()}
         ki = []
-        for vers_kod, szoveg in self.karoli.mind():
+        for n in sorted(set().union(*kombo_versek.values())):
+            vers_kod = kodok[n]
             if vers_kod in sajat:
                 continue
-            ujszov = self._ujszovetsegi_vers(vers_kod)
-            kivaltok = [k for k, v in kulcs.items() if not self.hianyzo(szoveg, v) and _szovetseg_egyezik(k, ujszov)]
-            if not kivaltok:
-                continue
+            kivaltok = [k for k, versek in kombo_versek.items() if n in versek]
             strongok = {t[0] for t in tahot.sorok(vers_kod)} | {t[0] for t in tagnt.sorok(vers_kod)}
             if not any(k <= strongok for k in kulcs):
                 ki.append((vers_kod, sorted((motivum_szavai & strongok) - set().union(*kivaltok))))
@@ -384,6 +368,11 @@ def _megfelelok(sz, sorok, motivum):
     hely_szam = sum(1 for s in sorok if s.karoli_szo is not None and sz.motivum_szavai(s))
     if not tetelek or not hely_szam:
         return None
+    if hely_szam == 1 < len(sorok):
+        # a 4.13 „{osszes} helye közül {n} helyen …; ezeken” mondata (F241-D23 M2) egy helyre nem helyes, egyes számú
+        # változata nincs; az ág nincs portolva, ezért a lap nem készül (az osztálykapu F275 ismert sora erre épít)
+        raise vizsgalat.KapuHiba('4.13: a motívum %d helye közül csak egyen áll a motívum szavának Károli-megfelelője; '
+                                 'ehhez a 4.13-nak nincs egyes számú mondata' % len(sorok))
     csaladok = sz.szocsalad(tetelek)
     szavankent = []
     for k in _kombinaciok(sorok):
@@ -394,6 +383,7 @@ def _megfelelok(sz, sorok, motivum):
     merheto = [x for x in szavankent if x[1] >= konfig.KAROLI_MIN_HELY]
     return Megfelelok(
         hely_szam=hely_szam,
+        osszes_hely=len(sorok),
         csaladok=tuple(Megfelelo(idezet(sz.alakok.idezheto(lemma)),
                                  tuple(idezet(karoli_be.szoalak(f.b, szo)) for szo in a),
                                  tuple(h)) for lemma, a, h in csaladok),
@@ -425,9 +415,13 @@ def _parhuzam(sz, sorok):
             HamisVers(vers, tuple(f.szo(Strong(kod)) for kod in motivum_szavai)))
     mogott = []
     for kulcsszo, lista in sz.mogott(hamis, kulcs).items():
-        idegen = [(st, db) for st, db in lista if not any(st in k for k in kulcs)][:1]
-        if idegen:
-            mogott.append(Mogott(idezet(sz.alakok.idezheto(kulcsszo)), f.szo(Strong(idegen[0][0])), idegen[0][1]))
+        # a leggyakoribb szó szűrés nélkül (F241-D23, F282): a régi szűrés a kulcsos kombinációk minden tagját kizárta,
+        # így a szókapcsolatos motívumnál a tagot is (ISTENTISZT: a hamis versek többségében a קָרָא áll, a lap a ritka
+        # שָׁוַע-t mondta „leggyakrabban”-nak). A `hamis()` a TAHOT/TAGNT Strong-halmazán zárja ki az egyszavas kombináció
+        # versét, a `mogott()` a B54-párosításon számol; ha a kettő eltérne, a motívum saját szava is megjelenhet itt.
+        elso = lista[:1]
+        if elso:
+            mogott.append(Mogott(idezet(sz.alakok.idezheto(kulcsszo)), f.szo(Strong(elso[0][0])), elso[0][1]))
     talalat_versek = sz.egyutt_talalat(kulcs)
     sajat_versek = sz.versszamok(sorok)
     talalat = len(talalat_versek)

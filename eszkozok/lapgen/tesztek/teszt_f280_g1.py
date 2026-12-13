@@ -233,7 +233,7 @@ class KaroliPontok(unittest.TestCase):
         self.assertNotIn('4.10-ban', t)
 
     def _p13(self, tobbi):
-        m = types.SimpleNamespace(merheto=(), hely_szam=5, csaladok=(), tobbi=tobbi, eredeti=None)
+        m = types.SimpleNamespace(merheto=(), hely_szam=5, osszes_hely=5, csaladok=(), tobbi=tobbi, eredeti=None)
         iro = Lapiro()
         with mock.patch.object(SK, 'forrassor', lambda *a: None):
             SK.megfelelok(iro, _NY, m, None, None, None)
@@ -249,6 +249,70 @@ class KaroliPontok(unittest.TestCase):
         self.assertIn('A maradék egy szó kevesebb mint 3 helyen áll, így magyar megfelelőiről nem rajzolódik ki '
                       'általános kép.', t)
         self.assertNotIn('A többi', t)
+
+
+class D23_Mondatok(unittest.TestCase):
+    """F241-D23 (M1, M2, M3, M5; a szerkesztő, 2026-12-13): a hely- és versszámot, a Károli-szavas helyeket és a teljes
+    Károlit megkülönböztető mondatok; egyezésnél a régi mondat."""
+
+    @staticmethod
+    def _m1(helyek, versek, **kw):
+        from lapgen.szamitas import lxx as LX
+        from lapgen.szamitas.szotari_tipusok import Szo
+        sz = LX.Szamlalo(egyezo=versek, szocsalad=0, eltero=0, nincs_par=0, minusz=0, fuggoben=0, szamozas=0)
+        mondat = LX.SzoMondat(Szo(Strong('H0127'), None, None), sz, kw.get('van_par', True), helyek)
+        return szoveg(LM._szo_mondat(_NY, mondat, lambda ny, szo: P('אֲדָמָה (adámá)')))
+
+    def test_m1_a_hely_es_a_versszam_eltér(self):
+        t = self._m1(15, 17)
+        self.assertTrue(t.startswith('אֲדָמָה (adámá) a motívum 15 helyén, 17 ószövetségi versében áll; '), t)
+
+    def test_m1_egyezesnel_a_mai_mondat(self):
+        for helyek in (17, None):
+            t = self._m1(helyek, 17)
+            self.assertTrue(t.startswith('אֲדָמָה (adámá) a motívum 17 ószövetségi versében áll; '), t)
+            self.assertNotIn('helyén', t)
+
+    def test_m1_nincs_par_ag_is(self):
+        t = self._m1(3, 4, van_par=False)
+        self.assertIn('a motívum 3 helyén, 4 ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja', t)
+
+    def _p13_teljes(self, hely, osszes, merheto=False):
+        m = types.SimpleNamespace(merheto=(), hely_szam=hely, osszes_hely=osszes, csaladok=(), tobbi=0,
+                                  eredeti=None)
+        iro = Lapiro()
+        with mock.patch.object(SK, 'forrassor', lambda *a: None):
+            SK.megfelelok(iro, _NY, m, None, None, None)
+        return ' '.join(sorok(iro))
+
+    def test_m2_kevesebb_a_karoli_szavas_hely(self):
+        t = self._p13_teljes(48, 49)
+        self.assertIn('A motívum 49 helye közül 48 helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli 0 '
+                      'különböző magyar szót használ (szócsaládonként).', t)
+        self.assertNotIn('igehelyén a Károli', t)
+
+    def test_m2_egyezesnel_a_mai_mondat(self):
+        t = self._p13_teljes(49, 49)
+        self.assertIn('A motívum 49 igehelyén a Károli 0 különböző magyar szót használ (szócsaládonként).', t)
+        self.assertNotIn('helye közül', t)
+
+    def test_m3_a_kovetkeztetes_a_motivum_helyeire_szol(self):
+        tobb = szoveg(_NY.s('s4.p13.kov.allando.tobb', szavak=(P('a'), P('b'))))
+        self.assertIn('ezért ezek a szavak a motívum helyein magyarul is követhetők; a teljes Károliban a magyar szóra '
+                      'keresés más helyeket is hoz (l. a rejtett és a hamis párhuzamot)', tobb)
+        egy = szoveg(_NY.s('s4.p13.kov.allando.egy', szavak=(P('a'),)))
+        self.assertIn('ezért ez a szó a motívum helyein magyarul is követhető; a teljes Károliban', egy)
+
+    def test_m5_a_vizsgalt_versek_a_motivum_helyei(self):
+        import os
+        with open(os.path.join(kozos.GYOKER, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as f:
+            sablonok = {r.split('\t')[0]: r.split('\t')[1] for r in f.read().split('\n') if '\t' in r}
+        for kulcs in ('s9.osz.bevezeto', 's9.osz.bevezeto.egyverses', 's9.osz.bevezeto.egy',
+                      's9.osz.bevezeto.egy.egyverses'):
+            mondat = sablonok[kulcs]
+            self.assertIn('A vizsgált versek a motívum helyei {mag|a} {elso}–{utolso} szakaszban, amelyekben a kulcsszó a '
+                          'héber szövegben áll; a szó többi genezisi előfordulása (a kizárt helyek) nem szerepel;', mondat)
+            self.assertNotIn('azon versei', mondat)
 
 
 class NyelviResz(unittest.TestCase):
