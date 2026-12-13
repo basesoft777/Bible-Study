@@ -10,6 +10,7 @@ találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hív
   (`heber_ismeretlen`); valódi: G2288 sz3 `יוּמָת מות`, G1286 `הִפְחִיר`.
 - NEVALAK (A-jegyzet): `NEVALAK_RX`; valódi: Diodorus, klasszikus Sophocles-hely.
 - KONYVFELOLDAS (D-jegyzet 2.): `konyvfeloldas_kihagy`; valódi: nem létező hivatkozás.
+- NORMALIZÁLÓ-BEKÖTÉS: a `thayer_hu` a B78 után normalizál, `--nyers` nem; hiányzó modulnál jelzősor (csonk-normalizálóval).
 
 Futtatás: python eszkozok/teszt_folt_szamlalo.py
 """
@@ -119,6 +120,59 @@ class NevalakTeszt(unittest.TestCase):
                   'Ellendt, Lex. Sophocles', 'Sophocles professzor, bár', 'Sophocles pedig Lex.-ében',
                   'Sophocles Lex. s. v.', 'Sophocles (Lexicon, 19)'):
             self.assertIsNone(FS.NEVALAK_RX.search(s), s)
+
+
+class NormalizaloBekotesTeszt(unittest.TestCase):
+    """A Thayer-normalizáló bekötése: a `thayer_hu` a B78 UTÁN normalizál, a `--nyers` nem; hiányzó modulnál jelzősor."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.tmp, 'adat'))
+        with open(os.path.join(self.tmp, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
+            f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
+            f.write('Thayer\tG0001\tsz1\tHIBAS alak\n')
+        with open(os.path.join(self.tmp, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
+            f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
+            f.write('Thayer\tG0001\tsz1\tHIBAS\tJAVITOTT\n')
+        self.lattott = []
+        self.regi = (FS.NYERS, FS._normalizalo)
+        FS.NYERS = False
+
+        def csonk(gy):
+            if FS.NYERS:
+                return None
+            def normalizal(t):
+                self.lattott.append(t)
+                return t.replace('JAVITOTT', 'NORMALIZALT')
+            return normalizal
+        FS._normalizalo = csonk
+
+    def tearDown(self):
+        import shutil
+        FS.NYERS, FS._normalizalo = self.regi
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_b78_utan_normalizal(self):
+        ki = FS.thayer_hu(self.tmp)
+        self.assertEqual(ki[('G0001', 'sz1')], 'NORMALIZALT alak')
+        self.assertEqual(self.lattott, ['JAVITOTT alak'])   # a normalizáló a B78 UTÁNI szöveget kapta
+
+    def test_nyers_nem_normalizal(self):
+        FS.NYERS = True
+        ki = FS.thayer_hu(self.tmp)
+        self.assertEqual(ki[('G0001', 'sz1')], 'JAVITOTT alak')
+        self.assertEqual(self.lattott, [])
+
+    def test_hianyzo_modul_jelzosor_es_nyers_meres(self):
+        import subprocess
+        FS._normalizalo = self.regi[1]
+        ki = subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'folt_szamlalo.py'), '--ok', 'THAYER-NEVALAK-ANGOL',
+                             '--gyoker', self.tmp], capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
+        jel = 'normalizáló: nincs (eszkozok/lapgen/bemenet/thayer_normalizalo.py hiányzik) — nyers mérés'
+        self.assertIn(jel, ki)
+        self.assertEqual([s for s in ki if s.strip()][-1], '0')
+        self.assertTrue(ki.index(jel) < ki.index('THAYER-NEVALAK-ANGOL: 0'))
 
 
 class KonyvfeloldasTeszt(unittest.TestCase):

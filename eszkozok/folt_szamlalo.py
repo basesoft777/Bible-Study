@@ -15,7 +15,7 @@ de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; a
 `elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
 
 Használat:
-    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
+    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N] [--nyers]
     python eszkozok/folt_szamlalo.py --lista
 
 Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
@@ -83,9 +83,36 @@ def bdb_hu(gy):
     return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
 
 
+# A Thayer-normalizáló (K39/K42/K46) a MÉRT fa kódjából jön (`<gyoker>/eszkozok/lapgen/bemenet/thayer_normalizalo.py`),
+# ugyanazzal a `normalizal` függvénnyel és ugyanott, mint a lapgenerátor `thayer_fa`-ja: a B78 UTÁN. `NYERS` (--nyers):
+# normalizálás nélkül mér. A `NORMALIZALO_ALLAPOT` a mérés jelzősora (a main írja ki a záró szám előtt).
+NYERS = False
+NORMALIZALO_ALLAPOT = None
+NORMALIZALO_UT = os.path.join('eszkozok', 'lapgen', 'bemenet', 'thayer_normalizalo.py')
+
+
+def _normalizalo(gy):
+    """A mért fa `normalizal` függvénye, vagy None (--nyers, ill. a modul hiányzik); az állapotsort beállítja."""
+    global NORMALIZALO_ALLAPOT
+    if NYERS:
+        NORMALIZALO_ALLAPOT = 'normalizáló: kikapcsolva (--nyers) — nyers mérés'
+        return None
+    ut = os.path.join(gy, NORMALIZALO_UT)
+    if not os.path.isfile(ut):
+        NORMALIZALO_ALLAPOT = 'normalizáló: nincs (%s hiányzik) — nyers mérés' % NORMALIZALO_UT.replace(os.sep, '/')
+        return None
+    spec = importlib.util.spec_from_file_location('thayer_normalizalo_gy', ut)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    NORMALIZALO_ALLAPOT = 'normalizáló: %s' % NORMALIZALO_UT.replace(os.sep, '/')
+    return m.normalizal
+
+
 def thayer_hu(gy):
-    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel} (a `forditasok.tsv` Thayer `sz<n>` sorai)."""
+    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
+    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
     jav = b78(gy)
+    norm = _normalizalo(gy)
     sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
     fej = sorok[0]
     ki = {}
@@ -94,7 +121,8 @@ def thayer_hu(gy):
         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
             continue
         st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
-        ki[(st, r['jelentes_szam'])] = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
     return ki
 
 
@@ -428,15 +456,20 @@ def main():
     ap.add_argument('--gyoker', default=ITT)
     ap.add_argument('--peldak', type=int, default=0)
     ap.add_argument('--lista', action='store_true')
+    ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
     a = ap.parse_args()
     if a.lista or not a.ok:
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
         return 0
+    global NYERS
+    NYERS = a.nyers
     gy = os.path.abspath(a.gyoker)
     talalat, kivett, elavult = kivetel_szetvalaszt(OKOK[a.ok](gy), kivetelek(gy, a.ok))
     for t in talalat[:a.peldak]:
         print('  ' + t)
+    if NORMALIZALO_ALLAPOT:
+        print(NORMALIZALO_ALLAPOT)
     # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
     print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
     if elavult:
