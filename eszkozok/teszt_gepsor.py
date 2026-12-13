@@ -853,5 +853,150 @@ class ElavultTeszt(unittest.TestCase):
         self.assertEqual(kod, 3)
 
 
+class FejKotesTeszt(unittest.TestCase):
+    """A jegy a munkakönyvtár HEAD-jéhez kötődik (DT-F296); a HEAD-et a `fej_fn` adja (ál-fej), egy teszt valódi git-tel."""
+    setUp, tearDown, _jegy, _sor = GepsorTeszt.setUp, GepsorTeszt.tearDown, GepsorTeszt._jegy, GepsorTeszt._sor
+
+    def _foglalt(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, kizarolagos=True, futtat=True, munkakonyvtar='W1')
+
+    def test_a_jegy_rogziti_a_fejet(self):
+        with self._sor(futtat=True, ag='', fej_fn=lambda k: 'a' * 40) as s:
+            self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], 'a' * 40)
+
+    def test_nem_futtat_jegy_es_kapcsolo_nem_kot(self):
+        with self._sor(fej_fn=lambda k: 'a' * 40) as s:          # kódból belépő Sor: nincs kötés
+            self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
+        with self._sor(futtat=True, ag='', fej_kotes=False, fej_fn=lambda k: 'a' * 40) as s:
+            self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
+
+    def test_elmozdult_fej_varakozas_kozben_kilep_es_torli_a_jegyet(self):
+        self._foglalt()
+        fej = ['a' * 40]
+        alvasok = []
+
+        def alvas(mp):                      # a várakozás alatt a fej elmozdul
+            alvasok.append(mp)
+            fej[0] = 'b' * 40
+        uzenetek = self.uzenetek
+        s = self._sor(futtat=True, ag='', kizarolagos=True, alvas=alvas, fej_fn=lambda k: fej[0])
+        with self.assertRaises(gepsor.ElavultFej) as cm:
+            with s:
+                self.fail('az elavult fejű jegy nem futhat')
+        self.assertIn('ELAVULT FEJ: ' + 'a' * 9 + ' → ' + 'b' * 9 + '; add be újra a végleges fejen', str(cm.exception))
+        self.assertEqual(gepsor.jegyek(self.kv), ['00000000000000000001_1_aa.jegy'])
+        naplo = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([n['esemeny'] for n in naplo], ['belep', 'elavult'])
+        self.assertTrue(any('ELAVULT FEJ' in u for u in uzenetek))
+        self.assertIsInstance(gepsor.ElavultFej('x'), gepsor.Elavult)
+
+    def test_valtozatlan_fej_nem_akadalyoz(self):
+        self._foglalt()
+        n = []
+
+        def alvas(mp):
+            n.append(1)
+            if len(n) == 2:
+                os.remove(os.path.join(self.kv, '00000000000000000001_1_aa.jegy'))
+        with self._sor(futtat=True, ag='', kizarolagos=True, alvas=alvas, fej_fn=lambda k: 'a' * 40):
+            pass
+        self.assertEqual(len(n), 2)
+
+    def test_fej_kotes_nelkul_az_elmozdult_fej_nem_szamit(self):
+        self._foglalt()
+        fej = ['a' * 40]
+        n = []
+
+        def alvas(mp):
+            n.append(1)
+            fej[0] = 'b' * 40
+            os.remove(os.path.join(self.kv, '00000000000000000001_1_aa.jegy'))
+        with self._sor(futtat=True, ag='', kizarolagos=True, alvas=alvas, fej_kotes=False, fej_fn=lambda k: fej[0]):
+            pass
+
+    def test_fej_elavult_fuggveny(self):
+        mk = self.tmp
+        self.assertIsNone(gepsor._fej_elavult({'fej': 'a', 'munkakonyvtar': mk}, lambda k: 'a'))
+        self.assertEqual(gepsor._fej_elavult({'fej': 'a', 'munkakonyvtar': mk}, lambda k: 'b'), ('a', 'b'))
+        self.assertIsNone(gepsor._fej_elavult({'fej': 'a', 'munkakonyvtar': mk}, lambda k: ''))        # nem olvasható: nem ítél
+        self.assertIsNone(gepsor._fej_elavult({'fej': 'a', 'munkakonyvtar': os.path.join(mk, 'nincs')}, lambda k: 'b'))
+        self.assertIsNone(gepsor._fej_elavult('nincs', lambda k: 'b'))
+
+    def test_regi_formatumu_jegyfajl_fej_nelkul_ervenyes(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar=self.tmp)  # nincs `fej`
+        adat = gepsor.jegy_olvas(self.kv, '00000000000000000001_1_aa.jegy')
+        self.assertIsNone(gepsor._fej_elavult(adat, lambda k: 'b'))
+        sor = gepsor.allapot(self.kv)
+        self.assertEqual(len(sor), 1)
+
+    def test_nem_git_munkakonyvtar_fej_nelkul_figyelmeztetessel(self):
+        regi = os.getcwd()
+        os.chdir(self.tmp)                 # a tmp nem git-munkafa
+        try:
+            with self._sor(futtat=True, ag='') as s:        # valódi `git rev-parse HEAD`
+                self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
+        finally:
+            os.chdir(regi)
+        self.assertTrue(any('fej-kötés nélkül' in u for u in self.uzenetek), self.uzenetek)
+
+    def test_valodi_git_fej_rogzitese(self):
+        regi = os.getcwd()
+        repo = os.path.join(self.tmp, 'repo')
+        os.makedirs(repo)
+        try:
+            env = dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+            for cmd in (['init', '-q'], ['commit', '-q', '--allow-empty', '-m', 'a']):
+                subprocess.run(['git'] + cmd, cwd=repo, env=env, check=True, capture_output=True)
+            os.chdir(repo)
+            fej = gepsor._git_fej(repo)
+            self.assertEqual(len(fej), 40)
+            with self._sor(futtat=True, ag='') as s:
+                self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], fej)
+        finally:
+            os.chdir(regi)
+
+    def test_allapot_jelzi_az_elavult_fejet_a_futo_jegyen(self):
+        self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar=self.tmp, fej='a' * 40,
+                   leiras='futo kapu')
+        env = dict(os.environ, PARDES_ZAR_KONYVTAR=self.tmp)
+        rep = os.path.join(self.tmp, 'repo2')
+        os.makedirs(rep)
+        genv = dict(env, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+        for cmd in (['init', '-q'], ['commit', '-q', '--allow-empty', '-m', 'a']):
+            subprocess.run(['git'] + cmd, cwd=rep, env=genv, check=True, capture_output=True)
+        self._jegy('00000000000000000002_2_bb.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar=rep, fej='c' * 40,
+                   leiras='elavult kapu')
+        env.pop(gepsor.HELYEK_VALTOZO, None)
+        r = subprocess.run([sys.executable, os.path.join(ITT, 'gepsor.py'), 'allapot'], env=env, capture_output=True, text=True,
+                           encoding='utf-8')
+        self.assertIn('futo kapu', r.stdout)
+        sorok = [x for x in r.stdout.splitlines() if 'elavult kapu' in x]
+        self.assertEqual(len(sorok), 1, r.stdout)
+        self.assertIn('[ELAVULT FEJ: ' + 'c' * 9, sorok[0])
+        self.assertNotIn('ELAVULT FEJ', [x for x in r.stdout.splitlines() if 'futo kapu' in x][0])
+
+    def test_futtat_kilepesi_kod_elmozdult_fejnel_4(self):
+        self.assertEqual(gepsor.ELAVULT_FEJ_KOD, 4)
+        self._foglalt()
+        hivasok = []
+
+        def fej(k=None):
+            hivasok.append(1)
+            return 'a' * 40 if len(hivasok) == 1 else 'b' * 40
+        regi_env, regi_fn, regi_alvas = os.environ.get(gepsor.KONYVTAR_VALTOZO), gepsor._git_fej, gepsor.time.sleep
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        gepsor._git_fej = fej
+        gepsor.time.sleep = lambda mp: None
+        try:
+            self.assertEqual(gepsor.main(['futtat', '--kizarolagos', '--', sys.executable, '-c', 'pass']), 4)
+        finally:
+            gepsor._git_fej, gepsor.time.sleep = regi_fn, regi_alvas
+            if regi_env is None:
+                os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+            else:
+                os.environ[gepsor.KONYVTAR_VALTOZO] = regi_env
+        self.assertEqual(gepsor.jegyek(self.kv), ['00000000000000000001_1_aa.jegy'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

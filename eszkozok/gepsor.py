@@ -11,14 +11,16 @@ Használat (a repó gyökeréből, bármelyik worktree-ből; a sor a worktree-k 
     python eszkozok/gepsor.py futtat --leiras "mérés" -- <parancs>           # rendes futás: a helyek száma szerint más futás mellett mehet
     python eszkozok/gepsor.py futtat --hatul --leiras "mérés" -- <parancs>   # alacsony elsőbbség: csak ha senki nem vár
     python eszkozok/gepsor.py futtat --nem-valt --leiras "…" -- <parancs>   # a régi viselkedés: az elavult jegyeket nem váltja ki
-    python eszkozok/gepsor.py allapot          # ki fut, ki vár (sorrendben); a halott jegyeket nem törli
+    python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "…" -- <parancs>   # a jegy nem köti magát a munkakönyvtár HEAD-jéhez
+    python eszkozok/gepsor.py allapot          # ki fut, ki vár (sorrendben); a halott jegyeket nem törli; „[ELAVULT FEJ]”: a fej elmozdult
     python eszkozok/gepsor.py naplo [--nap N]  # a várakozási napló összesítése (jegyenként: várt és futott perc)
     python eszkozok/gepsor.py leszed [--futo] [--szaraz]  # átadás előtt: a saját repó várakozó (--futo: futó) jegyei le (F265)
 Kódból:
     import gepsor
     with gepsor.Sor('push_elott.py teljes kapu', kizarolagos=True):
         ...
-A `futtat` kilépési kódja a parancsé; a sor hibájánál 2; ha a jegyet újabb jegy kiváltotta (lent: „Elavult jegy”), 3.
+A `futtat` kilépési kódja a parancsé; a sor hibájánál 2; ha a jegyet újabb jegy kiváltotta (lent: „Elavult jegy”), 3;
+ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (lent: „Fej-kötés”), 4.
 
 Működés:
   * A sor egy könyvtár a repón kívül: `~/.pardes/gepsor/` (Windowson `%USERPROFILE%\\.pardes\\gepsor\\`, WSL-ben a WSL home-ja;
@@ -57,6 +59,14 @@ Működés:
     kóddal tér vissza (a parancsot nem futtatja). A FUTÓ jegyet a sor nem állítja le (más folyamatát nem állítjuk le), az
     újabb jegy beálláskor csak FIGYELEM-sort ír az elavult futó jegyről. Kapcsoló: `futtat --nem-valt` (a jegyen `nem_valt: true`:
     sem kiváltani, sem kiváltódni nem fog: a régi viselkedés). A nem `futtat` jegyek (kódból, `Sor`) érintetlenek.
+  * Fej-kötés (DT-F296): a `futtat` jegy beálláskor rögzíti a munkakönyvtár `git rev-parse HEAD`-jét (`fej` mező; régi, `fej` nélküli
+    jegy érvényes marad). Amíg a jegy VÁR (és az indulása előtti utolsó újranézésnél is), a gazdája minden újranézésnél összeveti a
+    munkakönyvtár mai HEAD-jével; ha elmozdult, törli a saját jegyét, `elavult` eseményt ír a naplóba, egysoros üzenettel
+    („ELAVULT FEJ: <régi> → <új>; add be újra a végleges fejen”) kilép, és a 4-es kilépési kóddal tér vissza (a parancsot nem
+    futtatja): a kapu így nem fut elavult fejen. A FUTÓ jegyet a sor nem állítja le (más folyamatát nem állítjuk le); az
+    `allapot` csak „[ELAVULT FEJ]” jelzést tesz a sorára (csak ugyanezen a gépen és platformon, ahol a munkakönyvtár olvasható).
+    Ha a munkakönyvtár nem git-munkafa (vagy a HEAD nem olvasható), a jegy fej-kötés nélkül megy, figyelmeztetéssel. Kapcsoló:
+    `futtat --fej-kotes-nelkul`. A nem `futtat` jegyek (kódból, `Sor`) érintetlenek.
   * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
     mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul), pid, worktree, leírás,
     várt mp, futott mp (`elavult` esemény a kiváltott jegyé). A naplóírás hibája csendes (a sort nem állítja meg). A régi kódú példányok nem naplóznak.
@@ -94,6 +104,7 @@ NAPLO_NEV = 'gepsor_naplo.tsv'
 NAPLO_FEJ = ['ts', 'esemeny', 'jegy', 'mod', 'pid', 'worktree', 'leiras', 'vart_mp', 'futott_mp']
 ALAP_JELZES_PERC = 90
 ELAVULT_KOD = 3   # a `futtat` kilépési kódja, ha a várakozó jegyet újabb jegy kiváltotta
+ELAVULT_FEJ_KOD = 4   # a `futtat` kilépési kódja, ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (DT-F296)
 VARAKOZAS_MP = 2.0
 
 
@@ -334,6 +345,33 @@ def _git_ag(konyvtar=None):
         return ''
 
 
+class ElavultFej(Elavult):
+    """A várakozó jegy rögzített fejéhez képest a munkakönyvtár HEAD-je elmozdult."""
+
+
+def _git_fej(konyvtar=None):
+    """A munkakönyvtár `git rev-parse HEAD`-je, vagy '' (nem git-munkafa, git-hiba; a sor nem függ tőle)."""
+    try:
+        r = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=konyvtar, capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else ''
+    except (OSError, subprocess.SubprocessError):
+        return ''
+
+
+def _fej_elavult(adat, fej_fn=None):
+    """(régi, új), ha a jegy rögzített fejétől a munkakönyvtár mai HEAD-je eltér; különben None (nincs rögzített fej, a
+    munkakönyvtár nem olvasható: nem ítélünk)."""
+    if not isinstance(adat, dict) or not adat.get('fej') or not adat.get('munkakonyvtar'):
+        return None
+    mk = adat['munkakonyvtar']
+    if not os.path.isdir(mk):
+        return None
+    uj = (fej_fn or _git_fej)(mk)
+    if uj and uj != adat['fej']:
+        return adat['fej'], uj
+    return None
+
+
 def _azonos_cel(a, b):
     """Két jegy ugyanarra a munkakönyvtárra vagy ugyanarra az ágra szól-e."""
     if not isinstance(a, dict) or not isinstance(b, dict):
@@ -377,8 +415,10 @@ class Sor(object):
     `konyvtar`, `kiir`, `alvas`, `folyamat_fn`, `varakozas` a tesztekhez cserélhető."""
 
     def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False,
-                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None):
+                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None, fej_kotes=None, fej_fn=None):
         self.leiras = leiras
+        self.fej_kotes = bool(futtat) if fej_kotes is None else bool(fej_kotes)
+        self.fej_fn = fej_fn or _git_fej
         self.futtat = bool(futtat)
         self.nem_valt = bool(nem_valt)
         self.ag = ag
@@ -401,6 +441,7 @@ class Sor(object):
             self.aktiv = False
             self.kiir('[sor] nem áll sorba: a helyi ellenőrzés-zár alatt fut (holtpont-védelem): %s' % leiras)
         self.jegy = None
+        self.fej = ''
         self.vart = 0.0
         self._regi_tartva = None
         self._indult = None
@@ -417,13 +458,19 @@ class Sor(object):
         _, indulas = self.folyamat_fn(pid)
         if self.ag is None:
             self.ag = _git_ag() if self.futtat else ''
+        self.fej = ''
+        if self.fej_kotes:
+            self.fej = self.fej_fn(os.getcwd())
+            if not self.fej:
+                self.kiir('[sor] FIGYELEM: a munkakönyvtár HEAD-je nem olvasható (nem git-munkafa?): a jegy fej-kötés nélkül megy: %s'
+                          % self.leiras)
         nev = '%020d_%d_%s%s' % (time.time_ns(), pid, uuid.uuid4().hex[:12], HATUL_UTOTAG if self.hatul else JEGY_UTOTAG)
         tmp = os.path.join(self.konyvtar, '.%s.tmp' % uuid.uuid4().hex)
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump({'pid': pid, 'indulas': indulas, 'gep': socket.gethostname(), 'platform': platform_jel(),
                        'leiras': self.leiras, 'munkakonyvtar': os.getcwd(), 'ts': time.time(), 'hatul': self.hatul,
                        'kizarolagos': self.kizarolagos, 'helyek': self.helyek,
-                       'futtat': self.futtat, 'nem_valt': self.nem_valt, 'ag': self.ag,
+                       'futtat': self.futtat, 'nem_valt': self.nem_valt, 'ag': self.ag, 'fej': self.fej,
                        'kezdet': time.strftime('%Y-%m-%d %H:%M:%S')}, f, ensure_ascii=False)
         os.replace(tmp, os.path.join(self.konyvtar, nev))
         self.jegy = nev
@@ -514,6 +561,10 @@ class Sor(object):
         utolso = None
         jelzett_regi = set()
         while True:
+            if self.fej:
+                regi_uj = _fej_elavult({'fej': self.fej, 'munkakonyvtar': os.getcwd()}, self.fej_fn)
+                if regi_uj:
+                    self._elavult_fej_kilep(*regi_uj)
             elotte = self.elottem()
             if elotte:
                 uj = self._valtja()
@@ -558,6 +609,18 @@ class Sor(object):
         self.kiir('[sor] %s: %s' % (uzenet, self.leiras))
         self.jegy = None
         raise Elavult(uzenet)
+
+    def _elavult_fej_kilep(self, regi, uj):
+        """A munkakönyvtár HEAD-je elmozdult: a saját jegy törlése, napló, kivétel (a `futtat` ELAVULT_FEJ_KOD-dal lép ki)."""
+        uzenet = 'ELAVULT FEJ: %s → %s; add be újra a végleges fejen' % (regi[:9], uj[:9])
+        try:
+            os.remove(os.path.join(self.konyvtar, self.jegy))
+        except OSError:
+            pass
+        naplo_ir(self.konyvtar, 'elavult', self._naplo_jegy, self.mod, uzenet, vart=self.vart)
+        self.kiir('[sor] %s: %s' % (uzenet, self.leiras))
+        self.jegy = None
+        raise ElavultFej(uzenet)
 
     def _hatul_indul(self):
         """A hátsó jegy indulása: `.jegy`-gé nevezi át magát (a helye marad), majd újranéz. Ha közben rendes jegy állt be, és emiatt a
@@ -721,6 +784,8 @@ def main(argv=None):
                    help='lapgen-osztályú futás: gépenként egy ilyen mehet egyszerre (más futás mellette mehet)')
     f.add_argument('--nem-valt', action='store_true',
                    help='a régi viselkedés: nem váltja ki a régebbi várakozó jegyet, és őt sem váltja ki újabb (kilépési kód elavult jegynél: 3)')
+    f.add_argument('--fej-kotes-nelkul', action='store_true',
+                   help='a jegy nem köti magát a munkakönyvtár HEAD-jéhez (különben elmozdult fejnél a várakozó jegy kilép: kód 4)')
     f.add_argument('cmd', nargs=argparse.REMAINDER)
     al.add_parser('allapot', help='a sor jegyei érkezési sorrendben')
     nf = al.add_parser('naplo', help='a várakozási napló összesítése jegyenként')
@@ -749,7 +814,12 @@ def main(argv=None):
             else:
                 rendes += 1
                 allas = '%d. vár' % rendes if n in vannak else 'fut'
-            print('%-7s %s%s' % (allas, _jegy_leiras(adat), '' if el else '  [HALOTT: %s; a következő váró törli]' % ok))
+            jel = '' if el else '  [HALOTT: %s; a következő váró törli]' % ok
+            if el and isinstance(adat, dict) and adat.get('gep') == socket.gethostname() and adat.get('platform') == platform_jel():
+                fej = _fej_elavult(adat)
+                if fej:
+                    jel += '  [ELAVULT FEJ: %s → %s]' % (fej[0][:9], fej[1][:9])
+            print('%-7s %s%s' % (allas, _jegy_leiras(adat), jel))
         return 0
     if a.parancs == 'naplo':
         ut = naplo_utvonal()
@@ -772,8 +842,11 @@ def main(argv=None):
             print('HIBA: a futtatandó parancs hiányzik (… futtat --leiras "…" -- <parancs>)', file=sys.stderr)
             return 2
         try:
-            with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul, kizarolagos=a.kizarolagos, futtat=True, nem_valt=a.nem_valt):
+            with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul, kizarolagos=a.kizarolagos, futtat=True, nem_valt=a.nem_valt,
+                     fej_kotes=not a.fej_kotes_nelkul):
                 return subprocess.call(cmd)
+        except ElavultFej:
+            return ELAVULT_FEJ_KOD
         except Elavult:
             return ELAVULT_KOD
     ap.print_help()
