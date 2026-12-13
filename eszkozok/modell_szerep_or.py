@@ -23,6 +23,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZ = 'mcp__ccd_session__start_session'
+EFFORT_SOR = ['low', 'medium', 'high', 'xhigh', 'max']
 TABLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json')
 
 
@@ -36,10 +37,13 @@ def egyszerusit(s):
     return unicodedata.normalize('NFC', s).lower()
 
 
-def betolt(ut=TABLA):
+def betolt(ut=TABLA, szigoru=True):
     """(szerepek listája, modellenkénti mért ablak szótára)."""
     with open(ut, encoding='utf-8') as f:
         t = json.load(f)
+    for sz in t['szerepek'] if szigoru else ():
+        if sz.get('effort_min') is not None and str(sz['effort_min']).lower() not in EFFORT_SOR:
+            raise ValueError('érvénytelen effort_min a „%s” szerepnél: %r' % (sz.get('szerep'), sz['effort_min']))
     return t['szerepek'], {k: v for k, v in t.get('modell_ablak', {}).items() if not k.startswith('_')}
 
 
@@ -72,8 +76,37 @@ def modell_csalad(modell, ablakok):
     return None
 
 
-def vizsgal(cim, modell, szerepek, ablakok=None):
-    """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
+def effort_hiba(sz, effort):
+    """Elutasító üzenet, ha a szerep `effort_min`-je nem null, és az `effort` hiányzik, ismeretlen vagy kisebb; különben None."""
+    minimum = sz.get('effort_min')
+    if minimum is None:
+        return None
+    if minimum not in EFFORT_SOR:
+        return ('A „%s” szerep `effort_min` értéke („%s”) érvénytelen az eszkozok/modell_szerepek.json-ban (null vagy: %s).'
+                % (sz['szerep'], minimum, ' / '.join(EFFORT_SOR)))
+    e = str(effort).strip().strip('"\'').strip().lower() if isinstance(effort, str) else ''
+    if e in EFFORT_SOR and EFFORT_SOR.index(e) >= EFFORT_SOR.index(minimum):
+        return None
+    return ('A „%s” szerep effortja legalább `%s` (eszkozok/modell_szerepek.json „effort_min”; a szerkesztő, 2026-12-13: „Oreksztrátor mindig high.”); '
+            'a hívás `effort` mezője %s. Teendő: add meg `effort: "%s"` (vagy nagyobbat: %s), és hívd újra. A start_session effortja legfeljebb '
+            'a hívó sessioné lehet: ha a hívó session effortja kisebb, előbb `set_session_effort self %s`. Az `effort` csak `context: "fresh"` '
+            'indításnál adható (fork-indításnál nem), ezért az orkesztrátor-utód csak fresh-sel indul.'
+            % (sz['szerep'], minimum, 'hiányzik' if not e else '„%s”' % effort, minimum, ' / '.join(EFFORT_SOR[EFFORT_SOR.index(minimum) + 1:]), minimum))
+
+
+def vizsgal(cim, modell, szerepek, ablakok=None, effort=None):
+    """(elutasító üzenet vagy None, figyelmeztetés vagy None). Előbb a modell (és ablak), csak helyes modellnél az effort."""
+    uzenet, figy = modell_vizsgal(cim, modell, szerepek, ablakok)
+    if uzenet:
+        return uzenet, None
+    sz = szerep_a_cimbol(cim, szerepek)
+    effort_uzenet = effort_hiba(sz, effort) if sz else None
+    if effort_uzenet:
+        return effort_uzenet, None
+    return None, figy
+
+
+def modell_vizsgal(cim, modell, szerepek, ablakok=None):
     ablakok = ablakok or {}
     sz = szerep_a_cimbol(cim, szerepek)
     if sz is None:
@@ -116,8 +149,12 @@ def feldolgoz(nyers, szerepek=None):
             return None, None
         ablakok = None
         if szerepek is None:
-            szerepek, ablakok = betolt()
-        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok)
+            try:
+                szerepek, ablakok = betolt()
+            except ValueError as hiba:  # érvénytelen effort_min: a modell-vizsgálat így is fut, az effort-vizsgálat tábla-hibát jelez
+                sys.stderr.write('FIGYELEM: %s\n' % hiba)
+                szerepek, ablakok = betolt(szigoru=False)
+        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok, eszkoz.get('effort'))
     except Exception:
         return None, None
 
@@ -127,6 +164,8 @@ def main(argv):
         mezok = {'title': argv[2]}
         if len(argv) >= 4:
             mezok['model'] = argv[3]
+        if len(argv) >= 5:
+            mezok['effort'] = argv[4]
         nyers = json.dumps({'tool_name': ESZKOZ, 'tool_input': mezok}).encode('utf-8')
     else:
         nyers = sys.stdin.buffer.read()
