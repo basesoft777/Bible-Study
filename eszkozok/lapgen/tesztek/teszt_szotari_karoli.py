@@ -163,7 +163,7 @@ class ALapon(unittest.TestCase):
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
         # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289;
-        # M7 (DT-F241y): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
+        # M7 (DT-F241zy): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
         self.assertIn('<summary>A 2289 vers</summary>', szoveg14)
         self.assertIn('A Károliban 2289 vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata '
                       'nem; például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)

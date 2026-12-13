@@ -197,7 +197,7 @@ class C3_EgyuttKereses(unittest.TestCase):
 
 
 class C4_HamisOsszegzo(unittest.TestCase):
-    """F241 D23 M7 (DT-F241y): a 4.14 bevezetője 5 vers fölött összegző mondatot ad (a vers száma és legfeljebb 5
+    """F241 D23 M7 (DT-F241zy): a 4.14 bevezetője 5 vers fölött összegző mondatot ad (a vers száma és legfeljebb 5
     példa kánoni sorrendben); 5 versig a mai tételes megjelenítés marad."""
 
     @staticmethod
