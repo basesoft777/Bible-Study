@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "6d804594c"
+   "commit": "a3157e62d"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6939,6 +6939,16 @@
      "🟢"
     ],
     "sor": 1094
+   },
+   {
+    "id": "DT1167",
+    "feladat": "MODELL-SZEREP-KAPU: a session modellje és minimális ablaka szerepenként, gépi táblából és kapuból (F296)",
+    "kerdes": "Az orkesztrátor 4. javaslata, a szerkesztő 2026-12-13-án: „mehet mind a négy”. Ok: egy Sonnet-gazda 400 ezres ablakkal indult (a 600 ezres szabály így nem érvényesült), egy kész tervből kódoló session fölöslegesen Opust kapott; a szerkesztő: „az ellenőr mindig opus”, a kódolásra: „de ez csak egy mérő programozása volt”.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1095
    }
   ],
   "javasolt": [],
