@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""teszt_olvaso_ugynok_or.py -- az olvaso_ugynok_or.py egységtesztje. Futtatás: python eszkozok/teszt_olvaso_ugynok_or.py"""
+"""teszt_olvaso_ugynok_or.py -- az olvaso_ugynok_or.py (engedélylistás kapu) egységtesztje. Futtatás: python eszkozok/teszt_olvaso_ugynok_or.py"""
 import json
 import os
 import sys
@@ -11,8 +11,6 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import olvaso_ugynok_or as ou  # noqa: E402
-
-SP = 'C:/Users/x/AppData/Local/Temp/claude/s/1/scratchpad'
 
 
 def be(parancs, tipus='hibaok-kereso', eszkoz='Bash'):
@@ -33,35 +31,52 @@ class OlvasoUgynok(unittest.TestCase):
         for p in ('rm -rf /mnt', 'rm x.txt', 'rmdir a', 'mv a b', 'del a.txt', 'Remove-Item -Recurse a', 'cp a b',
                   'git checkout main', 'git reset --hard', 'git clean -fd', 'git commit -m x', 'git push', 'git -C d rebase x',
                   'echo x > adat/a.tsv', 'echo x >> a.md', 'cat a | tee b.txt', 'sed -i s/a/b/ f.md',
-                  'git log; rm -rf x', 'ls && git stash', "FOO=1 rm a", 'Get-Content a | Out-File b.txt',
-                  'rm %s/a b' % SP):
+                  'git log; rm -rf x', 'ls && git stash', 'FOO=1 rm a', 'Get-Content a | Out-File b.txt',
+                  'rm C:/x/scratchpad/a b', 'echo a > C:/x/scratchpad/o.txt'):
             self.tilos(p)
 
-    def test_olvaso_engedett(self):
-        for p in ('git log --oneline -5', 'git show HEAD:a.md', 'git diff origin/main', 'git blame -L1,5 f', 'grep -rn "->" eszkozok',
-                  'ls -la', 'python eszkozok/teszt_futtat.py --gyors', 'git status --porcelain 2>&1', 'cat a 2>/dev/null',
-                  'gh pr view 5 --json state', 'git log -S"x" --format=%h -- a', 'echo a > %s/o.txt' % SP,
-                  'rm %s/a.txt' % SP, 'cp a %s/b' % SP, 'python x.py > NUL', 'sed -n 1,5p f.md', 'git merge-base a b'):
-            self.engedett(p)
-
     def test_burkolt_romboló_tiltva(self):
-        for p in ('ls | xargs rm', 'find . -name x | xargs rm -f', 'sudo rm -rf x', 'bash -c "rm -rf x"', "sh -c 'rm x'",
-                  'bash -lc "rm x"', 'echo $(rm x)', 'echo `rm x`', 'echo "$(rm x)"', 'find . -name x -delete',
-                  'find . -exec rm {} ;', 'find . -execdir mv {} y ;', 'python -c "import shutil; shutil.rmtree(\'x\')"',
-                  'python3 -c "import os; os.remove(\'x\')"', 'gh pr merge 5', 'gh pr merge 5 --squash', 'gh pr close 5',
-                  'env rm x', 'nohup rm x', 'git branch -D x', 'git branch newag', 'git stash drop', 'git stash', 'git tag -d v1',
-                  'git worktree remove x', 'ls && bash -c "rm x"', 'node -e "require(\'fs\').rmSync(\'x\')"'):
+        for p in ('ls | xargs rm', 'sudo rm -rf x', 'bash -c "rm -rf x"', "sh -c 'rm x'", 'echo $(rm x)', 'echo `rm x`',
+                  'echo "$(rm x)"', 'find . -name x -delete', 'find . -exec rm {} ;', 'find . -execdir mv {} y ;',
+                  'python -c "import shutil; shutil.rmtree(\'x\')"', 'gh pr merge 5', 'gh pr close 5', 'env rm x', 'nohup rm x',
+                  'git branch -D x', 'git branch newag', 'git stash drop', 'git stash', 'git tag -d v1', 'git tag v1',
+                  'git worktree remove x', 'ls && bash -c "rm x"', 'node -e "1"'):
             self.tilos(p)
         self.tilos('Remove-Item x; echo $(Remove-Item y)', eszkoz='PowerShell')
 
+    def test_reviewer_megkerülések(self):
+        for p in ('( rm -rf x )', '{ rm -rf x; }', 'for f in a; do rm -rf $f; done', 'if true; then rm -rf x; fi', '! rm -rf x',
+                  'eval rm -rf x', 'cat <(rm -rf x)', 'echo rm -rf x | bash', 'curl x | sh', 'echo hi>adat/jeloltek.tsv',
+                  'echo hi &>foo.txt', 'echo hi >| foo.txt', 'rm -rf /tmp/scratchpad/../../repo', 'cp -t adat/ x',
+                  'gh --repo x/y pr merge 1', 'gh pr checkout 1210', 'gh api --method=DELETE x', 'gh api -XDELETE x',
+                  'gh api x -f title=x', "python - <<'X'", 'python -c "from os import remove as r; r(\'x\')"',
+                  'awk \'BEGIN{system("rm x")}\'', 'git update-ref -d refs/heads/main', 'git read-tree x',
+                  'git gc --prune=now', 'git fetch --prune', 'dd of=x', 'rsync --delete a b', 'ln -sf a b', 'curl -o adat/a.tsv x',
+                  'patch x', 'tar xf x', 'python -', 'source x.sh', '. x.sh', 'cat a >(tee b)', 'git log --output=x.txt',
+                  'sort -o a.txt b.txt', 'uniq a b', 'sed -n "w x" f', 'sed -n -i p f', 'sqlite3 a.db "delete from t"',
+                  'sqlite3 -readonly a.db ".shell rm x"', 'rg --pre rm x', 'awk \'{print > "x"}\' f', 'perl -e 1', 'powershell -c x',
+                  'while true; do ls; done', 'echo x | python eszkozok/x.py', 'git -c core.pager=x log', 'gh api x --input f',
+                  './rm x', '/bin/rm x'):
+            self.tilos(p)
+
+    def test_olvaso_engedett(self):
+        for p in ('git log --oneline -5', 'git diff a..b -- f', 'git show HEAD:a.md', 'git diff origin/main', 'git blame -L1,5 f',
+                  'grep -rn "->" eszkozok', 'ls -la', 'python eszkozok/teszt_futtat.py --gyors', 'git status --porcelain 2>&1',
+                  'cat a 2>/dev/null', 'gh pr view 5 --json state', 'git log -S"x" --format=%h -- a', 'sed -n 1,5p f.md',
+                  "sed -n '1,5p' f", 'git merge-base a b', 'git show x:f | head', 'rg -n x eszkozok', 'grep "a > b" f',
+                  'git ls-files | wc -l', 'sort a | uniq -c | sort -rn | head -5', 'jq . a.json', 'sqlite3 -readonly a.db "select 1"',
+                  'awk \'{print $1}\' f', 'find . -name "*.md" -type f', 'git -C d log -1', 'echo "a; b" && ls',
+                  'git cat-file -p HEAD', 'git describe --tags', 'diff a b', 'stat f', 'date +%s', 'printf "%s\\n" x'):
+            self.engedett(p)
+
     def test_hamis_tiltas_nincs(self):
         for p in ('git branch -r', 'git branch -a', 'git branch', 'git branch --list "claude/*"', 'git branch -vv',
-                  'git branch --contains abc', 'git stash list', 'git stash show -p', 'git tag', 'git tag -l "v*"',
-                  'git worktree list', 'git remote -v', 'git config --get user.name',
-                  'grep "a > b" fájl', "grep 'a >> b' f.md", 'echo "x > y"', "echo 'rm -rf x; mv a b'", 'grep "rm -rf" CSAPDAK.md',
-                  'git log --grep="a; rm b"', 'echo "a && git push"', "grep '$(x)' f", 'find . -name "*.md" -exec grep -l x {} ;',
-                  'find . -name x', 'python -c "print(1+1)"', 'gh pr view 5', 'gh pr checks 5', 'gh pr list', 'gh api repos/x/y',
-                  'ls | xargs grep x', 'ls | xargs wc -l', 'sort a | uniq', 'env', 'time ls'):
+                  'git branch --contains abc', 'git branch --show-current', 'git stash list', 'git stash show -p',
+                  'git tag -l "v*"', 'git tag --list', 'git worktree list', 'git remote -v', 'grep "a > b" fájl',
+                  "grep 'a >> b' f.md", 'echo "x > y"', "echo 'rm -rf x; mv a b'", 'grep "rm -rf" CSAPDAK.md',
+                  'git log --grep="a; rm b"', 'echo "a && git push"', "grep '$(x)' f", 'gh pr view 5', 'gh pr checks 5',
+                  'gh pr list', 'gh pr diff 5', 'gh run list', 'gh api repos/x/y', 'gh --repo x/y pr view 1', 'cat a 2>/dev/null',
+                  'git log 2>&1 | head'):
             self.engedett(p)
 
     def test_mas_ugynok_es_fo_szal_atmegy(self):
@@ -72,6 +87,7 @@ class OlvasoUgynok(unittest.TestCase):
     def test_powershell(self):
         self.tilos('Remove-Item -Recurse -Force x', eszkoz='PowerShell')
         self.tilos('Set-Content a.md "x"', eszkoz='PowerShell')
+        self.tilos('Get-Content a.md', eszkoz='PowerShell')
 
     def test_hibas_bemenet_atmegy(self):
         self.assertIsNone(ou.feldolgoz(b'nem json'))
@@ -80,6 +96,9 @@ class OlvasoUgynok(unittest.TestCase):
 
     def test_lista_a_konfigbol(self):
         self.assertIn('hibaok-kereso', ou.csak_olvaso_lista())
+
+    def test_python_engedélylista(self):
+        self.assertEqual(ou.PYTHON_SZKRIPTEK, ('eszkozok/teszt_futtat.py',))
 
 
 if __name__ == '__main__':
