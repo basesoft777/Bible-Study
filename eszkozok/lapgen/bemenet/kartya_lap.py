@@ -362,7 +362,9 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
     tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
     nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél."""
     gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
+    tartalek = False
     if not gl and not thayer:
+        tartalek = True
         gl = K.gondolatjel_utani_glossza(hu)
         if not gl:
             gl = _bdb_morfo_glossza(jel, hu)
@@ -370,6 +372,11 @@ def _szakasz_glossza(jel, cimke, hu, thayer):
             # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
             # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
             gl = szotari_glossza.alaklista_utani_glossza(jel, hu)
+        if not gl:
+            # F241-D20, `pontcim` ok (G4): az egyenlőségjel utáni magyar meghatározás („= test”, „királyé = trón”)
+            gl = szotari_glossza.egyenlosegjel_utani_glossza(jel, hu)
+    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, tartalek):
+        gl = None            # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál
     return gl
 
 

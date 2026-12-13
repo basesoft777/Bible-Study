@@ -32,7 +32,9 @@ class AlaklistaGlossza(unittest.TestCase):
         # csak alaklista (H0006/3): nincs jelentés
         self.assertIsNone(S.alaklista_utani_glossza('Qal', 'Qal perfectum ׳א 4Móz 21:30 és máshol; אָֽבְדוּ Zsolt 10:16 + stb.; imperfectum יאֹבַד Jób 3:3'))
         # kettősponttal bevezetett magyarázat, idézett mondat, ragozott alak
-        self.assertIsNone(S.alaklista_utani_glossza('Niph`al', 'Niph`al perfectum נִדְבְּרוּ Mal 3:16; kölcsönös értelemben: beszélni egymással, társalogni, Mal 3:16'))
+        # a használati leírás („kölcsönös értelemben:”) nem glossza, de a kettőspont utáni meghatározás igen (F241-D20, G4)
+        self.assertEqual(S.alaklista_utani_glossza('Niph`al', 'Niph`al perfectum נִדְבְּרוּ Mal 3:16; kölcsönös értelemben: beszélni egymással, társalogni, Mal 3:16'),
+                         'beszélni egymással, társalogni')
         self.assertIsNone(S.alaklista_utani_glossza('Qal', 'Qal perfectum נִכְסָ֑תָּה Dán 5:10 beiktattam királyomat'))
         self.assertIsNone(S.alaklista_utani_glossza('Qal', 'Qal participium רֹכֵב Bír 5:10 majdnem = a kánaániták földje'))
 
@@ -59,6 +61,93 @@ class GondolatjelKapu(unittest.TestCase):
 
     def test_valodi_jelentes_megmarad(self):
         self.assertEqual(K.gondolatjel_utani_glossza('Qal perfectum גָּדַר Jób 19:8; — befal, elzár; ...'), 'befal, elzár')
+
+
+class PontcimGyokerokok(unittest.TestCase):
+    """F241-D20, `pontcim` ok: a BDB-szakaszglossza szabályai (G1–G4 és a „fordított” osztály). A szövegek az
+    `adat/bdb_szakasz_hu.tsv` sorainak rövidített, szó szerinti részletei; az elvárt érték a `pontcim_itelet.tsv` glosszája."""
+
+    # G1: a gondolatjel utáni kivágás a héber betűnél, igehelynél, számjegynél áll meg; a szakaszszám-jel ugorható; a csonka
+    # záró tag („amelyet בְּ követ”) elmarad; a mondatközi („és — uralkodott helyette”) és a törzsnévre utaló gondolatjel nem glossza
+    def test_g1_heber_es_igehely_elott(self):    # H0270/3
+        hu = ('Qal perfectum אָחַז 2Móz 15:14; imperfectum יאֹחֱזוּךְ Jer 13:21, stb.; — mint ׳פ gutturális וַיֶּאֱחֹז Bír 16:3; '
+              'participium; — megragad, megfog, amelyet בְּ követ 1Móz 25:26; 2Móz 4:4')
+        self.assertEqual(K.gondolatjel_utani_glossza(hu), 'megragad, megfog')
+
+    def test_g1_szakaszszam_es_zaro_tag(self):    # H1121/3, H3925/3
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal perfectum בֵּן 1Móz 4:25 és máshol, stb.; — 1 fiú, fiúgyermek, asszonytól született 1Móz 4:25; 16:11'),
+                         'fiú, fiúgyermek, asszonytól született')
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal perfectum לְמוּדֵי 1Krón 5:8; — tanul valamit, tárgyesettel 5Móz 5:1; Zsolt 119:7'),
+                         'tanul valamit')
+
+    def test_g1_nem_glossza_marad_ures(self):    # H4191/5, H3885/16
+        self.assertIsNone(K.gondolatjel_utani_glossza('Qal imperfectum 1Móz 36:33 és meghalt, és — uralkodott helyette 1Móz 36:34'))
+        self.assertIsNone(K.gondolatjel_utani_glossza('Hiph`il perfectum הֲלִינֹתֶם 4Móz 14:29; — zúgolódik = Niph`al, amelyet על követ 17:3 (E)'))
+
+    # G2: az alaklista ciklusa átlép a `Kt`/`Qr`, `N-szer`, szögletes zárójelen, a vonzatmegjegyzésen; a „tárgyesettel” előtag ugorható
+    def test_g2_elotag_es_vonzat(self):    # H0270/5, H2734/11
+        self.assertEqual(S.alaklista_utani_glossza('Pi`el', 'Pi`el participium מְאַחֵז Jób 26:9 tárgyesettel körülzár, beborít (így asszír Dl^W, 294. o.), bezár).'),
+                         'körülzár, beborít')
+        self.assertEqual(S.alaklista_utani_glossza('Niph`al', 'Niph`al perfectum נִחֲרוּֿ amelyet בְּ követ Én 1:6 (Bö^ii. 379 De Kö^1. 551 szerint) haragszik valakire; participium'),
+                         'haragszik valakire')
+
+    def test_g2_szer_es_kettospont_a_vegen(self):    # H2505/27, H5221/5
+        self.assertEqual(S.alaklista_utani_glossza('Hiph`il', 'Hiph`il perfectum הֶחֱלִיק Zsolt 36:3; participium מַחֲלִיק Péld 28:23 2-szer; simává tesz:'), 'simává tesz')
+        self.assertEqual(S.alaklista_utani_glossza('Pu`al', 'Pu`al perfectum נֻכָּ֑תָה 2Móz 9:31; 3. többes szám נֻכּוּ 9:32 (J), mindkettő: leveretni a jégeső által.'),
+                         'leveretni a jégeső által')
+
+    def test_g2_zarojeles_megjegyzes_a_glossza_resze(self):    # H5157/12
+        self.assertEqual(S.alaklista_utani_glossza('Hithpa`el', 'Hithpa`el infinitivus הִתְנַחֵל 32:18; földet (tárgyeset) magáénak vesz, 33:54; 34:13 (P)'),
+                         'földet (tárgyeset) magáénak vesz')
+
+    # G3: az alakcímke-sorozat (+ héber alak) után közvetlenül álló meghatározás
+    def test_g3_alakcimke_utan(self):    # H0441/4, H0631/11, H1730/5, H6381/7
+        self.assertEqual(S.alaklista_utani_glossza('2.', '2. hímnemű főnév barát, bizalmas Zsolt 55:14 (|| מְיֻדָּע) Mik 7:5'), 'barát, bizalmas')
+        self.assertEqual(S.alaklista_utani_glossza('Niph`al', 'Niph`al perfectum fogságba esik אֻסְּרוּ Ézs 22:3; אֻסָּ֑רוּ'), 'fogságba esik')
+        self.assertEqual(S.alaklista_utani_glossza('Qal', 'többes szám elvont szerelem Péld 7:18; Én 1:2,'), 'elvont szerelem')
+        self.assertEqual(S.alaklista_utani_glossza('Qal', 'participium főnévként csodálatos dolgok Jób 37:14 (Isten tettei),'), 'csodálatos dolgok')
+
+    # G4: az egyenlőségjel és a kettőspont utáni meghatározás
+    def test_g4_egyenlosegjel(self):    # H6106/5, H1323/16
+        self.assertEqual(KL._szakasz_glossza('b.', None, 'b. ׳ע + בָּשָׂר = test, Jób 2:5, többes szám = testalkat Jer 20:9', False), 'test')
+        self.assertEqual(KL._szakasz_glossza('4', None, '4 többes szám = falvak, város neve után, וּבְכָלבְּֿנֹתֶיהָ 4Móz 21:25', False), 'falvak')
+        # az igehely után álló egyenlőségjel nem a szakasz meghatározása
+        self.assertIsNone(S.egyenlosegjel_utani_glossza('Qal', 'Qal perfectum אָחַז Jer 13:21 = gyermeket szülni, stb.'))
+
+    def test_g4_kettospont(self):    # H1696/5, H7392/7
+        self.assertEqual(S.alaklista_utani_glossza('Qal', 'Qal participium רֹכֵב stb., főnévként, lovas: אֲתֹנוֺת Bír 5:10'), 'lovas')
+
+    # a névelővel nyíló, igehely utáni meghatározás (G5): a főnévi csoport glossza, az -ról/-ről használati leírás nem
+    def test_g5_nevelovel_nyilo_meghatarozas(self):    # H0319/5, H4325/18
+        hu = 'c. ׳א הַגּוֺיִם Jer 50:12 a nemzetek utolsó, leghátsó (Babilonról), szemben a הגוים ראשׁית szóval Ámós 6:1'
+        self.assertEqual(KL._szakasz_glossza('c.', None, hu, False), 'a nemzetek utolsó, leghátsó')
+        self.assertIsNone(KL._szakasz_glossza('c.', None, 'c. שְׁאוֺן מַיִם Ézs 17:12-13, a rohanó népekről.', False))
+
+    # „fordított”: nem-jelentés szó, nyelvtani megjegyzés vagy igehely-fordítás nem lehet glossza (az üres jobb a hamisnál)
+    def test_forditott_igehely_forditas_ures(self):    # H3198/13, H7462/21, H8085/37
+        self.assertIsNone(KL._szakasz_glossza('Niph`al', None, 'Niph`al imperfectum וְנִוָָּֽכְחָה Ézs 1:18 jöjjetek hát és vitatkozzunk együtt; participium', False))
+        self.assertIsNone(KL._szakasz_glossza('Qal', None, 'Qal imperativus וּרְעֵה Zsolt 37:3 ápold a hűséget (Hup-Now RV Che Du Dr); > táplálkozz', False))
+        self.assertIsNone(KL._szakasz_glossza('Pi`el', None, 'Pi`el imperfectum וַיְשַׁמַּע 1Sám 15:4 hallatott a néppel (tárgyeset), hogy meghallja', False))
+
+    def test_forditott_nem_jelentes_szo(self):
+        for g in ('talán', 'valószínűleg csonka tulajdonnév', 'és máshol', 'összesen 142-szer', 'teljesen kétséges', 'többnyire folyamokról értik',
+                  'ismertem őt', 'ifjúságom vétkei', 'szétszóródnak', 'elűzik, mint a hegyek pelyváját'):
+            self.assertTrue(S.versfordites_gyanus(g), g)
+        for g in ('megragad, megfog', 'kihúzatik, eltávolíttatik', 'a szövetség ládája', 'szertartásilag tiszta', 'átszúrt, halálosan megsebesített',
+                  'felemeltetnek, a szarvakról', 'próféta', 'időtartam mértékeként'):
+            self.assertFalse(S.versfordites_gyanus(g), g)
+
+    def test_gazda_javitasai(self):
+        # jövő idejű versfordítás (H2490/33), az önálló „hogy” kötőszó-glossza (H1768/11), a forrás által vitatott „=” (H6106/8)
+        self.assertTrue(S.versfordites_gyanus('szorongani fognak egy keveset a teher miatt'))
+        self.assertFalse(S.versfordites_gyanus('hogy'))
+        self.assertTrue(S.versfordites_gyanus('hogy felhasználja őket'))
+        self.assertIsNone(S.egyenlosegjel_utani_glossza('e.', 'e. egyes szám = külső test JSir 4:7 Ew Th és mások, de kétséges; '
+                                                                 'Bi Bu a korall csontjai'))
+
+    def test_tartalek_nyelvtani_megjegyzes(self):
+        self.assertTrue(S.versfordites_gyanus('határozószóként', tartalek=True))
+        self.assertFalse(S.versfordites_gyanus('határozószóként', tartalek=False))     # a régi (nem tartalék) ágban ez már előfordult
 
 
 if __name__ == '__main__':
