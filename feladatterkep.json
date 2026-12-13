@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "647d44f1c"
+   "commit": "987f64893"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7249,6 +7249,16 @@
      "🟢"
     ],
     "sor": 1125
+   },
+   {
+    "id": "DT1198",
+    "feladat": "A session-üzenetek tömörsége az orkesztrátornak (F241; 2026-12-13)",
+    "kerdes": "Legyen-e tényleges szabály a gazdák és más sessionok orkesztrátornak küldött üzeneteire és az orkesztrátor alágens-jelentéseire, és hol álljon, kapu nélkül?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1126
    }
   ],
   "javasolt": [],
