@@ -45,13 +45,12 @@ def megfelelok(iro, ny, modell, keret, szo_iras, szo_nevelovel):
     nevelovel = lambda szavak: _kombo_nevelovel(ny, szo_iras, szo_nevelovel, szavak)   # noqa: E731
     kevesebb = m.hely_szam < m.osszes_hely   # nem minden helyen áll a motívum szavának Károli-megfelelője (F241-D23 M2)
     kul = {'osszes': m.osszes_hely} if kevesebb else {}
-    ek = '.kevesebb' if kevesebb else ''
     if m.merheto:
-        mondatok = [ny.s('s4.p13.lelet' + ek, n=m.hely_szam, m=len(m.csaladok), minimum=konfig.KAROLI_MIN_HELY, **kul,
+        mondatok = [ny.s('s4.p13.lelet.kevesebb' if kevesebb else 's4.p13.lelet', n=m.hely_szam, m=len(m.csaladok), minimum=konfig.KAROLI_MIN_HELY, **kul,
                          reszek=tuple(ny.s('s4.p13.resz', szo=nevelovel(s.szavak), db=s.helyek,
                                            k=s.leggyakoribb_helyek, magyar=s.leggyakoribb) for s in m.merheto))]
     else:
-        mondatok = [ny.s('s4.p13.lelet.nincs' + ek, n=m.hely_szam, m=len(m.csaladok), legfeljebb=konfig.KAROLI_MIN_HELY - 1,
+        mondatok = [ny.s('s4.p13.lelet.nincs.kevesebb' if kevesebb else 's4.p13.lelet.nincs', n=m.hely_szam, m=len(m.csaladok), legfeljebb=konfig.KAROLI_MIN_HELY - 1,
                          **kul)]
     if m.tobbi:
         if m.tobbi == 1:   # „A maradék egy szó” (DT-F280b, HF105)

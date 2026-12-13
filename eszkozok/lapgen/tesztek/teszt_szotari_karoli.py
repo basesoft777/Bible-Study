@@ -162,11 +162,12 @@ class ALapon(unittest.TestCase):
         # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
-        # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289;
+        # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289; a csapat-ág
+        # (#1198) Károli-adata után 2294 (a main régi, szövetségi alapú értéke ugyanott 2066 -> 2067);
         # M7 (DT-F241zy): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
-        self.assertIn('<summary>A 2289 vers</summary>', szoveg14)
+        self.assertIn('<summary>A 2294 vers</summary>', szoveg14)
         # DT-F241zzj: a HAMART kombinációi egyszavasak, ezért az „eredetiben nem a motívum szava” alak áll
-        self.assertIn('A Károliban 2289 vers van, amelyben a magyar kulcsszó áll, de az eredetiben nem a motívum szava; '
+        self.assertIn('A Károliban 2294 vers van, amelyben a magyar kulcsszó áll, de az eredetiben nem a motívum szava; '
                       'például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)
         self.assertIn('**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): ', szoveg14)
         self.assertIn('a hozzá tartozó eredeti szó nem.', szoveg14)
