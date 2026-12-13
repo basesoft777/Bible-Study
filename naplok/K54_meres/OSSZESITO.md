@@ -2,7 +2,7 @@
 
 *Mérő: `szamlalo-ellenor` (Sonnet 5.5), 4 párhuzamos alágens; a main `6d804594c`-n. Lapgen nem futott; a `lexikon/` committolt lapjait olvasták. Seed: 241. Minta-TSV: ugyanebben a mappában, `<ok_id>.tsv` (fejléc: `lap sor csoport itelet reteg bizonyitek`). A `hibaokok.tsv`-hez nem nyúltunk.*
 
-**Első lelet:** a THAYER-FORRAS-OCR pontossága a 20-as mintán 1/19 (5%, a 18 „ismeretlen” mind álpozitív). A négy `kesz` ok (THAYER-SZORA, BDB-ROVIDITES-NYERS, SECE-HOMONIM-G1311-H2254, SECE-HOMONIM-ALSOR) teljessége a befagyasztott `lexikon/` lapokon nem mérhető (0/n; a régi kiadás áll ott, a `lap_befagyasztas.tsv` miatt); a friss kimeneten (a „Pontosítás” szakasz) a négy ok ismert helyei közül 5/5 hiba már nincs meg (k/n = 6/6 a megtalálható helyekre, ANTROP-001 551. sor ott nem ellenőrizhető).
+**Első lelet:** a THAYER-FORRAS-OCR pontossága a 20-as mintán 1/19 (5%, a 18 „ismeretlen” mind álpozitív). A négy `kesz` ok (THAYER-SZORA, BDB-ROVIDITES-NYERS, SECE-HOMONIM-G1311-H2254, SECE-HOMONIM-ALSOR) teljessége a befagyasztott `lexikon/` lapokon nem mérhető (0/n; a régi kiadás áll ott, a `lap_befagyasztas.tsv` miatt); a friss kimeneten (a „Pontosítás” szakasz) az ellenőrizhető 8 helyből (2+1+1+4) mind a 8 javított, k/n = 8/8; az ANTROP-001 551. sor ott nem ellenőrizhető.
 
 | ok | állapot | mérés | n | pontosság | teljesség | Wilson 95% | megjegyzés |
 |---|---|---|---|---|---|---|---|
