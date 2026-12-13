@@ -108,8 +108,7 @@ KIZART = {
     'eszkozok/ellenorzes/tesztek/test_szabalyok.py',
     'eszkozok/ellenorzes/tesztek/test_szamkiosztas.py',
 }
-# F296: a kapuk forrasa es tesztjei (fixture-helyorzok) nem cserelodnek; a tobbi .py igen
-KIZART_MAPPA = ('konkordancia/', 'generalt_proba/', '.git/', 'eszkozok/ellenorzes/',
+KIZART_MAPPA = ('konkordancia/', 'generalt_proba/', '.git/',
                 DN.DONTES_MAPPA + '/', DN.NYITOTT_MAPPA + '/')
 
 
@@ -123,14 +122,13 @@ def _olvas(ut):
 
 
 def _fajlok(gyoker):
-    """A helyorzot tartalmazo .md/.tsv/.py fajlok (gyokerhez viszonyitott, '/'-es utak). F296: a .py is (a
-    kodkommentekben es docstringekben allo helyorzo maradt ki: sigla_gyujt.py 2026-12-13, DT-F241v/ac)."""
+    """A helyorzot tartalmazo .md/.tsv fajlok (gyokerhez viszonyitott, '/'-es utak)."""
     try:
         # -z: NUL-lal elvalasztott, idezetlen utak -- e nelkul a nem ASCII
         # fajlnevet (core.quotepath) a git "naplok/mer\303\251s.md" alakban adja
         ki = subprocess.check_output(
             ['git', 'grep', '-l', '-z', '-I', '-E',
-             r'(^|[^A-Za-z0-9-])(DT|N|D)-F[0-9]+', '--', '*.md', '*.tsv', '*.py'],
+             r'(^|[^A-Za-z0-9-])(DT|N|D)-F[0-9]+', '--', '*.md', '*.tsv'],
             cwd=gyoker, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
         talalat = [s for s in ki.split('\0') if s]
     except subprocess.CalledProcessError as e:
@@ -145,7 +143,7 @@ def _fajlok(gyoker):
         for mappa, almappak, fajlok in os.walk(gyoker):
             almappak[:] = [a for a in almappak if a != '.git']
             for nev in fajlok:
-                if nev.endswith(('.md', '.tsv', '.py')):
+                if nev.endswith(('.md', '.tsv')):
                     talalat.append(os.path.relpath(os.path.join(mappa, nev), gyoker).replace(os.sep, '/'))
     if _FELULIR:
         talalat = list(talalat) + [f for f in FAJL.values() if f not in talalat
@@ -246,8 +244,6 @@ def terv(gyoker=ROOT):
     hozzarendeles, figy, arvak = {}, [], []
     mindenhol = set()
     for f in _fajlok(gyoker):
-        if f.endswith('.py'):       # F296: a .py-ban a regi, szam nelkuli emlekek nem arva-jelentesek
-            continue
         for m in _HELYORZO_BARMELY.finditer(_olvas(os.path.join(gyoker, f))):
             mindenhol.add(m.group(0))
     oroklott = _oroklott(gyoker)
