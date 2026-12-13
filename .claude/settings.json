@@ -60,8 +60,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python eszkozok/kontextus_figyelo.py",
-            "timeout": 10
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kontextus_figyelo.py\" || true",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kontextus_figyelo.py\" || true",
+            "timeout": 20
           }
         ]
       }

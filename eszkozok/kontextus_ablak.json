@@ -1,14 +1,14 @@
 {
-  "_leiras": "A kontextus-figyelő (eszkozok/kontextus_figyelo.py) tömörítési ablaka modellenként, ha a hook a beállításokból nem tudja meg. Sorrend: CLAUDE_CODE_AUTO_COMPACT_WINDOW környezeti változó > settings modelSettings.<modell>.autoCompactWindow (felhasználói, projekt, helyi) > settings autoCompactWindow > ez a tábla (a modellazonosító leghosszabb egyező előtagja) > alap_ablak. Az ablak a Claude Code tömörítési ablaka (autoCompactWindow), nem a modell elméleti ablaka: a dokumentáció szerint (code.claude.com/docs/en/model-config, 2026-12-13) az 'auto' alapérték a natív 1M modelleknél is kb. 400 ezer, a tömörítés kb. 367 ezernél indul; mérve 2026-12-13: Sonnet-gazda, 400 ezres ablak, tömörítés kb. 368 ezernél.",
+  "_leiras": "A kontextus-figyelő (eszkozok/kontextus_figyelo.py) tömörítési ablaka és tömörítési aránya modellenként. Az ablak sorrendje: CLAUDE_CODE_AUTO_COMPACT_WINDOW környezeti változó > settings modelSettings.<modell>.autoCompactWindow (felhasználói, projekt, helyi) > settings autoCompactWindow > ez a tábla (a modellazonosító leghosszabb egyező előtagja) > alap_ablak. A tömörítési arány mindig a tábla modellsorából (különben alap_tomorites_arany). Mérve 2026-12-13: Opus-orkesztrátor 1 milliós ablak, tömörítés kb. 97%-nál; Sonnet-gazda 400 ezres ablak, tömörítés kb. 368 ezernél (92%).",
   "alap_ablak": 400000,
-  "tomorites_arany": 0.92,
+  "alap_tomorites_arany": 0.92,
   "biztonsagi_arany": 0.80,
   "modellek": {
-    "claude-sonnet": 400000,
-    "claude-sonnet-4": 200000,
-    "claude-haiku-4": 200000,
-    "claude-opus": 400000,
-    "claude-haiku": 400000,
-    "claude-fable": 400000
+    "claude-opus": {"ablak": 1000000, "tomorites_arany": 0.97},
+    "claude-sonnet": {"ablak": 400000, "tomorites_arany": 0.92},
+    "claude-sonnet-4": {"ablak": 200000, "tomorites_arany": 0.92},
+    "claude-haiku": {"ablak": 400000, "tomorites_arany": 0.92},
+    "claude-haiku-4": {"ablak": 200000, "tomorites_arany": 0.92},
+    "claude-fable": {"ablak": 400000, "tomorites_arany": 0.92}
   }
 }
