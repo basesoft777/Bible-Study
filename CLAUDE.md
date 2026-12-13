@@ -84,7 +84,7 @@ Minden sessionre érvényes, az integrátorra is.
 7. **Egyszerre egy lapgen-tesztfutás** a gépen (3–4 GB; a gép sora: `MUNKAMENET.md` „Menet-ellenőrzés” 5.); más session folyamatát soha nem állítod le.
 8. **Magyarul minden**, a kérdésdoboz és a gombok is.
 9. **Titok, kulcs, token** soha nem jelenik meg (CI: titokkeresés); levél, Zenodo, domain, fiókművelet és végleges törlés csak a szerkesztőtől.
-10. **Kontextus-plafon:** az orkesztrátor 600 ezer tokennél figyelmeztet és dolgozik tovább; a gazda a küszöbnél (600 ezer, vagy a kisebb ablak 80%-a) handoffot ír és cserél; automatikus csere nincs (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”). Részlet és a teljes idézetek: `MUNKAMENET.md` „Lépéshatári átadás”.
+10. **Kontextus-plafon:** az orkesztrátor 600 ezer tokennél figyelmeztet és dolgozik tovább; a gazda a küszöbnél (600 ezer, vagy a kisebb ablak 80%-a) handoffot ír és cserél; automatikus csere nincs (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”). Részlet és a teljes idézetek: `MUNKAMENET.md` „Lépéshatári átadás”, `CSAPDAK.md` „A kontextus-plafon története”.
 
 A feladatjelentés (`naplok/F<nn>_jelentes.md`) első tartalmi sora a mért lelet, számmal; a kellemetlen eredmény sem mellékes (alak és gépi ellenőrzés: `BRIEF_SABLON.md` „Jelentés”). A szerkesztő mondata szó szerint, idézőjelben jut el a sessionhöz.
 
