@@ -8,7 +8,7 @@ A repóból csak a megadott fájlok mennek ki: friss ideiglenes mappa a repón K
 Tiltólista: `.env*`, `*secret*`, `*token*`, `*.key`, `auth.json`, `linkek_kuldeshez.txt`. Legfeljebb 10 fájl, összesen 200 KB.
 
 Használat:
-    python eszkozok/codex_biralat.py --kerdes kerdes.md --fajl eszkozok/x.py [--fajl ...] [--ki naplok/KULSO_CODEX_....md] [--modell NEV]
+    python eszkozok/codex_biralat.py --kerdes kerdes.md --fajl eszkozok/x.py [--fajl ...] [--ki naplok/KULSO_CODEX_....md] [--modell NEV] [--effort SZINT]
 """
 import argparse
 import datetime
@@ -26,6 +26,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_FAJL = 10
 MAX_BAJT = 200 * 1024
+ALAP_MODELL = 'gpt-6.3-astra'
+ALAP_EFFORT = 'high'
 TILTOTT = ('.env*', '*secret*', '*token*', '*.key', 'auth.json', 'linkek_kuldeshez.txt')
 FEJLEC = ('Csak olvasó bíráló vagy; fájlt nem írsz, parancsot nem futtatsz írásra; magyarul válaszolj; '
           'minden állítás mellé fájl:sor.\n\n')
@@ -75,11 +77,10 @@ def ellenoriz_fajlok(fajlok, gyoker=REPO):
     return ki
 
 
-def codex_parancs(tmp, valasz, modell=None):
-    """A codex exec parancssora; a kérdés a stdin-en megy (`-`)."""
-    p = ['codex', 'exec', '--sandbox', 'read-only', '--ephemeral', '--skip-git-repo-check', '-C', tmp, '-o', valasz]
-    if modell:
-        p += ['-m', modell]
+def codex_parancs(tmp, valasz, modell=None, effort=None):
+    """A codex exec parancssora; a kérdés a stdin-en megy (`-`). Alap: ALAP_MODELL, ALAP_EFFORT (a config.toml-hoz nem nyúlunk)."""
+    p = ['codex', 'exec', '--sandbox', 'read-only', '--ephemeral', '--skip-git-repo-check', '-C', tmp, '-o', valasz,
+         '-m', modell or ALAP_MODELL, '-c', 'model_reasoning_effort=%s' % (effort or ALAP_EFFORT)]
     return p + ['-']
 
 
@@ -103,7 +104,7 @@ def futtat(args, run=subprocess.run, repo=REPO):
             shutil.copyfile(abs_, cel)
         valasz = os.path.join(tmp, '_valasz.txt')
         valasz_kivul = os.path.join(tempfile.gettempdir(), os.path.basename(tmp) + '_valasz.txt')
-        parancs = codex_parancs(tmp, valasz_kivul, args.modell)
+        parancs = codex_parancs(tmp, valasz_kivul, args.modell, getattr(args, 'effort', None))
         r = run(parancs, input=(FEJLEC + kerdes).encode('utf-8'), capture_output=True, timeout=1800)
         if r.returncode != 0:
             raise Megall('A codex hibával állt le (%s): %s' % (r.returncode, (r.stderr or b'').decode('utf-8', 'replace')[-500:]))
@@ -114,8 +115,8 @@ def futtat(args, run=subprocess.run, repo=REPO):
         except OSError:
             pass
         ts = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
-        fej = 'KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=%s | fajlok=%s | ts=%s\n\n' % (
-            args.modell or 'alapértelmezett', ', '.join(rel for rel, _ in fajlok), ts)
+        fej = 'KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=%s | effort=%s | fajlok=%s | ts=%s\n\n' % (
+            args.modell or ALAP_MODELL, getattr(args, 'effort', None) or ALAP_EFFORT, ', '.join(rel for rel, _ in fajlok), ts)
         os.makedirs(os.path.dirname(os.path.abspath(ki)), exist_ok=True)
         with open(ki, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(fej + szoveg)
@@ -129,7 +130,8 @@ def main(argv=None):
     ap.add_argument('--kerdes', required=True, help='a bírálati kérdés (UTF-8 fájl)')
     ap.add_argument('--fajl', action='append', default=[], help='repó-relatív út (ismételhető)')
     ap.add_argument('--ki', help='kimeneti .md (alap: naplok/KULSO_CODEX_<dátum>_<név>.md)')
-    ap.add_argument('--modell')
+    ap.add_argument('--modell', help='alap: %s' % ALAP_MODELL)
+    ap.add_argument('--effort', help='model_reasoning_effort; alap: %s' % ALAP_EFFORT)
     args = ap.parse_args(argv)
     try:
         print('Kész: %s' % futtat(args))

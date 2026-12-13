@@ -56,7 +56,10 @@ class Proba(unittest.TestCase):
         self.assertEqual(p[p.index('-C') + 1], 'T')
         self.assertEqual(p[p.index('-o') + 1], 'V')
         self.assertEqual(p[p.index('-m') + 1], 'm1')
-        self.assertNotIn('-m', cb.codex_parancs('T', 'V'))
+        a = cb.codex_parancs('T', 'V')
+        self.assertEqual(a[a.index('-m') + 1], 'gpt-6.3-astra')
+        self.assertEqual(a[a.index('-c') + 1], 'model_reasoning_effort=high')
+        self.assertEqual(cb.codex_parancs('T', 'V', None, 'low')[a.index('-c') + 1], 'model_reasoning_effort=low')
         for tilos in ('workspace-write', 'danger-full-access', '--dangerously-bypass-approvals-and-sandbox', '--full-auto'):
             self.assertNotIn(tilos, p)
 
@@ -81,7 +84,7 @@ class Proba(unittest.TestCase):
         self.assertIn('árvíztűrő', lattott['input'])
         self.assertFalse(os.path.exists(lattott['tmp']))
         s = open(ki, encoding='utf-8').read()
-        self.assertTrue(s.startswith('KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=alapértelmezett | fajlok=a/x.py | ts='))
+        self.assertTrue(s.startswith('KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=gpt-6.3-astra | effort=high | fajlok=a/x.py | ts='))
         self.assertTrue(s.endswith('VÁLASZ szó szerint\n'))
 
     def test_hibas_codex_megall_es_torol(self):
