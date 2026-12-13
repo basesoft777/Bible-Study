@@ -1066,10 +1066,25 @@ def sorban(args):
         return kapu(args)
 
 
-def lap_sor(nev, kizarolagos=False, fej=None):
+def lap_sor(nev, kizarolagos=False):
     """A lapot generáló lépés sora (a teljes kapuban már sorban áll: akkor nem csinál semmit). A lapgen-tesztsor `kizarolagos`."""
     import gepsor
-    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT), kizarolagos=kizarolagos, fej=fej)   # fej: a kapu() sorba állás előtti feje (DT-F296)
+    return gepsor.Sor('push_elott.py: %s (%s)' % (nev, ROOT), kizarolagos=kizarolagos, fej_kotes=False)   # DT-F296: a futás közbeni fejmozdulás a futót nem szakítja meg; a zöld jegyzés előtti fej-őr védi
+
+
+def zold_jegyez(zold, lepes_eredmeny, fej, ma_fej_git):
+    """A zöld jegyzés frissítése a kapu végén (F223). DT-F296: ha a fej futás közben elmozdult (`ma_fej_git`: a `git('rev-parse', 'HEAD')`
+    eredménye), a kapu nem szakad meg, de nem jegyez (a zöld a mozdulás előtti fejhez tartozna), és egy sort ír. Visszaad: jegyzett-e."""
+    rc_fej, ma_fej, _ = ma_fej_git
+    if rc_fej == 0 and ma_fej and ma_fej != fej:
+        print('a fej futás közben elmozdult: %s → %s; zöld jegyzés nem történt' % (fej[:9], ma_fej[:9]))
+        return False
+    for l, ok in lepes_eredmeny.items():
+        if ok:
+            zold[l] = fej
+        else:
+            zold.pop(l, None)
+    return True
 
 
 def kapu(args):
@@ -1195,7 +1210,7 @@ def kapu(args):
               % ('gyors próba' if args.gyors else 'csak dokumentum-diff, F252'))
     else:
         id_arg = [x for i in (lap_idk or []) for x in ('--id', i)]
-        with lap_sor('F217 generált nézetek', fej=fej):
+        with lap_sor('F217 generált nézetek'):
             rc_gen, ki_gen = fut.lepes('F217 generált nézetek (generalt_nezetek.py --ir%s)' % (' ' + ' '.join(id_arg) if id_arg else ''), [
                 PY, 'eszkozok/generalt_nezetek.py', '--ir', '--jelentes', os.path.join(tmp, 'generalt_jelentes.md'),
                 '--pr-modositott', modositott_fajl] + id_arg)
@@ -1206,7 +1221,7 @@ def kapu(args):
         f.write(uzenetek + '\n')
     if fajlok:
         # gyors próbában a sor csak akkor kell, ha a diff a lapot érinti (különben az E28 nem generál lapot; a gyors próba ne várjon órákig)
-        with (lap_sor('E2-E39', fej=fej) if lap_kell else contextlib.nullcontext()):
+        with (lap_sor('E2-E39') if lap_kell else contextlib.nullcontext()):
             fut.lepes('E2-E39 (futtat.py)', [
                 PY, 'eszkozok/ellenorzes/futtat.py', '--valtozott'] + fajlok + [
                 '--diff-alap', alap, '--diff-fej', fej, '--pr-cim', pr_cim, '--esemeny', 'pull_request',
@@ -1278,7 +1293,7 @@ def kapu(args):
     # van, nem kihagyható lépés-azonosító. Csak helyi: a CI-ben nincs lap (a workflow-ba csak a teszt kerül: `teszt_lapgen_helyszam.py`).
     parancs = helyszam_parancs(fajlok, alap, fej, args.gyors, alap_ref)
     if parancs:
-        with lap_sor('F282 helyszám-kapu', fej=fej):
+        with lap_sor('F282 helyszám-kapu'):
             fut.lepes('F282 élő hibahelyek száma laponként csak fogyhat (lapgen_helyszam.py --general --kapu)', parancs)
     else:
         print('KIHAGYVA F282 helyszám-kapu (%s)' % ('gyors próba: a lapgenerálás a teljes kapuban fut' if args.gyors else
@@ -1333,7 +1348,7 @@ def kapu(args):
     if args.gyors and lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
         print('KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)')
     elif f251:
-        with lap_sor('F251 lapgen-tesztsor', kizarolagos=True, fej=fej):
+        with lap_sor('F251 lapgen-tesztsor', kizarolagos=True):
             rc_251, _ = fut.lepes('F251 lapgen-tesztsor: nincs új bukás (lapgen_teszt_kapu.py --futtat)',
                                   [PY, 'eszkozok/lapgen_teszt_kapu.py', '--futtat'])
         if not args.lepes:
@@ -1344,16 +1359,7 @@ def kapu(args):
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad
     if zold_ut and not args.lepes and not args.gyors and not nem_commitolt:
-        rc_fej, ma_fej, _ = git('rev-parse', 'HEAD')
-        if rc_fej == 0 and ma_fej and ma_fej != fej and not os.environ.get('PARDES_SOR_FEJ_KOTES_NELKUL'):
-            # DT-F296: a fej a kapu közben (a sorra várás alatt is) elmozdult: a zöld jegyzés nem kerülhet a régi fejre
-            print('ELAVULT FEJ: %s → %s; add be újra a végleges fejen (a zöld jegyzés nem íródott).' % (fej[:9], ma_fej[:9]))
-            return 4
-        for l, ok in lepes_eredmeny.items():
-            if ok:
-                zold[l] = fej
-            else:
-                zold.pop(l, None)
+        zold_jegyez(zold, lepes_eredmeny, fej, git('rev-parse', 'HEAD'))
         try:
             zold_ment(zold_ut, zold)
         except OSError as exc:

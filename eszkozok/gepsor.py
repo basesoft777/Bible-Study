@@ -70,7 +70,10 @@ Működés:
     Ha a munkakönyvtár nem git-munkafa (vagy a HEAD nem olvasható), a jegy fej-kötés nélkül megy, figyelmeztetéssel. Kapcsoló:
     `futtat --fej-kotes-nelkul` (a `Sor`-nál és a `push_elott.py --fej-kotes-nelkul`-nál a `PARDES_SOR_FEJ_KOTES_NELKUL` környezeti
     változó). A `Sor(fej=…)` a hívó által már olvasott fejet köti (a `push_elott.py` a sorba állás előtt olvasott fejét), így a
-    sorba állás előtti elmozdulás is kiesik. Szándékos: ha egy futó folyamat ugyanabban a munkafában checkoutol (a HEAD mozdul),
+    sorba állás előtti elmozdulás is kiesik. A kötés csak a VÁRAKOZÁSRA szól: a sorra került (futó) folyamatot semmi nem szakítja meg. Kötetlen hívók (`fej_kotes=False`): a
+    `push_elott.py` belső `lap_sor`-ja (a futás közbeni commitot a zöld jegyzés előtti fej-őr fogja: nem jegyez zöldet, egy sort
+    ír) és a `general.py` lapgenerálása (a lapot a munkafa tartalma adja, nem a HEAD); kötött hívók: `futtat`, a `push_elott.py`
+    teljes kapuja, a `lapgen/tesztek/futtat.py`. Szándékos: ha egy futó folyamat ugyanabban a munkafában checkoutol (a HEAD mozdul),
     az ott várakozó jegy is kilép; a futót ez nem érinti, a munkafák külön HEAD-jét viszont nem keveri.
   * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
     mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul), pid, worktree, leírás,

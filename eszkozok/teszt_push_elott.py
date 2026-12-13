@@ -150,17 +150,33 @@ def sorban_teszt():
 
 
 def lap_sor_fej_teszt():
-    """DT-F296: a `lap_sor` a kapu sorba állás előtt olvasott fejét köti a jegyhez (az elmozdulás a sorba állás előtt is kiesik)."""
+    """DT-F296: a `lap_sor` kötetlen (a futó kapu futás közbeni commitja nem szakítja meg)."""
     import gepsor
     kapott = {}
     regi = gepsor.Sor
     gepsor.Sor = lambda leiras, **k: kapott.update(k)
     try:
-        P.lap_sor('teszt', fej='a' * 40)
+        P.lap_sor('teszt')
     finally:
         gepsor.Sor = regi
-    ellenoriz(kapott.get('fej') == 'a' * 40, 'lap_sor: a kapu feje a Sor fej= paramétere (%s)' % kapott)
+    ellenoriz(kapott.get('fej_kotes') is False, 'lap_sor: a futó kapu belső jegye kötetlen (%s)' % kapott)
     ellenoriz(gepsor.ELAVULT_FEJ_KOD == 4 and issubclass(gepsor.ElavultFej, gepsor.Elavult), 'ElavultFej: 4-es kód, az Elavult leszármazottja')
+
+
+def zold_jegyez_teszt():
+    """DT-F296: futás közbeni commit (elmozdult fej) → a kapu végigfut, de nem jegyez zöldet; változatlan fejnél a jegyzés a régi."""
+    zold = {'E': 'regi'}
+    ellenoriz(P.zold_jegyez(zold, {'E': True, 'F': False}, 'a' * 40, (0, 'a' * 40, '')) and zold == {'E': 'a' * 40},
+              'zold_jegyez: változatlan fej: jegyez (%s)' % zold)
+    zold = {'E': 'regi', 'F': 'regi'}
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        jegyzett = P.zold_jegyez(zold, {'E': True, 'F': False}, 'a' * 40, (0, 'b' * 40, ''))
+    ellenoriz(not jegyzett and zold == {'E': 'regi', 'F': 'regi'}, 'zold_jegyez: elmozdult fej: nem jegyez (%s)' % zold)
+    ellenoriz('futás közben elmozdult' in buf.getvalue() and 'zöld jegyzés nem történt' in buf.getvalue(), 'zold_jegyez: egysoros jelzés')
+    zold = {}
+    ellenoriz(P.zold_jegyez(zold, {'E': True}, 'a' * 40, (1, '', 'hiba')) and zold == {'E': 'a' * 40},
+              'zold_jegyez: olvashatatlan HEAD nem ítél')
 
 
 def dontesfajl_teszt():
@@ -658,6 +674,7 @@ def main():
 
     sorban_teszt()
     lap_sor_fej_teszt()
+    zold_jegyez_teszt()
     dontesfajl_teszt()
 
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)
