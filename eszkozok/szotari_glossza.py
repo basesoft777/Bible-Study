@@ -133,7 +133,13 @@ def _igehely_elotag_nelkul(s):
     # „azt jelenti: azon felül, ami …”: a kettőspont a magyarázat bevezetője, a vágás előtti rész nem a jelentés
     if re.match(r'[^;:.(]*:', s[m.end():]):
         return s
-    return s[m.end():]
+    # az igehely utáni meghatározás az első mondatvégig tart: a „Jób 41:13 lehelete szenet gyújt (a krokodilusról). A rész
+    # a könyv …” a zárójel elhagyása után különben a következő mondatot is a glosszába húzná (H5315/39, ANTROP-001)
+    v = _MONDATVEG.search(s, m.end())
+    return s[m.end():v.start()] if v else s[m.end():]
+
+
+_MONDATVEG = re.compile(r'(?<=[a-záéíóöőúüű]{3})\.\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ])')   # rövidítés („l.”, „vö.”, „d.”) nem mondatvég
 
 
 _ALAKTANI_KEZDET = re.compile(r'(?i)(?:perfectum|imperfectum|participium|infinitivus|imperativus|status|suffixum|többes '

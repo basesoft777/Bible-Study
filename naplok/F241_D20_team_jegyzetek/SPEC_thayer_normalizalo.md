@@ -317,6 +317,6 @@ def normalizal(t):
 2. **Névtábla (DT-F241v + DT-F241ac):** a cseretábla a 17 angol alakon túl a régi magyar alakokat is cseréli, mindenhol: `Aelian`/`Aelianus` → **Ailianosz** (a meglévő 98 + 3 ragos „Aelianus” is), `Strabo`/`Strabó`/`Strabón` → **Sztrabón**, `Pindar`/`Pindaros` → **Pindarosz**. A ragos alakok a meglévő ragtapadási szabállyal (pl. „Aelianusnál” → „Ailianosznál”; a magánhangzó-illeszkedést a táblában soronként add meg, ne kódból becsüld). Csak a normalizáló táblájával, kézi átírás nélkül; a jelentés mért darabszámot ad alakonként (előtte/utána).
 3. **Belső idézőjel (DT-F241ad):** »…« (29 hely), változatlanul a fenti szabály szerint.
 4. **Kétes jelek (DT-F241ae):** a 41 kétes jel és a 2 ʿayin-pár változatlan marad (a normalizáló nem nyúl hozzájuk, B78-sor nincs); a számláló „nem eldönthető” számként külön mutatja őket — a számláló oldalát a Thayer–BDB ág írja.
-5. **Olvasó-szerver (DT-F241af):** most nem köti be; nyitott tétel N-F241a.
+5. **Olvasó-szerver (DT-F241af):** most nem köti be; nyitott tétel N-F241ab.
 
 **Elfogadás összesen:** THAYER-IDEZOJEL-ANGOL 779 → 0 (+ a „nem eldönthető” külön sor), THAYER-NEVALAK-ANGOL 533 → 0, THAYER-ZAROJEL-SZETES 177 → 0; glossza-változás 0; a négy lap helyszáma: idézőjel 8, név 4 (+ a régi magyar alakok mért száma), „>” 4 (ANTROP); a normalizáló idempotens; a `forditasok.tsv`, a `forras_hash` és a 8. kapu érintetlen.

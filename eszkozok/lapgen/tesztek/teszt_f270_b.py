@@ -134,7 +134,9 @@ class B3_BdbPeldaleiras(unittest.TestCase):
     def test_a_hivok_az_uj_fuggvenyt_hivjak(self):
         import inspect
         from lapgen.bemenet import kartya_lap, gerinc as GB
-        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap._olvasoi))
+        # az `_olvasoi` a közös `_szakasz_glossza`-n át hívja (DT-F241tmh: a rend és az összegzés egy szabállyal)
+        self.assertIn('_szakasz_glossza(', inspect.getsource(kartya_lap._olvasoi))
+        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap._szakasz_glossza))
         self.assertIn('bdb_olvasoi_glossza', inspect.getsource(GB.Gerinc.szakasz_glossza))
         blokkok = open(kozos.GYOKER + '/eszkozok/olvaso_szerver/blokkok.py', encoding='utf-8').read()
         self.assertIn('szotari_glossza.bdb_olvasoi_glossza(', blokkok)
