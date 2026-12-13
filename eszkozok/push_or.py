@@ -161,6 +161,8 @@ def elemez(parancs, cwd=None, powershell=False, melyseg=0, alias_fn=alias_felold
                 args = list(alias.get(szavak[j], []))
                 j += 1
                 while j < len(szavak) and not set(szavak[j]) <= SEP:
+                    if szavak[j].isdigit() and j + 1 < len(szavak) and szavak[j + 1][:1] in '<>':
+                        break  # fájlleíró-átirányítás (`2>&1`, `2>/dev/null`): a szám nem argumentum, a szegmens ott véget ér
                     args.append(szavak[j])
                     j += 1
                 talalat.append((args, gwd, felulir))

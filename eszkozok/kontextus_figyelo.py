@@ -234,6 +234,12 @@ def tabla_sor(modell, ablak=None):
     `tomorites_arany_1m` mezőt ad és az ablak legalább 1 millió, az az arány (mért 2026-12-13: Opus 1 milliós ablak,
     tömörítés kb. 97%-nál; a 0,92 a 400 ezres ablak mért aránya, ott marad)."""
     _, tom, _, modellek = ablak_tabla()
+    nagy = _json(ABLAK_TABLA).get('alap_tomorites_arany_1m')  # ismeretlen modellre 1 milliós ablakon (mért 2026-12-13: 97%)
+    try:
+        if ablak and ablak >= 1000000 and nagy:
+            tom = float(nagy)
+    except (TypeError, ValueError):
+        pass
     sor = _modell_kulcs(modellek, modell)
     if isinstance(sor, dict):
         try:

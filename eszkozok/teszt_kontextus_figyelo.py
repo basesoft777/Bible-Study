@@ -195,6 +195,13 @@ class KuszobTeszt(unittest.TestCase):
             self._sorozat(d, 'teszt-opus2-%d' % os.getpid(), 'claude-opus-5-5',
                           ((590000, None), (610000, 'KONTEXTUS-600: 610 ezer / 1000 ezer')))
 
+    def test_ismeretlen_modell_1m_arany(self):
+        """F241: 1 milliós ablakon ismeretlen/hiányzó modellnévvel is a mért 0,97 (970 ezer), nem a 0,92 (920 ezer); 400 ezren 0,92."""
+        for m in (None, 'opus', 'ismeretlen-modell'):
+            self.assertEqual(kf.ablak_kuszob(1000000, m)[1], 970000, m)
+            self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', m))
+        self.assertEqual(kf.ablak_kuszob(400000, None)[1], 368000)
+
     def test_kemeny_850(self):
         """1 milliós ablakon (env) a gazda első üzenete 850 ezerig enged, 850-nél kemény jelzés; 400 ezres ablakon nincs 850-es ág."""
         with tempfile.TemporaryDirectory() as d:
