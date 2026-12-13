@@ -431,7 +431,10 @@ jobs:
           # F241-D20: a szotari gerinc tesztje (ISTENTISZT-001 sorszam, BDB/Thayer-kartya)
           python eszkozok/teszt_szotari_gerinc.py
           K23=$?
-          if [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # F296: a lapgen statikus (AST-) szerkezeti tesztje (GK-01, GK-02, GK-05, GK-08a/c, GK-12, rétegrend): adat nélkül, kb. 9 mp; a push előtti kapu STATIKUS_TESZTEK-sorával egyezik
+          python eszkozok/lapgen/tesztek/teszt_szerkezet.py
+          K24=$?
+          if [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
