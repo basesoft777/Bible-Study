@@ -205,6 +205,10 @@ IROD_KULSO_LICENC = {'vulgata': 'Vulgata_Clementina', 'glossa': 'Glossa_Ordinari
 # kulcs a származtatott tábla bemenete; az érték a jegyzékbeli bemenetek és a jegyzékben nem álló külső források
 # (`IROD_KULSO_LICENC` kulcsai).
 KOLOFON_SZARMAZTATOTT = {'B19': (('B08', 'B30'), ('macula_heber',))}
+# D23 SZAKASZLISTA-HIANY: a 7. szakasz Alátámasztás-módszermondata (`s7.alat.modszer`) által nevezett források (a héber és
+# a görög szöveg, a Septuaginta, a TSK és a Károli-kereszthivatkozások): a Kolofon forrástáblájában a 7. szakasz ezeket
+# is olvassa (a kapcsolat-tábla ezekből mért egyezéseket hordoz; a generátor a táblát olvassa, nem a forrásokat).
+ALATAMASZTAS_FORRASOK = ('B08', 'B09', 'B35', 'B44', 'B43', 'B72')
 LICENC_TISZTAZATLAN = 'tisztazatlan'   # a licencleltár `allapot` értéke: a licenc nincs megadva vagy nem tisztázott
 
 # Kolofon (S8d). A forrástábla alatti kötelező forrásmegjelölések: a licencleltár kulcsai a lapon álló sorrendben (a régi

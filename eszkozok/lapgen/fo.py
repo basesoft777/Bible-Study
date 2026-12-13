@@ -126,7 +126,10 @@ def _lap_keszit(gyoker, motivum, mod, datum, festek):
                 leiro.kapu(modell)   # a szakasz kapuja a modellen fut, a megjelenítés előtt
             modellek[leiro.azonosito] = (modell, frozenset(forrasok))
         if leiro.nezet == konfig.NEZET_TUDOMANYOS and (leiro.szamozott or leiro.alresz) and not leiro.gyujto:
-            tartalmi[leiro.azonosito] = modellek[leiro.azonosito][1]
+            # D23 SZAKASZLISTA-HIANY: a lapon nevezett, de nem olvasott bemenetek (kézi forrássor, módszermondat) is a
+            # szakasz forrásai a Kolofon forrástáblájában; az olvasási napló és a szakasz forrássora változatlan
+            tartalmi[leiro.azonosito] = (modellek[leiro.azonosito][1]
+                                         | getattr(modellek[leiro.azonosito][0], 'nevezett_bemenetek', frozenset()))
     # a szótári szöveg nyersjel-kapuja (D43): kiadási módban BUKÁS, munka módban figyelmeztetés a kimenetben
     g = b.epitett(gerinc_be.GERINC_KULCS)
     nyersjel = nyersjel_dontes(g.nyersjel_talalatok() if g is not None else (), mod)

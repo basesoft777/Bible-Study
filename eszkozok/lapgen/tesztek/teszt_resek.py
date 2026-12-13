@@ -241,5 +241,17 @@ class Szakaszrend(unittest.TestCase):
         self.assertTrue(konfig.KEZI_FORRAS_KOD_KITERJESZTES and konfig.KEZI_FORRAS_ARCHIVUM)
 
 
+class NevezettBemenetek(unittest.TestCase):
+    """D23 SZAKASZLISTA-HIANY: a kézi forrássorban nevezett jegyzékbeli bemenetek a Kolofon forrástáblájának szakaszai."""
+
+    def test_csak_a_jegyzekbeli_forras(self):
+        from lapgen.szoveg import Kulcs
+        forras = SZ.ResElem(ResElemFajta.FORRAS, bemenetek=(SZ.ForrasNev(True, Kulcs('B08', 'forras')),
+                                                            SZ.ForrasNev(False, Kulcs('naplok/x.md', 'forras'))))
+        proza = SZ.ResElem(ResElemFajta.URES)
+        self.assertEqual(SZ.Res((forras, proza)).nevezett_bemenetek, frozenset({'B08'}))
+        self.assertEqual(SZ.Res((proza,)).nevezett_bemenetek, frozenset())
+
+
 if __name__ == '__main__':
     unittest.main()
