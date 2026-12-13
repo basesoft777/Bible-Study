@@ -1,0 +1,74 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+U1	H0270	3	hiba	S1	megragad, megfog	Az alaklista után „—” jellel áll a glossza (HU „megragad, megfog”, EN „grasp, take hold of”).
+U2	H0270	4	hiba	S1	megfogatik	Az alaklista után „—” jellel áll a glossza (HU „megfogatik”, EN „be caught”).
+U3	H0270	6	hiba	S1	rögzített valamihez, amelyet לְ követ	Az alakmegjelölés és igehely után áll a glossza (EN „fastened to followed by לְ”).
+U4	H0310	7	kontextusfuggo			Téves horgony: a HU-sor végére a következő „3 kötőszó” szakasz került; az EN-szakasz saját tartalma csak a szövegromlott helyre vonatkozó „strangely: Ew RV besides” megjegyzés, nem egyértelmű glossza.
+U5	H0310	15	hiba	S5	valami mögül	A pontosvessző utáni (α) pontban rövid, nem mondatszerű glossza áll (EN „from behind”).
+U6	H0319	5	hiba	S2	a nemzetek utolsó, leghátsó	A héber kifejezés és igehely után a kifejezés fordítása áll (EN „the last, hindermost of the nations”).
+U7	H0369	7	hiba	S4	mint a semmi	A szakaszt meghatározó előtagos alakok rövid fordítása áll („mint a semmi”, „semmiből”; EN „as nothing”, „of nothing”).
+U8	H0369	8	hiba	S5	tagadó partikulaként: nincs, nincsenek, nem volt, nem voltak	Az alakcímke után kettősponttal álló glossza (az EN-sor csonka, a HU-ban megvan).
+U9	H0369	20	alak_szerkezeti			Csak a héber kifejezés költői helyettesítő alakját adja meg, jelentés nélkül (EN „in poetry for”).
+U10	H0369	21	hiba	S3	= nélkül, vagy úgy, hogy nem . . .	A (β) pontban egyenlőségjel után glossza áll a címkifejezésre (EN „= without or so that not”).
+U11	H0398	3	alak_szerkezeti			Csak perfectum-, imperfectum-, imperativus- és participium-alaklista, a „—” után nincs szöveg.
+U12	H0398	10	alak_szerkezeti			Csak Niph'al alaklista igehelyekkel, a „—” után nincs szöveg; az EN ugyanígy.
+U13	H0398	15	alak_szerkezeti			Csak Hiph'il alaklista igehelyekkel, a „—” után nincs szöveg; az EN ugyanígy.
+U14	H0398	22	hiba	S2	azaz rágalmazták őket	A szólás és igehely után „azaz” glossza áll; az EN „slander them” alanytalan, nem véges (határeset: a HU véges).
+U15	H0428	4	kontextusfuggo			Használati leírás (értelmezőként suffixumos főnév mellett; önállóan semlegesen „ezek a dolgok”), a szülő „ezek” glosszáját szűkíti.
+U16	H0428	5	hiba	S3	= ilyenek, mint ezek	Egyenlőségjel után glossza áll (EN „= such as these”), bár a szakasz többi része előre- vagy visszamutatás.
+U17	H0430	15	kontextusfuggo			Forrás szerinti előfordulási megoszlás és kifejezéslista; a szakasz saját glosszája nincs, csak a szülő „Isten” jelentését szűkíti.
+U18	H0430	16	kontextusfuggo			Status constructus használatának leírása példakifejezésekkel („Ábrahám Istene”), a szakasznak nincs külön saját glosszája.
+U19	H0559	7	hiba	S1	mondatik, elmondatik	Az alaklista után pontosvesszővel áll a glossza (EN „be said, told”).
+U20	H0559	9	hiba	S5	kevélyen viselkedni, dicsekedni	Az alany megadása után kettősponttal álló glossza (EN „act proudly, boast”).
+U21	H0622	18	hiba	S1	összegyűjtetni, emberekről	Az alaklista után „—” jellel áll a glossza (EN „be gathered, of men”).
+U22	H0681	4	hiba	S6	közelségből, mellől	A „a מֵאֵצֶל מִן szóval” használati előtag után áll a glossza (EN „from proximity to, from beside”).
+U23	H0727	11	alak_szerkezeti			Héber isteni név- és ládakifejezések igehelyekkel, fordítás nélkül; az EN ugyanígy.
+U24	H0727	12	hiba	S4	a szövetség ládája	A szakaszt meghatározó összetétel (ארון + ברית) rövid névszói fordítása áll (EN „ark of the covenant”).
+U25	H0905	5	kontextusfuggo			A „külön” csak versrészlet-fordításban jelenik meg („öt kárpitot külön”, EN „five curtains by themselves”), versre szabott tárggyal.
+U26	H0935	3	alak_szerkezeti			Csak teljes Qal alaklista igehelyekkel, a „—” után nincs szöveg.
+U27	H0935	5	hiba	S6	kimenni és bejönni	A „a יָצָא ellentéteként:” használati előtag után áll a glossza (EN „go out and come in”).
+U28	H0935	16	kontextusfuggo			Két versre szabott, vitatott értelmezés véges igével („elém került” / „előttem beteljesedett”; EN „has presented itself before me”).
+U29	H0935	17	hiba	S5	amíg el nem jutsz valameddig = valameddig	A fordulat után kettősponttal, majd egyenlőségjellel álló glossza (EN „until thou comest to = as far as”).
+U30	H0935	22	alak_szerkezeti			Csak Hiph'il alaklista igehelyekkel, a „—” után nincs szöveg.
+U31	H0935	24	hiba	S5	kivezetni és bevezetni (a csatába és onnan vissza)	A pontosvessző után igeneves glossza áll a הוֺצִיא-val együtt álló alakra (EN „lead out and in”); a szakasz egyébként ellentét-leírás.
+U32	H0954	7	hiba	S5	késlekedik (szégyenében)	Az alakcímke és héber alak után alanytalan glossza áll (EN „delay (in shame)”).
+U33	H0954	8	hiba	S1	megszégyenít	Az alaklista után álló glossza (EN „put to shame”).
+U34	H0977	21	hiba	S5	választékosabb, mint	A status constructus alakcímke után alanytalan összehasonlító glossza áll (EN „choicer than”).
+U35	H1058	3	alak_szerkezeti			Csak Qal alaklista igehelyekkel, a „—” után nincs szöveg.
+U36	H1121	3	hiba	S1	fiú, fiúgyermek	Az alaklista után „— 1” jellel áll a glossza (EN „son, male child”).
+U37	H1121	9	hiba	S3	= unokád	Egyenlőségjel után glossza áll a címkifejezésre (EN „= thy grandson”).
+U38	H1167	12	hiba	S6	a nagy úr, a fenséges tulajdonos	A „a הַבְּעָלִים emphaticus többes szám (vö. …)” előtag után áll a glossza (EN „the great lord, the sovereign owner”).
+U39	H1323	7	hiba	S3	= lánytestvér	Egyenlőségjel után glossza áll a címkifejezésre (EN „= sister”).
+U40	H1323	10	hiba	S3	= leányunokák	Egyenlőségjel után glossza áll a címkifejezésre (EN „= granddaughters”).
+U41	H1368	4	hiba	S5	erős, vitéz férfi	A „hímnemű főnév:” alakcímke után kettősponttal áll a glossza (EN „strong, valiant man”).
+U42	H1471	8	alak_szerkezeti			Szövegkritikai megjegyzés és utalás („valószínűleg csonka tulajdonnév, l. lent”), jelentés nélkül; az EN ugyanígy.
+U43	H1481	3	alak_szerkezeti			Csak Qal alaklista igehelyekkel, a „—” után nincs szöveg.
+U44	H1481	6	hiba	S2	vendégszeretetet keres valakinél	A héber alak és igehely után áll a glossza (EN „seek hospitality with”).
+U45	H1486	9	kontextusfuggo			Egyetlen versre vonatkozó utalás és egymással versengő értelmezések (LXX, Stu, Be Ke), egyetlen glossza nélkül.
+U46	H1540	24	hiba	S1	fogságba vinni, száműzetésbe hurcolni	Az alaklista után „—” jellel áll a glossza (EN „carry away into exile, take into exile”).
+U47	H1540	26	hiba	S5	felfedetett (mezítelen volt)	Az alakcímke és héber alak után alanytalan glossza áll (EN „was uncovered (naked)”).
+U48	H1540	27	kontextusfuggo			Csak alannyal bíró, versre szabott mellékmondat-fordítás („hogy szíve feltárulkozzék”; EN „that his heart may reveal itself”).
+U49	H1540	30	hiba	S1	kijelentetett	Az alaklista után közvetlenül áll a glossza (EN „revealed”).
+U50	H1696	5	hiba	S1	beszélni egymással, társalogni	Az alaklista után pontosvesszővel áll a glossza (EN „speak with one another, talk”).
+U51	H1696	26	kontextusfuggo			Csak alannyal bíró, véges versfordítások („amikor megkérik”, „dicsőséges dolgokat mondanak benned”; EN „when she may be spoken for”).
+U52	H1696	27	kontextusfuggo			Versre szabott tárgyas fordítás („ezt a szót mondva”; EN „speaking this word”); a szerző szerint a jelentés nem tér el a Piel-től.
+U53	H1696	28	kontextusfuggo			Két versengő értelmezés („vezeti az alanyt” vagy „megfutamít, leigáz”), nem egyetlen jelentés.
+U54	H1730	5	hiba	S5	elvont szerelem	A „többes szám” alakcímke után áll a glossza (EN „plural abstract love”).
+U55	H1732	7	alak_szerkezeti			Csak héber kifejezés igehellyel és utalással („vö. סֻכָּה”), fordítás nélkül; az EN ugyanígy.
+U56	H1732	13	alak_szerkezeti			Héber kifejezés igehelyekkel és szövegkritikai jegyzetek, jelentés nélkül; az EN ugyanígy.
+U57	H1768	6	hiba	S6	akárki, akármi	A héber kifejezés és zárójeles utalás után áll a glossza (EN „whoever, whatever”).
+U58	H1768	20	alak_szerkezeti			Csak utalás más szócikkekre („l. [דִּבְרָה] és קֳבֵל”); az EN ugyanígy.
+U59	H1818	10	hiba	S5	nagy mennyiségű vér	A „többes szám דָּמִים a bőség kifejezésére:” alakcímke után kettősponttal áll a glossza (EN „blood in quantity”).
+U60	H1836	3	kontextusfuggo			Csak példa-szókapcsolat fordítása versből („ez a titok”; EN „this secret”), a szakasz saját glosszája nélkül.
+U61	H1847	9	alak_szerkezeti			Igehelylista párhuzamos kifejezésekkel és forrásmegjelölésekkel, saját glossza nélkül; az EN ugyanígy.
+U62	H1869	6	hiba	S7	EN: tread wine- (or oil-) press	Téves horgony: a HU-sor alaklista-maradék, az EN-szakasz saját tartalma a „tread wine- (or oil-) press” glossza.
+U63	H1931	10	kontextusfuggo			Csak versfordítás-töredékek („és feljött Ábrám Egyiptomból”, „ő maga és felesége”; EN „and Abram came up out of Egypt”).
+U64	H1931	15	kontextusfuggo			Használati leírás („a אֲשֶׁר után állító mondatban”) mondatszerű példafordításokkal („amely él”), a szülő jelentését szűkíti.
+U65	H1931	18	kontextusfuggo			Használati leírás mondatszerű versfordításokkal („miért nem mondtad meg nekem, hogy a feleséged ?”).
+U66	H1931	20	kontextusfuggo			Használati leírás („a אֲשֶׁר után tagadó mondatban”) mondatszerű példafordítással („amely nem a te magodból való”).
+U67	H1931	28	kontextusfuggo			Mondatszerű példafordítások („szavaitok szerint, úgy legyen”; „az, amit mondtam”), a szakasz külön glossza nélkül.
+U68	H1961	3	alak_szerkezeti			Csak Qal alaklista igehelyekkel, jelentés nélkül; az EN ugyanígy.
+U69	H1961	7	hiba	S4	és lőn, hogy	A „(I) וַיְהִי” kifejezés után áll a rögzített szólás-fordítása (EN „and it came to pass that”); az „it” alany kérdéses.
+U70	H1961	35	alak_szerkezeti			Csak Niph'al alaklista igehelyekkel, a „—” után nincs szöveg.
+U71	H1992	5	kontextusfuggo			Használati leírás („emphaticus”) mondatszerű példafordítással („menjenek ők, és gyűjtsenek szalmát”).
+U72	H1992	7	kontextusfuggo			Versfordítás-töredék („minden kis ügyben ítéljenek ők maguk”), saját glossza nélkül.
+U73	H1992	12	alak_szerkezeti			Igehelylista és szövegkritikai javaslat; az „utálatos” a javasolt olvasatra vonatkozik, nem a szakasz saját jelentése.

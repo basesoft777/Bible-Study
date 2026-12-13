@@ -151,7 +151,7 @@ class ALapon(unittest.TestCase):
 
     def test_a_hamart_szamai(self):
         """A HAMART-lap ismert számai (a jóváhagyott lap szerint): 23 szócsalád (F270, HF26: a motívum szavához nem
-        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2066 hamis párhuzam
+        tartozó „szín” és „elátkoz” kiesik; előtte 25), 2 kulcsszavas szó, 1 rejtett párhuzam, 2067 hamis párhuzam (F241-D20 B55: 2066 → 2067, az 5Móz 31:4 „földjökkel”)
         (F270, HF11: a héber kulcsszó csak ószövetségi versen mér; előtte 2310).
         F241 D19 (K36, HF95): 22 szócsalád — az „elveszessek” szótári alakja „elveszt”, így az „elvesztésére”
         családjába olvad (előtte 23)."""
@@ -161,7 +161,7 @@ class ALapon(unittest.TestCase):
         # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)
         self.assertIn('— 1 hely.', szoveg14)
-        self.assertIn('<summary>A 2066 vers</summary>', szoveg14)
+        self.assertIn('<summary>A 2067 vers</summary>', szoveg14)
 
 
 class SzamitasSzabalyai(unittest.TestCase):

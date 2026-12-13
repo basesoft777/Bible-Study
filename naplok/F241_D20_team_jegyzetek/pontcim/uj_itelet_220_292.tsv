@@ -1,0 +1,74 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+U220	H5157	13	alak_szerkezeti			Csak morfológiai alaklista igehelyekkel és szövegkritikai utalással; HU és EN is glossza nélküli.
+U221	H5162	7	hiba	S1	megvigasztal, megnyugtat	Az alaklista után, a gondolatjel mögött áll a glossza (EN: comfort, console).
+U222	H5162	8	hiba	S1	megvigasztaltatik, megnyugtattatik	Az alaklista végén, igehely után áll a glossza (EN: be comforted, consoled).
+U223	H5193	3	alak_szerkezeti			Teljes alaklista igehelyekkel, fordítás nélkül; az EN is csak alakokat ad.
+U224	H5221	4	kontextusfuggo			Csak versfordítás; az EN alanyos és igeidős („and he shall be smitten ... and die”).
+U225	H5221	6	alak_szerkezeti			Csonka alaklista igehelyekkel; sem HU, sem EN nem ad glosszát.
+U226	H5221	8	hiba	S1	szó szerint: megütni (egyetlen, nem halálos ütéssel), ütni	A HU-ban az alaklista után áll a kimondott glossza (EN: literally, smite ... strike); a HU-sor a szülő alaklistáját is magával viszi.
+U227	H5221	10	kontextusfuggo			Mondatszerű, többes alanyos fordítás („tapsoltak”; EN: they clapped hands) és használati megjegyzés („gúnyból”).
+U228	H5221	23	hiba	S7	EN: be smitten:	A HU-sor az alaklistánál megszakad, az EN végén áll a glossza („be smitten:”).
+U229	H5265	11	hiba	S5	kihúzatik, eltávolíttatik	Az alakcímke után álló, igehely előtti glossza (EN: be pulled up, removed).
+U230	H5329	6	kontextusfuggo			Használati leírás („a ׳י háza szolgálatában”), amely a szülő „felügyelőként jár el” jelentését szűkíti.
+U231	H5341	3	alak_szerkezeti			Csak alaklista és szövegkritikai megjegyzések; az EN is csak alakokat ad.
+U232	H5375	3	hiba	S2	elvinni (a szélről, a dolog tárgyesetével)	Az alak és igehely után álló nem véges glossza (EN: carry away; take), a bővítmény nélküli „vedd” is glossza.
+U233	H5414	3	alak_szerkezeti			Hosszú alaklista igehelyekkel és szövegkritikával; glossza sehol.
+U234	H5414	18	hiba	S3	szentelni, odaszánni	Az „=” a szakasz jelentését adja (EN: = consecrate, dedicate to ׳י).
+U235	H5414	43	alak_szerkezeti			Csak a Niph`al alaklistája igehelyekkel; az EN is.
+U236	H5437	3	alak_szerkezeti			Csak alaklista igehelyekkel; glossza sem HU-ban, sem EN-ben.
+U237	H5493	4	alak_szerkezeti			Csak alaklista igehelyekkel; glossza sem HU-ban, sem EN-ben.
+U238	H5493	10	alak_szerkezeti			Csak alaklista igehelyekkel; a jelentés a szülő alszakaszaiban áll.
+U239	H5608	4	alak_szerkezeti			Csak alaklista igehelyekkel; glossza sem HU-ban, sem EN-ben.
+U240	H5608	7	hiba	S1	megszámláltatik, számba vétetik	Az alaklista után, a gondolatjel mögött áll a glossza (EN: be counted, numbered).
+U241	H5647	14	kontextusfuggo			Vitatott, egymással versengő értelmezések („kétséges: ... (Hi); ...”), nem egyetlen jelentés.
+U242	H5647	15	kontextusfuggo			Csak nyelvtani megjegyzés („a Qal szenvedő alakja”) és használati leírás; az EN-sor csonka („passive of”).
+U243	H5647	24	hiba	S1	arra vezettetni vagy csábíttatni, hogy más isteneket szolgáljon	A gondolatjel mögött álló, nem véges glossza (EN: be led or enticed to serve other gods).
+U244	H5704	5	kontextusfuggo			Vers- és kifejezés-példák töredékfordításokkal; a szakasz saját jelentését nem mondja ki (határeset: „egészen Háránig”).
+U245	H5704	7	kontextusfuggo			Az összetétel használati leírása és példafordítások („fiataltól öregig”), saját glossza nélkül, a szülő „térről” jelentését szűkíti.
+U246	H5712	3	hiba	S2	Él gyülekezete, angyalok csapatáról	Névszói kifejezés-fordítások a héber alakok után („az igazak gyülekezete”, „gonosztevők csapata”; EN: congregation, company); határeset.
+U247	H5750	5	alak_szerkezeti			Téves horgony: a HU-sor a szülő alaklistájának maradéka, az EN-szakasz csak szófaji címke („as adverb:”).
+U248	H5750	6	hiba	S6	még, mindig	A használati előtag („a folytatódást, kitartást kifejezve ...”) után kettősponttal áll a glossza (EN: still, yet).
+U249	H5771	4	hiba	S2	ifjúságom vétkei	Névszói kifejezés-fordítások a héber kifejezés és igehely után („kardot kívánó vétkek”; EN: iniquities of my youth); határeset.
+U250	H5771	10	hiba	S4	a vétek bűnössége valakin	A héber kifejezés után, igehely előtt álló névszói fordítás (EN: guilt of iniquity upon one).
+U251	H5782	3	hiba	S1	cselekvésre ébred	Az alaklista után, a gondolatjel mögött áll a glossza (EN: rouse oneself to activity).
+U252	H5782	4	hiba	S1	felébresztetik	Az alaklista után, a gondolatjel mögött áll a glossza (EN: be roused; be incited to activity).
+U253	H5782	5	hiba	S1	felkelt, cselekvésre indít	Az alaklista után, a gondolatjel mögött áll a glossza (EN: rouse, incite to activity).
+U254	H5782	6	kontextusfuggo			Vitatott, alternatív értelmezések („felkelt (azaz felemel?)”, „kiált”), nagyon kétséges alak.
+U255	H5782	7	hiba	S5	cselekvésre ébreszti magát	Az EN nem véges, alanytalan („rouse oneself to activity”); pontosvessző utáni glossza az igehely előtt.
+U256	H5795	12	hiba	S2	egyetlen nőstény kecske	Névszói fordítások a héber kifejezés és igehely után („bakok”; EN: a single she-goat, he-goats); határeset.
+U257	H5800	33	kontextusfuggo			Mondatszerű, vitatott versfordítás („és helyreállították (?) Jeruzsálemet ...”; EN: and they repaired (?)).
+U258	H5826	3	hiba	S1	segít, a személy tárgyesetével	Az alaklista után, a gondolatjel mögött áll a glossza (a HU-ban teljes).
+U259	H5826	6	kontextusfuggo			Az EN alanyos véges fordítás („I am helped”, „he was wonderfully helped”), versre szabott.
+U260	H5892	8	kontextusfuggo			Használati leírás („ellentéteként”, „megkülönböztetve”), saját glossza nélkül.
+U261	H5892	9	hiba	S4	a hozzá tartozó városok	A héber kifejezés után álló névszói fordítás (EN: dependent towns).
+U262	H5892	11	hiba	S2	raktárvárosok	A héber kifejezés és igehely után álló fordítás (EN: storage-cities).
+U263	H5922	3	hiba	S1	-on	Az alaklista után, a gondolatjel mögött áll a glossza (EN: upon).
+U264	H5927	27	hiba	S6	felemeltetni, elvitetni	A „(1) szenvedő értelemben:” előtag után áll a glossza (EN: be taken up, away); a (2) visszaható jelentés is megadott.
+U265	H5927	30	alak_szerkezeti			Csak alaklista igehelyekkel; glossza nincs.
+U266	H5927	33	kontextusfuggo			Vonzat-leírás („valahonnan ki, מִן vonzattal”, „בְּ vonzattal”), a szülő jelentését szűkíti; határeset.
+U267	H5975	58	hiba	S2	eléállíttatni (bakról)	Az igehely után álló nem véges glossza (EN: be presented (of goat)).
+U268	H6030	3	kontextusfuggo			Csak véges, alanyos versfordítás („és sakálok laknak”; EN: and jackals shall dwell).
+U269	H6030	20	kontextusfuggo			Teljesen kétséges hely, versengő értelmezések (Hi, De, de Jong Wild).
+U270	H6030	22	hiba	S1	énekelni, dallamosan szólni	Az alaklista után, a gondolatjel mögött áll a glossza (EN: sing, utter tunefully).
+U271	H6030	25	hiba	S5	felelt és mondta	A képlet fordítása alanytalan („answered and said”), kettőspont előtt/után; határeset a mondatszerű fordítás miatt.
+U272	H6031	12	alak_szerkezeti			Csak alaklista igehelyekkel; glossza nincs.
+U273	H6106	8	kontextusfuggo			Alalak jelentése és versengő értelmezések („de kétséges”), használati jellegű.
+U274	H6106	11	hiba	S5	lényeg, maga	Az „egyes szám” alakcímke után áll a glossza (EN: substance, self).
+U275	H6258	4	kontextusfuggo			Vers- és szólás-példák, részjelentések („= végül is”, „= most végre”); a szakasz saját glosszáját nem mondja ki; határeset.
+U276	H6310	5	kontextusfuggo			Használati leírás („a ׳י szája teofániában, amely tüzet bocsát ki”), mellékmondatos.
+U277	H6310	18	hiba	S4	valakinek a parancsa szerint	A héber kifejezés (כְּפִי) után kettősponttal álló fordítás (EN: according to the command of).
+U278	H6310	22	hiba	S4	valakinek a szája szerint	A héber kifejezés (עַל פִּי) után kettősponttal álló fordítás (az EN-sor csonka).
+U279	H6311	5	kontextusfuggo			Mondatszerű, kérdő példafordítások („kid van még itt neked?”), saját glossza nélkül.
+U280	H6327	3	hiba	S1	szétszóródik, szétoszlik	Az alaklista után, a gondolatjel mögött áll a glossza (EN: be dispersed, disperse).
+U281	H6381	8	hiba	S3	csodálatos tettei az ítéletben és a megváltásban	Az „=” a meghatározó kifejezés jelentését adja (EN: wonderful acts of ׳י in judgment and redemption).
+U282	H6381	9	hiba	S2	különös fogadalmi áldozatot tesz	A héber kifejezés után álló nem véges glossza (EN: make a special votive offering).
+U283	H6435	5	kontextusfuggo			Szólás használati leírása és alanyos mondatfordítás („mert azt mondtam: Nehogy meghaljak”).
+U284	H6437	15	hiba	S1	eltávolít, útból félretesz, a személy tárgyesetével	Az alaklista után, a gondolatjel mögött áll a glossza (EN: turn away, put out of the way).
+U285	H6440	8	kontextusfuggo			Csak használati leírás („viszonyról”, „az istentiszteletben”, „lelki értelemben”), glossza nélkül.
+U286	H6440	36	alak_szerkezeti			Utalólista más szócikkekre és „elöljárószókkal” címke; jelentés nincs (EN: with prepositions).
+U287	H6440	57	hiba	S4	valami elől	A héber kifejezés után kettősponttal álló határozói fordítás (EN: from before).
+U288	H6440	61	kontextusfuggo			Funkcióleírás („a forrás vagy az ok kifejezésére”), amely a szülő jelentését szűkíti.
+U289	H6440	64	hiba	S6	valami miatt, valamitől való félelmében	A zárójeles előtagban áll a glossza (az EN-sor csonka, a HU teljes).
+U290	H6440	70	alak_szerkezeti			Csak megjegyzés, hogy a jelentés változó („különböző jelentésű: —”); saját glossza nincs.
+U291	H6471	8	hiba	S4	egyszer, egy alkalommal	A héber kifejezés után, igehely előtt álló glossza (EN: one time, once).
+U292	H6485	15	alak_szerkezeti			Csak alaklista igehelyekkel; glossza nincs.

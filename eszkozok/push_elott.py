@@ -142,6 +142,8 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_folt_kapu.py',
     'eszkozok/teszt_hibaok_szamlalo.py',
     'eszkozok/teszt_folt_szamlalo.py',
+    'eszkozok/szoto/teszt_hibrid_szotari_alak.py',
+    'eszkozok/teszt_szotari_gerinc.py',
 ]
 STATIKUS_HIVASOK = [
     'eszkozok/ellenorzes/kovetelmeny_kapu.py HAMART-001 --szigoru',

@@ -26,10 +26,10 @@
 ## A mai fő döntések (a részletek az ágak döntésfájljaiban)
 
 - K38 (`F241k`, generátorág): új `s4.p2.helyein.cimke` sor; az „egyiket sem idézi” csak valódi üres esetben.
-- Thayer: K40 jóváhagyva (a szerkesztő: „K40 jóváhagyva, mehet a javítás”); K46 „…” idézőjel, a DT537 felülírva (a szerkesztő: „Igen, „…” legyen”); K39 görögös szerzőnevek (Ailianosz, Sztrabón, Pindarosz), K41, K42, K43, K44 (kivétellista, a számláló külön sorban), K45 (a szerkesztő: „csináljuk”); a normalizáló öt döntése (F241ab–af), a (B) út (F241tm2: a kiválasztás a nyersből, a megjelenés normalizált).
+- Thayer: K40 jóváhagyva (a szerkesztő: „K40 jóváhagyva, mehet a javítás”); K46 „…” idézőjel, a DT537 felülírva (a szerkesztő: „Igen, „…” legyen”); K39 görögös szerzőnevek (Ailianosz, Sztrabón, Pindarosz), K41, K42, K43, K44 (kivétellista, a számláló külön sorban), K45 (a szerkesztő: „csináljuk”); a normalizáló öt döntése (F241ab–af), a (B) út (F241tmb: a kiválasztás a nyersből, a megjelenés normalizált).
 - ALVIL-001: egy vers egy okban (a szerkesztő: „Igen, az ALVIL-javaslatot elfogadom”; F241fm).
-- SECE: ítélettábla, a `nem_eldontheto` nem nulla, hanem név szerint nyitott (F241tm1); a B81-be csak a független ellenőrzésen átment sor; G1941–H7760H, G2374, G1386 nem kerül be; a „vagy”-sorok maradnak (F241tm4/tm5).
-- K47: P3 (F241tm7); kiterjesztve a `kartya_lap.py` 276. sorára; a szófaj-fej kezelése párhuzamosan.
+- SECE: ítélettábla, a `nem_eldontheto` nem nulla, hanem név szerint nyitott (F241tma); a B81-be csak a független ellenőrzésen átment sor; G1941–H7760H, G2374, G1386 nem kerül be; a „vagy”-sorok maradnak (F241tmd/tm5).
+- K47: P3 (F241tmg); kiterjesztve a `kartya_lap.py` 276. sorára; a szófaj-fej kezelése párhuzamosan.
 - `pontcim`: teljes besorolás most; a „kontextusfüggő” nyitott, nem nem-hiba.
 - B55 (Károli-szótövező) újragenerálása mehet a lapra jutás mérése után; mért: HAMART 2 tartalmi változás, ISTENTISZT 0.
 - B19/mérce: a teljes mérce frissítése okonkénti hash-sorokkal, a csapat-ág utolsó lépéseként, lapgen-regresszió után.

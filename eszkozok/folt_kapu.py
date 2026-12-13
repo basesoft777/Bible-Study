@@ -61,6 +61,7 @@ LELTAR_TABLAK = {
     'adat/kiejtes_heber_kivetelek.tsv': ('strong',),
     'konkordancia/Karoli_versmegfeleltetes_javitas.tsv': ('igehely_karoli', 'igehely_kjv'),
     'adat/sece_homonim_alsor.tsv': ('gorog_strong', 'heber_strong'),  # B81
+    'adat/sece_javitas.tsv': ('strong', 'forras_alak'),  # B82 (a szotari.py `_SECE_JAVITAS` szótárából, F241-D20)
 }
 # Kódbeli javítószótárak: az `eszkozok/lapgen/` (a tesztek nélkül) modulszintű `*_JAVITAS*` / `*_KIVETEL*` nevű dict-,
 # set- vagy frozenset-literálja; a tábla neve a javitosor_ok-ban `<fájl>:<név>`.

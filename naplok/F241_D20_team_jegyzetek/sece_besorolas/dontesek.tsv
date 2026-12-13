@@ -1,0 +1,145 @@
+# A SECE-HEBER-BETUCSERE 338 jelöltjének kézi besorolása (forras tag, claude-opus-5-5, 2026-12-12; DT-F241tma). A sor a sece_jellemzo.tsv `sor` oszlopa. Itt csak a nem alapértelmezett sor áll: a többi nem_eldontheto, az indoklás a gépi jellemzőből (n=1: gyenge tanú). Mérce: hiba = a Macula-alakot a görög szóhoz legalább 2 token köti, glosszája vagy Strong-jelentése a görög jelentést adja, a SECE-alak Macula-tokenjei nem; nem_hiba = a SECE-alak saját Macula-tokenjei (glossza, felszíni alak) vagy a Macula-Strong TBESH-lemmája igazolja; minden más nem_eldontheto. ok: hiba | nem_hiba | ne (nem_eldontheto, kézi indokkal).
+sor	ok	megjegyzes
+2	nem_hiba	tbesh
+7	hiba
+11	hiba
+12	hiba
+13	nem_hiba	tbesh
+15	nem_hiba	tbesh
+17	hiba
+22	hiba
+26	nem_hiba	tbesh
+27	hiba
+29	nem_hiba	tbesh
+34	hiba
+38	hiba
+41	hiba
+44	hiba
+45	nem_hiba	glossza: a SECE-alak (חתף, H2862 „to seize”) Macula-tokenjei „he.will.snatch.away”, „a.robber”: a görög „ragad, elkap” jelentés
+52	nem_hiba	glossza: a SECE-alak (דלל, H1809 „to languish”) Macula-tokenjei „it.became.low”, „they.will.be.low”: a „gyengül” jelentés
+54	hiba
+60	hiba
+63	hiba
+68	nem_hiba	plene: a görög szót a Macula 156-szor a בנימן (H1144, Benjamin) lemmához köti; a SECE-alak ennek י-vel írt (plene) alakja, a jelölt Macula-alak (מנימין, Miniamin) csak az egybetűs eltérés miatt társult
+69	hiba
+71	nem_hiba	glossza: a SECE-alak (עוז, H5756) Macula-tokenjei „bring.to.safety”: a „segít, megment” jelentés
+72	hiba
+73	hiba
+78	nem_hiba	felszin
+81	hiba
+82	hiba
+84	nem_hiba	felszin
+86	nem_hiba	felszin
+87	nem_hiba	glossza: a SECE-alak (חבש) Macula-tokenjei „bind”, „bind.up”: a görög „köt” jelentés
+89	nem_hiba	glossza: a SECE-alak (פלג) Macula-tokenjei „it.was.divided”, „divided”: a görög „feloszt” jelentés
+92	hiba
+96	nem_hiba	tbesh
+101	nem_hiba	glossza: a SECE-alak (הדר, H1926 „glory”) Macula-tokenjei „majesty”, „splendor”, „honor”: a görög „dicsőít” jelentéskör
+102	hiba
+103	hiba
+112	nem_hiba	glossza: a SECE-alak (אזל) Macula-tokenjei „it.has.been.used.up”: a görög „elfogy, kifogy” jelentés
+117	hiba
+120	nem_hiba	glossza: a SECE-alak (גדל) Macula-tokenjei „he.grew.up”, „he.has.made.great”: a görög „felnevel” jelentés
+123	hiba
+124	hiba
+129	nem_hiba	glossza: a SECE-alak (נסח, H5255/H5256 „to pull away”) Macula-tokenjei „torn.away”, „pulled.away”: a görög „eltávolít” jelentés
+135	nem_hiba	tbesh
+142	nem_hiba	tbesh
+145	hiba
+147	hiba
+155	hiba
+156	nem_hiba	glossza: a SECE-alak (שני, H8145) Macula-tokenjei „second” (117): a görög „másik, következő” jelentés
+160	hiba
+162	hiba
+165	hiba
+171	nem_hiba	tbesh
+172	nem_hiba	tbesh
+177	hiba
+181	nem_hiba	glossza: a SECE-alak (הון) két Macula-tokenje „enough” (PRO 30:15, PRO 30:16): a görög „elég” jelentés
+185	nem_hiba	glossza: a SECE-alak (הוד) két Macula-tokenje „vigor” (DAN 10:8, PRO 5:9): a görög „erő” jelentés
+189	nem_hiba	glossza: a SECE-alak (שית, H7896 „to set”) Macula-tokenjei „set”, „put”: a görög „rendel, tesz” jelentés
+191	hiba
+199	hiba
+202	nem_hiba	glossza: a SECE-alak (עזז, H5810 „be strong”) Macula-tokenjei „it.prevailed”, „he.will.prevail”: a görög „erőt vesz” jelentés
+205	nem_hiba	tbesh
+212	nem_hiba	glossza: a SECE-alak (רוע, H7321 „to shout”) Macula-tokenjei „shout”, „they.shouted”: a görög „kiált” jelentés
+213	hiba
+218	hiba
+219	nem_hiba	felszin
+226	hiba
+228	nem_hiba	glossza: a SECE-alak (רבה) Macula-tokenjei „much”, „many”, „I.will.increase”: a görög „nagy, igen” jelentés
+230	nem_hiba	glossza: a SECE-alak (שגא, H7680 „to grow great”) Macula-tokenjei „may.it.increase”, „will.it.grow.great”: a görög „nagy” jelentés
+233	hiba
+235	hiba
+237	hiba
+241	nem_hiba	felszin
+243	hiba
+244	hiba
+258	hiba
+261	nem_hiba	felszin
+268	nem_hiba	felszin
+270	hiba
+274	hiba
+276	hiba
+281	hiba
+283	nem_hiba	felszin
+284	hiba
+286	hiba
+293	hiba
+298	nem_hiba	tbesh
+300	nem_hiba	glossza: a SECE-alak (נוט, H5120 „to shake”) Macula-tokenje „let.it.quake”: a görög „megrendül” jelentés; a SECE-alak a görög jelentésű létező szó
+302	hiba
+303	nem_hiba	felszin
+305	hiba
+310	hiba
+313	hiba
+314	nem_hiba	glossza: a SECE-alak (מוך, H4134 „be poor”) Macula-tokenjei „he.will.become.impoverished”: a görög „megaláz, lealacsonyít” jelentés
+317	nem_hiba	tbesh
+318	nem_hiba	glossza: a SECE-alak (יקר) Macula-tokenjei „precious”, „honor”: a görög „becsül, tisztel” jelentés
+319	nem_hiba	glossza: a SECE-alak (הוד, H1935 „splendor”) Macula-tokenjei „splendor”, „majesty”: a görög „tisztesség, becsület” jelentéskör
+320	nem_hiba	glossza: a SECE-alak (ערך) Macula-tokenjei „valuation” (22): a görög „ár, érték” jelentés
+323	hiba
+329	nem_hiba	felszin
+331	nem_hiba	glossza: a SECE-alak (צפה, H6822 „to watch”) Macula-tokenjei „watchman”: a görög „őriz, vigyáz” jelentés
+332	hiba
+335	nem_hiba	glossza: a SECE-alak (חבל) Macula-tokenjei „labor-pains”: a görög „vajúdik” jelentés
+337	hiba
+5	ne	a Macula-alak (און, „wickedness”) ה/ן eltéréssel társult; a SECE-alak (אוה, „desire”) jelentése nem a görögé, de a helyes alak a Macula szerint sem állapítható meg
+24	ne	a Macula-tanú (הוא) névmási token („of.[the]”, „it”): nem adja a görög jelentést
+31	ne	a Macula-alak (גם, „also”) nem a görög „-tól, -ból” jelentés
+32	ne	a SECE-alak (איד, „calamity”) jelentése a görög „pusztul” jelentéskörébe esik; a Macula-pár nem dönti el
+35	ne	a Macula-alak (שבה, „took.captive”) nem a görög „elfordít” jelentés
+37	ne	a SECE-alak (נתש, „uproot”) és a Macula-alak (נטש, „abandon”) is illeszkedhet a görög „eltaszít” jelentéshez
+40	ne	a Macula-tanú (הוא) Strong nélküli, vegyes glosszájú token
+46	ne	a Macula-alak (כל, „all”) nem a görög „kezdet” jelentés
+47	ne	a Macula-alak (אז, „then”) nem a görög „kezdet” jelentés
+48	ne	a Macula-alak (שרה, „noble.ladies”) nem a görög „uralkodik, kezd” jelentés; a SECE-alak arám felszíne (H8271) a Maculában más jelentésű tokenen áll
+51	ne	a Macula-tanú (הוא) névmási token
+77	ne	a Macula-alak (יום, „days”) nem a görög „lesz, történik” jelentés
+83	ne	a SECE-alak (אסיר, „prisoner”) a görög „börtön” jelentéskörébe esik; a Macula-pár (אסור) nem dönti el
+108	ne	a Macula-tanú (הוא) névmási token
+143	ne	a Macula-tanú (הוא) vegyes, Strong nélküli token
+157	ne	a SECE-alak (עתוד) H6259 („ready”) olvasatának egyetlen Macula-tokenje (ISA 10:13, „their”) gyenge tanú
+161	ne	a görög szó tág jelentésű; a SECE-alak (עמד, „stand”) és a Macula-alak (עמה, „close”) is illeszkedhet
+166	ne	a Macula-alak (אשר, „when”) nem a görög „nap” jelentés; a SECE-alak („light”) a jelentéskörbe eshet
+178	ne	a SECE-alak (שחת, „destroy”) a görög „öl” jelentéskörébe eshet; a Macula-pár (שחט, „slaughter”) nem dönti el
+179	ne	a Macula-tanú (הוא) névmási token
+182	ne	a Macula-alak (הנה, „there!”) nem a görög „áll, állít” jelentés
+186	ne	a Macula-tanú (הוא) névmási token; a SECE-alak (הון, „wealth”) a görög „erő, képesség” jelentéskörébe eshet
+200	ne	a Macula-alak (עזר, „helping”) nem a görög „erőt vesz” jelentés
+203	ne	a Macula-alak (עזר, „helping”) nem a görög „erőt vesz” jelentés; a SECE-alak (עצר, „restrain”) sem igazolt
+206	ne	a SECE-alak (דליה) a Maculában csak Delaiah (H1806); a H1808 („branch”) azonosságot csak a TBESH átírása (da.liy.yah) jelzi, a lemma nem: gyenge tanú
+208	ne	a SECE-alak (דליה) a Maculában csak Delaiah (H1806); a H1808 („branch”) azonosságot csak a TBESH átírása (da.liy.yah) jelzi, a lemma nem: gyenge tanú
+223	ne	a Macula-alak (הר, „mountain”) nem a görög „nép” jelentés
+236	ne	a Macula-alak (קצת, „end”) glosszája csak részben adja a görög „rész” jelentést
+245	ne	a Macula-tanú (הוא) névmási token
+257	ne	a Macula-alak (הדס, „myrtle”) nem a görög „hegy” jelentés
+265	ne	a Macula-tanú (הוא) Strong nélküli token
+279	ne	a Macula-alak (עוד, „still”) nem a görög „tesz, csinál” jelentés
+282	ne	a SECE-alak (מן) arám „who?” olvasata (H4479) a Maculában is megvan; a Macula-pár (מי) nem dönti el
+288	ne	a SECE-alak (זנון) a Maculában sem lemma, sem felszíni alak; a Macula-pár (זנות) nem igazolja a betűcserét
+321	ne	a Macula-tanú (למה) glossza üres; a SECE-alak (במה) „miben?” olvasata is illeszkedhet
+322	ne	a Macula-tanú (למה) glossza üres; a SECE-alak (כמה) „mennyi?” olvasata is illeszkedhet
+326	ne	a Macula-alak (אין, „there.is.not”) nem a görög „van, létezik” jelentés
+327	ne	a Macula-alak (אין, „there.is.not”) nem a görög „van, létezik” jelentés
+126	ne	a SECE-alak (שר, „official, commander”) a görög „tisztelt, előkelő” jelentéskörébe eshet; a Macula-pár (חר, „nobles”) nem dönti el

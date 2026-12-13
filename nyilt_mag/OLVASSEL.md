@@ -16,7 +16,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 | `elofordulasok.tsv` | az előfordulások: igehely, a horgonyszó és Strong-száma, szótári jelentés, Károli-szó, eredetjelölés | 251 |
 | `beepitesi_dontesek.tsv` | a felvett helyek döntése, indoklással | 254 |
 | `kizarasok.tsv` | a vizsgált, de kizárt helyek, okkal és indoklással; az összesítő sor egy csoportot képvisel | 584 |
-| `kizaras_csoportok.tsv` | az összesítő sorok csoportjainak minden verse | 4 139 |
+| `kizaras_csoportok.tsv` | az összesítő sorok csoportjainak minden verse | 4 135 |
 | `kapcsolatok.tsv` | igehely-kapcsolatok egy motívumon belül | 86 |
 | `motivum_kapcsolatok.tsv` | kapcsolatok két motívum között | 4 |
 | `dontesnaplo.tsv` | a hivatkozott szerkesztői döntések (`NYD-nnn`) | 23 |
@@ -41,7 +41,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 
 - 9 motívum: 0 lezárt kiadás, 9 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 előfordulás és 254 felvételi döntés.
-- 584 kizárás-sor 65 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 139 verset képvisel.
+- 584 kizárás-sor 65 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 135 verset képvisel.
 - 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 23 nyilvános szerkesztői döntés.
 - A visszhang-rétegben 231 megfelelő, 14 tanú, 7 vitatott pont és 58 apparátus-jegyzet.
 

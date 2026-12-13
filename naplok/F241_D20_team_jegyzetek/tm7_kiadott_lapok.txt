@@ -1,0 +1,50 @@
+TEREMT-002 H1238 2 None → dús, buja
+TEREMT-002 H7665 10 None → tör
+HAMART-001 H0006 15 None → elveszni
+HAMART-001 H0056 2 None → gyászolni
+HAMART-001 H0329 2 None → tüske, rekettye
+HAMART-001 H1238 2 None → dús, buja
+HAMART-001 H1288 2 None → letérdel, áld
+HAMART-001 H1288 36 None → letérdel, áld
+HAMART-001 H2254 2 None → köt, elzálogosít
+HAMART-001 H2255 2 None → elpusztít, megsért
+HAMART-001 H2403 18 None → bűnért való áldozat
+HAMART-001 H2554 2 None → erőszakosan bánik, igazságtalanságot tesz
+HAMART-001 H2717 19 None → pusztának lenni
+HAMART-001 H2717 2 None → száraznak, kiszáradtnak lenni
+HAMART-001 H3238 2 None → elnyom
+HAMART-001 H4072 2 None → a botlás eszköze vagy alkalma
+HAMART-001 H4288 2 None → rettegés, pusztulás, rom, költészetben
+HAMART-001 H4390 20 None → megtölteni
+HAMART-001 H5496 2 None → ösztönöz, csábít, felbujt
+HAMART-001 H5497 2 None → ruházat
+HAMART-001 H5518 2 None → fazék
+HAMART-001 H5636 2 None → sivatagi növény, szembeállítva ezzel
+HAMART-001 H6089 2 None → fájdalom, sérelem, fáradság
+HAMART-001 H6234 2 None → elnyomás, nyomorúság
+HAMART-001 H6530 2 None → erőszakos
+HAMART-001 H6796 2 None → tüske, szúrás
+HAMART-001 H7324 2 None → kiüríttet, kiürít
+HAMART-001 H7667 2 None → törés, repedés, összezúzás, rés, összeomlás
+HAMART-001 H7703 2 None → erőszakosan bánni valakivel, kifosztani, elpusztítani, tönkretenni
+HAMART-001 H7722 2 None → pusztítás
+HAMART-001 H7722 3 None → pusztulás, rom, pusztaság
+HAMART-001 H8047 2 None → pusztaság, elborzadás
+HAMART-001 H8074 2 None → elpusztul, megdöbben
+HAMART-001 H8395 2 None → letiprás
+ISTENTISZT-001 H2142 56 None → íródeák
+ISTENTISZT-001 H3563 2 None → pohár
+ISTENTISZT-001 H5344 2 None → átszúr
+ISTENTISZT-001 H5954 2 None → bemegy vagy bejön
+ISTENTISZT-001 H6030 24 None → felelni
+ISTENTISZT-001 H6030 4 None → felelni, válaszolni
+ISTENTISZT-001 H6213 2 None → tesz, csinál
+ISTENTISZT-001 H7311 38 None → felemelkedni
+ISTENTISZT-001 H7314 2 None → magasság
+ISTENTISZT-001 H7760 34 None → tenni, csinálni
+ISTENTISZT-001 H8034 12 None → név
+ANTROP-001 H2416 12 None → élőlény, állat
+ANTROP-001 H2416 2 None → élő, eleven
+ANTROP-001 H2416 30 None → vadállat
+ANTROP-001 H3824 25 None → szív
+ANTROP-001 H7308 2 None → szél, szellem

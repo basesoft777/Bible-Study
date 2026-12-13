@@ -1,0 +1,480 @@
+# B17-leltár végleges besorolása (DT-F241tmf) | útmutató: BESOROLASI_UTMUTATO.md | ts=2026-12-12
+sor	strong	sorszam	bdb_id	utvonal	jel	besorolas	szerkezet	gyokerok	glossza_idezet	indok	sav_fajl	keresztellenorzott
+1	H0006	3	BDB6	Qal/-/-	Qal	alak_szerkezeti				A HU és az EN is csak a Qal alaklistáját adja igehelyekkel, jelentés nélkül.	itelet_001_080.tsv	
+2	H0006	11	BDB6	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A HU és az EN is csak Hiph'il alaklista, jelentést a Pi'el-alszakaszok hordoznak.	itelet_001_080.tsv	
+3	H0113	4	BDB125	-/2/-	2	hiba	S5	G	urak, királyok	A „többes szám:” alakcímke után a szakasz saját glosszát mond ki (EN: lords, kings), a cím mégis üres; a hely a szakasz elején van.	itelet_001_080.tsv	
+4	H0214	5	BDB706	-/3/-	3	alak_szerkezeti				Csak a puszta héber kifejezés (אוֺצָר בֵּית) áll, fordítás nélkül, az EN-ben is.	itelet_001_080.tsv	
+5	H0270	5	BDB317	Pi'el/-/-	Pi`el	hiba	S1	C	körülzár, beborít	A glossza a participium + Jób 26:9 után áll (EN: enclose, overlay).	itelet_001_080.tsv	
+6	H0310	16	BDB336	-/4/b	b.	alak_szerkezeti				A héber kifejezés igehelyekkel áll, fordítás nélkül; az EN ugyanígy.	itelet_001_080.tsv	
+7	H0310	17	BDB336	-/4/c	c.	hiba	S2	D	mellett, valaminek a hátánál	A héber kifejezés és az Ez 41:15 után kifejezés-fordítás áll (EN: beside, at the back of).	itelet_001_080.tsv	
+8	H0398	19	BDB9297	Pe'al/-/-	Pe`al	alak_szerkezeti				Csak Pe'al alaklista igehelyekkel, a HU-ban és az EN-ben is.	itelet_001_080.tsv	
+9	H0430	14	BDB430	-/4/-	4	hiba	S3	E	= Isten	A szakaszt meghatározó אֱלֹהִים után „= Isten” egyenértékesítés áll (EN: = God).	itelet_001_080.tsv	igen
+10	H0441	4	BDB503	-/2/-	2.	hiba	S5	G	barát, bizalmas	A „hímnemű főnév” alakcímke után a szakasz saját glosszája áll (EN: friend, intimate); a hely a szakasz elején van.	itelet_001_080.tsv	
+11	H0441	5	BDB503	-/3/-	3	hiba	S2	D	(azaz tehenek)	Az „i. q. I. אֶלֶף” utalás mellett a héber kifejezés és a Zsolt 144:14 után kimondott jelentés áll (EN: i.e. cows).	itelet_001_080.tsv	
+12	H0622	3	BDB627	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel, a HU-ban és az EN-ben is glossza nélkül.	itelet_001_080.tsv	
+13	H0622	8	BDB627	Niph'al/-/-	Niph`al	alak_szerkezeti				Csak Niph'al alaklista, a jelentés az 1–3. alszakaszban áll.	itelet_001_080.tsv	
+14	H0622	14	BDB627	Pi'el/-/-	Pi`el	alak_szerkezeti				Csak Pi'el alaklista, a jelentés a Pi'el 1–3. alszakaszban áll.	itelet_001_080.tsv	igen
+15	H0622	19	BDB627	Hithpa'el/-/-	Hithpa`el	hiba	S1	C	összegyűlni	A glossza az infinitivus + 5Móz 33:5 után, az alaklista végén áll (EN: gather themselves).	itelet_001_080.tsv	
+16	H0631	3	BDB636	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel, HU-ban és EN-ben is.	itelet_001_080.tsv	
+17	H0631	11	BDB636	Pu'al/-/-	Pu`al	hiba	S5	G	fogságba esik	A „perfectum” alakcímke után, a héber alak előtt glossza áll (EN: be taken prisoner); a hely a szakasz elején van.	itelet_001_080.tsv	
+18	H0669	7	BDB687	-/5/-	5	alak_szerkezeti				A héber kifejezés (Efraim erdeje) mellett csak helymegjelölés és szövegkritikai megjegyzés áll, jelentés nem.	itelet_001_080.tsv	
+19	H0727	9	BDB777	-/3/c	c.	alak_szerkezeti				A héber kifejezés gyakorisággal és könyvekkel áll, fordítás nélkül; az EN ugyanígy.	itelet_001_080.tsv	
+20	H0727	10	BDB777	-/3/d	d.	alak_szerkezeti				A héber kifejezés igehelyekkel és szövegkritikai megjegyzéssel áll, fordítás nélkül.	itelet_001_080.tsv	
+21	H0727	14	BDB777	-/3/h	h.	alak_szerkezeti				A héber kifejezés egy igehellyel áll, fordítás nélkül.	itelet_001_080.tsv	
+22	H0935	37	BDB946	Hoph'al/-/-	Hoph`al	alak_szerkezeti				Csak Hoph'al alaklista, a HU-ban és az EN-ben is.	itelet_001_080.tsv	igen
+23	H0954	3	BDB980	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel, gyakorisággal.	itelet_001_080.tsv	
+24	H0954	9	BDB980	Hiph'il/2/-	2	alak_szerkezeti				Csak Hiph'il alakok és alaktani megjegyzés; a jelentés a Hiph'il 1-ben áll.	itelet_001_080.tsv	
+25	H0977	3	BDB1005	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel gyakorisággal.	itelet_001_080.tsv	
+26	H0982	3	BDB1017	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel gyakorisággal.	itelet_001_080.tsv	
+27	H0982	21	BDB1017	Hiph'il/-/-	Hiph`il	hiba	S1	C	bizalomra késztet, biztonságba helyez	A glossza az alaklista végén, a Zsolt 22:10 után áll (EN: cause to trust, make secure).	itelet_001_080.tsv	
+28	H0990	5	BDB1028	-/1/c	c.	alak_szerkezeti				A héber kifejezés igehellyel és párhuzammal áll, fordítás nélkül.	itelet_001_080.tsv	
+29	H0996	10	BDB1037	-/1/b	b.	hiba	S2	D	valaminek a közepén, között	A héber kifejezés és az Ézs 44:4 után kifejezés-fordítás áll (EN: in the midst of, amongst).	itelet_001_080.tsv	
+30	H1035	3	BDB1069	-/2/-	2	alak_szerkezeti				A helynév mellett csak földrajzi azonosítás (Zebulonban, = Beit Lahm) áll, jelentés nem.	itelet_001_080.tsv	
+31	H1060	6	BDB1104	-/1/c	c.	alak_szerkezeti				Csak „többes szám” és igehelyek, glossza nélkül.	itelet_001_080.tsv	igen
+32	H1060	7	BDB1104	-/1/d	d.	alak_szerkezeti				A héber kifejezés igehelylistával áll, fordítás nélkül.	itelet_001_080.tsv	
+33	H1060	11	BDB1104	-/2/c	c.	alak_szerkezeti				Csak a többes számú alak igehelyekkel, glossza nélkül.	itelet_001_080.tsv	
+34	H1121	5	BDB1160	-/1/b	b.	hiba	S3	E	= unokatestvérek	A héber kifejezés után „= unokatestvérek” egyenértékesítés áll (EN: = cousins).	itelet_001_080.tsv	igen
+35	H1245	3	BDB1296	Pi'el/-/-	Pi`el	alak_szerkezeti				Csak Pi'el alaklista gyakorisággal.	itelet_001_080.tsv	
+36	H1245	17	BDB1296	Pi'el/3/c	c.	alak_szerkezeti				A tárgyként álló héber szavak (יהוה, אלהים, דבר, שׁמך) igehelyekkel szerepelnek, fordítás nélkül; az EN ugyanígy.	itelet_001_080.tsv	
+37	H1245	25	BDB1296	Pu'al/-/-	Pu`al	hiba	S1	C	keresik	A glossza az alaklista végén, az Ez 26:21 után áll (EN: be sought).	itelet_001_080.tsv	
+38	H1272	3	BDB1320	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel.	itelet_001_080.tsv	
+39	H1272	7	BDB1320	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Csak a Hiph'il alaklistája szerepel.	itelet_001_080.tsv	
+40	H1323	8	BDB1179	-/1/e	e.	hiba	S3	E	= unokatestvér	A héber kifejezés után „= unokatestvér” áll (EN: = cousin).	itelet_001_080.tsv	
+41	H1323	16	BDB1179	-/4/-	4	hiba	S3	E	többes szám = falvak	Az alakcímke után „= falvak” egyenértékesítés áll (EN: plural = villages).	itelet_001_080.tsv	
+42	H1323	18	BDB1179	-/6/-	6	hiba	S3	E	= strucc	A szakaszt meghatározó יַעֲנָה בַּת után „= strucc” áll, mellette „a szem pupillája” (EN: = ostrich; pupil of the eye).	itelet_001_080.tsv	
+43	H1350	3	BDB1405	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel gyakorisággal.	itelet_001_080.tsv	
+44	H1350	15	BDB1405	Niph'al/-/-	Niph`al	alak_szerkezeti				Csak a Niph'al alaklistája szerepel.	itelet_001_080.tsv	
+45	H1431	3	BDB1494	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel.	itelet_001_080.tsv	
+46	H1431	17	BDB1494	Pi'el/-/-	Pi`el	alak_szerkezeti				Csak Pi'el alaklista, szövegkritikai megjegyzéssel.	itelet_001_080.tsv	igen
+47	H1431	24	BDB1494	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Csak Hiph'il alaklista.	itelet_001_080.tsv	
+48	H1431	31	BDB1494	Hithpa'el/-/-	Hithpa`el	hiba	S1	C	megmagasztalom magam, nagynak és hatalmasnak mutatom magam (Istenről); … felmagasztalja magát valaki ellen	Az alakok és igehelyek után a törzs saját glosszája áll; az EN második helye nem mondatszerű (magnify oneself against).	itelet_001_080.tsv	
+49	H1481	8	BDB1571	Qal/-/-	Qal.	alak_szerkezeti				Csak a Qal alaklistája, utalással („vö. alább”).	itelet_001_080.tsv	
+50	H1481	13	BDB1574	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel.	itelet_001_080.tsv	
+51	H1516	3	BDB1613	-/-/a	a.	alak_szerkezeti				A helynév-kifejezés mellett a „= Jotapata” helyazonosítás, nem jelentés; a többi földrajzi és szakirodalmi adat.	itelet_001_080.tsv	
+52	H1516	4	BDB1613	-/-/b	b.	alak_szerkezeti				A héber kifejezés egy igehellyel áll, fordítás nélkül.	itelet_001_080.tsv	
+53	H1516	5	BDB1613	-/-/c	c.	alak_szerkezeti				A helynév-kifejezés mellett igehelyek és földrajzi fekvés állnak, jelentés nem.	itelet_001_080.tsv	
+54	H1516	6	BDB1613	-/-/d	d.	alak_szerkezeti				A helynév-kifejezés mellett csak földrajzi fekvés áll.	itelet_001_080.tsv	
+55	H1516	7	BDB1613	-/-/e	e.	alak_szerkezeti				A helynév-kifejezések mellett csak földrajzi fekvés és szövegkritikai olvasat áll.	itelet_001_080.tsv	
+56	H1516	9	BDB1613	-/-/g	g.	nem_eldontheto				A הִנֹּם גֵּי mellett „a Jeruzsálemtől délnyugatra és délre eső völgy …, ahol tömjént égettek” főnévi leírás áll; nem dönthető el, hogy jelentés-glossza vagy földrajzi-enciklopédikus azonosítás.	itelet_001_080.tsv	
+57	H1540	3	BDB1636	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel.	itelet_001_080.tsv	
+58	H1540	7	BDB1636	Niph'al/-/-	Niph`al	alak_szerkezeti				Csak a Niph'al alaklistája szerepel.	itelet_001_080.tsv	
+59	H1540	17	BDB1636	Pi'el/-/-	Pi`el	alak_szerkezeti				Csak a Pi'el alaklistája szerepel.	itelet_001_080.tsv	
+60	H1540	25	BDB1636	Hoph'al/-/-	Hoph`al	hiba	S1	C	fogságba vitt	A glossza a passzív participium + 40:1 után, az alaklista végén áll (EN: carried into exile).	itelet_001_080.tsv	
+61	H1732	5	BDB1866	-/-/b	b.	alak_szerkezeti				A héber kifejezés igehelyekkel és utalással (vö. בַּיִת 5c) áll, fordítás nélkül.	itelet_001_080.tsv	
+62	H1732	6	BDB1866	-/-/c	c.	alak_szerkezeti				A héber kifejezés igehellyel és utalással áll, fordítás nélkül.	itelet_001_080.tsv	
+63	H1732	8	BDB1866	-/-/e	e.	alak_szerkezeti				A héber kifejezés igehelyekkel és utalásokkal áll, fordítás nélkül.	itelet_001_080.tsv	
+64	H1732	9	BDB1866	-/-/f	f.	alak_szerkezeti				A héber kifejezés igehelyekkel és utalással áll, fordítás nélkül.	itelet_001_080.tsv	
+65	H1732	10	BDB1866	-/-/g	g.	alak_szerkezeti				A héber kifejezés egy igehellyel áll, fordítás nélkül.	itelet_001_080.tsv	
+66	H1732	11	BDB1866	-/-/h	h.	alak_szerkezeti				A héber kifejezés egy igehellyel áll, fordítás nélkül.	itelet_001_080.tsv	
+67	H1732	12	BDB1866	-/-/i	i.	alak_szerkezeti				A héber kifejezés igehellyel és utalással áll, fordítás nélkül.	itelet_001_080.tsv	
+68	H1755	10	BDB1892	-/2/b	b.	kontextusfuggo				A „(jelen és jövő)” a szülő „nemzedék” jelentés használati szűkítése, saját glossza nélkül.	itelet_001_080.tsv	
+69	H1768	19	BDB9440	-/4/d	d.	hiba	S2	D	azon felül, ami ...	A héber kifejezés és a Dán 3:19 után „azt jelenti:” kettőspont után áll a glossza (EN: above that which). [pontcim-döntés: keresztellenőrzési címke-eltérés döntve: héber kifejezés + igehely utáni glossza]	itelet_001_080.tsv	igen
+70	H1818	7	BDB1960	-/2/c	c.	hiba	S2	D	a megöltek vére	A héber kifejezés és az 5Móz 32:42 (ének) után kifejezés-fordítás áll (EN: blood of slain).	itelet_001_080.tsv	igen
+71	H1818	11	BDB1960	-/2/g	g.	hiba	S3	E	= a vérontás bűne, vérbűn	A דָּמִים után „=” egyenértékesítés áll (EN: = guilt of bloodshed, blood-guiltiness).	itelet_001_080.tsv	
+72	H1847	12	BDB3458	-/2/d	d.	alak_szerkezeti				A héber kifejezések igehelyekkel és szövegkritikai megjegyzéssel állnak, fordítás nélkül.	itelet_001_080.tsv	
+73	H1869	3	BDB2009	Qal/-/-	Qal	alak_szerkezeti				Csak a Qal alaklistája szerepel; a HU csonkabb, mint az EN, de egyikben sincs glossza.	itelet_001_080.tsv	
+74	H1869	4	BDB2009	Qal/1/-	1	hiba	S7	A	EN: tread, march, march forth	A HU-ban a Qal alaklista elcsúszott folytatása áll, az EN-ben a szakasz saját glosszája van.	itelet_001_080.tsv	
+75	H1869	5	BDB2009	Qal/2/-	2	hiba	S7	A	EN: tread upon (land)	A HU-ban alaklista-töredék áll, az EN-ben a szakasz saját glosszája (tread upon … tread in a path).	itelet_001_080.tsv	
+76	H1869	8	BDB2009	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Csak a Hiph'il alaklistája szerepel; a HU csonkabb az EN-nél, glossza egyikben sincs.	itelet_001_080.tsv	
+77	H1869	9	BDB2009	Hiph'il/1/-	1	hiba	S1	A	tapos, letipor	A HU-ban az alaklista vége után („— 1”) áll a glossza (EN: tread, tread down).	itelet_001_080.tsv	
+78	H1934	4	BDB9470	Pe'al/-/-	Pe`al	alak_szerkezeti				Csak Pe'al alaklista nyelvtani hivatkozásokkal.	itelet_001_080.tsv	
+79	H1992	6	BDB2188	-/1/b	b.	alak_szerkezeti				Csak igehelyek és héber kifejezések, fordítás nélkül.	itelet_001_080.tsv	
+80	H1992	8	BDB2188	-/1/d	d.	alak_szerkezeti				Csak igehelylista.	itelet_001_080.tsv	
+81	H1992	10	BDB2188	-/2/a	2. a.	kontextusfuggo				A HU „(Az alanyt nyomatékkal felvéve)” és az EN „Resuming the subject with emphasis” a névmás nyelvtani használatát írja le, saját jelentés nélkül; utána csak igehelyek.	itelet_081_160.tsv	
+82	H1992	11	BDB2188	-/2/b	b.	alak_szerkezeti				HU és EN is csak igehelylista (Ézs 30:7; Ez 27:13…), glossza nélkül.	itelet_081_160.tsv	igen
+83	H1992	15	BDB2188	-/3/c	c.	alak_szerkezeti				Héber kifejezés igehelyekkel, fordítás nélkül, az EN ugyanígy.	itelet_081_160.tsv	
+84	H1992	25	BDB2188	-/8/c	c.	alak_szerkezeti				Elöljárós alakok (בָּהֵנָּה, כָּהֵנָּה, לָהֵנָּה, מֵהֵנָּה) felsorolása igehelyekkel, a HU-ban és az EN-ben sincs jelentés.	itelet_081_160.tsv	
+85	H1992	26	BDB2188	-/8/d	d.	alak_szerkezeti				Elöljárós alakok listája és szövegkritikai megjegyzés; a „( = ezért)” csak a לָהֵן alakot fordítja, nem a szakaszt.	itelet_081_160.tsv	
+86	H2015	25	BDB2211	Hoph'al/-/-	Hoph`al	kontextusfuggo				A HU-ban csak a Jób 30:15 versfordítása áll („rám fordultak a rettegések”), az EN-ben is csak a vers.	itelet_081_160.tsv	
+87	H2026	12	BDB2223	Niph'al/-/-	Niph`al	kontextusfuggo				A HU csak utal rá („a Qal 1 a passzívuma”), és egy kérdő versfordítást ad („vajon megölik-e a papot…”); az EN ugyanígy.	itelet_081_160.tsv	
+88	H2026	13	BDB2223	Pu'al/-/-	Pu`al	hiba	S2	C	megölettetik	A „megölettetik” (EN „be slain”) a héber alak és az Ézs 27:7 után álló önálló igei glossza.	itelet_081_160.tsv	
+89	H2076	3	BDB2277	Qal/-/-	Qal	alak_szerkezeti				A Qal teljes alaklistája igehelyekkel és gyakorisággal, az EN is csak alakokat ad.	itelet_081_160.tsv	
+90	H2076	7	BDB2277	Qal/1/c	c.	alak_szerkezeti				Héber kifejezések igehelyekkel, fordítás nélkül, az EN ugyanígy.	itelet_081_160.tsv	
+91	H2077	3	BDB2278	-/-/-	I.	hiba	S8	I	a lakomákon elfogyasztott áldozatok általános neve	Az EN szerint a szakasz saját glosszája „general name for all sacrifices eaten at feasts”; a HU-ban ez a szócikkfej teljes alak- és leírásszövege után, az ismételt „I.” jel mögött áll.	itelet_081_160.tsv	
+92	H2114	3	BDB2326	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+93	H2114	4	BDB2326	Qal/1/-	1	hiba	S5	G	elidegenedik	A HU „1 perfectum elidegenedik Zsolt 58:4” (EN „become estranged”) a glosszát a „perfectum” alakcímke után adja.	itelet_081_160.tsv	
+94	H2142	38	BDB2354	Niph'al/-/-	Niph`al	alak_szerkezeti				A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+95	H2142	46	BDB2354	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A HU csonka alaklista; az EN teljes Hiph'il-alaklista, abban sincs glossza.	itelet_081_160.tsv	
+96	H2142	57	BDB2365	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A HU csak a „Hiph`il” jel, az EN üres.	itelet_081_160.tsv	
+97	H2181	3	BDB2407	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+98	H2181	9	BDB2407	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	igen
+99	H2199	4	BDB2422	Qal/1/-	1	hiba	S8	I	hív, segítségül	A HU „1. R 1); — 1 hív, segítségül” (EN „call, to one's aid”): a glossza a szakasz elejére került hivatkozásmaradék („R 1); —”) és az ismételt jel után áll.	itelet_081_160.tsv	
+100	H2199	13	BDB2422	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+101	H2199	19	BDB9495	Pe'al/-/-	Pe`al	alak_szerkezeti				Egy alak, egy igehely és szerkezeti megjegyzés („ב a hangról”, EN „ב of voice”), jelentés nélkül.	itelet_081_160.tsv	
+102	H2308	6	BDB2567	Hoph'al/-/-	Hoph`al	kontextusfuggo				A „hagyjam-e magam rávenni, hogy elhagyjam” (EN „should I be made to leave”) a Bír 9:9 egyes szám első személyű kérdő versfordítása, nem önálló glossza.	itelet_081_160.tsv	igen
+103	H2308	7	BDB2567	Qal/-/-	Qal	alak_szerkezeti				Csak tudósnév-hivatkozás, szerkezeti megjegyzés és igehely, az EN ugyanígy.	itelet_081_160.tsv	
+104	H2342	12	BDB2608	Po'lel/-/-	Po`lel.	alak_szerkezeti				A Po'lel alaklistája és utalás („l. alább”, „l. חלל”), az EN ugyanígy.	itelet_081_160.tsv	
+105	H2342	16	BDB2608	Po'lal/-/-	Po`lal.	alak_szerkezeti				A Po'lal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+106	H2342	20	BDB2608	Hoph'al/-/-	Hoph`al	hiba	S2	C	megszületik	A „megszületik (= vajúdtatik, Che)” (EN „be born”) a יוּחַל Ézs 66:8 után álló önálló igei glossza.	itelet_081_160.tsv	
+107	H2342	24	BDB2608	Hithpalpel/-/-	Hithpalpel	kontextusfuggo				A HU csak az Eszt 4:4 versfordítását adja („és vonaglott aggodalmában”), az EN is csak a verset.	itelet_081_160.tsv	
+108	H2342	26	BDB2621	Qal/-/-	Qal	kontextusfuggo				A HU két versfordítást ad („jóléte nem szilárd”, „útjai mindig szilárdak”), a törzsnek nincs külön glosszája, az EN-ben sem.	itelet_081_160.tsv	
+109	H2421	15	BDB2715	Pi'el/-/-	Pi`el	alak_szerkezeti				A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+110	H2421	23	BDB2715	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	igen
+111	H2450	6	BDB2735	-/4/-	4	hiba	S5	G	a tanult és okos emberek osztálya	A HU „4 többes szám: a tanult és okos emberek osztálya” (EN „class of learned and shrewd men”): a glossza a „többes szám:” alakcímke és kettőspont után áll.	itelet_081_160.tsv	
+112	H2490	5	BDB2777	Pi'el/-/-	Pi`el	hiba	S2	C	a téged megsebzők kezében	A szakaszt meghatározó kifejezés nem mondatszerű fordítása (EN „the ones wounding thee”) a héber alak és az Ez 28:9 után áll.	itelet_081_160.tsv	
+113	H2490	7	BDB2777	Po'el/-/-	Po`el	kontextusfuggo				Két véges igés versfordítás („keze átdöfte a menekülő kígyót”, „aki átdöfte a sárkányt”), külön glossza nélkül, az EN-ben is.	itelet_081_160.tsv	
+114	H2490	8	BDB2777	Po'al/-/-	Po`al	hiba	S2	C	átdöfött, megsebzett	Az „átdöfött, megsebzett” (EN „pierced, wounded”) a héber kifejezés és az Ézs 53:5 után álló melléknévi igeneves glossza.	itelet_081_160.tsv	
+115	H2490	10	BDB2782	Qal/-/-	Qal	hiba	S2	C	az énekesek éppúgy, mint a sípon játszók	A meghatározó kifejezés nem mondatszerű fordítása (EN „the pipe-players”) a Zsolt 87:7 után áll; az utána jelölt eltérés („< RV Pe De…”) a gyök besorolását vitatja, nem a jelentést.	itelet_081_160.tsv	igen
+116	H2490	12	BDB2782	Pi'el/-/-	Pi`el	kontextusfuggo				A HU csak az 1Kir 1:40 versfordítását adja („és a nép sípokkal játszott”), az EN is csak a verset.	itelet_081_160.tsv	
+117	H2490	15	BDB2784	Niph'al/-/-	Niph`al	alak_szerkezeti				A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+118	H2490	20	BDB2784	Pi'el/-/-	Pi`el	alak_szerkezeti				A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+119	H2490	29	BDB2784	Pu'al/-/-	Pu`al	kontextusfuggo				A HU csak a versfordítás („az én nagy nevem, amely megszentségtelenített”), véges igés mellékmondattal, az EN ugyanígy.	itelet_081_160.tsv	
+120	H2490	30	BDB2784	Hiph'il/1/a	Hiph`il 1. a.	kontextusfuggo				A HU csak az Ez 39:7 véges igés versfordítását adja („nem hagyom többé megszentségteleníteni”), az EN ugyanígy.	itelet_081_160.tsv	
+121	H2505	3	BDB2810	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+122	H2505	9	BDB2810	Niph'al/-/-	Niph`al	alak_szerkezeti				A Niph'al alaklistája és utalás („vö. Be és alább Pi`el”), az EN ugyanígy.	itelet_081_160.tsv	
+123	H2505	24	BDB2810	Hiph'il/-/-	Hiph`il	hiba	S2	C	részt kapni	A „részt kapni” (EN „to receive a portion”) a לַחֲלִק Jer 37:12 és a pontosvessző után áll, „de kétséges” megjegyzéssel, de kimondott glossza.	itelet_081_160.tsv	
+124	H2505	27	BDB2821	Hiph'il/-/-	Hiph`il	hiba	S1	C	simává tesz	A HU alaklistája végén, a Péld 28:23 után áll a „simává tesz:” (EN „make smooth”).	itelet_081_160.tsv	
+125	H2543	13	BDB2895	-/6/-	6	hiba	S2	D	a szamár temetése	A meghatározó kifejezés nem mondatszerű fordítása (EN „burial of an ass”) a héber kifejezés és a Jer 22:19 után áll.	itelet_081_160.tsv	
+126	H2603	5	BDB2937	Qal/1/a	a.	kontextusfuggo				A HU csak a Bír 21:22 felszólító versfordítását adja („kegyeskedj nekünk velük”), az EN ugyanígy.	itelet_081_160.tsv	igen
+127	H2603	7	BDB2937	Qal/1/c	c.	alak_szerkezeti				Csak „לְ Zsolt 109:12”, elöljáró és egy igehely, jelentés nélkül.	itelet_081_160.tsv	
+128	H2603	13	BDB2937	Pi'el/-/-	Pi`el	hiba	S5	G	kegyessé, kedvezővé tesz	Az „imperfectum 3. hímnemű egyes szám” alakcímke után áll a „kegyessé, kedvezővé tesz” (EN „make gracious, favourable”), a héber alak előtt.	itelet_081_160.tsv	
+129	H2603	21	BDB9534	Pa'el/-/-	Pa`el	alak_szerkezeti				A Pa'el részben csak alak, igehely és utalás áll; a „kegyet kér” a beleolvadt Hithpa. törzsé, nem a Pa'el szakaszé, az EN csonka.	itelet_081_160.tsv	
+130	H2654	3	BDB3007	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája és utalás („l. alább”), az EN ugyanígy.	itelet_081_160.tsv	
+131	H2654	11	BDB3007	Qal/2/c	c.	kontextusfuggo				Szerkezeti leírás („imperfectum alannyal”) és véges igés versfordítás („Jahve tetszését lelte…”), az EN ugyanígy.	itelet_081_160.tsv	
+132	H2654	13	BDB3011	Qal/-/-	Qal	kontextusfuggo				A HU csak a Jób 40:17 véges igés versfordítását adja („lehajlítja… farkát”), az EN is („he bendeth down…”), a törzsnek nincs glosszája.	itelet_081_160.tsv	
+133	H2706	3	BDB3072	-/1/-	1	hiba	S8	I	előírt feladat, Izráelnek kiszabva	A HU „1 R 7); חֻקָּו֯ Jób 14:5 … — 1 előírt feladat” (EN „prescribed task”): a glossza a szakasz elejére került alaklista-maradék és az ismételt jel után áll.	itelet_081_160.tsv	
+134	H2708	3	BDB3073	-/1/-	1	hiba	S5	G	törvény, különleges szertartási törvényekről	A HU „1 egyes szám: törvény” (EN „singular statute”): a glossza a „egyes szám:” alakcímke és kettőspont után áll.	itelet_081_160.tsv	
+135	H2708	4	BDB3073	-/2/-	2	hiba	S5	G	törvények	A HU „2 többes szám: törvények:” (EN „plural statutes”): a glossza a „többes szám:” alakcímke és kettőspont után áll.	itelet_081_160.tsv	
+136	H2708	8	BDB3073	-/2/d	d.	kontextusfuggo				Párhuzamos kifejezések és használati körök felsorolása („a Dávid által ismert törvényről”, „a D, H, P… előírásairól”), amely a szülő „törvények” jelentését szűkíti.	itelet_081_160.tsv	
+137	H2719	11	BDB3095	-/1/i	i.	hiba	S2	D	a kard (által ejtett) foglyai	A meghatározó kifejezés nem mondatszerű fordítása (EN „captives of (taken by) sword”) a héber kifejezés és az 1Móz 31:26 után áll.	itelet_081_160.tsv	
+138	H2734	3	BDB3107	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+139	H2734	9	BDB3107	Qal/2/b	b.	alak_szerkezeti				Héber szerkezet (לְ חרה) igehelyekkel és megoszlási megjegyzés, fordítás nélkül, az EN ugyanígy.	itelet_081_160.tsv	
+140	H2790	3	BDB3181	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+141	H2790	7	BDB3181	Niph'al/-/-	Niph`al	kontextusfuggo				A HU csak a Mik 3:12 alanyos versfordítását adja („Sion, mint mező megszántatik”), az EN ugyanígy.	itelet_081_160.tsv	
+142	H2790	8	BDB3181	Hiph'il/-/-	Hiph`il	hiba	S2	C	gonoszságot kovácsol ellene	A szakasz egyetlen kifejezésének alany nélküli, szótári alakú fordítása (EN „fabricating mischief against”) az 1Sám 23:9 után áll.	itelet_081_160.tsv	
+143	H2790	11	BDB3186	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+144	H2790	20	BDB3186	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				A HU csak a Bír 16:2 versfordítását adja („és csendben maradtak”), az EN ugyanígy.	itelet_081_160.tsv	
+145	H2803	3	BDB3205	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	igen
+146	H2803	14	BDB3205	Niph'al/-/-	Niph`al	alak_szerkezeti				A Niph'al alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	igen
+147	H2803	18	BDB3205	Pi'el/-/-	Pi`el	alak_szerkezeti				A Pi'el alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+148	H2803	22	BDB3205	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				A HU csak a 4Móz 23:9 véges igés versfordítását adja („a nemzetek között nem számítja magát”), az EN ugyanígy.	itelet_081_160.tsv	
+149	H2891	3	BDB3299	Qal/-/-	Qal	alak_szerkezeti				A Qal alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+150	H2930	17	BDB3346	Pu'al/-/-	Pu`al	kontextusfuggo				A HU csak az Ez 4:14 versfordítását adja („én magam nem vagyok beszennyezve”), az EN ugyanígy.	itelet_081_160.tsv	
+151	H2930	19	BDB3346	Hothpa'al/-/-	Hothpa`al	kontextusfuggo				A HU csak az 5Móz 24:4 mellékmondatos versfordítását adja („miután beszennyeződött (nemileg)”) és alaktani utalást, az EN ugyanígy.	itelet_081_160.tsv	
+152	H2975	4	BDB3389	-/2/-	2	alak_szerkezeti				A HU csak „2 többes szám:”, az EN csak „plural:”; a jelentés az alszakaszokban áll.	itelet_081_160.tsv	
+153	H2975	8	BDB3389	-/4/-	4	kontextusfuggo				A „יְאֹר, egyes szám, a Tigrisről” (EN „of Tigris”) a szülő „folyó” jelentését szűkítő használati leírás.	itelet_081_160.tsv	
+154	H3034	5	BDB3448	Pi'el/-/-	Pi`el	kontextusfuggo				Két versfordítás („és követ… vetettek rám”, „hogy ledobják (a nemzetek szarvait)”), külön glossza nélkül, az EN ugyanígy.	itelet_081_160.tsv	
+155	H3034	12	BDB3448	Hiph'il/2/b	b.	kontextusfuggo				A meghatározó פשׁע kifejezés fordítatlan; a „megvallja és elhagyja (vétkeit…)” a Péld 28:13 példa versfordítása, a szülő „megvall” jelentésén belül.	itelet_081_160.tsv	
+156	H3034	13	BDB3448	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				A Hithpa'el alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+157	H3091	10	BDB2120	-/6/-	6	hiba	S4	F	gyakran előforduló lévita nemzetségnév	A névszakasz saját azonosítása (EN „a Levitical family-name of frequent occurrence”) a héber név és a zárójeles ᵐ5-megjegyzés után áll, igehely nélkül.	itelet_081_160.tsv	
+158	H3091	11	BDB2120	-/6/a	a.	alak_szerkezeti				A HU és az EN is csak igehelylista.	itelet_081_160.tsv	
+159	H3190	3	BDB3528	Qal/-/-	Qal	alak_szerkezeti				Megjegyzés a perfectum hiányáról, alaklista és utalás („l. טוֺב”), glossza nélkül; az EN csonka.	itelet_081_160.tsv	
+160	H3198	3	BDB3536	Hiph'il/-/-	Hiph`il	alak_szerkezeti				A Hiph'il alaklistája igehelyekkel, az EN is csak alakokat ad.	itelet_081_160.tsv	
+161	H3198	13	BDB3536	Niph'al/-/-	Niph`al	kontextusfuggo				HU és EN csak versfordításokat ad („jöjjetek hát és vitatkozzunk együtt”, „ott egy egyenes ember vitatkozhatna vele”, „és te igazoltatol…”), önálló glossza nincs.	itelet_161_240.tsv	
+162	H3198	14	BDB3536	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				Egyetlen véges igés versfordítás („Izráellel vitatkozni fog”, EN „with Israel he will argue”), saját glossza nélkül.	itelet_161_240.tsv	
+163	H3201	4	BDB3539	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.	itelet_161_240.tsv	
+164	H3205	5	BDB3542	Qal/1/a	a.	hiba	S3	E	= gyermeket szülni	A „(az anya gyermeket,)” előtag csak használat, de a szakasz közepén „= gyermeket szülni” (EN „= be delivered of a child”) kimondott glossza; az útmutató példája S6-ot ad, a glossza ténylegesen az = után áll.	itelet_161_240.tsv	
+165	H3205	11	BDB3542	Qal/3/-	3	kontextusfuggo				A szakasz saját tartalma használati leírás („mindkét szülőről”), a „= gyermek” (EN „= child”) csak a passzív participiumra vonatkozik; nem dönthető el, hogy ez a szakasz glosszája-e vagy egy alalak jelentése. [pontcim-döntés: határeset döntve: a „= gyermek” csak a passzív participium jelentése, a szakasz saját tartalma használati leírás]	itelet_161_240.tsv	
+166	H3205	19	BDB3542	Hoph'al/-/-	Hoph`al	hiba	S2	C	a megszületés napja = születésnap	A szakaszt meghatározó ה ׳יוֺם אֶתֿ kifejezés + igehelyek után főnévi fordítás áll (EN „day of one's being born = birthday”).	itelet_161_240.tsv	
+167	H3220	14	BDB3567	-/3/d	d.	alak_szerkezeti				Héber kifejezés (עַדיָֿם מִיָּם) igehelyekkel, fordítás nélkül; EN ugyanígy.	itelet_161_240.tsv	igen
+168	H3282	11	BDB6202	-/2/b	b.	alak_szerkezeti				כִּי יַען kifejezés és igehelyek fordítás nélkül, HU és EN egyezően.	itelet_161_240.tsv	
+169	H3335	3	BDB3675	Qal/-/-	Qal	alak_szerkezeti				Csak Qal alaklista igehelyekkel, az EN is.	itelet_161_240.tsv	
+170	H3335	11	BDB3675	Niph'al/-/-	Niph`al	kontextusfuggo				Csak versfordítás („előttem nem formáltatott (teremtetett) isten”), EN ugyanígy.	itelet_161_240.tsv	
+171	H3335	13	BDB3675	Hoph'al/-/-	Hoph`al	kontextusfuggo				Csak véges igés versfordítás („semmilyen ellened formált fegyver nem boldogul”), EN ugyanígy.	itelet_161_240.tsv	
+172	H3372	3	BDB3708	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal alaklista gyakorisággal, glossza nélkül, az EN is.	itelet_161_240.tsv	
+173	H3372	14	BDB3708	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista igehelyekkel, glossza nélkül, az EN is.	itelet_161_240.tsv	igen
+174	H3372	21	BDB3708	Pi'el/-/-	Piel.	hiba	S1	C	megijeszteni, rémíteni	Az alaklista végén, a Neh 6:9, 14 igehely után áll az igeneves glossza (EN „make afraid, terrify”).	itelet_161_240.tsv	
+175	H3381	22	BDB3717	Qal/3/f	f.	kontextusfuggo				„a (valahonnan vagy valahová) lemenő határról” a szülő „lemenni” jelentés használati köre, saját glossza nélkül.	itelet_161_240.tsv	
+176	H3414	10	BDB7952	-/7/b	b.	alak_szerkezeti				Csak igehely és „talán=12:34” igehely-azonosítás, jelentés nélkül.	itelet_161_240.tsv	
+177	H3427	20	BDB3774	Hoph'al/-/-	Hoph`al	kontextusfuggo				Két véges igés versfordítás („egyedül lakatnak…”, „lakott lesz”) és „l. Qal 4” utalás, önálló glossza nélkül.	itelet_161_240.tsv	
+178	H3467	4	BDB3804	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+179	H3467	7	BDB3804	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+180	H3478	9	BDB8317	-/2/c	c.	alak_szerkezeti				A ׳יִשׂ בֵּית kifejezés fordítás nélkül áll; az „ahol = Júda” csak az ezékieli előfordulások referenciáját azonosítja, nem a kifejezés jelentése.	itelet_161_240.tsv	igen
+181	H3478	11	BDB8317	-/2/e	e.	hiba	S3	E	= a világiak, a papokkal stb. szemben	Egyenlőségjel utáni glossza a szakasz elején (EN „= the laity, opposed to priests”).	itelet_161_240.tsv	igen
+182	H3498	3	BDB3850	Qal/-/-	Qal	hiba	S2	C	a maradék	A héber alak + 1Sám 15:15 után főnévi glossza áll (EN „the remainder”).	itelet_161_240.tsv	
+183	H3498	5	BDB3850	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+184	H3499	3	BDB3852	-/1/-	1	alak_szerkezeti				A HU csak „1”, az EN üres.	itelet_161_240.tsv	
+185	H3513	3	BDB3882	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista és alaktani megjegyzés, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+186	H3513	8	BDB3882	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+187	H3513	13	BDB3882	Pi'el/-/-	Piel	alak_szerkezeti				Pi`el alaklista gyakorisággal, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+188	H3513	22	BDB3882	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph`il alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+189	H3513	26	BDB3882	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				Hithpa`el alaklista, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	igen
+190	H3519	12	BDB3887	-/6/a	a.	kontextusfuggo				„emberekről, ami az apát megilleti” a szülő „tisztesség” jelentés használati szűkítése; a „tisztességet adni valakinek” csak egy alkifejezés fordítása.	itelet_161_240.tsv	
+191	H3559	3	BDB3944	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista, a zárás („passzív vagy semleges, és (ritkábban) visszaható értelemben”) igenemleírás, nem jelentés; EN ugyanígy.	itelet_161_240.tsv	
+192	H3559	34	BDB3944	Hithpo'el/-/-	Hithpo`el.	hiba	S5	G	megerősíttetni	Az alakcímke utáni pontosvessző után áll az igeneves glossza (EN „be established”), mellette „= helyreállíttatni” és „megállni, megvetni a lábát” is.	itelet_161_240.tsv	
+193	H3615	13	BDB4019	Pi'el/1/-	1	alak_szerkezeti				A HU csak „1”, az EN üres.	itelet_161_240.tsv	
+194	H3615	23	BDB4019	Pu'al/-/-	Pu`al	hiba	S1	C	befejeztetni, véget érni	Az alaklistában a Zsolt 72:20 igehely után igeneves glossza áll (EN „be finished, ended”), majd „elkészíttetni”.	itelet_161_240.tsv	
+195	H3627	9	BDB4028	-/2/e	e.	hiba	S2	D	harci szekereinek felszerelése	A szakaszt meghatározó רִכְכּוֺ כְּלֵי + igehely után főnévi fordítás (EN „his chariot-equipments”).	itelet_161_240.tsv	
+196	H3651	13	BDB4076	-/2/b	b.	alak_szerkezeti				Csak igehely és héber idézet, fordítás nélkül; EN ugyanígy.	itelet_161_240.tsv	
+197	H3651	19	BDB4076	-/3/c	c.	kontextusfuggo				Versengő értelmezések („egyesek szerint … vagy (De) …”) és utalás, nem egyetlen glossza.	itelet_161_240.tsv	
+198	H3678	8	BDB4107	-/3/b	b.	hiba	S3	E	= királyi méltósága, uralkodói hatalma	A szakasz elején „a י trónja = királyi méltósága, uralkodói hatalma” egyenlőségjeles glossza (EN „= his royal dignity, sovereign”).	itelet_161_240.tsv	
+199	H3680	7	BDB4108	Pi'el/-/-	Pi`el	alak_szerkezeti				Pi`el alaklista gyakorisággal, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+200	H3680	15	BDB4108	Pu'al/-/-	Pual.	alak_szerkezeti				Pual alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+201	H3709	12	BDB4151	-/4/d	d.	hiba	S2	D	a pálmafák kéz alakú ágai (vagy levelei)	A תְּמָרִים כַּמּוֺת + igehely után főnévi fordítás (EN „hand-shaped branches (or fronds) of palm-trees”).	itelet_161_240.tsv	
+202	H3709	13	BDB4151	-/4/e	e.	hiba	S2	D	a zár (hajlított) fogantyúi	A הַמַּנְעוּל כַּמּוֺת + Én 5:5 után főnévi fordítás (EN „the (bent) handles of the bolt”).	itelet_161_240.tsv	
+203	H3782	3	BDB4224	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista Kt/Qr-megjegyzésekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+204	H3782	6	BDB4224	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista szövegkritikai megjegyzésekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+205	H3847	3	BDB4321	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+206	H3847	18	BDB9637	Pe'al/-/-	Pe`al	alak_szerkezeti				Pe`al imperfectumalakok a tárgyesettel (אַרְנְּוָנָא), fordítás nélkül; EN ugyanígy.	itelet_161_240.tsv	igen
+207	H3885	12	BDB4374	Hithpalpel/-/-	Hithpalpel	hiba	S2	C	lakik, megmarad, a sasról	A héber alak + Jób 39:28 után külön glossza áll (EN „dwell, abide, of eagle”), a Zsolt 91:1 használati megjegyzéstől függetlenül.	itelet_161_240.tsv	
+208	H3898	6	BDB4395	Qal/-/-	Qal	hiba	S1	C	eszik	Az alaklista végén, az utolsó igehely után áll a glossza (EN „eat (mostly Proverbs)”).	itelet_161_240.tsv	
+209	H3920	3	BDB4420	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+210	H3920	7	BDB4420	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph`al alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+211	H3920	11	BDB4420	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				Két véges igés versfordítás („megragadják egymást…”, „a mélység színe összeáll”), önálló glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+212	H3966	7	BDB4483	-/2/c	c.	alak_szerkezeti				Héber kifejezés utalással (l. לְ עַד) és igehellyel, fordítás nélkül.	itelet_161_240.tsv	
+213	H4100	11	BDB4522	-/1/d	d.	kontextusfuggo				A szakasz használati leírás (szónoki kérdés, „szónoki tagadással egyenértékű”), több alpontos példafordítással, egyetlen saját glossza nélkül; az EN csonka.	itelet_161_240.tsv	
+214	H4100	24	BDB4522	-/4/b	b.	hiba	S2	D	mi miatt ?	A szakaszt meghatározó מֶה יַעַן + Hag 1:9 után kérdőszós fordítás (EN „because of what ?”).	itelet_161_240.tsv	
+215	H4100	28	BDB4522	-/4/e	e.	hiba	S4	F	meddig ? mennyi ideig ?	A עַדמָֿה kifejezés (és zárójeles változata) után, az igehelyek előtt kérdőszós glossza (EN „until when ? how long ?”).	itelet_161_240.tsv	
+216	H4116	3	BDB4525	Niph'al/-/-	Niph`al	hiba	S1	C	siettetik = aggódó, megzavart	Az alaklista végén, a „—” után áll a glossza-sor (EN „be hurried = anxious, disturbed”; „hirtelen, elhamarkodott”, „indulatos”).	itelet_161_240.tsv	
+217	H4116	4	BDB4525	Pi'el/-/-	Pi`el	alak_szerkezeti				Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+218	H4191	3	BDB4561	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista (a HU itt csonka, a folytatás a 219. sorban), glossza nélkül; az EN teljes listája is glossza nélküli.	itelet_161_240.tsv	
+219	H4191	4	BDB4561	Qal/1/-	1	hiba	S1	A	meghalni, természetes vagy más okból	A HU-ban az átcsúszott alaklista végén, igehely után áll az „1 meghalni” glossza; az EN ugyanezt mondja („die, of natural or other causes”).	itelet_161_240.tsv	
+220	H4191	8	BDB4561	Qal/1/d	d.	hiba	S2	D	a holtak (bálványok) áldozatai	A מֵתִים זִבְחֵי + Zsolt 106:28 után főnévi fordítás (EN „sacrifices to the dead (idols)”).	itelet_161_240.tsv	
+221	H4191	16	BDB4561	Hiph'il/-/-	Hiph`il	hiba	S7	A	EN: kill, put to death	Az EN-ben az alaklista végén „— kill, put to death” glossza áll, a HU itt csonka, a glossza a 222. sorba csúszott át.	itelet_161_240.tsv	
+222	H4191	17	BDB4561	Hiph'il/1/-	1	kontextusfuggo				A szakasz saját tartalma (EN) használati leírás („absolute…, elsewhere with accusative, subject man”); a HU „megölni, halálra adni” a szülő Hiph`il átcsúszott glosszája.	itelet_161_240.tsv	
+223	H4196	6	BDB2280	-/3/a	a.	kontextusfuggo				A הָעֹלָה מִזְבַּח fordítás nélkül áll, utána tárgyi leírás (akácfából, rézzel bevonva…); az „=” héber kifejezéssel azonosít, nem jelentést ad.	itelet_161_240.tsv	
+224	H4310	3	BDB4615	-/-/a	a.	kontextusfuggo				Használati leírás („a מִי ritkán áll dolgokról”), versfordítás-példákkal, saját glossza nélkül.	itelet_161_240.tsv	
+225	H4325	17	BDB4612	-/4/b	b.	kontextusfuggo				„a kitörő erőről” a szülő átvitt használat körének megnevezése („-ról” használati leírás), nem önálló glossza.	itelet_161_240.tsv	
+226	H4325	18	BDB4612	-/4/c	c.	kontextusfuggo				„a rohanó népekről” használati leírás, nem önálló glossza.	itelet_161_240.tsv	
+227	H4325	20	BDB4612	-/4/e	e.	kontextusfuggo				„(mint ami elfolyik) a szívről félénkségben” használati leírás, nem önálló glossza.	itelet_161_240.tsv	
+228	H4325	23	BDB4612	-/4/h	h.	kontextusfuggo				„a nyugalom és a béke képében” képhasználat-leírás, nem önálló glossza.	itelet_161_240.tsv	
+229	H4325	25	BDB4612	-/4/j	j.	kontextusfuggo				Átvitt használatok felsorolása („a menyasszonyról”, „a saját feleség élvezetéről”, „lopott vizek” szó szerinti fordítás), saját glossza nélkül.	itelet_161_240.tsv	igen
+230	H4390	3	BDB4648	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+231	H4390	12	BDB4648	Pi'el/-/-	Pi`el	alak_szerkezeti				Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+232	H4390	19	BDB4648	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				Az „összecsődülnek ellenem” (EN „mass themselves against me”) egyetlen előfordulás fordítása: véges igés és versfüggő („ellenem”), de BDB-szerűen a törzs glosszája is lehet; a határszabály szerint kétséges. [pontcim-döntés: határeset döntve: személyes tárgyú versfordítás („ellenem”; EN „against me”)]	itelet_161_240.tsv	
+233	H4390	21	BDB9658	Pe'al/-/-	Pe`al	alak_szerkezeti				Egyetlen Pe`al alak igehellyel és „(tárgyesettel)” megjegyzéssel, glossza nélkül.	itelet_161_240.tsv	
+234	H4397	7	BDB4280	-/1/d	d.	hiba	S2	D	Istentől való követ, aki tolmácsként jár el, és kijelenti, ami helyes	A || מֵלִיץ + Jób 33:23 után főnévi glossza (EN „a messenger from God acting as an interpreter”).	itelet_161_240.tsv	igen
+235	H4422	8	BDB4665	Pi'el/-/-	Pi`el	alak_szerkezeti				Pi`el alaklista igehelyekkel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+236	H4422	12	BDB4665	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Két Hiph`il alak igehellyel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+237	H4422	15	BDB4665	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				Két Hithpa`el alak igehellyel, glossza nélkül; EN ugyanígy.	itelet_161_240.tsv	
+238	H4427	5	BDB4672	Hoph'al/-/-	Hoph`al	alak_szerkezeti				Hoph`al alak héber kifejezésben igehellyel, fordítás nélkül; EN ugyanígy.	itelet_161_240.tsv	
+239	H4428	5	BDB4669	-/3/-	3	kontextusfuggo				„a ׳י-ról mint Izráel királyáról” a szülő „király” jelentés használati szűkítése, saját glossza nélkül.	itelet_161_240.tsv	
+240	H4428	8	BDB4669	-/5/a	a.	alak_szerkezeti				Héber kifejezések igehelyekkel és zárójeles referens-megjegyzésekkel („az asszír királyról”), fordítás nélkül; EN ugyanígy.	itelet_161_240.tsv	
+241	H4428	9	BDB4669	-/5/b	b.	alak_szerkezeti				HU és EN is csak héber kifejezések (הַמֶּלֶךְ יְחִי, בירושׁלם מֶלֶךְ) igehelyekkel, fordítás nélkül.	itelet_241_320.tsv	
+242	H4519	3	BDB4731	-/1/-	1	alak_szerkezeti				A HU csak „1”, az EN üres.	itelet_241_320.tsv	
+243	H4519	8	BDB4731	-/3/a	a.	alak_szerkezeti				Csak igehely (Ezsd 10:30), az EN is; a jelentés a szülőben („két férfi, akik idegen feleséget vettek”).	itelet_241_320.tsv	
+244	H4519	9	BDB4731	-/3/b	b.	alak_szerkezeti				Csak igehely (Ezsd 10:33), az EN is; a jelentés a szülőben.	itelet_241_320.tsv	
+245	H4908	6	BDB8678	-/2/b	b.	alak_szerkezeti				Puszta héber kifejezés (שִׁלוֺ מִשְׁכַּן) igehellyel, fordítás nélkül, az EN ugyanígy.	itelet_241_320.tsv	igen
+246	H4931	8	BDB8866	-/4/b	b.	kontextusfuggo				„a lévita szolgálati osztályokról” használati leírás (-ról alak), amely a szülő „szertartási szolgálat” jelentését szűkíti; az EN is „of Levitical divisions”.	itelet_241_320.tsv	
+247	H4941	19	BDB8959	-/6/c	c.	hiba	S2	D	miféle fiú	A meghatározó kifejezés (משׁפט מה) + Bír 13:12 után rövid, nem mondatszerű fordítás áll; EN „what manner of a boy”.	itelet_241_320.tsv	igen
+248	H4994	11	BDB4909	-/4/a	a.	alak_szerkezeti				Csak alakmegjegyzés (összevont אָ֫נָּא), az EN is; saját glossza nincs.	itelet_241_320.tsv	
+249	H5012	3	BDB4929	Niph'al/-/-	Niph`al	alak_szerkezeti				Teljes Niph'al alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.	itelet_241_320.tsv	
+250	H5012	9	BDB4929	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				Hithpa'el alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+251	H5060	3	BDB4976	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+252	H5060	9	BDB4976	Niph'al/-/-	Niph`al	hiba	S1	C	megvertetik, legyőzetik (csatában)	A glossza az alak + Józs 8:15 után áll; EN „be stricken, defeated (in battle)”.	itelet_241_320.tsv	
+253	H5060	10	BDB4976	Niph'al/-/-	Niph`al	alak_szerkezeti				A HU csak „Niph`al” címke, az EN üres; tartalom nélküli sor.	itelet_241_320.tsv	
+254	H5066	11	BDB4983	Hithpa'el/-/-	Hithpa`el	hiba	S2	C		Az egyetlen alak (imperativus) fordítása „jöjjetek közel!” (EN „draw near!”): véges igés, de nem versmondat, a határszabály szerint sem dönthető el, hogy glossza-e; a HU végén ráadásul idegen címszó-utalások (נֵד, נֹד) szivárognak be, amelyek az EN-ben nincsenek. [pontcim-döntés: határeset döntve: puszta imperativus-fordítás bővítmény nélkül, a 428/443 mintájára glossza]	itelet_241_320.tsv	
+255	H5117	3	BDB5049	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel és egy l.-utalással, az EN is csak alakokat ad.	itelet_241_320.tsv	
+256	H5157	3	BDB5109	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+257	H5157	18	BDB5109	Hoph'al/-/-	Hoph`al	hiba	S1	C	birtoklásra kényszerítettem	A glossza az alak + Jób 7:3 után áll; az EN „made to possess” nem mondatszerű glossza (a HU véges igés alakra fordította).	itelet_241_320.tsv	
+258	H5186	3	BDB5153	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	igen
+259	H5186	6	BDB5153	Qal/1/c	c.	kontextusfuggo				Használati leírás a szülő „kifeszíteni a mérőzsinórt” jelentéséhez (עַל-lal, átvitt értelemben a pusztításról, a mesterember méréséről), saját glossza nélkül; EN ugyanígy.	itelet_241_320.tsv	
+260	H5186	13	BDB5153	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	igen
+261	H5193	6	BDB5163	Niph'al/-/-	Niph`al	hiba	S1	C	beültetnek, képletesen, = megalapíttatnak	A glossza az alak + Ézs 40:24 után áll; EN „be planted, figurative, = be established”.	itelet_241_320.tsv	
+262	H5221	5	BDB5192	Pu'al/-/-	Pu`al	hiba	S1	C	leveretni a jégeső által	A glossza az alaklista végén, igehely és „mindkettő:” után áll; EN „be smitten down by the hail”.	itelet_241_320.tsv	
+263	H5221	24	BDB5192	Hoph'al/1/-	1	hiba	S7	A		A HU-sor az előző Hoph'al-alaklista folytatása („1. egyes szám” sorszámnak vágva), az EN viszont más szöveg („= receive a blow Isa 1:5”); a HU és az EN nem ugyanaz a szakasz. [pontcim-döntés: keresztellenőrzési eltérés döntve: az EN-szakasznak saját glosszája van („= receive a blow”), a HU-sor a téves horgony miatt alaklista-maradék]	itelet_241_320.tsv	igen
+264	H5265	3	BDB5243	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+265	H5265	12	BDB5243	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+266	H5337	6	BDB5336	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+267	H5337	9	BDB5336	Pi'el/-/-	Pi`el	alak_szerkezeti				Pi'el alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+268	H5337	12	BDB5336	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.	itelet_241_320.tsv	
+269	H5337	19	BDB5336	Hoph'al/-/-	Hoph`al	hiba	S2	C	mint a tűzből kiragadott üszök	A héber kifejezés + Ámós 4:11 után rövid, nem mondatszerű kifejezés-fordítás áll (EN „as a brand plucked out of the burning”), benne a participium glosszája.	itelet_241_320.tsv	
+270	H5337	20	BDB5336	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				Csak véges igés versfordítás („és levetették ékszereiket”), EN ugyanígy; saját glossza nincs.	itelet_241_320.tsv	
+271	H5414	60	BDB5441	Hoph'al/-/-	Hoph`al	alak_szerkezeti				A HU teljes Hoph'al alaklista glossza nélkül; az EN csonka („(or”), de glosszát nem tartalmaz.	itelet_241_320.tsv	igen
+272	H5414	67	BDB9726	Pe'al/-/-	Pe`al	alak_szerkezeti				Pe'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+273	H5437	11	BDB5475	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel és szövegkritikai megjegyzéssel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+274	H5437	22	BDB5475	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+275	H5437	31	BDB5475	Hoph'al/-/-	Hoph`al	alak_szerkezeti				Hoph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+276	H5439	14	BDB5477	-/2/a	a.	hiba	S6	H	hímnemű értelemben: a körülöttük levők	A glosszák zárójeles/használati előtag után állnak („(a) hímnemű értelemben: a körülöttük levők”, „(b) semleges értelemben: a környező részek”); EN „those round about”, „the parts round about”.	itelet_241_320.tsv	
+277	H5462	3	BDB5498	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+278	H5462	9	BDB5498	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+279	H5462	17	BDB5498	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+280	H5462	23	BDB9733	Pe'al/-/-	Pe`al	kontextusfuggo				Csak véges igés, tárgyas versfordítás („bezárta az oroszlánok száját”, EN „shut the lions' mouth”), külön glossza nélkül.	itelet_241_320.tsv	
+281	H5641	3	BDB5723	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+282	H5641	6	BDB5723	Pi'el/-/-	Pi`el	kontextusfuggo				Csak véges igés versfordítás („gondosan rejtsd el (azaz védd) a számkivetetteket”), EN ugyanígy; külön glossza nincs.	itelet_241_320.tsv	
+283	H5641	7	BDB5723	Pu'al/-/-	Pu`al	hiba	S2	C	gondosan elrejtett szeretet	A héber kifejezés + Péld 27:5 után rövid főnévi kifejezés-fordítás áll; EN „love carefully concealed”.	itelet_241_320.tsv	
+284	H5647	3	BDB5734	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel és gyakorisággal; az EN csonka, de az is csak alakokat ad.	itelet_241_320.tsv	igen
+285	H5647	12	BDB5734	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+286	H5647	17	BDB5734	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel; az EN csonka, de az is csak alakokat ad.	itelet_241_320.tsv	igen
+287	H5704	27	BDB5808	-/-/-	III.	alak_szerkezeti				Alakleírás („a עַד megerősített alakja … a fenti jelentések többségében”), saját jelentés nincs, a jelentés a fenti szakaszokban; EN ugyanígy.	itelet_241_320.tsv	
+288	H5769	7	BDB6119	Hiph'il/-/-	Hiph`il	kontextusfuggo				Használati leírás („megszemélyesített bölcsességéről”, „létezéséről”), amely a szülő „Istenről” ágát folytatja, saját glossza nélkül; a Hiph'il útvonal maga is gyanús (EN-ben nincs törzsjel).	itelet_241_320.tsv	
+289	H5769	9	BDB6119	Hiph'il/-/e	e.	hiba	S2	C	a régi idők évei	A héber kifejezés + Zsolt 77:6 után rövid főnévi fordítás áll, és „= a régi időkben” is; EN „years of ancient times”, „= in olden times”.	itelet_241_320.tsv	
+290	H5771	6	BDB5869	-/1/c	c.	kontextusfuggo				Kifejezéscsoportok felsorolása („a büntetés / a megbocsátás / az elfedés kifejezései”) egyes versrészlet-fordításokkal; egyetlen saját jelentés nem áll elő.	itelet_241_320.tsv	
+291	H5782	8	BDB5914	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+292	H5795	8	BDB6220	-/3/b	b.	kontextusfuggo				Használati leírás („a בְּרִית-ban”), amely a szülő „áldozati állat” jelentését szűkíti, saját glossza nélkül.	itelet_241_320.tsv	
+293	H5795	9	BDB6220	-/3/c	c.	alak_szerkezeti				Puszta héber szó (מֶּסַח) igehelyekkel, fordítás nélkül, az EN ugyanígy.	itelet_241_320.tsv	
+294	H5795	10	BDB6220	-/3/d	d.	alak_szerkezeti				Puszta héber szó (עוֺלָה) igehelyekkel, fordítás nélkül, az EN ugyanígy.	itelet_241_320.tsv	
+295	H5795	11	BDB6220	-/3/e	e.	alak_szerkezeti				Puszta héber kifejezések (שְׁלָמִים זֶבַח, אִשֶּׁה) igehelyekkel, fordítás nélkül, az EN ugyanígy.	itelet_241_320.tsv	
+296	H5795	13	BDB6220	-/4/-	4	hiba	S3	E	= kecskeszőr, mint anyag	Egyenlőségjel utáni glossza a meghatározó szó (עִזִּים) után; EN „= goats' hair, as material”.	itelet_241_320.tsv	
+297	H5800	3	BDB5936	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+298	H5800	27	BDB5936	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+299	H5892	10	BDB6035	-/1/d	d.	hiba	S2	D	királyi városok	A héber kifejezés + Józs 10:2 (JE) után rövid főnévi fordítás áll; EN „royal cities”.	itelet_241_320.tsv	
+300	H5892	13	BDB6035	-/1/g	g.	hiba	S3	E	= Jeruzsálem	Egyenlőségjel utáni egyenértékesítés a meghatározó kifejezés után; EN „= Jerusalem” (referenciális azonosítás, nem a kifejezés fordítása).	itelet_241_320.tsv	
+301	H5892	18	BDB6035	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Csak utalás („l. הֶרֶס”), az EN üres; a Hiph'il útvonal gyanús.	itelet_241_320.tsv	
+302	H5927	3	BDB6068	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+303	H5927	24	BDB6068	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+304	H5927	47	BDB6068	Hoph'al/-/-	Hoph`al	alak_szerkezeti				Csak „perfectum;.; —”, az EN is; tartalom nélküli alakcímke.	itelet_241_320.tsv	
+305	H5927	50	BDB6068	Hoph'al/3/-	3	hiba	S5	G	bemutattatni	A glossza alakcímke („hímnemű egyes szám”) után, a szakasz közepén áll; EN „be offered, of פר”; a HU elején a 2. ponthoz tartozó szöveg is szerepel.	itelet_241_320.tsv	
+306	H5973	26	BDB6145	-/5/b	b.	alak_szerkezeti				Héber versrészletek igehelyekkel, fordítás nélkül, az EN ugyanígy; a jelentés a szülőben (5. a).	itelet_241_320.tsv	
+307	H5975	3	BDB6128	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+308	H5975	42	BDB6128	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+309	H5975	50	BDB6128	Hiph'il/6/a	a.	hiba	S2	D	merev tekintettel nézni	A héber kifejezés + 2Kir 8:11 után igeneves fordítás áll; EN „have a fixed look”.	itelet_241_320.tsv	
+310	H5982	8	BDB6131	-/5/a	5. a.	kontextusfuggo				A héber kifejezés (׳ע בּרזֶל) fordítás nélkül, csak használati megjegyzéssel („a próféta képes kifejezése”); EN „figurative of prophet”.	itelet_241_320.tsv	
+311	H6030	5	BDB6195	Qal/-/-	Qal	alak_szerkezeti				Qal alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+312	H6030	18	BDB6195	Qal/2/a	a.	kontextusfuggo				Igehely és használati megjegyzés („alany: szavak”), amely a szülő jelentését szűkíti, saját glossza nélkül.	itelet_241_320.tsv	
+313	H6031	3	BDB6205	Qal/-/-	Qal	alak_szerkezeti				Egyetlen infinitivus két igehellyel, glossza nélkül, az EN ugyanígy.	itelet_241_320.tsv	
+314	H6031	9	BDB6209	Niph'al/-/-	Niph`al	alak_szerkezeti				Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+315	H6031	17	BDB6209	Pu'al/-/-	Pu`al	alak_szerkezeti				Pu'al alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+316	H6031	20	BDB6209	Hiph'il/-/-	Hiph`il	hiba	S1	C	sanyargat, fegyelmezésben	A glossza az alak + igehelyek (1Kir 8:35; 2Krón 6:26) után áll; EN „afflict, in discipline”.	itelet_241_320.tsv	
+317	H6031	21	BDB6209	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				Hithpa'el alaklista igehelyekkel, az EN is csak alakokat ad.	itelet_241_320.tsv	
+318	H6051	6	BDB6226	-/1/c	c.	kontextusfuggo				A héber kifejezés (עֲנַןבֹּֿקֶר) fordítás nélkül, csak használati leírással („a mulandóság hasonlata”, „a támadás hasonlata”).	itelet_241_320.tsv	
+319	H6083	11	BDB6257	-/1/h	h.	hiba	S6	H	(vas-)érc	A glossza a szakasz elején, zárójeles előtaggal áll, utána még „aranypor”; EN „(iron-) ore”, „gold-dust”.	itelet_241_320.tsv	
+320	H6106	5	BDB6294	-/1/b	b.	hiba	S3	E	= test	Egyenlőségjel utáni glossza (׳ע + בָּשָׂר = test), utána „= testalkat”, „végtagok, tagok”; EN „= body”.	itelet_241_320.tsv	
+321	H6106	6	BDB6294	-/1/c	c.	kontextusfuggo				A HU „(költészetben) a betegség és fájdalom székhelyeként” a szülő „csont” használati köre, saját glossza nélkül (EN ugyanígy: „as seat of disease and pain”).	itelet_321_400.tsv	igen
+322	H6106	7	BDB6294	-/1/d	d.	hiba	S3	E	= egész lényünk	A HU „többes szám, amely az egész személyt képviseli = egész lényünk” egyenlőségjel után kimondja a szakasz saját jelentését (EN „= one's whole being”).	itelet_321_400.tsv	
+323	H6235	6	BDB6441	-/2/a	a.	alak_szerkezeti				A szakasz az עֶ֫שֶׂר alak szerkezeti használatát (nőnemű főnév előtt/után) írja le igehelyekkel; a „= tíz könyök” egy részkifejezés fordítása, nem a szakasz saját glosszája (EN ugyanígy).	itelet_321_400.tsv	
+324	H6235	7	BDB6441	-/2/b	b.	alak_szerkezeti				A szakasz az עֲשָׂרָה alak szerkezeti helyzeteit sorolja (hímnemű főnév előtt/után, főnév elhagyva); a benne álló fordítások részkifejezésekre vonatkoznak, a „tíz” jelentés a szülőé (EN ugyanígy).	itelet_321_400.tsv	
+325	H6235	8	BDB6441	-/2/c	c.	alak_szerkezeti				A szakasz az עֲשֶׂ֫רֶת alak használatát írja le igehelyekkel és szövegkritikai megjegyzéssel; saját glossza nincs (EN ugyanígy).	itelet_321_400.tsv	
+326	H6258	10	BDB6199	-/2/a	a.	alak_szerkezeti				Puszta héber kifejezés (זֶה עַתָּה) utalással és két igehellyel, fordítás nélkül; az EN is csak ezt adja.	itelet_321_400.tsv	
+327	H6258	15	BDB6199	-/2/d	d.	alak_szerkezeti				Puszta héber kifejezés (עתה גם) igehelylistával, fordítás nélkül; az EN is csak ezt adja.	itelet_321_400.tsv	igen
+328	H6285	6	BDB6503	-/2/b	b.	hiba	S2	D	arcának oldala (széle)	A szakaszt meghatározó kifejezés (מָּנָיו מְּאַת 3Móz 13:41) után főnévi fordítás áll (EN „side (border) of his face”); a HU végén a „פאם l. פימה” idegen toldalék.	itelet_321_400.tsv	
+329	H6299	11	BDB6524	Niph'al/-/-	Niph`al	kontextusfuggo				A HU csak versfordítást ad („egyáltalán nem váltatott meg (a szolgaságból)”), saját glossza nincs; az EN csonka („Perfect3feminine singular (+”), de nem tartalmaz glosszát.	itelet_321_400.tsv	
+330	H6299	13	BDB6524	Hiph'il/-/-	Hiph`il	kontextusfuggo				A HU „megváltatja őt” és az EN „he shall let her be ransomed” a 2Móz 21:8 véges igés fordítása, külön glossza nélkül.	itelet_321_400.tsv	
+331	H6299	14	BDB6524	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Alakcímke és utalás („l. Niph`al”), jelentés nélkül; az EN is csak „see”.	itelet_321_400.tsv	
+332	H6310	16	BDB6536	-/6/a	a.	alak_szerkezeti				Héber kifejezés és belső utalás („l. lent d (2)”), fordítás nélkül; az EN csonka („see below”), glosszát nem tartalmaz.	itelet_321_400.tsv	igen
+333	H6311	6	BDB6537	-/2/b	2. b.	alak_szerkezeti				Puszta héber kifejezés (עַדמֹּֿה) egy igehellyel, fordítás nélkül; az EN azonos.	itelet_321_400.tsv	
+334	H6311	8	BDB6537	-/2/d	d.	hiba	S4	F	hol?	A szakaszt meghatározó kérdőszó-kifejezés (אֵיפֹה אֵי) után igehely nélkül áll a fordítás (EN „where ?”).	itelet_321_400.tsv	
+335	H6327	4	BDB6555	Niph'al/-/-	Niph`al	alak_szerkezeti				Teljes Niph`al-alaklista igehelyekkel, „—” zárással; az EN is csak alakokat ad.	itelet_321_400.tsv	
+336	H6327	7	BDB6555	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+337	H6327	11	BDB6555	Hiph'il/1/c	c.	kontextusfuggo				A HU „és kergeti őt” (EN „and drive him”) a Jób 18:11 véges igés versfordítása, szövegkritikai fenntartással, saját glossza nélkül.	itelet_321_400.tsv	
+338	H6327	14	BDB6558	Qal/-/-	Qal	kontextusfuggo				A HU használati leírást („a forrásokról, képletesen az élvezet forrásairól”) és versfordítást („városaim túlcsordulnak jóval”) ad, önálló glossza nélkül (EN ugyanígy).	itelet_321_400.tsv	
+339	H6327	17	BDB6730	Hithpo'el/-/-	Hithpo`el	kontextusfuggo				A HU „és az örök hegyek összetörtek” (EN „were shattered”) a Hab 3:6 versfordítása, saját glossza nélkül.	itelet_321_400.tsv	
+340	H6327	18	BDB6730	Pilpel/-/-	Pilpel	kontextusfuggo				A HU „[Isten] darabokra zúzott engem” (EN „he dashed me in pieces”) a Jób 16:12 véges igés fordítása, saját glossza nélkül.	itelet_321_400.tsv	
+341	H6381	3	BDB6616	Niph'al/-/-	Niph`al	alak_szerkezeti				Teljes Niph`al-alaklista igehelyekkel és nyelvtani hivatkozásokkal; az EN is csak alakokat ad.	itelet_321_400.tsv	
+342	H6381	7	BDB6616	Niph'al/2/-	2	hiba	S5	G	csodálatos dolgok	Az alakcímke („participium főnévként”, ill. „határozószóként”) után a szakasz saját glosszái állnak: „csodálatos dolgok”, „csodálatosan” (EN „marvellous things”, „wondrously”).	itelet_321_400.tsv	
+343	H6381	14	BDB6616	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				A HU „csodálatosnak mutatod magad (megmagyarázhatatlanul cselekszel) ellenem” (EN „thou dost shew thyself marvellous”) véges igés versfordítás, külön glossza nélkül.	itelet_321_400.tsv	
+344	H6419	4	BDB6654	Hithpa'el/-/-	Hithpa`el	alak_szerkezeti				Teljes Hithpa`el-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+345	H6437	3	BDB6679	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+346	H6437	4	BDB6679	Qal/1/-	1	alak_szerkezeti				A HU csak „1”, az EN üres.	itelet_321_400.tsv	
+347	H6437	19	BDB6679	Hoph'al/-/-	Hoph`al	kontextusfuggo				A HU „fordítsatok hátat!” és „amely északnak néz” (EN „be ye turned back!”, „which is faced northward”) véges igés versfordítások, saját glossza nélkül.	itelet_321_400.tsv	
+348	H6440	6	BDB6680	-/1/b	b.	kontextusfuggo				A HU „a ׳י-ról” (EN „of ׳י”) a szülő „arc” jelentés használati köre, saját glossza nélkül.	itelet_321_400.tsv	
+349	H6440	37	BDB6680	-/1/-	1	alak_szerkezeti				Puszta héber kifejezés-címsor (אֶלמְּֿנֵי:) fordítás nélkül; az EN azonos.	itelet_321_400.tsv	
+350	H6440	73	BDB6680	-/8/-	8	alak_szerkezeti				Puszta héber kifejezés-címsor (מֵעַלמְּֿנֵי) fordítás nélkül; az EN azonos.	itelet_321_400.tsv	
+351	H6466	3	BDB6711	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+352	H6471	12	BDB6718	-/3/e	e.	hiba	S2	D	most ... most, egyszer ... máskor	A szakaszt meghatározó kifejezés (מַּעַם ... מָּ֑עַם Péld 7:12) után nem mondatszerű határozói fordítás áll (EN „now ... now, at one time ... at another”).	itelet_321_400.tsv	
+353	H6485	3	BDB6734	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel („— A.” zárással); az EN is csak alakokat ad.	itelet_321_400.tsv	
+354	H6485	24	BDB6734	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+355	H6566	3	BDB6823	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+356	H6566	6	BDB6823	Niph'al/-/-	Niph`al	kontextusfuggo				A HU „szétszóródnak” (EN „they shall be scattered”) az Ez 17:21 véges igés fordítása, a többi szövegkritikai megjegyzés; önálló glossza nincs.	itelet_321_400.tsv	
+357	H6566	7	BDB6823	Pi'el/-/-	Pi`el	alak_szerkezeti				Teljes Pi`el-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+358	H6605	12	BDB6876	Pu'al/-/-	Pu`al	hiba	S2	C	a pecsét vésetével bevésett kövek	A szakaszt meghatározó kifejezés (2Móz 39:9) után rövid, nem mondatszerű főnévi-igeneves fordítás áll (EN „stones engraved with the engravings of signet”).	itelet_321_400.tsv	
+359	H6635	12	BDB6904	-/4/-	4	kontextusfuggo				A HU a צְבָאוֺת isteni névbeli használatát magyarázza („mint a háború Istenéé”, „Izráel csatarendjének Istene” az 1Sám 17:45 alapján), történeti értelmezéssel, önálló glossza nélkül (EN ugyanígy).	itelet_321_400.tsv	igen
+360	H6666	14	BDB6942	-/7/-	7	hiba	S5	G	igazságos tettek	Az alakcímke („többes szám:”) után a szakasz saját glosszája áll (EN „plural righteous acts”).	itelet_321_400.tsv	
+361	H6743	6	BDB7065	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+362	H6743	11	BDB9842	Haph'el/-/-	Haph`el	alak_szerkezeti				Teljes Haph`el-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+363	H6908	6	BDB7286	Niph'al/-/-	Niph`al	alak_szerkezeti				Teljes Niph`al-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+364	H6908	15	BDB7286	Pu'al/-/-	Pu`al	kontextusfuggo				A HU „(מִן -val) Izráel népének földjéről” (EN „of land (for people) of Israel”) használati leírás, saját glossza nélkül.	itelet_321_400.tsv	
+365	H6912	7	BDB7291	Pu'al/-/-	Pu`al	alak_szerkezeti				Alakcímke, héber versrészlet és igehely, fordítás nélkül; az EN azonos.	itelet_321_400.tsv	igen
+366	H6918	6	BDB7323	-/1/c	c.	hiba	S3	E	= isteni név	A szakaszt meghatározó kifejezés (יִשְׂרָאֵל קְדוֺשׁ) után egyenlőségjeles egyenértékesítés áll (EN „= divine name”).	itelet_321_400.tsv	
+367	H6918	11	BDB7323	-/2/d	d.	hiba	S2	D	szent víz	A szakaszt meghatározó kifejezés (קדשׁים מים 4Móz 5:17) után főnévi fordítás áll (EN „holy water”).	itelet_321_400.tsv	
+368	H6921	6	BDB7309	-/2/b	b.	hiba	S3	E	= kelet	A szakaszt meghatározó alak (קָדִ֫ימָה) után egyenlőségjeles glossza áll (EN „= East”).	itelet_321_400.tsv	
+369	H6924	7	BDB7303	-/2/a	a.	hiba	S2	D	ősi hegyek	A szakaszt meghatározó kifejezés (ק ׳הַרְרֵי 5Móz 33:15) után főnévi fordítás áll (EN „ancient mountains”).	itelet_321_400.tsv	
+370	H6963	14	BDB7359	-/2/c	c.	alak_szerkezeti				Héber kifejezések (רַגְלֶיהָ קוֺל, ׳ק (הַ)צְּעָדָה) igehelyekkel, fordítás nélkül, egy rövid „futókról” használati megjegyzéssel; az EN is glossza nélküli.	itelet_321_400.tsv	igen
+371	H6963	16	BDB7359	-/2/e	e.	kontextusfuggo				A HU „szekereké … kerekeké; ostoré” (EN „of chariots … wheels … whip”) a szülő „hang” jelentés használati köre, saját glossza nélkül.	itelet_321_400.tsv	
+372	H6963	26	BDB7359	-/3/a	a.	kontextusfuggo				A HU négy használati kört sorol („emberi tanácsról, parancsról, kérésről”, „hírről”, „kihirdetésről”, eskü), amelyből nem áll elő egyetlen saját glossza (EN ugyanígy).	itelet_321_400.tsv	
+373	H6965	31	BDB7361	Qal/7/i	i.	hiba	S2	D	őt képviseli	A versfordítás („meghalt testvére nevére áll”) mellett a szakasz külön glosszát is kimond, amelyet az EN nem véges alakban ad („represent him”), a 207-es minta szerint.	itelet_321_400.tsv	
+374	H6965	40	BDB7361	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+375	H6965	46	BDB7361	Hiph'il/2/-	2	alak_szerkezeti				A HU csak „2”, az EN üres.	itelet_321_400.tsv	
+376	H6965	61	BDB7361	Hiph'il/6/g	g.	kontextusfuggo				A HU „hogy a halott nevét fenntartsa az örökségén” (EN igeneves „to cause the dead man's name to stand upon his inheritance”) a meghatározó kifejezés fordítása, de hosszú, versre szabott, a HU-ban mellékmondat; a határ szerint sem dönthető el, hogy glossza vagy versfordítás. [pontcim-döntés: határeset döntve: versre szabott mellékmondatos fordítás]	itelet_321_400.tsv	
+377	H6965	81	BDB7372	-/7/a	a.	hiba	S2	D	helyet adni (teret engedni) valakinek	A szakaszt meghatározó kifejezés (מ ׳נָתַן לְ Bír 20:36) után főnévi igeneves fordítás áll (EN „give place (yield ground) to”).	itelet_321_400.tsv	
+378	H6965	84	BDB9856	Pe'al/-/-	Pe`al	alak_szerkezeti				Teljes Pe`al-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+379	H6965	91	BDB9856	Haph'el/-/-	Haph`el	alak_szerkezeti				Teljes Haph`el-alaklista igehelyekkel és nyelvtani hivatkozásokkal; az EN is csak alakokat ad.	itelet_321_400.tsv	
+380	H6965	96	BDB9856	Hoph'al/-/-	Hoph`al	hiba	S1	C	állíttatni	Az alaklista és a Dán 7:4 igehely után főnévi igeneves glossza áll (EN „be made to stand”).	itelet_321_400.tsv	
+381	H6999	5	BDB7407	Pu'al/-/-	Pu`al	hiba	S2	C	mirhával füstölve	A szakaszt meghatározó kifejezés (מְקֻטֶּרֶת Én 3:6) után nem mondatszerű igeneves fordítás áll (EN „fumigated with myrrh”).	itelet_321_400.tsv	
+382	H7023	10	BDB7433	-/2/-	2	kontextusfuggo				A HU „a (templom-)udvar fala … a szőlő fala … a városé” (EN „wall of (temple-)court; of vineyard; of city”) a szülő „fal” jelentés használati köreit sorolja, saját glossza nélkül.	itelet_321_400.tsv	
+383	H7023	13	BDB7433	-/5/-	5	hiba	S2	D	szívem falai	A szakaszt meghatározó kifejezés (לִכִּי קִירוֺת Jer 4:19) után főnévi fordítás áll (EN „walls of my heart”).	itelet_321_400.tsv	
+384	H7043	4	BDB7448	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+385	H7043	16	BDB7448	Pu'al/-/-	Pu`al	kontextusfuggo				A HU csak igehelyenkénti fordításokat ad („halállal átkoztatik”, „átkozott az osztályrészük”, „= akiket ő megátkozott”), a Pu`al saját glosszája nincs kimondva.	itelet_321_400.tsv	igen
+386	H7043	17	BDB7448	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+387	H7043	20	BDB7448	Pilpel/-/-	Pilpel	nem_eldontheto				A HU és az EN egyaránt csonka („Pilpel perfectum 3. hímnemű egyes szám”, ill. „Perfect3masculine singular”), alak és igehely sincs; sérült sorból nem dönthető el, van-e glossza.	itelet_321_400.tsv	
+388	H7069	3	BDB7480	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+389	H7121	3	BDB7550	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel és nyelvtani hivatkozásokkal; az EN is csak alakokat ad.	itelet_321_400.tsv	
+390	H7121	14	BDB7550	Qal/3/c	c.	hiba	S2	D	a földbirtokok fölött kihirdetni (vele) a nevet, birtokot igényelni	A szakaszt meghatározó kifejezés (Zsolt 49:12) után főnévi igeneves glosszák állnak, továbbá „= híressé lenni” és „kihirdetett, azaz híres” (EN „proclaim (with) name …, claim possession”).	itelet_321_400.tsv	
+391	H7121	36	BDB7550	Niph'al/-/-	Niph`al	alak_szerkezeti				Teljes Niph`al-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+392	H7126	16	BDB7558	Niph'al/-/-	Niph`al	kontextusfuggo				A HU „Isten elé (a szentélybe) vitetik” (EN „he shall be brought unto God”) a 2Móz 22:7 véges igés fordítása, saját glossza nélkül.	itelet_321_400.tsv	igen
+393	H7126	17	BDB7558	Pi'el/-/-	Pi`el	hiba	S7	A	EN: cause to approach, bring near	A HU csonka („Pi`el perfectum”), az EN viszont a teljes alaklista után kimondja a Pi`el glosszáját.	itelet_321_400.tsv	
+394	H7126	18	BDB7558	Pi'el/1/-	1	kontextusfuggo				A HU a Pi`el-alaklista elcsúszott töredéke („1. egyes szám קֵרַכְתִּי …”), az EN viszont az 1. jelentés szövege („in space … = receive”); a kettő nem ugyanaz a szakasz. [pontcim-döntés: határeset döntve: az EN-szakasz saját tartalma használati leírás; a HU-sor téves horgony miatt alaklista-maradék]	itelet_321_400.tsv	
+395	H7126	21	BDB7558	Hiph'il/-/-	Hiph`il	alak_szerkezeti				Teljes Hiph`il-alaklista igehelyekkel; az EN is csak alakokat ad.	itelet_321_400.tsv	
+396	H7130	3	BDB7566	-/1/-	1	alak_szerkezeti				A HU csak „1”, az EN üres.	itelet_321_400.tsv	
+397	H7161	6	BDB7597	-/1/d	d.	kontextusfuggo				A HU csak a héber kifejezést és egy magyarázó zárójelet ad („az agyarak ívelt alakjáról”); a jelentés (agyar) csak értelmezéssel nyerhető ki (EN ugyanígy).	itelet_321_400.tsv	
+398	H7235	25	BDB7714	Qal/-/-	Qal	hiba	S2	C	íjjal lövő	A szakaszt meghatározó kifejezés (קַשָּׁ֑ת רֹבֶה 1Móz 21:20) és a szövegjavítás után nem mondatszerű igeneves fordítás áll (EN „one shooting the bow”); a HU végén a következő szócikk toldaléka.	itelet_321_400.tsv	
+399	H7291	3	BDB7775	Qal/-/-	Qal	alak_szerkezeti				Teljes Qal-alaklista igehelyekkel és nyelvtani hivatkozásokkal; az EN is csak alakokat ad.	itelet_321_400.tsv	
+400	H7291	15	BDB7775	Pu'al/-/-	Pu`al	kontextusfuggo				A HU „elűzik, mint a hegyek pelyváját” (EN „it shall be chased away”) az Ézs 17:13 véges igés fordítása, saját glossza nélkül.	itelet_321_400.tsv	
+401	H7307	4	BDB7797	-/1/a	a.	hiba	S2	D	szájának lehelete	HU: a szakaszt nyitó héber kifejezés + Jób 15:30 után rövid főnévi fordítás áll („szájának lehelete”, EN „breath of his mouth”), a többi tétel ennek használati köre.	itelet_401_478.tsv	igen
+402	H7311	11	BDB7803	Po'el/-/-	Po`el	alak_szerkezeti				HU: csak Po`el alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.	itelet_401_478.tsv	
+403	H7311	22	BDB7803	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: teljes Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+404	H7311	36	BDB7803	Hithpo'lel/-/-	Hithpo`lel	kontextusfuggo				HU: csak versfordítások véges igével („és felmagasztalja és felnagyítja magát…”, „felemelkedem”), saját glossza nélkül; EN ugyanígy.	itelet_401_478.tsv	
+405	H7350	6	BDB7885	-/2/-	2.	alak_szerkezeti				HU: „2. hímnemű főnév mindig egyes számban:” csak nyelvtani címke; EN ugyanígy.	itelet_401_478.tsv	
+406	H7364	3	BDB7880	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+407	H7364	6	BDB7880	Pu'al/-/-	Pu`al	hiba	S1	C	megmosatott	HU: az alak + Péld 30:12 után egyszavas jelentés áll („megmosatott”, EN „be washed”), nem mondatszerű fordítás.	itelet_401_478.tsv	
+408	H7364	7	BDB7880	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				HU: csak versfordítás („ha hóban mosakodnám”); EN „if I washed myself in snow” ugyanígy.	itelet_401_478.tsv	
+409	H7378	11	BDB7897	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU: csak a „Hiph`il” címke, EN üres; nincs saját szöveg.	itelet_401_478.tsv	
+410	H7392	3	BDB7918	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+411	H7392	8	BDB7918	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+412	H7462	3	BDB7994	Qal/-/-	Qal	alak_szerkezeti				HU: Qal alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.	itelet_401_478.tsv	
+413	H7462	18	BDB7994	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU: „Zsolt 78:72 van d. H., l. fent 1c” csak utalás; EN ugyanígy.	itelet_401_478.tsv	
+414	H7489	3	BDB8035	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+415	H7489	9	BDB8035	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+416	H7489	19	BDB8036	Hithpo'el/-/-	Hithpo`el	nem_eldontheto				HU és EN egyaránt a „perfectum 3. nőnemű egyes szám +” ponton megszakad (sérült szakasz), így nem dönthető el, volt-e glossza.	itelet_401_478.tsv	
+417	H7592	17	BDB9922	Pe'al/-/-	Pe`al	alak_szerkezeti				HU és EN: Pe`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+418	H7604	3	BDB8381	Qal/-/-	Qal	kontextusfuggo				HU: csak versfordítás véges igés mondattal („a legkisebb még megvan”); EN ugyanígy.	itelet_401_478.tsv	
+419	H7604	4	BDB8381	Niph'al/-/-	Niph`al	alak_szerkezeti				HU és EN: Niph`al alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül.	itelet_401_478.tsv	
+420	H7604	7	BDB8381	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+421	H7637	4	BDB8427	-/1/-	1.	kontextusfuggo				HU: a hímnemű használat jelzett főnevei („7. nap”, „hónap”, „sors”) a szülő „hetedik” jelentés használati köre, saját glossza nélkül.	itelet_401_478.tsv	
+422	H7637	5	BDB8427	-/2/-	2.	kontextusfuggo				HU: a nőnemű használat jelzett főnevei („7. év”, „szombat”, „idő”) a szülő „hetedik” jelentés használati köre, saját glossza nélkül.	itelet_401_478.tsv	
+423	H7650	9	BDB8431	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU: Hiph`il alaklista igehelyekkel; az EN (csonka) is csak alakokat ad.	itelet_401_478.tsv	igen
+424	H7676	11	BDB8453	-/5/-	5	hiba	S3	E	= a szombatévben termő (magától növekvő) termés	HU: a szakaszt meghatározó kifejezés + igehely után „=” utáni főnévi glossza; EN „= produce in sabbath year”.	itelet_401_478.tsv	
+425	H7760	4	BDB8185	Qal/-/-	Qal	hiba	S7	A	EN: put, set (often || נָתַן	HU: az alaklista a 3. többes számnál megszakad; az EN a teljes alaklista után „— put, set” glosszát ad, ez a HU-ból hiányzik.	itelet_401_478.tsv	
+426	H7760	35	BDB9915	Pe'al/-/-	Pe`al	alak_szerkezeti				HU és EN: Pe`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+427	H7760	39	BDB9915	Pe'il/-/-	Pe`il	kontextusfuggo				HU: csak versfordítás véges igés mondattal („általam rendelet adatik ki”); EN „from me a decree is made” ugyanígy.	itelet_401_478.tsv	
+428	H7812	3	BDB8581	Qal/-/-	Qal	hiba	S1	C	hajolj le	HU: az egyetlen alak + Ézs 51:23 után rövid, nem mondatszerű jelentés („hajolj le”, EN „bow down”), amely a törzs egyetlen glosszája.	itelet_401_478.tsv	
+429	H7819	8	BDB8587	Niph'al/-/-	Niph`al	hiba	S1	C	leölik	HU: az alakok + igehely után rövid jelentés használati megszorítással („élelemnek leölik”, „leölik, az áldozatról”; EN „be slaughtered”, „be slain”).	itelet_401_478.tsv	
+430	H7843	4	BDB8615	Pi'el/-/-	Pi`el	alak_szerkezeti				HU és EN: Pi`el alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	igen
+431	H7843	7	BDB8615	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+432	H7911	3	BDB8660	Qal/-/-	Qal	hiba	S7	A	EN: forget	HU: az alaklista a 2. nőnemű egyes számnál megszakad; az EN a lista végén „— forget:” glosszát ad, ez a HU-ból hiányzik.	itelet_401_478.tsv	
+433	H7911	15	BDB8660	Hiph'il/-/-	Hiph`il	kontextusfuggo				HU: csak versfordítás véges igés mellékmondattal („hogy elfeledtesse népemmel nevemet”); EN ugyanígy.	itelet_401_478.tsv	
+434	H7911	16	BDB8660	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				HU: csak versfordítás véges igés mondattal („elfelejtették őket a városban”); EN ugyanígy.	itelet_401_478.tsv	
+435	H7919	3	BDB8239	Qal/-/-	Qal	hiba	S1	C	okos, megfontolt lenni	HU: az alak + 1Sám 18:30 után igeneves glossza („okos, megfontolt lenni”), alternatív értelmezéssel („boldogul”); EN „be prudent, circumspect”.	itelet_401_478.tsv	
+436	H7919	4	BDB8239	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista, végén csak a megjegyzés, hogy a jelentések nehezen osztályozhatók; saját glossza nincs.	itelet_401_478.tsv	igen
+437	H7931	3	BDB8675	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel és szövegkritikai megjegyzéssel, glossza nélkül.	itelet_401_478.tsv	
+438	H7931	15	BDB8675	Pi'el/-/-	Pi`el	alak_szerkezeti				HU: csonka alaklista; az EN teljes alaklistája sem ad glosszát.	itelet_401_478.tsv	
+439	H7931	18	BDB8675	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+440	H7999	3	BDB8733	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+441	H7999	6	BDB8733	Pi'el/-/-	Pi`el	alak_szerkezeti				HU és EN: Pi`el alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+442	H7999	12	BDB8733	Pu'al/-/-	Pu`al	alak_szerkezeti				HU és EN: Pu`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+443	H7999	18	BDB8736	Qal/-/-	Qal	hiba	S1	C	légy békében (szövetségben)	HU: az alak + Jób 22:21 után rövid, nem mondatszerű jelentés („légy békében (szövetségben)”, EN „be at peace”), továbbá „szövetségesem, barátom”.	itelet_401_478.tsv	
+444	H7999	19	BDB8736	Pu'al/-/-	Pu`al	hiba	S1	C	békeszövetségben álló	HU: az alak + Ézs 42:19 után igeneves glossza („békeszövetségben álló”, EN „one in covenant of peace”), utána alternatív olvasatok.	itelet_401_478.tsv	
+445	H7999	20	BDB8736	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+446	H7999	23	BDB8736	Hoph'al/-/-	Hoph`al	hiba	S1	C	békében él valakivel	HU: az alak + Jób 5:23 után rövid jelentés vonzattal („békében él valakivel, לְ”), EN „live in peace with”.	itelet_401_478.tsv	
+447	H8034	3	BDB8776	-/1/-	1	kontextusfuggo				HU: a szülő „név” jelentés használati köre („folyóé”, „állatoké”, „városé”), saját glossza nélkül.	itelet_401_478.tsv	
+448	H8085	3	BDB8819	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+449	H8085	22	BDB8819	Qal/2/a	a.	kontextusfuggo				HU: vonzatleírás („tárgyesettel… rendszerint a kegy mellékgondolatával”), a szülő „hallani” (Isten alannyal) jelentését szűkíti, saját glossza nélkül.	itelet_401_478.tsv	
+450	H8085	26	BDB8819	Qal/2/e	e.	hiba	S3	E	= meghallgatni (és teljesíteni)	HU: a szakaszt meghatározó kifejezés után „=” utáni igeneves glossza; EN „= hear (and grant)”; a HU végére az f. szakasz eleje is becsúszott.	itelet_401_478.tsv	
+451	H8085	30	BDB8819	Niph'al/-/-	Niph`al	alak_szerkezeti				HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+452	H8085	37	BDB8819	Pi'el/-/-	Pi`el	kontextusfuggo				HU: csak versfordítás véges igés mondattal („hallatott a néppel…, azaz összegyűjtötte őket”); EN ugyanígy.	itelet_401_478.tsv	
+453	H8085	38	BDB8819	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+454	H8104	3	BDB8848	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista, végén csak szinonima-utalás; glossza nincs.	itelet_401_478.tsv	
+455	H8104	20	BDB8848	Niph'al/-/-	Niph`al	alak_szerkezeti				HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+456	H8104	25	BDB8848	Pi'el/-/-	Pi`el	kontextusfuggo				HU: csak versfordítás véges igés mellékmondattal („akik hamis hiábavalóságokra ügyelnek”); EN ugyanígy.	itelet_401_478.tsv	
+457	H8104	26	BDB8848	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				HU: versfordítás („megőriztem magamat stb.”) és szövegkritikai olvasat („megtartod, követed”), saját glossza nélkül.	itelet_401_478.tsv	igen
+458	H8199	3	BDB8955	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+459	H8199	15	BDB8955	Niph'al/-/-	Niph`al	alak_szerkezeti				HU és EN: Niph`al alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+460	H8210	3	BDB8962	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+461	H8210	7	BDB8962	Qal/1/a	a.	alak_szerkezeti				HU: héber tárgyszó igehelyekkel, fordítás nélkül; EN ugyanígy.	itelet_401_478.tsv	
+462	H8210	13	BDB8962	Hithpa'el/-/-	Hithpa`el	kontextusfuggo				HU: versfordítások („lelkem kiárad rajtam”, „kilehelik lelküket”) és képhasználati megjegyzés, saját glossza nélkül.	itelet_401_478.tsv	igen
+463	H8248	6	BDB9001	Pu'al/-/-	Pu`al	kontextusfuggo				HU: csak versfordítás véges igés mondattal („csontjainak velője meg van öntözve”), majd utalás; EN ugyanígy.	itelet_401_478.tsv	
+464	H8313	8	BDB8331	Pi'el/-/-	Pi`el	hiba	S1	C	az ő égetője	HU: az alak + Ámós 6:10 után főnévi glossza („az ő égetője”, EN „his burner”); az utána következő alternatívák a vonatkoztatást vitatják, nem a glosszát.	itelet_401_478.tsv	
+465	H8354	3	BDB9072	Qal/-/-	Qal	alak_szerkezeti				HU: csonka alaklista; az EN teljes alaklistája sem ad glosszát.	itelet_401_478.tsv	
+466	H8478	21	BDB9138	-/3/b	b.	alak_szerkezeti				HU: héber kötőszói kifejezés igehelyekkel és szövegkritikai megjegyzéssel, fordítás nélkül; EN ugyanígy.	itelet_401_478.tsv	
+467	H8478	27	BDB9138	-/2/-	2	nem_eldontheto				HU és EN: csak a héber összetétel és egy görög egyenértékes („= ὑπ’ ἐκ”), magyar vagy angol glossza nélkül; nem dönthető el, hogy a görög egyenértékes címbe való glossza-e.	itelet_401_478.tsv	
+468	H8548	9	BDB4540	-/2/c	c.	hiba	S3	E	= napi (reggeli és esti) égőáldozat	HU: a szakaszt meghatározó kifejezés után „=” utáni főnévi glossza; EN „= daily (morning and evening) burnt-offering”.	itelet_401_478.tsv	igen
+469	H8552	3	BDB9189	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+470	H8552	11	BDB9189	Hiph'il/-/-	Hiph`il	alak_szerkezeti				HU és EN: Hiph`il alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+471	H8552	18	BDB9189	Hithpa'el/-/-	Hithpa`el	hiba	S1	C	egyenesen bánik valakivel	HU: az alak + igehely után igei glossza vonzattal („a עִם szóval egyenesen bánik valakivel”), EN „deal in integrity with”.	itelet_401_478.tsv	
+472	H8605	5	BDB6655	-/1/c	c.	alak_szerkezeti				HU: héber szerkezetek és vonzatok igehelyekkel, fordítás nélkül; EN ugyanígy.	itelet_401_478.tsv	
+473	H8605	6	BDB6655	-/1/d	d.	hiba	S2	D	imádság háza (templom)	HU: a szakaszt meghatározó kifejezés + Ézs 56:7 után főnévi glossza; EN „house of prayer (temple)”.	itelet_401_478.tsv	
+474	H8610	3	BDB9234	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	igen
+475	H8628	3	BDB9238	Qal/-/-	Qal	alak_szerkezeti				HU és EN: Qal alaklista igehelyekkel, glossza nélkül.	itelet_401_478.tsv	
+476	H8628	7	BDB9238	Niph'al/-/-	Niph`al	nem_eldontheto				HU és EN egyaránt a „imperfectum 3. hímnemű egyes szám” ponton megszakad (sérült szakasz), így nem dönthető el, volt-e glossza.	itelet_401_478.tsv	
+477	H9003	46	BDB871	-/-/-	IV.	alak_szerkezeti				HU: bevezető fejszakasz („bizonyos igecsoportokkal is használatos… tudniillik”), saját jelentés nélkül, a jelentés az alszakaszokban áll; EN ugyanígy.	itelet_401_478.tsv	
+478	H9004	11	BDB3870	-/2/-	2	hiba	S7	B	EN: repeated, כְּכְּ, to signify the completeness of the correspondency between two objects	HU sérült („2 R. n.”), az EN kimondja a megismételt elöljáró jelentését (a két tárgy közti megfelelés teljessége), ez a HU-ból hiányzik.	itelet_401_478.tsv	

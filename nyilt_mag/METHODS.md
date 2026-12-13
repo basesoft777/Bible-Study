@@ -57,7 +57,7 @@ candidate goes into `elofordulasok.tsv`, the rationale of the decision into `bee
 A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (65 reasons) and a rationale.
 
 Of the exclusion rows, 456 concern a single passage each. 128 rows are summary rows: each stands for
-a group whose verses were all rejected for the same reason. The 4,139 verses of the groups are listed in
+a group whose verses were all rejected for the same reason. The 4,135 verses of the groups are listed in
 `kizaras_csoportok.tsv`, and the rationale of the summary row applies to every verse of the group.
 
 If a search is empty, the result stays empty: a gap is not filled with weak or associative material. Candidates not
@@ -125,7 +125,7 @@ Column names and values are Hungarian; English parallel columns stand next to th
 - **Closed values:** next to every closed-vocabulary column, `…_en`, with the edited English label of the codebook.
 - **Free text** (rationale, function, the definition of the motif, the decision log): an `…_en` parallel field, a
   **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`). The `forditas_modja` column of the row names the model and states any gap
-  (the translation is missing wholly or in part in 480 rows).
+  (the translation is missing wholly or in part in 482 rows).
 
 ## 9. Licence filtering
 

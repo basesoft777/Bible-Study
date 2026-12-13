@@ -1,0 +1,24 @@
+lap	gorog	sor_alak	jelolt_H	jeloltlistan(B28_tobb_B15)	b15_sorok	macula_tokenpar	H_Greek_lista_tartalmazza_G_lemmat	arami	tanu
+HAMART-001	G1311	סוּת	H5496	False	1	0	True	False	csak_visszirany	sor_nincs_a_jelolt_listan
+HAMART-001	G1311	סוּת	H5497	False	1	0	False	False	nincs	sor_nincs_a_jelolt_listan
+HAMART-001	G1311	שָׁמֵם	H8074	True	2	0	True	False	csak_visszirany	sor_a_jelolt_listan
+HAMART-001	G1311	שָׁמֵם	H8076	False	1	0	False	False	nincs	sor_a_jelolt_listan
+HAMART-001	G2671	**אָלָה** *(a motívum szava)*	H0421	False	1	0	False	False	nincs	sor_nincs_a_jelolt_listan
+HAMART-001	G2671	**אָלָה** *(a motívum szava)*	H0422	False	1	0	False	False	nincs	sor_nincs_a_jelolt_listan
+HAMART-001	G2671	**אָלָה** *(a motívum szava)*	H0423	False	1	2	False	False	macula	sor_nincs_a_jelolt_listan
+ISTENTISZT-001	G1941	**קָרָא** *(a motívum szava)*	H7121	True	4	67	True	False	macula	sor_a_jelolt_listan
+ISTENTISZT-001	G1941	**קָרָא** *(a motívum szava)*	H7122	True	3	2	False	False	macula	sor_a_jelolt_listan
+ISTENTISZT-001	G1941	שׂוּם	H7760	True	8	0	True	False	csak_visszirany	sor_a_jelolt_listan
+ISTENTISZT-001	G1941	שׂוּם	H7761	True	3	0	False	True	nincs	sor_a_jelolt_listan
+ANTROP-001	G4151	רוּחַ	H7306	False	1	0	False	False	nincs	sor_a_jelolt_listan
+ANTROP-001	G4151	רוּחַ	H7307	True	4	259	True	False	macula	sor_a_jelolt_listan
+ANTROP-001	G4151	רוּחַ	H7308	False	1	2	False	True	macula	sor_a_jelolt_listan
+ANTROP-001	G5590	אִישׁ	H0376	True	3	1	True	False	macula	sor_a_jelolt_listan
+ANTROP-001	G5590	אִישׁ	H0377	False	1	0	False	False	nincs	sor_a_jelolt_listan
+ANTROP-001	G5590	**חַי** *(a motívum szava)*	H2416	True	5	3	True	False	macula	sor_a_jelolt_listan
+ANTROP-001	G5590	**חַי** *(a motívum szava)*	H2417	False	1	0	False	True	nincs	sor_a_jelolt_listan
+ANTROP-001	G5590	לֵב	H3820	True	2	3	True	False	macula	sor_a_jelolt_listan
+ANTROP-001	G5590	לֵב	H3821	False	1	0	False	True	nincs	sor_a_jelolt_listan
+ANTROP-001	G5590	רוּחַ	H7306	False	1	0	False	False	nincs	sor_a_jelolt_listan
+ANTROP-001	G5590	רוּחַ	H7307	True	4	0	True	False	csak_visszirany	sor_a_jelolt_listan
+ANTROP-001	G5590	רוּחַ	H7308	False	1	0	False	True	nincs	sor_a_jelolt_listan

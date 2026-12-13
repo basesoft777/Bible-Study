@@ -2852,16 +2852,12 @@ def szabaly50_bdb_rokon_kieses(adat_dir):
 # minden elutasított és nyitott előfordulás-jelöltet besorol, és a forráscsoportja a régi besorolóéval
 # (`szerep_kizart.jeloles_oka`) egyezik — a régi generátor archiválásáig a kettő egy szabályt követ (az integrátor,
 # 2026-12-03). Az ismert eltérés pontos (id, igehely) lista: ha eleme már nem bukik, a lista elavult (SÉRTÉS).
-# DT1028 (5): a TEREMT-002 `scan H8414` sorai proveniencia (`scope=`) nélkül állnak, a korpuszuk nem állapítható meg;
-# az integrátor döntése (2026-12-03): adat, nem generátor; ismert eltérésként marad (naplok/F241r_jelentes.md).
+# DT1028 (5): a TEREMT-002 `scan H8414` sorai proveniencia (`scope=`) nélkül álltak; az F241-D20 csapat-ág
+# (f1c671c69) a tényleges lekerdez.py-futás proveniencia-sorát pótolta, a 16 sor már nem bukik, ezért kikerült a listából.
 # DT-F241rc: a KIRALY-001 két `nevesített tanító` sora: az új besorolóban a tanítói ág nincs (a nevesített tanítói
 # rész 2026-11-08 óta nincs a lapon, DT643), a régi `jeloles_oka` ága a régi generátor archiválásáig marad.
-BESOROLAS_ISMERT_ELTERES = frozenset([('TEREMT-002', h) for h in (
-    '1Sám 12:21', 'Jób 6:18', 'Jób 12:24', 'Jób 26:7', 'Zsolt 107:40', 'Ézs 24:10', 'Ézs 29:21',
-    'Ézs 40:17', 'Ézs 40:23', 'Ézs 41:29', 'Ézs 44:9', 'Ézs 45:18', 'Ézs 45:19', 'Ézs 49:4', 'Ézs 59:4',
-    '5Móz 32:10')] + [('KIRALY-001', '1Móz 14:22'), ('KIRALY-001', '1Móz 14:23')])
-BESOROLAS_ELTERES_OKA = {'TEREMT-002': 'DT1028 (5): proveniencia nélküli adat',
-                         'KIRALY-001': 'a nevesített tanítói ág nincs az új besorolóban (a szerkesztő, 2026-12-03)'}
+BESOROLAS_ISMERT_ELTERES = frozenset([('KIRALY-001', '1Móz 14:22'), ('KIRALY-001', '1Móz 14:23')])
+BESOROLAS_ELTERES_OKA = {'KIRALY-001': 'a nevesített tanítói ág nincs az új besorolóban (a szerkesztő, 2026-12-03)'}
 
 
 def besorolas_elteresek(b, sorok, ismert=BESOROLAS_ISMERT_ELTERES):

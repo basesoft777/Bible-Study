@@ -1,0 +1,74 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+U74	H1992	13	kontextusfuggo			Csak versfordítás személyes névmással (HU „mert restek ők”, EN „for they are idle”), saját glossza nincs.
+U75	H1992	14	kontextusfuggo			Versfordítások névmással (HU „az enyéim ők”, EN „they are mine”, „where were they?”), glossza nincs.
+U76	H1992	16	alak_szerkezeti			Csak héber kifejezés és igehely, szövegkritikai megjegyzés („valószínűleg romlott”), fordítás sincs HU-ban, sincs EN-ben.
+U77	H1992	17	kontextusfuggo			Versfordítás alannyal és névmással (HU „négy dolog az”, EN „four things are they”), glossza nincs.
+U78	H1992	18	kontextusfuggo			Mondatszerű kérdő versfordítás (HU „Mik ők — ez a hét bárány?”, EN „What are they”), glossza nincs.
+U79	H1992	24	kontextusfuggo			A „még annyit és még annyit” a versfordítás („Jahve tegyen a néphez…”) része, az EN is mondatba ágyazott („Yahweh add to the people… the like of themselves”); határeset.
+U80	H2005	5	kontextusfuggo			Versfordítások („íme, az ember olyan lett…”, EN „behold the man is become…”) és használati leírás; a „csaknem = igen” egyetlen igehely árnyalata, nem a szakasz glosszája; határeset.
+U81	H2015	3	alak_szerkezeti			Csak morfológiai alaklista igehelyekkel és gyakorisággal; az EN is csak alakokat ad.
+U82	H2015	11	alak_szerkezeti			Csak alaklista igehelyekkel; sem HU, sem EN nem mond jelentést.
+U83	H2026	3	alak_szerkezeti			Csak alaklista igehelyekkel és gyakorisággal; EN ugyanígy.
+U84	H2063	18	kontextusfuggo			Kérdő versfordítások alannyal („Ki a dicsőség királya?”, EN „Who is the king of glory?”), a „Ki ez . . . fordítás” megjegyzés mondatszerű; határeset.
+U85	H2063	20	kontextusfuggo			Alternatív mondatszerű fordítások („Mit tettél hát?” vagy „mi ez, (amit) tettél?”), EN „Either What, now, hast thou done?” névmással; nem egyetlen glossza.
+U86	H2063	22	kontextusfuggo			Mondatszerű versfordítás („Te vagy-e Aszáél?”, EN „Art thou Asahel?”), glossza nincs.
+U87	H2063	24	hiba	S2	éppen most	A „זֶה עַתָּה” kifejezés határozói fordítása igehely után („2Kir 5:22 éppen most”, EN „just now”) a mondatszerű „most tudom, hogy” mellett külön áll.
+U88	H2063	30	hiba	S4	így meg így	A „וְכָזֶה כָּזֹה” héber kifejezés határozói fordítása igehely előtt („így meg így”, EN „thus and thus”).
+U89	H2077	6	alak_szerkezeti			Csak alszakaszokat bevezető mondat („többféle fajtája van… :”), jelentést nem mond; a jelentés a szülőben és az alszakaszokban áll; határeset.
+U90	H2077	11	kontextusfuggo			Rituális használat hosszú leírása („H és P rituáléjában… a שׁלמים határozza meg”), saját glossza nélkül.
+U91	H2077	13	kontextusfuggo			A זֶבַח-hoz tartozó igék használati leírása („rendszerint זָבַח, de másokat is találunk”), saját jelentés nélkül.
+U92	H2114	10	hiba	S1	elidegenedik	A Niph`al alaklista és igehelyek után áll a glossza („elidegenedik Ézs 1:4”), EN „be estranged” nem véges.
+U93	H2142	3	alak_szerkezeti			Csak teljes alaklista igehelyekkel; EN ugyanígy.
+U94	H2145	5	alak_szerkezeti			Héber kifejezés és igehelyek fordítás nélkül („kifejezésben Bír 21:12”), EN ugyanígy.
+U95	H2181	8	kontextusfuggo			Versfordítás („nem történt paráználkodás (utánad járva)”, EN „fornication was not done (in going) after thee”) névmással, csak a versre szabva.
+U96	H2199	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U97	H2199	11	hiba	S1	egybehívatik = hadi szolgálatra hívatik	Az alaklista „—” jele után áll a glossza („egybehívatik”), EN „be called together = be called out for military service”.
+U98	H2233	11	kontextusfuggo			Vitatott olvasatok és értelmezések („a termés biztonság” vagy „a béke növekedése”) és az igék használata, nem egyetlen jelentés.
+U99	H2308	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U100	H2342	4	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U101	H2342	19	hiba	S2	gyötrelmet okoz	A Hiph`il alak és igehely után áll a glossza („Zsolt 29:8 … gyötrelmet okoz”), EN „cause to be an anguish” nem véges.
+U102	H2342	21	hiba	S4	forgó	A participium héber alakja után közvetlenül áll a glossza („מִתְחוֺלֵל forgó”), EN „whirling”.
+U103	H2342	23	hiba	S2	várj sóvárogva	A bővítmény nélküli imperativus-fordítás az alak és igehely után áll („Zsolt 37:7 várj sóvárogva”), EN „wait longingly”.
+U104	H2421	4	alak_szerkezeti			Csak alaklista igehelyekkel és grammatikai megjegyzésekkel; EN ugyanígy.
+U105	H2490	3	kontextusfuggo			Két versfordítás birtokos névmással („a szívem átdöfött (megsebzett) bennem”, EN „my heart is pierced”), saját glossza nélkül.
+U106	H2490	6	hiba	S4	karddal átdöfött	A héber kifejezés nem véges főnévi/igeneves fordítása igehely előtt („חֶרֶב מְחֻלֲלֵי karddal átdöfött”, EN „pierced by the sword”).
+U107	H2490	11	hiba	S4	táncosok	A Polel participium glosszája („az 1. חוּל táncosok”, EN „dancers”).
+U108	H2505	17	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U109	H2505	22	hiba	S5	felosztatik, a földről	Az alaklista után pontosvesszővel áll a glossza („felosztatik, a földről”), EN „be divided, of land”.
+U110	H2505	23	kontextusfuggo			Versre szabott fordítás visszaható névmással („felosztják (a földet) egymás között”, EN „divide (land) among themselves”); határeset.
+U111	H2534	12	kontextusfuggo			Igék és fordulatok használati felsorolása, nincs egyetlen glossza; a HU „2. a.:” eleje és az EN „c.:” eleje eltér, az EN-szakasz dönt (téves horgony).
+U112	H2583	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U113	H2603	12	hiba	S1	megkönyörülnek rajtad	Az alak és igehely után áll a glossza, EN „be pitied” nem véges; a vitatott „sóhajtást fejez ki” olvasat mellett; határeset.
+U114	H2706	13	hiba	S5	rendelkezések, egy törvény előírásai	A „többes szám חֻקִּים” alakcímke után áll a glossza, EN „enactments, statutes of a law”.
+U115	H2734	8	alak_szerkezeti			Héber kifejezések és igehelyek fordítás nélkül („׳ח אף 2Móz 22:23; … בְּ szóval …”), EN ugyanígy.
+U116	H2734	11	hiba	S1	haragszik valakire	Az alak és igehely után áll a glossza, EN „be angry with” nem véges.
+U117	H2734	12	kontextusfuggo			Versfordítások és szövegkritika („buzgalomtól égett (?)”, „haragját fellobbantotta ellenem”), EN „and kindled his anger against me” névmással.
+U118	H2734	13	hiba	S2	felhevül bosszúságában	Az alak és igehelyek után áll a glossza, EN „heat oneself in vexation” általános visszaható, nem véges; határeset.
+U119	H2790	14	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U120	H2891	14	hiba	S4	meg nem tisztított föld	A participiumos héber kifejezés nem véges főnévi fordítása igehely előtt („מְטֹהָרָה לֹא אֶרֶץ meg nem tisztított föld”, EN „a land not cleansed”); mellette vitatott olvasat; határeset.
+U121	H3001	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U122	H3034	4	hiba	S4	nyilat lő rá	A héber kifejezés után, igehely előtt áll a glossza, EN „shoot (arrows) at” nem véges, alanytalan.
+U123	H3034	6	alak_szerkezeti			Csak alaklista igehelyekkel; a zárójeles utalás más igére vonatkozik.
+U124	H3045	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U125	H3045	7	hiba	S4	ismerd fel és lásd	A bővítmény nélküli imperativus-fordítások a héber kifejezés után állnak („וראה דע ismerd fel és lásd”, EN „perceive and see”).
+U126	H3045	20	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U127	H3045	26	hiba	S4	tudatni, utána 2 tárgyeset	A héber kifejezés után áll a glossza, EN „cause to know, followed by 2 accusative”.
+U128	H3045	30	hiba	S1	tudtul adni, kijelenteni, dologra vonatkozó tárgyesettel	Az alaklista „—” jele után áll a glossza, EN „make known, declare, with accusative of thing”.
+U129	H3045	34	hiba	S1	tudni, dologra vonatkozó tárgyesettel	Az alaklista „—” jele után áll a glossza, EN „know, with accusative of thing”.
+U130	H3091	9	nem_eldontheto			Tulajdonnév enciklopédikus leírása („a papok egyik osztályának feje”) görög egyenértékessel, glossza kétséges (6. határeset).
+U131	H3190	9	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U132	H3198	12	kontextusfuggo			Versfordítás („fájdalommal is megfenyíttetik”), EN „he is chastened also with pain” névmással.
+U133	H3205	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U134	H3205	14	hiba	S5	i. q. Niph`al: születni, utána az apa לְ-ja	Az alaklista után kettősponttal áll a glossza („születni”), EN „be born, followed by לְ of father”.
+U135	H3205	15	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U136	H3205	20	kontextusfuggo			Versre szabott fordítás birtokos névmással („bejelentették származásukat”, EN „declared their pedigree”).
+U137	H3289	4	hiba	S1	együtt tanácskozik, tanácsot cserél	Az alaklista „—” jele után áll a glossza, EN „consult together, exchange counsel”.
+U138	H3289	5	hiba	S2	összeesküszik ellen	Az alak és igehely után áll a glossza, EN „conspire against, followed by עַל”.
+U139	H3290	5	alak_szerkezeti			A HU csak alakcímke („hímnemű tulajdonnévként”) és utalások, glossza nincs; az EN sérült („as”).
+U140	H3318	17	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U141	H3318	45	hiba	S1	kihozatni 1Móz 38:25	Az alaklista „—” jele után áll a glossza, EN „be brought forth Gen 38:25”.
+U142	H3335	12	kontextusfuggo			Versre szabott fordítás („napok, (amelyek) előre el voltak rendelve”, EN „days (that) were pre-ordained”), saját glossza nélkül; határeset.
+U143	H3381	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U144	H3381	34	alak_szerkezeti			Csak alaklista és „—” jel; sem HU, sem EN nem mond jelentést (az EN csonka).
+U145	H3427	3	alak_szerkezeti			Csak alaklista igehelyekkel; EN ugyanígy.
+U146	H3427	12	hiba	S1	lakottnak lenni, országról	Az alaklista „—” jele után áll a glossza, EN „be inhabited, of land”.

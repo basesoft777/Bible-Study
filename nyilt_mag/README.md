@@ -16,7 +16,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `elofordulasok.tsv` | the occurrences: passage, anchor word and its Strong's number, dictionary meaning, Károli word, provenance | 251 |
 | `beepitesi_dontesek.tsv` | the inclusion decisions, with rationale | 254 |
 | `kizarasok.tsv` | the passages examined but excluded, with reason and rationale; a summary row stands for a group | 584 |
-| `kizaras_csoportok.tsv` | every verse of the summary-row groups | 4,139 |
+| `kizaras_csoportok.tsv` | every verse of the summary-row groups | 4,135 |
 | `kapcsolatok.tsv` | relations between passages within a motif | 86 |
 | `motivum_kapcsolatok.tsv` | relations between two motifs | 4 |
 | `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 23 |
@@ -41,7 +41,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 
 - 9 motifs. Closed releases: 0; earlier processing, being rewritten: 9, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
-- 584 exclusion rows with 65 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,139 verses.
+- 584 exclusion rows with 65 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,135 verses.
 - 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
 - In the echo layer: 231 counterparts, 14 witnesses, 7 disputed points and 58 apparatus notes.
 

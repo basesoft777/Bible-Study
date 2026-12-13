@@ -361,6 +361,15 @@ class Tabla(unittest.TestCase):
         self.assertTrue(s[6]['szoveg'].startswith('Hebraistically'))
         self.assertEqual({r['illesztes'] for r in s}, {'egyezik'})
 
+    def test_g5356_schott_ad_loc_utan_uj_pont(self):
+        # F286 H:1147: az ad loc. rövidítés utáni, ugyanabban a bekezdésben álló „2.” új pontfej.
+        nyers = bont.lexikon_beolvas()['G5356'][1]
+        szakaszok = bont.szerkezet(nyers)
+        pontok = [s for s in szakaszok if s['utvonal'] in ('-/1/-', '-/2/-')]
+        self.assertEqual([s['utvonal'] for s in pontok], ['-/1/-', '-/2/-'])
+        self.assertIn('cf. Schott ad loc.', pontok[0]['plain'])
+        self.assertTrue(pontok[1]['plain'].startswith('2. in the N. T. in an ethical sense'))
+
     def test_proveniencia(self):
         for r in adatok()['sorok']:
             self.assertRegex(r['proveniencia'], r'^scope=%s \| forras=thayer_jelolt/bont\.py \(fejléc\) \| ts=\d{4}-\d\d-\d\d$' % r['strong'])

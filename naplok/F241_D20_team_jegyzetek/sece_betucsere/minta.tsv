@@ -1,0 +1,61 @@
+reteg	g	gl	sece	macula	macula_gloss	sece_strong	sece_jelentes	macula_n	pair	pos	itelet	indok
+S1_Macula_alak_is_a_SECE_listaban	G4374	προσφέρω	עָשָׂה	עלה	they.will.go.up	H6213	to make	2	ל>ש	kozep	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G0906	βάλλω	צוּר	צבר	people.piled.up	H6696,H6697,H6698	to provoke; rock; Zur	1	ב>ו	kozep	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G0305	ἀναβαίνω	זָעַק	צעק	they.cried.out	H2199,H2200	to cry out; to make an outcry	1	צ>ז	kezdo	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G5101	τίς	עָנָה	הנה	here!	H5772,H6030,H6031	cohabitation; to answer; to afflict	5	ה>ע	kezdo	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G1842	ἐξολοθρεύω	חָרַב	חרם	they.totally.destroyed	H2717,H2718,H2719	to dry; be wasted; sword	4	ם>ב	vegso	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G1790	ἔντρομος	רָעַד	רעש	[am].about.to.shake	H7460,H7461	to tremble; trembling	2	ש>ד	vegso	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G1600	ἐκπετάννυμι	פָּרַץ	פרש	they.spread.out	H6555,H6556,H6557	to break through; breach; Perez	1	ש>ץ	vegso	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G1096	γίνομαι	קָרָה	חרה	it.burned	H7135,H7136,H7137	cold; to meet; an (unfortunate) occurrence, i.e. s	1	ח>ק	kezdo	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G5087	τίθημι	שׂוּם	קום	arise	H7760,H7761,H7762	to set; to set; garlic	2	ק>ש	kezdo	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G0868	ἀφίστημι	כָּחַד	פחד	dread	H3582	to hide	1	פ>כ	kezdo	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G4863	συνάγω	סָעַר	ספר	of.a.muster-officer	H5590	to rage	2	פ>ע	kozep	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S1_Macula_alak_is_a_SECE_listaban	G3650	ὅλος	תָּמִיד	תמים	blameless	H8548	continuity	1	ם>ד	vegso	nem_hiba	a Macula-alak is szerepel a SECE-listában: külön tétel, nem betűcsere
+S2_nincs_a_listaban_Strong_szo	G0685	ἀρά	עָלָה	אלה	these.[things]	H5927,H5929,H5930	to ascend; leaf; burnt offering	19	א>ע	kezdo	hiba	עָלָה az אָלָה helyett (ἀρά = átok, Macula אלה n=19); a G2671-minta ugyanaz
+S2_nincs_a_listaban_Strong_szo	G4166	ποιμήν	רָאָה	רעה	calamity	H7200,H7201,H7202	to see; glede; to see	54	ע>א	kozep	hiba	רָאָה (látni) a רָעָה (legeltet) helyett; KJV: shepherd; Macula רעה n=54
+S2_nincs_a_listaban_Strong_szo	G2664	καταπαύω	בָּלָה	כלה	it.had.finished	H1086,H1087,H1088	to become old; old; Balah	3	כ>ב	kezdo	hiba	בָּלָה a כָּלָה helyett (ב/כ); KJV: cease, rest; valószínű
+S2_nincs_a_listaban_Strong_szo	G0353	ἀναλαμβάνω	שׂוּם	שים	[will.be].set	H7760,H7761,H7762	to set; to set; garlic	1	י>ו	kozep	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G0308	ἀναβλέπω	אָרַג	ערג	it.pants	H0707,H0708	to weave; shuttle	1	ע>א	kezdo	hiba	אָרַג (sző) az עָרַג helyett; KJV: look up; Macula ערג; valószínű
+S2_nincs_a_listaban_Strong_szo	G0723	ἄροτρον	עֵת	את	with	H6256	time	2	א>ע	kezdo	hiba	עֵת (idő) az אֵת (ekevas) helyett; KJV: plough; Macula את
+S2_nincs_a_listaban_Strong_szo	G1391	δόξα	בָּשָׂר	ישר	she.is.pleasing	H1319,H1320,H1321	to bear tidings; flesh; flesh	1	י>ב	kezdo	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G1563	ἐκεῖ	בֹּוא	הוא	[the]	H0935	to come (in)	19	ה>ב	kezdo	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G3474	μωρός	שָׂכַל	סכל	you.have.behaved.foolishly	H7919,H7920,H7921	be prudent; to contemplate; be bereaved	1	ס>ש	kezdo	hiba	שָׂכַל kétszer áll a listában: az egyik a סָכַל (bolond) helyett (ס/שׂ)
+S2_nincs_a_listaban_Strong_szo	G4198	πορεύομαι	שׁוּב	זוב	flowing	H7725	to return	1	ז>ש	kezdo	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G0246	ἀλλόφυλος	עָרַם	ארם	of.Aram	H6191,H6192,H6193	be shrewd; to pile up; a stratagem	1	א>ע	kezdo	hiba	עָרַם az אֲרַם helyett (ע/א); valószínű
+S2_nincs_a_listaban_Strong_szo	G3975	παχύνω	עָוָה	עבה	you.have.become.bloated	H5753,H5754,H5755	to pervert; overthrow; Ivvah	1	ב>ו	kozep	hiba	עָוָה az עָבָה (megvastagodik) helyett (ב/ו); KJV: wax gross
+S2_nincs_a_listaban_Strong_szo	G1284	διαῤῥήσσω	קָרָא	קרע	he.tore	H7121,H7122,H7123	to call; to encounter; to read	43	ע>א	vegso	hiba	קָרָא (hív) a קָרַע (szakít) helyett; KJV: break, rend
+S2_nincs_a_listaban_Strong_szo	G4907	σύνεσις	מַשְׂכִּית	משכיל	a.poem	H4906	figure	10	ל>ת	vegso	hiba	מַשְׂכִּית (kép) a מַשְׂכִּיל helyett; KJV: understanding
+S2_nincs_a_listaban_Strong_szo	G5550	χρόνος	עַד	עש	moth	H5703,H5704,H5705	perpetuity; till; till	1	ש>ד	vegso	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G3778	οὗτος	עַז	אז	then	H5794,H5795,H5796	strong; goat; goat	1	א>ע	kezdo	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G2646	κατάλυμα	לוּן	לין	they.spent.the.night	H3885	to lodge	1	י>ו	kozep	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G1392	δοξάζω	הָדַר	אדר	threshing.floors	H1921,H1922,H1923	to honor; to honor; honor	2	א>ה	kezdo	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G2827	κλίνω	מוּת	מוט	[when].it.will.slip	H4191,H4192,H4193	to die; 'To die for the son', probably the title o	1	ט>ת	vegso	hiba	מוּת (meghal) a מוּט (inog) helyett; KJV: bow down
+S2_nincs_a_listaban_Strong_szo	G4160	ποιέω	שָׁפַךְ	הפך	I.will.overthrow	H8210,H8211	to pour; pouring	1	ה>ש	kezdo	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G1808	ἐξαίρω	נָסַח	נסע	he	H5255,H5256	to pull; to pull away	8	ע>ח	vegso	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G0092	ἀδίκημα	חָמַם	חמס	the.violence	H2552	to warm	1	ס>ם	vegso	hiba	חָמַם (melegít) a חָמָס (erőszak) helyett (ם/ס); KJV: iniquity
+S2_nincs_a_listaban_Strong_szo	G0999	βόθυνος	גֵּו	גב	the.den	H1458,H1459,H1460	the back; midst; midst	2	ב>ו	vegso	hiba	גֵּו (hát) a גֵּב (verem) helyett; KJV: ditch, pit
+S2_nincs_a_listaban_Strong_szo	G5457	φῶς	נְהִיר	נהור	the	H5094	light	1	ו>י	kozep	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G2190	ἐχθρός	עָרַב	ארב	ambushers	H6148,H6149,H6150	to pledge; to please; to grow dark	2	א>ע	kezdo	hiba	עָרַב az אָרַב (leselkedik) helyett; valószínű
+S2_nincs_a_listaban_Strong_szo	G0997	βοηθέω	עוּז	עזז	it.prevailed	H5756	to seek refuge	1	ז>ו	kozep	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G1330	διέρχομαι	שׁוּר	אור	light	H7786,H7787,H7788	to reign; to saw; to travel	1	א>ש	kezdo	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G2117	εὐθύς	בַּר	זר	strangers	H1247,H1248,H1249	son; the heir (apparent to the throne); pure	1	ז>ב	kezdo	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G0757	ἄρχω	שְׁרֵא	שרה	her.noble.ladies	H8271	to loose	2	ה>א	vegso	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G2400	ἰδού	הָלָא	הוא	[the]	H1972	to cast far off	3	ו>ל	kozep	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G0746	ἀρχή	כֵּן	כל	all	H3651,H3652,H3653	so; thus; stand	2	ל>ן	vegso	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G2296	θαυμάζω	מָשַׁל	משא	burden	H4910,H4911,H4912	to rule; to use a proverb; proverb	1	א>ל	vegso	nem_eldontheto	létező szó, de a görög jelentéshez fűződése nem igazolható sem hibának, sem helyesnek
+S2_nincs_a_listaban_Strong_szo	G2192	ἔχω	עָצֵל	אצל	beside	H6101,H6102	be sluggish; sluggish	20	א>ע	kezdo	hiba	עָצֵל (lusta) az אָצַל helyett; valószínű
+S2_nincs_a_listaban_Strong_szo	G4255	προαιρέομαι	בָּתַר	בחר	I.have.chosen	H1334,H1335,H1336	to cut up; part; Bether_Mountain	1	ח>ת	kozep	hiba	בָּתַר a בָּחַר (választ) helyett; KJV: purpose
+S2_nincs_a_listaban_Strong_szo	G1650	ἔλεγχος	תֹּוכֵחָה	תוכחת	rebukes	H8433	rebuke	1	ת>ה	vegso	nem_hiba	létező Strong-szó, a jelentés támogatott vagy helyesírási változat; a Macula-pár tágabb/eltérő
+S2_nincs_a_listaban_Strong_szo	G0444	ἄνθρωπος	אֵיד	אחד	one	H0343	calamity	1	ח>י	kozep	hiba	אֵיד (vész) az אֶחָד helyett; KJV: certain man; valószínű
+S3_nincs_a_listaban_nem_Strong_szo	G4506	ῥύομαι	שְׁזַב	שוב	it.will.return			1	ו>ז	kozep	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G1213	δηλόω	חֲוָא	חוה	they.bowed.down			1	ה>א	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G4228	πούς	מַרְגְלָה	מרגלת	feet			4	ת>ה	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G0498	ἀντιτάσσομαι	לוּץ	ליץ	show.yourself.a.mocker			1	י>ו	kozep	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G2798	κλάδος	דָּלִיָּה	דלית	branches			4	ת>ה	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G1289	διασπείρω	רוּק	ריק	empty			1	י>ו	kozep	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G3084	λυτρόω	שְׁזַב	יזב	he			1	י>ש	kezdo	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G2814	κλῆμα	דָּלִיָּה	דלית	branches			3	ת>ה	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G1544	ἐκβάλλω	קֹוא	קיא	vomit			1	י>ו	kozep	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G5438	φυλακή	אַשְׁמֻרָה	אשמרת	the.watch			2	ת>ה	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G5438	φυλακή	מַטָּרָא	מטרה	the.guard			12	ה>א	vegso	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba
+S3_nincs_a_listaban_nem_Strong_szo	G0337	ἀναιρέω	רוּק	ריק	empty			1	י>ו	kozep	nem_hiba	helyesírási/alaktani változat (ו/י, ת/ה) vagy létező arám/héber szó; nem betűhiba

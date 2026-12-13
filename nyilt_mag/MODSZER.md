@@ -55,7 +55,7 @@ jelölt az `elofordulasok.tsv`-be kerül, a döntés indoklása a `beepitesi_don
 elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (65 ok) és indoklással.
 
 A kizárás-sorok közül 456 egy-egy helyről szól. 128 sor összesítő: egy csoportot képvisel,
-amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 139 versét a
+amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 135 versét a
 `kizaras_csoportok.tsv` sorolja fel, és az összesítő sor indoklása a csoport minden versére érvényes.
 
 Ha egy keresés üres, az eredmény üres marad: a hiányt nem töltjük ki gyenge vagy asszociatív anyaggal. A még el
@@ -122,7 +122,7 @@ Az oszlopnevek és az értékek magyarok; mellettük angol párhuzamos oszlopok 
   címkéjével.
 - **Szabad szöveg** (indoklás, funkció, a motívum meghatározása, a döntésnapló): `…_en` párhuzamos mező, **gépi
   fordítás** (főként `claude-sonnet-5-5`; kis részben `claude-opus-5-5`). A sor `forditas_modja` oszlopa megnevezi a modellt, és kimondja a hiányt
-  (480 sorban hiányzik a fordítás teljesen vagy részben).
+  (482 sorban hiányzik a fordítás teljesen vagy részben).
 
 ## 9. Licencszűrés
 

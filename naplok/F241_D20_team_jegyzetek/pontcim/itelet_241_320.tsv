@@ -1,0 +1,81 @@
+sor	strong	sorszam	besorolas	szerkezet	glossza_idezet	indok
+241	H4428	9	alak_szerkezeti			HU és EN is csak héber kifejezések (הַמֶּלֶךְ יְחִי, בירושׁלם מֶלֶךְ) igehelyekkel, fordítás nélkül.
+242	H4519	3	alak_szerkezeti			A HU csak „1”, az EN üres.
+243	H4519	8	alak_szerkezeti			Csak igehely (Ezsd 10:30), az EN is; a jelentés a szülőben („két férfi, akik idegen feleséget vettek”).
+244	H4519	9	alak_szerkezeti			Csak igehely (Ezsd 10:33), az EN is; a jelentés a szülőben.
+245	H4908	6	alak_szerkezeti			Puszta héber kifejezés (שִׁלוֺ מִשְׁכַּן) igehellyel, fordítás nélkül, az EN ugyanígy.
+246	H4931	8	kontextusfuggo			„a lévita szolgálati osztályokról” használati leírás (-ról alak), amely a szülő „szertartási szolgálat” jelentését szűkíti; az EN is „of Levitical divisions”.
+247	H4941	19	hiba	S2	miféle fiú	A meghatározó kifejezés (משׁפט מה) + Bír 13:12 után rövid, nem mondatszerű fordítás áll; EN „what manner of a boy”.
+248	H4994	11	alak_szerkezeti			Csak alakmegjegyzés (összevont אָ֫נָּא), az EN is; saját glossza nincs.
+249	H5012	3	alak_szerkezeti			Teljes Niph'al alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.
+250	H5012	9	alak_szerkezeti			Hithpa'el alaklista igehelyekkel, az EN is csak alakokat ad.
+251	H5060	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+252	H5060	9	hiba	S1	megvertetik, legyőzetik (csatában)	A glossza az alak + Józs 8:15 után áll; EN „be stricken, defeated (in battle)”.
+253	H5060	10	alak_szerkezeti			A HU csak „Niph`al” címke, az EN üres; tartalom nélküli sor.
+254	H5066	11	nem_eldontheto			Az egyetlen alak (imperativus) fordítása „jöjjetek közel!” (EN „draw near!”): véges igés, de nem versmondat, a határszabály szerint sem dönthető el, hogy glossza-e; a HU végén ráadásul idegen címszó-utalások (נֵד, נֹד) szivárognak be, amelyek az EN-ben nincsenek.
+255	H5117	3	alak_szerkezeti			Qal alaklista igehelyekkel és egy l.-utalással, az EN is csak alakokat ad.
+256	H5157	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+257	H5157	18	hiba	S1	birtoklásra kényszerítettem	A glossza az alak + Jób 7:3 után áll; az EN „made to possess” nem mondatszerű glossza (a HU véges igés alakra fordította).
+258	H5186	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+259	H5186	6	kontextusfuggo			Használati leírás a szülő „kifeszíteni a mérőzsinórt” jelentéséhez (עַל-lal, átvitt értelemben a pusztításról, a mesterember méréséről), saját glossza nélkül; EN ugyanígy.
+260	H5186	13	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+261	H5193	6	hiba	S1	beültetnek, képletesen, = megalapíttatnak	A glossza az alak + Ézs 40:24 után áll; EN „be planted, figurative, = be established”.
+262	H5221	5	hiba	S1	leveretni a jégeső által	A glossza az alaklista végén, igehely és „mindkettő:” után áll; EN „be smitten down by the hail”.
+263	H5221	24	nem_eldontheto			A HU-sor az előző Hoph'al-alaklista folytatása („1. egyes szám” sorszámnak vágva), az EN viszont más szöveg („= receive a blow Isa 1:5”); a HU és az EN nem ugyanaz a szakasz.
+264	H5265	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+265	H5265	12	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+266	H5337	6	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+267	H5337	9	alak_szerkezeti			Pi'el alaklista igehelyekkel, az EN is csak alakokat ad.
+268	H5337	12	alak_szerkezeti			Hiph'il alaklista igehelyekkel és gyakorisággal, az EN is csak alakokat ad.
+269	H5337	19	hiba	S2	mint a tűzből kiragadott üszök	A héber kifejezés + Ámós 4:11 után rövid, nem mondatszerű kifejezés-fordítás áll (EN „as a brand plucked out of the burning”), benne a participium glosszája.
+270	H5337	20	kontextusfuggo			Csak véges igés versfordítás („és levetették ékszereiket”), EN ugyanígy; saját glossza nincs.
+271	H5414	60	alak_szerkezeti			A HU teljes Hoph'al alaklista glossza nélkül; az EN csonka („(or”), de glosszát nem tartalmaz.
+272	H5414	67	alak_szerkezeti			Pe'al alaklista igehelyekkel, az EN is csak alakokat ad.
+273	H5437	11	alak_szerkezeti			Niph'al alaklista igehelyekkel és szövegkritikai megjegyzéssel, az EN is csak alakokat ad.
+274	H5437	22	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+275	H5437	31	alak_szerkezeti			Hoph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+276	H5439	14	hiba	S6	hímnemű értelemben: a körülöttük levők	A glosszák zárójeles/használati előtag után állnak („(a) hímnemű értelemben: a körülöttük levők”, „(b) semleges értelemben: a környező részek”); EN „those round about”, „the parts round about”.
+277	H5462	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+278	H5462	9	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+279	H5462	17	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+280	H5462	23	kontextusfuggo			Csak véges igés, tárgyas versfordítás („bezárta az oroszlánok száját”, EN „shut the lions' mouth”), külön glossza nélkül.
+281	H5641	3	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+282	H5641	6	kontextusfuggo			Csak véges igés versfordítás („gondosan rejtsd el (azaz védd) a számkivetetteket”), EN ugyanígy; külön glossza nincs.
+283	H5641	7	hiba	S2	gondosan elrejtett szeretet	A héber kifejezés + Péld 27:5 után rövid főnévi kifejezés-fordítás áll; EN „love carefully concealed”.
+284	H5647	3	alak_szerkezeti			Qal alaklista igehelyekkel és gyakorisággal; az EN csonka, de az is csak alakokat ad.
+285	H5647	12	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+286	H5647	17	alak_szerkezeti			Hiph'il alaklista igehelyekkel; az EN csonka, de az is csak alakokat ad.
+287	H5704	27	alak_szerkezeti			Alakleírás („a עַד megerősített alakja … a fenti jelentések többségében”), saját jelentés nincs, a jelentés a fenti szakaszokban; EN ugyanígy.
+288	H5769	7	kontextusfuggo			Használati leírás („megszemélyesített bölcsességéről”, „létezéséről”), amely a szülő „Istenről” ágát folytatja, saját glossza nélkül; a Hiph'il útvonal maga is gyanús (EN-ben nincs törzsjel).
+289	H5769	9	hiba	S2	a régi idők évei	A héber kifejezés + Zsolt 77:6 után rövid főnévi fordítás áll, és „= a régi időkben” is; EN „years of ancient times”, „= in olden times”.
+290	H5771	6	kontextusfuggo			Kifejezéscsoportok felsorolása („a büntetés / a megbocsátás / az elfedés kifejezései”) egyes versrészlet-fordításokkal; egyetlen saját jelentés nem áll elő.
+291	H5782	8	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+292	H5795	8	kontextusfuggo			Használati leírás („a בְּרִית-ban”), amely a szülő „áldozati állat” jelentését szűkíti, saját glossza nélkül.
+293	H5795	9	alak_szerkezeti			Puszta héber szó (מֶּסַח) igehelyekkel, fordítás nélkül, az EN ugyanígy.
+294	H5795	10	alak_szerkezeti			Puszta héber szó (עוֺלָה) igehelyekkel, fordítás nélkül, az EN ugyanígy.
+295	H5795	11	alak_szerkezeti			Puszta héber kifejezések (שְׁלָמִים זֶבַח, אִשֶּׁה) igehelyekkel, fordítás nélkül, az EN ugyanígy.
+296	H5795	13	hiba	S3	= kecskeszőr, mint anyag	Egyenlőségjel utáni glossza a meghatározó szó (עִזִּים) után; EN „= goats' hair, as material”.
+297	H5800	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+298	H5800	27	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+299	H5892	10	hiba	S2	királyi városok	A héber kifejezés + Józs 10:2 (JE) után rövid főnévi fordítás áll; EN „royal cities”.
+300	H5892	13	hiba	S3	= Jeruzsálem	Egyenlőségjel utáni egyenértékesítés a meghatározó kifejezés után; EN „= Jerusalem” (referenciális azonosítás, nem a kifejezés fordítása).
+301	H5892	18	alak_szerkezeti			Csak utalás („l. הֶרֶס”), az EN üres; a Hiph'il útvonal gyanús.
+302	H5927	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+303	H5927	24	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+304	H5927	47	alak_szerkezeti			Csak „perfectum;.; —”, az EN is; tartalom nélküli alakcímke.
+305	H5927	50	hiba	S5	bemutattatni	A glossza alakcímke („hímnemű egyes szám”) után, a szakasz közepén áll; EN „be offered, of פר”; a HU elején a 2. ponthoz tartozó szöveg is szerepel.
+306	H5973	26	alak_szerkezeti			Héber versrészletek igehelyekkel, fordítás nélkül, az EN ugyanígy; a jelentés a szülőben (5. a).
+307	H5975	3	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+308	H5975	42	alak_szerkezeti			Hiph'il alaklista igehelyekkel, az EN is csak alakokat ad.
+309	H5975	50	hiba	S2	merev tekintettel nézni	A héber kifejezés + 2Kir 8:11 után igeneves fordítás áll; EN „have a fixed look”.
+310	H5982	8	kontextusfuggo			A héber kifejezés (׳ע בּרזֶל) fordítás nélkül, csak használati megjegyzéssel („a próféta képes kifejezése”); EN „figurative of prophet”.
+311	H6030	5	alak_szerkezeti			Qal alaklista igehelyekkel, az EN is csak alakokat ad.
+312	H6030	18	kontextusfuggo			Igehely és használati megjegyzés („alany: szavak”), amely a szülő jelentését szűkíti, saját glossza nélkül.
+313	H6031	3	alak_szerkezeti			Egyetlen infinitivus két igehellyel, glossza nélkül, az EN ugyanígy.
+314	H6031	9	alak_szerkezeti			Niph'al alaklista igehelyekkel, az EN is csak alakokat ad.
+315	H6031	17	alak_szerkezeti			Pu'al alaklista igehelyekkel, az EN is csak alakokat ad.
+316	H6031	20	hiba	S1	sanyargat, fegyelmezésben	A glossza az alak + igehelyek (1Kir 8:35; 2Krón 6:26) után áll; EN „afflict, in discipline”.
+317	H6031	21	alak_szerkezeti			Hithpa'el alaklista igehelyekkel, az EN is csak alakokat ad.
+318	H6051	6	kontextusfuggo			A héber kifejezés (עֲנַןבֹּֿקֶר) fordítás nélkül, csak használati leírással („a mulandóság hasonlata”, „a támadás hasonlata”).
+319	H6083	11	hiba	S6	(vas-)érc	A glossza a szakasz elején, zárójeles előtaggal áll, utána még „aranypor”; EN „(iron-) ore”, „gold-dust”.
+320	H6106	5	hiba	S3	= test	Egyenlőségjel utáni glossza (׳ע + בָּשָׂר = test), utána „= testalkat”, „végtagok, tagok”; EN „= body”.

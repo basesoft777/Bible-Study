@@ -1,0 +1,42 @@
+# DT-F241tmg: a szófaj-fej szabály 2744 új BDB-glosszájának véletlen mintája (random.seed(717), 40 sor); ítélet: H = tiszta jelentés, R = elfogadható (a jelentés mellett más is tapad), N = nem jelentés. A kézi ítélet a magyar BDB-szakasz alapján (normalizalo, claude-opus-5-5). | scope=adat/bdb_szakasz_hu.tsv (B78 után): a HEAD bdb_olvasoi_glossza üres, a munkafáé nem | forras=scratchpad tm7_ellenor.py, tm7_minta_ir.py | ts=2026-12-12
+n	strong	sorszam	glossza	itelet	megjegyzes
+1	H3462	2	alszik	H	
+2	H2271	2	társ, kereskedelmi vagy mesterségbeli társ	H	
+3	H7675	2	ülés, lakóhely, hely	H	
+4	H3284	2	mohóság	H	
+5	H6478	2	meghámozni	H	
+6	H3600	2	főzőkemence	H	
+7	H1261	2	foltos, jegyes	H	
+8	H0406	2	szántóvető, földműves	H	
+9	H7685	2	nő, gyarapszik	H	
+10	H4783	2	uralom	H	
+11	H0988	5	megszűnni	H	
+12	H7660	2	valószínűleg kockásan vagy fonva szőni	R	bizonytalansági jelző tapad: „valószínűleg”
+13	H4723	4	remény	H	
+14	H8311	2	kinyújtani	H	
+15	H7328	2	titok	H	
+16	H5610	2	összeszámlálás, népszámlálás	H	
+17	H0561	2	kijelentés, beszéd, szó	H	
+18	H4288	2	rettegés, pusztulás, rom, költészetben	R	használati megjegyzés tapad: „költészetben”
+19	H5629	2	felesleg	H	
+20	H2801	2	vésni, metszeni	H	
+21	H4048	2	vetni, dobni, hajítani	H	
+22	H6878	2	szükség	H	
+23	H7352	2	távoli	H	
+24	H5659	2	szolgaság, rabság	H	
+25	H8199	19	ítélni	H	
+26	H6353	2	fazekas	H	
+27	H1615	2	kréta, mész	H	
+28	H6933	2	korábbi, első	H	
+29	H6504	2	oszt	H	
+30	H2856	10	lepecsétel	H	
+31	H7737	11	hasonlóvá lesz	H	
+32	H7112	2	levág	H	
+33	H0686	2	felhalmoz, tárol	H	
+34	H7791	6	fal	H	
+35	H2376	2	látomás, megjelenés	H	
+36	H0562	2	kijelentés, beszéd, szó, csak költészetben	R	használati megjegyzés tapad: „csak költészetben”
+37	H7221	2	kezdeti idő, korai idő	H	
+38	H7858	2	áradat	H	
+39	H1751	2	összetörik, darabokra hullik	H	
+40	H2943	2	megterhel	H	
