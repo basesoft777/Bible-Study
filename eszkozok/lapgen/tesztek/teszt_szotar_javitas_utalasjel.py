@@ -29,6 +29,7 @@ ALPOZITIV = (
     '(Qr חֲטָאָךָ K^§ 57 a) β)), több',                                    # H2399
     'H5928. alath [עֲלָת K^§ 56, a) β) 2] nőnemű főnév',                  # görög alpont
     'emphaticus מְדִינְתָּא (M^§ 72 c)) Ezsd 5:8',                         # Marti
+    'H7985. sholtan שָׁלְטָן (K^§ 61. 3, Belsp, a)) noun masculine Dan 7:6',  # H7985 (Belsp = Beisp. OCR)
 )
 
 
@@ -65,6 +66,11 @@ class ValodiHibaMarad(unittest.TestCase):
     def test_laccon_kivuli_betujel(self):
         t = '(fűszerek) égetései; vö. √ 2a) atyáidért'           # H4955: nincs §-lánc
         self.assertEqual(SJ.utalasjelek(t), [])
+        self.assertTrue(SJ.zarojel_hibak(t))
+
+    def test_belsp_utan_valodi_paratlan_marad(self):
+        # a „Belsp” (Beisp. OCR) a láncban jel, de a lánc utáni valódi páratlan „)” hiba marad
+        t = 'שָׁלְטָן (K^§ 61. 3, Belsp, a)) főnév Dan 7:6) tovább'
         self.assertTrue(SJ.zarojel_hibak(t))
 
     def test_puszta_szam_zarojel(self):
