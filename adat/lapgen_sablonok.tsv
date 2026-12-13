@@ -370,9 +370,11 @@ s4.p14.modszer.mind	A rejtett és a hamis párhuzam a Károli állandó magyar k
 s4.p14.kulcs	{szo}: {kulcsszavak|, }	szo:lathato, kulcsszavak:lista(lathato)	4.14	olvasoi_14_szavankent	-
 s4.p14.rejtett.nincs	**Rejtett párhuzam** nincs: ezeknek a szavaknak minden helyén a kulcsszó áll.	-	4.14	olvasoi_14_szavankent	-
 s4.p14.hamis.osszegzo	A Károliban {n} vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata nem; például {peldak|, | és }.	n:szam, peldak:lista(lathato)	4.14	F241-D23 (M7)	szerkesztői döntés (a szerkesztő, 2026-12-13: „Igen, lenyílóban maradjon”, „Mindkettő mehet”; DT-F241zy, DT-F241z, az integrátoron át)
+s4.p14.hamis.osszegzo.szo	A Károliban {n} vers van, amelyben a magyar kulcsszó áll, de az eredetiben nem a motívum szava; például {peldak|, | és }.	n:szam, peldak:lista(lathato)	4.14	F241-D23 (DT-F241d23a)	integrátori döntés (2026-12-13: „(1) elfogadva. A kombináció szóaránya választ a két már jóváhagyott alak közül”; DT-F241d23a)
 s4.p14.hamis.pelda	{hely}	hely:igehely	4.14	F241-D23 (M7)	szerkesztői döntés (a szerkesztő, 2026-12-13: „Igen, lenyílóban maradjon”; DT-F241zy, az integrátoron át)
 s4.p14.hamis.pelda.szoval	{hely} (a versben: {szavak|, })	hely:igehely, szavak:lista(lathato)	4.14	F241-D23 (M7)	szerkesztői döntés (a szerkesztő, 2026-12-13: „Igen, lenyílóban maradjon”; DT-F241zy, az integrátoron át)
 s4.p14.hamis.lelet	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): {mogott|; }.	mogott:lista(lathato)	4.14	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55, Z13 4.14 (A1))
+s4.p14.hamis.lelet.kapcs	**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata nem): {mogott|; }.	mogott:lista(lathato)	4.14	F241-D23 (DT-F241d23a)	integrátori döntés (2026-12-13: „(1) elfogadva. A kombináció szóaránya választ a két már jóváhagyott alak közül”; DT-F241d23a)
 s4.p14.mogott	{idezett|a} mögött leggyakrabban {eredeti} ({db} versben)	idezett:lathato, eredeti:lathato, db:szam	4.14	olvasoi_14_szavankent	-
 s4.p14.hamis.nincs	**Hamis párhuzam** nincs.	-	4.14	olvasoi_14_szavankent	-
 s4.p14.kov.megbizhato	Ezeknél a szavaknál a magyar kulcsszó megbízhatóan jelzi a motívumot.	-	4.14	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 6., Z13 O32)
@@ -382,6 +384,7 @@ s4.p14.kov.kombo	{szavak|, | és }	szavak:lista(lathato)	4.14	uj	F241 D19 (a ham
 s4.p14.rejtett.cim	**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) — {n} hely.	n:szam	4.14	SZK.blokk_14 (az olvasói átírás utáni alak)	-
 s4.p14.rejtett.sor	- {hely} — „{szo}” (az eredeti szó: {eredeti}; a jellemző magyar megfelelő: {kulcsszavak|, })	hely:igehely, szo:lathato, eredeti:lathato, kulcsszavak:lista(lathato)	4.14	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p14.hamis.cim	**Hamis párhuzam:** {n} olyan Károli-vers következik könyvenként, amelyben szerepel a jellemző magyar megfelelő, de a hozzá tartozó eredeti szó nem. Ha a versben a motívum másik szava is áll, az a hely után zárójelben olvasható.	n:szam	4.14	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p14.hamis.cim.kapcs	**Hamis párhuzam:** {n} olyan Károli-vers következik könyvenként, amelyben szerepel a jellemző magyar megfelelő, de a hozzá tartozó eredeti szókapcsolat nem. Ha a versben a motívum másik szava is áll, az a hely után zárójelben olvasható.	n:szam	4.14	F241-D23 (DT-F241d23a)	integrátori döntés (2026-12-13: „(1) elfogadva. A kombináció szóaránya választ a két már jóváhagyott alak közül”; DT-F241d23a)
 s4.p14.lista_cim	A {n} vers	n:szam	4.14	SZK.blokk_14 (az olvasói átírás utáni alak)	-
 s4.p14.konyv_sor	- {konyv} {versek|, } — {db} vers	konyv:konyvrov, versek:lista(lathato), db:szam	4.14	_tomor_lista	-
 s4.p14.vers	{vers}	vers:versresz	4.14	_tomor_lista	-

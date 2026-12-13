@@ -284,6 +284,16 @@ def szamol_funkcio(ctx):
 
 
 # ---------------------------------------------------------------- 4. LAPON-BELUL-ELLENTMOND (csak a szukitett kozelites)
+def _kombinacio_tobbszavas(sorok):
+    """True/False: a lap 4.14-es kulcsszo-kombinacioja tobbszavas-e (valamely csoportban >= 2 idezett magyar szo);
+    None, ha a lap nem tartalmaz kombinaciot ('kulcsszavaira egyutt keres (..)')."""
+    for s in sorok:
+        m = re.search(r'kulcsszavaira együtt keres \((.*?)\)', s)
+        if m:
+            return any(len(re.findall(r'„[^”]+”', g)) >= 2 for g in m.group(1).split(', ill. '))
+    return None
+
+
 def szamol_lapon_belul(ctx):
     """Szukitett, szamlalhato kozelites; a tartalmi ellentmondas maga NEM szamlalhato (l. SPEC).
     (a) 'magyarul is követhetők' + 'nem a magyar fordítás alapján' ugyanazon a lapon;
@@ -311,6 +321,17 @@ def szamol_lapon_belul(ctx):
             m = re.search(r'\*\*Hamis párhuzam\*\* nincs\..*?(\d+)%-a nem a motívumhoz tartozik', s)
             if m and int(m.group(1)) > 0:
                 hely.append((lap, i, f'hamis parhuzam nincs vs {m.group(1)}% nem a motivumhoz tartozik', i))
+        # D23 vakfolt (a) (F241 fuggetlen ellenor 6. pont): a 4.14 hamis-parhuzam cimkeje/listafeje/osszegzo mondata a
+        # kombinacio szoaranyahoz nem illo alakot hasznal. Tobbszavas kombinacio (a 'kulcsszavaira egyutt keres (..)'
+        # valamely csoportjaban >= 2 idezett szo) + 'nem a motivum szava' / 'eredeti szo nem'; egyszavas kombinacio +
+        # 'szokapcsolata nem' / 'eredeti szokapcsolat nem'.
+        tobbszavas = _kombinacio_tobbszavas(sorok)
+        if tobbszavas is not None:
+            for i, s in enumerate(sorok, 1):
+                if tobbszavas and re.search(r'az eredetiben nem a motívum szava\)|hozzá tartozó eredeti szó nem', s):
+                    hely.append((lap, i, 'tobbszavas kombinacio, de a cimke/listafej egyetlen szo alakjat hasznalja (nem a motivum szava / eredeti szo nem)', i))
+                elif not tobbszavas and re.search(r'a motívum szókapcsolata nem|eredeti szókapcsolat nem', s):
+                    hely.append((lap, i, 'egyszavas kombinacio, de a mondat szokapcsolat alakot hasznal (szokapcsolata nem)', i))
         szamozatlan = any('nincs számozott jelentése' in s for s in sorok)
         if szamozatlan:
             for i, s in enumerate(sorok, 1):
@@ -334,6 +355,11 @@ def szamol_kategoria(ctx):
                 for w in re.findall(r'(\S+) \([^)]*\)', m.group(1)):
                     lanc.add(csupasz(w))
         parok = ctx['parok'].get(lap + '-001', [])
+        lanc_allito, latott_tabla = {}, set()
+        for i, s in enumerate(sorok, 1):
+            mt = re.match(r'^\| ([^|]+?) \| \d+ \| (A lánc szava áll a versben[^|]*) \|', s)
+            if sz[i - 1] == 3 and mt:
+                lanc_allito[mt.group(1).strip()] = i
         for i, s in enumerate(sorok, 1):
             if sz[i - 1] != 3 or not s.startswith('|'):
                 continue
@@ -342,6 +368,15 @@ def szamol_kategoria(ctx):
             if m and csupasz(m.group(1)) in lanc and 'Más szó áll a versben, nem a motívum lexémája' in s:
                 hely.append((lap, i, f'{m.group(1)}: nem lanc-szo a 3.-ban, de a 4. szakasz szavai kozott', i))
                 continue
+            # D23 vakfolt (b): a sor 'szava áll bennük, de a lánc egyik szava sem', de a kategoria leirasa a kategoria-tablaban
+            # azt allitja, hogy 'A lánc szava áll a versben'
+            if m and 'Más szó áll a versben, nem a motívum lexémája' not in s:
+                cimke = re.match(r'^\| [^|]+ \| [^|]+ \| ([^|:]+?):', s)
+                if cimke and cimke.group(1).strip() in lanc_allito:
+                    hely.append((lap, i, f'{m.group(1)}: a sor szerint nem lanc-szo, de a kategoria leirasa szerint a lanc szava all a versben', i))
+                    if lanc_allito[cimke.group(1).strip()] not in latott_tabla:
+                        latott_tabla.add(lanc_allito[cimke.group(1).strip()])
+                        hely.append((lap, lanc_allito[cimke.group(1).strip()], 'kategoria-tabla: A lanc szava all a versben, de sorai szerint a lanc egyik szava sem', lanc_allito[cimke.group(1).strip()]))
             if 'Más szó áll a versben, nem a motívum lexémája' in s:
                 low = s.lower()
                 for p in parok:

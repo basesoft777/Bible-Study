@@ -165,8 +165,24 @@ class ALapon(unittest.TestCase):
         # F241 D23 (DT-F241w): a hamis párhuzam a teljes Károliban keres, szövetségi szűrés nélkül: 2066 -> 2289;
         # M7 (DT-F241zy): 5 vers fölött összegző mondat, a teljes lista a lenyílóban
         self.assertIn('<summary>A 2289 vers</summary>', szoveg14)
-        self.assertIn('A Károliban 2289 vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata '
-                      'nem; például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)
+        # DT-F241d23a: a HAMART kombinációi egyszavasak, ezért az „eredetiben nem a motívum szava” alak áll
+        self.assertIn('A Károliban 2289 vers van, amelyben a magyar kulcsszó áll, de az eredetiben nem a motívum szava; '
+                      'például 1Móz 1:1, 1Móz 1:2, 1Móz 1:10, 1Móz 1:11 és 1Móz 1:12.', szoveg14)
+        self.assertIn('**Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben nem a motívum szava): ', szoveg14)
+        self.assertIn('a hozzá tartozó eredeti szó nem.', szoveg14)
+
+    def test_a_hamis_parhuzam_szoveg_a_kombinacio_szoarany_szerint(self):
+        """F241 D23 (DT-F241d23a, integrátori döntés 2026-12-13): egyszavas kombináció (HAMART; a TEREMT-lapon a pont nem áll) → „nem a motívum
+        szava”, többszavas kombináció (ISTENTISZT: קָרָא + שֵׁם; vegyes lapon is) → „a motívum szókapcsolata nem”;
+        a címke, a listafej és az összegző mondat együtt vált."""
+        kapcs = ('de az eredetiben a motívum szókapcsolata nem', 'a hozzá tartozó eredeti szókapcsolat nem.')
+        szo = ('de az eredetiben nem a motívum szava', 'a hozzá tartozó eredeti szó nem.')
+        for azonosito, varazs, tiltott in (('ISTENTISZT-001', kapcs, szo), ('HAMART-001', szo, kapcs)):
+            szoveg = '\n'.join(pont(azonosito, 'Rejtett / hamis párhuzam'))
+            for resz in varazs:
+                self.assertIn(resz, szoveg, azonosito)
+            for resz in tiltott:
+                self.assertNotIn(resz, szoveg, azonosito)
 
 
 class SzamitasSzabalyai(unittest.TestCase):

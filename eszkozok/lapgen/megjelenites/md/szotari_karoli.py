@@ -91,6 +91,14 @@ def kovetkezo(ny, m):
     return ny.s('s4.p14.kov', kombok=kombok, talalat=m.talalat, szazalek=m.teves_szazalek)
 
 
+def _szokapcsolat(m):
+    """Szókapcsolatos alakot kap a 4.14 hamis-párhuzam három szövege (címke, listafej, összegző), ha a hamis
+    párhuzamot kiváltó kombinációk (`m.kulcsok`) bármelyike többszavas; egyszavas kombinációknál az „eredeti szava”
+    alak áll (F241 D23, DT-F241d23a: a kombináció szóaránya választ a két jóváhagyott alak közül; vegyes lapon a
+    lap egy mondata áll, ezért a többszavas kombináció dönt)."""
+    return any(len(k.szavak) > 1 for k in m.kulcsok)
+
+
 def _hamis_vers(ny, szo_iras, v):
     """Egy hamis versszám a lap alakján: a motívum másik szavával, ha a versben áll."""
     if v.szavak:
@@ -119,10 +127,10 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     if not m.rejtett:
         mondatok.append(ny.s('s4.p14.rejtett.nincs'))
     if m.hamis_szam > konfig.KAROLI_HAMIS_NYITVA:   # az első versek példaként, a teljes lista a lenyílóban (F241 D23, M7)
-        mondatok.append(ny.s('s4.p14.hamis.osszegzo', n=m.hamis_szam,
+        mondatok.append(ny.s('s4.p14.hamis.osszegzo' if _szokapcsolat(m) else 's4.p14.hamis.osszegzo.szo', n=m.hamis_szam,
                              peldak=_hamis_peldak(ny, szo_iras, m.hamis)))
     if m.hamis_szam and m.mogott:
-        mondatok.append(ny.s('s4.p14.hamis.lelet', mogott=tuple(
+        mondatok.append(ny.s('s4.p14.hamis.lelet.kapcs' if _szokapcsolat(m) else 's4.p14.hamis.lelet', mogott=tuple(
             ny.s('s4.p14.mogott', idezett=_idezett(ny, g.kulcsszo), eredeti=nevelovel((g.szo,)), db=g.versek)
             for g in m.mogott)))
     elif not m.hamis_szam:
@@ -148,7 +156,7 @@ def parhuzam(iro, ny, szakasz, modell, keret, szo_iras, szo_nevelovel):
                          kulcsszavak=tuple(_idezett(ny, szo) for szo in r.hianyzo)))
         iro.ures()
     if m.hamis_szam:
-        _bekezdes(iro, ny.s('s4.p14.hamis.cim', n=m.hamis_szam))
+        _bekezdes(iro, ny.s('s4.p14.hamis.cim.kapcs' if _szokapcsolat(m) else 's4.p14.hamis.cim', n=m.hamis_szam))
     if m.hamis:
         hosszu = m.hamis_szam > konfig.KAROLI_HAMIS_NYITVA
         if hosszu:
