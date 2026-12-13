@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-12",
-   "commit": "ea2dbaece"
+   "commit": "7218a0c8e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6739,6 +6739,26 @@
      "🟢"
     ],
     "sor": 1046
+   },
+   {
+    "id": "DT1147",
+    "feladat": "A 4.2 „A motívum helyein” bekezdés címkéje önálló sablonsorként (F241-K38; F241-D20 generátorvonal; 2026-12-12)",
+    "kerdes": "Az ANTROP-001 4.2-ben „a szótár egyiket sem idézi” áll, utána „A szótár idézi a verset, de … : 1Móz 2:7.”: az első állítás hamis. Ok: a `_helyein` (`eszkozok/lapgen/megjelenites/md/kartya.py`) üres csoportlistánál feltétel nélkül az `s4.p2.helyein.ures` sort adja, a `tartomany` és a `pont_nelkul` listát nem nézi; a mondat puszta elhagyásával a bekezdés címke nélkül indulna, mert a címke csak a `.ures` és az `s4.p2.helyein` soron áll.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1075
+   },
+   {
+    "id": "DT1148",
+    "feladat": "Az ANTROP-001 kivonatának határ-bekezdése (F241-K50; F241-D20 generátorvonal; 2026-12-12)",
+    "kerdes": "A régi bekezdés (`fcdad130a^`) a motívumtábla `negativ_kriterium` mezőjét 72 tizenkét szavas ablakban szó szerint ismételte, ezért a lap a `kriterium_egyszer` kapun (`eszkozok/lapgen/ismetles.py`) megállt; az `fcdad130a` szövege a TR-mércét és a két név szerinti kivételt elhagyta.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1076
    }
   ],
   "javasolt": [],
