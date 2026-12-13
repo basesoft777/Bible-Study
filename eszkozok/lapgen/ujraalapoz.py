@@ -1,6 +1,6 @@
 """lapgen.ujraalapoz — a B19 lapszintű regresszió újraalapozása (F241-K57; D25: a jóváhagyott lap az ismert állapot).
 
-    python eszkozok/lapgen/ujraalapoz.py --id HAMART-001 [--uj <könyvtár>] [--forras <commit>] [--ts <dátum>] [--ir]
+    python eszkozok/lapgen/ujraalapoz.py --id <ID> [--uj <könyvtár>] [--forras <commit>] [--ts <dátum>] [--ir]
 
 Mit csinál:
 1. **Tiszta munkafa.** Piszkos munkafán (`git status --porcelain` nem üres) megáll: a hash-ek a commitolt állapotot
@@ -71,7 +71,7 @@ def general(gyoker, motivum, cel):
 
 
 def _sha(gyoker, utvonal):
-    tartalom = R._olvas(os.path.join(gyoker, *utvonal.split('/')))
+    tartalom = R.olvas(os.path.join(gyoker, *utvonal.split('/')))
     return hashlib.sha256(tartalom).hexdigest(), len(tartalom)
 
 
@@ -79,12 +79,12 @@ def referencia_sorok(motivum, uj_konyvtar, gyoker):
     """A referencia-tábla új sorai: [(tipus, b_id, utvonal, sha256, meret)], előbb a jóváhagyott lap nézetei, utána a
     naplóból a bemenetek (b_id, útvonal szerint rendezve, ismétlés nélkül)."""
     naplo_ut = os.path.join(uj_konyvtar, R.NAPLO_FAJLNEV % motivum)
-    if not os.path.isfile(naplo_ut):
+    if not R.van_fajl(naplo_ut):
         raise R.MerceHiba('hiányzik az olvasási napló: %s' % naplo_ut)
     ki = []
     for nezet in R.NEZETEK:
         ut = '%s/%s_%s.md' % (R.REFERENCIA_KONYVTAR, motivum, nezet)
-        if os.path.isfile(os.path.join(gyoker, *ut.split('/'))):
+        if R.van_fajl(os.path.join(gyoker, *ut.split('/'))):
             sha, meret = _sha(gyoker, ut)
             ki.append(('referencia', R.NEM_FAJL, ut, sha, str(meret)))
     if not ki:
@@ -93,7 +93,7 @@ def referencia_sorok(motivum, uj_konyvtar, gyoker):
     for sor in R.tsv_sorok(naplo_ut, R.NAPLO_OSZLOPOK):
         if sor['utvonal'] == R.NEM_FAJL or sor['b_id'] in R.HASH_OR_KIVETEL:
             continue
-        if not os.path.isfile(os.path.join(gyoker, *sor['utvonal'].split('/'))):
+        if not R.van_fajl(os.path.join(gyoker, *sor['utvonal'].split('/'))):
             elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
             continue
         sha, meret = _sha(gyoker, sor['utvonal'])
@@ -108,33 +108,27 @@ def referencia_sorok(motivum, uj_konyvtar, gyoker):
 
 def referencia_szoveg(motivum, sorok, forras, ts):
     fej = ('# F241-K57: a B19 újraalapozása (eszkozok/lapgen/ujraalapoz.py; D25, D26): a jóváhagyott lap '
-           '(lexikon/%s_*.md) az ismert állapot; a bemenetek az új generátor olvasási naplójából. A sha256 és a meret '
+           '(%s/%s_*.md) az ismert állapot; a bemenetek az új generátor olvasási naplójából. A sha256 és a meret '
            'sorvég-normalizált tartalomból számolt (minden CRLF → LF a bájtokban). scope=olvasási napló, %s | '
-           'forras=%s | ts=%s' % (motivum, motivum, forras, ts))
+           'forras=%s | ts=%s' % (R.REFERENCIA_KONYVTAR, motivum, motivum, forras, ts))
     return '\n'.join([fej, '\t'.join(R.REFERENCIA_OSZLOPOK)] + ['\t'.join(s) for s in sorok]) + '\n'
 
 
 def engedely_szoveg(forras, ts):
     fej = ('# F241-K57: a B19 regresszió engedélyfájlja az újraalapozás után (új séma: okhoz kötött engedély, `minta` | '
-           '`ok` kötés, az ok_id FK az adat/hibaokok.tsv-re; a `sor` kötés megszűnt). Napló, nem adattábla. '
-           'scope=újraalapozás | forras=%s | ts=%s' % (forras, ts))
+           '`ok` kötés, az ok_id FK a %s-re; a `sor` kötés megszűnt). Napló, nem adattábla. '
+           'scope=újraalapozás | forras=%s | ts=%s' % (R.hibaok_tabla(), forras, ts))
     return '\n'.join([fej, '\t'.join(R.ENGEDELY_OSZLOPOK_UJ)]) + '\n'
 
 
 def _regi_bemenetek(gyoker):
     ut = os.path.join(gyoker, *R.REFERENCIA_TSV.split('/'))
-    if not os.path.isfile(ut):
+    if not R.van_fajl(ut):
         return set()
     try:
         return {(s['b_id'], s['utvonal']) for s in R.tsv_sorok(ut, R.REFERENCIA_OSZLOPOK) if s['tipus'] == 'bemenet'}
     except R.MerceHiba:
         return set()
-
-
-def _ir(ut, szoveg):
-    os.makedirs(os.path.dirname(ut), exist_ok=True)
-    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(szoveg)
 
 
 def ujraalapoz(motivum, uj_konyvtar, gyoker=R.GYOKER, forras=None, ts=None, ir=False, tisztasag=True):
@@ -155,8 +149,8 @@ def ujraalapoz(motivum, uj_konyvtar, gyoker=R.GYOKER, forras=None, ts=None, ir=F
         'engedely': engedely_szoveg(forras, ts),
     }
     if ir:
-        _ir(os.path.join(gyoker, *R.REFERENCIA_TSV.split('/')), eredmeny['referencia'])
-        _ir(os.path.join(gyoker, *R.ENGEDELY_TSV.split('/')), eredmeny['engedely'])
+        R.szoveget_ir(os.path.join(gyoker, *R.REFERENCIA_TSV.split('/')), eredmeny['referencia'])
+        R.szoveget_ir(os.path.join(gyoker, *R.ENGEDELY_TSV.split('/')), eredmeny['engedely'])
     return eredmeny
 
 
