@@ -249,6 +249,29 @@ def szamol_helyszam(ctx):
             for i, v in ertek:
                 if v != mod:
                     hely.append((lap, i, f'osszes hely: {v} vs a lap tobbi helyen {mod}', i))
+        # (e) 4.10 "a W N helyéből k helyen" vs az Áttekintés-tabla "Helyek a motívumban" (a "+" szókapcsolat kimarad)
+        tabla = {}
+        for i, s in enumerate(sorok):
+            if s.startswith('| Szó (kiejtés) |') and s.rstrip().endswith('Helyek a motívumban |'):
+                for t in sorok[i + 2:]:
+                    if not t.startswith('|'):
+                        break
+                    cl = [c.strip() for c in t.strip().strip('|').split('|')]
+                    if len(cl) >= 2 and re.fullmatch(r'\d+', cl[-1]):
+                        tabla.setdefault(csupasz(cl[0]), int(cl[-1]))
+                break
+        in410 = False
+        for i, s in enumerate(sorok, 1):
+            if s.startswith('#### '):
+                in410 = s.startswith('#### 4.10.')
+            if not in410:
+                continue
+            for m in re.finditer(r'(?:^|\s)(?:az?) (\S+ \([^)]+\)(?: \+ \S+(?: \([^)]+\))?)*) (\d+) helyéből', s):
+                if '+' in m.group(1):
+                    continue
+                w = csupasz(m.group(1))
+                if w in tabla and tabla[w] != int(m.group(2)):
+                    hely.append((lap, i, f'{m.group(1)}: 4.10 {m.group(2)} helyéből != attekinto {tabla[w]}', i))
     return {'tabla': None, 'lap': hely}
 
 
