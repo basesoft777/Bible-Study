@@ -415,9 +415,10 @@ def _parhuzam(sz, sorok):
             HamisVers(vers, tuple(f.szo(Strong(kod)) for kod in motivum_szavai)))
     mogott = []
     for kulcsszo, lista in sz.mogott(hamis, kulcs).items():
-        # a leggyakoribb szó szűrés nélkül: az egyszavas kombináció szava a hamis versben nem állhat (a `hamis()` kizárja),
-        # a szókapcsolat egy tagja viszont állhat, és ha ő a leggyakoribb, azt kell mondani (F241-D23, F282: az ISTENTISZT
-        # 17 hamis versében a קָרָא áll, a régi szűrés a ritka שָׁוַע-t mondta „leggyakrabban”-nak)
+        # a leggyakoribb szó szűrés nélkül (F241-D23, F282): a régi szűrés a kulcsos kombinációk minden tagját kizárta,
+        # így a szókapcsolatos motívumnál a tagot is (ISTENTISZT: a hamis versek többségében a קָרָא áll, a lap a ritka
+        # שָׁוַע-t mondta „leggyakrabban”-nak). A `hamis()` a TAHOT/TAGNT Strong-halmazán zárja ki az egyszavas kombináció
+        # versét, a `mogott()` a B54-párosításon számol; ha a kettő eltérne, a motívum saját szava is megjelenhet itt.
         elso = lista[:1]
         if elso:
             mogott.append(Mogott(idezet(sz.alakok.idezheto(kulcsszo)), f.szo(Strong(elso[0][0])), elso[0][1]))

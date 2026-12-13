@@ -21,3 +21,14 @@ Gyökérok-javítás minden kódváltozásnál (nem lapszintű folt); a sablonso
 
 - 4: az `y` utótagú helyőrző → `DT-F241zy` (döntésfájl, sablontábla, konfig, tesztek); a határkérdés nyitott tétele törölve (lezárva: integrátori döntés, 2026-12-13 — a határ meglévő döntéseken áll, DT478; a Sir 3:55 már csoportosan kizárt); a `TERKEP.md` újragenerálva (`lapgen_terkep.py --ir`).
 - 1–3, 6–7: szöveg- és címkekérdés — minta az integrátornak (D7), a számlálók a döntés után igazodnak.
+
+## A CI-javítókör ellenőrzése (2026-12-13, az utód gazda köre)
+
+Ellenőr: `fuggetlen-ellenor`, modell `claude-opus-5-5`. Tartomány: `31d1ce1ac..170448ae8` (6 commit: E1 proveniencia-cellák, F244 helyőrző-hivatkozás, K55 névelő, 4.14 „mögött”, DT-F241zzl, F282 helyszám 15/25/6, DT-F241zzm). Szint `teljes`.
+
+**Eredmény: ELTÉRÉS: 4 tétel, mind alacsony súlyú.** Az 1–7. állításból 5 teljesen igazolt. A helyi `futtat.py --valtozott` kilépési kódja 0, az `ellenoriz.py` 0 sértést ad, az osztálykapu és a tesztje zöld. Nem ellenőrizhető: a „mögött” pontos 16-os száma (a B54-párosítás nem kérdezhető le), valamint a lap nélküli 6 motívum.
+
+1. **E17:** a sablontábla a main-hez képest +13 sor, bontási napló nélkül (az ágon korábbról). → `naplok/F241_D23_sablon_bontas.md` (gépi, kulcsonkénti lista).
+2. **Az `s4.p6.szo.ures.helyek` ismert sora** az n=0 kaput rossz helyre tette. → Javítva: a kapu a `szamitas/lxx.py`-ban van (KapuHiba: „nincs sora az 5. szakaszban”).
+3. **A `0d52c9412` üzenete és kódkommentje** túlállított: a régi szűrés a kulcsos kombinációk tagjait zárta ki, nem „minden szót”, és a „nem állhat” állítás nem igazolt. → A komment javítva: megnevezi a két alapot (TAHOT/TAGNT, ill. B54), és kimondja a feltevést. A commitüzenet a push előtti ágon sem íródik át: ez a sor helyesbíti.
+4. **A DT-F241zzm forrásmezője** idézet nélküli volt. → Az orkesztrátor szava bekerült. Az „orkesztrátor” szóhasználat a D26 szerint helyes.

@@ -76,7 +76,7 @@ s4.p2.app.fejcim.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó m
 s4.p6.gorog	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondanak (1 verséből 2); a „további” mondat nem nullára fut
 s4.p6.gorog.egy	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondanak (1 verséből 2)
 s4.p6.szo.ures	SZAM_EGYEZTETES	valódi: egy versre „ezek” (a hívó szabad n-nel hívja, lxx.py)
-s4.p6.szo.ures.helyek	SZAM_EGYEZTETES	zaj: h=0/n=0 mellett; a .helyek változatot a hívó csak h ≠ n esetén hívja, a 4.6 szava a motívum sorainak Strong-számaiból jön (h ≥ 1, szamitas/szocikkek.py), az n=0 ágat a hívó kapuja zárja (md/lxx.py `_szo_mondat`); jóváhagyta: DT-F241zzm
+s4.p6.szo.ures.helyek	SZAM_EGYEZTETES	zaj: h=0/n=0 mellett; a .helyek változatot a hívó csak h ≠ n esetén hívja, a 4.6 szava a motívum sorainak Strong-számaiból jön (h ≥ 1, szamitas/szocikkek.py), az n=0 ágat a számítás kapuja zárja (szamitas/lxx.py, KapuHiba: „nincs sora az 5. szakaszban”), a .helyek változatot a hívó csak h ≠ n esetén kéri (md/lxx.py `_szo_mondat`); jóváhagyta: DT-F241zzm
 s4.p6.tars	SZAM_EGYEZTETES	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); n=0 nem fordul elő (versek None esetén a s4.p6.tars.nincs sor áll, lxx.py 236–237); a statikus próba a hívó ágát nem látja
 s4.p6.tars	SZAM_VALTOZAT	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); a statikus próba a hívó ágát nem látja
 s4.p6.tars.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); jóváhagyta: DT1120
