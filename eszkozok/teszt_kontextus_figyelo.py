@@ -97,7 +97,7 @@ class KuszobTeszt(unittest.TestCase):
             with open(os.path.join(d, '.claude', 'settings.json'), 'w', encoding='utf-8') as f:
                 json.dump({'modelSettings': {'claude-opus-5-5': {'autoCompactWindow': 1000000}}}, f)
             self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (1000000, 'settings'))
-            self.assertEqual(kf.ablak_kuszob(1000000, 'claude-opus-5-5'), (600000, 920000))
+            self.assertEqual(kf.ablak_kuszob(1000000, 'claude-opus-5-5'), (600000, 970000))
             self._sorozat(d, 'teszt-1m-%d' % os.getpid(), 'claude-opus-5-5',
                           ((590000, None), (610000, 'KONTEXTUS-600: 610 ezer / 1000 ezer. Gazda:'), (650000, None)))
 
@@ -107,7 +107,8 @@ class KuszobTeszt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(kf.ablak_meret('claude-sonnet-5', d), (400000, 'tabla'))
             self.assertEqual(kf.ablak_kuszob(400000, 'claude-sonnet-5'), (320000, 368000))
-            self.assertEqual(kf.ablak_kuszob(400000), (320000, 368000))  # ismeretlen modell: 0,92
+            self.assertEqual(kf.ablak_kuszob(400000), (320000, 368000))
+            self.assertEqual(kf.ablak_kuszob(400000, 'claude-opus-5-5'), (320000, 368000))  # F296: a 0,97 csak az 1 milliós ablakra  # ismeretlen modell: 0,92
             vart = ('KONTEXTUS-320: 330 ezer / 400 ezer. Gazda: fejezd be a mostani lépést, írd meg a handoffot (`/csere`), '
                     'szólj az orkesztrátornak. Orkesztrátor: csak figyelmeztetés; szólj a gazdáknak, hogy új kört ne indítsanak.')
             self._sorozat(d, 'teszt-400-%d' % os.getpid(), 'claude-sonnet-5',
@@ -209,7 +210,7 @@ class KuszobTeszt(unittest.TestCase):
             kemeny = kf.uzenet(860000, 850000, 1000000, 'gazda', 'claude-opus-5-5')
             self.assertEqual(kemeny, 'KONTEXTUS-850: 860 ezer / 1000 ezer. Gazda: állj meg a lépés végén; a handoff legyen '
                                      'kész, szólj az orkesztrátornak.')
-            self.assertIn('tömörítés kb. 920 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
+            self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
             self._sorozat(d, 'teszt-850-%d' % os.getpid(), 'claude-opus-5-5',
                           ((610000, 'legfeljebb 850 ezerig'), (700000, None), (849000, None),
                            (851000, 'KONTEXTUS-850: 851 ezer'), (900000, None)))

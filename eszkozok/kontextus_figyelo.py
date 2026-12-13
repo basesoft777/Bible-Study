@@ -33,7 +33,7 @@ változó > a settings-fájlok (felhasználói, projekt, helyi) `modelSettings.<
 mezője > a `eszkozok/kontextus_ablak.json` tábla (leghosszabb egyező előtag) > a tábla `alap_ablak`-ja (400 ezer). A hook-bemenet
 modellt és ablakot nem ad (a SessionStart kivételével), ezért ez becslés; a tábla a Claude Code dokumentációján és a 2026-12-13-i
 mérésen áll. A tábla modellenként a tömörítési arányt is adja (Opus, Sonnet, ismeretlen: 400 ezer, 0,92; az Opus 1 milliós ablakát
-a settings `autoCompactWindow` adja). A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
+a settings `autoCompactWindow` adja, azon a tábla `tomorites_arany_1m` aránya áll: 0,97, mért 2026-12-13). A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
 indítható (a szerkesztő nincs jelen), a lépése végéig folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön
 (`KONTEXTUS-850`: állj meg a lépés végén; a szerkesztő, 2026-12-13: „mehet mind a négy”). Ha a
 küszöb az ablak miatt 600 ezer alatt van, a jelzés neve a küszöbbel nő/csökken (`KONTEXTUS-320` a 400 ezres ablakon).
@@ -229,13 +229,17 @@ def ablak_tabla():
     return alap, tom, bizt, modellek if isinstance(modellek, dict) else {}
 
 
-def tabla_sor(modell):
-    """(ablak vagy None, tömörítési arány) a tábla modellsorából; nincs sor: (None, alap arány)."""
+def tabla_sor(modell, ablak=None):
+    """(ablak vagy None, tömörítési arány) a tábla modellsorából; nincs sor: (None, alap arány). F296: ha a sor
+    `tomorites_arany_1m` mezőt ad és az ablak legalább 1 millió, az az arány (mért 2026-12-13: Opus 1 milliós ablak,
+    tömörítés kb. 97%-nál; a 0,92 a 400 ezres ablak mért aránya, ott marad)."""
     _, tom, _, modellek = ablak_tabla()
     sor = _modell_kulcs(modellek, modell)
     if isinstance(sor, dict):
         try:
             arany = float(sor.get('tomorites_arany') or tom)
+            if ablak and ablak >= 1000000 and sor.get('tomorites_arany_1m'):
+                arany = float(sor['tomorites_arany_1m'])
         except (TypeError, ValueError):
             arany = tom
         return token_szam(sor.get('ablak')), arany
@@ -266,7 +270,7 @@ def ablak_meret(modell, cwd=None):
 def ablak_kuszob(ablak, modell=None):
     """(figyelmeztetési küszöb, tömörítési pont): min(600 ezer/env, ablak × 0,80), ablak × a modell tömörítési aránya."""
     _, _, bizt, _ = ablak_tabla()
-    return min(csere_kuszob(), int(ablak * bizt)), int(ablak * tabla_sor(modell)[1])
+    return min(csere_kuszob(), int(ablak * bizt)), int(ablak * tabla_sor(modell, ablak)[1])
 
 
 def kemeny_ervenyes(ablak, modell=None):

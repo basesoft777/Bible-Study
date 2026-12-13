@@ -1,10 +1,10 @@
 {
-  "_leiras": "A kontextus-figyelő (eszkozok/kontextus_figyelo.py) tömörítési ablaka és tömörítési aránya modellenként. Az ablak sorrendje: CLAUDE_CODE_AUTO_COMPACT_WINDOW környezeti változó > settings modelSettings.<modell>.autoCompactWindow (felhasználói, projekt, helyi) > settings autoCompactWindow > ez a tábla (a modellazonosító leghosszabb egyező előtagja) > alap_ablak. A tömörítési arány mindig a tábla modellsorából (különben alap_tomorites_arany). Az Opus-sor a biztonságos irány (400 ezer): az 1 milliós ablakot a settings autoCompactWindow adja (a szerkesztő gépén megvan; ahol nincs, pl. a VPS, a jelzés nem maradhat el). Mérve 2026-12-13: Opus-orkesztrátor 1 milliós ablak, tömörítés kb. 97%-nál; Sonnet-gazda 400 ezres ablak, tömörítés kb. 368 ezernél (92%).",
+  "_leiras": "A kontextus-figyelő (eszkozok/kontextus_figyelo.py) tömörítési ablaka és tömörítési aránya modellenként. Az ablak sorrendje: CLAUDE_CODE_AUTO_COMPACT_WINDOW környezeti változó > settings modelSettings.<modell>.autoCompactWindow (felhasználói, projekt, helyi) > settings autoCompactWindow > ez a tábla (a modellazonosító leghosszabb egyező előtagja) > alap_ablak. A tömörítési arány mindig a tábla modellsorából (különben alap_tomorites_arany); a `tomorites_arany_1m` mező az 1 milliós vagy nagyobb ablakra szól (forrása a lent idézett 2026-12-13-i mérés: Opus, 1 milliós ablak, tömörítés kb. 97%-nál; F296). Az Opus-sor a biztonságos irány (400 ezer): az 1 milliós ablakot a settings autoCompactWindow adja (a szerkesztő gépén megvan; ahol nincs, pl. a VPS, a jelzés nem maradhat el). Mérve 2026-12-13: Opus-orkesztrátor 1 milliós ablak, tömörítés kb. 97%-nál; Sonnet-gazda 400 ezres ablak, tömörítés kb. 368 ezernél (92%).",
   "alap_ablak": 400000,
   "alap_tomorites_arany": 0.92,
   "biztonsagi_arany": 0.80,
   "modellek": {
-    "claude-opus": {"ablak": 400000, "tomorites_arany": 0.92},
+    "claude-opus": {"ablak": 400000, "tomorites_arany": 0.92, "tomorites_arany_1m": 0.97},
     "claude-sonnet": {"ablak": 400000, "tomorites_arany": 0.92},
     "claude-sonnet-4": {"ablak": 200000, "tomorites_arany": 0.92},
     "claude-haiku": {"ablak": 400000, "tomorites_arany": 0.92},
