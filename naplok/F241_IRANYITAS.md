@@ -188,6 +188,22 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Párhuzamosítás** (a szerkesztő, 2026-12-13): „mehet”. A független Opus-ellenőr a kapuval egy időben fut, nem utána; a következő kaput az a gép (helyi vagy VPS) futtatja, amelyik előbb szabad; gépenként egy lapgen-futás marad (D25: „Maradjon egy”).
 - **Átvezetve a D24/D25-ben már szereplők közül nem ismétlem:** BDB-szál, VPS-csapat, K45, ALVIL-001, K50 határ-bekezdés, API-keret, apparátus-blokk, D23 M1–M7 és hamis párhuzam alapja, session-takarítás, görög nyelvtani lista, KAROLI-SZOTARI-ALAK hatóköre, B19-mérce, integrátori eszközök, `fuggetlen-ellenor` → Opus.
 
+### D27 — a 2026-12-13-i szerkesztői döntések, 3. rész (az orkesztrátor átvezetése)
+Forrás: az orkesztrátor jegyzete (`ORKESZTRATOR_DONTESEK_IRANYITASBA_2026-12-13.md`, „A D26 után”); a D26-ban már szereplőt nem ismétlem.
+- **K3-leírás javítása** (a szerkesztő, 2026-12-13): „Igen, mehet”. Az új szöveg: „a szó a motívumban tematikus helyeken vagy a lánc egy másik szava mellett áll; ebben a versben a lánc egyik szava sem áll” (DT-F241zzk, a D23-ágon; a D26 K3-leírását javítja).
+- **ISTENTISZT hamis-párhuzam feje, új 2. mondat** (a szerkesztő, 2026-12-13): „Igen, mehet”. A `s4.p14.hamis.cim.kapcs` szövege: „Ha a versben a motívum valamelyik szava mégis áll (például a szókapcsolatnak csak az egyik tagja), az a hely után zárójelben olvasható.” (DT-F241zzl, a D23-ágon).
+- **Olvasói tételmérce #11 és #22** (a szerkesztő, 2026-12-13): „Igen, igazítsd a #11 és #22 elvárását”.
+- **Párhuzamosítás és előre hozott mérés** (a szerkesztő, 2026-12-13): „Törekedjünk a feladatok párhuzamosítására, a szabályok szerint. Hozhatunk előre méréseket ha szükséges.”
+- **Státuszüzenetek** (a szerkesztő, 2026-12-13): „A sessionok által küldött statusz üzenetek tömörebbek legyenek!”
+- **A következő kör és a K54-küszöb** (a szerkesztő, 2026-12-13): „Igen, mehet így”. A számláló-pontossági kapu küszöbe: legalább 0,8 pontosság legalább 10 elemű mintán; kisebb mintánál csak jelzés, kapu nincs (F241-K54).
+- **A D23 push-engedélye** (a szerkesztő, 2026-12-13): „Igen, pusholj”.
+- **Eltérő kontextusablak** (a szerkesztő, 2026-12-13): „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja jól működött egy auto compactal nem kellene tudást vesziteni”. Ablakfüggő kontextus-kapu (`claude/kontextus-ablak-kapu`): kisebb ablaknál handoff a tömörítés előtt.
+- **Távollét-felhatalmazás** (a szerkesztő, 2026-12-13): „Távol leszek a géptől. A döntéseket te hozod meg , az átadásokat, modellválasztásokat kezeled is figyeled. Ha elérted a 600K határt, szólsz a gazdáknak, hogy az aktuális körüket fejezzék be és új kört ne indítsanak.”
+- **Kontextus szerepenként** (a szerkesztő, 2026-12-13): „az integrátotnál, a gazdák cserélnek”; „az orkesztrátor nevében benne van”. A figyelő a címből dönti el a szerepet (#1204). Az `IRANY.md` „Így dolgozunk” első pontja ehhez igazítva: az orkesztrátor 600 ezernél figyelmeztet; a gazda a küszöbnél handoffot ír, az utódot az orkesztrátor indítja.
+- **Modellválasztás a kódolásra** (a szerkesztő, 2026-12-13: „de ez csak egy mérő programozása volt”): kész tervből kódolás Sonnet; Opus a tervezés, a mérlegelés és a hosszú gazdakörök; az ellenőr Opus.
+- **Négy folyamatváltozás** (a szerkesztő, 2026-12-13: „mehet mind a négy”): (1) távollétben az 1M-es gazda a lépés végéig, legfeljebb ~850 ezerig folytathat, a handoff a küszöbnél megíródik (#1204); (2) a gépsor-jegy commithoz kötve, elmozdult fejnél törlődik (`claude/gepsor-fej-kotes`); (3) merge, amint egy PR kész (kapu + CI + Opus-ellenőr), nincs előre rögzített sorrend (orkesztrátori munkarend); (4) szerepenkénti modelltábla és indítási hook (`claude/modell-szerep-kapu`).
+- **Nyitott apróság (#1204 után):** 1M-es Opus-ablakon a `KONTEXTUS-850` üzenet a tömörítést 920 ezerre írja a mért 970 ezer helyett (az arány a táblából jön, nem a settingsből); javítás a következő eszköz-PR-ban.
+
 ### Szálállapot — 2026-12-13 10:35 (pillanatkép; az élő állapot az irányadó)
 - **Thayer–BDB PR:** ág `claude/f241-d20-thayer-bdb-9b0c2c`, fej `560cae8df`; a VPS-kapu a régi `843def427`-en fut, valószínűleg elavult; első lépés a gazdával tisztázni, utána független ellenőr, C5-lista, PR „[ELLENŐRZŐ]”, merge nélkül.
 - **Csapat-ág beolvasztás:** ág `claude/f241-d20-team-merge-c414d6`, fej `a41c8882f`; a Thayer–BDB `63787c4fd`-jére épül, az új fejre újra rá kell építeni; számlálók zöldek; a csak-VPS `claude/f241-d20-team-ci` (`a6f32a838`) ebben a PR-ban pusholandó.
