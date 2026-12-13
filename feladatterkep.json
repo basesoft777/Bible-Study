@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "eab5848f5"
+   "commit": "3f3c3c842"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6759,6 +6759,16 @@
      "🟢"
     ],
     "sor": 1076
+   },
+   {
+    "id": "DT1149",
+    "feladat": "PR-CIM-SESSIONNEV-KAPU: az „[ELLENŐRZŐ]” PR-cím és a session-név szabálya gépi kapu (F296)",
+    "kerdes": "A szerkesztő 2026-12-13-án: „Ne integrátor név legyen a sessionban hanem orkesztrátor . A session nevében legyen benne az inditás időpontja: ez szabály. /Az ellenőrző agentet érintő PR címének „[ELLENŐRZŐ]” előtaggal kell kezdődnie, az alágens ezt pótolta, és utána a CI zöld lett / - ez visszatérő hiba - legyen rá megoldás”.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1077
    }
   ],
   "javasolt": [],
