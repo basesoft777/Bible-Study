@@ -184,7 +184,7 @@ _THAYER_META = re.compile(r'(?i)Septuaginta|használ|\bidő\b|aoriszt|alakban|sz
 
 
 def _nyers(hu):
-    """A Thayer-szöveg normalizálás előtti alakja (DT-F241ab, DT-F241tmb): a lapgen normalizálója
+    """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
     (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
     return getattr(hu, 'nyers', hu)
 
