@@ -16,8 +16,8 @@ SAJAT = lambda wd: 'claude/x'  # noqa: E731
 MAIN = lambda wd: 'main'  # noqa: E731
 
 
-def v(parancs, fn=SAJAT, ps=False):
-    return po.vizsgal(parancs, '.', ag_fn=fn, powershell=ps)
+def v(parancs, fn=SAJAT, ps=False, push=lambda wd: None, alias=lambda wd, n: None):
+    return po.vizsgal(parancs, '.', ag_fn=fn, powershell=ps, push_fn=push, alias_fn=alias)
 
 
 class Push(unittest.TestCase):
@@ -116,6 +116,42 @@ class Push(unittest.TestCase):
         self.assertIsNone(v('git push --push-option ci.skip origin claude/x'))
         self.assertIsNone(v('git push -o ci.skip'))
         self.assertIsNotNone(v('git push -o ci.skip origin main'))
+
+    def test_osszevont_kapcsolo(self):
+        for k in ('-lc', '-ec', '-xc', '-c'):
+            self.assertIsNotNone(v('bash %s "git push origin main"' % k), k)
+
+    def test_encodedcommand(self):
+        import base64
+        e = base64.b64encode('git push origin main'.encode('utf-16-le')).decode()
+        self.assertIsNotNone(v('powershell -EncodedCommand ' + e, ps=True))
+        self.assertIsNotNone(v('pwsh -enc ' + e, ps=True))
+        j = base64.b64encode('git push origin claude/x'.encode('utf-16-le')).decode()
+        self.assertIsNone(v('powershell -EncodedCommand ' + j, ps=True))
+        self.assertIsNone(v('powershell -EncodedCommand ###', ps=True))
+
+    def test_refspec_nelkuli_cel_a_gittol(self):
+        self.assertIsNotNone(v('git push', push=lambda wd: 'origin/main'))
+        self.assertIsNotNone(v('git push origin', push=lambda wd: 'origin/main'))
+        self.assertIsNotNone(v('git push', push=lambda wd: 'origin/claude/masik'))
+        self.assertIsNone(v('git push', push=lambda wd: 'origin/claude/x'))
+        self.assertIsNone(v('git push', push=lambda wd: None))
+
+    def test_push_konfig_felulir(self):
+        self.assertIsNotNone(v('git -c remote.origin.push=HEAD:main push origin claude/x'))
+        self.assertIsNotNone(v('git -c push.default=matching push'))
+        self.assertIsNone(v('git -c user.name=x push origin claude/x'))
+
+    def test_elore_beallitott_alias(self):
+        al = lambda wd, n: 'push' if n == 'ps' else ('!git push --force' if n == 'pf' else None)  # noqa: E731
+        self.assertIsNotNone(v('git ps origin main', alias=al))
+        self.assertIsNotNone(v('git pf origin claude/x', alias=al))
+        self.assertIsNone(v('git ps origin claude/x', alias=al))
+        self.assertIsNone(v('git st origin main', alias=al))
+
+    def test_signed_nem_kap_erteket(self):
+        self.assertIsNotNone(v('git push --signed origin main'))
+        self.assertIsNone(v('git push --signed origin claude/x'))
 
     def test_hook_bemenet(self):
         be = json.dumps({'tool_name': 'Bash', 'tool_input': {'command': 'git push origin main'}}).encode()
