@@ -548,9 +548,22 @@ def macula_szofaj(morf):
     return 'Np' if (morf or '')[:2] == 'Np' else (morf or '')[:1]
 
 
+# A TBESH morfológia-fejének megfelelője a Macula (OSHB) szófaj-betűjében: A melléknév, D határozószó, R elöljáró,
+# C kötőszó, P névmás, T partikula, N főnév, V ige (a `macula_szofaj` alakja). Ismeretlen fej: '' (nem egyezik semmivel).
+_TBESH_SZOFAJ = {'N': 'N', 'V': 'V', 'A': 'A', 'Adv': 'D', 'Prep': 'R', 'Conj': 'C', 'PerP': 'P', 'DemP': 'P',
+                 'Intg': 'P', 'Intj': 'T', 'Neg': 'T', 'Cond': 'T', 'Part': 'T'}
+
+
+def tbesh_szofaj(morph):
+    """A TBESH `H:Adv`, `A:N-M` stb. morfológiájából a Macula szófaj-betűje (`_TBESH_SZOFAJ`), név esetén is a
+    nyelvtani osztály (N:N-M-T → N); ismeretlen: ''."""
+    return _TBESH_SZOFAJ.get(morph.split(':', 1)[1].split('-')[0], '') if ':' in morph else ''
+
+
 def tbesh_alsorok(strongok):
     """A TBESH (`konkordancia/TBESH.txt`) alsorai a megadott héber Strong-számokra: {entry_id: (kapcsolat, lemma,
-    szófaj-osztály, név-e)}. A szófaj-osztály a morfológia betűje (H:N-M → N, H:A → A, H:V/A:V → V); név, ha a
+    szófaj-osztály, név-e)}. A szófaj-osztály a Macula betűje (`tbesh_szofaj`: H:N-M → N, H:A → A, H:Adv → D,
+    H:Prep → R, H:V/A:V → V); név, ha a
     morfológia `N:`-nel kezdődik, vagy a kapcsolat „a Name of”/„a Part of” (névhez tartozó alsor)."""
     ki = {}
     with open(os.path.join(KONK, 'TBESH.txt'), 'r', encoding='utf-8-sig', newline='\n') as f:
@@ -563,7 +576,7 @@ def tbesh_alsorok(strongok):
                 continue
             kapcs, morph = kapcs.strip(), c[5]
             nev = morph.startswith('N:') or kapcs.startswith(('a Name of', 'a Part of'))
-            osztaly = morph.split(':', 1)[1][:1] if ':' in morph else ''
+            osztaly = tbesh_szofaj(morph)
             ki[e] = (kapcs, heber_lemma(c[3]), osztaly, nev)
     return ki
 
