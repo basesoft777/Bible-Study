@@ -1096,6 +1096,14 @@ def kapu(args):
         except (OSError, subprocess.SubprocessError):
             pass
     print('push_elott: alap %s, fej %s, %d változott fájl, PR-cím: %s' % (alap[:8], fej[:8], len(fajlok), pr_cim or '(nincs)'))
+    if not pr_cim:
+        try:
+            from ellenorzes.szabalyok import e16_ellenorzo_onmodositas
+            if e16_ellenorzo_onmodositas(fajlok, ''):
+                print('FIGYELEM (E16): a diff érinti az ellenőrzőt, és még nincs nyitott PR: a leendő PR címe „[ELLENŐRZŐ]” előtaggal kezdődjön '
+                      '(`gh pr create --title "[ELLENŐRZŐ] …"`; kapu: eszkozok/pr_cim_or.py).')
+        except Exception:
+            pass
     if lapgen_helyben_megall(fajlok, args, alap=alap, fej=fej):
         print(LAPGEN_VPS_UZENET)
         return 3

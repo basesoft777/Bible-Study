@@ -10,6 +10,26 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/pr_cim_or.py\" || true",
+            "timeout": 40
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__ccd_session__start_session|mcp__ccd_session_mgmt__set_session_title",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/session_cim_or.py\" || true",
+            "timeout": 40
+          }
+        ]
       }
     ],
     "PostToolUse": [
