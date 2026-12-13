@@ -149,6 +149,20 @@ def sorban_teszt():
         P.kapu, P.dokumentum_diff, gepsor.Sor, P.csak_dokumentum_pr = regi
 
 
+def lap_sor_fej_teszt():
+    """DT-F296: a `lap_sor` a kapu sorba állás előtt olvasott fejét köti a jegyhez (az elmozdulás a sorba állás előtt is kiesik)."""
+    import gepsor
+    kapott = {}
+    regi = gepsor.Sor
+    gepsor.Sor = lambda leiras, **k: kapott.update(k)
+    try:
+        P.lap_sor('teszt', fej='a' * 40)
+    finally:
+        gepsor.Sor = regi
+    ellenoriz(kapott.get('fej') == 'a' * 40, 'lap_sor: a kapu feje a Sor fej= paramétere (%s)' % kapott)
+    ellenoriz(gepsor.ELAVULT_FEJ_KOD == 4 and issubclass(gepsor.ElavultFej, gepsor.Elavult), 'ElavultFej: 4-es kód, az Elavult leszármazottja')
+
+
 def dontesfajl_teszt():
     """F272: a döntésfájl (B51) tartalma szerint érinti a lapot (ideiglenes git-repó a valódi jegyzékkel)."""
     import tempfile
@@ -643,6 +657,7 @@ def main():
               'dok-diff: a valódi E28-indító (NYITOTT_FELADATOK.md) felismerve')
 
     sorban_teszt()
+    lap_sor_fej_teszt()
     dontesfajl_teszt()
 
     # DT-F248a (gyors pont): a main-beolvasztás a gyors pont után nem az ág változása (ideiglenes git-repó)

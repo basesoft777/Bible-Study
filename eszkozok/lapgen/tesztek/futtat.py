@@ -27,8 +27,12 @@ def main(argv):
     else:
         csomag = betolto.discover(ITT, pattern='teszt_*.py', top_level_dir=ITT)
     import gepsor
-    with gepsor.Sor('lapgen-tesztek%s (%s)' % ((': ' + ' '.join(argv)) if argv else '', os.getcwd()), kizarolagos=True):
-        eredmeny = unittest.TextTestRunner(verbosity=1).run(csomag)
+    try:
+        with gepsor.Sor('lapgen-tesztek%s (%s)' % ((': ' + ' '.join(argv)) if argv else '', os.getcwd()), kizarolagos=True):
+            eredmeny = unittest.TextTestRunner(verbosity=1).run(csomag)
+    except gepsor.ElavultFej as exc:   # DT-F296: a fej a sorra várás alatt elmozdult
+        print(str(exc), file=sys.stderr)
+        return gepsor.ELAVULT_FEJ_KOD
     print('futott: %d, hiba: %d, bukás: %d, kihagyva: %d' % (
         eredmeny.testsRun, len(eredmeny.errors), len(eredmeny.failures), len(eredmeny.skipped)))
     return 0 if eredmeny.wasSuccessful() else 1

@@ -20,7 +20,8 @@ Kódból:
     with gepsor.Sor('push_elott.py teljes kapu', kizarolagos=True):
         ...
 A `futtat` kilépési kódja a parancsé; a sor hibájánál 2; ha a jegyet újabb jegy kiváltotta (lent: „Elavult jegy”), 3;
-ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (lent: „Fej-kötés”), 4.
+ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (lent: „Fej-kötés”), 4. A `Sor` ilyenkor `ElavultFej`-et dob; a hívó
+(`push_elott.py`, `lapgen/tesztek/futtat.py`) „ELAVULT FEJ” sorral és 4-es kilépéssel kezeli.
 
 Működés:
   * A sor egy könyvtár a repón kívül: `~/.pardes/gepsor/` (Windowson `%USERPROFILE%\\.pardes\\gepsor\\`, WSL-ben a WSL home-ja;
@@ -59,14 +60,18 @@ Működés:
     kóddal tér vissza (a parancsot nem futtatja). A FUTÓ jegyet a sor nem állítja le (más folyamatát nem állítjuk le), az
     újabb jegy beálláskor csak FIGYELEM-sort ír az elavult futó jegyről. Kapcsoló: `futtat --nem-valt` (a jegyen `nem_valt: true`:
     sem kiváltani, sem kiváltódni nem fog: a régi viselkedés). A nem `futtat` jegyek (kódból, `Sor`) érintetlenek.
-  * Fej-kötés (DT-F296): a `futtat` jegy beálláskor rögzíti a munkakönyvtár `git rev-parse HEAD`-jét (`fej` mező; régi, `fej` nélküli
+  * Fej-kötés (DT-F296): a `futtat` és a kódból belépő `Sor` jegye is (a teljes kapu, a `lap_sor`, a lapgen-futtató ezen át megy)
+    beálláskor rögzíti a munkakönyvtár `git rev-parse HEAD`-jét (`fej` mező; régi, `fej` nélküli
     jegy érvényes marad). Amíg a jegy VÁR (és az indulása előtti utolsó újranézésnél is), a gazdája minden újranézésnél összeveti a
     munkakönyvtár mai HEAD-jével; ha elmozdult, törli a saját jegyét, `elavult` eseményt ír a naplóba, egysoros üzenettel
     („ELAVULT FEJ: <régi> → <új>; add be újra a végleges fejen”) kilép, és a 4-es kilépési kóddal tér vissza (a parancsot nem
     futtatja): a kapu így nem fut elavult fejen. A FUTÓ jegyet a sor nem állítja le (más folyamatát nem állítjuk le); az
     `allapot` csak „[ELAVULT FEJ]” jelzést tesz a sorára (csak ugyanezen a gépen és platformon, ahol a munkakönyvtár olvasható).
     Ha a munkakönyvtár nem git-munkafa (vagy a HEAD nem olvasható), a jegy fej-kötés nélkül megy, figyelmeztetéssel. Kapcsoló:
-    `futtat --fej-kotes-nelkul`. A nem `futtat` jegyek (kódból, `Sor`) érintetlenek.
+    `futtat --fej-kotes-nelkul` (a `Sor`-nál és a `push_elott.py --fej-kotes-nelkul`-nál a `PARDES_SOR_FEJ_KOTES_NELKUL` környezeti
+    változó). A `Sor(fej=…)` a hívó által már olvasott fejet köti (a `push_elott.py` a sorba állás előtt olvasott fejét), így a
+    sorba állás előtti elmozdulás is kiesik. Szándékos: ha egy futó folyamat ugyanabban a munkafában checkoutol (a HEAD mozdul),
+    az ott várakozó jegy is kilép; a futót ez nem érinti, a munkafák külön HEAD-jét viszont nem keveri.
   * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
     mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul), pid, worktree, leírás,
     várt mp, futott mp (`elavult` esemény a kiváltott jegyé). A naplóírás hibája csendes (a sort nem állítja meg). A régi kódú példányok nem naplóznak.
@@ -104,6 +109,7 @@ NAPLO_NEV = 'gepsor_naplo.tsv'
 NAPLO_FEJ = ['ts', 'esemeny', 'jegy', 'mod', 'pid', 'worktree', 'leiras', 'vart_mp', 'futott_mp']
 ALAP_JELZES_PERC = 90
 ELAVULT_KOD = 3   # a `futtat` kilépési kódja, ha a várakozó jegyet újabb jegy kiváltotta
+FEJ_KOTES_NELKUL_VALTOZO = 'PARDES_SOR_FEJ_KOTES_NELKUL'
 ELAVULT_FEJ_KOD = 4   # a `futtat` kilépési kódja, ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (DT-F296)
 VARAKOZAS_MP = 2.0
 
@@ -415,9 +421,10 @@ class Sor(object):
     `konyvtar`, `kiir`, `alvas`, `folyamat_fn`, `varakozas` a tesztekhez cserélhető."""
 
     def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False,
-                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None, fej_kotes=None, fej_fn=None):
+                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None, fej_kotes=None, fej_fn=None, fej=None):
         self.leiras = leiras
-        self.fej_kotes = bool(futtat) if fej_kotes is None else bool(fej_kotes)
+        self.fej_kotes = (not os.environ.get(FEJ_KOTES_NELKUL_VALTOZO)) if fej_kotes is None else bool(fej_kotes)
+        self._fej_elore = fej
         self.fej_fn = fej_fn or _git_fej
         self.futtat = bool(futtat)
         self.nem_valt = bool(nem_valt)
@@ -460,7 +467,7 @@ class Sor(object):
             self.ag = _git_ag() if self.futtat else ''
         self.fej = ''
         if self.fej_kotes:
-            self.fej = self.fej_fn(os.getcwd())
+            self.fej = self._fej_elore or self.fej_fn(os.getcwd())
             if not self.fej:
                 self.kiir('[sor] FIGYELEM: a munkakönyvtár HEAD-je nem olvasható (nem git-munkafa?): a jegy fej-kötés nélkül megy: %s'
                           % self.leiras)

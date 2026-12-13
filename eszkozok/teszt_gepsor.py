@@ -864,11 +864,49 @@ class FejKotesTeszt(unittest.TestCase):
         with self._sor(futtat=True, ag='', fej_fn=lambda k: 'a' * 40) as s:
             self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], 'a' * 40)
 
-    def test_nem_futtat_jegy_es_kapcsolo_nem_kot(self):
-        with self._sor(fej_fn=lambda k: 'a' * 40) as s:          # kódból belépő Sor: nincs kötés
+    def test_a_sor_is_kot_es_a_kapcsolo_oldja(self):
+        with self._sor(fej_fn=lambda k: 'a' * 40) as s:          # kódból belépő Sor (kapu, lapgen-futtató): kötött
+            self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], 'a' * 40)
+        with self._sor(fej_kotes=False, fej_fn=lambda k: 'a' * 40) as s:
             self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
-        with self._sor(futtat=True, ag='', fej_kotes=False, fej_fn=lambda k: 'a' * 40) as s:
-            self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
+        os.environ[gepsor.FEJ_KOTES_NELKUL_VALTOZO] = '1'
+        try:
+            with self._sor(fej_fn=lambda k: 'a' * 40) as s:
+                self.assertEqual(gepsor.jegy_olvas(self.kv, s.jegy)['fej'], '')
+        finally:
+            os.environ.pop(gepsor.FEJ_KOTES_NELKUL_VALTOZO, None)
+
+    def test_sor_elmozdult_fejjel_elavultfej_kivetel(self):
+        self._foglalt()
+        fej = ['a' * 40]
+
+        def alvas(mp):
+            fej[0] = 'b' * 40
+        with self.assertRaises(gepsor.ElavultFej):
+            with self._sor(kizarolagos=True, alvas=alvas, fej_fn=lambda k: fej[0]):
+                self.fail('nem futhat')
+
+    def test_a_hivato_fejet_ad_a_sorba_allas_elotti_elmozdulas_is_kiesik(self):
+        self._foglalt()          # a hívó még a régi fejet olvasta; a sorba álláskor a HEAD már más
+        with self.assertRaises(gepsor.ElavultFej):
+            with self._sor(kizarolagos=True, fej='a' * 40, fej_fn=lambda k: 'b' * 40):
+                self.fail('nem futhat')
+
+    def test_ures_git_olvasas_a_ciklusban_nem_itel(self):
+        self._foglalt()
+        hivas = []
+
+        def fej(k):
+            hivas.append(1)
+            return 'a' * 40 if len(hivas) == 1 else ''       # a beálláskor olvasható, utána hibás olvasás
+        n = []
+
+        def alvas(mp):
+            n.append(1)
+            os.remove(os.path.join(self.kv, '00000000000000000001_1_aa.jegy'))
+        with self._sor(kizarolagos=True, alvas=alvas, fej_fn=fej):
+            pass
+        self.assertEqual(len(n), 1)
 
     def test_elmozdult_fej_varakozas_kozben_kilep_es_torli_a_jegyet(self):
         self._foglalt()
