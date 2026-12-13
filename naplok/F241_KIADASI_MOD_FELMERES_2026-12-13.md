@@ -1,4 +1,4 @@
-Mérce: a kiadási módú generálás BUKÁS-a okonként · Állapot: mérve, csoportosítás szakaszonként; okonkénti terv részleges (keretkorlát) · Következő: az orkesztrátor dönt a GK-27-ről és a javítókörről · Akadály: a GK-27 átnézés-sor (szerkesztői nézés)
+Mérce: a kiadási módú generálás BUKÁS-a okonként · Állapot: kész (az orkesztrátor szűkítésével, 2026-12-14) · Következő: a B-ok javítóköre az orkesztrátor szavára; a GK-27 a C5-é · Akadály: a GK-27 átnézés-sor (szerkesztői nézés)
 
 # F241 — a kiadási mód felmérése (2026-12-13)
 
@@ -17,26 +17,41 @@ Proveniencia: scope=TEREMT-001, HAMART-001, ISTENTISZT-001, `fo.lap_keszit` munk
 
 **Helyesbítés a K57 száraz futás jegyzetéhez:** a „101 ismétlődő szósor” a kódban (`fo.py` 54., 166–167. sor; `ismetles.ismetlesek`) mindkét módban csak figyelmeztetés, a kiadást nem állítja meg. A K57 a GK-27-et nem láthatta, mert munka módban futott.
 
-## 2. Az ismétlés-figyelmeztetések (nem buktatnak) szakaszonként
+## 1a. A B-ok gyökéroka (a lánc végig)
 
-| Szakasz | TEREMT | HAMART | ISTENTISZT |
-|---|---|---|---|
-| 3. Kizárt és vizsgált helyek (a kizárás-indoklás sablonmondatai: „a versben nem a motívum…”, „más szó áll a versben…”, „…nem a motívum lexémája”) | 3 (+2 közös a 6.-kal) | 63 | 7 (+1) |
-| 4. Szótári háttér | 4 | 12 | 7 |
-| 6. Kereszthivatkozások (pl. „a Treasury of Scripture Knowledge …”) | 2 | 12 | 1 |
-| Kolofon (licencmondatok, „CC BY 4.0 …”) | 12 | 9 | 10 |
-| 2. Előfordulások | 1 | 4 | 1 |
-| 10. Értelmezés / 7. Kapcsolatok | 2 / 0 | 0 / 1 | 0 |
-| **Összesen** | **23** | **101** | **29** |
+A lapon (HAMART-001, 6. Kereszthivatkozások, „Indok” cella, Jer 4:23 és Jer 4:28): „A Jer 4:23 a „תהו/בהו (tóhú/bóhú) — teremtés-visszavonás” motívum (TEREMT-002) tagja”.
+
+1. **Forrás (adat):** `adat/jeloltek.tsv` 442–443. sor (HAMART-001, Jer 4:23 / Jer 4:28, `elutasítva`), az indoklás szövege: „… motívum ([ID: TEREMT-002]) tagja”. A szerkezeti jelölés szándékos (`bemenet/kereszthiv.py` docstring: „a szövegben álló motívum-hivatkozás szerkezet”).
+2. **Bemenet:** `bemenet/kereszthiv.py` `_indok()` a `_MOTIVUM_HIV_RX`-szel (`\[ID: ([A-Z]+-\d{3})\]`) helyesen darabolja: `IndokDarab(motivum=MotivumId('TEREMT-002'))`.
+3. **Megjelenítés (a hiba helye):** `megjelenites/md/kereszthiv.py` `indok_darab()` → `ny.s('s6.motivum', motivum=d.motivum)`; a sablon (`adat/lapgen_sablonok.tsv` 683. sor) szövege `{motivum}`, vagyis a nyers azonosító. Nem a B02 olvasói nevét (`ui_cimke`) írja, és linket sem ad.
+4. **Mellékhiba a forrásban:** az indoklás idézőjeles neve („תהו/בהו (tóhú/bóhú) — teremtés-visszavonás”) nem a TEREMT-002 mai neve (`adat/motivumok.tsv`: „Tohu va-vohu (תֹהוּ וָבֹהוּ, tóhú vávóhú) — …”). Ha a sablon javul, a cellában a név kétszer állna (a régi, idézett és az olvasói).
+
+**Kiterjedés:** `[ID: …]` az `adat/jeloltek.tsv`-ben 4 sorban (HAMART-001 2, HODIT-001 1, MENNY-001 1); kiadott lapon csak a HAMART kettő.
+
+## 2. Az ismétlés-figyelmeztetések (nem buktatnak) típusonként
+
+| Típus (szakasz) | TEREMT | HAMART | ISTENTISZT | Együtt |
+|---|---|---|---|---|
+| Kizárás-indoklás sablonmondata (3. Kizárt és vizsgált helyek: „a versben nem a motívum…”, „más szó áll a versben…”, „…nem a motívum lexémája”) | 1 | **63** | 7 | 71 |
+| ugyanez a 3. és a 6. szakasz közös találataként | 2 | 0 | 1 | 3 |
+| Kereszthivatkozás-mondat (6. szakasz, pl. „a Treasury of Scripture Knowledge …”) | 0 | 12 | 1 | 13 |
+| Szótári forrásszöveg (4. Szótári háttér) | 4 | 12 | 7 | 23 |
+| Kolofon (licencmondatok, „CC BY 4.0 …”) | 12 | 9 | 10 | 31 |
+| 2. Előfordulások | 1 | 4 | 1 | 6 |
+| 10. Értelmezés (a TEREMT egy találata a 11. szakasszal közös) | 3 | 0 | 1 | 4 |
+| 7. Kapcsolatok / 8. Kapcsolódó motívumok | 0 | 1 | 1 | 2 |
+| **Összesen** | **23** | **101** | **29** | **153** |
+
+A kizárás-sablonmondat külön sorban: **HAMART-001 63**. Az okonkénti szétválogatás most nem kell (az orkesztrátor szűkítése).
 
 ## 3. Okonkénti terv (előzetes; a becslés session-órában, ×1,7-tel)
 
 | Ok | Javítási szint | Számláló | Becslés | Szerkesztői döntés? |
 |---|---|---|---|---|
 | A/A′ GK-27 átnézés-sor | nem kód: a C5 szerkesztői nézése után az `adat/lap_atnezesek.tsv` új sora (lapnként); kódjavítás nem kell | meglévő: a kiadási módú generálás maga (`--mod kiadas`) | ~0,3 (a sorok), a nézés a szerkesztőé | **igen** — a C5 (lapkiadás) része; amíg nincs, kiadás nincs |
-| B TEREMT-002 nyers azonosító (HAMART 6. szakasz) | generátor: a kereszthivatkozás-ág a B02 `ui_cimke`-t írja az azonosító helyett (ha a TEREMT-002-nek nincs olvasói neve: tábla, B02) | meglévő: `motivum_id.talalatok` / olvasói kapu `MOTIVUM_ID`; új `hibaokok.tsv`-sor kell | ~1,0 | nem, ha a név a B02-ben megvan; ha nincs, új olvasói név → igen |
+| B TEREMT-002 nyers azonosító (HAMART 6. szakasz, 2 hely) | (1) generátor: az `s6.motivum` sablon és az `indok_darab()` a B02 olvasói nevét (`ui_cimke`) adja, a motívumlap linkjével, a többi motívum-hivatkozás mintájára; (2) adat, a forrásban: a 4 `[ID: …]`-indoklás a B76 olvasói alakkal (`adat/olvasoi_indoklasok.tsv`) úgy, hogy a régi idézett név ne álljon a név mellett | meglévő: `motivum_id.talalatok` (a kiadási mód BUKÁS-a; most 2 → 0); új `hibaokok.tsv`-sor `MOTIVUM-HIV-AZONOSITO` (előtte 2, cél 0), a teljes adaton a `[ID: …]`-sorok száma (4) a mérőszám | ~1,2 (generátor + 4 adatsor + teszt) | a B76 olvasói alak mondata lapmondat: a kiadott HAMART-on a C5-listába kerül; új szerkesztői döntés nem kell, ha az olvasói név a B02-ből jön |
 | C ismétlés, kizárás-sablon (HAMART 63) | generátor: a 3. szakasz azonos indoklás-sablonját csoportosan, egyszer kiírni (a `munkaszo.tabla_jegyzetek` mintájára) | meglévő: `ismetles.ismetlesek` darabszáma; ok-sor kell | ~2,5 | igen: új lapmondat (D7: mintaként a szerkesztő elé) |
 | D ismétlés, Kolofon licencmondatok (31) | generátor vagy `ISMETLES` kivétel a licenc-megjelölésre | ugyanaz | ~1,0 | nem (technikai), ha csak kivétel |
-| E ismétlés, Szótári háttér + Kereszthivatk. (38) | vizsgálandó: forrásszöveg-ismétlés (BDB/Thayer, TSK) — nem okonként szétválogatva | ugyanaz | ~1,5 a szétválogatással | nyitott |
+| E ismétlés, Szótári háttér + Kereszthivatk. (36; a 3.–6. közös 3 a C-hez tartozik) | vizsgálandó: forrásszöveg-ismétlés (BDB/Thayer, TSK) — nem okonként szétválogatva | ugyanaz | ~1,5 a szétválogatással | nyitott |
 
-**Nem vizsgálva (keretkorlát):** az ismétlés-találatok okonkénti szétválogatása az E-csoportban; az, hogy a futó gazdakörök (pontcím `claude/f241-pontcim`, SECE-homonim `claude/f241-sece-homonim`, D23-okok `claude/f241-d23-okok-beemeles`, K37 `claude/f241-k37-hamart-5moz2818`; egyik sincs bent a main-en) megszüntetik-e valamelyiket. A K37 (az 5Móz 28:18 kizárása) a HAMART 3. szakaszának egy sorát érinti, a C-csoport számát legfeljebb eggyel módosíthatja; a többi kör a szótári glosszákat érinti, a B-t és az A-t nem.
+**Nem vizsgálva (az orkesztrátor szűkítése, 2026-12-14):** az ismétlés-találatok okonkénti szétválogatása; az, hogy a futó gazdakörök (pontcím `claude/f241-pontcim`, SECE-homonim `claude/f241-sece-homonim`, D23-okok `claude/f241-d23-okok-beemeles`, K37 `claude/f241-k37-hamart-5moz2818`; egyik sincs bent a main-en) megszüntetik-e valamelyiket. A K37 (az 5Móz 28:18 kizárása) a HAMART 3. szakaszának egy sorát érinti, a C-csoport számát legfeljebb eggyel módosíthatja; a többi kör a szótári glosszákat érinti, a B-t és az A-t nem.
