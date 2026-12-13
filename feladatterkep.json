@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "0a42e57b5"
+   "commit": "e733e58ee"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7219,6 +7219,16 @@
      "🟢"
     ],
     "sor": 1122
+   },
+   {
+    "id": "DT1195",
+    "feladat": "A lapgen statikus szerkezeti tesztje a CI-ben is fut (F296; 2026-12-13)",
+    "kerdes": "Fusson-e a `teszt_szerkezet.py` a CI-ben, ha a GK-01, GK-02, GK-05 sértését a #1203-ban sem a CI, sem az ellenőr nem fogta meg?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1123
    }
   ],
   "javasolt": [],
