@@ -1,4 +1,4 @@
-# A sece_homonim számláló szűkítése (F241-D20, 2026-12-13; a K54-mérés után): a kiesett jelöltek és ítéletük. Szabály: eszkozok/hibaok_szamlalo.py sece_homonim_szukites_oka (lexema / nev). Pontosság a 82 régi hibán: szűkítés után 51 jelölt, ebből 36 valódi (B81) = 71%; a 7 nem eldönthető nélkül 36/44 = 82%. Valódi (B81) pár nem esik ki. | scope=teljes SECE × Macula × B15 × TBESH | forras=python eszkozok/hibaok_szamlalo.py --ok sece_homonim | ts=2026-12-13
+# A sece_homonim számláló szűkítése (F241-D20, 2026-12-13; a K54-mérés után): a kiesett jelöltek és ítéletük. Szabály: eszkozok/hibaok_szamlalo.py sece_homonim_szukites_oka (lexema / nev). Pontosság a 82 régi hibán: szűkítés után 51 jelölt, ebből 34 valódi (B81) = 67%; a 9 nem eldönthető nélkül 34/42 = 81%. Valódi (B81) pár nem esik ki. | scope=teljes SECE × Macula × B15 × TBESH | forras=python eszkozok/hibaok_szamlalo.py --ok sece_homonim | ts=2026-12-13
 gorog_strong	heber_strong	jelolt_alsor	szukites_oka	itelet
 G0018	H2896	H2896B	lexema	nem_hiba
 G0066	H7704	H7704H	nev	nem_hiba

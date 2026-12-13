@@ -499,3 +499,17 @@ Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy
 - Független ellenőr (Opus, `31d1ce1ac..170448ae8`): ELTÉRÉS 4, mind alacsony, egy javítókörben rendezve (`naplok/F241_D23_fuggetlen_ellenor_2026-12-13.md`).
 - Modell: claude-opus-5-5 (a gazda; a két független ellenőr is Opus 5.5, a második a rebase utáni commitokra: RENDBEN, generátor- és adathiba nincs). A K57 szerkezeti javítása (#1208) után a négy ideiglenes `teszt_szerkezet`-sor kikerült az ismert listáról.
 - Nyitott: a push a szerkesztő engedélyére vár (a session engedélyezője elutasította); utána a CI a végleges fejen.
+
+## F241-D20 — a `sece_homonim` ok: a 82 jelölt párítélete, a B81 bővítése, a számláló szűkítése (generátor-gazda, 2026-12-13)
+
+**Mért lelet:** a `sece_homonim` számláló **82 → 0 hiba**, a nyitott **13 → 20** (D22, név szerint az `adat/hibaokok.tsv`-ben); 34 új B81-sor, 39 `nem_hiba`, 9 `nem_eldontheto`; a számláló szűkítése 33 bizonyított álpozitívot ejt ki, valódi párt egyet sem; pontosság a 82 régi hibán 34/51 = 67%, a nem eldönthetők nélkül 34/42 = 81%. Lapon: **nem mérhető** (a 34 pár egyike sem motívumszó).
+
+- **Ítéletszabály** (`naplok/F241_sece_homonim_parok_itelet_2026-12-13.tsv`): a Macula-token lemmája és szófaja a B15-alsor TBESH-lemmája és -morfológiája ellen (homonímia = más lexéma); azonos lexémánál a token-glossza és a SECE-definíció együtt; név-/névrész-alsor köznévi tokenhez nem tartozik; 75% alatti lexéma-többség vagy tanú–SECE ellentmondás: `nem_eldontheto` (DT1175). A korábbi kör 15 visszatartott H2896-sora (DT1179 (7)) ezzel lezárul: a tokenek melléknevek, a fő H2896A a helyes lexéma (`nem_hiba`); a G0019 → H2896C (טוֹבָה) B81.
+- **Adat:** `adat/sece_homonim_alsor.tsv` +34, `adat/sece_homonim_itelet.tsv` +48, `adat/javitosor_ok.tsv` +34 (ok: `sece_homonim`); folt-kapu RENDBEN.
+- **Számláló** (`eszkozok/hibaok_szamlalo.py`; az orkesztrátor döntése a K54-mérés után, #1211): `sece_homonim_szukites_oka` — (A) `lexema`: a jelölt TBESH-lexémájára 0 token, a főére ≥75%; (B) `nev`: a jelölt név-/névrész-alsor, a fő nem, és a fő lexémájára ≥75%. Kiesik 33: 31 `nem_hiba` + G0444, G2349 (a K54 álpozitívja). Az első változat a G1883/G2082 valódi hibáját is kiejtette (a fő „Most High” kapcsolata „in Hebrew of”); a (B) ezért a fő szófaját is nézi, teszttel. A K54 hét mintatétele a 82-ből mind egyezik az ítéletekkel.
+- **`sece_homonim_alsor` RuntimeError:** a lapmérés minden B81-párt a négy lapon keresett; most csak a referencia öt párja kötelező, a többi „a négy lapon nem álló B81-pár: N” sorban áll. A négylapos előnézeten: 0 tábla, 0 lap.
+- **Lapi hatás:** a négy lap előtte (main) és utána bájtra azonos (az időbélyegeken kívül); a B81-et csak a görög motívumszó SECE-blokkja olvassa (`szotari_sece.py:175`), és a teljes `elofordulasok.tsv` 15 görög motívumszava közt a 34 pár G-je nem áll.
+- **Független ellenőr** (Opus): ELTÉRÉS 5, egy javítókörben rendezve (`naplok/F241_sece_homonim_fuggetlen_ellenor_2026-12-13.md`).
+- **Külön lelet (nem ennek az oknak a része):** a H2896A (טוֹב, melléknév) B15-glosszája „kellemes” (TBESH brief gloss: pleasant); az alsor helyes, de az ἀγαθός melletti „kellemes” félrevezető lehet; a javítás a `glosszak_heber_hu.tsv`-é, az orkesztrátornál.
+- **Teszt:** `teszt_hibaok_szamlalo.py` 40 OK (5 új); `lapgen/tesztek/futtat.py sece_javitas` 17 OK.
+- **Modell:** claude-opus-5-5 (kért: Opus); a független ellenőr is Opus 5.5.
