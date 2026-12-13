@@ -205,8 +205,11 @@ class TestLapok(unittest.TestCase):
         self.assertNotIn('Lefordítva', t)
 
     def test_3b_thayer_fordites_nelkul_jelzes(self):
+        # igazítva (a szerkesztő, 2026-12-13: „Igen, igazítsd a #11 és #22 elvárását”): a G0264-nek 2026-11-30 óta (9c0a84f93) van magyar
+        # Thayer-fordítása, ezért a blokk a „Lefordítva” jelzést adja, a „Magyar fordítás nincs” nem jelenik meg
         b = latszik(self.blokk('/szo/G0264', 'szo.magyar_gorog'))
-        self.assertIn('Magyar fordítás nincs · az angol eredeti áll', b)
+        self.assertIn('Lefordítva · gépi fordítás', b)
+        self.assertNotIn('Magyar fordítás nincs', b)
         self.assertNotIn('Nincs adat (üres eredmény', b)
         self.assertIn('Thayer, angol (forrásszöveg)', latszik(self.lap('/szo/G0264')))     # F231 (#21): alul, csukva
 

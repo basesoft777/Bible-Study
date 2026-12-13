@@ -91,7 +91,11 @@ TETELEK = {
                E(H1242, 'van', r'^Apparátus és szövegkritika \d+ tétel$'),       # F231.17: a blokk marad, a szám felirattal
                E(H1242, 'nincs', r'^Apparátus és szövegkritika \d+$')]),
     11: ('J', [E('/szo/H7837', 'van', r'^A szótár ezt a szócikket nem tagolja számozott jelentésekre; a teljes szöveg áll\.$'),
-               E('/szo/H3615', 'van', r'^A szótár itt ragozott alakokat sorol; .*a törzs szövege egyben áll\.$'),
+               # igazítva (F291.1, a szerkesztő, 2026-12-13: „Igen, igazítsd a #11 és #22 elvárását”): a H3615 szócikke ma tagolt (Qal 1–2, Pi'el 1–2,
+               # az Alakok-sor a Qal alatt), ezért az „egyben áll” felirat nem jelenik meg
+               E('/szo/H3615', 'van', r"^A jelentések rendje a BDB szerint\nQal\n1teljesnek.*\n2elfogyni.*\nPi'el\n1teljessé tenni.*\n2véget vetni.*"),
+               E('/szo/H3615', 'van', r'^Alakok: perfectum '),
+               E('/szo/H3615', 'nincs_kep', r'A szótár itt ragozott alakokat sorol|a törzs szövege egyben áll'),
                E('/szo/H3615', 'nincs', r'^1—25$')]),
     12: ('J', [E('/szo/H2416', 'html', r'<details class="[^"]*"[^>]* open[^>]*>\s*<summary[^>]*>A magyar szócikk teljes szövege'),
                E('/szo/H2416', 'van', r'A tagolt kártya .*nem adja vissza|nem minden szövegrészét adja vissza|teljes szöveg nyitva')]),
@@ -111,8 +115,10 @@ TETELEK = {
                E('/szo/H0127', 'nincs_kep', r'אֶת־מִּיהָ|אֶתמִּֿיהָ|מָּֽצְתָה')]),
     21: ('J', [E('/szo/G0264', 'blokksor', ('szo.szotar', 'szo.elofordulas', 'szo.karoli_alakok', 'szo.thayer')),
                E('/szo/G0264', 'nincs_kep', r'^## \[szo\.tbesg\]\n(?:.*\n)*?## \[szo\.szotar\]')]),
-    22: ('J', [E('/szo/G0264', 'van', r'^Magyar fordítás nincs · az angol eredeti áll'),
-               E('/szo/G0264', 'html', r'Magyar fordítás nincs · az angol eredeti áll(?:(?!data-blokk=).)*lang="en"')]),
+    # igazítva (a szerkesztő, 2026-12-13: „Igen, igazítsd a #11 és #22 elvárását”): a G0264-nek 2026-11-30 óta (9c0a84f93) van magyar
+    # Thayer-fordítása, ezért a lap a „Lefordítva · gépi fordítás” blokkot adja, a „Magyar fordítás nincs” jelzés nem jelenik meg
+    22: ('J', [E('/szo/G0264', 'van', r'^Szótár: Thayer-szócikk modell-kimenet gépi feldolgozás\nLefordítva · gépi fordítás$'),
+               E('/szo/G0264', 'nincs_kep', r'Magyar fordítás nincs')]),
     24: ('R', []),
     25: ('J', [E('/szo/G0264?vers=Rom/3/23', 'van', r'^A Thayer besorolása: Róm 3:23$'),
                E('/szo/G0264?vers=Rom/3/23', 'html', r'class="igehely bdb-itt" href="/Rom/3/23"')]),
