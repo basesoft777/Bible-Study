@@ -1626,6 +1626,9 @@ def _f_bdb_apparatus(K):
     tabla_strong = b['alias']['tabla_strong'] if b['alias'] else K.strong
     d['vj_sorok'] = q.bdb_vers_jelentes(K.con, tabla_strong)
     d['ig'] = K.ig
+    # F241-K45 (DT-F241z): a „csak szabállyal” sorok és a vers-nézet nyelvtani szava (bizonyosság: szabály, nem idézet)
+    d['szabaly'] = q.vers_szabaly(K.con, tabla_strong, K.ig) if K.ig else None
+    d['nyelvtani_szerep'] = q.vers_nyelvtani(K.con, K.strong) if K.ig else None
     d['igetorzsek'] = _vers_igetorzsek(K) if K.ig else None
     d['kiejtes'] = _bdb_kiejtes(K)
     # F213: a szókártya adatai — a kézi címkék (SEMA 2.40), a szó LXX-párjai (Macula), a motívumhelyek, az angol fa (ugyanabból
@@ -1651,7 +1654,30 @@ def _besorolt(vj):
     return [r for r in vj.eros if r['_dom'] and r['utvonal'] not in ('fej', 'tagolatlan')]
 
 
-def _ebben_html(vj, ig, glosszak=None):
+def _szabaly_html(vj, szabaly, nyelvtani):
+    """F241-K45 (DT-F241z): a szabály szerinti réteg, az idézett besorolástól elválasztva. (a) A nyelvtani szó szerepe és glosszája
+    (a lista feltétel nélküli sora, ill. a pānîm elöljárós összetétele a versben): nem jelentéspont. (b) A szabály szerinti jelentéspont
+    csak a szótár által nem idézett versnél (`idezett=nem`; az idézett vers a régi úton marad), és csak ha a pont a megjelenített
+    bontás csomópontja. Visszaad: (a nyelvtani bekezdések, [(dom, pontnév, fordulat)])."""
+    ny, pontok, lat = Markup(''), [], set()
+    elemek = ([nyelvtani] if nyelvtani else []) + [(r['szerep'], r['glossza']) for r in szabaly or [] if r['szabaly'] == 'nyelvtani_panim']
+    for szerep, glossza in elemek:
+        if (szerep, glossza) not in lat:
+            lat.add((szerep, glossza))
+            ny += Markup('<p class="bdb-szabaly">%s</p>') % F('szk.szabaly_nyelvtani', szerep=szerep, glossza=glossza)
+    for r in szabaly or []:
+        if r['szabaly'] == 'nyelvtani_panim' or r['idezett'] != 'nem' or not vj.van:
+            continue
+        sor = {'szakasz': r['szakasz'], 'resz': r['resz'], 'utvonal': r['utvonal']}
+        sor['_cimke'] = _cimke(sor)
+        dom = vj.csp.get((sor['_cimke'], r['utvonal']))
+        if dom and (dom, r['bizonyitek']) not in lat:
+            lat.add((dom, r['bizonyitek']))
+            pontok.append((dom, vj.pont_nev(sor), r['bizonyitek']))
+    return ny, pontok
+
+
+def _ebben_html(vj, ig, glosszak=None, szabaly=None, nyelvtani=None):
     """A szókártya „A BDB besorolása” doboza (DT914, DT-F231c; a DT178 „Ebben a versben” doboza helyett): a vers jelentéspontja a
     szótár besorolásaként, csak biztos sornál; kétes besorolásnál, a szócikk fejénél és tagolatlan szócikknél jelölés nélkül. A
     pontok a jelentésre ugranak. A mért pontosság nem áll a lapon (DT733)."""
@@ -1669,6 +1695,8 @@ def _ebben_html(vj, ig, glosszak=None):
             ki.append(p)
         return Markup('; ').join(ki)
     ki = Markup('<p><b>%s</b></p>') % F('szk.besorolas_cim', ig=ig)
+    ny, sz_pontok = _szabaly_html(vj, szabaly, nyelvtani)
+    ki += ny
     if not vj.van:
         ki += Markup('<p>%s</p>') % F('szk.besorolas_nincs_tabla')
     else:
@@ -1677,8 +1705,13 @@ def _ebben_html(vj, ig, glosszak=None):
             ki += Markup('<p class="bdb-itt">%s %s</p>') % (F('szk.besorolas_pont'), pontok(biztos))
         elif vj.eros or vj.gyenge:
             ki += Markup('<p>%s</p>') % F('szk.besorolas_ketes')
+        elif sz_pontok:
+            ki += Markup('<p class="bdb-szabaly-pont">%s %s</p>') % (F('szk.szabaly_pont'), Markup('; ').join(
+                Markup('<a href="#%s">%s</a> (<span class="he" lang="he">%s</span>)') % (dom, nev, fordulat)
+                for dom, nev, fordulat in sz_pontok))
         else:
-            ki += Markup('<p>%s</p>') % F('szk.besorolas_nem_idezi')
+            if not ny:
+                ki += Markup('<p>%s</p>') % F('szk.besorolas_nem_idezi')
             if vj.torzs_jel:
                 jelolt = sorted(((tid, nev) for (_, nev, _), tid in vj.torzs_id.items() if tid in vj.torzs_jel))
                 ki += Markup('<p>%s %s</p>') % (F('szk.besorolas_torzs'), Markup(', ').join(
@@ -2138,7 +2171,7 @@ def _r_bdb_apparatus(d, K):
             F('szk.rendje'), F('szk.rendje'), Markup('').join(tj))
     ki += torzsek + szakaszok
     if ig:      # „A BDB besorolása” a kártya elején; a pont neve mellett a meghatározása (a jelentések bejárása után ismert)
-        ki = ki[:besorolas_helye] + _ebben_html(vj, ig, cx.get('glosszak')) + ki[besorolas_helye:]
+        ki = ki[:besorolas_helye] + _ebben_html(vj, ig, cx.get('glosszak'), d.get('szabaly'), d.get('nyelvtani_szerep')) + ki[besorolas_helye:]
     nem_az = sum(1 for r in vj.nem_azonosithato if _vj_feloldott(r)) if vj.van else 0
     if nem_az:
         ki += Markup('<p class="megj">%s</p>') % F('szk.nem_azonosithato', n=nem_az)
@@ -2530,10 +2563,11 @@ def _r_magyar_gorog(d, K):
             _helyek_pontos(db) if db else '', bek, angol)
     if K.ig:
         vp = q.thayer_vers_pontok(K.con, K.strong, K.ig)
+        nyt = q.vers_nyelvtani(K.con, K.strong)      # F241-K45 (DT-F241z): a nyelvtani szó szerepe, nem jelentéspont
         if vp is None:
             itt = F('szk.besorolas_nincs_tabla')
         elif not vp:
-            itt = F('szk.th_nem_idezi')
+            itt = F('szk.szabaly_nyelvtani', szerep=nyt[0], glossza=nyt[1]) if nyt else F('szk.th_nem_idezi')
         else:
             lat, ki_p = set(), []
             for szn, ut in vp:
@@ -2542,6 +2576,8 @@ def _r_magyar_gorog(d, K):
                     lat.add((dom, str(nev)))
                     ki_p.append(Markup('<a href="#%s">%s</a>') % (dom, nev) if dom else nev)
             itt = Markup('%s %s') % (F('szk.th_besorolas_pont'), Markup('; ').join(ki_p))
+            if nyt:
+                itt = Markup('%s %s') % (F('szk.szabaly_nyelvtani', szerep=nyt[0], glossza=nyt[1]), itt)
         ki += Markup('<div class="bdb-ebben"><p><b>%s</b></p><p>%s</p></div>') % (F('szk.th_besorolas_cim', ig=K.ig), itt)
     if len(tartalom) > 1:
         ki += Markup('<nav class="szk-tj" aria-label="%s"><p class="szk-tj-cim">%s</p><ol>%s</ol></nav>') % (

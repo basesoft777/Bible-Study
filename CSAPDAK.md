@@ -15,6 +15,7 @@
 - ellenőrzőt érintő PR címe „[ELLENŐRZŐ]” előtagú → gép: `szabalyok.py` E16 és a `gh pr create|edit` előtti hook `eszkozok/pr_cim_or.py`; a session címe indulás-időpontos → `eszkozok/session_cim_or.py`;
 - a független ellenőr (és az állítás-ellenőr) subagent mindig Opus (a szerkesztő, 2026-12-13) → gép: az `Agent|Task` előtti hook `eszkozok/ellenor_modell_or.py` (más `model`-nél elutasít; teszt: `eszkozok/teszt_ellenor_modell_or.py`);
 - kontextus-küszöb (orkesztrátor: 600 ezernél figyelmeztetés; gazda: 600 ezer vagy a kisebb ablak 80%-a, handoff és csere; a szerkesztő, 2026-12-13) → gép: a PostToolUse- és PreCompact-hook `eszkozok/kontextus_figyelo.py` (ablaktábla: `eszkozok/kontextus_ablak.json`; teszt: `eszkozok/teszt_kontextus_figyelo.py`); a szöveg: `MUNKAMENET.md` „Lépéshatári átadás”;
+- a session modellje és minimális ablaka szerepenként (a szerkesztő, 2026-12-13) → `eszkozok/modell_szerepek.json` (az egy hely); gép: a `start_session` előtti hook `eszkozok/modell_szerep_or.py` (teszt: `eszkozok/teszt_modell_szerep_or.py`);
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
 - a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;

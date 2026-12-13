@@ -1142,6 +1142,29 @@ def thayer_vers_pontok(con, g, karoli_vers):
         return None
 
 
+def vers_szabaly(con, s, karoli_vers):
+    """F241-K45 (DT-F241z): a „csak szabállyal” jelölt sorok (`adat/vers_szabaly_pont.tsv`, SEMA 2.94) egy Strongra és versre:
+    [dict] (`szabaly`, `valtozat`, `szerep`, `glossza`, `szakasz`, `resz`, `utvonal`, `bizonyitek`, `idezett`). A bizonyosságuk
+    `szabaly`, nem idézet: a hívó külön felirattal mutatja. None, ha a tábla hiányzik (régebbi adatbázis)."""
+    mezok = ('szabaly', 'valtozat', 'szerep', 'glossza', 'szakasz', 'resz', 'utvonal', 'bizonyitek', 'idezett')
+    try:
+        return [dict(zip(mezok, ['' if x is None else str(x) for x in r])) for r in con.execute(
+            'SELECT %s FROM vers_szabaly_pont WHERE strong=? AND karoli_vers=? ORDER BY token' % ', '.join(mezok), (s, karoli_vers))]
+    except sqlite3.OperationalError:
+        return None
+
+
+def vers_nyelvtani(con, s):
+    """F241-K45 (DT-F241z): a vers-nézet nyelvtani szava (`adat/vers_nyelvtani_lista.tsv`, SEMA 2.94), feltétel nélküli sor:
+    (szerep, glossza) vagy None. A feltételes sor (pānîm: `valtozat`) a `vers_szabaly`-ból jön, versenként."""
+    try:
+        r = con.execute("SELECT szerep, glossza FROM vers_nyelvtani_lista WHERE strong=? AND (valtozat IS NULL OR valtozat='')",
+                        (s,)).fetchone()
+    except sqlite3.OperationalError:
+        return None
+    return (str(r[0]), str(r[1])) if r else None
+
+
 def ubs_dbh_szo(con, h):
     """[(lexid, domen, definicio_en, glosszak_en, definicio_hu, glosszak_hu)] a héber Strong összes UBS DBH-jelentése
     (F121, DT393): az angol az `ubs_dbh_jelentesek`-ből (lexidenként az első sor), a magyar a `forditasok`-ból

@@ -329,3 +329,69 @@ A független találatonkénti smoke-audit 15 előző jelzésből 1 valós kódhi
 - A szerkesztőre vár: a `szotari_jel` ok elhagyása (mérceváltozás), az ANTROP-001 határ-bekezdésének átírása (`fcdad130a`, DT938), a címkeismétlés-szabály kimeneti lazítása (129 visszatérő címke, a kiadott HAMART-ot is érinti, C5), a commit-forma (11 commit trailer nélkül; nincs pusholva).
 
 *Proveniencia: scope=c63684686..93731c431 ellenőrzése, javítás a munkafán | forras=független ellenőr jelentése 2026-12-12; teszt_hibaok_szamlalo.py; git show | ts=2026-12-12.*
+
+## 2026-12-12 — Thayer–BDB kör (`claude/f241-d20-thayer-bdb-9b0c2c`): számlálópontosítás és a szerkesztőre váró javítások
+
+**Mért lelet:** a hét Thayer/BDB-okból egy sem ért 0-ra; négy számláló a bizonyított álpozitívok kizárásával pontosabb (OCR 321 → 283, SZORA 18 → 13, NEVALAK 677 → 533, KONYVFELOLDAS 317 → 309), három változatlan (IDEZOJEL 779, ZAROJEL-SZETES 177, BDB-ZAROJEL 598). A maradék javítása vagy szerkesztői döntést (K39–K46), vagy `eszkozok/lapgen/` kódot kíván, amelyet ez az ág nem ír (az indító session hatókör-szűkítése, 2026-12-12); adat- és lapszöveg nem változott, ezért négylapos próba nem futott.
+
+- **Hatókör.** Az ANTROP-001 4.2 „egyiket sem idézi” hibája és a BDB-réteg két tesztrése (`szotari_glossza` „héber + személy”, `kartya_lap.py:546`) az indító session 2026-12-12-i szűkítésével a generátorvonalhoz került; az `eszkozok/lapgen/` és az `eszkozok/szotari_glossza.py` itt nem módosul.
+- **Mérés** (négy csak olvasó alágens, a teljes találathalmazon, gépi osztályozással; részletes táblák a session jegyzetmappájában: `A_thayer_idezojel_nevalak.md`, `B_thayer_ocr_szora.md`, `C_zarojel.md`, `D_bdb.md`):
+  - IDEZOJEL 779: mind valódi angol `'…'` pár (601 fordított magyar, 178 nem fordított idegen szöveg); a számláló alsó becslés (további kb. 140 hosszabb/backtickes pár). Nem fordítási tévedés: a DT537 (a) szerint az aposztrófos forrásidézet aposztrófos marad.
+  - NEVALAK 677: 533 klasszikus szerző (17 angol alak; 11 magyar alaka hiányzik a `thayer_sigla.tsv`-ből), 144 modern szótár (kizárva). A listán kívül kb. 700 további latinos szerzőnév áll.
+  - FORRAS-OCR 321: 145 fordított pár (129 valódi = 126 héber sorrend-futam, a nyers `Thayer.lexicon` vizuális, fordított tárolása; 16 felsorolás), 176 ismeretlen alak (13 erős betű-OCR, 7 nem eldönthető, 156 álpozitív: 32 maqaf, 63 arámi, 43 plene, 3 többszörös előtag, 15 név). Kizárva csak a maqaf-egybeolvadás és a nem szomszédos pár; a fordított-pár próba maqafos egységeken át megy (a független ellenőrzés javítóköre: az első változat 8 valódi maqafos futamot elejtett, l. lent), így 139 fordított pár marad; az arámi, plene és többszörös előtag nem (nem bizonyított, ill. 0 hatású).
+  - SZORA 18: 5 igét tartalmazó teljes mondat (kizárva), 13 a D19 G1941 sz2 csonka szerkezete.
+  - ZAROJEL-SZETES 177: 173 elárvult „>” (a nyitó „<” a digitalizáláskor elveszett), 4 belső szóköz; mind forrásból. A négy előnézetben 123 további „>” maradvány látszik (szóköz előtt; a számláló nem fogja).
+  - BDB-ZAROJEL 598: 474 a nyers forrásban is páratlan (nem latin írás `<img>`-ként), 58 vegyes, 5 tiszta fordítási veszteség, 61 utalásjel-álpozitív; szakaszhatár-vágás 0. A négy előnézetben BDB-eredetű páratlan zárójel nincs.
+  - KONYVFELOLDAS 317: 283 nem létező hivatkozás (275 egyedi cél nélkül, 8 gyenge Strong-próbájú egyedi jelölt), 34 létező (8 listaszám-tapadás kizárva; H5553 ×2, H6040 ×2 a javasolt csere a hibás; a többi nem bizonyított).
+- **Javítás** (`c1190f2d7`): `eszkozok/folt_szamlalo.py` négy szűkítése; `eszkozok/teszt_folt_szamlalo.py` 15/15 (a régi logikát szűkítésenként visszatéve mindegyiknél bukik egy teszt), a CI-ben; `adat/hibaokok.tsv` négy `utana`-értéke mérésből. Kapuk: `folt_kapu.py` RENDBEN (a `--futtat` is), `kis_kapuk.py --alap d8abf2271` 0 HIBA, `teszt_hibaok_szamlalo.py` és `teszt_folt_kapu.py` zöld.
+- **Generátorkódot kívánna (megállás, a generátorvonalnak):** az IDEZOJEL, a NEVALAK és a ZAROJEL-SZETES gyökér-javítási pontja a Thayer-szöveg beolvasása utáni determinisztikus normalizáló (`eszkozok/lapgen/bemenet/gerinc.py` a `thayer_fa` körül, a `jav.javit('Thayer', …)` után; mérési tükre a `folt_szamlalo.py` `thayer_hu`-ja); a `forditasok.tsv` átírása a `forras_hash`-t és a DT28-at sértené. A BDB-ZAROJEL utalásjel-szűkítése csak a `lapgen/bemenet/szotar_javitas.py` `zarojel_hibak`-jával együtt változhat.
+
+- **Független ellenőrzés** (`fuggetlen-ellenor`, `d8abf2271..c1190f2d7`): ELTÉRÉS: 2. (1) A maqaf-szóhatárral 8 valódi, maqafos fordított héber futam tűnt el (pl. G1909 sz8 `עַל־פִּי יָקוּם`, 5Móz 19:15): a pár-próba most maqafos egységek határán megy, teszttel; mind a 8 újra találat, a számláló 283. (2) A `hibaokok.tsv` bontása ehhez igazítva. Apró: a NEVALAK-megjegyzés számai (22 + 122 = 144) javítva. Rendben: KONYVFELOLDAS −8, NEVALAK −144, SZORA −5, a nem szomszédos pár −16 mind a bizonyított osztály; a kapuk zöldek.
+
+### Kérdések a szerkesztőnek (az azonosító ágon foglalt; ütközésnél átszámozandó)
+
+- **F241-K46** (IDEZOJEL; eredetileg K38, átszámozva: a K38 a generátorvonalé): a Thayer `'…'` idézetei a lapon `„…”` alakban álljanak-e (a DT537 (a) felülírása)? Ha igen, a 178 fordítatlan idegen idézet is?
+- **F241-K39** (NEVALAK): a görög szerzők magyar alakja a lapon (javasolt: Aiszkhülosz, Szophoklész, Euripidész, Diodórosz, Aelianus, Démoszthenész, Arisztophanész, Sztrabón, Theophrasztosz, Pindarosz, Hésziodosz); és a listán kívüli kb. 700 latinos név a D20 része-e?
+- **F241-K40** (FORRAS-OCR): a 126 fordított héber futam és 13 betű-OCR helyet a magyar Thayer-szövegben javítsuk-e (B78-sorok az okhoz kötve, determinisztikus, újrafordítás nélkül, a Macula a helyes sorrendet igazolja)? A BDB héber szórendje (DT445) nálad van; ez a Thayer-oldali rokona.
+- **F241-K41** (SZORA): a 13 ige nélküli „… szóra” mondat javuljon-e a D19 G1941 mintájára (új lapszöveg), vagy a D19 egyedi eset volt?
+- **F241-K42** (ZAROJEL-SZETES): az elárvult „>” törlődjön vagy jelölve maradjon (a hiányzó „<” nem állítható vissza)?
+- **F241-K43** (BDB-ZAROJEL): a 474+58 forrásbeli páratlan zárójel kivétellistára kerüljön (a számláló nem számolja), vagy a lapon jelölve álljon; az 5 fordítási veszteség B78-sorral javuljon-e?
+- **F241-K44** (KONYVFELOLDAS): a 275 egyedi cél nélküli hibás hivatkozás kivétellistára vagy jelölve a lapra; a 8 gyenge jelölt cseréje elfogadható-e; a H5553/H6040 négy sora kikerülhet-e a számlálóból?
+- **F241-K45** (a plusz-felmérés „csak szabállyal” lépése, a szerkesztő 2026-12-12-i kérése, a plusz-felmérés sessionjén át): a hozzárendelés nem szóelőfordulás-szintű; az új réteg egyetlen fogyasztója az olvasó-szerver (az `IRANY.md` szerint a próbalapig szünetel), a DT914 („jelentéspontot idézet nélkül nem jelölünk”) ellen megy, ezért külön felirat kell. A 64,1/84,8% csak a nyelvtani szavakéé; a YHWH- és wayhî-szabály kb. +0,4 pp. Döntendő: a *kōl* és a *pānîm* nyelvtani-e (a héber 64,1% ezeken múlik; nélkülük 61,4%), a névmások, az ἵνα/ὡς/ἑαυτοῦ, két lista vagy egy, a felirat, és a DT914 kivétele. Jegyzet: `E_plusz_szabaly.md`.
+
+*Proveniencia: scope=hét Thayer/BDB-ok teljes találathalmaza; négy előnézet (`D:/Claude/Bible-Study/D20-generator-s8-20261212/`) | forras=python eszkozok/folt_szamlalo.py --ok <OK> (d8abf2271 és c1190f2d7); négy csak olvasó Sonnet-mérés; teszt_folt_szamlalo.py; folt_kapu.py; kis_kapuk.py | ts=2026-12-12.*
+
+### Párhuzamosítás (a szerkesztő kérésére, 2026-12-12)
+
+- Párhuzamosan futott: a hét ok mérése négy csak olvasó alágensben, a plusz-felmérés lépésének felmérése egy ötödikben, a független ellenőrzés; most két alágens a döntés utáni javítósorokat tervezi előre (K40 OCR; K39/K41/K43), csak a jegyzetmappába írva.
+- Sorban maradt: a `folt_szamlalo.py` + `hibaokok.tsv` írása (egy közös fájl, egy író); a B78-sorok beírása (közös javítótábla, és szerkesztői döntésre vár); a négylapos próba (a gépsor, és csak a generátorvonal ága után, rebase-szel).
+
+### Előkészített javítósorok (nem alkalmazva; a döntés után azonnal beírhatók)
+
+A session jegyzetmappájában, `dontes_ref = F241-K<n> (függő)`:
+- **K40** `K40_ocr_b78_tervezet.tsv`: 148 B78-sor (135 héber sorrend-futam, köztük a 8 maqafos; 13 betű-OCR a Macula alakjával). Próbán: OCR 283 → 133, új találat 0. Nem tervezhető 2 (G1909 sz41 részben bizonyított, G2476 sz6 felsorolás). A G4750 sz3-nál csak az első két egység cserél (4Móz 12:8).
+- **K41** `K41_szora_b78_sortervezet.tsv`: 13 + 6 sor („… szóra” → „… fordítására használja”, ill. „… fordítására”). Próbán SZORA 13 → 0; a 6 ugyanolyan mellékhelyet a számláló nem fogja.
+- **K43** `K43_bdb_zarojel_b78_sortervezet.tsv`: 4 sor (H0734, H4197, H6285, H7723), BDB-ZAROJEL 598 → 594. A H4984 nem fordítási veszteség: a D19 egy B78-sora felfedte a forrás árva „)” jelét. Szerkesztői pont: a „(” helye vagy az árva jel törlése.
+- **K39** `K39_nevalak_sigla_sortervezet.tsv`: 11 `thayer_sigla.tsv`-sor `javaslat` állapottal. A magyar alakok a meglévő gyakorlatból (pl. Aiszkhülosz 400×, Diodórosz 251×; versengő: Aelianus/Ailianosz, Sztrabón/Strabón). A tábla önmagában a lapot nem javítja: a csere a generátor normalizálóján múlik (generátorvonal), soronkénti B78 533 sor lenne.
+
+### 2026-12-12 késő — K40–K48 végrehajtás, K45 és nyitott pontok
+
+- Mért: OCR 283 → 133 (K40, 148 sor), SZORA 13 → 0 kész (K41), BDB-ZAROJEL 598 → 61 + 533 kivétel (K43), KONYVFELOLDAS 309 → 34 + 275 kivétel (K44), két „We”-hely (K48) 2 → 0. Négylapos próba (K40 után): nem zajos 2/4/4/4 változatlan, egyetlen látható változás ISTENTISZT 555. sor (G1941 sz4 szórend).
+- K39/K42/K46: a normalizáló specifikációja (2. változat) a generátor-gazdánál; a „>” helyszáma a négy lapon 4, nem 123 (a korábbi szám HTML-zárókat számolt).
+- K45 (DT1157): `eszkozok/vers_szabaly_pont.py`, `adat/vers_szabaly_pont.tsv` (3037 sor), `adat/vers_nyelvtani_lista.tsv`, SEMA 2.94, olvasó-fogyasztó; héber 49,8 → 64,4%, görög 47,5 → 84,8%; a pānîm benne (összetétel Macula-morfológiával, 97,3% egyezés); a malʾak-szabály elvetve (70,2%). Jóváhagyandó: a két új felirat (`szk.szabaly_nyelvtani`, `szk.szabaly_pont`); kérdés: átutalás a צָבָא szócikkre, wehāyâ-bővítés. Nyitott: a közös `pardes.db` újraépítése (a `teszt_tervor` sémateszt addig piros helyben; a CI kihagyja).
+- Örökölt: `thayer_forras_javitas.tsv` kód-hash (javítva, `4434bd123`); `teszt_sqlite_epit.py` `test_11_res_forras_egyezes` a változtatás nélkül is hibát ad (nem vizsgálva).
+
+### 2026-12-12 este — körzárás (a szerkesztő: „minden folyamat a köre végén megáll és komitol”)
+
+- Élő számlálók (a fejen): THAYER-SZORA 0 (kész); THAYER-FORRAS-OCR 133; BDB-KONYVFELOLDAS 34 + 275 kivétel; BDB-ZAROJEL 61 + 533 kivétel; IDEZOJEL 779, NEVALAK 533, ZAROJEL-SZETES 177 (a csapat normalizálójára vár, a szimuláció szerint mindhárom 0).
+- E kör óta bent: K39 sigla-sorok (`40320dd2e`), K45 feliratok jóváhagyása (DT1164, `4cbebc3ca`), K48 két „We”-hely (`14dc77f90`), az örökölt `thayer_forras_javitas.tsv` kód-hash (`4434bd123`).
+- K47-átfedés (a csapat számlálója, `origin/claude/f241-d20-team` @ `0f86c9ad5`, ezen az adaton): BDB-ZAROJEL 521 kivétel nélkül; adatütközés nincs (a K47 számlálót szűkít); merge után 36 kivétel elavul (törlendő), a 61-ből 24 marad; kódütközés a `folt_szamlalo.py`-ban.
+- Hátra: a normalizáló bekötése a számlálóba (a csapat commitjára vár); a H9004 `pontcim` B78-sor (az adatokra vár); a BDB-KONYVFELOLDAS 34 maradék soronkénti vizsgálata (elindult, a körzáráskor leállítva, eredmény nincs); rebase a generátorvonal merge-e után, friss négylapos próba, független ellenőrzés a K40 utáni commitokra; a közös `pardes.db` újraépítése; `teszt_sqlite_epit.py` `test_11_res_forras_egyezes` örökölt hibája.
+
+## 2026-12-13 — gazdacsere, a KONYVFELOLDAS visszakövetése és a független ellenőr köre
+
+**Mért lelet:** BDB-KONYVFELOLDAS 34 → 8 nyitott (14 hivatkozás-javítás, 8 szűkített, 3 kivétel; a 6 glossza-alapú sor független visszakövetése: 6 VALÓDI, de a H5462 gyenge, ezért kikerült és név szerint nyitott, DT1166). A 14 javított sorból a H2530 és a H4480 csak az idézeten áll (a független ellenőr szerint a Strong-szám ott nem igazol), a többi 12 a célversben 1, a rossz versben 0 tokent ad. Bizonyíték: `naplok/F241_D20_konyvfeloldas_visszakovetes_2026-12-13.md`.
+
+A független ellenőr (13 tétel eltérés) javított pontjai: a K43 döntés és a normalizáló-tétel új helyőrzője (a régi nevek a main-en foglaltak), a `.py`-beli helyőrző literálok (E32) semleges szövegre cserélve, a nyitott tétel nem létező fájlhivatkozása (E27) megszűnt, a `hibaokok.tsv` KONYVFELOLDAS-sora 14 javítást és 8 nyitott tételt ír, a bizonyíték a repóba került, a `thayer_szakaszok.tsv` és a `vers_szabaly_pont.tsv` újragenerálva. Név szerint nyitva (nyitott/uj): a láncolt H1369/H5591 hivatkozás (N297), a K40 8 részben igazolt sora (N298), a K45 olvasói doboz két mondata (N299). A K48 két sorához a döntéssor az integrátor 2026-12-12-i szavára hivatkozik. A SEMA 2.93 és a 3 álpozitív-kivétel viszonya: amíg kivétel van, az ok nem `kesz` (a KONYVFELOLDAS `nyitott`). *Proveniencia: scope=claude/f241-d20-thayer-bdb-9b0c2c, a 63787c4fd után | forras=független ellenőr (Fable) és szamlalo-ellenor módszerű visszakövetés (Sonnet) | ts=2026-12-13.*
+
+**Vak minta a szabályrétegen (az integrátor, seed=213, 150 héber sor):** 149 helyes (99,3%). Az egyetlen hiba a „YHWH Elohim Cebaót” (Zsolt 59:6, 80:5, 80:20, 84:9): a BDB ezt a H6635 4.c-ben idézi, a szabály a H3068 15. pontjára tette. Javítva (integrátori döntés): a `yhwh_elohim` nem jelöl, ha a H0430 után közvetlenül H6635 áll; a 4 sor jelöletlen (3037 → 3033 sor, `yhwh_elohim` 625 → 621); a `teszt_vers_szabaly_pont.py` külön tesztet kapott. A `pardes_meretek.tsv` két mérete (3033, nyelvtani lista 48) igazítva. *Proveniencia: scope=adat/vers_szabaly_pont.tsv | forras=az integrátor vak mintája, saját újragenerálás | ts=2026-12-13.*

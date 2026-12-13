@@ -164,10 +164,7 @@ nem F8-tárgy (`F8_BRIEF.md` §3). A négy érintett szerep ma:
   (friss kontextus kell hozzá).
 - **Modell-ellenőrzés szerepenként** (a `CLAUDE.md` „Modell-ellenőrzés” részlete, F243). A kért modell: a briefet
   végrehajtó session és a végrehajtó subagent esetén a brief fejlécének `modell` mezője; a független ellenőrnél a saját
-  subagent-fájlja `model` mezője (nem a briefé); kapu: `eszkozok/ellenor_modell_or.py`). `külső:<név>` brief esetén a végrehajtó subagent (`vegrehajto-sonnet`) a
-  burkoló végrehajtó, ezért számára a kért modell a `sonnet`; a külső modell nevét a briefben megadott szkript naplózza, és
-  az adattábla `modell` mezőjébe a szkript kimenetéből a ténylegesen futott külső modell neve kerül. Eltérésnél a `/kovetkezo`
-  sessionje végrehajtó subagentet is felajánlhat (`.claude/commands/kovetkezo.md` 6. lépés, DT736).
+  subagent-fájlja `model` mezője (nem a briefé); kapu: `eszkozok/ellenor_modell_or.py`). A session-szerepenkénti modell és minimális ablak egyetlen helye `eszkozok/modell_szerepek.json`, a `start_session` előtti kapu `eszkozok/modell_szerep_or.py`; a brief `modell` mezője elsőbb, a cím szerepe ahhoz igazodik. `külső:<név>` briefnél: `.claude/commands/kovetkezo.md` 6. lépés.
 
 - **Az integrátor döntése a sessionnek fájlban él, nem üzenetben** (2026-11-23; a szerkesztő: „mehet”). Az integrátor a futó
   sessionnek szóló döntést (tartalmi döntés, lépésrend, egy korábbi döntés visszavonása) teljes szövegével és sorszámmal (`D1`, `D2`, …)

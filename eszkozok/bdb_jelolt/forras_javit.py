@@ -767,6 +767,36 @@ KEZI_HIVATKOZAS = [
     ('H1004', '13:2; 14:8', '14:8', '1Kir 14:8',
      'a „14:8” a hibás „2 Chronicles” könyvnevet örökli; a TAHOT szerint a „Dávid háza” az 1Kir 14:8-ban áll, a 2Krón 14:8-ban a '
      'H1004 nem áll: 2Krón 14:8 → 1Kir 14:8'),
+    # F241-D20 (D20-KONYVFELOLDAS, az integrátor, 2026-12-13): a BDB-KONYVFELOLDAS 34 maradékából a 15 hivatkozás, amelynek idézete (angol szöveg vagy
+    # héber alak a hivatkozás mellett) egyezik a célvers szövegével ÉS a számozás (MT ↔ Károli) igazolt; a javított alak MT-számozású.
+    ('H0215', 'makes path shine behind him Job 42:24', '42:24', '41:24',
+     'a BDB „which makes path shine behind him Job 42:24” sora a Jób 42:24-et idézi; a Jób 42-ben 17 vers van; az angol idézet az MT Jób 41:24 versével egyezik (Macula: אחרי ויאיר נתיב; KJV Job 41:32 „He maketh a path to shine after him”), a számozás az MT↔Károli megfeleltetés szerint igazolt (MT 41:24 = Károli Jób 41:32, a TAHOT ugyanott hordozza): sajtóhiba a forrásban, 42:24 → 41:24 (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H1369', 'Exod 9:16; 10:17', '9:16', 'Préd 9:16',
+     'a BDB „strength … Exod 9:16; 10:17” sora a 2Móz 9:16-ot idézi; ott a „strength” nem áll; az MT Préd 9:16 „טובה חכמה מגבורה” (KJV Eccl 9:16 „Wisdom is better than strength”), és a lánc „10:17” tagja is a Préd 10:17 (ב־גבורה); a számozás igazolt (MT Préd 9:16 = Károli Préd 9:18, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Exod → Eccl (D20-KONYVFELOLDAS; a „10:17” folytatás e mechanizmussal nem javítható)'),
+    ('H1389', 'Josh 4:18; Amos 9:13', '4:18', 'Jóel 4:18',
+     'a BDB „hill” szócikk hivatkozásai a próféták sorrendjében állnak (Hosea 4:13; 10:8; Josh 4:18; Amos 9:13); a Józs 4:18-ban „hill” nem áll, az MT Jóel 4:18 viszont „והגבעות תלכנה חלב” (KJV Joel 3:18 „the hills shall flow with milk”); a számozás igazolt (MT Jóel 4:18 = Károli Jóel 3:18, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H2530', 'ח ׳לֶחֶם Deut 10:3', '10:3', 'Dán 10:3',
+     'a BDB „ח ׳לֶחֶם Deut 10:3” sora az 5Móz 10:3-at idézi; ott „לחם חמדות” nem áll, az MT Dán 10:3 viszont „לחם חמדות לא אכלתי”; a számozás azonos (MT = Károli Dán 10:3): könyvnév-hiba a forrásban, Deut → Dan (D20-KONYVFELOLDAS)'),
+    ('H3032', 'אֶלֿ גוֺרָל יַדוּ Josh 4:3', '4:3', 'Jóel 4:3',
+     'a BDB „אֶלֿ גוֺרָל יַדוּ Josh 4:3” sora a Józs 4:3-at idézi; ott „ידו גורל” nem áll, az MT Jóel 4:3 viszont „ואל עמי ידו גורל”; a számozás igazolt (MT Jóel 4:3 = Károli Jóel 3:3, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H3603', '2Kin 9:14 18t.', '9:14', '1Kir 9:14',
+     'a BDB „זָהָבּ׳כ 2Sam 12:30; 2Kin 9:14 18t.” sora a 2Kir 9:14-et idézi; ott „ככר זהב” nem áll, az MT 1Kir 9:14 viszont „מאה ועשרים ככר זהב”; a számozás azonos (MT = Károli 1Kir 9:14): könyvnév-hiba a forrásban, 2Kin → 1Kin (D20-KONYVFELOLDAS)'),
+    ('H3808', 'Genesis 13:19 Is not the whole land before thee', '13:19', '13:9',
+     'a BDB „Genesis 13:19 Is not the whole land before thee ?” sora a 13:19-et idézi; az 1Móz 13-ban 18 vers van; az angol idézet szó szerint az 1Móz 13:9 (KJV „Is not the whole land before thee?”), a számozás azonos: számjegyhiba a forrásban, 13:19 → 13:9 (D20-KONYVFELOLDAS)'),
+    ('H4103', '1Sam 22:5 (|| מְבוּכָה מְבוּסָה', '22:5', 'Ézs 22:5',
+     'a BDB „מ ׳יוֺם 1Sam 22:5 (|| מְבוּכָה מְבוּסָה,)” sora az 1Sám 22:5-öt idézi; ott „מבוסה”, „מבוכה” nem áll, az MT Ézs 22:5 viszont „כי יום מהומה ומבוסה ומבוכה”; a számozás azonos (MT = Károli Ézs 22:5): könyvnév-hiba a forrásban, 1Sam → Isa (D20-KONYVFELOLDAS)'),
+    ('H4480', '1Ki 32:47 מִכֶּם רֵק', '32:47', '5Móz 32:47',
+     'a BDB „1Ki 32:47 מִכֶּם רֵק” sora az „1Ki 32:47”-et idézi; az 1Kir-nek nincs 32. fejezete; az idézet az MT 5Móz 32:47 versével egyezik („כי לא דבר רק הוא מכם”), a számozás azonos: könyvnév-hiba a forrásban, 1Ki → Deut (D20-KONYVFELOLDAS)'),
+    ('H5193', '2Sam 17:10 = 1Chr 17:9', '17:10', '7:10',
+     'a BDB „plant, figurative = establish … with accusative 2Sam 17:10 = 1Chr 17:9” sora a 2Sám 17:10-et idézi; ott „plant” nem áll; a megjelölt párhuzamban (1Krón 17:9: „ונטעתי הו”) és a 2Sám 7:10-ben („ונטעתי ו”, KJV „and will plant them”) ugyanaz az ige áll; a számozás azonos: számjegyhiba a forrásban, 17:10 → 7:10 (D20-KONYVFELOLDAS)'),
+    ('H5352', 'נִקֵּיתִי Josh 4:21', '4:21', 'Jóel 4:21',
+     'a BDB „Piel Perfect1singular נִקֵּיתִי Josh 4:21” sora a Józs 4:21-et idézi; ott „נקיתי” nem áll, az MT Jóel 4:21 viszont „ונקיתי דמם לא נקיתי”; a számozás igazolt (MT Jóel 4:21 = Károli Jóel 3:21, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H5591', 'בְּסַעַר Amos 1:14 and Joel 1:4, 12', '1:4', 'Jón 1:4',
+     'a BDB „see also סוּפָה בְּיוֺם בְּסַעַר Amos 1:14 and Joel 1:4, 12” sora a Jóel 1:4-et idézi; a „tempest” (סער) ott nem áll, a Jón 1:4 viszont „ויהי סער גדול בים” (KJV „a mighty tempest”), és a „12” folytatás is a Jón 1:12 („הסער הגדול הזה”); a számozás azonos: könyvnév-hiba a forrásban, Joel → Jonah (D20-KONYVFELOLDAS; a „12” folytatás e mechanizmussal nem javítható)'),
+    ('H6605', 'חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9', '39:9', '39:6',
+     'a BDB „חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9” sora a 2Móz 39:9-et idézi; ott az idézet nem áll, az MT 2Móz 39:6 viszont „מפתחת פתוחי חותם”; a számozás azonos: számjegyhiba a forrásban, 39:9 → 39:6 (D20-KONYVFELOLDAS)'),
+    ('H7043', 'homin. Exod 21:27', '21:27', '21:17',
+     'a BDB „curse (properly make contemptible): 1 with accusative of person homin. Exod 21:27” sora a 2Móz 21:27-et idézi; ott „curse” nem áll, az MT 2Móz 21:17 viszont „ומקלל אביו ואמו” (KJV „he that curseth his father or his mother”); a számozás azonos: számjegyhiba a forrásban, 21:27 → 21:17 (D20-KONYVFELOLDAS)'),
 ]
 
 

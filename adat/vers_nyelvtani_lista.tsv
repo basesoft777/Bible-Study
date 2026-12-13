@@ -1,0 +1,52 @@
+# A vers-nézet nyelvtani szavai (F241-K45, DT1157, 2026-12-12): ezek a szavak a vers-nézetben szerepet és rövid glosszát kapnak, nem jelentéspontot. Séma: adat/SEMA.md 2.94.
+# Kézi lista: a plusz-felmérés mérő listája (naplok/plusz_felmeres_2026-12-06/plusz_meres2.py HFUNK 16 + GFUNK 28) a döntés szerint igazítva: a kōl (H3605) benne; a pānîm (H6440) csak elöljárós összetételben (valtozat), a sorait az eszkozok/vers_szabaly_pont.py jelöli.
+# NEM az adat/grammatikai_strongok.tsv (az a lapgen bemenete, B69, más célra: gerinc-szűrés). Ahol a szó ott is szerepel, a szerep és a glossza onnan átvéve (forras oszlop).
+nyelv	strong	valtozat	szerep	glossza	forras	proveniencia
+H	H0853		tárgyjelölő	[tárgy jelölője]	grammatikai_strongok.tsv	manual
+H	H0413		elöljáró	-hoz, felé	grammatikai_strongok.tsv	manual
+H	H5921		elöljáró	-on, fölött, ellen	grammatikai_strongok.tsv	manual
+H	H0834		vonatkozó névmás	amely, aki	grammatikai_strongok.tsv	manual
+H	H3588		kötőszó	mert, hogy, amikor	grammatikai_strongok.tsv	manual
+H	H3808		tagadószó	nem	grammatikai_strongok.tsv	manual
+H	H3605		kvantor	minden, egész	kézi (DT1157)	manual
+H	H4480		elöljáró	-ból, -ből, -tól	grammatikai_strongok.tsv	manual
+H	H5973		elöljáró	-val, -vel, mellett	kézi (DT1157)	manual
+H	H0854		elöljáró	-val, -vel, mellett	kézi (DT1157)	manual
+H	H0518		kötőszó	ha; vajon	kézi (DT1157)	manual
+H	H3651		határozószó	így, úgy; ezért	kézi (DT1157)	manual
+H	H1571		partikula	is, még	kézi (DT1157)	manual
+H	H0408		tagadószó	ne	kézi (DT1157)	manual
+H	H2009		rámutató partikula	íme	kézi (DT1157)	manual
+H	H6440	lifne	elöljárós összetétel (lifnê)	előtt, színe előtt	kézi (DT1157)	manual
+H	H6440	millifne	elöljárós összetétel (millifnê)	elől, színe elől	kézi (DT1157)	manual
+H	H6440	mipne	elöljárós összetétel (mipnê)	elől, miatt	kézi (DT1157)	manual
+H	H6440	alpne	elöljárós összetétel (ʿal-pnê)	színén, előtt, fölött	kézi (DT1157)	manual
+H	H6440	mealpne	elöljárós összetétel (mēʿal-pnê)	színéről, elől	kézi (DT1157)	manual
+G	G3588		névelő	a, az	grammatikai_strongok.tsv	manual
+G	G2532		kötőszó	és	grammatikai_strongok.tsv	manual
+G	G0846		névmás	ő, az, maga	grammatikai_strongok.tsv	manual
+G	G1161		partikula	pedig, de	grammatikai_strongok.tsv	manual
+G	G1722		elöljáró	-ban, -ben	grammatikai_strongok.tsv	manual
+G	G3756		tagadószó	nem	grammatikai_strongok.tsv	manual
+G	G1519		elöljáró	-ba, felé	grammatikai_strongok.tsv	manual
+G	G3739		vonatkozó névmás	aki, amely	grammatikai_strongok.tsv	manual
+G	G3778		névmás	ez	grammatikai_strongok.tsv	manual
+G	G3754		kötőszó	hogy, mert	grammatikai_strongok.tsv	manual
+G	G1063		partikula	mert, ugyanis	grammatikai_strongok.tsv	manual
+G	G1537		elöljáró	-ból, -ből	grammatikai_strongok.tsv	manual
+G	G1909		elöljáró	-on, -en, -ra	grammatikai_strongok.tsv	manual
+G	G3361		tagadószó	ne, nem	grammatikai_strongok.tsv	manual
+G	G4314		elöljáró	-hoz, felé	grammatikai_strongok.tsv	manual
+G	G2443		kötőszó	hogy, azért hogy	kézi (DT1157)	manual
+G	G0575		elöljáró	-tól, -től	grammatikai_strongok.tsv	manual
+G	G1223		elöljáró	által, keresztül	grammatikai_strongok.tsv	manual
+G	G3326		elöljáró	-val, után	grammatikai_strongok.tsv	manual
+G	G3767		partikula	tehát	grammatikai_strongok.tsv	manual
+G	G0235		kötőszó	hanem	grammatikai_strongok.tsv	manual
+G	G5259		elöljáró	által	grammatikai_strongok.tsv	manual
+G	G4012		elöljáró	-ról, felől	grammatikai_strongok.tsv	manual
+G	G5613		kötőszó	mint, amint, amikor	kézi (DT1157)	manual
+G	G2596		elöljáró	szerint, ellen	grammatikai_strongok.tsv	manual
+G	G1473		névmás	én	grammatikai_strongok.tsv	manual
+G	G4771		névmás	te, ti	grammatikai_strongok.tsv	manual
+G	G1438		visszaható névmás	önmaga	kézi (DT1157)	manual

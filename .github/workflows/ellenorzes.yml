@@ -595,3 +595,5 @@ jobs:
         run: python eszkozok/teszt_folt_kapu.py
       - name: F241-D20 okonkenti szamlalo teszt
         run: python eszkozok/teszt_hibaok_szamlalo.py
+      - name: F241-D20 folt-szamlalo szukitesek teszt
+        run: python eszkozok/teszt_folt_szamlalo.py
