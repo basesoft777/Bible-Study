@@ -229,7 +229,7 @@ def ablak_uzenet(tokenek, ablak):
 
 
 PRECOMPACT_UTASITAS = (
-    'TÖMÖRÍTÉSI UTASÍTÁS (Biblialex, DT-F296k): az összefoglaló első bekezdése a handoff magja, szó szerint megőrzendő: '
+    'TÖMÖRÍTÉSI UTASÍTÁS (Biblialex, kontextus-ablak kapu): az összefoglaló első bekezdése a handoff magja, szó szerint megőrzendő: '
     'az ág és a worktree útja; a feladat (brief-azonosító, F-szám) és a teljes cél; a meghozott döntések indokkal és a '
     'szerkesztő idézett mondatai szó szerint; a kész és a nyitott lépések listája; a nyitott PR száma és CI-állapota; a '
     'repóbeli átadó útja, ha van. A tömörítés utáni első lépés: a handoff megírása vagy frissítése (`/csere` alapmód: '
