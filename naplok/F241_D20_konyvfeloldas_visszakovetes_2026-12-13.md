@@ -1,6 +1,6 @@
 # F241-D20 BDB-KONYVFELOLDAS — a 34 maradék osztályozása és a glossza-alapú sorok független visszakövetése (2026-12-13)
 
-*Mérés: scope=folt_szamlalo --ok BDB-KONYVFELOLDAS × Macula héber × TAHOT × BDB teljes | forras=osztályozás (Thayer–BDB gazda, 2026-12-13) és független Sonnet-visszakövetés | ts=2026-12-13. A döntések: DT-F241ah, DT-F241ai.*
+*Mérés: scope=folt_szamlalo --ok BDB-KONYVFELOLDAS × Macula héber × TAHOT × BDB teljes | forras=osztályozás (Thayer–BDB gazda, 2026-12-13) és független Sonnet-visszakövetés | ts=2026-12-13. A döntések: DT1165, DT1166.*
 
 Számozás: a javított cél MT-számozású (Macula), ahol eltér (Job 41:24, Exod 20:23).
 
@@ -54,6 +54,6 @@ BDB H5591	Amos 1:14 and Joel 1:4, 12 -> Jon 1:4	konyvfeloldas	VALÓDI	adat	Macul
 BDB H7043	homin. Exod 21:27 -> 21:17	konyvfeloldas	VALÓDI	adat	Macula: EXO 21:27 H7043-token 0; az Exodusban H7043 csak 18:22, 21:17 (מקלל) és 22:27; a szócikk morfológiai sora maga idézi „Participle מְקַלֵּל Exod 21:17” (a javított hely máshol is szerepel), a 22:27-et pedig a 2. pontban „accusative deity”-ként külön idézi, így az 1. pont (személy, homin.) célja a 21:17 (apa)
 ```
 
-Ítélet: 6 VALÓDI; a H5462 gyenge (egyetlen token a könyvben, a szócikk máshol nem idézi), ezért kikerült és név szerint nyitott (DT-F241ai). Maradó nyitott tételek (8): H8319 Lev 2:15, H3063 Joel 4:30, H4480 1Sám 24:28, H5186 2Sám 9:15, H5930 2Móz 29:28, H7725 3Móz 5:33, H7760 Jób 40:40, H5462 Préd 12:14.
+Ítélet: 6 VALÓDI; a H5462 gyenge (egyetlen token a könyvben, a szócikk máshol nem idézi), ezért kikerült és név szerint nyitott (DT1166). Maradó nyitott tételek (8): H8319 Lev 2:15, H3063 Joel 4:30, H4480 1Sám 24:28, H5186 2Sám 9:15, H5930 2Móz 29:28, H7725 3Móz 5:33, H7760 Jób 40:40, H5462 Préd 12:14.
 
 Ismert maradék a láncban (a mechanizmus nem javítja, nem a számláló találata): H1369 „10:17” → 2Móz 10:17 és H5591 „, 12” → Jóel 1:12 a bdb_vers_jelentes.tsv-ben; a magyar szöveg a B78 után helyesen olvasódik.

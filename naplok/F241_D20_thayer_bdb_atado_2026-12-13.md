@@ -1,6 +1,6 @@
 # F241-D20 Thayer–BDB gazda — átadó, 2026-12-13 (Opus 5.5, kontextuscsere ~400 ezernél)
 
-Ág: `claude/f241-d20-thayer-bdb-9b0c2c`, munkafa `D:\Claude\Bible-Study\f241-d20-thayer-bdb-9b0c2c`, **rebase-elve az `origin/main`-re** (`eab5848f5`; azóta a main 2 committal előrébb), pusholva (force-with-lease után normál push). PR nincs. A részletes történet: `naplok/F241_D20_okszamlalo_jelentes.md` utolsó szakaszai; döntések: `dontesek/uj/f241-d20-thayer-bdb-9b0c2c.md` (DT-F241t … DT-F241ah), nyitott: `nyitott/uj/…` (N-F241ab). A session jegyzetmappája (mérések, tervezetek, spec): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\`.
+Ág: `claude/f241-d20-thayer-bdb-9b0c2c`, munkafa `D:\Claude\Bible-Study\f241-d20-thayer-bdb-9b0c2c`, **rebase-elve az `origin/main`-re** (`eab5848f5`; azóta a main 2 committal előrébb), pusholva (force-with-lease után normál push). PR nincs. A részletes történet: `naplok/F241_D20_okszamlalo_jelentes.md` utolsó szakaszai; döntések: `dontesek/uj/f241-d20-thayer-bdb-9b0c2c.md` (DT1151 … DT1165), nyitott: `nyitott/uj/…` (N296). A session jegyzetmappája (mérések, tervezetek, spec): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\`.
 
 ## Okonként (élő, a fejen; `python eszkozok/folt_szamlalo.py --ok <OK>`)
 
@@ -17,7 +17,7 @@
 
 A `hibaokok.tsv` IDEZOJEL/NEVALAK/ZAROJEL-SZETES `utana` értéke a csapat-ág merge-e után, a modullal mérve frissítendő.
 
-## KONYVFELOLDAS (DT-F241ah) — a 34 maradék
+## KONYVFELOLDAS (DT1165) — a 34 maradék
 16 javítható → 15 bent (`hivatkozas_kezi` a `eszkozok/bdb_jelolt/forras_javit.py` `KEZI_HIVATKOZAS` listáján + B78, `bizonyitek=idezetegyezes+szamozas`), H8319 nyitott. 12 bizonyított álpozitív: 8 a számláló `konyvfeloldas_szukit` szabályával kiesik, 4 név szerinti kivétel. 6 nyitott. **Figyelem:** 6 bevitt sor (H1369, H1389, H5193, H5462, H5591, H7043) glossza-alapú „idézet” (a szenzus-szó, a héber fej a célversben igazolt) — a döntés idézetegyezést kér: a független visszakövetés ítélje meg, szükség esetén vond vissza. Tételes lista: jegyzetmappa `BDB_KONYVFELOLDAS_34.md`.
 
 ## Próba-rebase tanulsága
