@@ -404,6 +404,8 @@ def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
         return None
     if gl and not cimke and not thayer:
         gl = re.sub(r'[.\s]*\*+\s*$', '', gl) or None      # a forrás záró „**” jele nem a meghatározás („…, azaz sorba rendezve. **”)
+    if gl and not cimke and not thayer:
+        gl = re.sub(r'\s*\((?:alany|tárgy)[^()]*\)$', '', gl) or None   # záró nyelvtani zárójel: „élelemnek leölik (alany állat)”
     if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, False, igehely_utan=_igehely_utan_all(gl, hu)):
         # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál; a „többnyire” határozó és a
         # vonzat-előtag („a személy tárgyesetével”) után álló valódi glossza azonban megmarad (a régi lap ezt — zajjal — mutatta:
@@ -437,9 +439,10 @@ def _elotag_utani_glossza(gl):
     return g or None
 
 
-_PELDA_UTAN = re.compile(r'\s*(?:[֐-׿יִ-ﭏ]|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
+_PELDA_UTAN = re.compile(r'\s*(?:[\u0590-\ufb4f]|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
 _IGEI_VEG = re.compile(r'(?:ni|ik|ul|ül|ódik|ődik|ozik|ezik|özik)$')
-_PELDA_RAG = re.compile(r'(?:[aáeéoóöő]t|val|vel|([bcdfghjklmnprstvz])\1(?:al|el)|ra|re)$')
+# tárgyrag csak egyértelmű alakban („botot”, „időt”, „kísérőket”): a puszta -at/-et ige is lehet („kutat”, „mutat”; külső bírálat 5.)
+_PELDA_RAG = re.compile(r'(?:[áéoóöő]t|k[ae]t|val|vel|([bcdfghjklmnprstvz])\1(?:al|el)|ra|re)$')
 
 
 def _pelda_farok_le(g, hu):
@@ -493,8 +496,9 @@ def _zarojelnel_csonka(gl, hu):
     # forgószél”, „ne cselekedjék árulóan az ő (a király) szája …” — a vágás a kifejezés közepén történt)
     if not (re.fullmatch(r'(?:a|az) [^\W\d_]+', gl) or re.search(r'\s(?:egy|az ő|a|az)$', gl) or gl == 'egy'):
         return False
-    n = (hu or '').find(gl)
-    return n >= 0 and bool(_ZAROJEL_FOLYTATAS.match(hu, n + len(gl)))
+    # minden előfordulás: csak akkor csonka, ha a glossza egyetlen önálló helyén sem áll magában (külső bírálat 7.)
+    helyek = [m.start() for m in re.finditer(re.escape(gl), hu or '')]
+    return bool(helyek) and all(_ZAROJEL_FOLYTATAS.match(hu, n + len(gl)) for n in helyek)
 
 
 _BDB_MORFO_CIMKEK = frozenset((

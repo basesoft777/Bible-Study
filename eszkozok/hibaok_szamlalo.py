@@ -740,19 +740,33 @@ _GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
 _GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
 
 
+def _zarojel_egyensulyban(g):
+    """Igaz, ha a kerek és szögletes zárójelek párosan, nyitó-záró sorrendben állnak."""
+    for ny, z in (('(', ')'), ('[', ']')):
+        mely = 0
+        for c in g:
+            mely += (c == ny) - (c == z)
+            if mely < 0:
+                return False
+        if mely:
+            return False
+    return True
+
+
 def gondolatjel_nem_jelentes_oka(hu, gl):
     """A tartalék-glossza hibaoka (rövid szöveg) vagy None, ha jelentésnek elfogadható."""
     if not gl:
         return None
     # minden előfordulás számít: a „hozzátesz” első találata a zárójeles „(… hozzáteszi …)” szóban állhat, a glossza
     # pedig a gondolatjel utáni, zárójelen kívüli helyről jön (H3254/3; F241-D20, pontcim-kör)
-    helyek = [m.start() for m in re.finditer(re.escape(gl), hu)]
+    # szóhatárral: a „hozzáteszi” részszava nem fedi el a csak zárójelben álló „hozzátesz” glosszát (külső bírálat 11.)
+    helyek = [m.start() for m in re.finditer(r'(?<!\w)' + re.escape(gl) + r'(?!\w)', hu)]
     if helyek:
         sys.path.insert(0, ESZKOZOK)
         from lapgen.bemenet.kartya import _zarojelben_van  # egy szabály, egy hely: ugyanaz, mint a generátor kapuja
         if all(_zarojelben_van(hu, hol) for hol in helyek):
             return 'zarojelben'
-    if gl.count('[') != gl.count(']') or gl.count('(') != gl.count(')') or ']' in gl or ')' in gl:
+    if not _zarojel_egyensulyban(gl):          # a lezárt pár („néz (szó szerint)”) nem hiba, csak a páratlan (külső bírálat 11.)
         return 'zarojel_egyensuly'
     if _GJ_TORZS.search(gl) or _GJ_NYELVTANI.search(gl):
         return 'nyelvtani_alak'

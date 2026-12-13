@@ -5,6 +5,7 @@ előtag-levágás és a gondolatjeles tartalék zárójel- és nyelvtani-alak ka
 `adat/bdb_szakasz_hu.tsv` sorainak (B78 után) rövidített, szó szerinti részletei.
 """
 import os
+import re
 import sys
 import unittest
 
@@ -250,6 +251,20 @@ class PontcimGyokerokok(unittest.TestCase):
         self.assertEqual(KL._elotag_utani_glossza('többnyire az eljövendő időtartamról, jövőbeli kor'), 'jövőbeli kor')
         self.assertIsNone(KL._elotag_utani_glossza('többnyire folyamokról értik'))
         self.assertIsNone(KL._elotag_utani_glossza('többnyire többes számban'))
+
+    # a külső bírálat (#1224) tételei
+    def test_kulso_biralat(self):
+        self.assertEqual(K.gondolatjel_utani_glossza('Niph`al participium נִלְעַג Ézs 33:19; — nép, amelynek nyelve dadogó Ézs 33:19'),
+                         'nép, amelynek nyelve dadogó')                                                    # 2.
+        self.assertFalse(S.versfordites_gyanus('a víz felett'))                                             # 3.
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal perfectum אָרוֺן 1Sám 4:3; — a szövetség ládája; — láda 2Kir 12:10'),
+                         'a szövetség ládája')                                                             # 4.
+        self.assertIsNone(K.gondolatjel_utani_glossza('Qal 3:5; — az értelemről vö 1Kir 3:9'))             # 4. (vonzat, rövidítés)
+        self.assertEqual(KL._pelda_farok_le('keres, kutat', 'Pi`el perfectum בִּקֵּשׁ; — keres, kutat Zsolt 1:1'), 'keres, kutat')  # 5.
+        self.assertEqual(S.zaro_tisztito('letérni az útról'), 'letérni az útról')                          # 6.
+        self.assertFalse(KL._zarojelnel_csonka('a város', 'a város (falai) mellett 1Sám 5:1; — a város 2Sám 3:4'))  # 7.
+        # 12.: a tartomány a héber és a fölötte álló nem latin jeleket ütközőként fedi (a felbontott „יִ” literál helyett explicit)
+        self.assertTrue(re.search(r'[֐-ﭏ]', 'Ζαρε ᵐ5') is not None)
 
     def test_birtokos_nevmassal(self):
         self.assertFalse(S.versfordites_gyanus('az én dicsőségem, költőien a tisztesség székhelye a belső emberben'))
