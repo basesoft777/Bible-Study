@@ -19,6 +19,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import karoli_kereso as kereso_be
 from lapgen.bemenet import karoli_szo as karoli_be
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.szotari_tipusok import Szo
 from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz
 
@@ -367,6 +368,11 @@ def _megfelelok(sz, sorok, motivum):
     hely_szam = sum(1 for s in sorok if s.karoli_szo is not None and sz.motivum_szavai(s))
     if not tetelek or not hely_szam:
         return None
+    if hely_szam == 1 < len(sorok):
+        # a 4.13 „{osszes} helye közül {n} helyen …; ezeken” mondata (F241-D23 M2) egy helyre nem helyes, egyes számú
+        # változata nincs; az ág nincs portolva, ezért a lap nem készül (az osztálykapu F275 ismert sora erre épít)
+        raise vizsgalat.KapuHiba('4.13: a motívum %d helye közül csak egyen áll a motívum szavának Károli-megfelelője; '
+                                 'ehhez a 4.13-nak nincs egyes számú mondata' % len(sorok))
     csaladok = sz.szocsalad(tetelek)
     szavankent = []
     for k in _kombinaciok(sorok):
