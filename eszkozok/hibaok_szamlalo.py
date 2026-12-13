@@ -258,14 +258,14 @@ NYITOTT = {}
 def pontcim_jelolheto():
     """A B17 előszűrője a glossza-próba nélkül (illesztett, nem üres, nem cím/fej, kézi címke nélkül):
     [(strong, sorszam, bdb_id, utvonal)]."""
-    return [j[:4] for j in _pontcim_sorok(lambda jel, hu: True)]
+    return [j[:4] for j in _pontcim_sorok(lambda jel, hu, kk: True)]
 
 
 def pontcim_jeloltek():
     """A B17 jelöltjei (lásd `_pontcim_sorok`): azok a jelölhető sorok, amelyekre a glosszaszabály üreset ad."""
     sys.path.insert(0, ESZKOZOK)
     from lapgen.bemenet import kartya_lap
-    return _pontcim_sorok(lambda jel, hu: not kartya_lap._szakasz_glossza(jel, None, hu, False))
+    return _pontcim_sorok(lambda jel, hu, kk: not kartya_lap._szakasz_glossza(jel, None, hu, False, kk))
 
 
 def _pontcim_sorok(proba):
@@ -285,7 +285,7 @@ def _pontcim_sorok(proba):
         ut = s[i['utvonal']]
         if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
             continue
-        if proba(s[i['jel']], s[i['szoveg_hu']]):
+        if proba(s[i['jel']], s[i['szoveg_hu']], (s[i['bdb_id']], ut)):
             ki.append((s[i['strong']], s[i['sorszam']], s[i['bdb_id']], ut, s[i['jel']]))
     return ki
 

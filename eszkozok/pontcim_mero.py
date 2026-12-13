@@ -48,7 +48,7 @@ def jelolheto_sorok(csak_illeszkedik=False):
         ut = s[i['utvonal']]
         if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
             continue
-        ki.append((s[i['strong']], s[i['sorszam']], s[i['jel']], s[i['szoveg_hu']]))
+        ki.append((s[i['strong']], s[i['sorszam']], s[i['jel']], s[i['szoveg_hu']], (s[i['bdb_id']], ut)))
     return ki
 
 
@@ -76,7 +76,10 @@ def main():
     a = ap.parse_args()
     from lapgen.bemenet import kartya_lap as KL
     sorok = jelolheto_sorok(a.csak_illeszkedik)
-    ki = {(st, sz): (KL._szakasz_glossza(j, None, hu, False) or '') for st, sz, j, hu in sorok}
+    import inspect
+    kk_param = 'kk' in inspect.signature(KL._szakasz_glossza).parameters   # a régi (main) generátoron nincs kk
+    ki = {(st, sz): (KL._szakasz_glossza(j, None, hu, False, *((kk,) if kk_param else ())) or '')
+          for st, sz, j, hu, kk in sorok}
     if a.pillanatkep:
         with open(a.pillanatkep, 'w', encoding='utf-8', newline='\n') as f:
             f.write('strong\tsorszam\tglossza\n')
@@ -88,7 +91,7 @@ def main():
     if a.alap:
         alap = {(s[0], s[1]): (s[2] if len(s) > 2 else '') for s in tsv(a.alap)[1:]}
     it = itelet()
-    hu = {(st, sz): h for st, sz, j, h in sorok}
+    hu = {(st, sz): h for st, sz, j, h, _kk in sorok}
     db = dict(hiba_ures=0, hiba_pontos=0, hiba_resz=0, hiba_elter=0, forditott=0, kivul_valtozott=0,
               nem_reszlet=0, uj_glossza=0, eltunt_glossza=0)
     sorlista = []
