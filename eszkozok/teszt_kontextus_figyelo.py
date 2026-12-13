@@ -47,7 +47,7 @@ class KuszobTeszt(unittest.TestCase):
         u = kf.uzenet(610000, 600000)
         self.assertIn('kb. 610 ezer token', u)
         self.assertIn('figyelmeztetés', u)
-        self.assertIn('átadó csak kérésre', u)
+        self.assertIn('átadó csak a szerkesztő kérésére', u)
         self.assertIn('dolgozz tovább', u)
         self.assertNotIn('kötelező', u)
         self.assertNotIn('írd meg a teljes átadó', u)
@@ -117,7 +117,7 @@ class KuszobTeszt(unittest.TestCase):
                                 'tool_response': 'a' * 50000})
                 ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
                 self.assertIn('kb. 610 ezer token', ctx)
-                self.assertTrue(ctx.index('KONTEXTUS-KAPU') < ctx.index('Nagy eszközválasz'))
+                self.assertTrue(ctx.index('KONTEXTUS-600') < ctx.index('Nagy eszközválasz'))
             finally:
                 try:
                     os.remove(kf.allapot_fajl(sid))

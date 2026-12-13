@@ -90,8 +90,8 @@ def kuszob_szint(tokenek):
 
 def uzenet(tokenek, szint):
     ezer = tokenek // 1000
-    return ('KONTEXTUS-KAPU: a kontextus kb. %d ezer token; a szerkesztő szabálya szerint figyelmeztetés, '
-            'átadó csak kérésre (CLAUDE.md „Munkamód” 10.). Jelezd a szerkesztőnek egy sorban, és dolgozz tovább; '
+    return ('KONTEXTUS-600: a kontextus kb. %d ezer token; egyetlen figyelmeztetés, átadó csak a szerkesztő kérésére '
+            '(CLAUDE.md „Munkamód” 10.). Jelezd a szerkesztőnek egy sorban, és dolgozz tovább; '
             'átadót vagy cserét ne indíts.' % ezer)
 
 
