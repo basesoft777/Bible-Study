@@ -397,7 +397,7 @@ def szamol_univerzalis(ctx):
         #     amely a lap meghatarozasaban (az elso 12 sor) a motivum gorog szavakent all
         defin = '\n'.join(sorok[:12])
         for i, s in enumerate(sorok, 1):
-            if 'A többi szónál a szótár nem ad ilyen kapcsolatot' in s or 'A többi szó szótári görög megfelelője nem tartozik' in s:
+            if 'A többi szónál a szótár nem ad ilyen kapcsolatot' in s:
                 fejek = [j for j, t in enumerate(sorok, 1) if re.match(r'^\*\*H\d{4} — ', t)]
                 for k, j in enumerate(fejek):
                     veg = fejek[k + 1] if k + 1 < len(fejek) else j + 80
