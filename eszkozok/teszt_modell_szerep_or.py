@@ -97,6 +97,12 @@ class ModellSzerep(unittest.TestCase):
         self.assertEqual(ms.vizsgal(GAZDA, 'opus', sz, ab), (None, None))
         self.assertEqual(ms.vizsgal(GAZDA, 'opus[1m]', sz, {'opus': '200k'}), (None, None))
 
+    def test_ellenorzes_es_ellenorzo_cim(self):
+        for c in ('PR 1205 független ellenőrzés · indult x', 'F297 ellenőrző · indult x', 'PR 1205 ellenorzes', 'ellenorzo'):
+            self.assertIsNotNone(ms.feldolgoz(be(c, 'sonnet'))[0], c)
+            self.assertEqual(ms.feldolgoz(be(c, 'opus')), (None, None), c)
+        self.assertIsNone(ms.feldolgoz(be('F297 kódoló · E28 ellenőrző kapu', 'sonnet'))[0])
+
 
 if __name__ == '__main__':
     unittest.main()
