@@ -7,9 +7,10 @@ Minden sessionben, az integrátorban is: 550 ezernél nincs jelzés, 600 ezer az
 átadó nélkül; a szerkesztő, 2026-12-12: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést ez
 általános szabály”). Egy küszöbnél egyszer szól.
 A küszöb a PARDES_CSERE_KUSZOB környezeti változóval felülírható; hibás vagy nem pozitív értéknél az alap marad.
-Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
+A jelzés mindkét szerepnek szól (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”): gazda handoff, orkesztrátor
+csak figyelmeztetés. Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
 jól működött egy auto compactal nem kellene tudást vesziteni”): 1 milliós ablakon 590/610 ezer a KONTEXTUS-600 határa; 400
-ezres ablakon 310/330 ezer a KONTEXTUS-ABLAK határa (320 ezer = 80%, tömörítés 368 ezernél); ismeretlen modell → a tábla
+ezres ablakon 310/330 ezer a KONTEXTUS-320 határa (320 ezer = 80%, tömörítés 368 ezernél); ismeretlen modell → a tábla
 alapértéke; PreCompact (auto) → tömörítési utasítás, kézi → semmi.
 
 Futtatás: python eszkozok/teszt_kontextus_figyelo.py
@@ -27,8 +28,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kontextus_figyelo as kf  # noqa: E402
 
 
-def atirat(mappa, tokenek, modell=None):
+def atirat(mappa, tokenek, modell=None, cim=None):
     p = os.path.join(mappa, 'atirat.jsonl')
+    if cim is not None:
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(json.dumps({'type': 'custom-title', 'customTitle': 'régi cím', 'sessionId': 'x'}) + '\n')
+            f.write(json.dumps({'type': 'custom-title', 'customTitle': cim, 'sessionId': 'x'}, ensure_ascii=False) + '\n')
+        with open(p, 'a', encoding='utf-8') as f:
+            f.write(json.dumps({'type': 'assistant', 'message': {'role': 'assistant', 'model': modell, 'usage': {
+                'input_tokens': 1000, 'cache_read_input_tokens': tokenek - 1000, 'cache_creation_input_tokens': 0}}}) + '\n')
+        return p
     sor = {'type': 'assistant', 'message': {'role': 'assistant', 'model': modell, 'usage': {
         'input_tokens': 1000, 'cache_read_input_tokens': tokenek - 1000, 'cache_creation_input_tokens': 0}}}
     with open(p, 'w', encoding='utf-8') as f:
@@ -71,7 +80,7 @@ class KuszobTeszt(unittest.TestCase):
                 pass
 
     def test_egymillios_ablak_590_610(self):
-        """1 milliós ablak (settings modelSettings): 590 ezernél semmi, 610-nél a változatlan KONTEXTUS-600."""
+        """1 milliós ablak (settings modelSettings): 590 ezernél semmi, 610-nél KONTEXTUS-600, mindkét szerepnek."""
         os.environ.pop(kf.ABLAK_VALTOZO, None)
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, '.claude'))
@@ -80,16 +89,16 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.ablak_meret('claude-opus-5-5', d), (1000000, 'settings'))
             self.assertEqual(kf.ablak_kuszob(1000000), (600000, 920000))
             self._sorozat(d, 'teszt-1m-%d' % os.getpid(), 'claude-opus-5-5',
-                          ((590000, None), (610000, 'KONTEXTUS-600: a kontextus kb. 610 ezer token'), (650000, None)))
+                          ((590000, None), (610000, 'KONTEXTUS-600: 610 ezer / 1000 ezer. Gazda:'), (650000, None)))
 
     def test_negyszazezres_ablak_310_330(self):
-        """400 ezres ablak (Sonnet, tábla): 310 ezernél semmi, 330-nál KONTEXTUS-ABLAK, handoffot kér; egyszer szól."""
+        """400 ezres ablak (Sonnet, tábla): 310 ezernél semmi, 330-nál KONTEXTUS-320, handoffot kér; egyszer szól."""
         os.environ.pop(kf.ABLAK_VALTOZO, None)
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(kf.ablak_meret('claude-sonnet-5', d), (400000, 'tabla'))
             self.assertEqual(kf.ablak_kuszob(400000), (320000, 368000))
-            vart = ('KONTEXTUS-ABLAK: 330 ezer / 400 ezer; az automatikus tömörítés 368 ezernél jön — írd meg most a '
-                    'handoffot (`/csere` alapmód: repóbeli átadó + handoff:handoff mutató), és szólj az orkesztrátornak.')
+            vart = ('KONTEXTUS-320: 330 ezer / 400 ezer. Gazda: fejezd be a mostani lépést, írd meg a handoffot (`/csere`), '
+                    'szólj az orkesztrátornak. Orkesztrátor: csak figyelmeztetés; szólj a gazdáknak, hogy új kört ne indítsanak.')
             self._sorozat(d, 'teszt-400-%d' % os.getpid(), 'claude-sonnet-5',
                           ((310000, None), (330000, vart), (360000, None)))
             self.assertNotIn('KONTEXTUS-600', kf.uzenet(330000, 320000, 400000))
@@ -99,7 +108,7 @@ class KuszobTeszt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(kf.ablak_meret('valami-uj-modell', d), (400000, 'alap'))
             self.assertEqual(kf.ablak_meret(None, d), (400000, 'alap'))
-            self._sorozat(d, 'teszt-ism-%d' % os.getpid(), None, ((310000, None), (330000, 'KONTEXTUS-ABLAK')))
+            self._sorozat(d, 'teszt-ism-%d' % os.getpid(), None, ((310000, None), (330000, 'KONTEXTUS-320: 330 ezer / 400 ezer')))
 
     def test_ablak_forrasok_sorrendje(self):
         """env > settings (helyi > projekt > felhasználói; modellre > általános) > tábla (leghosszabb előtag)."""
@@ -129,6 +138,32 @@ class KuszobTeszt(unittest.TestCase):
                                                 'usage': {'input_tokens': 7}}}) + '\n')
             self.assertEqual(kf.utolso_adatok(p), (7, 'claude-sonnet-5'))
 
+    def test_szerep_a_cimbol(self):
+        """A cím adja a szerepet (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”): orkesztrátor, gazda, cím nélkül
+        a kétszerepes üzenet."""
+        with tempfile.TemporaryDirectory() as d:
+            for cim, van, nincs in (
+                    ('Orkesztrátor · indult 2026-12-13 10:42 · teszt', kf.ORK_RESZ, kf.GAZDA_RESZ),
+                    ('F296 · indult 2026-12-13 11:00 · gazda', kf.GAZDA_RESZ, kf.ORK_RESZ),
+                    (None, kf.GAZDA_RESZ + ' ' + kf.ORK_RESZ, None)):
+                sid = 'teszt-szerep-%d-%s' % (os.getpid(), 'n' if cim is None else cim[:3].encode('utf-8').hex())
+                try:
+                    ki = kf.futtat({'transcript_path': atirat(d, 610000, 'claude-opus-5-5', cim), 'session_id': sid,
+                                    'cwd': d})
+                    ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
+                    self.assertTrue(ctx.startswith('KONTEXTUS-600: 610 ezer / 1000 ezer. '), ctx)
+                    self.assertTrue(ctx.endswith(van), (cim, ctx))
+                    if nincs:
+                        self.assertNotIn(nincs, ctx)
+                finally:
+                    try:
+                        os.remove(kf.allapot_fajl(sid))
+                    except OSError:
+                        pass
+            self.assertEqual(kf.cim_szerep('orkesztrátor: régi alak'), 'orkesztrator')
+            self.assertIsNone(kf.cim_szerep(''))
+            self.assertIsNone(kf.session_cim(os.path.join(d, 'nincs.jsonl')))
+
     def test_precompact_ag(self):
         """PreCompact: auto → tömörítési utasítás a stdout-ra (nem JSON, nem blokkol); kézi → semmi."""
         ki = kf.futtat({'hook_event_name': 'PreCompact', 'trigger': 'auto', 'tool_response': 'a' * 50000})
@@ -139,14 +174,12 @@ class KuszobTeszt(unittest.TestCase):
         self.assertIsNone(kf.futtat({'hook_event_name': 'PreCompact', 'trigger': 'manual'}))
 
     def test_egy_szint_figyelmeztetes(self):
-        """600 ezer az egyetlen küszöb; az üzenet figyelmeztetés, nem kér cserét vagy átadót."""
+        """Ablak nélkül 600 ezer az egyetlen küszöb; az üzenet mindkét szerepnek szól (gazda: handoff; orkesztrátor: csak figyelmeztetés)."""
         u = kf.uzenet(610000, 600000)
-        self.assertIn('kb. 610 ezer token', u)
-        self.assertIn('figyelmeztetés', u)
-        self.assertIn('átadó csak a szerkesztő kérésére', u)
-        self.assertIn('dolgozz tovább', u)
-        self.assertNotIn('kötelező', u)
-        self.assertNotIn('írd meg a teljes átadó', u)
+        self.assertEqual(u, 'KONTEXTUS-600: 610 ezer. Gazda: fejezd be a mostani lépést, írd meg a handoffot (`/csere`), '
+                            'szólj az orkesztrátornak. Orkesztrátor: csak figyelmeztetés; szólj a gazdáknak, hogy új kört '
+                            'ne indítsanak.')
+        self.assertTrue(kf.uzenet(610000, 600000, 1000000).startswith('KONTEXTUS-600: 610 ezer / 1000 ezer. Gazda:'))
         self.assertEqual(kf.kuszob_szint(599999), 0)
         self.assertEqual(kf.kuszob_szint(600000), 600000)
         self.assertEqual(kf.kuszob_szint(650000), 600000)  # nincs további szint
@@ -157,7 +190,7 @@ class KuszobTeszt(unittest.TestCase):
             sid = 'teszt-egy-%d' % os.getpid()
             try:
                 for tokenek, vart in ((300000, None), (400000, None), (599000, None),
-                                      (610000, 'figyelmeztetés'), (660000, None), (900000, None)):
+                                      (610000, 'Orkesztrátor: csak figyelmeztetés'), (660000, None), (900000, None)):
                     ki = kf.futtat({'transcript_path': atirat(d, tokenek), 'session_id': sid, 'cwd': d})
                     if vart is None:
                         self.assertIsNone(ki, tokenek)
@@ -176,7 +209,7 @@ class KuszobTeszt(unittest.TestCase):
         self.assertEqual(kf.kuszob_szint(149999), 0)
         self.assertEqual(kf.kuszob_szint(150000), 150000)
         self.assertEqual(kf.kuszob_szint(210000), 150000)
-        self.assertIn('kb. 160 ezer token', kf.uzenet(160000, 150000))
+        self.assertIn('KONTEXTUS-150: 160 ezer.', kf.uzenet(160000, 150000))
         for hibas in ('', 'abc', '0', '-5', '1.5e5'):
             os.environ[kf.KUSZOB_VALTOZO] = hibas
             self.assertEqual(kf.csere_kuszob(), 600000, hibas)
@@ -212,7 +245,7 @@ class KuszobTeszt(unittest.TestCase):
                 ki = kf.futtat({'transcript_path': atirat(d, 610000), 'session_id': sid, 'cwd': d,
                                 'tool_response': 'a' * 50000})
                 ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
-                self.assertIn('kb. 610 ezer token', ctx)
+                self.assertIn('KONTEXTUS-600: 610 ezer', ctx)
                 self.assertTrue(ctx.index('KONTEXTUS-600') < ctx.index('Nagy eszközválasz'))
             finally:
                 try:

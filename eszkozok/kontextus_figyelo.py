@@ -7,7 +7,7 @@ Claude Code PostToolUse-hook. Az asztali app a projekt `.claude/settings.json` h
 ezért a felhasználói `~/.claude/settings.json` hívja egy indítón át (`~/.claude/hooks/kontextus_figyelo_indito.py`), amely
 a hook-bemenet `cwd` mezőjéből megkeresi ezt a szkriptet a worktree-ben. A hook bemenete (stdin, JSON) megadja a session átiratát
 (`transcript_path`); a szkript az átirat végéről kiolvassa az utolsó asszisztens-üzenet `usage` mezőjét, és ebből a
-mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus eléri a 600 ezer tokent, egyszer figyelmeztet:
+mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus eléri a küszöböt (alább), egyszer figyelmeztet:
 a figyelmeztetés `additionalContext`-ként a modellhez jut, és egy sorban a szerkesztőnek szól. Más küszöb nincs, csere
 vagy átadó nincs (a szerkesztő, 2026-12-12: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést
 ez általános szabály”; a régi 300/400 ezres szabály szavai: `CSAPDAK.md` „A kontextus-plafon története”). Küszöb alatt
@@ -30,8 +30,12 @@ változó > a settings-fájlok (felhasználói, projekt, helyi) `modelSettings.<
 mezője > a `eszkozok/kontextus_ablak.json` tábla (leghosszabb egyező előtag) > a tábla `alap_ablak`-ja (400 ezer). A hook-bemenet
 modellt és ablakot nem ad (a SessionStart kivételével), ezért ez becslés; a tábla a Claude Code dokumentációján és a 2026-12-13-i
 mérésen áll. A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × 0,92-nél jön. Ha a
-küszöb az ablak miatt 600 ezer alatt van, a figyelmeztetés `KONTEXTUS-ABLAK`, és handoffot kér (`/csere` alapmód); az
-1 milliós ablakon a `KONTEXTUS-600` változatlan.
+küszöb az ablak miatt 600 ezer alatt van, a jelzés neve a küszöbbel nő/csökken (`KONTEXTUS-320` a 400 ezres ablakon).
+Szerepek (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”): a gazda a küszöbnél befejezi a mostani lépését,
+handoffot ír (`/csere` alapmód) és szól az orkesztrátornak; az orkesztrátor csak figyelmeztet, és szól a gazdáknak, hogy új kört
+ne indítsanak. A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
+`eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Orkesztrátor”-ral kezdődő cím →
+orkesztrátor-üzenet; más cím → gazda-üzenet; ha cím nincs vagy nem olvasható → a kétszerepes üzenet.
 
 PreCompact-ág (`hook_event_name` = `PreCompact`, `trigger` = `auto`): a hook nem blokkol (a blokkolt tömörítés a kontextushibánál
 a kérést is elbuktatná), hanem a stdout-ján a tömörítési összefoglaló utasítását adja: mit őrizzen meg az összefoglaló, és hogy
@@ -102,6 +106,34 @@ def utolso_adatok(atirat):
         if tokenek is not None and modell is not None:
             break
     return tokenek, modell
+
+
+def session_cim(atirat):
+    """Az átirat utolsó `custom-title` sorának címe, vagy None (az egész fájlt soronként nézi, a nyers szöveget nem tartja)."""
+    cim = None
+    try:
+        with open(atirat, 'rb') as f:
+            for nyers in f:
+                if b'"custom-title"' not in nyers:
+                    continue
+                try:
+                    adat = json.loads(nyers.decode('utf-8', errors='replace'))
+                except ValueError:
+                    continue
+                if isinstance(adat, dict) and adat.get('type') == 'custom-title':
+                    c = adat.get('customTitle')
+                    if isinstance(c, str) and c.strip():
+                        cim = c.strip()
+    except OSError:
+        return None
+    return cim
+
+
+def cim_szerep(cim):
+    """'orkesztrator' (a cím „Orkesztrátor”-ral kezdődik), 'gazda' (más cím) vagy None (nincs cím)."""
+    if not cim:
+        return None
+    return 'orkesztrator' if cim.lower().startswith('orkesztrátor') else 'gazda'
 
 
 def token_szam(ertek):
@@ -221,13 +253,6 @@ def kuszob_szint(tokenek, ablak=None):
     return hatar if tokenek >= hatar else 0
 
 
-def ablak_uzenet(tokenek, ablak):
-    _, tomorites = ablak_kuszob(ablak)
-    return ('KONTEXTUS-ABLAK: %d ezer / %d ezer; az automatikus tömörítés %d ezernél jön — írd meg most a handoffot '
-            '(`/csere` alapmód: repóbeli átadó + handoff:handoff mutató), és szólj az orkesztrátornak.'
-            % (tokenek // 1000, ablak // 1000, tomorites // 1000))
-
-
 PRECOMPACT_UTASITAS = (
     'TÖMÖRÍTÉSI UTASÍTÁS (Biblialex, kontextus-ablak kapu): az összefoglaló első bekezdése a handoff magja, szó szerint megőrzendő: '
     'az ág és a worktree útja; a feladat (brief-azonosító, F-szám) és a teljes cél; a meghozott döntések indokkal és a '
@@ -236,13 +261,16 @@ PRECOMPACT_UTASITAS = (
     'repóbeli átadó + handoff:handoff mutató), és jelzés az orkesztrátornak, hogy a session tömörült.')
 
 
-def uzenet(tokenek, szint, ablak=None):
-    if ablak and szint < csere_kuszob():
-        return ablak_uzenet(tokenek, ablak)
-    ezer = tokenek // 1000
-    return ('KONTEXTUS-600: a kontextus kb. %d ezer token; egyetlen figyelmeztetés, átadó csak a szerkesztő kérésére '
-            '(CLAUDE.md „Munkamód” 10.). Jelezd a szerkesztőnek egy sorban, és dolgozz tovább; '
-            'átadót vagy cserét ne indíts.' % ezer)
+GAZDA_RESZ = 'Gazda: fejezd be a mostani lépést, írd meg a handoffot (`/csere`), szólj az orkesztrátornak.'
+ORK_RESZ = 'Orkesztrátor: csak figyelmeztetés; szólj a gazdáknak, hogy új kört ne indítsanak.'
+
+
+def uzenet(tokenek, szint, ablak=None, szerep=None):
+    """A küszöbüzenet a szerep szerint (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”); szerep nélkül
+    mindkét szerepnek szól."""
+    ablak_resz = ' / %d ezer' % (ablak // 1000) if ablak else ''
+    teendo = {'gazda': GAZDA_RESZ, 'orkesztrator': ORK_RESZ}.get(szerep, GAZDA_RESZ + ' ' + ORK_RESZ)
+    return 'KONTEXTUS-%d: %d ezer%s. %s' % (szint // 1000, tokenek // 1000, ablak_resz, teendo)
 
 
 def allapot_fajl(session_id):
@@ -301,7 +329,7 @@ def kontextus_jelzes(bemenet):
             f.write(str(szint))
     except OSError:
         pass
-    return uzenet(tokenek, szint, ablak)
+    return uzenet(tokenek, szint, ablak, cim_szerep(session_cim(atirat)))
 
 
 def futtat(bemenet):
@@ -326,8 +354,9 @@ def main(argv):
     if len(argv) == 3 and argv[1] == '--proba':
         t, m = utolso_adatok(argv[2])
         ablak, forras = ablak_meret(m, os.getcwd())
-        print('kontextus: %s token; modell: %s; ablak: %s (%s); küszöb, tömörítés: %s; szint: %s'
-              % (t, m, ablak, forras, ablak_kuszob(ablak), kuszob_szint(t, ablak) if t else '-'))
+        print('kontextus: %s token; modell: %s; ablak: %s (%s); küszöb, tömörítés: %s; szint: %s; szerep: %s'
+              % (t, m, ablak, forras, ablak_kuszob(ablak), kuszob_szint(t, ablak) if t else '-',
+                 cim_szerep(session_cim(argv[2]))))
         return 0
     try:
         bemenet = json.loads(sys.stdin.read() or '{}')
