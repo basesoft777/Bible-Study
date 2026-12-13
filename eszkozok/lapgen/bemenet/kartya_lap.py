@@ -274,7 +274,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             cimke = g.cimke_nyers(szotar, strong.kod, kk)
             # A jelentések rendje és az összegzés ugyanazt a glosszát adja (F241-D20, DT-F241tmh): egy függvény,
             # az `alak_utani_glossza`-tartalék itt sincs (a szakasz üres glosszája nem kap alak-utáni szót).
-            gl = _szakasz_glossza(jel, cimke, hu, thayer)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer, kk)
             tartalom, n = 'glossza', 0
             if not gl and hu and thayer:
                 tartalom = 'csak_parhuzam' if szotari_glossza.thayer_csak_alak(hu).endswith('párhuzamot közöl') \
@@ -357,11 +357,24 @@ def _fv(sz, elem):
     return bool(elem) and elem[4] in sz.get('elavult', ())
 
 
-def _szakasz_glossza(jel, cimke, hu, thayer):
+# A pontcim ok (F241-D20) név szerinti kivételei: e szakaszokon a régi (2026-12-13 előtti) szabály kimenete áll — mindkettő üres
+# —, mert az új szabály kimenete itt romlás a régi laphoz képest, és szerkezeti szabály nem választja el a helyes esetektől
+# (az orkesztrátor, 2026-12-13: „e két helyen maradjon a régi szabály kimenete (egyedi kivétel a régi viselkedésre, okhoz
+# kötve)”). Kulcs: (bdb_id, utvonal); érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
+_PONTCIM_REGI_KIMENET_KIVETEL = {
+    ('BDB4561', "Hiph'il/1/-"): '',     # H4191/17: téves horgony, a szülő Hiph`il gondolatjeles glosszája („megölni, halálra adni”)
+    ('BDB4734', "Hiph'il/-/-"): '',     # H4529/3: „feloldódni, olvadni késztet, jég” — a „jég” a 147:18 példaszava
+}
+
+
+def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
     """A BDB/Thayer szakasz glosszája; a BDB-ben a gondolatjel utáni és a morfológiai tartalékkal. Az alak-utáni
     tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
-    nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél."""
-    gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
+    nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél. `kk`: a szakasz (bdb_id, utvonal) kulcsa
+    a név szerinti kivételhez (`_PONTCIM_REGI_KIMENET_KIVETEL`)."""
+    if not thayer and not cimke and kk in _PONTCIM_REGI_KIMENET_KIVETEL:
+        return _PONTCIM_REGI_KIMENET_KIVETEL[kk] or None
+    gl =(szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
     if not gl and not thayer:
         # a tartalék-ágak sorban; az első ág, amelynek (a záró tisztító után) a kimenete átmegy a szűrőkön, nyer: a szűrő
         # által elutasított jelölt után a következő ág még glosszát adhat („ragaszkodik, csak átvitt értelemben …” → „ragaszkodik”)
@@ -657,7 +670,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = _szakasz_glossza(jel, cimke, hu, thayer)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer, kk)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None
             futam.append((jel, kk, kiemelt, gl, hiv_db.get(kk, 0), gl_ertek, vazlat))
             continue
