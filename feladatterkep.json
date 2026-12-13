@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "e225ecf54"
+   "commit": "22159ad26"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7229,6 +7229,16 @@
      "🟢"
     ],
     "sor": 1123
+   },
+   {
+    "id": "DT1196",
+    "feladat": "A gazda push-joga a saját ágra (push-sajat-ag; F296; 2026-12-13)",
+    "kerdes": "Pusholhat-e a gazda a saját `claude/…` ágára külön engedély nélkül? Ma kétszer állt meg a D23 a push-engedélyen, mert a session engedélyezője a „Push csak kérésre” szabályt minden alkalommal a szerkesztőtől kérte.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1124
    }
   ],
   "javasolt": [],

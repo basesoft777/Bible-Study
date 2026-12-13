@@ -12,7 +12,7 @@
   - generált vagy adathiba javítása: az ok javul, nem a lap (javítósor csak okhoz kötve, számlálóval) → ez a fájl, „Az ok javul, nem a lap”; gép: E49, táblák: `adat/SEMA.md` 2.88–2.89;
   - a küszöb alatti lexikonmotívumokkal nem foglalkozunk (DT1036) → `adat/SEMA.md` 2.85, gép: E47;
 - munkamenet-lépés → `MUNKAMENET.md` (a lépés és a hivatkozás, a szabály szövege nem); a munkamenet részletszabályai (rövid sávok, szereposztás, átadás, talált hiba) is ott;
-- push csak a saját `claude/…` ágra (a `main`-re és más ágra soha; `--force` csak `--force-with-lease`) → gép: a `git push` előtti hook `eszkozok/push_or.py` (teszt: `eszkozok/teszt_push_or.py`; döntés: DT-F296m, a saját ágra pusholás joga és a kapu);
+- push csak a saját `claude/…` ágra (a `main`-re és más ágra soha; `--force` csak `--force-with-lease`) → gép: a `git push` előtti hook `eszkozok/push_or.py` (teszt: `eszkozok/teszt_push_or.py`; döntés: DT1196, a saját ágra pusholás joga és a kapu);
 - ellenőrzőt érintő PR címe „[ELLENŐRZŐ]” előtagú → gép: `szabalyok.py` E16 és a `gh pr create|edit` előtti hook `eszkozok/pr_cim_or.py`; a session címe indulás-időpontos → `eszkozok/session_cim_or.py`;
 - a független ellenőr (és az állítás-ellenőr) subagent mindig Opus (a szerkesztő, 2026-12-13) → gép: az `Agent|Task` előtti hook `eszkozok/ellenor_modell_or.py` (más `model`-nél elutasít; teszt: `eszkozok/teszt_ellenor_modell_or.py`);
 - kontextus-küszöb (orkesztrátor: 600 ezernél figyelmeztetés; gazda: 600 ezer vagy a kisebb ablak 80%-a, handoff és csere; a szerkesztő, 2026-12-13) → gép: a PostToolUse- és PreCompact-hook `eszkozok/kontextus_figyelo.py` (ablaktábla: `eszkozok/kontextus_ablak.json`; teszt: `eszkozok/teszt_kontextus_figyelo.py`); a szöveg: `MUNKAMENET.md` „Lépéshatári átadás”;
