@@ -156,6 +156,21 @@ class SzamkiosztasTeszt(unittest.TestCase):
             with open(os.path.join(gy, 'crlf.md'), 'rb') as f:
                 self.assertEqual(f.read(), b'DT7\r\nmasodik DT6\r\n')
 
+    def test_py_fajlban_is_cserel_az_ellenorzes_mappaban_nem(self):
+        # F296: a sigla_gyujt.py kodkommentje 2026-12-13-ig a regi DT-F241v/ac helyorzot hordozta (a bot csak .md/.tsv-t jart be)
+        with _Gyoker() as gy:
+            os.makedirs(os.path.join(gy, 'eszkozok', 'ellenorzes'))
+            for nev, szoveg in (('eszkozok/minta.py', '# K39 (DT-F40a, DT-F99): komment\nX = "N-F40a"\n'),
+                                ('eszkozok/ellenorzes/fixture.py', 'FIX = "DT-F40a"\n')):
+                with open(os.path.join(gy, nev), 'wb') as f:
+                    f.write(szoveg.encode('utf-8'))
+            self.assertIn('eszkozok/minta.py', SK._fajlok(gy))
+            self.assertNotIn('eszkozok/ellenorzes/fixture.py', SK._fajlok(gy))
+            h, _, _ = SK.terv(gy)
+            SK.alkalmaz(gy, h, ir=True)
+            self.assertEqual(_olvas(gy, 'eszkozok/minta.py'), '# K39 (DT7, DT-F99): komment\nX = "N8"\n')
+            self.assertEqual(_olvas(gy, 'eszkozok/ellenorzes/fixture.py'), 'FIX = "DT-F40a"\n')
+
     def test_ekezetes_fajlnev_git_greppel(self):
         # main 2026-10-17: a git grep a nem ASCII utat idezve adta vissza
         # ("naplok/mer\303\251s.md"), a _fajlok ezt fajlnevnek vette -> FileNotFoundError
