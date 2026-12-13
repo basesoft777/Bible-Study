@@ -77,6 +77,7 @@ class ModellSzerep(unittest.TestCase):
         for sz in ms.betolt()[0]:
             self.assertTrue(sz['kulcsszavak'] and sz['elfogadott'])
             self.assertTrue(set(sz['ajanlott']) <= set(sz['elfogadott']))
+            self.assertTrue(sz['effort_min'] is None or sz['effort_min'] in ms.EFFORT_SOR, sz['szerep'])
 
     def test_szerep_csak_a_cim_elejebol(self):
         def sz(c):
@@ -115,6 +116,27 @@ class ModellSzerep(unittest.TestCase):
             self.assertIn('effort: "high"', u)
             self.assertIn('eszkozok/modell_szerepek.json', u)
             self.assertIn('set_session_effort self high', u)
+
+    def test_modell_az_effort_elott(self):
+        ork = 'Orkesztrátor · indult 2026-12-13 20:00'
+        u, f = ms.feldolgoz(be(ork, 'sonnet', effort='high'))
+        self.assertIsNotNone(u)
+        self.assertIn('modellje', u)
+        u, f = ms.feldolgoz(be(ork, 'sonnet'))
+        self.assertIn('modellje', u)
+        self.assertNotIn('effort: "high"', u)
+        u, f = ms.feldolgoz(be(ork, 'opus'))
+        self.assertIn('effort: "high"', u)
+        self.assertIn('context: "fresh"', u)
+
+    def test_ervenytelen_effort_min(self):
+        sz = [dict(s) for s in ms.betolt()[0]]
+        for s in sz:
+            if s['szerep'] == 'orkesztrátor':
+                s['effort_min'] = 'magas'
+        ork = 'Orkesztrátor · indult x'
+        self.assertIn('érvénytelen', ms.vizsgal(ork, 'opus', sz, None, 'high')[0])
+        self.assertIn('modellje', ms.vizsgal(ork, 'sonnet', sz, None, 'high')[0])
 
     def test_gazda_effort_nincs_kikotes(self):
         self.assertEqual(ms.feldolgoz(be(GAZDA, 'opus')), (None, None))
