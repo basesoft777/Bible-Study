@@ -13,10 +13,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modell_szerep_or as ms  # noqa: E402
 
 
-def be(cim, modell=None, eszkoz=ms.ESZKOZ):
+def be(cim, modell=None, eszkoz=ms.ESZKOZ, effort=None):
     m = {'title': cim, 'prompt': 'x'}
     if modell is not None:
         m['model'] = modell
+    if effort is not None:
+        m['effort'] = effort
     return json.dumps({'tool_name': eszkoz, 'tool_input': m}).encode('utf-8')
 
 
@@ -102,6 +104,22 @@ class ModellSzerep(unittest.TestCase):
             self.assertIsNotNone(ms.feldolgoz(be(c, 'sonnet'))[0], c)
             self.assertEqual(ms.feldolgoz(be(c, 'opus')), (None, None), c)
         self.assertIsNone(ms.feldolgoz(be('F297 kódoló · E28 ellenőrző kapu', 'sonnet'))[0])
+
+    def test_orkesztrator_effort(self):
+        ork = 'Orkesztrátor · indult 2026-12-13 20:00 (előd után)'
+        for e in ('high', 'xhigh', 'max'):
+            self.assertEqual(ms.feldolgoz(be(ork, 'opus', effort=e)), (None, None), e)
+        for e in (None, 'medium', 'low', 'ismeretlen'):
+            u, f = ms.feldolgoz(be(ork, 'opus', effort=e))
+            self.assertIsNotNone(u, e)
+            self.assertIn('effort: "high"', u)
+            self.assertIn('eszkozok/modell_szerepek.json', u)
+            self.assertIn('set_session_effort self high', u)
+
+    def test_gazda_effort_nincs_kikotes(self):
+        self.assertEqual(ms.feldolgoz(be(GAZDA, 'opus')), (None, None))
+        self.assertEqual(ms.feldolgoz(be(GAZDA, 'opus', effort='low')), (None, None))
+        self.assertEqual(ms.feldolgoz(be(KODOLO, 'sonnet', effort='medium')), (None, None))
 
 
 if __name__ == '__main__':

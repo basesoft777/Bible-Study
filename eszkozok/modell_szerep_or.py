@@ -23,6 +23,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZ = 'mcp__ccd_session__start_session'
+EFFORT_SOR = ['low', 'medium', 'high', 'xhigh', 'max']
 TABLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json')
 
 
@@ -72,13 +73,30 @@ def modell_csalad(modell, ablakok):
     return None
 
 
-def vizsgal(cim, modell, szerepek, ablakok=None):
+def effort_hiba(sz, effort):
+    """Elutasító üzenet, ha a szerep `effort_min`-je nem null, és az `effort` hiányzik, ismeretlen vagy kisebb; különben None."""
+    minimum = sz.get('effort_min')
+    if minimum is None:
+        return None
+    e = str(effort).strip().strip('"\'').strip().lower() if isinstance(effort, str) else ''
+    if e in EFFORT_SOR and EFFORT_SOR.index(e) >= EFFORT_SOR.index(minimum):
+        return None
+    return ('A „%s” szerep effortja legalább `%s` (eszkozok/modell_szerepek.json „effort_min”; a szerkesztő, 2026-12-13: „Oreksztrátor mindig high.”); '
+            'a hívás `effort` mezője %s. Teendő: add meg `effort: "%s"` (vagy nagyobbat: %s), és hívd újra. A start_session effortja legfeljebb '
+            'a hívó sessioné lehet: ha a hívó session effortja kisebb, előbb `set_session_effort self %s`.'
+            % (sz['szerep'], minimum, 'hiányzik' if not e else '„%s”' % effort, minimum, ' / '.join(EFFORT_SOR[EFFORT_SOR.index(minimum) + 1:]), minimum))
+
+
+def vizsgal(cim, modell, szerepek, ablakok=None, effort=None):
     """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
     ablakok = ablakok or {}
     sz = szerep_a_cimbol(cim, szerepek)
     if sz is None:
         return None, None
     ok = sz['elfogadott']
+    effort_uzenet = effort_hiba(sz, effort)
+    if effort_uzenet:
+        return effort_uzenet, None
     kell = ablak_token(sz.get('ablak', ''))
     van_modell = isinstance(modell, str) and modell.strip().strip('"\'').strip() != ''
     if not van_modell:
@@ -117,7 +135,7 @@ def feldolgoz(nyers, szerepek=None):
         ablakok = None
         if szerepek is None:
             szerepek, ablakok = betolt()
-        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok)
+        return vizsgal(eszkoz['title'], eszkoz.get('model'), szerepek, ablakok, eszkoz.get('effort'))
     except Exception:
         return None, None
 
@@ -127,6 +145,8 @@ def main(argv):
         mezok = {'title': argv[2]}
         if len(argv) >= 4:
             mezok['model'] = argv[3]
+        if len(argv) >= 5:
+            mezok['effort'] = argv[4]
         nyers = json.dumps({'tool_name': ESZKOZ, 'tool_input': mezok}).encode('utf-8')
     else:
         nyers = sys.stdin.buffer.read()
