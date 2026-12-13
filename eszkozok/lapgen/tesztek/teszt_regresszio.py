@@ -635,3 +635,153 @@ class Szamlalok(unittest.TestCase):
         finally:
             with open(ut, 'w', encoding='utf-8', newline='\n') as f:
                 f.write(eredeti)
+
+
+# --- F241-K57: a kétsémás engedélyfájl és az újraalapozás ---------------------------------------------------------
+
+HIBAOK_FEJ = ('ok_id', 'leiras', 'lanc_pont', 'szamlalo', 'elotte', 'utana', 'allapot', 'proveniencia')
+
+
+def _hibaokok(*okok):
+    return tsv('# teszt', HIBAOK_FEJ, *[(o, 'l', 'generator', 'python x.py', '1', '0', 'nyitott', 'manual')
+                                         for o in okok])
+
+
+class EngedelyUjSema(unittest.TestCase):
+    def setUp(self):
+        self.repok = []
+
+    def tearDown(self):
+        for repo in self.repok:
+            repo.torol()
+
+    def _betolt(self, *sorok, okok=('OK-A',), hibaok=True):
+        fajlok = {'naplok/F218_elteres_engedely.tsv': tsv('# teszt', R.ENGEDELY_OSZLOPOK_UJ, *sorok)}
+        if hibaok:
+            fajlok['adat/hibaokok.tsv'] = _hibaokok(*okok)
+        repo = MiniRepo(fajlok)
+        self.repok.append(repo)
+        return R.engedelyek_betolt(repo.gyoker)
+
+    def test_ures_uj_sema(self):
+        self.assertEqual(self._betolt(hibaok=False), [])
+
+    def test_okhoz_kotott_sor(self):
+        e = self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '2', 'D26', 'manual'))
+        self.assertEqual((e[0]['ok'], e[0]['elvart_db'], e[0]['kotes']), ('OK-A', 2, 'ok'))
+
+    def test_ismeretlen_ok_id(self):
+        with self.assertRaises(R.MerceHiba) as k:
+            self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-X', 'ok', '*', '*', '1', 'D26', 'manual'))
+        self.assertIn('ismeretlen ok_id', str(k.exception))
+
+    def test_sor_kotes_hiba(self):
+        with self.assertRaises(R.MerceHiba) as k:
+            self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'sor', 'aaaa', 'bbbb', '1', 'D26', 'manual'))
+        self.assertIn('kötés', str(k.exception))
+
+    def test_hianyzo_hibaok_tabla(self):
+        with self.assertRaises(R.MerceHiba):
+            self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '1', 'D26', 'manual'), hibaok=False)
+
+    def test_regi_sema_valtozatlan(self):
+        repo = MiniRepo({'naplok/F218_elteres_engedely.tsv': tsv(
+            '# teszt', R.ENGEDELY_OSZLOPOK, ('S1', 'TUDOMANYOS', '*', 'GK', 'sor', '-', '-', '0', 'régi'))})
+        self.repok.append(repo)
+        e = R.engedelyek_betolt(repo.gyoker)
+        self.assertEqual((e[0]['kotes'], e[0]['ok']), ('sor', 'régi'))
+
+
+class Ujraalapozas(unittest.TestCase):
+    """Az `ujraalapoz.py` fixture-repón: a hash a sorvég-normalizált tartalomból, a nem olvasott bemenet kiesik, az új
+    bekerül, az engedélyfájl kiürül, utána a regresszió 0 diffet ad, két futás azonos."""
+
+    def setUp(self):
+        from lapgen import ujraalapoz as U
+        self.U = U
+        self.uj = tempfile.mkdtemp(prefix='lapgen_ujraalapoz_')
+        self.repo = MiniRepo({
+            'lexikon/PROBA-001_TUDOMANYOS.md': REFERENCIA,
+            'adat/be.tsv': 'x\ty\r\n',
+            'adat/uj.tsv': 'u\n',
+            'adat/regi.tsv': 'r\n',
+            'naplok/F218_referencia.tsv': tsv('# régi', R.REFERENCIA_OSZLOPOK,
+                                              ('bemenet', 'B03', 'adat/be.tsv', 'régi-hash', '1'),
+                                              ('bemenet', 'B09', 'adat/regi.tsv', _sha('r\n'), '2')),
+            'naplok/F218_elteres_engedely.tsv': tsv('# régi', R.ENGEDELY_OSZLOPOK,
+                                                    ('S1', 'TUDOMANYOS', '*', 'GK', 'sor', 'aa', 'bb', '1', 'régi')),
+        })
+        with open(os.path.join(self.uj, 'PROBA-001_TUDOMANYOS.md'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(REFERENCIA)
+        self._naplo(('B03', 'adat/be.tsv', _sha('x\ty\n')), ('B12', 'adat/uj.tsv', _sha('u\n')),
+                    ('B51', 'DONTESEK.md', 'x'), ('B13', '-', ''))
+
+    def tearDown(self):
+        shutil.rmtree(self.uj, ignore_errors=True)
+        self.repo.torol()
+
+    def _naplo(self, *sorok):
+        with open(os.path.join(self.uj, R.NAPLO_FAJLNEV % 'PROBA-001'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(tsv(R.NAPLO_OSZLOPOK, *sorok))
+
+    def _futtat(self, **kw):
+        return self.U.ujraalapoz('PROBA-001', self.uj, self.repo.gyoker, forras='abc1234', ts='2026-12-13',
+                                 ir=True, tisztasag=False, **kw)
+
+    def _olvas(self, rel):
+        with open(os.path.join(self.repo.gyoker, *rel.split('/')), 'rb') as f:
+            return f.read()
+
+    def test_ujraalapozas(self):
+        e = self._futtat()
+        self.assertEqual([(s[0], s[1], s[2]) for s in e['sorok']],
+                         [('referencia', '-', 'lexikon/PROBA-001_TUDOMANYOS.md'), ('bemenet', 'B03', 'adat/be.tsv'),
+                          ('bemenet', 'B12', 'adat/uj.tsv')])
+        be = [s for s in e['sorok'] if s[2] == 'adat/be.tsv'][0]
+        self.assertEqual(be[3], hashlib.sha256(R._olvas(os.path.join(self.repo.gyoker, 'adat', 'be.tsv'))).hexdigest())
+        self.assertEqual(be[3], _sha('x\ty\n'))   # a CRLF sorvég-normalizálva
+        self.assertEqual(e['kiesett'], [('B09', 'adat/regi.tsv')])
+        self.assertEqual(e['uj'], [('B12', 'adat/uj.tsv')])
+        self.assertIn('forras=abc1234 | ts=2026-12-13', self._olvas('naplok/F218_referencia.tsv').decode('utf-8'))
+        self.assertEqual(R.engedelyek_betolt(self.repo.gyoker), [])
+        self.assertEqual(R._fejlec(os.path.join(self.repo.gyoker, 'naplok', 'F218_elteres_engedely.tsv')),
+                         R.ENGEDELY_OSZLOPOK_UJ)
+        # utána a regresszió a jóváhagyott laphoz: 0 diff, 0 engedély
+        m = R.meres('PROBA-001', self.uj, gyoker=self.repo.gyoker, teljes=True, hash_mod=R.MOD_KIADAS)
+        self.assertFalse(m['bukas'])
+        self.assertEqual(m['engedely_nelkul'], [])
+
+    def test_ket_futas_azonos(self):
+        self._futtat()
+        elso = (self._olvas('naplok/F218_referencia.tsv'), self._olvas('naplok/F218_elteres_engedely.tsv'))
+        self._futtat()
+        self.assertEqual(elso, (self._olvas('naplok/F218_referencia.tsv'),
+                                self._olvas('naplok/F218_elteres_engedely.tsv')))
+
+    def test_valtozott_bemenet_megall(self):
+        self._naplo(('B03', 'adat/be.tsv', _sha('más')))
+        with self.assertRaises(R.MerceHiba) as k:
+            self._futtat()
+        self.assertIn('a generálás óta változott', str(k.exception))
+
+    def test_hianyzo_naplo(self):
+        os.remove(os.path.join(self.uj, R.NAPLO_FAJLNEV % 'PROBA-001'))
+        with self.assertRaises(R.MerceHiba):
+            self._futtat()
+
+    def test_ir_nelkul_nem_ir(self):
+        elotte = self._olvas('naplok/F218_referencia.tsv')
+        self.U.ujraalapoz('PROBA-001', self.uj, self.repo.gyoker, forras='x', ts='y', ir=False, tisztasag=False)
+        self.assertEqual(elotte, self._olvas('naplok/F218_referencia.tsv'))
+
+    def test_piszkos_munkafa_megall(self):
+        import subprocess
+        g = self.repo.gyoker
+        for args in (('init', '-q'), ('config', 'user.email', 't@example.invalid'), ('config', 'user.name', 't'),
+                     ('add', '-A'), ('commit', '-q', '-m', 'x')):
+            subprocess.run(['git', '-C', g] + list(args), check=True, capture_output=True)
+        self.U.tiszta_munkafa(g)
+        with open(os.path.join(g, 'adat', 'uj.tsv'), 'a', encoding='utf-8') as f:
+            f.write('változás\n')
+        with self.assertRaises(R.MerceHiba):
+            self.U.tiszta_munkafa(g)
