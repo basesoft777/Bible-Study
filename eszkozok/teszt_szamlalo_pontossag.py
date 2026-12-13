@@ -97,6 +97,13 @@ class SorEllenorzes(unittest.TestCase):
         self.assertEqual(self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='1.00', teljesseg='0.00'),
                                                        SP.meres_sorai(szoveg))), [])
 
+    def test_nem_igazolt_ismert_hely(self):
+        szoveg = meres_tsv(*([SP.VALODI] * 10 + [SP.MEGTALALT, SP.NEM_IGAZOLT]))
+        s = SP.szamol(SP.meres_sorai(szoveg))
+        self.assertEqual((s['n'], s['teljesseg']), (10, 1.0))
+        self.assertEqual(self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='1.00', teljesseg='1.00'),
+                                                       SP.meres_sorai(szoveg))), [])
+
     def test_rossz_pontossag(self):
         m = SP.meres_sorai(meres_tsv(*([SP.VALODI] * 9 + [SP.ALPOZITIV])))
         h = self._hibak(SP.sor_ellenorzes(self._sor(utana='10', pontossag='0.95'), m))

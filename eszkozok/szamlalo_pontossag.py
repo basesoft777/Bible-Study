@@ -5,10 +5,10 @@ szamlalo_pontossag.py -- F241-K54: a számláló-pontossági kapu mérője (E51,
 
 Egy okszámláló (`adat/hibaokok.tsv`, `szamlalo`) 0-s vagy kis találatszáma nem bizonyítja, hogy jól számol. A mérés a
 `szamlalo-ellenor` agent TSV-je (`naplok/` alatt), fejléce: `lap sor csoport itelet reteg bizonyitek`. Két mód egy
-fájlban (a NEM ELDÖNTHETŐ egyikbe sem számít):
+fájlban (a NEM ELDÖNTHETŐ és a NEM IGAZOLT egyik hányadosba sem számít):
   * pontosság (a számláló találatai): `itelet` ∈ {VALÓDI, ÁLPOZITÍV, NEM ELDÖNTHETŐ};
     pontossag = VALÓDI / (VALÓDI + ÁLPOZITÍV);
-  * teljesség (az ok ismert forráshelyei, ÁLNEGATÍV mód): `itelet` ∈ {MEGTALÁLT, ÁLNEGATÍV};
+  * teljesség (az ok ismert forráshelyei, ÁLNEGATÍV mód): `itelet` ∈ {MEGTALÁLT, ÁLNEGATÍV, NEM IGAZOLT};
     teljesseg = MEGTALÁLT / (MEGTALÁLT + ÁLNEGATÍV).
 A pontossági sorok száma (VALÓDI + ÁLPOZITÍV + NEM ELDÖNTHETŐ) a számláló találatszáma, mintavételnél a `meres` mező
 `n=` értéke.
@@ -45,9 +45,11 @@ HIBAOKOK = 'adat/hibaokok.tsv'
 MERES_OSZLOPOK = ('lap', 'sor', 'csoport', 'itelet', 'reteg', 'bizonyitek')
 UJ_OSZLOPOK = ('pontossag', 'teljesseg', 'meres')
 VALODI, ALPOZITIV, NEM_ELDONTHETO = 'VALÓDI', 'ÁLPOZITÍV', 'NEM ELDÖNTHETŐ'
-MEGTALALT, ALNEGATIV = 'MEGTALÁLT', 'ÁLNEGATÍV'
+MEGTALALT, ALNEGATIV, NEM_IGAZOLT = 'MEGTALÁLT', 'ÁLNEGATÍV', 'NEM IGAZOLT'
 PONTOSSAGI = (VALODI, ALPOZITIV, NEM_ELDONTHETO)
-ITELETEK = PONTOSSAGI + (MEGTALALT, ALNEGATIV)
+# a teljességi mód saját „nem dönthető” ítélete (az ismert hely ma nem igazolható): egyik hányadosba sem számít, és a
+# pontossági sorok száma (n) sem nő tőle
+ITELETEK = PONTOSSAGI + (MEGTALALT, ALNEGATIV, NEM_IGAZOLT)
 KESZ = 'kesz'
 NINCS = '-'
 KUSZOB = 0.8        # javaslat; szerkesztői döntés (F241-K54), a döntésig nem élesítve
