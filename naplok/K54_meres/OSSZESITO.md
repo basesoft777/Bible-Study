@@ -42,7 +42,7 @@ Következmény: a teljesség a befagyasztott lapra nem mérhető (a hiba ott a r
 
 # Második kör (2026-12-13, a main `0a42e57b5`-n; a #1198 és #1202 beolvadása után)
 
-*Mérő: `szamlalo-ellenor` (Sonnet 5.5), 4 párhuzamos alágens, lapgen nélkül, seed 241. A friss lapkimenet: a D23-ág kapu-kimenete (`~/.pardes/helyszam/f241-d23-generator-e530f6_3cd6324c/lexikon/`, 2026-12-13 16:01, a #1198 merge utáni generátor; csak HAMART-001, ISTENTISZT-001, TEREMT-001); az ANTROP-001 a befagyasztott main-lap (régi generátor), ahol számít, jelölve. A `__friss` végű TSV az első kör azonos nevű mérésének ismétlése a friss kimeneten. A TSV-k mind lefutnak a `szamlalo_pontossag.py --meres`-szel; a validátor nem ismeri a „javítva” és „nem mérhető” állapotot, ezeket az `itelet` oszlopban `NEM IGAZOLT`, a `bizonyitek` elején szögletes zárójelben (`[JAVÍTVA-HELYES]`, `[NEM MÉRHETŐ]`) jelöljük.*
+*Mérő: `szamlalo-ellenor` (Sonnet 5.5), 4 párhuzamos alágens, lapgen nélkül, seed 241. A friss lapkimenet: a D23-ág kapu-kimenete (`~/.pardes/helyszam/f241-d23-generator-e530f6_3cd6324c/lexikon/`, 2026-12-13 17:32, a #1198 merge utáni generátor; csak HAMART-001, ISTENTISZT-001, TEREMT-001); az ANTROP-001 a befagyasztott main-lap (régi generátor), ahol számít, jelölve. A `__friss` végű TSV az első kör azonos nevű mérésének ismétlése a friss kimeneten. A TSV-k mind lefutnak a `szamlalo_pontossag.py --meres`-szel; a validátor nem ismeri a „javítva” és „nem mérhető” állapotot, ezeket az `itelet` oszlopban `NEM IGAZOLT`, a `bizonyitek` elején szögletes zárójelben (`[JAVÍTVA-HELYES]`, `[NEM MÉRHETŐ]`) jelöljük.*
 
 **Első lelet:** a mai számlálók közül a pontosság n≥10 mintán a `sece_homonim` 7/15 = 47%, a `pontcim` 10/15 = 67% (a „hiba” rétegben 10/10, a „nyitott” rétegben 0/5 és 5 nem eldönthető), a THAYER-FORRAS-OCR 1/19 = 5%; teljességben a `gondolatjel_nem_jelentes` 0/4, a HELYSZAM-ESETSZAM-EGYEZES 0/1, a LAPON-BELUL-ELLENTMOND 0/2, a KAROLI-SZOTARI-ALAK 0/1 és a SECE-HOMONIM-ALSOR 0/1 (az ANTROP-001 551. sor, befagyasztott lap). A többi ok ismert helyei a friss kimeneten mind javítottak, ott a teljesség nem értelmezhető (0/0).
 
@@ -74,7 +74,7 @@ Következmény: a teljesség a befagyasztott lapra nem mérhető (a hiba ott a r
 | KATEGORIA-NEM-LEXEMA-ELLENTMOND | 0 | kesz | – | nem értelmezhető: 5/5 javított (fenntartás: HAMART 1289. sor szigorú olvasatban maradék) | |
 | UNIVERZALIS-ALLITAS-SABLON | 0 | kesz | – | nem értelmezhető: 8/8 javított | |
 | BDB-ROVIDITES-MAGYARAZAT | 0 | kesz | – | nem értelmezhető: 2/2 javított | |
-| VERSSZAM-ELIRAS-IDEZET | 3 | nyitott | 2/2 = 100% (n=3 számláló-találat, 1 NEM ELDÖNTHETŐ; 0,34–1,00) | 1/1 = 100% (n=5 ismert hely, 4 javított) | a két VALÓDI egy gyökér: H0423 „24:11” (a TAHOT-ban csak 24:41); réteg: adat |
+| VERSSZAM-ELIRAS-IDEZET | 3 | nyitott | 2/2 = 100% (n=3 számláló-találat, 1 NEM ELDÖNTHETŐ; 0,34–1,00) | a TSV-ben nincs MEGTALÁLT sor, a teljesség nem képezhető (n=5 ismert hely: 4 javított, 1 = a számláló saját találata HAMART:1442, ezt a pontosság VALÓDI-ja számolja) | a két VALÓDI egy gyökér: H0423 „24:11” (a TAHOT-ban csak 24:41); réteg: adat |
 
 *(Az első kör részletei fent; az első kör ugyanazon okainak ismétlése a `__friss` TSV-kben.)*
 
