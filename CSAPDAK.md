@@ -17,6 +17,7 @@
 - a független ellenőr (és az állítás-ellenőr) subagent mindig Opus (a szerkesztő, 2026-12-13) → gép: az `Agent|Task` előtti hook `eszkozok/ellenor_modell_or.py` (más `model`-nél elutasít; teszt: `eszkozok/teszt_ellenor_modell_or.py`); a kódos diffnél az első lépés a `/code-review` `medium` (`.claude/agents/fuggetlen-ellenor.md`, menet 3. pont);
 - a `hibaok-kereso` írástilalmát az eszközlistája adja (Read, Grep, Glob; Bash nélkül; `.claude/agents/hibaok-kereso.md`); szöveges Bash-szűrő nem lehet biztonsági határ (a #1210 négy Opus-köre);
 - kontextus-küszöb (orkesztrátor: 600 ezernél figyelmeztetés; gazda: 600 ezer vagy a kisebb ablak 80%-a, handoff és csere; a szerkesztő, 2026-12-13) → gép: a PostToolUse- és PreCompact-hook `eszkozok/kontextus_figyelo.py` (ablaktábla: `eszkozok/kontextus_ablak.json`; teszt: `eszkozok/teszt_kontextus_figyelo.py`); a szöveg: `MUNKAMENET.md` „Lépéshatári átadás”;
+- külső modell (Codex) csak olvasó bírálatra (a szerkesztő, 2026-12-13) → ez a fájl, „Külső modell (Codex) — csak olvasó bírálat”; gép: `eszkozok/codex_biralat.py` és a Bash/PowerShell előtti hook `eszkozok/codex_or.py` (tesztek: `eszkozok/teszt_codex_biralat.py`, `eszkozok/teszt_codex_or.py`; döntés: DT-F241cx);
 - a session modellje és minimális ablaka szerepenként (a szerkesztő, 2026-12-13) → `eszkozok/modell_szerepek.json` (az egy hely); gép: a `start_session` előtti hook `eszkozok/modell_szerep_or.py` (teszt: `eszkozok/teszt_modell_szerep_or.py`);
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
@@ -128,6 +129,20 @@ A kötelező csere kb. 300 ezer tokennél: a szerkesztő, 2026-11-30: „300 eze
 **Gépi kapu (E50, `eszkozok/szerkesztoi_idezet.py`).** HIBA, ha a diff a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött idézetet kivesz vagy megváltoztat. Átmegy, ha az idézet szó szerint, teljes egészében megmarad másik fájlban, és a régi hely új szövege hivatkozik arra a fájlra (többször nevezi meg, mint a régi; törölt fájlnál elég, hogy az idézet máshol megvan). Felismerés: „…” idézet legalább 3 szóból és 15 karakterből, előtte ugyanabban a sorban 100 karakteren belül „szerkesztő” (a szerkesztőbizottság nem), „a te szavad / mondatod / kérésed”, vagy 85 karakteren belül „felhasználó” (a régi szóhasználat). Nem méri: a jelöletlenül átvett vagy átfogalmazva rögzített kérést, a több sorra tört idézetet, az eredeti idézés hűségét. Mért arányok: `naplok/F295_jelentes.md`.
 
 **A tanulságfájl helyi őre.** `python eszkozok/szerkesztoi_idezet.py --memoria <memóriamappa>` a mappa `.szerkesztoi_idezetek.json` főkönyvéhez méri a mai állapotot (ugyanaz a szabály: kiesett vagy megváltozott idézet HIBA, kivéve ha máshol szó szerint megvan, és a régi hely új hivatkozást vett fel rá); a `--rogzit` csak rendben lévő állapotot ír vissza a főkönyvbe. A memóriamappát író lépés előtt és után futtatandó; hook-ként bekötése beállítás-módosítás, az integrátor dönt róla.
+
+## Külső modell (Codex) — csak olvasó bírálat
+
+*Szabály: ez a szakasz (egy hely); a mindig betöltött fájlokban nem áll róla bekezdés (DT952).*
+
+**A szerkesztő mondata.** A szerkesztő, 2026-12-13 este: „Telepítsd a Codex CLI-t, csak olvasó bírálatra”.
+
+**Wrapper.** A Codex egyetlen engedett használata: `python eszkozok/codex_biralat.py --kerdes <utf8-fájl> --fajl <repó-relatív út> [--fajl …] [--ki <.md>] [--modell <név>]`. Legfeljebb 10 fájl, összesen legfeljebb 200 KB, különben megáll; tiltólista (`.env*`, `*secret*`, `*token*`, `*.key`, `auth.json`, `linkek_kuldeshez.txt`) esetén szintén. A fájlokat friss ideiglenes mappába másolja a repón kívül, és ott futtatja: `codex exec --sandbox read-only --ephemeral --skip-git-repo-check`; a kérdés elé rögzített fejléc kerül (csak olvasó, magyarul, állításonként fájl:sor). A kimenet alapból `naplok/KULSO_CODEX_<dátum>_<név>.md`, fejléce: `KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=… | fajlok=… | ts=…`, utána a válasz szó szerint; az ideiglenes mappa a végén törlődik.
+
+**Kapu.** A `codex_or.py` (PreToolUse, Bash és PowerShell) minden közvetlen `codex` hívást elutasít (`codex exec`, `apply`, `npx @openai/codex`, `cmd /c codex …`, bármilyen sandbox-felülírás); átengedi a wrappert és a `codex --version`, `codex login status`, `codex --help` hívást. A hookot a kerülő (rosszhiszemű) hívás nem akadályozza meg; a véletlen ellen véd.
+
+**Vállalás.** A repóból csak a kérdéshez szükséges fájl(részlet) megy ki, a teljes repó soha (a kód nem nyílt). Ez külső közlés: a wrappert a szerkesztő szavára vagy a feladat kifejezett kérésére futtatjuk.
+
+**Státusz.** A külső vélemény adat, nem döntés: az állításait a forráson ellenőrizni kell, és a döntést a szokásos úton hozza meg az integrátor vagy a szerkesztő.
 
 ## Két gép — a helyi gép és a VPS
 

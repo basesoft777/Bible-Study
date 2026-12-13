@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_codex_or.py -- a codex_or.py egységtesztje. Futtatás: python eszkozok/teszt_codex_or.py"""
+import json
+import os
+import sys
+import unittest
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import codex_or as co  # noqa: E402
+
+
+class Kapu(unittest.TestCase):
+    def test_deny(self):
+        for p in ('codex exec "x"', 'codex exec --sandbox workspace-write', 'codex --dangerously-bypass-approvals-and-sandbox',
+                  'codex apply', 'npx @openai/codex exec x', 'cmd /c codex exec', 'cd x && codex exec y', 'codex.cmd exec y',
+                  'bash -c "codex exec x"', 'FOO=1 codex exec x', 'echo a | codex exec -', 'codex --version && codex exec x',
+                  'codex login', 'npm exec @openai/codex -- exec x'):
+            self.assertIsNotNone(co.vizsgal(p), p)
+        self.assertIsNotNone(co.vizsgal('& codex exec x', powershell=True))
+        self.assertIsNotNone(co.vizsgal('powershell -Command "codex exec x"'))
+
+    def test_allow(self):
+        for p in ('python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py', 'codex --version', 'codex login status', 'codex --help',
+                  'cd D:/x && python eszkozok/codex_biralat.py --kerdes k.md --fajl a.py'):
+            self.assertIsNone(co.vizsgal(p), p)
+
+    def test_egyeb_nem_akad(self):
+        for p in ('git log', 'grep codex fajl', 'git commit -F msg.txt', 'python eszkozok/teszt_codex_or.py', 'ls', 'echo codex exec'):
+            self.assertIsNone(co.vizsgal(p), p)
+
+    def test_hook_json(self):
+        nyers = json.dumps({'tool_name': 'Bash', 'tool_input': {'command': 'codex exec x'}}).encode('utf-8')
+        self.assertIn('csak olvasó bírálatra', co.feldolgoz(nyers))
+        self.assertIsNone(co.feldolgoz(b'nem json'))
+        self.assertIsNone(co.feldolgoz(json.dumps({'tool_name': 'Read', 'tool_input': {}}).encode()))
+
+
+if __name__ == '__main__':
+    unittest.main()
