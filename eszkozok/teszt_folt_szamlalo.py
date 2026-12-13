@@ -198,6 +198,83 @@ class KonyvfeloldasTeszt(unittest.TestCase):
         self.assertTrue(FS.konyvfeloldas_kihagy({'hibatipus': 'vers_tullepes', 'dt_f46': 'elvetve', 'ok': ''}))
 
 
+class _HamisBiz:
+    """A `Bizonyitek` mása: a létező versek és a Strong-ok kézzel megadva."""
+    def __init__(self, versek, strongok):
+        self.mac_versek = {}
+        for (k, c, v) in versek:
+            self.mac_versek.setdefault(k, {}).setdefault(c, set()).add(v)
+        self.tahot_versek = {}
+        self.mac_strong = {kulcs: set(x) for kulcs, x in strongok.items()}
+        self.tahot = {}
+
+    def letezik(self, k, c, v):
+        return v in self.mac_versek.get(k, {}).get(c, ())
+
+
+class KonyvfeloldasSzukitTeszt(unittest.TestCase):
+    """DT-F241ah (2) (F241-D20): a BDB-KONYVFELOLDAS számláló szűkítése. Nem számít a sor, ha a forráshely létezik, és sem a vers
+    egyjegyű változata, sem más könyv azonos fejezet:verse nem hordozza a Strongot; különben (jelölt hely van, vagy a hely nem
+    létezik) tovább számít. A szűkítés nélküli (régi) kóddal a `konyvfeloldas_szukit` hiányzik: a teszt bukik."""
+    def test_egyjegyu_valtozatok(self):
+        v = FS.vers_egyjegyu_valtozatai(17)
+        for x in (7, 1, 16, 27, 117, 177):
+            self.assertIn(x, v)
+        self.assertNotIn(17, v)
+        self.assertNotIn(0, v)
+        self.assertIn(19, FS.vers_egyjegyu_valtozatai(9))
+
+    def test_alpozitiv_kizarva(self):
+        # a hely létezik, a Strong sem a változatokon, sem más könyv azonos helyén nem áll
+        biz = _HamisBiz([('2Krón', 5, 12), ('2Krón', 5, 1)], {('2Krón', 5, 12): {3038}, ('Zsolt', 5, 12): {777}})
+        self.assertTrue(FS.konyvfeloldas_szukit(('2Krón', 5, 12), 387, biz, {}))
+
+    def test_valodi_eset_szamit(self):
+        # (a) jelölt hely: a vers egyjegyű változata hordozza (Exod 39:9 → 39:6)
+        biz = _HamisBiz([('2Móz', 39, 9), ('2Móz', 39, 6)], {('2Móz', 39, 6): {6605}})
+        self.assertFalse(FS.konyvfeloldas_szukit(('2Móz', 39, 9), 6605, biz, {}))
+        # (b) jelölt hely: más könyv azonos fejezet:verse hordozza (Józs 4:18 → Jóel 4:18)
+        biz = _HamisBiz([('Józs', 4, 18), ('Jóel', 4, 18)], {('Jóel', 4, 18): {1389}})
+        self.assertFalse(FS.konyvfeloldas_szukit(('Józs', 4, 18), 1389, biz, {}))
+        # (c) a Strong aliasa hordozza
+        biz = _HamisBiz([('Józs', 4, 18), ('Jóel', 4, 18)], {('Jóel', 4, 18): {1390}})
+        self.assertFalse(FS.konyvfeloldas_szukit(('Józs', 4, 18), 1389, biz, {1389: {1390}}))
+        # (d) a hely nem létezik: tovább számít
+        biz = _HamisBiz([('Jób', 41, 24)], {})
+        self.assertFalse(FS.konyvfeloldas_szukit(('Jób', 42, 24), 215, biz, {}))
+
+
+class KonyvfeloldasSzukitAdatTeszt(unittest.TestCase):
+    """A szűkítés a valódi adaton: a 34 maradék (javítás előtt mérve) közül a 8 bizonyított álpozitív kiesik, a 16 javítható és
+    a 6 nyitott tétel a számlálóban marad."""
+    KIZART = {'H0387 2Chr 5:12', 'H1247 Gen 6:2', 'H2063 Job 15:17', 'H5234 Judg 4:9', 'H5591 Nahum 1:3', 'H6040 2Sam 16:12',
+              'H6270 2Kin 8:26'}
+    MARAD = {'H1369 Exod 9:16', 'H1389 Josh 4:18', 'H2530 Deut 10:3', 'H3032 Josh 4:3', 'H3603 2Kin 9:14', 'H4103 1Sam 22:5',
+             'H5193 2Sam 17:10', 'H5352 Josh 4:21', 'H5462 Eccl 12:14', 'H5591 Joel 1:4', 'H6605 Exod 39:9',
+             'H7043 Exod 21:27', 'H8319 Lev 2:15', 'H5930 Exod 29:28',
+             # nem létező forráshely
+             'H0215 Job 42:24', 'H3808 Genesis 13:19', 'H4480 1Ki 32:47', 'H3063 Joel 4:30', 'H4480 1 Samuel 24:28',
+             'H5186 2 Samuel 9:15', 'H7725 Leviticus 5:33', 'H7760 Job 40:40',
+             # a kulcsonként kivett négy: a szűkítés nem érinti
+             'H5553 1Sam 23:28', 'H5647 2Sam 12:31', 'H5927 Exod 20:23'}
+
+    def test_kizart_es_marad(self):
+        f46 = FS._f46()
+        m, biz, alias = FS._konyvfeloldas_adat(GYOKER)
+        naplo = FS.tsv(os.path.join(GYOKER, 'naplok', 'BDB_KONYVFELOLDAS_csere.tsv'))
+        fej = naplo[0]
+        kizart, marad = set(), set()
+        for s in naplo[1:]:
+            r = dict(zip(fej, s))
+            kulcs = '%s %s' % (r['strong'], r['forras_alak'])
+            if kulcs not in self.KIZART | self.MARAD or FS.konyvfeloldas_kihagy(r):
+                continue
+            fo = f46.hu_hiv(r['forras_alak'])
+            (kizart if FS.konyvfeloldas_szukit(fo, m.strong_szam(r['strong']), biz, alias) else marad).add(kulcs)
+        self.assertEqual(kizart, self.KIZART)
+        self.assertEqual(marad, self.MARAD)
+
+
 class KivetelTeszt(unittest.TestCase):
     """DT-F241x/y (F241-K43/K44): a kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93). A kivételes találat nem számít a fő
     értékbe, de a kivételszám kiíródik; az elavult kivétel külön sor. A régi kóddal (kivétel nélkül) bukik."""

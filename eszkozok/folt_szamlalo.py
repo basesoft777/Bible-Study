@@ -157,10 +157,69 @@ def konyvfeloldas_kihagy(r):
     return r.get('hibatipus', '') == 'osszeolvadt_alak' and r.get('ok', '').startswith('jelentesszam tapadt')
 
 
+_KONYV_ADAT = {}
+
+
+def _konyvfeloldas_adat(gy):
+    """(bdb_konyv_javit modul, Bizonyitek, {Strong-szám: alias-Strongok}) a mért fából; egyszer tölt."""
+    if gy not in _KONYV_ADAT:
+        ut = os.path.join(gy, 'eszkozok', 'bdb_konyv_javit.py')
+        spec = importlib.util.spec_from_file_location('bdb_konyv_javit_gy', ut)
+        m = importlib.util.module_from_spec(spec)
+        sys.modules['bdb_konyv_javit_gy'] = m
+        spec.loader.exec_module(m)
+        alias = collections.defaultdict(set)
+        for s in tsv(os.path.join(gy, 'konkordancia', 'BDB_strong_alias.tsv'))[1:]:
+            if len(s) > 1:
+                a, b = m.strong_szam(s[0]), m.strong_szam(s[1])
+                if a is not None and b is not None:
+                    alias[a].add(b)
+                    alias[b].add(a)
+        _KONYV_ADAT[gy] = (m, m.Bizonyitek(), alias)
+    return _KONYV_ADAT[gy]
+
+
+def vers_egyjegyu_valtozatai(v):
+    """A versszám egyjegyű változatai (egy számjegy törlése, beszúrása vagy cseréje), az eredeti és a vezető nullás
+    alak nélkül: 17 → 7, 1, 117, 177, 27, 16 stb."""
+    s = str(v)
+    ki = set()
+    for i in range(len(s)):
+        ki.add(s[:i] + s[i + 1:])
+        for d in '0123456789':
+            ki.add(s[:i] + d + s[i + 1:])
+    for i in range(len(s) + 1):
+        for d in '0123456789':
+            ki.add(s[:i] + d + s[i:])
+    ki.discard(s)
+    return sorted(int(x) for x in ki if x and x[0] != '0' and int(x) > 0)
+
+
+def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
+    """Igaz, ha a napló sora NEM számít a BDB-KONYVFELOLDAS okba (DT-F241ah (2), F241-D20): a forráshely létezik (Macula MT
+    ∪ TAHOT), ÉS sem a vers egyjegyű változata (törlés, beszúrás, csere) ugyanabban a könyvben és fejezetben, sem más
+    könyv azonos fejezet:verse nem hordozza a szócikk Strongját (a `BDB_strong_alias.tsv` Strongjaival együtt): nincs
+    hely, amelyre a hivatkozás javítható volna, tehát a forrás szövege (szövegkritikai, kapcsolódó-szó, kt/qr, alias-
+    eltérés idézete) a vers tartalmához nem hiba. Nem létező hely (vagy az új szövetségi könyv, amelyet a `letezik` nem mér)
+    és minden olyan sor, amelynek van jelölt helye, tovább számít."""
+    k, c, v = fo
+    if not biz.letezik(k, c, v):
+        return False
+    st = {strong_szam} | alias.get(strong_szam, set())
+
+    def hordoz(kk, cc, vv):
+        return bool(st & (biz.mac_strong.get((kk, cc, vv), set()) | biz.tahot.get((kk, cc, vv), set())))
+
+    if any(hordoz(k, c, w) for w in vers_egyjegyu_valtozatai(v)):
+        return False
+    konyvek = set(biz.mac_versek) | set(biz.tahot_versek)
+    return not any(hordoz(kk, c, v) for kk in konyvek if kk != k)
+
+
 def ok_bdb_konyvfeloldas(gy):
     """Az F46 könyvfeloldási naplójának nem `csere` sorai (a javaslat a forrásba nem került át), amelyek hibás
     hivatkozása a Strong magyar BDB-szövegében a javítás után is áll; a listaszám-tapadás osztály nélkül
-    (`konyvfeloldas_kihagy`)."""
+    (`konyvfeloldas_kihagy`) és a jelölt hely nélküli, létező forráshelyek nélkül (`konyvfeloldas_szukit`)."""
     f46 = _f46()
     hu = collections.defaultdict(list)
     for (st, _sz), szoveg in bdb_hu(gy).items():
@@ -177,6 +236,9 @@ def ok_bdb_konyvfeloldas(gy):
             continue
         rx = re.compile(r'(?<![\w:])' + re.escape('%s %d:%d' % fo) + r'(?![\d])')
         if any(rx.search(x) for x in hu.get(r['strong'], ())):
+            m, biz, alias = _konyvfeloldas_adat(gy)
+            if konyvfeloldas_szukit(fo, m.strong_szam(r['strong']), biz, alias):
+                continue
             ki.append('%s %s' % (r['strong'], r['forras_alak']))
     return ki
 

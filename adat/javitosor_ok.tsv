@@ -506,3 +506,33 @@ adat/szotar_hu_javitas.tsv	BDB|H6285|5|נ֫גְבָּה) ׳ֶ	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	Thayer|G0647|sz4|a helyen, We egy ilyennek a másolata.	szotari_jel
 adat/szotar_hu_javitas.tsv	Thayer|G3857|sz2|Delitzsch, We lag das Paradies?	szotari_jel
+adat/szotar_hu_javitas.tsv	BDB|H0215|7|Jób 42:24	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H1369|3|2Móz 9:16	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H1389|5|Józs 4:18	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H2530|9|5Móz 10:3	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H3032|3|Józs 4:3	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H3603|10|2Kir 9:14	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H3808|18|1Móz 13:19	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H4103|4|1Sám 22:5	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H4480|36|1Kir 32:47	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5193|5|2Sám 17:10	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5352|9|Józs 4:21	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5462|16|Préd 12:14	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H5591|2|Jóel 1:4	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H6605|12|2Móz 39:9	BDB-KONYVFELOLDAS
+adat/szotar_hu_javitas.tsv	BDB|H7043|13|2Móz 21:27	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H0215|7|BDB236||1|42:24	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H1369|3|BDB1466||1|9:16	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H1389|5|BDB1452||1|4:18	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H2530|9|BDB2842||1|10:3	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H3032|3|BDB3439||1|4:3	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H3603|10|BDB4211||1|9:14	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H3808|18|BDB4266||1|13:19	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H4103|4|BDB2135||3|22:5	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H4480|36|||1|32:47	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5193|5|BDB5163||2|17:10	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5352|9|BDB5364||1|4:21	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5462|16|BDB5498||4|12:14	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H5591|2|BDB5664||1|1:4	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H6605|12|BDB6876||1|39:9	BDB-KONYVFELOLDAS
+adat/bdb_forras_javitas.tsv	H7043|13|BDB7448||1|21:27	BDB-KONYVFELOLDAS
