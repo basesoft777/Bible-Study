@@ -22,6 +22,16 @@
         ]
       },
       {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/ellenor_modell_or.py\" || true",
+            "timeout": 40
+          }
+        ]
+      },
+      {
         "matcher": "mcp__ccd_session__start_session|mcp__ccd_session_mgmt__set_session_title",
         "hooks": [
           {

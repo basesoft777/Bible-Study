@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+ellenor_modell_or.py -- gépi kapu: a független ellenőr (és az állítás-ellenőr) subagent mindig Opus.
+
+Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Szabály (a szerkesztő, 2026-12-13: „az ellenőr mindig
+opus”; MUNKAMENET.md „Modell-ellenőrzés szerepenként”): ha a `subagent_type` ellenőr-szerepű (OPUS_ELLENOROK), és a hívás
+`model` mezője meg van adva, de nem `opus`, elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
+Modell nélkül átenged (a definíció `model: opus`). Ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet
+(nem blokkol). Értelmezhetetlen bemenetnél átenged.
+
+Kézi próba:
+    python eszkozok/ellenor_modell_or.py --proba fuggetlen-ellenor sonnet
+"""
+import json
+import os
+import re
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+ESZKOZOK = ('Agent', 'Task')
+OPUS_ELLENOROK = ('fuggetlen-ellenor', 'allitas-ellenor')  # a definíciójuk `model: opus` (DT879)
+UGYNOK_MAPPA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.claude', 'agents')
+
+
+def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
+    """Az ügynök-definíció `model` mezője, vagy None, ha nem olvasható."""
+    try:
+        with open(os.path.join(mappa, nev + '.md'), encoding='utf-8') as f:
+            fej = f.read(2000)
+        m = re.search(r'^model:\s*(\S+)', fej, re.MULTILINE)
+        return m.group(1).strip('"\'').lower() if m else None
+    except Exception:
+        return None
+
+
+def opus_e(modell):
+    """Igaz, ha a (idézőjel nélküli, kisbetűs) érték `opus`, `opus[…]` vagy `claude-opus-…` (pl. `claude-opus-5-5`, `opus[1m]`)."""
+    m = modell.strip().strip('"\'').strip().lower()
+    return re.fullmatch(r'(?:claude-)?opus(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m) is not None
+
+
+def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):
+    """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
+    if tipus not in OPUS_ELLENOROK:
+        return None, None
+    figy = None
+    dm = definicio_modellje(tipus, mappa)
+    if dm is not None and dm != 'opus':
+        figy = 'FIGYELEM: a `%s` ügynök-definíciója `model: %s`, a szabály szerint `opus` kell (a szerkesztő, 2026-12-13).' % (tipus, dm)
+    if isinstance(modell, str) and modell.strip().strip('"\'').strip() and not opus_e(modell):
+        return ('A `%s` ügynök mindig Opus (a szerkesztő, 2026-12-13: „az ellenőr mindig opus”; MUNKAMENET.md '
+                '„Modell-ellenőrzés szerepenként”): a hívás `model` mezője „%s”. Teendő: hagyd el a `model` mezőt '
+                '(a definíció `model: opus`), vagy add meg: `opus`; és hívd újra.' % (tipus, modell)), figy
+    return None, figy
+
+
+def feldolgoz(nyers):
+    try:
+        bemenet = json.loads(nyers or b'{}')
+        if not isinstance(bemenet, dict) or bemenet.get('tool_name') not in ESZKOZOK:
+            return None, None
+        eszkoz = bemenet.get('tool_input')
+        if not isinstance(eszkoz, dict):
+            return None, None
+        return vizsgal(eszkoz.get('subagent_type'), eszkoz.get('model'))
+    except Exception:
+        return None, None
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == '--proba':
+        mezok = {'subagent_type': argv[2]}
+        if len(argv) >= 4:
+            mezok['model'] = argv[3]
+        nyers = json.dumps({'tool_name': 'Agent', 'tool_input': mezok}).encode('utf-8')
+    else:
+        nyers = sys.stdin.buffer.read()
+    uzenet, figy = feldolgoz(nyers)
+    if figy:
+        sys.stderr.write(figy + '\n')
+    if uzenet:
+        sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
+                                                            'permissionDecisionReason': uzenet}}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
