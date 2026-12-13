@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-161 modul (ebből 63 teszt); 1178 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1144. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+162 modul (ebből 64 teszt); 1178 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1144. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -182,7 +182,7 @@
 - **szamitas/szotari_gerinc** — a „Jelentés (a szó)” oszlop: egy szó jelentéscímkéje egy versen.
   ny: SzocikkNev, SzakaszJel, Indok, TokenJelentes, token_jelentes() · imp: bemenet/gerinc, ertekek, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_karoli** — a Károli-fordítás magyar szavai: a 4.13 (Károli-megfelelők) és a 4.14 (rejtett és hamis párhuzam) pont lapmodellje.
-  ny: Megfelelo, SzoMeres, Megfelelok, Kulcsszavas, Rejtett, HamisVers, HamisKonyv, Mogott, Parhuzam, KaroliPontok, egyutt_versek(), szamit() · imp: bemenet, bemenet/karoli_kereso, bemenet/karoli_szo, bemenet/szavak, konfig, szamitas/szotari_tipusok, szoveg
+  ny: Megfelelo, SzoMeres, Megfelelok, Kulcsszavas, Rejtett, HamisVers, HamisKonyv, Mogott, Parhuzam, KaroliPontok, egyutt_versek(), szamit() · imp: bemenet, bemenet/karoli_kereso, bemenet/karoli_szo, bemenet/szavak, konfig, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_nave** — a 4.12 pont (tematikus index) lapmodellje.
   ny: TemaNev, Altetel, Tema, Tematikus, szamit(), kapu() · imp: bemenet, bemenet/motivum, bemenet/nave, konfig, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_sece** — a „Megfelelők a másik nyelven” pont: a kétnyelvű szótár (SECE) megfelelői.
@@ -235,7 +235,7 @@
 
 ## Tesztek (`eszkozok/lapgen/tesztek/`)
 
-futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_normalizalo, teszt_vaz
+futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_normalizalo, teszt_vaz
 
 ## Fordított mutató: kulcscsoport → modul:függvény
 
