@@ -94,7 +94,7 @@ def kovetkezo(ny, m):
 def _szokapcsolat(m):
     """Szókapcsolatos alakot kap a 4.14 hamis-párhuzam három szövege (címke, listafej, összegző), ha a hamis
     párhuzamot kiváltó kombinációk (`m.kulcsok`) bármelyike többszavas; egyszavas kombinációknál az „eredeti szava”
-    alak áll (F241 D23, DT-F241d23a: a kombináció szóaránya választ a két jóváhagyott alak közül; vegyes lapon a
+    alak áll (F241 D23, DT-F241zzj: a kombináció szóaránya választ a két jóváhagyott alak közül; vegyes lapon a
     lap egy mondata áll, ezért a többszavas kombináció dönt)."""
     return any(len(k.szavak) > 1 for k in m.kulcsok)
 
