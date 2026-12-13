@@ -5,6 +5,8 @@ codex_biralat.py -- Codex CLI csak olvasó külső bírálat (CSAPDAK.md „Kül
 
 A repóból csak a megadott fájlok mennek ki: friss ideiglenes mappa a repón KÍVÜL, abba másolva (relatív úttal), ott fut
 `codex exec --sandbox read-only --ephemeral --skip-git-repo-check`. A választ szó szerint menti a kimeneti .md-be.
+A `--json` események parancsszövegeiből NAPLÓT készít a mappán kívüli olvasásról (`KIFELÉ-OLVASÁS:` fejlécsor, kilépési kód 3; `NAPLÓ-HIÁNY:`, ha nincs
+értelmezhető esemény): a read-only sandbox az olvasást nem korlátozza (mérve 2026-12-14), a napló heurisztika és vakfoltos (l. `kifele_olvasas`), jelez, nem akadályoz.
 Tiltólista: `.env*`, `*secret*`, `*token*`, `*.key`, `auth.json`, `linkek_kuldeshez.txt`. Legfeljebb 10 fájl, a kérdésfájllal együtt összesen 200 KB; a kérdésfájl neve is a tiltólistára megy.
 
 Használat:
@@ -106,25 +108,35 @@ def ellenoriz_parameterek(modell, effort):
 
 
 _UT = re.compile(r'''(?:^|[\s"'`=(;|&<>,])((?:[A-Za-z]:[\\/]|\\\\|~[\\/]?|/|\.{1,2}[\\/]|[^\s"'`=(;|&<>,]*\.\.[\\/])[^\s"'`;|&<>,)]*)''')
-_NEM_UT = {'/dev/null', '/dev/stdin', '/dev/stdout', '/dev/stderr', '/', '/c', '/d', '/k', '/s', '/q', '/r', '/b'}
+_NEM_UT = {'/dev/null', '/dev/stdin', '/dev/stdout', '/dev/stderr', '/'}
+_HATAR = re.compile(r'''(?:^|[\s"'`=(;|&<>,])(\.\.|%\w+%|\$env:\w+|\$\{?HOME\}?|\$\{?USERPROFILE\}?|[A-Za-z]:)(?=$|[\s"'`;|&<>,)\\/])''', re.IGNORECASE)
+_HEJ_NEV = {'powershell', 'pwsh', 'bash', 'cmd', 'sh', 'zsh', 'dash'}
+_PARANCS_KULCS = ('command', 'cmd', 'argv')
 
 
-def _szovegek(x):
-    if isinstance(x, str):
-        yield x
-    elif isinstance(x, dict):
-        for v in x.values():
-            yield from _szovegek(v)
+def _parancsok(x):
+    """A JSON-eseményekből csak a végrehajtott parancs szövege (`command`/`cmd`/`argv` kulcs), az ügynök üzenete és a kimenet nem."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in _PARANCS_KULCS and isinstance(v, str):
+                yield v
+            elif k in _PARANCS_KULCS and isinstance(v, list) and all(isinstance(e, str) for e in v):
+                yield ' '.join(v)
+            else:
+                yield from _parancsok(v)
     elif isinstance(x, list):
         for v in x:
-            yield from _szovegek(v)
+            yield from _parancsok(v)
 
 
 def kifele_olvasas(stdout, tmp):
-    """A `codex exec --json` JSONL-eseményeiből (parancsok, útvonalak) kigyűjti az ideiglenes mappán KÍVÜLRE mutató útvonalakat.
-    Heurisztika: az események minden szövegében útvonalszerű szavakat keres (abszolút, `..`, `~`), a relatívat a mappához méri.
-    Napló, nem megelőzés: a read-only sandbox az írást korlátozza, az olvasást nem (mérve 2026-12-14)."""
+    """A `codex exec --json` JSONL-eseményeinek parancsszövegeiből kigyűjti a mappán KÍVÜLRE (vagy oda utaló jelzéssel) mutató útvonalakat.
+    Visszaad: (rendezett lista, JSON-események száma). Heurisztika, nem megelőzés (a read-only sandbox az olvasást nem korlátozza, mérve 2026-12-14).
+    Jelzi: abszolút/`~`/`..`-t tartalmazó útvonal, önálló `..` (`cd ..` is), `%VAR%`, `$env:`, `$HOME`, meghajtóváltás (`D:`).
+    Vakfoltok: a shell-futtatható fájl útja kimarad; nem dokumentált eseményséma (a `command`/`cmd`/`argv` kulcsot keresi); a parancs belsejében
+    összeállított (változóból, kódolással, szkriptben) útvonal; a nem parancsként jelentett olvasás; az 1 MB feletti sor (ezt NAPLÓ-HIÁNY jelzi)."""
     ki = set()
+    esemeny_db = 0
     for sor in (stdout or b'').decode('utf-8', 'replace').splitlines():
         try:
             esemeny = json.loads(sor)
@@ -132,20 +144,25 @@ def kifele_olvasas(stdout, tmp):
             continue
         if not isinstance(esemeny, dict):
             continue
-        for sz in _szovegek(esemeny):
-            if len(sz) > 4000:
-                continue
+        esemeny_db += 1
+        for sz in _parancsok(esemeny):
+            for m in _HATAR.finditer(sz):
+                if re.match(r'^[A-Za-z]:$', m.group(1)) and sz[m.end(1):m.end(1) + 1] in ('\\', '/'):
+                    continue  # `C:\\…` abszolút út: az útvonal-ág dönt róla
+                ki.add(m.group(1))
             for m in _UT.finditer(sz):
                 t = m.group(1).rstrip('.,:')
-                if not t or t in _NEM_UT or re.match(r'^/[A-Za-z]$', t):
+                if not t or t in _NEM_UT:
                     continue
+                if os.path.basename(t.replace('\\', '/')).lower().rsplit('.', 1)[0] in _HEJ_NEV:
+                    continue  # a shell futtatható fájljának útja
                 if t.startswith('~'):
                     ki.add(t)
                     continue
                 abs_ = t if (os.path.isabs(t) or re.match(r'^[A-Za-z]:[\\/]', t)) else os.path.join(tmp, t)
                 if not benne_van(abs_, tmp):
                     ki.add(t)
-    return sorted(ki)
+    return sorted(ki), esemeny_db
 
 
 def feloldott(parancs, which=shutil.which, platform=None, comspec=None):
@@ -182,9 +199,9 @@ def szabad_ut(ut):
 
 
 def futtat(args, run=subprocess.run, repo=REPO, felold=feloldott):
-    """Visszaadja (kimeneti fájl, kifelé olvasott útvonalak listája)."""
+    """Visszaadja (kimeneti fájl, kifelé olvasott útvonalak listája, naplóhiány-e)."""
     ellenoriz_parameterek(args.modell, getattr(args, 'effort', None))
-    if tiltott(os.path.basename(args.kerdes)):
+    if tiltott(args.kerdes):
         raise Megall('Tiltólistás kérdésfájl: %s' % args.kerdes)
     if not os.path.isfile(args.kerdes):
         raise Megall('Nem létező kérdésfájl: %s' % args.kerdes)
@@ -203,19 +220,22 @@ def futtat(args, run=subprocess.run, repo=REPO, felold=feloldott):
             shutil.copyfile(abs_, cel)
         parancs = felold(codex_parancs(tmp, valasz_kivul, args.modell, getattr(args, 'effort', None)))
         r = run(parancs, input=(FEJLEC + kerdes).encode('utf-8'), capture_output=True, timeout=1800)
+        kifele, esemeny_db = kifele_olvasas(getattr(r, 'stdout', b''), tmp)
         if r.returncode != 0:
-            raise Megall('A codex hibával állt le (%s): %s' % (r.returncode, (r.stderr or b'').decode('utf-8', 'replace')[-500:]))
+            raise Megall('A codex hibával állt le (%s): %s%s' % (r.returncode, (r.stderr or b'').decode('utf-8', 'replace')[-500:],
+                                                                (' | KIFELÉ-OLVASÁS: ' + ', '.join(kifele)) if kifele else ''))
         with open(valasz_kivul, encoding='utf-8') as fh:
             szoveg = fh.read()
-        kifele = kifele_olvasas(getattr(r, 'stdout', b''), tmp)
         ts = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
         fej = 'KÜLSŐ VÉLEMÉNY (Codex, csak olvasó) | modell=%s | effort=%s | fajlok=%s | ts=%s\n' % (
             args.modell or ALAP_MODELL, getattr(args, 'effort', None) or ALAP_EFFORT, ', '.join(rel for rel, _ in fajlok), ts)
-        fej += ('KIFELÉ-OLVASÁS: %s\n' % ', '.join(kifele) if kifele else '') + '\n'
+        naplohiany = esemeny_db == 0
+        fej += ('KIFELÉ-OLVASÁS: %s\n' % ', '.join(kifele) if kifele else '')
+        fej += ('NAPLÓ-HIÁNY: a codex kimenetében nincs értelmezhető JSON-esemény, a kifelé olvasás nem ellenőrizhető\n' if naplohiany else '') + '\n'
         os.makedirs(os.path.dirname(os.path.abspath(ki)), exist_ok=True)
         with open(ki, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(fej + szoveg)
-        return ki, kifele
+        return ki, kifele, naplohiany
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
         try:
@@ -228,13 +248,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
     ap.add_argument('--kerdes', required=True, help='a bírálati kérdés (UTF-8 fájl)')
     ap.add_argument('--fajl', action='append', default=[], help='repó-relatív út (ismételhető)')
-    ap.add_argument('--ki', help='kimeneti .md (alap: naplok/KULSO_CODEX_<dátum>_<név>.md)')
+    ap.add_argument('--ki', help='kimeneti .md (alap: naplok/KULSO_CODEX_<dátum>_<ÓÓPP>_<név>.md; meglévőt az alap nem ír felül)')
     ap.add_argument('--modell', help='alap: %s' % ALAP_MODELL)
     ap.add_argument('--effort', help='model_reasoning_effort; alap: %s' % ALAP_EFFORT)
     args = ap.parse_args(argv)
     try:
-        ki, kifele = futtat(args)
+        ki, kifele, hiany = futtat(args)
         print('Kész: %s' % ki)
+        if hiany:
+            print('NAPLÓ-HIÁNY: nincs értelmezhető JSON-esemény; a kifelé olvasás nem ellenőrizhető', file=sys.stderr)
         if kifele:
             print('KIFELÉ-OLVASÁS (a válasz megmaradt): %s' % ', '.join(kifele), file=sys.stderr)
             return KIFELE_KOD

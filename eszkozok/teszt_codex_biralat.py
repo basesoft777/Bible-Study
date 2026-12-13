@@ -172,18 +172,62 @@ class Proba(unittest.TestCase):
 
     def test_kifele_olvasas_esemenyekbol(self):
         tmp = os.path.join(self.repo, 'tmp')
-        def ev(cmd):
-            return json.dumps({'type': 'item.completed', 'item': {'type': 'command_execution', 'command': cmd}})
+
+        def ev(cmd, kimenet='', uzenet=''):
+            return json.dumps({'type': 'item.completed', 'item': {'type': 'command_execution', 'command': cmd, 'aggregated_output': kimenet},
+                               'text': uzenet})
         jsonl = '\n'.join([ev('bash -lc "cat a/x.py"'), ev('bash -lc "cat ../kint/jelzo.txt"'), ev('type ..\\\\kint\\\\b.txt'),
                            ev('cat C:/Windows/win.ini'), ev('cat /etc/passwd'), ev('cat ' + tmp.replace('\\', '/') + '/a/x.py'),
                            'nem json', json.dumps({'type': 'agent_message', 'text': 'Kész.'})]).encode('utf-8')
-        ki = cb.kifele_olvasas(jsonl, tmp)
+        ki, db = cb.kifele_olvasas(jsonl, tmp)
+        self.assertEqual(db, 7)
         self.assertTrue(any('jelzo.txt' in k for k in ki), ki)
         self.assertTrue(any('b.txt' in k for k in ki), ki)
         self.assertTrue(any('win.ini' in k for k in ki), ki)
         self.assertIn('/etc/passwd', ki)
         self.assertFalse(any('x.py' in k for k in ki), ki)
-        self.assertEqual(cb.kifele_olvasas(ev('bash -lc "cat a/x.py"').encode(), tmp), [])
+        self.assertEqual(cb.kifele_olvasas(ev('bash -lc "cat a/x.py"').encode(), tmp), ([], 1))
+
+    def test_kifele_olvasas_jelzesek_es_kizarasok(self):
+        tmp = os.path.join(self.repo, 'tmp')
+        ev = lambda c, **kw: json.dumps({'item': dict({'command': c}, **kw)}).encode()  # noqa: E731
+        for cmd, var in (('cd ..', '..'), ('cat %USERPROFILE%\\x', '%USERPROFILE%'), ('cat $env:USERPROFILE/x', '$env:USERPROFILE'),
+                         ('cat $HOME/x', '$HOME'), ('D:', 'D:'), ('Set-Location D:', 'D:'), ('cat ~/x', '~/x')):
+            self.assertIn(var, cb.kifele_olvasas(ev(cmd), tmp)[0], cmd)
+        # a futtatható shell útja, a kimenet és az ügynök üzenete nem számít
+        self.assertEqual(cb.kifele_olvasas(ev('"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe" -Command "cat a/x.py"'), tmp)[0], [])
+        self.assertEqual(cb.kifele_olvasas(ev('cat a/x.py', aggregated_output='C:/Windows/win.ini ../x'), tmp)[0], [])
+        self.assertEqual(cb.kifele_olvasas(json.dumps({'type': 'agent_message', 'text': 'olvastam ../x és /etc/passwd'}).encode(), tmp), ([], 1))
+        # hosszú parancs (nincs 4000 karakteres vágás)
+        self.assertIn('../kint/z', cb.kifele_olvasas(ev('echo ' + 'a' * 5000 + ' ../kint/z'), tmp)[0])
+
+    def test_kerdesfajl_utelem_tiltolista(self):
+        os.makedirs(os.path.join(self.repo, '.git'))
+        k = os.path.join(self.repo, '.git', 'config')
+        open(k, 'w').close()
+        args = argparse.Namespace(kerdes=k, fajl=['a/x.py'], ki=None, modell=None, effort=None)
+        with self.assertRaises(cb.Megall):
+            cb.futtat(args, run=None, repo=self.repo, felold=lambda p: p)
+
+    def test_naplo_hiany_es_nem_nulla_kilepes(self):
+        def hamis(parancs, **kw):
+            open(parancs[parancs.index('-o') + 1], 'w', encoding='utf-8').write('V\n')
+            return type('R', (), {'returncode': 0, 'stderr': b'', 'stdout': b'szoveg nem json\n'})()
+
+        ki = os.path.join(self.repo, 'o3.md')
+        args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=ki, modell=None, effort=None)
+        _, kifele, hiany = cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
+        self.assertTrue(hiany)
+        self.assertFalse(kifele)
+        self.assertIn('NAPLÓ-HIÁNY:', open(ki, encoding='utf-8').read().split('\n')[1])
+
+        def hibas(parancs, **kw):
+            return type('R', (), {'returncode': 1, 'stderr': b'baj', 'stdout': json.dumps({'item': {'command': 'cat ../kint/q'}}).encode()})()
+
+        with self.assertRaises(cb.Megall) as c:
+            cb.futtat(argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=None, modell=None, effort=None), run=hibas, repo=self.repo,
+                      felold=lambda p: p)
+        self.assertIn('KIFELÉ-OLVASÁS', str(c.exception))
 
     def test_kifele_olvasas_fejlecben_es_kilepeskod(self):
         def hamis(parancs, **kw):
@@ -193,14 +237,15 @@ class Proba(unittest.TestCase):
 
         ki = os.path.join(self.repo, 'o2.md')
         args = argparse.Namespace(kerdes=self.kerdes, fajl=['a/x.py'], ki=ki, modell=None, effort=None)
-        _, kifele = cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
+        _, kifele, hiany = cb.futtat(args, run=hamis, repo=self.repo, felold=lambda p: p)
         self.assertTrue(kifele)
+        self.assertFalse(hiany)
         sorok = open(ki, encoding='utf-8').read().split('\n')
         self.assertTrue(sorok[0].startswith('KÜLSŐ VÉLEMÉNY'))
         self.assertTrue(sorok[1].startswith('KIFELÉ-OLVASÁS: '))
         self.assertIn('VÁLASZ', sorok)
         orig = cb.futtat
-        cb.futtat = lambda a: (ki, kifele)
+        cb.futtat = lambda a: (ki, kifele, False)
         try:
             self.assertEqual(cb.main(['--kerdes', self.kerdes, '--fajl', 'a/x.py']), 3)
         finally:
