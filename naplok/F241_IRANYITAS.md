@@ -212,7 +212,7 @@ Forrás: az orkesztrátor jegyzete (`ORKESZTRATOR_DONTESEK_IRANYITASBA_2026-12-1
 - **DT1186 pontosítás:** a számozott döntés szövege nem változik; keltezett pontosító mondat a végén (B78 magyar javítótábla).
 - **A K54 kapu-döntései:** kész ok 0/0 teljessége „nem értelmezett” (nem hiba); nyitott ok 0-s számlálóval HIBA; a vak számlálók a bekötés előtt rendezendők (`naplok/K54_meres/OSSZESITO.md`).
 - **Folyamat** (a szerkesztő: „mehet mind a négy”; „igen, mehet”; „Igen, pusholhatod”): a CI futtatja a `teszt_szerkezet`-et (#1215); push csak saját `claude/` ágra, a hook őrzi (#1213; a `-e`/`-ec` PowerShell-rövidítés dekódolatlan maradéka egy sor indokkal elvetve: véletlen push nem így jön, a main végső védelme a GitHub ágvédelme); a független ellenőr kódos diffnél `/code-review medium`-ot futtat (#1216); `/pr-kor` és `hibaok-kereso` (#1210, nyitott, 3 eltérés).
-- **A számkiosztó `.py`-bejárása elvetve** (#1214): a helyőrzőnevek újrahasznosulnak; helyette N-F296a (egyszeri, ellenőrzött migráció + E26 `*.py`-ra).
+- **A számkiosztó `.py`-bejárása elvetve** (#1214): a helyőrzőnevek újrahasznosulnak; helyette N303 (egyszeri, ellenőrzött migráció + E26 `*.py`-ra).
 - **Kiadási mód:** a K57 száraz futása szerint a generálás kiadási módban 2 + 101 figyelmeztetéssel bukik — a kiadás előtti külön gyökérok-kör.
 
 ### Szálállapot — 2026-12-13 kb. 20:40 (pillanatkép; az élő állapot az irányadó)
