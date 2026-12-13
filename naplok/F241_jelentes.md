@@ -486,3 +486,15 @@ Inline heredocos futás: a gazda 9 két ilyen futása; a gazda 10 és 11 egy-egy
 - **Teszt** (`eszkozok/lapgen/tesztek/teszt_dontes.py` `Pillanatkep.test_p4a_szopar_mod_forrassora_atmegy_a_b05_on`): a forrássor a valódi ANTROP-001-adatból, az eszköz saját függvényeivel készül, és átmegy a `b05_teljesseg`-en a generátor mai halmazával. A régi, `strong=` nélküli alak továbbra is BUKÁS. Eredmény: `futtat.py dontes.Pillanatkep` 4 OK, a `teszt_teljesseg_meres.py` 11 OK.
 
 **Modell.** `claude-opus-5-5` (kért: Opus), a gazda 15.
+
+## F241-D23 — a #1202 CI- és kapujavító köre a #1198 utáni main-en (a D23-gazda utódja, 2026-12-13)
+
+**Mért lelet:** a három CI-hiba (e1, ellenorzes, sablon-osztalykapu) és a VPS-kapu négy lelete (F244, E1, F275, F282) gyökérokon javítva; az ISTENTISZT élő hibahelye 8 → 6 (T/H/I 15/25/6); a teljes kapu lapgen-tesztsora a végleges fejen 0 új bukás (4 main-oldali bukás ideiglenesen az ismert listán). A C5-listába menő HAMART-szám a #1198 Károli-adatán **2310 → 2294** (a rebase előtti 2289 helyett); az ISTENTISZT 17 → 18 változatlan.
+
+- E1: a K1–K4 hat `elofordulasok`-sorának és a két K3 `elutasitasi_okok`-sorának proveniencia-cellájából a nem megengedett `dontes=` kulcs a `forras` szövegébe olvadt (G9).
+- F244: a független ellenőr naplója nem nevezi meg a main-en már kiosztott helyőrzőt.
+- F282: két Z19-hiba tért vissza a teljes Károlira alapozott hamis párhuzammal. A „mögött leggyakrabban” számítás a szókapcsolat tagját is kiszűrte (most: „a קָרָא (kárá) (16 versben)”, a ritka שָׁוַע helyett); a zárójel-mondat új (DT-F241zzl; a szerkesztő, 2026-12-13: „Igen, mehet”).
+- F275: a K55-sor névelője módosítóval; a D23 M1/M2 öt osztálykapu-lelete az ismert listán (3 zaj, 2 „látens: lappangó”), a lappangó esetet a számítás KapuHibája zárja ki, teszttel (DT-F241zzm, az orkesztrátor).
+- F251 (lapgen-tesztsor, 8 új bukás): 4 a D23-é, javítva (GK-08a kulcs-összefűzés; f270_a horgony a DT-F241x mondatára; HAMART csoport-okok 4 → 5 a K3 miatt; HAMART hamis párhuzam 2289 → 2294 a #1198 adatán); 4 a main-é (teszt_szerkezet GK-01 ×2, GK-02, GK-05: a K57 `ujraalapoz.py` és `regresszio.py`, a main 76d3ec81d-n is bukik), ideiglenesen az `adat/lapgen_ismert_bukasok.tsv`-n; a K57 gazdájának main-javítása után a rebase-kor kikerülnek (az orkesztrátor, 2026-12-13).
+- Független ellenőr (Opus, `31d1ce1ac..170448ae8`): ELTÉRÉS 4, mind alacsony, egy javítókörben rendezve (`naplok/F241_D23_fuggetlen_ellenor_2026-12-13.md`).
+- Nyitott: a push a szerkesztő engedélyére vár (a session engedélyezője elutasította); utána a CI a végleges fejen.
