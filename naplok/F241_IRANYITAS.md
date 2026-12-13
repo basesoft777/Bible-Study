@@ -151,6 +151,17 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 - **Ok-csoportok:** a 8 ok-csoport (SZAKASZLISTA-HIANY 11, HELYSZAM-ESETSZAM-EGYEZES 5, FUNKCIO-BEZART-MELYSEG 5, LAPON-BELUL-ELLENTMOND 5, KATEGORIA-NEM-LEXEMA-ELLENTMOND 4, UNIVERZALIS-ALLITAS-SABLON 4, BDB-ROVIDITES-MAGYARAZAT 2, VERSSZAM-ELIRAS-IDEZET 1) D20-ok lesz számlálóval, a generátor-PR merge-e utáni körben, nem a mostani PR-ban.
 - **Rétegek:** 27 generátor/sablon, 8 adat, 2 kézi próza (HAMART 486, TEREMT 896); a próza a próza gazdájáé, a TEREMT-001 befagyasztott, a TEREMT 896-ról a szerkesztő dönt. Új lapmondat (sablon) a D7 szerint mintaként a szerkesztő elé kerül.
 
+### D24 — a 2026-12-12/13-i szerkesztői döntések (az integrátor átvezetése)
+- **BDB-szál** (a szerkesztő, 2026-12-12): „a BDB-szál folytatódjon, a D20-okokhoz kell”. A Codex-átadó „BDB-szál mellőzése” kérése nem érvényes; pontosítás (a szerkesztő, 2026-12-12): „egyáltalán nem érvényes” (semmilyen hatókörben).
+- **VPS-csapat** (a szerkesztő, 2026-12-12): „Igen, álljanak le” (a tagok a csoportjuk commitja után), majd „Igen, állítsd le őket” (a két futó tag azonnal), és „és teams nélkül alágensekkel , de a szabályokat betartva folytassák”.
+- **K45 feliratok** (a szerkesztő, 2026-12-12): „elfogadom az ajánlást” (mindkettő mehet; a DT914-kivétel csak erre a két esetre).
+- **ALVIL-001 cella** (a szerkesztő, 2026-12-12): „Igen, az (a)”.
+- **K50 ANTROP határ-bekezdés** (a szerkesztő, 2026-12-12): „Igen, pótlással” (commit `20e6c6355`).
+- **KAROLI-SZOTARI-ALAK hatóköre** (a szerkesztő, 2026-12-13): „Igen, a teljes lexikon”. A mérce a teljes Károli-lexikon (2847), nem csak a motívumszavak (0); az ok név szerint nyitott, a csapat-ág PR-ját nem tartja vissza. A team-jelentés FE 3 `var` sora `valaszolt`.
+- **B19-mérce** (az integrátor technikai döntése, kifogás nélkül, 2026-12-13): a referencia-tábla (`naplok/F218_referencia.tsv`, 30 elavult hash, 6 új bemenet) frissítése külön kis PR a generátor-PR merge-e után.
+- **Integrátori eszközök** (a szerkesztő, 2026-12-12/13): „1-2-3 mehet” — `allapot-felmero` agent, `/doku-pr`, `szamlalo-ellenor` agent (session local_7e896f26, ág `claude/integrator-eszkozok…`). A számláló-pontossági kapu megvalósítása nyitott tétel (lent, F241-K54).
+- **D23 számlálók:** `D:\Claude\scratch-d23\` (SPEC.md, d23_szamlalok.py, ellenorzes\itelet_tobblet.tsv); a nyitott szerkesztői kérdés lent (F241-K55).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
@@ -197,3 +208,5 @@ git fetch origin && git show origin/main:naplok/F241_IRANYITAS.md
 | F241-K51 | 2026-12-12 | az integrátor (local_3067497c) (`naplok/INTEGRATOR_GENERATOR_ATADO_2026-12-12.md` „Nyitott kérdések és akadályok”) | D20-lezárás: elfogadható-e, hogy egy ok „kész”, ha a hiba 0, de név szerinti nyitott tétel marad (SECE 227 nem eldönthető; `pontcim` kontextusfüggő; BDB-kivételek)? A szerkesztőé, amikor előáll | valaszolt | Igen: a szerkesztő „elfogadom az ajánlást” (D22). |
 | F241-K52 | 2026-12-12 | az integrátor (local_3067497c) (`naplok/INTEGRATOR_GENERATOR_ATADO_2026-12-12.md` „Nyitott kérdések és akadályok”) | árva munkafák törlése (a szerkesztő szava kell): `thayer-a10` (adag710), `competent-murdock`, `f275-sablon-osztalykapu`; a `betu-szin-valaszto` megtartandó (a távoli ág meglétét ellenőrizni) | var | |
 | F241-K53 | 2026-12-12 | az integrátor (local_3067497c) (`naplok/INTEGRATOR_GENERATOR_ATADO_2026-12-12.md` „Nyitott kérdések és akadályok”) | TEREMT-002 a B76-on áll (kézi olvasói mondat kell, F283): próza, a lap befagyasztott | var | |
+| F241-K54 | 2026-12-13 | az integrátor (local_3067497c) (`/doku-pr`; integrátori eszközök, local_7e896f26) | A számláló-pontossági kapu megvalósítása (`adat/hibaokok.tsv`, `eszkozok/push_elott.py`, `eszkozok/folt_szamlalo.py`); a terv a PR-leírásban. Kiváltója a három D20-ág (okszamlalo, thayer-bdb, team) merge-e | var | |
+| F241-K55 | 2026-12-13 | az integrátor (local_3067497c) (D23 számlálók: `D:\Claude\scratch-d23\`) | A verstartomány-hely „nem idézi” mondata hibának számít-e (HAMART 1060, 1085; TEREMT 670)? A szerkesztőé, a D23-kör elején | var | |
