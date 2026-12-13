@@ -125,7 +125,10 @@ def _glossza_elotag_nelkul(s):
                 not re.split(r'[;(,]', rest[k.end():])[0].strip().endswith(('ról', 'ről')):
             rest = rest[k.end():]
         if _IGEHELY_ELOTAG.match(rest):
-            return _igehely_elotag_nelkul(rest)
+            # a zárójeles megjegyzés a kifejezés közepén („repül (a támadásra) lovon”, „egy (söprő) zúgó forgószél”,
+            # „kenőcstartóban (?), vagy …”) elmarad (rövid, vessző és „azaz” nélküli zárójel), a folytatás a meghatározás része; a vágás különben a kifejezés közepén
+            # történne (a régi viselkedés, `pontcim` 3. kör)
+            return _igehely_elotag_nelkul(re.sub(r'\s*\((?!azaz\b)[^(),]{1,14}\)(?=\s+[a-záéíóöőúüű])|\s*\(\?\)(?=,\s*[a-záéíóöőúüű])', '', rest, count=1))
         return _igehely_elotag_nelkul(re.sub(r'\s*\([^()]*\)', '', rest, count=1))
     return s
 
@@ -434,7 +437,7 @@ def _vf_3szavas_ige(g):
     return len(sz) == 3 and sz[0] in ('a', 'az') and sz[2].startswith(_VF_IGEI_ELOTAG) and sz[2].endswith(('ed', 'ad', 'od', 'öd', 'ik', 'ul', 'ül'))
 
 
-_VF_KOTOSZO_GLOSSZA = frozenset(('hogy ha', 'és nem', 'és pedig', 'és hogy', 'és ha', 'hogy nem'))
+_VF_KOTOSZO_GLOSSZA = frozenset(('hogy ha', 'és nem', 'és pedig', 'és hogy', 'és ha', 'hogy nem', 'és most'))
 _VF_BIZONYTALAN = frozenset(('talán', 'valószínűleg', 'többnyire', 'teljesen'))
 _VF_BIZONYTALAN_META = frozenset(('olv', 'határozószó', 'denominativum', 'felcserélve', 'csonka', 'korábbi', 'ugyanaz', 'utána', 'átvitt',
                                   'gyűjtőnévi', 'többes', 'egyes', 'kétséges', 'azaz', 'ami', 'értelemben', 'főnév', 'ige', 'melléknév',
@@ -454,6 +457,8 @@ def _vf_elso_szo_kivetel(g):
         return True
     if re.match(r'^(?:hogy|és),\s+(?:következményt|amely)\b', g.lower()):
         return True
+    if re.match(r'^talán általánosabban is,\s+[a-záéíóöőúüű]+[ ,]+[a-záéíóöőúüű, ]+$', g):
+        return True       # „talán általánosabban is, ajándék, adomány elöljárótól”: a „talán …” a használati kör jelzése, a glossza utána áll
     if len(szavak) < 2 or len(szavak) > 6 or szavak[0] not in _VF_BIZONYTALAN or (szavak[0] == 'talán' and len(szavak) < 3):
         return False
     rest = szavak[1:]
@@ -483,8 +488,10 @@ _VF_SZABALYOK = (
     # jelzői tagmondat: „fazekasáru, a fazekas formálta”, „vésőeszköz, amellyel Áron megformálta”) a szótár glosszája
     ('igealak', lambda g: bool(_VF_IGEALAK.search(_VF_FOLNEV.sub('', (g or '').lower()))) and
      re.match(r'^[^\W\d_]+, (?:a|az|amel\w*) ', (g or '').lower()) is None),
+    # a kifejezett névmással nyíló birtokos kifejezés („az én dicsőségem, költőien …”: H3519/10) a szakasz címkifejezése, nem
+    # versfordítás
     ('birtokos', lambda g: bool(re.search(r'\b\w+(?:ságom|ségem|ságod|ségeted)\b|\b(?:kezed|szemed|lábad|szád|fülöd|fejed)(?:et|at|ot)?\b',
-                                          (g or '').lower()))),
+                                          (g or '').lower())) and not re.match(r'^az (?:én|te) ', (g or '').lower())),
     ('egyszavas_ige', lambda g: len(_vf_szavak(g)) == 1 and len(_vf_szavak(g)[0]) >= 10 and _vf_szavak(g)[0].endswith(('nak', 'nek'))),
     ('is_eszkoz', lambda g: re.match(r'^[^\W\d_]+(?:al|el) is [^\W\d_]+$', _vf_szoveg(g)) is not None),
     ('ige_targy', lambda g: re.match(r'^[^\W\d_]+[bcdfgjklmnprstvz]d (?:a|az) [^\W\d_]+t$', _vf_szoveg(g)) is not None),
@@ -518,9 +525,16 @@ _VF_NEVUTO = frozenset(('előtte', 'utánad', 'hozzád', 'tőled', 'neked', 'nek
 _VF_IGEKOTO = ('meg', 'el', 'be', 'ki', 'fel', 'le', 'át', 'vissza', 'össze', 'szét')
 
 
+# „ua., tapogatózni, valami után tapogatózni”, „kétséges, koronákat vet ki”: a bevezető „ua.” / „kétséges” után többszavas, kisbetűs
+# magyar meghatározás áll, amely a szótár valódi glosszája (a régi lapon helyes volt; `pontcim` 3. kör, A2)
+_TART_ELOTAG_KIVETEL = re.compile(r'^(?:ua\.?|kétséges),\s+[a-záéíóöőúüű]+(?:[ ,]+[a-záéíóöőúüű]+){1,6}$')
+
+
 def _tart_nyelvtani_kezdo(g):
     sz = _vf_szavak(g)
     if not sz:
+        return False
+    if _TART_ELOTAG_KIVETEL.match(g.strip()):
         return False
     return (sz[0] in _TART_NYELVTANI_SZO or sz[0].startswith(_TART_NYELVTANI_TOVE) or any(w.startswith(_TART_NYELVTANI_BARHOL) for w in sz) or (len(sz) == 1 and sz[0] in _TART_ALTALANOS_EGYSZO)
             or (sz[0] == 'hely' and len(sz) > 1) or ' '.join(sz) == 'származik innen'
@@ -558,6 +572,17 @@ def _vf_alany_ige(g):
     return len(sz) >= 2 and sz[-1] in _VF_NEVUTO
 
 
+# `pontcim` 3. kör, B: a tartalék-ágak kimenetére és az igehely után közvetlenül álló (G5: az igehelyet levágó előtag-tisztító által
+# előkerült) glosszára: a kisebb/nagyobb jel („de < elvettetett”) szövegkritikai jegyzet, a záró „+” a forrás megszakadó szerkezete
+# („hely Júda legszélső déli részén, +”), a „metaforája / hasonlata” használati leírás, a 2. személyű -sz végű ige („csavarosan
+# bánsz”) igehely-fordítás: egyik sem a címszó jelentése. A régi (igehely nélküli) glosszára nem érvényes: a régi lapon álló érték marad.
+_VF_IGEHELY_UTANI_SZABALYOK = (
+    ('szovegkritikai_jel', lambda g: re.search(r'[<>]', g or '') is not None),
+    ('plusz_veg', lambda g: re.search(r',\s*\+\s*$', g or '') is not None),
+    ('metafora_leiras', lambda g: re.search(r'\b(?:metaforája|hasonlata)\b', (g or '').lower()) is not None),
+    ('ige_2sz', lambda g: len(_vf_szavak(g)) >= 3 and re.fullmatch(r'[^\W\d_]*[bcdfghjklmnprtvz]sz', _vf_szavak(g)[-1]) is not None),
+)
+
 _VF_TARTALEK_SZABALYOK = (
     ('nyelvtan', lambda g: bool(_VF_NYELVTAN.intersection(_vf_szavak(g)))),
     ('nyelvtan_kent', lambda g: (len(_vf_szavak(g)) == 1 and _VF_NYELVTAN_KENT.match(_vf_szavak(g)[0]) is not None)
@@ -579,10 +604,10 @@ _VF_TARTALEK_SZABALYOK = (
 # Nílusról …”, „, esőről”, „, ||”, „, képletesen”) vagy nyelvtani előtaggal („gerundivum, …”, „főnév …”, „tranzitív …”) együtt
 # került ki. A jelzett tagtól a vég elmarad (a mag marad); a nyelvtani előtag és a használati előtag („a földről, süllyed”) elmarad.
 _ZT_JELZO = re.compile(r'tárgyeset|tárgyas\b|\btárgya\b|\bkövetve\b|\bkövetik?\b|\bsuffixum|\bstatus\b|\balanya?\b|beleértve|'
-                       r'Hexateuch|állítmány|\bazaz\b|\bszerint\b|\bhasonlít')
+                       r'hexateuch|állítmány|\bszerint\b')
 _ZT_ROL = re.compile(r'[^\W\d_]+(?:ról|ről)\b')
 _ZT_META_RESZ = frozenset(('képletesen', 'átvitten', 'különösen', 'önállóan', 'műszó', 'áttételes', 'kivéve', '||', '+', '**', 'ritkán',
-                           'rendszerint', 'másutt', 'költői', 'késői', 'mindig', 'többnyire', 'általában', 'és', 'vagy'))
+                           'rendszerint', 'másutt', 'költői', 'késői', 'többnyire', 'általában', 'és', 'vagy'))
 _ZT_ELOTAG_RESZ = frozenset(('gerundivum', 'elvont főnévként', 'főnévként', 'melléknévként', 'tranzitív', 'intranzitív', 'reflexív',
                              'főnév', 'melléknév', 'határozószó'))
 _ZT_ELOTAG_SZO = ('főnév', 'tranzitív', 'intranzitív', 'gerundivum', 'melléknév')
@@ -613,11 +638,17 @@ def zaro_tisztito(g):
             continue
         m = re.fullmatch(r'(.+?)\s+tárgyesett?(?:el|ével)', r)
         if m and not _ZT_JELZO.search(m.group(1).lower()):
-            ki.append(m.group(1))         # „átugrik tárgyesettel”: a szó marad, a vonzatmegjegyzés elmarad
-            break
+            if ' ' not in m.group(1):
+                ki.append(m.group(1))     # „átugrik tárgyesettel”: a szó marad, a vonzatmegjegyzés elmarad
+            break                         # „a termés tárgyesetével”: a névszói csoport a vonzat része, nem marad csonkán („a termés”)
         if _ZT_JELZO.search(t):
             break                         # a jelzett tagtól a vég: „alany …”, „tárgyesettel …”, „suffixum követi”
-        if t in _ZT_META_RESZ or (_ZT_ROL.search(re.sub(r'\([^)]*\)', '', t)) and 'értelemben' not in t) or t.startswith(('mint ', 'amely', 'amilyen')) or _ZT_NAGYBETUS_RESZ.match(r) or not t:
+        if _ZT_ROL.search(re.sub(r'\([^)]*\)', '', t)) and 'értelemben' not in t:
+            break                         # használati megjegyzés („Jeruzsálemről”): a farok vele együtt elmarad, a tag belsejéből nem vágunk
+        if len(ki) == 1 and ' ' not in ki[0] and re.fullmatch(r'amelynek [^\W\d_]+ [^\W\d_]+', t):
+            ki.append(r)                  # „nép, amelynek nyelve dadogó”: az egyetlen általános főnevet a jelzői tagmondat határozza meg
+            continue
+        if t in _ZT_META_RESZ or t.startswith(('mint ', 'amely', 'amilyen')) or _ZT_NAGYBETUS_RESZ.match(r) or not t:
             continue
         ki.append(r)
     g = ', '.join(ki).strip(' ,')
@@ -629,12 +660,13 @@ def zaro_tisztito(g):
     return g.strip(' ,') or None
 
 
-def versfordites_gyanus(g, tartalek=False, kihagy=()):
+def versfordites_gyanus(g, tartalek=False, kihagy=(), igehely_utan=False):
     """Igaz, ha a glossza nem a címszó jelentése („fordított”: nem-jelentés szó, nyelvtani megjegyzés vagy igehely-fordítás,
     lásd fent); a hívó üresre cseréli. A szabályok a `_VF_SZABALYOK` (minden glosszára) és a `_VF_TARTALEK_SZABALYOK` (csak a
     tartalék-ágak kimenetére, `tartalek=True`) táblában, egyenként mérhetők."""
     return any(f(g) for nev, f in _VF_SZABALYOK if nev not in kihagy) or \
-        (tartalek and any(f(g) for nev, f in _VF_TARTALEK_SZABALYOK if nev not in kihagy))
+        (tartalek and any(f(g) for nev, f in _VF_TARTALEK_SZABALYOK if nev not in kihagy)) or \
+        ((tartalek or igehely_utan) and any(f(g) for nev, f in _VF_IGEHELY_UTANI_SZABALYOK if nev not in kihagy))
 
 
 # DT-F241tmj, C csoport: az alakcímkével nyíló BDB-szakasz („perfectum יִשְׁבֹּר Jer 19:11, stb.; … — megfog”), amelyben a
@@ -748,6 +780,7 @@ def alaklista_utani_glossza(jel, hu):
     if not tok or tok[0].lower().strip(',:') not in _ALAKLISTA_SZO and not _SORSZAM_TOK.match(tok[0]):
         return None
     elozo = 'alak'        # a legutóbb elfogyasztott elem fajtája: alak | heber | hely | kotojel | pontosvesszo
+    zarojel_utan = False  # a legutóbbi alakcímke / kötőjel óta zárójeles megjegyzést ugrottunk át
     i = 0
     while i < len(tok):
         t = tok[i]
@@ -758,19 +791,24 @@ def alaklista_utani_glossza(jel, hu):
             continue
         if t0.lower() in _ALAKLISTA_SZO or _SORSZAM_ALAK.match(t) or (_SORSZAM_TOK.match(t) and elozo != 'alak'):
             elozo = 'cimke_kettospont' if t.endswith(':') else 'alak'
+            zarojel_utan = False
+        elif t0 in ('—', '–') or t == '—;':
+            # (a `_HEBER_TOK` osztálya a kötőjelet is elnyeli, ezért a kötőjel-ág a héber ág előtt áll)
+            elozo = 'kotojel'
+            zarojel_utan = False
         elif _HEBER_TOK.search(t) or t0 in ('+', '־', '׳'):
             elozo = 'heber'
+            zarojel_utan = False
         elif _FEJEZET_TOK.match(t) or (_KONYV_TOK.match(t) and i + 1 < len(tok) and _FEJEZET_TOK.match(tok[i + 1])) or \
                 (_VERS_TOK.match(t) and elozo == 'hely') or (_KONYV_TOK.match(t) and elozo in ('hely', 'heber')
                                                               and i + 1 < len(tok) and _VERS_TOK.match(tok[i + 1])):
             elozo = 'hely'
+            zarojel_utan = False
         elif _SZER_TOK.match(t) or t0 in _SIGLA_KT:
             elozo = 'hely'
         elif t0 == 'l' and t.startswith('l.') and i + 1 < len(tok) and tok[i + 1].strip(',;.') in ('fent', 'lent'):
             i += 1
             elozo = 'hely'
-        elif t0 in ('—', '–') or t == '—;':
-            elozo = 'kotojel'
         elif t0 in ('stb', 'stb.') or t.startswith('stb.'):
             elozo = 'hely'
         elif t0 == 'összesen' and i + 1 < len(tok) and re.match(r'^\d+-(?:szer|szor|ször)', tok[i + 1]):
@@ -784,6 +822,7 @@ def alaklista_utani_glossza(jel, hu):
             if j is None:
                 return None
             i = j
+            zarojel_utan = zarojel_utan or elozo == 'alak'     # csak az alakcímke után közvetlenül álló zárójeles megjegyzés számít
             continue
         elif t.endswith(';') and not _MAGYAR_KISBETUS.match(t):
             elozo = 'pontosvesszo'
@@ -793,6 +832,7 @@ def alaklista_utani_glossza(jel, hu):
             elozo = 'pontosvesszo' if elozo != 'hely' else 'hely'
         i += 1
     # a meghatározás előtti szintaktikai előtag („tárgyesettel körülzár”, „mindkettő: leveretni”)
+    i_kezd = i
     while i + 1 < len(tok) and (tok[i].strip(',;:').lower() in _ALAKLISTA_ELOSZO
                                 or tok[i].rstrip(',;:').lower() in _ALAKLISTA_ELOSZO_KETTOSPONT and tok[i].endswith(':')):
         i += 1
@@ -804,6 +844,18 @@ def alaklista_utani_glossza(jel, hu):
         g = _alaklista_kivag(tok, i, elozo, zarojellel)
         g = _alaklista_szur(g) if g else None
         if g:
+            # `pontcim` 3. kör, B: az igehely (vagy héber alak) után közvetlenül álló, vesszővel záruló egyetlen szó, amelyet vonatkozó
+            # mellékmondat folytat („tűz, amelyet nem fújt”), egy idézett mondat kezdete, nem a szakasz glosszája; a „tárgyesettel”
+            # vonzat tárgya („tárgyesettel por”) a vonzott főnév, nem az ige jelentése (a főnévi igenév igei jelentés marad)
+            if i > i_kezd and tok[i_kezd].strip(',;:').lower() == 'mindkettő' and len(g.split()) >= 2 and g.split()[-1].endswith(('ára', 'ére')):
+                return None       # „mindkettő kutak teljes betömésére”: a „mindkettő” után célhatározós használati leírás áll, nem jelentés
+            if i > 0 and tok[i - 1].strip(',;:').lower() in ('hímnemű', 'nőnemű') and re.match(r'(?:a|az) ', g):
+                return None       # „2. hímnemű a hamis próféta Semája őse”: a személynévi szakasz leírása (a név viselőjét írja le), nem jelentés
+            if ' ' not in g and ',' not in g and not g.endswith('ni'):
+                kov = tok[i + 1].strip(',;:.').lower() if i + 1 < len(tok) else ''
+                if (zarojel_utan and tok[i].endswith(',')) or (i > i_kezd and tok[i_kezd].strip(',;:').lower() == 'tárgyesettel') or \
+                        (tok[i].endswith(',') and elozo in ('hely', 'heber') and kov in ('amelyet', 'amely', 'amelynek', 'amelyek', 'amelyeket')):
+                    return None
             return g
     return None
 
@@ -892,6 +944,8 @@ def _alaklista_szur(g):
     # a szakaszt nem a címszó jelentése, hanem egy idézett mondat vagy tagmondat fordítása adja (személyes névmás, kötőszó,
     # tagadás, 6 szónál hosszabb, felkiáltás): ez az igehely-fordítás a kontextusfüggő ítéletű sorok jele, nem lexémaglossza
     szavak = re.findall(r'[^\W\d_]+', g.lower())
+    if re.fullmatch(r'([^\W\d_]+), névelővel (?:a|az) \1', g.lower()):
+        return g          # „ugráló, névelővel az ugráló”: a névelős alak maga a glossza része (`pontcim` 3. kör, A2)
     szavak_zarojel_nelkul = re.findall(r'[^\W\d_]+', _ZAROJEL_CSOPORT.sub('', g).lower())   # „földet (tárgyeset) magáénak vesz”
     if _ALAKLISTA_RAGOZOTT.search(g) or _ALAKLISTA_TAJEKOZTATO.intersection(szavak_zarojel_nelkul) or \
             _ALAKLISTA_NYELVTAN.intersection(szavak):
@@ -928,6 +982,8 @@ def egyenlosegjel_utani_glossza(jel, hu):
     for m in _EGYENLO.finditer(s):
         if m.start() > _EGYENLO_ELEJE or re.search(r'\d+:\d+|\b[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d', s[:m.start()]):
             break         # az egyenlőségjel csak a szakasz elején, az első igehely előtt a szakasz meghatározása
+        if re.search(r'(?:^|\s)[IVX]{1,3}\.\s', s[:m.start()] + ' '):
+            continue      # „√ ירה: I. = dob, vö. mai arab”: a gyök homonim-számozása melletti etimológiai megjegyzés, nem a szakasz glosszája
         r = s[m.end():]
         v = _EGYENLO_VEG.search(r)
         if re.search(r'\bkétséges\b', r[:(v.end() if v else len(r)) + 60]):
