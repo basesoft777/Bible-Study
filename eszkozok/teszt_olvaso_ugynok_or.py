@@ -59,14 +59,28 @@ class OlvasoUgynok(unittest.TestCase):
                   './rm x', '/bin/rm x'):
             self.tilos(p)
 
+    def test_3_kor_megkerulesei(self):
+        for p in ("echo \\'; rm -rf x; echo \\'", 'ls \\"; rm -rf x; ls \\"', "ls # '\nrm -rf x",
+                  "printf -v x '%s' '$(rm -rf y)'; echo ${x@P}", "python eszkozok/teszt_futtat.py '; rm -rf y'",
+                  'git grep -lOrm x', 'git grep --open=rm -l x', 'git grep --open-files=rm -l x', 'sort --o=f g', 'cat a | uniq - f',
+                  "awk -d'f'", 'file -C -m x', 'sqlite3 -readonly a.db "vacuum into \'f\'"', 'echo "a#b"', 'echo a\nb',
+                  'git -C d log -1', 'git -c core.pager=x log', 'git log -C', 'git diff --output=f', 'git diff --o=f',
+                  'git diff --output-indicator-new=+', 'git log --ou=f', 'git log -Orm', 'echo "${HOME}"',
+                  'python eszkozok/teszt_futtat.py --gyors', 'printf x', 'awk 1 f', 'sqlite3 -readonly a.db x', 'file f',
+                  'sort a', 'uniq a'):
+            self.tilos(p)
+
+    def test_git_oneline_es_ertekes_ag(self):
+        for p in ('git log --oneline -5', 'git branch --merged=main', 'git branch --contains=abc', 'git log --oneline --graph'):
+            self.engedett(p)
+
     def test_olvaso_engedett(self):
-        for p in ('git log --oneline -5', 'git diff a..b -- f', 'git show HEAD:a.md', 'git diff origin/main', 'git blame -L1,5 f',
-                  'grep -rn "->" eszkozok', 'ls -la', 'python eszkozok/teszt_futtat.py --gyors', 'git status --porcelain 2>&1',
+        for p in ('git diff a..b -- f', 'git show HEAD:a.md', 'git diff origin/main', 'git blame -L1,5 f',
+                  'grep -rn "->" eszkozok', 'ls -la', 'git status --porcelain 2>&1',
                   'cat a 2>/dev/null', 'gh pr view 5 --json state', 'git log -S"x" --format=%h -- a', 'sed -n 1,5p f.md',
                   "sed -n '1,5p' f", 'git merge-base a b', 'git show x:f | head', 'rg -n x eszkozok', 'grep "a > b" f',
-                  'git ls-files | wc -l', 'sort a | uniq -c | sort -rn | head -5', 'jq . a.json', 'sqlite3 -readonly a.db "select 1"',
-                  'awk \'{print $1}\' f', 'find . -name "*.md" -type f', 'git -C d log -1', 'echo "a; b" && ls',
-                  'git cat-file -p HEAD', 'git describe --tags', 'diff a b', 'stat f', 'date +%s', 'printf "%s\\n" x'):
+                  'git ls-files | wc -l', 'jq . a.json', 'find . -name "*.md" -type f', 'echo "a; b" && ls',
+                  'git cat-file -p HEAD', 'git describe --tags', 'diff a b', 'stat f', 'date +%s'):
             self.engedett(p)
 
     def test_hamis_tiltas_nincs(self):
@@ -96,9 +110,6 @@ class OlvasoUgynok(unittest.TestCase):
 
     def test_lista_a_konfigbol(self):
         self.assertIn('hibaok-kereso', ou.csak_olvaso_lista())
-
-    def test_python_engedélylista(self):
-        self.assertEqual(ou.PYTHON_SZKRIPTEK, ('eszkozok/teszt_futtat.py',))
 
 
 if __name__ == '__main__':

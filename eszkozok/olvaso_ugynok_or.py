@@ -1,35 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-olvaso_ugynok_or.py -- gépi kapu: a csak-olvasó alágensek (CSAK_OLVASO_UGYNOKOK) csak engedélylistás, olvasó parancsot futtathatnak.
+olvaso_ugynok_or.py -- véletlen hibát fékező őr (NEM biztonsági határ) a csak-olvasó alágenseknek (CSAK_OLVASO_UGYNOKOK).
+
+Szöveges Bash-szűrő nem lehet biztonsági határ (a 3. független ellenőrzés mutatta: idézőjel-, backslash-, `#`-, sortörés- és
+rövidítés-trükkök), ezért a `hibaok-kereso` ügynöknek NINCS Bash-eszköze (`tools: Read, Grep, Glob`); ez az őr a más
+csak-olvasó ügynökökre, ill. a véletlen hibákra (egy elgépelt `rm -rf`) szóló fék, nem kényszer. DT944, az orkesztrátor döntése.
 
 Claude Code PreToolUse-hook a `Bash` és `PowerShell` eszközre. A hook bemenete alágens-hívásnál tartalmazza az `agent_type`
-mezőt (hivatalos hooks-referencia, „Common input fields”; a fő szálon a mező hiányzik). Ha az `agent_type` a csak-olvasó
-ügynökök listáján van (egy hely: `eszkozok/modell_szerepek.json` „csak_olvaso_ugynokok”), a parancs csak akkor fut, ha MINDEN
-része kifejezetten engedett; ami nincs engedve, az tilos (JSON `permissionDecision: deny`, 0-s kilépés). A tiltólistás előd
-(F296, első kör) nem volt lezárható: a burkolás (`( … )`, `for`, `eval`, `<(…)`, `&>`, `curl | sh`, `gh --repo … pr merge`, ...)
-mind átment rajta. A szabályok (DT944, az orkesztrátor döntése):
+mezőt (a fő szálon hiányzik). Ha az `agent_type` a csak-olvasó ügynökök listáján van (egy hely: `eszkozok/modell_szerepek.json`
+„csak_olvaso_ugynokok”), a parancs csak akkor fut, ha MINDEN része kifejezetten engedett; ami nincs engedve, az tilos (JSON
+`permissionDecision: deny`, 0-s kilépés). Szabályok:
 
-  1. idézőjelen kívül tilos: `$(`, backtick, `<(`, `>(`, `(`/`)` csoport, `{`/`}` csoport, heredoc (`<<`), vezérlőszavak
-     (`for while until if case do then else elif fi done esac function select !`), `eval exec source .`;
-     az egyes idézőjelen kívül (a kettősben is) `$(` és backtick tilos;
-  2. kimeneti átirányítás (`>`, `>>`, `>|`, `&>`, `2>` ...) tilos, kivéve `2>/dev/null` és `2>&1`;
-  3. pipe, `&&`, `||`, `;`, `&`, sortörés megengedett, de MINDEN szegmens első parancsa engedélylistás (útvonalas parancsnév,
-     `NÉV=érték` előtag nem);
-  4. engedélylista: `git` (log show diff blame grep ls-files ls-tree rev-parse merge-base status cat-file describe, és
-     szűkítve: branch stash tag worktree remote), `gh` (pr view|list|checks|diff, run view|list, api csak GET), `grep rg cat
-     head tail wc ls sort uniq cut tr nl awk sed find diff cmp sha256sum file stat date echo printf jq sqlite3`, mindegyik
-     a veszélyes kapcsolói nélkül (l. az `ellenor_*` függvényeket), és `python eszkozok/<név>.py` csak a `PYTHON_SZKRIPTEK`-ből;
-  5. PowerShell: egyáltalán nem (a csak-olvasó ügynök Bash-t használ).
-Scratchpad-kivétel nincs: az ügynök semmit nem ír. Ha az `agent_type` hiányzik (fő szál, vagy a build nem adja), átenged: a
-szöveges tilalom marad az ügynök törzsében. Értelmezhetetlen bemenetnél átenged.
+  1. a parancsszövegben sehol (idézőjelen belül sem) nem állhat: backslash, `#`, sortörés, `${`;
+  2. idézőjelen kívül tilos: `$(`, backtick, `<(`, `>(`, `(`/`)`, heredoc (`<<`), vezérlőszavak (`for while until if case do
+     then else elif fi done esac function select !`), `{`/`}`, `eval exec source .`; az egyes idézőjelen kívül (a kettősben
+     is) `$(` és backtick tilos;
+  3. kimeneti átirányítás tilos, kivéve `2>/dev/null` és `2>&1`;
+  4. pipe, `&&`, `||`, `;`, `&` megengedett, de MINDEN szegmens első parancsa engedélylistás (útvonalas név, `NÉV=érték`
+     előtag nem);
+  5. engedélylista: `git` (log show diff blame grep ls-files ls-tree rev-parse merge-base status cat-file describe, szűkítve
+     branch stash tag worktree remote; minden git-alparancsnál tilos a `-c`/`-C` és bármely `-O`-t tartalmazó rövid kapcsolócsomag,
+     és minden `--o`-val kezdődő hosszú kapcsoló, a `--oneline` kivételével), `gh` (pr view|list|checks|diff, run view|list, api
+     csak GET), `grep rg cat head tail wc ls cut tr nl sed find diff cmp sha256sum stat date echo jq`, a veszélyes kapcsolók nélkül;
+  6. nincs: python, awk, sqlite3, file, sort, uniq, printf, PowerShell. Scratchpad-kivétel nincs.
+Ha az `agent_type` hiányzik (fő szál, vagy a build nem adja), átenged. Értelmezhetetlen bemenetnél átenged.
 
-Python-engedélylista (egy hely: `PYTHON_SZKRIPTEK`): `eszkozok/teszt_futtat.py` — az olvasó-szerver tesztjeinek belépési pontja
-(docstringje: tesztet futtat, a közös helyi zárat a repón kívüli `~/.pardes/`-ben veszi; követett fájlt nem ír). A
-`.claude/agents/hibaok-kereso.md` törzse csak ezt az egy python-eszközt nevezi meg.
-
-Indok: 2026-12-13-án egy általános alágens egy feladat közben tévesen `rm -rf /mnt`-et írt (az engedélyező, auto mód
-megállította); a csak-olvasó ügynök tilalma szövegként nem technikai kényszer, ez a kapu az.
+Indok: 2026-12-13-án egy általános alágens egy feladat közben tévesen `rm -rf /mnt`-et írt (az engedélyező, auto mód megállította).
 
 Kézi próba:
     python eszkozok/olvaso_ugynok_or.py --proba hibaok-kereso "rm -rf x"
@@ -46,17 +43,15 @@ ESZKOZOK = ('Bash', 'PowerShell')
 KONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json')
 ALAP_LISTA = ('hibaok-kereso',)
 
-PYTHON_SZKRIPTEK = ('eszkozok/teszt_futtat.py',)
-PYTHON_NEVEK = ('python', 'python3')
 GIT_OLVASO = {'log', 'show', 'diff', 'blame', 'grep', 'ls-files', 'ls-tree', 'rev-parse', 'merge-base', 'status', 'cat-file',
               'describe'}
-GIT_TILOS_KAPCSOLO = re.compile(r'^(--output|-O|--open-files-in-pager|--exec|--ext-diff)')
+GIT_TILOS_KAPCSOLO = re.compile(r'^(--o(?!neline$)|-[A-Za-z]*[cCO]|--exec|--ext-diff)')
 BRANCH_KAPCSOLO = {'-r', '-a', '-v', '-vv', '-l', '--list', '--show-current', '--contains', '--no-contains', '--merged',
                    '--no-merged', '--points-at', '--all', '--remotes', '--verbose'}
 BRANCH_ERTEKES = {'--contains', '--no-contains', '--merged', '--no-merged', '--points-at'}
 TAG_KAPCSOLO = {'-l', '--list', '-n', '--contains', '--no-contains', '--merged', '--no-merged', '--points-at'}
-EGYSZERU = {'grep', 'rg', 'cat', 'head', 'tail', 'wc', 'ls', 'sort', 'uniq', 'cut', 'tr', 'nl', 'diff', 'cmp', 'sha256sum',
-            'file', 'stat', 'date', 'echo', 'printf', 'jq'}
+EGYSZERU = {'grep', 'rg', 'cat', 'head', 'tail', 'wc', 'ls', 'cut', 'tr', 'nl', 'diff', 'cmp', 'sha256sum', 'stat', 'date',
+            'echo', 'jq'}
 KOTROL = {'for', 'while', 'until', 'if', 'case', 'do', 'then', 'else', 'elif', 'fi', 'done', 'esac', 'function', 'select', '!',
           '{', '}', 'eval', 'exec', 'source', '.', 'time', 'coproc'}
 ENGEDETT_ATIRANYITAS = re.compile(r'2>\s*/dev/null|2>&1')
@@ -121,20 +116,18 @@ def _tokenek(szegmens):
 
 def ellenor_git(tokenek):
     args, i = tokenek[1:], 0
+    for a in args:
+        if GIT_TILOS_KAPCSOLO.match(a):
+            return '`git ... %s` (nem engedett kapcsoló: -c/-C, -O, --o…)' % a
     while i < len(args) and args[i].startswith('-'):
         if args[i] in ('--no-pager', '-P'):
             i += 1
-        elif args[i] == '-C' and i + 1 < len(args):
-            i += 2
         else:
             return '`git %s` (nem engedett globális kapcsoló)' % args[i]
     if i >= len(args):
         return '`git` alparancs nélkül'
     alp, rest = args[i], args[i + 1:]
     if alp in GIT_OLVASO:
-        for a in rest:
-            if GIT_TILOS_KAPCSOLO.match(a):
-                return '`git %s %s` (fájlba író kapcsoló)' % (alp, a)
         return None
     if alp == 'branch':
         elozo_ertekes, lista = False, any(a in ('-l', '--list') for a in rest)
@@ -142,9 +135,9 @@ def ellenor_git(tokenek):
             if elozo_ertekes:
                 elozo_ertekes = False
             elif a.startswith('-'):
-                if not (a in BRANCH_KAPCSOLO or a.startswith(('--sort=', '--format='))):
+                if not (a.split('=')[0] in BRANCH_KAPCSOLO or a.startswith(('--sort=', '--format='))):
                     return '`git branch %s` (író kapcsoló)' % a
-                elozo_ertekes = a in BRANCH_ERTEKES
+                elozo_ertekes = a in BRANCH_ERTEKES  # `--merged=x` alakban az érték a tokenben van
             elif not lista:
                 return '`git branch %s` (ágnév: létrehozás)' % a
         return None
@@ -181,10 +174,6 @@ def ellenor_gh(tokenek):
 
 def ellenor_egyszeru(nev, tokenek):
     args = tokenek[1:]
-    if nev == 'sort' and any(re.match(r'^(-[A-Za-z]*o|--output)', a) for a in args):
-        return '`sort -o` (fájlba ír)'
-    if nev == 'uniq' and len([a for a in args if not a.startswith('-')]) > 1:
-        return '`uniq` kimeneti fájllal'
     if nev == 'rg' and any(a.startswith(('--pre', '--hostname-bin')) for a in args):
         return '`rg --pre` (külső parancs)'
     if nev == 'date' and any(re.match(r'^(-s|--set)', a) for a in args):
@@ -207,33 +196,11 @@ def ellenor_sed(args):
     return None
 
 
-def ellenor_awk(args):
-    for a in args:
-        if re.search(r'system|getline|[>|]|ENVIRON', a) or re.match(r'^(-i|-f|-E|--(file|include|source|exec|load))', a):
-            return '`awk` író vagy parancsfuttató elemmel (%s)' % a
-    return None
-
-
 def ellenor_find(args):
     for a in args:
         if a in ('-delete', '-exec', '-execdir', '-ok', '-okdir') or a.startswith('-fprint') or a == '-fls':
             return '`find %s`' % a
     return None
-
-
-def ellenor_sqlite(args):
-    if '-readonly' not in args:
-        return '`sqlite3` -readonly nélkül'
-    for a in args:
-        if a in ('-cmd', '-init') or re.match(r'^\.[A-Za-z]', a) or 'load_extension' in a.lower():
-            return '`sqlite3` nem engedett elem (%s)' % a
-    return None
-
-
-def ellenor_python(tokenek):
-    if len(tokenek) >= 2 and tokenek[1] in PYTHON_SZKRIPTEK:
-        return None
-    return '`%s` csak a `PYTHON_SZKRIPTEK` egyikével (python eszkozok/<név>.py)' % tokenek[0]
 
 
 def ellenor_szegmens(tokenek):
@@ -249,18 +216,12 @@ def ellenor_szegmens(tokenek):
         return ellenor_git(tokenek)
     if nev == 'gh':
         return ellenor_gh(tokenek)
-    if nev in PYTHON_NEVEK:
-        return ellenor_python(tokenek)
     if nev in EGYSZERU:
         return ellenor_egyszeru(nev, tokenek)
     if nev == 'sed':
         return ellenor_sed(tokenek[1:])
-    if nev == 'awk':
-        return ellenor_awk(tokenek[1:])
     if nev == 'find':
         return ellenor_find(tokenek[1:])
-    if nev == 'sqlite3':
-        return ellenor_sqlite(tokenek[1:])
     return '`%s` (nincs az engedélylistán)' % elso
 
 
@@ -268,6 +229,9 @@ def vizsgal_parancs(parancs, eszkoz='Bash'):
     """Elutasító indok (str) vagy None."""
     if eszkoz == 'PowerShell':
         return 'PowerShell (a csak-olvasó ügynök csak engedélylistás Bash-parancsot futtat)'
+    for jel in ('\\', '#', '\n', '\r', '${'):
+        if jel in parancs:
+            return 'tiltott karakter a parancsban (%s: backslash, `#`, sortörés, `${`)' % repr(jel)
     egyes = _maszk(parancs, kettos=False)
     if '$(' in egyes or '`' in egyes:
         return 'parancsbehelyettesítés (`$(…)` vagy backtick)'
