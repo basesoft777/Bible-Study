@@ -10,8 +10,12 @@ javítósorral javított, de a forrásban álló hibát a javítás utáni kimen
 A kód ebből a repóból fut, az adatot a `--gyoker` adja: az `elotte` érték a main fáján (a D19 előtt), az `utana` a
 fej-állapoton mérve. Az utolsó kiírt egész szám a mért érték (a `folt_kapu.py --futtat` ezt olvassa).
 
+Kivételek (`adat/hibaok_kivetel.tsv`, SEMA 2.93): az a találat, amelynek azonosítója egy kivételsor kulcsa, nem számít a fő értékbe,
+de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat:
+`elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
+
 Használat:
-    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
+    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N] [--nyers]
     python eszkozok/folt_szamlalo.py --lista
 
 Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
@@ -32,7 +36,9 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ITT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HEBER_RX = re.compile(r'[א-ת][֑-ׇא-ת]*')
+# A maqaf (U+05BE) szóhatár: a két összekötött szó két token, nem egy (B-jegyzet A1: a `massalhangzo` a maqafot törölné,
+# és az egybeolvadt alak a Maculában nincs).
+HEBER_RX = re.compile('[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea]*')
 NIQQUD_RX = re.compile(r'[֑-ׇ]')
 
 
@@ -77,9 +83,36 @@ def bdb_hu(gy):
     return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
 
 
+# A Thayer-normalizáló (K39/K42/K46) a MÉRT fa kódjából jön (`<gyoker>/eszkozok/lapgen/bemenet/thayer_normalizalo.py`),
+# ugyanazzal a `normalizal` függvénnyel és ugyanott, mint a lapgenerátor `thayer_fa`-ja: a B78 UTÁN. `NYERS` (--nyers):
+# normalizálás nélkül mér. A `NORMALIZALO_ALLAPOT` a mérés jelzősora (a main írja ki a záró szám előtt).
+NYERS = False
+NORMALIZALO_ALLAPOT = None
+NORMALIZALO_UT = os.path.join('eszkozok', 'lapgen', 'bemenet', 'thayer_normalizalo.py')
+
+
+def _normalizalo(gy):
+    """A mért fa `normalizal` függvénye, vagy None (--nyers, ill. a modul hiányzik); az állapotsort beállítja."""
+    global NORMALIZALO_ALLAPOT
+    if NYERS:
+        NORMALIZALO_ALLAPOT = 'normalizáló: kikapcsolva (--nyers) — nyers mérés'
+        return None
+    ut = os.path.join(gy, NORMALIZALO_UT)
+    if not os.path.isfile(ut):
+        NORMALIZALO_ALLAPOT = 'normalizáló: nincs (%s hiányzik) — nyers mérés' % NORMALIZALO_UT.replace(os.sep, '/')
+        return None
+    spec = importlib.util.spec_from_file_location('thayer_normalizalo_gy', ut)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    NORMALIZALO_ALLAPOT = 'normalizáló: %s' % NORMALIZALO_UT.replace(os.sep, '/')
+    return m.normalizal
+
+
 def thayer_hu(gy):
-    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel} (a `forditasok.tsv` Thayer `sz<n>` sorai)."""
+    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
+    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
     jav = b78(gy)
+    norm = _normalizalo(gy)
     sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
     fej = sorok[0]
     ki = {}
@@ -88,7 +121,8 @@ def thayer_hu(gy):
         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
             continue
         st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
-        ki[(st, r['jelentes_szam'])] = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
     return ki
 
 
@@ -111,9 +145,81 @@ def _f46():
     return m
 
 
+def konyvfeloldas_kihagy(r):
+    """Igaz, ha a napló sora nem számít a BDB-KONYVFELOLDAS okba: `csere` vagy elvetett döntés (a javaslat a forrásba
+    került / nem hiba), VAGY a „listaszám-tapadás” bizonyított álpozitív osztálya (D-jegyzet 2. pont: 8 sor, pl.
+    „32Chr 35:9” = 3. jelentés + 2Chr 35:9; a hibatípus `osszeolvadt_alak`, az `ok` „jelentesszam tapadt a szamozott
+    konyvhoz”: a forrás egy listaszámot tapasztott a könyvnévhez, a hely helyes, a Strong a versben áll). Csak ez az
+    osztály; a H5553 / H6040 egyedi esetei és minden más létező hely továbbra is számít."""
+    d = r.get('dt_f46', '')
+    if d.startswith('csere') or 'elvetve' in d:
+        return True
+    return r.get('hibatipus', '') == 'osszeolvadt_alak' and r.get('ok', '').startswith('jelentesszam tapadt')
+
+
+_KONYV_ADAT = {}
+
+
+def _konyvfeloldas_adat(gy):
+    """(bdb_konyv_javit modul, Bizonyitek, {Strong-szám: alias-Strongok}) a mért fából; egyszer tölt."""
+    if gy not in _KONYV_ADAT:
+        ut = os.path.join(gy, 'eszkozok', 'bdb_konyv_javit.py')
+        spec = importlib.util.spec_from_file_location('bdb_konyv_javit_gy', ut)
+        m = importlib.util.module_from_spec(spec)
+        sys.modules['bdb_konyv_javit_gy'] = m
+        spec.loader.exec_module(m)
+        alias = collections.defaultdict(set)
+        for s in tsv(os.path.join(gy, 'konkordancia', 'BDB_strong_alias.tsv'))[1:]:
+            if len(s) > 1:
+                a, b = m.strong_szam(s[0]), m.strong_szam(s[1])
+                if a is not None and b is not None:
+                    alias[a].add(b)
+                    alias[b].add(a)
+        _KONYV_ADAT[gy] = (m, m.Bizonyitek(), alias)
+    return _KONYV_ADAT[gy]
+
+
+def vers_egyjegyu_valtozatai(v):
+    """A versszám egyjegyű változatai (egy számjegy törlése, beszúrása vagy cseréje), az eredeti és a vezető nullás
+    alak nélkül: 17 → 7, 1, 117, 177, 27, 16 stb."""
+    s = str(v)
+    ki = set()
+    for i in range(len(s)):
+        ki.add(s[:i] + s[i + 1:])
+        for d in '0123456789':
+            ki.add(s[:i] + d + s[i + 1:])
+    for i in range(len(s) + 1):
+        for d in '0123456789':
+            ki.add(s[:i] + d + s[i:])
+    ki.discard(s)
+    return sorted(int(x) for x in ki if x and x[0] != '0' and int(x) > 0)
+
+
+def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
+    """Igaz, ha a napló sora NEM számít a BDB-KONYVFELOLDAS okba (D20-KONYVFELOLDAS (2), F241-D20): a forráshely létezik (Macula MT
+    ∪ TAHOT), ÉS sem a vers egyjegyű változata (törlés, beszúrás, csere) ugyanabban a könyvben és fejezetben, sem más
+    könyv azonos fejezet:verse nem hordozza a szócikk Strongját (a `BDB_strong_alias.tsv` Strongjaival együtt): nincs
+    hely, amelyre a hivatkozás javítható volna, tehát a forrás szövege (szövegkritikai, kapcsolódó-szó, kt/qr, alias-
+    eltérés idézete) a vers tartalmához nem hiba. Nem létező hely (vagy az új szövetségi könyv, amelyet a `letezik` nem mér)
+    és minden olyan sor, amelynek van jelölt helye, tovább számít."""
+    k, c, v = fo
+    if not biz.letezik(k, c, v):
+        return False
+    st = {strong_szam} | alias.get(strong_szam, set())
+
+    def hordoz(kk, cc, vv):
+        return bool(st & (biz.mac_strong.get((kk, cc, vv), set()) | biz.tahot.get((kk, cc, vv), set())))
+
+    if any(hordoz(k, c, w) for w in vers_egyjegyu_valtozatai(v)):
+        return False
+    konyvek = set(biz.mac_versek) | set(biz.tahot_versek)
+    return not any(hordoz(kk, c, v) for kk in konyvek if kk != k)
+
+
 def ok_bdb_konyvfeloldas(gy):
     """Az F46 könyvfeloldási naplójának nem `csere` sorai (a javaslat a forrásba nem került át), amelyek hibás
-    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll."""
+    hivatkozása a Strong magyar BDB-szövegében a javítás után is áll; a listaszám-tapadás osztály nélkül
+    (`konyvfeloldas_kihagy`) és a jelölt hely nélküli, létező forráshelyek nélkül (`konyvfeloldas_szukit`)."""
     f46 = _f46()
     hu = collections.defaultdict(list)
     for (st, _sz), szoveg in bdb_hu(gy).items():
@@ -123,14 +229,16 @@ def ok_bdb_konyvfeloldas(gy):
     ki = []
     for s in naplo[1:]:
         r = dict(zip(fej, s))
-        d = r.get('dt_f46', '')
-        if d.startswith('csere') or 'elvetve' in d:
+        if konyvfeloldas_kihagy(r):
             continue
         fo = f46.hu_hiv(r.get('forras_alak', ''))
         if not fo:
             continue
         rx = re.compile(r'(?<![\w:])' + re.escape('%s %d:%d' % fo) + r'(?![\d])')
         if any(rx.search(x) for x in hu.get(r['strong'], ())):
+            m, biz, alias = _konyvfeloldas_adat(gy)
+            if konyvfeloldas_szukit(fo, m.strong_szam(r['strong']), biz, alias):
+                continue
             ki.append('%s %s' % (r['strong'], r['forras_alak']))
     return ki
 
@@ -167,6 +275,40 @@ def _macula_heber(gy):
     return alakok, parok
 
 
+ELOTAGOK = '\u05d5\u05d4\u05d1\u05db\u05dc\u05de\u05e9'   # ו ה ב כ ל מ ש
+
+
+def heber_ismeretlen(t, alakok):
+    """Igaz, ha a mássalhangzós héber token (hosszabb 2 betűnél) sem önmagában, sem egy előtag (ו ה ב כ ל מ ש) lehúzása
+    után nem áll a Macula alakjai között. A többszörös előtag lehúzását nem vezettük be: a mai adaton egyetlen bizonyított
+    álpozitívot sem zárna ki, a tágabb lánc viszont valódi gyanút rejtene el (B-jegyzet A3; „שכינה” ← ש+כ+ינה)."""
+    if len(t) <= 2 or t in alakok:
+        return False
+    return not (t[0] in ELOTAGOK and t[1:] in alakok)
+
+
+def heber_forditott_parok(hu, parok):
+    """A magyar szövegben szóközzel szomszédos két héber egység, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
+    Egység: a maqaffal (U+05BE) összekötött szavak sora (`אֶת־נֶפֶשׁ`); a fordított futamban az egység belső sorrendje
+    megmarad, ezért a próba a két egység határán: fordított = (B utolsó, A első) a Maculában, álló = (A utolsó, B első)
+    nem (független ellenőrzés, 2026-12-12: e nélkül 8 valódi maqafos futam tűnt el, pl. G1909 sz8 `עַל־פִּי יָקוּם`).
+    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért a két egység közti
+    szakasz kizárólag szóköz lehet. Kimenet: (A utolsó, B első) párok."""
+    egysegek = []
+    for m in HEBER_RX.finditer(hu):
+        t = massalhangzo(nfc(m.group(0)))
+        if egysegek and hu[egysegek[-1][2]:m.start()] == '\u05be':
+            egysegek[-1][0].append(t)
+            egysegek[-1][2] = m.end()
+        else:
+            egysegek.append([[t], m.start(), m.end()])
+    ki = []
+    for (a, _s1, e1), (b, s2, _e2) in zip(egysegek, egysegek[1:]):
+        if e1 != s2 and hu[e1:s2].strip(' \u00a0\t') == '' and (b[-1], a[0]) in parok and (a[-1], b[0]) not in parok:
+            ki.append((a[-1], b[0]))
+    return ki
+
+
 def ok_thayer_forras_ocr(gy):
     """A digitális Thayer-forrás OCR- és írásirány-hibája, amely a magyar szövegbe is átment: héber szó, amely a Macula
     héber szóalakjai és lemmái között nem áll (כְּלָלָה a קְלָלָה helyett); két szomszédos héber szó fordított sorrendben
@@ -175,13 +317,11 @@ def ok_thayer_forras_ocr(gy):
     alakok, parok = _macula_heber(gy)
     ki = []
     for k, hu in thayer_hu(gy).items():
-        tok = [massalhangzo(t) for t in _heber_tokenek(hu)]
-        for t in tok:
-            if len(t) > 2 and t not in alakok and not (t[0] in '\u05d5\u05d4\u05d1\u05db\u05dc\u05de\u05e9' and t[1:] in alakok):
+        for t in [massalhangzo(t) for t in _heber_tokenek(hu)]:
+            if heber_ismeretlen(t, alakok):
                 ki.append('%s %s: ismeretlen %s' % (k[0], k[1], t))
-        for x, y in zip(tok, tok[1:]):
-            if (y, x) in parok and (x, y) not in parok:
-                ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
+        for x, y in heber_forditott_parok(hu, parok):
+            ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
         for m in re.finditer(r'német ([^)]*)', hu):
             for t in re.findall(r'[A-ZÄÖÜ][a-zäöüß]*fi[uü][a-zäöüß]*', m.group(1)):
                 ki.append('%s %s: %s' % (k[0], k[1], t))
@@ -193,10 +333,19 @@ NEVEK = ('Aeschylus', 'Euripides', 'Sophocles', 'Herodotus', 'Thucydides', 'Xeno
          'Aristophanes', 'Theophrastus', 'Aelian', 'Epictetus')
 
 
+# A modern szótárak nem szerzőnév-találatok (mért: 22 `Lex. <név>` cím + 122 E. A. Sophocles modern szótára, köztük
+# `Sophocles professzor`; a `thayer_sigla.tsv` a modern szerzőket és a `Lex.` címet változatlannak veszi): `Lex. Homer`,
+# `Ebeling, Lex. Homer`; `Sophocles' Lexicon`, `Sophocles' Glossary`, `Sophocles Lex.`/`Gloss`, `Sophocles (Lexicon`,
+# `Sophocles professzor`, `Sophocles pedig Lex.-ében`. A klasszikus szerző (Diodorus, Sophocles Antig. 1204) számít.
+NEVALAK_RX = re.compile(r"(?<!Lex\. )(?<!Lexicon )\b(%s)\b(?!'?s? ?,? ?(?:Lexicon|Glossary|Lex\b|Gloss))(?! \(Lexicon)(?! professzor)(?! pedig Lex)"
+                        % '|'.join(NEVEK))
+
+
 def ok_thayer_nevalak_angol(gy):
     """Görög vagy zsidó szerző angol névalakja a Thayer magyar szövegében (a magyar alak helyett: Aeschylus →
-    Aiszkhülosz)."""
-    rx = re.compile(r'\b(%s)\b' % '|'.join(NEVEK))
+    Aiszkhülosz). Nem számít a modern szótár: `Lex. <név>` cím és E. A. Sophocles szótára / „Sophocles professzor”
+    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály)."""
+    rx = NEVALAK_RX
     return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 
@@ -207,13 +356,20 @@ def ok_thayer_zarojel_szetes(gy):
     return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 
+# B-jegyzet 1.: ha a „Septuaginta/LXX”-tól a mondatrész végéig (`.` `;` `)`) ige áll (használ / adja / visszaad), a mondat
+# teljes („a LXX ezt a X szóra használja”), nem a D19-ben javított csonka alak („a Septuaginta nagyon gyakran a קָרָא
+# szóra;”); az 5 ilyen találat bizonyított álpozitív. A csonka (ige nélküli) alak, a régi G1941 sz2, továbbra is találat.
+SZORA_RX = re.compile(r'(Septuaginta|LXX)(?![^.;)]*(?:használ|adja|visszaad))[^.;]{0,80}? szóra[;,.]')
+
+
 def ok_thayer_szora(gy):
-    """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”.
+    """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”, ige nélkül (a D19-ben javított G1941 sz2
+    szerkezete). Nem számít a teljes mondat, amelyben ige áll (`SZORA_RX`, B-jegyzet 1.).
 
     Ez a minta nem bizonyít önmagában fordítási hibát; a találatokat
     mondatszerkezet szerint kell ellenőrizni.
     """
-    rx = re.compile(r'(Septuaginta|LXX)[^.;]{0,80}? szóra[;,.]')
+    rx = SZORA_RX
     return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
 
 
@@ -330,20 +486,58 @@ OKOK = collections.OrderedDict([
 ])
 
 
+KIVETEL_TABLA = os.path.join('adat', 'hibaok_kivetel.tsv')
+
+
+def kivetelek(gy, ok_id):
+    """A kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93) kulcsai az adott okra: a nyers forrásban álló, szándékosan nem
+    javított találatok azonosítói (a számláló találat-azonosítójával pontosan egyezők). Hiányzó tábla: nincs kivétel."""
+    ut = os.path.join(gy, KIVETEL_TABLA)
+    if not os.path.isfile(ut):
+        return set()
+    sorok = tsv(ut)
+    if not sorok:
+        return set()
+    fej = sorok[0]
+    i_ok, i_k = fej.index('ok_id'), fej.index('kulcs')
+    return {s[i_k] for s in sorok[1:] if len(s) > i_k and s[i_ok] == ok_id}
+
+
+def kivetel_szetvalaszt(talalat, kulcsok):
+    """(fő találatok, kivételes találatok, elavult kivételkulcsok): a kivételes találat azonosítója pontosan egyezik egy
+    kivételkulccsal; az elavult kulcshoz nincs találat."""
+    fo = [t for t in talalat if t not in kulcsok]
+    kivett = [t for t in talalat if t in kulcsok]
+    elavult = sorted(set(kulcsok) - set(talalat))
+    return fo, kivett, elavult
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ok', choices=list(OKOK))
     ap.add_argument('--gyoker', default=ITT)
     ap.add_argument('--peldak', type=int, default=0)
     ap.add_argument('--lista', action='store_true')
+    ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
     a = ap.parse_args()
     if a.lista or not a.ok:
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
         return 0
-    talalat = OKOK[a.ok](os.path.abspath(a.gyoker))
+    global NYERS
+    NYERS = a.nyers
+    gy = os.path.abspath(a.gyoker)
+    talalat, kivett, elavult = kivetel_szetvalaszt(OKOK[a.ok](gy), kivetelek(gy, a.ok))
     for t in talalat[:a.peldak]:
         print('  ' + t)
+    if NORMALIZALO_ALLAPOT:
+        print(NORMALIZALO_ALLAPOT)
+    # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
+    print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
+    if elavult:
+        print('elavult kivétel: %d' % len(elavult))
+        for k in elavult[:a.peldak]:
+            print('  ' + k)
     print('%s: %d' % (a.ok, len(talalat)))
     print(len(talalat))
     return 0

@@ -3165,6 +3165,67 @@ Kézi, forrásolt crosswalk (B81). A SECE B28 a két szótár Strong-szintű meg
 
 A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrendszer, mint a B15 `entry_id` betűje; a kapcsolat a B15 alsor jelentése szerint áll, nem a Macula-betű szerint. Token-tanú nélküli, csak a SECE-definícióból következtetett sor `indok` mezője ezt kimondja (`Következtetés, token-tanú nélkül: …`).
 
+### 2.93 `hibaok_kivetel.tsv` — a hibaok számlálójának kivételei (F241-D20, 2026-12-12)
+
+**Kézi** tábla (DT-F241x, DT-F241aj). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
+javítás helye nem állapítható meg), de nem is álpozitívok: a számláló a fő értékből kiveszi őket, és **külön sorban** kiírja
+(`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat: `elavult kivétel: <n>`; mindkettő a záró szám
+előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kivétel **nem nulla**: amíg az oknak van kivétele, a
+`hibaokok.tsv` `allapot`-a `nyitott`, nem `kesz`. A bizonyított álpozitív (a szűkítés) nem ide, hanem a számlálóba kerül.
+
+| Oszlop | Tartalom |
+|---|---|
+| `ok_id` | a `hibaokok.tsv` egy sora (2.88) |
+| `kulcs` | a számláló találat-azonosítója pontosan, ahogy a kiírás adja (pl. `H0734` a `BDB-ZAROJEL`-nél, `H0303 Judges 1:37` a `BDB-KONYVFELOLDAS`-nál: a `strong` és a `forras_alak`) |
+| `indok` | mért indok: miért nem javítható (pl. a nyers angol BDB-szakasz is páratlan, a zárójelszámokkal; nincs egyedi javítási cél) |
+| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT-F241aj (F241-K43)`) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+Az első sor `#` megjegyzés. **Kulcs:** `ok_id` + `kulcs`. A kulcs pontos egyezést jelent; több azonos azonosítójú találat (a
+`BDB_KONYVFELOLDAS_csere.tsv` azonos `strong` + `forras_alak` sorai) egy kivételsorral esik ki. **Mit nem mér:** hogy a kivétel indoka
+igaz-e (a beíró felelőssége, a független ellenőr nézi); az elavult kivételt a számláló jelzi, de nem törli.
+
+### 2.94 `vers_nyelvtani_lista.tsv` és `vers_szabaly_pont.tsv` — a vers–jelentéspont „csak szabállyal” (F241-K45, DT-F241z, 2026-12-12)
+
+Két tábla, egy lépés. A szótári idézetből jövő hozzárendelés (`bdb_vers_jelentes.tsv` 2.29, `thayer_vers_jelentes.tsv` 2.35) **változatlan**;
+a szabály szerinti réteg külön táblában él, saját bizonyosságfajtával (`bizonyossag=szabaly`), és az olvasó külön felirattal mutatja
+(`szk.szabaly_nyelvtani`, `szk.szabaly_pont`). A lapgen nem olvassa (nincs az `lapgen_bemenetek.tsv`-ben); a `grammatikai_strongok.tsv`
+(2.7, B69) nem változik.
+
+**`vers_nyelvtani_lista.tsv`** — **kézi** lista: a vers-nézet nyelvtani szavai, amelyek szerepet és rövid glosszát kapnak, nem
+jelentéspontot (a plusz-felmérés mérő listája, 16 H + 28 G, a döntés szerint: a *kōl* H3605 benne, a *pānîm* H6440 csak elöljárós
+összetételben).
+
+| Oszlop | Tartalom |
+|---|---|
+| `nyelv` | `H` / `G` |
+| `strong` | Strong-szám |
+| `valtozat` | üres: feltétel nélküli sor; a H6440-nél az összetétel (`lifne`, `millifne`, `mipne`, `alpne`, `mealpne`), ezek sorait a `vers_szabaly_pont.tsv` jelöli |
+| `szerep`, `glossza` | olvasói szöveg (a szófaji szerep és a rövid magyar glossza) |
+| `forras` | `grammatikai_strongok.tsv` (onnan átvett szerep és glossza) vagy `kézi (DT-F241z)` |
+| `proveniencia` | `manual` |
+
+**`vers_szabaly_pont.tsv`** — **generált** (`eszkozok/vers_szabaly_pont.py --ts <dátum>`; kapu: `--ellenoriz`, bájtra azonos; mérés:
+`--meres`). Egy sor egy héber szóelőfordulás (Macula-token), amelyet egy szabály jelöl:
+
+| Oszlop | Tartalom |
+|---|---|
+| `nyelv`, `strong`, `karoli_vers`, `token` | a szóelőfordulás (a `token` a Macula `xml_id`-je) |
+| `alak` | a szó alakja (Macula) |
+| `szabaly` | `nyelvtani_panim` (szerep, nem jelentéspont) / `yhwh_elohim` / `yhwh_ani` / `yhwh_cebaot` / `wayhi` |
+| `valtozat` | a pānîm összetétele, ill. a wayhî időhatározójának fajtája (`alpha_beta`, `gamma_zeta`, `eta`, `theta`, `iota`, `kappa`) |
+| `szerep`, `glossza` | csak a `nyelvtani_panim` során (a listából) |
+| `pont_sorszam`, `szakasz`, `resz`, `utvonal` | a BDB-jelentéspont (`bdb_szakaszok.tsv` sorszáma; az útvonal a 2.29 alakjában) — a nyelvtani sornál üres |
+| `bizonyitek` | a fordulat, amelyet a jelentéspont **saját szövege idéz**; a szkript megáll, ha a pont szövegében nincs ott (DT914) |
+| `idezett` | `nem` / `biztos` / `ketes`: idézi-e a szótár a verset ennél a Strongnál (2.29); az olvasó a szabálypontot csak `nem`-nél mutatja |
+| `egyezik` | idézett versnél: a szabály pontja (a pānîmnál: a szócikk II. része) egyezik-e az idézettel (`igen` / `nem` / `masik`: a vers másik előfordulása) |
+| `bizonyossag` | mindig `szabaly` (nem idézet, nem „ellenőrizve”) |
+| `proveniencia` | `scope=<szabaly>:<strong> \| forras=eszkozok/vers_szabaly_pont.py (Macula_heber + bdb_szakaszok) \| ts=…` |
+
+A fejléc `#` sorai a bemenetek hash-ét adják. **Kulcs:** `token` + `szabaly`. **Nem jelöl:** a *malʾak YHWH* fordulatot (a BDB a 2. és
+a 3. pontban is idézi; mért egyezés az idézett verseken 70,2%), a H3068-at a *YHWH Cebáót*-ban (a H3068 szócikk a צָבָא szócikkre
+utal), a görög oldalon pontot. **Mit nem mér:** a csak szabállyal jelölt versek pontosságát (a mérce az idézett versekkel való egyezés).
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

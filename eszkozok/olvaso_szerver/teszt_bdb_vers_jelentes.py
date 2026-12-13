@@ -300,10 +300,11 @@ class Tabla(unittest.TestCase):
         self.assertEqual(V.orokles_tahot(h, 'H6215', lambda k, c, v: True, versek, osz), ('Abd', 1, 18))
 
     def test_forras_hiba_okkod(self):
-        # seed-100 M006: a forrás „Joel 1:4, 12”-t ír (a szó a Jón 1:4-ben áll): a tábla a forrást rögzíti, okkóddal
+        # seed-100 M006: a forrás „Joel 1:4, 12”-t ír (a szó a Jón 1:4-ben áll); F241-D20 (D20-KONYVFELOLDAS): a 2.31 kézi hivatkozás-javítása
+        # (Joel → Jón) a tábla versét javítja, az okkód a forrás hibáját és a javítást is jelzi
         i = {k: n for n, k in enumerate(V.FEJ)}
         x = sor(self.sorok, strong='H5591', poz='422')[0]
-        self.assertEqual((x[i['mt_vers']], x[i['okkod']], x[i['szurt']]), ('Jóel 1:4', 'forras_hiba', '0'))
+        self.assertEqual((x[i['mt_vers']], x[i['okkod']], x[i['szurt']]), ('Jón 1:4', 'forras_hiba,forras_javitas', '0'))
 
     def test_forras_javitas_kezi_sorbol(self):
         # DT381 (a): a 2.31 hivatkozas_kezi sora (H8034 „26:35” → 26:25) a feloldott verset javítja; a nyers a forrás alakja
@@ -637,7 +638,8 @@ class CsoportOszlop(unittest.TestCase):
     # (1186 sor / 79 Strong jelentéspontja; naplok/LXXBDB_vers_jelentes_diff.tsv): új érték
     # F240.L7: a 19 könyvfeloldás-javítás és a fejezet:vers-fallback (a vers → jelentés tábla): új érték
     # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
-    REGI_OSZLOPOK_SHA256 = '1ba8a6568c93950ba9aef62c85268c916617aa62f336218757044c62a6b86fa0'
+    # F241-D20 (D20-KONYVFELOLDAS): a 14 kézi hivatkozás-javítás (H0215, H1369, H1389, H2530, H3032, H3603, H3808, H4103, H4480, H5193, H5352, H5591, H6605, H7043) a tábla verseit és az okkódot változtatja: új érték
+    REGI_OSZLOPOK_SHA256 = 'ffc39ead39a203dc3be76268ec01f6b07536882f7562eab37b5eeba065c2e8c9'
 
     @classmethod
     def setUpClass(cls):

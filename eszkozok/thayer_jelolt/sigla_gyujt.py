@@ -42,7 +42,10 @@ FEJLEC = ['forrasalak', 'gyujtes', 'tipus', 'jelentes', 'magyar_alak', 'elofordu
           'allapot', 'besorolas_proveniencia', 'proveniencia']
 KEZI = ('tipus', 'jelentes', 'magyar_alak', 'allapot', 'besorolas_proveniencia')
 
-MINTA = ['Rec.', 'Lachmann', 'Tdf.', 'Tischendorf', 'Griesbach', 'Grsb.', 'Winers Grammar', "Winer's Grammar",
+MINTA = [  # F241-D20 K39 (DT-F241v, DT-F241ac): a 11 görög szerző az elején
+    'Aeschylus', 'Sophocles', 'Euripides', 'Diodorus', 'Aelian', 'Demosthenes', 'Aristophanes', 'Strabo',
+    'Theophrastus', 'Pindar', 'Hesiod',
+    'Rec.', 'Lachmann', 'Tdf.', 'Tischendorf', 'Griesbach', 'Grsb.', 'Winers Grammar', "Winer's Grammar",
          'Buttmann', 'Sept.', 'Vulg.', 'Apocr.', 'cf.', 'Cf.', 'i. e.', 'q. v.', 'Xenophon', 'Plato', 'Homer', 'Herodotus',
          'Thucydides', 'Josephus', 'Philo', 'Polybius', 'Plutarch', 'Lucian', 'Aristotle', 'Grimm', 'Schmidt', 'Meyer',
          'Lightfoot', 'Trench', 'Gesenius']

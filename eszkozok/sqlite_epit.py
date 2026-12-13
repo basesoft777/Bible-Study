@@ -166,7 +166,9 @@ KONKORDANCIA_ALTALANOS = [
 
 # Tovabbi indexek az altalanos tablakon (oszlopnev a TSV-fejlec azonosito-alakjaban). F99 M1: a gyokcsalad
 # (etym_cel -> oshl_id) feloldasa a szo-lapon oshl_id-n keres.
-ALTALANOS_TOVABBI_INDEX = {'oshl_lexikalis_index': ['oshl_id']}
+ALTALANOS_TOVABBI_INDEX = {'oshl_lexikalis_index': ['oshl_id'],
+                           # F241-K45: az olvasó Strong + vers szerint keres (a teszt_tervor teljes-olvasás kapuja)
+                           'vers_szabaly_pont': ['strong', 'karoli_vers']}
 
 # adat/ tabla, amelynek SAJAT licencek.tsv-sora van (nem projekt_adat); a tobbi adat/ tabla projekt_adat
 ADAT_LICENC = {'morf_kulcs_heber': ['morf_kulcs_heber'], 'morf_nyelv_aramai': ['morf_nyelv_aramai'],
@@ -179,7 +181,9 @@ ADAT_LICENC = {'morf_kulcs_heber': ['morf_kulcs_heber'], 'morf_nyelv_aramai': ['
                # is a listán van (F99-precedens); a fordítás maga projekt_adat
                'glosszak_heber_hu': ['TBESH', 'TAHOT', 'projekt_adat'],
                # F197: a Sefaria /api/words BDB-jelentésfájából (közkincs, DT631; a licencsor a BDB_rokon_irasok-é, ugyanez a forrás)
-               'bdb_jp_sefaria': ['BDB_rokon_irasok', 'projekt_adat']}
+               'bdb_jp_sefaria': ['BDB_rokon_irasok', 'projekt_adat'],
+               # F241-K45 (DT-F241z): a szabálypont a BDB jelentéspontjából és a Macula szóalakjaiból
+               'vers_szabaly_pont': ['BDB', 'Macula_heber', 'projekt_adat']}
 
 # a `lsj_forras_javitas` az `lsj` tábla építésébe olvad (F0.43), külön tábla nem lesz belőle (a db-sémát nem bővíti)
 ADAT_KIHAGYOTT = {'karoli_variancia', 'lsj_forras_javitas'}  # karoli_variancia: külön kezelve (származtatott licenc)
