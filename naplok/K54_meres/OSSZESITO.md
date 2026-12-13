@@ -37,3 +37,54 @@ Következmény: a teljesség a befagyasztott lapra nem mérhető (a hiba ott a r
 - **#1202** (`claude/f241-d23-generator`): a 8 új D23-ok (`adat/hibaokok_d23_jelolt.tsv`): SZAKASZLISTA-HIANY, HELYSZAM-ESETSZAM-EGYEZES, FUNKCIO-BEZART-MELYSEG, LAPON-BELUL-ELLENTMOND, KATEGORIA-NEM-LEXEMA-ELLENTMOND, UNIVERZALIS-ALLITAS-SABLON, BDB-ROVIDITES-MAGYARAZAT, VERSSZAM-ELIRAS-IDEZET; a main sorait nem érinti.
 - **`NotImplementedError`-os számláló:** a main hibaokok.tsv-ben nincs ilyen ok a mérhető körben (a `pontcim` és a `sece_homonim` számlálója a main-en `nyitott`, üres számmal, és #1198 amúgy is érinti).
 - Nem mérhető, nincs ismert forráshely: nem volt ilyen a mérhető okok között.
+
+---
+
+# Második kör (2026-12-13, a main `0a42e57b5`-n; a #1198 és #1202 beolvadása után)
+
+*Mérő: `szamlalo-ellenor` (Sonnet 5.5), 4 párhuzamos alágens, lapgen nélkül, seed 241. A friss lapkimenet: a D23-ág kapu-kimenete (`~/.pardes/helyszam/f241-d23-generator-e530f6_3cd6324c/lexikon/`, 2026-12-13 17:32, a #1198 merge utáni generátor; csak HAMART-001, ISTENTISZT-001, TEREMT-001); az ANTROP-001 a befagyasztott main-lap (régi generátor), ahol számít, jelölve. A `__friss` végű TSV az első kör azonos nevű mérésének ismétlése a friss kimeneten. A TSV-k mind lefutnak a `szamlalo_pontossag.py --meres`-szel; a validátor nem ismeri a „javítva” és „nem mérhető” állapotot, ezeket az `itelet` oszlopban `NEM IGAZOLT`, a `bizonyitek` elején szögletes zárójelben (`[JAVÍTVA-HELYES]`, `[NEM MÉRHETŐ]`) jelöljük.*
+
+**Első lelet:** a mai számlálók közül a pontosság n≥10 mintán a `sece_homonim` 7/15 = 47%, a `pontcim` 10/15 = 67% (a „hiba” rétegben 10/10, a „nyitott” rétegben 0/5 és 5 nem eldönthető), a THAYER-FORRAS-OCR 1/19 = 5%; teljességben a `gondolatjel_nem_jelentes` 0/4, a HELYSZAM-ESETSZAM-EGYEZES 0/1, a LAPON-BELUL-ELLENTMOND 0/2, a KAROLI-SZOTARI-ALAK 0/1 és a SECE-HOMONIM-ALSOR 0/1 (az ANTROP-001 551. sor, befagyasztott lap). A többi ok ismert helyei a friss kimeneten mind javítottak, ott a teljesség nem értelmezhető (0/0).
+
+## Okonkénti táblázat (mai számláló-érték, állapot, pontosság, teljesség)
+`n` = a pontosság mintája; `TELJ` = MEGTALÁLT/(MEGTALÁLT+ÁLNEGATÍV) az ismert helyekre; „javítva” = az ismert hely a friss kimeneten/adatban már nem hiba.
+
+| ok | számláló ma | állapot | pontosság (n; Wilson 95%) | teljesség | megjegyzés |
+|---|---|---|---|---|---|
+| BDB-KONYVFELOLDAS | 8 | nyitott | 8/8 = 100% (n=8, teljes; 0,68–1,00) | – | első kör; adat |
+| THAYER-FORRAS-OCR | 133 | nyitott | 1/19 = 5% (n=20; 0,01–0,25) | – | az „ismeretlen” ág 0/18; első kör |
+| THAYER-NEVALAK-ANGOL | 0 | kesz | – | nem értelmezhető: az ismert hely (HAMART-001 „Aiszkhülosz és Hérodotosz óta”) javított (n=1) | nyersen 533 az adatban; a `thayer_normalizalo` a fogyasztónál javít |
+| THAYER-ZAROJEL-SZETES | 0 | kesz | – | nem értelmezhető: ismert hely javított (n=1) | nyersen 177 |
+| THAYER-SZORA | 0 | kesz | – | nem értelmezhető: 2/2 hely javított (a befagyasztott lapon 0/2) | |
+| THAYER-IDEZOJEL-ANGOL | 0 | kesz | – | nem értelmezhető: ismert hely javított (n=1) | nyersen 779 |
+| BDB-ROVIDITES-NYERS | 0 | kesz | – | nem értelmezhető: 1/1 javított (a befagyasztott lapon 0/1) | |
+| BDB-ZAROJEL | 24 | nyitott | 24/24 = 100% (n=24, teljes; 0,86–1,00) | – | a 24-ből 23 forrás-eredetű páratlanság (az angol szakasz azonos irányban páratlan), csak H4955 fordítási veszteség; a DT1156 kivétel-feltétele ezekre teljesülne, a kivétellistán mégsem szerepelnek: tartalmi döntés (a mérce 23-ra változna) |
+| SECE-HEBER-BETUCSERE | 0 | nyitott (!) | – | nem mérhető: egyetlen független ismert hely (G2671 κατάρα) javított; a 55 további javított sor a számláló saját jelöltje, nem független | a `nyitott` állapot 0-s számlálóval: a 226 „nem eldönthető” sor nem ismert hibahely |
+| KAROLI-SZOTARI-ALAK | 0 | nyitott | – | 0/1 = 0% (n=1; 0,00–0,79): „fájdalmait → fájdalma” ma is áll (4.10, tábla 24646. sor) | `RAG_RX` csak ragvégű tövet keres; 4 másik hely javított; réteg: generátor/szótövező |
+| pontcim | 693 (jelölt-szám; hiba=155, nyitott=190) | nyitott | 10/15 = 67% (n=20; 0,42–0,85); „hiba” 10/10, „nyitott” 0/5 + 5 NEM ELDÖNTHETŐ | – | a hibaokok.tsv-ben tárolt 693 nem hibaszám; a nyitott rétegből a besorolás nem egyezik a független ítélettel |
+| sece_homonim | 82 (jelöltek=131, nyitott=13) | nyitott | 7/15 = 47% (n=20; 0,25–0,70); a 13 nyitottból 3/8 | – | álpozitív-osztályok: szinonim érzékek, tulajdonnévi alsor, szótő-egyeztetési műtermék |
+| SECE-HOMONIM-G1311-H2254 | 0 | kesz | – | nem értelmezhető: javított (HAMART-001 1209. sor „elpusztítani”; a befagyasztott lapon 0/1) | |
+| SECE-HOMONIM-ALSOR | 0 | kesz | – | 0/1 (ANTROP-001 551., befagyasztott lap; n=1) ; a HAMART négy régi helye javított | a `--lap-kimenet` a 4 lapos előnézettel `RuntimeError`-ral leáll („G0172–H0441 sor nem található”); lap-mérésre nem alkalmas, javaslat: csak a `SECE_ALSOR_REFERENCIA` öt párján fusson |
+| szotari_jel | 0 | kesz | – | nem mérhető: nincs ismert forráshely (a K48 80 tételes mintája 0 hibát talált) | a lapokon 11 nyers szigla áll, de forráshű jelek, a megjelenítés oldja fel |
+| gondolatjel_nem_jelentes | 0 | kesz | – | 0/4 = 0% (n=4; 0,00–0,49) | a K47 78 kézzel N-ítéletű sorából 74-nél ma nincs nem-jelentés; 4 sornál van, és a számláló nem látja (H1895\|3, H1854\|7, H1931\|7, H2015\|22); a 4 sor lapon való megjelenése nem igazolt |
+| SZAKASZLISTA-HIANY | 0 | kesz | – | nem értelmezhető: 11/11 ismert hely javított | D23 |
+| HELYSZAM-ESETSZAM-EGYEZES | 0 | kesz | – | 0/1 = 0% (n=12 ismert hely, 11 javított; 0,00–0,79) | hiányzó minta: a 4.10 „N helyéből” és a 4.5 „N helyén” alak (adámá 15 vs 10, chámász 13 vs 12, árar 6 vs 4, sáchat 8 vs 7); réteg: generátor |
+| FUNKCIO-BEZART-MELYSEG | 0 | kesz | – | nem értelmezhető: 5/5 javított | |
+| LAPON-BELUL-ELLENTMOND | 1 | nyitott | 0/1 = 0% (n=1; 0,00–0,79): TEREMT:896 álpozitív (a Thayer-szócikk maga nevez két használatot) | 0/2 (n=6 ismert hely, 3 javított, 1 nem igazolt; 0,00–0,66) | hiányzik: HAMART 486 és 457 mérce-hely ütközés (kézi próza ill. adat); a „két jelentés × számozatlan szócikk” feltétel szűkítendő |
+| KATEGORIA-NEM-LEXEMA-ELLENTMOND | 0 | kesz | – | nem értelmezhető: 5/5 javított (fenntartás: HAMART 1289. sor szigorú olvasatban maradék) | |
+| UNIVERZALIS-ALLITAS-SABLON | 0 | kesz | – | nem értelmezhető: 8/8 javított | |
+| BDB-ROVIDITES-MAGYARAZAT | 0 | kesz | – | nem értelmezhető: 2/2 javított | |
+| VERSSZAM-ELIRAS-IDEZET | 3 | nyitott | 2/2 = 100% (n=3 számláló-találat, 1 NEM ELDÖNTHETŐ; 0,34–1,00) | a TSV-ben nincs MEGTALÁLT sor, a teljesség nem képezhető (n=5 ismert hely: 4 javított, 1 = a számláló saját találata HAMART:1442, ezt a pontosság VALÓDI-ja számolja) | a két VALÓDI egy gyökér: H0423 „24:11” (a TAHOT-ban csak 24:41); réteg: adat |
+
+*(Az első kör részletei fent; az első kör ugyanazon okainak ismétlése a `__friss` TSV-kben.)*
+
+## Kihagyott / nem mérhető
+- **`NotImplementedError`-os számláló:** nincs; a `pontcim` és a `sece_homonim` számlálója ma már megvalósított.
+- **Nem mérhető teljesség:** szotari_jel (nincs ismert forráshely), SECE-HEBER-BETUCSERE (nincs független ismert fennálló hely). A `sece_homonim_alsor` lap-hatása a 4 lapos előnézeten nem mérhető.
+- **A hibaokok.tsv-hez nem nyúltunk** (a D23-gazda írja).
+
+## A kapunak szánt megállapítások (tartalmi döntés a szerkesztőnek/integrátornak)
+1. **`kesz` ok, amelynek minden ismert helye javított:** a K54 „kesz ok találat nélkül: a teljesseg kötelező” szabály ezt hibának venné, pedig a teljesség 0/0. A kapunak vagy `JAVÍTVA-HELYES` ítéletet kell fogadnia (a mérő itt `NEM IGAZOLT` + `[JAVÍTVA-HELYES]` előtaggal jelöl), vagy a csupa-javított okot elfogadni.
+2. **A számlálók nem olvassák a `lexikon/` lapokat alapértelmezetten** (az első kör lelete); a `--lap-kimenet` hiányában a lap-oszlop üres. A kapu mérje a számlálót lap-kimenettel.
+3. **`nyitott` állapot 0-s számlálóval** (SECE-HEBER-BETUCSERE, KAROLI-SZOTARI-ALAK): az állapot és a számláló nem egyezik; a KAROLI-nál a számláló álnegatív.
+4. **A 693 (pontcim) jelölt-szám, nem hibaszám;** a `hibaokok.tsv` `utana` mezője félrevezető a K54-mérés szempontjából.
