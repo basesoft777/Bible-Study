@@ -19,6 +19,7 @@
 - a session modellje és minimális ablaka szerepenként (a szerkesztő, 2026-12-13) → `eszkozok/modell_szerepek.json` (az egy hely); gép: a `start_session` előtti hook `eszkozok/modell_szerep_or.py` (teszt: `eszkozok/teszt_modell_szerep_or.py`);
 - munkamenet-szintű szabály → `CLAUDE.md`; brief-, jelentés- és helyőrző-szabály → `BRIEF_SABLON.md`;
 - döntés → `DONTESEK.md` (a döntés, nem a szabály teljes szövege);
+- session-üzenet az orkesztrátornak (első szó `ÁLLAPOT:`/`KÉSZ:`/`KÉRDÉS:`, 2/2/6 sor; a szerkesztő, 2026-12-13) → `MUNKAMENET.md` „Koordinációs munkafolyamat”, indok: `CSAPDAK.md` „Üzenetforgalom” (gépi kapu nincs);
 - a szerkesztő szó szerinti mondata nem rövidíthető, a tanulságfájlban sem → `CSAPDAK.md` „A szerkesztő mondata nem rövidíthető”, gép: E50;
 - új dataset, licenc → `Rendszerfejlesztesi_playbook.md` 2. pont; rendszer-átalakítás → `ATALAKITASI_TERV.md.md` (fázisok: 6. szakasz).
 
@@ -223,3 +224,17 @@ kereshetőségét: a `--grep="betöltés"` nem találja meg a „betoltes"-t.
 - A `naplok` és a `study` cél **nem élesíthető**: csak a `--kimenet` könyvtár alá termel próbát, `--ellenoriz`-nél PIROS marad.
 - A ⭐ 3+ küszöb-számítás a `general.py`-ban él (`fo_elofordulas_csoportok()` + `render_naplo_kuszob()`), nem a `gate.py`-ban
   és nem a `lekerdez.py`-ban. A küszöb-összevetést és a kilépési kódot a `kuszob.py` adja (F8.4).
+
+## Agent Teams a desktop appban (mérés, 2026-12-12)
+
+*Szabály: `MUNKAMENET.md` „Koordinációs munkafolyamat (F296)”.*
+
+**Mért (2026-12-12).** A desktop app (Code fül, helyben és SSH-n is) a Claude Code-ot vezérelt módban indítja (`--input-format stream-json --output-format stream-json`); a dokumentáció szerint „Agent teams … are available in the CLI, not in Desktop.” (https://code.claude.com/docs/en/desktop.md, „What's not available in Desktop”), és „Spawning teammates also requires an interactive session. In non-interactive mode with the `-p` flag, including Agent SDK sessions, Claude doesn't spawn teammates, and a subagent that Claude names runs as an ordinary subagent even with agent teams enabled.” (https://code.claude.com/docs/en/agent-teams.md). Próba: a desktopból indított VPS-sessionben a `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` élt, de csapat nem jött létre; a névvel indított tagok közönséges háttér-alágensként futottak, egymásnak és a vezetőnek üzenni tudtak. A VPS terminálján interaktívan indított CLI-ben a csapat létrejött (`~/.claude/teams/<session>/config.json`, a tagok be- és kiléptek, a leállítás elfogadva), de a tagok in-process futottak (`"backendType": "in-process"`); külön folyamathoz a tmux-os `teammateMode` kell (nem próbálva). A terminálban futó CLI-sessionnel a desktopos integrátor nem tud üzenetet váltani. Következmény: a desktop-sessionökben a „Team” a vezető névvel indított, egymásnak üzenő alágenseit jelenti (könnyített mód); valódi Agent Teams csak terminálban, interaktív CLI-ben, és akkor az integrátorral az egyeztetés csak repófájlon át megy. A Teams-funkciót a közös `.claude/settings.json`-ba továbbra se kapcsold be.
+
+## Üzenetforgalom
+
+*Szabály: `MUNKAMENET.md` „Koordinációs munkafolyamat”, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”.*
+
+**Mért kár (2026-12-13).** Az előd orkesztrátor kontextusa 15 és 19 óra között óránként kb. 14 ezer, 19 órától óránként kb. 120 ezer tokennel nőtt (489 → 727 ezer két óra alatt; tömörítés nem volt; az átirat usage-mezőiből). 19:00 után a forrás fele a beérkező szöveg volt: 31 alágens-jelentés (kb. 68 ezer karakter), 60 app-állapotblokk (kb. 46 ezer), a gazdák 15 üzenete átlagosan kb. 1600 karakterrel (24 ezer); a nyers eszközkimenet csak kb. 10%. A szerkesztő tömörségi kérése (D27) csak a döntésnaplóban állt, a gazdák nem olvasták.
+
+**Szabály:** `MUNKAMENET.md` „Koordinációs munkafolyamat”, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”.
