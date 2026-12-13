@@ -155,22 +155,73 @@ def _zarojelben_van(szoveg, poz):
     return False
 
 
+# A gondolatjel utáni jelölt kivágása: a gondolatjel utáni szakaszszám-jel („1 ”, „1. a. ”) ugorható; a jelölt az első
+# olyan elemnél ér véget, amely már nem a magyar meghatározás: írásjel (`; ( . : [`), kettős csillag, ` = `, újabb
+# gondolatjel, `+`, héber betű, számjegy vagy igehely (könyvrövidítés + szám). A kivágott jelölt záró csonka tagja
+# (vonatkozó névmás, „rendszerint …”, „abszolút használatban”, „a személy tárgyesetét +”) vesszőnél elmarad.
+_GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*(?=[a-záéíóöőúüű]|-[a-záéíóöőúüű])')
+_GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d֐-׿יִ-ﭏ])|\s[—–]\s|\s\+|[֐-׿יִ-ﭏ]|\d|'
+                     r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
+_GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'főleg', 'többnyire', 'tárgya',
+                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'azaz', 'szó', 'mindig', 'gyakran', 'néha'))
+_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$')
+_GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'a', 'az', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
+                           'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé'))
+
+
+_GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
+
+
+def _gj_jelolt(hu, m):
+    """A `_GJ_KEZDET` találat utáni jelölt a végjelig, a csonka záró tagok nélkül. Ha a jelöltet kettőspont zárja, és az
+    csak használati leírás („emberről:”, „szó szerint:”, „átvitt értelemben:”), a meghatározás a kettőspont után áll."""
+    r = hu[m.end():]
+    if re.match(r'[^;(.:\[]*?\s\*{0,2}=\s+[A-ZÁÉÍÓÖŐÚÜŰ]', r) and not re.search(r'[֐-׿יִ-ﭏ]', r[:r.find('=')]):
+        return ''                              # „zúgolódik = Niph`al”: utalás törzsnévre, nem meghatározás
+    for _ in range(2):
+        v = _GJ_VEG.search(r)
+        g = r[:v.start()] if v else r
+        g = re.sub(r'\s+', ' ', g.replace('**=', '=')).strip(' ,=')
+        if v and r[v.start()] == ':' and _GJ_LEIRO.search(g) and len(g.split()) <= 3:
+            r = r[v.end():].lstrip()
+            continue
+        break
+    tagok = [t.strip() for t in g.split(',')]
+    for n, t in enumerate(tagok):
+        if n and (t.split(' ')[0].lower() in _GJ_CSONK_TAG or not t or _GJ_NEM_JELENTES.search(t)):
+            tagok = tagok[:n]
+            break
+    if v and r[v.start():].lstrip().startswith('+') and len(tagok) > 1:
+        tagok = tagok[:-1]                      # „a személy tárgyesetét + בְּ”: a „+” előtti tag csonka
+    while len(tagok) > 1 and re.search(r'^(?:a |az )?(?:személy |dolog )?tárgy', tagok[-1]):
+        tagok.pop()                             # a záró szintaktikai megjegyzés („, tárgyesettel”) nem a jelentés
+    g = ', '.join(tagok)
+    g = _GJ_ZARO_SZO.sub('', g).strip(' ,')
+    if _GJ_LEIRO.search(g) and len(g.split()) <= 3 and ',' not in g:
+        return ''                              # a használati leírás („titokról”, „szó szerint”) nem jelentés
+    return g
+
+
 def gondolatjel_utani_glossza(hu):
     """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
     nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
-    (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None."""
+    (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None. A jelölt kivágása: `_gj_jelolt`."""
     def jo(g):
         return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
-                and g.lower() not in _NEM_JELENTES and not _GJ_NEM_JELENTES.search(g)
+                and g.lower() not in _NEM_JELENTES and g.split(' ')[0].lower() not in _GJ_KULSO_SZO
+                and not _GJ_NEM_JELENTES.search(g)
                 and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
-    for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
+    for m in _GJ_KEZDET.finditer(hu or ''):
         # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
         # szakasz jelentését vezeti be (F241-D20, DT-F241tmk)
         # csak a lezárt pár számít: a soha be nem zárt nyitó zárójel (OCR-zaj: „לוֺ(בּוֺׅ”) nem zár körbe semmit (H7378/4)
         if _zarojelben_van(hu or '', m.start()):
             continue
-        if jo(m.group(1).strip(' ,')):
-            return m.group(1).strip(' ,')
+        if re.search(r'\b(?:és|vagy)\s*$', (hu or '')[:m.start()]):
+            continue                              # „és — uralkodott helyette”: a mondatközi gondolatjel idézett fordítás része
+        g = _gj_jelolt(hu, m)
+        if jo(g):
+            return g
     m = re.search(r'^\S+:\s+([a-záéíóöőúüű][^;(.:]*?)(?=,\s*(?:perfectum|imperfectum|participium|infinitivus)|[;(.:]|$)',
                   hu or '')
     g = m.group(1).strip(' ,') if m else ''
