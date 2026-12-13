@@ -88,6 +88,15 @@ class Yhwh(unittest.TestCase):
         ki = futtat(szo('a!1', sor('צְבָא', 'צָבָא', 'H6635', 'Ncbsc')))            # „serege”: egyes szám, nem a név
         self.assertEqual(ki, [])
 
+    def test_yhwh_elohim_cebaot_nem_jelol(self):
+        # Zsolt 59:6, 80:5, 80:20, 84:9: יהוה אֱלֹהִים צְבָאוֹת — a BDB a H6635 4.c-ben idézi; sem a H3068, sem a H6635 nem kap szabálysort
+        for alak in ('אֱלֹהִים', 'אֱלֹהֵי'):
+            ki = futtat(szo('a!1', sor('יְהוָה', 'יהוה', 'H3068', 'Np')), szo('a!2', sor(alak, 'אֱלֹהִים', 'H0430', 'Ncmpa')),
+                        szo('a!3', sor('צְבָאוֹת', 'צָבָא', 'H6635', 'Ncbpa')))
+            self.assertEqual([d for d in ki if d['strong'] == 'H3068'], [], alak)
+        # a határ: szuffixumos alak után nem áll H6635, a szabály továbbra is jelöl
+        self.assertEqual(self.elohim('אֱלֹהֶיךָ')[0]['utvonal'], '-/1/a')
+
     def test_malak_nem_jelol(self):
         ki = futtat(szo('a!1', sor('מַלְאַךְ', 'מַלְאָךְ', 'H4397', 'Ncmsc')), szo('a!2', sor('יְהוָה', 'יהוה', 'H3068', 'Np')))
         self.assertEqual([d for d in ki if d['strong'] == 'H4397'], [])

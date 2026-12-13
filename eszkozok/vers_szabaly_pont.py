@@ -284,7 +284,10 @@ def jelol(versek, pontok, lista):
             if 'H3068' in st:
                 ani = j > 0 and 'H0589' in strongok(szavak[j - 1])
                 # אֲנִי יהוה אֱלֹהֵיכֶם: a BDB a II.2-be sorolja (a mért eltérés 29 idézett versben), nem a II.1-be
-                if not ani and j + 1 < len(szavak) and 'H0430' in strongok(szavak[j + 1]):
+                # יהוה אֱלֹהִים צְבָאוֹת („YHWH Elohim Cebaót”, Zsolt 59:6, 80:5, 80:20, 84:9): a BDB a H6635 4.c-ben idézi, nem a H3068 II.1.h-ban
+                # (a vak minta hibája, seed=213; az integrátor döntése 2026-12-13): a H0430 után közvetlenül H6635 álló sor nem jelölt
+                cebaot_kovet = j + 2 < len(szavak) and 'H6635' in strongok(szavak[j + 2])
+                if not ani and not cebaot_kovet and j + 1 < len(szavak) and 'H0430' in strongok(szavak[j + 1]):
                     n = szavak[j + 1]
                     i = sor_index(n, 'H0430')
                     alak = szuffixumos_mgh(n, i)
