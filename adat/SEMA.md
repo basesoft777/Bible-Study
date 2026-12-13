@@ -3339,9 +3339,9 @@ E52 kapu a fejlécből ismeri fel.
 Az első sor `#` megjegyzés lehet; a fejléc az első nem megjegyzés sor. **Kulcs:** `id`. **Betöltő:** `eszkozok/lapgen/regresszio.py`
 `engedelyek_betolt` (két séma; az újban a sor `ok` kulcsa az `ok_id`). **Kapu: E52** (`eszkozok/ellenorzes/szabalyok.py`
 `e52_engedely_sema`; a `futtat.py`-on át a `push_elott.py` és a CI is futtatja): a fejléc a régi vagy pontosan az új séma;
-az újban a mezőszám, az `id` egyedisége, a `kotes` (`minta`/`ok`), az `ok_id` FK, az `elvart_db`, a `dontes_ref` és a
-proveniencia alakja. **Kiadás:** a `/kiadas` és az összevont C5 lépése `python eszkozok/lapgen/regresszio.py --id HAMART-001
---teljes --mod kiadas`; elvárt eredmény: 0 engedély nélküli sor. Teszt: `eszkozok/ellenorzes/tesztek/test_szabalyok.py`
+az újban a mezőszám, az `id` egyedisége, a `fajl` (`TUDOMANYOS`/`KIZARASOK`), a `kotes` (`minta`/`ok`), az `ok_id` FK, az `elvart_db`
+(ASCII számjegyek), a `regi`/`uj` reguláris kifejezés fordíthatósága, a `dontes_ref` és a proveniencia alakja. **Kiadás:** a `/kiadas` és az összevont C5 lépése `python eszkozok/lapgen/regresszio.py --id HAMART-001
+--uj <a friss lap könyvtára> --teljes --mod kiadas`; elvárt eredmény: 0 engedély nélküli sor. Teszt: `eszkozok/ellenorzes/tesztek/test_szabalyok.py`
 (`E52Teszt`), `eszkozok/lapgen/tesztek/teszt_regresszio.py`.
 
 ## 3. Integritási szabályok

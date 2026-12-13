@@ -3626,6 +3626,13 @@ class E52Teszt(unittest.TestCase):
         self.assertIn('dontes_ref', self._fut(self.JO[:8] + ('',) + self.JO[9:])[0].reszlet)
         self.assertIn('proveniencia', self._fut(self.JO[:9] + ('ellenőrizve',))[0].reszlet)
 
+    def test_regex_unicode_szamjegy_es_fajl_bukik(self):
+        self.assertIn('reguláris', self._fut(self.JO[:5] + ('(', '*') + self.JO[7:])[0].reszlet)
+        self.assertIn('reguláris', self._fut(self.JO[:4] + ('minta', '[', 'x') + self.JO[7:])[0].reszlet)
+        self.assertIn('elvart_db', self._fut(self.JO[:7] + ('²',) + self.JO[8:])[0].reszlet)
+        self.assertIn('`fajl`', self._fut(('E1', 'LAP') + self.JO[2:])[0].reszlet)
+        self.assertEqual(self._fut(self.JO[:5] + ('-', '*') + self.JO[7:]), [])
+
     def test_ismetlodo_id_bukik(self):
         ki = self._fut(self.JO, self.JO)
         self.assertEqual(len(ki), 1)

@@ -4566,6 +4566,7 @@ E52_ENGEDELY = 'naplok/F218_elteres_engedely.tsv'
 E52_REGI_FEJLEC = ('id', 'fajl', 'szakasz', 'mechanizmus', 'kotes', 'regi', 'uj', 'elvart_db', 'ok')
 E52_UJ_FEJLEC = ('id', 'fajl', 'szakasz', 'ok_id', 'kotes', 'regi', 'uj', 'elvart_db', 'dontes_ref', 'proveniencia')
 E52_UJ_KOTESEK = ('minta', 'ok')
+E52_NEZETEK = ('TUDOMANYOS', 'KIZARASOK')
 E52_PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 
 
@@ -4616,8 +4617,17 @@ def e52_engedely_sema(root=None):
             hiba(n, 'hiányzik vagy üres a %s: az `ok_id` FK nem ellenőrizhető (%s)' % (FK.HIBAOKOK, m['id']))
         elif m['ok_id'] not in okok:
             hiba(n, 'ismeretlen `ok_id` %r (%s): nincs a %s-ben' % (m['ok_id'], m['id'], FK.HIBAOKOK))
-        if not (m['elvart_db'].isdigit()):
+        if not re.fullmatch(r'[0-9]+', m['elvart_db']):
             hiba(n, 'az `elvart_db` nemnegatív egész kell legyen, nem %r (%s)' % (m['elvart_db'], m['id']))
+        if m['fajl'] not in E52_NEZETEK:
+            hiba(n, 'a `fajl` csak %s lehet, nem %r (%s)' % (' vagy '.join(E52_NEZETEK), m['fajl'], m['id']))
+        for oldal in (('regi', 'uj') if m['kotes'] == 'ok' else ('regi',)):
+            if m['kotes'] == 'ok' and m[oldal] in ('*', '-'):
+                continue
+            try:
+                re.compile(m[oldal])
+            except re.error as e:
+                hiba(n, 'a `%s` nem érvényes reguláris kifejezés (%s): %s' % (oldal, m['id'], e))
         if not m['dontes_ref'].strip():
             hiba(n, 'a `dontes_ref` üres (%s): az engedély döntéshez kötött' % m['id'])
         if not E52_PROVENIENCIA_RX.match(m['proveniencia']):
