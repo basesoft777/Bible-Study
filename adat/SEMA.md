@@ -3167,7 +3167,7 @@ A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrends
 
 ### 2.93 `hibaok_kivetel.tsv` — a hibaok számlálójának kivételei (F241-D20, 2026-12-12)
 
-**Kézi** tábla (DT-F241x, DT-F241aj). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
+**Kézi** tábla (DT1155, DT1156). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
 javítás helye nem állapítható meg), de nem is álpozitívok: a számláló a fő értékből kiveszi őket, és **külön sorban** kiírja
 (`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat: `elavult kivétel: <n>`; mindkettő a záró szám
 előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kivétel **nem nulla**: amíg az oknak van kivétele, a
@@ -3178,14 +3178,14 @@ előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kiv
 | `ok_id` | a `hibaokok.tsv` egy sora (2.88) |
 | `kulcs` | a számláló találat-azonosítója pontosan, ahogy a kiírás adja (pl. `H0734` a `BDB-ZAROJEL`-nél, `H0303 Judges 1:37` a `BDB-KONYVFELOLDAS`-nál: a `strong` és a `forras_alak`) |
 | `indok` | mért indok: miért nem javítható (pl. a nyers angol BDB-szakasz is páratlan, a zárójelszámokkal; nincs egyedi javítási cél) |
-| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT-F241aj (F241-K43)`) |
+| `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT1156 (F241-K43)`) |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
 Az első sor `#` megjegyzés. **Kulcs:** `ok_id` + `kulcs`. A kulcs pontos egyezést jelent; több azonos azonosítójú találat (a
 `BDB_KONYVFELOLDAS_csere.tsv` azonos `strong` + `forras_alak` sorai) egy kivételsorral esik ki. **Mit nem mér:** hogy a kivétel indoka
 igaz-e (a beíró felelőssége, a független ellenőr nézi); az elavult kivételt a számláló jelzi, de nem törli.
 
-### 2.94 `vers_nyelvtani_lista.tsv` és `vers_szabaly_pont.tsv` — a vers–jelentéspont „csak szabállyal” (F241-K45, DT-F241z, 2026-12-12)
+### 2.94 `vers_nyelvtani_lista.tsv` és `vers_szabaly_pont.tsv` — a vers–jelentéspont „csak szabállyal” (F241-K45, DT1157, 2026-12-12)
 
 Két tábla, egy lépés. A szótári idézetből jövő hozzárendelés (`bdb_vers_jelentes.tsv` 2.29, `thayer_vers_jelentes.tsv` 2.35) **változatlan**;
 a szabály szerinti réteg külön táblában él, saját bizonyosságfajtával (`bizonyossag=szabaly`), és az olvasó külön felirattal mutatja
@@ -3202,7 +3202,7 @@ jelentéspontot (a plusz-felmérés mérő listája, 16 H + 28 G, a döntés sze
 | `strong` | Strong-szám |
 | `valtozat` | üres: feltétel nélküli sor; a H6440-nél az összetétel (`lifne`, `millifne`, `mipne`, `alpne`, `mealpne`), ezek sorait a `vers_szabaly_pont.tsv` jelöli |
 | `szerep`, `glossza` | olvasói szöveg (a szófaji szerep és a rövid magyar glossza) |
-| `forras` | `grammatikai_strongok.tsv` (onnan átvett szerep és glossza) vagy `kézi (DT-F241z)` |
+| `forras` | `grammatikai_strongok.tsv` (onnan átvett szerep és glossza) vagy `kézi (DT1157)` |
 | `proveniencia` | `manual` |
 
 **`vers_szabaly_pont.tsv`** — **generált** (`eszkozok/vers_szabaly_pont.py --ts <dátum>`; kapu: `--ellenoriz`, bájtra azonos; mérés:

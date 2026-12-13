@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "afc0c5e83"
+   "commit": "413f3a9c6"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6779,6 +6779,166 @@
      "🟢"
     ],
     "sor": 1078
+   },
+   {
+    "id": "DT1151",
+    "feladat": "A Thayer magyar szövegének fordított héber szórendje és betű-OCR hibái B78-sorral (F241-K40; F241-D20 Thayer–BDB kör; 2026-12-12)",
+    "kerdes": "A THAYER-FORRAS-OCR ok (a számláló 283 a bizonyított álpozitívok nélkül) valódi hibái: a nyers `Thayer.lexicon` a héber szavakat vizuális, fordított sorrendben tárolja, és ez az angol szakasztáblán át a magyar fordításba is átment (135 futam, pl. G2288 sz3 `יוּמָת מות`, 2Móz 21:17), továbbá 13 betű-OCR hely (pl. G1286 `הִפְחִיר` a `הִפְחִיד` helyett). Javuljon-e a magyar szöveg?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1079
+   },
+   {
+    "id": "DT1152",
+    "feladat": "THAYER-SZORA: a 13 ige nélküli „… szóra” mondat javítása (F241-K41; 2026-12-12)",
+    "kerdes": "A 13 ige nélküli „a Septuaginta … a X szóra” mondat a D19-ben javított G1941 sz2 szerkezete; javuljon-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1080
+   },
+   {
+    "id": "DT1153",
+    "feladat": "A Thayer görög szerzőneveinek magyar alakja (F241-K39; 2026-12-12)",
+    "kerdes": "Mi a 11 hiányzó görög szerző magyar alakja a lapon?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1081
+   },
+   {
+    "id": "DT1154",
+    "feladat": "A Thayer elárvult „>” jele (F241-K42; 2026-12-12)",
+    "kerdes": "Az elárvult „>” jel (a nyitó „<” a digitalizáláskor elveszett) törlődjön vagy jelölve maradjon?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1082
+   },
+   {
+    "id": "DT1155",
+    "feladat": "BDB-KONYVFELOLDAS: a gyenge jelöltek és a javíthatatlan hivatkozások (F241-K44; 2026-12-12)",
+    "kerdes": "A 8 gyenge Strong-próbájú egyedi jelölt cseréje elfogadható-e, és mi legyen a 275 egyértelmű javítás nélküli hibás hivatkozással?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1083
+   },
+   {
+    "id": "DT1156",
+    "feladat": "BDB-ZAROJEL: forrásbeli páratlan zárójel és fordítási veszteség (F241-K43; 2026-12-12)",
+    "kerdes": "A forrásban is páratlan zárójelek és a fordítási veszteségek kezelése.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1084
+   },
+   {
+    "id": "DT1157",
+    "feladat": "A vers–jelentéspont „csak szabállyal” lépése (F241-K45; 2026-12-12)",
+    "kerdes": "Induljon-e a plusz-felmérés „csak szabállyal” lépése, és mi számít nyelvtani szónak?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1085
+   },
+   {
+    "id": "DT1158",
+    "feladat": "A Thayer idézőjele magyar „…” (F241-K46; 2026-12-12; felülírja a DT537 (a) pontját)",
+    "kerdes": "„A Thayer '…' idézetei magyar „…” idézőjelet kapjanak, felülírva a DT537-et?”",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1086
+   },
+   {
+    "id": "DT1159",
+    "feladat": "A Thayer-normalizáló és a glossza-kinyerés (F241-D20; 2026-12-12)",
+    "kerdes": "A „…”-ra cserélt Thayer-idézetet a `szotari_glossza` glosszának venné (196 szakasz, köztük angol szövegek): kell-e nyelvszűrő?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1087
+   },
+   {
+    "id": "DT1160",
+    "feladat": "Ailianosz, Sztrabón, Pindarosz mindenhol (F241-D20, a DT1153 pontosítása; 2026-12-12)",
+    "kerdes": "A meglévő magyar Thayer-szöveg régi alakjai (Aelianus 98, Strabó/Strabón, Pindaros) is cserélődjenek-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1088
+   },
+   {
+    "id": "DT1161",
+    "feladat": "Belső idézőjel a Thayer-szövegben (F241-D20; 2026-12-12)",
+    "kerdes": "A „…”-n belüli idézet alakja?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1089
+   },
+   {
+    "id": "DT1162",
+    "feladat": "A Thayer kétes idézőjelei (F241-D20; 2026-12-12)",
+    "kerdes": "A 41 kétes (pár nélküli) jel és a 2 ʿayin-pár kapjon-e B78-sort?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1090
+   },
+   {
+    "id": "DT1163",
+    "feladat": "A Thayer-normalizáló és az olvasó-szerver (F241-D20; 2026-12-12)",
+    "kerdes": "Az olvasó-szerver kapja-e a normalizált szöveget?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1091
+   },
+   {
+    "id": "DT1164",
+    "feladat": "A K45 két olvasói felirata és a DT914 szűk kivétele (F241-D20; 2026-12-12)",
+    "kerdes": "Mehet-e a „csak szabállyal” réteg két felirata (`szk.szabaly_nyelvtani`, `szk.szabaly_pont`, `eszkozok/olvaso_szerver/konfig/feliratok.tsv` 16–17. sor) a mai szövegével, és mi a viszonya a DT914-hez („jelentéspontot idézet nélkül nem jelölünk”)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1092
+   },
+   {
+    "id": "DT1165",
+    "feladat": "BDB-KONYVFELOLDAS: a 34 maradék javítása és szűkítése (F241-D20; 2026-12-13)",
+    "kerdes": "A 34 maradékból 16 hivatkozás javítható idézet- és számozásegyezéssel (nem Strong-próbával), 12 bizonyított álpozitív (8 általános szabállyal leválasztható), 6 nem eldönthető. Mi menjen be?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1093
+   },
+   {
+    "id": "DT1166",
+    "feladat": "BDB-KONYVFELOLDAS: a független visszakövetés eredménye a 6 glossza-alapú soron (F241-D20; 2026-12-13)",
+    "kerdes": "A 6 glossza-alapú sor (H1369, H1389, H5193, H5462, H5591, H7043) független visszakövetése (Sonnet, `szamlalo-ellenor` módszer): 6 VALÓDI, de a H5462 (Préd 12:14 → 12:4) gyenge: a Prédikátorban egyetlen H5462-token van, a szócikk a 12:4-et máshol nem idézi, láncolt szomszéd nincs. Maradjon bent?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1094
    }
   ],
   "javasolt": [],
