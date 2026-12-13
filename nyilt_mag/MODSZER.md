@@ -1,6 +1,6 @@
 # Módszer — a motívum-adatmag
 
-*Logosz-lexikon — nyílt adatmag · adatállapot: 2026-11-23 · DOI: 10.5281/zenodo.24141612*
+*Logosz-lexikon — nyílt adatmag · adatállapot: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
 
 ## 1. Mi ez az adatkészlet
 
@@ -52,7 +52,7 @@ használja. A nyílt adatmag maga nem tartalmaz kereszthivatkozás-adatot; a hib
 
 Keresési találatból nem lesz közvetlenül előfordulás: minden jelöltről döntés születik, indoklással. A felvett
 jelölt az `elofordulasok.tsv`-be kerül, a döntés indoklása a `beepitesi_dontesek.tsv`-be (254 sor). Az
-elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (65 ok) és indoklással.
+elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (66 ok) és indoklással.
 
 A kizárás-sorok közül 456 egy-egy helyről szól. 128 sor összesítő: egy csoportot képvisel,
 amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 135 versét a

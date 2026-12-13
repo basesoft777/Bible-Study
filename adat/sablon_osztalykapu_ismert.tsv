@@ -45,10 +45,10 @@ s4.p12.hatokor	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt 
 s4.p12.hatokor	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p12.hatokor	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p12.tema	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): a számok egyre is helyesek; a 0 vers nem jön létre
-s4.p13.lelet.kevesebb	SZAM_EGYEZTETES	zaj: a „közül” kvantor miatt minden 0/1 szám jelez (a hibafajta mintája durva); a kevesebb ágban osszes > n ≥ 1 és m ≥ 1, a minimum állandó (KAROLI_MIN_HELY), az egyelemű reszek helyes (md/szotari_karoli.py 46, szamitas/szotari_karoli.py _megfelelok); jóváhagyta: DT-F241zzm
-s4.p13.lelet.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („1 helyen …; ezeken”); a KapuHiba (eszkozok/lapgen/szamitas/szotari_karoli.py `_megfelelok`: hely_szam == 1 < a helyek száma) megakadályozza; jóváhagyta: DT-F241zzm
-s4.p13.lelet.nincs.kevesebb	SZAM_EGYEZTETES	zaj: a „közül” kvantor miatt minden 0/1 szám jelez (a hibafajta mintája durva); a kevesebb ágban osszes > n ≥ 1 és m ≥ 1, a legfeljebb állandó (KAROLI_MIN_HELY − 1) (md/szotari_karoli.py 46, 54); jóváhagyta: DT-F241zzm
-s4.p13.lelet.nincs.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („1 helyen …; ezeken”); a KapuHiba (eszkozok/lapgen/szamitas/szotari_karoli.py `_megfelelok`: hely_szam == 1 < a helyek száma) megakadályozza; jóváhagyta: DT-F241zzm
+s4.p13.lelet.kevesebb	SZAM_EGYEZTETES	zaj: a „közül” kvantor miatt minden 0/1 szám jelez (a hibafajta mintája durva); a kevesebb ágban osszes > n ≥ 1 és m ≥ 1, a minimum állandó (KAROLI_MIN_HELY), az egyelemű reszek helyes (md/szotari_karoli.py 46, szamitas/szotari_karoli.py _megfelelok); jóváhagyta: DT1194
+s4.p13.lelet.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („1 helyen …; ezeken”); a KapuHiba (eszkozok/lapgen/szamitas/szotari_karoli.py `_megfelelok`: hely_szam == 1 < a helyek száma) megakadályozza; jóváhagyta: DT1194
+s4.p13.lelet.nincs.kevesebb	SZAM_EGYEZTETES	zaj: a „közül” kvantor miatt minden 0/1 szám jelez (a hibafajta mintája durva); a kevesebb ágban osszes > n ≥ 1 és m ≥ 1, a legfeljebb állandó (KAROLI_MIN_HELY − 1) (md/szotari_karoli.py 46, 54); jóváhagyta: DT1194
+s4.p13.lelet.nincs.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („1 helyen …; ezeken”); a KapuHiba (eszkozok/lapgen/szamitas/szotari_karoli.py `_megfelelok`: hely_szam == 1 < a helyek száma) megakadályozza; jóváhagyta: DT1194
 s4.p13.tobbi	SZAM_EGYEZTETES	zaj: a k=0 esetben a hívó nem ír mondatot (`if m.tobbi`), a minimum állandó (KAROLI_MIN_HELY); a statikus próba a hívó ágát nem látja (szotari_karoli.py 52–56)
 s4.p13.tobbi	SZAM_VALTOZAT	zaj: k=1 a s4.p13.tobbi.egy sorra ágazik (DT1120, szotari_karoli.py 53–54); a statikus próba a hívó ágát nem látja
 s4.p14.kov	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
@@ -76,7 +76,7 @@ s4.p2.app.fejcim.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó m
 s4.p6.gorog	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondanak (1 verséből 2); a „további” mondat nem nullára fut
 s4.p6.gorog.egy	SZAM_EGYEZTETES	zaj (próbakombináció): a próbaértékek egymásnak ellentmondanak (1 verséből 2)
 s4.p6.szo.ures	SZAM_EGYEZTETES	valódi: egy versre „ezek” (a hívó szabad n-nel hívja, lxx.py)
-s4.p6.szo.ures.helyek	SZAM_EGYEZTETES	zaj: h=0/n=0 mellett; a .helyek változatot a hívó csak h ≠ n esetén hívja, a 4.6 szava a motívum sorainak Strong-számaiból jön (h ≥ 1, szamitas/szocikkek.py), az n=0 ágat a számítás kapuja zárja (szamitas/lxx.py, KapuHiba: „nincs sora az 5. szakaszban”), a .helyek változatot a hívó csak h ≠ n esetén kéri (md/lxx.py `_szo_mondat`); jóváhagyta: DT-F241zzm
+s4.p6.szo.ures.helyek	SZAM_EGYEZTETES	zaj: h=0/n=0 mellett; a .helyek változatot a hívó csak h ≠ n esetén hívja, a 4.6 szava a motívum sorainak Strong-számaiból jön (h ≥ 1, szamitas/szocikkek.py), az n=0 ágat a számítás kapuja zárja (szamitas/lxx.py, KapuHiba: „nincs sora az 5. szakaszban”), a .helyek változatot a hívó csak h ≠ n esetén kéri (md/lxx.py `_szo_mondat`); jóváhagyta: DT1194
 s4.p6.tars	SZAM_EGYEZTETES	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); n=0 nem fordul elő (versek None esetén a s4.p6.tars.nincs sor áll, lxx.py 236–237); a statikus próba a hívó ágát nem látja
 s4.p6.tars	SZAM_VALTOZAT	zaj: n=1 a s4.p6.tars.mind sorra ágazik (nem üres társlistánál p ≥ 1, tehát n == 1 esetén p == n; lxx.py 240–241, DT1120); a statikus próba a hívó ágát nem látja
 s4.p6.tars.mind	SZAM_EGYEZTETES	zaj: az n=0 próba nem fordul elő (a sor legalább egy versben szereplő szóra fut); jóváhagyta: DT1120

@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-13",
-   "commit": "1ac522d9e"
+   "commit": "3ed0c973b"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7109,6 +7109,116 @@
      "🟢"
     ],
     "sor": 1111
+   },
+   {
+    "id": "DT1184",
+    "feladat": "A verstartomány nem idézett verse a 4.2 „A motívum helyein” sorában (F241-K55; F241-D23 generátorvonal; 2026-12-13)",
+    "kerdes": "Ha a lap verstartományt listáz (Gal 3:13-14), és a szótár annak csak egyik versét nem idézi, hiba-e, és külön helynek számít-e (HAMART 1060, 1085; TEREMT 670)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1112
+   },
+   {
+    "id": "DT1185",
+    "feladat": "A D23-kör öt új lapmondata és négy adatjavítása (M1–M5, K1–K4; F241-D23 generátorvonal; 2026-12-13)",
+    "kerdes": "A záró olvasás igazolt leleteinek sablon- és adatjavítása: M1 a 4.6 hely- és versszáma, M2 a 4.10 „N helye közül M”, M3 a 4.10 következtetése, M4 a „Hamis párhuzam nincs” mondat (csak ha a mérés igazolja), M5 az Ókori fordítások bevezetője; K1 a „bezárt mélység” címke a TEREMT négy helyén, K2 a HAMART 297 funkció-szövege, K3 a kategória-minta az elutasítási okok szótárában, K4 a HAMART 408 kapcsolódás-szövege.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1113
+   },
+   {
+    "id": "DT1186",
+    "feladat": "A BDB H0423 szócikkfejének versszám-elírása (VERSSZAM-ELIRAS-IDEZET; F241-D23; 2026-12-13)",
+    "kerdes": "A BDB-forrás „24:11 +” hivatkozása (1Móz 24:11, ahol a szó nem áll) javítandó-e, és hol?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1114
+   },
+   {
+    "id": "DT1187",
+    "feladat": "A hamis párhuzam alapja a 4.10–4.11-ben (F241-D23 LAPON-BELUL-ELLENTMOND; 2026-12-13)",
+    "kerdes": "A `hamis()` a kombináció kulcsszavait csak a saját szövetségének versein mérte, az együtt-találat a teljes Károliban; a két mondat két alapon számolt (ISTENTISZT: „Hamis párhuzam nincs”, de a „hív”+„segítségül” a JSir 3:8-ban nem a motívum szavát fordítja).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1115
+   },
+   {
+    "id": "DT1188",
+    "feladat": "A 4.7 zárómondata (M6; F241-D23 UNIVERZALIS-ALLITAS-SABLON; ISTENTISZT 898; 2026-12-13)",
+    "kerdes": "Az `s4.p7.zaro.tobbi` („A többi szónál a szótár nem ad ilyen kapcsolatot.”) tagadja a kapcsolatot, holott a generátor csak a motívum görög szavaihoz mér (a שֵׁם szótári megfelelője, az ὄνομα nem motívumszó).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1116
+   },
+   {
+    "id": "DT1189",
+    "feladat": "A hamis párhuzam megjelenítése a 4.14-ben nagy számnál (M7; F241-D23; 2026-12-13)",
+    "kerdes": "A teljes Károli alapon (DT1187) a hamis párhuzam ANTROP 1061, HAMART 2310 vers; a 4.14 ma mindet tételesen, könyvenként sorolja, a mondatkészlet példaverset nem ad.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1117
+   },
+   {
+    "id": "DT1190",
+    "feladat": "Az M7 pontosítása és a hamis párhuzam keresője (F241-D23; 2026-12-13)",
+    "kerdes": "(1) A DT1189 mondata („…de az eredetiben nem a motívum szava”) a szókapcsolatos motívum példáin hamis: a jelölt versben a motívum egyik szava állhat, csak a szókapcsolata nem teljes (ISTENTISZT: 1Kir 8:52, 1Krón 4:10, a קָרָא áll). (2) A `hamis()` az együtt-találattal azonos keresőre áll (a B55 szótári alak), ezért a kiadott laphoz képest a darabszám változik.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1118
+   },
+   {
+    "id": "DT1191",
+    "feladat": "A hamis párhuzam szövege a kombináció szóaránya szerint (F241-D23; független ellenőr, 2026-12-13)",
+    "kerdes": "A 4.14 címkéje és listafeje egyszavas kulcsszónál is, szókapcsolatnál is „nem a motívum szava”-t mond, az M7b összegző mondata mindkettőnél „szókapcsolata nem”-et; az ISTENTISZT-en (szókapcsolat) az első, a HAMART-on (egyszavas kulcsszavak) a második hamis vagy félrevezető.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1119
+   },
+   {
+    "id": "DT1192",
+    "feladat": "A K3 összesítő sorainak címkéje (F241-D23 KATEGORIA-NEM-LEXEMA-ELLENTMOND; független ellenőr, 2026-12-13)",
+    "kerdes": "A DT1185 K3 mintasora a HAMART רַע/אָלָה/אָבַל blokksorait (611 vers) a 98-as címkére tette, amelynek leírása („A lánc szava áll a versben, de köznapi értelemben”) e sorokra hamis: bennük a lánc egyik szava sem áll.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1120
+   },
+   {
+    "id": "DT1193",
+    "feladat": "A hamis párhuzam listafejének zárójel-mondata szókapcsolatnál (F241-D23; F282: ISTENTISZT 1062. hely; 2026-12-13)",
+    "kerdes": "A `s4.p14.hamis.cim.kapcs` 2. mondata („Ha a versben a motívum másik szava is áll, az a hely után zárójelben olvasható.”) a Z19 igazolt hibája: az ISTENTISZT 17 hamis versének zárójelében a קָרָא áll, a szókapcsolat tagja, nem „másik szó”; a D23 teljes-Károli alapja (DT1187) hozta vissza a listát, az F282 élő hibahelyét 6 → 8-ra emelve (a másik hely a „mögött” számítás, technikai javítás).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1121
+   },
+   {
+    "id": "DT1194",
+    "feladat": "A D23 M1/M2 sablonsorainak öt osztálykapu-lelete (F275; F241-D23; 2026-12-13)",
+    "kerdes": "Az `s4.p13.lelet.kevesebb`, `s4.p13.lelet.nincs.kevesebb` és `s4.p6.szo.ures.helyek` öt új találata: Opus-mérlegelés és mérés szerint (mind a 9 motívumon, lapgen nélkül) 3 zaj (a 0/1 próbaértéket a hívó kódja kizárja), 2 lappangó valódi (n=1-re „1 helyen …; ezeken” állna; a mai adaton a legkisebb n = 6).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1122
    }
   ],
   "javasolt": [],

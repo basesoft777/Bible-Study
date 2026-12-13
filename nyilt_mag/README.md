@@ -25,7 +25,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 7 |
 | `sblgnt_apparatus.tsv` | the critical apparatus of the SBL Greek New Testament for the New Testament passages | 58 |
 | `forrasok_es_licencek.tsv` | the project's source inventory: licence and role in the package | 65 |
-| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 450 |
+| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 451 |
 | `KODKONYV.md` | the same in readable form |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | semantic domains (UBS SDBH/SDGNT), **separate licence: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | licence and attribution of the separate layer |  |
@@ -41,7 +41,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 
 - 9 motifs. Closed releases: 0; earlier processing, being rewritten: 9, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
-- 584 exclusion rows with 65 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,135 verses.
+- 584 exclusion rows with 66 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,135 verses.
 - 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
 - In the echo layer: 231 counterparts, 14 witnesses, 7 disputed points and 58 apparatus notes.
 
@@ -66,7 +66,7 @@ Three questions, step by step, on the motif `HAMART-001`. The numbers in the ans
 
 ### 3. Was every place where the words of the motif occur examined?
 
-1. Among the `HAMART-001` rows of `kizarasok.tsv`, those with a filled `csoport_versszam` column are summary rows: there are 78. Each stands for a group of verses excluded for one reason: "más szó áll a versben, nem a motívum lexémája" (571 verses, word: רַע, ra‘; first verse: 1Kir 1:52); "a szó áll, de általános használatban, a lánc nélkül" (255 verses, word: חַטָּאת, chattát; first verse: 1Kir 8:36); "a szó áll, de általános használatban, a lánc nélkül" (173 verses, word: אֲדָמָה, adámá; first verse: 1Kir 7:46); and 75 further groups.
+1. Among the `HAMART-001` rows of `kizarasok.tsv`, those with a filled `csoport_versszam` column are summary rows: there are 78. Each stands for a group of verses excluded for one reason: "a motívum tematikus szava áll, a lánc szava nélkül" (571 verses, word: רַע, ra‘; first verse: 1Kir 1:52); "a szó áll, de általános használatban, a lánc nélkül" (255 verses, word: חַטָּאת, chattát; first verse: 1Kir 8:36); "a szó áll, de általános használatban, a lánc nélkül" (173 verses, word: אֲדָמָה, adámá; first verse: 1Kir 7:46); and 75 further groups.
 2. `kizaras_csoportok.tsv` lists every verse of these groups (filter: `motivum_azonosito` = `HAMART-001`): 1556 verses.
 3. Together: 49 occurrences, 218 passages excluded one by one and 1556 verses excluded in groups, 1823 rows with a decision in all. The unit of counting is the row, and one row may cover several verses (for example: 1Kir 14:15-16); this total may therefore differ from the number of verses in the decision path of the lexicon page. Candidates not yet decided are not in the package; their number is given under "What is in it and what is not".
 

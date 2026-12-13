@@ -1,6 +1,6 @@
 # Methods — the motif data core
 
-*Logosz Lexikon — open data core · data state: 2026-11-23 · DOI: 10.5281/zenodo.24141612*
+*Logosz Lexikon — open data core · data state: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
 
 ## 1. What this dataset is
 
@@ -54,7 +54,7 @@ correction are described in section 1 of `KNOWN_ISSUES.md`.
 
 A search hit never becomes an occurrence directly: every candidate receives a decision with a rationale. An accepted
 candidate goes into `elofordulasok.tsv`, the rationale of the decision into `beepitesi_dontesek.tsv` (254 rows).
-A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (65 reasons) and a rationale.
+A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (66 reasons) and a rationale.
 
 Of the exclusion rows, 456 concern a single passage each. 128 rows are summary rows: each stands for
 a group whose verses were all rejected for the same reason. The 4,135 verses of the groups are listed in

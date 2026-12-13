@@ -25,7 +25,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 | `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 7 |
 | `sblgnt_apparatus.tsv` | az SBL Greek New Testament kritikai apparátusa az újszövetségi helyekhez | 58 |
 | `forrasok_es_licencek.tsv` | a projekt forrásleltára: licenc és szerep a csomagban | 65 |
-| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 450 |
+| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 451 |
 | `KODKONYV.md` | ugyanez olvasható formában |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | szemantikai domének (UBS SDBH/SDGNT), **külön licenc: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | a külön réteg licence és forrásmegjelölése |  |
@@ -41,7 +41,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 
 - 9 motívum: 0 lezárt kiadás, 9 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 előfordulás és 254 felvételi döntés.
-- 584 kizárás-sor 65 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 135 verset képvisel.
+- 584 kizárás-sor 66 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 135 verset képvisel.
 - 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 23 nyilvános szerkesztői döntés.
 - A visszhang-rétegben 231 megfelelő, 14 tanú, 7 vitatott pont és 58 apparátus-jegyzet.
 
@@ -66,7 +66,7 @@ Három kérdés lépésről lépésre, a `HAMART-001` motívumon (A bűn követk
 
 ### 3. Átnézték-e minden helyet, ahol a motívum szavai előfordulnak?
 
-1. A `kizarasok.tsv`-ben a `HAMART-001` sorai közül azok összesítő sorok, amelyeknek a `csoport_versszam` oszlopa ki van töltve: 78 ilyen sor van. Mindegyik egy azonos okból kizárt versek csoportját képviseli: „más szó áll a versben, nem a motívum lexémája” (571 vers, szó: רַע, ra‘; első verse: 1Kir 1:52); „a szó áll, de általános használatban, a lánc nélkül” (255 vers, szó: חַטָּאת, chattát; első verse: 1Kir 8:36); „a szó áll, de általános használatban, a lánc nélkül” (173 vers, szó: אֲדָמָה, adámá; első verse: 1Kir 7:46); és további 75 csoport.
+1. A `kizarasok.tsv`-ben a `HAMART-001` sorai közül azok összesítő sorok, amelyeknek a `csoport_versszam` oszlopa ki van töltve: 78 ilyen sor van. Mindegyik egy azonos okból kizárt versek csoportját képviseli: „a motívum tematikus szava áll, a lánc szava nélkül” (571 vers, szó: רַע, ra‘; első verse: 1Kir 1:52); „a szó áll, de általános használatban, a lánc nélkül” (255 vers, szó: חַטָּאת, chattát; első verse: 1Kir 8:36); „a szó áll, de általános használatban, a lánc nélkül” (173 vers, szó: אֲדָמָה, adámá; első verse: 1Kir 7:46); és további 75 csoport.
 2. A csoportok összes versét a `kizaras_csoportok.tsv` sorolja fel (szűrés: `motivum_azonosito` = `HAMART-001`): 1556 vers.
 3. Együtt: 49 előfordulás, 218 egyenként kizárt hely és 1556 csoportban kizárt vers, összesen 1823 sor, amelyről döntés van. A számlálás egysége a sor, és egy sor több verset is fedhet (például: 1Kir 14:15-16); ezért ez az összeg eltérhet a lexikonlap döntési útjának versszámától. A még el nem döntött jelöltek nincsenek a csomagban; számukat a „Mi van benne, mi nincs” szakasz adja.
 
