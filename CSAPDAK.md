@@ -233,8 +233,6 @@ kereshetőségét: a `--grep="betöltés"` nem találja meg a „betoltes"-t.
 
 ## Üzenetforgalom
 
-*Szabály: `MUNKAMENET.md` „Koordinációs munkafolyamat”, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”.*
+**Mért kár (2026-12-13).** Az előd orkesztrátor kontextusa 15 és 19 óra között óránként kb. 14 ezer, 19 órától óránként kb. 120 ezer tokennel nőtt (489 → 727 ezer két óra alatt; tömörítés nem volt; az átirat usage-mezőiből). 19:00 után a karakterben mért tartalom kb. fele (49%) beérkező szöveg volt (alágens-jelentés, app-állapotblokk, session-üzenet, értesítés); a növekmény kb. 40%-át az átirat nem bontja tételesen (valószínűleg a nem látható gondolkodási token és az üzenetkeret). A szerkesztő tömörségi kérése (D27) csak a döntésnaplóban állt, a gazdák nem olvasták.
 
-**Mért kár (2026-12-13).** Az előd orkesztrátor kontextusa 15 és 19 óra között óránként kb. 14 ezer, 19 órától óránként kb. 120 ezer tokennel nőtt (489 → 727 ezer két óra alatt; tömörítés nem volt; az átirat usage-mezőiből). 19:00 után a forrás fele a beérkező szöveg volt: 31 alágens-jelentés (kb. 68 ezer karakter), 60 app-állapotblokk (kb. 46 ezer), a gazdák 15 üzenete átlagosan kb. 1600 karakterrel (24 ezer); a nyers eszközkimenet csak kb. 10%. A szerkesztő tömörségi kérése (D27) csak a döntésnaplóban állt, a gazdák nem olvasták.
-
-**Szabály:** `MUNKAMENET.md` „Koordinációs munkafolyamat”, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”.
+**Szabály:** `MUNKAMENET.md` „Koordinációs munkafolyamat (F296)”, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”.
