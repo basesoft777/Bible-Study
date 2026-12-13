@@ -791,8 +791,6 @@ KEZI_HIVATKOZAS = [
      'a BDB „plant, figurative = establish … with accusative 2Sam 17:10 = 1Chr 17:9” sora a 2Sám 17:10-et idézi; ott „plant” nem áll; a megjelölt párhuzamban (1Krón 17:9: „ונטעתי הו”) és a 2Sám 7:10-ben („ונטעתי ו”, KJV „and will plant them”) ugyanaz az ige áll; a számozás azonos: számjegyhiba a forrásban, 17:10 → 7:10 (DT-F241ah)'),
     ('H5352', 'נִקֵּיתִי Josh 4:21', '4:21', 'Jóel 4:21',
      'a BDB „Piel Perfect1singular נִקֵּיתִי Josh 4:21” sora a Józs 4:21-et idézi; ott „נקיתי” nem áll, az MT Jóel 4:21 viszont „ונקיתי דמם לא נקיתי”; a számozás igazolt (MT Jóel 4:21 = Károli Jóel 3:21, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; DT-F241ah)'),
-    ('H5462', '3 of doors Eccl 12:14', '12:14', '12:4',
-     'a BDB „3 of doors Eccl 12:14” sora a Préd 12:14-et idézi; ott „doors” nem áll, az MT Préd 12:4 viszont „וסגרו דלתים” (KJV „the doors shall be shut”); a számozás igazolt (MT Préd 12:4 = Károli Préd 12:6, a TAHOT ugyanott hordozza): számjegyhiba a forrásban, 12:14 → 12:4 (MT-számozás; DT-F241ah)'),
     ('H5591', 'בְּסַעַר Amos 1:14 and Joel 1:4, 12', '1:4', 'Jón 1:4',
      'a BDB „see also סוּפָה בְּיוֺם בְּסַעַר Amos 1:14 and Joel 1:4, 12” sora a Jóel 1:4-et idézi; a „tempest” (סער) ott nem áll, a Jón 1:4 viszont „ויהי סער גדול בים” (KJV „a mighty tempest”), és a „12” folytatás is a Jón 1:12 („הסער הגדול הזה”); a számozás azonos: könyvnév-hiba a forrásban, Joel → Jonah (DT-F241ah; a „12” folytatás e mechanizmussal nem javítható)'),
     ('H6605', 'חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9', '39:9', '39:6',
