@@ -1,6 +1,6 @@
-"""A Thayer-normalizáló (`lapgen.bemenet.thayer_normalizalo`; DT-F241aa K46, DT-F241v K39, DT-F241w K42, 2. változat:
-DT-F241ab–af, DT-F241tmb) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
-(DT-F241ac), az idempotencia, a B78 utáni kötött sorrend a `thayer_fa`-n, és a glossza-kinyerés (B út: a kiválasztás a
+"""A Thayer-normalizáló (`lapgen.bemenet.thayer_normalizalo`; DT1158 K46, DT1153 K39, DT1154 K42, 2. változat:
+DT1159–DT1163, DT-F241tmb) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
+(DT1160), az idempotencia, a B78 utáni kötött sorrend a `thayer_fa`-n, és a glossza-kinyerés (B út: a kiválasztás a
 nyers alakból, a megjelenés normalizált)."""
 import os
 import pickle
@@ -53,7 +53,7 @@ ESETEK = (
     ('a < b > c', None),
     ('( Sir 6:34 )', '(Sir 6:34)'),
     ('( L T Tr WH)', None),
-    # DT-F241ac: a régi magyar alakok és a ragos alakok a tábla soraival
+    # DT1160: a régi magyar alakok és a ragos alakok a tábla soraival
     ('Aelianus v. h. 1, 32', 'Ailianosz v. h. 1, 32'),
     ('Aelianusnál 3, 1', 'Ailianosznál 3, 1'),
     ('Aelian v. h. 1, 32', 'Ailianosz v. h. 1, 32'),
@@ -131,7 +131,7 @@ class ReszletNormalizal(unittest.TestCase):
 class ThayerFa(unittest.TestCase):
     """A kötött sorrend (spec 7/1.): a B78 a nyers szövegre illeszkedik, a normalizáló utána fut. Ha a normalizáló
     előbb futna, a G1941 sz7 `22:16>; Róm 10:13` és a G5356 sz2 `Aeschylus és Hérodotosz óta` B78-sora elavulna
-    (BemenetHiba). A glossza a 2. változat szerint a nyersből választ (DT-F241ab)."""
+    (BemenetHiba). A glossza a 2. változat szerint a nyersből választ (DT1159)."""
 
     @classmethod
     def setUpClass(cls):

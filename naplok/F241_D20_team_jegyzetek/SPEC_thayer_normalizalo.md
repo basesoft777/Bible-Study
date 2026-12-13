@@ -1,4 +1,4 @@
-# SPEC — a Thayer magyar szövegének determinisztikus normalizálója (DT-F241aa K46, DT-F241v K39, DT-F241w K42)
+# SPEC — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46, DT1153 K39, DT1154 K42)
 
 proveniencia: scope=17 220 Thayer-szakasz magyar szövege (`adat/forditasok.tsv` `Thayer`, `sz<n>`, a B78 cseréivel; a K40 sorok már benne) | forras=`eszkozok/folt_szamlalo.py` `thayer_hu` + a scratchpad szkriptjei (`C:\Users\bases\AppData\Local\Temp\claude\s\513276596537\scratchpad\`: `thayer_normalizalo_ref.py` a referencia-implementáció, `s_fin.py` a teljes mérés, `s_ut.py` a példák) | ts=2026-12-12. A repóban semmi nem módosult.
 
@@ -97,7 +97,7 @@ A **sorrend** a `normalizal`-on belül: `szetesett_jel` → `nevalak` → `idezo
 | Xenophon | Xenophón | meglévő |
 | Aristotle | Arisztotelész | meglévő |
 
-**Adat (ha a spec kéri, mi írjuk be):** az 11 új sor a `K39_nevalak_sigla_sortervezet.tsv`-ben kész (`C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\K39_nevalak_sigla_sortervezet.tsv`, 11 sor, séma: SEMA 2.37). Teendő a beíráskor: (1) az `allapot` `javaslat` → `besorolt`, a `besorolas_proveniencia` jóváhagyás-tagja a DT-F241v-re mutat („szerkesztői döntés … 2026-12-12”); (2) az `Aelian` sor `magyar_alak`-ja a 9/2. válasza szerint; (3) a `sigla_gyujt.py --ts` a számoszlopokat írja, a `tipus`, `jelentes`, `magyar_alak`, `allapot`, `besorolas_proveniencia` kézi oszlopokat nem bántja (a fájl fejléke szerint) — beírás után az eszközt egyszer újra kell futtatni a számoszlopokhoz. Következmény: a `16_sigla` fordítási kapu (`thayer_kapuk.py`) a `besorolt` sorokra gátol → a jövőbeli újrafordítás Aiszkhülosz-t kell tartalmazzon (ez a kívánt irány).
+**Adat (ha a spec kéri, mi írjuk be):** az 11 új sor a `K39_nevalak_sigla_sortervezet.tsv`-ben kész (`C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_3067497c-3492-4566-a4d7-d23553ad0de3\K39_nevalak_sigla_sortervezet.tsv`, 11 sor, séma: SEMA 2.37). Teendő a beíráskor: (1) az `allapot` `javaslat` → `besorolt`, a `besorolas_proveniencia` jóváhagyás-tagja a DT1153-re mutat („szerkesztői döntés … 2026-12-12”); (2) az `Aelian` sor `magyar_alak`-ja a 9/2. válasza szerint; (3) a `sigla_gyujt.py --ts` a számoszlopokat írja, a `tipus`, `jelentes`, `magyar_alak`, `allapot`, `besorolas_proveniencia` kézi oszlopokat nem bántja (a fájl fejléke szerint) — beírás után az eszközt egyszer újra kell futtatni a számoszlopokhoz. Következmény: a `16_sigla` fordítási kapu (`thayer_kapuk.py`) a `besorolt` sorokra gátol → a jövőbeli újrafordítás Aiszkhülosz-t kell tartalmazzon (ez a kívánt irány).
 **A normalizáló nevei:** **explicit lista (`NEVTABLA`, 17 elem)**, nem a teljes `antik szerző` táblázat: a tábla `Josephus`-ot (744 angol alak, `változatlan`), `Philo`-t (2, de csak `Philo's Lehre`), `Plato`-t (3: `Lex. Plato`, `Jowett's Plato`) és rövidítéseket (`Luc.`, `Cass.`, `Athen.`) is tartalmaz, ezeket a normalizáló nem érintheti. Gépi konzisztencia-teszt: mind a 17 név szerepel a `thayer_sigla.tsv`-ben `besorolt` állapotban, a `magyar_alak` egyezik a `NEVTABLA`-val (így az adat és a kód nem csúszik szét). Ha a gazda a táblát adatként olvassa, új B-azonosító kell az `adat/lapgen_bemenetek.tsv`-be (a B78 sorának mintájára, `lapgen_bemenetek.tsv:74`) és a `naplok/F218_referencia.tsv` `uj_bemenet` sora (a hash-őr, 6. szakasz); a konstans + teszt út ezt megtakarítja.
 
 **Minta (a modern szótár védelme):** a `folt_szamlalo.py:250` `NEVALAK_RX`-szel azonos védelmek, **egy forrásból** (a normalizáló modul exportálja a védelmi mintát, a `NEVALAK_RX` ebből épül, a `teszt_folt_szamlalo.py` `NevalakTeszt` esetei változatlanul zöldek maradjanak):
@@ -158,7 +158,7 @@ Adat-konzisztencia teszt: a `NEVTABLA` 17 kulcsa mind `besorolt` sor a `thayer_s
 - **„>”: a megbízásban szereplő 123 nem igazolódik.** A `>[;,.]` minta az előnézetekben 123-at talál, de ezek **HTML-zárók** (`</mark>;` stb.: 105 db) és **helyőrzők** (`<ID>.tsv,`, `motivumok/<ID>.md,`: a többi 18): az igazi elárvult Thayer-„>” az előnézetekben **4, mind ANTROP-001-ben** (G4151 sz13: `8:18> (L T WH`, `20:28>;`, `12:4,7,8>;` és még egy), HAMART-001 0, ISTENTISZT-001 0, TEREMT-001 0. (ISTENTISZT-001 `Che Du > = hírné` valódi reláció, nem Thayer-elárvult, a szabály nem törli.) A mérés nem a lapon, hanem a Thayer-szakasz-szövegen igazolt: 342 `>`; a lapon a négy előnézet csak 4-et mutat, mert a legtöbb érintett szakasz nem szerepel a próbalapokon.
 - zárójel-szóköz `( x )`: 0 mind a négyben.
 
-**Lap-regresszió:** a lapon várt kimenet-eltérés: ANTROP-001 6 idézőjel + 3 név + 4 `>`, HAMART-001 2 idézőjel, TEREMT-001 1 név, + a glossza-hatás (9/1.). A `lapgen/regresszio.py` szakasz-diffje minden eltéréshez `naplok/F218_elteres_engedely.tsv`-sort kér (`kotes=ok`, a DT-F241aa/v/w döntésre mutatva, az `elvart_db` a fenti számok); a fel nem használt és a túlhasznált engedélysor is BUKÁS.
+**Lap-regresszió:** a lapon várt kimenet-eltérés: ANTROP-001 6 idézőjel + 3 név + 4 `>`, HAMART-001 2 idézőjel, TEREMT-001 1 név, + a glossza-hatás (9/1.). A `lapgen/regresszio.py` szakasz-diffje minden eltéréshez `naplok/F218_elteres_engedely.tsv`-sort kér (`kotes=ok`, a DT1158/v/w döntésre mutatva, az `elvart_db` a fenti számok); a fel nem használt és a túlhasznált engedélysor is BUKÁS.
 
 ## 7. Kockázat
 
@@ -183,7 +183,7 @@ Adat-konzisztencia teszt: a `NEVTABLA` 17 kulcsa mind `besorolt` sor a `thayer_s
 ## 9. Tartalmi kérdések (a szerkesztőnek, az integrátoron át; a spec addig a jelölt választ használja)
 
 1. **Glossza (K46 mellékhatás):** a „…” csere után a `_idezett_jelentes` az új idézeteket is glosszának veszi: 196 szakasz glosszája változik, köztük ≥15 angol jellegű („the wrong which he hath done”, „captain of the temple”, „in the green tree”). Kérdés: maradjon-e így (az olvasó angol idézetet lát glosszaként), vagy a glossza-kiválasztás kapjon nyelvszűrőt (angol/német/latin szavak kizárása)? Javaslat: szűrő, külön kis tétel (a normalizáló ettől független).
-2. **Aelian:** a DT-F241v szövege „Ailianosz és Sztrabón (a görög szerzők görögös alakot kapnak)”, de a meglévő szövegben `Aelianus` 98 (+3 ragos) és `Strabó` 5, `Pindaros` 3 áll, a K39-tervezet `Aelianus`-t javasolt. A spec `Ailianosz`-t ír (a döntés szövege), de ekkor a lapon 65 `Ailianosz` + 98 `Aelianus` keveredik. Kérdés: (a) a tábla `Ailianosz`, és a meglévő `Aelianus`/`Strabó`/`Pindaros` is egységesüljön-e (+1 sor + 3 egyszerű csere-szabály, mérve 101 + 5 + 3 hely), vagy (b) a tábla `Aelianus`, `Sztrabón`?
+2. **Aelian:** a DT1153 szövege „Ailianosz és Sztrabón (a görög szerzők görögös alakot kapnak)”, de a meglévő szövegben `Aelianus` 98 (+3 ragos) és `Strabó` 5, `Pindaros` 3 áll, a K39-tervezet `Aelianus`-t javasolt. A spec `Ailianosz`-t ír (a döntés szövege), de ekkor a lapon 65 `Ailianosz` + 98 `Aelianus` keveredik. Kérdés: (a) a tábla `Ailianosz`, és a meglévő `Aelianus`/`Strabó`/`Pindaros` is egységesüljön-e (+1 sor + 3 egyszerű csere-szabály, mérve 101 + 5 + 3 hely), vagy (b) a tábla `Aelianus`, `Sztrabón`?
 3. **Beágyazás:** a „…” belső `'…'`-párja `»…«` (29 hely; magyar helyesírási szokás). Elfogadod-e, vagy belül is „…” maradjon?
 4. **Idegen nyelvű idézetek** (178: angol/német/latin, nem fordított): a K46 szerint ők is „…” lesznek (a szabály nem szűr nyelvre). Elfogadva, ha a „…” a jelölés, nem a fordítás ténye.
 5. **Két `'ayin`-pár** (G1007 sz2, G1048 sz2) és a **41 kétes jel**: marad, vagy B78-sor (a hiányzó jel pótlása)? Javaslat: marad (a lapon nem látszik: a kétes jelek nagy része a lap próbáin kívül esik).
@@ -192,12 +192,12 @@ Adat-konzisztencia teszt: a `NEVTABLA` 17 kulcsa mind `besorolt` sor a `thayer_s
 ## 10. Referencia-implementáció (`thayer_normalizalo_ref.py`, a teljes adaton futtatva; ez adja a fenti számokat)
 
 ```python
-"""Referencia-implementáció: a Thayer magyar szövegének determinisztikus normalizálója (DT-F241v/w/aa)."""
+"""Referencia-implementáció: a Thayer magyar szövegének determinisztikus normalizálója (DT1153/DT1154/DT1158)."""
 import re
 
 _GOROG = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 
-# DT-F241v (K39): angol szerzőnév → magyar alak (adat: adat/thayer_sigla.tsv, `antik szerző`, `besorolt`)
+# DT1153 (K39): angol szerzőnév → magyar alak (adat: adat/thayer_sigla.tsv, `antik szerző`, `besorolt`)
 NEVTABLA = {
     'Aeschylus': 'Aiszkhülosz', 'Sophocles': 'Szophoklész', 'Euripides': 'Euripidész', 'Diodorus': 'Diodórosz',
     'Aelian': 'Ailianosz', 'Demosthenes': 'Démoszthenész', 'Aristophanes': 'Arisztophanész', 'Strabo': 'Sztrabón',
@@ -311,12 +311,12 @@ def normalizal(t):
 
 ---
 
-## 2. változat (2026-12-12) — az integrátor döntései szerint (DT-F241ab–af); ez felülírja a fenti ellentétes pontokat
+## 2. változat (2026-12-12) — az integrátor döntései szerint (DT1159–DT1163); ez felülírja a fenti ellentétes pontokat
 
-1. **Glossza-kinyerés (DT-F241ab):** a normalizálás nem változtathatja meg a glossza-kinyerést. **Elfogadási próba:** a normalizáló előtt és után kinyert `szotari_glossza` minden Thayer-szakaszon (különösen a 196 érintett szakaszon) bájtra azonos; 0 változás. Megoldás (a gazda választja): (a) a `szotari_glossza` a normalizálás ELŐTTI alakból nyer (a `thayer_fa` mindkét alakot hordozza, a glossza a nyerset kapja), vagy (b) a normalizáló a cserélt idézőjelet jelöli (pl. belső jelölő), és a `szotari_glossza:165` a jelölt „…”-t nem veszi glosszának. Nyelvszűrő nincs. Teszt: a 196 szakaszból legalább 3 (köztük egy angol, pl. „the wrong which he hath done”) glosszája a normalizáló bekötése előtt és után azonos.
-2. **Névtábla (DT-F241v + DT-F241ac):** a cseretábla a 17 angol alakon túl a régi magyar alakokat is cseréli, mindenhol: `Aelian`/`Aelianus` → **Ailianosz** (a meglévő 98 + 3 ragos „Aelianus” is), `Strabo`/`Strabó`/`Strabón` → **Sztrabón**, `Pindar`/`Pindaros` → **Pindarosz**. A ragos alakok a meglévő ragtapadási szabállyal (pl. „Aelianusnál” → „Ailianosznál”; a magánhangzó-illeszkedést a táblában soronként add meg, ne kódból becsüld). Csak a normalizáló táblájával, kézi átírás nélkül; a jelentés mért darabszámot ad alakonként (előtte/utána).
-3. **Belső idézőjel (DT-F241ad):** »…« (29 hely), változatlanul a fenti szabály szerint.
-4. **Kétes jelek (DT-F241ae):** a 41 kétes jel és a 2 ʿayin-pár változatlan marad (a normalizáló nem nyúl hozzájuk, B78-sor nincs); a számláló „nem eldönthető” számként külön mutatja őket — a számláló oldalát a Thayer–BDB ág írja.
-5. **Olvasó-szerver (DT-F241af):** most nem köti be; nyitott tétel N-F241ab.
+1. **Glossza-kinyerés (DT1159):** a normalizálás nem változtathatja meg a glossza-kinyerést. **Elfogadási próba:** a normalizáló előtt és után kinyert `szotari_glossza` minden Thayer-szakaszon (különösen a 196 érintett szakaszon) bájtra azonos; 0 változás. Megoldás (a gazda választja): (a) a `szotari_glossza` a normalizálás ELŐTTI alakból nyer (a `thayer_fa` mindkét alakot hordozza, a glossza a nyerset kapja), vagy (b) a normalizáló a cserélt idézőjelet jelöli (pl. belső jelölő), és a `szotari_glossza:165` a jelölt „…”-t nem veszi glosszának. Nyelvszűrő nincs. Teszt: a 196 szakaszból legalább 3 (köztük egy angol, pl. „the wrong which he hath done”) glosszája a normalizáló bekötése előtt és után azonos.
+2. **Névtábla (DT1153 + DT1160):** a cseretábla a 17 angol alakon túl a régi magyar alakokat is cseréli, mindenhol: `Aelian`/`Aelianus` → **Ailianosz** (a meglévő 98 + 3 ragos „Aelianus” is), `Strabo`/`Strabó`/`Strabón` → **Sztrabón**, `Pindar`/`Pindaros` → **Pindarosz**. A ragos alakok a meglévő ragtapadási szabállyal (pl. „Aelianusnál” → „Ailianosznál”; a magánhangzó-illeszkedést a táblában soronként add meg, ne kódból becsüld). Csak a normalizáló táblájával, kézi átírás nélkül; a jelentés mért darabszámot ad alakonként (előtte/utána).
+3. **Belső idézőjel (DT1161):** »…« (29 hely), változatlanul a fenti szabály szerint.
+4. **Kétes jelek (DT1162):** a 41 kétes jel és a 2 ʿayin-pár változatlan marad (a normalizáló nem nyúl hozzájuk, B78-sor nincs); a számláló „nem eldönthető” számként külön mutatja őket — a számláló oldalát a Thayer–BDB ág írja.
+5. **Olvasó-szerver (DT1163):** most nem köti be; nyitott tétel N296.
 
 **Elfogadás összesen:** THAYER-IDEZOJEL-ANGOL 779 → 0 (+ a „nem eldönthető” külön sor), THAYER-NEVALAK-ANGOL 533 → 0, THAYER-ZAROJEL-SZETES 177 → 0; glossza-változás 0; a négy lap helyszáma: idézőjel 8, név 4 (+ a régi magyar alakok mért száma), „>” 4 (ANTROP); a normalizáló idempotens; a `forditasok.tsv`, a `forras_hash` és a 8. kapu érintetlen.

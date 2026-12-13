@@ -1,5 +1,5 @@
-"""lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT-F241aa K46,
-DT-F241v K39, DT-F241w K42; a 2. változat: DT-F241ab–af).
+"""lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46,
+DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
 
 A gerinc a Thayer-szakasz magyar szövegét (B14) a B78 javítósorai UTÁN ezen a függvényen vezeti át
 (`gerinc.thayer_fa`); a sorrend kötött, mert a B78 `hibas_alak`-ja a nyers szövegre illeszkedik. A forrástábla
@@ -10,12 +10,12 @@ Három lépés, ebben a sorrendben (mindegyik önállóan idempotens):
 
 - `szetesett_jel` (K42): az elárvult „>” törlése (nincs hozzá nyitó „<”, és közvetlenül előtte nem szóköz, „-” vagy
   „=” áll), és a szóközös `( x )` zárójel `(x)`-re szűkítése;
-- `nevalak` (K39 + DT-F241ac): az angol (és a régi magyar) antik szerzőnév a magyar alakra, a modern szótár címében
+- `nevalak` (K39 + DT1160): az angol (és a régi magyar) antik szerzőnév a magyar alakra, a modern szótár címében
   vagy szerzőjeként álló név védett; a ragos alakok a táblában soronként megadott raggal;
 - `idezojel` (K46): a `'` és a `` ` `` jelpárok „…”-re, beágyazva »…«-re; a szón belüli aposztróf, a görög elízió,
   a birtokos többes és minden páratlan (kétes) jel változatlan.
 
-A glossza-kinyerés nem változhat (DT-F241ab): a `normalizal` eredménye `NormalizaltSzoveg`, amely a normalizálás
+A glossza-kinyerés nem változhat (DT1159): a `normalizal` eredménye `NormalizaltSzoveg`, amely a normalizálás
 előtti alakot is hordozza (`nyers`); a `szotari_glossza` Thayer-függvényei ebből nyernek.
 """
 import difflib
@@ -26,7 +26,7 @@ _GOROG = re.compile('[Ͱ-Ͽἀ-῿]')
 
 class NormalizaltSzoveg(str):
     """A normalizált szöveg (str), mellette a normalizálás előtti alak (`nyers`): a `thayer_fa` így mindkét alakot
-    hordozza (DT-F241ab: a glossza a nyersből nyerődik)."""
+    hordozza (DT1159: a glossza a nyersből nyerődik)."""
 
     def __new__(cls, szoveg, nyers):
         ki = super().__new__(cls, szoveg)
@@ -46,11 +46,11 @@ def nyers_alak(szoveg):
     return getattr(szoveg, 'nyers', szoveg)
 
 
-# --- K39 + DT-F241ac: névalak ----------------------------------------------------------------------------------------
+# --- K39 + DT1160: névalak ----------------------------------------------------------------------------------------
 # soronként: (a cserélendő alakok, a magyar alak, a -tól/-től rag, a -nál/-nél rag a magyar alakon). A ragos bemenet
 # (angol vagy régi tő + magyar rag) a magyar alakra a sor ragjával kerül: a magánhangzó-illeszkedés és a hasonulás a
 # táblában áll, nem kódból becsült. Az első 17 sor angol alakja a K39 táblája (`adat/thayer_sigla.tsv`, `antik
-# szerző`); a régi magyar alakok (`Aelianus`, `Strabó`/`Strabón`, `Pindaros`) a DT-F241ac szerint.
+# szerző`); a régi magyar alakok (`Aelianus`, `Strabó`/`Strabón`, `Pindaros`) a DT1160 szerint.
 NEVSOROK = (
     (('Aeschylus',), 'Aiszkhülosz', 'Aiszkhülosztól', 'Aiszkhülosznál'),
     (('Sophocles',), 'Szophoklész', 'Szophoklésztől', 'Szophoklésznél'),
@@ -91,7 +91,7 @@ _NEV_RX = re.compile(r"%s\b(%s)\b%s" % (NEV_VEDELEM_ELOTTE, '|'.join(sorted(NEVA
 
 
 def nevalak(t):
-    """A névalak-csere (K39, DT-F241ac); a védett (modern szótári) helyek változatlanok."""
+    """A névalak-csere (K39, DT1160); a védett (modern szótári) helyek változatlanok."""
     return _NEV_RX.sub(lambda m: NEVALAKOK[m.group(1)], t)
 
 
@@ -163,12 +163,12 @@ def idezojel_parok(t):
 
 def ketes_jelek(t):
     """A nem eldönthető (páratlan, nem szón belüli, nem elíziós) jelek pozíciói: a normalizáló nem nyúl hozzájuk
-    (DT-F241ae); a számláló „nem eldönthető” számként mutatja őket."""
+    (DT1162); a számláló „nem eldönthető” számként mutatja őket."""
     return sorted(i for i, ok in idezojel_parok(t)[1].items() if ok == 'kétes')
 
 
 def idezojel(t):
-    """A páros `'…'` / `` `…' `` idézet „…”-re; a nyitott „…” vagy egy külső pár belsejében »…«-re (DT-F241ad)."""
+    """A páros `'…'` / `` `…' `` idézet „…”-re; a nyitott „…” vagy egy külső pár belsejében »…«-re (DT1161)."""
     parok, _ = idezojel_parok(t)
     jel = {}
     for o, c in parok:
@@ -271,7 +271,7 @@ def szerkesztesek(t):
 
 def reszlet_normalizal(nyers, reszlet):
     """A nyers szövegből kinyert részlet (a glossza: összefüggő részlet vagy kihagyásos, szóköz-normalizált, „…”-re
-    vágott alak) a normalizált alakban (DT-F241ab, B út: a kiválasztás a nyersből, a megjelenés normalizált). A részlet
+    vágott alak) a normalizált alakban (DT1159, B út: a kiválasztás a nyersből, a megjelenés normalizált). A részlet
     karakterei a nyers szöveghez illesztődnek (`difflib`, a leghosszabb egyező blokkok); a teljesen lefedett
     szerkesztés a részletre is érvényes, a részben lefedett név (a vágás a név közepén) a részlet végéről elmarad.
     Szerkesztés nélküli szövegnél a részlet változatlan."""

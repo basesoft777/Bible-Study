@@ -8,7 +8,7 @@ Mért lelet: az egyesített ágon 16 okból 9 kész (0), 7 nyitott; BDB-ZAROJEL 
 
 | ok | előtte → utána | állapot | megjegyzés |
 |---|---|---|---|
-| BDB-KONYVFELOLDAS | 640 → 8 | nyitott | 279 kivétel (Thayer–BDB, DT-F241ah, DT-F241ai) |
+| BDB-KONYVFELOLDAS | 640 → 8 | nyitott | 279 kivétel (Thayer–BDB, DT1165, DT1166) |
 | THAYER-FORRAS-OCR | 323 → 133 | nyitott | |
 | THAYER-NEVALAK-ANGOL | 678 → 0 | kész | a normalizálóval (K39) |
 | THAYER-ZAROJEL-SZETES | 179 → 0 | kész | a normalizálóval (K42) |
@@ -65,7 +65,7 @@ A CI-ellenőrzés (`eszkozok/ellenorzes/futtat.py`, PR-mód) a javítókör utá
   - `teszt_f270_b` B3: az `_olvasoi` a közös `_szakasz_glossza`-n át hívja a `bdb_olvasoi_glossza`-t (DT-F241tmh); a teszt a hívási láncot nézi.
   - `teszt_idezes` GK-07: a B82 (SECE-javítótábla) a `JAVITOTABLA`-ba (`B82 → B28`).
   - `teszt_szotari_karoli` HAMART-számok: 2066 → 2067 hamis párhuzam (B55, az 5Móz 31:4; a csapat C5-listája szerint helyes).
-- **F244 helyőrző-átírás:** a jegyzetben és a csapat `SPEC_thayer_normalizalo.md`-jében két, a main-en már kiosztott régi helyőrzőt a main végleges számára írta volna; a SPEC-beli nyitott tétel a Thayer–BDB normalizálójának olvasó-tétele (ma `N-F241ab`), ezért az átírás elvetve, a hivatkozás javítva.
+- **F244 helyőrző-átírás:** a jegyzetben és a csapat `SPEC_thayer_normalizalo.md`-jében két, a main-en már kiosztott régi helyőrzőt a main végleges számára írta volna; a SPEC-beli nyitott tétel a Thayer–BDB normalizálójának olvasó-tétele (ma `N296`), ezért az átírás elvetve, a hivatkozás javítva.
 - **E16:** a helyi futás PR-cím nélkül ment; a PR címe „[ELLENŐRZŐ]”-előtagú — nem hiba.
 - **F232 olvasó-tesztek:** a `teszt_tervor` séma-egyezése a közös, 2026-11-22-i helyi `pardes.db` indexhiánya (környezet; a Thayer–BDB-gazda jelezte); a `teszt_bdb_vers_jelentes` (Jón/Jóel 1:4, `forras_hiba_okkod`) a Thayer–BDB-oldal `bdb_forras_javitas`-változásából (a Thayer-fejen külön mérve).
 - **Olvasói mérce, 4/18 oldal:** a `/szo/H1242` (LXX-megfelelő πρωΐ → φωσφόρος), az `/1Moz/1` és a `/Zsolt/22` (görög szó-lap 183 → 184, ill. 304 → 305) a main kódján, ugyanazzal a régi helyi `pardes.db`-vel is így tér el: környezeti (a régi adatbázis a `lxx_strong_javitas` előtti). Ennek a PR-nak a hatása egy oldal: a `/szo/H2398` Pi'el 1. pontjának glosszája előtt elmarad a „— ” (K47, DT-F241tmg), valódi javítás. A mérce frissítéséről a szerkesztő dönt.
