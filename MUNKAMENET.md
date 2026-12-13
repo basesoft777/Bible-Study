@@ -164,7 +164,7 @@ nem F8-tárgy (`F8_BRIEF.md` §3). A négy érintett szerep ma:
   (friss kontextus kell hozzá).
 - **Modell-ellenőrzés szerepenként** (a `CLAUDE.md` „Modell-ellenőrzés” részlete, F243). A kért modell: a briefet
   végrehajtó session és a végrehajtó subagent esetén a brief fejlécének `modell` mezője; a független ellenőrnél a saját
-  subagent-fájlja `model` mezője (nem a briefé). `külső:<név>` brief esetén a végrehajtó subagent (`vegrehajto-sonnet`) a
+  subagent-fájlja `model` mezője (nem a briefé); kapu: `eszkozok/ellenor_modell_or.py`). `külső:<név>` brief esetén a végrehajtó subagent (`vegrehajto-sonnet`) a
   burkoló végrehajtó, ezért számára a kért modell a `sonnet`; a külső modell nevét a briefben megadott szkript naplózza, és
   az adattábla `modell` mezőjébe a szkript kimenetéből a ténylegesen futott külső modell neve kerül. Eltérésnél a `/kovetkezo`
   sessionje végrehajtó subagentet is felajánlhat (`.claude/commands/kovetkezo.md` 6. lépés, DT736).

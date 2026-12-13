@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_ellenor_modell_or.py -- az ellenor_modell_or.py egységtesztje (F296). Futtatás: python eszkozok/teszt_ellenor_modell_or.py"""
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+import contextlib
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ellenor_modell_or as em  # noqa: E402
+
+
+def be(tipus, modell=None, eszkoz='Agent'):
+    m = {'subagent_type': tipus, 'prompt': 'x'}
+    if modell is not None:
+        m['model'] = modell
+    return json.dumps({'tool_name': eszkoz, 'tool_input': m}).encode('utf-8')
+
+
+class EllenorModell(unittest.TestCase):
+    def test_opus_atmegy(self):
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'opus'))[0])
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'Opus'))[0])
+
+    def test_sonnet_es_fable_deny(self):
+        for m in ('sonnet', 'fable', 'haiku'):
+            u = em.feldolgoz(be('fuggetlen-ellenor', m))[0]
+            self.assertIsNotNone(u)
+            self.assertIn('Opus', u)
+        self.assertIsNotNone(em.feldolgoz(be('allitas-ellenor', 'sonnet'))[0])
+
+    def test_hianyzo_modell_atmegy(self):
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor'))[0])
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', ''))[0])
+
+    def test_mas_tipus_sonnettel_atmegy(self):
+        self.assertEqual(em.feldolgoz(be('vegrehajto-sonnet', 'sonnet')), (None, None))
+        self.assertEqual(em.feldolgoz(be('general-purpose', 'sonnet')), (None, None))
+
+    def test_task_nev_es_hibas_bemenet(self):
+        self.assertIsNotNone(em.feldolgoz(be('fuggetlen-ellenor', 'sonnet', 'Task'))[0])
+        self.assertEqual(em.feldolgoz(be('fuggetlen-ellenor', 'sonnet', 'Bash')), (None, None))
+        self.assertEqual(em.feldolgoz(b'nem json'), (None, None))
+
+    def test_definicio_figyelmeztetes(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'fuggetlen-ellenor.md'), 'w', encoding='utf-8') as f:
+                f.write('---\nname: fuggetlen-ellenor\nmodel: sonnet\n---\n')
+            u, figy = em.vizsgal('fuggetlen-ellenor', None, d)
+            self.assertIsNone(u)
+            self.assertIn('model: sonnet', figy)
+
+    def test_valodi_definicio_opus(self):
+        self.assertEqual(em.definicio_modellje('fuggetlen-ellenor'), 'opus')
+        self.assertIsNone(em.vizsgal('fuggetlen-ellenor', None)[1])
+
+    def test_main_kimenet(self):
+        ki = io.StringIO()
+        sys.stdin = type('S', (), {'buffer': io.BytesIO(be('fuggetlen-ellenor', 'sonnet'))})()
+        try:
+            with contextlib.redirect_stdout(ki):
+                rc = em.main(['x'])
+        finally:
+            sys.stdin = sys.__stdin__
+        self.assertEqual(rc, 0)
+        h = json.loads(ki.getvalue())['hookSpecificOutput']
+        self.assertEqual(h['permissionDecision'], 'deny')
+        self.assertIn('Opus', h['permissionDecisionReason'])
+
+    def test_main_atengedes_ures_kimenet(self):
+        ki = io.StringIO()
+        sys.stdin = type('S', (), {'buffer': io.BytesIO(be('fuggetlen-ellenor'))})()
+        try:
+            with contextlib.redirect_stdout(ki):
+                rc = em.main(['x'])
+        finally:
+            sys.stdin = sys.__stdin__
+        self.assertEqual((rc, ki.getvalue()), (0, ''))
+
+
+if __name__ == '__main__':
+    unittest.main()
