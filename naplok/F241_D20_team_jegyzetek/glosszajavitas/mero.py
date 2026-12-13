@@ -1,4 +1,4 @@
-"""A glosszajavítás mérőeszköze (F241-D20, DT-F241tm10): pillanatkép a teljes BDB-szakasztáblán és a csoportok soraira."""
+"""A glosszajavítás mérőeszköze (F241-D20, DT-F241tmj): pillanatkép a teljes BDB-szakasztáblán és a csoportok soraira."""
 import os, sys, json
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')

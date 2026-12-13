@@ -249,7 +249,7 @@ def itelet_tabla(nev, ertelmezo_nev):
         return getattr(szotari, ertelmezo_nev)(f.read())
 
 
-# A nem hiba, nem nulla tételek (DT-F241tm1, DT-F241tm6): okonként a legutóbbi mérés név szerinti listája; a kimenet
+# A nem hiba, nem nulla tételek (DT-F241tma, DT-F241tmf): okonként a legutóbbi mérés név szerinti listája; a kimenet
 # külön „nyitott” sorban adja.
 NYITOTT = {}
 
@@ -278,7 +278,7 @@ def pontcim_jeloltek():
 
 
 def szamol_pontcim():
-    """B17 (jelentés nélküli pontcím), DT-F241tm6 (c): a jelöltek (`pontcim_jeloltek`) a pontcím-ítélettábla
+    """B17 (jelentés nélküli pontcím), DT-F241tmf (c): a jelöltek (`pontcim_jeloltek`) a pontcím-ítélettábla
     (`adat/pontcim_itelet.tsv`, SEMA 2.98, kulcs strong + sorszam) szerint: `hiba` → hiba; `alak_szerkezeti` → kizárva;
     `kontextusfuggo`, `nem_eldontheto` → nyitott (név szerint). Amíg van besorolatlan jelölt, a mért szám a jelöltek
     száma, „jelölt, nem hibaszám” jelöléssel (a példák első eleme); a tanú (`bdb_id`, `utvonal`) eltérése és a
@@ -529,7 +529,7 @@ def _lexema_fej(glossza):
 
 
 def sece_homonim_jeloltek():
-    """A SECE homonim-alsor jelöltjei a teljes adaton (DT-F241tm6 (a)): (G, H) pár, ha (1) a SECE G-szócikkének héber
+    """A SECE homonim-alsor jelöltjei a teljes adaton (DT-F241tmf (a)): (G, H) pár, ha (1) a SECE G-szócikkének héber
     listája tartalmazza a H valamelyik Macula-lemmáját (mássalhangzókra); (2) H-nak több B15-alsora van, és pontosan
     egy fő (`fo=igen`); (3) a teljes Macula G–H tokenjeinek glosszái közül egy NEM fő, más lexémájú alsor (a `:` előtti
     fej eltér a főétől: a fő lexéma alpontja nem homonim) glosszájára több token illik, mint a főére. A jelölt alsora a
@@ -581,7 +581,7 @@ def sece_homonim_jeloltek():
 
 
 def szamol_sece_homonim():
-    """SECE homonim-alsor (DT-F241tm6 (b)): hiba = jelölt (`sece_homonim_jeloltek`) − a B81-ben feloldott (G, H) pár
+    """SECE homonim-alsor (DT-F241tmf (b)): hiba = jelölt (`sece_homonim_jeloltek`) − a B81-ben feloldott (G, H) pár
     − az ítélettábla (`adat/sece_homonim_itelet.tsv`, SEMA 2.97, kulcs G + H + a jelölt alsora) `nem_hiba` sora; a
     `nem_eldontheto` nem hiba és nem nulla: név szerint a nyitott sorban. A lapmutató nincs (a B81-es párok lapmérése
     a `sece_homonim_alsor` ok)."""
@@ -602,7 +602,7 @@ def szamol_sece_homonim():
         len(jeloltek), sum(1 for j in jeloltek if (j[0], j[1]) in feloldott), len(nyitott))] + hiba[:2]
 
 
-# --- Gondolatjeles tartalék, nem jelentés (DT-F241tm11) ---
+# --- Gondolatjeles tartalék, nem jelentés (DT-F241tmk) ---
 # A számláló a generátor szabályától függetlenül, a kimenet alakjából dönt: a hiba a glossza, amely (1) a forrásban
 # zárójel vagy szögletes zárójel belsejében áll, (2) kiegyensúlyozatlan zárójelű, (3) nyelvtani alakot ír le (törzsnév,
 # „alakja”, passzív/aktív/szenvedő, igealak-név), vagy (4) nem magyar idegen szó („en honnête”-féle: ékezetes

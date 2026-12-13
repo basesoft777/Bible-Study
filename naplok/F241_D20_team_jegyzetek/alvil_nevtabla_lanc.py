@@ -1,4 +1,4 @@
-"""ALVIL-001 névtábla-lánc (DT-F241tm12 folytatása): a lapgen a gépsorban fut; ha a megállás egy ALVIL-001-es ok hiányzó
+"""ALVIL-001 névtábla-lánc (DT-F241tml folytatása): a lapgen a gépsorban fut; ha a megállás egy ALVIL-001-es ok hiányzó
 `ok_cella`/`ok_leiras_cella` sora, és a cella a már adatban álló B56-címke, ill. -megjegyzés cellaalakja (nyelv.py:152/:175),
 a sort beírja, és újrafuttat. Minden más megállásnál leáll. Új mondatot nem ír.
 Használat: python alvil_nevtabla_lanc.py <kimeneti könyvtár> <napló>"""
@@ -28,7 +28,7 @@ def ir(tipus, cimke, szoveg):
     b = open(q, 'rb').read()
     assert b.endswith(b'\n') and ('%s\t%s\t' % (tipus, cimke)).encode() not in b
     mi = 'címkéje' if tipus == 'ok_cella' else 'megjegyzése'
-    eredet = ('az elutasítási ok %s (adat/elutasitasi_okok.tsv) cellakezdő alakban (DT-F241tm12 folytatása, az ALVIL-001 névtábla-lánca)' % mi)
+    eredet = ('az elutasítási ok %s (adat/elutasitasi_okok.tsv) cellakezdő alakban (DT-F241tml folytatása, az ALVIL-001 névtábla-lánca)' % mi)
     open(q, 'wb').write(b + ('\t'.join([tipus, cimke, szoveg, eredet]) + '\n').encode('utf-8'))
 
 

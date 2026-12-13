@@ -1,4 +1,4 @@
-"""K47 (F241-D20, DT-F241tm7): a BDB-szakasz tartalék-glosszája nem ad nem-jelentést.
+"""K47 (F241-D20, DT-F241tmg): a BDB-szakasz tartalék-glosszája nem ad nem-jelentést.
 
 A régi út a `bdb_olvasoi_glossza` után a `gondolatjel_utani_glossza` végén kapu nélkül, majd a `_szakasz_glossza`-ban
 kapuval is az `alak_utani_glossza`-t hívta; ez a héber szó utáni első kisbetűs futamot adta („consecutivummal”,
@@ -8,7 +8,7 @@ glosszát, 3 935 üres (az üres jobb a tévesnél). A valós szövegek az `adat
 * nem-jelentés → None: H5774/3 „consecutivummal”, H7061/3 „forrásé” (alak-utáni ág), H1570/2 „— csak” csonk;
 * a gondolatjel utáni valódi jelentés megmarad: H2973/3 „bolondul tesz vagy cselekszik”, H7776/2 „róka”.
 
-DT-F241tm8: a jelentések rendje (`kartya_lap._olvasoi`) a 276. sor körül még hívta az `alak_utani_glossza`-t, így
+DT-F241tmh: a jelentések rendje (`kartya_lap._olvasoi`) a 276. sor körül még hívta az `alak_utani_glossza`-t, így
 ugyanarra a szóra a rendben glossza maradt („consecutivummal”), a summaryban üres (H7843-típus); a rend és a summary
 ugyanazt a `_szakasz_glossza`-t kapja, a konzisztencia-próba a kettőt veti össze.
 """
@@ -93,7 +93,7 @@ def _rend_glossza(jel, hu):
 
 
 class RendEsOsszegzesEgyezik(unittest.TestCase):
-    """DT-F241tm8: a jelentések rendje is kimarad az alak-utáni tartalékból, és a rend meg a summary ugyanazt adja."""
+    """DT-F241tmh: a jelentések rendje is kimarad az alak-utáni tartalékból, és a rend meg a summary ugyanazt adja."""
     ESETEK = (('Qal', H5774_3), ('Qal', H7061_3), ('Niph`al', H2973_3),
               ('Hiph`il', 'Hiph`il perfectum: kijelenteni, ünnepélyesen elismerni 5Móz 26:17'),
               ('Hoph`al', 'Hoph`al perfectum 3. hímnemű egyes szám וְשֻׁחַת elrontott, tönkretett, forrásról Péld 25:26'))

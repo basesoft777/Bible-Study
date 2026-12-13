@@ -38,7 +38,7 @@ _GLOSSZA_VAG = re.compile(r'[(\[;:=^]|\s[—–]\s|(?:(?<![\w])[1-5]?[A-ZÁÉÍ�
 _ELSO_ZAROJEL = re.compile(r'\([A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű ]{1,20}\)\s*(?=[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2})')
 
 
-# F csoport (DT-F241tm10): „a. בַּמָּה_9, בַּמֶּה_19 miben ?”, „a. ׳ע בְ: a vétek …”: a héber előtagban `_9` jelű változat,
+# F csoport (DT-F241tmj): „a. בַּמָּה_9, בַּמֶּה_19 miben ?”, „a. ׳ע בְ: a vétek …”: a héber előtagban `_9` jelű változat,
 # vessző vagy kettőspont is áll; csak akkor él, ha a szokásos előtag-levágás után nem marad meghatározás.
 _HEBER_ELOTAG_BOVITETT = re.compile(r'^\s*(?:(?:[֐-׿יִ-ﭏ()\u200e\u200f־]|_\d+|[,:|](?=\s))+\s*)+')
 
@@ -56,7 +56,7 @@ def _glossza_nyers(jel, szoveg):
     s = vegyes_cim_nelkul(jel, jelolo_levag(szoveg or '', jel))
     s = re.sub(r'_\d+', '', re.sub(r'^\s*(?:(?:\d+|[a-z])\.\s*)+', '', s)).lstrip(' =—–-')
     s2 = _glossza_elotag_nelkul(s)
-    # DT-F241tm10, E csoport: „בֶּןבִּֿנְךָ = unokád 2Móz 10:2”: a héber előtag levágása után az egyenlőségjel is előtag
+    # DT-F241tmj, E csoport: „בֶּןבִּֿנְךָ = unokád 2Móz 10:2”: a héber előtag levágása után az egyenlőségjel is előtag
     # (a vágás különben a szöveg elején üresre vág)
     s = s2.lstrip(' =') if s2 != s and s2.lstrip().startswith('=') else s2
     # a meghatározás elején álló rövid zárójeles pontosítás („(mély) tenger, amely …”) a meghatározás része: a vágás
@@ -86,13 +86,13 @@ def olvasoi_glossza(jel, cimke, szoveg):
         s = s[:vag]
     s = re.sub(r'\s+', ' ', s).strip(' ,.;—–-')
     s = re.sub(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$', '', s).rstrip(' ,;—–-')
-    s = re.sub(r',\s+így$', '', s)    # „akárki, akármi, így 3:6”: az „így” az igehelyet vezeti be (DT-F241tm10)
+    s = re.sub(r',\s+így$', '', s)    # „akárki, akármi, így 3:6”: az „így” az igehelyet vezeti be (DT-F241tmj)
     if len(s) > 70:
         s = s[:70].rsplit(' ', 1)[0].rstrip(' ,;') + '…'
     # az alakjegyzékkel nyíló szakasz („perfectum …”, „participium …”) első szava nyelvtani alak, nem jelentés
     if _ALAKTANI_KEZDET.match(s):
         return None
-    if s.lower() in ('stb', 'vö', 'l', 'olv', 'ld'):       # a vágás előtt csak rövidítés maradt (DT-F241tm10)
+    if s.lower() in ('stb', 'vö', 'l', 'olv', 'ld'):       # a vágás előtt csak rövidítés maradt (DT-F241tmj)
         return None
     return s if re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2}', s) else None
 
@@ -120,7 +120,7 @@ def _glossza_elotag_nelkul(s):
     return s
 
 
-# DT-F241tm10, D csoport: „c. עַלאַֿחֲרֵי Ez 41:15 mellett, valaminek a hátánál”: a héber kifejezés után közvetlenül az igehely
+# DT-F241tmj, D csoport: „c. עַלאַֿחֲרֵי Ez 41:15 mellett, valaminek a hátánál”: a héber kifejezés után közvetlenül az igehely
 # áll, és csak utána a meghatározás; az igehely a héber előtag része (a vágás különben a szöveg elején üresre vág).
 _IGEHELY_ELOTAG = re.compile(r'^\s*(?:(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+(?:[-–,;]\s*\d+(?::\d+)?)*[,;]?\s+'
                              r'(?=[a-záéíóöőúüű]{2})')
@@ -178,7 +178,7 @@ _THAYER_META = re.compile(r'(?i)Septuaginta|használ|\bidő\b|aoriszt|alakban|sz
 
 
 def _nyers(hu):
-    """A Thayer-szöveg normalizálás előtti alakja (DT-F241ab, DT-F241tm2): a lapgen normalizálója
+    """A Thayer-szöveg normalizálás előtti alakja (DT-F241ab, DT-F241tmb): a lapgen normalizálója
     (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
     return getattr(hu, 'nyers', hu)
 
@@ -286,7 +286,7 @@ def mellekmondat_le(glossza):
     return maradek
 
 
-# DT-F241tm7: a szófaj-előtagos BDB-fej („[גָּלַשׁ] ige ülni, felülni …”, „I. סִיר főnév hímnemű^Jer 1:13 fazék (…”):
+# DT-F241tmg: a szófaj-előtagos BDB-fej („[גָּלַשׁ] ige ülni, felülni …”, „I. סִיר főnév hímnemű^Jer 1:13 fazék (…”):
 # a lemma (héber alak, szögletes zárójelben is), utána a szófaj, a nem, a törzs és a nyelvtani igehely; a jelentés ezek
 # után áll. Csak a lemma + legalább egy szófaj után, és csak akkor, ha a meglévő szabályok nem adtak glosszát.
 _FEJ_LEMMA_RX = re.compile(r'^[\[(]?[\u0591-\u05F4\uFB1D-\uFB4F]+[\]),]*$')
@@ -367,7 +367,7 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
                 if not _ALAKTANI_MEGJEGYZES.fullmatch(jelolt):
                     g = jelolt
         if not g:
-            g = szofaj_fej_glossza(s)   # DT-F241tm7
+            g = szofaj_fej_glossza(s)   # DT-F241tmg
     if cimke or not g:
         return g
     s, vag = _glossza_nyers(jel, szoveg)
@@ -386,7 +386,7 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
     return mellekmondat_le(g)
 
 
-# DT-F241tm10, C csoport: az alakcímkével nyíló BDB-szakasz („perfectum יִשְׁבֹּר Jer 19:11, stb.; … — megfog”), amelyben a
+# DT-F241tmj, C csoport: az alakcímkével nyíló BDB-szakasz („perfectum יִשְׁבֹּר Jer 19:11, stb.; … — megfog”), amelyben a
 # jelentés az alaklista végén vagy egy igehely után áll. Szűk, bizonyítékos szabály: a szakasz eleje CSAK alaklista-elemekből
 # áll (nyelvtani szó, héber alak, igehely, zárójeles megjegyzés, „stb.”, „összesen N-szer”, „és máshol”, „—”, „;”), és az
 # első más szó kisbetűs magyar szó, amely közvetlenül igehely, héber alak, „—” vagy „;” után áll. Bármi más (ismeretlen

@@ -1,4 +1,4 @@
-# DT-F241tm7: a szófaj-fej szabály 2744 új BDB-glosszájának véletlen mintája (random.seed(717), 40 sor); ítélet: H = tiszta jelentés, R = elfogadható (a jelentés mellett más is tapad), N = nem jelentés. A kézi ítélet a magyar BDB-szakasz alapján (normalizalo, claude-opus-5-5). | scope=adat/bdb_szakasz_hu.tsv (B78 után): a HEAD bdb_olvasoi_glossza üres, a munkafáé nem | forras=scratchpad tm7_ellenor.py, tm7_minta_ir.py | ts=2026-12-12
+# DT-F241tmg: a szófaj-fej szabály 2744 új BDB-glosszájának véletlen mintája (random.seed(717), 40 sor); ítélet: H = tiszta jelentés, R = elfogadható (a jelentés mellett más is tapad), N = nem jelentés. A kézi ítélet a magyar BDB-szakasz alapján (normalizalo, claude-opus-5-5). | scope=adat/bdb_szakasz_hu.tsv (B78 után): a HEAD bdb_olvasoi_glossza üres, a munkafáé nem | forras=scratchpad tm7_ellenor.py, tm7_minta_ir.py | ts=2026-12-12
 n	strong	sorszam	glossza	itelet	megjegyzes
 1	H3462	2	alszik	H	
 2	H2271	2	társ, kereskedelmi vagy mesterségbeli társ	H	

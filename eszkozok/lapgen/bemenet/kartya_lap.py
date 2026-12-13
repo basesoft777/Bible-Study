@@ -265,7 +265,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             lat.add(kk)
             sorok.extend(_hianyzo_szulok(g, szotar, strong, kk, utak, behuz))
             cimke = g.cimke_nyers(szotar, strong.kod, kk)
-            # A jelentések rendje és az összegzés ugyanazt a glosszát adja (F241-D20, DT-F241tm8): egy függvény,
+            # A jelentések rendje és az összegzés ugyanazt a glosszát adja (F241-D20, DT-F241tmh): egy függvény,
             # az `alak_utani_glossza`-tartalék itt sincs (a szakasz üres glosszája nem kap alak-utáni szót).
             gl = _szakasz_glossza(jel, cimke, hu, thayer)
             tartalom, n = 'glossza', 0
@@ -353,14 +353,14 @@ def _fv(sz, elem):
 def _szakasz_glossza(jel, cimke, hu, thayer):
     """A BDB/Thayer szakasz glosszája; a BDB-ben a gondolatjel utáni és a morfológiai tartalékkal. Az alak-utáni
     tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
-    nem-jelentést adta (F241-D20, DT-F241tm7); az üres glossza jobb a tévesnél."""
+    nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél."""
     gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
     if not gl and not thayer:
         gl = K.gondolatjel_utani_glossza(hu)
         if not gl:
             gl = _bdb_morfo_glossza(jel, hu)
         if not gl:
-            # DT-F241tm10, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
+            # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
             # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
             gl = szotari_glossza.alaklista_utani_glossza(jel, hu)
     return gl

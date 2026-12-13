@@ -1,4 +1,4 @@
-# B19: a regresszió nem futtatható — a mérce elavult (DT-F241tm9/1), a frissítés elmaradt
+# B19: a regresszió nem futtatható — a mérce elavult (DT-F241tmi/1), a frissítés elmaradt
 
 Futás: `general.py --cel lexikon2 --id HAMART-001` (EXIT 0), majd `eszkozok/lapgen/regresszio.py --id HAMART-001 --uj <scratch>/uj/lexikon` (gépsor, kizárólagos; HEAD af5ace5f6, tiszta fa). Eredmény: „A MÉRCE NEM FUTTATHATÓ” (EXIT 2). `--hash-mod munka`-val is ugyanez (az olvasási napló összevetése módtól független). Lapeltérés-lista ezért nem készült; a fa nem változott, a `naplok/F218_referencia.tsv` érintetlen.
 
@@ -11,7 +11,7 @@ Futás: `general.py --cel lexikon2 --id HAMART-001` (EXIT 0), majd `eszkozok/lap
 
 **6 bemenet nincs a referencia-táblában** (új azóta): B77 lsj_forras_javitas, B78 szotar_hu_javitas, B79 konkordancia/Thayer_teljes, B80 Karoli_KH_MEK_konyvaliasok, B81 sece_homonim_alsor, B82 sece_javitas.
 
-A hash-sorok utoljára az F239.47-ben (ee0f2f011) frissültek; azóta a main és a team-ág sok bemenetet változtatott. A DT-F241tm9/1 „a lapok eltérése pontosan a jóváhagyott/C5-lista” feltétele így nem mérhető a mércén: a regresszió előbb a teljes mérce frissítését kívánja (kör: a referencialap is a régi állapoté).
+A hash-sorok utoljára az F239.47-ben (ee0f2f011) frissültek; azóta a main és a team-ág sok bemenetet változtatott. A DT-F241tmi/1 „a lapok eltérése pontosan a jóváhagyott/C5-lista” feltétele így nem mérhető a mércén: a regresszió előbb a teljes mérce frissítését kívánja (kör: a referencialap is a régi állapoté).
 
 ## Következmény és javaslat
 - A „frissítés a regresszió után” sorrend nem tartható: a regresszió csak frissített hash-sorokkal fut, a frissítés pedig a lap eltérésének előzetes igazolását kívánná. Az eltérés-lista (jóváhagyott/C5) egyetlen független forrása a már kész `naplok/F241_D20_team_jegyzetek/c5/C5_lista.md` (régi vs. új kód, azonos bemeneten), amely HAMART-001-en 1 glossza-változást, a TEREMT-001 és ISTENTISZT-001 lapon 0-t mutat.

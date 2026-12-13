@@ -1,4 +1,4 @@
-# K47 / DT-F241tm8: az `alak_utani_glossza` hívása a jelentések rendjében (`kartya_lap.py` 276. sor), mérés javítás nélkül
+# K47 / DT-F241tmh: az `alak_utani_glossza` hívása a jelentések rendjében (`kartya_lap.py` 276. sor), mérés javítás nélkül
 
 **Lelet:** a hívás a teljes BDB-adaton (36 621 szakaszsor) **1 289 sor** jelentésrendi glosszáját adja, mind olyan, amelyet a P3 a summaryban már kivett (régi nem üres → új üres: 1 289/1 289). A kiadott négy lapon **71 sor** érintett (TEREMT-001: 0, TEREMT-002: 4, HAMART-001: 30, ISTENTISZT-001: 37). A mintán látható értékek többsége nem jelentés („consecutivummal”, „helyett”, „csak”, „suffixummal”). *Proveniencia: scope=adat/bdb_szakasz_hu.tsv (B78 cseréivel, `folt_szamlalo.bdb_hu`), cimke='' közelítéssel (a jóváhagyott szakaszcímkét nem töltöttem be; ahol van, a `bdb_olvasoi_glossza` ad értéket, és a hívás nem fut); a lapok H-Strongjai a `lexikon/<ID>_TUDOMANYOS.md` H-számai | forras=scratchpad k276_meres.py (kimenet: k276_kimenet.txt), a `kartya_lap._olvasoi` 262–282. sorának ágát tükrözi | ts=2026-12-12.*
 

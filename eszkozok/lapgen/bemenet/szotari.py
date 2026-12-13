@@ -277,9 +277,9 @@ _SECE_JAVITAS_PROV_RX = re.compile(r'^(manual|scope=[^|]+\| forras=[^|]+\| ts=\S
 _SECE_ITELET_OSZLOPOK = ('strong', 'sece_alak', 'macula_alak', 'itelet', 'indoklas', 'proveniencia')
 _SECE_ITELETEK = ('nem_hiba', 'nem_eldontheto')
 _SECE_ITELET_STRONG_RX = re.compile(r'^G\d{4}$')   # a görög kötet szócikke (a betűcsere-ok csak ott mér)
-# A SECE homonim-alsor gyanúinak ítéletei (SEMA 2.97, DT-F241tm6): ítélettábla, a lapgen nem olvassa.
+# A SECE homonim-alsor gyanúinak ítéletei (SEMA 2.97, DT-F241tmf): ítélettábla, a lapgen nem olvassa.
 _HOMONIM_ITELET_OSZLOPOK = ('gorog_strong', 'heber_strong', 'b15_entry_id', 'itelet', 'indoklas', 'proveniencia')
-# A B17 pontcím-gyanúinak ítéletei (SEMA 2.98, DT-F241tm6): ítélettábla, a lapgen nem olvassa.
+# A B17 pontcím-gyanúinak ítéletei (SEMA 2.98, DT-F241tmf): ítélettábla, a lapgen nem olvassa.
 _PONTCIM_ITELET_OSZLOPOK = ('strong', 'sorszam', 'bdb_id', 'utvonal', 'pontcim_alak', 'itelet', 'indoklas',
                             'proveniencia')
 _PONTCIM_ITELETEK = ('hiba', 'alak_szerkezeti', 'kontextusfuggo', 'nem_eldontheto')

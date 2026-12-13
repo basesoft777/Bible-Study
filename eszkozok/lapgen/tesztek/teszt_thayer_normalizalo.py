@@ -1,5 +1,5 @@
 """A Thayer-normalizáló (`lapgen.bemenet.thayer_normalizalo`; DT-F241aa K46, DT-F241v K39, DT-F241w K42, 2. változat:
-DT-F241ab–af, DT-F241tm2) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
+DT-F241ab–af, DT-F241tmb) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
 (DT-F241ac), az idempotencia, a B78 utáni kötött sorrend a `thayer_fa`-n, és a glossza-kinyerés (B út: a kiválasztás a
 nyers alakból, a megjelenés normalizált)."""
 import os
@@ -114,7 +114,7 @@ class Esetek(unittest.TestCase):
 
 
 class ReszletNormalizal(unittest.TestCase):
-    """B út (DT-F241tm2): a nyersből kinyert részlet a normalizált alakban; csak a normalizáló saját cseréi."""
+    """B út (DT-F241tmb): a nyersből kinyert részlet a normalizált alakban; csak a normalizáló saját cseréi."""
 
     def test_reszlet(self):
         t = "kamra, különösen 'belső kamra' (Mt 6:6)"

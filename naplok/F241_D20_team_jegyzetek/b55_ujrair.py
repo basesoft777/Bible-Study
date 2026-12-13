@@ -1,4 +1,4 @@
-"""A B55 újraírása megálló kapuval (DT-F241tm3 (2)): az új tábla (a szotari_alak_epit.py kimenete) csak akkor kerül a helyére, ha
+"""A B55 újraírása megálló kapuval (DT-F241tmc (2)): az új tábla (a szotari_alak_epit.py kimenete) csak akkor kerül a helyére, ha
 a sorok kulcshalmaza azonos, a változott sorok száma pontosan VART, és a változott kulcsok az előzetesen mért 1123-as halmaz
 részei, a 7 kizárt alak nélkül. Használat: python b55_ujrair.py <új tábla> <az 1123-as mérés táblája>"""
 import shutil

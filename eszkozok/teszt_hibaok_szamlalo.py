@@ -5,11 +5,11 @@
 Szintetikus TSV- és lap-mappákon ellenőrzi az okok számlálóit:
 - (a) szotari_jel (K48): a fel nem oldott, szóhatáros jel a nem elavult BDB/Thayer `forditas_hu` sorokban, a B78
   után; a lapokon a nyers, szóhatáros előfordulás.
-- (b) pontcim (DT-F241tm6 (c)): a jelöltek a pontcím-ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem
+- (b) pontcim (DT-F241tmf (c)): a jelöltek a pontcím-ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem
   hibaszám”.
-- (c) sece_homonim (DT-F241tm6 (b)): jelölt − B81 − nem_hiba; a nem_eldontheto nyitott.
+- (c) sece_homonim (DT-F241tmf (b)): jelölt − B81 − nem_hiba; a nem_eldontheto nyitott.
 - (d) a B81 két oka; a folt_szamlalo.py SECE-HEBER-BETUCSERE része (B82-tábla nyers kulccsal, S1/VALTOZAT,
-  ítélettábla, DT-F241tm1).
+  ítélettábla, DT-F241tma).
 
 A teszt ideiglenes mappát épít, és a `hibaok_szamlalo` modul `GYOKER`,
 `ADAT`, `KONK`, `LEXIKON`, `PROBA` konstansait monkey-patcheli, így a
@@ -148,7 +148,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(tabla_db, 0)
         self.assertEqual(lap_db, 0)
 
-    # --- (b) pontcim, (c) sece_homonim: a DT-F241tm6 óta mérnek (a régi NotImplementedError-tesztek helyett l. lent:
+    # --- (b) pontcim, (c) sece_homonim: a DT-F241tmf óta mérnek (a régi NotImplementedError-tesztek helyett l. lent:
     # test_pontcim_*, test_sece_homonim_*).
 
     # --- (d) B81: sece_homonim_g1311_h2254 és sece_homonim_alsor
@@ -172,7 +172,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
         self.assertEqual(tabla_db, 0)
         self.assertIsNone(lap_db)
-        # A B81 a 8de119aa6 óta 5 referenciasor + 30 független ellenőrzésen átment sor (DT-F241tm4/tm9): a
+        # A B81 a 8de119aa6 óta 5 referenciasor + 30 független ellenőrzésen átment sor (DT-F241tmd/tm9): a
         # referencián kívüli sorok száma a mai TSV-ből számolt, és mindegyiknek van egyértelmű várt glosszája.
         b81 = HS.b81_sorok()
         self.assertEqual(len(set((g, h) for g, h, _ in b81)), len(b81))  # egy pár, egy sor
@@ -251,7 +251,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(lap_db, 0)
         self.assertEqual(len(peldak), 3)
 
-    # --- pontcim (DT-F241tm6 (c)): ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem hibaszám”
+    # --- pontcim (DT-F241tmf (c)): ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem hibaszám”
     def _pontcim(self, jeloltek, itelet_sorok):
         regi = HS.pontcim_jeloltek
         HS.pontcim_jeloltek = lambda: jeloltek
@@ -285,7 +285,7 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(tabla, 1)
         self.assertIn('elavult_itelet=1', peldak[0])
 
-    # --- sece_homonim (DT-F241tm6 (b)): jelölt − B81 − nem_hiba; nem_eldontheto nyitott
+    # --- sece_homonim (DT-F241tmf (b)): jelölt − B81 − nem_hiba; nem_eldontheto nyitott
     def _homonim_adat(self, itelet_sorok=(), b81=()):
         _ir(os.path.join(HS.ADAT, 'lxx_strong_javitas.tsv'),
             'alak_norm\thibas_strong\thelyes_strong\tok\tindok\tproveniencia\n')
@@ -426,7 +426,7 @@ class SeceBetucsereTeszt(unittest.TestCase):
             + ''.join('%s\t%s\t%s\t%s\tteszt\tmanual\n' % s for s in sorok))
 
     def test_itelet_nem_hiba_kizar_nem_eldontheto_nyitott(self):
-        # DT-F241tm1: a nem_hiba kizár; a nem_eldontheto nem hiba, de nem is nulla: név szerint a nyitott sorban.
+        # DT-F241tma: a nem_hiba kizár; a nem_eldontheto nem hiba, de nem is nulla: név szerint a nyitott sorban.
         self._macula([(H_ALA_JO, 'H0423', 'x', 'G2671'), (H_KALA, 'H3615', 'x', 'G2664')])
         self._sece([('G2671', [H_ALA_HIBAS]), ('G2664', [H_BALA_NFC])])
         self.assertEqual(len(FS.ok_sece_heber_betucsere(self.gy)), 2)
@@ -456,7 +456,7 @@ class SeceBetucsereTeszt(unittest.TestCase):
 
 
 class GondolatjelNemJelentesTeszt(unittest.TestCase):
-    """DT-F241tm11: a `gondolatjel_nem_jelentes` számláló oka és a valós adat nulla."""
+    """DT-F241tmk: a `gondolatjel_nem_jelentes` számláló oka és a valós adat nulla."""
 
     def test_oka(self):
         import hibaok_szamlalo as H

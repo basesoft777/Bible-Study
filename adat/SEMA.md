@@ -3249,17 +3249,17 @@ indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`. A folt-kapu
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`. **Mit nem mér:** hogy a javított alak helyes-e (az `indoklas` és
 a proveniencia a beíró felelőssége).
 
-### 2.96 `sece_betucsere_itelet.tsv` — a SECE betűcsere-gyanúinak ítélete (F241-D20, DT-F241tm1, 2026-12-12)
+### 2.96 `sece_betucsere_itelet.tsv` — a SECE betűcsere-gyanúinak ítélete (F241-D20, DT-F241tma, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** a folt-számláló `SECE-HEBER-BETUCSERE` okának (`eszkozok/folt_szamlalo.py`
 `ok_sece_heber_betucsere`) egy találata, vagyis egy SECE-elem, amely egy betűben eltér egy Macula-lemmától, és annak
-ítélete. A lapra nem hat, a lapgen nem olvassa; a valódi forráshiba javítása a B82-be (2.93) kerül, nem ide. Fejléccel
+ítélete. A lapra nem hat, a lapgen nem olvassa; a valódi forráshiba javítása a B82-be (2.95) kerül, nem ide. Fejléccel
 indul; a sorokat a forrásvizsgálat írja.
 
 | Oszlop | Tartalom |
 |---|---|
 | `strong` | a SECE görög szócikkének Strong-kódja, nullával kitöltve (`^G\d{4}$`) |
-| `sece_alak` | a szócikk `Hebrew:` listájának eleme, nyersen, NFC nélkül (mint a 2.93 `forras_alak`-ja) |
+| `sece_alak` | a szócikk `Hebrew:` listájának eleme, nyersen, NFC nélkül (mint a 2.95 `forras_alak`-ja) |
 | `macula_alak` | az a Macula-lemma, amelytől a SECE-elem egy betűben eltér, mássalhangzós alakban (a számláló `massalhangzo()` kimenete) |
 | `itelet` | `nem_hiba` (a SECE-alak helyes, a számláló kizárja) · `nem_eldontheto` (nyitott tétel marad) |
 | `indoklas` | a forrás (Macula-token, szótár), amely az ítéletet alátámasztja (nem üres) |
@@ -3271,7 +3271,7 @@ hibás fejléc, mezőszám, Strong-kód vagy ítélet, üres vagy szóközzel sz
 proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu leltárában nem áll (ítélet, nem javítósor). Teszt:
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
 
-### 2.97 `sece_homonim_itelet.tsv` — a SECE homonim-alsor gyanúinak ítélete (F241-D20, DT-F241tm6, 2026-12-12)
+### 2.97 `sece_homonim_itelet.tsv` — a SECE homonim-alsor gyanúinak ítélete (F241-D20, DT-F241tmf, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** egy SECE G–H pár és a B15 héber alsor (a homonim-feloldás gyanúja) ítélete. A
 javítás (forrásolt alsor-kapcsolat) a B81-be (2.92) kerül, nem ide; a lapgen ezt a táblát nem olvassa. Fejléccel
@@ -3291,7 +3291,7 @@ Az első sor `#` megjegyzés. **Kulcs:** `gorog_strong` + `heber_strong` + `b15_
 Strong-pár, `b15_entry_id`, ítélet, üres indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`). A folt-kapu
 leltárában nem áll. Teszt: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`.
 
-### 2.98 `pontcim_itelet.tsv` — a B17 pontcím-gyanúinak ítélete (F241-D20, DT-F241tm6, 2026-12-12)
+### 2.98 `pontcim_itelet.tsv` — a B17 pontcím-gyanúinak ítélete (F241-D20, DT-F241tmf, 2026-12-12)
 
 **Kézi ítélettábla, nem javítótábla:** a `pontcim` ok (`adat/hibaokok.tsv`; B17: jelentés nélküli pontcím a szótári
 kártyán) egy gyanús sora, a `bdb_szakasz_hu.tsv` egy sora, és annak ítélete. A lapgen nem olvassa. Fejléccel indul; a

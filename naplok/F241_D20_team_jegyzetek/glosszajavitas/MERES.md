@@ -1,4 +1,4 @@
-# Glosszajavítás (DT-F241tm10, tm11): mérés
+# Glosszajavítás (DT-F241tmj, tm11): mérés
 *glosszajavito tag, 2026-12-12; modell: claude-sonnet-5-5 (a mintaítéletek: claude-opus-5-5)*
 
 **Eredmény:** pontcim hiba 271 → 155 (jelöltek 837 → 694; 6 új, még besorolatlan üres sor a gondolatjel-kapu miatt); gondolatjel_nem_jelentes 12 → 0.

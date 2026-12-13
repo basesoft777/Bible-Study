@@ -132,7 +132,7 @@ _NEM_JELENTES = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalósz
 
 
 # A gondolatjel utáni szöveg, amely nyelvtani alakot ír le vagy törzsnevet említ („a Qal szenvedő alakja”, „szenvedő
-# alakban”, „az alak esetleg Pi`el”): utalás az alakra, nem a szakasz jelentése (F241-D20, DT-F241tm11).
+# alakban”, „az alak esetleg Pi`el”): utalás az alakra, nem a szakasz jelentése (F241-D20, DT-F241tmk).
 _GJ_NEM_JELENTES = re.compile(
     r"(?i)\b(?:qal|niph\W?al|pi\W?el|pu\W?al|hiph\W?il|hoph\W?al|hithpa\W?el|hithpo\W?el|po\W?el|pe\W?al|pa\W?el|"
     r"aph\W?el|haph\W?el|pilpel|polel)\b|\balak(?:ja|ban|ot|ok)?\b|\bpassz[ií]v|\baktív\b|\bszenved[őo]\b|"
@@ -158,14 +158,14 @@ def _zarojelben_van(szoveg, poz):
 def gondolatjel_utani_glossza(hu):
     """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
     nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
-    (F241-D20, DT-F241tm7); a nem jelentés (`_NEM_JELENTES`) None."""
+    (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None."""
     def jo(g):
         return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
                 and g.lower() not in _NEM_JELENTES and not _GJ_NEM_JELENTES.search(g)
                 and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
     for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
         # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
-        # szakasz jelentését vezeti be (F241-D20, DT-F241tm11)
+        # szakasz jelentését vezeti be (F241-D20, DT-F241tmk)
         # csak a lezárt pár számít: a soha be nem zárt nyitó zárójel (OCR-zaj: „לוֺ(בּוֺׅ”) nem zár körbe semmit (H7378/4)
         if _zarojelben_van(hu or '', m.start()):
             continue

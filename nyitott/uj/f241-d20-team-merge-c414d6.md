@@ -1,0 +1,1 @@
+- **N-F241tma** — A KAROLI-SZOTARI-ALAK számlálójának (`eszkozok/folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK`) bővítése a teljes Károli-lexikonra, a találatok név szerinti listájával (DT-F241tmm); ma a számláló a motívumszavakat méri (0), a teljes lexikonon a mért 2847 egyszeri mérés (forras-maradék). (F241-D20, 2026-12-13)

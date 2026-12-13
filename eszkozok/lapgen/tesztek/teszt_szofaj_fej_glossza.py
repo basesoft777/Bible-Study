@@ -1,4 +1,4 @@
-"""DT-F241tm7: a szófaj-előtagos BDB-fej („[lemma] ige/főnév … <jelentés>”) glosszája a `szotari_glossza.
+"""DT-F241tmg: a szófaj-előtagos BDB-fej („[lemma] ige/főnév … <jelentés>”) glosszája a `szotari_glossza.
 bdb_olvasoi_glossza`-ban. A bemenetek a `adat/bdb_szakasz_hu.tsv` valódi sorainak eleje (a K47 mérés pótmintájából és a
 véletlen mintából); a javítás előtt mindegyik glossza üres volt."""
 import os

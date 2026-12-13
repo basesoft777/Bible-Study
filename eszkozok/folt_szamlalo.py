@@ -440,7 +440,7 @@ def sece_betucsere_jeloltek(gy):
     `naplok/F241_D20_team_jegyzetek/sece_betucsere/minta.tsv`; az integrátor döntése, 2026-12-12):
     S1 — a Macula-alak maga is a SECE-lista eleme: külön listatétel, nem betűcsere (mintán 12/12 nem_hiba);
     VALTOZAT — ו/י vagy ת/ה, a teljes Maculán igazolt helyesírási változat (`sece_valtozat`);
-    NEM_HIBA, NYITOTT — az ítélettábla (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96; DT-F241tm1) `nem_hiba`, ill.
+    NEM_HIBA, NYITOTT — az ítélettábla (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96; DT-F241tma) `nem_hiba`, ill.
     `nem_eldontheto` sora; kulcs: (görög Strong, a SECE-elem nyers alakja, a Macula-alak mássalhangzói)."""
     javitas = sece_javitas_tabla(gy)
     itelet = sece_itelet_tabla(gy)
@@ -594,7 +594,7 @@ def kivetel_szetvalaszt(talalat, kulcsok):
     return fo, kivett, elavult
 
 
-# Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tm1).
+# Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tma).
 NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere}
 
 

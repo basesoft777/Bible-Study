@@ -1,4 +1,4 @@
-"""DT-F241tm10/tm11: az alaklistával nyíló BDB-szakasz glosszája (C–H csoport) és a gondolatjeles tartalék kapuja.
+"""DT-F241tmj/tm11: az alaklistával nyíló BDB-szakasz glosszája (C–H csoport) és a gondolatjeles tartalék kapuja.
 
 A tesztek a javítás nélkül buknának: a `szotari_glossza.alaklista_utani_glossza`, az igehely/egyenlőségjel utáni
 előtag-levágás és a gondolatjeles tartalék zárójel- és nyelvtani-alak kapuja a javítás előtt nem létezett. A szövegek az

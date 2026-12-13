@@ -66,7 +66,7 @@ for x in sor:
     if ok == 'hiba':
         javitott = pont[(g, masik)].most_common(1)[0][0]
         ind = ('betűcsere (%s): %s; a SECE-alak (%s) Macula-tokenjei (n=%s; %s) a görög jelentést nem adják. Macula-tokennel '
-               'igazolt javítás (DT-F241tm1).') % (x[I['betupar']], mpar, l, x[I['sece_l_n']], x[I['sece_l_gloss']][:80] or 'nincs')
+               'igazolt javítás (DT-F241tma).') % (x[I['betupar']], mpar, l, x[I['sece_l_n']], x[I['sece_l_gloss']][:80] or 'nincs')
         jav.append([g, ny, javitott, ind, PROV])
         okk.append(['adat/sece_javitas.tsv', '%s|%s' % (g, ny), 'SECE-HEBER-BETUCSERE'])
     elif ok == 'nem_hiba':

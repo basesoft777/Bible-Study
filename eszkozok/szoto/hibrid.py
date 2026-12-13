@@ -251,7 +251,7 @@ _TOVALTO_SZOTARI = set(TOVALTO.values())
 _HATAROZOSZO_VAL = {'azonnal', 'ezennel', 'nappal', 'bizonnyal'}
 # a hasonult -val/-vel szabály mért téves tövei (a helyes alak másik szóra menne: félszemmel ↛ félsz, figyelemmel ↛ figyel);
 # a szabály ezekre nem fut, a régi érték marad. Mérés: a B55 régi → új testvéralak-próbája, 1123 változó sorból 7
-# (naplok/F241_D20_team_jegyzetek/b55_meres.md; DT-F241tm3). A javítás iránya (nyitott lelet): a hasonult tőre a birtokos
+# (naplok/F241_D20_team_jegyzetek/b55_meres.md; DT-F241tmc). A javítás iránya (nyitott lelet): a hasonult tőre a birtokos
 # és többes jel leválasztása csak a tő igazolt szófajával.
 _HASONULT_TEVES = {'félszemmel', 'figyelemmel', 'ismeretekkel', 'sártökkel', 'karommal', 'öveddel', 'étkemmel'}
 # a birtokos listában álló többes jel: a ragtalan névről a gyakorisági arány nélkül is leválik (Filiszteusok -> Filiszteus)

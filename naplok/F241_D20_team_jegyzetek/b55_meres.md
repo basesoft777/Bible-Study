@@ -16,7 +16,7 @@ Modell: claude-opus-5-5. Kód: `eszkozok/szoto/hibrid.py` (CK). Gyökérok: (1) 
 
 A próba a hasonult alak új tövét a régi tábla testvéralakjaiéval veti össze (ugyanaz a tő más raggal). Eredmény: 1000 egyezik, 11 eltér, 87-nek nincs testvére, 25 nem hasonult alak. Az eltérő és a testvér nélküli sorokat egyenként átnéztem.
 
-- **Téves tő, kizárva (7):** félszemmel→félsz, figyelemmel→figyel, ismeretekkel→ismer, sártökkel→sárt, karommal→karom, öveddel→öve, étkemmel→étke. A kód `_HASONULT_TEVES` halmazában állnak; a régi értékük marad (DT-F241tm3).
+- **Téves tő, kizárva (7):** félszemmel→félsz, figyelemmel→figyel, ismeretekkel→ismer, sártökkel→sárt, karommal→karom, öveddel→öve, étkemmel→étke. A kód `_HASONULT_TEVES` halmazában állnak; a régi értékük marad (DT-F241tmc).
 - **Csonka tő, bent marad, nyitott lelet (8):** munkatársaimmal→munkatársaim, prédikálásommal→prédikálásom, szarvaitokkal→szarvait, Gonoszságukkal→gonoszságuk, Trombitákkal→trombiták, Arábiabeliekkel→Arábiabeliek, drágaságokkal→drágaságok, esedezésekkel→esedezések. A javítás iránya: a hasonult tőre is fusson le a `_csupasz` többes- és birtokosjel-menete.
 - **A három ismert minta**, régi → új (1123-as tábla): ismeret*→ismer 1 → 2, erőd*→erőd 3 → 4, fiaik*→fiaik 6 → 7. A kizárás után az ismeretekkel a régi értékén marad, így 1 → 1.
 

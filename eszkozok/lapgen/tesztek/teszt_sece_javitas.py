@@ -124,7 +124,7 @@ def itelet_tabla(*sorok):
 
 
 class Itelet(unittest.TestCase):
-    """A SECE betűcsere-ítéletei (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96, DT-F241tm1)."""
+    """A SECE betűcsere-ítéletei (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96, DT-F241tma)."""
 
     def test_a_repo_tablaja_ertelmezheto(self):
         with open(kozos.GYOKER + '/adat/sece_betucsere_itelet.tsv', encoding='utf-8') as f:
@@ -163,7 +163,7 @@ PONTCIM_SOR = ('H0001', '3', 'BDB17', '1.a', '1. a.', 'alak_szerkezeti', 'ok', '
 
 
 class TovabbiItelettablak(unittest.TestCase):
-    """A SECE homonim-alsor és a B17 pontcím ítélettáblája (SEMA 2.97, 2.98, DT-F241tm6)."""
+    """A SECE homonim-alsor és a B17 pontcím ítélettáblája (SEMA 2.97, 2.98, DT-F241tmf)."""
 
     def test_a_repo_tablai_ertelmezhetok(self):
         for rel, fv in (('adat/sece_homonim_itelet.tsv', szotari_be.sece_homonim_itelet_ertelmez),

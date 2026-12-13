@@ -1,6 +1,6 @@
 # SECE-HEBER-BETUCSERE: a nem eldönthető tételek bontása betűpár szerint, és egy Macula-alapú szabály mérése
 
-A 231 nyitott tétel 227 egyedi kulcs (a további 4 ismétlődő SECE-elem). Ebből 188 olyan, amelyben a Macula-alakot egyetlen token köti a görög szóhoz. A legnagyobb csoport az א/ע-pár: 49 tétel, ebből 47 egytokenes. Ugyanennek a párnak a 2+ tokenes, eldöntött tételei közül 30 hiba, 0 nem_hiba és 2 nem eldönthető. Szabályt nem hoztam be (DT-F241tm9 (5)).
+A 231 nyitott tétel 227 egyedi kulcs (a további 4 ismétlődő SECE-elem). Ebből 188 olyan, amelyben a Macula-alakot egyetlen token köti a görög szóhoz. A legnagyobb csoport az א/ע-pár: 49 tétel, ebből 47 egytokenes. Ugyanennek a párnak a 2+ tokenes, eldöntött tételei közül 30 hiba, 0 nem_hiba és 2 nem eldönthető. Szabályt nem hoztam be (DT-F241tmi (5)).
 
 Mérés: `ne_bontas.py` → `ne_bontas.tsv`, a `sece_jellemzo.tsv` és a `dontesek.tsv` alapján. Modell: claude-opus-5-5; ts=2026-12-12.
 
