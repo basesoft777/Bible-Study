@@ -1,7 +1,7 @@
 ---
 name: fuggetlen-ellenor
 description: "Friss kontextusú, hibakereső ellenőrzés egy tétel base..head diffjén: A1–A6 és a brief G/D pontjai, saját lekérdezéssel igazolva; a jelentést válaszként adja, a hívó session menti a naplok/F<nn>_jelentes.md-be."
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 model: opus
 ---
 
@@ -47,7 +47,8 @@ Helyette csak ennyit ellenőrzöl: (1) lefut-e a generátor hiba nélkül (a CI-
    - A4: A Remez nem tartalmaz következtetést; a Sod levezethető a Peshat/Remez/Drash rétegből.
    - A5: Nevesített tanító csak a jóváhagyott listáról, pontos forrással; hiány explicit jelölve.
    - A6: E12–E15 figyelmeztetéseinek tartalmi megítélése.
-3. **A CI-jelentés** a head-re szól-e, és mit mond (l. „Diéta”, 1. pont): a futás
+3. **Kódos diffnél a `/code-review` skill (a 0. pont után az első lépés).** Kódos diff: bármely nem `.md`/`.tsv` fájl a diffben (pl. `eszkozok/` alatti `*.py`, `.claude/` hook; a `.claude/agents|commands/*.md` NEM kódos). Ilyenkor a `Skill` eszközzel hívd a `code-review` skillt `medium` szinten a base..head diffre (`args`: `medium <PR-szám vagy ág>`); a `max` és az `ultra` szint tilos (csak a szerkesztő kifejezett kérésére). Dokumentum- és adatdiffnél nem fut. A skill csak olvas és jelent: nem kommentel, nem ír, nem pushol; ha `--comment` vagy `--fix` lehetőséget kínálna, ne használd. Leleteit nem veszed át: tételenként, fájl:sorral, saját lekérdezéssel igazolva kerülnek az ítéletbe (igazolatlan lelet NEM ELLENŐRIZHETŐ). Ha a skill nem fut vagy hibát ad, az ellenőrzés folytatódik, a táblázatban egy sor: `code-review | NEM ELLENŐRIZHETŐ | <ok>`.
+4. **A CI-jelentés** a head-re szól-e, és mit mond (l. „Diéta”, 1. pont): a futás
    `headSha`-ja egyezik-e a `head`-del (`gh run view <id> --json headSha,conclusion,jobs`),
    zöld-e, és ha piros, mely szabály bukott. Amit a CI erre a head-re lefuttatott, azt
    nem futtatod újra.
