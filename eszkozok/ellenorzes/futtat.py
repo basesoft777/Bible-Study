@@ -447,6 +447,8 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E49'] = [] if teljes else SZ.e49_folt_kapu(diff_alap, diff_fej, esemeny)
     # E50 (F295): a szerkesztő szó szerinti idézete a védett szabályfájlokból nem eshet ki; base..head kell, --teljes módban nincs
     nyers['E50'] = [] if teljes else SZ.e50_szerkesztoi_idezet(diff_alap, diff_fej)
+    # E51 (F241-K54): számláló-pontossági kapu; a fej-állapotot méri, diffre a hatályos okok mérésének frissessége; --teljes módban csak az állapot
+    nyers['E51'] = SZ.e51_szamlalo_pontossag(None if teljes else diff_alap, None if teljes else diff_fej, esemeny)
     # E52 (F241-K57): a B19 regresszió engedélytáblájának séma- és FK-kapuja; a fej-állapotot méri, --teljes módban is fut
     nyers['E52'] = SZ.e52_engedely_sema()
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja

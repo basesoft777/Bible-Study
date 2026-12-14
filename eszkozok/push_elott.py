@@ -140,6 +140,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_pgrep_hurok_or.py',
     'eszkozok/teszt_lapgen_helyszam.py',
     'eszkozok/teszt_folt_kapu.py',
+    'eszkozok/teszt_szamlalo_pontossag.py',
     'eszkozok/teszt_hibaok_szamlalo.py',
     'eszkozok/teszt_d23_szamlalok.py',
     'eszkozok/teszt_folt_szamlalo.py',
