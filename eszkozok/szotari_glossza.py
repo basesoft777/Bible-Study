@@ -82,8 +82,21 @@ def olvasoi_glossza(jel, cimke, szoveg):
     if cimke:
         return vegyes_cim_nelkul(jel, cimke).strip(' ,;—–-') or None
     s, vag = _glossza_nyers(jel, szoveg)
+    # a héber szónál történt vágás a mondat közepén (F241, K57 ANTROP-001, H5315 1.b/1.d): a kötőszóra végződő („gyakran
+    # kívánják, hogy a נפשׁ …”) vagy a „mind …, mind …” páros kötőszóval nyíló („mind a belső נפשׁ, mind a külső …”) maradék
+    # csonka mondat, nem meghatározás
+    heber_vagas = vag is not None and re.match('[\u0590-\u05ff\ufb1d-\ufb4f]', s[vag:vag + 1] or '') is not None
     if vag is not None:
         s = s[:vag]
+    if heber_vagas:
+        if re.search(r'\bhogy(?:\s+(?:a|az|egy))?\s*$', s) or re.match(r'\s*mind\s', s):
+            return None
+        # a záró vonatkozó névmás („…, amelyet <héber> követ”, „…, amely <héber>”) a következő tagmondat kezdete: a tag elmarad
+        tagok = s.rstrip().split(',')
+        if len(tagok) > 1 and re.fullmatch(r'\s*(?:amely|aki|ami)\w*(?:\s+(?:a|az|egy))?\s*', tagok[-1]):
+            s = ','.join(tagok[:-1])
+        elif re.fullmatch(r'\s*(?:amely|aki|ami)\w*\s*', s):
+            return None
     s = re.sub(r'\s+', ' ', s).strip(' ,.;—–-')
     s = re.sub(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$', '', s).rstrip(' ,;—–-')
     s = re.sub(r',\s+(?:így|azaz)$', '', s)    # „akárki, akármi, így 3:6”: az „így” az igehelyet vezeti be (DT-F241tmj)

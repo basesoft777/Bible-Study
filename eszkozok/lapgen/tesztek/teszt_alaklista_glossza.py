@@ -338,6 +338,19 @@ class PontcimLapiMeres(unittest.TestCase):
     def test_l_utalas_nem_szakaszbetu(self):    # code-review 2.: „— l. még …” nem ad glosszát
         self.assertIsNone(K.gondolatjel_utani_glossza('Qal perfectum שָׁאַל 1Sám 1:20; — l. még lent'))
 
+class HeberVagasCsonkaMondat(unittest.TestCase):
+    """A héber szónál a mondat közepén történt vágás (K57 ANTROP-001, H5315 1.b/1.d): csonka mondat, nem meghatározás."""
+
+    def test_hogy_es_mind(self):
+        self.assertIsNone(S.olvasoi_glossza('1.d', '', 'd. gyakran kívánják, hogy a נפשׁ megszabaduljon: a Seoltól Zsolt 16:10'))
+        self.assertIsNone(S.olvasoi_glossza('1.b', '', 'b. mind a belső נפשׁ, mind a külső בשׂר közös alapon nyugvónak'))
+
+    def test_vonatkozo_nevmas_tag_elmarad(self):
+        self.assertEqual(S.olvasoi_glossza('1', '', '1 becses tulajdon, különleges kincs, amelyet סְגֻלָּה jelöl'), 'becses tulajdon, különleges kincs')
+
+    def test_ellenpelda(self):
+        self.assertEqual(S.olvasoi_glossza('1', '', '1 hajnal שַׁחַר Jób 3:9'), 'hajnal')
+
 if __name__ == '__main__':
     unittest.main()
 
