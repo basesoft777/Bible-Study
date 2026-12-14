@@ -217,5 +217,40 @@ class HeberPluszSzemely(unittest.TestCase):
         self.assertEqual(self.G.bdb_olvasoi_glossza('', '', 'גדל nagynak lenni 1Móz 3:9'), 'nagynak lenni')
 
 
+class VonzatJegyzetLe(unittest.TestCase):
+    """F241-D20: a vonzat-jegyzet nem glossza; a jelentés-tag marad, a héber névtöredék üres, a szerkezet-fejléc marad."""
+    G = szotari_glossza
+
+    def test_jelentes_tag_marad(self):
+        for g, vart in (('siet, igyekszik, ל + főnévi igenév követi', 'siet, igyekszik'),
+                        ('biztosítani, magának biztosítani, mindig ל + suffixummal követi',
+                         'biztosítani, magának biztosítani'),
+                        ('szorít, sürget, עַל + infinitivus követi', 'szorít, sürget'),
+                        ('befejezni valaminek a megtételét, rendszerint utána ל + infinitivus',
+                         'befejezni valaminek a megtételét')):
+            with self.subTest(g=g):
+                self.assertEqual(self.G.vonzat_jegyzet_le(g), vart)
+
+    def test_csak_jegyzet_vagy_nev_ures(self):
+        for g in ('׳א + más szám általában megelőzi', 'rendszerint utána לְ + infinitivus', '׳שׁ + más szám',
+                  'יָהוּ+? Zebulon', 'יָה+? Zerubbábel', 'יָה+? Júda'):
+            with self.subTest(g=g):
+                self.assertIsNone(self.G.vonzat_jegyzet_le(g))
+
+    def test_fejlec_es_logo_plusz(self):
+        self.assertEqual(self.G.vonzat_jegyzet_le('ל + személy'), 'ל + személy')
+        self.assertEqual(self.G.vonzat_jegyzet_le('אֶל + személy'), 'אֶל + személy')
+        self.assertEqual(self.G.vonzat_jegyzet_le('a dolgot jelölő ל +'), 'a dolgot jelölő ל')
+
+    def test_ellenpelda_heber_nelkuli_nem_valtozik(self):
+        for g in ('siet, igyekszik', 'nagynak lenni', None, 'szó + jel'.replace(' + ', ' és ')):
+            self.assertEqual(self.G.vonzat_jegyzet_le(g), g)
+
+    def test_bdb_ag_vegen(self):
+        self.assertEqual(self.G.bdb_olvasoi_glossza('3', '', '3 siet, igyekszik, ל + főnévi igenév követi Józs 10:13'),
+                         'siet, igyekszik')
+        self.assertIsNone(self.G.bdb_olvasoi_glossza('2', '', '2 יָהוּ+? Zebulon 1Krón 27:19.'))
+
+
 if __name__ == '__main__':
     unittest.main()
