@@ -97,6 +97,23 @@ class EllenorModell(unittest.TestCase):
             self.assertIsNotNone(em.vizsgal('proba', 'fable', d)[0])
             self.assertIsNone(em.vizsgal('proba', None, d)[0])
 
+    def test_frontmatter_idezojel_inherit_crlf(self):
+        def ir(d, nev, szoveg):
+            with open(os.path.join(d, nev + '.md'), 'w', encoding='utf-8', newline='') as f:
+                f.write(szoveg)
+        with tempfile.TemporaryDirectory() as d:
+            ir(d, 'idez', '---\nname: idez\nmodel: "sonnet"\n---\n')
+            ir(d, 'inh', '---\nname: inh\nmodel: inherit\n---\n')
+            ir(d, 'crlf', '---\r\nname: crlf\r\nmodel: haiku\r\n---\r\n')
+            ir(d, 'torzs', '---\nname: torzs\n---\nmodel: opus\n')
+            self.assertEqual(em.definicio_modellje('idez', d), 'sonnet')
+            self.assertIsNotNone(em.vizsgal('idez', 'opus', d)[0])
+            self.assertIsNone(em.vizsgal('inh', 'opus', d)[0])
+            self.assertEqual(em.definicio_modellje('crlf', d), 'haiku')
+            self.assertIsNotNone(em.vizsgal('crlf', 'sonnet', d)[0])
+            self.assertIsNone(em.vizsgal('crlf', 'haiku', d)[0])
+            self.assertIsNone(em.definicio_modellje('torzs', d))
+
     def test_main_kimenet(self):
         ki = io.StringIO()
         sys.stdin = type('S', (), {'buffer': io.BytesIO(be('fuggetlen-ellenor', 'sonnet'))})()

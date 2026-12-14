@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-ellenor_modell_or.py -- gépi kapu: a független ellenőr (és az állítás-ellenőr) subagent mindig Opus.
+ellenor_modell_or.py -- gépi kapu: az ellenőr subagent mindig Opus; minden más agent a definíciója modellcsaládján.
 
-Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Szabály (a szerkesztő, 2026-12-13: „az ellenőr mindig
-opus”; MUNKAMENET.md „Modell-ellenőrzés szerepenként”): ha a `subagent_type` ellenőr-szerepű (OPUS_ELLENOROK), és a hívás
-`model` mezője meg van adva, de nem `opus`, elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
-Modell nélkül átenged (a definíció `model: opus`).
-Általánosan (F241, DT944): ha a `subagent_type`-hoz van `.claude/agents/<név>.md` `model:` mezővel, és a hívás megadott `model` családja eltér, szintén deny. Ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet
-(nem blokkol). Értelmezhetetlen bemenetnél átenged.
+Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Két szabály, mindkettő deny (JSON `permissionDecision: deny`,
+0-s kilépés, magyar üzenettel), ha a hívás `model` mezője meg van adva:
+1. Ellenőr-szerepű `subagent_type` (OPUS_ELLENOROK): a `model` csak `opus` lehet (a szerkesztő, 2026-12-13: „az ellenőr mindig opus”).
+   Csak ennél: ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet (nem blokkol).
+2. Minden más agent: ha van `.claude/agents/<név>.md` `model:` mezővel, a hívás `model` családja (haiku/sonnet/opus/fable) ugyanaz kell legyen.
+Modell nélkül átenged (a definíció érvényes). Értelmezhetetlen bemenetnél átenged. A szabály helye: `CSAPDAK.md` „Hol áll egy szabály”,
+az alágens-modell sora (a szerkesztő, 2026-12-14).
 
 Kézi próba:
     python eszkozok/ellenor_modell_or.py --proba fuggetlen-ellenor sonnet
@@ -30,8 +31,11 @@ def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
     """Az ügynök-definíció `model` mezője, vagy None, ha nem olvasható."""
     try:
         with open(os.path.join(mappa, nev + '.md'), encoding='utf-8') as f:
-            fej = f.read(2000)
-        m = re.search(r'^model:\s*(\S+)', fej, re.MULTILINE)
+            fej = f.read(4000).replace('\r\n', '\n')
+        fm = re.match(r'---\n(.*?)\n---(?:\n|$)', fej, re.DOTALL)
+        if not fm:
+            return None
+        m = re.search(r'^model:\s*(\S+)', fm.group(1), re.MULTILINE)
         return m.group(1).strip('"\'').lower() if m else None
     except Exception:
         return None
@@ -58,8 +62,8 @@ def definicio_eltereset(tipus, modell, mappa=UGYNOK_MAPPA):
     df, hf = csalad(dm) if dm else None, csalad(modell)
     if df is None or hf is None or df == hf:
         return None
-    return ('A `%s` ügynök-definíciója `model: %s`, a hívás `model` mezője „%s” (MUNKAMENET.md „Modell-ellenőrzés szerepenként”; '
-            'DT944: az alágens modellje az agent-definícióé). Teendő: hagyd el a `model` mezőt, vagy add meg: `%s`; és hívd újra.'
+    return ('A `%s` ügynök-definíciója `model: %s`, a hívás `model` mezője „%s” (CSAPDAK.md „Hol áll egy szabály”, '
+            'az alágens-modell sora: az alágens modellje az agent-definícióé). Teendő: hagyd el a `model` mezőt, vagy add meg: `%s`; és hívd újra.'
             % (tipus, dm, modell, df))
 
 
