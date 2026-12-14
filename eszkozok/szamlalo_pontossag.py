@@ -506,7 +506,7 @@ def allapot_ellenorzes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N):
 # --- (B) diff-kapu -------------------------------------------------------------------------------------------------
 
 def _dontes_nelkul(szoveg):
-    """A döntéshivatkozások `DT`-re cserélve: a számkiosztás (DT-F241kelf → DT1234) nem változtatja az elfogadást."""
+    """A döntéshivatkozások `DT`-re cserélve: a számkiosztás (DT-F241kelf → DT<nnn>) nem változtatja az elfogadást."""
     return _DONTES_RX.sub('DT', szoveg)
 
 

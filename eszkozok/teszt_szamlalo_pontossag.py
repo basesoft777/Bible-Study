@@ -742,8 +742,8 @@ class DontesHivatkozas(unittest.TestCase):
         def m(t):
             return {'a': (1, {'elfogadva': t})}
         e1 = 'elfogadott pontosság 0.28 (DT-F241kelf: x)'
-        e2 = 'elfogadott pontosság 0.28 (DT1234: x)'
-        e3 = 'elfogadott pontosság 0.28 (DT1234: más szöveg)'
+        e2 = 'elfogadott pontosság 0.28 (DT1212: x)'
+        e3 = 'elfogadott pontosság 0.28 (DT1212: más szöveg)'
         self.assertEqual(SP.hatalyos_sorok(ok, ok, m(e1), m(e2)), [])
         self.assertEqual(SP.hatalyos_sorok(ok, ok, m(e1), m(e3)), ['a'])
 
