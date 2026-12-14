@@ -372,7 +372,8 @@ def hibaok_azonositok(gyoker=GYOKER):
     try:
         return set(hibaok.b83_hibaok_azonositok(bemenet.Bemenet(gyoker)))
     except bemenet.BemenetHiba as hiba:
-        raise MerceHiba('hiányzik a hibaok-tábla (B83): az új sémájú engedély okhoz kötött (%s)' % hiba)
+        raise MerceHiba('a hibaok-tábla (B83) nem olvasható (hiányzik, vagy hibás a fejléce, ill. egy sora): az új sémájú '
+                        'engedély okhoz kötött (%s)' % hiba)
 
 
 def engedelyek_betolt(gyoker=GYOKER):

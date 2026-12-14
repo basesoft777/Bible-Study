@@ -685,14 +685,16 @@ class EngedelyUjSema(unittest.TestCase):
         self.assertIn('kötés', str(k.exception))
 
     def test_hianyzo_hibaok_tabla(self):
-        with self.assertRaises(R.MerceHiba):
+        with self.assertRaises(R.MerceHiba) as k:
             self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '1', 'D26', 'manual'), hibaok=False)
+        self.assertIn('hiányzó bemeneti fájl', str(k.exception))
 
     def test_hianyzo_b83_jegyzeksor(self):
         """A tábla megvan, de a jegyzékben nincs B83 sor: MerceHiba (nem BemenetHiba)."""
         with self.assertRaises(R.MerceHiba) as k:
             self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '1', 'D26', 'manual'), jegyzek=False)
         self.assertIn('B83', str(k.exception))
+        self.assertIn('ismeretlen bemenet-azonosító', str(k.exception))
         with self.assertRaises(R.MerceHiba):
             R.hibaok_tabla(self.repok[-1].gyoker)
 
