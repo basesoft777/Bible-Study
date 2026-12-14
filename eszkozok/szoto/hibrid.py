@@ -512,6 +512,19 @@ def _mai_ige(w2):
     return None
 
 
+_ALOM_ELEM_RX = re.compile(r'^(.{2,})([ae])lm$')
+
+
+def _alom_elem(t):
+    """-alom/-elem tőváltó (fájdalm → fájdalom, veszedelm → veszedelem): a tő -alm/-elm végű, és a hosszabb szótári alak
+    a Károliban attesztált; különben None. (F241 N302, KAROLI-SZOTARI-ALAK)"""
+    m = _ALOM_ELEM_RX.match(t)
+    if not m:
+        return None
+    v = m.group(1) + m.group(2) + 'l' + ('o' if m.group(2) == 'a' else 'e') + 'm'
+    return v if KIS.get(v, 0) >= 1 else None
+
+
 def _nevszo_to(w, nev=False, szigoru=False, laza=False):
     """Rag és birtokos jel leválasztása. A maradék akkor elfogadott, ha tőváltó-táblás, vagy a Károliban önálló
     szóalakként előfordul (névnél nagybetűvel mondat belsejében, köznévnél kisbetűvel, és a simplemma is szótári
@@ -550,6 +563,9 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
                 if kulcs in TOVALTO:
                     v = TOVALTO[kulcs]
                     tablas.append((v[:1].upper() + v[1:] if nev else v, kulcs))
+                elif not nev and _alom_elem(kulcs) is not None:
+                    # F241 N302 (KAROLI-SZOTARI-ALAK): -alom/-elem tőváltó (fájdalm-a → fájdalom)
+                    tablas.append((_alom_elem(kulcs), kulcs))
                 elif szigoru:
                     if len(t2) >= 4 and t2 in KIS and _gyak(t2) >= 3 * max(_gyak(w), 1):
                         jeloltek.append(t2)

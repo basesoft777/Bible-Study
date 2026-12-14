@@ -675,10 +675,23 @@ def ok_sece_heber_betucsere(gy):
 RAG_RX = re.compile(r'(nyal|nyel|nnal|nnel|val|vel|ban|ben|nak|nek|ról|ről|hoz|hez|höz|tól|től)$')
 
 
+# a birtokos jel és a ragok sora (képzők nélkül: hatalmas, irgalmaz, szerelmes, értelmetlen nem illeszkedik)
+_ALOM_ELEM_RAG = re.compile(
+    r'^(.{2,}?)([ae])lm(?:a|e|ai|ei|i|ja|je)?(?:m|d|k|t|n|uk|ük|unk|ünk|tok|tek|tök|ok|ek|ök|ak|át|ét|at|et|ot|ött|'
+    r'ban|ben|ra|re|ba|be|nak|nek|val|vel|ért|tól|től|ról|ről|hoz|hez|höz|on|en|ön|ig|ul|ül|kor)*$')
+
+
 def ok_karoli_szotari_alak(gy):
     """A Károli-szótövező (`eszkozok/szoto/hibrid.py`) a motívumok Károli-szavai közül a ragozott alakot nem a szótári
     alakra viszi: a tő ragot visel („ragadománynyal” → „ragadománnyal”). Mit nem lát: a hibás, de ragtalan igetőt
-    („elveszessek” → „elvész” az „elveszt” helyett)."""
+    („elveszessek” → „elvész” az „elveszt” helyett).
+    Második vizsgálat (F241 N302), a teljes `adat/szoto/karoli_szotari_alak.tsv` táblára: minden sor, amelynek
+    `szotari_alak`-ja tő + „[ae]lm” + birtokos jel és/vagy rag alakú (a tő legalább 2 betű; képzett szó, pl. hatalmas,
+    irgalmaz, szerelmes, nem illeszkedik), a belőle képzett
+    `…alom/…elem` alak a Károli-lexikonban attesztált, és a `szotari_alak` nem egyenlő vele, jelölt
+    (`alak → szotari_alak (… → helyes)`): a tőváltó -alom/-elem névszó birtokos vagy ragos alakja nem szótári alak
+    (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit nem lát: a többi birtokos-jeles
+    tövet (-ai/-ei, -ja/-je stb.), és az olyan -alm/-elm… tövet, amelynek nincs attesztált -alom/-elem párja."""
     spec = importlib.util.spec_from_file_location('hibrid_gy', os.path.join(gy, 'eszkozok', 'szoto', 'hibrid.py'))
     h = importlib.util.module_from_spec(spec)
     regi = list(sys.path)
@@ -697,6 +710,20 @@ def ok_karoli_szotari_alak(gy):
             if len(s) > i_k:
                 alakok.update(w.lower() for w in re.findall(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]+', s[i_k]))
         ki = ['%s → %s' % (a, h.to(a)) for a in sorted(alakok) if len(a) > 5 and RAG_RX.search(h.to(a))]
+        # 2. a teljes szótárialak-tábla: tőváltó -alom/-elem névszó birtokos alakja szótári alakként
+        with open(os.path.join(gy, 'adat', 'szoto', 'karoli_szotari_alak.tsv'), encoding='utf-8') as f:
+            for sor in f:
+                sor = sor.rstrip('\n')
+                if not sor or sor.startswith('#'):
+                    continue
+                c = sor.split('\t')
+                if len(c) < 2 or c[0] == 'alak':
+                    continue
+                m = _ALOM_ELEM_RAG.match(c[1])
+                if m:
+                    helyes = m.group(1) + m.group(2) + 'l' + ('o' if m.group(2) == 'a' else 'e') + 'm'
+                    if c[1] != helyes and h.KIS.get(helyes, 0) >= 1:
+                        ki.append('%s → %s (… → %s)' % (c[0], c[1], helyes))
     finally:
         os.chdir(cwd)
         sys.path[:] = regi

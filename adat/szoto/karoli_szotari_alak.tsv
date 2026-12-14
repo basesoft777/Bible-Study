@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:3fc7e3df213ac32ef78a9105b48b5df8fead83bfa0164e4f9047c4bb73f3734d) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-12T19:33Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:085632c298273a72579a31905bd9670d5e98b02880a21781c04e01f6db2903c1) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-14T06:52Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -1384,9 +1384,9 @@ Bithiniába	Bithiniába	Bithiniába			nev
 Bithiniában	Bithiniába	Bithiniába			nev		
 Bithiának	Bithiának	Bithiának			nev		
 Bizjotheja	Bizjotheja	Bizjotheja			nev		
-Bizodalmad	bizodalma	bizodalma			lexikon		
-Bizodalmam	bizodalma	bizodalma			lexikon		
-Bizodalmunk	bizodalmunk	bizodalmunk			lexikon		
+Bizodalmad	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+Bizodalmam	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+Bizodalmunk	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
 Bizonnyal	bizonnyal	bizonnyal			lexikon		
 Bizony	bizony	bizony			k_tabla		
 Bizonynyal	bizonynyal	bizonnyal			szabaly	modell_ellenorizetlen	
@@ -2964,10 +2964,10 @@ Fegyvert	fegyver	fegyver			lexikon
 Fegyvertől	fegyver	fegyver			lexikon		
 Fehér	fehér	fehér			lexikon		
 Fejedelemasszonyinak	fejedelemasszonyinak	fejedelemasszonyinak			lexikon		
-Fejedelmei	fejedelme	fejedelme			lexikon		
-Fejedelmeid	fejedelmei	fejedelmei			lexikon		
+Fejedelmei	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+Fejedelmeid	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 Fejedelmeik	fejedelmeik	fejedelmeik			lexikon		
-Fejedelmi	fejedelmi	fejedelmi			lexikon		
+Fejedelmi	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 Fejedelmid	fejedelmi	fejedelmi			lexikon		
 Fejenként	fejen	fejen			lexikon		
 Fejeteket	fej	fej			lexikon		
@@ -3998,7 +3998,7 @@ Hatalmasan	hatalmas	hatalmas			lexikon
 Hatalmaskodol	hatalmaskodol	hatalmaskodol			lexikon		
 Hatalmasokat	hatalmas	hatalmas			lexikon		
 Hatalmasának	Hatalmas	Hatalmas			nev		
-Hatalmával	hatalma	hatalma			lexikon		
+Hatalmával	hatalom	hatalom			szabaly	modell_ellenorizetlen	
 Hatalom	hatalom	hatalom			lexikon		
 Hatifa	Hatifa	Hatifa			nev		
 Hatita	Hatita	Hatita			nev		
@@ -8450,7 +8450,7 @@ Nyomorúságot	nyomorúság	nyomorúság			lexikon
 Nyomorúságukban	nyomorúságuk	nyomorúságuk			lexikon		
 Nyomozódván	nyomozódván	nyomozódván			lexikon		
 Nyoszolyámba	nyoszolyámba	nyoszolyámba			lexikon		
-Nyugodalmat	nyugodalma	nyugodalma			lexikon		
+Nyugodalmat	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
 Nyugodj	nyugodj	nyugodj			lexikon		
 Nyugodtan	nyugodt	nyugodt			lexikon		
 Nyugszik	nyugszik	nyugszik			lexikon		
@@ -9791,7 +9791,7 @@ Sionának	Sion	Sion			nev
 Sionért	Sion	Sion			nev		
 Sippait	Sippait	Sippait			nev		
 Sira	Sira	Sira			nev		
-Siralmamat	siralmamat	siralmamat			lexikon		
+Siralmamat	siralom	siralom			szabaly	modell_ellenorizetlen	
 Siralom	siralom	siralom			lexikon		
 Siralommal	siralom	siralom			lexikon		
 Siria	Siria	Siria			nev		
@@ -11104,7 +11104,7 @@ Uralkodott	uralkodik	uralkodik			szabaly	modell_ellenorizetlen
 Uralkodása	uralkodás	uralkodás			lexikon		
 Uralkodásának	uralkodás	uralkodás			lexikon		
 Uralkodék	uralkodik	uralkodik			k_tabla		mult.E3
-Uralma	uralma	uralma			lexikon		
+Uralma	uralom	uralom			szabaly	modell_ellenorizetlen	
 Uram	úr	úr			kivetel		
 Uramat	úr	úr			szabaly	modell_ellenorizetlen	
 Urammal	úr	úr			szabaly	modell_ellenorizetlen	
@@ -11272,9 +11272,9 @@ Vesszővel	vessző	vessző			lexikon
 Vessétek	vet	vet			szabaly	modell_ellenorizetlen	
 Vessünk	vet	vet			szabaly	modell_ellenorizetlen	
 Veszedelem	veszedelem	veszedelem			lexikon		
-Veszedelmeket	veszedelmeket	veszedelmeket			lexikon		
+Veszedelmeket	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
 Veszedelmes	veszedelmes	veszedelmes			lexikon		
-Veszedelmet	veszedelme	veszedelme			lexikon		
+Veszedelmet	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
 Veszendő	veszendő	veszendő			lexikon		
 Veszszen	veszsz	veszsz			lexikon		
 Veszszenek	veszsz	veszsz			lexikon		
@@ -14313,20 +14313,20 @@ bimbós	bimbós	bimbós			lexikon
 bimbózék	bimbózék	bimbózék			lexikon		
 birhatná	birhatná	birhatná			lexikon		
 birjanak	birjanak	birjanak			lexikon		
-birodalma	birodalma	birodalma			lexikon		
-birodalmad	birodalma	birodalma			lexikon		
-birodalmadnak	birodalmad	birodalmad			lexikon		
-birodalmakat	birodalmakat	birodalmakat			lexikon		
-birodalmamnak	birodalma	birodalma			lexikon		
-birodalmat	birodalma	birodalma			lexikon		
-birodalmatok	birodalmat	birodalmat			lexikon		
-birodalmukat	birodalmukat	birodalmukat			lexikon		
-birodalmukba	birodalmukba	birodalmukba			lexikon		
-birodalmunkban	birodalmunkban	birodalmunkban			lexikon		
-birodalmában	birodalma	birodalma			lexikon		
-birodalmán	birodalma	birodalma			lexikon		
-birodalmának	birodalma	birodalma			lexikon		
-birodalmától	birodalma	birodalma			lexikon		
+birodalma	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmad	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmadnak	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmakat	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmamnak	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmat	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmatok	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmukat	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmukba	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmunkban	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmában	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmán	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmának	birodalom	birodalom			szabaly	modell_ellenorizetlen	
+birodalmától	birodalom	birodalom			szabaly	modell_ellenorizetlen	
 birodalom	birodalom	birodalom			lexikon		
 birodalomban	birodalom	birodalom			lexikon		
 birtatok	birtatok	birtatok			lexikon		
@@ -14393,18 +14393,18 @@ bizakodásom	bizakodás	bizakodás			lexikon
 bizakodó	bizakodó	bizakodó			lexikon		
 bizalmad	bizalmad	bizalmad			lexikon		
 bizalomban	bizalomban	bizalomban			lexikon		
-bizodalma	bizodalma	bizodalma			lexikon		
-bizodalmad	bizodalma	bizodalma			lexikon		
-bizodalmad-é	bizodalma	bizodalma			lexikon		
-bizodalmam	bizodalma	bizodalma			lexikon		
+bizodalma	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmad	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmad-é	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmam	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
 bizodalmas	bizodalmas	bizodalmas			lexikon		
 bizodalmasaidat	bizodalmasaidat	bizodalmasaidat			lexikon		
-bizodalmat	bizodalma	bizodalma			lexikon		
-bizodalmatokat	bizodalmat	bizodalmat			lexikon		
-bizodalmoknak	bizodalmoknak	bizodalmoknak			lexikon		
-bizodalmunk	bizodalmunk	bizodalmunk			lexikon		
-bizodalmánál	bizodalma	bizodalma			lexikon		
-bizodalmát	bizodalma	bizodalma			lexikon		
+bizodalmat	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmatokat	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmoknak	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmunk	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmánál	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
+bizodalmát	bizodalom	bizodalom			szabaly	modell_ellenorizetlen	
 bizodalom	bizodalom	bizodalom			lexikon		
 bizodalomban	bizodalom	bizodalom			lexikon		
 bizodalommal	bizodalom	bizodalom			lexikon		
@@ -22094,63 +22094,63 @@ fejedelemségöket	fejedelemség	fejedelemség			lexikon
 fejedelemtől	fejedelem	fejedelem			lexikon		
 fejedelemé	fejedelem	fejedelem			lexikon		
 fejedelemért	fejedelem	fejedelem			lexikon		
-fejedelme	fejedelme	fejedelme			lexikon		
-fejedelmednek	fejedelme	fejedelme			lexikon		
-fejedelmei	fejedelme	fejedelme			lexikon		
-fejedelmeiddé	fejedelmei	fejedelmei			lexikon		
-fejedelmeihez	fejedelmei	fejedelmei			lexikon		
+fejedelme	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmednek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmei	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeiddé	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeihez	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejedelmeik	fejedelmeik	fejedelmeik			lexikon		
-fejedelmeim	fejedelmei	fejedelmei			lexikon		
-fejedelmein	fejedelmei	fejedelmei			lexikon		
-fejedelmeinek	fejedelmei	fejedelmei			lexikon		
-fejedelmeink	fejedelmeink	fejedelmeink			lexikon		
-fejedelmeinket	fejedelmeink	fejedelmeink			lexikon		
-fejedelmeinknek	fejedelmeink	fejedelmeink			lexikon		
-fejedelmeinké	fejedelmeink	fejedelmeink			lexikon		
-fejedelmeire	fejedelmei	fejedelmei			lexikon		
-fejedelmeiről	fejedelmei	fejedelmei			lexikon		
-fejedelmeit	fejedelmei	fejedelmei			lexikon		
+fejedelmeim	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmein	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeinek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeink	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeinket	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeinknek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeinké	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeire	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeiről	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeit	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejedelmeitek	fejedelmeit	fejedelmeit			lexikon		
 fejedelmeiteken	fejedelmeit	fejedelmeit			lexikon		
-fejedelmeitől	fejedelmei	fejedelmei			lexikon		
-fejedelmeivel	fejedelmei	fejedelmei			lexikon		
-fejedelmek	fejedelmek	fejedelmek			lexikon		
-fejedelmekben	fejedelmek	fejedelmek			lexikon		
-fejedelmeken	fejedelmek	fejedelmek			lexikon		
-fejedelmeket	fejedelmek	fejedelmek			lexikon		
-fejedelmekhez	fejedelmek	fejedelmek			lexikon		
-fejedelmekkel	fejedelmek	fejedelmek			lexikon		
-fejedelmekké	fejedelmek	fejedelmek			lexikon		
-fejedelmeknek	fejedelmek	fejedelmek			lexikon		
-fejedelmeknél	fejedelmek	fejedelmek			lexikon		
-fejedelmekre	fejedelmek	fejedelmek			lexikon		
-fejedelmektől	fejedelmek	fejedelmek			lexikon		
+fejedelmeitől	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeivel	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmekben	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeken	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeket	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmekhez	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmekkel	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmekké	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeknek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmeknél	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmekre	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmektől	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejedelmekének	fejedelmek	fejedelmek			lexikon		
 fejedelmekét	fejedelmek	fejedelmek			lexikon		
 fejedelmekével	fejedelmek	fejedelmek			lexikon		
 fejedelmekül	fejedelmekül	fejedelmekül			lexikon		
-fejedelmet	fejedelme	fejedelme			lexikon		
-fejedelmetek	fejedelmet	fejedelmet			lexikon		
-fejedelmi	fejedelmi	fejedelmi			lexikon		
+fejedelmet	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmetek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmi	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejedelmid	fejedelmi	fejedelmi			lexikon		
-fejedelmin	fejedelmi	fejedelmi			lexikon		
-fejedelminek	fejedelmi	fejedelmi			lexikon		
-fejedelmit	fejedelmi	fejedelmi			lexikon		
-fejedelmivel	fejedelmi	fejedelmi			lexikon		
-fejedelméhez	fejedelme	fejedelme			lexikon		
-fejedelméig	fejedelme	fejedelme			lexikon		
-fejedelmének	fejedelme	fejedelme			lexikon		
-fejedelménél	fejedelme	fejedelme			lexikon		
-fejedelmére	fejedelme	fejedelme			lexikon		
-fejedelmét	fejedelme	fejedelme			lexikon		
-fejedelmétől	fejedelme	fejedelme			lexikon		
-fejedelmével	fejedelme	fejedelme			lexikon		
-fejedelmévé	fejedelme	fejedelme			lexikon		
-fejedelmök	fejedelmök	fejedelmök			lexikon		
-fejedelmöket	fejedelmöket	fejedelmöket			lexikon		
-fejedelmökkel	fejedelmök	fejedelmök			lexikon		
+fejedelmin	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelminek	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmit	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmivel	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelméhez	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelméig	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmének	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelménél	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmére	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmét	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmétől	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmével	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmévé	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmök	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmöket	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
+fejedelmökkel	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejedelmül	fejedelmül	fejedelmül			lexikon		
-fejedelmünk	fejedelmünk	fejedelmünk			lexikon		
+fejedelmünk	fejedelem	fejedelem			szabaly	modell_ellenorizetlen	
 fejeden	fej	fej			lexikon		
 fejedet	fej	fej			lexikon		
 fejedhez	fej	fej			lexikon		
@@ -24638,23 +24638,23 @@ fáit	fái	fái			lexikon
 fáival	fái	fái			lexikon		
 fáj	fáj	fáj			lexikon		
 fája	fáj	fáj			lexikon		
-fájdalma	fájdalma	fájdalma			lexikon		
-fájdalmadnak	fájdalma	fájdalma			lexikon		
+fájdalma	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmadnak	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
 fájdalmaik	fájdalmaik	fájdalmaik			lexikon		
-fájdalmaim	fájdalmaim	fájdalmaim			lexikon		
-fájdalmainkat	fájdalmainkat	fájdalmainkat			lexikon		
-fájdalmait	fájdalma	fájdalma			lexikon		
-fájdalmak	fájdalmak	fájdalmak			lexikon		
-fájdalmam	fájdalma	fájdalma			lexikon		
-fájdalmamtól	fájdalmam	fájdalmam			lexikon		
+fájdalmaim	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmainkat	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmait	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmak	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmam	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmamtól	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
 fájdalmas	fájdalmas	fájdalmas			lexikon		
-fájdalmat	fájdalma	fájdalma			lexikon		
-fájdalmatokat	fájdalmat	fájdalmat			lexikon		
-fájdalmiban	fájdalmiban	fájdalmiban			lexikon		
-fájdalmukban	fájdalmukban	fájdalmukban			lexikon		
-fájdalmában	fájdalma	fájdalma			lexikon		
-fájdalmára	fájdalma	fájdalma			lexikon		
-fájdalmát	fájdalma	fájdalma			lexikon		
+fájdalmat	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmatokat	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmiban	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmukban	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmában	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmára	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
+fájdalmát	fájdalom	fájdalom			szabaly	modell_ellenorizetlen	
 fájdalom	fájdalom	fájdalom			lexikon		
 fájdalomban	fájdalom	fájdalom			lexikon		
 fájdalommal	fájdalom	fájdalom			lexikon		
@@ -26639,9 +26639,9 @@ gyötrelemben	gyötrelem	gyötrelem			lexikon
 gyötrelemmel	gyötrelem	gyötrelem			lexikon		
 gyötrelemnek	gyötrelem	gyötrelem			lexikon		
 gyötrelemre	gyötrelem	gyötrelem			lexikon		
-gyötrelme	gyötrelme	gyötrelme			lexikon		
-gyötrelmemet	gyötrelme	gyötrelme			lexikon		
-gyötrelmet	gyötrelme	gyötrelme			lexikon		
+gyötrelme	gyötrelem	gyötrelem			szabaly	modell_ellenorizetlen	
+gyötrelmemet	gyötrelem	gyötrelem			szabaly	modell_ellenorizetlen	
+gyötrelmet	gyötrelem	gyötrelem			szabaly	modell_ellenorizetlen	
 gyötretik	gyötretik	gyötretik			lexikon		
 gyötrettek	gyötrettek	gyötrettek			lexikon		
 gyötretteket	gyötretteket	gyötretteket			lexikon		
@@ -26809,7 +26809,7 @@ győzedelem	győzedelem	győzedelem			lexikon
 győzedelmes	győzedelmes	győzedelmes			lexikon		
 győzedelmesek	győzedelmes	győzedelmes			szabaly	modell_ellenorizetlen	
 győzedelmesnek	győzedelmes	győzedelmes			lexikon		
-győzedelmet	győzedelmet	győzedelmet			lexikon		
+győzedelmet	győzedelem	győzedelem			szabaly	modell_ellenorizetlen	
 győzelmet	győzelmet	győzelmet			lexikon		
 győzettessél	győzettessél	győzettessél			lexikon		
 győzheti	győzhet	győzhet	győz		szabaly	modell_ellenorizetlen	
@@ -28197,16 +28197,16 @@ hasítsd	hasítsd	hasítsd			lexikon
 hasítá	hasít	hasít			szabaly	modell_ellenorizetlen	mult.targyas.E3
 hat	hat	hat			lexikon		
 hat-hat	hat-hat	hat-hat			lexikon		
-hatalma	hatalma	hatalma			lexikon		
-hatalmad	hatalma	hatalma			lexikon		
-hatalmadat	hatalmad	hatalmad			lexikon		
-hatalmadba	hatalmad	hatalmad			lexikon		
-hatalmadban	hatalmad	hatalmad			lexikon		
-hatalmaddal	hatalmad	hatalmad			lexikon		
-hatalmadnak	hatalmad	hatalmad			lexikon		
-hatalmadért	hatalmad	hatalmad			lexikon		
-hatalmam	hatalma	hatalma			lexikon		
-hatalmamat	hatalmam	hatalmam			lexikon		
+hatalma	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmad	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmadat	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmadba	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmadban	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmaddal	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmadnak	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmadért	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmam	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmamat	hatalom	hatalom			szabaly	modell_ellenorizetlen	
 hatalmas	hatalmas	hatalmas			lexikon		
 hatalmasabb	hatalmasabb	hatalmasabb			lexikon		
 hatalmasabbak	hatalmasabb	hatalmasabb			lexikon		
@@ -28247,21 +28247,21 @@ hatalmasságuk	hatalmasság	hatalmasság			lexikon
 hatalmasságát	hatalmasság	hatalmasság			lexikon		
 hatalmasságával	hatalmasság	hatalmasság			lexikon		
 hatalmast	hatalmas	hatalmas			lexikon		
-hatalmat	hatalma	hatalma			lexikon		
-hatalmi	hatalmi	hatalmi			lexikon		
-hatalmok	hatalmok	hatalmok			lexikon		
-hatalmokat	hatalmokat	hatalmokat			lexikon		
-hatalmuk	hatalmuk	hatalmuk			lexikon		
-hatalmukban	hatalmuk	hatalmuk			lexikon		
-hatalmunkba	hatalmunkba	hatalmunkba			lexikon		
-hatalmunkkal	hatalmunkkal	hatalmunkkal			lexikon		
-hatalmába	hatalma	hatalma			lexikon		
-hatalmában	hatalma	hatalma			lexikon		
-hatalmából	hatalma	hatalma			lexikon		
-hatalmának	hatalma	hatalma			lexikon		
-hatalmát	hatalma	hatalma			lexikon		
-hatalmától	hatalma	hatalma			lexikon		
-hatalmával	hatalma	hatalma			lexikon		
+hatalmat	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmi	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmok	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmokat	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmuk	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmukban	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmunkba	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmunkkal	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmába	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmában	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmából	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmának	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmát	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmától	hatalom	hatalom			szabaly	modell_ellenorizetlen	
+hatalmával	hatalom	hatalom			szabaly	modell_ellenorizetlen	
 hatalom	hatalom	hatalom			lexikon		
 hatalomban	hatalom	hatalom			lexikon		
 hatalomhoz	hatalom	hatalom			lexikon		
@@ -30903,7 +30903,7 @@ ihletett	ihletett	ihletett			lexikon
 ihol	ihol	ihol			lexikon		
 ijed	ijed	ijed			lexikon		
 ijedelem	ijedelem	ijedelem			lexikon		
-ijedelmek	ijedelmek	ijedelmek			lexikon		
+ijedelmek	ijedelem	ijedelem			szabaly	modell_ellenorizetlen	
 ijedtemben	ijedtemben	ijedtemben			lexikon		
 ijedtökben	ijedtökben	ijedtökben			lexikon		
 ijeszt	ijeszt	ijeszt			lexikon		
@@ -31294,9 +31294,9 @@ irattassék	irattat	irattat			szabaly	modell_ellenorizetlen
 irattathatnának	irattathatnának	irattathatnának			lexikon		
 irattatnak	irattatnak	irattatnak			lexikon		
 iraték	irat	irat			szabaly	modell_ellenorizetlen	mult.E1
-irgalma	irgalma	irgalma			lexikon		
-irgalmad	irgalmad	irgalmad			lexikon		
-irgalmadat	irgalmadat	irgalmadat			lexikon		
+irgalma	irgalom	irgalom			szabaly	modell_ellenorizetlen	
+irgalmad	irgalom	irgalom			szabaly	modell_ellenorizetlen	
+irgalmadat	irgalom	irgalom			szabaly	modell_ellenorizetlen	
 irgalmas	irgalmas	irgalmas			lexikon		
 irgalmasak	irgalmas	irgalmas			lexikon		
 irgalmashoz	irgalmas	irgalmas			lexikon		
@@ -31328,9 +31328,9 @@ irgalmatlan	irgalmatlan	irgalmatlan			lexikon
 irgalmatlanok	irgalmatlan	irgalmatlan			lexikon		
 irgalmatoskodik	irgalmatoskodik	irgalmatoskodik			lexikon		
 irgalmaz	irgalmaz	irgalmaz			lexikon		
-irgalmából	irgalmából	irgalmából			lexikon		
-irgalmát	irgalmát	irgalmát			lexikon		
-irgalmáért	irgalmáért	irgalmáért			lexikon		
+irgalmából	irgalom	irgalom			szabaly	modell_ellenorizetlen	
+irgalmát	irgalom	irgalom			szabaly	modell_ellenorizetlen	
+irgalmáért	irgalom	irgalom			szabaly	modell_ellenorizetlen	
 irgalom	irgalom	irgalom			lexikon		
 irgalommal	irgalom	irgalom			lexikon		
 irgalomra	irgalom	irgalom			lexikon		
@@ -31535,9 +31535,9 @@ istenen	isten	isten			lexikon
 isteneteken	isten	isten			lexikon		
 istenfélelem	istenfélelem	istenfélelem			lexikon		
 istenfélelemmel	istenfélelem	istenfélelem			lexikon		
-istenfélelmed	istenfélelmed	istenfélelmed			lexikon		
-istenfélelmet	istenfélelmet	istenfélelmet			lexikon		
-istenfélelméért	istenfélelméért	istenfélelméért			lexikon		
+istenfélelmed	istenfélelem	istenfélelem			szabaly	modell_ellenorizetlen	
+istenfélelmet	istenfélelem	istenfélelem			szabaly	modell_ellenorizetlen	
+istenfélelméért	istenfélelem	istenfélelem			szabaly	modell_ellenorizetlen	
 istenfélét	istenfélét	istenfélét			lexikon		
 istenfélő	istenfélő	istenfélő			lexikon		
 istenfélőbb	istenfélőbb	istenfélőbb			lexikon		
@@ -32066,18 +32066,18 @@ jusson	jut	jut			szabaly	modell_ellenorizetlen
 jussunk	jut	jut			szabaly	modell_ellenorizetlen	
 jut	jut	jut			lexikon		
 juta	jut	jut			szabaly	modell_ellenorizetlen	mult.alanyi.E3
-jutalma	jutalma	jutalma			lexikon		
-jutalmad	jutalma	jutalma			lexikon		
-jutalmadat	jutalmad	jutalmad			lexikon		
-jutalmam	jutalma	jutalma			lexikon		
-jutalmamat	jutalmam	jutalmam			lexikon		
-jutalmat	jutalma	jutalma			lexikon		
-jutalmatok	jutalmat	jutalmat			lexikon		
-jutalmok	jutalmok	jutalmok			lexikon		
-jutalmokat	jutalmok	jutalmok			lexikon		
-jutalmukat	jutalmukat	jutalmukat			lexikon		
-jutalmára	jutalma	jutalma			lexikon		
-jutalmát	jutalma	jutalma			lexikon		
+jutalma	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmad	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmadat	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmam	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmamat	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmat	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmatok	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmok	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmokat	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmukat	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmára	jutalom	jutalom			szabaly	modell_ellenorizetlen	
+jutalmát	jutalom	jutalom			szabaly	modell_ellenorizetlen	
 jutalom	jutalom	jutalom			lexikon		
 jutalomért	jutalom	jutalom			lexikon		
 jutand	jutand	jutand			lexikon		
@@ -32444,14 +32444,14 @@ jöttünk	jött	jött			lexikon
 jöve	jön	jön			kivetel		mult.alanyi.E3
 jövedelem	jövedelem	jövedelem			lexikon		
 jövedelemmel	jövedelem	jövedelem			lexikon		
-jövedelme	jövedelme	jövedelme			lexikon		
-jövedelmed	jövedelme	jövedelme			lexikon		
-jövedelmemet	jövedelme	jövedelme			lexikon		
-jövedelmetekkel	jövedelmetekkel	jövedelmetekkel			lexikon		
-jövedelmében	jövedelme	jövedelme			lexikon		
-jövedelmének	jövedelme	jövedelme			lexikon		
-jövedelmét	jövedelme	jövedelme			lexikon		
-jövedelmével	jövedelme	jövedelme			lexikon		
+jövedelme	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmed	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmemet	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmetekkel	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmében	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmének	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmét	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
+jövedelmével	jövedelem	jövedelem			szabaly	modell_ellenorizetlen	
 jövel	jön	jön			kivetel		
 jövend	jövend	jövend			lexikon		
 jövendöl	jövendöl	jövendöl			lexikon		
@@ -37233,7 +37233,7 @@ küszöböt	küszöböt	küszöböt			lexikon
 küszöbüket	küszöbüket	küszöbüket			lexikon		
 küzd	küzd	küzd			lexikon		
 küzdelem	küzdelem	küzdelem			lexikon		
-küzdelmet	küzdelmet	küzdelmet			lexikon		
+küzdelmet	küzdelem	küzdelem			szabaly	modell_ellenorizetlen	
 küzdjek	küzd	küzd			szabaly	modell_ellenorizetlen	
 küzdött	küzdött	küzdött			lexikon		
 küzdöttél	küzd	küzd			szabaly	modell_ellenorizetlen	
@@ -37416,11 +37416,11 @@ laknia	lakni	lakni			lexikon
 lakniok	lakni	lakni			lexikon		
 laknának	laknának	laknának			lexikon		
 laknék	lakik	lakik			szabaly	modell_ellenorizetlen	
-lakodalma	lakodalma	lakodalma			lexikon		
+lakodalma	lakodalom	lakodalom			szabaly	modell_ellenorizetlen	
 lakodalmas	lakodalmas	lakodalmas			lexikon		
 lakodalmasok	lakodalmasok	lakodalmasok			lexikon		
-lakodalmat	lakodalmat	lakodalmat			lexikon		
-lakodalmokban	lakodalmokban	lakodalmokban			lexikon		
+lakodalmat	lakodalom	lakodalom			szabaly	modell_ellenorizetlen	
+lakodalmokban	lakodalom	lakodalom			szabaly	modell_ellenorizetlen	
 lakodalom	lakodalom	lakodalom			lexikon		
 lakodalomba	lakodalom	lakodalom			lexikon		
 lakodalomnak	lakodalom	lakodalom			lexikon		
@@ -46660,13 +46660,13 @@ nyoszolyám	nyoszolyám	nyoszolyám			lexikon
 nyoszolyámat	nyoszolyámat	nyoszolyámat			lexikon		
 nyoszolyánk	nyoszolyánk	nyoszolyánk			lexikon		
 nyoszolyát	nyoszolyát	nyoszolyát			lexikon		
-nyugalma	nyugalma	nyugalma			lexikon		
-nyugalmadban	nyugalmadban	nyugalmadban			lexikon		
-nyugalmam	nyugalmam	nyugalmam			lexikon		
-nyugalmamnak	nyugalmamnak	nyugalmamnak			lexikon		
-nyugalmat	nyugalmat	nyugalmat			lexikon		
-nyugalmuk	nyugalmuk	nyugalmuk			lexikon		
-nyugalmában	nyugalmában	nyugalmában			lexikon		
+nyugalma	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmadban	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmam	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmamnak	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmat	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmuk	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
+nyugalmában	nyugalom	nyugalom			szabaly	modell_ellenorizetlen	
 nyugalom	nyugalom	nyugalom			lexikon		
 nyugalomban	nyugalom	nyugalom			lexikon		
 nyugalommal	nyugalom	nyugalom			lexikon		
@@ -46679,16 +46679,16 @@ nyughatatlankodnak	nyughatatlankodnak	nyughatatlankodnak			lexikon
 nyughatatlankodol	nyughatatlankodol	nyughatatlankodol			lexikon		
 nyughatik	nyughatik	nyughatik			lexikon		
 nyughelyet	nyughelyet	nyughelyet			lexikon		
-nyugodalma	nyugodalma	nyugodalma			lexikon		
-nyugodalmad	nyugodalma	nyugodalma			lexikon		
-nyugodalmadba	nyugodalma	nyugodalma			lexikon		
-nyugodalmam	nyugodalma	nyugodalma			lexikon		
-nyugodalmamba	nyugodalma	nyugodalma			lexikon		
-nyugodalmamnak	nyugodalma	nyugodalma			lexikon		
+nyugodalma	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmad	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmadba	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmam	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmamba	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmamnak	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
 nyugodalmas	nyugodalmas	nyugodalmas			lexikon		
-nyugodalmat	nyugodalma	nyugodalma			lexikon		
-nyugodalmába	nyugodalma	nyugodalma			lexikon		
-nyugodalmának	nyugodalma	nyugodalma			lexikon		
+nyugodalmat	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmába	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
+nyugodalmának	nyugodalom	nyugodalom			szabaly	modell_ellenorizetlen	
 nyugodalom	nyugodalom	nyugodalom			lexikon		
 nyugodalomba	nyugodalom	nyugodalom			lexikon		
 nyugodalomban	nyugodalom	nyugodalom			lexikon		
@@ -47468,11 +47468,11 @@ oldva	oldva	oldva			lexikon
 oldódik	oldódik	oldódik			lexikon		
 olló	olló	olló			lexikon		
 ollókat	ollókat	ollókat			lexikon		
-oltalma	oltalma	oltalma			lexikon		
-oltalmad	oltalma	oltalma			lexikon		
-oltalmam	oltalma	oltalma			lexikon		
-oltalmamnak	oltalmam	oltalmam			lexikon		
-oltalmat	oltalma	oltalma			lexikon		
+oltalma	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmad	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmam	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmamnak	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmat	oltalom	oltalom			szabaly	modell_ellenorizetlen	
 oltalmaza	oltalmaz	oltalmaz			szabaly	modell_ellenorizetlen	mult.alanyi.E3
 oltalmazd	oltalmazd	oltalmazd			lexikon		
 oltalmazhatta	oltalmazhatta	oltalmazhatta			lexikon		
@@ -47490,12 +47490,12 @@ oltalmazásában	oltalmazás	oltalmazás			lexikon
 oltalmazására	oltalmazás	oltalmazás			lexikon		
 oltalmazó	oltalmazó	oltalmazó			lexikon		
 oltalmazójává	oltalmazó	oltalmazó			lexikon		
-oltalmok	oltalmok	oltalmok			lexikon		
-oltalmunk	oltalmunk	oltalmunk			lexikon		
-oltalmunkra	oltalmunkra	oltalmunkra			lexikon		
+oltalmok	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmunk	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmunkra	oltalom	oltalom			szabaly	modell_ellenorizetlen	
 oltalmunkul	oltalmunkul	oltalmunkul			lexikon		
-oltalmába	oltalma	oltalma			lexikon		
-oltalmát	oltalma	oltalma			lexikon		
+oltalmába	oltalom	oltalom			szabaly	modell_ellenorizetlen	
+oltalmát	oltalom	oltalom			szabaly	modell_ellenorizetlen	
 oltalom	oltalom	oltalom			lexikon		
 oltaná	oltaná	oltaná			lexikon		
 oltassam	oltassam	oltassam			lexikon		
@@ -50753,14 +50753,14 @@ sebkötöző	sebkötöző	sebkötöző			lexikon
 sebért	seb	seb			lexikon		
 sebét	seb	seb			lexikon		
 segedelem	segedelem	segedelem			lexikon		
-segedelme	segedelme	segedelme			lexikon		
-segedelmed	segedelme	segedelme			lexikon		
-segedelmem	segedelme	segedelme			lexikon		
-segedelmet	segedelme	segedelme			lexikon		
-segedelmében	segedelme	segedelme			lexikon		
-segedelmének	segedelme	segedelme			lexikon		
-segedelmét	segedelme	segedelme			lexikon		
-segedelmével	segedelme	segedelme			lexikon		
+segedelme	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmed	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmem	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmet	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmében	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmének	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmét	segedelem	segedelem			szabaly	modell_ellenorizetlen	
+segedelmével	segedelem	segedelem			szabaly	modell_ellenorizetlen	
 segéljen	segéljen	segéljen			lexikon		
 segéljenek	segél	segél			szabaly	modell_ellenorizetlen	
 segéljetek	segél	segél			szabaly	modell_ellenorizetlen	
@@ -51051,15 +51051,15 @@ sipog	sipog	sipog			lexikon
 sipognak	sipog	sipog			szabaly	modell_ellenorizetlen	
 sipogott	sipog	sipog			szabaly	modell_ellenorizetlen	
 sipogtam	sipog	sipog			szabaly	modell_ellenorizetlen	
-siralma	siralma	siralma			lexikon		
-siralmaiban	siralmaiban	siralmaiban			lexikon		
-siralmam	siralmam	siralmam			lexikon		
+siralma	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmaiban	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmam	siralom	siralom			szabaly	modell_ellenorizetlen	
 siralmas	siralmas	siralmas			lexikon		
-siralmat	siralmat	siralmat			lexikon		
-siralmokat	siralmokat	siralmokat			lexikon		
-siralmuk	siralmuk	siralmuk			lexikon		
-siralmának	siralmának	siralmának			lexikon		
-siralmával	siralmával	siralmával			lexikon		
+siralmat	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmokat	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmuk	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmának	siralom	siralom			szabaly	modell_ellenorizetlen	
+siralmával	siralom	siralom			szabaly	modell_ellenorizetlen	
 siralom	siralom	siralom			lexikon		
 siralomnak	siralom	siralom			lexikon		
 siralomra	siralom	siralom			lexikon		
@@ -52538,12 +52538,12 @@ szerén-szerte	szerén-szerte	szerén-szerte			lexikon
 szerénszerte	szerénszerte	szerénszerte			lexikon		
 szerül-szerte	szerül-szerte	szerül-szerte			lexikon		
 szeszes	szeszes	szeszes			lexikon		
-szidalmadat	szidalmadat	szidalmadat			lexikon		
+szidalmadat	szidalom	szidalom			szabaly	modell_ellenorizetlen	
 szidalmaik	szidalmaik	szidalmaik			lexikon		
-szidalmait	szidalmait	szidalmait			lexikon		
-szidalmakat	szidalmakat	szidalmakat			lexikon		
+szidalmait	szidalom	szidalom			szabaly	modell_ellenorizetlen	
+szidalmakat	szidalom	szidalom			szabaly	modell_ellenorizetlen	
 szidalmasakká	szidalmasakká	szidalmasakká			lexikon		
-szidalmat	szidalmat	szidalmat			lexikon		
+szidalmat	szidalom	szidalom			szabaly	modell_ellenorizetlen	
 szidalmaz	szidalmaz	szidalmaz			lexikon		
 szidalmazd	szidalmazd	szidalmazd			lexikon		
 szidalmazhatja	szidalmazhat	szidalmazhat	szidalmaz		szabaly	modell_ellenorizetlen	
@@ -52571,7 +52571,7 @@ szidalmazásra	szidalmazásra	szidalmazásra			lexikon
 szidalmazásukat	szidalmazás	szidalmazás			lexikon		
 szidalmazó	szidalmazó	szidalmazó			lexikon		
 szidalmazók	szidalmazók	szidalmazók			lexikon		
-szidalmát	szidalmát	szidalmát			lexikon		
+szidalmát	szidalom	szidalom			szabaly	modell_ellenorizetlen	
 szidalom	szidalom	szidalom			lexikon		
 szidalommal	szidalom	szidalom			lexikon		
 szidalommá	szidalom	szidalom			lexikon		
@@ -54867,7 +54867,7 @@ sátrában	sátor	sátor			szabaly	korpusz_strong
 sátrának	sátor	sátor			szabaly	korpusz_strong	
 sátánnak	Sátán	Sátán			nev		
 sérelem	sérelem	sérelem			lexikon		
-sérelmet	sérelmet	sérelmet			lexikon		
+sérelmet	sérelem	sérelem			szabaly	modell_ellenorizetlen	
 sértett	sértett	sértett			lexikon		
 sértő	sértő	sértő			lexikon		
 sérülésed	sérülés	sérülés			lexikon		
@@ -56750,9 +56750,9 @@ tikkadának	tikkadának	tikkadának			lexikon
 tikkaszsza	tikkaszsza	tikkaszsza			lexikon		
 tikkasztó	tikkasztó	tikkasztó			lexikon		
 tiköztetek	tiköztetek	tiköztetek			lexikon		
-tilalma	tilalma	tilalma			lexikon		
+tilalma	tilalom	tilalom			szabaly	modell_ellenorizetlen	
 tilalmas	tilalmas	tilalmas			lexikon		
-tilalmat	tilalmat	tilalmat			lexikon		
+tilalmat	tilalom	tilalom			szabaly	modell_ellenorizetlen	
 tilalom	tilalom	tilalom			lexikon		
 tiltakozott	tiltakozott	tiltakozott			lexikon		
 tiltatunk	tiltatunk	tiltatunk			lexikon		
@@ -58787,8 +58787,8 @@ uralkodónak	uralkodó	uralkodó			lexikon
 uralkodóra	uralkodó	uralkodó			lexikon		
 uralkodóval	uralkodó	uralkodó			lexikon		
 uralkodóvá	uralkodó	uralkodó			lexikon		
-uralmadat	uralmadat	uralmadat			lexikon		
-uralmát	uralmát	uralmát			lexikon		
+uralmadat	uralom	uralom			szabaly	modell_ellenorizetlen	
+uralmát	uralom	uralom			szabaly	modell_ellenorizetlen	
 uralom	uralom	uralom			lexikon		
 uram	úr	úr			k_tabla		
 uramat	úr	úr			szabaly	modell_ellenorizetlen	
@@ -59579,20 +59579,20 @@ veszedelemnek	veszedelem	veszedelem			lexikon
 veszedelemre	veszedelem	veszedelem			lexikon		
 veszedelemről	veszedelem	veszedelem			lexikon		
 veszedelemtől	veszedelem	veszedelem			lexikon		
-veszedelme	veszedelme	veszedelme			lexikon		
-veszedelmed	veszedelme	veszedelme			lexikon		
-veszedelmek	veszedelmek	veszedelmek			lexikon		
-veszedelmeket	veszedelmeket	veszedelmeket			lexikon		
-veszedelmem	veszedelme	veszedelme			lexikon		
-veszedelmemet	veszedelme	veszedelme			lexikon		
+veszedelme	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmed	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmek	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmeket	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmem	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmemet	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
 veszedelmes	veszedelmes	veszedelmes			lexikon		
-veszedelmet	veszedelme	veszedelme			lexikon		
-veszedelmetekre	veszedelmet	veszedelmet			lexikon		
-veszedelmére	veszedelme	veszedelme			lexikon		
-veszedelmét	veszedelme	veszedelme			lexikon		
-veszedelmével	veszedelme	veszedelme			lexikon		
-veszedelmök	veszedelmök	veszedelmök			lexikon		
-veszedelmökön	veszedelmök	veszedelmök			lexikon		
+veszedelmet	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmetekre	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmére	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmét	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmével	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmök	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
+veszedelmökön	veszedelem	veszedelem			szabaly	modell_ellenorizetlen	
 veszek	vesz	vesz			szabaly	modell_ellenorizetlen	
 veszekedik	veszekedik	veszekedik			lexikon		
 veszekedjenek	veszekedik	veszekedik			szabaly	modell_ellenorizetlen	
@@ -59973,7 +59973,7 @@ vigadozának	vigadoz	vigadoz			szabaly	modell_ellenorizetlen	mult.T3
 vigadozék	vigadoz	vigadoz			szabaly	modell_ellenorizetlen	mult.E1
 vigadtak	vigad	vigad			szabaly	modell_ellenorizetlen	
 vigadának	vigad	vigad			szabaly	modell_ellenorizetlen	mult.T3
-vigalma	vigalma	vigalma			lexikon		
+vigalma	vigalom	vigalom			szabaly	modell_ellenorizetlen	
 vigalom	vigalom	vigalom			lexikon		
 vigasság	vigasság	vigasság			lexikon		
 vigassággal	vigasság	vigasság			lexikon		
@@ -63506,7 +63506,7 @@ zűrzavaruk	zűrzavaruk	zűrzavaruk			lexikon
 árral	ár	ár			lexikon		
 árt	árt	árt			lexikon		
 árta	árt	árt			lexikon		
-ártalmakon	ártalmakon	ártalmakon			lexikon		
+ártalmakon	ártalom	ártalom			szabaly	modell_ellenorizetlen	
 ártalmas	ártalmas	ártalmas			lexikon		
 ártalom	ártalom	ártalom			lexikon		
 ártalomra	ártalomra	ártalomra			lexikon		
@@ -64022,11 +64022,11 @@ zűrzavaruk	zűrzavaruk	zűrzavaruk			lexikon
 élek	élek	élek			lexikon		
 élelem	élelem	élelem			lexikon		
 élelemmel	élelem	élelem			lexikon		
-élelmet	élelmet	élelmet			lexikon		
+élelmet	élelem	élelem			szabaly	modell_ellenorizetlen	
 élelmeztetik	élelmeztetik	élelmeztetik			lexikon		
-élelmét	élelmét	élelmét			lexikon		
-élelmüket	élelmüket	élelmüket			lexikon		
-élelmünk	élelmünk	élelmünk			lexikon		
+élelmét	élelem	élelem			szabaly	modell_ellenorizetlen	
+élelmüket	élelem	élelem			szabaly	modell_ellenorizetlen	
+élelmünk	élelem	élelem			szabaly	modell_ellenorizetlen	
 élelműl	élelműl	élelmül			szabaly	modell_ellenorizetlen	
 élem	éle	éle			lexikon		
 élemedett	élemedett	élemedett			lexikon		
