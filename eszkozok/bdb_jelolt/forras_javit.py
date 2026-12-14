@@ -797,22 +797,22 @@ KEZI_HIVATKOZAS = [
      'a BDB „חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9” sora a 2Móz 39:9-et idézi; ott az idézet nem áll, az MT 2Móz 39:6 viszont „מפתחת פתוחי חותם”; a számozás azonos: számjegyhiba a forrásban, 39:9 → 39:6 (D20-KONYVFELOLDAS)'),
     ('H7043', 'homin. Exod 21:27', '21:27', '21:17',
      'a BDB „curse (properly make contemptible): 1 with accusative of person homin. Exod 21:27” sora a 2Móz 21:27-et idézi; ott „curse” nem áll, az MT 2Móz 21:17 viszont „ומקלל אביו ואמו” (KJV „he that curseth his father or his mother”); a számozás azonos: számjegyhiba a forrásban, 21:27 → 21:17 (D20-KONYVFELOLDAS)'),
-    # F241 (BDB-KONYVFELOLDAS, DT-F241kf, az orkesztrátor, 2026-12-14): a hibás hely nem létezik vagy a Maculában (MT) egyetlen
+    # F241 (BDB-KONYVFELOLDAS, DT1165 (a) kiterjesztése, az orkesztrátor, 2026-12-14): a hibás hely nem létezik vagy a Maculában (MT) egyetlen
     # egykarakteres változata van, és a szakasz idézett jegye (alak, nyelvtani jegy, szerkezet, együtt álló lexéma, tartomány) csak ott áll.
     # A H5462 (Préd 12:14 → 12:4) a DT1166 szerint nem eldönthető: nem kerül ide; a H7760 „Job 40:40” megkettőzött hivatkozás, törlése
     # csak a magyar szövegben (B78) lehetséges, a kézi lista nem enged üres célt.
     ('H3063', 'Joel 4:30', '4:30', '4:20',
-     'a BDB „territory land of Judah, feminine Isa 7:6; Jer 23:6 = 33:16; Joel 4:30” sora a Jóel 4:30-at idézi; a Jóel 4-ben 21 vers van; a nőnemű egyeztetés (Macula: תֵּשֵׁב Vqi3fs, יהוּדָה H3063) csak az MT Jóel 4:20-ban áll, a számjegy egykarakteres változata: számjegyhiba a forrásban, 4:30 → 4:20 (MT-számozás; DT-F241kf)'),
+     'a BDB „territory land of Judah, feminine Isa 7:6; Jer 23:6 = 33:16; Joel 4:30” sora a Jóel 4:30-at idézi; a Jóel 4-ben 21 vers van; a nőnemű egyeztetés (Macula: תֵּשֵׁב Vqi3fs, יהוּדָה H3063) csak az MT Jóel 4:20-ban áll, a számjegy egykarakteres változata: számjegyhiba a forrásban, 4:30 → 4:20 (MT-számozás; DT1165 (a) kiterjesztése)'),
     ('H4480', '1 Samuel 24:28', '24:28', '14:28',
-     'a BDB „a man (or one) of . . . (so Num 25:6; 1 Samuel 24:28 +” sora az 1Sám 24:28-at idézi; az 1Sám 24-ben nincs 28. vers; az „אִישׁ מִן” szerkezet (Macula: אִישׁ H0376 + מֵ H4480) az egykarakteres változat, az 1Sám 14:28 versében áll: számjegyhiba a forrásban, 24:28 → 14:28 (DT-F241kf)'),
+     'a BDB „a man (or one) of . . . (so Num 25:6; 1 Samuel 24:28 +” sora az 1Sám 24:28-at idézi; az 1Sám 24-ben nincs 28. vers; az „אִישׁ מִן” szerkezet (Macula: אִישׁ H0376 + מֵ H4480) az egykarakteres változat, az 1Sám 14:28 versében áll: számjegyhiba a forrásban, 24:28 → 14:28 (DT1165 (a) kiterjesztése)'),
     ('H5186', '2 Samuel 9:15', '9:15', '19:15',
-     'a BDB „Imperfect יַטֶּה Isa 31:3, וַיַּט 2 Samuel 9:15” sora a 2Sám 9:15-öt idézi; a 2Sám 9-ben 13 vers van; az idézett „וַיַּט” (Macula: H5186 Vhw3ms) csak a 2Sám 19:15-ben áll: számjegyhiba a forrásban, 9:15 → 19:15 (DT-F241kf)'),
+     'a BDB „Imperfect יַטֶּה Isa 31:3, וַיַּט 2 Samuel 9:15” sora a 2Sám 9:15-öt idézi; a 2Sám 9-ben 13 vers van; az idézett „וַיַּט” (Macula: H5186 Vhw3ms) csak a 2Sám 19:15-ben áll: számjegyhiba a forrásban, 9:15 → 19:15 (DT1165 (a) kiterjesztése)'),
     ('H5930', 'Exod 29:28', '29:28', '29:18',
-     'a BDB „A ram was offered by Aaron and his sons Exod 29:28” sora a 2Móz 29:28-at idézi; ott a H5930 nem áll; a „kos” (H0352) és az „égőáldozat” (H5930) együtt csak a 2Móz 29:18-ban áll (Macula: אַיִל H0352 + עֹלָה H5930), egykarakteres változat: számjegyhiba a forrásban, 29:28 → 29:18 (DT-F241kf)'),
+     'a BDB „A ram was offered by Aaron and his sons Exod 29:28” sora a 2Móz 29:28-at idézi; ott a H5930 nem áll; a „kos” (H0352) és az „égőáldozat” (H5930) együtt csak a 2Móz 29:18-ban áll (Macula: אַיִל H0352 + עֹלָה H5930), egykarakteres változat: számjegyhiba a forrásban, 29:28 → 29:18 (DT1165 (a) kiterjesztése)'),
     ('H7725', 'Leviticus 5:33', '5:33', '5:23',
-     'a BDB „Leviticus 5:33 (P)” sora a 3Móz 5:33-at idézi; a 3Móz 5-ben 26 vers van; a H7725 a 3Móz 5-ben csak az 5:23-ban áll, Hifil (Macula: הֵשִׁיב Vhq3ms), a szakasz Hifil pontja: számjegyhiba a forrásban, 5:33 → 5:23 (DT-F241kf)'),
+     'a BDB „Leviticus 5:33 (P)” sora a 3Móz 5:33-at idézi; a 3Móz 5-ben 26 vers van; a H7725 a 3Móz 5-ben csak az 5:23-ban áll, Hifil (Macula: הֵשִׁיב Vhq3ms), a szakasz Hifil pontja: számjegyhiba a forrásban, 5:33 → 5:23 (DT1165 (a) kiterjesztése)'),
     ('H8319', 'Lev 2:15-16', '2:15', 'JSir 2:15',
-     'a BDB „Aramaic שְׁרֵיק id. ᵑ7 Lev 2:15-16” sora a 3Móz 2:15-16-ot idézi (a targumi tartomány); a H8319 a Maculában a JSir 2:15-ben és 2:16-ban áll (שָׁרְקוּ Vqp3cp mindkét versben), a 3Móz 2:15-ben nem; a javított alak a tartomány első versét hordozza, a „-16” a forrás szövegében marad: könyvnév-hiba a forrásban, Lev → Lam (DT-F241kf)'),
+     'a BDB „Aramaic שְׁרֵיק id. ᵑ7 Lev 2:15-16” sora a 3Móz 2:15-16-ot idézi (a targumi tartomány); a H8319 a Maculában a JSir 2:15-ben és 2:16-ban áll (שָׁרְקוּ Vqp3cp mindkét versben), a 3Móz 2:15-ben nem; a javított alak a tartomány első versét hordozza, a „-16” a forrás szövegében marad: könyvnév-hiba a forrásban, Lev → Lam (DT1165 (a) kiterjesztése)'),
 ]
 
 
