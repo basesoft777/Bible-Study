@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "1602d005f"
+   "commit": "b892004f1"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7299,6 +7299,16 @@
      "🟢"
     ],
     "sor": 1131
+   },
+   {
+    "id": "DT1204",
+    "feladat": "THAYER-FORRAS-OCR T4–T5: a héber futam sorrendje a normalizálóban (a DT1151 sorrendfordító B78-sorainak kiváltása; F241; 2026-12-14)",
+    "kerdes": "A Thayer-forrás vizuális (fordított) héber futamainak sorrendjét soronként a B78 javítsa (DT1151: 135 sor), vagy a lapgen Thayer-normalizálója egyszer, szabállyal?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1132
    }
   ],
   "javasolt": [],
