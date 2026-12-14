@@ -36,8 +36,11 @@ def ok_sor(ok_id='OK-A', utana='3', allapot='nyitott', szamlalo='python x.py'):
     return (ok_id, 'leírás', 'generator', szamlalo, '5', utana, allapot, PROV)
 
 
-def mrow(ok_id='OK-A', meres='naplok/m.tsv', pontossag='-', teljesseg='-', prov=PROV, nyitott='0'):
-    return (ok_id, meres, pontossag, teljesseg, nyitott, prov)
+ELF = 'elfogadott pontosság (a szerkesztő 2026-12-14: „ne legyen belőle végtelen történet”; az orkesztrátor döntése)'
+
+
+def mrow(ok_id='OK-A', meres='naplok/m.tsv', pontossag='-', teljesseg='-', prov=PROV, nyitott='0', elfogadva='-'):
+    return (ok_id, meres, pontossag, teljesseg, nyitott, elfogadva, prov)
 
 
 def tabla(fej, *sorok):
@@ -268,6 +271,51 @@ class Allapot(FixtureAlap):
         h = self._szint(SP.allapot_ellenorzes(self.root), SP.HIBA)
         self.assertEqual(len(h), 1)
         self.assertIn('a fejléc eltér', h[0])
+
+    def test_elfogadott_kuszob_alatti_pontossag_jelzes_nem_hiba(self):
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50', elfogadva=ELF)], meres_tsv(*([V] * 5 + [A] * 5)))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        j = self._szint(t, SP.JELZES)
+        self.assertEqual(len(j), 1)
+        self.assertIn('elfogadott pontosság 0.50 (n=10): elfogadott pontosság (a szerkesztő 2026-12-14', j[0])
+
+    def test_elfogadas_nelkul_kuszob_alatt_hiba_valtozatlan(self):
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50')], meres_tsv(*([V] * 5 + [A] * 5)))
+        self.assertTrue(any('a küszöb (0.80) alatt (n=10)' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadas_nem_oldja_a_nyitott_nullat(self):
+        t = self._allapot([ok_sor(utana='0')], [mrow(elfogadva=ELF)], meres_tsv())
+        self.assertTrue(any('nyitott ok 0-s számlálóval' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadas_nem_oldja_a_kesz_alnegativot(self):
+        t = self._allapot([ok_sor(utana='0', allapot='kesz')], [mrow(teljesseg='0.50', elfogadva=ELF)], meres_tsv(M, AN))
+        self.assertTrue(any('ÁLNEGATÍV 1/2' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadas_nem_oldja_az_elavult_merest(self):
+        t = self._allapot([ok_sor(utana='11')], [mrow(pontossag='0.50', elfogadva=ELF)], meres_tsv(*([V] * 5 + [A] * 5)))
+        self.assertTrue(any('a mérés 10 találatot ítél, a számláló ma 11' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadas_nem_oldja_a_teljesseget(self):
+        mero = meres_tsv(*([V] * 3 + [M] * 5 + [AN] * 5))
+        t = self._allapot([ok_sor(utana='3')], [mrow(pontossag='1.00', teljesseg='0.50', elfogadva=ELF)], mero)
+        self.assertTrue(any('a teljesség 0.50 a küszöb' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_ures_elfogadva_hiba(self):
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva='')], meres_tsv(*[V] * 10))
+        self.assertTrue(any('az `elfogadva` mező üres' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_regi_hat_oszlopos_fejlec_hiba(self):
+        self._ir(self._fajlok([ok_sor()], []))
+        regi = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'nyitott', 'proveniencia')
+        self._ir({SP.MERESEK: tabla(regi, ('OK-A', 'naplok/m.tsv', '-', '-', '0', PROV))})
+        h = self._szint(SP.allapot_ellenorzes(self.root), SP.HIBA)
+        self.assertEqual(len(h), 1)
+        self.assertIn('a fejléc eltér', h[0])
+
+    def test_kuszob_feletti_elfogadas_felesleges_figyelmeztetes(self):
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva=ELF)], meres_tsv(*[V] * 10))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        self.assertTrue(any('az elfogadás felesleges' in u for u in self._szint(t, SP.FIGYELMEZTETES)))
 
     def test_kesz_utana_pozitiv(self):
         t = self._allapot([ok_sor(utana='3', allapot='kesz')], [mrow(pontossag='1.00')])
