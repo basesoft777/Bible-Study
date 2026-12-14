@@ -3380,6 +3380,7 @@ megjegyzés.
 | `ok_id` | az `adat/hibaokok.tsv` `ok_id`-ja (FK); egy ok legfeljebb egyszer |
 | `meres` | `naplok/<fájl>.tsv` vagy `naplok/<fájl>.tsv n=<minta>` (mintavételnél a minta nagysága) |
 | `pontossag`, `teljesseg` | két tizedes (`0.93`) vagy `-` (a nevező 0) |
+| `nyitott` | a számláló „`<ok> nyitott: n`” sora szerinti, név szerint nyitott darab (nemnegatív egész; `0`, ha a számláló nem ír ilyet): a hiba 0, a maradék név szerint nyitott (D22 szerinti lezárás; az orkesztrátor, 2026-12-14). A találatszám = `utana + nyitott`. `-`: a számláló mért értéke (`utana`) már tartalmazza a név szerint nyitottat (pl. a pontcim jelölt-száma); a találatszám ekkor `utana`, a „nyitott ok 0-s számlálóval” szabálynál a `nyitott` 0, a `--futtat` csak az `utana`-t veti össze |
 | `proveniencia` | `manual` vagy `scope=… \| forras=… \| ts=…` |
 
 **A két hányados** (a NEM ELDÖNTHETŐ és a NEM IGAZOLT egyikbe sem számít): `pontossag` = VALÓDI / (VALÓDI + ÁLPOZITÍV) a
@@ -3387,9 +3388,9 @@ számláló találatain; `teljesseg` = MEGTALÁLT / (MEGTALÁLT + ÁLNEGATÍV) a
 NEM ELDÖNTHETŐ; `k` = MEGTALÁLT + ÁLNEGATÍV. Küszöb: 0,8 és n (k) ≥ 10 (a szerkesztő, 2026-12-13: „Igen, mehet így”).
 
 **Kulcs:** `ok_id`. **Kapu (E51, `eszkozok/szamlalo_pontossag.py`).** (A) a fej-állapot minden okára: 1. `utana` egész;
-2. nyitott ok nem lehet 0-s számlálóval (a számláló vak, vagy az állapot elavult; K54 kapu-döntés 2); 3. kész ok nem lehet
-`utana` > 0; 4. az oknak van mérés-sora; 5. a `meres` alakja jó, a mérő TSV létezik és olvasható; 6. az okhoz a saját csoport
-sorai számítanak (módonként); 7. a pontossági sorok száma = `n=` (különben `utana`), az `n=` nem nagyobb `utana`-nál (különben a
+2. nyitott ok nem lehet 0-s számlálóval (a számláló vak, vagy az állapot elavult; K54 kapu-döntés 2), kivéve ha `nyitott` > 0 (JELZÉS: „hiba 0, n név szerint nyitott (következetes, D22)”); 3. kész ok nem lehet
+`utana` > 0, és `nyitott` > 0-val FIGYELMEZTETÉS („kész ok név szerint nyitott tétellel”); a `nyitott` nemnegatív egész (különben HIBA); 4. az oknak van mérés-sora; 5. a `meres` alakja jó, a mérő TSV létezik és olvasható; 6. az okhoz a saját csoport
+sorai számítanak (módonként); 7. a pontossági sorok száma = `n=` (különben `utana + nyitott`), az `n=` nem nagyobb `utana + nyitott`-nál (különben a
 mérés elavult); 8. a tárolt hányadosok = az újraszámoltak; 9. a pontosság < 0,8: n ≥ 10 esetén HIBA, kisebb mintán
 FIGYELMEZTETÉS, a kis minta egyébként JELZÉS; 10. kész oknál az ÁLNEGATÍV hely HIBA, a 0/0 teljesség JELZÉS (nem értelmezett;
 K54 kapu-döntés 1), nem kész oknál a teljesség < 0,8: k ≥ 10 esetén HIBA, egyébként FIGYELMEZTETÉS; 11. a tábla fejléce, az
@@ -3397,7 +3398,10 @@ K54 kapu-döntés 1), nem kész oknál a teljesség < 0,8: k ≥ 10 esetén HIBA
 változott `szamlalo`, `kesz`-re váltó `allapot`) mérő TSV-je szerepel. **Mód:** a `kapu_modok.tsv` (2.78) `szamlalo_pontossag`
 sora; `figyelmeztet` esetén minden HIBA FIGYELMEZTETÉSre fokozódik le (`[figyelmeztető mód: HIBA lenne]` előtaggal), `bukik`
 esetén bukik; hiányzó sor: `bukik`. **Mit nem mér:** hogy a mérő TSV ítéletei helyesek-e (a független ellenőr dolga).
+**`--futtat [--ok <ok_id>]`** (lassú, okonként perc, ezért nem CI-, nem push_elott-feladat): lefuttatja a `hibaokok.tsv` `szamlalo` parancsát (a repó gyökeréből, `shlex.split`), a mért érték az utolsó önálló egész számot tartalmazó sor (a `folt_kapu.py --futtat` szabálya), a nyitott a `<ok> nyitott: n` sor; okonként a tárolt `utana`/`nyitott` vs. mért, eltérésnél HIBA sor és kilépési kód 1.
 Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
+
+**`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
 
 ## 3. Integritási szabályok
 
@@ -3753,7 +3757,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |
 | E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294) | `eszkozok/ellenorzes/szabalyok.py` |
 | E50 | HIBA | szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött „…” idézet nem esik ki és nem változik; csak akkor szabad, ha szó szerint, teljes egészében megmarad másik fájlban, és a régi hely hivatkozik rá (F295) | `eszkozok/ellenorzes/szabalyok.py` |
-| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA; a nyitott ok 0-s számlálóval és a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
+| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA; a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
 | E52 | HIBA | a B19 regresszió engedélytáblája (`naplok/F218_elteres_engedely.tsv`) az újraalapozás után okhoz kötött: a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
