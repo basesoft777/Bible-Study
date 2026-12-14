@@ -243,10 +243,15 @@ TOVALTO = {
     'ajk': 'ajak', 'fark': 'farok', 'dolg': 'dolog', 'torny': 'torony', 'esztendej': 'esztendő', 'idej': 'idő',
     'mezej': 'mező', 'tetej': 'tető', 'fi': 'fiú', 'kegyelm': 'kegyelem', 'félelm': 'félelem', 'értelm': 'értelem',
     'szerelm': 'szerelem', 'eg': 'ég', 'kötel': 'kötél', 'atyj': 'atya',
+    # F241 N302: az attesztáció nélküli -alom/-elem tövek (a Károliban a szótári alak önállóan nem áll)
+    'alkalm': 'alkalom', 'bizalm': 'bizalom', 'figyelm': 'figyelem', 'győzelm': 'győzelem', 'rágalm': 'rágalom',
+    'türelm': 'türelem', 'védelm': 'védelem', 'gerjedelm': 'gerjedelem', 'cimbalm': 'cimbalom',
     'tork': 'torok',  # F241-D20 (KAROLI-SZOTARI-ALAK): torkában, torkát — a fark/farok, ajk/ajak mintájára
 }
 
 _TOVALTO_SZOTARI = set(TOVALTO.values())
+# F241 N302: a magányos -i (tő + i, további rag nélkül) -i képzős melléknév (fejedelmi, hatalmi, alkalmi): szótári alakja önmaga
+_ALOM_ELEM_NEM_I = {'alkalm', 'bizalm', 'figyelm', 'győzelm', 'rágalm', 'türelm', 'védelm', 'gerjedelm', 'cimbalm'}
 # a -val/-vel ragos alakból lexikalizált határozószó: szótári alakja önmaga (azonnal ↛ azon, nappal ↛ nap)
 _HATAROZOSZO_VAL = {'azonnal', 'ezennel', 'nappal', 'bizonnyal'}
 # a hasonult -val/-vel szabály mért téves tövei (a helyes alak másik szóra menne: félszemmel ↛ félsz, figyelemmel ↛ figyel);
@@ -560,10 +565,11 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
                 jeloltek.append(t)
             for t2 in dict.fromkeys((t, _hosszitas_vissza(t))):  # rendezett (a halmaz bejárása hash-függő volt)
                 kulcs = t2.lower()
-                if kulcs in TOVALTO:
+                _magany_i = w.lower() == kulcs + 'i'  # a melléknév (fejedelmi, alkalmi) marad önmaga
+                if kulcs in TOVALTO and not (_magany_i and kulcs in _ALOM_ELEM_NEM_I):
                     v = TOVALTO[kulcs]
                     tablas.append((v[:1].upper() + v[1:] if nev else v, kulcs))
-                elif not nev and _alom_elem(kulcs) is not None:
+                elif not nev and not _magany_i and _alom_elem(kulcs) is not None:
                     # F241 N302 (KAROLI-SZOTARI-ALAK): -alom/-elem tőváltó (fájdalm-a → fájdalom)
                     tablas.append((_alom_elem(kulcs), kulcs))
                 elif szigoru:

@@ -677,7 +677,7 @@ RAG_RX = re.compile(r'(nyal|nyel|nnal|nnel|val|vel|ban|ben|nak|nek|ról|ről|hoz
 
 # a birtokos jel és a ragok sora (képzők nélkül: hatalmas, irgalmaz, szerelmes, értelmetlen nem illeszkedik)
 _ALOM_ELEM_RAG = re.compile(
-    r'^(.{2,}?)([ae])lm(?:a|e|ai|ei|i|ja|je)?(?:m|d|k|t|n|uk|ük|unk|ünk|tok|tek|tök|ok|ek|ök|ak|át|ét|at|et|ot|ött|'
+    r'^(.{2,}?)([ae])lm(?:a|e|ai|ei|i|ja|je|á|é)?(?:m|d|k|t|n|kal|kel|ból|ből|nál|nél|uk|ük|unk|ünk|tok|tek|tök|ok|ek|ök|ak|át|ét|at|et|ot|ött|'
     r'ban|ben|ra|re|ba|be|nak|nek|val|vel|ért|tól|től|ról|ről|hoz|hez|höz|on|en|ön|ig|ul|ül|kor)*$')
 
 
@@ -688,10 +688,13 @@ def ok_karoli_szotari_alak(gy):
     Második vizsgálat (F241 N302), a teljes `adat/szoto/karoli_szotari_alak.tsv` táblára: minden sor, amelynek
     `szotari_alak`-ja tő + „[ae]lm” + birtokos jel és/vagy rag alakú (a tő legalább 2 betű; képzett szó, pl. hatalmas,
     irgalmaz, szerelmes, nem illeszkedik), a belőle képzett
-    `…alom/…elem` alak a Károli-lexikonban attesztált, és a `szotari_alak` nem egyenlő vele, jelölt
+    `…alom/…elem` alak a Károli-lexikonban attesztált vagy a hibrid `TOVALTO` szótári alakjai közt áll, és a
+    `szotari_alak` nem egyenlő vele, jelölt
     (`alak → szotari_alak (… → helyes)`): a tőváltó -alom/-elem névszó birtokos vagy ragos alakja nem szótári alak
-    (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit nem lát: a többi birtokos-jeles
-    tövet (-ai/-ei, -ja/-je stb.), és az olyan -alm/-elm… tövet, amelynek nincs attesztált -alom/-elem párja."""
+    (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit nem lát: a magányos -i (tő + i)
+    melléknevet (fejedelmi, hatalmi, alkalmi: szótári alakja önmaga), a képzett szót (hatalmas, irgalmaz, szerelmes,
+    alkalmas), az olyan -alm/-elm… tövet, amelynek nincs attesztált vagy TOVALTO-s -alom/-elem párja, és azt a ragot,
+    amelyet a `_ALOM_ELEM_RAG` nem ismer (jelenleg: -eik/-eit/-aik, -ekül/-ül/-ul, -imet, -eitekből/-eitekre)."""
     spec = importlib.util.spec_from_file_location('hibrid_gy', os.path.join(gy, 'eszkozok', 'szoto', 'hibrid.py'))
     h = importlib.util.module_from_spec(spec)
     regi = list(sys.path)
@@ -722,7 +725,9 @@ def ok_karoli_szotari_alak(gy):
                 m = _ALOM_ELEM_RAG.match(c[1])
                 if m:
                     helyes = m.group(1) + m.group(2) + 'l' + ('o' if m.group(2) == 'a' else 'e') + 'm'
-                    if c[1] != helyes and h.KIS.get(helyes, 0) >= 1:
+                    # a magányos -i (tő + i) -i képzős melléknév (fejedelmi, hatalmi, alkalmi): nem jelölt
+                    if (c[1] != helyes and c[1] != m.group(1) + m.group(2) + 'lmi'
+                            and (h.KIS.get(helyes, 0) >= 1 or helyes in h._TOVALTO_SZOTARI)):
                         ki.append('%s → %s (… → %s)' % (c[0], c[1], helyes))
     finally:
         os.chdir(cwd)
