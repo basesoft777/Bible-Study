@@ -111,5 +111,34 @@ class NeviBirtokosArany(unittest.TestCase):
         self.assertEqual(hibrid.to('Káldeusok'), 'Káldeus')
 
 
+class AlomElemTovalto(unittest.TestCase):
+    """-alom/-elem tőváltó (F241 N302): fájdalm-a → fájdalom; az -alma/-elme szavak változatlanok."""
+
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_alom_elem(self):
+        for alak, vart in (('fájdalmait', 'fájdalom'), ('birodalmát', 'birodalom'), ('hatalmával', 'hatalom'),
+                           ('veszedelmében', 'veszedelem'), ('kegyelmét', 'kegyelem'), ('félelmében', 'félelem')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+
+    def test_attesztacio_nelkuli_tovek(self):
+        for alak, vart in (('türelmemet', 'türelem'), ('figyelmedet', 'figyelem'), ('győzelmet', 'győzelem'),
+                           ('védelmem', 'védelem'), ('rágalmát', 'rágalom'), ('czimbalmokkal', 'cimbalom')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+
+    def test_ellenpeldak(self):
+        for alak in ('alma', 'elme', 'alkalmas', 'hatalmas', 'figyelmes', 'türelmes', 'védelmez'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+
+    def test_manyi_i_melleknev(self):
+        # -i képzős melléknév: szótári alakja önmaga; a ragos alak a főnévre megy
+        for alak in ('fejedelmi', 'hatalmi', 'alkalmi', 'védelmi'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+        self.assertEqual(hibrid.to('fejedelmit'), 'fejedelem')
+        self.assertEqual(hibrid.to('fájdalmiban'), 'fájdalom')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
