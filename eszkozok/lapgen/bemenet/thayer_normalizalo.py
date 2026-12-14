@@ -6,8 +6,9 @@ A gerinc a Thayer-szakasz magyar szövegét (B14) a B78 javítósorai UTÁN ezen
 (`adat/forditasok.tsv`), a `forras_hash` és a fordítási kapuk bemenete nem változik (DT28): a normalizálás csak a
 lapgen olvasási útján történik.
 
-Négy lépés, ebben a sorrendben (az első három önállóan idempotens; a negyedik, `heber_sorrend`, involúció, ezért a
-`normalizal` egy már normalizált szövegen a nyers alakból indul újra):
+Négy lépés, ebben a sorrendben (az első három önállóan idempotens; a negyedik, `heber_sorrend`, nem az: a futam
+egységeinek sorrendjét megfordítja, a szó végi maqafot pedig a következő egységhez köti, ezért a `normalizal` egy már
+normalizált szövegen a nyers alakból indul újra):
 
 - `szetesett_jel` (K42): az elárvult „>” törlése (nincs hozzá nyitó „<”, és közvetlenül előtte nem szóköz, „-” vagy
   „=” áll), és a szóközös `( x )` zárójel `(x)`-re szűkítése;
@@ -262,8 +263,10 @@ def heber_sorrend_szerkesztesek(t):
 
 def heber_sorrend(t):
     """A ≥2 egységes, szóközzel elválasztott héber futamok egységeinek megfordítása (T4): a maqafos egység belső sorrendje
-    és a niqqud változatlan; a „...”-tal határos és a palindrom futam változatlan. Nem idempotens (a megfordítás
-    önmaga fordítottja): a `normalizal` a nyers alakból indul."""
+    és a niqqud változatlan; a szó végi maqaf (`דְּבַר עַל־`) a megfordítás után a következő szóhoz kapcsol
+    (`עַל־דְּבַר`); a „...”-tal határos és a palindrom futam változatlan. Ismételt alkalmazása nem azonos az egyszeri
+    alkalmazással (a futam sorrendje minden hívásnál újra megfordul, ahol a futam még ≥2 egységes marad): a
+    `normalizal` ezért a nyers alakból indul."""
     ki, utolso = [], 0
     for s, e, csere in heber_sorrend_szerkesztesek(t):
         ki.append(t[utolso:s])
@@ -374,7 +377,7 @@ def reszlet_normalizal(nyers, reszlet):
 
 def normalizal(t):
     """A négy lépés (`szetesett_jel` → `nevalak` → `idezojel` → `heber_sorrend`); az eredmény `NormalizaltSzoveg`, a
-    normalizálás előtti alakkal (`nyers`). Már normalizált szövegnél a nyers alakból indul (a sorrendlépés involúció).
+    normalizálás előtti alakkal (`nyers`). Már normalizált szövegnél a nyers alakból indul (a sorrendlépés nem idempotens).
     Üres vagy None bemenet változatlan."""
     if not t:
         return t

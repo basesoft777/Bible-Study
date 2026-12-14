@@ -423,7 +423,7 @@ VEGI_MAQAF_RX = re.compile('[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u0
 def thayer_ocr_nyers_talalatok(gy):
     """A THAYER-FORRAS-OCR nyers találatai az ítélettábla nélkül, `szakasz: típus alak` sorokban. Részmérések: ismeretlen
     héber szóalak (Macula-ban nincs), nyers sorrendű futam (`futam`, T1), fordított pár (a nem nyers sorrendű futamokon),
-    német „fi” a „fl” helyett."""
+    német „fi” a „fl” helyett, szó végi maqaf (`maqaf-vég`, `VEGI_MAQAF_RX`)."""
     alakok, parok = _macula_heber(gy)
     angol = thayer_angol(gy)
     jav = b78(gy)

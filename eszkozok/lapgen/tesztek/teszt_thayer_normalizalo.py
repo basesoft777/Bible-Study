@@ -139,7 +139,7 @@ HEBER_ESETEK = (
     # a maqafos egység egy egység: a belső sorrendje változatlan
     ('(אֶל־נֶפֶשׁ פּ בִּקֵּשׁ)', '(בִּקֵּשׁ פּ אֶל־נֶפֶשׁ)'),
     ('עַל־פִּי יָקוּם', 'יָקוּם עַל־פִּי'),
-    # szó végi maqaf (G3056 sz17): a vizuális `דְּבַר עַל־` logikai sorrendje `עַל־דְּבַר`
+    # (a szó végi maqaf esete nem ebben a táblában, hanem a `test_szo_vegi_maqaf`-ban áll: ott a megfordítás nem involúció)
     # két külön futam egy szakaszban, magyar szöveggel elválasztva
     ('a אב גד és a הו וז', 'a גד אב és a וז הו'),
     # felsorolás (vessző) és közbeékelt szó nem futam
@@ -173,7 +173,8 @@ class HeberSorrend(unittest.TestCase):
                 self.assertEqual(N.normalizal(be), be if ki is None else ki)
 
     def test_involucio_es_normalizal_ujrafuttatasa(self):
-        """A megfordítás önmaga fordítottja; a `normalizal` a már normalizált szövegen a nyers alakból indul, ezért az
+        """A szó végi maqaf nélküli esetekre (e tábla) a megfordítás önmaga fordítottja (a szó végi maqafos eset nem ilyen:
+        `test_szo_vegi_maqaf`); a `normalizal` a már normalizált szövegen a nyers alakból indul, ezért az
         eredmény kétszer normalizálva is ugyanaz (nem fordul vissza)."""
         for be, ki in HEBER_ESETEK:
             with self.subTest(be=be):
