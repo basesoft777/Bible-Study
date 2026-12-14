@@ -153,11 +153,11 @@ class PontcimGyokerokok(unittest.TestCase):
     # a záró tisztító (F241-D20, `pontcim` kör, S1-lelet): a jelentés után vesszővel folytatódó nyelvtani/használati tag elmarad
     def test_zaro_tisztito_farok(self):
         for nyers, vart in (('kíván, alanya rendszerint', 'kíván'), ('hosszú, alany', 'hosszú'), ('ugrik, átugrik tárgyesettel', 'ugrik, átugrik'),
-                            ('felnyal (utána tárgyesettel)', 'felnyal'), ('ömlik, esőről', 'ömlik'), ('betörni, suffixum követi', 'betörni'),
+                            ('felnyal (utána tárgyesettel)', 'felnyal'), ('ömlik, esőről', 'ömlik, esőről'), ('betörni, suffixum követi', 'betörni'),
                             ('uralkodók, hatalmasok, ||', 'uralkodók, hatalmasok'), ('megvilágosodni a hajnalról', 'megvilágosodni'),
                             ('őröl, asszonyi munka, tárgyesettel, malomkövekkel', 'őröl, asszonyi munka'),
                             ('gerundivum, dicsérendő, dicséretre méltó', 'dicsérendő, dicséretre méltó'), ('főnév kereskedő, árus', 'kereskedő, árus'),
-                            ('leselkedők id quod', 'leselkedők'), ('a földről, süllyed', 'süllyed'),
+                            ('leselkedők id quod', 'leselkedők'), ('a földről, süllyed', 'a földről, süllyed'),
                             ('beültetnek, képletesen, = megalapíttatnak', 'beültetnek, képletesen, = megalapíttatnak'),
                             ('kiszolgáltatva, kirendelve (harcosokról)', 'kiszolgáltatva, kirendelve (harcosokról)')):
             self.assertEqual(S.zaro_tisztito(nyers), vart, nyers)
@@ -197,7 +197,8 @@ class PontcimGyokerokok(unittest.TestCase):
         for nyers, vart in (('megtöltött, azaz drágakövekkel kirakott', 'megtöltött, azaz drágakövekkel kirakott'),
                             ('elnémíttatik, azaz elpusztíttatik', 'elnémíttatik, azaz elpusztíttatik'),
                             ('hasonló, hasonlít', 'hasonló, hasonlít'),
-                            ('gúnyol, kigúnyol, csúfra tart, Jeruzsálemről, amint diadalmaskodik az ellenségen', 'gúnyol, kigúnyol, csúfra tart'),
+                            ('gúnyol, kigúnyol, csúfra tart, Jeruzsálemről, amint diadalmaskodik az ellenségen',
+                             'gúnyol, kigúnyol, csúfra tart, Jeruzsálemről, amint diadalmaskodik az ellenségen'),   # a régi lapon is így (lapi mérés)
                             ('aratni, a termés tárgyesetével', 'aratni'),
                             ('kiűzni, elűzni, a Hexateuchban mind J E, beleértve', 'kiűzni, elűzni'),
                             ('nép, amelynek nyelve dadogó', 'nép, amelynek nyelve dadogó')):
@@ -270,6 +271,38 @@ class PontcimGyokerokok(unittest.TestCase):
         self.assertFalse(S.versfordites_gyanus('az én dicsőségem, költőien a tisztesség székhelye a belső emberben'))
         self.assertTrue(S.versfordites_gyanus('ifjúságom vétkei'))
 
+
+
+# A lapi (összevont egységű) mérés romlásainak javításai (F241-D20, pontcim; naplok/F241_pontcim_lapi_valtozasok.tsv)
+class PontcimLapiMeres(unittest.TestCase):
+    def test_hasznalati_es_mint_farok_marad(self):    # H3885/12, H6743/5, H3925/5: a levágás rövidülés-romlás volt
+        for g in ('lakik, megmarad, a sasról', 'boldogul, a gonoszok útjáról', 'kiképzett, mint katonák', 'a támadókról, kialszanak, elolttatnak'):
+            self.assertEqual(S.zaro_tisztito(g), g)
+
+    def test_ua_elotag(self):    # H1659/3, H4222/4
+        self.assertEqual(S.zaro_tisztito('ua., tapogatózni, valami után tapogatózni'), 'tapogatózni, valami után tapogatózni')
+        self.assertIsNone(S.zaro_tisztito('ua., az ellenség fölötti ujjongásról'))
+
+    def test_alany_megjegyzes_nem_glossza(self):    # H7430/3+4: „— 1 alany a föld, …”
+        hu = 'Qal imperfectum 3. nőnemű egyes szám תִּרָמשֹׁ 1Móz 9:2 összesen 2-szer; — 1 alany a föld, ת אֲשֶׁר ׳כֹּל הָאֲדָמָה mindaz, amivel a föld nyüzsög'
+        self.assertIsNone(K.gondolatjel_utani_glossza(hu))
+
+    def test_mindig_megszoritas_marad(self):    # H5545/3; a magányos záró „, mindig” elmarad (H5046/6)
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal imperativus סְלַח 4Móz 14:19; — megbocsátani, kegyelmezni, mindig Istenről 2Móz 34:9'),
+                         'megbocsátani, kegyelmezni, mindig Istenről')
+        self.assertEqual(K.gondolatjel_utani_glossza('Hoph`al perfectum הֻגַּד Józs 9:24; — elmondatni, bejelentetni, hírül adatni, mindig לְ '
+                                                     'elöljáróval'), 'elmondatni, bejelentetni, hírül adatni')
+
+    def test_nev_szerinti_kivetel_a_regi_kimenet(self):    # H3334/4+7; kibontott cím: H1602/5, H7667/6
+        hu = 'Qal perfectum 3. hímnemű egyes szám צָרַר Hós 4:19; — köt vagy felköt, a dagasztóteknőkről 2Móz 12:34 (E)'
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False, ('BDB7254', 'Qal/-/-')), 'szűkös, szorongatott, szorult helyzetben van')
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'köt vagy felköt, a dagasztóteknőkről')
+        hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
+        self.assertIsNone(KL._kibontott_cim('Niph`al', hu, False, ('BDB1713', "Niph'al/-/-")))
+        self.assertEqual(KL._kibontott_cim('4', '4 talán', False, ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
+        # a kivétel csak a BDB-re szól, a kézi címkét nem írja felül
+        self.assertEqual(KL._szakasz_glossza('Qal', 'kézi címke', hu, False, ('BDB7254', 'Qal/-/-')),
+                         KL._szakasz_glossza('Qal', 'kézi címke', hu, False))
 
 if __name__ == '__main__':
     unittest.main()

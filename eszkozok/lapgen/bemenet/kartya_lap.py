@@ -357,7 +357,7 @@ def _fv(sz, elem):
     return bool(elem) and elem[4] in sz.get('elavult', ())
 
 
-# A pontcim ok (F241-D20) név szerinti kivételei: e négy szakaszon a régi (2026-12-13 előtti) szabály kimenete áll — mind a
+# A pontcim ok (F241-D20) név szerinti kivételei: e szakaszokon a régi (2026-12-13 előtti) szabály kimenete áll — az első
 # négy üres —, mert az új szabály kimenete itt romlás a régi laphoz képest, és szerkezeti szabály nem választja el a helyes
 # esetektől (az orkesztrátor, 2026-12-13, az első kettőre: „e két helyen maradjon a régi szabály kimenete (egyedi kivétel a
 # régi viselkedésre, okhoz kötve)”; a második kettő a független ellenőr 2. körének lelete, ugyanígy). Kulcs: (bdb_id, utvonal); érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
@@ -366,7 +366,60 @@ _PONTCIM_REGI_KIMENET_KIVETEL = {
     ('BDB4734', "Hiph'il/-/-"): '',     # H4529/3: „feloldódni, olvadni késztet, jég” — a „jég” a 147:18 példaszava
     ('BDB6895', 'Qal/-/-'): '',         # H6626/3: „infinitivus absolutus kenyér ׃…” — a „kenyér” a kifejezés fordítása, nem a „széttör”
     ('BDB8053', "Pi'el/-/-"): '',       # H7502/5: „perfectum 1. a heverő déli oldala” — az OCR-hibás EN-ből fordított kifejezés
+    # H3334/4+7: az összevont Qal-egység az A. (tárgyas, „köt”) és a B. (tárgyatlan, „szűkös”) rész Qal-szakaszát fogja össze; a
+    # Strong a B. jelentésé, az új jelölő az első gondolatjelnél („köt vagy felköt”) áll meg (lapi mérés, F241-D20)
+    ('BDB7254', 'Qal/-/-'): 'szűkös, szorongatott, szorult helyzetben van',
+    # A lapi (összevont egységű) mérés Opus-ítéletű romlásai, amelyeket szerkezeti szabály nem választ el a helyes esetektől:
+    # a régi kimenet áll (az orkesztrátor, 2026-12-14: „0 romlás a lapi egységen”). Az ítélet és az indok egységenként:
+    # naplok/F241_pontcim_lapi_valtozasok.tsv.
+    ('BDB182', "Hithpa'el/-/-"): 'jelöljétek ki magatoknak, mérjétek ki',  # H0184
+    ('BDB398', 'Qal/3/-'): 'átvitt értelemben a tűzről',  # H0398
+    ('BDB2354', 'Qal/2/b'): 'hogy felhasználja őket',  # H2142
+    ('BDB2976', 'Qal/-/-'): 'a termést pusztító sáskákról',  # H2628
+    ('BDB9541', "Hoph'al/-/-"): 'a város elpusztíttatott',  # H2717
+    ('BDB3360', 'Qal/-/-'): 'terheljétek meg állataitokat',  # H2943
+    ('BDB2106', '-/8/-'): 'és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…',  # H3076
+    ('BDB4379', 'Qal/-/-'): 'absolute, átvitt értelemben népekről, amelyek isznak',  # H3886
+    ('BDB4575', '-/2/-'): 'talán átvitt értelemben gyűjtőnévi, kevert népességről',  # H4464
+    ('BDB7182', '-/2/-'): 'valószínűleg Jabboktól délre',  # H4709
+    ('BDB4792', "Niph'al/4/-"): 'a sorvadásról',  # H4743
+    ('BDB5390', '-/4/-'): 'talán ami hordoztatik, hozatik, azaz adó',  # H4853
+    ('BDB4985', 'Qal/-/-'): 'akinek szíve ösztönözte',  # H5068
+    ('BDB6574', "Pu'al/-/-"): 'szétszórt, Izráelről I, II',  # H6340
+    ('BDB6576', '-/3/-'): 'az istenség megjelöléseként',  # H6343
+    ('BDB7770', 'Qal/-/-'): 'a dögből kikaparta a mézet',  # H7287
+    ('BDB8156', '-/2/-'): 'rossz értelemben, megelégelte a bajt stb',  # H7649
+    ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
+    ('BDB8473', "Niph'al/-/-"): 'teljesen tönkrementünk',  # H7703
+    ('BDB9202', "Hiph'il/-/-"): 'szeretőket béreltek',  # H8566
+    ('BDB7586', 'Qal/-/-'): '',  # H7139
+    ('BDB4540', '-/2/c'): '',  # H8548
+    ('BDB1512', "Niph'al/-/-"): 'levágatik',  # H1438: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
+    ('BDB3774', "Niph'al/-/-"): 'lakottnak lenni',  # H3427: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
+    ('BDB4640', "Niph'al/-/-"): 'eladatik',  # H4376: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
+    ('BDB8473', "Pu'al/-/-"): 'elpusztíttatni',  # H7703: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
+    ('BDB627', "Pu'al/-/-"): 'összegyűjtetni',  # H0622: ugyanígy (az ítélő: semleges, de félrevezető)
+    ('BDB1280', "Pu'al/-/-"): 'felhasíttatni',  # H1234: ugyanígy (az ítélő: semleges, de félrevezető)
+    ('BDB7244', "Pu'al/-/-"): 'leprás',  # H6879: ugyanígy (az ítélő: semleges, de félrevezető)
 }
+
+# Ugyanez a kibontott szakasz címére (`_kibontott_cim`): a régi kimenet áll, ahol az új romlás-ítéletű.
+_PONTCIM_REGI_CIM_KIVETEL = {
+    ('BDB1713', "Niph'al/-/-"): '',  # H1602
+    ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
+}
+
+
+def _kibontott_cim(jel, hu, thayer, kk=None):
+    """A kibontott szakasz címe kézi címke nélkül: az olvasói glossza, a BDB-ben a morfológiai tartalékkal; a név szerinti
+    kivétel (`_PONTCIM_REGI_CIM_KIVETEL`) a régi kimenetet adja. A lap (`_szakasz_lista`) és a lapi mérő
+    (`eszkozok/pontcim_mero.py --lapi`) ezt hívja."""
+    if not thayer and kk in _PONTCIM_REGI_CIM_KIVETEL:
+        return _PONTCIM_REGI_CIM_KIVETEL[kk] or None
+    cim = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
+    if not cim and not thayer:
+        cim = _bdb_morfo_glossza(jel, hu)
+    return cim
 
 
 def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
@@ -695,10 +748,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
         # A tetszőleges későbbi alak utáni szöveg lehet példafordítás vagy
         # nyelvtani megjegyzés is, még ha szó szerint szerepel is a forrásban.
         if not cimke:
-            cim = (szotari_glossza.thayer_glossza if thayer else
-                   szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
-            if not cim and not thayer:
-                cim = _bdb_morfo_glossza(jel, hu)
+            cim = _kibontott_cim(jel, hu, thayer, kk)
             cim_ertek = _forras_ertek(k, szotar, strong, cim, hu, fv) if cim else None
         bek = K.Bekezdes([_kibontott_keret(jel, cim), idezet])
         ki.append(AppElem('szakasz', bek, (g.jel(szotar, strong.kod, kk), cim_ertek, idezet)))

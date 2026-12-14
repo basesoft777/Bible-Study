@@ -629,8 +629,15 @@ def zaro_tisztito(g):
     g = re.sub(r',?\s+(?:csak\s+)?(?:[^\W\d_]+\s+)?értelemben\s*=.*$', '', g).strip(' ,')
     g = re.sub(r'[.\s*|+]+$', '', g)
     reszek = [r.strip() for r in g.split(',')]
-    # a nyelvtani előtag („gerundivum, …”, „elvont főnévként, …”) és a használati előtag („a földről, süllyed”)
-    while len(reszek) > 1 and (reszek[0].lower() in _ZT_ELOTAG_RESZ or re.fullmatch(r'(?:(?:a|az) )?[^\W\d_]+(?:ról|ről)', reszek[0])):
+    if len(reszek) > 1 and reszek[0].lower().rstrip('.') in ('ua', 'uo'):
+        # „ua., tapogatózni, …”: a visszautaló előtag elmarad; ha utána csak használati tag áll („ua., az ellenség fölötti
+        # ujjongásról”, H4222/4), nincs meghatározás
+        reszek = reszek[1:]
+        if all(re.search(r'(?:ról|ről)$', r) for r in reszek):
+            return None
+    # a nyelvtani előtag („gerundivum, …”, „elvont főnévként, …”); a használati előtag („a támadókról, kialszanak”) marad: a régi
+    # lapon is így állt, levágása tartalomvesztés (F241-D20, pontcim lapi mérés)
+    while len(reszek) > 1 and reszek[0].lower() in _ZT_ELOTAG_RESZ:
         reszek = reszek[1:]
     if 0 < len(reszek) <= 2 and reszek[0].split(' ')[0].lower() in _ZT_ELOTAG_SZO and len(reszek[0].split(' ')) > 1:
         reszek[0] = ' '.join(reszek[0].split(' ')[1:])
@@ -649,12 +656,12 @@ def zaro_tisztito(g):
             break                         # „a termés tárgyesetével”: a névszói csoport a vonzat része, nem marad csonkán („a termés”)
         if _ZT_JELZO.search(t):
             break                         # a jelzett tagtól a vég: „alany …”, „tárgyesettel …”, „suffixum követi”
-        if _ZT_ROL.search(re.sub(r'\([^)]*\)', '', t)) and 'értelemben' not in t:
-            break                         # használati megjegyzés („Jeruzsálemről”): a farok vele együtt elmarad, a tag belsejéből nem vágunk
+        # a használati megjegyzés („, a sasról”, „, a gonoszok útjáról”) és a „mint …” példatag („kiképzett, mint katonák”) marad: a
+        # régi lapon is így állt, a lapi mérés szerint a levágása rövidülés-romlás (H3885/12, H6743/5, H3925/5; F241-D20)
         if len(ki) == 1 and ' ' not in ki[0] and re.fullmatch(r'amelynek [^\W\d_]+ [^\W\d_]+', t):
             ki.append(r)                  # „nép, amelynek nyelve dadogó”: az egyetlen általános főnevet a jelzői tagmondat határozza meg
             continue
-        if t in _ZT_META_RESZ or t.startswith(('mint ', 'amely', 'amilyen')) or _ZT_NAGYBETUS_RESZ.match(r) or not t:
+        if t in _ZT_META_RESZ or t.startswith(('amely', 'amilyen')) or _ZT_NAGYBETUS_RESZ.match(r) or not t:
             continue
         ki.append(r)
     g = ', '.join(ki).strip(' ,')
