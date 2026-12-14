@@ -251,7 +251,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md` „Halasztva a C5 utáni záró körbe”, 3. pont.
 
 ## v) N296 — a Thayer-normalizáló bekötése az olvasó-szerverbe
-- **ok-azonosító:** nincs (folyamat-, bekötési tétel; N-F241ab).
+- **ok-azonosító:** nincs (folyamat-, bekötési tétel).
 - **mi a hiba:** a Thayer-normalizáló (DT1158/ab/ac/ad, K39/K42/K46) a lapgenben fut, az olvasó-szerver még a nyers Thayer-szöveget mutatja.
 - **mért kiterjedés:** nem mérve.
 - **érinti-e a küszöbös lapokat:** nem (az olvasó-szerver, nem a lap); az olvasói szókártyákat igen.
@@ -262,7 +262,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N296; `naplok/jegyzetek_2026-12-14/local_3067497c-3492-4566-a4d7-d23553ad0de3/SPEC_thayer_normalizalo.md` 320. sor.
 
 ## w) N298 — Thayer K40: 8 szórend-sor csak részben igazolt
-- **ok-azonosító:** nincs (a THAYER-FORRAS-OCR szórend-körének maradéka; N-F241ad).
+- **ok-azonosító:** nincs (a THAYER-FORRAS-OCR szórend-körének maradéka).
 - **mi a hiba:** G0190 sz4, G1067 sz2, G1303 sz6, G2212 sz4, G3152 sz2, G3788 sz2, G4369 sz4, G4750 sz3 szórend-javítása a Maculából csak részben igazolt (a G1067 az idióma-szokásra épül).
 - **mért kiterjedés:** 8 sor.
 - **érinti-e a küszöbös lapokat:** nem: 0 (a nyolc Strongból csak a G3152 áll, HAMART-001:1997, TEREMT-002:444, szólistasorként, Thayer-szórend nélkül)
@@ -273,18 +273,18 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N298.
 
 ## x) N299 — K45 olvasói doboz: két mondat egymás után
-- **ok-azonosító:** nincs (olvasói megjelenítés; N-F241ae).
+- **ok-azonosító:** nincs (olvasói megjelenítés).
 - **mi a hiba:** ha a szó nyelvtani, és a szótár a verset jelentéspontba is sorolja (H3605 Józs 8:24, G1722 Gal 4:19), a doboz a két mondatot egymás után írja.
 - **mért kiterjedés:** 2 ismert hely a forrásban; a teljes szám nem mérve.
 - **érinti-e a küszöbös lapokat:** nem (olvasó-szerver).
 - **gyökérok helye:** `eszkozok/olvaso_szerver/blokkok.py`.
 - **javítási terv:** nem mérve (a forrásban csak a hiba).
 - **mérce/számláló:** nem mérve.
-- **döntés-hivatkozás:** K45 (a két felirat jóváhagyása: DT-F241ag).
+- **döntés-hivatkozás:** K45 (a két felirat jóváhagyása).
 - **forrás:** `NYITOTT_FELADATOK.md` N299.
 
 ## y) N300 — a közös `pardes.db` újraépítése
-- **ok-azonosító:** nincs (üzemeltetés; N-F241af).
+- **ok-azonosító:** nincs (üzemeltetés).
 - **mi a hiba:** a közös `pardes.db` (épült 2026-11-22) nélkülözi a `vers_szabaly_pont` és `vers_nyelvtani_lista` táblát és a két `ix_vers_szabaly_pont` indexet; ezért a `teszt_tervor.py` `test_sema_egyezik_az_adatbazissal`, a `teszt_tetelmerce.py` `test_t22` és a VPS-kapu „olvasó bekötés-összevetés” lépése piros a helyi/VPS gépen.
 - **mért kiterjedés:** 2 teszt és 1 kapulépés; a D31 szerint a VPS-DB (12-03) újraépítve, gépi őr (`db_friss_or.py`) készül (#1248); a helyi gép és az N300 szövege: nem mérve (az N300 sora még nyitott).
 - **érinti-e a küszöbös lapokat:** nem.
