@@ -72,6 +72,31 @@ class EllenorModell(unittest.TestCase):
         self.assertEqual(em.definicio_modellje('fuggetlen-ellenor'), 'opus')
         self.assertIsNone(em.vizsgal('fuggetlen-ellenor', None)[1])
 
+    def test_altalanos_definicio_egyezes(self):
+        # valódi definíciók: allapot-felmero = haiku, hibaok-kereso = sonnet (a F241 lelet esetei)
+        self.assertIsNone(em.feldolgoz(be('allapot-felmero', 'haiku'))[0])
+        self.assertIsNone(em.feldolgoz(be('allapot-felmero', 'claude-haiku-4-5'))[0])
+        u = em.feldolgoz(be('allapot-felmero', 'sonnet'))[0]
+        self.assertIsNotNone(u)
+        self.assertIn('`haiku`', u)
+        u = em.feldolgoz(be('hibaok-kereso', 'opus'))[0]
+        self.assertIsNotNone(u)
+        self.assertIn('`sonnet`', u)
+        self.assertIsNone(em.feldolgoz(be('hibaok-kereso', 'sonnet[1m]'))[0])
+
+    def test_altalanos_modell_nelkul_es_definicio_nelkul(self):
+        self.assertEqual(em.feldolgoz(be('allapot-felmero')), (None, None))
+        self.assertEqual(em.feldolgoz(be('allapot-felmero', '')), (None, None))
+        self.assertEqual(em.feldolgoz(be('nincs-ilyen-agent', 'opus')), (None, None))
+
+    def test_altalanos_temp_definicio(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'proba.md'), 'w', encoding='utf-8') as f:
+                f.write('---\nname: proba\nmodel: sonnet\n---\n')
+            self.assertIsNone(em.vizsgal('proba', 'sonnet', d)[0])
+            self.assertIsNotNone(em.vizsgal('proba', 'fable', d)[0])
+            self.assertIsNone(em.vizsgal('proba', None, d)[0])
+
     def test_main_kimenet(self):
         ki = io.StringIO()
         sys.stdin = type('S', (), {'buffer': io.BytesIO(be('fuggetlen-ellenor', 'sonnet'))})()

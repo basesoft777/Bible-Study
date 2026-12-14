@@ -6,7 +6,8 @@ ellenor_modell_or.py -- gépi kapu: a független ellenőr (és az állítás-ell
 Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Szabály (a szerkesztő, 2026-12-13: „az ellenőr mindig
 opus”; MUNKAMENET.md „Modell-ellenőrzés szerepenként”): ha a `subagent_type` ellenőr-szerepű (OPUS_ELLENOROK), és a hívás
 `model` mezője meg van adva, de nem `opus`, elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
-Modell nélkül átenged (a definíció `model: opus`). Ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet
+Modell nélkül átenged (a definíció `model: opus`).
+Általánosan (F241, DT944): ha a `subagent_type`-hoz van `.claude/agents/<név>.md` `model:` mezővel, és a hívás megadott `model` családja eltér, szintén deny. Ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet
 (nem blokkol). Értelmezhetetlen bemenetnél átenged.
 
 Kézi próba:
@@ -42,10 +43,30 @@ def opus_e(modell):
     return re.fullmatch(r'(?:claude-)?opus(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m) is not None
 
 
+def csalad(modell):
+    """A modellcsalád (`haiku`/`sonnet`/`opus`/`fable`) a `opus_e` mintája szerint (`sonnet`, `claude-sonnet-5-5`, `sonnet[1m]`); különben None."""
+    m = str(modell).strip().strip('"\'').strip().lower()
+    r = re.fullmatch(r'(?:claude-)?(haiku|sonnet|opus|fable)(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m)
+    return r.group(1) if r else None
+
+
+def definicio_eltereset(tipus, modell, mappa=UGYNOK_MAPPA):
+    """Elutasító üzenet, ha a megadott `model` családja eltér az ügynök-definíció `model:` családjától (F241); különben None."""
+    if not isinstance(tipus, str) or not tipus or not isinstance(modell, str) or not modell.strip().strip('"\'').strip():
+        return None
+    dm = definicio_modellje(tipus, mappa)
+    df, hf = csalad(dm) if dm else None, csalad(modell)
+    if df is None or hf is None or df == hf:
+        return None
+    return ('A `%s` ügynök-definíciója `model: %s`, a hívás `model` mezője „%s” (MUNKAMENET.md „Modell-ellenőrzés szerepenként”; '
+            'DT944: az alágens modellje az agent-definícióé). Teendő: hagyd el a `model` mezőt, vagy add meg: `%s`; és hívd újra.'
+            % (tipus, dm, modell, df))
+
+
 def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):
     """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
     if tipus not in OPUS_ELLENOROK:
-        return None, None
+        return definicio_eltereset(tipus, modell, mappa), None
     figy = None
     dm = definicio_modellje(tipus, mappa)
     if dm is not None and dm != 'opus':
