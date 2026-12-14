@@ -1,6 +1,6 @@
 # F241 — a kiadás utánra halasztott tételek: felmérés és besorolás (2026-12-14)
 
-**Mért lelet:** 33 tétel, a–ag kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a tételek mért olvasói hatása a jelentések szerint nincs, ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
+**Mért lelet:** 33 tétel, a–ag kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) K57-pont (ha a végső main friss lapján látszik, blokkoló). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
 
 **Alap** (a szerkesztő, 2026-12-14, szó szerint): „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”
 
@@ -39,7 +39,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
   4. a `nev`-ág bővítése (H0953B-típus, „X of Y” alakú TBESH-névjelentés);
   5. G0639|H6565: a számolt hiba javítása (Ézs 24:19, Hithpolel, a H6565B „to split” szócikkében áll; TBESH:8945).
 - **mért kiterjedés:** 1 számolt hiba, 20 név szerint nyitott; a szűrt mérés: VALÓDI 4 / ÁLPOZITÍV 0 / NEM ELDÖNTHETŐ 5, pontosság 1,00 (n=9, kis minta); az előző mérés 3/6 = 0,50 (n=11), 4/6 = 0,67 a három nem_hiba-jelölt után. Megfigyelés: a G1404, G1587, G2342 az ítélettáblán `nem_eldontheto`, a mérés VALÓDI.
-- **érinti-e a küszöbös lapokat:** a jelentés szerint olvasói hatás a küszöbös lapokon nincs (H7451: HAMART-001; H2416: ANTROP-001). A D31 Strong-szintű felső határmérése a H7451-et jelölte; lapszintű mérés: nem mérve.
+- **érinti-e a küszöbös lapokat:** a jelentés szerint olvasói hatás a küszöbös lapokon nincs (H7451: HAMART-001; H2416: ANTROP-001); a 2026-12-14-i commitolt-lapi mérés viszont látható helyet talált (az s) és az u) tétel: ANTROP-001:551; HAMART-001:1014, 1346, 1244, 1245, 1280); K57-pont. A D31 Strong-szintű felső határmérése a H7451-et jelölte; lapszintű mérés: nem mérve.
 - **gyökérok helye:** `eszkozok/hibaok_szamlalo.py:572-590` (`tbesh_alsorok`, `nev`-ág); az „animal”-glossza: nem mérve (fájl:sor); ítélettábla `adat/sece_homonim_itelet.tsv`.
 - **javítási terv:** egyetlen záró kör, majd egyetlen újramérés; a 0,8 alatt maradóra „elfogadott pontosság” sor; a B81-sorok független ellenőrzéssel.
 - **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok sece_homonim`: mai 1 hiba + 20 név szerint nyitott; mérce: pontosság ≥ 0,8 vagy elfogadott pontosság sor.
