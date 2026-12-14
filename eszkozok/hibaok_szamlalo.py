@@ -54,6 +54,7 @@ OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
+OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -258,13 +259,25 @@ def itelet_tabla(nev, ertelmezo_nev):
 NYITOTT = {}
 
 
+def pontcim_jelolheto():
+    """A B17 előszűrője a glossza-próba nélkül (illesztett, nem üres, nem cím/fej, kézi címke nélkül):
+    [(strong, sorszam, bdb_id, utvonal)]."""
+    return [j[:4] for j in _pontcim_sorok(lambda jel, hu, kk: True)]
+
+
 def pontcim_jeloltek():
-    """A B17 jelöltjei a teljes BDB-szakasztáblán (a 2026-12-11-i leltár szabálya,
-    naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv fejléce): `kategoria=illeszkedik`, nem üres `szoveg_hu`,
-    az `utvonal` nem cím/fej, nincs kézi szakaszcímke (`szotar_szakasz_cimke.tsv`), és a generátor glosszaszabálya
-    (`lapgen.bemenet.kartya_lap._szakasz_glossza`) üres glosszát ad: [(strong, sorszam, bdb_id, utvonal, jel)]."""
+    """A B17 jelöltjei (lásd `_pontcim_sorok`): azok a jelölhető sorok, amelyekre a glosszaszabály üreset ad."""
     sys.path.insert(0, ESZKOZOK)
     from lapgen.bemenet import kartya_lap
+    return _pontcim_sorok(lambda jel, hu, kk: not kartya_lap._szakasz_glossza(jel, None, hu, False, kk))
+
+
+def _pontcim_sorok(proba):
+    """A B17 sorai a teljes BDB-szakasztáblán (a 2026-12-11-i leltár szabálya,
+    naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv fejléce): `kategoria=illeszkedik`, nem üres `szoveg_hu`,
+    az `utvonal` nem cím/fej, nincs kézi szakaszcímke (`szotar_szakasz_cimke.tsv`), és a generátor glosszaszabálya
+    a sor a `proba(jel, szoveg_hu)` szerint (a jelöltnél: a `_szakasz_glossza` üres glosszát ad):
+    [(strong, sorszam, bdb_id, utvonal, jel)]."""
     cimke = {(s[1], s[3]) for s in tsv_sorok(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:]
              if len(s) > 3 and s[0] == 'BDB'}
     sorok = tsv_sorok(os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
@@ -276,7 +289,7 @@ def pontcim_jeloltek():
         ut = s[i['utvonal']]
         if ut.startswith(('cim', 'fej')) or (s[i['strong']], ut) in cimke:
             continue
-        if not kartya_lap._szakasz_glossza(s[i['jel']], None, s[i['szoveg_hu']], False):
+        if proba(s[i['jel']], s[i['szoveg_hu']], (s[i['bdb_id']], ut)):
             ki.append((s[i['strong']], s[i['sorszam']], s[i['bdb_id']], ut, s[i['jel']]))
     return ki
 
@@ -305,10 +318,26 @@ def szamol_pontcim():
             hiba.append(nev)
         elif t[3] in ('kontextusfuggo', 'nem_eldontheto'):
             nyitott.append(nev + ' [%s]' % t[3])
-    elavult += ['%s|%s (nem jelölt)' % k for k in itelet if k not in kulcsok]
+    # A jelöltlistán kívüli ítéletsor (a sor ma glosszát kap): a `hiba` ítéletű megoldott; a nem-hiba ítéletű
+    # (`alak_szerkezeti`, `kontextusfuggo`, `nem_eldontheto`) fordított hiba: a generátor glosszát ad oda, ahol a
+    # besorolás szerint nincs önálló jelentés (hamis olvasói tartalom; F241-D20, a pontcim-kör). A már nem jelölhető
+    # (nem illesztett, cím/fej, kézi címkés, eltűnt) sor és a tanú-eltérés elavult.
+    jelolheto = {(s, n): (b, u) for s, n, b, u in pontcim_jelolheto()}
+    megoldott, forditott = [], []
+    for k, t in itelet.items():
+        if k in kulcsok:
+            continue
+        if jelolheto.get(k) != (t[0], t[1]):
+            elavult.append('%s|%s (nem jelölhető)' % k)
+        elif t[3] == 'hiba':
+            megoldott.append(k)
+        else:
+            forditott.append('%s|%s %s [forditott: %s]' % (k[0], k[1], t[1], t[3]))
+    hiba += forditott
     NYITOTT[OK_PONTCIM] = nyitott
-    fej = 'jeloltek=%d; hiba=%d; nyitott=%d; besorolatlan=%d; elavult_itelet=%d' % (
-        len(jeloltek), len(hiba), len(nyitott), len(besorolatlan), len(elavult))
+    fej = ('jeloltek=%d; hiba=%d (ebből fordított %d); nyitott=%d; megoldott=%d; besorolatlan=%d; elavult_itelet=%d'
+           % (len(jeloltek), len(hiba), len(forditott), len(nyitott), len(megoldott), len(besorolatlan),
+              len(elavult)))
     if besorolatlan or elavult:
         return len(jeloltek), None, ['jelölt, nem hibaszám: ' + fej] + (elavult + besorolatlan)[:2]
     return len(hiba), None, [fej] + hiba[:2]
@@ -716,17 +745,33 @@ _GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
 _GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
 
 
+def _zarojel_egyensulyban(g):
+    """Igaz, ha a kerek és szögletes zárójelek párosan, nyitó-záró sorrendben állnak."""
+    for ny, z in (('(', ')'), ('[', ']')):
+        mely = 0
+        for c in g:
+            mely += (c == ny) - (c == z)
+            if mely < 0:
+                return False
+        if mely:
+            return False
+    return True
+
+
 def gondolatjel_nem_jelentes_oka(hu, gl):
     """A tartalék-glossza hibaoka (rövid szöveg) vagy None, ha jelentésnek elfogadható."""
     if not gl:
         return None
-    hol = hu.find(gl)
-    if hol >= 0:
+    # minden előfordulás számít: a „hozzátesz” első találata a zárójeles „(… hozzáteszi …)” szóban állhat, a glossza
+    # pedig a gondolatjel utáni, zárójelen kívüli helyről jön (H3254/3; F241-D20, pontcim-kör)
+    # szóhatárral: a „hozzáteszi” részszava nem fedi el a csak zárójelben álló „hozzátesz” glosszát (külső bírálat 11.)
+    helyek = [m.start() for m in re.finditer(r'(?<!\w)' + re.escape(gl) + r'(?!\w)', hu)]
+    if helyek:
         sys.path.insert(0, ESZKOZOK)
         from lapgen.bemenet.kartya import _zarojelben_van  # egy szabály, egy hely: ugyanaz, mint a generátor kapuja
-        if _zarojelben_van(hu, hol):
+        if all(_zarojelben_van(hu, hol) for hol in helyek):
             return 'zarojelben'
-    if gl.count('[') != gl.count(']') or gl.count('(') != gl.count(')') or ']' in gl or ')' in gl:
+    if not _zarojel_egyensulyban(gl):          # a lezárt pár („néz (szó szerint)”) nem hiba, csak a páratlan (külső bírálat 11.)
         return 'zarojel_egyensuly'
     if _GJ_TORZS.search(gl) or _GJ_NYELVTANI.search(gl):
         return 'nyelvtani_alak'
@@ -906,6 +951,43 @@ def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
     return len(atrendezett), None, atrendezett[:3]
 
 
+# --- S9-USZ-EGYELEMU: a 9. blokk újszövetségi bevezetőjének egyelemű (n == 1) ága ---
+S9_USZ_AGAK = ('szopar', 'tematikus', 'szo_nelkul')
+S9_USZ_HATASTORTENET = os.path.join('eszkozok', 'lapgen', 'megjelenites', 'md', 'hatastortenet.py')
+
+
+def szamol_s9_usz_egyelemu(gyoker=None):
+    """S9-USZ-EGYELEMU (DT-F241usz): a három újszövetségi bevezető-ág (szópáros, tematikus, szó nélküli) egyetlen görög
+    szócsaládnál („a vizsgált görög szócsaládok száma 1; közülük 1 esetében …”) többes számú záró mondatot adott.
+    A tábla db a hiány összesen (0–6): (a) az `adat/lapgen_sablonok.tsv`-ben hiányzó `s9.usz.bevezeto.<ág>.egy` és
+    `.egy.elter` sorok száma (3 ág x 2 sor), PLUSZ (b) minden olyan ág, amelynek mindkét sablonsora megvan, de a
+    `hatastortenet.py` kódsoraiban (a `#` megjegyzés nélkül) nem áll mindkét kulcs, `'s9.usz.bevezeto.<ág>.egy'` és
+    `'s9.usz.bevezeto.<ág>.egy.elter'` (halott sor: a generátor tovább a többes számú ágat hívja). Ez szövegkeresés,
+    nem hívásgráf: az elérhetetlen kódban álló kulcsot nem különbözteti meg (a viselkedést a `teszt_s9_hatastortenet`
+    és a `teszt_f280_g1` egyelemű esete méri). A hiányzó sablonsor miatt a forráshívás külön nem számít, így a mért érték a
+    main-on 6, az ágon 0. A lapmutató a `szócsaládok száma 1;` mondatok darabja a generált lapokon
+    (`--lap-kimenet`; nélküle None). A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    gyoker = gyoker or GYOKER
+    kulcsok = set()
+    for s in tsv_sorok(os.path.join(gyoker, 'adat', 'lapgen_sablonok.tsv')):
+        if s and not s[0].startswith('#'):
+            kulcsok.add(s[0])
+    hianyzo = []
+    for ag in S9_USZ_AGAK:
+        for suf in ('.egy', '.egy.elter'):
+            kulcs = 's9.usz.bevezeto.%s%s' % (ag, suf)
+            if kulcs not in kulcsok:
+                hianyzo.append(kulcs)
+    with open(os.path.join(gyoker, S9_USZ_HATASTORTENET), 'r', encoding='utf-8', newline='\n') as f:
+        forras = '\n'.join(sor.split('#', 1)[0] for sor in f.read().split('\n'))
+    for ag in S9_USZ_AGAK:
+        sor_van = all('s9.usz.bevezeto.%s%s' % (ag, suf) in kulcsok for suf in ('.egy', '.egy.elter'))
+        if sor_van and not all("'s9.usz.bevezeto.%s%s'" % (ag, suf) in forras for suf in ('.egy', '.egy.elter')):
+            hianyzo.append('hatastortenet.py: %s .egy hívás' % ag)
+    lap_db, _ = szamlalo_lapokon(('szócsaládok száma 1;', 'szócsaládok száma 1 '))
+    return len(hianyzo), lap_db, hianyzo[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -919,6 +1001,7 @@ REGISZTER = {
     OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
     OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
     OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
+    OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
 }
 
 
@@ -950,6 +1033,8 @@ def meresi_scope(ok_nev):
         return 'csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=' + lap
     if ok_nev == OK_GK27_HIANY_ELFEDES:
         return 'a kiadott motívumok (adat/kiadasok.tsv) jóváhagyási útvonalai a munkafán'
+    if ok_nev == OK_S9_USZ_EGYELEMU:
+        return 'a 9. blokk újszövetségi bevezetőjének egyelemű ága: adat/lapgen_sablonok.tsv és hatastortenet.py' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
     return 'teljes adattábla' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
 
 

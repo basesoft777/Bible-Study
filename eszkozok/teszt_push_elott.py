@@ -271,6 +271,8 @@ def dontesfajl_teszt():
     ellenoriz(P._B51_DATUM_RX.pattern == LA._DATUM_RX.pattern, 'F272 (e): a dátum-regex egyezik a lapgenével')
     ellenoriz(P._B51_ERVENYTELEN_JEL == LA._ERVENYTELEN_JEL, 'F272 (e): az érvénytelen-jel egyezik a lapgenével')
     ellenoriz(P._bemenet_mintak(P.ROOT, 'B51') != [], 'F272: a B51 útvonalai a jegyzékből olvashatók')
+    ellenoriz(not P.lap_erintes(['adat/hibaokok.tsv'], P.ROOT)[0] and P._bemenet_mintak(P.ROOT, 'B83') != [],
+              'GK-01: a csak a mérce olvasta B83 (hibaok-tábla) változása nem lapérintés, a sora a jegyzékben áll')
     szoveg = 'x\n' + sor('DT10') + '\n' + sor('DT-F11a', '⛔ x', '**FELÜLÍRVA → DT12**') + '\n'
     ellenoriz(P.b51_kulcsok(szoveg) == {'DT10': (True, None, ('2026', '12', '07')), 'DT-F11a': (False, 'DT12', ('2026', '12', '07'))},
               'F272: a kulcsonkénti bontás (érvényes, utód, dátum)')

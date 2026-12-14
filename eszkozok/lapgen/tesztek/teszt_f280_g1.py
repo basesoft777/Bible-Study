@@ -419,19 +419,32 @@ class UszSzoparBevezeto(unittest.TestCase):
         return [s for s in sorok(iro) if 'a fordulat görög szavai állnak' in s]
 
     def test_szopar_nulla(self):
-        """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”."""
+        """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”;
+        a nulla sor n >= 2-nél fut (n == 1: `.egy.elter`, DT-F241usz)."""
         self.assertTrue(self.u.szopar)
-        n = len(self.u.sorok)
-        (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=0))
-        self.assertIn('A vizsgált görög szócsaládok száma %d; a Vulgata egyiknél sem használja mindkét szövetségben '
-                      'mindenütt ugyanazt a latin szócsaládot.' % n, t)
+        u2 = dataclasses.replace(self.u, egyezo=0, sorok=self.u.sorok[:1] * 2)
+        (t,) = self._bevezeto(u2)
+        self.assertIn('A vizsgált görög szócsaládok száma 2; a Vulgata egyiknél sem használja mindkét szövetségben '
+                      'mindenütt ugyanazt a latin szócsaládot.', t)
         self.assertNotIn('közülük 0', t)
 
     def test_szopar_nem_nulla(self):
-        n = len(self.u.sorok)
+        u2 = dataclasses.replace(self.u, egyezo=1, sorok=self.u.sorok[:1] * 2)
+        (t,) = self._bevezeto(u2)
+        self.assertIn('A vizsgált görög szócsaládok száma 2; közülük 1 esetében a Vulgata mindkét szövetségben '
+                      'ugyanazt a latin szócsaládot használja.', t)
+
+    def test_szopar_egy_szocsalad(self):
+        """DT-F241usz: n == 1 a `.egy` / `.egy.elter` mondatot adja, „száma 1” és „közülük” nélkül."""
+        self.assertEqual(len(self.u.sorok), 1)
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=1))
-        self.assertIn('A vizsgált görög szócsaládok száma %d; közülük 1 esetében a Vulgata mindkét szövetségben '
-                      'ugyanazt a latin szócsaládot használja.' % n, t)
+        self.assertIn('A vizsgált görög szócsaládnál a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot '
+                      'használja.', t)
+        (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=0))
+        self.assertIn('A vizsgált görög szócsaládnál a Vulgata nem használja mindkét szövetségben mindenütt '
+                      'ugyanazt a latin szócsaládot.', t)
+        self.assertNotIn('száma 1', t)
+        self.assertNotIn('egyiknél sem', t)
 
 
 if __name__ == '__main__':

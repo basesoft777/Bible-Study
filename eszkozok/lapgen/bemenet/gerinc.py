@@ -137,6 +137,28 @@ def lapit(szoveg):
     return _LAPIT_RX.sub(r'\1. \2. ', (szoveg or '').replace('\n', ' ').strip())
 
 
+def szakasz_token_glossza(jel, cimke, hu, kk=None):
+    """A 2. tábla token-jelentésének BDB-glosszája a kártya láncával (`kartya_lap.szakasz_token_glossza`; a körkörös import
+    miatt itt töltődik be)."""
+    from lapgen.bemenet import kartya_lap
+    return kartya_lap.szakasz_token_glossza(jel, cimke, hu, kk)
+
+
+# A pontcim ok (F241-D20) név szerinti kivétele a tagolatlan szócikk fej-glosszájára (`Gerinc.tagolatlan`, `kartya_lap`): ma üres;
+# az egyetlen kulcsot (BDB3571, H3227: a példa-idézet fordítása a fej glosszájának látszott) szerkezeti szabály váltotta ki
+# (`_fej_glossza`: a kettőspont után közvetlenül álló héber szó a példát vezeti be).
+# Kulcs: bdb_id; érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv.
+_PONTCIM_REGI_FEJ_KIVETEL = {
+}
+
+
+def fej_glossza_szocikk(bdb_id, hu):
+    """A tagolatlan szócikk fej-glosszája a név szerinti kivétellel (`_PONTCIM_REGI_FEJ_KIVETEL`)."""
+    if bdb_id in _PONTCIM_REGI_FEJ_KIVETEL:
+        return _PONTCIM_REGI_FEJ_KIVETEL[bdb_id] or None
+    return _fej_glossza(hu)
+
+
 def _fej_glossza(hu):
     """A tagolatlan szócikk meghatározása a fej magyar szövegéből: az első gondolatjel előtti utolsó (nem
     versszámbeli) kettőspont utáni rész."""
@@ -145,7 +167,16 @@ def _fej_glossza(hu):
     s = s[:vege.start()] if vege else s[:200]
     kp = [m for m in re.finditer(':', s)
           if not (m.start() and s[m.start() - 1].isdigit() and s[m.end():m.end() + 1].isdigit())]
-    return szotari_glossza.olvasoi_glossza('', '', s[kp[-1].end():]) if kp else None
+    if not kp:
+        return None
+    utana = szotari_glossza.olvasoi_glossza('', '', s[kp[-1].end():])
+    # a kettőspont után közvetlenül álló héber szó példa-idézet bevezetője („jobb kéz, jobbról: יָכִין … 2Krón 3:17 a jobbon lévőnek
+    # neve Jákin volt”): a kettőspont nem a meghatározásé, a meghatározás a kettőspont előtti rész (a szófaj-fej szabályával). Csak
+    # a példa fordítását cseréli le: ha a kettőspont után nem áll glossza, vagy a kettőspont előtt nincs szófaj-fej, a régi kimenet marad
+    if utana and re.match(r'\s*[\u0590-\ufb4f]', s[kp[-1].end():]):
+        el = szotari_glossza.szofaj_fej_glossza(s[:kp[-1].start()])
+        return el if el and not re.search(r'kétséges|bizonytalan', el) else utana       # a „kétséges” megjegyzés nem meghatározás
+    return utana
 
 
 _FEJ_GYOK_RX = re.compile(r'√\s*([^;,()]+)')
@@ -535,7 +566,7 @@ class Gerinc:
             for k, j, hu, _angol, _kat in sz['szakaszok']:
                 if self.kulcs_jel(SZOTAR_BDB, strong, k) == jel:
                     cimke = (self._cimke.get((SZOTAR_BDB, strong) + k) or {}).get('cimke_hu') or ''
-                    glossza = szotari_glossza.bdb_olvasoi_glossza(j, cimke, hu)
+                    glossza = szakasz_token_glossza(j, cimke, hu, k)
                     return self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None
         return None
 
@@ -735,7 +766,7 @@ class Gerinc:
         if len(fa) != 1 or fa[0]['szakaszok']:
             return False, None
         fej = fa[0]['fej']
-        glossza = _fej_glossza(fej[2] if fej and fej[2] else '')
+        glossza = fej_glossza_szocikk(fa[0]['bdb_id'], fej[2] if fej and fej[2] else '')
         return True, (self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None)
 
 

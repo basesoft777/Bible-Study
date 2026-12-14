@@ -253,10 +253,14 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(len(peldak), 3)
 
     # --- pontcim (DT-F241tmf (c)): ítélettábla szerint; besorolatlan jelöltnél „jelölt, nem hibaszám”
-    def _pontcim(self, jeloltek, itelet_sorok):
-        regi = HS.pontcim_jeloltek
+    def _pontcim(self, jeloltek, itelet_sorok, glosszalt=()):
+        """`jeloltek`: az üres glosszájú sorok; `glosszalt`: a jelölhető, ma glosszát kapó sorok (strong, sorszam,
+        bdb_id, utvonal) — a kétirányú mérés (DT-F241pa) ezekből számolja a megoldottat és a fordítottat."""
+        regi = HS.pontcim_jeloltek, HS.pontcim_jelolheto
         HS.pontcim_jeloltek = lambda: jeloltek
-        self.addCleanup(setattr, HS, 'pontcim_jeloltek', regi)
+        HS.pontcim_jelolheto = lambda: [j[:4] for j in jeloltek] + list(glosszalt)
+        self.addCleanup(setattr, HS, 'pontcim_jeloltek', regi[0])
+        self.addCleanup(setattr, HS, 'pontcim_jelolheto', regi[1])
         _ir(os.path.join(HS.ADAT, 'pontcim_itelet.tsv'),
             '# x\nstrong\tsorszam\tbdb_id\tutvonal\tpontcim_alak\titelet\tindoklas\tproveniencia\n'
             + ''.join('%s\t%s\t%s\t%s\tcím\t%s\tteszt\tmanual\n' % s for s in itelet_sorok))
@@ -272,6 +276,22 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(tabla, 1)
         self.assertEqual(len(HS.NYITOTT[HS.OK_PONTCIM]), 2)
         self.assertNotIn('jelölt, nem hibaszám', peldak[0])
+
+    def test_pontcim_ketiranyu(self):
+        # DT-F241pa: a glosszát kapó `hiba` sor megoldott; a glosszát kapó nem-hiba sor fordított hiba; a már nem
+        # jelölhető sor elavult
+        j = [('H0001', '1', 'BDB1', 'Qal/-/-', 'Qal')]
+        tabla, _lap, peldak = self._pontcim(j, [('H0001', '1', 'BDB1', 'Qal/-/-', 'hiba'),
+                                               ('H0002', '1', 'BDB2', 'Qal/-/-', 'hiba'),
+                                               ('H0003', '1', 'BDB3', '-/1/-', 'alak_szerkezeti')],
+                                            glosszalt=[('H0002', '1', 'BDB2', 'Qal/-/-'), ('H0003', '1', 'BDB3', '-/1/-')])
+        self.assertEqual(tabla, 2)
+        self.assertIn('fordított 1', peldak[0])
+        self.assertIn('megoldott=1', peldak[0])
+        # a már nem jelölhető ítéletsor elavult: a szám jelölt marad
+        tabla, _lap, peldak = self._pontcim(j, [('H0001', '1', 'BDB1', 'Qal/-/-', 'hiba'),
+                                               ('H0004', '1', 'BDB4', '-/1/-', 'kontextusfuggo')])
+        self.assertIn('elavult_itelet=1', peldak[0])
 
     def test_pontcim_besorolatlan_jelolt_nem_hibaszam(self):
         j = [('H0001', '1', 'BDB1', 'Qal/-/-', 'Qal'), ('H0001', '2', 'BDB1', '-/2/-', '2')]
@@ -623,6 +643,31 @@ class Gk27HianyElfedesTeszt(unittest.TestCase):
         self.assertGreater(tabla_db, 0)
         self.assertIsNone(lap_db)
         self.assertRegex(peldak[0], r'^\S+-\d+ B70 adat/nincs_')
+
+
+class S9UszEgyelemuTeszt(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix='hibaok_s9_')
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_s9_usz_egyelemu(self):
+        """DT-F241usz: a hiányzó `.egy` / `.egy.elter` sablonsor (3 ág x 2) és a hívás nélküli ág számít; 6 -> 0."""
+        ut_tsv = os.path.join(self.root, 'adat', 'lapgen_sablonok.tsv')
+        ut_py = os.path.join(self.root, HS.S9_USZ_HATASTORTENET)
+        _ir(ut_tsv, '# fejlec\nkulcs\tmondat\ns9.usz.bevezeto\tx\n')
+        _ir(ut_py, "ny.s('s9.usz.bevezeto.szopar')\n")
+        tabla_db, lap_db, peldak = HS.szamol_s9_usz_egyelemu(self.root)
+        self.assertEqual((tabla_db, lap_db), (6, None))
+        self.assertEqual(peldak[0], 's9.usz.bevezeto.szopar.egy')
+        sorok = ['s9.usz.bevezeto.%s%s\tx' % (ag, suf) for ag in HS.S9_USZ_AGAK for suf in ('.egy', '.egy.elter')]
+        _ir(ut_tsv, '# fejlec\nkulcs\tmondat\n' + '\n'.join(sorok) + '\n')
+        # a sablonsorok megvannak, de a forrás egyik ágnál sem hívja őket: 3
+        self.assertEqual(HS.szamol_s9_usz_egyelemu(self.root)[0], 3)
+        _ir(ut_py, ''.join("ny.s('s9.usz.bevezeto.%s.egy' if e else 's9.usz.bevezeto.%s.egy.elter')\n" % (a, a)
+                           for a in HS.S9_USZ_AGAK))
+        self.assertEqual(HS.szamol_s9_usz_egyelemu(self.root)[0], 0)
 
 
 if __name__ == '__main__':

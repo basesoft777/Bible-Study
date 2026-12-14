@@ -13,6 +13,7 @@ egyetlen 12 szavas részlete sem áll. Ez a teljes lap kapujának (`lapgen.ismet
 """
 import os
 import re
+import sys
 import unicodedata
 import unittest
 
@@ -21,6 +22,11 @@ from lapgen import bemenet, ismetles, konfig
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szoveg import MotivumId, Strong
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART = MotivumId('HAMART-001')
 
@@ -45,6 +51,11 @@ _GOROG = re.compile(r'[Ͱ-Ͽἀ-῿]')
 _ERŐSZAK_HALLAS = re.compile(r'az erőszak szava a hallás igéjével ugyanabban a versben')
 _SZOVETSEG = re.compile(r'az átkot vagy a föld elvesztését a szövetség rendjében, a szövetség megszegésének '
                         r'büntetéseként mondja ki')
+# K37 (C; DT-F241kkc; a szerkesztő, 2026-12-14: „Igen, (C) mehet”): a szövetségi kizárás kivétele, amely a meglévő határt
+# mondja ki (naplok/F241_C5_LISTA_2026-12-14.md 6.; naplok/HATAR_HAMART-001.md). Nem új kizárás: az elemek
+# összevetése nélküle fut, a jelenlétét külön teszt nézi.
+_K37_KIVETEL = re.compile(r', kivéve, ha a versben az átok igéje és a föld szava \(árar és adámá\) együtt áll, '
+                          r'mint az 1Móz 3:17-ben')
 _LANC = re.compile(r'\baz? (\S+) (\d+)[–-](\d+)\.? láncára\b')   # a régi generátor `_LANC_MAG_RE` mintája
 _NEM = 'Nem tartozik ide'
 
@@ -77,6 +88,7 @@ def _szotar():
 def elemek(szoveg, szotar):
     """(Strong-halmaz, szópár-halmaz, kizárás-halmaz, ismeretlen zárójeles eredeti szavak) a kritérium szövegéből."""
     ide, _sep, nem = szoveg.partition(_NEM)
+    nem = _K37_KIVETEL.sub('', nem)
     strongok, szoparok, ismeretlen = set(), set(), set()
     for zarojel in _ZAROJEL.findall(ide):
         if ';' in zarojel:
@@ -123,6 +135,12 @@ class KriteriumFormaiAtirasa(unittest.TestCase):
         self.assertEqual(mai[1], regi[1], 'a szópár-halmaz változott')
         self.assertEqual(mai[2], regi[2], 'a kizárás-halmaz változott')
         self.assertEqual(mai[3], set())
+
+    def test_a_szovetsegi_kizaras_kivetele(self):
+        """K37 (C): a szövetségi kizárás tagmondatát közvetlenül az árar + adámá kivétel követi, egyszer."""
+        nem = self.mai.partition(_NEM)[2]
+        self.assertEqual(len(_K37_KIVETEL.findall(nem)), 1)
+        self.assertRegex(nem, _SZOVETSEG.pattern + _K37_KIVETEL.pattern + r'\.')
 
     def test_a_lanc_es_a_merce_megmaradt(self):
         """A lánc megnevezése (a régi generátor Pesat-gerince ebből jön: `lanc_mag`) és a tematikus helyek mondata

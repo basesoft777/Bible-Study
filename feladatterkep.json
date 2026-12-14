@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "57bf4ef7e"
+   "commit": "5ceb25a57"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7329,6 +7329,56 @@
      "🟢"
     ],
     "sor": 1134
+   },
+   {
+    "id": "DT1207",
+    "feladat": "sece_homonim: három nyitott pár ítélete a K54-újramérés párvizsgálata után (F241-K54; 2026-12-14)",
+    "kerdes": "A 2026-12-13-i pontossági mérés három nyitott párt (G0639\\|H6565, G1228\\|H6862, G5421\\|H0953) álpozitívnak ítélt; a 2026-12-14-i párvizsgálat (TBESH, Macula, Károli, SECE) szerint a G0639 a jelölt alsoron áll. Mi kerüljön az ítélettáblába?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1135
+   },
+   {
+    "id": "DT1208",
+    "feladat": "A HAMART-001 negatív kritériuma kimondja a szövetségi kizárás kivételét: az átok igéje és a föld szava (árar és adámá) egy versben (F241-K37 (C); C5-H2; határ, DT938)",
+    "kerdes": "Az 5Móz 28:18 marad (D30), de a negatív kritérium szó szerint kizárja („…a szövetség rendjében, a szövetség megszegésének büntetéseként mondja ki”); a határ ténylegesen az árar + adámá együttállás (`adat/jeloltek.tsv` 249., `naplok/HATAR_HAMART-001.md` 75.).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1136
+   },
+   {
+    "id": "DT1209",
+    "feladat": "A 9. blokk újszövetségi bevezetőjének egyelemű záró mondata a szópáros, a tematikus és a szó nélküli ágon (ISTENTISZT-S9-EGY; F241-D20/D22, küszöbös lap)",
+    "kerdes": "A három ág a `n == 1` ág előtt futott, egyes változat nélkül, ezért egyetlen görög szócsaládra „száma 1; … egyiknél sem” / „száma 1; közülük 1 esetében” mondatot adott (ISTENTISZT-001 9. blokk; `adat/sablon_osztalykapu_ismert.tsv` „valódi” sorai).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1137
+   },
+   {
+    "id": "DT1210",
+    "feladat": "A `pontcim` számláló kétirányú (F241-D20; 2026-12-13)",
+    "kerdes": "A régi számláló csak az üres pontcímet mérte (155 hiba); a nem-hiba ítéletű sor (`alak_szerkezeti`, `kontextusfuggo`) glosszája „elavult ítéletként” eltűnt a mérésből, pedig 33 ilyen sor hamis olvasói tartalmat adott („talán”, „és máshol”, „összesen 142-szer”, „és kergeti őt”): `bdb_olvasoi_glossza` 18, `alaklista_utani_glossza` 15.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1138
+   },
+   {
+    "id": "DT1211",
+    "feladat": "A `pontcim` lapi mércéje: egy mérce a hamis régi glosszára (F241-D20; 2026-12-14)",
+    "kerdes": "A lapi (összevont egységű) mérés Opus-ítélői két mércét kevertek (a független ellenőr K3b/K4-lelete): 10 név szerinti kivétel régi versfordítást írt vissza a lapra („terheljétek meg állataitokat”), miközben az azonos mintájú üresre váltás másutt javulás lett; a felsorolás első „-ról” alanyát 7 helyen kivétellel romlásnak vette a gazda, másutt javulásnak vagy semlegesnek az ítélő.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1139
    }
   ],
   "javasolt": [],

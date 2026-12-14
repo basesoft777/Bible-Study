@@ -11,15 +11,15 @@ Biblialex olvasó
 ▸ Rendszer Világos Sötét
 G3056 λόγος
 logosz · word
-Alapjelentés word
+Alapjelentés szó
 332 előfordulás
 24 könyvben
 328 Károli-előfordulás
 A szó saját lapja · Minden előfordulás versenként (keresés)
 ## [szo.szotar]
-Strong-szótár forrásadat
+Strong-szótár forrásadat modell-kimenet
 Szótő | Kiejtés | Szófaj | Rövid jelentés | Gyök / származtatás
-λόγος | logosz | főnév | word | λέγω (G3004)
+λόγος | logosz | főnév | szó word | λέγω (G3004)
 Forrás és licenc: Strong szotar: CC BY 4.0 · TBESH+TAHOT+a projekt saját adata: CC BY 4.0; minden jog fenntartva
 ## [szo.elofordulas]
 Előfordulás, könyvek száma gépi feldolgozás
@@ -47,8 +47,8 @@ II. A beszéd vonatkozásában
 I 1szó, de nem nyelvtani értelemben11 hivatkozás
 I 2amit valaki mondott
 I 2.aáltalánosan43 hivatkozás
-I 2.bof the sayings of God19 hivatkozás
-I 2.cwhat is declared, a thought, declaration, aphorism (Latinsententia)7 hivatkozás
+I 2.bIsten mondásairól19 hivatkozás
+I 2.camit kijelentenek, gondolat, kijelentés, aforizma7 hivatkozás
 I 3beszéd
 I 3.aa beszélés cselekvése, beszéd20 hivatkozás
 I 3.ba beszédkészség4 hivatkozás
@@ -88,10 +88,14 @@ I 2.aáltalánosan43 hivatkozás
 a. általánosan: Mt 19:22 (T kihagyja); Mk 5:36 (vö. Buttmann, 302 (259) jegyzet); ; Luk 1:29; Luk 20:20, Luk 20:22 (Tr széljegyzet WH ῤήματος); Ján 2:22; Ján 4:39, Ján 4:50; Ján 6:60; Ján 7:36; Ján 15:20; Ján 18:9; Ján 19:8; ApCsel 7:29; ὁ λόγος οὗτος, ez a (kettős) mondás (a népé), Luk 7:17, vö. ; τόν αὐτόν λόγον εἰπών, Mt 26:44; (Mk 14:39); παγιδεύειν τινα ἐν λόγῳ, olyan szóban vagy mondásban, amelyet kicsalhatnak belőle, és vádra fordíthatnak, Mt 22:15; ἀγρεύειν τινα λόγῳ, azaz kérdés felvetésével, Mk 12:13; többes szám, Luk 1:20; ApCsel 5:5, ApCsel 5:24; a tartalom birtokos esetével: ὁ λόγος ἐπαγγελίας, Róm 9:9; ὁ λόγος τῆς ὁρκομωσιας, Zsid 7:28; λόγος παρακλήσεως, ApCsel 13:15; ὁ λόγος τῆς μαρτυρίας, Jel 12:11; οἱ λόγοι τῆς προφητείας, Jel 1:3 (Tdf. τόν λόγον); Jel 22:6k., 10, 18; ὁ προφητικός λόγος, a prófétai ígéret, összefoglalóan az Ószövetség jövendöléseinek összességéről, különösen a messiásiakról, 2Pét 1:19; a tanítók mondásairól és kijelentéseiről: οἱ λόγοι οὗτοι, a korábban elmondott mondások, Mt 7:24 (itt L Tr WH zárójelbe teszi τούτους); Mt 7:26; Luk 9:28; οἱ λόγοι τίνος, bármely tanító szavai, parancsai, tanácsai, ígéretei stb., Mt 10:14; Mt 24:35; Mk 8:38; Luk 9:44; Ján 14:24; ApCsel 20:35; λόγοι ἀληθινοί, Jel 19:9; Jel 21:5; πιστοί, Jel 22:6; κενοί, Ef 5:6: πλαστοι, 2Pét 2:3 (vö. Winers Grammar, 217 (204));
 Angol eredeti
 ▸ universally: Mat 19:22 (T omits); Mar 5:36 (cf, Buttmann, 302 (259) note); ; Luk 1:29; Luk 20:20, Luk 20:22 (Tr marginal reading WH ῤήματος); Joh 2:22; Joh 4:39, Joh 4:50; Joh 6:60; Joh 7:36; Joh 15:20; Joh 18:9; Joh 19:8; Act 7:29; ὁ λόγος οὗτος, this (twofold) saying (of the people), Luk 7:17, cf. ; τόν αὐτόν λόγον εἰπών, Mat 26:44; (Mar 14:39); παγιδεύειν τινα ἐν λόγῳ, in a word or saying which they might elicit from him and turn into an accusation, Mat 22:15; ἀγρεύειν τινα λόγῳ, i. e. by propounding a question, Mar 12:13; plural, Luk 1:20; Act 5:5, Act 5:24; with the genitive of the contents: ὁ λόγος ἐπαγγελίας, Rom 9:9; ὁ λόγος τῆς ὁρκομωσιας, Heb 7:28; λόγος παρακλήσεως, Act 13:15; ὁ λόγος τῆς μαρτυρίας, Rev 12:11; οἱ λόγοι τῆς προφητείας, Rev 1:3 (Tdf. τόν λόγον); Rev 22:6f, 10, 18; ὁ προφητικός λόγος, the prophetic promise, collectively of the sum of the O. T. prophecies, particularly the Messianic, 2Pe 1:19; of the sayings and statements of teachers: οἱ λόγοι οὗτοι, the sayings previously related, Mat 7:24 (here L Tr WH brackets τούτους); Mat 7:26; Luk 9:28; οἱ λόγοι τίνος, the words, commands, counsels, promises, etc., of any teacher, Mat 10:14; Mat 24:35; Mar 8:38; Luk 9:44; Joh 14:24; Act 20:35; λόγοι ἀληθινοί, Rev 19:9; Rev 21:5; πιστοί, Rev 22:6; κενοί, Eph 5:6: πλαστοι, 2Pe 2:3 (cf. Winers Grammar, 217 (204));
-I 2.bof the sayings of God19 hivatkozás
-of the sayings of God; α. equivalent to decree, mandate, order: Rom 9:28; with τοῦ Θεοῦ added, 2Pe 3:5, 2Pe 3:7 (Rst G Tr text); ὁ λόγος τοῦ Θεοῦ ἐγένετο πρός τινα (a phrase frequent in the O. T.), Joh 10:35. β. of the moral precepts given by God in the O. T.: Mar 7:13; (Mat 15:6 L Tr WH text); Rom 13:9; Gal 5:14 (cf. οἱ δέκα λόγοι (Exo 34:28; Deu 10:4 (cf. ῤήματα, ); Philo, quis rer. div. her. § 35; de decalog. § 9); Josephus, Antiquities 3, 6, 5 (cf. 5, 5)). γ. equivalent to promise: ὁ λόγος τῆς ἀκοῆς (equivalent to ὁ ἀκουσθεις), Heb 4:2; ὁ λόγος τοῦ Θεοῦ, Rom 9:6; plural Rom 3:4; universally, a divine declaration recorded in the O. T., Joh 12:38; Joh 15:25; 1Co 15:54. δ. διά λόγου Θεοῦ etc. through prayer in which the language of the O. T. is employed: 1Ti 4:5; cf. DeWette and Huther at the passage ε. ὁ λόγος τοῦ Θεοῦ, as יְהוָה דֲּבַר often in the O. T. prophets, "an oracle or utterance by which God discloses, to the prophets or through the prophets, future events": used collectively of the sum of such utterances, Rev 1:2, Rev 1:9; cf. Düsterdieck and Bleek ad the passages cited
-I 2.cwhat is declared, a thought, declaration, aphorism (Latinsententia)7 hivatkozás
-what is declared, a thought, declaration, aphorism (Latinsententia): τόν λόγον τοῦτον (reference is made to what follows, so that γάρ in Rev 1:12 is explicative), Mat 19:11; a dictum, maxim or weighty saying: 1Ti 1:15; 1Ti 3:1; 2Ti 2:11; Tit 3:8; equivalent to proverb, Joh 4:37 (as sometimes in classical Greek, e. g. (Aeschylus the Sept. adverb Theb. 218); ὁ παλαιός λόγος, Plato, Phaedr., p. 240c.; conviv., p. 195 b.; legg. 6, p. 757 a.; Gorgias, p. 499 c.; verum est verbum quod memoratur, ubi amici, ibi apes, Plautus Truc. 4, 4, 32; add, Terence, Andr. 2, 5, 15; others).
+I 2.bIsten mondásairól19 hivatkozás
+b. Isten mondásairól; α. = rendelet, parancs, utasítás: Róm 9:28; hozzáadott τοῦ Θεοῦ szóval, 2Pét 3:5, 2Pét 3:7 (Rst G Tr szövege); ὁ λόγος τοῦ Θεοῦ ἐγένετο πρός τινα (az Ószövetségben gyakori kifejezés), Ján 10:35. β. az Istentől az Ószövetségben adott erkölcsi előírásokról: Mk 7:13; (Mt 15:6 L Tr WH szövege); Róm 13:9; Gal 5:14 (vö. οἱ δέκα λόγοι (2Móz 34:28; 5Móz 10:4 (vö. ῤήματα, ); Philón, quis rer. div. her. 35. §; de decalog. 9. §); Josephus, Antiquities 3, 6, 5 (vö. 5, 5)). γ. = ígéret: ὁ λόγος τῆς ἀκοῆς (= ὁ ἀκουσθεις), Zsid 4:2; ὁ λόγος τοῦ Θεοῦ, Róm 9:6; többes szám Róm 3:4; általában az Ószövetségben feljegyzett isteni kijelentés, Ján 12:38; Ján 15:25; 1Kor 15:54. δ. διά λόγου Θεοῦ stb. az imádság által, amelyben az Ószövetség nyelvét használják: 1Tim 4:5; vö. DeWette and Huther az adott helyen ε. ὁ λόγος τοῦ Θεοῦ, mint יְהוָה דֲּבַר gyakran az ószövetségi prófétáknál, „olyan jövendölés vagy kijelentés, amellyel Isten a prófétáknak vagy a próféták által feltárja a jövendő eseményeket”: ezen kijelentések összességére összefoglalóan, Jel 1:2, Jel 1:9; vö. Düsterdieck and Bleek az idézett helyeknél
+Angol eredeti
+▸ of the sayings of God; α. equivalent to decree, mandate, order: Rom 9:28; with τοῦ Θεοῦ added, 2Pe 3:5, 2Pe 3:7 (Rst G Tr text); ὁ λόγος τοῦ Θεοῦ ἐγένετο πρός τινα (a phrase frequent in the O. T.), Joh 10:35. β. of the moral precepts given by God in the O. T.: Mar 7:13; (Mat 15:6 L Tr WH text); Rom 13:9; Gal 5:14 (cf. οἱ δέκα λόγοι (Exo 34:28; Deu 10:4 (cf. ῤήματα, ); Philo, quis rer. div. her. § 35; de decalog. § 9); Josephus, Antiquities 3, 6, 5 (cf. 5, 5)). γ. equivalent to promise: ὁ λόγος τῆς ἀκοῆς (equivalent to ὁ ἀκουσθεις), Heb 4:2; ὁ λόγος τοῦ Θεοῦ, Rom 9:6; plural Rom 3:4; universally, a divine declaration recorded in the O. T., Joh 12:38; Joh 15:25; 1Co 15:54. δ. διά λόγου Θεοῦ etc. through prayer in which the language of the O. T. is employed: 1Ti 4:5; cf. DeWette and Huther at the passage ε. ὁ λόγος τοῦ Θεοῦ, as יְהוָה דֲּבַר often in the O. T. prophets, "an oracle or utterance by which God discloses, to the prophets or through the prophets, future events": used collectively of the sum of such utterances, Rev 1:2, Rev 1:9; cf. Düsterdieck and Bleek ad the passages cited
+I 2.camit kijelentenek, gondolat, kijelentés, aforizma7 hivatkozás
+c. amit kijelentenek, gondolat, kijelentés, aforizma (latin sententia): τόν λόγον τοῦτον (arra utal, ami következik, így a γάρ a Jel 1:12-ben magyarázó), Mt 19:11; dictum, maxima vagy súlyos mondás: 1Tim 1:15; 1Tim 3:1; 2Tim 2:11; Tit 3:8; = közmondás, Ján 4:37 (ahogy néha a klasszikus görögben, pl. Aiszkhülosz, a Septuaginta határozószó Theb. 218; ὁ παλαιός λόγος, Platón, Phaedr., 240c. o.; conviv., 195 b. o.; legg. 6, 757 a. o.; Gorgias, 499 c. o.; verum est verbum quod memoratur, ubi amici, ibi apes, Plautus Truc. 4, 4, 32; ehhez még Terentius, Andr. 2, 5, 15; mások).
+Angol eredeti
+▸ what is declared, a thought, declaration, aphorism (Latinsententia): τόν λόγον τοῦτον (reference is made to what follows, so that γάρ in Rev 1:12 is explicative), Mat 19:11; a dictum, maxim or weighty saying: 1Ti 1:15; 1Ti 3:1; 2Ti 2:11; Tit 3:8; equivalent to proverb, Joh 4:37 (as sometimes in classical Greek, e. g. (Aeschylus the Sept. adverb Theb. 218); ὁ παλαιός λόγος, Plato, Phaedr., p. 240c.; conviv., p. 195 b.; legg. 6, p. 757 a.; Gorgias, p. 499 c.; verum est verbum quod memoratur, ubi amici, ibi apes, Plautus Truc. 4, 4, 32; add, Terence, Andr. 2, 5, 15; others).
 I 3beszéd
 3. beszéd (latin oratio);
 Angol eredeti
@@ -235,10 +239,10 @@ a formal declaration of charges against someone in court
 Az előfordulások közül az első 40 áll.
 Forrás és licenc: UBS DNTG: CC BY-SA 4.0 [share-alike]
 ## [szo.tbesg]
-TBESG (forrásszöveg) forrásadat
+TBESG (forrásszöveg) forrásadat modell-kimenet
 Forrásszöveg (nyers, angol) megnyitása
 Szó | Átírás | Gloss
-λόγος | logos | word
+λόγος | logos | szó word
 λόγος, -ου, ὁ (λέγω) [in LXX chiefly for דָּבָר, also for מִלָּה ,אֵמֶר, etc. ;] I. Of that by which the inward thought is expressed, Lat. oratio, sermo, vox, verbum. 1. a word, not in the grammatical sense of a mere name (ἔπος, ὄνομα, ῥῆμα), but a word as embodying a conception or idea: Mat.8:8, Luk.7:7, 1Co.14:9, 19 Heb.12:19, al. 2. a saying, statement, declaration: Mat.19:22 (T om.), Mrk.5:36 7:29, Luk.1:29, Jhn.2:22 6:60, Act.7:29, al.; with genitive attrib., Act.13:15, Rom.9:9, Heb.7:28, al.; of the sayings, commands, promises, etc., of teachers, Mat.7:24 10:14, Mrk.8:38, Luk.9:4, Jhn.14:24, al.; λ. κενοί, Eph.5:6; ἀληθινοί, Rev.19:9; πιστοί, Rev.22:6; esp. of the precepts, decrees and promises of God, ὁ λ. τ. θεοῦ, the word of God: Mrk.7:13, Jhn.10:35, Rom.13:9, 1Co.14:36, Php.1:14, al.; absol., ὁ λ., Mat.13:21, 22 Mrk.16:[20], Luk.1:2, Act.6:4, Heb.4:12, al. 3. speech, discourse: Act.14:12, 2Co.10:10, Jas.3:2; opposite to ἐπιστολή, 2Th.2:15; disting, from σοφία, 1Co.2:1; ἀναστροφή, 1Ti.4:12; δύναμις, 1Co.4:19, 1Th.1:5; ἔργον, Rom.15:18; οὐδενὸς λ. τίμιον (not worthy of mention), Act.20:24; of the faculty of speech, Luk.24:19, 2Co.11:6; of the style of speech, Mat.5:37, 1Co.1:5; of instruction, Col.4:3, 1Pe.3:1; with genitive of person(s), Jhn.5:24 8:52, Act.2:41, al.; ὁ λ. ὁ ἐμός, Jhn.8:31; with genitive obj. (τ.) ἀληθείας, 2Co.6:7, Col.1:5, Jas.1:18; τ. καταλλαγῆς, 2Co.5:19; τ. σταυροῦ, 1Co.1:18; of mere talk, 1Co.4:19, 2o, Col.2:23, 1Jn.3:18; of the talk which one occasions, hence, repute: Col.2:23. 4. subject-matter, hence, teaching, doctrine: Act.18:15, 2Ti.2:17, al.; esp. of Christian doctrine: Mat.13:20-23, Mrk.4:14-20 8:32, Luk.1:2, Act.8:4, Gal.6:6, 1Th.1:6, al.; with genitive of person(s), τ. θεοῦ, Luk.5:1, Jhn.17:6, Act.4:29, 1Co.14:36, I Jhn.1:10, Rev.6:9, al.; τ. Κυρίου, Act.8:25, 1Th.1:8, al.; τ. Χριστοῦ, Col.3:16, Rev.3:8; with genitive appos., Act.15:7; with genitive attrib., Heb.5:13. 5. a story, tale, narrative: Mat.28:15, Jhn.21:23, Act.1:1 11:22; before περί, Luk.5:15. 6. That which is spoken of (Plat., al.; V. Kennedy, Sources, 124), matter, affair, thing: Mat.21:24, Mrk.1:45 11:29, Luk.20:3, Act.8:21; of a matter in dispute, as a case or suit at law, Act.19:38; pl. (1Ma.7:33, al.), Luk.1:4. II. Of the inward thought itself, Lat. ratio. 1. reason, (a) of the mental faculty (Hdt., Plat., al.): κατὰ λόγον, Act.18:14; (b) a reason, cause: τίνι λόγῳ, Act.10:29; παρεκτὸς λόγου πορνείας, Mat.5:32 19:9, WH, mg., R, mg. 2. account, (a) regard: Act.20:24, Rec.; (b) reckoning: Php.4:15, 17; συναίρειν (which see) λ., Mat.18:23 25:19; in forensic sense, Rom.14:12, Heb.13:17, 1Pe.4:5; with genitive of thing(s), Luk.16:2; before περί, Mat.12:36, Act.19:40, 1Pe.3:15. 3. proportion, analogy: Php.2:16 (Field, Notes, 193 f.). III. ὁ λ., the Divine Word or Logos: Jhn.1:1, 14; τ. ζωῆς, 1Jn.1:1; τ. θεοῦ, Rev.19:13 (see Westc, Swete, CGT, in ll.; reff. in Artt., Logos, DB, DCG). (AS)
 Forrás és licenc: TBESG: CC BY 4.0 · a projekt saját adata: minden jog fenntartva
 ## [szo.thayer]
@@ -262,7 +266,7 @@ Forrásszöveg (nyers, angol) megnyitása
 λόγος (lógos｜log'-os｜noun｜word) [Grk] λόγος LN: 13.115, 28.25, 30.13, 31.2, 33.51, 33.98, 33.99, 33.100, 33.260, 56.7, 56.10, 57.228, 89.18 GK: G3364 Hebrew: אֵמֶר, דָּאַג, דְּאָגָה, דָּבָר, טַעַם, מִלָּה, מְלִיצָה, מִצְוָה, נְבוּאָה, סֵפֶר, פֶּה, פִּתְגָּם, קֹול, שֵׁבֶט, שָׂפָה, תָּבוּן, תֹּורָה Derivation: from λέγω; Strong's: something said (including the thought); by implication, a topic (subject of discourse), also reasoning (the mental faculty) or motive; by extension, a computation; specially, (with the article in John) the Divine Expression (i.e. Christ) KJV: --account, cause, communication, X concerning, doctrine, fame, X have to do, intent, matter, mouth, preaching, question, reason, + reckon, remove, say(-ing), shew, X speaker, speech, talk, thing, + none of these things move me, tidings, treatise, utterance, word, work. See: λέγω
 Forrás és licenc: SECE G: közkincs
 ## [szo.tw_g]
-translationWords forrásadat
+translationWords forrásadat modell-kimenet
 word of God, word of Yahweh, word of the Lord, word of truth, scripture (kt, kt/wordofgod)
 Definition:
 In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.”
@@ -307,7 +311,7 @@ Examples from the Bible stories:
 49:18 God tells you to pray, to study his word, to worship him with other Christians, and to tell others what he has done for you.
 Word Data:
 Strong’s: H0561, H0565, H1697, H3068, G30560, G44870
-report, reported, tell, reputation (other, other/report)
+hír, hírül adott, elmond, hírnév report, reported, tell, reputation (other, other/report)
 Definition:
 The term to “report” means to tell people about something that happened, often giving details about that event. A “report” is what is told, and can be spoken or written.
 “Report” could also be translated as “tell” or “explain” or “tell the details of.”

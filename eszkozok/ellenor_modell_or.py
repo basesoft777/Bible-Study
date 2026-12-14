@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-ellenor_modell_or.py -- gépi kapu: a független ellenőr (és az állítás-ellenőr) subagent mindig Opus.
+ellenor_modell_or.py -- gépi kapu: az ellenőr subagent mindig Opus; minden más agent a definíciója modellcsaládján.
 
-Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Szabály (a szerkesztő, 2026-12-13: „az ellenőr mindig
-opus”; MUNKAMENET.md „Modell-ellenőrzés szerepenként”): ha a `subagent_type` ellenőr-szerepű (OPUS_ELLENOROK), és a hívás
-`model` mezője meg van adva, de nem `opus`, elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
-Modell nélkül átenged (a definíció `model: opus`). Ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet
-(nem blokkol). Értelmezhetetlen bemenetnél átenged.
+Claude Code PreToolUse-hook az `Agent` (régi nevén `Task`) eszközre. Két szabály, mindkettő deny (JSON `permissionDecision: deny`,
+0-s kilépés, magyar üzenettel), ha a hívás `model` mezője meg van adva:
+1. Ellenőr-szerepű `subagent_type` (OPUS_ELLENOROK): a `model` csak `opus` lehet (a szerkesztő, 2026-12-13: „az ellenőr mindig opus”).
+   Csak ennél: ha az ügynök-definíció `model` mezője nem `opus`, a stderr-re figyelmeztet (nem blokkol).
+2. Minden más agent: ha van `.claude/agents/<név>.md` `model:` mezővel, a hívás `model` családja (haiku/sonnet/opus/fable) ugyanaz kell legyen.
+Modell nélkül átenged (a definíció érvényes). Értelmezhetetlen bemenetnél átenged. A szabály helye: `CSAPDAK.md` „Hol áll egy szabály”,
+az alágens-modell sora (a szerkesztő, 2026-12-14).
 
 Kézi próba:
     python eszkozok/ellenor_modell_or.py --proba fuggetlen-ellenor sonnet
@@ -28,9 +30,12 @@ UGYNOK_MAPPA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
     """Az ügynök-definíció `model` mezője, vagy None, ha nem olvasható."""
     try:
-        with open(os.path.join(mappa, nev + '.md'), encoding='utf-8') as f:
-            fej = f.read(2000)
-        m = re.search(r'^model:\s*(\S+)', fej, re.MULTILINE)
+        with open(os.path.join(mappa, nev + '.md'), encoding='utf-8-sig') as f:
+            szoveg = f.read()
+        fm = re.match(r'\A\s*---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)', szoveg, re.DOTALL)
+        m = re.search(r'^model:[ \t]*(\S+)', fm.group(1), re.MULTILINE) if fm else None
+        if not m:
+            m = re.search(r'^model:[ \t]*(\S+)', szoveg, re.MULTILINE)  # tartalék: nincs záró `---` vagy nincs benne `model:`
         return m.group(1).strip('"\'').lower() if m else None
     except Exception:
         return None
@@ -42,10 +47,30 @@ def opus_e(modell):
     return re.fullmatch(r'(?:claude-)?opus(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m) is not None
 
 
+def csalad(modell):
+    """A modellcsalád (`haiku`/`sonnet`/`opus`/`fable`) a `opus_e` mintája szerint (`sonnet`, `claude-sonnet-5-5`, `sonnet[1m]`); különben None."""
+    m = str(modell).strip().strip('"\'').strip().lower()
+    r = re.fullmatch(r'(?:claude-)?(haiku|sonnet|opus|fable)(?:-[0-9][0-9a-z.-]*)?(?:\[[0-9a-z]+\])?', m)
+    return r.group(1) if r else None
+
+
+def definicio_eltereset(tipus, modell, mappa=UGYNOK_MAPPA):
+    """Elutasító üzenet, ha a megadott `model` családja eltér az ügynök-definíció `model:` családjától (F241); különben None."""
+    if not isinstance(tipus, str) or not tipus or not isinstance(modell, str) or not modell.strip().strip('"\'').strip():
+        return None
+    dm = definicio_modellje(tipus, mappa)
+    df, hf = csalad(dm) if dm else None, csalad(modell)
+    if df is None or hf is None or df == hf:
+        return None
+    return ('A `%s` ügynök-definíciója `model: %s`, a hívás `model` mezője „%s” (CSAPDAK.md „Hol áll egy szabály”, '
+            'az alágens-modell sora: az alágens modellje az agent-definícióé). Teendő: hagyd el a `model` mezőt, vagy add meg: `%s`; és hívd újra.'
+            % (tipus, dm, modell, df))
+
+
 def vizsgal(tipus, modell, mappa=UGYNOK_MAPPA):
     """(elutasító üzenet vagy None, figyelmeztetés vagy None)."""
     if tipus not in OPUS_ELLENOROK:
-        return None, None
+        return definicio_eltereset(tipus, modell, mappa), None
     figy = None
     dm = definicio_modellje(tipus, mappa)
     if dm is not None and dm != 'opus':

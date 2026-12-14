@@ -137,7 +137,11 @@ class B3_BdbPeldaleiras(unittest.TestCase):
         # az `_olvasoi` a közös `_szakasz_glossza`-n át hívja (DT-F241tmh: a rend és az összegzés egy szabállyal)
         self.assertIn('_szakasz_glossza(', inspect.getsource(kartya_lap._olvasoi))
         self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap._szakasz_glossza))
-        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(GB.Gerinc.szakasz_glossza))
+        # a 2. tábla token-jelentése a közös láncon (`kartya_lap.szakasz_token_glossza`: címkével a `bdb_olvasoi_glossza`, címke
+        # nélkül a kibontott cím utószűrős lánca; F241-D20, a pontcim lapi mérésének K1-lelete) hívja ugyanazt a függvényt
+        self.assertIn('szakasz_token_glossza(', inspect.getsource(GB.Gerinc.szakasz_glossza))
+        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap.szakasz_token_glossza))
+        self.assertIn('bdb_olvasoi_glossza', inspect.getsource(kartya_lap._kibontott_cim))
         blokkok = open(kozos.GYOKER + '/eszkozok/olvaso_szerver/blokkok.py', encoding='utf-8').read()
         self.assertIn('szotari_glossza.bdb_olvasoi_glossza(', blokkok)
 
