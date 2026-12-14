@@ -406,6 +406,25 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         ts = HS.iras_ts()
         self.assertRegex(ts, r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$')
 
+    def test_hu_illeszt_szemelyjel_hibak(self):
+        """F241 HU-ILLESZT-SZEMELYJEL: személyjellel kezdődő magyar szöveg; hiba, ha a forrás nem nyelvtani szóval nyit vagy a héber szó eltér."""
+        fej = 'strong\tbdb_id\tsorszam\tszoveg'
+        _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([
+            '# komment', '# komment 2', fej,
+            'H0001\tBDB1\t1\tGen 3:16 egyszeru szoveg',                 # EN nem nyelvtani -> hiba
+            'H0002\tBDB2\t1\tplural אָבוֹת fathers',                      # legit
+            'H0003\tBDB3\t1\t3 masculine singular בָּרָא he created',    # a héber szó eltér -> hiba
+        ]) + '\n')
+        self._ir_bdb([
+            'H0001\t1\tBDB1\t\t\t\t1\tilleszkedik\t\t0\t10\t1. egyes szám אָבַד elveszett\t\tscope=x',
+            'H0002\t1\tBDB2\t\t\t\t1\tilleszkedik\t\t0\t10\t3. többes szám אָבוֹת apák\t\tscope=x',
+            'H0003\t1\tBDB3\t\t\t\t1\tilleszkedik\t\t0\t10\t3. hímnemű egyes szám אָמַר mondta\t\tscope=x',
+            'H0004\t1\tBDB4\t\t\t\t1\tilleszkedik\t\t0\t10\tegy sima szöveg\t\tscope=x',
+        ])
+        db, lap, peldak = HS.szamol_hu_illeszt_szemelyjel()
+        self.assertEqual((db, lap), (2, None))
+        self.assertEqual(sorted(p.split(':')[0] for p in peldak), ['H0001|1', 'H0003|1'])
+
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
 import folt_szamlalo as FS  # noqa: E402

@@ -21,6 +21,7 @@ dokumentáljuk a hiányt.
 Futtatás (a repó gyökeréből):
     python eszkozok/hibaok_szamlalo.py                  # minden regisztrált ok, mérési TSV
     python eszkozok/hibaok_szamlalo.py --ok szotari_jel # egy ok részletesen
+    python eszkozok/hibaok_szamlalo.py --ok hu_illeszt_szemelyjel  # F241 HU-ILLESZT-SZEMELYJEL (a mai táblán 0)
     python eszkozok/hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet <előnézet-gyökér>
                                                         # a B81 öt forrásolt G–H páros alsor-hibája (tábla + lap)
     python eszkozok/hibaok_szamlalo.py --ir <path>      # kimenet fájlba (TSV)
@@ -51,6 +52,7 @@ OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
+OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -790,6 +792,52 @@ def szamol_gk27_hiany_elfedes():
     return tabla_db, None, peldak
 
 
+# F241 HU-ILLESZT-SZEMELYJEL: a magyar alaklista személyjele („1. egyes szám”) szakaszjelnek vett, ezért a szöveg elcsúszott
+_SZEMELYJEL_HU = re.compile(r'^[123]\.? (?:(?:hímnemű|nőnemű|közös nemű) )?(?:egyes|többes|kettes) szám')
+_EN_NYELVTAN = re.compile(r'^(?:[123]\s?)?(?:with an? |in |before |construct )?'
+                          r'(?:(?:masculine|feminine|common|singular|plural|dual)\b|plur\.)', re.I)
+_HEBER_SZO = re.compile(r'[\u05D0-\u05EA][\u0590-\u05FF]*')
+
+
+def szamol_hu_illeszt_szemelyjel(hu_ut=None):
+    """HU-ILLESZT-SZEMELYJEL: a `bdb_szakasz_hu.tsv` azon sorai, amelyek `szoveg_hu`-ja nyelvtani személyjellel
+    („1. egyes szám”, „3. hímnemű többes szám”: `^[123]\\.? ((hímnemű|nőnemű|közös nemű) )?(egyes|többes|kettes) szám`) kezdődik,
+    holott a forrássor (`bdb_szakaszok.tsv`, kulcs: strong + sorszam, a `szoveg` címkék nélkül) nem nyelvtani szóval nyit
+    (`_EN_NYELVTAN`), vagy a magyar minta utáni első héber szó mássalhangzó-váza eltér a forrás első 60 karakterének első
+    héber szavától: a magyar szöveg ilyenkor egy másik szakasz alaklistájából való. Nem hiba, ha a forrás is nyelvtani szóval
+    nyit (a kétes öt, H0430, H1730, H4908, H6106, H7970: a szakasz valóban személyjellel kezdődik). A H5927/50 a héber szó
+    eltérése miatt hiba. `hu_ut`: másik tábla (a javítás előtti állapot méréséhez); alap: `adat/bdb_szakasz_hu.tsv`.
+    Visszatérés: (hibaszám, None, példák legfeljebb 3, „Strong|sorszam: ok” alakban)."""
+    def tabla(ut):
+        sorok = tsv_sorok(ut)  # a `#` sorok kimaradnak; a bdb_szakaszok.tsv 3. sora (fejléc) az első adat
+        fej = sorok[0]
+        return [dict(zip(fej, s)) for s in sorok[1:]]
+
+    def mag(w):
+        return re.sub(r'[^\u05D0-\u05EA]', '', w)
+
+    import unicodedata
+    def nfd(z):  # csak a héber prezentációs alakok bontása (U+FB2A שׁ → ש + pont); a magyar ékezet marad
+        return re.sub('[\uFB1D-\uFB4F]', lambda m: unicodedata.normalize('NFD', m.group(0)), z)
+    hu = tabla(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
+    forras = {(r['strong'], r['sorszam']): r for r in tabla(os.path.join(ADAT, 'bdb_szakaszok.tsv'))}
+    hibak = []
+    for r in hu:
+        szoveg_hu = nfd(r.get('szoveg_hu', ''))
+        m = _SZEMELYJEL_HU.match(szoveg_hu)
+        if not m:
+            continue
+        en = nfd(re.sub(r'<[^>]+>', '', forras.get((r['strong'], r['sorszam']), {}).get('szoveg', ''))).strip()
+        if not _EN_NYELVTAN.match(en):
+            hibak.append('%s|%s: a forrás nem nyelvtani szóval nyit' % (r['strong'], r['sorszam']))
+            continue
+        h_hu = _HEBER_SZO.match(szoveg_hu[m.end():].lstrip(' ú:'))
+        h_en = _HEBER_SZO.search(en[:60])
+        if h_hu and h_en and mag(h_hu.group(0)) != mag(h_en.group(0)):
+            hibak.append('%s|%s: héber szó eltér' % (r['strong'], r['sorszam']))
+    return len(hibak), None, hibak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -801,6 +849,7 @@ REGISZTER = {
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
     OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
+    OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
 }
 
 
