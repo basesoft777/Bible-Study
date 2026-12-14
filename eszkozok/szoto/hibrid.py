@@ -243,10 +243,15 @@ TOVALTO = {
     'ajk': 'ajak', 'fark': 'farok', 'dolg': 'dolog', 'torny': 'torony', 'esztendej': 'esztendő', 'idej': 'idő',
     'mezej': 'mező', 'tetej': 'tető', 'fi': 'fiú', 'kegyelm': 'kegyelem', 'félelm': 'félelem', 'értelm': 'értelem',
     'szerelm': 'szerelem', 'eg': 'ég', 'kötel': 'kötél', 'atyj': 'atya',
+    # F241 N302: az attesztáció nélküli -alom/-elem tövek (a Károliban a szótári alak önállóan nem áll)
+    'alkalm': 'alkalom', 'bizalm': 'bizalom', 'figyelm': 'figyelem', 'győzelm': 'győzelem', 'rágalm': 'rágalom',
+    'türelm': 'türelem', 'védelm': 'védelem', 'gerjedelm': 'gerjedelem', 'cimbalm': 'cimbalom',
     'tork': 'torok',  # F241-D20 (KAROLI-SZOTARI-ALAK): torkában, torkát — a fark/farok, ajk/ajak mintájára
 }
 
 _TOVALTO_SZOTARI = set(TOVALTO.values())
+# F241 N302: a magányos -i (tő + i, további rag nélkül) -i képzős melléknév (fejedelmi, hatalmi, alkalmi): szótári alakja önmaga
+_ALOM_ELEM_NEM_I = {'alkalm', 'bizalm', 'figyelm', 'győzelm', 'rágalm', 'türelm', 'védelm', 'gerjedelm', 'cimbalm'}
 # a -val/-vel ragos alakból lexikalizált határozószó: szótári alakja önmaga (azonnal ↛ azon, nappal ↛ nap)
 _HATAROZOSZO_VAL = {'azonnal', 'ezennel', 'nappal', 'bizonnyal'}
 # a hasonult -val/-vel szabály mért téves tövei (a helyes alak másik szóra menne: félszemmel ↛ félsz, figyelemmel ↛ figyel);
@@ -512,6 +517,19 @@ def _mai_ige(w2):
     return None
 
 
+_ALOM_ELEM_RX = re.compile(r'^(.{2,})([ae])lm$')
+
+
+def _alom_elem(t):
+    """-alom/-elem tőváltó (fájdalm → fájdalom, veszedelm → veszedelem): a tő -alm/-elm végű, és a hosszabb szótári alak
+    a Károliban attesztált; különben None. (F241 N302, KAROLI-SZOTARI-ALAK)"""
+    m = _ALOM_ELEM_RX.match(t)
+    if not m:
+        return None
+    v = m.group(1) + m.group(2) + 'l' + ('o' if m.group(2) == 'a' else 'e') + 'm'
+    return v if KIS.get(v, 0) >= 1 else None
+
+
 def _nevszo_to(w, nev=False, szigoru=False, laza=False):
     """Rag és birtokos jel leválasztása. A maradék akkor elfogadott, ha tőváltó-táblás, vagy a Károliban önálló
     szóalakként előfordul (névnél nagybetűvel mondat belsejében, köznévnél kisbetűvel, és a simplemma is szótári
@@ -547,9 +565,13 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
                 jeloltek.append(t)
             for t2 in dict.fromkeys((t, _hosszitas_vissza(t))):  # rendezett (a halmaz bejárása hash-függő volt)
                 kulcs = t2.lower()
-                if kulcs in TOVALTO:
+                _magany_i = w.lower() == kulcs + 'i'  # a melléknév (fejedelmi, alkalmi) marad önmaga
+                if kulcs in TOVALTO and not (_magany_i and kulcs in _ALOM_ELEM_NEM_I):
                     v = TOVALTO[kulcs]
                     tablas.append((v[:1].upper() + v[1:] if nev else v, kulcs))
+                elif not nev and not _magany_i and _alom_elem(kulcs) is not None:
+                    # F241 N302 (KAROLI-SZOTARI-ALAK): -alom/-elem tőváltó (fájdalm-a → fájdalom)
+                    tablas.append((_alom_elem(kulcs), kulcs))
                 elif szigoru:
                     if len(t2) >= 4 and t2 in KIS and _gyak(t2) >= 3 * max(_gyak(w), 1):
                         jeloltek.append(t2)
