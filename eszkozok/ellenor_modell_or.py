@@ -21,7 +21,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZOK = ('Agent', 'Task')
-OPUS_ELLENOROK = ('fuggetlen-ellenor', 'allitas-ellenor')  # a definíciójuk `model: opus` (DT879)
+OPUS_ELLENOROK = ('fuggetlen-ellenor', 'allitas-ellenor', 'lektor')  # a definíciójuk `model: opus` (DT879; lektor: a szerkesztő, 2026-12-14)
 UGYNOK_MAPPA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.claude', 'agents')
 
 
