@@ -602,6 +602,8 @@ jobs:
         run: python eszkozok/teszt_lapgen_helyszam.py
       - name: F294 folt-kapu (E49) teszt
         run: python eszkozok/teszt_folt_kapu.py
+      - name: F241-K54 szamlalo-pontossag (E51) teszt
+        run: python eszkozok/teszt_szamlalo_pontossag.py
       - name: F241-D23 okszamlalok teszt
         run: python eszkozok/teszt_d23_szamlalok.py
       - name: F241-D20 okonkenti szamlalo teszt

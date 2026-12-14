@@ -4523,12 +4523,12 @@ SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokbó
 
 
 # ---------------------------------------------------------------------------
-# E51 -- számláló-pontossági kapu: az ok mért pontossággal és teljességgel (F241-K54) -- MA KAPCSOLATLAN
+# E51 -- számláló-pontossági kapu: az ok mért pontossággal és teljességgel (F241-K54)
 # ---------------------------------------------------------------------------
 # Egy 0-s számláló nem bizonyítja, hogy jól számol (F241 D26). A logika az `eszkozok/szamlalo_pontossag.py`-ban; itt csak
-# a base..head hívás, az E49 mintájára. KAPCSOLATLAN: a `SZINT`, a `SZABALY_LEIRAS`, a `FAJLSZINTU_SZABALYOK`, a
-# `push_elott.py` és a CI-workflow bekötése a három D20-ág merge-e után jön (a `hibaokok.tsv` séma-bővítésével, SEMA
-# 2.88/3.11 együtt). A küszöb (≥0,8, n≥10) szerkesztői döntés: addig a kapu csak figyelmeztet rá.
+# a base..head hívás, az E49 mintájára, és a `futtat.py` hívja (nincs a `SZABALYOK_FUGGVENYEI`-ben). A fej-állapot minden
+# okát méri (A), a diffből a hatályos okok mérésének frissségét (B); `--teljes` módban diff nélkül csak (A). A küszöb
+# (0,8, n>=10) szerkesztői döntés; a mód az `adat/kapu_modok.tsv` `szamlalo_pontossag` sora (SEMA 2.101).
 
 def _szamlalo_pontossag_modul():
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -4539,16 +4539,29 @@ def _szamlalo_pontossag_modul():
 
 
 def e51_szamlalo_pontossag(base_ref, head_ref, esemeny='', root=None):
-    """E51 (kapcsolatlan): a diff új vagy `kesz`-re váltó okai mért pontossággal és teljességgel (F241-K54)."""
-    root = root or ROOT
-    if not base_ref or not head_ref or esemeny == 'push':
+    """E51: a számláló-pontossági kapu. Push-eseménynél nem értelmezett; base/head nélkül (--teljes) csak az állapot-kapu."""
+    if esemeny == 'push':
         return []
+    root = root or ROOT
     SP = _szamlalo_pontossag_modul()
     try:
-        talalatok = SP.ellenoriz(base_ref, head_ref, root)
-    except RuntimeError:
-        return []   # a ref nem oldható fel: nincs diff, nincs mit mérni (mint az E50)
-    return [Talalat('E51', szint, f, n, u) for szint, f, n, u in talalatok]
+        try:
+            talalatok = SP.ellenoriz(base_ref, head_ref, root)
+        except RuntimeError:
+            # a ref nem oldható fel (pl. a futtató önteszt ál-refjei): nincs diff, csak az állapot a munkafán
+            talalatok = SP.ellenoriz(None, None, root)
+    except SP.MeresHiba as hiba:
+        return [Talalat('E51', SZINT['E51'], SP.KAPU_MODOK, 0, 'a kapu módja nem olvasható: %s' % hiba)]
+    return [Talalat('E51', szint, f, n, u) for szint, f, n, u in talalatok if szint in (SP.HIBA, SP.FIGYELMEZTETES)]
+
+
+SZINT['E51'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E51')
+SZABALY_LEIRAS['E51'] = ('számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés '
+                         '(`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a '
+                         'teljesség a küszöb (0,8, n>=10) alatt HIBA; a nyitott ok 0-s számlálóval és a kész ok >0 vagy ismert '
+                         'helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a diffben a '
+                         'hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54)')
 
 
 # ---------------------------------------------------------------------------
