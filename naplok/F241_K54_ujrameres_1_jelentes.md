@@ -2,7 +2,7 @@
 
 **Első lelet:** a 25 okból bukó módban ma 5-ön lenne HIBA (a #1244-kor 9; a sece_homonim-döntés előtt 6), 1-en figyelmeztetés, 19-en jelzés. Mérés: `python eszkozok/szamlalo_pontossag.py --allapot` | scope=a munkafa 25 oka, a main 10d20e71d-n (a #1245 után) | forras=adat/hibaokok.tsv × adat/szamlalo_meresek.tsv × naplok/K54_meres/*.tsv | ts=2026-12-14.
 
-*Gazda: Opus 5.5; mérés: `szamlalo-ellenor` (Sonnet 5.5), négy, illetve öt párhuzamos alágens; lapgen nem futott. Ág `claude/f241-k54-ujrameres-1`. Az `adat/hibaokok.tsv`-hez nem nyúltam.*
+*Gazda: Opus 5.5; mérés: `szamlalo-ellenor` (Sonnet 5.5), négy, illetve öt párhuzamos alágens; lapgen nem futott. Ág `claude/f241-k54-ujrameres-1`. Az `adat/hibaokok.tsv`-ben csak a sece_homonim sora változott, a döntés után (lent).*
 
 ## Mérések
 | ok | mérés | eredmény |
