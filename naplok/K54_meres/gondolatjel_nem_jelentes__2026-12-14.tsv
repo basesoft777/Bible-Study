@@ -1,0 +1,6 @@
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/bdb_szakasz_hu.tsv	H1895|3	gondolatjel_nem_jelentes	NEM IGAZOLT	-	[JAVÍTVA-HELYES] ceff9d36d-n a gondolatjel_utani_glossza None és a végső glossza None: a „de a szöveg valószínűleg romlott” nem jut a lapra; a számláló 0 helyesen
+adat/bdb_szakasz_hu.tsv	H1854|7	gondolatjel_nem_jelentes	NEM IGAZOLT	-	[JAVÍTVA-HELYES] ceff9d36d-n a gondolatjeles ág None, a végső glossza „összezúzatik” (jelentés), a „… vö” töredék nincs a lapon
+adat/bdb_szakasz_hu.tsv	H1931|7	gondolatjel_nem_jelentes	NEM IGAZOLT	-	[JAVÍTVA-HELYES] ceff9d36d-n a gondolatjeles ág és a végső glossza is None: a versfordítás-töredék nem jut a lapra (igehely_fordites osztály, kapu a generátorban)
+adat/bdb_szakasz_hu.tsv	H2015|22	gondolatjel_nem_jelentes	NEM IGAZOLT	-	[JAVÍTVA-HELYES] ceff9d36d-n a gondolatjeles ág és a végső glossza is None: a „visszaható és nem átható” nem jut a lapra
+adat/bdb_szakasz_hu.tsv	K47 minta 74 N sor	gondolatjel_nem_jelentes	NEM IGAZOLT	-	[JAVÍTVA-HELYES] a régi sor aggregált, sor-azonosító nélkül; a 4 megnevezett hely mind javított, a többi N-sor kulcsa nem áll rendelkezésre; a számláló ma 0 (nyitott sor nem jelenik meg)
