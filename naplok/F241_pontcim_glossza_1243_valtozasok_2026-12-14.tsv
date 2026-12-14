@@ -1,0 +1,169 @@
+kulcs	nezet	jel	regi	uj	gepi	itelet	indok	forras
+H1869|BDB2009|Hiph'il/1/-	kibontott	Hiph'il 1		tapos, letipor, az ellenség csatában való letiprásáról	URESBOL			
+H1869|BDB2009|Hiph'il/1/-	osszegzes	Hiph'il 1	tapos, letipor	tapos, letipor, az ellenség csatában való letiprásáról	HOSSZABBODAS			
+H1869|BDB2009|Hiph'il/1/-	token	Hiph'il 1		tapos, letipor, az ellenség csatában való letiprásáról	URESBOL			
+H1869|BDB2009|Qal/1/-	kibontott	Qal 1		tapos, menetel, előmenetel, abszolút használatban	URESBOL			
+H1869|BDB2009|Qal/1/-	osszegzes	Qal 1		tapos, menetel, előmenetel, abszolút használatban	URESBOL			
+H1869|BDB2009|Qal/1/-	token	Qal 1		tapos, menetel, előmenetel, abszolút használatban	URESBOL			
+H1869|BDB2009|Qal/2/-	kibontott	Qal 2		rálép	URESBOL			
+H1869|BDB2009|Qal/2/-	osszegzes	Qal 2		rálép	URESBOL			
+H1869|BDB2009|Qal/2/-	token	Qal 2		rálép	URESBOL			
+H1869|BDB2009|Qal/3/-	kibontott	Qal 3		présben	URESBOL			
+H1869|BDB2009|Qal/3/-	osszegzes	Qal 3	tapos, menetel, előmenetel	présben	CSERE			
+H1869|BDB2009|Qal/3/-	token	Qal 3		présben	URESBOL			
+H2142|BDB2354|Hiph'il/1/-	kibontott	Hiph'il 1	egyes számú suffixummal	emlékeztetni, emlékezetébe idézni, a személy tárgyesetével	CSERE			
+H2142|BDB2354|Hiph'il/1/-	osszegzes	Hiph'il 1	egyes számú suffixummal	emlékeztetni, emlékezetébe idézni, a személy tárgyesetével	CSERE			
+H2142|BDB2354|Hiph'il/1/-	token	Hiph'il 1	egyes számú suffixummal	emlékeztetni, emlékezetébe idézni, a személy tárgyesetével	CSERE			
+H4191|BDB4561|Hiph'il/-/-	osszegzes	Hiph'il		megölni, halálra adni	URESBOL			
+H4191|BDB4561|Hiph'il/1/-	kibontott	Hiph'il 1		abszolút használatban	URESBOL			
+H4191|BDB4561|Hiph'il/1/-	osszegzes	Hiph'il 1		abszolút használatban	URESBOL			
+H4191|BDB4561|Hiph'il/1/-	token	Hiph'il 1		abszolút használatban	URESBOL			
+H4191|BDB4561|Qal/1/-	kibontott	Qal 1		meghalni, természetes vagy más okból	URESBOL_ARANY	javulas	arany: meghalni, természetes vagy más okból (H4191/4)	gepi
+H4191|BDB4561|Qal/1/-	token	Qal 1		meghalni, természetes vagy más okból	URESBOL_ARANY	javulas	arany: meghalni, természetes vagy más okból (H4191/4)	gepi
+H5221|BDB5192|Hiph'il/1/a	kibontott	Hiph'il 1.a		szó szerint	URESBOL			
+H5221|BDB5192|Hiph'il/1/a	osszegzes	Hiph'il 1.a	megütni	szó szerint	CSERE			
+H5221|BDB5192|Hiph'il/1/a	token	Hiph'il 1.a		szó szerint	URESBOL			
+H5221|BDB5192|Hoph'al/-/-	osszegzes	Hoph'al		megveretni	URESBOL			
+H5221|BDB5192|Hoph'al/1/-	kibontott	Hoph'al 1		ütést kapni	URESBOL			
+H5221|BDB5192|Hoph'al/1/-	osszegzes	Hoph'al 1		ütést kapni	URESBOL			
+H5221|BDB5192|Hoph'al/1/-	token	Hoph'al 1		ütést kapni	URESBOL			
+H5221|BDB5192|Hoph'al/2/-	kibontott	Hoph'al 2		megsebesíttetni	URESBOL			
+H5221|BDB5192|Hoph'al/2/-	osszegzes	Hoph'al 2	megveretni	megsebesíttetni	CSERE			
+H5221|BDB5192|Hoph'al/2/-	token	Hoph'al 2		megsebesíttetni	URESBOL			
+H5493|BDB5544|Qal/4/-	kibontott	Qal 4	abszolút használatban a vétek	véget érni	CSERE			
+H5493|BDB5544|Qal/4/-	osszegzes	Qal 4	abszolút használatban a vétek	véget érni	CSERE			
+H5493|BDB5544|Qal/4/-	token	Qal 4	abszolút használatban a vétek	véget érni	CSERE			
+H5750|BDB5855|-/1/-	kibontott	1		határozószóként	URESBOL			
+H5750|BDB5855|-/1/-	osszegzes	1		határozószóként	URESBOL			
+H5750|BDB5855|-/1/-	token	1		határozószóként	URESBOL			
+H5922|BDB9768|-/1/a	kibontott	1.a		on	URESBOL			
+H5922|BDB9768|-/1/a	osszegzes	1.a	-on	on	ROVIDULES			
+H5922|BDB9768|-/1/a	token	1.a		on	URESBOL			
+H5927|BDB6068|Hoph'al/2/-	kibontott	Hoph'al 2	felvétetni valamibe, bevezettetni valamibe	felvétetni valamibe, bevezettetni valamibe, 3. hímnemű egyes szám	HOSSZABBODAS			
+H5927|BDB6068|Hoph'al/2/-	osszegzes	Hoph'al 2	felvétetni valamibe, bevezettetni valamibe	felvétetni valamibe, bevezettetni valamibe, 3. hímnemű egyes szám	HOSSZABBODAS			
+H5927|BDB6068|Hoph'al/2/-	token	Hoph'al 2	felvétetni valamibe, bevezettetni valamibe	felvétetni valamibe, bevezettetni valamibe, 3. hímnemű egyes szám	HOSSZABBODAS			
+H5927|BDB6068|Hoph'al/3/-	osszegzes	Hoph'al 3	bemutattatni		URESRE			
+H7126|BDB7558|Pi'el/-/-	osszegzes	Pi'el		közeledtetni, közel hozni	URESBOL			
+H7126|BDB7558|Pi'el/1/-	kibontott	Pi'el 1		térben, a dolog tárgyesetével +	URESBOL			
+H7126|BDB7558|Pi'el/1/-	osszegzes	Pi'el 1		térben, a dolog tárgyesetével +	URESBOL			
+H7126|BDB7558|Pi'el/1/-	token	Pi'el 1		térben, a dolog tárgyesetével +	URESBOL			
+H7126|BDB7558|Pi'el/2/-	kibontott	Pi'el 2		időben	URESBOL			
+H7126|BDB7558|Pi'el/2/-	osszegzes	Pi'el 2	közeledtetni, közel hozni	időben	CSERE			
+H7126|BDB7558|Pi'el/2/-	token	Pi'el 2		időben	URESBOL			
+H7592|BDB8367|Qal/1/a	kibontott	Qal 1.a		kér, valamit	URESBOL			
+H7592|BDB8367|Qal/1/a	token	Qal 1.a		kér, valamit	URESBOL			
+H7646|BDB8152|Hiph'il/1/a	kibontott	Hiph'il 1.a		kielégít	URESBOL			
+H7646|BDB8152|Hiph'il/1/a	osszegzes	Hiph'il 1.a		kielégít	URESBOL			
+H7646|BDB8152|Hiph'il/1/a	token	Hiph'il 1.a		kielégít	URESBOL			
+H7760|*|*	HIBA		BemenetHiba: B78: sor 1377 (BDB H7760 4): a hibás alak a forrásszövegben 0-szer áll (pontosan egyszer kell): '5Móz 45:7' — a javítósor elavult (a forrás változott) vagy nem egyértelmű		HIBA			
+H7760|BDB8185|Hiph'il/-/-	kibontott	Hiph'il			KULCS_CSAK_UJ			
+H7760|BDB8185|Hiph'il/-/-	osszegzes	Hiph'il			KULCS_CSAK_UJ			
+H7760|BDB8185|Hiph'il/-/-	token	Hiph'il			KULCS_CSAK_UJ			
+H7760|BDB8185|Hoph'al/-/-	kibontott	Hoph'al			KULCS_CSAK_UJ			
+H7760|BDB8185|Hoph'al/-/-	osszegzes	Hoph'al			KULCS_CSAK_UJ			
+H7760|BDB8185|Hoph'al/-/-	token	Hoph'al			KULCS_CSAK_UJ			
+H7760|BDB8185|Pi'el/-/-	kibontott	Pi'el		kijelölni, megállapítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Pi'el/-/-	osszegzes	Pi'el		kijelölni, megállapítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Pi'el/-/-	token	Pi'el		kijelölni, megállapítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/-/-	kibontott	Qal			KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/-/-	osszegzes	Qal		tenni, állítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/-/-	token	Qal			KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/a	kibontott	Qal 1.a		tenni, állítani valahová	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/a	osszegzes	Qal 1.a		tenni, állítani valahová	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/a	token	Qal 1.a		tenni, állítani valahová	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/b	kibontott	Qal 1.b		valamit valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/b	osszegzes	Qal 1.b		valamit valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/b	token	Qal 1.b		valamit valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/c	kibontott	Qal 1.c		tenni, rakni, állítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/c	osszegzes	Qal 1.c		tenni, rakni, állítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/c	token	Qal 1.c		tenni, rakni, állítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/d	kibontott	Qal 1.d		tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/d	osszegzes	Qal 1.d		tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/1/d	token	Qal 1.d		tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/-	kibontott	Qal 2		állítani, irányítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/-	osszegzes	Qal 2		állítani, irányítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/-	token	Qal 2		állítani, irányítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/a	kibontott	Qal 2.a		kardot valaki ellen	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/a	osszegzes	Qal 2.a		kardot valaki ellen	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/a	token	Qal 2.a		kardot valaki ellen	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/b	kibontott	Qal 2.b		az elmét) valami felé irányítani, figyelni valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/b	osszegzes	Qal 2.b		az elmét) valami felé irányítani, figyelni valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/b	token	Qal 2.b		az elmét) valami felé irányítani, figyelni valamire	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/c	kibontott	Qal 2.c		arcot	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/c	osszegzes	Qal 2.c		arcot	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/2/c	token	Qal 2.c		arcot	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/a	kibontott	Qal 3.a		elrendelni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/a	osszegzes	Qal 3.a		elrendelni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/a	token	Qal 3.a		elrendelni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/b	kibontott	Qal 3.b		törvényt, rendelkezést szabni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/b	osszegzes	Qal 3.b		törvényt, rendelkezést szabni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/b	token	Qal 3.b		törvényt, rendelkezést szabni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/c	kibontott	Qal 3.c		alapítani népet	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/c	osszegzes	Qal 3.c		alapítani népet	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/c	token	Qal 3.c		alapítani népet	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/d	kibontott	Qal 3.d		kinevezni, megtenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/d	osszegzes	Qal 3.d		kinevezni, megtenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/d	token	Qal 3.d		kinevezni, megtenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/e	kibontott	Qal 3.e		tenni, alkotni, valamivé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/e	osszegzes	Qal 3.e		tenni, alkotni, valamivé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/e	token	Qal 3.e		tenni, alkotni, valamivé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/f	kibontott	Qal 3.f		megszabni, meghatározni, kijelölni, határokat	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/f	osszegzes	Qal 3.f		megszabni, meghatározni, kijelölni, határokat	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/3/f	token	Qal 3.f		megszabni, meghatározni, kijelölni, határokat	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/a	kibontott	Qal 4.a		állítani, felállítani őrhelyre stb., a személy tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/a	osszegzes	Qal 4.a		állítani, felállítani őrhelyre stb., a személy tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/a	token	Qal 4.a		állítani, felállítani őrhelyre stb., a személy tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/b	kibontott	Qal 4.b		a helyére tenni szent kenyeret, kardot, rudakat, reteszeket…	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/b	osszegzes	Qal 4.b		a helyére tenni szent kenyeret, kardot, rudakat, reteszeket…	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/b	token	Qal 4.b		a helyére tenni szent kenyeret, kardot, rudakat, reteszeket…	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/c	kibontott	Qal 4.c		oltárokat felállítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/c	osszegzes	Qal 4.c		oltárokat felállítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/c	token	Qal 4.c		oltárokat felállítani	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/d	kibontott	Qal 4.d		ültetni, búzát	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/d	osszegzes	Qal 4.d		ültetni, búzát	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/d	token	Qal 4.d		ültetni, búzát	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/e	kibontott	Qal 4.e		merevvé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/e	osszegzes	Qal 4.e		merevvé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/4/e	token	Qal 4.e		merevvé tenni	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/a	kibontott	Qal 5.a		egy dolgot vagy személyt	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/a	osszegzes	Qal 5.a		egy dolgot vagy személyt	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/a	token	Qal 5.a		egy dolgot vagy személyt	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/b	kibontott	Qal 5.b		tenni, alkotni, 2 tárgyesettel	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/b	osszegzes	Qal 5.b		tenni, alkotni, 2 tárgyesettel	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/b	token	Qal 5.b		tenni, alkotni, 2 tárgyesettel	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/c	kibontott	Qal 5.c		véghezvinni, megvalósítani, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/c	osszegzes	Qal 5.c		véghezvinni, megvalósítani, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/c	token	Qal 5.c		véghezvinni, megvalósítani, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/d	kibontott	Qal 5.d		kirendelni, adni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/d	osszegzes	Qal 5.d		kirendelni, adni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|Qal/5/d	token	Qal 5.d		kirendelni, adni, a dolog tárgyesetével	KULCS_CSAK_UJ			
+H7760|BDB8185|fej	fej	fej		tenni, helyezni, állítani	KULCS_CSAK_UJ			
+H7760|BDB8189|fej	fej	fej		a balszerencse jele, komor tekintet	KULCS_CSAK_UJ			
+H7760|BDB9915|Hithpe'el/-/-	kibontott	Hithpe'el		tétetni	KULCS_CSAK_UJ			
+H7760|BDB9915|Hithpe'el/-/-	osszegzes	Hithpe'el		tétetni	KULCS_CSAK_UJ			
+H7760|BDB9915|Hithpe'el/-/-	token	Hithpe'el		tétetni	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/-/-	kibontott	Pe'al			KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/-/-	osszegzes	Pe'al			KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/-/-	token	Pe'al			KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/1/-	kibontott	Pe'al 1		tenni	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/1/-	osszegzes	Pe'al 1		tenni	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/1/-	token	Pe'al 1		tenni	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/2/-	kibontott	Pe'al 2		adni, kijelölni valakinek a nevét	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/2/-	osszegzes	Pe'al 2		adni, kijelölni valakinek a nevét	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/2/-	token	Pe'al 2		adni, kijelölni valakinek a nevét	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/3/-	kibontott	Pe'al 3		ráirányítani	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/3/-	osszegzes	Pe'al 3		ráirányítani	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'al/3/-	token	Pe'al 3		ráirányítani	KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'il/-/-	kibontott	Pe'il			KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'il/-/-	osszegzes	Pe'il			KULCS_CSAK_UJ			
+H7760|BDB9915|Pe'il/-/-	token	Pe'il			KULCS_CSAK_UJ			
+H7760|BDB9915|fej	fej	fej		tenni, csinálni	KULCS_CSAK_UJ			
+H7911|BDB8660|Qal/-/-	osszegzes	Qal		elfelejt	URESBOL			
+H7911|BDB8660|Qal/1/-	kibontott	Qal 1		alany ember	URESBOL			
+H7911|BDB8660|Qal/1/-	osszegzes	Qal 1	elfelejt	alany ember	CSERE			
+H7911|BDB8660|Qal/1/-	token	Qal 1		alany ember	URESBOL			
+H7931|BDB8675|Pi'el/1/-	kibontott	Pi'el 1		letelepít, megalapít	URESBOL			
+H7931|BDB8675|Pi'el/1/-	token	Pi'el 1		letelepít, megalapít	URESBOL			
+H8354|BDB9072|Qal/1/a	kibontott	Qal 1.a		emberről	URESBOL			
+H8354|BDB9072|Qal/1/a	osszegzes	Qal 1.a	inni vizet, bort stb	emberről	CSERE			
+H8354|BDB9072|Qal/1/a	token	Qal 1.a		emberről	URESBOL			
