@@ -4,7 +4,7 @@
 
 **Alap** (a szerkesztő, 2026-12-14, szó szerint): „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”
 
-**Mérce és besorolás.** A kiadás-első mérce a hat küszöbös lap látható hibamentessége (a szerkesztő: „nem ezt irtam! a küszöbös lapok a mérce”). A tételek ezen kívül esnek, ezért halasztottak, nem elvetettek. Minden tétel: nyitott, javítandó (kivéve f, ötlet, és k, jóváhagyott munka). Helyőrzők: `N-F241ka` … `N-F241kk` (`nyitott/uj/claude-f241-kiadas-utani-tetelek.md`).
+**Mérce és besorolás.** A kiadás-első mérce a hat küszöbös lap látható hibamentessége (a szerkesztő: „nem ezt irtam! a küszöbös lapok a mérce”). A tételek ezen kívül esnek, ezért halasztottak, nem elvetettek. Minden tétel: nyitott, javítandó (kivéve f, ötlet, és k, jóváhagyott munka). Helyőrzők: `N304` … `N314` (`nyitott/uj/claude-f241-kiadas-utani-tetelek.md`).
 
 A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálva. A „#1243” a `claude/f241-hu-illeszt-szemelyjel` ág; a két D20-felmérés a mainen még nincs, olvasás: `git show origin/claude/f241-hu-illeszt-szemelyjel:<út>`.
 
