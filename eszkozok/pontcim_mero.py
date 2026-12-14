@@ -417,6 +417,9 @@ def lapi_main(a, ap):
                 if not s.startswith('#'):
                     break
                 megjegyzes.append(s.rstrip('\n'))
+    # a nem összevetett nézetek meglévő sorai érintetlenül maradnak (a szűkebb `--nezetek` nem veszít ítéletet)
+    megtartott = [r for r in meglevo if r[1] not in kozos]
+    meglevo = [r for r in meglevo if r[1] in kozos]
     valt, megorzott, elavult = osszevet(alap, uj, itelet(), egyseg_sorok(), meglevo)
     rossz = ervenytelen_itelet(valt)
     if rossz:
@@ -428,7 +431,7 @@ def lapi_main(a, ap):
         for m in megjegyzes:
             f.write(m + '\n')
         f.write('\t'.join(VALT_FEJLEC) + '\n')
-        for r in valt:
+        for r in sorted(valt + megtartott, key=lambda r: (r[0], r[1])):
             f.write('\t'.join(szokoz(x) for x in r) + '\n')
     if letezett:
         print('megorzott=%d' % megorzott)
@@ -437,6 +440,10 @@ def lapi_main(a, ap):
     for elotag, szoveg in osszegzo_sorok(valt, [n for n in NEZETEK if n in kozos]):
         print(elotag + szoveg)
     if a.kapu:
+        if hibas_db or n_alap != n_uj:
+            print('KAPU: a mérés nem teljes (hibás Strong: %d; csak az egyik oldalon mért nézet: %s)'
+                  % (hibas_db, ','.join(sorted(n_alap ^ n_uj)) or '-'))
+            return 1
         rossz = kapu_hibak(valt)
         if rossz:
             print('KAPU: %d ítélet nélküli vagy romlás sor (legfeljebb 50):' % len(rossz))

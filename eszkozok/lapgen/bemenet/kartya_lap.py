@@ -385,10 +385,14 @@ _PONTCIM_REGI_KIMENET_KIVETEL = {
     ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
     ('BDB7586', 'Qal/-/-'): '',  # H7139
     ('BDB4540', '-/2/c'): '',  # H8548
+    ('BDB3702', 'Qal/-/-'): '',  # H3369: a felsorolás-első „-ról” alany a hosszú következő tag miatt a szabálynak nem látszik
+    ('BDB2106', '-/8/-'): 'és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…',  # H3076: a személy egyetlen azonosítása (a független ellenőr 2. köre; nem versfordítás)
 }
 
 # Ugyanez a kibontott szakasz címére (`_kibontott_cim`): a régi kimenet áll, ahol az új romlás-ítéletű.
 _PONTCIM_REGI_CIM_KIVETEL = {
+    ('BDB2106', '-/8/-'): 'és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…',  # H3076 (mint az összegzésen)
+    ('BDB4792', "Niph'al/4/-"): 'a sorvadásról',  # H4743 (egy mérce az összegzéssel; a független ellenőr 2. köre)
     ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
     ('BDB4575', '-/2/-'): 'talán átvitt értelemben gyűjtőnévi, kevert népességről',  # H4464 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
     ('BDB7182', '-/2/-'): 'valószínűleg Jabboktól délre',  # H4709 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
@@ -529,10 +533,11 @@ def _pelda_farok_le(g, hu):
     return eleje.strip(' ,') or g
 
 
-# a következő felsorolástag „-ról/-ről” szóval nyílik (legfeljebb két előtag-szóval, a héber jelöléssel: „, országról vagy
+# a következő felsorolástag „-ról/-ről” szóval zárul (legfeljebb két előtag-szóval; a hosszabb tagot a szabály nem
+# választja el a más szerkezetű folytatástól: „tárgy a fürjek a tengerről”, H1468 — a H3369 ezért név szerinti kivétel, a héber jelöléssel: „, országról vagy
 # nemzetről”, „; felszakadt, régi tömlőkről”, „; a ׳י -ról”); a névmás („arról, aki”) és az igehely („a 26:17-ről”) nem
 _ROL_TAG = re.compile(r'[,;]\s*(?:[^\s,;]+\s+){0,2}-?(?!(?:arról|erről|amiről|akiről)\b)[^\W\d_]*(?:ról|ről)\b')
-_ROL_MEGSZORITO = re.compile(r'(?:mindig|főleg|különösen|gyakran|többnyire|rendszerint|csak)\b')
+_ROL_MEGSZORITO = re.compile(r'(?:mindig|főleg|főként|különösen|gyakran|többnyire|rendszerint|csak)\b')
 
 
 def _rol_felsorolas_le(g, hu):

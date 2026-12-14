@@ -162,9 +162,10 @@ def _zarojelben_van(szoveg, poz):
 _GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|(?!l\.)[a-z]\.)\s+)*(?=[a-záéíóöőúüű]|-[a-záéíóöőúüű])')   # az „l.” (lásd) utalás, nem szakaszbetű (code-review 2.: „— l. még …” → „még”)
 _GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d\u0590-\ufb4f])|\s[—–]\s|\s\+|[\u0590-\ufb4f]|\d|'
                      r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
-_GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'főleg', 'többnyire', 'tárgya',
-                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'néha'))   # a „mindig …”, „gyakran …” megszorítás marad (lapi mérés: H5545, H5137, H4784)
-_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő)|,\s*(?:mindig|gyakran))+$')
+_GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'tárgya',
+                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'néha'))   # a „mindig …”, „gyakran …”, „többnyire …”, „főleg …” megszorítás marad (lapi mérés: H5545, H5137, H4784,
+                                    # H4185; a független ellenőr 2. köre)
+_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő)|,\s*(?:mindig|gyakran|többnyire|főleg|főként))+$')
 _GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
                            'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé', 'mai'))   # „mai Beit …”: helynév-azonosítás (H1032/5)
 

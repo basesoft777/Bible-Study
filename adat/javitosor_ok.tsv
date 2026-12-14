@@ -562,7 +562,11 @@ eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8156|-/2/
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8443|-/4/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7586|Qal/-/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4540|-/2/c	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB3702|Qal/-/-	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB2106|-/8/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB8443|-/4/-	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB2106|-/8/-	pontcim
+eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB4792|Niph'al/4/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB4575|-/2/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB7182|-/2/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB5390|-/4/-	pontcim
