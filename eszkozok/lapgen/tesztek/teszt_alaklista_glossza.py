@@ -320,6 +320,22 @@ class PontcimLapiMeres(unittest.TestCase):
         hu = 'Hithpalpel imperfectum יִתְלֹנָ֑ן Jób 39:28 lakik, megmarad, a sasról; átvitt értelemben שַׁדַּי בְּצֵל Zsolt 91:1 arról, aki bízik'
         self.assertEqual(KL._rol_felsorolas_le('lakik, megmarad, a sasról', hu), 'lakik, megmarad, a sasról')
 
+    def test_rol_fo_ag_ore(self):    # a fő ági vágás őre: a maradék nem lehet használati/nyelvtani jelző, a levágott tag nem magyarázat
+        hu = 'Qal 5 Átvitten, mély álomról Péld 19:15; a halálról Zsolt 13:4'
+        self.assertEqual(KL._rol_fo_ag_vagas('Átvitten, mély álomról', hu), 'Átvitten, mély álomról')
+        hu = '2.b átvitt értelemben, Júda bálványimádásáról Jer 2:21; Izráelről Ez 17:5'
+        self.assertEqual(KL._rol_fo_ag_vagas('átvitt értelemben, Júda bálványimádásáról', hu), 'átvitt értelemben, Júda bálványimádásáról')
+        hu = 'Qal 1 d hallani valamiről, valakiről 1Móz 14:14; a hírről 2Sám 13:21'
+        self.assertEqual(KL._rol_fo_ag_vagas('hallani valamiről, valakiről', hu), 'hallani valamiről, valakiről')
+
+    def test_rol_felsorolas_a_fo_agon_is(self):    # H8074 BDB8796 Qal/1: a közös utószűrő (fő ág, kibontott cím, token) is leveszi
+        hu = ('1 elpusztul, Támárról 2Sám 13:20 (azaz megfosztatott, vagy elhagyatott; mások megrémült), személyről másutt késői JSir 1:16; '
+              'שֹׁמֵמָה נְתָנַנִי 1:13; — rendszerint országról, stb.')
+        self.assertEqual(KL._bdb_utoszuro('elpusztul, Támárról', hu), 'elpusztul')
+        # ellenpélda: egyetlen használati tag marad (H3885/12)
+        hu = 'Hithpalpel imperfectum יִתְלֹנָ֑ן Jób 39:28 lakik, megmarad, a sasról; átvitt értelemben שַׁדַּי בְּצֵל Zsolt 91:1 arról, aki bízik'
+        self.assertEqual(KL._bdb_utoszuro('lakik, megmarad, a sasról', hu), 'lakik, megmarad, a sasról')
+
     def test_kibontott_cim_utoszuro(self):    # K3: a kibontott cím a jelentések rendjével azonos utószűrőn megy át
         self.assertIsNone(KL._bdb_utoszuro('a városnak 100 marad', 'Qal — a városnak 100 marad Ámós 5:3'))
         self.assertEqual(KL._bdb_utoszuro('élelemnek leölik (alany állat)', 'Niph`al — élelemnek leölik (alany állat) 1Kir 1:9'),

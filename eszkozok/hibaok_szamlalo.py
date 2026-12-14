@@ -55,6 +55,7 @@ OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
 OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
+OK_BDB_GLOSSZA_ELSO_ALANY = 'BDB-GLOSSZA-ELSO-ALANY'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -988,6 +989,20 @@ def szamol_s9_usz_egyelemu(gyoker=None):
     return len(hianyzo), lap_db, hianyzo[:3]
 
 
+def szamol_bdb_glossza_elso_alany():
+    """BDB-GLOSSZA-ELSO-ALANY (F241-D20, DT-F241pb): a lap BDB-összegzésének (`pontcim_mero.lapi_szamol`, a lap saját bemenete
+    és hívása) azon egységei, amelyek glosszája a felsorolás első „-ról/-ről” használati alanyával zárul (a forrásban utána újabb
+    „-ról/-ről” tag áll: `kartya_lap._rol_felsorolas_le` felismerése). A felismerés a szabály maga; a generátor fő ági őre
+    (`_rol_fo_ag_vagas`) a tartalomvesztő vágást nem engedi, ezek a sorok nyitottak maradnak (név szerint)."""
+    sys.path.insert(0, ESZKOZOK)
+    import pontcim_mero
+    from lapgen.bemenet import kartya_lap
+    ki, _hibas = pontcim_mero.lapi_szamol(nezetek=('osszegzes',))
+    hibak = sorted('%s: %s' % (k[0], v[1]) for k, v in ki.items()
+                   if k[1] == 'osszegzes' and v[1] and kartya_lap._rol_felsorolas_le(v[1], v[2]) != v[1])
+    return len(hibak), None, hibak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -1002,6 +1017,7 @@ REGISZTER = {
     OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
     OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
+    OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
 }
 
 
