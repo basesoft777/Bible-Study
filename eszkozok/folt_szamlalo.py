@@ -304,13 +304,10 @@ def heber_ismeretlen(t, alakok):
     return not (t[0] in ELOTAGOK and t[1:] in alakok)
 
 
-def heber_forditott_parok(hu, parok):
-    """A magyar szövegben szóközzel szomszédos két héber egység, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
-    Egység: a maqaffal (U+05BE) összekötött szavak sora (`אֶת־נֶפֶשׁ`); a fordított futamban az egység belső sorrendje
-    megmarad, ezért a próba a két egység határán: fordított = (B utolsó, A első) a Maculában, álló = (A utolsó, B első)
-    nem (független ellenőrzés, 2026-12-12: e nélkül 8 valódi maqafos futam tűnt el, pl. G1909 sz8 `עַל־פִּי יָקוּם`).
-    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért a két egység közti
-    szakasz kizárólag szóköz lehet. Kimenet: (A utolsó, B első) párok."""
+def heber_futamok(hu):
+    """A szöveg héber futamai: a szóközzel (kizárólag szóközzel) elválasztott héber egységek sorozatai, futamonként egy
+    egységlista; az egység a maqaffal (U+05BE) összekötött szavak sora, mássalhangzós alakban, ` `-ra nem bontva:
+    `(token, ...)`. Az 1 egységből álló futam is szerepel (a `heber_forditott_parok` ezen halad végig)."""
     egysegek = []
     for m in HEBER_RX.finditer(hu):
         t = massalhangzo(nfc(m.group(0)))
@@ -319,30 +316,157 @@ def heber_forditott_parok(hu, parok):
             egysegek[-1][2] = m.end()
         else:
             egysegek.append([[t], m.start(), m.end()])
+    futamok = []
+    elozo_vege = None
+    for toks, kezd, vege in egysegek:
+        if futamok and elozo_vege != kezd and hu[elozo_vege:kezd].strip(' \u00a0\t') == '':
+            futamok[-1].append((tuple(toks), kezd, vege))
+        else:
+            futamok.append([(tuple(toks), kezd, vege)])
+        elozo_vege = vege
+    return futamok
+
+
+def futam_alak(futam):
+    """Egy futam (`heber_futamok` eleme) szóközzel elválasztott mássalhangzós alakja; az egységen belüli maqaf marad."""
+    return ' '.join('\u05be'.join(toks) for toks, _k, _v in futam)
+
+
+def heber_nyers_sorrendu_futamok(hu, nyers):
+    """A magyar szöveg ≥2 egységes héber futamai, amelyek betűre egyeznek a nyers angol szakasz egy futamával: a nyers
+    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a B78 és a normalizáló nem fordította meg). A palindrom
+    futam (az egységek sorrendje megfordítva is ugyanaz: `יום יום`) kimarad, mert a sorrend belőle nem dönthető el.
+    Kimenet: a futam alakja (`futam_alak`), előfordulásonként."""
+    nyers_alakok = {futam_alak(f) for f in heber_futamok(nyers) if len(f) >= 2}
     ki = []
-    for (a, _s1, e1), (b, s2, _e2) in zip(egysegek, egysegek[1:]):
-        if e1 != s2 and hu[e1:s2].strip(' \u00a0\t') == '' and (b[-1], a[0]) in parok and (a[-1], b[0]) not in parok:
-            ki.append((a[-1], b[0]))
+    for f in heber_futamok(hu):
+        if len(f) < 2:
+            continue
+        egysegek = [toks for toks, _k, _v in f]
+        if egysegek == egysegek[::-1]:
+            continue
+        if futam_alak(f) in nyers_alakok:
+            ki.append(futam_alak(f))
+    return ki
+
+
+def heber_forditott_parok(hu, parok, kizart=frozenset()):
+    """A magyar szövegben szóközzel szomszédos két héber egység, amelynek fordított sorrendjét a Macula ismeri, az állót nem.
+    Egység: a maqaffal (U+05BE) összekötött szavak sora (`אֶת־נֶפֶשׁ`); a fordított futamban az egység belső sorrendje
+    megmarad, ezért a próba a két egység határán: fordított = (B utolsó, A első) a Maculában, álló = (A utolsó, B első)
+    nem (független ellenőrzés, 2026-12-12: e nélkül 8 valódi maqafos futam tűnt el, pl. G1909 sz8 `עַל־פִּי יָקוּם`).
+    B-jegyzet P1: a felsorolás, vessző vagy közbeékelt szó nem szomszédság (a sorrend szabad), ezért a két egység közti
+    szakasz kizárólag szóköz lehet. Kimenet: (A utolsó, B első) párok. `kizart`: futamalakok (`futam_alak`), amelyeknek a
+    párjait nem vizsgálja (a nyers sorrendű futamot a `futam` részmérés számolja, T1)."""
+    ki = []
+    for f in heber_futamok(hu):
+        if len(f) < 2 or futam_alak(f) in kizart:
+            continue
+        for (a, _s1, _e1), (b, _s2, _e2) in zip(f, f[1:]):
+            if (b[-1], a[0]) in parok and (a[-1], b[0]) not in parok:
+                ki.append((a[-1], b[0]))
+    return ki
+
+
+OCR_ITELET_FEJLEC = ['kulcs', 'itelet', 'osztaly', 'indoklas', 'dontes_ref', 'proveniencia']
+OCR_ITELETEK = ('nem_hiba', 'nem_eldontheto')
+OCR_OSZTALYOK = ('aramai_targumi', 'rabbinikus', 'binjan_idezo', 'plene_defektiv', 'nem_hasznalt_gyok', 'tulajdonnev', 'nincs')
+
+
+def thayer_ocr_itelet(gy):
+    """Az ítélettábla (`adat/thayer_ocr_itelet.tsv`, SEMA 2.100): {kulcs `strong|sz|alak`: (ítélet, osztály)}. Szigorú: hibás
+    fejléc, mezőszám, kulcs, ítélet, osztály (a `nincs` osztály csak a `nem_eldontheto` soré), üres indoklás/döntés-hivatkozás,
+    hibás proveniencia és ismétlődő kulcs ValueError. A tábla előtti fán {}."""
+    ut = os.path.join(gy, 'adat', 'thayer_ocr_itelet.tsv')
+    if not os.path.isfile(ut):
+        return {}
+    sorok = tsv(ut)
+    if not sorok or sorok[0] != OCR_ITELET_FEJLEC:
+        raise ValueError('thayer_ocr_itelet.tsv: a fejléc nem %s' % '\t'.join(OCR_ITELET_FEJLEC))
+    ki = {}
+    for i, s in enumerate(sorok[1:], 2):
+        if len(s) != len(OCR_ITELET_FEJLEC):
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: %d mező (kell %d)' % (i, len(s), len(OCR_ITELET_FEJLEC)))
+        kulcs, itelet, osztaly, indok, dref, prov = s
+        if not re.match(r'^G\d{4}\|sz\d+\|\S(.*\S)?$', kulcs):
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: hibás kulcs %r' % (i, kulcs))
+        if itelet not in OCR_ITELETEK:
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: hibás ítélet %r' % (i, itelet))
+        if osztaly not in OCR_OSZTALYOK or (itelet == 'nem_hiba' and osztaly == 'nincs'):
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: hibás osztály %r (ítélet: %s)' % (i, osztaly, itelet))
+        if not indok.strip() or not dref.strip():
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: üres indoklás vagy döntés-hivatkozás' % i)
+        if prov != 'manual' and not prov.startswith('scope='):
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: hibás proveniencia' % i)
+        if kulcs in ki:
+            raise ValueError('thayer_ocr_itelet.tsv, %d. adatsor: ismétlődő kulcs %s' % (i, kulcs))
+        ki[kulcs] = (itelet, osztaly)
+    return ki
+
+
+def angol_betujavitott(jav, kulcs, angol):
+    """A nyers angol szakasz a B78 egyetlen héber tokenes (betű-OCR) cseréivel: a futam-összevetés így akkor is a nyers
+    sorrendet látja, ha a magyar szöveg egyik szavát a B78 már kijavította (G0918: `טָלְמַי בַּר` → `תַּלְמַי בַּר`). A
+    többszavas (sorrendfordító) cserék nem kerülnek át: azok a futam sorrendjét változtatnák."""
+    for hibas, javitott in jav.get(('Thayer',) + tuple(kulcs), ()):
+        if re.fullmatch(HEBER_RX.pattern, hibas) and angol.count(hibas) == 1:
+            angol = angol.replace(hibas, javitott)
+    return angol
+
+
+def thayer_ocr_nyers_talalatok(gy):
+    """A THAYER-FORRAS-OCR nyers találatai az ítélettábla nélkül, `szakasz: típus alak` sorokban. Részmérések: ismeretlen
+    héber szóalak (Macula-ban nincs), nyers sorrendű futam (`futam`, T1), fordított pár (a nem nyers sorrendű futamokon),
+    német „fi” a „fl” helyett."""
+    alakok, parok = _macula_heber(gy)
+    angol = thayer_angol(gy)
+    jav = b78(gy)
+    ki = []
+    for k, hu in thayer_hu(gy).items():
+        for t in [massalhangzo(t) for t in _heber_tokenek(hu)]:
+            if heber_ismeretlen(t, alakok):
+                ki.append('%s %s: ismeretlen %s' % (k[0], k[1], t))
+        nyers = heber_nyers_sorrendu_futamok(hu, angol_betujavitott(jav, k, angol.get(k, '')))
+        for futam in nyers:
+            ki.append('%s %s: futam %s' % (k[0], k[1], futam))
+        for x, y in heber_forditott_parok(hu, parok, frozenset(nyers)):
+            ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
+        for m in re.finditer(r'német ([^)]*)', hu):
+            for t in re.findall(r'[A-ZÄÖÜ][a-zäöüß]*fi[uü][a-zäöüß]*', m.group(1)):
+                ki.append('%s %s: %s' % (k[0], k[1], t))
+    return ki
+
+
+def thayer_ocr_kulcs(talalat):
+    """A találatsor ítélettábla-kulcsa: `strong|sz|alak` (az alak a típusszó után áll; típus nélküli sornál a teljes szöveg)."""
+    m = re.match(r'^(G\d{4}) (sz\d+): (?:ismeretlen |futam |fordított )?(.*)$', talalat)
+    return '%s|%s|%s' % m.groups() if m else talalat
+
+
+def thayer_ocr_jeloltek(gy):
+    """(találat, állapot) párok: állapot None (hiba), 'NEM_HIBA' vagy 'NYITOTT' (az ítélettábla `nem_hiba`, ill.
+    `nem_eldontheto` sora; a kulcs minden azonos alakú előfordulásra érvényes)."""
+    itelet = thayer_ocr_itelet(gy)
+    ki = []
+    for t in thayer_ocr_nyers_talalatok(gy):
+        i = itelet.get(thayer_ocr_kulcs(t))
+        ki.append((t, {'nem_hiba': 'NEM_HIBA', 'nem_eldontheto': 'NYITOTT'}.get(i[0]) if i else None))
     return ki
 
 
 def ok_thayer_forras_ocr(gy):
     """A digitális Thayer-forrás OCR- és írásirány-hibája, amely a magyar szövegbe is átment: héber szó, amely a Macula
     héber szóalakjai és lemmái között nem áll (כְּלָלָה a קְלָלָה helyett); két szomszédos héber szó fordított sorrendben
-    (a Macula a fordított párt ismeri, az állót nem: „יְהוָה בְּשֵׁם קָרָא”); német szó „fl” helyett „fi”-vel
-    („Verfiuchung”)."""
-    alakok, parok = _macula_heber(gy)
-    ki = []
-    for k, hu in thayer_hu(gy).items():
-        for t in [massalhangzo(t) for t in _heber_tokenek(hu)]:
-            if heber_ismeretlen(t, alakok):
-                ki.append('%s %s: ismeretlen %s' % (k[0], k[1], t))
-        for x, y in heber_forditott_parok(hu, parok):
-            ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
-        for m in re.finditer(r'német ([^)]*)', hu):
-            for t in re.findall(r'[A-ZÄÖÜ][a-zäöüß]*fi[uü][a-zäöüß]*', m.group(1)):
-                ki.append('%s %s: %s' % (k[0], k[1], t))
-    return ki
+    (a Macula a fordított párt ismeri, az állót nem: „יְהוָה בְּשֵׁם קָרָא”); ≥2 szavas héber futam, amely betűre
+    egyezik a nyers angol szakasz futamával, vagyis a forrás vizuális (fordított) sorrendje a magyarban megmaradt (`futam`);
+    német szó „fl” helyett „fi”-vel („Verfiuchung”). Nem számít: az ítélettábla (`adat/thayer_ocr_itelet.tsv`, SEMA 2.100)
+    `nem_hiba` sora; a `nem_eldontheto` sor a `nyitott` sorban áll (`nyitott_thayer_forras_ocr`)."""
+    return [t for t, ok in thayer_ocr_jeloltek(gy) if ok is None]
+
+
+def nyitott_thayer_forras_ocr(gy):
+    """A `nem_eldontheto` ítéletű THAYER-FORRAS-OCR találatok név szerint (nem hiba és nem nulla, külön sor)."""
+    return [t for t, ok in thayer_ocr_jeloltek(gy) if ok == 'NYITOTT']
 
 
 NEVEK = ('Aeschylus', 'Euripides', 'Sophocles', 'Herodotus', 'Thucydides', 'Xenophon', 'Plutarch', 'Aristotle',
@@ -612,7 +736,8 @@ def kivetel_szetvalaszt(talalat, kulcsok):
 
 
 # Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tma).
-NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere, 'BDB-KONYVFELOLDAS': nyitott_bdb_konyvfeloldas}
+NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere, 'BDB-KONYVFELOLDAS': nyitott_bdb_konyvfeloldas,
+           'THAYER-FORRAS-OCR': nyitott_thayer_forras_ocr}
 
 
 def main():

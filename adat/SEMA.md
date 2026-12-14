@@ -3344,6 +3344,29 @@ az újban a mezőszám, az `id` egyedisége, a `fajl` (`TUDOMANYOS`/`KIZARASOK`)
 --uj <a friss lap könyvtára> --teljes --mod kiadas`; elvárt eredmény: 0 engedély nélküli sor. Teszt: `eszkozok/ellenorzes/tesztek/test_szabalyok.py`
 (`E52Teszt`), `eszkozok/lapgen/tesztek/teszt_regresszio.py`.
 
+### 2.100 `thayer_ocr_itelet.tsv` — a THAYER-FORRAS-OCR találatainak ítélete (F241, DT-F241to, 2026-12-14)
+
+**Kézi ítélettábla, nem javítótábla** (a minta a 2.96): a folt-számláló `THAYER-FORRAS-OCR` okának (`eszkozok/folt_szamlalo.py`
+`ok_thayer_forras_ocr`) egy találata és az ítélete. A lapra nem hat, a lapgen nem olvassa; a valódi OCR-hiba javítása a B78-ba
+(2.77) kerül, nem ide. A számláló értelmezi (`thayer_ocr_itelet`), a `nem_hiba` találatot kiveszi a hibák közül, a `nem_eldontheto`
+találat a `nyitott` sorban áll (nem hiba és nem nulla). Fejléccel indul; az első sor `#` megjegyzés lehet.
+
+| Oszlop | Tartalom |
+|---|---|
+| `kulcs` | `strong\|sz<n>\|alak`: a találatsor `Gxxxx sz<n>: <típus> <alak>` alakjából a típusszó (`ismeretlen`, `futam`, `fordított`) nélkül; `alak` mássalhangzós héber (futamnál szóközzel elválasztott) |
+| `itelet` | `nem_hiba` (a héber alak szándékos: nem OCR- vagy sorrendhiba) · `nem_eldontheto` (nyitott tétel marad) |
+| `osztaly` | `aramai_targumi` (arámi/káldeai/targumi alak) · `rabbinikus` · `binjan_idezo` (idézett héber igetörzsi alak) · `plene_defektiv` (a Macula-alak ו/י-betűs írásváltozata) · `nem_hasznalt_gyok` (gyök vagy etimológiai alap) · `tulajdonnev` (név vagy névmagyarázat) · `nincs` (csak `nem_eldontheto` soré) |
+| `indoklas` | a szövegkörnyezet és a Macula-bizonyíték, amely az ítéletet alátámasztja (nem üres) |
+| `dontes_ref` | a döntés, amely az ítéletet rögzíti (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+**Kulcs:** `kulcs`; az azonos alakú ismétlődő előfordulás (ugyanabban a szakaszban) egy kulccsal ítélt. **Értelmező:**
+`eszkozok/folt_szamlalo.py` `thayer_ocr_itelet` (szigorú: hibás fejléc, mezőszám, kulcs, ítélet, osztály, üres indoklás vagy
+`dontes_ref`, hibás proveniencia és ismétlődő kulcs `ValueError`). A folt-kapu leltárában nem áll (ítélet, nem javítósor).
+Teszt: `eszkozok/teszt_folt_szamlalo.py` (`OcrItteletTeszt`, `FutamTeszt`). **A sorszám merge-kor változhat** (a párhuzamos
+ágak is a következő szabad számot kérik).
+
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
