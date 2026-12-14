@@ -89,11 +89,13 @@ def olvasoi_glossza(jel, cimke, szoveg):
     if vag is not None:
         s = s[:vag]
     if heber_vagas:
-        if re.search(r'\bhogy(?:\s+(?:a|az|egy))?\s*$', s) or re.match(r'\s*mind\s', s):
-            return None
-        # a záró vonatkozó névmás („…, amelyet <héber> követ”, „…, amely <héber>”) a következő tagmondat kezdete: a tag elmarad
         tagok = s.rstrip().split(',')
-        if len(tagok) > 1 and re.fullmatch(r'\s*(?:amely|aki|ami)\w*(?:\s+(?:a|az|egy))?\s*', tagok[-1]):
+        # a puszta „hogy” tag a főmondat alárendelője („gyakran kívánják, hogy a נפשׁ …”): a maradék mondat, nem meghatározás
+        if re.fullmatch(r'\s*hogy(?:\s+(?:a|az|egy))?\s*', tagok[-1]) or re.match(r'\s*mind\s', s):
+            return None
+        # a záró vonatkozó névmás („…, amelyet <héber> követ”, „…, amely <héber>”) és a kötőszós tag („…, úgy hogy <héber>”) a
+        # következő tagmondat kezdete: a tag elmarad, a leírás marad (a független ellenőr: H0834 4.b)
+        if len(tagok) > 1 and re.fullmatch(r'\s*(?:(?:amely|aki|ami)\w*|\w+ hogy)(?:\s+(?:a|az|egy))?\s*', tagok[-1]):
             s = ','.join(tagok[:-1])
         elif re.fullmatch(r'\s*(?:amely|aki|ami)\w*\s*', s):
             return None

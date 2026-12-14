@@ -350,6 +350,7 @@ class HeberVagasCsonkaMondat(unittest.TestCase):
 
     def test_ellenpelda(self):
         self.assertEqual(S.olvasoi_glossza('1', '', '1 hajnal שַׁחַר Jób 3:9'), 'hajnal')
+        self.assertEqual(S.olvasoi_glossza('4.b', '', 'b. idő, hely vagy mód szavai után, úgy hogy אֲשֶׁר ekkor'), 'idő, hely vagy mód szavai után')
 
 if __name__ == '__main__':
     unittest.main()
