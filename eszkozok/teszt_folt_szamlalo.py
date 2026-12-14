@@ -432,9 +432,13 @@ class OcrItteletTeszt(unittest.TestCase):
                   'G0918 sz2: ismeretlen טלמי'):
             self.assertNotIn(k, ki)
         self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
-        # a `futam` részmérés látja a nyers sorrendben maradt futamokat (G2476 sz6, G1909 sz41)
-        self.assertIn('G2476 sz6: futam נצב עמד קום', ki)
-        self.assertIn('G1909 sz41: futam פ על ברית כרת', ki)
+        # T4: a normalizáló `heber_sorrend` lépése megfordítja a nyers sorrendű futamot (G2476 sz6), a B78 a pontokkal határosat
+        # (G1909 sz41); a `futam` részmérés ezért már egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
+        self.assertNotIn('G2476 sz6: futam נצב עמד קום', ki)
+        self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
+        self.assertEqual(ki, [])
+        self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
+        self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
 
 
 if __name__ == '__main__':

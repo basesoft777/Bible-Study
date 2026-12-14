@@ -128,6 +128,72 @@ class ReszletNormalizal(unittest.TestCase):
         self.assertEqual(N.reszlet_normalizal('gyakran Aeschylustól kezdve', 'gyakran Aeschyl…'), 'gyakran…')
 
 
+# T4 (DT-F241th): a héber futam sorrendje; (bemenet, kimenet), a kimenet None: változatlan
+HEBER_ESETEK = (
+    # egyszerű kétegységes futam: a vizuális (fordított) sorrend a logikaira fordul
+    ('(mint a יוּמָת מות, 2Móz 21:17)', '(mint a מות יוּמָת, 2Móz 21:17)'),
+    # háromegységes futam, a niqqud változatlan
+    ('a יְהוָה בְּשֵׁם קָרָא az Úr', 'a קָרָא בְּשֵׁם יְהוָה az Úr'),
+    # egybetűs tag
+    ('a פ עִם נִלְחַם megfelelője', 'a נִלְחַם עִם פ megfelelője'),
+    # a maqafos egység egy egység: a belső sorrendje változatlan
+    ('(אֶל־נֶפֶשׁ פּ בִּקֵּשׁ)', '(בִּקֵּשׁ פּ אֶל־נֶפֶשׁ)'),
+    ('עַל־פִּי יָקוּם', 'יָקוּם עַל־פִּי'),
+    # két külön futam egy szakaszban, magyar szöveggel elválasztva
+    ('a אב גד és a הו וז', 'a גד אב és a וז הו'),
+    # felsorolás (vessző) és közbeékelt szó nem futam
+    ('אב, גד', None),
+    ('אב és גד', None),
+    ('אב (גד)', None),
+    # egyetlen héber szó nem futam
+    ('a קָרָא címszónál', None),
+    # palindrom futam változatlan
+    ('a יום יום kifejezés', None),
+    ('פ על פ', None),
+    # a „...”-tal határos futam kimarad (mindkét oldalon, szóközzel és a „…” jellel is)
+    ('פ עַל פ... נִקְרָא שֵׁם...', None),
+    ('... אב גד', None),
+    ('אב גד ...', None),
+    ('אב גד …', None),
+    ('… אב גד', None),
+    ('(פּ אֶת־נֶפֶשׁ בִּקֵּשׁ...', None),
+    # a pontokkal nem határos futam a pontos szakaszban is megfordul
+    ('לוּחות הַבְּרִית, 5Móz 9:9 ... a מות יוּמָת', 'הַבְּרִית לוּחות, 5Móz 9:9 ... a יוּמָת מות'),
+    # nem széttört nbsp-es szóköz is elválasztó
+    ('אב\u00a0גד', 'גד\u00a0אב'),
+)
+
+
+class HeberSorrend(unittest.TestCase):
+    def test_esetek(self):
+        for be, ki in HEBER_ESETEK:
+            with self.subTest(be=be):
+                self.assertEqual(N.heber_sorrend(be), be if ki is None else ki)
+                self.assertEqual(N.normalizal(be), be if ki is None else ki)
+
+    def test_involucio_es_normalizal_ujrafuttatasa(self):
+        """A megfordítás önmaga fordítottja; a `normalizal` a már normalizált szövegen a nyers alakból indul, ezért az
+        eredmény kétszer normalizálva is ugyanaz (nem fordul vissza)."""
+        for be, ki in HEBER_ESETEK:
+            with self.subTest(be=be):
+                self.assertEqual(N.heber_sorrend(N.heber_sorrend(be)), be)
+                n = N.normalizal(be)
+                self.assertEqual(N.normalizal(n), n)
+                self.assertEqual(N.normalizal(n).nyers, be)
+
+    def test_a_tobbi_lepessel_egyutt(self):
+        be = "a 'szféra' (G. 38>) יוּמָת מות ( Sir 6:34 ) Aeschylus"
+        self.assertEqual(N.normalizal(be), 'a „szféra” (G. 38) מות יוּמָת (Sir 6:34) Aiszkhülosz')
+
+    def test_a_glossza_nem_erint(self):
+        """A `szerkesztesek` és a `reszlet_normalizal` az első három lépést írja le; a glossza kinyerése a nyersből
+        történik, és a sorrendlépést nem alkalmazza (a teljes Thayer-adaton a glosszák egyike sem tartalmaz megfordítandó
+        futamot: `ThayerFa.test_glossza_futam_nelkuli`)."""
+        t = "a 'x' יוּמָת מות"
+        self.assertTrue(all(v <= t.index('י') for _s, v, _u in N.szerkesztesek(t)))   # a héber futamot nem érinti
+        self.assertEqual(N.reszlet_normalizal(t, "a 'x'"), 'a „x”')
+
+
 class ThayerFa(unittest.TestCase):
     """A kötött sorrend (spec 7/1.): a B78 a nyers szövegre illeszkedik, a normalizáló utána fut. Ha a normalizáló
     előbb futna, a G1941 sz7 `22:16>; Róm 10:13` és a G5356 sz2 `Aeschylus és Hérodotosz óta` B78-sora elavulna
@@ -153,6 +219,38 @@ class ThayerFa(unittest.TestCase):
         hu = self._szakasz('G5356', 'sz2')[2]
         self.assertIn('Aiszkhülosz és Hérodotosz óta', hu)
         self.assertIsInstance(hu, N.NormalizaltSzoveg)
+
+    def test_b78_utan_heber_sorrend(self):
+        """T4: a G1941 sz7 `יְהוָה בְּשֵׁם קָרָא` futamát nem a B78, hanem a normalizáló fordítja meg; a „...”-tal határos
+        futamot a B78 fordítja (G1941 sz4, G2212 sz4), a normalizáló nem nyúl hozzá."""
+        hu = self._szakasz('G1941', 'sz7')[2]
+        self.assertIn('קָרָא בְּשֵׁם יְהוָה', hu)
+        self.assertIn('יְהוָה בְּשֵׁם קָרָא', hu.nyers)
+        hu = self._szakasz('G1941', 'sz4')[2]
+        self.assertIn('נִקְרָא שֵׁם...', hu)
+        # a K40 B78-sora kivezetve, a kimenet változatlan; a vegyes sor csak a betűcserét tartja (G0133 sz2 הַתּודָד → הַתּודָה)
+        self.assertIn('(זֶבַח הַתּודָה, 3Móz 7:13)', self._szakasz('G0133', 'sz2')[2])
+        self.assertIn('חַג הַמַּצּות', self._szakasz('G0106', 'sz2')[2])
+        # az elő-fordított B78-sor (nem tiszta fordítás): a lépés után a jóváhagyott / szokásos alak áll (T5)
+        self.assertIn('(פֶּה אֶל־פֶּה דִּבֶּר, 4Móz 12:8)', self._szakasz('G4750', 'sz3')[2])
+        self.assertIn('יָשַׁב לִימִין פְּ', self._szakasz('G1188', 'sz2')[2])
+        self.assertIn('עֵת עֶרֶב', self._szakasz('G3796', 'sz3')[2])
+        self.assertIn('כָּרַת בְּרִית עַל פ...', self._szakasz('G1909', 'sz41')[2])
+        self.assertIn('שָׁלַח יָד אֶל פ...', self._szakasz('G1911', 'sz4')[2])
+
+    def test_glossza_futam_nelkuli(self):
+        """A glossza a nyersből jön, a sorrendlépést nem alkalmazza: egyetlen Thayer-szakasz glosszája (a szakasz
+        kiválasztott meghatározása, a fej-glossza) sem tartalmaz megfordítandó héber futamot."""
+        osszes = 0
+        for strong in sorted(self.g._thayer_szakaszok()):
+            for szocikk in self.g.thayer_fa(strong, self.forditasok)[0]:
+                for _ut, jel, hu, _a, _k in ([szocikk['fej']] if szocikk['fej'] else []) + szocikk['szakaszok']:
+                    if not hu or not N.heber_sorrend_szerkesztesek(str(hu.nyers)):
+                        continue
+                    osszes += 1
+                    for g in (szotari_glossza.thayer_glossza(jel, '', hu), szotari_glossza.thayer_fej_glossza(hu)):
+                        self.assertFalse(g and N.heber_sorrend_szerkesztesek(g), (strong, jel, g))
+        self.assertGreater(osszes, 0)
 
     def test_a_normalizalo_be_van_kotve(self):
         hu = self._szakasz('G4151', 'sz5')[2]

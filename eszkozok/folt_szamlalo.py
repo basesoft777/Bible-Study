@@ -371,7 +371,7 @@ def heber_forditott_parok(hu, parok, kizart=frozenset()):
 OCR_ITELET_FEJLEC = ['kulcs', 'itelet', 'osztaly', 'indoklas', 'dontes_ref', 'proveniencia']
 OCR_ITELETEK = ('nem_hiba', 'nem_eldontheto')
 OCR_OSZTALYOK = ('aramai_targumi', 'rabbinikus', 'binjan_idezo', 'plene_defektiv', 'nem_hasznalt_gyok', 'tulajdonnev',
-                  'macula_lemma_mas_alak', 'lxx_igei_megfelelo', 'nincs')
+                  'macula_lemma_mas_alak', 'lxx_igei_megfelelo', 'normalizalt_sorrend', 'nincs')
 
 
 def thayer_ocr_itelet(gy):
