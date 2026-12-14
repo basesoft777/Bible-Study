@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "e2e9550a8"
+   "commit": "1602d005f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7289,6 +7289,16 @@
      "🟢"
     ],
     "sor": 1130
+   },
+   {
+    "id": "DT1203",
+    "feladat": "THAYER-FORRAS-OCR: futammérés, ítélettábla, négy betű-OCR (T1–T3; F241; 2026-12-14)",
+    "kerdes": "Hogyan mérje a számláló a rejtett (nyers sorrendben maradt) héber futamokat, mi az ítélet a 127 megmaradó `ismeretlen` találatról, és mi kerül a B78-ba?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1131
    }
   ],
   "javasolt": [],

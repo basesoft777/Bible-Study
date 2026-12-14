@@ -3344,7 +3344,7 @@ az újban a mezőszám, az `id` egyedisége, a `fajl` (`TUDOMANYOS`/`KIZARASOK`)
 --uj <a friss lap könyvtára> --teljes --mod kiadas`; elvárt eredmény: 0 engedély nélküli sor. Teszt: `eszkozok/ellenorzes/tesztek/test_szabalyok.py`
 (`E52Teszt`), `eszkozok/lapgen/tesztek/teszt_regresszio.py`.
 
-### 2.100 `thayer_ocr_itelet.tsv` — a THAYER-FORRAS-OCR találatainak ítélete (F241, DT-F241to, 2026-12-14)
+### 2.100 `thayer_ocr_itelet.tsv` — a THAYER-FORRAS-OCR találatainak ítélete (F241, DT1203, 2026-12-14)
 
 **Kézi ítélettábla, nem javítótábla** (a minta a 2.96): a folt-számláló `THAYER-FORRAS-OCR` okának (`eszkozok/folt_szamlalo.py`
 `ok_thayer_forras_ocr`) egy találata és az ítélete. A lapra nem hat, a lapgen nem olvassa; a valódi OCR-hiba javítása a B78-ba
