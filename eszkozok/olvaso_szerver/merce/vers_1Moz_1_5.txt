@@ -279,8 +279,8 @@ Forrás és licenc: a Septuaginta-többlet és a versszámozási eltérések tá
 UBS-jelentés az előfordulásra forrásadat
 Strong | Azonosító | Domén | Rövid definíció | Glosszák
 H0216 | 000206001001000 | Shine | = light as a physical phenomenon, mainly observed during daytime, and the opposite of darkness; ◄ one of God's most important attributes; first created by God and since produced by sun, moon, and stars, but also by fire; ► enables people and animals to see; ≈ associated with life, goodness, happiness, prosperity, security, favor, and wisdom, loved by the righteous, and hated by the wicked | light
-H0259 | 000243001001000 | Frequency | = state in which a countable entity is one in number | one
 H0259 | 000243001001000 | Quantity | = state in which a countable entity is one in number | one
+H0259 | 000243001001000 | Frequency | = state in which a countable entity is one in number | one
 H0430 | 000396001003000 | Names of Deities | plural with singular meaning: = the highest God, creator of heaven and earth | God
 H1242 | 001148001001000 | Time | = first half of the day, ranging from daybreak until noon; ≈ used figuratively to denote relief after a time of suffering, and associated with good as opposed to evil | morning
 H2822 | 002602001001000 | Dark | = state in which there is no light, ◄ caused by the fact that the light of sun, moon, and stars cannot reach the location that is in focus, ► resulting in a state in which no one can readily see, and colors and shapes can no longer be distinguished; loved by the wicked only; ≈ associated with hardship, ignorance, death, and oblivion | darkness

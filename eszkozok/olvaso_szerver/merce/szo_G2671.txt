@@ -73,7 +73,7 @@ Előfordulások (1): Jak 3:10
 2. átok · Bless, Curse · azonosító: 002680001002000
 az átokban kifejezett tartalom
 Előfordulások (2): Gal 3:10, Gal 3:13
-3. átkozott; elátkozott · Bless, Curse · azonosító: 002680001003000
+3. átkozott dolog; ami átok alatt áll · Bless, Curse · azonosító: 002680001003000
 az, amit megátkoztak
 Előfordulások (3): 2Pét 2:14, Gal 3:13, Zsid 6:8
 Forrás és licenc: UBS DNTG: CC BY-SA 4.0 [share-alike]
