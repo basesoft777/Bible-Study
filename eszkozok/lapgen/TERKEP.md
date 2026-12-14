@@ -138,7 +138,7 @@
 - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
 - **bemenet/thayer_normalizalo** — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46, DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
-  ny: NormalizaltSzoveg, nyers_alak(), nevalak(), idezojel_parok(), ketes_jelek(), idezojel(), szetesett_jel(), szerkesztesek(), reszlet_normalizal(), normalizal()
+  ny: NormalizaltSzoveg, nyers_alak(), nevalak(), idezojel_parok(), ketes_jelek(), idezojel(), szetesett_jel(), heber_sorrend_szerkesztesek(), heber_sorrend(), szerkesztesek(), reszlet_normalizal(), normalizal()
 - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
 - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
