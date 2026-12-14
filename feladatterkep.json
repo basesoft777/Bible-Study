@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "ebb95e10a"
+   "commit": "7ce72c8f2"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7309,6 +7309,16 @@
      "🟢"
     ],
     "sor": 1132
+   },
+   {
+    "id": "DT1205",
+    "feladat": "MOTIVUM-HIV-AZONOSITO: a HAMART-001 6. szakaszában a Jer 4:23 és a Jer 4:28 olvasói indoka (F241; 2026-12-14)",
+    "kerdes": "A két hely döntésnapló-indoklása azonos szöveg (`adat/jeloltek.tsv` 442–443), ezért egy B76 olvasói alak szól mindkettőre; a mai mondat („A Jer 4:23 a … motívum tagja”) a Jer 4:28 sorában félrevezető, mert a Jer 4:28 nem tagja a TEREMT-002-nek. Mi álljon a lapon?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1133
    }
   ],
   "javasolt": [],

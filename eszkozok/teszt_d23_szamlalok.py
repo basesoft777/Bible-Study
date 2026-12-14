@@ -112,6 +112,24 @@ class D23SzamlalokTeszt(unittest.TestCase):
              'BDB\tH0423\t3\tlásd 24:11 + itt\tlásd 24:41 + itt\tT\ti\td\tmanual'])
         self.assertEqual(self._tabla_db(), 2)
 
+    def _motivum_hiv_lap_db(self, sorok):
+        _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), sorok)
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
+                              '--ok', 'MOTIVUM-HIV-AZONOSITO'])
+        self.assertEqual(kod, 0)
+        sor = [s for s in ki.split('\n') if s.startswith('MOTIVUM-HIV-AZONOSITO')][0]
+        return int(sor.split('\t')[2])
+
+    def test_motivum_hiv_nyers_azonosito_talalat(self):
+        self.assertEqual(self._motivum_hiv_lap_db(['# lap', '| Jer 4:23 | A TEREMT-002 motívum tagja |']), 1)
+
+    def test_motivum_hiv_link_megjegyzes_sajat_nem_talalat(self):
+        self.assertEqual(self._motivum_hiv_lap_db([
+            '# 📖 TEREMT-002 — cím',
+            '| Jer 4:23 | A [Tohu va-vohu](TEREMT-002_TUDOMANYOS.md) motívum tagja |',
+            '<!-- GENERÁLT-KEZDET: TEREMT-002 -->',
+            'Hogyan idézd: (HAMART-001).']), 0)
+
     def test_helyszam_4_10_vs_attekintes(self):
         lap = ['# lap', '## 4. Szavak', '',
                '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',

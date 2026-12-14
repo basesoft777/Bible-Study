@@ -14,6 +14,7 @@ Hasznalat:
                             [--ok SZAKASZLISTA-HIANY] [--reszlet] [--json ki.json]
 A hianyzo elonezet-mappa vagy lap uzenet stderr-re es kilepes 2 (nem nema 0). Az --ok csak a regiszter kulcsa lehet.
 A --lapok mind az elonezet minden *_TUDOMANYOS.md lapjat meri. Az ok szama a tabla_db es a lap_db osszege (a '-' 0).
+A 9. ok (MOTIVUM-HIV-AZONOSITO, naplok/F241_KIADASI_MOD_FELMERES_2026-12-13.md 3. B): mas motivum azonositoja link nelkul a lap latszo szovegeben (olvasoi_kapu.MOTIVUM_ID, mint a lapgen/motivum_id.py).
 A kimenet utolso sora egy osszesitett egesz szam (folt_kapu-konvencio), elotte soronkent:
     ok_id<TAB>tabla_db<TAB>lap_db<TAB>pelda (legfeljebb 3)
 Csak olvas; a repo kovetett fajljait nem irja.
@@ -25,6 +26,8 @@ import os
 import re
 import sys
 import unicodedata
+
+import olvasoi_kapu  # a MOTIVUM_ID mintat innen vesszuk, nem masoljuk (a script konyvtara a sys.path elejen all)
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -575,6 +578,26 @@ def szamol_versszam(ctx):
     return {'tabla': [f'{a} {b}' for a, b, _ in bajos], 'lap': hely}
 
 
+_MEGJEGYZES_RX = re.compile(r'<!--.*?-->')
+
+
+def szamol_motivum_hiv(ctx):
+    """Lap: mas motivum azonositoja link nelkul a lap sorain (a lapgen/motivum_id.talalatok logikaja: a `#` cimsor es a
+    HTML-megjegyzes kimarad, a lap sajat `<LAP>-001` azonositoja nem talalat). Adat-oldala nincs."""
+    hely = []
+    for lap, sorok in ctx['lapok'].items():
+        sajat = lap + '-001'
+        for i, sor in enumerate(sorok, 1):
+            if sor.lstrip().startswith('#'):
+                continue
+            megjegyzes = [(m.start(), m.end()) for m in _MEGJEGYZES_RX.finditer(sor)]
+            for m in olvasoi_kapu.MOTIVUM_ID.finditer(sor):
+                if m.group(1) == sajat or any(a <= m.start() < b for a, b in megjegyzes):
+                    continue
+                hely.append((lap, i, 'mas motivum azonositoja: ' + sor[max(0, m.start() - 40):m.end() + 20], i))
+    return {'tabla': None, 'lap': hely}
+
+
 SZAMLALOK = [
     ('SZAKASZLISTA-HIANY', szamol_szakaszlista),
     ('HELYSZAM-ESETSZAM-EGYEZES', szamol_helyszam),
@@ -584,6 +607,7 @@ SZAMLALOK = [
     ('UNIVERZALIS-ALLITAS-SABLON', szamol_univerzalis),
     ('BDB-ROVIDITES-MAGYARAZAT', szamol_bdb_rovidites),
     ('VERSSZAM-ELIRAS-IDEZET', szamol_versszam),
+    ('MOTIVUM-HIV-AZONOSITO', szamol_motivum_hiv),
 ]
 
 

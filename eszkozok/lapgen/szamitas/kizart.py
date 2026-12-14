@@ -326,7 +326,7 @@ def szamit(korny):
             sorok.append(TablaSor(
                 igehely=hely(elso), veg=veg, dontes=elso.dontes, jeloles=jeloles, ok=ok,
                 ok_ismetles=elso.ok_ismetles, osszesito=elso.osszesito, szerkesztoi_zaro=elso.szerkesztoi_zaro,
-                indok=tuple(indok_resz(rovid, d) for d in elso.indok), jegyzet=jegyzet,
+                indok=tuple(indok_resz(b, rovid, d) for d in elso.indok), jegyzet=jegyzet,
                 eredeti=prov('[^k{}]: {}', sorszam, vizsgalt_be.proveniencia_csere(elso.jegyzet_nyers, sorszamok))))
         tablak.append(CsoportTabla(csoport=c, sorok_szama=len(csoportonkent[c]), versszam=versszam,
                                    sorok=tuple(sorok)))

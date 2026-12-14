@@ -242,6 +242,20 @@ class Javitas(unittest.TestCase):
         for s in self.sorok:
             if s['allapot'] == 'kezi':
                 continue
+            if s['hiba'] == 'hivatkozas':
+                if s['allapot'] == 'jelolt_marad':
+                    # az egyetlen nem horgonyozott sor: H7655, forras_alak = '', javitott_alak = 'Dan', elofordulas = 0
+                    # (a napló szándéka: „3:19” → „Dan 3:19”; F240.L7 javítókör, 4ab187d98; lásd test_hivatkozas_sorok)
+                    self.assertEqual((s['strong'], s['sorszam']), ('H7655', ''))
+                    self.assertTrue(s['javitott_alak'], 'a H7655 nem horgonyozott sorának javított alakja kell')
+                elif not s['javitott_alak']:
+                    # üres javított alak: csak a tiszta törlés (F240 L3 „Joel Joel 4:14” → „Joel 4:14”, F240.L7; 2e6ca4965, 5969358ed)
+                    self.assertEqual(s['allapot'], 'javitva')
+                    self.assertRegex(s['indok'], r'F240[ .]L[37]\b', 'üres javított alak csak F240 L3/L7 törlésnél')
+                    self.assertTrue(s['forras_alak'], 'a törölt forrás-alak nem lehet üres')
+                else:
+                    self.assertEqual(s['allapot'], 'javitva')
+                continue
             self.assertEqual(bool(s['javitott_alak']), s['allapot'] == 'javitva')
             if s['allapot'] == 'javitva' and s['hiba'] == 'pe_mem':
                 # a forrás (JSON) alakban nincs dagesses pe (DT-F107f)
@@ -375,6 +389,20 @@ class Nezet(unittest.TestCase):
         import forras_javit
         self.assertEqual(len(forras_javit.token_elofordulas('Gen 1:1; Genesis Gen 2:2', 'Gen')), 2)
 
+    def test_beszuras_horgony(self):
+        import forras_javit
+        h = forras_javit.beszuras_horgony
+        a, b = 'H 3:19 seven times'.split(), 'H Dan 3:19 seven times'.split()
+        # egyértelmű horgony: a beszúrás a következő tokenhez kötődik (x = „3:19”, y = „Dan 3:19”)
+        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven times'), (2, 3))
+        # a horgony-token kétszer áll a nézetben: nincs találgatás (a beszúrás üres marad)
+        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven 3:19 times'), (1, 2))
+        # a horgony-token a nézetben nincs: üres marad
+        self.assertEqual(h(a, b, 1, 1, 2, 'H seven times'), (1, 2))
+        # nem tiszta beszúrás (i1 != i2) vagy a beszúrás a végén: változatlan
+        self.assertEqual(h(a, b, 1, 2, 2, 'H 3:19 seven times'), (2, 2))
+        self.assertEqual(h(a, b, 4, 4, 5, 'H 3:19 seven times'), (4, 5))
+
     def test_hivatkozas_sorok(self):
         import forras_javit
         with open(forras_javit.KI_UT, encoding='utf-8', newline='') as f:
@@ -382,10 +410,18 @@ class Nezet(unittest.TestCase):
         fej = s[2].split('\t')
         h = [dict(zip(fej, x.split('\t'))) for x in s[3:] if x and x.split('\t')[3] == 'hivatkozas']
         self.assertTrue(h)
+        # a javítás forrása: F34 / F46 (F107.33), F240 L3 / L7 / L8 (naplok/LXXBDB_*_csere.tsv; 2e6ca4965, 5969358ed, dd1db877a),
+        # F0.81.B6 (Sefaria-token, konkordancia/BDB_rokon_irasok.tsv)
         for d in h:
+            if d['allapot'] == 'jelolt_marad':
+                # az egyetlen nem horgonyozott sor: H7655, forras_alak = '', javitott_alak = 'Dan', elofordulas = 0 („3:19” → „Dan 3:19”;
+                # F240.L7 javítókör, 4ab187d98), a nézeten nincs rajta
+                self.assertEqual((d['strong'], d['sorszam']), ('H7655', ''))
+                self.assertEqual((d['forras_alak'], d['javitott_alak'], d['elofordulas']), ('', 'Dan', '0'))
+                continue
             self.assertEqual(d['allapot'], 'javitva')
-            self.assertRegex(d['indok'], r'F34|F46')
-            self.assertTrue(d['sorszam'])
+            self.assertRegex(d['indok'], r'\b(?:F34|F46|F240[ .]L[378]|F0\.81\.B6)\b')
+            self.assertTrue(d['sorszam'], 'a javított sornak táblasor kell')
 
     def test_nezet_csak_jovahagyott_elteres(self):
         nezet, tab, stat = self.ng.general(False)

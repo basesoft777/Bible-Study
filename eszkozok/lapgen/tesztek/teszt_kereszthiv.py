@@ -10,7 +10,7 @@ import unittest
 
 import kozos
 from kozos import alap_minirepo
-from lapgen import bemenet, fo
+from lapgen import bemenet, fo, motivum_id
 from lapgen.bemenet import kereszthiv as KB
 from lapgen.bemenet.nyelv import ok_cellaalakok
 from lapgen.megjelenites.md.iro import MEGJEGYZES
@@ -399,6 +399,19 @@ class Indoklas(unittest.TestCase):
         self.assertEqual([x.motivum.kod for x in d if x.motivum is not None], ['TEREMT-002'])
         strong = [x for x in d if x.strong is not None]
         self.assertEqual([(x.strong.kod, x.kezi.ertek) for x in strong], [('H6089', 'עֶצֶב')])
+
+    def test_a_motivum_hivatkozas_az_olvasoi_nev_linkkel(self):
+        """MOTIVUM-HIV-AZONOSITO: az indoklás „[ID: …]” hivatkozása a lapon `[<ui_cimke>](<ID>_TUDOMANYOS.md)` alakban áll;
+        a nyers azonosító nem látszik (a kiadási kapu `motivum_id.talalatok`, `olvasoi_kapu.MOTIVUM_ID`)."""
+        d = KB._indok(self.b, 'A „x” motívum ([ID: TEREMT-002]) tagja', 'Jer 4:23')
+        resz = KH.indok_resz(self.b, None, next(x for x in d if x.motivum is not None))
+        nev = ''.join(x[1] for x in resz.motivum_nev._szegmensek)
+        self.assertTrue(nev)
+        sorok = [s for s in szakasz_sorai('HAMART-001') if 'TEREMT-002_TUDOMANYOS.md' in s.szoveg]
+        self.assertTrue(sorok, 'a Minősítésben nincs TEREMT-002 hivatkozás')
+        for s in sorok:
+            self.assertIn('[%s](TEREMT-002_TUDOMANYOS.md)' % nev, s.szoveg)
+        self.assertEqual(motivum_id.talalatok(szakasz_sorai('HAMART-001'), 'HAMART-001'), [])
 
     def test_a_nem_olvasoi_szoveg_megall_nem_tisztit(self):
         for szoveg in ('Antropológiai "általánosítás"', 'DT478: ok', 'a Strong-keresés szerint', 'cella | határ',

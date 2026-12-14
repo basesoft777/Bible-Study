@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-szamlalo_pontossag.py -- F241-K54: a számláló-pontossági kapu mérője (E51, ma kapcsolatlan).
+szamlalo_pontossag.py -- F241-K54: a számláló-pontossági kapu (E51).
 
 Egy okszámláló (`adat/hibaokok.tsv`, `szamlalo`) 0-s vagy kis találatszáma nem bizonyítja, hogy jól számol. A mérés a
 `szamlalo-ellenor` agent TSV-je (`naplok/` alatt), fejléce: `lap sor csoport itelet reteg bizonyitek`. Két mód egy
@@ -10,27 +10,44 @@ fájlban (a NEM ELDÖNTHETŐ és a NEM IGAZOLT egyik hányadosba sem számít):
     pontossag = VALÓDI / (VALÓDI + ÁLPOZITÍV);
   * teljesség (az ok ismert forráshelyei, ÁLNEGATÍV mód): `itelet` ∈ {MEGTALÁLT, ÁLNEGATÍV, NEM IGAZOLT};
     teljesseg = MEGTALÁLT / (MEGTALÁLT + ÁLNEGATÍV).
-A pontossági sorok száma (VALÓDI + ÁLPOZITÍV + NEM ELDÖNTHETŐ) a számláló találatszáma, mintavételnél a `meres` mező
-`n=` értéke.
+A pontossági sorok száma (VALÓDI + ÁLPOZITÍV + NEM ELDÖNTHETŐ) a számláló találatszáma, azaz `utana + nyitott` (a
+`nyitott` a számláló „<ok> nyitott: n” sora szerinti, név szerint nyitott darab: a hiba 0, de a maradék nyitott; a D22
+szerinti lezárás), mintavételnél a `meres` mező `n=` értéke. Kizárt sor: amelynek `bizonyitek` mezője
+`[BEFAGYASZTOTT]` előtaggal kezdődik (a befagyasztott lap a régi kiadás, nem a mai generátor kimenete; az orkesztrátor, 2026-12-14): ítélettől függetlenül egyik hányadosba és az n-be sem
+számít (`kizart` darab); a lapjának (az első `[A-Z][A-Z0-9]*-\\d{3}` azonosító) szerepelnie kell az
+`adat/lap_befagyasztas.tsv` `id` oszlopában, különben az állapot-kapu HIBA.
 
-A kapu (base..head; a `adat/hibaokok.tsv` minden új, `szamlalo`-parancsában változott vagy `kesz`-re váltó sorára):
-  1. a `meres` mező (`naplok/<fájl>.tsv [n=<minta>]`) létező, a diffben szereplő `naplok/` TSV;
-  2. a pontossági sorok száma = a találatszám (`n=`, különben az `utana` mező: a kapu a számlálót nem futtatja);
-  3. az újraszámolt `pontossag` és `teljesseg` = a mező (két tizedesre kerekítve; `-`, ha a nevező 0);
-  4. `kesz` oknál, ha nincs találat, a `teljesseg` kötelező (a 0 csak az ismert helyek visszakeresésével bizonyít);
-  5. n < `min_n`: FIGYELMEZTETÉS („kis minta”); a pontosság a küszöb alatt: FIGYELMEZTETÉS, HIBA csak `kuszob_eles`-sel.
-A küszöb (alap ≥ 0,8 és n ≥ 10) szerkesztői döntés: amíg nincs meg, a `kuszob_eles` hamis (nem buktat).
-Hatály: amíg a `hibaokok.tsv` fejlécében nincs `pontossag`, `teljesseg`, `meres`, a kapu nem fut (a séma-bővítés a három
-D20-ág merge-e után jön: SEMA 2.88, `push_elott.py`, CI). Régi sorra (a base-ben változatlan) nem hat.
+A mérés és az ok kapcsa az `adat/szamlalo_meresek.tsv` (SEMA 2.101): `ok_id meres pontossag teljesseg nyitott proveniencia`;
+a `hibaokok.tsv` sémája nem változik. A kapu két részből áll:
+  (A) állapot-kapu: a fej-állapot MINDEN `hibaokok.tsv`-sorára: a `utana` egész; nyitott ok nem 0-s számlálóval nem
+      lehet 0 (K54 kapu-döntés 2) -- kivéve, ha a számláló név szerint nyitottat ír (`nyitott` > 0: JELZÉS, következetes,
+      D22); kész ok nem lehet >0, és `nyitott` > 0-val FIGYELMEZTETÉS; van mérés-sor, a `nyitott` nemnegatív egész, a mérő
+      TSV olvasható, a pontossági sorok száma = a találatszám (`n=`, különben `utana + nyitott`; az `n` nem nagyobb
+      ennél), a tárolt hányadosok = az újraszámoltak;
+      a pontosság a küszöb alatt HIBA, ha n ≥ `min_n` (kisebb mintán FIGYELMEZTETÉS); `kesz` oknál az ÁLNEGATÍV hely
+      HIBA, a 0/0 teljesség nem értelmezett (JELZÉS, K54 kapu-döntés 1); nem `kesz` oknál a teljesség a küszöb alatt
+      HIBA, ha k ≥ `min_n`; a `szamlalo_meresek.tsv` sorai: fejléc, egyedi és létező `ok_id`, proveniencia;
+  (B) diff-kapu (base..head): a hatályos ok (új sor, változott `szamlalo`, `kesz`-re váltó `allapot`) mérő TSV-je
+      szerepel a diffben (friss mérés).
+A küszöb (pontosság és teljesség ≥ 0,8, n ≥ 10) szerkesztői döntés: a szerkesztő, 2026-12-13: „Igen, mehet így” (F241-K54).
+A mód az `adat/kapu_modok.tsv` `szamlalo_pontossag` sora: `figyelmeztet` esetén minden HIBA FIGYELMEZTETÉSre
+fokozódik le (`[figyelmeztető mód: HIBA lenne]` előtaggal, kilépési kód 0), `bukik` esetén bukik; hiányzó sor: `bukik`.
+
+A `--futtat` (lassú, okonként perc): lefuttatja a `hibaokok.tsv` `szamlalo` parancsát, és a mért értéket a tárolt `utana`-val
+és `nyitott`-tal veti össze. NEM fut a CI-ben és nem a push_elott-ban.
 
 Használat:
     python eszkozok/szamlalo_pontossag.py --meres naplok/<f>.tsv [--csoport <ok_id>]   # a mérés újraszámolása
-    python eszkozok/szamlalo_pontossag.py --alap <ref> [--fej <ref>] [--kuszob 0.8] [--min-n 10] [--kuszob-eles]
-Kilépési kód: 0 rendben, 1 HIBA, 2 használati vagy olvasási hiba.
+    python eszkozok/szamlalo_pontossag.py --meres naplok/<f>.tsv --sor <ok_id>         # `pontossag<TAB>teljesseg` a táblába
+    python eszkozok/szamlalo_pontossag.py --allapot [--ref <ref>]                      # csak (A), a munkafán vagy a ref-en
+    python eszkozok/szamlalo_pontossag.py --alap <ref> [--fej HEAD]                    # (A)+(B)
+    python eszkozok/szamlalo_pontossag.py --futtat [--ok <ok_id>]                      # a számlálók élő futtatása (lassú)
+Kilépési kód: 0 rendben (figyelmeztető módban is), 1 HIBA (csak bukó módban; `--futtat`: eltérés), 2 használati vagy olvasási hiba.
 """
 import argparse
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -42,24 +59,35 @@ if hasattr(sys.stderr, 'reconfigure'):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 HIBAOKOK = 'adat/hibaokok.tsv'
+MERESEK = 'adat/szamlalo_meresek.tsv'
+KAPU_MODOK = 'adat/kapu_modok.tsv'
+BEFAGYASZTAS = 'adat/lap_befagyasztas.tsv'
+BEFAGYASZTOTT_ELOTAG = '[BEFAGYASZTOTT]'
+KAPCSOLO = 'szamlalo_pontossag'
 MERES_OSZLOPOK = ('lap', 'sor', 'csoport', 'itelet', 'reteg', 'bizonyitek')
-UJ_OSZLOPOK = ('pontossag', 'teljesseg', 'meres')
+MERESEK_OSZLOPOK = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'nyitott', 'proveniencia')
+KAPU_MODOK_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
 VALODI, ALPOZITIV, NEM_ELDONTHETO = 'VALÓDI', 'ÁLPOZITÍV', 'NEM ELDÖNTHETŐ'
 MEGTALALT, ALNEGATIV, NEM_IGAZOLT = 'MEGTALÁLT', 'ÁLNEGATÍV', 'NEM IGAZOLT'
 PONTOSSAGI = (VALODI, ALPOZITIV, NEM_ELDONTHETO)
 # a teljességi mód saját „nem dönthető” ítélete (az ismert hely ma nem igazolható): egyik hányadosba sem számít, és a
 # pontossági sorok száma (n) sem nő tőle
 ITELETEK = PONTOSSAGI + (MEGTALALT, ALNEGATIV, NEM_IGAZOLT)
-KESZ = 'kesz'
+KESZ, NYITOTT = 'kesz', 'nyitott'
 NINCS = '-'
-KUSZOB = 0.8        # javaslat; szerkesztői döntés (F241-K54), a döntésig nem élesítve
-MIN_N = 10          # javaslat; alatta csak „kis minta” jelzés
-HIBA, FIGYELMEZTETES = 'HIBA', 'FIGYELMEZTETES'   # a kapukeret szintnevei (ellenorzes/kozos.py Talalat)
+KUSZOB = 0.8        # a szerkesztő, 2026-12-13: „Igen, mehet így” (F241-K54)
+MIN_N = 10          # alatta a küszöb nem alkalmazható („kis minta”)
+HIBA, FIGYELMEZTETES, JELZES = 'HIBA', 'FIGYELMEZTETES', 'JELZES'   # a kapukeret szintnevei (ellenorzes/kozos.py Talalat)
+MOD_FIGYELMEZTET, MOD_BUKIK = 'figyelmeztet', 'bukik'
+LEFOKOZ_ELOTAG = '[figyelmeztető mód: HIBA lenne] '
 _MERES_RX = re.compile(r'^(?P<ut>naplok/\S+\.tsv)(?:\s+n=(?P<n>\d+))?$')
+_LAP_ID_RX = re.compile(r'[A-Z][A-Z0-9]*-\d{3}')
+_NYITOTT_SOR_RX = re.compile(r'^\S+ nyitott: (\d+)\s*$')
+_PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 
 
 class MeresHiba(Exception):
-    """A mérő TSV nem olvasható (hiányzó fájl, rossz fejléc, ismeretlen ítélet)."""
+    """A mérő TSV vagy a kapcsolótábla nem olvasható (hiányzó fájl, rossz fejléc, ismeretlen ítélet vagy mód)."""
 
 
 # --- a mérő TSV ---------------------------------------------------------------------------------------------------
@@ -99,17 +127,46 @@ def _hanyados(szamlalo, nevezo):
     return None if nevezo == 0 else szamlalo / nevezo
 
 
+def befagyasztott(r):
+    """A mérő sor kizárt-e: a `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik."""
+    return r['bizonyitek'].startswith(BEFAGYASZTOTT_ELOTAG)
+
+
+def lap_azonosito(r):
+    """A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\\d{3}` azonosítója, vagy None."""
+    m = _LAP_ID_RX.search(r['lap'])
+    return m.group(0) if m else None
+
+
 def szamol(sorok, csoport=None):
     """A mérés számai: {VALÓDI, ÁLPOZITÍV, NEM ELDÖNTHETŐ, MEGTALÁLT, ÁLNEGATÍV: db, 'n': a pontossági sorok száma,
-    'pontossag', 'teljesseg': hányados vagy None (a nevező 0)}. `csoport`-tal csak az adott csoport sorai."""
+    'k': MEGTALÁLT + ÁLNEGATÍV, 'kizart': a `[BEFAGYASZTOTT]` sorok száma (egyik számba sem számítanak), 'pontossag',
+    'teljesseg': hányados vagy None (a nevező 0)}. `csoport`-tal csak az adott csoport sorai."""
     db = {i: 0 for i in ITELETEK}
+    db['kizart'] = 0
     for r in sorok:
         if csoport is None or r['csoport'] == csoport:
+            if befagyasztott(r):
+                db['kizart'] += 1
+                continue
             db[r['itelet']] += 1
     db['n'] = sum(db[i] for i in PONTOSSAGI)
+    db['k'] = db[MEGTALALT] + db[ALNEGATIV]
     db['pontossag'] = _hanyados(db[VALODI], db[VALODI] + db[ALPOZITIV])
     db['teljesseg'] = _hanyados(db[MEGTALALT], db[MEGTALALT] + db[ALNEGATIV])
     return db
+
+
+def okhoz_sorok(ok_id, meres_sorok):
+    """Az okhoz tartozó mérés-sorok: több okot fedő mérésnél csak az ok saját csoportja számít, módonként (pontossági és
+    teljességi sorok) külön eldöntve: ha egy mód sorai közül egy sem az ok_id csoportjában áll (pl. alcsoport-névvel), az a
+    mód egészére szól."""
+    pont = [r for r in meres_sorok if r['itelet'] in PONTOSSAGI]
+    telj = [r for r in meres_sorok if r['itelet'] not in PONTOSSAGI]
+    # a csoport-döntésben a befagyasztott sor is számít: ha az ok saját csoportja csupa befagyasztott sor, nincs visszaesés
+    return [r for resz in (pont, telj)
+            for r in ([x for x in resz if x['csoport'] == ok_id]
+                      if any(x['csoport'] == ok_id for x in resz) else resz)]
 
 
 def formaz(ertek):
@@ -134,52 +191,7 @@ def _egyezik(mezo, szamolt):
         return False
 
 
-def _talalatszam(ok_sor, n):
-    if n is not None:
-        return n
-    try:
-        return int(ok_sor.get('utana', ''))
-    except ValueError:
-        return None
-
-
-def sor_ellenorzes(ok_sor, meres_sorok, n=None, kuszob=KUSZOB, min_n=MIN_N, kuszob_eles=False):
-    """Egy `hibaokok.tsv`-sor és a mérése összevetése: [(szint, üzenet)]. `meres_sorok` a mérő TSV sorai (az okhoz
-    tartozó csoportra szűrés nélkül: a mérés egy okra szól); `n` a `meres` mező mintaszáma."""
-    ok_id = ok_sor.get('ok_id', '?')
-    ki = []
-    # több okot fedő mérésnél csak az ok saját csoportja számít, módonként (pontossági és teljességi sorok) külön
-    # eldöntve: ha egy mód sorai közül egy sem az ok_id csoportjában áll (pl. alcsoport-névvel), az a mód egészére szól
-    pont = [r for r in meres_sorok if r['itelet'] in PONTOSSAGI]
-    telj = [r for r in meres_sorok if r['itelet'] not in PONTOSSAGI]
-    sajat = [r for resz in (pont, telj)
-             for r in ([x for x in resz if x['csoport'] == ok_id] if any(x['csoport'] == ok_id for x in resz) else resz)]
-    s = szamol(sajat)
-    talalat = _talalatszam(ok_sor, n)
-    if talalat is None:
-        ki.append((HIBA, '%s: a találatszám nem állapítható meg (nincs `n=` és az `utana` nem egész)' % ok_id))
-    elif s['n'] != talalat:
-        ki.append((HIBA, '%s: a mérés pontossági sorainak száma %d, a számláló találatszáma %d (%s)'
-                   % (ok_id, s['n'], talalat, 'n=' if n is not None else 'utana')))
-    for mezo, kulcs in (('pontossag', 'pontossag'), ('teljesseg', 'teljesseg')):
-        ertek = ok_sor.get(mezo, NINCS) or NINCS
-        if ertek == NINCS and s[kulcs] is None:
-            continue
-        if not _egyezik(ertek, s[kulcs]):
-            ki.append((HIBA, '%s: a `%s` mező %s, a mérésből újraszámolva %s' % (ok_id, mezo, ertek, formaz(s[kulcs]))))
-    if ok_sor.get('allapot') == KESZ and not talalat and s['teljesseg'] is None:
-        ki.append((HIBA, '%s: `kesz` ok találat nélkül: a `teljesseg` kötelező (az ismert helyek visszakeresése, '
-                   'ÁLNEGATÍV mód)' % ok_id))
-    if s['n'] and s['n'] < min_n:
-        ki.append((FIGYELMEZTETES, '%s: kis minta (n=%d < %d)' % (ok_id, s['n'], min_n)))
-    if s['pontossag'] is not None and s['pontossag'] < kuszob:
-        ki.append((HIBA if kuszob_eles else FIGYELMEZTETES,
-                   '%s: a pontosság %s a küszöb (%s) alatt%s' % (ok_id, formaz(s['pontossag']), formaz(kuszob),
-                                                               '' if kuszob_eles else ' (a küszöb nincs élesítve)')))
-    return ki
-
-
-# --- a kapu (base..head) ------------------------------------------------------------------------------------------
+# --- fájlolvasás: munkafa vagy git ref ----------------------------------------------------------------------------
 
 def git(root, *args):
     p = subprocess.run(['git', '-C', root] + list(args), capture_output=True)
@@ -194,25 +206,269 @@ def fajl_refnel(root, ref, ut):
     return p.stdout.decode('utf-8') if p.returncode == 0 else None
 
 
+def olvas(root, ref, ut):
+    """A fájl szövege: `ref` nélkül a munkafáról, különben `git show ref:ut`; None, ha nincs."""
+    if ref is None:
+        teljes = os.path.join(root, *ut.split('/'))
+        if not os.path.isfile(teljes):
+            return None
+        with open(teljes, 'rb') as f:
+            return f.read().decode('utf-8')
+    return fajl_refnel(root, ref, ut)
+
+
+def tabla_sorokkal(szoveg):
+    """(fejléc-tuple vagy None, [(sorszám a fájlban, [mezők])]): a `#` és az üres sorok kimaradnak, a sorszám a fájlé."""
+    fej, ki = None, []
+    for i, s in enumerate(szoveg.replace('\r\n', '\n').split('\n'), 1):
+        if not s or s.startswith('#'):
+            continue
+        mezok = s.split('\t')
+        if fej is None:
+            fej = tuple(mezok)
+        else:
+            ki.append((i, mezok))
+    return fej, ki
+
+
 def ok_tabla(szoveg):
-    """(fejléc, {ok_id: sor}) a `hibaokok.tsv` szövegéből; None szövegre (None, {})."""
+    """(fejléc, {ok_id: sor}) a `hibaokok.tsv` szövegéből (a sorban `_sor` a fájlbeli sorszám); None szövegre (None, {})."""
     if szoveg is None:
         return None, {}
-    sorok = _sorok(szoveg)
-    if not sorok:
+    fej, sorok = tabla_sorokkal(szoveg)
+    if fej is None:
         return None, {}
-    fej = tuple(sorok[0].split('\t'))
     ki = {}
-    for sor in sorok[1:]:
-        mezok = sor.split('\t')
-        mezok += [''] * (len(fej) - len(mezok))
+    for n, mezok in sorok:
+        mezok = mezok + [''] * (len(fej) - len(mezok))
         r = dict(zip(fej, mezok))
+        r['_sor'] = n
         ki[r.get('ok_id', '')] = r
     return fej, ki
 
 
+# --- a kapu módja --------------------------------------------------------------------------------------------------
+
+def kapu_mod(root=None, ref=None):
+    """A kapu módja az `adat/kapu_modok.tsv` `szamlalo_pontossag` sora szerint: `figyelmeztet` vagy `bukik`.
+    Hiányzó tábla vagy sor: `bukik`. Ismeretlen mód, rossz fejléc vagy kétszer álló kapcsoló MeresHiba."""
+    szoveg = olvas(root or ROOT, ref, KAPU_MODOK)
+    if szoveg is None:
+        return MOD_BUKIK
+    fej, sorok = tabla_sorokkal(szoveg)
+    if fej is None:
+        return MOD_BUKIK
+    if fej != KAPU_MODOK_OSZLOPOK:
+        raise MeresHiba('%s: a fejléc eltér a várttól: %r' % (KAPU_MODOK, fej))
+    talalt = [m for _n, m in sorok if m and m[0] == KAPCSOLO]
+    if not talalt:
+        return MOD_BUKIK
+    if len(talalt) > 1:
+        raise MeresHiba('%s: a kapcsoló kétszer áll (%s)' % (KAPU_MODOK, KAPCSOLO))
+    mod = talalt[0][1] if len(talalt[0]) > 1 else ''
+    if mod not in (MOD_FIGYELMEZTET, MOD_BUKIK):
+        raise MeresHiba('%s: ismeretlen mód (%s: %r)' % (KAPU_MODOK, KAPCSOLO, mod))
+    return mod
+
+
+def lefokoz(talalatok, mod):
+    """Figyelmeztető módban minden HIBA FIGYELMEZTETESre fokozódik le, `[figyelmeztető mód: HIBA lenne] ` előtaggal.
+    A találat 4-es (szint, fájl, sor, üzenet) vagy 5-ös (…, ok_id, üzenet) is lehet; a szint az első, az üzenet az utolsó."""
+    if mod != MOD_FIGYELMEZTET:
+        return list(talalatok)
+    ki = []
+    for t in talalatok:
+        if t[0] == HIBA:
+            t = (FIGYELMEZTETES,) + tuple(t[1:-1]) + (LEFOKOZ_ELOTAG + t[-1],)
+        ki.append(t)
+    return ki
+
+
+# --- (A) állapot-kapu ----------------------------------------------------------------------------------------------
+
+def _int(szoveg):
+    try:
+        return int(szoveg)
+    except (TypeError, ValueError):
+        return None
+
+
+def nyitott_ertek(r):
+    """A mérés-sor `nyitott` mezője egészként; a rossz alakot a `meresek_tabla` jelzi, itt 0. A `-` (a nyitott a mért
+    értékben) is 0: a találatszám ekkor `utana`."""
+    return int(r['nyitott']) if re.fullmatch(r'\d+', r.get('nyitott', '')) else 0
+
+
+def nyitott_a_mertekben(r):
+    """A mérés-sor `nyitott` mezője `-`: a számláló mért értéke (`utana`) már tartalmazza a név szerint nyitottat."""
+    return r.get('nyitott', '') == NINCS
+
+
+def meresek_tabla(szoveg):
+    """(hibák, {ok_id: (sorszám, sor)}) a `szamlalo_meresek.tsv` szövegéből; hibák: [(szint, sor, ok_id, üzenet)].
+    Rossz fejléc esetén a sorokat nem értelmezi (üres szótár, `None` jelzi a fejléchibát a hívónak)."""
+    hibak, sorok = [], {}
+    fej, rows = tabla_sorokkal(szoveg)
+    if fej is None:
+        return [(HIBA, 1, '-', 'nincs fejlécsor')], None
+    if fej != MERESEK_OSZLOPOK:
+        return [(HIBA, 1, '-', 'a fejléc eltér a várttól (%s): %r' % ('\t'.join(MERESEK_OSZLOPOK), fej))], None
+    for n, mezok in rows:
+        if len(mezok) != len(MERESEK_OSZLOPOK):
+            hibak.append((HIBA, n, '-', '%d mező a %d helyett' % (len(mezok), len(MERESEK_OSZLOPOK))))
+            continue
+        r = dict(zip(MERESEK_OSZLOPOK, mezok))
+        ok = r['ok_id']
+        if ok in sorok:
+            hibak.append((HIBA, n, ok, '%s: az ok kétszer áll (a %d. sor már mérte)' % (ok, sorok[ok][0])))
+            continue
+        if not re.fullmatch(r'\d+', r['nyitott']) and r['nyitott'] != NINCS:
+            hibak.append((HIBA, n, ok, '%s: a `nyitott` nem nemnegatív egész és nem `-` (%r)' % (ok, r['nyitott'])))
+        if not _PROVENIENCIA_RX.match(r['proveniencia']):
+            hibak.append((HIBA, n, ok, '%s: a proveniencia üres vagy rossz alakú (`manual` vagy `scope=… | forras=… | '
+                                       'ts=…`): %r' % (ok, r['proveniencia'])))
+        sorok[ok] = (n, r)
+    return hibak, sorok
+
+
+
+def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N):
+    """(A): a fej-állapot minden `hibaokok.tsv`-sorára: [(szint, fájl, sor, ok_id, üzenet)]. `ref=None`: a munkafa fájljai.
+    A mód (figyelmeztet/bukik) itt nem érvényesül."""
+    root = root or ROOT
+    ki = []
+    ok_szoveg = olvas(root, ref, HIBAOKOK)
+    if ok_szoveg is None:
+        return [(HIBA, HIBAOKOK, 0, '-', 'hiányzik a %s' % HIBAOKOK)]
+    _fej, okok = ok_tabla(ok_szoveg)
+    mszoveg = olvas(root, ref, MERESEK)
+    tabla_hibas, meresek = False, {}
+    if mszoveg is None:
+        ki.append((HIBA, MERESEK, 0, '-', 'hiányzik a %s: nincs számláló-mérés egyik okra sem' % MERESEK))
+    else:
+        mhibak, meresek = meresek_tabla(mszoveg)
+        for sz, n, ok, u in mhibak:
+            ki.append((sz, MERESEK, n, ok, u))
+        if meresek is None:
+            tabla_hibas, meresek = True, {}
+        else:
+            for ok, (n, _r) in meresek.items():
+                if ok not in okok:
+                    ki.append((HIBA, MERESEK, n, ok, '%s: árva mérés: az ok_id nincs a %s-ben' % (ok, HIBAOKOK)))
+    bsz = olvas(root, ref, BEFAGYASZTAS)
+    befagyasztott_idk = set()
+    if bsz is not None:
+        _bf, brows = tabla_sorokkal(bsz)
+        befagyasztott_idk = {m[0] for _n, m in brows if m}
+    mero_cache = {}
+
+    def mero(ut):
+        if ut not in mero_cache:
+            sz = olvas(root, ref, ut)
+            if sz is None:
+                mero_cache[ut] = MeresHiba('hiányzik a mérő TSV: %s' % ut)
+            else:
+                try:
+                    mero_cache[ut] = meres_sorai(sz, ut)
+                except MeresHiba as hiba:
+                    mero_cache[ut] = hiba
+        if isinstance(mero_cache[ut], MeresHiba):
+            raise mero_cache[ut]
+        return mero_cache[ut]
+
+    for ok_id, r in okok.items():
+        o_sor = r['_sor']
+
+        def uj(szint, fajl, sor, uzenet, ok_id=ok_id):
+            ki.append((szint, fajl, sor, ok_id, '%s: %s' % (ok_id, uzenet)))
+
+        utana = _int(r.get('utana', ''))
+        allapot = r.get('allapot', '')
+        m_sor, m = meresek.get(ok_id, (None, None))
+        ny = nyitott_ertek(m) if m else 0
+        if utana is None:
+            uj(HIBA, HIBAOKOK, o_sor, 'a számláló értéke nem egész (%r)' % r.get('utana', ''))
+        elif allapot == NYITOTT and utana == 0 and ny == 0:
+            uj(HIBA, HIBAOKOK, o_sor, 'nyitott ok 0-s számlálóval: a számláló vak, vagy az állapot elavult '
+                                      '(K54 kapu-döntés 2)')
+        elif allapot == NYITOTT and utana == 0:
+            uj(JELZES, HIBAOKOK, o_sor, 'hiba 0, %d név szerint nyitott (következetes, D22)' % ny)
+        elif allapot == KESZ and utana > 0:
+            uj(HIBA, HIBAOKOK, o_sor, 'kész ok nem 0-s számlálóval (%d)' % utana)
+        if allapot == KESZ and ny > 0:
+            uj(FIGYELMEZTETES, HIBAOKOK, o_sor, 'kész ok név szerint nyitott tétellel (%d)' % ny)
+        if tabla_hibas:
+            continue
+        if ok_id not in meresek:
+            uj(HIBA, HIBAOKOK, o_sor, 'nincs számláló-mérés (a %s-ben nincs sora)' % MERESEK)
+            continue
+        try:
+            ut, n = meres_mezo(m['meres'])
+        except ValueError as hiba:
+            uj(HIBA, MERESEK, m_sor, str(hiba))
+            continue
+        try:
+            sorok = mero(ut)
+        except MeresHiba as hiba:
+            uj(HIBA, MERESEK, m_sor, str(hiba))
+            continue
+        ok_sorok = okhoz_sorok(ok_id, sorok)
+        for br in ok_sorok:
+            if befagyasztott(br):
+                lid = lap_azonosito(br)
+                if lid is None or lid not in befagyasztott_idk:
+                    uj(HIBA, MERESEK, m_sor, 'a [BEFAGYASZTOTT] jelölt sor lapja (%s) nincs a lap_befagyasztas.tsv-ben'
+                       % (lid or br['lap']))
+        s = szamol(ok_sorok)
+        talalatszam = None if utana is None else utana + ny
+        if n is not None:
+            if s['n'] != n:
+                uj(HIBA, MERESEK, m_sor, 'a mérés pontossági sorainak száma %d, a `meres` mező `n=` értéke %d'
+                   % (s['n'], n))
+            if talalatszam is not None and n > talalatszam:
+                uj(HIBA, MERESEK, m_sor, 'a mérés elavult: a minta (n=%d) nagyobb a mai találatszámnál (utana=%d%s)'
+                   % (n, utana, ', nyitott=%d' % ny if ny else ''))
+        elif talalatszam is not None and s['n'] != talalatszam:
+            uj(HIBA, MERESEK, m_sor, 'a mérés elavult vagy hiányos: a mérés %d találatot ítél, a számláló ma %d%s'
+               % (s['n'], talalatszam, ' (utana=%d + nyitott=%d)' % (utana, ny) if ny else ''))
+        for mezo in ('pontossag', 'teljesseg'):
+            ertek = m[mezo] or NINCS
+            if not _egyezik(ertek, s[mezo]):
+                uj(HIBA, MERESEK, m_sor, 'a `%s` mező %s, a mérésből újraszámolva %s' % (mezo, ertek, formaz(s[mezo])))
+        p = s['pontossag']
+        if p is not None and p < kuszob:
+            if s['n'] >= min_n:
+                uj(HIBA, MERESEK, m_sor, 'a pontosság %s a küszöb (%s) alatt (n=%d)' % (formaz(p), formaz(kuszob), s['n']))
+            else:
+                uj(FIGYELMEZTETES, MERESEK, m_sor, 'kis minta (n=%d < %d): a küszöb nem alkalmazható (pontosság %s)'
+                   % (s['n'], min_n, formaz(p)))
+        elif 0 < s['n'] < min_n:
+            uj(JELZES, MERESEK, m_sor, 'kis minta (n=%d < %d)' % (s['n'], min_n))
+        k, t = s['k'], s['teljesseg']
+        if allapot == KESZ:
+            if s[ALNEGATIV] > 0:
+                uj(HIBA, MERESEK, m_sor, 'kész ok ismert helye ma is áll (ÁLNEGATÍV %d/%d): a számláló vak, a „kész” hamis'
+                   % (s[ALNEGATIV], k))
+            elif k == 0:
+                uj(JELZES, MERESEK, m_sor, 'a teljesség nem értelmezett (0/0: nincs élő ismert hely)')
+        elif t is not None and t < kuszob:
+            if k >= min_n:
+                uj(HIBA, MERESEK, m_sor, 'a teljesség %s a küszöb (%s) alatt (k=%d)' % (formaz(t), formaz(kuszob), k))
+            else:
+                uj(FIGYELMEZTETES, MERESEK, m_sor, 'kis minta (k=%d < %d): a küszöb nem alkalmazható (teljesség %s)'
+                   % (k, min_n, formaz(t)))
+    return ki
+
+
+def allapot_ellenorzes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N):
+    """(A): [(szint, fájl, sor, üzenet)] a fej-állapot minden okára (a mód nélkül; a szintek HIBA / FIGYELMEZTETES / JELZES)."""
+    return [(sz, f, n, u) for sz, f, n, _ok, u in allapot_ellenorzes_reszletes(root, ref, kuszob, min_n)]
+
+
+# --- (B) diff-kapu -------------------------------------------------------------------------------------------------
+
 def hatalyos_sorok(regi, uj):
-    """A kapu hatálya alá eső okok: új sor, változott `szamlalo`, vagy `kesz`-re váltó `allapot`."""
+    """A diff-kapu hatálya alá eső okok: új sor, változott `szamlalo`, vagy `kesz`-re váltó `allapot`."""
     ki = []
     for ok_id, r in uj.items():
         elozo = regi.get(ok_id)
@@ -222,78 +478,217 @@ def hatalyos_sorok(regi, uj):
     return ki
 
 
-def ellenoriz(alap, fej, root=None, kuszob=KUSZOB, min_n=MIN_N, kuszob_eles=False):
-    """A kapu a base..head diffen: [(szint, fájl, sor, üzenet)]. A séma-bővítés előtt (nincs `pontossag`,
-    `teljesseg`, `meres` oszlop a fej-állapotban) üres."""
+def diff_ellenorzes(alap, fej, root=None, valtozott=None):
+    """(B): a hatályos okok mérő TSV-je szerepel-e a base..head diffben: [(szint, fájl, sor, ok_id, üzenet)]."""
     root = root or ROOT
-    uj_szoveg = fajl_refnel(root, fej, HIBAOKOK)
-    uj_fej, uj = ok_tabla(uj_szoveg)
-    if uj_fej is None or not set(UJ_OSZLOPOK) <= set(uj_fej):
+    if valtozott is None:
+        valtozott = set(git(root, '-c', 'core.quotePath=false', 'diff', '--name-only', alap, fej).split('\n'))
+    _f, uj = ok_tabla(fajl_refnel(root, fej, HIBAOKOK))
+    _f, regi = ok_tabla(fajl_refnel(root, alap, HIBAOKOK))
+    mszoveg = fajl_refnel(root, fej, MERESEK)
+    if mszoveg is None or not uj:
         return []
-    _regi_fej, regi = ok_tabla(fajl_refnel(root, alap, HIBAOKOK))
-    valtozott = set(git(root, '-c', 'core.quotePath=false', 'diff', '--name-only', alap, fej).split('\n'))
-    sorszam = {r.split('\t')[0]: i for i, r in enumerate(uj_szoveg.replace('\r\n', '\n').split('\n'), 1)}
+    mhibak, meresek = meresek_tabla(mszoveg)
+    if not meresek:
+        return []
     ki = []
     for ok_id in hatalyos_sorok(regi, uj):
-        r, n_sor = uj[ok_id], sorszam.get(ok_id, 0)
+        if ok_id not in meresek:
+            continue        # a hiányzó mérés-sort az (A) jelzi
+        m_sor, m = meresek[ok_id]
         try:
-            ut, n = meres_mezo(r.get('meres', ''))
-        except ValueError as hiba:
-            ki.append((HIBA, HIBAOKOK, n_sor, '%s: %s' % (ok_id, hiba)))
-            continue
+            ut, _n = meres_mezo(m['meres'])
+        except ValueError:
+            continue        # a rossz alakot az (A) jelzi
         if ut not in valtozott:
-            ki.append((HIBA, HIBAOKOK, n_sor, '%s: a mérő TSV (%s) nem szerepel a diffben' % (ok_id, ut)))
-            continue
-        szoveg = fajl_refnel(root, fej, ut)   # a diff törölheti is: akkor a fej-állapotban nincs
-        if szoveg is None:
-            ki.append((HIBA, HIBAOKOK, n_sor, '%s: hiányzik a mérő TSV: %s' % (ok_id, ut)))
-            continue
-        try:
-            meres = meres_sorai(szoveg, ut)
-        except MeresHiba as hiba:
-            ki.append((HIBA, HIBAOKOK, n_sor, '%s: %s' % (ok_id, hiba)))
-            continue
-        ki.extend((sz, HIBAOKOK, n_sor, u)
-                  for sz, u in sor_ellenorzes(r, meres, n, kuszob, min_n, kuszob_eles))
+            ki.append((HIBA, MERESEK, m_sor, ok_id, '%s: a hatályos ok mérése nem friss: a mérő TSV (%s) nem szerepel '
+                                                    'a diffben' % (ok_id, ut)))
     return ki
+
+
+def ellenoriz_reszletes(alap=None, fej=None, root=None, kuszob=KUSZOB, min_n=MIN_N, ref=None):
+    """(mód, [(szint, fájl, sor, ok_id, üzenet)]) a mód alkalmazásával. `alap` és `fej` mellett (A) a fej-állapotra +
+    (B) a diffre; nélkülük csak (A) a munkafán (vagy a `ref`-en). A ref feloldhatatlansága RuntimeError."""
+    root = root or ROOT
+    diffes = bool(alap and fej)
+    valtozott = set(git(root, '-c', 'core.quotePath=false', 'diff', '--name-only', alap, fej).split('\n')) if diffes else None
+    allapot_ref = fej if diffes else ref
+    mod = kapu_mod(root, allapot_ref)
+    talalatok = allapot_ellenorzes_reszletes(root, allapot_ref, kuszob, min_n)
+    if diffes:
+        talalatok += diff_ellenorzes(alap, fej, root, valtozott)
+    return mod, lefokoz(talalatok, mod)
+
+
+def ellenoriz(alap=None, fej=None, root=None, kuszob=KUSZOB, min_n=MIN_N):
+    """A kapu: [(szint, fájl, sor, üzenet)] a mód alkalmazásával; szintek: HIBA / FIGYELMEZTETES / JELZES.
+    Base/head nélkül csak (A) a munkafán."""
+    _mod, t = ellenoriz_reszletes(alap, fej, root, kuszob, min_n)
+    return [(sz, f, n, u) for sz, f, n, _ok, u in t]
+
+
+# --- élő futtatás (--futtat) ---------------------------------------------------------------------------------------
+
+def szamlalo_kimenet_ertelmez(kimenet):
+    """(mért érték vagy None, nyitott darab): a mért érték az utolsó, önállóan egész számot tartalmazó sor (a `folt_kapu.py
+    --futtat` szabálya: a kimenet utolsó egész száma; ha nincs csak számot tartalmazó sor, az utolsó egész szám bárhol);
+    a nyitott az `<ok> nyitott: n` sor `n`-je, hiányában 0. CRLF-tűrő."""
+    sorok = kimenet.replace('\r\n', '\n').split('\n')
+    nyitott = 0
+    for s in sorok:
+        m = _NYITOTT_SOR_RX.match(s)
+        if m:
+            nyitott = int(m.group(1))
+    onallo = [s for s in sorok if re.fullmatch(r'\s*-?\d+\s*', s)]
+    if onallo:
+        return int(onallo[-1]), nyitott
+    szamok = re.findall(r'-?\d+', kimenet)
+    return (int(szamok[-1]) if szamok else None), nyitott
+
+
+def szamlalo_futtat(root, parancs, idokorlat=1800):
+    """(mért, nyitott, üzenet): a számláló parancsa a repó gyökeréből (`shlex.split`, nincs shell); hiba esetén mért None."""
+    args = shlex.split(parancs)
+    if args and args[0] in ('python', 'python3'):
+        args[0] = sys.executable
+    try:
+        p = subprocess.run(args, cwd=root, capture_output=True, timeout=idokorlat,
+                           env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    except subprocess.TimeoutExpired:
+        return None, 0, 'időtúllépés (%d mp)' % idokorlat
+    except OSError as hiba:
+        return None, 0, 'a parancs nem indítható: %s' % hiba
+    mert, nyitott = szamlalo_kimenet_ertelmez(p.stdout.decode('utf-8', errors='replace'))
+    if p.returncode not in (0, 1) or mert is None:
+        return None, nyitott, 'a számláló nem adott számot (kilépési kód %d)' % p.returncode
+    return mert, nyitott, ''
+
+
+def futtat(root=None, ok_id=None, idokorlat=1800, ki=print):
+    """A számlálók élő futtatása és az `utana` / `nyitott` tárolt értékével való összevetése. (eltérések száma, okok
+    száma); ismeretlen `ok_id` vagy hiányzó tábla MeresHiba. Lassú (okonként perc): nem CI-, nem push_elott-feladat."""
+    root = root or ROOT
+    _fej, okok = ok_tabla(olvas(root, None, HIBAOKOK))
+    if not okok:
+        raise MeresHiba('hiányzik vagy üres a %s' % HIBAOKOK)
+    if ok_id is not None and ok_id not in okok:
+        raise MeresHiba('ismeretlen ok_id: %s' % ok_id)
+    mszoveg = olvas(root, None, MERESEK)
+    meresek = meresek_tabla(mszoveg)[1] if mszoveg is not None else {}
+    meresek = meresek or {}
+    eltero = 0
+    idk = [ok_id] if ok_id else list(okok)
+    for oid in idk:
+        r = okok[oid]
+        if not r.get('szamlalo'):
+            ki('HIBA %s: nincs számláló' % oid)
+            eltero += 1
+            continue
+        tarolt_utana = _int(r.get('utana', ''))
+        tarolt_ny = nyitott_ertek(meresek[oid][1]) if oid in meresek else 0
+        ny_merteken = oid in meresek and nyitott_a_mertekben(meresek[oid][1])
+        mert, ny, uzenet = szamlalo_futtat(root, r['szamlalo'], idokorlat)
+        if mert is None:
+            ki('HIBA %s: %s' % (oid, uzenet))
+            eltero += 1
+            continue
+        if ny_merteken:
+            if mert == tarolt_utana:
+                ki('rendben %s: utana=%d (a nyitott a mért értékben)' % (oid, mert))
+            else:
+                ki('HIBA %s: tárolt utana=%s, mért utana=%d (a nyitott a mért értékben)' % (oid, r.get('utana', ''), mert))
+                eltero += 1
+        elif mert == tarolt_utana and ny == tarolt_ny:
+            ki('rendben %s: utana=%d, nyitott=%d (tárolt = mért)' % (oid, mert, ny))
+        else:
+            ki('HIBA %s: tárolt utana=%s nyitott=%d, mért utana=%d nyitott=%d' % (oid, r.get('utana', ''), tarolt_ny, mert, ny))
+            eltero += 1
+    ki('--futtat: %d ok, %d eltérés' % (len(idk), eltero))
+    return eltero, len(idk)
 
 
 # --- CLI ----------------------------------------------------------------------------------------------------------
 
+_SULY = {JELZES: 1, FIGYELMEZTETES: 2, HIBA: 3}
+
+
+def osszesito(mod, talalatok, ok_idk):
+    """Az összesítő sor: okonként a legsúlyosabb szint (a lefokozott HIBA a „HIBA lenne” csoportba)."""
+    legrosszabb = {}
+    for sz, _f, _n, ok, u in talalatok:
+        suly = 3 if (sz == HIBA or LEFOKOZ_ELOTAG in u) else _SULY.get(sz, 0)
+        if ok in ok_idk:
+            legrosszabb[ok] = max(legrosszabb.get(ok, 0), suly)
+    h = sum(1 for v in legrosszabb.values() if v == 3)
+    f = sum(1 for v in legrosszabb.values() if v == 2)
+    j = sum(1 for v in legrosszabb.values() if v == 1)
+    return ('E51 (%s): %d okon HIBA%s, %d okon figyelmeztetés, %d okon jelzés; %d ok rendben, összesen %d'
+            % (mod, h, ' lenne' if mod == MOD_FIGYELMEZTET else '', f, j, len(ok_idk) - len(legrosszabb), len(ok_idk)))
+
+
+def _kiir(mod, talalatok):
+    felirat = {FIGYELMEZTETES: 'FIGYELMEZTETÉS', JELZES: 'JELZÉS'}
+    for sz, f, n, _ok, u in talalatok:
+        print('%s %s:%d %s' % (felirat.get(sz, sz), f, n, u))
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(description='A számláló-pontossági kapu mérője (F241-K54, E51)')
+    p = argparse.ArgumentParser(description='A számláló-pontossági kapu (F241-K54, E51)')
     p.add_argument('--meres', help='egy mérő TSV újraszámolása')
     p.add_argument('--csoport', help='csak ennek a csoportnak a sorai (--meres mellett)')
-    p.add_argument('--alap', help='a kapu alapja (base ref)')
+    p.add_argument('--sor', metavar='OK_ID', help='a szamlalo_meresek.tsv-be illő `pontossag<TAB>teljesseg` mezők '
+                                                 'az ok csoportszűrésével (--meres mellett)')
+    p.add_argument('--allapot', action='store_true', help='csak az állapot-kapu (A), a munkafán vagy a --ref-en')
+    p.add_argument('--ref', help='az --allapot ref-je (alap: a munkafa)')
+    p.add_argument('--alap', help='a kapu alapja (base ref): (A)+(B)')
     p.add_argument('--fej', default='HEAD', help='a kapu feje (alap: HEAD)')
-    p.add_argument('--kuszob', type=float, default=KUSZOB, help='pontossági küszöb (szerkesztői döntés; alap 0.8)')
+    p.add_argument('--futtat', action='store_true', help='a hibaokok.tsv számlálóinak élő futtatása és az utana/nyitott '
+                                                        'összevetése (lassú: nem CI, nem push_elott)')
+    p.add_argument('--ok', metavar='OK_ID', help='a --futtat egyetlen okra')
+    p.add_argument('--kuszob', type=float, default=KUSZOB, help='pontossági küszöb (alap 0.8)')
     p.add_argument('--min-n', type=int, default=MIN_N, help='a legkisebb nem „kis” minta (alap 10)')
-    p.add_argument('--kuszob-eles', action='store_true', help='a küszöb alatti pontosság HIBA (a döntésig ne)')
     a = p.parse_args(argv)
     if a.meres:
         try:
-            s = szamol(meres_beolvas(a.meres), a.csoport)
+            sorok = meres_beolvas(a.meres)
         except MeresHiba as hiba:
             print('HIBA: %s' % hiba)
             return 2
+        if a.sor:
+            s = szamol(okhoz_sorok(a.sor, sorok))
+            print('%s\t%s' % (formaz(s['pontossag']), formaz(s['teljesseg'])))
+            return 0
+        s = szamol(sorok, a.csoport)
         print('n=%d · VALÓDI %d / ÁLPOZITÍV %d / NEM ELDÖNTHETŐ %d · pontossag=%s · MEGTALÁLT %d / ÁLNEGATÍV %d · '
               'teljesseg=%s' % (s['n'], s[VALODI], s[ALPOZITIV], s[NEM_ELDONTHETO], formaz(s['pontossag']),
                                 s[MEGTALALT], s[ALNEGATIV], formaz(s['teljesseg'])))
+        print('kizárt (befagyasztott) %d' % s['kizart'])
         if s['n'] and s['n'] < a.min_n:
             print('FIGYELMEZTETÉS: kis minta (n=%d < %d)' % (s['n'], a.min_n))
         return 0
-    if not a.alap:
-        p.error('--meres vagy --alap kell')
+    if a.futtat:
+        try:
+            eltero, _db = futtat(ROOT, a.ok)
+        except MeresHiba as hiba:
+            print('HIBA: %s' % hiba)
+            return 2
+        return 1 if eltero else 0
+    if not a.allapot and not a.alap:
+        p.error('--meres, --allapot, --alap vagy --futtat kell')
     try:
-        talalatok = ellenoriz(a.alap, a.fej, ROOT, a.kuszob, a.min_n, a.kuszob_eles)
-    except RuntimeError as hiba:
+        if a.alap:
+            mod, talalatok = ellenoriz_reszletes(a.alap, a.fej, ROOT, a.kuszob, a.min_n)
+            ref = a.fej
+        else:
+            mod, talalatok = ellenoriz_reszletes(None, None, ROOT, a.kuszob, a.min_n, ref=a.ref)
+            ref = a.ref
+        _f, okok = ok_tabla(olvas(ROOT, ref, HIBAOKOK))
+    except (RuntimeError, MeresHiba) as hiba:
         print('HIBA: %s' % hiba)
         return 2
-    for sz, f, n, u in talalatok:
-        print('%s %s:%d %s' % ('FIGYELMEZTETÉS' if sz == FIGYELMEZTETES else sz, f, n, u))
-    hiba = any(sz == HIBA for sz, _f, _n, _u in talalatok)
-    print('E51: %s' % ('HIBA' if hiba else 'RENDBEN'))
-    return 1 if hiba else 0
+    _kiir(mod, talalatok)
+    print(osszesito(mod, talalatok, set(okok)))
+    return 1 if any(t[0] == HIBA for t in talalatok) else 0
 
 
 if __name__ == '__main__':
