@@ -52,7 +52,7 @@ class Szamok(unittest.TestCase):
             v = vizsgalat.kapu(melleklet(azonosito).vizsgalat)
             self.assertEqual(v.bent + v.csoport + v.egyen + v.nyitva, v.osszes, azonosito)
         v = melleklet('HAMART-001').vizsgalat
-        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1542, 242, 0, 1840))
+        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (55, 48, 1542, 243, 0, 1840))   # K37: az 5Móz 28:18 kikerült
         # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
@@ -231,7 +231,7 @@ class Megjelenites(unittest.TestCase):
                 self.assertNotIn(tiltott, szoveg, azonosito)
             self.assertIn('scope=', '\n'.join(sor.szoveg for sor in sorok), azonosito)
         szoveg = '\n'.join(lathato(sor) for sor in melleklet_lap('HAMART-001'))
-        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 242 egyenként elutasított = 1 784 vers.',
+        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 243 egyenként elutasított = 1 785 vers.',
                       szoveg)
         self.assertIn('## Csoportosan kizárt versek, okonként', szoveg)
 

@@ -157,7 +157,7 @@ class ALapon(unittest.TestCase):
         családjába olvad (előtte 23)."""
         szoveg13 = '\n'.join(pont('HAMART-001', 'Károli-megfelelők'))
         szoveg14 = '\n'.join(pont('HAMART-001', 'Rejtett / hamis párhuzam'))
-        self.assertIn('A motívum 49 helye közül 48 helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli 22 '
+        self.assertIn('A motívum 48 helye közül 47 helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli 22 '
                       'különböző magyar szót használ', szoveg13)   # F241-D23 M2
         # DT-F280b (F280.19, 1.9): „2 szónak” a „2-nak” helyett
         self.assertIn('a motívum 15 szava közül 2 szónak van', szoveg14)

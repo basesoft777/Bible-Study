@@ -48,7 +48,7 @@ class HF15_TobbversesHelyek(unittest.TestCase):
     def test_a_mondat_a_valodi_adaton(self):
         for az, varhato in (('ISTENTISZT-001', '20 igehely, mindegyik egyetlen vers.'),
                             ('TEREMT-001', '43 igehely; közülük egy több verset fog át.'),
-                            ('HAMART-001', '49 igehely; közülük 6 több verset fog át.')):
+                            ('HAMART-001', '48 igehely; közülük 6 több verset fog át.')):
             self.assertTrue(_sorok(az)[0].endswith('| %s |' % varhato), (az, _sorok(az)[0]))
 
     def test_tobbverses_szamlalo(self):
