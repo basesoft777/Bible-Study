@@ -242,6 +242,13 @@ class Javitas(unittest.TestCase):
         for s in self.sorok:
             if s['allapot'] == 'kezi':
                 continue
+            if s['hiba'] == 'hivatkozas':
+                # a hivatkozás-sor javított alakja üres is lehet: a tiszta törlés (F240 L3 „Joel Joel 4:14” → „Joel 4:14”,
+                # F240.L7; 2e6ca4965, 5969358ed) a forrás-alakot elhagyja; a nem horgonyozott beszúrás (H7655 „3:19” → „Dan 3:19”,
+                # 4ab187d98) `jelolt_marad`, de javított alakja van (lásd test_hivatkozas_sorok)
+                if s['allapot'] == 'javitva':
+                    self.assertTrue(s['forras_alak'])
+                continue
             self.assertEqual(bool(s['javitott_alak']), s['allapot'] == 'javitva')
             if s['allapot'] == 'javitva' and s['hiba'] == 'pe_mem':
                 # a forrás (JSON) alakban nincs dagesses pe (DT-F107f)
@@ -382,9 +389,15 @@ class Nezet(unittest.TestCase):
         fej = s[2].split('\t')
         h = [dict(zip(fej, x.split('\t'))) for x in s[3:] if x and x.split('\t')[3] == 'hivatkozas']
         self.assertTrue(h)
+        # a javítás forrása: F34 / F46 (F107.33), F240 L3 / L7 / L8 (naplok/LXXBDB_*_csere.tsv; 2e6ca4965, 5969358ed, dd1db877a),
+        # F0.81.B6 (Sefaria-token, konkordancia/BDB_rokon_irasok.tsv)
         for d in h:
+            if d['allapot'] == 'jelolt_marad':
+                # az egyetlen nem horgonyozott sor: H7655 „3:19” → „Dan 3:19” (F240.L7 javítókör, 4ab187d98), a nézeten nincs rajta
+                self.assertEqual((d['strong'], d['sorszam']), ('H7655', ''))
+                continue
             self.assertEqual(d['allapot'], 'javitva')
-            self.assertRegex(d['indok'], r'F34|F46')
+            self.assertRegex(d['indok'], r'F34|F46|F240[ .]L[378]|F0\.81\.B6')
             self.assertTrue(d['sorszam'])
 
     def test_nezet_csak_jovahagyott_elteres(self):
