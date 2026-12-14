@@ -990,7 +990,7 @@ def szamol_s9_usz_egyelemu(gyoker=None):
 
 
 def szamol_bdb_glossza_elso_alany():
-    """BDB-GLOSSZA-ELSO-ALANY (F241-D20, DT-F241pb): a lap BDB-összegzésének (`pontcim_mero.lapi_szamol`, a lap saját bemenete
+    """BDB-GLOSSZA-ELSO-ALANY (F241-D20, DT1211): a lap BDB-összegzésének (`pontcim_mero.lapi_szamol`, a lap saját bemenete
     és hívása) azon egységei, amelyek glosszája a felsorolás első „-ról/-ről” használati alanyával zárul (a forrásban utána újabb
     „-ról/-ről” tag áll: `kartya_lap._rol_felsorolas_le` felismerése). A felismerés a szabály maga; a generátor fő ági őre
     (`_rol_fo_ag_vagas`) a tartalomvesztő vágást nem engedi, ezek a sorok nyitottak maradnak (név szerint)."""

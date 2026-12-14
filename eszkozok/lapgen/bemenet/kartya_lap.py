@@ -470,7 +470,7 @@ def _bdb_utoszuro(gl, hu):
     if gl and _zarojelnel_csonka(gl, hu):
         gl = None
     if gl:
-        # F241-D20, DT-F241pb: a felsorolás első „-ról/-ről” alanya a fő ágon is elmarad (ugyanaz a szabály, mint a tartalék-ágakon),
+        # F241-D20, DT1211: a felsorolás első „-ról/-ről” alanya a fő ágon is elmarad (ugyanaz a szabály, mint a tartalék-ágakon),
         # a fő ági őrrel (`_rol_fo_ag_vagas`)
         gl = _rol_fo_ag_vagas(gl, hu)
     return gl
@@ -491,10 +491,22 @@ def _rol_fo_ag_vagas(gl, hu):
     if not uj or uj == gl:
         return gl
     levagott = gl[len(uj):].strip(' ,').lower()
-    vege = uj.rsplit(',', 1)[-1].strip().lower()
-    if re.search(r'(?:ról|ről)\b', uj) or vege in _ROL_FO_META or re.search(r'(?:értelemben|ként)$', vege):
+    # (4) a levágott tag igei szerkezet („letérni útjáról”, H5493: a jelentés része); (5) a forrásban a következő „-ról” tag csak
+    # zárójelben áll („(mind a קִישֹׁן -ról)”, H5158: nem felsorolástag) — a független ellenőr lelete
+    if re.search(r'\w[^\W\daeiouáéíóöőúüű]ni\b', levagott) or re.match(r'(?:azaz|mint\b|valaki|valami|arról|erről)', levagott):
         return gl
-    if re.match(r'(?:azaz|mint|valaki|valami|arról|erről)', levagott):
+    n = (hu or '').find(gl)
+    tovabb = re.split(r'\s[—–]\s', hu[n + len(gl):], maxsplit=1)[0] if n >= 0 else ''
+    if not _ROL_TAG.search(re.sub(r'\([^()]*\)', '', tovabb)):
+        return gl
+    reszek = [r.strip() for r in uj.split(',')]
+    # (2) a záró használati/nyelvtani jelző („abszolút használatban”, „egyes számban”) a levágott alannyal együtt elmarad, ha előtte
+    # meghatározás áll („leteríttetni, abszolút használatban, lovakról …” → „leteríttetni”); egyedül („Átvitten, …”) nem
+    while len(reszek) > 1 and reszek[-1].lower() in _ROL_FO_META:
+        reszek.pop()
+    uj = ', '.join(reszek)
+    vege = reszek[-1].lower()
+    if re.search(r'(?:ról|ről)\b', uj) or vege in _ROL_FO_META or re.search(r'(?:értelemben|ként)$', vege):
         return gl
     return uj
 

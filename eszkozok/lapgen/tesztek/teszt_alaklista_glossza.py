@@ -304,7 +304,7 @@ class PontcimLapiMeres(unittest.TestCase):
         self.assertEqual(KL._szakasz_glossza('Qal', 'kézi címke', hu, False, ('BDB7254', 'Qal/-/-')),
                          KL._szakasz_glossza('Qal', 'kézi címke', hu, False))
 
-    # 2. javítókör (a független ellenőr K1, K3, K4 lelete; DT-F241pb)
+    # 2. javítókör (a független ellenőr K1, K3, K4 lelete; DT1211)
     def test_rol_felsorolas_elso_alanya(self):    # H1438/7, H0622/3: a következő tag is „-ról” → a farok elmarad
         hu = 'Niph`al perfectum נִגְדַּע Ám 3:14; — levágatik, oltárszarvakról 3:14, bálványokról Ez 6:6 (|| נשׁבר)'
         self.assertEqual(KL._rol_felsorolas_le('levágatik, oltárszarvakról', hu), 'levágatik')
@@ -327,6 +327,10 @@ class PontcimLapiMeres(unittest.TestCase):
         self.assertEqual(KL._rol_fo_ag_vagas('átvitt értelemben, Júda bálványimádásáról', hu), 'átvitt értelemben, Júda bálványimádásáról')
         hu = 'Qal 1 d hallani valamiről, valakiről 1Móz 14:14; a hírről 2Sám 13:21'
         self.assertEqual(KL._rol_fo_ag_vagas('hallani valamiről, valakiről', hu), 'hallani valamiről, valakiről')
+        hu = 'Qal 1 félrefordulni, letérni útjáról 1Sám 6:12; a gonoszokról Péld 4:27'   # igei levágott tag (H5493)
+        self.assertEqual(KL._rol_fo_ag_vagas('félrefordulni, letérni útjáról', hu), 'félrefordulni, letérni útjáról')
+        hu = '1 patak, szűk medrében rohanó vízről (mind a קִישֹׁן -ról) Bír 5:21'   # a folytatás „-ról” tagja zárójelben (H5158)
+        self.assertEqual(KL._rol_fo_ag_vagas('patak, szűk medrében rohanó vízről', hu), 'patak, szűk medrében rohanó vízről')
 
     def test_rol_felsorolas_a_fo_agon_is(self):    # H8074 BDB8796 Qal/1: a közös utószűrő (fő ág, kibontott cím, token) is leveszi
         hu = ('1 elpusztul, Támárról 2Sám 13:20 (azaz megfosztatott, vagy elhagyatott; mások megrémült), személyről másutt késői JSir 1:16; '
