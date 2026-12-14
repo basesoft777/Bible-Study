@@ -72,6 +72,64 @@ class EllenorModell(unittest.TestCase):
         self.assertEqual(em.definicio_modellje('fuggetlen-ellenor'), 'opus')
         self.assertIsNone(em.vizsgal('fuggetlen-ellenor', None)[1])
 
+    def test_altalanos_definicio_egyezes(self):
+        # valódi definíciók: allapot-felmero = haiku, hibaok-kereso = sonnet (a F241 lelet esetei)
+        self.assertIsNone(em.feldolgoz(be('allapot-felmero', 'haiku'))[0])
+        self.assertIsNone(em.feldolgoz(be('allapot-felmero', 'claude-haiku-4-5'))[0])
+        u = em.feldolgoz(be('allapot-felmero', 'sonnet'))[0]
+        self.assertIsNotNone(u)
+        self.assertIn('`haiku`', u)
+        u = em.feldolgoz(be('hibaok-kereso', 'opus'))[0]
+        self.assertIsNotNone(u)
+        self.assertIn('`sonnet`', u)
+        self.assertIsNone(em.feldolgoz(be('hibaok-kereso', 'sonnet[1m]'))[0])
+
+    def test_altalanos_modell_nelkul_es_definicio_nelkul(self):
+        self.assertEqual(em.feldolgoz(be('allapot-felmero')), (None, None))
+        self.assertEqual(em.feldolgoz(be('allapot-felmero', '')), (None, None))
+        self.assertEqual(em.feldolgoz(be('nincs-ilyen-agent', 'opus')), (None, None))
+
+    def test_altalanos_temp_definicio(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'proba.md'), 'w', encoding='utf-8') as f:
+                f.write('---\nname: proba\nmodel: sonnet\n---\n')
+            self.assertIsNone(em.vizsgal('proba', 'sonnet', d)[0])
+            self.assertIsNotNone(em.vizsgal('proba', 'fable', d)[0])
+            self.assertIsNone(em.vizsgal('proba', None, d)[0])
+
+    def test_frontmatter_idezojel_inherit_crlf(self):
+        def ir(d, nev, szoveg):
+            with open(os.path.join(d, nev + '.md'), 'w', encoding='utf-8', newline='') as f:
+                f.write(szoveg)
+        with tempfile.TemporaryDirectory() as d:
+            ir(d, 'idez', '---\nname: idez\nmodel: "sonnet"\n---\n')
+            ir(d, 'inh', '---\nname: inh\nmodel: inherit\n---\n')
+            ir(d, 'crlf', '---\r\nname: crlf\r\nmodel: haiku\r\n---\r\n')
+            ir(d, 'torzs', '---\nname: torzs\n---\nmodel: opus\n')
+            self.assertEqual(em.definicio_modellje('idez', d), 'sonnet')
+            self.assertIsNotNone(em.vizsgal('idez', 'opus', d)[0])
+            self.assertIsNone(em.vizsgal('inh', 'opus', d)[0])
+            self.assertEqual(em.definicio_modellje('crlf', d), 'haiku')
+            self.assertIsNotNone(em.vizsgal('crlf', 'sonnet', d)[0])
+            self.assertIsNone(em.vizsgal('crlf', 'haiku', d)[0])
+            self.assertEqual(em.definicio_modellje('torzs', d), 'opus')  # tartalék: az egész szövegen keres (2. kör)
+
+    def test_frontmatter_turo_alakok(self):
+        esetek = {
+            'bom': '\ufeff---\nname: x\nmodel: sonnet\n---\n',
+            'ures': '\n---\nname: x\nmodel: sonnet\n---\n',
+            'szokoz': '---  \nname: x\nmodel: sonnet\n---  \nTörzs\n',
+            'hosszu': '---\nname: x\ndescription: ' + 'a' * 5000 + '\nmodel: sonnet\n---\n',
+            'zaro_nelkul': '---\nname: x\nmodel: sonnet\n',
+        }
+        with tempfile.TemporaryDirectory() as d:
+            for nev, szoveg in esetek.items():
+                with open(os.path.join(d, nev + '.md'), 'w', encoding='utf-8', newline='') as f:
+                    f.write(szoveg)
+                self.assertEqual(em.definicio_modellje(nev, d), 'sonnet', nev)
+                self.assertIsNone(em.vizsgal(nev, 'sonnet', d)[0], nev)
+                self.assertIsNotNone(em.vizsgal(nev, 'opus', d)[0], nev)
+
     def test_main_kimenet(self):
         ki = io.StringIO()
         sys.stdin = type('S', (), {'buffer': io.BytesIO(be('fuggetlen-ellenor', 'sonnet'))})()
