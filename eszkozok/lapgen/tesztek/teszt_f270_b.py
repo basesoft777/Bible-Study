@@ -232,8 +232,7 @@ class VonzatJegyzetLe(unittest.TestCase):
                 self.assertEqual(self.G.vonzat_jegyzet_le(g), vart)
 
     def test_csak_jegyzet_vagy_nev_ures(self):
-        for g in ('׳א + más szám általában megelőzi', 'rendszerint utána לְ + infinitivus', '׳שׁ + más szám',
-                  'יָהוּ+? Zebulon', 'יָה+? Zerubbábel', 'יָה+? Júda'):
+        for g in ('׳א + más szám általában megelőzi', 'rendszerint utána לְ + infinitivus'):
             with self.subTest(g=g):
                 self.assertIsNone(self.G.vonzat_jegyzet_le(g))
 
@@ -243,13 +242,19 @@ class VonzatJegyzetLe(unittest.TestCase):
         self.assertEqual(self.G.vonzat_jegyzet_le('a dolgot jelölő ל +'), 'a dolgot jelölő ל')
 
     def test_ellenpelda_heber_nelkuli_nem_valtozik(self):
-        for g in ('siet, igyekszik', 'nagynak lenni', None, 'szó + jel'.replace(' + ', ' és ')):
+        for g in ('siet, igyekszik', 'nagynak lenni', None, 'tárgyesettel +', 'csonka, +'):   # a héber nélküli „+” nem vág
             self.assertEqual(self.G.vonzat_jegyzet_le(g), g)
+
+    def test_nevtoredek_es_rovid_fejlec(self):    # a független ellenőr: H3460/2, H5838/9, H7651/5
+        self.assertEqual(self.G.vonzat_jegyzet_le('יָהוּ+? Zebulon'), 'Zebulon')
+        self.assertEqual(self.G.vonzat_jegyzet_le('׳שׁ + más szám'), '׳שׁ + más szám')
+        self.assertIsNone(self.G.vonzat_jegyzet_le('׳א + más szám általában megelőzi'))
+        self.assertIsNone(self.G.vonzat_jegyzet_le('rendszerint utána לְ + infinitivus'))
 
     def test_bdb_ag_vegen(self):
         self.assertEqual(self.G.bdb_olvasoi_glossza('3', '', '3 siet, igyekszik, ל + főnévi igenév követi Józs 10:13'),
                          'siet, igyekszik')
-        self.assertIsNone(self.G.bdb_olvasoi_glossza('2', '', '2 יָהוּ+? Zebulon 1Krón 27:19.'))
+        self.assertEqual(self.G.bdb_olvasoi_glossza('2', '', '2 יָהוּ+? Zebulon 1Krón 27:19.'), 'Zebulon')
 
 
 if __name__ == '__main__':

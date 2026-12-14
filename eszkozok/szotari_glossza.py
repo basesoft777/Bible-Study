@@ -434,21 +434,28 @@ def _bdb_olvasoi_glossza_alap(jel, cimke, szoveg):
 _HEBER_BETU = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f]')
 _HEBER_PLUSZ_FEJLEC = re.compile(r'(?:[^\W\d_]+ )*[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f]+ \+ (?:személy|dolog|hely)')
 _LOGO_PLUSZ = re.compile(r'(?:[^\W\d_]+ )+[\u0590-\u05ff\ufb1d-\ufb4f]+ \+')
+# előtag nélküli alpont-fejléc „<héber> + <1–2 magyar szó>” („׳שׁ + más szám”, a testvér „más szám nélkül” párja; a független ellenőr)
+_HEBER_PLUSZ_ROVID = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f׳]+ \+ [^\W\d_]+(?: [^\W\d_]+)?')
+# héber névtöredék + „+?” + a név viselőjének azonosítója („יָהוּ+? Zebulon”): a magyar rész a glossza (a testvérszakaszok mintája)
+_HEBER_NEVTOREDEK = re.compile(r'^[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f׳]+\+\?\s*(?P<nev>[^\W\d_][^\u0590-\u05ff\ufb1d-\ufb4f]*)$')
 
 
 def vonzat_jegyzet_le(g):
-    """A glosszából az első vesszős, héber betűt vagy „+” jelet tartalmazó tag és minden utána álló elmarad (a
-    jelentés-tag marad); ha előtte nincs meghatározás, None. Kivétel: a teljes glossza `[magyar szavak] <héber elöljáró> + <személy|dolog|
+    """A glosszából az első vesszős, héber betűt tartalmazó tag és minden utána álló elmarad (a jelentés-tag marad; a héber
+    nélküli „+” nem vág); ha előtte nincs meghatározás, None. A „<héber>+? Név” tagból a név marad. Kivétel: a teljes glossza `[magyar szavak] <héber elöljáró> + <személy|dolog|
     hely>` szerkezet-fejléc (változatlan); a lógó záró „ +” (magyar leírás + héber elöljáró után) csak levágódik."""
     if not g or not _HEBER_BETU.search(g):
         return g
-    if _HEBER_PLUSZ_FEJLEC.fullmatch(g):
+    if _HEBER_PLUSZ_FEJLEC.fullmatch(g) or _HEBER_PLUSZ_ROVID.fullmatch(g):
         return g
     if _LOGO_PLUSZ.fullmatch(g):
         return g[:-2].rstrip()
     tagok = [t.strip() for t in g.split(',')]
     for i, t in enumerate(tagok):
         if _HEBER_BETU.search(t):   # a héber nélküli „+” (`tárgyesettel +`, `..., +`) a régi úton marad
+            m = _HEBER_NEVTOREDEK.match(t)
+            if m and m.group('nev').strip():
+                return ', '.join(tagok[:i] + [m.group('nev').strip()])
             return ', '.join(tagok[:i]) or None
     return g
 
