@@ -1,0 +1,21 @@
+1. **Az általános ismétlésfigyelő valóban csak figyelmeztet.** Az `ismetlesek()` listát ad vissza, a `futtat()` kiírja az első 20 találatot, majd 0-val tér vissza. A konfigurációban nincs figyelmeztetést bukássá emelő kapcsoló. (`ismetles.py:130–165`, `fo.py:27,166–168,263–269`, `konfig.py:59–67`)
+
+2. **Más ismétlés viszont buktathat, mindkét módban.** A kritérium 12 szavas részletének ismétlődése, teljes lapon a hiánya is `KapuHiba`. A táblázatos ismétléshez külön bukási küszöb tartozik, legalább 8 szavas mondat 3 cellában. A `cimke_ismetles.py` csak logikai értékeket ad vissza, következményük a mellékelt kódból nem állapítható meg. (`ismetles.py:73–93,111–119`, `konfig.py:60–65`, `fo.py:157–159`, `cimke_ismetles.py:13–32`)
+
+3. **A három eredménymező közül csak a nyersjel és a motívumazonosító vált bukásra kiadáskor.** Mindkettő `BemenetHiba`, amelyet a `futtat()` 1-es visszatéréssé alakít. A `KapuHiba` öröklése a hiányzó `vizsgalat.py` miatt nem ellenőrizhető. Befagyasztott lap kihagyásakor 0 is lehet az eredmény tényleges generálás nélkül. (`fo.py:53–64,84–100,217–235`, `ismetles.py:20`)
+
+4. **Van ellenőrzést megkerülő út.** `festek=True` vagy hiányzó tudományos nézet esetén a készlap-ellenőrzések, köztük a motívumazonosító és az ismétlés, kimaradnak. Gerinc nélkül a nyersjel-találatok üresnek számítanak. A szokásos `futtat()` nem kapcsolja be a festést. (`fo.py:103–108,133–135,152–168,231–232`)
+
+5. **A GK-27 megelőzi a nyersjel- és motívumazonosító-ellenőrzést**, de a Kolofon saját licenckapuja megelőzi a GK-27 állapotának elbírálását. A három konkrét lap első bukását csak a felmérés dokumentálja, a nyers mérés nincs mellékelve. (`fo.py:120–135,166`, `szamitas/kolofon.py:350–370`, `F241_KIADASI_MOD_FELMERES_2026-12-13.md:5–15`)
+
+6. **A GK-27 kizárólag kiadási módban, kézi résű lapon kötelező.** Bukási ok a Gitben azonosíthatatlan lap, az érvényes átnézés hiánya, az elavult jóváhagyás vagy a hiányzó frissességmérés. A sorhoz egyező motívumazonosító, `ki=felhasználó`, nem üres idézet, értelmezhető dátum és legalább hét karakteres, Gitben feloldható, HEAD-ős commit szükséges. (`szamitas/kolofon.py:299–315,341–370`, `bemenet/jovahagyas.py:30–31,128–157`, `bemenet/kolofon.py:34–38,82–84`, `konfig.py:247`)
+
+7. **Egy új átnézés-sor önmagában nem feltétlenül elég.** A lap utolsó commitjával egyező első érvényes sor elsőbbséget élvez az újabb dátumú sorral szemben. A kiválasztott commit és a munkafa kézi bemeneteinek lenyomata is egyezzen, beleértve a B76-ot és a B56 közös `*` sorait. Csak generált változásnál a dokumentáció változásjegyzék-sort kér, ezt maga a GK-27 nem ellenőrzi. (`bemenet/jovahagyas.py:9–17,94–116,158–168`, `konfig.py:248–260`, `szamitas/kolofon.py:358–370`)
+
+8. **Van csendes hibelfedési kockázat.** A sikertelen `git show` és a munkafájl olvasásakor kapott `BemenetHiba` egyaránt `None` lesz. Ha emiatt mindkét oldal hiányzónak látszik, a lenyomat egyezhet. Ez akár téves jóváhagyást is eredményezhet. (`bemenet/jovahagyas.py:64–69,79–82,119–125,162–167`)
+
+9. **A motívumazonosító felismerési szabálya nem auditálható.** A `motivum_id.py` hiányzik. A hívó szerint más motívum látható, link nélküli azonosítóját keresi a tudományos nézetben. A felmérés `[A-Z]+-\d{3}` mintája a bemeneti darabolóé. Ebből a készlap-ellenőrzés álpozitívjai, álnegatívjai vagy az eltérő azonosítóalakok kezelése nem vezethető le. A két HAMART-találat közölt mérési eredmény, visszaadásuk esetén valóban bukás következik. (`fo.py:15,63,93–100,154–166`, `F241_KIADASI_MOD_FELMERES_2026-12-13.md:15,22–26`)
+
+10. **A felmérés sorrendje pontosításra szorul.** A táblázat a motívumazonosítót a nyersjel elé teszi, a kód fordított sorrendben ellenőriz. A K37 változására adott „legfeljebb eggyel” becslés sem következik az algoritmusból, mert egyetlen sor több különböző ismétlődő ablakot tartalmazhat. A közölt 153 általános figyelmeztetés bukásmentességét a kód alátámasztja. (`F241_KIADASI_MOD_FELMERES_2026-12-13.md:9–18,43,57`, `fo.py:135,166–168,263–269`, `ismetles.py:135–165`)
+
+**(1) részben igazolt · (2) részben igazolt · (3) részben igazolt.**
