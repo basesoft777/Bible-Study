@@ -425,6 +425,27 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual((db, lap), (2, None))
         self.assertEqual(sorted(p.split(':')[0] for p in peldak), ['H0001|1', 'H0003|1'])
 
+    def test_heber_sorrend_magyar_atrendez(self):
+        """F241 HEBER-SORREND-MAGYAR-ATRENDEZ: rendben (javított alak áll), beágyazott (héber betűvel határos futam, nem hibaszám), átrendezett (hibaszám)."""
+        fej = 'strong\tsorszam\tforras_alak\tjavitott_alak\thiba\tallapot'
+        jav = os.path.join(HS.ADAT, 'bdb_forras_javitas.tsv')
+        _ir(jav, '\n'.join([
+            '# komment', '# komment 2', fej,
+            'H0001\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # rendben: a csere javítja
+            'H0002\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # beágyazott: héber betűvel határos
+            'H0003\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # átrendezett: egyik alak sem áll
+        ]) + '\n')
+        self._ir_bdb([
+            'H0001\t1\tB1\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: אב גד vege\t\tscope=x',
+            'H0002\t1\tB2\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: האב גדה vege\t\tscope=x',
+            'H0003\t1\tB3\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: גד, majd אב vege\t\tscope=x',
+        ])
+        db, lap, peldak = HS.szamol_heber_sorrend_magyar_atrendez(jav_ut=jav)
+        self.assertEqual((db, lap), (1, None))
+        self.assertEqual([p.split(':')[0] for p in peldak], ['H0003|1'])
+        self.assertEqual(HS.CSOPORT_SOROK[HS.OK_HEBER_SORREND_MAGYAR_ATRENDEZ],
+                         ['beagyazott (szándékos, nem hibaszám): 1'])
+
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
 import folt_szamlalo as FS  # noqa: E402

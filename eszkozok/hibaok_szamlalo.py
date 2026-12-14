@@ -22,6 +22,7 @@ Futtatás (a repó gyökeréből):
     python eszkozok/hibaok_szamlalo.py                  # minden regisztrált ok, mérési TSV
     python eszkozok/hibaok_szamlalo.py --ok szotari_jel # egy ok részletesen
     python eszkozok/hibaok_szamlalo.py --ok hu_illeszt_szemelyjel  # F241 HU-ILLESZT-SZEMELYJEL (a mai táblán 0)
+    python eszkozok/hibaok_szamlalo.py --ok heber_sorrend_magyar_atrendez  # F241: átrendezett = hibaszám; a beágyazott külön sor
     python eszkozok/hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet <előnézet-gyökér>
                                                         # a B81 öt forrásolt G–H páros alsor-hibája (tábla + lap)
     python eszkozok/hibaok_szamlalo.py --ir <path>      # kimenet fájlba (TSV)
@@ -838,6 +839,59 @@ def szamol_hu_illeszt_szemelyjel(hu_ut=None):
     return len(hibak), None, hibak[:3]
 
 
+# F241 HEBER-SORREND-MAGYAR-ATRENDEZ: az ok számlálója a `beagyazott` csoportot külön sorban írja ki (nem hibaszám)
+CSOPORT_SOROK = {}
+OK_HEBER_SORREND_MAGYAR_ATRENDEZ = 'heber_sorrend_magyar_atrendez'
+
+
+def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
+    """HEBER-SORREND-MAGYAR-ATRENDEZ: az `adat/bdb_forras_javitas.tsv` `hiba=heber_sorrend`, `allapot=javitva` soraiban
+    a javított héber futam a magyar szövegben. Strongonként a `bdb_szakasz_hu.tsv` `szoveg_hu`-i szóközzel összefűzve,
+    erre a megjelenítés közös cseréje (`bdb_rovidites._sorrend_csere(szoveg, strong, sorrend_javitasok())`, Strongonként
+    egyszer). NFD-összevetéssel: ha a javított alak áll és a forrásé nem, rendben. Különben két csoport:
+    (a) `beagyazott`: a forrás alakja áll a csere után is (héber betűvel határos futam, a csere szándékosan kihagyja):
+    szándékos, NEM hibaszám (külön sorban kiírva); (b) `atrendezett`: egyik alak sem áll (a fordítás átrendezte vagy
+    szétírta a futamot): ez a hibaszám. `hu_ut`, `jav_ut`: másik tábla (méréshez); alap: `adat/bdb_szakasz_hu.tsv`,
+    `adat/bdb_forras_javitas.tsv`. Visszatérés: (atrendezett szám, None, példák legfeljebb 3, „Strong|sorszam: forrás_alak”)."""
+    import collections
+    import unicodedata
+    import bdb_rovidites
+
+    def nfd(z):
+        return unicodedata.normalize('NFD', z)
+
+    def tabla(ut):
+        sorok = tsv_sorok(ut)  # a `#` sorok kimaradnak; az első megmaradt sor a fejléc
+        fej = sorok[0]
+        return [dict(zip(fej, s)) for s in sorok[1:]]
+
+    jav = [r for r in tabla(jav_ut or os.path.join(ADAT, 'bdb_forras_javitas.tsv'))
+           if r.get('hiba') == 'heber_sorrend' and r.get('allapot') == 'javitva']
+    hu = collections.defaultdict(str)
+    for r in tabla(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv')):
+        hu[r['strong']] += ' ' + r['szoveg_hu']
+    parok = bdb_rovidites.sorrend_javitasok(jav_ut)  # jav_ut=None: a közös gyorsítótár (valódi tábla)
+    csere = {}
+    atrendezett = []
+    beagyazott = 0
+    for r in jav:
+        h = hu.get(r['strong'], '')
+        if not h:
+            continue
+        if r['strong'] not in csere:
+            csere[r['strong']] = nfd(bdb_rovidites._sorrend_csere(h, r['strong'], parok))
+        a = csere[r['strong']]
+        f, j = nfd(r['forras_alak']), nfd(r['javitott_alak'])
+        if j in a and f not in a:
+            continue
+        if f in a:
+            beagyazott += 1
+        else:
+            atrendezett.append('%s|%s: %s' % (r['strong'], r['sorszam'], r['forras_alak']))
+    CSOPORT_SOROK[OK_HEBER_SORREND_MAGYAR_ATRENDEZ] = ['beagyazott (szándékos, nem hibaszám): %d' % beagyazott]
+    return len(atrendezett), None, atrendezett[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -850,6 +904,7 @@ REGISZTER = {
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
     OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
     OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
+    OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
 }
 
 
@@ -903,6 +958,8 @@ def ir_egy_ok(ok_nev, fajl=None):
             for t in NYITOTT[ok_nev]:
                 out.write('nyitott: %s\n' % t)
             out.write('%s nyitott: %d\n' % (ok_nev, len(NYITOTT[ok_nev])))
+        for t in CSOPORT_SOROK.get(ok_nev, ()):
+            out.write(t + '\n')
         vegso = tabla_db if tabla_db is not None else lap_db
         if vegso is not None:
             out.write('%d\n' % vegso)
