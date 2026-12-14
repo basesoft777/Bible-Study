@@ -743,6 +743,14 @@ _GJ_NYELVTANI = re.compile(r"(?i)\balakja\b|\bpassz[ií]v|\baktív\b|\bszenved[�
                            r"infinitivus|imperativus|jussivus|cohortativus|consecutivummal|suffixummal)\b")
 _GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
 _GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+# Szerkezeti osztályok, a generátor `jo()`-jától függetlenül (F241-D20, H1931|7, H2015|22): igehely + legfeljebb 3 szó a
+# „ — ” előtt (az igehely fordítása, nem a szakasz meghatározása); minden szó a zárt igenem-szókincsből való (igenem-
+# jellemzés); kötőszóval nyíló jelölt (mondatfolytatás); „… vö/l/olv” végű jelölt (utaló csonk).
+_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?,?(?:\s+[^\W\d_]+){1,3}\s+—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*$')
+_GJ_IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
+_GJ_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
+_GJ_KOTOSZO_NYIT = frozenset(('de', 'és', 'vagy', 'mint', 'így'))
+_GJ_UTALO_VEG = re.compile(r'\s(?:vö|l|olv)$')
 
 
 def _zarojel_egyensulyban(g):
@@ -779,6 +787,15 @@ def gondolatjel_nem_jelentes_oka(hu, gl):
         return 'idegen_szo'
     if gl.lower().strip(' .') in _GJ_SZOLISTA:
         return 'nem_jelentes_szo'
+    szavak = re.findall(r'[^\W\d_]+', gl.lower())
+    if szavak and any(w in _GJ_IGENEM_SZO for w in szavak) and all(w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak):
+        return 'igenem_jellemzes'
+    if szavak and szavak[0] in _GJ_KOTOSZO_NYIT:
+        return 'kotoszoval_nyilik'
+    if _GJ_UTALO_VEG.search(gl.lower().strip(' .')):
+        return 'utalo_veg'
+    if any(_GJ_IGEHELY_ELOTT.search(hu[:hol]) for hol in helyek):
+        return 'igehely_fordites'
     return None
 
 
@@ -788,7 +805,7 @@ def szamol_gondolatjel_nem_jelentes():
     nincs kézi címke), a `bdb_olvasoi_glossza` üres, a gondolatjeles ág nem üres. A tábla db a hibák száma; a példák az
     első hibák (strong|sorszam: glossza [ok])."""
     sys.path.insert(0, ESZKOZOK)
-    from lapgen.bemenet import kartya
+    from lapgen.bemenet import kartya, kartya_lap
     import szotari_glossza
     cimke = {(s[1], s[3]) for s in tsv_sorok(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:]
              if len(s) > 3 and s[0] == 'BDB'}
@@ -806,6 +823,13 @@ def szamol_gondolatjel_nem_jelentes():
             continue
         gl = kartya.gondolatjel_utani_glossza(hu)
         ok = gondolatjel_nem_jelentes_oka(hu, gl)
+        if not ok:
+            # az igenem-jellemzés a lánc másik tartalék-ágán (alaklista) is a lapra juthat: a sor végső glosszája is mérve (a
+            # független ellenőr lelete: H2891|15, H7503|12); a szókészlet a számláló sajátja, nem a generátoré
+            gl = kartya_lap._szakasz_glossza(s[i['jel']], None, hu, False, (s[i['bdb_id']], ut))
+            szavak = re.findall(r'[^\W\d_]+', (gl or '').lower())
+            if szavak and any(w in _GJ_IGENEM_SZO for w in szavak) and all(w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak):
+                ok = 'igenem_jellemzes_a_lapon'
         if ok:
             hibak.append('%s|%s: %s [%s]' % (s[i['strong']], s[i['sorszam']], gl, ok))
     return len(hibak), None, hibak[:3]

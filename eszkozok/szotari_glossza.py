@@ -648,7 +648,20 @@ _VF_IGEHELY_UTANI_SZABALYOK = (
     ('ige_2sz', lambda g: len(_vf_szavak(g)) >= 3 and re.fullmatch(r'[^\W\d_]*[bcdfghjklmnprtvz]sz', _vf_szavak(g)[-1]) is not None),
 )
 
+# Igenem-jellemzés (F241-D20, gondolatjel_nem_jelentes): a jelölt minden szava a zárt igenem-szókincsből való („visszaható és nem
+# átható”, „tárgyas”, „műveltető”): nyelvtani címke, nem jelentés. Egy szabály, egy hely: a gondolatjeles ág (`kartya`) és a
+# tartalék-ágak közös szűrője (`_VF_TARTALEK_SZABALYOK`) is ezt hívja.
+IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
+_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
+
+
+def igenem_jellemzes(g):
+    szavak = re.findall(r'[^\W\d_]+', (g or '').lower())
+    return bool(szavak) and any(w in IGENEM_SZO for w in szavak) and all(w in IGENEM_SZO or w in _IGENEM_KOTO for w in szavak)
+
+
 _VF_TARTALEK_SZABALYOK = (
+    ('igenem', igenem_jellemzes),
     ('nyelvtan', lambda g: bool(_VF_NYELVTAN.intersection(_vf_szavak(g)))),
     ('nyelvtan_kent', lambda g: (len(_vf_szavak(g)) == 1 and _VF_NYELVTAN_KENT.match(_vf_szavak(g)[0]) is not None)
      or re.fullmatch(r'(?:elvont|konkrét|egyes|gyűjtő) [^\W\d_]*(?:névként|szóként|nemként)', _vf_szoveg(g)) is not None),
