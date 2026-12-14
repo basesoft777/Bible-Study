@@ -138,6 +138,38 @@ class Szamok(unittest.TestCase):
         self.assertIn('kivéve, ahol a kapcsolat a motívum jellegzetes szava nélküli, e szavak nélkül: Mt 5:3, Jel 22:3.', szn)
         self.assertEqual(tem.split(' nélkül: Jel 22:3. ', 1)[1], szn.split(' nélkül: Mt 5:3, Jel 22:3. ', 1)[1])
 
+    def test_egy_szocsaladnal_a_harom_ag_egyelemu_zaro_mondatot_ad(self):
+        """DT-F241usz: n == 1 esetén a szópáros, a tematikus és a szó nélküli ág a `.egy` (e = 1) / `.egy.elter`
+        (e = 0) mondatot adja: nincs „száma 1”, „közülük”, „egyiknél sem”; n == 2 változatlan."""
+        import dataclasses
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szoveg import Igehely
+
+        def bevezeto(u):
+            iro = Lapiro()
+            MD._usz(iro, ny(), u)
+            (m,) = [lathato(s) for s in iro.kesz() if 'A motívum újszövetségi helyein' in lathato(s)]
+            return m
+
+        u = modell(HAMART).usz
+        egy = 'A vizsgált görög szócsaládnál a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot használja.'
+        elter = ('A vizsgált görög szócsaládnál a Vulgata nem használja mindkét szövetségben mindenütt ugyanazt a '
+                 'latin szócsaládot.')
+        ujsz = dataclasses.replace(u, tematikus=(), szo_nelkul=(Igehely('Mt 5:3'),))
+        ag = {'tematikus': u,
+              'szo_nelkul': ujsz,
+              'szopar': dataclasses.replace(u, szopar=True, mag_hely=None, tematikus=(), szo_nelkul=())}
+        for nev, alap in ag.items():
+            for e, zaro in ((1, egy), (0, elter)):
+                with self.subTest(ag=nev, e=e):
+                    m = bevezeto(dataclasses.replace(alap, sorok=alap.sorok[:1], egyezo=e))
+                    self.assertIn(zaro, m)
+                    for tilos in ('száma 1', 'egyiknél sem', 'közülük'):
+                        self.assertNotIn(tilos, m)
+            with self.subTest(ag=nev, n=2):
+                m = bevezeto(dataclasses.replace(alap, sorok=alap.sorok[:2], egyezo=1))
+                self.assertIn('A vizsgált görög szócsaládok száma 2; közülük 1 esetében', m)
+
 
 # A korábbi `Regresszio.test_a_hamart_kilencedik_szakasza_bajtra_a_mai_lap` törölve (az integrátor, 2026-12-01): a régi
 # laphoz mért tartalmi összevetés a visszaesés-kapué (#863, három lap; az egész lapot méri, a 9. szakaszt is); a
