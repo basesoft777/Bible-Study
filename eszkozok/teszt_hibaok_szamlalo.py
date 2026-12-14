@@ -585,5 +585,48 @@ class Gk27HianyElfedesTeszt(unittest.TestCase):
         self.assertRegex(peldak[0], r'^\S+-\d+ B70 adat/nincs_')
 
 
+class H7451LapiAlakTeszt(HibaokSzamlaloTeszt):
+    """DT-F241h7451: a H7451 lapi alakot követő glossza (tábla: a konfig-leképezés és a B15 H7451H; lap: a רַע-sor és a
+    „nyomorúság: kár” együtt)."""
+    GLOSSZAK = ('strong\tentry_id\tkapcsolat\tfo\tglossza_en\tforras_hash\tglossza_hu\tallapot\tmodell\tdatum\tmegjegyzes\n'
+                'H7451\tH7451C\t\tigen\tdistress: harm\th\tnyomorúság: kár\tx\tm\td\t\n'
+                'H7451\tH7451H\t\t\tbad: evil\th\t%s\tx\tm\td\t\n')
+
+    def _glosszak(self, hu='rossz: gonosz'):
+        _ir(os.path.join(HS.ADAT, 'glosszak_heber_hu.tsv'), self.GLOSSZAK % hu)
+
+    def test_tabla_oldal(self):
+        self._glosszak()
+        self.assertEqual(HS.szamol_h7451_lapi_alak()[0], 0)               # a valódi konfig-leképezés + nem üres glossza
+        self._glosszak(hu='')
+        self.assertEqual(HS.szamol_h7451_lapi_alak()[0], 1)               # üres glossza_hu
+        self._glosszak()
+        with unittest.mock.patch('lapgen.konfig.HEBER_SZOTO_ALSOR', {}):
+            self.assertEqual(HS.szamol_h7451_lapi_alak()[0], 1)           # nincs leképezés
+
+    def test_lap_oldal_es_az_osszeg(self):
+        self._glosszak()
+        sorok = ('| רַע (ra) | nyomorúság: kár | πονηρός (ponérosz) · 235 vers | 1 |\n'
+                 '**רַע (ra)** — nyomorúság: kár · H7451 · [szónézet](/szo/H7451)\n'
+                 '| רַע (ra) | rossz: gonosz | x | 1 |\n'                  # már javított sor: nem számít
+                 '| רָעָה (ra.ah) | nyomorúság: kár | x | 1 |\n'           # más szótő: nem számít
+                 '**רַע (ra)** — *démon* · H7451\n')                    # a BDB-fej: nem számít
+        self._ir_lapok(tartalom_elso=sorok)
+        tabla_db, lap_db, peldak = HS.szamol_h7451_lapi_alak()
+        self.assertEqual((tabla_db, lap_db, len(peldak)), (0, 2, 2))
+        ki = tempfile.mktemp(prefix='h7451_', suffix='.txt')
+        self.addCleanup(lambda: os.path.exists(ki) and os.remove(ki))
+        HS.ir_egy_ok('h7451_lapi_alak', fajl=ki)
+        with open(ki, encoding='utf-8') as f:
+            sorok_ki = f.read().strip().split('\n')
+        self.assertEqual(sorok_ki[-1], '2')                              # tábla 0 + lap 2
+        self.assertTrue(sorok_ki[0].startswith('h7451_lapi_alak\t0\t2\t'))
+
+    def test_lap_nelkul_nincs_lapszam(self):
+        self._glosszak()
+        HS.LAP_KIMENET = None
+        self.assertEqual(HS.szamol_h7451_lapi_alak()[:2], (0, None))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

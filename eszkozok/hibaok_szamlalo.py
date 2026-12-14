@@ -30,6 +30,7 @@ import datetime
 import os
 import re
 import sys
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -51,6 +52,7 @@ OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
+OK_H7451_LAPI_ALAK = 'h7451_lapi_alak'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -790,6 +792,41 @@ def szamol_gk27_hiany_elfedes():
     return tabla_db, None, peldak
 
 
+# --- (d) H7451: a lapi szótári alakot követő glossza (DT-F241h7451) ---
+H7451_LAPI_ALAK = unicodedata.normalize('NFC', 'רַע (')
+H7451_FOSOR_GLOSSZA = 'nyomorúság: kár'
+H7451_ALSOR = ('H7451', unicodedata.normalize('NFC', 'רַע'), 'H7451H')
+
+
+def szamol_h7451_lapi_alak():
+    """Tábla: 0, ha a `konfig.HEBER_SZOTO_ALSOR` a (H7451, רַע) → H7451H leképezést tartalmazza, és a B15 H7451H
+    sorának `glossza_hu` mezője nem üres; különben 1. Lap: azoknak a soroknak a száma, amelyekben a רַע lapi alak (`רַע (`,
+    NFC) és a „nyomorúság: kár” együtt áll (a táblasor és a szócikkfej)."""
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen import konfig
+    lekepezes = {(k, unicodedata.normalize('NFC', sz)): e for (k, sz), e in konfig.HEBER_SZOTO_ALSOR.items()}
+    kod, szoto, entry = H7451_ALSOR
+    tabla_db = 0 if lekepezes.get((kod, szoto)) == entry and vart_glossza(kod, entry) else 1
+    utak = lap_utak()
+    if utak is None:
+        return tabla_db, None, []
+    lap_db, peldak = 0, []
+    for ut in utak:
+        with open(ut, 'r', encoding='utf-8', newline='\n') as f:
+            for sor in f.read().split('\n'):
+                sor = unicodedata.normalize('NFC', sor)
+                if H7451_LAPI_ALAK in sor and H7451_FOSOR_GLOSSZA in sor:
+                    lap_db += 1
+                    if len(peldak) < 3:
+                        rel = os.path.relpath(ut, GYOKER).replace('\\', '/')
+                        peldak.append('%s: %s' % (rel, sor.strip()[:80]))
+    return tabla_db, lap_db, peldak
+
+
+# Az összegzett okok: az utolsó kiírt egész a tábla- és a lapoldal összege (a folt-kapu ezt olvassa).
+OSSZEGES_OKOK = frozenset((OK_H7451_LAPI_ALAK,))
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -801,6 +838,7 @@ REGISZTER = {
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
     OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
+    OK_H7451_LAPI_ALAK: szamol_h7451_lapi_alak,
 }
 
 
@@ -854,7 +892,10 @@ def ir_egy_ok(ok_nev, fajl=None):
             for t in NYITOTT[ok_nev]:
                 out.write('nyitott: %s\n' % t)
             out.write('%s nyitott: %d\n' % (ok_nev, len(NYITOTT[ok_nev])))
-        vegso = tabla_db if tabla_db is not None else lap_db
+        if ok_nev in OSSZEGES_OKOK:
+            vegso = (tabla_db or 0) + (lap_db or 0)
+        else:
+            vegso = tabla_db if tabla_db is not None else lap_db
         if vegso is not None:
             out.write('%d\n' % vegso)
     finally:
