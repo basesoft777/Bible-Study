@@ -146,6 +146,30 @@ class D23SzamlalokTeszt(unittest.TestCase):
         self.assertEqual(sor.split('\t')[2], '1')  # csak az adámá; az árar egyezik, a "+" kapcsolat kimarad
         self.assertIn('4.10 10 helyéből != attekinto 15', ki)
 
+    def _minositett_lap(self, adama_db):
+        lap = ['# lap', '## 4. Szavak', '',
+               '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',
+               '| אֲדָמָה (adámá) | föld | — | 15 |', '| אָרַר (árar) | átkoz | — | 4 |', '',
+               '#### 4.10. Károli-megfelelők', '',
+               'Szavanként: a legalább 3 helyen álló szavaknál — azokon a helyeken, ahol a motívumot csak ez a szó vagy '
+               f'szókapcsolat hordozza — a leggyakoribb magyar szó az אֲדָמָה (adámá) {adama_db} helyéből 10 helyen „föld”; '
+               'az אָרַר (árar) 4 helyéből 3 helyen „átkoz”.']
+        _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), lap)
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
+                              '--ok', 'HELYSZAM-ESETSZAM-EGYEZES', '--reszlet'])
+        self.assertEqual(kod, 0)
+        sor = [s for s in ki.split('\n') if s.startswith('HELYSZAM-ESETSZAM-EGYEZES')][0]
+        return sor.split('\t')[2], ki
+
+    def test_helyszam_4_10_minositett_reszhalmaz_nem_hiba(self):
+        lap_db, _ = self._minositett_lap(10)
+        self.assertEqual(lap_db, '0')
+
+    def test_helyszam_4_10_minositett_tobb_mint_egesz_hiba(self):
+        lap_db, ki = self._minositett_lap(16)
+        self.assertEqual(lap_db, '1')
+        self.assertIn('4.10 16 helyéből (csak e szóval hordozott) > attekinto 15', ki)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
