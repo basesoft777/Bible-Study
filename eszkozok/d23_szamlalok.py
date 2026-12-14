@@ -15,6 +15,7 @@ Hasznalat:
 A hianyzo elonezet-mappa vagy lap uzenet stderr-re es kilepes 2 (nem nema 0). Az --ok csak a regiszter kulcsa lehet.
 A --lapok mind az elonezet minden *_TUDOMANYOS.md lapjat meri. Az ok szama a tabla_db es a lap_db osszege (a '-' 0).
 A 9. ok (MOTIVUM-HIV-AZONOSITO, naplok/F241_KIADASI_MOD_FELMERES_2026-12-13.md 3. B): mas motivum azonositoja link nelkul a lap latszo szovegeben (olvasoi_kapu.MOTIVUM_ID, mint a lapgen/motivum_id.py).
+A 10. ok (BDB-ZAROJEL-MEGJELENITES, F241): a lap BDB-kartyasorainak latszo szovegeben (HTML-cimke es megjegyzes nelkul) paratlan zarojel; az utalasjeles „)” kimarad (a `bdb_rovidites.paratlan_zarojelek`, ugyanaz a felismeres, mint a megjelenitesi szabalyban). A --lapok rovid nevet (`HAMART`: a -001 lap) vagy teljes azonositot (`TEREMT-002`) is elfogad; a --reszlet sora a kartya Strongjat is mutatja.
 A kimenet utolso sora egy osszesitett egesz szam (folt_kapu-konvencio), elotte soronkent:
     ok_id<TAB>tabla_db<TAB>lap_db<TAB>pelda (legfeljebb 3)
 Csak olvas; a repo kovetett fajljait nem irja.
@@ -46,8 +47,10 @@ def tsv(ut):
 
 
 def lap_sorok(elonezet, lap):
-    for ut in (os.path.join(elonezet, 'lexikon', lap + '-001_TUDOMANYOS.md'),
-               os.path.join(elonezet, lap + '-001_TUDOMANYOS.md')):
+    """A lap sorai; `lap`: rovid nev (`HAMART`: a `-001` lap, a regi viselkedes) vagy teljes azonosito (`TEREMT-002`)."""
+    fajl = lap + '_TUDOMANYOS.md' if re.search(r'-\d{3}$', lap) else lap + '-001_TUDOMANYOS.md'
+    for ut in (os.path.join(elonezet, 'lexikon', fajl),
+               os.path.join(elonezet, fajl)):
         if os.path.exists(ut):
             with open(ut, encoding='utf-8') as f:
                 return f.read().split('\n')
@@ -598,6 +601,39 @@ def szamol_motivum_hiv(ctx):
     return {'tabla': None, 'lap': hely}
 
 
+# ---------------------------------------------------------------- 10. BDB-ZAROJEL-MEGJELENITES
+def _bdb_zarojel():
+    """A `bdb_rovidites` kozos zarojel-felismerese (`paratlan_zarojelek`: latszo szoveg, utalasjeles „)” kihagyva); a szamlalo
+    ugyanazt a szabalyt meri, amelyet a megjelenites (`zarojel_kiegyenlit`) alkalmaz."""
+    import bdb_rovidites
+    return bdb_rovidites.paratlan_zarojelek
+
+
+def szamol_bdb_zarojel(ctx):
+    """F241 BDB-ZAROJEL-MEGJELENITES: a lap BDB-kartyajanak (`##### Hxxxx — … · BDB`-tol a kartya vegeig) sora latszo
+    szovegeben (HTML-cimke es megjegyzes nelkul) paratlan zarojel all. Talalat = sor; a reszlet a Strongot es a hibas
+    zarojel kornyezetet mutatja."""
+    paratlan = _bdb_zarojel()
+    hely = []
+    for lap, sorok in ctx['lapok'].items():
+        strong = None  # az aktualis BDB-kartya Strongja; None: nem BDB-kartyaban vagyunk
+        for i, s in enumerate(sorok, 1):
+            m = re.match(r'^##### (H\d{4}) — .* · BDB\s*$', s)
+            if m:
+                strong = m.group(1)
+                continue
+            if re.match(r'^#{1,5} ', s) or s.startswith('<!-- APPARATUS-V'):
+                strong = None
+                continue
+            if strong is None or not s.strip():
+                continue
+            hibak = paratlan(s)
+            if hibak:
+                f, p = hibak[0]
+                hely.append((lap, i, f'{strong} {len(hibak)} paratlan ({f}): …{s[max(0, p - 40):p + 20].strip()}…', i))
+    return {'tabla': None, 'lap': hely}
+
+
 SZAMLALOK = [
     ('SZAKASZLISTA-HIANY', szamol_szakaszlista),
     ('HELYSZAM-ESETSZAM-EGYEZES', szamol_helyszam),
@@ -608,6 +644,7 @@ SZAMLALOK = [
     ('BDB-ROVIDITES-MAGYARAZAT', szamol_bdb_rovidites),
     ('VERSSZAM-ELIRAS-IDEZET', szamol_versszam),
     ('MOTIVUM-HIV-AZONOSITO', szamol_motivum_hiv),
+    ('BDB-ZAROJEL-MEGJELENITES', szamol_bdb_zarojel),
 ]
 
 
@@ -621,9 +658,9 @@ def betolt(repo, elonezet, lapok):
     ef = os.path.join(repo, 'adat', 'elofordulasok.tsv')
     if os.path.exists(ef):
         rows = tsv(ef)[1:]
-        ctx['elofordulas'] = [r for r in rows if len(r) > 6 and r[0].replace('-001', '') in lapok]
+        ctx['elofordulas'] = [r for r in rows if len(r) > 6 and (r[0] in lapok or r[0].replace('-001', '') in lapok)]
         for r in rows:
-            if r[0].replace('-001', '') in lapok:
+            if r[0] in lapok or r[0].replace('-001', '') in lapok:
                 ctx['strongok'].update(re.findall(r'H\d{4}', r[6]))
     mf = os.path.join(repo, 'adat', 'motivumok.tsv')
     if os.path.exists(mf):

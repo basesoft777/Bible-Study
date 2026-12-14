@@ -171,5 +171,53 @@ class D23SzamlalokTeszt(unittest.TestCase):
         self.assertIn('4.10 16 helyéből (csak e szóval hordozott) > attekinto 15', ki)
 
 
+class BdbZarojelMegjelenitesTeszt(unittest.TestCase):
+    """F241 BDB-ZAROJEL-MEGJELENITES: a BDB-kartyasorok latszo szovegenek paratlan zarojele; teljes lap-azonosito is jo."""
+    OK = 'BDB-ZAROJEL-MEGJELENITES'
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.el = os.path.join(self.tmp, 'elonezet')
+        self.repo = os.path.join(self.tmp, 'repo')
+        os.makedirs(self.repo)
+        lap = ['# lap', '',
+               '##### H0127 \u2014 \u05d0\u05b2\u05d3\u05b8\u05de\u05b8\u05d4 (ad\u00e1m\u00e1) \u00b7 BDB', '',
+               '  > rendben (a b) c 1M\u00f3z 2:7.',                               # kiegyensulyozott
+               '  > nyitva <mark title="(">3:17</mark> (vo. x; y.',                # latszo "(" marad, a cim-"(" nem szamit
+               '  > \u00e9s (K^\u00a7 57 b) 7)) x',            # utalasjeles ")" nem hiba
+               '  > par nelkuli ) zaro <!-- ( -->',
+               '<!-- APPARATUS-V\u00c9GE: H0127 -->',
+               '  > a kartyan kivul ( nem szamit',
+               '##### H0423 \u2014 x (y) \u00b7 UBS',
+               '  > nem BDB ( kartya',
+               '##### H7843 \u2014 x (y) \u00b7 BDB', '',
+               '  > m\u00e1sik ) strong']
+        _ir(os.path.join(self.el, 'lexikon', 'TEREMT-002_TUDOMANYOS.md'), lap)
+        _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), ['# a rovid nev a -001 lap'])
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_teljes_azonosito_es_reszlet_strongja(self):
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'TEREMT-002', '--ok', self.OK, '--reszlet'])
+        self.assertEqual(kod, 0)
+        sor = [s for s in ki.split('\n') if s.startswith(self.OK)][0]
+        self.assertEqual(sor.split('\t')[2], '3')
+        sorok = [s for s in ki.split('\n') if s.startswith('   TEREMT-002')]
+        self.assertEqual([s.split('\t')[1] for s in sorok], ['6', '8', '15'])
+        self.assertTrue(all('H0127' in s for s in sorok[:2]) and 'H7843' in sorok[2])
+
+    def test_rovid_nev_a_001_lap(self):
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART', '--ok', self.OK])
+        self.assertEqual(kod, 0)
+        self.assertEqual([s for s in ki.split('\n') if s.startswith(self.OK)][0].split('\t')[2], '0')
+
+    def test_kiegyenlites_utan_nincs_talalat(self):
+        import bdb_rovidites as BR
+        for s in ('  > nyitva <mark title="(">3:17</mark> (vo. x; y.', '  > par nelkuli ) zaro <!-- ( -->',
+                  '  > \u00e9s (K^\u00a7 57 b) 7)) x'):
+            self.assertEqual(BR.paratlan_zarojelek(BR.zarojel_kiegyenlit(s)), [], s)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
