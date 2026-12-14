@@ -71,19 +71,7 @@ def nyersjel_talalatok(szoveg):
 
 # A Kautzsch/Marti-utalás egyoldalú „)”-jeinek felismerése és a zárójel-párosítás a közös `bdb_rovidites`-ben áll
 # (F241 BDB-ZAROJEL-MEGJELENITES: a megjelenítés és a számlálók ugyanazt használják; egy szabály, egy hely).
-from bdb_rovidites import utalasjelek, zarojel_verem as _zarojel_verem  # noqa: E402,F401
-
-
-def zarojel_hibak(szoveg):
-    """[(fajta, pozíció)] a párban nem álló zárójelekre: „zaro” a nyitó nélküli záró, „nyito” a lezáratlan nyitó.
-    A Kautzsch/Marti-utalás egyoldalú jelei (`utalasjelek`) nem zárójelek: ha nélkülük a szöveg zárójelei párban
-    állnak, nincs hiba; ha nem, a hiba az eredeti szöveg szerint áll (a jelek kihagyása valódi hibát nem takar el)."""
-    hibak = _zarojel_verem(szoveg)
-    if hibak:
-        jelek = frozenset(utalasjelek(szoveg))
-        if jelek and not _zarojel_verem(szoveg, jelek):
-            return []
-    return hibak
+from bdb_rovidites import utalasjelek, zarojel_hibak, zarojel_verem as _zarojel_verem  # noqa: E402,F401
 
 
 def nyersjel_kapu(szotar, strong, sorok, szocikk_szovegek):

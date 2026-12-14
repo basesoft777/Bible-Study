@@ -212,6 +212,30 @@ class BdbZarojelMegjelenitesTeszt(unittest.TestCase):
         self.assertEqual(kod, 0)
         self.assertEqual([s for s in ki.split('\n') if s.startswith(self.OK)][0].split('\t')[2], '0')
 
+    def test_lapon_a_kalap_szokoz_az_utalasjelben(self):
+        """F241 ellenori javitokor 7.: a lapon a „^” szokozre cserelodik („K § 53, 2 a)”), ez nem alpozitiv."""
+        lap = ['# lap', '##### H0003 \u2014 x (y) \u00b7 BDB', '', '  > a (K \u00a7 53, 2 a) x', '  > \u00e9s (K \u00a7 57 b) 7)) y']
+        _ir(os.path.join(self.el, 'lexikon', 'TEREMT-002_TUDOMANYOS.md'), lap)
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'TEREMT-002', '--ok', self.OK, '--reszlet'])
+        self.assertEqual([s for s in ki.split('\n') if s.startswith(self.OK)][0].split('\t')[2], '0')
+
+    def test_teljes_azonosito_minden_szamlaloban(self):
+        """A `TEREMT-002` nem lesz `TEREMT-002-001`: a lap sajat azonositoja (MOTIVUM-HIV), az elofordulas-tabla sora, a `mind`."""
+        _ir(os.path.join(self.el, 'lexikon', 'TEREMT-002_TUDOMANYOS.md'),
+            ['# lap', 'a sajat TEREMT-002 azonosito nem talalat, de TEREMT-001 igen'])
+        self.assertEqual(D.lap_id('TEREMT-002'), 'TEREMT-002')
+        self.assertEqual(D.lap_id('HAMART'), 'HAMART-001')
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'TEREMT-002', '--ok', 'MOTIVUM-HIV-AZONOSITO', '--reszlet'])
+        self.assertEqual(kod, 0)
+        self.assertIn('TEREMT-001', ki)
+        self.assertEqual([s for s in ki.split('\n') if s.startswith('MOTIVUM-HIV')][0].split('\t')[2], '1')
+        self.assertEqual(D.osszes_lap(self.el), ['HAMART', 'TEREMT-002'])
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'mind', '--ok', self.OK])
+        self.assertEqual(kod, 0)
+        self.assertIn('TEREMT-002,HAMART', ki.replace('HAMART,TEREMT-002', 'TEREMT-002,HAMART'))
+        ctx = D.betolt(self.repo, self.el, ['TEREMT-002'])
+        self.assertEqual(list(ctx['lapok']), ['TEREMT-002'])
+
     def test_kiegyenlites_utan_nincs_talalat(self):
         import bdb_rovidites as BR
         for s in ('  > nyitva <mark title="(">3:17</mark> (vo. x; y.', '  > par nelkuli ) zaro <!-- ( -->',

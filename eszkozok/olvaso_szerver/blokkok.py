@@ -53,6 +53,7 @@ tanulmany_regiszter = _eszkoz_modul('tanulmany_regiszter')
 bdb_vj_szabaly = _eszkoz_modul('bdb_vj_szabaly')   # a 2.29 sorainak minősítése, közös a lexikon-generátorral (DT-F104d/e)
 szotari_glossza = _eszkoz_modul('szotari_glossza')   # a szótári glossza-szabály, közös a lexikon-generátorral (F187)
 bdb_tagolas = _eszkoz_modul('bdb_tagolas')   # a BDB tagolása a szakasztáblából, közös a lexikon-generátorral (F182, F33)
+bdb_tagolas.zarojel_kiegyenlit_beallit(bdb_rovidites.zarojel_kiegyenlit)   # F241: a kiegyenlítő a már betöltött példányból jön, nem töltődik be másodszor
 
 JELLEG = {
     'forras': ('forrásadat', 'jelleg-forras', 'változtatás nélkül egy adatkészletből'),
@@ -988,12 +989,13 @@ def _heber_sorrend(t, strong):
     return bdb_rovidites.heber_sorrend_javit(t, strong)
 
 
-def _rovidites(K, html, magyar=False):
+def _rovidites(K, html, magyar=False, javitva=False):
     """A BDB egybetűs rövidítései (׳י → י׳) <abbr class="rovidites">-ként a kész, escape-elt blokk-HTML szövegrészeiben (N-F131x; a jelölő
     közös a lexikon-generátorral: `eszkozok/bdb_rovidites.py`). A címkék (és attribútumaik) érintetlenek; a jelölő csak héber betűt és
     geres jelet fog meg, a cím escape-elve kerül be, így injekció nem lehet. `tabindex`: érintésre, fókuszra is megjelenik a feloldás;
     hivatkozáson (a vázlat <a>-ján) belül nincs, ott a koppintás a hivatkozásé, a feloldás a `title`. `magyar`: a blokk a magyar
-    fordítást mutatja (a torz átírás magyar alakja, B3)."""
+    fordítást mutatja (a torz átírás magyar alakja, B3). `javitva`: a blokk szövege már átesett a kézi zárójel-javításon (a szakasztábla
+    fája és a `hu_nyers`: `_r_bdb_apparatus`), ezért az itt nem fut másodszor (F241)."""
     cimszo, kezdo = _bdb_cimszo(K)
     d = _bdb_adat(K)
     alias = d.get('alias') if isinstance(d, dict) else None
@@ -1004,7 +1006,7 @@ def _rovidites(K, html, magyar=False):
     # F231 (#20, N176): a pe/mem betűjavítás a maqqef-feloldás ELŐTT is lefut (a rafe-maqqéffel egy tokenben álló forrásalakra); a
     # közös `heber_sorrend_javit` változatlan, a második futás idempotens
     html = bdb_rovidites.izolal(''.join(r if i % 2 else bdb_rovidites.heber_sorrend_javit(
-                                            bdb_rovidites.betu_javit(bdb_rovidites.atiras_javit(bdb_rovidites.zarojel_javit(r, strong), strong,
+                                            bdb_rovidites.betu_javit(bdb_rovidites.atiras_javit(r if javitva else bdb_rovidites.zarojel_javit(r, strong), strong,
                                                                                                 magyar=magyar), strong), strong)
                                         for i, r in enumerate(reszek)))
     ki, linkben = [], False
@@ -2193,8 +2195,8 @@ def _r_bdb_apparatus(d, K):
         ki += Markup('<details class="szk-teljes"%s><summary>%s</summary>%s%s</details>') % (
             Markup(' open') if nyitva else '', F('szk.teljes_szoveg'),
             Markup('<p class="megj">%s</p>') % F('szk.teljes_nyitva') if nyitva else '',
-            _szoveg(szokartya_szoveg.olvasoi(_sor_kulcs_nelkul(d['hu_nyers']), elotte=cx['sorrend'])))
-    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki, magyar=bool(hu))
+            _szoveg(szokartya_szoveg.olvasoi(bdb_rovidites.zarojel_javit(_sor_kulcs_nelkul(d['hu_nyers']), _st), elotte=cx['sorrend'])))
+    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki, magyar=bool(hu), javitva=True)
 
 
 def _f_lxx_tobblet(K):

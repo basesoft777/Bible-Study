@@ -126,6 +126,20 @@ class Izolal(unittest.TestCase):
         for sz in ('יִקְרָא hívni', 'Gen 2:19 יִקְרָא', 'יִקְרָא Gen 2:19'):
             self.assertEqual(BR.izolal(sz), sz)
 
+    def test_heber_betu_utani_ocr_nyito_marad(self):
+        """F241 ellenőri javítókör 1.: „בֵּית(ֿׅ 4:24” — a héber betű után álló lezáratlan „(” OCR-zaj, a záró „)” helyén torzult jel áll."""
+        for t in ('בֵּית(ֿׅ 4:24; 5:1 ráadás', 'לוֺ(בּוֺׅ x', 'a בֵּית(ֿׅ 4:24 — b'):
+            self.assertEqual(BR.paratlan_zarojelek(t), [], t)
+            self.assertEqual(BR.zarojel_kiegyenlit(t), t)
+        # a valódi nyitó (szóköz után) lezáródik, az OCR-nyitó marad
+        self.assertEqual(BR.zarojel_kiegyenlit('בֵּית(ֿׅ 4:24 és (x'), 'בֵּית(ֿׅ 4:24 és (x)')
+        # a lezárt, héber betű utáni zárójel rendes zárójel
+        self.assertEqual(BR.zarojel_kiegyenlit('אב(c) d)'), 'אב(c) d')
+
+    def test_lezaras_a_gondolatjel_ele(self):
+        self.assertEqual(BR.zarojel_kiegyenlit('a (b —'), 'a (b) —')
+        self.assertEqual(BR.zarojel_kiegyenlit('a (b; —  '), 'a (b); —  ')
+
     def test_idempotens(self):
         egyszer = BR.izolal('יִקְרָא 1Móz 2:19')
         self.assertEqual(BR.izolal(egyszer), egyszer)
@@ -341,6 +355,12 @@ class ZarojelKiegyenlit(unittest.TestCase):
             self.assertEqual(BR.zarojel_kiegyenlit(t), t)
         # az utalásjel mellett álló valódi hiba javul, az utalásjel marad
         self.assertEqual(BR.zarojel_kiegyenlit('K^§ 57 b) és (y'), 'K^§ 57 b) és (y)')
+        # a nyersen párban álló „(K^§ 53, 2 a)”: az „a)” a záró, nincs hiba (a régi `zarojel_hibak` visszaesése a nyers párosításra)
+        self.assertEqual(BR.paratlan_zarojelek('(K^§ 53, 2 a) x'), [])
+        # H0003 (F241 ellenőri javítókör 2.): a nyers párosítás szerinti hibát jelzi, az utalásjelet nem törli
+        h0003 = 'hímnemű főnév (bibliai héber; √ אבב); — suffixummal אִנְבֵהּ (K^§ 11, 4 b) Dán 4:9; 4:11; 4:18)) z'
+        self.assertEqual(BR.paratlan_zarojelek(h0003), BR.zarojel_hibak(h0003))
+        self.assertEqual(BR.zarojel_kiegyenlit('[אֵב K^§ 55, 5 a) 2] főnév (a; b'), '[אֵב K^§ 55, 5 a) 2] főnév (a; b)')
 
     def test_html_es_megjegyzes_zarojele_nem_szamit(self):
         t = '<mark title="a (b">x</mark> <!-- ( --> y'
@@ -366,7 +386,7 @@ class ZarojelKiegyenlit(unittest.TestCase):
                  {'sorszam': 2, 'utvonal': '-/1', 'jel': '1', 'szoveg': 'one (two', 'bdb_id': 'B1'}]
         hu = {2: {'szoveg_hu': 'egy (kettő;', 'kategoria': 'horgonnyal'}}
         fa, _ = BT.szocikkek(sorok, hu, lambda u: u)
-        self.assertEqual([s[2:4] for s in fa[0]['szakaszok']], [('egy (kettő);', '1 one (two)')])
+        self.assertEqual([s[2:4] for s in fa[0]['szakaszok']], [('egy (kettő);', '1 one (two')])   # az angol változatlan
 
 
 if __name__ == '__main__':

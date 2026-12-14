@@ -46,9 +46,15 @@ def tsv(ut):
         return [l.rstrip('\n').split('\t') for l in f if l.strip() and not l.startswith('#')]
 
 
+def lap_id(lap):
+    """A lap teljes azonositoja: a rovid nev (`HAMART`) a `-001` lap (a regi viselkedes), a teljes azonosito (`TEREMT-002`)
+    valtozatlan. Minden szamlalo ezt hasznalja (F241 ellenori javitokor 6.)."""
+    return lap if re.search(r'-\d{3}$', lap) else lap + '-001'
+
+
 def lap_sorok(elonezet, lap):
     """A lap sorai; `lap`: rovid nev (`HAMART`: a `-001` lap, a regi viselkedes) vagy teljes azonosito (`TEREMT-002`)."""
-    fajl = lap + '_TUDOMANYOS.md' if re.search(r'-\d{3}$', lap) else lap + '-001_TUDOMANYOS.md'
+    fajl = lap_id(lap) + '_TUDOMANYOS.md'
     for ut in (os.path.join(elonezet, 'lexikon', fajl),
                os.path.join(elonezet, fajl)):
         if os.path.exists(ut):
@@ -190,7 +196,7 @@ MINOSITES_410 = 'ahol a motívumot csak ez a szó vagy szókapcsolat hordozza'
 def szamol_helyszam(ctx):
     hely = []
     for lap, sorok in ctx['lapok'].items():
-        terkep = hely_terkep(ctx['elofordulas'], lap + '-001')
+        terkep = hely_terkep(ctx['elofordulas'], lap_id(lap))
         # (a) a 3. szakasz eset-osszege: "A tablazat N elutasitott ... eset" vs a reszek osszege
         ossz = None
         for i, s in enumerate(sorok, 1):
@@ -308,7 +314,7 @@ def szamol_funkcio(ctx):
             bajos.append((r[0], r[1], funk))
     hely = []
     for lap, sorok in ctx['lapok'].items():
-        az = lap + '-001'
+        az = lap_id(lap)
         mine = [h for h in bajos if h[0] == az]
         if not mine:
             continue
@@ -395,7 +401,7 @@ def szamol_kategoria(ctx):
             if m:
                 for w in re.findall(r'(\S+) \([^)]*\)', m.group(1)):
                     lanc.add(csupasz(w))
-        parok = ctx['parok'].get(lap + '-001', [])
+        parok = ctx['parok'].get(lap_id(lap), [])
         lanc_allito, latott_tabla = {}, set()
         for i, s in enumerate(sorok, 1):
             mt = re.match(r'^\| ([^|]+?) \| \d+ \| (A lánc szava áll a versben[^|]*) \|', s)
@@ -438,7 +444,7 @@ def szamol_univerzalis(ctx):
         if UNIV_FUNKCIO.search(r[4]):
             tabla.append(f'{r[0]} {r[1]}')
     for lap, sorok in ctx['lapok'].items():
-        az = lap + '-001'
+        az = lap_id(lap)
         for i, s in enumerate(sorok, 1):
             m = re.match(r'^Funkció: (.*)$', s)
             if m and UNIV_FUNKCIO.search(m.group(1)):
@@ -586,10 +592,10 @@ _MEGJEGYZES_RX = re.compile(r'<!--.*?-->')
 
 def szamol_motivum_hiv(ctx):
     """Lap: mas motivum azonositoja link nelkul a lap sorain (a lapgen/motivum_id.talalatok logikaja: a `#` cimsor es a
-    HTML-megjegyzes kimarad, a lap sajat `<LAP>-001` azonositoja nem talalat). Adat-oldala nincs."""
+    HTML-megjegyzes kimarad, a lap sajat azonositoja (`lap_id`) nem talalat). Adat-oldala nincs."""
     hely = []
     for lap, sorok in ctx['lapok'].items():
-        sajat = lap + '-001'
+        sajat = lap_id(lap)
         for i, sor in enumerate(sorok, 1):
             if sor.lstrip().startswith('#'):
                 continue
@@ -607,6 +613,9 @@ def _bdb_zarojel():
     ugyanazt a szabalyt meri, amelyet a megjelenites (`zarojel_kiegyenlit`) alkalmaz."""
     import bdb_rovidites
     return bdb_rovidites.paratlan_zarojelek
+
+
+_LAP_UTALAS = re.compile(r'\b([KM]) (?=§)')
 
 
 def szamol_bdb_zarojel(ctx):
@@ -627,6 +636,7 @@ def szamol_bdb_zarojel(ctx):
                 continue
             if strong is None or not s.strip():
                 continue
+            s = _LAP_UTALAS.sub(r'\1^', s)   # a lapon a „^” szokozre cserelodik („K § 57 b)”): az utalasjel-felismeres a nyomtatott alakot varja
             hibak = paratlan(s)
             if hibak:
                 f, p = hibak[0]
@@ -658,9 +668,10 @@ def betolt(repo, elonezet, lapok):
     ef = os.path.join(repo, 'adat', 'elofordulasok.tsv')
     if os.path.exists(ef):
         rows = tsv(ef)[1:]
-        ctx['elofordulas'] = [r for r in rows if len(r) > 6 and (r[0] in lapok or r[0].replace('-001', '') in lapok)]
+        azok = {lap_id(l) for l in lapok}
+        ctx['elofordulas'] = [r for r in rows if len(r) > 6 and r[0] in azok]
         for r in rows:
-            if r[0] in lapok or r[0].replace('-001', '') in lapok:
+            if r[0] in azok:
                 ctx['strongok'].update(re.findall(r'H\d{4}', r[6]))
     mf = os.path.join(repo, 'adat', 'motivumok.tsv')
     if os.path.exists(mf):
@@ -694,11 +705,12 @@ GYOKER = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__))
 
 
 def osszes_lap(elonezet):
-    """Az elonezet minden *-001_TUDOMANYOS.md lapjanak rovid neve (a '-001' nelkul)."""
+    """Az elonezet minden *_TUDOMANYOS.md lapja: a `-001` lap rovid neve (a '-001' nelkul, a regi viselkedes), a tobbi (`TEREMT-002`) teljes azonositoja."""
     nevek = set()
     for d in (os.path.join(elonezet, 'lexikon'), elonezet):
         if os.path.isdir(d):
-            nevek.update(f[:-len('-001_TUDOMANYOS.md')] for f in os.listdir(d) if f.endswith('-001_TUDOMANYOS.md'))
+            nevek.update(f[:-len('_TUDOMANYOS.md')].replace('-001', '') if f.endswith('-001_TUDOMANYOS.md') else f[:-len('_TUDOMANYOS.md')]
+                         for f in os.listdir(d) if re.fullmatch(r'[A-Z]+-\d{3}_TUDOMANYOS\.md', f))
     return sorted(nevek)
 
 

@@ -614,7 +614,7 @@ class Gerinc:
             sorok = sorted(((k, r.get('szoveg_hu') or '') for k, r in hu.items()), key=lambda x: int(x[0]))
             self._nyersjel[('BDB', strong_kod)] = nyersjel_hibak(
                 'BDB', strong_kod, sorok,
-                [[sz['fej'][2] if sz['fej'] else None] + [s[2] for s in sz['szakaszok']] for sz in fa[0]])
+                [sz['nyers'] for sz in fa[0]])   # a kiegyenlítés ELŐTTI szöveg (F241 BDB-ZAROJEL-MEGJELENITES): a kapu nem vakul
             self._fa[strong_kod] = fa
         return self._fa[strong_kod]
 

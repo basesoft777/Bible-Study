@@ -471,13 +471,30 @@ def zarojel_verem(szoveg, kihagy=frozenset()):
 
 
 # ---------------------------------------------------------------- zárójel-kiegyenlítés a megjelenített szegmensen
+def zarojel_hibak(szoveg):
+    """[(fajta, pozíció)] a párban nem álló zárójelekre: „zaro” a nyitó nélküli záró, „nyito” a lezáratlan nyitó.
+    A Kautzsch/Marti-utalás egyoldalú jelei (`utalasjelek`) nem zárójelek: ha nélkülük a szöveg zárójelei párban
+    állnak, nincs hiba; ha nem, a hiba az eredeti szöveg szerint áll (a jelek kihagyása valódi hibát nem takar el).
+    A `lapgen.bemenet.szotar_javitas` kapuja és a megjelenítési kiegyenlítés ugyanezt használja (egy szabály, egy hely)."""
+    hibak = zarojel_verem(szoveg)
+    if hibak:
+        jelek = frozenset(utalasjelek(szoveg))
+        if jelek and not zarojel_verem(szoveg, jelek):
+            return []
+    return hibak
+
+
 # F241 BDB-ZAROJEL-MEGJELENITES (a szerkesztő, 2026-12-14: „Igen, javítsuk”): a forrás zárójelpárját a szakaszokra bontás
 # szétvághatja (a számláló Strong-szinten egyensúlyt lát, a lapon egy szakasz-szegmens páratlan marad). Egyetlen szabály,
 # okszinten, a jelentést nem változtatva: a pár nélküli „)” elmarad (egy beszúrt „(” a teljes előzményt zárójelessé tenné);
 # a nyitva maradó „(” a szegmens végén záródik (írásjel előtt: a forrásban a zárójeles rész a szegmens végéig tart).
 # A Kautzsch/Marti-utalás egyoldalú „)”-je (`utalasjelek`) nem zárójel: kimarad a párosításból, és érintetlen.
 _LATHATATLAN_RE = re.compile(r'<!--.*?-->|</?[A-Za-z][^<>]*>', re.S)
-_VEG_RE = re.compile(r'[\s.;,:…]*\Z')
+_VEG_RE = re.compile(r'[\s.;,:…—]*\Z')
+# A héber betű közvetlenül előtti, be nem zárt „(” OCR-zaj („בֵּית(ֿׅ 4:24”: a záró „)” helyén torzult jel áll): nem zár körbe
+# semmit, ezért a kiegyenlítés sem párosítja, sem nem zárja le (a meglévő védelem mintája: `lapgen/bemenet/kartya.py`
+# `_zarojelben_van`, `olvaso_szerver/bdb_szelet.py` `_zarojelben`).
+_HEBER_ELOTT = re.compile('[\u0590-\u05ff\ufb1d-\ufb4f]')
 
 
 def _lathato(szoveg):
@@ -493,12 +510,17 @@ def _lathato(szoveg):
 
 
 def paratlan_zarojelek(szoveg):
-    """[(fajta, pozíció az eredeti szövegben)] a látható szöveg pár nélküli zárójelére (`zarojel_verem` fajtái: „zaro”,
-    „nyito”); az utalásjeles „)” nem zárójel, a HTML-megjegyzés és -címke nem látható. Üres lista: kiegyenlített."""
+    """[(fajta, pozíció az eredeti szövegben)] a látható szöveg pár nélküli zárójelére (`zarojel_hibak` fajtái: „zaro”,
+    „nyito”): a párosítás a kapué (`zarojel_hibak`: az utalásjeles „)” kihagyása után is páratlan szövegnél a nyers párosítás dönt, pl.
+    „(K^§ 53, 2 a)” nyersen párban áll); az utalásjeles „)” sosem hiba, a HTML-
+    megjegyzés és -címke nem látható, a héber betű után álló lezáratlan „(” OCR-zaj (nem hiba). Üres lista: kiegyenlített."""
     lat, hely = _lathato(szoveg or '')
     if '(' not in lat and ')' not in lat:
         return []
-    return [(f, hely[i]) for f, i in zarojel_verem(lat, frozenset(utalasjelek(lat)))]
+    hibak = zarojel_hibak(lat)
+    utalas = frozenset(utalasjelek(lat)) if hibak else frozenset()
+    return [(f, hely[i]) for f, i in hibak
+            if not (f == 'nyito' and i and _HEBER_ELOTT.match(lat[i - 1])) and not (f == 'zaro' and i in utalas)]
 
 
 def zarojel_kiegyenlit(szoveg):

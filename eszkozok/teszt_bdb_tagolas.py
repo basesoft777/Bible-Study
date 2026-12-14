@@ -72,22 +72,40 @@ class SzintetikusFa(unittest.TestCase):
         self.assertEqual(BT.szakasz_cimke(a['szakaszok'][0]), 'II')
 
     def test_zarojel_kiegyenlites_a_megjelenitett_szakaszon(self):
-        """F241 BDB-ZAROJEL-MEGJELENITES: az olvasó fája (`szeletelo_alak`) és a kártya fája (`szocikkek`) a szakasz összevont
-        szövegén egyformán kiegyenlít; a `javit` (kézi zárójel-javítás) előbb fut, mint a kiegyenlítés."""
+        """F241 BDB-ZAROJEL-MEGJELENITES: az olvasó fája (`szeletelo_alak`) és a kártya fája (`szocikkek`) a MAGYAR szakasz összevont
+        szövegén egyformán kiegyenlít; a `javit` (kézi zárójel-javítás) előbb fut; az angol szöveg és a magyar híján álló angol sor
+        változatlan; a fej-elemző adta részeken fut, nem a fej egészén; a kapu `nyers` listája a kiegyenlítés előtti szöveg."""
         sorok = [_sor(1, 'cim', szoveg='H0000. x'), _sor(2, 'fej', szoveg='אָב noun (father', jelolo='fej'),
                  _sor(3, 'Qal/1/-', '1', 'say (x Gen 1:1;'), _sor(4, 'Qal/1/-', '', 'y) z', jelolo='bekezdes'),
-                 _sor(5, 'Qal/2/-', '2', 'be read aloud compare Qal 4)')]
-        a = BT.szeletelo_alak(sorok, {}, 'en', lambda t: {'alap': t}, _ref)
+                 _sor(5, 'Qal/2/-', '2', 'be read aloud compare Qal 4)'), _sor(6, 'Qal/3/-', '3', 'angol only (x')]
+        hu = {'2': {'szoveg_hu': 'főnév (apa', 'kategoria': 'horgonnyal'},
+              '3': {'szoveg_hu': 'mond (x 1Móz 1:1;', 'kategoria': 'horgonnyal'},
+              '4': {'szoveg_hu': 'y) z', 'kategoria': 'horgonnyal'},
+              '5': {'szoveg_hu': 'felolvastatni vö. Qal 4)', 'kategoria': 'horgonnyal'}}
+        hivasok = []
+
+        def elemzo(t):
+            hivasok.append(t)
+            return {'alap': t, 'nyelvi': ['(a; b', 'rendben'], 'alaktan': 'x (y'}
+        a = BT.szeletelo_alak(sorok, hu, 'hu', elemzo, _ref)
+        self.assertEqual(hivasok, ['főnév (apa'])                             # a fej-elemző a kiegyenlítetlen fejet kapja
         j = a['torzsek'][0]['jelentesek']
-        self.assertEqual(j[0]['szoveg'], 'say (x Gen 1:1; y) z')            # az összevont szakasz együtt zárójeles
-        self.assertEqual(j[1]['szoveg'], 'be read aloud compare Qal 4')       # a pár nélküli „)” elmarad
-        self.assertEqual(a['alap'], 'אָב noun (father)')                       # a fej szövege is
-        a = BT.szeletelo_alak(sorok, {}, 'en', lambda t: {}, _ref,
-                              javit=lambda t: t.replace('compare Qal 4)', '(compare Qal 4)'))
-        self.assertEqual(a['torzsek'][0]['jelentesek'][1]['szoveg'], 'be read aloud (compare Qal 4)')   # a javítás nem vész el
-        fa, _ = BT.szocikkek(sorok, {}, lambda u: u)
-        self.assertEqual([x[3] for x in fa[0]['szakaszok']], ['1 say (x Gen 1:1; y) z', '2 be read aloud compare Qal 4'])
-        self.assertEqual(fa[0]['fej'][3], 'אָב noun (father)')
+        self.assertEqual(j[0]['szoveg'], 'mond (x 1Móz 1:1; y) z')            # az összevont szakasz együtt zárójeles
+        self.assertEqual(j[1]['szoveg'], 'felolvastatni vö. Qal 4')            # a pár nélküli „)” elmarad
+        self.assertEqual(j[2]['szoveg'], 'angol only (x')                      # magyar híján álló angol sor: változatlan
+        self.assertEqual((a['alap'], a['alaktan'], a['nyelvi']), ('főnév (apa)', 'x (y)', ['(a; b)', 'rendben']))
+        a = BT.szeletelo_alak(sorok, hu, 'en', lambda t: {'alap': t}, _ref)    # az angol fa: változatlan
+        self.assertEqual((a['alap'], a['torzsek'][0]['jelentesek'][1]['szoveg']), ('אָב noun (father', 'be read aloud compare Qal 4)'))
+        a = BT.szeletelo_alak(sorok, hu, 'hu', lambda t: {}, _ref,
+                              javit=lambda t: t.replace('vö. Qal 4)', '(vö. Qal 4)'))
+        self.assertEqual(a['torzsek'][0]['jelentesek'][1]['szoveg'], 'felolvastatni (vö. Qal 4)')   # a javítás nem vész el
+        fa, _ = BT.szocikkek(sorok, hu, lambda u: u)
+        sc = fa[0]
+        self.assertEqual([x[2] for x in sc['szakaszok']][:2], ['mond (x 1Móz 1:1; y) z', 'felolvastatni vö. Qal 4'])
+        self.assertIsNone(sc['szakaszok'][2][2])                                                 # nincs magyar sor: nincs szöveg
+        self.assertEqual([x[3] for x in sc['szakaszok']][1], '2 be read aloud compare Qal 4)')     # az angol: változatlan
+        self.assertEqual(sc['fej'][2], 'főnév (apa)')
+        self.assertEqual(sc['nyers'], ['főnév (apa', 'mond (x 1Móz 1:1; y) z', 'felolvastatni vö. Qal 4)', None])
 
     def test_pontok_a_2_29_kulcsaval(self):
         a = BT.szeletelo_alak(self.sorok, {}, 'en', lambda t: {}, _ref)

@@ -29,21 +29,27 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-_ZAROJEL_KIEGYENLIT = None
+_ZAROJEL_KIEGYENLIT = None   # a `bdb_rovidites.zarojel_kiegyenlit`; az olvasó a saját példányát adja (`zarojel_kiegyenlit_beallit`)
+
+
+def zarojel_kiegyenlit_beallit(fn):
+    """Az olvasó a már betöltött `bdb_rovidites` függvényét adja át, hogy a modul ne töltődjön be másodszor."""
+    global _ZAROJEL_KIEGYENLIT
+    _ZAROJEL_KIEGYENLIT = fn
 
 
 def _kiegyenlit(szoveg):
     """A megjelenített szegmens zárójeleinek kiegyenlítése (`bdb_rovidites.zarojel_kiegyenlit`; F241 BDB-ZAROJEL-MEGJELENITES):
-    a lap és az olvasó ugyanezen a ponton, a szakasz összevont szövegén hívja. A modul betöltése fájlútvonalról, mert az olvasó
-    az `eszkozok/` könyvtárat nem teszi a `sys.path`-ra."""
+    a lap és az olvasó ugyanezen a ponton, a magyar szakasz összevont szövegén hívja. A függvény a már betöltött `bdb_rovidites`
+    modulból jön (`sys.modules`), annak híján fájlútvonalról (az olvasó az `eszkozok/` könyvtárat nem teszi a `sys.path`-ra), és
+    csak sikeres betöltés után kerül gyorsítótárba."""
     global _ZAROJEL_KIEGYENLIT
     if _ZAROJEL_KIEGYENLIT is None:
         m = sys.modules.get('bdb_rovidites')
         if m is None:
             ut = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bdb_rovidites.py')
-            spec = importlib.util.spec_from_file_location('bdb_rovidites', ut)
+            spec = importlib.util.spec_from_file_location('bdb_rovidites_tagolas', ut)
             m = importlib.util.module_from_spec(spec)
-            sys.modules['bdb_rovidites'] = m
             spec.loader.exec_module(m)
         _ZAROJEL_KIEGYENLIT = m.zarojel_kiegyenlit
     return _ZAROJEL_KIEGYENLIT(szoveg)
@@ -97,8 +103,9 @@ def ut3(ut):
 def szocikkek(sorok, hu, jel_fn, javit=None):
     """A Strong BDB-szócikkei a 2.30 (a BDB) sorrendjében: ([{'bdb_id', 'fej', 'szakaszok'}], elnyelt).
     `sorok`: a Strong 2.30-sorai; `hu`: {sorszám: a 2.32 sora}; `jel_fn(utvonal)`: a szakasz jele; `javit(szöveg)`: a
-    megjelenítés előtti szövegjavítás (None: változatlan); utána a szakasz összevont szövegének zárójelei kiegyenlítődnek
-    (`bdb_rovidites.zarojel_kiegyenlit`, F241 BDB-ZAROJEL-MEGJELENITES).
+    megjelenítés előtti szövegjavítás (None: változatlan); utána a MAGYAR szakasz összevont szövegének zárójelei
+    kiegyenlítődnek (`bdb_rovidites.zarojel_kiegyenlit`, F241 BDB-ZAROJEL-MEGJELENITES; az angol szöveg változatlan). A szócikk
+    `nyers` listája ([fej] + szakaszok) a kiegyenlítés előtti magyar szöveg (a nyersjel-kapu bemenete).
     A szakasz (kulcs, jel, szöveg_hu, angol, kategória), a kulcs (bdb_id, utvonal): szócikken belül útvonalanként
     összevonva (a `jelolo_nelkul` sor szövege az előző szakaszé), `cim` nélkül; a `fej` külön. Különböző szócikkek
     azonos útvonalú szakaszai nem vonódnak össze (F123.BDBGER). `elnyelt`: {kulcs: kulcs} — a jelölő nélküli, magyar
@@ -133,13 +140,20 @@ def szocikkek(sorok, hu, jel_fn, javit=None):
             szoveg_hu = None
         if szoveg_hu is None and e['elnyelo'] and e['kat'] == 'jelolo_nelkul':
             elnyelt[k] = e['elnyelo']
-        sz = (k, jel_fn(k[1]), _kiegyenlit(javit(szoveg_hu)), _kiegyenlit(javit(' '.join(e['en']))), e['kat'])
+        nyers_hu = javit(szoveg_hu)
+        sz = (k, jel_fn(k[1]), _kiegyenlit(nyers_hu), javit(' '.join(e['en'])), e['kat'])
         if not ki or ki[-1]['bdb_id'] != k[0]:
-            ki.append({'bdb_id': k[0], 'fej': None, 'szakaszok': []})
+            ki.append({'bdb_id': k[0], 'fej': None, 'szakaszok': [], '_nf': None, '_ns': []})
         if k[1] == 'fej':
             ki[-1]['fej'] = sz
+            ki[-1]['_nf'] = nyers_hu
         else:
             ki[-1]['szakaszok'].append(sz)
+            ki[-1]['_ns'].append(nyers_hu)
+    for sc in ki:
+        # `nyers`: a szócikk szövegei a kiegyenlítés ELŐTT ([fej] + szakaszok): a nyersjel-kapu (`szotar_javitas.nyersjel_hibak`)
+        # zárójel-ága ezt méri, hogy a kapu viselkedése a kiegyenlítéstől független maradjon
+        sc['nyers'] = [sc.pop('_nf')] + sc.pop('_ns')
     return ki, elnyelt
 
 
@@ -158,8 +172,9 @@ def szeletelo_alak(sorok, hu, nyelv, fej_elemzo, ref_szam, javit=None):
     ennek híján az angol; 'en' esetén az angol); `fej_elemzo(fej_szöveg)`: a fej elemzése (dict: fej, alap, nyelvi,
     alaktan, irodalom, krit); `ref_szam(szöveg)`: a szövegben álló igehely-hivatkozások száma.
     `javit(szöveg)`: a megjelenítés előtti szövegjavítás (None: változatlan; az olvasó a zárójel-javítást adja, hogy a kiegyenlítés
-    már a javított szövegen fusson); utána minden csomópont (a fej és a jelentések, alpontok) összevont szövegének zárójelei
-    kiegyenlítődnek (`bdb_rovidites.zarojel_kiegyenlit`, F241 BDB-ZAROJEL-MEGJELENITES; a lap `szocikkek`-je ugyanezt teszi).
+    már a javított szövegen fusson); utána a csomópontok (a jelentések, alpontok) összevont MAGYAR szövegének és a fej-elemző
+    adta részeknek (alap, alaktan, nyelvi) zárójelei kiegyenlítődnek (`bdb_rovidites.zarojel_kiegyenlit`, F241
+    BDB-ZAROJEL-MEGJELENITES); az angol szöveg, és a magyar fordítás hiányában álló angol sor változatlan.
     A csomópontok kulcsa — (szakasz-címke, `törzs/jel` vagy `törzs/jel/al`) — a 2.29 `szakasz`, `resz` és `utvonal`
     mezőjével azonos alakú (`ut3`). Az első szakasz a fő címszó; a többi a `szakaszok` listában (római szám:
     `azonos_lemma`, `h:` alcímszó: `masik_lemma`, rész: `tagolas`). None, ha nincs tagolható sor."""
@@ -182,14 +197,20 @@ def szeletelo_alak(sorok, hu, nyelv, fej_elemzo, ref_szam, javit=None):
             return _jel_le(h['szoveg_hu'], r.get('jel'))
         return (r.get('szoveg') or '').strip()
 
+    def magyar(r):
+        h = hu.get(r['sorszam']) or {}
+        return nyelv == 'hu' and bool(h.get('szoveg_hu')) and h.get('kategoria') != 'elakad'
+
     def fa(sz):
         torzsek, fej_szoveg, fej_db = [], [], ''
+        fej_hu, nem_hu = True, set()   # a fej, ill. a csomópont csupa magyar sorból áll-e (az angol szöveg nem kiegyenlítendő)
         for r in sz['sorok']:
             u = ut3(r['utvonal'])
             t = szoveg(r)
             if u == 'fej':
                 if t:
                     fej_szoveg.append(t)
+                    fej_hu = fej_hu and magyar(r)
                 fej_db = fej_db or (r.get('gyakorisag') or '')
                 continue
             reszek = u.split('/')
@@ -212,20 +233,38 @@ def szeletelo_alak(sorok, hu, nyelv, fej_elemzo, ref_szam, javit=None):
             else:
                 cel = j
             cel['szoveg'] = ('%s %s' % (cel['szoveg'], t)).strip() if t else cel['szoveg']
+            if t and not magyar(r):
+                nem_hu.add(id(cel))
         for torzs in torzsek:
             for j in torzs['jelentesek']:
-                j['szoveg'] = _kiegyenlit(javit(j['szoveg']))
+                j['szoveg'] = javit(j['szoveg'])
+                if id(j) not in nem_hu and nyelv == 'hu':
+                    j['szoveg'] = _kiegyenlit(j['szoveg'])
                 for a in j['al']:
-                    a['szoveg'] = _kiegyenlit(javit(a['szoveg']))
+                    a['szoveg'] = javit(a['szoveg'])
+                    if id(a) not in nem_hu and nyelv == 'hu':
+                        a['szoveg'] = _kiegyenlit(a['szoveg'])
                     a['ref'] = ref_szam(a['szoveg'])
                 j['ref'] = ref_szam(j['szoveg']) + sum(a['ref'] for a in j['al'])
         if not torzsek:
             torzsek = [{'nev': '', 'db': '', 'jelentesek': []}]
-        return torzsek, _kiegyenlit(javit(' '.join(fej_szoveg))), fej_db
+        return torzsek, javit(' '.join(fej_szoveg)), fej_db, fej_hu and nyelv == 'hu'
 
     fo = szakaszok[0]
-    torzsek, fej_szoveg, fej_db = fa(fo)
-    e = fej_elemzo(fej_szoveg) or {}
+    def elemzes(fej_szoveg, kiegyenlit):
+        """A fej-elemző adta részek (alap, alaktan, nyelvi): a zárójel-kiegyenlítés ezeken fut, nem a fej egészén."""
+        e = fej_elemzo(fej_szoveg) or {}
+        if kiegyenlit and e:
+            e = dict(e)
+            for kulcs in ('alap', 'alaktan'):
+                if isinstance(e.get(kulcs), str):
+                    e[kulcs] = _kiegyenlit(e[kulcs])
+            if e.get('nyelvi'):
+                e['nyelvi'] = [_kiegyenlit(x) if isinstance(x, str) else x for x in e['nyelvi']]
+        return e
+
+    torzsek, fej_szoveg, fej_db, fej_hu = fa(fo)
+    e = elemzes(fej_szoveg, fej_hu)
     fej = dict(e.get('fej') or {})
     # a kijelzés (homonima-szám) a fej szövegéből; a csomópontok kulcsa a 2.29 címkéje (`cimke`)
     fej['cimke'] = fo['cim'][0] + (RESZ_SEP + fo['cim'][1] if fo['cim'][1] else '')
@@ -236,8 +275,8 @@ def szeletelo_alak(sorok, hu, nyelv, fej_elemzo, ref_szam, javit=None):
           'torzsek': torzsek, 'irodalom': e.get('irodalom') or [], 'krit': e.get('krit') or [], 'elotag': '',
           'szakaszok': []}
     for sz in szakaszok[1:]:
-        t, fsz, _db = fa(sz)
-        ee = fej_elemzo(fsz) or {}
+        t, fsz, _db, fsz_hu = fa(sz)
+        ee = elemzes(fsz, fsz_hu)
         s, resz = sz['cim']
         heber = ''
         m = HB_SZO.search(fsz)
