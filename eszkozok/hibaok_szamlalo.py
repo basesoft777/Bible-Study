@@ -801,8 +801,10 @@ def szamol_s9_usz_egyelemu(gyoker=None):
     szócsaládnál („a vizsgált görög szócsaládok száma 1; közülük 1 esetében …”) többes számú záró mondatot adott.
     A tábla db a hiány összesen (0–6): (a) az `adat/lapgen_sablonok.tsv`-ben hiányzó `s9.usz.bevezeto.<ág>.egy` és
     `.egy.elter` sorok száma (3 ág x 2 sor), PLUSZ (b) minden olyan ág, amelynek mindkét sablonsora megvan, de a
-    `hatastortenet.py` forrásszövegében nincs `'s9.usz.bevezeto.<ág>.egy'` hívás (halott sor: a generátor tovább
-    a többes számú ágat hívja). A hiányzó sablonsor miatt a forráshívás külön nem számít, így a mért érték a
+    `hatastortenet.py` kódsoraiban (a `#` megjegyzés nélkül) nem áll mindkét kulcs, `'s9.usz.bevezeto.<ág>.egy'` és
+    `'s9.usz.bevezeto.<ág>.egy.elter'` (halott sor: a generátor tovább a többes számú ágat hívja). Ez szövegkeresés,
+    nem hívásgráf: az elérhetetlen kódban álló kulcsot nem különbözteti meg (a viselkedést a `teszt_s9_hatastortenet`
+    és a `teszt_f280_g1` egyelemű esete méri). A hiányzó sablonsor miatt a forráshívás külön nem számít, így a mért érték a
     main-on 6, az ágon 0. A lapmutató a `szócsaládok száma 1;` mondatok darabja a generált lapokon
     (`--lap-kimenet`; nélküle None). A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
     gyoker = gyoker or GYOKER
@@ -817,10 +819,10 @@ def szamol_s9_usz_egyelemu(gyoker=None):
             if kulcs not in kulcsok:
                 hianyzo.append(kulcs)
     with open(os.path.join(gyoker, S9_USZ_HATASTORTENET), 'r', encoding='utf-8', newline='\n') as f:
-        forras = f.read()
+        forras = '\n'.join(sor.split('#', 1)[0] for sor in f.read().split('\n'))
     for ag in S9_USZ_AGAK:
         sor_van = all('s9.usz.bevezeto.%s%s' % (ag, suf) in kulcsok for suf in ('.egy', '.egy.elter'))
-        if sor_van and "'s9.usz.bevezeto.%s.egy'" % ag not in forras:
+        if sor_van and not all("'s9.usz.bevezeto.%s%s'" % (ag, suf) in forras for suf in ('.egy', '.egy.elter')):
             hianyzo.append('hatastortenet.py: %s .egy hívás' % ag)
     lap_db, _ = szamlalo_lapokon(('szócsaládok száma 1;', 'szócsaládok száma 1 '))
     return len(hianyzo), lap_db, hianyzo[:3]
