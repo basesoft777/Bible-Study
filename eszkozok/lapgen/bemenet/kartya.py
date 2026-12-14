@@ -181,15 +181,11 @@ _GJ_ROL_ELOTAG = re.compile(r'^(?:a|az) [^,;]+(?:ról|ről), [a-záéíóöőú�
 # (a) a „ — ” előtt közvetlenül igehely + legfeljebb 3 szó áll („Hós 10:2 ő — gondolataik és tetteik láthatatlan
 # szemlélője”): az igehely fordítása/magyarázata, nem a szakasz meghatározása;
 # (b) minden szava a zárt igenem-szókincsből való („visszaható és nem átható”, „műveltető”): igenem-jellemzés.
-_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?[,;]?(?:\s+[^\W\d_]+){1,3}$')
-_GJ_IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
-_GJ_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
-
-
+# a pontosvessző az igehely után új tagot nyit („2Krón 24:12; anyag — …”: a fejszó meghatározása, H5178/3; a független ellenőr)
+_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?,?(?:\s+[^\W\d_]+){1,3}$')
 def _gj_igenem_jellemzes(g):
-    szavak = re.findall(r'[^\W\d_]+', g.lower())
-    return bool(szavak) and any(w in _GJ_IGENEM_SZO for w in szavak) and all(
-        w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak)
+    import szotari_glossza                      # egy szabály, egy hely (a tartalék-ágak közös szűrője is ezt hívja)
+    return szotari_glossza.igenem_jellemzes(g)
 
 
 _GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
