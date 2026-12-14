@@ -353,11 +353,25 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         tb = HS.tbesh_alsorok({'H3651', 'H5921', 'H6635', 'H7704', 'H2818'})
         self.assertEqual(tb['H3651C'][2:], ('D', False))     # határozószó: Macula D, nem melléknév (A)
         self.assertEqual(tb['H5921A'][2:], ('R', False))     # elöljáró: Macula R
-        self.assertEqual(tb['H6635B'][2:], ('N', True))      # név (N:N-M-T): főnév, név
+        self.assertEqual(tb['H6635B'][2:], ('Np', True))     # név (N:N-M-T): a Macula Np-je, név
         self.assertEqual(tb['H7704H'][2:], ('N', True))      # névrész (a Part of): név
         self.assertEqual(tb['H2818A'][2:], ('V', False))     # arámi ige
         self.assertEqual(HS.tbesh_szofaj('H:Intj'), 'T')
         self.assertEqual(HS.tbesh_szofaj('Punct.'), '')
+
+    def test_tbesh_szofaj_a_macula_kodjaira(self):
+        # a Macula valódi kódjai: H4310/H4100 Ti, H0518 C, H0834 Tr, H3068 Np (a `macula_szofaj` első betűje, Np)
+        eset = {'H:Intg': 'T', 'H:Cond': 'C', 'H:RelP': 'T', 'H:Prep+H:RelP': 'R', 'H:A / H:N-M': 'A',
+                'H:N-M / H:A': 'N', 'N:N-M-T': 'Np', 'N:N--L / N:N--LG': 'Np', 'A:Adv': 'D', 'H:Conj': 'C', '': ''}
+        self.assertEqual({m: HS.tbesh_szofaj(m) for m in eset}, eset)
+        self.assertEqual([HS.macula_szofaj(m) for m in ('Ti', 'Tr', 'C', 'Np')],
+                         [HS.tbesh_szofaj(t) for t in ('H:Intg', 'H:RelP', 'H:Cond', 'N:N-M-P')])
+
+    def test_ismeretlen_szofaj_nem_szukit(self):
+        # a '' kulcs nem lehet egyezés: ismeretlen szófajú jelölt vagy fő mellett nincs szűkítés
+        tb = {'H9999A': ('', 'אב', 'A', False), 'H9999B': ('', 'אב', '', False), 'H9999C': ('', 'אב', '', False)}
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('אב', 'A'): 5}, tb, 'H9999B', 'H9999A'))
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('אב', ''): 5}, tb, 'H9999A', 'H9999C'))
 
     def test_macula_szofaj_kodok(self):
         self.assertEqual([HS.macula_szofaj(m) for m in ('Dd', 'R', 'Npm', 'Ncmsa', 'Vqp3ms', 'Aamsa', '')],

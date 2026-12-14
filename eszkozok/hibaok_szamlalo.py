@@ -548,16 +548,25 @@ def macula_szofaj(morf):
     return 'Np' if (morf or '')[:2] == 'Np' else (morf or '')[:1]
 
 
-# A TBESH morfológia-fejének megfelelője a Macula (OSHB) szófaj-betűjében: A melléknév, D határozószó, R elöljáró,
-# C kötőszó, P névmás, T partikula, N főnév, V ige (a `macula_szofaj` alakja). Ismeretlen fej: '' (nem egyezik semmivel).
-_TBESH_SZOFAJ = {'N': 'N', 'V': 'V', 'A': 'A', 'Adv': 'D', 'Prep': 'R', 'Conj': 'C', 'PerP': 'P', 'DemP': 'P',
-                 'Intg': 'P', 'Intj': 'T', 'Neg': 'T', 'Cond': 'T', 'Part': 'T'}
+# A TBESH morfológia-fejének megfelelője a Macula (OSHB) szófaj-betűjében (a `macula_szofaj` alakja: az első betű, a
+# tulajdonnév Np): A melléknév, D határozószó, R elöljáró, C kötőszó (a feltételes אִם is: Macula C), P névmás,
+# T partikula (a kérdőszó Ti, a vonatkozó אֲשֶׁר Tr, az indulatszó, a tagadás), N főnév, V ige. A név (N:…) Np.
+# Ismeretlen fej: '' — ez soha nem egyezik és nem szűkít (`sece_homonim_szukites_oka`).
+_TBESH_SZOFAJ = {'N': 'N', 'V': 'V', 'A': 'A', 'Adv': 'D', 'Prep': 'R', 'Conj': 'C', 'Cond': 'C', 'PerP': 'P',
+                 'DemP': 'P', 'Intg': 'T', 'RelP': 'T', 'Intj': 'T', 'Neg': 'T', 'Part': 'T'}
 
 
 def tbesh_szofaj(morph):
-    """A TBESH `H:Adv`, `A:N-M` stb. morfológiájából a Macula szófaj-betűje (`_TBESH_SZOFAJ`), név esetén is a
-    nyelvtani osztály (N:N-M-T → N); ismeretlen: ''."""
-    return _TBESH_SZOFAJ.get(morph.split(':', 1)[1].split('-')[0], '') if ':' in morph else ''
+    """A TBESH morfológiájából (`H:Adv`, `A:N-M`, `N:N-M-T`, összetett `H:A / H:N-M` és `H:Prep+H:RelP`: az első elem)
+    a Macula szófaj-betűje (`_TBESH_SZOFAJ`); a név (`N:N…`) Np; ismeretlen: ''."""
+    fej = (morph or '').split(' / ')[0].split('+')[0].strip()
+    if ':' not in fej:
+        return ''
+    nyelv, maradek = fej.split(':', 1)
+    kod = maradek.split('-')[0]
+    if nyelv == 'N' and kod == 'N':
+        return 'Np'
+    return _TBESH_SZOFAJ.get(kod, '')
 
 
 def tbesh_alsorok(strongok):
@@ -592,7 +601,10 @@ def sece_homonim_szukites_oka(lexema, tb, jelolt, fo):
         return None
     _jk, j_lemma, j_szf, j_nev = tb[jelolt]
     _fk, f_lemma, f_szf, f_nev = tb[fo]
-    if lexema.get((j_lemma, j_szf), 0) == 0 and lexema.get((f_lemma, f_szf), 0) >= _SECE_LEXEMA_KUSZOB * ossz:
+    if not f_szf or not f_lemma:
+        return None  # ismeretlen szófajú vagy lemmájú fő: nem szűkít (a '' kulcs nem egyezhet)
+    if j_szf and j_lemma and lexema.get((j_lemma, j_szf), 0) == 0 \
+            and lexema.get((f_lemma, f_szf), 0) >= _SECE_LEXEMA_KUSZOB * ossz:
         return 'lexema'
     if j_nev and not f_nev and lexema.get((f_lemma, f_szf), 0) >= _SECE_LEXEMA_KUSZOB * ossz:
         return 'nev'
