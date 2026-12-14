@@ -45,7 +45,7 @@ _GOROG = re.compile(r'[Ͱ-Ͽἀ-῿]')
 _ERŐSZAK_HALLAS = re.compile(r'az erőszak szava a hallás igéjével ugyanabban a versben')
 _SZOVETSEG = re.compile(r'az átkot vagy a föld elvesztését a szövetség rendjében, a szövetség megszegésének '
                         r'büntetéseként mondja ki')
-# K37 (C; a szerkesztő, 2026-12-14: „Igen, (C) mehet”): a szövetségi kizárás kivétele, amely a meglévő határt
+# K37 (C; DT-F241kkc; a szerkesztő, 2026-12-14: „Igen, (C) mehet”): a szövetségi kizárás kivétele, amely a meglévő határt
 # mondja ki (naplok/F241_C5_LISTA_2026-12-14.md 6.; naplok/HATAR_HAMART-001.md). Nem új kizárás: az elemek
 # összevetése nélküle fut, a jelenlétét külön teszt nézi.
 _K37_KIVETEL = re.compile(r', kivéve, ha a versben az átok igéje és a föld szava \(árar és adámá\) együtt áll, '
