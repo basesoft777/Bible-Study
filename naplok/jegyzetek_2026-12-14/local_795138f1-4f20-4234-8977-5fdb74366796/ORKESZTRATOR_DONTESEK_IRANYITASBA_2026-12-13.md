@@ -3,7 +3,7 @@
 - **Összevont C5** (a szerkesztő, 2026-12-13): „Igen, összevont C5”. A D25 PR-onkénti C5-je helyett a Thayer–BDB, a csapat-ág (#1198) és a D23 PR-ja C5-lista nélkül megy (kapu + független ellenőr + zöld CI, a merge az orkesztrátoré); a C5 egyszer, az új kiadásnál. Alap: a kiadott lapot a main-en a `generalt_nezetek.py` őrzése (28–30, 359–381) és a `lap_befagyasztas.tsv` védi; a #1184 óta a `lexikon/` nem változott. Az orkesztrátor előtte hibás előfeltétellel ajánlotta, és visszavonta; az ellenőrzés után újra.
 - **D23 (1) hamis párhuzam szövege** (az orkesztrátor, a szerkesztő felhatalmazásával): a kombináció szóaránya választ a két jóváhagyott alak közül (egyszavas: „…de az eredetiben nem a motívum szava”; többszavas: „…de az eredetiben a motívum szókapcsolata nem”), címkén és listafejen.
 - **D23 (2) K3 címke** (a szerkesztő, 2026-12-13): „Igen, új címke”. Az összesítő soroké: „a motívum tematikus szava áll, a lánc szava nélkül (összesítő sor)”; leírás: „a szó a motívumban csak tematikus helyeken áll; ebben a versben a lánc egyik szava sem áll”. A Mt 7:16 a 98-ason marad.
-- **Szerepnév és sessioncím** (a szerkesztő, 2026-12-13): „Ne integrátor név legyen a sessionban hanem orkesztrátor . A session nevében legyen benne az inditás időpontja: ez szabály.” + „[ELLENŐRZŐ]” visszatérő hiba → #1197 (hookok, DT-F296a), bent.
+- **Szerepnév és sessioncím** (a szerkesztő, 2026-12-13): „Ne integrátor név legyen a sessionban hanem orkesztrátor . A session nevében legyen benne az inditás időpontja: ez szabály.” + „[ELLENŐRZŐ]” visszatérő hiba → #1197 (hookok, DT1149), bent.
 - **VPS pid 4102190** (a szerkesztő: „Leállíthatod”): root tulajdonú, a `biblialex` nem állíthatja le, a sudo-t az engedélyezés megtagadta; a szerkesztőnél.
 
 ## A D26 után (a következő doku-PR-ba, D27)
@@ -16,5 +16,5 @@
 - **Nyitott apróság (#1204 után):** 1M-es Opus-ablakon a `KONTEXTUS-850` üzenet a tömörítést 920 ezerre írja a mért 970 ezer helyett (az arány a táblából jön, nem a settingsből). Javítás a következő eszköz-PR-ban.
 - **IRANY.md „Így dolgozunk”:** az „átadó jegyzet csak a te kérésedre készül” a gazdákra már nem igaz (D26/D27: a gazdák cserélnek) — a következő doku-PR-ban átvezetni.
 - **Talált hiba (push_or.py, #1213 után):** a `git push … 2>&1 | tail` alakot a hook tévesen elutasította (a csőszimbólum utáni rész vagy az átirányítás téves elemzése); az egyszerű `git push` átment. Javítás a következő eszköz-PR-ban, teszttel.
-- **Nyitott (#1214):** N-F296a — a `.py`-helyőrzők (493 fájl) egyszeri migrációja + E26 `*.py`-ra; a `test_szamkiosztas.py:161` hivatkozás is.
+- **Nyitott (#1214):** N303 — a `.py`-helyőrzők (493 fájl) egyszeri migrációja + E26 `*.py`-ra; a `test_szamkiosztas.py:161` hivatkozás is.
 - **GK-01 rés (#1208):** a hibaok-tábla lusta importja; döntés: a tábla a lapgen hivatalos bemenetei (jegyzék) közé kerül — külön kis tétel.

@@ -5,7 +5,7 @@ Mért: a pontcim (B17) kétirányú hibaszáma 216 → 97 (157 → 96 üres hiba
 - Ág és PR: `claude/f241-pontcim`, https://github.com/basesoft777/Bible-Study/pull/1224 (fej: 54709c695). A CI fut; merge és C5 nem az enyém.
 - Kapu: a `push_elott.py --helyi-lapgen` a pusholt fejen 0 HIBA-t adott, az F251 lapgen-tesztsorban nincs új bukás. Az olvasói mérce eltérése figyelmeztetés (7/18 oldal); a /szo/H0251 eltérése szándékos.
 - Ellenőrzés: Opus-minősítés a táblán kívüli 557 változásra. A független ellenőr (Opus) két kört futott: az 1. kör S1-et, a 2. kör 9 romlást talált, mindkettő javítva. A 2. kör utáni javítást harmadik kör nem ellenőrizte; az érintett sorokat a main értékeivel összevetettem.
-- Döntés: DT-F241pa (kétirányú számláló), `dontesek/uj/f241-pontcim.md`.
+- Döntés: a #1224 döntésfájljának kétirányú számláló döntése (`dontesek/uj/f241-pontcim.md`).
 - Mérőeszközök a scratchpadben (`C:\Users\bases\AppData\Local\Temp\claude\s\529535073446\scratchpad\`):
   - `alap_minden.tsv`: a main glossza-pillanatképe;
   - `valt_itelet.tsv`, `valt_itelet_2.tsv`: Opus-ítéletek;
