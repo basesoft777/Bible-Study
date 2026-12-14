@@ -15,7 +15,6 @@ from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
 from lapgen.bemenet import kapcsolat as kapcsolat_be
-from lapgen.bemenet import motivum as motivum_be
 from lapgen.ertekek import (KapcsolatBiztossag, KapcsolatSzerkezet, KapcsolatTipus, Megbizhatosag,
                             MotivumKapcsolatTipus)
 from lapgen.szamitas import kereszthiv as sz_kereszthiv
@@ -204,11 +203,8 @@ def kapu(m):
 
 
 def _motivum_nev(b, motivum):
-    """A motívum olvasói neve (B02 `ui_cimke`, kézi mező); ha nincs, a lap megáll (az azonosító nem olvasói név)."""
-    sor = motivum_be.b02_motivum(b, motivum)
-    if 'ui_cimke' not in sor.kolofon:
-        raise KapuHiba('8.: a(z) %s motívumnak nincs olvasói neve (B02 `ui_cimke`)' % motivum.kod)
-    return proza(sor.kolofon['ui_cimke'])
+    """A motívum olvasói neve (B02 `ui_cimke`); a közös függvény a 6. szakasz számításában áll."""
+    return sz_kereszthiv.motivum_nev(b, motivum)
 
 
 def szamit_kapcsolodo(korny):

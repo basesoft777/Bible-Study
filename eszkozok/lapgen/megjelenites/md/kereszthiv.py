@@ -124,7 +124,7 @@ def indok_darab(ny, d):
             return ny.s('s6.strong.glossza_nelkul', szo=h.szo, strong=h.strong)
         return ny.s('s6.strong', szo=h.szo, strong=h.strong, glossza=h.glossza)
     if d.motivum is not None:
-        return ny.s('s6.motivum', motivum=d.motivum)
+        return ny.s('s6.motivum', nev=d.motivum_nev, motivum=d.motivum)
     return d.proza
 
 
