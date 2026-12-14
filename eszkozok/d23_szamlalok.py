@@ -2,16 +2,17 @@
 # -*- coding: utf-8 -*-
 """d23_szamlalok.py -- F241-D23: a zaro olvasas (F293) 37 igazolt leletenek 8 ok-csoportja, okonkent gepi szamlalo.
 
-A kor vegeig KULON fajl (a D23-kor briefje: az adat/hibaokok.tsv es a folt_szamlalo.py-t ma ket nyitott ag irja); a sorai
-az adat/hibaokok_d23_jelolt.tsv-ben. Elozmeny: D:\\Claude\\scratch-d23\\d23_szamlalok_v2.py (az F293 fuggetlen itelet szerint
+A 8 ok sora az adat/hibaokok.tsv-ben van (a szamlalo-mezo: `python eszkozok/d23_szamlalok.py --ok <OK_ID>`); a kor vegeig kulon
+jeloltfajl volt (archivum/hibaokok_d23_jelolt.tsv, beemelve). Elozmeny: D:\\Claude\\scratch-d23\\d23_szamlalok_v2.py (az F293 fuggetlen itelet szerint
 szukitett v2; SPEC.md).
 
 Minta: eszkozok/hibaok_szamlalo.py (ok_id, tabla_db, lap_db, pelda).
   tabla_db = a hiba az ADAT-retegben (adat/*.tsv, konkordancia/*.tsv); None, ha a csoportnak nincs adat-oldala.
   lap_db   = a hiba a generalt TUDOMANYOS.md lapokon (az --elonezet mappa; egy lap = egy ID).
 Hasznalat:
-    python eszkozok/d23_szamlalok.py [--repo <repo-gyoker>] --elonezet <mappa a lexikon/ alkonyvtarral> [--lapok HAMART,ISTENTISZT,TEREMT|mind]
+    python eszkozok/d23_szamlalok.py [--repo <repo-gyoker>] [--elonezet <mappa a lexikon/ alkonyvtarral; alap: ~/.pardes/gyors_proba>] [--lapok HAMART,ISTENTISZT,TEREMT|mind]
                             [--ok SZAKASZLISTA-HIANY] [--reszlet] [--json ki.json]
+A hianyzo elonezet-mappa vagy lap uzenet stderr-re es kilepes 2 (nem nema 0). Az --ok csak a regiszter kulcsa lehet.
 A --lapok mind az elonezet minden *_TUDOMANYOS.md lapjat meri. Az ok szama a tabla_db es a lap_db osszege (a '-' 0).
 A kimenet utolso sora egy osszesitett egesz szam (folt_kapu-konvencio), elotte soronkent:
     ok_id<TAB>tabla_db<TAB>lap_db<TAB>pelda (legfeljebb 3)
@@ -31,6 +32,7 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 LAPOK = ('HAMART', 'ISTENTISZT', 'TEREMT')
+ALAP_ELONEZET = os.path.join('~', '.pardes', 'gyors_proba')  # ugyanaz, mint a lapgen_helyszam.py --lapok alapja
 NIQQUD = re.compile(r'[֑-ׇ]')
 
 
@@ -247,6 +249,29 @@ def szamol_helyszam(ctx):
             for i, v in ertek:
                 if v != mod:
                     hely.append((lap, i, f'osszes hely: {v} vs a lap tobbi helyen {mod}', i))
+        # (e) 4.10 "a W N helyéből k helyen" vs az Áttekintés-tabla "Helyek a motívumban" (a "+" szókapcsolat kimarad)
+        tabla = {}
+        for i, s in enumerate(sorok):
+            if s.startswith('| Szó (kiejtés) |') and s.rstrip().endswith('Helyek a motívumban |'):
+                for t in sorok[i + 2:]:
+                    if not t.startswith('|'):
+                        break
+                    cl = [c.strip() for c in t.strip().strip('|').split('|')]
+                    if len(cl) >= 2 and re.fullmatch(r'\d+', cl[-1]):
+                        tabla.setdefault(csupasz(cl[0]), int(cl[-1]))
+                break
+        in410 = False
+        for i, s in enumerate(sorok, 1):
+            if s.startswith('#### '):
+                in410 = s.startswith('#### 4.10.')
+            if not in410:
+                continue
+            for m in re.finditer(r'(?:^|\s)(?:az?) (\S+ \([^)]+\)(?: \+ \S+(?: \([^)]+\))?)*) (\d+) helyéből', s):
+                if '+' in m.group(1):
+                    continue
+                w = csupasz(m.group(1))
+                if w in tabla and tabla[w] != int(m.group(2)):
+                    hely.append((lap, i, f'{m.group(1)}: 4.10 {m.group(2)} helyéből != attekinto {tabla[w]}', i))
     return {'tabla': None, 'lap': hely}
 
 
@@ -519,13 +544,17 @@ def szamol_versszam(ctx):
     if ctx['tahot'] is None or ctx['bdb'] is None:
         return {'tabla': None, 'lap': []}
     bajos = []
+    javitott = ctx.get('bdb_javitott', {})  # B78 (adat/szotar_hu_javitas.tsv): a lapra a javitott szoveg jut
     for st in sorted(ctx['strongok']):
         sz = ctx['bdb'].get(st)
         if not sz:
             continue
         verse = ctx['tahot'].get(st, set())
         for konyv, fe, ve, nyers in bdb_fej_hivatkozasok(sz):
-            if f'{konyv} {fe}:{ve}' not in verse:
+            # a B78-sor csak akkor veszi ki, ha a hibás alakja maga ez a könyv nélküli hivatkozás („24:11 +”); egy
+            # könyvnevet is tartalmazó (pl. „Józs 4:21”) vagy más szövegű javítás nem (a független ellenőr E3-a)
+            if f'{konyv} {fe}:{ve}' not in verse and not any(
+                    re.fullmatch(r'\s*' + re.escape(nyers) + r'\s*\+?\s*', h) for h in javitott.get(st, ())):
                 bajos.append((st, f'{konyv} {fe}:{ve}', nyers))
     hely = []
     for lap, sorok in ctx['lapok'].items():
@@ -550,7 +579,7 @@ SZAMLALOK = [
 
 # ---------------------------------------------------------------- kontextus
 def betolt(repo, elonezet, lapok):
-    ctx = {'lapok': {}, 'elofordulas': [], 'parok': {}, 'tahot': None, 'bdb': None, 'strongok': set()}
+    ctx = {'lapok': {}, 'elofordulas': [], 'parok': {}, 'tahot': None, 'bdb': None, 'strongok': set(), 'bdb_javitott': {}}
     for l in lapok:
         s = lap_sorok(elonezet, l)
         if s is not None:
@@ -570,6 +599,12 @@ def betolt(repo, elonezet, lapok):
             m = re.search(r'szópárja áll \(([^)]*)\)', nk)
             if m:
                 ctx['parok'][r[0]] = [[w.strip().lower() for w in re.split(r' és ', p)] for p in m.group(1).split(';')]
+    jf = os.path.join(repo, 'adat', 'szotar_hu_javitas.tsv')
+    if os.path.exists(jf):
+        ctx['bdb_javitott'] = {}
+        for r in tsv(jf):
+            if len(r) > 3 and r[0] == 'BDB':
+                ctx['bdb_javitott'].setdefault(r[1], []).append(r[3])
     tf = os.path.join(repo, 'konkordancia', 'TAHOT_kivonat.tsv')
     if os.path.exists(tf):
         idx = {}
@@ -599,14 +634,22 @@ def osszes_lap(elonezet):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default=GYOKER)
-    ap.add_argument('--elonezet', required=True)
+    ap.add_argument('--elonezet', default=ALAP_ELONEZET)
     ap.add_argument('--lapok', default=','.join(LAPOK))
-    ap.add_argument('--ok')
+    ap.add_argument('--ok', choices=[k for k, _ in SZAMLALOK])
     ap.add_argument('--reszlet', action='store_true')
     ap.add_argument('--json')
     a = ap.parse_args(argv)
+    a.elonezet = os.path.expanduser(a.elonezet)
+    if not os.path.isdir(a.elonezet):
+        print(f'HIBA: az elonezet-konyvtar hianyzik: {a.elonezet} (generald: python eszkozok/lapgen_gyors_proba.py)', file=sys.stderr)
+        sys.exit(2)
     lapok = osszes_lap(a.elonezet) if a.lapok == 'mind' else a.lapok.split(',')
     ctx = betolt(a.repo, a.elonezet, lapok)
+    hianyzik = [l for l in lapok if l not in ctx['lapok']] if lapok else ['(nincs lap)']
+    if hianyzik:
+        print(f'HIBA: hianyzo lap az elonezetben ({a.elonezet}): {", ".join(hianyzik)} (lexikon/<ID>-001_TUDOMANYOS.md)', file=sys.stderr)
+        sys.exit(2)
     out, ossz = {}, 0
     for ok, fn in SZAMLALOK:
         if a.ok and a.ok != ok:
