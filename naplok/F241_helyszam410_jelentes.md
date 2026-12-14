@@ -2,17 +2,17 @@
 
 **Mért lelet:** 4 → 0 — a HELYSZAM számláló a négy próbalapon (ANTROP, HAMART, ISTENTISZT, TEREMT) 0; a HAMART 4.10 számai változatlanok (chámász 12/9, adámá 10/10, sáchat 7/3, árar 4/3), a mondat most kimondja, hogy ezek a csak e szóval/szókapcsolattal hordozott helyek.
 
-- **Alap:** a szerkesztő, 2026-12-14, a „Jóváhagyod a HAMART 4.10 új mondatát a javasolt alakban?” kérdésre: „Igen, mehet” (DT-F241hsz, `dontesek/uj/f241-helyszam-410.md`).
+- **Alap:** a szerkesztő, 2026-12-14, a „Jóváhagyod a HAMART 4.10 új mondatát a javasolt alakban?” kérdésre: „Igen, mehet” (DT1206, `dontesek/uj/f241-helyszam-410.md`).
 - **Gazda:** `claude-opus-5-5` (kért: Opus 5.5); kódolás: Sonnet-alágens (`kodolo-sonnet`); független ellenőr: Opus (`fuggetlen-ellenor`).
 - **Ág:** `claude/f241-helyszam-410`.
 
 ## Mi változott
 
-1. `adat/lapgen_sablonok.tsv` `s4.p13.lelet`, `s4.p13.lelet.kevesebb`: a jóváhagyott közbevetés („— azokon a helyeken, ahol a motívumot csak ez a szó vagy szókapcsolat hordozza —”) a „legalább {minimum} helyen álló szavaknál” után; `eredet` = `uj`, a `dontes` mezőben a szerkesztő szava és a DT-F241hsz. A D7-nek gépi kapuja nincs (`naplok/F241_IRANYITAS.md` D7 „Gépi kapu: még nincs”), ezért a hivatkozás a `dontes` mezőben és a döntésfájlban áll.
+1. `adat/lapgen_sablonok.tsv` `s4.p13.lelet`, `s4.p13.lelet.kevesebb`: a jóváhagyott közbevetés („— azokon a helyeken, ahol a motívumot csak ez a szó vagy szókapcsolat hordozza —”) a „legalább {minimum} helyen álló szavaknál” után; `eredet` = `uj`, a `dontes` mezőben a szerkesztő szava és a DT1206. A D7-nek gépi kapuja nincs (`naplok/F241_IRANYITAS.md` D7 „Gépi kapu: még nincs”), ezért a hivatkozás a `dontes` mezőben és a döntésfájlban áll.
 2. A `.nincs` és `.nincs.kevesebb` sor változatlan: nincs bennük szavankénti szám, a minősítés tárgytalan (nem kellett KÉRDÉS).
 3. A generátor számítása változatlan (`eszkozok/lapgen/` diffje üres). A `szamitas/szotari_karoli.py` `_megfelelok` pontos Strong-kombinációnként csoportosít, tehát a szám azt méri, amit a közbevetés mond.
 4. `eszkozok/d23_szamlalok.py` (e) ág: a minősített mondatnál a részhalmaz-feltétel (N > Áttekintés → hiba), a minősítetlennél a régi egyezés; két új teszt (`eszkozok/teszt_d23_szamlalok.py`, 11/11 OK).
-5. `adat/sablon_osztalykapu_ismert.tsv`: az osztálykapu „azokon” SZAM_VALTOZAT-jelzése (egy elemre is többes) álpozitív, mert az „azokon a helyeken” a szó helyeire utal, és a mért szó legalább 3 helyen áll; új sor `jóváhagyta: DT-F241hsz`-szel, a `.kevesebb` meglévő sorának oka kiegészítve (technikai döntés, DT920).
+5. `adat/sablon_osztalykapu_ismert.tsv`: az osztálykapu „azokon” SZAM_VALTOZAT-jelzése (egy elemre is többes) álpozitív, mert az „azokon a helyeken” a szó helyeire utal, és a mért szó legalább 3 helyen áll; új sor `jóváhagyta: DT1206`-szel, a `.kevesebb` meglévő sorának oka kiegészítve (technikai döntés, DT920).
 6. `adat/hibaokok.tsv` HELYSZAM sora: `utana` 0, `allapot` `kesz`, proveniencia-sor.
 
 ## Mérés

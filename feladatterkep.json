@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "7ce72c8f2"
+   "commit": "050b1e9ed"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7319,6 +7319,16 @@
      "🟢"
     ],
     "sor": 1133
+   },
+   {
+    "id": "DT1206",
+    "feladat": "A 4.10 szavankénti mondatának minősítő közbevetése (F241 HELYSZAM-ESETSZAM-EGYEZES; D7-minta; 2026-12-14)",
+    "kerdes": "A 4.10 „a W N helyéből k helyen” száma csak azokat a helyeket veszi, ahol a motívumot egyedül ez a szó vagy szókapcsolat hordozza (a generátor pontos Strong-kombinációnként számol), az Áttekintés-tábla a szó összes helyét (HAMART adámá 10/15, árar 4/6, chámász 12/13, sáchat 7/8); a mondat ezt nem mondta ki. Jóváhagyod a HAMART 4.10 új mondatát a javasolt alakban?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1134
    }
   ],
   "javasolt": [],
