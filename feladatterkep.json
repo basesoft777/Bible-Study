@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "b17735155"
+   "commit": "169bb7f9a"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7399,6 +7399,16 @@
      "🟢"
     ],
     "sor": 1141
+   },
+   {
+    "id": "DT1215",
+    "feladat": "A K54 kapu „elfogadott pontosság” mezője és a pontcím elfogadása (F241-K54; 2026-12-14)",
+    "kerdes": "A pontcím pontossága a #1243 utáni egyetlen újramérésen 5/18 = 0,28 (n=20 a 90 hiba + 231 név szerint nyitott közül; a hiba-réteg 5/5, a nyitott réteg 0/13). Legyen-e több kör, vagy elfogadjuk?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1143
    }
   ],
   "javasolt": [],
