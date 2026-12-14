@@ -214,3 +214,18 @@ A B78-sorok (`adat/szotar_hu_javitas.tsv`, `F241-D20-PONTCIM`) szövegét az int
 **Az R9 szűkítése (két mérce ütközése):** az első változat minden felszólító alakot üresre vett az imperativus + igehely után; ez a H7812/3 („hajolj le”) és a H2342/23 („várj sóvárogva”) sort is ürítette, amely a sorszintű ítélettáblában (`adat/pontcim_itelet.tsv`) `hiba` ítéletű, arany glosszával (EN „bow down”, „wait longingly”: a szótár saját meghatározása). Az adat az irányadó: az R9 csak a kihagyásjellel csonkolt idézetre él (H7139). Így a H2342, H2717, H7280, H7812, H2247 kimenete a korábbi marad.
 
 **A 118 „-ról” egység (a sor 3. tétele; az orkesztrátor helyesbítése: a mérce a hat küszöbös lap):** újraszámolva 121 egység (107 Strong) — a fő ágon álló felsorolás-első „-ról” tag, amelyet a `_rol_felsorolas_le` ma csak a tartalékágon vág. A hat küszöbös lap (`adat/lap_kuszob.tsv`: ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002; a lap Strongjai: `adat/elofordulasok.tsv` + a lap 4. szakasza) közül egyen áll egy: **H8074 BDB8796 Qal/1 (HAMART-001, kiadott lap): „elpusztul, Támárról” → „elpusztul”**. Így ez a generátor befejezésének része, nem kiadás utáni munka.
+
+## 8. A független ellenőr 3. köre (ELTÉRÉS: 4; a K-korlát utolsó köre) és a javítókör
+
+*scope=3ae797501..333316ee4 | forras=fuggetlen-ellenor (Opus 5.5); utána `pontcim_mero.py --lapi … --kapu` (exit 0: 812 / 783 / 29 / 0, változatlan), `hibaok_szamlalo.py --ok pontcim` (96), `teszt_alaklista_glossza.py`, `teszt_pontcim_mero.py` OK | ts=2026-12-14*
+
+Az ellenőr romlást nem talált; a lapi mérést, 12 ítéletmintát, a B78-sorokat az angol forrással, a számlálót és az R9 arany glosszáit igazolta. A négy eltérés:
+
+| # | Lelet | Sors |
+|---|---|---|
+| 1 | Az R2 (`_vf_bizonytalan_meghatarozas`) nem szűk: bármely „talán/valószínűleg + 3–8 szó” jelöltet átenged | **javítva**: szerkezeti jegy kell (helynév-azonosítás, „…, azaz X”, záró „-ról/-ről” főnév, „mint tulajdonnév/helynév”); teszt: „valószínűleg a nép elhagyta őt” gyanús; a lapi kimenet nem változott |
+| 2 | A mérő a `HIBA:<nézet>` / `HIBA` sort a megtartottak közé tette (látens) | **javítva**: a HIBA-sor a nézetéhez tartozik (`pontcim_mero.py`) |
+| 3 | Az `=` ág zárójel-mintája vesszőt enged, a záró szűrő nem (látens) | **javítva**: a minta vessző nélküli; teszt |
+| 4 | Elavult megjegyzés: „a H3369 ezért név szerinti kivétel” | **javítva** |
+
+Nem ellenőrizhető (az ellenőr jelzése, a maradék az orkesztrátoré): az olvasó-szerver (`olvaso_szerver/blokkok.py`) és a `lexikon_general.py` a `versfordites_gyanus` nélkül hívja az `olvasoi_glossza` / `bdb_olvasoi_glossza` / `szofaj_fej_glossza` függvényt; az R2-sigla, az R4 és a Kt/Qr hatását ott a lapi mérő nem látja (a `teszt_futtat.py --diff` és a `teszt_szintek.py` zöld). Maradék zaj javult fejeken (nem romlás): H2303, H4315, H5636, H6956 „…, névelővel”.

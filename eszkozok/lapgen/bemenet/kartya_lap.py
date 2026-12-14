@@ -528,7 +528,7 @@ def _pelda_farok_le(g, hu):
 
 
 # a következő felsorolástag „-ról/-ről” szóval zárul (legfeljebb két előtag-szóval; a hosszabb tagot a szabály nem
-# választja el a más szerkezetű folytatástól: „tárgy a fürjek a tengerről”, H1468 — a H3369 ezért név szerinti kivétel, a héber jelöléssel: „, országról vagy
+# választja el a más szerkezetű folytatástól: „tárgy a fürjek a tengerről”, H1468; a hosszabb, igehely előtti tag: `_ROL_TAG_PELDA`), a héber jelöléssel: „, országról vagy
 # nemzetről”, „; felszakadt, régi tömlőkről”, „; a ׳י -ról”); a névmás („arról, aki”) és az igehely („a 26:17-ről”) nem
 _ROL_TAG = re.compile(r'[,;]\s*(?:[^\s,;]+\s+){0,2}-?(?!(?:arról|erről|amiről|akiről)\b)[^\W\d_]*(?:ról|ről)\b')
 # a pontosvesszővel nyíló, hosszabb tag is „-ról/-ről” használati tag, ha a „-ról/-ről” szava közvetlenül igehely vagy héber szó előtt áll

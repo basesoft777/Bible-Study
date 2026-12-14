@@ -358,6 +358,8 @@ class PontcimKivetelSzabalyok(unittest.TestCase):
         for g in ('talán átvitt értelemben gyűjtőnévi, kevert népességről', 'valószínűleg Jabboktól délre',
                   'talán ami hordoztatik, hozatik, azaz adó', 'talán a kőbányák mint tulajdonnév, helynév'):
             self.assertFalse(S.versfordites_gyanus(g), g)
+        # szerkezeti jegy nélkül a bizonytalan előtagú mondat nem meghatározás (a független ellenőr 3. köre)
+        self.assertTrue(S.versfordites_gyanus('valószínűleg a nép elhagyta őt'))
         # a puszta előtag, az előtag + egyetlen szó, az előtag + nyelvtani/meta szó üres marad
         for g in ('talán', 'valószínűleg', 'talán olv', 'talán határozószó', 'talán körülzár', 'valószínűleg csonka tulajdonnév',
                   'valószínűleg felcserélve', 'talán melléknév, népről többes szám névelővel', 'talán a tűzről',
@@ -428,6 +430,8 @@ class PontcimKivetelSzabalyok(unittest.TestCase):
         self.assertEqual(S.egyenlosegjel_utani_glossza('2.c', hu), 'napi (reggeli és esti) égőáldozat')
         # a nagybetűs (forrás-) zárójel és a zárójel utáni igehely továbbra is vág
         self.assertEqual(S.egyenlosegjel_utani_glossza('2.c', 'c. ׳הַת = test (Zsolt 1:1) Jób 2:5'), 'test')
+        # a vesszős zárójel nem betoldás: a vágás a zárójelnél marad (a záró szűrővel egy minta)
+        self.assertEqual(S.egyenlosegjel_utani_glossza('2.c', 'c. ׳הַת = napi (reggeli, esti) égőáldozat Dán 8:11'), 'napi')
 
     def test_r11_heber_pelda_a_kettospont_utan(self):    # H3227/fej
         from lapgen.bemenet import gerinc as GB

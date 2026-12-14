@@ -418,8 +418,12 @@ def lapi_main(a, ap):
                     break
                 megjegyzes.append(s.rstrip('\n'))
     # a nem összevetett nézetek meglévő sorai érintetlenül maradnak (a szűkebb `--nezetek` nem veszít ítéletet)
-    megtartott = [r for r in meglevo if r[1] not in kozos]
-    meglevo = [r for r in meglevo if r[1] in kozos]
+    # a `HIBA:<nézet>` sor a nézetéhez, a Strong-szintű `HIBA` sor minden mért nézethez tartozik (a független ellenőr 3. köre: a régi
+    # HIBA-sor különben a megtartottak közé került, a tartós hibánál kétszer íródott ki, a megszűnt hibánál bennragadt)
+    def mert(nezet):
+        return nezet == 'HIBA' or (nezet[5:] if nezet.startswith('HIBA:') else nezet) in kozos
+    megtartott = [r for r in meglevo if not mert(r[1])]
+    meglevo = [r for r in meglevo if mert(r[1])]
     valt, megorzott, elavult = osszevet(alap, uj, itelet(), egyseg_sorok(), meglevo)
     rossz = ervenytelen_itelet(valt)
     if rossz:

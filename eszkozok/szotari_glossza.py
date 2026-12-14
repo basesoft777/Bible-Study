@@ -495,7 +495,12 @@ def _vf_bizonytalan_meghatarozas(g):
         tartalmas = tartalmas[2:]
     elif tartalmas and tartalmas[0] in _VF_BIZ_NYELVTANI_ELSO and not re.search(r',\s+azaz\s+[^\W\d_]+$', g):
         return False
-    return len(tartalmas) >= 2 and not any(w in ('olv', 'vö', 'stb') for w in tartalmas)
+    if len(tartalmas) < 2 or any(w in ('olv', 'vö', 'stb') for w in tartalmas):
+        return False
+    # szerkezeti jegy kell (a független ellenőr 3. köre: a puszta „talán/valószínűleg + mondat” — „valószínűleg a nép elhagyta őt” —
+    # igehely-fordítás lehet): helynév-azonosítás, „…, azaz X” meghatározás, záró „-ról/-ről” használati főnév, „mint tulajdonnév/helynév”
+    return (hely or re.search(r',\s+azaz\s+[^\W\d_]+$', g) is not None or re.search(r'(?:ról|ről)$', szavak[-1]) is not None
+            or re.search(r'\bmint (?:tulajdonnév|helynév)\b', g) is not None)
 
 
 def _vf_elso_szo_kivetel(g):
@@ -1070,7 +1075,8 @@ _EGYENLO = re.compile(r'(?:^|(?<=\s))\*{0,2}=\s+(?=[a-záéíóöőúüű])')
 _EGYENLO_VEG = re.compile(r'[;(.:\[]|\*\*|\s=\s|\s[—–]\s|\s\+|[\u0590-\ufb4f]|\d|'
                           r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ]{1,2}[a-záéíóöőúüű]{0,6}\s+\d|(?<![\w])[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüű]{1,6}$')
 _EGYENLO_ELEJE = 70
-_EGYENLO_ZAROJEL = re.compile(r'\([a-záéíóöőúüű][a-záéíóöőúüű ,-]{1,30}\)(?=\s+[a-záéíóöőúüű])')
+# vessző nélkül: a záró szűrő (`_ZAROJEL_CSOPORT`-féle zárójel-tűrés) csak ezt engedi (a független ellenőr 3. köre)
+_EGYENLO_ZAROJEL = re.compile(r'\([a-záéíóöőúüű][a-záéíóöőúüű -]{1,30}\)(?=\s+[a-záéíóöőúüű])')
 _EGYENLO_CSONK = frozenset(('többes', 'egyes', 'stb', 'amelyet', 'rendszerint', 'abszolút', 'utána', 'így', 'vö', 'l', 'olv',
                             'pl', 'azaz', 'szó', 'mindig', 'gyakran', 'néha', 'főleg', 'csak', 'és', 'vagy', 'de'))
 
