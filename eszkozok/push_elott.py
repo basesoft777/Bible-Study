@@ -326,6 +326,10 @@ GYORS_FAJL = 'push_elott_gyors.json'
 LAP_KOD = r'^eszkozok/(?:lapgen/|general\.py$|generalt_nezetek\.py$)|^adat/(?:lapgen_(?!ismert_bukasok\.tsv$)|generalt_nezetek\.tsv$)'
 # a lapgen-tesztsor kapujának saját fájljai (F251): változásuk a tesztsort futtatja, a lapot nem generálja
 LAPGEN_KAPU_FAJLOK = ('eszkozok/lapgen_teszt_kapu.py', 'adat/lapgen_ismert_bukasok.tsv')
+# A jegyzék azon sorai, amelyeket csak a regressziós mérce olvas, a lapgenerálás nem: a változásuk nem lapérintés (nem
+# kér lapgenerálást és lapgen-tesztsort). B83: a hibaok-tábla (`adat/hibaokok.tsv`, a GK-01 rés, #1208), az engedélyek
+# `ok_id`-kulcsa; gyakran változik, a lapra nem hat (`eszkozok/lapgen/bemenet/hibaok.py`).
+NEM_LAPBEMENET = ('B83',)
 # F276: a sablontábla (a lap gépi mondatai). A `LAP_KOD` az `adat/lapgen_` mintával ezt is kódnak veszi; a tábla puszta szövegváltozása
 # (csak a `mondat` oszlop) nem kér lapgen-tesztsort: helyette a sablontábla tesztjei és az osztálykapu (`sablon_osztalykapu.py`) fut.
 LAP_SABLON_TABLA = 'adat/lapgen_sablonok.tsv'
@@ -391,6 +395,8 @@ def _bemenet_mintak(gyoker=ROOT, kod=None):
         if 'utvonal' not in fej or len(mezok) <= fej.index('utvonal'):
             continue
         if kod is not None and mezok[0] != kod:
+            continue
+        if kod is None and mezok[0] in NEM_LAPBEMENET:
             continue
         for ut in mezok[fej.index('utvonal')].split(';'):
             ut = ut.strip()

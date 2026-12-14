@@ -154,6 +154,13 @@ class Jegyzek(unittest.TestCase):
         jegyzek = set(Bemenet(kozos.GYOKER).jegyzek_azonositok())
         self.assertEqual(set(fuggvenyek), jegyzek)
 
+    def test_b83_utvonala_egyezik_az_e49_gazdajaval(self):
+        """GK-01: a hibaok-tábla útvonala két helyen áll: a jegyzék B83 során (a lapgen olvasása) és a tábla gazdájánál
+        (`folt_kapu.HIBAOKOK`, E49). A teszt a két hely egyezését őrzi."""
+        import folt_kapu
+        from lapgen.bemenet import Bemenet
+        self.assertEqual(Bemenet(kozos.GYOKER).egy_utvonal('B83'), folt_kapu.HIBAOKOK)
+
 
 class NyersHozzaferes(unittest.TestCase):
     def test_gk02_nyers_fuggveny_a_bemeneten_kivul_nem_hivhato(self):

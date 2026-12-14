@@ -3051,7 +3051,7 @@ egy helynek számít).
 
 **Kézi** tábla (a szerkesztő, 2026-12-10: „de én sosem ezt kértem , hanem hogy a generátor javuljon”). Egy sor egy hibaok: az a
 pont a láncban (nyers forrás → konverzió → tábla → generátor), ahol a hiba keletkezik, és az a parancs, amely az ok **összes**
-előfordulását megszámolja a teljes adaton, ill. minden generált lapon. A javítótáblák sorai ehhez kötődnek (2.89). A szabály egy
+előfordulását megszámolja a teljes adaton, ill. minden generált lapon. A javítótáblák sorai ehhez kötődnek (2.89). A lapgen jegyzékében: B83. A szabály egy
 helye: `CSAPDAK.md` „Az ok javul, nem a lap”.
 
 | Oszlop | Tartalom |
