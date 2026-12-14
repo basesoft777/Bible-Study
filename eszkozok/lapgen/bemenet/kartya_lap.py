@@ -247,7 +247,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             else:
                 cimke, gl = g.cimke(szotar, strong.kod, (sz['bdb_id'], _FEJ)), None
                 if cimke is None:
-                    gl = gerinc_be._fej_glossza(fej_hu or '')
+                    gl = gerinc_be.fej_glossza_szocikk(sz['bdb_id'], fej_hu or '')
             if cimke is not None:            # a tagolatlan szócikk jóváhagyott meghatározása (B16; O62)
                 gl = cimke
             else:
@@ -370,56 +370,55 @@ _PONTCIM_REGI_KIMENET_KIVETEL = {
     # Strong a B. jelentésé, az új jelölő az első gondolatjelnél („köt vagy felköt”) áll meg (lapi mérés, F241-D20)
     ('BDB7254', 'Qal/-/-'): 'szűkös, szorongatott, szorult helyzetben van',
     # A lapi (összevont egységű) mérés Opus-ítéletű romlásai, amelyeket szerkezeti szabály nem választ el a helyes esetektől:
-    # a régi kimenet áll (az orkesztrátor, 2026-12-14: „0 romlás a lapi egységen”). Az ítélet és az indok egységenként:
-    # naplok/F241_pontcim_lapi_valtozasok.tsv.
-    ('BDB182', "Hithpa'el/-/-"): 'jelöljétek ki magatoknak, mérjétek ki',  # H0184
-    ('BDB398', 'Qal/3/-'): 'átvitt értelemben a tűzről',  # H0398
-    ('BDB2354', 'Qal/2/b'): 'hogy felhasználja őket',  # H2142
+    # a régi kimenet áll (az orkesztrátor, 2026-12-14: „0 romlás a lapi egységen”), ahol a régi valódi jelentést hordozott; a
+    # régi versfordítás vagy félrevezető első alany nem áll vissza (egy mérce, CLAUDE.md 5.; a független ellenőr K3b/K4-lelete).
+    # Kivételenként a régi, a kivétel nélküli új kimenet, az ítélet és az indok: naplok/F241_pontcim_kivetelek.tsv.
     ('BDB2976', 'Qal/-/-'): 'a termést pusztító sáskákról',  # H2628
-    ('BDB9541', "Hoph'al/-/-"): 'a város elpusztíttatott',  # H2717
-    ('BDB3360', 'Qal/-/-'): 'terheljétek meg állataitokat',  # H2943
-    ('BDB2106', '-/8/-'): 'és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…',  # H3076
     ('BDB4379', 'Qal/-/-'): 'absolute, átvitt értelemben népekről, amelyek isznak',  # H3886
     ('BDB4575', '-/2/-'): 'talán átvitt értelemben gyűjtőnévi, kevert népességről',  # H4464
     ('BDB7182', '-/2/-'): 'valószínűleg Jabboktól délre',  # H4709
     ('BDB4792', "Niph'al/4/-"): 'a sorvadásról',  # H4743
     ('BDB5390', '-/4/-'): 'talán ami hordoztatik, hozatik, azaz adó',  # H4853
-    ('BDB4985', 'Qal/-/-'): 'akinek szíve ösztönözte',  # H5068
     ('BDB6574', "Pu'al/-/-"): 'szétszórt, Izráelről I, II',  # H6340
     ('BDB6576', '-/3/-'): 'az istenség megjelöléseként',  # H6343
-    ('BDB7770', 'Qal/-/-'): 'a dögből kikaparta a mézet',  # H7287
     ('BDB8156', '-/2/-'): 'rossz értelemben, megelégelte a bajt stb',  # H7649
     ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
-    ('BDB8473', "Niph'al/-/-"): 'teljesen tönkrementünk',  # H7703
-    ('BDB9202', "Hiph'il/-/-"): 'szeretőket béreltek',  # H8566
     ('BDB7586', 'Qal/-/-'): '',  # H7139
     ('BDB4540', '-/2/c'): '',  # H8548
-    ('BDB1512', "Niph'al/-/-"): 'levágatik',  # H1438: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
-    ('BDB3774', "Niph'al/-/-"): 'lakottnak lenni',  # H3427: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
-    ('BDB4640', "Niph'al/-/-"): 'eladatik',  # H4376: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
-    ('BDB8473', "Pu'al/-/-"): 'elpusztíttatni',  # H7703: a „-ról” tag egy felsorolás első alanya, egyedül hamisan szűkít
-    ('BDB627', "Pu'al/-/-"): 'összegyűjtetni',  # H0622: ugyanígy (az ítélő: semleges, de félrevezető)
-    ('BDB1280', "Pu'al/-/-"): 'felhasíttatni',  # H1234: ugyanígy (az ítélő: semleges, de félrevezető)
-    ('BDB7244', "Pu'al/-/-"): 'leprás',  # H6879: ugyanígy (az ítélő: semleges, de félrevezető)
 }
 
 # Ugyanez a kibontott szakasz címére (`_kibontott_cim`): a régi kimenet áll, ahol az új romlás-ítéletű.
 _PONTCIM_REGI_CIM_KIVETEL = {
-    ('BDB1713', "Niph'al/-/-"): '',  # H1602
     ('BDB8443', '-/4/-'): 'talán a kőbányák mint tulajdonnév, helynév',  # H7667
+    ('BDB4575', '-/2/-'): 'talán átvitt értelemben gyűjtőnévi, kevert népességről',  # H4464 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
+    ('BDB7182', '-/2/-'): 'valószínűleg Jabboktól délre',  # H4709 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
+    ('BDB5390', '-/4/-'): 'talán ami hordoztatik, hozatik, azaz adó',  # H4853 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
+    ('BDB6576', '-/3/-'): 'az istenség megjelöléseként',  # H6343 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
+    ('BDB8156', '-/2/-'): 'rossz értelemben, megelégelte a bajt stb',  # H7649 (a kibontott és a token nézet régi értéke; az összegzésé a fenti szótárban)
 }
 
 
-def _kibontott_cim(jel, hu, thayer, kk=None):
-    """A kibontott szakasz címe kézi címke nélkül: az olvasói glossza, a BDB-ben a morfológiai tartalékkal; a név szerinti
-    kivétel (`_PONTCIM_REGI_CIM_KIVETEL`) a régi kimenetet adja. A lap (`_szakasz_lista`) és a lapi mérő
+def _kibontott_cim(jel, hu, thayer, kk=None, morfo=True):
+    """A kibontott szakasz címe kézi címke nélkül: az olvasói glossza, a BDB-ben a közös utószűrővel (`_bdb_utoszuro`) és a
+    morfológiai tartalékkal (`morfo`); a név szerinti kivétel (`_PONTCIM_REGI_CIM_KIVETEL`) a régi kimenetet adja. A lap
+    (`_szakasz_lista`), a 2. tábla token-jelentése (`szakasz_token_glossza`, morfológiai tartalék nélkül) és a lapi mérő
     (`eszkozok/pontcim_mero.py --lapi`) ezt hívja."""
     if not thayer and kk in _PONTCIM_REGI_CIM_KIVETEL:
         return _PONTCIM_REGI_CIM_KIVETEL[kk] or None
-    cim = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
-    if not cim and not thayer:
+    if thayer:
+        return szotari_glossza.thayer_glossza(jel, '', hu)
+    cim = _bdb_utoszuro(szotari_glossza.bdb_olvasoi_glossza(jel, '', hu), hu)
+    if not cim and morfo:
         cim = _bdb_morfo_glossza(jel, hu)
     return cim
+
+
+def szakasz_token_glossza(jel, cimke, hu, kk=None):
+    """A 2. tábla token-jelentésének BDB-glosszája (`gerinc.Gerinc.szakasz_glossza`): kézi címkével a régi hívás, címke nélkül a
+    kibontott cím lánca (utószűrő, kivétel), a morfológiai tartalék nélkül (a független ellenőr K1-lelete: H1602/5, H7667/6)."""
+    if cimke:
+        return szotari_glossza.bdb_olvasoi_glossza(jel, cimke, hu)
+    return _kibontott_cim(jel, hu, False, kk, morfo=False)
 
 
 def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
@@ -442,7 +441,8 @@ def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
                 lambda: szotari_glossza.egyenlosegjel_utani_glossza(jel, hu))
         for ag in ujak:
             nyers = ag()
-            g = _pelda_farok_le(szotari_glossza.zaro_tisztito(nyers), hu)
+            g = _rol_felsorolas_le(_pelda_farok_le(szotari_glossza.zaro_tisztito(nyers), hu), hu)
+            g = _NYELVTANI_ZAROJEL_VEG.sub('', g) if g else g     # „élelemnek leölik (alany állat)” (H7819; az ellenőr 8. lelete)
             if not g or _hivatkozo_mondatban(g, hu):
                 continue
             if cimke:
@@ -456,15 +456,26 @@ def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
             return g
         return None
     if gl and not cimke and not thayer:
-        gl = re.sub(r'[.\s]*\*+\s*$', '', gl) or None      # a forrás záró „**” jele nem a meghatározás („…, azaz sorba rendezve. **”)
-    if gl and not cimke and not thayer:
-        gl = re.sub(r'\s*\((?:alany|tárgy)[^()]*\)$', '', gl) or None   # záró nyelvtani zárójel: „élelemnek leölik (alany állat)”
-    if gl and not cimke and not thayer and szotari_glossza.versfordites_gyanus(gl, False, igehely_utan=_igehely_utan_all(gl, hu)):
+        gl = _bdb_utoszuro(gl, hu)
+    return gl
+
+
+_NYELVTANI_ZAROJEL_VEG = re.compile(r'\s*\((?:alany|tárgy)[^()]*\)$')
+
+
+def _bdb_utoszuro(gl, hu):
+    """A BDB-szakasz olvasói glosszájának utószűrői; a jelentések rendje (`_szakasz_glossza`), a kibontott cím és a 2. tábla
+    token-jelentése (`_kibontott_cim`) közös lánca (a független ellenőr K3-lelete: a kibontott cím a szűrő nélkül a
+    `versfordites_gyanus` szerint hamis címet adott: „a városnak 100 marad”, „a sor lámpásai, azaz sorba rendezve. **”)."""
+    gl = re.sub(r'[.\s]*\*+\s*$', '', gl or '') or None   # a forrás záró „**” jele nem a meghatározás („…, azaz sorba rendezve. **”)
+    if gl:
+        gl = _NYELVTANI_ZAROJEL_VEG.sub('', gl) or None    # záró nyelvtani zárójel: „élelemnek leölik (alany állat)”
+    if gl and szotari_glossza.versfordites_gyanus(gl, False, igehely_utan=_igehely_utan_all(gl, hu)):
         # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál; a „többnyire” határozó és a
         # vonzat-előtag („a személy tárgyesetével”) után álló valódi glossza azonban megmarad (a régi lap ezt — zajjal — mutatta:
         # „többnyire a városfal kifejezése”, „többnyire … összegyűjt, egybehív”; pontcim 3. kör, A2)
         gl = _elotag_utani_glossza(gl)
-    if gl and not cimke and not thayer and _zarojelnel_csonka(gl, hu):
+    if gl and _zarojelnel_csonka(gl, hu):
         gl = None
     return gl
 
@@ -516,6 +527,32 @@ def _pelda_farok_le(g, hu):
     if _IGEI_VEG.search(szo) or not _PELDA_RAG.search(szo):
         return g
     return eleje.strip(' ,') or g
+
+
+# a következő felsorolástag „-ról/-ről” szóval nyílik (legfeljebb két előtag-szóval, a héber jelöléssel: „, országról vagy
+# nemzetről”, „; felszakadt, régi tömlőkről”, „; a ׳י -ról”); a névmás („arról, aki”) és az igehely („a 26:17-ről”) nem
+_ROL_TAG = re.compile(r'[,;]\s*(?:[^\s,;]+\s+){0,2}-?(?!(?:arról|erről|amiről|akiről)\b)[^\W\d_]*(?:ról|ről)\b')
+_ROL_MEGSZORITO = re.compile(r'(?:mindig|főleg|különösen|gyakran|többnyire|rendszerint|csak)\b')
+
+
+def _rol_felsorolas_le(g, hu):
+    """A glossza záró „-ról/-ről” használati tagja elmarad, ha a forrásban (a következő gondolatjelig) utána újabb „-ról/-ről”
+    használati tag áll: az a felsorolás első alanya, és egyedül hamisan szűkít („levágatik, oltárszarvakról 3:14,
+    bálványokról …”: H1438/7; „jön, emberekről …, időről, évekről”: H0857). Egy mérce a régi lapon is meglévő tagra (a
+    független ellenőr K4-lelete; a CLAUDE.md 5.: félrevezető olvasói tartalom nem maradhat). Az egyetlen használati tag marad
+    („lakik, megmarad, a sasról; átvitt értelemben … arról, aki bízik”: H3885/12; „boldogul, a gonoszok útjáról …”: H6743/5)."""
+    if not g or ',' not in g:
+        return g
+    eleje, utolso = g.rsplit(',', 1)
+    if not re.search(r'(?:ról|ről)$', utolso.strip()) or _ROL_MEGSZORITO.match(utolso.strip()):
+        return g                     # a megszorítás („mindig Istenről”: H5545) a jelentés része
+    n = (hu or '').find(g)
+    if n < 0:
+        return g
+    tovabb = re.split(r'\s[—–]\s', hu[n + len(g):], maxsplit=1)[0]
+    # a következő felsorolástag is használati alany („…, emberekről; zsákmányról”); a más szerkezetű folytatás nem
+    # („elmúlni, az idősek életéről, Zsolt 90:10 …; tranzitív átvinni, … a tengerről”: H1468)
+    return eleje.strip(' ,') if _ROL_TAG.search(tovabb) else g
 
 
 def _hivatkozo_mondatban(g, hu):

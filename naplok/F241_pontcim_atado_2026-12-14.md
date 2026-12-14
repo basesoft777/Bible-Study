@@ -1,5 +1,7 @@
 # F241-D20 `pontcim` — gazda-átadó (2026-12-14)
 
+> **Elavult (az utód, 2026-12-14):** a lapi egységű mérés elkészült, a „0 romlás” a lapi egységen, hét nézetben igazolt; az állapot és a menet: `naplok/F241_pontcim_lapi_jelentes_2026-12-14.md`. Ez az átadó az előd állapotát rögzíti.
+
 *Az előd: pontcim-gazda (Opus 5.5, a stoic-cray-7427b3 munkafában), a kontextus-küszöb miatt (CLAUDE.md, Munkamód 10.). Az utódot az orkesztrátor (local_5886a615) indítja. Ág: `claude/f241-pontcim`, PR [#1224](https://github.com/basesoft777/Bible-Study/pull/1224); merge és C5 nem a gazdáé.*
 
 ## Hol tart

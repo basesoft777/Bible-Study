@@ -129,5 +129,56 @@ class KapuTeszt(unittest.TestCase):
         self.assertIn('itelet_javulas=1', sorok['kibontott: '])
 
 
+class NezetTeszt(unittest.TestCase):
+    """A további nézetek: az összevetés csak a közös nézeteken, a `--nezetek` szűrés."""
+
+    def test_nezetkeszlet_a_sorokbol(self):
+        sorok = {(K, 'osszegzes'): sor('a'), (K, 'HIBA:token'): sor('x'), ('H0003|*|*', 'HIBA'): ('', 'e', ''),
+                 ('G0001|thayer|fej', 'thayer_fej'): sor('b')}
+        self.assertEqual(M.nezetkeszlet(sorok), {'osszegzes', 'token', 'thayer_fej'})
+
+    def test_osszevetes_csak_kozos_nezeteken(self):
+        regi = {(K, 'osszegzes'): sor('adni'), (K, 'kibontott'): sor('adni')}                       # régi pillanatkép: két nézet
+        uj = {(K, 'osszegzes'): sor('adni'), (K, 'kibontott'): sor('adni'), (K, 'token'): sor('új'),
+              ('G0001|thayer|sz1', 'thayer_osszegzes'): sor('új')}
+        kozos = M.nezetkeszlet(regi) & M.nezetkeszlet(uj)
+        self.assertEqual(kozos, {'osszegzes', 'kibontott'})
+        v, _m, _e = M.osszevet(M.kozos_szuro(regi, kozos), M.kozos_szuro(uj, kozos), {}, EGYSEG)
+        self.assertEqual(v, [])      # az egyoldali nézet nem KULCS_CSAK_UJ változás
+        v, _m, _e = M.osszevet(regi, uj, {}, EGYSEG)
+        self.assertEqual({r[5] for r in v}, {'KULCS_CSAK_UJ'})   # szűrés nélkül az volna: a szűrő a lényeg
+
+    def test_kozos_nezet_valtozasa_latszik(self):
+        regi = {(K, 'osszegzes'): sor('adni'), (K, 'token'): sor('x')}
+        uj = {(K, 'osszegzes'): sor('venni'), (K, 'token'): sor('x'), (K, 'fej'): sor('y')}
+        kozos = M.nezetkeszlet(regi) & M.nezetkeszlet(uj)
+        v, _m, _e = M.osszevet(M.kozos_szuro(regi, kozos), M.kozos_szuro(uj, kozos), {}, EGYSEG)
+        self.assertEqual([(r[1], r[5]) for r in v], [('osszegzes', 'CSERE')])
+
+    def test_strong_szintu_hiba_csoportja(self):
+        regi = {(K, 'osszegzes'): sor('a'), ('H0003|*|*', 'HIBA'): ('', 'e', ''),
+                ('G0001|*|*', 'HIBA:thayer_fa'): ('', 'e', '')}
+        self.assertEqual(set(M.kozos_szuro(regi, {'osszegzes'})), {(K, 'osszegzes'), ('H0003|*|*', 'HIBA')})
+        self.assertEqual(set(M.kozos_szuro(regi, {'thayer_fej'})), {('G0001|*|*', 'HIBA:thayer_fa')})
+
+    def test_nezetek_szures(self):
+        self.assertEqual(M.nezet_nevek('fej,osszegzes'), ('osszegzes', 'fej'))       # kanonikus sorrend
+        self.assertEqual(M.nezet_nevek(','.join(M.NEZETEK)), M.NEZETEK)
+        self.assertEqual(len(M.NEZETEK), 7)
+        with self.assertRaises(ValueError):
+            M.nezet_nevek('osszegzes,nincs_ilyen')
+        with self.assertRaises(ValueError):
+            M.nezet_nevek(' , ')
+
+    def test_osszegzo_nezetenkent(self):
+        v = [['k', 'token', 'j', 'a', '', 'URESRE', '', '', ''], ['k', 'HIBA:fej', 'j', '', 'e', 'HIBA', '', '', '']]
+        sorok = M.osszegzo_sorok(v, ('token', 'fej', 'thayer_fej'))
+        self.assertEqual([e for e, _s in sorok], ['', 'token: ', 'fej: ', 'thayer_fej: '])
+        d = dict(sorok)
+        self.assertIn('valtozas=1', d['token: '])
+        self.assertIn('valtozas=1', d['fej: '])       # a HIBA:fej a fej nézethez számít
+        self.assertIn('valtozas=0', d['thayer_fej: '])
+
+
 if __name__ == '__main__':
     unittest.main()

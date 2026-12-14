@@ -22,6 +22,12 @@ használja (`gerinc.kartya_fa` -> `_szakasz_glossza` az összecsukott futamra, `
 (a Codex és az Opus lelete: a soronkénti mérés az összevont egységek változását nem látta).
     python eszkozok/pontcim_mero.py --lapi --pillanatkep <ki.tsv>
     python eszkozok/pontcim_mero.py --lapi --alap <regi.tsv> [--uj <uj.tsv>] --valtozasok <valt.tsv> [--kapu]
+NÉZETEK (`--nezetek`, vesszős lista; alapértelmezés mind a 7): a lap minden glossza-hívása, nem csak az összegzés és a kibontott cím.
+  BDB:    osszegzes, kibontott, token (a 2. tábla token-jelentése), fej (a szócikk fej-glosszája; kulcs `strong|bdb_id|fej`);
+  Thayer: thayer_osszegzes, thayer_kibontott, thayer_fej (a G-Strongok `thayer_fa`-ja; kulcs `strong|thayer|utvonal`).
+A régi (csak két nézetes) pillanatképek olvashatók: az összevetésnél csak a MINDKÉT oldalon szereplő nézetek számítanak (a
+nézetkészletet a fájl sorai adják), a hiányzó nézetet a stdout kiírja. A Thayer-nézetekre nincs pontcim-ítélet (az ítélettábla
+BDB-sorokat tartalmaz): az egység-ítélet üres, így ítéletet kérnek (nem gépi); ez így helyes.
 A változásokat gépi előbesorolás (`gepi`) látja el; az ítéletet (javulas / semleges / romlas) az ember adja, és a
 `--valtozasok` fájlban megőrződik, ha a (kulcs, nezet, regi, uj) négyes változatlan.
 """
@@ -79,6 +85,11 @@ def norm(g):
 
 
 # --- lapi mód: a lap összevont egységei (strong|bdb_id|utvonal) ------------------------------------------------------
+
+BDB_NEZETEK = ('osszegzes', 'kibontott', 'token', 'fej')
+THAYER_NEZETEK = ('thayer_osszegzes', 'thayer_kibontott', 'thayer_fej')
+NEZETEK = BDB_NEZETEK + THAYER_NEZETEK
+STRONG_HIBA = {'HIBA': BDB_NEZETEK, 'HIBA:thayer_fa': THAYER_NEZETEK}   # a Strong-szintű hibasor nézete -> a csoportja
 
 ITELETEK = ('javulas', 'semleges', 'romlas', '')
 VALT_FEJLEC = ('kulcs', 'nezet', 'jel', 'regi', 'uj', 'gepi', 'itelet', 'indok', 'forras')
@@ -176,8 +187,8 @@ def kapu_hibak(valtozasok):
     return [r for r in valtozasok if r[6] in ('', 'romlas')]
 
 
-def osszegzo_sorok(valtozasok):
-    """[(előtag, szöveg)]: összesen és nézetenként (`osszegzes:`, `kibontott:`, ha van, `HIBA`)."""
+def osszegzo_sorok(valtozasok, nezetek=NEZETEK):
+    """[(előtag, szöveg)]: összesen és az összevetett nézetenként (`osszegzes:`, ..., ha van, `HIBA`)."""
     def sor(rs):
         g = {}
         for r in rs:
@@ -187,11 +198,40 @@ def osszegzo_sorok(valtozasok):
                          + ['itelet_%s=%d' % kv for kv in it.items()]
                          + ['itelet_nelkul=%d' % sum(1 for r in rs if not r[6])])
     ki = [('', sor(valtozasok))]
-    for nev in ('osszegzes', 'kibontott', 'HIBA'):
-        rs = [r for r in valtozasok if r[1].split(':')[-1] == nev]
+    for nev in tuple(nezetek) + ('HIBA',):
+        if nev == 'HIBA':
+            rs = [r for r in valtozasok if r[1] in STRONG_HIBA]
+        else:
+            rs = [r for r in valtozasok if r[1].split(':')[-1] == nev]
         if rs or nev != 'HIBA':
             ki.append((nev + ': ', sor(rs)))
     return ki
+
+
+def nezetkeszlet(sorok):
+    """Az oldalon szereplő nézetek (a fájl sorai adják; a `HIBA:<nézet>` sor is a nézethez tartozik)."""
+    return {n.split(':')[-1] for _k, n in sorok} & set(NEZETEK)
+
+
+def kozos_szuro(sorok, kozos):
+    """A pillanatkép sorai a közös nézetekre szűkítve; a Strong-szintű hibasor (`HIBA`, `HIBA:thayer_fa`) a csoportja szerint."""
+    def megtart(nezet):
+        if nezet in STRONG_HIBA:
+            return bool(set(STRONG_HIBA[nezet]) & kozos)
+        return nezet.split(':')[-1] in kozos
+    return {kn: v for kn, v in sorok.items() if megtart(kn[1])}
+
+
+def nezet_nevek(szoveg, ap=None):
+    """A `--nezetek` vesszős listája kanonikus sorrendben; ismeretlen nevre hiba."""
+    kert = [x.strip() for x in szoveg.split(',') if x.strip()]
+    rossz = [x for x in kert if x not in NEZETEK]
+    if rossz or not kert:
+        msg = 'ismeretlen vagy üres --nezetek (%s); megengedett: %s' % (','.join(rossz), ','.join(NEZETEK))
+        if ap:
+            ap.error(msg)
+        raise ValueError(msg)
+    return tuple(n for n in NEZETEK if n in kert)
 
 
 def olvas_pillanatkep(ut):
@@ -217,61 +257,142 @@ def lapi_strongok():
     return sorted({s[i] for s in sorok[1:] if len(s) > i and s[i]})
 
 
-def lapi_szamol(strongok=None):
-    """A lap bemenetén és hívásain élőben számolt egységek: ({(kulcs, nezet): (jel, glossza, hu)}, hibás Strongok száma)."""
+def thayer_strongok():
+    """A Thayer-szakaszok Strongjai (`adat/thayer_szakaszok.tsv` `strong` oszlopa), rendezve."""
+    sorok = tsv(os.path.join(ADAT, 'thayer_szakaszok.tsv'))
+    i = sorok[0].index('strong')
+    return sorted({s[i] for s in sorok[1:] if len(s) > i and s[i]})
+
+
+def _hiba_szoveg(e):
+    return szokoz('%s: %s' % (type(e).__name__, e))
+
+
+def _nezet(ki, kulcs, nezet, jel, hu_t, fv):
+    """Egy nézet kiszámítása; a hiba `HIBA:<nézet>` sor (nem nyelhető el)."""
+    try:
+        ki[(kulcs, nezet)] = (jel, szokoz(fv() or ''), hu_t)
+    except Exception as e:  # noqa: BLE001
+        ki[(kulcs, 'HIBA:' + nezet)] = (jel, _hiba_szoveg(e), hu_t)
+
+
+def lapi_szamol(strongok=None, nezetek=NEZETEK):
+    """A lap bemenetén és hívásain élőben számolt egységek: ({(kulcs, nezet): (jel, glossza, hu)}, hibás Strongok száma).
+    `nezetek`: a számolt nézetek (alapból mind a 7). A BDB-nézetek a `strongok` (alapból a `bdb_szakasz_hu.tsv` Strongjai),
+    a Thayer-nézetek a `thayer_strongok()` körén futnak. A Thayer `forditasok` objektuma ugyanaz, amelyet a lapgen épít
+    (`ubs.b14_forditasok(b)`, a jegyzék-bemenetből; ugyanaz a `b`, mint a gerincé), a szakaszok a `gerinc.thayer_fa`-ból jönnek."""
+    import szotari_glossza
     from lapgen.bemenet import jegyzek, gerinc as gerinc_be
     from lapgen.bemenet import kartya_lap as KL
     kk_param = 'kk' in inspect.signature(KL._szakasz_glossza).parameters   # a régi (main) generátoron nincs kk
-    g = gerinc_be.gerinc(jegyzek.Bemenet(GYOKER))
-    strongok = strongok if strongok is not None else lapi_strongok()
+    kk_arg = lambda kk: (kk,) if kk_param else ()   # noqa: E731
+    token_fv = getattr(gerinc_be, 'szakasz_token_glossza', None)   # a módosított generátoron van; a main-en nincs
+    nezetek = set(nezetek)
+    b = jegyzek.Bemenet(GYOKER)
+    g = gerinc_be.gerinc(b)
     ki, hibas = {}, 0
-    for n, strong in enumerate(strongok):
-        if n and n % 500 == 0:
-            print('  ... %d/%d Strong' % (n, len(strongok)), file=sys.stderr)
-        try:
-            fa, _elnyelt = g.kartya_fa(strong)
-        except Exception as e:      # noqa: BLE001 -- nem nyelhető el némán: HIBA-sor
-            hibas += 1
-            ki[('%s|*|*' % strong, 'HIBA')] = ('', szokoz('%s: %s' % (type(e).__name__, e)), '')
-            continue
-        for sz in fa:
-            for kk, jel, hu, _en, _kat in sz['szakaszok']:
-                kulcs = '%s|%s|%s' % (strong, kk[0], kk[1])
+    cimke_nezetek = ('osszegzes', 'kibontott', 'token')
+    bdb = [n for n in BDB_NEZETEK if n in nezetek]
+    if bdb:
+        strongok = strongok if strongok is not None else lapi_strongok()
+        for n, strong in enumerate(strongok):
+            if n and n % 500 == 0:
+                print('  ... BDB %d/%d Strong' % (n, len(strongok)), file=sys.stderr)
+            try:
+                fa, _elnyelt = g.kartya_fa(strong)
+            except Exception as e:      # noqa: BLE001 -- nem nyelhető el némán: HIBA-sor
+                hibas += 1
+                ki[('%s|*|*' % strong, 'HIBA')] = ('', _hiba_szoveg(e), '')
+                continue
+            for sz in fa:
+                fej = sz.get('fej')
+                if 'fej' in nezetek and fej and fej[2]:
+                    _nezet(ki, '%s|%s|fej' % (strong, sz['bdb_id']), 'fej', fej[1] or '', szokoz(fej[2]),
+                           lambda: (gerinc_be.fej_glossza_szocikk(sz['bdb_id'], fej[2]) if hasattr(gerinc_be, 'fej_glossza_szocikk')
+                                    else gerinc_be._fej_glossza(fej[2])))   # a fej: a név szerinti kivétellel; a main: a régi hívás
+                for kk, jel, hu, _en, _kat in sz['szakaszok']:
+                    kulcs = '%s|%s|%s' % (strong, kk[0], kk[1])
+                    hu_t = szokoz(hu)
+                    try:
+                        cimke = g.cimke_nyers('BDB', strong, kk)
+                    except Exception as e:  # noqa: BLE001 -- címke nélkül a címkét használó nézetek nem számolhatók
+                        for nezet in cimke_nezetek:
+                            if nezet in nezetek:
+                                ki[(kulcs, 'HIBA:' + nezet)] = (jel, _hiba_szoveg(e), hu_t)
+                        continue
+                    if 'osszegzes' in nezetek:
+                        _nezet(ki, kulcs, 'osszegzes', jel, hu_t,
+                               lambda: KL._szakasz_glossza(jel, cimke, hu, False, *kk_arg(kk)))
+                    if 'kibontott' in nezetek:
+                        def kibontott():
+                            if cimke:
+                                return cimke
+                            if hasattr(KL, '_kibontott_cim'):     # a fej: a lap saját függvénye (a név szerinti kivétellel)
+                                return KL._kibontott_cim(jel, hu, False, kk)
+                            cim = KL.szotari_glossza.bdb_olvasoi_glossza(jel, '', hu)   # a main: ugyanez a lánc, a bevezetés előtt
+                            return cim or KL._bdb_morfo_glossza(jel, hu)
+                        _nezet(ki, kulcs, 'kibontott', jel, hu_t, kibontott)
+                    if 'token' in nezetek:
+                        _nezet(ki, kulcs, 'token', jel, hu_t,
+                               (lambda: token_fv(jel, cimke, hu, kk)) if token_fv
+                               else (lambda: szotari_glossza.bdb_olvasoi_glossza(jel, cimke, hu)))
+    th = [n for n in THAYER_NEZETEK if n in nezetek]
+    if th:
+        from lapgen.bemenet import ubs
+        forditasok = ubs.b14_forditasok(b)
+        th_strongok = thayer_strongok()
+        for n, strong in enumerate(th_strongok):
+            if n and n % 500 == 0:
+                print('  ... Thayer %d/%d Strong' % (n, len(th_strongok)), file=sys.stderr)
+            try:
+                fa, _elnyelt = g.thayer_fa(strong, forditasok)
+                szocikk = fa[0]
+            except Exception as e:      # noqa: BLE001
+                hibas += 1
+                ki[('%s|*|*' % strong, 'HIBA:thayer_fa')] = ('', _hiba_szoveg(e), '')
+                continue
+            fej = szocikk.get('fej')
+            if 'thayer_fej' in nezetek and fej and fej[2]:
+                _nezet(ki, '%s|thayer|fej' % strong, 'thayer_fej', fej[1] or '', szokoz(fej[2]),
+                       lambda: szotari_glossza.thayer_fej_glossza(fej[2]))
+            for kk, jel, hu, _en, _kat in szocikk['szakaszok']:
+                kulcs = '%s|thayer|%s' % (strong, kk[1])
                 hu_t = szokoz(hu)
                 try:
-                    cimke = g.cimke_nyers('BDB', strong, kk)
-                except Exception as e:  # noqa: BLE001 -- a címke nélkül sem az összegzés, sem a kibontott cím nem számolható
-                    for nezet in ('HIBA:osszegzes', 'HIBA:kibontott'):
-                        ki[(kulcs, nezet)] = (jel, szokoz('%s: %s' % (type(e).__name__, e)), hu_t)
+                    cimke = g.cimke_nyers('Thayer', strong, kk)
+                except Exception as e:  # noqa: BLE001
+                    for nezet in ('thayer_osszegzes', 'thayer_kibontott'):
+                        if nezet in nezetek:
+                            ki[(kulcs, 'HIBA:' + nezet)] = (jel, _hiba_szoveg(e), hu_t)
                     continue
-                try:
-                    gl = KL._szakasz_glossza(jel, cimke, hu, False, *((kk,) if kk_param else ()))
-                    ki[(kulcs, 'osszegzes')] = (jel, szokoz(gl or ''), hu_t)
-                except Exception as e:  # noqa: BLE001
-                    ki[(kulcs, 'HIBA:osszegzes')] = (jel, szokoz('%s: %s' % (type(e).__name__, e)), hu_t)
-                try:
-                    if cimke:
-                        cim = cimke
-                    elif hasattr(KL, '_kibontott_cim'):     # a fej: a lap saját függvénye (a név szerinti kivétellel)
-                        cim = KL._kibontott_cim(jel, hu, False, kk)
-                    else:                                  # a main: ugyanez a lánc, a függvény bevezetése előtt
-                        cim = KL.szotari_glossza.bdb_olvasoi_glossza(jel, '', hu)
-                        if not cim:
-                            cim = KL._bdb_morfo_glossza(jel, hu)
-                    ki[(kulcs, 'kibontott')] = (jel, szokoz(cim or ''), hu_t)
-                except Exception as e:  # noqa: BLE001
-                    ki[(kulcs, 'HIBA:kibontott')] = (jel, szokoz('%s: %s' % (type(e).__name__, e)), hu_t)
+                if 'thayer_osszegzes' in nezetek:
+                    _nezet(ki, kulcs, 'thayer_osszegzes', jel, hu_t,
+                           lambda: (KL._szakasz_glossza(jel, cimke, hu, True, *kk_arg(kk)) if hu is not None else ''))
+
+                if 'thayer_kibontott' in nezetek:
+                    def th_kibontott():
+                        if hu is None:
+                            return ''
+                        if cimke:
+                            return cimke
+                        if hasattr(KL, '_kibontott_cim'):
+                            return KL._kibontott_cim(jel, hu, True, kk)
+                        return szotari_glossza.thayer_glossza(jel, '', hu)
+                    _nezet(ki, kulcs, 'thayer_kibontott', jel, hu_t, th_kibontott)
     return ki, hibas
 
 
 def lapi_main(a, ap):
     if a.reszlet or a.csak_illeszkedik:
         ap.error('a --lapi mód nem használja a --reszlet és --csak-illeszkedik kapcsolókat')
+    nezetek = nezet_nevek(a.nezetek, ap)
     if a.pillanatkep:
-        ki, hibas = lapi_szamol()
+        ki, hibas = lapi_szamol(nezetek=nezetek)
         ir_pillanatkep(a.pillanatkep, ki)
         egysegek = len({k for k, _n in ki if not k.endswith('|*|*')})
-        print('egyseg=%d; sor=%d; hibas_strong=%d' % (egysegek, len(ki), hibas))
+        print('egyseg=%d; sor=%d; hibas_strong=%d; nezetek=%s' % (egysegek, len(ki), hibas, ','.join(nezetek)))
+        for nev in nezetek:
+            print('  %s: %d sor' % (nev, sum(1 for _k, n in ki if n.split(':')[-1] == nev)))
         return 0
     if not (a.alap and a.valtozasok):
         ap.error('a --lapi mód: --pillanatkep <ki> VAGY --alap <regi> --valtozasok <valt>')
@@ -279,8 +400,14 @@ def lapi_main(a, ap):
     if a.uj:
         uj, hibas = olvas_pillanatkep(a.uj), None
     else:
-        uj, hibas = lapi_szamol()
-    hibas_db = hibas if hibas is not None else sum(1 for k, n in uj if n == 'HIBA')
+        uj, hibas = lapi_szamol(nezetek=nezetek)
+    hibas_db = hibas if hibas is not None else sum(1 for k, n in uj if n in STRONG_HIBA)
+    n_alap, n_uj = nezetkeszlet(alap), nezetkeszlet(uj)
+    kozos = n_alap & n_uj
+    print('nezet_csak_alapban=%s; nezet_csak_ujban=%s; osszevetett_nezetek=%s' % (
+        ','.join(n for n in NEZETEK if n in n_alap - n_uj) or '-', ','.join(n for n in NEZETEK if n in n_uj - n_alap) or '-',
+        ','.join(n for n in NEZETEK if n in kozos) or '-'))
+    alap, uj = kozos_szuro(alap, kozos), kozos_szuro(uj, kozos)
     meglevo, megjegyzes = [], []
     letezett = os.path.exists(a.valtozasok)
     if letezett:
@@ -307,7 +434,7 @@ def lapi_main(a, ap):
         print('megorzott=%d' % megorzott)
         print('elavult_itelet=%d' % elavult)
     print('hibas_strong=%d' % hibas_db)
-    for elotag, szoveg in osszegzo_sorok(valt):
+    for elotag, szoveg in osszegzo_sorok(valt, [n for n in NEZETEK if n in kozos]):
         print(elotag + szoveg)
     if a.kapu:
         rossz = kapu_hibak(valt)
@@ -328,12 +455,13 @@ def main():
     ap.add_argument('--lapi', action='store_true', help='a lap összevont egységein mér (strong|bdb_id|utvonal)')
     ap.add_argument('--uj', help='--lapi --alap: kész új pillanatkép (különben élőben számol)')
     ap.add_argument('--valtozasok', help='--lapi --alap: a változások TSV-je (az ítéletek megőrződnek)')
+    ap.add_argument('--nezetek', default=','.join(NEZETEK), help='--lapi: a mért nézetek vesszős listája (alap: mind a 7)')
     ap.add_argument('--kapu', action='store_true', help='--lapi: 1-es kilépés ítélet nélküli vagy romlás sornál')
     a = ap.parse_args()
     if a.lapi:
         sys.exit(lapi_main(a, ap))
-    if a.uj or a.valtozasok or a.kapu:
-        ap.error('--uj, --valtozasok, --kapu csak --lapi móddal')
+    if a.uj or a.valtozasok or a.kapu or a.nezetek != ','.join(NEZETEK):
+        ap.error('--uj, --valtozasok, --kapu, --nezetek csak --lapi móddal')
     from lapgen.bemenet import kartya_lap as KL
     sorok = jelolheto_sorok(a.csak_illeszkedik)
     import inspect

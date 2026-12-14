@@ -137,6 +137,29 @@ def lapit(szoveg):
     return _LAPIT_RX.sub(r'\1. \2. ', (szoveg or '').replace('\n', ' ').strip())
 
 
+def szakasz_token_glossza(jel, cimke, hu, kk=None):
+    """A 2. tábla token-jelentésének BDB-glosszája a kártya láncával (`kartya_lap.szakasz_token_glossza`; a körkörös import
+    miatt itt töltődik be)."""
+    from lapgen.bemenet import kartya_lap
+    return kartya_lap.szakasz_token_glossza(jel, cimke, hu, kk)
+
+
+# A pontcim ok (F241-D20) név szerinti kivétele a tagolatlan szócikk fej-glosszájára (`Gerinc.tagolatlan`, `kartya_lap`): a régi
+# (üres) kimenet áll, mert az új olvasói glossza itt versfordítás („a jobbon lévőnek neve Jákin volt”: H3227; a független ellenőr
+# K1-lelete, a lapi mérés Opus-ítélete); a `versfordites_gyanus` szűrő a fejen két valódi meghatározást is elvitt (H3559, H5158).
+# Kulcs: bdb_id; érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv.
+_PONTCIM_REGI_FEJ_KIVETEL = {
+    'BDB3571': '',     # H3227
+}
+
+
+def fej_glossza_szocikk(bdb_id, hu):
+    """A tagolatlan szócikk fej-glosszája a név szerinti kivétellel (`_PONTCIM_REGI_FEJ_KIVETEL`)."""
+    if bdb_id in _PONTCIM_REGI_FEJ_KIVETEL:
+        return _PONTCIM_REGI_FEJ_KIVETEL[bdb_id] or None
+    return _fej_glossza(hu)
+
+
 def _fej_glossza(hu):
     """A tagolatlan szócikk meghatározása a fej magyar szövegéből: az első gondolatjel előtti utolsó (nem
     versszámbeli) kettőspont utáni rész."""
@@ -535,7 +558,7 @@ class Gerinc:
             for k, j, hu, _angol, _kat in sz['szakaszok']:
                 if self.kulcs_jel(SZOTAR_BDB, strong, k) == jel:
                     cimke = (self._cimke.get((SZOTAR_BDB, strong) + k) or {}).get('cimke_hu') or ''
-                    glossza = szotari_glossza.bdb_olvasoi_glossza(j, cimke, hu)
+                    glossza = szakasz_token_glossza(j, cimke, hu, k)
                     return self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None
         return None
 
@@ -735,7 +758,7 @@ class Gerinc:
         if len(fa) != 1 or fa[0]['szakaszok']:
             return False, None
         fej = fa[0]['fej']
-        glossza = _fej_glossza(fej[2] if fej and fej[2] else '')
+        glossza = fej_glossza_szocikk(fa[0]['bdb_id'], fej[2] if fej and fej[2] else '')
         return True, (self._b.forrasszoveg('B18', 'szoveg_hu', glossza, strong) if glossza else None)
 
 
