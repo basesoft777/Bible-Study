@@ -13,6 +13,7 @@ egyetlen 12 szavas részlete sem áll. Ez a teljes lap kapujának (`lapgen.ismet
 """
 import os
 import re
+import sys
 import unicodedata
 import unittest
 
@@ -21,6 +22,11 @@ from lapgen import bemenet, ismetles, konfig
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.szoveg import MotivumId, Strong
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART = MotivumId('HAMART-001')
 
