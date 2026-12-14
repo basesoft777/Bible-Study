@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "4cd46da4e"
+   "commit": "559c2399e"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7339,6 +7339,16 @@
      "🟢"
     ],
     "sor": 1135
+   },
+   {
+    "id": "DT1208",
+    "feladat": "A HAMART-001 negatív kritériuma kimondja a szövetségi kizárás kivételét: az átok igéje és a föld szava (árar és adámá) egy versben (F241-K37 (C); C5-H2; határ, DT938)",
+    "kerdes": "Az 5Móz 28:18 marad (D30), de a negatív kritérium szó szerint kizárja („…a szövetség rendjében, a szövetség megszegésének büntetéseként mondja ki”); a határ ténylegesen az árar + adámá együttállás (`adat/jeloltek.tsv` 249., `naplok/HATAR_HAMART-001.md` 75.).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1136
    }
   ],
   "javasolt": [],
