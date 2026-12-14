@@ -1,6 +1,6 @@
 # F241 — a kiadás utánra halasztott tételek: felmérés és besorolás (2026-12-14)
 
-**Mért lelet:** 37 tétel, a–ak kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) a friss lapon nem hiba (l. ott). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
+**Mért lelet:** 39 tétel, a–am kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) a friss lapon nem hiba (l. ott). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
 
 **Alap** (a szerkesztő, 2026-12-14, szó szerint): „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”
 
@@ -426,9 +426,31 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő: „Nem, most kell”, „minden küszöb fölötti genárálhatósága most kell”, „token takarékosan oldjuk meg”, „csak gyorsteszt”, „ha azt mutatja generálható elfogadjuk, ha nem elrakjuk kiadás utánra”.
 - **forrás:** `naplok/F241_B47_ALVIL_TEREMT2_allapot_2026-12-14.md` (a `claude/f241-b47-alvil-teremt2` ágon).
 
+## al) a #1243 utáni glosszasodródás
+- **ok-azonosító:** nincs; a pontcím-változástábla és a lapi glossza eltérése.
+- **mi a hiba:** a glosszaszabály a használati címkét adja, ezért a lapi glosszák elsodródtak a pontcím-változástáblától (66 ítélet nélküli, 6 rosszabbra: H1869, H5221, H8354, H5922, H5927).
+- **mért kiterjedés:** 168 lapi változás, 15 Strong.
+- **érinti-e a küszöbös lapokat:** nem; a hat küszöbös lapon nem látszik.
+- **gyökérok helye:** a glosszaszabály (a használati címkét adja), a #1243 után.
+- **javítási terv:** a glossza igazítása a pontcím-változástáblához; WIP: `claude/f241-pontcim-glossza-1243` (`5c6a3c889`), az állapotfájl az ágon.
+- **mérce/számláló:** `pontcim_mero.py --lapi --kapu`; az ítélet nélküli és a rosszabbra változott glosszák száma.
+- **döntés-hivatkozás:** nincs (kiadás utáni tétel); D34.
+- **forrás:** a pontcím-gazda és a #1266 ellenőrének jelentése; `naplok/F241_pontcim_glossza_1243_allapot_2026-12-14.md` (az ágon).
+
+## am) a lapi pontcím-kapu nem fut a CI-ben
+- **ok-azonosító:** nincs (szabályhiány, CI-lefedettség).
+- **mi a hiba:** a lapi pontcím-kapu (`pontcim_mero.py --lapi --kapu`) nem fut a CI-ben, ezért a #1243 regressziója nem bukott el.
+- **mért kiterjedés:** egy kapu; további nem mérve.
+- **érinti-e a küszöbös lapokat:** nem közvetlenül; a regresszió a hat küszöbös lapon nem látszik.
+- **gyökérok helye:** a CI-munkafolyamat kapulistája.
+- **javítási terv:** gépi kapu a CI-ben (kiadás után, vagy az al) javító PR-jával, ha olcsó).
+- **mérce/számláló:** a kapu futása a CI-ben.
+- **döntés-hivatkozás:** nincs (kiadás utáni tétel); D34.
+- **forrás:** a pontcím-gazda és a #1266 ellenőrének jelentése (D34).
+
 ## Teljességi összevetés (2026-12-14)
 
-67 forrástétel, ebből 17 már szerepelt (a–k), 26 pótolva (l–ak), 24 nem kiadás utáni.
+63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni; utána 4 új tétel (ah–ak) került be.
 
 ### (C) Nem kiadás utáni tételek (blokkoló, kész vagy elvetett)
 
