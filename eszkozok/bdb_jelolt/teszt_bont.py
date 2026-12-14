@@ -389,6 +389,20 @@ class Nezet(unittest.TestCase):
         import forras_javit
         self.assertEqual(len(forras_javit.token_elofordulas('Gen 1:1; Genesis Gen 2:2', 'Gen')), 2)
 
+    def test_beszuras_horgony(self):
+        import forras_javit
+        h = forras_javit.beszuras_horgony
+        a, b = 'H 3:19 seven times'.split(), 'H Dan 3:19 seven times'.split()
+        # egyértelmű horgony: a beszúrás a következő tokenhez kötődik (x = „3:19”, y = „Dan 3:19”)
+        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven times'), (2, 3))
+        # a horgony-token kétszer áll a nézetben: nincs találgatás (a beszúrás üres marad)
+        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven 3:19 times'), (1, 2))
+        # a horgony-token a nézetben nincs: üres marad
+        self.assertEqual(h(a, b, 1, 1, 2, 'H seven times'), (1, 2))
+        # nem tiszta beszúrás (i1 != i2) vagy a beszúrás a végén: változatlan
+        self.assertEqual(h(a, b, 1, 2, 2, 'H 3:19 seven times'), (2, 2))
+        self.assertEqual(h(a, b, 4, 4, 5, 'H 3:19 seven times'), (4, 5))
+
     def test_hivatkozas_sorok(self):
         import forras_javit
         with open(forras_javit.KI_UT, encoding='utf-8', newline='') as f:
