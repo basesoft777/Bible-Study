@@ -13,7 +13,7 @@
 | összesen | 32 |
 
 - **Hamis:** 0. A korábbi hét hamis tétel (K9, K11, K15, K42, K46, K49, K52) a mai szövegen mind igazolt.
-- **A hívó kérdése (DT-F241za):** a vers tényállítása és a lap olvasata minden ítélt helyen elválik (Kivonat N1, Helyek rendje N2, Drash K50/K51, Vitatott pont K52/N5, adatsor K49/K62). Ellentmondó helypárt az ellenőr nem talált.
+- **A hívó kérdése (DT1213):** a vers tényállítása és a lap olvasata minden ítélt helyen elválik (Kivonat N1, Helyek rendje N2, Drash K50/K51, Vitatott pont K52/N5, adatsor K49/K62). Ellentmondó helypárt az ellenőr nem talált.
 
 ## A nem igazolt tételek
 

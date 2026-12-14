@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "d7cc88588"
+   "commit": "b17735155"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7389,6 +7389,16 @@
      "🟢"
     ],
     "sor": 1140
+   },
+   {
+    "id": "DT1213",
+    "feladat": "ANTROP-001: a lap a „két rész vagy három” vitatott pontban a hármas olvasat felé hajlik (F241-D32; 2026-12-14)",
+    "kerdes": "Az F2 állítás-ellenőrzés hamisnak ítélte a K49 és a K52 tételt: a lap a vitatott pontban azt írta, hogy „nem dönti el”, közben máshol tényként állította, hogy „az ember három része” és hogy „határ van” (Kivonat, 1/a 1Thessz 5:23, Peshat, Zsid 4:12).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1141
    }
   ],
   "javasolt": [],
@@ -10389,6 +10399,18 @@
     ],
     "sor": 1128,
     "oszlopszam": 5,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1214",
+    "feladat": "ANTROP-001: a kiadás-javításban három `elofordulasok.tsv` szövegmező is javítható (F241-D32; 2026-12-14)",
+    "kerdes": "A próza-gazda briefje szerint „adat nem változik”, de a K49 (hamis), a K62 és a K58 (vitatott) mondata az `adat/elofordulasok.tsv` `kapcsolodas`/`funkcio` mezőjében áll (a lap 1/a prózája), ezért adatváltozás nélkül nem javítható.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1142,
+    "oszlopszam": 9,
     "fejlec_oszlopszam": 8
    }
   ],
