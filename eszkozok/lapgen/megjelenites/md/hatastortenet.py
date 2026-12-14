@@ -265,17 +265,31 @@ def _usz(iro, ny, u):
     n, e = len(u.sorok), u.egyezo
     # a záró mondat nulla esete (e == 0) külön sor: „a Vulgata egyiknél sem …”, nem „közülük 0 esetében” (DT-F280b, HF112);
     # a nulla sorban nincs `e` paraméter
+    # egy görög szócsaládnál (n == 1) a három ágnak is saját .egy / .egy.elter sora van, `n`/`e` nélkül:
+    # nem „száma 1; közülük 1 esetében” (DT-F241s9e); a .nulla csak n >= 2-nél fut
     szamok = dict(n=n, e=e) if e else dict(n=n)
+    egy = n == 1
     if szopar:
         if u.tematikus or u.szo_nelkul:
             raise KapuHiba('9.: a szópáros újszövetségi bevezető a szó nélküli helyek kimaradását nem tudja kimondani')
-        bevezeto = ny.s('s9.usz.bevezeto.szopar' if e else 's9.usz.bevezeto.szopar.nulla', **szamok)
+        if egy:
+            bevezeto = ny.s('s9.usz.bevezeto.szopar.egy' if e else 's9.usz.bevezeto.szopar.egy.elter')
+        else:
+            bevezeto = ny.s('s9.usz.bevezeto.szopar' if e else 's9.usz.bevezeto.szopar.nulla', **szamok)
     elif any(h not in u.tematikus for h in u.szo_nelkul):   # nem tematikus szó nélküli kapcsolat is (DT1028, F241r)
-        bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul' if e else 's9.usz.bevezeto.szo_nelkul.nulla',
-                        helyek=u.szo_nelkul, konyv=konyv, **szamok)
+        if egy:
+            bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul.egy' if e else 's9.usz.bevezeto.szo_nelkul.egy.elter',
+                            helyek=u.szo_nelkul, konyv=konyv)
+        else:
+            bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul' if e else 's9.usz.bevezeto.szo_nelkul.nulla',
+                            helyek=u.szo_nelkul, konyv=konyv, **szamok)
     elif u.tematikus:
-        bevezeto = ny.s('s9.usz.bevezeto.tematikus' if e else 's9.usz.bevezeto.tematikus.nulla',
-                        helyek=u.tematikus, konyv=konyv, **szamok)
+        if egy:
+            bevezeto = ny.s('s9.usz.bevezeto.tematikus.egy' if e else 's9.usz.bevezeto.tematikus.egy.elter',
+                            helyek=u.tematikus, konyv=konyv)
+        else:
+            bevezeto = ny.s('s9.usz.bevezeto.tematikus' if e else 's9.usz.bevezeto.tematikus.nulla',
+                            helyek=u.tematikus, konyv=konyv, **szamok)
     elif n == 1:   # egy szócsalád: a „közül 1 esetében” keret helyett (az integrátori átolvasás B része)
         bevezeto = ny.s('s9.usz.bevezeto.egy' if e else 's9.usz.bevezeto.egy.elter', konyv=konyv)
     else:

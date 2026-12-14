@@ -51,6 +51,7 @@ OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
+OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -790,6 +791,41 @@ def szamol_gk27_hiany_elfedes():
     return tabla_db, None, peldak
 
 
+# --- S9-USZ-EGYELEMU: a 9. blokk újszövetségi bevezetőjének egyelemű (n == 1) ága ---
+S9_USZ_AGAK = ('szopar', 'tematikus', 'szo_nelkul')
+S9_USZ_HATASTORTENET = os.path.join('eszkozok', 'lapgen', 'megjelenites', 'md', 'hatastortenet.py')
+
+
+def szamol_s9_usz_egyelemu(gyoker=None):
+    """S9-USZ-EGYELEMU (DT-F241s9e): a három újszövetségi bevezető-ág (szópáros, tematikus, szó nélküli) egyetlen görög
+    szócsaládnál („a vizsgált görög szócsaládok száma 1; közülük 1 esetében …”) többes számú záró mondatot adott.
+    A tábla db a hiány összesen (0–6): (a) az `adat/lapgen_sablonok.tsv`-ben hiányzó `s9.usz.bevezeto.<ág>.egy` és
+    `.egy.elter` sorok száma (3 ág x 2 sor), PLUSZ (b) minden olyan ág, amelynek mindkét sablonsora megvan, de a
+    `hatastortenet.py` forrásszövegében nincs `'s9.usz.bevezeto.<ág>.egy'` hívás (halott sor: a generátor tovább
+    a többes számú ágat hívja). A hiányzó sablonsor miatt a forráshívás külön nem számít, így a mért érték a
+    main-on 6, az ágon 0. A lapmutató a `szócsaládok száma 1;` mondatok darabja a generált lapokon
+    (`--lap-kimenet`; nélküle None). A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    gyoker = gyoker or GYOKER
+    kulcsok = set()
+    for s in tsv_sorok(os.path.join(gyoker, 'adat', 'lapgen_sablonok.tsv')):
+        if s and not s[0].startswith('#'):
+            kulcsok.add(s[0])
+    hianyzo = []
+    for ag in S9_USZ_AGAK:
+        for suf in ('.egy', '.egy.elter'):
+            kulcs = 's9.usz.bevezeto.%s%s' % (ag, suf)
+            if kulcs not in kulcsok:
+                hianyzo.append(kulcs)
+    with open(os.path.join(gyoker, S9_USZ_HATASTORTENET), 'r', encoding='utf-8', newline='\n') as f:
+        forras = f.read()
+    for ag in S9_USZ_AGAK:
+        sor_van = all('s9.usz.bevezeto.%s%s' % (ag, suf) in kulcsok for suf in ('.egy', '.egy.elter'))
+        if sor_van and "'s9.usz.bevezeto.%s.egy'" % ag not in forras:
+            hianyzo.append('hatastortenet.py: %s .egy hívás' % ag)
+    lap_db, _ = szamlalo_lapokon(('szócsaládok száma 1;', 'szócsaládok száma 1 '))
+    return len(hianyzo), lap_db, hianyzo[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -801,6 +837,7 @@ REGISZTER = {
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
     OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
+    OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
 }
 
 
@@ -832,6 +869,8 @@ def meresi_scope(ok_nev):
         return 'csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=' + lap
     if ok_nev == OK_GK27_HIANY_ELFEDES:
         return 'a kiadott motívumok (adat/kiadasok.tsv) jóváhagyási útvonalai a munkafán'
+    if ok_nev == OK_S9_USZ_EGYELEMU:
+        return 'a 9. blokk újszövetségi bevezetőjének egyelemű ága: adat/lapgen_sablonok.tsv és hatastortenet.py' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
     return 'teljes adattábla' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
 
 
