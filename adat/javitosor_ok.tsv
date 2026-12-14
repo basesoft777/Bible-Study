@@ -545,31 +545,8 @@ adat/sece_homonim_alsor.tsv	G0173|H5518	sece_homonim
 adat/sece_homonim_alsor.tsv	G1122|H5608	sece_homonim
 adat/sece_homonim_alsor.tsv	G5604|H2256	sece_homonim
 adat/szotar_hu_javitas.tsv	BDB|H0423|2|24:11 +	VERSSZAM-ELIRAS-IDEZET
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4561|Hiph'il/1/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4734|Hiph'il/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB6895|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8053|Pi'el/-/-	pontcim
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7254|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB2976|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4379|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4575|-/2/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7182|-/2/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4792|Niph'al/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB5390|-/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB6574|Pu'al/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB6576|-/3/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8156|-/2/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB8443|-/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7586|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB4540|-/2/c	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB3702|Qal/-/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB2106|-/8/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB8443|-/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB2106|-/8/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB4792|Niph'al/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB4575|-/2/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB7182|-/2/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB5390|-/4/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB6576|-/3/-	pontcim
-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_CIM_KIVETEL	BDB8156|-/2/-	pontcim
-eszkozok/lapgen/bemenet/gerinc.py:_PONTCIM_REGI_FEJ_KIVETEL	BDB3571	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. מַּח l. פחח.	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H6626|3|kenyér ׃מִנְתָה מִּתִּים אֹתָהּ מָּתוֺת esetén	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H7649|5|megelégelte a bajt	pontcim

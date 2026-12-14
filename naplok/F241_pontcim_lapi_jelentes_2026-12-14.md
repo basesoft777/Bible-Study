@@ -1,6 +1,8 @@
 # F241-D20 `pontcim` — a lapi (összevont egységű) mérés és a javítókörök jelentése (2026-12-14)
 
-**Mért lelet:** a lap hét glossza-nézetében (BDB: összegzés, kibontott cím, 2. tábla token-jelentés, fej; Thayer: összegzés, kibontott cím, fej) 36 467 egységen 795 változás a main-hez (ebb95e10a) képest: 765 javulás, 30 semleges, **0 romlás**, 0 ítélet nélküli; a `pontcim` számláló 216 → 97; 24 név szerinti kivétel (a régi kimenet), mindegyik ítélettel és indokkal.
+**Név szerinti kivétel: 28 kulcs (20 Strong) → 1 (H3334).** A megmaradt egy oka forrásszerkezeti: a BDB a יָצַר alakjait a צָרַר I. szócikk B. részében tárgyalja, az összevont Qal-egység két jelentést fog össze (7. szakasz). A többit 15 Strongon szerkezeti szabály, 4 Strongon a forrásfordítás B78-javítása váltotta ki; a lapi mérés: 812 változás, 783 javulás, 29 semleges, **0 romlás**, 0 ítélet nélküli; `pontcim` 216 → 96.
+
+**Az előző kör mért lelete (a 7. szakasz előtt):** a lap hét glossza-nézetében (BDB: összegzés, kibontott cím, 2. tábla token-jelentés, fej; Thayer: összegzés, kibontott cím, fej) 36 467 egységen 795 változás a main-hez (ebb95e10a) képest: 765 javulás, 30 semleges, **0 romlás**, 0 ítélet nélküli; a `pontcim` számláló 216 → 97; 24 név szerinti kivétel (a régi kimenet), mindegyik ítélettel és indokkal.
 
 *scope=a lap bemenete (kartya_fa, thayer_fa) minden BDB- és Thayer-Strongra | forras=python eszkozok/pontcim_mero.py --lapi --alap naplok/F241_pontcim_lapi_alap.tsv --valtozasok naplok/F241_pontcim_lapi_valtozasok.tsv --kapu (exit 0) | ts=2026-12-14*
 
@@ -179,3 +181,36 @@ A független ellenőr további lelete (nem ennek a körnek az oka): H1869 BDB200
 
 - A `֐-ﭏ` tartomány szűkítése (`kartya.py`, `szotari_glossza.py`, `lexikon_general.py`, `bdb_szokartya.py`, `olvasoi_kapu.py`): követő tétel, mért kör.
 - A teljes push előtti kapu a végső fejen (helyi gépsor) és a független ellenőr 2. köre a különbségre (a DT-F241pb (1) feltétele szerint a 3.1 sorai egyenként).
+
+## 7. A név szerinti kivételek kiváltása az okon (3. javítókör; a szerkesztő, 2026-12-14: „ugye nem a lapot igazitjuk? hanem az okot javitjuk.”)
+
+*scope=a `_PONTCIM_REGI_KIMENET_KIVETEL`, `_PONTCIM_REGI_CIM_KIVETEL`, `_PONTCIM_REGI_FEJ_KIVETEL` minden kulcsa | forras=a lánc nyomkövetése kivételenként (a kivételek kikapcsolásával), `python eszkozok/pontcim_mero.py --lapi --alap naplok/F241_pontcim_lapi_alap.tsv --valtozasok naplok/F241_pontcim_lapi_valtozasok.tsv --kapu` (exit 0), `python eszkozok/hibaok_szamlalo.py --ok pontcim` (96) | ts=2026-12-14*
+
+**Előtte → utána:** 28 kulcs (20 Strong; a brief számolásában 25) → 1 kulcs (H3334). A kódolás Sonnet-alágensben, szabályonként a HEAD lapi pillanatképéhez mérve; a tág változatok mellékváltozásai miatt R1, R4, R8, R11 szűkítve.
+
+| Strong | egység | ok (a lánc eleme) | kiváltja | új kimenet |
+|---|---|---|---|---|
+| H4743 | BDB4792 Niph'al/4 | `_zarojelnel_csonka`: a héber elöljáró-zárójel („(בְּ)”) csonkának látszott | R1 szabály | a sorvadásról |
+| H4464, H4709, H4853, H7667 | BDB4575 -/2, BDB7182 -/2, BDB5390 -/4, BDB8443 -/4 | `elso_szo`: a „talán / valószínűleg” előtag a tartalmas meghatározást is vitte; H7667-nél a sigla-zárójel („(Di Benn Steuern)”) vágott | R2 szabály | a régi szöveg (zaj nélkül) |
+| H6343 | BDB6576 -/3 | `alany_ige`: a „-ként” szót igének vette | R3 | az istenség megjelöléseként |
+| H3076 | BDB2106 -/8 | a héber előtag elnyelte a „(” jelet („(és így az összes következő)”) | R4 | egy zsidó századparancsnok, Jeruzsálem eleste után |
+| H2628, H3886 | BDB2976 Qal, BDB4379 Qal | az egyetlen, igei elemű „-ról” használati tag a szakasz egész tartalma, a szűrő eldobta | R5 | a termést pusztító sáskákról; átvitt értelemben népekről, amelyek isznak |
+| H3369 | BDB3702 Qal | `_rol_felsorolas_le`: a hosszú következő „-ról” tag (igehely előtt) nem látszott | R6 | csapdákat állít |
+| H4191 | BDB4561 Hiph'il/1 | téves horgony: a gondolatjel utáni glossza a szakasz saját számjele előtt áll (a szülőé) | R7 | (üres) |
+| H4529 | BDB4734 Hiph'il | `_pelda_farok_le`: rag nélküli példaszó igei tagok után („jég 147:18”) | R8 | feloldódni, olvadni késztet |
+| H7139 | BDB7586 Qal | felszólító, kihagyásjellel csonkolt példavers-fordítás az imperativus után | R9 (szűkítve, lent) | (üres) |
+| H8548 | BDB4540 -/2/c | `egyenlosegjel_utani_glossza` a rövid magyar zárójelnél vágott | R10 | napi (reggeli és esti) égőáldozat |
+| H3227 | BDB3571 fej | `_fej_glossza`: a példát bevezető kettőspont utáni versfordítás | R11 | jobb kéz, jobbról |
+| H6340 | BDB6574 Pu'al | forrás: a következő szócikk átcsúszott utalója („I, II. מַּח l. פחח.”) | B78 | szétszórt |
+| H6626 | BDB6895 Qal | forrás: a fordítás elhagyta a „-ról”-t („of bread” → „kenyér”) | B78 | (üres, mint a régi) |
+| H7502 | BDB8053 Pi'el | forrás: a „Pf. 1 s.” „s.”-ét a rövidítésfeloldás „south”-nak oldotta fel | B78 | (üres, mint a régi) |
+| H7649 | BDB8156 -/2 | forrás: a melléknévi igenév („surfeited with trouble”) múlt idejű igeként fordítva | B78 | rossz értelemben, bajjal telve stb |
+| **H3334 (marad)** | BDB7254 Qal | forrásszerkezet: a BDB a יָצַר alakjait a צָרַר I. B. részében tárgyalja; az összevont Qal-egység az A. („köt vagy felköt”) és a B. („szűkös…”) jelentést fogja össze | egyedi kivétel (integrátori döntés, 2026-12-14; `javitosor_ok.tsv`) | szűkös, szorongatott, szorult helyzetben van |
+
+A B78-sorok (`adat/szotar_hu_javitas.tsv`, `F241-D20-PONTCIM`) szövegét az integrátor hagyta jóvá (2026-12-14, az angol forrással összevetve). A „south” hiba keresése: a teljes angol BDB-táblában (`konkordancia/BDB_teljes_unabridged.tsv`) az alakcímkéhez vagy számjegyhez tapadt „south” egyetlen helyen áll (`Perfect1south`, H7502): nincs külön rövidítésfeloldó-ok.
+
+**A kiváltás mellékváltozásai (az új kimenet Opus-ítélete, `naplok/F241_pontcim_lapi_valtozasok.tsv`):** az R11 12 további fej-egységen a versfordítás vagy zaj helyére a szófaj-fej meghatározását teszi (H0525, H1252, H1297, H1999, H2303, H3125, H3574, H4315, H5636, H6309, H6436, H6956: 10 javulás, H3125 semleges; H6956 javulás); a B78 miatt H5391 („harap, főként kígyóról”) egy korábbi szabály kimenete. Összesen 29 új ítélet: 27 javulás, 2 semleges (H3125 fej, H3886), 0 romlás. Maradék zaj a javult fejeken (nem romlás, követő tétel): H2303 „…, csak constructus, felsőfokú értelemben”, H4315 „…, csak status constructus”, H5636 „…, szembeállítva ezzel”.
+
+**Az R9 szűkítése (két mérce ütközése):** az első változat minden felszólító alakot üresre vett az imperativus + igehely után; ez a H7812/3 („hajolj le”) és a H2342/23 („várj sóvárogva”) sort is ürítette, amely a sorszintű ítélettáblában (`adat/pontcim_itelet.tsv`) `hiba` ítéletű, arany glosszával (EN „bow down”, „wait longingly”: a szótár saját meghatározása). Az adat az irányadó: az R9 csak a kihagyásjellel csonkolt idézetre él (H7139). Így a H2342, H2717, H7280, H7812, H2247 kimenete a korábbi marad.
+
+**A 118 „-ról” egység (a sor 3. tétele; az orkesztrátor helyesbítése: a mérce a hat küszöbös lap):** újraszámolva 121 egység (107 Strong) — a fő ágon álló felsorolás-első „-ról” tag, amelyet a `_rol_felsorolas_le` ma csak a tartalékágon vág. A hat küszöbös lap (`adat/lap_kuszob.tsv`: ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002; a lap Strongjai: `adat/elofordulasok.tsv` + a lap 4. szakasza) közül egyen áll egy: **H8074 BDB8796 Qal/1 (HAMART-001, kiadott lap): „elpusztul, Támárról” → „elpusztul”**. Így ez a generátor befejezésének része, nem kiadás utáni munka.

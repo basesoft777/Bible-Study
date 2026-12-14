@@ -106,6 +106,7 @@ H0414|BDB427|-/3/a	token	3.a	és		URESRE	javulas	Az „és” töredék eltűnik
 H0430|BDB430|-/4/b	osszegzes	4.b	személyekkel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H0441|BDB503|-/2/-	osszegzes	2		barát, bizalmas	URESBOL_ARANY	javulas	arany: barát, bizalmas (H0441/4)	gepi
 H0481|BDB491|Pi'el/-/-	osszegzes	Pi'el		köt	URESBOL	javulas	Az üres helyére a valódi jelentés („köt”) került.	opus:claude-opus-5-5
+H0525|BDB540|fej	fej	fej	mellette voltam építész, mestermunkás	művész, építész, mestermunkás, mint szilárd és biztos a mesterségében	CSERE	javulas	A régi glossza a Péld 8:30 példaversének fordítása („mellette voltam”), az új a forrás meghatározása: „művész, építész, mestermunkás”.	opus:claude-opus-5-5
 H0541|BDB548|Hiph'il/-/-	osszegzes	Hiph'il		erőt mutatni, erősnek lenni	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
 H0559|BDB557|Hithpa'el/-/-	osszegzes	Hithpa'el		kevélyen viselkedni, dicsekedni	URESBOL_ARANY	javulas	arany: kevélyen viselkedni, dicsekedni (H0559/9)	gepi
 H0562|BDB558|-/2/-	osszegzes	2		ígéret	URESBOL	javulas	Az üres helyett a szakasz első jelentése (ígéret) áll.	opus:claude-opus-5-5
@@ -173,10 +174,12 @@ H1245|BDB1296|Pi'el/2/d	token	Pi'el 2.d	és infinitivus		URESRE_NEMHIBA	javulas	
 H1249|BDB1351|-/3/-	kibontott	3	talán határozószó		URESRE	javulas	A „talán határozószó” nyelvtani megjegyzés eltűnik.	opus:claude-opus-5-5
 H1249|BDB1351|-/3/-	osszegzes	3	talán határozószó		URESRE	javulas	A régi „talán határozószó” nyelvtani zaj volt; eltűnt.	opus:claude-opus-5-5
 H1249|BDB1351|-/3/-	token	3	talán határozószó		URESRE	javulas	A „talán határozószó” nyelvtani megjegyzés eltűnik.	opus:claude-opus-5-5
+H1252|BDB1354|fej	fej	fej	kezeim tisztasága	tisztaság, tiszta voltság	CSERE	javulas	A régi a 2Sám 22:21 példájának fordítása („kezeim tisztasága”), az új a jelentés: „tisztaság, tiszta voltság”.	opus:claude-opus-5-5
 H1288|BDB1330|Hiph'il/-/-	kibontott	Hiph'il	és letérdeltette tevéit		URESRE	javulas	A régi versfordítás (1Móz 24:11) volt, nem a szakasz jelentése.	opus:claude-opus-5-5
 H1288|BDB1330|Hiph'il/-/-	osszegzes	Hiph'il	és letérdeltette tevéit		URESRE	javulas	A régi versfordítás (1Móz 24:11) volt; az üres jobb.	opus:claude-opus-5-5
 H1288|BDB1330|Hiph'il/-/-	token	Hiph'il	és letérdeltette tevéit		URESRE	javulas	A régi versfordítás (1Móz 24:11) volt, nem a szakasz jelentése.	opus:claude-opus-5-5
 H1288|BDB1330|Hithpa'el/-/-	osszegzes	Hithpa'el		megáldja magát, gratulál magának	URESBOL	javulas	Az üres helyére a gondolatjel utáni valódi jelentés került.	opus:claude-opus-5-5
+H1297|BDB9390|fej	fej	fej	7 gyakran	ellentétes erővel, csak, mindazonáltal	CSERE	javulas	A régi zaj („7 gyakran”, a Targum-megjegyzés töredéke), az új a jelentés: „csak, mindazonáltal”.	opus:claude-opus-5-5
 H1299|BDB1343|Qal/-/-	osszegzes	Qal		villanni, tárgyasan villámot villantani	URESBOL	javulas	A régi üres volt; az új a szakasz meghatározása.	opus:claude-opus-5-5
 H1323|BDB1179|-/4/-	osszegzes	4		falvak	URESBOL	javulas	Az üres helyett a szakasz jelentése (falvak) áll.	opus:claude-opus-5-5
 H1335|BDB1388|-/2/-	kibontott	2		a hasítás hegyei, azaz hasadékos hegyek	URESBOL	javulas	A régi üres volt; az új a szakasz szókapcsolatának jelentése.	opus:claude-opus-5-5
@@ -263,6 +266,7 @@ H1961|BDB2145|Qal/5/a	token	Qal 5.a	és participium, tartós állapotról vagy h
 H1980|BDB2162|Qal/-/b	osszegzes	Qal b	megtalálható a Hexateuchos minden forrásában, különösen J E		URESRE	javulas	A régi forráskritikai megjegyzés nem jelentés volt; eltűnt.	opus:claude-opus-5-5
 H1984|BDB2170|Hithpo'el/-/-	osszegzes	Hithpo'el		őrülten viselkedik, vagy mint az őrült	URESBOL	javulas	Az üres helyére a szakasz valódi jelentése került.	opus:claude-opus-5-5
 H1986|BDB2179|Qal/-/-	osszegzes	Qal		üt (kalapáccsal)	URESBOL	javulas	A régi üres volt; az új a gondolatjel utáni meghatározás.	opus:claude-opus-5-5
+H1999|BDB2194|fej	fej	fej	nagy vihar hangja, a szélé, amely lángot szít a fában	zivatar	CSERE	javulas	A régi a Jer 11:16 példamondat fordítása („nagy vihar hangja…”), az új a forrás címszójelentése: „zivatar”.	opus:claude-opus-5-5
 H2077|BDB2278|-/-/-	osszegzes	-/-/-		a közönséges és legősibb áldozat	URESBOL	javulas	Az üres helyett a szócikk meghatározása (a közönséges és legősibb áldozat) áll.	opus:claude-opus-5-5
 H2114|BDB2326|Qal/1/-	osszegzes	Qal 1		elidegenedik	URESBOL_ARANY	javulas	arany: elidegenedik (H2114/4)	gepi
 H2135|BDB2349|Hithpa'el/-/-	osszegzes	Hithpa'el	az alakról vö	tisztítsátok meg magatokat	CSERE	javulas	A régi alaktani utalás helyett az új a szakasz egyetlen előfordulásának jelentése.	opus:claude-opus-5-5
@@ -289,6 +293,7 @@ H2247|BDB2492|Niph'al/-/-	osszegzes	Niph'al	visszavonul, elrejtőzik, szó szeri
 H2247|BDB2492|Qal/-/-	osszegzes	Qal		vonulj vissza a magányba	URESBOL	javulas	A régi üres volt; az új a hapax törzs BDB-glosszája, felszólító alakban is a jelentést adja.	opus:claude-opus-5-5
 H2263|BDB2510|Pi'el/-/-	osszegzes	Pi'el		személyt ölel	URESBOL	javulas	Az üres helyett a valódi jelentés (személyt ölel) áll.	opus:claude-opus-5-5
 H2280|BDB2530|Pu'al/-/-	osszegzes	Pu'al		bekötözetik	URESBOL	javulas	A régi üres volt; az új a Pu'al jelentése.	opus:claude-opus-5-5
+H2303|BDB2559|fej	fej	fej	alatta a cserépdarabok legélesebbjei, a krokodil pikkelyeiből	megélesített, éles, hegyes, csak constructus, felsőfokú értelemben	CSERE	javulas	A régi a Jób 41:22 példaversének fordítása, az új a jelentés: „megélesített, éles, hegyes” (nyelvtani farokkal).	opus:claude-opus-5-5
 H2325|BDB2583|Pi'el/-/-	osszegzes	Pi'el		vétkessé tesz	URESBOL	javulas	Az üres helyére a valódi jelentés („vétkessé tesz”) került.	opus:claude-opus-5-5
 H2331|BDB2599|Pi'el/-/-	osszegzes	Pi'el		kijelent, tudtul ad	URESBOL	javulas	A régi üres volt; az új a gondolatjel utáni meghatározás.	opus:claude-opus-5-5
 H2346|BDB2849|-/1/-	kibontott	1	többnyire a városfal kifejezése	a városfal kifejezése	ROVIDULES	javulas	A „többnyire” zajszó eltűnik, a jelentés (városfal) megmarad.	opus:claude-opus-5-5
@@ -350,10 +355,11 @@ H3013|BDB3417|Hiph'il/-/-	osszegzes	Hiph'il		fájdalmat vagy szomorúságot okoz
 H3025|BDB3435|Qal/-/-	osszegzes	Qal		fél	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
 H3045|BDB9571|Pe'al/-/-	osszegzes	Pe'al		tudni	URESBOL	javulas	Az üres helyére a valódi jelentés („tudni”) került.	opus:claude-opus-5-5
 H3051|BDB3469|Qal/-/-	osszegzes	Qal	emphaticus		URESRE	javulas	A régi „emphaticus” nyelvtani megjegyzés volt; az új üres.	opus:claude-opus-5-5
-H3076|BDB2106|-/8/-	kibontott	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…		URESRE	javulas	DT-F241pb (b): a régi zárójel-töredékkel nyíló csonka szöveg („és így az összes következő) …”) nem meghatározás; a 10 kieső kivétel egyike; az ítélő romlás-ítélete felülbírálva.	manual:claude-opus-5-5 (gazda; DT-F241pb)
-H3076|BDB2106|-/8/-	osszegzes	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…		URESRE	javulas	DT-F241pb (b): a régi zárójel-töredékkel nyíló csonka szöveg („és így az összes következő) …”) nem meghatározás; a 10 kieső kivétel egyike; az ítélő romlás-ítélete felülbírálva.	manual:claude-opus-5-5 (gazda; DT-F241pb)
-H3076|BDB2106|-/8/-	token	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…		URESRE	javulas	DT-F241pb (b): a régi zárójel-töredékkel nyíló csonka szöveg („és így az összes következő) …”) nem meghatározás; a 10 kieső kivétel egyike; az ítélő romlás-ítélete felülbírálva.	manual:claude-opus-5-5 (gazda; DT-F241pb)
+H3076|BDB2106|-/8/-	kibontott	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…	egy zsidó századparancsnok, Jeruzsálem eleste után	CSERE	javulas	A régi zajjal kezdődik („és így az összes következő)”) és csonka, az új tisztán a jelentés: „egy zsidó századparancsnok, Jeruzsálem eleste után”.	opus:claude-opus-5-5
+H3076|BDB2106|-/8/-	osszegzes	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…	egy zsidó századparancsnok, Jeruzsálem eleste után	CSERE	javulas	A régi zajjal kezdődik („és így az összes következő)”) és csonka, az új tisztán a jelentés: „egy zsidó századparancsnok, Jeruzsálem eleste után”.	opus:claude-opus-5-5
+H3076|BDB2106|-/8/-	token	8	és így az összes következő) egy zsidó századparancsnok, Jeruzsálem…	egy zsidó századparancsnok, Jeruzsálem eleste után	CSERE	javulas	A régi zajjal kezdődik („és így az összes következő)”) és csonka, az új tisztán a jelentés: „egy zsidó századparancsnok, Jeruzsálem eleste után”.	opus:claude-opus-5-5
 H3117|BDB3494|-/4/-	osszegzes	4		valakinek a napjai	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
+H3125|BDB3502|fej	fej	fej	és Jeruzsálem fiait eladtátok az ióniaiak fiainak	népnévként csak névelővel, mint tulajdonnév, népnév	CSERE	semleges	A régi a Jóel 4:6 példaversének fordítása, az új nyelvtani megjegyzés („népnévként csak névelővel, mint tulajdonnév”); egyik sem a címszó jelentése.	opus:claude-opus-5-5
 H3176|BDB3515|Hiph'il/-/-	osszegzes	Hiph'il	várni, késlekedni, abszolút	várni, késlekedni	ROVIDULES	javulas	Az „abszolút” nyelvtani zaj eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
 H3198|BDB3536|Hoph'al/-/-	osszegzes	Hoph'al	fájdalommal is megfenyíttetik		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3198|BDB3536|Niph'al/-/-	osszegzes	Niph'al	jöjjetek hát és vitatkozzunk együtt		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -364,6 +370,7 @@ H3213|BDB3555|Hiph'il/-/-	osszegzes	Hiph'il		üvöltést hallat vagy csap, felü
 H3220|BDB3567|-/3/b	kibontott	3.b	a tenger		URESRE	semleges	A „a tenger” csonka töredék, csak a címszót ismétli; a szakasz jelentését (homok) egyik sem adja.	opus:claude-opus-5-5
 H3220|BDB3567|-/3/b	osszegzes	3.b	a tenger		URESRE	javulas	A régi „a tenger” csonka, a szakasz (a tenger homokja) jelentését nem adta; az üres jobb.	opus:claude-opus-5-5
 H3220|BDB3567|-/3/b	token	3.b	a tenger		URESRE	semleges	A „a tenger” csonka töredék, csak a címszót ismétli; a szakasz jelentését (homok) egyik sem adja.	opus:claude-opus-5-5
+H3227|BDB3571|fej	fej	fej		jobb kéz, jobbról	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „jobb kéz, jobbról”.	opus:claude-opus-5-5
 H3243|BDB3585|Hiph'il/-/-	osszegzes	Hiph'il		szoptat, táplál	URESBOL	javulas	A régi üres volt; az új a Hiph'il jelentése.	opus:claude-opus-5-5
 H3243|BDB3585|Qal/-/-	osszegzes	Qal		szop, a csecsemőről az anyja mellén	URESBOL	javulas	Az üres helyére a valódi jelentés („szop”) került, pontos használattal.	opus:claude-opus-5-5
 H3247|BDB3591|-/1/-	kibontott	1	a város		URESRE	javulas	A „a város” töredék félrevezetett (a jelentés: alap); eltűnése javulás.	opus:claude-opus-5-5
@@ -393,7 +400,7 @@ H3366|BDB3700|-/1/b	kibontott	1.b		a drágaság ékköve	URESBOL	javulas	A régi
 H3366|BDB3700|-/1/b	osszegzes	1.b		a drágaság ékköve	URESBOL	javulas	Az üres helyére a kifejezés jelentése került (a „drága ékkő” értelem jobb volna).	opus:claude-opus-5-5
 H3366|BDB3700|-/1/b	token	1.b		a drágaság ékköve	URESBOL	javulas	A régi üres volt; az új a szókapcsolat jelentése („drága ékkő”), nem mondatfordítás.	opus:claude-opus-5-5
 H3369|BDB3702|Pu'al/-/-	osszegzes	Pu'al		csapdába esett, az élet körülményeiben	URESBOL	javulas	A régi üres volt; az új a szakasz meghatározása.	opus:claude-opus-5-5
-H3369|BDB3702|Qal/-/-	osszegzes	Qal		csapdákat állít, átvitt értelemben a gonoszok terveiről	URESBOL	javulas	A régi üres; az új a meghatározás („csapdákat állít”) egyetlen jellemző átvitt használattal; a megszorítás a jelentés része (ITELO_BRIEF_2).	manual:claude-opus-5-5 (gazda; DT-F241pb)
+H3369|BDB3702|Qal/-/-	osszegzes	Qal		csapdákat állít	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „csapdákat állít”.	opus:claude-opus-5-5
 H3381|BDB3717|Qal/3/d	kibontott	Qal 3.d	a szakállra		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3381|BDB3717|Qal/3/d	osszegzes	Qal 3.d	a szakállra		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3381|BDB3717|Qal/3/d	token	Qal 3.d	a szakállra		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -408,6 +415,7 @@ H3543|BDB3926|Qal/-/-	osszegzes	Qal		elhomályosul	URESBOL	javulas	A régi üres
 H3548|BDB3931|-/3/a	kibontott	3.a	Míká Efraim hegyvidékén a saját fiát szentelte fel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3548|BDB3931|-/3/a	osszegzes	3.a	Míká Efraim hegyvidékén a saját fiát szentelte fel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3548|BDB3931|-/3/a	token	3.a	Míká Efraim hegyvidékén a saját fiát szentelte fel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
+H3574|BDB4237|fej	fej	fej	kivezeti a foglyokat a jólétbe	jólét	ROVIDULES	javulas	A régi a Zsolt 68:7 példájának fordítása („kivezeti a foglyokat…”), az új a jelentés: „jólét”.	opus:claude-opus-5-5
 H3651|BDB3945|-/3/-	osszegzes	3		becsületes (emberek)	URESBOL_ARANY	javulas	arany: becsületes (emberek) (H3651/6)	gepi
 H3655|BDB4078|Pi'el/-/-	osszegzes	Pi'el	néven szólítottalak, címet adva neked		URESRE	javulas	A régi versfordítás volt; az új üres.	opus:claude-opus-5-5
 H3673|BDB9615|Pe'al/-/-	osszegzes	Pe'al	utána		URESRE	javulas	A régi „utána” töredék eltűnt.	opus:claude-opus-5-5
@@ -436,6 +444,7 @@ H3867|BDB4352|Hiph'il/-/-	osszegzes	Hiph'il		kölcsönöz, azaz kölcsönad vala
 H3874|BDB4364|Hiph'il/-/-	osszegzes	Hiph'il		begöngyölni, betekerni	URESBOL	javulas	A régi üres volt; az új a törzs meghatározása.	opus:claude-opus-5-5
 H3881|BDB4370|-/3/-	osszegzes	3	főként Krónikák és P		URESRE	javulas	A régi forrásmegjelölés („főként Krónikák és P”) nem jelentés volt; eltűnt.	opus:claude-opus-5-5
 H3885|BDB4377|Niph'al/-/-	osszegzes	Niph'al		zúgolódik valaki ellen	URESBOL_ARANY	javulas	arany: zúgolódik valaki ellen (H3885/14)	gepi
+H3886|BDB4379|Qal/-/-	osszegzes	Qal	absolute, átvitt értelemben népekről, amelyek isznak	átvitt értelemben népekről, amelyek isznak	ROVIDULES	semleges	Csak a nyelvtani „absolute” marad el; mindkettő ugyanaz a használati leírás („átvitt értelemben népekről, amelyek isznak”), önálló jelentés nélkül.	opus:claude-opus-5-5
 H3887|BDB4411|Hiph'il/2/-	osszegzes	Hiph'il 2		tolmács	URESBOL	javulas	Az üres helyére a valódi jelentés („tolmács”) került.	opus:claude-opus-5-5
 H3897|BDB4390|Qal/-/-	osszegzes	Qal	utána		URESRE	javulas	A régi „utána” töredék volt; az új üres.	opus:claude-opus-5-5
 H3899|BDB4396|-/3/a	kibontott	3.a	valószínűleg		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -457,13 +466,13 @@ H4131|BDB4542|Hiph'il/-/-	osszegzes	Hiph'il		kimozdítani, leejteni, ledobni	URE
 H4131|BDB4542|Niph'al/-/-	osszegzes	Niph'al	mind költészetben, többnyire tagadással		URESRE	javulas	A régi előfordulási megjegyzés nem jelentés volt; eltűnt.	opus:claude-opus-5-5
 H4131|BDB4542|Qal/-/-	osszegzes	Qal		tántorogni, megcsúszni	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
 H4135|BDB4547|Niph'al/-/-	osszegzes	Niph'al		körülmetéltetni	URESBOL	javulas	Az üres helyére a valódi jelentés került.	opus:claude-opus-5-5
-H4185|BDB4557|Qal/-/-	osszegzes	Qal	eltávozik, többnyire élettelen dolgokról	eltávozik	ROVIDULES	semleges	A „többnyire élettelen dolgokról” enyhe használati megjegyzés elvész, de a fő jelentés megmarad.	opus:claude-opus-5-5
 H4191|BDB4561|Qal/1/-	osszegzes	Qal 1		meghalni, természetes vagy más okból	URESBOL_ARANY	javulas	arany: meghalni, természetes vagy más okból (H4191/4)	gepi
 H4191|BDB4561|Qal/1/d	kibontott	Qal 1.d		a holtak áldozatai	URESBOL	javulas	Az üres helyett az alpont kifejezésének jelentése (a holtak áldozatai) áll.	opus:claude-opus-5-5
 H4191|BDB4561|Qal/1/d	osszegzes	Qal 1.d		a holtak áldozatai	URESBOL	javulas	A régi üres volt; az új a szakasz szókapcsolatának jelentése.	opus:claude-opus-5-5
 H4191|BDB4561|Qal/1/d	token	Qal 1.d		a holtak áldozatai	URESBOL	javulas	A régi üres volt; az új a szakasz szókapcsolatának jelentése.	opus:claude-opus-5-5
 H4272|BDB4599|Qal/-/-	osszegzes	Qal		átüt	URESBOL	javulas	Az üres helyére a valódi jelentés („átüt”) került.	opus:claude-opus-5-5
 H4305|BDB4610|Niph'al/-/-	osszegzes	Niph'al		megesőztetik	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
+H4315|BDB3532|fej	fej	fej	mezejének legjava és szőlejének legjava	a legjobb, csak status constructus	CSERE	javulas	A régi a 2Móz 22:4 példájának fordítása („mezejének legjava…”), az új a jelentés: „a legjobb” (nyelvtani farokkal).	opus:claude-opus-5-5
 H4325|BDB4612|-/4/j	kibontott	4.j	átvitt értelemben a menyasszonyról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H4325|BDB4612|-/4/j	osszegzes	4.j	átvitt értelemben a menyasszonyról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H4325|BDB4612|-/4/j	token	4.j	átvitt értelemben a menyasszonyról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -474,6 +483,7 @@ H4390|BDB9658|Hithpe'el/-/-	osszegzes	Hithpe'el	megtelt haraggal		URESRE	javulas
 H4427|BDB4672|Hiph'il/-/-	osszegzes	Hiph'il		királlyá vagy királynővé tenni, uralkodóvá tenni	URESBOL_ARANY	javulas	arany: királlyá vagy királynővé tenni, uralkodóvá tenni (H4427/4)	gepi
 H4448|BDB4693|Pi'el/-/-	osszegzes	Pi'el		mond	URESBOL	javulas	Az üres helyett a valódi jelentés (mond) áll.	opus:claude-opus-5-5
 H4524|BDB5478|-/1/a	osszegzes	1.a		körülvevő helyek	URESBOL	javulas	Az üres helyére a szakasz jelentése („körülvevő helyek”) került.	opus:claude-opus-5-5
+H4529|BDB4734|Hiph'il/-/-	osszegzes	Hiph'il		feloldódni, olvadni késztet	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „feloldódni, olvadni késztet”.	opus:claude-opus-5-5
 H4549|BDB4741|Niph'al/3/-	osszegzes	Niph'al 3		elsorvadt, tüdőbajos	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
 H4560|BDB4745|Niph'al/-/-	osszegzes	Niph'al	kiszolgáltatva, kirendelve	kiszolgáltatva, kirendelve (harcosokról)	HOSSZABBODAS	javulas	A jelentés pontos használati megjegyzést kapott (harcosokról).	opus:claude-opus-5-5
 H4560|BDB4745|Qal/-/-	osszegzes	Qal	vétket felajánlani	vétket felajánlani (elkövetni)	HOSSZABBODAS	javulas	Az új a „(elkövetni)” pontosítással a valódi jelentést is megadja.	opus:claude-opus-5-5
@@ -490,8 +500,6 @@ H4634|BDB6385|-/2/-	kibontott	2		a sor lámpásai, azaz sorba rendezve	URESBOL	j
 H4634|BDB6385|-/2/-	osszegzes	2		a sor lámpásai, azaz sorba rendezve	URESBOL	javulas	A régi üres volt; az új a kifejezés jelentése.	opus:claude-opus-5-5
 H4634|BDB6385|-/2/-	token	2		a sor lámpásai, azaz sorba rendezve	URESBOL	javulas	A régi üres volt; az új a szókapcsolat jelentése magyarázattal („sorba rendezve”).	opus:claude-opus-5-5
 H4680|BDB4777|Qal/-/-	osszegzes	Qal		kiszív, kiüríti	URESBOL	javulas	Az üres helyett a valódi jelentés (kiszív, kiüríti) áll.	opus:claude-opus-5-5
-H4743|BDB4792|Niph'al/4/-	kibontott	Niph'al 4	a sorvadásról		URESRE	semleges	A „a sorvadásról” csonka töredék, csak a címszó fogalmát ismétli; az üres sem ad, sem visz.	opus:claude-opus-5-5
-H4743|BDB4792|Niph'al/4/-	token	Niph'al 4	a sorvadásról		URESRE	semleges	A „a sorvadásról” csonka töredék, csak a címszó fogalmát ismétli; az üres sem ad, sem visz.	opus:claude-opus-5-5
 H4803|BDB4813|Niph'al/-/-	osszegzes	Niph'al	feje kopasszá lesz	feje kopasszá lesz (poklosságtól)	HOSSZABBODAS	javulas	A jelentés pontosító kiegészítést kapott (poklosságtól).	opus:claude-opus-5-5
 H4803|BDB4813|Pu'al/-/-	osszegzes	Pu'al	kisikálva, fényesítve, a templom bronzedényeiről	kisikálva, fényesítve	ROVIDULES	javulas	A „bronzedényeiről” felsorolás első alanya (bőr, kard követi), egyedül szűkít; a jelentés megmarad.	opus:claude-opus-5-5
 H4843|BDB4830|Hiph'il/2/-	kibontott	Hiph'il 2	és keserves jajgatás fölötte, mint az elsőszülött fölötti keserves…		URESRE	javulas	A régi versfordítás (Zak 12:10) volt, nem a szakasz jelentése.	opus:claude-opus-5-5
@@ -579,7 +587,7 @@ H5362|BDB5373|Pi'el/-/-	osszegzes	Pi'el	ez! de a szöveg kétséges		URESRE	javu
 H5377|BDB5404|Hiph'il/-/-	osszegzes	Hiph'il		rászed	URESBOL	javulas	A régi üres volt; az új a Hiph'il jelentése.	opus:claude-opus-5-5
 H5378|BDB5409|Qal/-/-	osszegzes	Qal		kölcsönadni	URESBOL	javulas	Az üres helyére a valódi jelentés („kölcsönadni”) került.	opus:claude-opus-5-5
 H5387|BDB5388|-/1/-	osszegzes	1	többnyire Izráelben		URESRE	javulas	A régi „többnyire Izráelben” megjegyzés volt; az új üres.	opus:claude-opus-5-5
-H5391|BDB5416|Qal/-/-	osszegzes	Qal		harap	URESBOL	javulas	A régi üres volt, az új a gondolatjel utáni valódi jelentés („harap”).	opus:claude-opus-5-5
+H5391|BDB5416|Qal/-/-	osszegzes	Qal		harap, főként kígyóról	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „harap, főként kígyóról”.	opus:claude-opus-5-5
 H5394|BDB5420|Pi'el/-/-	osszegzes	Pi'el	teljesen kiűzte a zsidókat		URESRE	javulas	A régi versfordítás (2Kir 16:6, tárggyal) volt; az üres jobb.	opus:claude-opus-5-5
 H5401|BDB5427|Pi'el/-/-	osszegzes	Pi'el	csókol =	csókol	ROVIDULES	javulas	A csonka „=” eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
 H5401|BDB5427|Qal/-/-	osszegzes	Qal	csókol, rendszerint	csókol	ROVIDULES	javulas	A „rendszerint” töredék eltűnik; a jelentés megmarad.	opus:claude-opus-5-5
@@ -597,6 +605,7 @@ H5502|BDB5555|Qal/-/-	osszegzes	Qal	hely		URESRE	javulas	A régi „hely” tör
 H5502|BDB5555|Qal/2/-	osszegzes	Qal 2		kereskedő, árus	URESBOL	javulas	Az üres helyett a participium jelentése (kereskedő, árus) áll.	opus:claude-opus-5-5
 H5532|BDB5590|Hiph'il/-/-	osszegzes	Hiph'il		szokott, hozzászokott, szigorúan szokást vagy megszokást mutat	URESBOL	javulas	A régi üres volt; az új a Hiph'il jelentése.	opus:claude-opus-5-5
 H5608|BDB5695|Niph'al/-/-	osszegzes	Niph'al		megszámláltatik, számba vétetik	URESBOL_ARANY	javulas	arany: megszámláltatik, számba vétetik (H5608/7)	gepi
+H5636|BDB5718|fej	fej	fej	nincs egyértelműen azonosítva	sivatagi növény, szembeállítva ezzel	CSERE	javulas	A régi megjegyzés („nincs egyértelműen azonosítva”), az új a jelentés: „sivatagi növény” (a „szembeállítva ezzel” lógó farokkal).	opus:claude-opus-5-5
 H5641|BDB5723|Hithpa'el/-/-	osszegzes	Hithpa'el	gondosan elrejtőzik, Dávid menedékéről a zífiaknál	gondosan elrejtőzik	ROVIDULES	javulas	Az egy igehelyre szóló Dávid-megjegyzés lekerült, a jelentés megmaradt.	opus:claude-opus-5-5
 H5645|BDB5847|-/1/g	kibontott	1.g		a harmat felhője, harmatpára	URESBOL	javulas	A régi üres volt; az új a szakasz szókapcsolatának jelentése.	opus:claude-opus-5-5
 H5645|BDB5847|-/1/g	osszegzes	1.g		a harmat felhője, harmatpára	URESBOL	javulas	Az üres helyére a kifejezés jelentése került.	opus:claude-opus-5-5
@@ -639,6 +648,7 @@ H6106|BDB6294|-/1/d	osszegzes	1.d		egész lényünk	URESBOL	javulas	A régi üre
 H6106|BDB6294|-/3/-	osszegzes	3		lényeg, maga	URESBOL_ARANY	javulas	arany: lényeg, maga (H6106/11)	gepi
 H6188|BDB6389|Niph'al/-/-	osszegzes	Niph'al		számítsd magad körülmetéletlennek	URESBOL	javulas	Az üres helyére a szakasz jelentése került (körülmetéletlennek számít).	opus:claude-opus-5-5
 H6237|BDB6443|Pi'el/-/-	osszegzes	Pi'el		tizedét adja	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
+H6309|BDB6535|fej	fej	fej	ismeretlen)	háj	CSERE	javulas	A régi zaj („ismeretlen)” az etimológiából), az új a jelentés: „háj”.	opus:claude-opus-5-5
 H6310|BDB6536|-/6/b	kibontott	6.b		valakinek a parancsa szerint	URESBOL_ARANY	javulas	arany: valakinek a parancsa szerint (H6310/18)	gepi
 H6310|BDB6536|-/6/b	osszegzes	6.b		valakinek a parancsa szerint	URESBOL_ARANY	javulas	arany: valakinek a parancsa szerint (H6310/18)	gepi
 H6310|BDB6536|-/6/b	token	6.b		valakinek a parancsa szerint	URESBOL_ARANY	javulas	arany: valakinek a parancsa szerint (H6310/18)	gepi
@@ -654,8 +664,10 @@ H6327|BDB6555|Hiph'il/1/c	token	Hiph'il 1.c	és kergeti őt		URESRE_NEMHIBA	javu
 H6328|BDB6559|Hiph'il/2/-	kibontott	Hiph'il 2	olv. valószínűleg participium		URESRE	javulas	Az „olv. valószínűleg participium” szövegkritikai utalás, nem jelentés; eltűnése javulás.	opus:claude-opus-5-5
 H6328|BDB6559|Hiph'il/2/-	osszegzes	Hiph'il 2	olv. valószínűleg participium		URESRE	javulas	A régi szövegkritikai utalás („olv. valószínűleg participium”) volt; az üres jobb.	opus:claude-opus-5-5
 H6328|BDB6559|Hiph'il/2/-	token	Hiph'il 2	olv. valószínűleg participium		URESRE	javulas	Az „olv. valószínűleg participium” szövegkritikai utalás, nem jelentés; eltűnése javulás.	opus:claude-opus-5-5
+H6340|BDB6574|Pu'al/-/-	osszegzes	Pu'al	szétszórt, Izráelről I, II	szétszórt	ROVIDULES	javulas	A régi zajos („I, II” farok), az új a tiszta jelentés: „szétszórt”.	opus:claude-opus-5-5
 H6385|BDB6624|Niph'al/-/-	osszegzes	Niph'al	a föld megosztatott		URESRE	javulas	A régi versfordítás (a föld megosztatott) volt; a brief szerint az üres jobb.	opus:claude-opus-5-5
 H6385|BDB6624|Pi'el/2/-	osszegzes	Pi'el 2	oszd meg beszédüket	oszd meg beszédüket (tanácsaikat)	HOSSZABBODAS	javulas	Az új a „(tanácsaikat)” pontosítással a jelentést is megadja.	opus:claude-opus-5-5
+H6436|BDB6678|fej	fej	fej	így Hoffm	ismeretlen szó, nyilván valamilyen étel	CSERE	javulas	A régi zaj („így Hoffm”, szerzői hivatkozás), az új a forrás meghatározása: „ismeretlen szó, nyilván valamilyen étel”.	opus:claude-opus-5-5
 H6440|BDB6680|-/5/-	kibontott	5	a föld		URESRE	javulas	A „föld” csonka töredék (a jelentés: valaminek a színe, felszíne), eltűnése a félrevezetést szünteti meg.	opus:claude-opus-5-5
 H6440|BDB6680|-/5/-	osszegzes	5	a föld		URESRE	javulas	A régi „a föld” töredék félrevezető volt (a szakasz a felszínről, színről szól); az üres jobb.	opus:claude-opus-5-5
 H6440|BDB6680|-/5/-	token	5	a föld		URESRE	javulas	A „föld” csonka töredék (a jelentés: valaminek a színe, felszíne), eltűnése a félrevezetést szünteti meg.	opus:claude-opus-5-5
@@ -692,6 +704,7 @@ H6908|BDB7286|Qal/2/-	osszegzes	Qal 2	többnyire a személy tárgyesetével öss
 H6908|BDB7286|Qal/2/-	token	Qal 2	többnyire a személy tárgyesetével összegyűjt, egybehív, +	összegyűjt, egybehív	ROVIDULES	javulas	A vonzat-jegyzet és a záró „+” eltűnik, a jelentés (összegyűjt, egybehív) megmarad.	opus:claude-opus-5-5
 H6937|BDB7316|Qal/-/-	osszegzes	Qal	sötét lenni, az égről	sötét lenni	ROVIDULES	javulas	A felsorolás első alanya (az ég) hamisan szűkített; utána nap, hold, patak is jön.	opus:claude-opus-5-5
 H6950|BDB7333|Niph'al/-/-	osszegzes	Niph'al		összegyűlni	URESBOL	javulas	Az üres helyére a valódi jelentés („összegyűlni”) került.	opus:claude-opus-5-5
+H6956|BDB7340|fej	fej	fej	összesen 8-szor	az előbbi népéről, névelővel	CSERE	javulas	A régi zaj („összesen 8-szor”), az új a forrás egyetlen meghatározása: „az előbbi népéről” (önmagában homályos, de nem zaj).	opus:claude-opus-5-5
 H6965|BDB7361|Hiph'il/6/g	kibontott	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H6965|BDB7361|Hiph'il/6/g	osszegzes	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H6965|BDB7361|Hiph'il/6/g	token	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -746,6 +759,9 @@ H7521|BDB8074|Pi'el/-/-	osszegzes	Pi'el		keressék a szegények kedvezését	URE
 H7523|BDB8077|Qal/-/-	osszegzes	Qal		gyilkolni, megölni, megfontolt szándékkal	URESBOL	javulas	Az üres helyett a valódi jelentés (gyilkolni, megölni) áll.	opus:claude-opus-5-5
 H7592|BDB8367|Qal/1/a	osszegzes	Qal 1.a	nem világos azonban, hogy volt-e bármilyen ürügy a puszta ideiglenes használatra	kér, valamit	CSERE	javulas	A régi a b) pont záró megjegyzése volt; az új az 1.a jelentése („kér”).	opus:claude-opus-5-5
 H7604|BDB8381|Qal/-/-	osszegzes	Qal	a legkisebb még megvan		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
+H7649|BDB8156|-/2/-	kibontott	2	rossz értelemben, megelégelte a bajt stb	rossz értelemben, bajjal telve stb	CSERE	javulas	Az új a forrás szövegét adja („bajjal telve”), a régi a forrásban nem álló igei átírás („megelégelte a bajt”).	opus:claude-opus-5-5
+H7649|BDB8156|-/2/-	osszegzes	2	rossz értelemben, megelégelte a bajt stb	rossz értelemben, bajjal telve stb	CSERE	javulas	Az új a forrás szövegét adja („bajjal telve”), a régi a forrásban nem álló igei átírás („megelégelte a bajt”).	opus:claude-opus-5-5
+H7649|BDB8156|-/2/-	token	2	rossz értelemben, megelégelte a bajt stb	rossz értelemben, bajjal telve stb	CSERE	javulas	Az új a forrás szövegét adja („bajjal telve”), a régi a forrásban nem álló igei átírás („megelégelte a bajt”).	opus:claude-opus-5-5
 H7665|BDB8442|Niph'al/-/-	osszegzes	Niph'al		eltörik	URESBOL	javulas	Az üres helyére a szakasz valódi jelentése (eltörik) kerül.	opus:claude-opus-5-5
 H7665|BDB8442|Qal/-/-	osszegzes	Qal		tör	URESBOL	javulas	Az üres helyett a valódi jelentés (tör) áll.	opus:claude-opus-5-5
 H7682|BDB8162|Pi'el/-/-	osszegzes	Pi'el	átmenetes tárgyesettel	átmenetes	ROVIDULES	semleges	Mindkettő nyelvtani megjegyzés, nem jelentés; az új csonkább.	opus:claude-opus-5-5
@@ -789,6 +805,7 @@ H8451|BDB3726|-/1/c	osszegzes	1.c	a prófétai		URESRE	javulas	A régi csonka me
 H8451|BDB3726|-/1/c	token	1.c	a prófétai		URESRE	javulas	A „a prófétai” csonka töredék eltűnik.	opus:claude-opus-5-5
 H8505|BDB9153|Niph'al/2/-	osszegzes	Niph'al 2		mércéhez igazíttatik	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
 H8505|BDB9153|Qal/-/-	osszegzes	Qal		megbecsül	URESBOL	javulas	Az üres helyett a valódi jelentés (megbecsül) áll.	opus:claude-opus-5-5
+H8548|BDB4540|-/2/c	osszegzes	2.c		napi (reggeli és esti) égőáldozat	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „napi (reggeli és esti) égőáldozat”.	opus:claude-opus-5-5
 H8552|BDB9189|Hithpa'el/-/-	osszegzes	Hithpa'el		egyenesen bánik valakivel	URESBOL_ARANY	javulas	arany: egyenesen bánik valakivel (H8552/18)	gepi
 H8566|BDB9202|Hiph'il/-/-	osszegzes	Hiph'il	szeretőket béreltek		URESRE	javulas	Versfordítás („szeretőket béreltek”) tűnik el.	opus:claude-opus-5-5
 H8610|BDB9234|Pi'el/-/-	osszegzes	Pi'el	gyíkot megfoghatsz a kezekkel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi

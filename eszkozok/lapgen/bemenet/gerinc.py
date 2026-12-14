@@ -144,12 +144,11 @@ def szakasz_token_glossza(jel, cimke, hu, kk=None):
     return kartya_lap.szakasz_token_glossza(jel, cimke, hu, kk)
 
 
-# A pontcim ok (F241-D20) név szerinti kivétele a tagolatlan szócikk fej-glosszájára (`Gerinc.tagolatlan`, `kartya_lap`): a régi
-# (üres) kimenet áll, mert az új olvasói glossza itt versfordítás („a jobbon lévőnek neve Jákin volt”: H3227; a független ellenőr
-# K1-lelete, a lapi mérés Opus-ítélete); a `versfordites_gyanus` szűrő a fejen két valódi meghatározást is elvitt (H3559, H5158).
+# A pontcim ok (F241-D20) név szerinti kivétele a tagolatlan szócikk fej-glosszájára (`Gerinc.tagolatlan`, `kartya_lap`): ma üres;
+# az egyetlen kulcsot (BDB3571, H3227: a példa-idézet fordítása a fej glosszájának látszott) szerkezeti szabály váltotta ki
+# (`_fej_glossza`: a kettőspont után közvetlenül álló héber szó a példát vezeti be).
 # Kulcs: bdb_id; érték: a régi kimenet. Okhoz kötés: adat/javitosor_ok.tsv.
 _PONTCIM_REGI_FEJ_KIVETEL = {
-    'BDB3571': '',     # H3227
 }
 
 
@@ -168,7 +167,16 @@ def _fej_glossza(hu):
     s = s[:vege.start()] if vege else s[:200]
     kp = [m for m in re.finditer(':', s)
           if not (m.start() and s[m.start() - 1].isdigit() and s[m.end():m.end() + 1].isdigit())]
-    return szotari_glossza.olvasoi_glossza('', '', s[kp[-1].end():]) if kp else None
+    if not kp:
+        return None
+    utana = szotari_glossza.olvasoi_glossza('', '', s[kp[-1].end():])
+    # a kettőspont után közvetlenül álló héber szó példa-idézet bevezetője („jobb kéz, jobbról: יָכִין … 2Krón 3:17 a jobbon lévőnek
+    # neve Jákin volt”): a kettőspont nem a meghatározásé, a meghatározás a kettőspont előtti rész (a szófaj-fej szabályával). Csak
+    # a példa fordítását cseréli le: ha a kettőspont után nem áll glossza, vagy a kettőspont előtt nincs szófaj-fej, a régi kimenet marad
+    if utana and re.match(r'\s*[\u0590-\ufb4f]', s[kp[-1].end():]):
+        el = szotari_glossza.szofaj_fej_glossza(s[:kp[-1].start()])
+        return el if el and not re.search(r'kétséges|bizonytalan', el) else utana       # a „kétséges” megjegyzés nem meghatározás
+    return utana
 
 
 _FEJ_GYOK_RX = re.compile(r'√\s*([^;,()]+)')

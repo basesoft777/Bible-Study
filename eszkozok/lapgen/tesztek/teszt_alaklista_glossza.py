@@ -182,9 +182,9 @@ class PontcimGyokerokok(unittest.TestCase):
     def test_forditott_szuro_szukitese(self):    # H2388/44, H8127/3, H3588/25, H3808/20, H9000/9, H4672/12, H7639/3, H1984/10, H2747/3, H4217/3
         for g in ('fog vagy tart valamit', 'fog', 'hogy ha', 'és nem', 'és pedig', 'És, amely összekapcsol szavakat', 'teljesen kiderít, kutat',
                   'valószínűleg ablakrács', 'többnyire dicsér', 'talán szövet, szőnyeg', 'vésőeszköz, amellyel Áron megformálta',
-                  'fazekasáru, a fazekas formálta', 'napkelte mindig az égbolt tájáról'):
+                  'fazekasáru, a fazekas formálta', 'napkelte mindig az égbolt tájáról', 'valószínűleg Jabboktól délre'):
             self.assertFalse(S.versfordites_gyanus(g), g)
-        for g in ('talán', 'talán körülzár', 'valószínűleg Jabboktól délre', 'teljesen kiűzte a zsidókat', 'mégis fel fogják', 'szorongani fognak egy keveset'):
+        for g in ('talán', 'talán körülzár', 'teljesen kiűzte a zsidókat', 'mégis fel fogják', 'szorongani fognak egy keveset'):
             self.assertTrue(S.versfordites_gyanus(g), g)
 
     def test_szakasz_glossza_tartalek_tovabblep(self):    # H2836/3: a szűrő által elutasított gondolatjeles jelölt után az alaklista-ág ad glosszát
@@ -299,7 +299,7 @@ class PontcimLapiMeres(unittest.TestCase):
         self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'köt vagy felköt, a dagasztóteknőkről')
         hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
         self.assertIsNone(KL._kibontott_cim('Niph`al', hu, False, ('BDB1713', "Niph'al/-/-")))   # a közös utószűrő viszi el (kivétel nélkül)
-        self.assertEqual(KL._kibontott_cim('4', '4 talán', False, ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
+        self.assertEqual(KL._kibontott_cim('4', '4 הַשְּׁבָרִים Józs 7:5, talán (Di Benn Steuern) a kőbányák mint tulajdonnév, helynév, ᵑ9 Sabarim (> הִשָּֽׁבְרָם ᵑ7 ᵑ6 ᵐ5). — שִׁבְרִי Ez 32:9, olv. ᵐ5 שִׁבְיְךָ Co Sta Berthol Krae (nem Toy).', False, ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')   # szerkezeti szabály (R2), nem kivétel
         # a kivétel csak a BDB-re szól, a kézi címkét nem írja felül
         self.assertEqual(KL._szakasz_glossza('Qal', 'kézi címke', hu, False, ('BDB7254', 'Qal/-/-')),
                          KL._szakasz_glossza('Qal', 'kézi címke', hu, False))
@@ -326,13 +326,13 @@ class PontcimLapiMeres(unittest.TestCase):
                          'élelemnek leölik')
 
     def test_token_glossza_a_kibontott_lanccal(self):    # K1: a 2. tábla token-jelentése a kivételt és az utószűrőt is látja
-        self.assertEqual(KL.szakasz_token_glossza('4', '', '4 talán', ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
+        self.assertEqual(KL.szakasz_token_glossza('4', '', '4 הַשְּׁבָרִים Józs 7:5, talán (Di Benn Steuern) a kőbányák mint tulajdonnév, helynév, ᵑ9 Sabarim (> הִשָּֽׁבְרָם ᵑ7 ᵑ6 ᵐ5). — שִׁבְרִי Ez 32:9, olv. ᵐ5 שִׁבְיְךָ Co Sta Berthol Krae (nem Toy).', ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
         hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
         self.assertIsNone(KL.szakasz_token_glossza('Niph`al', '', hu, ('BDB1713', "Niph'al/-/-")))
 
-    def test_fej_kivetel(self):    # K1: H3227 fej-glossza (versfordítás) → a régi üres
+    def test_fej_kivetel(self):    # K1: H3227 fej-glossza: a kivétel kiváltva (R11), a kulcs nincs a szótárban
         from lapgen.bemenet import gerinc as GB
-        self.assertIsNone(GB.fej_glossza_szocikk('BDB3571', 'יָכִין 1Kir 7:21: a jobbon lévőnek neve Jákin volt — 2'))
+        self.assertNotIn('BDB3571', GB._PONTCIM_REGI_FEJ_KIVETEL)
         self.assertEqual(GB.fej_glossza_szocikk('BDB0', 'fej: ház, otthon — 1'), GB._fej_glossza('fej: ház, otthon — 1'))
 
     def test_l_utalas_nem_szakaszbetu(self):    # code-review 2.: „— l. még …” nem ad glosszát
@@ -340,3 +340,100 @@ class PontcimLapiMeres(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# A név szerinti kivételek kiváltása szerkezeti szabállyal (F241-D20, #1224, 3. javítókör; a szerkesztő: „az okot javítjuk, nem a lapot”):
+# a célegység új kimenete és az „ennek nem szabad változnia” ellenpéldák. Szabályonként egy teszt (R1–R11).
+class PontcimKivetelSzabalyok(unittest.TestCase):
+    def test_r1_heber_elotag_zarojel_vonzatjelolo(self):    # H4743/4
+        hu = '4 . a sorvadásról (בְּ) miatt, büntetésül a gonoszságért Ez 4:17; 24:23; 33:10; 3Móz 26:39 (a versben kétszer).'
+        self.assertFalse(KL._zarojelnel_csonka('a sorvadásról', hu))
+        self.assertEqual(KL._szakasz_glossza("Niph'al 4", None, hu, False), 'a sorvadásról')
+        # a teljes héber szót vagy határozószót tartalmazó zárójel a kifejezés közepén áll: a glossza csonka marad
+        self.assertTrue(KL._zarojelnel_csonka('a föld', '5 a föld (הָאֲדָמָה) színe (= felszíne) 1Móz 2:6'))
+        self.assertTrue(KL._zarojelnel_csonka('a szakállra', 'd. a szakállra (על) lefolyó olajról stb. Zsolt 133:2'))
+        self.assertTrue(KL._zarojelnel_csonka('az embertől', '1 az embertől (אָדָם) különböző élőlényekről 1Móz 8:1'))
+
+    def test_r2_bizonytalan_elotag_meghatarozassal(self):    # H4464/2, H4709/2, H4853/4, H7667/4
+        for g in ('talán átvitt értelemben gyűjtőnévi, kevert népességről', 'valószínűleg Jabboktól délre',
+                  'talán ami hordoztatik, hozatik, azaz adó', 'talán a kőbányák mint tulajdonnév, helynév'):
+            self.assertFalse(S.versfordites_gyanus(g), g)
+        # a puszta előtag, az előtag + egyetlen szó, az előtag + nyelvtani/meta szó üres marad
+        for g in ('talán', 'valószínűleg', 'talán olv', 'talán határozószó', 'talán körülzár', 'valószínűleg csonka tulajdonnév',
+                  'valószínűleg felcserélve', 'talán melléknév, népről többes szám névelővel', 'talán a tűzről',
+                  'valószínűleg Júda nagy síkságának közelében, Jeruzsálemtől nyugatra…'):
+            self.assertTrue(S.versfordites_gyanus(g), g)
+        h7667 = '4 הַשְּׁבָרִים Józs 7:5, talán (Di Benn Steuern) a kőbányák mint tulajdonnév, helynév, ᵑ9 Sabarim (> הִשָּֽׁבְרָם ᵑ7 ᵑ6 ᵐ5). — שִׁבְרִי Ez 32:9, olv. ᵐ5 שִׁבְיְךָ Co Sta Berthol Krae (nem Toy).'
+        self.assertEqual(S.bdb_olvasoi_glossza('4', '', h7667), 'talán a kőbányák mint tulajdonnév, helynév')   # a sigla-zárójel elmarad
+        self.assertEqual(S.olvasoi_glossza('1', '', '1 הַשְּׁבָרִים Józs 7:5, talán (Di Benn Steuern) a kőbányák, helynév'),
+                         'talán a kőbányák, helynév')
+
+    def test_r3_kent_vegu_szo_nem_ige(self):    # H6343/3
+        self.assertFalse(S.versfordites_gyanus('az istenség megjelöléseként'))
+        self.assertTrue(S.versfordites_gyanus('a próba megtörtént'))      # az igekötős múlt idejű ige továbbra is igehely-fordítás
+        self.assertFalse(S.versfordites_gyanus('a víz felett'))
+
+    def test_r4_heber_elotag_nem_nyeli_el_a_magyar_zarojelet(self):    # H3076/8
+        hu = '8 ׳יוֺ (és így az összes következő) egy zsidó századparancsnok, Jeruzsálem eleste után 2Kir 25:23; Jer 40:8, 13, 15, 16; 41:11'
+        self.assertEqual(S.olvasoi_glossza('8', '', hu), 'egy zsidó századparancsnok, Jeruzsálem eleste után')
+        self.assertEqual(S.bdb_olvasoi_glossza('8', '', hu), 'egy zsidó századparancsnok, Jeruzsálem eleste után')
+        # a rövid (ötszavasnál rövidebb) magyar zárójel a régi úton megy: nem változik
+        self.assertEqual(S.olvasoi_glossza('1', '', 'a. אַף (névelő nélkül) valószínűleg x Jób 1:1'), 'névelő nélkül) valószínűleg x')
+
+    def test_r5_igei_elemet_hordozo_rol_kifejezes(self):    # H2628/Qal, H3886/Qal
+        hu = 'Qal imperfectum הָאַרְבֶּה יַחְסְלֶנּוּ 5Móz 28:38 a termést pusztító sáskákról.'
+        self.assertEqual(S.alaklista_utani_glossza('Qal', hu), 'a termést pusztító sáskákról')
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'a termést pusztító sáskákról')
+        # a puszta használati kör üres marad
+        self.assertIsNone(S.alaklista_utani_glossza('Qal', 'Qal perfectum x Mik 1:16 a tengerről.'))
+        self.assertIsNone(S.alaklista_utani_glossza('Qal', 'Qal perfectum x Mik 1:16 az összes ujjról.'))
+        hu = 'Qal perfectum 3. többes szám וְלָע֫וּ consecutivummal Abd 16 (Ges^§ 67 R. 12); — absolute, átvitt értelemben népekről, amelyek isznak (az ítélet poharából). — Hi De: vadul beszélni, l. II.לוע.'
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'átvitt értelemben népekről, amelyek isznak')
+        self.assertEqual(S.zaro_tisztito('absolute, átvitt értelemben népekről, amelyek isznak'), 'átvitt értelemben népekről, amelyek isznak')
+        # a -ról taghoz nem tartozó vonatkozó mellékmondat továbbra is elmarad
+        self.assertEqual(S.zaro_tisztito('nép, amelyek isznak'), 'nép')
+        # a nyelvtani előtag magában továbbra is nem jelentés
+        self.assertTrue(S.versfordites_gyanus('absolute, ritkán', True))
+
+    def test_r6_rol_tag_pelda_elott(self):    # H3369/Qal
+        hu = 'Qal perfectum יָק֫שְׁתִּי Jer 50:24; — csapdákat állít, átvitt értelemben a gonoszok terveiről 141:9 (rokon értelmű tárgyesettel az igével); a ׳י Babilon elpusztítására szőtt tervéről Jer 50:24 נלכדר וגם לך יקשׁתי; participium főnévként csalétekkel dolgozók, madarászok Zsolt 124:7 (vö. 141:9) hasonlat'
+        self.assertEqual(KL._rol_felsorolas_le('csapdákat állít, átvitt értelemben a gonoszok terveiről', hu), 'csapdákat állít')
+        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'csapdákat állít')
+
+    def test_r7_teves_horgony_a_sajat_szamjel_elott(self):    # H4191/Hiph'il 1
+        hu = 'Hiph`il perfectum הֵמִית 1Sám 17:35 és máshol stb.; — megölni, halálra adni 1 abszolút használatban Jób 9:23, egyébként tárgyesettel, alanya ember,'
+        self.assertIsNone(KL._szakasz_glossza("Hiph'il 1", None, hu, False))
+        # a szülő törzs saját szakaszán a gondolatjeles glossza megmarad
+        self.assertEqual(KL._gondolatjel_glossza("Hiph'il", hu), 'megölni, halálra adni')
+
+    def test_r8_igenevek_utani_egyszavas_pelda(self):    # H4529/Hiph'il
+        hu = 'Hiph`il perfectum 3. többes szám הִמְסִיו Józs 14:8; — feloldódni, olvadni késztet, jég 147:18; hiperb. אַמְּסֶה 6:7 könnyeimmel ágyamat feloldódni késztetem'
+        self.assertEqual(KL._pelda_farok_le('feloldódni, olvadni késztet, jég', hu), 'feloldódni, olvadni késztet')
+        # a szinonima-sor (melléknevek, melléknévi igenév) marad
+        hu2 = 'Niph`al participium נִבְעָרָ֑ה Ézs 19:11; — balga, esztelen 19:11 (עצה)'
+        self.assertEqual(KL._pelda_farok_le('balga, esztelen', hu2), 'balga, esztelen')
+        hu3 = 'Niph`al perfectum נִמְהָ֑רָה Jób 5:13; — siettetik = aggódó, megzavart נְמְהֲרֵילֵֿב 35:4;'
+        self.assertEqual(KL._pelda_farok_le('siettetik = aggódó, megzavart', hu3), 'siettetik = aggódó, megzavart')
+
+    def test_r9_felszolito_pelda_fordites(self):    # H7139/Qal
+        hu = 'Qal imperfectum 3. hímnemű többes szám יִקְרְחוּ 3Móz 21:5 Qr (> Kt יקרחה; || יְגַלֵּ֑חוּ vö. 5Móz 14:1); imperativus nőnemű egyes szám עַל וָגֹ֫זִּי קָרְחִי Mik 1:16 csinálj kopaszságot... miatt.'
+        self.assertIsNone(S.alaklista_utani_glossza('Qal', hu))
+        # nem felszólító módú jelölt az imperativus után is glossza
+        self.assertEqual(S.alaklista_utani_glossza('Qal', 'Qal imperativus nőnemű egyes szám עַל קָרְחִי Mik 1:16 kopaszodni.'), 'kopaszodni')
+        # a csonkítatlan felszólító alak a szótár saját glosszája (EN „bow down”; adat/pontcim_itelet.tsv H7812/3: hiba, arany)
+        self.assertEqual(S.alaklista_utani_glossza('Qal', 'Qal imperativus nőnemű egyes szám שְׁחִי Ézs 51:23 hajolj le.'), 'hajolj le')
+
+    def test_r10_zarojeles_betoldas_az_egyenlosegjel_utan(self):    # H8548/2.c
+        hu = 'c. (késői) ׳הַת egyedül = napi (reggeli és esti) égőáldozat (Now^Archaeology ii. 222 k.) Dán 8:11-12, 13; 11:31; 12:11'
+        self.assertEqual(S.egyenlosegjel_utani_glossza('2.c', hu), 'napi (reggeli és esti) égőáldozat')
+        # a nagybetűs (forrás-) zárójel és a zárójel utáni igehely továbbra is vág
+        self.assertEqual(S.egyenlosegjel_utani_glossza('2.c', 'c. ׳הַת = test (Zsolt 1:1) Jób 2:5'), 'test')
+
+    def test_r11_heber_pelda_a_kettospont_utan(self):    # H3227/fej
+        from lapgen.bemenet import gerinc as GB
+        hu = 'I. יְמִינִי melléknév Kt jobb kéz, jobbról: יָכִין הימיגי שֵׁם 2Krón 3:17 a jobbon lévőnek neve Jákin volt; הימיני צִדְּךָ Ez 4:6 a te jobb oldalad (Qr mindkettőben הַיְמָנִי, l. alább)'
+        self.assertEqual(GB._fej_glossza(hu), 'jobb kéz, jobbról')
+        self.assertEqual(GB.fej_glossza_szocikk('BDB3571', hu), 'jobb kéz, jobbról')
+        self.assertEqual(GB._fej_glossza('II. אָמוֺן főnév hímnemű művész, építész: אָמוֺן אֶצְלוֺ Péld 8:30 mellette voltam építész — 2'), 'művész, építész')
+        # héber példa nélküli fej és a kétséges előtag a régi úton megy
+        self.assertEqual(GB._fej_glossza('fej: ház, otthon — 1'), 'ház, otthon')
