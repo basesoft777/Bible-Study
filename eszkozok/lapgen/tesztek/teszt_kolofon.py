@@ -385,6 +385,29 @@ class Frissesseg(unittest.TestCase):
         with self.assertRaises(BemenetHiba):
             git.tartalom('0' * 40, jovahagyas_be.lap_utvonal(MotivumId(ISTENTISZT)))
 
+    def test_git_tartalom_show_hiba_es_nem_utf8(self):
+        """`Git.tartalom`: ha az `ls-tree` szerint az útvonal áll, a `git show` hibája és a nem UTF-8 tartalom
+        `BemenetHiba`, nem `None` (GK27-HIANY-ELFEDES; a régi kód a show-hibát `None`-ná tette)."""
+        import subprocess
+
+        def hamis_git(valaszok):
+            def _git(*args):
+                return valaszok[args[0]]
+            return _git
+        ls = subprocess.CompletedProcess((), 0, stdout=b'adat/x.tsv\n', stderr=b'')
+        git = jovahagyas_be.Git(kozos.GYOKER)
+        with mock.patch.object(git, '_git', hamis_git(
+                {'ls-tree': ls, 'show': subprocess.CompletedProcess((), 128, stdout=b'', stderr=b'fatal: hiba')})):
+            with self.assertRaises(BemenetHiba):
+                git.tartalom('a' * 40, 'adat/x.tsv')
+        with mock.patch.object(git, '_git', hamis_git(
+                {'ls-tree': ls, 'show': subprocess.CompletedProcess((), 0, stdout=b'\xff\xfe\x80', stderr=b'')})):
+            with self.assertRaises(BemenetHiba):
+                git.tartalom('a' * 40, 'adat/x.tsv')
+        with mock.patch.object(git, '_git', hamis_git(
+                {'ls-tree': subprocess.CompletedProcess((), 0, stdout=b'', stderr=b'')})):
+            self.assertIsNone(git.tartalom('a' * 40, 'adat/x.tsv'))
+
     def test_ketoldali_hiany_kapubukas(self):
         """GK27-HIANY-ELFEDES: ha egy jóváhagyási bemenet jegyzék-útvonala nem létező fájlra mutat, a `_HamisGit`
         (és a munkafa) is `None`-t ad, a lenyomat két oldala egyezik. A javítás előtt ez csendben FRISS vagy
@@ -408,7 +431,9 @@ class Frissesseg(unittest.TestCase):
         self.assertEqual(len(jovahagyas_be.utvonalak(self.b, self.motivum)), vart)
 
     def test_munkafa_olvaso_dekodolasi_hiba_es_hiany(self):
-        """A munkafa-olvasó: hiányzó fájlra None; nem UTF-8 bájtokra BemenetHiba (nem néma None)."""
+        """A munkafa-olvasó: hiányzó fájlra None; nem UTF-8 bájtokra BemenetHiba. A régi olvasó a dekódolási hibát sem
+        nyelte el (az nyers `UnicodeDecodeError`-ként ment fel), itt csak a típusa lesz `BemenetHiba`; a valódi régi
+        elfedés a hiányé volt, amely a git-oldali `None`-nal egyezett (`test_ketoldali_hiany_kapubukas`)."""
         with tempfile.TemporaryDirectory() as mappa:
             with open(os.path.join(mappa, 'rossz.tsv'), 'wb') as f:
                 f.write(b'\xff\xfe\x80 nem utf-8\n')
