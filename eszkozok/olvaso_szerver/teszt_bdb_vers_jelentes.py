@@ -639,7 +639,8 @@ class CsoportOszlop(unittest.TestCase):
     # F240.L7: a 19 könyvfeloldás-javítás és a fejezet:vers-fallback (a vers → jelentés tábla): új érték
     # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
     # F241-D20 (D20-KONYVFELOLDAS): a 14 kézi hivatkozás-javítás (H0215, H1369, H1389, H2530, H3032, H3603, H3808, H4103, H4480, H5193, H5352, H5591, H6605, H7043) a tábla verseit és az okkódot változtatja: új érték
-    REGI_OSZLOPOK_SHA256 = 'ffc39ead39a203dc3be76268ec01f6b07536882f7562eab37b5eeba065c2e8c9'
+    # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
+    REGI_OSZLOPOK_SHA256 = '2f0ff6ffd7b8813ae63c91e7d376f8ccb4e1d891754a95ee11b7556930fba4a6'
 
     @classmethod
     def setUpClass(cls):
