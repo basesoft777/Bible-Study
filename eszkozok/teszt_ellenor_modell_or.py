@@ -112,7 +112,23 @@ class EllenorModell(unittest.TestCase):
             self.assertEqual(em.definicio_modellje('crlf', d), 'haiku')
             self.assertIsNotNone(em.vizsgal('crlf', 'sonnet', d)[0])
             self.assertIsNone(em.vizsgal('crlf', 'haiku', d)[0])
-            self.assertIsNone(em.definicio_modellje('torzs', d))
+            self.assertEqual(em.definicio_modellje('torzs', d), 'opus')  # tartalék: az egész szövegen keres (2. kör)
+
+    def test_frontmatter_turo_alakok(self):
+        esetek = {
+            'bom': '\ufeff---\nname: x\nmodel: sonnet\n---\n',
+            'ures': '\n---\nname: x\nmodel: sonnet\n---\n',
+            'szokoz': '---  \nname: x\nmodel: sonnet\n---  \nTörzs\n',
+            'hosszu': '---\nname: x\ndescription: ' + 'a' * 5000 + '\nmodel: sonnet\n---\n',
+            'zaro_nelkul': '---\nname: x\nmodel: sonnet\n',
+        }
+        with tempfile.TemporaryDirectory() as d:
+            for nev, szoveg in esetek.items():
+                with open(os.path.join(d, nev + '.md'), 'w', encoding='utf-8', newline='') as f:
+                    f.write(szoveg)
+                self.assertEqual(em.definicio_modellje(nev, d), 'sonnet', nev)
+                self.assertIsNone(em.vizsgal(nev, 'sonnet', d)[0], nev)
+                self.assertIsNotNone(em.vizsgal(nev, 'opus', d)[0], nev)
 
     def test_main_kimenet(self):
         ki = io.StringIO()

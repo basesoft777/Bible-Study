@@ -30,12 +30,12 @@ UGYNOK_MAPPA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 def definicio_modellje(nev, mappa=UGYNOK_MAPPA):
     """Az ügynök-definíció `model` mezője, vagy None, ha nem olvasható."""
     try:
-        with open(os.path.join(mappa, nev + '.md'), encoding='utf-8') as f:
-            fej = f.read(4000).replace('\r\n', '\n')
-        fm = re.match(r'---\n(.*?)\n---(?:\n|$)', fej, re.DOTALL)
-        if not fm:
-            return None
-        m = re.search(r'^model:\s*(\S+)', fm.group(1), re.MULTILINE)
+        with open(os.path.join(mappa, nev + '.md'), encoding='utf-8-sig') as f:
+            szoveg = f.read()
+        fm = re.match(r'\A\s*---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)', szoveg, re.DOTALL)
+        m = re.search(r'^model:[ \t]*(\S+)', fm.group(1), re.MULTILINE) if fm else None
+        if not m:
+            m = re.search(r'^model:[ \t]*(\S+)', szoveg, re.MULTILINE)  # tartalék: nincs záró `---` vagy nincs benne `model:`
         return m.group(1).strip('"\'').lower() if m else None
     except Exception:
         return None
