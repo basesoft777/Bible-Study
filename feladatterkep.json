@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-14",
-   "commit": "df2f1dc0a"
+   "datum": "2026-12-13",
+   "commit": "f36f2f529"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
