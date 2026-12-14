@@ -691,10 +691,12 @@ def ok_karoli_szotari_alak(gy):
     `…alom/…elem` alak a Károli-lexikonban attesztált vagy a hibrid `TOVALTO` szótári alakjai közt áll, és a
     `szotari_alak` nem egyenlő vele, jelölt
     (`alak → szotari_alak (… → helyes)`): a tőváltó -alom/-elem névszó birtokos vagy ragos alakja nem szótári alak
-    (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit nem lát: a magányos -i (tő + i)
-    melléknevet (fejedelmi, hatalmi, alkalmi: szótári alakja önmaga), a képzett szót (hatalmas, irgalmaz, szerelmes,
-    alkalmas), az olyan -alm/-elm… tövet, amelynek nincs attesztált vagy TOVALTO-s -alom/-elem párja, és azt a ragot,
-    amelyet a `_ALOM_ELEM_RAG` nem ismer (jelenleg: -eik/-eit/-aik, -ekül/-ül/-ul, -imet, -eitekből/-eitekre)."""
+    (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit lát: a ragsor által
+    ismert végződésű alakot, és a hibrid ismeretlen végződéseit is (-eik/-eit/-aik, -ekül/-ül/-ul, -imet,
+    -eitekből/-eitekre): ezek a számláló maradék találatai. Mit nem lát: a többi tőváltó mintát (vétek, barom, titok…), a
+    képzett szót (hatalmas, irgalmaz, szerelmes, alkalmas), és az olyan -alm/-elm… tövet, amelynek nincs attesztált vagy
+    TOVALTO-s -alom/-elem párja. Az -i képzős melléknév kivétel csak a magányos alakra áll: ha maga az alak tő + „i”
+    (fejedelmi, hatalmi, alkalmi), szótári alakja önmaga; a „Fejedelmid” (= fejedelmeid) jelölt."""
     spec = importlib.util.spec_from_file_location('hibrid_gy', os.path.join(gy, 'eszkozok', 'szoto', 'hibrid.py'))
     h = importlib.util.module_from_spec(spec)
     regi = list(sys.path)
@@ -726,7 +728,7 @@ def ok_karoli_szotari_alak(gy):
                 if m:
                     helyes = m.group(1) + m.group(2) + 'l' + ('o' if m.group(2) == 'a' else 'e') + 'm'
                     # a magányos -i (tő + i) -i képzős melléknév (fejedelmi, hatalmi, alkalmi): nem jelölt
-                    if (c[1] != helyes and c[1] != m.group(1) + m.group(2) + 'lmi'
+                    if (c[1] != helyes and c[0].lower() != m.group(1) + m.group(2) + 'lmi'
                             and (h.KIS.get(helyes, 0) >= 1 or helyes in h._TOVALTO_SZOTARI)):
                         ki.append('%s → %s (… → %s)' % (c[0], c[1], helyes))
     finally:
