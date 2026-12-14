@@ -34,3 +34,7 @@ SECE-HEBER-BETUCSERE (0,36), KAROLI-SZOTARI-ALAK (nyitott + 0), pontcim (0,67), 
 - A sece_homonim `nev`-ág bővítése, a SECE-HEBER-BETUCSERE három szűkítése és 4 VALÓDI javítása; utána egyetlen újramérés, a 0,8 alatt maradóra „elfogadott pontosság” sor.
 - A H7451 4.5-ös Strong-glosszája („nyomorúság: kár” a melléknévi tokeneknél is): az orkesztrátor külön méri.
 - Megfigyelés (független ellenőr): a sece_homonim minta 4 VALÓDI eleméből hármat (G1404, G1587, G2342) az ítélettábla `nem_eldontheto`-ként tart; a mérés és a tábla régi feszültsége.
+
+## Opus-átnézés a DT1207 ítéleteire (2026-12-14, az orkesztrátor döntése; DT1212)
+- G0639|H6565 hiba és G5421|H0953 nem_hiba: megáll; a G0639 sorának kivétele a DT1176 szerint helyes.
+- G1228|H6862: nem_hiba → **nem_eldontheto** (a TAHOT is a jelölt B-t címkézi; ismert értelmezési vita). A számláló: 1 hiba, 18 név szerint nyitott; a szűrt minta n=10, pontosság 1,00. A javító PR: `claude/f241-k54-g1228`.

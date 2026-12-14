@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "5ceb25a57"
+   "commit": "c0a87c8fb"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7379,6 +7379,16 @@
      "🟢"
     ],
     "sor": 1139
+   },
+   {
+    "id": "DT1212",
+    "feladat": "sece_homonim: a DT1207 G1228\\|H6862 ítéletének javítása az Opus-átnézés után (F241-K54; 2026-12-14)",
+    "kerdes": "A DT1207 három ítéletét egy Sonnet-vizsgálat javasolta; a modellszabály szerint a mérlegelést Opusnak kell átnéznie (az atirat-ellenor lelete). Megállnak-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1140
    }
   ],
   "javasolt": [],
