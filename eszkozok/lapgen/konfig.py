@@ -114,6 +114,10 @@ LXX_HID_RESZLEGES = 0.34  # ettől az aránytól „részleges”, alatta „gye
 # A fordítástábla kulcsai a szótári pontokhoz
 SZOTAR_ROVID = 'rovid_szotar'          # a rövid jelentés (héber glosszatábla, illetve a görög rövid szótár)
 MEZO_ROVID_JELENTES = 'rovid_jelentes'
+# DT-F241h7451: a héber szó lapi rövid jelentése a motívum verseiben álló tokenek alsorának többsége (Macula szófaj/nem
+# ↔ TBESH szófajkód; `bemenet/token_alsor.py`), döntetlennél a B15 fősora. None = minden héber Strong (általános
+# szabály); tuple = csak a felsoroltak, pl. ('H7451',) (a szűkítés ennek a sornak az átírása).
+TOKEN_ALSOR_STRONGOK = None
 SZOTAR_TW = 'tW_szocikkek'
 TW_CIM_KULCS = 'cim'
 SZOTAR_SDBH, SZOTAR_SDGNT = 'SDBH', 'SDGNT'

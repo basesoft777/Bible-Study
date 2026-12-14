@@ -14,8 +14,10 @@ import re
 
 from lapgen import konfig
 from lapgen.bemenet import szavak
+from lapgen.bemenet.elofordulas import b03_elofordulasok, b07_karoli
 from lapgen.bemenet.nyelv import KEZI_FORRASFAJL_TIPUS, b65_nevtabla, folerendelt_mondatkezdo
 from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.bemenet.token_alsor import token_alsor
 from lapgen.bemenet.ubs import b14_forditasok
 
 _MOTIVUM_OSZLOPOK = ('id', 'cim', 'negativ_kriterium', 'folerendelt_fogalom', 'meghatarozas', 'azonossag_tipusa',
@@ -150,15 +152,30 @@ class Rovid:
 
 class RovidJelentes:
     """A szavak rövid jelentése egy úton (GK-16): héberül a héber glosszatábla fő sora, görögül a fordítástábla
-    rövid glosszája; magyar híján a forrás angol szava áll, kimondott hiányként."""
+    rövid glosszája; magyar híján a forrás angol szava áll, kimondott hiányként.
 
-    def __init__(self, b, heber, forditasok, angol):
+    Motívumra szűkítve (`motivumra`) a héber szó jelentése a motívum verseiben álló tokenek alsorának többsége
+    (DT-F241h7451; `bemenet.token_alsor`), a hatókört a `konfig.TOKEN_ALSOR_STRONGOK` szabja; döntetlennél és
+    szavazat nélkül a fősor marad."""
+
+    def __init__(self, b, heber, forditasok, angol, token=None, versek=None):
         self._b, self._heber, self._forditasok, self._angol = b, heber, forditasok, angol
         self._heber_entryk = None
+        self._token, self._versek = token, versek
+
+    def motivumra(self, versek):
+        """Ugyanez a szolgáltatás a motívum versei szerinti tokenalsorral (`versek`: a motívum versei, Igehely-ek)."""
+        return RovidJelentes(self._b, self._heber, self._forditasok, self._angol, token_alsor(self._b),
+                             tuple(dict.fromkeys(v.kod for v in versek)))
 
     def jelentes(self, strong):
         """A szó rövid jelentése (`Rovid`): a magyar szöveg, vagy az angol eredeti, vagy egyik sem."""
         if strong.heber:
+            if self._token is not None:
+                entry = self._token.alsor(strong.kod, self._versek)
+                if entry is not None:
+                    alsor = self.heber_entry_jelentes(strong, entry)
+                    return Rovid(alsor.magyar, None) if alsor.magyar is not None else Rovid(None, alsor.angol)
             magyar, angol = self._heber.get(strong.kod, ('', ''))
             if magyar:
                 return Rovid(self._b.forrasszoveg('B15', 'glossza_hu', magyar, strong), None)
@@ -204,6 +221,16 @@ def rovid_jelentes(b):
     """A rövid jelentés szolgáltatása a munkamenethez (egy út a héber és a görög szóra)."""
     return b.egyszer('rovid_jelentes', lambda: RovidJelentes(b, b15_heber_glosszak(b), b14_forditasok(b),
                                                              szavak.b10_lemmak(b)[2]))
+
+
+def rovid_jelentes_motivumra(b, motivum):
+    """A rövid jelentés szolgáltatása egy motívum lapjához: a héber szó jelentése a motívum versein álló tokenek alsora
+    szerint (DT-F241h7451). Minden lapi hívó ezt használja, hogy ugyanaz a szó mindenütt ugyanazt a glosszát kapja."""
+    def epit():
+        karoli = b07_karoli(b)
+        versek = [vers for s in b03_elofordulasok(b, motivum) for vers in karoli.versek(s.igehely)]
+        return rovid_jelentes(b).motivumra(versek)
+    return b.egyszer(('rovid_jelentes', motivum.kod), epit)
 
 
 def b47_resek(b, motivum):

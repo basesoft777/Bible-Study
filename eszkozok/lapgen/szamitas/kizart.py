@@ -224,7 +224,7 @@ def szamit(korny):
     kozos_indok, _ = vizsgalt_be.kozos_zaro(b, [s for s in sorok_be if s.csoport not in KH_CSOPORTOK],
                                             konfig.KIZART_KOZOS_INDOK_SOR, konfig.KIZART_KOZOS_INDOK_SZO)
     kiejtes = szavak_be.kiejtes(b)
-    rovid = motivum_be.rovid_jelentes(b)
+    rovid = motivum_be.rovid_jelentes_motivumra(b, motivum)
     cella_alakok = ok_cellaalakok(b)
     leiras_alakok = ok_leiras_cellaalakok(b)
     egyedi = dict(v.csoport_egyedi)

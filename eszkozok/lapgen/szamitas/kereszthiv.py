@@ -270,7 +270,7 @@ def _minosites(b, motivum, sorok, utalasok, osszes):
     parok, erintett, helyparok = _parok(sorok, utalasok)
     jeloltek_be = kh_be.kereszthiv_jeloltek(b, motivum)
     cella = ok_cellaalakok(b)
-    rovid = motivum_be.rovid_jelentes(b)
+    rovid = motivum_be.rovid_jelentes_motivumra(b, motivum)
     jeloltek = []
     for j in jeloltek_be:
         ok = None

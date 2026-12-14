@@ -206,7 +206,7 @@ class _Forrasok:
         karoli = bemenet.b07_karoli(b)
         self.versek = tuple(vers for s in self.sorok for vers in karoli.versek(s.igehely))
         self.kiejtes = szavak_be.kiejtes(b)
-        self.rovid = motivum_be.rovid_jelentes(b)
+        self.rovid = motivum_be.rovid_jelentes_motivumra(b, motivum)
         self.forditasok = ubs_be.b14_forditasok(b)
         self.licencek = bemenet.b01_licencek(b)
         self.allapot = ForditasAllapot()

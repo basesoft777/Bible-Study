@@ -90,7 +90,7 @@ def szamit(korny):
     kiejtes = szavak.kiejtes(b)
     karoli = bemenet.b07_karoli(b)
     versek = tuple(vers for s in sorok for vers in karoli.versek(s.igehely))
-    jelentes = motivum_be.rovid_jelentes(b)
+    jelentes = motivum_be.rovid_jelentes_motivumra(b, motivum)
     lancszavak = {}
 
     def lancszo(strong):
