@@ -10,7 +10,7 @@ A H7655-gazda lelete: a `bdb_szakasz_hu.tsv` H7655 sz4 sorában a héber szóren
 
 A lánc terve (`eszkozok/bdb_jelolt/forras_javit.py`, a „heber_sorrend (N-F131y, DT445)” blokk) szerint a javítótábla a forrás alakját rögzíti, és **a megjelenítés cserél**. A cserét a `bdb_rovidites.heber_sorrend_javit` / `_sorrend_csere` végzi, az angol és a magyar szövegen egyaránt. A `forditasok.tsv` és a `bdb_szakasz_hu.tsv` ezért szándékosan a forrás szórendjét tartja. A cserét hívja:
 - a lapgen: `eszkozok/lapgen/bemenet/kartya.py:363`;
-- az olvasó: `eszkozok/olvaso_szerver/blokkok.py:988, 1006`;
+- az olvasó: `eszkozok/olvaso_szerver/blokkok.py:987, 1006`;
 - a `lexikon_general.py:4657`.
 
 A H7655 sz4 magyar sorára a `_sorrend_csere` a javított „חַד שִׁבְעָה עַלדִּֿי”-t adja. A megjelenítésben tehát nincs hiba, a tábla nyers szövege pedig a terv szerinti állapot. (A magyar sor a שׁ-t prezentációs alakban, U+FB2A-val írja; a csere ennek ellenére talál, mert a `sorrend_javitasok()` párjai így is egyeznek. A NFD-alapú tartalék-keresés próbája a 64 soron 0 javulást és 0 rontást adott.)
@@ -19,8 +19,8 @@ A H7655 sz4 magyar sorára a `_sorrend_csere` a javított „חַד שִׁבְע
 
 | Csoport | Sor | Ok | Hiba? |
 |---|---|---|---|
-| beágyazott | 16 | a forrás alakja hosszabb héber futam része (héber betűvel határos), a csere ezt szándékosan kihagyja | nem hibaszám, a számláló külön mutatja |
-| átrendezett | 48 | a fordítás a futam szavait más sorrendbe tette vagy közéjük írt; sem a forrás, sem a javított alak nem áll (29 esetben minden szó megvan, csak a rend más) | igen |
+| beágyazott | 16 | a csere után is áll a forrás alakja: 14 esetben hosszabb héber futam része (héber betűvel határos), és a csere ezt szándékosan kihagyja; 2 esetben (H3588/8, H5769/14) a javított alak is áll, a forrásé csak átfedésből | nem hibaszám, a számláló külön mutatja |
+| átrendezett | 48 | a fordítás a futam szavait más sorrendbe tette vagy közéjük írt; sem a forrás, sem a javított alak nem áll (az esetek többségében minden szó megvan, csak a rend más; a pontos szám a módszeren múlik, 29–37) | igen |
 
 Példák: beágyazott H0977/18, H1121/7, H1285/26, H1290/2; átrendezett H0637/8, H0702/6, H0784/4, H1980/17.
 

@@ -35,11 +35,11 @@ Az e) pont csak a személyjeles Strongokon él, ezért más Strongot nem érint.
 
 A számláló definíciója: a sor `szoveg_hu`-ja személyjellel kezdődik, és vagy a forrássor nem nyelvtani szóval nyit, vagy az első héber szó váza eltér a forrásétól. A kétes öt (H0430, H1730, H4908, H6106, H7970) nem hiba, mert az EN-forrás is nyelvtani szóval nyit („plural in number”, „singular substance”, „before singular noun”). A H5927/50 a héber szó eltérése miatt hiba volt.
 
-A szövegmegőrzés ellenőrzése: mind a 15 Strongnál a sorok `szoveg_hu`-inak összefűzése (szóköz nélkül) bájtra azonos a javítás előtt és után, tehát csak szöveg-áthelyezés történt, új fordítás nem kellett. A 23 új sorkezdetet egyenként összevetettem az EN-forrással: mind egyezik (pl. H1869 Qal 3 „3 présben … tapos” = „3 tread wine- (or oil-) press”).
+A szövegmegőrzés ellenőrzése: mind a 15 Strongnál a sorok `szoveg_hu`-inak összefűzése (szóköz nélkül) bájtra azonos a javítás előtt és után, tehát csak szöveg-áthelyezés történt, új fordítás nem kellett. A 22 új sorkezdetet egyenként összevetettem az EN-forrással: mind egyezik (pl. H1869 Qal 3 „3 présben … tapos” = „3 tread wine- (or oil-) press”).
 
 **Mellékhatás:** a H5493 Qal 4 sor eddig a Qal 3 végét kapta („abszolút használatban a vétek Ézs 6:7”). Most a „4 = véget érni, Ámós 6:7”-tel kezdődik, ahogy az EN-ben.
 
-**Visszaesés:** nincs. A Strong-szintű horgonyos mérés: illeszkedik 409 → 405, horgonnyal 84 → 88. Ez az a négy sor, amely a hamis „illeszkedik” helyett a valódi helyre került horgonnyal.
+**Visszaesés:** egy, javítva. A H7760 B78-javítósora (`adat/szotar_hu_javitas.tsv`: „5Móz 45:7” → „1Móz 45:7”) a 6. sorhoz volt kötve, a szöveg pedig a 4. sorba került. A független ellenőr ezt megtalálta, és a CI `teszt_folt_szamlalo` is jelezte. A kulcs 6 → 4 lett (a `javitosor_ok.tsv` megfelelő sorával együtt). Más BDB-javítósor illesztése nem változott (az ellenőr szkriptje mindet összevetette). A Strong-szintű horgonyos mérés: illeszkedik 409 → 405, horgonnyal 84 → 88; sorszinten 5 sor lett illeszkedik → horgonnyal (H1869/6, H4191/17, H5221/24, H5927/50, H7126/19). Ezek a hamis kötés helyett a valódi helyre kerültek.
 
 ## Pontcím-számláló (a #1224 után)
 
@@ -47,7 +47,7 @@ A #1224 előtt, a mai main kódjával mérve (`python eszkozok/hibaok_szamlalo.p
 
 ## A kiadott lapok
 
-A változás a H1869, H2142, H4191, H5221, H5493, H5750, H5922, H5927, H7126, H7592, H7646, H7760, H7911, H7931 és H8354 BDB-kártyáját érinti. Hogy ezek közül melyik áll a három kiadott lapon, a C5-tétel méri (lapgen-futással).
+A változás a H1869, H2142, H4191, H5221, H5493, H5750, H5922, H5927, H7126, H7592, H7646, H7760, H7911, H7931 és H8354 BDB-kártyáját érinti. Hogy ezek közül melyik áll a három kiadott lapon, a C5-tétel méri (lapgen-futással). A `adat/pontcim_itelet.tsv` 15 sora a változott (strong, sorszam) kulcsokon áll, ezek ítélete elavulhatott: a #1224 utáni újraméréskor újra kell nézni őket.
 
 ## Hozzá csatolt kör: a `heber_sorrend` a magyar szövegben
 
