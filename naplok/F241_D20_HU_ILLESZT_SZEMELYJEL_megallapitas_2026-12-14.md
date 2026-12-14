@@ -47,8 +47,8 @@ A #1224 előtt, a mai main kódjával mérve (`python eszkozok/hibaok_szamlalo.p
 
 ## A kiadott lapok
 
-A változás a H1869, H2142, H4191, H5221, H5493, H5750, H5922, H5927, H7126, H7592, H7646, H7760, H7911, H7931 és H8354 BDB-kártyáját érinti. Hogy ezek közül melyik áll a három kiadott lapon, a C5-tétel méri (lapgen-futással). A `adat/pontcim_itelet.tsv` 15 sora a változott (strong, sorszam) kulcsokon áll, ezek ítélete elavulhatott: a #1224 utáni újraméréskor újra kell nézni őket.
+A változás a H1869, H2142, H4191, H5221, H5493, H5750, H5922, H5927, H7126, H7592, H7646, H7760, H7911, H7931 és H8354 BDB-kártyáját érinti. Hogy ezek közül melyik áll a három kiadott lapon, a C5-tétel méri (lapgen-futással). A `adat/pontcim_itelet.tsv` 28 sora a 40 változott (strong, sorszam) kulcson áll (a független újraellenőrzés mérése). Ebből 14 új sorkezdetű kulcson, és 9 sor `pontcim_alak`-ja már nem áll az adott sorban; ezek ítélete elavulhatott: a #1224 utáni újraméréskor újra kell nézni őket.
 
 ## Hozzá csatolt kör: a `heber_sorrend` a magyar szövegben
 
-Külön felmérés: `naplok/F241_D20_HEBER_SORREND_magyar_felmeres_2026-12-14.md`. A H7655 sz4 nem hiba a megjelenítésben. Az új ok `HEBER-SORREND-MAGYAR-ATRENDEZ`: 48 hiba és 16 szándékos kihagyás, állapota nyitott.
+Külön felmérés: `naplok/F241_D20_HEBER_SORREND_magyar_felmeres_2026-12-14.md`. A H7655 sz4 nem hiba a megjelenítésben. Az új ok `HEBER-SORREND-MAGYAR-ATRENDEZ`: 49 hiba és 15 szándékos kihagyás, állapota nyitott.

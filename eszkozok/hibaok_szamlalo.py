@@ -871,6 +871,20 @@ def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
     for r in tabla(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv')):
         hu[r['strong']] += ' ' + r['szoveg_hu']
     parok = bdb_rovidites.sorrend_javitasok(jav_ut)  # jav_ut=None: a közös gyorsítótár (valódi tábla)
+    def beagyazott_e(a, f, j):
+        """A forrás alakjának minden előfordulása szándékos kihagyás-e: héber betűvel határos (a csere szabálya), vagy
+        a javított alak egy előfordulását átfedi (pl. H3588/8 „גַּם כִּי גַּם”). Különben (pl. két átfedő pár láncából keletkezett futam,
+        H5769/14) a csere elmaradt: hiba."""
+        jo = [(m, m + len(j)) for m in range(len(a)) if a.startswith(j, m)]
+        k = a.find(f)
+        while k >= 0:
+            e = k + len(f)
+            hatar = (k and bdb_rovidites._heber_jel(a[k - 1])) or (e < len(a) and bdb_rovidites._heber_jel(a[e]))
+            if not hatar and not any(x < e and k < y for x, y in jo):
+                return False
+            k = a.find(f, k + 1)
+        return True
+
     csere = {}
     atrendezett = []
     beagyazott = 0
@@ -884,7 +898,7 @@ def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
         f, j = nfd(r['forras_alak']), nfd(r['javitott_alak'])
         if j in a and f not in a:
             continue
-        if f in a:
+        if f in a and beagyazott_e(a, f, j):
             beagyazott += 1
         else:
             atrendezett.append('%s|%s: %s' % (r['strong'], r['sorszam'], r['forras_alak']))
