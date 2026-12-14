@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from kozos import MiniRepo, tsv
+from kozos import MiniRepo, alap_minirepo, tsv
 from lapgen import regresszio as R
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -642,6 +642,9 @@ class Szamlalok(unittest.TestCase):
 HIBAOK_FEJ = ('ok_id', 'leiras', 'lanc_pont', 'szamlalo', 'elotte', 'utana', 'allapot', 'proveniencia')
 
 
+B83_SOR = ('B83', 'adat/hibaokok.tsv', 'hibaokok', 'igen', '-', '-', 'aktiv', '-', '-', 'manual')
+
+
 def _hibaokok(*okok):
     return tsv('# teszt', HIBAOK_FEJ, *[(o, 'l', 'generator', 'python x.py', '1', '0', 'nyitott', 'manual')
                                          for o in okok])
@@ -655,11 +658,12 @@ class EngedelyUjSema(unittest.TestCase):
         for repo in self.repok:
             repo.torol()
 
-    def _betolt(self, *sorok, okok=('OK-A',), hibaok=True):
+    def _betolt(self, *sorok, okok=('OK-A',), hibaok=True, jegyzek=True):
+        """`hibaok`: a tábla fájlja van-e; `jegyzek`: a mini-jegyzékben áll-e a B83 sor."""
         fajlok = {'naplok/F218_elteres_engedely.tsv': tsv('# teszt', R.ENGEDELY_OSZLOPOK_UJ, *sorok)}
         if hibaok:
             fajlok['adat/hibaokok.tsv'] = _hibaokok(*okok)
-        repo = MiniRepo(fajlok)
+        repo = alap_minirepo(tovabbi=fajlok, jegyzek_sorok=[B83_SOR] if jegyzek else ())
         self.repok.append(repo)
         return R.engedelyek_betolt(repo.gyoker)
 
@@ -684,6 +688,27 @@ class EngedelyUjSema(unittest.TestCase):
         with self.assertRaises(R.MerceHiba):
             self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '1', 'D26', 'manual'), hibaok=False)
 
+    def test_hianyzo_b83_jegyzeksor(self):
+        """A tábla megvan, de a jegyzékben nincs B83 sor: MerceHiba (nem BemenetHiba)."""
+        with self.assertRaises(R.MerceHiba) as k:
+            self._betolt(('E1', 'TUDOMANYOS', '*', 'OK-A', 'ok', '*', '*', '1', 'D26', 'manual'), jegyzek=False)
+        self.assertIn('B83', str(k.exception))
+        with self.assertRaises(R.MerceHiba):
+            R.hibaok_tabla(self.repok[-1].gyoker)
+
+    def test_hibaok_tabla_a_jegyzekbol(self):
+        repo = alap_minirepo(jegyzek_sorok=[B83_SOR])
+        self.repok.append(repo)
+        self.assertEqual(R.hibaok_tabla(repo.gyoker), 'adat/hibaokok.tsv')
+
+    def test_b83_azonositok_a_jegyzek_utvonalan(self):
+        """Az `ok_id`-k a jegyzék útvonaláról jönnek: más útvonalú B83 sor mást olvas."""
+        repo = alap_minirepo(tovabbi={'adat/mas_hibaok.tsv': _hibaokok('OK-M')},
+                             jegyzek_sorok=[('B83', 'adat/mas_hibaok.tsv', 'hibaokok', 'igen', '-', '-', 'aktiv',
+                                             '-', '-', 'manual')])
+        self.repok.append(repo)
+        self.assertEqual(R.hibaok_azonositok(repo.gyoker), {'OK-M'})
+
     def test_regi_sema_valtozatlan(self):
         repo = MiniRepo({'naplok/F218_elteres_engedely.tsv': tsv(
             '# teszt', R.ENGEDELY_OSZLOPOK, ('S1', 'TUDOMANYOS', '*', 'GK', 'sor', '-', '-', '0', 'régi'))})
@@ -700,7 +725,7 @@ class Ujraalapozas(unittest.TestCase):
         from lapgen import ujraalapoz as U
         self.U = U
         self.uj = tempfile.mkdtemp(prefix='lapgen_ujraalapoz_')
-        self.repo = MiniRepo({
+        self.repo = alap_minirepo(jegyzek_sorok=[B83_SOR], tovabbi={
             'lexikon/PROBA-001_TUDOMANYOS.md': REFERENCIA,
             'adat/be.tsv': 'x\ty\r\n',
             'adat/uj.tsv': 'u\n',

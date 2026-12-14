@@ -114,10 +114,10 @@ def referencia_szoveg(motivum, sorok, forras, ts):
     return '\n'.join([fej, '\t'.join(R.REFERENCIA_OSZLOPOK)] + ['\t'.join(s) for s in sorok]) + '\n'
 
 
-def engedely_szoveg(forras, ts):
+def engedely_szoveg(forras, ts, gyoker=R.GYOKER):
     fej = ('# F241-K57: a B19 regresszió engedélyfájlja az újraalapozás után (új séma: okhoz kötött engedély, `minta` | '
            '`ok` kötés, az ok_id FK a %s-re; a `sor` kötés megszűnt). Napló, nem adattábla. '
-           'scope=újraalapozás | forras=%s | ts=%s' % (R.hibaok_tabla(), forras, ts))
+           'scope=újraalapozás | forras=%s | ts=%s' % (R.hibaok_tabla(gyoker), forras, ts))
     return '\n'.join([fej, '\t'.join(R.ENGEDELY_OSZLOPOK_UJ)]) + '\n'
 
 
@@ -146,7 +146,7 @@ def ujraalapoz(motivum, uj_konyvtar, gyoker=R.GYOKER, forras=None, ts=None, ir=F
         'kiesett': sorted(regi - most),
         'uj': sorted(most - regi),
         'referencia': referencia_szoveg(motivum, sorok, forras, ts),
-        'engedely': engedely_szoveg(forras, ts),
+        'engedely': engedely_szoveg(forras, ts, gyoker),
     }
     if ir:
         R.szoveget_ir(os.path.join(gyoker, *R.REFERENCIA_TSV.split('/')), eredmeny['referencia'])

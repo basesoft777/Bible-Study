@@ -36,7 +36,7 @@ hiányozhat), `-` nincs ilyen oldal, egyéb reguláris kifejezés, amelynek az a
 sor csak arra a diff-sorra illik, amelyre `sor` vagy `minta` kötésű sor nem; a nem okhoz kötött eltérést a pontos
 darabszám (`elvart_db`) és a szakasz jelzi.
 **Új séma (F241-K57):** `id` · `fajl` · `szakasz` · `ok_id` · `kotes` (`minta` | `ok`) · `regi` · `uj` · `elvart_db` ·
-`dontes_ref` · `proveniencia`; a `sor` kötés megszűnik, az `ok_id` FK az `adat/hibaokok.tsv`-re (ismeretlen ok MerceHiba).
+`dontes_ref` · `proveniencia`; a `sor` kötés megszűnik, az `ok_id` FK az `adat/hibaokok.tsv`-re (a lapgen jegyzékének B83 során át olvassa; ismeretlen ok MerceHiba).
 A betöltő a fejlécből ismeri fel a sémát; a régi fájl változatlanul olvasható. Az újraalapozás: `ujraalapoz.py`.
 
 Kilépési kód: 0 rendben, 1 BUKÁS, 2 a mérce nem futtatható (hash-őr, hiányzó fájl).
@@ -346,22 +346,33 @@ def _fejlec(utvonal):
     raise MerceHiba('%s: nincs fejlécsor' % utvonal)
 
 
-def hibaok_tabla():
-    """A hibaok-tábla repó-relatív útvonala a gazdájától (`eszkozok/folt_kapu.py`, E49)."""
+def _bemeneti_reteg():
+    """A `lapgen.bemenet` csomag (lusta import: a modul szkriptként is fut, ilyenkor az `eszkozok/` nincs a keresési úton)."""
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if eszkozok not in sys.path:
         sys.path.insert(0, eszkozok)
-    import folt_kapu
-    return folt_kapu.HIBAOKOK
+    from lapgen import bemenet
+    from lapgen.bemenet import hibaok
+    return bemenet, hibaok
+
+
+def hibaok_tabla(gyoker=GYOKER):
+    """A hibaok-tábla repó-relatív útvonala a lapgen jegyzékéből (B83); hiányzó jegyzék vagy jegyzéksor MerceHiba."""
+    bemenet, _ = _bemeneti_reteg()
+    try:
+        return bemenet.Bemenet(gyoker).egy_utvonal('B83')
+    except bemenet.BemenetHiba as hiba:
+        raise MerceHiba('a hibaok-tábla (B83) nem áll a lapgen jegyzékében: %s' % hiba)
 
 
 def hibaok_azonositok(gyoker=GYOKER):
-    """Az `adat/hibaokok.tsv` `ok_id`-jai (az új engedélyséma FK-ja); hiányzó tábla MerceHiba. Az útvonal a tábla
-    gazdájáé (`folt_kapu.HIBAOKOK`, E49), nem a lapgené: a tábla nem a generátor bemenete (GK-01)."""
-    ut = os.path.join(gyoker, *hibaok_tabla().split('/'))
-    if not os.path.isfile(ut):
-        raise MerceHiba('hiányzik a hibaok-tábla (%s): az új sémájú engedély okhoz kötött' % hibaok_tabla())
-    return {r.get('ok_id', '') for r in _tabla_sorai(ut)}
+    """Az `adat/hibaokok.tsv` `ok_id`-jai (az új engedélyséma FK-ja); hiányzó tábla MerceHiba. A táblát a lapgen
+    jegyzékének B83 során át olvassa (`bemenet.hibaok.b83_hibaok_azonositok`)."""
+    bemenet, hibaok = _bemeneti_reteg()
+    try:
+        return set(hibaok.b83_hibaok_azonositok(bemenet.Bemenet(gyoker)))
+    except bemenet.BemenetHiba as hiba:
+        raise MerceHiba('hiányzik a hibaok-tábla (B83): az új sémájú engedély okhoz kötött (%s)' % hiba)
 
 
 def engedelyek_betolt(gyoker=GYOKER):
@@ -381,7 +392,7 @@ def engedelyek_betolt(gyoker=GYOKER):
                                 % (ENGEDELY_TSV, '/'.join(UJ_KOTESEK), sor['kotes'], sor['id']))
             if sor['ok_id'] not in okok:
                 raise MerceHiba('%s: ismeretlen ok_id (%r, %s): nincs a %s-ben'
-                                % (ENGEDELY_TSV, sor['ok_id'], sor['id'], hibaok_tabla()))
+                                % (ENGEDELY_TSV, sor['ok_id'], sor['id'], hibaok_tabla(gyoker)))
             sor['ok'] = sor['ok_id']
     else:
         sorok = _tsv(utvonal, ENGEDELY_OSZLOPOK)
