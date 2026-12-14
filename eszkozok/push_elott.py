@@ -146,6 +146,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_folt_szamlalo.py',
     'eszkozok/szoto/teszt_hibrid_szotari_alak.py',
     'eszkozok/teszt_szotari_gerinc.py',
+    'eszkozok/teszt_db_friss_or.py',
     'eszkozok/lapgen/tesztek/teszt_szerkezet.py',
 ]
 STATIKUS_HIVASOK = [
@@ -1137,6 +1138,14 @@ def kapu(args):
     if lapgen_helyben_megall(fajlok, args, alap=alap, fej=fej):
         print(LAPGEN_VPS_UZENET)
         return 3
+    if os.environ.get('PARDES_DB'):
+        # F241 DB-FRISS-OR: a közös olvasó-adatbázis sémája a nehéz lépések (lapgen-tesztsor, kb. 35 perc) ELŐTT; elavult DB-nél a kapu itt áll meg
+        r = subprocess.run([PY, 'eszkozok/db_friss_or.py'], cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace',
+                           env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+        print((r.stdout or '') + (r.stderr or ''), end='')
+        if r.returncode != 0:
+            print('push_elott: MEGÁLL: a DB elavult, a hosszú lépések nem indultak (eszkozok/db_friss_or.py).')
+            return 1
     gyors_ut = None
     ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:
