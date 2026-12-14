@@ -72,6 +72,7 @@ def nyersjel_talalatok(szoveg):
 # A BDB arámi szócikkeinek nyelvtani utalása (Kautzsch, Marti: „K^§ 57 b) 7))”, „[בִּאישׁ K^§ 11, 8b)]”) a pontot
 # és az alpontot egyoldalú „)”-lel jelöli; ez nem zárójel (F241-D20, BDB-ZAROJEL (d)). Csak ezekben a láncokban:
 # a Gesenius-, Driver-, Stade-, Olshausen-utalás („Ges^§ 67v)”, „Dr^§ 141, 142)”) „)”-je valódi zárójel.
+# A láncban a „Beisp.” és OCR-alakja, a „Belsp.”/„Belsp,” (H7985) egyaránt jel.
 _UTALAS_LANC_ELEJE = re.compile(r'(?:\b[KM][\^:]|\?\^|\()\s*$')
 _UTALAS_LANC = re.compile(r'^(?:[\s\d,.;:)§]|\b\d*[a-zα-ω]\b|Be[il]sp[.,]|Anm\.)*$')
 _UTALAS_BETUJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{0,3}[a-zα-ω]$')
@@ -83,7 +84,7 @@ _UTALAS_LANC_HOSSZ = 40
 def utalasjelek(szoveg):
     """A „)” pozíciói, amelyek a Kautzsch/Marti-utalás pont- vagy alpontjelei: betűjel („b)”, „8b)”, „β)”), vagy
     szám, amelyet újabb „)” vagy betűjel követ („7))”, „1) a)”); a jel a „K^§”/„M^§” (vagy „(§”) óta álló,
-    csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”-ből és „Anm.”-ből álló láncban áll."""
+    csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”/„Belsp.”-ből (a „Belsp” a „Beisp.” OCR-alakja) és „Anm.”-ből álló láncban áll."""
     t = szoveg or ''
     ki = []
     for i, c in enumerate(t):

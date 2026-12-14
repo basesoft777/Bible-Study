@@ -70,6 +70,11 @@ class ValodiHibaMarad(unittest.TestCase):
 
     def test_belsp_utan_valodi_paratlan_marad(self):
         # a „Belsp” (Beisp. OCR) a láncban jel, de a lánc utáni valódi páratlan „)” hiba marad
+        # (a) a „Belsp,” és a „Belsp.” alak a láncban jel: ezt csak az új regex engedi (a régi `Beisp\.` nem)
+        for t in ('שָׁלְטָן (K^§ 61. 3, Belsp, a)) főnév', 'שָׁלְטָן (K^§ 61. 3, Belsp. a)) főnév'):
+            with self.subTest(t=t):
+                self.assertEqual(SJ.zarojel_hibak(t), [], t)
+        # (b) a lánc utáni valódi páratlan „)” hiba marad
         t = 'שָׁלְטָן (K^§ 61. 3, Belsp, a)) főnév Dan 7:6) tovább'
         self.assertTrue(SJ.zarojel_hibak(t))
 
