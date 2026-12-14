@@ -1,11 +1,10 @@
-"""A szótő szerinti alsor-szavazás (DT-F241h7451, `konfig.HEBER_SZOTO_ALSOR`) várható hatása a lapok héber glosszáira,
+"""A lapi szótári alak szerinti alsor (DT-F241h7451, `konfig.HEBER_SZOTO_ALSOR`) várható hatása a lapok héber glosszáira,
 lapgenerálás nélkül.
 
     python eszkozok/token_alsor_meres.py                 # a küszöböt elérő lapok (adat/lap_kuszob.tsv)
     python eszkozok/token_alsor_meres.py HAMART-001 ...  # a megnevezett motívumok
 
-Motívumonként és héber Strongonként: a régi (B15 fősor) és az új magyar glossza; a leképezett Strongoknál a szótő szerinti
-szavazat. Csak olvas.
+Motívumonként és héber Strongonként: a régi (B15 fősor) és az új magyar glossza; a leképezett Strongoknál a lapi lemma. Csak olvas.
 """
 import os
 import sys
@@ -46,7 +45,8 @@ def meres(motivum_kod):
     motivum = MotivumId(motivum_kod)
     sorok = bemenet.b03_elofordulasok(b, motivum)
     karoli = bemenet.b07_karoli(b)
-    versek = [v.kod for s in sorok for v in karoli.versek(s.igehely)]
+    vers_objektumok = tuple(dict.fromkeys(v for s in sorok for v in karoli.versek(s.igehely)))
+    versek = [v.kod for v in vers_objektumok]
     strongok = []
     for s in sorok:
         for st in s.strongok:
@@ -54,7 +54,6 @@ def meres(motivum_kod):
                 strongok.append(st)
     regi = motivum_be.rovid_jelentes(b)
     uj = motivum_be.rovid_jelentes_motivumra(b, motivum)
-    tahot = szavak.b08_tahot(b)
     leképezett = {kod for kod, _szoto in konfig.HEBER_SZOTO_ALSOR}
     valtozott = 0
     print('## %s (versek: %d, héber Strong: %d)' % (motivum_kod, len(set(versek)), len(strongok)))
@@ -63,8 +62,8 @@ def meres(motivum_kod):
         valtozott += r != u
         szavazat = ''
         if st.kod in leképezett:
-            szavazat = ' | szótő-szavazat: %s' % ', '.join(
-                '%s=%d' % (szo, db) for szo, db in sorted(tahot.szoto_szamlalo(versek, st.kod).items()))
+            szotari = szavak.kiejtes(b).szotari(st, vers_objektumok)
+            szavazat = ' | lapi lemma: %s' % (szotari.alak.ertek if szotari is not None else '-')
         print('  %s %s: %s -> %s%s' % ('VÁLTOZIK' if r != u else 'változatlan', st.kod, r, u, szavazat))
     return valtozott
 

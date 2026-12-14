@@ -50,6 +50,11 @@ def szoto_kulcs(szo):
     return _heber_kulcs(szo)
 
 
+def elso_lemma(lemma):
+    """A szótári alak első lemmája (a szótár több alakot `,`-vel választ el), szóköz nélkül."""
+    return lemma.split(_LEMMA_VALASZTO)[0].strip()
+
+
 class Szo:
     """Egy szó a versben: a ragozott alak és a kiejtése, idézhető forrásszövegként."""
     __slots__ = ('strong', 'alak', 'kiejtes')
@@ -83,16 +88,6 @@ class _Szoveg:
                         ki.setdefault(vers, []).append(s[4])
             self._glosszak[strong_kod] = {v: tuple(g) for v, g in ki.items()}
         return self._glosszak[strong_kod]
-
-    def szoto_szamlalo(self, versek, strong_kod):
-        """A szó tokenjeinek száma szótövenként ({összevetési kulcs: db}) a megadott versekben (a vers egyszer számít)."""
-        ki = {}
-        for vers in dict.fromkeys(versek):
-            for s in self._versenkent.get(vers, ()):
-                if s[0] == strong_kod and s[3]:
-                    kulcs = _heber_kulcs(s[3])
-                    ki[kulcs] = ki.get(kulcs, 0) + 1
-        return ki
 
     def tovek(self, versek, strong_kod):
         """A szó szótövei a megadott versekben (összevetési kulcsként)."""

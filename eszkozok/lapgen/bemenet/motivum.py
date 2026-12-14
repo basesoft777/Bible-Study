@@ -11,7 +11,6 @@ jön (a forrás nézete).
 """
 import fnmatch
 import re
-from collections import Counter
 
 from lapgen import konfig
 from lapgen.bemenet import szavak
@@ -154,8 +153,8 @@ class RovidJelentes:
     """A szavak rövid jelentése egy úton (GK-16): héberül a héber glosszatábla fő sora, görögül a fordítástábla
     rövid glosszája; magyar híján a forrás angol szava áll, kimondott hiányként.
 
-    Motívumra szűkítve (`motivumra`) a `konfig.HEBER_SZOTO_ALSOR` Strongjainál a héber szó jelentése a motívum versein
-    álló tokenek szótöve szerinti alsor többsége (DT-F241h7451); döntetlennél és szavazat nélkül a fősor marad."""
+    Motívumra szűkítve (`motivumra`) a `konfig.HEBER_SZOTO_ALSOR` Strongjainál a héber szó jelentése a lapon álló
+    szótári alakot követi (DT-F241h7451); a leképezetlen alaknál a fősor marad."""
 
     def __init__(self, b, heber, forditasok, angol, versek=None):
         self._b, self._heber, self._forditasok, self._angol = b, heber, forditasok, angol
@@ -163,23 +162,21 @@ class RovidJelentes:
         self._versek = versek
 
     def motivumra(self, versek):
-        """Ugyanez a szolgáltatás a motívum versei szerinti tokenalsorral (`versek`: a motívum versei, Igehely-ek)."""
+        """Ugyanez a szolgáltatás a motívum versei szerinti tokenalsorral (`versek`: a motívum versei, Igehely-ek, ahogy a szótári alak választása várja)."""
         return RovidJelentes(self._b, self._heber, self._forditasok, self._angol,
-                             tuple(dict.fromkeys(v.kod for v in versek)))
+                             tuple(dict.fromkeys(versek)))
 
     def _szoto_alsor(self, strong):
-        """A héber szó tokenjeinek szótő szerinti többségi alsora (entry_id), ha eltér a fősortól; különben None."""
-        leképezés = {szoto: entry for (kod, szoto), entry in konfig.HEBER_SZOTO_ALSOR.items() if kod == strong.kod}
-        if not leképezés:
+        """A `konfig.HEBER_SZOTO_ALSOR` szerinti alsor (entry_id), ha a lapon álló szótári alak (GK-13, ugyanaz az út, mint a
+        szócikkfejé) a leképezésben van; különben None (a fősor)."""
+        lekepezes = {szavak.szoto_kulcs(szoto): entry for (kod, szoto), entry in konfig.HEBER_SZOTO_ALSOR.items()
+                     if kod == strong.kod}
+        if not lekepezes:
             return None
-        leképezés = {szavak.szoto_kulcs(szoto): entry for szoto, entry in leképezés.items()}
-        szavazat = Counter()
-        for szoto, db in szavak.b08_tahot(self._b).szoto_szamlalo(self._versek, strong.kod).items():
-            szavazat[leképezés.get(szoto)] += db       # a leképezetlen szótő (None) a fősorra szavaz
-        elso = szavazat.most_common(2)
-        if not elso or elso[0][0] is None or (len(elso) > 1 and elso[0][1] == elso[1][1]):
+        szotari = szavak.kiejtes(self._b).szotari(strong, self._versek)
+        if szotari is None:
             return None
-        return elso[0][0]
+        return lekepezes.get(szavak.szoto_kulcs(szavak.elso_lemma(szotari.alak.ertek)))
 
     def jelentes(self, strong):
         """A szó rövid jelentése (`Rovid`): a magyar szöveg, vagy az angol eredeti, vagy egyik sem."""

@@ -114,10 +114,11 @@ LXX_HID_RESZLEGES = 0.34  # ettől az aránytól „részleges”, alatta „gye
 # A fordítástábla kulcsai a szótári pontokhoz
 SZOTAR_ROVID = 'rovid_szotar'          # a rövid jelentés (héber glosszatábla, illetve a görög rövid szótár)
 MEZO_ROVID_JELENTES = 'rovid_jelentes'
-# DT-F241h7451: a héber szó lapi rövid jelentése a motívum versein álló tokenek szótöve szerinti alsor többsége. Egyetlen,
-# szűk leképezés: (Strong, szótő) -> a B15 alsor entry_id-ja; a felsorolatlan szótő a fősorra szavaz (H7451: a רָעָה a
-# H7451C fősor), döntetlennél és szavazat nélkül a fősor marad; más Strongra a mai út érvényes. Az összevetés NFC-ben,
-# a kantillációs jelek és a meteg nélkül, a pontozással (szavak.szoto_kulcs). A bővítés ennek a leképezésnek a bővítése.
+# DT-F241h7451: a héber szó lapi rövid jelentése a lapon álló szótári alakot követi („a glossza a lapon álló szótári alakot
+# követi”). Egyetlen, szűk leképezés: (Strong, szótári alak) -> a B15 alsor entry_id-ja. A lapi szótári alak ugyanaz, mint a
+# szócikkfejé (szavak.Kiejtes.szotari, GK-13: a motívum versei szerinti változat); a leképezésben nem álló alaknál (H7451:
+# a רָעָה) a B15 fősora marad; más Strongra a mai út érvényes. Az összevetés NFC-ben, a kantillációs jelek és a meteg
+# nélkül (szavak.szoto_kulcs). A bővítés ennek a leképezésnek a bővítése.
 HEBER_SZOTO_ALSOR = {('H7451', 'רַע'): 'H7451H'}
 SZOTAR_TW = 'tW_szocikkek'
 TW_CIM_KULCS = 'cim'
