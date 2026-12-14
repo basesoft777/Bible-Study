@@ -329,5 +329,113 @@ class KivetelTeszt(unittest.TestCase):
         self.assertEqual(int([s for s in ki if s.strip()][-1]), int([s for s in ki if s.startswith('BDB-ZAROJEL: ')][0].rsplit(' ', 1)[1]))
 
 
+class FutamTeszt(unittest.TestCase):
+    """F241 T1 (THAYER-FORRAS-OCR `futam` részmérés): a magyar szöveg ≥2 egységes héber futama, amely betűre egyezik a nyers
+    angol szakasz futamával (a vizuális sorrend megmaradt); palindrom kimarad; a fordított pár próba a nyers sorrendű futamot
+    kihagyja. A `futam` nélküli régi kóddal a `heber_nyers_sorrendu_futamok` hiányzik."""
+    NYERS = '(נִצַּב עָמַד קוּם, a Septuaginta)'
+
+    def test_nyers_sorrendu_futam_talalat(self):
+        hu = '(נִצַּב עָמַד קוּם, a Septuaginta helyett)'
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok(hu, self.NYERS), ['נצב עמד קום'])
+
+    def test_javitott_sorrend_nem_talalat(self):
+        hu = '(קוּם עָמַד נִצַּב, a Septuaginta helyett)'
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok(hu, self.NYERS), [])
+
+    def test_palindrom_futam_kimarad(self):
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('(יוֹם יוֹם)', '(יוֹם יוֹם)'), [])
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('(פ עַל פ)', '(פ עַל פ)'), [])
+
+    def test_egyetlen_szo_es_nem_szokozos_hatar_nem_futam(self):
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('נִצַּב', 'נִצַּב'), [])
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('נִצַּב, עָמַד', 'נִצַּב, עָמַד'), [])
+        self.assertEqual([len(f) for f in FS.heber_futamok('נִצַּב, עָמַד קוּם')], [1, 2])
+
+    def test_maqafos_egyseg_egy_egyseg(self):
+        f = FS.heber_futamok('עַל־פִּי יָקוּם')
+        self.assertEqual(len(f), 1)
+        self.assertEqual(FS.futam_alak(f[0]), 'על־פי יקום')
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('עַל־פִּי יָקוּם', 'עַל־פִּי יָקוּם'), ['על־פי יקום'])
+
+    def test_forditott_par_a_szamolt_futamon_kihagyva(self):
+        parok = {('יקום', 'על')}
+        hu = 'עַל־פִּי יָקוּם'
+        self.assertEqual(FS.heber_forditott_parok(hu, parok), [('פי', 'יקום')])
+        self.assertEqual(FS.heber_forditott_parok(hu, parok, frozenset({'על־פי יקום'})), [])
+
+    def test_nyers_angol_betu_ocr_javitasa_a_futamhoz(self):
+        # G0918: a B78 a magyarban `טָלְמַי`-t `תַּלְמַי`-ra javította; a nyers angol ugyanezzel javítva egyezik
+        jav = {('Thayer', 'G0918', 'sz2'): [('טָלְמַי', 'תַּלְמַי')]}
+        angol = '(טָלְמַי בַּר son of Tolmai)'
+        javitott = FS.angol_betujavitott(jav, ('G0918', 'sz2'), angol)
+        self.assertEqual(FS.heber_nyers_sorrendu_futamok('(תַּלְמַי בַּר Tolmai fia)', javitott), ['תלמי בר'])
+        # többszavas (sorrendfordító) csere nem kerül át
+        jav2 = {('Thayer', 'G0001', 'sz2'): [('אִישׁ נָבִיא', 'נָבִיא אִישׁ')]}
+        self.assertEqual(FS.angol_betujavitott(jav2, ('G0001', 'sz2'), '(אִישׁ נָבִיא)'), '(אִישׁ נָבִיא)')
+
+    def test_talalat_kulcsa(self):
+        self.assertEqual(FS.thayer_ocr_kulcs('G3474 sz2: ismeretlen מורום'), 'G3474|sz2|מורום')
+        self.assertEqual(FS.thayer_ocr_kulcs('G1909 sz41: futam פ על ברית כרת'), 'G1909|sz41|פ על ברית כרת')
+        self.assertEqual(FS.thayer_ocr_kulcs('G2476 sz6: fordított נצב עמד'), 'G2476|sz6|נצב עמד')
+
+
+class OcrItteletTeszt(unittest.TestCase):
+    """F241 T2 (`adat/thayer_ocr_itelet.tsv`, SEMA 2.100): szigorú fejléc és mezők; a `nem_hiba` kiveszi a találatot, a
+    `nem_eldontheto` a nyitott sorba kerül. A tábla nélküli régi kóddal a `thayer_ocr_itelet` hiányzik."""
+    FEJ = '\t'.join(FS.OCR_ITELET_FEJLEC)
+    JO = 'G0001|sz2|אבג\tnem_hiba\taramai_targumi\tindok\tDT-F241to\tmanual'
+
+    def _tabla(self, szoveg):
+        import tempfile
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'adat'))
+        with open(os.path.join(d, 'adat', 'thayer_ocr_itelet.tsv'), 'w', encoding='utf-8', newline='') as f:
+            f.write(szoveg)
+        return d
+
+    def test_ervenyes_tabla(self):
+        d = self._tabla('# megjegyzés\n%s\n%s\nG0002|sz3|דהו\tnem_eldontheto\tnincs\ti\tDT-F241to\tscope=x | forras=y | ts=z\n' % (self.FEJ, self.JO))
+        self.assertEqual(FS.thayer_ocr_itelet(d), {'G0001|sz2|אבג': ('nem_hiba', 'aramai_targumi'),
+                                                    'G0002|sz3|דהו': ('nem_eldontheto', 'nincs')})
+
+    def test_hianyzo_tabla_ures(self):
+        self.assertEqual(FS.thayer_ocr_itelet(os.path.join(GYOKER, 'nincs_ilyen')), {})
+
+    def test_hibas_tabla_hibat_dob(self):
+        rossz = [
+            self.FEJ.replace('osztaly', 'osztály') + '\n' + self.JO + '\n',
+            self.FEJ + '\n' + self.JO + '\textra\n',
+            self.FEJ + '\n' + self.JO.replace('G0001', 'G001') + '\n',
+            self.FEJ + '\n' + self.JO.replace('nem_hiba', 'talán') + '\n',
+            self.FEJ + '\n' + self.JO.replace('aramai_targumi', 'valami') + '\n',
+            self.FEJ + '\n' + self.JO.replace('aramai_targumi', 'nincs') + '\n',
+            self.FEJ + '\n' + self.JO.replace('indok', ' ') + '\n',
+            self.FEJ + '\n' + self.JO.replace('manual', 'egyéb') + '\n',
+            self.FEJ + '\n' + self.JO + '\n' + self.JO + '\n',
+        ]
+        for sz in rossz:
+            with self.assertRaises(ValueError, msg=sz):
+                FS.thayer_ocr_itelet(self._tabla(sz))
+
+    def test_valos_tabla_betoltheto_es_az_alpozitiv_kiesik(self):
+        t = FS.thayer_ocr_itelet(GYOKER)
+        self.assertEqual(t['G3474|sz2|מורום'][0], 'nem_eldontheto')
+        self.assertEqual(t['G4469|sz2|ריקא'], ('nem_hiba', 'aramai_targumi'))
+        self.assertIn('G3474 sz2: ismeretlen מורום', FS.nyitott_thayer_forras_ocr(GYOKER))
+        self.assertNotIn('G4469 sz2: ismeretlen ריקא', FS.ok_thayer_forras_ocr(GYOKER))
+        self.assertIn('THAYER-FORRAS-OCR', FS.NYITOTT)
+
+    def test_valos_adat_a_negy_betu_ocr_javitva_es_nincs_itelet_nelkuli_ismeretlen(self):
+        ki = FS.ok_thayer_forras_ocr(GYOKER)
+        for k in ('G3522 sz2: ismeretlen צון', 'G5310 sz4: ismeretlen אליון', 'G0603 sz2: ismeretlen התהולל',
+                  'G0918 sz2: ismeretlen טלמי'):
+            self.assertNotIn(k, ki)
+        self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
+        # a `futam` részmérés látja a nyers sorrendben maradt futamokat (G2476 sz6, G1909 sz41)
+        self.assertIn('G2476 sz6: futam נצב עמד קום', ki)
+        self.assertIn('G1909 sz41: futam פ על ברית כרת', ki)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
