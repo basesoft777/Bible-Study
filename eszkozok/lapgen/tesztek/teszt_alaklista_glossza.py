@@ -298,11 +298,45 @@ class PontcimLapiMeres(unittest.TestCase):
         self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False, ('BDB7254', 'Qal/-/-')), 'szűkös, szorongatott, szorult helyzetben van')
         self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'köt vagy felköt, a dagasztóteknőkről')
         hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
-        self.assertIsNone(KL._kibontott_cim('Niph`al', hu, False, ('BDB1713', "Niph'al/-/-")))
+        self.assertIsNone(KL._kibontott_cim('Niph`al', hu, False, ('BDB1713', "Niph'al/-/-")))   # a közös utószűrő viszi el (kivétel nélkül)
         self.assertEqual(KL._kibontott_cim('4', '4 talán', False, ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
         # a kivétel csak a BDB-re szól, a kézi címkét nem írja felül
         self.assertEqual(KL._szakasz_glossza('Qal', 'kézi címke', hu, False, ('BDB7254', 'Qal/-/-')),
                          KL._szakasz_glossza('Qal', 'kézi címke', hu, False))
+
+    # 2. javítókör (a független ellenőr K1, K3, K4 lelete; DT-F241pb)
+    def test_rol_felsorolas_elso_alanya(self):    # H1438/7, H0622/3: a következő tag is „-ról” → a farok elmarad
+        hu = 'Niph`al perfectum נִגְדַּע Ám 3:14; — levágatik, oltárszarvakról 3:14, bálványokról Ez 6:6 (|| נשׁבר)'
+        self.assertEqual(KL._rol_felsorolas_le('levágatik, oltárszarvakról', hu), 'levágatik')
+        hu = '— összegyűjtetni, emberekről Ézs 24:22; Hós 10:10, Ez 38:12; zsákmányról Ézs 33:4; vagyonról Zak 14:14.'
+        self.assertEqual(KL._rol_felsorolas_le('összegyűjtetni, emberekről', hu), 'összegyűjtetni')
+
+    def test_rol_egyetlen_vagy_megszorito_marad(self):    # H1468/3, H5545/3, H3885/12
+        hu = '— elmúlni, az idősek életéről, Zsolt 90:10 חִישׁ גָּז; tranzitív átvinni, alany a szél, tárgy a fürjek a tengerről, 4Móz 11:31'
+        self.assertEqual(KL._rol_felsorolas_le('elmúlni, az idősek életéről', hu), 'elmúlni, az idősek életéről')
+        hu = '— megbocsátani, kegyelmezni, mindig Istenről: absolute 4Móz 14:20; לְ-val a bűnről 2Móz 34:9'
+        self.assertEqual(KL._rol_felsorolas_le('megbocsátani, kegyelmezni, mindig Istenről', hu),
+                         'megbocsátani, kegyelmezni, mindig Istenről')
+        hu = 'Hithpalpel imperfectum יִתְלֹנָ֑ן Jób 39:28 lakik, megmarad, a sasról; átvitt értelemben שַׁדַּי בְּצֵל Zsolt 91:1 arról, aki bízik'
+        self.assertEqual(KL._rol_felsorolas_le('lakik, megmarad, a sasról', hu), 'lakik, megmarad, a sasról')
+
+    def test_kibontott_cim_utoszuro(self):    # K3: a kibontott cím a jelentések rendjével azonos utószűrőn megy át
+        self.assertIsNone(KL._bdb_utoszuro('a városnak 100 marad', 'Qal — a városnak 100 marad Ámós 5:3'))
+        self.assertEqual(KL._bdb_utoszuro('élelemnek leölik (alany állat)', 'Niph`al — élelemnek leölik (alany állat) 1Kir 1:9'),
+                         'élelemnek leölik')
+
+    def test_token_glossza_a_kibontott_lanccal(self):    # K1: a 2. tábla token-jelentése a kivételt és az utószűrőt is látja
+        self.assertEqual(KL.szakasz_token_glossza('4', '', '4 talán', ('BDB8443', '-/4/-')), 'talán a kőbányák mint tulajdonnév, helynév')
+        hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
+        self.assertIsNone(KL.szakasz_token_glossza('Niph`al', '', hu, ('BDB1713', "Niph'al/-/-")))
+
+    def test_fej_kivetel(self):    # K1: H3227 fej-glossza (versfordítás) → a régi üres
+        from lapgen.bemenet import gerinc as GB
+        self.assertIsNone(GB.fej_glossza_szocikk('BDB3571', 'יָכִין 1Kir 7:21: a jobbon lévőnek neve Jákin volt — 2'))
+        self.assertEqual(GB.fej_glossza_szocikk('BDB0', 'fej: ház, otthon — 1'), GB._fej_glossza('fej: ház, otthon — 1'))
+
+    def test_l_utalas_nem_szakaszbetu(self):    # code-review 2.: „— l. még …” nem ad glosszát
+        self.assertIsNone(K.gondolatjel_utani_glossza('Qal perfectum שָׁאַל 1Sám 1:20; — l. még lent'))
 
 if __name__ == '__main__':
     unittest.main()

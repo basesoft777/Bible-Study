@@ -159,7 +159,7 @@ def _zarojelben_van(szoveg, poz):
 # olyan elemnél ér véget, amely már nem a magyar meghatározás: írásjel (`; ( . : [`), kettős csillag, ` = `, újabb
 # gondolatjel, `+`, héber betű, számjegy vagy igehely (könyvrövidítés + szám). A kivágott jelölt záró csonka tagja
 # (vonatkozó névmás, „rendszerint …”, „abszolút használatban”, „a személy tárgyesetét +”) vesszőnél elmarad.
-_GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*(?=[a-záéíóöőúüű]|-[a-záéíóöőúüű])')
+_GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|(?!l\.)[a-z]\.)\s+)*(?=[a-záéíóöőúüű]|-[a-záéíóöőúüű])')   # az „l.” (lásd) utalás, nem szakaszbetű (code-review 2.: „— l. még …” → „még”)
 _GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d\u0590-\ufb4f])|\s[—–]\s|\s\+|[\u0590-\ufb4f]|\d|'
                      r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
 _GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'főleg', 'többnyire', 'tárgya',
