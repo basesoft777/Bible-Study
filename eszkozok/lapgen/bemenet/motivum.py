@@ -319,7 +319,17 @@ def _forrassor_bemenetei(b, sor, utvonalak):
     lekérdezés szkriptje) és az archívumfájl (`konfig.KEZI_FORRAS_KOD_KITERJESZTES`, `KEZI_FORRAS_ARCHIVUM`) nem
     adatforrás. Más, a jegyzékben nem álló fájl BemenetHiba: a
     forrássor nem hivatkozhat a lapon meg nem nevezhető adatra (GK-06, GK-07), kivéve, ha a fájlnak névtábla-sora van
-    (`kezi_forrasfajl`: a szerző lekérdezése olvasta, a generátor nem)."""
+    (`kezi_forrasfajl`: a szerző lekérdezése olvasta, a generátor nem). A rövid LXX-útvonal kiegészítése az értékek
+    osztályozása előtt történik, és a (kiegészítés után) betűre a jegyzék egy kulcsával (a glob-mintakulcsot is
+    beleértve) egyező érték fájl, az adott B-azonosítóra; a puszta könyvtár és a jegyzékben nem álló glob BemenetHiba."""
+    elotagok = [ut[:ut.index('/' + konfig.KEZI_FORRAS_LXX_ROVID) + 1] for ut in utvonalak
+                if '/' + konfig.KEZI_FORRAS_LXX_ROVID in ut]   # a jegyzék útvonalának előtagja (nem kódba írt)
+
+    def lxx_elotag(token):
+        if elotagok and token.startswith(konfig.KEZI_FORRAS_LXX_ROVID):
+            return elotagok[0] + token
+        return token
+
     nev_szerint = {}
     for ut, b_id in utvonalak.items():
         if '*' not in ut:
@@ -332,7 +342,8 @@ def _forrassor_bemenetei(b, sor, utvonalak):
         while _PROV_ZAROJEL_RX.search(ertek):          # a zárójeles megjegyzés (a beágyazott is) nem forrás
             ertek = _PROV_ZAROJEL_RX.sub('', ertek)
         tokenek = [t.strip() for t in _PROV_ELVALASZTO_RX.split(ertek) if t.strip()]
-        fajlok = [t for t in tokenek if _FAJLNEV_RX.match(t)]
+        tokenek = [lxx_elotag(t) for t in tokenek]      # B47: a rövid LXX-útvonal kiegészítése az osztályozás ELŐTT
+        fajlok = [t for t in tokenek if _FAJLNEV_RX.match(t) or t in utvonalak]   # a jegyzék glob-kulcsa is fájl (betűre)
         for token in tokenek:
             if token in fajlok or token in konfig.KEZI_FORRAS_OLVASASI_MOD:
                 continue
@@ -343,11 +354,6 @@ def _forrassor_bemenetei(b, sor, utvonalak):
         for token in fajlok:
             if token.endswith(konfig.KEZI_FORRAS_KOD_KITERJESZTES) or token.startswith(konfig.KEZI_FORRAS_ARCHIVUM):
                 continue
-            if token.startswith(konfig.KEZI_FORRAS_LXX_ROVID):   # B47: a lekérdező rövid LXX-útvonala a teljes alakkal azonos
-                elotagok = [ut[:ut.index('/' + konfig.KEZI_FORRAS_LXX_ROVID) + 1] for ut in utvonalak
-                            if '/' + konfig.KEZI_FORRAS_LXX_ROVID in ut]   # a jegyzék útvonalának előtagja (nem kódba írt)
-                if elotagok:
-                    token = elotagok[0] + token
             if token in utvonalak:
                 jeloltek = {utvonalak[token]}
             else:

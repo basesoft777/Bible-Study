@@ -99,7 +99,7 @@ class Bontas(unittest.TestCase):
         (a beágyazott is) kiesik; a záró csillag nem tapad az utolsó fájlnévhez; a beolvasás módja nem fájl."""
         b = bemenet.Bemenet(kozos.GYOKER)
         ut = motivum_be._jegyzek_utvonalak(b)
-        for rossz in ('scope=x | forras=konkordancia/LXX_OS/*.tsv | ts=1', 'scope=x | forras=adat/karoli_strong | ts=1',
+        for rossz in ('scope=x | forras=konkordancia/LXX_OS/*.txt | ts=1', 'scope=x | forras=adat/karoli_strong | ts=1',
                       'scope=x | forras=egy szabad mondat | ts=1'):
             with self.assertRaises(bemenet.BemenetHiba, msg=rossz):
                 motivum_be._forrassor_bemenetei(b, rossz, ut)
@@ -121,6 +121,20 @@ class Bontas(unittest.TestCase):
         self.assertEqual(motivum_be._forrassor_bemenetei(
             b, 'scope=x | forras=LXX_OS/Gen.tsv+konkordancia/LXX_OS/Ex.tsv | ts=1', ut), teljes)
         for rossz in ('scope=x | forras=LXX_OS/ | ts=1', 'scope=x | forras=LXX_OS | ts=1'):
+            with self.assertRaises(bemenet.BemenetHiba, msg=rossz):
+                motivum_be._forrassor_bemenetei(b, rossz, ut)
+
+    def test_b47_lxx_glob_a_jegyzek_kulcsa(self):
+        """A kiegészítés után a jegyzék glob-kulcsával betűre egyező érték (`LXX_OS/*.tsv`) fájl, a B35 bemenete; a puszta
+        könyvtár és a jegyzékben nem álló glob (`LXX_OS/*.txt`) továbbra is BemenetHiba."""
+        b = bemenet.Bemenet(kozos.GYOKER)
+        ut = motivum_be._jegyzek_utvonalak(b)
+        self.assertEqual(motivum_be._forrassor_bemenetei(b, 'scope=x | forras=LXX_OS/*.tsv | ts=1', ut), [(True, 'B35')])
+        self.assertEqual(motivum_be._forrassor_bemenetei(
+            b, 'scope=x | forras=TAHOT_kivonat.tsv+LXX_OS/*.tsv (naplok/F123_ALVIL2_lxx_hid.py) | ts=1', ut),
+            [(True, 'B08'), (True, 'B35')])
+        for rossz in ('scope=x | forras=LXX_OS/ | ts=1', 'scope=x | forras=LXX_OS/*.txt | ts=1',
+                      'scope=x | forras=konkordancia/LXX_OS/*.txt | ts=1'):
             with self.assertRaises(bemenet.BemenetHiba, msg=rossz):
                 motivum_be._forrassor_bemenetei(b, rossz, ut)
 

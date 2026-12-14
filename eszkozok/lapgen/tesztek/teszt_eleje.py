@@ -150,6 +150,32 @@ class Kivonat(unittest.TestCase):
                               forras).group(1).strip('\n')
             self.assertEqual('\n'.join(s.kezi.ertek if s.kezi is not None else '' for s in res.sorok), torzs)
 
+    def _kivonat_sorokkal(self, sorok):
+        from unittest import mock
+        b = bemenet.Bemenet(kozos.GYOKER)
+        res = motivum_be.Res(SZ.RES_KIVONAT, sorok)
+
+        class _K:
+            pass
+        k = _K()
+        k.b, k.motivum = b, MotivumId(HAMART)
+        with mock.patch.object(motivum_be, 'kezi_res', return_value=res):
+            return b, SZ.szamit_kivonat(k)
+
+    def test_belso_sor_kimarad_a_kivonatbol(self):
+        """A belső sor (pl. egysoros `【NAPLO …】`) kimarad; nem marad dupla vagy szélső üres sor; a kézi forrássor
+        BemenetHiba; ha csak belső sor van, nincs kézi Kivonat."""
+        b = bemenet.Bemenet(kozos.GYOKER)
+        R = motivum_be.ResSor
+        p = lambda t: R(kezi=b.kezi('B47', SZ.RES_KIVONAT, t))
+        _, kiv = self._kivonat_sorokkal([R(belso=True), R(), p('egy'), R(), R(belso=True), R(), p('ketto'), R(),
+                                         R(belso=True)])
+        self.assertEqual([None if s is None else kiiras(s).szoveg for s in kiv.sorok], ['egy', None, 'ketto'])
+        with self.assertRaises(bemenet.BemenetHiba):
+            self._kivonat_sorokkal([p('egy'), R(eredeti=b.belso('B47', 'kezi_forrassor', '*Proveniencia: x*'))])
+        with self.assertRaises(bemenet.BemenetHiba):
+            self._kivonat_sorokkal([R(belso=True), R()])
+
     def test_ismeretlen_res_nincs(self):
         """A jegyzékben nem álló rés: None (az opcionális rés hiányát a hívó mondja ki)."""
         self.assertIsNone(motivum_be.kezi_res(bemenet.Bemenet(kozos.GYOKER), MotivumId(HAMART), 'nincs_ilyen_res'))

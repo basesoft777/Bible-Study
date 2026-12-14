@@ -49,10 +49,21 @@ def szamit_kivonat(korny):
     if res is None or not res.sorok:
         raise BemenetHiba('B47: a(z) %s motívumnak nincs kézi Kivonata (a rés kötelező)' % korny.motivum.kod)
     for s in res.sorok:
-        if s.eredeti is not None or s.belso:
-            raise BemenetHiba('B47: a(z) %s Kivonatában kézi forrássor vagy belső jelölő áll (a Kivonat próza)'
-                              % korny.motivum.kod)
-    return Kivonat(tuple(proza(s.kezi) if s.kezi is not None else None for s in res.sorok))
+        if s.eredeti is not None:
+            raise BemenetHiba('B47: a(z) %s Kivonatában kézi forrássor áll (a Kivonat próza)' % korny.motivum.kod)
+    sorok = []
+    for s in res.sorok:
+        if s.belso:                   # a kiadható nézetből kimaradó belső sor (pl. `【NAPLO …】`) nem a Kivonat része
+            continue
+        elem = proza(s.kezi) if s.kezi is not None else None
+        if elem is None and (not sorok or sorok[-1] is None):
+            continue                  # nincs szélső és nincs dupla üres sor
+        sorok.append(elem)
+    while sorok and sorok[-1] is None:
+        sorok.pop()
+    if not sorok:
+        raise BemenetHiba('B47: a(z) %s motívumnak nincs kézi Kivonata (a rés kötelező)' % korny.motivum.kod)
+    return Kivonat(tuple(sorok))
 
 
 @dataclass(frozen=True)
