@@ -417,3 +417,103 @@ _IZOLAL_RE = re.compile(r'(?<=[%s%s׳״])(?=(?:[\s,;:()\[\].*_=–—-]|<[^>]*>)
 def izolal(szoveg):
     """LRM a héber futam után, ha utána szám következik (idempotens: a már ott álló LRM után nem tesz újat)."""
     return _IZOLAL_RE.sub(LRM, szoveg or '')
+
+
+# ---------------------------------------------------------------- a zárójelek felismerése (a `lapgen.bemenet.szotar_javitas` innen veszi)
+# A BDB arámi szócikkeinek nyelvtani utalása (Kautzsch, Marti: „K^§ 57 b) 7))”, „[בִּאישׁ K^§ 11, 8b)]”) a pontot
+# és az alpontot egyoldalú „)”-lel jelöli; ez nem zárójel (F241-D20, BDB-ZAROJEL (d)). Csak ezekben a láncokban:
+# a Gesenius-, Driver-, Stade-, Olshausen-utalás („Ges^§ 67v)”, „Dr^§ 141, 142)”) „)”-je valódi zárójel.
+# A láncban a „Beisp.” és OCR-alakja, a „Belsp.”/„Belsp,” (H7985) egyaránt jel.
+_UTALAS_LANC_ELEJE = re.compile(r'(?:\b[KM][\^:]|\?\^|\()\s*$')
+_UTALAS_LANC = re.compile(r'^(?:[\s\d,.;:)§]|\b\d*[a-zα-ω]\b|Be[il]sp[.,]|Anm\.)*$')
+_UTALAS_BETUJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{0,3}[a-zα-ω]$')
+_UTALAS_SZAMJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{1,3}$')
+_UTALAS_UTANA = re.compile(r'\s?(?:\)|\d{0,3}[a-zα-ω]\))')
+_UTALAS_LANC_HOSSZ = 40
+
+
+def utalasjelek(szoveg):
+    """A „)” pozíciói, amelyek a Kautzsch/Marti-utalás pont- vagy alpontjelei: betűjel („b)”, „8b)”, „β)”), vagy
+    szám, amelyet újabb „)” vagy betűjel követ („7))”, „1) a)”); a jel a „K^§”/„M^§” (vagy „(§”) óta álló,
+    csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”/„Belsp.”-ből (a „Belsp” a „Beisp.” OCR-alakja) és „Anm.”-ből álló láncban áll."""
+    t = szoveg or ''
+    ki = []
+    for i, c in enumerate(t):
+        if c != ')':
+            continue
+        elotte = t[max(0, i - 6):i]
+        if not (_UTALAS_BETUJEL.search(elotte) or (_UTALAS_SZAMJEL.search(elotte) and _UTALAS_UTANA.match(t, i + 1))):
+            continue
+        p = t.rfind('§', 0, i)
+        if p < 0 or i - p > _UTALAS_LANC_HOSSZ or not _UTALAS_LANC.match(t[p + 1:i]):
+            continue
+        eleje = p
+        while eleje > 0 and t[eleje - 1] in '§ ':
+            eleje -= 1
+        if _UTALAS_LANC_ELEJE.search(t[max(0, eleje - 4):eleje]):
+            ki.append(i)
+    return ki
+
+
+def zarojel_verem(szoveg, kihagy=frozenset()):
+    verem, ki = [], []
+    for i, c in enumerate(szoveg or ''):
+        if i in kihagy:
+            continue
+        if c == '(':
+            verem.append(i)
+        elif c == ')':
+            if verem:
+                verem.pop()
+            else:
+                ki.append(('zaro', i))
+    return ki + [('nyito', i) for i in verem]
+
+
+# ---------------------------------------------------------------- zárójel-kiegyenlítés a megjelenített szegmensen
+# F241 BDB-ZAROJEL-MEGJELENITES (a szerkesztő, 2026-12-14: „Igen, javítsuk”): a forrás zárójelpárját a szakaszokra bontás
+# szétvághatja (a számláló Strong-szinten egyensúlyt lát, a lapon egy szakasz-szegmens páratlan marad). Egyetlen szabály,
+# okszinten, a jelentést nem változtatva: a pár nélküli „)” elmarad (egy beszúrt „(” a teljes előzményt zárójelessé tenné);
+# a nyitva maradó „(” a szegmens végén záródik (írásjel előtt: a forrásban a zárójeles rész a szegmens végéig tart).
+# A Kautzsch/Marti-utalás egyoldalú „)”-je (`utalasjelek`) nem zárójel: kimarad a párosításból, és érintetlen.
+_LATHATATLAN_RE = re.compile(r'<!--.*?-->|</?[A-Za-z][^<>]*>', re.S)
+_VEG_RE = re.compile(r'[\s.;,:…]*\Z')
+
+
+def _lathato(szoveg):
+    """(a látható szöveg, [a látható karakterek helye az eredetiben]): a HTML-megjegyzés és a címke nem látható."""
+    kep, hely, p = [], [], 0
+    for m in _LATHATATLAN_RE.finditer(szoveg):
+        kep.append(szoveg[p:m.start()])
+        hely.extend(range(p, m.start()))
+        p = m.end()
+    kep.append(szoveg[p:])
+    hely.extend(range(p, len(szoveg)))
+    return ''.join(kep), hely
+
+
+def paratlan_zarojelek(szoveg):
+    """[(fajta, pozíció az eredeti szövegben)] a látható szöveg pár nélküli zárójelére (`zarojel_verem` fajtái: „zaro”,
+    „nyito”); az utalásjeles „)” nem zárójel, a HTML-megjegyzés és -címke nem látható. Üres lista: kiegyenlített."""
+    lat, hely = _lathato(szoveg or '')
+    if '(' not in lat and ')' not in lat:
+        return []
+    return [(f, hely[i]) for f, i in zarojel_verem(lat, frozenset(utalasjelek(lat)))]
+
+
+def zarojel_kiegyenlit(szoveg):
+    """Egy megjelenített szegmens (egy kártya-elem, egy szakasz szövege) zárójeleinek kiegyenlítése: a pár nélküli „)” elmarad,
+    a nyitva maradó „(” helyett „)” kerül a szegmens végére (írásjel — „.”, „;”, „,” — előtt). Idempotens; kiegyenlített
+    szövegen nem változtat."""
+    if not szoveg:
+        return szoveg
+    hibak = paratlan_zarojelek(szoveg)
+    if not hibak:
+        return szoveg
+    torol = {p for f, p in hibak if f == 'zaro'}
+    nyito = sum(1 for f, _p in hibak if f == 'nyito')
+    t = ''.join(c for i, c in enumerate(szoveg) if i not in torol)
+    if nyito:
+        v = _VEG_RE.search(t).start()
+        t = t[:v] + ')' * nyito + t[v:]
+    return t

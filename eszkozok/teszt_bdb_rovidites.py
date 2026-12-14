@@ -314,5 +314,60 @@ class EgyszeriBetoltes(unittest.TestCase):
             BR._SORREND, BR._ATIRAS, BR._ZAROJEL, BR._javitasok_tobb, BR._BETU, BR._betu_szamol = regi
 
 
+class ZarojelKiegyenlit(unittest.TestCase):
+    """F241 BDB-ZAROJEL-MEGJELENITES: a megjelenített szegmens zárójeleinek egyetlen kiegyenlítő szabálya."""
+
+    def test_kiegyenlitett_valtozatlan(self):
+        for t in ('', 'föld (mint anyag) 1Móz 2:7', 'a (b (c)) d', 'nincs zárójel', 'a (b); c (d).'):
+            self.assertEqual(BR.zarojel_kiegyenlit(t), t)
+        self.assertIsNone(BR.zarojel_kiegyenlit(None))
+
+    def test_nyitva_maradt_nyito_a_vegen_zarul(self):
+        self.assertEqual(BR.zarojel_kiegyenlit('szilárd föld (vagy agyagformák'), 'szilárd föld (vagy agyagformák)')
+
+    def test_nyitva_maradt_nyito_irasjel_elott_zarul(self):
+        self.assertEqual(BR.zarojel_kiegyenlit('szilárd föld (vagy agyagformák;'), 'szilárd föld (vagy agyagformák);')
+        self.assertEqual(BR.zarojel_kiegyenlit('a (b, c.  '), 'a (b, c).  ')
+
+    def test_tobb_nyitva_maradt(self):
+        self.assertEqual(BR.zarojel_kiegyenlit('a (b (c'), 'a (b (c))')
+
+    def test_par_nelkuli_zaro_elmarad(self):
+        self.assertEqual(BR.zarojel_kiegyenlit('Ámós 5:12 mint Ézs 1:18), Mik 1:13'), 'Ámós 5:12 mint Ézs 1:18, Mik 1:13')
+        self.assertEqual(BR.zarojel_kiegyenlit('a) b (c) d)'), 'a b (c) d')
+
+    def test_utalasjeles_zaro_erintetlen(self):
+        for t in ('a (K^§ 57 b) 7)) x', '[בִּאישׁ K^§ 11, 8b)] y'):
+            self.assertEqual(BR.zarojel_kiegyenlit(t), t)
+        # az utalásjel mellett álló valódi hiba javul, az utalásjel marad
+        self.assertEqual(BR.zarojel_kiegyenlit('K^§ 57 b) és (y'), 'K^§ 57 b) és (y)')
+
+    def test_html_es_megjegyzes_zarojele_nem_szamit(self):
+        t = '<mark title="a (b">x</mark> <!-- ( --> y'
+        self.assertEqual(BR.zarojel_kiegyenlit(t), t)
+        self.assertEqual(BR.zarojel_kiegyenlit('<span class="a">(x</span> <!-- ) -->'), '<span class="a">(x</span> <!-- ) -->)')
+        self.assertEqual(BR.zarojel_kiegyenlit('x) <b>y</b>'), 'x <b>y</b>')
+        # a nyitó „<” szóköz előtt nem címke
+        self.assertEqual(BR.zarojel_kiegyenlit('< Ar. (x'), '< Ar. (x)')
+
+    def test_idempotens(self):
+        for t in ('a (b', 'a) b', 'a (b (c;', 'K^§ 57 b) 7) (y', 'x'):
+            egyszer = BR.zarojel_kiegyenlit(t)
+            self.assertEqual(BR.zarojel_kiegyenlit(egyszer), egyszer)
+            self.assertEqual(BR.paratlan_zarojelek(egyszer), [])
+
+    def test_paratlan_zarojelek_pozicioi_az_eredetiben(self):
+        t = '<b>x</b> (y'
+        self.assertEqual(BR.paratlan_zarojelek(t), [('nyito', 9)])
+
+    def test_tagolas_szocikkek_kiegyenlit(self):
+        import bdb_tagolas as BT
+        sorok = [{'sorszam': 1, 'utvonal': 'fej', 'jel': '', 'szoveg': 'x', 'bdb_id': 'B1'},
+                 {'sorszam': 2, 'utvonal': '-/1', 'jel': '1', 'szoveg': 'one (two', 'bdb_id': 'B1'}]
+        hu = {2: {'szoveg_hu': 'egy (kettő;', 'kategoria': 'horgonnyal'}}
+        fa, _ = BT.szocikkek(sorok, hu, lambda u: u)
+        self.assertEqual([s[2:4] for s in fa[0]['szakaszok']], [('egy (kettő);', '1 one (two)')])
+
+
 if __name__ == '__main__':
     unittest.main()

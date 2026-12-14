@@ -69,54 +69,9 @@ def nyersjel_talalatok(szoveg):
     return ki
 
 
-# A BDB arámi szócikkeinek nyelvtani utalása (Kautzsch, Marti: „K^§ 57 b) 7))”, „[בִּאישׁ K^§ 11, 8b)]”) a pontot
-# és az alpontot egyoldalú „)”-lel jelöli; ez nem zárójel (F241-D20, BDB-ZAROJEL (d)). Csak ezekben a láncokban:
-# a Gesenius-, Driver-, Stade-, Olshausen-utalás („Ges^§ 67v)”, „Dr^§ 141, 142)”) „)”-je valódi zárójel.
-# A láncban a „Beisp.” és OCR-alakja, a „Belsp.”/„Belsp,” (H7985) egyaránt jel.
-_UTALAS_LANC_ELEJE = re.compile(r'(?:\b[KM][\^:]|\?\^|\()\s*$')
-_UTALAS_LANC = re.compile(r'^(?:[\s\d,.;:)§]|\b\d*[a-zα-ω]\b|Be[il]sp[.,]|Anm\.)*$')
-_UTALAS_BETUJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{0,3}[a-zα-ω]$')
-_UTALAS_SZAMJEL = re.compile(r'(?:^|(?<=[\s,.;:(]))\d{1,3}$')
-_UTALAS_UTANA = re.compile(r'\s?(?:\)|\d{0,3}[a-zα-ω]\))')
-_UTALAS_LANC_HOSSZ = 40
-
-
-def utalasjelek(szoveg):
-    """A „)” pozíciói, amelyek a Kautzsch/Marti-utalás pont- vagy alpontjelei: betűjel („b)”, „8b)”, „β)”), vagy
-    szám, amelyet újabb „)” vagy betűjel követ („7))”, „1) a)”); a jel a „K^§”/„M^§” (vagy „(§”) óta álló,
-    csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”/„Belsp.”-ből (a „Belsp” a „Beisp.” OCR-alakja) és „Anm.”-ből álló láncban áll."""
-    t = szoveg or ''
-    ki = []
-    for i, c in enumerate(t):
-        if c != ')':
-            continue
-        elotte = t[max(0, i - 6):i]
-        if not (_UTALAS_BETUJEL.search(elotte) or (_UTALAS_SZAMJEL.search(elotte) and _UTALAS_UTANA.match(t, i + 1))):
-            continue
-        p = t.rfind('§', 0, i)
-        if p < 0 or i - p > _UTALAS_LANC_HOSSZ or not _UTALAS_LANC.match(t[p + 1:i]):
-            continue
-        eleje = p
-        while eleje > 0 and t[eleje - 1] in '§ ':
-            eleje -= 1
-        if _UTALAS_LANC_ELEJE.search(t[max(0, eleje - 4):eleje]):
-            ki.append(i)
-    return ki
-
-
-def _zarojel_verem(szoveg, kihagy=frozenset()):
-    verem, ki = [], []
-    for i, c in enumerate(szoveg or ''):
-        if i in kihagy:
-            continue
-        if c == '(':
-            verem.append(i)
-        elif c == ')':
-            if verem:
-                verem.pop()
-            else:
-                ki.append(('zaro', i))
-    return ki + [('nyito', i) for i in verem]
+# A Kautzsch/Marti-utalás egyoldalú „)”-jeinek felismerése és a zárójel-párosítás a közös `bdb_rovidites`-ben áll
+# (F241 BDB-ZAROJEL-MEGJELENITES: a megjelenítés és a számlálók ugyanazt használják; egy szabály, egy hely).
+from bdb_rovidites import utalasjelek, zarojel_verem as _zarojel_verem  # noqa: E402,F401
 
 
 def zarojel_hibak(szoveg):

@@ -1152,7 +1152,10 @@ def _bdb_bontas(K):
         hu_sorok = (q.bdb_szakasz_hu_sorok(K.con, forras_strong) or {}) if d['hu'] else {}
         hu = bool(d['hu']) and any(r.get('szoveg_hu') for r in hu_sorok.values())
         cim = next((r['szoveg'] for r in sorok if r.get('utvonal') == 'cim'), '')
-        appar = bdb_tagolas.szeletelo_alak(sorok, hu_sorok, 'hu' if hu else 'en', lambda t: _fej_elemzes(cim, t), _ref_szam)
+        # F241 (BDB-ZAROJEL-MEGJELENITES): a szakasz szövegének zárójelei a megjelenítés előtt kiegyenlítődnek (a lap ugyanezt a
+        # `bdb_tagolas`-on át kapja); a kézi zárójel-javítás (B78/F123) előbb fut, hogy a kiegyenlítés a javított szövegen dolgozzon
+        appar = bdb_tagolas.szeletelo_alak(sorok, hu_sorok, 'hu' if hu else 'en', lambda t: _fej_elemzes(cim, t), _ref_szam,
+                                           javit=lambda t: bdb_rovidites.zarojel_javit(t, forras_strong))
         if not appar:
             return None
         return {'appar': appar, 'hu': hu, 'meta': q.bdb_magyar_meta(K.con, forras_strong) if hu else None, 'alias': d['alias'],
@@ -1637,7 +1640,8 @@ def _f_bdb_apparatus(K):
     d['lxx'] = q.lxx_par_szo(K.con, K.strong)
     d['motiv'] = _motiv_terkep(K, K.strong)
     d['en_fa'] = b['appar'] if not b['hu'] else bdb_tagolas.szeletelo_alak(
-        b['sorok'], {}, 'en', lambda t: _fej_elemzes(b['cim'], t), _ref_szam)
+        b['sorok'], {}, 'en', lambda t: _fej_elemzes(b['cim'], t), _ref_szam,
+        javit=lambda t: bdb_rovidites.zarojel_javit(t, tabla_strong))
     g = sorted({x for v in d['lxx'].values() for x in v if x})
     d['lem'] = K.kozos_szotar(g) if g else {}
     kozos = getattr(K, 'kozos', None)

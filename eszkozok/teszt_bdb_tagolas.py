@@ -71,6 +71,24 @@ class SzintetikusFa(unittest.TestCase):
         self.assertEqual(len(a['szakaszok']), 1)
         self.assertEqual(BT.szakasz_cimke(a['szakaszok'][0]), 'II')
 
+    def test_zarojel_kiegyenlites_a_megjelenitett_szakaszon(self):
+        """F241 BDB-ZAROJEL-MEGJELENITES: az olvasó fája (`szeletelo_alak`) és a kártya fája (`szocikkek`) a szakasz összevont
+        szövegén egyformán kiegyenlít; a `javit` (kézi zárójel-javítás) előbb fut, mint a kiegyenlítés."""
+        sorok = [_sor(1, 'cim', szoveg='H0000. x'), _sor(2, 'fej', szoveg='אָב noun (father', jelolo='fej'),
+                 _sor(3, 'Qal/1/-', '1', 'say (x Gen 1:1;'), _sor(4, 'Qal/1/-', '', 'y) z', jelolo='bekezdes'),
+                 _sor(5, 'Qal/2/-', '2', 'be read aloud compare Qal 4)')]
+        a = BT.szeletelo_alak(sorok, {}, 'en', lambda t: {'alap': t}, _ref)
+        j = a['torzsek'][0]['jelentesek']
+        self.assertEqual(j[0]['szoveg'], 'say (x Gen 1:1; y) z')            # az összevont szakasz együtt zárójeles
+        self.assertEqual(j[1]['szoveg'], 'be read aloud compare Qal 4')       # a pár nélküli „)” elmarad
+        self.assertEqual(a['alap'], 'אָב noun (father)')                       # a fej szövege is
+        a = BT.szeletelo_alak(sorok, {}, 'en', lambda t: {}, _ref,
+                              javit=lambda t: t.replace('compare Qal 4)', '(compare Qal 4)'))
+        self.assertEqual(a['torzsek'][0]['jelentesek'][1]['szoveg'], 'be read aloud (compare Qal 4)')   # a javítás nem vész el
+        fa, _ = BT.szocikkek(sorok, {}, lambda u: u)
+        self.assertEqual([x[3] for x in fa[0]['szakaszok']], ['1 say (x Gen 1:1; y) z', '2 be read aloud compare Qal 4'])
+        self.assertEqual(fa[0]['fej'][3], 'אָב noun (father)')
+
     def test_pontok_a_2_29_kulcsaval(self):
         a = BT.szeletelo_alak(self.sorok, {}, 'en', lambda t: {}, _ref)
         p = BT.megjelenitett_pontok(a)
