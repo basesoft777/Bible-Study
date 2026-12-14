@@ -593,7 +593,7 @@ class S9UszEgyelemuTeszt(unittest.TestCase):
         shutil.rmtree(self.root, ignore_errors=True)
 
     def test_s9_usz_egyelemu(self):
-        """DT-F241s9e: a hiányzó `.egy` / `.egy.elter` sablonsor (3 ág x 2) és a hívás nélküli ág számít; 6 -> 0."""
+        """DT-F241usz: a hiányzó `.egy` / `.egy.elter` sablonsor (3 ág x 2) és a hívás nélküli ág számít; 6 -> 0."""
         ut_tsv = os.path.join(self.root, 'adat', 'lapgen_sablonok.tsv')
         ut_py = os.path.join(self.root, HS.S9_USZ_HATASTORTENET)
         _ir(ut_tsv, '# fejlec\nkulcs\tmondat\ns9.usz.bevezeto\tx\n')

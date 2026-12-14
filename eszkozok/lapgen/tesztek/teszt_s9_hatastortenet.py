@@ -139,7 +139,7 @@ class Szamok(unittest.TestCase):
         self.assertEqual(tem.split(' nélkül: Jel 22:3. ', 1)[1], szn.split(' nélkül: Mt 5:3, Jel 22:3. ', 1)[1])
 
     def test_egy_szocsaladnal_a_harom_ag_egyelemu_zaro_mondatot_ad(self):
-        """DT-F241s9e: n == 1 esetén a szópáros, a tematikus és a szó nélküli ág a `.egy` (e = 1) / `.egy.elter`
+        """DT-F241usz: n == 1 esetén a szópáros, a tematikus és a szó nélküli ág a `.egy` (e = 1) / `.egy.elter`
         (e = 0) mondatot adja: nincs „száma 1”, „közülük”, „egyiknél sem”; n == 2 változatlan."""
         import dataclasses
         from lapgen.megjelenites.md.iro import Lapiro

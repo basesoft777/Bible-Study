@@ -266,7 +266,7 @@ def _usz(iro, ny, u):
     # a záró mondat nulla esete (e == 0) külön sor: „a Vulgata egyiknél sem …”, nem „közülük 0 esetében” (DT-F280b, HF112);
     # a nulla sorban nincs `e` paraméter
     # egy görög szócsaládnál (n == 1) a három ágnak is saját .egy / .egy.elter sora van, `n`/`e` nélkül:
-    # nem „száma 1; közülük 1 esetében” (DT-F241s9e); a .nulla csak n >= 2-nél fut
+    # nem „száma 1; közülük 1 esetében” (DT-F241usz); a .nulla csak n >= 2-nél fut
     szamok = dict(n=n, e=e) if e else dict(n=n)
     egy = n == 1
     if szopar:

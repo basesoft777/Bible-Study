@@ -420,7 +420,7 @@ class UszSzoparBevezeto(unittest.TestCase):
 
     def test_szopar_nulla(self):
         """F241 D19: a 8. okcsoport (F286 I:1423) után a nulla egyezés mondata „mindkét szövetségben mindenütt ugyanazt”;
-        a nulla sor n >= 2-nél fut (n == 1: `.egy.elter`, DT-F241s9e)."""
+        a nulla sor n >= 2-nél fut (n == 1: `.egy.elter`, DT-F241usz)."""
         self.assertTrue(self.u.szopar)
         u2 = dataclasses.replace(self.u, egyezo=0, sorok=self.u.sorok[:1] * 2)
         (t,) = self._bevezeto(u2)
@@ -435,7 +435,7 @@ class UszSzoparBevezeto(unittest.TestCase):
                       'ugyanazt a latin szócsaládot használja.', t)
 
     def test_szopar_egy_szocsalad(self):
-        """DT-F241s9e: n == 1 a `.egy` / `.egy.elter` mondatot adja, „száma 1” és „közülük” nélkül."""
+        """DT-F241usz: n == 1 a `.egy` / `.egy.elter` mondatot adja, „száma 1” és „közülük” nélkül."""
         self.assertEqual(len(self.u.sorok), 1)
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=1))
         self.assertIn('A vizsgált görög szócsaládnál a Vulgata mindkét szövetségben ugyanazt a latin szócsaládot '

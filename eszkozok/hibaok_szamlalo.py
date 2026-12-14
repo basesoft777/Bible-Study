@@ -797,7 +797,7 @@ S9_USZ_HATASTORTENET = os.path.join('eszkozok', 'lapgen', 'megjelenites', 'md', 
 
 
 def szamol_s9_usz_egyelemu(gyoker=None):
-    """S9-USZ-EGYELEMU (DT-F241s9e): a három újszövetségi bevezető-ág (szópáros, tematikus, szó nélküli) egyetlen görög
+    """S9-USZ-EGYELEMU (DT-F241usz): a három újszövetségi bevezető-ág (szópáros, tematikus, szó nélküli) egyetlen görög
     szócsaládnál („a vizsgált görög szócsaládok száma 1; közülük 1 esetében …”) többes számú záró mondatot adott.
     A tábla db a hiány összesen (0–6): (a) az `adat/lapgen_sablonok.tsv`-ben hiányzó `s9.usz.bevezeto.<ág>.egy` és
     `.egy.elter` sorok száma (3 ág x 2 sor), PLUSZ (b) minden olyan ág, amelynek mindkét sablonsora megvan, de a
