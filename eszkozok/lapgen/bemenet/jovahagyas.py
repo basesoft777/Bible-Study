@@ -18,12 +18,18 @@ ilyen sor közül a legutóbbi (dátum, azonos napon a táblabeli sorrend szerin
 
 A git-olvasás és a lenyomat nem tartalmi olvasás: nem kerül az olvasási naplóba (a frissességi kapuk mintájára,
 `bemenet/frissesseg.py`). Csak kiadás módban fut; munka módban a mondat a korábbi változatot mondja, git nélkül.
+
+GK27-HIANY-ELFEDES: ha a jegyzék valamely jóváhagyási útvonala (átnevezett vagy elírt fájl) a munkafán nem áll, akkor
+a lenyomat mindkét oldalon ugyanazt az üres értéket adná, és a bemenet csendben kiesne a jóváhagyás tárgyából. Ez
+mostantól kapubukás (`hianyzo_utvonalak`, a `frissesseg()` elején); a git-olvasás (`Git.tartalom`) és a munkafa-olvasó
+(`_munkafa_olvaso`) csak a valóban nem létező útvonalra ad `None`-t, minden más hiba (git-hiba, dekódolási hiba)
+`BemenetHiba`.
 """
 import hashlib
 import subprocess
 
 from lapgen import konfig
-from lapgen.bemenet.jegyzek import ID_HELYORZO, BemenetHiba
+from lapgen.bemenet.jegyzek import ID_HELYORZO, JEGYZEK_UTVONAL, BemenetHiba
 
 from lapgen.ertekek import Frissesseg, Jovahagyas  # noqa: F401  (a fogyasztók `jovahagyas_be.` néven érik el)
 
@@ -62,11 +68,26 @@ class Git:
         return self._git('merge-base', '--is-ancestor', commit, 'HEAD').returncode == 0
 
     def tartalom(self, commit, utvonal):
-        """A fájl sorvég-normalizált szövege a commitban; None, ha a fájl ott nem állt."""
+        """A fájl sorvég-normalizált szövege a commitban; None csak akkor, ha a fájl ott nem állt. Minden más hiba
+        (nem létező commit, git-hiba, nem UTF-8 tartalom) `BemenetHiba` (GK27-HIANY-ELFEDES).
+
+        A létezést `git ls-tree`-vel kérdezzük, nem `git cat-file -e`-vel: az utóbbi a hiányzó útvonalat és a más
+        git-hibát (pl. nem létező commit) ugyanazzal a kilépési kóddal jelzi, így a hibát hiányként nyelné el; az
+        `ls-tree` hibánál nem nulla kóddal, hiányzó útvonalnál üres kimenettel tér vissza."""
+        r = self._git('ls-tree', '--full-tree', '--name-only', commit, '--', utvonal)
+        if r.returncode != 0:
+            raise BemenetHiba('GK-27: git ls-tree hiba (%s:%s): %s'
+                              % (commit, utvonal, r.stderr.decode('utf-8', 'replace').strip()))
+        if not r.stdout.strip():
+            return None
         r = self._git('show', '%s:%s' % (commit, utvonal))
         if r.returncode != 0:
-            return None
-        return r.stdout.replace(b'\r\n', b'\n').decode('utf-8')
+            raise BemenetHiba('GK-27: git show hiba (%s:%s): %s'
+                              % (commit, utvonal, r.stderr.decode('utf-8', 'replace').strip()))
+        try:
+            return r.stdout.replace(b'\r\n', b'\n').decode('utf-8')
+        except UnicodeDecodeError as e:
+            raise BemenetHiba('GK-27: a fájl nem UTF-8 a commitban (%s:%s): %s' % (commit, utvonal, e)) from None
 
 
 def _motivum_resz(utvonal, szoveg, kod, minden_oszlop=None):
@@ -101,27 +122,48 @@ def _motivum_resz(utvonal, szoveg, kod, minden_oszlop=None):
     return '\n'.join([sorok[0]] + sajat)
 
 
-def lenyomat(b, motivum, olvas):
-    """A motívum kézi bemeneteinek lenyomata (sha256): `olvas(útvonal)` a fájl szövege (None, ha nincs). A bemenetek
-    a `konfig.JOVAHAGYAS_BEMENETEK` jegyzéksorai; az útvonal-minta `<ID>`-je a motívum."""
-    h = hashlib.sha256()
+def utvonalak(b, motivum):
+    """A motívum jóváhagyási bemeneteinek útvonalai a `konfig.JOVAHAGYAS_BEMENETEK` jegyzéksoraiból, (b_id, minta,
+    útvonal) hármasokként a lenyomat sorrendjében; az útvonal-minta `<ID>`-je a motívum. Glob nem lehet bemenet."""
+    ki = []
     for b_id in konfig.JOVAHAGYAS_BEMENETEK:
         for minta in (u.strip() for u in b.jegyzek_sor(b_id).utvonal.split(';')):
             if '*' in minta:
                 raise BemenetHiba('GK-27: a jóváhagyás bemenete nem lehet glob (%s: %s)' % (b_id, minta))
-            utvonal = minta.replace(ID_HELYORZO, motivum.kod)
-            resz = _motivum_resz(minta, olvas(utvonal), motivum.kod, konfig.JOVAHAGYAS_MINDEN_MOTIVUM.get(b_id))
-            h.update(('%s\t%s\t%s\n' % (b_id, utvonal, hashlib.sha256(resz.encode('utf-8')).hexdigest()))
-                     .encode('utf-8'))
+            ki.append((b_id, minta, minta.replace(ID_HELYORZO, motivum.kod)))
+    return ki
+
+
+def _munkafan_all(b, utvonal):
+    return b._fajl_all(utvonal)
+
+
+def hianyzo_utvonalak(b, motivum):
+    """A jóváhagyási bemenetek azon (b_id, útvonal) párjai, amelyek a munkafán nem állnak (GK27-HIANY-ELFEDES)."""
+    return [(b_id, utvonal) for b_id, _minta, utvonal in utvonalak(b, motivum) if not _munkafan_all(b, utvonal)]
+
+
+def lenyomat(b, motivum, olvas):
+    """A motívum kézi bemeneteinek lenyomata (sha256): `olvas(útvonal)` a fájl szövege (None, ha nincs). A bemenetek
+    a `konfig.JOVAHAGYAS_BEMENETEK` jegyzéksorai (`utvonalak`); az útvonal-minta `<ID>`-je a motívum."""
+    h = hashlib.sha256()
+    for b_id, minta, utvonal in utvonalak(b, motivum):
+        resz = _motivum_resz(minta, olvas(utvonal), motivum.kod, konfig.JOVAHAGYAS_MINDEN_MOTIVUM.get(b_id))
+        h.update(('%s\t%s\t%s\n' % (b_id, utvonal, hashlib.sha256(resz.encode('utf-8')).hexdigest()))
+                 .encode('utf-8'))
     return h.hexdigest()
 
 
 def _munkafa_olvaso(b):
+    """A munkafa-olvasó: None csak a munkafán nem álló fájlra; a nem UTF-8 tartalom `BemenetHiba`, minden más hiba
+    felmegy (GK27-HIANY-ELFEDES)."""
     def olvas(utvonal):
+        if not _munkafan_all(b, utvonal):
+            return None
         try:
             return b._fajl(utvonal, tarol=False)[0]
-        except BemenetHiba:
-            return None
+        except UnicodeDecodeError as e:
+            raise BemenetHiba('GK-27: a fájl nem UTF-8 a munkafán (%s): %s' % (utvonal, e)) from None
     return olvas
 
 
@@ -144,6 +186,11 @@ def _datum_kulcs(datum):
 def frissesseg(b, motivum, git=None):
     """GK-27 (T9): a szerzői jóváhagyás frissessége a lap mai állapotához (l. a modul leírását)."""
     git = git or Git(b.gyoker)
+    hianyzo = hianyzo_utvonalak(b, motivum)
+    if hianyzo:
+        raise BemenetHiba('GK27-HIANY-ELFEDES: %s jóváhagyási bemenete a munkafán nem áll: %s. A jegyzék '
+                          '(%s) útvonala hibás, vagy a fájl hiányzik; a lenyomat így csendben kihagyná a bemenetet a '
+                          'jóváhagyás tárgyából' % (motivum.kod, '; '.join('%s %s' % h for h in hianyzo), JEGYZEK_UTVONAL))
     lap = lap_utvonal(motivum)
     utolso = git.utolso_commit(lap)
     if utolso is None:

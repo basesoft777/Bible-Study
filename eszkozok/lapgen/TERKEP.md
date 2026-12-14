@@ -98,7 +98,7 @@
 - **bemenet/jelolt** — a szegmentált idézet: a szótári szöveg és a generátor jelölései külön darabokban (S3b).
   ny: Feloldas, KaroliSzam, Jeloles, JeloltHiba, Jelolt, cserek() · imp: bemenet/jegyzek, ertekek
 - **bemenet/jovahagyas** — a szerzői jóváhagyás frissessége kiadás módban (GK-27, T9; N221, DT933 (1)).
-  ny: lap_utvonal(), Git, lenyomat(), frissesseg() · imp: bemenet/jegyzek, ertekek, konfig
+  ny: lap_utvonal(), Git, utvonalak(), hianyzo_utvonalak(), lenyomat(), frissesseg() · imp: bemenet/jegyzek, ertekek, konfig
 - **bemenet/kapcsolat** — a motívum igehelyei közötti kapcsolatok és a motívumközi kapcsolatok (S6).
   ny: Kapcsolat, b45_kapcsolatok(), MotivumKapcsolat, b46_motivum_kapcsolatok(), motivumkozi_nyitott() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/kereszthiv, bemenet/konyvek, ertekek, szoveg
 - **bemenet/karoli_kereso** — a Károli teljes szövegén kereső olvasó találata (F270, K8): a bemeneti oldal.

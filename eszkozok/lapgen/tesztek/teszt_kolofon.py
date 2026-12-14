@@ -13,7 +13,9 @@ import sys
 import dataclasses
 import datetime
 import os
+import tempfile
 import unittest
+from unittest import mock
 
 import kozos
 from lapgen import bemenet, fo, konfig
@@ -378,6 +380,55 @@ class Frissesseg(unittest.TestCase):
         self.assertTrue(git.ose_a_headnek(utolso))
         self.assertIsNotNone(git.tartalom(utolso, jovahagyas_be.lap_utvonal(MotivumId(ISTENTISZT))))
         self.assertIsNone(git.teljes('0' * 40))
+        # GK27-HIANY-ELFEDES: None csak a commitban nem létező útvonalra; nem létező commit hiba, nem hiány
+        self.assertIsNone(git.tartalom(utolso, 'nem/letezo_gk27.md'))
+        with self.assertRaises(BemenetHiba):
+            git.tartalom('0' * 40, jovahagyas_be.lap_utvonal(MotivumId(ISTENTISZT)))
+
+    def test_ketoldali_hiany_kapubukas(self):
+        """GK27-HIANY-ELFEDES: ha egy jóváhagyási bemenet jegyzék-útvonala nem létező fájlra mutat, a `_HamisGit`
+        (és a munkafa) is `None`-t ad, a lenyomat két oldala egyezik. A javítás előtt ez csendben FRISS vagy
+        CSAK_GENERALT lett volna (a bemenet kiesett a jóváhagyás tárgyából); most a kapu megáll."""
+        hamis = 'adat/nem_letezik_gk27_hiany.tsv'
+        eredeti = self.b.jegyzek_sor('B70')
+        sor = JegyzekSor(**{k: getattr(eredeti, k) for k in eredeti.__slots__})
+        sor.utvonal = hamis
+        igazi = self.b.jegyzek_sor
+        with mock.patch.object(self.b, 'jegyzek_sor', lambda b_id: sor if b_id == 'B70' else igazi(b_id)):
+            with self.assertRaises(BemenetHiba) as kiv:
+                self._f(_HamisGit(self.atnezes))
+        self.assertIn('GK27-HIANY-ELFEDES', str(kiv.exception))
+        self.assertIn(hamis, str(kiv.exception))
+
+    def test_jovahagyasi_utvonalak_allnak(self):
+        """A valódi munkafán az ISTENTISZT-001 minden jóváhagyási útvonala áll, és az `utvonalak` darabszáma a
+        jegyzéksorok `;`-tagjainak száma."""
+        self.assertEqual(jovahagyas_be.hianyzo_utvonalak(self.b, self.motivum), [])
+        vart = sum(len(self.b.jegyzek_sor(b_id).utvonal.split(';')) for b_id in konfig.JOVAHAGYAS_BEMENETEK)
+        self.assertEqual(len(jovahagyas_be.utvonalak(self.b, self.motivum)), vart)
+
+    def test_munkafa_olvaso_dekodolasi_hiba_es_hiany(self):
+        """A munkafa-olvasó: hiányzó fájlra None; nem UTF-8 bájtokra BemenetHiba (nem néma None)."""
+        with tempfile.TemporaryDirectory() as mappa:
+            with open(os.path.join(mappa, 'rossz.tsv'), 'wb') as f:
+                f.write(b'\xff\xfe\x80 nem utf-8\n')
+            with open(os.path.join(mappa, 'jo.tsv'), 'wb') as f:
+                f.write('árvíztűrő\n'.encode('utf-8'))
+
+            class _B:
+                gyoker = mappa
+
+                def _fajl_all(self, utvonal):
+                    return os.path.isfile(os.path.join(mappa, *utvonal.split('/')))
+
+                def _fajl(self, utvonal, tarol=True):
+                    with open(os.path.join(mappa, *utvonal.split('/')), 'rb') as g:
+                        return g.read().decode('utf-8'), ''
+            olvas = jovahagyas_be._munkafa_olvaso(_B())
+            self.assertIsNone(olvas('nincs.tsv'))
+            self.assertEqual(olvas('jo.tsv'), 'árvíztűrő\n')
+            with self.assertRaises(BemenetHiba):
+                olvas('rossz.tsv')
 
 
 class Allapotmondat(_Alap):

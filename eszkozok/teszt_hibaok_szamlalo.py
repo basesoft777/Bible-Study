@@ -23,6 +23,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -563,6 +564,25 @@ class SeceHomonimSzukitesTeszt(unittest.TestCase):
         self.assertEqual(HS.heber_lemma('אַ֫יִל'), 'אַיִל')
         self.assertEqual(HS.macula_szofaj('Npm'), 'Np')
         self.assertEqual(HS.macula_szofaj('Aamsa'), 'A')
+
+
+class Gk27HianyElfedesTeszt(unittest.TestCase):
+    """GK27-HIANY-ELFEDES számláló: a mai repón 0; hamisított (hiányzó) útvonalnál > 0."""
+
+    def test_mai_repon_nulla(self):
+        tabla_db, lap_db, peldak = HS.szamol_gk27_hiany_elfedes()
+        self.assertEqual((tabla_db, lap_db, peldak), (0, None, []))
+        self.assertIn('jóváhagyási útvonalai a munkafán', HS.meresi_scope(HS.OK_GK27_HIANY_ELFEDES))
+
+    def test_hamisitott_hiany_nullanal_tobb(self):
+        sys.path.insert(0, ESZKOZOK)
+        from lapgen.bemenet import jovahagyas
+        with unittest.mock.patch.object(jovahagyas, 'hianyzo_utvonalak',
+                                        lambda _b, m: [('B70', 'adat/nincs_%s.tsv' % m.kod)]):
+            tabla_db, lap_db, peldak = HS.szamol_gk27_hiany_elfedes()
+        self.assertGreater(tabla_db, 0)
+        self.assertIsNone(lap_db)
+        self.assertRegex(peldak[0], r'^\S+-\d+ B70 adat/nincs_')
 
 
 if __name__ == '__main__':

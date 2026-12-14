@@ -50,6 +50,7 @@ OK_GONDOLATJEL_NEM_JELENTES = 'gondolatjel_nem_jelentes'
 OK_SECE_HOMONIM = 'sece_homonim'
 OK_SECE_HOMONIM_G1311_H2254 = 'sece_homonim_g1311_h2254'
 OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
+OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -762,6 +763,33 @@ def szamol_gondolatjel_nem_jelentes():
     return len(hibak), None, hibak[:3]
 
 
+# --- GK27-HIANY-ELFEDES: a szerzői jóváhagyás bemeneteinek útvonalai a munkafán ---
+def szamol_gk27_hiany_elfedes():
+    """GK27-HIANY-ELFEDES: a kiadott motívumok (`adat/kiadasok.tsv`, minden különböző `id`) jóváhagyási bemeneteinek
+    (`lapgen.bemenet.jovahagyas.hianyzo_utvonalak`) a munkafán nem álló útvonalai. A tábla db a hiányzó útvonalak
+    összesen; lapmutató nincs. Egy hiányzó útvonal mellett a lenyomat mindkét oldala üres lenne, és a bemenet csendben
+    kiesne a jóváhagyás tárgyából."""
+    sys.path.insert(0, ESZKOZOK)
+    from lapgen import bemenet
+    from lapgen.bemenet import jovahagyas
+    from lapgen.szoveg import MotivumId
+    sorok = tsv_sorok(os.path.join(ADAT, 'kiadasok.tsv'))
+    i_id = sorok[0].index('id')
+    azonok = []
+    for s in sorok[1:]:
+        if len(s) > i_id and s[i_id] and s[i_id] not in azonok:
+            azonok.append(s[i_id])
+    b = bemenet.Bemenet(GYOKER)
+    tabla_db = 0
+    peldak = []
+    for azon in azonok:
+        for b_id, utvonal in jovahagyas.hianyzo_utvonalak(b, MotivumId(azon)):
+            tabla_db += 1
+            if len(peldak) < 3:
+                peldak.append('%s %s %s' % (azon, b_id, utvonal))
+    return tabla_db, None, peldak
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -772,6 +800,7 @@ REGISZTER = {
     OK_SECE_HOMONIM: szamol_sece_homonim,
     OK_SECE_HOMONIM_G1311_H2254: szamol_sece_homonim_g1311_h2254,
     OK_SECE_HOMONIM_ALSOR: szamol_sece_homonim_alsor,
+    OK_GK27_HIANY_ELFEDES: szamol_gk27_hiany_elfedes,
 }
 
 
@@ -801,6 +830,8 @@ def meresi_scope(ok_nev):
     lap = ','.join(CEL_LAPOK) if LAP_KIMENET else 'nincs megadva'
     if ok_nev == OK_PONTCIM_LAP_JELOLT:
         return 'csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=' + lap
+    if ok_nev == OK_GK27_HIANY_ELFEDES:
+        return 'a kiadott motívumok (adat/kiadasok.tsv) jóváhagyási útvonalai a munkafán'
     return 'teljes adattábla' + ('; lapelőnézet=' + lap if LAP_KIMENET else '')
 
 

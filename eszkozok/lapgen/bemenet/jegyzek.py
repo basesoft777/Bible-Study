@@ -262,8 +262,11 @@ class Bemenet:
     def _van(self, b_id, motivum=None):
         """Létezik-e a bemenet minden fájlja (opcionális bemenet hiányának megállapítására)."""
         utvonalak = self._utvonalak(b_id, motivum)
-        return bool(utvonalak) and all(
-            os.path.isfile(os.path.join(self.gyoker, *u.split('/'))) for u in utvonalak)
+        return bool(utvonalak) and all(self._fajl_all(u) for u in utvonalak)
+
+    def _fajl_all(self, utvonal):
+        """Áll-e a repó-relatív fájl a munkafán (nem tartalmi olvasás: nem kerül a naplóba)."""
+        return os.path.isfile(os.path.join(self.gyoker, *utvonal.split('/')))
 
     def _szoveg(self, b_id, motivum=None, utvonal=None):
         """Egy bemeneti szövegfájl tartalma. Kötelező bemenet hiánya BemenetHiba."""
