@@ -603,6 +603,14 @@ def strong_nezet(sorok):
     return ' '.join(darabok), hatar
 
 
+def beszuras_horgony(a, b, i1, i2, j2, nezet):
+    """F241: tiszta beszúrásnál (i1 == i2) a javítás az utána álló tokenre horgonyzik („3:19” → „Dan 3:19”): (i2, j2) a horgony-token
+    végével. Csak ha a horgony-token (a[i1] == b[j2]) a nézet-szövegben pontosan egyszer áll; különben változatlan (jelolt_marad)."""
+    if i1 == i2 and i1 < len(a) and j2 < len(b) and b[j2] == a[i1] and len(token_elofordulas(nezet, a[i1])) == 1:
+        return i2 + 1, j2 + 1
+    return i2, j2
+
+
 def hivatkozas_sorok(stat, ts):
     import json
     sys.path.insert(0, ITT)
@@ -635,6 +643,10 @@ def hivatkozas_sorok(stat, ts):
             # álló tokenhez kötődik (a nézetben az azonosító token a forrás-alak)
             if op == 'insert' and i1 > 0 and all(L8_JELOLO in t or SEF_TOKEN_RX.search(t) for t in b[j1:j2]):
                 i1, j1 = i1 - 1, j1 - 1
+            # F241: a tiszta beszúrás (x üres) az utána álló tokenre horgonyzik („3:19” → „Dan 3:19”); csak ha a horgony-token a
+            # nézet-szövegben pontosan egyszer áll, különben jelolt_marad (nem találgatunk)
+            if op == 'insert':
+                i2, j2 = beszuras_horgony(a, b, i1, i2, j2, nezet)
             x, y = ' '.join(a[i1:i2]), ' '.join(b[j1:j2])
             # hányadik előfordulás a JSON-szövegben (a nézetben ugyanannyiadik)
             elotte = ' '.join(a[:i1])
