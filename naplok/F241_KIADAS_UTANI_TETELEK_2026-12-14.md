@@ -1,6 +1,6 @@
 # F241 — a kiadás utánra halasztott tételek: felmérés és besorolás (2026-12-14)
 
-**Mért lelet:** 33 tétel, a–ag kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) K57-pont (ha a végső main friss lapján látszik, blokkoló). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
+**Mért lelet:** 37 tétel, a–ak kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) a friss lapon nem hiba (l. ott). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
 
 **Alap** (a szerkesztő, 2026-12-14, szó szerint): „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”
 
@@ -39,7 +39,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
   4. a `nev`-ág bővítése (H0953B-típus, „X of Y” alakú TBESH-névjelentés);
   5. G0639|H6565: a számolt hiba javítása (Ézs 24:19, Hithpolel, a H6565B „to split” szócikkében áll; TBESH:8945).
 - **mért kiterjedés:** 1 számolt hiba, 20 név szerint nyitott; a szűrt mérés: VALÓDI 4 / ÁLPOZITÍV 0 / NEM ELDÖNTHETŐ 5, pontosság 1,00 (n=9, kis minta); az előző mérés 3/6 = 0,50 (n=11), 4/6 = 0,67 a három nem_hiba-jelölt után. Megfigyelés: a G1404, G1587, G2342 az ítélettáblán `nem_eldontheto`, a mérés VALÓDI.
-- **érinti-e a küszöbös lapokat:** a jelentés szerint olvasói hatás a küszöbös lapokon nincs (H7451: HAMART-001; H2416: ANTROP-001); a 2026-12-14-i commitolt-lapi mérés viszont látható helyet talált (az s) és az u) tétel: ANTROP-001:551; HAMART-001:1014, 1346, 1244, 1245, 1280); K57-pont. A D31 Strong-szintű felső határmérése a H7451-et jelölte; lapszintű mérés: nem mérve.
+- **érinti-e a küszöbös lapokat:** a jelentés szerint olvasói hatás a küszöbös lapokon nincs (H7451: HAMART-001; H2416: ANTROP-001); a 2026-12-14-i commitolt-lapi mérés viszont látható helyet talált (az s) és az u) tétel: ANTROP-001:551; HAMART-001:1014, 1346, 1244, 1245, 1280); nem hiba: a D31 szerint a tokenenkénti alsor-választás ötlet (f) pont); a szerkesztő 2026-12-14: „nem láttuk hibásnak”; a félkész munka: `claude/f241-h7451-tokenglossza` (bf55b8b5a), állapotfájl az ágon. A D31 Strong-szintű felső határmérése a H7451-et jelölte; lapszintű mérés: nem mérve.
 - **gyökérok helye:** `eszkozok/hibaok_szamlalo.py:572-590` (`tbesh_alsorok`, `nev`-ág); az „animal”-glossza: nem mérve (fájl:sor); ítélettábla `adat/sece_homonim_itelet.tsv`.
 - **javítási terv:** egyetlen záró kör, majd egyetlen újramérés; a 0,8 alatt maradóra „elfogadott pontosság” sor; a B81-sorok független ellenőrzéssel.
 - **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok sece_homonim`: mai 1 hiba + 20 név szerint nyitott; mérce: pontosság ≥ 0,8 vagy elfogadott pontosság sor.
@@ -221,7 +221,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **ok-azonosító:** `SECE-HOMONIM-ALSOR` (`kesz`, 4 → 0).
 - **mi a hiba:** (1) a `hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet` RuntimeError-ral áll meg a 4 lapos előnézeten (a K54 kapu-kérdés 3); (2) a mérő TSV (`__friss` 6. sora) ÁLNEGATÍV-ot ír a befagyasztott ANTROP-lapra, a kapu-döntés 4 szerint viszont „nem mérhető” (E2).
 - **mért kiterjedés:** 1 ismert hely (ÁLNEGATÍV 1/1); 1 RuntimeError.
-- **érinti-e a küszöbös lapokat:** a commitolt lapon látható: ANTROP-001:551 („H2416 vagy H2417 … H2416: élő”), HAMART-001:1244, 1245, 1280 (régi alsor); a friss kimeneten nem mérve. **K57-pont:** ha a végső main friss lapján látszik, blokkoló (D31: az ANTROP H2416 a mércéhez tartozik)
+- **érinti-e a küszöbös lapokat:** a commitolt lapon látható: ANTROP-001:551 („H2416 vagy H2417 … H2416: élő”), HAMART-001:1244, 1245, 1280 (régi alsor); a friss kimeneten nem mérve. a friss lapon a „H2416 vagy H2417 …” sor szándékos homonimajelölés, a régi alsor eltűnt (VPS-gyors próba, origin/main 143185966); nem K57-pont.
 - **gyökérok helye:** `eszkozok/hibaok_szamlalo.py` (`--lap-kimenet`); a mérő TSV: `naplok/K54_meres/` (SECE-HOMONIM-ALSOR).
 - **javítási terv:** a RuntimeError számláló-javítása (a SECE-homonim kör gazdájáé); a mérő TSV ítélete `NEM IGAZOLT`-ra a mérés gazdájánál.
 - **mérce/számláló:** a `--lap-kimenet` hiba nélkül fut; a K54 `--allapot` ALSOR sora a „kész ok ÁLNEGATÍV helye” HIBÁból eltűnik.
@@ -243,7 +243,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **ok-azonosító:** nincs (a sece_homonim c) halasztott pontjától külön, az orkesztrátor „külön méri”).
 - **mi a hiba:** a H7451 4.5-ös Strong-glosszája („nyomorúság: kár”) a melléknévi tokeneknél is megjelenik.
 - **mért kiterjedés:** nem mérve (a forrásban nincs szám).
-- **érinti-e a küszöbös lapokat:** a commitolt HAMART-001:1014 és :1346 („nyomorúság: kár”); a friss kimeneten nem mérve. **K57-pont:** ha a végső main friss lapján látszik, blokkoló (D31: H7451)
+- **érinti-e a küszöbös lapokat:** a commitolt HAMART-001:1014 és :1346 („nyomorúság: kár”); a friss kimeneten nem mérve. nem hiba: a D31 szerint a tokenenkénti alsor-választás ötlet (f) pont); a szerkesztő 2026-12-14: „nem láttuk hibásnak”; a félkész munka: `claude/f241-h7451-tokenglossza` (bf55b8b5a), állapotfájl az ágon.
 - **gyökérok helye:** nem mérve; valószínűleg a 4.1/4.5 Strongonként egy glossza (DT346 K2, `eszkozok/lapgen/bemenet/motivum.py:194-206`), ez azonban a forrásban nincs kimondva.
 - **javítási terv:** nem mérve; az orkesztrátor méri, a mérés után döntés, hogy az f) ötlet része-e.
 - **mérce/számláló:** nincs (a mérés az első lépés).
@@ -382,9 +382,53 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-13: „Igen, legyen ez a cserék alapmódja / de ellenőrizzük a hatékonyságot”.
 - **forrás:** `naplok/F241_IRANYITAS.md` „Nyitott kérdések” F241-K56; D29, D30 „K56” sorok.
 
+## ah) H0259 domén-sorrend nem determinisztikus az olvasóban
+- **ok-azonosító:** nincs (olvasó-szerver; hibaok-sor nem mérve).
+- **mi a hiba:** az olvasóban a /1Moz/1/5 oldalon a H0259 Quantity és Frequency sora futásonként más sorrendben jelenik meg; az olvasói mérce tesztje csak figyelmeztet.
+- **mért kiterjedés:** nem mérve (egy oldalon észlelve: /1Moz/1/5).
+- **érinti-e a küszöbös lapokat:** nem (olvasó-szerver, nem lexikonlap).
+- **gyökérok helye:** olvasó-szerver domén-sorrendezés; nem mérve.
+- **javítási terv:** determinisztikus rendezés a domén-soroknál; nem mérve.
+- **mérce/számláló:** az olvasói mérce-teszt (ma csak figyelmeztet).
+- **döntés-hivatkozás:** D33 (a #1260 jelentéséből).
+- **forrás:** a #1260 jelentése; `naplok/F241_IRANYITAS.md` D33.
+
+## ai) teszt_ellenor_modell_or.py nem fut a CI-ben
+- **ok-azonosító:** nincs (CI-lefedettség).
+- **mi a hiba:** a `teszt_ellenor_modell_or.py` teszt nem fut a CI-ben (korábbi hiány; a #1258 ellenőri megjegyzése).
+- **mért kiterjedés:** egy teszt; további nem mérve.
+- **érinti-e a küszöbös lapokat:** nem.
+- **gyökérok helye:** a CI-munkafolyamat tesztlistája; nem mérve.
+- **javítási terv:** a teszt felvétele a CI-be; nem mérve.
+- **mérce/számláló:** a teszt futása a CI-ben.
+- **döntés-hivatkozás:** nincs (kiadás utáni tétel).
+- **forrás:** a #1258 ellenőri megjegyzése; D33.
+
+## aj) merge_kesz.py közvetlen hívásának kapuja
+- **ok-azonosító:** nincs (folyamat, DT1071).
+- **mi a hiba:** a DT1071 szerint a `merge_kesz.py`-t alügynök hívja, de gépi kapu a közvetlen hívásra nincs; az orkesztrátor 3 közvetlen hívása átlépte (a #1258 B része).
+- **mért kiterjedés:** 3 közvetlen hívás (az átirat-ellenőrzés szerint).
+- **érinti-e a küszöbös lapokat:** nem.
+- **gyökérok helye:** a hook-bemenet `agent_id`/`agent_type` mezője; ennek igazolása még hiányzik.
+- **javítási terv:** a mezők igazolása után hook-kapu a közvetlen hívásra.
+- **mérce/számláló:** közvetlen hívások száma az átiratokban (`atirat-ellenor`).
+- **döntés-hivatkozás:** DT1071; D33.
+- **forrás:** a #1258 jelentése; az átirat-ellenőrzés (D33).
+
+## ak) ALVIL-001 és TEREMT-002 generálhatósága
+- **ok-azonosító:** nincs; ALVIL-001: ismétlés-kapu; TEREMT-002: B76.
+- **mi a hiba:** a gyorsteszten egyik lap sem generálható. ALVIL-001: ismétlés-kapu (a kritérium részlete a Kivonat kézi prózájában is, 7/21). TEREMT-002: B76 (az 1Sám 12:21 indoklásának nincs olvasói alakja). Mindkettő kézi szöveget kér. A B47 a WIP-ágon megszűnt (`claude/f241-b47-alvil-teremt2`, `0c23dd65b`, motivum.py + eleje.py, b47_szamlalo 2 → 0).
+- **mért kiterjedés:** 2 lap (ALVIL-001, TEREMT-002); a HODIT, KIRALY, MENNY más okú (forrásjegyzék → tematikus_lezart), küszöb alatt.
+- **érinti-e a küszöbös lapokat:** igen, mindkettő küszöbös lap; a kiadás utánra kerül.
+- **gyökérok helye:** az ismétlés-kapu (ALVIL-001); a B76 olvasói alak hiánya (TEREMT-002).
+- **javítási terv:** kézi szöveg mindkét helyre kiadás után; a B47-ág a WIP.
+- **mérce/számláló:** `b47_szamlalo`; a gyorsteszt generálhatósága.
+- **döntés-hivatkozás:** a szerkesztő: „Nem, most kell”, „minden küszöb fölötti genárálhatósága most kell”, „token takarékosan oldjuk meg”, „csak gyorsteszt”, „ha azt mutatja generálható elfogadjuk, ha nem elrakjuk kiadás utánra”.
+- **forrás:** `naplok/F241_B47_ALVIL_TEREMT2_allapot_2026-12-14.md` (a `claude/f241-b47-alvil-teremt2` ágon).
+
 ## Teljességi összevetés (2026-12-14)
 
-63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni.
+67 forrástétel, ebből 17 már szerepelt (a–k), 26 pótolva (l–ak), 24 nem kiadás utáni.
 
 ### (C) Nem kiadás utáni tételek (blokkoló, kész vagy elvetett)
 
