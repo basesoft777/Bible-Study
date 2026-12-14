@@ -374,6 +374,12 @@ class FutamTeszt(unittest.TestCase):
         jav2 = {('Thayer', 'G0001', 'sz2'): [('אִישׁ נָבִיא', 'נָבִיא אִישׁ')]}
         self.assertEqual(FS.angol_betujavitott(jav2, ('G0001', 'sz2'), '(אִישׁ נָבִיא)'), '(אִישׁ נָבִיא)')
 
+    def test_vegi_maqaf_hiba(self):
+        # a megfordítás a szó végi maqafot a szó végén hagyta (G3056 sz17): a számláló külön látja
+        self.assertTrue(FS.VEGI_MAQAF_RX.search('(vagy עַל דְּבַר־)'))
+        self.assertFalse(FS.VEGI_MAQAF_RX.search('(vagy עַל־דְּבַר)'))
+        self.assertEqual(FS.thayer_ocr_kulcs('G3056 sz17: maqaf-vég דבר־'), 'G3056|sz17|דבר־')
+
     def test_talalat_kulcsa(self):
         self.assertEqual(FS.thayer_ocr_kulcs('G3474 sz2: ismeretlen מורום'), 'G3474|sz2|מורום')
         self.assertEqual(FS.thayer_ocr_kulcs('G1909 sz41: futam פ על ברית כרת'), 'G1909|sz41|פ על ברית כרת')
@@ -432,9 +438,13 @@ class OcrItteletTeszt(unittest.TestCase):
                   'G0918 sz2: ismeretlen טלמי'):
             self.assertNotIn(k, ki)
         self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
-        # a `futam` részmérés látja a nyers sorrendben maradt futamokat (G2476 sz6, G1909 sz41)
-        self.assertIn('G2476 sz6: futam נצב עמד קום', ki)
-        self.assertIn('G1909 sz41: futam פ על ברית כרת', ki)
+        # T4: a normalizáló `heber_sorrend` lépése megfordítja a nyers sorrendű futamot (G2476 sz6), a B78 a pontokkal határosat
+        # (G1909 sz41); a `futam` részmérés ezért már egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
+        self.assertNotIn('G2476 sz6: futam נצב עמד קום', ki)
+        self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
+        self.assertEqual(ki, [])
+        self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
+        self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
 
 
 if __name__ == '__main__':

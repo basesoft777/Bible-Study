@@ -6,14 +6,23 @@ A gerinc a Thayer-szakasz magyar szövegét (B14) a B78 javítósorai UTÁN ezen
 (`adat/forditasok.tsv`), a `forras_hash` és a fordítási kapuk bemenete nem változik (DT28): a normalizálás csak a
 lapgen olvasási útján történik.
 
-Három lépés, ebben a sorrendben (mindegyik önállóan idempotens):
+Négy lépés, ebben a sorrendben (az első három önállóan idempotens; a negyedik, `heber_sorrend`, nem az: a futam
+egységeinek sorrendjét megfordítja, a szó végi maqafot pedig a következő egységhez köti, ezért a `normalizal` egy már
+normalizált szövegen a nyers alakból indul újra):
 
 - `szetesett_jel` (K42): az elárvult „>” törlése (nincs hozzá nyitó „<”, és közvetlenül előtte nem szóköz, „-” vagy
   „=” áll), és a szóközös `( x )` zárójel `(x)`-re szűkítése;
 - `nevalak` (K39 + DT1160): az angol (és a régi magyar) antik szerzőnév a magyar alakra, a modern szótár címében
   vagy szerzőjeként álló név védett; a ragos alakok a táblában soronként megadott raggal;
 - `idezojel` (K46): a `'` és a `` ` `` jelpárok „…”-re, beágyazva »…«-re; a szón belüli aposztróf, a görög elízió,
-  a birtokos többes és minden páratlan (kétes) jel változatlan.
+  a birtokos többes és minden páratlan (kétes) jel változatlan;
+- `heber_sorrend` (T4, DT-F241th): a nyers `Thayer.lexicon` a többszavas héber futamot vizuális (fordított) sorrendben
+  tárolja; minden ≥2 egységes, szóközzel elválasztott héber futam egységeinek sorrendje megfordul (a maqaffal kötött
+  egység belső sorrendje és a niqqud változatlan; a „...”-tal határos futam kimarad; a palindrom futam változatlan).
+  Ez a lépés a B78 UTÁN fut, ezért a B78 nem javíthatja egyszerre a sorrendet és a betűt: a sorrendet csak ez a lépés
+  fordítja; a B78 a nyers sorrendű szövegre illeszkedő betűcserét tartalmaz. A glossza-kinyerés (DT1159) a nyersből
+  történik; a lépés a glosszát nem érinti (a `reszlet_normalizal` és a `szerkesztesek` az első három lépést írja le),
+  amit a teszt a teljes Thayer-adaton őriz.
 
 A glossza-kinyerés nem változhat (DT1159): a `normalizal` eredménye `NormalizaltSzoveg`, amely a normalizálás
 előtti alakot is hordozza (`nyers`); a `szotari_glossza` Thayer-függvényei ebből nyernek.
@@ -213,6 +222,60 @@ def szetesett_jel(t):
     return _ZAROJEL_SZOKOZ_RX.sub(r'(\1)', ''.join(ki))
 
 
+# --- T4: héber futam sorrendje ----------------------------------------------------------------------------------------
+_HEBER_SZO = '[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea]*'
+# a maqaffal kötött szavak egy egység; a szó VÉGI maqaf (a vizuális sorrendben a következő szóhoz tartozó `עַל־`) az egységhez tartozik
+_HEBER_EGYSEG = '%s(?:\u05be%s)*\u05be?' % (_HEBER_SZO, _HEBER_SZO)
+_HEBER_FUTAM_RX = re.compile('%s(?:[ \u00a0\t]+%s)+' % (_HEBER_EGYSEG, _HEBER_EGYSEG))
+_HEBER_EGYSEG_RX = re.compile(_HEBER_EGYSEG)
+_PONTOK = ('...', '\u2026')
+
+
+def _pontokkal_hataros(t, kezd, veg):
+    """Igaz, ha a futam előtt vagy után (szóközökön át) „...” vagy „…” áll: a hiányos idézet sorrendje nem dönthető el."""
+    elotte = t[:kezd].rstrip(' \u00a0\t')
+    utana = t[veg:].lstrip(' \u00a0\t')
+    return elotte.endswith(_PONTOK) or utana.startswith(_PONTOK)
+
+
+def heber_sorrend_szerkesztesek(t):
+    """[(kezdet, vég, csere)] a `heber_sorrend` szerkesztései a szövegben (átfedés nélkül): a megfordítandó futamok."""
+    ki = []
+    for m in _HEBER_FUTAM_RX.finditer(t):
+        if _pontokkal_hataros(t, m.start(), m.end()):
+            continue
+        futam = m.group()
+        talalatok = list(_HEBER_EGYSEG_RX.finditer(futam))
+        egysegek = [x.group() for x in talalatok]
+        if len(egysegek) < 2 or egysegek == egysegek[::-1]:
+            continue
+        # a szóközök a helyükön maradnak: a köz az i. és az i+1. egység között marad
+        kozok = [futam[x.end():y.start()] for x, y in zip(talalatok, talalatok[1:])]
+        ujra = []
+        for i, e in enumerate(reversed(egysegek)):
+            ujra.append(e)
+            if i < len(kozok):
+                # a szó végi maqaf a megfordítás után a következő szóhoz kapcsol: `דְּבַר עַל־` → `עַל־דְּבַר`
+                ujra.append('' if e.endswith('\u05be') else kozok[i])
+        ki.append((m.start(), m.end(), ''.join(ujra)))
+    return ki
+
+
+def heber_sorrend(t):
+    """A ≥2 egységes, szóközzel elválasztott héber futamok egységeinek megfordítása (T4): a maqafos egység belső sorrendje
+    és a niqqud változatlan; a szó végi maqaf (`דְּבַר עַל־`) a megfordítás után a következő szóhoz kapcsol
+    (`עַל־דְּבַר`); a „...”-tal határos és a palindrom futam változatlan. Ismételt alkalmazása nem azonos az egyszeri
+    alkalmazással (a futam sorrendje minden hívásnál újra megfordul, ahol a futam még ≥2 egységes marad): a
+    `normalizal` ezért a nyers alakból indul."""
+    ki, utolso = [], 0
+    for s, e, csere in heber_sorrend_szerkesztesek(t):
+        ki.append(t[utolso:s])
+        ki.append(csere)
+        utolso = e
+    ki.append(t[utolso:])
+    return ''.join(ki)
+
+
 def szerkesztesek(t):
     """A normalizálás a nyers szöveg koordinátáiban: [(kezdet, vég, csere)] a nyers szöveg rendjében, átfedés nélkül
     (törlés: üres csere; név: a teljes alak cseréje; idézőjel: egy jel cseréje). A nyers szövegen sorban alkalmazva a
@@ -313,9 +376,10 @@ def reszlet_normalizal(nyers, reszlet):
 
 
 def normalizal(t):
-    """A három lépés (`szetesett_jel` → `nevalak` → `idezojel`); az eredmény `NormalizaltSzoveg`, a normalizálás
-    előtti alakkal (`nyers`). Üres vagy None bemenet változatlan."""
+    """A négy lépés (`szetesett_jel` → `nevalak` → `idezojel` → `heber_sorrend`); az eredmény `NormalizaltSzoveg`, a
+    normalizálás előtti alakkal (`nyers`). Már normalizált szövegnél a nyers alakból indul (a sorrendlépés nem idempotens).
+    Üres vagy None bemenet változatlan."""
     if not t:
         return t
     nyers = nyers_alak(t)
-    return NormalizaltSzoveg(idezojel(nevalak(szetesett_jel(str(t)))), nyers)
+    return NormalizaltSzoveg(heber_sorrend(idezojel(nevalak(szetesett_jel(str(nyers))))), nyers)
