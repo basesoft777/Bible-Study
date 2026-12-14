@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "72ba0c3be"
+   "commit": "47edab4ff"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7349,6 +7349,16 @@
      "🟢"
     ],
     "sor": 1136
+   },
+   {
+    "id": "DT1209",
+    "feladat": "A 9. blokk újszövetségi bevezetőjének egyelemű záró mondata a szópáros, a tematikus és a szó nélküli ágon (ISTENTISZT-S9-EGY; F241-D20/D22, küszöbös lap)",
+    "kerdes": "A három ág a `n == 1` ág előtt futott, egyes változat nélkül, ezért egyetlen görög szócsaládra „száma 1; … egyiknél sem” / „száma 1; közülük 1 esetében” mondatot adott (ISTENTISZT-001 9. blokk; `adat/sablon_osztalykapu_ismert.tsv` „valódi” sorai).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1137
    }
   ],
   "javasolt": [],
