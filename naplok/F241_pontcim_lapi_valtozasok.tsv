@@ -74,6 +74,9 @@ H0174|BDB161|-/1/-	osszegzes	1	fák, amelyeket ültetett	fák	ROVIDULES	javulas	
 H0183|BDB176|Hithpa'el/-/-	osszegzes	Hithpa'el	kíván, vágyik, áhítozik, testi vágyakról	kíván, vágyik, áhítozik	ROVIDULES	javulas	A „testi vágyakról” egy felsorolás első használati alanya, egyedül hamisan szűkít; a jelentés megmarad.	opus:claude-opus-5-5
 H0183|BDB176|Pi'el/-/-	osszegzes	Pi'el		kíván	URESBOL	javulas	Az üres helyére a gondolatjel utáni valódi jelentés („kíván”) került.	opus:claude-opus-5-5
 H0184|BDB182|Hithpa'el/-/-	osszegzes	Hithpa'el	jelöljétek ki magatoknak, mérjétek ki		URESRE	javulas	A régi egy igehelyi alak versfordítása volt, nem a szakasz meghatározása.	opus:claude-opus-5-5
+H0213|BDB235|Qal/3/-	kibontott	Qal 3	siet, igyekszik, ל + főnévi igenév követi	siet, igyekszik	ROVIDULES	javulas	a záró vonzat-jegyzet („ל + főnévi igenév követi”) elmarad, a meghatározás („siet, igyekszik”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0213|BDB235|Qal/3/-	osszegzes	Qal 3	siet, igyekszik, ל + főnévi igenév követi	siet, igyekszik	ROVIDULES	javulas	a záró vonzat-jegyzet („ל + főnévi igenév követi”) elmarad, a meghatározás („siet, igyekszik”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0213|BDB235|Qal/3/-	token	Qal 3	siet, igyekszik, ל + főnévi igenév követi	siet, igyekszik	ROVIDULES	javulas	a záró vonzat-jegyzet („ל + főnévi igenév követi”) elmarad, a meghatározás („siet, igyekszik”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H0215|BDB236|Niph'al/-/-	osszegzes	Niph'al		megvilágosodni	URESBOL	javulas	Az üres helyett a gondolatjel utáni valódi jelentés (megvilágosodni) áll.	opus:claude-opus-5-5
 H0215|BDB236|Qal/-/-	osszegzes	Qal	világossá válni, fényleni, a napról	világossá válni, fényleni	ROVIDULES	javulas	A „napról” felsorolás első alanya (utána a szemekről), egyedül szűkít; a jelentés megmarad.	opus:claude-opus-5-5
 H0239|BDB271|Pi'el/-/-	osszegzes	Pi'el		mérlegelni, megvizsgálni, kipróbálni	URESBOL	javulas	A régi üres volt; az új a Pi'el meghatározása.	opus:claude-opus-5-5
@@ -106,8 +109,14 @@ H0414|BDB427|-/3/a	token	3.a	és		URESRE	javulas	Az „és” töredék eltűnik
 H0430|BDB430|-/4/b	osszegzes	4.b	személyekkel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H0441|BDB503|-/2/-	osszegzes	2		barát, bizalmas	URESBOL_ARANY	javulas	arany: barát, bizalmas (H0441/4)	gepi
 H0481|BDB491|Pi'el/-/-	osszegzes	Pi'el		köt	URESBOL	javulas	Az üres helyére a valódi jelentés („köt”) került.	opus:claude-opus-5-5
+H0503|BDB504|-/1/b	kibontott	1.b	׳א + más szám általában megelőzi		URESRE	javulas	a glossza csak helyzetjegyzet („׳א + más szám általában megelőzi”), nem jelentés; a forrásban nincs meghatározás (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0503|BDB504|-/1/b	osszegzes	1.b	׳א + más szám általában megelőzi		URESRE	javulas	a glossza csak helyzetjegyzet („׳א + más szám általában megelőzi”), nem jelentés; a forrásban nincs meghatározás (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0503|BDB504|-/1/b	token	1.b	׳א + más szám általában megelőzi		URESRE	javulas	a glossza csak helyzetjegyzet („׳א + más szám általában megelőzi”), nem jelentés; a forrásban nincs meghatározás (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H0525|BDB540|fej	fej	fej	mellette voltam építész, mestermunkás	művész, építész, mestermunkás, mint szilárd és biztos a mesterségében	CSERE	javulas	A régi glossza a Péld 8:30 példaversének fordítása („mellette voltam”), az új a forrás meghatározása: „művész, építész, mestermunkás”.	opus:claude-opus-5-5
 H0541|BDB548|Hiph'il/-/-	osszegzes	Hiph'il		erőt mutatni, erősnek lenni	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
+H0541|BDB548|Pi'el/2/-	kibontott	Pi'el 2	biztosítani, magának biztosítani, mindig ל + suffixummal követi	biztosítani, magának biztosítani	ROVIDULES	javulas	a záró vonzat-jegyzet („mindig ל + suffixummal követi”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0541|BDB548|Pi'el/2/-	osszegzes	Pi'el 2	biztosítani, magának biztosítani, mindig ל + suffixummal követi	biztosítani, magának biztosítani	ROVIDULES	javulas	a záró vonzat-jegyzet („mindig ל + suffixummal követi”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H0541|BDB548|Pi'el/2/-	token	Pi'el 2	biztosítani, magának biztosítani, mindig ל + suffixummal követi	biztosítani, magának biztosítani	ROVIDULES	javulas	a záró vonzat-jegyzet („mindig ל + suffixummal követi”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H0559|BDB557|Hithpa'el/-/-	osszegzes	Hithpa'el		kevélyen viselkedni, dicsekedni	URESBOL_ARANY	javulas	arany: kevélyen viselkedni, dicsekedni (H0559/9)	gepi
 H0562|BDB558|-/2/-	osszegzes	2		ígéret	URESBOL	javulas	Az üres helyett a szakasz első jelentése (ígéret) áll.	opus:claude-opus-5-5
 H0579|BDB583|Pi'el/-/-	osszegzes	Pi'el	találkozni késztet	találkozni késztet (vagy enged)	HOSSZABBODAS	javulas	Az új a meghatározás alternatív jelentésrészét („vagy enged”) is megadja.	opus:claude-opus-5-5
@@ -300,6 +309,9 @@ H2346|BDB2849|-/1/-	kibontott	1	többnyire a városfal kifejezése	a városfal k
 H2346|BDB2849|-/1/-	osszegzes	1	többnyire a városfal kifejezése	a városfal kifejezése	ROVIDULES	javulas	A „többnyire” gyakorisági zaj lekerült, a jelentés (városfal) megmaradt.	opus:claude-opus-5-5
 H2346|BDB2849|-/1/-	token	1	többnyire a városfal kifejezése	a városfal kifejezése	ROVIDULES	javulas	A „többnyire” zajszó eltűnik, a jelentés (városfal) megmarad.	opus:claude-opus-5-5
 H2363|BDB2650|Qal/-/-	osszegzes	Qal		siet	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
+H2388|BDB2680|Qal/3/-	kibontott	Qal 3	szorít, sürget, עַל + infinitivus követi	szorít, sürget	ROVIDULES	javulas	a záró vonzat-jegyzet („עַל + infinitivus követi”) elmarad, a meghatározás („szorít, sürget”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H2388|BDB2680|Qal/3/-	osszegzes	Qal 3	szorít, sürget, עַל + infinitivus követi	szorít, sürget	ROVIDULES	javulas	a záró vonzat-jegyzet („עַל + infinitivus követi”) elmarad, a meghatározás („szorít, sürget”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H2388|BDB2680|Qal/3/-	token	Qal 3	szorít, sürget, עַל + infinitivus követi	szorít, sürget	ROVIDULES	javulas	a záró vonzat-jegyzet („עַל + infinitivus követi”) elmarad, a meghatározás („szorít, sürget”) marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H2404|BDB2700|Pu'al/-/-	osszegzes	Pu'al	jelentése kétséges		URESRE	semleges	A régi csak metamegjegyzés (jelentése kétséges) volt; az üres ugyanazt jelzi, egyik sem ad jelentést.	opus:claude-opus-5-5
 H2404|BDB2700|Qal/-/-	osszegzes	Qal		fát vág vagy gyűjt	URESBOL	javulas	A régi üres volt; az új a szakasz meghatározása.	opus:claude-opus-5-5
 H2416|BDB9522|-/2/-	osszegzes	2		élet	URESBOL	javulas	Az üres helyett a szakasz jelentése (élet) áll.	opus:claude-opus-5-5
@@ -363,6 +375,9 @@ H3125|BDB3502|fej	fej	fej	és Jeruzsálem fiait eladtátok az ióniaiak fiainak	
 H3176|BDB3515|Hiph'il/-/-	osszegzes	Hiph'il	várni, késlekedni, abszolút	várni, késlekedni	ROVIDULES	javulas	Az „abszolút” nyelvtani zaj eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
 H3198|BDB3536|Hoph'al/-/-	osszegzes	Hoph'al	fájdalommal is megfenyíttetik		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3198|BDB3536|Niph'al/-/-	osszegzes	Niph'al	jöjjetek hát és vitatkozzunk együtt		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
+H3201|BDB3539|Qal/1/a	kibontott	Qal 1.a	rendszerint utána לְ + infinitivus		URESRE	javulas	a glossza csak vonzatjegyzet („rendszerint utána לְ + infinitivus”), nem jelentés (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3201|BDB3539|Qal/1/a	osszegzes	Qal 1.a	rendszerint utána לְ + infinitivus		URESRE	javulas	a glossza csak vonzatjegyzet („rendszerint utána לְ + infinitivus”), nem jelentés (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3201|BDB3539|Qal/1/a	token	Qal 1.a	rendszerint utána לְ + infinitivus		URESRE	javulas	a glossza csak vonzatjegyzet („rendszerint utána לְ + infinitivus”), nem jelentés (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H3205|BDB3542|Qal/1/c	kibontott	Qal 1.c	átvitt értelemben a gonoszokról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3205|BDB3542|Qal/1/c	osszegzes	Qal 1.c	átvitt értelemben a gonoszokról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3205|BDB3542|Qal/1/c	token	Qal 1.c	átvitt értelemben a gonoszokról		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -406,6 +421,9 @@ H3381|BDB3717|Qal/3/d	osszegzes	Qal 3.d	a szakállra		URESRE_NEMHIBA	javulas	az 
 H3381|BDB3717|Qal/3/d	token	Qal 3.d	a szakállra		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3384|BDB3721|Niph'al/-/-	osszegzes	Niph'al	átlövetik	átlövetik (nyilakkal)	HOSSZABBODAS	javulas	Az új a jelentést a „nyilakkal” pontosítással egészíti ki.	opus:claude-opus-5-5
 H3447|BDB3791|Hiph'il/-/-	osszegzes	Hiph'il		kinyújtani, odatartani	URESBOL	javulas	A régi üres volt; az új a törzs meghatározása.	opus:claude-opus-5-5
+H3460|BDB8840|-/2/-	kibontott	2	יָהוּ+? Zebulon	Zebulon	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója („Zebulon”) marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3460|BDB8840|-/2/-	osszegzes	2	יָהוּ+? Zebulon	Zebulon	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója („Zebulon”) marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3460|BDB8840|-/2/-	token	2	יָהוּ+? Zebulon	Zebulon	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója („Zebulon”) marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H3462|BDB3798|Qal/-/-	osszegzes	Qal		alszik, elalszik, és alva van	URESBOL	javulas	Az üres helyett a valódi jelentés (alszik, elalszik) áll.	opus:claude-opus-5-5
 H3478|BDB8317|-/2/c	kibontott	2.c	összesen 142-szer		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H3478|BDB8317|-/2/c	osszegzes	2.c	összesen 142-szer		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
@@ -416,6 +434,9 @@ H3548|BDB3931|-/3/a	kibontott	3.a	Míká Efraim hegyvidékén a saját fiát sze
 H3548|BDB3931|-/3/a	osszegzes	3.a	Míká Efraim hegyvidékén a saját fiát szentelte fel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3548|BDB3931|-/3/a	token	3.a	Míká Efraim hegyvidékén a saját fiát szentelte fel		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H3574|BDB4237|fej	fej	fej	kivezeti a foglyokat a jólétbe	jólét	ROVIDULES	javulas	A régi a Zsolt 68:7 példájának fordítása („kivezeti a foglyokat…”), az új a jelentés: „jólét”.	opus:claude-opus-5-5
+H3615|BDB4019|Pi'el/1/c	kibontott	Pi'el 1.c	befejezni valaminek a megtételét, rendszerint utána ל + infinitivus	befejezni valaminek a megtételét	ROVIDULES	javulas	a záró vonzat-jegyzet („rendszerint utána ל + infinitivus”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3615|BDB4019|Pi'el/1/c	osszegzes	Pi'el 1.c	befejezni valaminek a megtételét, rendszerint utána ל + infinitivus	befejezni valaminek a megtételét	ROVIDULES	javulas	a záró vonzat-jegyzet („rendszerint utána ל + infinitivus”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H3615|BDB4019|Pi'el/1/c	token	Pi'el 1.c	befejezni valaminek a megtételét, rendszerint utána ל + infinitivus	befejezni valaminek a megtételét	ROVIDULES	javulas	a záró vonzat-jegyzet („rendszerint utána ל + infinitivus”) elmarad, a meghatározás marad (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H3651|BDB3945|-/3/-	osszegzes	3		becsületes (emberek)	URESBOL_ARANY	javulas	arany: becsületes (emberek) (H3651/6)	gepi
 H3655|BDB4078|Pi'el/-/-	osszegzes	Pi'el	néven szólítottalak, címet adva neked		URESRE	javulas	A régi versfordítás volt; az új üres.	opus:claude-opus-5-5
 H3673|BDB9615|Pe'al/-/-	osszegzes	Pe'al	utána		URESRE	javulas	A régi „utána” töredék eltűnt.	opus:claude-opus-5-5
@@ -620,6 +641,12 @@ H5771|BDB5869|-/1/a	token	1.a	ifjúságom vétkei		URESRE_NEMHIBA	javulas	az egy
 H5779|BDB5904|Qal/-/-	osszegzes	Qal	rokon értelmű		URESRE	javulas	A régi csonka nyelvtani töredék („rokon értelmű”) volt; az üres jobb.	opus:claude-opus-5-5
 H5782|BDB5914|Qal/-/-	osszegzes	Qal		cselekvésre ébred	URESBOL_ARANY	javulas	arany: cselekvésre ébred (H5782/3)	gepi
 H5826|BDB5968|Qal/-/-	osszegzes	Qal		segít	URESBOL	javulas	Az üres helyett a valódi jelentés (segít) áll.	opus:claude-opus-5-5
+H5838|BDB5978|-/12/-	kibontott	12	יָה+? Júda	Júda	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H5838|BDB5978|-/12/-	osszegzes	12	יָה+? Júda	Júda	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H5838|BDB5978|-/12/-	token	12	יָה+? Júda	Júda	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H5838|BDB5978|-/9/-	kibontott	9	יָה+? Zerubbábel	Zerubbábel	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H5838|BDB5978|-/9/-	osszegzes	9	יָה+? Zerubbábel	Zerubbábel	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
+H5838|BDB5978|-/9/-	token	9	יָה+? Zerubbábel	Zerubbábel	ROVIDULES	javulas	a héber névtöredék és a „+?” elmarad, a viselő azonosítója marad, mint a testvérszakaszokban (F241-D20, vonzat-jegyzet)	manual:claude-opus-5-5 (gazda)
 H5842|BDB5984|-/2/-	kibontott	2	valószínűleg		URESRE	javulas	A „valószínűleg” puszta töredék, eltűnése zajt szüntet meg.	opus:claude-opus-5-5
 H5842|BDB5984|-/2/-	osszegzes	2	valószínűleg		URESRE	javulas	A régi „valószínűleg” zaj volt; az üres jobb.	opus:claude-opus-5-5
 H5842|BDB5984|-/2/-	token	2	valószínűleg		URESRE	javulas	A „valószínűleg” puszta töredék, eltűnése zajt szüntet meg.	opus:claude-opus-5-5
@@ -715,6 +742,9 @@ H6976|BDB7383|-/2/-	token	2		pap	URESBOL	javulas	A régi üres volt; az új a sz
 H7092|BDB7515|Qal/-/-	osszegzes	Qal		bezárja a kezét	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
 H7114|BDB7544|Qal/-/-	osszegzes	Qal	rövidnek lenni, az ágyról	rövidnek lenni	ROVIDULES	javulas	Az „ágyról” felsorolás első alanya, egyedül szűkít; a jelentés (rövidnek lenni) megmarad.	opus:claude-opus-5-5
 H7114|BDB7547|Qal/-/-	osszegzes	Qal	aratni, a termés tárgyesetével	aratni	ROVIDULES	javulas	A tárgyeset-megjegyzés eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
+H7121|BDB7550|Qal/6/g	kibontott	Qal 6.g	a dolgot jelölő ל +	a dolgot jelölő ל	ROVIDULES	javulas	a lógó záró „+” elmarad: „a dolgot jelölő ל” (egyezik az aranyminta cím-mezőjével; integrátori döntés, 2026-12-14)	manual:claude-opus-5-5 (gazda)
+H7121|BDB7550|Qal/6/g	osszegzes	Qal 6.g	a dolgot jelölő ל +	a dolgot jelölő ל	ROVIDULES	javulas	a lógó záró „+” elmarad: „a dolgot jelölő ל” (egyezik az aranyminta cím-mezőjével; integrátori döntés, 2026-12-14)	manual:claude-opus-5-5 (gazda)
+H7121|BDB7550|Qal/6/g	token	Qal 6.g	a dolgot jelölő ל +	a dolgot jelölő ל	ROVIDULES	javulas	a lógó záró „+” elmarad: „a dolgot jelölő ל” (egyezik az aranyminta cím-mezőjével; integrátori döntés, 2026-12-14)	manual:claude-opus-5-5 (gazda)
 H7130|BDB7566|-/1/g	kibontott	1.g	kezedet kebeled belsejéből		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H7130|BDB7566|-/1/g	osszegzes	1.g	kezedet kebeled belsejéből		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H7130|BDB7566|-/1/g	token	1.g	kezedet kebeled belsejéből		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi

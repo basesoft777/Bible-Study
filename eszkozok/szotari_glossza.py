@@ -384,7 +384,7 @@ def szofaj_fej_glossza(s):
     return g
 
 
-def bdb_olvasoi_glossza(jel, cimke, szoveg):
+def _bdb_olvasoi_glossza_alap(jel, cimke, szoveg):
     """A BDB-szakasz olvasói meghatározása: az `olvasoi_glossza` eredménye, címke nélkül két további szabállyal (a
     szakasz első példájának leírása nem a jelentés):
     (b) birtokos példalista („folyóé 1Móz 2:11, állatoké 2:19, városé 26:33”: legalább 2 különböző „X-é <igehely>” tétel,
@@ -427,6 +427,44 @@ def bdb_olvasoi_glossza(jel, cimke, szoveg):
     if not m or len(re.findall(r'[^\W\d_]+', g[m.start():])) < _MELLEKMONDAT_MIN_SZO or _ELOREMUTATO_RX.search(g[:m.start()]):
         return g
     return mellekmondat_le(g)
+
+
+# F241-D20, vonzat-jegyzet a glossza helyén (13 BDB-egység): a `_GLOSSZA_VAG` a „+” előtti héber betűnél nem vág, ezért
+# a „siet, igyekszik, ל + főnévi igenév követi” vagy a „יָה+? Júda” egyben maradt. Szerkezeti, Strong-független szabály.
+_HEBER_BETU = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f]')
+_HEBER_PLUSZ_FEJLEC = re.compile(r'(?:[^\W\d_]+ )*[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f]+ \+ (?:személy|dolog|hely)')
+_LOGO_PLUSZ = re.compile(r'(?:[^\W\d_]+ )+[\u0590-\u05ff\ufb1d-\ufb4f]+ \+')
+# előtag nélküli alpont-fejléc „<héber> + <1–2 magyar szó>” („׳שׁ + más szám”, a testvér „más szám nélkül” párja; a független ellenőr)
+_HEBER_PLUSZ_ROVID = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f׳]+ \+ [^\W\d_]+(?: [^\W\d_]+)?')
+# héber névtöredék + „+?” + a név viselőjének azonosítója („יָהוּ+? Zebulon”): a magyar rész a glossza (a testvérszakaszok mintája)
+_HEBER_NEVTOREDEK = re.compile(r'^[\u0590-\u05ff\ufb1d-\ufb4f\u200e\u200f׳]+\+\?\s*(?P<nev>[^\W\d_][^\u0590-\u05ff\ufb1d-\ufb4f]*)$')
+
+
+def vonzat_jegyzet_le(g):
+    """A glosszából az első vesszős, héber betűt tartalmazó tag és minden utána álló elmarad (a jelentés-tag marad; a héber
+    nélküli „+” nem vág); ha előtte nincs meghatározás, None. A „<héber>+? Név” tagból a név marad. Kivétel: a teljes glossza `[magyar szavak] <héber elöljáró> + <személy|dolog|
+    hely>` szerkezet-fejléc (változatlan); a lógó záró „ +” (magyar leírás + héber elöljáró után) csak levágódik."""
+    if not g or not _HEBER_BETU.search(g):
+        return g
+    if _HEBER_PLUSZ_FEJLEC.fullmatch(g) or _HEBER_PLUSZ_ROVID.fullmatch(g):
+        return g
+    if _LOGO_PLUSZ.fullmatch(g):
+        return g[:-2].rstrip()
+    tagok = [t.strip() for t in g.split(',')]
+    for i, t in enumerate(tagok):
+        if _HEBER_BETU.search(t):   # a héber nélküli „+” (`tárgyesettel +`, `..., +`) a régi úton marad
+            m = _HEBER_NEVTOREDEK.match(t)
+            if m and m.group('nev').strip():
+                return ', '.join(tagok[:i] + [m.group('nev').strip()])
+            return ', '.join(tagok[:i]) or None
+    return g
+
+
+def bdb_olvasoi_glossza(jel, cimke, szoveg):
+    """A BDB-szakasz olvasói meghatározása (az `_bdb_olvasoi_glossza_alap` eredménye) a `vonzat_jegyzet_le` szabályával;
+    jóváhagyott címkénél változatlan."""
+    g = _bdb_olvasoi_glossza_alap(jel, cimke, szoveg)
+    return g if cimke else vonzat_jegyzet_le(g)
 
 
 # F241-D20, `pontcim` ok, „fordított” osztály: a glossza nem a címszó jelentése, hanem nem-jelentés szó („talán”, „olv”,
