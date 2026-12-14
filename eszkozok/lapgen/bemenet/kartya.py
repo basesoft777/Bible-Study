@@ -163,8 +163,8 @@ _GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*(?=[a-záéíóöő�
 _GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d\u0590-\ufb4f])|\s[—–]\s|\s\+|[\u0590-\ufb4f]|\d|'
                      r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
 _GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'főleg', 'többnyire', 'tárgya',
-                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'mindig', 'gyakran', 'néha'))
-_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő))+$')
+                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'néha'))   # a „mindig …”, „gyakran …” megszorítás marad (lapi mérés: H5545, H5137, H4784)
+_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő)|,\s*(?:mindig|gyakran))+$')
 _GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
                            'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé', 'mai'))   # „mai Beit …”: helynév-azonosítás (H1032/5)
 
@@ -220,6 +220,9 @@ def gondolatjel_utani_glossza(hu):
                 and g.lower() not in _NEM_JELENTES and (g.split(' ')[0].lower() not in _GJ_KULSO_SZO or _GJ_ROL_ELOTAG.match(g))
                 and not (re.match(r'(?:a|az) ', g) and not _GJ_ROL_ELOTAG.match(g) and _GJ_NEVELOS_NEM.search(g))
                 and not _GJ_NEM_JELENTES.search(g)
+                # „— 1 alany a föld, …”: az alany-megjegyzés nem jelentés (a régi, számjegynél megálló jelölő ezt kiejtette;
+                # a szakaszszám-jel ugrása óta átjutott: H7430/3+4, F241-D20 pontcim lapi mérés)
+                and not re.match(r'(?:másutt\s+)?alanya?\b', g)
                 and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
     for m in _GJ_KEZDET.finditer(hu or ''):
         # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
