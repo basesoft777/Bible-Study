@@ -40,3 +40,10 @@
 | MOTIVUM-HIV-AZONOSITO | új ok, nincs mérés-sora | a MOTIVUM-HIV-kör |
 
 Figyelmeztetés: LAPON-BELUL-ELLENTMOND (kis minta).
+
+## Független ellenőrzés (Opus 5.5): ELTÉRÉS 3 tétel, egy javítókör
+1. A pontcim mért értéke (693 jelölt) már tartalmazza a 190 név szerint nyitottat. Javítva: a `nyitott` mező `-` értéke azt jelenti, hogy „a mért érték tartalmazza”; ekkor a találatszám az `utana`, és a `--futtat` csak azt veti össze.
+2. A csoportválasztás visszaesett a mód összes sorára, ha egy ok saját csoportjának minden sora `[BEFAGYASZTOTT]` volt. Javítva.
+3. Az E51 leírásából hiányzott a befagyasztott sorok kizárása. Javítva.
+
+A javítás után az összesítő változatlan: 9 okon HIBA lenne, 1 figyelmeztetés, 15 jelzés.

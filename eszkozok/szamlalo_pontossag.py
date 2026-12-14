@@ -163,10 +163,10 @@ def okhoz_sorok(ok_id, meres_sorok):
     mód egészére szól."""
     pont = [r for r in meres_sorok if r['itelet'] in PONTOSSAGI]
     telj = [r for r in meres_sorok if r['itelet'] not in PONTOSSAGI]
-    # a kizárt (befagyasztott) sor a csoport-döntésben nem vesz részt, de a kiválasztott csoportban megmarad (a `szamol` számolja)
+    # a csoport-döntésben a befagyasztott sor is számít: ha az ok saját csoportja csupa befagyasztott sor, nincs visszaesés
     return [r for resz in (pont, telj)
             for r in ([x for x in resz if x['csoport'] == ok_id]
-                      if any(x['csoport'] == ok_id and not befagyasztott(x) for x in resz) else resz)]
+                      if any(x['csoport'] == ok_id for x in resz) else resz)]
 
 
 def formaz(ertek):
@@ -294,8 +294,14 @@ def _int(szoveg):
 
 
 def nyitott_ertek(r):
-    """A mérés-sor `nyitott` mezője egészként; a rossz alakot a `meresek_tabla` jelzi, itt 0."""
+    """A mérés-sor `nyitott` mezője egészként; a rossz alakot a `meresek_tabla` jelzi, itt 0. A `-` (a nyitott a mért
+    értékben) is 0: a találatszám ekkor `utana`."""
     return int(r['nyitott']) if re.fullmatch(r'\d+', r.get('nyitott', '')) else 0
+
+
+def nyitott_a_mertekben(r):
+    """A mérés-sor `nyitott` mezője `-`: a számláló mért értéke (`utana`) már tartalmazza a név szerint nyitottat."""
+    return r.get('nyitott', '') == NINCS
 
 
 def meresek_tabla(szoveg):
@@ -316,8 +322,8 @@ def meresek_tabla(szoveg):
         if ok in sorok:
             hibak.append((HIBA, n, ok, '%s: az ok kétszer áll (a %d. sor már mérte)' % (ok, sorok[ok][0])))
             continue
-        if not re.fullmatch(r'\d+', r['nyitott']):
-            hibak.append((HIBA, n, ok, '%s: a `nyitott` nem nemnegatív egész (%r)' % (ok, r['nyitott'])))
+        if not re.fullmatch(r'\d+', r['nyitott']) and r['nyitott'] != NINCS:
+            hibak.append((HIBA, n, ok, '%s: a `nyitott` nem nemnegatív egész és nem `-` (%r)' % (ok, r['nyitott'])))
         if not _PROVENIENCIA_RX.match(r['proveniencia']):
             hibak.append((HIBA, n, ok, '%s: a proveniencia üres vagy rossz alakú (`manual` vagy `scope=… | forras=… | '
                                        'ts=…`): %r' % (ok, r['proveniencia'])))
@@ -570,7 +576,7 @@ def futtat(root=None, ok_id=None, idokorlat=1800, ki=print):
     mszoveg = olvas(root, None, MERESEK)
     meresek = meresek_tabla(mszoveg)[1] if mszoveg is not None else {}
     meresek = meresek or {}
-    eltero = nem_nulla_nyitott = 0
+    eltero = 0
     idk = [ok_id] if ok_id else list(okok)
     for oid in idk:
         r = okok[oid]
@@ -580,14 +586,19 @@ def futtat(root=None, ok_id=None, idokorlat=1800, ki=print):
             continue
         tarolt_utana = _int(r.get('utana', ''))
         tarolt_ny = nyitott_ertek(meresek[oid][1]) if oid in meresek else 0
+        ny_merteken = oid in meresek and nyitott_a_mertekben(meresek[oid][1])
         mert, ny, uzenet = szamlalo_futtat(root, r['szamlalo'], idokorlat)
         if mert is None:
             ki('HIBA %s: %s' % (oid, uzenet))
             eltero += 1
             continue
-        if ny and tarolt_ny == 0:
-            nem_nulla_nyitott += 1
-        if mert == tarolt_utana and ny == tarolt_ny:
+        if ny_merteken:
+            if mert == tarolt_utana:
+                ki('rendben %s: utana=%d (a nyitott a mért értékben)' % (oid, mert))
+            else:
+                ki('HIBA %s: tárolt utana=%s, mért utana=%d (a nyitott a mért értékben)' % (oid, r.get('utana', ''), mert))
+                eltero += 1
+        elif mert == tarolt_utana and ny == tarolt_ny:
             ki('rendben %s: utana=%d, nyitott=%d (tárolt = mért)' % (oid, mert, ny))
         else:
             ki('HIBA %s: tárolt utana=%s nyitott=%d, mért utana=%d nyitott=%d' % (oid, r.get('utana', ''), tarolt_ny, mert, ny))

@@ -250,6 +250,17 @@ class Allapot(FixtureAlap):
             t = self._allapot([ok_sor(utana='3')], [mrow(nyitott=rossz, pontossag='1.00')], meres_tsv(V, V, V))
             self.assertTrue(any('`nyitott` nem nemnegatív egész' in u for u in self._szint(t, SP.HIBA)), rossz)
 
+    def test_nyitott_kotojel_elfogadott_talalatszam_utana(self):
+        # `-`: a mért érték már tartalmazza a nyitottat: a találatszám = utana (3), nincs "nem nemnegatív" hiba
+        t = self._allapot([ok_sor(utana='3')], [mrow(nyitott='-', pontossag='1.00')], meres_tsv(V, V, V))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        t = self._allapot([ok_sor(utana='3')], [mrow(nyitott='-', pontossag='1.00')], meres_tsv(V, V))
+        self.assertTrue(any('a mérés 2 találatot ítél, a számláló ma 3' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_nyitott_kotojel_nulla_utana_nyitott_ok_hiba(self):
+        t = self._allapot([ok_sor(utana='0')], [mrow(nyitott='-')], meres_tsv())
+        self.assertTrue(any('nyitott ok 0-s számlálóval' in u for u in self._szint(t, SP.HIBA)))
+
     def test_regi_ot_oszlopos_fejlec_hiba(self):
         self._ir(self._fajlok([ok_sor()], []))
         regi = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'proveniencia')
@@ -357,6 +368,20 @@ class Befagyasztott(FixtureAlap):
         mero = self._mero(('lexikon/valami.md', V, self.BF + ' x'), ('L-002', V, 'b'))
         f = self._fajlok_bf([ok_sor(utana='1')], [mrow(pontossag='1.00')], mero)
         self.assertTrue(any('a [BEFAGYASZTOTT] jelölt sor lapja' in u for u in self._hibak(f)))
+
+    def test_okhoz_sorok_csupa_befagyasztott_sajat_csoport_nem_esik_vissza(self):
+        # két ok egy TSV-ben: OK-B csak befagyasztott sorral, OK-A normális sorokkal
+        sorok = [
+            ('L-001', '1', 'OK-A', V, '-', 'b'),
+            ('KIRALY-001.md', '2', 'OK-B', V, '-', self.BF + ' régi'),
+        ]
+        mero = '\n'.join(['\t'.join(SP.MERES_OSZLOPOK)] + ['\t'.join(x) for x in sorok]) + '\n'
+        ms = SP.meres_sorai(mero)
+        b = SP.okhoz_sorok('OK-B', ms)
+        self.assertEqual([r['csoport'] for r in b], ['OK-B'])
+        s = SP.szamol(b)
+        self.assertEqual((s['n'], s['kizart']), (0, 1))
+        self.assertEqual([r['csoport'] for r in SP.okhoz_sorok('OK-A', ms)], ['OK-A'])
 
     def test_hianyzo_befagyasztas_tabla_hiba(self):
         mero = self._mero(('KIRALY-001.md', V, self.BF + ' x'), ('L-002', V, 'b'))
@@ -504,6 +529,15 @@ class Futtat(FixtureAlap):
         kod, szoveg = self._cli(['--futtat', '--ok', 'OK-A'])
         self.assertEqual(kod, 1)
         self.assertIn('tárolt utana=0 nyitott=5, mért utana=0 nyitott=2', szoveg)
+
+    def test_kotojel_nyitott_nem_jelez_nyitott_eltérést(self):
+        self._beallit(3, 2, 3, '-')
+        kod, szoveg = self._cli(['--futtat', '--ok', 'OK-A'])
+        self.assertEqual(kod, 0, szoveg)
+        self.assertIn('rendben OK-A: utana=3 (a nyitott a mért értékben)', szoveg)
+        self._beallit(4, 0, 3, '-')
+        kod, szoveg = self._cli(['--futtat', '--ok', 'OK-A'])
+        self.assertEqual(kod, 1)
 
     def test_ismeretlen_ok_2(self):
         self._beallit(0, 0, 0, 0)
