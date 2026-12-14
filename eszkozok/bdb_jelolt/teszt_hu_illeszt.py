@@ -59,6 +59,24 @@ class Szabalyok(unittest.TestCase):
         self.assertEqual(e[1][0], 'horgonnyal')
         self.assertEqual(e[2][:3], ['illeszkedik', 'T:Pu`al'.replace('`', "'"), hu.index('Pu`al')])
 
+    def test_r3x_nem_kozvetlen_kovetkezo_torzs_moge_nem(self):
+        # F241 (7) d): a „3” jelölő a magyarban csak a Pu`al (a nem közvetlenül következő törzsnév-sor) után állna; szűrt módban
+        # ezért elakad, és a horgony-lépés köti; a köztes „4” és a Pu`al a saját helyére kerül
+        sorok = [sor('', 'x', 'fej'),
+                 sor('3', 'with accusative Gen 8:21'),
+                 sor('4', 'plain Gen 9:1'),
+                 sor('Pu`al', 'Isa 65:20')]
+        hu = 'fej. a dolog tárgyesetével 1Móz 8:21. 4 más 1Móz 9:1. Pu`al imperfectum 3. hímnemű egyes szám Ézs 65:20'
+        e = hi.strong_illeszt(sorok, hu)[0]
+        self.assertEqual(e[1][0], 'horgonnyal')
+        self.assertEqual(e[2][::2], ['illeszkedik', hu.index('4 más')])
+        self.assertEqual(e[3][::2], ['illeszkedik', hu.index('Pu`al')])
+
+    def test_nyelvtani_poziciok_prezentacios_alak(self):
+        # F241 (7) a): a prezentációs alakú שׁ is héber betű a személyjel után; a valódi jelölő („2 többes szám: urak”) nem személyjel
+        hu = 'ige perfectum 1. egyes szám \uFB2Aוב; 2 többes szám: urak'
+        self.assertEqual(hi.nyelvtani_poziciok(hu), {hu.index('1. egyes')})
+
     def test_reszleges_jeloles_megmarad(self):
         # a korábbi részleges frissítés jelölése megmarad, az azonos Strong-halmazé cserélődik (ismételhető)
         fej = ('# GENERÁLT: x --ts 2026-10-18 — y.' + hi.RESZLEGES + ' H8034 (--strong, ts=2026-10-29; a, b); a többi.',
@@ -124,6 +142,30 @@ class Valos(unittest.TestCase):
                 kov = next((q for q in poz if q > p), len(hu))
                 if len(hu[p:kov].strip()) <= len(x['jel']) + 3:
                     self.assertLessEqual(len(re.sub(r'<[^>]+>', '', x['szoveg']).strip()), 8, x['sorszam'])
+
+
+    def _kezdet(self, st, sorszam):
+        (kat, _, p), hu = self._sor(st, sorszam)
+        return kat, hu[p:p + 40]
+
+    def test_f241_h1869_szemelyjel_horgony(self):
+        # F241 HU-ILLESZT-SZEMELYJEL: a Qal személyjeles ragozási sorai nem lopják el a szakaszhatárt
+        self.assertTrue(self._kezdet('H1869', '4')[1].startswith('1 tapos'), self._kezdet('H1869', '4'))
+        self.assertTrue(self._kezdet('H1869', '5')[1].startswith('2 rálép'), self._kezdet('H1869', '5'))
+        kat, kezdet = self._kezdet('H1869', '6')
+        self.assertTrue(kezdet.startswith('3 présben'), kezdet)
+        self.assertEqual(kat, 'horgonnyal')
+        self.assertTrue(self._kezdet('H1869', '9')[1].startswith('1 tapos, letipor'), self._kezdet('H1869', '9'))
+
+    def test_f241_h5221_hophal_horgony(self):
+        self.assertTrue(self._kezdet('H5221', '24')[1].startswith('1 = ütést kapni'), self._kezdet('H5221', '24'))
+
+    def test_f241_h7646_betus_alpont(self):
+        self.assertTrue(self._kezdet('H7646', '21')[1].startswith('1.a. kielégít'), self._kezdet('H7646', '21'))
+
+    def test_f241_h7760_h5922_szamozott_alpont(self):
+        self.assertTrue(self._kezdet('H7760', '6')[1].startswith('1. a. tenni'), self._kezdet('H7760', '6'))
+        self.assertTrue(self._kezdet('H5922', '3')[1].startswith('1. a. -on'), self._kezdet('H5922', '3'))
 
 
 class SzakaszEgyAzEgyhez(unittest.TestCase):

@@ -116,10 +116,26 @@ SIGLUM_SOR = re.compile(r'\^[ivx]+,(?:\s?\d+[.,]?)+\s$')
 #      utána (a „suffixummal”, „cohortativus”, „consecutivummal” után) közvetlenül a héber alak. A szűrés csak akkor él, ha
 #      a Strong illesztése tőle nem romlik (nem lesz több elakadt vagy horgonnyal illesztett sor; `strong_illeszt`): ahol a
 #      magyar fordítás a valódi jelölőt nem írja ki („Szakmai értelemben 3 présben”, H1869), a szűrés a mohó illesztést a
-#      szócikk végéig csúsztatná.
+#      szócikk végéig csúsztatná. (A feltétel a (7) c) pontban pontosított: a szűretlen illesztés személyjelre kötött sorát is
+#      rossznak számoljuk, így a szűrés akkor él, ha attól nem lesz több elakadt, horgonnyal illesztett vagy személyjelre kötött sor.)
+#  (7) F241 HU-ILLESZT-SZEMELYJEL (2026-12-14): a magyar alaklista személyjele („1. egyes szám”, „3. hímnemű többes szám”) a
+#      szakaszhatárt elcsúsztatta (az adat/bdb_szakasz_hu.tsv 21 sora, 14 Strong). Javítások:
+#      a) a `NYELVTANI_HU` héber-tartománya a prezentációs alakokat (U+FB1D–FB4F, pl. שׁ/שׂ) is fogja (H7592, H7760, H7911,
+#         H7931, H8354);
+#      b) a `NYELVTANI_HU_ELOTT` a „suffixummal”, „szám(ú)”, „Qr”, „Kt” után is él (H2142, H5922, H5750);
+#      c) a `strong_illeszt` kapcsolója a szűretlen illesztés személyjelre kötött sorát is rossznak számolja
+#         (`nyelvtani_poziciok`), így a „nem lesz több elakadt sor” feltétel nem a hamis kötést jutalmazza (H1869);
+#      d) szűrt módban a sor nem törzsnév-jelölője nem kötődhet a következő törzsnév-sor törzsnevének forrás szerinti
+#         előfordulása mögé (az R3x általánosítása a nem közvetlenül következő törzsnév-sorra; H1869 Qal 3 -> Hiph'il 3, H4191);
+#      e) horgony-lépés, csak ha a Strongnak van személyjel-pozíciója: a fejezet:vers horgony jelöltjei közül az első, amely
+#         előtt a sor saját jele (nem személyjel) áll az előző szakasz után, a jel „1.a.” alakban is; a saját jel keresése
+#         kihagyja a személyjel-pozíciókat; a tartalék-tagolásjel „. ” előtti számtokenre áll (H5221 Hoph'al 1 „1 = ütést
+#         kapni”, H7646 „1.a.”, H5927 „33.”). Az alkalmazás indoka: az alaklista ugyanazokat a verseket idézi, ezért a
+#         horgony első előfordulása ott nem megbízható.
 NYELVTANI_HU = re.compile(r'[123]\.? (?:(?:hímnemű|nőnemű|közös nemű) )?(?:egyes|többes|kettes) számú? '
-                          r'(?:(?:suffixummal|cohortativus|consecutivummal) )*[\u0590-\u05FF]')
-NYELVTANI_HU_ELOTT = re.compile(r'(?:[;,+]|perfectum|imperfectum|imperativus|infinitivus|participium|cohortativus|jussivus) $')
+                          r'(?:(?:suffixummal|cohortativus|consecutivummal) )*[\u0590-\u05FF\uFB1D-\uFB4F]')
+NYELVTANI_HU_ELOTT = re.compile(r'(?:[;,+]|perfectum|imperfectum|imperativus|infinitivus|participium|cohortativus|jussivus|'
+                                r'suffixummal|számú?|Qr|Kt) $')
 
 
 def torzs_kulcs(nev):
@@ -226,17 +242,29 @@ def szakasz_egyezes(hasznalt, szak):
 
 def strong_illeszt(sorok, hu):
     """Soronként (kategória, horgony, hu_kezdet) és a Strong-szintű szigorú / horgonyos kategória. A (6) szűréssel
-    (`NYELVTANI_HU`), ha attól nem lesz több nem illeszkedő jelölős sor, különben nélküle (F291, HF76)."""
+    (`NYELVTANI_HU`), ha attól nem lesz több rossz sor, különben nélküle (F291, HF76). Rossz sor: elakadt, horgonnyal
+    illesztett, vagy (jelölős sor, amely) személyjel-pozícióra (`nyelvtani_poziciok`) kötődik (F241, (7) c))."""
     szurt = _strong_illeszt(sorok, hu, True)
     nyers = _strong_illeszt(sorok, hu, False)
+    szemely = nyelvtani_poziciok(hu)
 
     def rossz(e):
-        return sum(1 for r in e[0] if r[0] in ('elakad', 'horgonnyal'))
+        return sum(1 for r in e[0] if r[0] in ('elakad', 'horgonnyal')
+                   or (r[2] is not None and r[2] in szemely and r[0] != 'jelolo_nelkul'))
     return szurt if rossz(szurt) <= rossz(nyers) else nyers
 
 
+def nyelvtani_poziciok(hu):
+    """A magyar szöveg személyjel-pozíciói (F241, (7)): az a számjelölő-pozíció, amelyet a `NYELVTANI_HU` +
+    `NYELVTANI_HU_ELOTT` nyelvtani személyjelnek („1. egyes szám …”) minősít, és a szűrés ezért kivesz a jelölők közül."""
+    return set(p for p, j in magyar_jelolok(hu, False) if j.isdigit() and NYELVTANI_HU.match(hu, p)
+               and NYELVTANI_HU_ELOTT.search(hu[max(0, p - 14):p]))
+
+
 def _strong_illeszt(sorok, hu, nyelvtani):
+    """Egy illesztési menet; `nyelvtani`: a (6) személyjel-szűrés él-e (a visszatérés: `strong_illeszt`)."""
     mj = magyar_jelolok(hu, nyelvtani)
+    szemely = nyelvtani_poziciok(hu) if nyelvtani else set()
     # F144, DT-F144a: a forrás szövege a sorok előtt (`jel` + `szoveg`, címkék nélkül) — az R4 / R3x törzsnév-indexéhez
     en_elotte, acc = [], ''
     for x in sorok:
@@ -270,6 +298,16 @@ def _strong_illeszt(sorok, hu, nyelvtani):
             if hol is None:
                 poz = None
                 break
+            # (7) d): szűrt módban a nem törzsnév-jelölő nem kötődhet a következő törzsnév-sor törzsnevének forrás szerinti
+            # előfordulása mögé (az R3x általánosítása a nem közvetlenül következő törzsnév-sorra)
+            if nyelvtani and not j.startswith('T:'):
+                tk = next((t for t in range(i + 1, len(sorok)) if any(z.startswith('T:') for z in jelek_l[t])), None)
+                if tk is not None:
+                    tj = next(z for z in jelek_l[tk] if z.startswith('T:'))
+                    ht = elofordulas(tj, tk)
+                    if ht is not None and k <= ht < hol:
+                        poz = None
+                        break
             # R3x: a sor első (nem törzsnév) jelölője nem kötődhet a következő sor törzsnév-jelölője mögé (annak a forrás
             # szerinti előfordulása mögé); ilyenkor a sor elakad, és a horgony-lépés kezeli
             if not poz and kov and kov.startswith('T:') and not j.startswith('T:'):
@@ -294,18 +332,39 @@ def _strong_illeszt(sorok, hu, nyelvtani):
         if not m:
             continue
         p = hu.find(m.group(0), also + 1 if also else 0)
+        jel0 = next((j for j in forras_jelolok(x['jel']) if not j.startswith('T:')), None)
+
+        def sajat_jel(a, b):
+            """A sor saját jelének pozíciói a hu[a:b] szakaszban (a személyjel-pozíciók kihagyásával; személyjeles Strongnál
+            az „1.a.” alak is)."""
+            if not jel0:
+                return []
+            vege = r'\.?(?=\s|[a-z]\.)' if szemely else r'\.?(?=\s)'
+            return [t.start() for t in re.finditer(r'(?<!\S)' + re.escape(jel0) + vege, hu[a:b])
+                    if a + t.start() not in szemely]
+        # (7) e): személyjeles Strongnál a horgony első előfordulása nem megbízható (az alaklista ugyanazokat a verseket
+        # idézi): az első jelölt, amely előtt a sor saját jele áll az előző szakasz után
+        if szemely and jel0:
+            q = p
+            while 0 <= q < felso:
+                if q > also and sajat_jel(also, q):
+                    p = q
+                    break
+                q = hu.find(m.group(0), q + 1)
         if 0 <= p < felso and p > also:
             # a szakasz kezdete: a sor saját jelölőjének utolsó előfordulása az előző szakasz és a horgony között (a kapu
             # regexe nem minden helyzetben ismeri fel, pl. „+? 1 Gerár”, H0040); ha nincs, a mondat- vagy tagolásjel után
-            jel0 = next((j for j in forras_jelolok(x['jel']) if not j.startswith('T:')), None)
             eleje = None
-            if jel0:
-                talalat = [t.start() for t in re.finditer(r'(?<!\S)' + re.escape(jel0) + r'\.?(?=\s)', hu[also:p])]
-                if talalat:
-                    eleje = also + talalat[-1]
+            talalat = sajat_jel(also, p)
+            if talalat:
+                eleje = also + talalat[-1]
             if eleje is None:
                 hatar = max(hu.rfind('. ', also, p), hu.rfind('; ', also, p), hu.rfind('— ', also, p))
                 eleje = (hatar + 2) if hatar > also else p
+                if szemely and hatar > also and hu[hatar] == '.':
+                    sz = re.search(r'(?<!\S)\d+$', hu[also:hatar])
+                    if sz:
+                        eleje = also + sz.start()
             e[:] = ['horgonnyal', m.group(0), eleje]
     szocikkfej_horgony(sorok, eredmeny, hu)
     # Strong-szint, szigorú (a kapu _illeszt-je a tábla jelölősorozatán, törzsnév nélkül, mint a kiinduló mérés)
