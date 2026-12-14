@@ -1039,6 +1039,20 @@ def main():
         return gepsor.ELAVULT_FEJ_KOD
 
 
+def db_friss_kapu():
+    """F241 DB-FRISS-OR: a közös olvasó-adatbázis sémája a gép sora ELŐTT és a nehéz lépések (lapgen-tesztsor) előtt, csak a teljes kapuban
+    (ahol a `teszt_tervor.py` is fut). 0: rendben vagy nem mérhető (nincs `PARDES_DB`); 1: a DB elavult; 2: a DB nem olvasható. Nem 0: a kapu megáll."""
+    if not os.environ.get('PARDES_DB'):
+        return 0
+    r = subprocess.run([PY, 'eszkozok/db_friss_or.py'], cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace',
+                       env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    print((r.stdout or '') + (r.stderr or ''), end='')
+    if r.returncode != 0:
+        print('push_elott: MEGÁLL: %s; a sorba állás és a hosszú lépések nem indultak (eszkozok/db_friss_or.py).'
+              % ('a DB elavult' if r.returncode == 1 else 'a DB-frissesség nem mérhető'))
+    return r.returncode
+
+
 def sorban(args):
     """A teljes kapu a gép közös sorában (`gepsor.py`); a részleges és a `--lepes` futás csak a lapot generáló lépéseknél áll sorba
     (`lap_sor`). A sorban állás a gyerekfolyamatokra öröklődik (`PARDES_SOR_TARTVA`), így a lépések nem állnak be újra."""
@@ -1068,6 +1082,9 @@ def sorban(args):
     if rc_d == 0 and lapgen_helyben_megall([x for x in valt.splitlines() if x], args, alap=ag_alap):
         print(LAPGEN_VPS_UZENET)
         return 3
+    rc_db = db_friss_kapu()
+    if rc_db != 0:
+        return rc_db
     with gepsor.Sor('push_elott.py teljes kapu (%s)' % ROOT, kizarolagos=kizarolagos):
         return kapu(args)
 
@@ -1138,14 +1155,6 @@ def kapu(args):
     if lapgen_helyben_megall(fajlok, args, alap=alap, fej=fej):
         print(LAPGEN_VPS_UZENET)
         return 3
-    if os.environ.get('PARDES_DB'):
-        # F241 DB-FRISS-OR: a közös olvasó-adatbázis sémája a nehéz lépések (lapgen-tesztsor, kb. 35 perc) ELŐTT; elavult DB-nél a kapu itt áll meg
-        r = subprocess.run([PY, 'eszkozok/db_friss_or.py'], cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace',
-                           env=dict(os.environ, PYTHONIOENCODING='utf-8'))
-        print((r.stdout or '') + (r.stderr or ''), end='')
-        if r.returncode != 0:
-            print('push_elott: MEGÁLL: a DB elavult, a hosszú lépések nem indultak (eszkozok/db_friss_or.py).')
-            return 1
     gyors_ut = None
     ag_alap = alap  # F243.8: a kis kapuk (K4 csomag) mindig az ág alapjától mérnek, a --gyors pontjától nem
     if args.gyors:

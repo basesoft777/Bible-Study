@@ -61,6 +61,8 @@ class TestDbFrissOr(unittest.TestCase):
         self.assertTrue(ki.startswith('BUKÁS: a DB elavult a sémához képest'), ki)
         self.assertIn(idx[0], ki)
         self.assertIn('sqlite_epit.py --mod teljes', ki)
+        self.assertIn('--sema-ment', ki)
+        self.assertIn('rebase', ki)
 
     def test_nincs_pardes_db_nem_merheto(self):
         rc, ki = futtat()
@@ -69,6 +71,15 @@ class TestDbFrissOr(unittest.TestCase):
         rc, ki = futtat(env_db=os.path.join(self.tmp.name, 'nincs.db'))
         self.assertEqual(rc, 0, ki)
         self.assertIn('nem mérhető', ki)
+
+    def test_serult_db_nem_merheto_kilepes_2(self):
+        self.dst.close()
+        with open(self.ut, 'wb') as f:
+            f.write(b'ez nem sqlite adatbazis' * 200)
+        rc, ki = futtat(db=self.ut)
+        self.assertEqual(rc, 2, ki)
+        self.assertIn('HIBA: a DB-frissesség nem mérhető', ki)
+        self.assertNotIn('elavult', ki)
 
     def test_kornyezeti_valtozobol(self):
         self.dst.close()
