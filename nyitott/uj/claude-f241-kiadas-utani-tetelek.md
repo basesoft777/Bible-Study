@@ -7,5 +7,5 @@
 - **N-F241kg -- H7502 rövidítésfeloldó (kiadás után; folyamatban).** „Pf. 1 s.” → „south”: a kiterjedést a pontcím-utód 2 méri. Szakasz: g).
 - **N-F241kh -- név szerint nyitott maradékok (kiadás után).** BDB-KONYVFELOLDAS H5462 (DT1166), THAYER-FORRAS-OCR G3474 (DT1203), VERSSZAM-ELIRAS-IDEZET H7121 Hós 4:4, LAPON-BELUL-ELLENTMOND TEREMT 896 (a TEREMT-001 befagyasztott kézi prózája, DT816; az újraíráskor). Szakasz: h).
 - **N-F241ki -- üzemeltetés: a VPS régi DB-fájlja.** `/home/biblialex/pardes/pardes.db.2026-12-03` (1,1 GB; a törlés a szerkesztőé); a következő `/takaritas`-ban a D23-gazda utód session archiválható. Szakasz: i).
-- **N-F241kj -- a `.py`-ban maradt régi helyőrzők migrációja és E26 `*.py`-ra (az N303 szakaszolása).** 493 fájl az `eszkozok/ellenorzes/` mappán kívül; az N303 teendői változatlanok. Szakasz: j).
+- **N-F241kj -- a Python-fájlokban maradt régi helyőrzők migrációja és az E26 kiterjesztése (az N303 szakaszolása).** 493 fájl az `eszkozok/ellenorzes/` mappán kívül; az N303 teendői változatlanok. Szakasz: j).
 - **N-F241kk -- a generátor célzott felkommentezése (jóváhagyott, a kiadás után).** A szerkesztő, 2026-12-14: „Igen, a kiadás után”. Minden szabály/szűrő függvény egy sorban hivatkozzon az okára (`hibaokok.tsv` ok_id) és a döntésére (DT); a `TERKEP.md` mellett, nem helyette; a futó generátor-PR-ok után. Szakasz: k).
