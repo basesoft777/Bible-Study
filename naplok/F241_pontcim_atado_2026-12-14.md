@@ -49,6 +49,6 @@ Az emuláció: `C:\Users\bases\AppData\Local\Temp\claude\s\670112366752\scratchp
   - `regi/`: a main ideiglenes worktree-je, a végén eltávolítandó: `git worktree remove`.
 
 ## Döntések
-- DT-F241pa (kétirányú számláló): `dontesek/uj/f241-pontcim.md`.
+- DT1210 (kétirányú számláló): `dontesek/uj/f241-pontcim.md`.
 - Az orkesztrátor, 2026-12-13: „a PR-on 0 romlás, név szerint felsorolt kivételekkel”.
 - Az orkesztrátor, 2026-12-14: a 0 romlás a lapi egységen, gépi besorolással igazolva.

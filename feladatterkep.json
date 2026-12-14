@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-14",
-   "commit": "07e46c77d"
+   "commit": "5ceb25a57"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7359,6 +7359,26 @@
      "🟢"
     ],
     "sor": 1137
+   },
+   {
+    "id": "DT1210",
+    "feladat": "A `pontcim` számláló kétirányú (F241-D20; 2026-12-13)",
+    "kerdes": "A régi számláló csak az üres pontcímet mérte (155 hiba); a nem-hiba ítéletű sor (`alak_szerkezeti`, `kontextusfuggo`) glosszája „elavult ítéletként” eltűnt a mérésből, pedig 33 ilyen sor hamis olvasói tartalmat adott („talán”, „és máshol”, „összesen 142-szer”, „és kergeti őt”): `bdb_olvasoi_glossza` 18, `alaklista_utani_glossza` 15.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1138
+   },
+   {
+    "id": "DT1211",
+    "feladat": "A `pontcim` lapi mércéje: egy mérce a hamis régi glosszára (F241-D20; 2026-12-14)",
+    "kerdes": "A lapi (összevont egységű) mérés Opus-ítélői két mércét kevertek (a független ellenőr K3b/K4-lelete): 10 név szerinti kivétel régi versfordítást írt vissza a lapra („terheljétek meg állataitokat”), miközben az azonos mintájú üresre váltás másutt javulás lett; a felsorolás első „-ról” alanyát 7 helyen kivétellel romlásnak vette a gazda, másutt javulásnak vagy semlegesnek az ítélő.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1139
    }
   ],
   "javasolt": [],

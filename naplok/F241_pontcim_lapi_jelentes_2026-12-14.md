@@ -6,7 +6,7 @@
 
 *scope=a lap bemenete (kartya_fa, thayer_fa) minden BDB- és Thayer-Strongra | forras=python eszkozok/pontcim_mero.py --lapi --alap naplok/F241_pontcim_lapi_alap.tsv --valtozasok naplok/F241_pontcim_lapi_valtozasok.tsv --kapu (exit 0) | ts=2026-12-14*
 
-Gazda: pontcím-gazda utódja (Opus 5.5, claude-opus-5-5). Mérce: D29 „Pontcím-mérce” (az orkesztrátor, 2026-12-14: 0 romlás a lapi egységen, gépi besorolással) és DT-F241pb (egy mérce, `CLAUDE.md` munkamód 5.).
+Gazda: pontcím-gazda utódja (Opus 5.5, claude-opus-5-5). Mérce: D29 „Pontcím-mérce” (az orkesztrátor, 2026-12-14: 0 romlás a lapi egységen, gépi besorolással) és DT1211 (egy mérce, `CLAUDE.md` munkamód 5.).
 
 ## 1. A menet
 
@@ -14,7 +14,7 @@ Gazda: pontcím-gazda utódja (Opus 5.5, claude-opus-5-5). Mérce: D29 „Pontc�
 2. **Lapi mérő** (`pontcim_mero.py --lapi`, Sonnet-kódoló, kész tervből): a lap saját bemenetén és hívásain; régi = a main kódja egy ideiglenes munkafában. Gépi előbesorolás (`URESRE_NEMHIBA`, `URESBOL_ARANY`), a többi Opus-ítélet; a kapu az ítélet nélküli és a romlás-sort bukatja; az ítéletek a négyes (kulcs, nézet, régi, új) egyezéséig megmaradnak.
 3. **1. kör** (két nézet): 566 változás, 467 ítélet (négy független Opus-köteg): 34 romlás. Javítás okonként: a „-ról” és a „mint” farok marad (a H3885/12, H3925/5, H6743/5 rövidülés), az „ua.” előtag, az alany-megjegyzés (H7430), a „mindig/gyakran” megszorítás, név szerinti kivétel a régi kimenettel. → 511 változás, 0 romlás (5e87044bf).
 4. **Független Opus-ellenőr** (ELTÉRÉS: 8) és **Codex-bírálat** (`naplok/KULSO_CODEX_pontcim_2026-12-14.md`), lent besorolva.
-5. **DT-F241pb** (az integrátor döntése a K3b/K4-re): egy mérce; a versfordítás és az egyedül félrevezető első alany nem jelentés.
+5. **DT1211** (az integrátor döntése a K3b/K4-re): egy mérce; a versfordítás és az egyedül félrevezető első alany nem jelentés.
 6. **2. kör** (hét nézet): a mérő bővítése (Sonnet), közös BDB-utószűrő a kibontott címre és a token-jelentésre (`_bdb_utoszuro`, `_kibontott_cim`, `szakasz_token_glossza`), szűkített „-ról” felsorolás-szabály (`_rol_felsorolas_le`), fej-kivétel (`gerinc._PONTCIM_REGI_FEJ_KIVETEL`), az „l.” utalás (`_GJ_KEZDET`), a tartalékág „(alany …)” zárójele; 169 egyedi változás két Opus-kötegben (12 romlás) → kivételek a kibontott/token nézetre, a „-ról” szabály szűkítése → 0 romlás.
 
 ## 2. A független ellenőr leletei (ELTÉRÉS: 8)
@@ -23,14 +23,14 @@ Gazda: pontcím-gazda utódja (Opus 5.5, claude-opus-5-5). Mérce: D29 „Pontc�
 |---|---|---|
 | 1 | K1: a mérő nem látja a 2. tábla token-jelentését, a tagolatlan fejet, a Thayert (H1602, H7667, H3227) | **javítva**: hét nézet; a token a kibontott cím láncát hívja; fej-kivétel H3227; a Thayer-változások (60) mind javulás/semleges ítéletű |
 | 2 | K3: a kibontott cím utószűrő nélkül ad hamis címet (H7604, H0974, H4634, H2696, H2232) | **javítva**: közös `_bdb_utoszuro`; a régi lapon álló hamis kibontott címek is kiesnek (javulás-ítélettel) |
-| 3 | K3b: 10 kivétel régi versfordítást ír vissza | **javítva** a DT-F241pb szerint: a 10 kivétel kiesett (név szerint lent, 3.1) |
-| 4 | K4: a felsorolás-első „-ról” alanyra két mérce | **javítva** a DT-F241pb szerint: szerkezeti szabály, a 7 „-ról”-kivétel kiesett (név szerint lent, 3.1) |
+| 3 | K3b: 10 kivétel régi versfordítást ír vissza | **javítva** a DT1211 szerint: a 10 kivétel kiesett (név szerint lent, 3.1) |
+| 4 | K4: a felsorolás-első „-ról” alanyra két mérce | **javítva** a DT1211 szerint: szerkezeti szabály, a 7 „-ról”-kivétel kiesett (név szerint lent, 3.1) |
 | 5 | A kivételek ítélete nincs a repóban | **javítva**: `naplok/F241_pontcim_kivetelek.tsv` (24 kivétel: régi, kivétel nélküli új, ítélet, indok, forrás) |
-| 6 | K5: az `URESRE_NEMHIBA` a gazda saját ítéletein áll; H1818/4 ↔ H0398 | **javítva**: a H0398 a DT-F241pb szerint üres (javulás, mint a H1818/4); a gépi szabály az orkesztrátor átadó-beli szabálya, a hozzá tartozó ítéletek a `pontcim_itelet.tsv` provenienciájával |
+| 6 | K5: az `URESRE_NEMHIBA` a gazda saját ítéletein áll; H1818/4 ↔ H0398 | **javítva**: a H0398 a DT1211 szerint üres (javulás, mint a H1818/4); a gépi szabály az orkesztrátor átadó-beli szabálya, a hozzá tartozó ítéletek a `pontcim_itelet.tsv` provenienciájával |
 | 7 | `_GJ_KEZDET` átugorja az „l.”-t (látens) | **javítva**: `(?!l\.)`, teszt |
 | 8 | H7819 „(alany állat)” a tartalékágban marad | **javítva**: a tartalékág is levágja |
 
-## 3. A DT-F241pb feltételei
+## 3. A DT1211 feltételei
 
 **(2) Üres glossza jelölése.** Az üres glossza ugyanazon az ágon megy, mint eddig bármely üres glossza: a jelentések rendjében `kulon` / `csak_alak` / `csak_parhuzam` tartalom (`kartya_lap.py`, `tartalom, n = 'glossza', 0` utáni ág), a kibontott szakaszon cím nélküli keret (`_kibontott_keret`), a 2. táblában a többi `TokenJelentes`-ág. Új hiánykitöltés nincs.
 
@@ -180,7 +180,7 @@ A független ellenőr további lelete (nem ennek a körnek az oka): H1869 BDB200
 ## 6. Nyitott
 
 - A `֐-ﭏ` tartomány szűkítése (`kartya.py`, `szotari_glossza.py`, `lexikon_general.py`, `bdb_szokartya.py`, `olvasoi_kapu.py`): követő tétel, mért kör.
-- A teljes push előtti kapu a végső fejen (helyi gépsor) és a független ellenőr 2. köre a különbségre (a DT-F241pb (1) feltétele szerint a 3.1 sorai egyenként).
+- A teljes push előtti kapu a végső fejen (helyi gépsor) és a független ellenőr 2. köre a különbségre (a DT1211 (1) feltétele szerint a 3.1 sorai egyenként).
 
 ## 7. A név szerinti kivételek kiváltása az okon (3. javítókör; a szerkesztő, 2026-12-14: „ugye nem a lapot igazitjuk? hanem az okot javitjuk.”)
 
