@@ -14,7 +14,7 @@ Hasznalat:
                             [--ok SZAKASZLISTA-HIANY] [--reszlet] [--json ki.json]
 A hianyzo elonezet-mappa vagy lap uzenet stderr-re es kilepes 2 (nem nema 0). Az --ok csak a regiszter kulcsa lehet.
 A --lapok mind az elonezet minden *_TUDOMANYOS.md lapjat meri. Az ok szama a tabla_db es a lap_db osszege (a '-' 0).
-A 9. ok (MOTIVUM-HIV-AZONOSITO, F241-K56): mas motivum azonositoja link nelkul a lap latszo szovegeben (olvasoi_kapu.MOTIVUM_ID, mint a lapgen/motivum_id.py).
+A 9. ok (MOTIVUM-HIV-AZONOSITO, naplok/F241_KIADASI_MOD_FELMERES_2026-12-13.md 3. B): mas motivum azonositoja link nelkul a lap latszo szovegeben (olvasoi_kapu.MOTIVUM_ID, mint a lapgen/motivum_id.py).
 A kimenet utolso sora egy osszesitett egesz szam (folt_kapu-konvencio), elotte soronkent:
     ok_id<TAB>tabla_db<TAB>lap_db<TAB>pelda (legfeljebb 3)
 Csak olvas; a repo kovetett fajljait nem irja.

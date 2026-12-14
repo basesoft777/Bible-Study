@@ -158,11 +158,11 @@
 - **szamitas/idezes** — „12. Irodalom és idézés” (S8c): a szakasz modellje.
   ny: Licenc, SzotarSor, AdatSor, Hivatkozas, Idezes, licenc_lista(), szamit() · imp: bemenet/irodalom, bemenet/kolofon, bemenet/szakirodalom, ertekek, szoveg
 - **szamitas/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz lapmodellje (S6).
-  ny: KapcsolatSor, GrafEl, AlatSor, Alatamasztas, KapcsolatSzakasz, MotivumKapcsolatSor, KapcsolodoSzakasz, szamit(), kapu(), szamit_kapcsolodo(), kapu_kapcsolodo() · imp: bemenet, bemenet/kapcsolat, bemenet/motivum, ertekek, konfig, szamitas/kereszthiv, szamitas/vizsgalat, szoveg
+  ny: KapcsolatSor, GrafEl, AlatSor, Alatamasztas, KapcsolatSzakasz, MotivumKapcsolatSor, KapcsolodoSzakasz, szamit(), kapu(), szamit_kapcsolodo(), kapu_kapcsolodo() · imp: bemenet, bemenet/kapcsolat, ertekek, konfig, szamitas/kereszthiv, szamitas/vizsgalat, szoveg
 - **szamitas/kartya** — a 4.2 Mélységi szócikk lapmodellje (S3b: BDB; S3c: Thayer).
   ny: OlvasoiFajta, Tartalom, PontFajta, Bizonytalansag, AppFajta, Karoli, KartyaJel, TagoltGlossza, OlvasoiSor, PontNev, HelyCsoport, Vazlat, Futam, AppElem, Megjegyzes, UbsElem, Kartya, darabok(), thayer_forras(), modell(), ubs_sor() · imp: bemenet/jelolt, bemenet/kartya_lap, bemenet/ubs, ertekek, konfig, szamitas/szotari_tipusok, szoveg
 - **szamitas/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés lapmodellje (S5).
-  ny: KhUtalas, KhHely, MinPar, Miert, StrongHiv, IndokResz, MinJelolt, Minosites, KhSzakasz, ajanlas_miert(), motivum_nev() (B02 `ui_cimke`; a 8. szakasz is ezt használja), indok_resz(b, rovid, d), osszekotott_parok(), szamit(), kapu() · imp: bemenet, bemenet/dontes, bemenet/kereszthiv, bemenet/motivum, bemenet/nyelv, ertekek, konfig, szamitas/vizsgalat, szoveg
+  ny: KhUtalas, KhHely, MinPar, Miert, StrongHiv, IndokResz, MinJelolt, Minosites, KhSzakasz, ajanlas_miert(), motivum_nev(), indok_resz(), osszekotott_parok(), szamit(), kapu() · imp: bemenet, bemenet/dontes, bemenet/kereszthiv, bemenet/motivum, bemenet/nyelv, ertekek, konfig, szamitas/vizsgalat, szoveg
 - **szamitas/kizarasok** — a kizárt és vizsgált versek mellékletének lapmodellje.
   ny: KonyvSor, MellekletOk, Melleklet, szamit(), kapu() · imp: bemenet, szamitas/vizsgalat, szoveg
 - **szamitas/kizart** — a „3. Kizárt és vizsgált helyek” szakasz lapmodellje (S9a).
