@@ -488,19 +488,24 @@ def szamol_sece_homonim_alsor():
     kozos = 'B81 referencián kívüli sor: %d' % len(kivul)
     if lap_utak() is None:
         return tabla_db, None, [kozos]
-    lap_db, peldak = 0, []
+    lap_db, peldak, nincs_lapon = 0, [], 0
     for g, h, e in b81:
         vart = vart_glossza(h, e)
         if not vart:
             raise RuntimeError('A B81 %s|%s → %s glosszasora hiányzik; a lap-hatás nem mérhető.' % (g, h, e))
         latott = lap_par_latott(g, h)
         if not latott:
-            raise RuntimeError('A négy előnézet egyikében sem található %s–%s sor; a lap-hatás nem mérhető.' % (g, h))
+            # A referencia öt párja ismerten a négy lapon áll: hiánya mérési hiba. A többi B81-pár a teljes SECE-adatra
+            # szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető, de nem hiba.
+            if (g, h, e) in SECE_ALSOR_REFERENCIA:
+                raise RuntimeError('A négy előnézet egyikében sem található %s–%s sor; a lap-hatás nem mérhető.' % (g, h))
+            nincs_lapon += 1
+            continue
         for azon, szoveg in latott:
             if szoveg != vart:
                 lap_db += 1
                 peldak.append('%s %s|%s: várt=%s; lapon=%s' % (azon, g, h, vart, szoveg))
-    return tabla_db, lap_db, [kozos] + peldak[:2]
+    return tabla_db, lap_db, ['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)] + peldak[:2]
 
 
 _GLOSSZA_SZO_RX = re.compile(r'[a-z]+')
@@ -528,6 +533,87 @@ def _lexema_fej(glossza):
     return v[0] if v else ()
 
 
+_HEBER_EKEZET_RX = re.compile('[֑-ֽ֯׀׃]')
+_SECE_LEXEMA_KUSZOB = 0.75
+
+
+def heber_lemma(lemma):
+    """A héber lemma összevetési alakja: NFC, a kantillációs és a meteg-jel nélkül (a magánhangzó-pont marad)."""
+    import unicodedata
+    return _HEBER_EKEZET_RX.sub('', unicodedata.normalize('NFC', lemma or '')).strip()
+
+
+def macula_szofaj(morf):
+    """A Macula `morf` kódjából a szófaj-osztály: Np (tulajdonnév), különben az első betű (N, A, V, …)."""
+    return 'Np' if (morf or '')[:2] == 'Np' else (morf or '')[:1]
+
+
+# A TBESH morfológia-fejének megfelelője a Macula (OSHB) szófaj-betűjében (a `macula_szofaj` alakja: az első betű, a
+# tulajdonnév Np): A melléknév, D határozószó, R elöljáró, C kötőszó (a feltételes אִם is: Macula C), P névmás,
+# T partikula (a kérdőszó Ti, a vonatkozó אֲשֶׁר Tr, az indulatszó, a tagadás), N főnév, V ige. A név (N:…) Np.
+# Ismeretlen fej: '' — ez soha nem egyezik és nem szűkít (`sece_homonim_szukites_oka`).
+_TBESH_SZOFAJ = {'N': 'N', 'V': 'V', 'A': 'A', 'Adv': 'D', 'Prep': 'R', 'Conj': 'C', 'Cond': 'C', 'PerP': 'P',
+                 'DemP': 'P', 'Intg': 'T', 'RelP': 'T', 'Intj': 'T', 'Neg': 'T', 'Part': 'T'}
+
+
+def tbesh_szofaj(morph):
+    """A TBESH morfológiájából (`H:Adv`, `A:N-M`, `N:N-M-T`, összetett `H:A / H:N-M` és `H:Prep+H:RelP`: az első elem)
+    a Macula szófaj-betűje (`_TBESH_SZOFAJ`); a név (`N:N…`) Np; ismeretlen: ''."""
+    fej = (morph or '').split(' / ')[0].split('+')[0].strip()
+    if ':' not in fej:
+        return ''
+    nyelv, maradek = fej.split(':', 1)
+    kod = maradek.split('-')[0]
+    if nyelv == 'N' and kod == 'N':
+        return 'Np'
+    return _TBESH_SZOFAJ.get(kod, '')
+
+
+def tbesh_alsorok(strongok):
+    """A TBESH (`konkordancia/TBESH.txt`) alsorai a megadott héber Strong-számokra: {entry_id: (kapcsolat, lemma,
+    szófaj-osztály, név-e)}. A szófaj-osztály a Macula betűje (`tbesh_szofaj`: H:N-M → N, H:A → A, H:Adv → D,
+    H:Prep → R, H:V/A:V → V); név, ha a
+    morfológia `N:`-nel kezdődik, vagy a kapcsolat „a Name of”/„a Part of” (névhez tartozó alsor)."""
+    ki = {}
+    with open(os.path.join(KONK, 'TBESH.txt'), 'r', encoding='utf-8-sig', newline='\n') as f:
+        for sor in f:
+            c = sor.rstrip('\n').split('\t')
+            if len(c) < 7 or not re.match(r'^H\d{4}[A-Z]? =', c[1]):
+                continue
+            e, kapcs = c[1].split(' =', 1)
+            if e[:5] not in strongok:
+                continue
+            kapcs, morph = kapcs.strip(), c[5]
+            nev = morph.startswith('N:') or kapcs.startswith(('a Name of', 'a Part of'))
+            osztaly = tbesh_szofaj(morph)
+            ki[e] = (kapcs, heber_lemma(c[3]), osztaly, nev)
+    return ki
+
+
+def sece_homonim_szukites_oka(lexema, tb, jelolt, fo):
+    """A jelölt (G, H, alsor) bizonyított álpozitív osztálya a token-lexémák alapján, vagy None (F241-D20, a K54-mérés
+    után; ítéletek: `naplok/F241_sece_homonim_parok_itelet_2026-12-13.tsv`). `lexema`: {(lemma, szófaj): tokenszám}.
+    (A) `lexema`: a jelölt alsor TBESH-lexémájára (lemma + szófaj) egy token sem mutat, a fő alsoréra legalább 75%.
+    (B) `nev`: a jelölt név- vagy névrész-alsor, a fő nem az, és a fő TBESH-lexémájára (lemma + szófaj) a tokenek
+    legalább 75%-a mutat (a fő istencím „in Hebrew of” kapcsolatú lehet, ezért a szófaj is kell: G1883|H5945)."""
+    ossz = sum(lexema.values())
+    if not ossz or jelolt not in tb or fo not in tb:
+        return None
+    _jk, j_lemma, j_szf, j_nev = tb[jelolt]
+    _fk, f_lemma, f_szf, f_nev = tb[fo]
+    if not f_szf or not f_lemma:
+        return None  # ismeretlen szófajú vagy lemmájú fő: nem szűkít (a '' kulcs nem egyezhet)
+    if j_szf and j_lemma and lexema.get((j_lemma, j_szf), 0) == 0 \
+            and lexema.get((f_lemma, f_szf), 0) >= _SECE_LEXEMA_KUSZOB * ossz:
+        return 'lexema'
+    if j_nev and not f_nev and lexema.get((f_lemma, f_szf), 0) >= _SECE_LEXEMA_KUSZOB * ossz:
+        return 'nev'
+    return None
+
+
+SECE_HOMONIM_SZUKITETT = []
+
+
 def sece_homonim_jeloltek():
     """A SECE homonim-alsor jelöltjei a teljes adaton (DT-F241tmf (a)): (G, H) pár, ha (1) a SECE G-szócikkének héber
     listája tartalmazza a H valamelyik Macula-lemmáját (mássalhangzókra); (2) H-nak több B15-alsora van, és pontosan
@@ -545,6 +631,7 @@ def sece_homonim_jeloltek():
     tobb = {h for h, a in alsor.items() if len(a) > 1}
     token = {}
     lemma = {}
+    lexema = {}
     for r, g, _jv in LXJ.macula_tokenek(KONK, LXJ.javitasok(GYOKER)):
         h = r.get('strong', '')
         if h not in tobb:
@@ -554,6 +641,11 @@ def sece_homonim_jeloltek():
             szavak = tuple(_GLOSSZA_SZO_RX.findall(r.get('gloss', '').lower().replace('_', ' ')))
             c = token.setdefault((g, h), {})
             c[szavak] = c.get(szavak, 0) + 1
+            lx = lexema.setdefault((g, h), {})
+            k = (heber_lemma(r.get('lemma', '')), macula_szofaj(r.get('morf', '')))
+            lx[k] = lx.get(k, 0) + 1
+    tb = tbesh_alsorok(tobb)
+    del SECE_HOMONIM_SZUKITETT[:]
     rx = re.compile(r'\sHebrew:\s(.*?)\sDerivation:')
     sece = {}
     for s in tsv_sorok(os.path.join(KONK, 'SECE_G_teljes.tsv'))[1:]:
@@ -576,6 +668,10 @@ def sece_homonim_jeloltek():
         mas = [(db(gl), e) for e, gl, f in alsor[h] if not f and _lexema_fej(gl) != _lexema_fej(fo[1])]
         mas = sorted((m for m in mas if m[0] > fo_db), key=lambda m: (-m[0], m[1]))
         if mas:
+            oka = sece_homonim_szukites_oka(lexema.get((g, h), {}), tb, mas[0][1], fo[0])
+            if oka:
+                SECE_HOMONIM_SZUKITETT.append((g, h, mas[0][1], oka))
+                continue
             ki.append((g, h, mas[0][1], fo[0], sum(c.values()), mas[0][0], fo_db))
     return ki
 
@@ -598,8 +694,9 @@ def szamol_sece_homonim():
             continue
         (nyitott if t == 'nem_eldontheto' else hiba).append(nev)
     NYITOTT[OK_SECE_HOMONIM] = nyitott
-    return len(hiba), None, ['jelöltek=%d; B81-ben feloldott=%d; nyitott=%d' % (
-        len(jeloltek), sum(1 for j in jeloltek if (j[0], j[1]) in feloldott), len(nyitott))] + hiba[:2]
+    return len(hiba), None, ['jelöltek=%d; B81-ben feloldott=%d; nyitott=%d; szűkítve (lexema/nev)=%d' % (
+        len(jeloltek), sum(1 for j in jeloltek if (j[0], j[1]) in feloldott), len(nyitott),
+        len(SECE_HOMONIM_SZUKITETT))] + hiba[:2]
 
 
 # --- Gondolatjeles tartalék, nem jelentés (DT-F241tmk) ---

@@ -303,6 +303,11 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         _ir(os.path.join(HS.KONK, 'SECE_G_teljes.tsv'),
             'Strong_padded\tStrong_eredeti\tTeljes_szocikk\n'
             'G0018\tG18\tx Hebrew: %s Derivation: y\nG2776\tG2776\tx Hebrew: %s Derivation: y\n' % (lemma_tob, lemma_ros))
+        # A szűkítés (sece_homonim_szukites_oka) TBESH-sorai; a Macula-próba `morf` nélküli, ezért itt nem szűkít.
+        _ir(os.path.join(HS.KONK, 'TBESH.txt'),
+            'TBESH fejléc\n'
+            'H2896a\tH2896A =\tH2896A\t%s\ttov\tH:A\tpleasant\tx\n'
+            'H2896b\tH2896B =\tH2896B\t%s\ttov\tH:N-M\tgood\tx\n' % (lemma_tob, lemma_tob))
         _ir(os.path.join(HS.ADAT, 'sece_homonim_alsor.tsv'),
             'gorog_strong\theber_strong\tb15_entry_id\tforras\tindok\n' + ''.join('%s\t%s\t%s\tf\ti\n' % b for b in b81))
         _ir(os.path.join(HS.ADAT, 'sece_homonim_itelet.tsv'),
@@ -316,6 +321,61 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         jeloltek = HS.sece_homonim_jeloltek()
         self.assertEqual([(j[0], j[1], j[2]) for j in jeloltek], [('G0018', 'H2896', 'H2896B')])
         self.assertEqual(HS.szamol_sece_homonim()[0], 1)
+
+    def _homonim_morf(self, morf):
+        """A próba-Macula G0018–H2896 tokenjei `morf` szófajkóddal (a többi adat a `_homonim_adat`-é)."""
+        self._homonim_adat()
+        _ir(os.path.join(HS.KONK, 'Macula_heber_Proba.tsv'),
+            'lemma\tstrong\tmorf\tgloss\tgorog_lxx\tgorog_strong\n'
+            + 'טוב\tH2896\t%s\t[is].good\tx\tG0018\n' % morf * 3
+            + 'ראש\tH7218\tNcmsa\ttop\tx\tG2776\n' * 3)
+
+    def test_sece_homonim_szukites_a_jeloltutvonalon(self):
+        # mas[0] + ≥75%: a melléknévi tokenek (Aamsa) a fő H2896A (H:A) lexémáját adják, a jelölt H2896B (H:N-M)
+        # lexémájára 0 token: a jelölt kiesik (lexema), a hiba 0
+        self._homonim_morf('Aamsa')
+        self.assertEqual(HS.sece_homonim_jeloltek(), [])
+        self.assertEqual(HS.SECE_HOMONIM_SZUKITETT, [('G0018', 'H2896', 'H2896B', 'lexema')])
+        self.assertEqual(HS.szamol_sece_homonim()[0], 0)
+        # főnévi tokenek (Ncmsa): a jelölt lexémájára mutatnak, a jelölt marad
+        self._homonim_morf('Ncmsa')
+        self.assertEqual([j[:3] for j in HS.sece_homonim_jeloltek()], [('G0018', 'H2896', 'H2896B')])
+        self.assertEqual(HS.SECE_HOMONIM_SZUKITETT, [])
+
+    def test_tbesh_alsorok_szofaj_es_nev(self):
+        _ir(os.path.join(HS.KONK, 'TBESH.txt'),
+            'TBESH fejléc\n'
+            'H3651c\tH3651C =\tH3651C\tכֵּן\tken\tH:Adv\tso\tx\n'
+            'H5921a\tH5921A =\tH5921A\tעַל\tal\tH:Prep\tupon\tx\n'
+            'H6635b\tH6635B = a Name of\tH3068G\tצָבָא\ttsa.va\tN:N-M-T\tHosts\tx\n'
+            'H7704h\tH7704H = a Part of\tH3526G\tשָׂדֶה\tsa.deh\tH:N-M\tField (of the Launderer)\tx\n'
+            'H2818a\tH2818A =\tH2818A\tחֲשַׁח\tcha.shach\tA:V\tto need\tx\n')
+        tb = HS.tbesh_alsorok({'H3651', 'H5921', 'H6635', 'H7704', 'H2818'})
+        self.assertEqual(tb['H3651C'][2:], ('D', False))     # határozószó: Macula D, nem melléknév (A)
+        self.assertEqual(tb['H5921A'][2:], ('R', False))     # elöljáró: Macula R
+        self.assertEqual(tb['H6635B'][2:], ('Np', True))     # név (N:N-M-T): a Macula Np-je, név
+        self.assertEqual(tb['H7704H'][2:], ('N', True))      # névrész (a Part of): név
+        self.assertEqual(tb['H2818A'][2:], ('V', False))     # arámi ige
+        self.assertEqual(HS.tbesh_szofaj('H:Intj'), 'T')
+        self.assertEqual(HS.tbesh_szofaj('Punct.'), '')
+
+    def test_tbesh_szofaj_a_macula_kodjaira(self):
+        # a Macula valódi kódjai: H4310/H4100 Ti, H0518 C, H0834 Tr, H3068 Np (a `macula_szofaj` első betűje, Np)
+        eset = {'H:Intg': 'T', 'H:Cond': 'C', 'H:RelP': 'T', 'H:Prep+H:RelP': 'R', 'H:A / H:N-M': 'A',
+                'H:N-M / H:A': 'N', 'N:N-M-T': 'Np', 'N:N--L / N:N--LG': 'Np', 'A:Adv': 'D', 'H:Conj': 'C', '': ''}
+        self.assertEqual({m: HS.tbesh_szofaj(m) for m in eset}, eset)
+        self.assertEqual([HS.macula_szofaj(m) for m in ('Ti', 'Tr', 'C', 'Np')],
+                         [HS.tbesh_szofaj(t) for t in ('H:Intg', 'H:RelP', 'H:Cond', 'N:N-M-P')])
+
+    def test_ismeretlen_szofaj_nem_szukit(self):
+        # a '' kulcs nem lehet egyezés: ismeretlen szófajú jelölt vagy fő mellett nincs szűkítés
+        tb = {'H9999A': ('', 'אב', 'A', False), 'H9999B': ('', 'אב', '', False), 'H9999C': ('', 'אב', '', False)}
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('אב', 'A'): 5}, tb, 'H9999B', 'H9999A'))
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('אב', ''): 5}, tb, 'H9999A', 'H9999C'))
+
+    def test_macula_szofaj_kodok(self):
+        self.assertEqual([HS.macula_szofaj(m) for m in ('Dd', 'R', 'Npm', 'Ncmsa', 'Vqp3ms', 'Aamsa', '')],
+                         ['D', 'R', 'Np', 'N', 'V', 'A', ''])
 
     def test_sece_homonim_nem_hiba_kizar_nem_eldontheto_nyitott_b81_feloldva(self):
         self._homonim_adat(itelet_sorok=[('G0018', 'H2896', 'H2896B', 'nem_hiba')])
@@ -471,6 +531,38 @@ class GondolatjelNemJelentesTeszt(unittest.TestCase):
     def test_valos_adat_nulla(self):
         import hibaok_szamlalo as H
         self.assertEqual(H.szamol_gondolatjel_nem_jelentes()[0], 0)
+
+
+class SeceHomonimSzukitesTeszt(unittest.TestCase):
+    """A sece_homonim bizonyított álpozitív osztályai (F241-D20, a K54-mérés után): tiszta függvény, kézi TBESH-adattal."""
+    TB = {
+        'H2896A': ('', 'טוֹב', 'A', False), 'H2896B': ('', 'טוֹב', 'N', False), 'H2896C': ('', 'טוֹבָה', 'N', False),
+        'H7704B': ('', 'שָׂדֶה', 'N', False), 'H7704H': ('a Part of H3526G', 'שָׂדֶה', 'N', True),
+        'H5945A': ('', 'עֶלְיוֹן', 'A', False), 'H5945B': ('in Hebrew of H3068G', 'עֶלְיוֹן', 'N', False),
+        'H5945G': ('a Part of H1032H', 'עֶלְיוֹן', 'N', True),
+    }
+
+    def test_lexema_fo_melleknev_jelolt_fonev(self):
+        # G0018|H2896: a tokenek melléknevek, a jelölt főnévi alsorára 0 token
+        self.assertEqual(HS.sece_homonim_szukites_oka({('טוֹב', 'A'): 260, ('טוֹבָה', 'N'): 42}, self.TB, 'H2896B', 'H2896A'),
+                         'lexema')
+
+    def test_lexema_nem_szukit_ha_a_fo_kisebbseg(self):
+        # G0019|H2896: a tokenek többsége טוֹבָה (H2896C): valódi hiba marad
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('טוֹבָה', 'N'): 9, ('טוֹב', 'A'): 1}, self.TB, 'H2896B', 'H2896A'))
+
+    def test_nev_jelolt_koznevi_tokenekkel(self):
+        # G1091|H7704: a jelölt helynév része, a fő köznév
+        self.assertEqual(HS.sece_homonim_szukites_oka({('שָׂדֶה', 'N'): 2}, self.TB, 'H7704H', 'H7704B'), 'nev')
+
+    def test_nev_nem_szukit_ha_a_fo_istencim(self):
+        # G1883|H5945: a fő „Most High” (más szófaj), a tokenek melléknevek: valódi hiba marad (B81 → H5945A)
+        self.assertIsNone(HS.sece_homonim_szukites_oka({('עֶלְיוֹן', 'A'): 3}, self.TB, 'H5945G', 'H5945B'))
+
+    def test_ekezet_normalizalas(self):
+        self.assertEqual(HS.heber_lemma('אַ֫יִל'), 'אַיִל')
+        self.assertEqual(HS.macula_szofaj('Npm'), 'Np')
+        self.assertEqual(HS.macula_szofaj('Aamsa'), 'A')
 
 
 if __name__ == '__main__':
