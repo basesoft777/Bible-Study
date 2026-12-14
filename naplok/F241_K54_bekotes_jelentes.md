@@ -19,7 +19,7 @@
 | HELYSZAM-ESETSZAM-EGYEZES | HIBA lenne | a mérés 0 találatot ítél, a számláló ma 4 (a HELYSZAM 4.10-kör újranyitotta) |
 | VERSSZAM-ELIRAS-IDEZET | HIBA lenne | a mérés 3-at ítél, a számláló ma 1 |
 | LAPON-BELUL-ELLENTMOND | figyelmeztetés | pontosság 0/1, teljesség 0/2: kis minta, a küszöb nem alkalmazható |
-| a többi 12 (8 kész ok 0/0, BDB-ROVIDITES-NYERS stb.) | jelzés | „a teljesség nem értelmezett (0/0)” (K54 kapu-döntés 1), ill. kis minta |
+| a többi 12 kész ok (THAYER-NEVALAK-ANGOL, THAYER-ZAROJEL-SZETES, THAYER-SZORA, THAYER-IDEZOJEL-ANGOL, BDB-ROVIDITES-NYERS, SECE-HOMONIM-G1311-H2254, szotari_jel, SZAKASZLISTA-HIANY, FUNKCIO-BEZART-MELYSEG, KATEGORIA-NEM-LEXEMA-ELLENTMOND, UNIVERZALIS-ALLITAS-SABLON, BDB-ROVIDITES-MAGYARAZAT) | jelzés | „a teljesség nem értelmezett (0/0)” (K54 kapu-döntés 1) |
 
 Az „elavult mérés” sorok oka: a mérés óta a számlálók szűkültek vagy újranyíltak; ezeket a soron következő újramérés (a `szamlalo-ellenor` agent a mai számlálóra) zárja, nem a kapu.
 
@@ -32,6 +32,12 @@ Az „elavult mérés” sorok oka: a mérés óta a számlálók szűkültek va
 
 ## Bukó módra váltás (külön, kis lépés)
 Az orkesztrátor jelzésére: a `kapu_modok.tsv` `szamlalo_pontossag` sora és az `IRANY.md` jelölője `bukik`-re (az E44 egyezteti). Előtte a fenti 11 ok rendezése (újramérés vagy állapot-/számlálójavítás a gazdáknál).
+
+## Független ellenőrzés (Opus 5.5, `fuggetlen-ellenor`): ELTÉRÉS 3 tétel
+- **E1 (az orkesztrátor döntése):** a kész ok ÁLNEGATÍV helye a minta méretétől függetlenül HIBA (gondolatjel k=4, ALSOR k=1), vagyis bukó módban kis mintán is buktat. A gazda szerint ez helyes: a szerkesztő „kisebb mintánál csak jelzés” mondata a pontossági küszöbre szól, a kész ok élő hibahelye pedig a kapu-döntés 4 szerint „a számláló vak”, és ezt a bekötés előtt rendezni kell. Nyitva marad, amíg az orkesztrátor nem dönt; a kód nem változott.
+- **E2:** a SECE-HOMONIM-ALSOR mérő TSV-je (`__friss` 6. sor) ÁLNEGATÍV-ot ír a befagyasztott ANTROP-lapra, a kapu-döntés 4 viszont „nem mérhető”-t mond. Ezt a mérés javítja (az ítélet `NEM IGAZOLT`), a kapu nem; a mérő TSV-hez a gazda nem nyúlt. Elvetve a kapu oldalán, a mérés gazdájára vár.
+- **E3:** a táblázat utolsó sora pontatlan volt (a 12 jelzéses ok mind kész 0/0, kis minta egy sem). Javítva.
+- Kis súlyú, igazolt megjegyzések, nem javítva: a CI-ben is ki nem értékelhető ref (RuntimeError) esetén a (B) diff-rész kimarad (a CI `fetch-depth: 0`, a kockázat kicsi); a módot a PR feje adja (az E44 és az ellenőr véd ellene); az `egyedi` állapotú okra egyik állapotszabály sem vonatkozik (ma nincs ilyen ok).
 
 ## Nyitva, nem ennek a körnek a része
 - A `hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet` RuntimeError-ja (K54 kapu-kérdés 3) számláló-változás: a SECE-homonim kör gazdájáé.
