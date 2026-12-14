@@ -177,6 +177,10 @@ def hely_szam(refs, terkep):
     return len({terkep.get(x, x) for x in refs})
 
 
+# A jóváhagyott 4.10 minősítő közbevetés (DT-F241hsz): ettől a szavankénti szám az összes hely részhalmaza.
+MINOSITES_410 = 'ahol a motívumot csak ez a szó vagy szókapcsolat hordozza'
+
+
 def szamol_helyszam(ctx):
     hely = []
     for lap, sorok in ctx['lapok'].items():
@@ -270,7 +274,13 @@ def szamol_helyszam(ctx):
                 if '+' in m.group(1):
                     continue
                 w = csupasz(m.group(1))
-                if w in tabla and tabla[w] != int(m.group(2)):
+                if w not in tabla:
+                    continue
+                if MINOSITES_410 in s:
+                    # minősített mondat (DT-F241hsz): a szavankénti szám az összes hely részhalmaza, a számláló a részhalmaz-feltételt méri
+                    if int(m.group(2)) > tabla[w]:
+                        hely.append((lap, i, f'{m.group(1)}: 4.10 {m.group(2)} helyéből (csak e szóval hordozott) > attekinto {tabla[w]}', i))
+                elif tabla[w] != int(m.group(2)):
                     hely.append((lap, i, f'{m.group(1)}: 4.10 {m.group(2)} helyéből != attekinto {tabla[w]}', i))
     return {'tabla': None, 'lap': hely}
 
