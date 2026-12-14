@@ -29,8 +29,25 @@ A „hely” a forrás (`motivumok/ANTROP-001.md`) bekezdése vagy az adatsor; a
 | K58 (vitatott) | adat: `elofordulasok.tsv:158` (1Kor 2:14, kapcsolódás) | „aki csak a természetes képességeire támaszkodik” | „azt, akit érzéki természete vezérel” | javítva (DT-F241zb): a sor saját Thayer-jelentése (G5591 b, „governed by … the sensuous nature”); a „csak” kimaradt. |
 | K62 (vitatott), L17 | adat: `elofordulasok.tsv:164` (Zsid 4:12, kapcsolódás és funkció) | „A vers szerint a kettő között határ van, de ezt a határt csak Isten szava hatja át.” / „a különbség létezik, de csak Isten szava teszi láthatóvá” | „A megoszlás (μερισμός) szavát a Thayer a kettő közti választóvonalnak érti; a lap ezt a hármas tagolás olvasata mellett szóló érvként veszi.” / „⚔️ szétválasztás — Isten beszéde a lélek és a szellem megoszlásáig hatol, és megítéli a szív gondolatait” | javítva (DT-F241za/zb): a „csak” és a 4:13-ra támaszkodó „teszi láthatóvá” kimaradt; a funkció a 4:12 saját állítását hozza. |
 | L3 | 1. rész, Két vers, egy gondolat; Helyek rendje | „ezt a párt a határ név szerinti kivételként veszi fel”; „(1Kor 15:45, a háttérben az 1Móz 2:7)” | „A motívum kritériuma a két szót egy mondatban kívánja, ezért ezt a párt név szerint, kivételként veszi fel (l. a Kivonatot).”; „(1Kor 15:45, amely az 1Móz 2:7-et idézi; ezért áll a lapon az 1Móz 2:7 is)” | javítva: a belső fogalom kibontva, a Kivonat magyarázatára utal. |
-| L4 | 1. rész, „### Friss, teljes körű keresés (P1–P7)” | – | – | elvetve: a címsor a rések (RÉS) között kívül áll, a lapra nem kerül (a mai `lexikon/ANTROP-001_TUDOMANYOS.md`-ben nincs; a gyors próbán is ellenőrizve: __L4__). |
+| L4 | 1. rész, „### Friss, teljes körű keresés (P1–P7)” | – | – | elvetve: a címsor a rések (RÉS) között kívül áll, a lapra nem kerül (a mai `lexikon/ANTROP-001_TUDOMANYOS.md`-ben nincs; a gyors próbán is ellenőrizve: a generált lapon 0 előfordulás). |
 | L5 (érvnapló) | – | – | – | elvetve: általános megjegyzés, nem lapmondat; a vitatott ponton (két rész vagy három) a javítás a lapot egységesen a „nem dönt” állásra hozza (K52). |
+
+## F2 újraítélet (a megváltozott állításokra)
+
+`naplok/ALLITAS_ANTROP-001_itelet_javitas.md` (allitas-ellenor, `model: opus`, friss kontextus):
+- **Eredmény:** 32 tétel (26 régi K és 6 új állítás, N1–N6); igazolt 29, hamis 0, vitatott 2, nem eldönthető 1.
+- **K23** (vitatott): elvetve, mert a műfaji besorolás értelmezésként áll, és az első F2 a Nyitott kérdések azonos mondatát igazolta (K45).
+- **N5** (vitatott): javítva. A Thayer-érv mellé került a hiányzó Fil 1:27: „(ugyanabban a felsorolásban a Zsid 4:12 és a lapon kizárt Fil 1:27 is áll)”.
+- **K43** (nem eldönthető): elvetve. A szám dátumhoz és mérési naplóhoz kötve áll, a lelet nem függ tőle.
+- **Mellékes megfigyelés:** a „Peshat — az ember tagolása” cím elvetve, mert a jóváhagyott 2. változat része.
+
+## Gyors próba (VPS, gépsoron át)
+
+`eszkozok/gepsor.py futtat --kizarolagos -- lapgen_gyors_proba.py --id ANTROP-001`, az alapon (`db8076f3e`) és az ágon (`0dae87d29`), külön kimeneti könyvtárba, majd a két `lexikon/ANTROP-001_TUDOMANYOS.md` soronként és karakterszinten összevetve.
+- **Az ág generálható.** Az első futás a B47-en bukott, mert az új LXX-proveniencia `forras=LXX_OS` értéke nem fájlnév; a `0dae87d29` javította.
+- **A hibafajta-kapu mindkét oldalon ugyanaz:** JELZÉS 4 (`SZAM_EGYEZTETES` 2, `BDB_PELDA_CIMKE` 1, `ISMETLES`/`ALLITAS_SZAM` zajos), egyik sem a javított helyeken.
+- **A látható eltérés csak a prózai helyeken van:** a Kivonat, a 2. rész Jelentősége-bekezdései, a 3. rész Peshat, Drash, Sod és a Vitatott pont, a 7. rész, valamint a három javított adatsor 1/a mondata és funkciója.
+- **A többi eltérés várt, és nem látható:** a `ts=b:` bemenet-hash a GENERÁLT-fejekben és a forrássorokban, a megjegyzésbe zárt proveniencia, és a három adatsor új ‹E3› forrásjele.
 
 ## Adatlánc-lelet (nem a próza hibája)
 
