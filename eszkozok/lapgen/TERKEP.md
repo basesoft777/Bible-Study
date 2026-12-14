@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-165 modul (ebből 65 teszt); 1178 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1146. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+164 modul (ebből 65 teszt); 1178 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1146. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -120,7 +120,7 @@
 - **bemenet/lxx** — az „5. LXX-fordítói döntések” szakasz és a 4.6 (LXX-híd) bemenetei (S4).
   ny: ekezet_nelkul(), lxx_vers(), LxxSzo, Septuaginta, septuaginta(), Dontes, LxxDontesSorok, dontes_sorok(), Tarsitas, lxx_tarsitasok(), koznev_tulajdonnevre(), tulajdonnevi_lemma(), azonos_alak() · imp: bemenet/jegyzek, konfig, szoveg
 - **bemenet/motivum** — a motívum saját sora, a szavak rövid jelentése és a kézi forrás nyitott kérdései.
-  ny: MotivumSor, b02_motivum(), kriterium_szoveg(), LancMag, lanc_mag(), tagabb_kor_rovid(), Rovid, RovidJelentes, b15_heber_glosszak(), rovid_jelentes(), rovid_jelentes_motivumra(), b47_resek(), nyitott_kerdesek(), ResSor, Res, kezi_res() · imp: bemenet/elofordulas, bemenet/jegyzek, bemenet/nyelv, bemenet/szavak, bemenet/token_alsor, bemenet/ubs, konfig
+  ny: MotivumSor, b02_motivum(), kriterium_szoveg(), LancMag, lanc_mag(), tagabb_kor_rovid(), Rovid, RovidJelentes, b15_heber_glosszak(), rovid_jelentes(), rovid_jelentes_motivumra(), b47_resek(), nyitott_kerdesek(), ResSor, Res, kezi_res() · imp: bemenet/elofordulas, bemenet/jegyzek, bemenet/nyelv, bemenet/szavak, bemenet/ubs, konfig
 - **bemenet/nave** — a tematikus index (Nave, 1897) bemenetei a 4.12 ponthoz.
   ny: TemaNev, Nave, b57_nave_sorok(), b70_tema_dontesek(), b71_tema_nevek(), nave(), vers() · imp: bemenet/elofordulas, bemenet/jegyzek, szoveg
 - **bemenet/nyelv** — a látható szókészlet két táblája: a névtábla (B65) és a sablontábla (B66).
@@ -132,7 +132,7 @@
 - **bemenet/szakirodalom** — a vitatott pontok lektorált szakirodalma (B40, `adat/vitatott_forrasok.tsv`).
   ny: VitatottForras, b40_vitatott_forrasok() · imp: bemenet/jegyzek
 - **bemenet/szavak** — a héber és a görög szöveg szavai a kiejtésükkel: egy kiejtés-szolgáltatás.
-  ny: Szo, b08_tahot(), b09_tagnt(), b12_kiejtes_tablak(), Parositas, parositas_konyvtara(), b54_karoli_parok(), b10_lemmak(), heber_pontozott(), b13_heber_gepi(), Kiejtes, gorog_alak_tovek(), gorog_gepi_atiras(), kiejtes(), latott_kulcsok(), potlas_helyek() · imp: bemenet/jegyzek, bemenet/szotari, konfig, szoveg
+  ny: szoto_kulcs(), Szo, b08_tahot(), b09_tagnt(), b12_kiejtes_tablak(), Parositas, parositas_konyvtara(), b54_karoli_parok(), b10_lemmak(), heber_pontozott(), b13_heber_gepi(), Kiejtes, gorog_alak_tovek(), gorog_gepi_atiras(), kiejtes(), latott_kulcsok(), potlas_helyek() · imp: bemenet/jegyzek, bemenet/szotari, konfig, szoveg
 - **bemenet/szo_eredet** — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak bemenete (F263, DT1040).
   ny: Forras, Hallgatas, Allitas, SzoEredet, norm_gorog(), norm_heber(), zarojel_szuro(), b79_szo_eredet(), egyesitett_kulcs() · imp: bemenet/gerinc, bemenet/jegyzek, szoveg
 - **bemenet/szotar_javitas** — B78: a szótári magyar szöveg javítótáblája és a nyersjel-kapu (218c 3. gyökér).
@@ -141,8 +141,6 @@
   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
 - **bemenet/thayer_normalizalo** — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46, DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
   ny: NormalizaltSzoveg, nyers_alak(), nevalak(), idezojel_parok(), ketes_jelek(), idezojel(), szetesett_jel(), heber_sorrend_szerkesztesek(), heber_sorrend(), szerkesztesek(), reszlet_normalizal(), normalizal()
-- **bemenet/token_alsor** — a héber szó lapi rövid jelentése a motívum tokenjeinek alsora szerint (DT-F241h7451).
-  ny: b84_tokenek(), alsor_szofajok(), alsorlista(), token_osztaly(), illeszkedik(), fejszo(), arnyalat(), alsor_valasztas(), Szavazas, TokenAlsor, token_alsor() · imp: bemenet/jegyzek, konfig
 - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
 - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
