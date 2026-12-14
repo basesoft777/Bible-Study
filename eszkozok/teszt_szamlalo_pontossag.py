@@ -36,7 +36,8 @@ def ok_sor(ok_id='OK-A', utana='3', allapot='nyitott', szamlalo='python x.py'):
     return (ok_id, 'leírás', 'generator', szamlalo, '5', utana, allapot, PROV)
 
 
-ELF = 'elfogadott pontosság (a szerkesztő 2026-12-14: „ne legyen belőle végtelen történet”; az orkesztrátor döntése)'
+def elf(x):
+    return 'elfogadott pontosság %s (DT1212: a szerkesztő 2026-12-14: „ne legyen belőle végtelen történet”)' % x
 
 
 def mrow(ok_id='OK-A', meres='naplok/m.tsv', pontossag='-', teljesseg='-', prov=PROV, nyitott='0', elfogadva='-'):
@@ -273,32 +274,52 @@ class Allapot(FixtureAlap):
         self.assertIn('a fejléc eltér', h[0])
 
     def test_elfogadott_kuszob_alatti_pontossag_jelzes_nem_hiba(self):
-        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50', elfogadva=ELF)], meres_tsv(*([V] * 5 + [A] * 5)))
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50', elfogadva=elf('0.50'))], meres_tsv(*([V] * 5 + [A] * 5)))
         self.assertEqual(self._szint(t, SP.HIBA), [])
         j = self._szint(t, SP.JELZES)
         self.assertEqual(len(j), 1)
-        self.assertIn('elfogadott pontosság 0.50 (n=10): elfogadott pontosság (a szerkesztő 2026-12-14', j[0])
+        self.assertIn('elfogadott pontosság 0.50 (n=10): DT1212: a szerkesztő 2026-12-14', j[0])
 
     def test_elfogadas_nelkul_kuszob_alatt_hiba_valtozatlan(self):
         t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50')], meres_tsv(*([V] * 5 + [A] * 5)))
         self.assertTrue(any('a küszöb (0.80) alatt (n=10)' in u for u in self._szint(t, SP.HIBA)))
 
     def test_elfogadas_nem_oldja_a_nyitott_nullat(self):
-        t = self._allapot([ok_sor(utana='0')], [mrow(elfogadva=ELF)], meres_tsv())
+        t = self._allapot([ok_sor(utana='0')], [mrow(elfogadva=elf('0.50'))], meres_tsv())
         self.assertTrue(any('nyitott ok 0-s számlálóval' in u for u in self._szint(t, SP.HIBA)))
 
     def test_elfogadas_nem_oldja_a_kesz_alnegativot(self):
-        t = self._allapot([ok_sor(utana='0', allapot='kesz')], [mrow(teljesseg='0.50', elfogadva=ELF)], meres_tsv(M, AN))
+        t = self._allapot([ok_sor(utana='0', allapot='kesz')], [mrow(teljesseg='0.50', elfogadva=elf('1.00'))], meres_tsv(M, AN))
         self.assertTrue(any('ÁLNEGATÍV 1/2' in u for u in self._szint(t, SP.HIBA)))
 
     def test_elfogadas_nem_oldja_az_elavult_merest(self):
-        t = self._allapot([ok_sor(utana='11')], [mrow(pontossag='0.50', elfogadva=ELF)], meres_tsv(*([V] * 5 + [A] * 5)))
+        t = self._allapot([ok_sor(utana='11')], [mrow(pontossag='0.50', elfogadva=elf('0.50'))], meres_tsv(*([V] * 5 + [A] * 5)))
         self.assertTrue(any('a mérés 10 találatot ítél, a számláló ma 11' in u for u in self._szint(t, SP.HIBA)))
 
     def test_elfogadas_nem_oldja_a_teljesseget(self):
         mero = meres_tsv(*([V] * 3 + [M] * 5 + [AN] * 5))
-        t = self._allapot([ok_sor(utana='3')], [mrow(pontossag='1.00', teljesseg='0.50', elfogadva=ELF)], mero)
+        t = self._allapot([ok_sor(utana='3')], [mrow(pontossag='1.00', teljesseg='0.50', elfogadva=elf('1.00'))], mero)
         self.assertTrue(any('a teljesség 0.50 a küszöb' in u for u in self._szint(t, SP.HIBA)))
+
+    def _elf_hibak(self, elfogadva, pontossag='0.50'):
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag=pontossag, elfogadva=elfogadva)],
+                          meres_tsv(*([V] * 5 + [A] * 5)))
+        return self._szint(t, SP.HIBA)
+
+    def test_elfogadva_rossz_kezdet_hiba(self):
+        h = self._elf_hibak('a szerkesztő elfogadta (DT1212)')
+        self.assertTrue(any('az `elfogadva` alakja' in u for u in h))
+
+    def test_elfogadva_dt_nelkul_hiba(self):
+        h = self._elf_hibak('elfogadott pontosság 0.50 (a szerkesztő szava)')
+        self.assertTrue(any('nem hivatkozik döntésre' in u for u in h))
+
+    def test_elfogadva_eltero_ertek_hiba(self):
+        h = self._elf_hibak('elfogadott pontosság 0.28 (DT1212)', pontossag='0.50')
+        self.assertTrue(any('az elfogadott pontosság 0.28, a mérésből újraszámolva 0.50' in u for u in h))
+
+    def test_elfogadva_dt_f_helyorzo_jo(self):
+        self.assertEqual(self._elf_hibak('elfogadott pontosság 0.50 (DT-Fkmod: indok)'), [])
 
     def test_ures_elfogadva_hiba(self):
         t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva='')], meres_tsv(*[V] * 10))
@@ -313,7 +334,7 @@ class Allapot(FixtureAlap):
         self.assertIn('a fejléc eltér', h[0])
 
     def test_kuszob_feletti_elfogadas_felesleges_figyelmeztetes(self):
-        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva=ELF)], meres_tsv(*[V] * 10))
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva=elf('1.00'))], meres_tsv(*[V] * 10))
         self.assertEqual(self._szint(t, SP.HIBA), [])
         self.assertTrue(any('az elfogadás felesleges' in u for u in self._szint(t, SP.FIGYELMEZTETES)))
 
@@ -641,6 +662,19 @@ class Diff(FixtureAlap):
         b = self._commit({SP.HIBAOKOK: tabla(OK_FEJ, ok_sor(utana='3'), ok_sor('OK-B', utana='3'))})
         self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])   # az (A) jelzi a 4. szabállyal
         self.assertTrue(any('OK-B: nincs számláló-mérés' in t[3] for t in SP.ellenoriz(a, b, self.root)))
+
+    def test_valtozott_elfogadas_mero_tsv_nelkul_hiba(self):
+        a = self._alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf('1.00')))})
+        h = SP.diff_ellenorzes(a, b, self.root)
+        self.assertEqual(len(h), 1)
+        self.assertIn('a hatályos ok mérése nem friss', h[0][-1])
+
+    def test_valtozott_elfogadas_mero_tsvvel_rendben(self):
+        a = self._alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf('1.00'))),
+                          'naplok/m.tsv': meres_tsv(V, V, V) + '\t'.join(('L', '9', 'OK-B', A, '-', 'b')) + '\n'})
+        self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])
 
     def test_keszre_valtas_hatalyos(self):
         a = self._commit(self._fajlok([ok_sor(utana='0')], [mrow()], meres_tsv()))

@@ -88,6 +88,8 @@ _MERES_RX = re.compile(r'^(?P<ut>naplok/\S+\.tsv)(?:\s+n=(?P<n>\d+))?$')
 _LAP_ID_RX = re.compile(r'[A-Z][A-Z0-9]*-\d{3}')
 _NYITOTT_SOR_RX = re.compile(r'^\S+ nyitott: (\d+)\s*$')
 _PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
+_ELFOGADVA_RX = re.compile(r'^elfogadott pontosság (\d\.\d\d)\b')
+_DONTES_RX = re.compile(r'DT[-\w]*\d|DT-F\w+')
 
 
 class MeresHiba(Exception):
@@ -448,10 +450,29 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
             if not _egyezik(ertek, s[mezo]):
                 uj(HIBA, MERESEK, m_sor, 'a `%s` mező %s, a mérésből újraszámolva %s' % (mezo, ertek, formaz(s[mezo])))
         p = s['pontossag']
+        elf = m['elfogadva'].strip()
+        elf_jo = False
+        if elf not in ('', NINCS):
+            em = _ELFOGADVA_RX.match(elf)
+            if not em:
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva` alakja `elfogadott pontosság <X.XX> (…)`, nem %s'
+                   % elfogadas_rovid(elf))
+            elif not _DONTES_RX.search(elf):
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva` nem hivatkozik döntésre (`DT1234` vagy `DT-F<betűk>`)')
+            elif em.group(1) != formaz(p):
+                uj(HIBA, MERESEK, m_sor, 'az elfogadott pontosság %s, a mérésből újraszámolva %s'
+                   % (em.group(1), formaz(p)))
+            else:
+                elf_jo = True
         if p is not None and p < kuszob:
-            if s['n'] >= min_n and m['elfogadva'].strip() not in ('', NINCS):
+            if s['n'] >= min_n and elf_jo:
+                resz = elf[em.end():].strip()
+                if resz.startswith('(') and resz.endswith(')'):
+                    resz = resz[1:-1].strip()
                 uj(JELZES, MERESEK, m_sor, 'elfogadott pontosság %s (n=%d): %s'
-                   % (formaz(p), s['n'], elfogadas_rovid(m['elfogadva'].strip())))
+                   % (formaz(p), s['n'], elfogadas_rovid(resz)))
+            elif s['n'] >= min_n and elf not in ('', NINCS):
+                pass        # a rossz `elfogadva`-t fent HIBA jelezte
             elif s['n'] >= min_n:
                 uj(HIBA, MERESEK, m_sor, 'a pontosság %s a küszöb (%s) alatt (n=%d)' % (formaz(p), formaz(kuszob), s['n']))
             else:
@@ -484,13 +505,19 @@ def allapot_ellenorzes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N):
 
 # --- (B) diff-kapu -------------------------------------------------------------------------------------------------
 
-def hatalyos_sorok(regi, uj):
-    """A diff-kapu hatálya alá eső okok: új sor, változott `szamlalo`, vagy `kesz`-re váltó `allapot`."""
+def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
+    """A diff-kapu hatálya alá eső okok: új sor, változott `szamlalo`, `kesz`-re váltó `allapot`, vagy a base-hez képest
+    megváltozott, nem `-` `elfogadva` mező (a két mérés-szótár `{ok_id: (sor, sor-dict)}`; hiányuk esetén az utolsó
+    feltétel nem érvényesül)."""
     ki = []
+    regi_meresek, uj_meresek = regi_meresek or {}, uj_meresek or {}
     for ok_id, r in uj.items():
         elozo = regi.get(ok_id)
+        elf = uj_meresek[ok_id][1]['elfogadva'].strip() if ok_id in uj_meresek else NINCS
+        regi_elf = regi_meresek[ok_id][1]['elfogadva'].strip() if ok_id in regi_meresek else None
         if (elozo is None or elozo.get('szamlalo') != r.get('szamlalo')
-                or (r.get('allapot') == KESZ and elozo.get('allapot') != KESZ)):
+                or (r.get('allapot') == KESZ and elozo.get('allapot') != KESZ)
+                or (elf not in ('', NINCS) and elf != regi_elf)):
             ki.append(ok_id)
     return ki
 
@@ -509,7 +536,9 @@ def diff_ellenorzes(alap, fej, root=None, valtozott=None):
     if not meresek:
         return []
     ki = []
-    for ok_id in hatalyos_sorok(regi, uj):
+    regi_msz = fajl_refnel(root, alap, MERESEK)
+    regi_meresek = (meresek_tabla(regi_msz)[1] or {}) if regi_msz is not None else {}
+    for ok_id in hatalyos_sorok(regi, uj, regi_meresek, meresek):
         if ok_id not in meresek:
             continue        # a hiányzó mérés-sort az (A) jelzi
         m_sor, m = meresek[ok_id]
