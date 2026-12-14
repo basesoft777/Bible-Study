@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-13",
-   "commit": "f36f2f529"
+   "datum": "2026-12-14",
+   "commit": "a8af1c865"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7279,6 +7279,16 @@
      "🟢"
     ],
     "sor": 1129
+   },
+   {
+    "id": "DT1202",
+    "feladat": "BDB-KONYVFELOLDAS: a DT1165 mércéjének kiterjesztése, a H5462 nyitott, a H7760 törlése (F241; 2026-12-14)",
+    "kerdes": "A BDB-KONYVFELOLDAS 8 maradékából mi javítható a DT1165 mércéjével, és mi marad nyitott?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1130
    }
   ],
   "javasolt": [],
