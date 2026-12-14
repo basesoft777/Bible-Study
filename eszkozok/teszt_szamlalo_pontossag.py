@@ -319,7 +319,7 @@ class Allapot(FixtureAlap):
         self.assertTrue(any('az elfogadott pontosság 0.28, a mérésből újraszámolva 0.50' in u for u in h))
 
     def test_elfogadva_dt_f_helyorzo_jo(self):
-        self.assertEqual(self._elf_hibak('elfogadott pontosság 0.50 (DT-Fkmod: indok)'), [])
+        self.assertEqual(self._elf_hibak('elfogadott pontosság 0.50 (DT-F241kmod: indok)'), [])
 
     def test_ures_elfogadva_hiba(self):
         t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva='')], meres_tsv(*[V] * 10))
@@ -728,6 +728,24 @@ class SzabalyBekotes(FixtureAlap):
         self._git('add', '-A')
         self._git('commit', '-q', '-m', 'x')
         self.assertEqual(sz.e51_szamlalo_pontossag('nincs-ilyen-ref', 'HEAD', 'pull_request', root=self.root), [])
+
+
+class DontesHivatkozas(unittest.TestCase):
+    def test_dontes_regex(self):
+        for j in ('DT1212', 'DT-F241kelf', 'DT-F12'):
+            self.assertTrue(SP._DONTES_RX.search('(%s: x)' % j), j)
+        for r in ('ADT3', 'DTX9', 'DT', 'DT-Fkelf'):
+            self.assertFalse(SP._DONTES_RX.search(r), r)
+
+    def test_dontesszam_csere_nem_valtozas(self):
+        ok = {'a': {'szamlalo': 's', 'allapot': 'nyitott'}}
+        def m(t):
+            return {'a': (1, {'elfogadva': t})}
+        e1 = 'elfogadott pontosság 0.28 (DT-F241kelf: x)'
+        e2 = 'elfogadott pontosság 0.28 (DT1234: x)'
+        e3 = 'elfogadott pontosság 0.28 (DT1234: más szöveg)'
+        self.assertEqual(SP.hatalyos_sorok(ok, ok, m(e1), m(e2)), [])
+        self.assertEqual(SP.hatalyos_sorok(ok, ok, m(e1), m(e3)), ['a'])
 
 
 if __name__ == '__main__':

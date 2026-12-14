@@ -89,7 +89,7 @@ _LAP_ID_RX = re.compile(r'[A-Z][A-Z0-9]*-\d{3}')
 _NYITOTT_SOR_RX = re.compile(r'^\S+ nyitott: (\d+)\s*$')
 _PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 _ELFOGADVA_RX = re.compile(r'^elfogadott pontosság (\d\.\d\d)\b')
-_DONTES_RX = re.compile(r'DT[-\w]*\d|DT-F\w+')
+_DONTES_RX = re.compile(r'\bDT(?:\d+|-F\d+[a-z]*)\b')
 
 
 class MeresHiba(Exception):
@@ -458,7 +458,7 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
                 uj(HIBA, MERESEK, m_sor, 'az `elfogadva` alakja `elfogadott pontosság <X.XX> (…)`, nem %s'
                    % elfogadas_rovid(elf))
             elif not _DONTES_RX.search(elf):
-                uj(HIBA, MERESEK, m_sor, 'az `elfogadva` nem hivatkozik döntésre (`DT1234` vagy `DT-F<betűk>`)')
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva` nem hivatkozik döntésre (`DT<szám>` vagy `DT-F<szám><betűk>`)')
             elif em.group(1) != formaz(p):
                 uj(HIBA, MERESEK, m_sor, 'az elfogadott pontosság %s, a mérésből újraszámolva %s'
                    % (em.group(1), formaz(p)))
@@ -480,7 +480,7 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
                    % (s['n'], min_n, formaz(p)))
         elif 0 < s['n'] < min_n:
             uj(JELZES, MERESEK, m_sor, 'kis minta (n=%d < %d)' % (s['n'], min_n))
-        if (p is None or p >= kuszob) and m['elfogadva'].strip() not in ('', NINCS):
+        if (p is None or p >= kuszob) and elf_jo:
             uj(FIGYELMEZTETES, MERESEK, m_sor, 'az elfogadás felesleges (a pontosság %s, nincs küszöb alatt)' % formaz(p))
         k, t = s['k'], s['teljesseg']
         if allapot == KESZ:
@@ -505,6 +505,11 @@ def allapot_ellenorzes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N):
 
 # --- (B) diff-kapu -------------------------------------------------------------------------------------------------
 
+def _dontes_nelkul(szoveg):
+    """A döntéshivatkozások `DT`-re cserélve: a számkiosztás (DT-F241kelf → DT1234) nem változtatja az elfogadást."""
+    return _DONTES_RX.sub('DT', szoveg)
+
+
 def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
     """A diff-kapu hatálya alá eső okok: új sor, változott `szamlalo`, `kesz`-re váltó `allapot`, vagy a base-hez képest
     megváltozott, nem `-` `elfogadva` mező (a két mérés-szótár `{ok_id: (sor, sor-dict)}`; hiányuk esetén az utolsó
@@ -513,8 +518,8 @@ def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
     regi_meresek, uj_meresek = regi_meresek or {}, uj_meresek or {}
     for ok_id, r in uj.items():
         elozo = regi.get(ok_id)
-        elf = uj_meresek[ok_id][1]['elfogadva'].strip() if ok_id in uj_meresek else NINCS
-        regi_elf = regi_meresek[ok_id][1]['elfogadva'].strip() if ok_id in regi_meresek else None
+        elf = _dontes_nelkul(uj_meresek[ok_id][1]['elfogadva'].strip()) if ok_id in uj_meresek else NINCS
+        regi_elf = _dontes_nelkul(regi_meresek[ok_id][1]['elfogadva'].strip()) if ok_id in regi_meresek else None
         if (elozo is None or elozo.get('szamlalo') != r.get('szamlalo')
                 or (r.get('allapot') == KESZ and elozo.get('allapot') != KESZ)
                 or (elf not in ('', NINCS) and elf != regi_elf)):
