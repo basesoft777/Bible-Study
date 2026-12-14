@@ -223,7 +223,8 @@ def szetesett_jel(t):
 
 # --- T4: héber futam sorrendje ----------------------------------------------------------------------------------------
 _HEBER_SZO = '[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea]*'
-_HEBER_EGYSEG = '%s(?:\u05be%s)*' % (_HEBER_SZO, _HEBER_SZO)          # a maqaffal kötött szavak egy egység
+# a maqaffal kötött szavak egy egység; a szó VÉGI maqaf (a vizuális sorrendben a következő szóhoz tartozó `עַל־`) az egységhez tartozik
+_HEBER_EGYSEG = '%s(?:\u05be%s)*\u05be?' % (_HEBER_SZO, _HEBER_SZO)
 _HEBER_FUTAM_RX = re.compile('%s(?:[ \u00a0\t]+%s)+' % (_HEBER_EGYSEG, _HEBER_EGYSEG))
 _HEBER_EGYSEG_RX = re.compile(_HEBER_EGYSEG)
 _PONTOK = ('...', '\u2026')
@@ -253,7 +254,8 @@ def heber_sorrend_szerkesztesek(t):
         for i, e in enumerate(reversed(egysegek)):
             ujra.append(e)
             if i < len(kozok):
-                ujra.append(kozok[i])
+                # a szó végi maqaf a megfordítás után a következő szóhoz kapcsol: `דְּבַר עַל־` → `עַל־דְּבַר`
+                ujra.append('' if e.endswith('\u05be') else kozok[i])
         ki.append((m.start(), m.end(), ''.join(ujra)))
     return ki
 

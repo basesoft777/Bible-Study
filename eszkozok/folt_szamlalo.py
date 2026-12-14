@@ -371,7 +371,7 @@ def heber_forditott_parok(hu, parok, kizart=frozenset()):
 OCR_ITELET_FEJLEC = ['kulcs', 'itelet', 'osztaly', 'indoklas', 'dontes_ref', 'proveniencia']
 OCR_ITELETEK = ('nem_hiba', 'nem_eldontheto')
 OCR_OSZTALYOK = ('aramai_targumi', 'rabbinikus', 'binjan_idezo', 'plene_defektiv', 'nem_hasznalt_gyok', 'tulajdonnev',
-                  'macula_lemma_mas_alak', 'lxx_igei_megfelelo', 'normalizalt_sorrend', 'nincs')
+                  'macula_lemma_mas_alak', 'lxx_igei_megfelelo', 'normalizalt_sorrend', 'maqaf_kotoalak', 'nincs')
 
 
 def thayer_ocr_itelet(gy):
@@ -415,6 +415,11 @@ def angol_betujavitott(jav, kulcs, angol):
     return angol
 
 
+# T4: szó végi maqaf, amelyet nem követ héber betű (a futam sorrendjének megfordítása a maqafot a szó végén hagyta: `עַל דְּבַר־`
+# a `עַל־דְּבַר` helyett); a szerkezetileg 0-t adó `futam`/`fordított` mérés mellett külön ellenőrzés
+VEGI_MAQAF_RX = re.compile('[\u05d0-\u05ea][\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea]*\u05be(?![\u05d0-\u05ea])')
+
+
 def thayer_ocr_nyers_talalatok(gy):
     """A THAYER-FORRAS-OCR nyers találatai az ítélettábla nélkül, `szakasz: típus alak` sorokban. Részmérések: ismeretlen
     héber szóalak (Macula-ban nincs), nyers sorrendű futam (`futam`, T1), fordított pár (a nem nyers sorrendű futamokon),
@@ -432,6 +437,8 @@ def thayer_ocr_nyers_talalatok(gy):
             ki.append('%s %s: futam %s' % (k[0], k[1], futam))
         for x, y in heber_forditott_parok(hu, parok, frozenset(nyers)):
             ki.append('%s %s: fordított %s %s' % (k[0], k[1], x, y))
+        for m in VEGI_MAQAF_RX.finditer(hu):
+            ki.append('%s %s: maqaf-vég %s' % (k[0], k[1], massalhangzo(m.group(0)[:-1]) + '־'))
         for m in re.finditer(r'német ([^)]*)', hu):
             for t in re.findall(r'[A-ZÄÖÜ][a-zäöüß]*fi[uü][a-zäöüß]*', m.group(1)):
                 ki.append('%s %s: %s' % (k[0], k[1], t))
@@ -440,7 +447,7 @@ def thayer_ocr_nyers_talalatok(gy):
 
 def thayer_ocr_kulcs(talalat):
     """A találatsor ítélettábla-kulcsa: `strong|sz|alak` (az alak a típusszó után áll; típus nélküli sornál a teljes szöveg)."""
-    m = re.match(r'^(G\d{4}) (sz\d+): (?:ismeretlen |futam |fordított )?(.*)$', talalat)
+    m = re.match(r'^(G\d{4}) (sz\d+): (?:ismeretlen |futam |fordított |maqaf-vég )?(.*)$', talalat)
     return '%s|%s|%s' % m.groups() if m else talalat
 
 

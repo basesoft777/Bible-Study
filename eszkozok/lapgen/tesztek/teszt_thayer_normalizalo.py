@@ -139,6 +139,7 @@ HEBER_ESETEK = (
     # a maqafos egység egy egység: a belső sorrendje változatlan
     ('(אֶל־נֶפֶשׁ פּ בִּקֵּשׁ)', '(בִּקֵּשׁ פּ אֶל־נֶפֶשׁ)'),
     ('עַל־פִּי יָקוּם', 'יָקוּם עַל־פִּי'),
+    # szó végi maqaf (G3056 sz17): a vizuális `דְּבַר עַל־` logikai sorrendje `עַל־דְּבַר`
     # két külön futam egy szakaszban, magyar szöveggel elválasztva
     ('a אב גד és a הו וז', 'a גד אב és a וז הו'),
     # felsorolás (vessző) és közbeékelt szó nem futam
@@ -180,6 +181,15 @@ class HeberSorrend(unittest.TestCase):
                 n = N.normalizal(be)
                 self.assertEqual(N.normalizal(n), n)
                 self.assertEqual(N.normalizal(n).nyers, be)
+
+    def test_szo_vegi_maqaf(self):
+        """G3056 sz17: a vizuális `דְּבַר עַל־` szó végi maqafja a megfordítás után a következő szóhoz kapcsol."""
+        for be, ki in (('(vagy דְּבַר עַל־) בִּלְתִּי', '(vagy עַל־דְּבַר) בִּלְתִּי'),
+                       ('(vagy דְּבַר עַל־), a', '(vagy עַל־דְּבַר), a'),
+                       ('עַל־דְּבַר', None), ('אֶל־פֶּה', None)):
+            with self.subTest(be=be):
+                self.assertEqual(N.normalizal(be), be if ki is None else ki)
+                self.assertEqual(N.normalizal(N.normalizal(be)), N.normalizal(be))
 
     def test_a_tobbi_lepessel_egyutt(self):
         be = "a 'szféra' (G. 38>) יוּמָת מות ( Sir 6:34 ) Aeschylus"

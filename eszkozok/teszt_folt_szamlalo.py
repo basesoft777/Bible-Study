@@ -374,6 +374,12 @@ class FutamTeszt(unittest.TestCase):
         jav2 = {('Thayer', 'G0001', 'sz2'): [('אִישׁ נָבִיא', 'נָבִיא אִישׁ')]}
         self.assertEqual(FS.angol_betujavitott(jav2, ('G0001', 'sz2'), '(אִישׁ נָבִיא)'), '(אִישׁ נָבִיא)')
 
+    def test_vegi_maqaf_hiba(self):
+        # a megfordítás a szó végi maqafot a szó végén hagyta (G3056 sz17): a számláló külön látja
+        self.assertTrue(FS.VEGI_MAQAF_RX.search('(vagy עַל דְּבַר־)'))
+        self.assertFalse(FS.VEGI_MAQAF_RX.search('(vagy עַל־דְּבַר)'))
+        self.assertEqual(FS.thayer_ocr_kulcs('G3056 sz17: maqaf-vég דבר־'), 'G3056|sz17|דבר־')
+
     def test_talalat_kulcsa(self):
         self.assertEqual(FS.thayer_ocr_kulcs('G3474 sz2: ismeretlen מורום'), 'G3474|sz2|מורום')
         self.assertEqual(FS.thayer_ocr_kulcs('G1909 sz41: futam פ על ברית כרת'), 'G1909|sz41|פ על ברית כרת')
