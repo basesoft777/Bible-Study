@@ -3399,6 +3399,8 @@ sora; `figyelmeztet` esetén minden HIBA FIGYELMEZTETÉSre fokozódik le (`[figy
 esetén bukik; hiányzó sor: `bukik`. **Mit nem mér:** hogy a mérő TSV ítéletei helyesek-e (a független ellenőr dolga).
 Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
 
+**`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

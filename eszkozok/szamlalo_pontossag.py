@@ -11,7 +11,10 @@ fájlban (a NEM ELDÖNTHETŐ és a NEM IGAZOLT egyik hányadosba sem számít):
   * teljesség (az ok ismert forráshelyei, ÁLNEGATÍV mód): `itelet` ∈ {MEGTALÁLT, ÁLNEGATÍV, NEM IGAZOLT};
     teljesseg = MEGTALÁLT / (MEGTALÁLT + ÁLNEGATÍV).
 A pontossági sorok száma (VALÓDI + ÁLPOZITÍV + NEM ELDÖNTHETŐ) a számláló találatszáma, mintavételnél a `meres` mező
-`n=` értéke.
+`n=` értéke. Kizárt sor: amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik (a befagyasztott lap a régi
+kiadás, nem a mai generátor kimenete; az orkesztrátor, 2026-12-14): ítélettől függetlenül egyik hányadosba és az n-be sem
+számít (`kizart` darab); a lapjának (az első `[A-Z][A-Z0-9]*-\\d{3}` azonosító) szerepelnie kell az
+`adat/lap_befagyasztas.tsv` `id` oszlopában, különben az állapot-kapu HIBA.
 
 A mérés és az ok kapcsa az `adat/szamlalo_meresek.tsv` (SEMA 2.101): `ok_id meres pontossag teljesseg proveniencia`;
 a `hibaokok.tsv` sémája nem változik. A kapu két részből áll:
@@ -50,6 +53,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIBAOKOK = 'adat/hibaokok.tsv'
 MERESEK = 'adat/szamlalo_meresek.tsv'
 KAPU_MODOK = 'adat/kapu_modok.tsv'
+BEFAGYASZTAS = 'adat/lap_befagyasztas.tsv'
+BEFAGYASZTOTT_ELOTAG = '[BEFAGYASZTOTT]'
 KAPCSOLO = 'szamlalo_pontossag'
 MERES_OSZLOPOK = ('lap', 'sor', 'csoport', 'itelet', 'reteg', 'bizonyitek')
 MERESEK_OSZLOPOK = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'proveniencia')
@@ -68,6 +73,7 @@ HIBA, FIGYELMEZTETES, JELZES = 'HIBA', 'FIGYELMEZTETES', 'JELZES'   # a kapukere
 MOD_FIGYELMEZTET, MOD_BUKIK = 'figyelmeztet', 'bukik'
 LEFOKOZ_ELOTAG = '[figyelmeztető mód: HIBA lenne] '
 _MERES_RX = re.compile(r'^(?P<ut>naplok/\S+\.tsv)(?:\s+n=(?P<n>\d+))?$')
+_LAP_ID_RX = re.compile(r'[A-Z][A-Z0-9]*-\d{3}')
 _PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 
 
@@ -112,13 +118,28 @@ def _hanyados(szamlalo, nevezo):
     return None if nevezo == 0 else szamlalo / nevezo
 
 
+def befagyasztott(r):
+    """A mérő sor kizárt-e: a `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik."""
+    return r['bizonyitek'].startswith(BEFAGYASZTOTT_ELOTAG)
+
+
+def lap_azonosito(r):
+    """A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\\d{3}` azonosítója, vagy None."""
+    m = _LAP_ID_RX.search(r['lap'])
+    return m.group(0) if m else None
+
+
 def szamol(sorok, csoport=None):
     """A mérés számai: {VALÓDI, ÁLPOZITÍV, NEM ELDÖNTHETŐ, MEGTALÁLT, ÁLNEGATÍV: db, 'n': a pontossági sorok száma,
-    'k': MEGTALÁLT + ÁLNEGATÍV, 'pontossag', 'teljesseg': hányados vagy None (a nevező 0)}. `csoport`-tal csak az adott
-    csoport sorai."""
+    'k': MEGTALÁLT + ÁLNEGATÍV, 'kizart': a `[BEFAGYASZTOTT]` sorok száma (egyik számba sem számítanak), 'pontossag',
+    'teljesseg': hányados vagy None (a nevező 0)}. `csoport`-tal csak az adott csoport sorai."""
     db = {i: 0 for i in ITELETEK}
+    db['kizart'] = 0
     for r in sorok:
         if csoport is None or r['csoport'] == csoport:
+            if befagyasztott(r):
+                db['kizart'] += 1
+                continue
             db[r['itelet']] += 1
     db['n'] = sum(db[i] for i in PONTOSSAGI)
     db['k'] = db[MEGTALALT] + db[ALNEGATIV]
@@ -133,8 +154,10 @@ def okhoz_sorok(ok_id, meres_sorok):
     mód egészére szól."""
     pont = [r for r in meres_sorok if r['itelet'] in PONTOSSAGI]
     telj = [r for r in meres_sorok if r['itelet'] not in PONTOSSAGI]
+    # a kizárt (befagyasztott) sor a csoport-döntésben nem vesz részt, de a kiválasztott csoportban megmarad (a `szamol` számolja)
     return [r for resz in (pont, telj)
-            for r in ([x for x in resz if x['csoport'] == ok_id] if any(x['csoport'] == ok_id for x in resz) else resz)]
+            for r in ([x for x in resz if x['csoport'] == ok_id]
+                      if any(x['csoport'] == ok_id and not befagyasztott(x) for x in resz) else resz)]
 
 
 def formaz(ertek):
@@ -310,6 +333,11 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
             for ok, (n, _r) in meresek.items():
                 if ok not in okok:
                     ki.append((HIBA, MERESEK, n, ok, '%s: árva mérés: az ok_id nincs a %s-ben' % (ok, HIBAOKOK)))
+    bsz = olvas(root, ref, BEFAGYASZTAS)
+    befagyasztott_idk = set()
+    if bsz is not None:
+        _bf, brows = tabla_sorokkal(bsz)
+        befagyasztott_idk = {m[0] for _n, m in brows if m}
     mero_cache = {}
 
     def mero(ut):
@@ -357,7 +385,14 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
         except MeresHiba as hiba:
             uj(HIBA, MERESEK, m_sor, str(hiba))
             continue
-        s = szamol(okhoz_sorok(ok_id, sorok))
+        ok_sorok = okhoz_sorok(ok_id, sorok)
+        for br in ok_sorok:
+            if befagyasztott(br):
+                lid = lap_azonosito(br)
+                if lid is None or lid not in befagyasztott_idk:
+                    uj(HIBA, MERESEK, m_sor, 'a [BEFAGYASZTOTT] jelölt sor lapja (%s) nincs a lap_befagyasztas.tsv-ben'
+                       % (lid or br['lap']))
+        s = szamol(ok_sorok)
         if n is not None:
             if s['n'] != n:
                 uj(HIBA, MERESEK, m_sor, 'a mérés pontossági sorainak száma %d, a `meres` mező `n=` értéke %d'
@@ -516,6 +551,7 @@ def main(argv=None):
         print('n=%d · VALÓDI %d / ÁLPOZITÍV %d / NEM ELDÖNTHETŐ %d · pontossag=%s · MEGTALÁLT %d / ÁLNEGATÍV %d · '
               'teljesseg=%s' % (s['n'], s[VALODI], s[ALPOZITIV], s[NEM_ELDONTHETO], formaz(s['pontossag']),
                                 s[MEGTALALT], s[ALNEGATIV], formaz(s['teljesseg'])))
+        print('kizárt (befagyasztott) %d' % s['kizart'])
         if s['n'] and s['n'] < a.min_n:
             print('FIGYELMEZTETÉS: kis minta (n=%d < %d)' % (s['n'], a.min_n))
         return 0

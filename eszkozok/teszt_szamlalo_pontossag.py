@@ -270,6 +270,76 @@ class Allapot(FixtureAlap):
         self.assertEqual(self._szint(t, SP.HIBA), [])
 
 
+class Befagyasztott(FixtureAlap):
+    """A `[BEFAGYASZTOTT]` előtagú mérő sor kizárt: egyik hányadosba és az n-be sem számít."""
+
+    BF = SP.BEFAGYASZTOTT_ELOTAG
+
+    @staticmethod
+    def _mero(*sorok):
+        """sorok: (lap, itelet, bizonyitek) hármasok, csoport OK-A."""
+        ki = ['\t'.join(SP.MERES_OSZLOPOK)]
+        for i, (lap, it, biz) in enumerate(sorok, 1):
+            ki.append('\t'.join((lap, str(i), 'OK-A', it, '-', biz)))
+        return '\n'.join(ki) + '\n'
+
+    def _fajlok_bf(self, okok, meresek, mero, bf_idk=('KIRALY-001',)):
+        f = self._fajlok(okok, meresek, mero)
+        f[SP.BEFAGYASZTAS] = tabla(('id', 'ok', 'dontes', 'datum'), *[(i, 'ok', 'd', '2026-11-12') for i in bf_idk])
+        return f
+
+    def _hibak(self, f):
+        self._ir(f)
+        return self._szint(SP.allapot_ellenorzes(self.root), SP.HIBA)
+
+    def test_befagyasztott_alnegativ_kesz_oknal_nincs_hiba(self):
+        mero = self._mero(('lexikon/KIRALY-001_TUDOMANYOS.md', AN, self.BF + ' régi kiadás'))
+        f = self._fajlok_bf([ok_sor(utana='0', allapot='kesz')], [mrow()], mero)
+        self.assertEqual(self._hibak(f), [])
+        t = SP.allapot_ellenorzes(self.root)
+        self.assertTrue(any('a teljesség nem értelmezett (0/0' in u for sz, _f, _n, u in t if sz == SP.JELZES))
+
+    def test_befagyasztott_valodi_nem_szamit_az_n_be(self):
+        mero = self._mero(('KIRALY-001.md', V, self.BF + ' x'), ('L-002', V, 'b'), ('L-003', V, 'b'))
+        s = SP.szamol(SP.meres_sorai(mero))
+        self.assertEqual((s['n'], s['kizart'], s[V]), (2, 1, 2))
+        f = self._fajlok_bf([ok_sor(utana='2')], [mrow(pontossag='1.00')], mero)
+        self.assertEqual(self._hibak(f), [])
+        f = self._fajlok_bf([ok_sor(utana='3')], [mrow(pontossag='1.00')], mero)
+        self.assertTrue(any('2 találatot ítél, a számláló ma 3' in u for u in self._hibak(f)))
+
+    def test_nem_befagyasztott_id_hiba(self):
+        mero = self._mero(('MAS-001.md', V, self.BF + ' x'), ('L-002', V, 'b'))
+        f = self._fajlok_bf([ok_sor(utana='1')], [mrow(pontossag='1.00')], mero)
+        self.assertTrue(any('a [BEFAGYASZTOTT] jelölt sor lapja (MAS-001) nincs a lap_befagyasztas.tsv-ben' in u
+                            for u in self._hibak(f)))
+
+    def test_azonosito_nelkuli_lap_hiba(self):
+        mero = self._mero(('lexikon/valami.md', V, self.BF + ' x'), ('L-002', V, 'b'))
+        f = self._fajlok_bf([ok_sor(utana='1')], [mrow(pontossag='1.00')], mero)
+        self.assertTrue(any('a [BEFAGYASZTOTT] jelölt sor lapja' in u for u in self._hibak(f)))
+
+    def test_hianyzo_befagyasztas_tabla_hiba(self):
+        mero = self._mero(('KIRALY-001.md', V, self.BF + ' x'), ('L-002', V, 'b'))
+        f = self._fajlok([ok_sor(utana='1')], [mrow(pontossag='1.00')], mero)
+        self.assertTrue(any('KIRALY-001' in u and 'nincs a lap_befagyasztas.tsv-ben' in u for u in self._hibak(f)))
+
+    def test_sor_es_meres_a_kizaras_utan(self):
+        self._ir({'naplok/bf.tsv': self._mero(('L-001', V, 'b'), ('L-002', V, 'b'), ('L-003', A, 'b'),
+                                              ('KIRALY-001.md', A, self.BF + ' x'),
+                                              ('KIRALY-001.md', A, self.BF + ' y'))})
+        ut = os.path.join(self.root, 'naplok', 'bf.tsv')
+        puffer = io.StringIO()
+        with redirect_stdout(puffer):
+            kod = SP.main(['--meres', ut, '--sor', 'OK-A'])
+        self.assertEqual((kod, puffer.getvalue()), (0, '0.67\t-\n'))
+        puffer = io.StringIO()
+        with redirect_stdout(puffer):
+            SP.main(['--meres', ut])
+        self.assertIn('n=3 ', puffer.getvalue())
+        self.assertIn('kizárt (befagyasztott) 2', puffer.getvalue())
+
+
 class Mod(FixtureAlap):
     """A kapu módja és a lefokozás; a CLI kilépési kódja."""
 
