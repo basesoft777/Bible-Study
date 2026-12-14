@@ -1,0 +1,18 @@
+# F241-K50 — ANTROP-001 határ-bekezdés (motivumok/ANTROP-001.md:15), javaslat a szerkesztőnek
+
+Mérés (k50_meres.py, a kriterium_egyszer 12 szavas ablakai, a kritérium = adat/motivumok.tsv ANTROP-001 negativ_kriterium): régi 72 közös ablak, mai fej (fcdad130a) 0, javasolt 0.
+
+## Régi (fcdad130a^, visszaállítandó alap)
+
+A határt a két szó együttállása húzza meg: ide az a vers tartozik, amelyben a πνεῦμα és a ψυχή, vagy melléknévi alakjuk, a πνευματικός (pneumatikosz, lelki) és a ψυχικός (pszükhikosz, érzéki), egy mondatban áll, és a mondat a kettőt megkülönbözteti vagy szembeállítja. Az újszövetségi helyeknél a Károli alapszövege, a Textus Receptus a mérce; ahol a kritikai kiadások eltérnek, a lap jelöli. Nem tartozik ide a vers, amelyben csak az egyik szó áll, amelyben a két szó két külön mondatban áll, és az sem, amelyben a kettő egymás szinonimája (Fil 1:27: „egy lélekben, egy érzéssel”; a hely határeset, mert Mária énekének két, saját igével álló párhuzamos sora bent van), vagy nem az ember belső életéről szól (Mt 12:18: Isten lelke és Lelke). A motívum tehát nem az ember lelkéről vagy szelleméről szóló bibliai tanítás általában, hanem az a néhány hely, ahol a Biblia a kettőt egymás mellett, egymástól megkülönböztetve nevezi meg. A határ kivételt is ismer. Az 1Móz 2:7 héber szövegében nincs meg a görög szópár, de az 1Kor 15:45 ezt a mondatot idézi, és ennek ellenpárjaként mondja ki a szellemet. Név szerinti kivétel az 1Kor 2:14–15 ellentétpárja (ψυχικὸς ἄνθρωπος (pszükhikosz anthróposz) ↔ ὁ πνευματικός (ho pneumatikosz)), amely egy érvelés két versben: a 2:15-ben csak a πνευματικός áll, de a mondat a 2:14 kifejezett szembeállítását közvetlenül folytatja; a kivétel csak ezt a párt engedi, a többi, csak az egyik szót hordozó vers kint marad. Más szomszédos versekben (ApCsel 4:31–32, 20:23–24, 2Kor 1:22–23, Luk 9:55–56) a két szó csak közel áll egymáshoz, szembeállítás nélkül, ezért ezek nem tartoznak ide.
+
+## Javasolt ((b) út)
+
+A határt a motívum kritériuma húzza meg: a két szó, vagy melléknévi alakjuk, egy mondatban áll, és a mondat a kettőt megkülönbözteti vagy szembeállítja; a mérce az újszövetségi helyeknél a Textus Receptus. Kint marad a Fil 1:27 („egy lélekben, egy érzéssel”), mert ott a két szó egymás szinonimája; a hely határeset, mert Mária énekének két, saját igével álló párhuzamos sora bent van. Kint marad a Mt 12:18 is (Isten lelke és Lelke), mert nem az ember belső életéről szól. A motívum tehát nem az ember lelkéről vagy szelleméről szóló bibliai tanítás általában, hanem az a néhány hely, ahol a Biblia a kettőt egymás mellett, egymástól megkülönböztetve nevezi meg. A kritérium két név szerinti kivétele az 1Móz 2:7, amelyet az 1Kor 15:45 idéz, és ennek ellenpárjaként mondja ki a szellemet, valamint az 1Kor 2:14–15 ellentétpárja, amely egy érvelés két versben. Más szomszédos versekben (ApCsel 4:31–32, 20:23–24, 2Kor 1:22–23, Luk 9:55–56) a két szó csak közel áll egymáshoz, szembeállítás nélkül, ezért ezek nem tartoznak ide.
+
+## Mi változott
+- A kritériumot szó szerint ismétlő részek (a két szó együttállása, a TR-mondat, a kizárási felsorolás, az 1Móz 2:7 és az 1Kor 2:14–15 kivétel részletes indoklása) helyén utalás: „A határt a motívum kritériuma húzza meg”, ill. „A kritérium két név szerinti kivétele…”.
+- Marad: a TR-mérce (rövidítve), az 1Móz 2:7 és az 1Kor 2:14–15 név szerint, a Fil 1:27 és a Mt 12:18 kizárása, a „Mária énekének” határeset-megjegyzés, a szomszédos verspárok mondata. Új állítás nincs.
+- Kimaradt, mert a kritérium mondja: „ahol a kritikai kiadások eltérnek, a lap jelöli”; a görög alakok átírása; „a kivétel csak ezt a párt engedi…”.
+
+*Proveniencia: scope=motivumok/ANTROP-001.md:15 (fcdad130a^, e91e992da) | forras=k50_meres.py (scratchpad) | ts=2026-12-12.*
