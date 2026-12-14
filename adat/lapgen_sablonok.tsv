@@ -680,7 +680,7 @@ s6.min.dontes.nyitva	**eldöntetlen**	-	6 Minősítés	uj	a szerkesztő, 2026-11
 s6.min.jeloltek.nincs	A kereszthivatkozások alapján vizsgált további helyet ez a szócikk nem sorol fel.	-	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.min.forras	*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*	-	6 Minősítés	adatres_keret (a proveniencia-sor olvasói alakja, F212 M5)	-
 s6.indok	{darabok|}	darabok:lista(lathato)	6 Minősítés	minosites_jelolt_sorok (az indoklás darabjai)	-
-s6.motivum	{motivum}	motivum:motivum	6 Minősítés	minosites_jelolt_sorok (a „[ID: …]” motívum-hivatkozás)	-
+s6.motivum	[{nev}]({motivum}_TUDOMANYOS.md)	nev:lathato, motivum:motivum	6 Minősítés	minosites_jelolt_sorok (a „[ID: …]” motívum-hivatkozás: a másik motívum olvasói neve, a lapjára mutató linkkel)	-
 s6.miert.tsk	A Treasury of Scripture Knowledge utalása innen: {forras}{tobbi|}.	forras:lathato, tobbi:lista(lathato)	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.miert.tsk.cel	A Treasury of Scripture Knowledge utalása innen: {forras}, ide: {cel|a}{tobbi|}.	forras:lathato, cel:igehely, tobbi:lista(lathato)	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s6.miert.tsk.hely_nelkul	A Treasury of Scripture Knowledge utalása{tobbi|}.	tobbi:lista(lathato)	6 Minősítés	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)

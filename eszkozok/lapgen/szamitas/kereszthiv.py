@@ -72,6 +72,7 @@ class IndokResz:
     """Az indoklás egy darabja: kézi próza, motívum-hivatkozás vagy Strong-hivatkozás (pontosan egy áll)."""
     proza: Optional[Lathato] = None
     motivum: Optional[MotivumId] = None
+    motivum_nev: Optional[Lathato] = None   # a motívum olvasói neve (B02 `ui_cimke`): a lapon ez áll, linkkel, nem az azonosító
     strong: Optional[StrongHiv] = None
 
 
@@ -201,9 +202,17 @@ def _ajanlas_miert(a, b=None, vers=None):
     return Miert(a.fajta, forrasok, a.cel, szavazatok, a.talalat, a.karoli_is, utalas_db)
 
 
-def indok_resz(rovid, d):
+def motivum_nev(b, motivum):
+    """A motívum olvasói neve (B02 `ui_cimke`, kézi mező); ha nincs, a lap megáll (az azonosító nem olvasói név)."""
+    sor = motivum_be.b02_motivum(b, motivum)
+    if 'ui_cimke' not in sor.kolofon:
+        raise KapuHiba('a(z) %s motívumnak nincs olvasói neve (B02 `ui_cimke`)' % motivum.kod)
+    return proza(sor.kolofon['ui_cimke'])
+
+
+def indok_resz(b, rovid, d):
     if d.motivum is not None:
-        return IndokResz(motivum=d.motivum)
+        return IndokResz(motivum=d.motivum, motivum_nev=motivum_nev(b, d.motivum))
     if d.strong is not None:
         magyar = rovid.jelentes(d.strong).magyar
         return IndokResz(strong=StrongHiv(proza(d.kezi), d.strong, idezet(magyar) if magyar is not None else None))
@@ -268,7 +277,7 @@ def _minosites(b, motivum, sorok, utalasok, osszes):
         if j.ok is not None and not j.ok_ismetles:
             alak = cella.get(j.ok.cimke.ertek)
             ok = proza(alak if alak is not None else j.ok.cimke)
-        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas, b, j.igehely), j.dontes, ok, tuple(indok_resz(rovid, d) for d in j.indok)))
+        jeloltek.append(MinJelolt(j.igehely, ajanlas_miert(j.ajanlas, b, j.igehely), j.dontes, ok, tuple(indok_resz(b, rovid, d) for d in j.indok)))
     dontesek = tuple((d, sum(1 for j in jeloltek if j.dontes is d))
                      for d in (Dontes.BEEPITVE, Dontes.ELUTASITVA, Dontes.NYITVA))
     kozos_olvasoi, kozos_eredeti = _kozos(jeloltek_be)
