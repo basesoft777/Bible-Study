@@ -247,7 +247,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             else:
                 cimke, gl = g.cimke(szotar, strong.kod, (sz['bdb_id'], _FEJ)), None
                 if cimke is None:
-                    gl = gerinc_be._fej_glossza(fej_hu or '')
+                    gl = gerinc_be.fej_glossza_szocikk(sz['bdb_id'], fej_hu or '')
             if cimke is not None:            # a tagolatlan szócikk jóváhagyott meghatározása (B16; O62)
                 gl = cimke
             else:
@@ -274,7 +274,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             cimke = g.cimke_nyers(szotar, strong.kod, kk)
             # A jelentések rendje és az összegzés ugyanazt a glosszát adja (F241-D20, DT-F241tmh): egy függvény,
             # az `alak_utani_glossza`-tartalék itt sincs (a szakasz üres glosszája nem kap alak-utáni szót).
-            gl = _szakasz_glossza(jel, cimke, hu, thayer)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer, kk)
             tartalom, n = 'glossza', 0
             if not gl and hu and thayer:
                 tartalom = 'csak_parhuzam' if szotari_glossza.thayer_csak_alak(hu).endswith('párhuzamot közöl') \
@@ -357,20 +357,250 @@ def _fv(sz, elem):
     return bool(elem) and elem[4] in sz.get('elavult', ())
 
 
-def _szakasz_glossza(jel, cimke, hu, thayer):
+# A pontcim ok (F241-D20) név szerinti kivétele: egyetlen, forrásszerkezeti okú egyedi eset. A szerkesztő iránya (2026-12-14: „az
+# okot javítjuk, nem a lapot”) szerint a többi kivételt szerkezeti szabály (`szotari_glossza`, `kartya_lap`, `gerinc`; tesztek:
+# `lapgen/tesztek/teszt_alaklista_glossza.py` `PontcimKivetelSzabalyok`) vagy a forrásfordítás javítása (`adat/szotar_hu_javitas.tsv`,
+# F241-D20-PONTCIM: H6340, H6626, H7502, H7649) váltotta ki (28 kulcs / 20 Strong → 1).
+# Kulcs: (bdb_id, utvonal); érték: a kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
+_PONTCIM_REGI_KIMENET_KIVETEL = {
+    # H3334: a BDB a יָצַר alakjait a צָרַר I. szócikk B. részében tárgyalja (fej: „I. צָרַר ige köt, felköt, korlátozott, szűk,
+    # szűkös, szorongatott”); az összevont Qal-egység az A. („köt vagy felköt”, sz4) és a B. („szűkös, szorongatott, szorult
+    # helyzetben van”, sz7) rész Qal-szakaszát fogja össze, és szerkezeti szabály nem dönti el, melyik a Strongé; a Strong a B.
+    # jelentésé (integrátori döntés, 2026-12-14)
+    ('BDB7254', 'Qal/-/-'): 'szűkös, szorongatott, szorult helyzetben van',
+}
+
+# Ugyanez a kibontott szakasz címére (`_kibontott_cim`); ma üres.
+_PONTCIM_REGI_CIM_KIVETEL = {}
+
+
+def _kibontott_cim(jel, hu, thayer, kk=None, morfo=True):
+    """A kibontott szakasz címe kézi címke nélkül: az olvasói glossza, a BDB-ben a közös utószűrővel (`_bdb_utoszuro`) és a
+    morfológiai tartalékkal (`morfo`); a név szerinti kivétel (`_PONTCIM_REGI_CIM_KIVETEL`) a régi kimenetet adja. A lap
+    (`_szakasz_lista`), a 2. tábla token-jelentése (`szakasz_token_glossza`, morfológiai tartalék nélkül) és a lapi mérő
+    (`eszkozok/pontcim_mero.py --lapi`) ezt hívja."""
+    if not thayer and kk in _PONTCIM_REGI_CIM_KIVETEL:
+        return _PONTCIM_REGI_CIM_KIVETEL[kk] or None
+    if thayer:
+        return szotari_glossza.thayer_glossza(jel, '', hu)
+    cim = _bdb_utoszuro(szotari_glossza.bdb_olvasoi_glossza(jel, '', hu), hu)
+    if not cim and morfo:
+        cim = _bdb_morfo_glossza(jel, hu)
+    return cim
+
+
+def szakasz_token_glossza(jel, cimke, hu, kk=None):
+    """A 2. tábla token-jelentésének BDB-glosszája (`gerinc.Gerinc.szakasz_glossza`): kézi címkével a régi hívás, címke nélkül a
+    kibontott cím lánca (utószűrő, kivétel), a morfológiai tartalék nélkül (a független ellenőr K1-lelete: H1602/5, H7667/6)."""
+    if cimke:
+        return szotari_glossza.bdb_olvasoi_glossza(jel, cimke, hu)
+    return _kibontott_cim(jel, hu, False, kk, morfo=False)
+
+
+def _sajat_szam_elott_all(jel, hu, g):
+    """Igaz, ha a gondolatjel utáni `g` jelölt a forrásban közvetlenül a szakasz SAJÁT számjele előtt áll („— megölni, halálra adni 1
+    abszolút használatban …”, jel „Hiph'il 1”): téves horgony, a gondolatjel előtti szülő törzs glosszája, nem a szakaszé."""
+    jelek = (jel or '').split()
+    if not g or not jelek or not re.match(r'\d', jelek[-1]):
+        return False
+    n = (hu or '').find(g)
+    return n >= 0 and re.match(r'\s+' + re.escape(jelek[-1]) + r'\s+[a-záéíóöőúüű]', hu[n + len(g):]) is not None
+
+
+def _gondolatjel_glossza(jel, hu):
+    """A gondolatjel utáni tartalék-glossza (`kartya.gondolatjel_utani_glossza`), a téves horgony (`_sajat_szam_elott_all`) nélkül."""
+    g = K.gondolatjel_utani_glossza(hu)
+    return None if _sajat_szam_elott_all(jel, hu, g) else g
+
+
+def _szakasz_glossza(jel, cimke, hu, thayer, kk=None):
     """A BDB/Thayer szakasz glosszája; a BDB-ben a gondolatjel utáni és a morfológiai tartalékkal. Az alak-utáni
     tartalék (`K.alak_utani_glossza`) itt nincs: a K47-mérésben a „consecutivummal”, „helyett”, „olv”-féle
-    nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél."""
-    gl = (szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
+    nem-jelentést adta (F241-D20, DT-F241tmg); az üres glossza jobb a tévesnél. `kk`: a szakasz (bdb_id, utvonal) kulcsa
+    a név szerinti kivételhez (`_PONTCIM_REGI_KIMENET_KIVETEL`)."""
+    if not thayer and not cimke and kk in _PONTCIM_REGI_KIMENET_KIVETEL:
+        return _PONTCIM_REGI_KIMENET_KIVETEL[kk] or None
+    gl =(szotari_glossza.thayer_glossza if thayer else szotari_glossza.bdb_olvasoi_glossza)(jel, cimke, hu)
     if not gl and not thayer:
-        gl = K.gondolatjel_utani_glossza(hu)
-        if not gl:
-            gl = _bdb_morfo_glossza(jel, hu)
-        if not gl:
-            # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
-            # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
-            gl = szotari_glossza.alaklista_utani_glossza(jel, hu)
+        # a tartalék-ágak sorban; az első ág, amelynek (a záró tisztító után) a kimenete átmegy a szűrőkön, nyer: a szűrő
+        # által elutasított jelölt után a következő ág még glosszát adhat („ragaszkodik, csak átvitt értelemben …” → „ragaszkodik”)
+        ujak = (lambda: _gondolatjel_glossza(jel, hu),
+                lambda: _bdb_morfo_glossza(jel, hu),
+                # DT-F241tmj, C csoport: az alaklistával nyíló szakasz, amelyben a meghatározás az alaklista végén vagy egy
+                # igehely után áll; szűk szabály (`szotari_glossza.alaklista_utani_glossza`), különben üres
+                lambda: szotari_glossza.alaklista_utani_glossza(jel, hu),
+                # F241-D20, `pontcim` ok (G4): az egyenlőségjel utáni magyar meghatározás („= test”, „királyé = trón”)
+                lambda: szotari_glossza.egyenlosegjel_utani_glossza(jel, hu))
+        for ag in ujak:
+            nyers = ag()
+            g = _rol_felsorolas_le(_pelda_farok_le(szotari_glossza.zaro_tisztito(nyers), hu), hu)
+            g = _NYELVTANI_ZAROJEL_VEG.sub('', g) if g else g     # „élelemnek leölik (alany állat)” (H7819; az ellenőr 8. lelete)
+            if not g or _hivatkozo_mondatban(g, hu):
+                continue
+            if cimke:
+                return g
+            # a szűrő előbb a nyers jelöltet nézi; a tisztított alakot is, de az egyszavas igealak-szabály nélkül (a tisztítás
+            # hagyhat egyetlen igealakot: „felemeltetnek, a szarvakról” → „felemeltetnek”)
+            if szotari_glossza.versfordites_gyanus(nyers, True) or _zarojelnel_csonka(g, hu):
+                continue
+            if g != nyers and szotari_glossza.versfordites_gyanus(g, True):
+                continue
+            return g
+        return None
+    if gl and not cimke and not thayer:
+        gl = _bdb_utoszuro(gl, hu)
     return gl
+
+
+_NYELVTANI_ZAROJEL_VEG = re.compile(r'\s*\((?:alany|tárgy)[^()]*\)$')
+
+
+def _bdb_utoszuro(gl, hu):
+    """A BDB-szakasz olvasói glosszájának utószűrői; a jelentések rendje (`_szakasz_glossza`), a kibontott cím és a 2. tábla
+    token-jelentése (`_kibontott_cim`) közös lánca (a független ellenőr K3-lelete: a kibontott cím a szűrő nélkül a
+    `versfordites_gyanus` szerint hamis címet adott: „a városnak 100 marad”, „a sor lámpásai, azaz sorba rendezve. **”)."""
+    gl = re.sub(r'[.\s]*\*+\s*$', '', gl or '') or None   # a forrás záró „**” jele nem a meghatározás („…, azaz sorba rendezve. **”)
+    if gl:
+        gl = _NYELVTANI_ZAROJEL_VEG.sub('', gl) or None    # záró nyelvtani zárójel: „élelemnek leölik (alany állat)”
+    if gl and szotari_glossza.versfordites_gyanus(gl, False, igehely_utan=_igehely_utan_all(gl, hu)):
+        # F241-D20, `pontcim` ok: nem-jelentés szó vagy igehely-fordítás — az üres jobb a hamisnál; a „többnyire” határozó és a
+        # vonzat-előtag („a személy tárgyesetével”) után álló valódi glossza azonban megmarad (a régi lap ezt — zajjal — mutatta:
+        # „többnyire a városfal kifejezése”, „többnyire … összegyűjt, egybehív”; pontcim 3. kör, A2)
+        gl = _elotag_utani_glossza(gl)
+    if gl and _zarojelnel_csonka(gl, hu):
+        gl = None
+    return gl
+
+
+_ELOTAG_HATAROZO = re.compile(r'^többnyire\s+(?:mint\s+)?(?:a személy tárgyesetével\s+)?')
+
+
+def _elotag_utani_glossza(gl):
+    """A „többnyire …” glossza előtag nélküli maradéka, ha az a záró tisztító után is átmegy a szűrőkön (a tartalék-ágak
+    szigorúbb szűrőjén is), különben None."""
+    m = _ELOTAG_HATAROZO.match(gl or '')
+    if not m:
+        return None
+    g = szotari_glossza.zaro_tisztito(gl[m.end():])
+    if not g or szotari_glossza.versfordites_gyanus(g, True):
+        return None
+    reszek = [r.strip() for r in g.split(',')]
+    # a vezető használati tag („az eljövendő időtartamról, jövőbeli kor”) nem a jelentés
+    while len(reszek) > 1 and re.search(r'(?:ról|ről)$', reszek[0]):
+        reszek = reszek[1:]
+    g = ', '.join(reszek)
+    if szotari_glossza._ALAKLISTA_LEIRO.search(g) or re.search(r'\b(?:főnév\w*|szám\w*|helyzet\w*|utána|értik)\b|'
+                                                                 r'(?:ról|ről)\b|\w(?:ban|ben)$', g):
+        return None
+    return g or None
+
+
+_PELDA_UTAN = re.compile(r'\s*(?:[\u0590-\ufb4f]|(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+)')
+_IGEI_VEG = re.compile(r'(?:ni|ik|ul|ül|ódik|ődik|ozik|ezik|özik)$')
+# tárgyrag csak egyértelmű alakban („botot”, „időt”, „kísérőket”): a puszta -at/-et ige is lehet („kutat”, „mutat”; külső bírálat 5.)
+_PELDA_RAG = re.compile(r'(?:[áéoóöő]t|k[ae]t|val|vel|([bcdfghjklmnprstvz])\1(?:al|el)|ra|re)$')
+
+
+def _pelda_farok_le(g, hu):
+    """A tartalék-glossza utolsó vesszős tagja elmarad, ha a forrásban közvetlenül héber szó vagy igehely követi, és nem
+    igei tag: az a mögötte álló példa fordítása, nem a jelentés („megszentségtelenedik, a kezek vérrel בַּדָּם”,
+    „levág, kettévág, botot Zak 11:10”, „feloldódni, olvadni késztet, jég 147:18”; F241-D20, pontcim 3. kör)."""
+    if not g or ',' not in g:
+        return g
+    n = (hu or '').find(g)
+    if n < 0 or not _PELDA_UTAN.match(hu, n + len(g)):
+        return g
+    eleje, utolso = g.rsplit(',', 1)
+    szo = utolso.strip().split(' ')[-1]
+    # csak a ragos (tárgy-, eszköz-, irány-) példatag: a szinonima („porrá tör, megporlaszt”, „hajcsár, munkafelügyelő”)
+    # marad (a mérés szerint a rag nélküli változat 8 szinonimát vitt el)
+    # a rag nélküli egyszavas tag csak akkor példaszó, ha a megelőző tagok mind igeiek (lásd lent); a mérés szerint a puszta „rag nélküli
+    # egyszavas” szabály a „balga, esztelen 1Sám …” szinonimát is elvitte
+    if _IGEI_VEG.search(szo):
+        return g
+    if not _PELDA_RAG.search(szo):
+        # a rag nélküli egyszavas záró tag is példaszó („feloldódni, olvadni késztet, jég 147:18”), ha a megelőző tagok mind főnévi
+        # igenevet hordoznak: az igenevek után álló névszó a példa tárgya; a szinonima-sor („balga, esztelen 1Sám …”: melléknevek;
+        # „siettetik = aggódó, megzavart”: melléknévi igenév) marad
+        if len(utolso.split()) != 1 or not all(any(re.fullmatch(r'[^\W\d_]{3,}ni', w) for w in t.split()) for t in eleje.split(',')):
+            return g
+    return eleje.strip(' ,') or g
+
+
+# a következő felsorolástag „-ról/-ről” szóval zárul (legfeljebb két előtag-szóval; a hosszabb tagot a szabály nem
+# választja el a más szerkezetű folytatástól: „tárgy a fürjek a tengerről”, H1468; a hosszabb, igehely előtti tag: `_ROL_TAG_PELDA`), a héber jelöléssel: „, országról vagy
+# nemzetről”, „; felszakadt, régi tömlőkről”, „; a ׳י -ról”); a névmás („arról, aki”) és az igehely („a 26:17-ről”) nem
+_ROL_TAG = re.compile(r'[,;]\s*(?:[^\s,;]+\s+){0,2}-?(?!(?:arról|erről|amiről|akiről)\b)[^\W\d_]*(?:ról|ről)\b')
+# a pontosvesszővel nyíló, hosszabb tag is „-ról/-ről” használati tag, ha a „-ról/-ről” szava közvetlenül igehely vagy héber szó előtt áll
+# („; a ׳י Babilon elpusztítására szőtt tervéről Jer 50:24”): a tag végét az idézett példa jelzi, nem a tag rövidsége
+_ROL_TAG_PELDA = re.compile(r';\s*(?:[^\s,;]+\s+){0,9}(?!(?:arról|erről|amiről|akiről)\b)[^\W\d_]+(?:ról|ről)(?=\s+(?:(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+|[\u0590-\ufb4f]))')
+_ROL_MEGSZORITO = re.compile(r'(?:mindig|főleg|főként|különösen|gyakran|többnyire|rendszerint|csak)\b')
+
+
+def _rol_felsorolas_le(g, hu):
+    """A glossza záró „-ról/-ről” használati tagja elmarad, ha a forrásban (a következő gondolatjelig) utána újabb „-ról/-ről”
+    használati tag áll: az a felsorolás első alanya, és egyedül hamisan szűkít („levágatik, oltárszarvakról 3:14,
+    bálványokról …”: H1438/7; „jön, emberekről …, időről, évekről”: H0857). Egy mérce a régi lapon is meglévő tagra (a
+    független ellenőr K4-lelete; a CLAUDE.md 5.: félrevezető olvasói tartalom nem maradhat). Az egyetlen használati tag marad
+    („lakik, megmarad, a sasról; átvitt értelemben … arról, aki bízik”: H3885/12; „boldogul, a gonoszok útjáról …”: H6743/5)."""
+    if not g or ',' not in g:
+        return g
+    eleje, utolso = g.rsplit(',', 1)
+    if not re.search(r'(?:ról|ről)$', utolso.strip()) or _ROL_MEGSZORITO.match(utolso.strip()):
+        return g                     # a megszorítás („mindig Istenről”: H5545) a jelentés része
+    n = (hu or '').find(g)
+    if n < 0:
+        return g
+    tovabb = re.split(r'\s[—–]\s', hu[n + len(g):], maxsplit=1)[0]
+    # a következő felsorolástag is használati alany („…, emberekről; zsákmányról”); a más szerkezetű folytatás nem
+    # („elmúlni, az idősek életéről, Zsolt 90:10 …; tranzitív átvinni, … a tengerről”: H1468)
+    return eleje.strip(' ,') if _ROL_TAG.search(tovabb) or _ROL_TAG_PELDA.search(tovabb) else g
+
+
+def _hivatkozo_mondatban(g, hu):
+    """Igaz, ha a jelölt egy igehelyre hivatkozó mondatban áll („— 31:25-ben דָּֽאֲבָה נֶפֶשׁ áll, éhségről”): az „áll” itt a
+    mondat állítmánya, nem a címszó jelentése (F241-D20, pontcim 3. kör)."""
+    n = (hu or '').find(g)
+    return n > 0 and re.search(r'\d+:\d+-(?:ben|ban)\b[^—;.]*$', hu[max(0, n - 80):n]) is not None
+
+
+_IGEHELY_VEGE = re.compile(r'\d+:\d+[,;.]?\s*$')
+
+
+def _igehely_utan_all(gl, hu):
+    """Igaz, ha a glossza a forrásban közvetlenül egy igehely után áll („Zsolt 126:5 a szenvedés metaforája …”): a régi lapon az ilyen
+    szakasz üres volt (az igehelyet levágó előtag-tisztító hozza elő), ezért a szigorúbb szűrő érvényes rá."""
+    f, g = _norm(hu), _norm((gl or '').rstrip('…'))
+    n = f.find(g) if g else -1
+    return n > 0 and _IGEHELY_VEGE.search(f[:n]) is not None
+
+
+_ZAROJEL_FOLYTATAS = re.compile(r'\s*\(([^()]{1,60})\)\s+[a-záéíóöőúüű]')
+# az egyetlen héber mássalhangzót (előtag-partikulát: בְּ, לְ, מִ) tartalmazó zárójel („a sorvadásról (בְּ) miatt”) vonzatjelölés, nem a
+# kifejezés közepi betoldás: a vonzat a következő szóra (névutóra) vonatkozik. A teljes héber szót vagy a határozó szót („a föld
+# (הָאֲדָמָה) színe”, „a szakállra (על) lefolyó olajról”) tartalmazó zárójel a névszói csoport közepén áll: ott a glossza csonka.
+_ZAROJEL_EGY_ELOTAG = re.compile(r'[^A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű0-9\u05d0-\u05ea]*[\u05d0-\u05ea][^A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű0-9\u05d0-\u05ea]*')
+
+
+def _zarojel_folytatas(hu, n):
+    """Igaz, ha a `hu[n:]` zárójeles betoldással folytatódik, amely után kisbetűs szó áll, és a zárójel nem egybetűs héber vonzatjelölés."""
+    m = _ZAROJEL_FOLYTATAS.match(hu, n)
+    return m is not None and not _ZAROJEL_EGY_ELOTAG.fullmatch(m.group(1))
+
+
+def _zarojelnel_csonka(gl, hu):
+    """Igaz, ha a glossza a forrásban egy zárójel előtt ér véget, és a zárójel után a névszói csoport kisbetűvel
+    folytatódik („a kard (által ejtett) foglyai” → „a kard”): a vágás a kifejezés közepén történt, a csonka glossza
+    hamis (F241-D20, `pontcim` kör, a független ellenőr S2-lelete). Csak az egybefüggő, utolsó előfordulásra néz."""
+    # csak a névelő + egy szó alakú glosszán: a „palást, köpeny (…) …”, „úr, gazda (…) …” zárójele magyarázat, a
+    # glossza teljes (a mérés szerint a tág változat 285 helyes glosszát vitt el)
+    # (a névelőre / „egy” / „az ő” szóra végződő glosszák: „repül (a támadásra) lovon”, „egy (söprő) zúgó
+    # forgószél”, „ne cselekedjék árulóan az ő (a király) szája …” — a vágás a kifejezés közepén történt)
+    if not (re.fullmatch(r'(?:a|az) [^\W\d_]+', gl) or re.search(r'\s(?:egy|az ő|a|az)$', gl) or gl == 'egy'):
+        return False
+    # minden előfordulás: csak akkor csonka, ha a glossza egyetlen önálló helyén sem áll magában (külső bírálat 7.)
+    helyek = [m.start() for m in re.finditer(re.escape(gl), hu or '')]
+    return bool(helyek) and all(_zarojel_folytatas(hu, n + len(gl)) for n in helyek)
 
 
 _BDB_MORFO_CIMKEK = frozenset((
@@ -548,7 +778,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
                     vazlat.beszur(len(resz), K.csonk(cs))
                 K.kiemel(vazlat, [], k.versek(szotar), k.igehely)
                 kiemelt = vazlat
-            gl = _szakasz_glossza(jel, cimke, hu, thayer)
+            gl = _szakasz_glossza(jel, cimke, hu, thayer, kk)
             gl_ertek = _glossza_ertek(k, szotar, strong, kk, jel, cimke, gl, hu, fv) if gl else None
             futam.append((jel, kk, kiemelt, gl, hiv_db.get(kk, 0), gl_ertek, vazlat))
             continue
@@ -567,10 +797,7 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
         # A tetszőleges későbbi alak utáni szöveg lehet példafordítás vagy
         # nyelvtani megjegyzés is, még ha szó szerint szerepel is a forrásban.
         if not cimke:
-            cim = (szotari_glossza.thayer_glossza if thayer else
-                   szotari_glossza.bdb_olvasoi_glossza)(jel, '', hu)
-            if not cim and not thayer:
-                cim = _bdb_morfo_glossza(jel, hu)
+            cim = _kibontott_cim(jel, hu, thayer, kk)
             cim_ertek = _forras_ertek(k, szotar, strong, cim, hu, fv) if cim else None
         bek = K.Bekezdes([_kibontott_keret(jel, cim), idezet])
         ki.append(AppElem('szakasz', bek, (g.jel(szotar, strong.kod, kk), cim_ertek, idezet)))

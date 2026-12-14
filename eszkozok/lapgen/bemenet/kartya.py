@@ -109,9 +109,9 @@ def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
 
 
 # --- glosszák (a régi `alak_utani_glossza`, `gondolatjel_utani_glossza`, `fej_glossza`) ------------------------------
-_ALAK_UTAN = re.compile(r'[֐-׿יִ-ﭏ][^\s]*\s*(?:\([^)]*\)\s*)?\u200e?\s*'
+_ALAK_UTAN = re.compile(r'[\u0590-\ufb4f][^\s]*\s*(?:\([^)]*\)\s*)?\u200e?\s*'
                         r'([a-záéíóöőúüű][a-záéíóöőúüű ,]*?)(?=\s*(?:[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+)?\d+:\d+'
-                        r'|\s*[;(.:]|[\s,]*[֐-׿יִ-ﭏ]|$)')
+                        r'|\s*[;(.:]|[\s,]*[\u0590-\ufb4f]|$)')
 _ALAKTANI_KEZDET = re.compile(r'(?i)(?:perfectum|imperfectum|participium|infinitivus|imperativus|status|suffixum|többes '
                               r'szám|egyes szám|hímnemű|nőnemű|jussivus|cohortativus)\b')
 
@@ -150,27 +150,92 @@ def _zarojelben_van(szoveg, poz):
             elif c == zaro and verem and verem.pop() < poz < n:
                 return True
         for n in verem:
-            if n < poz and not (n and re.match(r'[֐-׿יִ-ﭏ]', szoveg[n - 1])):
+            if n < poz and not (n and re.match(r'[\u0590-\ufb4f]', szoveg[n - 1])):
                 return True
     return False
+
+
+# A gondolatjel utáni jelölt kivágása: a gondolatjel utáni szakaszszám-jel („1 ”, „1. a. ”) ugorható; a jelölt az első
+# olyan elemnél ér véget, amely már nem a magyar meghatározás: írásjel (`; ( . : [`), kettős csillag, ` = `, újabb
+# gondolatjel, `+`, héber betű, számjegy vagy igehely (könyvrövidítés + szám). A kivágott jelölt záró csonka tagja
+# (vonatkozó névmás, „rendszerint …”, „abszolút használatban”, „a személy tárgyesetét +”) vesszőnél elmarad.
+_GJ_KEZDET = re.compile(r'\s—\s+(?:(?:\d+\.?|(?!l\.)[a-z]\.)\s+)*(?=[a-záéíóöőúüű]|-[a-záéíóöőúüű])')   # az „l.” (lásd) utalás, nem szakaszbetű (code-review 2.: „— l. még …” → „még”)
+_GJ_VEG = re.compile(r'[;(.:\[]|\*\*(?!=)|\s\*{0,2}=(?=\s+[A-ZÁÉÍÓÖŐÚÜŰ\d\u0590-\ufb4f])|\s[—–]\s|\s\+|[\u0590-\ufb4f]|\d|'
+                     r'(?<![\w])[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\s+\d')
+_GJ_CSONK_TAG = frozenset(('amelyet', 'amely', 'amelynek', 'rendszerint', 'abszolút', 'utána', 'tárgya',
+                           'követ', 'így', 'vö', 'l', 'olv', 'stb', 'pl', 'szó', 'néha'))   # a „mindig …”, „gyakran …”, „többnyire …”, „főleg …” megszorítás marad (lapi mérés: H5545, H5137, H4784,
+                                    # H4185; a független ellenőr 2. köre)
+_GJ_ZARO_SZO = re.compile(r'(?:\s+(?:a|az|és|vagy|mint|egy|is|de|mind|mindkettő)|,\s*(?:mindig|gyakran|többnyire|főleg|főként))+$')
+_GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'és', 'vagy', 'egy', 'is', 'de', 'mind', 'utána', 'némileg',
+                           'mindig', 'gyakran', 'néha', 'főleg', 'többnyire', 'nagyon', 'kissé', 'mai'))   # „mai Beit …”: helynév-azonosítás (H1032/5)
+
+
+# „a csecsemő tagjainak vak mozgásairól, kirúg”: a névelővel nyíló -ról/-ről használati előtag után további tag áll (a
+# régi lapon helyes glossza; `pontcim` 3. kör, A2) — nem a névelős igehely-fordítás
+# A névelővel nyíló gondolatjeles jelölt („— a szövetség ládája”, „— a közönséges és legősibb áldozat”) glossza lehet (külső
+# bírálat 4.); nem az, ha használati vonzat („az egyiptomiakról”), rövidítés („az értelemről vö”), feltételes („a fentiekkel
+# talán …”) vagy ragozott ige („az ellenség szorongatja”: versfordítás).
+_GJ_NEVELOS_NEM = re.compile(r'(?:ról|ről)\b|\b(?:vö|l|talán)\b|(?:atja|etje|ják|jük)$')
+_GJ_ROL_ELOTAG = re.compile(r'^(?:a|az) [^,;]+(?:ról|ről), [a-záéíóöőúüű]')
+_GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
+
+
+def _gj_jelolt(hu, m):
+    """A `_GJ_KEZDET` találat utáni jelölt a végjelig, a csonka záró tagok nélkül. Ha a jelöltet kettőspont zárja, és az
+    csak használati leírás („emberről:”, „szó szerint:”, „átvitt értelemben:”), a meghatározás a kettőspont után áll."""
+    r = hu[m.end():]
+    if re.match(r'[^;(.:\[]*?\s\*{0,2}=\s+[A-ZÁÉÍÓÖŐÚÜŰ]', r) and not re.search(r'[\u0590-\ufb4f]', r[:r.find('=')]):
+        return ''                              # „zúgolódik = Niph`al”: utalás törzsnévre, nem meghatározás
+    for _ in range(2):
+        v = _GJ_VEG.search(r)
+        g = r[:v.start()] if v else r
+        g = re.sub(r'\s+', ' ', g.replace('**=', '=')).strip(' ,=')
+        if v and r[v.start()] == ':' and _GJ_LEIRO.search(g) and len(g.split()) <= 3:
+            r = r[v.end():].lstrip()
+            continue
+        break
+    tagok = [t.strip() for t in g.split(',')]
+    for n, t in enumerate(tagok):
+        if n == 1 and ' ' not in tagok[0] and re.fullmatch(r'amelynek [^\W\d_]+ [^\W\d_]+', t):
+            continue          # „nép, amelynek nyelve dadogó”: a jelzői tagmondat határozza meg a főnevet (külső bírálat 2.)
+        if n and (t.split(' ')[0].lower() in _GJ_CSONK_TAG or not t or _GJ_NEM_JELENTES.search(t)):
+            tagok = tagok[:n]
+            break
+    if v and r[v.start():].lstrip().startswith('+') and len(tagok) > 1:
+        tagok = tagok[:-1]                      # „a személy tárgyesetét + בְּ”: a „+” előtti tag csonka
+    while len(tagok) > 1 and re.search(r'^(?:a |az )?(?:személy |dolog )?tárgy', tagok[-1]):
+        tagok.pop()                             # a záró szintaktikai megjegyzés („, tárgyesettel”) nem a jelentés
+    g = ', '.join(tagok)
+    g = _GJ_ZARO_SZO.sub('', g).strip(' ,')
+    if _GJ_LEIRO.search(g) and len(g.split()) <= 3 and ',' not in g:
+        return ''                              # a használati leírás („titokról”, „szó szerint”) nem jelentés
+    return g
 
 
 def gondolatjel_utani_glossza(hu):
     """A törzs-szakasz glosszája a gondolatjel után (a régi F182 A17 szabálya), vagy None. Alak-utáni tartalék
     nincs: a kapu nélküli `alak_utani_glossza` a K47-mérésben a sorok 88%-át adta, 5/89 helyes értékkel
-    (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None."""
+    (F241-D20, DT-F241tmg); a nem jelentés (`_NEM_JELENTES`) None. A jelölt kivágása: `_gj_jelolt`."""
     def jo(g):
-        return (g and 3 <= len(g) <= 80 and not re.search(r'[֐-׿יִ-ﭏ\d]', g) and not _ALAKTANI_KEZDET.match(g)
-                and g.lower() not in _NEM_JELENTES and not _GJ_NEM_JELENTES.search(g)
+        return (g and 3 <= len(g) <= 80 and not re.search(r'[\u0590-\ufb4f\d]', g) and not _ALAKTANI_KEZDET.match(g)
+                and g.lower() not in _NEM_JELENTES and (g.split(' ')[0].lower() not in _GJ_KULSO_SZO or _GJ_ROL_ELOTAG.match(g))
+                and not (re.match(r'(?:a|az) ', g) and not _GJ_ROL_ELOTAG.match(g) and _GJ_NEVELOS_NEM.search(g))
+                and not _GJ_NEM_JELENTES.search(g)
+                # „— 1 alany a föld, …”: az alany-megjegyzés nem jelentés (a régi, számjegynél megálló jelölő ezt kiejtette;
+                # a szakaszszám-jel ugrása óta átjutott: H7430/3+4, F241-D20 pontcim lapi mérés)
+                and not re.match(r'(?:másutt\s+)?alanya?\b', g)
                 and g.count('(') == g.count(')') and g.count('[') == g.count(']') and not re.search(r'[\])^]', g))
-    for m in re.finditer(r'\s—\s+([a-záéíóöőúüű][^;(.:]*?)\s*(?=[;(.:]|$)', hu or ''):
+    for m in _GJ_KEZDET.finditer(hu or ''):
         # a zárójelben vagy szögletes zárójelben álló gondolatjel („[vö. a francia en — en honnête homme]”) nem a
         # szakasz jelentését vezeti be (F241-D20, DT-F241tmk)
         # csak a lezárt pár számít: a soha be nem zárt nyitó zárójel (OCR-zaj: „לוֺ(בּוֺׅ”) nem zár körbe semmit (H7378/4)
         if _zarojelben_van(hu or '', m.start()):
             continue
-        if jo(m.group(1).strip(' ,')):
-            return m.group(1).strip(' ,')
+        if re.search(r'\b(?:és|vagy)\s*$', (hu or '')[:m.start()]):
+            continue                              # „és — uralkodott helyette”: a mondatközi gondolatjel idézett fordítás része
+        g = _gj_jelolt(hu, m)
+        if jo(g):
+            return g
     m = re.search(r'^\S+:\s+([a-záéíóöőúüű][^;(.:]*?)(?=,\s*(?:perfectum|imperfectum|participium|infinitivus)|[;(.:]|$)',
                   hu or '')
     g = m.group(1).strip(' ,') if m else ''
@@ -516,9 +581,9 @@ def takaritas(bek):
 
 
 FEJ_KERET = '**A szócikk nyelvi bevezetője.** '         # árnyék: s4.p2.app.fej.eleje
-_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk (?:nyelvi bevezetője|feje \(nyelvi háttér\))\.\*\* )[HG]\d{1,4}[a-z]?\. [^֐-׿יִ-ﭏ\[\n]*?'
-                           r'(?=(?:[IV]+\. )?\[?[֐-׿יִ-ﭏ])')
-_SZAMLALO_RX = re.compile(r'(?:(?<=[֐-׿יִ-ﭏ\]‎])‎?|(?<=Qal)|(?<=[`\']al)|(?<=[`\']el)|(?<=[`\']il)|'
+_FEJ_NYERS_RX = re.compile(r'(\*\*A szócikk (?:nyelvi bevezetője|feje \(nyelvi háttér\))\.\*\* )[HG]\d{1,4}[a-z]?\. [^\u0590-\ufb4f\[\n]*?'
+                           r'(?=(?:[IV]+\. )?\[?[\u0590-\ufb4f])')
+_SZAMLALO_RX = re.compile(r'(?:(?<=[\u0590-\ufb4f\]‎])‎?|(?<=Qal)|(?<=[`\']al)|(?<=[`\']el)|(?<=[`\']il)|'
                           r'(?<=Hiphil)|(?<=Hophal)|(?<=Niphal))_\d+(?=[\s,;.)\]])')
 
 
