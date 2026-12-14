@@ -252,7 +252,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Takarítás** (a szerkesztő: „eddig egy alágnes gyorsan intézte a takaritást, most egy komplex feldatot csináltunk belőle”): tanulság rögzítve; a `.claude/commands/` írás a saját session-worktree-ben működik.
 - **Codex-használat** (a szerkesztő: „Rád bizom a döntést, felülbirálhastz”; a konténerre: „nem bonyolitsuk ennyire”): a Codex csak kijelölt PR-on, az Opus-ellenőrrel párhuzamosan; egyetlen belépési pont a `codex-biralat`; konténer nincs, kivonat-szűkítés nem kell.
 - **K37 (C)** (a szerkesztő: „Igen, (C) mehet”): a negatív kritérium kivételt kap az árar + adámá együttállásra (a HATAR 75. sor meglévő határa); egyetlen hely sem mozdul; C5-H29. A gazda: local_f60c5dee.
-- **C5 köre** (C5-T1, nyitott): a TEREMT-001 sosem jelent meg (DT816); ajánlás: a C5 csak a HAMART-001 és az ISTENTISZT-001; a szerkesztő válaszára vár.
+- **C5 köre** (C5-T1, nyitott): a TEREMT-001 sosem jelent meg (DT816); ajánlás: a C5 csak a HAMART-001 és az ISTENTISZT-001; a szerkesztő válaszára vár. → **eldöntve, D32**.
 - **BDB páratlan zárójel** (a szerkesztő: „nem emlékszem erre, nem kellene mégis javitani?”, majd „Igen, javítsuk”): a DT1156 kivétellistás 519 hely egyetlen megjelenítési szabállyal (a kiadási mód javító gazdája, a #1224 után).
 - **Kiadás-első mérce** (a szerkesztő: „azt látom hogy nem túl jelentés hibák körül forgunk”; majd helyesbítve: „nem ezt irtam! a küszöbös lapok a mérce”): a mérce a hat küszöbös lap (`adat/lap_kuszob.tsv`: HAMART, ISTENTISZT, TEREMT-001, ALVIL, ANTROP, TEREMT-002) látható hibamentessége, nem csak a két kiadotté; az ANTROP H2416/H5315 is ide tartozik. Mérés (Strong-szint, felső határ): blokkol a pontcím, K37-kritérium, Károli, GK27 + H7121 (BDB-zárójel, vonzat-jegyzet), H8034 (héber szórend), H7451 (sece_homonim); nem blokkol: HU-illesztés, SECE-betűcsere, K54 záró kör és bukó mód, GK-01, DB-kapu, ANTROP-tételek.
 - **A halasztás elve** (a szerkesztő: „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”): a kiadás utánra halasztott tételek felmérve és besorolva: `naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md` (11 tétel, a–k).
@@ -263,12 +263,17 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Talált hibák, kiosztásra:** H7655 „Dan” hiánya (`forras_javit.py` horgony; eszköz-gazda, a PR1 után); a H7655 sz4 héber szórend a HU-illesztés gazdához; 13 egységben vonzat-jegyzet a glossza helyén (pontcím-utód lelete); MOTIVUM-HIV Jer 4:23/4:28 olvasói mondata (a) alak (integrátori döntés).
 - **VPS-DB:** az elavult (12-03) DB újraépítve; gépi őr készül (`db_friss_or.py`).
 
+### D32 — a C5 köre (az orkesztrátor, local_8d008b55 utódja, átvezetése, 2026-12-14 kb. 12:45)
+- **C5-T1** (a szerkesztő: „A küszöbös lapok a mérce.”, majd a befagyasztásról: „ez elavult”, és „Tehát két régi egy új lap”, „HAMART + ISTENTENTISZTELET+ANTROP”): a mérce változatlanul a hat küszöbös lap látható hibamentessége; az összevont C5 után kiadásra kerül a HAMART-001 és az ISTENTISZT-001 (új kiadás) és az ANTROP-001 (új generátoros lap). A TEREMT-001, az ALVIL-001 és a TEREMT-002 nem része ennek a kiadásnak. Az `IRANY.md` befagyasztási sora frissítve.
+- **Adatlelet:** az `adat/kiadasok.tsv` szerint az ANTROP-001-nek és az ALVIL-001-nek is van 1. és 2. kiadása (2026.11.03/04, a régi úton); az átadó „kiadott lap csak a HAMART-001 és az ISTENTISZT-001” állítása ezt nem fedte. A kiadásszámozást a C5-előkészítő a C5-lista frissítésekor rendezi.
+- **Teendő:** a C5-lista (`naplok/F241_C5_LISTA_2026-12-14.md`) frissítése az ANTROP-001-gyel, a C5-előkészítőnél, a végső K57 után.
+
 ### Szálállapot — 2026-12-14 kb. 10:40 (pillanatkép; az élő állapot az irányadó)
 - **Bent ma:** #1230, #1232, #1233, #1234, #1235, #1236, #1238, #1239, #1240, #1241, #1242, #1244, #1245, #1246.
 - **Blokkolja a C5-öt:** #1224 pontcím (CONFLICTING, javítókör a `claude/f241-pontcim-javit` ágon); K37-kritérium (`claude/f241-k37-kriterium`); #1237 Károli; BDB-zárójel megjelenítés (`claude/f241-bdb-zarojel-megjelenites`); 13 vonzat-jegyzet (H7121).
 - **Kész, de a #1224 után:** #1243.
 - **Nem blokkol:** #1247 GK-01, #1248 DB-kapu, K54-újramérés-2, a kiadás utáni tételek (`naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md`).
-- **A szerkesztőre vár:** C5-T1 (csak HAMART-001 + ISTENTISZT-001?), az összevont C5.
+- **A szerkesztőre vár:** az összevont C5 (a köre eldöntve, D32).
 - **Ezek után:** K57 a végső mainen → Codex-minta → C5 → új kiadás.
 - Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` (külön PR-ban, a `claude/f241-orkesztrator-atado-1214b` ágon).
 
