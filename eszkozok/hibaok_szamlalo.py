@@ -743,6 +743,14 @@ _GJ_NYELVTANI = re.compile(r"(?i)\balakja\b|\bpassz[ií]v|\baktív\b|\bszenved[�
                            r"infinitivus|imperativus|jussivus|cohortativus|consecutivummal|suffixummal)\b")
 _GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
 _GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+# Szerkezeti osztályok, a generátor `jo()`-jától függetlenül (F241-D20, H1931|7, H2015|22): igehely + legfeljebb 3 szó a
+# „ — ” előtt (az igehely fordítása, nem a szakasz meghatározása); minden szó a zárt igenem-szókincsből való (igenem-
+# jellemzés); kötőszóval nyíló jelölt (mondatfolytatás); „… vö/l/olv” végű jelölt (utaló csonk).
+_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?[,;]?(?:\s+[^\W\d_]+){1,3}\s+—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*$')
+_GJ_IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
+_GJ_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
+_GJ_KOTOSZO_NYIT = frozenset(('de', 'és', 'vagy', 'mint', 'így'))
+_GJ_UTALO_VEG = re.compile(r'\s(?:vö|l|olv)$')
 
 
 def _zarojel_egyensulyban(g):
@@ -779,6 +787,15 @@ def gondolatjel_nem_jelentes_oka(hu, gl):
         return 'idegen_szo'
     if gl.lower().strip(' .') in _GJ_SZOLISTA:
         return 'nem_jelentes_szo'
+    szavak = re.findall(r'[^\W\d_]+', gl.lower())
+    if szavak and any(w in _GJ_IGENEM_SZO for w in szavak) and all(w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak):
+        return 'igenem_jellemzes'
+    if szavak and szavak[0] in _GJ_KOTOSZO_NYIT:
+        return 'kotoszoval_nyilik'
+    if _GJ_UTALO_VEG.search(gl.lower().strip(' .')):
+        return 'utalo_veg'
+    if any(_GJ_IGEHELY_ELOTT.search(hu[:hol]) for hol in helyek):
+        return 'igehely_fordites'
     return None
 
 

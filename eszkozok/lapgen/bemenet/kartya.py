@@ -177,6 +177,21 @@ _GJ_KULSO_SZO = frozenset(('mint', 'így', 'szó', 'és', 'vagy', 'egy', 'is', '
 # talán …”) vagy ragozott ige („az ellenség szorongatja”: versfordítás).
 _GJ_NEVELOS_NEM = re.compile(r'(?:ról|ről)\b|\b(?:vö|l|talán)\b|(?:atja|etje|ják|jük)$')
 _GJ_ROL_ELOTAG = re.compile(r'^(?:a|az) [^,;]+(?:ról|ről), [a-záéíóöőúüű]')
+# A gondolatjel jelöltje szerkezeti okból nem meghatározás (F241-D20, H1931|7, H2015|22; Strong-független):
+# (a) a „ — ” előtt közvetlenül igehely + legfeljebb 3 szó áll („Hós 10:2 ő — gondolataik és tetteik láthatatlan
+# szemlélője”): az igehely fordítása/magyarázata, nem a szakasz meghatározása;
+# (b) minden szava a zárt igenem-szókincsből való („visszaható és nem átható”, „műveltető”): igenem-jellemzés.
+_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?[,;]?(?:\s+[^\W\d_]+){1,3}$')
+_GJ_IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
+_GJ_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
+
+
+def _gj_igenem_jellemzes(g):
+    szavak = re.findall(r'[^\W\d_]+', g.lower())
+    return bool(szavak) and any(w in _GJ_IGENEM_SZO for w in szavak) and all(
+        w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak)
+
+
 _GJ_LEIRO = re.compile(r'(?:^[^\W\d_]+(?:ról|ről)$|^szó szerint$|(?:értelemben|használatban)$)')
 
 
@@ -221,6 +236,7 @@ def gondolatjel_utani_glossza(hu):
                 and g.lower() not in _NEM_JELENTES and (g.split(' ')[0].lower() not in _GJ_KULSO_SZO or _GJ_ROL_ELOTAG.match(g))
                 and not (re.match(r'(?:a|az) ', g) and not _GJ_ROL_ELOTAG.match(g) and _GJ_NEVELOS_NEM.search(g))
                 and not _GJ_NEM_JELENTES.search(g)
+                and not _gj_igenem_jellemzes(g)
                 # „— 1 alany a föld, …”: az alany-megjegyzés nem jelentés (a régi, számjegynél megálló jelölő ezt kiejtette;
                 # a szakaszszám-jel ugrása óta átjutott: H7430/3+4, F241-D20 pontcim lapi mérés)
                 and not re.match(r'(?:másutt\s+)?alanya?\b', g)
@@ -233,6 +249,8 @@ def gondolatjel_utani_glossza(hu):
             continue
         if re.search(r'\b(?:és|vagy)\s*$', (hu or '')[:m.start()]):
             continue                              # „és — uralkodott helyette”: a mondatközi gondolatjel idézett fordítás része
+        if _GJ_IGEHELY_ELOTT.search(hu[:m.start()]):
+            continue                              # „Hós 10:2 ő — …”: az igehely fordítása, nem a szakasz jelentése
         g = _gj_jelolt(hu, m)
         if jo(g):
             return g

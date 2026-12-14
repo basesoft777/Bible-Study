@@ -586,6 +586,17 @@ class GondolatjelNemJelentesTeszt(unittest.TestCase):
         self.assertEqual(H.gondolatjel_nem_jelentes_oka('— a Qal szenvedő alakja', 'a Qal szenvedő alakja'), 'nyelvtani_alak')
         self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal — befal, elzár;', 'befal, elzár'))
         self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Qal', None))
+        # F241-D20: a szerkezeti osztályok (a generátor `jo()`-jától függetlenül)
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka('Hós 10:2 ő — gondolataik és tetteik szemlélője (Che)',
+                                                        'gondolataik és tetteik szemlélője'), 'igehely_fordites')
+        self.assertIsNone(H.gondolatjel_nem_jelentes_oka('Ézs 5:1 a szőlő szeretett barátom — szőlőskert gondozása;',
+                                                         'szőlőskert gondozása'))
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka('x; — visszaható és nem átható:', 'visszaható és nem átható'),
+                         'igenem_jellemzes')
+        self.assertIsNone(H.gondolatjel_nem_jelentes_oka('x; — visszaható módon áll fel;', 'visszaható módon áll fel'))
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka('x; — de a szöveg valószínűleg romlott', 'de a szöveg valószínűleg romlott'),
+                         'kotoszoval_nyilik')
+        self.assertEqual(H.gondolatjel_nem_jelentes_oka('x; — az értelemről vö', 'az értelemről vö'), 'utalo_veg')
         # H7378/4: a héber betűk közti be nem zárt „(” nem zárójel
         self.assertIsNone(H.gondolatjel_nem_jelentes_oka('יָרֵב לוֺ(בּוֺׅ יָ֫רֶב Bír 6:31; participium רָב Ézs 19:20 +; — küzd:', 'küzd'))
 

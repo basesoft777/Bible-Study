@@ -68,6 +68,31 @@ class ValodiJelentesMarad(unittest.TestCase):
         self.assertEqual(K.gondolatjel_utani_glossza(H7776_2), 'róka')
 
 
+class GondolatjelSzerkezetiSzabalyok(unittest.TestCase):
+    """F241-D20: a gondolatjel jelöltje szerkezetileg nem meghatározás (Strong-független)."""
+    H1931_7 = ('a. 1Móz 3:15 ראשׁ ישׁופך הוא ő (ᵐ5 αὐτὸς) a fejedet tapossa, Hós 10:2 ő — gondolataik és tetteik '
+               'láthatatlan szemlélője (Che), 13:15 b (ő, a keleti széllel ábrázolt ellenség)')
+    H2015_22 = ('Hithpa`el imperfectum 3. nőnemű egyes szám תִּתְהַמֵּךְ Jób 38:14; participium מִתְהַמֵּךְ Bír 7:13; '
+                'Jób 37:12; מִתְהַמֶּכֶת 1Móz 3:24; — visszaható és nem átható:')
+
+    def test_igehely_es_par_szo_utan_nem_jelentes(self):
+        self.assertIsNone(K.gondolatjel_utani_glossza(self.H1931_7))
+
+    def test_igenem_jellemzes_nem_jelentes(self):
+        self.assertIsNone(K.gondolatjel_utani_glossza(self.H2015_22))
+        for g in ('visszaható', 'tárgyas', 'műveltető', 'átmenő és tárgyatlan'):
+            self.assertIsNone(K.gondolatjel_utani_glossza('Hiph`il imperfectum יָקוּם Jób 1:1; — ' + g + ':'), g)
+
+    def test_igehely_utan_hosszu_eloszo_eseten_a_jelentes_marad(self):
+        # az igehely és a „ — ” között 4 szó áll: ez már nem az igehely fordítása, hanem önálló meghatározás
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal Ézs 5:1 a szőlő szeretett barátom — szőlőskert gondozása;'),
+                         'szőlőskert gondozása')
+
+    def test_igenem_szo_mellett_valodi_jelentes_marad(self):
+        self.assertEqual(K.gondolatjel_utani_glossza('Qal imperfectum יָקוּם Jób 1:1; — visszaható módon áll fel;'),
+                         'visszaható módon áll fel')
+
+
 def _rend_glossza(jel, hu):
     """A jelentések rendjének (`_olvasoi`) glosszája egy BDB-szakaszra, kis, kézzel épített bemeneten."""
     class G:
