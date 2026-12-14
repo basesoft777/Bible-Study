@@ -245,12 +245,33 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Kapu a „codex” szóra** (a szerkesztő, 2026-12-14, a „Szűkítse a gazda a Codex-kaput (csak a Codex indítása legyen tiltva)?” kérdésre): „Maradjon a kapu”. A `codex_or.py` változatlan; a mellékhatás (minden „codex” szót tartalmazó Bash-parancs tiltása) elfogadott, a jegyzetírás a Write eszközzel megy.
 - **K56 (utód, local_8d008b55):** az első érdemi lépésig ~131 ezer token; 0 kérdés az elődhöz (a #1230-eredményt az előd magától küldte); pótolt hiányzó tények: a #1232 saját CI-bukása (helyőrző-hivatkozások a bemásolt jegyzetekben, E48 átadó-hivatkozás), a #1230-újraellenőrzés eredménye csak üzenetben élt, a gazda push előtti kapuja a 598da7af fejet nem fedte.
 
-### Szálállapot — 2026-12-14 kb. 08:00 (pillanatkép; az élő állapot az irányadó)
-- **Bent:** #1230 (THAYER T4), #1232 (orkesztrátori átadó).
-- **#1231** HAMART K37: lezárva merge nélkül (K37 marad; lásd D30).
-- **Futó gazdák:** pontcím-utód (#1224, utána `gondolatjel_nem_jelentes`), kiadási mód javítás (MOTIVUM-HIV-AZONOSITO → GK27-HIANY-ELFEDES), /takaritas parancs, Károli-számláló (N302; a K37-gazda), eszköz-maradék és skill-PR (a kiadási mód felmérője), HELYSZAM 4.10 (a D23-gazda utód).
-- **Ezek után:** K54-bekötés → K57 → Codex-minta a HAMART K57-eltéréslistájából → összevont C5 → új kiadás.
-- Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-14.md`.
+### D31 — a 2026-12-14 délelőtti döntések (az orkesztrátor, local_8d008b55, átvezetése)
+- **Gazdák effortja** (a szerkesztő: „Igen, mediumra”): minden gazda medium, a C5-előkészítő high; a `/gazda-indit`-ba: effort alapból medium, model mindig kifejezett.
+- **Helyi lapgen** (a szerkesztő: „Helyi gépen is menjen lapgen”): a helyi gépsor is lapgen-sor; gépenként egy lapgen-futás; az előd „lapgen a helyi gépen nem fut” munkarendje megszűnt.
+- **Párhuzamosítás** (a szerkesztő: „Amit lehet párhuzamosítsunk és inditsunk.”): GK27 + GK-01 külön gazda (#1234), K54-bekötés (figyelmeztető mód), C5-előkészítő (high), HU-illesztés gazda (H1869; a #1224 után olvad be).
+- **Takarítás** (a szerkesztő: „eddig egy alágnes gyorsan intézte a takaritást, most egy komplex feldatot csináltunk belőle”): tanulság rögzítve; a `.claude/commands/` írás a saját session-worktree-ben működik.
+- **Codex-használat** (a szerkesztő: „Rád bizom a döntést, felülbirálhastz”; a konténerre: „nem bonyolitsuk ennyire”): a Codex csak kijelölt PR-on, az Opus-ellenőrrel párhuzamosan; egyetlen belépési pont a `codex-biralat`; konténer nincs, kivonat-szűkítés nem kell.
+- **K37 (C)** (a szerkesztő: „Igen, (C) mehet”): a negatív kritérium kivételt kap az árar + adámá együttállásra (a HATAR 75. sor meglévő határa); egyetlen hely sem mozdul; C5-H29. A gazda: local_f60c5dee.
+- **C5 köre** (C5-T1, nyitott): a TEREMT-001 sosem jelent meg (DT816); ajánlás: a C5 csak a HAMART-001 és az ISTENTISZT-001; a szerkesztő válaszára vár.
+- **BDB páratlan zárójel** (a szerkesztő: „nem emlékszem erre, nem kellene mégis javitani?”, majd „Igen, javítsuk”): a DT1156 kivétellistás 519 hely egyetlen megjelenítési szabállyal (a kiadási mód javító gazdája, a #1224 után).
+- **Kiadás-első mérce** (a szerkesztő: „azt látom hogy nem túl jelentés hibák körül forgunk”; majd helyesbítve: „nem ezt irtam! a küszöbös lapok a mérce”): a mérce a hat küszöbös lap (`adat/lap_kuszob.tsv`: HAMART, ISTENTISZT, TEREMT-001, ALVIL, ANTROP, TEREMT-002) látható hibamentessége, nem csak a két kiadotté; az ANTROP H2416/H5315 is ide tartozik. Mérés (Strong-szint, felső határ): blokkol a pontcím, K37-kritérium, Károli, GK27 + H7121 (BDB-zárójel, vonzat-jegyzet), H8034 (héber szórend), H7451 (sece_homonim); nem blokkol: HU-illesztés, SECE-betűcsere, K54 záró kör és bukó mód, GK-01, DB-kapu, ANTROP-tételek.
+- **A halasztás elve** (a szerkesztő: „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”): a kiadás utánra halasztott tételek felmérve és besorolva: `naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md` (11 tétel, a–k).
+- **A generátor felkommentezése** (a szerkesztő, a „Induljon a generátor célzott felkommentezése a kiadás után?” kérdésre): „Igen, a kiadás után”. Jóváhagyott, a kiadás utánra ütemezett feladat (k).
+- **Nem végtelen történet** (a szerkesztő: „ne legyen belőle végtelen történet. valószinű ez nem lesz null hibás”): okonként egy záró kör + egy újramérés; ami a küszöb alatt marad, „elfogadott pontosság” sorral zárul.
+- **Okot javítunk, nem a lapot** (a szerkesztő: „ugye nem a lapot igazitjuk? hanem az okot javitjuk.”): a pontcím 25 Strong-szintű kivétele szabályra cserélendő, ahol lehet (pontcím-utód 2).
+- **Ötlet (nem munka, a kiadás után):** a 4.1 héber glosszája Strongonként egy (DT346 K2); a tokenenkénti alsor-választás haszna a H7451, H2416, H0127 szavaknál; nem hiba.
+- **Talált hibák, kiosztásra:** H7655 „Dan” hiánya (`forras_javit.py` horgony; eszköz-gazda, a PR1 után); a H7655 sz4 héber szórend a HU-illesztés gazdához; 13 egységben vonzat-jegyzet a glossza helyén (pontcím-utód lelete); MOTIVUM-HIV Jer 4:23/4:28 olvasói mondata (a) alak (integrátori döntés).
+- **VPS-DB:** az elavult (12-03) DB újraépítve; gépi őr készül (`db_friss_or.py`).
+
+### Szálállapot — 2026-12-14 kb. 10:40 (pillanatkép; az élő állapot az irányadó)
+- **Bent ma:** #1230, #1232, #1233, #1234, #1235, #1236, #1238, #1239, #1240, #1241, #1242, #1244, #1245, #1246.
+- **Blokkolja a C5-öt:** #1224 pontcím (CONFLICTING, javítókör a `claude/f241-pontcim-javit` ágon); K37-kritérium (`claude/f241-k37-kriterium`); #1237 Károli; BDB-zárójel megjelenítés (`claude/f241-bdb-zarojel-megjelenites`); 13 vonzat-jegyzet (H7121).
+- **Kész, de a #1224 után:** #1243.
+- **Nem blokkol:** #1247 GK-01, #1248 DB-kapu, K54-újramérés-2, a kiadás utáni tételek (`naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md`).
+- **A szerkesztőre vár:** C5-T1 (csak HAMART-001 + ISTENTISZT-001?), az összevont C5.
+- **Ezek után:** K57 a végső mainen → Codex-minta → C5 → új kiadás.
+- Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` (külön PR-ban, a `claude/f241-orkesztrator-atado-1214b` ágon).
+
 
 ## Nyitott kérdések
 
