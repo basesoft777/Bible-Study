@@ -45,3 +45,27 @@
 3. A reset után sorrendben: (a) generátoroldali ellenőrzőlista a két ANTROP-naplóból (`naplok/KIADAS_ANTROP-001_atolvasas*.md`, `naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md`), családonként egy példahely; (b) kettős átolvasás HAMART, ISTENTISZT; (c) #1267 és #1269: merge origin/main, újramérés, teljes kapu; (d) az ANTROP-001 nulláról szál indítása (hét lépés, minden bemenet a visszhang-adattal), a szerkesztő jóváhagyásával.
 4. Gazdát indítani csak a `gazda-indit` vázzal és a `modell_szerepek.json` szerint; „Egyszerre egy lapgen-tesztfutás” a gépen.
 5. Szerkesztői kérdés (egy mondat, olvasói megfogalmazással): „Elkezdhetjük az olvasóval az első, olcsó próbát (iOS offline, VPS-mérés), vagy az ANTROP-001 próbalapig tovább vár?”
+
+## 6. Az utód: szerep, modell, munkamód (önálló összefoglaló)
+
+- **Az átadást a szerkesztő kérte** (2026-12-15, szó szerint): „add át az új orkesztrátornak, te csatlakozz le”. Az utód szerepe: orkesztrátor; kért modell `claude-opus-5-5`, `effort: high` (`eszkozok/modell_szerepek.json`, „orkesztrátor”: elfogadott Opus, ablak 1M, effort_min high). **Az előd tényleges modellje `claude-sonnet-5-5`** — eltér a kérttől; ezért az átadó tartalmát az utód a repón ellenőrzi, nem veszi készre (a mai munka dokumentum volt: Codex-hívás, átadó, PR).
+- **Első lépés:** írd ki a tényleges modellneved, és vesd össze a kérttel; eltérésnél nem dolgozol, nem írsz, nem commitolsz (`CLAUDE.md` „Modell-ellenőrzés”). Utána `CLAUDE.md` és `IRANY.md`, majd csak célzottan.
+- **Munkamód (rövid):** a szerkesztőt tegezzük, magyarul minden; előbb válaszolj, munkát csak a szerkesztő szavára kezdesz; push csak saját `claude/…` ágra, merge csak a szerkesztő vagy az integrátor; commit UTF-8 fájlból (`git -c i18n.commitEncoding=UTF-8 commit -F`); héber, görög, magyar szöveget tartalmazó kód fájlból fut, nem inline; egyszerre egy lapgen-tesztfutás; a Codex csak a `eszkozok/codex_biralat.py`-n át, egyetlen szegmensként.
+
+## 7. Munkafa, ág, futó folyamatok (lekérdezve 2026-12-15 kb. 18:00 CET)
+
+| mit | érték | honnan |
+|---|---|---|
+| átadó munkafa | `D:\Claude\Bible-Study\f241-orkesztrator-atado-1215`, ág `claude/f241-orkesztrator-atado-1215`, fej `976efbfd0` (a végső fej a PR-on, #1278) | `git rev-parse --short HEAD` |
+| `git status --porcelain` | 0 sor az átadó munkafán; a fő munkafán (`C:\Users\bases\Desktop\Bible-Study`, main, 7 commit lemaradással) 1 sor: `?? pardes.db.bak-20261213` | `git status --porcelain \| wc -l` |
+| push | az ág pusholva; PR [#1278](https://github.com/basesoft777/Bible-Study/pull/1278) nyitva, a merge a szerkesztőé vagy az integrátoré | `gh pr create` |
+| gépsor | „A gép sora üres” — nincs futó vagy várakozó jegy | `python eszkozok/gepsor.py allapot` |
+| szárazfutás | „A saját munkakönyvtárnak nincs jegye a gép sorában” — nincs leszedendő | `python eszkozok/gepsor.py leszed --szaraz` |
+| futó háttérfolyamat | nincs (a Codex-futás lezárult, kilépési kód 0) | a háttérfeladat jelentése |
+| jegyzet-leltár | 277 fájl: repóban 130, átadó 108, kivétel 32, eltérő 0, **kint 7** | `python eszkozok/jegyzet_leltar.py --kapu --alap HEAD` |
+
+**A 7 „kint” jegyzetfájl nem ennek a sessionnek a fájlja** (másik session jegyzetmappájában; nem másoltam, nem töröltem): `local_8d008b55-…/ANTROP_ATOLVASAS_OSSZEVETES_2026-12-14.md`, `…/KIADAS_UTANI_HIANYOK_2026-12-14.md`, `…/KUSZOB_MERES_5_TETEL_2026-12-14.md`, `…/ORKESZTRATOR4_KOTEG_2026-12-14.md`, és `local_9baa023b-…/ANTROP_K49_K52_MINTA_2026-12-14.md`, `…/H7451_token_alsor_modszer_2026-12-14.md`, `…/S9_EGY_MONDATMINTA.md`. Az utód dönt: `naplok/`-ba másolás vagy indokolt sor az `adat/jegyzet_leltar_kivetelek.tsv`-be (a kapu ezeken bukik a következő csere előtt).
+
+## 8. A K56-mérés (a csere hatékonysága)
+
+Az utód a betájolás végén jelenti: az első érdemi lépésig elhasznált kontextus-token, a SendMessage-kérdések száma az elődhöz vagy az integrátorhoz, és az átadóból hiányzó, utólag pótolt tények (`F241-K56`).
