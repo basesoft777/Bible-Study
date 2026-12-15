@@ -15,7 +15,7 @@
 - **Az ISTENTISZT-001 2. kiadása** után a cikk a lexikonban kész (a kézi prózára és adatra adott jóváhagyásod érvényes, DT933; az új generátoros lapra 2026-11-23-án adott jóváhagyás olvasói átolvasás nélkül született, ezért feltételes: az F241.7 és az F241.10 nézése rendezi); az olvasóban előbb csak adatként frissül, cikként az átkötés (#236) után látszik, addig minden lapjavítás az olvasóba is kell.
 
 ## Most NEM csináljuk
-- Új lexikonlap: a 2026-11-12-i befagyasztás elavult (a te szavad, 2026-12-14: „ez elavult”). A generátor mércéje a hat küszöbös lap (`adat/lap_kuszob.tsv`); az összevont C5 után megjelenik a HAMART-001 és az ISTENTISZT-001 új kiadása; az ANTROP-001 nulláról, az adatgyűjtéstől, külön szálon készül (a te szavad, 2026-12-15: „Igen, nulláról”; F241-D35).
+- Új lexikonlap: a 2026-11-12-i befagyasztás elavult (a te szavad, 2026-12-14: „ez elavult”). A generátor mércéje a hat küszöbös lap (`adat/lap_kuszob.tsv`); az összevont C5 után megjelenik a HAMART-001 és az ISTENTISZT-001 új kiadása; az ANTROP-001 nulláról, az adatgyűjtéstől, külön szálon készül (a te szavad, 2026-12-15: „Igen, nulláról”; F241-D35). A korábbi, 2026-12-14-i idézet helye: naplok/F241_IRANYITAS.md (F241-D32).
 - Új olvasó-felmérés és javítókör a régi olvasón. Az olvasó-szerverre csak nagyon indokolt esetben költünk (a te szavad, 2026-11-24: „olvasai serverre ne költsünk csak ha nagyon indokolt”): a kiadási minimum olvasói határa a 218c sorában áll; az LSJ-kártyák javítótáblája (PR-A, PR-B) az olvasó újraépítésére vár.
 - A BDB-lektor többi javaslata a lapon: csak egy jövőbeli kiadásban (DT914).
 - Az olvasó átkötése az új generátor számításaira (#236) és a szókártyák motívum nélküli belépési pontjai (#237): nincsenek a sorban.
