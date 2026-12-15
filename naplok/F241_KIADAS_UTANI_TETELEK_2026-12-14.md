@@ -1,6 +1,6 @@
 # F241 — a kiadás utánra halasztott tételek: felmérés és besorolás (2026-12-14)
 
-**Mért lelet:** 39 tétel, a–am kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) a friss lapon nem hiba (l. ott). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
+**Mért lelet:** 40 tétel, a–an kerül a kiadás utánra; 9 mező/tétel; a hat küszöbös lapra (`adat/lap_kuszob.tsv`: HAMART-001, ISTENTISZT-001, TEREMT-001, ALVIL-001, ANTROP-001, TEREMT-002) a jelentések szerint a tételeknek nincs olvasói hatása, kivéve a q), s) és u) tételt: ezek a commitolt (régi generálású) lapon látszanak (HAMART-001, ANTROP-001), a friss kimeneten nem mérve; az s) és az u) a friss lapon nem hiba (l. ott). Ahol a lapszintű mérés hiányzik, a mező „nem mérve”. Összeállítás: a hivatkozott jelentésekből, új mérés nélkül | scope=a lent nevezett jelentések | forras=a jelentésfájlok és `adat/hibaokok.tsv` | ts=2026-12-14.
 
 **Alap** (a szerkesztő, 2026-12-14, szó szerint): „Ez nem azt jelenti nem javítjuk, de mivel nem érinti a küszöbös lapokat a kiadás utánra halasztjuk. De legyen minden felmérve besorolva. Ne kelljen ezeket újra betájolna és rátanulni. Lehet a generátor felkommentezése is hasznos lenne.”
 
@@ -447,6 +447,17 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **mérce/számláló:** a kapu futása a CI-ben.
 - **döntés-hivatkozás:** nincs (kiadás utáni tétel); D34.
 - **forrás:** a pontcím-gazda és a #1266 ellenőrének jelentése (D34).
+
+## an) ANTROP-001: a 9. Hatástörténet szakasz üres (hiányzó visszhang-bemenet)
+- **ok-azonosító:** nincs (új; a reset utáni körben kap).
+- **mi a hiba:** a friss ANTROP-001 lapon a „9. Hatástörténet: ókori fordítások és értelmezők” szakaszban a bevezető mondat (a Targum, a Vulgata és a Septuaginta szóválasztását ígéri) után nincs összevető tábla, az „Ókori értelmezők” alatt csak „A vizsgált helyekhez ez a szócikk nem közöl értelmező tanút.” A szerkesztő 2026-12-15: „teljesen elmaradt - ez komoly visszaesés”. (A kiadott 2. kiadásban a szakasz nem szerepelt.)
+- **mért kiterjedés:** `adat/visszhang_megfelelok.tsv` (B38) és `adat/visszhang_tanuk.tsv` (B39): 0 ANTROP-001 sor (a HAMART-001 és az ISTENTISZT-001 együtt 197 sor a B38-ban).
+- **érinti-e a küszöbös lapokat:** igen — ANTROP-001 (kiadandó új lap); blokkoló a kiadására.
+- **gyökérok helye:** elsődleges: hiányzó bemenet — a B38/B39 kinyerése erre a motívumra nem futott (`adat/lapgen_bemenetek.tsv:54`, `:62`); másodlagos: az `s9.bevezeto` sablon (`adat/lapgen_sablonok.tsv:769`) feltétel nélkül kiíródik (`eszkozok/lapgen/megjelenites/md/hatastortenet.py:441-449`), a fordítási táblák hiányáról nincs mondat.
+- **javítási terv:** (1) a visszhang-adat kinyerése az ANTROP-001-re, adatszinten, proveniencia-sorral (nem laponként); (2) generátorszinten az üres eset: feltételes bevezető vagy „nincs adat” mondat — új lapmondat, előbb minta a szerkesztő elé (D7).
+- **mérce/számláló:** a B38/B39 ANTROP-001 sorainak száma > 0; a friss lapon a 9. szakaszban tábla vagy jóváhagyott üres-eset mondat áll.
+- **döntés-hivatkozás:** D34 (a reset utáni kör).
+- **forrás:** hibaok-kereső (Sonnet), 2026-12-15; a két olvasói átolvasás (`naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md` 43., 51. sor).
 
 ## Teljességi összevetés (2026-12-14)
 
