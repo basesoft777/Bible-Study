@@ -46,6 +46,8 @@ SZALAK = {
 MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
+KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
+KESZENLET_MAX_FUGG = 2   # a következő legfeljebb 2 merge után szabaddá váló lépés
 ELETKOR_ORA = 24   # `fut` csak élő munka: a nyitott PR utolsó commitja / az ág utolsó commitja ennél frissebb; régebbi: `áll`
 PR_MINTA = re.compile(r'PR\s*#(\d+)')
 AG_MINTA = re.compile(r'ág\s+(claude/[\w./-]+)')
@@ -405,13 +407,26 @@ class Futtato:
     def lathato(self, mind=False):
         return [s for s in self.sorok if mind or s['szerep']]
 
+    def keszenleti(self):
+        """Azok a (gazda/kódoló stb.) lépések, amelyeknek legfeljebb KESZENLET_MAX_FUGG nem kész függése van, és mind `fut` állapotú."""
+        ki = []
+        for s in self.lathato():
+            if self.allapot(s['lepes'])['kod'] != 'var' or s['szerep'] in ('szerkesztő', 'orkesztrátor'):
+                continue
+            nemkesz = [x.strip() for x in s['fugg'].split(',') if x.strip() and self.allapot(x.strip())['kod'] != 'kesz']
+            if nemkesz and len(nemkesz) <= KESZENLET_MAX_FUGG and all(self.allapot(x)['kod'] == 'fut' for x in nemkesz):
+                ki.append(s)
+        return ki
+
     def fugg_szoveg(self, s):
         elemek = []
         for f in [x.strip() for x in s['fugg'].split(',') if x.strip()]:
             if f in self.sor_szerint:
                 a = self.allapot(f)
-                elemek.append('%s %s (%s)' % (f, 'kész' if a['kod'] == 'kesz' else a['szoveg'], _tisztit(a['reszlet'])) if a['reszlet']
-                              else '%s %s' % (f, a['szoveg']))
+                if a['kod'] == 'kesz':
+                    elemek.append('%s kész (%s)' % (f, _tisztit(a['reszlet'])) if a['reszlet'] else '%s kész' % f)
+                else:
+                    elemek.append('%s %s' % (f, _tisztit(a['szoveg'])))
             else:
                 elemek.append('%s (nem létező)' % f)
         return ', '.join(elemek) or 'semmi'
@@ -468,7 +483,7 @@ def effort_szamol(s, szerep_sor_, szerzodes=None):
     return effort
 
 
-def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None):
+def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, keszenlet=False):
     """A start_session mezői szótárban (orkesztrátor/szerkesztő szerepre nincs: azokat a hívó külön kezeli)."""
     szal, lepes, szerep = s['szal'], s['lepes'], s['szerep']
     konst = SZALAK[szal]
@@ -494,7 +509,7 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None):
         'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s. Az üzenet alakja: MUNKAMENET.md „Alágens-brief, visszajelzés és üzenet az '
         'orkesztrátornak”; a tartalmi kérdés az indítóé.' % cimzett,
         'Munkafa: %s' % munkafa,
-        'Függés: %s %s (%s); main-en kell: %s; lapot generál: %s; ütközik: %s.' % (szal, lepes, TABLA, f.fugg_szoveg(s), lapgen, f.utkozik_szoveg(s)),
+        '%s %s — Függés: main-en kell: %s; lapot generál: %s; ütközik: %s.' % (szal, lepes, f.fugg_szoveg(s), lapgen, f.utkozik_szoveg(s)),
         'Feladat: %s Kész-mérce: %s. Bemenet és részletek: %s, „%s” pont.' % (leiras, s['kesz_merce'].rstrip('.'), konst['terv'], lepes),
     ]
     sorok += szerzodes_sorok(szerep, szerz, kozos)
@@ -512,6 +527,8 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None):
         'Megállás: a terv tartalmának bármely változtatása (lépés, sorrend, függés, kész-mérce) a szerkesztőé — eltérést nem javítasz, hanem '
         'jelzed; %skiadott lap (C5).' % ('' if fedett else 'hatókörbővítés; tartalmi döntés; '),
     ]
+    if keszenlet:
+        sorok.append(KESZENLET_SOR)
     futo = [t['lepes'] for t in f.sorok if f.allapot(t['lepes'])['kod'] == 'fut']
     background = ('A %s-es kiadási terv lépése (D40). Futó lépések most: %s. Állapot: python eszkozok/terv_futtat.py allapot %s.'
                   % (szal, ', '.join(futo) or 'nincs', szal))
@@ -555,14 +572,17 @@ def allapot_kimenet(f, mind, most, hash_):
     return '\n'.join(ki)
 
 
-def szabad_kimenet(f, cimzett, most, hash_):
+def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False):
     szerepek = szerepek_olvas(f.gyoker)
     try:
         szerzodesek, kozos = szerzodesek_olvas(f.gyoker)
     except TablaHiba as e:
         f.figyelmeztetesek.append(str(e))
         szerzodesek, kozos = {}, None
-    szabad = [s for s in f.lathato() if f.allapot(s['lepes'])['kod'] in ('szabad', 'szerkeszto')]
+    if keszenlet:
+        szabad = f.keszenleti()
+    else:
+        szabad = [s for s in f.lathato() if f.allapot(s['lepes'])['kod'] in ('szabad', 'szerkeszto')]
     erintett = {nev for nev, sor_ in szerzodesek.items()
                 if any(szerzodes_a_szerephez(s['szerep'], szerzodesek, szerepek) is sor_ for s in szabad)}
     f.figyelmeztetesek += szerzodes_elteresek(szerzodesek, szerepek, erintett)
@@ -572,7 +592,7 @@ def szabad_kimenet(f, cimzett, most, hash_):
     ki.append('Szál: %s · %s · origin/main %s' % (f.szal, most.strftime('%Y-%m-%d %H:%M'), hash_ or 'ismeretlen'))
     if not szabad:
         ki.append('')
-        ki.append('Nincs szabad lépés.')
+        ki.append('Nincs készenléti lépés.' if keszenlet else 'Nincs szabad lépés.')
         futo = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'fut']
         ki.append('Futó lépések: %s.' % (', '.join(futo) or 'nincs'))
         all_ = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'all']
@@ -590,7 +610,7 @@ def szabad_kimenet(f, cimzett, most, hash_):
             ki.append('Az orkesztrátor saját lépése: %s — kész-mérce: %s' % (s['leiras'], s['kesz_merce']))
             mezok.append({'lepes': s['lepes'], 'szerep': 'orkesztrátor', 'mezok': None})
         else:
-            m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos)
+            m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos, keszenlet)
             mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': m})
             for kulcs in ('title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background'):
                 ertek = m[kulcs]
@@ -609,6 +629,7 @@ def main(argv=None):
     ap.add_argument('--cimzett', default=None, help='a session-id, ahová a KÉRDÉS/ÁLLAPOT/KÉSZ megy (szabad)')
     ap.add_argument('--offline', action='store_true', help='nem hív gh-t és git-et')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--keszenlet', action='store_true', help='készenléti indítás: azok a lépések, amelyeknek minden nem kész függése fut (szabad)')
     ap.add_argument('--mind', action='store_true', help='az üres szerepű (régi) sorok is látszanak (csak allapot)')
     ap.add_argument('--gyoker', default=GYOKER, help=argparse.SUPPRESS)
     try:
@@ -653,7 +674,7 @@ def main(argv=None):
         else:
             print(allapot_kimenet(f, a.mind, most, hash_))
     else:
-        szoveg, mezok = szabad_kimenet(f, cimzett, most, hash_)
+        szoveg, mezok = szabad_kimenet(f, cimzett, most, hash_, a.keszenlet)
         if a.json:
             print(json.dumps({'szal': a.szal, 'ido': most.isoformat(timespec='minutes'), 'main': hash_, 'figyelmeztetesek': f.figyelmeztetesek,
                               'szabad': mezok}, ensure_ascii=False, indent=1))
