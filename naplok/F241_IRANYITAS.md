@@ -397,6 +397,15 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   5. **Kevesebb kapitányi forduló:** kötegelt merge, a gazdák átiratát nem olvassa, a CI-várás egy háttérfeladat.
   6. **Nincs elpazarolt futás:** csak szabad lépés indul (D41).
 
+### D43 — szűkített csapat: kapitány és két hosszú életű gazda (a szerkesztő, 2026-12-19)
+- **Döntés** (a szerkesztő kérdésére: „ez nem túl nagy TEAM , a feladat nagyságát nézve?”, a kérdésre „Szűkítsük a csapatot kapitány + két gazda méretre?”: „Igen, szűkítsd”). Mért ok: 2026-12-19 délután két lap kiadásán 10 session, több tucat alágens és PR-onként 1–5 Opus-ellenőri kör dolgozott; a B40 két táblasora egy 165 ezres Opus-sessionbe került; a hátralévő kritikus út (KI14–KI21) soros.
+- **A csapat:**
+  - **kapitány** (Opus, medium; D41, D42): futtató, merge, a szerkesztő kérdései;
+  - **kiadás-gazda** (Opus): a KI10, KI11, KI13, majd a KI14–KI19 sorban, egy kézben; a következő lépést a kapitány üzenettel adja ki neki (a futtató mezőivel), új session nélkül;
+  - **próza-gazda** (Opus): a KI12, és a KI16 prózaleletei (a próza egy kézben, egy modellel; `CLAUDE.md`).
+  A KI8 (héber szórend) a mostani Károli-gazdánál fejeződik be; utána kilép.
+- **Kísérő szabályok:** (1) kis feladatra (egy-két óra, egy futó gazda területén) nincs új session: a gazda alágenssel végzi; (2) a független ellenőr csomagonként fut, nem PR-onként (a DT1123 két-csomag elve): egy csomag a KI10–KI13, egy a KI16 okai; (3) a tervtábla lépései nem változnak, csak a kiosztás; a csoportot a futtató `csoport` mezője később kódolhatja, addig ez a szakasz az irányadó.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
