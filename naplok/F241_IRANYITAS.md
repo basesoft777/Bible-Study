@@ -388,6 +388,14 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Csere:** változatlanul csak a szerkesztő szavára (`CLAUDE.md` „Munkamód” 10.); az utód a tervtáblából (`terv_futtat.py allapot 241`) indul, az átadóba csak a táblában nem álló élő ügy kerül.
 - **Hatály:** a KI0 (tervtábla, futtató) beolvadásától; addig az orkesztrátor a D40 tervét kézzel követi. A kapitányi szerep általános (más szálra is kiterjedő) rögzítése a `MUNKAMENET.md` „Szereposztás” szakaszában külön lépés, a mindig betöltött fájlok szabálya szerint (`CLAUDE.md` „Szabályhiány”).
 
+### D42 — tokentakarékosság: kisebb és olcsóbb kapitány (a szerkesztő, 2026-12-19)
+- **Döntés** (a szerkesztő a hat javaslatra: „elfogadom az összes pontot”; előtte: „Tegyél javaslatot további token takarékosságra . Az orkesztrátor / kapitány pl high effort?”). A mért ok: az orkesztrátor kontextusa 2026-12-19 délután 512 ezer token volt, és minden lépése a teljes kontextust olvasta újra; az ötórás keret 86%-ra fogyott.
+  1. **Csere kb. 300 ezernél:** a kapitány 300 ezer tokennél átadót ír, és a szerkesztő szavára cserél; az utód a tervtáblából indul (`terv_futtat.py allapot`). Ez felülírja a 2026-12-10-i szót („nem cserélünk integrátort 300k nál”), amelynek oka a szétesett koordináció volt; ezt most a tervtábla és a D41 kezeli. Az első csere K56-mérése igazolja vagy cáfolja. A `kontextus_figyelo.py` hook 300 ezres orkesztrátori jelzése külön, kis kódlépés (gazdáé, Sonnet).
+  2. **A kapitány medium efforttal:** `eszkozok/modell_szerepek.json` `effort_min` = medium; a mérlegelést igénylő tervezés tiszta kontextusú alágensben (Opus, high/xhigh), mint a D40 tervezője. Felülírja a 2026-12-13-i szót („Oreksztrátor mindig high.”).
+  3. **Kevesebb betöltött eszköz a kapitánynál:** a böngésző-, Chrome-, számítógép- és design-konnektorok kikapcsolva a kapitány sessionjében (fordulónként kb. 20–25 ezer token).
+  4. **Sonnet a végrehajtó lépésnek:** a futtató a tervtábla `szerep` oszlopa szerint oszt; Opus a tervező, az ellenőr, a prózagazda és a mérlegelő gazda.
+  5. **Kevesebb kapitányi forduló:** kötegelt merge, a gazdák átiratát nem olvassa, a CI-várás egy háttérfeladat.
+  6. **Nincs elpazarolt futás:** csak szabad lépés indul (D41).
 
 ## Nyitott kérdések
 
