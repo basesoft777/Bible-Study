@@ -175,26 +175,56 @@ def lap_ellenoriz(szoveg, sablonok):
     nem üres. A kimondott hiány („üres blokk” jelölő vagy „nincs adat” sablon) jelzett_hiany.
     """
     uresek, jelzett = [], []
-    for n, _szint, cim, test in szakaszok(szoveg):
-        van_tartalom = False
-        van_hiany = False
-        van_sablon = False
+    lista = szakaszok(szoveg)
+    # a szakasz saját sorai (a következő bármilyen szintű címsorig) és a közvetlen alszakaszai
+    sajat = {}
+    for n, _szint, _cim, test in lista:
+        s = []
         for sor in test:
+            if CIMSOR_RX.match(sor.rstrip('\r')):
+                break
+            s.append(sor)
+        sajat[n] = s
+    allapot = {}
+
+    def ertekel(k):
+        n, szint, _cim, _test = lista[k]
+        van_tartalom = van_hiany = van_sablon = False
+        for sor in sajat[n]:
             tipus = _sor_tipusa(sor, sablonok)
-            if tipus == 'tartalom' or tipus == 'cimsor':
+            if tipus == 'tartalom':
                 van_tartalom = True
             elif tipus == 'hiany':
                 van_hiany = True
             elif tipus == 'sablon':
                 van_sablon = True
             # None (üres/megjegyzés) nem számít
+        # az alszakaszok: a tartalmas alszakasz tartalom, a jelzett hiányú kimondott hiány; az üres vagy csak címsoros
+        # alszakasz nem tölti meg a szülőt (a puszta alcím nem tartalom)
+        for j in range(k + 1, len(lista)):
+            if lista[j][1] <= szint:
+                break
+            a = allapot[lista[j][0]]   # minden leszármazott (az alszakasz állapota a sajátjait már összegzi)
+            if True:
+                if a == 'tartalom':
+                    van_tartalom = True
+                elif a == 'jelzett':
+                    van_hiany = True
         if van_tartalom:
-            continue
+            return 'tartalom'
         if van_hiany:
-            jelzett.append((n, cim))
-        elif van_sablon:
+            return 'jelzett'
+        if van_sablon:
+            return 'ures'
+        return 'semmi'   # a csak címsorból álló szakasz (pl. átirányítás) nem hiba
+
+    for k in range(len(lista) - 1, -1, -1):   # alulról: az alszakasz előbb kap állapotot
+        allapot[lista[k][0]] = ertekel(k)
+    for n, _szint, cim, _test in lista:
+        if allapot[n] == 'ures':
             uresek.append((n, cim))
-        # a csak címsorból álló szakasz nem hiba
+        elif allapot[n] == 'jelzett':
+            jelzett.append((n, cim))
     return uresek, jelzett
 
 

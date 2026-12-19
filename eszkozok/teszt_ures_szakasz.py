@@ -63,6 +63,28 @@ class UresSzakaszTeszt(unittest.TestCase):
         self.assertIn('9. Hatástörténet', uresek)
         self.assertNotIn('9. Hatástörténet', jelzett)
 
+    def test_ures_alcim_nem_tolti_meg_a_szulot(self):
+        # a független ellenőr E5 lelete: a puszta alcím (tartalom nélkül) nem tartalom; a szülő bevezetővel üres
+        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n### Ókori értelmezők\n\n## Kolofon\n\nzáró tartalom\n'
+               % BEVEZETO)
+        uresek, jelzett = self.ellenoriz(lap)
+        self.assertIn('9. Hatástörténet', uresek)
+        self.assertNotIn('Ókori értelmezők', uresek)          # a bevezető nélküli alcím maga nem hiba
+
+    def test_alszakasz_kimondott_hianya_a_szulot_jelzetté_teszi(self):
+        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n### Ókori értelmezők\n\n%s\n\n## Kolofon\n\nzáró\n'
+               % (BEVEZETO, NINCS_ADAT))
+        uresek, jelzett = self.ellenoriz(lap)
+        self.assertNotIn('9. Hatástörténet', uresek)
+        self.assertIn('9. Hatástörténet', jelzett)
+        self.assertIn('Ókori értelmezők', jelzett)
+
+    def test_tartalmas_alszakasz_a_szulot_is_megtolti(self):
+        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n### Ókori értelmezők\n\n#### Vulgata\n\n| a | b |\n\n'
+               '## Kolofon\n\nzáró\n' % BEVEZETO)
+        uresek, jelzett = self.ellenoriz(lap)
+        self.assertNotIn('9. Hatástörténet', uresek | jelzett)
+
     def test_tartalommal_nem_hiba(self):
         lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n| A | B |\n|---|---|\n| x | y |\n\n'
                '## Kolofon\n' % BEVEZETO)

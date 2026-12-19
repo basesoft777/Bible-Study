@@ -3408,9 +3408,11 @@ Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
 
 **Kézi** tábla, a szerkesztő döntésével (2026-12-19: „Elfogadom”). A bemenet-teljesség kapu (`eszkozok/bemenet_teljesseg.py`, a
 D35 „Hiányzó kapuk (1)”) minden küszöbös motívumra (`lap_kuszob.tsv`, `elerte_kuszobot = igen`) minden kötelező
-(`kotelezo = igen`), aktív (`allapot = aktiv`) és motívumonkénti (motívumazonosító-oszlopos: `motivum`, `motivum…`, `id`,
-`id_a`, `id_b`) bemenetre (`lapgen_bemenetek.tsv`, 2.66) legalább 1 sort követel; a `*` érték minden motívumra számít. A hiány
-HIBA, hacsak e táblában nincs rá kivétel. Kiváltó eset: az ANTROP-001 friss lapjának 9. szakasza üres volt, mert a
+(`kotelezo = igen`), aktív (`allapot = aktiv`) és motívumonkénti bemenetre (`lapgen_bemenetek.tsv`, 2.66) legalább 1 sort
+követel. Motívumonkénti a tábla, ha a fejlécében `motivum…`, `id_a` vagy `id_b` oszlop áll (az adatsor nélküli tábla is), vagy
+`id` oszlopa motívumazonosítót hordoz; az adatsor nélküli, csak `id`-oszlopos és a hiányzó fájlú bemenet nem eldönthető, és
+HIBA. A `*` érték minden motívumra számít; a sor nem számít, ha `allapot` mezője `felfuggesztve`, `inaktiv`, `kivezetve` vagy
+`torolve`. A hiány HIBA, hacsak e táblában nincs rá kivétel. Kiváltó eset: az ANTROP-001 friss lapjának 9. szakasza üres volt, mert a
 visszhang-bemenet (B38/B39) hiányzott, és semmi nem jelezte. A kivétel indoka az, hogy a bemenet az adott motívumra
 jogosan üres. Az első sor `#` megjegyzés.
 
@@ -3424,7 +3426,7 @@ jogosan üres. Az első sor `#` megjegyzés.
 
 **Kulcs:** `motivum` + `bemenet`. A fájl hiánya: nincs kivétel. **Kapu:** a kivétellel eltakart hiány nem HIBA (a kimenet
 `kivétel` állapotot ír); HIBA a hibás fejléc, a nem öt kitöltött mezős sor, a döntésre nem mutató `dontes_ref` és a kétszer
-álló kulcs, és az ilyen sor nem takar el hiányt; FIGYELMEZTETÉS az elavult kivétel (a párnak ma van sora, vagy a pár nem
+álló kulcs, és az ilyen sor (a kétszer álló kulcs mindkét sora) nem takar el hiányt; FIGYELMEZTETÉS az elavult kivétel (a párnak ma van sora, vagy a pár nem
 vizsgált). Új kivétel csak döntéssel kerül be; a valódi adathiány nem kivétel, hanem pótlási tétel (a 2026-12-19-i
 besorolásban: ALVIL-001 B38, B39; ISTENTISZT-001 B40). A nulláról készülő és a befagyasztott lapok hiánya sem kivétel: azok
 az újraíráskor dőlnek el.
@@ -3436,8 +3438,11 @@ az újraíráskor dőlnek el.
 **A társkapu, üres szakasz** (`eszkozok/ures_szakasz.py`, a D35 „Hiányzó kapuk (2)”; nincs saját táblája): a generált lapon
 (`generalt_proba/lexikon/`, `lexikon/` `*_TUDOMANYOS.md`) az a szakasz üres (HIBA), amelynek a címsora és a következő azonos
 vagy magasabb szintű címsora között csak bevezető (a `lapgen_sablonok.tsv`, 2.67, legalább 20 szó szerinti betűt hordozó
-mondata, vagy `<!-- olvasói -->` jelölős mondat) és üres sor áll; a kimondott hiány (`<!-- ÜRES-BLOKK`/`ÜRES-NYELV`, `*(üres
-blokk: …)*`, „nincs adat” sablon) `jelzett_hiany`, a csak címsorból álló szakasz nem hiba. Módja ugyanaz (figyelmeztető).
+mondata, vagy `<!-- olvasói -->` jelölős mondat), üres sor és tartalom nélküli alszakasz áll (a puszta alcím nem tartalom; az
+alszakasz állapota a szülőbe összegződik: tartalmas alszakasz tartalom, kimondott hiányú alszakasz kimondott hiány); a
+kimondott hiány (`<!-- ÜRES-BLOKK`/`ÜRES-NYELV`, `*(üres blokk: …)*`, „nincs adat” sablon) `jelzett_hiany`, a bevezető
+nélküli, csak címsorból álló szakasz nem hiba. A kimondott hiány nem jelzi, hogy a hiány oka bemenethiány-e: azt a
+bemenet-teljesség kapu fogja (a kiváltó esetben a B38/B39). Módja ugyanaz (figyelmeztető).
 Teszt: `eszkozok/teszt_ures_szakasz.py`.
 
 ## 3. Integritási szabályok

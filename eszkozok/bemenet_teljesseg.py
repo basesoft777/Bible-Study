@@ -45,6 +45,8 @@ MOTIVUM_OSZLOP_NEV = ('motivum', 'id', 'id_a', 'id_b')
 # A „*” érték (pl. a funkcio_kapcsolok.tsv-ben): minden motívumra érvényes.
 MINDEN_MOTIVUM = '*'
 # A kivételsor döntéshivatkozása: végleges (DT<n>) vagy ágon álló helyőrző (DT-F<n><betűk>).
+# A sor `allapot` mezőjének azon értékei, amelyekkel a sor nem számít (a felfüggesztett kapcsoló nem bemenet).
+NEM_ELO_ALLAPOT = ('felfuggesztve', 'inaktiv', 'kivezetve', 'torolve')
 DONTES_REF_RX = re.compile(r'\bDT(?:\d+|-F\d+[a-z]*)\b')
 
 
@@ -113,7 +115,7 @@ def kivetelek(root):
     fej = [f.strip() for f in fej]
     if fej != KIVETEL_FEJ:
         return set(), ['%s: a fejléc nem `%s`' % (KIVETELEK, ' '.join(KIVETEL_FEJ))]
-    ki, hibak = set(), []
+    latott, ketszer, hibak = set(), set(), []
     for n, r in enumerate(sorok, 1):
         m = [x.strip() for x in r]
         if len(m) != len(KIVETEL_FEJ) or not all(m):
@@ -123,11 +125,12 @@ def kivetelek(root):
             hibak.append('%s %d. adatsor (%s %s): a dontes_ref nem döntésre mutat (DT<n> / DT-F<n>)'
                          % (KIVETELEK, n, m[0], m[1]))
             continue
-        if (m[0], m[1]) in ki:
-            hibak.append('%s %d. adatsor: kétszer álló kulcs (%s %s)' % (KIVETELEK, n, m[0], m[1]))
+        if (m[0], m[1]) in latott:
+            hibak.append('%s %d. adatsor: kétszer álló kulcs (%s %s); a kulcs egyik sora sem takar' % (KIVETELEK, n, m[0], m[1]))
+            ketszer.add((m[0], m[1]))
             continue
-        ki.add((m[0], m[1]))
-    return ki, hibak
+        latott.add((m[0], m[1]))
+    return latott - ketszer, hibak
 
 
 def bemenetek(root):
@@ -152,16 +155,28 @@ def bemenetek(root):
 
 # ----------------------------------------------------------------------------- motívumoszlop-felismerés
 def motivum_oszlopok(fej, sorok, kanonikus):
-    """A motívumoszlopok indexei a fejlécben; üres lista, ha nincs motívumoszlop."""
+    """A motívumoszlopok indexei a fejlécben; üres lista, ha nincs motívumoszlop.
+
+    A `motivum…`, `id_a`, `id_b` nevű oszlop a fejléc alapján motívumoszlop (az üres, csak fejléces tábla is: épp ez
+    a hiány, amelyet a kapu keres); az általános `id` oszlop csak akkor, ha van motívumazonosító alakú értéke."""
     ki = []
     for ix, nev in enumerate(fej):
         nev = nev.strip()
         if nev not in MOTIVUM_OSZLOP_NEV and not nev.startswith('motivum'):
             continue
+        if nev != 'id':
+            ki.append(ix)
+            continue
         ertekek = [r[ix].strip() for r in sorok if ix < len(r) and r[ix].strip()]
         if any(e in kanonikus or e == MINDEN_MOTIVUM or MOTIVUM_ID_RX.match(e) for e in ertekek):
             ki.append(ix)
     return ki
+
+
+def ures_id_tabla(fej, sorok):
+    """Igaz, ha a tábla adatsor nélküli, és csak az általános `id` oszlop lehetne motívumoszlop (nem dönthető el)."""
+    nevek = [n.strip() for n in fej]
+    return not sorok and 'id' in nevek
 
 
 def tsv_fajl_utak(utvonal, root):
@@ -227,6 +242,8 @@ def ellenoriz(root=None):
             m = motivum_oszlopok(fej, s, kanon)
             if m:
                 oszlopos_utankent[u] = (fej, s, m)
+            elif ures_id_tabla(fej, s):
+                hianyzo.append('%s (adatsor nélküli, `id` oszlopos: a motívumoszlop nem dönthető el)' % u)
         if hianyzo:
             nem_eld.append((bid, utvonal, 'nem olvasható: %s' % '; '.join(hianyzo)))
             continue
@@ -236,8 +253,11 @@ def ellenoriz(root=None):
         oszlopos.append((bid, utvonal, sorted(oszlopos_utankent)))
         for m0 in mot:
             db = 0
-            for _u, (_fej, s, moszlopok) in oszlopos_utankent.items():
+            for _u, (fej_u, s, moszlopok) in oszlopos_utankent.items():
+                i_ap = fejlec_index([f.strip() for f in fej_u], 'allapot')
                 for r in s:
+                    if 0 <= i_ap < len(r) and r[i_ap].strip() in NEM_ELO_ALLAPOT:
+                        continue
                     for ix in moszlopok:
                         if ix < len(r) and (r[ix].strip() == m0 or r[ix].strip() == MINDEN_MOTIVUM):
                             db += 1
@@ -327,13 +347,13 @@ def main():
     print()
     print('nem_eldontheto — %d:' % len(e['nem_eldontheto']))
     for bid, utvonal, indok in e['nem_eldontheto']:
-        print('  %s  %s  (%s)' % (bid, utvonal, indok))
+        print('HIBA  nem_eldontheto  %s  %s  (%s)' % (bid, utvonal, indok))
     print()
 
-    van_hiba = bool(e['hibak'] or e['kivetel_hibak'])
+    van_hiba = bool(e['hibak'] or e['kivetel_hibak'] or e['nem_eldontheto'])
     if van_hiba:
-        print('EREDMÉNY: HIBA (%d hiányzó, %d hibás kivételsor, %d kivétellel eltakart)' %
-              (len(e['hibak']), len(e['kivetel_hibak']), len(e['kivetelek'])))
+        print('EREDMÉNY: HIBA (%d hiányzó, %d hibás kivételsor, %d nem eldönthető bemenet, %d kivétellel eltakart)' %
+              (len(e['hibak']), len(e['kivetel_hibak']), len(e['nem_eldontheto']), len(e['kivetelek'])))
     else:
         print('EREDMÉNY: RENDBEN (%d kivétellel eltakart)' % len(e['kivetelek']))
     return 1 if (a.kapu and van_hiba) else 0

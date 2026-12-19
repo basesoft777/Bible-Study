@@ -9,6 +9,8 @@ tábla → nem számít; nem küszöbös motívum → nem számít; a „*” mi
 (id_a / id_b); az érvénytelen kivételsor (üres mező, döntésre nem mutató
 `dontes_ref`, hibás fejléc) HIBA és nem takar; az elavult kivétel figyelmeztetés. Futtatás: python eszkozok/teszt_bemenet_teljesseg.py
 """
+import contextlib
+import io
 import os
 import shutil
 import sys
@@ -124,6 +126,45 @@ class BemenetTeljessegTeszt(unittest.TestCase):
         self.assertEqual(e['elavult_kivetelek'], [('ALVIL-001', 'B38', 1), ('HODIT-001', 'B38', None)])
         self.assertEqual(e['kivetel_hibak'], [])
         self.assertNotIn(('ANTROP-001', 'B38'), set(tuple(h) for h in e['hibak']))
+
+    def test_ures_motivumoszlopos_tabla_hiba(self):
+        # a független ellenőr E1 lelete: a csak fejléces (adatsor nélküli) motivum-oszlopos tábla is motívumonkénti
+        self.ir('adat/visszhang_tanuk.tsv', '# c\n%s\n' % VISSZHANG_FEJ)
+        e = BT.ellenoriz(self.root)
+        self.assertIn('B39', {bid for bid, _u, _f in e['oszlopos']})
+        self.assertIn(('ALVIL-001', 'B39'), set(tuple(h) for h in e['hibak']))
+
+    def test_ures_id_tabla_es_hianyzo_fajl_nem_eldontheto_hiba(self):
+        # E1/E2: adatsor nélküli `id`-oszlopos tábla és hiányzó kötelező fájl: nem eldönthető -> HIBA (--kapu: 1)
+        self.ir('adat/motivum_kapcsolatok.tsv', '# c\nid\ttipus\n')
+        os.remove(os.path.join(self.root, 'adat', 'visszhang_tanuk.tsv'))
+        e = BT.ellenoriz(self.root)
+        nem_eld = {bid for bid, _u, _j in e['nem_eldontheto']}
+        self.assertEqual(nem_eld, {'B46', 'B39'})
+        regi = sys.argv
+        try:
+            sys.argv = ['bemenet_teljesseg.py', '--root', self.root, '--kapu']
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(BT.main(), 1)
+        finally:
+            sys.argv = regi
+
+    def test_felfuggesztett_csillag_sor_nem_szamit(self):
+        # E3: a felfüggesztett `*` sor nem bemenet
+        self.ir('adat/funkcio_kapcsolok.tsv', '# c\nkapcsolo\tid\tallapot\nSZPA_JOIN\t*\tfelfuggesztve\n'
+                'X\tALVIL-001\tkivetel\n')
+        self.assertIn(('ANTROP-001', 'B53'), self.hibak())
+        self.assertNotIn(('ALVIL-001', 'B53'), self.hibak())
+
+    def test_ketszer_allo_kulcs_egyik_sora_sem_takar(self):
+        # E4
+        self.ir('adat/bemenet_teljesseg_kivetelek.tsv', '# c\n'
+                'motivum\tbemenet\tindok\tdontes_ref\tproveniencia\n'
+                'ANTROP-001\tB38\tindok\tDT-F999z\tmanual\n'
+                'ANTROP-001\tB38\tmasik\tDT-F999z\tmanual\n')
+        e = BT.ellenoriz(self.root)
+        self.assertIn(('ANTROP-001', 'B38'), set(tuple(h) for h in e['hibak']))
+        self.assertEqual(len(e['kivetel_hibak']), 1)
 
     def test_nem_motivumonkenti_nem_szamit(self):
         e = BT.ellenoriz(self.root)
