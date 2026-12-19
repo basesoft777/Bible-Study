@@ -10,7 +10,7 @@
 - `adat/terv_lepesek.tsv`: új oszlopok `fugg`, `kesz_merce`, `szerep` (SEMA 2.79); a `sorrend` új értéke `kiadas_utan`.
 - E45 (`eszkozok/ellenorzes/szabalyok.py`): a `fugg` hibái (nem létező lépés, önhivatkozás, kör, `kesz` sor nem kész előfeltétellel, `nyitott` sor elvetett előfeltétellel); `kesz_merce` és `szerep` kötelező az új sorokon; a régi, 6 oszlopos alap-tábla elfogadott.
 - `eszkozok/terv_futtat.py` (`allapot`, `szabad`, `--keszenlet`, `--mind`, `--offline`, `--json`; a szál elhagyható): élő állapot a PR-ból és az ágból (MERGED/OPEN, ág fej-egyezése, első-szülő szabály, 24 órás frissesség, `ismeretlen` gh-hibánál); a szabad lépésre a `start_session` mezői a `/gazda-indit` vázában, a szerepszerződéssel.
-- `adat/szerep_szerzodesek.tsv` (SEMA 2.102): hat szerep és a közös sor. A modell egyetlen helye a `eszkozok/modell_szerepek.json` marad, a szerződés csak tükör; eltérésnél a teszt bukik.
+- `adat/szerep_szerzodesek.tsv` (SEMA 2.103; a 2.102-t közben a bemenet-teljesség kivételtáblája kapta): hat szerep és a közös sor. A modell egyetlen helye a `eszkozok/modell_szerepek.json` marad, a szerződés csak tükör; eltérésnél a teszt bukik.
 - Bekötés: a `Függés:` sor `241 KI<n> — Függés: …` alakú; az `eszkozok/inditas_fugges_or.py` a táblából elutasítja a nem létező, a kész vagy elvetett lépést és a nem teljesült függést. A `.claude/commands/gazda-indit.md` 5. pontja és a `.claude/commands/terv-futtat.md` (kapitányi menet, automatikus következő lépés, készenléti indítás).
 
 ## Eltérés a terv szövegétől, soronként (az orkesztrátor technikai döntései, ill. a szerkesztő szava)
