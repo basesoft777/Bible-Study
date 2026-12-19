@@ -1,0 +1,9 @@
+# A session-szerepek elvárt szerződései (SEMA 2.103). Forrás: a szerkesztő, 2026-12-19, a „mik a sessionok elvárt szerződései?” kérdésre adott táblára: „Igen, a szerepszerződések kerüljenek a futtatóba”; naplok/F241_IRANYITAS.md D39, D40, D42.
+szerep	modell	effort	bemenet	kimenet	tilos	jelent	hivatkozas
+orkesztrátor	opus	medium	a tervtábla, a futtató, a gazdák KÉSZ-e	indított szabad lépések, beolvasztott PR-ok, döntés a táblában vagy a D-szakaszban	új lépés, saját brief, sorrendváltás	a szerkesztőnek, egy kérdéssel	naplok/F241_IRANYITAS.md D41, D42; MUNKAMENET.md „Az integrátor munkarendje”
+gazda	opus	medium (tervező lépésnél high)	a tervlépés sora	egy PR, zöld CI, ellenőri RENDBEN, a PR első sora Mérce · Állapot · Következő · Akadály	merge, hatókörbővítés, tartalmi döntés	KÉRDÉS / ÁLLAPOT / KÉSZ a kapitánynak	CLAUDE.md „Git”, „Döntés az integrátoron át”; MUNKAMENET.md „Szereposztás”
+kódoló	sonnet		kész terv, pontos fájlkör	kód vagy adat tesztekkel	tervezés, döntés	a gazdának	naplok/F241_IRANYITAS.md D42
+független ellenőr	opus		base..head diff és a brief	RENDBEN vagy ELTÉRÉS: n, saját lekérdezéssel	javítás, commit	a gazdának; legfeljebb 2 kör	.claude/commands/elteres.md; .claude/agents/fuggetlen-ellenor.md
+olvasó	opus, codex		a friss lap, a közös kérdésfájl	leletlista helyekkel	javítás, keresés a lapon kívül	a gazdának	naplok/F241_IRANYITAS.md D39
+tervező	opus	xhigh	a repó forrásai (tiszta kontextus)	tervezet függéssel és kész-mércével	követett fájl írása	a kapitánynak	naplok/F241_IRANYITAS.md D40
+*				közös: modell-ellenőrzés elsőként (CLAUDE.md „Modell-ellenőrzés”); magyarul; commit UTF-8 fájlból; push csak a saját claude/… ágra (CLAUDE.md „Git”); a küszöbnél átadó a repóba (CLAUDE.md „Munkamód” 10.)			CLAUDE.md „Modell-ellenőrzés”, „Git”, „Munkamód” 10.
