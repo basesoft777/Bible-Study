@@ -43,8 +43,12 @@ def pr_adat(state, ido=None):
     return d
 
 
-def ag_adat(utolso=None, beolvadt=False, pusholt=True):
-    return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt}
+def ag_adat(utolso=None, beolvadt=False, pusholt=True, fej=None):
+    return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt, 'fej': fej}
+
+
+def lista(*szamok, oid='abc'):
+    return [{'number': n, 'headRefOid': oid} for n in szamok]
 
 
 class Hamis:
@@ -72,7 +76,7 @@ class Hamis:
         if v is True:
             return ag_adat()
         if v is False:
-            return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None}
+            return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None, 'fej': None}
         return v
 
 
@@ -162,20 +166,55 @@ class AllapotTeszt(Alap):
         h = Hamis(prok={1: {'state': 'OPEN'}})
         f, h = self.fut([sor('A', hiv='PR #1; ág claude/z'), sor('B', fugg='A')], h, offline=True)
         self.assertEqual((h.pr_hivasok, h.ag_hivasok, h.lista_hivasok), ([], [], []))
-        self.assertEqual(self.kod(f, 'A'), 'szabad')   # a táblai állapot szerint
+        self.assertEqual(self.kod(f, 'A'), 'ismeretlen')   # offline: nem lehet szabad
+        self.assertEqual(self.kod(f, 'B'), 'var')
         self.assertTrue(f.figyelmeztetesek and 'offline' in f.figyelmeztetesek[0])
 
-    def test_gh_hiba_figyelmeztet_es_tablara_esik(self):
-        f, _ = self.fut([sor('A', hiv='PR #7')], Hamis())   # a hamis gh None-t ad
-        self.assertEqual(self.kod(f, 'A'), 'szabad')
+    def test_gh_hiba_ismeretlen_nem_szabad(self):
+        f, _ = self.fut([sor('K1', hiv='PR #7'), sor('K2', fugg='K1'), sor('K3', hiv='ág claude/q')], Hamis(listak={}, agak={'claude/q': None}))
+        self.assertEqual(self.kod(f, 'K1'), 'ismeretlen')
+        self.assertEqual(f.allapot('K1')['szoveg'], 'ismeretlen (gh-hiba: PR #7)')
+        self.assertEqual(self.kod(f, 'K2'), 'var')    # a függőjének nem kész
+        self.assertEqual(self.kod(f, 'K3'), 'ismeretlen')
         self.assertTrue(any('#7' in x for x in f.figyelmeztetesek))
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        self.assertEqual(mezok, [])                    # nincs start_session-mező
+        # jó példa: a hivatkozás nélküli lépés szabad marad
+        f2, _ = self.fut([sor('K1')])
+        self.assertEqual(self.kod(f2, 'K1'), 'szabad')
 
     def test_ag_beolvadt_pr_listabol(self):
-        h = Hamis(listak={'claude/b': [1267]})
+        h = Hamis(listak={'claude/b': lista(1267)})
         f, _ = self.fut([sor('A', hiv='ág claude/b; D40'), sor('B', fugg='A')], h)
         self.assertEqual(self.kod(f, 'A'), 'kesz')
         self.assertIn('PR #1267 MERGED', f.allapot('A')['szoveg'])
         self.assertEqual(self.kod(f, 'B'), 'szabad')
+
+    def test_ag_beolvadt_pr_de_azota_uj_commit(self):
+        # a beolvadt PR headRefOid-ja nem az ág mostani feje: az ágon újabb, be nem olvadt munka van
+        h = Hamis(listak={'claude/b': lista(5, oid='regi')}, agak={'claude/b': ag_adat(utolso=FRISS, fej='uj')})
+        f, _ = self.fut([sor('K1', hiv='ág claude/b')], h)
+        self.assertEqual(self.kod(f, 'K1'), 'fut')
+        self.assertIn('újabb, be nem olvadt commit', f.allapot('K1')['szoveg'])
+        h = Hamis(listak={'claude/b': lista(5, oid='regi')}, agak={'claude/b': ag_adat(utolso=REGI, fej='uj')})
+        f, _ = self.fut([sor('K1', hiv='ág claude/b')], h)
+        self.assertEqual(self.kod(f, 'K1'), 'all')
+        # jó példa: a fej egyezik a PR headRefOid-jával
+        h = Hamis(listak={'claude/b': lista(5, oid='azonos')}, agak={'claude/b': ag_adat(utolso=FRISS, fej='azonos')})
+        f, _ = self.fut([sor('K1', hiv='ág claude/b')], h)
+        self.assertEqual(self.kod(f, 'K1'), 'kesz')
+        # a törölt ág (a merge után) is kész
+        h = Hamis(listak={'claude/b': lista(5)})
+        f, _ = self.fut([sor('K1', hiv='ág claude/b')], h)
+        self.assertEqual(self.kod(f, 'K1'), 'kesz')
+
+    def test_merged_es_closed_pr(self):
+        h = Hamis(prok={1: {'state': 'MERGED'}, 2: {'state': 'CLOSED'}, 3: {'state': 'CLOSED'}, 4: {'state': 'OPEN'}})
+        f, _ = self.fut([sor('K1', hiv='PR #1, PR #2'), sor('K2', hiv='PR #2, PR #3'), sor('K3', hiv='PR #1, PR #4')], h)
+        self.assertEqual(self.kod(f, 'K1'), 'kesz')     # MERGED + CLOSED: kész
+        self.assertEqual(self.kod(f, 'K2'), 'var')      # csak CLOSED
+        self.assertIn('lezárva merge nélkül', f.allapot('K2')['szoveg'])
+        self.assertEqual(self.kod(f, 'K3'), 'fut')      # MERGED + OPEN: nem kész
 
     def test_ag_beolvadt_oskent(self):
         h = Hamis(agak={'claude/b': ag_adat(utolso=FRISS, beolvadt=True)})
@@ -311,8 +350,14 @@ class KimenetTeszt(Alap):
         self.assertLessEqual(len(m['background'].split('\n')), 4)
 
     def test_meglevo_ag_a_munkafa_sorban(self):
-        f, m = self.mezok([sor('K1', hiv='D40; ág claude/mar-van-ag; x')], 'K1')
+        f, m = self.mezok([sor('K1', hiv='D40; ág claude/mar-van-ag; x')], 'K1', Hamis(agak={'claude/mar-van-ag': ag_adat(utolso=FRISS)}))
         self.assertIn('meglévő ág claude/mar-van-ag; a worktree-t a git worktree list mutatja', m['prompt'])
+
+    def test_nem_letezo_ag_uj_worktree_alak(self):
+        f, m = self.mezok([sor('K1', hiv='D40; ág claude/f241-nincs-meg; x')], 'K1', Hamis())   # az ág se távol, se helyben nincs
+        p = [x for x in m['prompt'].split('\n') if x.startswith('Munkafa:')][0]
+        self.assertNotIn('meglévő ág', p)
+        self.assertIn('git worktree add -b claude/f241-nincs-meg "D:\\Claude\\Bible-Study\\f241-nincs-meg" origin/main', p)
 
     def test_fuggeskor_a_beolvadt_hookon_atmegy(self):
         h = Hamis(prok={9: {'state': 'MERGED'}, 3: {'state': 'OPEN'}})

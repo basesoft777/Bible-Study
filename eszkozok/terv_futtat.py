@@ -84,24 +84,26 @@ def gh_pr_allapot(szam, gyoker=GYOKER):
 
 
 def gh_beolvadt_prok(ag, gyoker=GYOKER):
-    """Az ág fejű, beolvadt PR-ok számai (lista); None, ha a hívás hibázott."""
-    r = _futtat(['gh', 'pr', 'list', '--head', ag, '--state', 'merged', '--json', 'number'], gyoker)
+    """Az ág fejű, beolvadt PR-ok [{'number', 'headRefOid'}] listája; None, ha a hívás hibázott."""
+    r = _futtat(['gh', 'pr', 'list', '--head', ag, '--state', 'merged', '--json', 'number,headRefOid'], gyoker)
     if r is None or r[0] != 0:
         return None
     try:
-        return [int(x['number']) for x in json.loads(r[1])]
+        return [{'number': int(x['number']), 'headRefOid': x.get('headRefOid') or ''} for x in json.loads(r[1])]
     except (ValueError, KeyError, TypeError):
         return None
 
 
 def ag_info(ag, gyoker=GYOKER):
-    """{'van': bool, 'pusholt': bool, 'utolso': datetime|None, 'beolvadt': bool|None}; None, ha a vizsgálat nem sikerült."""
+    """{'van', 'pusholt', 'utolso', 'beolvadt', 'fej'}; None, ha a vizsgálat nem sikerült."""
     for ref, pusholt in (('refs/remotes/origin/%s' % ag, True), ('refs/heads/%s' % ag, False)):
         v = _futtat(['git', 'rev-parse', '--verify', '-q', ref], gyoker)
         if v is None:
             return None
         if v[0] != 0:
             continue
+        fejsha = _futtat(['git', 'rev-parse', ref], gyoker)
+        fej_ = fejsha[1].strip() if fejsha and fejsha[0] == 0 else None
         t = _futtat(['git', 'log', '-1', '--format=%cI', ref], gyoker)
         utolso = _ido(t[1].strip()) if t and t[0] == 0 else None
         o = _futtat(['git', 'merge-base', '--is-ancestor', ref, 'origin/main'], gyoker)
@@ -115,8 +117,8 @@ def ag_info(ag, gyoker=GYOKER):
                 beolvadt = None
             elif fej[1].strip() in lanc[1].split():
                 beolvadt = False
-        return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt}
-    return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None}
+        return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt, 'fej': fej_}
+    return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None, 'fej': None}
 
 
 def _ido(szoveg):
@@ -318,38 +320,61 @@ class Futtato:
         ido = _ido(commitok[-1].get('committedDate')) if commitok else None
         return ido or _ido(adat.get('updatedAt'))
 
+    def _ismeretlen(self, prs, ag_nev):
+        if self.offline:
+            ok = 'offline'
+        else:
+            ok = 'gh-hiba' if prs else 'git/gh-hiba'
+        mit = ', '.join('PR #%s' % n for n in prs) if prs else 'ág %s' % ag_nev
+        return {'kod': 'ismeretlen', 'szoveg': 'ismeretlen (%s: %s)' % (ok, mit), 'reszlet': mit}
+
+    def _ag_munka(self, ag_nev, info, megjegyzes=''):
+        kod = 'fut' if self.friss(info.get('utolso')) else 'all'
+        return {'kod': kod, 'szoveg': '%s (ág %s%s)' % ('fut' if kod == 'fut' else 'áll', ag_nev, megjegyzes), 'reszlet': 'ág %s' % ag_nev}
+
     def elo(self, prs, ag_nev):
-        """Az élő munka: None, vagy {'kod': kesz|fut|all|lezart, 'szoveg', 'reszlet'}."""
+        """Az élő munka: None, vagy {'kod': kesz|fut|all|lezart|ismeretlen, 'szoveg', 'reszlet'}.
+        Ismeretlen (offline, gh/git hiba): a lépés nem lehet szabad."""
         if prs:
             adatok = [(n, self.pr(n)) for n in prs]
             if any(a is None for _, a in adatok):
-                return None
-            if all(a.get('state') == 'MERGED' for _, a in adatok):
-                r = ', '.join('PR #%s MERGED' % n for n, _ in adatok)
-                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+                return self._ismeretlen(prs, None)
             nyitott = [(n, a) for n, a in adatok if a.get('state') == 'OPEN']
             if nyitott:
                 r = ', '.join('PR #%s' % n for n, _ in nyitott)
                 frissek = [self._pr_utolso_commit(a) for _, a in nyitott]
                 kod = 'fut' if any(self.friss(i) for i in frissek) else 'all'
                 return {'kod': kod, 'szoveg': '%s (%s)' % ('fut' if kod == 'fut' else 'áll', r), 'reszlet': r}
+            beolvadt = [n for n, a in adatok if a.get('state') == 'MERGED']
+            if beolvadt:   # a merge nélkül lezárt PR nem tartja vissza: legalább egy MERGED, és nincs nyitott
+                r = ', '.join('PR #%s MERGED' % n for n in beolvadt)
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
             lezart = [n for n, a in adatok if a.get('state') == 'CLOSED']
             if lezart:
                 r = ', '.join('PR #%s lezárva merge nélkül' % n for n in lezart)
                 return {'kod': 'lezart', 'szoveg': 'vár (%s)' % r, 'reszlet': r}
             return None
         if ag_nev:
-            beolvadt = self.beolvadt_prok(ag_nev)
-            if beolvadt:
-                r = ', '.join('PR #%s MERGED' % n for n in beolvadt)
-                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            lista = self.beolvadt_prok(ag_nev)   # [{'number', 'headRefOid'}] vagy None
             info = self.ag(ag_nev)
-            if info and info.get('van'):
-                if info.get('beolvadt'):
-                    r = 'ág %s beolvadt az origin/main-be' % ag_nev
+            if info is not None and info.get('van') and info.get('beolvadt'):
+                r = 'ág %s beolvadt az origin/main-be' % ag_nev
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            if lista:
+                r = ', '.join('PR #%s MERGED' % d['number'] for d in lista)
+                if info is None:
+                    return self._ismeretlen(None, ag_nev)
+                if not info.get('van'):
                     return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
-                kod = 'fut' if self.friss(info.get('utolso')) else 'all'
-                return {'kod': kod, 'szoveg': '%s (ág %s)' % ('fut' if kod == 'fut' else 'áll', ag_nev), 'reszlet': 'ág %s' % ag_nev}
+                oidek = {d['headRefOid'] for d in lista if d.get('headRefOid')}
+                fej = info.get('fej')
+                if fej is None or not oidek or fej in oidek:
+                    return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+                return self._ag_munka(ag_nev, info, ', a %s után újabb, be nem olvadt commit' % r)
+            if lista is None or info is None:
+                return self._ismeretlen(None, ag_nev)
+            if info.get('van'):
+                return self._ag_munka(ag_nev, info)
         return None
 
     # --- egy lépés állapota ---
@@ -393,7 +418,7 @@ class Futtato:
             return ered('var', 'vár (%s)%s' % (', '.join(hianyzo), jegyzet), ', '.join(hianyzo))
         # 3. fut / áll / lezárt PR
         if elo:
-            return ered(elo['kod'] if elo['kod'] != 'lezart' else 'var', elo['szoveg'], elo['reszlet'])
+            return ered(elo['kod'] if elo['kod'] != 'lezart' else 'var', elo['szoveg'], elo['reszlet'])   # fut / áll / vár / ismeretlen
         if s['szerep'] == 'szerkesztő':
             return ered('szerkeszto', 'szerkesztői döntésre vár')
         return ered('szabad', 'szabad')
@@ -446,7 +471,7 @@ class Futtato:
             a = self.allapot(t['lepes'])
             if a['kod'] in ('kesz', 'elvetve'):
                 continue
-            nev = {'fut': 'fut', 'all': 'áll', 'var': 'vár', 'szabad': 'szabad', 'szerkeszto': 'szerkesztői döntésre vár'}[a['kod']]
+            nev = {'ismeretlen': 'ismeretlen', 'fut': 'fut', 'all': 'áll', 'var': 'vár', 'szabad': 'szabad', 'szerkeszto': 'szerkesztői döntésre vár'}[a['kod']]
             elemek.append('%s (%s%s)' % (t['lepes'], nev, ', ' + _tisztit(a['reszlet']) if a['kod'] in ('fut', 'all') and a['reszlet'] else ''))
         return '%s-csoport: %s' % (csoport, ', '.join(elemek)) if elemek else 'nem'
 
@@ -494,13 +519,15 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     effort = effort_szamol(s, sz, szerz)
     cim = '%s (%s %s) · indult %s' % (szerep[:1].upper() + szerep[1:], szal, lepes, most.strftime('%Y-%m-%d %H:%M'))
     m = AG_MINTA.search(s['hivatkozas'])
-    if m:
+    info = f.ag(m.group(1).rstrip('.')) if m else None
+    if m and not (info is not None and info.get('van') is False):
         nev = m.group(1).rstrip('.')
         munkafa = 'meglévő ág %s; a worktree-t a git worktree list mutatja; a fő munkafában nem szerkesztesz.' % nev
     else:
-        slug = 'f%s-%s' % (szal, lepes.lower())
-        munkafa = ('új worktree a D: alatt, origin/main-ről: git worktree add -b claude/%s "D:\\Claude\\Bible-Study\\%s" origin/main; '
-                   'a fő munkafában nem szerkesztesz.' % (slug, slug))
+        ag_ = m.group(1).rstrip('.') if m else 'claude/f%s-%s' % (szal, lepes.lower())   # nem létező ág: az új-worktree alak ezzel az ágnévvel
+        slug = ag_.rsplit('/', 1)[-1]
+        munkafa = ('új worktree a D: alatt, origin/main-ről: git worktree add -b %s "D:\\Claude\\Bible-Study\\%s" origin/main; '
+                   'a fő munkafában nem szerkesztesz.' % (ag_, slug))
     lapgen = 'igen' if LAPGEN_MINTA.search(s['kesz_merce']) else 'nem'
     leiras = s['leiras'] if s['leiras'][-1:] in '.!?…' else s['leiras'] + '.'
     sorok = [
