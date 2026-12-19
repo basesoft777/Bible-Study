@@ -58,6 +58,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/modell_szerep_or.py\" || true",
             "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/inditas_fugges_or.py\" || true",
+            "timeout": 40
           }
         ]
       }

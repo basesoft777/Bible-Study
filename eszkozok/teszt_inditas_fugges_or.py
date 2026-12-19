@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_inditas_fugges_or.py -- az inditas_fugges_or.py egységtesztje. Futtatás: python eszkozok/teszt_inditas_fugges_or.py"""
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import inditas_fugges_or as ff  # noqa: E402
+
+ALAP = 'alap: a szerkesztő, 2026-12-19: „Igen, készüljön”\nSzerep: gazda, kért modell claude-opus-5-5.\n'
+JO = 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.\n'
+
+
+def be(prompt, eszkoz=ff.ESZKOZ, **tobb):
+    m = {'title': 'gazda · indult 2026-12-19 10:00'}
+    if prompt is not None:
+        m['prompt'] = prompt
+    m.update(tobb)
+    return json.dumps({'tool_name': eszkoz, 'tool_input': m}).encode('utf-8')
+
+
+class InditasFugges(unittest.TestCase):
+    def test_van_sor_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP + 'Munkafa: x\n' + JO + 'Feladat: y')))
+        self.assertIsNone(ff.feldolgoz(be(ALAP + 'Függés: main-en kell: PR 1279; lapot generál: igen; ütközik: claude/x.')))
+
+    def test_hianyzik_deny(self):
+        u = ff.feldolgoz(be(ALAP + 'Feladat: y'))
+        self.assertIsNotNone(u)
+        self.assertIn('hiányzik a `Függés:` sor', u)
+
+    def test_hianyos_tag_deny(self):
+        u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; ütközik: nem.'))
+        self.assertIn('lapot generál', u)
+        u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; lapot generál: talán; ütközik: nem.'))
+        self.assertIn('lapot generál', u)
+        u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: ; lapot generál: nem; ütközik: nem.'))
+        self.assertIn('main-en kell', u)
+        u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: .'))
+        self.assertIn('ütközik', u)
+
+    def test_sor_a_szovegkozben_nem_szamit(self):
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Lásd a Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem. sort')))
+
+    def test_nem_gazdaindito_at(self):
+        self.assertIsNone(ff.feldolgoz(be('Utód: folytasd az átadót.\nFeladat: y')))
+        self.assertIsNone(ff.feldolgoz(be('\n\n  Orkesztrátor-utód brief\nalap: később')))
+        self.assertIsNone(ff.feldolgoz(be(None)))
+
+    def test_alap_nagybetu_es_ures_elosor(self):
+        self.assertIsNotNone(ff.feldolgoz(be('\n  Alap: x\nFeladat')))
+
+    def test_proposal_id_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP, proposal_id='task_ab12')))
+
+    def test_ertelmezhetetlen_at(self):
+        for nyers in (b'', b'nem json', b'[]', b'{"tool_name": 5}', json.dumps({'tool_name': ff.ESZKOZ, 'tool_input': 'x'}).encode()):
+            self.assertIsNone(ff.feldolgoz(nyers))
+
+    def test_mas_eszkoz_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP, eszkoz='mcp__ccd_session_mgmt__set_session_title')))
+
+    def test_hook_kimenet(self):
+        ut = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'inditas_fugges_or.py')
+        r = subprocess.run([sys.executable, ut], input=be(ALAP), capture_output=True)
+        self.assertEqual(r.returncode, 0)
+        v = json.loads(r.stdout.decode('utf-8'))
+        self.assertEqual(v['hookSpecificOutput']['permissionDecision'], 'deny')
+        r = subprocess.run([sys.executable, ut], input=be(ALAP + JO), capture_output=True)
+        self.assertEqual((r.returncode, r.stdout), (0, b''))
+        r = subprocess.run([sys.executable, ut], input=b'nem json', capture_output=True)
+        self.assertEqual((r.returncode, r.stdout), (0, b''))
+
+
+if __name__ == '__main__':
+    unittest.main()
