@@ -3404,7 +3404,7 @@ Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
 
 **`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
 
-### 2.102 `bemenet_teljesseg_kivetelek.tsv` — a bemenet-teljesség kapu jóváhagyott kivételei (F241, DT-F241btk, 2026-12-19)
+### 2.102 `bemenet_teljesseg_kivetelek.tsv` — a bemenet-teljesség kapu jóváhagyott kivételei (F241, DT1222, 2026-12-19)
 
 **Kézi** tábla, a szerkesztő döntésével (2026-12-19: „Elfogadom”). A bemenet-teljesség kapu (`eszkozok/bemenet_teljesseg.py`, a
 D35 „Hiányzó kapuk (1)”) minden küszöbös motívumra (`lap_kuszob.tsv`, `elerte_kuszobot = igen`) minden kötelező

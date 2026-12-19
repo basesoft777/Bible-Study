@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-19",
-   "commit": "2a01d48ef"
+   "commit": "536f67f7f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7469,6 +7469,16 @@
      "🟢"
     ],
     "sor": 1149
+   },
+   {
+    "id": "DT1222",
+    "feladat": "A bemenet-teljesség kapu kivétellistája (F241, D35 „Hiányzó kapuk”; 2026-12-19)",
+    "kerdes": "A bemenet-teljesség kapu a mai adaton 30 hiányzó (küszöbös motívum × kötelező bemenet) párt jelez. A Codex besorolása: 6 kivétel, 3 valódi hiány, 8 nulláról készülő, 12 befagyasztott, 1 döntéskérő (vak második kéz a 6 kivételen: 6/6 egyezés). Melyik kerüljön a kivétellistába?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1150
    }
   ],
   "javasolt": [],
