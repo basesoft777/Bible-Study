@@ -318,6 +318,24 @@ class CliTeszt(Alap):
         self.assertIn('<CÍMZETT>', ki)
         self.assertTrue(ki.startswith('FIGYELMEZTETÉS:'))
 
+    def test_szal_nelkul_egy_szal_alapertek(self):
+        g = self.gyoker([sor('A'), sor('B', szal='500', allapot='kesz', hiv='PR #1'), sor('P1', szal='600', szerep='')])
+        kod, ki, _ = self.hiv('allapot', '--offline', '--gyoker', g)
+        self.assertEqual(kod, 0)
+        self.assertIn('Szál: 241', ki)
+
+    def test_szal_nelkul_tobb_szal_felsorolas_es_2(self):
+        g = self.gyoker([sor('A'), sor('B', szal='500')])
+        kod, ki, hiba = self.hiv('szabad', '--offline', '--gyoker', g)
+        self.assertEqual(kod, 2)
+        self.assertIn('Válassz szálat: 241, 500', hiba)
+
+    def test_szal_nelkul_nincs_nyitott_szal_0(self):
+        g = self.gyoker([sor('A', allapot='kesz', hiv='PR #1'), sor('P1', szerep='')])
+        kod, ki, _ = self.hiv('allapot', '--offline', '--gyoker', g)
+        self.assertEqual(kod, 0)
+        self.assertIn('Nincs nyitott', ki)
+
     def test_a_valodi_tabla_olvashato(self):
         kod, ki, _ = self.hiv('allapot', '241', '--offline')
         self.assertEqual(kod, 0)

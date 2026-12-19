@@ -10,8 +10,10 @@ A szabad lépést és az indító mezőket ez a szkript számolja (`.claude/comm
 és az ágból jön, nem kézi mezőből. A szkript sessiont nem indít, a táblához nem ír.
 
 Használat:
-    python eszkozok/terv_futtat.py allapot <szál> [--mind] [--offline] [--json]
-    python eszkozok/terv_futtat.py szabad  <szál> [--cimzett <session-id>] [--offline] [--json]
+    python eszkozok/terv_futtat.py allapot [<szál>] [--mind] [--offline] [--json]
+    python eszkozok/terv_futtat.py szabad  [<szál>] [--cimzett <session-id>] [--offline] [--json]
+
+A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora (több: felsorolás, kilépés 2).
 
 Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
 Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
@@ -114,6 +116,11 @@ def tabla_olvas(gyoker):
         m += [''] * (len(OSZLOPOK) - len(m))
         ki.append({k: v.strip() for k, v in zip(OSZLOPOK, m)})
     return ki
+
+
+def nyitott_szalak(gyoker):
+    """A szálak (rendezve), amelyeknek van nem kész, nem elvetett sora nem üres `szerep`-pel (a táblai állapot szerint)."""
+    return sorted({s['szal'] for s in tabla_olvas(gyoker) if s['szerep'] and s['allapot'] not in ('kesz', 'elvetve')})
 
 
 def szerepek_olvas(gyoker):
@@ -415,7 +422,8 @@ def szabad_kimenet(f, cimzett, most, hash_):
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Az adat/terv_lepesek.tsv feladatgráfjának futtatója')
     ap.add_argument('parancs', choices=('allapot', 'szabad'))
-    ap.add_argument('szal')
+    ap.add_argument('szal', nargs='?', default=None,
+                    help='a szál; elhagyva az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora')
     ap.add_argument('--cimzett', default=None, help='a session-id, ahová a KÉRDÉS/ÁLLAPOT/KÉSZ megy (szabad)')
     ap.add_argument('--offline', action='store_true', help='nem hív gh-t és git-et')
     ap.add_argument('--json', action='store_true')
@@ -425,6 +433,19 @@ def main(argv=None):
         a = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
+    if a.szal is None:
+        try:
+            jeloltek = nyitott_szalak(a.gyoker)
+        except TablaHiba as e:
+            print('Hibás tábla: %s' % e, file=sys.stderr)
+            return 2
+        if not jeloltek:
+            print('Nincs nyitott, szerepes lépésű szál.')
+            return 0
+        if len(jeloltek) > 1:
+            print('Válassz szálat: %s' % ', '.join(jeloltek), file=sys.stderr)
+            return 2
+        a.szal = jeloltek[0]
     if a.szal not in SZALAK:
         print('Ismeretlen szál: %s (ismert: %s)' % (a.szal, ', '.join(sorted(SZALAK))), file=sys.stderr)
         return 2
