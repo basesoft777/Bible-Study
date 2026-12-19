@@ -44,9 +44,9 @@ MOTIVUM_ID_RX = re.compile(r'^[A-Z]{2,}-[0-9]{3}$')
 MOTIVUM_OSZLOP_NEV = ('motivum', 'id', 'id_a', 'id_b')
 # A „*” érték (pl. a funkcio_kapcsolok.tsv-ben): minden motívumra érvényes.
 MINDEN_MOTIVUM = '*'
-# A kivételsor döntéshivatkozása: végleges (DT<n>) vagy ágon álló helyőrző (DT-F<n><betűk>).
 # A sor `allapot` mezőjének azon értékei, amelyekkel a sor nem számít (a felfüggesztett kapcsoló nem bemenet).
 NEM_ELO_ALLAPOT = ('felfuggesztve', 'inaktiv', 'kivezetve', 'torolve')
+# A kivételsor döntéshivatkozása: végleges (DT<n>) vagy ágon álló helyőrző (DT-F<n><betűk>).
 DONTES_REF_RX = re.compile(r'\bDT(?:\d+|-F\d+[a-z]*)\b')
 
 

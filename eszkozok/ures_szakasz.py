@@ -205,11 +205,10 @@ def lap_ellenoriz(szoveg, sablonok):
             if lista[j][1] <= szint:
                 break
             a = allapot[lista[j][0]]   # minden leszármazott (az alszakasz állapota a sajátjait már összegzi)
-            if True:
-                if a == 'tartalom':
-                    van_tartalom = True
-                elif a == 'jelzett':
-                    van_hiany = True
+            if a == 'tartalom':
+                van_tartalom = True
+            elif a == 'jelzett':
+                van_hiany = True
         if van_tartalom:
             return 'tartalom'
         if van_hiany:
