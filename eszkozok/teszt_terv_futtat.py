@@ -3,6 +3,7 @@
 """terv_futtat.py tesztjei: állapot (kész / fut / élő kész / vár / szabad / szerkesztői döntés / elvetve), indító mezők,
 a Függés-sor regexei, ismeretlen szál, offline mód. Ideiglenes gyökér, hamisított gh/git-réteg."""
 
+import datetime
 import io
 import json
 import os
@@ -35,14 +36,36 @@ def sor(lepes, leiras='Egy lépés. Második mondat.', allapot='nyitott', hiv=''
     return '\t'.join([szal, lepes, leiras, allapot, hiv, sorrend, fugg, merce, szerep])
 
 
+MOST = datetime.datetime(2026, 12, 19, 12, 0, tzinfo=datetime.timezone.utc)
+FRISS = MOST - datetime.timedelta(hours=2)
+REGI = MOST - datetime.timedelta(hours=30)
+
+
+def pr_adat(state, ido=None):
+    d = {'state': state}
+    if ido is not None:
+        d['commits'] = [{'committedDate': ido.isoformat()}]
+    return d
+
+
+def ag_adat(utolso=None, beolvadt=False, pusholt=True):
+    return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt}
+
+
 class Hamis:
     """Hamisított gh/git-réteg: számolja a hívásokat."""
 
-    def __init__(self, prok=None, agak=None):
+    def __init__(self, prok=None, agak=None, listak=None):
         self.prok = prok or {}
         self.agak = agak or {}
+        self.listak = listak or {}
         self.pr_hivasok = []
         self.ag_hivasok = []
+        self.lista_hivasok = []
+
+    def lista(self, nev):
+        self.lista_hivasok.append(nev)
+        return self.listak.get(nev, [])
 
     def gh(self, szam):
         self.pr_hivasok.append(int(szam))
@@ -50,7 +73,12 @@ class Hamis:
 
     def ag(self, nev):
         self.ag_hivasok.append(nev)
-        return self.agak.get(nev, False)
+        v = self.agak.get(nev, False)
+        if v is True:
+            return ag_adat()
+        if v is False:
+            return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None}
+        return v
 
 
 class Alap(unittest.TestCase):
@@ -66,7 +94,7 @@ class Alap(unittest.TestCase):
 
     def fut(self, sorok, hamis=None, offline=False):
         hamis = hamis or Hamis()
-        f = T.Futtato(self.gyoker(sorok), '241', offline=offline, gh=hamis.gh, ag=hamis.ag)
+        f = T.Futtato(self.gyoker(sorok), '241', offline=offline, gh=hamis.gh, ag=hamis.ag, ghlista=hamis.lista, most=MOST)
         f.szamol_mind()
         return f, hamis
 
@@ -137,7 +165,7 @@ class AllapotTeszt(Alap):
     def test_offline_nem_hiv_semmit(self):
         h = Hamis(prok={1: {'state': 'OPEN'}})
         f, h = self.fut([sor('A', hiv='PR #1; ág claude/z'), sor('B', fugg='A')], h, offline=True)
-        self.assertEqual((h.pr_hivasok, h.ag_hivasok), ([], []))
+        self.assertEqual((h.pr_hivasok, h.ag_hivasok, h.lista_hivasok), ([], [], []))
         self.assertEqual(self.kod(f, 'A'), 'szabad')   # a táblai állapot szerint
         self.assertTrue(f.figyelmeztetesek and 'offline' in f.figyelmeztetesek[0])
 
@@ -145,6 +173,53 @@ class AllapotTeszt(Alap):
         f, _ = self.fut([sor('A', hiv='PR #7')], Hamis())   # a hamis gh None-t ad
         self.assertEqual(self.kod(f, 'A'), 'szabad')
         self.assertTrue(any('#7' in x for x in f.figyelmeztetesek))
+
+    def test_ag_beolvadt_pr_listabol(self):
+        h = Hamis(listak={'claude/b': [1267]})
+        f, _ = self.fut([sor('A', hiv='ág claude/b; D40'), sor('B', fugg='A')], h)
+        self.assertEqual(self.kod(f, 'A'), 'kesz')
+        self.assertIn('PR #1267 MERGED', f.allapot('A')['szoveg'])
+        self.assertEqual(self.kod(f, 'B'), 'szabad')
+
+    def test_ag_beolvadt_oskent(self):
+        h = Hamis(agak={'claude/b': ag_adat(utolso=FRISS, beolvadt=True)})
+        f, _ = self.fut([sor('A', hiv='ág claude/b')], h)
+        self.assertEqual(self.kod(f, 'A'), 'kesz')
+        self.assertIn('beolvadt', f.allapot('A')['szoveg'])
+
+    def test_fugg_elobb_mint_fut_es_a_pr_megjegyzes(self):
+        h = Hamis(prok={1267: pr_adat('OPEN', FRISS)}, agak={'claude/c': ag_adat(utolso=FRISS)})
+        f, _ = self.fut([sor('X'), sor('Y'), sor('A', hiv='PR #1267', fugg='X,Y'), sor('B', hiv='ág claude/c', fugg='X')], h)
+        self.assertEqual(f.allapot('A')['kod'], 'var')
+        self.assertEqual(f.allapot('A')['szoveg'], 'vár (X, Y) — PR #1267 nyitott')
+        self.assertEqual(f.allapot('B')['kod'], 'var')
+        self.assertIn('ág claude/c', f.allapot('B')['szoveg'])
+
+    def test_elo_kesz_a_fuggesnel_is_elobb_van(self):
+        h = Hamis(prok={5: pr_adat('MERGED')})
+        f, _ = self.fut([sor('X'), sor('A', hiv='PR #5', fugg='X')], h)
+        self.assertEqual(f.allapot('A')['kod'], 'kesz')
+
+    def test_fut_csak_elo_munka_24_oran_belul(self):
+        h = Hamis(prok={1: pr_adat('OPEN', FRISS), 2: pr_adat('OPEN', REGI)})
+        f, _ = self.fut([sor('A', hiv='PR #1'), sor('B', hiv='PR #2')], h)
+        self.assertEqual((f.allapot('A')['kod'], f.allapot('B')['kod']), ('fut', 'all'))
+        self.assertEqual(f.allapot('B')['szoveg'], 'áll (PR #2)')
+
+    def test_ag_frissesege_pusholt_es_helyi(self):
+        h = Hamis(agak={'claude/a': ag_adat(utolso=FRISS), 'claude/b': ag_adat(utolso=REGI),
+                        'claude/c': ag_adat(utolso=FRISS, pusholt=False), 'claude/d': ag_adat(utolso=REGI, pusholt=False)})
+        f, _ = self.fut([sor('A', hiv='ág claude/a'), sor('B', hiv='ág claude/b'), sor('C', hiv='ág claude/c'), sor('D', hiv='ág claude/d')], h)
+        self.assertEqual([f.allapot(x)['kod'] for x in 'ABCD'], ['fut', 'all', 'fut', 'all'])
+        self.assertEqual(f.allapot('B')['szoveg'], 'áll (ág claude/b)')
+
+    def test_all_nem_szabad_es_a_fuggonek_nem_kesz(self):
+        h = Hamis(prok={2: pr_adat('OPEN', REGI)})
+        f, _ = self.fut([sor('B', hiv='PR #2'), sor('C', fugg='B')], h)
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        self.assertEqual(mezok, [])
+        self.assertIn('Álló lépések', szoveg)
+        self.assertEqual(f.allapot('C')['kod'], 'var')
 
     def test_kor_nem_vegtelen(self):
         f, _ = self.fut([sor('A', fugg='B'), sor('B', fugg='A')])
@@ -275,7 +350,19 @@ class KimenetTeszt(Alap):
 
     def test_elso_mondat_hossz(self):
         self.assertEqual(T.elso_mondat('Rövid. Másik.'), 'Rövid.')
-        self.assertLessEqual(len(T.elso_mondat('x' * 200)), 80)
+        self.assertLessEqual(len(T.elso_mondat('x' * 200)), 120)
+
+    def test_elso_mondat_nem_vag_sorszam_pontnal(self):
+        mondat = 'Kiadás: a HAMART-001 3. és az ISTENTISZT-001 2. kiadása.'
+        self.assertEqual(T.elso_mondat(mondat), mondat)
+        self.assertEqual(T.elso_mondat(mondat + ' Második mondat.'), mondat)
+
+    def test_elso_mondat_szohataron_vag(self):
+        hosszu = ' '.join(['szó'] * 100)
+        r = T.elso_mondat(hosszu)
+        self.assertTrue(r.endswith('…'))
+        self.assertLessEqual(len(r), 120)
+        self.assertFalse(r[:-1].endswith('sz'))
 
 
 class CliTeszt(Alap):
