@@ -322,6 +322,34 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Ezek után:** K57 a végső mainen → Codex-minta → C5 → új kiadás.
 - Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` (külön PR-ban, a `claude/f241-orkesztrator-atado-1214b` ágon).
 
+### D37 — külső modellek a reset előtt; a bevitel indul (az orkesztrátor átvezetése, 2026-12-19)
+- **Külső munka a reset előtt** (a heti Claude-keret 97–98%-on állt; a szerkesztő kérésére): Codex, DeepSeek és Anthropic API végzett előkészítést. A kiírások: `naplok/KULSO_*_kerdes_*.md`; a sablon: `sablonok/KULSO_FELADAT_SABLON.md`; az eredmények és a négy független Opus-ellenőr ítélete: `naplok/F241_KULSO_FELADATOK_OSSZESITO_2026-12-19.md` (a doku-gazda PR-jában).
+- **Munkamegosztás** (a 2026-12-16-i harmadik ítélet mérése alapján, 13 tétel): magyar állítás- és hibakeresés a Codexé (`gpt-6.1-sol`, második kéz `gpt-5.6-luna`; astra soha: a szerkesztő, 2026-12-16: „Soha nem fér bele az 5 órás keretbe.”). A DeepSeek tömeges és gépies munkára, programozásra és héber–görög adatra való; magyar szöveg megítélésére nem (elnéző).
+- **A szerkesztő döntései, 2026-12-19,** kérdésre adott válasz:
+  - ALVIL-001 lánca: „D: Zsolt 6–141” (15 vers);
+  - SECE G2928: „לָאַט”;
+  - K54 Károli-számláló: „Javítás PR-ban”;
+  - bemenet-teljességi kivétellista: „Elfogadom” (6 kivétel; 3 valódi hiány nyitott tétel).
+- **Bevitel:** a szerkesztő, 2026-12-19: „Igen, indítsd”. Négy gazda, saját worktree-ben:
+  - doku (Sonnet; a szerkesztő: „Igen, állítsd át a doku- és adat-gazdát Sonnetre”);
+  - Károli + K54 + héber szórend (Opus);
+  - adat: SECE, BDB (Sonnet);
+  - kapuk + gyorsítás (Opus).
+
+  A merge az integrátoré. A közös táblákat (`adat/hibaokok.tsv`, `adat/javitosor_ok.tsv`) író ágak sorban olvadnak be.
+- **Szabálysértés:** két külső modell a fő munkafába írt, commit nélkül (a K54-számláló és a `gepsor.py`). A fő munkafa visszaállítva, a változások mentve: `D:\Claude\kulso_mentes_2026-12-19\`.
+- **A kiadási út** (friss lapok, kettős átolvasás, #1267, #1269, ANTROP nulláról, K57, C5) a reset óta sem indult; az indítása a szerkesztő szava.
+- Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-19.md` (ág `claude/f241-orkesztrator-atado-1219`).
+
+### D38 — a kiadási út indul a bevitellel párhuzamosan, az ANTROP-001 nélkül; a kapu-gyorsítás előre (az új orkesztrátor, local_9a80bda5, átvezetése, 2026-12-19)
+- **A kiadási út** (a szerkesztő, 2026-12-19, a kérdésre „Induljon most a kiadási út a bevitellel párhuzamosan?”: „Igen, induljon”): a D34–D35 reset utáni köre indul, két gazdával:
+  - HAMART-001 + ISTENTISZT-001 (VPS, `claude/f241-kiadas-hamart-ist`, Opus high): friss lap, a generátoroldali ellenőrzőlista, kettős átolvasás (Opus + Codex), hibacsaládok forrással igazolva; csak napló-PR, a javítás okonként külön kör (D20);
+  - #1267 és #1269 befejezése (VPS): merge origin/main, újramérés, teljes kapu (D34 „Parkoló PR-ok”).
+  Az app egyszerre öt dolgozó sessiont enged: ami nem fér be, szabad helyen indul.
+- **Lapgenerálás csak a bevitel beolvadása után** (a szerkesztő, 2026-12-19: „Nehogy beolvasztás előtt újra generáljuk a lapokat”; majd: „átgondoltabban kellet volna inditanod ezeket”): a sorrend (1) a bevitel: elsőként, soron kívül a kapu-gyorsítás, utána doku → Károli 1 → adat 1 → kapuk 1 → Károli 2 → adat 2 → kapuk 2 → Károli 3; (2) utána a friss lap, a kettős átolvasás, a #1267 és a #1269 (újramérés a friss main-en); (3) az ANTROP-001 az áttervezés után. A HAMART–ISTENTISZT gazda addig csak a generátoroldali ellenőrzőlistát készíti; a friss lapra az orkesztrátor ad jelet.
+- **Az ANTROP-001 még nem indul** (a szerkesztő, 2026-12-19: „Az antrop még ne menjen. Az előző kört tapasztalat az volt, hogy az irás folyamatát áttervezzük”): a D35 nulláról írt ANTROP-001-e az írási folyamat áttervezéséig áll; a kiadás ezért egyelőre a HAMART-001 és az ISTENTISZT-001. Az áttervezés módja és ideje a szerkesztőé (nyitott).
+- **A kapu-gyorsítás előre** (a szerkesztő, 2026-12-19: „nem kellene hogy legalább a gépsor változások neolvadjanak?”; a kérdésre „Hozza előre a kapuk-gazda a gépsor rövid sávját külön PR-ban?”: „Igen, hozza előre”; majd: „Pedig ez nagyobb javitás”, a DeepSeek-csapat kapu-gyorsítási futására utalva): a teljes kapu-gyorsítás (`naplok/KULSO_DEEPSEEK_kapu_gyorsitas_2026-12-17.md` és `.diff`) a kapuk-gazda külön PR-jában, a két kapu után: (1) `push_elott.py` célzott futás (F290 import-bizonyítású lépés-leképezés, F291 a teljes kapu tartalomalapú szűkítése, `ZOLD_VERZIO` 3→4, ismeretlen esetben minden lépés fut); (2) `gepsor.py` rövid sáv (`--rovid`, alapból zárva). A külső mérés (kód −14%, adat −41%, CI 0%) adat: a tesztek a gazdánál újra futnak, a független ellenőr a „biztonság nem csökken” állítást külön nézi. A merge soron kívül, elsőként; a rövid sáv bekapcsolása a VPS-en a merge után az orkesztrátoré. Ok: a kiadási út és a bevitel lapgen-osztályú futásai a VPS-en egy sorban állnak.
+
 
 ## Nyitott kérdések
 
