@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-19",
-   "commit": "4dc58eeca"
+   "commit": "f4ac84b32"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7459,6 +7459,16 @@
      "🟢"
     ],
     "sor": 1148
+   },
+   {
+    "id": "DT1221",
+    "feladat": "A BDB kétkezes hivatkozás-javításainak bevitele (F241; 2026-12-19)",
+    "kerdes": "A 466 kétkezes javítás (első kéz DeepSeek V4 Pro, második kéz claude-haiku-5-5 / claude-sonnet-5-5 Sefaria-horgonnyal; a második kéz szerint `jo`, az összevetés `egyezik`) melyik táblába kerüljön?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1149
    }
   ],
   "javasolt": [],
