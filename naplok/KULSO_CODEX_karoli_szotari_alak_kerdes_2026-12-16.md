@@ -11,7 +11,7 @@
 | szkript | mire | mit tilos |
 |---|---|---|
 | `python eszkozok/folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK` | a számláló, a motívumszavakon; a szabály: `ok_karoli_szotari_alak` | — |
-| `eszkozok/szoto/hibrid.py` | a szótövező (C+K változat, DT-F94e) | a repóban nem módosítod |
+| `eszkozok/szoto/hibrid.py` | a szótövező (C+K változat, DT139) | a repóban nem módosítod |
 | `eszkozok/szoto/szotari_alak_epit.py` | az `adat/szoto/karoli_szotari_alak.tsv` (66 824 alak) generátora | a repó táblájába nem írsz |
 | `python eszkozok/szoto/teszt_hibrid_szotari_alak.py` | a szótövező tesztjei | — |
 | `python eszkozok/teszt_folt_szamlalo.py` | a számláló tesztjei | — |
