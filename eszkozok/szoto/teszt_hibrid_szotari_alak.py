@@ -51,6 +51,13 @@ class SzotariAlak(unittest.TestCase):
         self.assertEqual(hibrid.elemez('seolban')['modszer'], 'nev')
         self.assertEqual(hibrid.elemez('torkában')['modszer'], 'szabaly')
 
+    def test_szojegyzekes_ag_mai_alakja_modern(self):
+        # F241 (független ellenőr): a szójegyzékes ragos ág Károli-írásmódú lemmája mellett a mai alak modern
+        for alak, sz, mai in (('arczának', 'arcz', 'arc'), ('cziterának', 'czitera', 'citera'),
+                              ('tömlöcznek', 'tömlöcz', 'tömlöc')):
+            e = hibrid.elemez(alak)
+            self.assertEqual((e['szotari_alak'], e['szotari_alak_mai']), (sz, mai), alak)
+
     def test_ellenpeldak_kozneves_alak_nem_valtozik(self):
         # köznév: a kisbetűs tő a Károliban önállóan áll, nem lesz belőle nagybetűs név
         self.egyezik('istennek', 'isten')

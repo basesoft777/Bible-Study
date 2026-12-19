@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:b4321e61ef59ad4e6a00f09549e7ce6fce872ec3636f80a5dbad96718ca8033e) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-18T13:03Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:9d32c59fa1bc55d12c2e6d664fe03d1091291041e9a1b05782491edb79eecc84) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-19T15:00Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -12725,21 +12725,21 @@ arczaik	arczaik	arcaik			szabaly	manual
 arczczal	arczcal	arccal			szabaly	manual	
 arczod	arczod	arcod			szabaly	manual	
 arczodat	arczodat	arcodat			szabaly	manual	
-arczodnak	arcz	arcz			szabaly	modell_ellenorizetlen	
+arczodnak	arcz	arc			szabaly	modell_ellenorizetlen	
 arczodra	arczodra	arcodra			szabaly	manual	
 arczom	arczom	arcom			szabaly	manual	
 arczomat	arczomat	arcomat			szabaly	manual	
 arczra	arczra	arcra			szabaly	manual	
 arczuk	arczuk	arcuk			szabaly	manual	
 arczukat	arczukat	arcukat			szabaly	manual	
-arczuknak	arcz	arcz			szabaly	modell_ellenorizetlen	
+arczuknak	arcz	arc			szabaly	modell_ellenorizetlen	
 arczukra	arczukra	arcukra			szabaly	manual	
 arczul	arczul	arcul			szabaly	manual	
 arczába	arczába	arcába			szabaly	manual	
 arczán	arczán	arcán			szabaly	manual	
-arczának	arcz	arcz			szabaly	modell_ellenorizetlen	
+arczának	arcz	arc			szabaly	modell_ellenorizetlen	
 arczára	arczára	arcára			szabaly	manual	
-arczáról	arcz	arcz			szabaly	modell_ellenorizetlen	
+arczáról	arcz	arc			szabaly	modell_ellenorizetlen	
 arczát	arczát	arcát			szabaly	manual	
 arczátlan	arczátlan	arcátlan			szabaly	manual	
 arczú	arczú	arcú			szabaly	manual	
@@ -16794,7 +16794,7 @@ cziteráid	cziteráid	citeráid			szabaly	manual
 cziterákat	cziterákat	citerákat			szabaly	manual	
 cziterákkal	cziterákkal	citerákkal			szabaly	manual	
 cziterán	cziterán	citerán			szabaly	manual	
-cziterának	czitera	czitera			szabaly	modell_ellenorizetlen	
+cziterának	czitera	citera			szabaly	modell_ellenorizetlen	
 cziterát	cziterát	citerát			szabaly	manual	
 cziterával	cziterával	citerával			szabaly	manual	
 cziteráznak	cziteráznak	citeráznak			szabaly	manual	
@@ -16822,10 +16822,10 @@ czédrusfa	czédrusfa	cédrusfa			szabaly	manual
 czédrusfadeszkákkal	czédrusfadeszkákkal	cédrusfadeszkákkal			szabaly	manual	
 czédrusfagerendákkal	czédrusfagerendákkal	cédrusfagerendákkal			szabaly	manual	
 czédrusfából	czédrusfából	cédrusfából			szabaly	manual	
-czédrusfához	czédrusfa	czédrusfa			szabaly	modell_ellenorizetlen	
+czédrusfához	czédrusfa	cédrusfa			szabaly	modell_ellenorizetlen	
 czédrusfái	czédrusfái	cédrusfái			szabaly	manual	
-czédrusfájához	czédrusfa	czédrusfa			szabaly	modell_ellenorizetlen	
-czédrusfájától	czédrusfa	czédrusfa			szabaly	modell_ellenorizetlen	
+czédrusfájához	czédrusfa	cédrusfa			szabaly	modell_ellenorizetlen	
+czédrusfájától	czédrusfa	cédrusfa			szabaly	modell_ellenorizetlen	
 czédrusfák	czédrusfák	cédrusfák			szabaly	manual	
 czédrusfákat	czédrusfákat	cédrusfákat			szabaly	manual	
 czédrusfákon	czédrusfákon	cédrusfákon			szabaly	manual	
@@ -25863,11 +25863,11 @@ gerjesztek	gerjeszt	gerjeszt			szabaly	modell_ellenorizetlen
 gerjesztettek	gerjeszt	gerjeszt			szabaly	modell_ellenorizetlen	
 gerjesztvén	gerjesztvén	gerjesztvén			lexikon		
 gerlicze	gerlicze	gerlice			szabaly	manual	
-gerliczédnek	gerlicze	gerlicze			szabaly	modell_ellenorizetlen	
-gerliczéhez	gerlicze	gerlicze			szabaly	modell_ellenorizetlen	
+gerliczédnek	gerlicze	gerlice			szabaly	modell_ellenorizetlen	
+gerliczéhez	gerlicze	gerlice			szabaly	modell_ellenorizetlen	
 gerliczék	gerliczék	gerlicék			szabaly	manual	
 gerliczékből	gerliczékből	gerlicékből			szabaly	manual	
-gerliczének	gerlicze	gerlicze			szabaly	modell_ellenorizetlen	
+gerliczének	gerlicze	gerlice			szabaly	modell_ellenorizetlen	
 gerliczét	gerliczét	gerlicét			szabaly	manual	
 gerézdei	gerézdei	gerézdei			lexikon		
 gerézdeit	gerézdeit	gerézdeit			lexikon		
@@ -27941,7 +27941,7 @@ harczban	harczban	harcban			szabaly	manual
 harczból	harczból	harcból			szabaly	manual	
 harczi	harczi	harci			szabaly	manual	
 harczmezőn	harczmezőn	harcmezőn			szabaly	manual	
-harcznak	harcz	harcz			szabaly	modell_ellenorizetlen	
+harcznak	harcz	harc			szabaly	modell_ellenorizetlen	
 harczok	harczok	harcok			szabaly	manual	
 harczokat	harczokat	harcokat			szabaly	manual	
 harczol	harczol	harcol			szabaly	manual	
@@ -27950,21 +27950,21 @@ harczold	harczold	harcold			szabaly	manual
 harczolj	harczolj	harcolj			szabaly	manual	
 harczolja	harczolja	harcolja			szabaly	manual	
 harczoljak	harczoljak	harcoljak			szabaly	manual	
-harczoljanak	harczol	harczol			szabaly	modell_ellenorizetlen	
+harczoljanak	harczol	harcol			szabaly	modell_ellenorizetlen	
 harczoljatok	harczoljatok	harcoljatok			szabaly	manual	
 harczoljon	harczoljon	harcoljon			szabaly	manual	
 harczoljunk	harczoljunk	harcoljunk			szabaly	manual	
-harczolnak	harczol	harczol			szabaly	modell_ellenorizetlen	
+harczolnak	harczol	harcol			szabaly	modell_ellenorizetlen	
 harczolni	harczolni	harcolni			szabaly	manual	
 harczolnotok	harczolnotok	harcolnotok			szabaly	manual	
-harczolnának	harczol	harczol			szabaly	modell_ellenorizetlen	
+harczolnának	harczol	harcol			szabaly	modell_ellenorizetlen	
 harczolsz	harczolsz	harcolsz			szabaly	manual	
 harczolt	harczolt	harcolt			szabaly	manual	
 harczoltak	harczoltak	harcoltak			szabaly	manual	
 harczoltanak	harczoltanak	harcoltanak			szabaly	manual	
 harczoltok	harczoltok	harcoltok			szabaly	manual	
 harczolva	harczolva	harcolva			szabaly	manual	
-harczolának	harczol	harczol			szabaly	modell_ellenorizetlen	
+harczolának	harczol	harcol			szabaly	modell_ellenorizetlen	
 harczoláshoz	harczolás	harcolás			szabaly	modell_ellenorizetlen	
 harczoló	harczoló	harcoló			szabaly	manual	
 harczolók	harczolók	harcolók			szabaly	manual	
@@ -27977,13 +27977,13 @@ harczosai	harczosai	harcosai			szabaly	manual
 harczosból	harczosból	harcosból			szabaly	manual	
 harczosok	harczosok	harcosok			szabaly	manual	
 harczosokat	harczosokat	harcosokat			szabaly	manual	
-harczosoknak	harczos	harczos			szabaly	modell_ellenorizetlen	
+harczosoknak	harczos	harcos			szabaly	modell_ellenorizetlen	
 harczossá	harczossá	harcossá			szabaly	manual	
 harczot	harczot	harcot			szabaly	manual	
 harczra	harczra	harcra			szabaly	manual	
-harczról	harcz	harcz			szabaly	modell_ellenorizetlen	
+harczról	harcz	harc			szabaly	modell_ellenorizetlen	
 harcztérre	harcztérre	harctérre			szabaly	manual	
-harcztól	harcz	harcz			szabaly	modell_ellenorizetlen	
+harcztól	harcz	harc			szabaly	modell_ellenorizetlen	
 harczuk	harczuk	harcuk			szabaly	manual	
 harczát	harczát	harcát			szabaly	manual	
 harmad	harmad	harmad			lexikon		
@@ -28053,7 +28053,7 @@ harminczkettedik	harminczkettedik	harminckettedik			szabaly	manual
 harminczkilenczedik	harminczkilencedik	harminckilencedik			szabaly	manual	
 harminczkét	harminczkét	harminckét			szabaly	manual	
 harminczkétezer	harminczkétezer	harminckétezer			szabaly	manual	
-harmincznak	harmincz	harmincz			szabaly	modell_ellenorizetlen	
+harmincznak	harmincz	harminc			szabaly	modell_ellenorizetlen	
 harmincznyolcz	harmincznyolc	harmincnyolc			szabaly	manual	
 harmincznyolczadik	harmincznyolcadik	harmincnyolcadik			szabaly	manual	
 harmincznyolczezer	harmincznyolcezer	harmincnyolcezer			szabaly	manual	
@@ -29519,7 +29519,7 @@ hulló	hulló	hulló			lexikon
 hunyjak	hunyjak	hunyjak			lexikon		
 hunyorgassanak	hunyorgassanak	hunyorgassanak			lexikon		
 hunyorgat	hunyorgat	hunyorgat			lexikon		
-hurczolnak-é	hurczol	hurczol			szabaly	modell_ellenorizetlen	
+hurczolnak-é	hurczol	hurcol			szabaly	modell_ellenorizetlen	
 hurczolni	hurczolni	hurcolni			szabaly	manual	
 hurczolt	hurczolt	hurcolt			szabaly	manual	
 hurczolta	hurczolta	hurcolta			szabaly	manual	
@@ -29529,7 +29529,7 @@ hurczoltattak	hurczoltattak	hurcoltattak			szabaly	manual
 hurczoltatása	hurczoltatás	hurcoltatás			szabaly	manual	
 hurczolá	hurczolá	hurcolá			szabaly	manual	
 hurczolák	hurczolák	hurcolák			szabaly	manual	
-hurczolának	hurczol	hurczol			szabaly	modell_ellenorizetlen	
+hurczolának	hurczol	hurcol			szabaly	modell_ellenorizetlen	
 hurkokat	hurkokat	hurkokat			lexikon		
 hurkokba	hurkokba	hurkokba			lexikon		
 hurkot	hurkot	hurkot			lexikon		
@@ -32619,7 +32619,7 @@ kancsókat	kancsókat	kancsókat			lexikon
 kancsókra	kancsókra	kancsókra			lexikon		
 kancza-teve	kancza-teve	kanca-teve			szabaly	manual	
 kanczellár	kanczellár	kancellár			szabaly	manual	
-kanczellárnak	kanczellár	kanczellár			szabaly	modell_ellenorizetlen	
+kanczellárnak	kanczellár	kancellár			szabaly	modell_ellenorizetlen	
 kantárral	kantárral	kantárral			lexikon		
 kap	kap	kap			lexikon		
 kapaszkodik	kapaszkodik	kapaszkodik			lexikon		
@@ -33139,8 +33139,8 @@ kemenczéidbe	kemenczéidbe	kemencéidbe			szabaly	manual
 kemenczéje	kemenczéje	kemencéje			szabaly	manual	
 kemenczéjében	kemenczéjében	kemencéjében			szabaly	manual	
 kemenczék	kemenczék	kemencék			szabaly	manual	
-kemenczéknek	kemencze	kemencze			szabaly	modell_ellenorizetlen	
-kemenczének	kemencze	kemencze			szabaly	modell_ellenorizetlen	
+kemenczéknek	kemencze	kemence			szabaly	modell_ellenorizetlen	
+kemenczének	kemencze	kemence			szabaly	modell_ellenorizetlen	
 kemenczét	kemenczét	kemencét			szabaly	manual	
 kemenczévé	kemenczévé	kemencévé			szabaly	manual	
 kemény	kemény	kemény			lexikon		
@@ -37593,7 +37593,7 @@ lantosnak	lantosnak	lantosnak			lexikon
 lanttal	lant	lant			lexikon		
 laodiczeaiak	laodiczeaiak	laodiceaiak			szabaly	manual	
 lapoczka	lapoczka	lapocka			szabaly	manual	
-lapoczkájáról	lapoczka	lapoczka			szabaly	modell_ellenorizetlen	
+lapoczkájáról	lapoczka	lapocka			szabaly	modell_ellenorizetlen	
 lapoczkáját	lapoczkáját	lapockáját			szabaly	manual	
 lapoczkák	lapoczkák	lapockák			szabaly	manual	
 lapoczkán	lapoczkán	lapockán			szabaly	manual	
@@ -38901,7 +38901,7 @@ lánczokkal	lánczokkal	láncokkal			szabaly	manual
 lánczomat	lánczomat	láncomat			szabaly	manual	
 lánczot	lánczot	láncot			szabaly	manual	
 lánczra	lánczra	láncra			szabaly	manual	
-láncztól	láncz	láncz			szabaly	modell_ellenorizetlen	
+láncztól	láncz	lánc			szabaly	modell_ellenorizetlen	
 láng	láng	láng			lexikon		
 lángba	láng	láng			lexikon		
 lángban	láng	láng			lexikon		
@@ -46254,7 +46254,7 @@ nyakatokra	nyakatokra	nyakatokra			lexikon
 nyakcsigájánál	nyakcsigájánál	nyakcsigájánál			lexikon		
 nyakig	nyakig	nyakig			lexikon		
 nyakkal	nyakkal	nyakkal			lexikon		
-nyaklánczairól	nyakláncz	nyakláncz			szabaly	modell_ellenorizetlen	
+nyaklánczairól	nyakláncz	nyaklánc			szabaly	modell_ellenorizetlen	
 nyaklánczokat	nyaklánczokat	nyakláncokat			szabaly	manual	
 nyaklánczát	nyaklánczát	nyakláncát			szabaly	manual	
 nyakokat	nyakokat	nyakokat			lexikon		
@@ -46473,7 +46473,7 @@ nyolczat	nyolczat	nyolcat			szabaly	manual
 nyolczezer	nyolczezer	nyolcezer			szabaly	manual	
 nyolczezeren	nyolczezeren	nyolcezeren			szabaly	manual	
 nyolczhúrú	nyolczhúrú	nyolchúrú			szabaly	manual	
-nyolcznak	nyolcz	nyolcz			szabaly	modell_ellenorizetlen	
+nyolcznak	nyolcz	nyolc			szabaly	modell_ellenorizetlen	
 nyolcznapos	nyolcznapos	nyolcnapos			szabaly	manual	
 nyolczszáz	nyolcszáz	nyolcszáz			szabaly	manual	
 nyolczszázat	nyolcszázat	nyolcszázat			szabaly	manual	
@@ -47647,9 +47647,9 @@ orcza	orcza	orca			szabaly	manual
 orczapirulásra	orczapirulásra	orcapirulásra			szabaly	manual	
 orczád	orczád	orcád			szabaly	manual	
 orczádat	orczádat	orcádat			szabaly	manual	
-orczádnak	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczádnak	orcza	orca			szabaly	modell_ellenorizetlen	
 orczádra	orczádra	orcádra			szabaly	manual	
-orczádtól	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczádtól	orcza	orca			szabaly	modell_ellenorizetlen	
 orczái	orczái	orcái			szabaly	manual	
 orczáid	orczáid	orcáid			szabaly	manual	
 orczáik	orczáik	orcáik			szabaly	manual	
@@ -47660,28 +47660,28 @@ orczáitokba	orczáitokba	orcáitokba			szabaly	manual
 orczája	orczája	orcája			szabaly	manual	
 orczájok	orczájok	orcájok			szabaly	manual	
 orczájokat	orczájokat	orcájokat			szabaly	manual	
-orczájokkal	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczájokkal	orcza	orca			szabaly	modell_ellenorizetlen	
 orczájokra	orczájokra	orcájokra			szabaly	manual	
-orczájoktól	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczájoktól	orcza	orca			szabaly	modell_ellenorizetlen	
 orczájukat	orczájukat	orcájukat			szabaly	manual	
 orczájában	orczájában	orcájában			szabaly	manual	
 orczájából	orczájából	orcájából			szabaly	manual	
-orczájának	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczájának	orcza	orca			szabaly	modell_ellenorizetlen	
 orczájára	orczájára	orcájára			szabaly	manual	
 orczáját	orczáját	orcáját			szabaly	manual	
-orczájától	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczájától	orcza	orca			szabaly	modell_ellenorizetlen	
 orczájával	orczájával	orcájával			szabaly	manual	
 orczájú	orczájú	orcájú			szabaly	manual	
 orczák	orczák	orcák			szabaly	manual	
 orczám	orczám	orcám			szabaly	manual	
 orczámat	orczámat	orcámat			szabaly	manual	
-orczámmal	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczámmal	orcza	orca			szabaly	modell_ellenorizetlen	
 orczámra	orczámra	orcámra			szabaly	manual	
 orczán	orczán	orcán			szabaly	manual	
-orczának	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczának	orcza	orca			szabaly	modell_ellenorizetlen	
 orczánk	orczánk	orcánk			szabaly	manual	
 orczánkat	orczánkat	orcánkat			szabaly	manual	
-orczáról	orcza	orcza			szabaly	modell_ellenorizetlen	
+orczáról	orcza	orca			szabaly	modell_ellenorizetlen	
 orczát	orczát	orcát			szabaly	manual	
 orczátok	orczátok	orcátok			szabaly	manual	
 orczátokat	orczátokat	orcátokat			szabaly	manual	
@@ -48473,9 +48473,9 @@ piaczi	piaczi	piaci			szabaly	manual
 piaczokon	piaczokon	piacokon			szabaly	manual	
 piaczon	piaczon	piacon			szabaly	manual	
 piaczra	piaczra	piacra			szabaly	manual	
-piaczról	piacz	piacz			szabaly	modell_ellenorizetlen	
+piaczról	piacz	piac			szabaly	modell_ellenorizetlen	
 piaczán	piaczán	piacán			szabaly	manual	
-piaczának	piacz	piacz			szabaly	modell_ellenorizetlen	
+piaczának	piacz	piac			szabaly	modell_ellenorizetlen	
 pihen	pihen	pihen			lexikon		
 pihenhetnék	pihenhet	pihenhet	pihen		szabaly	modell_ellenorizetlen	
 pihenj	pihenj	pihenj			lexikon		
@@ -49008,14 +49008,14 @@ pádimentomon	pádimentom	pádimentom			lexikon
 pádimentomán	pádimentom	pádimentom			lexikon		
 pálcza	pálcza	pálca			szabaly	manual	
 pálczádat	pálczádat	pálcádat			szabaly	manual	
-pálczáinak	pálcza	pálcza			szabaly	modell_ellenorizetlen	
+pálczáinak	pálcza	pálca			szabaly	modell_ellenorizetlen	
 pálczáitok	pálczáitok	pálcáitok			szabaly	manual	
 pálczája	pálczája	pálcája			szabaly	manual	
-pálczájának	pálcza	pálcza			szabaly	modell_ellenorizetlen	
+pálczájának	pálcza	pálca			szabaly	modell_ellenorizetlen	
 pálczáját	pálczáját	pálcáját			szabaly	manual	
 pálczákat	pálczákat	pálcákat			szabaly	manual	
 pálczámat	pálczámat	pálcámat			szabaly	manual	
-pálczámmal	pálcza	pálcza			szabaly	modell_ellenorizetlen	
+pálczámmal	pálcza	pálca			szabaly	modell_ellenorizetlen	
 pálczán	pálczán	pálcán			szabaly	manual	
 pálczányi	pálczányi	pálcányi			szabaly	manual	
 pálczányira	pálczányira	pálcányira			szabaly	manual	
@@ -49043,14 +49043,14 @@ pályát	pályát	pályát			lexikon
 pánczél	pánczél	páncél			szabaly	manual	
 pánczélba	pánczélba	páncélba			szabaly	manual	
 pánczéljába	pánczéljába	páncéljába			szabaly	manual	
-pánczélnak	pánczél	pánczél			szabaly	modell_ellenorizetlen	
+pánczélnak	pánczél	páncél			szabaly	modell_ellenorizetlen	
 pánczélokat	pánczélokat	páncélokat			szabaly	manual	
 pánczélt	pánczélt	páncélt			szabaly	manual	
 pár	pár	pár			lexikon		
 pára	pár	pár			lexikon		
 párducz	párducz	párduc			szabaly	manual	
-párduczhoz	párducz	párducz			szabaly	modell_ellenorizetlen	
-párduczoknak	párducz	párducz			szabaly	modell_ellenorizetlen	
+párduczhoz	párducz	párduc			szabaly	modell_ellenorizetlen	
+párduczoknak	párducz	párduc			szabaly	modell_ellenorizetlen	
 párduczoknál	párduczoknál	párducoknál			szabaly	manual	
 párhagymákra	párhagymákra	párhagymákra			lexikon		
 párhuzamosan	párhuzamosan	párhuzamosan			lexikon		
@@ -51248,7 +51248,7 @@ stoikus	stoikus	stoikus			lexikon
 strucz	strucz	struc			szabaly	manual	
 struczmadarak	struczmadarak	strucmadarak			szabaly	manual	
 struczmadár	struczmadár	strucmadár			szabaly	manual	
-struczmadárnak	struczmadár	struczmadár			szabaly	modell_ellenorizetlen	
+struczmadárnak	struczmadár	strucmadár			szabaly	modell_ellenorizetlen	
 struczok	struczok	strucok			szabaly	manual	
 státert	státert	státert			lexikon		
 sudar	sudar	sudar			lexikon		
@@ -57186,14 +57186,14 @@ tornáczaiban	tornáczaiban	tornácaiban			szabaly	manual
 tornáczaidban	tornáczaidban	tornácaidban			szabaly	manual	
 tornáczba	tornáczba	tornácba			szabaly	manual	
 tornáczban	tornáczban	tornácban			szabaly	manual	
-tornácznak	tornácz	tornácz			szabaly	modell_ellenorizetlen	
+tornácznak	tornácz	tornác			szabaly	modell_ellenorizetlen	
 tornáczok	tornáczok	tornácok			szabaly	manual	
 tornáczokon	tornáczokon	tornácokon			szabaly	manual	
 tornáczot	tornáczot	tornácot			szabaly	manual	
 tornáczra	tornáczra	tornácra			szabaly	manual	
 tornáczába	tornáczába	tornácába			szabaly	manual	
 tornáczában	tornáczában	tornácában			szabaly	manual	
-tornáczának	tornácz	tornácz			szabaly	modell_ellenorizetlen	
+tornáczának	tornácz	tornác			szabaly	modell_ellenorizetlen	
 tornáczát	tornáczát	tornácát			szabaly	manual	
 torokkal	torok	torok			lexikon		
 torony	torony	torony			lexikon		
@@ -57651,12 +57651,12 @@ tán	tán	tán			lexikon
 tánczczal	tánczcal	tánccal			szabaly	manual	
 tánczol	tánczol	táncol			szabaly	manual	
 tánczola	tánczola	táncola			szabaly	manual	
-tánczoljanak	tánczol	tánczol			szabaly	modell_ellenorizetlen	
-tánczolnak	tánczol	tánczol			szabaly	modell_ellenorizetlen	
+tánczoljanak	tánczol	táncol			szabaly	modell_ellenorizetlen	
+tánczolnak	tánczol	táncol			szabaly	modell_ellenorizetlen	
 tánczolni	tánczolni	táncolni			szabaly	manual	
 tánczoltatok	tánczoltatok	táncoltatok			szabaly	manual	
 tánczolva	tánczolva	táncolva			szabaly	manual	
-tánczolának	tánczol	tánczol			szabaly	modell_ellenorizetlen	
+tánczolának	tánczol	táncol			szabaly	modell_ellenorizetlen	
 tánczolást	tánczolást	táncolást			szabaly	manual	
 tánczoló	tánczoló	táncoló			szabaly	manual	
 tánczolók	tánczolók	táncolók			szabaly	manual	
@@ -58119,7 +58119,7 @@ tömlöczbeli	tömlöczbeli	tömlöcbeli			szabaly	manual
 tömlöczben	tömlöczben	tömlöcben			szabaly	manual	
 tömlöczből	tömlöczből	tömlöcből			szabaly	manual	
 tömlöczházba	tömlöczházba	tömlöcházba			szabaly	manual	
-tömlöcznek	tömlöcz	tömlöcz			szabaly	modell_ellenorizetlen	
+tömlöcznek	tömlöcz	tömlöc			szabaly	modell_ellenorizetlen	
 tömlöczre	tömlöczre	tömlöcre			szabaly	manual	
 tömlöcztartó	tömlöcztartó	tömlöctartó			szabaly	manual	
 tömlöcztartónak	tömlöcztartónak	tömlöctartónak			szabaly	manual	
@@ -58868,7 +58868,7 @@ utczádat	utczádat	utcádat			szabaly	manual
 utczái	utczái	utcái			szabaly	manual	
 utczáiban	utczáiban	utcáiban			szabaly	manual	
 utczáin	utczáin	utcáin			szabaly	manual	
-utczáinak	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczáinak	utcza	utca			szabaly	modell_ellenorizetlen	
 utczáinkon	utczáinkon	utcáinkon			szabaly	manual	
 utczáira	utczáira	utcáira			szabaly	manual	
 utczáit	utczáit	utcáit			szabaly	manual	
@@ -58876,17 +58876,17 @@ utczája	utczája	utcája			szabaly	manual
 utczájokon	utczájokon	utcájokon			szabaly	manual	
 utczájából	utczájából	utcájából			szabaly	manual	
 utczáján	utczáján	utcáján			szabaly	manual	
-utczájának	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczájának	utcza	utca			szabaly	modell_ellenorizetlen	
 utczájára	utczájára	utcájára			szabaly	manual	
-utczájáról	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczájáról	utcza	utca			szabaly	modell_ellenorizetlen	
 utczák	utczák	utcák			szabaly	manual	
 utczákat	utczákat	utcákat			szabaly	manual	
-utczáknak	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczáknak	utcza	utca			szabaly	modell_ellenorizetlen	
 utczákon	utczákon	utcákon			szabaly	manual	
 utczákra	utczákra	utcákra			szabaly	manual	
-utczákról	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczákról	utcza	utca			szabaly	modell_ellenorizetlen	
 utczán	utczán	utcán			szabaly	manual	
-utczának	utcza	utcza			szabaly	modell_ellenorizetlen	
+utczának	utcza	utca			szabaly	modell_ellenorizetlen	
 utczára	utczára	utcára			szabaly	manual	
 utoljára	utoljára	utoljára			lexikon		
 utolszor	utolszor	utolszor			lexikon		
@@ -60155,8 +60155,8 @@ világító	világító	világító			lexikon
 világítókul	világítókul	világítókul			lexikon		
 vinczellérei	vinczellérei	vincellérei			szabaly	manual	
 vinczelléreitek	vinczelléreitek	vincelléreitek			szabaly	manual	
-vinczellérjének	vinczellér	vinczellér			szabaly	modell_ellenorizetlen	
-vinczellérnek	vinczellér	vinczellér			szabaly	modell_ellenorizetlen	
+vinczellérjének	vinczellér	vincellér			szabaly	modell_ellenorizetlen	
+vinczellérnek	vinczellér	vincellér			szabaly	modell_ellenorizetlen	
 vinne	vinne	vinne			lexikon		
 vinnetek	vinnetek	vinnetek			lexikon		
 vinni	vinni	vinni			lexikon		
@@ -63448,7 +63448,7 @@ zűrzavaruk	zűrzavaruk	zűrzavaruk			lexikon
 árasztá	árasztá	árasztá			lexikon		
 árat	ára	ára			lexikon		
 árbóczfájok	árbóczfájok	árbócfájok			szabaly	manual	
-árbóczfának	árbóczfa	árbóczfa			szabaly	modell_ellenorizetlen	
+árbóczfának	árbóczfa	árbócfa			szabaly	modell_ellenorizetlen	
 árbóczfát	árbóczfát	árbócfát			szabaly	manual	
 árja	árja	árja			lexikon		
 árjai	árja	árja			lexikon		
@@ -64381,12 +64381,12 @@ zűrzavaruk	zűrzavaruk	zűrzavaruk			lexikon
 érczed	érczed	érced			szabaly	manual	
 érczet	érczet	ércet			szabaly	manual	
 érczfazékban	érczfazékban	ércfazékban			szabaly	manual	
-érczhez	ércz	ércz			szabaly	modell_ellenorizetlen	
+érczhez	ércz	érc			szabaly	modell_ellenorizetlen	
 érczként	érczként	ércként			szabaly	manual	
 érczkígyót	érczkígyót	érckígyót			szabaly	manual	
 érczkörmei	érczkörmei	érckörmei			szabaly	manual	
 érczmíves	érczmíves	ércmíves			szabaly	manual	
-ércznek	ércz	ércz			szabaly	modell_ellenorizetlen	
+ércznek	ércz	érc			szabaly	modell_ellenorizetlen	
 érczoltár	érczoltár	ércoltár			szabaly	manual	
 érczzárakkal	érczárakkal	érczárakkal			szabaly	manual	
 érczíjat	érczíjat	ércíjat			szabaly	manual	

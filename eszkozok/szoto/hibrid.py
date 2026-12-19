@@ -1558,6 +1558,8 @@ def _koznev_lem(w2):
 
 
 _SULY = {'modell_ellenorizetlen': 2, 'manual': 1, 'korpusz_strong': 0}
+# a to() szójegyzékes ragos ágainak nyom-azonosítói (Károli-írásmódú lemmát adnak)
+_SZOJEGYZEKES_AGAK = {'ragos -nak/-nek', 'ragos -ban/-ben, -val/-vel', 'ragos ötödik kör'}
 
 
 def elemez(alak):
@@ -1580,6 +1582,11 @@ def elemez(alak):
         return dict(szotari_alak=sz, szotari_alak_mai=mai, alapige=ap, tovabbi_elfogadhato=tov, modszer='k_tabla',
                     szabaly_forras='', regies_jegy=jegy)
     mai = MAI.get(t, t)
+    if any(n[0] == 'M' and n[1] in _SZOJEGYZEKES_AGAK for n in nyom):
+        # F241: a szójegyzékes ragos ágak Károli-írásmódú lemmát adnak (arczának → arcz); a mai alak a helyesírási
+        # réteg után áll, mint a régi úton (arcz → arc)
+        m = _helyesiras_csendes(t)
+        mai = MAI.get(m, m)
     sz = t
     forrasok = []
     for n in nyom:
