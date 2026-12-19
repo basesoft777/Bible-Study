@@ -1,0 +1,138 @@
+# GENERÁLT-JELLEGŰ LISTA (F241-BDB, 2026-12-19): a kétkezes BDB-sorok közül a B78-táblába NEM került 136 sor, okkal. scope=466 kétkezes sor (naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv: jo + egyezik) | forras=a szűrő szkriptjei (bdb_epit/bdb_szuro): konkordancia/Macula_heber_*.tsv, TAHOT_kivonat.tsv, Karoli_versmegfeleltetes.tsv, adat/bdb_szakasz_hu.tsv | modell=claude-sonnet-5-5 | ts=2026-12-19
+strong	forras_hivatkozas	javaslat	ok
+H0402	Ezekiel 21:37	Ez 21:32	regi_vers_MT_ben_helyes
+H0929	Zech 2:8	Zak 2:4	regi_vers_MT_ben_helyes
+H1197	Ezekiel 1:33	Ez 1:13	nem_all_a_magyarban
+H1241	7:4	2Krón 4:4	nem_all_a_magyarban
+H1275	1 Chronicles 7:86	1Krón 7:36	nem_all_a_magyarban
+H1368	Joel 4:10	Jóel 3:10	regi_vers_MT_ben_helyes
+H1368	Joel 4:11	Jóel 3:11	regi_vers_MT_ben_helyes
+H1368	Joel 4:9	Jóel 3:9	regi_vers_MT_ben_helyes
+H1419	18	Ézs 36:13	nem_fej_vers_alak
+H157	4:3	Zsolt 4:3	nem_all_a_magyarban
+H1692	2 Kings 3:37	2Kir 3:3	nem_all_a_magyarban
+H1820	Jeremiah 47:15	Jer 47:5	nem_all_a_magyarban
+H1961	18	Jób 1:13	nem_fej_vers_alak
+H2015	Jeremiah 13:33	Jer 13:23	nem_all_a_magyarban
+H205	Isaiah 55:17	Ézs 55:7	nem_all_a_magyarban
+H2074	1 Chronicles 12:41	1Krón 12:40	regi_vers_MT_ben_helyes
+H211	10:11	1Kir 10:11	nem_all_a_magyarban
+H2132	Ezekiel 11:33	Ez 11:23	nem_ellenorizheto
+H2142	Isaiah 46:48	Ézs 46:8	nem_all_a_magyarban
+H2204	1 Samuel 17:122	1Sám 17:12	nem_all_a_magyarban
+H2220	Ezekiel 13:30	Ez 13:20	nem_all_a_magyarban
+H2308	Zechariah 11:22	Zak 11:12	nem_all_a_magyarban
+H2372	Proverbs 29:30	Péld 29:20	nem_all_a_magyarban
+H2416	10:19	Préd 10:16	regi_vers_MT_ben_helyes
+H2416	12:28	Péld 12:27	regi_vers_MT_ben_helyes
+H2450	Job 15:48	Jób 15:18	nem_all_a_magyarban
+H2523	Joel 4:10	Jóel 3:10	regi_vers_MT_ben_helyes
+H2530	Ezra 8:37	Ezsd 8:27	nem_all_a_magyarban
+H2592	1 Chronicles 7:89	1Krón 7:39	nem_all_a_magyarban
+H2617	10:20 [2Sam 10:20]	2Sám 10:2	nem_fej_vers_alak
+H2659	Isaiah 24:33	Ézs 24:23	nem_all_a_magyarban
+H2838	36:38	2Móz 36:37	regi_vers_MT_ben_helyes
+H2881	Ruth 2:24	Ruth 2:14	nem_all_a_magyarban
+H2916	Psalm 40:30	Zsolt 40:3	nem_all_a_magyarban
+H2970	2 Kings 25:33	2Kir 25:23	nem_all_a_magyarban
+H3027	Psalm 32:12	1Móz 32:12	strong_nincs_az_uj_helyen
+H3038	Nehemiah 11:37	Neh 11:17	nem_all_a_magyarban
+H3045	Ecclesiastes 4:17	Préd 10:17	regi_vers_MT_ben_helyes
+H3117	Genesis 32:33	1Móz 31:33	regi_vers_MT_ben_helyes
+H3125	Joel 4:6	Jóel 3:6	regi_vers_MT_ben_helyes
+H3207	Joel 4:3	Jóel 3:3	tobbszor_all_a_szakaszban
+H3318	26:20	2Krón 26:20	nem_all_a_magyarban
+H3318	44	3Móz 25:42	nem_fej_vers_alak
+H3420	Haggai 2:27	Hag 2:17	nem_all_a_magyarban
+H3485	1 Chronicles 12:41	1Krón 12:40	regi_vers_MT_ben_helyes
+H3603	Proverbs 6:36	Péld 6:26	nem_all_a_magyarban
+H3678	2Chron 23:30	2Krón 23:20	nem_all_a_magyarban
+H3789	Jeremiah 31:83	Jer 31:33	nem_all_a_magyarban
+H3810	2 Samuel 17:37	2Sám 17:27	nem_all_a_magyarban
+H3867	Proverbs 22:77	Péld 22:7	nem_all_a_magyarban
+H3915	18	Ézs 38:13	nem_fej_vers_alak
+H3956	Proverbs 25:33	Péld 25:23	nem_all_a_magyarban
+H3956	Proverbs 28:33	Péld 28:23	nem_all_a_magyarban
+H4013	Numbers 32:71	4Móz 32:17	nem_all_a_magyarban
+H411	Deuteronomy 7:72	5Móz 7:22	nem_all_a_magyarban
+H4148	Job 12:28	Jób 12:18	nem_all_a_magyarban
+H4191	7:17	Préd 7:17	nem_all_a_magyarban
+H4261	Joel 4:5	Jóel 3:5	tobbszor_all_a_szakaszban
+H430	19:15	2Kir 19:15	nem_all_a_magyarban
+H4351	Ezekiel 21:35	Ez 21:30	regi_vers_MT_ben_helyes
+H4480	Psalm 68:36	Zsolt 68:32	regi_vers_MT_ben_helyes
+H4591	Jeremiah 10:34	Jer 10:24	nem_all_a_magyarban
+H4603	28:19	2Krón 28:19	nem_all_a_magyarban
+H4803	Ezra 9:33	Ezsd 9:3	nem_all_a_magyarban
+H4846	Job 13:36	Jób 13:26	nem_all_a_magyarban
+H4923	Isaiah 15:16	Ézs 15:6	nem_all_a_magyarban
+H5006	1:4	Ézs 1:4	nem_all_a_magyarban
+H5065	13	5Móz 15:3	nem_fej_vers_alak
+H5071	Ezekiel 46:42	Ez 46:12	nem_all_a_magyarban
+H5090	48:15	Zsolt 48:15	nem_all_a_magyarban
+H5181	Joel 4:11	Jóel 3:11	regi_vers_MT_ben_helyes
+H5186	Psalm 21:42	Zsolt 21:12	nem_all_a_magyarban
+H5221	1 Samuel 7:20	1Sám 17:20	nem_ellenorizheto
+H5221	1Kin 13:17	2Kir 13:17	nem_ellenorizheto
+H5221	Deuteronomy 27:35	Józs 9:18	nem_ellenorizheto
+H5221	Exod 12:2	2Móz 12:12	nem_ellenorizheto
+H5221	Isa 37:26	Ézs 37:36	nem_ellenorizheto
+H5355	Joel 4:19	Jóel 3:19	regi_vers_MT_ben_helyes
+H5384	Genesis 32:33	1Móz 32:32	regi_vers_MT_ben_helyes
+H5411	9:20	Ezsd 8:20	nem_all_a_magyarban
+H5413	Job 3:34	Jób 3:24	nem_all_a_magyarban
+H5422	31:18	Jer 31:28	nem_all_a_magyarban
+H5466	Isaiah 3:28	Ézs 3:24	mt_megfelelo_nem_egyertelmu
+H5542	Hab 4:3	Hab 3:3	nem_all_a_magyarban
+H5542	Hab 83:9	Hab 3:9	nem_all_a_magyarban
+H5650	Isa 69:13	Ézs 65:13	nem_all_a_magyarban
+H5656	2Chron 8:19	2Krón 8:14	nem_all_a_magyarban
+H5712	12:20 [2Chr 12:20]	1Kir 12:20	nem_fej_vers_alak
+H5747	3	Józs 13:31	nem_fej_vers_alak
+H5750	Psalm 146:22	Zsolt 146:2	nem_all_a_magyarban
+H5879	Joshua 15:84	Józs 15:34	nem_all_a_magyarban
+H595	36:28	Ez 36:28	nem_all_a_magyarban
+H6025	Genesis 40:40	1Móz 40:10	nem_all_a_magyarban
+H6030	Eccl 10:19	Préd 10:16	regi_vers_MT_ben_helyes
+H6227	Judges 20:88	Bír 20:38	nem_all_a_magyarban
+H6308	Job 33:34	Jób 33:24	nem_all_a_magyarban
+H6543	Daniel 6:29	Dán 6:28	regi_vers_MT_ben_helyes
+H6659	2Chron 27:11	2Krón 27:1	nem_all_a_magyarban
+H6865	Joel 4:4	Jóel 3:4	regi_vers_MT_ben_helyes
+H7036	Job 10:25	Jób 10:15	nem_all_a_magyarban
+H7043	2 Kings 20:30	2Kir 20:10	nem_all_a_magyarban
+H7101	Isaiah 1:40	Ézs 1:10	nem_all_a_magyarban
+H7101	Isaiah 3:67	Ézs 3:7	mt_megfelelo_nem_egyertelmu
+H7161	Exodus 27:22	2Móz 27:2	nem_all_a_magyarban
+H7195	Ezekiel 22:35	Ez 22:25	nem_all_a_magyarban
+H7233	5:10	Én 5:10	nem_all_a_magyarban
+H7368	18	Jób 22:18	nem_fej_vers_alak
+H7380	1 Chronicles 11:81	1Krón 11:31	nem_all_a_magyarban
+H7429	41:25	Ézs 41:25	nem_all_a_magyarban
+H7430	Leviticus 20:55	3Móz 20:25	nem_all_a_magyarban
+H7442	Zechariah 2:14	Zak 2:10	regi_vers_MT_ben_helyes
+H7615	Joel 4:8	Jóel 3:8	regi_vers_MT_ben_helyes
+H7794	Isaiah 32:30	Ézs 32:20	nem_all_a_magyarban
+H7797	Isa 68:14	Ézs 66:14	nem_all_a_magyarban
+H7826	10:16	Jób 10:16	nem_all_a_magyarban
+H7903	Leviticus 18:33	3Móz 18:23	nem_all_a_magyarban
+H7939	Genesis 30:83	1Móz 30:33	nem_all_a_magyarban
+H7979	Leviticus 24:26	3Móz 24:6	nem_all_a_magyarban
+H7992	15:5	Ézs 15:5	nem_all_a_magyarban
+H8050	Numbers 34:30	4Móz 34:20	nem_all_a_magyarban
+H8064	Hosea 2:23	Hós 2:20	regi_vers_MT_ben_helyes
+H8184	1:11	Jóel 1:11	nem_all_a_magyarban
+H8216	Psalm 136:33	Zsolt 136:23	nem_all_a_magyarban
+H8220	Eccl 10:18	Préd 10:15	regi_vers_MT_ben_helyes
+H8367	Proverbs 26:30	Péld 26:20	nem_all_a_magyarban
+H8393	2Chron 32:38	2Krón 32:28	nem_all_a_magyarban
+H8393	Deuteronomy 16:25	5Móz 16:15	nem_all_a_magyarban
+H8415	42:8	Zsolt 42:8	nem_all_a_magyarban
+H8416	33:1	Zsolt 33:1	azonos
+H8416	51:7	Zsolt 51:17	nem_all_a_magyarban
+H8416	Psalm 35:38	Zsolt 35:28	nem_all_a_magyarban
+H8563	Hosea 12:15	Hós 12:14	tobbszor_all_a_szakaszban
+H8597	4:2	Ézs 4:2	nem_all_a_magyarban
+H8622	2Chron 24:33	2Krón 24:23	nem_all_a_magyarban
+H9005	Isa 143:6	Ézs 43:6	nem_all_a_magyarban
+H995	Job 28:33	Jób 28:23	nem_all_a_magyarban

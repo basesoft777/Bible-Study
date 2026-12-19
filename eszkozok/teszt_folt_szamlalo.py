@@ -280,7 +280,7 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
 
     def test_nulla_hiba_egy_nyitott(self):
         fo, kivett, _ = FS.kivetel_szetvalaszt(FS.ok_bdb_konyvfeloldas(GYOKER), FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'))
-        self.assertEqual((fo, len(kivett)), ([], 279))
+        self.assertEqual((fo, len(kivett)), ([], 201))
         self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
 
@@ -445,6 +445,34 @@ class OcrItteletTeszt(unittest.TestCase):
         self.assertEqual(ki, [])
         self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
         self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
+
+
+class BdbHivatkozasTeszt(unittest.TestCase):
+    """BDB-HIVATKOZAS-STRONG-NINCS: a hivatkozás-kinyerés (szintetikus szöveg) és a mérés a valós adaton."""
+    KONYVEK = {'1Móz', '2Sám', 'Zsolt', 'Ézs'}
+
+    def test_konyves_es_oroklott_hivatkozas(self):
+        h = FS.bdb_hivatkozasok('főnév 1Móz 3:1; 4:2, 5:3 (n t.) és Zsolt 13:8 +', self.KONYVEK)
+        self.assertEqual(h, [('1Móz', 3, 1), ('1Móz', 4, 2), ('1Móz', 5, 3), ('Zsolt', 13, 8)])
+
+    def test_nem_listaelem_nem_hivatkozas(self):
+        # idő (12:30) és szóköz előtti fej:vers könyv nélkül, lista nélkül: nem hivatkozás
+        self.assertEqual(FS.bdb_hivatkozasok('a 12:30 órakor; majd 3:4 történt', self.KONYVEK), [])
+
+    def test_tavoli_konyv_nem_oroklodik(self):
+        self.assertEqual(FS.bdb_hivatkozasok('Ézs 1:1 ' + 'x' * 250 + '; 3:4', self.KONYVEK), [('Ézs', 1, 1)])
+
+    def test_nem_osz_sziglum_megszakitja_az_oroklodest(self):
+        h = FS.bdb_hivatkozasok('2Krón 33:17 (Qor 2:82; 2:94; 2:110) majd 1Móz 3:4; 5:6', self.KONYVEK | {'2Krón'})
+        self.assertEqual(h, [('2Krón', 33, 17), ('1Móz', 3, 4), ('1Móz', 5, 6)])
+
+    def test_tartomany_vege_nem_kulon(self):
+        self.assertEqual(FS.bdb_hivatkozasok('2Sám 14:19-21', self.KONYVEK), [('2Sám', 14, 19)])
+
+    def test_valos_adat_szam_es_bevitel_latszik(self):
+        ki = FS.bdb_hivatkozas_strong_nincs(GYOKER)
+        self.assertGreater(len(ki), 1000)   # figyelmeztető mérés: a nyitott alap
+        self.assertEqual(len(ki), len(set(ki)))
 
 
 if __name__ == '__main__':
