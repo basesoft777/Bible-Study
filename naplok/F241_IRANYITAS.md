@@ -377,6 +377,17 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Kevesebb rögtönzés** (a szerkesztő, 2026-12-19: „Kevesebb improvizáció. hasonló kellene mint a deepseek harness agent teams”): a futtatás egy előre jóváhagyott feladatgráfból menjen (szerepek rögzített modellel és utasítással, lépések függéssel és kész-mércével, egyszeri jóváhagyás), ne az éppen dolgozó orkesztrátor összerakásából. A minta: `.agent-teams/archive/kapu-gyorsitas/team.json`. A megvalósítás módja a szerkesztő elé kerül.
 - **Az orkesztrátor technikai döntései a terv 3. szakaszából:** a merge-sorrend helyett ütközési csoportok (közös táblát író PR-ok egymás után, rebase-zel; a D27 „merge, amint egy PR kész” elve); a K54 bukó módjánál a D31 korlátja érvényes (okonként egy záró kör, utána elfogadott pontosság); a D30 (4) Codex-minta elvetve a D39 („nincs új külső kör”) miatt; az azonosító KI/KU, nem K.
 
+### D41 — az orkesztrátor a terv kapitánya (a szerkesztő, 2026-12-19)
+- **Döntés** (a szerkesztő kérdésére: „Akkor az orkesztrátor session a kapitány?”, az orkesztrátor javaslatára: „Igen, írd be a D41-et”): a jóváhagyott feladatgráfot (a tervtábla 241 KI/KU sorai, D40) az orkesztrátor-session hajtja végre, kapitányként, a DeepSeek-csapat mintájára (D40 „Kevesebb rögtönzés”).
+- **A kapitány dolga:**
+  1. a `/terv-futtat` szerint a szabad lépéseket (minden `fugg` kész) a futtató által kiírt mezőkkel, szó szerint indítja — saját briefet nem ír;
+  2. a kész PR-t beolvasztja, ha a CI zöld és a független ellenőr RENDBEN (DT1127; a körkorlát utáni maradékról ő dönt, a jelentésben indokkal);
+  3. a gazdák technikai kérdésére a terv keretén belül válaszol, a döntést ide vagy a tervtáblába írja (DT920; „Döntés az integrátoron át”, `CLAUDE.md`);
+  4. az `S` lépéseket és minden tartalmi kérdést egy kérdéssel a szerkesztő elé viszi.
+- **Amit a kapitány nem tesz:** új lépést, sorrendet, függést vagy kész-mércét nem vezet be, és nem változtat; ami a tervben nincs, új tétel, a szerkesztő szavával (mint az `IRANY.md`-nél).
+- **Csere:** változatlanul csak a szerkesztő szavára (`CLAUDE.md` „Munkamód” 10.); az utód a tervtáblából (`terv_futtat.py allapot 241`) indul, az átadóba csak a táblában nem álló élő ügy kerül.
+- **Hatály:** a KI0 (tervtábla, futtató) beolvadásától; addig az orkesztrátor a D40 tervét kézzel követi. A kapitányi szerep általános (más szálra is kiterjedő) rögzítése a `MUNKAMENET.md` „Szereposztás” szakaszában külön lépés, a mindig betöltött fájlok szabálya szerint (`CLAUDE.md` „Szabályhiány”).
+
 
 ## Nyitott kérdések
 
