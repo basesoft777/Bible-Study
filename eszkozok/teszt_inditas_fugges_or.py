@@ -45,8 +45,8 @@ class InditasFugges(unittest.TestCase):
         u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: .'))
         self.assertIn('ütközik', u)
 
-    def test_sor_a_szovegkozben_nem_szamit(self):
-        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Lásd a Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem. sort')))
+    def test_szovegkozbeni_hianyos_sor_deny(self):
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Lásd a Függés: main-en kell: semmi sort')))
 
     def test_nem_gazdaindito_at(self):
         self.assertIsNone(ff.feldolgoz(be('Utód: folytasd az átadót.\nFeladat: y')))
@@ -68,6 +68,23 @@ class InditasFugges(unittest.TestCase):
 
     def test_orkesztrator_utod_cim_at(self):
         self.assertIsNone(ff.feldolgoz(be(ALAP, title='Orkesztrátor · indult 2026-12-19 10:00 (előd után)')))
+
+    def test_csomagolt_sorok_at(self):
+        for sor in ('F300: lapjavítás — ' + JO, '`' + JO.strip() + '`', '* ' + JO, '> ' + JO, '- ' + JO):
+            self.assertIsNone(ff.feldolgoz(be(ALAP + sor)), sor)
+
+    def test_csomagolt_helyorzo_deny(self):
+        for sor in ('Függés: main-en kell: `<ág/PR vagy semmi>`; lapot generál: nem; ütközik: nem.',
+                    'Függés: main-en kell: semmi; lapot generál: nem; ütközik: „<ág vagy nem>”.',
+                    'Függés: **main-en kell:** <ág/PR vagy semmi>; lapot generál: nem; ütközik: nem.',
+                    'Függés: main-en kell: …; lapot generál: nem; ütközik: nem.'):
+            self.assertIsNotNone(ff.feldolgoz(be(ALAP + sor)), sor)
+
+    def test_tobb_sor_mindegyike_teljes(self):
+        jo = 'A — ' + JO
+        rossz = 'B — Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
+        self.assertIsNone(ff.feldolgoz(be(ALAP + jo + 'C — ' + JO)))
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + jo + rossz)))
 
     def test_proposal_id_at(self):
         self.assertIsNone(ff.feldolgoz(be(ALAP, proposal_id='task_ab12')))

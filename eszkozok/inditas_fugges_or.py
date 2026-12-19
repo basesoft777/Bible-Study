@@ -22,13 +22,33 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZ = 'mcp__ccd_session__start_session'
 MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
-# a sor eleje: számozás, félkövér jel és az ügynök „<szál címe> — ” előtagja is megengedett
-FUGGES_SOR = re.compile(r'^\s*(?:\d+[.)]\s*)?[*_]*(?:[^;:\n]{0,100}?[—–-]\s*)?[*_]*Függés\s*:', re.IGNORECASE)
+# a `Függés:` jelzőtől a sor végéig tart a tartalom; a sor előtagja (számozás, felsorolásjel, backtick, „<szál> — ”) tetszőleges
+FUGGES_JELZO = re.compile(r'Függés\s*:', re.IGNORECASE)
+JELOLO = '`*_„"”“\'’ \t'  # az érték körüli jelölők, a vizsgálat előtt levágva
 TAGOK = (
-    ('main-en kell:', re.compile(r'main-en\s+kell\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE)),
-    ('lapot generál: igen/nem', re.compile(r'lapot\s+generál\s*:\s*(igen|nem)\b(?!\s*/)', re.IGNORECASE)),
-    ('ütközik:', re.compile(r'ütközik\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE)),
+    ('main-en kell:', re.compile(r'main-en\s+kell\s*:\**\s*([^;]*)', re.IGNORECASE)),
+    ('lapot generál: igen/nem', re.compile(r'lapot\s+generál\s*:\**\s*([^;]*)', re.IGNORECASE)),
+    ('ütközik:', re.compile(r'ütközik\s*:\**\s*([^;]*)', re.IGNORECASE)),
 )
+
+
+def tag_rendben(nev, ertek):
+    ertek = ertek.strip().strip(JELOLO).rstrip('.').strip(JELOLO)
+    if not ertek or '<' in ertek or '>' in ertek or ertek.startswith(('…', '...')):
+        return False
+    if nev.startswith('lapot'):
+        return ertek.lower() in ('igen', 'nem')
+    return True
+
+
+def sor_hianyzo(tartalom):
+    """A hiányzó vagy kitöltetlen tagok nevei egy `Függés:` sor tartalmából."""
+    hianyzo = []
+    for nev, re_ in TAGOK:
+        m = re_.search(tartalom)
+        if not (m and tag_rendben(nev, m.group(1))):
+            hianyzo.append(nev)
+    return hianyzo
 
 
 CIM_KIVETEL = re.compile(r'^\s*orkesztrátor', re.IGNORECASE)  # csere-utód: nincs mit függés szerint sorrendezni
@@ -45,14 +65,17 @@ def vizsgal(prompt):
     """None, ha rendben; egyébként a magyar elutasító üzenet."""
     if not gazdaindito(prompt):
         return None
-    sorok = [s for s in prompt.splitlines() if FUGGES_SOR.match(s)]
+    sorok = [s[m.end():] for s in prompt.splitlines() for m in [FUGGES_JELZO.search(s)] if m]
     if not sorok:
         hiba = 'hiányzik a `Függés:` sor'
     else:
-        hianyzo = [nev for nev, re_ in TAGOK if not any(re_.search(s) for s in sorok)]
+        # minden `Függés:` sornak teljesnek kell lennie: egy kitöltetlen sor nem fedhető egy kitöltött mellett
+        hianyzo = []
+        for t in sorok:
+            hianyzo += [n for n in sor_hianyzo(t) if n not in hianyzo]
         if not hianyzo:
             return None
-        hiba = 'a `Függés:` sorból hiányzik vagy üres: %s' % ', '.join(hianyzo)
+        hiba = 'a `Függés:` sorból hiányzik vagy kitöltetlen: %s' % ', '.join(hianyzo)
     return ('A gazdaindító prompt nem felel meg a szabálynak (.claude/commands/gazda-indit.md 5. pont): %s. '
             'Teendő: futtasd az `inditas-tervezo` ügynököt az induló szálakra (egy hívás), a sorrendet kérdezd meg a szerkesztőtől, '
             'ha main-függés vagy lapgenerálás áll; a prompt a 4. (Munkafa) pont után tartalmazza: „%s”; és hívd újra.' % (hiba, MINTA))
