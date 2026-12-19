@@ -475,5 +475,80 @@ class BdbHivatkozasTeszt(unittest.TestCase):
         self.assertEqual(len(ki), len(set(ki)))
 
 
+class KaroliTeljesTeszt(unittest.TestCase):
+    def test_tovalto_igazolas_es_atfedes(self):
+        """A mért fa igazol, a részben megmaradt rag is találat, az átfedés egy sor."""
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as gy:
+            kod = os.path.join(gy, 'eszkozok', 'szoto')
+            adat = os.path.join(gy, 'adat', 'szoto')
+            os.makedirs(kod)
+            os.makedirs(adat)
+            shutil.copyfile(os.path.join(ESZKOZOK, 'szoto', 'hibrid.py'), os.path.join(kod, 'hibrid.py'))
+            with open(os.path.join(adat, 'karoli_lexikon.tsv'), 'w', encoding='utf-8') as f:
+                f.write('alak\tkisbetus\tnagy_belul\tnagy_kezdo\nvétek\t1\t0\t0\nbarom\t3\t0\t0\n')
+            with open(os.path.join(adat, 'karoli_szotari_alak.tsv'), 'w', encoding='utf-8') as f:
+                f.write('alak\tszotari_alak\nvétkében\tvétke\nBarmainknak\tbarmaink\n'
+                        'barmoknak\tbarmoknak\ntitka\ttitka\ntorkában\ttorka\n'
+                        'vétkezett\tvétkezik\nvétket\tvétek\nkarját\tkarja\n')
+            self.assertEqual(FS.ok_karoli_szotari_alak(gy, teljes=True),
+                             ['vétkében → vétke (… → vétek)', 'Barmainknak → barmaink (… → barom)',
+                              'barmoknak → barmoknak (… → barom)', 'torkában → torka (… → torok)'])
+
+    def test_teljes_soronkent_egyszer(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as gy:
+            kod = os.path.join(gy, 'eszkozok', 'szoto')
+            adat = os.path.join(gy, 'adat', 'szoto')
+            os.makedirs(kod)
+            os.makedirs(adat)
+            shutil.copyfile(os.path.join(ESZKOZOK, 'szoto', 'hibrid.py'), os.path.join(kod, 'hibrid.py'))
+            with open(os.path.join(adat, 'karoli_szotari_alak.tsv'), 'w', encoding='utf-8') as f:
+                f.write('# próba\nalak\tszotari_alak\nUtazásban\tutazásban\nutazásban\tutazásban\n'
+                        'annak\tannak\nembereknek\tember\nfélelmében\tfélelmében\nfejedelmi\tfejedelmi\n')
+            self.assertEqual(FS.ok_karoli_szotari_alak(gy, teljes=True),
+                             ['Utazásban → utazásban', 'utazásban → utazásban', 'félelmében → félelmében (… → félelem)'])
+
+
+
+class KaroliParadigmaSzukitesTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from szoto import hibrid
+        cls.h = hibrid
+        cls.h.valtozat('CK')
+
+    def test_igei_ragozas(self):
+        for a, t in (('neveljenek', 'nevel'), ('Visszahoztad', 'visszahoz'),
+                     ('elnyelék', 'elnyel'), ('elhozván', 'elhoz'), ('mívelt', 'mível')):
+            with self.subTest(a=a):
+                self.assertTrue(FS.karoli_szotari_paradigma(self.h, a, t))
+
+    def test_nevszo_tovehez_tartozo_veg(self):
+        for a, t in (('énekekkel', 'ének'), ('szövétnekeivel', 'szövétnek')):
+            with self.subTest(a=a):
+                self.assertTrue(FS.karoli_szotari_paradigma(self.h, a, t))
+
+    def test_hatarozoszoi_szerkezet(self):
+        for a in ('Azonban', 'eközben', 'máskülönben', 'azonnal'):
+            with self.subTest(a=a):
+                self.assertTrue(FS.karoli_szotari_paradigma(self.h, a, a.lower()))
+
+    def test_megmaradt_igei_rag_nem_kizaras(self):
+        for a in ('nevelnek', 'hoznak'):
+            with self.subTest(a=a):
+                self.assertFalse(FS.karoli_szotari_paradigma(self.h, a, a))
+
+    def test_valodi_nevszo_es_nevrag_megmarad(self):
+        for a in ('dűlőfélben', 'Beth-Markabótban', 'bűbájaival', 'Hadrielnek'):
+            with self.subTest(a=a):
+                self.assertFalse(FS.karoli_szotari_paradigma(self.h, a, a))
+
+    def test_igei_alakpar_kapcsolata_kell(self):
+        self.assertFalse(FS.karoli_szotari_paradigma(self.h, 'hozományban', 'hoz'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
