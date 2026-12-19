@@ -341,6 +341,14 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A kiadási út** (friss lapok, kettős átolvasás, #1267, #1269, ANTROP nulláról, K57, C5) a reset óta sem indult; az indítása a szerkesztő szava.
 - Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-19.md` (ág `claude/f241-orkesztrator-atado-1219`).
 
+### D38 — a kiadási út indul a bevitellel párhuzamosan; a gépsor rövid sávja előre (az új orkesztrátor, local_9a80bda5, átvezetése, 2026-12-19)
+- **A kiadási út** (a szerkesztő, 2026-12-19, a kérdésre „Induljon most a kiadási út a bevitellel párhuzamosan?”: „Igen, induljon”): a D34–D35 reset utáni köre indul. Három gazda:
+  - HAMART-001 + ISTENTISZT-001 (VPS, `claude/f241-kiadas-hamart-ist`, Opus high): friss lap, a generátoroldali ellenőrzőlista, kettős átolvasás (Opus + Codex), hibacsaládok forrással igazolva; csak napló-PR, a javítás okonként külön kör (D20);
+  - #1267 és #1269 befejezése (VPS): merge origin/main, újramérés, teljes kapu (D34 „Parkoló PR-ok”);
+  - ANTROP-001 nulláról (helyi gép, `claude/f241-antrop-nullarol`, Opus high): az első kör az adat (hét lépés, jelöltek, gerinc, B38/B39) és az érvvázlat bírálata; a határ és a negatív kritérium a szerkesztőé (DT938).
+  Az app egyszerre öt dolgozó sessiont enged: ami nem fér be, szabad helyen indul.
+- **A gépsor rövid sávja előre** (a szerkesztő, 2026-12-19, a kérdésre „nem kellene hogy legalább a gépsor változások neolvadjanak?” adott válasz után, a kérdésre „Hozza előre a kapuk-gazda a gépsor rövid sávját külön PR-ban?”: „Igen, hozza előre”): a mentett külső változásból (`D:\Claude\kulso_mentes_2026-12-19\fo_munkafa_eszkozok.diff`) csak a `gepsor.py` és a `teszt_gepsor.py` (`--rovid` sáv) a kapuk-gazda külön PR-jában, a két kapu után, független ellenőrrel; a merge soron kívül, elsőként. A sáv alapból zárva (`rovid_helyek` = 0); a VPS-en a bekapcsolás a merge után az orkesztrátoré. Ok: a kiadási út és a bevitel lapgen-osztályú futásai a VPS-en egy sorban állnak, és a rövid kapu a hosszú futás mögött vár.
+
 
 ## Nyitott kérdések
 
