@@ -488,8 +488,8 @@ def main():
               'brief-fejléc-változás: csak az E18 érintett (a csomag-, adat- és tesztlépések kimaradnak)')
     ellenoriz(P.erintett_lepesek([('M', 'FELADATOK.md'), ('M', 'FELADATTERKEP.html'), ('M', 'feladatterkep.json')])[0] == {P.L_E18},
               'a feladatkövető generált fájljai: csak az E18 érintett')
-    ellenoriz(P.erintett_lepesek([('M', 'naplok/F223_jelentes.md'), ('A', 'dontesek/uj/x.md'), ('M', '.claude/commands/kovetkezo.md')])[0] == set(),
-              'csak .md napló/döntés/parancs: egyik kihagyható lépés sem érintett')
+    ellenoriz(P.erintett_lepesek([('M', 'naplok/F223_jelentes.md'), ('A', 'dontesek/uj/x.md'), ('M', '.claude/commands/kovetkezo.md')])[0] == {P.L_E18},
+              'csak .md napló/döntés/parancs: csak az E18 érintett (a feladatkövető olvassa őket)')
     ellenoriz(P.erintett_lepesek([('M', 'eszkozok/x.py')])[0] == mind, 'ismeretlen kódfájl: minden lépés érintett (biztonságos irány)')
     ellenoriz(P.erintett_lepesek([('M', '.github/workflows/ellenorzes.yml')])[0] == mind, 'workflow-változás: minden lépés érintett')
     adat = P.erintett_lepesek([('M', 'adat/elofordulasok.tsv')])[0]
@@ -498,10 +498,10 @@ def main():
     for ismeretlen in ('valami.xyz', 'naplok/szkript.py', 'naplok/adat.tsv', '.claude/settings.json', 'uj_konyvtar/x.md'):
         ek, ok = P.erintett_lepesek([('M', 'F223_RESZLEGES_KAPU_BRIEF.md'), ('M', ismeretlen)])
         ellenoriz(ek is None and ismeretlen in ok, 'ismeretlen fájl (%s): teljes kapu' % ismeretlen)
-    ellenoriz(P.erintett_lepesek([('M', 'IRANY.md')]) == (set(), ''), 'az IRANY.md ismert dokumentum: nem kér teljes kaput')
+    ellenoriz(P.erintett_lepesek([('M', 'IRANY.md')]) == ({P.L_E18}, ''), 'az IRANY.md ismert dokumentum: nem kér teljes kaput (csak E18)')
     for st in ('D', 'R', 'T', 'C'):
         ellenoriz(P.erintett_lepesek([(st, 'naplok/x.md')])[0] is None, 'a(z) %s státuszú változás: teljes kapu' % st)
-    ellenoriz(P.fajl_lepesei('naplok\\x.md') == frozenset(), 'a Windows-útvonal perjelre normalizálódik')
+    ellenoriz(P.fajl_lepesei('naplok\\x.md') == frozenset({P.L_E18}), 'a Windows-útvonal perjelre normalizálódik')
 
     # 10a1. F290 (a push előtti kapu gyorsítása): az `eszkozok/*.py` kód import-bizonyítású lépésleképezése.
     # A saját szkript/teszt (és a rá tranzitívan hivatkozó kód) az érintő; az E2–E39 diff-hatókörű szabályai a teljes
@@ -536,8 +536,6 @@ def main():
     for t in ('adat/olvasoi_nevtabla.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv', 'adat/kovetelmenyek.tsv'):
         ellenoriz(P.erintett_lepesek([('M', t)])[0] == set(P.LEPES_AZON),
                   'az adat-/forrásréteg (%s) minden lépést érint (az osztálykapu és az E18 is olvas innen)' % t)
-        ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, lambda a, b, t=t: [('M', t)]) == set(P.LEPES_AZON),
-                  'a teljes kapu adat-diffen (%s) nem szűkít' % t)
     ellenoriz(P.fajl_lepesei('eszkozok/lapgen/szamitas/x.py') == frozenset(P.LEPES_AZON), 'nem létező kódfájl: minden lépés')
     ellenoriz(P.fajl_lepesei('eszkozok\\ellenoriz.py') == P.fajl_lepesei('eszkozok/ellenoriz.py'), 'a Windows-útvonalú kódfájl is ugyanazt éri')
     # a gráfépítés hibájánál is a biztonságos irány (a _kod_adj None) — a leképezés soha nem szűkít üresre
@@ -572,10 +570,10 @@ def main():
     vegyes = {l: 'a' * 40 for l in P.LEPES_AZON}
     del vegyes[P.L_E1]
     f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, vf([('M', 'naplok/x.md')]))
-    ellenoriz(f_ == {P.L_E1}, 'csak a jegyzés nélküli lépés fut, ha a változás egyiket sem érinti')
+    ellenoriz(f_ == {P.L_E1, P.L_E18}, 'a jegyzés nélküli lépés és a naplót olvasó E18 fut, a többi nem')
     # az ág alapja a viszonyítási pont, ha nincs zöld jegyzés
     f_, ok = P.lepesek_futtatasa({}, 'f' * 40, vf([('M', 'naplok/x.md')]), alap='e' * 40)
-    ellenoriz(f_ == set(), 'zöld jegyzés nélkül, alap megadva, csak naplok/*.md változott: egyetlen lépés sem fut')
+    ellenoriz(f_ == {P.L_E18}, 'zöld jegyzés nélkül, alap megadva, csak naplok/*.md változott: csak az E18 fut')
     f_, ok = P.lepesek_futtatasa({}, 'f' * 40, vf([('M', 'naplok/x.md'), ('M', 'ismeretlen.dat')]), alap='e' * 40)
     ellenoriz(f_ == mind, 'zöld jegyzés nélkül, alap megadva, ismeretlen fájl: minden lépés fut')
     f_, _ = P.lepesek_futtatasa({}, 'f' * 40, vf(None), alap='e' * 40)
@@ -585,40 +583,14 @@ def main():
     f_, _ = P.lepesek_futtatasa({}, 'f' * 40, vf(None), alap='f' * 40)
     ellenoriz(f_ == set(), 'zöld jegyzés nélkül, alap == fej: semmi sem fut')
     f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, vf([('M', 'naplok/x.md')]), alap='e' * 40)
-    ellenoriz(f_ == set(), 'vegyes: a jegyzett lépés a jegyzéstől, a többi az alaptól mér; egyik sem érintett')
+    ellenoriz(f_ == {P.L_E18}, 'vegyes: a jegyzett lépés a jegyzéstől, a többi az alaptól mér; csak az E18 érintett')
     f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, lambda h, f: [('M', 'naplok/x.md')] if h == 'e' * 40 else [('M', 'F1_X_BRIEF.md')], alap='e' * 40)
     ellenoriz(f_ == {P.L_E18}, 'vegyes: a jegyzés nélküli E1 az alaptól (nem érintett), a jegyzettek a jegyzéstől mérnek (E18)')
 
-    # 10c2. F291 (t4): a TELJES kapu tartalom-alapú szűkítése (a szerkezeti főok elzárása) — ugyanaz a bizonyított
-    # leképezés, mint a részleges módé: a lépés a jegyzett feje óta (jegyzés nélkül: az ág alapja óta) érintő fájl
-    # változásán fut. A CI változatlanul teljes; ez csak a helyi kaput rövidíti. A zöld jegyzés csak tiszta fán, zöld
-    # teljes futás után keletkezik, a bukott lépésé törlődik (zold_jegyez), ezért a kihagyás a zöld eredményt nem gyengíti.
-    mind_t = frozenset(P.LEPES_AZON)
-    # üres zöld jegyzés, az ág alapja óta csak dokumentum (a 16 „üres diff mégis teljes kapu” futás esete): egyik
-    # kihagyható lépés sem fut; az ág alapja óta ismeretlen fájl: minden lépés fut (a biztonságos irány)
-    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, vf([('M', 'naplok/x.md')])) == set(),
-              'teljes: üres jegyzés, ág alapja óta dokumentum: egyik kihagyható lépés sem fut')
-    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, vf([('M', 'naplok/x.md'), ('M', 'ismeretlen.dat')])) == mind_t,
-              'teljes: üres jegyzés, ág alapja óta ismeretlen fájl: minden lépés fut')
-    # zöld jegyzés óta csak dokumentum/brief változott: a teljes kapu sem futtatja újra a kihagyható lépéseket
-    ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None,
-                               lambda a, b: [('M', 'naplok/x.md'), ('M', 'F291_X_BRIEF.md')]) == {P.L_E18},
-              'teljes: a jegyzett fej óta csak napló és brief: csak az E18 fut')
-    # a jegyzett fej óta egy adatfájl változott: minden lépés fut (az adat-/forrásréteg leképezése a biztonságos irány)
-    fut_t, _ = P.lepesek_futtatasa({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, vf([('M', 'adat/elofordulasok.tsv')]))
-    ellenoriz(fut_t == mind, 'teljes: a jegyzett fej óta adatváltozás: minden lépés fut')
-    # olvashatatlan diff a jegyzett fej óta: a teljes kapu is minden lépést futtat
-    ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None, vf(None)) == mind_t,
-              'teljes: olvashatatlan diff a jegyzett fej óta: minden lépés fut')
-    # egyedi --alap: zöld jegyzés nélkül minden lépés fut (a main hibája nem ezen az ágon derül ki, a CI az irányadó)
-    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, 'E1', vf([('M', 'naplok/x.md')])) == mind_t,
-              'teljes: egyedi --alap, zöld jegyzés nélkül: minden lépés fut')
-    # vegyes jegyzés: a jegyzés nélküli lépés az ág alapjától, a jegyzettek a jegyzéstől mérnek (a CI-vel azonos irány)
-    vegyes_t = {l: 'a' * 40 for l in P.LEPES_AZON}
-    del vegyes_t[P.L_E1]
-    ellenoriz(P.teljes_lepesek(vegyes_t, 'b' * 40, 'e' * 40, None,
-                               lambda h, f: [('M', 'naplok/x.md')] if h == 'e' * 40 else [('M', 'F1_X_BRIEF.md')]) == {P.L_E18},
-              'teljes: vegyes jegyzés, brief az ág alapja óta: csak az E18 fut')
+    # 10c2. a dokumentumok az E18-at érintik (a `feladatok.py` olvassa őket; a független ellenőr lelete)
+    for d in ('MUNKATERV.md', 'naplok/F255_javaslat.md', 'DONTESEK.md', 'NYITOTT_FELADATOK.md', 'dontesek/uj/claude-x.md',
+              'nyitott/uj/claude-x.md'):
+        ellenoriz(P.L_E18 in P.erintett_lepesek([('M', d)])[0], 'a(z) %s az E18-at érinti' % d)
 
     # 10d. a zöld jegyzés: kör-oda-vissza, hibás/más verziójú fájl érvénytelen
     import tempfile

@@ -217,20 +217,22 @@ RESZLEGES_LEKEPEZES = [
     # adat és generált/forrás réteg: minden lépés (F290 javítóköre). A korábbi szűkebb lista (E1, E38-E39, kinyerő,
     # kapu-tesztek) nem volt teljes: az E18 (`feladatok.py`: `adat/kovetelmenyek.tsv`, `adat/datasetek.tsv`) és az
     # osztálykapu (`adat/olvasoi_nevtabla.tsv`, `konkordancia/Konyv_normalizalo_tabla.tsv`, a `lapgen` modulokon át
-    # további táblák) is olvas innen; a teljes kapu (F291) ezért itt nem szűkít.
+    # további táblák) is olvas innen.
     ('adat- és forrásrétegek', r'^' + _ADAT_KONYVTAR + r'/', _MIND),
     # döntés- és nyitott-tétel-nyilvántartás: az ellenoriz.py hivatkozás-szabályai olvassák
-    ('nyilvántartások', r'^(?:DONTESEK|NYITOTT_FELADATOK)\.md$', frozenset({L_E1})),
+    # (az E18 is: a `feladatok.py` döntés- és nyitott-azonosító ellenőrzése)
+    ('nyilvántartások', r'^(?:DONTESEK|NYITOTT_FELADATOK)\.md$', frozenset({L_E1, L_E18})),
     # brieffejlécek, a feladatkövető generált blokkja és térképe (E18: a PR a generált fájlt nem módosíthatja)
     ('briefek', r'^(?:F\d+_[\w]+_BRIEF|FELADATOK)\.md$|^(?:FELADATTERKEP\.html|feladatterkep\.json)$',
      frozenset({L_E18})),
     # a feladatkövető a kontextus-olvasási fájlok méretét/szintjét is méri (feladatok.py KONTEXTUS_OLVAS, SZINT_KONNYITETT_FAJL)
     ('szabályfájlok', r'^(?:CLAUDE|CSAPDAK|MUNKAMENET|BRIEF_SABLON)\.md$', frozenset({L_E18})),
-    # csak olvasott/emberi dokumentumok: egyetlen kihagyható lépés sem függ tőlük (csak .md; a naplok/ alatti .py/.tsv/.txt
-    # fájlt kód tölti be, az ismeretlen: teljes kapu)
+    # dokumentumok: az E18 (`feladatok.py ellenoriz`) olvassa őket -- a naplok/ .md-jeit (javaslat-mutató), a dontesek/uj és
+    # nyitott/uj helyőrzőit, a MUNKATERV.md terv-mutatóit --, más kihagyható lépés nem (csak .md; a naplok/ alatti
+    # .py/.tsv/.txt fájlt kód tölti be, az ismeretlen: teljes kapu)
     ('naplók, PR-onkénti tételek, parancsok', r'^(?:naplok|dontesek|nyitott|beerkezo|archivum|\.claude/commands|\.claude/agents)/.*\.md$',
-     frozenset()),
-    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset()),
+     frozenset({L_E18})),
+    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset({L_E18})),
     # F276: a sablontábla és az ismert-lista: az osztálykapu (az `eszkozok/` .py kódot az import-bizonyítás térképezi, l. lent)
     ('sablontábla és ismert-lista', r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$', frozenset({L_OSZTALY})),
 ]
@@ -990,17 +992,6 @@ def lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_git, lekepezes=None, a
     return set(futo), futo
 
 
-def teljes_lepesek(zold, fej, ag_alap, egyedi_alap, valtozasok_fn=valtozasok_git):
-    """F291 (t4, a szerkezeti főok elzárása): a teljes (nem --reszleges/--gyors) kapuban futó kihagyható lépések.
-
-    Ugyanaz a tartalom-alapú döntés, mint a részleges módé (`lepesek_futtatasa`): a lépés fut, ha a zöld jegyzése
-    óta (jegyzés nélkül: az ág alapja óta) érintő fájl változott. Egyedi `--alap`-nál zöld jegyzés nélkül minden
-    lépés fut (a main hibája így a CI teljes futásán derül ki). Az üres halmaz nem gyengíti a kaput: az E2-E39,
-    a CI-egyezés és a saját feltételű lépések (lapgen-tesztsor, olvasó, helyszám) nem ezen a halmazon mennek."""
-    return lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_fn,
-                             alap=ag_alap if not egyedi_alap else None)[0]
-
-
 def git(*args):
     r = subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, encoding='utf-8')
     return r.returncode, r.stdout.strip(), r.stderr.strip()
@@ -1382,22 +1373,13 @@ def kapu(args):
     global TMP_KONYVTAR
     tmp = TMP_KONYVTAR = ideiglenes_konyvtar()
 
-    # F223: mely kihagyható lépések futnak (teljes mód: F291 szerint a zöld jegyzés tartalmáról; különben mind)
+    # F223: mely kihagyható lépések futnak (teljes mód: mind)
     zold_ut = zold_utvonal()
     zold = zold_beolvas(zold_ut) if zold_ut else {}
     futo = set(LEPES_AZON)
-    # F291 (t4, a szerkezeti főok elzárása): a teljes kapu is a zöld jegyzés tartalmáról szűkít. A jegyzés kulcsa a
-    # lépésenkénti fej-sha (a ténylegesen olvasott bemenetekhez tartozó pont); az a lépés kihagyható, amelynek jegyzett
-    # feje óta (jegyzés nélkül: az ág alapja óta) egyetlen, a lépés mintájára illeszkedő fájl sem változott. A
-    # `--lepes`-hez hasonló célszűkítés ez, de a biztonságos irány tart: minden a lépés eredményét (bizonyíthatóan)
-    # érintő változás, a jegyzés/diff olvashatatlansága, az ismeretlen fájl és az A/M-től eltérő állapot továbbra is
-    # futtatja a lépést. A CI továbbra is a teljes futás; ez csak a helyi kaput rövidíti. Nem push előtti feloldás: a
-    # zöld jegyzés csak tiszta fán, Green-teljes futás után jön létre, a bukott lépés jegyzése mindig törlődik.
-    if not args.gyors and not args.reszleges:
-        futo = teljes_lepesek(zold, fej, ag_alap, args.alap)
-        if len(futo) < len(LEPES_AZON):
-            print('push_elott: teljes kapu, kihagyva (a zöld jegyzés óta nem változott a lépés bemenete): %s'
-                  % ', '.join(l for l in LEPES_AZON if l not in futo))
+    # (Az F291 -- a teljes kapu szűkítése a részleges mód leképezésével -- a független ellenőrzésen nem állt meg: a leképezés
+    # több lépés valódi bemenetét nem fedte (az E18 és az osztálykapu adattáblái, a naplók), ezért a teljes kapu minden
+    # kihagyható lépést futtat; F241-D35.)
     if args.gyors:
         futo = gyors_lepesek(fajlok) | {L_TESZT_SZABALY, L_TESZT_KAPU}   # a tesztfájlok egyenként szűrve (gyors_tesztek)
         teszt_szuro = set(gyors_tesztek(fajlok))

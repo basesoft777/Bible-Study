@@ -1051,6 +1051,13 @@ class ElavultTeszt(unittest.TestCase):
             self.assertTrue(any('elavult FUTÓ jegy' in u and 'régi futás' in u for u in self.uzenetek), self.uzenetek)
             self.assertIn('00000000000000000001_1_aa.jegy', gepsor.jegyek(self.kv))   # a régi jegy érintetlen
 
+    def test_futo_elavult_rovid_jegyrol_is_jelez(self):
+        self._jegy('00000000000000000001_1_aa.rovid', pid=os.getpid(), indulas=None, kizarolagos=False, futtat=True,
+                   rovid=True, rovid_helyek=1, munkakonyvtar=os.getcwd(), leiras='régi rövid futás')
+        with self._futtat_sor(ag='', helyek=2) as s:
+            self.assertTrue(any('elavult FUTÓ jegy' in u and 'régi rövid futás' in u for u in self.uzenetek), self.uzenetek)
+            self.assertIn('00000000000000000001_1_aa.rovid', gepsor.jegyek(self.kv, gepsor.ROVID_UTOTAG))   # érintetlen
+
     def test_futtat_kilepesi_kod_elavultnal_3(self):
         self.assertEqual(gepsor.ELAVULT_KOD, 3)
         env = dict(os.environ, PARDES_ZAR_KONYVTAR=self.tmp)
