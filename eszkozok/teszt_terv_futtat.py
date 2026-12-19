@@ -23,14 +23,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modell_szerep_or as MSZ  # noqa: E402
 import session_cim_or as CIM  # noqa: E402
 import terv_futtat as T  # noqa: E402
+import inditas_fugges_or as H  # noqa: E402
 
 FEJ = '\t'.join(T.OSZLOPOK)
-# A másik ágon készülő hook regexei (a megbízás szerint szó szerint)
-SOR_MINTA = re.compile(r'^\s*(?:\d+[.)]\s*)?[*_]*(?:[^;:\n]{0,100}?[—–-]\s*)?[*_]*Függés\s*:', re.IGNORECASE)
-TAG_MINTAK = (re.compile(r'main-en\s+kell\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE),
-              re.compile(r'lapot\s+generál\s*:\s*(igen|nem)\b(?!\s*/)', re.IGNORECASE),
-              re.compile(r'ütközik\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE))
-
 
 def sor(lepes, leiras='Egy lépés. Második mondat.', allapot='nyitott', hiv='', sorrend='', fugg='', merce='mérce', szerep='gazda', szal='241'):
     return '\t'.join([szal, lepes, leiras, allapot, hiv, sorrend, fugg, merce, szerep])
@@ -304,7 +299,7 @@ class KimenetTeszt(Alap):
         self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-5 — '))
         self.assertTrue(p[2].startswith('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: local_x.'))
         self.assertIn('új worktree a D: alatt, origin/main-ről: git worktree add -b claude/f241-k3 "D:\\Claude\\Bible-Study\\f241-k3" origin/main', p[3])
-        self.assertTrue(p[4].startswith('Függés:'))
+        self.assertTrue(p[4].startswith('241 K3 — Függés: main-en kell:'))
         self.assertTrue(p[5].startswith('Feladat: Harmadik lépés. Kész-mérce: '))
         self.assertIn('naplok/F241_KIADASI_TERV_2026-12-19.md, „K3” pont.', p[5])
         self.assertEqual(p[6], 'Szerződés (gazda):')
@@ -319,38 +314,59 @@ class KimenetTeszt(Alap):
         f, m = self.mezok([sor('K1', hiv='D40; ág claude/mar-van-ag; x')], 'K1')
         self.assertIn('meglévő ág claude/mar-van-ag; a worktree-t a git worktree list mutatja', m['prompt'])
 
-    def test_fuggeskor_regexek_jo_pelda(self):
+    def test_fuggeskor_a_beolvadt_hookon_atmegy(self):
         h = Hamis(prok={9: {'state': 'MERGED'}, 3: {'state': 'OPEN'}})
         f, m = self.mezok([
             sor('K1', allapot='kesz', hiv='PR #9'),
             sor('K2', hiv='PR #3', merce='x · ütközési csoport: T'),
             sor('K3', fugg='K1', merce='lapgen: igen · ütközési csoport: T'),
         ], 'K3', h)
-        fsor = [x for x in m['prompt'].split('\n') if x.startswith('Függés')][0]
-        self.assertRegex(fsor, SOR_MINTA)
-        for rx in TAG_MINTAK:
-            self.assertRegex(fsor, rx)
-        self.assertIn('main-en kell: K1 kész (PR #9)', fsor)
+        fsor = [x for x in m['prompt'].split('\n') if 'Függés:' in x][0]
+        self.assertTrue(fsor.startswith('241 K3 — Függés: main-en kell: K1 kész (PR #9)'), fsor)
         self.assertIn('lapot generál: igen;', fsor)
         self.assertIn('ütközik: T-csoport: K2 (fut, PR #3).', fsor)
+        self.assertIsNone(H.vizsgal(m['prompt'], f.gyoker))
 
-    def test_fuggeskor_semmi_es_nem_is_illeszkedik(self):
+    def test_fuggeskor_semmi_atmegy_a_hookon(self):
         f, m = self.mezok([sor('K1')], 'K1')
-        fsor = [x for x in m['prompt'].split('\n') if x.startswith('Függés')][0]
+        fsor = [x for x in m['prompt'].split('\n') if 'Függés:' in x][0]
         self.assertIn('main-en kell: semmi;', fsor)
-        self.assertIn('lapot generál: nem;', fsor)
         self.assertIn('ütközik: nem.', fsor)
-        self.assertRegex(fsor, SOR_MINTA)
-        for rx in TAG_MINTAK:
-            self.assertRegex(fsor, rx)
+        self.assertIsNone(H.vizsgal(m['prompt'], f.gyoker))
 
-    def test_regex_erzekeny_rossz_peldara(self):
-        # a teszt bizonyítja, hogy a regex nem illeszkedik a hibás alakokra: így a jó példa állítása értelmes
-        rossz = 'Függés: 241 K1 (adat/terv_lepesek.tsv); main-en kell: ; lapot generál: nem; ütközik: nem.'
-        self.assertIsNone(TAG_MINTAK[0].search(rossz))
-        self.assertIsNone(TAG_MINTAK[1].search('lapot generál: igen / nem'))
-        self.assertIsNone(TAG_MINTAK[2].search('ütközik: <semmi>'))
-        self.assertIsNone(SOR_MINTA.search('A Függés itt nem sor eleje'))
+    def test_a_hook_elutasitja_a_rossz_peldat(self):
+        # a teszt érzékeny: üres main-en kell, nem létező, kész és nem teljesült függésű lépés elutasítva
+        f, m = self.mezok([sor('K1')], 'K1')
+        alap = m['prompt']
+        self.assertIsNotNone(H.vizsgal(alap.replace('main-en kell: semmi', 'main-en kell: '), f.gyoker))
+        self.assertIn('nem létezik', H.vizsgal(alap.replace('241 K1 —', '241 K9 —'), f.gyoker))
+        f2, _ = self.fut([sor('K1', allapot='kesz', hiv='PR #1'), sor('K2', fugg='K1'), sor('K3', fugg='K2')])
+        self.assertIn('kész vagy elvetett', H.vizsgal(alap.replace('241 K1 —', '241 K1 —'), f2.gyoker))
+        self.assertIn('nem teljesült: K2', H.vizsgal(alap.replace('241 K1 —', '241 K3 —'), f2.gyoker))
+        jo = alap.replace('241 K1 —', '241 K3 —').replace('main-en kell: semmi', 'main-en kell: K2 kész (PR #5 MERGED)')
+        self.assertIsNone(H.vizsgal(jo, f2.gyoker))
+        # hivatkozás nélküli sor marad a régi szabály szerint
+        self.assertIsNone(H.vizsgal(alap.replace('241 K1 — ', ''), f.gyoker))
+
+    def test_keszenleti_inditas(self):
+        h = Hamis(prok={1: {'state': 'OPEN'}})
+        f, _ = self.fut([sor('K1', hiv='PR #1'), sor('K2', fugg='K1'), sor('K3', fugg='K2'), sor('K4', fugg='K1', szerep='szerkesztő')], h)
+        self.assertEqual([s['lepes'] for s in f.keszenleti()], ['K2'])   # K3 két láncszem, K4 szerkesztői
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None, keszenlet=True)
+        p = mezok[0]['mezok']['prompt'].split('\n')
+        self.assertEqual(p[-1], 'Várj a kapitány jelére; addig csak olvasol.')
+        self.assertIn('main-en kell: K1 fut (PR #1)', mezok[0]['mezok']['prompt'])
+        # a hook készenléti indításnál a függés teljesülését nem vizsgálja, a normál indítás ugyanezzel elutasított
+        self.assertIsNone(H.vizsgal(mezok[0]['mezok']['prompt'], f.gyoker))
+        self.assertIsNotNone(H.vizsgal(mezok[0]['mezok']['prompt'].replace(T.KESZENLET_SOR, ''), f.gyoker))
+        # a szabad (nem készenléti) kimenet nem tartalmazza
+        sz2, m2 = T.szabad_kimenet(f, 'local_x', MOST, None)
+        self.assertEqual(m2, [])
+
+    def test_keszenleti_nincs(self):
+        f, _ = self.fut([sor('A')])
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None, keszenlet=True)
+        self.assertIn('Nincs készenléti lépés.', szoveg)
 
     def test_szerkesztoi_es_orkesztratori_lepes_nem_kap_session_mezot(self):
         f, _ = self.fut([sor('S1', szerep='szerkesztő'), sor('O1', szerep='orkesztrátor'), sor('P1', szerep='')])
@@ -421,10 +437,11 @@ class SzerzodesTeszt(Alap):
 
     def test_effort_also_hatar(self):
         (szerzodesek, _), szerepek = self.valodi()
-        # az orkesztrátor szerződése medium, a json effort_min-je high: a magasabb érvényes, és figyelmeztet
-        self.assertTrue(any('orkesztrátor szerződés effortja (medium)' in x for x in T.szerzodes_elteresek(szerzodesek, szerepek)))
+        # a json effort_min-jét magasra állítjuk (a D42 előtti állapot): a szerződés medium alatta van
+        magas = [dict(x, effort_min='high') if 'orkesztrátor' in x['kulcsszavak'] else x for x in szerepek]
+        self.assertTrue(any('orkesztrátor szerződés effortja (medium)' in x for x in T.szerzodes_elteresek(szerzodesek, magas)))
         s = {'kesz_merce': 'x'}
-        self.assertEqual(T.effort_szamol(s, T.szerep_sor('orkesztrátor', szerepek), szerzodesek['orkesztrátor']), 'high')
+        self.assertEqual(T.effort_szamol(s, T.szerep_sor('orkesztrátor', magas), szerzodesek['orkesztrátor']), 'high')
         self.assertEqual(T.effort_szamol(s, T.szerep_sor('gazda', szerepek), szerzodesek['gazda']), 'medium')
         self.assertEqual(T.effort_szamol(s, None, szerzodesek['tervező']), 'xhigh')
 
