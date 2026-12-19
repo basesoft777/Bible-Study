@@ -1,4 +1,4 @@
-# GENERÁLT-JELLEGŰ LISTA (F241-BDB, 2026-12-19): a kétkezes BDB-sorok közül a B78-táblába NEM került 136 sor, okkal. scope=466 kétkezes sor (naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv: jo + egyezik) | forras=a szűrő szkriptjei (bdb_epit/bdb_szuro): konkordancia/Macula_heber_*.tsv, TAHOT_kivonat.tsv, Karoli_versmegfeleltetes.tsv, adat/bdb_szakasz_hu.tsv | modell=claude-sonnet-5-5 | ts=2026-12-19
+# GENERÁLT-JELLEGŰ LISTA (F241-BDB, 2026-12-19): a kétkezes BDB-sorok közül a B78-táblába NEM került 138 sor, okkal. scope=466 kétkezes sor (naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv: jo + egyezik) | forras=a szűrő szkriptjei (bdb_epit/bdb_szuro): konkordancia/Macula_heber_*.tsv, TAHOT_kivonat.tsv, Karoli_versmegfeleltetes.tsv, adat/bdb_szakasz_hu.tsv | modell=claude-sonnet-5-5 | ts=2026-12-19
 strong	forras_hivatkozas	javaslat	ok
 H0402	Ezekiel 21:37	Ez 21:32	regi_vers_MT_ben_helyes
 H0929	Zech 2:8	Zak 2:4	regi_vers_MT_ben_helyes
@@ -55,6 +55,7 @@ H3956	Proverbs 25:33	Péld 25:23	nem_all_a_magyarban
 H3956	Proverbs 28:33	Péld 28:23	nem_all_a_magyarban
 H4013	Numbers 32:71	4Móz 32:17	nem_all_a_magyarban
 H411	Deuteronomy 7:72	5Móz 7:22	nem_all_a_magyarban
+H4124	4:8	Jer 48:2	a szövegkörnyezet szerint nem hivatkozás-csere (H4679: angol számozású, MT 24:1-es feloldással; H4124: a 48. fejezetre vonatkozó darabszám)
 H4148	Job 12:28	Jób 12:18	nem_all_a_magyarban
 H4191	7:17	Préd 7:17	nem_all_a_magyarban
 H4261	Joel 4:5	Jóel 3:5	tobbszor_all_a_szakaszban
@@ -63,6 +64,7 @@ H4351	Ezekiel 21:35	Ez 21:30	regi_vers_MT_ben_helyes
 H4480	Psalm 68:36	Zsolt 68:32	regi_vers_MT_ben_helyes
 H4591	Jeremiah 10:34	Jer 10:24	nem_all_a_magyarban
 H4603	28:19	2Krón 28:19	nem_all_a_magyarban
+H4679	23:29	1Sám 23:19	a szövegkörnyezet szerint nem hivatkozás-csere (H4679: angol számozású, MT 24:1-es feloldással; H4124: a 48. fejezetre vonatkozó darabszám)
 H4803	Ezra 9:33	Ezsd 9:3	nem_all_a_magyarban
 H4846	Job 13:36	Jób 13:26	nem_all_a_magyarban
 H4923	Isaiah 15:16	Ézs 15:6	nem_all_a_magyarban
