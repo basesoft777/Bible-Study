@@ -760,6 +760,64 @@ class GepsorTeszt(unittest.TestCase):
             os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
             os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
 
+    def test_rovid_nem_ejti_el_a_kizarolagost_es_a_hatsot(self):
+        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '2'
+        try:
+            k = self._sor(rovid=True, kizarolagos=True, folyamat_fn=lambda pid: (True, None))
+            self.assertFalse(k.rovid)
+            self.assertTrue(k.kizarolagos)                     # a lapgen-osztályú futás soha nem kerül a rövid sávba
+            k.beall()
+            self.assertTrue(k.jegy.endswith(gepsor.JEGY_UTOTAG))
+            h = self._sor(rovid=True, hatul=True, folyamat_fn=lambda pid: (True, None))
+            self.assertFalse(h.rovid)
+            self.assertTrue(h.hatul)
+            self.assertEqual(gepsor.main(['futtat', '--rovid', '--kizarolagos', '--', sys.executable, '-c', 'pass']), 2)
+            self.assertEqual(gepsor.main(['futtat', '--rovid', '--hatul', '--', sys.executable, '-c', 'pass']), 2)
+        finally:
+            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
+
+    def test_rovid_jegy_alatt_a_kizarolagos_futas_sorba_all(self):
+        os.environ[gepsor.TARTVA_VALTOZO] = '00000000000000000001_1_aa.rovid'
+        try:
+            belso = self._sor(kizarolagos=True)
+            self.assertTrue(belso.aktiv)                       # nem bújhat a rövid jegy mögé
+            os.environ[gepsor.TARTVA_VALTOZO] = '00000000000000000001_1_aa.jegy'
+            self.assertFalse(self._sor(kizarolagos=True).aktiv)   # rendes külső jegy alatt a régi viselkedés (újrabelépés)
+        finally:
+            os.environ.pop(gepsor.TARTVA_VALTOZO, None)
+
+    def test_rovid_varakozo_a_jegy_sajat_helyszamaval(self):
+        r1 = ('00000000000000000001_1_aa.rovid', {'rovid_helyek': 2})
+        r2 = ('00000000000000000002_2_bb.rovid', {'rovid_helyek': 2})
+        r3 = ('00000000000000000003_3_cc.rovid', {'rovid_helyek': 2})
+        self.assertEqual(gepsor.rovid_varakozok([r1, r2, r3], 0), {r3[0]})   # a hívó 0-ja nem minősíti várónak a 2. futót
+        self.assertEqual(gepsor.rovid_varakozok([r1, r2], 1), set())
+        regi = [('00000000000000000001_1_aa.rovid', {}), ('00000000000000000002_2_bb.rovid', {})]
+        self.assertEqual(gepsor.rovid_varakozok(regi, 1), {'00000000000000000002_2_bb.rovid'})   # mező nélkül: a hívóé
+        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '3'
+        try:
+            r = self._sor(rovid=True, folyamat_fn=lambda pid: (True, None))
+            r.beall()
+            self.assertEqual(gepsor.jegy_olvas(self.kv, r.jegy).get('rovid_helyek'), 3)
+        finally:
+            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
+
+    def test_allapot_besorolja_a_rovid_futot_es_varot(self):
+        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '1'
+        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
+        try:
+            self._jegy('00000000000000000002_4242_bb.rovid', rovid=True, rovid_helyek=1, pid=os.getpid(), indulas=None)
+            self._jegy('00000000000000000003_4242_cc.rovid', rovid=True, rovid_helyek=1, pid=os.getpid(), indulas=None)
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki):
+                gepsor.main(['allapot'])
+            sorok = [x for x in ki.getvalue().splitlines() if x.startswith('r')]
+            self.assertEqual(len(sorok), 2)
+            self.assertTrue(sorok[0].startswith('r. fut') and sorok[1].startswith('r2. vár'), sorok)
+        finally:
+            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
+            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
+
 
 class LeszedTeszt(unittest.TestCase):
     """`gepsor.py leszed` (F265): a session a saját repója várakozó (kérésre futó) jegyeit leveszi; idegenhez nem nyúl."""
@@ -856,6 +914,23 @@ class LeszedTeszt(unittest.TestCase):
         finally:
             os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
 
+    def test_rovid_futo_leallitasa_rovid_modkent_naplozva(self):
+        r = self._jegy('00000000000000000001_1_aa.rovid', self.saj, pid=11, rovid=True, kizarolagos=False, rovid_helyek=1)
+        ki = self._leszed(futo=True)
+        self.assertIn('leállítva', ki[r])
+        sorok = gepsor.naplo_olvas(gepsor.naplo_utvonal(self.kv))
+        self.assertEqual([x['mod'] for x in sorok], ['rovid'])
+
+    def test_rovid_futo_masik_helyszammal_sem_torlodik(self):
+        # a futók 2 hellyel indultak, a leszed hívója változó nélkül (0) fut: a 2. futó nem minősül várónak
+        os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
+        r1 = self._jegy('00000000000000000001_1_aa.rovid', self.saj, pid=11, rovid=True, kizarolagos=False, rovid_helyek=2)
+        r2 = self._jegy('00000000000000000002_2_bb.rovid', self.saj, pid=22, rovid=True, kizarolagos=False, rovid_helyek=2)
+        ki = self._leszed()
+        self.assertIn('kihagyva: fut', ki[r1])
+        self.assertIn('kihagyva: fut', ki[r2])
+        self.assertEqual(gepsor.jegyek(self.kv, gepsor.ROVID_UTOTAG), [r1, r2])
+
     def test_mas_gep_jegye_es_a_sajat_folyamat_jegye_marad(self):
         mas = self._jegy('00000000000000000001_1_aa.jegy', self.saj, pid=11, gep='masik-gep')
         en = self._jegy('00000000000000000002_%d_bb.jegy' % os.getpid(), self.saj, pid=os.getpid())
@@ -924,6 +999,15 @@ class ElavultTeszt(unittest.TestCase):
             with s:
                 self.fail('a kiváltott jegy nem futhat')
         self.assertEqual(gepsor.jegyek(self.kv), ['00000000000000000001_1_aa.jegy', '99999999999999999999_9_zz.jegy'])
+
+    def test_uj_rovid_jegy_kivaltja_a_regi_varakozot(self):
+        self._jegy('00000000000000000002_2_bb.rovid', pid=os.getpid(), indulas=None, futtat=True, rovid=True,
+                   munkakonyvtar='W1', ag='claude/x')
+        self._jegy('00000000000000000003_3_cc.rovid', pid=os.getpid(), indulas=None, futtat=True, rovid=True,
+                   munkakonyvtar='W1', ag='claude/x')
+        s = self._futtat_sor(ag='claude/x')
+        s.jegy = '00000000000000000002_2_bb.rovid'
+        self.assertEqual(s._valtja(), '00000000000000000003_3_cc')
 
     def test_masik_munkakonyvtar_es_masik_ag_nem_valt(self):
         self._jegy('00000000000000000001_1_aa.jegy', pid=os.getpid(), indulas=None, futtat=True, munkakonyvtar='W1', ag='a')

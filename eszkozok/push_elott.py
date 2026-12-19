@@ -214,8 +214,11 @@ RESZLEGES_LEKEPEZES = [
     ('kód és CI (workflow)', r'^\.github/', _MIND),
     # a sablonokat a generátorok és a kapuk olvassák
     ('sablonok', r'^sablonok/', _MIND),
-    # adat és generált/forrás réteg: az adatkapuk és a kinyerő-ellenőrzések; a szabály-tesztek fixture-rel futnak
-    ('adat- és forrásrétegek', r'^' + _ADAT_KONYVTAR + r'/', frozenset({L_E1, L_GYOKEROK, L_TESZT_KINYER, L_TESZT_KAPU})),
+    # adat és generált/forrás réteg: minden lépés (F290 javítóköre). A korábbi szűkebb lista (E1, E38-E39, kinyerő,
+    # kapu-tesztek) nem volt teljes: az E18 (`feladatok.py`: `adat/kovetelmenyek.tsv`, `adat/datasetek.tsv`) és az
+    # osztálykapu (`adat/olvasoi_nevtabla.tsv`, `konkordancia/Konyv_normalizalo_tabla.tsv`, a `lapgen` modulokon át
+    # további táblák) is olvas innen; a teljes kapu (F291) ezért itt nem szűkít.
+    ('adat- és forrásrétegek', r'^' + _ADAT_KONYVTAR + r'/', _MIND),
     # döntés- és nyitott-tétel-nyilvántartás: az ellenoriz.py hivatkozás-szabályai olvassák
     ('nyilvántartások', r'^(?:DONTESEK|NYITOTT_FELADATOK)\.md$', frozenset({L_E1})),
     # brieffejlécek, a feladatkövető generált blokkja és térképe (E18: a PR a generált fájlt nem módosíthatja)
@@ -363,7 +366,10 @@ def _kod_adj(gyoker):
                         if tok.endswith('.py') or '/' in tok:
                             deps |= _kod_talal_py(tok, elemei)
                         else:
-                            deps |= _kod_talal_modul(tok, elemei)
+                            # a dotted név minden előtagja (a szülőcsomagok `__init__.py`-ja is lefut az importkor)
+                            reszek = tok.split('.')
+                            for i in range(1, len(reszek) + 1):
+                                deps |= _kod_talal_modul('.'.join(reszek[:i]), elemei)
                     adj[f] = deps | {f}
             _KOD_ADJ_CACHE[gyoker] = adj
         except OSError:

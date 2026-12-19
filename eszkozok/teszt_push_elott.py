@@ -493,8 +493,8 @@ def main():
     ellenoriz(P.erintett_lepesek([('M', 'eszkozok/x.py')])[0] == mind, 'ismeretlen kódfájl: minden lépés érintett (biztonságos irány)')
     ellenoriz(P.erintett_lepesek([('M', '.github/workflows/ellenorzes.yml')])[0] == mind, 'workflow-változás: minden lépés érintett')
     adat = P.erintett_lepesek([('M', 'adat/elofordulasok.tsv')])[0]
-    ellenoriz(adat and P.L_E1 in adat and P.L_GYOKEROK in adat and P.L_E18 not in adat and P.L_TESZT_SZABALY not in adat,
-              'adatváltozás: az adatkapuk érintettek, az E18 és a szabály-tesztek nem')
+    ellenoriz(adat == mind,
+              'adatváltozás: minden lépés érintett (az E18 és az osztálykapu is olvas adattáblát; F290 javítóköre)')
     for ismeretlen in ('valami.xyz', 'naplok/szkript.py', 'naplok/adat.tsv', '.claude/settings.json', 'uj_konyvtar/x.md'):
         ek, ok = P.erintett_lepesek([('M', 'F223_RESZLEGES_KAPU_BRIEF.md'), ('M', ismeretlen)])
         ellenoriz(ek is None and ismeretlen in ok, 'ismeretlen fájl (%s): teljes kapu' % ismeretlen)
@@ -530,6 +530,14 @@ def main():
               'a literál import_module hivatkozás')
     ellenoriz(P.erintett_lepesek([('A', 'eszkozok/gepsor.py')])[0] == set(P.LEPES_AZON),
               'az új (A) kódfájl minden lépést érint (a felfedezése statikusan nem látszik)')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/lapgen/megjelenites/md/__init__.py')
+              and P.L_OSZTALY in P.fajl_lepesei('eszkozok/lapgen/megjelenites/__init__.py'),
+              'a `from lapgen.megjelenites.md.iro import …` szülőcsomagjainak __init__.py-ja is függőség (lefut az importkor)')
+    for t in ('adat/olvasoi_nevtabla.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv', 'adat/kovetelmenyek.tsv'):
+        ellenoriz(P.erintett_lepesek([('M', t)])[0] == set(P.LEPES_AZON),
+                  'az adat-/forrásréteg (%s) minden lépést érint (az osztálykapu és az E18 is olvas innen)' % t)
+        ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, lambda a, b, t=t: [('M', t)]) == set(P.LEPES_AZON),
+                  'a teljes kapu adat-diffen (%s) nem szűkít' % t)
     ellenoriz(P.fajl_lepesei('eszkozok/lapgen/szamitas/x.py') == frozenset(P.LEPES_AZON), 'nem létező kódfájl: minden lépés')
     ellenoriz(P.fajl_lepesei('eszkozok\\ellenoriz.py') == P.fajl_lepesei('eszkozok/ellenoriz.py'), 'a Windows-útvonalú kódfájl is ugyanazt éri')
     # a gráfépítés hibájánál is a biztonságos irány (a _kod_adj None) — a leképezés soha nem szűkít üresre
@@ -596,12 +604,9 @@ def main():
     ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None,
                                lambda a, b: [('M', 'naplok/x.md'), ('M', 'F291_X_BRIEF.md')]) == {P.L_E18},
               'teljes: a jegyzett fej óta csak napló és brief: csak az E18 fut')
-    # a jegyzett fej óta egy adatfájl változott: az adat-/kinyerő-/kapu-lépések futnak, a szabály-tesztek és az
-    # osztálykapu nem (a leképezés bizonyítottan teljes)
+    # a jegyzett fej óta egy adatfájl változott: minden lépés fut (az adat-/forrásréteg leképezése a biztonságos irány)
     fut_t, _ = P.lepesek_futtatasa({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, vf([('M', 'adat/elofordulasok.tsv')]))
-    ellenoriz(P.L_E1 in fut_t and P.L_GYOKEROK in fut_t and P.L_TESZT_KINYER in fut_t and P.L_TESZT_KAPU in fut_t
-              and P.L_TESZT_SZABALY not in fut_t and P.L_OSZTALY not in fut_t,
-              'teljes: a jegyzett fej óta adatváltozás: az érintő lépések futnak, a nem érintők kimaradnak')
+    ellenoriz(fut_t == mind, 'teljes: a jegyzett fej óta adatváltozás: minden lépés fut')
     # olvashatatlan diff a jegyzett fej óta: a teljes kapu is minden lépést futtat
     ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None, vf(None)) == mind_t,
               'teljes: olvashatatlan diff a jegyzett fej óta: minden lépés fut')

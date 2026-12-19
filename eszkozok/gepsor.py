@@ -447,8 +447,16 @@ def varakozok(sor, helyek):
 
 def rovid_varakozok(sor, rovid_helyek):
     """Az élő rövid jegyek `[(név, adat)]` listájából (érkezési sorrendben) a várók nevei: a rövid sáv FIFO a rövid helyek
-    számáig (`Sor.elottem`). A zárt sávnál (0 hely) is legalább az első futónak számít: a sáv zárása előtt beállt jegy futhat."""
-    return {n for i, (n, _adat) in enumerate(sor) if i >= max(1, rovid_helyek)}
+    számáig (`Sor.elottem`). A jegy a beálláskori saját helyszámával dönt (a jegy `rovid_helyek` mezője), így a hívó más
+    beállítása nem minősít futót várónak; a mező nélküli jegynél a hívóé, és legalább az első futónak számít."""
+    ki = set()
+    for i, (n, adat) in enumerate(sor):
+        h = adat.get('rovid_helyek') if isinstance(adat, dict) else None
+        if not isinstance(h, int) or isinstance(h, bool):
+            h = rovid_helyek
+        if i >= max(1, h):
+            ki.add(n)
+    return ki
 
 
 def _rovid_elok(sor):
@@ -473,11 +481,12 @@ class Sor(object):
         self.konyvtar = konyvtar or sor_konyvtar()
         self.helyek = max(1, int(helyek)) if helyek is not None else helyek_szama(self.konyvtar)
         self.rovid_helyek = rovid_helyek_szama(self.konyvtar)
-        if self.rovid and self.rovid_helyek <= 0:
-            # a rövid sáv zárva (nincs rövid hely): a rövid futás rendes jegyként vár, a régi viselkedés
+        if self.rovid and (self.rovid_helyek <= 0 or kizarolagos or hatul):
+            # a rövid sáv zárva (nincs rövid hely), vagy a futás kizárólagos / hátsó: a rövid kérés elesik, a jegy a
+            # rendes (kizárólagos, hátsó) szabály szerint vár -- a lapgen-osztályú futás soha nem kerülhet a rövid sávba
             self.rovid = False
-        self.hatul = bool(hatul) and not self.rovid   # a rövid sáv saját rendes elsőbbségű sáv: nem hátul
-        self.kizarolagos = bool(kizarolagos) and not self.rovid   # a rövid futás soha nem lapgen-osztályú
+        self.hatul = bool(hatul)
+        self.kizarolagos = bool(kizarolagos)
         self.kiir = kiir or (lambda s: print(s, file=sys.stderr, flush=True))
         self.alvas = alvas or time.sleep
         self.folyamat_fn = folyamat_fn
@@ -486,9 +495,14 @@ class Sor(object):
         if self.kizarolagos and os.environ.get(TARTVA_VALTOZO) and not os.environ.get('GITHUB_ACTIONS'):
             # újrabelépés: a külső jegy dönti el, kizárólagos-e; ha nem az, a belső kizárólagos futás nincs védve (F254)
             kulso = jegy_olvas(self.konyvtar, os.environ[TARTVA_VALTOZO])
-            if isinstance(kulso, dict) and kulso.get('kizarolagos') is False:
+            if isinstance(kulso, dict) and kulso.get('kizarolagos') is False and not os.environ[TARTVA_VALTOZO].endswith(ROVID_UTOTAG):
                 self.kiir('[sor] FIGYELEM: kizárólagos futás rendes jegy alatt (újrabelépés): a külső jegy nem kizárólagos, így a '
                           'gépen más lapgen-osztályú futás is mehet; indítsd `gepsor.py futtat --kizarolagos`-szal: %s' % leiras)
+        kulso_nev = os.environ.get(TARTVA_VALTOZO) or ''
+        if self.kizarolagos and kulso_nev.endswith(ROVID_UTOTAG) and not os.environ.get('GITHUB_ACTIONS'):
+            # rövid jegy alatti kizárólagos futás: a rövid jegy nem véd (a kizárólagos futás mellett is mehet), ezért a belső
+            # futás maga áll sorba kizárólagosként (holtpont nincs: a rövid jegyet a rendes nézés nem látja)
+            self.aktiv = True
         if self.aktiv and os.environ.get(ZAR_TARTVA_VALTOZO):
             self.aktiv = False
             self.kiir('[sor] nem áll sorba: a helyi ellenőrzés-zár alatt fut (holtpont-védelem): %s' % leiras)
@@ -522,6 +536,7 @@ class Sor(object):
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump({'pid': pid, 'indulas': indulas, 'gep': socket.gethostname(), 'platform': platform_jel(),
                        'leiras': self.leiras, 'munkakonyvtar': os.getcwd(), 'ts': time.time(), 'hatul': self.hatul, 'rovid': self.rovid,
+                       'rovid_helyek': self.rovid_helyek,
                        'kizarolagos': self.kizarolagos, 'helyek': self.helyek,
                        'futtat': self.futtat, 'nem_valt': self.nem_valt, 'ag': self.ag, 'fej': self.fej,
                        'kezdet': time.strftime('%Y-%m-%d %H:%M:%S')}, f, ensure_ascii=False)
@@ -580,7 +595,7 @@ class Sor(object):
             return None
         sajat = jegy_olvas(self.konyvtar, self.jegy)
         sajat_ido = _tozs(self.jegy)
-        for utotag in (JEGY_UTOTAG, HATUL_UTOTAG):
+        for utotag in (JEGY_UTOTAG, HATUL_UTOTAG, ROVID_UTOTAG):
             for n in jegyek(self.konyvtar, utotag):
                 if _tozs(n) <= sajat_ido:
                     continue
@@ -595,9 +610,11 @@ class Sor(object):
         if not self.futtat or self.nem_valt:
             return
         sajat = jegy_olvas(self.konyvtar, self.jegy)
-        rendes = [(n, adat) for n, adat, _el, _ok in allapot(self.konyvtar, self.folyamat_fn) if n.endswith(JEGY_UTOTAG)]
-        vannak = varakozok(rendes, self.helyek)
-        for n, adat in rendes:
+        sor = allapot(self.konyvtar, self.folyamat_fn)
+        rendes = [(n, adat) for n, adat, _el, _ok in sor if n.endswith(JEGY_UTOTAG)]
+        rovidek = _rovid_elok(sor)
+        vannak = varakozok(rendes, self.helyek) | rovid_varakozok(rovidek, self.rovid_helyek)
+        for n, adat in rendes + rovidek:
             if (n != self.jegy and _tozs(n) < _tozs(self.jegy) and n not in vannak and isinstance(adat, dict)
                     and adat.get('futtat') and not adat.get('nem_valt') and _azonos_cel(sajat, adat)
                     and jegy_el(adat, self.folyamat_fn)[0]):
@@ -833,7 +850,8 @@ def leszed(konyvtar=None, gyoker=None, futo=False, szaraz=False, folyamat_fn=fol
                     os.remove(os.path.join(konyvtar, n))
                 except OSError:
                     pass
-                naplo_ir(konyvtar, 'vege', _tozs(n), 'rendes', leiras)
+                naplo_ir(konyvtar, 'vege', _tozs(n), 'hatul' if n.endswith(HATUL_UTOTAG) else
+                         ('rovid' if n.endswith(ROVID_UTOTAG) else 'rendes'), leiras)
                 ki.append((n, 'leállítva (futott)'))
             else:
                 ki.append((n, 'kihagyva: a leállítás nem sikerült'))
@@ -919,6 +937,9 @@ def main(argv=None):
             print('HIBA: a futtatandó parancs hiányzik (… futtat --leiras "…" -- <parancs>)', file=sys.stderr)
             return 2
         try:
+            if a.rovid and (a.kizarolagos or a.hatul):
+                print('gepsor: a --rovid nem párosítható a --kizarolagos / --hatul kapcsolóval', file=sys.stderr)
+                return 2
             with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul, kizarolagos=a.kizarolagos, futtat=True, nem_valt=a.nem_valt,
                      fej_kotes=not a.fej_kotes_nelkul, rovid=a.rovid):
                 return subprocess.call(cmd)
