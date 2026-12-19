@@ -506,13 +506,30 @@ def main():
     # 10a1. F290 (a push előtti kapu gyorsítása): az `eszkozok/*.py` kód import-bizonyítású lépésleképezése.
     # A saját szkript/teszt (és a rá tranzitívan hivatkozó kód) az érintő; az E2–E39 diff-hatókörű szabályai a teljes
     # fajlefedést adják a többi oldalon, ezért a szűkítés a kapu eredményén nem rövidíti meg a biztosított irányt.
-    ellenoriz(P.fajl_lepesei('eszkozok/feladatok.py') == {P.L_E18, P.L_GYOKEROK, P.L_TESZT_KAPU, P.L_TESZT_SZABALY},
-              'a feladatok.py az E18-at (saját) és a rá hivatkozó kapuk tesztjeit érinti (a kinyerő/osztálykapu nem)')
-    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/sablon_osztalykapu.py') and P.L_E1 not in P.fajl_lepesei(
-        'eszkozok/sablon_osztalykapu.py'), 'az osztálykapu kódja az osztálykaput érinti (az E1 nem)')
-    ellenoriz(P.L_TESZT_KINYER in P.fajl_lepesei('eszkozok/visszhang/tanu_kinyer.py')
-              and P.L_OSZTALY not in P.fajl_lepesei('eszkozok/visszhang/tanu_kinyer.py'),
-              'a tanu_kinyer.py a kinyerő-ellenőrzést érinti (az osztálykapu nem)')
+    ellenoriz(P.L_E18 in P.fajl_lepesei('eszkozok/feladatok.py'), 'a feladatok.py az E18-at (saját szkript) érinti')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/sablon_osztalykapu.py'), 'az osztálykapu kódja az osztálykaput érinti')
+    ellenoriz(P.L_TESZT_KINYER in P.fajl_lepesei('eszkozok/visszhang/tanu_kinyer.py'),
+              'a tanu_kinyer.py a kinyerő-ellenőrzést érinti')
+    # pozitív bizonyítás: a lépés saját szkriptjének (közvetlen vagy tranzitív) függősége érinti a lépést (a független
+    # ellenőr 1. lelete: a modulnév-illesztés az `eszkozok/` előtag nélküli úton soha nem talált, így ezek kimaradtak)
+    ellenoriz(P.L_E1 in P.fajl_lepesei('eszkozok/gate.py'), 'az ellenoriz.py `import gate` függősége az E1-et érinti')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/lapgen/hibafajta.py'),
+              'a sablon_osztalykapu.py `from lapgen import hibafajta` függősége az osztálykaput érinti')
+    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/lapgen/szoveg.py'),
+              'a zárójeles `from lapgen.szoveg import (…)` függőség az osztálykaput érinti')
+    elemei = [('eszkozok/lapgen/hibafajta.py', 'lapgen/hibafajta.py', 'hibafajta.py'), ('eszkozok/gepsor.py', 'gepsor.py', 'gepsor.py')]
+    ellenoriz(P._kod_talal_modul('lapgen.hibafajta', elemei) == {'eszkozok/lapgen/hibafajta.py'}
+              and P._kod_talal_modul('gepsor', elemei) == {'eszkozok/gepsor.py'}, 'a modulnév a teljes, eszkozok/-os úttal egyezik')
+    ellenoriz(P._kod_hivatkozasok('from lapgen.szoveg import (Horgony, Igehely,  # x\n    Kezi)\n') >= {'lapgen.szoveg', 'lapgen.szoveg.Kezi'},
+              'a zárójeles, többsoros import tokent ad')
+    ellenoriz(P._kod_hivatkozasok('from a.b import c, \\\n    d\n') >= {'a.b', 'a.b.d'}, 'a `\\`-sel folytatott import tokent ad')
+    for dyn in ('m = importlib.import_module(nev)\n', 'importlib.reload(P)\n', 'x = __import__(n)\n',
+                'spec = importlib.util.spec_from_file_location("x", ut)\n', 'runpy.run_path(ut)\n'):
+        ellenoriz(P._kod_hivatkozasok(dyn) is None, 'nem literál dinamikus betöltés: None (minden lépés): %r' % dyn)
+    ellenoriz(P._kod_hivatkozasok("m = importlib.import_module('lapgen.szoveg')\n") == {'lapgen.szoveg'},
+              'a literál import_module hivatkozás')
+    ellenoriz(P.erintett_lepesek([('A', 'eszkozok/gepsor.py')])[0] == set(P.LEPES_AZON),
+              'az új (A) kódfájl minden lépést érint (a felfedezése statikusan nem látszik)')
     ellenoriz(P.fajl_lepesei('eszkozok/lapgen/szamitas/x.py') == frozenset(P.LEPES_AZON), 'nem létező kódfájl: minden lépés')
     ellenoriz(P.fajl_lepesei('eszkozok\\ellenoriz.py') == P.fajl_lepesei('eszkozok/ellenoriz.py'), 'a Windows-útvonalú kódfájl is ugyanazt éri')
     # a gráfépítés hibájánál is a biztonságos irány (a _kod_adj None) — a leképezés soha nem szűkít üresre

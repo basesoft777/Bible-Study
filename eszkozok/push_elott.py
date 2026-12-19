@@ -267,22 +267,33 @@ def _kod_fajlok(gyoker):
 
 
 def _kod_hivatkozasok(forras):
-    """A forrás modul- és fájlliterál-hivatkozásai (tokenhalmaz), vagy None a nem statikusan bontható forrásnál
-    (`exec`/`eval`: a lefordítandó kód függősége nem látható — a `_kod_adj` ilyenkor minden modult a függői közé
-    vesz, a biztonságos irány). Az `importlib.import_module/reload` és a `__import__(<'neve'>)` hívás literáljai
-    is hivatkozásnak számítanak; a fájlnév-összerakásból (például `os.path.join(..., 'bdb_jelolt', 'x.py')`) a
-    `.py`-literálok ragadnak be — a többszegmenses útvonal a `_kod_talal_py` utótag-egyezésével, a csupa-egyszegmenses
-    (levágott) név pedig a basenévre. A nem statikusan kifejtett hivatkozás a hívó oldalán `None`-t ad (teljes lefedés)."""
+    """A forrás modul- és fájlliterál-hivatkozásai (tokenhalmaz), vagy None a nem statikusan bontható forrásnál; a
+    `_kod_adj` a None-t úgy veszi, mintha a fájl minden modulra hivatkozna (a biztonságos irány). None: `exec`/`eval`
+    (a lefordítandó kód függősége nem látható), relatív import, és minden dinamikus betöltés, amelynek a célja nem
+    szó szerinti modulnév: `importlib.import_module/reload` és `__import__` nem literál argumentummal, valamint a
+    fájlútról betöltés (`spec_from_file_location`, `SourceFileLoader`, `runpy`, `imp.load_source`), mert az út
+    futás közben áll össze. Az `import`/`from … import` sorok (a zárójeles, többsoros és a `\\`-sel folytatott alak
+    is), a literál `import_module('x')` és a `.py`-literálok (például `os.path.join(..., 'bdb_jelolt', 'x.py')`)
+    hivatkozásnak számítanak — a többszegmenses útvonal a `_kod_talal_py` utótag-egyezésével, a csupa-egyszegmenses
+    (levágott) név a basenévre."""
     if re.search(r'\b(?:exec|eval)\s*\(', forras):
         return None
     if re.search(r'(?m)^[ \t]*(?:from[ \t]+\.\.?(?:[ \t]|$))', forras):
         return None   # relatív (csomagon belüli) import: a hatóköre nem állapítható meg pontosan
+    if re.search(r'(?:importlib\.(?:import_module|reload)|\b__import__)\s*\(\s*(?![\'"][\w.]+[\'"]\s*[,)])', forras):
+        return None   # nem literál modulnév: a cél futás közben dől el
+    if re.search(r'\b(?:spec_from_file_location|SourceFileLoader|load_source|run_path|run_module)\s*\(', forras):
+        return None   # fájlútról betöltés: az út futás közben áll össze
+    # a sorvégi `\` és a zárójeles (többsoros) `from X import (a, b)` egy sorra
+    forras = re.sub(r'\\[ \t]*\r?\n', ' ', forras)
+    forras = re.sub(r'(?m)^([ \t]*from[ \t]+[\w.]+[ \t]+import[ \t]*)\(([^)]*)\)',
+                    lambda m: m.group(1) + ' ' + re.sub(r'#[^\n]*', ' ', m.group(2)).replace('\n', ' '), forras)
     tok = set()
-    for m in re.finditer(r'(?m)^[ \t]*(?:from[ \t]+([\w.]+)[ \t]+import[ \t]+([\w*,]+)|import[ \t]+([\w., ]+))', forras):
+    for m in re.finditer(r'(?m)^[ \t]*(?:from[ \t]+([\w.]+)[ \t]+import[ \t]+([\w*, \t]+)|import[ \t]+([\w., ]+))', forras):
         if m.group(1):
             tok.add(m.group(1))
             for y in m.group(2).replace('*', '').split(','):
-                y = y.strip().split(' ')[0]
+                y = y.strip().split()[0] if y.strip() else ''
                 if y:
                     tok.add(m.group(1) + '.' + y)
         else:
@@ -322,9 +333,10 @@ def _kod_talal_modul(modul, elemei):
     q = modul[len('eszkozok.'):] if modul.startswith('eszkozok.') else modul
     p = q.replace('.', '/')
     ki = set()
-    for f, rel, _base in elemei:
-        if (rel == 'eszkozok/' + p + '.py' or rel == 'eszkozok/' + p + '/__init__.py'
-                or rel.endswith('/' + p + '.py') or rel.endswith('/' + p + '/__init__.py')):
+    for f, _rel, _base in elemei:
+        # `f` a teljes, `eszkozok/`-os út (a `rel` előtag nélküli: azzal az `eszkozok/<p>.py` alak soha nem egyezne)
+        if (f == 'eszkozok/' + p + '.py' or f == 'eszkozok/' + p + '/__init__.py'
+                or f.endswith('/' + p + '.py') or f.endswith('/' + p + '/__init__.py')):
             ki.add(f)
     return ki
 
@@ -397,7 +409,7 @@ def kod_lepesei(fajl, gyoker=ROOT):
 
 
 ZOLD_FAJL = 'push_elott_zold.json'
-ZOLD_VERZIO = 4   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
+ZOLD_VERZIO = 5   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
 
 
 def fajl_lepesei(fajl, lekepezes=None):
@@ -426,6 +438,9 @@ def erintett_lepesek(valtozasok, lekepezes=None):
         if st not in ('A', 'M'):
             return None, 'a(z) %s fájl állapota %s (törlés/átnevezés/típusváltás): teljes kapu' % (fajl, st)
         ln = fajl_lepesei(fajl, lekepezes)
+        if (st == 'A' and (lekepezes is None or lekepezes is RESZLEGES_LEKEPEZES) and fajl.replace('\\', '/').startswith('eszkozok/')
+                and fajl.endswith('.py')):
+            ln = _MIND   # F290: új kódfájl -- a felfedezése (glob, tesztgyűjtés) statikusan nem látszik: minden lépés
         if ln is None:
             return None, 'ismeretlen útvonal (nincs rá minta): %s -- teljes kapu' % fajl
         erintett |= ln
