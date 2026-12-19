@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""terv_futtat.py tesztjei: állapot (kész / fut / élő kész / vár / szabad / szerkesztői döntés / elvetve), indító mezők,
+a Függés-sor regexei, ismeretlen szál, offline mód. Ideiglenes gyökér, hamisított gh/git-réteg."""
+
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import modell_szerep_or as MSZ  # noqa: E402
+import session_cim_or as CIM  # noqa: E402
+import terv_futtat as T  # noqa: E402
+
+FEJ = '\t'.join(T.OSZLOPOK)
+# A másik ágon készülő hook regexei (a megbízás szerint szó szerint)
+SOR_MINTA = re.compile(r'^\s*(?:\d+[.)]\s*)?[*_]*(?:[^;:\n]{0,100}?[—–-]\s*)?[*_]*Függés\s*:', re.IGNORECASE)
+TAG_MINTAK = (re.compile(r'main-en\s+kell\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE),
+              re.compile(r'lapot\s+generál\s*:\s*(igen|nem)\b(?!\s*/)', re.IGNORECASE),
+              re.compile(r'ütközik\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE))
+
+
+def sor(lepes, leiras='Egy lépés. Második mondat.', allapot='nyitott', hiv='', sorrend='', fugg='', merce='mérce', szerep='gazda', szal='241'):
+    return '\t'.join([szal, lepes, leiras, allapot, hiv, sorrend, fugg, merce, szerep])
+
+
+class Hamis:
+    """Hamisított gh/git-réteg: számolja a hívásokat."""
+
+    def __init__(self, prok=None, agak=None):
+        self.prok = prok or {}
+        self.agak = agak or {}
+        self.pr_hivasok = []
+        self.ag_hivasok = []
+
+    def gh(self, szam):
+        self.pr_hivasok.append(int(szam))
+        return self.prok.get(int(szam))
+
+    def ag(self, nev):
+        self.ag_hivasok.append(nev)
+        return self.agak.get(nev, False)
+
+
+class Alap(unittest.TestCase):
+    def gyoker(self, sorok):
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        os.makedirs(os.path.join(g, 'adat'))
+        os.makedirs(os.path.join(g, 'eszkozok'))
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json'), os.path.join(g, 'eszkozok', 'modell_szerepek.json'))
+        with open(os.path.join(g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# teszt\n' + FEJ + '\n' + '\n'.join(sorok) + '\n')
+        return g
+
+    def fut(self, sorok, hamis=None, offline=False):
+        hamis = hamis or Hamis()
+        f = T.Futtato(self.gyoker(sorok), '241', offline=offline, gh=hamis.gh, ag=hamis.ag)
+        f.szamol_mind()
+        return f, hamis
+
+
+class AllapotTeszt(Alap):
+    def kod(self, f, lepes):
+        return f.allapot(lepes)['kod']
+
+    def test_allapotok(self):
+        h = Hamis(prok={1: {'state': 'OPEN'}, 2: {'state': 'MERGED'}, 3: {'state': 'CLOSED'}}, agak={'claude/x-ag': True})
+        f, _ = self.fut([
+            sor('A', allapot='kesz', hiv='PR #99'),
+            sor('B', allapot='elvetve', hiv='DT1001'),
+            sor('C', hiv='PR #1'),                       # OPEN -> fut
+            sor('D', hiv='PR #2'),                       # MERGED, a táblán nyitott -> élő kész
+            sor('E', hiv='PR #3'),                       # lezárva merge nélkül -> vár
+            sor('F', hiv='ág claude/x-ag; D40'),         # ág -> fut
+            sor('G', fugg='A,D'),                        # minden kész -> szabad
+            sor('H', fugg='A,C'),                        # C fut -> vár (C)
+            sor('I', fugg='A', szerep='szerkesztő'),     # szerkesztői döntésre vár
+            sor('J', fugg='H'),                          # lánc: vár (H)
+        ], h)
+        self.assertEqual(self.kod(f, 'A'), 'kesz')
+        self.assertEqual(self.kod(f, 'B'), 'elvetve')
+        self.assertEqual(self.kod(f, 'C'), 'fut')
+        self.assertIn('PR #1', f.allapot('C')['szoveg'])
+        self.assertEqual(self.kod(f, 'D'), 'kesz')
+        self.assertIn('élő: PR #2 MERGED', f.allapot('D')['szoveg'])
+        self.assertEqual(self.kod(f, 'E'), 'var')
+        self.assertIn('lezárva merge nélkül', f.allapot('E')['szoveg'])
+        self.assertEqual(self.kod(f, 'F'), 'fut')
+        self.assertIn('ág claude/x-ag', f.allapot('F')['szoveg'])
+        self.assertEqual(self.kod(f, 'G'), 'szabad')
+        self.assertEqual((self.kod(f, 'H'), f.allapot('H')['szoveg']), ('var', 'vár (C)'))
+        self.assertEqual(self.kod(f, 'I'), 'szerkeszto')
+        self.assertEqual(self.kod(f, 'J'), 'var')
+
+    def test_tobb_pr_csak_ha_mind_merged(self):
+        h = Hamis(prok={1: {'state': 'MERGED'}, 2: {'state': 'OPEN'}})
+        f, _ = self.fut([sor('A', hiv='PR #1, PR #2')], h)
+        self.assertEqual(self.kod(f, 'A'), 'fut')
+        h = Hamis(prok={1: {'state': 'MERGED'}, 2: {'state': 'MERGED'}})
+        f, _ = self.fut([sor('A', hiv='PR #1, PR #2')], h)
+        self.assertEqual(self.kod(f, 'A'), 'kesz')
+
+    def test_puszta_kettoskereszt_nem_pr(self):
+        h = Hamis()
+        f, h = self.fut([sor('A', leiras='A #1267 befejezése.', hiv='D34')], h)
+        self.assertEqual(h.pr_hivasok, [])
+        self.assertEqual(self.kod(f, 'A'), 'szabad')
+
+    def test_pr_egyszer_hivodik(self):
+        h = Hamis(prok={5: {'state': 'OPEN'}})
+        f, h = self.fut([sor('A', hiv='PR #5'), sor('B', hiv='PR #5')], h)
+        self.assertEqual(h.pr_hivasok, [5])
+
+    def test_ag_csak_pr_nelkul(self):
+        h = Hamis(prok={5: {'state': 'CLOSED'}}, agak={'claude/y': True})
+        f, h = self.fut([sor('A', hiv='PR #5; ág claude/y')], h)
+        self.assertEqual(h.ag_hivasok, [])
+
+    def test_fut_nem_szabad_es_nem_kesz_a_fuggonek(self):
+        h = Hamis(prok={1: {'state': 'OPEN'}})
+        f, _ = self.fut([sor('A', hiv='PR #1'), sor('B', fugg='A')], h)
+        self.assertEqual(self.kod(f, 'A'), 'fut')
+        self.assertEqual(self.kod(f, 'B'), 'var')
+
+    def test_offline_nem_hiv_semmit(self):
+        h = Hamis(prok={1: {'state': 'OPEN'}})
+        f, h = self.fut([sor('A', hiv='PR #1; ág claude/z'), sor('B', fugg='A')], h, offline=True)
+        self.assertEqual((h.pr_hivasok, h.ag_hivasok), ([], []))
+        self.assertEqual(self.kod(f, 'A'), 'szabad')   # a táblai állapot szerint
+        self.assertTrue(f.figyelmeztetesek and 'offline' in f.figyelmeztetesek[0])
+
+    def test_gh_hiba_figyelmeztet_es_tablara_esik(self):
+        f, _ = self.fut([sor('A', hiv='PR #7')], Hamis())   # a hamis gh None-t ad
+        self.assertEqual(self.kod(f, 'A'), 'szabad')
+        self.assertTrue(any('#7' in x for x in f.figyelmeztetesek))
+
+    def test_kor_nem_vegtelen(self):
+        f, _ = self.fut([sor('A', fugg='B'), sor('B', fugg='A')])
+        self.assertEqual(self.kod(f, 'A'), 'var')
+
+    def test_regi_sor_alapbol_rejtett(self):
+        f, _ = self.fut([sor('P1', szerep=''), sor('K1')])
+        self.assertEqual([s['lepes'] for s in f.lathato()], ['K1'])
+        self.assertEqual([s['lepes'] for s in f.lathato(mind=True)], ['P1', 'K1'])
+
+    def test_regi_sor_kesz_a_fuggesszamitasban(self):
+        f, _ = self.fut([sor('P1', szerep='', allapot='kesz', hiv='PR #1'), sor('K1', fugg='P1')])
+        self.assertEqual(self.kod(f, 'K1'), 'szabad')
+
+
+class KimenetTeszt(Alap):
+    MOST = __import__('datetime').datetime(2026, 12, 19, 14, 5)
+
+    def mezok(self, sorok, lepes, hamis=None, cimzett='local_x'):
+        f, _ = self.fut(sorok, hamis)
+        s = f.sor_szerint[lepes]
+        return f, T.indito_mezok(f, s, T.szerepek_olvas(f.gyoker), cimzett, self.MOST)
+
+    def test_cim_modell_es_kapuk(self):
+        f, m = self.mezok([sor('K1')], 'K1')
+        self.assertEqual(m['title'], 'Gazda (241 K1) · indult 2026-12-19 14:05')
+        self.assertIsNone(CIM.vizsgal(m['title']))
+        self.assertEqual(m['model'], 'claude-opus-5-5')
+        self.assertEqual((m['effort'], m['context'], m['use_worktree']), ('medium', 'fresh', False))
+        szerepek, ablakok = MSZ.betolt()
+        uzenet, _ = MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])
+        self.assertIsNone(uzenet)
+
+    def test_effort_c5_elokeszito_high(self):
+        f, m = self.mezok([sor('K1', merce='C5-előkészítő lista')], 'K1')
+        self.assertEqual(m['effort'], 'high')
+
+    def test_kodolo_sonnet(self):
+        f, m = self.mezok([sor('K1', szerep='kódoló')], 'K1')
+        self.assertEqual(m['model'], 'claude-sonnet-5-5')
+        self.assertTrue(m['title'].startswith('Kódoló (241 K1)'))
+
+    def test_prompt_sorrend_es_tartalom(self):
+        h = Hamis(prok={9: {'state': 'MERGED'}, 3: {'state': 'OPEN'}})
+        f, m = self.mezok([
+            sor('K1', allapot='kesz', hiv='PR #9'),
+            sor('K2', hiv='PR #3', merce='x · ütközési csoport: T'),
+            sor('K3', leiras='Harmadik lépés', fugg='K1', merce='hibaokok sor; lapgen: igen · ütközési csoport: T'),
+        ], 'K3', h)
+        p = m['prompt'].split('\n')
+        self.assertTrue(p[0].startswith('alap: a szerkesztő, 2026-12-19: „Igen, elfogadom”'))
+        self.assertIn('a lépés: 241 K3 (adat/terv_lepesek.tsv).', p[0])
+        self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-5 — '))
+        self.assertTrue(p[2].startswith('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: local_x.'))
+        self.assertIn('új worktree a D: alatt, origin/main-ről: git worktree add -b claude/f241-k3 "D:\\Claude\\Bible-Study\\f241-k3" origin/main', p[3])
+        self.assertTrue(p[4].startswith('Függés:'))
+        self.assertTrue(p[5].startswith('Feladat: Harmadik lépés. Kész-mérce: '))
+        self.assertIn('naplok/F241_KIADASI_TERV_2026-12-19.md, „K3” pont.', p[5])
+        self.assertTrue(p[6].startswith('Menet: '))
+        self.assertTrue(any(x.startswith('Az okhoz tartozó adat/hibaokok.tsv') for x in p))
+        self.assertTrue(any(x.startswith('Lapgen-futás csak a VPS-en') for x in p))
+        self.assertTrue(p[-1].startswith('Megállás: '))
+        self.assertIn('Futó lépések most: K2.', m['background'])
+        self.assertLessEqual(len(m['background'].split('\n')), 4)
+
+    def test_meglevo_ag_a_munkafa_sorban(self):
+        f, m = self.mezok([sor('K1', hiv='D40; ág claude/mar-van-ag; x')], 'K1')
+        self.assertIn('meglévő ág claude/mar-van-ag; a worktree-t a git worktree list mutatja', m['prompt'])
+
+    def test_fuggeskor_regexek_jo_pelda(self):
+        h = Hamis(prok={9: {'state': 'MERGED'}, 3: {'state': 'OPEN'}})
+        f, m = self.mezok([
+            sor('K1', allapot='kesz', hiv='PR #9'),
+            sor('K2', hiv='PR #3', merce='x · ütközési csoport: T'),
+            sor('K3', fugg='K1', merce='lapgen: igen · ütközési csoport: T'),
+        ], 'K3', h)
+        fsor = [x for x in m['prompt'].split('\n') if x.startswith('Függés')][0]
+        self.assertRegex(fsor, SOR_MINTA)
+        for rx in TAG_MINTAK:
+            self.assertRegex(fsor, rx)
+        self.assertIn('main-en kell: K1 kész (PR #9)', fsor)
+        self.assertIn('lapot generál: igen;', fsor)
+        self.assertIn('ütközik: T-csoport: K2 (fut, PR #3).', fsor)
+
+    def test_fuggeskor_semmi_es_nem_is_illeszkedik(self):
+        f, m = self.mezok([sor('K1')], 'K1')
+        fsor = [x for x in m['prompt'].split('\n') if x.startswith('Függés')][0]
+        self.assertIn('main-en kell: semmi;', fsor)
+        self.assertIn('lapot generál: nem;', fsor)
+        self.assertIn('ütközik: nem.', fsor)
+        self.assertRegex(fsor, SOR_MINTA)
+        for rx in TAG_MINTAK:
+            self.assertRegex(fsor, rx)
+
+    def test_regex_erzekeny_rossz_peldara(self):
+        # a teszt bizonyítja, hogy a regex nem illeszkedik a hibás alakokra: így a jó példa állítása értelmes
+        rossz = 'Függés: 241 K1 (adat/terv_lepesek.tsv); main-en kell: ; lapot generál: nem; ütközik: nem.'
+        self.assertIsNone(TAG_MINTAK[0].search(rossz))
+        self.assertIsNone(TAG_MINTAK[1].search('lapot generál: igen / nem'))
+        self.assertIsNone(TAG_MINTAK[2].search('ütközik: <semmi>'))
+        self.assertIsNone(SOR_MINTA.search('A Függés itt nem sor eleje'))
+
+    def test_szerkesztoi_es_orkesztratori_lepes_nem_kap_session_mezot(self):
+        f, _ = self.fut([sor('S1', szerep='szerkesztő'), sor('O1', szerep='orkesztrátor'), sor('P1', szerep='')])
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', self.MOST, 'abc1234')
+        self.assertIn('A szerkesztő elé: ', szoveg)
+        self.assertIn('Az orkesztrátor saját lépése: ', szoveg)
+        self.assertNotIn('`title`', szoveg)
+        self.assertEqual([x['lepes'] for x in mezok], ['S1', 'O1'])   # a régi (üres szerepű) sor sosem szabad
+        self.assertTrue(all(x['mezok'] is None for x in mezok))
+
+    def test_nincs_szabad_lepes(self):
+        h = Hamis(prok={1: {'state': 'OPEN'}})
+        f, _ = self.fut([sor('A', hiv='PR #1')], h)
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', self.MOST, None)
+        self.assertIn('Nincs szabad lépés.', szoveg)
+        self.assertIn('Futó lépések: A.', szoveg)
+        self.assertEqual(mezok, [])
+
+    def test_allapot_kimenet_blokkok(self):
+        f, _ = self.fut([sor('A', allapot='kesz', hiv='PR #1'), sor('B', sorrend='kiadas_utan', fugg='A'), sor('C', szerep='')])
+        sz = T.allapot_kimenet(f, False, self.MOST, 'abc1234')
+        self.assertIn('origin/main abc1234', sz.split('\n')[0])
+        self.assertIn('Kiadás után', sz)
+        self.assertNotIn('| C |', sz)
+        self.assertIn('| C |', T.allapot_kimenet(f, True, self.MOST, None))
+        self.assertIn('Összesen: ', sz)
+
+    def test_elso_mondat_hossz(self):
+        self.assertEqual(T.elso_mondat('Rövid. Másik.'), 'Rövid.')
+        self.assertLessEqual(len(T.elso_mondat('x' * 200)), 80)
+
+
+class CliTeszt(Alap):
+    def hiv(self, *args):
+        ki, hiba = io.StringIO(), io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(hiba):
+            kod = T.main(list(args))
+        return kod, ki.getvalue(), hiba.getvalue()
+
+    def test_ismeretlen_szal_2(self):
+        self.assertEqual(self.hiv('allapot', '999', '--offline')[0], 2)
+
+    def test_hibas_argumentum_2(self):
+        self.assertEqual(self.hiv('torol', '241')[0], 2)
+
+    def test_hibas_tabla_2(self):
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        os.makedirs(os.path.join(g, 'adat'))
+        with open(os.path.join(g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8') as f:
+            f.write('szal\tlepes\n241\tA\n')
+        self.assertEqual(self.hiv('allapot', '241', '--offline', '--gyoker', g)[0], 2)
+
+    def test_offline_json(self):
+        g = self.gyoker([sor('A'), sor('B', fugg='A')])
+        kod, ki, _ = self.hiv('allapot', '241', '--offline', '--json', '--gyoker', g)
+        self.assertEqual(kod, 0)
+        adat = json.loads(ki)
+        self.assertEqual([x['allapot'] for x in adat['lepesek']], ['szabad', 'var'])
+        kod, ki, _ = self.hiv('szabad', '241', '--offline', '--json', '--cimzett', 'local_q', '--gyoker', g)
+        adat = json.loads(ki)
+        self.assertEqual(kod, 0)
+        self.assertEqual([x['lepes'] for x in adat['szabad']], ['A'])
+        self.assertIn('local_q', adat['szabad'][0]['mezok']['prompt'])
+
+    def test_cimzett_helyorzo_figyelmeztetessel(self):
+        g = self.gyoker([sor('A')])
+        kod, ki, _ = self.hiv('szabad', '241', '--offline', '--gyoker', g)
+        self.assertEqual(kod, 0)
+        self.assertIn('<CÍMZETT>', ki)
+        self.assertTrue(ki.startswith('FIGYELMEZTETÉS:'))
+
+    def test_a_valodi_tabla_olvashato(self):
+        kod, ki, _ = self.hiv('allapot', '241', '--offline')
+        self.assertEqual(kod, 0)
+        self.assertIn('KI3', ki)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)
