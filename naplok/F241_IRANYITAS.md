@@ -317,6 +317,25 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Ezek után:** K57 a végső mainen → Codex-minta → C5 → új kiadás.
 - Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` (külön PR-ban, a `claude/f241-orkesztrator-atado-1214b` ágon).
 
+### D37 — külső modellek a reset előtt; a bevitel indul (az orkesztrátor átvezetése, 2026-12-19)
+- **Külső munka a reset előtt** (a heti Claude-keret 97–98%-on állt; a szerkesztő kérésére): Codex, DeepSeek és Anthropic API végzett előkészítést. A kiírások: `naplok/KULSO_*_kerdes_*.md`; a sablon: `sablonok/KULSO_FELADAT_SABLON.md`; az eredmények és a négy független Opus-ellenőr ítélete: `naplok/F241_KULSO_FELADATOK_OSSZESITO_2026-12-19.md` (a doku-gazda PR-jában).
+- **Munkamegosztás** (a 2026-12-16-i harmadik ítélet mérése alapján, 13 tétel): magyar állítás- és hibakeresés a Codexé (`gpt-6.1-sol`, második kéz `gpt-5.6-luna`; astra soha: a szerkesztő, 2026-12-16: „Soha nem fér bele az 5 órás keretbe.”). A DeepSeek tömeges és gépies munkára, programozásra és héber–görög adatra való; magyar szöveg megítélésére nem (elnéző).
+- **A szerkesztő döntései, 2026-12-19,** kérdésre adott válasz:
+  - ALVIL-001 lánca: „D: Zsolt 6–141” (15 vers);
+  - SECE G2928: „לָאַט”;
+  - K54 Károli-számláló: „Javítás PR-ban”;
+  - bemenet-teljességi kivétellista: „Elfogadom” (6 kivétel; 3 valódi hiány nyitott tétel).
+- **Bevitel:** a szerkesztő, 2026-12-19: „Igen, indítsd”. Négy gazda, saját worktree-ben:
+  - doku (Sonnet; a szerkesztő: „Igen, állítsd át a doku- és adat-gazdát Sonnetre”);
+  - Károli + K54 + héber szórend (Opus);
+  - adat: SECE, BDB (Sonnet);
+  - kapuk + gyorsítás (Opus).
+
+  A merge az integrátoré. A közös táblákat (`adat/hibaokok.tsv`, `adat/javitosor_ok.tsv`) író ágak sorban olvadnak be.
+- **Szabálysértés:** két külső modell a fő munkafába írt, commit nélkül (a K54-számláló és a `gepsor.py`). A fő munkafa visszaállítva, a változások mentve: `D:\Claude\kulso_mentes_2026-12-19\`.
+- **A kiadási út** (friss lapok, kettős átolvasás, #1267, #1269, ANTROP nulláról, K57, C5) a reset óta sem indult; az indítása a szerkesztő szava.
+- Részletes átadó: `naplok/F241_orkesztrator_atado_2026-12-19.md` (ág `claude/f241-orkesztrator-atado-1219`).
+
 
 ## Nyitott kérdések
 
