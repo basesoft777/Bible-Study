@@ -235,6 +235,33 @@ class AllapotTeszt(Alap):
         self.assertEqual(self.kod(f, 'K1'), 'szabad')
 
 
+class AgInfoGitTeszt(unittest.TestCase):
+    """Az ős-próba álpozitívja: valódi ideiglenes git-repó."""
+
+    def git(self, g, *a):
+        import subprocess
+        return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false'] + list(a),
+                              cwd=g, capture_output=True, check=True).stdout.decode('utf-8').strip()
+
+    def test_friss_ag_nem_beolvadt_pr_merge_ag_igen(self):
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        self.git(g, 'init', '-q', '-b', 'main')
+        self.git(g, 'commit', '-q', '--allow-empty', '-m', 'c1')
+        self.git(g, 'branch', 'claude/friss')            # commit nélküli ág c1-en
+        self.git(g, 'checkout', '-q', '-b', 'claude/kesz')
+        self.git(g, 'commit', '-q', '--allow-empty', '-m', 'b1')
+        self.git(g, 'checkout', '-q', 'main')
+        self.git(g, 'merge', '-q', '--no-ff', 'claude/kesz', '-m', 'Merge pull request')
+        self.git(g, 'commit', '-q', '--allow-empty', '-m', 'c3')   # a main továbbhaladt
+        self.git(g, 'update-ref', 'refs/remotes/origin/main', 'main')
+        friss = T.ag_info('claude/friss', g)
+        kesz = T.ag_info('claude/kesz', g)
+        self.assertIs(friss['beolvadt'], False)
+        self.assertIs(kesz['beolvadt'], True)
+        self.assertFalse(T.ag_info('claude/nincs', g)['van'])
+
+
 class KimenetTeszt(Alap):
     MOST = __import__('datetime').datetime(2026, 12, 19, 14, 5)
 
