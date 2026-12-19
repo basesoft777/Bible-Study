@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-19",
-   "commit": "22475e39b"
+   "commit": "d78235edb"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7449,6 +7449,16 @@
      "🟢"
     ],
     "sor": 1147
+   },
+   {
+    "id": "DT1220",
+    "feladat": "A SECE-bevitel: a G2928 (κρύπτω) héber megfelelőjének javított alakja és a kétkezes bevitel jóváhagyása (F241; 2026-12-19)",
+    "kerdes": "A G2928 SECE-szócikkében a `לָעַט` elem betűcsere: a második kéz a `לוּט` (a Macula-lemma), az első kéz a `לָאַט` (a 2Sám 19:5 Macula-token felszíni alakja, H3813) alakot javasolta. Melyik kerüljön az `adat/sece_javitas.tsv`-be, és bevihető-e a SECE kétkezes anyaga (35 + 15 betűcsere-javítás, 4 nem_hiba ítélet, a H2416C alsor két sora, a H7451 két nem_hiba sora)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1148
    }
   ],
   "javasolt": [],
