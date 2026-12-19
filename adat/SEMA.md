@@ -3409,6 +3409,27 @@ Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
 
 **`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
 
+### 2.102 `szerep_szerzodesek.tsv` — a session-szerepek elvárt szerződései (F241-KI0, 2026-12-19)
+
+Kézi tábla. Egy sor egy session-szerep elvárt szerződése; a `eszkozok/terv_futtat.py` a `szabad` kimenet promptjába, a Feladat-sor után
+`Szerződés (<szerep>):` blokkként írja (`.claude/commands/terv-futtat.md`). Forrás: a szerkesztő, 2026-12-19, a „mik a sessionok elvárt
+szerződései?” kérdésre adott táblára: „Igen, a szerepszerződések kerüljenek a futtatóba”. Szabályt nem másol: a `hivatkozas` a szabályhely.
+A `szerkesztő` nem session, nincs szerződése.
+
+| Oszlop | Tartalom |
+|---|---|
+| `szerep` | a szerep neve; a tervtábla `szerep` értékére a `eszkozok/modell_szerepek.json` `kulcsszavak`-ján át képezhető (pl. `független ellenőr` ↔ az `ellenőr` kulcsszó); `*`: a közös sor |
+| `modell` | a kért modell családja (az első szó számít); ahol a szerep a `modell_szerepek.json`-ban is áll, csak tükör: a json `ajanlott[0]`-ja az egyetlen hely, az eltérés a futtató figyelmeztetése és a teszt bukása |
+| `effort` | a szerződés effortja (az első szó számít; üres: nincs kikötés); a json `effort_min` alsó határ marad, ha a szerződés alacsonyabb, a futtató a magasabbat írja ki és figyelmeztet |
+| `bemenet`, `kimenet`, `tilos`, `jelent` | mit kap, mit ad (kész), mit nem tehet, kinek jelent |
+| `hivatkozas` | a szabályhely (egy szabály, egy hely: `CSAPDAK.md` „Hol áll egy szabály”) |
+
+**A `*` sor** a minden szerepre közös elvárásokat adja; a sémához illően a `kimenet` oszlopba kerül `közös:` előtaggal (a `tilos` és a
+`kimenet` jelentése a szerepsoroknál adott, a közös elvárás egyik sem), a prompt `- Közös:` sora. **Kulcs:** `szerep`. **Betöltő:**
+`eszkozok/terv_futtat.py` (`szerzodesek_olvas`); a tábla `split('\t')`-bel olvasandó. **Kapu:** nincs külön E-szabály; a
+`eszkozok/teszt_terv_futtat.py` bukik, ha a tervtábla valamely `szerep`-éhez (a `szerkesztő` kivételével) nincs szerződés, vagy a szerződés
+modellje eltér a `modell_szerepek.json`-tól.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi

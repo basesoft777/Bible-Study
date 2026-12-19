@@ -88,6 +88,7 @@ class Alap(unittest.TestCase):
         os.makedirs(os.path.join(g, 'adat'))
         os.makedirs(os.path.join(g, 'eszkozok'))
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json'), os.path.join(g, 'eszkozok', 'modell_szerepek.json'))
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'adat', 'szerep_szerzodesek.tsv'), os.path.join(g, 'adat', 'szerep_szerzodesek.tsv'))
         with open(os.path.join(g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('# teszt\n' + FEJ + '\n' + '\n'.join(sorok) + '\n')
         return g
@@ -268,7 +269,8 @@ class KimenetTeszt(Alap):
     def mezok(self, sorok, lepes, hamis=None, cimzett='local_x'):
         f, _ = self.fut(sorok, hamis)
         s = f.sor_szerint[lepes]
-        return f, T.indito_mezok(f, s, T.szerepek_olvas(f.gyoker), cimzett, self.MOST)
+        szerzodesek, kozos = T.szerzodesek_olvas(f.gyoker)
+        return f, T.indito_mezok(f, s, T.szerepek_olvas(f.gyoker), cimzett, self.MOST, szerzodesek, kozos)
 
     def test_cim_modell_es_kapuk(self):
         f, m = self.mezok([sor('K1')], 'K1')
@@ -305,7 +307,8 @@ class KimenetTeszt(Alap):
         self.assertTrue(p[4].startswith('Függés:'))
         self.assertTrue(p[5].startswith('Feladat: Harmadik lépés. Kész-mérce: '))
         self.assertIn('naplok/F241_KIADASI_TERV_2026-12-19.md, „K3” pont.', p[5])
-        self.assertTrue(p[6].startswith('Menet: '))
+        self.assertEqual(p[6], 'Szerződés (gazda):')
+        self.assertTrue(any(x.startswith('Menet: ') for x in p[7:]))
         self.assertTrue(any(x.startswith('Az okhoz tartozó adat/hibaokok.tsv') for x in p))
         self.assertTrue(any(x.startswith('Lapgen-futás csak a VPS-en') for x in p))
         self.assertTrue(p[-1].startswith('Megállás: '))
@@ -390,6 +393,67 @@ class KimenetTeszt(Alap):
         self.assertTrue(r.endswith('…'))
         self.assertLessEqual(len(r), 120)
         self.assertFalse(r[:-1].endswith('sz'))
+
+
+class SzerzodesTeszt(Alap):
+    GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def valodi(self):
+        return T.szerzodesek_olvas(self.GYOKER), T.szerepek_olvas(self.GYOKER)
+
+    def test_minden_tervszerephez_van_szerzodes(self):
+        (szerzodesek, kozos), szerepek = self.valodi()
+        self.assertIsNotNone(kozos)
+        for s in T.tabla_olvas(self.GYOKER):
+            if s['szerep'] and s['szerep'] != 'szerkesztő':
+                self.assertIsNotNone(T.szerzodes_a_szerephez(s['szerep'], szerzodesek, szerepek), 'nincs szerződés: %s (%s)' % (s['szerep'], s['lepes']))
+        self.assertNotIn('szerkesztő', szerzodesek)
+
+    def test_valodi_szerzodes_modellje_egyezik_a_jsonnal(self):
+        (szerzodesek, _), szerepek = self.valodi()
+        self.assertEqual([x for x in T.szerzodes_elteresek(szerzodesek, szerepek) if 'modellje' in x], [])
+
+    def test_modell_elteres_buktat(self):
+        (szerzodesek, _), szerepek = self.valodi()
+        rossz = {k: dict(v) for k, v in szerzodesek.items()}
+        rossz['gazda']['modell'] = 'sonnet'
+        self.assertTrue(any('gazda szerződés modellje (sonnet)' in x for x in T.szerzodes_elteresek(rossz, szerepek)))
+
+    def test_effort_also_hatar(self):
+        (szerzodesek, _), szerepek = self.valodi()
+        # az orkesztrátor szerződése medium, a json effort_min-je high: a magasabb érvényes, és figyelmeztet
+        self.assertTrue(any('orkesztrátor szerződés effortja (medium)' in x for x in T.szerzodes_elteresek(szerzodesek, szerepek)))
+        s = {'kesz_merce': 'x'}
+        self.assertEqual(T.effort_szamol(s, T.szerep_sor('orkesztrátor', szerepek), szerzodesek['orkesztrátor']), 'high')
+        self.assertEqual(T.effort_szamol(s, T.szerep_sor('gazda', szerepek), szerzodesek['gazda']), 'medium')
+        self.assertEqual(T.effort_szamol(s, None, szerzodesek['tervező']), 'xhigh')
+
+    def test_effort_figyelmeztetes_csak_az_erintett_szerepre(self):
+        (szerzodesek, _), szerepek = self.valodi()
+        self.assertEqual(T.szerzodes_elteresek(szerzodesek, szerepek, {'gazda'}), [])
+
+    def test_szabad_kimenet_tartalmazza_a_szerzodes_szoveget(self):
+        f, _ = self.fut([sor('K1')])
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        p = mezok[0]['mezok']['prompt'].split('\n')
+        i = p.index('Szerződés (gazda):')
+        self.assertTrue(p[i - 1].startswith('Feladat:'))
+        self.assertIn('- Bemenet: a tervlépés sora', p)
+        self.assertIn('- Tilos: merge, hatókörbővítés, tartalmi döntés', p)
+        self.assertTrue(any(x.startswith('- Közös: modell-ellenőrzés elsőként') for x in p))
+        self.assertIn('Szerződés (gazda):', szoveg)
+        self.assertFalse(any(x.startswith('Megállás:') and 'tartalmi döntés' in x for x in p))
+        self.assertTrue(any(x.startswith('Merge nem a tiéd') for x in p))
+
+    def test_hibas_szerzodes_fejlec_figyelmeztet(self):
+        g = self.gyoker([sor('K1')])
+        with open(os.path.join(g, 'adat', 'szerep_szerzodesek.tsv'), 'w', encoding='utf-8') as fi:
+            fi.write('szerep\tmodell\nx\ty\n')
+        f = T.Futtato(g, '241', offline=True)
+        f.szamol_mind()
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        self.assertIn('fejléce eltér', szoveg)
+        self.assertNotIn('Szerződés (gazda):', mezok[0]['mezok']['prompt'])
 
 
 class CliTeszt(Alap):
