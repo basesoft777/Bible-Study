@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-14",
-   "commit": "556cf8c4a"
+   "datum": "2026-12-19",
+   "commit": "22475e39b"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7409,6 +7409,46 @@
      "🟢"
     ],
     "sor": 1143
+   },
+   {
+    "id": "DT1216",
+    "feladat": "ALVIL-001: a motívum lánca az egyverses Zsolt 16:10 helyett a Zsolt 6–141 (F241 külső feladatok; 2026-12-19)",
+    "kerdes": "A H7585 (seól) láncát a motívumforrás egyetlen versben (Zsolt 16:10) adja meg. A Codex két modellje (`gpt-6.1-sol`, vak második kézként `gpt-5.6-luna`) négy lehetőséget mért: A egyverses (1 vers); B az 1Móz 37–44 lánca (4 vers); C a Zsolt 16–49 lánca (6 vers); D a Zsolt 6–141 lánca (15 vers). Mindkét modell a D-t ajánlotta; kritériumütközés egyik lehetőségnél sincs.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1144
+   },
+   {
+    "id": "DT1217",
+    "feladat": "SECE: a G2928 javított héber alakja (F241 külső feladatok; 2026-12-19)",
+    "kerdes": "A G2928 κρύπτω SECE-beli héber alakja לָעַט (H3938, „lenyel”); a Codex-javaslat לוּט (a Macula 2Sám 19:5!2 tokenje, H3813 „betakar”). A javított alak a `adat/sece_javitas.tsv` bevitele előtt eldöntendő volt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1145
+   },
+   {
+    "id": "DT1218",
+    "feladat": "K54: a Károli-számláló (`KAROLI-SZOTARI-ALAK`) javítása PR-ban megy (F241 külső feladatok; 2026-12-19)",
+    "kerdes": "A K54-mérés bukó módban a Károli-számlálón 0,75-ös teljességet adna (HIBA). A Codex kéretlenül, a fő munkafán commit nélkül javította a számlálót (Károli 18 → 133 találat, teljesség 1,00; a héber szórend számláló 49 → 8, pontosság 1,00); a fájlok mentve: `D:\\Claude\\kulso_mentes_2026-12-19\\`. Elfogadott pontosság vagy javítás?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1146
+   },
+   {
+    "id": "DT1219",
+    "feladat": "A bemenet-teljesség kivétellistája: 6 kivétel a táblába, 3 valódi hiány pótlási tétel (F241 külső feladatok; 2026-12-19)",
+    "kerdes": "A Codex 30 hiányt osztályozott: 6 kivétel, 3 valódi hiány (3 sürgős), 20 nulláról készülő vagy befagyasztott lap, 1 kérdés. Elfogadja-e a szerkesztő a kivétellistát?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1147
    }
   ],
   "javasolt": [],
