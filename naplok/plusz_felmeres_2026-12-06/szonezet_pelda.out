@@ -1,0 +1,18 @@
+G0536 pár 9 vers 8 könyv 4
+  alakok: [('zsengéje', 3), ('zsenge', 2), ('zsengéjök', 1), ('első', 1), ('zsengéiül', 1), ('zsengéjének', 1)]
+H1486 pár 81 vers 67 könyv 18
+  alakok: [('sors', 40), ('sorsot', 23), ('sorsvetés', 3), ('része', 2), ('sorsuk', 2), ('sorssal', 1), ('örökségünk', 1), ('sorsodra', 1), ('sorsok', 1), ('részed', 1), ('sorsod', 1), ('által', 1), ('való', 1), ('sorsodat', 1), ('sorsomat', 1)]
+H1486 pont 13 [('-/1/-', '1 lot for dividing land, especially that which Joshua cast a'), ('-/2/-', '2 lot for assigning to service, duty or punishment,'), ('-/2/a', 'a. concerning the goats on day of atonement, Lev 16:8 (עַל נ'), ('-/2/b', 'b. assigning priests to their courses, singers, musicians & '), ('-/2/c', 'c. cast lots for dwelling in Jerusalem (ג ׳הִמִּיל) Neh 1:11'), ('-/2/d', 'd. for supplying wood for altar-fire Neh 10:35 (עַל הִמִּיל)'), ('-/2/e', 'e. Judg 20:9 בְּג ׳עָלֶיהָ, reference to 20:10 (determining '), ('-/2/f', 'f. to determine guilty persons Jonah 1:7 (twice in verse) (b'), ('-/2/g', 'g. in allotting slaves Joel 4:3גּ ׳יַדּוּ אֶלעַֿמִּי; Nahum '), ('-/2/h', 'h. in distributing plundered garments Psa 22:19 (על הִמִּיל)'), ('-/2/i', 'i. to determine favourable day for a scheme, הִמִּיל Est 3:7'), ('-/3/-', '3 thing assigned, apportioned, allotted especially of land a'), ('-/4/-', '4 portion = recompence, retribution Isa 17:14 (|| חֵלֶק), Je')]
+G0536 pont 3 [('-/-/a', 'a. of persons consecrated to God, leading the rest in time: '), ('-/-/b', 'b. of persons superior in excellence to others of the same c'), ('-/-/c', 'c. οἱ ἔχοντες τήν ἀπαρχήν τοῦ πνεύματος who have the first-f')]
+H1486 idézett vers pontonként [('-/1', 30), ('-/3', 16), ('-/2/b', 12), ('-/2/a', 5), ('-/2/f', 5), ('-/2/g', 3), ('-/2/e', 2), ('-/2/i', 2), ('-/4', 2), ('-/2/c', 1), ('-/2/d', 1), ('-/2/h', 1)]
+G0536 idézett vers pontonként [('-/-/a', 6), ('-/-/b', 1), ('-/-/c', 1)]
+H1486 LXX [(('κλῆρος', 'G2819'), 20), (('κλήρους', 'G2819'), 16), (('κλῆρον', 'G2819'), 10), (('κλήρῳ', ''), 7), (('κλήρου', 'G2819'), 4)]
+   G0536 1Kor 15:23 Első ['-/-/a']
+G0536 [(('zsengéje', '-/-/a'), 3), (('zsengéjök', '-/-/a'), 1), (('első', '-/-/a'), 1), (('zsenge', '-/-/a'), 1), (('zsengéiül', '-/-/b'), 1), (('zsengéjének', '-/-/c'), 1), (('zsenge', 'nincs idézve'), 1)]
+   H1486 4Móz 36:3 örökségünk ['-/3']
+   H1486 Ézs 57:6 részed ['-/3']
+   H1486 Józs 15:1 által ['-/3']
+   H1486 Józs 15:1 való ['-/3']
+   H1486 Józs 15:1 része ['-/3']
+   H1486 Józs 16:1 része []
+H1486 [(('sors', '-/1'), 23), (('sors', '-/3'), 9), (('sors', '-/2/b'), 5), (('sorsot', '-/2/b'), 4), (('sorsot', '-/1'), 4), (('sorsot', '-/2/a'), 3), (('sorsot', '-/2/g'), 3), (('sors', '-/2/a'), 2), (('sorsot', '-/2/i'), 2), (('sors', '-/2/f'), 2), (('sorsot', '-/2/f'), 2), (('sorsot', 'nincs idézve'), 2), (('sorssal', '-/1'), 1), (('sorsvetés', '-/1'), 1), (('örökségünk', '-/3'), 1), (('sorsot', '-/2/e'), 1), (('sorsodra', '-/3'), 1), (('sorsok', '-/4'), 1), (('részed', '-/3'), 1), (('sorsod', '-/4'), 1)]
