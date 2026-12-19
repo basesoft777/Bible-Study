@@ -45,8 +45,17 @@ class InditasFugges(unittest.TestCase):
         u = ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: .'))
         self.assertIn('ütközik', u)
 
-    def test_szovegkozbeni_hianyos_sor_deny(self):
-        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Lásd a Függés: main-en kell: semmi sort')))
+    def test_prozaban_emlitett_fuggés_nem_sor(self):
+        jo = ALAP + JO
+        for proza in ('Korlátok: a Függés: sort ne írd át.', 'Feladat: az 5. pont (Függés: sor) szerint', 'Megjegyzés: main-függés: PR 1290 kell előbb.'):
+            self.assertIsNone(ff.feldolgoz(be(jo + proza)), proza)
+        u = ff.feldolgoz(be(ALAP + 'Korlátok: a Függés: sort ne írd át.'))
+        self.assertIn('hiányzik a `Függés:` sor', u)
+
+    def test_magyarazatos_ertek_at(self):
+        for sor in ('Függés: main-en kell: semmi; lapot generál: igen (EL-12 lapja); ütközik: nem.',
+                    'Függés: main-en kell: PR 1290 -> merge előbb; lapot generál: nem; ütközik: nem. ⚠ szerkesztői szó: „a <PR> után” (IRANY.md)'):
+            self.assertIsNone(ff.feldolgoz(be(ALAP + sor)), sor)
 
     def test_nem_gazdaindito_at(self):
         self.assertIsNone(ff.feldolgoz(be('Utód: folytasd az átadót.\nFeladat: y')))

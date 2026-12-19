@@ -23,7 +23,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 ESZKOZ = 'mcp__ccd_session__start_session'
 MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
 # a `Függés:` jelzőtől a sor végéig tart a tartalom; a sor előtagja (számozás, felsorolásjel, backtick, „<szál> — ”) tetszőleges
-FUGGES_JELZO = re.compile(r'Függés\s*:', re.IGNORECASE)
+# csak az a sor számít `Függés:` sornak, ahol a jelzőt (nagy F-fel) rögtön a `main-en kell` tag követi; a prózában említett „Függés:” szó nem
+FUGGES_JELZO = re.compile(r'Függés\s*:(?=[\s*_`]*main-en\s+kell)')
 JELOLO = '`*_„"”“\'’ \t'  # az érték körüli jelölők, a vizsgálat előtt levágva
 TAGOK = (
     ('main-en kell:', re.compile(r'main-en\s+kell\s*:\**\s*([^;]*)', re.IGNORECASE)),
@@ -34,10 +35,10 @@ TAGOK = (
 
 def tag_rendben(nev, ertek):
     ertek = ertek.strip().strip(JELOLO).rstrip('.').strip(JELOLO)
-    if not ertek or '<' in ertek or '>' in ertek or ertek.startswith(('…', '...')):
+    if not ertek or ertek.startswith(('<', '…', '...')):
         return False
     if nev.startswith('lapot'):
-        return ertek.lower() in ('igen', 'nem')
+        return re.match(r'(igen|nem)\b(?!\s*/)', ertek, re.IGNORECASE) is not None
     return True
 
 
