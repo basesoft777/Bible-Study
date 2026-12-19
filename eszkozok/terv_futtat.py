@@ -46,6 +46,7 @@ SZALAK = {
 MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
+ELETKOR_ORA = 24   # `fut` csak élő munka: a nyitott PR utolsó commitja / az ág utolsó commitja ennél frissebb; régebbi: `áll`
 PR_MINTA = re.compile(r'PR\s*#(\d+)')
 AG_MINTA = re.compile(r'ág\s+(claude/[\w./-]+)')
 CSOPORT_MINTA = re.compile(r'ütközési csoport:\s*([A-Za-z0-9]+)')
@@ -69,8 +70,8 @@ def _futtat(args, cwd, idokorlat=30):
 
 
 def gh_pr_allapot(szam, gyoker=GYOKER):
-    """{'state': ..., 'mergedAt': ...} vagy None (a hívás hibázott)."""
-    r = _futtat(['gh', 'pr', 'view', str(szam), '--json', 'state,mergedAt'], gyoker)
+    """{'state', 'mergedAt', 'commits', 'updatedAt'} vagy None (a hívás hibázott)."""
+    r = _futtat(['gh', 'pr', 'view', str(szam), '--json', 'state,mergedAt,commits,updatedAt'], gyoker)
     if r is None or r[0] != 0:
         return None
     try:
@@ -80,17 +81,44 @@ def gh_pr_allapot(szam, gyoker=GYOKER):
     return adat if isinstance(adat, dict) else None
 
 
-def ag_van(ag, gyoker=GYOKER):
-    """True / False; None, ha sem a távoli, sem a helyi vizsgálat nem dönthető el."""
-    t = _futtat(['git', 'ls-remote', '--heads', 'origin', ag], gyoker)
-    if t is not None and t[0] == 0 and t[1].strip():
-        return True
-    h = _futtat(['git', 'rev-parse', '--verify', '-q', 'refs/heads/%s' % ag], gyoker)
-    if h is not None and h[0] == 0:
-        return True
-    if t is None or t[0] != 0 or h is None:
+def gh_beolvadt_prok(ag, gyoker=GYOKER):
+    """Az ág fejű, beolvadt PR-ok számai (lista); None, ha a hívás hibázott."""
+    r = _futtat(['gh', 'pr', 'list', '--head', ag, '--state', 'merged', '--json', 'number'], gyoker)
+    if r is None or r[0] != 0:
         return None
-    return False
+    try:
+        return [int(x['number']) for x in json.loads(r[1])]
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def ag_info(ag, gyoker=GYOKER):
+    """{'van': bool, 'pusholt': bool, 'utolso': datetime|None, 'beolvadt': bool|None}; None, ha a vizsgálat nem sikerült."""
+    for ref, pusholt in (('refs/remotes/origin/%s' % ag, True), ('refs/heads/%s' % ag, False)):
+        v = _futtat(['git', 'rev-parse', '--verify', '-q', ref], gyoker)
+        if v is None:
+            return None
+        if v[0] != 0:
+            continue
+        t = _futtat(['git', 'log', '-1', '--format=%cI', ref], gyoker)
+        utolso = _ido(t[1].strip()) if t and t[0] == 0 else None
+        o = _futtat(['git', 'merge-base', '--is-ancestor', ref, 'origin/main'], gyoker)
+        beolvadt = None if o is None or o[0] not in (0, 1) else o[0] == 0
+        return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt}
+    return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None}
+
+
+def _ido(szoveg):
+    try:
+        d = datetime.datetime.fromisoformat((szoveg or '').replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=datetime.timezone.utc)
+
+
+def fetch_origin(gyoker=GYOKER):
+    r = _futtat(['git', 'fetch', '-q', 'origin'], gyoker, idokorlat=120)
+    return r is not None and r[0] == 0
 
 
 def main_hash(gyoker=GYOKER):
@@ -144,12 +172,15 @@ def szerep_sor(szerep, szerepek):
 # Állapotszámítás
 # ---------------------------------------------------------------------------
 class Futtato:
-    def __init__(self, gyoker, szal, offline=False, gh=None, ag=None):
+    def __init__(self, gyoker, szal, offline=False, gh=None, ag=None, ghlista=None, most=None):
         self.gyoker = gyoker
         self.szal = szal
         self.offline = offline
         self._gh = gh or (lambda n: gh_pr_allapot(n, gyoker))
-        self._ag = ag or (lambda a: ag_van(a, gyoker))
+        self._ag = ag or (lambda a: ag_info(a, gyoker))
+        self._ghlista = ghlista or (lambda a: gh_beolvadt_prok(a, gyoker))
+        self.most = most or datetime.datetime.now(datetime.timezone.utc)
+        self._lista_gyorsitotar = {}
         self.figyelmeztetesek = []
         if offline:
             self.figyelmeztetesek.append('offline mód: a PR- és ágállapot ismeretlen, a lépések a táblai állapot szerint számítanak')
@@ -177,11 +208,64 @@ class Futtato:
         if self.offline:
             return None
         if nev not in self._ag_gyorsitotar:
-            v = self._ag(nev)
+            v = self._ag(nev)   # ag_info szótár vagy None
             if v is None:
                 self.figyelmeztetesek.append('az ág (%s) vizsgálata nem sikerült: az állapota ismeretlen' % nev)
             self._ag_gyorsitotar[nev] = v
         return self._ag_gyorsitotar[nev]
+
+    def beolvadt_prok(self, nev):
+        if self.offline:
+            return None
+        if nev not in self._lista_gyorsitotar:
+            v = self._ghlista(nev)
+            if v is None:
+                self.figyelmeztetesek.append('a gh pr list hibázott az ágnál (%s): a beolvadása PR-ból ismeretlen' % nev)
+            self._lista_gyorsitotar[nev] = v
+        return self._lista_gyorsitotar[nev]
+
+    def friss(self, ido):
+        """True, ha az idő ELETKOR_ORA-n belüli (ismeretlen idő: friss, mert nem állíthatjuk, hogy áll)."""
+        return ido is None or (self.most - ido) <= datetime.timedelta(hours=ELETKOR_ORA)
+
+    def _pr_utolso_commit(self, adat):
+        commitok = adat.get('commits') or []
+        ido = _ido(commitok[-1].get('committedDate')) if commitok else None
+        return ido or _ido(adat.get('updatedAt'))
+
+    def elo(self, prs, ag_nev):
+        """Az élő munka: None, vagy {'kod': kesz|fut|all|lezart, 'szoveg', 'reszlet'}."""
+        if prs:
+            adatok = [(n, self.pr(n)) for n in prs]
+            if any(a is None for _, a in adatok):
+                return None
+            if all(a.get('state') == 'MERGED' for _, a in adatok):
+                r = ', '.join('PR #%s MERGED' % n for n, _ in adatok)
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            nyitott = [(n, a) for n, a in adatok if a.get('state') == 'OPEN']
+            if nyitott:
+                r = ', '.join('PR #%s' % n for n, _ in nyitott)
+                frissek = [self._pr_utolso_commit(a) for _, a in nyitott]
+                kod = 'fut' if any(self.friss(i) for i in frissek) else 'all'
+                return {'kod': kod, 'szoveg': '%s (%s)' % ('fut' if kod == 'fut' else 'áll', r), 'reszlet': r}
+            lezart = [n for n, a in adatok if a.get('state') == 'CLOSED']
+            if lezart:
+                r = ', '.join('PR #%s lezárva merge nélkül' % n for n in lezart)
+                return {'kod': 'lezart', 'szoveg': 'vár (%s)' % r, 'reszlet': r}
+            return None
+        if ag_nev:
+            beolvadt = self.beolvadt_prok(ag_nev)
+            if beolvadt:
+                r = ', '.join('PR #%s MERGED' % n for n in beolvadt)
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            info = self.ag(ag_nev)
+            if info and info.get('van'):
+                if info.get('beolvadt'):
+                    r = 'ág %s beolvadt az origin/main-be' % ag_nev
+                    return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+                kod = 'fut' if self.friss(info.get('utolso')) else 'all'
+                return {'kod': kod, 'szoveg': '%s (ág %s)' % ('fut' if kod == 'fut' else 'áll', ag_nev), 'reszlet': 'ág %s' % ag_nev}
+        return None
 
     # --- egy lépés állapota ---
     def allapot(self, lepes, verem=()):
@@ -203,29 +287,12 @@ class Futtato:
             return ered('kesz', 'kész', ', '.join('PR #%s' % n for n in prs) or 'tábla')
         if s['allapot'] == 'elvetve':
             return ered('elvetve', 'elvetve', 'tábla')
-        # 2. PR-ek
-        if prs:
-            adatok = [(n, self.pr(n)) for n in prs]
-            if all(a is not None for _, a in adatok):
-                if all(a.get('state') == 'MERGED' for _, a in adatok):
-                    r = ', '.join('PR #%s MERGED' % n for n, _ in adatok)
-                    return ered('kesz', 'kész (élő: %s)' % r, r)
-                nyitott = [n for n, a in adatok if a.get('state') == 'OPEN']
-                if nyitott:
-                    r = ', '.join('PR #%s' % n for n in nyitott)
-                    return ered('fut', 'fut (%s)' % r, r)
-                lezart = [n for n, a in adatok if a.get('state') == 'CLOSED']
-                if lezart:
-                    r = ', '.join('PR #%s lezárva merge nélkül' % n for n in lezart)
-                    return ered('var', 'vár (%s)' % r, r)
-        # 3. ág (csak ha nincs PR)
-        if not prs:
-            m = AG_MINTA.search(s['hivatkozas'])
-            if m:
-                nev = m.group(1).rstrip('.')
-                if self.ag(nev):
-                    return ered('fut', 'fut (ág %s)' % nev, 'ág %s' % nev)
-        # 4. függés
+        m = AG_MINTA.search(s['hivatkozas'])
+        elo = self.elo(prs, m.group(1).rstrip('.') if (m and not prs) else None)
+        # 1. táblai / élő kész
+        if elo and elo['kod'] == 'kesz':
+            return ered('kesz', elo['szoveg'], elo['reszlet'])
+        # 2. függés: a hiányzó előfeltétel vár-t ad, a PR/ág csak megjegyzés
         hianyzo = []
         for f in [x.strip() for x in s['fugg'].split(',') if x.strip()]:
             if f in verem or f not in self.sor_szerint:
@@ -233,7 +300,15 @@ class Futtato:
             elif self.allapot(f, verem)['kod'] != 'kesz':
                 hianyzo.append(f)
         if hianyzo:
-            return ered('var', 'vár (%s)' % ', '.join(hianyzo), ', '.join(hianyzo))
+            jegyzet = ''
+            if elo and elo['kod'] in ('fut', 'all'):
+                jegyzet = ' — %s%s' % (elo['reszlet'], ' nyitott' if elo['reszlet'].startswith('PR') else '')
+            elif elo and elo['kod'] == 'lezart':
+                jegyzet = ' — %s' % elo['reszlet']
+            return ered('var', 'vár (%s)%s' % (', '.join(hianyzo), jegyzet), ', '.join(hianyzo))
+        # 3. fut / áll / lezárt PR
+        if elo:
+            return ered(elo['kod'] if elo['kod'] != 'lezart' else 'var', elo['szoveg'], elo['reszlet'])
         if s['szerep'] == 'szerkesztő':
             return ered('szerkeszto', 'szerkesztői döntésre vár')
         return ered('szabad', 'szabad')
@@ -273,8 +348,8 @@ class Futtato:
             a = self.allapot(t['lepes'])
             if a['kod'] in ('kesz', 'elvetve'):
                 continue
-            nev = {'fut': 'fut', 'var': 'vár', 'szabad': 'szabad', 'szerkeszto': 'szerkesztői döntésre vár'}[a['kod']]
-            elemek.append('%s (%s%s)' % (t['lepes'], nev, ', ' + _tisztit(a['reszlet']) if a['kod'] == 'fut' and a['reszlet'] else ''))
+            nev = {'fut': 'fut', 'all': 'áll', 'var': 'vár', 'szabad': 'szabad', 'szerkeszto': 'szerkesztői döntésre vár'}[a['kod']]
+            elemek.append('%s (%s%s)' % (t['lepes'], nev, ', ' + _tisztit(a['reszlet']) if a['kod'] in ('fut', 'all') and a['reszlet'] else ''))
         return '%s-csoport: %s' % (csoport, ', '.join(elemek)) if elemek else 'nem'
 
 
@@ -283,11 +358,17 @@ def _tisztit(szoveg):
     return szoveg.replace(';', ',').replace('<', '').replace('>', '')
 
 
-def elso_mondat(szoveg, max_hossz=80):
-    m = re.search(r'[.!?](\s|$)', szoveg)
+def elso_mondat(szoveg, max_hossz=120):
+    """Az első mondat; mondatvég: `. ` (ha nem számjegy áll előtte), `!`, `?`; ha nincs max_hossz-on belül, szóhatáron vág „…”-lal."""
+    m = re.search(r'(?:(?<!\d)\.|[!?])(\s|$)', szoveg)
     s = szoveg[:m.start() + 1] if m else szoveg
     s = s.replace('|', '/')
-    return s if len(s) <= max_hossz else s[:max_hossz - 1].rstrip() + '…'
+    if len(s) <= max_hossz:
+        return s
+    vagott = s[:max_hossz - 1]
+    if ' ' in vagott:
+        vagott = vagott.rsplit(' ', 1)[0]
+    return vagott.rstrip(' ,;:') + '…'
 
 
 # ---------------------------------------------------------------------------
@@ -378,7 +459,7 @@ def allapot_kimenet(f, mind, most, hash_):
         ki += ['', 'Kiadás után', ''] + tabla(utan)
     szamok = {}
     for s in lathato:
-        k = f.allapot(s['lepes'])['szoveg'].split(' (')[0]
+        k = f.allapot(s['lepes'])['szoveg'].split(' (')[0].split(' — ')[0]
         szamok[k] = szamok.get(k, 0) + 1
     ki += ['', 'Összesen: %s' % ', '.join('%s: %d' % kv for kv in sorted(szamok.items()))]
     return '\n'.join(ki)
@@ -396,6 +477,9 @@ def szabad_kimenet(f, cimzett, most, hash_):
         ki.append('Nincs szabad lépés.')
         futo = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'fut']
         ki.append('Futó lépések: %s.' % (', '.join(futo) or 'nincs'))
+        all_ = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'all']
+        if all_:
+            ki.append('Álló lépések (ELETKOR_ORA=%d óránál régebbi munka, nem indítandó): %s.' % (ELETKOR_ORA, ', '.join(all_)))
         return '\n'.join(ki), []
     mezok = []
     for s in szabad:
@@ -454,6 +538,9 @@ def main(argv=None):
     except TablaHiba as e:
         print('Hibás tábla: %s' % e, file=sys.stderr)
         return 2
+    if not a.offline:
+        if not fetch_origin(a.gyoker):
+            f.figyelmeztetesek.append('a git fetch origin nem sikerült: az ágak állapota elavult lehet')
     f.szamol_mind()
     most = datetime.datetime.now()
     hash_ = None if a.offline else main_hash(a.gyoker)
