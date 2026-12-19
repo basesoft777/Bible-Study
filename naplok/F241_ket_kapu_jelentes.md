@@ -50,6 +50,34 @@ A CI-figyelmeztetésre kiírt mai 24/6 eredmény helyes. A kapuknak viszont mind
 - **E8:** ez a fájl.
 - **Az idézet:** kivéve a nyitott tételből.
 
+## 2b. Független ellenőrzés — 2. ellenőrzés
+
+RENDBEN
+Újraellenőrzés a `e3e079371` (javítás) és a `f97ab644e` (jelentés) commiton; a HEAD a f97ab644e3c8, a munkafa tiszta. Modell: claude-opus-5-5.
+
+| pont | eredmény | bizonyíték |
+|---|---|---|
+| tesztek | OK | `teszt_bemenet_teljesseg.py`: 14 teszt, OK. `teszt_ures_szakasz.py`: 11 teszt, OK |
+| CI-egyezés | OK | `push_elott.py --ci-egyezes`: „RENDBEN: … egyezik” |
+| 1. kapu, mai adat | OK | `bemenet_teljesseg.py`: 24 hiányzó, 0 hibás kivételsor, 0 nem eldönthető, 6 kivétel. Kilépési kód 0, `--kapu`-val 1. A 24 HIBA-sor tételesen azonos az 1. ellenőrzésben kapottal |
+| E1 | OK | `bemenet_teljesseg.py` `motivum_oszlopok`: a `motivum…`, `id_a`, `id_b` oszlop a fejléc alapján is motívumoszlop. Az `id` oszlopé csak akkor, ha az értéke motívumazonosító, egyébként az `ures_id_tabla` dönt, és a bemenet nem eldönthető. A kötelező bemenetek közül névvel csak a `visszhang_megfelelok`, `visszhang_tanuk`, `vitatott_forrasok` (`motivum`) és a `motivum_kapcsolatok` (`id_a`/`id_b`) érintett (a fejléceket `git show` paranccsal néztem), mind valódi azonosítóoszlop, ezért új álpozitív nincs. Teszt: `test_ures_motivumoszlopos_tabla_hiba` |
+| E2 | OK | `van_hiba` most a `nem_eldontheto` listát is nézi. A kiírás `HIBA  nem_eldontheto …`, ezt a CI-összefoglaló `^(HIBA\|…` grepje is elkapja. Teszt: `test_ures_id_tabla_es_hianyzo_fajl_nem_eldontheto_hiba` |
+| E3 | OK | A kötelező, oszlopos táblák közül csak a `funkcio_kapcsolok.tsv`-ben van `allapot` oszlop (9 aktiv, 1 felfuggesztve, 4 kivetel sor). A TEREMT-002 B53 értéke 3-ról 2-re csökkent, a felfüggesztett `SZPA_JOIN *` sor már nem számít |
+| E4 | OK | A kétszer álló kulcs egyik sora sem takar (`latott - ketszer`), ez az SEMA 2.102-ben is így áll. Teszt: `test_ketszer_allo_kulcs_egyik_sora_sem_takar` |
+| E5 | OK | `ures_szakasz.py` `lap_ellenoriz`: alulról összegzi az alszakaszokat, a puszta alcím már nem tartalom. A mai eredmény változatlan: 17 lap, 0 üres, 4 jelzett_hiany, a jelzett szakaszok ugyanazok, új álpozitív nincs. A korábbi rés (alcím → tartalom) lezárult: `test_ures_alcim_nem_tolti_meg_a_szulot` |
+| E5 elvetése | megáll | A mai generátorral a kiváltó szerkezet (bevezető, `### Ókori értelmezők`, `s9.tanu.nincs`) jelzett hiány, nem HIBA. A bemenethiányt az 1. kapu fogja: az ANTROP-001 B38 és B39 ma is HIBA (sor 56, 74). A visszhangblokk hiányát a lap maga nem mondja ki; ezt csak az 1. kapu fedi, és csak addig, amíg a motívum küszöbös és nincs rá kivétel |
+| E6–E8, idézet | OK | Az N-F241btkd nyitott tétel bekerült. A `naplok/F241_ket_kapu_jelentes.md` létezik (f97ab644e, +58 sor). A „Zsolt 6” idézetre a `git grep` a `nyitott/` alatt nem talál, kikerült |
+
+Két apró kozmetikai maradék, egyik sem eltérés:
+- `eszkozok/ures_szakasz.py:208`: halott `if True:` ág.
+- `eszkozok/bemenet_teljesseg.py:47`: a `DONTES_REF_RX` megjegyzése a `NEM_ELO_ALLAPOT` fölé került (a konstans az 50. sorban áll).
+
+A head-re nincs CI-futás, mert a kérésre csak a helyi parancsok futottak. A `bemenet_teljesseg.py` kimenetét ideiglenes fájlba irányítottam, hogy szűrni tudjam: `C:\Users\bases\AppData\Local\Temp\claude\s\254665388333\scratchpad\bt.txt`. Repófájlt nem írtam.
+
+### A két kozmetikai maradék
+
+Javítva (`7f66c7ad5`).
+
 ## 3. Zárás
 
 - Kész: a két kapu (figyelmeztető módban), a 6 kivétel, a SEMA 2.102, a DT-F241btk, az N-F241btka–d.
