@@ -323,7 +323,13 @@ def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
     return betu_javit(s, strong) if betu else s
 
 
-def _sorrend_csere(szoveg, strong, javitasok=None):
+def _sorrend_csere(szoveg, strong, javitasok=None, nyom=None):
+    """A kiválasztott cserék szövege; opcionális helyi nyom a számláló visszakövetéséhez.
+
+    A `nyom` lista csak a ténylegesen alkalmazott, nem átfedő cseréket kapja:
+    (bemeneti kezdet, vég, forrás, cél, kimeneti kezdet, vég). A pozíciók a változatlan
+    bemenetre, illetve a végső kimenetre vonatkoznak; a csere kiválasztását nem befolyásolják.
+    """
     parok = (javitasok if javitasok is not None else sorrend_javitasok()).get(_strong_kulcs(strong))
     if not parok or not szoveg:
         return szoveg
@@ -337,6 +343,12 @@ def _sorrend_csere(szoveg, strong, javitasok=None):
                 foglalt.append((i, e))
                 cserek.append((i, e, uj))
             i = szoveg.find(regi, i + 1)
+    if nyom is not None:
+        eltolas = 0
+        for i, e, uj in sorted(cserek):
+            kezdet = i + eltolas
+            nyom.append((i, e, szoveg[i:e], uj, kezdet, kezdet + len(uj)))
+            eltolas += len(uj) - (e - i)
     for i, e, uj in sorted(cserek, reverse=True):
         szoveg = szoveg[:i] + uj + szoveg[e:]
     return szoveg
