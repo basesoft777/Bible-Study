@@ -9,10 +9,10 @@
 A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálva. A „#1243” a `claude/f241-hu-illeszt-szemelyjel` ág; a két D20-felmérés a mainen még nincs, olvasás: `git show origin/claude/f241-hu-illeszt-szemelyjel:<út>`.
 
 ## a) HEBER-SORREND-MAGYAR-ATRENDEZ
-- **ok-azonosító:** `HEBER-SORREND-MAGYAR-ATRENDEZ` (a #1243-on; a mainen a `hibaokok.tsv`-ben még nincs).
+- **ok-azonosító:** `HEBER-SORREND-MAGYAR-ATRENDEZ` (a #1243-on; a mainen a `hibaokok.tsv`-ben még nincs (kiegészítés, 2026-12-19: a mainen az `adat/hibaokok.tsv` 30. sorában szerepel)).
 - **mi a hiba:** a BDB-kártya magyar szövegében a héber szavak sorrendje a forrásé marad, mert a megjelenítési csere nem talál: az olvasó fordított sorrendű héber szópárt lát. 16 829 javított `heber_sorrend` sorból 64-nél nem jut el a javítás a magyar szövegig.
 - **mért kiterjedés:** 49 nyitott (48 átrendezett + 1 lánc: H5769/14), plusz 15 beágyazott (szándékos kihagyás, nem hiba). 4 sor C1-vezérlő karakter miatt: H0637/8, H1980/17, H8034/5, H9000/5. Példák az átrendezettekre: H0637/8, H0702/6, H0784/4, H1980/17. A H7655 sz4 nem hiba (a megjelenítés cserél).
-- **érinti-e a küszöbös lapokat:** a felmérés szerint a három kiadott lapon (TEREMT-001, HAMART-001, ISTENTISZT-001) az érintett héber futam nem áll (H8034 és H1696 Strongja az ISTENTISZT-001-é, a futam nem). ALVIL-001, ANTROP-001, TEREMT-002: nem mérve (lapszinten). A D31-mérés Strong-szinten a H8034-et felső határként jelölte; lapszintű igazolás nincs.
+- **érinti-e a küszöbös lapokat:** a felmérés szerint a három vizsgált lapon (TEREMT-001, HAMART-001, ISTENTISZT-001; közülük a két utóbbi kiadott) az érintett héber futam nem áll (H8034 és H1696 Strongja az ISTENTISZT-001-é, a futam nem). ALVIL-001, ANTROP-001, TEREMT-002: nem mérve (lapszinten). A D31-mérés Strong-szinten a H8034-et felső határként jelölte; lapszintű igazolás nincs.
 - **gyökérok helye:** `eszkozok/bdb_rovidites.py:326` (`_sorrend_csere`); hívók: `eszkozok/lapgen/bemenet/kartya.py:363`, `eszkozok/olvaso_szerver/blokkok.py:987, 1006`, `lexikon_general.py:4657`.
 - **javítási terv:** (1) a 4 C1-sor: a `_sorrend_csere` figyelmen kívül hagyja a C1-vezérlő karaktert (kód); (2) H5769: az egymásba érő két párt (`ע עד` → `עד ע`, `ע ׳חק` → `חק ע׳`) együtt, nem egymás után cserélni; (3) a maradék ~44 sor: soronkénti kézi döntés (a fordítás átrendezte vagy szétírta a futamot).
 - **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok heber_sorrend_magyar_atrendez`: 49 → 0 (a 15 beágyazott külön sorban marad, nem hiba).
@@ -38,11 +38,11 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
   3. a számláló „animal”-glosszájának jelöltválasztási hibája;
   4. a `nev`-ág bővítése (H0953B-típus, „X of Y” alakú TBESH-névjelentés);
   5. G0639|H6565: a számolt hiba javítása (Ézs 24:19, Hithpolel, a H6565B „to split” szócikkében áll; TBESH:8945).
-- **mért kiterjedés:** 1 számolt hiba, 20 név szerint nyitott; a szűrt mérés: VALÓDI 4 / ÁLPOZITÍV 0 / NEM ELDÖNTHETŐ 5, pontosság 1,00 (n=9, kis minta); az előző mérés 3/6 = 0,50 (n=11), 4/6 = 0,67 a három nem_hiba-jelölt után. Megfigyelés: a G1404, G1587, G2342 az ítélettáblán `nem_eldontheto`, a mérés VALÓDI.
+- **mért kiterjedés:** 1 számolt hiba, 18 név szerint nyitott; a szűrt mérés: VALÓDI 4 / ÁLPOZITÍV 0 / NEM ELDÖNTHETŐ 5, pontosság 1,00 (n=9, kis minta); az előző mérés 3/6 = 0,50 (n=11), 4/6 = 0,67 a három nem_hiba-jelölt után. Megfigyelés: a G1404, G1587, G2342 az ítélettáblán `nem_eldontheto`, a mérés VALÓDI.
 - **érinti-e a küszöbös lapokat:** a jelentés szerint olvasói hatás a küszöbös lapokon nincs (H7451: HAMART-001; H2416: ANTROP-001); a 2026-12-14-i commitolt-lapi mérés viszont látható helyet talált (az s) és az u) tétel: ANTROP-001:551; HAMART-001:1014, 1346, 1244, 1245, 1280); nem hiba: a D31 szerint a tokenenkénti alsor-választás ötlet (f) pont); a szerkesztő 2026-12-14: „nem láttuk hibásnak”; a félkész munka: `claude/f241-h7451-tokenglossza` (bf55b8b5a), állapotfájl az ágon. A D31 Strong-szintű felső határmérése a H7451-et jelölte; lapszintű mérés: nem mérve.
 - **gyökérok helye:** `eszkozok/hibaok_szamlalo.py:572-590` (`tbesh_alsorok`, `nev`-ág); az „animal”-glossza: nem mérve (fájl:sor); ítélettábla `adat/sece_homonim_itelet.tsv`.
 - **javítási terv:** egyetlen záró kör, majd egyetlen újramérés; a 0,8 alatt maradóra „elfogadott pontosság” sor; a B81-sorok független ellenőrzéssel.
-- **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok sece_homonim`: mai 1 hiba + 20 név szerint nyitott; mérce: pontosság ≥ 0,8 vagy elfogadott pontosság sor.
+- **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok sece_homonim`: mai 1 hiba + 18 név szerint nyitott; mérce: pontosság ≥ 0,8 vagy elfogadott pontosság sor.
 - **döntés-hivatkozás:** DT1176, DT1207; halasztás: az orkesztrátor, 2026-12-14.
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md`, `naplok/F241_K54_rendezes_jelentes.md`.
 
@@ -60,7 +60,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
 ## e) K54-kapu bukó módra váltása és az „elfogadott pontosság” sorok
 - **ok-azonosító:** nincs ok (folyamattétel; a K54 kapu: `eszkozok/szamlalo_pontossag.py`).
 - **mi a hiba:** a kapu ma figyelmeztető módban fut, ezért a 0,8 alatti számláló nem akadályoz semmit; a pontatlan számláló félrevezetheti a javítót.
-- **mért kiterjedés:** a 25 okból bukó módban ma 5-ön lenne HIBA (SECE-HEBER-BETUCSERE 0,36, KAROLI-SZOTARI-ALAK, pontcim 0,67, gondolatjel_nem_jelentes, VERSSZAM-ELIRAS-IDEZET), 1-en figyelmeztetés, 19-en jelzés (a #1244-kor 9 volt).
+- **mért kiterjedés:** a 25 okból bukó módban ma 5-ön lenne HIBA (SECE-HEBER-BETUCSERE 0,36, KAROLI-SZOTARI-ALAK, pontcim 0,67 (kiegészítés, 2026-12-19: pontcim: ma 0,28, DT1215 szerint elfogadva), gondolatjel_nem_jelentes, VERSSZAM-ELIRAS-IDEZET), 1-en figyelmeztetés, 19-en jelzés (a #1244-kor 9 volt). *Kiegészítés (2026-12-19): az első újramérés 25 okból 5 HIBA-állapotot adott (a hivatkozott jelentésben rögzített akkori scope). Ma az `adat/hibaokok.tsv` 29 okot tartalmaz; a pontcím új pontossága 0,28, elfogadva (DT1215), a gondolatjel négy korábbi ismert helye a #1266 után javított. A mai HIBA/figyelmeztetés/jelzés darabszám ebből az egykori összesítésből nem következik.*
 - **érinti-e a küszöbös lapokat:** nem (kapu, nem lap).
 - **gyökérok helye:** `eszkozok/szamlalo_pontossag.py` (`--allapot`).
 - **javítási terv:** a szerkesztő: „ne legyen belőle végtelen történet. valószinű ez nem lesz null hibás”: okonként egy záró kör + egy újramérés; ami utána 0,8 alatt marad, „elfogadott pontosság” sorral zárul; ezután a kapu bukó módra vált.
@@ -173,9 +173,9 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 
 ## o) gondolatjel_nem_jelentes: „kész”, de a számláló vak
 **Nem kiadás utáni rész:** a kiadás előtt a pontcím-gazda sorában (o: a gondolatjel köre); ez a tétel csak a kiadás utáni maradékot rögzíti.
-- **ok-azonosító:** `gondolatjel_nem_jelentes` (`adat/hibaokok.tsv`: 12 → 0, `kesz`).
-- **mi a hiba:** a BDB-szakasz tartalék-glosszáinak gondolatjeles ága nem-jelentés szót, zárójeles vagy nyelvtani alakot ad glosszának; a „kész” állapot hamis, mert a kész ok ismert helyei ma is állnak.
-- **mért kiterjedés:** ÁLNEGATÍV 4/4: H1895|3, H1854|7, H1931|7, H2015|22.
+- **ok-azonosító:** `gondolatjel_nem_jelentes` (`adat/hibaokok.tsv`: 12 → 0, `kesz` (kiegészítés, 2026-12-19: 7 → 0, `kesz` (új mérő, #1266 után))).
+- **mi a hiba:** a BDB-szakasz tartalék-glosszáinak gondolatjeles ága nem-jelentés szót, zárójeles vagy nyelvtani alakot ad glosszának; a „kész” állapot hamis, mert a kész ok ismert helyei ma is állnak. (kiegészítés, 2026-12-19: a korábbi négy ismert hely a #1266 után javított, a friss mérés a kész állapotot igazolja.)
+- **mért kiterjedés:** ÁLNEGATÍV 4/4 (kiegészítés, 2026-12-19: a korábbi négy ÁLNEGATÍV hely ma javított): H1895|3, H1854|7, H1931|7, H2015|22.
 - **érinti-e a küszöbös lapokat:** nem mérve.
 - **gyökérok helye:** számláló: `eszkozok/hibaok_szamlalo.py --ok gondolatjel_nem_jelentes`; a generátor ága: `kartya.gondolatjel_utani_glossza` (`eszkozok/lapgen/bemenet/kartya.py`).
 - **javítási terv:** a számláló és a szabály javítása a pontcím-utód 2 körében („a következő kör (orkesztrátor): `gondolatjel_nem_jelentes`, mert a számláló vak”, a #1224 merge-e után); utána újramérés. Ha a kör a kiadás előtt lezárul, a tétel a C csoportba kerül.
@@ -187,11 +187,11 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 **Nem kiadás utáni rész:** a kiadás előtt a pontcím-gazda sorában (p: a #1251 után); ez a tétel csak a kiadás utáni maradékot rögzíti.
 - **ok-azonosító:** `pontcim` (nyitott; a #1224 a blokkoló rész, a maradék a kiadás utáni).
 - **mi a hiba:** a B17 pontcím-glossza szabályai után megmaradó jelöltek: kontextusfüggő és nem eldönthető sorok név szerint, a 25 Strong-szintű kivétel (a szerkesztő iránya: szabályra cserélendő, ahol lehet), és a régi hamis olvasói tartalmú NEM_RESZLET glosszák.
-- **mért kiterjedés:** 693 jelölt a main kimenetén, ebből 190 nyitott (kontextusfuggo/nem_eldontheto); a #1243 javított táblán 674 jelölt, 188 nyitott; pontosság 0,67 (n=20, a küszöb alatt); cél: a 25 Strong-szintű kivételből 1 marad (H3334, forrásszerkezeti). A 12-13-i gazdajelentés szerint nyitott még: 96 üres hiba-sor (ragozott vagy személyes arany, héber szó a glosszában, S7/EN-arany) és 10 régi NEM_RESZLET glossza (régi hamis olvasói tartalom, döntésre); a mai állapot a #1224 után mérendő.
+- **mért kiterjedés:** 693 jelölt a main kimenetén, ebből 190 nyitott (kiegészítés, 2026-12-19: 231 nyitott (a friss mérésben; mellette 90 számolt hiba)) (kontextusfuggo/nem_eldontheto); a #1243 javított táblán 674 jelölt, 188 nyitott; pontosság 0,67 (kiegészítés, 2026-12-19: pontosság 0,28 (elfogadott: DT1215)) (n=20, a küszöb alatt); cél: a 25 Strong-szintű kivételből 1 marad (H3334, forrásszerkezeti). A 12-13-i gazdajelentés szerint nyitott még: 96 üres hiba-sor (ragozott vagy személyes arany, héber szó a glosszában, S7/EN-arany) és 10 régi NEM_RESZLET glossza (régi hamis olvasói tartalom, döntésre); a mai állapot a #1224 után mérendő.
 - **érinti-e a küszöbös lapokat:** a lapi (összevont) egységen 0 romlás (795 változás, 7 nézet); a maradék küszöbös-lapi hatása nem mérve. A blokkoló rész a #1224.
 - **gyökérok helye:** `eszkozok/lapgen/` `_szakasz_glossza` (a generátor glosszaszabálya); a számláló `eszkozok/hibaok_szamlalo.py --ok pontcim`; ítélettábla `pontcim_itelet.tsv`.
 - **javítási terv:** a #1224 után okonként egy záró kör és egy újramérés; a 0,8 alatt maradóra „elfogadott pontosság” sor; a 25 kivétel szabályra cserélése.
-- **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok pontcim`: pontosság ≥ 0,8 vagy elfogadott pontosság sor; a nyitott 190 → név szerinti lista.
+- **mérce/számláló:** `python eszkozok/hibaok_szamlalo.py --ok pontcim`: pontosság ≥ 0,8 vagy elfogadott pontosság sor; a nyitott 190 (kiegészítés, 2026-12-19: a friss mérésben nyitott 231) → név szerinti lista.
 - **döntés-hivatkozás:** DT1176 c, DT1179 (a számláló leírása szerint); D31 „Okot javítunk, nem a lapot”.
 - **forrás:** `adat/hibaokok.tsv` `pontcim` sor; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 2. és 4.; `naplok/F241_D20_HU_ILLESZT_SZEMELYJEL_megallapitas_2026-12-14.md` „Pontcím-számláló” (a #1243 ágán); a jegyzet `pontcim_gazda_jelentes_2026-12-13.md`.
 
@@ -357,7 +357,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **gyökérok helye:** a TEREMT-001 kézi próza (`motivumok/TEREMT-001.md`), `adat/lap_befagyasztas.tsv`.
 - **javítási terv:** ha a szerkesztő a C5-T1 (a)-t választja (ajánlás): a TEREMT-001 első kiadása külön, lektorral; C5-T2 szerint a próza gazdája javít.
 - **mérce/számláló:** `python eszkozok/d23_szamlalok.py --ok LAPON-BELUL-ELLENTMOND`: TEREMT 896 → 0; kiadas-sor a `kiadasok.tsv`-ben.
-- **döntés-hivatkozás:** DT816 (befagyasztás); C5-T1, C5-T2 (a szerkesztőre vár).
+- **döntés-hivatkozás:** DT816 (befagyasztás); C5-T1 eldöntve (D32): TEREMT-001 nem része ennek a kiadásnak; C5-T2 csak a későbbi első kiadás előtt releváns.
 - **forrás:** `naplok/F241_C5_LISTA_2026-12-14.md` 1., 5.3; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 1., 5.
 
 ## af) C5-H3 (b): a hamis párhuzam példái kánoni rendben mind az 1Móz 1-ből jönnek
@@ -472,9 +472,9 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 | C3 | #1237 Károli-szótári alak | kész | bent (#1254 a K54-mérés) | átadó 3.; K54 karoli jelentés |
 | C4 | 13 egység vonzat-jegyzet a glossza helyén (H7121, ISTENTISZT) | blokkoló | kiadás előtt | D31 „Talált hibák”; átadó 4. |
 | C5 | a 121 „-ról” egység közül 1 a kiadott HAMART-001-en (H8074 BDB8796 Qal/1) | blokkoló | kiadott lap | átadó „Frissítés” |
-| C6 | #1243 HU-ILLESZT-SZEMELYJEL | PR, merge-sor | a #1224 után | átadó 3., 5. |
-| C7 | #1247 GK-01 (B83 jegyzék-rés) | PR, nem blokkol | merge-sor | átadó 3.; GK01 felmérés |
-| C8 | #1248 DB-frissesség kapu (`db_friss_or.py`) | kész/PR | merge-sor | átadó 3.; D31 „VPS-DB” |
+| C6 | #1243 (beolvadt 2026-12-14 15:12:42Z) HU-ILLESZT-SZEMELYJEL | PR, merge-sor | a #1224 után | átadó 3., 5. |
+| C7 | #1247 GK-01 (B83 jegyzék-rés) | beolvadt, nem blokkol | 2026-12-14 09:47:32Z | átadó 3.; GK01 felmérés |
+| C8 | #1248 DB-frissesség kapu (`db_friss_or.py`) | kész, beolvadt | 2026-12-14 09:51:26Z | átadó 3.; D31 „VPS-DB” |
 | C9 | K54-újramérés-2 (#1249) és K54 bekötés | kész | bent | átadó „Frissítés” |
 | C10 | H7655 „Dan” hiánya (`forras_javit.py` horgony) | kész | #1236 | D31 „Talált hibák”; `git log` |
 | C11 | MOTIVUM-HIV Jer 4:23/4:28 olvasói mondat; GK27-HIANY-ELFEDES | kész | `kesz` (2 → 0) | D31; `hibaokok.tsv` |

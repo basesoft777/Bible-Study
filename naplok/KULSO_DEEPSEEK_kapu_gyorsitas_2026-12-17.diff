@@ -1,0 +1,623 @@
+diff --git a/eszkozok/push_elott.py b/eszkozok/push_elott.py
+index ddb971f51..4171b9b34 100644
+--- a/eszkozok/push_elott.py
++++ b/eszkozok/push_elott.py
+@@ -209,8 +209,9 @@ _ADAT_KONYVTAR = (r'(?:adat|konkordancia|lexikon|motivumok|motivumlog|tematikus_
+ # (név, minta, az érintett lépések). Egy fájl érintett lépései az illeszkedő sorok uniói; az üres halmaz: csak az E2-E39
+ # fut (a fájl ismert, és egyetlen kihagyható lépés sem függ tőle). Egyik sorra sem illeszkedő fájl: teljes kapu.
+ RESZLEGES_LEKEPEZES = [
+-    # a kód és a CI minden lépést érint (a tesztek és a kapuk is itt élnek)
+-    ('kód és CI', r'^(?:eszkozok|\.github)/', _MIND),
++    # a CI (a workflow) minden lépést érint (magát a kapu által egyeztetett lépéslistát írja át); az `eszkozok/*.py`
++    # kódot nem ez a minta, hanem a `kod_lepesei` import-bizonyítás térképezi (a diff bizonyíthatóan nem érintő lépéseit kihagyja)
++    ('kód és CI (workflow)', r'^\.github/', _MIND),
+     # a sablonokat a generátorok és a kapuk olvassák
+     ('sablonok', r'^sablonok/', _MIND),
+     # adat és generált/forrás réteg: az adatkapuk és a kinyerő-ellenőrzések; a szabály-tesztek fixture-rel futnak
+@@ -227,17 +228,186 @@ RESZLEGES_LEKEPEZES = [
+     ('naplók, PR-onkénti tételek, parancsok', r'^(?:naplok|dontesek|nyitott|beerkezo|archivum|\.claude/commands|\.claude/agents)/.*\.md$',
+      frozenset()),
+     ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset()),
+-    # F276: a sablontábla és az ismert-lista: az adatkapuk mellett az osztálykapu is (az `eszkozok/` minden lépést érint, az osztálykapu is)
++    # F276: a sablontábla és az ismert-lista: az osztálykapu (az `eszkozok/` .py kódot az import-bizonyítás térképezi, l. lent)
+     ('sablontábla és ismert-lista', r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$', frozenset({L_OSZTALY})),
+ ]
++
++
++# ---------------------------------------------------------------------------
++# F290 (a push előtti kapu gyorsítása / t4): a "kód és CI" kihatás szűkítése.
++# A korábbi `^(?:eszkozok|\.github)/ -> minden lépés` az `eszkozok/` alatti MINDEN kódfájlra minden lépést
++# elindított, holott egy lépés eredménye csak a saját szkriptjétől/tesztjétől és az általuk (tranzitívan) importált
++# moduloktól függ. Egy `eszkozok/X.py` módosítása így csak azt a lépést érinti, amelynek saját fájlja maga X, vagy
++# valamelyik saját fájlja (tranzitívan) hivatkozik X-re; a többi lépés eredménye kód-szinten azonos marad (az E2–E39
++# a fájlra úgyis lefut, diff-hatókörű szabályaival). Biztonsági irány (a korábbi viselkedés): ismeretlen/új vagy
++# olvashatatlan fájl, a vizsgálat hibája, a `.github/`, valamint az A/M-től eltérő állapot minden lépést futtat.
++# ---------------------------------------------------------------------------
++LEPES_SAJAT_FAJLOK = {
++    L_E1: ('eszkozok/ellenoriz.py', 'eszkozok/ellenorzes/study_fajlok_szurese.py'),
++    L_GYOKEROK: ('eszkozok/ellenorzes/kovetelmeny_kapu.py', 'eszkozok/ellenorzes/allitas_adat.py'),
++    L_TESZT_SZABALY: tuple(STATIKUS_TESZTEK[:2]),
++    L_TESZT_KINYER: ('eszkozok/visszhang/tanu_kinyer.py', 'eszkozok/szakirodalom_kinyer.py'),
++    L_E18: ('eszkozok/feladatok.py', 'eszkozok/teszt_feladatok.py'),
++    L_OSZTALY: ('eszkozok/sablon_osztalykapu.py', 'eszkozok/teszt_sablon_osztalykapu.py'),
++    L_TESZT_KAPU: tuple(STATIKUS_TESZTEK[2:]),
++}
++_KOD_ADJ_CACHE = {}
++
++
++def _kod_fajlok(gyoker):
++    """Az `eszkozok/**/*.py` fájlok relatív útvonalai (`/` elválasztóval), __pycache__ nélkül."""
++    esz = os.path.join(gyoker, 'eszkozok')
++    ki = []
++    for d, dirs, fs in os.walk(esz):
++        dirs[:] = [x for x in dirs if x != '__pycache__']
++        for f in fs:
++            if f.endswith('.py'):
++                ki.append(os.path.relpath(os.path.join(d, f), gyoker).replace('\\', '/'))
++    return ki
++
++
++def _kod_hivatkozasok(forras):
++    """A forrás modul- és fájlliterál-hivatkozásai (tokenhalmaz), vagy None a nem statikusan bontható forrásnál
++    (`exec`/`eval`: a lefordítandó kód függősége nem látható — a `_kod_adj` ilyenkor minden modult a függői közé
++    vesz, a biztonságos irány). Az `importlib.import_module/reload` és a `__import__(<'neve'>)` hívás literáljai
++    is hivatkozásnak számítanak; a fájlnév-összerakásból (például `os.path.join(..., 'bdb_jelolt', 'x.py')`) a
++    `.py`-literálok ragadnak be — a többszegmenses útvonal a `_kod_talal_py` utótag-egyezésével, a csupa-egyszegmenses
++    (levágott) név pedig a basenévre. A nem statikusan kifejtett hivatkozás a hívó oldalán `None`-t ad (teljes lefedés)."""
++    if re.search(r'\b(?:exec|eval)\s*\(', forras):
++        return None
++    if re.search(r'(?m)^[ \t]*(?:from[ \t]+\.\.?(?:[ \t]|$))', forras):
++        return None   # relatív (csomagon belüli) import: a hatóköre nem állapítható meg pontosan
++    tok = set()
++    for m in re.finditer(r'(?m)^[ \t]*(?:from[ \t]+([\w.]+)[ \t]+import[ \t]+([\w*,]+)|import[ \t]+([\w., ]+))', forras):
++        if m.group(1):
++            tok.add(m.group(1))
++            for y in m.group(2).replace('*', '').split(','):
++                y = y.strip().split(' ')[0]
++                if y:
++                    tok.add(m.group(1) + '.' + y)
++        else:
++            for tag in m.group(3).split(','):
++                tag = tag.strip().split(' ')[0]
++                if tag:
++                    tok.add(tag)
++    for mm in re.finditer(r'[\'"]((?:[\w./-]+\.py))[\'"]', forras):
++        tok.add(mm.group(1).replace('\\', '/'))
++    for mm in re.finditer(r'(?:importlib\.(?:import_module|reload)|__import__)\s*\(\s*[\'"]([\w.]+)[\'"]', forras):
++        tok.add(mm.group(1))
++    return tok
++
++
++def _kod_talal_py(lit, elemei):
++    """Egy `.py` literálhoz a fájlok (a rel-útvonalak többszegmenses utótagjaként, a csupa-egyszegmensesnél egyedi
++    basenévre). A szó-szerinti egymagam-`.py` (például a join-ból ragadó `x.py`) csak akkor talál, ha a basenév
++    egyértelmű — ez zárja ki, hogy egy hosszú útvonal részsztringje tévesen „függővé” tegyen másik fájlt."""
++    lit = lit[len('eszkozok/'):] if lit.startswith('eszkozok/') else lit
++    p = lit.split('/')
++    ki = set()
++    for f, rel, base in elemei:
++        rp = rel.split('/')
++        if len(p) == 1:
++            if base == p[0]:
++                ki.add(f)
++        elif len(p) > 1 and len(rp) >= len(p) and rp[-len(p):] == p:
++            ki.add(f)
++    return ki
++
++
++def _kod_talal_modul(modul, elemei):
++    """Egy dotted modul-tokenhez a fájlok: a modul saját `.py`-ja vagy a csomag `__init__.py`-ja (a teljes rel-útvonal
++    saját- vagy utótag-egyezése). A `from X import y` y-ját a hívó `X.y`-ra minősíti, így a token itt mindig egy konkrét
++    modul útvonala; a sima `import X` (X egyszegmenses) viszont minden `*/X.py` / `*/X/__init__.py` fájlt lefed —
++    a futásidejű sys.path-tól függő pontos feloldás helyett a teljes (konzervatív) halmazt."""
++    q = modul[len('eszkozok.'):] if modul.startswith('eszkozok.') else modul
++    p = q.replace('.', '/')
++    ki = set()
++    for f, rel, _base in elemei:
++        if (rel == 'eszkozok/' + p + '.py' or rel == 'eszkozok/' + p + '/__init__.py'
++                or rel.endswith('/' + p + '.py') or rel.endswith('/' + p + '/__init__.py')):
++            ki.add(f)
++    return ki
++
++
++def _kod_adj(gyoker):
++    """A közvetlen kódfüggőség: {A-fájl: azon B-fájlok halmaza, amelyre A hivatkozik}, az önhivatkozással együtt. Az
++    `exec`/`eval`-lel vagy relatív importtal szerkesztett kódot (a függősége statikusan nem látható pontosan) úgy veszi,
++    mintha minden modulra hivatkozna (a biztonságos irány); egyetlen fájl olvasási hibája hibává teszi az egész gráfot
++    (None), a szűkítés ekkor kikapcsol."""
++    if gyoker not in _KOD_ADJ_CACHE:
++        try:
++            fajlok = _kod_fajlok(gyoker)
++            elemei = [(f, f[len('eszkozok/'):] if f.startswith('eszkozok/') else f,
++                       f.rsplit('/', 1)[-1]) for f in fajlok]
++            adj = {}
++            for f in fajlok:
++                with open(os.path.join(gyoker, f), encoding='utf-8', errors='replace') as fh:
++                    ref = _kod_hivatkozasok(fh.read())
++                if ref is None:
++                    adj[f] = set(fajlok)
++                else:
++                    deps = set()
++                    for tok in ref:
++                        if tok.endswith('.py') or '/' in tok:
++                            deps |= _kod_talal_py(tok, elemei)
++                        else:
++                            deps |= _kod_talal_modul(tok, elemei)
++                    adj[f] = deps | {f}
++            _KOD_ADJ_CACHE[gyoker] = adj
++        except OSError:
++            _KOD_ADJ_CACHE[gyoker] = None
++    return _KOD_ADJ_CACHE[gyoker]
++
++
++def _kod_fuggok(fajl, gyoker):
++    """A `fajl`-ra (tranzitívan) hivatkozó `eszkozok/` .py fájlok (set), a fájllal együtt. None: új/olvashatatlan fájl."""
++    adj = _kod_adj(gyoker)
++    if adj is None or fajl not in adj:
++        return None
++    kerul = {fajl}
++    kie = set(adj)
++    while kie:
++        uj = False
++        marad = set()
++        for a in kie:
++            if adj[a] & kerul:
++                kerul.add(a)
++                uj = True
++            else:
++                marad.add(a)
++        kie = marad - kerul
++        if not uj:
++            break
++    return kerul
++
++
++def kod_lepesei(fajl, gyoker=ROOT):
++    """Egy `eszkozok/*.py` kódfájl érintett kihagyható lépései (frozenset). A lépés akkor érintett, ha a fájl a saját
++    szkriptje/tesztje, vagy egy saját szkript/teszt (tranzitívan) hivatkozik rá. Ismeretlen/új fájl vagy hibás
++    vizsgálat: minden lépés (a biztonságos irány)."""
++    fajl = fajl.replace('\\', '/')
++    kerul = _kod_fuggok(fajl, gyoker)
++    if kerul is None:
++        return _MIND
++    ki = set()
++    for l, sajat in LEPES_SAJAT_FAJLOK.items():
++        if any(x in kerul for x in sajat):
++            ki.add(l)
++    return frozenset(ki)
++
++
+ ZOLD_FAJL = 'push_elott_zold.json'
+-ZOLD_VERZIO = 3   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
++ZOLD_VERZIO = 4   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
+ 
+ 
+ def fajl_lepesei(fajl, lekepezes=None):
+     """Egy változott fájl érintett lépései (frozenset), vagy None, ha ismeretlen (egyik mintára sem illeszkedik)."""
+     lekepezes = RESZLEGES_LEKEPEZES if lekepezes is None else lekepezes
+     fajl = fajl.replace('\\', '/')
++    if lekepezes is RESZLEGES_LEKEPEZES and fajl.startswith('eszkozok/') and fajl.endswith('.py'):
++        # F290: a kódfájlt az import-bizonyítás térképezi (a szűkítés csak akkor lép, ha a lekérdezés a valódi
++        # leképezéssel megy; egy erintett_lepesek(..., lekepezes=<idegen>) hívás nem veszi el a kód útvonalát)
++        return kod_lepesei(fajl, ROOT)
+     talalt = False
+     erintett = set()
+     for _nev, minta, lepesek in lekepezes:
+@@ -799,6 +969,17 @@ def lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_git, lekepezes=None, a
+     return set(futo), futo
+ 
+ 
++def teljes_lepesek(zold, fej, ag_alap, egyedi_alap, valtozasok_fn=valtozasok_git):
++    """F291 (t4, a szerkezeti főok elzárása): a teljes (nem --reszleges/--gyors) kapuban futó kihagyható lépések.
++
++    Ugyanaz a tartalom-alapú döntés, mint a részleges módé (`lepesek_futtatasa`): a lépés fut, ha a zöld jegyzése
++    óta (jegyzés nélkül: az ág alapja óta) érintő fájl változott. Egyedi `--alap`-nál zöld jegyzés nélkül minden
++    lépés fut (a main hibája így a CI teljes futásán derül ki). Az üres halmaz nem gyengíti a kaput: az E2-E39,
++    a CI-egyezés és a saját feltételű lépések (lapgen-tesztsor, olvasó, helyszám) nem ezen a halmazon mennek."""
++    return lepesek_futtatasa(zold, fej, valtozasok_fn=valtozasok_fn,
++                             alap=ag_alap if not egyedi_alap else None)[0]
++
++
+ def git(*args):
+     r = subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, encoding='utf-8')
+     return r.returncode, r.stdout.strip(), r.stderr.strip()
+@@ -1180,10 +1361,22 @@ def kapu(args):
+     global TMP_KONYVTAR
+     tmp = TMP_KONYVTAR = ideiglenes_konyvtar()
+ 
+-    # F223: mely kihagyható lépések futnak (teljes mód: mind)
++    # F223: mely kihagyható lépések futnak (teljes mód: F291 szerint a zöld jegyzés tartalmáról; különben mind)
+     zold_ut = zold_utvonal()
+     zold = zold_beolvas(zold_ut) if zold_ut else {}
+     futo = set(LEPES_AZON)
++    # F291 (t4, a szerkezeti főok elzárása): a teljes kapu is a zöld jegyzés tartalmáról szűkít. A jegyzés kulcsa a
++    # lépésenkénti fej-sha (a ténylegesen olvasott bemenetekhez tartozó pont); az a lépés kihagyható, amelynek jegyzett
++    # feje óta (jegyzés nélkül: az ág alapja óta) egyetlen, a lépés mintájára illeszkedő fájl sem változott. A
++    # `--lepes`-hez hasonló célszűkítés ez, de a biztonságos irány tart: minden a lépés eredményét (bizonyíthatóan)
++    # érintő változás, a jegyzés/diff olvashatatlansága, az ismeretlen fájl és az A/M-től eltérő állapot továbbra is
++    # futtatja a lépést. A CI továbbra is a teljes futás; ez csak a helyi kaput rövidíti. Nem push előtti feloldás: a
++    # zöld jegyzés csak tiszta fán, Green-teljes futás után jön létre, a bukott lépés jegyzése mindig törlődik.
++    if not args.gyors and not args.reszleges:
++        futo = teljes_lepesek(zold, fej, ag_alap, args.alap)
++        if len(futo) < len(LEPES_AZON):
++            print('push_elott: teljes kapu, kihagyva (a zöld jegyzés óta nem változott a lépés bemenete): %s'
++                  % ', '.join(l for l in LEPES_AZON if l not in futo))
+     if args.gyors:
+         futo = gyors_lepesek(fajlok) | {L_TESZT_SZABALY, L_TESZT_KAPU}   # a tesztfájlok egyenként szűrve (gyors_tesztek)
+         teszt_szuro = set(gyors_tesztek(fajlok))
+diff --git a/eszkozok/teszt_push_elott.py b/eszkozok/teszt_push_elott.py
+index 9681eff6c..ce85fe172 100644
+--- a/eszkozok/teszt_push_elott.py
++++ b/eszkozok/teszt_push_elott.py
+@@ -490,7 +490,7 @@ def main():
+               'a feladatkövető generált fájljai: csak az E18 érintett')
+     ellenoriz(P.erintett_lepesek([('M', 'naplok/F223_jelentes.md'), ('A', 'dontesek/uj/x.md'), ('M', '.claude/commands/kovetkezo.md')])[0] == set(),
+               'csak .md napló/döntés/parancs: egyik kihagyható lépés sem érintett')
+-    ellenoriz(P.erintett_lepesek([('M', 'eszkozok/x.py')])[0] == mind, 'kódváltozás: minden lépés érintett')
++    ellenoriz(P.erintett_lepesek([('M', 'eszkozok/x.py')])[0] == mind, 'ismeretlen kódfájl: minden lépés érintett (biztonságos irány)')
+     ellenoriz(P.erintett_lepesek([('M', '.github/workflows/ellenorzes.yml')])[0] == mind, 'workflow-változás: minden lépés érintett')
+     adat = P.erintett_lepesek([('M', 'adat/elofordulasok.tsv')])[0]
+     ellenoriz(adat and P.L_E1 in adat and P.L_GYOKEROK in adat and P.L_E18 not in adat and P.L_TESZT_SZABALY not in adat,
+@@ -503,6 +503,22 @@ def main():
+         ellenoriz(P.erintett_lepesek([(st, 'naplok/x.md')])[0] is None, 'a(z) %s státuszú változás: teljes kapu' % st)
+     ellenoriz(P.fajl_lepesei('naplok\\x.md') == frozenset(), 'a Windows-útvonal perjelre normalizálódik')
+ 
++    # 10a1. F290 (a push előtti kapu gyorsítása): az `eszkozok/*.py` kód import-bizonyítású lépésleképezése.
++    # A saját szkript/teszt (és a rá tranzitívan hivatkozó kód) az érintő; az E2–E39 diff-hatókörű szabályai a teljes
++    # fajlefedést adják a többi oldalon, ezért a szűkítés a kapu eredményén nem rövidíti meg a biztosított irányt.
++    ellenoriz(P.fajl_lepesei('eszkozok/feladatok.py') == {P.L_E18, P.L_GYOKEROK, P.L_TESZT_KAPU, P.L_TESZT_SZABALY},
++              'a feladatok.py az E18-at (saját) és a rá hivatkozó kapuk tesztjeit érinti (a kinyerő/osztálykapu nem)')
++    ellenoriz(P.L_OSZTALY in P.fajl_lepesei('eszkozok/sablon_osztalykapu.py') and P.L_E1 not in P.fajl_lepesei(
++        'eszkozok/sablon_osztalykapu.py'), 'az osztálykapu kódja az osztálykaput érinti (az E1 nem)')
++    ellenoriz(P.L_TESZT_KINYER in P.fajl_lepesei('eszkozok/visszhang/tanu_kinyer.py')
++              and P.L_OSZTALY not in P.fajl_lepesei('eszkozok/visszhang/tanu_kinyer.py'),
++              'a tanu_kinyer.py a kinyerő-ellenőrzést érinti (az osztálykapu nem)')
++    ellenoriz(P.fajl_lepesei('eszkozok/lapgen/szamitas/x.py') == frozenset(P.LEPES_AZON), 'nem létező kódfájl: minden lépés')
++    ellenoriz(P.fajl_lepesei('eszkozok\\ellenoriz.py') == P.fajl_lepesei('eszkozok/ellenoriz.py'), 'a Windows-útvonalú kódfájl is ugyanazt éri')
++    # a gráfépítés hibájánál is a biztonságos irány (a _kod_adj None) — a leképezés soha nem szűkít üresre
++    for f in ('eszkozok/gepsor.py', 'eszkozok/ellenoriz.py'):
++        ellenoriz(bool(P.fajl_lepesei(f)) and set(P.fajl_lepesei(f)) <= mind, 'a %s leképezése nem üres, a teljes halmaz része' % f)
++
+     # 10a. a minta-leképezés nem üres, és minden lépés-azonosító szerepel legalább egy mintában
+     ellenoriz(set().union(*[l for _, _, l in P.RESZLEGES_LEKEPEZES]) == mind, 'minden lépés-azonosítót legalább egy minta érint')
+ 
+@@ -548,6 +564,40 @@ def main():
+     f_, _ = P.lepesek_futtatasa(vegyes, 'b' * 40, lambda h, f: [('M', 'naplok/x.md')] if h == 'e' * 40 else [('M', 'F1_X_BRIEF.md')], alap='e' * 40)
+     ellenoriz(f_ == {P.L_E18}, 'vegyes: a jegyzés nélküli E1 az alaptól (nem érintett), a jegyzettek a jegyzéstől mérnek (E18)')
+ 
++    # 10c2. F291 (t4): a TELJES kapu tartalom-alapú szűkítése (a szerkezeti főok elzárása) — ugyanaz a bizonyított
++    # leképezés, mint a részleges módé: a lépés a jegyzett feje óta (jegyzés nélkül: az ág alapja óta) érintő fájl
++    # változásán fut. A CI változatlanul teljes; ez csak a helyi kaput rövidíti. A zöld jegyzés csak tiszta fán, zöld
++    # teljes futás után keletkezik, a bukott lépésé törlődik (zold_jegyez), ezért a kihagyás a zöld eredményt nem gyengíti.
++    mind_t = frozenset(P.LEPES_AZON)
++    # üres zöld jegyzés, az ág alapja óta csak dokumentum (a 16 „üres diff mégis teljes kapu” futás esete): egyik
++    # kihagyható lépés sem fut; az ág alapja óta ismeretlen fájl: minden lépés fut (a biztonságos irány)
++    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, vf([('M', 'naplok/x.md')])) == set(),
++              'teljes: üres jegyzés, ág alapja óta dokumentum: egyik kihagyható lépés sem fut')
++    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, None, vf([('M', 'naplok/x.md'), ('M', 'ismeretlen.dat')])) == mind_t,
++              'teljes: üres jegyzés, ág alapja óta ismeretlen fájl: minden lépés fut')
++    # zöld jegyzés óta csak dokumentum/brief változott: a teljes kapu sem futtatja újra a kihagyható lépéseket
++    ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None,
++                               lambda a, b: [('M', 'naplok/x.md'), ('M', 'F291_X_BRIEF.md')]) == {P.L_E18},
++              'teljes: a jegyzett fej óta csak napló és brief: csak az E18 fut')
++    # a jegyzett fej óta egy adatfájl változott: az adat-/kinyerő-/kapu-lépések futnak, a szabály-tesztek és az
++    # osztálykapu nem (a leképezés bizonyítottan teljes)
++    fut_t, _ = P.lepesek_futtatasa({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, vf([('M', 'adat/elofordulasok.tsv')]))
++    ellenoriz(P.L_E1 in fut_t and P.L_GYOKEROK in fut_t and P.L_TESZT_KINYER in fut_t and P.L_TESZT_KAPU in fut_t
++              and P.L_TESZT_SZABALY not in fut_t and P.L_OSZTALY not in fut_t,
++              'teljes: a jegyzett fej óta adatváltozás: az érintő lépések futnak, a nem érintők kimaradnak')
++    # olvashatatlan diff a jegyzett fej óta: a teljes kapu is minden lépést futtat
++    ellenoriz(P.teljes_lepesek({l: 'a' * 40 for l in P.LEPES_AZON}, 'b' * 40, 'e' * 40, None, vf(None)) == mind_t,
++              'teljes: olvashatatlan diff a jegyzett fej óta: minden lépés fut')
++    # egyedi --alap: zöld jegyzés nélkül minden lépés fut (a main hibája nem ezen az ágon derül ki, a CI az irányadó)
++    ellenoriz(P.teljes_lepesek({}, 'f' * 40, 'e' * 40, 'E1', vf([('M', 'naplok/x.md')])) == mind_t,
++              'teljes: egyedi --alap, zöld jegyzés nélkül: minden lépés fut')
++    # vegyes jegyzés: a jegyzés nélküli lépés az ág alapjától, a jegyzettek a jegyzéstől mérnek (a CI-vel azonos irány)
++    vegyes_t = {l: 'a' * 40 for l in P.LEPES_AZON}
++    del vegyes_t[P.L_E1]
++    ellenoriz(P.teljes_lepesek(vegyes_t, 'b' * 40, 'e' * 40, None,
++                               lambda h, f: [('M', 'naplok/x.md')] if h == 'e' * 40 else [('M', 'F1_X_BRIEF.md')]) == {P.L_E18},
++              'teljes: vegyes jegyzés, brief az ág alapja óta: csak az E18 fut')
++
+     # 10d. a zöld jegyzés: kör-oda-vissza, hibás/más verziójú fájl érvénytelen
+     import tempfile
+     with tempfile.TemporaryDirectory() as td:
+
+
+diff --git a/eszkozok/gepsor.py b/eszkozok/gepsor.py
+index 1903c595a..d9986fcc3 100644
+--- a/eszkozok/gepsor.py
++++ b/eszkozok/gepsor.py
+@@ -10,6 +10,7 @@ Használat (a repó gyökeréből, bármelyik worktree-ből; a sor a worktree-k
+     python eszkozok/gepsor.py futtat --kizarolagos --leiras "lapgen-tesztek" -- python eszkozok/lapgen/tesztek/futtat.py
+     python eszkozok/gepsor.py futtat --leiras "mérés" -- <parancs>           # rendes futás: a helyek száma szerint más futás mellett mehet
+     python eszkozok/gepsor.py futtat --hatul --leiras "mérés" -- <parancs>   # alacsony elsőbbség: csak ha senki nem vár
++    python eszkozok/gepsor.py futtat --rovid --leiras "F217" -- <parancs>    # rövid sáv: a hosszú, kizárólagos futás mellett is mehet
+     python eszkozok/gepsor.py futtat --nem-valt --leiras "…" -- <parancs>   # a régi viselkedés: az elavult jegyeket nem váltja ki
+     python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "…" -- <parancs>   # a jegy nem köti magát a munkakönyvtár HEAD-jéhez
+     python eszkozok/gepsor.py allapot          # ki fut, ki vár (sorrendben); a halott jegyeket nem törli; „[ELAVULT FEJ]”: a fej elmozdult
+@@ -54,7 +55,12 @@ Működés:
+     rendes futónak látszik, és aki közben beáll, mögötte vár; a futó hátsó munka nem áll le. Az átnevezés után újranéz: ha közben
+     rendes jegy állt be, vagy valaki a helyek miatt várni kényszerülne, visszanevezi magát, és tovább vár. A régi
+     (a `.hatul`-t nem ismerő) kód a várakozó hátsó jegyet nem látja, így nem várhat rá (nincs holtpont).
+-  * Elavult jegy (a `futtat` jegye, `futtat: true`): ha ugyanarra a munkakönyvtárra (vagy ugyanarra az ágra: a jegy `ag` mezője,
++   * Rövid sáv (`--rovid`, `Sor(..., rovid=True)`; F217 generált nézetek, E2–E39): a rövid futás a gépenkénti `rovid_helyek`
++     (a gép memóriája engedi-e: `PARDES_SOR_ROVID_HELYEK`, különben `gepsor.json` `{"rovid_helyek": N}`; alap 0 = a sáv zárva,
++     a rövid futás rendes jegyként vár, a régi viselkedés) szerint külön `.rovid` sávon áll, és a hosszú, kizárólagos futás
++     mellett is elindulhat. A rövid jegy csak a rövid jegyekre vár (FIFO a rövid helyek számáig), soha nem indít második
++     kizárólagos futást, és a rendes/kizárólagos sorrendjét sem akadályozza: a `.rovid` kiterjesztést a rendes nézés nem látja.
++   * Elavult jegy (a `futtat` jegye, `futtat: true`): ha ugyanarra a munkakönyvtárra (vagy ugyanarra az ágra: a jegy `ag` mezője,
+     a beálláskor a munkafa ága) újabb élő `futtat` jegy kerül, a régebbi, még VÁRAKOZÓ jegy gazdája a következő újranézésnél
+     kilép: törli a saját jegyét, a naplóba `elavult` eseményt ír (leírás: `elavult, kiváltotta: <új jegy>`), és a 3-as kilépési
+     kóddal tér vissza (a parancsot nem futtatja). A FUTÓ jegyet a sor nem állítja le (más folyamatát nem állítjuk le), az
+@@ -76,7 +82,7 @@ Működés:
+     teljes kapuja, a `lapgen/tesztek/futtat.py`. Szándékos: ha egy futó folyamat ugyanabban a munkafában checkoutol (a HEAD mozdul),
+     az ott várakozó jegy is kilép; a futót ez nem érinti, a munkafák külön HEAD-jét viszont nem keveri.
+   * Várakozási napló (F252): a sor minden belépést, indulást és véget egy sorként ír a `gepsor_naplo.tsv`-be (a sorkönyvtár
+-    mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul), pid, worktree, leírás,
++    mellett: `~/.pardes/gepsor_naplo.tsv`): ts, esemény (belep/indul/vege), jegy, mód (rendes/hatul/rovid), pid, worktree, leírás,
+     várt mp, futott mp (`elavult` esemény a kiváltott jegyé). A naplóírás hibája csendes (a sort nem állítja meg). A régi kódú példányok nem naplóznak.
+   * Holtpont-védelem: a helyi ellenőrzés-zár alatt futó folyamat (`PARDES_ZAR_TARTVA`, a `HelyiZar` állítja) nem áll sorba, csak jelzi.
+     Különben az E28 (a zár alatt lapot generál) a sorra várna, a sor eleje pedig (pl. egy teljes kapu) a zárra.
+@@ -108,9 +114,11 @@ BEALLITAS_NEV = 'gepsor.json'
+ SOR_NEV = 'gepsor'
+ JEGY_UTOTAG = '.jegy'
+ HATUL_UTOTAG = '.hatul'
++ROVID_UTOTAG = '.rovid'
+ NAPLO_NEV = 'gepsor_naplo.tsv'
+ NAPLO_FEJ = ['ts', 'esemeny', 'jegy', 'mod', 'pid', 'worktree', 'leiras', 'vart_mp', 'futott_mp']
+ ALAP_JELZES_PERC = 90
++ROVID_HELYEK_VALTOZO = 'PARDES_SOR_ROVID_HELYEK'
+ ELAVULT_KOD = 3   # a `futtat` kilépési kódja, ha a várakozó jegyet újabb jegy kiváltotta
+ FEJ_KOTES_NELKUL_VALTOZO = 'PARDES_SOR_FEJ_KOTES_NELKUL'
+ ELAVULT_FEJ_KOD = 4   # a `futtat` kilépési kódja, ha a munkakönyvtár HEAD-je a várakozás alatt elmozdult (DT-F296)
+@@ -139,6 +147,24 @@ def helyek_szama(konyvtar=None):
+         return 1
+ 
+ 
++def rovid_helyek_szama(konyvtar=None):
++    """Hány rövid futás mehet egyszerre ezen a gépen (F217, E2–E39): `PARDES_SOR_ROVID_HELYEK`, különben a sorkönyvtár
++    melletti `gepsor.json` `{"rovid_helyek": N}`; hiányzó vagy hibás beállítás: 0 (a rövid sáv zárva: a rövid futás
++    rendes jegyként vár, a régi viselkedés)."""
++    ertek = os.environ.get(ROVID_HELYEK_VALTOZO)
++    if ertek is None or not ertek.strip():
++        ut = os.path.join(os.path.dirname(os.path.abspath(konyvtar or sor_konyvtar())), BEALLITAS_NEV)
++        try:
++            with open(ut, encoding='utf-8') as f:
++                ertek = json.load(f).get('rovid_helyek')
++        except (OSError, ValueError, AttributeError):
++            return 0
++    try:
++        return max(0, int(ertek))
++    except (TypeError, ValueError):
++        return 0
++
++
+ def naplo_utvonal(konyvtar=None):
+     """A várakozási napló a sorkönyvtár mellett (nem benne: a sor csak a jegyfájlokat látja)."""
+     return os.path.join(os.path.dirname(os.path.abspath(konyvtar or sor_konyvtar())), NAPLO_NEV)
+@@ -424,7 +450,8 @@ class Sor(object):
+     `konyvtar`, `kiir`, `alvas`, `folyamat_fn`, `varakozas` a tesztekhez cserélhető."""
+ 
+     def __init__(self, leiras, konyvtar=None, kiir=None, alvas=None, folyamat_fn=folyamat, varakozas=VARAKOZAS_MP, hatul=False,
+-                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None, fej_kotes=None, fej_fn=None, fej=None):
++                 kizarolagos=False, helyek=None, futtat=False, nem_valt=False, ag=None, fej_kotes=None, fej_fn=None, fej=None,
++                 rovid=False):
+         self.leiras = leiras
+         self.fej_kotes = (not os.environ.get(FEJ_KOTES_NELKUL_VALTOZO)) if fej_kotes is None else bool(fej_kotes)
+         self._fej_elore = fej
+@@ -432,10 +459,15 @@ class Sor(object):
+         self.futtat = bool(futtat)
+         self.nem_valt = bool(nem_valt)
+         self.ag = ag
+-        self.hatul = hatul
+-        self.kizarolagos = bool(kizarolagos)
++        self.rovid = bool(rovid)
+         self.konyvtar = konyvtar or sor_konyvtar()
+         self.helyek = max(1, int(helyek)) if helyek is not None else helyek_szama(self.konyvtar)
++        self.rovid_helyek = rovid_helyek_szama(self.konyvtar)
++        if self.rovid and self.rovid_helyek <= 0:
++            # a rövid sáv zárva (nincs rövid hely): a rövid futás rendes jegyként vár, a régi viselkedés
++            self.rovid = False
++        self.hatul = bool(hatul) and not self.rovid   # a rövid sáv saját rendes elsőbbségű sáv: nem hátul
++        self.kizarolagos = bool(kizarolagos) and not self.rovid   # a rövid futás soha nem lapgen-osztályú
+         self.kiir = kiir or (lambda s: print(s, file=sys.stderr, flush=True))
+         self.alvas = alvas or time.sleep
+         self.folyamat_fn = folyamat_fn
+@@ -459,7 +491,7 @@ class Sor(object):
+ 
+     @property
+     def mod(self):
+-        return 'hatul' if self.hatul else 'rendes'
++        return 'rovid' if self.rovid else ('hatul' if self.hatul else 'rendes')
+ 
+     def beall(self):
+         """A saját jegy kiírása (atomi átnevezéssel). Visszaad: a jegy neve."""
+@@ -474,11 +506,12 @@ class Sor(object):
+             if not self.fej:
+                 self.kiir('[sor] FIGYELEM: a munkakönyvtár HEAD-je nem olvasható (nem git-munkafa?): a jegy fej-kötés nélkül megy: %s'
+                           % self.leiras)
+-        nev = '%020d_%d_%s%s' % (time.time_ns(), pid, uuid.uuid4().hex[:12], HATUL_UTOTAG if self.hatul else JEGY_UTOTAG)
++        utotag = ROVID_UTOTAG if self.rovid else (HATUL_UTOTAG if self.hatul else JEGY_UTOTAG)
++        nev = '%020d_%d_%s%s' % (time.time_ns(), pid, uuid.uuid4().hex[:12], utotag)
+         tmp = os.path.join(self.konyvtar, '.%s.tmp' % uuid.uuid4().hex)
+         with open(tmp, 'w', encoding='utf-8') as f:
+             json.dump({'pid': pid, 'indulas': indulas, 'gep': socket.gethostname(), 'platform': platform_jel(),
+-                       'leiras': self.leiras, 'munkakonyvtar': os.getcwd(), 'ts': time.time(), 'hatul': self.hatul,
++                       'leiras': self.leiras, 'munkakonyvtar': os.getcwd(), 'ts': time.time(), 'hatul': self.hatul, 'rovid': self.rovid,
+                        'kizarolagos': self.kizarolagos, 'helyek': self.helyek,
+                        'futtat': self.futtat, 'nem_valt': self.nem_valt, 'ag': self.ag, 'fej': self.fej,
+                        'kezdet': time.strftime('%Y-%m-%d %H:%M:%S')}, f, ensure_ascii=False)
+@@ -506,6 +539,18 @@ class Sor(object):
+         sajat = _tozs(self.jegy)
+         if self.hatul:
+             return self._hatul_akadaly(sajat)
++        if self.rovid:
++            rovid_elotte = []
++            for n in jegyek(self.konyvtar, ROVID_UTOTAG):
++                if _tozs(n) >= sajat:
++                    break
++                if halott_torol(self.konyvtar, n, self.folyamat_fn, kiir=self.kiir):
++                    continue
++                adat = jegy_olvas(self.konyvtar, n)
++                if adat == 'nincs':
++                    continue
++                rovid_elotte.append((n, adat))
++            return [x for x in rovid_elotte] if len(rovid_elotte) >= self.rovid_helyek else []
+         elotte = []
+         for n in jegyek(self.konyvtar):
+             if n == self.jegy:
+@@ -584,7 +629,8 @@ class Sor(object):
+                 elotte = self._hatul_indul()
+             if not elotte:
+                 break
+-            if self.jegy not in jegyek(self.konyvtar, HATUL_UTOTAG if self.jegy.endswith(HATUL_UTOTAG) else JEGY_UTOTAG):
++            if self.jegy not in jegyek(self.konyvtar, ROVID_UTOTAG if self.jegy.endswith(ROVID_UTOTAG)
++                                       else (HATUL_UTOTAG if self.jegy.endswith(HATUL_UTOTAG) else JEGY_UTOTAG)):
+                 raise RuntimeError('a saját jegy eltűnt a sorból: %s' % os.path.join(self.konyvtar, self.jegy))
+             hely = len(elotte) + 1
+             if hely != utolso:
+@@ -790,6 +836,8 @@ def main(argv=None):
+     f = al.add_parser('futtat', help='beáll a sorba, és sorra kerülve futtatja a parancsot (a -- után)')
+     f.add_argument('--leiras', default=None, help='mi fut (a többi váró ezt látja)')
+     f.add_argument('--hatul', action='store_true', help='alacsony elsőbbség: csak akkor indul, ha senki nem vár (diagnosztika, mérés)')
++    f.add_argument('--rovid', action='store_true',
++                   help='rövid sáv (F217 generált nézetek, E2–E39): a hosszú, kizárólagos futás mellett is mehet, ha a gép memóriája engedi')
+     f.add_argument('--kizarolagos', action='store_true',
+                    help='lapgen-osztályú futás: gépenként egy ilyen mehet egyszerre (más futás mellette mehet)')
+     f.add_argument('--nem-valt', action='store_true',
+@@ -853,7 +901,7 @@ def main(argv=None):
+             return 2
+         try:
+             with Sor(a.leiras or ' '.join(cmd), hatul=a.hatul, kizarolagos=a.kizarolagos, futtat=True, nem_valt=a.nem_valt,
+-                     fej_kotes=not a.fej_kotes_nelkul):
++                     fej_kotes=not a.fej_kotes_nelkul, rovid=a.rovid):
+                 return subprocess.call(cmd)
+         except ElavultFej:
+             return ELAVULT_FEJ_KOD
+diff --git a/eszkozok/teszt_gepsor.py b/eszkozok/teszt_gepsor.py
+index 5dfed2e89..11af4a96e 100644
+--- a/eszkozok/teszt_gepsor.py
++++ b/eszkozok/teszt_gepsor.py
+@@ -37,7 +37,7 @@ class GepsorTeszt(unittest.TestCase):
+         self.tmp = tempfile.mkdtemp(prefix='gepsor_teszt_')
+         self.kv = os.path.join(self.tmp, 'gepsor')
+         self.uzenetek = []
+-        self._env = {k: os.environ.pop(k, None) for k in ('GITHUB_ACTIONS', gepsor.TARTVA_VALTOZO, gepsor.ZAR_TARTVA_VALTOZO, gepsor.HELYEK_VALTOZO)}
++        self._env = {k: os.environ.pop(k, None) for k in ('GITHUB_ACTIONS', gepsor.TARTVA_VALTOZO, gepsor.ZAR_TARTVA_VALTOZO, gepsor.HELYEK_VALTOZO, gepsor.ROVID_HELYEK_VALTOZO)}
+ 
+     def tearDown(self):
+         for k, v in self._env.items():
+@@ -630,6 +630,112 @@ class GepsorTeszt(unittest.TestCase):
+         self.assertIn('2. vár', szoveg)
+         self.assertIn('[kizárólagos]', szoveg)
+ 
++    # --- rövid sáv (F217, E2–E39) ---------------------------------------------------------------------------------------
++    def test_rovid_helyek_szama_beallitasbol(self):
++        self.assertEqual(gepsor.rovid_helyek_szama(self.kv), 0)   # nincs beállítás: a sáv zárva
++        os.makedirs(self.tmp, exist_ok=True)
++        ut = os.path.join(self.tmp, gepsor.BEALLITAS_NEV)   # a sorkönyvtár mellett
++        with open(ut, 'w', encoding='utf-8') as f:
++            json.dump({'rovid_helyek': 2}, f)
++        self.assertEqual(gepsor.rovid_helyek_szama(self.kv), 2)
++        for rossz in ('{nem json', '[]', '{"rovid_helyek": "x"}', '{"rovid_helyek": -2}'):
++            with open(ut, 'w', encoding='utf-8') as f:
++                f.write(rossz)
++            self.assertEqual(gepsor.rovid_helyek_szama(self.kv), 0, rossz)
++        with open(ut, 'w', encoding='utf-8') as f:
++            json.dump({'rovid_helyek': 2}, f)
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '3'        # a környezeti változó erősebb
++        try:
++            self.assertEqual(gepsor.rovid_helyek_szama(self.kv), 3)
++            os.environ[gepsor.ROVID_HELYEK_VALTOZO] = 'sok'
++            self.assertEqual(gepsor.rovid_helyek_szama(self.kv), 0)
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++        self.assertEqual(gepsor.Sor('x', konyvtar=self.kv).rovid_helyek, 2)   # a Sor ebből veszi
++
++    def test_rovid_jegy_a_kulon_savon_lathatatlan_a_rendes_nek(self):
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '1'
++        try:
++            r = self._sor(rovid=True, folyamat_fn=lambda pid: (True, None))
++            r.beall()
++            self.assertTrue(r.jegy.endswith(gepsor.ROVID_UTOTAG))
++            self.assertTrue(gepsor.jegy_olvas(self.kv, r.jegy).get('rovid'))
++            self.assertEqual(r.mod, 'rovid')
++            self.assertEqual(gepsor.jegyek(self.kv), [])                       # a rendes nézés nem látja (nem vár rá)
++            self.assertEqual(gepsor.jegyek(self.kv, gepsor.ROVID_UTOTAG), [r.jegy])
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
++    def test_rovid_zart_sav_rendes_jegykent_var(self):
++        r = self._sor(rovid=True, folyamat_fn=lambda pid: (True, None))   # alap: 0 rövid hely
++        r.beall()
++        self.assertFalse(r.rovid)                                        # a rövid sáv zárva: rendes jegyként áll
++        self.assertEqual(r.mod, 'rendes')
++        self.assertTrue(r.jegy.endswith(gepsor.JEGY_UTOTAG))
++        self.assertIn(r.jegy, gepsor.jegyek(self.kv))                    # a rendes nézés látja: rá is vár
++
++    def test_rovid_zart_sav_a_rovidek_kozt_fifo(self):
++        r1, r2 = self._beall(rovid=True), self._beall(rovid=True)
++        self.assertEqual(r1.elottem(), [])
++        self.assertEqual([n for n, _ in r2.elottem()], [r1.jegy])          # a sáv zárva: rendes FIFO, a rövid is egymásra vár
++
++    def test_rovid_nyilt_sav_fifo(self):
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '2'
++        try:
++            r1, r2, r3 = self._beall(rovid=True), self._beall(rovid=True), self._beall(rovid=True)
++            self.assertEqual(r1.elottem(), [])
++            self.assertEqual(r2.elottem(), [])
++            self.assertEqual([n for n, _ in r3.elottem()], [r1.jegy, r2.jegy])   # kettőnél többen: FIFO
++            os.remove(os.path.join(self.kv, r1.jegy))
++            self.assertEqual(r3.elottem(), [])   # egy már kész: r2 és r3 befér a két rövid helyre
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
++    def test_rovid_nem_var_a_hosszu_kizarolagosra(self):
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '1'
++        try:
++            k = self._beall(kizarolagos=True)                 # hosszú, kizárólagos fut
++            r = self._beall(rovid=True)                       # a rövid a saját sávján mehet mellette
++            self.assertEqual([n for n, _ in r.elottem()], [])
++            self.assertEqual(k.elottem(), [])                 # a rövid a kizárólagost sem zavarja
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
++    def test_rovid_sav_nem_ront_a_kizarolagos_vedelmen(self):
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '1'
++        try:
++            k1 = self._beall(helyek=3, kizarolagos=True)
++            r = self._beall(helyek=3, rovid=True)
++            k2 = self._beall(helyek=3, kizarolagos=True)
++            self.assertEqual([n for n, _ in k2.elottem()], [k1.jegy])   # a rövid nem nyit második kizárólagos futást
++            os.remove(os.path.join(self.kv, k1.jegy))
++            self.assertEqual(k2.elottem(), [])
++            self.assertEqual([n for n, _ in r.elottem()], [])
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
++    def test_rovid_halott_jegyet_torol(self):
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '1'
++        try:
++            self._jegy('00000000000000000001_4242_aa.rovid', rovid=True)
++            with self._sor(rovid=True, folyamat_fn=lambda pid: (pid == os.getpid(), None)) as s:
++                self.assertEqual(gepsor.jegyek(self.kv, gepsor.ROVID_UTOTAG), [s.jegy])
++        finally:
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
++    def test_futtat_rovid_kapcsolo(self):
++        os.environ[gepsor.KONYVTAR_VALTOZO] = self.tmp
++        os.environ[gepsor.ROVID_HELYEK_VALTOZO] = '2'
++        try:
++            kod = ('import sys, os, json; sys.path.insert(0, %r); import gepsor; '
++                   'j = os.environ[gepsor.TARTVA_VALTOZO]; '
++                   'd = json.load(open(os.path.join(gepsor.sor_konyvtar(), j))); '
++                   'sys.exit(0 if j.endswith(gepsor.ROVID_UTOTAG) and d.get("rovid") and not d.get("kizarolagos") else 5)') % ITT
++            self.assertEqual(gepsor.main(['futtat', '--rovid', '--', sys.executable, '-c', kod]), 0)
++        finally:
++            os.environ.pop(gepsor.KONYVTAR_VALTOZO, None)
++            os.environ.pop(gepsor.ROVID_HELYEK_VALTOZO, None)
++
+ 
+ class LeszedTeszt(unittest.TestCase):
+     """`gepsor.py leszed` (F265): a session a saját repója várakozó (kérésre futó) jegyeit leveszi; idegenhez nem nyúl."""
