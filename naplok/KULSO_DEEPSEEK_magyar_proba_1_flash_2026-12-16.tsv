@@ -1,0 +1,189 @@
+sorszam	alak	javasolt_szotari_alak	itelet	helyes_szotari_alak	indok
+1	barmaid	barom	helyes	barom	tőváltó főnév: barom–barmaid (barmai + d)
+2	gyökerestől	gyökér	helyes	gyökér	a gyökér -es képzős, -től ragos származéka
+3	rézökrökről	rézökör	helyes	rézökör	a rézökör többes számú, -ról ragos alakja
+4	füstöléshez	füstöléshez	hibas	füstölés	a javasolt alak maga is -hez ragos; a szótári alak füstölés
+5	dicsekvéstől	dicsekvéstől	hibas	dicsekvés	a javasolt is ragos; a tőváltó főnév szótári alakja dicsekvés
+6	önkezével	önkéz	helyes	önkéz	az önkéz összetett főnév birtokos, -vel ragos alakja (kéz–kez-)
+7	javakban	jó	helyes	jó	a jó tőváltó többes száma javak; -ban ragos
+8	alázatoskodásban	alázatoskodás	helyes	alázatoskodás	a főnév -ban ragos alakja
+9	juhaklokkal	juhaklokkal	hibas	juhakol	a javasolt maga is ragos; a szótári alak juhakol (juhakol–juhaklok)
+10	rudaknak	rúd	helyes	rúd	a rúd többes számú, -nak ragos alakja
+11	őrtornyoktól	őrtorony	helyes	őrtorony	az őrtorony többes számú, -tól ragos alakja
+12	füstöléshez	füstölés	helyes	füstölés	a füstölés -hez ragos alakja
+13	öccsének	öcs	helyes	öcs	az öcs tőváltó birtokos alakja (öcs–öccse); -nek ragos
+14	javaknak	jó	helyes	jó	a jó többes számú, -nak ragos alakja (javak)
+15	szeretésnek	szeretés	helyes	szeretés	a szeretés -nak ragos alakja
+16	barmaid	barmai	hibas	barom	a barmai maga is birtokos alak; a szótári alak barom, a barmaid annak többes birtokos alakja (barmai + d)
+17	imádkozásban	imádkozásban	hibas	imádkozás	a javasolt maga is -ban ragos; a szótári alak imádkozás
+18	vasfazekakban	vasfazék	helyes	vasfazék	a vasfazék többes számú, -ban ragos alakja
+19	férgével	féreg	helyes	féreg	a féreg tőváltó birtokos alakja (féreg–férge); -vel ragos
+20	esztendeinknek	esztendeinknek	hibas	esztendő	a javasolt maga is ragos; az esztendő többes birtokos alakja esztendeink
+21	utazásban	utazásban	hibas	utazás	a javasolt maga is -ban ragos; a szótári alak utazás
+22	javaidnak	javaidnak	hibas	jó	a javasolt maga is ragos birtokos alak; a jó (java-) tőváltó főnév
+23	hívságnak	hívságnak	hibas	hívság	a javasolt maga is -nak ragos; a szótári alak hívság
+24	levében	lé	helyes	lé	a lé tőváltó birtokos alakja (lé–leve); -ben ragos
+25	tereken	tér	helyes	tér	a tér többes számú, -en ragos alakja
+26	levének	lesz	helyes	lesz	régies igealak: a lenni (lesz) ige múlt idejű többes száma (levének)
+27	gyűlölésnek	gyűlölésnek	hibas	gyűlölés	a javasolt maga is -nak ragos; a szótári alak gyűlölés
+28	indulásnak	indulás	helyes	indulás	az indulás -nak ragos alakja
+29	inakkal	inak	hibas	ín	az inak az ín többes száma; a szótári alak ín
+30	vasfazekakban	vasfazekakban	hibas	vasfazék	a javasolt maga is ragos; a szótári alak vasfazék
+31	juhaklokhoz	juhaklokhoz	hibas	juhakol	a javasolt maga is ragos; a szótári alak juhakol
+32	gyapjának	gyapjú	helyes	gyapjú	a gyapjú tőváltó birtokos alakja (gyapjú–gyapja); -nak ragos
+33	szűléstől	szűlés	helyes	szűlés	a szűlés -től ragos alakja
+34	kézimalmokban	kézimalmokban	hibas	kézimalom	a javasolt maga is ragos; a szótári alak kézimalom
+35	becsületességnek	becsületességnek	hibas	becsületesség	a javasolt maga is ragos; a szótári alak becsületesség
+36	vérmezejének	vérmezejének	hibas	vérmező	a javasolt maga is ragos; a vérmező birtokos alakja vérmezeje
+37	mennyköveknek	mennyköveknek	hibas	mennykő	a javasolt maga is ragos; a szótári alak mennykő
+38	csodadolgaiban	csodadolgaiban	hibas	csodadolog	a javasolt maga is ragos; a szótári alak csodadolog
+39	hevének	hév	helyes	hév	a hév tőváltó birtokos alakja (hév–heve); -nek ragos
+40	havában	havában	hibas	hó	a javasolt maga is ragos; a hó tőváltó birtokos alakja hava
+41	szádra	szád	hibas	száj	a szád a száj birtokos alakja (száj–szád); a szótári alak száj
+42	társaságban	társaság	helyes	társaság	a társaság -ban ragos alakja
+43	kölykétől	kölyök	helyes	kölyök	a kölyök tőváltó birtokos alakja (kölyök–kölyke); -től ragos
+44	rézökrökről	rézökrökről	hibas	rézökör	a javasolt maga is ragos; a szótári alak rézökör
+45	javaidnak	jó	helyes	jó	a jó tőváltó (java-) birtokos alakja; -nak ragos
+46	gyógyításnak	gyógyítás	helyes	gyógyítás	a gyógyítás -nak ragos alakja
+47	fazekat	fazék	helyes	fazék	a fazék tőváltó tárgyragos alakja (fazék–fazekat)
+48	tulkaim	tulkaim	hibas	tulok	a javasolt maga is birtokos alak; a tulok tőváltó (tulok–tulkaim)
+49	vétkek	vétkek	hibas	vétek	a javasolt is többes számú; a vétek tőváltó (vétek–vétkek)
+50	fazekat	fazekat	hibas	fazék	a javasolt maga is tárgyragos; a szótári alak fazék
+51	teréről	teréről	hibas	tér	a javasolt maga is ragos; a tér birtokos alakja tere (teréről)
+52	vedreiből	vedreiből	hibas	veder	a javasolt maga is ragos; a veder tőváltó birtokos többes alakja vedrei
+53	uraiknak	úr	helyes	úr	az úr többes birtokos alakja uraik; -nak ragos
+54	megölésnek	megölésnek	hibas	megölés	a javasolt maga is ragos; a szótári alak megölés
+55	felszereléshez	felszerelés	helyes	felszerelés	a felszerelés -hez ragos alakja
+56	tisztaságban	tisztaság	helyes	tisztaság	a tisztaság -ban ragos alakja
+57	utaimban	út	helyes	út	az út tőváltó birtokos alakja utam/utaim; -ban ragos
+58	fenyegetéstől	fenyegetéstől	hibas	fenyegetés	a javasolt maga is ragos; a szótári alak fenyegetés
+59	inakkal	ín	helyes	ín	az ín többes számú, -val ragos alakja (inakkal)
+60	markával	marok	helyes	marok	a marok tőváltó birtokos alakja marka; -val ragos
+61	utaimban	utaimban	hibas	út	a javasolt maga is ragos; a szótári alak út
+62	szádra	száj	helyes	száj	a száj birtokos alakja szád; -ra ragos
+63	balkezükben	balkéz	helyes	balkéz	a balkéz birtokos alakja balkezük; -ben ragos
+64	magfolyásban	magfolyás	helyes	magfolyás	a magfolyás -ban ragos alakja
+65	újjászületésnek	újjászületésnek	hibas	újjászületés	a javasolt maga is ragos; a szótári alak újjászületés
+66	tövének	tövének	hibas	tő	a javasolt maga is ragos; a tő birtokos alakja töve
+67	uraiktól	uraiktól	hibas	úr	a javasolt maga is ragos; az úr többes birtokos alakja uraik
+68	vedrével	vedrével	hibas	veder	a javasolt maga is ragos; a veder tőváltó birtokos alakja vedre
+69	utazásban	utazás	helyes	utazás	az utazás -ban ragos alakja
+70	nevetésnek	nevetés	helyes	nevetés	a nevetés -nak ragos alakja
+71	köveiknek	kő	helyes	kő	a kő tőváltó birtokos alakja köveik; -nek ragos
+72	juhaklokkal	juhakol	helyes	juhakol	a juhakol többes számú, -val ragos alakja (juhaklokkal)
+73	favágáshoz	favágáshoz	hibas	favágás	a javasolt maga is -hoz ragos; a szótári alak favágás
+74	alázatoskodásban	alázatoskodásban	hibas	alázatoskodás	a javasolt maga is ragos; a szótári alak alázatoskodás
+75	érzésben	érzés	helyes	érzés	az érzés -ben ragos alakja
+76	megbocsátásban	megbocsátás	helyes	megbocsátás	a megbocsátás -ban ragos alakja
+77	hevétől	hév	helyes	hév	a hév tőváltó birtokos alakja heve; -től ragos
+78	érzésben	érzésben	hibas	érzés	a javasolt maga is ragos; a szótári alak érzés
+79	hevében	hév	helyes	hév	a hév tőváltó birtokos alakja heve; -ben ragos
+80	megölésnek	megölés	helyes	megölés	a megölés -nak ragos alakja
+81	csodadolgaiban	csodadolog	helyes	csodadolog	a csodadolog birtokos többes alakja csodadolga(i); -ban ragos
+82	feddhetetlenségben	feddhetetlenség	helyes	feddhetetlenség	a feddhetetlenség -ben ragos alakja
+83	ölelgetésnek	ölelgetésnek	hibas	ölelgetés	a javasolt maga is ragos; a szótári alak ölelgetés
+84	ölelgetésnek	ölelgetés	helyes	ölelgetés	az ölelgetés -nak ragos alakja
+85	hevétől	hevétől	hibas	hév	a javasolt maga is ragos; a szótári alak hév
+86	tövének	tő	helyes	tő	a tő birtokos alakja töve; -nek ragos
+87	mezítelenségtől	mezítelenségtől	hibas	mezítelenség	a javasolt maga is ragos; a szótári alak mezítelenség
+88	szőleinek	szőlő	helyes	szőlő	a szőlő birtokos alakja szőleje/szőlei; -nek ragos
+89	rudaknak	rudaknak	hibas	rúd	a javasolt maga is ragos; a szótári alak rúd
+90	szüléshez	szülés	helyes	szülés	a szülés -hez ragos alakja
+91	önkezével	önkezével	hibas	önkéz	a javasolt maga is ragos; a szótári alak önkéz
+92	cserepein	cserepein	hibas	cserép	a javasolt maga is ragos; a cserép tőváltó birtokos alakja cserepei
+93	juhaklokhoz	juhakol	helyes	juhakol	a juhakol többes számú, -hoz ragos alakja
+94	hívságnak	hívság	helyes	hívság	a hívság -nak ragos alakja
+95	Fejedelmeik	fejedelmeik	hibas	fejedelem	a javasolt maga is birtokos alak; a fejedelem tőváltó (fejedelem–fejedelmeik)
+96	feddőzésnek	feddőzés	helyes	feddőzés	a feddőzés -nak ragos alakja
+97	tisztaságban	tisztaságban	hibas	tisztaság	a javasolt maga is ragos; a szótári alak tisztaság
+98	újjászületésnek	újjászületés	helyes	újjászületés	az újjászületés -nak ragos alakja
+99	istenségnek	istenség	helyes	istenség	az istenség -nak ragos alakja
+100	hideglelésben	hideglelésben	hibas	hideglelés	a javasolt maga is ragos; a szótári alak hideglelés
+101	vétkeitek	vétek	helyes	vétek	a vétek tőváltó birtokos alakja vétkeitek
+102	megbocsátásban	megbocsátásban	hibas	megbocsátás	a javasolt maga is ragos; a szótári alak megbocsátás
+103	esztendeinknek	esztendő	helyes	esztendő	az esztendő tőváltó birtokos alakja esztendeink; -nek ragos
+104	gyapjának	gyapjának	hibas	gyapjú	a javasolt maga is ragos; a szótári alak gyapjú
+105	csudadolgoknak	csudadolgoknak	hibas	csudadolog	a javasolt maga is ragos; a szótári alak csudadolog
+106	szátoktól	szátoktól	hibas	száj	a javasolt maga is ragos; a száj birtokos alakja szátok
+107	öccsének	öccsének	hibas	öcs	a javasolt maga is ragos; az öcs tőváltó birtokos alakja öccse
+108	uraitoknak	úr	helyes	úr	az úr birtokos többes alakja uraitok; -nak ragos
+109	szűléstől	szűléstől	hibas	szűlés	a javasolt maga is ragos; a szótári alak szűlés
+110	eleségnek	eleségnek	hibas	eleség	a javasolt maga is ragos; a szótári alak eleség
+111	kézimalmokban	kézimalom	helyes	kézimalom	a kézimalom többes számú, -ban ragos alakja
+112	dicsekvéstől	dicsekvés	helyes	dicsekvés	a dicsekvés tőváltó (dicsekvés–dicsekvést), -től ragos alakja
+113	gyökerestől	gyökerestől	hibas	gyökér	a javasolt maga is ragos; a gyökér -es képzős, -től ragos származéka
+114	vedrével	veder	helyes	veder	a veder tőváltó birtokos alakja vedre; -vel ragos
+115	Fejedelmeik	fejedelem	helyes	fejedelem	a fejedelem tőváltó birtokos többes alakja fejedelmeik
+116	indulásnak	indulásnak	hibas	indulás	a javasolt maga is ragos; a szótári alak indulás
+117	vétkek	vétek	helyes	vétek	a vétek tőváltó többes száma vétkek
+118	falvaikban	falvaikban	hibas	falu	a javasolt maga is ragos; a falu tőváltó birtokos alakja falvai
+119	imádkozásban	imádkozás	helyes	imádkozás	az imádkozás -ban ragos alakja
+120	élelműl	élelműl	hibas	élelem	a javasolt maga is ragos; az élelem tőváltó (élelem–élelmül)
+121	havának	hó	helyes	hó	a hó tőváltó birtokos alakja hava; -nak ragos
+122	hevének	hevének	hibas	hév	a javasolt maga is ragos; a szótári alak hév
+123	magfolyásban	magfolyásban	hibas	magfolyás	a javasolt maga is ragos; a szótári alak magfolyás
+124	utaidnak	út	helyes	út	az út tőváltó birtokos alakja utaid; -nak ragos
+125	élelműl	élelem	helyes	élelem	az élelem tőváltó (élelem–élelmül) alakja
+126	havának	havának	hibas	hó	a javasolt maga is ragos; a szótári alak hó
+127	eleségnek	eleség	helyes	eleség	az eleség -nak ragos alakja
+128	rudakkal	rúd	helyes	rúd	a rúd többes számú, -val ragos alakja
+129	nevetésnek	nevetésnek	hibas	nevetés	a javasolt maga is ragos; a szótári alak nevetés
+130	fenyegetéstől	fenyegetés	helyes	fenyegetés	a fenyegetés -től ragos alakja
+131	forrasztásról	forrasztásról	hibas	forrasztás	a javasolt maga is ragos; a szótári alak forrasztás
+132	köveiknek	köveiknek	hibas	kő	a javasolt maga is ragos; a kő tőváltó birtokos alakja köveik
+133	balkezükben	balkezükben	hibas	balkéz	a javasolt maga is ragos; a balkéz birtokos alakja balkezük
+134	vadászásban	vadászásban	hibas	vadászás	a javasolt maga is ragos; a szótári alak vadászás
+135	levének	levén	hibas	lesz	a levén nem szótári alak; a lenni (lesz) régies múlt idejű többes száma levének
+136	istenségnek	istenségnek	hibas	istenség	a javasolt maga is ragos; a szótári alak istenség
+137	férgével	férgével	hibas	féreg	a javasolt maga is ragos; a szótári alak féreg
+138	utaitól	utaitól	hibas	út	a javasolt maga is ragos; a szótári alak út
+139	utaidnak	utaidnak	hibas	út	a javasolt maga is ragos; a szótári alak út
+140	boldogságban	boldogságban	hibas	boldogság	a javasolt maga is ragos; a szótári alak boldogság
+141	boldogságban	boldogság	helyes	boldogság	a boldogság -ban ragos alakja
+142	levében	levében	hibas	lé	a javasolt maga is ragos; a szótári alak lé
+143	uraitoknak	uraitoknak	hibas	úr	a javasolt maga is ragos; a szótári alak úr
+144	markával	markával	hibas	marok	a javasolt maga is ragos; a szótári alak marok
+145	tereken	tereken	hibas	tér	a javasolt maga is ragos; a szótári alak tér
+146	havában	hó	helyes	hó	a hó tőváltó birtokos alakja hava; -ban ragos
+147	hevében	hevében	hibas	hév	a javasolt maga is ragos; a szótári alak hév
+148	savával	só	helyes	só	a só tőváltó birtokos alakja sava; -val ragos
+149	falvaikban	falu	helyes	falu	a falu tőváltó birtokos alakja falvai; -ban ragos
+150	favágáshoz	favágás	helyes	favágás	a favágás -hoz ragos alakja
+151	cselekvésben	cselekvésben	hibas	cselekvés	a javasolt maga is ragos; a szótári alak cselekvés
+152	mezítelenségtől	mezítelenség	helyes	mezítelenség	a mezítelenség -től ragos alakja
+153	uraiknak	uraiknak	hibas	úr	a javasolt maga is ragos; a szótári alak úr
+154	tulkaim	tulok	helyes	tulok	a tulok tőváltó birtokos alakja tulkaim
+155	gyógyításnak	gyógyításnak	hibas	gyógyítás	a javasolt maga is ragos; a szótári alak gyógyítás
+156	szátoktól	száj	helyes	száj	a száj birtokos alakja szátok; -tól ragos
+157	őrtornyoktól	őrtornyoktól	hibas	őrtorony	a javasolt maga is ragos; a szótári alak őrtorony
+158	felszereléshez	felszereléshez	hibas	felszerelés	a javasolt maga is ragos; a szótári alak felszerelés
+159	feddhetetlenségben	feddhetetlenségben	hibas	feddhetetlenség	a javasolt maga is ragos; a szótári alak feddhetetlenség
+160	kölykétől	kölykétől	hibas	kölyök	a javasolt maga is ragos; a szótári alak kölyök
+161	utaimon	út	helyes	út	az út tőváltó birtokos alakja utaim; -on ragos
+162	feddőzésnek	feddőzésnek	hibas	feddőzés	a javasolt maga is ragos; a szótári alak feddőzés
+163	nyilaival	nyíl	helyes	nyíl	a nyíl tőváltó birtokos alakja nyila; -val ragos
+164	vérmezejének	vérmező	helyes	vérmező	a vérmező birtokos alakja vérmezeje; -nek ragos
+165	nyilaival	nyilaival	hibas	nyíl	a javasolt maga is ragos; a szótári alak nyíl
+166	vedreiből	veder	helyes	veder	a veder tőváltó birtokos többes alakja vedrei; -ből ragos
+167	becsületességnek	becsületesség	helyes	becsületesség	a becsületesség -nak ragos alakja
+168	javaknak	javaknak	hibas	jó	a javasolt maga is ragos; a szótári alak jó
+169	mennyköveknek	mennykő	helyes	mennykő	a mennykő többes számú, -nek ragos alakja
+170	uraiktól	úr	helyes	úr	az úr többes birtokos alakja uraik; -tól ragos
+171	javakban	javakban	hibas	jó	a javasolt maga is ragos; a szótári alak jó
+172	szőleinek	szőleinek	hibas	szőlő	a javasolt maga is ragos; a szótári alak szőlő
+173	savával	savával	hibas	só	a javasolt maga is ragos; a szótári alak só
+174	cselekvésben	cselekvés	helyes	cselekvés	a cselekvés -ben ragos alakja
+175	vétkeitek	vétkeit	hibas	vétek	a vétkeit maga is birtokos alak; a szótári alak vétek
+176	utaimon	utaimon	hibas	út	a javasolt maga is ragos; a szótári alak út
+177	cserepein	cserép	helyes	cserép	a cserép tőváltó birtokos alakja cserepei; -n ragos
+178	hideglelésben	hideglelés	helyes	hideglelés	a hideglelés -ben ragos alakja
+179	utaitól	út	helyes	út	az út tőváltó birtokos alakja utai; -tól ragos
+180	forrasztásról	forrasztás	helyes	forrasztás	a forrasztás -ról ragos alakja
+181	szeretésnek	szeretésnek	hibas	szeretés	a javasolt maga is ragos; a szótári alak szeretés
+182	szüléshez	szüléshez	hibas	szülés	a javasolt maga is ragos; a szótári alak szülés
+183	vadászásban	vadászás	helyes	vadászás	a vadászás -ban ragos alakja
+184	teréről	tér	helyes	tér	a tér birtokos alakja tere; -ről ragos
+185	társaságban	társaságban	hibas	társaság	a javasolt maga is ragos; a szótári alak társaság
+186	gyűlölésnek	gyűlölés	helyes	gyűlölés	a gyűlölés -nak ragos alakja
+187	rudakkal	rudak	hibas	rúd	a rudak a rúd többes száma; a szótári alak rúd
+188	csudadolgoknak	csudadolog	helyes	csudadolog	a csudadolog többes számú, -nak ragos alakja

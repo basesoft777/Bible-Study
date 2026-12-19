@@ -1,0 +1,313 @@
+diff --git a/eszkozok/folt_szamlalo.py b/eszkozok/folt_szamlalo.py
+--- a/eszkozok/folt_szamlalo.py
++++ b/eszkozok/folt_szamlalo.py
+@@ -694,10 +694,13 @@
+     (`alak → szotari_alak (… → helyes)`): a tőváltó -alom/-elem névszó birtokos vagy ragos alakja nem szótári alak
+     (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit lát: a ragsor által
+     ismert végződésű alakot, és a hibrid ismeretlen végződéseit is (-eik/-eit/-aik, -ekül/-ül/-ul, -imet,
+-    -eitekből/-eitekre): ezek a számláló maradék találatai. Mit nem lát: a többi tőváltó mintát (vétek, barom, titok…), a
++    -eitekből/-eitekre). Ez az -alom/-elem vizsgálat nem méri a többi tőváltó mintát, a
+     képzett szót (hatalmas, irgalmaz, szerelmes, alkalmas), és az olyan -alm/-elm… tövet, amelynek nincs attesztált vagy
+     TOVALTO-s -alom/-elem párja. Az -i képzős melléknév kivétel csak a magányos alakra áll: ha maga az alak tő + „i”
+-    (fejedelmi, hatalmi, alkalmi), szótári alakja önmaga; a „Fejedelmid” (= fejedelmeid) jelölt."""
++    (fejedelmi, hatalmi, alkalmi), szótári alakja önmaga; a „Fejedelmid” (= fejedelmeid) jelölt.
++    Az N315 további névszócsaládjainál a teljes szóalakból indulunk ki. Ha a rövid tőhöz ismert toldaléksor
++    járul, és a lexikonban vagy a TOVALTO-ban igazolt szótári alak eltér a tábláétól, a sor egyszer számít."""
++    from szoto.hibrid import tovalto_par
+     spec = importlib.util.spec_from_file_location('hibrid_gy', os.path.join(gy, 'eszkozok', 'szoto', 'hibrid.py'))
+     h = importlib.util.module_from_spec(spec)
+     regi = list(sys.path)
+@@ -734,7 +737,10 @@
+                             and (h.KIS.get(helyes, 0) >= 1 or helyes in h._TOVALTO_SZOTARI)):
+                         ki.append('%s → %s (… → %s)' % (c[0], c[1], helyes))
+                         continue
+-                if teljes and len(c[0]) > 5 and RAG_RX.search(c[1]):
++                par = tovalto_par(c[0].lower(), h.KIS, h._TOVALTO_SZOTARI)
++                if par and c[1].lower() != par[1] and (len(c) < 6 or c[5] not in ('k_tabla', 'nev', 'kivetel')):
++                    ki.append('%s → %s (… → %s)' % (c[0], c[1], par[1]))
++                elif teljes and len(c[0]) > 5 and RAG_RX.search(c[1]):
+                     ki.append('%s → %s' % (c[0], c[1]))
+     finally:
+         os.chdir(cwd)
+diff --git a/eszkozok/szoto/hibrid.py b/eszkozok/szoto/hibrid.py
+--- a/eszkozok/szoto/hibrid.py
++++ b/eszkozok/szoto/hibrid.py
+@@ -168,7 +168,7 @@
+ _k('tesz', 'tesz', 'teszen', 'tesznek', ige=True)
+ _k('vesz', 'vesz', 'veszen', 'vesznek', ige=True)
+ _k('lesz', 'lőn', 'lőnek', 'lőnének', 'lőne', 'lészen', 'lésznek', 'legyen', 'legyenek', 'lett', 'lettek',
+-   'lenne', 'lennének', 'lennék', 'lennénk', 'lennétek', 'lennél', 'levén', 'lévén', ige=True)
++   'lenne', 'lennének', 'lennék', 'lennénk', 'lennétek', 'lennél', 'levén', 'lévén', 'levének', ige=True)
+ _k('vesz', 'vevé', 'vevék', 'vevének', 'vőn', 'vőnek', 'vegye', 'vegyed', 'vegyétek', 'vett', 'vette', 'vevén', ige=True)
+ _k('tesz', 'tevé', 'tevék', 'tevének', 'tőn', 'tőnek', 'tegye', 'tegyed', 'tett', 'tette', 'tevén', ige=True)
+ _k('megy', 'méne', 'menének', 'menék', 'mene', 'ment', 'mentek', 'menj', 'menjetek', 'menvén', ige=True)
+@@ -205,7 +205,7 @@
+ _j('mult.alanyi.E3', 'monda', 'vala', 'méne', 'mene', 'jöve', 'jőve')
+ _j('mult.targyas.E3', 'mondá', 'vevé', 'tevé', 'evé', 'ivá', 'hivé', 'vivé')
+ _j('mult.T3', 'mondának', 'valának', 'vevének', 'tevének', 'menének', 'jövének', 'evének', 'ivának', 'hivének', 'vivének',
+-   'lőnének')
++   'lőnének', 'levének')
+ _j('mult.E1', 'mondék', 'valék', 'vevék', 'tevék', 'menék', 'jövék', 'vivék')
+ _j('mult.E3', 'evék', 'ivék')  # N-F94e: az -ik-es eszik/iszik régies múlt E/3-a (1Móz 3:6, 9:21)
+ # DT-F94f pontosítás (felhasználó, 2026-10-13): a megevék a Károli mind a 4 helyén T/3 tárgyas (2Krón 30:18, Ezsd 6:21,
+@@ -539,6 +539,7 @@
+ # Csak rag előtt, ha a korábbi elemzés a teljes alakot meghagyta. A többes és
+ # birtokos jelet a tőváltozattal együtt ellenőrizzük (vétk-ünk-ben, férg-é-vel).
+ _RAG_ELOTT = re.compile(r'(.{3,})(nak|nek|ban|ben|tól|től|ról|ről|hoz|hez|höz|val|vel)')
++_RITKA_RAG_ELOTT = re.compile(_RAG_ELOTT.pattern.replace('nak|', 'ból|ből|nak|', 1))
+ _RAGOS_TOVALTO = {
+     'vétk': 'vétek', 'férg': 'féreg', 'tegz': 'tegez', 'fészk': 'fészek', 'gyomr': 'gyomor',
+     'ökl': 'ököl', 'vedr': 'veder', 'verm': 'verem', 'gödr': 'gödör', 'fazek': 'fazék',
+@@ -546,6 +547,90 @@
+     'mark': 'marok', 'kosar': 'kosár', 'eger': 'egér', 'szamar': 'szamár', 'cserep': 'cserép',
+ }
+ _RAGOS_JEL = ('á', 'é', 'ak', 'ok', 'uk', 'ök', 'ünk', 'ai', 'ei', 'aik', 'eik', 'eitek')
++
++
++# N315. A rövid tövet és a teljes toldaléksort az eredeti szóalakon vizsgáljuk.
++# A már részben lefejtett szótári alak (vétkeimért → vétkeim) önmagában kevés.
++_CSALADOK = {
++    **_RAGOS_TOVALTO,
++    'barm': 'barom', 'titk': 'titok', 'haszn': 'haszon', 'lepl': 'lepel', 'tízezr': 'tízezer',
++    'ajk': 'ajak', 'dolg': 'dolog', 'sátr': 'sátor', 'bokr': 'bokor', 'tork': 'torok',
++    'balkez': 'balkéz', 'esztend': 'esztendő', 'falv': 'falu', 'gyapj': 'gyapjú',
++    'gyöker': 'gyökér', 'hav': 'hó', 'hev': 'hév', 'jav': 'jó', 'köv': 'kő', 'nyil': 'nyíl',
++    'rézökr': 'rézökör', 'sav': 'só', 'szen': 'szén', 'szá': 'száj', 'szől': 'szőlő', 'szőlej': 'szőlő',
++    'ter': 'tér', 'ur': 'úr', 'ut': 'út',
++    'csodadolg': 'csodadolog', 'csudadolg': 'csudadolog', 'in': 'ín', 'juhakl': 'juhakol',
++    'kézimalm': 'kézimalom', 'lev': 'lé', 'mennyköv': 'mennykő', 'rud': 'rúd', 'töv': 'tő',
++    'vasfazek': 'vasfazék', 'vérmezej': 'vérmező', 'öccs': 'öcs', 'önkez': 'önkéz', 'őrtorny': 'őrtorony',
++}
++_CSALAD_TO = re.compile('|'.join(sorted(_CSALADOK, key=len, reverse=True)))
++_ESET = r'(?:[aoeö]?t|[oeö]?n|n[ae]k|b[ae]n?|[btr][óő]l|n[áé]l|h[oeö]z|r[ae]|v[ae]l|ért|ig|ul|ül|éi?)'
++_JEL = r'(?:[ae]i(?:m|d|k|nk|tok|tek)?|[aeoö](?:m|d|k|tok|tek)|[uü]n?k|[ae])'
++_TOLD = re.compile(
++    rf'(?:{_JEL}(?:{_ESET}|[kmd][ae]l)?|[áé]{_ESET}|[aoeö][tn]|[uü]l)')
++
++# A rövidebb, más szavakkal egybeeső töveknél csak a megadott jelek engedhetők meg.
++# Például követek, terem, szám, szánk és javít más szót vagy igét is jelölhet.
++_SZUK_JEL = {
++    'köv': r'ei(?:k|tek|nk)', 'ur': r'ai(?:k|tok|nk)',
++    'szől': r'ei', 'esztend': r'ei', 'jav': r'a[ik]', 'ter': r'(?:ek|é)',
++    'szen': r'e[kt]', 'nyil': r'(?:a|á|ok)', 'ut': r'(?:a|á[bt])',
++    'hav': r'(?:a|á)', 'hev': r'[eé]', 'sav': r'(?:ai|á)', 'in': r'a[ik]', 'lev': r'é',
++}
++_SZAJ_TOLD = re.compile(rf'(?:d|tok)(?:{_ESET}|dal|kal)?')
++_MAS_SZOFAJ = {'titkon', 'használ', 'álmodnak', 'álmoda', 'esztendei'}
++
++
++def _tovalto_nevszo(w):
++    """A névszói toldaléksor alapján lehetséges (tőváltozat, szótári alak) pár vagy None."""
++    m = _CSALAD_TO.match(w)
++    if not m or w in _MAS_SZOFAJ:
++        return None
++    to = m[0]
++    alap = _CSALADOK[to]
++    veg = w[m.end():]
++    if to == 'szá':
++        return (to, alap) if _SZAJ_TOLD.fullmatch(veg) else None
++    if w in ('gyökerestől', 'nyillal'):
++        return to, alap
++    if to in _SZUK_JEL and not re.match(_SZUK_JEL[to], veg):
++        return None
++    if _TOLD.fullmatch(veg):
++        return to, alap
++    return None
++
++
++def tovalto_par(w, kis, szotari):
++    """A célzott keresésben csak a mért lexikon vagy a TOVALTO igazolhatja a párt."""
++    par = _tovalto_nevszo(w)
++    if par and (kis.get(par[1], 0) or par[1] in szotari):
++        return par
++    return None
++
++
++# A régi ragvizsgálatban már látott, vershelyen ellenőrzött családok, ahol
++# az önálló szótári alak hiányzik. Csak az alábbi jel és egy további esetrag
++# együtt jogosít a leválasztásra. A célzott számláló igazolási köre nem bővül.
++_RITKA_JELEK = {
++    'csodadolg': 'ai', 'csudadolg': 'ok', 'in': 'ak', 'juhakl': 'ok', 'kézimalm': 'ok',
++    'lev': 'é', 'mennyköv': 'ek', 'rud': 'ak', 'töv': 'é', 'vasfazek': 'ak', 'vérmezej': 'é',
++    'öccs': 'é', 'önkez': 'é', 'őrtorny': 'ok',
++}
++
++
++def _ritka_ragos_par(w):
++    """A teljes ragos alak ellenőrzése, a többes -k után a hasonult -val/-vel is."""
++    m = _RITKA_RAG_ELOTT.fullmatch(w)
++    if m:
++        jelolt = m[1]
++    elif w.endswith(('kkal', 'kkel')):
++        jelolt = w[:-3]
++    else:
++        return None
++    m = _CSALAD_TO.match(jelolt)
++    if m and _RITKA_JELEK.get(m[0]) == jelolt[m.end():]:
++        return m[0], _CSALADOK[m[0]]
++    return None
+ 
+ 
+ def _ritka_nevszo(w, t):
+@@ -822,6 +907,13 @@
+         return _csupasz(_nevszo_to(alak, nev=True) or alak, nev=True)
+     del _NYOM[:]
+     t = _to_koznev(w)
++    if _VALTOZAT == 'CK' and not any(n[0] == 'X' for n in _NYOM):
++        par = tovalto_par(w, KIS, _TOVALTO_SZOTARI) or _ritka_ragos_par(w)
++        if par and t != par[1]:
++            # A korábbi téves igei elemzés (javai) nyoma ne kerüljön a névszóhoz.
++            _NYOM[:] = [n for n in _NYOM if n[0] == 'Q']
++            _NYOM.append(('T', par[0], None))
++            return par[1]
+     if t in KIVETEL.values() or any(n[0] in ('R', 'M', 'C', 'A', 'X') for n in _NYOM):
+         return t  # kivétel vagy igei elemzés: a birtokos jel leválasztása nem alkalmazható (fogad ↛ fog)
+     if _VALTOZAT == 'CK':
+diff --git a/eszkozok/szoto/teszt_hibrid_szotari_alak.py b/eszkozok/szoto/teszt_hibrid_szotari_alak.py
+--- a/eszkozok/szoto/teszt_hibrid_szotari_alak.py
++++ b/eszkozok/szoto/teszt_hibrid_szotari_alak.py
+@@ -179,5 +179,114 @@
+         self.assertNotEqual(hibrid.to('Jékóniásnak'), 'jékóniás')
+ 
+ 
++class TovaltoCsaladok(unittest.TestCase):
++    """N315. Családonként három próba, köztük a korpuszban nem szereplő toldalékolások is."""
++
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def ellenoriz(self, peldak):
++        for vart, alakok in peldak.items():
++            for alak in alakok.split():
++                with self.subTest(alak=alak):
++                    self.assertEqual(hibrid.to(alak), vart)
++
++    def test_hangkieses(self):
++        self.ellenoriz({
++            'vétek': 'Vétkeid vétkeinkért vétkében vétketeket vétkükért',
++            'barom': 'Barmaid barmainkkal barmaitoknak barmokéi barmot',
++            'titok': 'titka titkainak titkokat titkát',
++            'féreg': 'férgek férgei férget',
++            'marok': 'Markát markaimba markomba',
++            'bokor': 'bokrok bokrot bokrában',
++            'torok': 'torkát torkom torkukban',
++            'haszon': 'haszna hasznod hasznotokra',
++            'ajak': 'ajkaik ajkaikon ajkaitok',
++            'lepel': 'leple leplekkel leplére',
++            'dolog': 'dolgaikat dolgaitok dolgaiknak',
++            'tegez': 'Tegze tegzedet tegzébe',
++            'sátor': 'sátraikat sátraikba sátraitokba',
++            'tízezer': 'tízezrei tízezreket tízezreink',
++            'álom': 'álmomban álmukat álmából',
++            'fészek': 'fészkemmel fészket fészkük',
++            'verem': 'Vermet vermeikből vermébe',
++            'veder': 'vedredből vedreiből vedret',
++            'tulok': 'tulkaim tulkokkal tulkot',
++            'kapocs': 'kapcsait kapcsok kapcsokat',
++            'rézökör': 'rézökrökről rézökrök rézökröket',
++        })
++
++    def test_hosszusag_es_egyeb_tovaltas(self):
++        self.ellenoriz({
++            'balkéz': 'balkeze balkezedből balkezükben',
++            'cserép': 'cserepein cserepek cserepet',
++            'egér': 'egerek egerekkel egeret',
++            'esztendő': 'esztendeik esztendeinknek esztendeit',
++            'falu': 'falvaik falvaikat falvaikban',
++            'fazék': 'fazekak fazekaitok fazekat',
++            'gyapjú': 'gyapjat gyapjából gyapjának',
++            'gyökér': 'gyökerestől gyökere gyökerük',
++            'hév': 'hevében hevének hevétől',
++            'hó': 'hava havat havának',
++            'jó': 'javai javakban javaidnak',
++            'kosár': 'kosarad kosarakba kosarából',
++            'kő': 'köveiknek köveikben köveiket',
++            'nyíl': 'nyilaival nyilakkal nyillal',
++            'szamár': 'szamaraikat szamarat szamarán',
++            'szén': 'szenek szenet szenekkel',
++            'száj': 'szádra szátokból szátoktól',
++            'szőlő': 'szőleinek szőlejébe szőlejét',
++            'só': 'savai savával savát',
++            'tér': 'tereken tereket teréről',
++            'úr': 'uraik uraiknak uraitoknak',
++            'út': 'Utad utaidnak utaimban',
++        })
++
++    def test_ritka_tovek_raggal(self):
++        self.ellenoriz({
++            'csodadolog': 'csodadolgaiban csodadolgaiból csodadolgaihoz',
++            'csudadolog': 'csudadolgoknak csudadolgokban csudadolgokról csudadolgokból',
++            'ín': 'inakkal inakban inaknak',
++            'juhakol': 'juhaklokhoz juhaklokban juhaklokkal',
++            'kézimalom': 'kézimalmokban kézimalmoknak kézimalmokhoz',
++            'lé': 'levében levétől',
++            'mennykő': 'mennyköveknek mennykövekkel mennykövekről',
++            'rúd': 'rudaknak rudakhoz rudakkal',
++            'tő': 'tövének tövében tövétől',
++            'vasfazék': 'vasfazekakban vasfazekaknak vasfazekakkal',
++            'vérmező': 'vérmezejének vérmezejében vérmezejéről',
++            'öcs': 'öccsének öccsétől öccséhez öccséből',
++            'önkéz': 'önkezével önkezében önkezétől',
++            'őrtorony': 'őrtornyoktól őrtornyokban őrtornyokhoz',
++        })
++
++    def test_levenek_ige(self):
++        for hely in ('1Krón 5:20', 'Zsolt 78:57', 'Zsolt 106:36'):
++            with self.subTest(hely=hely):
++                self.assertEqual(hibrid.to('levének'), 'lesz')
++        self.assertEqual(hibrid.to('levében'), 'lé')
++
++    def test_homonimak_es_kepzett_alakok(self):
++        for alak in ('titkon', 'titkos', 'hasznos', 'használ', 'vétkes', 'álmodik', 'alma', 'havas',
++                     'heves', 'szám', 'szánk', 'számlál', 'terem', 'levet', 'tövis', 'nyilt', 'torkolat',
++                     'fejedelmi', 'hatalmas', 'alkalmas', 'szerelmes', 'irgalmaz'):
++            self.assertEqual(hibrid.to(alak), alak, alak)
++        for alak, vart in (('követek', 'követ'), ('álmodnak', 'álmod'), ('vétkezett', 'vétkezik'),
++                           ('fészkelsz', 'fészkel'), ('után', 'után'), ('esztendei', 'esztendei')):
++            self.assertEqual(hibrid.to(alak), vart, alak)
++        self.assertIsNone(hibrid.tovalto_par('karját', hibrid.KIS, hibrid._TOVALTO_SZOTARI))
++        self.assertIsNone(hibrid.tovalto_par('persze', hibrid.KIS, hibrid._TOVALTO_SZOTARI))
++
++    def test_eredet_es_valtozat(self):
++        e = hibrid.elemez('javai')
++        self.assertEqual((e['szotari_alak'], e['modszer'], e['alapige'], e['regies_jegy']), ('jó', 'szabaly', '', ''))
++        hibrid.valtozat('C')
++        try:
++            self.assertEqual(hibrid.to('vétkében'), 'vétke')
++        finally:
++            hibrid.valtozat('CK')
++
++
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)
+diff --git a/eszkozok/teszt_folt_szamlalo.py b/eszkozok/teszt_folt_szamlalo.py
+--- a/eszkozok/teszt_folt_szamlalo.py
++++ b/eszkozok/teszt_folt_szamlalo.py
+@@ -448,6 +448,26 @@
+ 
+ 
+ class KaroliTeljesTeszt(unittest.TestCase):
++    def test_tovalto_igazolas_es_atfedes(self):
++        """A mért fa igazol, a részben megmaradt rag is találat, az átfedés egy sor."""
++        import shutil
++        import tempfile
++        with tempfile.TemporaryDirectory() as gy:
++            kod = os.path.join(gy, 'eszkozok', 'szoto')
++            adat = os.path.join(gy, 'adat', 'szoto')
++            os.makedirs(kod)
++            os.makedirs(adat)
++            shutil.copyfile(os.path.join(ESZKOZOK, 'szoto', 'hibrid.py'), os.path.join(kod, 'hibrid.py'))
++            with open(os.path.join(adat, 'karoli_lexikon.tsv'), 'w', encoding='utf-8') as f:
++                f.write('alak\tkisbetus\tnagy_belul\tnagy_kezdo\nvétek\t1\t0\t0\nbarom\t3\t0\t0\n')
++            with open(os.path.join(adat, 'karoli_szotari_alak.tsv'), 'w', encoding='utf-8') as f:
++                f.write('alak\tszotari_alak\nvétkében\tvétke\nBarmainknak\tbarmaink\n'
++                        'barmoknak\tbarmoknak\ntitka\ttitka\ntorkában\ttorka\n'
++                        'vétkezett\tvétkezik\nvétket\tvétek\nkarját\tkarja\n')
++            self.assertEqual(FS.ok_karoli_szotari_alak(gy, teljes=True),
++                             ['vétkében → vétke (… → vétek)', 'Barmainknak → barmaink (… → barom)',
++                              'barmoknak → barmoknak (… → barom)', 'torkában → torka (… → torok)'])
++
+     def test_teljes_soronkent_egyszer(self):
+         import shutil
+         import tempfile

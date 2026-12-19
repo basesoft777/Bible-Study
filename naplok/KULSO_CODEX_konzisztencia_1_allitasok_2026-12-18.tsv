@@ -1,0 +1,248 @@
+id	fajl	sor	tipus	allitas	idezet
+A001	IRANY.md	6	pr:983:MERGED	A 2. gyökér bent (#983)	A 2. gyökér bent (#983)
+A002	IRANY.md	7	kiadas:HAMART-001	a kiadott HAMART-cikkben áll	a kiadott HAMART-cikkben áll
+A003	IRANY.md	7	befagy:ANTROP-001	próbalap egy befagyasztott motívumból	próbalap egy befagyasztott motívumból
+A004	IRANY.md	11	kuszob:nem:KIRALY-001,MENNY-001,HODIT-001	a küszöb alatti motívumokkal (KIRALY-001, MENNY-001, HODIT-001)	a küszöb alatti motívumokkal (KIRALY-001, MENNY-001, HODIT-001)
+A005	IRANY.md	18	kuszob:hat	a hat küszöbös lap	a hat küszöbös lap
+A006	naplok/F241_IRANYITAS.md	237	pr:1231:CLOSED	A #1231 merge nélkül lezárva	A #1231 merge nélkül lezárva
+A007	naplok/F241_IRANYITAS.md	238	pr:1230:MERGED	a #1230 bent	a #1230 bent
+A009	naplok/F241_IRANYITAS.md	241	pr:1230:MERGED	**#1230** bent	**#1230** bent
+A010	naplok/F241_IRANYITAS.md	255	kiadas_nincs:TEREMT-001	a TEREMT-001 sosem jelent meg (DT816)	a TEREMT-001 sosem jelent meg (DT816)
+A011	naplok/F241_IRANYITAS.md	257	kuszob:hat	a hat küszöbös lap (`adat/lap_kuszob.tsv`: HAMART, ISTENTISZT, TEREMT-001, ALVIL, ANTROP, TEREMT-002)	a hat küszöbös lap (`adat/lap_kuszob.tsv`: HAMART, ISTENTISZT, TEREMT-001, ALVIL, ANTROP, TEREMT-002)
+A012	naplok/F241_IRANYITAS.md	257	kiadas_ket	A kiadott lapok száma kettő	nem csak a két kiadotté
+A013	naplok/F241_IRANYITAS.md	268	kiadas:ANTROP-001,ALVIL-001	az ANTROP-001-nek és az ALVIL-001-nek is van 1. és 2. kiadása (2026.11.03/04, a régi úton)	az ANTROP-001-nek és az ALVIL-001-nek is van 1. és 2. kiadása (2026.11.03/04, a régi úton)
+A014	naplok/F241_IRANYITAS.md	282	meres:KAROLI-SZOTARI-ALAK	#1254 bent (KAROLI 18/18 = 1,00)	#1254 bent (KAROLI 18/18 = 1,00)
+A015	naplok/F241_IRANYITAS.md	272	pr:1260:MERGED	A #1260 beolvadt	#1260
+A016	naplok/F241_IRANYITAS.md	283	pr:1253:MERGED	A #1253 beolvadt	#1253
+A017	naplok/F241_IRANYITAS.md	283	pr:1254:MERGED	A #1254 beolvadt	#1254
+A018	naplok/F241_IRANYITAS.md	283	pr:1255:MERGED	A #1255 beolvadt	#1255
+A019	naplok/F241_IRANYITAS.md	283	pr:1256:MERGED	A #1256 beolvadt	#1256
+A020	naplok/F241_IRANYITAS.md	283	pr:1257:MERGED	A #1257 beolvadt	#1257
+A021	naplok/F241_IRANYITAS.md	283	pr:1258:MERGED	A #1258 beolvadt	#1258
+A022	naplok/F241_IRANYITAS.md	283	pr:1260:MERGED	A #1260 beolvadt	#1260
+A023	naplok/F241_IRANYITAS.md	283	pr:1261:MERGED	A #1261 beolvadt	#1261
+A024	naplok/F241_IRANYITAS.md	283	pr:1262:MERGED	A #1262 beolvadt	#1262
+A025	naplok/F241_IRANYITAS.md	312	pr:1230:MERGED	A #1230 beolvadt	#1230
+A026	naplok/F241_IRANYITAS.md	312	pr:1232:MERGED	A #1232 beolvadt	#1232
+A027	naplok/F241_IRANYITAS.md	312	pr:1233:MERGED	A #1233 beolvadt	#1233
+A028	naplok/F241_IRANYITAS.md	312	pr:1234:MERGED	A #1234 beolvadt	#1234
+A029	naplok/F241_IRANYITAS.md	312	pr:1235:MERGED	A #1235 beolvadt	#1235
+A030	naplok/F241_IRANYITAS.md	312	pr:1236:MERGED	A #1236 beolvadt	#1236
+A031	naplok/F241_IRANYITAS.md	312	pr:1238:MERGED	A #1238 beolvadt	#1238
+A032	naplok/F241_IRANYITAS.md	312	pr:1239:MERGED	A #1239 beolvadt	#1239
+A033	naplok/F241_IRANYITAS.md	312	pr:1240:MERGED	A #1240 beolvadt	#1240
+A034	naplok/F241_IRANYITAS.md	312	pr:1241:MERGED	A #1241 beolvadt	#1241
+A035	naplok/F241_IRANYITAS.md	312	pr:1242:MERGED	A #1242 beolvadt	#1242
+A036	naplok/F241_IRANYITAS.md	312	pr:1244:MERGED	A #1244 beolvadt	#1244
+A037	naplok/F241_IRANYITAS.md	312	pr:1245:MERGED	A #1245 beolvadt	#1245
+A038	naplok/F241_IRANYITAS.md	312	pr:1246:MERGED	A #1246 beolvadt	#1246
+A039	naplok/F241_IRANYITAS.md	287	pr:1267:OPEN	A #1267 piszkozatként parkol	#1267 vonzat/H7121
+A040	naplok/F241_IRANYITAS.md	287	pr:1269:OPEN	A #1269 piszkozatként parkol	#1269 H8074
+A041	naplok/F241_IRANYITAS.md	302	kiadas:ANTROP-001	a kiadott 2. kiadásban	a kiadott 2. kiadásban
+A042	naplok/F241_IRANYITAS.md	303	befagy:ANTROP-001	az ANTROP befagyasztás alatt	az ANTROP befagyasztás alatt
+A043	naplok/F241_IRANYITAS.md	304	kiadas:TEREMT-001	A TEREMT-001 referenciája kiadott lapként megnevezve	A visszaesés-kapu ma csak a kiadott laphoz mér
+A044	naplok/F241_IRANYITAS.md	313	pr:1224:OPEN	A #1224 nyitott	#1224 pontcím (CONFLICTING
+A045	naplok/F241_IRANYITAS.md	313	pr:1237:OPEN	A #1237 még blokkoló PR	#1237 Károli
+A046	naplok/F241_IRANYITAS.md	314	pr:1243:OPEN	A #1243 beolvadása még későbbi	Kész, de a #1224 után:** #1243
+A049	naplok/F241_IRANYITAS.md	325	kerdes:F241-K1:valaszolt	F241-K1 állapota valaszolt	F241-K1
+A050	naplok/F241_IRANYITAS.md	326	kerdes:F241-K2:valaszolt	F241-K2 állapota valaszolt	F241-K2
+A051	naplok/F241_IRANYITAS.md	327	kerdes:F241-K3:valaszolt	F241-K3 állapota valaszolt	F241-K3
+A052	naplok/F241_IRANYITAS.md	328	kerdes:F241-K4:valaszolt	F241-K4 állapota valaszolt	F241-K4
+A053	naplok/F241_IRANYITAS.md	329	kerdes:F241-K5:valaszolt	F241-K5 állapota valaszolt	F241-K5
+A054	naplok/F241_IRANYITAS.md	330	kerdes:F241-K6:valaszolt	F241-K6 állapota valaszolt	F241-K6
+A055	naplok/F241_IRANYITAS.md	331	kerdes:F241-K7:valaszolt	F241-K7 állapota valaszolt	F241-K7
+A056	naplok/F241_IRANYITAS.md	332	kerdes:F241-K8:valaszolt	F241-K8 állapota valaszolt	F241-K8
+A057	naplok/F241_IRANYITAS.md	333	kerdes:F241-K9:valaszolt	F241-K9 állapota valaszolt	F241-K9
+A058	naplok/F241_IRANYITAS.md	334	kerdes:F241-K10:valaszolt	F241-K10 állapota valaszolt	F241-K10
+A059	naplok/F241_IRANYITAS.md	335	kerdes:F241-K11:valaszolt	F241-K11 állapota valaszolt	F241-K11
+A060	naplok/F241_IRANYITAS.md	336	kerdes:F241-K12:valaszolt	F241-K12 állapota valaszolt	F241-K12
+A061	naplok/F241_IRANYITAS.md	337	kerdes:F241-K13:valaszolt	F241-K13 állapota valaszolt	F241-K13
+A062	naplok/F241_IRANYITAS.md	338	kerdes:F241-K14:valaszolt	F241-K14 állapota valaszolt	F241-K14
+A063	naplok/F241_IRANYITAS.md	339	kerdes:F241-K15:valaszolt	F241-K15 állapota valaszolt	F241-K15
+A064	naplok/F241_IRANYITAS.md	340	kerdes:F241-K16:valaszolt	F241-K16 állapota valaszolt	F241-K16
+A065	naplok/F241_IRANYITAS.md	341	kerdes:F241-K17:valaszolt	F241-K17 állapota valaszolt	F241-K17
+A066	naplok/F241_IRANYITAS.md	342	kerdes:F241-K18:valaszolt	F241-K18 állapota valaszolt	F241-K18
+A067	naplok/F241_IRANYITAS.md	343	kerdes:F241-K19:valaszolt	F241-K19 állapota valaszolt	F241-K19
+A068	naplok/F241_IRANYITAS.md	344	kerdes:F241-K20:valaszolt	F241-K20 állapota valaszolt	F241-K20
+A069	naplok/F241_IRANYITAS.md	345	kerdes:F241-K21:valaszolt	F241-K21 állapota valaszolt	F241-K21
+A070	naplok/F241_IRANYITAS.md	346	kerdes:F241-K22:valaszolt	F241-K22 állapota valaszolt	F241-K22
+A071	naplok/F241_IRANYITAS.md	347	kerdes:F241-K23:valaszolt	F241-K23 állapota valaszolt	F241-K23
+A072	naplok/F241_IRANYITAS.md	348	kerdes:F241-K24:valaszolt	F241-K24 állapota valaszolt	F241-K24
+A073	naplok/F241_IRANYITAS.md	349	kerdes:F241-K25:valaszolt	F241-K25 állapota valaszolt	F241-K25
+A074	naplok/F241_IRANYITAS.md	350	kerdes:F241-K26:valaszolt	F241-K26 állapota valaszolt	F241-K26
+A075	naplok/F241_IRANYITAS.md	351	kerdes:F241-K27:valaszolt	F241-K27 állapota valaszolt	F241-K27
+A076	naplok/F241_IRANYITAS.md	352	kerdes:F241-K28:valaszolt	F241-K28 állapota valaszolt	F241-K28
+A077	naplok/F241_IRANYITAS.md	353	kerdes:F241-K29:valaszolt	F241-K29 állapota valaszolt	F241-K29
+A078	naplok/F241_IRANYITAS.md	354	kerdes:F241-K30:valaszolt	F241-K30 állapota valaszolt	F241-K30
+A079	naplok/F241_IRANYITAS.md	355	kerdes:F241-K31:valaszolt	F241-K31 állapota valaszolt	F241-K31
+A080	naplok/F241_IRANYITAS.md	356	kerdes:F241-K32:valaszolt	F241-K32 állapota valaszolt	F241-K32
+A081	naplok/F241_IRANYITAS.md	357	kerdes:F241-K33:var	F241-K33 állapota var	F241-K33
+A082	naplok/F241_IRANYITAS.md	358	kerdes:F241-K34:valaszolt	F241-K34 állapota valaszolt	F241-K34
+A083	naplok/F241_IRANYITAS.md	359	kerdes:F241-K35:valaszolt	F241-K35 állapota valaszolt	F241-K35
+A084	naplok/F241_IRANYITAS.md	360	kerdes:F241-K36:valaszolt	F241-K36 állapota valaszolt	F241-K36
+A085	naplok/F241_IRANYITAS.md	361	kerdes:F241-K37:valaszolt	F241-K37 állapota valaszolt	F241-K37
+A086	naplok/F241_IRANYITAS.md	362	kerdes:F241-K49:var	F241-K49 állapota var	F241-K49
+A087	naplok/F241_IRANYITAS.md	363	kerdes:F241-K50:var	F241-K50 állapota var	F241-K50
+A088	naplok/F241_IRANYITAS.md	364	kerdes:F241-K51:valaszolt	F241-K51 állapota valaszolt	F241-K51
+A089	naplok/F241_IRANYITAS.md	365	kerdes:F241-K52:var	F241-K52 állapota var	F241-K52
+A090	naplok/F241_IRANYITAS.md	366	kerdes:F241-K53:var	F241-K53 állapota var	F241-K53
+A091	naplok/F241_IRANYITAS.md	367	kerdes:F241-K54:var	F241-K54 állapota var	F241-K54
+A092	naplok/F241_IRANYITAS.md	368	kerdes:F241-K55:var	F241-K55 állapota var	F241-K55
+A093	naplok/F241_IRANYITAS.md	369	kerdes:F241-K56:var	F241-K56 állapota var	F241-K56
+A094	naplok/F241_IRANYITAS.md	370	kerdes:F241-K57:var	F241-K57 állapota var	F241-K57
+A095	naplok/F241_IRANYITAS.md	371	kerdes:F241-K58:valaszolt	F241-K58 állapota valaszolt	F241-K58
+A096	naplok/F241_IRANYITAS.md	363	kiadas_harmas	A TEREMT-001, HAMART-001, ISTENTISZT-001 kiadott lap	a kiadott TEREMT-, HAMART-, ISTENTISZT-lapok
+A097	naplok/F241_IRANYITAS.md	364	szam:SECE:227	SECE 227 nem eldönthető	SECE 227 nem eldönthető
+A098	naplok/F241_IRANYITAS.md	366	befagy:TEREMT-002	a lap befagyasztott	a lap befagyasztott
+A099	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	3	kuszob:hat	a hat küszöbös lapra	a hat küszöbös lapra
+A100	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	12	ok_hianyzik:HEBER-SORREND-MAGYAR-ATRENDEZ	a mainen a `hibaokok.tsv`-ben még nincs	a mainen a `hibaokok.tsv`-ben még nincs
+A101	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	14	ok:HEBER-SORREND-MAGYAR-ATRENDEZ:49:nyitott	49 nyitott	49 nyitott
+A102	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	15	kiadas_harmas	a három kiadott lapon (TEREMT-001, HAMART-001, ISTENTISZT-001)	a három kiadott lapon (TEREMT-001, HAMART-001, ISTENTISZT-001)
+A103	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	23	ok_hianyzik:BDB-GLOSSZA-ELSO-ALANY	a `hibaokok.tsv`-ben a mainen nincs sor	a `hibaokok.tsv`-ben a mainen nincs sor
+A104	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	25	kiadas:HAMART-001	a kiadott HAMART-001-en áll	a kiadott HAMART-001-en áll
+A105	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	34	ok:sece_homonim:1:nyitott	előtte 82, utána 1	előtte 82, utána 1
+A106	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	41	nyitottszam:sece_homonim:20	1 számolt hiba, 20 név szerint nyitott	1 számolt hiba, 20 név szerint nyitott
+A107	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	45	nyitottszam:sece_homonim:20	mai 1 hiba + 20 név szerint nyitott	mai 1 hiba + 20 név szerint nyitott
+A108	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	50	ok:SECE-HEBER-BETUCSERE:0:nyitott	A SECE-HEBER-BETUCSERE nyitott; 338 korábbi találat, 226 eldöntetlen	nyitott; a mért találat 338, ebből 226 `nem_eldontheto`
+A109	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	52	meres:SECE-HEBER-BETUCSERE	pontosság 0,36	pontosság 0,36
+A110	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	63	szam:kapu25	a 25 okból bukó módban ma 5-ön lenne HIBA	a 25 okból bukó módban ma 5-ön lenne HIBA
+A111	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	63	meres:regipontcim	pontcim 0,67	pontcim 0,67
+A112	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	94	nyitottszam:negy	Négy külön ok, egy-egy név szerint nyitott elemmel.	Négy külön ok, egy-egy név szerint nyitott elemmel.
+A113	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	98	ok:BDB-KONYVFELOLDAS:0:nyitott	BDB-KONYVFELOLDAS nyitott, egy név szerinti maradékkal	BDB-KONYVFELOLDAS
+A114	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	99	ok:THAYER-FORRAS-OCR:0:nyitott	THAYER-FORRAS-OCR nyitott, egy név szerinti maradékkal	THAYER-FORRAS-OCR
+A115	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	100	ok:VERSSZAM-ELIRAS-IDEZET:1:nyitott	VERSSZAM-ELIRAS-IDEZET nyitott, egy név szerinti maradékkal	VERSSZAM-ELIRAS-IDEZET
+A116	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	101	ok:LAPON-BELUL-ELLENTMOND:1:nyitott	LAPON-BELUL-ELLENTMOND nyitott, egy név szerinti maradékkal	LAPON-BELUL-ELLENTMOND
+A117	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	101	befagy:TEREMT-001	befagyasztott kézi prózájában	befagyasztott kézi prózájában
+A118	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	104	befagy:TEREMT-001	küszöbös, de befagyasztott kézi próza	küszöbös, de befagyasztott kézi próza
+A119	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	142	ok_hianyzik:BDB-ZAROJEL-MEGJELENITES	a `hibaokok.tsv`-ben nincs sora	a `hibaokok.tsv`-ben nincs sora
+A120	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	142	ok:BDB-ZAROJEL:0:kesz	a `BDB-ZAROJEL` ok kész: 598 → 0	a `BDB-ZAROJEL` ok kész: 598 → 0
+A121	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	164	ok:KAROLI-SZOTARI-ALAK:18:nyitott	az ok nyitott; a számláló 18	az ok nyitott; a számláló 18
+A122	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	166	meres:karoli_regi	a számláló teljessége 0/6	a számláló teljessége 0/6
+A123	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	176	ok_elotte:gondolatjel_nem_jelentes:12	12 → 0, `kesz`	12 → 0, `kesz`
+A124	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	177	szam:gondolat_vak	a „kész” állapot hamis, mert a kész ok ismert helyei ma is állnak.	a „kész” állapot hamis, mert a kész ok ismert helyei ma is állnak.
+A125	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	178	meres:gondolat_regi	ÁLNEGATÍV 4/4	ÁLNEGATÍV 4/4
+A126	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	188	ok:pontcim:90:nyitott	`pontcim` (nyitott	`pontcim` (nyitott
+A127	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	190	nyitottszam:pontcim:190	190 nyitott	190 nyitott
+A128	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	190	meres:regipontcim	pontosság 0,67	pontosság 0,67
+A129	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	194	nyitottszam:pontcim:190	a nyitott 190	a nyitott 190
+A130	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	199	ok:VERSSZAM-ELIRAS-IDEZET:1:nyitott	`VERSSZAM-ELIRAS-IDEZET` (nyitott	`VERSSZAM-ELIRAS-IDEZET` (nyitott
+A131	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	201	meres:vers_regi	teljesség 0/1	teljesség 0/1
+A132	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	210	ok:HELYSZAM-ESETSZAM-EGYEZES:0:kesz	`kesz`, 4 → 0	`kesz`, 4 → 0
+A133	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	212	ok:HELYSZAM-ESETSZAM-EGYEZES:0:kesz	ma 0 találat, a 17 ismert hely javított	ma 0 találat, a 17 ismert hely javított
+A134	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	221	ok:SECE-HOMONIM-ALSOR:0:kesz	`kesz`, 4 → 0	`kesz`, 4 → 0
+A135	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	234	ok_egyedi:nincs	ma nincs `egyedi` állapotú ok	ma nincs `egyedi` állapotú ok
+A136	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	300	kiadas_ket	A C5-listában megnevezett kiadott lapok száma kettő	a C5-lista 2 kiadott lapot nevez: HAMART-001, ISTENTISZT-001
+A137	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	327	kerdes:F241-K33:var	F241-K33 (`var`)	F241-K33 (`var`)
+A138	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	332	befagy:TEREMT-002	a lap befagyasztott	a lap befagyasztott
+A139	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	334	kuszob:igen:TEREMT-002	a TEREMT-002 küszöbös lap	a TEREMT-002 küszöbös lap
+A140	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	338	kerdes:F241-K53:var	a sor `var`, üres válasz	a sor `var`, üres válasz
+A141	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	349	kerdes:F241-K52:var	F241-K52 (`var`)	F241-K52 (`var`)
+A142	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	353	kuszob:igen:TEREMT-001	TEREMT-001 küszöbös lap	TEREMT-001 küszöbös lap
+A143	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	354	kiadas_nincs:TEREMT-001	a TEREMT-001 sosem jelent meg (nincs `kiadasok.tsv`-sora)	a TEREMT-001 sosem jelent meg (nincs `kiadasok.tsv`-sora)
+A144	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	354	befagy:TEREMT-001	a DT816 szerint új cikként, nulláról készül újra	a DT816 szerint új cikként, nulláról készül újra
+A145	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	355	ok:LAPON-BELUL-ELLENTMOND:1:nyitott	1 nyitott ellentmondás	1 nyitott ellentmondás
+A146	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	360	c5var	C5-T1, C5-T2 (a szerkesztőre vár)	C5-T1, C5-T2 (a szerkesztőre vár)
+A147	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	421	kuszob:nem:HODIT-001,KIRALY-001,MENNY-001	a HODIT, KIRALY, MENNY más okú (forrásjegyzék → tematikus_lezart), küszöb alatt	a HODIT, KIRALY, MENNY más okú (forrásjegyzék → tematikus_lezart), küszöb alatt
+A148	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	422	kuszob:igen:ALVIL-001,TEREMT-002	mindkettő küszöbös lap	mindkettő küszöbös lap
+A149	naplok/F241_C5_LISTA_2026-12-14.md	5	kiadas_harmas	a kiadott állapot	a kiadott állapot
+A150	naplok/F241_C5_LISTA_2026-12-14.md	7	kiadas_harmas	a három lap új kiadását	a három lap új kiadását
+A151	naplok/F241_C5_LISTA_2026-12-14.md	17	kiadas:HAMART-001	2. kiadás (2026.11.12)	2. kiadás (2026.11.12)
+A152	naplok/F241_C5_LISTA_2026-12-14.md	17	befagy:HAMART-001	javító kiadása az okszámlálók (D20) után készül	javító kiadása az okszámlálók (D20) után készül
+A153	naplok/F241_C5_LISTA_2026-12-14.md	18	kiadas:ISTENTISZT-001	1. kiadás (2026.11.04)	1. kiadás (2026.11.04)
+A154	naplok/F241_C5_LISTA_2026-12-14.md	18	befagy:ISTENTISZT-001	a 2. kiadás az újraírt generátorral készül	a 2. kiadás az újraírt generátorral készül
+A155	naplok/F241_C5_LISTA_2026-12-14.md	19	kiadas_nincs:TEREMT-001	az `adat/kiadasok.tsv`-ben nincs sora	az `adat/kiadasok.tsv`-ben nincs sora
+A156	naplok/F241_C5_LISTA_2026-12-14.md	19	befagy:TEREMT-001	új cikkként, nulláról készül újra (F123), később	új cikkként, nulláról készül újra (F123), később
+A157	naplok/F241_C5_LISTA_2026-12-14.md	21	befagy:TEREMT-001	A TEREMT-001 befagyasztása a DT816 szerint nulláról írást vár	A TEREMT-001 befagyasztása a DT816 szerint nulláról írást vár
+A158	naplok/F241_C5_LISTA_2026-12-14.md	63	pr:1241:NONE	PR még nincs	PR még nincs
+A159	naplok/F241_C5_LISTA_2026-12-14.md	64	pr:1245:NONE	PR még nincs	PR még nincs
+A160	naplok/F241_C5_LISTA_2026-12-14.md	65	pr:1224:OPEN	#1224 (nyitott)	#1224 (nyitott)
+A161	naplok/F241_C5_LISTA_2026-12-14.md	66	pr:1224:OPEN	#1224 ⏳	#1224 ⏳
+A162	naplok/F241_C5_LISTA_2026-12-14.md	67	pr:1237:NONE	PR még nincs	PR még nincs
+A163	naplok/F241_C5_LISTA_2026-12-14.md	67	ok:KAROLI-SZOTARI-ALAK:16:nyitott	258 → 16, nyitott	258 → 16, nyitott
+A164	naplok/F241_C5_LISTA_2026-12-14.md	68	pr:1231:CLOSED	a #1231 merge nélkül lezárva	a #1231 merge nélkül lezárva
+A165	naplok/F241_C5_LISTA_2026-12-14.md	86	pr:1224:OPEN	#1224 ⏳	#1224 ⏳
+A166	naplok/F241_C5_LISTA_2026-12-14.md	88	kerdes:F241-K50:valaszolt	F241-K50 ✅	F241-K50 ✅
+A167	naplok/F241_C5_LISTA_2026-12-14.md	92	kerdes:F241-K58:valaszolt	F241-K58, `valaszolt`	F241-K58, `valaszolt`
+A168	naplok/F241_C5_LISTA_2026-12-14.md	96	kiadas:TEREMT-001	A kiadott lap kézi és befagyasztott	A kiadott lap kézi és befagyasztott
+A169	naplok/F241_C5_LISTA_2026-12-14.md	96	befagy:TEREMT-001	kézi és befagyasztott	kézi és befagyasztott
+A170	naplok/F241_C5_LISTA_2026-12-14.md	104	ok:LAPON-BELUL-ELLENTMOND:1:nyitott	a lapon belüli ellentmondás nyitott	a lapon belüli ellentmondás nyitott
+A171	naplok/F241_C5_LISTA_2026-12-14.md	126	kiadas_nincs:TEREMT-001	az `adat/kiadasok.tsv`-ben nincs kiadás-sora	az `adat/kiadasok.tsv`-ben nincs kiadás-sora
+A172	naplok/F241_C5_LISTA_2026-12-14.md	126	befagy:TEREMT-001	2026-11-12-én befagyasztottad	2026-11-12-én befagyasztottad
+A173	naplok/F241_C5_LISTA_2026-12-14.md	126	kiadas:TEREMT-001	Új kiadása most	Új kiadása most
+A174	naplok/F241_C5_LISTA_2026-12-14.md	127	ok:LAPON-BELUL-ELLENTMOND:1:nyitott	az `adat/hibaokok.tsv` utolsó maradéka	az `adat/hibaokok.tsv` utolsó maradéka
+A175	naplok/F241_C5_LISTA_2026-12-14.md	29	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A176	naplok/F241_C5_LISTA_2026-12-14.md	30	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A177	naplok/F241_C5_LISTA_2026-12-14.md	31	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A178	naplok/F241_C5_LISTA_2026-12-14.md	32	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A179	naplok/F241_C5_LISTA_2026-12-14.md	33	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A180	naplok/F241_C5_LISTA_2026-12-14.md	34	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A181	naplok/F241_C5_LISTA_2026-12-14.md	35	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A182	naplok/F241_C5_LISTA_2026-12-14.md	36	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A183	naplok/F241_C5_LISTA_2026-12-14.md	37	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A184	naplok/F241_C5_LISTA_2026-12-14.md	38	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A185	naplok/F241_C5_LISTA_2026-12-14.md	39	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A186	naplok/F241_C5_LISTA_2026-12-14.md	40	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A187	naplok/F241_C5_LISTA_2026-12-14.md	78	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A188	naplok/F241_C5_LISTA_2026-12-14.md	79	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A189	naplok/F241_C5_LISTA_2026-12-14.md	80	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A190	naplok/F241_C5_LISTA_2026-12-14.md	81	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A191	naplok/F241_C5_LISTA_2026-12-14.md	82	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A192	naplok/F241_C5_LISTA_2026-12-14.md	83	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A193	naplok/F241_C5_LISTA_2026-12-14.md	100	pr:1223:MERGED	A #1223 bent (✅ szakasz/táblázat)	#1223
+A194	naplok/F241_C5_LISTA_2026-12-14.md	47	pr:1227:MERGED	A #1227 bent	#1227
+A195	naplok/F241_C5_LISTA_2026-12-14.md	47	pr:1228:MERGED	A #1228 bent	#1228
+A196	naplok/F241_C5_LISTA_2026-12-14.md	85	pr:1228:MERGED	A #1228 bent (✅)	#1228
+A197	naplok/F241_C5_LISTA_2026-12-14.md	85	pr:1229:MERGED	A #1229 bent (✅)	#1229
+A198	naplok/F241_C5_LISTA_2026-12-14.md	85	pr:1230:MERGED	A #1230 bent (✅)	#1230
+A199	naplok/F241_orkesztrator_atado_2026-12-15.md	3	pr:1277:MERGED	#1277, merge-elve	#1277, merge-elve
+A200	naplok/F241_orkesztrator_atado_2026-12-15.md	7	pr:1277:MERGED	#1277, 2026-12-15 08:38 CET	#1277, 2026-12-15 08:38 CET
+A201	naplok/F241_orkesztrator_atado_2026-12-15.md	15	kuszob:hat	a hat küszöbös lap	a hat küszöbös lap
+A202	naplok/F241_orkesztrator_atado_2026-12-15.md	29	c5var	az összevont C5 köre (D32) és maga a C5	az összevont C5 köre (D32) és maga a C5
+A203	naplok/F241_orkesztrator_atado_2026-12-15.md	29	befagy:TEREMT-002	K53 TEREMT-002 próza (befagyasztott)	K53 TEREMT-002 próza (befagyasztott)
+A204	naplok/F241_orkesztrator_atado_2026-12-15.md	29	kerdes_teves	K55/K57 állapota	K55/K57 állapota
+A205	naplok/F241_orkesztrator_atado_2026-12-15.md	29	kerdes:F241-K54:valaszolt	K54 kész	K54 kész
+A206	naplok/F241_orkesztrator_atado_2026-12-15.md	29	kerdes:F241-K55:valaszolt	K55 DT1184	K55 DT1184
+A207	naplok/F241_orkesztrator_atado_2026-12-15.md	29	kerdes:F241-K49:valaszolt	K49 DT1148	K49 DT1148
+A208	naplok/F241_orkesztrator_atado_2026-12-15.md	35	pr:1231:CLOSED	a PR merge nélkül lezárva	a PR merge nélkül lezárva
+A209	naplok/F241_orkesztrator_atado_2026-12-15.md	61	pr:1278:OPEN	nyitva	nyitva
+A210	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:1267:OPEN	Nyitott PR: #1267	#1267
+A211	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:1269:OPEN	Nyitott PR: #1269	#1269
+A212	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:1181:OPEN	Nyitott PR: #1181	#1181
+A213	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:1065:OPEN	Nyitott PR: #1065	#1065
+A214	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:998:OPEN	Nyitott PR: #998	#998
+A215	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:981:OPEN	Nyitott PR: #981	#981
+A216	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:980:OPEN	Nyitott PR: #980	#980
+A217	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:763:OPEN	Nyitott PR: #763	#763
+A218	naplok/F241_orkesztrator_atado_2026-12-15.md	9	pr:762:OPEN	Nyitott PR: #762	#762
+A219	IRANY.md	9	pr:821:MERGED	Kész/bent: #821	#821
+A220	IRANY.md	10	pr:861:MERGED	Kész/bent: #861	#861
+A221	IRANY.md	10	pr:866:MERGED	Kész/bent: #866	#866
+A222	IRANY.md	10	pr:868:MERGED	Kész/bent: #868	#868
+A223	IRANY.md	10	pr:870:MERGED	Kész/bent: #870	#870
+A224	IRANY.md	10	pr:871:MERGED	Kész/bent: #871	#871
+A225	IRANY.md	11	pr:887:MERGED	Kész/bent: #887	#887
+A226	IRANY.md	11	pr:892:MERGED	Kész/bent: #892	#892
+A227	IRANY.md	11	pr:930:MERGED	Kész/bent: #930	#930
+A228	IRANY.md	12	pr:890:MERGED	Kész/bent: #890	#890
+A229	IRANY.md	12	pr:893:MERGED	Kész/bent: #893	#893
+A230	IRANY.md	13	pr:895:MERGED	Kész/bent: #895	#895
+A231	IRANY.md	13	pr:900:MERGED	Kész/bent: #900	#900
+A232	IRANY.md	13	pr:904:MERGED	Kész/bent: #904	#904
+A233	IRANY.md	13	pr:998:OPEN	a kész munka a draft #998-ban	a kész munka a draft #998-ban
+A235	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	472	pr:1237:MERGED	A #1237 kész/bent	#1237
+A236	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	475	pr:1243:OPEN	A #1243 függő PR	#1243
+A237	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	476	pr:1247:OPEN	A #1247 függő PR	#1247
+A238	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	477	pr:1248:OPEN	A #1248 függő PR	#1248
+A239	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	478	pr:1249:MERGED	A #1249 kész/bent	#1249
+A240	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	479	pr:1236:MERGED	A #1236 kész/bent	#1236
+A241	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	483	pr:1235:MERGED	A #1235 kész/bent	#1235
+A242	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	484	pr:1228:MERGED	A #1228 kész/bent	#1228
+A243	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	488	pr:1221:MERGED	A #1221 kész/bent	#1221
+A244	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	474	kiadas:HAMART-001	a kiadott HAMART-001-en	a kiadott HAMART-001-en
+A245	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	480	ok:MOTIVUM-HIV-AZONOSITO:0:kesz	MOTIVUM-HIV-AZONOSITO kész, 2 → 0; a GK27-HIANY-ELFEDES is kész	`kesz` (2 → 0)
+A246	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	486	kerdes:F241-K49:valaszolt	K49 döntve	K49 ANTROP-001 határ-bekezdés
+A247	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	487	kerdes:F241-K55:valaszolt	K55 kész	K55 verstartomány „nem idézi”
+A248	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	491	kerdes:F241-K54:valaszolt	K54 kész; var állapota elavult	K54 sor a „Nyitott kérdések” táblában (`var`)
+A249	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md	499	kerdes_tabla	K49, K54, K55 és K57 táblabeli státusza var; az első három lezárható	K49, K54, K55, K57 még `var`
+A250	naplok/F241_C5_LISTA_2026-12-14.md	177	kiadas_kovetkezo	HAMART-001: 3. kiadás; ISTENTISZT-001: 2. kiadás	HAMART-001: 3. kiadás; ISTENTISZT-001: 2. kiadás
+A251	naplok/F241_C5_LISTA_2026-12-14.md	178	befagy:HAMART-001,ISTENTISZT-001	HAMART-001 és ISTENTISZT-001 sorának feloldása	HAMART-001 és ISTENTISZT-001 sorának feloldása

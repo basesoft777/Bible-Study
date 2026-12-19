@@ -1,0 +1,42 @@
+alak	uj_szotari_alak	itelet	indok	csoport	minta	regi_szotari_alak	helyes_jelolt
+szűléstől	szűlés	helyes	A szóalak a szűlés régi alakhoz tartozik.	szandekolt_javitas	ragos_to	szűléstől	szűlés
+utazásban	utazás	helyes	A szóalak az utazás ragozott alakja.	szandekolt_javitas	ragos_to	utazásban	utazás
+vadászásban	vadászás	helyes	A szóalak a vadászás ragozott alakja.	szandekolt_javitas	ragos_to	vadászásban	vadászás
+ölelgetésnek	ölelgetés	helyes	A szóalak az ölelgetés ragozott alakja.	szandekolt_javitas	ragos_to	ölelgetésnek	ölelgetés
+feddhetetlenségben	feddhetetlenség	helyes	A szóalak a feddhetetlenség ragozott alakja.	szandekolt_javitas	ragos_to	feddhetetlenségben	feddhetetlenség
+forrasztásról	forrasztás	helyes	A szóalak a forrasztás ragozott alakja.	szandekolt_javitas	ragos_to	forrasztásról	forrasztás
+favágáshoz	favágás	helyes	A szóalak a favágás ragozott alakja.	szandekolt_javitas	ragos_to	favágáshoz	favágás
+istenségnek	istenség	helyes	A szóalak az istenség ragozott alakja.	szandekolt_javitas	ragos_to	istenségnek	istenség
+imádkozásban	imádkozás	helyes	A szóalak az imádkozás ragozott alakja.	szandekolt_javitas	ragos_to	imádkozásban	imádkozás
+újjászületésnek	újjászületés	helyes	A szóalak az újjászületés ragozott alakja.	szandekolt_javitas	ragos_to	újjászületésnek	újjászületés
+érzésben	érzés	helyes	A szóalak az érzés ragozott alakja.	szandekolt_javitas	ragos_to	érzésben	érzés
+tisztaságban	tisztaság	helyes	A szóalak a tisztaság ragozott alakja.	szandekolt_javitas	ragos_to	tisztaságban	tisztaság
+kölykétől	kölyök	helyes	A birtokos alakban a kölyök töve kölyk- formára változik.	szandekolt_javitas	mas_tovalto	kölykétől	kölyök
+szüléshez	szülés	helyes	A szóalak a szülés ragozott alakja.	szandekolt_javitas	ragos_to	szüléshez	szülés
+hideglelésben	hideglelés	helyes	A szóalak a hideglelés ragozott alakja.	szandekolt_javitas	ragos_to	hideglelésben	hideglelés
+vedrével	veder	helyes	A veder töve a birtokos alakban vedr- formájú.	szandekolt_javitas	mas_tovalto	vedrével	veder
+megbocsátásban	megbocsátás	helyes	A szóalak a megbocsátás ragozott alakja.	szandekolt_javitas	ragos_to	megbocsátásban	megbocsátás
+becsületességnek	becsületesség	helyes	A szóalak a becsületesség ragozott alakja.	szandekolt_javitas	ragos_to	becsületességnek	becsületesség
+mezítelenségtől	mezítelenség	helyes	A szóalak a mezítelenség ragozott alakja.	szandekolt_javitas	ragos_to	mezítelenségtől	mezítelenség
+cselekvésben	cselekvés	helyes	A szóalak a cselekvés ragozott alakja.	szandekolt_javitas	ragos_to	cselekvésben	cselekvés
+gyógyításnak	gyógyítás	helyes	A szóalak a gyógyítás ragozott alakja.	szandekolt_javitas	ragos_to	gyógyításnak	gyógyítás
+Fejedelmeik	fejedelem	helyes	A fejedelem birtokos többes alakjában a tő megváltozik.	szandekolt_javitas	alom_elem	fejedelmeik	fejedelem
+alázatoskodásban	alázatoskodás	helyes	A szóalak az alázatoskodás ragozott alakja.	szandekolt_javitas	ragos_to	alázatoskodásban	alázatoskodás
+hívságnak	hívság	helyes	A szóalak a hívság ragozott alakja.	szandekolt_javitas	ragos_to	hívságnak	hívság
+magfolyásban	magfolyás	helyes	A szóalak a magfolyás ragozott alakja.	szandekolt_javitas	ragos_to	magfolyásban	magfolyás
+markával	marok	helyes	A marok töve a birtokos alakban mark- formájú.	szandekolt_javitas	mas_tovalto	markával	marok
+megölésnek	megölés	helyes	A szóalak a megölés ragozott alakja.	szandekolt_javitas	ragos_to	megölésnek	megölés
+férgével	féreg	helyes	A féreg töve a birtokos alakban férg- formájú.	szandekolt_javitas	mas_tovalto	férgével	féreg
+nevetésnek	nevetés	helyes	A szóalak a nevetés ragozott alakja.	szandekolt_javitas	ragos_to	nevetésnek	nevetés
+élelműl	élelem	helyes	Az élelműl az élelem régi tövéből képzett ragos alak.	lehetseges_romlas		élelműl	
+dicsekvéstől	dicsekvés	helyes	A szóalak a dicsekvés ragozott alakja.	szandekolt_javitas	ragos_to	dicsekvéstől	dicsekvés
+felszereléshez	felszerelés	helyes	A szóalak a felszerelés ragozott alakja.	szandekolt_javitas	ragos_to	felszereléshez	felszerelés
+indulásnak	indulás	helyes	A szóalak az indulás ragozott alakja.	szandekolt_javitas	ragos_to	indulásnak	indulás
+boldogságban	boldogság	helyes	A szóalak a boldogság ragozott alakja.	szandekolt_javitas	ragos_to	boldogságban	boldogság
+fenyegetéstől	fenyegetés	helyes	A szóalak a fenyegetés ragozott alakja.	szandekolt_javitas	ragos_to	fenyegetéstől	fenyegetés
+szeretésnek	szeretés	helyes	A szóalak a szeretés ragozott alakja.	szandekolt_javitas	ragos_to	szeretésnek	szeretés
+eleségnek	eleség	helyes	A szóalak az eleség ragozott alakja.	szandekolt_javitas	ragos_to	eleségnek	eleség
+füstöléshez	füstölés	helyes	A szóalak a füstölés ragozott alakja.	szandekolt_javitas	ragos_to	füstöléshez	füstölés
+gyűlölésnek	gyűlölés	helyes	A szóalak a gyűlölés ragozott alakja.	szandekolt_javitas	ragos_to	gyűlölésnek	gyűlölés
+társaságban	társaság	helyes	A szóalak a társaság ragozott alakja.	szandekolt_javitas	ragos_to	társaságban	társaság
+feddőzésnek	feddőzés	helyes	A szóalak a feddőzés ragozott alakja.	szandekolt_javitas	ragos_to	feddőzésnek	feddőzés
