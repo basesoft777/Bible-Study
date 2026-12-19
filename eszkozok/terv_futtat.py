@@ -104,6 +104,15 @@ def ag_info(ag, gyoker=GYOKER):
         utolso = _ido(t[1].strip()) if t and t[0] == 0 else None
         o = _futtat(['git', 'merge-base', '--is-ancestor', ref, 'origin/main'], gyoker)
         beolvadt = None if o is None or o[0] not in (0, 1) else o[0] == 0
+        if beolvadt:
+            # álpozitív ellen: a friss, commit nélküli ág feje a main első-szülő láncán áll; a PR-merge-dzsel beolvadté nem
+            # (az a merge-commit második szülője)
+            fej = _futtat(['git', 'rev-parse', ref], gyoker)
+            lanc = _futtat(['git', 'rev-list', '--first-parent', 'origin/main'], gyoker)
+            if fej is None or lanc is None or fej[0] != 0 or lanc[0] != 0:
+                beolvadt = None
+            elif fej[1].strip() in lanc[1].split():
+                beolvadt = False
         return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt}
     return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None}
 
