@@ -140,5 +140,536 @@ class AlomElemTovalto(unittest.TestCase):
         self.assertEqual(hibrid.to('fájdalmiban'), 'fájdalom')
 
 
+class RitkaNevszok(unittest.TestCase):
+    """A CK korábban érintetlenül hagyott ragos névszói és a részben levágott toldalékok."""
+
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_kepzett_fonev_raggal(self):
+        for alak, vart in (('utazásban', 'utazás'), ('szakgatásnak', 'szakgatás'), ('eleséstől', 'elesés'),
+                           ('tisztításhoz', 'tisztítás'), ('jóságban', 'jóság'), ('értelmességben', 'értelmesség'),
+                           ('pálmafaragásról', 'pálmafaragás'), ('becsületességnek', 'becsületesség')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+        self.assertEqual(hibrid.elemez('harczoláshoz')['szotari_alak'], 'harczolás')
+        self.assertEqual(hibrid.elemez('harczoláshoz')['szotari_alak_mai'], 'harcolás')
+
+    def test_mas_tovalto_raggal(self):
+        for alak, vart in (('vétkünkben', 'vétek'), ('férgével', 'féreg'), ('tegzének', 'tegez'),
+                           ('fészkétől', 'fészek'), ('gyomrukban', 'gyomor'), ('gödreikben', 'gödör'),
+                           ('álmokról', 'álom'), ('kosarában', 'kosár')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+
+    def test_alom_elem_hosszabb_toldaleksora(self):
+        for alak, vart in (('Fejedelmeik', 'fejedelem'), ('fejedelmeiteken', 'fejedelem'),
+                           ('fejedelmekével', 'fejedelem'), ('fejedelmekül', 'fejedelem'),
+                           ('Fejedelmid', 'fejedelem'), ('fájdalmaik', 'fájdalom'), ('félelmül', 'félelem'),
+                           ('gerjedelmeitekből', 'gerjedelem'), ('oltalmunkul', 'oltalom'),
+                           ('szerelmimet', 'szerelem'), ('sokadalmadban', 'sokadalom')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+
+    def test_kepzok_es_azonos_vegu_szavak(self):
+        for alak in ('hatalmas', 'irgalmaz', 'szerelmes', 'alkalmas', 'fejedelmi',
+                     'szövétnek', 'ének', 'azonban', 'bizonnyal'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+        self.assertNotEqual(hibrid.to('késnek'), 'kés')
+        self.assertEqual(hibrid.to('elhozom'), 'elhoz')
+        self.assertEqual(hibrid.to('műveltem'), 'művel')
+        self.assertNotEqual(hibrid.to('Jékóniásnak'), 'jékóniás')
+
+
+class TovaltoCsaladok(unittest.TestCase):
+    """N315. Családonként három próba, köztük a korpuszban nem szereplő toldalékolások is."""
+
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def ellenoriz(self, peldak):
+        for vart, alakok in peldak.items():
+            for alak in alakok.split():
+                with self.subTest(alak=alak):
+                    self.assertEqual(hibrid.to(alak), vart)
+
+    def test_hangkieses(self):
+        self.ellenoriz({
+            'vétek': 'Vétkeid vétkeinkért vétkében vétketeket vétkükért',
+            'barom': 'Barmaid barmainkkal barmaitoknak barmokéi barmot',
+            'titok': 'titka titkainak titkokat titkát',
+            'féreg': 'férgek férgei férget',
+            'marok': 'Markát markaimba markomba',
+            'bokor': 'bokrok bokrot bokrában',
+            'torok': 'torkát torkom torkukban',
+            'haszon': 'haszna hasznod hasznotokra',
+            'ajak': 'ajkaik ajkaikon ajkaitok',
+            'lepel': 'leple leplekkel leplére',
+            'dolog': 'dolgaikat dolgaitok dolgaiknak',
+            'tegez': 'Tegze tegzedet tegzébe',
+            'sátor': 'sátraikat sátraikba sátraitokba',
+            'tízezer': 'tízezrei tízezreket tízezreink',
+            'álom': 'álmomban álmukat álmából',
+            'fészek': 'fészkemmel fészket fészkük',
+            'verem': 'Vermet vermeikből vermébe',
+            'veder': 'vedredből vedreiből vedret',
+            'tulok': 'tulkaim tulkokkal tulkot',
+            'kapocs': 'kapcsait kapcsok kapcsokat',
+            'rézökör': 'rézökrökről rézökrök rézökröket',
+        })
+
+    def test_hosszusag_es_egyeb_tovaltas(self):
+        self.ellenoriz({
+            'balkéz': 'balkeze balkezedből balkezükben',
+            'cserép': 'cserepein cserepek cserepet',
+            'egér': 'egerek egerekkel egeret',
+            'esztendő': 'esztendeik esztendeinknek esztendeit',
+            'falu': 'falvaik falvaikat falvaikban',
+            'fazék': 'fazekak fazekaitok fazekat',
+            'gyapjú': 'gyapjat gyapjából gyapjának',
+            'gyökér': 'gyökerestől gyökere gyökerük',
+            'hév': 'hevében hevének hevétől',
+            'hó': 'hava havat havának',
+            'jó': 'javai javakban javaidnak',
+            'kosár': 'kosarad kosarakba kosarából',
+            'kő': 'köveiknek köveikben köveiket',
+            'nyíl': 'nyilaival nyilakkal nyillal',
+            'szamár': 'szamaraikat szamarat szamarán',
+            'szén': 'szenek szenet szenekkel',
+            'száj': 'szádra szátokból szátoktól',
+            'szőlő': 'szőleinek szőlejébe szőlejét',
+            'só': 'savai savával savát',
+            'tér': 'tereken tereket teréről',
+            'úr': 'uraik uraiknak uraitoknak',
+            'út': 'Utad utaidnak utaimban',
+        })
+
+    def test_ritka_tovek_raggal(self):
+        self.ellenoriz({
+            'csodadolog': 'csodadolgaiban csodadolgaiból csodadolgaihoz',
+            'csudadolog': 'csudadolgoknak csudadolgokban csudadolgokról csudadolgokból',
+            'ín': 'inakkal inakban inaknak',
+            'juhakol': 'juhaklokhoz juhaklokban juhaklokkal',
+            'kézimalom': 'kézimalmokban kézimalmoknak kézimalmokhoz',
+            'lé': 'levében levétől',
+            'mennykő': 'mennyköveknek mennykövekkel mennykövekről',
+            'rúd': 'rudaknak rudakhoz rudakkal',
+            'tő': 'tövének tövében tövétől',
+            'vasfazék': 'vasfazekakban vasfazekaknak vasfazekakkal',
+            'vérmező': 'vérmezejének vérmezejében vérmezejéről',
+            'öcs': 'öccsének öccsétől öccséhez öccséből',
+            'önkéz': 'önkezével önkezében önkezétől',
+            'őrtorony': 'őrtornyoktól őrtornyokban őrtornyokhoz',
+        })
+
+    def test_levenek_ige(self):
+        for hely in ('1Krón 5:20', 'Zsolt 78:57', 'Zsolt 106:36'):
+            with self.subTest(hely=hely):
+                self.assertEqual(hibrid.to('levének'), 'lesz')
+        self.assertEqual(hibrid.to('levében'), 'lé')
+
+    def test_homonimak_es_kepzett_alakok(self):
+        for alak in ('titkon', 'titkos', 'hasznos', 'használ', 'vétkes', 'álmodik', 'alma', 'havas',
+                     'heves', 'szám', 'szánk', 'számlál', 'terem', 'levet', 'tövis', 'nyilt', 'torkolat',
+                     'fejedelmi', 'hatalmas', 'alkalmas', 'szerelmes', 'irgalmaz'):
+            self.assertEqual(hibrid.to(alak), alak, alak)
+        for alak, vart in (('követek', 'követ'), ('álmodnak', 'álmod'), ('vétkezett', 'vétkezik'),
+                           ('fészkelsz', 'fészkel'), ('után', 'után'), ('esztendei', 'esztendei')):
+            self.assertEqual(hibrid.to(alak), vart, alak)
+        self.assertIsNone(hibrid.tovalto_par('karját', hibrid.KIS, hibrid._TOVALTO_SZOTARI))
+        self.assertIsNone(hibrid.tovalto_par('persze', hibrid.KIS, hibrid._TOVALTO_SZOTARI))
+
+    def test_eredet_es_valtozat(self):
+        e = hibrid.elemez('javai')
+        self.assertEqual((e['szotari_alak'], e['modszer'], e['alapige'], e['regies_jegy']), ('jó', 'szabaly', '', ''))
+        hibrid.valtozat('C')
+        try:
+            self.assertEqual(hibrid.to('vétkében'), 'vétke')
+        finally:
+            hibrid.valtozat('CK')
+
+
+
+class RagosNakNekTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_koznevi_tobbesszam(self):
+        self.assertEqual(hibrid.to('fűszereknek'), 'fűszer')
+
+    def test_koznevi_birtokos_tobbesszam(self):
+        self.assertEqual(hibrid.to('katonáinak'), 'katona')
+
+    def test_koznevi_regies_birtokos(self):
+        self.assertEqual(hibrid.to('szemöldökidnek'), 'szemöldök')
+
+    def test_koznevi_birtokos(self):
+        self.assertEqual(hibrid.to('szándékuknak'), 'szándék')
+
+    def test_koznevi_egyenes_to(self):
+        self.assertEqual(hibrid.to('tárháznak'), 'tárház')
+        self.assertEqual(hibrid.to('varázslónak'), 'varázsló')
+        e = hibrid.elemez('tárháznak')
+        self.assertEqual((e['modszer'], e['szabaly_forras']),
+                         ('szabaly', 'modell_ellenorizetlen'))
+
+    def test_koznevi_ellenpeldak(self):
+        self.assertEqual(hibrid.to('szövétnek'), 'szövétnek')
+        self.assertEqual(hibrid.to('azonnal'), 'azonnal')
+
+    def test_igei_ikes(self):
+        self.assertEqual(hibrid.to('csudálkoznak'), 'csudálkozik')
+
+    def test_igei_felteteles(self):
+        self.assertEqual(hibrid.to('teljesednének'), 'teljesedik')
+
+    def test_igei_felteteles_nem_ikes(self):
+        self.assertEqual(hibrid.to('futnának'), 'fut')
+
+    def test_igei_tobbesszam(self):
+        self.assertEqual(hibrid.to('esznek'), 'eszik')
+        self.assertEqual(hibrid.to('omlanak'), 'omlik')
+
+    def test_igei_kotojos_es_ikes(self):
+        self.assertEqual(hibrid.to('jönnének'), 'jön')
+        self.assertEqual(hibrid.to('kifosztanak'), 'kifoszt')
+
+    def test_igei_ellenpeldak(self):
+        self.assertEqual(hibrid.to('neveljenek'), 'nevel')
+        self.assertEqual(hibrid.to('szövétnek'), 'szövétnek')
+
+    def test_nevi_massalhangzos(self):
+        self.assertEqual(hibrid.to('Azúrnak'), 'Azúr')
+
+    def test_nevi_nek(self):
+        self.assertEqual(hibrid.to('Hadrielnek'), 'Hadriel')
+
+    def test_nevi_maganhangzo(self):
+        self.assertEqual(hibrid.to('Natániának'), 'Natánia')
+
+    def test_nevi_ritka(self):
+        self.assertEqual(hibrid.to('Hesronnak'), 'Hesron')
+        self.assertEqual(hibrid.to('Daberáthnak'), 'Daberáth')
+
+    def test_nevi_hosszu(self):
+        self.assertEqual(hibrid.to('Mattánnak'), 'Mattán')
+
+    def test_nevi_ellenpeldak(self):
+        self.assertEqual(hibrid.to('istennek'), 'isten')
+        self.assertEqual(hibrid.to('Lévinek'), 'Lévi')
+
+
+class RagosBanValTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_ban_egyenes_to(self):
+        self.assertEqual(hibrid.to('dűlőfélben'), 'dűlőfél')
+        self.assertEqual(hibrid.to('akolban'), 'akol')
+
+    def test_ban_birtokos_tobbesszam(self):
+        self.assertEqual(hibrid.to('évkönyveiben'), 'évkönyv')
+        self.assertEqual(hibrid.to('csűreidben'), 'csűr')
+
+    def test_ban_tobbesszam(self):
+        self.assertEqual(hibrid.to('bűbájakban'), 'bűbáj')
+
+    def test_ban_igenevi_nevszo(self):
+        self.assertEqual(hibrid.to('cselekvőiben'), 'cselekvő')
+
+    def test_ban_tohoz_tartozo_veg(self):
+        for w in ('azonban', 'lobban', 'robban'):
+            with self.subTest(w=w):
+                self.assertEqual(hibrid.to(w), w)
+
+    def test_ban_kepzett_szo(self):
+        for w in ('hatalmas', 'fejedelmi', 'szövevény'):
+            with self.subTest(w=w):
+                self.assertEqual(hibrid.to(w), w)
+
+    def test_nevi_ban_kotojel(self):
+        self.assertEqual(hibrid.to('Beth-Markabótban'), 'Beth-Markabót')
+
+    def test_nevi_ben_kotojel(self):
+        self.assertEqual(hibrid.to('Timnat-Héreszben'), 'Timnat-Héresz')
+
+    def test_nevi_ban_osszetetel(self):
+        self.assertEqual(hibrid.to('Gúr-Baálban'), 'Gúr-Baál')
+
+    def test_nevi_ban_nem_tulajdonnev(self):
+        self.assertEqual(hibrid.to('akolban'), 'akol')
+
+    def test_nevi_ban_tohoz_tartozo_veg(self):
+        self.assertEqual(hibrid.to('Azonban'), 'azonban')
+        self.assertEqual(hibrid.to('lobban'), 'lobban')
+
+    def test_nevi_ban_kepzett_szo(self):
+        self.assertEqual(hibrid.to('fejedelmi'), 'fejedelmi')
+        self.assertEqual(hibrid.to('hatalmas'), 'hatalmas')
+
+    def test_val_maganhangzo(self):
+        self.assertEqual(hibrid.to('drágakővel'), 'drágakő')
+
+    def test_val_birtokos(self):
+        self.assertEqual(hibrid.to('bűbájaival'), 'bűbáj')
+        self.assertEqual(hibrid.to('seprőjével'), 'seprő')
+
+    def test_val_egyszeru_hasonulas(self):
+        self.assertEqual(hibrid.to('csókkal'), 'csók')
+        self.assertEqual(hibrid.to('aranyövvel'), 'aranyöv')
+
+    def test_val_tobbjegyu_hasonulas(self):
+        self.assertEqual(hibrid.to('kőedénynyel'), 'kőedény')
+        self.assertEqual(hibrid.to('kőedénnyel'), 'kőedény')
+
+    def test_val_s_es_t_hasonulas(self):
+        self.assertEqual(hibrid.to('késsel'), 'kés')
+        self.assertEqual(hibrid.to('igyekezettel'), 'igyekezet')
+
+    def test_val_lexikalizalt_es_kepzett(self):
+        for w in ('azonnal', 'bizonnyal', 'fejedelmi', 'hatalmas'):
+            with self.subTest(w=w):
+                self.assertEqual(hibrid.to(w), w)
+
+    def test_uj_szabaly_modszer_es_forras(self):
+        e = hibrid.elemez('bűbájaival')
+        self.assertEqual(e['szotari_alak'], 'bűbáj')
+        self.assertEqual(e['modszer'], 'szabaly')
+        self.assertEqual(e['szabaly_forras'], 'modell_ellenorizetlen')
+
+
+
+class RegiMaiHasonulasTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_ny_korpusz_es_mai(self):
+        self.assertEqual(hibrid.to('edénynyel'), 'edény')
+        self.assertEqual(hibrid.to('edénnyel'), 'edény')
+
+    def test_ly_korpusz_es_mai(self):
+        self.assertEqual(hibrid.to('királylyal'), 'király')
+        self.assertEqual(hibrid.to('királlyal'), 'király')
+
+    def test_ty_nincs_korpusz_szintetikus_mag(self):
+        # A korpuszban nincs tyty/tty + al/el; ez csak morfológiai egységpróba.
+        self.assertEqual(hibrid._hasonult_nevszo_mag('kortytyal'), 'korty')
+        self.assertEqual(hibrid._hasonult_nevszo_mag('korttyal'), 'korty')
+
+    def test_gy_korpusz_es_mai(self):
+        self.assertEqual(hibrid.to('hegygyel'), 'hegy')
+        self.assertEqual(hibrid.to('heggyel'), 'hegy')
+
+    def test_sz_korpusz_es_mai(self):
+        self.assertEqual(hibrid.to('fűrészszel'), 'fűrész')
+        self.assertEqual(hibrid.to('fűrésszel'), 'fűrész')
+
+    def test_zs_korpusz_es_mai(self):
+        self.assertEqual(hibrid.to('paizszsal'), 'paizs')
+        self.assertEqual(hibrid.to('paizzsal'), 'paizs')
+
+    def test_cs_kalapacs_nem_igazolhato_to(self):
+        # A valódi táblában csak kalapácsnak a másik alak: 1 < 2.
+        # Nyitott tétel; az igazolatlan tő kedvéért nem vágunk.
+        self.assertEqual(hibrid.to('kalapácscsal'), 'kalapácscsal')
+        self.assertEqual(hibrid.to('kalapáccsal'), 'kalapáccsal')
+
+    def test_valodi_tobeli_kettozes(self):
+        for w in ('gally', 'könny', 'hattyú', 'süllyed'):
+            with self.subTest(w=w):
+                self.assertEqual(hibrid.to(w), w)
+        # A puszta formafelismerés nem igazolja az unattesztált galy tövet.
+        self.assertEqual(hibrid.to('gallyal'), 'gallyal')
+
+    def test_golyvaval_nem_hasonult(self):
+        self.assertIsNone(hibrid._hasonult_nevszo_mag('golyvával'))
+
+
+
+class HasonultMasAlakIgazolasTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_ket_mas_alak_igazol_szintetikus_lexikonban(self):
+        # Ezek szándékosan szintetikus lexikonadatok, nem korpuszállítások.
+        from unittest.mock import patch
+        with patch.dict(hibrid.KIS, {'kalapácsot': 1, 'kalapácsa': 1}):
+            self.assertEqual(hibrid.to('kalapácscsal'), 'kalapács')
+            self.assertEqual(hibrid.to('kalapáccsal'), 'kalapács')
+
+    def test_egy_mas_alak_nem_igazol(self):
+        lex = {'kalapácsnak': 1, 'kalapácscsal': 1}
+        self.assertEqual(hibrid._hasonult_mas_alakok('kalapács', 'kalapácscsal', lex),
+                         ('kalapácsnak',))
+
+    def test_input_nem_szamit_masodiknak(self):
+        lex = {'kalapácsnak': 1, 'kalapácsot': 1}
+        self.assertEqual(hibrid._hasonult_mas_alakok('kalapács', 'kalapácsnak', lex),
+                         ('kalapácsot',))
+
+    def test_ugyanazon_alak_gyakorisaga_nem_ket_alak(self):
+        self.assertEqual(hibrid._hasonult_mas_alakok('kalapács', 'kalapácscsal',
+                                                 {'kalapácsnak': 12}), ('kalapácsnak',))
+
+
+
+    def test_kepzett_i_nem_masik_ragozott_alak(self):
+        lex = {'erkölcsi': 1, 'erkölcsnek': 1}
+        self.assertEqual(hibrid._hasonult_mas_alakok('erkölcs', 'erkölcscsel', lex),
+                         ('erkölcsnek',))
+
+
+class OtodikKorNakTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_normalizalt_czitera(self):
+        self.assertEqual(hibrid.to('cziterának'), 'czitera')
+
+    def test_normalizalt_tornacz(self):
+        self.assertEqual(hibrid.to('tornáczának'), 'tornácz')
+
+    def test_normalizalt_panczel(self):
+        self.assertEqual(hibrid.to('pánczélnak'), 'pánczél')
+
+    def test_normalizalt_tomlocz(self):
+        self.assertEqual(hibrid.to('tömlöcznek'), 'tömlöcz')
+
+    def test_normalizalt_utczak(self):
+        self.assertEqual(hibrid.to('utczáinak'), 'utcza')
+
+    def test_tobeli_veg_es_kepzett_szo(self):
+        self.assertEqual(hibrid.to('szövétnek'), 'szövétnek')
+        self.assertEqual(hibrid.to('dölyfösnek'), 'dölyfösnek')
+
+    def test_igei_regies_mult(self):
+        self.assertEqual(hibrid.to('virradának'), 'virrad')
+
+    def test_igei_meglevo_lemma(self):
+        self.assertEqual(hibrid.to('lankadnak'), 'lankad')
+
+    def test_igei_masalak_igazolas(self):
+        self.assertEqual(hibrid.to('megelőznek'), 'megelőz')
+        self.assertEqual(hibrid.to('hajtatnak'), 'hajtatik')
+
+    def test_igei_felszolito(self):
+        self.assertEqual(hibrid.to('Gyűljenek'), 'gyűlik')
+
+    def test_birtokos_tobbesszam(self):
+        self.assertEqual(hibrid.to('húgaitoknak'), 'húg')
+        self.assertEqual(hibrid.to('ajándékitoknak'), 'ajándék')
+
+    def test_egyetlen_masalak_nem_igazol(self):
+        self.assertEqual(hibrid.to('bámulnak'), 'bámulnak')
+        self.assertFalse(hibrid._ot_bizonyitek('bámul', 'ige', 'bámulnak'))
+
+
+class OtodikKorTolTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_tol_nagybetus_lexikon(self):
+        self.assertEqual(hibrid.to('Ardtól'), 'Ard')
+
+    def test_tol_magas_hangrend(self):
+        self.assertEqual(hibrid.to('Aróertől'), 'Aróer')
+
+    def test_tol_nevi_tobbesszam(self):
+        self.assertEqual(hibrid.to('Aseráktól'), 'Asera')
+
+    def test_tol_nevi_nyulas(self):
+        self.assertEqual(hibrid.to('Beersebától'), 'Beerseba')
+
+    def test_tol_igazolatlan_nev_valtozatlan(self):
+        self.assertEqual(hibrid.to('Aczmontól'), 'Aczmontól')
+
+    def test_tol_lexikalizalt_es_kepzett_ellenpelda(self):
+        self.assertEqual(hibrid.to('mentől'), 'mentől')
+        self.assertEqual(hibrid.to('előttől'), 'előttől')
+        self.assertEqual(hibrid.to('attól'), 'attól')
+        self.assertEqual(hibrid.to('alkotótól'), 'alkotótól')
+
+
+class OtodikKorHozTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_hoz_mely(self):
+        self.assertEqual(hibrid.to('barázdához'), 'barázda')
+
+    def test_hez_magas(self):
+        self.assertEqual(hibrid.to('ekéhez'), 'eke')
+
+    def test_hoz_ajakkerekiteses(self):
+        self.assertEqual(hibrid.to('malomkőhöz'), 'malomkő')
+        self.assertEqual(hibrid.to('lépcsőkhöz'), 'lépcső')
+
+    def test_hoz_tulajdonnev(self):
+        self.assertEqual(hibrid.to('Kádes-Barneához'), 'Kádes-Barnea')
+
+    def test_rossz_illeszkedes_nem_engedett_szintetikus(self):
+        self.assertIsNone(hibrid._ot_ragos('malomkőhez'))
+        self.assertIsNone(hibrid._ot_ragos('barázdáhöz'))
+
+    def test_hoz_tobeli_es_kepzett_ellenpelda(self):
+        self.assertEqual(hibrid.to('éhez'), 'éhez')
+        self.assertEqual(hibrid.to('fölhoz'), 'föl')
+        self.assertEqual(hibrid.to('kormányzó'), 'kormányzó')
+
+
+class OtodikKorRolTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_rol_eredeti_helyesiras(self):
+        self.assertEqual(hibrid.to('arczáról'), 'arcz')
+
+    def test_rol_birtokos_tobbesszam(self):
+        self.assertEqual(hibrid.to('bilincseimről'), 'bilincs')
+
+    def test_rol_nevmas(self):
+        self.assertEqual(hibrid.to('bármelyikről'), 'bármelyik')
+
+    def test_rol_mely_es_magas(self):
+        self.assertEqual(hibrid.to('csudákról'), 'csuda')
+        self.assertEqual(hibrid.to('erdőkről'), 'erdő')
+
+    def test_rol_lexikalizalt_ellenpeldak(self):
+        self.assertEqual(hibrid.to('erről'), 'erről')
+        self.assertEqual(hibrid.to('messziről'), 'messziről')
+
+    def test_rol_kepzett_szo_es_korabbi_elemzes(self):
+        self.assertEqual(hibrid.to('tanítóról'), 'tanító')
+        self.assertEqual(hibrid.to('belülről'), 'belül')
+
+
+class OtodikKorBizonyitekTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_kerekites_utolso_maganhangzo(self):
+        self.assertTrue(hibrid._ot_hoz_illeszkedik('örömé', 'hez'))
+        self.assertTrue(hibrid._ot_hoz_illeszkedik('gyűrűjé', 'hez'))
+        self.assertFalse(hibrid._ot_hoz_illeszkedik('gyűrűjé', 'höz'))
+        self.assertEqual(hibrid.to('szérűjéhez'), 'szérű')
+
+    def test_onsajat_es_kepzos_alak_nem_ket_bizonyitek_szintetikus(self):
+        eredeti = hibrid.KIS
+        try:
+            hibrid.KIS = {'tesztmaghoz': 2, 'tesztmagi': 4, 'tesztmagot': 1}
+            self.assertFalse(hibrid._ot_bizonyitek('tesztmag', 'koz', 'tesztmaghoz'))
+            hibrid.KIS['tesztmagban'] = 1
+            self.assertTrue(hibrid._ot_bizonyitek('tesztmag', 'koz', 'tesztmaghoz'))
+        finally:
+            hibrid.KIS = eredeti
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

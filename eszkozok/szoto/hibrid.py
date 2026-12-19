@@ -168,7 +168,7 @@ _k('hisz', 'hisz', 'hiszen', 'hisznek', ige=True)
 _k('tesz', 'tesz', 'teszen', 'tesznek', ige=True)
 _k('vesz', 'vesz', 'veszen', 'vesznek', ige=True)
 _k('lesz', 'lőn', 'lőnek', 'lőnének', 'lőne', 'lészen', 'lésznek', 'legyen', 'legyenek', 'lett', 'lettek',
-   'lenne', 'lennének', 'lennék', 'lennénk', 'lennétek', 'lennél', 'levén', 'lévén', ige=True)
+   'lenne', 'lennének', 'lennék', 'lennénk', 'lennétek', 'lennél', 'levén', 'lévén', 'levének', ige=True)
 _k('vesz', 'vevé', 'vevék', 'vevének', 'vőn', 'vőnek', 'vegye', 'vegyed', 'vegyétek', 'vett', 'vette', 'vevén', ige=True)
 _k('tesz', 'tevé', 'tevék', 'tevének', 'tőn', 'tőnek', 'tegye', 'tegyed', 'tett', 'tette', 'tevén', ige=True)
 _k('megy', 'méne', 'menének', 'menék', 'mene', 'ment', 'mentek', 'menj', 'menjetek', 'menvén', ige=True)
@@ -205,7 +205,7 @@ for _a in ('azért', 'ezért', 'miért', 'mikor', 'amikor', 'akkor', 'ekkor', 'v
 _j('mult.alanyi.E3', 'monda', 'vala', 'méne', 'mene', 'jöve', 'jőve')
 _j('mult.targyas.E3', 'mondá', 'vevé', 'tevé', 'evé', 'ivá', 'hivé', 'vivé')
 _j('mult.T3', 'mondának', 'valának', 'vevének', 'tevének', 'menének', 'jövének', 'evének', 'ivának', 'hivének', 'vivének',
-   'lőnének')
+   'lőnének', 'levének')
 _j('mult.E1', 'mondék', 'valék', 'vevék', 'tevék', 'menék', 'jövék', 'vivék')
 _j('mult.E3', 'evék', 'ivék')  # N-F94e: az -ik-es eszik/iszik régies múlt E/3-a (1Móz 3:6, 9:21)
 # DT-F94f pontosítás (felhasználó, 2026-10-13): a megevék a Károli mind a 4 helyén T/3 tárgyas (2Krón 30:18, Ezsd 6:21,
@@ -530,6 +530,178 @@ def _alom_elem(t):
     return v if KIS.get(v, 0) >= 1 else None
 
 
+# A ritka toldaléksorokat csak az igazolt tőcsaládra engedjük rá: a közös BIRT és RAG
+# bővítése más szavak elemzését is megváltoztatná. A magányos -i melléknév marad.
+_ALOM_ELEM_TOLD = re.compile(
+    r'(.{2,}[ae]lm)(?:[ae]i(?:k|tek|tok)(?:on|en|ból|ből|ra|re)?|i(?:d|m[ae]t)|'
+    r'[oe]ké(?:t|nak|nek|val|vel)|(?:[oe]k|unk|ünk)?[uü]l|[ae]d(?:ban|ben))')
+
+# Csak rag előtt, ha a korábbi elemzés a teljes alakot meghagyta. A többes és
+# birtokos jelet a tőváltozattal együtt ellenőrizzük (vétk-ünk-ben, férg-é-vel).
+_RAG_ELOTT = re.compile(r'(.{3,})(nak|nek|ban|ben|tól|től|ról|ről|hoz|hez|höz|val|vel)')
+_RITKA_RAG_ELOTT = re.compile(_RAG_ELOTT.pattern.replace('nak|', 'ból|ből|nak|', 1))
+_RAGOS_TOVALTO = {
+    'vétk': 'vétek', 'férg': 'féreg', 'tegz': 'tegez', 'fészk': 'fészek', 'gyomr': 'gyomor',
+    'ökl': 'ököl', 'vedr': 'veder', 'verm': 'verem', 'gödr': 'gödör', 'fazek': 'fazék',
+    'tulk': 'tulok', 'álm': 'álom', 'izm': 'izom', 'kölyk': 'kölyök', 'kapcs': 'kapocs',
+    'mark': 'marok', 'kosar': 'kosár', 'eger': 'egér', 'szamar': 'szamár', 'cserep': 'cserép',
+}
+_RAGOS_JEL = ('á', 'é', 'ak', 'ok', 'uk', 'ök', 'ünk', 'ai', 'ei', 'aik', 'eik', 'eitek')
+
+
+# N315. A rövid tövet és a teljes toldaléksort az eredeti szóalakon vizsgáljuk.
+# A már részben lefejtett szótári alak (vétkeimért → vétkeim) önmagában kevés.
+_CSALADOK = {
+    **_RAGOS_TOVALTO,
+    'barm': 'barom', 'titk': 'titok', 'haszn': 'haszon', 'lepl': 'lepel', 'tízezr': 'tízezer',
+    'ajk': 'ajak', 'dolg': 'dolog', 'sátr': 'sátor', 'bokr': 'bokor', 'tork': 'torok',
+    'balkez': 'balkéz', 'esztend': 'esztendő', 'falv': 'falu', 'gyapj': 'gyapjú',
+    'gyöker': 'gyökér', 'hav': 'hó', 'hev': 'hév', 'jav': 'jó', 'köv': 'kő', 'nyil': 'nyíl',
+    'rézökr': 'rézökör', 'sav': 'só', 'szen': 'szén', 'szá': 'száj', 'szől': 'szőlő', 'szőlej': 'szőlő',
+    'ter': 'tér', 'ur': 'úr', 'ut': 'út',
+    'csodadolg': 'csodadolog', 'csudadolg': 'csudadolog', 'in': 'ín', 'juhakl': 'juhakol',
+    'kézimalm': 'kézimalom', 'lev': 'lé', 'mennyköv': 'mennykő', 'rud': 'rúd', 'töv': 'tő',
+    'vasfazek': 'vasfazék', 'vérmezej': 'vérmező', 'öccs': 'öcs', 'önkez': 'önkéz', 'őrtorny': 'őrtorony',
+}
+_CSALAD_TO = re.compile('|'.join(sorted(_CSALADOK, key=len, reverse=True)))
+_ESET = r'(?:[aoeö]?t|[oeö]?n|n[ae]k|b[ae]n?|[btr][óő]l|n[áé]l|h[oeö]z|r[ae]|v[ae]l|ért|ig|ul|ül|éi?)'
+_JEL = r'(?:[ae]i(?:m|d|k|nk|tok|tek)?|[aeoö](?:m|d|k|tok|tek)|[uü]n?k|[ae])'
+_TOLD = re.compile(
+    rf'(?:{_JEL}(?:{_ESET}|[kmd][ae]l)?|[áé]{_ESET}|[aoeö][tn]|[uü]l)')
+
+# A rövidebb, más szavakkal egybeeső töveknél csak a megadott jelek engedhetők meg.
+# Például követek, terem, szám, szánk és javít más szót vagy igét is jelölhet.
+_SZUK_JEL = {
+    'köv': r'ei(?:k|tek|nk)', 'ur': r'ai(?:k|tok|nk)',
+    'szől': r'ei', 'esztend': r'ei', 'jav': r'a[ik]', 'ter': r'(?:ek|é)',
+    'szen': r'e[kt]', 'nyil': r'(?:a|á|ok)', 'ut': r'(?:a|á[bt])',
+    'hav': r'(?:a|á)', 'hev': r'[eé]', 'sav': r'(?:ai|á)', 'in': r'a[ik]', 'lev': r'é',
+}
+_SZAJ_TOLD = re.compile(rf'(?:d|tok)(?:{_ESET}|dal|kal)?')
+_MAS_SZOFAJ = {'titkon', 'használ', 'álmodnak', 'álmoda', 'esztendei'}
+
+
+def _tovalto_nevszo(w):
+    """A névszói toldaléksor alapján lehetséges (tőváltozat, szótári alak) pár vagy None."""
+    m = _CSALAD_TO.match(w)
+    if not m or w in _MAS_SZOFAJ:
+        return None
+    to = m[0]
+    alap = _CSALADOK[to]
+    veg = w[m.end():]
+    if to == 'szá':
+        return (to, alap) if _SZAJ_TOLD.fullmatch(veg) else None
+    if w in ('gyökerestől', 'nyillal'):
+        return to, alap
+    if to in _SZUK_JEL and not re.match(_SZUK_JEL[to], veg):
+        return None
+    if _TOLD.fullmatch(veg):
+        return to, alap
+    return None
+
+
+def tovalto_par(w, kis, szotari):
+    """A célzott keresésben csak a mért lexikon vagy a TOVALTO igazolhatja a párt."""
+    par = _tovalto_nevszo(w)
+    if par and (kis.get(par[1], 0) or par[1] in szotari):
+        return par
+    return None
+
+
+# A régi ragvizsgálatban már látott, vershelyen ellenőrzött családok, ahol
+# az önálló szótári alak hiányzik. Csak az alábbi jel és egy további esetrag
+# együtt jogosít a leválasztásra. A célzott számláló igazolási köre nem bővül.
+_RITKA_JELEK = {
+    'csodadolg': 'ai', 'csudadolg': 'ok', 'in': 'ak', 'juhakl': 'ok', 'kézimalm': 'ok',
+    'lev': 'é', 'mennyköv': 'ek', 'rud': 'ak', 'töv': 'é', 'vasfazek': 'ak', 'vérmezej': 'é',
+    'öccs': 'é', 'önkez': 'é', 'őrtorny': 'ok',
+}
+
+
+def _ritka_ragos_par(w):
+    """A teljes ragos alak ellenőrzése, a többes -k után a hasonult -val/-vel is."""
+    m = _RITKA_RAG_ELOTT.fullmatch(w)
+    if m:
+        jelolt = m[1]
+    elif w.endswith(('kkal', 'kkel')):
+        jelolt = w[:-3]
+    else:
+        return None
+    m = _CSALAD_TO.match(jelolt)
+    if m and _RITKA_JELEK.get(m[0]) == jelolt[m.end():]:
+        return m[0], _CSALADOK[m[0]]
+    return None
+
+
+def _ritka_nevszo(w, t):
+    """A CK köznévi elemzésében maradt toldalék. Az eredmény a szótári alak és a szabály kulcsa."""
+    m = _ALOM_ELEM_TOLD.fullmatch(w)
+    if m:
+        torzs = m[1]
+        # A sokadalom csak a rövid tövével fordul elő (sokadalmat, sokadalmadban).
+        alap = 'sokadalom' if torzs == 'sokadalm' else TOVALTO.get(torzs) or _alom_elem(torzs)
+        if alap and t != alap:
+            return alap, torzs
+    if t != w:
+        return None
+    m = _RAG_ELOTT.fullmatch(w)
+    if not m:
+        return None
+    a = m[1]
+    for jel in _RAGOS_JEL:
+        if a.endswith(jel) and a[:-len(jel)] in _RAGOS_TOVALTO:
+            torzs = a[:-len(jel)]
+            return _RAGOS_TOVALTO[torzs], torzs
+    # A névszóképző jelzi a szófajt akkor is, ha a főnév csak ragosan fordul elő.
+    # A rövid igék (késnek) és a nagybetűvel igazolt nevek (Jékóniás) kimaradnak.
+    if len(a) >= 4 and a.endswith(('ás', 'és', 'ság', 'ség')) and a.capitalize() not in NAGY_BELUL:
+        return a, 'képzett főnév ragja'
+    return None
+
+
+
+# A régi teljes és a mai rövidített többjegyű kettőzés ugyanazt a hasonulást jelöli.
+_HAS_NEV_BETU = {'nyny': 'ny', 'lyly': 'ly', 'tyty': 'ty', 'gygy': 'gy',
+                 'szsz': 'sz', 'zszs': 'zs', 'cscs': 'cs',
+                 'nny': 'ny', 'lly': 'ly', 'tty': 'ty', 'ggy': 'gy',
+                 'ssz': 'sz', 'zzs': 'zs', 'ccs': 'cs'}
+_HAS_NEV_TOBB = frozenset(_HAS_NEV_BETU)
+_HAS_NEV_BETU.update({c + c: c for c in 'bdfgklmnprstvz'})
+_HAS_NEV_RX = re.compile(r'^(.*)(' + '|'.join(sorted(_HAS_NEV_BETU, key=lambda x: (-len(x), x))) +
+                         r')([áé]|al|el)$')
+
+
+def _hasonult_nevszo_mag(w):
+    """Morfológiai jelölt; szótári/lexikoni igazolása a hívó feladata."""
+    m = _HAS_NEV_RX.match(w)
+    if not m:
+        return None
+    # A régi teljes kettőzés új kezelése csak a kért -val/-vel családra szól.
+    if len(m.group(2)) == 4 and m.group(3) in ('á', 'é'):
+        return None
+    return m.group(1) + _HAS_NEV_BETU[m.group(2)]
+
+
+
+# A lemmák helyett változatlan korpusz-szóalakokból származó bizonyíték.
+# Az alakhalmaz azonos a generált szótárialak-tábla alak oszlopával;
+# az újragenerálás eredményét ezért nem kell visszaolvasni a tövezéshez.
+_HAS_NEV_MAS_VEG = ('t', 'at', 'et', 'ot', 'öt', 'nak', 'nek', 'ban', 'ben', 'ból', 'ből',
+                    'ra', 're', 'ba', 'be', 'ról', 'ről', 'hoz', 'hez', 'höz', 'nál', 'nél',
+                    'ért', 'ig', 'ok', 'ak', 'ek', 'ök', 'a', 'e', 'ja', 'je', 'ai', 'ei',
+                    'jai', 'jei', 'am', 'em', 'om', 'ad', 'ed', 'od', 'unk', 'ünk', 'otok',
+                    'etek', 'atok', 'uk', 'ük', 'im', 'id')
+
+
+def _hasonult_mas_alakok(t, vizsgalt, lex=None):
+    """Különböző más ragos alakok; az input és helyesírási változata nem bizonyíték."""
+    if lex is None:
+        lex = KIS
+    sajat = _helyesiras_csendes(vizsgalt.lower())
+    return tuple(sorted({t + v for v in _HAS_NEV_MAS_VEG if lex.get(t + v, 0) and
+                         _helyesiras_csendes(t + v) != sajat}))
+
+
 def _nevszo_to(w, nev=False, szigoru=False, laza=False):
     """Rag és birtokos jel leválasztása. A maradék akkor elfogadott, ha tőváltó-táblás, vagy a Károliban önálló
     szóalakként előfordul (névnél nagybetűvel mondat belsejében, köznévnél kisbetűvel, és a simplemma is szótári
@@ -545,13 +717,9 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
         alapok += [(_hosszitas_vissza(a), 0) for a, h in alapok if h and _hosszitas_vissza(a) != a]
     # a -vá/-vé és a -val/-vel hasonult alakja: a v a tővégi mássalhangzóvá válik (kővé ↛, házzá -> ház; F241-D20:
     # torokkal -> torok, lélekkel -> lélek); a tő csak attesztálva fogadható el (l. lent), igekötő nem lehet (fellel ↛ fel)
-    m = None if szigoru else re.match(
-        r'^(.*)(nny|ssz|zzs|ggy|tty|lly|ccs|bb|dd|ff|gg|kk|ll|mm|nn|pp|rr|ss|tt|vv|zz)([áé]|al|el)$', w)
-    if m:
-        _ah = m.group(1) + {'nny': 'ny', 'ssz': 'sz', 'zzs': 'zs', 'ggy': 'gy', 'tty': 'ty', 'lly': 'ly',
-                            'ccs': 'cs'}.get(m.group(2), m.group(2)[0])
-        if _ah not in IGEKOTO and w not in _HATAROZOSZO_VAL and w not in _HASONULT_TEVES:
-            alapok.append((_ah, -1))
+    _ah = None if szigoru else _hasonult_nevszo_mag(w)
+    if _ah and _ah not in IGEKOTO and w not in _HATAROZOSZO_VAL and w not in _HASONULT_TEVES:
+        alapok.append((_ah, -1))
     for a, rhossz in alapok:
         # az -m/-d birtokos jel kötőhangzó nélkül csak magánhangzó után áll (atyá-m; föld ↛ föl + -d)
         lista = [(a, 0)] + [(a[:-len(b)], len(b)) for b in BIRT if a.endswith(b) and len(a) - len(b) >= 2 and not (
@@ -561,7 +729,11 @@ def _nevszo_to(w, nev=False, szigoru=False, laza=False):
             if a == w and bh == 0:
                 continue
             # a tőváltó névszó szótári alakja (torok) önállóan ritka a Károliban, de a tábla igazolja (F241-D20)
-            if bh == 0 and rhossz == -1 and (t in NAGY_BELUL if nev else (t in KIS or t in _TOVALTO_SZOTARI)):
+            if bh == 0 and rhossz == -1 and (t in NAGY_BELUL if nev else (
+                    t in KIS or t in _TOVALTO_SZOTARI or (
+                        w.endswith(('al', 'el')) and _HAS_NEV_RX.match(w) and
+                        _HAS_NEV_RX.match(w).group(2) in _HAS_NEV_TOBB and
+                        len(_hasonult_mas_alakok(t, w)) >= 2))):
                 jeloltek.append(t)
             for t2 in dict.fromkeys((t, _hosszitas_vissza(t))):  # rendezett (a halmaz bejárása hash-függő volt)
                 kulcs = t2.lower()
@@ -749,7 +921,7 @@ def _kivetel(w):
     return None
 
 
-def to(alak):
+def _to_alap(alak):
     """A szóalak szótári alakja (a helyesírási réteg után: mai írásmódú tővel; l. elemez())."""
     del _NYOM[:]
     if re.search(r'..-é$', alak):
@@ -778,9 +950,530 @@ def to(alak):
         return _csupasz(_nevszo_to(alak, nev=True) or alak, nev=True)
     del _NYOM[:]
     t = _to_koznev(w)
+    if _VALTOZAT == 'CK' and not any(n[0] == 'X' for n in _NYOM):
+        par = tovalto_par(w, KIS, _TOVALTO_SZOTARI) or _ritka_ragos_par(w)
+        if par and t != par[1]:
+            # A korábbi téves igei elemzés (javai) nyoma ne kerüljön a névszóhoz.
+            _NYOM[:] = [n for n in _NYOM if n[0] == 'Q']
+            _NYOM.append(('T', par[0], None))
+            return par[1]
     if t in KIVETEL.values() or any(n[0] in ('R', 'M', 'C', 'A', 'X') for n in _NYOM):
         return t  # kivétel vagy igei elemzés: a birtokos jel leválasztása nem alkalmazható (fogad ↛ fog)
+    if _VALTOZAT == 'CK':
+        ritka = _ritka_nevszo(_helyesiras_csendes(w), t)
+        if ritka:
+            alap, kulcs = ritka
+            _NYOM.append(('T', kulcs, None))
+            return alap
     return _csupasz(t)
+
+
+
+# A -nak/-nek névszói rag és igei személyrag azonos alakú. A három
+# szójegyzék a Károli korábbi jelöltlistájának és lexikonjának összevetéséből
+# származik. A névszói toldaléksorokat és az igei alakokat itt képezzük.
+_R_KOZNEVEK = frozenset("""
+ajtóőrző alma alábbvaló anyaszentegyház arcz asszir asszonyember beszéd
+beszédű borjú bűbájos bűnbocsánat csatorna csel cselekedő cselekvő
+cselszövő csont csésze csípő csúcs czitera dadogó dal
+diadalmas dühösködő eb egyedülvaló elhagyatott elkényeztetett ellenség elmulandó
+elvétel embergyilkos erőszakoskodó erőszaktétel esküvő fakadékos favágó fejedelemasszony
+felebarát felekezet feleség fenyíték fiútestvér fogház fonaték forgócsont
+frigyláda fészek fölkent főzelék fűszer galagonyabokor gerlicze gyalom
+gyámoszlop gyászoló gyümölcsfa gúny hadnagy hajlék hallgató hangszer
+harcz harczoló harczos harmincz has határozat hetvenhárom hivatalnok
+holló hágó hódító istenfélő ivadék jegyző játék jóakarat
+jókedv jóltévő jóvolt kanczellár kapunálló katona kedvelő kegyelt
+kemencze keresztfa kettős kincstartó kincstár kiválasztatott kor korsó
+kár kérkedő késedelem kíméletes köpeny körülmetélt kürtölő küszöb
+kőbánya lehelet leány lisztláng lopó lángliszt látó macedón
+malom mammon marha megbecsült megkötözött megtartó menedékváros mese
+mulató munkatárs nyak nyolcz nádas nárdus oldalépület orcza
+paradicsom parancsolat paripa parittya paréj pata piacz platán
+plánta pomagránát pontocska pusztító pálcza pánczél párducz rabló
+rejteget rettenetes rokonság részestárs róka sarczoltató sarjadék segítő
+skorpió struczmadár susárló szakács szakáll szarvasmarha szegelet szemöldök
+szenthajlék szenvedő szerecsen szerencse számkivetett számú szándék szövő
+szülött szőlő sütő tanácsos tanító temető terpentinfa tető
+tiszt tornácz tárház tömlöcz tömlöcztartó udvarmester unoka utcza
+vadkecske vakondok varázsló vendég verő vese villám viselős
+vitel zavar zsenge ácsmester ágazat ágyas ágyék áspiskígyó
+égyiptomi égés éhező ékes élőfa ércz író íz
+öcs új újj úrnő őr őrálló
+""".split())
+
+_R_NEVEK = frozenset("""
+Abagta Abdiel Abednegó Abija Adriel Afek Afiákh Agur
+Agé Aher Ahira Ahásbai Akeldama Akhinóám Akhitob Alekszánder
+Allon-Bákhut Amana Amrafel Anamélek Antipás Anáth Appia Areopágus
+Ariókh Arkhippus Armageddon Asalia Ashúr Askenáz Asmon Aspenáz
+Astóret Ataroth-Adár Aznoth-Tábor Azázel Azótus Azúr Baasa Baál-Berit
+Baál-perásim Bekoráth Bela Belsazár Benammi Benóni Beth-Esel Beth-Peór
+Bethesda Bethsemes Bidkár Bithia Bizta Bohán Bókim Cilicia
+Czafenát-Pahneákh Czóba Czóár Daberáth Dibri Disán Disón Dédán
+Déhuel Déker Ebron Eczer Efai Elasa Elisa Eliézer
+Emek Emmór Erzsébet Esek Ethbaál Filemon Fülöp Gabbatha
+Gamaria Geliloth Gessur Gittha-Héfer Gálhéd Géber Géder Habasánia
+Hadassa Hadriel Hammon Hannathon Harhaja Harhás Hasra Helkáth-Hassurim
+Hesron Hobáb Hormáh Hosája Hukkók Hámor Hánókh Hárbona
+Hárum Hélem Hésed Hóbáb Hósz Igdaliás Immanuel István
+Itiel Ittha-Kaczin Jafia Janoáh Jedaja Jedidja Jegár-Sahadutha Jehova-Salom
+Jemini Jerohám Jerákhméel Jerákmeél Jokneám Jupiter Jáván Jéhójada
+Jékóniás Jérikó Jéther Jójakim Jósia Kabul Kandaké Karkás
+Kedes Ketura Khús Khúza Kibrot-thaava Kir-Háreseth Kiszlév Klauda
+Kusán-Risathaim Kádes-Barnea Lassáron Libna Likaónia Ló-Ammi Ló-Rukháma Ló-Rukhámáh
+Lótán Maakhát Mahanáim Makkeda Mammon Manoáh Marót Matréd
+Mattán Melita Melkiás Meni Menáhem Merkúrius Meron Meselémiás
+Miczpa Miczrajim Milkóm Missábib Moreset-Gát Mádon Mákhir Mán
+Mára Méhumán Nahalól Naham Natánia Niger Nisrók Nákhór
+Nákon Nékhustán Nóbáh Obed-Edom Oreb Oregim Ozánia Pekája
+Peninna Perecz Potifera Pul Páthmós Péka Péres-Uzza Ramath-Lehi
+Rehobóth Rehuél Remfán Reuél Rufus Safir Sahásgáz Sarár
+Sedád Selémia Semida Seth Sibáh Sihon Sikkeron Siloah
+Simi Sisa Sittim Skéva Sukkoth Suppim Szenir Szidon
+Szirjon Szitna Szépkikötők Sáláf Sámgár Ségub Sénir Séraja
+Séres Séror Sóbál Taanák Taddeus Tankumet Tappuáh Thaanak
+Thaanath-Siló Thabera Thidál Timótheus Tircza Tirus Ukál Vérmező
+Zelotes Zerah Zetár Zákeus Ádma Ámós Ásel Ében-Háézer
+Él-Béthel Én-Dór Én-Semes Én-Tappuah Észek
+""".split())
+
+_R_IGEK = frozenset("""
+ad adakozik bizonyít botlik buzog bántalmaz bérel búsul
+bűnhődik csapong cselekszik csudálkozik csúfoskodik csügg duzzad dőzsöl
+elfeledkezik elfelejt elhagy elolvad eloszlik elszakasztatik elsötétedik elsülyed
+eltaszít engedelmeskedik ereszkedik erőszakoskodik eszik felbomlik feljegyeztetik feljön
+feszít fosztogat fut fénylik főz gyaláz hadakozik hagy
+hajlik hanyatlik hatalmaskodik háborog hág hárít hízeleg hömpölyög
+húz int iszik játszadozik jön kapkod kesereg kifoszt
+kohol kérkedik kérődzik késlekedik kóstol költ költetik köszönt
+következik különbözik lakik lankad legelészik lel leomlik lep
+letelepszik lop megbotlik megfoszt meghanyatlik meghasonlik megijed megiratik
+megszomorodik megtompul megtántorodik megállapodik melegszik menekedik metszetik mulat
+mázol nevel nyal nyomul omlik ostoroztatik pironkodik rakodik
+rejtőzik rejtőzködik serken szomjuhozik szürcsöl sóhajt teljesedik tetszik
+tipor tisztul tánczol táplál tátog törekszik tündököl vagdal
+verseng vidámít vigasztal virrad virraszt virágzik vonatkozik vág
+vágyakozik vígad vív árul óhajt ömlik özönlik őrködik
+""".split())
+
+
+_R_NEV = {n.lower(): n for n in _R_NEVEK}
+_R_IGE = {}
+for _r_ige in _R_IGEK:
+    _r_to = _r_ige[:-2] if _r_ige.endswith('ik') else _r_ige
+    _R_IGE.setdefault(_r_to, set()).add(_r_ige)
+_R_NEV_JEL = tuple(sorted(set(BIRT + ['já', 'jé', 'á', 'é', 'ád', 'éd', 'ám', 'ém',
+                                      'jaik', 'jeik', 'aik', 'eik', 'áik', 'éik',
+                                      'jaim', 'jeim', 'aim', 'eim', 'jaid', 'jeid', 'aid', 'eid',
+                                      'jaink', 'jeink', 'aink', 'eink', 'im', 'id', 'i']),
+                             key=lambda x: (-len(x), x)))
+_R_IGE_VEG = ('', 'a', 'e', 'o', 'ö', 'á', 'é', 'ja', 'je', 'ná', 'né', 'ana', 'ene', 'ona', 'öne')
+
+
+def _ragos_nak_nek(alak):
+    """A -nak/-nek három családja. Több lehetséges tő esetén megőrzi a korábbi elemzést."""
+    w = alak.lower()
+    if not w.endswith(('nak', 'nek')):
+        return None
+    t = w[:-3]
+    if len(t) < 3:
+        return None
+    nevek = set()
+    if alak[:1].isupper():
+        for c in (t, _hosszitas_vissza(t)):
+            if c in _R_NEV and not KIS.get(c, 0):
+                nevek.add(_R_NEV[c])
+    koz = set()
+    alapok = {t, _hosszitas_vissza(t)}
+    for j in _R_NEV_JEL:
+        if t.endswith(j) and len(t) - len(j) >= 3:
+            if j in ('m', 'd') and t[-2:-1] not in _MGH:
+                continue
+            c = t[:-len(j)]
+            alapok.update((c, _hosszitas_vissza(c)))
+    for c in alapok & _R_KOZNEVEK:
+        if not any(_att(c, v) for v in IGEI_ATTEST) and not KIS.get(c + 'ik', 0):
+            koz.add(c)
+    igek = set()
+    for j in _R_IGE_VEG:
+        if j and not t.endswith(j):
+            continue
+        c = t[:-len(j)] if j else t
+        if c in _R_IGE and not _nevszoi(c):
+            igek.update(_R_IGE[c])
+    if len(nevek) + len(koz) + len(igek) != 1:
+        return None
+    if nevek:
+        return next(iter(nevek)), 'nev'
+    if koz:
+        return next(iter(koz)), 'nevszoi'
+    return next(iter(igek)), 'igei'
+
+
+
+# Szótári tövek a harmadik kör családlistájából; a bemeneti alakokat toldalékszabály bontja.
+_BV_KOZ = frozenset("""
+aczéltűz akol akármelyik alamizsna anyaszentegyház aranyöv arány atyafi
+becsület bennevaló beállta bizalom bálványisten bálványkép békó bűbáj
+cselekvő csoport csuda csók csűr czitera czédrus-deszka czédrusfa
+divat drágakő déltáj dühösködő dűlőfél eltelő előbőr erdő
+falu fejezet felbuzdult felerész felszó fennszó fenszó feredő
+fiútestvér fogház fogó fuvola férfikor fürt főfőpolgár gyanta
+gyepű gyászruha gyöngysor gyűrű göröngy hadsereg haláltusa halánték
+halófél harcz harmadíz harsona hasadék hasonlat hegedű hegedűszó
+himzőmunka hintó hiány hodály hosszmérték hoszsz hálókamara hálószoba
+hárfaszó hímzőmunka időkor időtáj igyekezet ijedt irány istálló
+jegy jelenlét járat jászol jóllét kalász karika katona
+kebel kecskefiú kedv kedvencz kemencze kemenczehamu kendő keszkenő
+kezemunka kincstár kiséret kohó koporsó kor kormánypálcza kova-kő
+krónika-könyv kár kés kíséret kísértet könny köny könyvtekercs
+kör környezet körtáncz kötelék közsing közép kőedény kőeső
+lajstrom lakóföld legény lencse lepedő leánykor liget lopó
+lábszár lány lúg magaviselet malom marha megnőtt megőrző
+menetel mennyország mestermunka mezőváros mozsár mozsártörő máglya másodíz
+méreg mérleg mérlegserpenyő mérőpálcza mészárszék nedv nemzetbeli nyolczadmaga
+nádas nádszál négyféle négyszög olaj-patak orcza orr oskola
+ostor pajta palota paradicsom parancsolat parittya piszok pompa
+próféczia pálcza rejtekház rendelés roskadó rosta rét saru
+seprő serpenyő sisak szak szakáll szegy szekrény szentély
+szerencse szikla-hasadék sziklabarlang sziklavár sziv szoba szándék szégyenlet
+szín szóharcz súlymérték sütőteknő takácsmunka tanácsos tartalék tekintet
+temetőhely temjén tenta tenyér terméskő tetem timagatok tinta
+tornácz trombitaszó táj tárház társiskő távollét tégely tétel
+tölgyes tömeg tömjénező tömlöcz törvénykönyv tükör tűzoszlop udvariszolga
+utcza uzsora vadon valóláncz vasvessző veder veríték vese
+vesekövér veszsző villa villácska visszatérő visszavonult vitel vádló
+végváros vérhas vérrokon véső zabola zeneszó zsinagóga zug
+zugoly zálog ábrázat ágyasház ágyék állapot állcsont átmenő
+átutazó éjfél éjféltáj él életmód élőszó éneklőszerszám énekszó
+érczfazék érdek év évkönyv íróvessző ítélettétel ítélő-szék ítélőszék
+ív óság ökörösztöke öl öv özön úrvacsora út
+ürmérték üstök őrtorony ősidő
+""".split())
+_BV_NEV = {n.lower(): n for n in """
+Abija Abrona Almon-Diblathaim Alóth Amók Aruma Aróer Arúbot
+Asthárót Athák Athén Athéné Azótus Baál-Hásor Baálhamon Benjámin-kapu
+Bené-Jaakán Beth-Biri Beth-Markabót Beth-Milló Beth-Pélet Beth-le-Afra Bilga Bilha
+Béth-Asbea Béth-El Béth-Hanán Béth-Sean Béthabara Bétuel Bézek Czalmona
+Cziklág Czéfát Dibon-Gád Dofka Dótán Eczjon-Geber En-Rimmon Endor
+Estemoa Eunika Filadelfia Frigia Gedera Gileád-Jaézer Gittajim Gúr-Baál
+Haczar-Suál Haczar-Szuszim Harada Haróseth Haserót Hasmona Hasár-Suál Haséson-Tamár
+Hedrei Hije-Abarim Hilkija Háczaczon-Thámár Hádid Hám Hárim Hásór
+Hór-Hagidgád Iddó Ijé-Abárim Izsák Jahás Jarmuth Jathir Jedaja
+Jekabseél Jerápolis Jotbatha Jésua Jójárib Kappadócia Kappadóczia Kehélát
+Kenkrea Khezib Kibrot-Taava Kibrót-Thaava Kolossé Kor-Asán Kádes-Barnea Káleb-Efrata
+Kámon Kárkor Kárkémis Kárnajim Laodiczea Lois Lód Makhélót
+Massa Maszsza Mekóna Meliku Merajóth Mezopotámia Migdól Milétum
+Mitka Moszérót Mákás Móadia Mólada Neballát Nebusáz Netaim
+Oboth Obóth Onó Onó-völgy Pasdamim Pergámum Pharvarim Pireathon
+Pontus Púnon Refidim Rimmon-Pérecz Rissza Rithma Rákál Rógelim
+Saalbim Sahálbim Saáraim Sebania Sifmót Sittim Smirna Szalkha
+Szallai Szefarád Szerelmes Széku Szúfa Sárdis Sávé-Kirjáthajim Sóvölgy
+Tehafnehesz Telassár Thabera Thekoa Thelasár Tháhát Thárakh Thélaim
+Timnat-Héresz Timnat-Szera Tolád Trogillium Tébes Zánoáh Áfek Álús
+Ékeskapu Énon Úr-Kaszdim
+""".split()}
+
+
+def _ragos_ban_val(alak):
+    """Helyhatározó és társhatározó rag, igazolt névszói/névi tővel, ütközés nélkül."""
+    w = alak.lower()
+    magok = set()
+    if w.endswith(('ban', 'ben', 'val', 'vel')):
+        magok.add(w[:-3])
+    if w.endswith(('al', 'el')):
+        a = _hasonult_nevszo_mag(w)
+        if a:
+            magok.add(a)
+    if not magok:
+        return None
+    nevek = set()
+    if alak[:1].isupper() and w.endswith(('ban', 'ben')):
+        for a in magok:
+            for c in (a, _hosszitas_vissza(a)):
+                if c in _BV_NEV and not KIS.get(c, 0):
+                    nevek.add(_BV_NEV[c])
+    alapok = set()
+    for a in magok:
+        for t in (a, _hosszitas_vissza(a)):
+            alapok.update((t, _hosszitas_vissza(t)))
+            for j in _R_NEV_JEL:
+                if t.endswith(j) and len(t) - len(j) >= 3:
+                    if j in ('m', 'd') and t[-2:-1] not in _MGH:
+                        continue
+                    c = t[:-len(j)]
+                    alapok.update((c, _hosszitas_vissza(c)))
+    koz = alapok & _BV_KOZ
+    if len(nevek) + len(koz) != 1:
+        return None
+    return (next(iter(nevek)), 'nev') if nevek else (next(iter(koz)), 'nevszoi')
+
+
+
+# Ötödik kör: lemmatípus-jelöltek az előző családfelmérésből, korpuszos kapuval.
+_OT_IGE = tuple("""
+ad adakozik adattatik aggat alkalmaz alkudozik alásülylyed avúl
+barangol beborít bedug beevez bejár belefú belefúl betelik
+betolakodik bezáratik bir bizonyít boldogul bolondoskodik bosszankodik botlik
+bujtogat bukkan burkolózik buzgolkodik buzog bámul bánt bántalmaz
+bérel bújik búslakodik búsul bűnhődik csapong cselekszik csepereg
+csudál csudálkozik csúfkodik csúfolkodik csúfoskodik csügg czirógat cziterázik
+czivódik dagaszt dalolgat dicsér dolgoztat duzzad dúslakodik düledezik
+dől dőzsöl elavul elbolondít elborzad elenyészik elfeledkezik elfelejt
+elfáraszt elhagy elhurczoltatik elijed elindúl ellankad elmul elnyeletik
+elnyújtózkodik elolvad eloszlik elprédáltatik elrémül elszakasztatik elsötétedik elsüllyed
+elsülyed eltaszít eltaszíttatik eltikkad eltiltatik eltávolodik eltünik elveszíttetik
+elvégeződik elárasztatik elégít előtörtet emlittetik emésztetik engedelmeskedik enyészik
+epekedik epeszt ered ereszkedik erőszakoskodik erősítget eseng esik
+eszik evez ezerszeresedik fajtalankodik fegyverkezik fehérlik felbomlik feldúl
+felejtkezik felfakad felháborít feljegyeztetik feljön felkerekedik fellobban felocsudik
+feloldódik felriad felsarjaz felvidul felzúdul feszít figyel fogadtatik
+fogdos foglalatoskodik foglalkozik folydogál fonódik fosztogat fut futkos
+fuvolázik félreáll fénylik fészkel fúj fülel fütyöl fő
+főz gerjedezik gerjeszt gyakoroltatik gyaláz gyarapodik gyujt gyújt
+gyümölcsözik gyűlik gúnyolódik hadakozik hagy hajlik hajlong hajtatik
+halad hall halmoz hamvad hangicsál hanyatlik harczol hatalmaskodik
+hazaoszlik helyes hemzseg hinteget hizeleg hiúsul hordatik hordoztatik
+hurczol háborog hág hárít hátraszorul házasodik hívogat hízeleg
+hízelkedik hömpölyög hörpenget húz húzatik igazgattatik illatozik illik
+imádkozik int irattatik irányul iszik javítgattatik jegyez járkál
+játszadozik jön jövendölget kalmárkodik kap kapkod kapál kenegetőzik
+keresztülszúr kesereg kezeskedik kidől kifoszt kiindul kijelöltetik kijődögél
+kiköt kimul kipusztít kirekeszt kirekesztetik kisértetik kitelel kitárul
+kiált kiűzetik kohol károg káromkodik káromol kéjeleg kérkedik
+kérődzik késik késlekedik készít kíván kóstol kóvályog költ
+költetik könnyít könyörög környékez körűláll köszönt követel következik
+közeleg küldözget különbözik különszakad lakik lakmározik lankad leborúl
+legelészik legyőzetik leirattatik lejön lel lelövöldöz leomlik lep
+letelepszik letelik levágattatik leöl liheg lop lovagol lövöldöz
+makacskodik mardos megapad megbolondul megborzad megbotlik megdermed megelőz
+megerőtlenül megfehéredik megfelejtkezik megfojtatik megfoszt megfélemlik meghanyatlik megharczol
+meghasonlik meghiusul megijed megiratik megiszonyodik megittasodik megkedvel megkínoz
+meglankad meglapul megmelegszik megmível megnépesít megoldódik megpecsétel megrázatik
+megrövidíttetik megrövidül megsegíttetik megsiketül megszerződik megszomorodik megszünik megtompul
+megtámadtatik megtántorodik megtér megundorodik megutál megutáltatik megzavarodik megállapodik
+megóv megöröködik melegszik melegül mellőztetik menekedik merészkedik merít
+metszetik mosakodik mosódik mulat mulatozik mázol múlik működik
+nemz nevel nyal nyaral nyargal nyer nyerekedik nyilatkozik
+nyiratkozik nyomorgattatik nyomul nyughatatlankodik nyujt nyujtózkodik nyúlik nyű
+nélkülöz némul nézeget oktat omlik ordítozik országol ostoroztatik
+oszt osztozkodik paskoltatik pezsdűl pillog pironkodik piszkolódik pusztít
+pártol példáz ragaszt rajtakap rakodik rejteget rejtőzik rejtőzködik
+rendez rendül repdes rimánkodik robog rágalmaz rángatózik rázogat
+rémítget rémül részegül rövidíttetik sajdít sajnálkozik sajtol seregel
+serken setétül siettet sirattatik sokasul sorakozik szaggattatik szagol
+szedetik szegdel szegődik szemlélődik szendereg szeret szikrázik szolgál
+szomjazik szomjuhozik szunnyadozik száguldozik számláltatik százszorosodik szédül szétfő
+szétmorzsoltatik szétmállik szétporlik szétriad szétromboltatik szétszakadozik szóratik szökdel
+szökdös születik szünik szürcsöl sínlődik sír sóhajt sötétül
+sülyed tajtékozik tanusít tanúskodik tapint tapogatózik telel telik
+teljesedik terpeszkedik terít tetszik tikkad tilt tipor tisztul
+tolvajkodik tánczol táplál tátog távozik tör törekszik túlárad
+tündököl tünik tüzel udvarol utolér vadászik vagdal varrogat
+vegyül verseng vesződik vetődik vidámít vigasztal világít virrad
+virraszt virágzik visszatartóztat vitézkedik vonatkozik vág vágatik vágyakozik
+válik vállalkozik vásárol védelmez vétkezik vígad vív zajong
+zaklat záratik zároltatik zöldül áldozik általgázol árad áradozik
+áraszt árt árul ás átal átfúródik ébred ég
+él élősködik énekel étkezik ír óhajt öldököl öletik
+öltön-ölettetik ömleszt ömlik öregbül öröl örül összetapad összevagdal
+összezsugorodik övezkedik özönlik útál üvölt őrizkedik őrködik
+""".split())
+_OT_NEV = tuple("""
+Aczmon Ahirám Ard Arod Aréli Aróer Asera Atróth-Adár
+Baala Barnea Bathsua Baál-Gád Baál-Peor Baálzebub Beerseba Bela
+Beth-Hajjesimóth Betlehem Beér-Seba Bál-Peór Béth-Horon Béth-Seán Béthfágé Egla
+Eláth Emáth Epafróditus Gerson Gérson Haggi Havila Heczron
+Heldai Helef Hetlón Hohám Hufám Husim Hámul Hánok
+Hélám India Isten-tűzhely Jahleél Jakhczeél Janoáh Jedaja Jezer
+Jimna Jogbeha Jupiter Jábes-Gileádbeli Jásub Jéczer Jériót Khéber
+Kibrot-thaava Kinneret Kinnerót Knidus Kádes-Barnea Lebona Mahanáim Malkiél
+Manoáh Maonita Mikhmethat Mnáson Mákhli Mákir Nemuél Nobah
+Ozni Pamfilia Pathrosz Pireám Puva Páltiel Réhuel Réka
+Sefon Sefufám Sefám Semida Sikhór Sinár Sittim Soár
+Sua Suhám Suthelákh Szárid Sébna Séláh Tahán Tappuah
+Temán Thifsa Thirsa Thóla Ákis Ászáf Éczjon-Geber Éngedi
+Érán
+""".split())
+_OT_KOZ = tuple("""
+agyonütött ajtófél ajándék alattvaló alexandriabeli alj alkonyat alma
+alsó alábbvaló anyaszentegyház arcz asszir asszonyember asszonytárs aszszony
+bajtárs baromféle barompásztor barázda bdelliom beszéd beszédű bevétel
+bibor bilincs boglár bojtorján boldog borjú borulat ború
+bosszútétel bármelyik békeáldozat bűbájos bűnbocsánat csatorna csecs csel
+cserépláb csont csuda csudatétel csésze csészeedény csípő csúcs
+czirénebeli czitera czédrusfa dal diadalmas doktor domb duda
+dögvész dölyfös eb ebéd egybegyűjtött egyedülvaló egyvalamelyik eke
+elhívó ellenség elvétel embergyilkos emberszem emlék emlő enmagam
+enyészet eperfa erdő erkölcs erőszaktétel esküvő ezeredes ezred
+ezüst-kincs ezüstpénz fakadékos falu fejedelemasszony fekély felebarát felekezet
+feleség feljövetel felmenetel felvigyázó fenyíték fiútestvér fogház fogságravitel
+fonadék fonaték forgócsont frigyláda féltörzs férfitest férfitárs fészek
+földszín fölkent fölséges függő főzelék fűszer galagonyabokor galambfi
+galambárús garmada gazdaember gazdasszony gerlicze gondoló gyalom gyámoszlop
+gyásztor gyáva gyönyör gyötrődő gyümölcsfa gázabeli gúny hadnagy
+hadsereg hajlék hajnalhasadta hajótulajdonos hal-kapu halmocska halottidéző hangszer
+hangya harcz harczos harmincz has határozat határozó határszél
+hegyoldal hetvenhárom hivatalnok holló hágó házacska házas háztető
+hívó hörcsög húg idegenkedő időszak igazság innep istenasszony
+ivadék juhoknyája jászol játék jóakarat jókedv jószág jóvolt
+kalapács kanczellár kapufél karika katona kebel kegyelt kemencze
+kenet-olaj kereset kereszt keresztfa kert kettős kihalt kimenetel
+kincstár királynő kisded kiválasztatott kocsi kocsis koporsó kor
+kormányosmester kormányzó korsó krónika kár késedelem kétségbeesett kíméletes
+kín kívülvaló köpeny körülmetélt következő közbeszéd középső küszöb
+kőbánya kőmíves kőműves kőpadolat lakó-város lantos lapoczka lapály
+lehelet lejtő leviathán leány lisztláng lágyék láncz lángliszt
+látnok lépcső macedón madarász magzat malom malomkő mammon
+marha megbecsült megfeszített megrabló megtartó menedékváros mese mező
+munkatárs mártír másodszülött méreg nadály nagy-tenger nagylelkű nagyranő
+nagyszájú napsugár negyednap ninivebeli nyak nyakláncz nyolcz nyomorgató
+nyomorodott nyoszolya nyugta nyugágy nyíró nyírő nádas nárdus
+nőstényszamár oldalépület orcza orr padlózat pallér paradicsom parancsolat
+paripa parittya part paréj pata patikárius piacz pikkely
+platán plánta polgár pomagránát pontocska posztó pálcza pálya
+pánczél párducz pátriárka reteszrúd rettenetes rokonság ruhatárnok ruta
+részestárs rézedény rézrostély róka sajtó sarjadék sidoni skorpió
+struczmadár szabados szakasz szakács szakácsné szakáll szarvasmarha szederinda
+szegelet szemét-kapu szemöldök szenthajlék szeny szerecsen szerencse sziklabarlang
+szivű szoba szolgatárs szombat-esztendő szombatnap szomszéd szomszédasszony szorongató
+szálló számkivetett számú szándék szándékos század székhely szérű
+szín szó szóródott szövet szülött szőlő szőlőgerézd szőlőhegy
+sátor sípos tanácsos tanítványtárs tanító tekintet telek temető
+templompersely tengernyelv terpentinfa terv teréh tetem tető tiszt
+tizedszedő tojásfehér tornácz tárház téj tömeg tömlöcz törvényismerő
+tútor udvarmester undor unoka utcza utód vadkecske vadászat
+vakondok varázsló vaskapu vasszerszám velő vendég vendégszeretet venyige
+vese vetemedett villám vinczellér viselős vitel váll vállkötő
+véghatár vígasság vő zavar zsenge zsinagóga zsír zápor-eső
+zúgolyfa ábrázolat ácsmester ágazat ágyas ágyék álnokság árbóczfa
+árpaliszt árús áspiskígyó égyiptomi égés ékes ékszer él
+élőfa ércz érdemes érettkorú étvágy év ígéző íjjász
+ítéletnap íz öcs ölnyi öltöző öntest ösztöke új
+újj úrnő útitárs üdv üveg őr ős
+""".split())
+
+_OT_NEV_JEL = tuple(sorted(set(_R_NEV_JEL) | {'k', 'itok', 'itek', 'aitok', 'eitek', 'jaitok', 'jeitek'}, key=lambda s: (-len(s), s)))
+_OT_IGE_VEG = set(_MAI_VEG) | set(IGEI_ATTEST) | {'a', 'e', 'á', 'é', 'ék', 'ának', 'ének', 'anának', 'enének', 'anak', 'enek', 'onak', 'önnek', 'ik', 'ánk', 'énk'}
+_OT_NEV_VEG = set(_HAS_NEV_MAS_VEG) | set(BIRT) | set(RAG) | {'k', 'knak', 'knek', 'kat', 'ket', 'khoz', 'któl', 'ktől'}
+_OT_NEV_VEG |= {b+r for b in _OT_NEV_JEL for r in RAG}
+_OT_NEV_VEG.discard('i')  # A képzős melléknév nem másik ragozott alak.
+_OT_CSALAD = {'nak': 'nak', 'nek': 'nak', 'tól': 'tol', 'től': 'tol', 'hoz': 'hoz', 'hez': 'hoz', 'höz': 'hoz', 'ról': 'rol', 'ről': 'rol'}
+_OT_AKTIV = {'nak', 'tol', 'hoz', 'rol'}
+_OT_NEV_LEX = {k.lower(): v for k, v in NAGY_BELUL.items()}
+
+
+def _ot_bizonyitek(lemma, tipus, alak):
+    """Önálló lexikonalak vagy két különböző másik ragozott szóalak; input nélkül."""
+    c = lemma.lower()
+    lex = KIS if tipus != 'nev' else _OT_NEV_LEX
+    if lex.get(c, 0):
+        return True
+    gyok = c[:-2] if tipus == 'ige' and c.endswith('ik') else c
+    magok = {gyok}
+    if tipus != 'ige':
+        if c.endswith('a'):
+            magok.add(c[:-1] + 'á')
+        if c.endswith('e'):
+            magok.add(c[:-1] + 'é')
+    veg = _OT_IGE_VEG if tipus == 'ige' else _OT_NEV_VEG
+    sajat = _helyesiras_csendes(alak.lower().removesuffix('-é'))
+    masok = {t+v for t in magok for v in veg if lex.get(t+v, 0) and t+v != c and _helyesiras_csendes(t+v) != sajat}
+    return len(masok) >= 2
+
+
+def _ot_igealakok(lemma):
+    t = lemma[:-2] if lemma.endswith('ik') else lemma
+    magok = {t+j for j in _R_IGE_VEG}
+    magok |= {t+'j'+v for v in ('a', 'e')}
+    # Felszólító mód: t -> ss/s, szt -> ssz/szsz, sz -> ssz/szsz, s -> ss, z -> zz.
+    if t.endswith('szt'):
+        magok |= {t[:-3]+d+v for d in ('ssz', 'szsz') for v in ('a', 'e')}
+    elif t.endswith('t'):
+        magok |= {t[:-1]+d+v for d in ('ss', 's') for v in ('a', 'e')}
+    elif t.endswith('sz'):
+        magok |= {t[:-2]+d+v for d in ('ssz', 'szsz') for v in ('a', 'e')}
+    elif t.endswith(('s', 'z')):
+        magok |= {t+t[-1]+v for v in ('a', 'e')}
+    return {m+r for m in magok for r in ('nak', 'nek')}
+
+
+# Előre képzett morfológiai index; a lemmák elfogadását a futásidejű korpuszkapu végzi.
+_OT_IGE_ALAK = {}
+for _ot_l in _OT_IGE:
+    for _ot_a in _ot_igealakok(_ot_l):
+        _OT_IGE_ALAK.setdefault(_ot_a, set()).add((_ot_l, 'ige'))
+_OT_NEV_MAG = {}
+for _ot_tip, _ot_ls in (('koz', _OT_KOZ), ('nev', _OT_NEV)):
+    for _ot_l in _ot_ls:
+        _ot_c = _ot_l.lower()
+        _ot_ms = {_ot_c}
+        if _ot_c.endswith('a'):
+            _ot_ms.add(_ot_c[:-1]+'á')
+        if _ot_c.endswith('e'):
+            _ot_ms.add(_ot_c[:-1]+'é')
+        for _ot_m in _ot_ms:
+            for _ot_j in ('',)+_OT_NEV_JEL:
+                _OT_NEV_MAG.setdefault(_ot_m+_ot_j, set()).add((_ot_l, _ot_tip))
+
+
+def _ot_hoz_illeszkedik(mag, rag):
+    # Az i/í/é semleges; a legutolsó nem semleges magánhangzó dönt.
+    maganhangzok = [c for c in mag if c in 'aáeöőoóuúüű']
+    utolso = maganhangzok[-1] if maganhangzok else 'e'
+    vegso = next((c for c in reversed(mag) if c in _MGH), 'e')
+    vart = 'hoz' if utolso in 'aáoóuú' else 'höz' if vegso in 'öőüű' else 'hez'
+    return rag == vart
+
+
+def _ot_ragos(alak):
+    w = alak.lower().removesuffix('-é')
+    rag = w[-3:]
+    if _OT_CSALAD.get(rag) not in _OT_AKTIV:
+        return None
+    if rag in ('hoz', 'hez', 'höz') and not _ot_hoz_illeszkedik(w[:-3], rag):
+        return None
+    parok = set(_OT_NEV_MAG.get(w[:-3], ()))
+    if rag in ('nak', 'nek'):
+        parok.update(_OT_IGE_ALAK.get(w, ()))
+    jeloltek = {(lemma, tipus) for lemma, tipus in parok if
+                (tipus != 'nev' or alak[:1].isupper()) and _ot_bizonyitek(lemma, tipus, alak)}
+    if len(jeloltek) != 1:
+        return None
+    return next(iter(jeloltek))
+
+
+def to(alak):
+    """A korábbi elemzés után az igazolt ragos tőcsaládokat is vizsgálja."""
+    t = _to_alap(alak)
+    if (_VALTOZAT in ('C', 'CK') and not any(n[0] in ('K', 'X') for n in _NYOM)):
+        valtozatlan = t.lower() == alak.lower()
+        if valtozatlan:
+            uj = _ragos_nak_nek(alak)
+            if uj:
+                ertek, tipus = uj
+                _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos -nak/-nek', None))
+                return ertek
+        # A puszta helyesírási normalizálás még nem tövezés (kőedénynyel → kőedénnyel).
+        csak_normalizalt_hasonulas = (alak.lower().endswith(('al', 'el')) and
+                                     _hasonult_nevszo_mag(alak.lower()) is not None and
+                                     t.lower() == _helyesiras_csendes(alak.lower()))
+        if valtozatlan or csak_normalizalt_hasonulas:
+            uj = _ragos_ban_val(alak)
+            if uj:
+                ertek, tipus = uj
+                _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos -ban/-ben, -val/-vel', None))
+                return ertek
+    # A csak helyesírásilag változott ragos alak még nem kapott szótári tövet.
+    if (_VALTOZAT in ('C', 'CK') and not any(n[0] in ('K', 'X') for n in _NYOM)
+            and t.lower() in (alak.lower().removesuffix('-é'), _helyesiras_csendes(alak.lower().removesuffix('-é')))):
+        uj = _ot_ragos(alak)
+        if uj:
+            ertek, tipus = uj
+            _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos ötödik kör', None))
+            return ertek
+    return t
 
 
 def _to_koznev(w):
