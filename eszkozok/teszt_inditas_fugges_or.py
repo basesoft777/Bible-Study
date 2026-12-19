@@ -56,6 +56,19 @@ class InditasFugges(unittest.TestCase):
     def test_alap_nagybetu_es_ures_elosor(self):
         self.assertIsNotNone(ff.feldolgoz(be('\n  Alap: x\nFeladat')))
 
+    def test_agens_sora_es_szamozas_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP + 'F300 lapjavítás — ' + JO)))
+        self.assertIsNone(ff.feldolgoz(be(ALAP + '5. ' + JO)))
+        self.assertIsNone(ff.feldolgoz(be(ALAP + '**Függés:** main-en kell: semmi; lapot generál: nem; ütközik: nem.')))
+
+    def test_kitoltetlen_minta_deny(self):
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + ff.MINTA)))
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Függés: main-en kell: semmi; lapot generál: igen/nem; ütközik: nem.')))
+        self.assertIsNotNone(ff.feldolgoz(be(ALAP + 'Függés: main-en kell: <ág>; lapot generál: nem; ütközik: nem.')))
+
+    def test_orkesztrator_utod_cim_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP, title='Orkesztrátor · indult 2026-12-19 10:00 (előd után)')))
+
     def test_proposal_id_at(self):
         self.assertIsNone(ff.feldolgoz(be(ALAP, proposal_id='task_ab12')))
 

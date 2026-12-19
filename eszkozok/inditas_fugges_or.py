@@ -7,7 +7,7 @@ Claude Code PreToolUse-hook az `mcp__ccd_session__start_session` hívásra. Szab
 indítás előtti függés-ellenőrzés (ügynök, sor a gazda-indítóban, kapu)?” kérdésre: „Igen, készüljön”; váz: `.claude/commands/gazda-indit.md`
 5. pont; ügynök: `.claude/agents/inditas-tervezo.md`): ha a `prompt` első nem üres sora `alap:`-tal kezdődik (gazdaindítás), a promptban kell
 egy `Függés:` kezdetű sor a három taggal: `main-en kell: <érték>`, `lapot generál: igen|nem`, `ütközik: <érték>`.
-`proposal_id`-s hívás (kész javaslat indítása), nem gazdaindító prompt, `prompt` nélküli hívás és értelmezhetetlen bemenet átmegy.
+`proposal_id`-s hívás (kész javaslat indítása), az „Orkesztrátor…” című hívás (csere-utód; `MUNKAMENET.md` DT952 szerint ez is `alap:`-pal indul), nem gazdaindító prompt, `prompt` nélküli hívás és értelmezhetetlen bemenet átmegy.
 Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
 
 Kézi próba:
@@ -22,12 +22,16 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZ = 'mcp__ccd_session__start_session'
 MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
-FUGGES_SOR = re.compile(r'^\s*Függés\s*:', re.IGNORECASE)
+# a sor eleje: számozás, félkövér jel és az ügynök „<szál címe> — ” előtagja is megengedett
+FUGGES_SOR = re.compile(r'^\s*(?:\d+[.)]\s*)?[*_]*(?:[^;:\n]{0,100}?[—–-]\s*)?[*_]*Függés\s*:', re.IGNORECASE)
 TAGOK = (
-    ('main-en kell:', re.compile(r'main-en\s+kell\s*:\s*[^;\s.][^;]*', re.IGNORECASE)),
-    ('lapot generál: igen/nem', re.compile(r'lapot\s+generál\s*:\s*(igen|nem)\b', re.IGNORECASE)),
-    ('ütközik:', re.compile(r'ütközik\s*:\s*[^;\s.][^;]*', re.IGNORECASE)),
+    ('main-en kell:', re.compile(r'main-en\s+kell\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE)),
+    ('lapot generál: igen/nem', re.compile(r'lapot\s+generál\s*:\s*(igen|nem)\b(?!\s*/)', re.IGNORECASE)),
+    ('ütközik:', re.compile(r'ütközik\s*:\s*[^;\s.<][^;<>]*', re.IGNORECASE)),
 )
+
+
+CIM_KIVETEL = re.compile(r'^\s*orkesztrátor', re.IGNORECASE)  # csere-utód: nincs mit függés szerint sorrendezni
 
 
 def gazdaindito(prompt):
@@ -61,6 +65,9 @@ def feldolgoz(nyers):
             return None
         eszkoz = bemenet.get('tool_input')
         if not isinstance(eszkoz, dict) or eszkoz.get('proposal_id'):
+            return None
+        cim = eszkoz.get('title')
+        if isinstance(cim, str) and CIM_KIVETEL.match(cim):
             return None
         prompt = eszkoz.get('prompt')
         if not isinstance(prompt, str):
