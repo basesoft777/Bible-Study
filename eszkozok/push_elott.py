@@ -141,6 +141,8 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_lapgen_helyszam.py',
     'eszkozok/teszt_folt_kapu.py',
     'eszkozok/teszt_szamlalo_pontossag.py',
+    'eszkozok/teszt_bemenet_teljesseg.py',
+    'eszkozok/teszt_ures_szakasz.py',
     'eszkozok/teszt_hibaok_szamlalo.py',
     'eszkozok/teszt_d23_szamlalok.py',
     'eszkozok/teszt_folt_szamlalo.py',
@@ -184,6 +186,9 @@ DINAMIKUS_ARGUMENTUMOK = {
 EGYEZES_KIVETEL = [
     'eszkozok/ellenorzes/tanulmany_audit.py',
     'eszkozok/ellenorzes/pr_komment.py',
+    # F241 (SEMA 2.102): figyelmeztető módban, a bukó módra váltás külön döntés
+    'eszkozok/bemenet_teljesseg.py',
+    'eszkozok/ures_szakasz.py',
 ]
 # A workflow-ban kötelező, a CI-egyezést őrző lépés.
 EGYEZES_PARANCS = 'eszkozok/push_elott.py --ci-egyezes'
