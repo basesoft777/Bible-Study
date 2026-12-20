@@ -431,6 +431,10 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   5. **Kettős mérés ki:** a KI15 leletenkénti forrás-igazolása és a hibahely-újranézés csak a számláló nélküli leletekre fut (D20: a lista okforrás, nem mérce).
 - **Mi marad ellenőrizetlen** (BRIEF_SABLON „Hatókör-szűkítés”): a két lap változatlan, már kiadott része nem kerül újraolvasásra; a javítókör saját új hibáját független szem nem látja (helyette: kapuk, a visszaesés-kapu, a C5).
 - **Becslés (a tervező):** lapgen 13–23 → 4–6; Opus teljes lapolvasás 2 → 0; független kör 4–11 → 3.
+### D47 — vitalap: a vitatók leletei a szerkesztő elé, a próza elé kötve (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő: „Szerintem kell bele egy megállási pont. Ahol még egyszer rá tudok nézni. […] a vitató megállapitásait én sehol nem látom”; a KU5 előrehozására: „Igen, most”; a két kérdésre: „A határ-látogatásban”, „A végső nézésnél”). Előkészítés: tervező (Opus, xhigh). Az eset: a Zsolt 13:8 (H5315 BDB-fej, ANTROP-001), amelyet az `adat/bdb_vers_jelentes.tsv` 2026-11-10 óta `nem_letezo_vers`-nek jelöl, mégis a lapra került; hasonló a Luk 1:47 és az 1Kor 2:15 (ANTROP-001, a lelet naplóban maradt).
+- **A menet:** a vitatók (bíráló, állítás-ellenőr, ellenőr) leletei egy vitalapra kerülnek (`naplok/VITALAP_<ID>.tsv`: pont, igehely, az ügynök ítélete, az író szándéka, a szerkesztő válasza). A szerkesztő a próza előtti határ-látogatásban látja az „elveti”, „kérdés”, „nincs ilyen vers”, „hamis” sorokat; új megállás nincs. A próza utáni „hamis” javításait a végső nézés (C-v) mutatja. Gépi kötés: E55 (próza csak szándékkal és szerkesztői válasszal), az E41 bővítése, és a generált blokk `nem_letezo_vers` hivatkozása csak javítósorral.
+- **Ütemezés** (a szerkesztő: „Csak jegyezzük fel. Most ez kiadás előtt ismét viszi a keretet. És soha nem lesz kész a generátor”): a megvalósítás a KU10, a kiadás után. Ugyanígy feljegyzés a KU11 (task-tábla a dsh-agent-teams mintájára, köztes változat).
 
 ## Nyitott kérdések
 
