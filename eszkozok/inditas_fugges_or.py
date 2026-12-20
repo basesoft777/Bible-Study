@@ -8,12 +8,20 @@ indítás előtti függés-ellenőrzés (ügynök, sor a gazda-indítóban, kapu
 5. pont; ügynök: `.claude/agents/inditas-tervezo.md`): ha a `prompt` első nem üres sora `alap:`-tal kezdődik (gazdaindítás), a promptban kell
 egy `Függés:` kezdetű sor a három taggal: `main-en kell: <érték>`, `lapot generál: igen|nem`, `ütközik: <érték>`.
 `proposal_id`-s hívás (kész javaslat indítása), az „Orkesztrátor…” című hívás (csere-utód; `MUNKAMENET.md` DT952 szerint ez is `alap:`-pal indul), nem gazdaindító prompt, `prompt` nélküli hívás és értelmezhetetlen bemenet átmegy.
+Tervlépésnél (a forrás: a brief 3. pontja és az orkesztrátor terv 3.21: „a `Függés:` sor a `241 KI<n>` lépésre hivatkozzon, és a hook a
+táblából ellenőrizzen”) a sor a lépésre hivatkozik a `Függés:` jelző előtt (`241 KI3 — Függés: main-en kell: …`; minta: a `eszkozok/feladatok.py`
+`JAVASLAT_TERVSOR`-ja), és a hook az `adat/terv_lepesek.tsv`-t olvassa (split('\\t'), gh nélkül, gyors): elutasít, ha a lépés nem létezik, `kesz` /
+`elvetve` (kész lépést nem indítunk), vagy a táblai `fugg`-jában nem-`kesz` lépés áll, amely a `main-en kell:` részben nem „<lépés> kész”-ként
+szerepel (az élő PR-állapotot a `eszkozok/terv_futtat.py` adja: a „KIx kész (élő …)” alakot elfogadja). Készenléti indításnál (a prompt
+tartalmaz „Várj a kapitány jelére” sort) a függés teljesülését nem vizsgálja, a lépés létezését és nem-kész voltát igen. Hivatkozás nélküli
+`Függés:` sor a fenti szabály szerint marad (a tervlépés nem kötelező).
 Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
 
 Kézi próba:
     python eszkozok/inditas_fugges_or.py --proba "alap: a szerkesztő, 2026-12-19: „…”\nFüggés: main-en kell: semmi; lapot generál: nem; ütközik: nem."
 """
 import json
+import os
 import re
 import sys
 
@@ -21,6 +29,10 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 ESZKOZ = 'mcp__ccd_session__start_session'
+TERVSOR = re.compile(r'(?<![\w])#?(\d{2,4})\s+([A-Z]{1,3}\d+[a-z]?)(?![\w])')   # mint a feladatok.py JAVASLAT_TERVSOR-ja
+TABLA = ('adat', 'terv_lepesek.tsv')
+KESZENLET = 'Várj a kapitány jelére'
+GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
 # a `Függés:` jelzőtől a sor végéig tart a tartalom; a sor előtagja (számozás, felsorolásjel, backtick, „<szál> — ”) tetszőleges
 # csak az a sor számít `Függés:` sornak, ahol a jelzőt (nagy F-fel) rögtön a `main-en kell` tag követi; a prózában említett „Függés:” szó nem
@@ -55,6 +67,56 @@ def sor_hianyzo(tartalom):
 CIM_KIVETEL = re.compile(r'^\s*orkesztrátor', re.IGNORECASE)  # csere-utód: nincs mit függés szerint sorrendezni
 
 
+def tabla_sorok(gyoker):
+    """{(szal, lepes): {oszlop: érték}} az adat/terv_lepesek.tsv-ből (split('\\t'), fejléc szerint); None, ha nincs olvasható tábla."""
+    ut = os.path.join(gyoker, *TABLA)
+    try:
+        with open(ut, encoding='utf-8', newline='') as f:
+            sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    except OSError:
+        return None
+    if not sorok:
+        return None
+    fej = sorok[0].split('\t')
+    if 'szal' not in fej or 'lepes' not in fej or 'allapot' not in fej:
+        return None
+    ki = {}
+    for x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(fej) - len(m))
+        d = {k: v.strip() for k, v in zip(fej, m)}
+        ki[(d['szal'], d['lepes'])] = d
+    return ki
+
+
+def terv_hiba(elotag, tartalom, tabla, keszenlet):
+    """A tervlépésre hivatkozó `Függés:` sor táblai vizsgálata: a hiba szövege vagy None."""
+    ms = TERVSOR.findall(elotag)
+    if not ms:
+        return None
+    szal, lepes = ms[-1]
+    sor = tabla.get((szal, lepes))
+    if sor is None:
+        return 'a `Függés:` sor által hivatkozott lépés (%s %s) nem létezik az adat/terv_lepesek.tsv-ben' % (szal, lepes)
+    if sor['allapot'] in ('kesz', 'elvetve'):
+        return 'a hivatkozott lépés (%s %s) a táblában `%s`: kész vagy elvetett lépést nem indítunk' % (szal, lepes, sor['allapot'])
+    if keszenlet:
+        return None
+    m = TAGOK[0][1].search(tartalom)
+    ertek = m.group(1) if m else ''
+    hianyzo = []
+    for f in [x.strip() for x in sor.get('fugg', '').split(',') if x.strip()]:
+        t = tabla.get((szal, f))
+        if t is not None and t['allapot'] == 'kesz':
+            continue
+        if not re.search(r'(?<![\w])%s\s+kész\b' % re.escape(f), ertek):
+            hianyzo.append(f)
+    if hianyzo:
+        return ('a hivatkozott lépés (%s %s) táblai függése nem teljesült: %s (a `main-en kell:` részben „<lépés> kész” kell; '
+                'élő állapot: python eszkozok/terv_futtat.py szabad)' % (szal, lepes, ', '.join(hianyzo)))
+    return None
+
+
 def gazdaindito(prompt):
     for sor in prompt.splitlines():
         if sor.strip():
@@ -62,11 +124,12 @@ def gazdaindito(prompt):
     return False
 
 
-def vizsgal(prompt):
+def vizsgal(prompt, gyoker=None):
     """None, ha rendben; egyébként a magyar elutasító üzenet."""
     if not gazdaindito(prompt):
         return None
-    sorok = [s[m.end():] for s in prompt.splitlines() for m in [FUGGES_JELZO.search(s)] if m]
+    talalatok = [(s[:m.start()], s[m.end():]) for s in prompt.splitlines() for m in [FUGGES_JELZO.search(s)] if m]
+    sorok = [t for _, t in talalatok]
     if not sorok:
         hiba = 'hiányzik a `Függés:` sor'
     else:
@@ -75,6 +138,15 @@ def vizsgal(prompt):
         for t in sorok:
             hianyzo += [n for n in sor_hianyzo(t) if n not in hianyzo]
         if not hianyzo:
+            tabla = None
+            if any(TERVSOR.search(e) for e, _ in talalatok):
+                tabla = tabla_sorok(gyoker or GYOKER)
+            if tabla is None:
+                return None
+            for e, t in talalatok:
+                th = terv_hiba(e, t, tabla, KESZENLET in prompt)
+                if th:
+                    return 'A gazdaindító prompt nem felel meg a szabálynak (eszkozok/inditas_fugges_or.py, terv-ellenőrzés): %s.' % th
             return None
         hiba = 'a `Függés:` sorból hiányzik vagy kitöltetlen: %s' % ', '.join(hianyzo)
     return ('A gazdaindító prompt nem felel meg a szabálynak (.claude/commands/gazda-indit.md 5. pont): %s. '

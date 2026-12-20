@@ -3,8 +3,10 @@
 """teszt_inditas_fugges_or.py -- az inditas_fugges_or.py egységtesztje. Futtatás: python eszkozok/teszt_inditas_fugges_or.py"""
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -116,6 +118,61 @@ class InditasFugges(unittest.TestCase):
         r = subprocess.run([sys.executable, ut], input=b'nem json', capture_output=True)
         self.assertEqual((r.returncode, r.stdout), (0, b''))
 
+
+class TervSorTabla(unittest.TestCase):
+    """A tervlépésre hivatkozó `Függés:` sor ellenőrzése az adat/terv_lepesek.tsv-ből (a brief 3. pontja, terv 3.21)."""
+    FEJ = 'szal\tlepes\tleiras\tallapot\thivatkozas\tsorrend\tfugg\tkesz_merce\tszerep\n'
+
+    def setUp(self):
+        self.g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.g, True)
+        os.makedirs(os.path.join(self.g, 'adat'))
+        sorok = ['241\tKI1\tx\tkesz\tPR #1\t\t\tm\tgazda', '241\tKI2\tx\tnyitott\t\t\tKI1\tm\tgazda',
+                 '241\tKI3\tx\tnyitott\t\t\tKI1,KI2\tm\tgazda', '241\tKI4\tx\telvetve\tDT1001\t\t\tm\tgazda']
+        with open(os.path.join(self.g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# t\n' + self.FEJ + '\n'.join(sorok) + '\n')
+
+    def prompt(self, lepes, main_en='semmi'):
+        return ALAP + '241 %s — Függés: main-en kell: %s; lapot generál: nem; ütközik: nem.\n' % (lepes, main_en)
+
+    def test_jo(self):
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2', 'KI1 kész (PR #1 MERGED)'), self.g))
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2', 'semmi'), self.g))   # KI1 a táblában kész
+        self.assertIsNone(ff.vizsgal(self.prompt('KI3', 'KI2 kész (élő: PR #2 MERGED)'), self.g))
+
+    def test_nem_letezo_lepes(self):
+        self.assertIn('nem létezik', ff.vizsgal(self.prompt('KI9'), self.g))
+
+    def test_kesz_vagy_elvetett_lepes(self):
+        self.assertIn('kész vagy elvetett', ff.vizsgal(self.prompt('KI1'), self.g))
+        self.assertIn('kész vagy elvetett', ff.vizsgal(self.prompt('KI4'), self.g))
+
+    def test_nem_teljesult_fuggés(self):
+        u = ff.vizsgal(self.prompt('KI3', 'KI1 kész'), self.g)
+        self.assertIn('nem teljesült: KI2', u)
+        u = ff.vizsgal(self.prompt('KI3', 'KI2 vár (KI1)'), self.g)
+        self.assertIn('nem teljesült: KI2', u)
+
+    def test_hivatkozas_nelkuli_sor_marad(self):
+        self.assertIsNone(ff.vizsgal(ALAP + JO, self.g))
+
+    def test_keszenleti_inditas_nem_vizsgalja_a_fuggest(self):
+        p = self.prompt('KI3', 'KI2 fut (PR #2)') + 'Várj a kapitány jelére; addig csak olvasol.\n'
+        self.assertIsNone(ff.vizsgal(p, self.g))
+        self.assertIn('nem létezik', ff.vizsgal(p.replace('KI3', 'KI9'), self.g))
+        self.assertIn('kész vagy elvetett', ff.vizsgal(p.replace('KI3', 'KI1'), self.g))
+
+    def test_nincs_tabla_atmegy(self):
+        self.assertIsNone(ff.vizsgal(self.prompt('KI9'), tempfile.mkdtemp()))
+
+    def test_a_valodi_tabla_es_a_futtato_kimenete(self):
+        import terv_futtat as T
+        f = T.Futtato(ff.GYOKER, '241', offline=True)
+        f.szamol_mind()
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', __import__('datetime').datetime(2026, 12, 19, 12, 0), None)
+        for x in mezok:
+            if x['mezok']:
+                self.assertIsNone(ff.vizsgal(x['mezok']['prompt']), x['lepes'])
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,716 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+terv_futtat.py -- az `adat/terv_lepesek.tsv` feladatgráfjának futtatója: élő állapot és a szabad lépés indító mezői.
+
+A szerkesztő, 2026-12-19, D40 („Kevesebb improvizáció. hasonló kellene mint a deepseek harness agent teams”), és a
+„A KI0 a tervtáblát feladatgráfként, futtatóval együtt építse meg?” kérdésre: „Igen, futtatóval”.
+
+A szabad lépést és az indító mezőket ez a szkript számolja (`.claude/commands/terv-futtat.md`); az élő állapot a PR-ból
+és az ágból jön, nem kézi mezőből. A szkript sessiont nem indít, a táblához nem ír.
+
+Használat:
+    python eszkozok/terv_futtat.py allapot [<szál>] [--mind] [--offline] [--json]
+    python eszkozok/terv_futtat.py szabad  [<szál>] [--cimzett <session-id>] [--offline] [--json]
+
+A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora (több: felsorolás, kilépés 2).
+
+Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
+Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
+`szabad`-ként soha. A függésszámításban minden sor látszik.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TABLA = 'adat/terv_lepesek.tsv'
+OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg', 'kesz_merce', 'szerep')
+
+# Szálanként konstans: a szerkesztő jóváhagyása és a terv fájlja (új szál: új sor, a szerkesztő szavával).
+SZALAK = {
+    '241': {
+        'idezet': 'a szerkesztő, 2026-12-19: „Igen, elfogadom” (a kiadásig vezető terv, naplok/F241_IRANYITAS.md D40)',
+        'terv': 'naplok/F241_KIADASI_TERV_2026-12-19.md',
+    },
+}
+
+# a modell_szerepek.json `ajanlott` családneve -> a start_session `model` mezőjének teljes neve
+MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
+EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
+
+KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
+KESZENLET_MAX_FUGG = 2   # a következő legfeljebb 2 merge után szabaddá váló lépés
+ELETKOR_ORA = 24   # `fut` csak élő munka: a nyitott PR utolsó commitja / az ág utolsó commitja ennél frissebb; régebbi: `áll`
+PR_MINTA = re.compile(r'PR\s*#(\d+)')
+AG_MINTA = re.compile(r'ág\s+(claude/[\w./-]+)')
+CSOPORT_MINTA = re.compile(r'ütközési csoport:\s*([A-Za-z0-9]+)')
+LAPGEN_MINTA = re.compile(r'lapgen:\s*igen')
+
+
+class TablaHiba(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------
+# Külső réteg (cserélhető a tesztben): gh és git
+# ---------------------------------------------------------------------------
+def _futtat(args, cwd, idokorlat=30):
+    """(kilépési kód, stdout szövege) vagy None, ha a hívás nem sikerült; a kimenet bájtként, utf-8-ként dekódolva."""
+    try:
+        p = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=idokorlat)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return p.returncode, p.stdout.decode('utf-8', errors='replace')
+
+
+def gh_pr_allapot(szam, gyoker=GYOKER):
+    """{'state', 'mergedAt', 'commits', 'updatedAt'} vagy None (a hívás hibázott)."""
+    r = _futtat(['gh', 'pr', 'view', str(szam), '--json', 'state,mergedAt,commits,updatedAt'], gyoker)
+    if r is None or r[0] != 0:
+        return None
+    try:
+        adat = json.loads(r[1])
+    except ValueError:
+        return None
+    return adat if isinstance(adat, dict) else None
+
+
+def gh_beolvadt_prok(ag, gyoker=GYOKER):
+    """Az ág fejű, beolvadt PR-ok [{'number', 'headRefOid'}] listája; None, ha a hívás hibázott."""
+    r = _futtat(['gh', 'pr', 'list', '--head', ag, '--state', 'merged', '--json', 'number,headRefOid'], gyoker)
+    if r is None or r[0] != 0:
+        return None
+    try:
+        return [{'number': int(x['number']), 'headRefOid': x.get('headRefOid') or ''} for x in json.loads(r[1])]
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def ag_info(ag, gyoker=GYOKER):
+    """{'van', 'pusholt', 'utolso', 'beolvadt', 'fej'}; None, ha a vizsgálat nem sikerült."""
+    for ref, pusholt in (('refs/remotes/origin/%s' % ag, True), ('refs/heads/%s' % ag, False)):
+        v = _futtat(['git', 'rev-parse', '--verify', '-q', ref], gyoker)
+        if v is None:
+            return None
+        if v[0] != 0:
+            continue
+        fejsha = _futtat(['git', 'rev-parse', ref], gyoker)
+        fej_ = fejsha[1].strip() if fejsha and fejsha[0] == 0 else None
+        t = _futtat(['git', 'log', '-1', '--format=%cI', ref], gyoker)
+        utolso = _ido(t[1].strip()) if t and t[0] == 0 else None
+        o = _futtat(['git', 'merge-base', '--is-ancestor', ref, 'origin/main'], gyoker)
+        beolvadt = None if o is None or o[0] not in (0, 1) else o[0] == 0
+        if beolvadt:
+            # álpozitív ellen: a friss, commit nélküli ág feje a main első-szülő láncán áll; a PR-merge-dzsel beolvadté nem
+            # (az a merge-commit második szülője)
+            fej = _futtat(['git', 'rev-parse', ref], gyoker)
+            lanc = _futtat(['git', 'rev-list', '--first-parent', 'origin/main'], gyoker)
+            if fej is None or lanc is None or fej[0] != 0 or lanc[0] != 0:
+                beolvadt = None
+            elif fej[1].strip() in lanc[1].split():
+                beolvadt = False
+        return {'van': True, 'pusholt': pusholt, 'utolso': utolso, 'beolvadt': beolvadt, 'fej': fej_}
+    return {'van': False, 'pusholt': False, 'utolso': None, 'beolvadt': None, 'fej': None}
+
+
+def _ido(szoveg):
+    try:
+        d = datetime.datetime.fromisoformat((szoveg or '').replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=datetime.timezone.utc)
+
+
+def fetch_origin(gyoker=GYOKER):
+    r = _futtat(['git', 'fetch', '-q', 'origin'], gyoker, idokorlat=120)
+    return r is not None and r[0] == 0
+
+
+def main_hash(gyoker=GYOKER):
+    r = _futtat(['git', 'rev-parse', '--short', 'origin/main'], gyoker)
+    return r[1].strip() if r and r[0] == 0 and r[1].strip() else None
+
+
+# ---------------------------------------------------------------------------
+# Tábla és szerepek
+# ---------------------------------------------------------------------------
+def tabla_olvas(gyoker):
+    """[{oszlop: érték}] fejléc szerint; split('\\t'), nem csv. TablaHiba a hibás táblára."""
+    ut = os.path.join(gyoker, *TABLA.split('/'))
+    if not os.path.isfile(ut):
+        raise TablaHiba('hiányzik a tábla: %s' % TABLA)
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    if not sorok or tuple(sorok[0].split('\t')) != OSZLOPOK:
+        raise TablaHiba('a %s fejléce eltér a várttól: %s' % (TABLA, ', '.join(OSZLOPOK)))
+    ki = []
+    for x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(OSZLOPOK) - len(m))
+        ki.append({k: v.strip() for k, v in zip(OSZLOPOK, m)})
+    return ki
+
+
+def nyitott_szalak(gyoker):
+    """A szálak (rendezve), amelyeknek van nem kész, nem elvetett sora nem üres `szerep`-pel (a táblai állapot szerint)."""
+    return sorted({s['szal'] for s in tabla_olvas(gyoker) if s['szerep'] and s['allapot'] not in ('kesz', 'elvetve')})
+
+
+def szerepek_olvas(gyoker):
+    ut = os.path.join(gyoker, 'eszkozok', 'modell_szerepek.json')
+    try:
+        with open(ut, encoding='utf-8') as f:
+            return json.load(f).get('szerepek', [])
+    except (OSError, ValueError):
+        return []
+
+
+SZERZODES_TABLA = 'adat/szerep_szerzodesek.tsv'
+SZERZODES_OSZLOPOK = ('szerep', 'modell', 'effort', 'bemenet', 'kimenet', 'tilos', 'jelent', 'hivatkozas')
+
+
+def szerzodesek_olvas(gyoker):
+    """({szerepnév: sor}, a közös `*` sor); hiányzó fájl: ({}, None). TablaHiba a hibás fejlécre. split('\t'), nem csv."""
+    ut = os.path.join(gyoker, *SZERZODES_TABLA.split('/'))
+    if not os.path.isfile(ut):
+        return {}, None
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    if not sorok or tuple(sorok[0].split('\t')) != SZERZODES_OSZLOPOK:
+        raise TablaHiba('a %s fejléce eltér a várttól: %s' % (SZERZODES_TABLA, ', '.join(SZERZODES_OSZLOPOK)))
+    ki = {}
+    for x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(SZERZODES_OSZLOPOK) - len(m))
+        sor_ = {k: v.strip() for k, v in zip(SZERZODES_OSZLOPOK, m)}
+        ki[sor_['szerep']] = sor_
+    kozos = ki.pop('*', None)
+    return ki, kozos
+
+
+def szerzodes_a_szerephez(szerep, szerzodesek, szerepek):
+    """A tervtábla `szerep` értékéhez tartozó szerződéssor: névegyezés, különben a `modell_szerepek.json` kulcsszavain át."""
+    if szerep in szerzodesek:
+        return szerzodesek[szerep]
+    sz = szerep_sor(szerep, szerepek)
+    if sz is None:
+        return None
+    for nev, sor_ in szerzodesek.items():
+        if any(szerep_sor(w, szerepek) is sz for w in nev.split()):
+            return sor_
+    return None
+
+
+def elso_szo(ertek):
+    """A mező első szava kisbetűvel: `opus, codex` -> `opus`; `medium (tervező lépésnél high)` -> `medium`."""
+    m = re.match(r'[\w-]+', (ertek or '').strip().lower())
+    return m.group(0) if m else ''
+
+
+def szerzodes_elteresek(szerzodesek, szerepek, csak=None):
+    """Figyelmeztetések: a szerződés `modell`-je eltér a `modell_szerepek.json` `ajanlott[0]`-jától (a json az egyetlen hely), vagy az
+    `effort` a json `effort_min`-je alatt van (a futtató a magasabbat írja ki)."""
+    ki = []
+    for nev, sor_ in sorted(szerzodesek.items()):
+        if csak is not None and nev not in csak:
+            continue
+        sz = szerep_sor(nev, szerepek) or next((x for x in (szerep_sor(w, szerepek) for w in nev.split()) if x), None)
+        if not sz:
+            continue
+        modell = elso_szo(sor_['modell'])
+        if modell and modell != sz.get('ajanlott', [''])[0]:
+            ki.append('a(z) %s szerződés modellje (%s) eltér a modell_szerepek.json-tól (%s)' % (nev, modell, sz['ajanlott'][0]))
+        minimum, ef = sz.get('effort_min'), elso_szo(sor_['effort'])
+        if minimum in EFFORT_SORREND and ef in EFFORT_SORREND and EFFORT_SORREND.index(ef) < EFFORT_SORREND.index(minimum):
+            ki.append('a(z) %s szerződés effortja (%s) a modell_szerepek.json effort_min-je (%s) alatt van: a %s érvényes' % (nev, ef, minimum, minimum))
+    return ki
+
+
+def szerzodes_sorok(szerep, szerz, kozos):
+    """A prompt `Szerződés (<szerep>):` blokkja (a `/gazda-indit` Feladat-sora után); üres lista, ha nincs szerződés."""
+    if not szerz:
+        return []
+    ki = ['Szerződés (%s):' % szerep]
+    for cimke, kulcs in (('Bemenet', 'bemenet'), ('Kimenet (kész)', 'kimenet'), ('Tilos', 'tilos'), ('Jelent', 'jelent'), ('Hivatkozás', 'hivatkozas')):
+        if szerz.get(kulcs):
+            ki.append('- %s: %s' % (cimke, szerz[kulcs]))
+    if kozos and kozos.get('kimenet'):
+        ki.append('- Közös: %s' % re.sub(r'^közös:\s*', '', kozos['kimenet']))
+    return ki
+
+
+def szerep_sor(szerep, szerepek):
+    """A `modell_szerepek.json` sora a tábla `szerep` mezőjére (kulcsszó-egyezés); None, ha nincs."""
+    for sz in szerepek:
+        if szerep.lower() in [k.lower() for k in sz.get('kulcsszavak', [])]:
+            return sz
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Állapotszámítás
+# ---------------------------------------------------------------------------
+class Futtato:
+    def __init__(self, gyoker, szal, offline=False, gh=None, ag=None, ghlista=None, most=None):
+        self.gyoker = gyoker
+        self.szal = szal
+        self.offline = offline
+        self._gh = gh or (lambda n: gh_pr_allapot(n, gyoker))
+        self._ag = ag or (lambda a: ag_info(a, gyoker))
+        self._ghlista = ghlista or (lambda a: gh_beolvadt_prok(a, gyoker))
+        self.most = most or datetime.datetime.now(datetime.timezone.utc)
+        self._lista_gyorsitotar = {}
+        self.figyelmeztetesek = []
+        if offline:
+            self.figyelmeztetesek.append('offline mód: a PR- és ágállapot ismeretlen, a lépések a táblai állapot szerint számítanak')
+        self._pr_gyorsitotar = {}
+        self._ag_gyorsitotar = {}
+        self._allapot = {}
+        sorok = tabla_olvas(gyoker)
+        self.sorok = [s for s in sorok if s['szal'] == szal]
+        if not self.sorok:
+            raise TablaHiba('a(z) %s szálnak nincs sora a %s-ben' % (szal, TABLA))
+        self.sor_szerint = {s['lepes']: s for s in self.sorok}
+
+    # --- élő lekérdezések (egyszer lépésenként / PR-onként) ---
+    def pr(self, szam):
+        if self.offline:
+            return None
+        if szam not in self._pr_gyorsitotar:
+            adat = self._gh(szam)
+            if adat is None:
+                self.figyelmeztetesek.append('a gh-hívás hibázott a PR #%s-nél: az állapota ismeretlen' % szam)
+            self._pr_gyorsitotar[szam] = adat
+        return self._pr_gyorsitotar[szam]
+
+    def ag(self, nev):
+        if self.offline:
+            return None
+        if nev not in self._ag_gyorsitotar:
+            v = self._ag(nev)   # ag_info szótár vagy None
+            if v is None:
+                self.figyelmeztetesek.append('az ág (%s) vizsgálata nem sikerült: az állapota ismeretlen' % nev)
+            self._ag_gyorsitotar[nev] = v
+        return self._ag_gyorsitotar[nev]
+
+    def beolvadt_prok(self, nev):
+        if self.offline:
+            return None
+        if nev not in self._lista_gyorsitotar:
+            v = self._ghlista(nev)
+            if v is None:
+                self.figyelmeztetesek.append('a gh pr list hibázott az ágnál (%s): a beolvadása PR-ból ismeretlen' % nev)
+            self._lista_gyorsitotar[nev] = v
+        return self._lista_gyorsitotar[nev]
+
+    def friss(self, ido):
+        """True, ha az idő ELETKOR_ORA-n belüli (ismeretlen idő: friss, mert nem állíthatjuk, hogy áll)."""
+        return ido is None or (self.most - ido) <= datetime.timedelta(hours=ELETKOR_ORA)
+
+    def _pr_utolso_commit(self, adat):
+        commitok = adat.get('commits') or []
+        ido = _ido(commitok[-1].get('committedDate')) if commitok else None
+        return ido or _ido(adat.get('updatedAt'))
+
+    def _ismeretlen(self, prs, ag_nev):
+        if self.offline:
+            ok = 'offline'
+        else:
+            ok = 'gh-hiba' if prs else 'git/gh-hiba'
+        mit = ', '.join('PR #%s' % n for n in prs) if prs else 'ág %s' % ag_nev
+        return {'kod': 'ismeretlen', 'szoveg': 'ismeretlen (%s: %s)' % (ok, mit), 'reszlet': mit}
+
+    def _ag_munka(self, ag_nev, info, megjegyzes=''):
+        kod = 'fut' if self.friss(info.get('utolso')) else 'all'
+        return {'kod': kod, 'szoveg': '%s (ág %s%s)' % ('fut' if kod == 'fut' else 'áll', ag_nev, megjegyzes), 'reszlet': 'ág %s' % ag_nev}
+
+    def elo(self, prs, ag_nev):
+        """Az élő munka: None, vagy {'kod': kesz|fut|all|lezart|ismeretlen, 'szoveg', 'reszlet'}.
+        Ismeretlen (offline, gh/git hiba): a lépés nem lehet szabad."""
+        if prs:
+            adatok = [(n, self.pr(n)) for n in prs]
+            if any(a is None for _, a in adatok):
+                return self._ismeretlen(prs, None)
+            nyitott = [(n, a) for n, a in adatok if a.get('state') == 'OPEN']
+            if nyitott:
+                r = ', '.join('PR #%s' % n for n, _ in nyitott)
+                frissek = [self._pr_utolso_commit(a) for _, a in nyitott]
+                kod = 'fut' if any(self.friss(i) for i in frissek) else 'all'
+                return {'kod': kod, 'szoveg': '%s (%s)' % ('fut' if kod == 'fut' else 'áll', r), 'reszlet': r}
+            beolvadt = [n for n, a in adatok if a.get('state') == 'MERGED']
+            if beolvadt:   # a merge nélkül lezárt PR nem tartja vissza: legalább egy MERGED, és nincs nyitott
+                r = ', '.join('PR #%s MERGED' % n for n in beolvadt)
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            lezart = [n for n, a in adatok if a.get('state') == 'CLOSED']
+            if lezart:
+                r = ', '.join('PR #%s lezárva merge nélkül' % n for n in lezart)
+                return {'kod': 'lezart', 'szoveg': 'vár (%s)' % r, 'reszlet': r}
+            return None
+        if ag_nev:
+            lista = self.beolvadt_prok(ag_nev)   # [{'number', 'headRefOid'}] vagy None
+            info = self.ag(ag_nev)
+            if info is not None and info.get('van') and info.get('beolvadt'):
+                r = 'ág %s beolvadt az origin/main-be' % ag_nev
+                return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+            if lista:
+                r = ', '.join('PR #%s MERGED' % d['number'] for d in lista)
+                if info is None:
+                    return self._ismeretlen(None, ag_nev)
+                if not info.get('van'):
+                    return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+                oidek = {d['headRefOid'] for d in lista if d.get('headRefOid')}
+                fej = info.get('fej')
+                if fej is None or not oidek or fej in oidek:
+                    return {'kod': 'kesz', 'szoveg': 'kész (élő: %s)' % r, 'reszlet': r}
+                return self._ag_munka(ag_nev, info, ', a %s után újabb, be nem olvadt commit' % r)
+            if lista is None or info is None:
+                return self._ismeretlen(None, ag_nev)
+            if info.get('van'):
+                return self._ag_munka(ag_nev, info)
+        return None
+
+    # --- egy lépés állapota ---
+    def allapot(self, lepes, verem=()):
+        if lepes in self._allapot:
+            return self._allapot[lepes]
+        s = self.sor_szerint[lepes]
+        ki = self._szamol(s, verem + (lepes,))
+        self._allapot[lepes] = ki
+        return ki
+
+    def _szamol(self, s, verem):
+        lepes = s['lepes']
+
+        def ered(kod, szoveg, reszlet=''):
+            return {'kod': kod, 'szoveg': szoveg, 'reszlet': reszlet}
+
+        prs = PR_MINTA.findall(s['hivatkozas'])
+        if s['allapot'] == 'kesz':
+            return ered('kesz', 'kész', ', '.join('PR #%s' % n for n in prs) or 'tábla')
+        if s['allapot'] == 'elvetve':
+            return ered('elvetve', 'elvetve', 'tábla')
+        m = AG_MINTA.search(s['hivatkozas'])
+        elo = self.elo(prs, m.group(1).rstrip('.') if (m and not prs) else None)
+        # 1. táblai / élő kész
+        if elo and elo['kod'] == 'kesz':
+            return ered('kesz', elo['szoveg'], elo['reszlet'])
+        # 2. függés: a hiányzó előfeltétel vár-t ad, a PR/ág csak megjegyzés
+        hianyzo = []
+        for f in [x.strip() for x in s['fugg'].split(',') if x.strip()]:
+            if f in verem or f not in self.sor_szerint:
+                hianyzo.append(f)   # kör vagy nem létező: nem teljesült (az E45 HIBA)
+            elif self.allapot(f, verem)['kod'] != 'kesz':
+                hianyzo.append(f)
+        if hianyzo:
+            jegyzet = ''
+            if elo and elo['kod'] in ('fut', 'all'):
+                jegyzet = ' — %s%s' % (elo['reszlet'], ' nyitott' if elo['reszlet'].startswith('PR') else '')
+            elif elo and elo['kod'] == 'lezart':
+                jegyzet = ' — %s' % elo['reszlet']
+            return ered('var', 'vár (%s)%s' % (', '.join(hianyzo), jegyzet), ', '.join(hianyzo))
+        # 3. fut / áll / lezárt PR
+        if elo:
+            return ered(elo['kod'] if elo['kod'] != 'lezart' else 'var', elo['szoveg'], elo['reszlet'])   # fut / áll / vár / ismeretlen
+        if s['szerep'] == 'szerkesztő':
+            return ered('szerkeszto', 'szerkesztői döntésre vár')
+        return ered('szabad', 'szabad')
+
+    def szamol_mind(self):
+        """Minden lépés állapota előre (a gh/git-figyelmeztetések a kimenet elejére kerülnek)."""
+        for s in self.sorok:
+            self.allapot(s['lepes'])
+
+    # --- nézetek ---
+    def lathato(self, mind=False):
+        return [s for s in self.sorok if mind or s['szerep']]
+
+    def keszenleti(self):
+        """Azok a (gazda/kódoló stb.) lépések, amelyeknek legfeljebb KESZENLET_MAX_FUGG nem kész függése van, és mind `fut` állapotú."""
+        ki = []
+        for s in self.lathato():
+            if self.allapot(s['lepes'])['kod'] != 'var' or s['szerep'] in ('szerkesztő', 'orkesztrátor'):
+                continue
+            nemkesz = [x.strip() for x in s['fugg'].split(',') if x.strip() and self.allapot(x.strip())['kod'] != 'kesz']
+            if nemkesz and len(nemkesz) <= KESZENLET_MAX_FUGG and all(self.allapot(x)['kod'] == 'fut' for x in nemkesz):
+                ki.append(s)
+        return ki
+
+    def fugg_szoveg(self, s):
+        elemek = []
+        for f in [x.strip() for x in s['fugg'].split(',') if x.strip()]:
+            if f in self.sor_szerint:
+                a = self.allapot(f)
+                if a['kod'] == 'kesz':
+                    elemek.append('%s kész (%s)' % (f, _tisztit(a['reszlet'])) if a['reszlet'] else '%s kész' % f)
+                else:
+                    elemek.append('%s %s' % (f, _tisztit(a['szoveg'])))
+            else:
+                elemek.append('%s (nem létező)' % f)
+        return ', '.join(elemek) or 'semmi'
+
+    def utkozik_szoveg(self, s):
+        m = CSOPORT_MINTA.search(s['kesz_merce'])
+        if not m:
+            return 'nem'
+        csoport = m.group(1)
+        elemek = []
+        for t in self.sorok:
+            if t is s or t['lepes'] == s['lepes']:
+                continue
+            tm = CSOPORT_MINTA.search(t['kesz_merce'])
+            if not tm or tm.group(1) != csoport:
+                continue
+            a = self.allapot(t['lepes'])
+            if a['kod'] in ('kesz', 'elvetve'):
+                continue
+            nev = {'ismeretlen': 'ismeretlen', 'fut': 'fut', 'all': 'áll', 'var': 'vár', 'szabad': 'szabad', 'szerkeszto': 'szerkesztői döntésre vár'}[a['kod']]
+            elemek.append('%s (%s%s)' % (t['lepes'], nev, ', ' + _tisztit(a['reszlet']) if a['kod'] in ('fut', 'all') and a['reszlet'] else ''))
+        return '%s-csoport: %s' % (csoport, ', '.join(elemek)) if elemek else 'nem'
+
+
+def _tisztit(szoveg):
+    """A Függés-sor tag-regexei miatt: nincs benne `;`, `<`, `>`."""
+    return szoveg.replace(';', ',').replace('<', '').replace('>', '')
+
+
+def elso_mondat(szoveg, max_hossz=120):
+    """Az első mondat; mondatvég: `. ` (ha nem számjegy áll előtte), `!`, `?`; ha nincs max_hossz-on belül, szóhatáron vág „…”-lal."""
+    m = re.search(r'(?:(?<!\d)\.|[!?])(\s|$)', szoveg)
+    s = szoveg[:m.start() + 1] if m else szoveg
+    s = s.replace('|', '/')
+    if len(s) <= max_hossz:
+        return s
+    vagott = s[:max_hossz - 1]
+    if ' ' in vagott:
+        vagott = vagott.rsplit(' ', 1)[0]
+    return vagott.rstrip(' ,;:') + '…'
+
+
+# ---------------------------------------------------------------------------
+# Indító mezők
+# ---------------------------------------------------------------------------
+def effort_szamol(s, szerep_sor_, szerzodes=None):
+    effort = 'high' if 'C5-előkészítő' in s['kesz_merce'] else 'medium'
+    szerz = elso_szo((szerzodes or {}).get('effort'))
+    if szerz in EFFORT_SORREND and EFFORT_SORREND.index(szerz) > EFFORT_SORREND.index(effort):
+        effort = szerz
+    minimum = (szerep_sor_ or {}).get('effort_min')
+    if minimum in EFFORT_SORREND and EFFORT_SORREND.index(minimum) > EFFORT_SORREND.index(effort):
+        effort = minimum
+    return effort
+
+
+def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, keszenlet=False):
+    """A start_session mezői szótárban (orkesztrátor/szerkesztő szerepre nincs: azokat a hívó külön kezeli)."""
+    szal, lepes, szerep = s['szal'], s['lepes'], s['szerep']
+    konst = SZALAK[szal]
+    sz = szerep_sor(szerep, szerepek)
+    csalad = (sz or {}).get('ajanlott', ['opus'])[0]
+    model = MODELL_NEVEK.get(csalad, csalad)
+    szerz = szerzodes_a_szerephez(szerep, szerzodesek or {}, szerepek)
+    effort = effort_szamol(s, sz, szerz)
+    cim = '%s (%s %s) · indult %s' % (szerep[:1].upper() + szerep[1:], szal, lepes, most.strftime('%Y-%m-%d %H:%M'))
+    m = AG_MINTA.search(s['hivatkozas'])
+    info = f.ag(m.group(1).rstrip('.')) if m else None
+    if m and not (info is not None and info.get('van') is False):
+        nev = m.group(1).rstrip('.')
+        munkafa = 'meglévő ág %s; a worktree-t a git worktree list mutatja; a fő munkafában nem szerkesztesz.' % nev
+    else:
+        ag_ = m.group(1).rstrip('.') if m else 'claude/f%s-%s' % (szal, lepes.lower())   # nem létező ág: az új-worktree alak ezzel az ágnévvel
+        slug = ag_.rsplit('/', 1)[-1]
+        munkafa = ('új worktree a D: alatt, origin/main-ről: git worktree add -b %s "D:\\Claude\\Bible-Study\\%s" origin/main; '
+                   'a fő munkafában nem szerkesztesz.' % (ag_, slug))
+    lapgen = 'igen' if LAPGEN_MINTA.search(s['kesz_merce']) else 'nem'
+    leiras = s['leiras'] if s['leiras'][-1:] in '.!?…' else s['leiras'] + '.'
+    sorok = [
+        'alap: %s; a lépés: %s %s (%s).' % (konst['idezet'], szal, lepes, TABLA),
+        'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (szerep, model),
+        'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s. Az üzenet alakja: MUNKAMENET.md „Alágens-brief, visszajelzés és üzenet az '
+        'orkesztrátornak”; a tartalmi kérdés az indítóé.' % cimzett,
+        'Munkafa: %s' % munkafa,
+        '%s %s — Függés: main-en kell: %s; lapot generál: %s; ütközik: %s.' % (szal, lepes, f.fugg_szoveg(s), lapgen, f.utkozik_szoveg(s)),
+        'Feladat: %s Kész-mérce: %s. Bemenet és részletek: %s, „%s” pont.' % (leiras, s['kesz_merce'].rstrip('.'), konst['terv'], lepes),
+    ]
+    sorok += szerzodes_sorok(szerep, szerz, kozos)
+    sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.): '
+                 'dokumentum/konfiguráció → csak CI és gépi kapuk; adat → Sonnet-ellenőr mintával (kb. 20 sor és a forrás); '
+                 'kód, kapu, generátor → Opus-ellenőr (fuggetlen-ellenor, model: opus) a diffre és konkrét kérdésekre; vegyes diffnél a szigorúbb; '
+                 'ELTÉRÉS-nél javítókör, a körkorlát az /elteres K-szabálya.')
+    if 'hibaokok' in s['kesz_merce']:
+        sorok.append('Az okhoz tartozó adat/hibaokok.tsv sor (előtte/utána szám, számláló, proveniencia) a PR utolsó commitjában.')
+    if lapgen == 'igen':
+        sorok.append('Lapgen-futás csak a VPS-en (biblialex-vps), a gépsoron át (gepsor.py futtat --kizarolagos); a helyi gépen nem.')
+    # amit a szerződés `tilos` mezője már kimond (hatókörbővítés, tartalmi döntés), a Megállás-sor nem ismétli
+    fedett = 'hatókörbővítés' in (szerz or {}).get('tilos', '')
+    sorok += [
+        'Merge nem a tiéd: zöld CI és RENDBEN után KÉSZ az indítónak, a PR-ral.',
+        'Kontextus: a küszöbnél (600 ezer / kisebb ablak 80%-a) handoff a repóba, az utódot az indító indítja.',
+        'Megállás: a terv tartalmának bármely változtatása (lépés, sorrend, függés, kész-mérce) a szerkesztőé — eltérést nem javítasz, hanem '
+        'jelzed; %skiadott lap (C5).' % ('' if fedett else 'hatókörbővítés; tartalmi döntés; '),
+    ]
+    if keszenlet:
+        sorok.append(KESZENLET_SOR)
+    futo = [t['lepes'] for t in f.sorok if f.allapot(t['lepes'])['kod'] == 'fut']
+    background = ('A %s-es kiadási terv lépése (D40). Futó lépések most: %s. Állapot: python eszkozok/terv_futtat.py allapot %s.'
+                  % (szal, ', '.join(futo) or 'nincs', szal))
+    return {'title': cim, 'model': model, 'effort': effort, 'context': 'fresh', 'use_worktree': False,
+            'prompt': '\n'.join(sorok), 'background': background}
+
+
+# ---------------------------------------------------------------------------
+# Kimenet
+# ---------------------------------------------------------------------------
+def lepes_rekord(f, s):
+    a = f.allapot(s['lepes'])
+    return {'lepes': s['lepes'], 'allapot': a['kod'], 'allapot_szoveg': a['szoveg'], 'szerep': s['szerep'],
+            'sorrend': s['sorrend'], 'leiras': s['leiras'], 'fugg': s['fugg'], 'kesz_merce': s['kesz_merce']}
+
+
+def allapot_kimenet(f, mind, most, hash_):
+    ki = []
+    if f.figyelmeztetesek:
+        ki.append('FIGYELMEZTETÉS: ' + '; '.join(dict.fromkeys(f.figyelmeztetesek)))
+    ki.append('Szál: %s · %s · origin/main %s' % (f.szal, most.strftime('%Y-%m-%d %H:%M'), hash_ or 'ismeretlen'))
+    lathato = f.lathato(mind)
+
+    def tabla(sorok):
+        t = ['| lépés | állapot | szerep | leírás |', '|---|---|---|---|']
+        for s in sorok:
+            t.append('| %s | %s | %s | %s |' % (s['lepes'], f.allapot(s['lepes'])['szoveg'], s['szerep'] or '—', elso_mondat(s['leiras'])))
+        return t
+
+    fo = [s for s in lathato if s['sorrend'] != 'kiadas_utan']
+    utan = [s for s in lathato if s['sorrend'] == 'kiadas_utan']
+    ki.append('')
+    ki += tabla(fo)
+    if utan:
+        ki += ['', 'Kiadás után', ''] + tabla(utan)
+    szamok = {}
+    for s in lathato:
+        k = f.allapot(s['lepes'])['szoveg'].split(' (')[0].split(' — ')[0]
+        szamok[k] = szamok.get(k, 0) + 1
+    ki += ['', 'Összesen: %s' % ', '.join('%s: %d' % kv for kv in sorted(szamok.items()))]
+    return '\n'.join(ki)
+
+
+def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False):
+    szerepek = szerepek_olvas(f.gyoker)
+    try:
+        szerzodesek, kozos = szerzodesek_olvas(f.gyoker)
+    except TablaHiba as e:
+        f.figyelmeztetesek.append(str(e))
+        szerzodesek, kozos = {}, None
+    if keszenlet:
+        szabad = f.keszenleti()
+    else:
+        szabad = [s for s in f.lathato() if f.allapot(s['lepes'])['kod'] in ('szabad', 'szerkeszto')]
+    erintett = {nev for nev, sor_ in szerzodesek.items()
+                if any(szerzodes_a_szerephez(s['szerep'], szerzodesek, szerepek) is sor_ for s in szabad)}
+    f.figyelmeztetesek += szerzodes_elteresek(szerzodesek, szerepek, erintett)
+    ki = []
+    if f.figyelmeztetesek:
+        ki.append('FIGYELMEZTETÉS: ' + '; '.join(dict.fromkeys(f.figyelmeztetesek)))
+    ki.append('Szál: %s · %s · origin/main %s' % (f.szal, most.strftime('%Y-%m-%d %H:%M'), hash_ or 'ismeretlen'))
+    if not szabad:
+        ki.append('')
+        ki.append('Nincs készenléti lépés.' if keszenlet else 'Nincs szabad lépés.')
+        futo = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'fut']
+        ki.append('Futó lépések: %s.' % (', '.join(futo) or 'nincs'))
+        all_ = [s['lepes'] for s in f.lathato() if f.allapot(s['lepes'])['kod'] == 'all']
+        if all_:
+            ki.append('Álló lépések (ELETKOR_ORA=%d óránál régebbi munka, nem indítandó): %s.' % (ELETKOR_ORA, ', '.join(all_)))
+        return '\n'.join(ki), []
+    mezok = []
+    for s in szabad:
+        ki.append('')
+        ki.append('### %s %s' % (s['szal'], s['lepes']))
+        if s['szerep'] == 'szerkesztő':
+            ki.append('A szerkesztő elé: %s — kész-mérce: %s' % (s['leiras'], s['kesz_merce']))
+            mezok.append({'lepes': s['lepes'], 'szerep': 'szerkesztő', 'mezok': None})
+        elif s['szerep'] == 'orkesztrátor':
+            ki.append('Az orkesztrátor saját lépése: %s — kész-mérce: %s' % (s['leiras'], s['kesz_merce']))
+            mezok.append({'lepes': s['lepes'], 'szerep': 'orkesztrátor', 'mezok': None})
+        else:
+            m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos, keszenlet)
+            mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': m})
+            for kulcs in ('title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background'):
+                ertek = m[kulcs]
+                ki.append('`%s`:' % kulcs)
+                ki.append('```')
+                ki.append(str(ertek).lower() if isinstance(ertek, bool) else str(ertek))
+                ki.append('```')
+    return '\n'.join(ki), mezok
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Az adat/terv_lepesek.tsv feladatgráfjának futtatója')
+    ap.add_argument('parancs', choices=('allapot', 'szabad'))
+    ap.add_argument('szal', nargs='?', default=None,
+                    help='a szál; elhagyva az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora')
+    ap.add_argument('--cimzett', default=None, help='a session-id, ahová a KÉRDÉS/ÁLLAPOT/KÉSZ megy (szabad)')
+    ap.add_argument('--offline', action='store_true', help='nem hív gh-t és git-et')
+    ap.add_argument('--json', action='store_true')
+    ap.add_argument('--keszenlet', action='store_true', help='készenléti indítás: azok a lépések, amelyeknek minden nem kész függése fut (szabad)')
+    ap.add_argument('--mind', action='store_true', help='az üres szerepű (régi) sorok is látszanak (csak allapot)')
+    ap.add_argument('--gyoker', default=GYOKER, help=argparse.SUPPRESS)
+    try:
+        a = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    if a.szal is None:
+        try:
+            jeloltek = nyitott_szalak(a.gyoker)
+        except TablaHiba as e:
+            print('Hibás tábla: %s' % e, file=sys.stderr)
+            return 2
+        if not jeloltek:
+            print('Nincs nyitott, szerepes lépésű szál.')
+            return 0
+        if len(jeloltek) > 1:
+            print('Válassz szálat: %s' % ', '.join(jeloltek), file=sys.stderr)
+            return 2
+        a.szal = jeloltek[0]
+    if a.szal not in SZALAK:
+        print('Ismeretlen szál: %s (ismert: %s)' % (a.szal, ', '.join(sorted(SZALAK))), file=sys.stderr)
+        return 2
+    try:
+        f = Futtato(a.gyoker, a.szal, offline=a.offline)
+    except TablaHiba as e:
+        print('Hibás tábla: %s' % e, file=sys.stderr)
+        return 2
+    if not a.offline:
+        if not fetch_origin(a.gyoker):
+            f.figyelmeztetesek.append('a git fetch origin nem sikerült: az ágak állapota elavult lehet')
+    f.szamol_mind()
+    most = datetime.datetime.now()
+    hash_ = None if a.offline else main_hash(a.gyoker)
+    cimzett = a.cimzett
+    if a.parancs == 'szabad' and not cimzett:
+        cimzett = '<CÍMZETT>'
+        f.figyelmeztetesek.append('nincs --cimzett: a Címzett sorban a <CÍMZETT> helyőrző áll')
+    if a.parancs == 'allapot':
+        if a.json:
+            print(json.dumps({'szal': a.szal, 'ido': most.isoformat(timespec='minutes'), 'main': hash_, 'figyelmeztetesek': f.figyelmeztetesek,
+                              'lepesek': [lepes_rekord(f, s) for s in f.lathato(a.mind)]}, ensure_ascii=False, indent=1))
+        else:
+            print(allapot_kimenet(f, a.mind, most, hash_))
+    else:
+        szoveg, mezok = szabad_kimenet(f, cimzett, most, hash_, a.keszenlet)
+        if a.json:
+            print(json.dumps({'szal': a.szal, 'ido': most.isoformat(timespec='minutes'), 'main': hash_, 'figyelmeztetesek': f.figyelmeztetesek,
+                              'szabad': mezok}, ensure_ascii=False, indent=1))
+        else:
+            print(szoveg)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
