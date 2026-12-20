@@ -201,8 +201,10 @@ class Szakirodalom(unittest.TestCase):
         finally:
             szakirodalom_be.b40_vitatott_forrasok = eredeti
 
-    def test_istentiszt_nincs_szakirodalom(self):
-        self.assertEqual(szakirodalom_be.b40_vitatott_forrasok(bemenet.Bemenet(kozos.GYOKER), MotivumId(ISTENTISZT)), ())
+    def test_istentiszt_ket_szakirodalmi_sor(self):
+        # F241-B40 (ccdaae4e5): az ISTENTISZT-001 két vitatott pontjának sora (korábban: nincs szakirodalom)
+        sorok = szakirodalom_be.b40_vitatott_forrasok(bemenet.Bemenet(kozos.GYOKER), MotivumId(ISTENTISZT))
+        self.assertEqual(len(sorok), 2)
 
 
 class Szakaszrend(unittest.TestCase):
