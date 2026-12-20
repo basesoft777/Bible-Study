@@ -15,8 +15,16 @@ A KI10 teljes kapujának olvasói mérce-eltéréséből (`naplok/F241_pontcim_o
 |---|---|---|---|---|---|
 | B0-1 | generátor | /1Moz/1/5 | a H0259 két szemantikus domén-sora (Quantity, Frequency) futásonként helyet cserélhet | `eszkozok/olvaso_szerver/lekerdezesek.py:605-606` `ORDER BY r.strong, r.lexid`; a két sor lexid-je azonos, harmadik rendezési kulcs nincs | determinisztikus sorrend (harmadik kulcs), az olvasói mérce utána frissül |
 | B0-2 | adat | /szo/G0264 | a Thayer gépi magyar fordítása a „future ἁμαρτήσω” alakjegyzék-címkét „tulajdonképpen”-nek adja: hamis olvasói tartalom | a Thayer-fordítás sora (`adat/forditasok.tsv`, a G0264 szakasza) | a címke az alakot nevezi meg; a mérce utána frissül |
+| B0-3 | generátor | Thayer-fejglossza | nem-meghatározás címkék a glosszában: „határozószó” 24, „deponens közép alak” 16, „közép alak” 13, „az Újszövetségben” 7, „a klasszikus görögben”, „Rec” (a #1313 mérése) | `eszkozok/szotari_glossza.py` `_thayer_fej_glossza` | a címke jelentést ad, vagy a „csak alak” út |
+| B0-4 | generátor | Thayer-fejglossza | előtag-alak: a jelölőszóval kezdődő fejglossza („tulajdonképpen gyűjtés, …”, G3056, G1577) | ugyanott; a #1313 csak az önálló jelölőt szűri | a jelölő-előtag lekerül |
+| B0-5 | kapu | `eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py` `test_fej_glossza_nem_jelolo_szo` | körkörös: a `jelolok` halmaz a regex listájának másolata, listán kívüli jelölőt nem fog | – | a kapu független listából vagy mintából dolgozik |
+| B0-6 | generátor | `eszkozok/lapgen/bemenet/kartya_lap.py:500` | a #1269 őre csak a `_ROL_TAG`-et nézi, a felismerő (`:596`) a `_ROL_TAG_PELDA`-t is; a 31 nyitott egység egy része alulvágás lehet (romlás nincs) | őr és felismerő eltérése | azonos tagkészlet, újramérés |
+| B0-7 | olvasó | `eszkozok/olvaso_szerver/blokkok.py:1924` | a H0503 1.b és a H3201 Qal/1.a kiürült címe helyett az olvasó a régi vonzat-jegyzetet mutatja (a #1267 követő tétele; KI19) | – | az olvasó a lapéval egyező címet ad |
+| B0-8 | olvasó | pótcím | csonk („2 +?”), ISTENTISZT-001 H7121 6/g (a kiadás-gazda, KI19) | `blokkok.py:1929` szerver pótcím | teljes pótcím |
 
 `scope=F241 KI16 felvétel | forras=manual | ts=2026-12-20`
+
+`scope=F241 KI16 felvétel (kapitány) | forras=független ellenőrök és okkereső, 2026-12-20 | ts=2026-12-20`
 
 ## A. Generátoroldali ellenőrzőlista (D35 kivétel; az ANTROP-001 két olvasói naplójából, okkeresés nélkül)
 
