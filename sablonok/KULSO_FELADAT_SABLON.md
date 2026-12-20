@@ -27,6 +27,7 @@
     - **eldönthető bemenet:** a válasz a modellnek adott bemenetből eldönthető-e (kivonatnál tételenként minden hivatkozott adat benne van);
     - **a hívás alakja:** közvetlen, eszköz nélküli hívás, streaminggel és azonnali mentéssel; az effort kifejezett paraméterként (MiniMaxnál `output_config.effort`), nem a kliensre bízva; ügynökhurok csak indokkal, lépés- és időkorláttal;
     - **ráfordítás:** a hívások száma és a token nagyságrendje (×1,7, 10. pont), és a megállási szabály.
+    - **adatelőkészítésnél** a próbaterv előtt egy Sonnet-alágens lefuttatja a repó determinisztikus lépéseit; próbaterv csak a maradékra készül, Sonnettel (F241 D50).
 9. **Egy kiírás, utólagos rész nélkül.** A később hozzáírt „2. rész” kiegészítés nem lesz a modell tervének része: a modell az eredeti, egylépéses feladatra tervez.
 
 A többi kiírás egy „Lépések” felsorolást és egy közös kimenetet adott, ezért a modell egy feladatnak látta. Ez megfigyelés a kiírások különbségéből, a modell belső működését nem mértük.

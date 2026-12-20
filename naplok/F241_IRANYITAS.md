@@ -451,6 +451,12 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Hatókör (a kapitány olvasata, a szerkesztő javíthatja):** tartalmi ítélet (motívumhatár, mi kerül a lapra, glossza jelentése) nem tartozik ide; a D48-kalibráció szerint ott a MiniMax ítélete eltér (`d044b76f3`: 0/2).
 - **Változatlan:** proveniencia-sor és a `adat/jeloltek.tsv` útja (`CLAUDE.md` három szabálya); a sablon 12. pontja szerinti próbaterv; a futás eldobható klónban, lépés- és időkorláttal (D48).
 
+### D50 — adatelőkészítés: előbb Sonnet, MiniMax csak ha kell (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő: „Igen, így legyen: előbb Sonnet, MiniMax csak ha kell”): adatelőkészítésnél előbb egy Sonnet-alágens futtatja a repó determinisztikus eszközeit; MiniMax-próbaterv (`sablonok/KULSO_FELADAT_SABLON.md` 12. pont) csak a valódi, sok lépéses kivonatra vagy összevetésre készül, és azt is Sonnet írja, nem Opus xhigh.
+- **Ok:** a KI13 előmérésének próbaterve kb. 165 ezer Opus xhigh tokenbe került, és a tervező közben maga elvégezte a mérést (három determinisztikus parancs, kb. 70 mp); a MiniMaxnak nem maradt munka.
+- **A D49 kiegészítése** (a szerkesztő: „ez kiüti az egyszere több adatelőkészitést”; „nem mérjük majd én követem”): a MiniMax-futások párhuzamosan mehetnek, mindegyik saját terminálfülön, saját eldobható klónban és saját kimeneti fájllal; két futás nem írja ugyanazt a fájlt. A kvótát a szerkesztő követi, nem mérjük. Élő nézet: `C:\Users\bases\.minimax-code\mcode_monitor.py` (asztali parancsikon: „MCode-monitor”).
+- **Elvetve:** a CodeRabbit két lelete a `eszkozok/push_elott.py`-ban (`:1375`, `:1506-1507`) nem kerül a kiadás utáni listára (a szerkesztő, 2026-12-20: „Nem kell”).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
