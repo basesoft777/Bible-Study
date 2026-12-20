@@ -810,8 +810,9 @@ def engedett_utak(tabla, szal, sor):
 
 
 def _folyamatfa_lol(p):
-    """A TELJES folyamatfa lelövése: Windowson `taskkill /F /T /PID` (shell nélkül, a kimenete eldobva), máshol a
-    folyamatcsoport SIGKILL-je; végül a közvetlen gyerekre is `kill()`."""
+    """A folyamatfa lelövése: Windowson `taskkill /F /T /PID` (shell nélkül, a kimenete eldobva), máshol a
+    folyamatcsoport SIGKILL-je; végül a közvetlen gyerekre is `kill()`. A gyerek és az általa indított, még élő
+    leszármazottak állnak le; Windowson az a leszármazott, amelynek a szülője már kilépett (árva), nem érhető el."""
     try:
         if os.name == 'nt':
             subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -827,8 +828,11 @@ def _folyamatfa_lol(p):
 
 def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
     """(állapot, kimenet): az állapot '0', a kilépési kód, 'időtúllépés' vagy 'nem indult'; a kimenet a stdout+stderr.
-    Az első szó (python) helyén sys.executable, shell nélkül. Időtúllépésnél a TELJES folyamatfa leáll (az unokafolyamat
-    is, amely a csövet örökölte), majd rövid, időkorlátos `communicate` a maradék kimenetért; ha az is lejár, a kimenet üres."""
+    Az első szó (python) helyén sys.executable, shell nélkül. Időtúllépésnél és megszakításnál a gyerek és az általa indított,
+    még élő leszármazottak leállnak (Windowson `taskkill /F /T`, máshol a folyamatcsoport SIGKILL-je); Windowson az a
+    leszármazott, amelynek a szülője már kilépett (árva), nem érhető el. Időtúllépésnél a maradék kimenet olvasása legfeljebb
+    5 mp-ig vár; ha az is lejár, a kimenet üres. Megszakításnál (bármilyen más kivételnél, `KeyboardInterrupt` is) a fa
+    leáll, a kivétel változatlanul továbbdobódik."""
     try:
         args = shlex.split(ellenorzo or '')
     except ValueError:
@@ -854,6 +858,13 @@ def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
         return 'időtúllépés', ki.decode('utf-8', errors='replace') if isinstance(ki, bytes) else (ki or '')
     except (OSError, subprocess.SubprocessError):
         return 'nem indult', ''
+    except BaseException:   # megszakítás (KeyboardInterrupt is) vagy bármilyen más kivétel: a fa leáll, a kivétel továbbmegy
+        _folyamatfa_lol(p)
+        try:
+            p.wait(timeout=5)
+        except Exception:
+            pass
+        raise
     return str(p.returncode), ki.decode('utf-8', errors='replace')
 
 
