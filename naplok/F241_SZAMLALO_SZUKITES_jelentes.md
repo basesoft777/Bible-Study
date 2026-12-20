@@ -14,7 +14,7 @@ Alap: a szerkesztő, 2026-12-20 (fent); a kapitány gazdaindító briefje (`loca
 **A mérce: a 171 név szerint nyitott tétel teljes ítélete.** Négy Sonnet-ellenőr ítélt (a `szamlalo-ellenor` négy részlistán, párhuzamosan, a betűpár-hipotézist nem ismerve). Eredmény: 56 VALÓDI / 79 ÁLPOZITÍV / 36 NEM ELDÖNTHETŐ, pontosság 0,41. A KI13 20 tételes mintája 0,18-at adott. Az ítélet: `naplok/F241_SZAMLALO_SZUKITES_SECE_171_itelet.tsv`.
 `scope=a 171 nyitott tétel (main a5654d8b5) | forras=szamlalo-ellenor ×4, Sonnet 5.5 | ts=2026-12-20`
 
-**A szabály és forrása.** A terv „csak ע↔א” szabálya a KI13-mintán kívüli friss részen 14/1/2-t adott (0,93, n=17). A 0,8-at tehát elérte, de az 56 valódiból csak 17-et tartott volna meg. Az ismert javításoknak (`adat/sece_javitas.tsv`, 107 egybetűs pár) is csak 61 ע↔א. A kapitány ezért a (b) szabályt választotta. Ez a javítótáblában legalább ötször javított párokat engedi: ע/א 61, ב/ו 9, ט/ת 7, ס/ש 6. **A párlista a javítótáblából jött, a 171 ítélete előtt rögzítve.** A הוא Macula-alak kizárt. Minden más pár `BETUPAR`, sorrendben az `S1` → `VALTOZAT` → `BETUPAR` → ítélettábla.
+**A szabály és forrása.** A terv „csak ע↔א” szabálya a KI13-mintán kívüli friss részen 14/1/2-t adott (0,93, n=17). A 0,8-at tehát elérte, de az 56 valódiból csak 17-et tartott volna meg. Az ismert javításoknak (`adat/sece_javitas.tsv`, 107 egybetűs pár) is csak 61 ע↔א. A kapitány ezért a (b) szabályt választotta. Ez a javítótáblában legalább ötször javított párokat engedi: ע/א 61, ב/ו 9, ט/ת 7, ס/ש 6. **A párlista a javítótáblából jött; a (b) választása viszont az (a) szabály 171-en mért teljességének ismeretében történt, ezért a 0,94 mintán belüli érték, nem független holdout-mérés** (az 1. ellenőrzés 4. lelete). A הוא Macula-alak kizárt. Minden más pár `BETUPAR`, sorrendben az `S1` → `VALTOZAT` → `BETUPAR` → ítélettábla.
 
 **Elfogadási tesztek (K0, Claude):** `eszkozok/teszt_ki_sece_betucsere.py`, 13 teszt (T1 négy engedett pár; T2 más pár; T3 הוא; T4 a nyitott szűkül; T5 S1, nem_hiba elsőbbsége; T6 élő adaton: pontosan a 38 várt nyitott, 0 hiba, ≥133 BETUPAR). A K0-n 10 bukás, a kontrollok zöldek. A meglévő `teszt_hibaok_szamlalo.py` SeceBetucsereTeszt-fixtúrája כ/ב helyett ו/ב lett, mert a régi pár az új definícióval kizárás volna; ez a definícióváltás része, Claude írta.
 
@@ -32,7 +32,7 @@ A klón engedélyen kívüli fájljai nem változtak (`git status`: ` D CLAUDE.m
 - Élőben (`python eszkozok/folt_szamlalo.py --ok SECE-HEBER-BETUCSERE`): hiba 0, nyitott 38 (előtte 171).
 - Pontosság a 38 találaton, a 171-es ítéletből: 33 / 2 / 3 → **0,94** (`naplok/K54_meres/SECE-HEBER-BETUCSERE__szukites_2026-12-20.tsv`).
 - Teljesség az ismert helyeken: a javítótábla 107 egybetűs javításából a szabály 83-at látna (0,78). A 171-es ítélet 56 valódijából 33 marad. **A kieső 23 valódi nem tűnik el:** név szerint a kiadás utáni lista aq) tételében áll, javításra várva (kapitányi feltétel a).
-- D51-ellenőrzés (kapitányi feltétel b): a HAMART-001 és az ISTENTISZT-001 mai lapján (cc5b71779) a SECE-blokk csak a G1311, G2671, G5351, G5356, ill. G1941 szónál áll. Az 56 valódi közül egyik sem: **0**. A KI16-gazdának így nincs mit továbbadni.
+- D51-ellenőrzés (kapitányi feltétel b; módszer: a SECE_G „Hebrew:” listája a lapon csak a `**G<szám> — … · SECE — héber megfelelők` fejű blokkban jelenik meg; `grep -o "\*\*G[0-9]\{4\} — [^*]*\*\* · SECE" lexikon/<ID>_TUDOMANYOS.md`; a lap többi G-találata — szótábla, SECE_H héber→görög lista — nem a SECE_G héber eleme): a HAMART-001 és az ISTENTISZT-001 mai lapján (cc5b71779) a SECE-blokk csak a G1311, G2671, G5351, G5356, ill. G1941 szónál áll. Az 56 valódi közül egyik sem: **0**. A KI16-gazdának így nincs mit továbbadni.
 - Tesztek: `teszt_ki_sece_betucsere` 13 OK, `teszt_hibaok_szamlalo` 51 OK, `teszt_folt_szamlalo` 59 OK, `teszt_szamlalo_pontossag` OK. A `szamlalo_pontossag --allapot` szerint a SECE rendben, 0 HIBA. A `folt_kapu` (E49) RENDBEN.
 
 `scope=teljes adat (SECE × Macula) | forras=python eszkozok/folt_szamlalo.py --ok SECE-HEBER-BETUCSERE; python eszkozok/szamlalo_pontossag.py --meres naplok/K54_meres/SECE-HEBER-BETUCSERE__szukites_2026-12-20.tsv | ts=2026-12-20`
@@ -99,12 +99,19 @@ Az eltérések súlyosság szerint:
 3. **Az aq) indoklása két tételen nem igaz**: „más betűpárral íródtak”, „nem kell bővíteni” (G3568, G3182).
 4. **A 0,94 mintán belüli**, mert a szabályválasztás az ítélet ismeretében történt. Az „ítélet előtt rögzítve” megfogalmazás a jelentés saját leírásával ellentétes.
 
+### Besorolás az 1. ellenőrzés után (a gazda)
+- **1. (kód, MiniMax-javítókör) — NYITOTT.** A kapitány döntése (2026-12-20): a javítást a MiniMax kapja, javítókörként, cél-prompttal. A gazda csak a leletlistát és a futtatható mércét adja. Ha a kontextus nem engedi, a kör nyitva marad, és átadóba kerül. A gazda 300 ezer token felett jár, ezért a kör nyitva marad: `naplok/F241_szamlalo_gazda_atado_2026-12-20.md`. A gazda mérése (D:\Claude\scratch-szuk\sece\szomszed.py) szerint 11 jelöltnek van az ábécében első szomszédja mögött engedett párú szomszédja: G0654, G0851, G0868, G0996, G1272, G1808, G2270, G2983, G3568, G4531, G5329. Közülük 8-at az első szomszéd S1-re ejt, 3-at BETUPAR-ra (G0851, G0996, G3568). A szűk javítás (a BETUPAR-döntés előtt a többi szomszéd engedett párja) 3 új találatot ad; ezek közül csak a G3568-nak van ítélete (VALÓDI, a helyes alak עתה). A G0851 és a G0996 ítélete hiányzik, a mérés így bővül: a kapitány dönt a hatókörről.
+- **2. (E51 B) — javítva** a 844dfb69c-ben: a glossza-döntés az `adat/hibaokok.tsv` proveniencia-mezőjébe került; a kapu 0 HIBA.
+- **3. (az aq) indoklása) — javítva:** a G3568 és a G3182 kivétele megnevezve; a gyökérok-sor a nyitott javítókörre utal.
+- **4. („az ítélet előtt rögzítve”) — javítva:** a jelentés, a mérő TSV és a `szamlalo_meresek.tsv` proveniencia-sora: „mintán belüli érték”.
+- **D51 (NEM ELLENŐRIZHETŐ) — a módszer kiírva** (1. szakasz): a SECE_G héber listája a lapon csak a `· SECE — héber megfelelők` blokkban áll; a lap többi G-találata más blokk.
+
 ## 3. Ráfordítás
 - MiniMax: 1 írófutás (SECE), 0 javítókör, kb. 12,5 perc falidő; a glosszára 0 futás. A kvótát a szerkesztő követi.
-- Claude-oldal: kb. 1,5 session-óra (20:20–21:50, a gazda). Benne 4 Sonnet-ítélő (kb. 660 ezer token) és 1 Sonnet-szabályíró (kb. 83 ezer token).
+- Claude-oldal: kb. 1,1 session-óra (20:20–21:25, a gazda; az 1. ellenőrzés Opus-alágense kb. 240 ezer token). Benne 4 Sonnet-ítélő (kb. 660 ezer token) és 1 Sonnet-szabályíró (kb. 83 ezer token).
 
 ## Zárás
 - Elkészült a SECE-számláló BETUPAR-szűkítése (MiniMax-kód, Claude-tesztek). A `adat/hibaokok.tsv` és a `adat/szamlalo_meresek.tsv` SECE-sora frissült: 0,94, n=38, az elfogadás és a `lejárat: 241/KU6` lezárva. A glossza-sor elfogadása változatlan; a kapitány döntése a `hibaokok.tsv` proveniencia-mezőjében áll.
 - Kiadás utáni lista: ap) kiegészítés, új aq) a 23 kieső valódi betűcserével.
 - Lap: nem változik. A számláló nem generátor, a `kartya_lap.py`-hoz nem nyúltunk.
-- Nyitott: a glossza-ok ítéletes újragondolása (KU6); a 23 betűcsere javítása (aq); a `BDB-HIVATKOZAS-STRONG-NINCS` nem volt a hatókörben.
+- Nyitott: **a #1330 1. ellenőrzésének 1. lelete (a sorrend- és `break`-vakfolt, G3568) MiniMax-javítókörre vár**; a PR addig nem RENDBEN (átadó: `naplok/F241_szamlalo_gazda_atado_2026-12-20.md`); a glossza-ok ítéletes újragondolása (KU6); a 23 betűcsere javítása (aq); a `BDB-HIVATKOZAS-STRONG-NINCS` nem volt a hatókörben.
