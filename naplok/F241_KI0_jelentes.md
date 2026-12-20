@@ -195,3 +195,29 @@ Tesztek:
 - `allapot`: a KI3 kész (#1280 MERGED); a KI5 kész, mert a `claude/f241-ket-kapu` feje (09b9ba325) azonos a #1291 MERGED fejével; a KI6 szabad.
 - `szabad --keszenlet`: „Nincs készenléti lépés”. Ez helyes: a KI8 egyetlen hiányzó függése a KI6, és az `szabad`, nem `fut`.
 Kisebb megjegyzés, nem eltérés: az `ag_info` továbbra is a távoli refet olvassa elsőként, ezért a helyi, még nem pusholt commitokat nem látja. Ez a code-review egyik mellékleletéből jön, a 6 javított tétel között nem szerepelt.
+
+## Független ellenőrzés — 3. ellenőrzés
+
+ELTÉRÉS: 1 tétel
+Ellenőrzött fej: fc8e936dc, alap: 4f5af5ed0, munkafa tiszta. Az (a) és a (c) rendben; a (b)-ben a szöveg helyes, de a D44-hivatkozás üres (1.).
+
+1. **A D44-re és a `pr-kor.md` 3. pontjára mutató hivatkozás üres.** A `terv_futtat.py:543` Menet-sora és az `adat/szerep_szerzodesek.tsv` két sora (`gazda`, `független ellenőr`) a „D44”-re és a `.claude/commands/pr-kor.md` 3. pontjára hivatkozik.
+   - Az `F241_IRANYITAS.md`-ben D44 sem az ágon, sem a main-en nincs (`git grep -n D44 origin/main -- naplok/F241_IRANYITAS.md .claude/commands/pr-kor.md` → nincs találat).
+   - A `pr-kor.md:14` (3. pont) ma is minden diffre Opus-ellenőrt ír.
+   - A `claude/f241-d44-kockazat` ágnak nincs saját commitja (a feje 4f5af5ed0 = origin/main), PR-ja sincs.
+   - Ezért a `független ellenőr` sor `bemenet` mezője most magát a szabályt hordozza (a három eset szövegét), nem hivatkozást. Ez ütközik a „szabályt nem másol” elvvel (SEMA 2.103).
+   - Javaslat: előbb a D44 kerüljön a main-re (`F241_IRANYITAS.md` D44 és a `pr-kor.md` 3. pontja), utána ez a PR; a szerződéssorban akkor elég a hivatkozás.
+
+(a) A SEMA-számozás rendben.
+- A #1291 2.102-es szakasza (`bemenet_teljesseg_kivetelek.tsv`) változatlan: a main és a HEAD szakaszszövegét összevetettem, a különbség üres.
+- A miénk 2.103 (`SEMA.md:3453`). A `terv-futtat.md:13` és a `szerep_szerzodesek.tsv:1` 2.103-ra mutat.
+- A megmaradt 2.102-hivatkozások (`ellenorzes.yml:304`, `push_elott.py:189`, `DONTESEK.md` DT1222, `bemenet_teljesseg_kivetelek.tsv:1`) jogosan a kivétel-táblára mutatnak.
+- A 3.11 kapulista egyezik: a `python eszkozok/ellenorzes/szabalyok.py --kapulista` kimenete és a SEMA blokkja közt csak a két jelölősor tér el.
+
+(b) A három eset szövege helyes a Menet-sorban és a `független ellenőr` sorban is: dokumentum/konfiguráció → csak CI és gépi kapuk; adat → Sonnet mintával; kód/kapu/generátor → Opus; vegyes diffnél a szigorúbb. Az ellenőr `modell` mezője `opus`, ez egyezik a json-tükörrel. Az új `test_menet_sor_es_szerzodes_kockazat_szerint` és a json-tükör-teszt zöld.
+
+(c) A fejen mindkét tesztsor zöld: `python eszkozok/teszt_terv_futtat.py` → OK, `python eszkozok/teszt_inditas_fugges_or.py` → OK.
+
+### Válasz a 3. ellenőrzéshez
+
+1. Az orkesztrátorra vár (a beolvasztás sorrendje): a D44-et és a `pr-kor.md` 3. pontját az orkesztrátor saját PR-ban viszi be (`claude/f241-d44-kockazat`), és ezt kérte: „te a szerződésben arra hivatkozz”. A három eset szövegét is ő kérte a szerződéssorba („A szerződések ellenőr-sorát … igazítsd erre a három esetre”). A #1294 a D44-PR után olvadjon be; akkor a hivatkozás él. A teljes kapu a fc8e936dc-n: 0 HIBA.
