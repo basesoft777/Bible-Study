@@ -406,6 +406,16 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   A KI8 (héber szórend) a mostani Károli-gazdánál fejeződik be; utána kilép.
 - **Kísérő szabályok:** (1) kis feladatra (egy-két óra, egy futó gazda területén) nincs új session: a gazda alágenssel végzi; (2) a független ellenőr csomagonként fut, nem PR-onként (a DT1123 két-csomag elve): egy csomag a KI10–KI13, egy a KI16 okai; (3) a tervtábla lépései nem változnak, csak a kiosztás; a csoportot a futtató `csoport` mezője később kódolhatja, addig ez a szakasz az irányadó.
 
+### D44 — kockázat szerinti független ellenőrzés (a szerkesztő, 2026-12-20; a kapitány, local_d4574dfa, átvezetése)
+- **Döntés** (a szerkesztő kérdésére: „Nem túl drága az ellenőr? Nincs rá más megoldás?”, a kérdésre „Vezessük be a kockázat szerinti ellenőrzést?”: „Igen, vezesd be”; az előd kapitány, local_9a80bda5, továbbításával). Mért ok (2026-12-19): egy Opus-ellenőri kör 67–155 ezer token, PR-onként 1–5 kör. Adatnál és kódnál valódi hibát fogott (BDB 26 rossz irányú sor; a kapu-gyorsítás hamis biztonsági állítása; Károli 64 régies alak); dokumentumnál a #1288-ban és a #1290-ben gépileg megfogható hibát (bent maradt régi mondatok; a régi szövegről szóló `ellenorzes` mező).
+- **A három eset** (a diff szerint; vegyes diffnél a szigorúbb):
+  1. **dokumentum- és konfiguráció-PR:** nincs Opus-ellenőr; CI és gépi kapuk;
+  2. **adat-PR:** Sonnet-ellenőr mintavétellel, kb. 20 sor és a forrás;
+  3. **kód, kapu, generátor:** Opus-ellenőr csomagonként (D43), a brief a diffre és konkrét kérdésekre szól, nem szabad bejárásra.
+- **Két új gépi kapu** (a dokumentum-PR ellenőrének helyén): (a) **szabálymaradék** — ha egy PR szabályt módosít, a régi alak maradékait keresi a mindig betöltött fájlokban (`CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`) és a `.claude/commands/*`-ban (a #1288 mintája: öt bent maradt „600 ezer” és „high” mondat); (b) **vitatott-forrás lenyomat** — a `adat/vitatott_forrasok.tsv` új vagy változott sorának `ellenorzes` mezője az aktuális `osszefoglalo` lenyomatához kötött (a #1290 mintája).
+- **Szabályhely:** `.claude/commands/pr-kor.md` 3. lépés; a `MUNKAMENET.md` szinttáblája hivatkozik rá. A szerepszerződések ellenőr-sora (KI0a) erre igazodik.
+- **Mi marad ezzel ellenőrizetlen** (BRIEF_SABLON „Hatókör-szűkítés”): a dokumentum-PR tartalmi állítása, ha gépi kapu nem fogja; az adat-PR mintán kívüli sorai. A kiadott lapot érintő PR-t változatlanul a szerkesztő nézi (C5). A gazda saját PR-jának merge-e (`CLAUDE.md` „Git”, DT1127) továbbra is a független ellenőr eltérés nélküli zárásához kötött; ellenőr nélküli dokumentum-PR-t a kapitány olvaszt.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
