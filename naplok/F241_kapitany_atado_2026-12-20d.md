@@ -26,6 +26,8 @@ Ok: ez a kapitány 84 ezerről indult, és a hosszú beírt briefek (a KI14-é k
 
 **A MiniMax cél-módja** (a szerkesztő beillesztett leírása, 2026-12-20, forrás: agent.minimax.io/docs/cli/features.md, workflows.md, automation.md): az interaktív TUI-ban (`mcode`) van `/goal <cél>`, `/goal budget=50K`, `/goal edit|pause|resume|clear`, futás közben `/steer`; a headless `mcode exec` és az `mcode acp` NEM támogatja. Ezért a tartalmi ítélet (KI15-olvasás, 40 Strongos minta, SECE-javítósorok) a TUI-ban fut: a kapitány vagy a gazda megírja a `/goal` szövegét (és a budgetet), a szerkesztő adja be a MiniMax TUI-jába; a kód-futás maradhat `mcode exec`.
 
+**A MiniMax-gazda szerepe** (a szerkesztő, 2026-12-20: „most a minimax gazda elvégzi a feledatokat semmi nem marad a minimaxnak”): a gazda csak előkészít (klón, bemenet, futtatható mérce, a `/goal` szövege és a budget fájlban), ellenőrizteti a kimenetet, és a hibát javítókörként a MiniMaxnak adja vissza; kódot, javítósort vagy tartalmi ítéletet maga nem ír (kivétel: a mérce saját hibája). Ezt a MiniMax-gazda utódjának briefjébe szó szerint.
+
 ## Gazdák
 
 | gazda | session | állapot |
