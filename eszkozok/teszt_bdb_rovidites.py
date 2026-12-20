@@ -114,6 +114,50 @@ class HeberSorrend(unittest.TestCase):
         self.assertIn(('גְּדוֺל בְּקוֺל', 'בְּקוֺל גְּדוֺל'), t.get('H7121', []))
         self.assertNotIn('׳ק י ׳בְּשֵׁם', dict(t.get('H7121', [])))
 
+    def test_c1_vezerlo_a_keresesben(self):
+        # F241 (DeepSeek-javaslat): a forrásalakban C1-vezérlő (U+0080–U+009F) áll; a szövegben szóköz vagy semmi a
+        # helyén, a keresés a C1 karaktert figyelmen kívül hagyja, a csere így lefut, más nem vész el.
+        jav = {'H0001': [('א\u0099ב', 'בא')]}
+        self.assertEqual(BR.heber_sorrend_javit('x אב y', 'H0001', jav, betu=False), 'x בא y')
+        self.assertEqual(BR.heber_sorrend_javit('x א ב y', 'H0001', jav, betu=False), 'x בא y')
+
+    def test_lanc_egymasba_ero_parok(self):
+        # F241 (DeepSeek-javaslat): az „ע עד” → „עד ע” cseréje létrehozza az „ע ׳חק” futamot, amelyet a menet
+        # ismétlése (fixpont) cserél le; a két javított alak együtt áll elő.
+        jav = {'H5769': [('ע ׳חק', 'חק ע׳'), ('ע עד', 'עד ע')]}
+        self.assertEqual(BR.heber_sorrend_javit('a ע עד ׳חק b', 'H5769', jav, betu=False), 'a עד חק ע׳ b')
+
+    def test_b78_zarojel_a_keresesben(self):
+        # F241: a pár „ׅ”-je (U+05C5, a „)” hibás kódolása) a B78 által javított szövegben „)”-nek felel meg, és a
+        # célalakba is „)” kerül; ahol a szöveg maga is „ׅ”-t visel, a célalak változatlan
+        jav = {'H2048': [('(בִּיׅ הֵתֶל', 'הֵתֶל (בִּיׅ')]}
+        self.assertEqual(BR.heber_sorrend_javit('szám (בִּי) הֵתֶל 1Móz', 'H2048', jav, betu=False),
+                         'szám הֵתֶל (בִּי) 1Móz')
+        self.assertEqual(BR.heber_sorrend_javit('szám (בִּיׅ הֵתֶל 1Móz', 'H2048', jav, betu=False),
+                         'szám הֵתֶל (בִּיׅ 1Móz')
+
+    def test_ugyanaz_a_par_nem_fut_ujra_a_sajat_celjan(self):
+        # H3588/15: a „כִּי גַּם” → „גַּם כִּי” pár a második menetben a saját célalakjába átnyúlva nem fut újra
+        jav = {'H3588': [('כִּי גַּם', 'גַּם כִּי')]}
+        self.assertEqual(BR.heber_sorrend_javit('by כִּי גַּם גַּם, Isa', 'H3588', jav, betu=False),
+                         'by גַּם כִּי גַּם, Isa')
+
+    def test_hosszabb_par_celja_vegleges(self):
+        # a rövidebb pár a hosszabb pár célalakján belül nem fut le a második menetben
+        jav = {'H0001': [('אב גד דה', 'דה אב גד'), ('אב גד', 'גד אב')]}
+        self.assertEqual(BR.heber_sorrend_javit('x אב גד דה y', 'H0001', jav, betu=False), 'x דה אב גד y')
+
+    def test_lanc_nyoma_konzervativ(self):
+        # a második menet által átírt első menetbeli csere kiesik a nyomból, a második menet cseréje nem kerül bele;
+        # a független, változatlan csere kimeneti tartománya a végső szövegre mutat
+        jav = {'H5769': [('ע ׳חק', 'חק ע׳'), ('ע עד', 'עד ע'), ('ב ג', 'ג ב')]}
+        nyom = []
+        ki = BR._sorrend_csere('ב ג x ע עד ׳חק', 'H5769', jav, nyom)
+        self.assertEqual(ki, 'ג ב x עד חק ע׳')
+        self.assertEqual([(n[2], n[3]) for n in nyom], [('ב ג', 'ג ב')])
+        for b, e, regi, cel, kb, ke in nyom:
+            self.assertEqual(ki[kb:ke], cel)
+
 
 class Izolal(unittest.TestCase):
 

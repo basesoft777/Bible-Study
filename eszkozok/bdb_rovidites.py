@@ -323,34 +323,96 @@ def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
     return betu_javit(s, strong) if betu else s
 
 
+_C1_JEL = re.compile('[\u0080-\u009f]')
+
+
+def _sorrend_keres(szoveg, regi):
+    """A `regi` előfordulásai `(i, e)` párokként a `szoveg`-ben. A C1-vezérlő karaktereket (U+0080–U+009F,
+    a digitalizálás maradványai) a keresés figyelmen kívül hagyja: a `regi` C1 karaktere a szövegben C1-nek,
+    szóköznek vagy üresnek felel meg (F241, HEBER-SORREND-MAGYAR-ATRENDEZ; a DeepSeek-javaslat). A C1-mentes
+    futam az eredeti pontos `find` marad."""
+    if not _C1_JEL.search(regi) and '\u05c5' not in regi:
+        i = szoveg.find(regi)
+        while i >= 0:
+            yield i, i + len(regi)
+            i = szoveg.find(regi, i + 1)
+        return
+    # a „ׅ” (U+05C5) a záró zárójel hibás kódolása (F0.81); a B78 a magyar szövegben „)”-re javítja, a lapgen a cserét
+    # utána futtatja, ezért a pár „ׅ”-je a szövegben „)”-nek is megfelel
+    minta = re.compile(''.join('[\u0080-\u009f ]?' if '\u0080' <= c <= '\u009f' else '[\u05c5)]' if c == '\u05c5'
+                               else re.escape(c) for c in regi))
+    for m in minta.finditer(szoveg):
+        yield m.start(), m.end()
+
+
+def _sorrend_menet(szoveg, parok, vedett=()):
+    """Egy csere-menet: a kiválasztott `(kezdet, vég, cél)` cserék a párok sorrendjében, héber betűvel nem határosan,
+    átfedés nélkül (a korábbi, hosszabb pár elsőbbsége). A `vedett` `(kezdet, vég, forrás)` tartományok egy korábbi
+    menet célalakjai: azon belül álló futam nem cserélődik (a pár célalakja végleges), és a pár a saját célalakjával
+    sem fedhet át (H3588/15: „כִּי גַּם גַּם” → „גַּם כִּי גַּם”, nem „גַּם גַּם כִּי”); másik pár a határán átnyúlva
+    igen (lánc, H5769/14)."""
+    foglalt, cserek = [], []
+    for regi, uj in parok:
+        for i, e in _sorrend_keres(szoveg, regi):
+            if not (i and _heber_jel(szoveg[i - 1])) and not (e < len(szoveg) and _heber_jel(szoveg[e])) \
+                    and not any((a <= i and e <= b) or (r == regi and a < e and i < b) for a, b, r in vedett) \
+                    and not any(a < e and i < b for a, b in foglalt):
+                foglalt.append((i, e))
+                # C1 a célalakba csak ott kerül, ahol a szövegben is állt (a magyar szövegben szóköz vagy semmi a helye)
+                cel = uj if _C1_JEL.search(szoveg[i:e]) else _C1_JEL.sub('', uj)
+                if '\u05c5' in cel and '\u05c5' not in szoveg[i:e]:
+                    cel = cel.replace('\u05c5', ')')   # a B78 által javított zárójel a célalakban is zárójel
+                cserek.append((i, e, cel, regi))
+    return cserek
+
+
 def _sorrend_csere(szoveg, strong, javitasok=None, nyom=None):
     """A kiválasztott cserék szövege; opcionális helyi nyom a számláló visszakövetéséhez.
 
-    A `nyom` lista csak a ténylegesen alkalmazott, nem átfedő cseréket kapja:
-    (bemeneti kezdet, vég, forrás, cél, kimeneti kezdet, vég). A pozíciók a változatlan
-    bemenetre, illetve a végső kimenetre vonatkoznak; a csere kiválasztását nem befolyásolják.
+    A csere új forrásalakot hozhat létre (lánc, pl. H5769/14 „ע עד ׳חק”: az „ע עד” → „עד ע” cseréje létrehozza az
+    „ע ׳חק” futamot), ezért a menet fixpontig ismétlődik (F241, a DeepSeek-javaslat); a felső korlát (a párok
+    száma + 1) csak védőháló. A `nyom` lista csak az első menet ténylegesen alkalmazott, nem átfedő cseréit kapja:
+    (bemeneti kezdet, vég, forrás, cél, kimeneti kezdet, vég). A pozíciók a változatlan bemenetre, illetve a végső
+    kimenetre vonatkoznak; a későbbi menet által átírt tartomány kiesik a nyomból, a későbbi menet cseréi nem kerülnek
+    bele (bemenetük nem az eredeti szöveg). A nyom így csak felmentést szűkíthet, a csere kiválasztását nem
+    befolyásolja.
     """
     parok = (javitasok if javitasok is not None else sorrend_javitasok()).get(_strong_kulcs(strong))
     if not parok or not szoveg:
         return szoveg
-    foglalt, cserek = [], []
-    for regi, uj in parok:
-        i = szoveg.find(regi)
-        while i >= 0:
-            e = i + len(regi)
-            if not (i and _heber_jel(szoveg[i - 1])) and not (e < len(szoveg) and _heber_jel(szoveg[e])) \
-                    and not any(a < e and i < b for a, b in foglalt):
-                foglalt.append((i, e))
-                cserek.append((i, e, uj))
-            i = szoveg.find(regi, i + 1)
-    if nyom is not None:
-        eltolas = 0
-        for i, e, uj in sorted(cserek):
-            kezdet = i + eltolas
-            nyom.append((i, e, szoveg[i:e], uj, kezdet, kezdet + len(uj)))
+    sajat, vedett = [], []
+    for menet in range(len(parok) + 1):
+        cserek = sorted(_sorrend_menet(szoveg, parok, vedett))
+        if not cserek:
+            break
+        # a védett tartományok a menet utáni szövegre: az átírt kiesik, a többi eltolódik, az új célalakok hozzájönnek
+        uj_vedett, eltolas = [], 0
+        for a, b, r in vedett:
+            if not any(i < b and a < e for i, e, _, _ in cserek):
+                d = sum(len(uj) - (e - i) for i, e, uj, _ in cserek if e <= a)
+                uj_vedett.append((a + d, b + d, r))
+        for i, e, uj, regi in cserek:
+            uj_vedett.append((i + eltolas, i + eltolas + len(uj), regi))
             eltolas += len(uj) - (e - i)
-    for i, e, uj in sorted(cserek, reverse=True):
-        szoveg = szoveg[:i] + uj + szoveg[e:]
+        vedett = uj_vedett
+        if menet == 0:
+            eltolas = 0
+            for i, e, uj, _ in cserek:
+                kezdet = i + eltolas
+                sajat.append((i, e, szoveg[i:e], uj, kezdet, kezdet + len(uj)))
+                eltolas += len(uj) - (e - i)
+        else:
+            maradt = []
+            for b, e0, regi, cel, kb, ke in sajat:
+                if any(i < ke and kb < e for i, e, _, _ in cserek):
+                    continue
+                d = sum(len(uj) - (e - i) for i, e, uj, _ in cserek if e <= kb)
+                maradt.append((b, e0, regi, cel, kb + d, ke + d))
+            sajat = maradt
+        for i, e, uj, _ in reversed(cserek):
+            szoveg = szoveg[:i] + uj + szoveg[e:]
+    if nyom is not None:
+        nyom.extend(sajat)
     return szoveg
 
 
