@@ -467,10 +467,11 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 
 ## ap) az elfogadott pontosságok lejárata (E51)
 - **ok-azonosító:** `pontcim`, `BDB-GLOSSZA-ELSO-ALANY`, `SECE-HEBER-BETUCSERE`, `BDB-HIVATKOZAS-STRONG-NINCS`.
-- **mi a hiba:** nem hiba. Az E51 ezeken az okokon a küszöb alatti pontosságot elfogadva kezeli (pontcim 0,28, DT1215; a másik három 0,39 / 0,18 / 0,16, DT-F241kielf), lejárattal. A pontcim elfogadásának nincs lejárata, ezért a kapu FIGYELMEZTETÉST ad rá.
+- **mi a hiba:** nem hiba. Az E51 ezeken az okokon a küszöb alatti pontosságot elfogadva kezeli (pontcim 0,28, DT1215; a másik három 0,39 / 0,18 / 0,16, DT1226), lejárattal. A pontcim elfogadásának nincs lejárata, ezért a kapu FIGYELMEZTETÉST ad rá.
 - **teendő a KU6-ban:** (1) a pontcim `elfogadva` mezőjébe a lejárat (`lejárat: <szál>/<lépés>` vagy `N<szám>`), friss mérő TSV-vel (SEMA 2.101, diff-szabály); (2) a másik három ok lejárata `241/KU6`: a KU6 lezárása előtt a szűkítés (a KI16 családlistáján) elkészül, vagy új döntés kell, különben a KU6 lezárásakor az E51 HIBÁT ad.
+- **apró kódlelet (az Opus-ellenőr, #1322, nem blokkoló):** a `_LEJARAT_RX` (`eszkozok/szamlalo_pontossag.py:111`, `\d+/\w+`) a kötőjeles lépésazonosítót csonkolja (`241/KU6-b` → `241/KU6`); a KU6-ban a regex `[\w-]+`-ra bővül, teszttel.
 - **érinti-e a küszöbös lapokat:** nem (a kapu viselkedése).
-- **döntés-hivatkozás:** DT-F241kielf (a kapitány, F241 D41, 2026-12-20).
+- **döntés-hivatkozás:** DT1226 (a kapitány, F241 D41, 2026-12-20).
 - **forrás:** KI13 (`claude/f241-ki13`); felvétel: a kiadás-gazda, 2026-12-20.
 - **kiegészítés (2026-12-20, számláló-szűkítés, `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`):** a `SECE-HEBER-BETUCSERE` elfogadása lezárva (szűkítés után 0,94, n=38; a kieső valódiak: aq)). A `BDB-GLOSSZA-ELSO-ALANY` szűkítése nem készült el: a formai szabály a holdouton 0,67 (n=3), a megkülönböztetés ítélet; a kapitány döntése (2026-12-20): az elfogadás (0,39, lejárat `241/KU6`) marad, a KU6-on ítéletes (nem formai) útként újragondolandó. A `BDB-HIVATKOZAS-STRONG-NINCS` és a `pontcim` változatlan.
 

@@ -232,6 +232,52 @@ class Maqqef(unittest.TestCase):
         self.assertEqual(nfc(BR.heber_sorrend_javit('a מִןהָֿאָרֶץ b', 'H0001', {})), nfc('a מִן־הָאָרֶץ b'))
 
 
+class MaqqefAlef(unittest.TestCase):
+    """F241-KI16-B0-10: a maqqéf helyén álló pont nélküli „א” feloldása (a DictBDB.json betűcseréje)."""
+
+    PAROK = [
+        ('אֶתאבּוֺרְאֶ֑ךָ', 'אֶת־בּוֺרְאֶ֑ךָ'),
+        ('אֵתאתּוֺרַת', 'אֵת־תּוֺרַת'),
+        ('מַהאדּוֺדֵךְ', 'מַה־דּוֺדֵךְ'),
+        ('מַהאלּוֺ', 'מַה־לּוֺ'),
+        ('אֶלאתּוֺךְ', 'אֶל־תּוֺךְ'),
+        ('עַלאשֵׁם', 'עַל־שֵׁם'),
+        ('עַלאשִׁמְרַיהֶם', 'עַל־שִׁמְרַיהֶם'),
+        ('עַלאשֵׁבֶט', 'עַל־שֵׁבֶט'),
+        ('אֶלאגּוֺי', 'אֶל־גּוֺי'),
+        ('אֶתאכּוֺס', 'אֶת־כּוֺס'),
+        ('עַלאתּ', 'עַל־תּ'),
+        ('אֶלאתּ', 'אֶל־תּ'),
+        ('עַלאחוֺמוֺתַיִךְ', 'עַל־חוֺמוֺתַיִךְ'),
+        ('בְּכָלאגּוֺיִם', 'בְּכָל־גּוֺיִם'),
+        ('כֶּסֶףאֶ֗֗֗לאתּוֺךְ', 'כֶּסֶףאֶ֗֗֗ל־תּוֺךְ'),
+        ('ויבאואֶ֗֗֗לאתּוֺךְ', 'ויבאואֶ֗֗֗ל־תּוֺךְ'),
+    ]
+    VALTOZATLAN = ('אלאלת', 'כלאים', 'כִּיאוֺר', 'אלאוס', 'כְּלָאוֺ', 'כָּלִאתִי', 'כָּֽלְאוּ', 'כִּלְאוֺ', 'כִלְאוֺ', 'כלאי',
+                   'עדאל', 'עַלאֲֿשֶׁר', 'Gen 1:1', '',
+                   # a bővítés álpozitív-próbái: nem pontosan az előtag (más magánhangzó, dagesh, sva), pontozott „א”
+                   'הָעָלאש', 'מִלאתּ', 'אֶלְאתּ', 'כָּלָאתִי', 'שִׁבְעַלאֲשֶׁר', 'מַהאֲדֹנִי')
+
+    def test_a_valodi_alakok_javulnak(self):
+        for regi, uj in self.PAROK:
+            self.assertEqual(nfc(BR.maqqef_alef_javit(regi)), nfc(uj), regi)
+            self.assertEqual(nfc(BR.heber_sorrend_javit(regi, 'H0001', javitasok={}, betu=False)), nfc(uj), regi)
+
+    def test_maqqef_utani_szo(self):
+        # „עַל־מַה־זֶּה”: a maqqéf után kezdődő előtag is szóhatáros (a forrásban a rafe + „א”)
+        self.assertEqual(nfc(BR.maqqef_alef_javit('עַל־מַהאזֶּה')), nfc('עַל־מַה־זֶּה'))
+
+    def test_alpozitivok_valtozatlanok(self):
+        for sz in self.VALTOZATLAN:
+            self.assertEqual(BR.maqqef_alef_javit(sz), sz)
+
+    def test_kornyezetben_es_idempotens(self):
+        szoveg = 'לַעֲצַבִּים מַהאלּוֺ, compare Psa 50:16; הַשּׁ ׳אֶלאתּוֺךְ 2Sam 3:27'
+        egyszer = BR.maqqef_alef_javit(szoveg)
+        self.assertEqual(nfc(egyszer), nfc('לַעֲצַבִּים מַה־לּוֺ, compare Psa 50:16; הַשּׁ ׳אֶל־תּוֺךְ 2Sam 3:27'))
+        self.assertEqual(BR.maqqef_alef_javit(egyszer), egyszer)
+
+
 class HivatkozottVers(unittest.TestCase):
     """F105, DT-F105a: a hivatkozott-vers-próba (heber_sorrend.Biblia.van_versben, itelet_versen) egy kis TAHOT-on."""
 
