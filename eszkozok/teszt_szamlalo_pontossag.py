@@ -40,8 +40,23 @@ def elf(x):
     return 'elfogadott pontosság %s (DT1212: a szerkesztő 2026-12-14: „ne legyen belőle végtelen történet”)' % x
 
 
-def mrow(ok_id='OK-A', meres='naplok/m.tsv', pontossag='-', teljesseg='-', prov=PROV, nyitott='0', elfogadva='-'):
-    return (ok_id, meres, pontossag, teljesseg, nyitott, elfogadva, prov)
+def etelj(x, lejarat='N320', dt='DT-F241kielf'):
+    return 'elfogadott teljesség %s (%s: a 16 álnegatív a kiadás utáni bővítésig nyitott; lejárat: %s)' % (x, dt, lejarat)
+
+
+TERV = ('szal\tlepes\tleiras\tallapot\n241\tKU6\tlista\tnyitott\n241\tKU5\tx\tkesz\n241\tKU4\ty\telvetve\n')
+
+
+def elf_lj(x, lejarat='241/KU6'):
+    return 'elfogadott pontosság %s (DT-F241kielf: a szűkítés a KI16 családlistáján; lejárat: %s)' % (x, lejarat)
+
+
+NYITOTT_N320 = '# Nyitott\n\n- **N319** — másik tétel\n- **N320** — a szótövező bővítése\n\n## Lezárva\n'
+
+
+def mrow(ok_id='OK-A', meres='naplok/m.tsv', pontossag='-', teljesseg='-', prov=PROV, nyitott='0', elfogadva='-',
+         elfogadva_teljesseg='-'):
+    return (ok_id, meres, pontossag, teljesseg, nyitott, elfogadva, elfogadva_teljesseg, prov)
 
 
 def tabla(fej, *sorok):
@@ -337,6 +352,139 @@ class Allapot(FixtureAlap):
         t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='1.00', elfogadva=elf('1.00'))], meres_tsv(*[V] * 10))
         self.assertEqual(self._szint(t, SP.HIBA), [])
         self.assertTrue(any('az elfogadás felesleges' in u for u in self._szint(t, SP.FIGYELMEZTETES)))
+
+    # --- elfogadott teljesség (F241 KI13, D41) ---
+    TELJ_MERO = ([V] * 3 + [M] * 3 + [AN] * 7)      # teljesség 3/10 = 0.30, k=10
+
+    def _telj(self, elfogadva_teljesseg, nyitott_szoveg=NYITOTT_N320, mero=None, allapot='nyitott', utana='3'):
+        if nyitott_szoveg is not None:
+            self._ir({SP.NYITOTT_FELADATOK: nyitott_szoveg})
+        return self._allapot([ok_sor(utana=utana, allapot=allapot)],
+                             [mrow(pontossag='1.00', teljesseg='0.30', elfogadva_teljesseg=elfogadva_teljesseg)],
+                             meres_tsv(*(mero or self.TELJ_MERO)))
+
+    def test_elfogadott_teljesseg_jo_alak_jelzes(self):
+        t = self._telj(etelj('0.30'))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        j = [u for u in self._szint(t, SP.JELZES) if 'elfogadott teljesség' in u]
+        self.assertEqual(len(j), 1)
+        self.assertIn('elfogadott teljesség 0.30 (k=10): DT-F241kielf: a 16 álnegatív', j[0])
+
+    def test_elfogadott_teljesseg_nelkul_hiba_valtozatlan(self):
+        t = self._telj('-')
+        self.assertTrue(any('a teljesség 0.30 a küszöb' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadott_teljesseg_rossz_alak_hiba(self):
+        t = self._telj('elfogadva (DT1212; lejárat: N320)')
+        h = self._szint(t, SP.HIBA)
+        self.assertTrue(any('az `elfogadva_teljesseg` alakja' in u for u in h))
+        self.assertFalse(any('a teljesség 0.30 a küszöb' in u for u in h))
+
+    def test_elfogadott_teljesseg_dt_nelkul_hiba(self):
+        t = self._telj('elfogadott teljesség 0.30 (a kiadás után; lejárat: N320)')
+        self.assertTrue(any('nem hivatkozik döntésre' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadott_teljesseg_lejarat_nelkul_hiba(self):
+        t = self._telj('elfogadott teljesség 0.30 (DT1224: a kiadás után)')
+        self.assertTrue(any('nem nevez lejáratot' in u for u in self._szint(t, SP.HIBA)))
+        self.assertFalse(any('elfogadott teljesség' in u for u in self._szint(t, SP.JELZES)))
+
+    def test_elfogadott_teljesseg_lejart_n_tetel_hiba(self):
+        for szoveg in ('# Nyitott\n\n- ~~**N320** — x~~\n',
+                       '# Nyitott\n\n- **N320** — x **LEZÁRVA (2026-12-30)**\n',
+                       '# Nyitott\n\n- **N319** — más\n\n## Lezárva\n- **N320** — x\n',
+                       '# Nyitott\n\n- **N3200** — más tétel\n',
+                       None):
+            t = self._telj(etelj('0.30'), nyitott_szoveg=szoveg)
+            self.assertTrue(any('lejárt' in u for u in self._szint(t, SP.HIBA)), szoveg)
+            self.assertFalse(any('elfogadott teljesség' in u for u in self._szint(t, SP.JELZES)), szoveg)
+
+    def test_elfogadott_teljesseg_hianyzo_nyitott_fajl_hiba(self):
+        t = self._telj(etelj('0.30'), nyitott_szoveg=None)
+        self.assertTrue(any('lejárt' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadott_teljesseg_eltero_ertek_hiba(self):
+        t = self._telj(etelj('0.24'))
+        self.assertTrue(any('az elfogadott teljesség 0.24, a mérésből újraszámolva 0.30' in u
+                            for u in self._szint(t, SP.HIBA)))
+
+    def test_elfogadott_teljesseg_dt_f_helyorzo_es_szam_is_jo(self):
+        for dt in ('DT-F241kielf', 'DT1224'):
+            self.assertEqual(self._szint(self._telj(etelj('0.30', dt=dt)), SP.HIBA), [], dt)
+
+    def test_elfogadott_teljesseg_kuszob_folott_felesleges(self):
+        mero = [V] * 3 + [M] * 9 + [AN] * 1       # 9/10 = 0.90
+        self._ir({SP.NYITOTT_FELADATOK: NYITOTT_N320})
+        t = self._allapot([ok_sor(utana='3')], [mrow(pontossag='1.00', teljesseg='0.90',
+                                                      elfogadva_teljesseg=etelj('0.90'))], meres_tsv(*mero))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        self.assertTrue(any('az elfogadás felesleges' in u for u in self._szint(t, SP.FIGYELMEZTETES)))
+
+    def test_elfogadott_teljesseg_nem_oldja_a_kesz_alnegativot_es_a_pontossagot(self):
+        t = self._telj(etelj('0.30'), allapot='kesz', utana='0')
+        self.assertTrue(any('ÁLNEGATÍV 7/10' in u for u in self._szint(t, SP.HIBA)))
+        self.assertTrue(any('az elfogadás felesleges' in u for u in self._szint(t, SP.FIGYELMEZTETES)))
+        self._ir({SP.NYITOTT_FELADATOK: NYITOTT_N320})
+        t = self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50', elfogadva_teljesseg=etelj('0.30'))],
+                          meres_tsv(*([V] * 5 + [A] * 5)))
+        self.assertTrue(any('a pontosság 0.50 a küszöb' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_ures_elfogadva_teljesseg_hiba(self):
+        t = self._telj('')
+        self.assertTrue(any('az `elfogadva_teljesseg` mező üres' in u for u in self._szint(t, SP.HIBA)))
+
+    # --- lejárat: mindkét alak, mindkét mező ---
+    def _lj(self, mezo_szoveg, terv=TERV, mezo='telj'):
+        self._ir({SP.NYITOTT_FELADATOK: NYITOTT_N320})
+        if terv is not None:
+            self._ir({SP.TERV_LEPESEK: terv})
+        if mezo == 'telj':
+            return self._allapot([ok_sor(utana='3')], [mrow(pontossag='1.00', teljesseg='0.30',
+                                                            elfogadva_teljesseg=mezo_szoveg)],
+                                 meres_tsv(*self.TELJ_MERO))
+        return self._allapot([ok_sor(utana='10')], [mrow(pontossag='0.50', elfogadva=mezo_szoveg)],
+                             meres_tsv(*([V] * 5 + [A] * 5)))
+
+    def test_lejarat_szal_lepes_nyitott_telj_es_pont_jo(self):
+        t = self._lj(etelj('0.30', lejarat='241/KU6'))
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        self.assertTrue(any('elfogadott teljesség 0.30' in u for u in self._szint(t, SP.JELZES)))
+        t = self._lj(elf_lj('0.50'), mezo='pont')
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        self.assertEqual(self._szint(t, SP.FIGYELMEZTETES), [])
+        self.assertTrue(any('elfogadott pontosság 0.50' in u for u in self._szint(t, SP.JELZES)))
+
+    def test_lejarat_szal_lepes_lejart_telj_es_pont_hiba(self):
+        for lj in ('241/KU5', '241/KU4', '241/NINCS', '999/KU6'):       # kesz, elvetve, hiányzó lépés, hiányzó szál
+            t = self._lj(etelj('0.30', lejarat=lj))
+            self.assertTrue(any('teljesség lejárt' in u for u in self._szint(t, SP.HIBA)), lj)
+            t = self._lj(elf_lj('0.50', lejarat=lj), mezo='pont')
+            self.assertTrue(any('pontosság lejárt' in u for u in self._szint(t, SP.HIBA)), lj)
+            self.assertFalse(any('elfogadott pontosság 0.50' in u for u in self._szint(t, SP.JELZES)), lj)
+
+    def test_lejarat_hianyzo_terv_tabla_lejart(self):
+        t = self._lj(etelj('0.30', lejarat='241/KU6'), terv=None)
+        self.assertTrue(any('teljesség lejárt' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_pontossag_lejarat_n_alak(self):
+        t = self._lj(elf_lj('0.50', lejarat='N320'), mezo='pont')
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        t = self._lj(elf_lj('0.50', lejarat='N319'), mezo='pont')       # N319 is nyitott a fixture-ben
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        t = self._lj(elf_lj('0.50', lejarat='N999'), mezo='pont')
+        self.assertTrue(any('pontosság lejárt' in u for u in self._szint(t, SP.HIBA)))
+
+    def test_pontossag_lejarat_nelkul_allapotban_figyelmeztetes_nem_hiba(self):
+        t = self._lj(elf('0.50'), mezo='pont')
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+        self.assertTrue(any('elfogadott pontosság lejárat nélküli; a lejáratot a KU6 listáján kell pótolni' in u
+                            for u in self._szint(t, SP.FIGYELMEZTETES)))
+        self.assertTrue(any('elfogadott pontosság 0.50' in u for u in self._szint(t, SP.JELZES)))
+
+    def test_n_tetel_nyitott(self):
+        self.assertTrue(SP.n_tetel_nyitott(NYITOTT_N320, 'N320'))
+        self.assertFalse(SP.n_tetel_nyitott(NYITOTT_N320, 'N32'))
+        self.assertFalse(SP.n_tetel_nyitott(None, 'N320'))
 
     def test_kesz_utana_pozitiv(self):
         t = self._allapot([ok_sor(utana='3', allapot='kesz')], [mrow(pontossag='1.00')])
@@ -665,14 +813,31 @@ class Diff(FixtureAlap):
 
     def test_valtozott_elfogadas_mero_tsv_nelkul_hiba(self):
         a = self._alap()
-        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf('1.00')))})
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00')))})
         h = SP.diff_ellenorzes(a, b, self.root)
         self.assertEqual(len(h), 1)
         self.assertIn('a hatályos ok mérése nem friss', h[0][-1])
 
+    def test_pontossag_lejarat_nelkul_diffben_hiba_uj_es_valtozott(self):
+        a = self._alap()
+        for elf_sz in (elf('1.00'),):
+            b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_sz)),
+                              'naplok/m.tsv': meres_tsv(V, V, V) + '\t'.join(('L', '9', 'OK-B', A, '-', 'b')) + '\n'})
+            h = SP.diff_ellenorzes(a, b, self.root)
+            self.assertTrue(any('nem nevez lejáratot' in x[-1] for x in h), h)
+            # változatlan, lejárat nélküli régi sor már nem kap (B) hibát
+            c = self._commit({'naplok/mas.txt': 'x\n'})
+            self.assertEqual([x for x in SP.diff_ellenorzes(b, c, self.root) if 'nem nevez' in x[-1]], [])
+            # megváltozott (szöveg módosul), még mindig lejárat nélkül: hiba
+            d = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_sz + ' ujabb'))})
+            self.assertTrue(any('nem nevez lejáratot' in x[-1] for x in SP.diff_ellenorzes(c, d, self.root)))
+            # lejárattal rendben
+            e = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00')))})
+            self.assertFalse(any('nem nevez' in x[-1] for x in SP.diff_ellenorzes(d, e, self.root)))
+
     def test_valtozott_elfogadas_mero_tsvvel_rendben(self):
         a = self._alap()
-        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf('1.00'))),
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00'))),
                           'naplok/m.tsv': meres_tsv(V, V, V) + '\t'.join(('L', '9', 'OK-B', A, '-', 'b')) + '\n'})
         self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])
 
@@ -680,6 +845,26 @@ class Diff(FixtureAlap):
         a = self._commit(self._fajlok([ok_sor(utana='0')], [mrow()], meres_tsv()))
         b = self._commit({SP.HIBAOKOK: tabla(OK_FEJ, ok_sor(utana='0', allapot='kesz'))})
         self.assertTrue(any('nem friss' in t[-1] for t in SP.diff_ellenorzes(a, b, self.root)))
+
+    def test_valtozott_elfogadott_teljesseg_mero_tsv_nelkul_hiba(self):
+        a = self._alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva_teljesseg=etelj('0.30')))})
+        h = SP.diff_ellenorzes(a, b, self.root)
+        self.assertEqual(len(h), 1)
+        self.assertIn('a hatályos ok mérése nem friss', h[0][-1])
+
+    def test_valtozott_elfogadott_teljesseg_mero_tsvvel_rendben(self):
+        a = self._alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva_teljesseg=etelj('0.30'))),
+                          'naplok/m.tsv': meres_tsv(V, V, V) + '\t'.join(('L', '9', 'OK-B', A, '-', 'b')) + '\n'})
+        self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])
+
+    def test_elfogadott_teljesseg_dontesszam_csere_nem_valtozas(self):
+        ok = {'a': {'szamlalo': 's', 'allapot': 'nyitott'}}
+        def m(t):
+            return {'a': (1, {'elfogadva': '-', 'elfogadva_teljesseg': t})}
+        self.assertEqual(SP.hatalyos_sorok(ok, ok, m(etelj('0.30', dt='DT-F241kielf')), m(etelj('0.30', dt='DT1224'))), [])
+        self.assertEqual(SP.hatalyos_sorok(ok, ok, m(etelj('0.30')), m(etelj('0.30', lejarat='N321'))), ['a'])
 
     def test_ref_az_allapotra(self):
         a = self._alap()
