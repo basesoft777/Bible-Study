@@ -32,6 +32,7 @@ import datetime
 import os
 import re
 import sys
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -56,6 +57,7 @@ OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
 OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
 OK_BDB_GLOSSZA_ELSO_ALANY = 'BDB-GLOSSZA-ELSO-ALANY'
+OK_BDB_MAQQEF_ALEF = 'BDB-MAQQEF-ALEF'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -1127,6 +1129,54 @@ def szamol_bdb_glossza_elso_alany():
     return len(hibak), None, hibak[:3]
 
 
+def szamol_bdb_maqqef_alef(gyoker=None):
+    """BDB-MAQQEF-ALEF (F241-KI16-B0-10): a DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli
+    („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopára a MEGJELENÍTÉSI javítólánc
+    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a maqqéfet felvevő szavak (עַל, אֶל, אֶת, אֵת,
+    מַה, כָּל, עַד, כִּי, מִן, בֶּן, פֶּן) pontozott alakja után álló, pont nélküli „א” + héber mássalhangzó előfordulásainak
+    száma. A pontozatlan előtag nem számít, és a valódi szavak (כְּלָאוֺ, כָּלִאתִי, כָּלְאוּ, כִּלְאוֺ, כִּיאוֺר …) kizártak. A
+    main kódján 16, a javítás után 0. A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    gyoker = gyoker or GYOKER
+    jel = '[\u0591-\u05bd\u05bf-\u05c7]'
+    mhg = '[\u05b1-\u05bb]'
+    betu = '[\u05d0-\u05ea\ufb1d-\ufb4f]'
+    szavak = (('ע', 'ל'), ('א', 'ל'), ('א', 'ת'), ('מ', 'ה'), ('כ', 'ל'), ('ע', 'ד'), ('כ', 'י'), ('מ', 'ן'), ('ב', 'ן'), ('פ', 'ן'))
+    minta = re.compile('(?<!%s)(?:%s)\u05d0(?=%s)' % (
+        betu + '|' + jel, '|'.join(a + jel + '*?' + mhg + jel + '*' + b + jel + '*' for a, b in szavak), betu))
+    szo_re = re.compile('(?:%s|%s)+' % (betu, jel))
+
+    def tiszta(x):
+        return unicodedata.normalize('NFC', re.sub('[\u0591-\u05af\u05bd]', '', x))
+    valodi = {tiszta(x) for x in ('כְּלָאוֺ', 'כָּלִאתִי', 'כָּלְאוּ', 'כִּלְאוֺ', 'כִלְאוֺ', 'כִּיאוֺר')}
+    sys.path.insert(0, ESZKOZOK)
+    import bdb_rovidites
+    sorok = tsv_sorok(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'))
+    fej = None
+    db, peldak = 0, []
+    for s in sorok:
+        if s and s[0].startswith('#'):
+            continue
+        if fej is None:
+            fej = s
+            i_strong, i_szoveg, i_sor = fej.index('strong'), fej.index('szoveg'), fej.index('sorszam')
+            continue
+        if len(s) <= i_szoveg:
+            continue
+        szoveg = bdb_rovidites.heber_sorrend_javit(s[i_szoveg], s[i_strong])
+        for m in minta.finditer(szoveg):
+            j = m.start()
+            while j > 0 and szo_re.fullmatch(szoveg[j - 1]):
+                j -= 1
+            k = m.end()
+            while k < len(szoveg) and szo_re.fullmatch(szoveg[k]):
+                k += 1
+            if tiszta(szoveg[j:k]) in valodi:
+                continue
+            db += 1
+            peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[j:k]))
+    return db, None, peldak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -1142,6 +1192,7 @@ REGISZTER = {
     OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
     OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
+    OK_BDB_MAQQEF_ALEF: szamol_bdb_maqqef_alef,
 }
 
 

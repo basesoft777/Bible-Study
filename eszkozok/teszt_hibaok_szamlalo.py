@@ -466,6 +466,17 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(HS.CSOPORT_SOROK[HS.OK_HEBER_SORREND_MAGYAR_ATRENDEZ],
                          ['beagyazott (szándékos, nem hibaszám): 1'])
 
+    def test_bdb_maqqef_alef(self):
+        """F241-KI16-B0-10: a megjelenítési lánc utáni, maqqéf helyén álló „א” (a lánc a javítható alakot feloldja, a többit számolja)."""
+        fej = 'strong\tsorszam\tbdb_id\talszocikk\tszakasz\tresz\tutvonal\tjelolo\tjel\tgyakorisag\tszoveg\tillesztes\tforras\tforras_hash'
+        _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([fej] + [
+            'H9999\t1\tB1\t\t\t\t\t\t\t\tx עַלאשֵׁם y\t\t\t',
+            'H9999\t2\tB2\t\t\t\t\t\t\t\tx כָּלאשֵׁם y\t\t\t',
+            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת y\t\t\t']) + '\n')
+        db, lap, peldak = HS.szamol_bdb_maqqef_alef()
+        self.assertEqual((db, lap), (1, None))
+        self.assertIn('H9999 sz2', peldak[0])
+
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
 import folt_szamlalo as FS  # noqa: E402
