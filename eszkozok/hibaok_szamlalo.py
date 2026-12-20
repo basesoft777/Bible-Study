@@ -743,6 +743,14 @@ _GJ_NYELVTANI = re.compile(r"(?i)\balakja\b|\bpassz[ií]v|\baktív\b|\bszenved[�
                            r"infinitivus|imperativus|jussivus|cohortativus|consecutivummal|suffixummal)\b")
 _GJ_IDEGEN = re.compile(r"[àâçèêëîïôùûœæ]")
 _GJ_SZOLISTA = frozenset(('csak', 'olv', 'így', 'stb', 'vö', 'l', 'legvalószínűbben'))
+# Szerkezeti osztályok, a generátor `jo()`-jától függetlenül (F241-D20, H1931|7, H2015|22): igehely + legfeljebb 3 szó a
+# „ — ” előtt (az igehely fordítása, nem a szakasz meghatározása); minden szó a zárt igenem-szókincsből való (igenem-
+# jellemzés); kötőszóval nyíló jelölt (mondatfolytatás); „… vö/l/olv” végű jelölt (utaló csonk).
+_GJ_IGEHELY_ELOTT = re.compile(r'\d+:\d+[a-c]?,?(?:\s+[^\W\d_]+){1,3}\s+—\s+(?:(?:\d+\.?|[a-z]\.)\s+)*$')
+_GJ_IGENEM_SZO = frozenset(('visszaható', 'átható', 'átmenő', 'tárgyas', 'tárgyatlan', 'műveltető', 'ható'))
+_GJ_IGENEM_KOTO = frozenset(('nem', 'és', 'vagy', 'is', 'csak'))
+_GJ_KOTOSZO_NYIT = frozenset(('de', 'és', 'vagy', 'mint', 'így'))
+_GJ_UTALO_VEG = re.compile(r'\s(?:vö|l|olv)$')
 
 
 def _zarojel_egyensulyban(g):
@@ -779,6 +787,15 @@ def gondolatjel_nem_jelentes_oka(hu, gl):
         return 'idegen_szo'
     if gl.lower().strip(' .') in _GJ_SZOLISTA:
         return 'nem_jelentes_szo'
+    szavak = re.findall(r'[^\W\d_]+', gl.lower())
+    if szavak and any(w in _GJ_IGENEM_SZO for w in szavak) and all(w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak):
+        return 'igenem_jellemzes'
+    if szavak and szavak[0] in _GJ_KOTOSZO_NYIT:
+        return 'kotoszoval_nyilik'
+    if _GJ_UTALO_VEG.search(gl.lower().strip(' .')):
+        return 'utalo_veg'
+    if any(_GJ_IGEHELY_ELOTT.search(hu[:hol]) for hol in helyek):
+        return 'igehely_fordites'
     return None
 
 
@@ -788,7 +805,7 @@ def szamol_gondolatjel_nem_jelentes():
     nincs kézi címke), a `bdb_olvasoi_glossza` üres, a gondolatjeles ág nem üres. A tábla db a hibák száma; a példák az
     első hibák (strong|sorszam: glossza [ok])."""
     sys.path.insert(0, ESZKOZOK)
-    from lapgen.bemenet import kartya
+    from lapgen.bemenet import kartya, kartya_lap
     import szotari_glossza
     cimke = {(s[1], s[3]) for s in tsv_sorok(os.path.join(ADAT, 'szotar_szakasz_cimke.tsv'))[1:]
              if len(s) > 3 and s[0] == 'BDB'}
@@ -806,6 +823,13 @@ def szamol_gondolatjel_nem_jelentes():
             continue
         gl = kartya.gondolatjel_utani_glossza(hu)
         ok = gondolatjel_nem_jelentes_oka(hu, gl)
+        if not ok:
+            # az igenem-jellemzés a lánc másik tartalék-ágán (alaklista) is a lapra juthat: a sor végső glosszája is mérve (a
+            # független ellenőr lelete: H2891|15, H7503|12); a szókészlet a számláló sajátja, nem a generátoré
+            gl = kartya_lap._szakasz_glossza(s[i['jel']], None, hu, False, (s[i['bdb_id']], ut))
+            szavak = re.findall(r'[^\W\d_]+', (gl or '').lower())
+            if szavak and any(w in _GJ_IGENEM_SZO for w in szavak) and all(w in _GJ_IGENEM_SZO or w in _GJ_IGENEM_KOTO for w in szavak):
+                ok = 'igenem_jellemzes_a_lapon'
         if ok:
             hibak.append('%s|%s: %s [%s]' % (s[i['strong']], s[i['sorszam']], gl, ok))
     return len(hibak), None, hibak[:3]
@@ -889,11 +913,77 @@ CSOPORT_SOROK = {}
 OK_HEBER_SORREND_MAGYAR_ATRENDEZ = 'heber_sorrend_magyar_atrendez'
 
 
+def _sorrend_lefedett(eredeti, kimenet, nyom, forras, javitott):
+    """Minden konkrét rövid futamot hosszabb, valóban alkalmazott pár rendezett-e?
+
+    A nyom a közös megjelenítő eredeti és végső tartományait adja. A zárójelet,
+    gerest, kritikai pontot (U+05C4/U+05C5) és írásjeleket elhagyva a teljes hosszabb héber tokeneket egyedileg
+    követjük a célba; a rövid pár által előírt sorrendjüknek ott is teljesülnie kell.
+    Kétértelmű/ismételt tokennél nincs felmentés. Másutt álló célalak nem tanú.
+    """
+    import unicodedata
+
+    def nfd(s):
+        return unicodedata.normalize('NFD', s)
+
+    def szo(s):
+        return re.sub(r'[^\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c7\u05d0-\u05ea]', '', s)
+
+    def tokenek(s):
+        return [(m.start(), m.end(), szo(m.group())) for m in re.finditer(r'\S+', s) if szo(m.group())]
+
+    f, j = nfd(forras), nfd(javitott)
+    ft, jt = tokenek(f), tokenek(j)
+    fw, jw = [t[2] for t in ft], [t[2] for t in jt]
+    if not fw or len(set(fw)) != len(fw) or sorted(fw) != sorted(jw):
+        return False
+    eredeti_nfd = nfd(eredeti)
+    esemenyek = []
+    for b, e, regi, uj, kb, ke in nyom:
+        regi, uj = nfd(regi), nfd(uj)
+        if len(regi) <= len(f) or nfd(kimenet[kb:ke]) != uj:
+            continue
+        kezdet = len(nfd(eredeti[:b]))
+        esemenyek.append((kezdet, kezdet + len(regi), tokenek(regi), tokenek(uj)))
+
+    kezdet = eredeti_nfd.find(f)
+    if kezdet < 0:
+        return False
+    while kezdet >= 0:
+        lefedett = False
+        for b, e, bemenet, cel in esemenyek:
+            if not (b <= kezdet and kezdet + len(f) <= e):
+                continue
+            forras_szavak, cel_szavak = [t[2] for t in bemenet], [t[2] for t in cel]
+            cel_indexek = {}
+            for fb, fe, w in ft:
+                szulok = [teljes for tb, te, teljes in bemenet
+                          if tb <= kezdet - b + fb and kezdet - b + fe <= te]
+                if len(szulok) != 1:
+                    break
+                teljes = szulok[0]
+                if forras_szavak.count(teljes) != 1 or cel_szavak.count(teljes) != 1:
+                    break
+                cel_indexek[w] = cel_szavak.index(teljes)
+            else:
+                indexek = [cel_indexek[w] for w in jw]
+                if indexek == list(range(indexek[0], indexek[0] + len(indexek))):
+                    lefedett = True
+                    break
+        if not lefedett:
+            return False
+        kezdet = eredeti_nfd.find(f, kezdet + 1)
+    return True
+
+
 def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
     """HEBER-SORREND-MAGYAR-ATRENDEZ: az `adat/bdb_forras_javitas.tsv` `hiba=heber_sorrend`, `allapot=javitva` soraiban
     a javított héber futam a magyar szövegben. Strongonként a `bdb_szakasz_hu.tsv` `szoveg_hu`-i szóközzel összefűzve,
     erre a megjelenítés közös cseréje (`bdb_rovidites._sorrend_csere(szoveg, strong, sorrend_javitasok())`, Strongonként
     egyszer). NFD-összevetéssel: ha a javított alak áll és a forrásé nem, rendben. Különben két csoport:
+    A rövid pár pontos célalakjának hiánya nem hiba, ha minden konkrét bemeneti futamát egy hosszabb, ténylegesen
+    alkalmazott pár rendezi, és ugyanazon kimeneti tartományban a teljes héber tokenek az előírt sorrendben állnak
+    (annotált alak; `_sorrend_lefedett`). Másutt álló cél vagy puszta szóhalmaz nem elég. Különben:
     (a) `beagyazott`: a forrás alakja áll a csere után is (héber betűvel határos futam, a csere szándékosan kihagyja):
     szándékos, NEM hibaszám (külön sorban kiírva); (b) `atrendezett`: egyik alak sem áll (a fordítás átrendezte vagy
     szétírta a futamot): ez a hibaszám. `hu_ut`, `jav_ut`: másik tábla (méréshez); alap: `adat/bdb_szakasz_hu.tsv`,
@@ -912,10 +1002,39 @@ def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
 
     jav = [r for r in tabla(jav_ut or os.path.join(ADAT, 'bdb_forras_javitas.tsv'))
            if r.get('hiba') == 'heber_sorrend' and r.get('allapot') == 'javitva']
+    # A B78 (`adat/szotar_hu_javitas.tsv`) cseréi a lapgen módján, a sorrendcsere előtt (F241: a kézi javítósor, DT445)
+    sys.path.insert(0, ESZKOZOK)
+    import folt_szamlalo as FSZ
+    b78_ut = os.path.join(ADAT, 'szotar_hu_javitas.tsv')
+    b78 = FSZ.b78(GYOKER) if hu_ut is None and os.path.isfile(b78_ut) else {}
+    # a B78 kézi sora ennek az oknak a tételével (DT445): a javítósor célalakja a magyar futamra nem illik (a fordítás
+    # magyar szót tett a futamba, vagy a célalak írásjele csonka), a helyes magyar alakot a kézi sor adja: név szerint kezelt
+    # (csak az a javítósor, amelynek minden héber szava a kézi sor hibás alakjában áll; a szakasz többi futama nem)
+    def heber_szavak(z):
+        return {w for w in (re.sub(r'[^\u05d0-\u05ea]', '', x) for x in z.split()) if w}
+
+    kezi = collections.defaultdict(list)
+    for r in (tabla(b78_ut) if b78 else []):
+        if r.get('szotar') == 'BDB' and r.get('tetel') == 'HEBER-SORREND-MAGYAR-ATRENDEZ':
+            kezi[(r['strong'], r['kulcs'])].append(heber_szavak(r['hibas_alak']))
+
+    def kezi_e(r):
+        f = heber_szavak(r['forras_alak'])
+        return bool(f) and any(f <= h for h in kezi.get((r['strong'], r.get('sorszam', '')), ()))
     hu = collections.defaultdict(str)
     for r in tabla(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv')):
-        hu[r['strong']] += ' ' + r['szoveg_hu']
+        hu[r['strong']] += ' ' + FSZ.javit(b78, ('BDB', r['strong'], r.get('sorszam', '')), r['szoveg_hu'])
     parok = bdb_rovidites.sorrend_javitasok(jav_ut)  # jav_ut=None: a közös gyorsítótár (valódi tábla)
+
+    def c1(z):
+        # a C1-vezérlő a javítópárban digitalizálási maradvány, a megjelenítő a magyar szövegbe nem írja ki; a „ׅ”
+        # (U+05C5) a záró zárójel hibás kódolása, a B78 (F0.81) a szövegben „)”-re javítja (`bdb_rovidites._sorrend_keres`)
+        return bdb_rovidites._C1_JEL.sub('', z).replace('\u05c5', ')')
+
+    def zj(z):
+        # hosszmegtartó változat a lefedés-vizsgálathoz (a nyom pozíciói érvényesek maradnak)
+        return z.replace('\u05c5', ')')
+
     def beagyazott_e(a, f, j):
         """A forrás alakjának minden előfordulása szándékos kihagyás-e: héber betűvel határos (a csere szabálya), vagy
         a javított alak egy előfordulását átfedi (pl. H3588/8 „גַּם כִּי גַּם”). Különben (pl. két átfedő pár láncából keletkezett futam,
@@ -930,18 +1049,23 @@ def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
             k = a.find(f, k + 1)
         return True
 
-    csere = {}
+    csere, nyomok = {}, {}
     atrendezett = []
     beagyazott = 0
     for r in jav:
         h = hu.get(r['strong'], '')
-        if not h:
+        if not h or kezi_e(r):
             continue
         if r['strong'] not in csere:
-            csere[r['strong']] = nfd(bdb_rovidites._sorrend_csere(h, r['strong'], parok))
-        a = csere[r['strong']]
-        f, j = nfd(r['forras_alak']), nfd(r['javitott_alak'])
+            nyomok[r['strong']] = []
+            csere[r['strong']] = bdb_rovidites._sorrend_csere(h, r['strong'], parok, nyomok[r['strong']])
+        a = c1(nfd(csere[r['strong']]))
+        f, j = c1(nfd(r['forras_alak'])), c1(nfd(r['javitott_alak']))
         if j in a and f not in a:
+            continue
+        if f not in a and _sorrend_lefedett(
+                zj(h), zj(csere[r['strong']]), [(b, e, zj(rg), zj(u), kb, ke) for b, e, rg, u, kb, ke in nyomok[r['strong']]],
+                zj(r['forras_alak']), zj(r['javitott_alak'])):
             continue
         if f in a and beagyazott_e(a, f, j):
             beagyazott += 1

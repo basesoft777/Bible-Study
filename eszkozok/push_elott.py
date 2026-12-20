@@ -141,6 +141,8 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_lapgen_helyszam.py',
     'eszkozok/teszt_folt_kapu.py',
     'eszkozok/teszt_szamlalo_pontossag.py',
+    'eszkozok/teszt_bemenet_teljesseg.py',
+    'eszkozok/teszt_ures_szakasz.py',
     'eszkozok/teszt_hibaok_szamlalo.py',
     'eszkozok/teszt_d23_szamlalok.py',
     'eszkozok/teszt_folt_szamlalo.py',
@@ -184,6 +186,9 @@ DINAMIKUS_ARGUMENTUMOK = {
 EGYEZES_KIVETEL = [
     'eszkozok/ellenorzes/tanulmany_audit.py',
     'eszkozok/ellenorzes/pr_komment.py',
+    # F241 (SEMA 2.102): figyelmeztető módban, a bukó módra váltás külön döntés
+    'eszkozok/bemenet_teljesseg.py',
+    'eszkozok/ures_szakasz.py',
 ]
 # A workflow-ban kötelező, a CI-egyezést őrző lépés.
 EGYEZES_PARANCS = 'eszkozok/push_elott.py --ci-egyezes'
@@ -209,35 +214,225 @@ _ADAT_KONYVTAR = (r'(?:adat|konkordancia|lexikon|motivumok|motivumlog|tematikus_
 # (név, minta, az érintett lépések). Egy fájl érintett lépései az illeszkedő sorok uniói; az üres halmaz: csak az E2-E39
 # fut (a fájl ismert, és egyetlen kihagyható lépés sem függ tőle). Egyik sorra sem illeszkedő fájl: teljes kapu.
 RESZLEGES_LEKEPEZES = [
-    # a kód és a CI minden lépést érint (a tesztek és a kapuk is itt élnek)
-    ('kód és CI', r'^(?:eszkozok|\.github)/', _MIND),
+    # a CI (a workflow) minden lépést érint (magát a kapu által egyeztetett lépéslistát írja át); az `eszkozok/*.py`
+    # kódot nem ez a minta, hanem a `kod_lepesei` import-bizonyítás térképezi (a diff bizonyíthatóan nem érintő lépéseit kihagyja)
+    ('kód és CI (workflow)', r'^\.github/', _MIND),
     # a sablonokat a generátorok és a kapuk olvassák
     ('sablonok', r'^sablonok/', _MIND),
-    # adat és generált/forrás réteg: az adatkapuk és a kinyerő-ellenőrzések; a szabály-tesztek fixture-rel futnak
-    ('adat- és forrásrétegek', r'^' + _ADAT_KONYVTAR + r'/', frozenset({L_E1, L_GYOKEROK, L_TESZT_KINYER, L_TESZT_KAPU})),
+    # adat és generált/forrás réteg: minden lépés (F290 javítóköre). A korábbi szűkebb lista (E1, E38-E39, kinyerő,
+    # kapu-tesztek) nem volt teljes: az E18 (`feladatok.py`: `adat/kovetelmenyek.tsv`, `adat/datasetek.tsv`) és az
+    # osztálykapu (`adat/olvasoi_nevtabla.tsv`, `konkordancia/Konyv_normalizalo_tabla.tsv`, a `lapgen` modulokon át
+    # további táblák) is olvas innen.
+    ('adat- és forrásrétegek', r'^' + _ADAT_KONYVTAR + r'/', _MIND),
     # döntés- és nyitott-tétel-nyilvántartás: az ellenoriz.py hivatkozás-szabályai olvassák
-    ('nyilvántartások', r'^(?:DONTESEK|NYITOTT_FELADATOK)\.md$', frozenset({L_E1})),
+    # (az E18 is: a `feladatok.py` döntés- és nyitott-azonosító ellenőrzése)
+    ('nyilvántartások', r'^(?:DONTESEK|NYITOTT_FELADATOK)\.md$', frozenset({L_E1, L_E18})),
     # brieffejlécek, a feladatkövető generált blokkja és térképe (E18: a PR a generált fájlt nem módosíthatja)
     ('briefek', r'^(?:F\d+_[\w]+_BRIEF|FELADATOK)\.md$|^(?:FELADATTERKEP\.html|feladatterkep\.json)$',
      frozenset({L_E18})),
     # a feladatkövető a kontextus-olvasási fájlok méretét/szintjét is méri (feladatok.py KONTEXTUS_OLVAS, SZINT_KONNYITETT_FAJL)
     ('szabályfájlok', r'^(?:CLAUDE|CSAPDAK|MUNKAMENET|BRIEF_SABLON)\.md$', frozenset({L_E18})),
-    # csak olvasott/emberi dokumentumok: egyetlen kihagyható lépés sem függ tőlük (csak .md; a naplok/ alatti .py/.tsv/.txt
-    # fájlt kód tölti be, az ismeretlen: teljes kapu)
+    # dokumentumok: az E18 (`feladatok.py ellenoriz`) olvassa őket -- a naplok/ .md-jeit (javaslat-mutató), a dontesek/uj és
+    # nyitott/uj helyőrzőit, a MUNKATERV.md terv-mutatóit --, más kihagyható lépés nem (csak .md; a naplok/ alatti
+    # .py/.tsv/.txt fájlt kód tölti be, az ismeretlen: teljes kapu)
     ('naplók, PR-onkénti tételek, parancsok', r'^(?:naplok|dontesek|nyitott|beerkezo|archivum|\.claude/commands|\.claude/agents)/.*\.md$',
-     frozenset()),
-    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset()),
-    # F276: a sablontábla és az ismert-lista: az adatkapuk mellett az osztálykapu is (az `eszkozok/` minden lépést érint, az osztálykapu is)
+     frozenset({L_E18})),
+    ('gyökér-dokumentumok', r'^(?:MUNKATERV|README|IRANY)\.md$', frozenset({L_E18})),
+    # F276: a sablontábla és az ismert-lista: az osztálykapu (az `eszkozok/` .py kódot az import-bizonyítás térképezi, l. lent)
     ('sablontábla és ismert-lista', r'^adat/(?:lapgen_sablonok|sablon_osztalykapu_ismert)\.tsv$', frozenset({L_OSZTALY})),
 ]
+
+
+# ---------------------------------------------------------------------------
+# F290 (a push előtti kapu gyorsítása / t4): a "kód és CI" kihatás szűkítése.
+# A korábbi `^(?:eszkozok|\.github)/ -> minden lépés` az `eszkozok/` alatti MINDEN kódfájlra minden lépést
+# elindított, holott egy lépés eredménye csak a saját szkriptjétől/tesztjétől és az általuk (tranzitívan) importált
+# moduloktól függ. Egy `eszkozok/X.py` módosítása így csak azt a lépést érinti, amelynek saját fájlja maga X, vagy
+# valamelyik saját fájlja (tranzitívan) hivatkozik X-re; a többi lépés eredménye kód-szinten azonos marad (az E2–E39
+# a fájlra úgyis lefut, diff-hatókörű szabályaival). Biztonsági irány (a korábbi viselkedés): ismeretlen/új vagy
+# olvashatatlan fájl, a vizsgálat hibája, a `.github/`, valamint az A/M-től eltérő állapot minden lépést futtat.
+# ---------------------------------------------------------------------------
+LEPES_SAJAT_FAJLOK = {
+    L_E1: ('eszkozok/ellenoriz.py', 'eszkozok/ellenorzes/study_fajlok_szurese.py'),
+    L_GYOKEROK: ('eszkozok/ellenorzes/kovetelmeny_kapu.py', 'eszkozok/ellenorzes/allitas_adat.py'),
+    L_TESZT_SZABALY: tuple(STATIKUS_TESZTEK[:2]),
+    L_TESZT_KINYER: ('eszkozok/visszhang/tanu_kinyer.py', 'eszkozok/szakirodalom_kinyer.py'),
+    L_E18: ('eszkozok/feladatok.py', 'eszkozok/teszt_feladatok.py'),
+    L_OSZTALY: ('eszkozok/sablon_osztalykapu.py', 'eszkozok/teszt_sablon_osztalykapu.py'),
+    L_TESZT_KAPU: tuple(STATIKUS_TESZTEK[2:]),
+}
+_KOD_ADJ_CACHE = {}
+
+
+def _kod_fajlok(gyoker):
+    """Az `eszkozok/**/*.py` fájlok relatív útvonalai (`/` elválasztóval), __pycache__ nélkül."""
+    esz = os.path.join(gyoker, 'eszkozok')
+    ki = []
+    for d, dirs, fs in os.walk(esz):
+        dirs[:] = [x for x in dirs if x != '__pycache__']
+        for f in fs:
+            if f.endswith('.py'):
+                ki.append(os.path.relpath(os.path.join(d, f), gyoker).replace('\\', '/'))
+    return ki
+
+
+def _kod_hivatkozasok(forras):
+    """A forrás modul- és fájlliterál-hivatkozásai (tokenhalmaz), vagy None a nem statikusan bontható forrásnál; a
+    `_kod_adj` a None-t úgy veszi, mintha a fájl minden modulra hivatkozna (a biztonságos irány). None: `exec`/`eval`
+    (a lefordítandó kód függősége nem látható), relatív import, és minden dinamikus betöltés, amelynek a célja nem
+    szó szerinti modulnév: `importlib.import_module/reload` és `__import__` nem literál argumentummal, valamint a
+    fájlútról betöltés (`spec_from_file_location`, `SourceFileLoader`, `runpy`, `imp.load_source`), mert az út
+    futás közben áll össze. Az `import`/`from … import` sorok (a zárójeles, többsoros és a `\\`-sel folytatott alak
+    is), a literál `import_module('x')` és a `.py`-literálok (például `os.path.join(..., 'bdb_jelolt', 'x.py')`)
+    hivatkozásnak számítanak — a többszegmenses útvonal a `_kod_talal_py` utótag-egyezésével, a csupa-egyszegmenses
+    (levágott) név a basenévre."""
+    if re.search(r'\b(?:exec|eval)\s*\(', forras):
+        return None
+    if re.search(r'(?m)^[ \t]*(?:from[ \t]+\.\.?(?:[ \t]|$))', forras):
+        return None   # relatív (csomagon belüli) import: a hatóköre nem állapítható meg pontosan
+    if re.search(r'(?:importlib\.(?:import_module|reload)|\b__import__)\s*\(\s*(?![\'"][\w.]+[\'"]\s*[,)])', forras):
+        return None   # nem literál modulnév: a cél futás közben dől el
+    if re.search(r'\b(?:spec_from_file_location|SourceFileLoader|load_source|run_path|run_module)\s*\(', forras):
+        return None   # fájlútról betöltés: az út futás közben áll össze
+    # a sorvégi `\` és a zárójeles (többsoros) `from X import (a, b)` egy sorra
+    forras = re.sub(r'\\[ \t]*\r?\n', ' ', forras)
+    forras = re.sub(r'(?m)^([ \t]*from[ \t]+[\w.]+[ \t]+import[ \t]*)\(([^)]*)\)',
+                    lambda m: m.group(1) + ' ' + re.sub(r'#[^\n]*', ' ', m.group(2)).replace('\n', ' '), forras)
+    tok = set()
+    for m in re.finditer(r'(?m)^[ \t]*(?:from[ \t]+([\w.]+)[ \t]+import[ \t]+([\w*, \t]+)|import[ \t]+([\w., ]+))', forras):
+        if m.group(1):
+            tok.add(m.group(1))
+            for y in m.group(2).replace('*', '').split(','):
+                y = y.strip().split()[0] if y.strip() else ''
+                if y:
+                    tok.add(m.group(1) + '.' + y)
+        else:
+            for tag in m.group(3).split(','):
+                tag = tag.strip().split(' ')[0]
+                if tag:
+                    tok.add(tag)
+    for mm in re.finditer(r'[\'"]((?:[\w./-]+\.py))[\'"]', forras):
+        tok.add(mm.group(1).replace('\\', '/'))
+    for mm in re.finditer(r'(?:importlib\.(?:import_module|reload)|__import__)\s*\(\s*[\'"]([\w.]+)[\'"]', forras):
+        tok.add(mm.group(1))
+    return tok
+
+
+def _kod_talal_py(lit, elemei):
+    """Egy `.py` literálhoz a fájlok (a rel-útvonalak többszegmenses utótagjaként, a csupa-egyszegmensesnél egyedi
+    basenévre). A szó-szerinti egymagam-`.py` (például a join-ból ragadó `x.py`) csak akkor talál, ha a basenév
+    egyértelmű — ez zárja ki, hogy egy hosszú útvonal részsztringje tévesen „függővé” tegyen másik fájlt."""
+    lit = lit[len('eszkozok/'):] if lit.startswith('eszkozok/') else lit
+    p = lit.split('/')
+    ki = set()
+    for f, rel, base in elemei:
+        rp = rel.split('/')
+        if len(p) == 1:
+            if base == p[0]:
+                ki.add(f)
+        elif len(p) > 1 and len(rp) >= len(p) and rp[-len(p):] == p:
+            ki.add(f)
+    return ki
+
+
+def _kod_talal_modul(modul, elemei):
+    """Egy dotted modul-tokenhez a fájlok: a modul saját `.py`-ja vagy a csomag `__init__.py`-ja (a teljes rel-útvonal
+    saját- vagy utótag-egyezése). A `from X import y` y-ját a hívó `X.y`-ra minősíti, így a token itt mindig egy konkrét
+    modul útvonala; a sima `import X` (X egyszegmenses) viszont minden `*/X.py` / `*/X/__init__.py` fájlt lefed —
+    a futásidejű sys.path-tól függő pontos feloldás helyett a teljes (konzervatív) halmazt."""
+    q = modul[len('eszkozok.'):] if modul.startswith('eszkozok.') else modul
+    p = q.replace('.', '/')
+    ki = set()
+    for f, _rel, _base in elemei:
+        # `f` a teljes, `eszkozok/`-os út (a `rel` előtag nélküli: azzal az `eszkozok/<p>.py` alak soha nem egyezne)
+        if (f == 'eszkozok/' + p + '.py' or f == 'eszkozok/' + p + '/__init__.py'
+                or f.endswith('/' + p + '.py') or f.endswith('/' + p + '/__init__.py')):
+            ki.add(f)
+    return ki
+
+
+def _kod_adj(gyoker):
+    """A közvetlen kódfüggőség: {A-fájl: azon B-fájlok halmaza, amelyre A hivatkozik}, az önhivatkozással együtt. Az
+    `exec`/`eval`-lel vagy relatív importtal szerkesztett kódot (a függősége statikusan nem látható pontosan) úgy veszi,
+    mintha minden modulra hivatkozna (a biztonságos irány); egyetlen fájl olvasási hibája hibává teszi az egész gráfot
+    (None), a szűkítés ekkor kikapcsol."""
+    if gyoker not in _KOD_ADJ_CACHE:
+        try:
+            fajlok = _kod_fajlok(gyoker)
+            elemei = [(f, f[len('eszkozok/'):] if f.startswith('eszkozok/') else f,
+                       f.rsplit('/', 1)[-1]) for f in fajlok]
+            adj = {}
+            for f in fajlok:
+                with open(os.path.join(gyoker, f), encoding='utf-8', errors='replace') as fh:
+                    ref = _kod_hivatkozasok(fh.read())
+                if ref is None:
+                    adj[f] = set(fajlok)
+                else:
+                    deps = set()
+                    for tok in ref:
+                        if tok.endswith('.py') or '/' in tok:
+                            deps |= _kod_talal_py(tok, elemei)
+                        else:
+                            # a dotted név minden előtagja (a szülőcsomagok `__init__.py`-ja is lefut az importkor)
+                            reszek = tok.split('.')
+                            for i in range(1, len(reszek) + 1):
+                                deps |= _kod_talal_modul('.'.join(reszek[:i]), elemei)
+                    adj[f] = deps | {f}
+            _KOD_ADJ_CACHE[gyoker] = adj
+        except OSError:
+            _KOD_ADJ_CACHE[gyoker] = None
+    return _KOD_ADJ_CACHE[gyoker]
+
+
+def _kod_fuggok(fajl, gyoker):
+    """A `fajl`-ra (tranzitívan) hivatkozó `eszkozok/` .py fájlok (set), a fájllal együtt. None: új/olvashatatlan fájl."""
+    adj = _kod_adj(gyoker)
+    if adj is None or fajl not in adj:
+        return None
+    kerul = {fajl}
+    kie = set(adj)
+    while kie:
+        uj = False
+        marad = set()
+        for a in kie:
+            if adj[a] & kerul:
+                kerul.add(a)
+                uj = True
+            else:
+                marad.add(a)
+        kie = marad - kerul
+        if not uj:
+            break
+    return kerul
+
+
+def kod_lepesei(fajl, gyoker=ROOT):
+    """Egy `eszkozok/*.py` kódfájl érintett kihagyható lépései (frozenset). A lépés akkor érintett, ha a fájl a saját
+    szkriptje/tesztje, vagy egy saját szkript/teszt (tranzitívan) hivatkozik rá. Ismeretlen/új fájl vagy hibás
+    vizsgálat: minden lépés (a biztonságos irány)."""
+    fajl = fajl.replace('\\', '/')
+    kerul = _kod_fuggok(fajl, gyoker)
+    if kerul is None:
+        return _MIND
+    ki = set()
+    for l, sajat in LEPES_SAJAT_FAJLOK.items():
+        if any(x in kerul for x in sajat):
+            ki.add(l)
+    return frozenset(ki)
+
+
 ZOLD_FAJL = 'push_elott_zold.json'
-ZOLD_VERZIO = 3   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
+ZOLD_VERZIO = 5   # a RESZLEGES_LEKEPEZES vagy a lépés-azonosítók módosításakor nő: a régi jegyzés érvénytelen
 
 
 def fajl_lepesei(fajl, lekepezes=None):
     """Egy változott fájl érintett lépései (frozenset), vagy None, ha ismeretlen (egyik mintára sem illeszkedik)."""
     lekepezes = RESZLEGES_LEKEPEZES if lekepezes is None else lekepezes
     fajl = fajl.replace('\\', '/')
+    if lekepezes is RESZLEGES_LEKEPEZES and fajl.startswith('eszkozok/') and fajl.endswith('.py'):
+        # F290: a kódfájlt az import-bizonyítás térképezi (a szűkítés csak akkor lép, ha a lekérdezés a valódi
+        # leképezéssel megy; egy erintett_lepesek(..., lekepezes=<idegen>) hívás nem veszi el a kód útvonalát)
+        return kod_lepesei(fajl, ROOT)
     talalt = False
     erintett = set()
     for _nev, minta, lepesek in lekepezes:
@@ -256,6 +451,9 @@ def erintett_lepesek(valtozasok, lekepezes=None):
         if st not in ('A', 'M'):
             return None, 'a(z) %s fájl állapota %s (törlés/átnevezés/típusváltás): teljes kapu' % (fajl, st)
         ln = fajl_lepesei(fajl, lekepezes)
+        if (st == 'A' and (lekepezes is None or lekepezes is RESZLEGES_LEKEPEZES) and fajl.replace('\\', '/').startswith('eszkozok/')
+                and fajl.endswith('.py')):
+            ln = _MIND   # F290: új kódfájl -- a felfedezése (glob, tesztgyűjtés) statikusan nem látszik: minden lépés
         if ln is None:
             return None, 'ismeretlen útvonal (nincs rá minta): %s -- teljes kapu' % fajl
         erintett |= ln
@@ -1184,6 +1382,9 @@ def kapu(args):
     zold_ut = zold_utvonal()
     zold = zold_beolvas(zold_ut) if zold_ut else {}
     futo = set(LEPES_AZON)
+    # (Az F291 -- a teljes kapu szűkítése a részleges mód leképezésével -- a független ellenőrzésen nem állt meg: a leképezés
+    # több lépés valódi bemenetét nem fedte (az E18 és az osztálykapu adattáblái, a naplók), ezért a teljes kapu minden
+    # kihagyható lépést futtat; F241-D35.)
     if args.gyors:
         futo = gyors_lepesek(fajlok) | {L_TESZT_SZABALY, L_TESZT_KAPU}   # a tesztfájlok egyenként szűrve (gyors_tesztek)
         teszt_szuro = set(gyors_tesztek(fajlok))

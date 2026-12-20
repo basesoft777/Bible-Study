@@ -1,0 +1,6 @@
+motivum	strong	igehely	forras	alak	lemma	kiejtes	jelentes	betoldas	megjegyzes	kinyeres	modell	ellenorzes	proveniencia	jelentes_angol
+ALVIL-001	H7585	Zsolt 16:10	targum					nem	nincs Targum-forrás: a Targum_PD.tsv az Írásokat (a Zsoltárokat) nem tartalmazza, csak az Onkelost (Tóra) és a Targum Jonatánt (próféták)	modell	deepseek-v4-pro		scope=ALVIL-001 lánc-szó H7585 Zsolt 16:10 | forras=Targum_PD.tsv | ts=2026-12-16	
+ALVIL-001	H7585	Zsolt 16:10	vulgata	inferno	infernus		alvilág	nem	a Károli Zsolt 16:10 a Vulgata saját számozása szerint a Zsolt 15:10 (PSA 15:10)	modell	deepseek-v4-pro		scope=ALVIL-001 lánc-szó H7585 Zsolt 16:10 | forras=Vulgata_Clementina.tsv | ts=2026-12-16	underworld
+ALVIL-001	H7585		bdb	שאול	óarámi		alvilág	nem	a héberrel azonos szó; a BDB külön jelentést nem ad	modell	deepseek-v4-pro		scope=ALVIL-001 lánc-szó H7585 | forras=BDB_teljes_unabridged.tsv | ts=2026-12-16	underworld
+ALVIL-001	H7585		bdb	ܫܝܽܘܠ	szír		alvilág	nem	a héberrel azonos szó; a BDB külön jelentést nem ad	modell	deepseek-v4-pro		scope=ALVIL-001 lánc-szó H7585 | forras=BDB_teljes_unabridged.tsv | ts=2026-12-16	underworld
+ALVIL-001	H7585		bdb	šu-alu	asszír		alvilág	nem	a BDB „dubious” (kétséges) jelzővel adja; az olvasat vitatott	modell	deepseek-v4-pro		scope=ALVIL-001 lánc-szó H7585 | forras=BDB_teljes_unabridged.tsv | ts=2026-12-16	underworld

@@ -681,10 +681,43 @@ _ALOM_ELEM_RAG = re.compile(
     r'ban|ben|ra|re|ba|be|nak|nek|val|vel|ért|tól|től|ról|ről|hoz|hez|höz|on|en|ön|ig|ul|ül|kor)*$')
 
 
-def ok_karoli_szotari_alak(gy):
+
+def karoli_szotari_paradigma(h, alak, szotari):
+    """Korpuszbeli paradigma igazolja, hogy a szóvégi ragszerű rész a tőhöz tartozik.
+
+    Csak a szóvégi ragmintát szűri: a tőváltó hibavizsgálatok elsőbbsége megmarad.
+    A szójegyzék nem tartalmaz bemeneti alakokra szabott kivételeket.
+    """
+    w = alak.lower().removesuffix('-é')
+    t = szotari.lower()
+    veg = set(h._MAI_VEG) | {'', 't', 'ván', 'vén', 'a', 'e', 'á', 'é', 'ék', 'ák',
+                              'ál', 'él', 'átok', 'étek', 'ának', 'ének', 'jétek', 'jetek'}
+    if h._igekotovel(t, h._ige_to_j):
+        alakok = {t + v for v in veg}
+        if t.endswith('z'):
+            alakok.update(t + 'z' + v for v in ('a', 'ák', 'ad', 'on', 'anak', 'uk', 'átok'))
+        if w in alakok:
+            return True
+    # Több, különböző tőbővülés: a ragként látszó rész után újabb toldalékok állnak.
+    if sum(t + v in h.KIS for v in ('t', 'at', 'et', 'ot', 'öt', 'ek', 'ok', 'ak', 'ök',
+                                    'em', 'om', 'e', 'a', 'ei', 'ai')) >= 3 and w.startswith(t):
+        # A paradigma nem igazol tetszőleges, más képzős szót (hozományban ↛ hoz).
+        vegzodesek = set(h.BIRT + h.RAG + ['kal', 'kel', 'al', 'el',
+                                          t[-1:] + 'á', t[-1:] + 'é'])
+        if re.fullmatch('(?:' + '|'.join(re.escape(v) for v in
+                        sorted(vegzodesek, key=lambda x: (-len(x), x))) + ')*', w[len(t):]):
+            return True
+    if t in h.KIVETEL.values() or t in h._HATAROZOSZO_VAL:
+        return True
+    return w == t and bool(re.search(r'(közben|különben|ellenben|ellenében)$', t) or
+                           re.fullmatch(r'(?:az|ez|e|a)(?:on|en)?(?:ban|ben)', t))
+
+
+def ok_karoli_szotari_alak(gy, teljes=False):
     """A Károli-szótövező (`eszkozok/szoto/hibrid.py`) a motívumok Károli-szavai közül a ragozott alakot nem a szótári
     alakra viszi: a tő ragot visel („ragadománynyal” → „ragadománnyal”). Mit nem lát: a hibás, de ragtalan igetőt
-    („elveszessek” → „elvész” az „elveszt” helyett).
+    („elveszessek” → „elvész” az „elveszt” helyett). A --teljes ezt a ragvizsgálatot is a generált tábla minden
+    öt betűnél hosszabb alakján végzi, az írásváltozatokat külön, egy sort legfeljebb egyszer számolva.
     Második vizsgálat (F241 N302), a teljes `adat/szoto/karoli_szotari_alak.tsv` táblára: minden sor, amelynek
     `szotari_alak`-ja tő + „[ae]lm” + birtokos jel és/vagy rag alakú (a tő legalább 2 betű; képzett szó, pl. hatalmas,
     irgalmaz, szerelmes, nem illeszkedik), a belőle képzett
@@ -693,10 +726,13 @@ def ok_karoli_szotari_alak(gy):
     (`alak → szotari_alak (… → helyes)`): a tőváltó -alom/-elem névszó birtokos vagy ragos alakja nem szótári alak
     (fájdalmait → „fájdalma”, hatalmad → „hatalmad”; helyes: „fájdalom”, „hatalom”). Mit lát: a ragsor által
     ismert végződésű alakot, és a hibrid ismeretlen végződéseit is (-eik/-eit/-aik, -ekül/-ül/-ul, -imet,
-    -eitekből/-eitekre): ezek a számláló maradék találatai. Mit nem lát: a többi tőváltó mintát (vétek, barom, titok…), a
+    -eitekből/-eitekre). Ez az -alom/-elem vizsgálat nem méri a többi tőváltó mintát, a
     képzett szót (hatalmas, irgalmaz, szerelmes, alkalmas), és az olyan -alm/-elm… tövet, amelynek nincs attesztált vagy
     TOVALTO-s -alom/-elem párja. Az -i képzős melléknév kivétel csak a magányos alakra áll: ha maga az alak tő + „i”
-    (fejedelmi, hatalmi, alkalmi), szótári alakja önmaga; a „Fejedelmid” (= fejedelmeid) jelölt."""
+    (fejedelmi, hatalmi, alkalmi), szótári alakja önmaga; a „Fejedelmid” (= fejedelmeid) jelölt.
+    Az N315 további névszócsaládjainál a teljes szóalakból indulunk ki. Ha a rövid tőhöz ismert toldaléksor
+    járul, és a lexikonban vagy a TOVALTO-ban igazolt szótári alak eltér a tábláétól, a sor egyszer számít."""
+    from szoto.hibrid import tovalto_par
     spec = importlib.util.spec_from_file_location('hibrid_gy', os.path.join(gy, 'eszkozok', 'szoto', 'hibrid.py'))
     h = importlib.util.module_from_spec(spec)
     regi = list(sys.path)
@@ -707,14 +743,15 @@ def ok_karoli_szotari_alak(gy):
     try:
         spec.loader.exec_module(h)
         h.valtozat('CK')   # a kiadott tövező (DT-F94e; `szoto/szotari_alak_epit.py`), simplemma nélkül
-        sorok = tsv(os.path.join(gy, 'adat', 'elofordulasok.tsv'))
-        fej = sorok[0]
-        i_k = fej.index('karoli_szo')
-        alakok = set()
-        for s in sorok[1:]:
-            if len(s) > i_k:
-                alakok.update(w.lower() for w in re.findall(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]+', s[i_k]))
-        ki = ['%s → %s' % (a, h.to(a)) for a in sorted(alakok) if len(a) > 5 and RAG_RX.search(h.to(a))]
+        ki = []
+        if not teljes:
+            sorok = tsv(os.path.join(gy, 'adat', 'elofordulasok.tsv'))
+            i_k = sorok[0].index('karoli_szo')
+            alakok = set()
+            for s in sorok[1:]:
+                if len(s) > i_k:
+                    alakok.update(w.lower() for w in re.findall(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]+', s[i_k]))
+            ki = ['%s → %s' % (a, h.to(a)) for a in sorted(alakok) if len(a) > 5 and RAG_RX.search(h.to(a)) and not karoli_szotari_paradigma(h, a, h.to(a))]
         # 2. a teljes szótárialak-tábla: tőváltó -alom/-elem névszó birtokos alakja szótári alakként
         with open(os.path.join(gy, 'adat', 'szoto', 'karoli_szotari_alak.tsv'), encoding='utf-8') as f:
             for sor in f:
@@ -731,10 +768,87 @@ def ok_karoli_szotari_alak(gy):
                     if (c[1] != helyes and c[0].lower() != m.group(1) + m.group(2) + 'lmi'
                             and (h.KIS.get(helyes, 0) >= 1 or helyes in h._TOVALTO_SZOTARI)):
                         ki.append('%s → %s (… → %s)' % (c[0], c[1], helyes))
+                        continue
+                par = tovalto_par(c[0].lower(), h.KIS, h._TOVALTO_SZOTARI)
+                if par and c[1].lower() != par[1] and (len(c) < 6 or c[5] not in ('k_tabla', 'nev', 'kivetel')):
+                    ki.append('%s → %s (… → %s)' % (c[0], c[1], par[1]))
+                elif (teljes and len(c[0]) > 5 and RAG_RX.search(c[1])
+                      and not karoli_szotari_paradigma(h, c[0], c[1])):
+                    ki.append('%s → %s' % (c[0], c[1]))
     finally:
         os.chdir(cwd)
         sys.path[:] = regi
     return ki
+
+
+_HIV_BARE_RX = re.compile(r'(?<![\w:.\d])(\d{1,3}):(\d{1,3})(?![\d:])')
+_HIV_ELOZO_RX = re.compile(r'[;,(]\s*$')
+_HIV_NEVES_RX = re.compile(r'(?<![\w])((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][\wáéíóöőúüű]*)\.?\s+\d{1,3}:\d{1,3}')
+
+
+def bdb_hivatkozasok(szoveg, konyvnevek):
+    """A szövegben álló hivatkozások (könyv, fejezet, vers) a szövegbeli sorrendben: `Könyv fej:vers` és az örökölt
+    `fej:vers` (a legutóbbi nevesített könyv szerint; csak `;`, `,` vagy `(` után, és legfeljebb 200 karakterre a könyvtől).
+    A tartomány vége (`3:1-5`) és a versszám nélküli hivatkozás nem külön hivatkozás; nem ÓSZ-i sziglum (Qor, Sir, Makk …)
+    megszakítja az öröklődést."""
+    krx = re.compile(r'(?<![\w])(' + '|'.join(re.escape(k) for k in sorted(konyvnevek, key=len, reverse=True))
+                     + r')\s+(\d{1,3}):(\d{1,3})')
+    toks = [(x.start(), x.group(1), int(x.group(2)), int(x.group(3))) for x in krx.finditer(szoveg)]
+    poz = [(a, k) for a, k, _c, _v in toks]
+    for x in _HIV_BARE_RX.finditer(szoveg):
+        if not _HIV_ELOZO_RX.search(szoveg[:x.start()]):
+            continue
+        el = [(a, k) for a, k in poz if a < x.start()]
+        if not el or x.start() - el[-1][0] > 200:
+            continue
+        # nem ÓSZ-i sziglum (Qor, Sir, Makk, Kt …) a lánc közben: az örökölt fej:vers az övé, nem az ÓSZ-könyvé
+        if any(g.group(1) not in konyvnevek for g in _HIV_NEVES_RX.finditer(szoveg, el[-1][0], x.start())):
+            continue
+        toks.append((x.start(), el[-1][1], int(x.group(1)), int(x.group(2))))
+    return [(k, c, v) for _p, k, c, v in sorted(toks)]
+
+
+def bdb_hivatkozas_strong_nincs(gy):
+    """A BDB magyar szakaszszövegének (B78 után) minden Könyv fej:vers és örökölt fej:vers hivatkozására, amely létező
+    helyet jelöl (Macula MT ∪ TAHOT; az új szövetségi hivatkozást a `letezik` nem méri), a Strong (és a `BDB_strong_alias.tsv`
+    Strongjai) a TAHOT (Károli-kulcs, az MT↔Károli térképpel) és a Macula (MT) szerint a hivatkozott versben és ±1 szomszédjában
+    sem áll. Találat: `<Strong> <Könyv fej:vers>` (Strongonként és helyenként egy; a szakasz nem része a kulcsnak). FIGYELMEZTETŐ mérés: nem bizonyítja, hogy a hivatkozás
+    hibás (a szócikk idézhet rokon alakot vagy más Strongot); az alap a K54/E51 pontosság- és teljességméréséhez."""
+    m, biz, alias = _konyvfeloldas_adat(gy)
+    ki = set()
+    for (st, _sz), szoveg in bdb_hu(gy).items():
+        sn = m.strong_szam(st)
+        if sn is None:
+            continue
+        strongok = {sn} | alias.get(sn, set())
+        for k, c, v in bdb_hivatkozasok(szoveg, m.OSZ_SET):
+            if biz.letezik(k, c, v) and not any(biz.talal(s, k, c, v) for s in strongok):
+                ki.add('%s %s %d:%d' % (st, k, c, v))
+    return sorted(ki)
+
+
+def bdb_hivatkozas_kuszobos_lapok(gy, talalatok):
+    """A találatokból a hat (küszöböt elért, `adat/lap_kuszob.tsv`) lap szócikkeire eső rész: a lap szövegében (`lexikon/<ID>_TUDOMANYOS.md`)
+    álló Strongok. Tájékoztató sor, nem része a fő számnak."""
+    ut = os.path.join(gy, 'adat', 'lap_kuszob.tsv')
+    if not os.path.isfile(ut):
+        return {}
+    ki = {}
+    sorok = [s for s in tsv(ut) if s and not s[0].startswith('#')]
+    for s in sorok[1:]:
+        if len(s) < 3 or s[2] != 'igen':
+            continue
+        lap = os.path.join(gy, 'lexikon', s[0] + '_TUDOMANYOS.md')
+        if not os.path.isfile(lap):
+            continue
+        szoveg = open(lap, encoding='utf-8').read()
+        strongok = {'H%04d' % int(x) for x in re.findall(r'\bH0*(\d{1,4})[A-Za-z]?\b', szoveg)}
+        ki[s[0]] = sum(1 for t in talalatok if t.split(' ', 1)[0] in strongok)
+    return ki
+
+
+def ok_bdb_hivatkozas_strong_nincs(gy):
+    return bdb_hivatkozas_strong_nincs(gy)
 
 
 OKOK = collections.OrderedDict([
@@ -748,6 +862,7 @@ OKOK = collections.OrderedDict([
     ('BDB-ZAROJEL', ok_bdb_zarojel),
     ('SECE-HEBER-BETUCSERE', ok_sece_heber_betucsere),
     ('KAROLI-SZOTARI-ALAK', ok_karoli_szotari_alak),
+    ('BDB-HIVATKOZAS-STRONG-NINCS', ok_bdb_hivatkozas_strong_nincs),
 ])
 
 
@@ -789,7 +904,10 @@ def main():
     ap.add_argument('--peldak', type=int, default=0)
     ap.add_argument('--lista', action='store_true')
     ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
+    ap.add_argument('--teljes', action='store_true', help='KAROLI-SZOTARI-ALAK: a ragvizsgálat is a teljes táblán fut')
     a = ap.parse_args()
+    if a.teljes and a.ok != 'KAROLI-SZOTARI-ALAK':
+        ap.error('A --teljes kapcsolóhoz a --ok KAROLI-SZOTARI-ALAK szükséges.')
     if a.lista or not a.ok:
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
@@ -797,7 +915,8 @@ def main():
     global NYERS
     NYERS = a.nyers
     gy = os.path.abspath(a.gyoker)
-    talalat, kivett, elavult = kivetel_szetvalaszt(OKOK[a.ok](gy), kivetelek(gy, a.ok))
+    nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
+    talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
     for t in talalat[:a.peldak]:
         print('  ' + t)
     if NORMALIZALO_ALLAPOT:
@@ -808,6 +927,9 @@ def main():
         print('elavult kivétel: %d' % len(elavult))
         for k in elavult[:a.peldak]:
             print('  ' + k)
+    if a.ok == 'BDB-HIVATKOZAS-STRONG-NINCS':
+        for lap, n in bdb_hivatkozas_kuszobos_lapok(gy, talalat).items():
+            print('  küszöbös lap %s: %d találat (a lap Strongjain)' % (lap, n))
     if a.ok in NYITOTT:
         nyitott = NYITOTT[a.ok](os.path.abspath(a.gyoker))
         for t in nyitott:

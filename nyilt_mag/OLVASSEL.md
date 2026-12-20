@@ -22,7 +22,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 | `dontesnaplo.tsv` | a hivatkozott szerkesztői döntések (`NYD-nnn`) | 23 |
 | `visszhang_megfelelok.tsv` | a horgonyszavak megfelelője a Targumban, a Vulgatában és a Septuagintában | 231 |
 | `visszhang_tanuk.tsv` | egyházatyai, rabbinikus és Glossa Ordinaria-tanúk, idézet nélkül | 14 |
-| `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 7 |
+| `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 9 |
 | `sblgnt_apparatus.tsv` | az SBL Greek New Testament kritikai apparátusa az újszövetségi helyekhez | 58 |
 | `forrasok_es_licencek.tsv` | a projekt forrásleltára: licenc és szerep a csomagban | 65 |
 | `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 451 |
@@ -43,7 +43,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 - 251 előfordulás és 254 felvételi döntés.
 - 584 kizárás-sor 66 okkal: 456 egyenként eldöntött hely, és 128 összesítő sor, amely 4 135 verset képvisel.
 - 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 23 nyilvános szerkesztői döntés.
-- A visszhang-rétegben 231 megfelelő, 14 tanú, 7 vitatott pont és 58 apparátus-jegyzet.
+- A visszhang-rétegben 231 megfelelő, 14 tanú, 9 vitatott pont és 58 apparátus-jegyzet.
 
 **Ismert hibák:** `ISMERT_HIBAK.md` (angolul: `KNOWN_ISSUES.md`). **Módszer:** `MODSZER.md`.
 

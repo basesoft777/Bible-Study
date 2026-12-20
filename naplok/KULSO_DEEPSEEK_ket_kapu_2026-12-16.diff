@@ -1,0 +1,857 @@
+diff --git a/eszkozok/bemenet_teljesseg.py b/eszkozok/bemenet_teljesseg.py
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/eszkozok/bemenet_teljesseg.py
+@@ -0,0 +1,301 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++bemenet_teljesseg.py — a bemenet-teljesség kapu (D35 „Hiányzó kapuk (1)”: bemenet-teljesség).
++
++A szabály: minden küszöbös motívumra (adat/lap_kuszob.tsv, elerte_kuszobot = igen) minden
++kötelező (kotelezo = igen) és aktív (allapot = aktiv) bemenetre, amely motívumonkénti (a tábla
++fejlécében motívumazonosító-oszlop van — „motivum”, „id”, „id_a”, „id_b” —, és az értéke a
++motívumazonosító), meg kell lennie legalább 1 sornak az adott motívumhoz. Hiánya HIBA, hacsak
++nincs jóváhagyott kivétel (adat/bemenet_teljesseg_kivetelek.tsv).
++
++A motívumonkéntiség felismerése a bemeneti fájl fejlécéből történik, nem találgatás: az oszlop
++neve motívumoszlop, és az értéke motívumazonosító alakú (pl. ANTROP-001) vagy „*” (minden
++motívum). A nem motívumonkénti és a nem eldönthető táblák külön listára kerülnek; a döntés az
++orkesztrátoré.
++
++Használat:
++    python eszkozok/bemenet_teljesseg.py            # jelentés (kilépési kód 0)
++    python eszkozok/bemenet_teljesseg.py --kapu     # kapu: kilépési kód 1, ha HIBA van
++    python eszkozok/bemenet_teljesseg.py --root <repó-gyökér>
++Kilépési kód: 0 rendben, 1 HIBA (--kapu módban), 2 használati hiba.
++"""
++import argparse
++import glob
++import os
++import re
++import sys
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++
++LAP_KUSZOB = 'adat/lap_kuszob.tsv'
++BEMENETEK = 'adat/lapgen_bemenetek.tsv'
++MOTIVUMOK = 'adat/motivumok.tsv'
++KIVETELEK = 'adat/bemenet_teljesseg_kivetelek.tsv'
++
++# A motívumazonosító alakja: nagybetűs előtag + kötőjel + három számjegy (pl. ANTROP-001).
++MOTIVUM_ID_RX = re.compile(r'^[A-Z]{2,}-[0-9]{3}$')
++# Oszlopnevek, amelyek motívumazonosító-oszlopok lehetnek.
++MOTIVUM_OSZLOP_NEV = ('motivum', 'id', 'id_a', 'id_b')
++# A „*” érték (pl. a funkcio_kapcsolok.tsv-ben): minden motívumra érvényes.
++MINDEN_MOTIVUM = '*'
++
++
++# ----------------------------------------------------------------------------- TSV (split, nem csv)
++def tsv_pars(szoveg):
++    """(fejléc, sorok) a TSV szövegből; a #-sorok és az üres sorok nélkül."""
++    fej, sorok = None, []
++    for sor in (szoveg or '').split('\n'):
++        sor = sor.rstrip('\r')
++        if not sor.strip() or sor.startswith('#'):
++            continue
++        if fej is None:
++            fej = sor.split('\t')
++            continue
++        sorok.append(sor.split('\t'))
++    return fej or [], sorok
++
++
++def fajl_szoveg(root, ut):
++    """A fájl szövege (repó-relatív útvonal), vagy None, ha nincs."""
++    p = os.path.join(root, *ut.split('/'))
++    if not os.path.isfile(p):
++        return None
++    with open(p, encoding='utf-8') as f:
++        return f.read()
++
++
++def fejlec_index(fej, nev):
++    return fej.index(nev) if nev in fej else -1
++
++
++# ----------------------------------------------------------------------------- a bemeneti adatok
++def kuszobos_motivumok(root):
++    """A küszöbös motívumazonosítók listája (a lap_kuszob.tsv elerte_kuszobot=igen soraiból)."""
++    fej, sorok = tsv_pars(fajl_szoveg(root, LAP_KUSZOB))
++    i_id = fejlec_index(fej, 'id')
++    i_k = fejlec_index(fej, 'elerte_kuszobot')
++    if i_id < 0 or i_k < 0:
++        return []
++    return [r[i_id].strip() for r in sorok
++            if i_id < len(r) and i_k < len(r) and r[i_id].strip() and r[i_k].strip() == 'igen']
++
++
++def kanonikus_motivum_idk(root):
++    """A motívumazonosítók halmaza a motívumtörzstáblából (motivumok.tsv)."""
++    fej, sorok = tsv_pars(fajl_szoveg(root, MOTIVUMOK))
++    i_id = fejlec_index(fej, 'id')
++    if i_id < 0:
++        return set()
++    return {r[i_id].strip() for r in sorok if i_id < len(r) and r[i_id].strip()}
++
++
++def kivetelek(root):
++    """{(motivum, bemenet)} a jóváhagyott kivételekből (a fájl hiánya = nincs kivétel)."""
++    sz = fajl_szoveg(root, KIVETELEK)
++    if sz is None:
++        return set()
++    fej, sorok = tsv_pars(sz)
++    i_m = fejlec_index(fej, 'motivum')
++    i_b = fejlec_index(fej, 'bemenet')
++    if i_m < 0 or i_b < 0:
++        return set()
++    return {(r[i_m].strip(), r[i_b].strip()) for r in sorok
++            if i_m < len(r) and i_b < len(r) and r[i_m].strip() and r[i_b].strip()}
++
++
++def bemenetek(root):
++    """A kötelező (kotelezo=igen) és aktív (allapot=aktiv) bemenetek [(id, utvonal, leiras)]."""
++    fej, sorok = tsv_pars(fajl_szoveg(root, BEMENETEK))
++    i_id = fejlec_index(fej, 'id')
++    i_ut = fejlec_index(fej, 'utvonal')
++    i_ko = fejlec_index(fej, 'kotelezo')
++    i_ap = fejlec_index(fej, 'allapot')
++    i_le = fejlec_index(fej, 'leiras')
++
++    def mezo(r, ix):
++        return r[ix].strip() if 0 <= ix < len(r) else ''
++
++    ki = []
++    for r in sorok:
++        if mezo(r, i_ko) != 'igen' or mezo(r, i_ap) != 'aktiv':
++            continue
++        ki.append((mezo(r, i_id), mezo(r, i_ut), mezo(r, i_le)))
++    return ki
++
++
++# ----------------------------------------------------------------------------- motívumoszlop-felismerés
++def motívum_oszlopok(fej, sorok, kanonikus):
++    """A motívumoszlopok indexei a fejlécben; üres lista, ha nincs motívumoszlop."""
++    ki = []
++    for ix, nev in enumerate(fej):
++        nev = nev.strip()
++        if nev not in MOTIVUM_OSZLOP_NEV and not nev.startswith('motivum'):
++            continue
++        ertekek = [r[ix].strip() for r in sorok if ix < len(r) and r[ix].strip()]
++        if any(e in kanonikus or e == MINDEN_MOTIVUM or MOTIVUM_ID_RX.match(e) for e in ertekek):
++            ki.append(ix)
++    return ki
++
++
++def tsv_fajl_utak(utvonal, root):
++    """(fájl-utak, jegyzetek) az utvonalból: a glob kifejtve, a <ID> és a nem TSV rész kihagyva."""
++    utak, jegyzetek = [], []
++    for resz in utvonal.split(';'):
++        resz = resz.strip()
++        if not resz or resz == '-':
++            if resz == '-':
++                jegyzetek.append('fájl nélküli forrás')
++            continue
++        if '<ID>' in resz:
++            jegyzetek.append('motívumonkénti fájl (<ID>), nem oszlop-alapú: %s' % resz)
++            continue
++        if '*' in resz or '?' in resz:
++            try:
++                talalatok = sorted(glob.glob(resz, root_dir=root, recursive='**' in resz))
++            except TypeError:  # régi Python: root_dir nincs
++                talalatok = sorted(glob.glob(os.path.join(root, resz)))
++                talalatok = [os.path.relpath(t, root).replace(os.sep, '/') for t in talalatok]
++            utak.extend(t for t in talalatok if t.endswith('.tsv'))
++            if not talalatok:
++                jegyzetek.append('a glob nem ad találatot: %s' % resz)
++            continue
++        if resz.endswith('.tsv'):
++            utak.append(resz)
++        else:
++            jegyzetek.append('nem TSV: %s' % resz)
++    return utak, jegyzetek
++
++
++# ----------------------------------------------------------------------------- az ellenőrzés
++def ellenoriz(root=None):
++    """A teljes ellenőrzés eredménye (a teszt ezt hívja, a main() csak rendereli)."""
++    root = root or ROOT
++    mot = kuszobos_motivumok(root)
++    kanon = kanonikus_motivum_idk(root)
++    kiv = kivetelek(root)
++    bem = bemenetek(root)
++
++    oszlopos = []     # [(bemenet_id, utvonal, tsv_fajl_utak)] — motívumoszlopos
++    nem_mot = []      # [(bemenet_id, utvonal, jegyzet)]
++    nem_eld = []      # [(bemenet_id, utvonal, indok)]
++    sorok = {}        # {(motivum, bemenet_id): sor_szám}
++    hibak = []        # [(motivum, bemenet_id)] — 0 sor, kivétel nélkül
++
++    for bid, utvonal, _leiras in bem:
++        utak, jegyzetek = tsv_fajl_utak(utvonal, root)
++        if not utak:
++            nem_mot.append((bid, utvonal, '; '.join(jegyzetek) if jegyzetek else 'nincs TSV-fájl'))
++            continue
++        oszlopos_utankent = {}
++        hianyzo = []
++        for u in utak:
++            sz = fajl_szoveg(root, u)
++            if sz is None:
++                hianyzo.append(u)
++                continue
++            fej, s = tsv_pars(sz)
++            if not fej:
++                hianyzo.append('%s (nincs fejléc)' % u)
++                continue
++            m = motívum_oszlopok(fej, s, kanon)
++            if m:
++                oszlopos_utankent[u] = (fej, s, m)
++        if hianyzo:
++            nem_eld.append((bid, utvonal, 'nem olvasható: %s' % '; '.join(hianyzo)))
++            continue
++        if not oszlopos_utankent:
++            nem_mot.append((bid, utvonal, 'nincs motívumoszlop'))
++            continue
++        oszlopos.append((bid, utvonal, sorted(oszlopos_utankent)))
++        for m0 in mot:
++            db = 0
++            for _u, (_fej, s, moszlopok) in oszlopos_utankent.items():
++                for r in s:
++                    for ix in moszlopok:
++                        if ix < len(r) and (r[ix].strip() == m0 or r[ix].strip() == MINDEN_MOTIVUM):
++                            db += 1
++                            break
++            sorok[(m0, bid)] = db
++            if db == 0 and (m0, bid) not in kiv:
++                hibak.append((m0, bid))
++
++    return {
++        'root': root,
++        'motivumok': mot,
++        'kanonikus': kanon,
++        'kivetelek': kiv,
++        'oszlopos': oszlopos,
++        'nem_motivumonkenti': nem_mot,
++        'nem_eldontheto': nem_eld,
++        'sorok': sorok,
++        'hibak': hibak,
++    }
++
++
++def main():
++    ap = argparse.ArgumentParser(description='Bemenet-teljesség kapu: a küszöbös motívumok '
++                                             'kötelező motívumonkénti bemeneteihez legalább 1 sor kell.')
++    ap.add_argument('--root', default=ROOT, help='a repó gyökere (alap: a szkript helyéből)')
++    ap.add_argument('--kapu', action='store_true', help='kapu mód: kilépési kód 1, ha HIBA van')
++    a = ap.parse_args()
++    e = ellenoriz(a.root)
++
++    print('BEMENET-TELJESSÉG')
++    print('repó: %s' % e['root'])
++    print('küszöbös motívumok (%d): %s' % (len(e['motivumok']), ', '.join(e['motivumok'])))
++    print('jóváhagyott kivételek: %d' % len(e['kivetelek']))
++    print()
++
++    if not e['motivumok']:
++        print('HIBA: a lap_kuszob.tsv-ből nem olvasható küszöbös motívum (elerte_kuszobot=igen).')
++        return 2
++    if not e['oszlopos']:
++        print('HIBA: nincs motívumoszlopos kötelező-aktív bemenet.')
++        return 2
++
++    print('Táblázat — küszöbös motívum × kötelező motívumonkénti bemenet:')
++    print('sorsz. | motívum | bemenet | sorok | állapot')
++    sorsz = 0
++    for bid, utvonal, _fajlok in e['oszlopos']:
++        for m0 in e['motivumok']:
++            sorsz += 1
++            db = e['sorok'].get((m0, bid), 0)
++            if (m0, bid) in e['kivetelek']:
++                allapot = 'kivétel'
++            elif db == 0:
++                allapot = 'HIBA'
++            else:
++                allapot = 'rendben'
++            print('%d | %s | %s (%s) | %d | %s' % (sorsz, m0, bid, utvonal, db, allapot))
++    print()
++
++    print('HIBA-k (0 sor, kivétel nélkül) — %d:' % len(e['hibak']))
++    for m0, bid in e['hibak']:
++        print('HIBA  %s  %s: 0 sor' % (m0, bid))
++    print()
++
++    print('nem_motivumonkenti (nem motívumonkénti) — %d:' % len(e['nem_motivumonkenti']))
++    for bid, utvonal, jegyzet in e['nem_motivumonkenti']:
++        print('  %s  %s  (%s)' % (bid, utvonal, jegyzet))
++    print()
++    print('nem_eldontheto — %d:' % len(e['nem_eldontheto']))
++    for bid, utvonal, indok in e['nem_eldontheto']:
++        print('  %s  %s  (%s)' % (bid, utvonal, indok))
++    print()
++
++    if e['hibak']:
++        print('EREDMÉNY: HIBA (%d hiányzó, %d kivétellel eltakart)' %
++              (len(e['hibak']), len(e['kivetelek'])))
++    else:
++        print('EREDMÉNY: RENDBEN')
++    return 1 if (a.kapu and e['hibak']) else 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+
+diff --git a/eszkozok/teszt_bemenet_teljesseg.py b/eszkozok/teszt_bemenet_teljesseg.py
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/eszkozok/teszt_bemenet_teljesseg.py
+@@ -0,0 +1,121 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++teszt_bemenet_teljesseg.py — a bemenet-teljesség kapu (`eszkozok/bemenet_teljesseg.py`) tesztje
++ideiglenes könyvtárban.
++
++Az ismerten jó és rossz esetek: hiányzó sor → HIBA; kivétellel → nincs HIBA; nem motívumonkénti
++tábla → nem számít; nem küszöbös motívum → nem számít; a „*” minden-motívum érték; a pár-tábla
++(id_a / id_b). Futtatás: python eszkozok/teszt_bemenet_teljesseg.py
++"""
++import os
++import shutil
++import sys
++import tempfile
++import unittest
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, ESZKOZOK)
++import bemenet_teljesseg as BT  # noqa: E402
++
++KUSZOB_FEJ = 'id\tfo_elofordulas\telerte_kuszobot\tproveniencia'
++MOTIVUM_FEJ = 'id\tcim'
++BEMENET_FEJ = 'id\tutvonal\tleiras\tkotelezo\tallapot'
++VISSZHANG_FEJ = 'motivum\tstrong\tigehely\tforras'
++
++
++def kuszob_sor(mid, elerte):
++    return '\t'.join([mid, '6', elerte, 'x'])
++
++
++class BemenetTeljessegTeszt(unittest.TestCase):
++    def setUp(self):
++        self.root = tempfile.mkdtemp(prefix='bemenet_teljesseg_')
++        # Alap: két küszöbös (ALVIL, ANTROP) és egy nem küszöbös (HODIT) motívum.
++        self.ir('adat/lap_kuszob.tsv', '# c\n%s\n%s\n%s\n%s\n' % (
++            KUSZOB_FEJ,
++            kuszob_sor('ALVIL-001', 'igen'),
++            kuszob_sor('ANTROP-001', 'igen'),
++            kuszob_sor('HODIT-001', 'nem')))
++        self.ir('adat/motivumok.tsv', '# c\n%s\nALVIL-001\tAlvil\nANTROP-001\tAntrop\nHODIT-001\tHodit\n'
++                % MOTIVUM_FEJ)
++        # A bemeneti jegyzék: B38/B39 motívumoszlopos, B66 nem, B46 pár, B53 „*”.
++        self.ir('adat/lapgen_bemenetek.tsv', '# c\n%s\n'
++                'B38\tadat/visszhang_megfelelok.tsv\tvisszhang\tigen\taktiv\n'
++                'B39\tadat/visszhang_tanuk.tsv\ttanuk\tigen\taktiv\n'
++                'B66\tadat/lapgen_sablonok.tsv\tsablon\tigen\taktiv\n'
++                'B46\tadat/motivum_kapcsolatok.tsv\tkapcsolatok\tigen\taktiv\n'
++                'B53\tadat/funkcio_kapcsolok.tsv\tkapcsolok\tigen\taktiv\n'
++                % BEMENET_FEJ)
++        # B38: csak ALVIL-nak van sora, ANTROP-nak nincs (a HODIT nem küszöbös).
++        self.ir('adat/visszhang_megfelelok.tsv', '# c\n%s\nALVIL-001\tH0127\t1Móz 1:1\ttargum\n'
++                % VISSZHANG_FEJ)
++        self.ir('adat/visszhang_tanuk.tsv', '# c\n%s\nALVIL-001\t1Móz 1:1\tgorog\tx\n'
++                % VISSZHANG_FEJ)
++        self.ir('adat/lapgen_sablonok.tsv', '# c\nkulcs\tmondat\ns9.bevezeto\tBevezető.\n')
++        self.ir('adat/motivum_kapcsolatok.tsv', '# c\nid_a\tid_b\ttipus\n'
++                'ALVIL-001\tHODIT-001\tpar\n')
++        self.ir('adat/funkcio_kapcsolok.tsv', '# c\nkapcsolo\tid\tallapot\n'
++                'SZOTARI_GERINC\t*\tkivetel\n')
++
++    def tearDown(self):
++        shutil.rmtree(self.root, ignore_errors=True)
++
++    def ir(self, ut, szoveg):
++        p = os.path.join(self.root, *ut.split('/'))
++        os.makedirs(os.path.dirname(p), exist_ok=True)
++        with open(p, 'w', encoding='utf-8', newline='\n') as f:
++            f.write(szoveg)
++
++    def hibak(self):
++        return set(tuple(h) for h in BT.ellenoriz(self.root)['hibak'])
++
++    # --- esetek
++    def test_hianyzo_sor_hiba(self):
++        # ANTROP-001-nek nincs sora a B38-ban és a B39-ben sem.
++        self.assertIn(('ANTROP-001', 'B38'), self.hibak())
++        self.assertIn(('ANTROP-001', 'B39'), self.hibak())
++
++    def test_meglevo_sor_nem_hiba(self):
++        # ALVIL-001-nek van sora mindkettőben.
++        self.assertNotIn(('ALVIL-001', 'B38'), self.hibak())
++        self.assertNotIn(('ALVIL-001', 'B39'), self.hibak())
++
++    def test_kivetellel_nincs_hiba(self):
++        self.ir('adat/bemenet_teljesseg_kivetelek.tsv', '# c\n'
++                'motivum\tbemenet\tindok\tdontes_ref\tproveniencia\n'
++                'ANTROP-001\tB38\tindok\tDT-x\tscope=manual | forras=teszt | ts=2026-12-16\n')
++        self.assertNotIn(('ANTROP-001', 'B38'), self.hibak())
++        # A B39-re nincs kivétel, az továbbra is HIBA.
++        self.assertIn(('ANTROP-001', 'B39'), self.hibak())
++
++    def test_nem_motivumonkenti_nem_szamit(self):
++        e = BT.ellenoriz(self.root)
++        nem_mot = {bid for bid, _u, _j in e['nem_motivumonkenti']}
++        oszlopos = {bid for bid, _u, _f in e['oszlopos']}
++        self.assertIn('B66', nem_mot)
++        self.assertNotIn('B66', oszlopos)
++        self.assertNotIn(('ANTROP-001', 'B66'), self.hibak())
++
++    def test_nem_kuszobos_nem_szamit(self):
++        # HODIT-001 (elerte_kuszobot=nem) hiánya a B38-ban nem HIBA.
++        self.assertNotIn(('HODIT-001', 'B38'), self.hibak())
++
++    def test_csillag_minden_motivumra(self):
++        # A B53-ban csak „*” sor áll: minden küszöbös motívumra érvényes, nincs HIBA.
++        self.assertNotIn(('ALVIL-001', 'B53'), self.hibak())
++        self.assertNotIn(('ANTROP-001', 'B53'), self.hibak())
++
++    def test_par_tabla_id_a_id_b(self):
++        # A B46-ban az ALVIL a pár egyik tagja; az ANTROP egyikben sem áll.
++        self.assertNotIn(('ALVIL-001', 'B46'), self.hibak())
++        self.assertIn(('ANTROP-001', 'B46'), self.hibak())
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=1)
+
+diff --git a/eszkozok/ures_szakasz.py b/eszkozok/ures_szakasz.py
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/eszkozok/ures_szakasz.py
+@@ -0,0 +1,264 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++ures_szakasz.py — az üres szakasz kapu (D35 „Hiányzó kapuk (2)”: üres szakasz).
++
++A szabály: egy generált lapon az a szakasz üres, amelynek a címsora és a következő azonos vagy
++magasabb szintű címsora között csak sablonmondat (bevezető, a lapgen_sablonok.tsv-ből) és üres
++sor áll: táblázat, lista vagy más tartalom nincs. Ez HIBA. Az a szakasz nem üres, amelynek a
++sablonja kifejezetten „nincs adat” mondatot mond ki (kimondott hiány): ezt a kapu külön
++`jelzett_hiany` osztályba sorolja.
++
++A sablonmondat felismerése a lapgen_sablonok.tsv mondataiból készül, a {…} helyőrzők helyén
++bármilyen szöveggel; a mintaillesztést a teszt (eszkozok/teszt_ures_szakasz.py) ellenőrzi. A
++csupa-helyőrző vagy nagyon rövid mondat (pl. „{n}”, „—”) minden sorra illenék, ezért a kapu csak
++a kellően hosszú, felismerhető mondatokra illeszt.
++
++Használat:
++    python eszkozok/ures_szakasz.py                  # a két lexikon-mappát nézi (jelentés)
++    python eszkozok/ures_szakasz.py --kapu           # kapu: kilépési kód 1, ha HIBA van
++    python eszkozok/ures_szakasz.py --root <repó-gyökér> <fájl|glob> ...
++Kilépési kód: 0 rendben, 1 HIBA (--kapu módban), 2 használati hiba.
++"""
++import argparse
++import glob
++import os
++import re
++import sys
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++
++SABLONOK = 'adat/lapgen_sablonok.tsv'
++ALAP_GLOBOK = ('generalt_proba/lexikon/*_TUDOMANYOS.md', 'lexikon/*_TUDOMANYOS.md')
++
++# A sablonmondat {…} helyőrzője (a | után a névelő/elválasztó, nem a név része).
++HELYORZO_RX = re.compile(r'\{[^{}]*\}')
++# Címsor (Markdown): a #-ek száma a szint.
++CIMSOR_RX = re.compile(r'^(#{1,6})\s+(.*)$')
++# Az „üres blokk” gépi jelölői (a generátor kimondott hiánya).
++URES_JELOLO_RX = re.compile(r'^<!--\s*(ÜRES-BLOKK|ÜRES-NYELV)\b')
++# Az „üres blokk” látható zárójeles sora („*(üres blokk: …; a hiány nincs kitöltve …)*”).
++URES_BLOKK_SOR_RX = re.compile(r'\(üres blokk:')
++# A kimondott hiány kulcs-mintája (pl. s9.tanu.nincs, s4.p8.rokon.nincs_kinyeres).
++NINCS_KULCS_RX = re.compile(r'(^|\.)(nincs|hiany)(\.|_|$)')
++# A kimondott hiány szó-mintái a mondat szövegében (a helyőrzők törlése után).
++NINCS_SZAVAK = ('nincs', 'nem szerepel', 'nem közöl', 'nem állapítható', 'még nem',
++                'nincs megadva', 'nincs kitöltve', 'nem történt')
++# A sablonmondat szó szerinti (nem helyőrző) betűinek legalacsonyabb száma a mintához.
++MIN_LITERAL = 20
++
++
++# ----------------------------------------------------------------------------- TSV (split, nem csv)
++def tsv_pars(szoveg):
++    """(fejléc, sorok) a TSV szövegből; a #-sorok és az üres sorok nélkül."""
++    fej, sorok = None, []
++    for sor in (szoveg or '').split('\n'):
++        sor = sor.rstrip('\r')
++        if not sor.strip() or sor.startswith('#'):
++            continue
++        if fej is None:
++            fej = sor.split('\t')
++            continue
++        sorok.append(sor.split('\t'))
++    return fej or [], sorok
++
++
++def fajl_szoveg(root, ut):
++    p = os.path.join(root, *ut.split('/'))
++    if not os.path.isfile(p):
++        return None
++    with open(p, encoding='utf-8') as f:
++        return f.read()
++
++
++# ----------------------------------------------------------------------------- sablonmondatok
++def sablon_regex(mondat):
++    """A sablonmondatból regex: a {…} helyőrzők helyén bármilyen szöveg, a többi szó szerint."""
++    darabok = HELYORZO_RX.split(mondat)
++    res = []
++    for i, darab in enumerate(darabok):
++        res.append(re.escape(darab))
++        if i < len(darabok) - 1:
++            res.append('.*?')
++    return re.compile('^' + ''.join(res) + '$')
++
++
++def sablonok(root):
++    """[{kulcs, regex, nincs_adat}] a lapgen_sablonok.tsv mondataiból (a túl rövid mondatok nélkül)."""
++    fej, sorok = tsv_pars(fajl_szoveg(root, SABLONOK))
++    i_k = fej.index('kulcs') if 'kulcs' in fej else -1
++    i_m = fej.index('mondat') if 'mondat' in fej else -1
++    ki = []
++    if i_k < 0 or i_m < 0:
++        return ki
++    for r in sorok:
++        if i_k >= len(r) or i_m >= len(r):
++            continue
++        kulcs, mondat = r[i_k].strip(), r[i_m].strip()
++        if not kulcs or not mondat:
++            continue
++        literal = HELYORZO_RX.sub('', mondat)
++        if len(re.sub(r'\s', '', literal)) < MIN_LITERAL:
++            continue
++        szoveg_ures = HELYORZO_RX.sub(' ', mondat).lower()
++        nincs_adat = bool(NINCS_KULCS_RX.search(kulcs)) or \
++            any(sz in szoveg_ures for sz in NINCS_SZAVAK)
++        ki.append({'kulcs': kulcs, 'regex': sablon_regex(mondat), 'nincs_adat': nincs_adat})
++    return ki
++
++
++# ----------------------------------------------------------------------------- a lap elemzése
++def _sor_tipusa(sor, sablonok):
++    """A nem üres, nem megjegyzés sor besorolása: 'tartalom', 'cimsor', 'hiany', 'sablon' vagy None."""
++    s = sor.strip()
++    if not s:
++        return None
++    if CIMSOR_RX.match(s):
++        return 'cimsor'
++    if s.startswith('<!--'):
++        return 'hiany' if URES_JELOLO_RX.match(s) else None
++    if URES_BLOKK_SOR_RX.search(s):
++        return 'hiany'
++    # Táblázat, HTML-blokk, idézet: tartalom.
++    if s.startswith('|') or s.startswith('>') or s.startswith('<') or s.startswith('```'):
++        return 'tartalom'
++    # Lista: tartalom (a sablonlista-elemek is listaként állnak; nem bevezető).
++    if re.match(r'^([-*+]|\d+[.)])\s+', s):
++        return 'tartalom'
++    # A maradék próza: sablonmondat, ha illik valamelyik sablonra.
++    tiszta = re.sub(r'<!--.*?-->', '', s).strip()
++    if not tiszta:
++        return None
++    for sb in sablonok:
++        if sb['regex'].match(tiszta):
++            return 'hiany' if sb['nincs_adat'] else 'sablon'
++    return 'tartalom'
++
++
++def szakaszok(szoveg):
++    """[(sorszám 1-alapú, szint, cím, test-sorok)] a lap címsoraiból, a test a következő
++    azonos vagy magasabb szintű címsorig tart."""
++    sorok = szoveg.split('\n')
++    cimsorok = []
++    for n, sor in enumerate(sorok, 1):
++        m = CIMSOR_RX.match(sor.rstrip('\r'))
++        if m:
++            cimsorok.append((n, len(m.group(1)), m.group(2).strip()))
++    ki = []
++    for k, (n, szint, cim) in enumerate(cimsorok):
++        veg = len(sorok)
++        for n2, szint2, _cim2 in cimsorok[k + 1:]:
++            if szint2 <= szint:
++                veg = n2 - 1
++                break
++        ki.append((n, szint, cim, sorok[n:veg]))
++    return ki
++
++
++def lap_ellenoriz(szoveg, sablonok):
++    """(uresek, jelzett_hianyok) egy lapra: [(sorszám, cím)], [(sorszám, cím)].
++
++    Üres (HIBA) az a szakasz, amelynek a címsora és a következő azonos vagy magasabb szintű
++    címsora között csak sablonmondat (bevezető) és üres sor/megjegyzés áll, tartalom nélkül.
++    A csak címsorból álló (bevezető nélküli) szakasz — pl. egy kereszthivatkozás-átirányítás —
++    nem üres. A kimondott hiány („üres blokk” jelölő vagy „nincs adat” sablon) jelzett_hiany.
++    """
++    uresek, jelzett = [], []
++    for n, _szint, cim, test in szakaszok(szoveg):
++        van_tartalom = False
++        van_hiany = False
++        van_sablon = False
++        for sor in test:
++            tipus = _sor_tipusa(sor, sablonok)
++            if tipus == 'tartalom' or tipus == 'cimsor':
++                van_tartalom = True
++            elif tipus == 'hiany':
++                van_hiany = True
++            elif tipus == 'sablon':
++                van_sablon = True
++            # None (üres/megjegyzés) nem számít
++        if van_tartalom:
++            continue
++        if van_hiany:
++            jelzett.append((n, cim))
++        elif van_sablon:
++            uresek.append((n, cim))
++        # a csak címsorból álló szakasz nem hiba
++    return uresek, jelzett
++
++
++def fajl_utak(args, root):
++    """A megadott fájl/glob listák kifejtése (alap: a két lexikon-mappa)."""
++    mintak = list(args) if args else list(ALAP_GLOBOK)
++    utak = []
++    for minta in mintak:
++        if '*' in minta or '?' in minta:
++            utak.extend(sorted(glob.glob(os.path.join(root, minta))))
++        elif os.path.isabs(minta) and os.path.isfile(minta):
++            utak.append(minta)
++        elif os.path.isfile(os.path.join(root, minta)):
++            utak.append(os.path.join(root, minta))
++    # egyedi, rendezett
++    return sorted(set(os.path.normpath(u) for u in utak))
++
++
++def main():
++    ap = argparse.ArgumentParser(description='Üres szakasz kapu: címsor + bevezető tartalom nélkül = HIBA.')
++    ap.add_argument('--root', default=ROOT, help='a repó gyökere (alap: a szkript helyéből)')
++    ap.add_argument('--kapu', action='store_true', help='kapu mód: kilépési kód 1, ha HIBA van')
++    ap.add_argument('fajlok', nargs='*', help='fájl vagy glob (alap: a két lexikon-mappa)')
++    a = ap.parse_args()
++
++    sb = sablonok(a.root)
++    if not sb:
++        print('HIBA: a lapgen_sablonok.tsv-ből nem olvasható sablonmondat.')
++        return 2
++
++    utak = fajl_utak(a.fajlok, a.root)
++    if not utak:
++        print('HIBA: nincs vizsgálandó lap (a megadott fájl/glob nem ad találatot).')
++        return 2
++
++    print('ÜRES SZAKASZ — %d lap, %d sablonmondat' % (len(utak), len(sb)))
++    print()
++    ossz_ures = 0
++    ossz_jelzett = 0
++    for ut in utak:
++        try:
++            with open(ut, encoding='utf-8') as f:
++                szoveg = f.read()
++        except OSError:
++            print('HIBA: nem olvasható: %s' % ut)
++            continue
++        uresek, jelzett = lap_ellenoriz(szoveg, sb)
++        ossz_ures += len(uresek)
++        ossz_jelzett += len(jelzett)
++        try:
++            rel = os.path.relpath(ut, a.root).replace(os.sep, '/')
++        except ValueError:
++            rel = ut
++        print('%s' % rel)
++        if uresek:
++            for n, cim in uresek:
++                print('  HIBA           %d. sor  %s' % (n, cim))
++        if jelzett:
++            for n, cim in jelzett:
++                print('  jelzett_hiany  %d. sor  %s' % (n, cim))
++        if not uresek and not jelzett:
++            print('  rendben')
++    print()
++    print('ÖSSZESEN: %d üres (HIBA), %d jelzett_hiany' % (ossz_ures, ossz_jelzett))
++    if ossz_ures:
++        print('EREDMÉNY: HIBA')
++    else:
++        print('EREDMÉNY: RENDBEN')
++    return 1 if (a.kapu and ossz_ures) else 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+
+diff --git a/eszkozok/teszt_ures_szakasz.py b/eszkozok/teszt_ures_szakasz.py
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/eszkozok/teszt_ures_szakasz.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++teszt_ures_szakasz.py — az üres szakasz kapu (`eszkozok/ures_szakasz.py`) tesztje.
++
++Az ismerten jó és rossz esetek: üres szakasz (címsor + bevezető) → HIBA; tartalommal → nem HIBA;
++csak „nincs adat” mondattal → jelzett_hiany; az alszakaszok helyes kezelése (a szülő nem üres, a
++saját bevezetővel nem rendelkező alszakasz üres). A mintaillesztést is ez ellenőrzi (a helyőrzők
++a sablonmondatban bármilyen szöveggel illeszkednek). Futtatás: python eszkozok/teszt_ures_szakasz.py
++"""
++import os
++import shutil
++import sys
++import tempfile
++import unittest
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, ESZKOZOK)
++import ures_szakasz as USZ  # noqa: E402
++
++SABLON_FEJ = 'kulcs\tmondat'
++BEVEZETO = 'Ez a bevezető mondat a kilencedik szakaszhoz, elég hosszú ahhoz, hogy felismerhető legyen.'
++NINCS_ADAT = 'A vizsgált helyekhez ez a szócikk nem közöl értelmező tanút.'
++# Helyőrzős sablon: a {…} helyén bármilyen szöveg állhat.
++HELYORZOS = 'A motívum {n} igehelyen fordul elő, {konyvek} bibliai könyvben.'
++
++
++def sablon_szoveg(torzs):
++    return '# c\n%s\n%s\n' % (SABLON_FEJ, torzs)
++
++
++class UresSzakaszTeszt(unittest.TestCase):
++    def setUp(self):
++        self.root = tempfile.mkdtemp(prefix='ures_szakasz_')
++        self.ir('adat/lapgen_sablonok.tsv', sablon_szoveg(
++            's9.bevezeto\t%s\ns9.tanu.nincs\t%s\ns9.osszegzo\t%s\n' %
++            (BEVEZETO, NINCS_ADAT, HELYORZOS)))
++        self.sb = USZ.sablonok(self.root)
++
++    def tearDown(self):
++        shutil.rmtree(self.root, ignore_errors=True)
++
++    def ir(self, ut, szoveg):
++        p = os.path.join(self.root, *ut.split('/'))
++        os.makedirs(os.path.dirname(p), exist_ok=True)
++        with open(p, 'w', encoding='utf-8', newline='\n') as f:
++            f.write(szoveg)
++
++    def ellenoriz(self, szoveg):
++        uresek, jelzett = USZ.lap_ellenoriz(szoveg, self.sb)
++        return {c for _n, c in uresek}, {c for _n, c in jelzett}
++
++    # --- esetek
++    def test_ures_szakasz_hiba(self):
++        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n## Kolofon\n\nzáró tartalom\n'
++               % BEVEZETO)
++        uresek, jelzett = self.ellenoriz(lap)
++        self.assertIn('9. Hatástörténet', uresek)
++        self.assertNotIn('9. Hatástörténet', jelzett)
++
++    def test_tartalommal_nem_hiba(self):
++        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n| A | B |\n|---|---|\n| x | y |\n\n'
++               '## Kolofon\n' % BEVEZETO)
++        uresek, _jelzett = self.ellenoriz(lap)
++        self.assertNotIn('9. Hatástörténet', uresek)
++
++    def test_csak_nincs_adat_jelzett_hiany(self):
++        lap = '# 📖 TESZT\n\n## 9. Hatástörténet\n\n%s\n\n## Kolofon\n' % NINCS_ADAT
++        uresek, jelzett = self.ellenoriz(lap)
++        self.assertNotIn('9. Hatástörténet', uresek)
++        self.assertIn('9. Hatástörténet', jelzett)
++
++    def test_alszakaszok(self):
++        # A „## 2.”-nek van alszakasza (nem üres); az „### Alfa” csak bevezetőből áll (üres).
++        lap = ('# 📖 TESZT\n\n## 2. Szótári háttér\n\n### Alfa\n\n%s\n\n### Béta\n\n'
++               '## 3. Következő\n' % BEVEZETO)
++        uresek, _jelzett = self.ellenoriz(lap)
++        self.assertIn('Alfa', uresek)
++        self.assertNotIn('2. Szótári háttér', uresek)
++
++    def test_helyorzo_illesztes(self):
++        # A {n} és {konyvek} helyőrzők helyén bármilyen szöveg áll: ez is sablonmondat, nem tartalom.
++        lap = ('# 📖 TESZT\n\n## 2. Szótári háttér\n\nA motívum 11 igehelyen fordul elő, '
++               '6 bibliai könyvben.\n\n## 3. Következő\n')
++        uresek, _jelzett = self.ellenoriz(lap)
++        self.assertIn('2. Szótári háttér', uresek)
++
++    def test_csak_cimsor_nem_hiba(self):
++        # A bevezető nélküli, csak címsorból álló szakasz (pl. átirányítás) nem üres.
++        lap = '# 📖 TESZT\n\n#### 4.11. Visszhang (l. [9. Hatástörténet](#9))\n\n#### 4.12. Más\n'
++        uresek, _jelzett = self.ellenoriz(lap)
++        self.assertNotIn('4.11. Visszhang (l. [9. Hatástörténet](#9))', uresek)
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=1)
+
+diff --git a/adat/SEMA.md b/adat/SEMA.md
+--- a/adat/SEMA.md
++++ b/adat/SEMA.md
+@@ -3405,4 +3405,31 @@
+ **`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
+ 
++### 2.102 `bemenet_teljesseg_kivetelek.tsv` — a bemenet-teljesség kapu jóváhagyott kivételei (KÜLSŐ javaslat, 2026-12-16)
++
++**Javaslattábla, nem kanonikus adat** (a kapu: `eszkozok/bemenet_teljesseg.py`, D35 „Hiányzó kapuk (1)”). A
++bemenet-teljesség kapu minden küszöbös motívumra (`lap_kuszob.tsv`, `elerte_kuszobot = igen`) minden kötelező
++(`kotelezo = igen`) és aktív (`allapot = aktiv`), motívumonkénti (motívumazonosító-oszlopos) bemenetre legalább 1 sort
++követel; a hiány HIBA, hacsak itt nincs jóváhagyott kivétel. A kivétel indoka az, hogy az adott bemenet az adott
++motívumra jogosan üres (pl. nincs motívumközi kapcsolata, nem jelent meg kiadásban, nincs tematikus saját szava vagy
++olvasói indoklása).
++
++| Oszlop | Tartalom |
++|---|---|
++| `motivum` | a küszöbös motívum azonosítója (pl. `ANTROP-001`) |
++| `bemenet` | a `lapgen_bemenetek.tsv` (2.66) `id`-je (pl. `B38`) |
++| `indok` | miért jogos a 0 sor (nem üres) |
++| `dontes_ref` | a döntés vagy tétel, amely a kivételt indokolja (nem üres) |
++| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
++
++**Kulcs:** `motivum` + `bemenet`. A fájl hiánya = nincs kivétel. A kapu a `(motivum, bemenet)` párt nézi; a kivétellel
++eltakart hiány nem HIBA (a kimenet `kivétel` állapotot ír). A javasolt kezdő sorok — a valódi hiányok (ANTROP-001 és
++ALVIL-001 a B38/B39-en) nélkül — az eredményfájlban állnak: `naplok/KULSO_DEEPSEEK_ket_kapu_eredmeny_2026-12-16.md`.
++Az `id` azonosító az orkesztrátoré: a kapu a kivétellistát javaslatként olvassa, a jóváhagyás (a `dontes_ref` száma)
++az orkesztrátortól jön.
++
+ ## 3. Integritási szabályok
+
+diff --git a/.github/workflows/ellenorzes.yml b/.github/workflows/ellenorzes.yml
+--- a/.github/workflows/ellenorzes.yml
++++ b/.github/workflows/ellenorzes.yml
+@@ -603,3 +603,7 @@
+       - name: F294 folt-kapu (E49) teszt
+         run: python eszkozok/teszt_folt_kapu.py
++      - name: bemenet-teljesség kapu teszt (KÜLSŐ javaslat, 2026-12-16)
++        run: python eszkozok/teszt_bemenet_teljesseg.py
++      - name: üres szakasz kapu teszt (KÜLSŐ javaslat, 2026-12-16)
++        run: python eszkozok/teszt_ures_szakasz.py
+       - name: F241-K54 szamlalo-pontossag (E51) teszt

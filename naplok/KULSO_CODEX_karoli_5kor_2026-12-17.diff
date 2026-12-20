@@ -1,0 +1,418 @@
+diff --git a/eszkozok/szoto/hibrid.py b/eszkozok/szoto/hibrid.py
+--- a/eszkozok/szoto/hibrid.py
++++ b/eszkozok/szoto/hibrid.py
+@@ -1210,6 +1210,240 @@
+     return (next(iter(nevek)), 'nev') if nevek else (next(iter(koz)), 'nevszoi')
+ 
+ 
++
++# Ötödik kör: lemmatípus-jelöltek az előző családfelmérésből, korpuszos kapuval.
++_OT_IGE = tuple("""
++ad adakozik adattatik aggat alkalmaz alkudozik alásülylyed avúl
++barangol beborít bedug beevez bejár belefú belefúl betelik
++betolakodik bezáratik bir bizonyít boldogul bolondoskodik bosszankodik botlik
++bujtogat bukkan burkolózik buzgolkodik buzog bámul bánt bántalmaz
++bérel bújik búslakodik búsul bűnhődik csapong cselekszik csepereg
++csudál csudálkozik csúfkodik csúfolkodik csúfoskodik csügg czirógat cziterázik
++czivódik dagaszt dalolgat dicsér dolgoztat duzzad dúslakodik düledezik
++dől dőzsöl elavul elbolondít elborzad elenyészik elfeledkezik elfelejt
++elfáraszt elhagy elhurczoltatik elijed elindúl ellankad elmul elnyeletik
++elnyújtózkodik elolvad eloszlik elprédáltatik elrémül elszakasztatik elsötétedik elsüllyed
++elsülyed eltaszít eltaszíttatik eltikkad eltiltatik eltávolodik eltünik elveszíttetik
++elvégeződik elárasztatik elégít előtörtet emlittetik emésztetik engedelmeskedik enyészik
++epekedik epeszt ered ereszkedik erőszakoskodik erősítget eseng esik
++eszik evez ezerszeresedik fajtalankodik fegyverkezik fehérlik felbomlik feldúl
++felejtkezik felfakad felháborít feljegyeztetik feljön felkerekedik fellobban felocsudik
++feloldódik felriad felsarjaz felvidul felzúdul feszít figyel fogadtatik
++fogdos foglalatoskodik foglalkozik folydogál fonódik fosztogat fut futkos
++fuvolázik félreáll fénylik fészkel fúj fülel fütyöl fő
++főz gerjedezik gerjeszt gyakoroltatik gyaláz gyarapodik gyujt gyújt
++gyümölcsözik gyűlik gúnyolódik hadakozik hagy hajlik hajlong hajtatik
++halad hall halmoz hamvad hangicsál hanyatlik harczol hatalmaskodik
++hazaoszlik helyes hemzseg hinteget hizeleg hiúsul hordatik hordoztatik
++hurczol háborog hág hárít hátraszorul házasodik hívogat hízeleg
++hízelkedik hömpölyög hörpenget húz húzatik igazgattatik illatozik illik
++imádkozik int irattatik irányul iszik javítgattatik jegyez járkál
++játszadozik jön jövendölget kalmárkodik kap kapkod kapál kenegetőzik
++keresztülszúr kesereg kezeskedik kidől kifoszt kiindul kijelöltetik kijődögél
++kiköt kimul kipusztít kirekeszt kirekesztetik kisértetik kitelel kitárul
++kiált kiűzetik kohol károg káromkodik káromol kéjeleg kérkedik
++kérődzik késik késlekedik készít kíván kóstol kóvályog költ
++költetik könnyít könyörög környékez körűláll köszönt követel következik
++közeleg küldözget különbözik különszakad lakik lakmározik lankad leborúl
++legelészik legyőzetik leirattatik lejön lel lelövöldöz leomlik lep
++letelepszik letelik levágattatik leöl liheg lop lovagol lövöldöz
++makacskodik mardos megapad megbolondul megborzad megbotlik megdermed megelőz
++megerőtlenül megfehéredik megfelejtkezik megfojtatik megfoszt megfélemlik meghanyatlik megharczol
++meghasonlik meghiusul megijed megiratik megiszonyodik megittasodik megkedvel megkínoz
++meglankad meglapul megmelegszik megmível megnépesít megoldódik megpecsétel megrázatik
++megrövidíttetik megrövidül megsegíttetik megsiketül megszerződik megszomorodik megszünik megtompul
++megtámadtatik megtántorodik megtér megundorodik megutál megutáltatik megzavarodik megállapodik
++megóv megöröködik melegszik melegül mellőztetik menekedik merészkedik merít
++metszetik mosakodik mosódik mulat mulatozik mázol múlik működik
++nemz nevel nyal nyaral nyargal nyer nyerekedik nyilatkozik
++nyiratkozik nyomorgattatik nyomul nyughatatlankodik nyujt nyujtózkodik nyúlik nyű
++nélkülöz némul nézeget oktat omlik ordítozik országol ostoroztatik
++oszt osztozkodik paskoltatik pezsdűl pillog pironkodik piszkolódik pusztít
++pártol példáz ragaszt rajtakap rakodik rejteget rejtőzik rejtőzködik
++rendez rendül repdes rimánkodik robog rágalmaz rángatózik rázogat
++rémítget rémül részegül rövidíttetik sajdít sajnálkozik sajtol seregel
++serken setétül siettet sirattatik sokasul sorakozik szaggattatik szagol
++szedetik szegdel szegődik szemlélődik szendereg szeret szikrázik szolgál
++szomjazik szomjuhozik szunnyadozik száguldozik számláltatik százszorosodik szédül szétfő
++szétmorzsoltatik szétmállik szétporlik szétriad szétromboltatik szétszakadozik szóratik szökdel
++szökdös születik szünik szürcsöl sínlődik sír sóhajt sötétül
++sülyed tajtékozik tanusít tanúskodik tapint tapogatózik telel telik
++teljesedik terpeszkedik terít tetszik tikkad tilt tipor tisztul
++tolvajkodik tánczol táplál tátog távozik tör törekszik túlárad
++tündököl tünik tüzel udvarol utolér vadászik vagdal varrogat
++vegyül verseng vesződik vetődik vidámít vigasztal világít virrad
++virraszt virágzik visszatartóztat vitézkedik vonatkozik vág vágatik vágyakozik
++válik vállalkozik vásárol védelmez vétkezik vígad vív zajong
++zaklat záratik zároltatik zöldül áldozik általgázol árad áradozik
++áraszt árt árul ás átal átfúródik ébred ég
++él élősködik énekel étkezik ír óhajt öldököl öletik
++öltön-ölettetik ömleszt ömlik öregbül öröl örül összetapad összevagdal
++összezsugorodik övezkedik özönlik útál üvölt őrizkedik őrködik
++""".split())
++_OT_NEV = tuple("""
++Aczmon Ahirám Ard Arod Aréli Aróer Asera Atróth-Adár
++Baala Barnea Bathsua Baál-Gád Baál-Peor Baálzebub Beerseba Bela
++Beth-Hajjesimóth Betlehem Beér-Seba Bál-Peór Béth-Horon Béth-Seán Béthfágé Egla
++Eláth Emáth Epafróditus Gerson Gérson Haggi Havila Heczron
++Heldai Helef Hetlón Hohám Hufám Husim Hámul Hánok
++Hélám India Isten-tűzhely Jahleél Jakhczeél Janoáh Jedaja Jezer
++Jimna Jogbeha Jupiter Jábes-Gileádbeli Jásub Jéczer Jériót Khéber
++Kibrot-thaava Kinneret Kinnerót Knidus Kádes-Barnea Lebona Mahanáim Malkiél
++Manoáh Maonita Mikhmethat Mnáson Mákhli Mákir Nemuél Nobah
++Ozni Pamfilia Pathrosz Pireám Puva Páltiel Réhuel Réka
++Sefon Sefufám Sefám Semida Sikhór Sinár Sittim Soár
++Sua Suhám Suthelákh Szárid Sébna Séláh Tahán Tappuah
++Temán Thifsa Thirsa Thóla Ákis Ászáf Éczjon-Geber Éngedi
++Érán
++""".split())
++_OT_KOZ = tuple("""
++agyonütött ajtófél ajándék alattvaló alexandriabeli alj alkonyat alma
++alsó alábbvaló anyaszentegyház arcz asszir asszonyember asszonytárs aszszony
++bajtárs baromféle barompásztor barázda bdelliom beszéd beszédű bevétel
++bibor bilincs boglár bojtorján boldog borjú borulat ború
++bosszútétel bármelyik békeáldozat bűbájos bűnbocsánat csatorna csecs csel
++cserépláb csont csuda csudatétel csésze csészeedény csípő csúcs
++czirénebeli czitera czédrusfa dal diadalmas doktor domb duda
++dögvész dölyfös eb ebéd egybegyűjtött egyedülvaló egyvalamelyik eke
++elhívó ellenség elvétel embergyilkos emberszem emlék emlő enmagam
++enyészet eperfa erdő erkölcs erőszaktétel esküvő ezeredes ezred
++ezüst-kincs ezüstpénz fakadékos falu fejedelemasszony fekély felebarát felekezet
++feleség feljövetel felmenetel felvigyázó fenyíték fiútestvér fogház fogságravitel
++fonadék fonaték forgócsont frigyláda féltörzs férfitest férfitárs fészek
++földszín fölkent fölséges függő főzelék fűszer galagonyabokor galambfi
++galambárús garmada gazdaember gazdasszony gerlicze gondoló gyalom gyámoszlop
++gyásztor gyáva gyönyör gyötrődő gyümölcsfa gázabeli gúny hadnagy
++hadsereg hajlék hajnalhasadta hajótulajdonos hal-kapu halmocska halottidéző hangszer
++hangya harcz harczos harmincz has határozat határozó határszél
++hegyoldal hetvenhárom hivatalnok holló hágó házacska házas háztető
++hívó hörcsög húg idegenkedő időszak igazság innep istenasszony
++ivadék juhoknyája jászol játék jóakarat jókedv jószág jóvolt
++kalapács kanczellár kapufél karika katona kebel kegyelt kemencze
++kenet-olaj kereset kereszt keresztfa kert kettős kihalt kimenetel
++kincstár királynő kisded kiválasztatott kocsi kocsis koporsó kor
++kormányosmester kormányzó korsó krónika kár késedelem kétségbeesett kíméletes
++kín kívülvaló köpeny körülmetélt következő közbeszéd középső küszöb
++kőbánya kőmíves kőműves kőpadolat lakó-város lantos lapoczka lapály
++lehelet lejtő leviathán leány lisztláng lágyék láncz lángliszt
++látnok lépcső macedón madarász magzat malom malomkő mammon
++marha megbecsült megfeszített megrabló megtartó menedékváros mese mező
++munkatárs mártír másodszülött méreg nadály nagy-tenger nagylelkű nagyranő
++nagyszájú napsugár negyednap ninivebeli nyak nyakláncz nyolcz nyomorgató
++nyomorodott nyoszolya nyugta nyugágy nyíró nyírő nádas nárdus
++nőstényszamár oldalépület orcza orr padlózat pallér paradicsom parancsolat
++paripa parittya part paréj pata patikárius piacz pikkely
++platán plánta polgár pomagránát pontocska posztó pálcza pálya
++pánczél párducz pátriárka reteszrúd rettenetes rokonság ruhatárnok ruta
++részestárs rézedény rézrostély róka sajtó sarjadék sidoni skorpió
++struczmadár szabados szakasz szakács szakácsné szakáll szarvasmarha szederinda
++szegelet szemét-kapu szemöldök szenthajlék szeny szerecsen szerencse sziklabarlang
++szivű szoba szolgatárs szombat-esztendő szombatnap szomszéd szomszédasszony szorongató
++szálló számkivetett számú szándék szándékos század székhely szérű
++szín szó szóródott szövet szülött szőlő szőlőgerézd szőlőhegy
++sátor sípos tanácsos tanítványtárs tanító tekintet telek temető
++templompersely tengernyelv terpentinfa terv teréh tetem tető tiszt
++tizedszedő tojásfehér tornácz tárház téj tömeg tömlöcz törvényismerő
++tútor udvarmester undor unoka utcza utód vadkecske vadászat
++vakondok varázsló vaskapu vasszerszám velő vendég vendégszeretet venyige
++vese vetemedett villám vinczellér viselős vitel váll vállkötő
++véghatár vígasság vő zavar zsenge zsinagóga zsír zápor-eső
++zúgolyfa ábrázolat ácsmester ágazat ágyas ágyék álnokság árbóczfa
++árpaliszt árús áspiskígyó égyiptomi égés ékes ékszer él
++élőfa ércz érdemes érettkorú étvágy év ígéző íjjász
++ítéletnap íz öcs ölnyi öltöző öntest ösztöke új
++újj úrnő útitárs üdv üveg őr ős
++""".split())
++
++_OT_NEV_JEL = tuple(sorted(set(_R_NEV_JEL) | {'k', 'itok', 'itek', 'aitok', 'eitek', 'jaitok', 'jeitek'}, key=lambda s: (-len(s), s)))
++_OT_IGE_VEG = set(_MAI_VEG) | set(IGEI_ATTEST) | {'a', 'e', 'á', 'é', 'ék', 'ának', 'ének', 'anának', 'enének', 'anak', 'enek', 'onak', 'önnek', 'ik', 'ánk', 'énk'}
++_OT_NEV_VEG = set(_HAS_NEV_MAS_VEG) | set(BIRT) | set(RAG) | {'k', 'knak', 'knek', 'kat', 'ket', 'khoz', 'któl', 'ktől'}
++_OT_NEV_VEG |= {b+r for b in _OT_NEV_JEL for r in RAG}
++_OT_NEV_VEG.discard('i')  # A képzős melléknév nem másik ragozott alak.
++_OT_CSALAD = {'nak': 'nak', 'nek': 'nak', 'tól': 'tol', 'től': 'tol', 'hoz': 'hoz', 'hez': 'hoz', 'höz': 'hoz', 'ról': 'rol', 'ről': 'rol'}
++_OT_AKTIV = {'nak', 'tol', 'hoz', 'rol'}
++_OT_NEV_LEX = {k.lower(): v for k, v in NAGY_BELUL.items()}
++
++
++def _ot_bizonyitek(lemma, tipus, alak):
++    """Önálló lexikonalak vagy két különböző másik ragozott szóalak; input nélkül."""
++    c = lemma.lower()
++    lex = KIS if tipus != 'nev' else _OT_NEV_LEX
++    if lex.get(c, 0):
++        return True
++    gyok = c[:-2] if tipus == 'ige' and c.endswith('ik') else c
++    magok = {gyok}
++    if tipus != 'ige':
++        if c.endswith('a'):
++            magok.add(c[:-1] + 'á')
++        if c.endswith('e'):
++            magok.add(c[:-1] + 'é')
++    veg = _OT_IGE_VEG if tipus == 'ige' else _OT_NEV_VEG
++    sajat = _helyesiras_csendes(alak.lower().removesuffix('-é'))
++    masok = {t+v for t in magok for v in veg if lex.get(t+v, 0) and t+v != c and _helyesiras_csendes(t+v) != sajat}
++    return len(masok) >= 2
++
++
++def _ot_igealakok(lemma):
++    t = lemma[:-2] if lemma.endswith('ik') else lemma
++    magok = {t+j for j in _R_IGE_VEG}
++    magok |= {t+'j'+v for v in ('a', 'e')}
++    # Felszólító mód: t -> ss/s, szt -> ssz/szsz, sz -> ssz/szsz, s -> ss, z -> zz.
++    if t.endswith('szt'):
++        magok |= {t[:-3]+d+v for d in ('ssz', 'szsz') for v in ('a', 'e')}
++    elif t.endswith('t'):
++        magok |= {t[:-1]+d+v for d in ('ss', 's') for v in ('a', 'e')}
++    elif t.endswith('sz'):
++        magok |= {t[:-2]+d+v for d in ('ssz', 'szsz') for v in ('a', 'e')}
++    elif t.endswith(('s', 'z')):
++        magok |= {t+t[-1]+v for v in ('a', 'e')}
++    return {m+r for m in magok for r in ('nak', 'nek')}
++
++
++# Előre képzett morfológiai index; a lemmák elfogadását a futásidejű korpuszkapu végzi.
++_OT_IGE_ALAK = {}
++for _ot_l in _OT_IGE:
++    for _ot_a in _ot_igealakok(_ot_l):
++        _OT_IGE_ALAK.setdefault(_ot_a, set()).add((_ot_l, 'ige'))
++_OT_NEV_MAG = {}
++for _ot_tip, _ot_ls in (('koz', _OT_KOZ), ('nev', _OT_NEV)):
++    for _ot_l in _ot_ls:
++        _ot_c = _ot_l.lower()
++        _ot_ms = {_ot_c}
++        if _ot_c.endswith('a'):
++            _ot_ms.add(_ot_c[:-1]+'á')
++        if _ot_c.endswith('e'):
++            _ot_ms.add(_ot_c[:-1]+'é')
++        for _ot_m in _ot_ms:
++            for _ot_j in ('',)+_OT_NEV_JEL:
++                _OT_NEV_MAG.setdefault(_ot_m+_ot_j, set()).add((_ot_l, _ot_tip))
++
++
++def _ot_hoz_illeszkedik(mag, rag):
++    # Az i/í/é semleges; a legutolsó nem semleges magánhangzó dönt.
++    maganhangzok = [c for c in mag if c in 'aáeöőoóuúüű']
++    utolso = maganhangzok[-1] if maganhangzok else 'e'
++    vegso = next((c for c in reversed(mag) if c in _MGH), 'e')
++    vart = 'hoz' if utolso in 'aáoóuú' else 'höz' if vegso in 'öőüű' else 'hez'
++    return rag == vart
++
++
++def _ot_ragos(alak):
++    w = alak.lower().removesuffix('-é')
++    rag = w[-3:]
++    if _OT_CSALAD.get(rag) not in _OT_AKTIV:
++        return None
++    if rag in ('hoz', 'hez', 'höz') and not _ot_hoz_illeszkedik(w[:-3], rag):
++        return None
++    parok = set(_OT_NEV_MAG.get(w[:-3], ()))
++    if rag in ('nak', 'nek'):
++        parok.update(_OT_IGE_ALAK.get(w, ()))
++    jeloltek = {(lemma, tipus) for lemma, tipus in parok if
++                (tipus != 'nev' or alak[:1].isupper()) and _ot_bizonyitek(lemma, tipus, alak)}
++    if len(jeloltek) != 1:
++        return None
++    return next(iter(jeloltek))
++
++
+ def to(alak):
+     """A korábbi elemzés után az igazolt ragos tőcsaládokat is vizsgálja."""
+     t = _to_alap(alak)
+@@ -1231,6 +1465,14 @@
+                 ertek, tipus = uj
+                 _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos -ban/-ben, -val/-vel', None))
+                 return ertek
++    # A csak helyesírásilag változott ragos alak még nem kapott szótári tövet.
++    if (_VALTOZAT in ('C', 'CK') and not any(n[0] in ('K', 'X') for n in _NYOM)
++            and t.lower() in (alak.lower().removesuffix('-é'), _helyesiras_csendes(alak.lower().removesuffix('-é')))):
++        uj = _ot_ragos(alak)
++        if uj:
++            ertek, tipus = uj
++            _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos ötödik kör', None))
++            return ertek
+     return t
+ 
+ 
+diff --git a/eszkozok/szoto/teszt_hibrid_szotari_alak.py b/eszkozok/szoto/teszt_hibrid_szotari_alak.py
+--- a/eszkozok/szoto/teszt_hibrid_szotari_alak.py
++++ b/eszkozok/szoto/teszt_hibrid_szotari_alak.py
+@@ -521,5 +521,155 @@
+         self.assertEqual(hibrid._hasonult_mas_alakok('erkölcs', 'erkölcscsel', lex),
+                          ('erkölcsnek',))
+ 
++
++class OtodikKorNakTeszt(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def test_normalizalt_czitera(self):
++        self.assertEqual(hibrid.to('cziterának'), 'czitera')
++
++    def test_normalizalt_tornacz(self):
++        self.assertEqual(hibrid.to('tornáczának'), 'tornácz')
++
++    def test_normalizalt_panczel(self):
++        self.assertEqual(hibrid.to('pánczélnak'), 'pánczél')
++
++    def test_normalizalt_tomlocz(self):
++        self.assertEqual(hibrid.to('tömlöcznek'), 'tömlöcz')
++
++    def test_normalizalt_utczak(self):
++        self.assertEqual(hibrid.to('utczáinak'), 'utcza')
++
++    def test_tobeli_veg_es_kepzett_szo(self):
++        self.assertEqual(hibrid.to('szövétnek'), 'szövétnek')
++        self.assertEqual(hibrid.to('dölyfösnek'), 'dölyfösnek')
++
++    def test_igei_regies_mult(self):
++        self.assertEqual(hibrid.to('virradának'), 'virrad')
++
++    def test_igei_meglevo_lemma(self):
++        self.assertEqual(hibrid.to('lankadnak'), 'lankad')
++
++    def test_igei_masalak_igazolas(self):
++        self.assertEqual(hibrid.to('megelőznek'), 'megelőz')
++        self.assertEqual(hibrid.to('hajtatnak'), 'hajtatik')
++
++    def test_igei_felszolito(self):
++        self.assertEqual(hibrid.to('Gyűljenek'), 'gyűlik')
++
++    def test_birtokos_tobbesszam(self):
++        self.assertEqual(hibrid.to('húgaitoknak'), 'húg')
++        self.assertEqual(hibrid.to('ajándékitoknak'), 'ajándék')
++
++    def test_egyetlen_masalak_nem_igazol(self):
++        self.assertEqual(hibrid.to('bámulnak'), 'bámulnak')
++        self.assertFalse(hibrid._ot_bizonyitek('bámul', 'ige', 'bámulnak'))
++
++
++class OtodikKorTolTeszt(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def test_tol_nagybetus_lexikon(self):
++        self.assertEqual(hibrid.to('Ardtól'), 'Ard')
++
++    def test_tol_magas_hangrend(self):
++        self.assertEqual(hibrid.to('Aróertől'), 'Aróer')
++
++    def test_tol_nevi_tobbesszam(self):
++        self.assertEqual(hibrid.to('Aseráktól'), 'Asera')
++
++    def test_tol_nevi_nyulas(self):
++        self.assertEqual(hibrid.to('Beersebától'), 'Beerseba')
++
++    def test_tol_igazolatlan_nev_valtozatlan(self):
++        self.assertEqual(hibrid.to('Aczmontól'), 'Aczmontól')
++
++    def test_tol_lexikalizalt_es_kepzett_ellenpelda(self):
++        self.assertEqual(hibrid.to('mentől'), 'mentől')
++        self.assertEqual(hibrid.to('előttől'), 'előttől')
++        self.assertEqual(hibrid.to('attól'), 'attól')
++        self.assertEqual(hibrid.to('alkotótól'), 'alkotótól')
++
++
++class OtodikKorHozTeszt(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def test_hoz_mely(self):
++        self.assertEqual(hibrid.to('barázdához'), 'barázda')
++
++    def test_hez_magas(self):
++        self.assertEqual(hibrid.to('ekéhez'), 'eke')
++
++    def test_hoz_ajakkerekiteses(self):
++        self.assertEqual(hibrid.to('malomkőhöz'), 'malomkő')
++        self.assertEqual(hibrid.to('lépcsőkhöz'), 'lépcső')
++
++    def test_hoz_tulajdonnev(self):
++        self.assertEqual(hibrid.to('Kádes-Barneához'), 'Kádes-Barnea')
++
++    def test_rossz_illeszkedes_nem_engedett_szintetikus(self):
++        self.assertIsNone(hibrid._ot_ragos('malomkőhez'))
++        self.assertIsNone(hibrid._ot_ragos('barázdáhöz'))
++
++    def test_hoz_tobeli_es_kepzett_ellenpelda(self):
++        self.assertEqual(hibrid.to('éhez'), 'éhez')
++        self.assertEqual(hibrid.to('fölhoz'), 'föl')
++        self.assertEqual(hibrid.to('kormányzó'), 'kormányzó')
++
++
++class OtodikKorRolTeszt(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def test_rol_eredeti_helyesiras(self):
++        self.assertEqual(hibrid.to('arczáról'), 'arcz')
++
++    def test_rol_birtokos_tobbesszam(self):
++        self.assertEqual(hibrid.to('bilincseimről'), 'bilincs')
++
++    def test_rol_nevmas(self):
++        self.assertEqual(hibrid.to('bármelyikről'), 'bármelyik')
++
++    def test_rol_mely_es_magas(self):
++        self.assertEqual(hibrid.to('csudákról'), 'csuda')
++        self.assertEqual(hibrid.to('erdőkről'), 'erdő')
++
++    def test_rol_lexikalizalt_ellenpeldak(self):
++        self.assertEqual(hibrid.to('erről'), 'erről')
++        self.assertEqual(hibrid.to('messziről'), 'messziről')
++
++    def test_rol_kepzett_szo_es_korabbi_elemzes(self):
++        self.assertEqual(hibrid.to('tanítóról'), 'tanító')
++        self.assertEqual(hibrid.to('belülről'), 'belül')
++
++
++class OtodikKorBizonyitekTeszt(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        hibrid.valtozat('CK')
++
++    def test_kerekites_utolso_maganhangzo(self):
++        self.assertTrue(hibrid._ot_hoz_illeszkedik('örömé', 'hez'))
++        self.assertTrue(hibrid._ot_hoz_illeszkedik('gyűrűjé', 'hez'))
++        self.assertFalse(hibrid._ot_hoz_illeszkedik('gyűrűjé', 'höz'))
++        self.assertEqual(hibrid.to('szérűjéhez'), 'szérű')
++
++    def test_onsajat_es_kepzos_alak_nem_ket_bizonyitek_szintetikus(self):
++        eredeti = hibrid.KIS
++        try:
++            hibrid.KIS = {'tesztmaghoz': 2, 'tesztmagi': 4, 'tesztmagot': 1}
++            self.assertFalse(hibrid._ot_bizonyitek('tesztmag', 'koz', 'tesztmaghoz'))
++            hibrid.KIS['tesztmagban'] = 1
++            self.assertTrue(hibrid._ot_bizonyitek('tesztmag', 'koz', 'tesztmaghoz'))
++        finally:
++            hibrid.KIS = eredeti
++
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)
