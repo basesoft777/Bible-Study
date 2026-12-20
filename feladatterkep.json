@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-20",
-   "commit": "b6685d5a9"
+   "commit": "7ae01dae7"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7519,6 +7519,16 @@
      "🟢"
     ],
     "sor": 1154
+   },
+   {
+    "id": "DT1227",
+    "feladat": "A KI16 tiszta kódcsaládjai a MiniMax-M4-nél, előre írt tesztekkel (F241-KI16; 2026-12-20)",
+    "kerdes": "A KI16 családlistájának tiszta kódhibáit a MiniMax írja-e, és milyen keretben? A terv: `naplok/F241_KI16_MiniMax_terv.md` (a sablon 12. pontja szerint). Három kérdés: (1) a besorolás négy feltétele (az ok a kódban; a helyes kimenet ítélet nélkül eldönthető; egy fájlon, egy függvényen belül; nem egysoros); (2) a kitöltött családtábla jóváhagyója; (3) a futásszám.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1155
    }
   ],
   "javasolt": [],

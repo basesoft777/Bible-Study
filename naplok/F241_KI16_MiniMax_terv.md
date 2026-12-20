@@ -2,7 +2,7 @@
 
 *Utóirat (2026-12-20): a kiadás előtti lezárási szabály (D51) óta a KI16-ban csak a két kiadandó lapon látszó hiba javul; a Thayer-fejglossza teljes kódjavítása (#1317 és a B0-9, 1457 Strong) a KU6-ra került, egy külön MiniMax-gazdához (a szerkesztő: „mehet 1/2”). Ez a terv a besorolás és a keret szabályaként marad érvényben.*
 
-*Jóváhagyva: DT-F241mm (a szerkesztő, 2026-12-20: „igen, mindhárom javaslatod szerint”).*
+*Jóváhagyva: DT1227 (a szerkesztő, 2026-12-20: „igen, mindhárom javaslatod szerint”).*
 
 *A KI16-gazda (claude-opus-5-5), 2026-12-20. Alap: a kapitány üzenete (a szerkesztő, 2026-12-20: „igen, szólj a KI16-gazdának, de tervvel és mérésekkel”); minta: a KU11-próbaterv. Ez terv, a szerkesztő jóváhagyásáig MiniMax nem indul.*
 
