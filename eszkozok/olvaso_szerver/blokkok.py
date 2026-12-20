@@ -1921,6 +1921,10 @@ def _szk_glossza(cx, n, tn, jel, al, cimke):
     kezi = cx['cimkek'].get(ut, '') if cimke == vj.fo else ''
     sajat = jel if not al else '%s.%s' % (jel, al)
     gl = szotari_glossza.bdb_olvasoi_glossza(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
+    if not gl and not kezi:
+        # a vonzat-jegyzet szabály (F241-D20) kiürítette: a szerver pótcíme („2 +?”, „b. + más szám …”) rosszabb volna a régi
+        # címnél, ezért itt a régi cím áll (a független ellenőr lelete; a pótcím javítása követő tétel)
+        gl = szotari_glossza._bdb_olvasoi_glossza_alap(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
     if gl == 'szemben':         # „szemben עֶרֶב …” (H1242 1.e): a cím az olvasói alak „ellentétben: X” része, a héber szóval
         m = re.match(r'\s*(%s)' % re.escape(F('szk.ellentetben', szo='')) + r'\s*\S+', szokartya_szoveg.olvasoi(n['szoveg'] or '', elotte=cx.get('sorrend')))
         gl = m.group(0).strip() if m else gl
