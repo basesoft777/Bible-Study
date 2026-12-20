@@ -4661,15 +4661,26 @@ SZABALY_LEIRAS['E52'] = ('a B19 regresszió engedélytáblája (`naplok/F218_elt
 # ---------------------------------------------------------------------------
 # A szerkesztő, 2026-12-20 (F241 D44): a dokumentum-PR független ellenőre helyett gépi kapu. Az új vagy változott döntésfájl
 # (`dontesek/uj/*.md`) `Régi alak: „…”` sora bejelenti a felülírt szabály régi szövegét; ennek a PR utáni `CLAUDE.md`,
-# `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol sem szabad állnia (a „felülír” szótövet tartalmazó
-# sor történeti idézet, kivétel). Bejelentés nélkül, de a szabályfájlokból törölt sorral FIGYELMEZTETÉS. A #1288 esete:
+# `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol sem szabad állnia (kivétel csak az az előfordulás,
+# amely egy „…” idézeten belül áll: történeti idézet; a sor többi szövege nem menti fel). Bejelentés nélkül, de a szabályfájlokból törölt sorral FIGYELMEZTETÉS. A #1288 esete:
 # egy „600 ezer”-es régi alak bent maradt az egyik fájlban. Base..head kell, `--teljes` módban nincs mit mérni.
 
 E53_DONTES_MAPPA = 'dontesek/uj'
 E53_SZABALYFAJLOK = ('CLAUDE.md', 'MUNKAMENET.md', 'IRANY.md')
 E53_SZABALY_MAPPA = '.claude/commands'
 E53_REGI_ALAK_RX = re.compile(r'Régi alak:[ \t]*„([^”]+)”')
-E53_TORTENETI_TOVE = 'felülír'
+E53_IDEZET_RX = re.compile(r'„[^”]*”')
+
+
+def _e53_idezetlen_elofordulas(sor, regi):
+    """Igaz, ha a `regi` a sorban legalább egyszer „…” idézeten kívül áll (az idézeten belüli előfordulás történeti idézet)."""
+    idezetek = [m.span() for m in E53_IDEZET_RX.finditer(sor)]
+    poz = sor.find(regi)
+    while poz != -1:
+        if not any(a <= poz and poz + len(regi) <= b for a, b in idezetek):
+            return True
+        poz = sor.find(regi, poz + 1)
+    return False
 
 
 def _e53_git(root, *args):
@@ -4712,13 +4723,11 @@ def e53_szabalymaradek(base_ref, head_ref, root=None):
             if szoveg is None:
                 continue
             for szam, sor in enumerate(szoveg.split('\n'), 1):
-                if E53_TORTENETI_TOVE in sor.lower():
-                    continue
                 for dontes, regi in bejelentett:
-                    if regi in sor:
+                    if _e53_idezetlen_elofordulas(sor, regi):
                         talalatok.append(Talalat('E53', 'HIBA', fajl, szam,
-                                                 'a bejelentett régi alak („%s”, %s) a PR után is áll; írd át az új szabályra, vagy a '
-                                                 'történeti idézet sorába tedd a „felülír” szót' % (regi[:80], dontes)))
+                                                 'a bejelentett régi alak („%s”, %s) a PR után is áll, idézeten kívül; írd át az új szabályra, '
+                                                 'vagy tedd „…” idézőjelbe történeti idézetként' % (regi[:80], dontes)))
         return talalatok
     diff = _e53_git(root, 'diff', '-U0', base_ref, head_ref, '--', *E53_SZABALYFAJLOK, E53_SZABALY_MAPPA) or ''
     fajl = ''
@@ -4737,7 +4746,7 @@ SZINT['E53'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E53')
 SZABALY_LEIRAS['E53'] = ('szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett '
                          'régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll '
-                         '(a „felülír” szótövet tartalmazó sor történeti idézet, kivétel); bejelentés nélkül, de szabályfájlból törölt sorral '
+                         '(kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral '
                          'FIGYELMEZTETÉS')
 
 

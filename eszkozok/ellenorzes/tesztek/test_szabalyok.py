@@ -3710,17 +3710,24 @@ class E53Teszt(_GitRepoTeszt):
                         'CLAUDE.md': 'új\n', '.claude/commands/csere.md': 'A csere 300 ezernél indul.\n'})
         self.assertEqual(ki, [])
 
-    def test_felulir_sor_torteneti_kivetel(self):
-        ki = self._fut({self.DONTES: 'Régi alak: „600 ezernél”\n',
-                        'CLAUDE.md': 'új\n',
-                        '.claude/commands/csere.md': 'A D44 felülírja a régi „600 ezernél” szabályt.\nA csere 300-nál indul.\n'})
-        self.assertEqual(ki, [])
-        # ugyanez „felülír” nélkül hiba
-        ki = self._fut_ketto('A D44 módosítja a régi „600 ezernél” szabályt.\n')
-        self.assertEqual([t.szint for t in ki], ['HIBA'])
-
     def _fut_ketto(self, parancs):
         return self._fut({self.DONTES: 'Régi alak: „600 ezernél”\n', 'CLAUDE.md': 'új\n', '.claude/commands/csere.md': parancs})
+
+    def test_idezeten_beluli_elofordulas_torteneti_kivetel(self):
+        self.assertEqual(self._fut_ketto('A D44 régi szabálya („600 ezernél”) megszűnt.\nA csere 300-nál indul.\n'), [])
+
+    def test_felulirhato_sor_nem_ment(self):
+        # a #1288 mintája: a sorban „felülírható” áll, de a régi alak idézeten kívül: HIBA
+        ki = self._fut_ketto('A küszöb felülírható, alapértéke 600 ezernél van.\n')
+        self.assertEqual([t.szint for t in ki], ['HIBA'])
+
+    def test_idezett_es_nem_idezett_elofordulas_egy_sorban_hiba(self):
+        ki = self._fut_ketto('Régi „600 ezernél”, de ma is 600 ezernél cserélünk.\n')
+        self.assertEqual([t.szint for t in ki], ['HIBA'])
+
+    def test_felulir_szo_idezet_nelkul_nem_ment(self):
+        ki = self._fut_ketto('A D44 felülírja a régi 600 ezernél szabályt.\n')
+        self.assertEqual([t.szint for t in ki], ['HIBA'])
 
     def test_tobb_regi_alak_egy_dontesben(self):
         ki = self._fut({self.DONTES: 'Régi alak: „600 ezernél”\nRégi alak: „(300 ezer)”\n'})
