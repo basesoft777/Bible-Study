@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-19",
-   "commit": "046523791"
+   "datum": "2026-12-20",
+   "commit": "a31fd8210"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7479,6 +7479,16 @@
      "🟢"
     ],
     "sor": 1150
+   },
+   {
+    "id": "DT1223",
+    "feladat": "A gazdák cserehatára 300 ezer token, lépéshatáron (F241-D45; 2026-12-20)",
+    "kerdes": "Legyen a gazdák cserehatára 300 ezer, lépéshatáron? (mért ok: a reset óta, 2026-12-19 14:00 UTC, a fő sessionök a teljes tokenforgalom 78%-át vitték: 413,6 M, ebből 406 M cache-olvasás; a független ellenőr 12%-ot: 61,4 M; egy csere betájolása kb. 115–125 ezer token, K56)",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1151
    }
   ],
   "javasolt": [],
