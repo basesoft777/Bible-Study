@@ -284,6 +284,28 @@ class ThayerFa(unittest.TestCase):
                 self.assertEqual(szotari_glossza.thayer_glossza(jel, '', hu),
                                  N.reszlet_normalizal(hu.nyers, szotari_glossza.thayer_glossza(jel, '', hu.nyers)))
 
+    def test_fej_glossza_nem_jelolo_szo(self):
+        """F241-KI16-B0-2 (G0264 „tulajdonképpen”): a Thayer `fej` sorának glosszája a teljes adaton nem lehet a „properly:”,
+        „hence”, „i. e.” stb. jelölő fordítása önmagában; a jelölő darab kimarad, a következő érvényes lép a helyére."""
+        jelolok = {'tulajdonképpen', 'szó szerint', 'átvitt értelemben', 'képletesen', 'metonímiával', 'innen', 'azaz',
+                   'általánosan', 'jelentése', 'tágabb értelemben', 'szűkebb értelemben', 'eredetileg', 'különösen',
+                   'innen tulajdonképpen'}
+        osszes = rossz = 0
+        for strong in sorted(self.g._thayer_szakaszok()):
+            for szocikk in self.g.thayer_fa(strong, self.forditasok)[0]:
+                fej = szocikk['fej']
+                if not fej or not fej[2]:
+                    continue
+                osszes += 1
+                gl = szotari_glossza.thayer_fej_glossza(fej[2])
+                if gl and gl.strip(' ,.').lower() in jelolok:
+                    rossz += 1
+                    self.fail((strong, gl))
+        self.assertGreater(osszes, 1000)
+        self.assertEqual(rossz, 0)
+        fej = self.g.thayer_fa('G0264', self.forditasok)[0][0]['fej']
+        self.assertEqual(szotari_glossza.thayer_fej_glossza(fej[2]), 'célt téveszteni')
+
     def test_fej_glossza_es_csak_alak(self):
         _ut, _jel, hu, _a, _k = self._szakasz('G0282', 'sz7')
         self.assertEqual(szotari_glossza.thayer_fej_glossza(hu), '„akinek anyját nem jegyzi fel a nemzetségtábla”')
