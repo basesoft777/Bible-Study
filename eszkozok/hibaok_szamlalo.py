@@ -32,7 +32,6 @@ import datetime
 import os
 import re
 import sys
-import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -1132,30 +1131,24 @@ def szamol_bdb_glossza_elso_alany():
 def szamol_bdb_maqqef_alef(gyoker=None):
     """BDB-MAQQEF-ALEF (F241-KI16-B0-10): a DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli
     („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopára a MEGJELENÍTÉSI javítólánc
-    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a maqqéfet felvevő szavak (עַל, אֶל, אֶת, אֵת,
-    מַה, כָּל, עַד, כִּי, מִן, בֶּן, פֶּן) pontozott alakja után álló, pont nélküli „א” + héber mássalhangzó előfordulásainak
-    száma. A pontozatlan előtag nem számít, és a valódi szavak (כְּלָאוֺ, כָּלִאתִי, כָּלְאוּ, כִּלְאוֺ, כִּיאוֺר …) kizártak. A
-    main kódján 16, a javítás után 0. A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a pontosan pontozott עַל, אֶל, אֶת, אֵת, מַה,
+    כָל (כׇל) után (a betűk között és után legfeljebb te'am; előtte héber betű is állhat) álló, pont nélküli „א” + héber
+    mássalhangzó előfordulásainak száma. A pontozatlan előtag, a más pontozású szó (כָּלִאתִי, כָּֽלְאוּ, כִּיאוֺר) és a pontozott
+    „א” nem számít. A main kódján 20 (a 17 + 3: „בְּכָלאגּוֺיִם”, „כֶּסֶףאֶ֗֗֗לאתּוֺךְ”, „ויבאואֶ֗֗֗לאתּוֺךְ”), a javítás
+    után 0. A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
     gyoker = gyoker or GYOKER
-    jel = '[\u0591-\u05bd\u05bf-\u05c7]'
-    mhg = '[\u05b1-\u05bb]'
+    ta = '[\u0591-\u05af]*'
     betu = '[\u05d0-\u05ea\ufb1d-\ufb4f]'
-    szavak = (('ע', 'ל'), ('א', 'ל'), ('א', 'ת'), ('מ', 'ה'), ('כ', 'ל'), ('ע', 'ד'), ('כ', 'י'), ('מ', 'ן'), ('ב', 'ן'), ('פ', 'ן'))
-    minta = re.compile('(?<!%s)(?:%s)\u05d0(?=%s)' % (
-        betu + '|' + jel, '|'.join(a + jel + '*?' + mhg + jel + '*' + b + jel + '*' for a, b in szavak), betu))
-    szo_re = re.compile('(?:%s|%s)+' % (betu, jel))
-
-    def tiszta(x):
-        return unicodedata.normalize('NFC', re.sub('[\u0591-\u05af\u05bd]', '', x))
-    valodi = {tiszta(x) for x in ('כְּלָאוֺ', 'כָּלִאתִי', 'כָּלְאוּ', 'כִּלְאוֺ', 'כִלְאוֺ', 'כִּיאוֺר')}
+    szavak = (('ע', '\u05b7', 'ל'), ('א', '\u05b6', 'ל'), ('א', '\u05b6\u05b5', 'ת'), ('מ', '\u05b7', 'ה'),
+              ('כ', '\u05b8\u05c7', 'ל'))
+    minta = re.compile('(?:%s)\u05d0(?=%s)' % (
+        '|'.join(a + ta + '[' + v + ']' + ta + b + ta for a, v, b in szavak), betu))
     sys.path.insert(0, ESZKOZOK)
     import bdb_rovidites
     sorok = tsv_sorok(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'))
     fej = None
     db, peldak = 0, []
     for s in sorok:
-        if s and s[0].startswith('#'):
-            continue
         if fej is None:
             fej = s
             i_strong, i_szoveg, i_sor = fej.index('strong'), fej.index('szoveg'), fej.index('sorszam')
@@ -1164,16 +1157,8 @@ def szamol_bdb_maqqef_alef(gyoker=None):
             continue
         szoveg = bdb_rovidites.heber_sorrend_javit(s[i_szoveg], s[i_strong])
         for m in minta.finditer(szoveg):
-            j = m.start()
-            while j > 0 and szo_re.fullmatch(szoveg[j - 1]):
-                j -= 1
-            k = m.end()
-            while k < len(szoveg) and szo_re.fullmatch(szoveg[k]):
-                k += 1
-            if tiszta(szoveg[j:k]) in valodi:
-                continue
             db += 1
-            peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[j:k]))
+            peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[max(0, m.start() - 3):m.end() + 4]))
     return db, None, peldak[:3]
 
 

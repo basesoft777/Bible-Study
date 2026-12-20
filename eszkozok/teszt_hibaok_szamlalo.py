@@ -467,15 +467,21 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
                          ['beagyazott (szándékos, nem hibaszám): 1'])
 
     def test_bdb_maqqef_alef(self):
-        """F241-KI16-B0-10: a megjelenítési lánc utáni, maqqéf helyén álló „א” (a lánc a javítható alakot feloldja, a többit számolja)."""
+        """F241-KI16-B0-10: a megjelenítési lánc utáni, maqqéf helyén álló „א”: a lánc a mintát feloldja (0); ha a
+        feloldás kiesik, a számláló a két valódi helyet számolja, a valódi szavakat nem."""
         fej = 'strong\tsorszam\tbdb_id\talszocikk\tszakasz\tresz\tutvonal\tjelolo\tjel\tgyakorisag\tszoveg\tillesztes\tforras\tforras_hash'
         _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([fej] + [
             'H9999\t1\tB1\t\t\t\t\t\t\t\tx עַלאשֵׁם y\t\t\t',
-            'H9999\t2\tB2\t\t\t\t\t\t\t\tx כָּלאשֵׁם y\t\t\t',
-            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת y\t\t\t']) + '\n')
+            'H9999\t2\tB2\t\t\t\t\t\t\t\tx בְּכָלאגּוֺיִם y\t\t\t',
+            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת כָּלִאתִי y\t\t\t']) + '\n')
         db, lap, peldak = HS.szamol_bdb_maqqef_alef()
-        self.assertEqual((db, lap), (1, None))
-        self.assertIn('H9999 sz2', peldak[0])
+        self.assertEqual((db, lap), (0, None))
+        sys.path.insert(0, ESZKOZOK)
+        import bdb_rovidites
+        with unittest.mock.patch.object(bdb_rovidites, 'maqqef_alef_javit', lambda t: t):
+            db, lap, peldak = HS.szamol_bdb_maqqef_alef()
+        self.assertEqual((db, lap), (2, None))
+        self.assertIn('H9999 sz2', peldak[1])
 
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
