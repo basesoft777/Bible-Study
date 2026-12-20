@@ -473,7 +473,8 @@ import folt_szamlalo as FS  # noqa: E402
 # Héber alakok kódpontokkal (CLAUDE.md „Shell”): ע/א + qamec, lamed, he.
 H_ALA_HIBAS = 'עָלָה'      # forrásbeli hibás alak (ajin)
 H_ALA_JO = 'אָלָה'         # a Macula lemmája (alef)
-H_KALA = 'כָּלָה'      # kaf + qamec + dages (NFC-sorrend)
+H_KALA = 'וָלָה'       # vav + qamec: a ב/ו pár a szűkítés (F241 számláló-szűkítés, `teszt_ki_sece_betucsere.py`) engedett
+                         # párja; a régi כ/ב fixtúra az új szabállyal BETUPAR-kizárás volna
 H_BALA_NEM_NFC = 'בָּלָה'  # bet + dages + qamec: NEM NFC
 H_BALA_NFC = 'בָּלָה'
 
