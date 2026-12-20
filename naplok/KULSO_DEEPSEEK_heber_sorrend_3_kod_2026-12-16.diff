@@ -1,0 +1,83 @@
+diff --git "a/C:\\Users\\bases\\Desktop\\Bible-Study\\eszkozok\\bdb_rovidites.py" "b/C:\\Users\\bases\\AppData\\Local\\Temp\\dsh-G1Ow5J\\heber_sorrend_kod\\eszkozok\\bdb_rovidites.py"
+index 97ff9d8fe..d14838b12 100644
+--- "a/C:\\Users\\bases\\Desktop\\Bible-Study\\eszkozok\\bdb_rovidites.py"
++++ "b/C:\\Users\\bases\\AppData\\Local\\Temp\\dsh-G1Ow5J\\heber_sorrend_kod\\eszkozok\\bdb_rovidites.py"
+@@ -323,22 +323,44 @@ def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
+     return betu_javit(s, strong) if betu else s
+ 
+ 
++_C1_JEL = re.compile('[\u0080-\u009f]')
++
++
++def _sorrend_keres(szoveg, regi):
++    """A `regi` előfordulásai `(i, e)` párokként a `szoveg`-ben. A C1-vezérlő karaktereket (U+0080–U+009F,
++    a digitalizálás maradványai) a keresés figyelmen kívül hagyja: a `regi` C1 karaktere a szövegben C1-nek,
++    szóköznek vagy üresnek felel meg (F241, N-F131y). A C1-mentes futam az eredeti pontos `find` marad."""
++    if not _C1_JEL.search(regi):
++        i = szoveg.find(regi)
++        while i >= 0:
++            yield i, i + len(regi)
++            i = szoveg.find(regi, i + 1)
++        return
++    minta = re.compile(''.join('[\u0080-\u009f ]?' if '\u0080' <= c <= '\u009f' else re.escape(c) for c in regi))
++    for m in minta.finditer(szoveg):
++        yield m.start(), m.end()
++
++
+ def _sorrend_csere(szoveg, strong, javitasok=None):
+     parok = (javitasok if javitasok is not None else sorrend_javitasok()).get(_strong_kulcs(strong))
+     if not parok or not szoveg:
+         return szoveg
+-    foglalt, cserek = [], []
+-    for regi, uj in parok:
+-        i = szoveg.find(regi)
+-        while i >= 0:
+-            e = i + len(regi)
+-            if not (i and _heber_jel(szoveg[i - 1])) and not (e < len(szoveg) and _heber_jel(szoveg[e])) \
+-                    and not any(a < e and i < b for a, b in foglalt):
+-                foglalt.append((i, e))
+-                cserek.append((i, e, uj))
+-            i = szoveg.find(regi, i + 1)
+-    for i, e, uj in sorted(cserek, reverse=True):
+-        szoveg = szoveg[:i] + uj + szoveg[e:]
++    # A csere új forrás-alakot hozhat létre (lánc, pl. H5769/14 „ע עד ׳חק”: az „ע עד” → „עד ע” cseréje
++    # létrehozza az „ע ׳חק” futamot), ezért a menetet fixpontig ismételjük; a foglalt/átfedés-szabály és a
++    # hosszabb-kifejezés-elsőbbség menetenként újra fut. A javított alak nem forrása másik párnak, a felső
++    # korlát (párok száma + 1) csak védőháló.
++    for _ in range(len(parok) + 1):
++        foglalt, cserek = [], []
++        for regi, uj in parok:
++            for i, e in _sorrend_keres(szoveg, regi):
++                if not (i and _heber_jel(szoveg[i - 1])) and not (e < len(szoveg) and _heber_jel(szoveg[e])) \
++                        and not any(a < e and i < b for a, b in foglalt):
++                    foglalt.append((i, e))
++                    cserek.append((i, e, uj))
++        if not cserek:
++            break
++        for i, e, uj in sorted(cserek, reverse=True):
++            szoveg = szoveg[:i] + uj + szoveg[e:]
+     return szoveg
+diff --git "a/C:\\Users\\bases\\Desktop\\Bible-Study\\eszkozok\\teszt_bdb_rovidites.py" "b/C:\\Users\\bases\\AppData\\Local\\Temp\\dsh-G1Ow5J\\heber_sorrend_kod\\eszkozok\\teszt_bdb_rovidites.py"
+index ce1ebd2bc..8b058864d 100644
+--- "a/C:\\Users\\bases\\Desktop\\Bible-Study\\eszkozok\\teszt_bdb_rovidites.py"
++++ "b/C:\\Users\\bases\\AppData\\Local\\Temp\\dsh-G1Ow5J\\heber_sorrend_kod\\eszkozok\\teszt_bdb_rovidites.py"
+@@ -114,6 +114,20 @@ class HeberSorrend(unittest.TestCase):
+         self.assertIn(('גְּדוֺל בְּקוֺל', 'בְּקוֺל גְּדוֺל'), t.get('H7121', []))
+         self.assertNotIn('׳ק י ׳בְּשֵׁם', dict(t.get('H7121', [])))
+ 
++    def test_c1_vezerlo_a_keresesben(self):
++        # F241: a forrásalakban C1-vezérlő (U+0080–U+009F) áll; a szövegben szóköz vagy semmi a helyén,
++        # a keresés a C1 karaktert figyelmen kívül hagyja, a csere így lefut, más nem vész el.
++        jav = {'H0001': [('א\u0099ב', 'בא')]}
++        self.assertEqual(BR.heber_sorrend_javit('x אב y', 'H0001', jav, betu=False), 'x בא y')
++        self.assertEqual(BR.heber_sorrend_javit('x א ב y', 'H0001', jav, betu=False), 'x בא y')
++
++    def test_lanc_egymasba_ero_parok(self):
++        # F241: egymásba érő párok (lánc): az „ע עד” → „עד ע” cseréje létrehozza az „ע ׳חק” futamot,
++        # amelyet a menet ismétlése (fixpont) cserél le; a két javított alak együtt áll elő.
++        jav = {'H5769': [('ע ׳חק', 'חק ע׳'), ('ע עד', 'עד ע')]}
++        self.assertEqual(BR.heber_sorrend_javit('a ע עד ׳חק b', 'H5769', jav, betu=False),
++                         'a עד חק ע׳ b')
++
+ 
+ class Izolal(unittest.TestCase):

@@ -110,14 +110,14 @@ class ModellSzerep(unittest.TestCase):
 
     def test_orkesztrator_effort(self):
         ork = 'Orkesztrátor · indult 2026-12-13 20:00 (előd után)'
-        for e in ('high', 'xhigh', 'max'):
+        for e in ('medium', 'high', 'xhigh', 'max'):
             self.assertEqual(ms.feldolgoz(be(ork, 'opus', effort=e)), (None, None), e)
-        for e in (None, 'medium', 'low', 'ismeretlen'):
+        for e in (None, 'low', 'ismeretlen'):
             u, f = ms.feldolgoz(be(ork, 'opus', effort=e))
             self.assertIsNotNone(u, e)
-            self.assertIn('effort: "high"', u)
+            self.assertIn('effort: "medium"', u)
             self.assertIn('eszkozok/modell_szerepek.json', u)
-            self.assertIn('set_session_effort self high', u)
+            self.assertIn('set_session_effort self medium', u)
 
     def test_modell_az_effort_elott(self):
         ork = 'Orkesztrátor · indult 2026-12-13 20:00'
@@ -126,9 +126,9 @@ class ModellSzerep(unittest.TestCase):
         self.assertIn('modellje', u)
         u, f = ms.feldolgoz(be(ork, 'sonnet'))
         self.assertIn('modellje', u)
-        self.assertNotIn('effort: "high"', u)
+        self.assertNotIn('effort: "medium"', u)
         u, f = ms.feldolgoz(be(ork, 'opus'))
-        self.assertIn('effort: "high"', u)
+        self.assertIn('effort: "medium"', u)
         self.assertIn('context: "fresh"', u)
 
     def test_ervenytelen_effort_min(self):
@@ -154,12 +154,12 @@ class ModellSzerep(unittest.TestCase):
                 x['effort_min'] = x['effort_min'].upper()
         ork = 'Orkesztrátor · indult x'
         self.assertIsNone(ms.vizsgal(ork, 'opus', sz, None, 'high')[0])
-        self.assertIn('effort: "high"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
+        self.assertIn('effort: "medium"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
 
     def test_effort_deny_nincs_idezet(self):
         """F241: az általános effort-deny a táblából hivatkozik az effort_min-re, szerkesztői idézet nélkül."""
         u, _ = ms.feldolgoz(be('Orkesztrátor · indult x', 'opus', effort='low'))
-        self.assertIn('`effort_min`-je: high', u)
+        self.assertIn('`effort_min`-je: medium', u)
         self.assertNotIn('Oreksztrátor mindig', u)
 
     def test_fork_effort_min_deny(self):

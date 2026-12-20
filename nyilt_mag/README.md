@@ -22,7 +22,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 23 |
 | `visszhang_megfelelok.tsv` | the counterparts of the anchor words in the Targum, the Vulgate and the Septuagint | 231 |
 | `visszhang_tanuk.tsv` | patristic, rabbinic and Glossa Ordinaria witnesses, without quotation | 14 |
-| `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 7 |
+| `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 9 |
 | `sblgnt_apparatus.tsv` | the critical apparatus of the SBL Greek New Testament for the New Testament passages | 58 |
 | `forrasok_es_licencek.tsv` | the project's source inventory: licence and role in the package | 65 |
 | `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 451 |
@@ -43,7 +43,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 - 251 occurrences and 254 inclusion decisions.
 - 584 exclusion rows with 66 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,135 verses.
 - 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
-- In the echo layer: 231 counterparts, 14 witnesses, 7 disputed points and 58 apparatus notes.
+- In the echo layer: 231 counterparts, 14 witnesses, 9 disputed points and 58 apparatus notes.
 
 **Known issues:** `KNOWN_ISSUES.md`. **Methods:** `METHODS.md`.
 

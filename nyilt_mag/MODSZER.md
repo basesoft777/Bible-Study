@@ -102,7 +102,7 @@ Négy tábla a motívumok ókori fordításbeli és értelmezői visszhangját a
   Vulgatában (99) és a Septuagintában (82);
 - `visszhang_tanuk.tsv` (14 sor): egyházatyai, rabbinikus és Glossa Ordinaria-tanúk: ki, melyik műben, mit
   lát a helyen, egyetlen saját szavas mondatban, idézet nélkül;
-- `vitatott_forrasok.tsv` (7 sor): a vitatott pontok lektorált szakirodalma, csak bibliográfiai adat; az üres
+- `vitatott_forrasok.tsv` (9 sor): a vitatott pontok lektorált szakirodalma, csak bibliográfiai adat; az üres
   szerző azt jelenti, hogy a vizsgált adatbázisokban a pontról lektorált forrás nem került elő;
 - `sblgnt_apparatus.tsv` (58 sor): az újszövetségi helyek kritikai apparátusa.
 
@@ -122,7 +122,7 @@ Az oszlopnevek és az értékek magyarok; mellettük angol párhuzamos oszlopok 
   címkéjével.
 - **Szabad szöveg** (indoklás, funkció, a motívum meghatározása, a döntésnapló): `…_en` párhuzamos mező, **gépi
   fordítás** (főként `claude-sonnet-5-5`; kis részben `claude-opus-5-5`). A sor `forditas_modja` oszlopa megnevezi a modellt, és kimondja a hiányt
-  (482 sorban hiányzik a fordítás teljesen vagy részben).
+  (484 sorban hiányzik a fordítás teljesen vagy részben).
 
 ## 9. Licencszűrés
 

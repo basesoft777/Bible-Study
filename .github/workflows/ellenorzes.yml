@@ -301,6 +301,29 @@ jobs:
           if [ $K1 -ne 0 ] || [ $K2 -ne 0 ]; then head -c 20000 kovetelmeny_kapu.md; head -c 20000 allitas_adat.md; fi
           if [ $K1 -ne 0 ] || [ $K2 -ne 0 ]; then echo "E38/E39 HIBA (kovetelmeny: $K1, allitas-adat: $K2)"; exit 1; fi
 
+      # F241 (D35 "Hianyzo kapuk"; SEMA 2.102): a bemenet-teljesseg es az ures szakasz kapu FIGYELMEZTETO modban (jelentes, nem
+      # bukik), mert a befagyasztott es a nullarol keszulo lapok hianyai a mai adaton allnak; a bukoba (`--kapu`) valtas kulon dontes.
+      - name: Bemenet-teljesseg es ures szakasz (figyelmezteto mod, nem bukik)
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          python eszkozok/bemenet_teljesseg.py > bemenet_teljesseg.md
+          B1=$?
+          python eszkozok/ures_szakasz.py > ures_szakasz.md
+          B2=$?
+          {
+            echo "## Bemenet-teljesseg es ures szakasz (figyelmezteto mod; kilepes: $B1, $B2)"
+            echo ""
+            echo '```'
+            grep -E '^(HIBA|FIGYELMEZTET|  [A-Z]+-[0-9]{3}  B[0-9]+:|EREDM)' bemenet_teljesseg.md | head -c 40000
+            echo ""
+            grep -E '^(  HIBA|ÖSSZESEN|EREDM)' ures_szakasz.md | head -c 40000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^EREDM' bemenet_teljesseg.md ures_szakasz.md
+          exit 0
+
 
 
   # a szabalyok tesztjei, 1/2 (a test_szabalyok.py egyedul ~100 mp; a tesztek a commitolt allapoton futnak, F217-et nem igenylik: l. a E29/E38/E39/E1 lemezt olvaso kapuk listajat)
@@ -602,6 +625,10 @@ jobs:
         run: python eszkozok/teszt_lapgen_helyszam.py
       - name: F294 folt-kapu (E49) teszt
         run: python eszkozok/teszt_folt_kapu.py
+      - name: F241 bemenet-teljesseg kapu teszt
+        run: python eszkozok/teszt_bemenet_teljesseg.py
+      - name: F241 ures szakasz kapu teszt
+        run: python eszkozok/teszt_ures_szakasz.py
       - name: F241-K54 szamlalo-pontossag (E51) teszt
         run: python eszkozok/teszt_szamlalo_pontossag.py
       - name: F241 DB-frissesseg kapu teszt

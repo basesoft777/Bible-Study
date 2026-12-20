@@ -18,6 +18,7 @@ felett dolgoznak.
 """
 
 import os
+import json
 import glob
 import datetime
 import re
@@ -4114,11 +4115,15 @@ SZABALY_LEIRAS['E44'] = ('a kapuk módjának kapcsolótáblája (`adat/kapu_modo
 # A lépések az `adat/terv_lepesek.tsv`-ben állnak (`szal` = a szál briefjének száma). HIBA: eltérő fejléc; érvénytelen
 # állapot; kétszer álló (szal, lepes); üres leírás; `kesz`/`elvetve` hivatkozás nélkül; `elvetve` DT-szám vagy a szerkesztő
 # idézőjeles mondata nélkül; a `szal`-nak nincs briefje; a mainhez képest törölt lépés; lezárt (`allapot: lezarva`) brief
-# szálának `nyitott` lépése.
+# szálának `nyitott` lépése. F241-KI0 (a szerkesztő, 2026-12-19, D40): a tábla feladatgráf is: `fugg` (előfeltétel-lépések),
+# `kesz_merce`, `szerep`; a `terv_futtat.py` ebből számolja a szabad lépést. HIBA még: nem létező, önmagára mutató vagy körös
+# `fugg`; `kesz` sor nem `kesz` előfeltétellel; `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres
+# `kesz_merce` / `szerep` mezővel; a `szerep` nem a `eszkozok/modell_szerepek.json` kulcsszava és nem `szerkesztő`.
 E45_TABLA = 'adat/terv_lepesek.tsv'
-E45_OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend')
+E45_OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg', 'kesz_merce', 'szerep')
+E45_OSZLOPOK_REGI = E45_OSZLOPOK[:6]   # a régi (F247) fejléc: az alap (base_ref) táblája még ilyen lehet
 E45_ALLAPOTOK = ('nyitott', 'kesz', 'elvetve')
-E45_SORRENDEK = ('', 'utana')   # `utana`: a próbalap (ANTROP-001) után; üres: a próbalap előtt vagy nem releváns
+E45_SORRENDEK = ('', 'utana', 'kiadas_utan')   # `utana`: régi (a próbalap után; a D38 óta üres jelentésű); `kiadas_utan`: a kiadás utáni lista
 E45B_TABLA = 'adat/terv_bemenetek.tsv'   # F249: a lépés előkészített bemenete (terv, helylista, mérési lista)
 E45B_OSZLOPOK = ('szal', 'lepes', 'bemenet', 'leiras')
 E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
@@ -4136,6 +4141,49 @@ def _e45_sorok(szoveg, oszlopok=None):
         m += [''] * (len(oszlopok) - len(m))
         ki.append((n, dict(zip(oszlopok, m))))
     return ki
+
+
+def _e45_szerepek(root):
+    """A megengedett `szerep`-értékek: a `modell_szerepek.json` kulcsszavai + `szerkesztő`; None, ha a JSON nincs vagy hibás."""
+    ut = os.path.join(root, 'eszkozok', 'modell_szerepek.json')
+    if not os.path.isfile(ut):
+        return None
+    try:
+        with open(ut, encoding='utf-8') as f:
+            adat = json.load(f)
+        ki = {'szerkesztő'}
+        for sor in adat.get('szerepek', []):
+            ki.update(sor.get('kulcsszavak', []))
+        return ki
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _e45_fugg_lista(ertek):
+    return [x.strip() for x in (ertek or '').split(',') if x.strip()]
+
+
+def _e45_korok(gr):
+    """gr: {csúcs: [szomszédok]}. A körben álló csúcsok halmaza (DFS, bármely hosszú kör)."""
+    allapot, korben = {}, set()
+
+    def be(u, ut):
+        allapot[u] = 1
+        ut.append(u)
+        for v in gr.get(u, ()):
+            if v not in gr:
+                continue
+            if allapot.get(v) == 1:
+                korben.update(ut[ut.index(v):])
+            elif v not in allapot:
+                be(v, ut)
+        ut.pop()
+        allapot[u] = 2
+
+    for u in sorted(gr):
+        if u not in allapot:
+            be(u, [])
+    return korben
 
 
 def _e45_brief_allapot(root, szal):
@@ -4251,12 +4299,39 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
         if not d['leiras'].strip():
             hiba(n, '%s: a `leiras` üres' % cim)
         if d['sorrend'].strip() not in E45_SORRENDEK:
-            hiba(n, '%s: érvénytelen `sorrend` (%r; üres vagy utana)' % (cim, d['sorrend']))
+            hiba(n, '%s: érvénytelen `sorrend` (%r; üres, utana vagy kiadas_utan)' % (cim, d['sorrend']))
         if d['allapot'] in ('kesz', 'elvetve') and not d['hivatkozas'].strip():
             hiba(n, '%s: `%s` hivatkozás nélkül (PR, commit, napló vagy döntés)' % (cim, d['allapot']))
         if d['allapot'] == 'elvetve' and not E45_DONTES.search(d['hivatkozas']):
             hiba(n, '%s: az `elvetve` DT-számot vagy a szerkesztő idézőjeles mondatát kéri a `hivatkozas`-ban' % cim)
         szalak.setdefault(kulcs[0], []).append((n, kulcs[1], d['allapot']))
+    megengedett_szerep = _e45_szerepek(root)
+    for n, d in sorok:
+        kulcs = (d['szal'].strip(), d['lepes'].strip())
+        if not kulcs[0] or not kulcs[1]:
+            continue
+        cim = '%s/%s' % kulcs
+        szerep = d['szerep'].strip()
+        if szerep and megengedett_szerep is not None and szerep not in megengedett_szerep:
+            hiba(n, '%s: érvénytelen `szerep` (%r; a `eszkozok/modell_szerepek.json` kulcsszava vagy `szerkesztő`)' % (cim, szerep))
+        for f in _e45_fugg_lista(d['fugg']):
+            if f == kulcs[1]:
+                hiba(n, '%s: a `fugg` önmagára mutat' % cim)
+            elif (kulcs[0], f) not in lepes_allapot:
+                hiba(n, '%s: a `fugg` (%s) nem létező lépésre mutat a(z) %s szálban' % (cim, f, kulcs[0]))
+            elif d['allapot'] == 'kesz' and lepes_allapot[(kulcs[0], f)] != 'kesz':
+                hiba(n, '%s: `kesz` lépés nem `kesz` előfeltételre (%s: %s) mutat' % (cim, f, lepes_allapot[(kulcs[0], f)]))
+            elif d['allapot'] == 'nyitott' and lepes_allapot[(kulcs[0], f)] == 'elvetve':
+                hiba(n, '%s: `nyitott` lépés `elvetve` előfeltételre (%s) mutat; újra kell kötni' % (cim, f))
+    gr = {}
+    for _, d in sorok:
+        kulcs = (d['szal'].strip(), d['lepes'].strip())
+        if kulcs[0] and kulcs[1]:
+            gr[kulcs] = [(kulcs[0], f) for f in _e45_fugg_lista(d['fugg']) if f != kulcs[1]]
+    korben = _e45_korok(gr)
+    if korben:
+        elso = min(n for n, d in sorok if (d['szal'].strip(), d['lepes'].strip()) in korben)
+        hiba(elso, 'kör a `fugg`-ben: %s' % ', '.join('%s/%s' % k for k in sorted(korben)))
     for szal, lepesek in sorted(szalak.items()):
         brief = _e45_brief_allapot(root, szal)
         if brief is None:
@@ -4270,13 +4345,27 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
             hiba(0, 'a(z) %s alap nem oldható fel: a törölt lépések ellenőrzése nem futhatott' % base_ref)
             return ki
         regi = _e43_git(root, 'show', '%s:%s' % (base_ref, E45_TABLA))
-        regi_sorok = _e45_sorok(regi) if regi is not None else None
+        regi_sorok = None
+        if regi is not None:
+            regi_sorok = _e45_sorok(regi)
+            if regi_sorok is None:
+                regi_sorok = _e45_sorok(regi, E45_OSZLOPOK_REGI)   # a régi, 6 oszlopos fejléc is elfogadott
         if regi is not None and regi_sorok is None:
             hiba(0, 'az alap (%s) táblájának fejléce eltér a várttól: a törölt lépések ellenőrzése nem futhatott' % base_ref)
+        regi_kulcsok = set()
         for _, d in regi_sorok or []:
             kulcs = (d['szal'].strip(), d['lepes'].strip())
+            regi_kulcsok.add(kulcs)
             if kulcs not in latott:
                 hiba(0, '%s/%s: a lépés a mainhez képest törölve; nem törölhető, `elvetve`-re kell állítani döntés-hivatkozással' % kulcs)
+        if regi_sorok is not None:
+            for n, d in sorok:
+                kulcs = (d['szal'].strip(), d['lepes'].strip())
+                if kulcs in regi_kulcsok or not kulcs[0] or not kulcs[1]:
+                    continue
+                for mezo in ('kesz_merce', 'szerep'):
+                    if not d[mezo].strip():
+                        hiba(n, '%s/%s: az új lépés `%s` mezője üres (kötelező az alaphoz képest új sorban)' % (kulcs + (mezo,)))
     e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki)
     return ki
 
@@ -4285,7 +4374,9 @@ SZINT['E45'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E45')
 SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, '
                          'hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának '
-                         '`nyitott` lépése HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
+                         '`nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, '
+                         '`nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; '
+                         'az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
                          'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA')
 
 
@@ -4559,7 +4650,7 @@ SZINT['E51'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E51')
 SZABALY_LEIRAS['E51'] = ('számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés '
                          '(`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a '
-                         'teljesség a küszöb (0,8, n>=10) alatt HIBA; a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert '
+                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert '
                          'helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a '
                          'hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54)')
 
@@ -4654,6 +4745,172 @@ SZABALY_LEIRAS['E52'] = ('a B19 regresszió engedélytáblája (`naplok/F218_elt
                          'a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref '
                          'proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben '
                          'áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57)')
+
+
+# ---------------------------------------------------------------------------
+# E53 -- szabálymaradék-kapu: a bejelentett régi alak nem maradhat a szabályfájlokban (D44)
+# ---------------------------------------------------------------------------
+# A szerkesztő, 2026-12-20 (F241 D44): a dokumentum-PR független ellenőre helyett gépi kapu. Az új vagy változott döntésfájl
+# (`dontesek/uj/*.md`) `Régi alak: „…”` sora bejelenti a felülírt szabály régi szövegét; ennek a PR utáni `CLAUDE.md`,
+# `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol sem szabad állnia (kivétel csak az az előfordulás,
+# amely egy „…” idézeten belül áll: történeti idézet; a sor többi szövege nem menti fel). Bejelentés nélkül, de a szabályfájlokból törölt sorral FIGYELMEZTETÉS. A #1288 esete:
+# egy „600 ezer”-es régi alak bent maradt az egyik fájlban. Base..head kell, `--teljes` módban nincs mit mérni.
+
+E53_DONTES_MAPPA = 'dontesek/uj'
+E53_SZABALYFAJLOK = ('CLAUDE.md', 'MUNKAMENET.md', 'IRANY.md')
+E53_SZABALY_MAPPA = '.claude/commands'
+E53_REGI_ALAK_RX = re.compile(r'Régi alak:[ \t]*„([^”]+)”')
+E53_IDEZET_RX = re.compile(r'„[^”]*”')
+
+
+def _e53_idezetlen_elofordulas(sor, regi):
+    """Igaz, ha a `regi` a sorban legalább egyszer „…” idézeten kívül áll (az idézeten belüli előfordulás történeti idézet)."""
+    idezetek = [m.span() for m in E53_IDEZET_RX.finditer(sor)]
+    poz = sor.find(regi)
+    while poz != -1:
+        if not any(a <= poz and poz + len(regi) <= b for a, b in idezetek):
+            return True
+        poz = sor.find(regi, poz + 1)
+    return False
+
+
+def _e53_git(root, *args):
+    try:
+        return subprocess.check_output(['git'] + list(args), cwd=root, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def _e53_szabalyfajlok(root, ref):
+    """A ref-beli szabályfájlok útjai (`CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md`)."""
+    ki = list(E53_SZABALYFAJLOK)
+    nevek = _e53_git(root, 'ls-tree', '-r', '--name-only', ref, '--', E53_SZABALY_MAPPA)
+    for n in (nevek or '').split('\n'):
+        n = n.strip()
+        if n.endswith('.md'):
+            ki.append(n)
+    return ki
+
+
+def e53_szabalymaradek(base_ref, head_ref, root=None):
+    """E53: a döntésfájlban bejelentett `Régi alak` nem marad a szabályfájlokban; a bejelentés nélküli sortörlés FIGYELMEZTETÉS (D44)."""
+    if not base_ref or not head_ref:
+        return []
+    root = root or ROOT
+    nevek = _e53_git(root, 'diff', '--name-only', '--diff-filter=AMR', base_ref, head_ref, '--', E53_DONTES_MAPPA)
+    if nevek is None:
+        return []   # a ref nem oldható fel: nincs diff, nincs mit mérni (mint az E50)
+    bejelentett = []   # (döntésfájl, régi alak)
+    for n in sorted(x.strip() for x in nevek.split('\n') if x.strip().endswith('.md')):
+        szoveg = _e53_git(root, 'show', '%s:%s' % (head_ref, n)) or ''
+        for sor in szoveg.split('\n'):
+            for m in E53_REGI_ALAK_RX.finditer(sor):
+                if m.group(1).strip():
+                    bejelentett.append((n, m.group(1).strip()))
+    talalatok = []
+    if bejelentett:
+        for fajl in _e53_szabalyfajlok(root, head_ref):
+            szoveg = _e53_git(root, 'show', '%s:%s' % (head_ref, fajl))
+            if szoveg is None:
+                continue
+            for szam, sor in enumerate(szoveg.split('\n'), 1):
+                for dontes, regi in bejelentett:
+                    if _e53_idezetlen_elofordulas(sor, regi):
+                        talalatok.append(Talalat('E53', 'HIBA', fajl, szam,
+                                                 'a bejelentett régi alak („%s”, %s) a PR után is áll, idézeten kívül; írd át az új szabályra, '
+                                                 'vagy tedd „…” idézőjelbe történeti idézetként' % (regi[:80], dontes)))
+        return talalatok
+    diff = _e53_git(root, 'diff', '-U0', base_ref, head_ref, '--', *E53_SZABALYFAJLOK, E53_SZABALY_MAPPA) or ''
+    fajl = ''
+    for sor in diff.split('\n'):
+        if sor.startswith('--- '):
+            fajl = sor[6:] if sor.startswith('--- a/') else fajl
+        elif sor.startswith('-') and sor[1:].strip():
+            talalatok.append(Talalat('E53', 'FIGYELMEZTETES', fajl, 0,
+                                     'a szabályfájlból sor törlődött („%s”), de nincs `Régi alak: „…”` bejelentés a `%s/*.md` '
+                                     'döntésfájlban: szabályt módosít? jelentsd be a régi alakot' % (sor[1:].strip()[:60], E53_DONTES_MAPPA)))
+            break   # egy figyelmeztetés elég
+    return talalatok
+
+
+SZINT['E53'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E53')
+SZABALY_LEIRAS['E53'] = ('szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett '
+                         'régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll '
+                         '(kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral '
+                         'FIGYELMEZTETÉS')
+
+
+# ---------------------------------------------------------------------------
+# E54 -- vitatott-forrás lenyomat-kapu: a második kéz az utolsó összefoglalót látta (D44)
+# ---------------------------------------------------------------------------
+# Az `adat/vitatott_forrasok.tsv` új vagy `osszefoglalo`/`ellenorzes` mezőjében változott, nem üres `ellenorzes`-ű sorának
+# az `ellenorzes` mezőjében `[összefoglaló-lenyomat: <8 hex>]` kell, az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye
+# (`eszkozok/vitatott_lenyomat.py <motivum> <pont>`). A #1290 esete: a jelölés a régi összefoglalóhoz készült, az összefoglaló
+# utána változott. A változatlan régi sorok mentesek. Séma: SEMA 2.58.
+
+E54_TABLA = 'adat/vitatott_forrasok.tsv'
+
+
+def _vitatott_lenyomat_modul():
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import vitatott_lenyomat
+    return vitatott_lenyomat
+
+
+def _e54_sorok(szoveg):
+    """{(motivum, pont): (sorszám, mezők-szótár)} a tábla szövegéből (a fejléc a nem-`#` első sor)."""
+    ki, fej = {}, None
+    for szam, sor in enumerate((szoveg or '').replace('\r\n', '\n').split('\n'), 1):
+        if not sor or sor.startswith('#'):
+            continue
+        mezok = sor.split('\t')
+        if fej is None:
+            fej = mezok
+            continue
+        m = dict(zip(fej, mezok))
+        ki[(m.get('motivum', ''), m.get('pont', ''))] = (szam, m)
+    return ki
+
+
+def e54_vitatott_lenyomat(base_ref, head_ref, root=None):
+    """E54: az új vagy változott, ellenőrzött vitatott-forrás sor `ellenorzes` mezője a mai összefoglaló lenyomatát hordozza (D44)."""
+    if not base_ref or not head_ref:
+        return []
+    root = root or ROOT
+    fej_szoveg = _e53_git(root, 'show', '%s:%s' % (head_ref, E54_TABLA))
+    if fej_szoveg is None:
+        return []
+    alap = _e54_sorok(_e53_git(root, 'show', '%s:%s' % (base_ref, E54_TABLA)))
+    L = _vitatott_lenyomat_modul()
+    talalatok = []
+    for kulcs, (szam, m) in _e54_sorok(fej_szoveg).items():
+        ellenorzes = m.get('ellenorzes', '')
+        if not ellenorzes.strip():
+            continue
+        regi = alap.get(kulcs)
+        if regi is not None and regi[1].get('osszefoglalo') == m.get('osszefoglalo') and regi[1].get('ellenorzes') == ellenorzes:
+            continue   # változatlan régi sor: mentes
+        var = L.lenyomat(m.get('osszefoglalo', ''))
+        jel = L.JELOLES_RX.findall(ellenorzes)
+        if not jel:
+            uzenet = 'hiányzik az `ellenorzes` mezőből a `[összefoglaló-lenyomat: %s]` jelölés' % var
+        elif var not in jel:
+            uzenet = 'az `ellenorzes` lenyomata (%s) nem egyezik a mai összefoglalóéval (%s): az összefoglaló a második kéz után változott' % (jel[-1], var)
+        else:
+            continue
+        talalatok.append(Talalat('E54', SZINT['E54'], E54_TABLA, szam,
+                                 '%s / %s: %s (`python eszkozok/vitatott_lenyomat.py %s \'%s\'`)' % (kulcs[0], kulcs[1], uzenet, kulcs[0], kulcs[1])))
+    return talalatok
+
+
+SZINT['E54'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E54')
+SZABALY_LEIRAS['E54'] = ('vitatott-forrás lenyomat-kapu (D44): az `adat/vitatott_forrasok.tsv` az `origin/main`-hez képest új, vagy `osszefoglalo`/`ellenorzes` '
+                         'mezőjében változott sorának, ha az `ellenorzes` nem üres, az `ellenorzes` mezője `[összefoglaló-lenyomat: <8 hex>]` jelölést '
+                         'hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58)')
 
 
 if __name__ == '__main__':

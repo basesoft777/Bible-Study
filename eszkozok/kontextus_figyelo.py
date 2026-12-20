@@ -12,11 +12,11 @@ jelzőfájl, versenybiztos); a küszöbállapot atomikus cserével íródik. A h
 (`transcript_path`); a szkript az átirat végéről kiolvassa az utolsó asszisztens-üzenet `usage` mezőjét, és ebből a
 mostani kontextust (input + cache-olvasás + cache-írás). Ha a kontextus eléri a küszöböt (alább), egyszer figyelmeztet:
 a figyelmeztetés `additionalContext`-ként a modellhez jut, és egy sorban a szerkesztőnek szól. A küszöbök és a szerepek
-alább (a 2026-12-12-i szabály: „nem kell átadót irni csak az én kérésemre 600 ezernél kérek figyelmeztetést ez általános
-szabály”, 2026-12-13 óta az orkesztrátorra; a régi 300/400 ezres szabály szavai: `CSAPDAK.md` „A kontextus-plafon története”). Küszöb alatt
+alább (2026-12-20 óta D45: a szerkesztő: „Igen, 300 ezer lépéshatáron”: a kapitány és a gazda is 300 ezernél kap jelzést; a
+korábbi szabályok szavai: `CSAPDAK.md` „A kontextus-plafon története”). Küszöb alatt
 és ismételt lépésnél nem ír semmit.
 
-A küszöb környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 600000). Hibás vagy nem
+A küszöb környezeti változóból felülírható: `PARDES_CSERE_KUSZOB` (egész, token; alap 300000). Hibás vagy nem
 pozitív érték esetén az alap marad. A változót a hookot futtató folyamat környezete adja (pl. a gép felhasználói
 `~/.claude/settings.json` `env` mezője).
 
@@ -33,13 +33,13 @@ változó > a settings-fájlok (felhasználói, projekt, helyi) `modelSettings.<
 mezője > a `eszkozok/kontextus_ablak.json` tábla (leghosszabb egyező előtag) > a tábla `alap_ablak`-ja (400 ezer). A hook-bemenet
 modellt és ablakot nem ad (a SessionStart kivételével), ezért ez becslés; a tábla a Claude Code dokumentációján és a 2026-12-13-i
 mérésen áll. A tábla modellenként a tömörítési arányt is adja (Opus, Sonnet, ismeretlen: 400 ezer, 0,92; az Opus 1 milliós ablakát
-a settings `autoCompactWindow` adja, azon a tábla `tomorites_arany_1m` aránya áll: 0,97, mért 2026-12-13). A küszöb min(600 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
+a settings `autoCompactWindow` adja, azon a tábla `tomorites_arany_1m` aránya áll: 0,97, mért 2026-12-13). A küszöb min(300 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
 indítható (a szerkesztő nincs jelen), a lépése végéig folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön
 (`KONTEXTUS-850`: állj meg a lépés végén; a szerkesztő, 2026-12-13: „mehet mind a négy”). Ha a
-küszöb az ablak miatt 600 ezer alatt van, a jelzés neve a küszöbbel nő/csökken (`KONTEXTUS-320` a 400 ezres ablakon).
-Szerepek (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”): a gazda a küszöbnél befejezi a mostani lépését,
-handoffot ír (`/csere` alapmód) és szól az orkesztrátornak; az orkesztrátor csak figyelmeztet, és szól a gazdáknak, hogy új kört
-ne indítsanak. A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
+küszöb az ablak miatt 300 ezer alatt van, a jelzés neve a küszöbbel csökken (`KONTEXTUS-160` a 200 ezres ablakon).
+Szerepek (D42, D45): a gazda a küszöb után befejezi a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána átadót ír
+(`/csere` alapmód) és szól az orkesztrátornak, aki az utódot indítja; lépés közepén nem cserél. Az orkesztrátor (kapitány) átadót ír
+a repóba, és a szerkesztő szavára cserél. A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
 `eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Orkesztrátor”-ral (vagy a régi
 „Integrátor”-ral) kezdődő cím →
 orkesztrátor-üzenet; más cím → gazda-üzenet; ha cím nincs vagy nem olvasható → a kétszerepes üzenet.
@@ -68,7 +68,7 @@ import time
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-CSERE_KUSZOB = 600000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
+CSERE_KUSZOB = 300000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
 KUSZOB_VALTOZO = 'PARDES_CSERE_KUSZOB'
 VALASZ_KUSZOB = 40000  # alapérték karakterben; felülírja a PARDES_VALASZ_KUSZOB (DT-F241ia/ib)
 VALASZ_VALTOZO = 'PARDES_VALASZ_KUSZOB'
@@ -274,7 +274,7 @@ def ablak_meret(modell, cwd=None):
 
 
 def ablak_kuszob(ablak, modell=None):
-    """(figyelmeztetési küszöb, tömörítési pont): min(600 ezer/env, ablak × 0,80), ablak × a modell tömörítési aránya."""
+    """(figyelmeztetési küszöb, tömörítési pont): min(300 ezer/env, ablak × 0,80), ablak × a modell tömörítési aránya."""
     _, _, bizt, _ = ablak_tabla()
     return min(csere_kuszob(), int(ablak * bizt)), int(ablak * tabla_sor(modell, ablak)[1])
 
@@ -288,7 +288,7 @@ def kemeny_ervenyes(ablak, modell=None):
 
 
 def csere_kuszob():
-    """A figyelmeztetési küszöb tokenben: a PARDES_CSERE_KUSZOB, ha pozitív egész; különben az alap (600000)."""
+    """A figyelmeztetési küszöb tokenben: a PARDES_CSERE_KUSZOB, ha pozitív egész; különben az alap (300000)."""
     nyers = os.environ.get(KUSZOB_VALTOZO, '').strip()
     try:
         ertek = int(nyers)
@@ -299,7 +299,7 @@ def csere_kuszob():
 
 def kuszob_szint(tokenek, ablak=None, modell=None):
     """0 = küszöb alatt; különben az elért legmagasabb szint (első küszöb, ill. 1 milliós ablakon 850 ezer); szintenként
-    egyszer szól. Ablak nélkül a 600 ezres (env) küszöb, kemény szint nélkül."""
+    egyszer szól. Ablak nélkül a 300 ezres (env) küszöb, kemény szint nélkül."""
     if kemeny_ervenyes(ablak, modell) and tokenek >= KEMENY_KUSZOB:
         return KEMENY_KUSZOB
     hatar = ablak_kuszob(ablak, modell)[0] if ablak else csere_kuszob()
@@ -320,10 +320,11 @@ TOMORITES_UTAN = (
     'Orkesztrátor: jelezd a szerkesztőnek egy sorban, és dolgozz tovább.')
 
 
-GAZDA_RESZ = 'Gazda: fejezd be a mostani lépést, írd meg a handoffot (`/csere`), szólj az orkesztrátornak.'
+GAZDA_RESZ = ('Gazda: fejezd be a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána írd meg az átadót a repóba (`/csere`), '
+             'és szólj az orkesztrátornak; lépés közepén nem cserélsz.')
 GAZDA_HALASZTAS = (' Ha az utód nem indítható (a szerkesztő nincs jelen), a lépés végéig folytathatod, legfeljebb %d ezerig.'
                    % (KEMENY_KUSZOB // 1000))
-ORK_RESZ = 'Orkesztrátor: csak figyelmeztetés; szólj a gazdáknak, hogy új kört ne indítsanak.'
+ORK_RESZ = 'Orkesztrátor: írj átadót a repóba (csak a tervtáblában nem álló élő ügyek); a cserét a szerkesztő szavára hajtod végre.'
 GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szólj az orkesztrátornak.'
 ORK_KEMENY = 'Orkesztrátor: csak figyelmeztetés; a tömörítés kb. %d ezernél jön.'
 

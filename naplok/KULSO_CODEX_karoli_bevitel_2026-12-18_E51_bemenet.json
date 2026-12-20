@@ -1,0 +1,3495 @@
+{
+  "seed": 20261218051,
+  "population": 1004,
+  "sample": 60,
+  "precision": [
+    {
+      "mode": "pontossag",
+      "alak": "elijednek",
+      "counter": "elijednek → elijednek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 18700,
+      "lemma": "elijednek",
+      "row": {
+        "alak": "elijednek",
+        "szotari_alak": "elijednek",
+        "szotari_alak_mai": "elijednek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jer 50:36",
+          "text": "Fegyver lesz az ő varázslóin, és megbolondulnak; fegyver lesz az ő vitézein, és elijednek.",
+          "line": 20265
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "elijed",
+      "indoklas": "jelen idejű többes 3. személy, -nek; nem szótári igealak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "krónikájának",
+      "counter": "krónikájának → krónikájának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 35436,
+      "lemma": "krónikájának",
+      "row": {
+        "alak": "krónikájának",
+        "szotari_alak": "krónikájának",
+        "szotari_alak_mai": "krónikájának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Krón 27:24",
+          "text": "Joáb, a Séruja fia megkezdé a számlálást, de véghez nem vivé, mivelhogy e miatt Istennek haragja támadt Izráel ellen. Ez okból a szám nem vétetett fel a Dávid király krónikájának száma közé.",
+          "line": 11136
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "krónika",
+      "indoklas": "birtokos személyjeles névszó -nak raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "tornáczában",
+      "counter": "tornáczában → tornáczában",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 57195,
+      "lemma": "tornáczában",
+      "row": {
+        "alak": "tornáczában",
+        "szotari_alak": "tornáczában",
+        "szotari_alak_mai": "tornácában",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 17:18",
+          "text": "Meglátá mindazáltal őket egy szolga, és megmondá Absolonnak: Elmenének azért ők ketten sietséggel, és menének egy ember házába Bahurim városában, kinek tornáczában volt egy kút, és oda szállának alá.",
+          "line": 8469
+        },
+        {
+          "ref": "1Kir 7:21",
+          "text": "És felállítá az oszlopokat a templom tornáczában; és felállítá a jobb oszlopot, és nevezé annak nevét Jákinnak, és felállítá a bal oszlopot, és nevezé annak nevét Boáznak.",
+          "line": 8957
+        },
+        {
+          "ref": "Ez 40:39",
+          "text": "És a kapu tornáczában két asztal vala egyfelől, és másfelől is két asztal vala, hogy azokon öljék meg az egészen égőáldozatot és a bűnért való áldozatot és a vétekért való áldozatot.",
+          "line": 21579
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "tornácz/tornác",
+      "indoklas": "birtokos -a és belső helyrag -ban maradt"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "hunyorgassanak",
+      "counter": "hunyorgassanak → hunyorgassanak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 29520,
+      "lemma": "hunyorgassanak",
+      "row": {
+        "alak": "hunyorgassanak",
+        "szotari_alak": "hunyorgassanak",
+        "szotari_alak_mai": "hunyorgassanak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Zsolt 35:19",
+          "text": "Ne örüljenek rajtam az én hazug ellenségeim, méltatlan gyűlölőim se hunyorgassanak rám.",
+          "line": 14446
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "hunyorgat",
+      "indoklas": "felszólító mód többes 3. személy; az -ssanak ragozott igevégződés"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "nyujtózkodnak",
+      "counter": "nyujtózkodnak → nyujtózkodnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 46750,
+      "lemma": "nyujtózkodnak",
+      "row": {
+        "alak": "nyujtózkodnak",
+        "szotari_alak": "nyujtózkodnak",
+        "szotari_alak_mai": "nyujtózkodnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ámós 2:8",
+          "text": "Zálogos ruhákon nyujtózkodnak minden oltár mellett, és az elítéltek borát iszszák az ő istenök házában.",
+          "line": 22448
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "nyujtózkodik/nyújtózkodik",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "nyűttenek",
+      "counter": "nyűttenek → nyűttenek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 46875,
+      "lemma": "nyűttenek",
+      "row": {
+        "alak": "nyűttenek",
+        "szotari_alak": "nyűttenek",
+        "szotari_alak_mai": "nyűttenek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Neh 9:21",
+          "text": "És negyven esztendeig tápláltad őket a pusztában, fogyatkozásuk nem vala, ruháik el nem nyűttenek és lábaik meg nem dagadának.",
+          "line": 12535
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "nyű",
+      "indoklas": "régies múlt idejű többes 3. személy; a ruhák elhasználódásáról áll, nem főnévi lemma"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Suához",
+      "counter": "Suához → Suához",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 9908,
+      "lemma": "Suához",
+      "row": {
+        "alak": "Suához",
+        "szotari_alak": "Suához",
+        "szotari_alak_mai": "Suához",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Kir 17:4",
+          "text": "De mikor Assiria királya megtudta, hogy Hóseás pártot ütött ellene és követeket küldött Suához, Égyiptom királyához, az évenkénti adót pedig nem küldötte meg Assiria királyának: elfogatta őt Assiria királya és börtönbe vetette.",
+          "line": 9990
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Sua",
+      "indoklas": "személynév -hoz raggal; a királyhoz küldik a követeket"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "szarvasokéihoz",
+      "counter": "szarvasokéihoz → szarvasokéihoz",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 51612,
+      "lemma": "szarvasokéihoz",
+      "row": {
+        "alak": "szarvasokéihoz",
+        "szotari_alak": "szarvasokéihoz",
+        "szotari_alak_mai": "szarvasokéihoz",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Hab 3:19",
+          "text": "Az Úr Isten az én erősségem, hasonlókká teszi lábaimat a nőstény szarvasokéihoz, és az én magas helyeimen jártat engemet! Az éneklőmesternek, az én hangszereimmel.",
+          "line": 22848
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "szarvas",
+      "indoklas": "többes és birtokjeles névszó -hoz raggal; a hasonlítás a szarvasok lábaira vonatkozik"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "túláradnak",
+      "counter": "túláradnak → túláradnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 58420,
+      "lemma": "túláradnak",
+      "row": {
+        "alak": "túláradnak",
+        "szotari_alak": "túláradnak",
+        "szotari_alak_mai": "túláradnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jób 6:15",
+          "text": "Atyámfiai hűtlenül elhagytak mint a patak, a mint túláradnak medrükön a patakok.",
+          "line": 12996
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "túlárad",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "megharczolának",
+      "counter": "megharczolának → megharczolának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 40853,
+      "lemma": "megharczolának",
+      "row": {
+        "alak": "megharczolának",
+        "szotari_alak": "megharczolának",
+        "szotari_alak_mai": "megharcolának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 11:17",
+          "text": "Kijövén azért a városbeli nép, megharczolának Joábbal, és elhullának egyesek a nép közül, Dávid szolgái közül, és a Hitteus Uriás is meghala.",
+          "line": 8278
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "megharczol/megharcol",
+      "indoklas": "régies múlt többes 3. személy -ának"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "erőszakoskodóknak",
+      "counter": "erőszakoskodóknak → erőszakoskodóknak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 21191,
+      "lemma": "erőszakoskodóknak",
+      "row": {
+        "alak": "erőszakoskodóknak",
+        "szotari_alak": "erőszakoskodóknak",
+        "szotari_alak_mai": "erőszakoskodóknak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 13:11",
+          "text": "És meglátogatom a földön a bűnt, és a gonoszokon vétküket, és megszüntetem az istentelenek kevélységét, és az erőszakoskodóknak gőgjét megalázom.",
+          "line": 17981
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "erőszakoskodó",
+      "indoklas": "főnevesült igenév többes -k és -nak raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "belefúlának",
+      "counter": "belefúlának → belefúlának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 13608,
+      "lemma": "belefúlának",
+      "row": {
+        "alak": "belefúlának",
+        "szotari_alak": "belefúlának",
+        "szotari_alak_mai": "belefúlának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Mk 5:13",
+          "text": "És Jézus azonnal megengedé nékik. A tisztátalan lelkek pedig kijövén, bemenének a disznókba; és a nyáj a meredekről a tengerbe rohana. Valának pedig mintegy kétezeren; és belefúlának a tengerbe.",
+          "line": 24438
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "belefúl",
+      "indoklas": "régies múlt többes 3. személy -ának"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Menninek",
+      "counter": "Menninek → Menninek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 7637,
+      "lemma": "Menninek",
+      "row": {
+        "alak": "Menninek",
+        "szotari_alak": "Menninek",
+        "szotari_alak_mai": "Menninek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jer 51:27",
+          "text": "Tűzzétek ki a zászlót az országban, fújjátok meg a trombitát a nemzetek között, avassátok fel ellene a nemzeteket, gyűjtsétek össze ellene az Ararátnak, Menninek és Askenáznak országait, válaszszatok ő ellene hadvezért, hozzátok ki a lovakat mint rettenetes sáskasereget.",
+          "line": 20302
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Menni",
+      "indoklas": "országnév -nek raggal, a felsorolt országok birtokosa"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "élősködnek",
+      "counter": "élősködnek → élősködnek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 64176,
+      "lemma": "élősködnek",
+      "row": {
+        "alak": "élősködnek",
+        "szotari_alak": "élősködnek",
+        "szotari_alak_mai": "élősködnek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Hós 4:8",
+          "text": "Népem vétkéből élősködnek ők és bűneik után áhítozik lelkök.",
+          "line": 22203
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "élősködik",
+      "indoklas": "jelen idejű többes 3. személy -nek"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "tanusítsanak",
+      "counter": "tanusítsanak → tanusítsanak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 55397,
+      "lemma": "tanusítsanak",
+      "row": {
+        "alak": "tanusítsanak",
+        "szotari_alak": "tanusítsanak",
+        "szotari_alak_mai": "tanusítsanak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Tit 2:10",
+          "text": "Ne tolvajkodjanak, hanem teljes jó hűséget tanusítsanak; hogy a mi megtartó Istenünknek tudományát ékesítsék mindenben.",
+          "line": 29974
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "tanusít/tanúsít",
+      "indoklas": "felszólító mód többes 3. személy -ítsanak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "megszerződének",
+      "counter": "megszerződének → megszerződének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 42466,
+      "lemma": "megszerződének",
+      "row": {
+        "alak": "megszerződének",
+        "szotari_alak": "megszerződének",
+        "szotari_alak_mai": "megszerződének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Luk 22:5",
+          "text": "És azok örülének, és megszerződének, hogy pénzt adnak néki;",
+          "line": 25930
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "megszerződik",
+      "indoklas": "régies múlt többes 3. személy -ének"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "hízelkedének",
+      "counter": "hízelkedének → hízelkedének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 30279,
+      "lemma": "hízelkedének",
+      "row": {
+        "alak": "hízelkedének",
+        "szotari_alak": "hízelkedének",
+        "szotari_alak_mai": "hízelkedének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Zsolt 78:36",
+          "text": "És hízelkedének néki szájokkal, nyelvökkel pedig hazudozának néki.",
+          "line": 15204
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "hízelkedik",
+      "indoklas": "régies múlt többes 3. személy -ének"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "aggastyánnal",
+      "counter": "aggastyánnal → aggastyánnal",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 11806,
+      "lemma": "aggastyánnal",
+      "row": {
+        "alak": "aggastyánnal",
+        "szotari_alak": "aggastyánnal",
+        "szotari_alak_mai": "aggastyánnal",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jer 6:11",
+          "text": "Azért telve vagyok az Úr haragjával, elfáradtam azt visszatartani! Öntsd ki a gyermekekre az utczán, és az ifjak gyülekezetére is egyszersmind; sőt még a férj a feleséggel, az öreg az aggastyánnal szintén fogattassanak el;",
+          "line": 19163
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "aggastyán",
+      "indoklas": "társhatározói -nal rag"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kétségbeesettnek",
+      "counter": "kétségbeesettnek → kétségbeesettnek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 35997,
+      "lemma": "kétségbeesettnek",
+      "row": {
+        "alak": "kétségbeesettnek",
+        "szotari_alak": "kétségbeesettnek",
+        "szotari_alak_mai": "kétségbeesettnek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jób 6:26",
+          "text": "Szavak ostorozására készültök-é? Hiszen a szélnek valók a kétségbeesettnek szavai!",
+          "line": 13007
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kétségbeesett",
+      "indoklas": "főnevesült melléknév -nek raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Ákishoz",
+      "counter": "Ákishoz → Ákishoz",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 62239,
+      "lemma": "Ákishoz",
+      "row": {
+        "alak": "Ákishoz",
+        "szotari_alak": "Ákishoz",
+        "szotari_alak_mai": "Ákishoz",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Kir 2:39",
+          "text": "Lőn azonban három esztendő mulva, hogy Sémeinek két szolgája elszökött Ákishoz, Maaka fiához, a Gáthbeli királyhoz; és hírül adák Sémeinek, mondván: Ímé a te szolgáid Gáthban vannak.",
+          "line": 8811
+        },
+        {
+          "ref": "1Kir 2:40",
+          "text": "Ekkor felkelt Sémei, és megnyergelé szamarát, és elméne Gáthba Ákishoz, hogy megkeresse az ő szolgáit. Oda érvén Sémei, meghozá szolgáit Gáthból.",
+          "line": 8812
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Ákis",
+      "indoklas": "személynév -hoz raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kalapácsnak",
+      "counter": "kalapácsnak → kalapácsnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 32556,
+      "lemma": "kalapácsnak",
+      "row": {
+        "alak": "kalapácsnak",
+        "szotari_alak": "kalapácsnak",
+        "szotari_alak_mai": "kalapácsnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Kir 6:7",
+          "text": "Mikor pedig a ház építteték, a kőbányának egészen kifaragott köveiből építtetett, úgy hogy sem kalapácsnak, sem fejszének, sem valami egyéb vasszerszámnak pengése nem hallattatott a háznak felépítésénél.",
+          "line": 8905
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kalapács",
+      "indoklas": "birtokos szerkezetben -nak rag; a szerszám pengéséről van szó"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "rablóinknak",
+      "counter": "rablóinknak → rablóinknak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 49253,
+      "lemma": "rablóinknak",
+      "row": {
+        "alak": "rablóinknak",
+        "szotari_alak": "rablóinknak",
+        "szotari_alak_mai": "rablóinknak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 17:14",
+          "text": "Estvének idején rémülés száll reájok és minekelőtte megvirrad, nem lesznek: ez jutalmok pusztítóinknak és sorsok rablóinknak!",
+          "line": 18061
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "rabló",
+      "indoklas": "többes birtokos személyjeles névszó -nak raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "pálczával",
+      "counter": "pálczával → pálczával",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 49023,
+      "lemma": "pálczával",
+      "row": {
+        "alak": "pálczával",
+        "szotari_alak": "pálczával",
+        "szotari_alak_mai": "pálcával",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 23:21",
+          "text": "Ugyanő ölt meg egy Égyiptomból való tekintélyes embert. Az égyiptomi kezében dárda vala, és ő csak egy pálczával méne reá; és kivevé az égyiptomi kezéből a dárdát, és megölé őt a maga dárdájával.",
+          "line": 8676
+        },
+        {
+          "ref": "1Krón 11:23",
+          "text": "Ugyanez ölé meg az Égyiptombeli férfit, akinek magassága öt sing volt, és oly dárda vala az Égyiptombeli férfiú kezében, mint a szövő zugoly. Szembeszálla vele egy pálczával, s kiragadá az Égyiptombeli ember kezéből a dárdát, és saját dárdájával általveré.",
+          "line": 10699
+        },
+        {
+          "ref": "Ézs 28:27",
+          "text": "Mert nem cséplő szánkával csépelik a fekete köményt, és nem szekér kerekével tapodják az illatos köményt; a fekete köményt bottal verik ki, és az illatost pálczával;",
+          "line": 18255
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "pálcza/pálca",
+      "indoklas": "eszközhatározói -val rag, a pálcza végső a-ja á-ra nyúlt"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "nagyatyádnak",
+      "counter": "nagyatyádnak → nagyatyádnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 45649,
+      "lemma": "nagyatyádnak",
+      "row": {
+        "alak": "nagyatyádnak",
+        "szotari_alak": "nagyatyádnak",
+        "szotari_alak_mai": "nagyatyádnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 9:7",
+          "text": "Monda néki Dávid: Ne félj; mert kétség nélkül irgalmasságot cselekeszem veled Jonathánért, a te atyádért; és visszaadom néked Saulnak, a te nagyatyádnak minden majorságát, és néked mindenkor asztalomnál lesz ételed.",
+          "line": 8236
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "nagyatya",
+      "indoklas": "birtokos személyjeles főnév -nak raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "országolnak",
+      "counter": "országolnak → országolnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 47780,
+      "lemma": "országolnak",
+      "row": {
+        "alak": "országolnak",
+        "szotari_alak": "országolnak",
+        "szotari_alak_mai": "országolnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Péld 17:24",
+          "text": "Az eszesnek orczájából kitetszik a bölcseség; a bolondnak pedig szemei országolnak a földnek végéig.",
+          "line": 16963
+        },
+        {
+          "ref": "Jel 22:5",
+          "text": "És ott éjszaka nem lesz; és nem lesz szükségök szövétnekre és napvilágra; mert az Úr Isten világosítja meg őket, és országolnak örökkön örökké.",
+          "line": 31143
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "országol",
+      "indoklas": "jelen idejű többes 3. személy -nak; itt a szemek bejárják a földet"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "cselekvének",
+      "counter": "cselekvének → cselekvének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 16255,
+      "lemma": "cselekvének",
+      "row": {
+        "alak": "cselekvének",
+        "szotari_alak": "cselekvének",
+        "szotari_alak_mai": "cselekvének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "3Móz 10:7",
+          "text": "A gyülekezet sátorának nyílásán se menjetek ki, hogy meg ne haljatok; mert az Úr kenetének olaja van rajtatok. És cselekvének a Mózes beszéde szerint.",
+          "line": 2986
+        },
+        {
+          "ref": "Neh 9:28",
+          "text": "És mikor megnyugodtak vala, ismét gonoszt cselekvének előtted, és te átadád őket ellenségeik kezébe, a kik uralkodának rajtok; s midőn ismét hozzád kiáltának, te az égből meghallgatád és megszabadítád őket irgalmasságod szerint sokszor.",
+          "line": 12542
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "cselekszik/cselekedik",
+      "indoklas": "régies múlt többes 3. személy -vének; a megcselekvés állítmánya"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "pusztítsanak",
+      "counter": "pusztítsanak → pusztítsanak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 48981,
+      "lemma": "pusztítsanak",
+      "row": {
+        "alak": "pusztítsanak",
+        "szotari_alak": "pusztítsanak",
+        "szotari_alak_mai": "pusztítsanak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jer 15:3",
+          "text": "Mert négyfélével támadok reájok, ezt mondja az Úr: Fegyverrel, hogy gyilkoljon, kutyákkal, hogy tépjenek, az ég madaraival és a mezei vadakkal, hogy egyenek és pusztítsanak.",
+          "line": 19381
+        },
+        {
+          "ref": "Ez 5:16",
+          "text": "Mikor bocsátom az éhség gonosz nyilait rájok, hogy pusztítsanak, a melyeket a ti pusztítástokra fogok bocsátani; és éhséget halmozok fölétek, és eltöröm köztetek a kenyér botját.",
+          "line": 20625
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "pusztít",
+      "indoklas": "felszólító mód többes 3. személy -ítsanak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "hintókban",
+      "counter": "hintókban → hintókban",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 28856,
+      "lemma": "hintókban",
+      "row": {
+        "alak": "hintókban",
+        "szotari_alak": "hintókban",
+        "szotari_alak_mai": "hintókban",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 66:20",
+          "text": "És elhozzák minden testvéreiteket minden népek közül ajándékul az Úrnak, lovakon, szekereken, hintókban, öszvéreken és tevéken szentségemnek hegyére Jeruzsálembe, így szól az Úr, a mint hozzák Izráelnek fiai az ajándékot tiszta edényben az Úrnak házába.",
+          "line": 19005
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "hintó",
+      "indoklas": "többes -k és belső helyrag -ban"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "ordítoznak",
+      "counter": "ordítoznak → ordítoznak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 47692,
+      "lemma": "ordítoznak",
+      "row": {
+        "alak": "ordítoznak",
+        "szotari_alak": "ordítoznak",
+        "szotari_alak_mai": "ordítoznak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Hós 7:14",
+          "text": "És nem kiáltanak hozzám szívökből, hanem ordítoznak ágyasházaikban; a búza és a must miatt gyűlnek egybe; ellenem fordulnak.",
+          "line": 22254
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "ordítozik",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kitárulnak",
+      "counter": "kitárulnak → kitárulnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 34809,
+      "lemma": "kitárulnak",
+      "row": {
+        "alak": "kitárulnak",
+        "szotari_alak": "kitárulnak",
+        "szotari_alak_mai": "kitárulnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Náh 3:13",
+          "text": "Ímé, a te néped asszonynép te benned, földednek kapui tárva kitárulnak gyűlölőidnek, tűz emészti meg záraidat!",
+          "line": 22786
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kitárul",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "szétporlanak",
+      "counter": "szétporlanak → szétporlanak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 53914,
+      "lemma": "szétporlanak",
+      "row": {
+        "alak": "szétporlanak",
+        "szotari_alak": "szétporlanak",
+        "szotari_alak_mai": "szétporlanak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Náh 1:6",
+          "text": "Ki állhatna meg haragja előtt, és ki birhatná ki búsulásának tüzét? Heve szétfoly, mint a láng, és a kőszálak is szétporlanak tőle.",
+          "line": 22751
+        },
+        {
+          "ref": "Hab 3:6",
+          "text": "Megáll és méregeti a földet, pillant és megrendíti a népeket, az örökkévaló hegyek szétporlanak, elsüllyednek az örökkévaló halmok; az ő ösvényei örökkévalók!",
+          "line": 22835
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "szétporlik",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Amókéban",
+      "counter": "Amókéban → Amókéban",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 529,
+      "lemma": "Amókéban",
+      "row": {
+        "alak": "Amókéban",
+        "szotari_alak": "Amókéban",
+        "szotari_alak_mai": "Amókéban",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Neh 12:20",
+          "text": "Szallaiéban Kallai, Amókéban Éber,",
+          "line": 12647
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Amók",
+      "indoklas": "személynév birtokjellel és -ban raggal; a nemzedéki felsorolásban"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Ászáfhoz",
+      "counter": "Ászáfhoz → Ászáfhoz",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 62347,
+      "lemma": "Ászáfhoz",
+      "row": {
+        "alak": "Ászáfhoz",
+        "szotari_alak": "Ászáfhoz",
+        "szotari_alak_mai": "Ászáfhoz",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Neh 2:8",
+          "text": "És adasson egy levelet Ászáfhoz, a király erdeje őréhez, hogy adjon nékem fákat gerendákul a templom várának kapuihoz, és a város kőfalához, és a házhoz, melybe költözni fogok. És megadá nékem a király, az én Istenemnek rajtam nyugvó jó kegyelme szerint.",
+          "line": 12318
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Ászáf",
+      "indoklas": "személynév -hoz raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "szomjaznak",
+      "counter": "szomjaznak → szomjaznak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 53001,
+      "lemma": "szomjaznak",
+      "row": {
+        "alak": "szomjaznak",
+        "szotari_alak": "szomjaznak",
+        "szotari_alak_mai": "szomjaznak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 48:21",
+          "text": "Nem szomjaznak, bárha pusztaságon vezeti is őket: kősziklából vizet fakaszt nékik, és meghasítja a sziklát és víz ömöl belőle.",
+          "line": 18699
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "szomjazik",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "megesküvének",
+      "counter": "megesküvének → megesküvének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 40313,
+      "lemma": "megesküvének",
+      "row": {
+        "alak": "megesküvének",
+        "szotari_alak": "megesküvének",
+        "szotari_alak_mai": "megesküvének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Móz 26:31",
+          "text": "Reggel pedig felkelvén, egymásnak megesküvének, és elbocsátá őket Izsák, és elmenének ő tőle békességgel.",
+          "line": 725
+        },
+        {
+          "ref": "2Krón 15:14",
+          "text": "És megesküvének az Úrnak felszóval, kiáltással, trombita- és kürtszókkal.",
+          "line": 11507
+        },
+        {
+          "ref": "Ezsd 10:5",
+          "text": "Fölkele annakokáért Ezsdrás, és megesketé a papoknak, a Lévitáknak és az egész Izráelnek fejedelmeit, hogy e beszéd szerint fognak cselekedni; és megesküvének.",
+          "line": 12260
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "megesküszik",
+      "indoklas": "régies múlt többes 3. személy -vének"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "mindkettőnknek",
+      "counter": "mindkettőnknek → mindkettőnknek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 44705,
+      "lemma": "mindkettőnknek",
+      "row": {
+        "alak": "mindkettőnknek",
+        "szotari_alak": "mindkettőnknek",
+        "szotari_alak_mai": "mindkettőnknek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ef 2:18",
+          "text": "Mert Ő általa van menetelünk mindkettőnknek egy Lélekben az Atyához.",
+          "line": 29303
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "mindkettő",
+      "indoklas": "személyragozott számnévi névmás -nek raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "nemzenének",
+      "counter": "nemzenének → nemzenének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 45981,
+      "lemma": "nemzenének",
+      "row": {
+        "alak": "nemzenének",
+        "szotari_alak": "nemzenének",
+        "szotari_alak_mai": "nemzenének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Hós 9:16",
+          "text": "Meg van verve Efraim, gyökerök elszáradt! Nem teremnek gyümölcsöt. Még ha nemzenének is, megölöm méhöknek szerelmes magzatit.",
+          "line": 22286
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "nemz",
+      "indoklas": "feltételes mód többes 3. személy -enének"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kívánságaitokhoz",
+      "counter": "kívánságaitokhoz → kívánságaitokhoz",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 36167,
+      "lemma": "kívánságaitokhoz",
+      "row": {
+        "alak": "kívánságaitokhoz",
+        "szotari_alak": "kívánságaitokhoz",
+        "szotari_alak_mai": "kívánságaitokhoz",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Pét 1:14",
+          "text": "Mint engedelmes gyermekek ne szabjátok magatokat a ti előbbi kívánságaitokhoz, a melyek tudatlanságotok alatt voltak bennetek;",
+          "line": 30444
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kívánság",
+      "indoklas": "többes birtokos személyjeles főnév -hoz raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "bdelliomnak",
+      "counter": "bdelliomnak → bdelliomnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 13330,
+      "lemma": "bdelliomnak",
+      "row": {
+        "alak": "bdelliomnak",
+        "szotari_alak": "bdelliomnak",
+        "szotari_alak_mai": "bdelliomnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "4Móz 11:7",
+          "text": "(A manna pedig olyan vala mint a kóriándrum magva, a színe pedig mint a bdelliomnak színe.",
+          "line": 4033
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "bdelliom",
+      "indoklas": "névszó -nak raggal, a szín birtokosa"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "tünének",
+      "counter": "tünének → tünének",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 58437,
+      "lemma": "tünének",
+      "row": {
+        "alak": "tünének",
+        "szotari_alak": "tünének",
+        "szotari_alak_mai": "tünének",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Dán 5:5",
+          "text": "Abban az órában emberi kéznek ujjai tünének fel, és írának a gyertyatartóval szemben a király palotájának meszelt falán, és a király nézé azt a kézfejet, a mely ír vala.",
+          "line": 21942
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "tűnik",
+      "indoklas": "régies múlt többes 3. személy; itt az ujjak feltűnése"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kicsinyeiktől",
+      "counter": "kicsinyeiktől → kicsinyeiktől",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 33890,
+      "lemma": "kicsinyeiktől",
+      "row": {
+        "alak": "kicsinyeiktől",
+        "szotari_alak": "kicsinyeiktől",
+        "szotari_alak_mai": "kicsinyeiktől",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jer 6:13",
+          "text": "Mert kicsinyeiktől fogva nagyjaikig mindnyájan telhetetlenségnek adták magokat; a prófétától fogva a papig mindnyájan csalárdságot űznek.",
+          "line": 19165
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kicsiny",
+      "indoklas": "főnevesült melléknév birtokos többes alakban -től raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "eperfának",
+      "counter": "eperfának → eperfának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 20984,
+      "lemma": "eperfának",
+      "row": {
+        "alak": "eperfának",
+        "szotari_alak": "eperfának",
+        "szotari_alak_mai": "eperfának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Luk 17:6",
+          "text": "Monda pedig az Úr: Ha annyi hitetek volna, mint a mustármag, ezt mondanátok ím ez eperfának: Szakadj ki gyökerestől, és plántáltassál a tengerbe; és engede néktek.",
+          "line": 25718
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "eperfa",
+      "indoklas": "főnév -nak raggal, a mutató névmás is a fát jelöli"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "nagyjaiktól",
+      "counter": "nagyjaiktól → nagyjaiktól",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 45667,
+      "lemma": "nagyjaiktól",
+      "row": {
+        "alak": "nagyjaiktól",
+        "szotari_alak": "nagyjaiktól",
+        "szotari_alak_mai": "nagyjaiktól",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jón 3:5",
+          "text": "A niniveiek pedig hivének Istenben, és bőjtöt hirdetének, és nagyjaiktól fogva kicsinyeikig zsákba öltözének.",
+          "line": 22624
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "nagy",
+      "indoklas": "főnevesült melléknév birtokos többes alakban -tól raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Pathrosztól",
+      "counter": "Pathrosztól → Pathrosztól",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 8817,
+      "lemma": "Pathrosztól",
+      "row": {
+        "alak": "Pathrosztól",
+        "szotari_alak": "Pathrosztól",
+        "szotari_alak_mai": "Pathrosztól",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 11:11",
+          "text": "És lesz ama napon: az Úr másodszor nyujtja ki kezét, hogy népe maradékát megvegye, a mely megmaradt Assiriától, Égyiptomtól, Pathrosztól, Szerecsenországtól, Elámtól, Sinártól, Hamáthtól és a tenger szigeteitől.",
+          "line": 17959
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Pathrosz",
+      "indoklas": "helynév -tól raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Kőpadolatnak",
+      "counter": "Kőpadolatnak → Kőpadolatnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 6619,
+      "lemma": "Kőpadolatnak",
+      "row": {
+        "alak": "Kőpadolatnak",
+        "szotari_alak": "Kőpadolatnak",
+        "szotari_alak_mai": "Kőpadolatnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ján 19:13",
+          "text": "Pilátus azért, a mikor hallja vala e beszédet, kihozá Jézust, és űle a törvénytevő székbe azon a helyen, a melyet Kőpadolatnak hívtak, zsidóul pedig Gabbathának.",
+          "line": 26899
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Kőpadolat",
+      "indoklas": "helymegnevezés -nak raggal a nevezés szerkezetében"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Névről",
+      "counter": "Névről → Névről",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 8579,
+      "lemma": "Névről",
+      "row": {
+        "alak": "Névről",
+        "szotari_alak": "Névről",
+        "szotari_alak_mai": "Névről",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 6:2",
+          "text": "És felkelvén, elméne Dávid az egész néppel együtt, mely vele vala, Júdának városába, Bahalába, hogy elhozza onnét az Isten ládáját, mely Névről, a Seregek Urának nevéről neveztetik, ki ül a Kérubok között.",
+          "line": 8161
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Név/név",
+      "indoklas": "a teológiai névmegnevezés -ről ragja a lemmában maradt"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "mulatozának",
+      "counter": "mulatozának → mulatozának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 45031,
+      "lemma": "mulatozának",
+      "row": {
+        "alak": "mulatozának",
+        "szotari_alak": "mulatozának",
+        "szotari_alak_mai": "mulatozának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Bír 19:8",
+          "text": "És felkelt azután az ötödik napon jókor reggel, hogy elmenjen, és monda a leánynak atyja: Erősítsd meg, kérlek, a te szívedet. És mulatozának, míg elhanyatlék a nap, és együtt evének mindketten.",
+          "line": 7033
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "mulatozik",
+      "indoklas": "régies múlt többes 3. személy -ának"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "mindnyájunknak",
+      "counter": "mindnyájunknak → mindnyájunknak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 44733,
+      "lemma": "mindnyájunknak",
+      "row": {
+        "alak": "mindnyájunknak",
+        "szotari_alak": "mindnyájunknak",
+        "szotari_alak_mai": "mindnyájunknak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Péld 1:14",
+          "text": "Sorsodat vesd közénk; egy erszényünk legyen mindnyájunknak:",
+          "line": 16481
+        },
+        {
+          "ref": "Mal 2:10",
+          "text": "Nem egy atyánk van-é mindnyájunknak? Nem egy Isten teremtett-é minket? Miért csalja hát kiki az ő felebarátját, megrontván a mi atyáink szövetségét?",
+          "line": 23174
+        },
+        {
+          "ref": "Róm 4:16",
+          "text": "Azért hitből, hogy kegyelemből legyen; hogy erős legyen az ígéret az egész magnak; nemcsak a törvényből valónak, hanem az Ábrahám hitéből valónak is, a ki mindnyájunknak atyánk",
+          "line": 28097
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "mindnyájan/mindnyája",
+      "indoklas": "a névmás személyragozott és -nak ragos alakja, nem alapalak; a pontos névmási lemmaválasztást külön kell rögzíteni"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "mindenikőjöknek",
+      "counter": "mindenikőjöknek → mindenikőjöknek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 44635,
+      "lemma": "mindenikőjöknek",
+      "row": {
+        "alak": "mindenikőjöknek",
+        "szotari_alak": "mindenikőjöknek",
+        "szotari_alak_mai": "mindenikőjöknek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ez 1:6",
+          "text": "És mindeniknek négy orczája vala, és négy szárnya mindenikőjöknek;",
+          "line": 20533
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "mindenik",
+      "indoklas": "régies személyragozott névmás -nek raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "gondolóknak",
+      "counter": "gondolóknak → gondolóknak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 25984,
+      "lemma": "gondolóknak",
+      "row": {
+        "alak": "gondolóknak",
+        "szotari_alak": "gondolóknak",
+        "szotari_alak_mai": "gondolóknak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Péld 12:19",
+          "text": "Álnokság van a gonosz gondolóknak szívében; a békességnek tanácsosiban pedig vígasság.",
+          "line": 16805
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "gondoló",
+      "indoklas": "főnevesült igenév többes -k és -nak raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "kemenczéjében",
+      "counter": "kemenczéjében → kemenczéjében",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 33140,
+      "lemma": "kemenczéjében",
+      "row": {
+        "alak": "kemenczéjében",
+        "szotari_alak": "kemenczéjében",
+        "szotari_alak_mai": "kemencéjében",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ézs 48:10",
+          "text": "Ímé, megtisztítottalak, de nem úgy, mint ezüstöt, megpróbáltalak a nyomor kemenczéjében.",
+          "line": 18688
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "kemencze/kemence",
+      "indoklas": "birtokos személyjeles főnév -ben raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "különszakadnak",
+      "counter": "különszakadnak → különszakadnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 37185,
+      "lemma": "különszakadnak",
+      "row": {
+        "alak": "különszakadnak",
+        "szotari_alak": "különszakadnak",
+        "szotari_alak_mai": "különszakadnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Júd 1:19",
+          "text": "Ezek azok, a kik különszakadnak, érzékiek, kikben nincsen Szent Lélek.",
+          "line": 30748
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "különszakad",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "összejöveteleitekben",
+      "counter": "összejöveteleitekben → összejöveteleitekben",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 65760,
+      "lemma": "összejöveteleitekben",
+      "row": {
+        "alak": "összejöveteleitekben",
+        "szotari_alak": "összejöveteleitekben",
+        "szotari_alak_mai": "összejöveteleitekben",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ámós 5:21",
+          "text": "Gyűlölöm, megvetem a ti ünnepeiteket, és nem gyönyörködöm a ti összejöveteleitekben.",
+          "line": 22505
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "összejövetel",
+      "indoklas": "többes birtokos személyjeles főnév -ben raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "foglalatoskodnak",
+      "counter": "foglalatoskodnak → foglalatoskodnak",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 24011,
+      "lemma": "foglalatoskodnak",
+      "row": {
+        "alak": "foglalatoskodnak",
+        "szotari_alak": "foglalatoskodnak",
+        "szotari_alak_mai": "foglalatoskodnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Róm 13:6",
+          "text": "Mert azért fizettek adót is; mivelhogy Istennek szolgái, kik ugyanabban foglalatoskodnak.",
+          "line": 28330
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "foglalatoskodik",
+      "indoklas": "jelen idejű többes 3. személy -nak"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "magáéitól",
+      "counter": "magáéitól → magáéitól",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 39565,
+      "lemma": "magáéitól",
+      "row": {
+        "alak": "magáéitól",
+        "szotari_alak": "magáéitól",
+        "szotari_alak_mai": "magáéitól",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Zsid 4:10",
+          "text": "Mert a ki bement az ő nyugodalmába, az maga is megnyugodott cselekedeteitől, a miképen Isten is a magáéitól,",
+          "line": 30080
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "magáé/maga",
+      "indoklas": "birtokos névmás többes birtokjellel és -tól raggal; a visszautalt cselekedeteket jelöli"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "utolérnek",
+      "counter": "utolérnek → utolérnek",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 58900,
+      "lemma": "utolérnek",
+      "row": {
+        "alak": "utolérnek",
+        "szotari_alak": "utolérnek",
+        "szotari_alak_mai": "utolérnek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Jób 36:17",
+          "text": "De ha gonosz ítélettel vagy tele, úgy utolérnek az ítélet és igazság.",
+          "line": 13755
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "utolér",
+      "indoklas": "jelen idejű többes 3. személy -nek"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "Megtartónktól",
+      "counter": "Megtartónktól → Megtartónktól",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 7502,
+      "lemma": "Megtartónktól",
+      "row": {
+        "alak": "Megtartónktól",
+        "szotari_alak": "Megtartónktól",
+        "szotari_alak_mai": "Megtartónktól",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Tit 1:4",
+          "text": "Kegyelem, irgalmasság és békesség az Atya Istentől és az Úr Jézus Krisztustól, a mi Megtartónktól.",
+          "line": 29952
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "Megtartó",
+      "indoklas": "főnevesült igenévi cím birtokos személyjellel és -tól raggal"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "hangosabban",
+      "counter": "hangosabban → hangosabban",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 27858,
+      "lemma": "hangosabban",
+      "row": {
+        "alak": "hangosabban",
+        "szotari_alak": "hangosabban",
+        "szotari_alak_mai": "hangosabban",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Kir 18:27",
+          "text": "Mikor pedig már dél lett, elkezdte őket gúnyolni Illés, azt mondván: Kiáltsatok hangosabban, hiszen isten! Talán elmélkedik, vagy félrement, vagy úton van, vagy talán aluszik, és felserken.",
+          "line": 9370
+        }
+      ],
+      "itelet": "NEM ELDÖNTHETŐ",
+      "reteg": "-",
+      "lemma_javaslat": null,
+      "indoklas": "középfokú módhatározószó, nem belső helyragos névszó. A repo 113 soros mintája nem rögzíti e típus szótári konvencióját: hangosan/hangos/hangosabban közül mi számít elfogadottnak. Emiatt nem igazolható biztos álpozitív vagy valódi hiba; külön döntés szükséges."
+    },
+    {
+      "mode": "pontossag",
+      "alak": "élivel",
+      "counter": "élivel → élivel",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 64107,
+      "lemma": "élivel",
+      "row": {
+        "alak": "élivel",
+        "szotari_alak": "élivel",
+        "szotari_alak_mai": "élivel",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Móz 17:13",
+          "text": "Józsué pedig leveré Amáleket és az ő népét fegyver élivel.",
+          "line": 1998
+        },
+        {
+          "ref": "4Móz 21:24",
+          "text": "És megveré őt Izráel fegyvernek élivel, és elfoglalá annak földét Arnontól Jabbókig, az Ammon fiaiig; mert erős vala az Ammon fiainak határa.",
+          "line": 4366
+        },
+        {
+          "ref": "Józs 6:21",
+          "text": "És teljesen kipusztítának mindent, a mi csak vala a városban, a férfitól az asszonyig, a gyermektől az öregig, sőt az ökörig, juhig és a szamárig, fegyver élivel.",
+          "line": 5971
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "él",
+      "indoklas": "régies birtokos alak eszközhatározói -vel raggal; a fegyver élével való leverés"
+    },
+    {
+      "mode": "pontossag",
+      "alak": "hazaoszlának",
+      "counter": "hazaoszlának → hazaoszlának",
+      "source": "teljes számláló; seed=20261218051; n=60/1004",
+      "line": 28429,
+      "lemma": "hazaoszlának",
+      "row": {
+        "alak": "hazaoszlának",
+        "szotari_alak": "hazaoszlának",
+        "szotari_alak_mai": "hazaoszlának",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "2Sám 20:22",
+          "text": "Elméne azért az asszony nagy eszesen az egész községhez, és elvágatá Sébának, a Bikri fiának fejét, és kiveték Joábnak. Akkor megfuvatá a trombitát, és hazaoszlának a város alól kiki az ő sátorába, Joáb pedig hazaméne Jeruzsálembe, a királyhoz.",
+          "line": 8578
+        }
+      ],
+      "itelet": "VALÓDI",
+      "reteg": "generátor",
+      "lemma_javaslat": "hazaoszlik",
+      "indoklas": "régies múlt többes 3. személy -ának"
+    }
+  ],
+  "completeness": [
+    {
+      "mode": "teljesseg",
+      "alak": "körülöttök",
+      "gold": [
+        "körül"
+      ],
+      "preferred_verse": "1Sám 13:16",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:33; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 36595,
+      "lemma": "körülöttük",
+      "row": {
+        "alak": "körülöttök",
+        "szotari_alak": "körülöttük",
+        "szotari_alak_mai": "körülöttük",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 13:16",
+          "text": "Saul pedig és az ő fia, Jonathán és a nép, mely körülöttök található vala, Benjámin városában, Gébában tartózkodának, és a Filiszteusok Mikmásnál táborozának.",
+          "line": 7502
+        },
+        {
+          "ref": "4Móz 16:34",
+          "text": "Az Izráeliták pedig, a kik körülöttök valának, mind elfutának azoknak kiáltására; mert azt mondják vala: netalán elnyel minket a föld!",
+          "line": 4230
+        },
+        {
+          "ref": "Józs 21:42",
+          "text": "Valának ezek a városok a tulajdonképeni város és körülöttök azoknak legelői. Így vala ez mind e városoknál.",
+          "line": 6424
+        },
+        {
+          "ref": "1Sám 13:16",
+          "text": "Saul pedig és az ő fia, Jonathán és a nép, mely körülöttök található vala, Benjámin városában, Gébában tartózkodának, és a Filiszteusok Mikmásnál táborozának.",
+          "line": 7502
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A körülöttük névutó személyragos alak maradt a körül helyett; az -öttük személyragozott névutói alakot a raglista nem ismeri."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "lánczot",
+      "gold": [
+        "lánc",
+        "láncz"
+      ],
+      "preferred_verse": "Ez 7:23",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:34; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 38902,
+      "lemma": "lánczot",
+      "row": {
+        "alak": "lánczot",
+        "szotari_alak": "lánczot",
+        "szotari_alak_mai": "láncot",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ez 7:23",
+          "text": "Készítsd a lánczot; mert a föld tele van véres ítélettel, és a város tele van erőszakossággal.",
+          "line": 20663
+        },
+        {
+          "ref": "2Móz 28:14",
+          "text": "És két lánczot tiszta aranyból; fonatékosan csináld azokat; sodrott mívűek legyenek, és tedd rá a sodrott lánczokat a boglárokra.",
+          "line": 2309
+        },
+        {
+          "ref": "1Kir 6:21",
+          "text": "És Salamon beborította a házat belől finom aranynyal, és arany lánczot vont a belső rész előtt, a melyet szintén bevont aranynyal.",
+          "line": 8919
+        },
+        {
+          "ref": "Ézs 40:19",
+          "text": "A bálványt a mester megönti, és az ötvös megaranyozza azt, és olvaszt ezüst lánczot reá;",
+          "line": 18503
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Tárgyragos -ot maradt a láncz/cz-normalizált lánc helyett; a -t/-ot tárgyrag nincs a teljes raglista végén."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "utczára",
+      "gold": [
+        "utca",
+        "utcza"
+      ],
+      "preferred_verse": "1Sám 9:26",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:35; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 58890,
+      "lemma": "utczára",
+      "row": {
+        "alak": "utczára",
+        "szotari_alak": "utczára",
+        "szotari_alak_mai": "utcára",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 9:26",
+          "text": "És korán felkelének. Történt ugyanis, hogy hajnalhasadtakor kiálta Sámuel Saulnak a felházba, mondván: Kelj fel, hogy elbocsássalak téged. És felkelt Saul, és kimenének ketten, ő és Sámuel az utczára.",
+          "line": 7418
+        },
+        {
+          "ref": "Bír 19:25",
+          "text": "A férfiak azonban nem akartak reá se hallgatni. Ekkor kézen fogta az a férfiú az ő ágyasát, és kivitte nékik az utczára. Ezek pedig megszeplősíték őt, és gonoszul élének vele egész éjszaka reggelig, és csak mikor feltetszett a hajnal, akkor bocsátották el.",
+          "line": 7050
+        },
+        {
+          "ref": "1Sám 9:26",
+          "text": "És korán felkelének. Történt ugyanis, hogy hajnalhasadtakor kiálta Sámuel Saulnak a felházba, mondván: Kelj fel, hogy elbocsássalak téged. És felkelt Saul, és kimenének ketten, ő és Sámuel az utczára.",
+          "line": 7418
+        },
+        {
+          "ref": "Zsolt 41:7",
+          "text": "Ha látogatni jön be valaki, hiábavalóságot beszél; szíve álnokságot gyűjt össze magának, kimegy az utczára és beszél.",
+          "line": 14570
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A -ra rag a lemmában maradt az utcza/utca helyett. A számláló RAG_RX listája nem tartalmaz -ra/-re végződést; ez önmagában kizárja a sort a találatok közül."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "közűlök",
+      "gold": [
+        "közül"
+      ],
+      "preferred_verse": "Ján 7:44",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:37; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 37072,
+      "lemma": "közűl",
+      "row": {
+        "alak": "közűlök",
+        "szotari_alak": "közűl",
+        "szotari_alak_mai": "közűl",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ján 7:44",
+          "text": "Némelyek pedig közűlök akarják vala őt megfogni, de senki sem veté reá a kezét.",
+          "line": 26433
+        },
+        {
+          "ref": "1Móz 30:32",
+          "text": "Nyájaidat ma mind végig járom, minden pettyegetett és tarka bárányt kiszaggatok közűlök, és minden fekete bárányt a juhok közűl, s a tarkát és pettyegetettet a kecskék közűl, s legyen ez az én bérem.",
+          "line": 864
+        },
+        {
+          "ref": "1Móz 42:24",
+          "text": "És elfordula tőlök és síra: Azután hozzájok fordula és szóla nékik, és visszatartá közűlök Simeont, és szemök láttára megkötözteté őt.",
+          "line": 1278
+        },
+        {
+          "ref": "2Móz 19:21",
+          "text": "És monda az Úr Mózesnek: Menj alá, intsd meg a népet, hogy ne törjön előre az Urat látni, mert közűlök sokan elhullanak.",
+          "line": 2049
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A mai közűl ragtalan névutói alapalak régi helyesírással; a gold közül alakjától helyesírásilag tér el, nem maradt rajta a vizsgált személyrag. A ragtalan lexikai/helyesírási eltérés nem a ragmaradék oka."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "czédrusfából",
+      "gold": [
+        "czédrusfa",
+        "cédrusfa"
+      ],
+      "preferred_verse": "Ez 27:24",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:41; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 16824,
+      "lemma": "czédrusfából",
+      "row": {
+        "alak": "czédrusfából",
+        "szotari_alak": "czédrusfából",
+        "szotari_alak_mai": "cédrusfából",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "manual",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ez 27:24",
+          "text": "Ezek a te kalmáraid tökéletes árúkkal, bíbor és hímes köntösökkel és drága ruháknak kötelekkel egybekötött és czédrusfából csinált szekrényeivel, a te sokadalmadban.",
+          "line": 21208
+        },
+        {
+          "ref": "2Sám 7:2",
+          "text": "Monda a király Nátán prófétának: Ímé lássad, én czédrusfából csinált palotában lakom, az Istennek ládája pedig a kárpitok között van.",
+          "line": 8184
+        },
+        {
+          "ref": "2Sám 7:7",
+          "text": "Valahol csak jártam Izráel fiai között, avagy szólottam-é csak egy szót is Izráel valamelyik nemzetségének, a kinek parancsoltam, hogy legeltesse az én népemet Izráelt, mondván: Miért nem építettetek nékem czédrusfából való házat?",
+          "line": 8189
+        },
+        {
+          "ref": "1Krón 17:1",
+          "text": "Lőn pedig, mikor Dávid az ő házában ülne, monda Nátán prófétának: Ímé én czédrusfából csinált házban lakom, az Úr szövetségének ládája pedig kárpitok alatt.",
+          "line": 10867
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A -ból rag a lemmában maradt a czédrusfa/cédrusfa helyett. A RAG_RX listája nem tartalmaz -ból/-ből végződést; ezért nincs találat, a régies cz-változattól függetlenül."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "összegyűlekezének",
+      "gold": [
+        "összegyülekezik",
+        "összegyűlekezik"
+      ],
+      "preferred_verse": "Mk 6:30",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:42; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 65736,
+      "lemma": "összegyűlekez",
+      "row": {
+        "alak": "összegyűlekezének",
+        "szotari_alak": "összegyűlekez",
+        "szotari_alak_mai": "összegyülekez",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": "mult.T3"
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Mk 6:30",
+          "text": "És az apostolok összegyűlekezének Jézushoz, és elbeszélének néki mindent, azt is, a miket cselekedtek, azt is, a miket tanítottak vala.",
+          "line": 24498
+        },
+        {
+          "ref": "Mk 6:30",
+          "text": "És az apostolok összegyűlekezének Jézushoz, és elbeszélének néki mindent, azt is, a miket cselekedtek, azt is, a miket tanítottak vala.",
+          "line": 24498
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A kimenet összegyűlekez ragtalan, hiányos ikes igető; a számláló SPEC-je a hibás, de ragtalan igetöveket kifejezetten kizárja."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "ötvenedesekké",
+      "gold": [
+        "ötvenedes"
+      ],
+      "preferred_verse": "5Móz 1:15",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:43; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 65938,
+      "lemma": "ötvenedesekké",
+      "row": {
+        "alak": "ötvenedesekké",
+        "szotari_alak": "ötvenedesekké",
+        "szotari_alak_mai": "ötvenedesekké",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "5Móz 1:15",
+          "text": "Vevém azért a ti törzseiteknek főbbjeit, a bölcs és ismeretes férfiakat, és tevém őket előljáróitokká: ezredesekké, századosokká, ötvenedesekké, tizedesekké és tiszttartókká, a ti törzseitek szerint.",
+          "line": 4908
+        },
+        {
+          "ref": "2Móz 18:21",
+          "text": "És szemelj ki magad az egész nép közűl derék, istenfélő férfiakat, igazságos férfiakat, a kik gyűlölik a haszonlesést és tedd közöttük előljárókká, ezeredesekké, századosokká, ötvenedesekké és tizedesekké.",
+          "line": 2022
+        },
+        {
+          "ref": "2Móz 18:25",
+          "text": "És választa Mózes az egész Izráelből derék férfiakat és a nép fejeivé tevé őket, ezeredesekké, századosokká, ötvenedesekké, és tizedesekké.",
+          "line": 2026
+        },
+        {
+          "ref": "5Móz 1:15",
+          "text": "Vevém azért a ti törzseiteknek főbbjeit, a bölcs és ismeretes férfiakat, és tevém őket előljáróitokká: ezredesekké, századosokká, ötvenedesekké, tizedesekké és tiszttartókká, a ti törzseitek szerint.",
+          "line": 4908
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Többes és hasonult -vá/-vé rag maradt, lemma ötvenedes; az -ekké vég nem szerepel a ragvizsgálatban."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "terítsék",
+      "gold": [
+        "terít"
+      ],
+      "preferred_verse": "5Móz 22:17",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:48; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 56469,
+      "lemma": "terítsék",
+      "row": {
+        "alak": "terítsék",
+        "szotari_alak": "terítsék",
+        "szotari_alak_mai": "terítsék",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "5Móz 22:17",
+          "text": "És íme szégyenletes dolgokkal vádolja, mondván: Nem találtam a te leányodban szűzességet; pedig ímhol vannak az én leányom szűzességének jelei! És terítsék ki a ruhát a város vénei elé.",
+          "line": 5488
+        },
+        {
+          "ref": "5Móz 22:17",
+          "text": "És íme szégyenletes dolgokkal vádolja, mondván: Nem találtam a te leányodban szűzességet; pedig ímhol vannak az én leányom szűzességének jelei! És terítsék ki a ruhát a város vénei elé.",
+          "line": 5488
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Felszólító mód többes 3. személy maradt, lemma terít; az -ítsék igei végződés kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "elfeledték",
+      "gold": [
+        "elfeled",
+        "elfelejt"
+      ],
+      "preferred_verse": "1Sám 12:9",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:49; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 18279,
+      "lemma": "elfeledték",
+      "row": {
+        "alak": "elfeledték",
+        "szotari_alak": "elfeledték",
+        "szotari_alak_mai": "elfeledték",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 12:9",
+          "text": "De ők elfeledték az Urat, az ő Istenöket, azért adá őket Siserának, a Hásor serege vezérének kezébe, és a Filiszteusok kezébe és Moáb királyának kezébe, és azok harczolának ellenök.",
+          "line": 7470
+        },
+        {
+          "ref": "1Sám 12:9",
+          "text": "De ők elfeledték az Urat, az ő Istenöket, azért adá őket Siserának, a Hásor serege vezérének kezébe, és a Filiszteusok kezébe és Moáb királyának kezébe, és azok harczolának ellenök.",
+          "line": 7470
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Múlt idejű tárgyas többes 3. személy maradt, lemma elfeled/elfelejt; a -ték igei vég kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "kényszeríték",
+      "gold": [
+        "kényszerít"
+      ],
+      "preferred_verse": "1Sám 28:23",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:53; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 35625,
+      "lemma": "kényszeríték",
+      "row": {
+        "alak": "kényszeríték",
+        "szotari_alak": "kényszeríték",
+        "szotari_alak_mai": "kényszeríték",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 28:23",
+          "text": "Ő azonban vonakodék, és mondá: Nem eszem; de szolgái és az asszony is kényszeríték őt, és ő engedett szavoknak, felkelt a földről, és felüle az ágyra.",
+          "line": 7967
+        },
+        {
+          "ref": "1Sám 28:23",
+          "text": "Ő azonban vonakodék, és mondá: Nem eszem; de szolgái és az asszony is kényszeríték őt, és ő engedett szavoknak, felkelt a földről, és felüle az ágyra.",
+          "line": 7967
+        },
+        {
+          "ref": "Mt 27:32",
+          "text": "Kifelé menve pedig találkozának egy czirénei emberrel, a kit Simonnak hívnak vala; ezt kényszeríték, hogy vigye az ő keresztjét.",
+          "line": 24222
+        },
+        {
+          "ref": "Luk 24:29",
+          "text": "De kényszeríték őt, mondván: Maradj velünk, mert immár beestvéledik, és a nap lehanyatlott! Beméne azért, hogy velök maradjon.",
+          "line": 26081
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Régies múlt többes 3. személy maradt, lemma kényszerít; az -íték igei vég kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "veszszejévé",
+      "gold": [
+        "vessző",
+        "veszsző"
+      ],
+      "preferred_verse": "Ez 7:11",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:55; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 59628,
+      "lemma": "veszszejévé",
+      "row": {
+        "alak": "veszszejévé",
+        "szotari_alak": "veszszejévé",
+        "szotari_alak_mai": "veszszejévé",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ez 7:11",
+          "text": "Az erőszakosság a gonoszság veszszejévé nőtt fel, nincs semmi meg belőlök, sem sokaságukból, sem tömegökből, s nincs egy jaj is miattok!",
+          "line": 20651
+        },
+        {
+          "ref": "Ez 7:11",
+          "text": "Az erőszakosság a gonoszság veszszejévé nőtt fel, nincs semmi meg belőlök, sem sokaságukból, sem tömegökből, s nincs egy jaj is miattok!",
+          "line": 20651
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Birtokos és -vá/-vé ragos főnév maradt, lemma veszsző/vessző; a végső -vé és tőváltás kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "törlé",
+      "gold": [
+        "töröl"
+      ],
+      "preferred_verse": "Ján 11:2",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:56; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 58180,
+      "lemma": "törlé",
+      "row": {
+        "alak": "törlé",
+        "szotari_alak": "törlé",
+        "szotari_alak_mai": "törlé",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ján 11:2",
+          "text": "Az a Mária volt pedig az, a kinek a testvére Lázár beteg vala, a ki megkente vala az Urat kenettel és a hajával törlé meg annak lábait.",
+          "line": 26586
+        },
+        {
+          "ref": "Józs 11:21",
+          "text": "Majd elméne Józsué ez időben, és kiirtá az Anákokat a hegyek közül Hebronból, Debirből, Anábból és Júdának minden hegyéből, és Izráelnek minden hegyéből; városaikkal együtt törlé el őket Józsué.",
+          "line": 6129
+        },
+        {
+          "ref": "Luk 7:38",
+          "text": "És megállván hátul az ő lábainál sírva, könnyeivel kezdé öntözni az ő lábait, és fejének hajával törlé meg, és csókolgatá az ő lábait, és megkené drága kenettel.",
+          "line": 25294
+        },
+        {
+          "ref": "Luk 7:44",
+          "text": "És az asszonyhoz fordulván, monda Simonnak: Látod-é ez asszonyt? Bejövék a te házadba, az én lábaimnak vizet nem adál: ez pedig könnyeivel öntözé az én lábaimat, és fejének hajával törlé meg.",
+          "line": 25300
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A hiba valós, de az input öt betűs; a teljes mérce ragvizsgálata len(alak)>5 hatókörű. Az ötbetűs régies múlt e deklarált mércének nem álnegatívja."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "kárbunkulusoknál",
+      "gold": [
+        "kárbunkulus"
+      ],
+      "preferred_verse": "Péld 3:15",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:61; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 35473,
+      "lemma": "kárbunkulusoknál",
+      "row": {
+        "alak": "kárbunkulusoknál",
+        "szotari_alak": "kárbunkulusoknál",
+        "szotari_alak_mai": "kárbunkulusoknál",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Péld 3:15",
+          "text": "Drágább a fényes kárbunkulusoknál, és minden te gyönyörűségeid nem hasonlíthatók hozzá.",
+          "line": 16537
+        },
+        {
+          "ref": "Péld 3:15",
+          "text": "Drágább a fényes kárbunkulusoknál, és minden te gyönyörűségeid nem hasonlíthatók hozzá.",
+          "line": 16537
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Többes és -nál rag maradt, lemma kárbunkulus; a -nál/-nél nincs a raglista végén."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "tévelyedjék",
+      "gold": [
+        "tévelyedik"
+      ],
+      "preferred_verse": "Ez 14:11",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:62; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 57941,
+      "lemma": "tévelyed",
+      "row": {
+        "alak": "tévelyedjék",
+        "szotari_alak": "tévelyed",
+        "szotari_alak_mai": "tévelyed",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ez 14:11",
+          "text": "Azért, hogy el ne tévelyedjék többé Izráel háza én tőlem, és többé meg ne fertéztessék magokat minden ő elszakadásukkal, hanem legyenek az én népem és én legyek Istenök, ezt mondja az Úr Isten.",
+          "line": 20805
+        },
+        {
+          "ref": "Ez 14:11",
+          "text": "Azért, hogy el ne tévelyedjék többé Izráel háza én tőlem, és többé meg ne fertéztessék magokat minden ő elszakadásukkal, hanem legyenek az én népem és én legyek Istenök, ezt mondja az Úr Isten.",
+          "line": 20805
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A kimenet tévelyed ragtalan, hiányos ikes igető; a SPEC-ben kizárt hibás, de ragtalan igető."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "Üldözzem-é",
+      "gold": [
+        "üldöz"
+      ],
+      "preferred_verse": "1Sám 30:8",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:68; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 62743,
+      "lemma": "üldözze",
+      "row": {
+        "alak": "Üldözzem-é",
+        "szotari_alak": "üldözze",
+        "szotari_alak_mai": "üldözze",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 30:8",
+          "text": "És megkérdezé Dávid az Urat, mondván: Üldözzem-é ezt a sereget? Utólérem-é őket? És monda néki: Üldözzed, mert bizonyosan utóléred, és szabadulást szerzesz.",
+          "line": 7988
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A kimenet üldözze személyragozott felszólító ige maradt, nem a gold üldöz alapalak; a -zze személyragos felszólító vég nincs a raglistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "Girzeusokat",
+      "gold": [
+        "girzeus",
+        "girzeusok"
+      ],
+      "preferred_verse": "1Sám 27:8",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:70; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 3509,
+      "lemma": "Girzeusokat",
+      "row": {
+        "alak": "Girzeusokat",
+        "szotari_alak": "Girzeusokat",
+        "szotari_alak_mai": "Girzeusokat",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 27:8",
+          "text": "És felméne Dávid embereivel együtt és megtámadták a Gessureusokat, a Girzeusokat és az Amálekitákat: mert ezek voltak annak a földnek lakosai eleitől fogva, a melyen Súrba mégy egészen Égyiptom földéig.",
+          "line": 7940
+        },
+        {
+          "ref": "1Sám 27:8",
+          "text": "És felméne Dávid embereivel együtt és megtámadták a Gessureusokat, a Girzeusokat és az Amálekitákat: mert ezek voltak annak a földnek lakosai eleitől fogva, a melyen Súrba mégy egészen Égyiptom földéig.",
+          "line": 7940
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "Népnév tárgyragos többese maradt, a felhasználói gold Girzeus/Girzeusok; a tárgyrag kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "szombatimat",
+      "gold": [
+        "szombat"
+      ],
+      "preferred_verse": "Ez 20:20",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:71; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 52974,
+      "lemma": "szombati",
+      "row": {
+        "alak": "szombatimat",
+        "szotari_alak": "szombati",
+        "szotari_alak_mai": "szombati",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ez 20:20",
+          "text": "És az én szombatimat megszenteljétek, hogy legyenek jegyül én köztem és tiköztetek, hogy megtudjátok, hogy én vagyok az Úr, a ti Istenetek.",
+          "line": 20978
+        },
+        {
+          "ref": "2Móz 31:13",
+          "text": "Te szólj az Izráel fiainak, mondván: Az én szombatimat bizony megtartsátok; mert jel az én közöttem és ti köztetek nemzetségről nemzetségre, hogy megtudjátok, hogy én vagyok az Úr, a ki titeket megszentellek.",
+          "line": 2435
+        },
+        {
+          "ref": "Ézs 56:4",
+          "text": "Mert így szól az Úr a herélteknek: A kik megőrzik szombatimat és szeretik azt, a miben gyönyörködöm, és ragaszkodnak az én szövetségemhez:",
+          "line": 18821
+        },
+        {
+          "ref": "Ez 20:20",
+          "text": "És az én szombatimat megszenteljétek, hogy legyenek jegyül én köztem és tiköztetek, hogy megtudjátok, hogy én vagyok az Úr, a ti Istenetek.",
+          "line": 20978
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A versben birtokos többes, tárgyragos főnév; a szombati kimenetben megmaradt az i birtoktöbbesítő elem, nem melléknévi -i. A tőcsalád és az -i vég nincs a számláló ragvizsgálatában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "hívogatnak",
+      "gold": [
+        "hívogat"
+      ],
+      "preferred_verse": "5Móz 33:19",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:81; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 30235,
+      "lemma": "hívogatnak",
+      "row": {
+        "alak": "hívogatnak",
+        "szotari_alak": "hívogatnak",
+        "szotari_alak_mai": "hívogatnak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "5Móz 33:19",
+          "text": "Népeket hívogatnak a hegyre, igaz áldozattal áldoznak ott; mert a tengerek bőségét szopják, és a fövénynek rejtett kincseit.",
+          "line": 5830
+        },
+        {
+          "ref": "5Móz 33:19",
+          "text": "Népeket hívogatnak a hegyre, igaz áldozattal áldoznak ott; mert a tengerek bőségét szopják, és a fövénynek rejtett kincseit.",
+          "line": 5830
+        }
+      ],
+      "itelet": "MEGTALÁLT",
+      "reteg": "generátor",
+      "indoklas": "A gold hívogat helyett ragozott ige maradt a táblában; a versben valóban ragozott állítmány, és a pontos bemeneti kulcs szerepel a teljes találatlistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "szolgáivá",
+      "gold": [
+        "szolga"
+      ],
+      "preferred_verse": "Róm 6:18",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:84; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 52774,
+      "lemma": "szolgái",
+      "row": {
+        "alak": "szolgáivá",
+        "szotari_alak": "szolgái",
+        "szotari_alak_mai": "szolgái",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Róm 6:18",
+          "text": "Felszabadulván pedig a bűn alól, az igazságnak szolgáivá lettetek.",
+          "line": 28145
+        },
+        {
+          "ref": "2Krón 36:20",
+          "text": "És a kik a fegyver elől megmenekültek, azokat elhurczolta Babilóniába, és néki és fiainak szolgáivá lettek mindaddig, míg a persiai birodalom fel nem támadott;",
+          "line": 12016
+        },
+        {
+          "ref": "Zsolt 104:4",
+          "text": "A ki a szeleket teszi követeivé, a lángoló tüzet szolgáivá.",
+          "line": 15639
+        },
+        {
+          "ref": "Róm 6:18",
+          "text": "Felszabadulván pedig a bűn alól, az igazságnak szolgáivá lettetek.",
+          "line": 28145
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A szolgái kimenet birtokos többes maradt a szolga helyett; az -i birtoktöbbesítő kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "unokákat",
+      "gold": [
+        "unoka"
+      ],
+      "preferred_verse": "5Móz 4:25",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:85; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 58723,
+      "lemma": "unokákat",
+      "row": {
+        "alak": "unokákat",
+        "szotari_alak": "unokákat",
+        "szotari_alak_mai": "unokákat",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "5Móz 4:25",
+          "text": "Hogyha majd fiakat és unokákat nemzesz, és megvénhedtek azon a földön, és elvetemedtek, és csináltok magatoknak faragott képet, akármihez is hasonlót, és gonoszt cselekesztek az Úrnak, a te Istenednek szemei előtt, haragra ingerelvén őt:",
+          "line": 5030
+        },
+        {
+          "ref": "5Móz 4:25",
+          "text": "Hogyha majd fiakat és unokákat nemzesz, és megvénhedtek azon a földön, és elvetemedtek, és csináltok magatoknak faragott képet, akármihez is hasonlót, és gonoszt cselekesztek az Úrnak, a te Istenednek szemei előtt, haragra ingerelvén őt:",
+          "line": 5030
+        },
+        {
+          "ref": "Ézs 22:24",
+          "text": "S reá függesztik atyja házának minden dicsőségét: fiakat és unokákat, minden kicsiny edényt, a csészeedényektől a tömlőknek minden edényeiig.",
+          "line": 18140
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A -kat többes tárgyrag maradt, lemma unoka; a tárgyrag nincs a raglista végén."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "törekesznek",
+      "gold": [
+        "törekedik",
+        "törekszik"
+      ],
+      "preferred_verse": "1Sám 25:26",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:89; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 58160,
+      "lemma": "törekesznek",
+      "row": {
+        "alak": "törekesznek",
+        "szotari_alak": "törekesznek",
+        "szotari_alak_mai": "törekesznek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Sám 25:26",
+          "text": "Most pedig, óh uram! él az Úr és él a te lelked, hogy az Úr akadályozott meg téged, hogy gyilkosságba ne essél, és ne saját kezeddel szerezz magadnak elégtételt. Most azért olyanok legyenek ellenségeid, mint Nábál, és valakik az én uramnak megrontására törekesznek.",
+          "line": 7889
+        },
+        {
+          "ref": "1Sám 25:26",
+          "text": "Most pedig, óh uram! él az Úr és él a te lelked, hogy az Úr akadályozott meg téged, hogy gyilkosságba ne essél, és ne saját kezeddel szerezz magadnak elégtételt. Most azért olyanok legyenek ellenségeid, mint Nábál, és valakik az én uramnak megrontására törekesznek.",
+          "line": 7889
+        }
+      ],
+      "itelet": "MEGTALÁLT",
+      "reteg": "generátor",
+      "indoklas": "A gold törekedik/törekszik helyett ragozott ige maradt a táblában; a versben valóban ragozott állítmány, és a pontos bemeneti kulcs szerepel a teljes találatlistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "mikre",
+      "gold": [
+        "ami",
+        "mi"
+      ],
+      "preferred_verse": "Ján 13:29",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:98; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 44521,
+      "lemma": "mik",
+      "row": {
+        "alak": "mikre",
+        "szotari_alak": "mik",
+        "szotari_alak_mai": "mik",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ján 13:29",
+          "text": "Némelyek ugyanis állíták, mivelhogy az erszény Júdásnál vala, hogy azt mondá néki Jézus: Vedd meg, a mikre szükségünk van az ünnepre; vagy, hogy adjon valamit a szegényeknek.",
+          "line": 26720
+        },
+        {
+          "ref": "4Móz 4:31",
+          "text": "Ezek pedig, a mikre ügyelniök kell a továbbvitelnél és a gyülekezet sátorában való minden szolgálatuknál: a hajlék deszkái, annak reteszrúdjai, oszlopai és talpai.",
+          "line": 3776
+        },
+        {
+          "ref": "4Móz 4:32",
+          "text": "A pitvarnak is köröskörül való oszlopai és azok talpai, szegei és kötelei, azoknak minden szerszámai, és minden szolgálatjokhoz való. Név szerint is megszámláljátok az edényeket, a mikre a továbbvitelnél ügyelniök kell.",
+          "line": 3777
+        },
+        {
+          "ref": "Jer 9:14",
+          "text": "Hanem jártak az ő kevély szívök után és a Baálok után, a mikre atyáik tanították őket:",
+          "line": 19252
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A névmási többes megmaradása valós hiba, de az input öt betűs; a teljes mérce len(alak)>5 ragvizsgálatán kívül esik."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "felingereltessenek",
+      "gold": [
+        "felingereltetik",
+        "ingerel"
+      ],
+      "preferred_verse": "Róm 11:11",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:102; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 22788,
+      "lemma": "felingereltessenek",
+      "row": {
+        "alak": "felingereltessenek",
+        "szotari_alak": "felingereltessenek",
+        "szotari_alak_mai": "felingereltessenek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Róm 11:11",
+          "text": "Annakokáért mondom: Avagy azért botlottak-é meg, hogy elessenek? Távol legyen; hanem az ő esetük folytán lett az idvesség a pogányoké, hogy ők felingereltessenek.",
+          "line": 28278
+        },
+        {
+          "ref": "Róm 11:11",
+          "text": "Annakokáért mondom: Avagy azért botlottak-é meg, hogy elessenek? Távol legyen; hanem az ő esetük folytán lett az idvesség a pogányoké, hogy ők felingereltessenek.",
+          "line": 28278
+        }
+      ],
+      "itelet": "MEGTALÁLT",
+      "reteg": "generátor",
+      "indoklas": "A gold felingereltetik/ingerel helyett ragozott ige maradt a táblában; a versben valóban ragozott állítmány, és a pontos bemeneti kulcs szerepel a teljes találatlistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "keresztülszúrjanak",
+      "gold": [
+        "keresztülszúr"
+      ],
+      "preferred_verse": "1Sám 31:4",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:103; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 33418,
+      "lemma": "keresztülszúrjanak",
+      "row": {
+        "alak": "keresztülszúrjanak",
+        "szotari_alak": "keresztülszúrjanak",
+        "szotari_alak_mai": "keresztülszúrjanak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "1Sám 31:4",
+          "text": "És mondá Saul az ő fegyverhordozójának: Húzd ki kardodat, és szúrj keresztül azzal engem, hogy valami módon reám ne jőjjenek e körülmetéletlenek, és keresztülszúrjanak engemet és gúnyt űzzenek belőlem. De fegyverhordozója nem akará, mert nagyon félt. Akkor Saul vevé a kardot és belébocsátkozék.",
+          "line": 8015
+        },
+        {
+          "ref": "1Sám 31:4",
+          "text": "És mondá Saul az ő fegyverhordozójának: Húzd ki kardodat, és szúrj keresztül azzal engem, hogy valami módon reám ne jőjjenek e körülmetéletlenek, és keresztülszúrjanak engemet és gúnyt űzzenek belőlem. De fegyverhordozója nem akará, mert nagyon félt. Akkor Saul vevé a kardot és belébocsátkozék.",
+          "line": 8015
+        }
+      ],
+      "itelet": "MEGTALÁLT",
+      "reteg": "generátor",
+      "indoklas": "A gold keresztülszúr helyett ragozott ige maradt a táblában; a versben valóban ragozott állítmány, és a pontos bemeneti kulcs szerepel a teljes találatlistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "űzzenek",
+      "gold": [
+        "űz"
+      ],
+      "preferred_verse": "1Sám 31:4",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:105; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 66816,
+      "lemma": "űzze",
+      "row": {
+        "alak": "űzzenek",
+        "szotari_alak": "űzze",
+        "szotari_alak_mai": "űzze",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 31:4",
+          "text": "És mondá Saul az ő fegyverhordozójának: Húzd ki kardodat, és szúrj keresztül azzal engem, hogy valami módon reám ne jőjjenek e körülmetéletlenek, és keresztülszúrjanak engemet és gúnyt űzzenek belőlem. De fegyverhordozója nem akará, mert nagyon félt. Akkor Saul vevé a kardot és belébocsátkozék.",
+          "line": 8015
+        },
+        {
+          "ref": "4Móz 5:2",
+          "text": "Parancsold meg Izráel fiainak, hogy űzzenek ki a táborból minden poklost, és minden magfolyóst, és mindenkit, a ki holttest miatt lett tisztátalanná.",
+          "line": 3796
+        },
+        {
+          "ref": "1Sám 31:4",
+          "text": "És mondá Saul az ő fegyverhordozójának: Húzd ki kardodat, és szúrj keresztül azzal engem, hogy valami módon reám ne jőjjenek e körülmetéletlenek, és keresztülszúrjanak engemet és gúnyt űzzenek belőlem. De fegyverhordozója nem akará, mert nagyon félt. Akkor Saul vevé a kardot és belébocsátkozék.",
+          "line": 8015
+        }
+      ],
+      "itelet": "ÁLNEGATÍV",
+      "reteg": "generátor",
+      "indoklas": "A kimenet űzze felszólító személyragozott ige maradt, lemma űz; ez nem másik ragtalan lexikai ige. A -zze felszólító vég kimarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "ehetének",
+      "gold": [
+        "ehet",
+        "eszik"
+      ],
+      "preferred_verse": "Mk 3:20",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:114; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 17884,
+      "lemma": "ehetik",
+      "row": {
+        "alak": "ehetének",
+        "szotari_alak": "ehetik",
+        "szotari_alak_mai": "ehetik",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": "mult.T3"
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Mk 3:20",
+          "text": "Azután haza térének. És ismét egybegyűle a sokaság, annyira, hogy még nem is ehetének.",
+          "line": 24369
+        },
+        {
+          "ref": "Mk 3:20",
+          "text": "Azután haza térének. És ismét egybegyűle a sokaság, annyira, hogy még nem is ehetének.",
+          "line": 24369
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A kimenet ehetik az ikes szótári igéhez hasonló, téves ragtalan lexikai alapalak; a felhasználói gold ehet/eszik. A hiba nem ragmaradék; a SPEC ezt a ragtalan igei hibát nem méri."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "öltek",
+      "gold": [
+        "öl"
+      ],
+      "preferred_verse": "1Sám 30:2",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:115; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 65204,
+      "lemma": "ölt",
+      "row": {
+        "alak": "öltek",
+        "szotari_alak": "ölt",
+        "szotari_alak_mai": "ölt",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Sám 30:2",
+          "text": "És fogságba hurczolák az asszonyokat, a kik benne valának, kicsinytől fogva nagyig; senkit sem öltek meg, hanem elhurczolták, és elmentek az ő útjokra.",
+          "line": 7982
+        },
+        {
+          "ref": "1Móz 49:6",
+          "text": "Tanácsukban ne légyen részes lelkem, gyűlésükkel ne egyesűljön dicsőségem, mert haragjokban férfit öltek, s kedvök telve inát szegték az ökörnek.",
+          "line": 1481
+        },
+        {
+          "ref": "Józs 10:11",
+          "text": "Mikor pedig futnak vala ők Izráel előtt a bethoroni lejtőn, az Úr nagy köveket hullata rájok az égből egész Azekáig, és meghalának. Többen valának, a kik a jégeső kövei miatt haltak vala meg, mint azok, a kiket fegyverrel öltek meg Izráel fiai.",
+          "line": 6076
+        },
+        {
+          "ref": "1Sám 30:2",
+          "text": "És fogságba hurczolák az asszonyokat, a kik benne valának, kicsinytől fogva nagyig; senkit sem öltek meg, hanem elhurczolták, és elmentek az ő útjokra.",
+          "line": 7982
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A kimenet ölt önálló, de itt más jelentésű ragtalan ige; a versben öl a helyes. Téves ragtalan igelemmát a SPEC nem mér."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "nyiratkoznak",
+      "gold": [
+        "nyiratkozik"
+      ],
+      "preferred_verse": "Ez 27:31",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:116; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 46436,
+      "lemma": "nyiratkoznak",
+      "row": {
+        "alak": "nyiratkoznak",
+        "szotari_alak": "nyiratkoznak",
+        "szotari_alak_mai": "nyiratkoznak",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": true,
+      "verses": [
+        {
+          "ref": "Ez 27:31",
+          "text": "És kopaszra nyiratkoznak miattad, és zsákba övezkednek, és sírnak feletted lelki keserűségben keserves sírással.",
+          "line": 21215
+        },
+        {
+          "ref": "Ez 27:31",
+          "text": "És kopaszra nyiratkoznak miattad, és zsákba övezkednek, és sírnak feletted lelki keserűségben keserves sírással.",
+          "line": 21215
+        }
+      ],
+      "itelet": "MEGTALÁLT",
+      "reteg": "generátor",
+      "indoklas": "A gold nyiratkozik helyett ragozott ige maradt a táblában; a versben valóban ragozott állítmány, és a pontos bemeneti kulcs szerepel a teljes találatlistában."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "kioltani",
+      "gold": [
+        "kiolt"
+      ],
+      "preferred_verse": "Mk 3:4",
+      "source": "adat/szoto/szoto_minta_4_fuggetlen.tsv:117; felhasznalo altal ellenorzott minta; mai elteres",
+      "line": 34425,
+      "lemma": "kioltani",
+      "row": {
+        "alak": "kioltani",
+        "szotari_alak": "kioltani",
+        "szotari_alak_mai": "kioltani",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Mk 3:4",
+          "text": "Azoknak pedig monda: Szabad-é szombatnapon jót vagy rosszat tenni? lelket menteni, vagy kioltani? De azok hallgatnak vala.",
+          "line": 24353
+        },
+        {
+          "ref": "Mk 3:4",
+          "text": "Azoknak pedig monda: Szabad-é szombatnapon jót vagy rosszat tenni? lelket menteni, vagy kioltani? De azok hallgatnak vala.",
+          "line": 24353
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[HATÓKÖRÖN KÍVÜL] A felhasználói gold szerint kiolt lenne a szótári alak; a főnévi igenévi -ni képző, nem esetrag/személyrag. Ez a ragmaradék-specifikációban nem igazolt hely; a tágabb lemmatizálási diagnosztikában külön kihagyásként megmarad."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "vétkei",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:20",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: vétkei→vétke (lexikon), helyesen „vétek”; a számláló 18 találata között nincs; miért: a második vizsgálat csak [ae]lm tőre illeszkedik (_ALOM_ELEM_RAG), a vétk- tő nem; bővítés: a tőváltó-lista (vétek, barom, titok, féreg, haszon, ajak, lepel, dolog, tegez, sátor) kiejtő-magánhangzós párja a Károli-lexikonban attesztált, mint az -alom/-elem ágon (hamis egyezés: karj→karáj, pers→peres)",
+      "line": 61505,
+      "lemma": "vétek",
+      "row": {
+        "alak": "vétkei",
+        "szotari_alak": "vétek",
+        "szotari_alak_mai": "vétek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "3Móz 16:16",
+          "text": "Így szerezzen engesztelést a szenthelynek Izráel fiainak tisztátalanságai és vétkei miatt; mindenféle bűnei miatt; így cselekedjék a gyülekezet sátorával is, a mely közöttök van, az ő tisztátalanságaik közepette.",
+          "line": 3219
+        },
+        {
+          "ref": "1Kir 14:24",
+          "text": "És valának férfi paráznák is az országban, és cselekedének a pogányok minden útálatos vétkei szerint, a kiket az Úr kiűzött volt az Izráel fiai előtt.",
+          "line": 9244
+        },
+        {
+          "ref": "Jer 50:20",
+          "text": "Azokban a napokban és abban az időben, azt mondja az Úr, kerestetik az Izráel bűne, de nem lesz; a Júda vétkei, de nem találtatnak: mert kegyelmes leszek azokhoz, a kiket meghagyok.",
+          "line": 20249
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: vétkei → vétek. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "vétkét",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:21",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: vétkét→vétke, helyesen „vétek”; nincs a 18 között; ok: ugyanaz, nem [ae]lm tő",
+      "line": 61587,
+      "lemma": "vétek",
+      "row": {
+        "alak": "vétkét",
+        "szotari_alak": "vétek",
+        "szotari_alak_mai": "vétek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Móz 50:17",
+          "text": "Így szóljatok Józsefhez: Kérünk téged, bocsásd meg a te atyádfiainak vétkét és bűnöket, mert gonoszul cselekedtek te ellened. Most azért bocsásd meg azoknak vétkét, a kik a te atyád Istenét szolgálják. József pedig sír vala, mikor ezt mondák néki.",
+          "line": 1525
+        },
+        {
+          "ref": "2Móz 20:5",
+          "text": "Ne imádd és ne tiszteld azokat; mert én, az Úr a te Istened, féltőn-szerető Isten vagyok, a ki megbüntetem az atyák vétkét a fiakban, harmad és negyediziglen, a kik engem gyűlölnek.",
+          "line": 2058
+        },
+        {
+          "ref": "3Móz 16:21",
+          "text": "És tegye Áron mind a két kezét az élő baknak fejére, és vallja meg felette Izráel fiainak minden hamisságát és minden vétkét, mindenféle bűneit: és rakja azokat a baknak fejére, azután küldje el az arravaló emberrel a pusztába,",
+          "line": 3224
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: vétkét → vétek. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "vétkek",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:22",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: vétkek→vétkek (változatlan többes), helyesen „vétek”; nincs a 18 között; ok: ugyanaz",
+      "line": 61532,
+      "lemma": "vétek",
+      "row": {
+        "alak": "vétkek",
+        "szotari_alak": "vétek",
+        "szotari_alak_mai": "vétek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ef 2:5",
+          "text": "Minket, kik meg voltunk halva a vétkek miatt, megelevenített együtt a Krisztussal, (kegyelemből tartattatok meg!)",
+          "line": 29290
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: vétkek → vétek. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "vétkeket",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:23",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: vétkeket→vétkeket (változatlan, tárgyas), helyesen „vétek”; nincs a 18 között; ok: ugyanaz",
+      "line": 61533,
+      "lemma": "vétek",
+      "row": {
+        "alak": "vétkeket",
+        "szotari_alak": "vétek",
+        "szotari_alak_mai": "vétek",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ámós 4:4",
+          "text": "Menjetek Béth-Elbe és vétkezzetek, szaporítsátok a vétkeket Gilgálban. Vigyétek fel reggelente áldozataitokat, és harmad-naponként tizedeiteket.",
+          "line": 22475
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: vétkeket → vétek. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "titkát",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:24",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: titkát→titka (lexikon), helyesen „titok”; nincs a 18 között; ok: ugyanaz",
+      "line": 57017,
+      "lemma": "titok",
+      "row": {
+        "alak": "titkát",
+        "szotari_alak": "titok",
+        "szotari_alak_mai": "titok",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Péld 25:9",
+          "text": "A te ügyedet végezd el felebarátoddal; de másnak titkát meg ne jelentsd;",
+          "line": 17188
+        },
+        {
+          "ref": "Ámós 3:7",
+          "text": "Mert semmit sem cselekszik az én Uram, az Úr, míg meg nem jelenti titkát az ő szolgáinak, a prófétáknak.",
+          "line": 22463
+        },
+        {
+          "ref": "Mk 4:11",
+          "text": "Ő pedig monda nékik: Néktek adatott, hogy az Isten országának titkát tudjátok, ama kívül levőknek pedig példázatokban adatnak mindenek,",
+          "line": 24395
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: titkát → titok. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "barmok",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:25",
+      "old_evidence": "ismert hely: N-F302a (b) osztály (magánhangzó-kiejtő tőváltók: vétek 49, barom 38, titok 10 …); mai tábla: barmok→barmok (változatlan többes), helyesen „barom”; a tábla 13268-es sorában a baromnak→barom helyes; nincs a 18 között; ok: ugyanaz",
+      "line": 13238,
+      "lemma": "barom",
+      "row": {
+        "alak": "barmok",
+        "szotari_alak": "barom",
+        "szotari_alak_mai": "barom",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Móz 6:20",
+          "text": "A madarak közűl az ő nemök szerint, a barmok közűl az ő nemök szerint és a földnek minden csúszó-mászó állatjai közűl az ő nemök szerint; mindenből kettő-kettő menjen be hozzád, hogy életben maradjanak.",
+          "line": 159
+        },
+        {
+          "ref": "1Móz 7:8",
+          "text": "A tiszta barmok közűl, és a tisztátalan barmok közűl, a madarak közűl, és minden földön csúszó-mászó állat közűl,",
+          "line": 169
+        },
+        {
+          "ref": "2Móz 34:3",
+          "text": "De senki veled fel ne jöjjön, és senki ne mutatkozzék az egész hegyen; juhok és barmok se legeljenek a hegy környékén.",
+          "line": 2501
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: barmok → barom. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "fájdalmait",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:26",
+      "old_evidence": "[JAVÍTVA-HELYES] ismert hely (régi mérés, HAMART-001 1Móz 3:16, F286); a mai tábla 24646. sora fájdalmait→fájdalom (szabaly); a hiba nem áll; a lexikon/HAMART-001 lapja befagyasztott, a 4.10 sort ezért a táblából igazoltam",
+      "line": 24646,
+      "lemma": "fájdalom",
+      "row": {
+        "alak": "fájdalmait",
+        "szotari_alak": "fájdalom",
+        "szotari_alak_mai": "fájdalom",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "szabaly",
+        "szabaly_forras": "modell_ellenorizetlen",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Móz 3:16",
+          "text": "Az asszonynak monda: Felette igen megsokasítom viselősséged fájdalmait, fájdalommal szűlsz magzatokat; és epekedel a te férjed után, ő pedig uralkodik te rajtad.",
+          "line": 73
+        },
+        {
+          "ref": "ApCsel 2:24",
+          "text": "Kit az Isten feltámasztott, a halál fájdalmait megoldván; mivelhogy lehetetlen volt néki attól fogvatartatnia.",
+          "line": 27034
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: fájdalmait → fájdalom. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "ragadománynyal",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:27",
+      "old_evidence": "[JAVÍTVA-HELYES] ismert hely (hibaokok leírás); a mai tábla 49295. sora ragadománynyal→ragadomány (kivetel); a hiba nem áll",
+      "line": 49295,
+      "lemma": "ragadomány",
+      "row": {
+        "alak": "ragadománynyal",
+        "szotari_alak": "ragadomány",
+        "szotari_alak_mai": "ragadomány",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "kivetel",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Mik 6:12",
+          "text": "Mert a gazdagok megtöltöztek köztök ragadománynyal, lakosai pedig hazugságot szólnak, és nyelvök csalárd az ő szájokban.",
+          "line": 22721
+        },
+        {
+          "ref": "Mt 23:25",
+          "text": "Jaj néktek képmutató írástudók és farizeusok! mert megtisztítjátok a pohárnak és tálnak külsejét, belől pedig rakvák azok ragadománynyal és mértékletlenséggel.",
+          "line": 24004
+        },
+        {
+          "ref": "Luk 11:39",
+          "text": "Monda pedig az Úr néki: Ti farizeusok jóllehet a pohárnak és tálnak külső részét megtisztítjátok; de a belsőtök rakva ragadománynyal és gonoszsággal.",
+          "line": 25505
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: ragadománynyal → ragadomány. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "elveszessek",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:28",
+      "old_evidence": "[JAVÍTVA-HELYES] ismert hely (hibaokok leírás, ragtalan igető); a mai tábla 19977. sora elveszessek→elveszt (kivetel); a hiba nem áll",
+      "line": 19977,
+      "lemma": "elveszt",
+      "row": {
+        "alak": "elveszessek",
+        "szotari_alak": "elveszt",
+        "szotari_alak_mai": "elveszt",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "kivetel",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "1Móz 6:17",
+          "text": "Én pedig ímé özönvizet hozok a földre, hogy elveszessek minden testet, a melyben élő lélek van az ég alatt; valami a földön van, elvész.",
+          "line": 156
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: elveszessek → elveszt. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "Lévita",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:29",
+      "old_evidence": "[JAVÍTVA-HELYES] ismert hely (F241_D20_forras_maradek 2. szakasz); a mai tábla 6921. sora Lévita→Lévita (nev); a hiba nem áll",
+      "line": 6921,
+      "lemma": "Lévita",
+      "row": {
+        "alak": "Lévita",
+        "szotari_alak": "Lévita",
+        "szotari_alak_mai": "Lévita",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "nev",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "5Móz 12:12",
+          "text": "És örvendezzetek az Úrnak, a ti Isteneteknek színe előtt, mind ti, mind a ti fiaitok, és leányaitok, mind a ti szolgáitok és szolgálóleányaitok, mind a lévita, a ki a ti kapuitokon belől lészen; mert nincs néki része vagy öröksége ti veletek.",
+          "line": 5253
+        },
+        {
+          "ref": "5Móz 12:18",
+          "text": "Hanem az Úrnak a te Istenednek színe előtt egyed azokat azon a helyen, a melyet kiválaszt az Úr a te Istened: te és a te fiad, leányod, szolgád, szolgálóleányod és a lévita, a ki a te kapuidon belől van; és örvendezzél az Úrnak, a te Istenednek színe előtt mindenben, a mire kezedet veted.",
+          "line": 5259
+        },
+        {
+          "ref": "5Móz 14:29",
+          "text": "És eljön a lévita (a kinek nincsen része és öröksége te veled), és a jövevény, árva és özvegy, a kik a te kapuidon belől vannak, és esznek és megelégesznek, hogy megáldjon téged az Úr, a te Istened a te kezednek minden munkájában, a melyet végzesz.",
+          "line": 5320
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: Lévita → Lévita. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    },
+    {
+      "mode": "teljesseg",
+      "alak": "torokkal",
+      "source": "naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv:30",
+      "old_evidence": "[JAVÍTVA-HELYES] ismert hely (F241_D20_forras_maradek, -kkal hasonulás); a mai tábla 57198. sora torokkal→torok (lexikon); a hiba nem áll",
+      "line": 57198,
+      "lemma": "torok",
+      "row": {
+        "alak": "torokkal",
+        "szotari_alak": "torok",
+        "szotari_alak_mai": "torok",
+        "alapige": "",
+        "tovabbi_elfogadhato": "",
+        "modszer": "lexikon",
+        "szabaly_forras": "",
+        "regies_jegy": ""
+      },
+      "in_counter": false,
+      "verses": [
+        {
+          "ref": "Ézs 9:12",
+          "text": "A Sziriabeliek elől, és a Filiszteusok hátul, s falják Izráelt feltátott torokkal. Mindezekkel azonban haragja el nem múlt, és keze még felemelve van.",
+          "line": 17906
+        },
+        {
+          "ref": "Ézs 58:1",
+          "text": "Kiálts teljes torokkal, ne kiméld; mint trombita emeld fel hangodat, és hirdesd népemnek bűneiket, és Jákób házának vétkeit.",
+          "line": 18851
+        },
+        {
+          "ref": "Jer 12:6",
+          "text": "Bizony még a te atyádfiai és a te atyádnak háznépe is: ők is hűtlenül bántak veled; ők is tele torokkal kiabáltak utánad! Ne higyj nékik, még ha szépen beszélgetnek is veled!",
+          "line": 19318
+        }
+      ],
+      "itelet": "NEM IGAZOLT",
+      "reteg": "-",
+      "indoklas": "[JAVÍTVA-HELYES] A korábban ismert hiba ma nem áll: torokkal → torok. A korábbi mérés és a mai táblasor, valamint a vers együttes ellenőrzése alapján a hiány nem álnegatív."
+    }
+  ],
+  "ts": "2026-12-18T16:32:46.777921+00:00",
+  "hashes": {
+    "eszkozok\\folt_szamlalo.py": "f2aea2363dc7b30ac56e1eb53ff01d3d609bfa1856a52f0e2bb74c76e9bac891",
+    "eszkozok\\szoto\\hibrid.py": "b4321e61ef59ad4e6a00f09549e7ce6fce872ec3636f80a5dbad96718ca8033e",
+    "adat\\szoto\\karoli_szotari_alak.tsv": "2a2644a247687adb87370a070105063ca513de2666706dbaa643dbd438464924",
+    "konkordancia\\Karoli_1908.tsv": "49335bbcc77d53bcbfe52b4c7939b6b041cdd276ced019b6bf4ee61872bd3236",
+    "adat\\szoto\\szoto_minta_4_fuggetlen.tsv": "a05ac8169aef729ecea9a30fe2a5fa2022307949ea14ea34871a553bf76ce16b"
+  }
+}

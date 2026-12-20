@@ -1,0 +1,7 @@
+motivum	bemenet	itelet	indok	egyezes	modell	modell_forras
+ALVIL-001	B40	nem_kell	A lapnak nincs megírt vitatott pontja; a szakirodalmi szakasz inaktív.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna végső páronkénti válasza
+ALVIL-001	B67	nem_kell	A motívum minden előfordulása lexikai Strong-szóra épül, nincs láncszó nélküli tematikus sora.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna végső páronkénti válasza
+HAMART-001	B50	nem_kell	A B50 érintett motívumlistáján nem szerepel, és a lap nem tartalmaz új közel-keleti prózaemlítést.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna végső páronkénti válasza
+ISTENTISZT-001	B50	nem_kell	Nem szerepel a B50 érintett listáján, és a lap prózája nem tesz új közel-keleti említést.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna végső páronkénti válasza
+ISTENTISZT-001	B67	nem_kell	Az előfordulások mind a meghatározott héber vagy görög formulához kötött lexikai sorok.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna végső páronkénti válasza
+ALVIL-001	B76	nem_kell	Az ALVIL-001 jelenlegi élő kizárási és kereszthivatkozási indoklásai nem tartalmaznak a B76 által tiltott belső szókincset, ezért az olvasói alak külön bemenete nem szükséges.	igen	gpt-5.6-luna	collaboration.spawn_agent model=gpt-5.6-luna; /root/fo_menet/vak_luna új vak páronkénti válasza

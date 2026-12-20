@@ -197,7 +197,6 @@ Amíg nem látjuk, mit adnak az új források, nem foglalkozunk rendereléssel (
 - A három próbalap friss, nem javító átolvasása és a hibafajták súlyosság szerinti sorolása (241 Z19, alapmérés) (#267, FRISSOLVASO): "309 hibás hely, 134 hibafajta a három próbalapon (S1 86 hely, 48 fajta); a hét kapu 8 fajtát fog, a 85 kiírt S1-helyből 2-t; 95/176 kapuzaj; a 21 külső ítéletből 11 maradt; N-F267a nyitva (BDB-adat)" (merge `dfbc004d7`, 2026-12-06)
 - A lapgenerátor mondatforrás-nyoma, gyors próbája, mondatfajta-leltára és hibafajta-kapui (241 Z17–Z18) (#266, MONDATNYOM): "a mondatforrás-nyom, a gyors próba, a mondatfajta-leltár és a hét hibafajta-kapu (241 Z17–Z18); PR #1035, 2026-12-06" (merge `908ab203f`, 2026-12-06)
 - A lapgenerátor gépi modultérképe kapuval: a gazda ne a kód újraolvasásával induljon (#250, LAPGEN_MODULTERKEP): "a lapgenerátor gépi modultérképe (eszkozok/lapgen_terkep.py, TERKEP.md) és az E46 kapu; PR #974, 2026-12-01" (merge `908ab203f`, 2026-12-06)
-- Helyőrző → végleges szám gépi átírás (#244, HELYORZO_ATIRAS): "A számkiosztó táblába írja a helyőrző → végleges szám párt; a push előtti kapu az ágon átírja a kiosztott helyőrzőt; az E26 megnevezi a végleges számot (1036 pár, 925 helyőrző)." (merge `ddcffdff1`, 2026-12-01)
 <!-- GENERÁLT-VÉGE: feladatok.py --cel kesz -->
 
 *Régebbi lezárt tételek: `git log` és a `NYITOTT_FELADATOK.md` „Lezárva” szakasza és az `archivum/NYITOTT_FELADATOK_lezart.md`.*

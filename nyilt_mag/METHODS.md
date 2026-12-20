@@ -106,7 +106,7 @@ Four tables give the echo of the motifs in ancient translations and interpreters
   the Vulgate (99) and the Septuagint (82);
 - `visszhang_tanuk.tsv` (14 rows): patristic, rabbinic and Glossa Ordinaria witnesses: who, in which work,
   sees what in the passage, in one sentence in our own words, without quotation;
-- `vitatott_forrasok.tsv` (7 rows): the peer-reviewed literature on the disputed points, bibliographic data only;
+- `vitatott_forrasok.tsv` (9 rows): the peer-reviewed literature on the disputed points, bibliographic data only;
   an empty author means that no peer-reviewed source on the point was found in the databases searched;
 - `sblgnt_apparatus.tsv` (58 rows): the critical apparatus for the New Testament passages.
 
@@ -125,7 +125,7 @@ Column names and values are Hungarian; English parallel columns stand next to th
 - **Closed values:** next to every closed-vocabulary column, `…_en`, with the edited English label of the codebook.
 - **Free text** (rationale, function, the definition of the motif, the decision log): an `…_en` parallel field, a
   **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`). The `forditas_modja` column of the row names the model and states any gap
-  (the translation is missing wholly or in part in 482 rows).
+  (the translation is missing wholly or in part in 484 rows).
 
 ## 9. Licence filtering
 

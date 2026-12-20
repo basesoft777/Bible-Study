@@ -2363,7 +2363,7 @@ ne csak a témáról. Ha nincs ilyen, a sor ezt mondja ki (hiány-sor). Író: `
 | `lekerdezes` | a lekérdezés URL-je (vagy a napló hivatkozása) |
 | `lekerdezve` | a lekérdezés napja |
 | `kinyeres`, `modell` | `modell` \| `kezi`; a kinyerő tényleges modellneve |
-| `ellenorzes` | a második kéz (tényleges modellnév, dátum, indok); **üres: a lapon nem renderel** |
+| `ellenorzes` | a második kéz (tényleges modellnév, dátum, indok); **üres: a lapon nem renderel**; az új vagy változott (`osszefoglalo` vagy `ellenorzes` mezője az `origin/main`-hez képest) nem üres sorban kötelező a `[összefoglaló-lenyomat: <8 hex>]` jelölés (az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye; `python eszkozok/vitatott_lenyomat.py <motivum> <pont>`; CI E54, D44), a változatlan régi sor mentes |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` |
 
 **Kulcs:** `motivum` + `pont`. A lapon: a pont bekezdése után „*Szakirodalom:* …” sor; a forrás-sor teljes hivatkozása a 12.
@@ -2862,17 +2862,22 @@ nélkül kiesett a gazda-átadókból és a záró listából, mert a lépéslis
 | Oszlop | Tartalom |
 |---|---|
 | `szal` | a szál briefjének száma (`241` = a 218c; létező `F<szal>_*_BRIEF.md` kell) |
-| `lepes` | a lépés azonosítója a szálon belül (`P1`–`P5` az ütemterv lépései, `Z1`–`Z13` a záró lista tételei) |
+| `lepes` | a lépés azonosítója a szálon belül: `P…`/`Z…` (régi), `KI…` (kiadásig) és `KU…` (kiadás után); a lépésazonosító `[A-Z]{1,3}\d+[a-z]?` alakú (a `eszkozok/feladatok.py` `JAVASLAT_TERVSOR` mintája) |
 | `leiras` | olvasói mondat: mi a lépés, mit ad (kötelező) |
 | `allapot` | `nyitott` · `kesz` · `elvetve` |
 | `hivatkozas` | `kesz`-nél a bizonyíték (PR, commit, napló); `elvetve`-nél a döntés (`DT<n>` / `DT-F<nn>` vagy a szerkesztő idézőjeles mondata); `nyitott`-nál elhagyható |
-| `sorrend` | üres, vagy `utana`: a tétel a próbalap (ANTROP-001) utánra kerül (a szerkesztő, 2026-12-01: „Igen, utána”); a kapu csak az értéket ellenőrzi |
+| `sorrend` | `''` · `utana` (régi: a próbalap (ANTROP-001) után, a szerkesztő, 2026-12-01: „Igen, utána”; a D38 óta üres jelentésű) · `kiadas_utan` (a kiadás utáni lista); a kapu csak az értéket ellenőrzi |
+| `fugg` | vesszővel elválasztott lépés-azonosítók ugyanabban a szálban (pl. `KI3,KI7`); üres, ha nincs. PR-szám nem kerül ide, az a `hivatkozas`-ba megy |
+| `kesz_merce` | mérhető mondat: szám, zöld kapu, ellenőri RENDBEN vagy a szerkesztő szava; az alaphoz képest új sorban kötelező |
+| `szerep` | a `eszkozok/modell_szerepek.json` `szerepek[].kulcsszavak` egyike (pl. `gazda`, `orkesztrátor`) vagy `szerkesztő`; az alaphoz képest új sorban kötelező; az üres szerepű (régi) sor nem része a futtató gráfjának |
 
 **Kulcs:** `(szal, lepes)`. **Kapu (E45, 3.11):** HIBA a hibás fejléc, az érvénytelen `allapot`, a kétszer álló kulcs, az
 üres `leiras`, a hivatkozás nélküli `kesz` / `elvetve`, a döntés-hivatkozás nélküli `elvetve`, a briefje nélküli `szal`, a
 mainhez képest törölt lépés (a lépés nem törölhető, csak `elvetve`-re állítható) és a lezárt (`allapot: lezarva`) brief
-szálának `nyitott` lépése. A szál lezárását a repó gépileg a brief `allapot: lezarva` fejlécéből látja (a
+szálának `nyitott` lépése. A `fugg` kapuja (a szerkesztő, 2026-12-19, D40): HIBA a nem létező (`szal`, `lepes`)-re mutató, az önmagára mutató és a körös `fugg` (a kör lépései megnevezve), a `kesz` sor nem `kesz` előfeltétellel, a `nyitott` sor `elvetve` előfeltétellel; HIBA az alaphoz képest új sor üres `kesz_merce` vagy `szerep` mezővel (alap nélkül és push-eseménynél nem fut; a régi sorok mentesülnek), és az érvénytelen `szerep`. Az alap (`base_ref`) régi, 6 oszlopos fejléce is elfogadott. A szál lezárását a repó gépileg a brief `allapot: lezarva` fejlécéből látja (a
 `eszkozok/brief_lezaras.py` állítja be); az `IRANY.md`-ben a „Futó szálak” sor próza, azt a kapu nem olvassa.
+
+A szabad lépést és az indító mezőket az `eszkozok/terv_futtat.py` számolja (`.claude/commands/terv-futtat.md`); az élő állapot a PR-ból és az ágból jön, nem kézi mezőből. Forrás: a szerkesztő, 2026-12-19, D40 („Kevesebb improvizáció. hasonló kellene mint a deepseek harness agent teams”), és a „A KI0 a tervtáblát feladatgráfként, futtatóval együtt építse meg?” kérdésre: „Igen, futtatóval”.
 
 ### 2.80 `szamkiosztas_naplo.tsv` — a helyőrző → végleges szám párok (F244, 2026-12-01)
 
@@ -3380,7 +3385,8 @@ megjegyzés.
 | `ok_id` | az `adat/hibaokok.tsv` `ok_id`-ja (FK); egy ok legfeljebb egyszer |
 | `meres` | `naplok/<fájl>.tsv` vagy `naplok/<fájl>.tsv n=<minta>` (mintavételnél a minta nagysága) |
 | `pontossag`, `teljesseg` | két tizedes (`0.93`) vagy `-` (a nevező 0) |
-| `nyitott` | a számláló „`<ok> nyitott: n`” sora szerinti, név szerint nyitott darab (nemnegatív egész; `0`, ha a számláló nem ír ilyet): a hiba 0, a maradék név szerint nyitott (D22 szerinti lezárás; az orkesztrátor, 2026-12-14). A találatszám = `utana + nyitott`. `-`: a számláló mért értéke (`utana`) már tartalmazza a név szerint nyitottat (pl. a pontcim jelölt-száma); a találatszám ekkor `utana`, a „nyitott ok 0-s számlálóval” szabálynál a `nyitott` 0, a `--futtat` csak az `utana`-t veti össze |
+| `nyitott` | a számláló „`<ok> nyitott: n`” sora szerinti, név szerint nyitott darab (nemnegatív egész; `0`, ha a számláló nem ír ilyet): a hiba 0, a maradék név szerint nyitott (D22 szerinti lezárás; az orkesztrátor, 2026-12-14). A találatszám = `utana + nyitott`. `-`: a számláló mért értéke (`utana`) már tartalmazza a név szerint nyitottat (általános eset; ma egyik sorban sem áll); a találatszám ekkor `utana`, a „nyitott ok 0-s számlálóval” szabálynál a `nyitott` 0, a `--futtat` csak az `utana`-t veti össze |
+| `elfogadva` | `-` (nincs elfogadás) vagy `elfogadott pontosság <X.XX> (…)` alakú szöveg (a `<X.XX>` két tizedes), amely döntésre hivatkozik (regex `\bDT(?:\d+|-F\d+[a-z]*)\b`: `DT<nnn>` vagy `DT-F<szám><betűk>`), pl. `elfogadott pontosság 0.28 (DT<nnn>: …)`. HIBA, ha a mező üres, nem így kezdődik, nincs benne döntéshivatkozás, vagy a `<X.XX>` nem egyezik a mérésből újraszámolt pontossággal (`formaz`). Ha rendben van, a küszöb alatti pontosság (n ≥ 10) nem HIBA, hanem JELZÉS („elfogadott pontosság <érték> (n=…): <a zárójeles rész, 90 karakterre>”); az elfogadás csak a pontossági küszöbre hat, a nyitott+0, a kész ok ÁLNEGATÍV-ja, az elavult mérés és a teljesség szabályát nem oldja; küszöb feletti pontosságnál FIGYELMEZTETÉS („az elfogadás felesleges”). Diff-kapu: ha egy ok `elfogadva` mezője a base-hez képest megváltozott és nem `-`, az ok hatályos: a mérő TSV-nek a diffben kell lennie (friss mérés), mint az új oknál; a döntéshivatkozás száma nem számít: a DT-szám cseréje (számkiosztás, `DT1215` → `DT<nnn>`) nem változás, csak a szöveg módosulása az |
 | `proveniencia` | `manual` vagy `scope=… \| forras=… \| ts=…` |
 
 **A két hányados** (a NEM ELDÖNTHETŐ és a NEM IGAZOLT egyikbe sem számít): `pontossag` = VALÓDI / (VALÓDI + ÁLPOZITÍV) a
@@ -3402,6 +3408,68 @@ esetén bukik; hiányzó sor: `bukik`. **Mit nem mér:** hogy a mérő TSV íté
 Teszt: `eszkozok/teszt_szamlalo_pontossag.py`.
 
 **`[BEFAGYASZTOTT]` előtag (kizárt sor; az orkesztrátor, 2026-12-14).** A mérő TSV-nek az a sora, amelynek `bizonyitek` mezője `[BEFAGYASZTOTT]` előtaggal kezdődik, ítélettől függetlenül egyik hányadosba és a pontossági sorok számába (`n`) sem számít (a `--meres` kiírása: „kizárt (befagyasztott) N”). Ok: a befagyasztott lap (`lap_befagyasztas.tsv`, 2.59) a régi kiadás, nem a mai generátor kimenete, ezért a mai számláló ellen sem ÁLNEGATÍV, sem VALÓDI nem mérhető rajta. A sor `lap` mezőjének első `[A-Z][A-Z0-9]*-\d{3}` azonosítója szerepeljen a `lap_befagyasztas.tsv` `id` oszlopában; ha nincs azonosító vagy nincs a táblában, az állapot-kapu HIBA („a [BEFAGYASZTOTT] jelölt sor lapja (<ID>) nincs a lap_befagyasztas.tsv-ben”).
+
+### 2.102 `bemenet_teljesseg_kivetelek.tsv` — a bemenet-teljesség kapu jóváhagyott kivételei (F241, DT1222, 2026-12-19)
+
+**Kézi** tábla, a szerkesztő döntésével (2026-12-19: „Elfogadom”). A bemenet-teljesség kapu (`eszkozok/bemenet_teljesseg.py`, a
+D35 „Hiányzó kapuk (1)”) minden küszöbös motívumra (`lap_kuszob.tsv`, `elerte_kuszobot = igen`) minden kötelező
+(`kotelezo = igen`), aktív (`allapot = aktiv`) és motívumonkénti bemenetre (`lapgen_bemenetek.tsv`, 2.66) legalább 1 sort
+követel. Motívumonkénti a tábla, ha a fejlécében `motivum…`, `id_a` vagy `id_b` oszlop áll (az adatsor nélküli tábla is), vagy
+`id` oszlopa motívumazonosítót hordoz; az adatsor nélküli, csak `id`-oszlopos és a hiányzó fájlú bemenet nem eldönthető, és
+HIBA. A `*` érték minden motívumra számít; a sor nem számít, ha `allapot` mezője `felfuggesztve`, `inaktiv`, `kivezetve` vagy
+`torolve`. A hiány HIBA, hacsak e táblában nincs rá kivétel. Kiváltó eset: az ANTROP-001 friss lapjának 9. szakasza üres volt, mert a
+visszhang-bemenet (B38/B39) hiányzott, és semmi nem jelezte. A kivétel indoka az, hogy a bemenet az adott motívumra
+jogosan üres. Az első sor `#` megjegyzés.
+
+| Oszlop | Tartalom |
+|---|---|
+| `motivum` | a küszöbös motívum azonosítója (pl. `ALVIL-001`) |
+| `bemenet` | a `lapgen_bemenetek.tsv` `id`-je (pl. `B40`) |
+| `indok` | miért jogos a 0 sor (nem üres) |
+| `dontes_ref` | a kivételt jóváhagyó döntés: `DT<n>` vagy ágon `DT-F<n><betűk>` (nem üres) |
+| `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
+
+**Kulcs:** `motivum` + `bemenet`. A fájl hiánya: nincs kivétel. **Kapu:** a kivétellel eltakart hiány nem HIBA (a kimenet
+`kivétel` állapotot ír); HIBA a hibás fejléc, a nem öt kitöltött mezős sor, a döntésre nem mutató `dontes_ref` és a kétszer
+álló kulcs, és az ilyen sor (a kétszer álló kulcs mindkét sora) nem takar el hiányt; FIGYELMEZTETÉS az elavult kivétel (a párnak ma van sora, vagy a pár nem
+vizsgált). Új kivétel csak döntéssel kerül be; a valódi adathiány nem kivétel, hanem pótlási tétel (a 2026-12-19-i
+besorolásban: ALVIL-001 B38, B39; ISTENTISZT-001 B40). A nulláról készülő és a befagyasztott lapok hiánya sem kivétel: azok
+az újraíráskor dőlnek el.
+
+**Mód:** a CI-ben **figyelmeztető** (jelentés, nem bukik; a „Bemenet-teljesség és üres szakasz” lépés), mert a befagyasztott
+és a nulláról készülő lapok hiányai a mai adaton állnak; a bukó módra (`--kapu`) váltás külön döntés. Teszt:
+`eszkozok/teszt_bemenet_teljesseg.py`.
+
+**A társkapu, üres szakasz** (`eszkozok/ures_szakasz.py`, a D35 „Hiányzó kapuk (2)”; nincs saját táblája): a generált lapon
+(`generalt_proba/lexikon/`, `lexikon/` `*_TUDOMANYOS.md`) az a szakasz üres (HIBA), amelynek a címsora és a következő azonos
+vagy magasabb szintű címsora között csak bevezető (a `lapgen_sablonok.tsv`, 2.67, legalább 20 szó szerinti betűt hordozó
+mondata, vagy `<!-- olvasói -->` jelölős mondat), üres sor és tartalom nélküli alszakasz áll (a puszta alcím nem tartalom; az
+alszakasz állapota a szülőbe összegződik: tartalmas alszakasz tartalom, kimondott hiányú alszakasz kimondott hiány); a
+kimondott hiány (`<!-- ÜRES-BLOKK`/`ÜRES-NYELV`, `*(üres blokk: …)*`, „nincs adat” sablon) `jelzett_hiany`, a bevezető
+nélküli, csak címsorból álló szakasz nem hiba. A kimondott hiány nem jelzi, hogy a hiány oka bemenethiány-e: azt a
+bemenet-teljesség kapu fogja (a kiváltó esetben a B38/B39). Módja ugyanaz (figyelmeztető).
+Teszt: `eszkozok/teszt_ures_szakasz.py`.
+
+### 2.103 `szerep_szerzodesek.tsv` — a session-szerepek elvárt szerződései (F241-KI0, 2026-12-19)
+
+Kézi tábla. Egy sor egy session-szerep elvárt szerződése; a `eszkozok/terv_futtat.py` a `szabad` kimenet promptjába, a Feladat-sor után
+`Szerződés (<szerep>):` blokkként írja (`.claude/commands/terv-futtat.md`). Forrás: a szerkesztő, 2026-12-19, a „mik a sessionok elvárt
+szerződései?” kérdésre adott táblára: „Igen, a szerepszerződések kerüljenek a futtatóba”. Szabályt nem másol: a `hivatkozas` a szabályhely.
+A `szerkesztő` nem session, nincs szerződése.
+
+| Oszlop | Tartalom |
+|---|---|
+| `szerep` | a szerep neve; a tervtábla `szerep` értékére a `eszkozok/modell_szerepek.json` `kulcsszavak`-ján át képezhető (pl. `független ellenőr` ↔ az `ellenőr` kulcsszó); `*`: a közös sor |
+| `modell` | a kért modell családja (az első szó számít); ahol a szerep a `modell_szerepek.json`-ban is áll, csak tükör: a json `ajanlott[0]`-ja az egyetlen hely, az eltérés a futtató figyelmeztetése és a teszt bukása |
+| `effort` | a szerződés effortja (az első szó számít; üres: nincs kikötés); a json `effort_min` alsó határ marad, ha a szerződés alacsonyabb, a futtató a magasabbat írja ki és figyelmeztet |
+| `bemenet`, `kimenet`, `tilos`, `jelent` | mit kap, mit ad (kész), mit nem tehet, kinek jelent |
+| `hivatkozas` | a szabályhely (egy szabály, egy hely: `CSAPDAK.md` „Hol áll egy szabály”) |
+
+**A `*` sor** a minden szerepre közös elvárásokat adja; a sémához illően a `kimenet` oszlopba kerül `közös:` előtaggal (a `tilos` és a
+`kimenet` jelentése a szerepsoroknál adott, a közös elvárás egyik sem), a prompt `- Közös:` sora. **Kulcs:** `szerep`. **Betöltő:**
+`eszkozok/terv_futtat.py` (`szerzodesek_olvas`); a tábla `split('\t')`-bel olvasandó. **Kapu:** nincs külön E-szabály; a
+`eszkozok/teszt_terv_futtat.py` bukik, ha a tervtábla valamely `szerep`-éhez (a `szerkesztő` kivételével) nincs szerződés, vagy a szerződés
+modellje eltér a `modell_szerepek.json`-tól.
 
 ## 3. Integritási szabályok
 
@@ -3751,14 +3819,16 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
-| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 | E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |
 | E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294) | `eszkozok/ellenorzes/szabalyok.py` |
 | E50 | HIBA | szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött „…” idézet nem esik ki és nem változik; csak akkor szabad, ha szó szerint, teljes egészében megmarad másik fájlban, és a régi hely hivatkozik rá (F295) | `eszkozok/ellenorzes/szabalyok.py` |
-| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA; a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
+| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
 | E52 | HIBA | a B19 regresszió engedélytáblája (`naplok/F218_elteres_engedely.tsv`) az újraalapozás után okhoz kötött: a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57) | `eszkozok/ellenorzes/szabalyok.py` |
+| E53 | HIBA | szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll (kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral FIGYELMEZTETÉS | `eszkozok/ellenorzes/szabalyok.py` |
+| E54 | HIBA | vitatott-forrás lenyomat-kapu (D44): az `adat/vitatott_forrasok.tsv` az `origin/main`-hez képest új, vagy `osszefoglalo`/`ellenorzes` mezőjében változott sorának, ha az `ellenorzes` nem üres, az `ellenorzes` mezője `[összefoglaló-lenyomat: <8 hex>]` jelölést hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

@@ -1,0 +1,53 @@
+diff --git a/eszkozok/ures_szakasz.py b/eszkozok/ures_szakasz.py
+--- a/eszkozok/ures_szakasz.py
++++ b/eszkozok/ures_szakasz.py
+@@ -44,6 +44,8 @@
+ URES_JELOLO_RX = re.compile(r'^<!--\s*(ÜRES-BLOKK|ÜRES-NYELV)\b')
+ # Az „üres blokk” látható zárójeles sora („*(üres blokk: …; a hiány nincs kitöltve …)*”).
+ URES_BLOKK_SOR_RX = re.compile(r'\(üres blokk:')
++# Az „olvasói” jelölő (a bevezető mondat vége): a régi lapok régi bevezetője is bevezető.
++OLVASOI_JELOLO_RX = re.compile(r'<!--\s*olvasói\s*-->')
+ # A kimondott hiány kulcs-mintája (pl. s9.tanu.nincs, s4.p8.rokon.nincs_kinyeres).
+ NINCS_KULCS_RX = re.compile(r'(^|\.)(nincs|hiany)(\.|_|$)')
+ # A kimondott hiány szó-mintái a mondat szövegében (a helyőrzők törlése után).
+@@ -137,6 +139,10 @@
+     for sb in sablonok:
+         if sb['regex'].match(tiszta):
+             return 'hiany' if sb['nincs_adat'] else 'sablon'
++    # A régi lap régi bevezetője: az „olvasói” jelölő a sablontábla verziójától függetlenül
++    # bevezető-jel, ezért a jelölt mondat sablon-egyezés nélkül is bevezetőnek számít.
++    if OLVASOI_JELOLO_RX.search(s):
++        return 'sablon'
+     return 'tartalom'
+ 
+ 
+diff --git a/eszkozok/teszt_ures_szakasz.py b/eszkozok/teszt_ures_szakasz.py
+--- a/eszkozok/teszt_ures_szakasz.py
++++ b/eszkozok/teszt_ures_szakasz.py
+@@ -96,6 +96,26 @@
+         uresek, _jelzett = self.ellenoriz(lap)
+         self.assertNotIn('4.11. Visszhang (l. [9. Hatástörténet](#9))', uresek)
+ 
++    def test_olvasoi_jelolos_regi_bevezeto(self):
++        # A régi lap régi bevezetője („<!-- olvasói -->” jelölő, a mai sablontáblában nem áll) is
++        # bevezető: a szakasz csak címsorból + ilyen mondatból áll, tehát üres (HIBA).
++        lap = ('# 📖 TESZT\n\n## 9. Hatástörténet\n\n'
++               'A szakasz azt mutatja, hogyan olvasták a motívum láncát a legkorábbi fordítók.<!-- olvasói -->\n\n'
++               '## Kolofon\n\nzáró tartalom\n')
++        uresek, _jelzett = self.ellenoriz(lap)
++        self.assertIn('9. Hatástörténet', uresek)
++
++    def test_olvasoi_jelolos_regi_bevezeto_ures_blokkal(self):
++        # A régi bevezető + „üres blokk” jelölő: kimondott hiány (jelzett_hiany), nem üres (HIBA).
++        lap = ('# 📖 TESZT\n\n## 13. Károli-megfelelők\n\n'
++               'A motívum igehelyein a Károli-fordítás ezekkel a szavakkal adja vissza.<!-- olvasói -->\n\n'
++               '<!-- ÜRES-BLOKK: Károli-megfelelők | javaslat -->\n'
++               '*(üres blokk: javaslat; a hiány nincs kitöltve gyenge vagy asszociatív anyaggal)*\n\n'
++               '## Kolofon\n\nzáró tartalom\n')
++        uresek, jelzett = self.ellenoriz(lap)
++        self.assertNotIn('13. Károli-megfelelők', uresek)
++        self.assertIn('13. Károli-megfelelők', jelzett)
++
+ 
+ if __name__ == '__main__':
+     unittest.main(verbosity=1)

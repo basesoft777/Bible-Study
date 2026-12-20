@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+inditas_fugges_or.py -- gépi kapu: a gazdaindító prompt tartalmazza az indítás előtti függés-sort.
+
+Claude Code PreToolUse-hook az `mcp__ccd_session__start_session` hívásra. Szabály (a szerkesztő, 2026-12-19, a „Elkészüljön az
+indítás előtti függés-ellenőrzés (ügynök, sor a gazda-indítóban, kapu)?” kérdésre: „Igen, készüljön”; váz: `.claude/commands/gazda-indit.md`
+5. pont; ügynök: `.claude/agents/inditas-tervezo.md`): ha a `prompt` első nem üres sora `alap:`-tal kezdődik (gazdaindítás), a promptban kell
+egy `Függés:` kezdetű sor a három taggal: `main-en kell: <érték>`, `lapot generál: igen|nem`, `ütközik: <érték>`.
+`proposal_id`-s hívás (kész javaslat indítása), az „Orkesztrátor…” című hívás (csere-utód; `MUNKAMENET.md` DT952 szerint ez is `alap:`-pal indul), nem gazdaindító prompt, `prompt` nélküli hívás és értelmezhetetlen bemenet átmegy.
+Tervlépésnél (a forrás: a brief 3. pontja és az orkesztrátor terv 3.21: „a `Függés:` sor a `241 KI<n>` lépésre hivatkozzon, és a hook a
+táblából ellenőrizzen”) a sor a lépésre hivatkozik a `Függés:` jelző előtt (`241 KI3 — Függés: main-en kell: …`; minta: a `eszkozok/feladatok.py`
+`JAVASLAT_TERVSOR`-ja), és a hook az `adat/terv_lepesek.tsv`-t olvassa (split('\\t'), gh nélkül, gyors): elutasít, ha a lépés nem létezik, `kesz` /
+`elvetve` (kész lépést nem indítunk), vagy a táblai `fugg`-jában nem-`kesz` lépés áll, amely a `main-en kell:` részben nem „<lépés> kész”-ként
+szerepel (az élő PR-állapotot a `eszkozok/terv_futtat.py` adja: a „KIx kész (élő …)” alakot elfogadja). Készenléti indításnál (a prompt
+tartalmaz „Várj a kapitány jelére” sort) a függés teljesülését nem vizsgálja, a lépés létezését és nem-kész voltát igen. Hivatkozás nélküli
+`Függés:` sor a fenti szabály szerint marad (a tervlépés nem kötelező).
+Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
+
+Kézi próba:
+    python eszkozok/inditas_fugges_or.py --proba "alap: a szerkesztő, 2026-12-19: „…”\nFüggés: main-en kell: semmi; lapot generál: nem; ütközik: nem."
+"""
+import json
+import os
+import re
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+ESZKOZ = 'mcp__ccd_session__start_session'
+TERVSOR = re.compile(r'(?<![\w])#?(\d{2,4})\s+([A-Z]{1,3}\d+[a-z]?)(?![\w])')   # mint a feladatok.py JAVASLAT_TERVSOR-ja
+TABLA = ('adat', 'terv_lepesek.tsv')
+KESZENLET = 'Várj a kapitány jelére'
+GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
+# a `Függés:` jelzőtől a sor végéig tart a tartalom; a sor előtagja (számozás, felsorolásjel, backtick, „<szál> — ”) tetszőleges
+# csak az a sor számít `Függés:` sornak, ahol a jelzőt (nagy F-fel) rögtön a `main-en kell` tag követi; a prózában említett „Függés:” szó nem
+FUGGES_JELZO = re.compile(r'Függés\s*:(?=[\s*_`]*main-en\s+kell)')
+JELOLO = '`*_„"”“\'’ \t'  # az érték körüli jelölők, a vizsgálat előtt levágva
+TAGOK = (
+    ('main-en kell:', re.compile(r'main-en\s+kell\s*:\**\s*([^;]*)', re.IGNORECASE)),
+    ('lapot generál: igen/nem', re.compile(r'lapot\s+generál\s*:\**\s*([^;]*)', re.IGNORECASE)),
+    ('ütközik:', re.compile(r'ütközik\s*:\**\s*([^;]*)', re.IGNORECASE)),
+)
+
+
+def tag_rendben(nev, ertek):
+    ertek = ertek.strip().strip(JELOLO).rstrip('.').strip(JELOLO)
+    if not ertek or ertek.startswith(('<', '…', '...')):
+        return False
+    if nev.startswith('lapot'):
+        return re.match(r'(igen|nem)\b(?!\s*/)', ertek, re.IGNORECASE) is not None
+    return True
+
+
+def sor_hianyzo(tartalom):
+    """A hiányzó vagy kitöltetlen tagok nevei egy `Függés:` sor tartalmából."""
+    hianyzo = []
+    for nev, re_ in TAGOK:
+        m = re_.search(tartalom)
+        if not (m and tag_rendben(nev, m.group(1))):
+            hianyzo.append(nev)
+    return hianyzo
+
+
+CIM_KIVETEL = re.compile(r'^\s*orkesztrátor', re.IGNORECASE)  # csere-utód: nincs mit függés szerint sorrendezni
+
+
+def tabla_sorok(gyoker):
+    """{(szal, lepes): {oszlop: érték}} az adat/terv_lepesek.tsv-ből (split('\\t'), fejléc szerint); None, ha nincs olvasható tábla."""
+    ut = os.path.join(gyoker, *TABLA)
+    try:
+        with open(ut, encoding='utf-8', newline='') as f:
+            sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    except OSError:
+        return None
+    if not sorok:
+        return None
+    fej = sorok[0].split('\t')
+    if 'szal' not in fej or 'lepes' not in fej or 'allapot' not in fej:
+        return None
+    ki = {}
+    for x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(fej) - len(m))
+        d = {k: v.strip() for k, v in zip(fej, m)}
+        ki[(d['szal'], d['lepes'])] = d
+    return ki
+
+
+def terv_hiba(elotag, tartalom, tabla, keszenlet):
+    """A tervlépésre hivatkozó `Függés:` sor táblai vizsgálata: a hiba szövege vagy None."""
+    ms = TERVSOR.findall(elotag)
+    if not ms:
+        return None
+    szal, lepes = ms[-1]
+    sor = tabla.get((szal, lepes))
+    if sor is None:
+        return 'a `Függés:` sor által hivatkozott lépés (%s %s) nem létezik az adat/terv_lepesek.tsv-ben' % (szal, lepes)
+    if sor['allapot'] in ('kesz', 'elvetve'):
+        return 'a hivatkozott lépés (%s %s) a táblában `%s`: kész vagy elvetett lépést nem indítunk' % (szal, lepes, sor['allapot'])
+    if keszenlet:
+        return None
+    m = TAGOK[0][1].search(tartalom)
+    ertek = m.group(1) if m else ''
+    hianyzo = []
+    for f in [x.strip() for x in sor.get('fugg', '').split(',') if x.strip()]:
+        t = tabla.get((szal, f))
+        if t is not None and t['allapot'] == 'kesz':
+            continue
+        if not re.search(r'(?<![\w])%s\s+kész\b' % re.escape(f), ertek):
+            hianyzo.append(f)
+    if hianyzo:
+        return ('a hivatkozott lépés (%s %s) táblai függése nem teljesült: %s (a `main-en kell:` részben „<lépés> kész” kell; '
+                'élő állapot: python eszkozok/terv_futtat.py szabad)' % (szal, lepes, ', '.join(hianyzo)))
+    return None
+
+
+def gazdaindito(prompt):
+    for sor in prompt.splitlines():
+        if sor.strip():
+            return sor.strip().lower().startswith('alap:')
+    return False
+
+
+def vizsgal(prompt, gyoker=None):
+    """None, ha rendben; egyébként a magyar elutasító üzenet."""
+    if not gazdaindito(prompt):
+        return None
+    talalatok = [(s[:m.start()], s[m.end():]) for s in prompt.splitlines() for m in [FUGGES_JELZO.search(s)] if m]
+    sorok = [t for _, t in talalatok]
+    if not sorok:
+        hiba = 'hiányzik a `Függés:` sor'
+    else:
+        # minden `Függés:` sornak teljesnek kell lennie: egy kitöltetlen sor nem fedhető egy kitöltött mellett
+        hianyzo = []
+        for t in sorok:
+            hianyzo += [n for n in sor_hianyzo(t) if n not in hianyzo]
+        if not hianyzo:
+            tabla = None
+            if any(TERVSOR.search(e) for e, _ in talalatok):
+                tabla = tabla_sorok(gyoker or GYOKER)
+            if tabla is None:
+                return None
+            for e, t in talalatok:
+                th = terv_hiba(e, t, tabla, KESZENLET in prompt)
+                if th:
+                    return 'A gazdaindító prompt nem felel meg a szabálynak (eszkozok/inditas_fugges_or.py, terv-ellenőrzés): %s.' % th
+            return None
+        hiba = 'a `Függés:` sorból hiányzik vagy kitöltetlen: %s' % ', '.join(hianyzo)
+    return ('A gazdaindító prompt nem felel meg a szabálynak (.claude/commands/gazda-indit.md 5. pont): %s. '
+            'Teendő: futtasd az `inditas-tervezo` ügynököt az induló szálakra (egy hívás), a sorrendet kérdezd meg a szerkesztőtől, '
+            'ha main-függés vagy lapgenerálás áll; a prompt a 4. (Munkafa) pont után tartalmazza: „%s”; és hívd újra.' % (hiba, MINTA))
+
+
+def feldolgoz(nyers):
+    try:
+        bemenet = json.loads(nyers or b'{}')
+        if not isinstance(bemenet, dict) or bemenet.get('tool_name') != ESZKOZ:
+            return None
+        eszkoz = bemenet.get('tool_input')
+        if not isinstance(eszkoz, dict) or eszkoz.get('proposal_id'):
+            return None
+        cim = eszkoz.get('title')
+        if isinstance(cim, str) and CIM_KIVETEL.match(cim):
+            return None
+        prompt = eszkoz.get('prompt')
+        if not isinstance(prompt, str):
+            return None
+        return vizsgal(prompt)
+    except Exception:
+        return None
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == '--proba':
+        nyers = json.dumps({'tool_name': ESZKOZ, 'tool_input': {'prompt': argv[2].replace('\\n', '\n')}}).encode('utf-8')
+    else:
+        nyers = sys.stdin.buffer.read()
+    uzenet = feldolgoz(nyers)
+    if uzenet:
+        sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
+                                                            'permissionDecisionReason': uzenet}}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

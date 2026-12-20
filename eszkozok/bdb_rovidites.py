@@ -323,21 +323,65 @@ def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
     return betu_javit(s, strong) if betu else s
 
 
-def _sorrend_csere(szoveg, strong, javitasok=None):
-    parok = (javitasok if javitasok is not None else sorrend_javitasok()).get(_strong_kulcs(strong))
-    if not parok or not szoveg:
-        return szoveg
-    foglalt, cserek = [], []
-    for regi, uj in parok:
+_C1_JEL = re.compile('[\u0080-\u009f]')
+
+
+def _sorrend_keres(szoveg, regi):
+    """A `regi` előfordulásai `(i, e)` párokként a `szoveg`-ben. A C1-vezérlő karaktereket (U+0080–U+009F,
+    a digitalizálás maradványai) a keresés figyelmen kívül hagyja: a `regi` C1 karaktere a szövegben C1-nek,
+    szóköznek vagy üresnek felel meg (F241, HEBER-SORREND-MAGYAR-ATRENDEZ; a DeepSeek-javaslat). A C1-mentes
+    futam az eredeti pontos `find` marad."""
+    if not _C1_JEL.search(regi) and '\u05c5' not in regi:
         i = szoveg.find(regi)
         while i >= 0:
-            e = i + len(regi)
+            yield i, i + len(regi)
+            i = szoveg.find(regi, i + 1)
+        return
+    # a „ׅ” (U+05C5) a záró zárójel hibás kódolása (F0.81); a B78 a magyar szövegben „)”-re javítja, a lapgen a cserét
+    # utána futtatja, ezért a pár „ׅ”-je a szövegben „)”-nek is megfelel
+    minta = re.compile(''.join('[\u0080-\u009f ]?' if '\u0080' <= c <= '\u009f' else '[\u05c5)]' if c == '\u05c5'
+                               else re.escape(c) for c in regi))
+    for m in minta.finditer(szoveg):
+        yield m.start(), m.end()
+
+
+def _sorrend_menet(szoveg, parok):
+    """A csere-menet: a kiválasztott `(kezdet, vég, cél)` cserék a párok sorrendjében, héber betűvel nem határosan,
+    átfedés nélkül (a korábbi, hosszabb pár elsőbbsége)."""
+    foglalt, cserek = [], []
+    for regi, uj in parok:
+        for i, e in _sorrend_keres(szoveg, regi):
             if not (i and _heber_jel(szoveg[i - 1])) and not (e < len(szoveg) and _heber_jel(szoveg[e])) \
                     and not any(a < e and i < b for a, b in foglalt):
                 foglalt.append((i, e))
-                cserek.append((i, e, uj))
-            i = szoveg.find(regi, i + 1)
-    for i, e, uj in sorted(cserek, reverse=True):
+                # C1 a célalakba csak ott kerül, ahol a szövegben is állt (a magyar szövegben szóköz vagy semmi a helye)
+                cel = uj if _C1_JEL.search(szoveg[i:e]) else _C1_JEL.sub('', uj)
+                if '\u05c5' in cel and '\u05c5' not in szoveg[i:e]:
+                    cel = cel.replace('\u05c5', ')')   # a B78 által javított zárójel a célalakban is zárójel
+                cserek.append((i, e, cel))
+    return cserek
+
+
+def _sorrend_csere(szoveg, strong, javitasok=None, nyom=None):
+    """A kiválasztott cserék szövege; opcionális helyi nyom a számláló visszakövetéséhez.
+
+    Egy menet fut: az egymásba érő párok láncát (H5769/14) nem futtatjuk tovább, mert a második csere a táblában
+    gépi javításból kizárt (DT445, `jelolt_marad`) futamot rossz sorrendre írná; az ilyen futam kézi B78-sort kap.
+    A `nyom` lista csak a ténylegesen alkalmazott, nem átfedő cseréket kapja:
+    (bemeneti kezdet, vég, forrás, cél, kimeneti kezdet, vég). A pozíciók a változatlan
+    bemenetre, illetve a végső kimenetre vonatkoznak; a csere kiválasztását nem befolyásolják.
+    """
+    parok = (javitasok if javitasok is not None else sorrend_javitasok()).get(_strong_kulcs(strong))
+    if not parok or not szoveg:
+        return szoveg
+    cserek = sorted(_sorrend_menet(szoveg, parok))
+    if nyom is not None:
+        eltolas = 0
+        for i, e, uj in cserek:
+            kezdet = i + eltolas
+            nyom.append((i, e, szoveg[i:e], uj, kezdet, kezdet + len(uj)))
+            eltolas += len(uj) - (e - i)
+    for i, e, uj in reversed(cserek):
         szoveg = szoveg[:i] + uj + szoveg[e:]
     return szoveg
 

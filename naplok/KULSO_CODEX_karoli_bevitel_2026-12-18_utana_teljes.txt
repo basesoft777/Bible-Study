@@ -1,0 +1,5 @@
+$ C:\Python314\python.exe C:\Users\bases\.codex\visualizations\2026\12\18\01a2893e-ea2c-7f22-879a-b56f1094fbb1\karoli_bevitel\masolat\eszkozok\folt_szamlalo.py --ok KAROLI-SZOTARI-ALAK --gyoker C:\Users\bases\.codex\visualizations\2026\12\18\01a2893e-ea2c-7f22-879a-b56f1094fbb1\karoli_bevitel\masolat --teljes
+cwd=C:\Users\bases\.codex\visualizations\2026\12\18\01a2893e-ea2c-7f22-879a-b56f1094fbb1\karoli_bevitel\masolat
+kivétel (adat/hibaok_kivetel.tsv): 0
+KAROLI-SZOTARI-ALAK: 1004
+1004

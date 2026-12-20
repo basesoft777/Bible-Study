@@ -610,12 +610,15 @@ class AtvettTetelek(unittest.TestCase):
         8 esete (N146: a szótár vagy a fordítás könyvnév-hibája) a lapon a „nincs ilyen vers” jellel áll, és egyik sem
         link. (A könyvnév-hiba javítása az N146 tétele.)
         F241 D19: a BDB-hivatkozás javítósorai (F241-D19-BDBHIV) 6 esetet feloldanak (1Sám 3:26 → Ézs 3:26, 1Sám
-        26:29 → 1Sám 26:19, Péld 57–59:1 → Zsolt 57–59:1); a jellel 2 marad (Jób 14:23, Jer 12:18)."""
+        26:29 → 1Sám 26:19, Péld 57–59:1 → Zsolt 57–59:1); a jellel 2 marad (Jób 14:23, Jer 12:18).
+        F241-BDB (#1283): a Jer 12:18 kétkezes javítósorral Jer 12:13 lett (`adat/szotar_hu_javitas.tsv`, H6975 sz3);
+        a jellel 1 marad (Jób 14:23), a Jer 12:18 nem áll a lapon."""
         import re
         szoveg = self.lap['HAMART-001']
         jel = '*(a Károli-fordításban nincs ilyen vers'   # s4.p2.jel.nincs_karoli
         minta = lambda vers: r'(?<![\w:])%s(?![\d])' % re.escape(vers)   # noqa: E731
-        for vers in ('Jób 14:23', 'Jer 12:18'):
+        self.assertEqual(re.findall(minta('Jer 12:18'), szoveg), [])
+        for vers in ('Jób 14:23',):
             helyek = [m.end() for m in re.finditer(minta(vers), szoveg)]
             self.assertTrue(helyek, vers)
             for h in helyek:
@@ -623,7 +626,7 @@ class AtvettTetelek(unittest.TestCase):
             self.assertNotIn('[%s]' % vers, szoveg)
         for vers in ('1Sám 3:26', '1Sám 26:29', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
             self.assertIsNone(re.search(minta(vers), szoveg), vers)
-        self.assertEqual(szoveg.count(jel), 2)
+        self.assertEqual(szoveg.count(jel), 1)
 
 
 class Thayer(unittest.TestCase):

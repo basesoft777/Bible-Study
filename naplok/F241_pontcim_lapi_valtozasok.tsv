@@ -99,6 +99,7 @@ H0270|BDB317|Qal/-/-	osszegzes	Qal		megragad, megfog	URESBOL_ARANY	javulas	arany
 H0319|BDB342|-/-/c	kibontott	c		a nemzetek utolsó, leghátsó	URESBOL_ARANY	javulas	arany: a nemzetek utolsó, leghátsó (H0319/5)	gepi
 H0319|BDB342|-/-/c	osszegzes	c		a nemzetek utolsó, leghátsó	URESBOL_ARANY	javulas	arany: a nemzetek utolsó, leghátsó (H0319/5)	gepi
 H0319|BDB342|-/-/c	token	c		a nemzetek utolsó, leghátsó	URESBOL_ARANY	javulas	arany: a nemzetek utolsó, leghátsó (H0319/5)	gepi
+H0323|BDB346|fej	fej	fej	Semitic i. 42 f, aki	Semitic i. 42 f	ROVIDULES	semleges	a záró „aki” elmarad, a fej-glossza továbbra is bibliográfiai zaj (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H0340|BDB375|Qal/-/-	osszegzes	Qal		ellenséges valakivel szemben, ellenségként bánni vele	URESBOL	javulas	Az üres helyett a szakasz meghatározása áll (ellenséges, ellenségként bánni vele).	opus:claude-opus-5-5
 H0377|BDB847|Hithpo'el/-/-	kibontott	Hithpo'el	olv. talán		URESRE	javulas	Az „olv. talán” szövegkritikai utalás eltűnik.	opus:claude-opus-5-5
 H0377|BDB847|Hithpo'el/-/-	osszegzes	Hithpo'el	olv. talán		URESRE	javulas	A régi „olv. talán” szövegkritikai utalás volt; az üres jobb.	opus:claude-opus-5-5
@@ -128,7 +129,13 @@ H0562|BDB558|-/2/-	osszegzes	2		ígéret	URESBOL	javulas	Az üres helyett a szak
 H0579|BDB583|Pi'el/-/-	osszegzes	Pi'el	találkozni késztet	találkozni késztet (vagy enged)	HOSSZABBODAS	javulas	Az új a meghatározás alternatív jelentésrészét („vagy enged”) is megadja.	opus:claude-opus-5-5
 H0605|BDB607|Niph'al/-/-	osszegzes	Niph'al		beteg, a gyermekről	URESBOL	javulas	Az üres helyére a jelentés került, az egyetlen előfordulás pontos használati megjegyzésével.	opus:claude-opus-5-5
 H0631|BDB636|Pu'al/-/-	osszegzes	Pu'al		fogságba esik	URESBOL_ARANY	javulas	arany: fogságba esik (H0631/11)	gepi
+H0631|BDB636|Qal/5/-	kibontott	Qal 5	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (a jelentés a héber szó után áll, ezt a szabály nem hozza elő) (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0631|BDB636|Qal/5/-	osszegzes	Qal 5	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (a jelentés a héber szó után áll, ezt a szabály nem hozza elő) (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0631|BDB636|Qal/5/-	token	Qal 5	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (a jelentés a héber szó után áll, ezt a szabály nem hozza elő) (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H0644|BDB657|Qal/-/-	osszegzes	Qal		süt	URESBOL	javulas	Az üres helyett a valódi jelentés (süt) áll.	opus:claude-opus-5-5
+H0646|BDB652|-/2/-	kibontott	2	efód, amelyet	efód	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0646|BDB652|-/2/-	osszegzes	2	efód, amelyet	efód	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0646|BDB652|-/2/-	token	2	efód, amelyet	efód	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H0693|BDB709|Pi'el/-/-	osszegzes	Pi'el		leselkedők	URESBOL	javulas	A régi üres volt; az új a participium jelentése.	opus:claude-opus-5-5
 H0705|BDB7720|-/1/a	kibontott	1.a	többnyire értelmezői helyzetben főnév előtt, különösen		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H0705|BDB7720|-/1/a	osszegzes	1.a	többnyire értelmezői helyzetben főnév előtt, különösen		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
@@ -140,6 +147,9 @@ H0713|BDB721|-/1/a	token	1.a	többnyire 2Móz		URESRE	javulas	A „többnyire 2M
 H0732|BDB748|Qal/2/-	osszegzes	Qal 2		vándorló, úton járó, utazó	URESBOL	javulas	Az üres helyett a participium jelentése (vándorló, úton járó, utazó) áll.	opus:claude-opus-5-5
 H0807|BDB893|Niph'al/-/-	osszegzes	Niph'al	csak átvitt értelemben	gyűlöletessé teszi magát, gyűlöletessé válik	CSERE	javulas	A régi használati megjegyzés helyett az új a valódi jelentés.	opus:claude-opus-5-5
 H0807|BDB893|Qal/-/-	osszegzes	Qal		bűzlik, a Nílusról a döglött halak miatt	URESBOL	javulas	Az üres helyére a jelentés („bűzlik”) került; a Nílus-megjegyzés csak az első használat, de a jelentés világos.	opus:claude-opus-5-5
+H0834|BDB844|-/4/b	kibontott	4.b	idő, hely vagy mód szavai után, úgy hogy	idő, hely vagy mód szavai után	ROVIDULES	javulas	az „, úgy hogy” mellékmondat-kezdet elmarad, a leírás („idő, hely vagy mód szavai után”) marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0834|BDB844|-/4/b	osszegzes	4.b	idő, hely vagy mód szavai után, úgy hogy	idő, hely vagy mód szavai után	ROVIDULES	javulas	az „, úgy hogy” mellékmondat-kezdet elmarad, a leírás („idő, hely vagy mód szavai után”) marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H0834|BDB844|-/4/b	token	4.b	idő, hely vagy mód szavai után, úgy hogy	idő, hely vagy mód szavai után	ROVIDULES	javulas	az „, úgy hogy” mellékmondat-kezdet elmarad, a leírás („idő, hely vagy mód szavai után”) marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H0834|BDB844|-/8/-	kibontott	8	válik, mint az arámi		URESRE	javulas	A csonka „válik, mint az arámi” töredék eltűnik; jelentést nem hordozott.	opus:claude-opus-5-5
 H0834|BDB844|-/8/-	osszegzes	8	válik, mint az arámi		URESRE	javulas	A régi csonka töredék („válik, mint az arámi”); az új üres.	opus:claude-opus-5-5
 H0834|BDB844|-/8/-	token	8	válik, mint az arámi		URESRE	javulas	A csonka „válik, mint az arámi” töredék eltűnik; jelentést nem hordozott.	opus:claude-opus-5-5
@@ -221,6 +231,12 @@ H1471|BDB1551|-/2/-	token	2	átvitt értelemben a sáskarajról		URESRE_NEMHIBA	
 H1471|BDB1551|-/3/-	kibontott	3	valószínűleg csonka tulajdonnév		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H1471|BDB1551|-/3/-	osszegzes	3	valószínűleg csonka tulajdonnév		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H1471|BDB1551|-/3/-	token	3	valószínűleg csonka tulajdonnév		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
+H1481|BDB1574|Qal/1/-	kibontott	Qal 1	fél valamitől, amelyet	fél valamitől	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H1481|BDB1574|Qal/1/-	osszegzes	Qal 1	fél valamitől, amelyet	fél valamitől	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H1481|BDB1574|Qal/1/-	token	Qal 1	fél valamitől, amelyet	fél valamitől	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H1481|BDB1574|Qal/2/-	kibontott	Qal 2	tisztelettel áll valaki előtt, amelyet	tisztelettel áll valaki előtt	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H1481|BDB1574|Qal/2/-	osszegzes	Qal 2	tisztelettel áll valaki előtt, amelyet	tisztelettel áll valaki előtt	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H1481|BDB1574|Qal/2/-	token	Qal 2	tisztelettel áll valaki előtt, amelyet	tisztelettel áll valaki előtt	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H1482|BDB1573|-/1/-	kibontott	1	oroszlánkölykök, átvitt értelemben Júdáról	oroszlánkölykök	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H1482|BDB1573|-/1/-	osszegzes	1	oroszlánkölykök, átvitt értelemben Júdáról	oroszlánkölykök	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H1482|BDB1573|-/1/-	token	1	oroszlánkölykök, átvitt értelemben Júdáról	oroszlánkölykök	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -303,6 +319,7 @@ H1869|BDB2009|Qal/3/-	osszegzes	Qal 3		tapos, menetel, előmenetel	URESBOL	javul
 H1878|BDB2028|Hothpa'al/-/-	osszegzes	Hothpa'al		meghízott	URESBOL	javulas	Az üres helyett a valódi jelentés (meghízott) áll.	opus:claude-opus-5-5
 H1878|BDB2028|Pi'el/-/-	osszegzes	Pi'el	elvesz, eltakarít a zsíros hamut	kövérré tesz	CSERE	javulas	Az új a Pi'el elsődleges jelentése; a régi a másodlagos, denominatív használatot adta.	opus:claude-opus-5-5
 H1895|BDB2045|Qal/-/-	osszegzes	Qal	de a szöveg valószínűleg romlott		URESRE	javulas	A régi szövegkritikai megjegyzés volt; az üres jobb.	opus:claude-opus-5-5
+H1931|BDB2087|-/1/a	osszegzes	1.a	gondolataik és tetteik láthatatlan szemlélője		URESRE	javulas	a Hós 10:2 „ő” névmásának magyarázata (igehely + egy szó után álló gondolatjel), nem a szakasz jelentése (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
 H1951|BDB2137|Hiph'il/-/-	osszegzes	Hiph'il	utána		URESRE	javulas	A régi „utána” töredék volt; az új üres.	opus:claude-opus-5-5
 H1961|BDB2145|Qal/5/a	kibontott	Qal 5.a	és participium, tartós állapotról vagy helyzetről, olykor, különösen…		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H1961|BDB2145|Qal/5/a	osszegzes	Qal 5.a	és participium, tartós állapotról vagy helyzetről, olykor, különösen…		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
@@ -314,6 +331,13 @@ H1993|BDB2189|Qal/4/-	kibontott	Qal 4	háborgásban van, mozgolódik, városról
 H1993|BDB2189|Qal/4/-	osszegzes	Qal 4	háborgásban van, mozgolódik, városról	háborgásban van, mozgolódik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H1993|BDB2189|Qal/4/-	token	Qal 4	háborgásban van, mozgolódik, városról	háborgásban van, mozgolódik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H1999|BDB2194|fej	fej	fej	nagy vihar hangja, a szélé, amely lángot szít a fában	zivatar	CSERE	javulas	A régi a Jer 11:16 példamondat fordítása („nagy vihar hangja…”), az új a forrás címszójelentése: „zivatar”.	opus:claude-opus-5-5
+H2015|BDB2211|Hithpa'el/-/-	osszegzes	Hithpa'el	visszaható és nem átható		URESRE	javulas	igenem-jellemzés („visszaható és nem átható”), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/a	kibontott	Niph'al 2.a	megfordítják, átadják valakinek, amelyet	megfordítják, átadják valakinek	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/a	osszegzes	Niph'al 2.a	megfordítják, átadják valakinek, amelyet	megfordítják, átadják valakinek	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/a	token	Niph'al 2.a	megfordítják, átadják valakinek, amelyet	megfordítják, átadják valakinek	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/c	kibontott	Niph'al 2.c	megfordítják, megváltoztatják, amelyet	megfordítják, megváltoztatják	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/c	osszegzes	Niph'al 2.c	megfordítják, megváltoztatják, amelyet	megfordítják, megváltoztatják	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2015|BDB2211|Niph'al/2/c	token	Niph'al 2.c	megfordítják, megváltoztatják, amelyet	megfordítják, megváltoztatják	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2077|BDB2278|-/-/-	osszegzes	-/-/-		a közönséges és legősibb áldozat	URESBOL	javulas	Az üres helyett a szócikk meghatározása (a közönséges és legősibb áldozat) áll.	opus:claude-opus-5-5
 H2100|BDB2301|Qal/4/-	kibontott	Qal 4	folyni, a nő folyásáról	folyni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2100|BDB2301|Qal/4/-	osszegzes	Qal 4	folyni, a nő folyásáról	folyni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -333,6 +357,15 @@ H2194|BDB2417|-/1/-	osszegzes	1	felháborodik, haragszik, ellenséges fejedelemr
 H2194|BDB2417|-/1/-	token	1	felháborodik, haragszik, ellenséges fejedelemről	felháborodik, haragszik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2199|BDB2422|Niph'al/-/-	osszegzes	Niph'al		egybehívatik = hadi szolgálatra hívatik	URESBOL_ARANY	javulas	arany: egybehívatik = hadi szolgálatra hívatik (H2199/11)	gepi
 H2199|BDB2422|Qal/1/-	osszegzes	Qal 1		hív, segítségül	URESBOL_ARANY	javulas	arany: hív, segítségül (H2199/4)	gepi
+H2199|BDB2422|Qal/2/b	kibontott	Qal 2.b	más istenekhez, amelyet	más istenekhez	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/b	osszegzes	Qal 2.b	más istenekhez, amelyet	más istenekhez	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/b	token	Qal 2.b	más istenekhez, amelyet	más istenekhez	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/c	kibontott	Qal 2.c	a királyhoz, amelyet	a királyhoz	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/c	osszegzes	Qal 2.c	a királyhoz, amelyet	a királyhoz	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/c	token	Qal 2.c	a királyhoz, amelyet	a királyhoz	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/e	kibontott	Qal 2.e	valaki ellen kiált, amelyet	valaki ellen kiált	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/e	osszegzes	Qal 2.e	valaki ellen kiált, amelyet	valaki ellen kiált	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2199|BDB2422|Qal/2/e	token	Qal 2.e	valaki ellen kiált, amelyet	valaki ellen kiált	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2205|BDB2434|-/2/-	kibontott	2	többnyire főnévként		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H2205|BDB2434|-/2/-	osszegzes	2	többnyire főnévként		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H2205|BDB2434|-/2/-	token	2	többnyire főnévként		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
@@ -340,6 +373,9 @@ H2212|BDB2439|Pu'al/-/-	kibontott	Pu'al	megtisztított, aranyról	megtisztított
 H2212|BDB2439|Pu'al/-/-	osszegzes	Pu'al	megtisztított, aranyról	megtisztított	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2212|BDB2439|Pu'al/-/-	token	Pu'al	megtisztított, aranyról	megtisztított	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2220|BDB2472|-/3/-	osszegzes	3		erők, politikai és katonai	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
+H2224|BDB2450|Qal/1/b	kibontott	Qal 1.b	képletesen, amelyet	képletesen	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2224|BDB2450|Qal/1/b	osszegzes	Qal 1.b	képletesen, amelyet	képletesen	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2224|BDB2450|Qal/1/b	token	Qal 1.b	képletesen, amelyet	képletesen	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2232|BDB2463|Qal/2/f	kibontott	Qal 2.f	olv. valószínűleg		URESRE	javulas	Az „olv. valószínűleg” szövegkritikai utalás eltűnik.	opus:claude-opus-5-5
 H2232|BDB2463|Qal/2/f	osszegzes	Qal 2.f	olv. valószínűleg		URESRE	javulas	A régi „olv. valószínűleg” utalás volt; az új üres.	opus:claude-opus-5-5
 H2232|BDB2463|Qal/2/f	token	Qal 2.f	olv. valószínűleg		URESRE	javulas	Az „olv. valószínűleg” szövegkritikai utalás eltűnik.	opus:claude-opus-5-5
@@ -374,6 +410,9 @@ H2436|BDB2636|-/3/a	token	3.a	külső, a kebelen feküdni, feleségről	külső,
 H2449|BDB2734|Qal/-/-	osszegzes	Qal		bölcs vagy bölccsé lenni, bölcsen cselekedni	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
 H2470|BDB2760|Hithpa'el/-/-	osszegzes	Hithpa'el		megbetegíti magát	URESBOL	javulas	Az üres helyére a valódi jelentés került.	opus:claude-opus-5-5
 H2470|BDB2760|Hoph'al/-/-	osszegzes	Hoph'al		megsebesült	URESBOL	javulas	A régi üres volt; az új a meghatározás (megsebesült).	opus:claude-opus-5-5
+H2471|BDB2779|-/2/c	kibontott	2.c	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2471|BDB2779|-/2/c	osszegzes	2.c	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2471|BDB2779|-/2/c	token	2.c	amelyet		URESRE	javulas	a régi glossza csak a „amelyet” töredék volt; az új üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2490|BDB2777|Po'el/-/-	osszegzes	Po'el	keze átdöfte a menekülő kígyót		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H2490|BDB2784|Hoph'al/-/-	osszegzes	Hoph'al	a daghes elhagyásáról l		URESRE	javulas	A régi a daghesről szóló utalás-töredék volt; eltűnt.	opus:claude-opus-5-5
 H2502|BDB2803|Niph'al/-/-	osszegzes	Niph'al		megszabadulni	URESBOL	javulas	A régi üres volt; az új a Niph'al jelentése.	opus:claude-opus-5-5
@@ -413,12 +452,22 @@ H2729|BDB3101|Qal/2/-	kibontott	Qal 2	remegni, természetfeletti hatás alatt á
 H2729|BDB3101|Qal/2/-	osszegzes	Qal 2	remegni, természetfeletti hatás alatt álló személyekről	remegni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2729|BDB3101|Qal/2/-	token	Qal 2	remegni, természetfeletti hatás alatt álló személyekről	remegni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2734|BDB3107|Niph'al/-/-	osszegzes	Niph'al		haragszik valakire	URESBOL_ARANY	javulas	arany: haragszik valakire (H2734/11)	gepi
+H2814|BDB3217|Hiph'il/3/-	kibontott	Hiph'il 3	kauzatív lecsendesít, elcsitít, amelyet	kauzatív lecsendesít, elcsitít	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2814|BDB3217|Hiph'il/3/-	osszegzes	Hiph'il 3	kauzatív lecsendesít, elcsitít, amelyet	kauzatív lecsendesít, elcsitít	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2814|BDB3217|Hiph'il/3/-	token	Hiph'il 3	kauzatív lecsendesít, elcsitít, amelyet	kauzatív lecsendesít, elcsitít	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2821|BDB3218|Hiph'il/2/-	kibontott	Hiph'il 2	elrejt, eltitkol, amelyet	elrejt, eltitkol	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2821|BDB3218|Hiph'il/2/-	osszegzes	Hiph'il 2	elrejt, eltitkol, amelyet	elrejt, eltitkol	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2821|BDB3218|Hiph'il/2/-	token	Hiph'il 2	elrejt, eltitkol, amelyet	elrejt, eltitkol	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2850|BDB3242|-/2/b	osszegzes	2.b	ahol az asszírok is találkoztak velük I		URESRE	javulas	A régi a próza egy mellékmondat-töredéke volt; az üres jobb.	opus:claude-opus-5-5
 H2859|BDB3257|-/2/-	osszegzes	2		feleség anyja	URESBOL	javulas	Az üres helyére a valódi jelentés („feleség anyja”) került.	opus:claude-opus-5-5
+H2881|BDB3287|Qal/2/-	kibontott	Qal 2	tárgyatlan, belemerül, amelyet	tárgyatlan, belemerül	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2881|BDB3287|Qal/2/-	osszegzes	Qal 2	tárgyatlan, belemerül, amelyet	tárgyatlan, belemerül	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2881|BDB3287|Qal/2/-	token	Qal 2	tárgyatlan, belemerül, amelyet	tárgyatlan, belemerül	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H2883|BDB3291|Qal/-/-	osszegzes	Qal		elsüllyed, lesüllyed	URESBOL	javulas	A régi üres volt; az új a gondolatjel utáni meghatározás.	opus:claude-opus-5-5
 H2889|BDB3303|-/1/-	kibontott	1	szertartásilag tiszta, állatokról	szertartásilag tiszta	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2889|BDB3303|-/1/-	osszegzes	1	szertartásilag tiszta, állatokról	szertartásilag tiszta	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2889|BDB3303|-/1/-	token	1	szertartásilag tiszta, állatokról	szertartásilag tiszta	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
+H2891|BDB3299|Hithpa'el/-/-	osszegzes	Hithpa'el	visszaható		URESRE	javulas	nyelvtani címke („visszaható”, az alaklista-ágból), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
 H2891|BDB3299|Pi'el/-/-	osszegzes	Pi'el	főként P		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (alak_szerkezeti)	gepi
 H2891|BDB3299|Qal/1/-	kibontott	Qal 1	tiszta, azaz	tiszta	ROVIDULES	javulas	A lógó „azaz” lekerült, a jelentés (tiszta) megmaradt.	opus:claude-opus-5-5
 H2891|BDB3299|Qal/1/-	osszegzes	Qal 1	tiszta, azaz	tiszta	ROVIDULES	javulas	A lezáratlan „azaz” elmarad, a jelentés („tiszta”) marad.	opus:claude-opus-5-5
@@ -434,6 +483,9 @@ H2932|BDB3348|-/4/-	osszegzes	4	rituális, emberekről	rituális	ROVIDULES	javul
 H2932|BDB3348|-/4/-	token	4	rituális, emberekről	rituális	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H2943|BDB3360|Qal/-/-	osszegzes	Qal	terheljétek meg állataitokat		URESRE	javulas	A régi versfordítás (1Móz 45:17) volt, nem a szakasz jelentése.	opus:claude-opus-5-5
 H2963|BDB3380|Qal/-/-	osszegzes	Qal		tép, szaggat	URESBOL	javulas	Az üres helyére a szakasz valódi jelentése (tép, szaggat) kerül.	opus:claude-opus-5-5
+H2986|BDB3394|Hoph'al/3/-	kibontott	Hoph'al 3	vezettetik, kísértetik, amelyet	vezettetik, kísértetik	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2986|BDB3394|Hoph'al/3/-	osszegzes	Hoph'al 3	vezettetik, kísértetik, amelyet	vezettetik, kísértetik	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H2986|BDB3394|Hoph'al/3/-	token	Hoph'al 3	vezettetik, kísértetik, amelyet	vezettetik, kísértetik	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H3002|BDB3411|-/2/-	kibontott	2	száraz, a pelyváról	száraz	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H3002|BDB3411|-/2/-	osszegzes	2	száraz, a pelyváról	száraz	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H3002|BDB3411|-/2/-	token	2	száraz, a pelyváról	száraz	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -459,6 +511,9 @@ H3213|BDB3555|Hiph'il/-/-	osszegzes	Hiph'il		üvöltést hallat vagy csap, felü
 H3220|BDB3567|-/3/b	kibontott	3.b	a tenger		URESRE	semleges	A „a tenger” csonka töredék, csak a címszót ismétli; a szakasz jelentését (homok) egyik sem adja.	opus:claude-opus-5-5
 H3220|BDB3567|-/3/b	osszegzes	3.b	a tenger		URESRE	javulas	A régi „a tenger” csonka, a szakasz (a tenger homokja) jelentését nem adta; az üres jobb.	opus:claude-opus-5-5
 H3220|BDB3567|-/3/b	token	3.b	a tenger		URESRE	semleges	A „a tenger” csonka töredék, csak a címszót ismétli; a szakasz jelentését (homok) egyik sem adja.	opus:claude-opus-5-5
+H3225|BDB3570|-/1/b	kibontott	1.b	képesen, a jobb kézről, amelyet	képesen, a jobb kézről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H3225|BDB3570|-/1/b	osszegzes	1.b	képesen, a jobb kézről, amelyet	képesen, a jobb kézről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H3225|BDB3570|-/1/b	token	1.b	képesen, a jobb kézről, amelyet	képesen, a jobb kézről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H3227|BDB3571|fej	fej	fej		jobb kéz, jobbról	URESBOL	javulas	Az üres helyére a forrás jelentése kerül: „jobb kéz, jobbról”.	opus:claude-opus-5-5
 H3243|BDB3585|Hiph'il/-/-	osszegzes	Hiph'il		szoptat, táplál	URESBOL	javulas	A régi üres volt; az új a Hiph'il jelentése.	opus:claude-opus-5-5
 H3243|BDB3585|Qal/-/-	osszegzes	Qal		szop, a csecsemőről az anyja mellén	URESBOL	javulas	Az üres helyére a valódi jelentés („szop”) került, pontos használattal.	opus:claude-opus-5-5
@@ -529,6 +584,9 @@ H3576|BDB3975|Pi'el/2/-	token	Pi'el 2	csalódást okoz, cserbenhagy, isteni kije
 H3581|BDB3990|-/1/a	kibontott	1.a	testi, Sámsonról	testi	ROVIDULES	semleges	a „testi” csonka a „Sámsonról” nélkül is; a régi sem adott teljes meghatározást (DT1211, fő ág)	manual:claude-opus-5-5 (gazda)
 H3581|BDB3990|-/1/a	osszegzes	1.a	testi, Sámsonról	testi	ROVIDULES	semleges	a „testi” csonka a „Sámsonról” nélkül is; a régi sem adott teljes meghatározást (DT1211, fő ág)	manual:claude-opus-5-5 (gazda)
 H3581|BDB3990|-/1/a	token	1.a	testi, Sámsonról	testi	ROVIDULES	semleges	a „testi” csonka a „Sámsonról” nélkül is; a régi sem adott teljes meghatározást (DT1211, fő ág)	manual:claude-opus-5-5 (gazda)
+H3588|BDB3995|-/1/e	kibontott	1.e	úgy látszik, vannak más esetek is, amelyekben	úgy látszik, vannak más esetek	ROVIDULES	semleges	a záró „amelyekben” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H3588|BDB3995|-/1/e	osszegzes	1.e	úgy látszik, vannak más esetek is, amelyekben	úgy látszik, vannak más esetek	ROVIDULES	semleges	a záró „amelyekben” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H3588|BDB3995|-/1/e	token	1.e	úgy látszik, vannak más esetek is, amelyekben	úgy látszik, vannak más esetek	ROVIDULES	semleges	a záró „amelyekben” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H3615|BDB4019|Qal/1/a	kibontott	Qal 1.a	teljesnek, véget érőnek lenni, időszakról	teljesnek, véget érőnek lenni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H3615|BDB4019|Qal/1/a	osszegzes	Qal 1.a	teljesnek, véget érőnek lenni, időszakról	teljesnek, véget érőnek lenni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H3615|BDB4019|Qal/1/a	token	Qal 1.a	teljesnek, véget érőnek lenni, időszakról	teljesnek, véget érőnek lenni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -613,6 +671,9 @@ H4383|BDB4227|-/2/d	token	2.d		a szív botránykője, azaz lelkifurdalás oka	UR
 H4390|BDB9658|Hithpe'el/-/-	osszegzes	Hithpe'el	megtelt haraggal		URESRE	javulas	A régi versfordítás volt; az új üres.	opus:claude-opus-5-5
 H4427|BDB4672|Hiph'il/-/-	osszegzes	Hiph'il		királlyá vagy királynővé tenni, uralkodóvá tenni	URESBOL_ARANY	javulas	arany: királlyá vagy királynővé tenni, uralkodóvá tenni (H4427/4)	gepi
 H4448|BDB4693|Pi'el/-/-	osszegzes	Pi'el		mond	URESBOL	javulas	Az üres helyett a valódi jelentés (mond) áll.	opus:claude-opus-5-5
+H4480||-/6/c	kibontott	6.c	néha költészetben az a gondolat, amelytől	néha költészetben az a gondolat	ROVIDULES	semleges	a záró „amelytől” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H4480||-/6/c	osszegzes	6.c	néha költészetben az a gondolat, amelytől	néha költészetben az a gondolat	ROVIDULES	semleges	a záró „amelytől” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H4480||-/6/c	token	6.c	néha költészetben az a gondolat, amelytől	néha költészetben az a gondolat	ROVIDULES	semleges	a záró „amelytől” elmarad, a maradék továbbra sem meghatározás (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H4487|BDB4710|Niph'al/1/-	kibontott	Niph'al 1	megszámláltatik, számba vétetik, utódokról	megszámláltatik, számba vétetik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H4487|BDB4710|Niph'al/1/-	osszegzes	Niph'al 1	megszámláltatik, számba vétetik, utódokról	megszámláltatik, számba vétetik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H4487|BDB4710|Niph'al/1/-	token	Niph'al 1	megszámláltatik, számba vétetik, utódokról	megszámláltatik, számba vétetik	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -670,7 +731,13 @@ H4984|BDB5385|Qal/2/g	token	Qal 2.g	termést hoz, fáról	termést hoz	ROVIDULES
 H5000|BDB4913|-/1/-	kibontott	1	kellemes, szép, nőről	kellemes, szép	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H5000|BDB4913|-/1/-	osszegzes	1	kellemes, szép, nőről	kellemes, szép	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H5000|BDB4913|-/1/-	token	1	kellemes, szép, nőről	kellemes, szép	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
+H5027|BDB4942|Hiph'il/1/a	kibontott	Hiph'il 1.a	emberi alany, amelyet	emberi alany	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5027|BDB4942|Hiph'il/1/a	osszegzes	Hiph'il 1.a	emberi alany, amelyet	emberi alany	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5027|BDB4942|Hiph'il/1/a	token	Hiph'il 1.a	emberi alany, amelyet	emberi alany	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H5027|BDB4942|Pi'el/-/-	osszegzes	Pi'el		néz (szó szerint)	URESBOL_ARANY	javulas	arany: néz (szó szerint) (H5027/3)	gepi
+H5031|BDB4931|-/1/b	kibontott	1.b	a későbbi típusból, akit	a későbbi típusból	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, akit”) elmarad, a leírás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5031|BDB4931|-/1/b	osszegzes	1.b	a későbbi típusból, akit	a későbbi típusból	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, akit”) elmarad, a leírás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5031|BDB4931|-/1/b	token	1.b	a későbbi típusból, akit	a későbbi típusból	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, akit”) elmarad, a leírás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H5045|BDB4961|-/1/-	kibontott	1	déli vidék, azaz	déli vidék	ROVIDULES	javulas	A szó végi „azaz” töredék eltűnik; a jelentés megmarad.	opus:claude-opus-5-5
 H5045|BDB4961|-/1/-	osszegzes	1	déli vidék, azaz	déli vidék	ROVIDULES	javulas	A lógó „azaz” lekerült, a jelentés (déli vidék) megmaradt.	opus:claude-opus-5-5
 H5045|BDB4961|-/1/-	token	1	déli vidék, azaz	déli vidék	ROVIDULES	javulas	A záró „azaz” töredék eltűnik, a jelentés megmarad.	opus:claude-opus-5-5
@@ -682,6 +749,7 @@ H5065|BDB4982|Qal/3/-	osszegzes	Qal 3		hajcsár, munkafelügyelő	URESBOL	javula
 H5066|BDB4983|Niph'al/-/-	osszegzes	Niph'al	közelhúzódik =	közelhúzódik	ROVIDULES	javulas	A lezáratlan „=” elmarad, a jelentés marad.	opus:claude-opus-5-5
 H5066|BDB4983|Qal/-/-	osszegzes	Qal		közel húzódik vagy közel jön	URESBOL_ARANY	javulas	arany: közel húzódik vagy közel jön (H5066/3)	gepi
 H5068|BDB4985|Qal/-/-	osszegzes	Qal	akinek szíve ösztönözte		URESRE	javulas	Versfordítás („akinek szíve ösztönözte”) tűnik el.	opus:claude-opus-5-5
+H5080|BDB5001|Qal/-/-	osszegzes	Qal	tárgyas		URESRE	javulas	nyelvtani címke („tárgyas”), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
 H5082|BDB4989|-/2/-	osszegzes	2		nemes dolgok	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
 H5087|BDB5006|Qal/-/-	osszegzes	Qal		fogadalmat tesz	URESBOL	javulas	Az üres helyett a valódi jelentés (fogadalmat tesz) áll.	opus:claude-opus-5-5
 H5098|BDB5019|Qal/1/-	kibontott	Qal 1	morog, az oroszlánról	morog	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -707,6 +775,9 @@ H5157|BDB5109|Hithpa'el/-/-	osszegzes	Hithpa'el		földet (tárgyeset) magáénak
 H5158|BDB5112|-/1/-	kibontott	1	patak, szűk medrében rohanó vízről	patak	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H5158|BDB5112|-/1/-	osszegzes	1	patak, szűk medrében rohanó vízről	patak	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H5158|BDB5112|-/1/-	token	1	patak, szűk medrében rohanó vízről	patak	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
+H5159|BDB5108|-/1/a	kibontott	1.a	Kánaánban, amelyet	Kánaánban	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5159|BDB5108|-/1/a	osszegzes	1.a	Kánaánban, amelyet	Kánaánban	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5159|BDB5108|-/1/a	token	1.a	Kánaánban, amelyet	Kánaánban	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H5162|BDB5116|Pi'el/-/-	osszegzes	Pi'el		megvigasztal, megnyugtat	URESBOL_ARANY	javulas	arany: megvigasztal, megnyugtat (H5162/7)	gepi
 H5181|BDB5149|Niph'al/-/-	osszegzes	Niph'al		behatol	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
 H5181|BDB5149|Pi'el/-/-	osszegzes	Pi'el		lemenni késztet = lenyom	URESBOL	javulas	Az üres helyett a valódi jelentés (lemenni késztet, lenyom) áll.	opus:claude-opus-5-5
@@ -740,6 +811,12 @@ H5307|BDB5297|Qal/7/-	token	Qal 7	fekszik, a midjániakról	fekszik	ROVIDULES	ja
 H5307|BDB9713|Pe'al/3/-	kibontott	Pe'al 3	neked jut, hogy add	neked jut	ROVIDULES	javulas	A versbeli „hogy add” elmarad, a jelentés („neked jut”) marad.	opus:claude-opus-5-5
 H5307|BDB9713|Pe'al/3/-	osszegzes	Pe'al 3	neked jut, hogy add	neked jut	ROVIDULES	javulas	A versből maradt „hogy add” eltűnt; a „jut (valakinek)” jelentés tisztábban áll.	opus:claude-opus-5-5
 H5307|BDB9713|Pe'al/3/-	token	Pe'al 3	neked jut, hogy add	neked jut	ROVIDULES	javulas	A versmondat „hogy add” része lekopik; a „neked jut” közelebb áll a szakasz jelentéséhez.	opus:claude-opus-5-5
+H5315|BDB5310|-/1/b	kibontott	1.b	mind a belső		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5315|BDB5310|-/1/b	osszegzes	1.b	mind a belső		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5315|BDB5310|-/1/b	token	1.b	mind a belső		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5315|BDB5310|-/1/d	kibontott	1.d	gyakran kívánják, hogy		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5315|BDB5310|-/1/d	osszegzes	1.d	gyakran kívánják, hogy		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5315|BDB5310|-/1/d	token	1.d	gyakran kívánják, hogy		URESRE	javulas	a héber szónál vágott csonka mondat („mind a belső”, „gyakran kívánják, hogy”) nem meghatározás: üres (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H5324|BDB5316|Niph'al/3/-	osszegzes	Niph'al 3		helyettes, prefektus	URESBOL	javulas	A régi üres volt; az új a főnévi jelentés.	opus:claude-opus-5-5
 H5337|BDB5336|Hithpa'el/-/-	kibontott	Hithpa'el	és levetették ékszereiket		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H5337|BDB5336|Hithpa'el/-/-	osszegzes	Hithpa'el	és levetették ékszereiket		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
@@ -763,11 +840,15 @@ H5437|BDB5475|Hiph'il/2/c	osszegzes	Hiph'il 2.c	talán körülzár		URESRE_NEMHI
 H5437|BDB5475|Hiph'il/2/c	token	Hiph'il 2.c	talán körülzár		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H5440|BDB5481|Pu'al/-/-	osszegzes	Pu'al	összefonódnak	összefonódnak (gabalyodott tömegben)	HOSSZABBODAS	javulas	Az új zárójeles árnyalata (gabalyodott tömegben) a jelentést pontosítja.	opus:claude-opus-5-5
 H5445|BDB5485|Qal/-/-	osszegzes	Qal		terhet hord	URESBOL	javulas	Az üres helyett a valódi jelentés (terhet hord) áll.	opus:claude-opus-5-5
+H5459|BDB5496|-/1/-	kibontott	1	becses tulajdon, különleges kincs, amelyet	becses tulajdon, különleges kincs	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5459|BDB5496|-/1/-	osszegzes	1	becses tulajdon, különleges kincs, amelyet	becses tulajdon, különleges kincs	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H5459|BDB5496|-/1/-	token	1	becses tulajdon, különleges kincs, amelyet	becses tulajdon, különleges kincs	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H5462|BDB9733|Pe'al/-/-	osszegzes	Pe'al	bezárta az oroszlánok száját		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H5502|BDB5554|Qal/-/-	osszegzes	Qal	leterítő eső	leterítő eső (a gabonát lever)	HOSSZABBODAS	javulas	A zárójeles magyarázat a jelentést pontosítja (a gabonát leverő eső).	opus:claude-opus-5-5
 H5502|BDB5555|Qal/-/-	osszegzes	Qal	hely		URESRE	javulas	A régi „hely” töredék volt; az új üres.	opus:claude-opus-5-5
 H5502|BDB5555|Qal/2/-	osszegzes	Qal 2		kereskedő, árus	URESBOL	javulas	Az üres helyett a participium jelentése (kereskedő, árus) áll.	opus:claude-opus-5-5
 H5532|BDB5590|Hiph'il/-/-	osszegzes	Hiph'il		szokott, hozzászokott, szigorúan szokást vagy megszokást mutat	URESBOL	javulas	A régi üres volt; az új a Hiph'il jelentése.	opus:claude-opus-5-5
+H5564|BDB5631|Niph'al/-/-	osszegzes	Niph'al	visszaható		URESRE	javulas	nyelvtani címke („visszaható”), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
 H5608|BDB5695|Niph'al/-/-	osszegzes	Niph'al		megszámláltatik, számba vétetik	URESBOL_ARANY	javulas	arany: megszámláltatik, számba vétetik (H5608/7)	gepi
 H5636|BDB5718|fej	fej	fej	nincs egyértelműen azonosítva	sivatagi növény, szembeállítva ezzel	CSERE	javulas	A régi megjegyzés („nincs egyértelműen azonosítva”), az új a jelentés: „sivatagi növény” (a „szembeállítva ezzel” lógó farokkal).	opus:claude-opus-5-5
 H5641|BDB5723|Hithpa'el/-/-	osszegzes	Hithpa'el	gondosan elrejtőzik, Dávid menedékéről a zífiaknál	gondosan elrejtőzik	ROVIDULES	javulas	Az egy igehelyre szóló Dávid-megjegyzés lekerült, a jelentés megmaradt.	opus:claude-opus-5-5
@@ -831,6 +912,9 @@ H6085|BDB6263|-/1/-	osszegzes	1		hettita	URESBOL	javulas	A régi üres volt; az 
 H6106|BDB6294|-/1/b	osszegzes	1.b		test	URESBOL	javulas	Az üres helyett az alpont jelentése (test) áll.	opus:claude-opus-5-5
 H6106|BDB6294|-/1/d	osszegzes	1.d		egész lényünk	URESBOL	javulas	A régi üres volt; az új a szakasz jelentése.	opus:claude-opus-5-5
 H6106|BDB6294|-/3/-	osszegzes	3		lényeg, maga	URESBOL_ARANY	javulas	arany: lényeg, maga (H6106/11)	gepi
+H6116|BDB6305|-/1/-	kibontott	1	szent gyülekezet, amelyet	szent gyülekezet	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H6116|BDB6305|-/1/-	osszegzes	1	szent gyülekezet, amelyet	szent gyülekezet	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H6116|BDB6305|-/1/-	token	1	szent gyülekezet, amelyet	szent gyülekezet	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H6188|BDB6389|Niph'al/-/-	osszegzes	Niph'al		számítsd magad körülmetéletlennek	URESBOL	javulas	Az üres helyére a szakasz jelentése került (körülmetéletlennek számít).	opus:claude-opus-5-5
 H6237|BDB6443|Pi'el/-/-	osszegzes	Pi'el		tizedét adja	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
 H6309|BDB6535|fej	fej	fej	ismeretlen)	háj	CSERE	javulas	A régi zaj („ismeretlen)” az etimológiából), az új a jelentés: „háj”.	opus:claude-opus-5-5
@@ -914,6 +998,9 @@ H6956|BDB7340|fej	fej	fej	összesen 8-szor	az előbbi népéről, névelővel	CS
 H6965|BDB7361|Hiph'il/6/g	kibontott	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H6965|BDB7361|Hiph'il/6/g	osszegzes	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
 H6965|BDB7361|Hiph'il/6/g	token	Hiph'il 6.g	hogy a halott nevét fenntartsa az örökségén		URESRE_NEMHIBA	javulas	az egység minden sora nem-hiba ítéletű (kontextusfuggo)	gepi
+H6965|BDB7361|Qal/1/c	kibontott	Qal 1.c	a medvéről, amely	a medvéről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H6965|BDB7361|Qal/1/c	osszegzes	Qal 1.c	a medvéről, amely	a medvéről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H6965|BDB7361|Qal/1/c	token	Qal 1.c	a medvéről, amely	a medvéről	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H6965|BDB7361|Qal/7/b	kibontott	Qal 7.b	megszilárdulni, megerősíttetni, királyságról	megszilárdulni, megerősíttetni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H6965|BDB7361|Qal/7/b	osszegzes	Qal 7.b	megszilárdulni, megerősíttetni, királyságról	megszilárdulni, megerősíttetni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H6965|BDB7361|Qal/7/b	token	Qal 7.b	megszilárdulni, megerősíttetni, királyságról	megszilárdulni, megerősíttetni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -921,6 +1008,9 @@ H6965|BDB9856|Hoph'al/-/-	osszegzes	Hoph'al		állíttatni	URESBOL_ARANY	javulas	
 H6976|BDB7383|-/2/-	kibontott	2		pap	URESBOL	javulas	A régi üres volt; az új a szakasz megjelölése (pap).	opus:claude-opus-5-5
 H6976|BDB7383|-/2/-	osszegzes	2		pap	URESBOL	javulas	Az üres helyett a személy azonosítása (pap) áll.	opus:claude-opus-5-5
 H6976|BDB7383|-/2/-	token	2		pap	URESBOL	javulas	A régi üres volt; az új a személy azonosítása („pap”).	opus:claude-opus-5-5
+H7069|BDB7480|Qal/1/c	kibontott	Qal 1.c	Éváról, aki	Éváról	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H7069|BDB7480|Qal/1/c	osszegzes	Qal 1.c	Éváról, aki	Éváról	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H7069|BDB7480|Qal/1/c	token	Qal 1.c	Éváról, aki	Éváról	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H7092|BDB7515|Qal/-/-	osszegzes	Qal		bezárja a kezét	URESBOL	javulas	A régi üres volt; az új a Qal jelentése.	opus:claude-opus-5-5
 H7114|BDB7544|Qal/-/-	osszegzes	Qal	rövidnek lenni, az ágyról	rövidnek lenni	ROVIDULES	javulas	Az „ágyról” felsorolás első alanya, egyedül szűkít; a jelentés (rövidnek lenni) megmarad.	opus:claude-opus-5-5
 H7114|BDB7547|Qal/-/-	osszegzes	Qal	aratni, a termés tárgyesetével	aratni	ROVIDULES	javulas	A tárgyeset-megjegyzés eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
@@ -991,6 +1081,8 @@ H7494|BDB8040|-/3/-	kibontott	3	rázkódás, remegés, a futásra kész lóról	
 H7494|BDB8040|-/3/-	osszegzes	3	rázkódás, remegés, a futásra kész lóról	rázkódás, remegés	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H7494|BDB8040|-/3/-	token	3	rázkódás, remegés, a futásra kész lóról	rázkódás, remegés	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H7495|BDB8041|Pi'el/-/-	osszegzes	Pi'el	meggyógyíttat, gyógyít, rendszerint emberi alany	meggyógyíttat, gyógyít	ROVIDULES	javulas	A „rendszerint emberi alany” nyelvtani zaj eltűnt, a jelentés megmaradt.	opus:claude-opus-5-5
+H7503|BDB8056|Hiph'il/-/-	osszegzes	Hiph'il	műveltető		URESRE	javulas	nyelvtani címke („műveltető”, az alaklista-ágból), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
+H7503|BDB8056|Pi'el/-/-	osszegzes	Pi'el	műveltető		URESRE	javulas	nyelvtani címke („műveltető”), nem jelentés (gondolatjel_nem_jelentes, F241-D20)	manual:claude-opus-5-5 (gazda)
 H7521|BDB8074|Niph'al/1/-	kibontott	Niph'al 1	a Qal 2 szenvedő alakja, elfogadtatni, áldozatokról	a Qal 2 szenvedő alakja, elfogadtatni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H7521|BDB8074|Niph'al/1/-	osszegzes	Niph'al 1	a Qal 2 szenvedő alakja, elfogadtatni, áldozatokról	a Qal 2 szenvedő alakja, elfogadtatni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
 H7521|BDB8074|Niph'al/1/-	token	Niph'al 1	a Qal 2 szenvedő alakja, elfogadtatni, áldozatokról	a Qal 2 szenvedő alakja, elfogadtatni	ROVIDULES	javulas	a felsorolás első, egyedül félrevezető „-ról/-ről” alanya elmarad, a meghatározás marad (DT1211, a fő ágon őrrel; F241-D20)	manual:claude-opus-5-5 (gazda)
@@ -1066,6 +1158,9 @@ H8257|BDB9014|Niph'al/-/-	osszegzes	Niph'al		a földről, süllyed	URESBOL	javul
 H8327|BDB9059|Pu'al/-/-	osszegzes	Pu'al	kigyökereztessenek	kigyökereztessenek (a terméstől)	HOSSZABBODAS	javulas	Az egyetlen előfordulás alanyát (a termés) adja; a jelentés megmaradt.	opus:claude-opus-5-5
 H8354|BDB9072|Qal/1/a	osszegzes	Qal 1.a		inni vizet, bort stb	URESBOL_ARANY	javulas	arany: inni vizet, bort stb. (H8354/4)	gepi
 H8355|BDB9990|Pe'al/-/-	osszegzes	Pe'al		iszik	URESBOL	javulas	A régi üres volt; az új a törzs jelentése.	opus:claude-opus-5-5
+H8416|BDB2178|-/1/-	kibontott	1	dicséret, imádat, hálaadás, amelyet	dicséret, imádat, hálaadás	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H8416|BDB2178|-/1/-	osszegzes	1	dicséret, imádat, hálaadás, amelyet	dicséret, imádat, hálaadás	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
+H8416|BDB2178|-/1/-	token	1	dicséret, imádat, hálaadás, amelyet	dicséret, imádat, hálaadás	ROVIDULES	javulas	a héber szónál vágott mondat záró vonatkozó névmása („…, amelyet”) elmarad, a meghatározás marad (K57 ANTROP-001, F241)	manual:claude-opus-5-5 (gazda)
 H8427|BDB9121|Hiph'il/-/-	kibontott	Hiph'il	jelet tenni valamire	jelet tenni	ROVIDULES	semleges	A „valamire” lekerülése érdemben nem változtat; a jelentés (jelet tenni) mindkettőben ott van.	opus:claude-opus-5-5
 H8427|BDB9121|Hiph'il/-/-	osszegzes	Hiph'il	jelet tenni valamire	jelet tenni	ROVIDULES	javulas	A versbeli „valamire” vonzat elmarad, a jelentés marad.	opus:claude-opus-5-5
 H8427|BDB9121|Hiph'il/-/-	token	Hiph'il	jelet tenni valamire	jelet tenni	ROVIDULES	semleges	A „valamire” lekopása nem visz el és nem ad jelentést; a jelentés (jelet tenni) mindkettőben azonos.	opus:claude-opus-5-5

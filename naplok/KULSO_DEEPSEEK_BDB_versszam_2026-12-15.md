@@ -1,0 +1,288 @@
+# KÜLSŐ VÉLEMÉNY (DeepSeek Pro, csak olvasó) | modell=deepseek-v4-pro | ts=2026-12-16T09:23:56+01:00
+
+## Számok
+- Kigyűjtött igehely-hivatkozás: **166523** (linkelt 164 193 + link nélküli, könyvnévvel 2 229 + könyvnév nélkül 147)
+- Érvénytelen jelölt (dedupált, javaslattal): **1028**
+  - ebből `uj_jelolt`: 848, `mar_kezelt`: 180
+  - bizonyosság szerint: `biztos` 315, `valószínű` 462, `nem eldönthető` 251
+  - a Sefaria-horgonnyal eldöntött (a nyomtatott BDB szomszédos hivatkozásai közt): **67**
+  - a KJV-tanúval eldöntött: **34**
+  - a Sefaria-tanú (`illesztes = nincs`) szerint a nyomtatott BDB-ben nem áll, tehát sajtóhiba: **525**
+  - ebből nem igazolt számozásgyanú (a hely csak az egyik számozásban létezik, de sem a Sefaria-tábla, sem a KJV↔MT lista nem igazolja): **2**
+- Igazolt `szamozasi_elteres` (a nyomtatott BDB-ben benne van / a KJV↔MT lista igazolja; nem jelölt, tájékoztató): **1290**
+
+## A Zsolt 13:8 (H5315) próbaeset
+- `forras_hivatkozas`: Psalm 13:8 | `hiba_tipus`: vers_nem_letezik | `max`: Zsolt 13 max. vers: 6 (KJV) / 6 (TAHOT)
+- `javaslat`: Zsolt 13:3; Péld 13:8; Zsolt 143:8 | `tanu`: TAHOT: H5315 a Zsolt 13:3-ban; Sefaria: nincs (s. 497) | `bizonyossag`: biztos | `allapot`: uj_jelolt
+- Megerősítés: a KJV-ben a „soul” (H5315) a Psa 13:2-ben, a TAHOT/Károli számozásban (a zsoltárcím az 1. vers) a Zsolt 13:3-ban áll; a 13. zsoltárnak 6 verse van, a 8. vers nem létezik.
+
+## Módszer röviden
+- A DictBDB.json minden szócikkéből (`top` + `def`) egy master reguláris kifejezéssel kinyertem a hivatkozásokat három alakban: (1) linkelt `<a href='bible://…'>`, (2) link nélküli könyvnévvel (pl. „Psalm 13:8”), (3) link nélküli, könyvnév nélküli (pl. „34:10”, az előző könyvre vonatkozik).
+- A fejezet- és versszám érvényességét két számozás ellen méri: az angol/KJV (KJV_teljes_szoveg.tsv) és a héber/Károli (TAHOT_kivonat.tsv, a Konyv_normalizalo_tabla.tsv-n át STEPBible-kódra képezve). Érvénytelen = egyik számozásban sem létezik a fejezet vagy a vers.
+- A számozási eltérés és a sajtóhiba elkülönítésére a nyomtatott BDB független tanúját használom: `adat/bdb_jp_sefaria.tsv` (`illesztes`). Amelyik vers a Sefaria-szócikkben benne van (`pontos`/`pontos+hom`), az `szamozasi_elteres` (nem sajtóhiba); amelyik nincs benne (`nincs`/`nincs+hom`), az sajtóhiba, és a helyes vers a Sefaria-szócikk azonos pontján (`sorszam`) keresendő. Amelyik vers a Sefaria-táblában sem áll, ott a KJV↔MT versmegfeleltető listák (`konkordancia/LXX_versificacios_terkep.tsv`, `konkordancia/Karoli_versmegfeleltetes.tsv`) döntenek.
+- A javaslatot a TAHOT Strong-szám→vers tanúja adja: a szócikk Strong-számának előfordulásai közül a „közeli” verseket rangsorolom (számjegy-felcserélés, egy számjegy eltérése, fejezet/vers felcserélése, szomszédos fejezet/vers, másik könyv azonos számokkal).
+- Már kezelt: `adat/bdb_igehely_javitas.tsv` (fejezetszám-hibák) sorait `(strong, könyv, fejezet, vers)` kulccsal vetem össze; `adat/szotar_hu_javitas.tsv` BDB-sorainak ch:v előfordulásait közelítőleg jelölöm. `adat/bdb_forras_javitas.tsv` héber betűhibákat (pe_mem) javít, igehely-versszámra nem vonatkozik.
+
+## Amit nem tudtam eldönteni / korlátok
+- H1 Esth 11:32 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 11:29; 1Kir 11:33; Ézs 37:12
+- H175 1 Chronicles 5:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:54; 1Krón 6:49; 1Krón 6:57
+- H251 Joel 7:10 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 7:10; Zak 7:10; Zak 7:9
+- H302 2 Samuel 21:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 17:23; 2Sám 23:34; 2Sám 17:6
+- H352 Ezekiel 45:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 45:23; Ez 45:24; Ez 46:5
+- H352 Ezekiel 45:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 45:23; Ez 45:24; Ez 46:5
+- H411 Deut 93:3 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 26:3; 1Móz 19:25; 3Móz 18:27
+- H413 1 Samuel 29:19 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 29:9; 1Sám 29:11; Jer 29:19
+- H595 Gen 81:48 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 2:20; Zsolt 22:7; 2Móz 34:10
+- H834 Ruth 2:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ruth 2:21; Ruth 2:2; Ruth 2:19
+- H834 Leviticus 4:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 4:31; 3Móz 4:33; 3Móz 4:3
+- H834 Eccl 8:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Préd 8:11; Préd 8:13; Préd 8:12
+- H1032 3:24 [Josh 3:24] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:68; Józs 16:3; Józs 18:13
+- H1116 1 Kings 13:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 13:33; 1Kir 13:32; 1Kir 12:31
+- H1129 Deuteronomy 20:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 5Móz 20:20; 5Móz 20:5; 2Móz 20:25
+- H1137 Ezra 5:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Neh 3:17; Neh 10:13; Ezsd 8:10
+- H1167 Jeremiah 28:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 9:18; Dán 8:20; Préd 12:13
+- H1242 Daniel 12:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Krón 31:3; Zsolt 59:17; 2Móz 16:20
+- H1245 Ezekiel 8:22 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ezsd 8:22; Zak 8:22; Zak 8:21
+- H1359 1 Chronicles 20:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 21:19; 2Sám 21:18
+- H1366 Ezekiel 8:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 15:13; Józs 15:9; Józs 19:25
+- H1382 1 Kings 5:32 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Józs 13:5; 1Kir 5:18
+- H1543 2 Chronicles 4:41 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 1:15; Józs 15:19; 1Kir 7:41
+- H1697 19:13 [2Chr 19:13] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Krón 19:11; 2Krón 19:3; 5Móz 19:15
+- H1732 2Sam 72:20 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 12:20; 2Sám 7:20; Zsolt 72:20
+- H1732 2Sam 132:1132 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 20:39; 2Sám 11:7; 1Krón 19:2
+- H1755 Daniel 3:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 30:31; Bír 3:2; Zsolt 145:4
+- H1818 Psalm 94:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 12:7; 1Sám 25:26; Ez 33:8
+- H1888 Psalm 5:13 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Dán 2:43; Dán 3:25
+- H1908 Genesis 36:51 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 11:19; 1Kir 11:25; 1Móz 36:36
+- H1931 1Chron 93:2 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 19:37; Jer 5:12; Ézs 3:19
+- H1931 1Chron 94:2 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 19:37; Jer 5:12; Ézs 3:19
+- H1931 Hosea 11:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Péld 11:28; 1Kir 11:28; 3Móz 11:26
+- H1931 Hos 22:9 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Krón 22:9; 2Móz 22:9; 1Krón 22:9
+- H1931 Hos 24:12 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 5Móz 24:12; 2Kir 24:12; Péld 24:12
+- H1932 Ezra 6:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Dán 6:26; Ezsd 5:8; Dán 2:44
+- H1964 1889:25 [2Kin 1889:25] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 11:4; 2Krón 26:16; Zsolt 79:1
+- H1969 Ezekiel 45:46 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 46:5; Ez 46:11; Ez 46:14
+- H1984 Proverbs 31:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Péld 31:31; Péld 31:28; Péld 31:30
+- H1988 Joshua 8:36 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 18:3; 1Sám 10:22; 1Móz 16:13
+- H1988 Joshua 8:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 18:3; 1Sám 10:22; 1Móz 16:13
+- H2063 113:22 [Jer 113:22] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 34:22; Jer 32:22; 1Móz 39:9
+- H2063 113:15 [Jer 113:15] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 32:15; Jer 26:15; Jer 19:15
+- H2063 1 Samuel 21:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 20:3; 1Sám 20:2; 1Sám 22:15
+- H2063 5:17 [2Chr 5:17] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 5:20; 2Krón 6:34; Neh 5:16
+- H2063 Psalm 48:15 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 48:16; Zsolt 49:2; 1Móz 39:9
+- H2063 Esth 25:12 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 25:11; Jer 25:15; 3Móz 25:13
+- H2091 1 Chronicles 28:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 28:27; 1Krón 29:4; 1Krón 29:3
+- H2102 Exodus 18:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Neh 9:16; 5Móz 1:43; 2Móz 21:14
+- H2204 1 Samuel 19:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 19:32; 1Móz 19:31; Józs 23:1
+- H2233 Leviticus 20:34 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 20:4; 3Móz 20:3; 3Móz 21:21
+- H2319 Deuteronomy 20:22 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 6:7; Jer 31:22; Ézs 48:6
+- H2346 Isaiah 20:10 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 60:10; Ézs 22:10; 1Sám 31:12
+- H2362 Job 2:598 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 47:18; Ez 47:16
+- H2406 1 Chronicles 20:21 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 21:20; 1Krón 21:23; Zsolt 147:14
+- H2416 Job 38:39 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 39:18; Jób 37:7; Jób 39:1
+- H2461 Cant 8:83 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 16:14; Én 4:11; 5Móz 14:21
+- H2506 1 Kings 21:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 17:14; Józs 14:4; 2Sám 20:1
+- H2664 1:26 [2Chr 1:26] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 20:38; 1Sám 23:23; 2Krón 35:22
+- H2719 Ezekiel 35:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:26; Ez 33:26; Józs 24:12
+- H2851 Ezekiel 26:30 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H2851 Ezekiel 26:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H2851 Ezekiel 26:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H2851 Ezekiel 26:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H2851 Ezekiel 26:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H2851 Ezekiel 26:32 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 32:27; Ez 32:24; Ez 32:30
+- H3027 Ezra 4:32 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 4:33; Ezsd 3:10; 3Móz 4:33
+- H3051 Ezra 5:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 6:22; Ruth 3:15; 1Móz 47:16
+- H3063 Joel 4:30 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jóel 3:20; Jóel 3:6; Jóel 3:1
+- H3117 Genesis 1:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 1:31; 1Móz 1:23; 1Móz 1:13
+- H3371 Isa 3:703 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 14:7; Józs 15:38
+- H3378 Judges 21:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 9:16; Bír 9:28; Bír 9:57
+- H3478 1Ki 24:7 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 4:7; 1Kir 14:7; 1Kir 20:7
+- H3478 1Ki 24:10 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 22:10; 1Kir 14:10; 2Móz 24:10
+- H3605 1Chron 119:21 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 28:21; 1Krón 12:21; 1Krón 29:21
+- H3672 1 Kings 11:67 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 34:11; Józs 19:35; 1Kir 15:20
+- H3691 Nehemiah 1:54 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zak 7:1; Neh 1:1
+- H3722 Leviticus 5:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 5:6; 3Móz 5:16; 3Móz 4:26
+- H3772 21 (szamozasi_elteres (nem igazolt számozásgyanú)) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H3819 Hosea 2:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 1:6; Hós 1:8
+- H3836 Joel 1:35 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 13:39; Zak 6:3; 3Móz 13:42
+- H3885 Numbers 17:20 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 16:11; 4Móz 16:41; Bír 18:2
+- H3896 2Sam 31:2 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 15:14; Bír 15:9; Bír 15:19
+- H3926 38:40 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 39:2; Jób 39:37; Jób 27:14
+- H3940 Nahum 2:15 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Náh 2:4; Bír 7:16; Jób 41:19
+- H3947 Genesis 16:21 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 14:21; 1Móz 6:21; 1Sám 16:23
+- H3967 000 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 24:9; 2Sám 24:3; 2Sám 23:8
+- H4046 Numbers 25:19 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 25:9; 4Móz 25:18; 4Móz 26:1
+- H4100 Job 13:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 13:24; Jób 13:23; 2Sám 13:26
+- H4148 Ezekiel 8:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 5:3; Péld 16:22; Zsolt 50:17
+- H4347 Joshua 11:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 11:33; Bír 11:33; Józs 10:20
+- H4480 2Sam 74:11 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 4:11; 2Sám 7:11; 2Sám 10:11
+- H4480 Leviticus 5:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 5:4; 3Móz 5:2; 3Móz 8:24
+- H4480 18:431 [Song 18:431] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 39:9; 2Kir 4:39; Ézs 59:9
+- H4480 3:227 [Song 3:227] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Én 4:15; Én 2:9; Én 4:2
+- H4480 Ecclesiastes 4:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 4:17; Józs 4:17; Én 4:15
+- H4480 1 Samuel 21:31 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 20:6; 1Sám 20:37; 1Sám 20:22
+- H4481 Daniel 6:30 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Dán 6:20; Dán 6:10; Dán 6:27
+- H4570 Proverbs 5:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Péld 5:6; Péld 5:21; Péld 4:26
+- H4616 Deuteronomy 6:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 5Móz 6:2; 5Móz 6:23; 5Móz 6:18
+- H4627 Job 17:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4627 Job 17:19 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4627 Job 17:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4627 Job 17:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4627 Job 17:34 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4627 Job 17:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 27:27; Ez 27:33; Ez 27:17
+- H4686 1Chron 79:2 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 39:31; 1Krón 11:16; Zsolt 71:3
+- H4731 Ezekiel 21:36 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 30:41; 1Móz 30:38; 2Móz 12:11
+- H4750 Jeremiah 6:70 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 10:5; Ézs 1:8
+- H4803 Ezra 9:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 7:45; Ézs 18:2; Ez 21:11
+- H4803 Ezra 9:20 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 7:45; Ézs 18:2; Ez 21:11
+- H4803 Isaiah 18:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 18:2; Ézs 18:7; 1Kir 7:45
+- H4807 2 Samuel 16:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 8:34; 1Krón 9:40
+- H4829 Isaiah 32:40 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jóel 1:18; 1Krón 4:41; Jób 39:11
+- H4846 Job 16:30 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 13:26; 5Móz 32:32; Jób 20:25
+- H4878 Ezekiel 37:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 14:7; Jer 3:6; Jer 2:19
+- H4908 Ex 46:6 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 26:6; 2Móz 40:6; Zsolt 46:5
+- H4984 Numbers 32:49 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H5006 Song 6:11 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 107:11; Ézs 1:4; Péld 15:5
+- H5038 Josh 82:9 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 11:11; 5Móz 14:21; 3Móz 17:15
+- H5046 Genesis 13:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 12:18; 1Móz 14:13; Ézs 3:10
+- H5066 Isaiah 46:20 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 49:20; Ézs 45:20; Ézs 45:21
+- H5104 Isaiah 18:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 18:7; Ézs 18:2; Ézs 19:6
+- H5110 Isaiah 17:21 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 69:21; Zsolt 11:1; 1Kir 14:15
+- H5186 2 Samuel 9:15 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 9:12; Dán 9:18; Ézs 9:17
+- H5262 Numbers 28:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 28:7; 4Móz 28:31; 4Móz 29:37
+- H5310 13:27 [Isa 13:27] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 33:3; Jer 51:22; Jer 48:12
+- H5310 13:28 [Isa 13:28] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 33:3; Jer 51:22; Jer 48:12
+- H5324 1 Kings 5:30 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 4:7; 1Kir 4:27; 1Kir 4:5
+- H5337 Daniel 8:47 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Dán 8:4; Dán 8:7; 5Móz 23:15
+- H5387 Numbers 17:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 16:2; 1Móz 17:20; 4Móz 2:27
+- H5456 Isaiah 44:46 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 44:19; Ézs 44:15; Ézs 46:6
+- H5542 17:31 [Psa 17:31] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 52:5; Zsolt 66:4; Zsolt 77:4
+- H5542 Hab 80:8 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 52:5; Zsolt 66:4; Zsolt 77:4
+- H5571 Nehemiah 3:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Neh 4:7; Neh 2:10; Neh 2:19
+- H5650 Isa 69:14 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 66:14; Ézs 65:14; 5Móz 23:15
+- H5656 2 Chronicles 31:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Krón 31:21; 2Krón 31:2; 2Móz 5:11
+- H5656 2 Chronicles 31:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 5:11; 4Móz 3:26; 2Krón 12:8
+- H5656 2 Chronicles 31:35 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 5:11; 4Móz 3:26; 2Krón 12:8
+- H5656 2 Chronicles 31:39 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 5:11; 4Móz 3:26; 2Krón 12:8
+- H5656 2 Chronicles 31:43 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 5:11; 4Móz 3:26; 2Krón 12:8
+- H5710 Prov 38:19 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 16:11; Ez 23:40; Jób 40:5
+- H5750 43:7 [2Chr 43:7] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 43:7; 1Móz 43:7; 1Móz 43:6
+- H5766 Psalm 125:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 34:32; 2Sám 7:10; Jób 36:23
+- H5838 1 Chronicles 5:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:10; 1Krón 6:13; 1Krón 6:9
+- H5838 1 Chronicles 5:35 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:10; 1Krón 6:13; 1Krón 6:9
+- H5838 1 Chronicles 5:40 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:10; 1Krón 6:13; 1Krón 6:9
+- H5920 14:130 [Job 14:130] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 7:120 [Job 7:120] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 Genesis 16:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 Zechariah 4:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 Prov 140:11 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 Psalm 125:6 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5920 Jeremiah 32:51 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 7:16; 2Sám 23:1; Zsolt 50:4
+- H5930 Numbers 28:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 28:3; 4Móz 28:27; 4Móz 28:31
+- H5973 16:19 [2Chr 16:19] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Krón 16:10; 2Krón 16:9; 2Krón 16:13
+- H5997 Zechariah 5:21 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 25:14; 3Móz 19:17; 3Móz 18:20
+- H6030 Hosea 2:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 2:21; Hós 2:20; 1Kir 2:22
+- H6030 Hosea 2:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 2:21; Hós 2:20; Hós 2:14
+- H6113 2 Samuel 24:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 24:25; 2Sám 24:21; 4Móz 25:8
+- H6213 Ezekiel 12:35 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 12:25; Ez 12:3; 2Móz 12:35
+- H6213 Ezekiel 12:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 12:3; Ez 12:28; Ez 11:13
+- H6213 17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Préd 8:11; Préd 8:12; Préd 8:14
+- H6213 2 Kings 24:22 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 24:19; Ez 24:22; 5Móz 24:22
+- H6213 2 Kings 24:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 24:13; 2Kir 24:3; 2Kir 24:19
+- H6440 Job 25:7 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Péld 25:7; Ézs 25:7; Jób 2:7
+- H6440 Zech 17:3 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 17:3; 1Kir 17:3; 1Kir 17:5
+- H6487 Lev 5:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 6:4; 3Móz 6:2; 1Móz 41:36
+- H6487 Leviticus 5:21 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 6:4; 3Móz 6:2; 1Móz 41:36
+- H6525 Numbers 17:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 7:26; 4Móz 8:4; 2Móz 25:31
+- H6557 Isaiah 12:8 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ruth 4:12; Neh 11:4; 1Móz 38:29
+- H6622 Genesis 40:41 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 41:15; 1Móz 41:12; 1Móz 41:8
+- H6666 Isaiah 45:28 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 45:23; Ézs 45:24; Ézs 45:8
+- H6743 Daniel 6:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 13:10; Zsolt 1:3; Ez 17:9
+- H6756 2 Samuel 11:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 9:48; Zsolt 68:15; 2Sám 23:28
+- H6908 Neh 106:4 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 18:19; Péld 13:11; 2Sám 3:21
+- H6923 Mic 17:3 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 68:26; Zsolt 18:19; Zsolt 89:15
+- H6994 Zechariah 2:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 32:10; Ámós 8:5; 1Krón 17:17
+- H6994 Joel 4:17 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 32:10; Ámós 8:5; 1Krón 17:17
+- H6994 Zechariah 2:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 32:10; Ámós 8:5; 1Krón 17:17
+- H7024 Jeremiah 1:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 15:1; 2Kir 16:9; Ézs 22:6
+- H7081 Ezekiel 22:38 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 21:21; Ez 21:22; Péld 16:10
+- H7105 Isaiah 4:13 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 6:13; Ézs 27:11; Ézs 18:5
+- H7121 1 Kings 19:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 1:26; 1Kir 18:26; 1Kir 18:28
+- H7216 1Ki 145:31 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 5Móz 4:43; Józs 20:8; 1Krón 6:73
+- H7235 Job 40:27 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 40:29; Jób 39:7; Jób 41:3
+- H7235 Nehemiah 3:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Neh 2:2; Neh 4:1; Neh 4:10
+- H7235 1 Chronicles 18:18 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 40:29; Péld 13:11; Préd 5:17
+- H7323 12:28 [2Chr 12:28] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 10:25; 1Móz 24:20; 1Sám 17:22
+- H7498 1 Chronicles 20:20 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 8:2; 1Krón 8:37
+- H7534 Exodus 11:34 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 41:27; 1Móz 41:19; 1Móz 41:20
+- H7534 22:16 [2Chr 22:16] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 41:27; 1Móz 41:19; 1Móz 41:20
+- H7585 Ezek 73:23 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 42:38; Zsolt 141:7; Zsolt 88:4
+- H7585 Ezek 73:25 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 42:38; Zsolt 141:7; Zsolt 88:4
+- H7650 Amos 8:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ámós 8:14; Ámós 8:7; 5Móz 8:18
+- H7651 Job 42:19 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 5:7; 1Móz 8:12; 1Móz 5:25
+- H7651 Genesis 23:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 5:7; 1Móz 8:12; 1Móz 5:25
+- H7666 Genesis 42:56 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 42:6; 1Móz 42:5; 1Móz 41:56
+- H7676 Lev 28:8 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 24:8; 3Móz 25:8; 4Móz 28:9
+- H7696 1 Samuel 21:16 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 21:15; 1Sám 21:14; 5Móz 28:34
+- H7706 Isaiah 2:148 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 13:3; Jób 29:5; 1Móz 49:25
+- H7725 Leviticus 5:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 6:4; 5Móz 5:30; 2Kir 19:28
+- H7760 2 Kings 21:47 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 21:7; 2Kir 21:4; 2Kir 20:7
+- H7760 1 Kings 5:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 5:20; Jer 5:22; 2Kir 19:28
+- H7760 9:36 [Ezra 9:36] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ezsd 8:17; Ezsd 10:44; 2Kir 19:28
+- H7843 Prov 57:1 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 16:47; Ézs 37:12; 2Krón 26:16
+- H7843 Prov 58:1 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 16:47; Ézs 37:12; 2Krón 26:16
+- H7843 Prov 59:1 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 16:47; Ézs 37:12; 2Krón 26:16
+- H7843 Prov 75:1 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ez 16:47; Ézs 37:12; 2Krón 26:16
+- H7858 374:00 [Job 374:0] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jób 38:25; Náh 1:8; Dán 11:22
+- H7927 Genesis 33:46 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 34:6; 1Móz 34:18; 1Móz 34:24
+- H7927 Genesis 33:47 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 34:6; 1Móz 34:18; 1Móz 34:24
+- H7945 Eccl 8:17 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H8034 Dan 22:14 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Móz 22:14; 5Móz 22:14; 1Kir 22:16
+- H8034 Dan 22:19 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 22:19; 5Móz 22:19; 1Kir 22:16
+- H8074 43:24 [Psa 43:24] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ámós 7:9; Ez 36:34; 2Krón 7:21
+- H8092 1 Samuel 13:32 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 6:39; 1Krón 3:5; 1Krón 2:13
+- H8104 Psalm 59:18 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 59:10; Zsolt 59:1; Zsolt 97:10
+- H8110 Numbers 24:64 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Józs 19:15; 4Móz 26:24; 1Krón 7:1
+- H8111 2 Kings 7:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Kir 6:24; 2Kir 17:24; 2Kir 6:25
+- H8163 423: 2 [Dan 423:2] (konyvnev_hianyzik_es_ervenytelen) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 4:24; Ézs 13:21; 3Móz 16:10
+- H8179 Psalm 100:19 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 5Móz 12:15; Jer 22:19; 2Móz 40:33
+- H8304 1 Chronicles 5:40 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Krón 4:13; 1Krón 4:35; 1Krón 6:14
+- H8478 Malachi 3:31 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 3:30; JSir 3:34; Mal 4:3
+- H8492 Hosea 3:24 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 2:8; Hós 4:11; Hós 2:7
+- H8668 Psalm 51:81 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 51:16; Zsolt 108:13; Zsolt 146:3
+- H9000 Psalm 45:18 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H9000 Job 104:25 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H9000 Job 105:34 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H9000 Joel 4:20 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H9003 Ex 7:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 7:22; 2Móz 7:19; 2Móz 7:21
+- H9003 Judges 8:57 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Bír 8:27; Bír 8:5; Bír 8:7
+- H9003 Isa 2:22 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 2:21; Ézs 2:20; Ézs 2:2
+- H9003 Leviticus 5:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 3Móz 5:15; 3Móz 5:2; Ézs 5:25
+- H9004 Psalm 17:37 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 17:36; Zsolt 18:34; Zsolt 18:25
+- H9005 1 Kings 5:26 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 5:2; 1Kir 5:6; 1Kir 5:16
+- H9005 Jeremiah 22:33 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Jer 22:23; Jer 22:13; 3Móz 22:33
+- H9005 Numbers 17:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 4Móz 17:13; 4Móz 17:3; 4Móz 17:2
+- H9005 Psalm 3:9 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Zsolt 3:1; Zsolt 3:3; 2Krón 3:9
+- H9005 1 Kings 5:30 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 5:10; 1Kir 5:3; 5Móz 5:30
+- H9005 Hosea 2:25 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Hós 2:5; Hós 2:22; Hós 2:15
+- H9005 Exodus 32:36 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Móz 32:26; 2Móz 32:34; 2Móz 32:6
+- H9005 Isaiah 18:23 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 2Sám 18:23; 4Móz 18:23; Bír 18:23
+- H9005 Isa 2:22 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Ézs 2:21; Ézs 2:12; Ézs 2:20
+- H9005 1 Samuel 12:29 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Sám 12:22; 1Sám 12:2; 1Sám 12:19
+- H9005 1 Kings 5:20 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 5:2; 1Kir 5:10; 1Kir 5:18
+- H9008 Song 6:11 (vers_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: Én 6:8; Mik 6:11; Neh 6:11
+- H9009 11:10 (szamozasi_elteres (nem igazolt számozásgyanú)) — nincs tanú vagy egyenrangú jelöltek; javaslat: nincs
+- H9009 1Ki 45:14 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 15:14; 1Kir 5:14; Ez 45:14
+- H9009 1Ki 72:8 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 7:8; 1Kir 2:8; 1Kir 22:8
+- H9009 1Ki 59:7 (fejezet_nem_letezik) — nincs tanú vagy egyenrangú jelöltek; javaslat: 1Kir 9:7; 1Kir 5:7; 1Kir 19:7
+- A „Leviticus 5:22, 23” típusú (vesszővel folytatott, külön versszámot adó) folytatást csak az első versszámig validálom; a folytató versszámot nem bontom külön jelöltre.
+- Újszövetségi hivatkozásoknál (a BDB-ben összehasonlító jelleggel) csak a KJV a tanú, a TAHOT nem fedi az ÚSZ-t — ezekre javaslat nem készül.
+- A deuterokanonikus könyvekre (Ecclus/Ecclesiasticus, Wisdom stb.) mutató hivatkozások a 66 kanonikus könyvön kívül esnek, nem validálom őket.
+- A KJV↔MT versmegfeleltető listák csak tartalék-tanúk (nem a teljes TVTMS); a mérvadó tanú a Sefaria-tábla, amely minden BDB-hivatkozást fed. Amelyik vers egyik tanúban sem igazolódik, azt `nem eldönthető`-ként jelölöm, hibásnak nem állítom. A Sefaria-tanú a helyes verset csak a `sorszam`-on keresztül mutatja (a nyers válaszok a repón kívül vannak), ezért a sajtóhiba-jelöltekhez a helyes verset az orkesztrátor nézi meg.
+- A helyi DictBDB.json 0 db `<checkingNeeded/>` / `<wrongReferenceRemoved/>` jelölőt tartalmaz (ezek az eliranwong-repó újabb, ill. az unfoldingWord-kiadás jelölései), ezért a hibákat maga a validálás hozza elő.
+
+## Forrás-kiegészítés (külső repók, a felhasználó kérésére)
+- eliranwong/unabridged-BDB-Hebrew-lexicon: README „Known issues” — a kereszthivatkozás-hibák inline `<checkingNeeded/>`/`<wrongReferenceRemoved/>` jelöléssel állnak; „more than a hundred references corrected”. A helyi DictBDB.json ezeket a jelölőket még nem hordozza. 2018 óta inaktív, 0 issue.
+- unfoldingWord/Brown-Driver-Briggs-Enhanced: a H5315 „Ps 13:8” <checkingNeeded/> jelöléssel megvan, nincs javítva; a Blue Letter Bible korrekciója „Psalm 13:8 [Psalm 13:2]”. Adatformátum: Entries/BDB<szám>.html (BDB-cikkszám, nem Strong), json_output/, bdbToStrongsMapping.csv.
+- openscriptures/HebrewLexicon (XML): a H5315 szócikk 10. pontjában „…Jeremiah 32:41; Psalm 13:8; Proverbs 2:10…” — a hiba ott is megvan, nincs javítva; issue #12 egy másik verse-hibát nevez meg („2818a … Dan 4:32, a helyes Dan 3:16”). 2019 óta alvó.
+- BibleAquifer/BDBHebrewLexicon (Sefaria/jcuenod-alapú): a H5315-nél „ψ 13:3” áll (= héber számozás, angolul Zsolt 13:2) — a „13:8” elírás ebben a származékban nincs benne; a helyes vers ezzel megerősítve. Nincs verse-hibajegyzéke.
