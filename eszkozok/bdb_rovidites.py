@@ -312,6 +312,30 @@ def maqqef_javit(szoveg):
                 i += 1
     return ''.join(s)
 
+# ---------------------------------------------------------------- maqqéf helyén álló „א” (F241-KI16-B0-10)
+# A DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli: „עַלאשֵׁם” = „עַל־שֵׁם”, „אֶלאתּוֺךְ” =
+# „אֶל־תּוֺךְ”. Szabály (a kapitány döntése, 2026-12-20): a pontozott עַל, אֶל, אֶת, אֵת, מַה szóalak (előtte szóhatár: nem
+# héber betű és nem pont) után álló, pont nélküli „א”, amelyet közvetlenül héber mássalhangzó követ → maqqéf. A כִּי nincs
+# felvéve (a כִּיאוֺר valódi szó; a következő betű lehet az U+FB2A-féle bemutatási alak is); a pontozatlan előtag (אלאלת) és a pontozott álef-szó (עַלאֲֿשֶׁר: az „א”-nak van pontja) marad.
+_MQ_JEL = '[\u0591-\u05bd\u05bf-\u05c7]'
+_MQ_MHG = '[\u05b1-\u05bb]'      # magánhangzó-pont (a sva, U+05B0 nem)
+
+
+def _mq_szo(a, b):
+    return a + _MQ_JEL + '*?' + _MQ_MHG + _MQ_JEL + '*' + b + _MQ_JEL + '*'
+
+
+_MQ_ALEF = re.compile('(?<![\u05d0-\u05ea\u0591-\u05c7])(' + '|'.join(
+    _mq_szo(a, b) for a, b in (('ע', 'ל'), ('א', 'ל'), ('א', 'ת'), ('מ', 'ה'))) + ')\u05d0(?=[\u05d0-\u05ea\ufb1d-\ufb4f])')
+
+
+def maqqef_alef_javit(szoveg):
+    """A maqqéf helyén álló pont nélküli „א” feloldása (l. fent); idempotens."""
+    if not szoveg or 'א' not in szoveg:
+        return szoveg
+    return _MQ_ALEF.sub(lambda m: m.group(1) + MAQQEF, szoveg)
+
+
 
 def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
     """A Strong `javitva` héber kifejezéseinek cseréje a szövegben (betű szerint, héber betűvel nem határos előfordulás;
@@ -319,7 +343,7 @@ def heber_sorrend_javit(szoveg, strong, javitasok=None, betu=True):
     és rés/dálet betűjavítás (`betu_javit`, F185 P4): a megjelenítés egyetlen héber javító lépése, az olvasó
     (`blokkok._rovidites`) és a lexikon-generátor is ezt hívja, az angol és a magyar szövegre egyaránt. `betu`: a betűjavítás
     kapcsolója (DT-F185f: az olvasóban be, a lexikon-generátorban a `lexikon_general.BDB_BETU_JAVIT` szerint)."""
-    s = maqqef_javit(_sorrend_csere(szoveg, strong, javitasok))
+    s = maqqef_alef_javit(maqqef_javit(_sorrend_csere(szoveg, strong, javitasok)))
     return betu_javit(s, strong) if betu else s
 
 
