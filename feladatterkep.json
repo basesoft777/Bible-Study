@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-20",
-   "commit": "ed9c6cf18"
+   "commit": "b037ad71c"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7499,6 +7499,16 @@
      "🟢"
     ],
     "sor": 1152
+   },
+   {
+    "id": "DT1225",
+    "feladat": "A BDB 1Sám 6:8-hoz írt héber idézete a הָלַךְ (H1980) szócikk 17. szakaszában (F241, HEBER-SORREND-MAGYAR-ATRENDEZ; 2026-12-19)",
+    "kerdes": "A magyar lapon „az י י׳אֲרוֺן ׳ ládájáról) 1Sám 6:8” áll: rossz szósorrend, szétszórt rövidítésjel és zárójel; a javítótábla célalakja („אֲרוֺן י׳) י׳”) maga is csonka, és a magyar futamra nem illik. Melyik alak kerüljön a lapra: (A) „az Úr ládájáról (אֲרוֺן י׳) 1Sám 6:8”, a BDB valószínű eredeti tagolása szerint, vagy (B) „az אֲרוֺן י׳ ládájáról 1Sám 6:8”?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1153
    }
   ],
   "javasolt": [],

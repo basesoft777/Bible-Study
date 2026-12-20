@@ -12,7 +12,7 @@
   - H1984/24 „בְּשֵׁם קָדְשׁוֺ követi” (TAHOT Zsolt 105:3, 1Krón 16:10);
   - H4828/2 „(יָסֻר) מֵרָעָה-t”;
   - H5769/14 „חק עד ע׳ 2Móz 12:24” (TAHOT 2Móz 12:24; a javítótábla szabályjavaslata; a független ellenőr lelete);
-  - H1980/17 „az Úr ládájáról (אֲרוֺן י׳) 1Sám 6:8” (rekonstrukció, a nyomtatott BDB-vel nem összevetve; DT-F241hlada).
+  - H1980/17 „az Úr ládájáról (אֲרוֺן י׳) 1Sám 6:8” (rekonstrukció, a nyomtatott BDB-vel nem összevetve; DT1225).
 
   A számláló csak azt a javítósort menti fel, amelynek minden héber szava a kézi sor hibás alakjában áll; a H1980/17 másik, C1-es futamát (Zsolt 105:41) a generátor rendezi.
 - **A változás köre** (a régi `67ddc1990` és az új `bdb_rovidites` a lapgen módján, 71 979 szakaszon):
@@ -34,6 +34,6 @@ A héber szórend számlálója 49 → 8 (2. PR) → 0 (3. PR), az ok kész. A l
 
 ## Független ellenőrzés — 1. ellenőrzés (#1299, Opus 5.5, D44)
 
-Első sor: `ELTÉRÉS: 2 tétel`. (1) A fixpontos lánc a H5769/14-et „עד חק ע׳”-re írta a helyes „חק עד ע׳” helyett (TAHOT 2Móz 12:24; a javítótábla `jelolt_marad`, DT445), a számláló `j in a` ága hamisan felmentette. **Javítva:** a fixpont kikerült, a futam kézi B78-sort kap, a teszt és a mérő TSV ehhez igazodik. (2) A H1980-döntés első helyőrzője érvénytelen volt (E26: betű után szám), a CI piros. **Javítva:** `DT-F241hlada`. A többi kérdés (Q1, Q3–Q6, Q8) igen: 37 → most 36 csereszakasz a lapgen módján, 13 TAHOT-tal ítélt változás helyes, kiadott lapon 0 változó futam; a kézi sorok egyszeriek és sémahelyesek; E49 rendben.
+Első sor: `ELTÉRÉS: 2 tétel`. (1) A fixpontos lánc a H5769/14-et „עד חק ע׳”-re írta a helyes „חק עד ע׳” helyett (TAHOT 2Móz 12:24; a javítótábla `jelolt_marad`, DT445), a számláló `j in a` ága hamisan felmentette. **Javítva:** a fixpont kikerült, a futam kézi B78-sort kap, a teszt és a mérő TSV ehhez igazodik. (2) A H1980-döntés első helyőrzője érvénytelen volt (E26: betű után szám), a CI piros. **Javítva:** `DT1225`. A többi kérdés (Q1, Q3–Q6, Q8) igen: 37 → most 36 csereszakasz a lapgen módján, 13 TAHOT-tal ítélt változás helyes, kiadott lapon 0 változó futam; a kézi sorok egyszeriek és sémahelyesek; E49 rendben.
 
 **A brief határán túl (DT935; a kapitány technikai döntése, 2026-12-20):** a teljes kapu két, a main-en is bukó lapgen-tesztje (`teszt_idezes.py` SzakirodalomNelkul, `teszt_resek.py` test_istentiszt_nincs_szakirodalom) elavult elvárást hordozott: a KI9 (ccdaae4e5) az ISTENTISZT-001 két vitatott pontjának szakirodalmi sort adott; a tesztek most a két sort várják, a B40 tábla rendjében.
