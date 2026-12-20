@@ -200,11 +200,14 @@ class Szakirodalom(_Alap):
         self.assertIn('[Kolofon](#kolofon)', lap)
 
 
-class SzakirodalomNelkul(_Alap):
+class SzakirodalomIstentiszt(_Alap):
     AZONOSITO = ISTENTISZT
 
-    def test_nincs_szakirodalom_blokk(self):
-        self.assertEqual(self.modell.szakirodalom, ())
+    def test_ket_vitatott_pont_sora(self):
+        # F241-B40 (ccdaae4e5): az ISTENTISZT-001 két vitatott pontja szakirodalmi sort kapott (a korábbi elvárás:
+        # szakirodalom nélküli lap); a sorok a B40 tábla rendjében
+        # a 2Móz 34:5 sora hiány-sor (szerző nélkül), nem hivatkozás: a lapon egy szakirodalmi hivatkozás áll
+        self.assertEqual(len(self.modell.szakirodalom), 1)
 
 
 class KimondottHibak(unittest.TestCase):
