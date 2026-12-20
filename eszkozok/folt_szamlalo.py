@@ -584,11 +584,16 @@ def sece_valtozat(sece, macula, lemma_strong):
     return not s_sece or bool(s_sece & lemma_strong.get(macula, set()))
 
 
+# A párok az `adat/sece_javitas.tsv`-ben legalább ötször javított betűpárok (61, 9, 7, 6 javítás), a kapitány döntése, 2026-12-20.
+SECE_BETUCSERE_PAROK = (frozenset('אע'), frozenset('בו'), frozenset('טת'), frozenset('סש'))
+
+
 def sece_betucsere_jeloltek(gy):
     """A SECE-HEBER-BETUCSERE jelöltjei rétegenként: (jelölt, kizárás oka vagy None) párok. Rétegek (a mintavétel,
     `naplok/F241_D20_team_jegyzetek/sece_betucsere/minta.tsv`; az integrátor döntése, 2026-12-12):
     S1 — a Macula-alak maga is a SECE-lista eleme: külön listatétel, nem betűcsere (mintán 12/12 nem_hiba);
     VALTOZAT — ו/י vagy ת/ה, a teljes Maculán igazolt helyesírási változat (`sece_valtozat`);
+    BETUPAR — az egyetlen eltérő betűpár nem a legalább ötször javított párok egyike (ע/א, ב/ו, ט/ת, ס/ש), vagy a Macula-alak a הוא névmás: kizárt;
     NEM_HIBA, NYITOTT — az ítélettábla (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96; DT-F241tma) `nem_hiba`, ill.
     `nem_eldontheto` sora; kulcs: (görög Strong, a SECE-elem nyers alakja, a Macula-alak mássalhangzói)."""
     javitas = sece_javitas_tabla(gy)
@@ -633,10 +638,14 @@ def sece_betucsere_jeloltek(gy):
                 continue
             for masik in sorted(gorog_lemmak[s[0]]):
                 if len(masik) == len(l) and sum(1 for a, b in zip(masik, l) if a != b) == 1:
+                    elteres = [frozenset((a, b)) for a, b in zip(l, masik) if a != b]
                     if masik in lista:
                         ok = 'S1'
                     elif sece_valtozat(l, masik, lemma_strong):
                         ok = 'VALTOZAT'
+                    # BETUPAR: csak a legalább ötször javított betűpárok maradnak jelöltek, és a הוא névmás nem
+                    elif masik == 'הוא' or len(elteres) != 1 or elteres[0] not in SECE_BETUCSERE_PAROK:
+                        ok = 'BETUPAR'
                     else:
                         ok = {'nem_hiba': 'NEM_HIBA', 'nem_eldontheto': 'NYITOTT'}.get(
                             (itelet.get((s[0], nyers, masik)) or ('',))[0])
