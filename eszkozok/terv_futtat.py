@@ -552,7 +552,7 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     fedett = 'hatókörbővítés' in (szerz or {}).get('tilos', '')
     sorok += [
         'Merge nem a tiéd: zöld CI és RENDBEN után KÉSZ az indítónak, a PR-ral.',
-        'Kontextus: a küszöbnél (600 ezer / kisebb ablak 80%-a) handoff a repóba, az utódot az indító indítja.',
+        'Kontextus: 300 ezer token után a folyamatban lévő tervlépést befejezed (PR kész, KÉSZ elküldve), utána átadó a repóba; az utódot az indító indítja.',
         'Megállás: a terv tartalmának bármely változtatása (lépés, sorrend, függés, kész-mérce) a szerkesztőé — eltérést nem javítasz, hanem '
         'jelzed; %skiadott lap (C5).' % ('' if fedett else 'hatókörbővítés; tartalmi döntés; '),
     ]

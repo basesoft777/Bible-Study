@@ -416,6 +416,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Szabályhely:** `.claude/commands/pr-kor.md` 3. lépés; a `MUNKAMENET.md` szinttáblája hivatkozik rá. A szerepszerződések ellenőr-sora (KI0a) erre igazodik.
 - **Mi marad ezzel ellenőrizetlen** (BRIEF_SABLON „Hatókör-szűkítés”): a dokumentum-PR tartalmi állítása, ha gépi kapu nem fogja; az adat-PR mintán kívüli sorai. A kiadott lapot érintő PR-t változatlanul a szerkesztő nézi (C5). A gazda saját PR-jának merge-e (`CLAUDE.md` „Git”, DT1127) továbbra is a független ellenőr eltérés nélküli zárásához kötött; ellenőr nélküli dokumentum-PR-t a kapitány olvaszt.
 
+### D45 — a gazdák cserehatára 300 ezer, lépéshatáron (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő a kérdésre: „Legyen a gazdák cserehatára 300 ezer, lépéshatáron?”: „Igen, 300 ezer lépéshatáron”). Előzmény: a D42 a kapitányét már 300 ezerre tette. Mért ok: a reset óta (2026-12-19 14:00 UTC) a fő sessionök a teljes tokenforgalom 78%-át vitték (413,6 M; ebből 406 M cache-olvasás), a független ellenőr 12%-ot (61,4 M); egy csere betájolása kb. 115–125 ezer token (K56).
+- **Szabály:** a gazda a 300 ezer token után a folyamatban lévő tervlépést befejezi (PR kész, KÉSZ elküldve), és utána átadót ír a repóba; egy lépés közepén nem cserél; az utódot a kapitány indítja. Ez a `CLAUDE.md` „Munkamód” 10. pontjának gazdára vonatkozó küszöbét („600 ezer / kisebb ablak 80%-a”) írja felül; a kapitányra a D42 áll. A `kontextus_figyelo.py` hook a kapitánynak és a gazdának is 300 ezernél jelez.
+- **Kockázat és ellenszer:** a 2026-12-10-i szétesett koordináció (a gyakori csere elvitte a tudást). Ellenszer: a tervtábla (a tervlépések állapota ott áll, nem az átadóban), a rövid átadó (csak a tervtáblában nem álló élő ügyek; E48) és a lépéshatár (a csere nem lépés közepén történik). Az első cserék K56-mérése igazolja vagy cáfolja.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
