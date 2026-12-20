@@ -160,8 +160,17 @@ def paradigma(s):
 
 
 def elso_tagmondat(s, hatar=70):
-    """A meghatározás nélküli pont címe: a szöveg első tagmondata (az első „;” vagy „:” előtt), szóhatáron rövidítve „…” jellel."""
-    t = _HEBER_RE.sub(' ', s or '')
+    """A meghatározás nélküli pont címe: a szöveg első tagmondata (az első „;” vagy „:” előtt), szóhatáron rövidítve „…” jellel.
+    A héber elemek elmaradnak; ha ezzel egy „+” gazdátlanná válna („<héber> + más szám” → „+ más szám”, „ל + infinitivus” →
+    „+ infinitivus”: a vonzat-fejléc csonkja, F241-KI16-B0-8), a cím a héber elemekkel együtt áll, teljesen."""
+    t = _elso_tagmondat(s, hatar, True)
+    if '+' in t and _HEBER_RE.search(s or ''):
+        t = _elso_tagmondat(s, hatar, False) or t
+    return t
+
+
+def _elso_tagmondat(s, hatar, heber_ki):
+    t = _HEBER_RE.sub(' ', s or '') if heber_ki else (s or '')
     t = re.sub(r'(?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\.?\s+\d+(?::\d+)?(?:[-–]\d+)?', ' ', t)    # igehely
     t = re.sub(r'\s+', ' ', t).strip(' ,.=‎‏')
     t = re.split(r'[;:]|\s—\s', t, maxsplit=1)[0].strip(' ,.=')
