@@ -1169,7 +1169,12 @@ class Ellenor:
         if e.alap_ref:
             d = self.elof_vers.get((self.adat.versek(e.alap_ref) or [None])[0])
             if d and d.get('funkcio', '').strip():
-                ki.append('Funkció-mező (a lapon a hely mellett), %s: %s' % (d['igehely'], d['funkcio'].strip()))
+                # a 🔍-t is tartalmazó funkció-mező mellé a CI E2-szabálya proveniencia-sort kér: az adatsor saját ts-e
+                m_ts = re.search(r'ts\s*=\s*([^\s|)]+)', d.get('proveniencia', '') or '')
+                ts = m_ts.group(1) if m_ts else '-'
+                ki.append('Funkció-mező (a lapon a hely mellett), %s: %s (proveniencia: scope=adat/elofordulasok.tsv '
+                          '(id=%s, igehely=%s) | forras=funkcio mező | ts=%s)'
+                          % (d['igehely'], d['funkcio'].strip(), d.get('id', ''), d['igehely'], ts))
         szoveg = e.szoveg
         # (2) szótári besorolás
         if SZOTAR_RX.search(szoveg):

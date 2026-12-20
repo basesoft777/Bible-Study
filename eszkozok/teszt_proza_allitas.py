@@ -36,6 +36,7 @@ Futtatás: python eszkozok/teszt_proza_allitas.py
 """
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -577,6 +578,24 @@ class F224_15(unittest.TestCase):
         self.assertFalse([x for x in ell.kontextus(res, ['1Móz 6:11']) if x.startswith('Funkció-mező')])
         masik = P.Egyseg('adat:kapcsolodas', 'elofordulasok.tsv:3', 'Ez a hely az 1Móz 6:11-re utal.', alap_ref='Ez 8:17')
         self.assertFalse([x for x in ell.kontextus(masik, ['Ez 8:17', '1Móz 6:11']) if 'diagnózis' in x])
+
+    def test_funkcio_proveniencia_zarojel(self):
+        """A Funkció-mező sora saját proveniencia-zárójelet kap (CI E2: a 🔍 mellé proveniencia kell); a ts az adatsor
+        proveniencia-mezőjéből jön, hiányában '-'."""
+        prov = re.compile(r'scope\s*=.*\|.*forras\s*=.*\|.*ts\s*=')
+        sor = {'id': 'X-001', 'igehely': '1Móz 6:11', 'gerinc_elem': 'H4390+H2555', 'strong': 'H2555',
+               'funkcio': '🔍 diagnózis — a föld megtelik',
+               'proveniencia': 'scope=x | forras=y | ts=2026-01-02T03:04:05Z'}
+        k = kornyezet()
+        e = P.Egyseg('adat:kapcsolodas', 'elofordulasok.tsv:2', 'A föld itt megtelik.', alap_ref='1Móz 6:11')
+        for sor_, vart in ((sor, '2026-01-02T03:04:05Z'), (dict(sor, proveniencia=''), '-')):
+            ell = P.Ellenor('X-001', k['adat'], k['szk'], [sor_], k['igeh'])
+            f = [x for x in ell.kontextus(e, ['1Móz 6:11']) if x.startswith('Funkció-mező')]
+            self.assertEqual(len(f), 1)
+            self.assertIn('🔍', f[0])
+            self.assertRegex(f[0], prov)
+            self.assertTrue(f[0].endswith('| ts=%s)' % vart), f[0])
+            self.assertIn('(id=X-001, igehely=1Móz 6:11)', f[0])
 
     def test_funkcio_es_tukor(self):
         e = P.Egyseg('rés:ertelmezes', 'teszt:1', 'A föld itt megtelik erőszakkal (1Móz 6:11).')

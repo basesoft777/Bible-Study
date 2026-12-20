@@ -1,3 +1,5 @@
+**Próba a lektor 34 pontossági tételén (KIADAS_HAMART-001_lektor.md): gépileg megfogja 0, kézi listára teszi 3 (ebből ⚑ jelzéssel 1), nem látja 31 (ebből 30 generált blokkban áll, nem a forrás prózájában; 1 a forrásban gépi tétel nélkül; 0-nál a gépi ítélet „egyezik”).**
+
 # ALLITAS HAMART-001 — a próza versre hivatkozó állításai
 
 <!-- GENERÁLT: eszkozok/proza_allitas.py — kézzel nem szerkesztendő; újrafuttatással frissül. -->
@@ -5,6 +7,47 @@
 Forrás: `motivumok/HAMART-001.md` értelmező rései és az `adat/elofordulasok.tsv` `kapcsolodas` mezője (id=HAMART-001). Kapu-szint: JELENTÉS. Gépi ítélet: **egyezik** / **ELTÉR** / **kézi** (az ellenőrzési listán, `K<n>`). A ⚑ gépi jelzés a kézi sorban: a magyar szó a versben más héber/görög szót fordít, mint a lánc szava, vagy a lánc szava nincs a versben.
 
 Összesen: 119 gépi sor (ELTÉR 0, egyezik 119), 139 kézi tétel (ebből ⚑ 68).
+
+## Összevetés a lektorral
+
+A pontossági tétel: a lektor „Mi a gond” sora az 1. (az igehely maga) vagy a 4. kérdést nevezi. Illesztés: a tétel idézett szövegrésze az ellenőrzési egység szövegében.
+
+| Lektor | Hely | Eredmény | Sorok |
+|---|---|---|---|
+| 5 | Kivonat › 2. bekezdés · kivonat rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 6 | Kivonat › 3. bekezdés · kivonat rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 8 | Kivonat › 3. bekezdés · kivonat rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 9 | 2.1 Az igehelyek szövege › Jer 6:7 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 10 | 2.1 › Jer 6:7 és Hab 1:2 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 11 | 2.1 › Hab 1:2 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 12 | 2.1 › Jer 51:46 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 13 | 2.1 › Ez 28:16 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 14 | 2.1 › Ez 28:16 és Sof 1:9 · „Funkció:” sor előtt | nem látja (nem a forrás prózája: generált blokk) |  |
+| 15 | 6. Kereszthivatkozások › Sof 1:9 · GENERÁLT: kereszthivatkozasok | nem látja (nem a forrás prózája: generált blokk) |  |
+| 17 | 7. Kapcsolatok › bevezető mondat · GENERÁLT: kapcsolatok | nem látja (nem a forrás prózája: generált blokk) |  |
+| 18 | 7. Kapcsolatok › tábla, PaRDeS-szint oszlop · GENERÁLT: kapcsolatok | nem látja (nem a forrás prózája: generált blokk) |  |
+| 19 | 7. Kapcsolatok › Alátámasztás · GENERÁLT-RÉS: alatamasztas | nem látja (nem a forrás prózája: generált blokk) |  |
+| 21 | Miért fontos ez a lelet › H0127 — adámá · miért fontos rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 22 | Miért fontos ez a lelet › A Károli-fordítás szavai · miért fontos rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 23 | 9. Hatástörténet › Ókori fordítások: Ószövetség, bevezető · olvasói | nem látja (nem a forrás prózája: generált blokk) |  |
+| 25 | 9. Hatástörténet › Ókori fordítások: Ószövetség, bevezető · olvasói | nem látja (nem a forrás prózája: generált blokk) |  |
+| 26 | 9. Hatástörténet › Ókori fordítások: Újszövetség, bevezető · olvasói | nem látja (nem a forrás prózája: generált blokk) |  |
+| 27 | 9. Hatástörténet › Ókori értelmezők, bevezető · olvasói | nem látja (nem a forrás prózája: generált blokk) |  |
+| 28 | 10. Értelmezés › Peshat — a terjedés négy iránya · ertelmezes rés | kézi | K36 |
+| 29 | 10. Értelmezés › Peshat — a terjedés négy iránya · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 30 | 10. Értelmezés › Peshat — a tükörítélet · ertelmezes rés | kézi ⚑ | K53⚑ |
+| 31 | 10. Értelmezés › Remez — a lánc forgópontjai · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 32 | 10. Értelmezés › Remez — a lánc forgópontjai · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 33 | 10. Értelmezés › Remez — az Újszövetség · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 34 | 10. Értelmezés › Drash — mit tanít · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 35 | 10. Értelmezés › Drash — mit tanít · ertelmezes rés | nem látja (a forrásban van, gépi tétel nélkül) |  |
+| 36 | 10. Értelmezés › Sod — az átok mint kimondott szó · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 37 | 10. Értelmezés › Vitatott pontok › A forrásrétegek · ertelmezes rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 38 | 11. Módszertan › Hogyan készült a lista · modszertan rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 40 | 11. Módszertan › Melyik görög szöveg a mérce · modszertan rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 41 | 11. Módszertan › Nyitott kérdések és séma-korlátok, 1. pont · modszert | nem látja (nem a forrás prózája: generált blokk) |  |
+| 42 | 11. Módszertan › Nyitott kérdések, 2. pont · modszertan rés | nem látja (nem a forrás prózája: generált blokk) |  |
+| 43 | 11. Módszertan › Nyitott kérdések, 3. pont · modszertan rés | kézi | K80 |
 
 ## Gépi ítéletek
 
@@ -517,7 +560,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · יהוה H3068 ‘LORD’ · elóhím H0430 ‘LORD’ · náchás H5175 ‘serpent’ · ászá H6213 ‘to make’ · zót H2063 ‘this’ · árar H0779 ‘to curse’ · attá H0859 ‘you(m.s.)’ · kól H3605 ‘all’ · behémá H0929 ‘animal’ · kól H3605 ‘all’ · chajjá H2416 ‘living thing’ · száde H7704 ‘land’ · gáchón H1512 ‘belly’ · hálach H1980 ‘to go’ · áfár H6083 ‘dust’ · áchal H0398 ‘to eat’ · kól H3605 ‘all’ · jóm H3117 ‘day;_when’ · chajjím H2416 ‘life’
   - Gépi: ⚑ a lánc „föld” szava (H0127) nincs a versben; ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:14: 🌱 első kimondás — az átok első kimondása, a kígyóra; a lánc későbbi tagjainak egy része erre a szóra épül
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:14: 🌱 első kimondás — az átok első kimondása, a kígyóra; a lánc későbbi tagjainak egy része erre a szóra épül (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:14) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:14: the snake for you have done this [[are] cursed] you more than all <the> livestock
 
 ### K83 ⚑ · elofordulasok.tsv:200 (adat:kapcsolodas) · 1Móz 3:16
@@ -529,7 +572,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: issá H0802 ‘woman’ · ámar H0559 ‘to say’ · rává H7235 ‘to multiply’ · rává H7235 ‘to multiply’ · iccávón H6093 ‘toil’ · hérájón H2032 ‘conception’ · ecev H6089 ‘toil’ · jálad H3205 ‘to beget’ · bén H1121 ‘son’ · ís H0376 ‘man’ · tesúká H8669 ‘desire’ · másal H4910 ‘to rule’
   - Gépi: ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a fájdalom szava (iccávón, H6093) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:16: 🔗 láncszem — a fájdalom szava az asszonyra; a szó mindhárom előfordulása a láncban áll
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:16: 🔗 láncszem — a fájdalom szava az asszonyra; a szó mindhárom előfordulása a láncban áll (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:16) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:16: the woman he said certainly <to increase> I will increase [pain] your and pregnancy your with
 
 ### K84 ⚑ · elofordulasok.tsv:201 (adat:kapcsolodas) · 1Móz 3:17
@@ -541,7 +584,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ádám H0121 ‘Adam’ · ámar H0559 ‘to say’ · sáma H8085 ‘to hear’ · kól H6963 ‘voice’ · issá H0802 ‘woman’ · áchal H0398 ‘to eat’ · éc H6086 ‘tree’ · cává H6680 ‘to command’ · ámar H0559 ‘to say’ · áchal H0398 ‘to eat’ · árar H0779 ‘to curse’ · adámá H0127 ‘land’ · ávúr H5668 ‘for the sake of’ · iccávón H6093 ‘toil’ · áchal H0398 ‘to eat’ · kól H3605 ‘all’ · jóm H3117 ‘day;_when’ · chajjím H2416 ‘life’
   - Gépi: ⚑ a lánc „bűn” szava (H2403) nincs a versben; ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:17: 🔑 kulcsvers — az átok a földre lép; az átok, a föld és a fáradság szava először áll együtt
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:17: 🔑 kulcsvers — az átok a földre lép; az átok, a föld és a fáradság szava először áll együtt (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:17) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:17: saying not you must eat from it [[is] cursed] the [ground] for sake of you in [pain] you will eat it all [the] days of life
 
 ### K85 ⚑ · elofordulasok.tsv:202 (adat:kapcsolodas) · 1Móz 3:18
@@ -553,7 +596,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kóc H6975 ‘thorn’ · dardar H1863 ‘thistle’ · cámach H6779 ‘to spring’ · áchal H0398 ‘to eat’ · észev H6212 ‘vegetation’ · száde H7704 ‘land’
   - Gépi: ⚑ a lánc „átok” szava (H0779) nincs a versben; ⚑ a lánc „föld” szava (H0127) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:18: 🔗 láncszem — az átok látható jele a föld termésén; a szópár később szó szerint visszatér
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:18: 🔗 láncszem — az átok látható jele a föld termésén; a szópár később szó szerint visszatér (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:18) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:18: and [thorn[s]] and [thistle[s]] <it> will cause to sprout for <the> you and you will eat
 
 ### K86 ⚑ · elofordulasok.tsv:203 (adat:kapcsolodas) · 1Móz 3:19
@@ -565,7 +608,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: zéá H2188 ‘sweat’ · af H0639 ‘face’ · áchal H0398 ‘to eat’ · lechem H3899 ‘food’ · súv H7725 ‘to return’ · adámá H0127 ‘land’ · lákach H3947 ‘to take’ · áfár H6083 ‘dust’ · attá H0859 ‘you(m.s.)’ · áfár H6083 ‘dust’ · súv H7725 ‘to return’
   - Gépi: ⚑ a lánc „átok” szava (H0779) nincs a versben; ⚑ kapcsolat-állítás („tér vissza”); a kapcsolat-adat: 1Móz 3:19 → 1Móz 3:23, Párhuzam, közepes; 1Móz 3:19 → 1Móz 4:12, Párhuzam, közepes; 1Móz 3:19 → 1Móz 5:29, Párhuzam, közepes: a mondat nem mondhat többet a mért közös szónál
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:19: 🔗 láncszem — a föld mint az ember anyaga és sírja; az átok a halálig ér
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:19: 🔗 láncszem — a föld mint az ember anyaga és sírja; az átok a halálig ér (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:19) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:19: until return you to the [ground] for from it you were taken for
 
 ### K87 ⚑ · elofordulasok.tsv:204 (adat:kapcsolodas) · 1Móz 3:23
@@ -577,7 +620,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sálach H7971 ‘to send’ · יהוה H3068 ‘LORD’ · elóhím H0430 ‘LORD’ · gan H1588 ‘garden’ · éden H5731 ‘Eden’ · ávad H5647 ‘to serve’ · adámá H0127 ‘land’ · lákach H3947 ‘to take’ · sám H8033 ‘there’
   - Gépi: ⚑ a lánc „átok” szava (H0779) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 3:23: 🔗 láncszem — a kiűzetés az átkozott földhöz köti az embert
+  - Funkció-mező (a lapon a hely mellett), 1Móz 3:23: 🔗 láncszem — a kiűzetés az átkozott földhöz köti az embert (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 3:23) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 3:23: Eden to till <obj.> the [ground] where he was taken from there
 
 ### K88 ⚑ · elofordulasok.tsv:205 (adat:kapcsolodas) · 1Móz 4:7
@@ -589,7 +632,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: im H0518 ‘if’ · játav H3190 ‘be good’ · szeét H7613 ‘elevation’ · im H0518 ‘if’ · játav H3190 ‘be good’ · petach H6607 ‘entrance’ · chattát H2403 ‘sin’ · rávac H7257 ‘to stretch’ · tesúká H8669 ‘desire’ · attá H0859 ‘you(m.s.)’ · másal H4910 ‘to rule’
   - Gépi: ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a bűn szava (chattát, H2403) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 4:7: 🚪 küszöb — a bűn szavának első előfordulása, még az ajtó előtt; a lánc itt még megállítható
+  - Funkció-mező (a lapon a hely mellett), 1Móz 4:7: 🚪 küszöb — a bűn szavának első előfordulása, még az ajtó előtt; a lánc itt még megállítható (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 4:7) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:7: if not you will do well to the door [sin] [is] crouching and [is] to you desire
 
 ### K90 ⚑ · elofordulasok.tsv:207 (adat:kapcsolodas) · 1Móz 4:12
@@ -601,7 +644,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ávad H5647 ‘to serve’ · adámá H0127 ‘land’ · jászaf H3254 ‘to add’ · nátan H5414 ‘to give’ · kóach H3581 ‘strength’ · núa H5128 ‘to shake’ · núd H5110 ‘to wander’ · hájá H1961 ‘to be’ · erec H0776 ‘land’
   - Gépi: ⚑ a lánc „fáradság” szava (H6093) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 4:12: 🔗 láncszem — a föld megtagadja termését; a büntetés a 3:17-19-nél súlyosabb
+  - Funkció-mező (a lapon a hely mellett), 1Móz 4:12: 🔗 láncszem — a föld megtagadja termését; a büntetés a 3:17-19-nél súlyosabb (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 4:12) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:12: for you will till <obj.> the [ground] not <it> will repeat to give produce its
 
 ### K93 ⚑ · elofordulasok.tsv:210 (adat:kapcsolodas) · 1Móz 6:5
@@ -613,7 +656,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ráá H7200 ‘to see’ · יהוה H3068 ‘LORD’ · rav H7227 ‘many’ · ráá H7451 ‘distress’ · ádám H0120 ‘man’ · erec H0776 ‘land’ · kól H3605 ‘all’ · jécer H3336 ‘purpose’ · machasává H4284 ‘plot’ · lév H3820 ‘heart’ · rak H7535 ‘except’ · ra H7451 ‘bad’ · kól H3605 ‘all’ · jóm H3117 ‘day’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a lánc „bűn” szava (H2403) nincs a versben; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a lánc szavai nincsenek a versben; TAHOT/TAGNT: egyik sem áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:5: 🔍 tematikus, nem lexikai — a bűn belső, egyetemes állapottá válik; erre felel a 6:7 és a 6:13 ítélete
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:5: 🔍 tematikus, nem lexikai — a bűn belső, egyetemes állapottá válik; erre felel a 6:7 és a 6:13 ítélete (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:5) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:5: and he saw Yahweh that [was] great [[the] evil of] <the> humankind on the earth and every <the> inclination of [the] thoughts of heart his only [[was] evil] every <the> day
 
 ### K95 ⚑ · elofordulasok.tsv:212 (adat:kapcsolodas) · 1Móz 6:11
@@ -625,7 +668,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sáchat H7843 ‘to ruin’ · erec H0776 ‘land’ · páne H6440 ‘face’ · elóhím H0430 ‘LORD’ · málé H4390 ‘to fill’ · erec H0776 ‘land’ · chámász H2555 ‘violence’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:11: 🔗 láncszem — a föld megromlik és megtelik erőszakkal; a romlás és az erőszak szavának első együttállása
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:11: 🔗 láncszem — a föld megromlik és megtelik erőszakkal; a romlás és az erőszak szavának első együttállása (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:11) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:11: and [<it> was corrupt] the earth <to> before <the> God and <it> was filled the earth [violence]
 
 ### K96 ⚑ · elofordulasok.tsv:213 (adat:kapcsolodas) · 1Móz 6:12
@@ -637,7 +680,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ráá H7200 ‘to see’ · elóhím H0430 ‘LORD’ · erec H0776 ‘land’ · hinné H2009 ‘behold’ · sáchat H7843 ‘to ruin’ · sáchat H7843 ‘to ruin’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’ · derech H1870 ‘way’ · erec H0776 ‘land’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:12: 🌍 egyetemes romlás — minden test megrontotta útját; a Zsoltárok ezt az igealakot veszik át
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:12: 🌍 egyetemes romlás — minden test megrontotta útját; a Zsoltárok ezt az igealakot veszik át (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:12) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:12: <obj.> the earth and there! [it was corrupt] for [<it> had corrupted] all flesh <obj.> way its
 
 ### K97 ⚑ · elofordulasok.tsv:214 (adat:kapcsolodas) · 1Móz 6:13
@@ -649,7 +692,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · elóhím H0430 ‘LORD’ · nóach H5146 ‘Noah’ · kéc H7093 ‘end’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’ · bó H0935 ‘to come (in)’ · páne H6440 ‘face’ · málé H4390 ‘to fill’ · erec H0776 ‘land’ · chámász H2555 ‘violence’ · páne H6440 ‘face’ · hén H2005 ‘look!’ · sáchat H7843 ‘to ruin’ · ét H0854 ‘with’ · erec H0776 ‘land’
   - Gépi: ⚑ a „föld” itt H0776 (erec), H0854 (ét), nem a lánc szava (H0127); ⚑ a lánc „bűn” szava (H2403) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:13: ⚖️ tükörítélet — Isten ugyanazzal az igével felel, amellyel az ember a földet megrontotta
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:13: ⚖️ tükörítélet — Isten ugyanazzal az igével felel, amellyel az ember a földet megrontotta (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:13) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:13: me for <it> is full the earth [violence] <from> because of them and here [am] I [about to destroy] them with the earth
 
 ### K98 ⚑ · elofordulasok.tsv:218 (adat:kapcsolodas) · 1Móz 8:21
@@ -661,7 +704,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ríach H7306 ‘to smell’ · יהוה H3068 ‘LORD’ · réach H7381 ‘aroma’ · níchóach H5207 ‘soothing’ · ámar H0559 ‘to say’ · יהוה H3068 ‘LORD’ · lév H3820 ‘heart’ · jászaf H3254 ‘to add’ · kálal H7043 ‘to lighten’ · ód H5750 ‘still’ · adámá H0127 ‘land’ · ávúr H5668 ‘for the sake of’ · ádám H0120 ‘man’ · jécer H3336 ‘purpose’ · lév H3820 ‘heart’ · ádám H0120 ‘man’ · ra H7451 ‘bad’ · neúrím H5271 ‘youth’ · jászaf H3254 ‘to add’ · ód H5750 ‘still’ · náchá H5221 ‘to smite’ · kól H3605 ‘all’ · chaj H2416 ‘alive’ · ászá H6213 ‘to make’
   - Gépi: ⚑ a „átok” itt H7043 (kálal), nem a lánc szava (H0779)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 8:21: ⏸️ megállás — az ígéret a föld további átkát zárja ki, más igével; a szív állapota változatlan
+  - Funkció-mező (a lapon a hely mellett), 1Móz 8:21: ⏸️ megállás — az ígéret a föld további átkát zárja ki, más igével; a szív állapota változatlan (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 8:21) | forras=funkcio mező | ts=2026-11-05)
   - Szótári besorolás (BDB H0127, 1; adat/bdb_vers_jelentes.tsv): 47 vers — a motívum helye 6; elutasított jelölt 6 (1Móz 4:2, Mal 3:11, Jób 5:6, Jób 31:38, Jóel 1:10, 1Móz 9:20); nyitott jelölt 0; más 35 (1Móz 2:5, 1Móz 2:9, 1Móz 19:25, 1Móz 47:23, 2Móz 34:26, 2Móz 23:19, 5Móz 7:13, 5Móz 11:17, 5Móz 26:2, 5Móz 26:10, 5Móz 26:15, 5Móz 28:4 …); a motívum e kódú helyei közül a táblában nem áll: –
   - Szótári besorolás (BDB H0127, 3; adat/bdb_vers_jelentes.tsv): 15 vers — a motívum helye 2; elutasított jelölt 2 (Neh 9:1, 1Kir 7:46); nyitott jelölt 0; más 11 (1Móz 2:7, 1Móz 2:19, 2Móz 20:24, Ézs 45:9, 1Sám 4:12, 2Sám 1:2, 2Sám 15:32, 2Krón 4:17, 2Kir 5:17, Dán 12:2, Zsolt 146:4); a motívum e kódú helyei közül a táblában nem áll: –
   - Szótári besorolás (BDB H0127, 4; adat/bdb_vers_jelentes.tsv): 40 vers — a motívum helye 7; elutasított jelölt 5 (1Móz 6:20, 1Móz 9:2, 1Móz 6:1, 1Móz 8:8, 1Móz 8:13); nyitott jelölt 0; más 28 (1Móz 1:25, Hós 2:17, 1Móz 7:8, 3Móz 20:25, 5Móz 4:18, Ez 38:20, Ézs 24:21, Ámós 3:5, 2Sám 17:12, 1Kir 17:14, 1Kir 18:1, 4Móz 16:30 …); a motívum e kódú helyei közül a táblában nem áll: –
@@ -676,7 +719,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kúm H6965 ‘to arise’ · berít H1285 ‘covenant’ · ét H0854 ‘with’ · kárat H3772 ‘to cut’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’ · ód H5750 ‘still’ · maj H4325 ‘water’ · mabbúl H3999 ‘flood’ · hájá H1961 ‘to be’ · ód H5750 ‘still’ · mabbúl H3999 ‘flood’ · sáchat H7843 ‘to ruin’ · erec H0776 ‘land’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 9:11: 🤝 szövetség — a romlás-ige tagadva; a szövetség kizárja a föld újabb elvesztését
+  - Funkció-mező (a lapon a hely mellett), 1Móz 9:11: 🤝 szövetség — a romlás-ige tagadva; a szövetség kizárja a föld újabb elvesztését (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 9:11) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 9:11: not <it> will be again a flood to [destroy] the earth
 
 ### K102 ⚑ · elofordulasok.tsv:225 (adat:kapcsolodas) · Ez 7:23
@@ -688,7 +731,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ászá H6213 ‘to make’ · rattók H7569 ‘chain’ · erec H0776 ‘land’ · málé H4390 ‘to fill’ · mispát H4941 ‘justice’ · dám H1818 ‘blood’ · ír H5892 ‘city’ · málé H4390 ‘to fill’ · chámász H2555 ‘violence’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ez 7:23: ⚖️ visszhang — a föld megtelése erőszakkal Jeruzsálemre alkalmazva
+  - Funkció-mező (a lapon a hely mellett), Ez 7:23: ⚖️ visszhang — a föld megtelése erőszakkal Jeruzsálemre alkalmazva (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ez 7:23) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ez 7:23: blood<s> and the city it is full [violence]
 
 ### K103 ⚑ · elofordulasok.tsv:226 (adat:kapcsolodas) · Ez 8:17
@@ -700,7 +743,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · ráá H7200 ‘to see’ · bén H1121 ‘son’ · ádám H0120 ‘man’ · kálal H7043 ‘to lighten’ · bajit H1004 ‘house’ · jehúdá H3063 ‘Judah’ · ászá H6213 ‘to make’ · tóéva H8441 ‘abomination’ · ászá H6213 ‘to make’ · pó H6311 ‘here’ · málé H4390 ‘to fill’ · erec H0776 ‘land’ · chámász H2555 ‘violence’ · súv H7725 ‘to return’ · káasz H3707 ‘to provoke’ · hén H2005 ‘look!’ · sálach H7971 ‘to send’ · zemórá H2156 ‘branch’ · af H0639 ‘face’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ez 8:17: ⚖️ visszhang — Júda háza megtölti a földet erőszakkal, mint az özönvíz előtti nemzedék
+  - Funkció-mező (a lapon a hely mellett), Ez 8:17: ⚖️ visszhang — Júda háza megtölti a földet erőszakkal, mint az özönvíz előtti nemzedék (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ez 8:17) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ez 8:17: that they have filled <obj.> the land [violence] and they have returned to provoke to anger me
 
 ### K105 ⚑ · elofordulasok.tsv:228 (adat:kapcsolodas) · Ez 28:16
@@ -712,7 +755,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: róv H7230 ‘abundance’ · rechullá H7404 ‘merchandise’ · málé H4390 ‘to fill’ · távech H8432 ‘midst’ · chámász H2555 ‘violence’ · chátá H2398 ‘to sin’ · chálal H2490 ‘to profane;_begin’ · har H2022 ‘mountain’ · elóhím H0430 ‘LORD’ · ávad H0006 ‘to perish’ · kerúv H3742 ‘cherub’ · száchach H5526 ‘to cover’ · távech H8432 ‘midst’ · even H0068 ‘stone’ · és H0784 ‘fire’
   - Gépi: ⚑ a lánc „föld” szava (H0127) nincs a versben; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a föld szava (adámá, adámá, adámá, adámá, adámá, adámá, H0127) nincs a versben; TAHOT/TAGNT: nem áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ez 28:16: ⚖️ visszhang — egy uralkodó belseje telik meg erőszakkal; a vétek és a bukás együtt
+  - Funkció-mező (a lapon a hely mellett), Ez 28:16: ⚖️ visszhang — egy uralkodó belseje telik meg erőszakkal; a vétek és a bukás együtt (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ez 28:16) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ez 28:16: trading your people filled [the] middle of you [violence] and you sinned and I profaned you
 
 ### K106 ⚑ · elofordulasok.tsv:229 (adat:kapcsolodas) · Zsolt 74:20
@@ -724,7 +767,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: návat H5027 ‘to look’ · berít H1285 ‘covenant’ · málé H4390 ‘to fill’ · machsách H4285 ‘darkness’ · erec H0776 ‘land’ · nává H4999 ‘habitation’ · chámász H2555 ‘violence’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 74:20: 🙏 panasz — a megtelt föld a szövetségre hivatkozó ima tárgya
+  - Funkció-mező (a lapon a hely mellett), Zsolt 74:20: 🙏 panasz — a föld erőszakkal telt rejtekhelyei a szövetségre hivatkozó ima tárgya (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Zsolt 74:20) | forras=funkcio mező | ts=2026-12-20;)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 74:20: for they are full [the] dark places of [the] land settlements of [violence]
 
 ### K107 ⚑ · elofordulasok.tsv:230 (adat:kapcsolodas) · Mik 6:12
@@ -736,7 +779,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ásír H6223 ‘rich’ · málé H4390 ‘to fill’ · chámász H2555 ‘violence’ · jásav H3427 ‘to dwell’ · dávar H1696 ‘to speak’ · seker H8267 ‘deception’ · lásón H3956 ‘tongue’ · remijjá H7423 ‘deceit’ · pe H6310 ‘lip’
   - Gépi: ⚑ a lánc „föld” szava (H0127) nincs a versben; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Mik 6:12: ⚖️ visszhang — a gazdagok telnek meg erőszakkal; a csapás a következő versben
+  - Funkció-mező (a lapon a hely mellett), Mik 6:12: ⚖️ visszhang — a gazdagok telnek meg erőszakkal; a csapás a következő versben (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Mik 6:12) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Mik 6:12: which rich [people] its they are full [violence] and inhabitants its they speak falsehood
 
 ### K109 ⚑ · elofordulasok.tsv:232 (adat:kapcsolodas) · Sof 1:9
@@ -748,7 +791,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: pákad H6485 ‘to reckon’ · kól H3605 ‘all’ · dálag H1801 ‘to leap’ · miftán H4670 ‘threshold’ · jóm H3117 ‘day;_when’ · málé H4390 ‘to fill’ · bajit H1004 ‘house’ · ádón H0113 ‘lord’ · chámász H2555 ‘violence’ · mirmá H4820 ‘deceit’
   - Gépi: ⚑ a lánc „föld” szava (H0127) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Sof 1:9: ⚖️ visszhang — a ház megtöltése erőszakkal, a föld színéről szóló ítélet közelében
+  - Funkció-mező (a lapon a hely mellett), Sof 1:9: ⚖️ visszhang — a ház megtöltése erőszakkal, a föld színéről szóló ítélet közelében (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Sof 1:9) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Sof 1:9: those [who] fill [the] house of lord<s> their [violence] and deceit
 
 ### K110 ⚑ · elofordulasok.tsv:233 (adat:kapcsolodas) · Ézs 60:18
@@ -760,7 +803,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sáma H8085 ‘to hear’ · ód H5750 ‘still’ · chámász H2555 ‘violence’ · erec H0776 ‘land’ · sód H7701 ‘violence’ · sever H7667 ‘breaking’ · gevúl H1366 ‘border’ · kárá H7121 ‘to call’ · jesúá H3444 ‘salvation’ · chómá H2346 ‘wall’ · saar H8179 ‘gate’ · tehillá H8416 ‘praise’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a „romlás” itt H7667 (sever), nem a lánc szava (H7843); ⚑ a lánc „bűn” szava (H2403) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ézs 60:18: 🔄 megfordítás — a földön többé nem hallatszik erőszak: a lánc erőszak-szavának végidei megfordítása
+  - Funkció-mező (a lapon a hely mellett), Ézs 60:18: 🔄 megfordítás — a földön többé nem hallatszik erőszak: a lánc erőszak-szavának végidei megfordítása (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ézs 60:18) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ézs 60:18: not it will be heard again [violence] in land your devastation and
 
 ### K112 ⚑ · elofordulasok.tsv:235 (adat:kapcsolodas) · –, Jer 51:46
@@ -774,7 +817,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ráchach H7401 ‘be tender’ · léváv H3824 ‘heart’ · járé H3372 ‘to fear’ · semúá H8052 ‘tidings’ · sáma H8085 ‘to hear’ · erec H0776 ‘land’ · bó H0935 ‘to come (in)’ · sáná H8141 ‘year’ · semúá H8052 ‘tidings’ · achar H0310 ‘after’ · sáná H8141 ‘year’ · semúá H8052 ‘tidings’ · chámász H2555 ‘violence’ · erec H0776 ‘land’ · másal H4910 ‘to rule’ · másal H4910 ‘to rule’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jer 51:46: ⚖️ visszhang — az erőszak híre Babilon bukásának előjele
+  - Funkció-mező (a lapon a hely mellett), Jer 51:46: ⚖️ visszhang — az erőszak híre Babilon bukásának előjele (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jer 51:46) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jer 51:46: in the year the report and [violence] [will be] in the land and ruler [will be] on
 
 ### K114 ⚑ · elofordulasok.tsv:237 (adat:kapcsolodas) · Hós 10:8
@@ -786,7 +829,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sámad H8045 ‘to destroy’ · bámá H1116 ‘high place’ · áven H0206 ‘Bethel’ · chattát H2403 ‘sin’ · jiszráél H3478 ‘Israel’ · kóc H6975 ‘thorn’ · dardar H1863 ‘thistle’ · álá H5927 ‘to ascend’ · mizbéach H4196 ‘altar’ · ámar H0559 ‘to say’ · har H2022 ‘mountain’ · kászá H3680 ‘to cover’ · giveá H1389 ‘hill’ · náfal H5307 ‘to fall’
   - Gépi: ⚑ a lánc „föld” szava (H0127) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Hós 10:8: 🔗 visszatérő szópár — a genezisi tövis és bogáncs a bűn helyén nő
+  - Funkció-mező (a lapon a hely mellett), Hós 10:8: 🔗 visszatérő szópár — a genezisi tövis és bogáncs a bűn helyén nő (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Hós 10:8) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Hós 10:8: and they will be destroyed [the] high places of wickedness [[the] sin of] Israel [thorn[s]] and [thistle[s]] it will grow up over altars their and
 
 ### K115 ⚑ · elofordulasok.tsv:238 (adat:kapcsolodas) · Ézs 24:5-6
@@ -798,7 +841,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: erec H0776 ‘land’ · chánéf H2610 ‘to pollute’ · tachat H8478 ‘underneath’ · jásav H3427 ‘to dwell’ · ávar H5674 ‘to pass’ · tórá H8451 ‘instruction’ · chálaf H2498 ‘to pass’ · chók H2706 ‘statute’ · párar H6565 ‘to break’ · berít H1285 ‘covenant’ · ólám H5769 ‘forever’ · kén H3651 ‘so’ · álá H0423 ‘oath’ · áchal H0398 ‘to eat’ · erec H0776 ‘land’ · ásam H0816 ‘be guilty’ · jásav H3427 ‘to dwell’ · kén H3651 ‘so’ · chárar H2787 ‘to scorch’ · jásav H3427 ‘to dwell’ · erec H0776 ‘land’ · sáar H7604 ‘to remain’ · enós H0582 ‘human’ · mizeár H4213 ‘little’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a „átok” itt H0423 (álá), nem a lánc szava (H0779)
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ézs 24:5-6: 🔍 tematikus, nem lexikai — a föld, az átok és a lakók hármasa más átok-szóval
+  - Funkció-mező (a lapon a hely mellett), Ézs 24:5-6: 🔍 tematikus, nem lexikai — a föld, az átok és a lakók hármasa más átok-szóval (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ézs 24:5-6) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ézs 24:6: there- -fore [a curse] it has consumed [the] earth and they have been held guilty [the] inhabitants
 
 ### K116 ⚑ · elofordulasok.tsv:239 (adat:kapcsolodas) · Hós 4:1-3
@@ -810,7 +853,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sáma H8085 ‘to hear’ · dávár H1697 ‘word’ · יהוה H3068 ‘LORD’ · bén H1121 ‘son’ · jiszráél H3478 ‘Israel’ · rív H7379 ‘strife’ · יהוה H3068 ‘LORD’ · im H5973 ‘with’ · jásav H3427 ‘to dwell’ · erec H0776 ‘land’ · ajin H0369 ‘nothing’ · emet H0571 ‘truth’ · ajin H0369 ‘nothing’ · cheszed H2617 ‘kindness’ · ajin H0369 ‘nothing’ · daat H1847 ‘knowledge’ · elóhím H0430 ‘LORD’ · erec H0776 ‘land’ · álá H0422 ‘to swear’ · káchas H3584 ‘to deceive’ · rácach H7523 ‘to murder’ · gánav H1589 ‘to steal’ · náaf H5003 ‘to commit adultery’ · párac H6555 ‘to break through’ · dám H1818 ‘blood’ · dám H1818 ‘blood’ · nága H5060 ‘to touch’ · kén H3651 ‘so’ · ával H0056 ‘to mourn’ · erec H0776 ‘land’ · ámal H0535 ‘to weaken’ · kól H3605 ‘all’ · jásav H3427 ‘to dwell’ · chajjá H2416 ‘living thing’ · száde H7704 ‘land’ · óf H5775 ‘bird’ · sámajim H8064 ‘heaven’ · gam H1571 ‘also’ · dág H1709 ‘fish’ · jám H3220 ‘sea’ · ászaf H0622 ‘to gather’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a lánc „bűn” szava (H2403) nincs a versben; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a lánc szavai nincsenek a versben; TAHOT/TAGNT: egyik sem áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Hós 4:1-3: 🔍 tematikus, nem lexikai — a lakók bűne miatt búsul a föld
+  - Funkció-mező (a lapon a hely mellett), Hós 4:1-3: 🔍 tematikus, nem lexikai — a lakók bűne miatt búsul a föld (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Hós 4:1-3) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Hós 4:3: there- -fore [it will dry up] the land and he will wither every
 
 ### K117 ⚑ · elofordulasok.tsv:241 (adat:kapcsolodas) · Gal 3:13-14
@@ -822,7 +865,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: Χριστός G5547 ‘Christ’ · ἐξαγοράζω G1805 ‘to redeem’ · κατάρα G2671 ‘curse’ · νόμος G3551 ‘law’ · γίνομαι G1096 ‘to be’ · ὑπέρ G5228 ‘above/for’ · κατάρα G2671 ‘curse’ · γράφω G1125 ‘to write’ · ἐπικατάρατος G1944 ‘cursed’ · πᾶς G3956 ‘all’ · κρεμάω G2910 ‘to hang’ · ξύλον G3586 ‘wood’ · ἵνα G2443 ‘in order that/to’ · ἔθνος G1484 ‘Gentile nation’ · εὐλογία G2129 ‘praise’ · Ἀβραάμ G0011 ‘Abraham’ · γίνομαι G1096 ‘to be’ · Χριστός G5547 ‘Christ’ · Ἰησοῦς G2424 ‘Jesus/Joshua’ · ἵνα G2443 ‘in order that/to’ · ἐπαγγελία G1860 ‘promise’ · πνεῦμα G4151 ‘spirit/breath’ · λαμβάνω G2983 ‘to take’ · πίστις G4102 ‘faith’
   - Gépi: ⚑ kapcsolat-állítás („utal vissza”); a kapcsolat-adat: 1Móz 12:3 → Gal 3:13-14, Párhuzam, közepes: a mondat nem mondhat többet a mért közös szónál
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Gal 3:13-14: átok és áldás — határeset: a kapcsolat az áldás-mondaton át
+  - Funkció-mező (a lapon a hely mellett), Gal 3:13-14: átok és áldás — határeset: a kapcsolat az áldás-mondaton át (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Gal 3:13-14) | forras=funkcio mező | ts=2026-11-08)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Gal 3:13: Christ us redeemed from the [curse] of the Law having become for us [a curse;] since it has been written for: [Cursed [is]] everyone who is hanging on a tree;
 
 ### K122 ⚑ · elofordulasok.tsv:246 (adat:kapcsolodas) · Jer 12:4
@@ -834,7 +877,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: mátaj H4970 ‘how’ · ával H0056 ‘to mourn’ · erec H0776 ‘land’ · észev H6212 ‘vegetation’ · kól H3605 ‘all’ · száde H7704 ‘land’ · jávés H3001 ‘to wither’ · ráá H7451 ‘distress’ · jásav H3427 ‘to dwell’ · száfá H5595 ‘to snatch’ · behémá H0929 ‘animal’ · óf H5775 ‘bird’ · ámar H0559 ‘to say’ · ráá H7200 ‘to see’ · acharít H0319 ‘end’
   - Gépi: ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a lánc „bűn” szava (H2403) nincs a versben
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jer 12:4: 🔍 tematikus, nem lexikai — a lakók gonoszsága miatt gyászol a föld és pusztul az állat
+  - Funkció-mező (a lapon a hely mellett), Jer 12:4: 🔍 tematikus, nem lexikai — a lakók gonoszsága miatt gyászol a föld és pusztul az állat (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jer 12:4) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jer 12:4: until when? [will it dry up] the land and [the] vegetation of every <the> field will it be dried up from [[the] evil of] [those who] dwell in <the> it it has dwindled away animals
 
 ### K123 ⚑ · elofordulasok.tsv:247 (adat:kapcsolodas) · Jer 23:10
@@ -846,7 +889,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: náaf H5003 ‘to commit adultery’ · málé H4390 ‘to fill’ · erec H0776 ‘land’ · páne H6440 ‘face’ · álá H0423 ‘oath’ · ával H0056 ‘to mourn’ · erec H0776 ‘land’ · jávés H3001 ‘to wither’ · nává H4999 ‘habitation’ · midbár H4057 ‘wilderness’ · hájá H1961 ‘to be’ · merúcá H4794 ‘running’ · ra H7451 ‘bad’ · gevúrá H1369 ‘might’ · kén H3651 ‘right’
   - Gépi: ⚑ a lánc „bűn” szava (H2403) nincs a versben; ⚑ a „föld” itt H0776 (erec), nem a lánc szava (H0127); ⚑ a lánc „átok” szava (H0779) nincs a versben; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a átok szava a versben áll, és megnevezi: álá (H0423); TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jer 23:10: 🔍 tematikus, nem lexikai — az átok miatt gyászol a föld
+  - Funkció-mező (a lapon a hely mellett), Jer 23:10: 🔍 tematikus, nem lexikai — az átok miatt gyászol a föld (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jer 23:10) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jer 23:10: the land for <from> because of [a curse] [it has dried up] the land they have become dry [the] pastures of [the] wilderness and it has become course [of life] their [evil] and strength their [is] not right
 
 ### K124 ⚑ · HAMART-001.md:23 (rés:kivonat) · –
@@ -937,7 +980,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: aní ánóchí H0589 ‘I’ · hinné H2009 ‘behold’ · bó H0935 ‘to come (in)’ · mabbúl H3999 ‘flood’ · maj H4325 ‘water’ · erec H0776 ‘land’ · sáchat H7843 ‘to ruin’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’ · rúach H7307 ‘spirit’ · chajjím H2416 ‘life’ · tachat H8478 ‘underneath’ · sámajim H8064 ‘heaven’ · kól H3605 ‘all’ · erec H0776 ‘land’ · gáva H1478 ‘to die’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Isten bejelenti az özönvizet, … . Az elvesztés igéje ugyanaz a romlás-ige , amely a 6:11-12-ben az ember tettét nevezte meg; az özönvíz célja a megromlott minden test elpusztítása” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:17: 🌊 özönvíz — az ítélet célja ugyanazzal az igével, mint az ember romlása
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:17: 🌊 özönvíz — az ítélet célja ugyanazzal az igével, mint az ember romlása (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:17) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:17: water on the earth to [destroy] all flesh which [is] in <the> it
 
 ### K134 ⚑ · elofordulasok.tsv:216 (adat:kapcsolodas) · 1Móz 7:4
@@ -949,7 +992,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: jóm H3117 ‘day;_when’ · ód H5750 ‘still’ · seva H7651 ‘seven’ · ánóchí H0595 ‘I’ · mátar H4305 ‘to rain’ · erec H0776 ‘land’ · arbáím H0705 ‘forty’ · jóm H3117 ‘day;_when’ · arbáím H0705 ‘forty’ · lajlá H3915 ‘night’ · máchá H4229 ‘to wipe’ · kól H3605 ‘all’ · jekúm H3351 ‘existence’ · ászá H6213 ‘to make’ · páne H6440 ‘face’ · adámá H0127 ‘land’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Isten hét nappal az özönvíz előtt megismétli a 6:7 szavát: … A föld színéről való eltörlés itt már nem szándék, hanem napra kitűzött ítélet” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 7:4: 🌊 özönvíz — a 6:7 kimondásának bejelentése, ugyanazzal az igével és fordulattal
+  - Funkció-mező (a lapon a hely mellett), 1Móz 7:4: 🌊 özönvíz — a 6:7 kimondásának bejelentése, ugyanazzal az igével és fordulattal (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 7:4) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 7:4: I have made from on [the] surface of the [ground]
 
 ### K135 ⚑ · elofordulasok.tsv:217 (adat:kapcsolodas) · 1Móz 7:23
@@ -961,7 +1004,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: máchá H4229 ‘to wipe’ · kól H3605 ‘all’ · jekúm H3351 ‘existence’ · páne H6440 ‘face’ · adámá H0127 ‘land’ · ádám H0120 ‘man’ · behémá H0929 ‘animal’ · remesz H7431 ‘creeping’ · óf H5775 ‘bird’ · sámajim H8064 ‘heaven’ · máchá H4229 ‘to wipe’ · erec H0776 ‘land’ · sáar H7604 ‘to remain’ · ach H0389 ‘surely’ · nóach H5146 ‘Noah’ · ét H0854 ‘with’ · tévá H8392 ‘ark’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Az elbeszélés rögzíti a végrehajtást: … . A 6:7 felsorolása tér itt vissza, és a vers végén megnevezi, akik megmaradnak: …” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 7:23: 🌊 özönvíz — a 6:7 ítéletének végrehajtása; csak Noé és a vele lévők maradnak meg a bárkában
+  - Funkció-mező (a lapon a hely mellett), 1Móz 7:23: 🌊 özönvíz — a 6:7 ítéletének végrehajtása; csak Noé és a vele lévők maradnak meg a bárkában (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 7:23) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 7:23: existence which [was] on [the] surface of the [ground] from humankind unto animal[s] unto
 
 ### K136 ⚑ · elofordulasok.tsv:220 (adat:kapcsolodas) · 1Móz 9:15
@@ -973,7 +1016,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: záchar H2142 ‘to remember’ · berít H1285 ‘covenant’ · bajin H0996 ‘between’ · bajin H0996 ‘between’ · bajin H0996 ‘between’ · kól H3605 ‘all’ · nefes H5315 ‘soul’ · chaj H2416 ‘alive’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’ · hájá H1961 ‘to be’ · ód H5750 ‘still’ · maj H4325 ‘water’ · mabbúl H3999 ‘flood’ · sáchat H7843 ‘to ruin’ · kól H3605 ‘all’ · bászár H1320 ‘flesh’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A szivárvány-szövetség jeleként Isten megemlékezik, és … A tagadott elvesztés itt minden testre szól, ugyanarra a körre, amely a 6:12 szerint megrontotta az útját” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 9:15: 🤝 szövetség — a tagadás minden testre szól, a 6:12 körére
+  - Funkció-mező (a lapon a hely mellett), 1Móz 9:15: 🤝 szövetség — a tagadás minden testre szól, a 6:12 körére (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 9:15) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 9:15: the water <into> a flood to [destroy] all flesh
 
 ### K137 ⚑ · elofordulasok.tsv:221 (adat:kapcsolodas) · 1Móz 12:3
@@ -985,7 +1028,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: bárach H1288 ‘to bless’ · bárach H1288 ‘to bless’ · kálal H7043 ‘to lighten’ · árar H0779 ‘to curse’ · bárach H1288 ‘to bless’ · kól H3605 ‘all’ · mispáchá H4940 ‘family’ · adámá H0127 ‘land’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Ábrám elhívásában a lánc megfordul: … Az átok szava itt az áldás keretében áll, és a föld nemzetségei, amelyek az átok terhét hordozták, áldást kapnak” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 12:3: 🔄 megfordítás — az átok az áldás keretébe kerül; a föld nemzetségei áldást kapnak
+  - Funkció-mező (a lapon a hely mellett), 1Móz 12:3: 🔄 megfordítás — az átok az áldás keretébe kerül; a föld nemzetségei áldást kapnak (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 12:3) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 12:3: [those who] bless you and [one who] disdains you [I will curse] and they will be blessed by <the> you all [the] clans of the [earth]
 
 ### K138 ⚑ · elofordulasok.tsv:224 (adat:kapcsolodas) · Zsolt 53:2
@@ -997,7 +1040,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · návál H5036 ‘foolish’ · lév H3820 ‘heart’ · ajin H0369 ‘nothing’ · elóhím H0430 ‘LORD’ · sáchat H7843 ‘to ruin’ · taáv H8581 ‘to abhor’ · ável H5766 ‘injustice’ · ajin H0369 ‘nothing’ · ászá H6213 ‘to make’ · tóv H2896 ‘good’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A 14. zsoltár párja ugyanezt mondja: … A kettős előfordulás a romlás-mondatot a Zsoltárok könyvében kétszer is rögzíti” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 53:2: 🌍 egyetemes romlás — a 14. zsoltár párja, ugyanazzal az igealakkal
+  - Funkció-mező (a lapon a hely mellett), Zsolt 53:2: 🌍 egyetemes romlás — a 14. zsoltár párja, ugyanazzal az igealakkal (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Zsolt 53:2) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 53:2: in heart his there not [is] a god [they act corruptly] and they act abominably unrighteousness there not [is one who] does
 
 ### K139 ⚑ · elofordulasok.tsv:240 (adat:kapcsolodas) · Róm 8:21
@@ -1009,7 +1052,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: κτίσις G2937 ‘creation’ · ἐλευθερόω G1659 ‘to set free’ · δουλεία G1397 ‘slavery’ · φθορά G5356 ‘corruption’ · ἐλευθερία G1657 ‘freedom’ · δόξα G1391 ‘glory’ · τέκνον G5043 ‘child’ · θεός G2316 ‘God’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Pál szerint a teremtett világ … él, … . A rothadandóság a görög Ószövetség romlás-szócsaládjából való: a teremtett világ még a romlás rabságában van, és szabadulásra vár” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Róm 8:21: ⏳ állapot — a teremtett világ még a romlás rabságában, de szabadulásra vár
+  - Funkció-mező (a lapon a hely mellett), Róm 8:21: ⏳ állapot — a teremtett világ még a romlás rabságában, de szabadulásra vár (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Róm 8:21) | forras=funkcio mező | ts=2026-11-08)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Róm 8:21: will be set free from the bondage <the> [of decay] into the freedom of the glory
 
 ### K4 · HAMART-001.md:25 (rés:kivonat) · –
@@ -1956,7 +1999,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Monda pedig az Úr: Mit cselekedtél? A te atyádfiának vére kiált én hozzám a földről. Mostan azért átkozott légy e földön, mely megnyitotta az ő száját, hogy befogadja a te atyádfiának vérét, a te kezedből.
   - Héber/görög: ámar H0559 ‘to say’ · má H4100 ‘what?’ · ászá H6213 ‘to make’ · kól H6963 ‘voice’ · dám H1818 ‘blood’ · ách H0251 ‘brother’ · cáak H6817 ‘to cry’ · adámá H0127 ‘land’ · attá H6258 ‘now’ · árar H0779 ‘to curse’ · attá H0859 ‘you(m.s.)’ · adámá H0127 ‘land’ · pácá H6475 ‘to open’ · pe H6310 ‘lip’ · lákach H3947 ‘to take’ · dám H1818 ‘blood’ · ách H0251 ‘brother’ · jád H3027 ‘hand’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 4:10-11: 🔥 fokozás — az átok a személyre száll, a föld felől; a 3:17 két szava felcserélt szerepben
+  - Funkció-mező (a lapon a hely mellett), 1Móz 4:10-11: 🔥 fokozás — az átok a személyre száll, a föld felől; a 3:17 két szava felcserélt szerepben (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 4:10-11) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:10: [are] crying out to me from the [ground]
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:11: and now [[are] cursed] you from the [ground] which <it> has opened <obj.> mouth its
 
@@ -1968,7 +2011,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Ímé elűzöl engem ma e földnek színéről, és a te színed elől el kell rejtőznöm; bujdosó és vándorló leszek a földön, és akkor akárki talál reám, megöl engemet.
   - Héber/görög: hén H2005 ‘look!’ · gáras H1644 ‘to drive out’ · jóm H3117 ‘day;_when’ · páne H6440 ‘face’ · adámá H0127 ‘land’ · páne H6440 ‘face’ · szátar H5641 ‘to hide’ · hájá H1961 ‘to be’ · núa H5128 ‘to shake’ · núd H5110 ‘to wander’ · erec H0776 ‘land’ · hájá H1961 ‘to be’ · kól H3605 ‘all’ · mácá H4672 ‘to find’ · hárag H2026 ‘to kill’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 4:14: 🔗 láncszem — kiűzetés a föld színéről; a fordulat az özönvíz ítéletében tér vissza
+  - Funkció-mező (a lapon a hely mellett), 1Móz 4:14: 🔗 láncszem — kiűzetés a föld színéről; a fordulat az özönvíz ítéletében tér vissza (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 4:14) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:14: day from on [the] surface of the [ground] and from before you I will be hidden
 
 ### K92 · elofordulasok.tsv:209 (adat:kapcsolodas) · 1Móz 5:29
@@ -1979,7 +2022,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És nevezé azt Noénak, mondván: Ez vígasztal meg minket munkálkodásunkban s kezünk terhes fáradozásában e földön, melyet megátkozott az Úr.
   - Héber/görög: kárá H7121 ‘to call’ · sém H8034 ‘name’ · nóach H5146 ‘Noah’ · ámar H0559 ‘to say’ · nácham H5162 ‘to be sorry’ · maasze H4639 ‘deed’ · iccávón H6093 ‘toil’ · jád H3027 ‘hand’ · adámá H0127 ‘land’ · árar H0779 ‘to curse’ · יהוה H3068 ‘LORD’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 5:29: 🔄 forgópont — a lánc három szava egy mondatban; az átok állapot, amelyből vigasztalást várnak
+  - Funkció-mező (a lapon a hely mellett), 1Móz 5:29: 🔄 forgópont — a lánc három szava egy mondatban; az átok állapot, amelyből vigasztalást várnak (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 5:29) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 5:29: from work our and from [[the] pain of] hands our from the [ground] which [he has cursed] it Yahweh
 
 ### K94 · elofordulasok.tsv:211 (adat:kapcsolodas) · 1Móz 6:7
@@ -1990,7 +2033,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És monda az Úr: Eltörlöm az embert, a kit teremtettem, a földnek színéről; az embert, a barmot, a csúszó-mászó állatokat, és az ég madarait; mert bánom, hogy azokat teremtettem.
   - Héber/görög: ámar H0559 ‘to say’ · יהוה H3068 ‘LORD’ · máchá H4229 ‘to wipe’ · ádám H0120 ‘man’ · bárá H1254 ‘to create’ · páne H6440 ‘face’ · adámá H0127 ‘land’ · ádám H0120 ‘man’ · behémá H0929 ‘animal’ · remesz H7431 ‘creeping’ · óf H5775 ‘bird’ · sámajim H8064 ‘heaven’ · nácham H5162 ‘to be sorry’ · ászá H6213 ‘to make’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 6:7: 🌍 egyetemes ítélet — a föld színéről való eltörlés kimondása; az özönvíz-elbeszélés ezt hajtja végre
+  - Funkció-mező (a lapon a hely mellett), 1Móz 6:7: 🌍 egyetemes ítélet — a föld színéről való eltörlés kimondása; az özönvíz-elbeszélés ezt hajtja végre (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=1Móz 6:7) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 6:7: I created from on [the] surface of the [ground] from humankind unto animal[s] unto
 
 ### K100 · elofordulasok.tsv:222 (adat:kapcsolodas) · 5Móz 28:18
@@ -2001,7 +2044,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Átkozott lesz a te méhednek gyümölcse és a te földednek gyümölcse, a te teheneidnek fajzása és a te juhaidnak ellése.
   - Héber/görög: árar H0779 ‘to curse’ · perí H6529 ‘fruit’ · beten H0990 ‘belly’ · perí H6529 ‘fruit’ · adámá H0127 ‘land’ · seger H7698 ‘offspring’ · elef H0504 ‘cattle’ · astárót H6251 ‘young’ · cón H6629 ‘flock’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 5Móz 28:18: 📜 törvényi formula — a föld termése az átok alá esik; az 1Móz 3:17 két szava a szövetség átkai között
+  - Funkció-mező (a lapon a hely mellett), 5Móz 28:18: 📜 törvényi formula — a föld termése az átok alá esik; az 1Móz 3:17 két szava a szövetség átkai között (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=5Móz 28:18) | forras=funkcio mező | ts=2026-11-08)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 5Móz 28:18: [[will be] cursed] [the] fruit of womb your and [the] fruit of [ground] your [the] young of cattle<s> your and
 
 ### K101 · elofordulasok.tsv:223 (adat:kapcsolodas) · Zsolt 14:1
@@ -2012,7 +2055,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Az éneklőmesternek; Dávidé. Azt mondja a balgatag az ő szívében: Nincs Isten. Megromlottak, útálatosságot cselekedtek; nincs, a ki jót cselekedjék.
   - Héber/görög: ámar H0559 ‘to say’ · návál H5036 ‘foolish’ · lév H3820 ‘heart’ · ajin H0369 ‘nothing’ · elóhím H0430 ‘LORD’ · sáchat H7843 ‘to ruin’ · taáv H8581 ‘to abhor’ · alílá H5949 ‘wantonness’ · ajin H0369 ‘nothing’ · ászá H6213 ‘to make’ · tóv H2896 ‘good’ · nácach H5329 ‘to conduct’ · dávid H1732 ‘David’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 14:1: 🌍 egyetemes romlás — az 1Móz 6:12 igealakja a zsoltárban; senki sem kivétel
+  - Funkció-mező (a lapon a hely mellett), Zsolt 14:1: 🌍 egyetemes romlás — az 1Móz 6:12 igealakja a zsoltárban; senki sem kivétel (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Zsolt 14:1) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 14:1: in heart his there not [is] a god [they act corruptly] they do abominably deed[s] there not [is one who] does <of> good
 
 ### K104 · elofordulasok.tsv:227 (adat:kapcsolodas) · Ez 12:19
@@ -2023,7 +2066,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És szólj a föld népének: Ezt mondja az Úr Isten Jeruzsálem lakóiról, Izráel földjéről: kenyeröket félelemmel eszik és vizöket ájulással iszszák, hogy pusztaságra vetkőzzék földje bőségéből minden lakói álnoksága miatt.
   - Héber/görög: ámar H0559 ‘to say’ · am H5971 ‘people’ · erec H0776 ‘land’ · kó H3541 ‘thus’ · ámar H0559 ‘to say’ · adónáj H0136 ‘LORD’ · Jahve H3069 ‘YHWH|Yahweh’ · jásav H3427 ‘to dwell’ · jerúsálajim jerúsálajim H3389 ‘Jerusalem’ · adámá H0127 ‘land’ · jiszráél H3478 ‘Israel’ · lechem H3899 ‘food’ · deágá H1674 ‘anxiety’ · áchal H0398 ‘to eat’ · maj H4325 ‘water’ · simmámón H8078 ‘horror’ · sátá H8354 ‘to drink’ · maan H4616 ‘because’ · jásam H3456 ‘be desolate’ · erec H0776 ‘land’ · meló H4393 ‘fullness’ · chámász H2555 ‘violence’ · kól H3605 ‘all’ · jásav H3427 ‘to dwell’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Ez 12:19: ⚖️ visszhang — az erőszakkal megtelt föld kiürül; az 1Móz 6:11-13 szerkezete Izraelre
+  - Funkció-mező (a lapon a hely mellett), Ez 12:19: ⚖️ visszhang — az erőszakkal megtelt föld kiürül; az 1Móz 6:11-13 szerkezete Izraelre (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Ez 12:19) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Ez 12:19: Yahweh of [the] inhabitants of Jerusalem concerning [[the] land of] Israel food their in anxiety they will eat and water their in horror they will drink so that it may be desolate land its from fullness its from [[the] violence of] all the inhabitants in it
 
 ### K108 · elofordulasok.tsv:231 (adat:kapcsolodas) · Sof 1:2-3
@@ -2034,7 +2077,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Elvesztek, mindent elvesztek e föld színéről, azt mondja az Úr. Elvesztek embert és barmot; elvesztem az ég madarait, és a tenger halait és a botránkoztatás eszközeit a hitetlenekkel együtt; az embert is kiirtom a föld színéről, azt mondja az Úr.
   - Héber/görög: ászaf H0622 ‘to gather’ · szúf H5486 ‘to cease’ · kól H3605 ‘all’ · páne H6440 ‘face’ · adámá H0127 ‘land’ · neum H5002 ‘utterance’ · יהוה H3068 ‘LORD’ · szúf H5486 ‘to cease’ · ádám H0120 ‘man’ · behémá H0929 ‘animal’ · szúf H5486 ‘to cease’ · óf H5775 ‘bird’ · sámajim H8064 ‘heaven’ · dág H1709 ‘fish’ · jám H3220 ‘sea’ · machsélá H4384 ‘ruins’ · ét H0854 ‘with’ · rásá H7563 ‘wicked’ · kárat H3772 ‘to cut’ · ádám H0120 ‘man’ · páne H6440 ‘face’ · adámá H0127 ‘land’ · neum H5002 ‘utterance’ · יהוה H3068 ‘LORD’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Sof 1:2-3: 🌍 egyetemes ítélet — az 1Móz 6:7 felsorolása és fordulata a próféta ítéletében
+  - Funkció-mező (a lapon a hely mellett), Sof 1:2-3: 🌍 egyetemes ítélet — az 1Móz 6:7 felsorolása és fordulata a próféta ítéletében (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Sof 1:2-3) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Sof 1:2: everything from on [the] surface of the [ground] [the] utterance of Yahweh
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Sof 1:3: humankind from on [the] surface of the [ground] [the] utterance of Yahweh
 
@@ -2047,7 +2090,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kárar H6979 ‘to cool’ · beér H0875 ‘well’ · maj H4325 ‘water’ · kén H3651 ‘so’ · kárar H6979 ‘to cool’ · ráá H7451 ‘distress’ · chámász H2555 ‘violence’ · sód H7701 ‘violence’ · sáma H8085 ‘to hear’ · páne H6440 ‘face’ · támíd H8548 ‘continuity’ · cholí H2483 ‘sickness’ · makká H4347 ‘wound’
   - Gépi: gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jer 6:7: ⚖️ visszhang — az erőszak hangja hallatszik a városban
+  - Funkció-mező (a lapon a hely mellett), Jer 6:7: ⚖️ visszhang — az erőszak hangja hallatszik a városban (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jer 6:7) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jer 6:7: a well water its so it has kept cool [evil] its [violence] and havoc it is heard in <the> it
 
 ### K113 · elofordulasok.tsv:236 (adat:kapcsolodas) · –, Hab 1:2
@@ -2061,7 +2104,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: án H0575 ‘where?’ · יהוה H3068 ‘LORD’ · sáva H7768 ‘to cry’ · sáma H8085 ‘to hear’ · záak H2199 ‘to cry out’ · chámász H2555 ‘violence’ · jása H3467 ‘to save’
   - Gépi: gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll; gépileg egyezik, de az állítás ennél több — szójelenlét: a mondat szerint a erőszak szava (chámász, H2555) a versben áll; TAHOT/TAGNT: áll
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Hab 1:2: 🙏 panasz — a próféta kiált az erőszak miatt
+  - Funkció-mező (a lapon a hely mellett), Hab 1:2: 🙏 panasz — a próféta kiált az erőszak miatt (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Hab 1:2) | forras=funkcio mező | ts=2026-11-10)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Hab 1:2: not you will hear I cry out to you [violence] and not you save
 
 ### K118 · elofordulasok.tsv:242 (adat:kapcsolodas) · Zsid 6:7-8
@@ -2072,7 +2115,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Mert a föld, a mely beiszsza a gyakorta reá hulló esőt és hasznos füvet terem azoknak, a kikért műveltetik, áldást nyer Istentől; A mely pedig töviseket és bojtorjánokat terem, megvetett és közel van az átokhoz, annak vége megégetés.
   - Héber/görög: γῆ G1093 ‘earth’ · πίνω G4095 ‘to drink’ · ἔρχομαι G2064 ‘to come/go’ · πολλάκις G4178 ‘often’ · ὑετός G5205 ‘rain’ · τίκτω G5088 ‘to give birth to’ · βοτάνη G1008 ‘crop’ · εὔθετος G2111 ‘suitable’ · γεωργέω G1090 ‘to farm’ · μεταλαμβάνω G3335 ‘to partake’ · εὐλογία G2129 ‘praise’ · θεός G2316 ‘God’ · ἐκφέρω G1627 ‘to bring/carry out’ · ἄκανθα G0173 ‘a thorn’ · τρίβολος G5146 ‘thistle’ · ἀδόκιμος G0096 ‘failing’ · κατάρα G2671 ‘curse’ · ἐγγύς G1451 ‘near’ · τέλος G5056 ‘goal/tax’ · καῦσις G2740 ‘burning’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsid 6:7-8: 🔗 példázat — a 3:17-18 szavai a föld termésének erkölcsi képében
+  - Funkció-mező (a lapon a hely mellett), Zsid 6:7-8: 🔗 példázat — a 3:17-18 szavai a föld termésének erkölcsi képében (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Zsid 6:7-8) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsid 6:8: thorns and thistles [is] worthless and [a curse] near to, of which the end [is] unto
 
 ### K119 · elofordulasok.tsv:243 (adat:kapcsolodas) · Jel 11:18
@@ -2083,7 +2126,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És megharagudtak a pogányok, és eljött a te haragod, és a halottak ideje, hogy megítéltessenek, és jutalmat adj a te szolgáidnak, a prófétáknak és a szenteknek, és a kik a te nevedet félik, kicsinyeknek és nagyoknak; és elpusztítsd azokat, a kik a földet pusztítják.
   - Héber/görög: ἔθνος G1484 ‘Gentile nation’ · ὀργίζω G3710 ‘to anger’ · ἔρχομαι G2064 ‘to come/go’ · ὀργή G3709 ‘wrath’ · καιρός G2540 ‘time/right time’ · νεκρός G3498 ‘dead’ · κρίνω G2919 ‘to judge’ · δίδωμι G1325 ‘to give’ · μισθός G3408 ‘wage’ · δοῦλος G1401 ‘slave’ · προφήτης G4396 ‘prophet’ · ἅγιος G0040 ‘holy’ · φοβέω G5399 ‘to fear’ · ὄνομα G3686 ‘name’ · μικρός G3398 ‘small’ · μέγας G3173 ‘great’ · διαφθείρω G1311 ‘to destroy’ · διαφθείρω G1311 ‘to destroy’ · γῆ G1093 ‘earth’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jel 11:18: ⚖️ tükörítélet — ugyanaz az ige a vétekre és az ítéletre, mint az 1Móz 6:12-13-ban
+  - Funkció-mező (a lapon a hely mellett), Jel 11:18: ⚖️ tükörítélet — ugyanaz az ige a vétekre és az ítéletre, mint az 1Móz 6:12-13-ban (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jel 11:18) | forras=funkcio mező | ts=2026-11-05)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jel 11:18: small and [to] the great, and [to destroy] those [destroying] the earth.
 
 ### K120 · elofordulasok.tsv:244 (adat:kapcsolodas) · Jel 19:2
@@ -2094,7 +2137,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Mert igazak és igazságosak az ő ítéletei, és azt a nagy paráznát, a mely a földet megrontotta az ő paráznaságával, elítélte, és megbosszúlta az ő szolgáinak vérét annak kezén.
   - Héber/görög: ἀληθινός G0228 ‘true’ · δίκαιος G1342 ‘just’ · κρίσις G2920 ‘judgment’ · κρίνω G2919 ‘to judge’ · πόρνη G4204 ‘prostitute’ · μέγας G3173 ‘great’ · ὅστις G3748 ‘who/which’ · φθείρω G5351 ‘to corrupt’ · γῆ G1093 ‘earth’ · πορνεία G4202 ‘sexual sin’ · ἐκδικέω G1556 ‘to avenge’ · αἷμα G0129 ‘blood’ · δοῦλος G1401 ‘slave’ · χείρ G5495 ‘hand’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jel 19:2: ⚖️ ítélet — a föld megrontójának elítélése; az 1Móz 6:11 romlás-mondatának igéjével
+  - Funkció-mező (a lapon a hely mellett), Jel 19:2: ⚖️ ítélet — a föld megrontójának elítélése; az 1Móz 6:11 romlás-mondatának igéjével (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jel 19:2) | forras=funkcio mező | ts=2026-11-08)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jel 19:2: the prostitute <the> great who [was corrupting] the earth with the sexual immorality
 
 ### K121 · elofordulasok.tsv:245 (adat:kapcsolodas) · Jel 22:3
@@ -2105,9 +2148,9 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És semmi elátkozott nem lesz többé; és az Istennek és a Báránynak királyiszéke benne lesz; és ő szolgái szolgálnak néki;
   - Héber/görög: πᾶς G3956 ‘all’ · κατανάθεμα G2652 ‘curse’ · εἰμί G1510 ‘to be’ · ἔτι G2089 ‘still’ · θρόνος G2362 ‘throne’ · θεός G2316 ‘God’ · ἀρνίον G0721 ‘lamb’ · εἰμί G1510 ‘to be’ · δοῦλος G1401 ‘slave’ · λατρεύω G3000 ‘to minister’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jel 22:3: 🔍 tematikus, nem lexikai — a kánon zárása: az átok megszűnik
+  - Funkció-mező (a lapon a hely mellett), Jel 22:3: 🔍 tematikus, nem lexikai — a kánon zárása: az átok megszűnik (proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, igehely=Jel 22:3) | forras=funkcio mező | ts=2026-11-05)
   - A lap más mondata ugyanarról a forrásról (szövegkiadás), HAMART-001.md:151: „A hatodik, a Jel 22:3, tematikus hely, a lánc szava nélkül; „elátkozott” szava a kritikai kiadásokban és a STEPBible Textus Receptus-adatában κατάθεμα (katathema), a Thayer-szótár a Textus Receptus egy kiadásának …”
   - A lap más mondata ugyanarról a forrásról (szövegkiadás), HAMART-001.md:151: „**Melyik görög szöveg a mérce.** Az újszövetségi helyeknél a Károli alapszövege, a Textus Receptus a mérce.”
   - A lap más mondata ugyanarról a forrásról (szövegkiadás), HAMART-001.md:151: „A motívum öt lexikai újszövetségi helyén a lánc szava a Textus Receptusban és a kritikai kiadásokban ugyanott áll.”
 
-(proveniencia: scope=motivumok/HAMART-001.md (rések) + adat/elofordulasok.tsv kapcsolodas (id=HAMART-001), 170 egység | forras=eszkozok/proza_allitas.py; TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, Karoli_1908.tsv, Targum_PD.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet, javaslat: csak jelzés) | ts=2026-12-20T12:28Z)
+(proveniencia: scope=motivumok/HAMART-001.md (rések) + adat/elofordulasok.tsv kapcsolodas (id=HAMART-001), 170 egység | forras=eszkozok/proza_allitas.py; TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, Karoli_1908.tsv, Targum_PD.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet, javaslat: csak jelzés) | ts=2026-12-20T12:41Z)

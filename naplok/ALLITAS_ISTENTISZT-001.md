@@ -115,7 +115,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: átak H6275 ‘to proceed’ · sám H8033 ‘there’ · har H2022 ‘mountain’ · kedem H6924 ‘front’ · bét-él H1008 ‘Bethel’ · bét-él H1008 ‘Bethel’ · nátá H5186 ‘to stretch’ · óhel H0168 ‘tent’ · bét-él H1008 ‘Bethel’ · bét-él H1008 ‘Bethel’ · jám H3220 ‘sea’ · aj H5857 ‘Ai’ · kedem H6924 ‘front’ · báná H1129 ‘to build’ · sám H8033 ‘there’ · mizbéach H4196 ‘altar’ · יהוה H3068 ‘LORD’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’
   - Gépi: ⚑ kizárólagos vagy egyetemes állítás („először”): lekérdezéssel igazolandó, vagy olvasatként jelölendő
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 12:8: 🔁 oltár és név — a segítségül hívás az oltárépítéshez kapcsolódik
+  - Funkció-mező (a lapon a hely mellett), 1Móz 12:8: 🔁 oltár és név — a segítségül hívás az oltárépítéshez kapcsolódik (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Móz 12:8) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 12:8: there an altar to Yahweh and [he called] on [[the] name of] Yahweh
 
 ### K54 ⚑ · elofordulasok.tsv:18 (adat:kapcsolodas) · 1Kir 18:25
@@ -127,7 +127,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · élijjá H0452 ‘Elijah’ · náví H5030 ‘prophet’ · baal H1168 ‘Baal’ · báchar H0977 ‘to choose’ · par H6499 ‘bullock’ · echád H0259 ‘one’ · ászá H6213 ‘to make’ · risón H7223 ‘first’ · attem H0859 ‘you(m.p.)’ · rav H7227 ‘many’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · elóhím H0430 ‘LORD’ · és H0784 ‘fire’ · szúm H7760 ‘to set’
   - Gépi: ⚑ kizárólagos vagy egyetemes állítás („elsőként”): lekérdezéssel igazolandó, vagy olvasatként jelölendő
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Kir 18:25: ⚔️ ellenpont — Illés a Baál prófétáit a formulával szólítja fel, az Úr neve nélkül
+  - Funkció-mező (a lapon a hely mellett), 1Kir 18:25: ⚔️ ellenpont — Illés a Baál prófétáit a formulával szólítja fel, az Úr neve nélkül (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Kir 18:25) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Kir 18:25: for you [are] the many and [call] on [[the] name of] god your and fire not
 
 ### K59 ⚑ · ISTENTISZT-001.md:105 (rés:ertelmezes) · –
@@ -208,7 +208,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sét H8352 ‘Seth’ · gam H1571 ‘also’ · jálad H3205 ‘to beget’ · bén H1121 ‘son’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · enós H0583 ‘Enosh’ · áz H0227 ‘then’ · chálal H2490 ‘to profane;_begin’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Séth fiának, Énósnak születése után a vers egy kort jelöl meg: … . A motívum helyei közül ez az első; a mondat nem nevez meg személyt, azt mondja ki, hogy ekkor kezdődött a segítségül hívás” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 4:26: 🌱 kezdet — a motívum első helye: a segítségül hívás kezdetét mondja ki, személy megnevezése nélkül
+  - Funkció-mező (a lapon a hely mellett), 1Móz 4:26: 🌱 kezdet — a motívum első helye: a segítségül hívás kezdetét mondja ki, személy megnevezése nélkül (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Móz 4:26) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 4:26: also he he was born a son and [he called] <obj.> [name] his Enosh then it was begun to [call] on [[the] name of] Yahweh
 
 ### K67 ⚑ · elofordulasok.tsv:15 (adat:kapcsolodas) · 1Móz 21:33
@@ -220,7 +220,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: náta H5193 ‘to plant’ · ésel H0815 ‘tamarisk(s)’ · beér seva H0884 ‘Beersheba’ · beér seva H0884 ‘Beersheba’ · kárá H7121 ‘to call’ · sám H8033 ‘there’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · él H0410 ‘LORD’ · ólám H5769 ‘LORD’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Ábrahám tamariskusfákat ültet Beérsebában, … . A név mellett itt isteni jelző is áll: az örökkévaló Isten, a héberben אֵל עוֹלָם ; oltárt a vers nem említ” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 21:33: ➕ jelzővel bővült név — a segítségül hívott név mellé az örökkévaló Isten jelzője kerül
+  - Funkció-mező (a lapon a hely mellett), 1Móz 21:33: ➕ jelzővel bővült név — a segítségül hívott név mellé az örökkévaló Isten jelzője kerül (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Móz 21:33) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 21:33: a tamarisk tree in Beer Sheba and [he called] there on [[the] name of] Yahweh [the] God of perpetuity
 
 ### K68 ⚑ · elofordulasok.tsv:17 (adat:kapcsolodas) · 1Kir 18:24
@@ -232,7 +232,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kárá H7121 ‘to call’ · sém H8034 ‘name’ · elóhím H0430 ‘LORD’ · aní ánóchí H0589 ‘I’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · hájá H1961 ‘to be’ · elóhím H0430 ‘LORD’ · áná H6030 ‘to answer’ · és H0784 ‘fire’ · elóhím H0430 ‘LORD’ · áná H6030 ‘to answer’ · kól H3605 ‘all’ · am H5971 ‘people’ · ámar H0559 ‘to say’ · tóv H2896 ‘pleasant’ · dávár H1697 ‘word’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Illés két hívást állít szembe egymással: … . Az lesz az Isten, aki tűz által felel: a formula itt annak a mércéje, melyik név hívására jön válasz, és a vers a két név hívását egy mondatban mondja ki” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Kir 18:24: ⚔️ szembeállítás — a formula két név hívását állítja egymással szembe
+  - Funkció-mező (a lapon a hely mellett), 1Kir 18:24: ⚔️ szembeállítás — a formula két név hívását állítja egymással szembe (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Kir 18:24) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Kir 18:24: and [you will call] on [[the] name of] god your and I [I will call] on [[the] name of] Yahweh and he will be the god
 
 ### K69 ⚑ · elofordulasok.tsv:19 (adat:kapcsolodas) · 1Kir 18:26
@@ -244,7 +244,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: lákach H3947 ‘to take’ · par H6499 ‘bullock’ · nátan H5414 ‘to give’ · ászá H6213 ‘to make’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · baal H1168 ‘Baal’ · bóker H1242 ‘morning’ · cóhar H6672 ‘midday’ · ámar H0559 ‘to say’ · baal H1168 ‘Baal’ · áná H6030 ‘to answer’ · ajin H0369 ‘nothing’ · kól H6963 ‘voice’ · ajin H0369 ‘nothing’ · áná H6030 ‘to answer’ · pászach H6452 ‘to limp’ · mizbéach H4196 ‘altar’ · ászá H6213 ‘to make’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A Baál prófétái reggeltől délig … , de … . A formula szerkezete megvan, a név helyén azonban a Baál neve áll, a héberben הַבַּעַל , és a hívásra nincs válasz” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Kir 18:26: ⚔️ válasz nélküli hívás — a Baál nevének hívására nem jön felelet
+  - Funkció-mező (a lapon a hely mellett), 1Kir 18:26: ⚔️ válasz nélküli hívás — a Baál nevének hívására nem jön felelet (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Kir 18:26) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Kir 18:26: to them and they prepared [it] and [they called] on [[the] name of] <the> Baal from the morning
 
 ### K70 ⚑ · elofordulasok.tsv:20 (adat:kapcsolodas) · 2Kir 5:11
@@ -256,7 +256,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kácaf H7107 ‘be angry’ · naamán H5283 ‘Naaman’ · hálach H1980 ‘to go’ · ámar H0559 ‘to say’ · hinné H2009 ‘behold’ · ámar H0559 ‘to say’ · jácá H3318 ‘to come out’ · jácá H3318 ‘to come out’ · ámad H5975 ‘to stand’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · elóhím H0430 ‘LORD’ · núf H5130 ‘to wave’ · jád H3027 ‘hand’ · mákóm H4725 ‘standing place’ · ászaf H0622 ‘to gather’ · cára H6879 ‘be leprous’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Naámán haragjában elmondja, mit várt Elizeustól: hogy kijön hozzá, és … . A formulát itt egy idegen mondja ki, Izrael prófétájának várt cselekvéseként, a gyógyítás mozdulata előtt” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 2Kir 5:11: 👁️ kívülálló szemével — egy idegen ismeri a formulát, és a prófétától várja
+  - Funkció-mező (a lapon a hely mellett), 2Kir 5:11: 👁️ kívülálló szemével — egy idegen ismeri a formulát, és a prófétától várja (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=2Kir 5:11) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 2Kir 5:11: he will come out continuously <to come> and he will stand and [he will call] on [[the] name of] Yahweh God his and he will wave
 
 ### K71 ⚑ · elofordulasok.tsv:21 (adat:kapcsolodas) · Sof 3:9
@@ -268,7 +268,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: áz H0227 ‘then’ · háfach H2015 ‘to overturn’ · am H5971 ‘people’ · száfá H8193 ‘lip’ · bárar H1305 ‘to purify’ · kárá H7121 ‘to call’ · kól H3605 ‘all’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · ávad H5647 ‘to serve’ · sechem H7926 ‘shoulder’ · echád H0259 ‘one’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Isten azt ígéri, hogy a népek ajkát tisztává változtatja, … . A formula itt nem egy ember vagy Izrael cselekvése, hanem a népekre vonatkozó jövőbeli ígéret” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Sof 3:9: 🔮 a népek ígérete — a segítségül hívás minden népre kiterjed
+  - Funkció-mező (a lapon a hely mellett), Sof 3:9: 🔮 a népek ígérete — a segítségül hívás minden népre kiterjed (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Sof 3:9) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Sof 3:9: to peoples a lip purified to [call] all of them on [[the] name of] Yahweh to serve him a shoulder
 
 ### K72 ⚑ · elofordulasok.tsv:22 (adat:kapcsolodas) · Zsolt 116:4
@@ -280,7 +280,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · kárá H7121 ‘to call’ · ánná H0577 ‘Please!’ · יהוה H3068 ‘LORD’ · málat H4422 ‘to escape’ · nefes H5315 ‘soul’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A zsoltáros felidézi a bajt, amelyben volt: … , és kéri, hogy az Úr szabadítsa meg a lelkét. A formula itt első személyben, a szabadulásért mondott könyörgés szavaként áll” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 116:4: 🙏 könyörgés — a segítségül hívás a bajban mondott személyes kérés
+  - Funkció-mező (a lapon a hely mellett), Zsolt 116:4: 🙏 könyörgés — a segítségül hívás a bajban mondott személyes kérés (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Zsolt 116:4) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 116:4: and on [[the] name of] Yahweh [I called] I beg you O Yahweh deliver ! life
 
 ### K73 ⚑ · elofordulasok.tsv:23 (adat:kapcsolodas) · Zsolt 116:13
@@ -292,7 +292,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: kósz H3563 ‘cup’ · jesúá H3444 ‘salvation’ · nászá H5375 ‘to lift’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · kárá H7121 ‘to call’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A megszabadult zsoltáros fogadalma: … . Ugyanaz a formula, amely a zsoltár 4. versében a bajban hangzott el, itt a hála cselekvésének része” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 116:13: 🍷 hála — a szabadulás után ugyanaz a formula a hálaadás része
+  - Funkció-mező (a lapon a hely mellett), Zsolt 116:13: 🍷 hála — a szabadulás után ugyanaz a formula a hálaadás része (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Zsolt 116:13) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 116:13: a cup of salvation<s> I will lift up and on [[the] name of] Yahweh [I will call]
 
 ### K74 ⚑ · elofordulasok.tsv:24 (adat:kapcsolodas) · Zsolt 116:17
@@ -304,7 +304,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: závach H2076 ‘to sacrifice’ · zevach H2077 ‘sacrifice’ · tódá H8426 ‘thanksgiving’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · kárá H7121 ‘to call’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „A zsoltár harmadszor mondja ki a formulát: … . A segítségül hívás itt a hálaáldozat mellett áll, a 13. vers fogadalmát ismételve” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Zsolt 116:17: 🔁 ismétlés a hálaáldozatnál — a zsoltár harmadik segítségül hívása
+  - Funkció-mező (a lapon a hely mellett), Zsolt 116:17: 🔁 ismétlés a hálaáldozatnál — a zsoltár harmadik segítségül hívása (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Zsolt 116:17) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Zsolt 116:17: I will sacrifice a sacrifice of thanksgiving and on [[the] name of] Yahweh [I will call]
 
 ### K75 ⚑ · elofordulasok.tsv:26 (adat:kapcsolodas) · 1Kor 1:2
@@ -316,7 +316,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ἐκκλησία G1577 ‘assembly’ · θεός G2316 ‘God’ · εἰμί G1510 ‘to be’ · Κόρινθος G2882 ‘Corinth’ · ἁγιάζω G0037 ‘to sanctify’ · Χριστός G5547 ‘Christ’ · Ἰησοῦς G2424 ‘Jesus/Joshua’ · κλητός G2822 ‘called’ · ἅγιος G0040 ‘holy’ · πᾶς G3956 ‘all’ · ἐπικαλέω G1941 ‘to call (on)/name’ · ὄνομα G3686 ‘name’ · κύριος G2962 ‘lord’ · Ἰησοῦς G2424 ‘Jesus/Joshua’ · Χριστός G5547 ‘Christ’ · πᾶς G3956 ‘all’ · τόπος G5117 ‘place’ · τε G5037 ‘and/both’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Pál a korinthusi gyülekezetet köszönti, … . A név után itt Jézus Krisztus neve áll, és a vers a gyülekezet mellé állítja mindazokat, akik őt segítségül hívják” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Kor 1:2: ⛪ Jézus Krisztus neve — a segítségül hívók Jézus Krisztus nevét hívják, a gyülekezettel együtt
+  - Funkció-mező (a lapon a hely mellett), 1Kor 1:2: ⛪ Jézus Krisztus neve — a segítségül hívók Jézus Krisztus nevét hívják, a gyülekezettel együtt (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Kor 1:2) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Kor 1:2: called holy, together with all those [calling on] the name of the Lord of us
 
 ### K76 ⚑ · elofordulasok.tsv:27 (adat:kapcsolodas) · ApCsel 22:16
@@ -328,7 +328,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: νῦν G3568 ‘now’ · τίς G5101 ‘which?’ · μέλλω G3195 ‘to ensue’ · ἀνίστημι G0450 ‘to arise’ · βαπτίζω G0907 ‘to baptize’ · ἀπολούω G0628 ‘to wash off’ · ἁμαρτία G0266 ‘sin’ · ἐπικαλέω G1941 ‘to call (on)/name’ · ὄνομα G3686 ‘name’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Pál megtérésének elbeszélésében Ananiás így szól hozzá: … A segítségül hívás a keresztség mellett áll; a Textus Receptus itt az Úr nevét mondja , a kritikai szövegkiadás az ő nevét” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), ApCsel 22:16: 💧 keresztség — a segítségül hívás a megtérés és a keresztség mellett
+  - Funkció-mező (a lapon a hely mellett), ApCsel 22:16: 💧 keresztség — a segítségül hívás a megtérés és a keresztség mellett (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=ApCsel 22:16) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), ApCsel 22:16: and do yourself wash away the sins of you [calling on] the name of Him.
   - A lap más mondata ugyanarról a forrásról (szövegkiadás), ISTENTISZT-001.md:145: „A négy újszövetségi hely közül egyben tér el a kritikai szövegkiadás, és ott sem a görög igében, hanem a név után álló szóban: az ApCsel 22:16-ban a Textus Receptus az Urat mondja (τοῦ κυρίου, tú küriú), a kritikai …”
   - A lap más mondata ugyanarról a forrásról (szövegkiadás), ISTENTISZT-001.md:145: „**Melyik görög szöveg a mérce.** Az újszövetségi helyeknél a Károli alapszövege, a Textus Receptus a mérce.”
@@ -342,7 +342,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Héber/görög: ámar H0559 ‘to say’ · aní ánóchí H0589 ‘I’ · ávar H5674 ‘to pass’ · kól H3605 ‘all’ · túv H2898 ‘goodness’ · páne H6440 ‘face’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · páne H6440 ‘face’ · chánan H2603 ‘be gracious’ · chánan H2603 ‘be gracious’ · rácham H7355 ‘to have compassion’ · rácham H7355 ‘to have compassion’
   - Gépi: ⚑ az idézet a vers szövege (Károli 1908: egyezik), de a mondat az idézeten túl is állít a versről: „Az Úr azt ígéri Mózesnek, hogy dicsősége elvonul előtte, és azt mondja: … . A héber szerkezet ugyanaz, mint a segítségül hívás formulájában, a hívás igéje, a név és utána az Úr neve; a magyar …” — ez a rész kézi
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 2Móz 33:19: 📣 kiáltás a néven — a formula szerkezete az Úr saját mondatában; a fordítás kiáltásként adja vissza
+  - Funkció-mező (a lapon a hely mellett), 2Móz 33:19: 📣 kiáltás a néven — a formula szerkezete az Úr saját mondatában; a fordítás kiáltásként adja vissza (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=2Móz 33:19) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 2Móz 33:19: my on face your and [I will proclaim] <in> [[the] name of] Yahweh <to> before you and
 
 ### K1 · ISTENTISZT-001.md:11 (rés:kivonat) · 1Móz 12:8, 1Móz 13:4, 1Móz 26:25, 1Móz 21:33
@@ -1135,7 +1135,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Annak az oltárnak helyére, melyet ott elsőben készített vala: és segítségűl hívá ott Ábrám az Úrnak nevét.
   - Héber/görög: mákóm H4725 ‘standing place’ · mizbéach H4196 ‘altar’ · ászá H6213 ‘to make’ · sám H8033 ‘there’ · risón H7223 ‘first’ · kárá H7121 ‘to call’ · sám H8033 ‘there’ · avrám H0087 ‘Abraham’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 13:4: 🔁 visszatérés — ugyanannál az oltárnál ismétlődik a segítségül hívás
+  - Funkció-mező (a lapon a hely mellett), 1Móz 13:4: 🔁 visszatérés — ugyanannál az oltárnál ismétlődik a segítségül hívás (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Móz 13:4) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 13:4: he had made there at the former [time] and [he called] there Abram on [[the] name of] Yahweh
 
 ### K53 · elofordulasok.tsv:16 (adat:kapcsolodas) · 1Móz 26:25
@@ -1146,7 +1146,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Oltárt építe azért ott, és segítségűl hívá az Úrnak nevét, s felvoná ott az ő sátorát; Izsák szolgái pedig kútat ásának ottan.
   - Héber/görög: báná H1129 ‘to build’ · sám H8033 ‘there’ · mizbéach H4196 ‘altar’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · nátá H5186 ‘to stretch’ · sám H8033 ‘there’ · óhel H0168 ‘tent’ · kárá H3738 ‘to pierce’ · sám H8033 ‘there’ · eved H5650 ‘servant;_slave’ · jicchák H3327 ‘Isaac’ · beér H0875 ‘well’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 1Móz 26:25: 👨‍👦 öröklés — Ábrahám gyakorlatát Izsák ugyanazokkal az elemekkel folytatja
+  - Funkció-mező (a lapon a hely mellett), 1Móz 26:25: 👨‍👦 öröklés — Ábrahám gyakorlatát Izsák ugyanazokkal az elemekkel folytatja (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=1Móz 26:25) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 1Móz 26:25: and he built there an altar and [he called] on [[the] name of] Yahweh and he pitched there tent
 
 ### K55 · elofordulasok.tsv:25 (adat:kapcsolodas) · Jóel 2:32
@@ -1157,7 +1157,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: De mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül; mert a Sion hegyén és Jeruzsálemben lészen a szabadulás, a mint megigérte az Úr, és a megszabadultak közt lesznek azok, a kiket elhí az Úr!
   - Héber/görög: hájá H1961 ‘to be’ · kól H3605 ‘all’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’ · málat H4422 ‘to escape’ · har H2022 ‘mountain’ · cijjón H6726 ‘Jerusalem’ · jerúsálajim jerúsálajim H3389 ‘Jerusalem’ · hájá H1961 ‘to be’ · pelétá H6413 ‘survivor’ · ámar H0559 ‘to say’ · יהוה H3068 ‘LORD’ · száríd H8300 ‘survivor’ · יהוה H3068 ‘LORD’ · kárá H7121 ‘to call’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Jóel 2:32: 🎯 ígéret — a segítségül hívás a megmenekülés feltétele; az Újszövetség ezt a mondatot idézi
+  - Funkció-mező (a lapon a hely mellett), Jóel 2:32: 🎯 ígéret — a segítségül hívás a megmenekülés feltétele; az Újszövetség ezt a mondatot idézi (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Jóel 2:32) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Jóel 2:32: and it will be every [one] who [he will call] on [[the] name of] Yahweh he will escape for on [the] mountain of Zion and in Jerusalem it will be an escaped remnant just as he has said Yahweh and among the survivors whom Yahweh [[will be] calling]
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:91: „Az első csoport Jóel ígéretétől vezet az Újszövetségig: az ApCsel 2:21 görögül szó szerint a Jóel 2:32 görög fordítását hozza, a Róm 10:13 ugyanezt a mondatot a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül, egy …”
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:107: „**A Róm 10:13 „Ura”: az Úr Jóel könyvében, vagy Jézus.** Pál a Jóel 2:32-t idézi, ahol a héber szövegben az Úr neve, a יְהוָה (Jahve) áll, és a görög fordítás ezt κύριος (küriosz) szóval adja vissza.”
@@ -1171,7 +1171,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Az Úr pedig leszálla felhőben, és ott álla ő vele, és nevén kiáltá az Urat:
   - Héber/görög: járad H3381 ‘to go down’ · יהוה H3068 ‘LORD’ · ánán H6051 ‘cloud’ · jácav H3320 ‘to stand’ · im H5973 ‘with’ · sám H8033 ‘there’ · kárá H7121 ‘to call’ · sém H8034 ‘name’ · יהוה H3068 ‘LORD’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), 2Móz 34:5: 📣 kiáltás a néven — a 2Móz 33:19-ben ígért jelenetben ugyanaz a szerkezet áll
+  - Funkció-mező (a lapon a hely mellett), 2Móz 34:5: 📣 kiáltás a néven — a 2Móz 33:19-ben ígért jelenetben ugyanaz a szerkezet áll (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=2Móz 34:5) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), 2Móz 34:5: he stood with him there and [he proclaimed] <in> [[the] name of] Yahweh
 
 ### K57 · elofordulasok.tsv:248 (adat:kapcsolodas) · ApCsel 2:21
@@ -1182,7 +1182,7 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: És lészen, hogy mindaz, a ki az Úrnak nevét segítségül hívja, megtartatik.
   - Héber/görög: εἰμί G1510 ‘to be’ · πᾶς G3956 ‘all’ · ἄν G0302 ‘if’ · ἐπικαλέω G1941 ‘to call (on)/name’ · ὄνομα G3686 ‘name’ · κύριος G2962 ‘lord’ · σῴζω G4982 ‘to save’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), ApCsel 2:21: 🎯 idézet — a Jóel-ígéret az Újszövetségben, szó szerint
+  - Funkció-mező (a lapon a hely mellett), ApCsel 2:21: 🎯 idézet — a Jóel-ígéret az Újszövetségben, szó szerint (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=ApCsel 2:21) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), ApCsel 2:21: And it will be, everyone who when [they shall call upon] the name of [the] Lord will be saved.’
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:91: „Az első csoport Jóel ígéretétől vezet az Újszövetségig: az ApCsel 2:21 görögül szó szerint a Jóel 2:32 görög fordítását hozza, a Róm 10:13 ugyanezt a mondatot a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül, egy …”
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:63: „**Jelentősége:** a héber hívás-ige görög megfelelőiből a héber szó „Megfelelők a másik nyelven” pontja 49 különböző szót sorol fel, a formula helyein viszont a görög fordítás többnyire ugyanazt az igét választja.”
@@ -1196,10 +1196,10 @@ Minden tételnél a kérdés: azt mondja-e a vers (a Károli és a héber/görö
   - Károli: Mert minden, a ki segítségül hívja az Úr nevét, megtartatik.
   - Héber/görög: πᾶς G3956 ‘all’ · ἄν G0302 ‘if’ · ἐπικαλέω G1941 ‘to call (on)/name’ · ὄνομα G3686 ‘name’ · κύριος G2962 ‘lord’ · σῴζω G4982 ‘to save’
 - **Mondaton kívüli adat** (a mondat része ezekhez is mérendő: a funkció-mező is állítás a helyről; ki beszél, ki cselekszik; a szótár és a lap más mondata)
-  - Funkció-mező (a lapon a hely mellett), Róm 10:13: 🎯 idézet — Pál a Jóel-ígéretet mindenkire érvényesnek mondja
+  - Funkció-mező (a lapon a hely mellett), Róm 10:13: 🎯 idézet — Pál a Jóel-ígéretet mindenkire érvényesnek mondja (proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, igehely=Róm 10:13) | forras=funkcio mező | ts=2026-11-12)
   - Angol tükörfordítás (TAHOT/TAGNT, a gerinc-szavak körül), Róm 10:13: Whoever for that maybe [may call upon] the name of [the] Lord will be saved.
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:91: „Az első csoport Jóel ígéretétől vezet az Újszövetségig: az ApCsel 2:21 görögül szó szerint a Jóel 2:32 görög fordítását hozza, a Róm 10:13 ugyanezt a mondatot a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül, egy …”
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:107: „**A Róm 10:13 „Ura”: az Úr Jóel könyvében, vagy Jézus.** Pál a Jóel 2:32-t idézi, ahol a héber szövegben az Úr neve, a יְהוָה (Jahve) áll, és a görög fordítás ezt κύριος (küriosz) szóval adja vissza.”
   - A lap más mondata ugyanarról a forrásról (LXX), ISTENTISZT-001.md:107: „Az egyik olvasat szerint a Róm 10:13 „Úr”-a ugyanaz, mint Jóelnél: Pál mondata a Jóel 2:32 görög fordításának mondata, amelyben a κύριος a héber Jahve helyén áll, és a mondat az idézetben sem kap új alanyt.”
 
-(proveniencia: scope=motivumok/ISTENTISZT-001.md (rések) + adat/elofordulasok.tsv kapcsolodas (id=ISTENTISZT-001), 114 egység | forras=eszkozok/proza_allitas.py; TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, Karoli_1908.tsv, Targum_PD.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet, javaslat: csak jelzés) | ts=2026-12-20T12:28Z)
+(proveniencia: scope=motivumok/ISTENTISZT-001.md (rések) + adat/elofordulasok.tsv kapcsolodas (id=ISTENTISZT-001), 114 egység | forras=eszkozok/proza_allitas.py; TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, Karoli_1908.tsv, Targum_PD.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet, javaslat: csak jelzés) | ts=2026-12-20T12:40Z)
