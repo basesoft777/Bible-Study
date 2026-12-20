@@ -6,6 +6,18 @@ Alap: a szerkesztő, 2026-12-19, a kérdésre „Induljon most a kiadási út a 
 
 **Pillanatkép.** A Károli- és az adat-bevitel párhuzamosan fut, és változtatja a lapot; a darabszám a mért friss lapra szól, nem végleges helyszám. A család oka az irányadó.
 
+
+## B0. A KI16-ba előre felvett leletek (a szerkesztő, 2026-12-20: „Igen, vedd fel a KI16-ba”)
+
+A KI10 teljes kapujának olvasói mérce-eltéréséből (`naplok/F241_pontcim_olvasoi_merce_elteres.md`); a KI15 családlistája mellé, a KI16 rétegcsomagjaiba.
+
+| jel | réteg | lap | hiba | ok | mérce |
+|---|---|---|---|---|---|
+| B0-1 | generátor | /1Moz/1/5 | a H0259 két szemantikus domén-sora (Quantity, Frequency) futásonként helyet cserélhet | `eszkozok/olvaso_szerver/lekerdezesek.py:605-606` `ORDER BY r.strong, r.lexid`; a két sor lexid-je azonos, harmadik rendezési kulcs nincs | determinisztikus sorrend (harmadik kulcs), az olvasói mérce utána frissül |
+| B0-2 | adat | /szo/G0264 | a Thayer gépi magyar fordítása a „future ἁμαρτήσω” alakjegyzék-címkét „tulajdonképpen”-nek adja: hamis olvasói tartalom | a Thayer-fordítás sora (`adat/forditasok.tsv`, a G0264 szakasza) | a címke az alakot nevezi meg; a mérce utána frissül |
+
+`scope=F241 KI16 felvétel | forras=manual | ts=2026-12-20`
+
 ## A. Generátoroldali ellenőrzőlista (D35 kivétel; az ANTROP-001 két olvasói naplójából, okkeresés nélkül)
 
 Forrás: `naplok/KIADAS_ANTROP-001_atolvasas.md` (Opus, „O”) és `naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md` (Codex, „C”); az ANTROP-lap sorszámai a 7ba1665e0-s friss lapra szólnak. Családonként egy példahely. Az ANTROP-001 mostani lapján okkeresés nem fut (D35, a szerkesztő: „ezen felesleges visszakeresni a hibát mert egy keverék lap”); a lista a HAMART-001 és az ISTENTISZT-001 átolvasása mellé kerül, és a nulláról írt ANTROP-001 kiadása előtt is végig kell menni rajta. A DeepSeek-féle előszűrt lista a doku-gazda PR-jával érkezik; ha bent van, ide kerül a kiegészítése.
