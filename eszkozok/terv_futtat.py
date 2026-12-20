@@ -857,6 +857,7 @@ def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
             ki = b''
         return 'időtúllépés', ki.decode('utf-8', errors='replace') if isinstance(ki, bytes) else (ki or '')
     except (OSError, subprocess.SubprocessError):
+        _folyamatfa_lol(p)   # a communicate hibájánál se maradjon futó gyerek (a docstring szerint)
         return 'nem indult', ''
     except BaseException:   # megszakítás (KeyboardInterrupt is) vagy bármilyen más kivétel: a fa leáll, a kivétel továbbmegy
         _folyamatfa_lol(p)
