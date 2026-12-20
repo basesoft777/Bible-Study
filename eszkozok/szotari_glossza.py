@@ -235,6 +235,13 @@ _THAYER_META = re.compile(r'(?i)Septuaginta|használ|\bidő\b|aoriszt|alakban|sz
                           r'írásokban|\bvö\.|\bl\.\s|nőnemű|hímnemű|semlegesnemű|főnév|ige\b|^\s*csak\b')
 
 
+# F241-KI16-B0-2: a Thayer „properly:”, „hence”, „i. e.”, „figuratively” jelölőinek fordítása önmagában (a „:”/„;” előtti
+# darab) nem meghatározás; a darab ilyenkor kimarad, a következő érvényes lép a helyére (G0264 „tulajdonképpen:”).
+_THAYER_JELOLO_SZO = (r'tulajdonképpen|szó szerint|átvitt értelemben|képletesen|metonímiával|innen|azaz|általánosan|jelentése|'
+                      r'tágabb értelemben|szűkebb értelemben|eredetileg|különösen')
+THAYER_JELOLO_RX = re.compile(r'(?i)(?:%s)(?:[\s,]+(?:%s))*' % (_THAYER_JELOLO_SZO, _THAYER_JELOLO_SZO))
+
+
 def _nyers(hu):
     """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
     (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
@@ -262,7 +269,7 @@ def _thayer_fej_glossza(hu):
                 or _THAYER_META.search(r) or _KLASSZIKUS.search(r)):
             continue
         g = olvasoi_glossza('', '', r)
-        if g:
+        if g and not THAYER_JELOLO_RX.fullmatch(g.strip(' ,.')):
             return g
     return None
 
