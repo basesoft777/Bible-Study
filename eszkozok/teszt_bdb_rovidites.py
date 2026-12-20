@@ -121,11 +121,11 @@ class HeberSorrend(unittest.TestCase):
         self.assertEqual(BR.heber_sorrend_javit('x אב y', 'H0001', jav, betu=False), 'x בא y')
         self.assertEqual(BR.heber_sorrend_javit('x א ב y', 'H0001', jav, betu=False), 'x בא y')
 
-    def test_lanc_egymasba_ero_parok(self):
-        # F241 (DeepSeek-javaslat): az „ע עד” → „עד ע” cseréje létrehozza az „ע ׳חק” futamot, amelyet a menet
-        # ismétlése (fixpont) cserél le; a két javított alak együtt áll elő.
+    def test_lanc_nem_fut_tovabb(self):
+        # F241: egy menet fut; az egymásba érő párok második cseréje (H5769/14) a táblában gépi javításból kizárt
+        # (DT445, `jelolt_marad`) futamot rossz sorrendre írná („עד חק ע׳” a helyes „חק עד ע׳” helyett)
         jav = {'H5769': [('ע ׳חק', 'חק ע׳'), ('ע עד', 'עד ע')]}
-        self.assertEqual(BR.heber_sorrend_javit('a ע עד ׳חק b', 'H5769', jav, betu=False), 'a עד חק ע׳ b')
+        self.assertEqual(BR.heber_sorrend_javit('a ע עד ׳חק b', 'H5769', jav, betu=False), 'a עד ע ׳חק b')
 
     def test_b78_zarojel_a_keresesben(self):
         # F241: a pár „ׅ”-je (U+05C5, a „)” hibás kódolása) a B78 által javított szövegben „)”-nek felel meg, és a
@@ -146,18 +146,6 @@ class HeberSorrend(unittest.TestCase):
         # a rövidebb pár a hosszabb pár célalakján belül nem fut le a második menetben
         jav = {'H0001': [('אב גד דה', 'דה אב גד'), ('אב גד', 'גד אב')]}
         self.assertEqual(BR.heber_sorrend_javit('x אב גד דה y', 'H0001', jav, betu=False), 'x דה אב גד y')
-
-    def test_lanc_nyoma_konzervativ(self):
-        # a második menet által átírt első menetbeli csere kiesik a nyomból, a második menet cseréje nem kerül bele;
-        # a független, változatlan csere kimeneti tartománya a végső szövegre mutat
-        jav = {'H5769': [('ע ׳חק', 'חק ע׳'), ('ע עד', 'עד ע'), ('ב ג', 'ג ב')]}
-        nyom = []
-        ki = BR._sorrend_csere('ב ג x ע עד ׳חק', 'H5769', jav, nyom)
-        self.assertEqual(ki, 'ג ב x עד חק ע׳')
-        self.assertEqual([(n[2], n[3]) for n in nyom], [('ב ג', 'ג ב')])
-        for b, e, regi, cel, kb, ke in nyom:
-            self.assertEqual(ki[kb:ke], cel)
-
 
 class Izolal(unittest.TestCase):
 
