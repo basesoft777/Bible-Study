@@ -442,6 +442,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Ami nem változik:** csomagonként egy kör, újraellenőrzés nélkül (D46 4.); a D44 többi pontja változatlan (a gépi kapuk, a Sonnet-minta adatnál).
 
 - **Módosítás** (a szerkesztő, 2026-12-20: „csak high legyen”): az effort `max` helyett `high`.
+- **A hívás alakja** (a szerkesztő, 2026-12-20: „Az ellenőrnél is figyeljünk erre!”; a MiniMax Anthropic-API leírása szerint az M4 alapértelmezett effortja `max`): az effort kifejezetten `output_config.effort: "high"`, `thinking: {"type": "adaptive"}`; a `claude -p --effort` kapcsolóra nem hagyatkozunk (a kliens a MiniMax-modellt nem ismeri fel). Közvetlen, eszköz nélküli API-hívás, streaminggel, minden esemény azonnal fájlba mentve; ügynökhurok nincs (a 2026-12-20-i elszaladt futás tanulsága: 137 hívás, kb. 5,2 M token, eredmény nélkül). A futtató máshoz, mint `high`, nem indul, és a kimenet `result` sora rögzíti a tényleges effortot.
 
 ## Nyitott kérdések
 
