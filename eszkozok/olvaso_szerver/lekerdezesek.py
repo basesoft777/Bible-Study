@@ -599,11 +599,12 @@ def ubs_tisztit(s):
 def ubs_dbh(con, ig):
     """[(strong, lexid, domen, definicio_rovid, glosszak)] az előfordulásra (referencia ∩ jelentés). F230: csak a versben ténylegesen álló
     Strong-számok (a vers `token_eredeti` Strongjai); az UBS a vers összes referenciáját tárolja, azonos lexémával a szomszédos számokat is
-    (1Móz 1:1: H0854, H0855 a H0853 mellett). Token nélküli versnél nincs szűrés. A feloldatlan `{L:…}` jelölő olvasható."""
+    (1Móz 1:1: H0854, H0855 a H0853 mellett). Token nélküli versnél nincs szűrés. A feloldatlan `{L:…}` jelölő olvasható. F241-KI16-B0-1: azonos lexid több domén-sorral (H0259: Quantity, Frequency) is determinisztikus: a harmadik kulcs
+    a domén-kód (UBS-sorrend), a negyedik a domén neve."""
     vers = {hnorm(sn) or sn for (sn,) in con.execute('SELECT strong_nyers FROM token_eredeti WHERE igehely=?', (ig,)) if sn}
     sorok = con.execute(
         'SELECT DISTINCT r.strong, r.lexid, j.domen, j.definicio_rovid, j.glosszak FROM ubs_dbh_referenciak r '
-        'JOIN ubs_dbh_jelentesek j ON j.lexid=r.lexid WHERE r.igehely=? ORDER BY r.strong, r.lexid', (ig,)).fetchall()
+        'JOIN ubs_dbh_jelentesek j ON j.lexid=r.lexid WHERE r.igehely=? ORDER BY r.strong, r.lexid, j.domen_kod, j.domen', (ig,)).fetchall()
     return [(st, lex, dom, ubs_tisztit(df), ubs_tisztit(gl)) for st, lex, dom, df, gl in sorok if not vers or (hnorm(st) or st) in vers]
 
 
