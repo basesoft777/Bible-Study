@@ -6,12 +6,13 @@
 
 Változatlan az előző átadóhoz (`naplok/F241_kapitany_atado_2026-12-20c.md` „Munkamód”). Kiegészítés: **gazdát csak a szerkesztő saját üzenetére indított körben lehet indítani**; gazda- vagy alágens-üzenet körében az app elutasítja → kártya (`own_initiative`), a szerkesztő kattint.
 
-## Első teendő: három kapu (a szerkesztő, 2026-12-20: „ebből legyen szabály, de gondolom szabály csak nem tartjuk be”; „igen, az új kapitány indítsa”)
+## Első teendő: négy kapu (a szerkesztő, 2026-12-20: „ebből legyen szabály, de gondolom szabály csak nem tartjuk be”; „igen, az új kapitány indítsa”)
 
 Kis kód-PR (Sonnet-kódoló; ellenőr MiniMax v2, mert tisztán kód, D48), a szabály szövege a kapu hibaüzenetében (DT952: nem a mindig betöltött fájlokba):
 1. `eszkozok/inditas_fugges_or.py` bővítése: a `start_session` `prompt` kb. 1500 karakter fölött elutasítva — „a briefet a közös mappába írd, és az útját add át”.
 2. Új hook a gazda-sessionökben (cím „Gazda …”): a `SendMessage` `message` kb. 1200 karakter fölött elutasítva — részletek fájlba, az üzenetben a döntést kérő mondat és az út.
 3. Figyelmeztető hook a kapitány-sessionben: egy eszközkimenet kb. 8 ezer token fölött → jelzés („hosszabb olvasás alágensre”); nem tilt.
+4. **A MiniMax munkája nem vehető vissza** (a szerkesztő kérdése: „mi az oka hogy a sessionok rendszerint visszaveszik a feldatot?”; válasz: „igen, írd az átadóba”): (a) a MiniMax-commit jelölése (`Co-Authored-By: MiniMax-M4`, a futtató klónból); (b) CI-kapu: MiniMax-feladatnak jelölt PR-ban (címke vagy a PR első sora) a kódfájlt vagy adatsort érintő commitokon kötelező a jelölés, Claude-commit csak a mérce fájljain (tesztek, mérő TSV); (c) hook a MiniMax-gazda sessionjében: `Edit`/`Write` csak a mérce fájljain és a scratch-mappában. Az okok: a saját javítás lépésenként olcsóbbnak látszik; a „kész” hajt; az ellenőrzés átcsúszik írásba; a „mérce saját hibája” kivétel tágul (#1330 K0); a tervezés előre megoldja a feladatot (D50); a szabály csak szöveg.
 Ok: ez a kapitány 84 ezerről indult, és a hosszú beírt briefek (a KI14-é kétszer), kb. 40 teljes szövegű gazdaüzenet és a kézi olvasás vitte el a keretet.
 
 ## A kritikus út most
