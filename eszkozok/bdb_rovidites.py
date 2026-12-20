@@ -316,7 +316,7 @@ def maqqef_javit(szoveg):
 # A DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli: „עַלאשֵׁם” = „עַל־שֵׁם”, „אֶלאתּוֺךְ” =
 # „אֶל־תּוֺךְ”. Szabály (a kapitány döntése, 2026-12-20): a pontozott עַל, אֶל, אֶת, אֵת, מַה szóalak (előtte szóhatár: nem
 # héber betű és nem pont) után álló, pont nélküli „א”, amelyet közvetlenül héber mássalhangzó követ → maqqéf. A כִּי nincs
-# felvéve (a כִּיאוֺר valódi szó; a következő betű lehet az U+FB2A-féle bemutatási alak is); a pontozatlan előtag (אלאלת) és a pontozott álef-szó (עַלאֲֿשֶׁר: az „א”-nak van pontja) marad.
+# felvéve (a maqqéf után kezdődő szó is szó: „עַל־מַה־זֶּה”; a כִּיאוֺר valódi szó; a következő betű lehet az U+FB2A-féle bemutatási alak is); a pontozatlan előtag (אלאלת) és a pontozott álef-szó (עַלאֲֿשֶׁר: az „א”-nak van pontja) marad.
 _MQ_JEL = '[\u0591-\u05bd\u05bf-\u05c7]'
 _MQ_MHG = '[\u05b1-\u05bb]'      # magánhangzó-pont (a sva, U+05B0 nem)
 
@@ -325,7 +325,7 @@ def _mq_szo(a, b):
     return a + _MQ_JEL + '*?' + _MQ_MHG + _MQ_JEL + '*' + b + _MQ_JEL + '*'
 
 
-_MQ_ALEF = re.compile('(?<![\u05d0-\u05ea\u0591-\u05c7])(' + '|'.join(
+_MQ_ALEF = re.compile('(?<![\u05d0-\u05ea\u0591-\u05bd\u05bf-\u05c7])(' + '|'.join(
     _mq_szo(a, b) for a, b in (('ע', 'ל'), ('א', 'ל'), ('א', 'ת'), ('מ', 'ה'))) + ')\u05d0(?=[\u05d0-\u05ea\ufb1d-\ufb4f])')
 
 

@@ -258,6 +258,10 @@ class MaqqefAlef(unittest.TestCase):
             self.assertEqual(nfc(BR.maqqef_alef_javit(regi)), nfc(uj), regi)
             self.assertEqual(nfc(BR.heber_sorrend_javit(regi, 'H0001', javitasok={}, betu=False)), nfc(uj), regi)
 
+    def test_maqqef_utani_szo(self):
+        # „עַל־מַה־זֶּה”: a maqqéf után kezdődő előtag is szóhatáros (a forrásban a rafe + „א”)
+        self.assertEqual(nfc(BR.maqqef_alef_javit('עַל־מַהאזֶּה')), nfc('עַל־מַה־זֶּה'))
+
     def test_alpozitivok_valtozatlanok(self):
         for sz in self.VALTOZATLAN:
             self.assertEqual(BR.maqqef_alef_javit(sz), sz)
