@@ -469,6 +469,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **ok-azonosító:** `pontcim`, `BDB-GLOSSZA-ELSO-ALANY`, `SECE-HEBER-BETUCSERE`, `BDB-HIVATKOZAS-STRONG-NINCS`.
 - **mi a hiba:** nem hiba. Az E51 ezeken az okokon a küszöb alatti pontosságot elfogadva kezeli (pontcim 0,28, DT1215; a másik három 0,39 / 0,18 / 0,16, DT1226), lejárattal. A pontcim elfogadásának nincs lejárata, ezért a kapu FIGYELMEZTETÉST ad rá.
 - **teendő a KU6-ban:** (1) a pontcim `elfogadva` mezőjébe a lejárat (`lejárat: <szál>/<lépés>` vagy `N<szám>`), friss mérő TSV-vel (SEMA 2.101, diff-szabály); (2) a másik három ok lejárata `241/KU6`: a KU6 lezárása előtt a szűkítés (a KI16 családlistáján) elkészül, vagy új döntés kell, különben a KU6 lezárásakor az E51 HIBÁT ad.
+- **apró kódlelet (az Opus-ellenőr, #1322, nem blokkoló):** a `_LEJARAT_RX` (`eszkozok/szamlalo_pontossag.py:111`, `\d+/\w+`) a kötőjeles lépésazonosítót csonkolja (`241/KU6-b` → `241/KU6`); a KU6-ban a regex `[\w-]+`-ra bővül, teszttel.
 - **érinti-e a küszöbös lapokat:** nem (a kapu viselkedése).
 - **döntés-hivatkozás:** DT1226 (a kapitány, F241 D41, 2026-12-20).
 - **forrás:** KI13 (`claude/f241-ki13`); felvétel: a kiadás-gazda, 2026-12-20.
