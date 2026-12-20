@@ -106,6 +106,7 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.ablak_meret('claude-sonnet-5', d), (400000, 'tabla'))
             self.assertEqual(kf.ablak_kuszob(400000, 'claude-sonnet-5'), (300000, 368000))
             self.assertEqual(kf.ablak_kuszob(400000), (300000, 368000))
+            self.assertEqual(kf.ablak_kuszob(200000, 'claude-sonnet-5'), (160000, 184000))  # D45: kis ablaknál a 80% köt
             self.assertEqual(kf.ablak_kuszob(400000, 'claude-opus-5-5'), (300000, 368000))  # F296: a 0,97 csak az 1 milliós ablakra  # ismeretlen modell: 0,92
             vart = ('KONTEXTUS-300: 310 ezer / 400 ezer. ' + kf.GAZDA_RESZ + ' ' + kf.ORK_RESZ)
             self._sorozat(d, 'teszt-400-%d' % os.getpid(), 'claude-sonnet-5',
