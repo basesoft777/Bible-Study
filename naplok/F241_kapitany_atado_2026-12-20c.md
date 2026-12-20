@@ -41,6 +41,8 @@
 
 ## Nyitott, a szerkesztőnél
 
+- **A MiniMax terhelése** (a szerkesztő, 2026-12-20, a csere közben: „azt gondoltam a minimaxnak nagyobb munkát adunk”): ma a MiniMax csak a KU11 két szakaszát kapta. Az utód első javaslata a szerkesztőnek: a nagyobb, mechanikus vagy jól tesztelhető kódmunkák listája MiniMaxra (pl. a KI16 tiszta kódcsaládjai tesztekkel elöl, a `pardes.db` újraépítése (N300), a KU4 TEREMT-összevetés, a két nem futó tesztfájl bekötése), gazdánként a D50 menetével: a gazda megírja a teszteket, a MiniMax a kódot.
+
 - ALVIL: az ÚSZ-ág 11 sorának bevétele (`naplok/ALVIL_visszhang_kivonat_2026-12-20.md`); a KU3-ig ráér. A Sonnet-kivonat a KU3-ig vár.
 - A KU11-terv lelete: a `eszkozok/teszt_terv_futtat.py` és a `teszt_inditas_fugges_or.py` sem a CI-ben, sem a `push_elott.py` listájában nem fut → javaslat: kiadás utáni lista (még nincs felvéve; a KU6-ban rendezendő).
 
