@@ -242,6 +242,47 @@ _THAYER_JELOLO_SZO = (r'tulajdonképpen|szó szerint|átvitt értelemben|képlet
 THAYER_JELOLO_RX = re.compile(r'(?i)(?:%s)(?:[\s,]+(?:%s))*' % (_THAYER_JELOLO_SZO, _THAYER_JELOLO_SZO))
 
 
+# F241-KI16-B0-3/B0-4: a Thayer-fej glosszájának darabja nyelvtani vagy forrásjelölő is lehet („határozószó”, „deponens közép
+# alak”, „az Újszövetségben”, „Rec”, „latin voco”): ez nem jelentés. Ha a darab csak ilyen, kimarad (a következő érvényes
+# lép a helyére, vagy marad a „csak alak” út); ha ilyen előtaggal („határozószó, tisztán, őszintén”, „közép alak …”) vagy
+# jelölő-előtaggal („tulajdonképpen gyűjtés, …”) kezdődik, az előtag lekerül, a meghatározás marad.
+_THAYER_NYELVTANI_ELOTAG = (
+    r'(?:(?:deponens|depon\.?)[\s,]+)?közép\s+alak|deponens|depon\.'
+    r'|(?:(?:helyre\s+és\s+időre\s+vonatkozó|helyre\s+vonatkozó|időre\s+vonatkozó|helyet\s+jelölő|helyet\s+jelentő|időbeli|'
+    r'vonatkozó|kapcsoló\s+tagadó|tagadó(?:,\s*szétválasztó|\s+mellérendelő)?|vagy)\s+)?'
+    r'(?:határozószó|kötőszó|elöljárószó|indulatszó|helyhatározószó|időhatározószó)'
+    r'|személyes\s+névmás|ragozhatatlan(?:\s+tulajdonnév)?')
+_THAYER_NYELVTANI_UTOTAG = r'(?:(?:deponens|depon\.?)[\s,]+)?közép\s+alak'
+_THAYER_FORRASJELOLO_RX = re.compile(
+    r'(?i)(?:innen\s+)?(?:az\s+újszövetségben|(?:a\s+|mint\s+a\s+)?klasszikus\s+(?:görögben|nyelvben|szerzőknél)|'
+    r'a\s+görög\s+(?:irodalomban|iratokban)|(?:a\s+)?világi\s+szerzőknél(?:\s+(?:nem\s+található|ritka))?|'
+    r'(?:a\s+)?bibliai\s+görögben(?:\s+különösen)?|a\s+bibliában(?:\s+csak\s+egyszer)?|latinet\s+inde|'
+    r'gyakran\s+a\s+(?:septuagintában|jelenések\s+könyvében)|a\s+septuagintában\s+nem\s+található|'
+    r'későbbi\s+(?:görög\s+)?szó|klasszikus\s+kor\s+utáni|rec|winers\s+rwb\b.*|'
+    r'(?:tisztán|kizárólag|teljesen)\s+bibliai(?:\s+és\s+egyházi)?\s+szó|latin(?:ul)?\s+[\w ,.]{1,30}|'
+    r'(?:birtokos|részes|tárgy)\s*esettel(?:\s+áll)?|ragozhatatlan|elöljárószókkal)')
+_THAYER_CIMKE_ELO_RX = re.compile(r'(?i)(?:%s|%s)(?=[\s,]|$)[\s,]*' % (_THAYER_NYELVTANI_ELOTAG, _THAYER_JELOLO_SZO))
+_THAYER_CIMKE_UTO_RX = re.compile(r'(?i)[\s.,;]*(?:%s)$' % _THAYER_NYELVTANI_UTOTAG)
+
+
+def _thayer_cimke_tisztit(g):
+    """A fej-glossza darabjáról a nyelvtani és jelölő-előtag (és „közép alak” utótag) levétele; None, ha a maradék üres, jelölő
+    vagy csak nyelvtani/forrásjelölő (nem meghatározás)."""
+    s = (g or '').strip(' ,.;')
+    while s:
+        t = _THAYER_CIMKE_ELO_RX.sub('', s, count=1) if _THAYER_CIMKE_ELO_RX.match(s) else s
+        t = _THAYER_CIMKE_UTO_RX.sub('', t).strip(' ,.;')
+        if t == s:
+            break
+        s = t
+    if not s or THAYER_JELOLO_RX.fullmatch(s) or _THAYER_FORRASJELOLO_RX.fullmatch(s):
+        return None
+    return s
+
+
+_THAYER_JELOLO_ELEJE_RX = re.compile(r'(?i)(?:%s)\b' % _THAYER_JELOLO_SZO)
+
+
 def _nyers(hu):
     """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
     (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
@@ -265,11 +306,15 @@ def _thayer_fej_glossza(hu):
     ha a fej csak alakot és forrást közöl."""
     for resz in re.split(r'[:;]', _zarojel_nelkul(hu)):
         r = resz.strip(' ,.—–-')
+        if _THAYER_JELOLO_ELEJE_RX.match(r):
+            # B0-4: a jelölővel nyitó darabnál („tulajdonképpen gyűjtés, összegyűjtés — mégpedig …”) a meghatározás a
+            # gondolatjelig/mondatvégig tart; a folytatás magyarázat (a nyelvtani/forrás-szűrők ne ezen buktassák)
+            r = re.split(r'\s[—–]\s|\.\s', r, maxsplit=1)[0].strip(' ,.—–-')
         if (not r or _GOROG_BETU_RX.search(r) or re.search('[֐-׿]', r) or re.search(r'\d+:\d+|\d', r)
                 or _THAYER_META.search(r) or _KLASSZIKUS.search(r)):
             continue
-        g = olvasoi_glossza('', '', r)
-        if g and not THAYER_JELOLO_RX.fullmatch(g.strip(' ,.')):
+        g = _thayer_cimke_tisztit(olvasoi_glossza('', '', r))
+        if g:
             return g
     return None
 

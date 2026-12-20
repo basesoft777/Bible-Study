@@ -284,12 +284,46 @@ class ThayerFa(unittest.TestCase):
                 self.assertEqual(szotari_glossza.thayer_glossza(jel, '', hu),
                                  N.reszlet_normalizal(hu.nyers, szotari_glossza.thayer_glossza(jel, '', hu.nyers)))
 
+    # F241-KI16-B0-5: a kapu a kódtól független: a tiltott nyelvtani/jelölő kifejezések saját listája (nem a
+    # `szotari_glossza` regexeinek másolata), a címke elején álló vagy egészét kitevő nyelvtani/jelölő/forrás-kifejezés, ill. a „közép alak” végződés.
+    NYELVTANI_ELEJE = ('határozószó', 'kötőszó', 'elöljárószó', 'indulatszó', 'közép alak', 'deponens', 'depon.',
+                       'tulajdonképpen', 'szó szerint', 'átvitt értelemben', 'képletesen', 'metonímiával', 'innen',
+                       'azaz', 'általánosan', 'jelentése', 'tágabb értelemben', 'szűkebb értelemben', 'eredetileg',
+                       'különösen', 'ragozhatatlan', 'személyes névmás')
+    FORRAS_EGESZ = ('az újszövetségben', 'a klasszikus görögben', 'a klasszikus nyelvben', 'a görög irodalomban',
+                    'a görög iratokban', 'világi szerzőknél', 'a világi szerzőknél ritka', 'világi szerzőknél nem található',
+                    'későbbi szó', 'későbbi görög szó', 'rec', 'a bibliában', 'a bibliai görögben', 'gyakran a septuagintában',
+                    'klasszikus kor utáni', 'tárgyesettel áll', 'birtokos esettel', 'részes esettel')
+
+    @classmethod
+    def _nem_jelentes(cls, gl):
+        """Igaz, ha a fej-glossza címkéje nyelvtani/forrás-jelölő, nem jelentés."""
+        import re
+        l = re.sub(r'\s+', ' ', (gl or '').strip(' ,.;')).lower()
+        if not l:
+            return False
+        if l in cls.FORRAS_EGESZ or l.endswith('közép alak') or l.startswith('winers rwb'):
+            return True
+        if any(l == t or l.startswith(t + ' ') or l.startswith(t + ',') for t in cls.NYELVTANI_ELEJE):
+            return True
+        return False
+
+    def test_kapu_fogja_a_rossz_cimket(self):
+        """A kapu önmagában is működik: a B0-3/B0-4/B0-5 mért rossz címkéi mind fennakadnak (előtte >0), a jó nem."""
+        for rossz in ('határozószó', 'deponens közép alak', 'közép alak', 'az Újszövetségben', 'a klasszikus görögben', 'Rec',
+                      'tulajdonképpen gyűjtés, összegyűjtés', 'határozószó , örömmel, szívesen', 'kötőszó, jóllehet',
+                      'kikérni, követelni valakitől . közép alak', 'innen tulajdonképpen'):
+            with self.subTest(rossz=rossz):
+                self.assertTrue(self._nem_jelentes(rossz))
+        for jo in ('gyűjtés, összegyűjtés', 'örömmel, szívesen', 'célt téveszteni', 'ellenmondás nélkül'):
+            with self.subTest(jo=jo):
+                self.assertFalse(self._nem_jelentes(jo))
+
     def test_fej_glossza_nem_jelolo_szo(self):
-        """F241-KI16-B0-2 (G0264 „tulajdonképpen”): a Thayer `fej` sorának glosszája a teljes adaton nem lehet a „properly:”,
-        „hence”, „i. e.” stb. jelölő fordítása önmagában; a jelölő darab kimarad, a következő érvényes lép a helyére."""
-        jelolok = {'tulajdonképpen', 'szó szerint', 'átvitt értelemben', 'képletesen', 'metonímiával', 'innen', 'azaz',
-                   'általánosan', 'jelentése', 'tágabb értelemben', 'szűkebb értelemben', 'eredetileg', 'különösen',
-                   'innen tulajdonképpen'}
+        """F241-KI16-B0-2/B0-3/B0-4: a Thayer `fej` sorának glosszája a teljes adaton nem nyelvtani/forrás-jelölő és nem jelölő
+        (a független kapu, `_nem_jelentes`). Mérés a javítás előtt a main-en: 5412 fej-sorból 2305-nek volt glosszája, ebből
+        határozószó/kötőszó/elöljárószó-címke 199, közép alak 35, forrásjelölő 38, latin 12, jelölő-előtag 116, ragozhatatlan/
+        személyes névmás 6 (összesen 406 változó, 67 glossza megszűnt); a javítás után a rossz címke 0."""
         osszes = rossz = 0
         for strong in sorted(self.g._thayer_szakaszok()):
             for szocikk in self.g.thayer_fa(strong, self.forditasok)[0]:
@@ -298,13 +332,17 @@ class ThayerFa(unittest.TestCase):
                     continue
                 osszes += 1
                 gl = szotari_glossza.thayer_fej_glossza(fej[2])
-                if gl and gl.strip(' ,.').lower() in jelolok:
+                if self._nem_jelentes(gl):
                     rossz += 1
                     self.fail((strong, gl))
         self.assertGreater(osszes, 1000)
         self.assertEqual(rossz, 0)
-        fej = self.g.thayer_fa('G0264', self.forditasok)[0][0]['fej']
-        self.assertEqual(szotari_glossza.thayer_fej_glossza(fej[2]), 'célt téveszteni')
+        for strong, vart in (('G0264', 'célt téveszteni'), ('G3056', 'gyűjtés, összegyűjtés'),
+                             ('G1577', 'otthonaikból valamely nyilvános helyre kihívott…'), ('G0369', 'ellenmondás nélkül'),
+                             ('G0780', 'örömmel, szívesen')):
+            with self.subTest(strong=strong):
+                fej = self.g.thayer_fa(strong, self.forditasok)[0][0]['fej']
+                self.assertEqual(szotari_glossza.thayer_fej_glossza(fej[2]), vart)
 
     def test_fej_glossza_es_csak_alak(self):
         _ut, _jel, hu, _a, _k = self._szakasz('G0282', 'sz7')
