@@ -436,6 +436,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A menet:** a vitatók (bíráló, állítás-ellenőr, ellenőr) leletei egy vitalapra kerülnek (`naplok/VITALAP_<ID>.tsv`: pont, igehely, az ügynök ítélete, az író szándéka, a szerkesztő válasza). A szerkesztő a próza előtti határ-látogatásban látja az „elveti”, „kérdés”, „nincs ilyen vers”, „hamis” sorokat; új megállás nincs. A próza utáni „hamis” javításait a végső nézés (C-v) mutatja. Gépi kötés: E55 (próza csak szándékkal és szerkesztői válasszal), az E41 bővítése, és a generált blokk `nem_letezo_vers` hivatkozása csak javítósorral.
 - **Ütemezés** (a szerkesztő: „Csak jegyezzük fel. Most ez kiadás előtt ismét viszi a keretet. És soha nem lesz kész a generátor”): a megvalósítás a KU10, a kiadás után. Ugyanígy feljegyzés a KU11 (task-tábla a dsh-agent-teams mintájára, köztes változat).
 
+### D48 — független ellenőr: MiniMax M4, max effort, a MiniMax saját végpontján (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő: „Álljunk át független ellenőrként minimax 4 -ra max efforttal”; a végpontról: „NEM. Már a https://www.minimax.io/ végpontján megy Monthly M Plan Go -ból”; a kulcs nevéről: „MINIMAX_API a helyes”): ezen a szálon (F241) a független ellenőri kör (D44, D46 4.) az Opus helyett MiniMax-M4-gyel fut, `--effort max`, a `https://api.minimax.io/anthropic` végponton, a `MINIMAX_API` kulccsal, a havi csomag keretéből (nem OpenRouteren).
+- **A futás:** tiszta környezetű `claude -p` hívás, rendszerprompt a `fuggetlen-ellenor` definíció, csak olvasó eszközök (minta: `naplok/KULSO_MINIMAX_ellenor_proba_2026-12-20.md` 1. pont); a kört a kapitány futtatja. A futtató a kapitány jegyzetmappájában van, a repóba nem kerül (kiadás előtt nincs új rendszermunka, D47 „Ütemezés”).
+- **Ami nem változik:** csomagonként egy kör, újraellenőrzés nélkül (D46 4.); a D44 többi pontja változatlan (a gépi kapuk, a Sonnet-minta adatnál).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
