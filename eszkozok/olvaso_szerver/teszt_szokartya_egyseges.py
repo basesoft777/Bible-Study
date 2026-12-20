@@ -65,6 +65,19 @@ class SzovegAtalakitas(unittest.TestCase):
         self.assertEqual(S.elso_tagmondat('(mély) tenger, amely elborítja Tírust Ez 26:19 (párhuzamban: הַמַּיִם), a teofániánál'),
                          '(mély) tenger, amely elborítja Tírust')
 
+    def test_potcim_az_elso_igehelyig_tart(self):
+        """F241-KI16-B0-8 javítókör: a pótcím az ELSŐ igehelyig tart (könyvnévvel vagy anélkül), a végéről „vö.”, „és máshol”
+        lekerül; a ráragadt példa és a könyvnév nélküli „65:11” csonkja nincs."""
+        esetek = (
+            ('בְּשֵׁם + ל szerkezettel Ézs 40:26, vö. 65:11 (אַחֵר שֵׁם), Zsolt 147:4', 'בְּשֵׁם + ל szerkezettel'),
+            ('a dolgot jelölő ל + עַלאשֵׁם szerkezettel 2Sám 18:16.', 'a dolgot jelölő ל + עַלאשֵׁם szerkezettel'),
+            ('rendszerint utána לְ + infinitivus (122-szer), 1Móz 31:35 nem tudok felkelni; 45:1', 'rendszerint utána לְ + infinitivus (122-szer)'),
+            ('׳א + más szám általában megelőzi 2Móz 38:25 és máshol gyakran', '׳א + más szám általában megelőzi'),
+            ('valami van 31:35 nem tudok', 'valami van'),
+        )
+        for be, ki in esetek:
+            self.assertEqual(S.elso_tagmondat(be), ki, be)
+
     def test_szerver_nem_hoz_vissza_regi_vonzat_cimet(self):
         """F241-KI16-B0-7: az olvasó a lap vonzat-szabályát (`bdb_olvasoi_glossza`) követi; a kiürült címhez nem nyúl vissza a
         régi `_bdb_olvasoi_glossza_alap` címéhez (H0503 1.b, H3201 Qal/1.a)."""

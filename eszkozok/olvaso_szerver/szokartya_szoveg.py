@@ -159,6 +159,10 @@ def paradigma(s):
     return bool(_PARADIGMA_RE.match(t))
 
 
+_IGEHELY_RE = re.compile(r'(?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\.?\s+\d+(?::\d+)?(?:[-–]\d+)?|(?<![\w:])\d+:\d+')
+_VEG_RE = re.compile(r'(?:[\s,;(]+(?:vö\.?|és máshol|összesen(?:\s+\d+-szer)?))+$')
+
+
 def elso_tagmondat(s, hatar=70):
     """A meghatározás nélküli pont címe: a szöveg első tagmondata (az első „;” vagy „:” előtt), szóhatáron rövidítve „…” jellel.
     A héber elemek elmaradnak; ha ezzel egy „+” gazdátlanná válna („<héber> + más szám” → „+ más szám”, „ל + infinitivus” →
@@ -171,9 +175,11 @@ def elso_tagmondat(s, hatar=70):
 
 def _elso_tagmondat(s, hatar, heber_ki):
     t = _HEBER_RE.sub(' ', s or '') if heber_ki else (s or '')
-    t = re.sub(r'(?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\.?\s+\d+(?::\d+)?(?:[-–]\d+)?', ' ', t)    # igehely
+    # a pótcím az első igehelyig tart (könyvnévvel vagy anélkül: „Ézs 40:26”, „65:11”); a végéről a „vö.”, „és máshol”, „összesen N-szer” lekerül
+    t = _IGEHELY_RE.split(t, maxsplit=1)[0]
     t = re.sub(r'\s+', ' ', t).strip(' ,.=‎‏')
     t = re.split(r'[;:]|\s—\s', t, maxsplit=1)[0].strip(' ,.=')
+    t = _VEG_RE.sub('', t).strip(' ,.=')
     vagott = len(t) > hatar
     if vagott:
         t = t[:hatar].rsplit(' ', 1)[0].rstrip(' ,;')
