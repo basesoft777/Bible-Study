@@ -483,6 +483,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **gyökérok helye:** adat: a javítás az `adat/sece_javitas.tsv` sora (B82). A számláló sorrendhibájának javítása (a #1330 nyitott javítóköre) a G3568-at maga is látná; a többihez a számlálót nem kell bővíteni.
 - **javítási terv:** tételenként a javított alak a bizonyítékkal, kétkezes bevitellel (mint a 2026-12-19-i 50 javításnál); utána a `sece_betucsere_itelet.tsv` érintett `nem_eldontheto` sora kikerül.
 - **mérce/számláló:** a javítás után az `adat/sece_javitas.tsv` sorai; a számláló e párokra nem mér.
+- **külön kérdés (a kapitány, 2026-12-20):** az S1-kizárás a később álló, engedett párú Macula-szomszédot is nézze-e? 8 jelöltet az ábécében első szomszéd S1-re ejt, pedig van engedett párú szomszédja: G0654 נָתַשׁ (נטש), G0868 פָּתַר (פטר), G1272 פָּאַר (פער), G1808 עוּר (עבר), G2270 שֹׁקֶת (שקט), G2983 קָרָא (קרע), G4531 מוּת (מוט), G5329 פֶּרֶס (פרש); mérés: a #1330 1. ellenőrzése, `D:\Claude\scratch-szuk\sece\szomszed.py`.
 - **döntés-hivatkozás:** a kapitány, 2026-12-20 („a kieső valódi hibák nem tűnnek el … a KU6-listára kerüljenek”).
 - **forrás:** `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`; felvétel: a számláló-szűkítés gazdája, 2026-12-20.
 
