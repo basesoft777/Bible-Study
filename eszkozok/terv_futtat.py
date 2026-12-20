@@ -26,6 +26,7 @@ import json
 import os
 import re
 import shlex
+import signal
 import subprocess
 import sys
 
@@ -548,8 +549,8 @@ def task_halmaz(tabla, szal, lepes):
     sorrendjében, mohón épül a párhuzam-halmaz: a task bekerül, ha az írható útjai nem fedik a már bent lévőkét;
     különben átfedés: <task>. A kesz taskok a kesz listába kerülnek, az elvetve taskok sehol nem szerepelnek."""
     sorok = [t for t in tabla if t['szal'] == szal and _task_lepese(t['task']) == lepes]
-    if not sorok:
-        return None
+    if not sorok or all(t['allapot'] == 'elvetve' for t in sorok):
+        return None   # nincs task, vagy minden taskja `elvetve`: a lépés úgy jelenik meg, mintha nem volna taskja
     allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
     szabad, var, kesz, bent = [], {}, [], []
     for t in sorok:
@@ -808,9 +809,26 @@ def engedett_utak(tabla, szal, sor):
     return engedett
 
 
+def _folyamatfa_lol(p):
+    """A TELJES folyamatfa lelövése: Windowson `taskkill /F /T /PID` (shell nélkül, a kimenete eldobva), máshol a
+    folyamatcsoport SIGKILL-je; végül a közvetlen gyerekre is `kill()`."""
+    try:
+        if os.name == 'nt':
+            subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            os.killpg(p.pid, signal.SIGKILL)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        p.kill()
+    except OSError:
+        pass
+
+
 def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
     """(állapot, kimenet): az állapot '0', a kilépési kód, 'időtúllépés' vagy 'nem indult'; a kimenet a stdout+stderr.
-    Az első szó (python) helyén sys.executable, shell nélkül; időtúllépésnél a folyamatot a subprocess lelövi."""
+    Az első szó (python) helyén sys.executable, shell nélkül. Időtúllépésnél a TELJES folyamatfa leáll (az unokafolyamat
+    is, amely a csövet örökölte), majd rövid, időkorlátos `communicate` a maradék kimenetért; ha az is lejár, a kimenet üres."""
     try:
         args = shlex.split(ellenorzo or '')
     except ValueError:
@@ -819,14 +837,24 @@ def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
         return 'nem indult', ''
     if args[0] == 'python':
         args[0] = sys.executable
+    # saját folyamatcsoport: a fa lelövése a csoportra (máshol) vagy a taskkill /T-re (Windowson) épül
+    indit = {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt' else {'start_new_session': True}
     try:
-        p = subprocess.run(args, cwd=gyoker, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=idokorlat)
-    except subprocess.TimeoutExpired as e:
-        ki = e.output or b''
-        return 'időtúllépés', ki.decode('utf-8', errors='replace') if isinstance(ki, bytes) else ki
+        p = subprocess.Popen(args, cwd=gyoker, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **indit)
     except (OSError, subprocess.SubprocessError):
         return 'nem indult', ''
-    return str(p.returncode), p.stdout.decode('utf-8', errors='replace')
+    try:
+        ki = p.communicate(timeout=idokorlat)[0]
+    except subprocess.TimeoutExpired:
+        _folyamatfa_lol(p)
+        try:
+            ki = p.communicate(timeout=5)[0]
+        except subprocess.TimeoutExpired:
+            ki = b''
+        return 'időtúllépés', ki.decode('utf-8', errors='replace') if isinstance(ki, bytes) else (ki or '')
+    except (OSError, subprocess.SubprocessError):
+        return 'nem indult', ''
+    return str(p.returncode), ki.decode('utf-8', errors='replace')
 
 
 def kesz_parancs(szal, task, alap, idokorlat, gyoker):

@@ -3489,8 +3489,8 @@ A tábla üres, csak fejléccel indul; hogy mely lépések kapnak taskot és mik
 | `irhato` | vesszős, repón belüli útvonalak; a `/`-re végződő elem mappa; glob nincs |
 | `fugg` | vesszős task-azonosítók ugyanabban a szálban; másik lépés taskjára is mutathat |
 
-**Kulcs:** (`szal`, `task`). **Függésgráf:** a taskok `fugg`-je, és a lépésszint öröklése (ha a tervtáblában S `fugg`-je F, S minden
-taskja F minden taskjától függ). **Betöltő:** `eszkozok/terv_futtat.py`: a `szabad` a taskkal bíró szabad lépésnél kiírja a párhuzam-halmazt
+**Kulcs:** (`szal`, `task`). **Függésgráf:** a taskok `fugg`-je, és a lépésszint tranzitív öröklése (ha a tervtáblában S-ből a `fugg`-láncon
+F elérhető, S minden taskja F minden taskjától függ, task nélküli köztes lépésen át is). **Betöltő:** `eszkozok/terv_futtat.py`: a `szabad` a taskkal bíró szabad lépésnél kiírja a párhuzam-halmazt
 (mohón, a tábla sorrendjében, átfedő írható út nélkül) és taskonként a `Task-szerződés (<task>)` blokkot; a `kesz <szál> <task>` a
 merge-base-től számolt diffet az engedett utakhoz (a task és tranzitív előfeltételei `irhato`-ja) méri, lefuttatja az ellenőrzőt, és
 egyetlen `KÉSZ`/`NEM` sort ír. **Kapu:** E45 (`e45_taskok`): hibás fejléc, task-alak vagy lépés, kettős kulcs, érvénytelen `allapot`/`gazda`,

@@ -117,6 +117,28 @@ class E45TTeszt(Gyokeres):
     def test_t0_ervenyes_tabla_nulla_talalat(self):
         self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py'), task_sor('KI10.2', 'eszkozok/b.py')]), [])
 
+    def test_t9a_lepesorokles_tranzitiv(self):
+        """Javítókör (Opus-ellenőr 2.): a lépésszint öröklése tranzitív, task nélküli köztes lépésen át is: KI11 → KI10
+        (task nélkül) → KI9; a KI9.1 és a KI11.1 közös írható útja így sorba rendezett, nem átfedés."""
+        terv = [terv_sor('KI3', 'kesz', 'PR #1'), terv_sor('KI9', fugg='KI3'), terv_sor('KI10', fugg='KI9'),
+                terv_sor('KI11', fugg='KI10')]
+        tasks = [task_sor('KI9.1', 'adat/x.tsv'), task_sor('KI11.1', 'adat/x.tsv')]
+        self.assertEqual(self.taskhibak(tasks, terv=terv), [])
+        # ellenpróba: sorrend nélkül átfedés
+        terv2 = terv[:3] + [terv_sor('KI11', fugg='KI3')]
+        h = self.taskhibak(tasks, terv=terv2)
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('átfed', h[0])
+
+    def test_t9c_ellenorzo_bontasa_mint_a_futtatoe(self):
+        """Javítókör (Opus-ellenőr b): a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`shlex`); a `\\`-es út és a
+        lezáratlan idézőjel találat."""
+        for ell in ('python eszkozok\\x.py', 'python "x.py'):
+            h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo=ell)])
+            self.assertEqual(len(h), 1, (ell, h))
+            self.assertIn('ellenőrző', h[0])
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo='python "eszkozok/x.py" --kapu')]), [])
+
     def test_t1_atfedes_a_ki10_ki11_valos_esete(self):
         def sorok(ki101=PR1267, ki111=PR1269, **kw):
             return [task_sor('KI10.1', ki101, **kw.get('a', {})), task_sor('KI11.1', ki111, **kw.get('b', {}))]
@@ -221,6 +243,11 @@ if os.path.exists('ell_mod.txt'):
         m = f.read().strip()
 if m.startswith('sleep'):
     time.sleep(float(m.split()[1]))
+if m == 'unoka':
+    # unokafolyamat, amely örökli a stdout-csövet, és 3 mp múlva jelet ír: az időkorlátnak a folyamatfát kell lelőnie
+    import subprocess
+    subprocess.Popen([sys.executable, '-c', "import time; time.sleep(3); open('unoka_el.txt', 'w').write('x')"])
+    time.sleep(10)
 if m.startswith('exit'):
     sys.exit(int(m.split()[1]))
 sys.exit(0)
@@ -239,7 +266,7 @@ class KeszTeszt(Gyokeres):
         tasks = [task_sor('KI10.1', 'eszkozok/a.py,naplok/'), task_sor('KI10.2', 'eszkozok/b.py', fugg='KI10.1')]
         self.vaz_ir(g, tasks=tasks)
         self.ir(g, 'ell.py', ELL_PY)
-        self.ir(g, '.gitignore', 'ell_mod.txt\n')
+        self.ir(g, '.gitignore', 'ell_mod.txt\nunoka_el.txt\n')
         self.ir(g, 'eszkozok/a.py', '# a\n')
         self.ir(g, 'eszkozok/b.py', '# b\n')
         self.ir(g, 'adat/hibaokok.tsv', 'x\n')
@@ -318,6 +345,20 @@ class KeszTeszt(Gyokeres):
         self.assertEqual(kod, 0, (ki, hiba))
         self.assertTrue(self.egy_sor(ki).startswith('KÉSZ 241 KI10.2'), ki)
 
+    def test_t9b_idotullepes_a_folyamatfat_loi_le(self):
+        """Javítókör (Opus-ellenőr 1.): az ellenőrző unokafolyamata örökli a csövet; a `kesz` az időkorlát után visszatér, és
+        az unokafolyamat sem fut tovább."""
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'unoka')
+        t0 = time.time()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--idokorlat', '1')
+        self.assertLess(time.time() - t0, 2.9)
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('ellenőrző időtúllépés', self.egy_sor(ki))
+        time.sleep(3.5)
+        self.assertFalse(os.path.exists(os.path.join(g, 'unoka_el.txt')), 'az unokafolyamat tovább futott')
+
     def test_t5e_ismeretlen_task(self):
         g = self.repo()
         kod, ki, hiba = self.kesz(g, 'KI10.9')
@@ -374,6 +415,17 @@ class SzabadTaskTeszt(Gyokeres):
         self.assertEqual(rec['taskok']['szabad'], ['KI10.1'])
         self.assertIn('KI10.2', rec['taskok']['var'])
         self.assertIn('átfedés: KI10.1', str(rec['taskok']['var']['KI10.2']))
+
+    def test_t9d_csak_elvetve_task_mint_task_nelkul(self):
+        """Javítókör (Opus-ellenőr e): a csak `elvetve` taskú lépés task nélküli lépésként jelenik meg: nincs `taskok` kulcs,
+        nincs Taskok-sor."""
+        tasks = [task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='DT1')]
+        g = self.gyoker(terv=alap_terv('KI3,KI10'), tasks=tasks)
+        adat, nyers = self.szabad_json(g)
+        rec = self.rekord(adat, 'KI10')
+        self.assertNotIn('taskok', rec)
+        self.assertNotIn('Taskok', rec['mezok']['prompt'])
+        self.assertNotIn('KI10.1', nyers)
 
 
 # ---------------------------------------------------------------------------

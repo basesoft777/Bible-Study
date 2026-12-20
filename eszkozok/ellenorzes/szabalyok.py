@@ -4345,8 +4345,13 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
         if not gazda or (szerepek is not None and gazda not in szerepek and not E45T_KULSO.match(gazda)):
             hiba(n, '%s: érvénytelen `gazda` (%r; a `eszkozok/modell_szerepek.json` kulcsszava vagy `kulso:<név>`)'
                     % (cim, gazda))
-        ell = d['ellenorzo'].split()
-        if not ell or ell[0] != 'python' or len(ell) < 2:
+        import shlex   # a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`terv_futtat.py`)
+        ell_szoveg = d['ellenorzo'].strip()
+        try:
+            ell = shlex.split(ell_szoveg)
+        except ValueError:   # pl. lezáratlan idézőjel
+            ell = []
+        if '\\' in ell_szoveg or not ell or ell[0] != 'python' or len(ell) < 2:
             hiba(n, '%s: hibás `ellenőrző` (%r; `python <parancs> [kapcsoló]` kell)' % (cim, d['ellenorzo'].strip()))
         utak = _e45_fugg_lista(d['irhato'])
         if not utak:
@@ -4372,7 +4377,16 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
                 f_allapot = kulcsok[(szal, f)]['allapot'].strip()
                 if d['allapot'].strip() == 'kesz' and f_allapot != 'kesz':
                     hiba(n, '%s: `kesz` task nem `kesz` előfeltételre (%s: %s) mutat' % (cim, f, f_allapot))
-        for f in terv_fugg.get((szal, lepes), ()):
+        # a lépésszint öröklése tranzitív: S `fugg`-je F és F `fugg`-je G esetén S minden taskja G minden taskjától is függ,
+        # akkor is, ha F-nek nincs taskja; a bejárás a bejárt lépéseket jegyzi, körös lépésgráfon is megáll
+        latott_lepesek, verem = set(), list(terv_fugg.get((szal, lepes), ()))
+        while verem:
+            f = verem.pop()
+            if f in latott_lepesek:
+                continue
+            latott_lepesek.add(f)
+            verem += terv_fugg.get((szal, f), ())
+        for f in sorted(latott_lepesek):
             for k2 in lepes_taskok.get((szal, f), ()):
                 if k2 != kulcs and k2 not in elofeltetelek:
                     elofeltetelek.append(k2)
