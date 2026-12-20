@@ -1,6 +1,6 @@
 # F241-K54: a héber szórend-számláló javításának bevitele (2026-12-19)
 
-**Mért lelet:** a `HEBER-SORREND-MAGYAR-ATRENDEZ` számláló 49 → 8. A 8 mind VALÓDI (pontosság 8/8 = 1,00, a teljes populáció). A kiesett 41-ből 12 véletlen elem mind helyes kiesés (0 ÁLNEGATÍV); az ismert helyek teljessége 8/8 = 1,00. Kis minta (n, k < 10). A K54 Károli-része nem került be: az 1. PR (#1280) `tovalto_par`-ja mellett a többlete a mai táblán 0. A Károli E51-teljessége ezért 0,24 marad, elfogadás nélkül (DT-F241kteljes, N-F241kteljes).
+**Mért lelet:** a `HEBER-SORREND-MAGYAR-ATRENDEZ` számláló 49 → 8. A 8 mind VALÓDI (pontosság 8/8 = 1,00, a teljes populáció). A kiesett 41-ből 12 véletlen elem mind helyes kiesés (0 ÁLNEGATÍV); az ismert helyek teljessége 8/8 = 1,00. Kis minta (n, k < 10). A K54 Károli-része nem került be: az 1. PR (#1280) `tovalto_par`-ja mellett a többlete a mai táblán 0. A Károli E51-teljessége ezért 0,24 marad, elfogadás nélkül (DT1224, N320).
 
 *Gazda: Opus 5.5; mérés: `szamlalo-ellenor` (Sonnet 5.5). Lapgen nem futott. Ág: `claude/f241-k54-szamlalojavitas`, a main `fe255d1cb`-ről. Alap: a szerkesztő, 2026-12-19: „Javítás PR-ban” (a K54-ről).*
 
@@ -18,9 +18,9 @@
 - **Adat:**
   - `adat/hibaokok.tsv`: a HEBER `utana` 49 → 8, proveniencia-szegmenssel; a KAROLI-sor a teljességi döntéssel bővült.
   - `adat/szamlalo_meresek.tsv`: új HEBER-sor (n=8; 1.00 / 1.00; `elfogadva` = -). Az E51 a „nincs számláló-mérés” HIBA helyett kis mintás JELZÉST ad.
-- **Döntés** (az orkesztrátor, technikai, 2026-12-19: „a (b) út. A kapu nem változik.”): a Károli-teljesség 0,24, a 16 álnegatív család egyik számláló hatókörében sincs, az E51 nem bővül. `dontesek/uj/f241-k54-szamlalojavitas.md` (DT-F241kteljes), `nyitott/uj/f241-k54-szamlalojavitas.md` (N-F241kteljes, a 16 hely családonként).
+- **Döntés** (az orkesztrátor, technikai, 2026-12-19: „a (b) út. A kapu nem változik.”): a Károli-teljesség 0,24, a 16 álnegatív család egyik számláló hatókörében sincs, az E51 nem bővül. `dontesek/uj/f241-k54-szamlalojavitas.md` (DT1224), `nyitott/uj/f241-k54-szamlalojavitas.md` (N320, a 16 hely családonként).
 - **Tesztek:** `teszt_heber_sorrend_lefedes.py` 15/15, `teszt_hibaok_szamlalo.py` 51/51, `teszt_bdb_rovidites.py` 42/42. E49 (`folt_kapu.py`) rendben; E51 figyelmeztető módban, a Károli-teljesség (0,24) a várt FIGYELMEZTETÉS.
 
 ## Zárás
 
-Készült: a héber számláló javítása (2 kódfájl, 1 új tesztfájl), a mérő TSV, két adatsor, egy döntés és egy nyitott tétel. A számláló 49 → 8, pontosság és teljesség 1,00 (kis minta). A K54 Károli-része kimaradt, mert a többlete 0. Nyitott: a maradék 8 héber sor (3. PR) és a Károli-teljesség 16 családja (N-F241kteljes, a kiadás után). A független ellenőrzés és a teljes kapu eredménye lent.
+Készült: a héber számláló javítása (2 kódfájl, 1 új tesztfájl), a mérő TSV, két adatsor, egy döntés és egy nyitott tétel. A számláló 49 → 8, pontosság és teljesség 1,00 (kis minta). A K54 Károli-része kimaradt, mert a többlete 0. Nyitott: a maradék 8 héber sor (3. PR) és a Károli-teljesség 16 családja (N320, a kiadás után). A független ellenőrzés és a teljes kapu eredménye lent.

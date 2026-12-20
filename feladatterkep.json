@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-20",
-   "commit": "a31fd8210"
+   "commit": "529ec3112"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7489,6 +7489,16 @@
      "🟢"
     ],
     "sor": 1151
+   },
+   {
+    "id": "DT1224",
+    "feladat": "A Károli-szótövező számlálójának E51-teljessége és a 16 álnegatív család (F241-K54; 2026-12-19)",
+    "kerdes": "A `KAROLI-SZOTARI-ALAK` friss E51-mérése: pontosság 1,00 (n=60), teljesség 0,24 (k=21; 5 megtalált, 16 álnegatív). A 16 álnegatív (személyragos névutó, birtokos többes, tárgyrag, -ra/-ból/-nál/-vá/-vé, ragozott igealak) egyik számláló hatókörében sincs; a K54 Károli-számlálójavítása (vétek/titok/barom) a #1280 `tovalto_par`-ja mellett 0 többletet ad. Bővüljön-e most a számláló, vagy legyen elfogadva a teljesség?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1152
    }
   ],
   "javasolt": [],
