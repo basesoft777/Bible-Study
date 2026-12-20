@@ -497,6 +497,10 @@ def _rol_fo_ag_vagas(gl, hu):
         return gl
     n = (hu or '').find(gl)
     tovabb = re.split(r'\s[—–]\s', hu[n + len(gl):], maxsplit=1)[0] if n >= 0 else ''
+    # az őr szándékosan szűkebb a felismerőnél (`_rol_felsorolas_le`): a `_ROL_TAG_PELDA` hosszabb tagját NEM fogadja el. A
+    # PELDA-tag a teljes táblán mért 21 esetben megszorító vagy használati tag („; különösen …”, „; többes számban …”, „; vö. …”,
+    # „; átvitt értelemben …”), nem párhuzamos felsorolástag; a vágás a szakasz megkülönböztető jegyét vinné el (H4687 3,
+    # H7430 Qal 2.c; F241-KI16-B0-6 elvetve, Opus-ellenőr, #1320)
     if not _ROL_TAG.search(re.sub(r'\([^()]*\)', '', tovabb)):
         return gl
     reszek = [r.strip() for r in uj.split(',')]
