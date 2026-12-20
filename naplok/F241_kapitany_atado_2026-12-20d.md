@@ -24,6 +24,8 @@ Ok: ez a kapitány 84 ezerről indult, és a hosszú beírt briefek (a KI14-é k
 | KI16 | a KI15 leleteiből csak a két lapon hamis vagy félrevezető (D51) | KI16-gazda |
 | KI18 → KI19 → KI20 (C5) → KI21 | sorban | |
 
+**A MiniMax cél-módja** (a szerkesztő beillesztett leírása, 2026-12-20, forrás: agent.minimax.io/docs/cli/features.md, workflows.md, automation.md): az interaktív TUI-ban (`mcode`) van `/goal <cél>`, `/goal budget=50K`, `/goal edit|pause|resume|clear`, futás közben `/steer`; a headless `mcode exec` és az `mcode acp` NEM támogatja. Ezért a tartalmi ítélet (KI15-olvasás, 40 Strongos minta, SECE-javítósorok) a TUI-ban fut: a kapitány vagy a gazda megírja a `/goal` szövegét (és a budgetet), a szerkesztő adja be a MiniMax TUI-jába; a kód-futás maradhat `mcode exec`.
+
 ## Gazdák
 
 | gazda | session | állapot |
