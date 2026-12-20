@@ -540,8 +540,10 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
         'Feladat: %s Kész-mérce: %s. Bemenet és részletek: %s, „%s” pont.' % (leiras, s['kesz_merce'].rstrip('.'), konst['terv'], lepes),
     ]
     sorok += szerzodes_sorok(szerep, szerz, kozos)
-    sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; független ellenőr Opus (fuggetlen-ellenor, model: opus) a base..head diffre; '
-                 'ELTÉRÉS-nél javítókör, utána újraellenőrzés a különbségre; a körkorlát az /elteres K-szabálya.')
+    sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.): '
+                 'dokumentum/konfiguráció → csak CI és gépi kapuk; adat → Sonnet-ellenőr mintával (kb. 20 sor és a forrás); '
+                 'kód, kapu, generátor → Opus-ellenőr (fuggetlen-ellenor, model: opus) a diffre és konkrét kérdésekre; vegyes diffnél a szigorúbb; '
+                 'ELTÉRÉS-nél javítókör, a körkorlát az /elteres K-szabálya.')
     if 'hibaokok' in s['kesz_merce']:
         sorok.append('Az okhoz tartozó adat/hibaokok.tsv sor (előtte/utána szám, számláló, proveniencia) a PR utolsó commitjában.')
     if lapgen == 'igen':

@@ -507,6 +507,21 @@ class SzerzodesTeszt(Alap):
         self.assertFalse(any(x.startswith('Megállás:') and 'tartalmi döntés' in x for x in p))
         self.assertTrue(any(x.startswith('Merge nem a tiéd') for x in p))
 
+    def test_menet_sor_es_szerzodes_kockazat_szerint(self):
+        f, _ = self.fut([sor('K1')])
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        p = mezok[0]['mezok']['prompt'].split('\n')
+        menet = [x for x in p if x.startswith('Menet:')][0]
+        self.assertIn('ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.)', menet)
+        self.assertIn('dokumentum/konfiguráció → csak CI és gépi kapuk', menet)
+        self.assertNotIn('független ellenőr Opus (fuggetlen-ellenor, model: opus) a base..head diffre', menet)
+        self.assertTrue(any('a kockázat szerinti ellenőrzés zárt (D44)' in x for x in p))
+        (szerzodesek, _), _ = SzerzodesTeszt.valodi(self)
+        fe = szerzodesek['független ellenőr']
+        self.assertIn('naplok/F241_IRANYITAS.md D44; .claude/commands/pr-kor.md 3.', fe['hivatkozas'])
+        self.assertIn('adat-PR: Sonnet-ellenőr', fe['bemenet'])
+        self.assertEqual(fe['modell'], 'opus')
+
     def test_hibas_szerzodes_fejlec_figyelmeztet(self):
         g = self.gyoker([sor('K1')])
         with open(os.path.join(g, 'adat', 'szerep_szerzodesek.tsv'), 'w', encoding='utf-8') as fi:
