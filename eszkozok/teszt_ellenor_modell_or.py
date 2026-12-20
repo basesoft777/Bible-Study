@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ellenor_modell_or as em  # noqa: E402
 
 
-def be(tipus, modell=None, eszkoz='Agent'):
-    m = {'subagent_type': tipus, 'prompt': 'x'}
+def be(tipus, modell=None, eszkoz='Agent', prompt='x'):
+    m = {'subagent_type': tipus, 'prompt': prompt}
     if modell is not None:
         m['model'] = modell
     return json.dumps({'tool_name': eszkoz, 'tool_input': m}).encode('utf-8')
@@ -39,6 +39,21 @@ class EllenorModell(unittest.TestCase):
         u = em.feldolgoz(be('allitas-ellenor', 'sonnet'))[0]
         self.assertIn('`allitas-ellenor`', u)
         self.assertNotIn('A független ellenőr', u)
+
+    def test_d44_sonnet_csak_adat_minta_sorral(self):
+        sor = 'brief: F1\nkockázat: adat-minta\nszint: teljes'
+        self.assertEqual(em.feldolgoz(be('fuggetlen-ellenor', 'sonnet', prompt=sor))[0], None)
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'claude-sonnet-5-5', prompt='  kockázat: adat-minta  '))[0])
+        # sor nélkül, vagy más osztállyal, vagy a sor csak szövegközben áll: deny
+        for p in ('x', 'kockázat: dokumentum', 'a kockázat: adat-minta sort nem adtam meg', 'kockázat: adat-mintavétel', ''):
+            u = em.feldolgoz(be('fuggetlen-ellenor', 'sonnet', prompt=p))[0]
+            self.assertIsNotNone(u, p)
+            self.assertIn('D44', u)
+        # a kivétel csak a sonnetre és csak a fuggetlen-ellenor-re szól
+        for m in ('fable', 'haiku'):
+            self.assertIsNotNone(em.feldolgoz(be('fuggetlen-ellenor', m, prompt='kockázat: adat-minta'))[0], m)
+        self.assertIsNotNone(em.feldolgoz(be('allitas-ellenor', 'sonnet', prompt='kockázat: adat-minta'))[0])
+        self.assertIsNone(em.feldolgoz(be('fuggetlen-ellenor', 'opus', prompt='kockázat: adat-minta'))[0])
 
     def test_sonnet_es_fable_deny(self):
         for m in ('sonnet', 'fable', 'haiku'):

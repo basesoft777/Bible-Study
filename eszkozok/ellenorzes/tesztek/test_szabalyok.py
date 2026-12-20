@@ -3654,5 +3654,165 @@ class E52Teszt(unittest.TestCase):
             self.assertIn("nyers['E52'] = SZ.e52_engedely_sema()", f.read())
 
 
+class _GitRepoTeszt(unittest.TestCase):
+    """Közös segéd az E53/E54 tesztekhez: ideiglenes git-repó `main` (alap) és `ag` (változás) ággal."""
+
+    def _repo(self, fajlok):
+        gy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, gy, True)
+        self._git(gy, 'init', '-q', '-b', 'main')
+        self._ir(gy, fajlok)
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'alap')
+        return gy
+
+    def _git(self, gy, *a):
+        subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@invalid'] + list(a), cwd=gy, check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def _ir(self, gy, fajlok):
+        for rel, szoveg in fajlok.items():
+            ut = os.path.join(gy, *rel.split('/'))
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(szoveg)
+
+    def _ag(self, gy, valtozas):
+        self._git(gy, 'checkout', '-q', '-b', 'ag')
+        self._ir(gy, valtozas)
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', 'valtozas')
+
+
+class E53Teszt(_GitRepoTeszt):
+    """E53: a döntésfájlban bejelentett `Régi alak` nem marad a szabályfájlokban (D44; a #1288 esete)."""
+
+    DONTES = 'dontesek/uj/f241_valami.md'
+    ALAP = {'CLAUDE.md': '# Belépés\n\n10. **Kontextus-plafon:** átadó 600 ezernél.\n',
+            'MUNKAMENET.md': '# Menet\n\nA gazda a küszöbnél (300 ezer) ír átadót.\n',
+            'IRANY.md': '# Irány\n',
+            '.claude/commands/csere.md': 'A csere 600 ezernél indul.\n'}
+
+    def _fut(self, valtozas):
+        gy = self._repo(self.ALAP)
+        self._ag(gy, valtozas)
+        return SZ.e53_szabalymaradek('main', 'ag', root=gy)
+
+    def test_1288_bent_maradt_regi_alak_hiba(self):
+        # a döntés átírja a plafont, a CLAUDE.md-t javítja, a parancsfájlban viszont bent marad a „600 ezer”
+        ki = self._fut({self.DONTES: '| DT-F241x | plafon | Régi alak: „600 ezernél”. Új: 300 ezer |\n',
+                        'CLAUDE.md': '# Belépés\n\n10. **Kontextus-plafon:** átadó 300 ezernél.\n'})
+        self.assertEqual([(t.szabaly, t.szint, t.fajl, t.sor) for t in ki], [('E53', 'HIBA', '.claude/commands/csere.md', 1)])
+        self.assertIn('600 ezernél', ki[0].reszlet)
+
+    def test_mindenhol_atirva_rendben(self):
+        ki = self._fut({self.DONTES: 'Régi alak: „600 ezernél”\n',
+                        'CLAUDE.md': 'új\n', '.claude/commands/csere.md': 'A csere 300 ezernél indul.\n'})
+        self.assertEqual(ki, [])
+
+    def test_felulir_sor_torteneti_kivetel(self):
+        ki = self._fut({self.DONTES: 'Régi alak: „600 ezernél”\n',
+                        'CLAUDE.md': 'új\n',
+                        '.claude/commands/csere.md': 'A D44 felülírja a régi „600 ezernél” szabályt.\nA csere 300-nál indul.\n'})
+        self.assertEqual(ki, [])
+        # ugyanez „felülír” nélkül hiba
+        ki = self._fut_ketto('A D44 módosítja a régi „600 ezernél” szabályt.\n')
+        self.assertEqual([t.szint for t in ki], ['HIBA'])
+
+    def _fut_ketto(self, parancs):
+        return self._fut({self.DONTES: 'Régi alak: „600 ezernél”\n', 'CLAUDE.md': 'új\n', '.claude/commands/csere.md': parancs})
+
+    def test_tobb_regi_alak_egy_dontesben(self):
+        ki = self._fut({self.DONTES: 'Régi alak: „600 ezernél”\nRégi alak: „(300 ezer)”\n'})
+        self.assertEqual(sorted((t.fajl, t.sor) for t in ki),
+                         [('.claude/commands/csere.md', 1), ('CLAUDE.md', 3), ('MUNKAMENET.md', 3)])
+
+    def test_torolt_sor_bejelentes_nelkul_figyelmeztetes(self):
+        ki = self._fut({'CLAUDE.md': '# Belépés\n'})
+        self.assertEqual([(t.szabaly, t.szint, t.fajl) for t in ki], [('E53', 'FIGYELMEZTETES', 'CLAUDE.md')])
+        self.assertIn('jelentsd be a régi alakot', ki[0].reszlet)
+
+    def test_torolt_sor_bejelentessel_nem_figyelmeztet(self):
+        ki = self._fut({'CLAUDE.md': '# Belépés\n', self.DONTES: 'Régi alak: „kontextus-plafon”\n'})
+        self.assertEqual(ki, [])
+
+    def test_nem_szabalyfajl_valtozasa_nem_zaj(self):
+        self.assertEqual(self._fut({'naplok/x.md': 'valami\n'}), [])
+        self.assertEqual(SZ.e53_szabalymaradek(None, None), [])
+
+    def test_regi_dontesfajl_valtozatlanul_nem_szamit(self):
+        # a base-ben már álló, a PR által nem érintett döntésfájl Régi alak sora nem vizsgált
+        alap = dict(self.ALAP)
+        alap[self.DONTES] = 'Régi alak: „600 ezernél”\n'
+        gy = self._repo(alap)
+        self._ag(gy, {'naplok/x.md': 'valami\n'})
+        self.assertEqual(SZ.e53_szabalymaradek('main', 'ag', root=gy), [])
+
+
+class E54Teszt(_GitRepoTeszt):
+    """E54: a vitatott-forrás sor ellenőrzése az összefoglaló mai lenyomatát hordozza (D44; a #1290 esete)."""
+
+    FEJ = 'motivum\tpont\tosszefoglalo\tellenorzes\n'
+    L = None
+
+    def setUp(self):
+        self.L = SZ._vitatott_lenyomat_modul()
+
+    def _sor(self, pont, osszefoglalo, ellenorzes):
+        return 'HAMART-001\t%s\t%s\t%s\n' % (pont, osszefoglalo, ellenorzes)
+
+    def _fut(self, alap, uj):
+        gy = self._repo({SZ.E54_TABLA: '# c\n' + self.FEJ + alap})
+        self._ag(gy, {SZ.E54_TABLA: '# c\n' + self.FEJ + uj})
+        return SZ.e54_vitatott_lenyomat('main', 'ag', root=gy)
+
+    def _ell(self, osszefoglalo):
+        return 'Sonnet 5.5, 2026-12-20, rendben ' + self.L.jeloles(osszefoglalo)
+
+    def test_lenyomat_alakja(self):
+        j = self.L.jeloles('próba')
+        self.assertRegex(j, r'^\[összefoglaló-lenyomat: [0-9a-f]{8}\]$')
+        self.assertEqual(j, self.L.jeloles('próba'))
+        self.assertNotEqual(j, self.L.jeloles('próba.'))
+
+    def test_uj_sor_jo_lenyomattal_rendben(self):
+        self.assertEqual(self._fut('', self._sor('A', 'Egy mondat.', self._ell('Egy mondat.'))), [])
+
+    def test_uj_sor_lenyomat_nelkul_hiba(self):
+        ki = self._fut('', self._sor('A', 'Egy mondat.', 'Sonnet 5.5, rendben'))
+        self.assertEqual([(t.szabaly, t.szint, t.fajl) for t in ki], [('E54', 'HIBA', SZ.E54_TABLA)])
+        self.assertIn('HAMART-001 / A', ki[0].reszlet)
+        self.assertIn(self.L.lenyomat('Egy mondat.'), ki[0].reszlet)
+
+    def test_1290_osszefoglalo_a_jelolés_utan_valtozott_hiba(self):
+        regi = 'Régi összefoglaló.'
+        # a base-ben a sor helyes jelöléssel áll; az ág az összefoglalót átírja, a régi jelölés marad
+        ki = self._fut(self._sor('A', regi, self._ell(regi)), self._sor('A', 'Új összefoglaló.', self._ell(regi)))
+        self.assertEqual(len(ki), 1)
+        self.assertIn('nem egyezik', ki[0].reszlet)
+        # új sor ugyanezzel (régi jelölés, új szöveg) szintén hiba
+        self.assertEqual(len(self._fut('', self._sor('A', 'Új összefoglaló.', self._ell(regi)))), 1)
+        # frissített jelöléssel rendben
+        self.assertEqual(self._fut(self._sor('A', regi, self._ell(regi)),
+                                   self._sor('A', 'Új összefoglaló.', self._ell('Új összefoglaló.'))), [])
+
+    def test_valtozatlan_regi_sor_mentes(self):
+        regi = self._sor('A', 'Régi.', 'Opus, 2026-11-11, rendben')
+        self.assertEqual(self._fut(regi, regi + self._sor('B', 'Új.', self._ell('Új.'))), [])
+
+    def test_regi_sor_ellenorzes_valtozasa_lenyomatot_kivan(self):
+        ki = self._fut(self._sor('A', 'Régi.', 'Opus, rendben'), self._sor('A', 'Régi.', 'Opus, újra nézte'))
+        self.assertEqual(len(ki), 1)
+
+    def test_ures_ellenorzes_mentes(self):
+        self.assertEqual(self._fut('', self._sor('A', 'Hiány-sor.', '')), [])
+
+    def test_nincs_base_vagy_tabla(self):
+        self.assertEqual(SZ.e54_vitatott_lenyomat(None, None), [])
+        gy = self._repo({'x.md': 'x\n'})
+        self._ag(gy, {'y.md': 'y\n'})
+        self.assertEqual(SZ.e54_vitatott_lenyomat('main', 'ag', root=gy), [])
+
+
 if __name__ == '__main__':
     unittest.main()

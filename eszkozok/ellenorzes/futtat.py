@@ -451,6 +451,10 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E51'] = SZ.e51_szamlalo_pontossag(None if teljes else diff_alap, None if teljes else diff_fej, esemeny)
     # E52 (F241-K57): a B19 regresszió engedélytáblájának séma- és FK-kapuja; a fej-állapotot méri, --teljes módban is fut
     nyers['E52'] = SZ.e52_engedely_sema()
+    # E53 (D44): szabálymaradék-kapu -- a bejelentett régi alak nem marad a szabályfájlokban; base..head kell, --teljes módban nincs
+    nyers['E53'] = [] if teljes else SZ.e53_szabalymaradek(diff_alap, diff_fej)
+    # E54 (D44): vitatott-forrás lenyomat-kapu; base..head kell, --teljes módban nincs
+    nyers['E54'] = [] if teljes else SZ.e54_vitatott_lenyomat(diff_alap, diff_fej)
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja
     nyers['E35'] = SZ.e35_nyilt_mag_naprakesz(valtozott_fajlok, teljes)
     # E16: push-esemenynel nincs PR-cim, ezert nem ertelmezett (a PR-en fut)
