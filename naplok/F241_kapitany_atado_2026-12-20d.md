@@ -4,7 +4,7 @@
 
 ## Munkamód
 
-Változatlan az előző átadóhoz (`naplok/F241_kapitany_atado_2026-12-20c.md` „Munkamód”). Kiegészítés: **gazdát csak a szerkesztő saját üzenetére indított körben lehet indítani**; gazda- vagy alágens-üzenet körében az app elutasítja → kártya (`own_initiative`), a szerkesztő kattint.
+Változatlan az előző átadóhoz (`naplok/F241_kapitany_atado_2026-12-20c.md` „Munkamód”). Kiegészítés: **gazdát csak a szerkesztő saját üzenetére indított körben lehet indítani**; gazda- vagy alágens-üzenet körében az app elutasítja → kártya (`own_initiative`), a szerkesztő kattint. **A MiniMax élő nézete a grafikus kliense** (a szerkesztő, 2026-12-20: „nem is kellet volna minimax monitor . minden feladat megjelent a grafikus kliensben is”): az `mcode_monitor.py` (asztali „MCode-monitor”) nem kell; a gazdabriefekbe ne kerüljön, a futásokat a szerkesztő a MiniMax grafikus kliensében látja.
 
 ## Első teendő: négy kapu (a szerkesztő, 2026-12-20: „ebből legyen szabály, de gondolom szabály csak nem tartjuk be”; „igen, az új kapitány indítsa”)
 
