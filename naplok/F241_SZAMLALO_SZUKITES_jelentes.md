@@ -48,7 +48,7 @@ A klón engedélyen kívüli fájljai nem változtak (`git status`: ` D CLAUDE.m
 
 **Korlát:** a holdout csak 15 tétel. A gazda a felosztás után mind a 31 tételt látta, de a szabályt nem ő írta: a szabályíró a holdoutot nem látta. Független minta nincs, mert a számláló a teljes BDB-összegzésen csak 31 találatot ad.
 
-**Döntés (a kapitány, 2026-12-20):** „Nem megy MiniMaxra; az elfogadott pontosság (0,39, lejárat 241/KU6) marad … A KU6-on ítéletes (nem formai) útként kell újragondolni.” A `szamlalo_meresek.tsv` `elfogadva` mezője ezzel a mondattal bővült; a számláló kódja nem változott. MiniMax-futás: 0.
+**Döntés (a kapitány, 2026-12-20):** „Nem megy MiniMaxra; az elfogadott pontosság (0,39, lejárat 241/KU6) marad … A KU6-on ítéletes (nem formai) útként kell újragondolni.” A mondat az `adat/hibaokok.tsv` glossza-sorának proveniencia-mezőjébe került. A `szamlalo_meresek.tsv` `elfogadva` mezője változatlan, mert annak változása a diff-kapu (E51 B) szerint friss mérést kívánna. A számláló kódja nem változott. MiniMax-futás: 0.
 
 `scope=a 31 KI13-tétel (main a5654d8b5) + a 111 javító vágás | forras=D:\Claude\scratch-szuk\glossza (tanito.tsv, holdout.tsv, szabaly\SZABALY.md, ellenoriz.py, holdout_mer.py) | ts=2026-12-20`
 
@@ -57,7 +57,7 @@ A klón engedélyen kívüli fájljai nem változtak (`git status`: ` D CLAUDE.m
 - Claude-oldal: kb. 1,5 session-óra (20:20–21:50, a gazda). Benne 4 Sonnet-ítélő (kb. 660 ezer token) és 1 Sonnet-szabályíró (kb. 83 ezer token).
 
 ## Zárás
-- Elkészült a SECE-számláló BETUPAR-szűkítése (MiniMax-kód, Claude-tesztek). A `adat/hibaokok.tsv` és a `adat/szamlalo_meresek.tsv` SECE-sora frissült: 0,94, n=38, az elfogadás és a `lejárat: 241/KU6` lezárva. A glossza-sor elfogadása a kapitány mondatával bővült.
+- Elkészült a SECE-számláló BETUPAR-szűkítése (MiniMax-kód, Claude-tesztek). A `adat/hibaokok.tsv` és a `adat/szamlalo_meresek.tsv` SECE-sora frissült: 0,94, n=38, az elfogadás és a `lejárat: 241/KU6` lezárva. A glossza-sor elfogadása változatlan; a kapitány döntése a `hibaokok.tsv` proveniencia-mezőjében áll.
 - Kiadás utáni lista: ap) kiegészítés, új aq) a 23 kieső valódi betűcserével.
 - Lap: nem változik. A számláló nem generátor, a `kartya_lap.py`-hoz nem nyúltunk.
 - Nyitott: a glossza-ok ítéletes újragondolása (KU6); a 23 betűcsere javítása (aq); a `BDB-HIVATKOZAS-STRONG-NINCS` nem volt a hatókörben.
