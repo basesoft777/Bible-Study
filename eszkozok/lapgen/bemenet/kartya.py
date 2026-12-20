@@ -440,7 +440,7 @@ def futam_javit(t, strong, javitasok):
     atiras, sorrend, betu = javitasok
     t = bdb_rovidites.atiras_javit(t, strong, javitasok=atiras, magyar=True)
     t = bdb_rovidites.betu_javit(bdb_rovidites._sorrend_csere(t, strong, javitasok=sorrend), strong, javitasok=betu)
-    t = bdb_rovidites.maqqef_javit(t)
+    t = bdb_rovidites.maqqef_alef_javit(bdb_rovidites.maqqef_javit(t))
     return bdb_rovidites.betu_javit(t, strong, javitasok=betu)
 
 
