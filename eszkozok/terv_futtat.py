@@ -12,6 +12,7 @@ A szabad lépést és az indító mezőket ez a szkript számolja (`.claude/comm
 Használat:
     python eszkozok/terv_futtat.py allapot [<szál>] [--mind] [--offline] [--json]
     python eszkozok/terv_futtat.py szabad  [<szál>] [--cimzett <session-id>] [--offline] [--json]
+    python eszkozok/terv_futtat.py kesz <szál> <task> [--alap <ref>] [--idokorlat <mp>]
 
 A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora (több: felsorolás, kilépés 2).
 
@@ -24,6 +25,7 @@ import datetime
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -33,6 +35,10 @@ sys.stderr.reconfigure(encoding='utf-8')
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = 'adat/terv_lepesek.tsv'
 OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg', 'kesz_merce', 'szerep')
+
+# a task-tábla (KU11): egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`
+TASK_TABLA = 'adat/terv_taskok.tsv'
+TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
 
 # Szálanként konstans: a szerkesztő jóváhagyása és a terv fájlja (új szál: új sor, a szerkesztő szavával).
 SZALAK = {
@@ -495,6 +501,96 @@ def elso_mondat(szoveg, max_hossz=120):
 
 
 # ---------------------------------------------------------------------------
+# Task-tábla (KU11): a lépésen belül párhuzamosan indítható taskok
+# ---------------------------------------------------------------------------
+def task_tabla_olvas(gyoker):
+    """[{oszlop: érték}] a task-táblából; hiányzó fájl: [] (nincs task). TablaHiba a hibás fejlécre. split('\\t'), nem csv."""
+    ut = os.path.join(gyoker, *TASK_TABLA.split('/'))
+    if not os.path.isfile(ut):
+        return []
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    if not sorok or tuple(sorok[0].split('\t')) != TASK_OSZLOPOK:
+        raise TablaHiba('a %s fejléce eltér a várttól: %s' % (TASK_TABLA, ', '.join(TASK_OSZLOPOK)))
+    ki = []
+    for x in sorok[1:]:
+        m = x.split('\t')
+        m += [''] * (len(TASK_OSZLOPOK) - len(m))
+        ki.append({k: v.strip() for k, v in zip(TASK_OSZLOPOK, m)})
+    return ki
+
+
+def _ut_lista(ertek):
+    """A vesszős mező elemei (üres részek nélkül): írható útvonalak vagy task-azonosítók."""
+    return [x.strip() for x in (ertek or '').split(',') if x.strip()]
+
+
+def _ut_fedi(ut, elem):
+    """True, ha az elem (írható út vagy /-re végződő mappa) fedi az ut útvonalat."""
+    return ut == elem or (elem.endswith('/') and ut.startswith(elem))
+
+
+def _ut_atfed(a, b):
+    """Két írható út átfedése: azonos út vagy mappa-előtag bármelyik irányban."""
+    return _ut_fedi(a, b) or _ut_fedi(b, a)
+
+
+def _task_lepese(task):
+    """A lépés.n alakú task lépésrésze; None, ha az alak más."""
+    m = re.match(r'^(.+)\.(\d+)$', task or '')
+    return m.group(1) if m else None
+
+
+def task_halmaz(tabla, szal, lepes):
+    """A lépés taskjainak {'szabad', 'var', 'kesz'} képe és a lépés task-sorai; None, ha a lépésnek nincs taskja.
+
+    Egy nyitott task akkor szabad, ha minden fugg-je kesz (másik lépés taskja is lehet). A szabad taskokból a tábla
+    sorrendjében, mohón épül a párhuzam-halmaz: a task bekerül, ha az írható útjai nem fedik a már bent lévőkét;
+    különben átfedés: <task>. A kesz taskok a kesz listába kerülnek, az elvetve taskok sehol nem szerepelnek."""
+    sorok = [t for t in tabla if t['szal'] == szal and _task_lepese(t['task']) == lepes]
+    if not sorok:
+        return None
+    allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
+    szabad, var, kesz, bent = [], {}, [], []
+    for t in sorok:
+        if t['allapot'] == 'elvetve':
+            continue
+        if t['allapot'] == 'kesz':
+            kesz.append(t['task'])
+            continue
+        akadaly = next((f for f in _ut_lista(t['fugg']) if allapot.get((szal, f)) != 'kesz'), None)
+        if akadaly is not None:
+            var[t['task']] = akadaly
+            continue
+        utak = _ut_lista(t['irhato'])
+        utkozo = next((b['task'] for b in bent if any(_ut_atfed(u, v) for u in utak for v in _ut_lista(b['irhato']))), None)
+        if utkozo is not None:
+            var[t['task']] = 'átfedés: %s' % utkozo
+            continue
+        bent.append(t)
+        szabad.append(t['task'])
+    return {'szabad': szabad, 'var': var, 'kesz': kesz}, sorok
+
+
+def task_prompt_sorok(halmaz, sorok, szal):
+    """A prompt task-sorai: az összesítő sor, majd a párhuzam-halmaz task-szerződés blokkjai (váró és kész tasknak nincs blokkja)."""
+    if halmaz is None:
+        return []
+    sor_szerint = {t['task']: t for t in sorok}
+    ki = ['Taskok — párhuzamosan: %s; vár: %s' % (', '.join(halmaz['szabad']) or '—',
+                                                ', '.join('%s (%s)' % (t, ok) for t, ok in halmaz['var'].items()) or '—')]
+    for task in halmaz['szabad']:
+        t = sor_szerint[task]
+        ki += ['Task-szerződés (%s)' % task,
+               'Termék: %s' % t['termek'],
+               'Ellenőrző: %s' % t['ellenorzo'],
+               'Írható: %s' % (', '.join(_ut_lista(t['irhato'])) or '—'),
+               'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi'),
+               'Kész: python eszkozok/terv_futtat.py kesz %s %s' % (szal, task)]
+    return ki
+
+
+# ---------------------------------------------------------------------------
 # Indító mezők
 # ---------------------------------------------------------------------------
 def effort_szamol(s, szerep_sor_, szerzodes=None):
@@ -508,7 +604,7 @@ def effort_szamol(s, szerep_sor_, szerzodes=None):
     return effort
 
 
-def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, keszenlet=False):
+def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, keszenlet=False, task_sorok=None):
     """A start_session mezői szótárban (orkesztrátor/szerkesztő szerepre nincs: azokat a hívó külön kezeli)."""
     szal, lepes, szerep = s['szal'], s['lepes'], s['szerep']
     konst = SZALAK[szal]
@@ -540,6 +636,7 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
         'Feladat: %s Kész-mérce: %s. Bemenet és részletek: %s, „%s” pont.' % (leiras, s['kesz_merce'].rstrip('.'), konst['terv'], lepes),
     ]
     sorok += szerzodes_sorok(szerep, szerz, kozos)
+    sorok += task_sorok or []   # a Szerződés blokk után: a task-szintű kimenet
     sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.): '
                  'dokumentum/konfiguráció → csak CI és gépi kapuk; adat → Sonnet-ellenőr mintával (kb. 20 sor és a forrás); '
                  'kód, kapu, generátor → Opus-ellenőr (fuggetlen-ellenor, model: opus) a diffre és konkrét kérdésekre; vegyes diffnél a szigorúbb; '
@@ -608,6 +705,11 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False):
     except TablaHiba as e:
         f.figyelmeztetesek.append(str(e))
         szerzodesek, kozos = {}, None
+    try:
+        tasktabla = task_tabla_olvas(f.gyoker)
+    except TablaHiba as e:
+        f.figyelmeztetesek.append(str(e))
+        tasktabla = []
     if keszenlet:
         szabad = f.keszenleti()
     else:
@@ -639,8 +741,14 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False):
             ki.append('Az orkesztrátor saját lépése: %s — kész-mérce: %s' % (s['leiras'], s['kesz_merce']))
             mezok.append({'lepes': s['lepes'], 'szerep': 'orkesztrátor', 'mezok': None})
         else:
-            m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos, keszenlet)
-            mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': m})
+            # csak a szabad lépés taskjai jelennek meg (a nem szabad lépésé sehol)
+            halmaz = task_halmaz(tasktabla, s['szal'], s['lepes']) if f.allapot(s['lepes'])['kod'] == 'szabad' else None
+            m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos, keszenlet,
+                             task_prompt_sorok(halmaz[0], halmaz[1], s['szal']) if halmaz else None)
+            rekord = {'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': m}
+            if halmaz is not None:
+                rekord['taskok'] = halmaz[0]
+            mezok.append(rekord)
             for kulcs in ('title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background'):
                 ertek = m[kulcs]
                 ki.append('`%s`:' % kulcs)
@@ -650,12 +758,122 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False):
     return '\n'.join(ki), mezok
 
 
+# ---------------------------------------------------------------------------
+# A kesz parancs: egy task lezárásának gépi ellenőrzése (nem hív gh-t, nem fetchel, a táblát nem írja)
+# ---------------------------------------------------------------------------
+def _git(args, gyoker, idokorlat=60):
+    """(kilépési kód, stdout) vagy None; -c core.quotepath=off (ékezetes útvonal is van), bájtként utf-8-ként dekódolva."""
+    return _futtat(['git', '-c', 'core.quotepath=off'] + list(args), gyoker, idokorlat=idokorlat)
+
+
+def valtozott_utak(gyoker, alap):
+    """(a merge-base teljes hash-e, a tőle változott fájlok halmaza); (None, None), ha az alap nem oldható fel.
+
+    A commitolt, az indexelt és a munkafa-változások (--no-renames), plusz a követetlen, nem ignorált fájlok;
+    a halmaz útvonalankénti egyedi."""
+    mb = _git(['merge-base', alap, 'HEAD'], gyoker)
+    if mb is None or mb[0] != 0:
+        return None, None
+    base = mb[1].strip()
+    if not base:
+        return None, None
+    utak = set()
+    for args in (['diff', '--name-only', '--no-renames', base, 'HEAD'],        # commitolt
+                 ['diff', '--name-only', '--no-renames', '--cached', base],    # indexelt
+                 ['diff', '--name-only', '--no-renames', base],                # munkafa
+                 ['ls-files', '--others', '--exclude-standard']):              # követetlen, nem ignorált
+        r = _git(args, gyoker)
+        if r is None or r[0] != 0:
+            return None, None
+        utak.update(x.strip() for x in r[1].split('\n') if x.strip())
+    return base, utak
+
+
+def engedett_utak(tabla, szal, sor):
+    """A task saját irhato-ja és a tranzitív task-előfeltételeké (fugg, lépésszint-öröklés nélkül):
+    egy ágon a függő task az előfeltétel diffjére épül."""
+    sorok = {(t['szal'], t['task']): t for t in tabla}
+    engedett = list(_ut_lista(sor['irhato']))
+    latott, verem = set(), _ut_lista(sor['fugg'])
+    while verem:
+        kulcs = (szal, verem.pop())
+        if kulcs in latott:
+            continue
+        latott.add(kulcs)
+        t = sorok.get(kulcs)
+        if t is None:
+            continue
+        engedett += _ut_lista(t['irhato'])
+        verem += _ut_lista(t['fugg'])
+    return engedett
+
+
+def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
+    """(állapot, kimenet): az állapot '0', a kilépési kód, 'időtúllépés' vagy 'nem indult'; a kimenet a stdout+stderr.
+    Az első szó (python) helyén sys.executable, shell nélkül; időtúllépésnél a folyamatot a subprocess lelövi."""
+    try:
+        args = shlex.split(ellenorzo or '')
+    except ValueError:
+        return 'nem indult', ''
+    if not args:
+        return 'nem indult', ''
+    if args[0] == 'python':
+        args[0] = sys.executable
+    try:
+        p = subprocess.run(args, cwd=gyoker, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=idokorlat)
+    except subprocess.TimeoutExpired as e:
+        ki = e.output or b''
+        return 'időtúllépés', ki.decode('utf-8', errors='replace') if isinstance(ki, bytes) else ki
+    except (OSError, subprocess.SubprocessError):
+        return 'nem indult', ''
+    return str(p.returncode), p.stdout.decode('utf-8', errors='replace')
+
+
+def kesz_parancs(szal, task, alap, idokorlat, gyoker):
+    """A kesz parancs: az ellenőrző lefuttatása és a diff írhatósága. Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
+    if not szal or not task:
+        print('A kesz parancs alakja: kesz <szál> <task>', file=sys.stderr)
+        return 2
+    try:
+        tabla = task_tabla_olvas(gyoker)
+    except TablaHiba as e:
+        print('Hibás tábla: %s' % e, file=sys.stderr)
+        return 2
+    sor = next((t for t in tabla if t['szal'] == szal and t['task'] == task), None)
+    if sor is None:
+        print('Ismeretlen task: %s %s' % (szal, task), file=sys.stderr)
+        return 2
+    base, utak = valtozott_utak(gyoker, alap)
+    if base is None:
+        print('Az alap nem oldható fel: %s' % alap, file=sys.stderr)
+        return 2
+    sajat = _ut_lista(sor['irhato'])
+    engedett = engedett_utak(tabla, szal, sor)
+    kivul = sorted(u for u in utak if not any(_ut_fedi(u, e) for e in engedett))
+    sajatban = [u for u in utak if any(_ut_fedi(u, e) for e in sajat)]
+    if kivul:
+        harmadik, mind_irhato = 'írhatón kívül: %s' % ', '.join(kivul), False
+    elif not sajatban:
+        harmadik, mind_irhato = 'a saját írható fájl nem változott', False
+    else:
+        harmadik, mind_irhato = '%d változott fájl, mind írható' % len(utak), True
+    allapot, kimenet = ellenorzo_futtat(sor['ellenorzo'], gyoker, idokorlat)
+    if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
+        print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
+    kesz_ = allapot == '0' and mind_irhato
+    print('%s %s %s · ellenőrző %s · %s · alap %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, harmadik, base[:7]))
+    return 0 if kesz_ else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Az adat/terv_lepesek.tsv feladatgráfjának futtatója')
-    ap.add_argument('parancs', choices=('allapot', 'szabad'))
+    ap.add_argument('parancs', choices=('allapot', 'szabad', 'kesz'))
     ap.add_argument('szal', nargs='?', default=None,
                     help='a szál; elhagyva az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora')
+    ap.add_argument('task', nargs='?', default=None, help='a task azonosítója, lépés.n alakban (csak kesz)')
     ap.add_argument('--cimzett', default=None, help='a session-id, ahová a KÉRDÉS/ÁLLAPOT/KÉSZ megy (szabad)')
+    ap.add_argument('--alap', default='origin/main', help='a diff alapja (kesz)')
+    ap.add_argument('--idokorlat', type=int, default=900, help='az ellenőrző időkorlátja másodpercben (kesz)')
     ap.add_argument('--offline', action='store_true', help='nem hív gh-t és git-et')
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--keszenlet', action='store_true', help='készenléti indítás: azok a lépések, amelyeknek minden nem kész függése fut (szabad)')
@@ -665,6 +883,8 @@ def main(argv=None):
         a = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
+    if a.parancs == 'kesz':   # nem hív gh-t, nem fetchel, a táblát nem írja
+        return kesz_parancs(a.szal, a.task, a.alap, a.idokorlat, a.gyoker)
     if a.szal is None:
         try:
             jeloltek = nyitott_szalak(a.gyoker)

@@ -3471,6 +3471,33 @@ A `szerkesztő` nem session, nincs szerződése.
 `eszkozok/teszt_terv_futtat.py` bukik, ha a tervtábla valamely `szerep`-éhez (a `szerkesztő` kivételével) nincs szerződés, vagy a szerződés
 modellje eltér a `modell_szerepek.json`-tól.
 
+### 2.104 `terv_taskok.tsv` — a tervlépések task-táblája (F241-KU11, 2026-12-20)
+
+Kézi tábla. Egy sor egy task egy tervlépésen (`terv_lepesek.tsv`, 2.79) belül: a lépésen belül párhuzamosan indítható, saját írható
+útvonalú és saját ellenőrző parancsú munkadarab. Forrás: KU11 (`adat/terv_lepesek.tsv`), próbaterv: `naplok/F241_KU11_probaterv_2026-12-20.md`.
+A tábla üres, csak fejléccel indul; hogy mely lépések kapnak taskot és mikortól, a szerkesztőé. A tábla hiánya nem hiba (nincs task).
+
+| Oszlop | Tartalom |
+|---|---|
+| `szal` | mint a `terv_lepesek.tsv`-ben |
+| `task` | `<lépés>.<n>` (`^[A-Z]{1,3}\d+[a-z]?\.\d{1,2}$`, pl. `KI10.1`); a `<lépés>` a tervtábla (szal, lepes) sora; külön `lepes` oszlop nincs |
+| `leiras`, `termek` | olvasói mondatok, kötelezők: mi a task, és mi létezik, ha kész (a task-szerződés „Termék” sora) |
+| `allapot` | `nyitott` / `kesz` / `elvetve`; a jelölést a kapitány írja, a futtató nem |
+| `hivatkozas` | a `kesz`-hez a `kesz` parancs KÉSZ sora vagy a PR, az `elvetve`-hez DT-szám vagy idézet |
+| `gazda` | a `eszkozok/modell_szerepek.json` egy kulcsszava, vagy `kulso:<név>` (pl. `kulso:minimax`) |
+| `ellenorzo` | egy `python …` parancs a gyökérből; a 0-s kilépés az átmenés; shell nélkül, `sys.executable`-lel fut |
+| `irhato` | vesszős, repón belüli útvonalak; a `/`-re végződő elem mappa; glob nincs |
+| `fugg` | vesszős task-azonosítók ugyanabban a szálban; másik lépés taskjára is mutathat |
+
+**Kulcs:** (`szal`, `task`). **Függésgráf:** a taskok `fugg`-je, és a lépésszint öröklése (ha a tervtáblában S `fugg`-je F, S minden
+taskja F minden taskjától függ). **Betöltő:** `eszkozok/terv_futtat.py`: a `szabad` a taskkal bíró szabad lépésnél kiírja a párhuzam-halmazt
+(mohón, a tábla sorrendjében, átfedő írható út nélkül) és taskonként a `Task-szerződés (<task>)` blokkot; a `kesz <szál> <task>` a
+merge-base-től számolt diffet az engedett utakhoz (a task és tranzitív előfeltételei `irhato`-ja) méri, lefuttatja az ellenőrzőt, és
+egyetlen `KÉSZ`/`NEM` sort ír. **Kapu:** E45 (`e45_taskok`): hibás fejléc, task-alak vagy lépés, kettős kulcs, érvénytelen `allapot`/`gazda`,
+üres `leiras`/`termek`, üres vagy nem `python` ellenőrző, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, nem kész
+előfeltételű `kesz`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA. **Teszt:** `eszkozok/teszt_terv_taskok.py`.
+A tábla `split('\t')`-bel olvasandó.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3819,7 +3846,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
-| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, üres vagy nem `python` ellenőrző, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 | E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |

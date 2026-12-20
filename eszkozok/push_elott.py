@@ -150,6 +150,9 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_szotari_gerinc.py',
     'eszkozok/teszt_db_friss_or.py',
     'eszkozok/lapgen/tesztek/teszt_szerkezet.py',
+    'eszkozok/teszt_terv_futtat.py',
+    'eszkozok/teszt_inditas_fugges_or.py',
+    'eszkozok/teszt_terv_taskok.py',
 ]
 STATIKUS_HIVASOK = [
     'eszkozok/ellenorzes/kovetelmeny_kapu.py HAMART-001 --szigoru',
