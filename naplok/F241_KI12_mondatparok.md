@@ -4,7 +4,7 @@
 
 - **Készítette:** claude-opus-5-5 (KI12 gazdája), 2026-12-20; a két forrás teljes elolvasása után.
 - **Alap:** a szerkesztő, 2026-12-20: „Indítsd most a KI12 első részét” (a kapitány továbbításában); a kiadási terv KI12 pontja (`naplok/F241_KIADASI_TERV_2026-12-19.md`).
-- **Állapot:** javaslat. A forrásba még nem kerül; az új mondatot O hagyja jóvá (D19), a beírás a KI12 második része.
+- **Állapot:** eldöntve (szerkesztői döntés, 2026-12-20, a kapitány továbbításában). A K106, K68, K45 és K80 mondatpárja jóváhagyva („Igen, mehet”); a K23 ítélete elvetve, a régi mondat marad (5. pont). A beírás a KI12 második része, a KI8 merge-e után, a kapitány jelére.
 - **Az ítéletek forrása:** `naplok/KULSO_CLAUDEAPI_allitas_harmadik_2026-12-16.md` (a tételszám a fájl saját számozása). A K-számok a 2026-12-16-i ítélet számai; a mai `naplok/ALLITAS_*.md` számozása eltér tőlük, ezért a régi mondatot a mai forrás sora azonosítja.
 - **Hatókör:** csak az 5 hamis tétel. A 2 vitatott (K137, K136) és az 5 le nem futott tétel (K15, K24, K108, K97, K111) nem tárgya (a kapitány döntése, 2026-12-19).
 
@@ -36,7 +36,9 @@
 - **Ok:** az Ez 7:2-ben ott a lánc adámá-ja (H0127), így a szókeresés kiadja; a „kívül esnek” csak a másik két helyre áll. A vers a listán nem szerepel (`adat/jeloltek.tsv`: elutasítva). Ítélet: a harmadik ítélet 11. tétele (Hány? n, Csoport? n, Másik hely? n).
 - **Proveniencia:** scope=Ez 7:2, 7:6, Ámós 8:2, 1Móz 6:13 | forras=TAHOT_kivonat.tsv (split('\t')) | strong=H7093+H0127 | n=4 vers (H0127 csak az Ez 7:2-ben) | ts=2026-12-20 · scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7093 | n=62 | ts=2026-12-20T11:39Z · scope=adat/jeloltek.tsv (HAMART-001; Ez 7:2, 7:6, Ámós 8:2: elutasítva) | forras=split('\t') | n=3 | ts=2026-12-20
 
-## 5. ISTENTISZT-001 K23 — a Kármel-hegyi kivétel
+## 5. ISTENTISZT-001 K23 — a Kármel-hegyi kivétel — ELVETVE
+
+- **Döntés:** az állítás-ellenőr „hamis” ítélete elvetve, a régi mondat marad. A szerkesztő, 2026-12-20: „Ez pont egy ellenpélda , szándékkal maradt”. A lenti új mondat nem kerül a forrásba.
 
 - **Régi mondat** (`motivumok/ISTENTISZT-001.md` 87. sor, Peshat — a formula szavai): „A motívumhoz az a hely tartozik, ahol a név után az Úr neve áll; kimondott kivételként, ellenpontként a Baál nevével álló 1Kir 18:25-26 is benne maradt.”
 - **Új mondat:** „A motívumhoz az a hely tartozik, ahol a név után az Úr neve áll; kimondott kivételként, ellenpontként az 1Kir 18:25-26 is benne maradt, ahol a név után „a ti istenteknek” (18:25), illetve a Baál neve (18:26) áll.”
@@ -47,8 +49,8 @@
 
 Ezeket nem javítom, csak jelzem; a hatókörről a kapitány dönt.
 
-1. **A K106 nem a prózában áll.** A mondat az `adat/elofordulasok.tsv` kézi `kapcsolodas` mezőjében van (proveniencia: `manual`), nem a `motivumok/*.md`-ben. A terv a KI12 írási körét `motivumok/*.md` + generált `naplok/ALLITAS_*`-ként adja (ütközési csoport: „Független”), a javítás tehát adatfájlt is ír. Kérdés: a K106 a KI12-ben javul az adatsorban, vagy más lépésbe kerül?
-2. **Ugyanaz a hiba két további helyen (ISTENTISZT-001).**
+1. **A K106 nem a prózában áll.** A mondat az `adat/elofordulasok.tsv` kézi `kapcsolodas` mezőjében van (proveniencia: `manual`), nem a `motivumok/*.md`-ben. A terv a KI12 írási körét `motivumok/*.md` + generált `naplok/ALLITAS_*`-ként adja (ütközési csoport: „Független”), a javítás tehát adatfájlt is ír. **Döntés (2026-12-20):** a K106 a KI12-ben javul az adatsorban (229. sor, `kapcsolodas` mező); ez a KI12 hatókörének bővítése a szerkesztő szavára.
+2. **Ugyanaz a hiba két további helyen (ISTENTISZT-001).** **Döntés (2026-12-20):** elesik, mert a K23 ítélete elvetve (5. pont); az 55. és a 87. sor változatlan.
    - 55. sor (H8034 „Jelentősége”): „a motívum pedig a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja” — ugyanaz a jelző, ugyanaz a hiba, mint a K23-ban.
    - 87. sor (ugyanabban a bekezdésben, a K23 előtt): „a Károli a Baál nevének hívását is „segítségül hív”-nak fordítja (1Kir 18:25-26)” — a 18:25 Károlija „a ti istenteknek nevét” hívja segítségül, nem a Baálét.
    Ha a kapitány a hatókörbe veszi őket, ugyanazzal a javítással mennek (az 55. sorban „az 1Kir 18:25-26-ot, ahol a név után „a ti istenteknek”, illetve a Baál neve áll”; a 87. sorban „a Baál és a „ti istenetek” nevének hívását”).
