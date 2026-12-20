@@ -93,5 +93,25 @@ class MagyarGorogSzetvalasztas(unittest.TestCase):
         self.assertIn('azonosító: 001957003000', re.sub(r'title="[^"]*"', '', html))     # F231.17 (DT-F231e): az azonosító látható, a main szerint
 
 
+class UbsDbhDomenSorrend(unittest.TestCase):
+    """F241-KI16-B0-1: azonos strong + lexid mellett a domén-sorok sorrendje a beszúrási sorrendtől függetlenül ugyanaz (domén-kód)."""
+
+    def _con(self, sorok):
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE ubs_dbh_jelentesek (lexid TEXT, domen_kod TEXT, domen TEXT, definicio_rovid TEXT, glosszak TEXT)')
+        con.execute('CREATE TABLE ubs_dbh_referenciak (lexid TEXT, strong TEXT, igehely TEXT)')
+        con.execute('CREATE TABLE token_eredeti (igehely TEXT, strong_nyers TEXT)')
+        con.executemany('INSERT INTO ubs_dbh_jelentesek VALUES (?,?,?,?,?)', sorok)
+        con.execute("INSERT INTO ubs_dbh_referenciak VALUES ('L1','H0259','1Móz 1:5')")
+        return con
+
+    def test_azonos_lexid_ket_domen_determinisztikus(self):
+        qs = ('L1', '002001001042', 'Quantity', '= one', 'one')
+        fr = ('L1', '002001003009', 'Frequency', '= one', 'one')
+        for sorok in ([qs, fr], [fr, qs]):
+            d = q.ubs_dbh(self._con(sorok), '1Móz 1:5')
+            self.assertEqual([x[2] for x in d], ['Quantity', 'Frequency'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
