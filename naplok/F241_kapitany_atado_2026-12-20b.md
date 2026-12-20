@@ -30,6 +30,10 @@
 - **A sablon 12. pontja** (#1308): külső modell csak jóváhagyott próbatervvel (mit mér, ismert megoldás, eldönthető bemenet, hívás alakja, ráfordítás + megállás). A szerkesztő: „ez megint nagy pocsékolás volt”, „Ez kerüljük el a jövőben”.
 - Jegyzetmappa (a repóba nem kerül): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_28c09830-9f80-4141-a0bd-81a696a659a7\minimax_ellenor\` (`mcode_kal\` a kalibráció: megoldás, kérdések, válaszok, status; a csomagos futtató elvetve).
 
+## D49 — adatelőkészítés MiniMaxon (a csere után, 2026-12-20)
+
+A szerkesztő: „Ebből következik : minden adatelőkészitésre meget a minimax. és 16 utánb féláron”. A mechanikus adatelőkészítés `mcode exec`-kel, 16:00–02:00 között; tartalmi ítélet nem (D49, a hatókör a kapitány olvasata). A gazdáknak ezt az új címmel együtt add tovább.
+
 ## Nyitott, a szerkesztőnél
 
 - **CodeRabbit két lelete** a már bent lévő kapu-gyorsításban (#1286, `eszkozok/push_elott.py`), ellenőrizetlen: (1) zöld ellenőrzőpont mellett a `--lepes E18` nem futtatja a lépést, mégis sikert jelent (`:1375`); (2) más `--alap`-ra készült ellenőrzőpontot újrahasznál (`:1506-1507`). Javaslat: a kiadás utáni listára, előbb gyors ellenőrzéssel. Kérdés a szerkesztőnek nyitva („Felvegyem …?”). A CodeRabbit-próba: `…\coderabbit_proba\` (1 Opus-lelet nem igazolt jelöléssel, a fő hibát nem; angolul írt; ingyenes CLI-keret).
