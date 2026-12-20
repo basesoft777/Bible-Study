@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-20",
-   "commit": "c02f67c4c"
+   "commit": "b6685d5a9"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7509,6 +7509,16 @@
      "🟢"
     ],
     "sor": 1153
+   },
+   {
+    "id": "DT1226",
+    "feladat": "A K54 bukó módja előtt a küszöb alatti okszámlálók elfogadása lejárattal (F241 KI13; 2026-12-20)",
+    "kerdes": "Az E51 bukó módban öt okon buktatna: a KAROLI-SZOTARI-ALAK teljessége 0,24 (k=21), a BDB-GLOSSZA-ELSO-ALANY pontossága 0,39 (n=31), a SECE-HEBER-BETUCSERE pontossága 0,18 (n=20), a BDB-HIVATKOZAS-STRONG-NINCS pontossága 0,16 (n=20), a HU-ILLESZT-SZEMELYJEL-nek nincs mérése. Szűkítsük előbb a számlálókat, vagy fogadjuk el a mért értéket?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1154
    }
   ],
   "javasolt": [],
