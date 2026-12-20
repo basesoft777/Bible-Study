@@ -414,7 +414,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   3. **kód, kapu, generátor:** Opus-ellenőr csomagonként (D43), a brief a diffre és konkrét kérdésekre szól, nem szabad bejárásra.
 - **Két új gépi kapu** (a dokumentum-PR ellenőrének helyén): (a) **szabálymaradék** — ha egy PR szabályt módosít, a régi alak maradékait keresi a mindig betöltött fájlokban (`CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`) és a `.claude/commands/*`-ban (a #1288 mintája: öt bent maradt „600 ezer” és „high” mondat); (b) **vitatott-forrás lenyomat** — a `adat/vitatott_forrasok.tsv` új vagy változott sorának `ellenorzes` mezője az aktuális `osszefoglalo` lenyomatához kötött (a #1290 mintája).
 - **Szabályhely:** `.claude/commands/pr-kor.md` 3. lépés; a `MUNKAMENET.md` szinttáblája hivatkozik rá. A szerepszerződések ellenőr-sora (KI0a) erre igazodik.
-- **Mi marad ezzel ellenőrizetlen** (BRIEF_SABLON „Hatókör-szűkítés”): a dokumentum-PR tartalmi állítása, ha gépi kapu nem fogja; az adat-PR mintán kívüli sorai. A kiadott lapot érintő PR-t változatlanul a szerkesztő nézi (C5).
+- **Mi marad ezzel ellenőrizetlen** (BRIEF_SABLON „Hatókör-szűkítés”): a dokumentum-PR tartalmi állítása, ha gépi kapu nem fogja; az adat-PR mintán kívüli sorai. A kiadott lapot érintő PR-t változatlanul a szerkesztő nézi (C5). A gazda saját PR-jának merge-e (`CLAUDE.md` „Git”, DT1127) továbbra is a független ellenőr eltérés nélküli zárásához kötött; ellenőr nélküli dokumentum-PR-t a kapitány olvaszt.
 
 ## Nyitott kérdések
 
