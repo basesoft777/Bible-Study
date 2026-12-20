@@ -676,7 +676,8 @@ def ok_sece_heber_betucsere(gy):
     """A SECE görög kötetének héber megfelelője egy betűben eltér attól a szótól, amelyhez a Macula a görög szót
     illeszti, és ehhez a görög szóhoz a Macula maga egyszer sem illeszti (κατάρα: עָלָה ↔ אָלָה). Az
     `adat/sece_javitas.tsv` (B82) cseréivel mér. Nem számít: a Macula-alak maga is a SECE-lista eleme (S1), és a teljes
-    Maculán igazolt ו/י, ת/ה helyesírási változat, és az ítélettábla `nem_hiba` sora; a `nem_eldontheto` sor nem hiba
+    Maculán igazolt ו/י, ת/ה helyesírási változat, a `SECE_BETUCSERE_PAROK`-on kívüli betűpár és a הוא Macula-alak
+    (BETUPAR; F241 számláló-szűkítés), és az ítélettábla `nem_hiba` sora; a `nem_eldontheto` sor nem hiba
     és nem is nulla: a `nyitott` sorban áll (`nyitott_sece_heber_betucsere`)."""
     return [j for j, ok in sece_betucsere_jeloltek(gy) if ok is None]
 

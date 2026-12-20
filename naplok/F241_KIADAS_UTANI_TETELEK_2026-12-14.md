@@ -472,6 +472,18 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **érinti-e a küszöbös lapokat:** nem (a kapu viselkedése).
 - **döntés-hivatkozás:** DT-F241kielf (a kapitány, F241 D41, 2026-12-20).
 - **forrás:** KI13 (`claude/f241-ki13`); felvétel: a kiadás-gazda, 2026-12-20.
+- **kiegészítés (2026-12-20, számláló-szűkítés, `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`):** a `SECE-HEBER-BETUCSERE` elfogadása lezárva (szűkítés után 0,94, n=38; a kieső valódiak: aq)). A `BDB-GLOSSZA-ELSO-ALANY` szűkítése nem készült el: a formai szabály a holdouton 0,67 (n=3), a megkülönböztetés ítélet; a kapitány döntése (2026-12-20): az elfogadás (0,39, lejárat `241/KU6`) marad, a KU6-on ítéletes (nem formai) útként újragondolandó. A `BDB-HIVATKOZAS-STRONG-NINCS` és a `pontcim` változatlan.
+
+## aq) SECE: a számláló-szűkítésen kívül eső valódi betűcserék
+- **ok-azonosító:** `SECE-HEBER-BETUCSERE` (adathiba a nyers forrásban, `konkordancia/SECE_G_teljes.tsv` `Hebrew:` mező).
+- **mi a hiba:** a SECE héber megfelelője egy betűben elírt. A számláló a szűkítés óta (BETUPAR, a kapitány döntése, 2026-12-20) csak a javítótáblában legalább ötször javított párokat (ע/א, ב/ו, ט/ת, ס/ש) számolja. Ezek a valódi hibák más betűpárral íródtak, ezért a számláló nem látja őket. Nem tűnhetnek el: javításra várnak.
+- **mért kiterjedés:** 23 tétel a 171 név szerint nyitott tétel teljes Sonnet-ítéletéből (`naplok/F241_SZAMLALO_SZUKITES_SECE_171_itelet.tsv`, VALÓDI, a párszabályon kívül): G0402 עָלַע ~ עלה; G0444 אֵיד ~ אחד; G1157 רֹאשׁ ~ רוש; G1529 זִיו ~ זיז; G1614 חָיָה ~ היה; G1994 חָשַׁב ~ ישב; G2064 יָאַשׁ ~ יאל; G2064 עָוָה ~ הוה; G2192 עָמַד ~ עמה; G2347 מְגוּרָה ~ מצורה; G2476 גָּבָהּ ~ גבל; G2478 עָצָב ~ עצם; G2597 נָדַד ~ רדד; G2597 רָדַף ~ רדד; G2799 בָרַךְ ~ בוך; G2992 זֵר ~ הר; G3182 רָבָה ~ ראה; G3568 עָטָה ~ עשה; G3708 נָלָה ~ אלה; G3936 שָׁקַל ~ שתל; G4088 מָרָא ~ מרה; G4169 מָן ~ מי; G4531 רָחֵק ~ רחף. Az ellenőr szerint több helyen a helyes alak nem a Macula-lemma (G3182: רוה; G3568: עתה; G2597: רדה; G3708: גלה): a javított alak tételenként eldöntendő.
+- **érinti-e a küszöbös lapokat:** nem. A HAMART-001 és az ISTENTISZT-001 mai lapján (cc5b71779) SECE-blokk csak a G1311, G2671, G5351, G5356, ill. a G1941 szónál áll; az 56 valódi közül egyik sem (D51-ellenőrzés: 0).
+- **gyökérok helye:** adat: a javítás az `adat/sece_javitas.tsv` sora (B82); a számlálót nem kell bővíteni.
+- **javítási terv:** tételenként a javított alak a bizonyítékkal, kétkezes bevitellel (mint a 2026-12-19-i 50 javításnál); utána a `sece_betucsere_itelet.tsv` érintett `nem_eldontheto` sora kikerül.
+- **mérce/számláló:** a javítás után az `adat/sece_javitas.tsv` sorai; a számláló e párokra nem mér.
+- **döntés-hivatkozás:** a kapitány, 2026-12-20 („a kieső valódi hibák nem tűnnek el … a KU6-listára kerüljenek”).
+- **forrás:** `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`; felvétel: a számláló-szűkítés gazdája, 2026-12-20.
 
 ## Teljességi összevetés (2026-12-14)
 
