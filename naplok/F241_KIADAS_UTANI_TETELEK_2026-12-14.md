@@ -459,6 +459,12 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** D34 (a reset utáni kör).
 - **forrás:** hibaok-kereső (Sonnet), 2026-12-15; a két olvasói átolvasás (`naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md` 43., 51. sor).
 
+## ao) a `proza_allitas.py` álpozitívja a tagadott szójelenlétre
+- **ok-azonosító:** nincs (új).
+- **mi a hiba:** a „föld szava … nem a lánc szava” fordulatból a föld lánc-szavának (adámá, H0127) jelenlétét olvassa ki, és ELTÉR-t ad egy olyan versre, amelyben a mondat épp a hiányát mondja ki (Zsolt 74:20, a K106 jóváhagyott első alakja).
+- **érinti-e a küszöbös lapokat:** nem blokkoló; az állításlista egy hamis jelzése.
+- **forrás:** `naplok/F241_KI12_jelentes.md` „Követő”; felvétel: a kapitány, 2026-12-20.
+
 ## Teljességi összevetés (2026-12-14)
 
 63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni; utána 4 új tétel (ah–ak) került be.
