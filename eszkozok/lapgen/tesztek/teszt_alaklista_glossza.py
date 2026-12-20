@@ -332,18 +332,18 @@ class PontcimLapiMeres(unittest.TestCase):
         hu = '1 patak, szűk medrében rohanó vízről (mind a קִישֹׁן -ról) Bír 5:21'   # a folytatás „-ról” tagja zárójelben (H5158)
         self.assertEqual(KL._rol_fo_ag_vagas('patak, szűk medrében rohanó vízről', hu), 'patak, szűk medrében rohanó vízről')
 
-    def test_rol_fo_ag_ore_a_felismero_mintait_nezi(self):    # F241-KI16-B0-6: az őr a `_ROL_TAG_PELDA`-t is nézi, mint a felismerő
-        # a következő „-ról” tag hosszabb, igehely előtt áll („; többes számban az egyes parancsokról 2:1”): H4687 BDB6980 3
+    def test_rol_fo_ag_ore_nem_fogadja_a_peldatagot(self):    # F241-KI16-B0-6 elvetve (Opus-ellenőr, #1320): az őr szándékosan szűkebb
+        # a következő hosszabb „-ról” tag megszorító/használati tag, nem párhuzamos alany; a vágás TILOS. H4687 BDB6980 3: a 3.
+        # jelentést („parancs”, testvérei: „emberé”, „Istené”) éppen „a bölcsesség szabályzatáról” különbözteti meg
         hu = ('3 parancs, egyes számban, a bölcsesség szabályzatáról Péld 19:16, || תורה 6:23, || דבר 13:13; többes számban az egyes '
               'parancsokról 2:1; 3:1; 4:4; 7:1-2,.')
-        self.assertEqual(KL._rol_fo_ag_vagas('parancs, egyes számban, a bölcsesség szabályzatáról', hu), 'parancs')
-        # H7430 BDB7970 Qal/2/c: „; különösen az éjjel portyázó vadállatokról Zsolt 104:20”
+        self.assertEqual(KL._rol_fo_ag_vagas('parancs, egyes számban, a bölcsesség szabályzatáról', hu),
+                         'parancs, egyes számban, a bölcsesség szabályzatáról')
+        # H7430 BDB7970 Qal/2/c: a „különösen …” tag az első részhalmaza; a c. (szárazföldi) a b.-vel (vízi) áll szemben
         hu = ('c. általában mozog, minden szárazföldi állatról, עַלהָֿאָרֶץ 1Móz 1:28; 7:21; 8:19 (mind P); különösen az éjjel portyázó '
               'vadállatokról Zsolt 104:20.')
-        self.assertEqual(KL._rol_fo_ag_vagas('általában mozog, minden szárazföldi állatról', hu), 'általában mozog')
-        # a zárójelben álló hosszabb tag továbbra sem felsorolástag (a H5158-őr a PELDA-mintára is áll)
-        hu = '1 patak, szűk medrében rohanó vízről (a nagy és a kis קִישֹׁן-ról Bír 5:21)'
-        self.assertEqual(KL._rol_fo_ag_vagas('patak, szűk medrében rohanó vízről', hu), 'patak, szűk medrében rohanó vízről')
+        self.assertEqual(KL._rol_fo_ag_vagas('általában mozog, minden szárazföldi állatról', hu),
+                         'általában mozog, minden szárazföldi állatról')
 
     def test_rol_felsorolas_a_fo_agon_is(self):    # H8074 BDB8796 Qal/1: a közös utószűrő (fő ág, kibontott cím, token) is leveszi
         hu = ('1 elpusztul, Támárról 2Sám 13:20 (azaz megfosztatott, vagy elhagyatott; mások megrémült), személyről másutt késői JSir 1:16; '

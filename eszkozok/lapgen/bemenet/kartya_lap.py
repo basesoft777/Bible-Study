@@ -497,10 +497,11 @@ def _rol_fo_ag_vagas(gl, hu):
         return gl
     n = (hu or '').find(gl)
     tovabb = re.split(r'\s[—–]\s', hu[n + len(gl):], maxsplit=1)[0] if n >= 0 else ''
-    # az őr a felismerő (`_rol_felsorolas_le`) mindkét tagmintáját nézi, a zárójel nélküli folytatáson (F241-KI16-B0-6: a csak
-    # `_ROL_TAG`-et néző őr az igehely előtti, hosszabb „; … -ról Jer 50:24” tagnál a felismert vágást visszautasította)
-    tovabb_zj = re.sub(r'\([^()]*\)', '', tovabb)
-    if not (_ROL_TAG.search(tovabb_zj) or _ROL_TAG_PELDA.search(tovabb_zj)):
+    # az őr szándékosan szűkebb a felismerőnél (`_rol_felsorolas_le`): a `_ROL_TAG_PELDA` hosszabb tagját NEM fogadja el. A
+    # PELDA-tag a teljes táblán mért 21 esetben megszorító vagy használati tag („; különösen …”, „; többes számban …”, „; vö. …”,
+    # „; átvitt értelemben …”), nem párhuzamos felsorolástag; a vágás a szakasz megkülönböztető jegyét vinné el (H4687 3,
+    # H7430 Qal 2.c; F241-KI16-B0-6 elvetve, Opus-ellenőr, #1320)
+    if not _ROL_TAG.search(re.sub(r'\([^()]*\)', '', tovabb)):
         return gl
     reszek = [r.strip() for r in uj.split(',')]
     # (2) a záró használati/nyelvtani jelző („abszolút használatban”, „egyes számban”) a levágott alannyal együtt elmarad, ha előtte
