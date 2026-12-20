@@ -6,10 +6,10 @@
 ## Lezárt lépések e sessionben
 - **KI10** — #1267 BENT. A vonzat-jegyzet a glossza helyén: 10 egység × 3 nézet, 30 javulás, 0 romlás. A /szo/H3615 olvasói mérce frissítve (a szerkesztő, 2026-12-20: „Igen, mehet a H3615 mérce frissítése”).
 - **KI11** — #1269 BENT. BDB-GLOSSZA-ELSO-ALANY: 91 egység × 3 nézet, 90 javulás, 1 semleges, 0 romlás; a számláló 122 → 31.
-- **KI13** — #1322, KÉSZ elküldve (fej 6fe4d1dbd, CI zöld). A független kört (D44: kód → Opus) és a merge-et a kapitány viszi. Mérce: „E51 (bukik): 0 okon HIBA”; a `kapu_modok.tsv` `szamlalo_pontossag` sora `bukik`. A döntés: `dontesek/uj/f241-ki13.md` (DT-F241kielf).
+- **KI13** — #1322 BENT (merge cc5b7177; az Opus-ellenőr RENDBEN, a sémaváltási kivételt egyszerinek ítélte, a `_LEJARAT_RX` csonkolása a kiadás utáni lista ap) tételében). Mérce: „E51 (bukik): 0 okon HIBA”; a `kapu_modok.tsv` `szamlalo_pontossag` sora `bukik`. A döntés: `dontesek/uj/f241-ki13.md` (DT-F241kielf).
 
 ## Élő ügyek (a tervtáblában nem állnak)
-1. **A #1322 független köre.** Ha ELTÉRÉS jön, a javítás a `claude/f241-ki13` ágon megy (munkafa: `D:\Claude\Bible-Study\f241-ki13`). Újraellenőrzés nincs (D46 4.); a javítást teszt vagy számláló igazolja: `python eszkozok/teszt_szamlalo_pontossag.py` (119 teszt) és `python eszkozok/szamlalo_pontossag.py --allapot`. A gazda technikai döntése: a diff-kapu (B) a base régi, 7 oszlopos táblájában az `elfogadva_teljesseg` első megjelenését sémaváltásnak veszi, ami nem tesz hatályossá.
+1. **Az E51 ellenőrzése** a KI13 óta bukó módban: `python eszkozok/teszt_szamlalo_pontossag.py` (119 teszt) és `python eszkozok/szamlalo_pontossag.py --allapot`. A diff-kapu (B) a régi, 7 oszlopos base-táblában az `elfogadva_teljesseg` első megjelenését sémaváltásnak veszi (egyszeri, a #1322-re).
 2. **A KI14 feladatai a kapitány döntései szerint** (D41 3. pont, D51):
    - **Számláló-valódiak a két lapon.** A friss lapon okonként meg kell számolni, hány valódi találat esik a HAMART-001-re és az ISTENTISZT-001-re, nullát is jelentve; ami ott van, név szerint a KI16-gazdához megy. Az okok: BDB-GLOSSZA-ELSO-ALANY (12 valódi a 31-ből), SECE-HEBER-BETUCSERE (3 valódi a 20-as mintában), BDB-HIVATKOZAS-STRONG-NINCS (3 valódi a 20-as mintában; adatréteg, a kiadandó lapon adat-javításként megy). A mérő TSV-k: `naplok/K54_meres/*__2026-12-20.tsv`.
    - **A Károli-álnegatívok.** A 16 álnegatívot a friss lapon újra kell nézni. A mai lapokon 0 a látható hibahely: a „lánczot” csak az Ez 7:23 Károli-idézetében áll, a hibás szótári alak sehol.
@@ -26,7 +26,7 @@
 
 ## Munkafák
 - **Helyben:**
-  - `D:\Claude\Bible-Study\f241-ki13` (a #1322 javítókörig);
+  - `D:\Claude\Bible-Study\f241-ki13` (a #1322 beolvadt, takarítható);
   - `D:\Claude\Bible-Study\f241-kiadasgazda-atado` (ez a PR);
   - `D:\Claude\Bible-Study\f241-vonzat` és `D:\Claude\Bible-Study\f241-rol-fo`: a korábbi gazdától maradtak, a #1267 és a #1269 beolvadt, takaríthatók.
 - **A scratch-mappa:** `D:\Claude\scratch-ki13` (találatlisták, minták, segédszkriptek; nem követett).
