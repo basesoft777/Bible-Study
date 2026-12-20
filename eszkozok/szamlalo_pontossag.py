@@ -86,6 +86,7 @@ KAPCSOLO = 'szamlalo_pontossag'
 MERES_OSZLOPOK = ('lap', 'sor', 'csoport', 'itelet', 'reteg', 'bizonyitek')
 MERESEK_OSZLOPOK = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'nyitott', 'elfogadva', 'elfogadva_teljesseg',
                     'proveniencia')
+REGI_MERESEK_OSZLOPOK = tuple(o for o in MERESEK_OSZLOPOK if o != 'elfogadva_teljesseg')   # a bevezetés előtti 7 oszlopos séma
 KAPU_MODOK_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
 VALODI, ALPOZITIV, NEM_ELDONTHETO = 'VALÓDI', 'ÁLPOZITÍV', 'NEM ELDÖNTHETŐ'
 MEGTALALT, ALNEGATIV, NEM_IGAZOLT = 'MEGTALÁLT', 'ÁLNEGATÍV', 'NEM IGAZOLT'
@@ -375,20 +376,24 @@ def lejarat_lejart(azon, nyitott_szoveg, terv_szoveg):
     return not n_tetel_nyitott(nyitott_szoveg, azon)
 
 
-def meresek_tabla(szoveg):
+def meresek_tabla(szoveg, regi_seme=False):
     """(hibák, {ok_id: (sorszám, sor)}) a `szamlalo_meresek.tsv` szövegéből; hibák: [(szint, sor, ok_id, üzenet)].
-    Rossz fejléc esetén a sorokat nem értelmezi (üres szótár, `None` jelzi a fejléchibát a hívónak)."""
+    Rossz fejléc esetén a sorokat nem értelmezi (üres szótár, `None` jelzi a fejléchibát a hívónak). `regi_seme=True` (a
+    diff-kapu base-e): a 7 oszlopos, `elfogadva_teljesseg` nélküli séma is olvasható; a sorokban a kulcs hiányzik."""
     hibak, sorok = [], {}
     fej, rows = tabla_sorokkal(szoveg)
     if fej is None:
         return [(HIBA, 1, '-', 'nincs fejlécsor')], None
-    if fej != MERESEK_OSZLOPOK:
+    oszlopok = MERESEK_OSZLOPOK
+    if regi_seme and fej == REGI_MERESEK_OSZLOPOK:
+        oszlopok = REGI_MERESEK_OSZLOPOK
+    if fej != oszlopok:
         return [(HIBA, 1, '-', 'a fejléc eltér a várttól (%s): %r' % ('\t'.join(MERESEK_OSZLOPOK), fej))], None
     for n, mezok in rows:
-        if len(mezok) != len(MERESEK_OSZLOPOK):
-            hibak.append((HIBA, n, '-', '%d mező a %d helyett' % (len(mezok), len(MERESEK_OSZLOPOK))))
+        if len(mezok) != len(oszlopok):
+            hibak.append((HIBA, n, '-', '%d mező a %d helyett' % (len(mezok), len(oszlopok))))
             continue
-        r = dict(zip(MERESEK_OSZLOPOK, mezok))
+        r = dict(zip(oszlopok, mezok))
         ok = r['ok_id']
         if ok in sorok:
             hibak.append((HIBA, n, ok, '%s: az ok kétszer áll (a %d. sor már mérte)' % (ok, sorok[ok][0])))
@@ -398,7 +403,7 @@ def meresek_tabla(szoveg):
         if not r['elfogadva'].strip():
             hibak.append((HIBA, n, ok, '%s: az `elfogadva` mező üres (`-` a nincs elfogadás, különben a döntést megnevező '
                                        'szöveg)' % ok))
-        if not r['elfogadva_teljesseg'].strip():
+        if 'elfogadva_teljesseg' in r and not r['elfogadva_teljesseg'].strip():
             hibak.append((HIBA, n, ok, '%s: az `elfogadva_teljesseg` mező üres (`-` a nincs elfogadás, különben a döntést '
                                        'és a lejáratot megnevező szöveg)' % ok))
         if not _PROVENIENCIA_RX.match(r['proveniencia']):
@@ -630,7 +635,8 @@ def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
         regi_elf = _dontes_nelkul(regi_meresek[ok_id][1]['elfogadva'].strip()) if ok_id in regi_meresek else None
         etj = (_dontes_nelkul(uj_meresek[ok_id][1].get('elfogadva_teljesseg', NINCS).strip())
                if ok_id in uj_meresek else NINCS)
-        regi_etj = (_dontes_nelkul(regi_meresek[ok_id][1].get('elfogadva_teljesseg', NINCS).strip())
+        # régi sémájú base: az `elfogadva_teljesseg` első bevezetése sémaváltás, nem változás (a kapitány, F241 D41)
+        regi_etj = (_dontes_nelkul(regi_meresek[ok_id][1].get('elfogadva_teljesseg', etj).strip())
                     if ok_id in regi_meresek else None)
         if (elozo is None or elozo.get('szamlalo') != r.get('szamlalo')
                 or (r.get('allapot') == KESZ and elozo.get('allapot') != KESZ)
@@ -655,7 +661,7 @@ def diff_ellenorzes(alap, fej, root=None, valtozott=None):
         return []
     ki = []
     regi_msz = fajl_refnel(root, alap, MERESEK)
-    regi_meresek = (meresek_tabla(regi_msz)[1] or {}) if regi_msz is not None else {}
+    regi_meresek = (meresek_tabla(regi_msz, regi_seme=True)[1] or {}) if regi_msz is not None else {}
     for ok_id, (m_sor, m) in meresek.items():      # új vagy megváltozott `elfogadva` lejárat nélkül (DT-F241kielf)
         elf = m['elfogadva'].strip()
         if (elf not in ('', NINCS) and not _LEJARAT_RX.search(elf)

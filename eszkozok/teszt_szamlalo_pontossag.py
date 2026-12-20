@@ -835,6 +835,37 @@ class Diff(FixtureAlap):
             e = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00')))})
             self.assertFalse(any('nem nevez' in x[-1] for x in SP.diff_ellenorzes(d, e, self.root)))
 
+    def _regi_alap(self, elfogadva='-'):
+        """Base a bevezetés előtti, 7 oszlopos `szamlalo_meresek.tsv`-sémával."""
+        regi_fej = SP.REGI_MERESEK_OSZLOPOK
+        f = self._fajlok([ok_sor(utana='3')], [])
+        f[SP.MERESEK] = tabla(regi_fej, ('OK-A', 'naplok/m.tsv', '1.00', '-', '0', elfogadva, PROV))
+        return self._commit(f)
+
+    def test_regi_semaju_base_nem_tesz_hatalyossa_es_nincs_lejarat_hiba(self):
+        regi_elf = elf('0.50')      # a régi, lejárat nélküli elfogadás (pl. a pontcim sor)
+        a = self._regi_alap(regi_elf)
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=regi_elf))})
+        self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])
+
+    def test_regi_semaju_base_az_elso_elfogadott_teljesseg_nem_valtozas(self):
+        a = self._regi_alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva_teljesseg=etelj('0.30')))})
+        self.assertEqual(SP.diff_ellenorzes(a, b, self.root), [])
+
+    def test_regi_semaju_base_valtozott_elfogadas_tovabbra_is_hatalyos(self):
+        a = self._regi_alap()
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00')))})
+        h = SP.diff_ellenorzes(a, b, self.root)
+        self.assertTrue(any('a hatályos ok mérése nem friss' in x[-1] for x in h))
+
+    def test_uj_semaju_base_valtozott_elfogadott_teljesseg_friss_merest_kiván(self):
+        a = self._commit(self._fajlok([ok_sor(utana='3')], [mrow(pontossag='1.00')]))
+        b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva_teljesseg=etelj('0.30')))})
+        h = SP.diff_ellenorzes(a, b, self.root)
+        self.assertEqual(len(h), 1)
+        self.assertIn('a hatályos ok mérése nem friss', h[0][-1])
+
     def test_valtozott_elfogadas_mero_tsvvel_rendben(self):
         a = self._alap()
         b = self._commit({SP.MERESEK: tabla(MERESEK_FEJ, mrow(pontossag='1.00', elfogadva=elf_lj('1.00'))),
