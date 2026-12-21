@@ -402,6 +402,7 @@ def _heber_hatter(iro, ny, szakasz, h, keret):
 
 # a szó-eredet sorainak sablonkulcsai (állítás / hallgatás, forrásonként; F263)
 _EREDET_ALLITAS = {EredetForras.STRONG: 's4.p8.eredet.strong', EredetForras.BDB_GYOK: 's4.p8.eredet.bdb_gyok',
+                   EredetForras.OSHL_GYOK: 's4.p8.eredet.oshl_gyok',
                    EredetForras.THAYER: 's4.p8.eredet.thayer', EredetForras.LSJ: 's4.p8.eredet.lsj'}
 _EREDET_NINCS = {EredetForras.STRONG: 's4.p8.eredet.strong.nincs', EredetForras.BDB_GYOK: 's4.p8.eredet.bdb_gyok.nincs',
                  EredetForras.THAYER: 's4.p8.eredet.thayer.nincs', EredetForras.LSJ: 's4.p8.eredet.lsj.nincs'}

@@ -5,7 +5,8 @@ számol újra. A kiolvasó tábláit a jegyzék bemenetei nyitják (B42 Strong-s
 olvasás a naplóba és a bemenet-hash őrbe kerül; a kiolvasó ugyanazt a mappát olvassa (`konkordancia/`).
 
 Forrásonként egy állítás, és a hallgatás is állítás (`CLAUDE.md` 3. szabály):
-  héber:  Strong (a „from H…” egy lépés), BDB-gyök (az OSHL gyöke, a BDB-azonosítóval kötve);
+  héber:  Strong (a „from H…” egy lépés), a gyök: az OSHL gyöke (a BDB-azonosítóval kötve, de OSHL-ként megnevezve,
+          F241-KI16.6), ennek híján a BDB szócikkfejének gyöke;
   görög:  Strong (G-számos hivatkozás), Thayer, LSJ (a szócikk fejének zárójeles eredete).
 
 A Thayer- és az LSJ-fej zárójel-kinyerése a kiolvasóban heurisztika (F262 jelentés: az LSJ-sorok kb. harmada nem
@@ -46,7 +47,8 @@ _MAX_ALAK = 4
 
 class Forras(enum.Enum):
     STRONG = 'strong'
-    BDB_GYOK = 'bdb_gyok'
+    BDB_GYOK = 'bdb_gyok'     # a BDB szócikkfejének gyöke (B18)
+    OSHL_GYOK = 'oshl_gyok'   # az OSHL gyöke: a BDB-azonosítóval kötve, de nem a BDB szövege (F241-KI16.6 OSHL-BDB)
     THAYER = 'thayer'
     LSJ = 'lsj'
 
@@ -215,13 +217,15 @@ def _heber(b, strong, e):
                           frozenset(norm_heber(szo) for szo in szavak)))
     else:
         ki.append(Allitas(Forras.STRONG, None, _strong_hallgatas(e), frozenset()))
-    # --- BDB-gyök (az OSHL gyöke) ---
+    # --- a gyök: az OSHL gyöke (a saját forrásnevével), ennek híján a BDB szócikkfejéé ---
+    # Az OSHL gyöke a BDB-azonosítóval kötött, de nem a BDB szövege (HAMART אֲדָמָה: OSHL אדם, a BDB feje √דם): a lap
+    # nem mondhatja a BDB-ének (F241-KI16.6 OSHL-BDB, H29).
     gyokok = []
     for s in _sorok(e, 'OSHL', 'gyök'):
         if 'adat' in s and s['adat']['gyok'] not in gyokok:
             gyokok.append(s['adat']['gyok'])
     if gyokok:
-        ki.append(Allitas(Forras.BDB_GYOK, _forras(b, B_OSHL, 'gyok', ', '.join(gyokok), strong), None,
+        ki.append(Allitas(Forras.OSHL_GYOK, _forras(b, B_OSHL, 'gyok', ', '.join(gyokok), strong), None,
                           frozenset(norm_heber(g) for g in gyokok)))
     else:
         ki.append(_fej_gyok(b, strong) or Allitas(Forras.BDB_GYOK, None, Hallgatas.NINCS, frozenset()))

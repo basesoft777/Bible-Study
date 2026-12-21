@@ -21,7 +21,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 
 def _gyok_allitas(b, kod):
-    return [a for a in be.b79_szo_eredet(b, Strong(kod)).allitasok if a.forras is Forras.BDB_GYOK][0]
+    """A gyök-hely állítása: az OSHL gyöke (a saját nevén, F241-KI16.6) vagy a BDB szócikkfejéé."""
+    return [a for a in be.b79_szo_eredet(b, Strong(kod)).allitasok
+            if a.forras in (Forras.BDB_GYOK, Forras.OSHL_GYOK)][0]
 
 
 class HF40_BdbGyok(unittest.TestCase):
@@ -36,6 +38,7 @@ class HF40_BdbGyok(unittest.TestCase):
         self.assertIsNone(a.hallgatas)
         self.assertEqual(a.tartalom.ertek, 'ismeretlen')
         self.assertEqual(a.tartalom.forras, 'B18')
+        self.assertIs(a.forras, Forras.BDB_GYOK)
         self.assertEqual(a.kulcsok, frozenset())   # az „ismeretlen” nem kerül összevetésbe
 
     def test_ketseges_gyok_is_allitas(self):
@@ -57,6 +60,7 @@ class HF40_BdbGyok(unittest.TestCase):
         a = _gyok_allitas(self.b, 'H0127')
         self.assertIsNone(a.hallgatas)
         self.assertEqual(a.tartalom.forras, 'B30')
+        self.assertIs(a.forras, Forras.OSHL_GYOK)   # a saját nevén, nem a BDB-én (F241-KI16.6 OSHL-BDB)
         self.assertTrue(a.kulcsok)
 
     def test_rossz_kivagas_marad_hallgatas(self):   # H0795: a fej_alap_gyok kivágása „-ből”, nem gyök

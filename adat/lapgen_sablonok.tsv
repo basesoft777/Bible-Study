@@ -441,6 +441,7 @@ s4.p8.eredet.strong	Strong szerint: {tartalom}	tartalom:lathato	4.8	uj	a szerkes
 s4.p8.eredet.strong.nincs	Strong nem vezeti vissza más szóra.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.eredet.bdb_gyok	A BDB szerint a gyöke: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.eredet.bdb_gyok.nincs	A BDB-ben nincs adat a gyökéről.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
+s4.p8.eredet.oshl_gyok	Az OSHL szerint a gyöke: {tartalom}	tartalom:lathato	4.8	uj	var; F241-KI16.6 OSHL-BDB (H29): az OSHL gyöke a saját forrásnevével, nem a BDB-ével; a mondatváz a jóváhagyott s4.p8.eredet.bdb_gyok-é
 s4.p8.eredet.thayer	Thayer szerint: {tartalom}	tartalom:lathato	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.eredet.thayer.nincs	Thayer nem ír az eredetéről.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.eredet.thayer.szurt	Thayer megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan.	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)

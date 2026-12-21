@@ -22,6 +22,7 @@ class Forras(enum.Enum):
     """A modell saját forrás-felsorolása (a bemeneti réteg értékeit érték szerint képezi le)."""
     STRONG = 'strong'
     BDB_GYOK = 'bdb_gyok'
+    OSHL_GYOK = 'oshl_gyok'
     THAYER = 'thayer'
     LSJ = 'lsj'
 
@@ -36,6 +37,8 @@ ELVART_FORRASOK = {
     True: (Forras.STRONG, Forras.BDB_GYOK),
     False: (Forras.STRONG, Forras.THAYER, Forras.LSJ),
 }
+# a héber gyök-hely két forrása: az OSHL gyöke vagy (ennek híján) a BDB fejéé; a kapu a helyet nézi (F241-KI16.6)
+_GYOK_HELY = {Forras.OSHL_GYOK: Forras.BDB_GYOK}
 
 
 class Viszony(enum.Enum):
@@ -86,7 +89,7 @@ def kapu(resz):
         if szo.strong != sor.szo.strong:
             raise KapuHiba('4.8: az eredetsor szava (%s) nem a nyelvrész szava (%s)' % (sor.szo.strong.kod, szo.strong.kod))
         forrasok = tuple(a.forras for a in sor.allitasok)
-        if forrasok != ELVART_FORRASOK[heber]:
+        if tuple(_GYOK_HELY.get(f, f) for f in forrasok) != ELVART_FORRASOK[heber]:
             raise KapuHiba('4.8: %s eredetsorának forrásai (%s) nem az elvártak (%s)' % (
                 szo.strong.kod, [x.value for x in forrasok], [x.value for x in ELVART_FORRASOK[heber]]))
         for a in sor.allitasok:
