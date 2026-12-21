@@ -1,57 +1,60 @@
-# F241 — átadó: a MiniMax-gazda (utód, claude-opus-5-5) → a következő MiniMax-gazda (2026-12-21)
+# F241 — átadó: a MiniMax-gazda (claude-opus-5-5) → a következő MiniMax-gazda (2026-12-21, frissítve este)
 
-**Ok:** a kontextus túllépte a 300 ezret (D45); lépéshatári átadó. A folyamatban lévő lépés, a #1317 MiniMax-javítóköre, kapitányi kérdésen áll. Az utódot a kapitány (`local_c39d3b73-…`) indítja; minden KÉRDÉS, ÁLLAPOT és KÉSZ hozzá megy. Az üzenet kb. 1200 karakter; a részletek a kapitány jegyzetmappájába, az `mm_gazda\` alá kerülnek.
-**Szabály** (a szerkesztő, 2026-12-20): a gazda csak előkészít. Ez a klón, a bemenet, a mérce (piros teszt), a `/goal` szövege és a budget. Kódot, javítósort és ítéletet nem ír; kivétel csak a mérce saját hibája. Egy hook ezt gépileg is őrzi: írni csak tesztfájlba, `naplok/**`-ba, a scratchpadbe és a jegyzetmappába lehet.
+**Ok:** a kontextus a hook-korlát közelében van; ez lépéshatári átadó. A kapitány 2026-12-21 15:30 óta a `local_741ede43-9425-45ea-8036-21d518054bcc`: minden KÉRDÉS, ÁLLAPOT és KÉSZ hozzá megy, a régi c39d3b73-hoz már nem. A részletek a jegyzetmappában vannak: `…\side-session-notes\local_c39d3b73-790b-49ca-84e3-dbd1bb2b3e50\mm_gazda\`.
 
-## 1. #1330 — KÉSZ, bent (c2af8807e)
-A javítókör: mérce 344f3af49, MiniMax-kód 9f31f9c46 (1 futás, 2,7 perc), mérés f0090d884. Az eredmény: hiba 1 (G3568), nyitott 38, pontosság 0,94; az aq) 22 tétel. Az Opus-újraellenőrzés egyetlen lelete (30 változás, nem 29) a jelentésben javítva. A CI-ben a ready-futást a draft-futás concurrency-je megszakította, ezért `gh run rerun`-nal kellett újraindítani.
+**Szabály** (a szerkesztő, 2026-12-20: „most a minimax gazda elvégzi a feledatokat semmi nem marad a minimaxnak”): a gazda csak előkészít. Ez a klón, a bemenet, a mérce (piros teszt), a `/goal` szövege és a budget. Kódot, adatsort és ítéletet nem ír; kivétel a mérce saját hibája. Egy hook gépileg őrzi: írni csak tesztfájlba, `naplok/**`-ba, a scratchpadbe és a jegyzetmappába lehet.
 
-## 2. #1317 + B0-9 — NYITOTT, kapitányi kérdésen áll
-- **Ág és worktree:** `claude/f241-ki16-thayer-cimkek`, `D:\Claude\Bible-Study\f241-ki16-thayer-cimkek`. A main be van olvasztva (13a0b80cc). A mérce: 7a94ae272 (E1–E6 + D7, 19 várt/tiltott érték, kapubővítés), plusz 8305d9d34 (változás-kapu a teljes táblán: `naplok/F241_KI16_1317_fej_elotte.tsv`, és 3 új tiltott érték).
-- **A kapitány D7-pontosítása, 2026-12-21:** G1577 = „gyűlés”; G3122 = „különösen, főként, leginkább, mindenekfelett”; a D7(a) jelölője csak a „különösen + szó”; „a többi csonkos glossza a változás-összevetésben 0 marad”. **Ez a jelentésbe írandó**, a forrás: „kapitányi döntés, 2026-12-21”.
-- **Klón:** `D:\Claude\Bible-Study\mm-1317` (a MiniMax-session folytatható `--continue`-val). A MiniMax kódja nincs commitolva.
-  - Az 1. futás (14,9 perc) a mérce szerint zöld volt, de a teljes táblán 91 tiltott változást hozott. Ezért pótoltam a változás-kaput.
-  - Az 1. javítókör (11,1 perc) RÉSZLEGES-sel zárt, 6 alteszt bukik.
-  - A kérdés: `mm_gazda\kerdes_1317_k2.md` (K1: a D7(c) és a kapu ütközése; K2: G1894, G2596, G4771, G1909, G1280), a MiniMax válasza: `mm_gazda\valasz_1317_k2.md`.
-- **A kapitány döntése a K1/K2-ről (2026-12-21, szó szerint):** „Kapitány, döntés a #1317-ről (D7, technikai): K1 → (A). Csak érvényes következő darabnál lépünk tovább. A kapu név szerint engedi a G1577-et, a G0662-t és a G0303-at (legfeljebb 5); mindhárom új értéke a jelentésbe kerül, és mindegyik javulás kell legyen, különben (B). K2 → mindhárom a javaslatod szerint: G1894-nél az E1 az előtag levétele után is fut, G2596-nál a teljes darab a negatív készletbe kerül, G4771/G1909/G1280-nál a mérce lazul, a végleges glossza a B0-9-ben. Írd az átadóba szó szerint, a 2. kört az utódod indítja.”
-  A mérce teendője ebből:
-  - `test_fej_glossza_valtozas_kapu`: a `szabad` halmazba név szerint a G0662 és a G0303 (a G1577 már benne van);
-  - `ELLENORI_VART`: G1894 = „mikor már, minthogy már”;
-  - `FORRAS_EGESZ`: a G2596 teljes darabja („mint a klasszikus görögben, birtokos esettel és tárgyesettel áll”);
-  - `ELLENORI_TILTOTT`: a G4771, a G1909 és a G1280 marad, de csak tiltott értékként (a `_nem_jelentes`-feltétel marad, a None is elfogadott).
-  A G0662 és a G0303 új értékét a jelentés tételenként megnevezi, és mindkettő javulás kell legyen, különben (B): a D7(c) csak a G1577-re szól.
-- **Utána:**
-  - a fenti mérce-igazítás (a teszt a gazdáé);
-  - a MiniMax 2., utolsó javítóköre (`mcode exec --cwd D:\Claude\Bible-Study\mm-1317 --continue … --file <bukásfájl>`);
-  - a `python eszkozok/teszt_futtat.py --gyors` a klónban (a kiindulás zöld volt, 3 ismert helyi bukással; egyszerre csak egy futás lehet a gépen);
-  - a diff átvitele a worktree-be `Co-Authored-By: MiniMax-M4`-gyel;
-  - Opus független ellenőr (a lap szövege változik);
-  - KÉSZ a kapitánynak.
-  Ha a 2. kör is bukik, a feladat a tesztekkel együtt a Sonnet-kódolóhoz megy (B0-9 próbaterv, 4. pont).
-- **A B0-9 (címszó-átugrás) még nem kezdődött:** bemenete a `local_f0d3ff1f-…\KI16_B0-9_MiniMax_probaterv.md` és a `KI16_cimszo_atugras.tsv` (a #1317 után újramérendő). A 40 Strongos minta ítélete a MiniMax TUI-jában, `/goal`-lal fut; a G2692 várt értéke „megdöntés, pusztulás”.
-- **Kaparék:**
-  - `D:\Claude\scratch-szuk\t1317\`: `fejek.py`, `darabok.py`, `pillanatkep.py`, `elotte.tsv`, `utana.tsv`;
-  - a scratchpadben: `osszevet.py`.
+**Új kötelező szabály:** `sablonok/KULSO_FELADAT_SABLON.md` 13. pontja. Előírja:
+- a változás-kaput a teljes táblán;
+- hogy a szabályt előbb a gazda futtatja a teljes adaton, és a kiírás megmondja, hány helyet érint;
+- hogy ki nem mondott esetben az érték üres, és a futás `RÉSZLEGES`-sel zárul;
+- hogy a terület `CSAPDAK.md`-szakasza az előszóba kerül.
 
-## 3. A SECE 56 valódi betűcseréjének javítósorai — ELŐKÉSZÍTVE, a szerkesztő `/goal`-jára vár
+**Ellenőr:** MiniMax-kódnál Opus, nem MiniMax v2 (a kapitány döntése, 2026-12-21).
+
+## Kész, bent a mainen
+- **#1330** (SECE-számláló, BETUPAR-továbbnézés): hiba 1 (G3568), nyitott 38, pontosság 0,94; az aq) lista 22 tétel.
+- **#1317** (Thayer-fejglossza, E1–E6 és D7): 26 változás, mind engedett helyen, a két kiadandó lapra 0. Jelentés: `naplok/F241_KI16_1317_jelentes.md`.
+- **#1340** (kis csomag): az ap, q, r, s, ÚJ és ao tétel javítva; az ah) már a mainen volt. Az m) várt bukás, mellette őr (<= 946); a fa-javítás az ar) tétel. Jelentés: `naplok/F241_KU6_kis_csomag_jelentes.md`.
+
+## Nyitott PR
+- **#1342** (doku): a VERSSZAM `utana` a KI18-nál frissül; új as), at), au) tétel; ez az átadó. A merge a kapitányé.
+
+## A szerkesztő döntésére vár — NEM INDÍTHATÓ addig
+A kapitány, 2026-12-21: „addig nem indítasz”. A döntés a futtatás módja: `/goal` a MiniMax TUI-ban, vagy `mcode exec` a gazdán át.
+
+**1. A SECE 56 valódi betűcseréjének javítósorai**
+- **Klón:** `D:\Claude\Bible-Study\mm-sece-jav`, K0 c2d53b362; a bemenet `naplok/MM_BE_sece_56_valodi.tsv`.
+- **Mérce:** `eszkozok/teszt_mm_sece_javitas.py`, változás-kapuval; a K0-n piros.
+- **Kiírás:** `mm_gazda\eloszo_sece_jav.md`, `mm_gazda\goal_sece_javitosorok.md` (budget 500K token, a 13. pont szerint átnézve).
 - **Worktree:** `D:\Claude\Bible-Study\f241-sece-javitosorok`, ág `claude/f241-sece-javitosorok` (a c2af8807e-ről, még üres).
-- **Klón:** `D:\Claude\Bible-Study\mm-sece-jav`, helyi K0-commit c1c3ab826 a bemenettel és a mércével:
-  - `naplok/MM_BE_sece_56_valodi.tsv`, a nyers kulccsal;
-  - `eszkozok/teszt_mm_sece_javitas.py`, a K0-n piros: 56 tétel nincs elhelyezve.
-- **Előszó és cél:** `mm_gazda\eloszo_sece_jav.md`, `mm_gazda\goal_sece_javitosorok.md` (budget 500K token). A kapitány adja tovább a szerkesztőnek.
 - **Utána:**
-  - a diff (csak a két adattábla és a `naplok/MM_KI_sece_kimaradt.tsv`), a mérce és a `folt_szamlalo.py --ok SECE-HEBER-BETUCSERE`;
-  - a `szamlalo_meresek.tsv` SECE-sora (n = utana + nyitott) új mérő TSV-vel, a `hibaokok.tsv` provenienciája;
-  - Sonnet-mintaellenőr kb. 20 sorra; a jelentésbe a MiniMax ↔ Sonnet egyezés;
-  - a `MM_BE`/`MM_KI` fájl a repóba nem kerül, vagy a `naplok/` alá átnevezve, a döntés szerint;
-  - PR: „MiniMax-feladat” az első sorban, a merge a kapitányé.
+  - a diff és a mérce, a `folt_szamlalo.py --ok SECE-HEBER-BETUCSERE`;
+  - a `szamlalo_meresek` és a `hibaokok` SECE-sora új mérő TSV-vel;
+  - Sonnet-mintaellenőr kb. 20 sorra, a jelentésbe a MiniMax ↔ Sonnet egyezés;
+  - PR, az első sorban „MiniMax-feladat”.
 
-## 4. A kis kód- és tesztcsomag (4. munka) — NEM KEZDŐDÖTT
-A brief: `mm_gazda\4_munka_kis_csomag_2026-12-21.md` (a tételek: q, r, ao, ap, s, m, ah, és a `hibaok_szamlalo.py` `lap_utak()`). A mérce a gazdáé, a kód a MiniMaxé.
+**2. B0-9 (Thayer címszó-átugrás): a 146 tételes minta ítélete**
+- **Klón:** `D:\Claude\Bible-Study\mm-b09`, K0 a7e5972c2; a bemenet `naplok/MM_BE_b09_minta.tsv`.
+- **Mérce:** `eszkozok/teszt_mm_b09_itelet.py`, változás-kapuval. Az üres érték „nem eldönthető: …” indoklással és `RÉSZLEGES`-sel jár.
+- **Kiírás:** `mm_gazda\eloszo_b09.md`, `mm_gazda\goal_b09.md`.
+- **Worktree:** `D:\Claude\Bible-Study\f241-ki16-b09`, ág `claude/f241-ki16-b09` (a 39903f5e5-ről, még üres).
+- **Mérés a friss mainen:** 5412 fejből 2601-nél áll magyar szöveg a görög címszó után, és ebből 2003-nak ma nincs glosszája. A régi lista 1457 volt; a többlet valódi, pl. G1051 „tej”. A mérőszkript a scratchpadben van (`b09_meres.py`, `b09_minta.py`).
+- **A minta:**
+  - LAP 59 (HAMART/ISTENTISZT);
+  - D7A 47 (a kapitány döntése szerint ide kerül a 45 D7(a)-Strong);
+  - LAZA 4 (G4771, G1909, G1280, G5228);
+  - A1–A4 36.
+- **Utána:**
+  - Sonnet-visszanézés kb. 20 sorra;
+  - az ítéletből a zajszabály mintalistája, és a T1–T4 tesztek (`eszkozok/lapgen/tesztek/teszt_thayer_cimszo.py`) a teljes táblás változás-kapuval;
+  - a MiniMax kódfutása;
+  - Opus-ellenőr.
+- **A kapitány határa:** a B0-9 kódja a KI18 előtt csak akkor olvadhat be, ha a két kiadandó lapon a változás 0, vagy minden lapi változás egy hamis vagy félrevezető glossza javítása, név szerint. Különben a merge a KI21 után jön. Ezt a PR első sora méri.
 
 ## Csapdák (ebben a menetben mérve)
-- **A mérce változás-kapu nélkül nem mér:** a MiniMax a célteszteket teljesítette, közben a teljes táblán 91 jó glosszát rontott. Glossza-szabálynál a T3-kaput a futás ELŐTT kell megírni.
-- **Az ellenőri TSV-k kulcsa:** a nyers alakot NFC-összevetéssel kell visszakeresni (a `sece56.py`-minta a scratchpadben).
-- **PowerShell 5.1:** a `Set-Content -Encoding utf8` BOM-ot és CRLF-et ír. Olvasásnál `utf-8-sig` kell; a git LF-re normalizál.
-- **CI a draftból ready-re állított PR-on:** a concurrency megszakíthatja a futást. Egyszer meg kell nézni (`gh run list`), és szükség esetén `gh run rerun`-t indítani.
-- **A `teszt_futtat.py --gyors` zárja** (`~/.pardes/ellenorzes.zar`): más session futása blokkolhatja. Nem kell erőltetni.
+- **Változás-kapu nélkül a mérce nem mér:** a #1317-ben a célteszt zöld volt, közben 91 jó glossza romlott. A gazda saját elvárása is lehet hibás: a #1340-ben a `None` elnyelte a talált számot. Ezért a mércét is ellenőriztetni kell.
+- **CI ready-re állításkor:** ha a push és a ready együtt jön, a concurrency megszakítja a futást. Egyszer nézd meg (`gh run list`), és szükség esetén `gh run rerun <id>`. Legjobb eleve nem draftként nyitni a PR-t.
+- **Az ismert-bukás tábla (F245)** csak a `teszt_futtat.py` tesztfájljait fogadja el; más tesztre név szerinti `expectedFailure` kell.
+- **A `folt_kapu.py --futtat --minden`** HIBA-sorai (pontcim, d23-okok) előnézetet igényelnek, a mainen is így van. A diff-kapu `--minden` nélkül fut.
+- **PowerShell 5.1:** a `Set-Content -Encoding utf8` BOM-ot ír; olvasásnál `utf-8-sig` kell. A commit UTF-8 fájlból megy, soha nem `-m`-mel; ezt egyszer megsértettem, és a kapitánynak jeleztem.
