@@ -246,8 +246,58 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self._valos_adat()
         self._alsor_elonezet(antrop_g5590=False)
         tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
-        self.assertEqual((tabla_db, lap_db), (0, 0))
+        # a lap_db elvárása (nem 0, hanem None: nem mérhető) a test_s_alsor_hianyzo_referenciapar_nem_hibatlan_nulla-ban
+        self.assertEqual(tabla_db, 0)
         self.assertTrue(any('G5590' in p and 'H2416' in p for p in peldak), peldak)
+
+    def test_s_alsor_hianyzo_referenciapar_nem_hibatlan_nulla(self):
+        # F241-KU6-KIS-s, az Opus-ellenőr lelete a #1340-en: ha a referencia egy párja egyik előnézeten sem áll, a
+        # lapmérés nem teljes; a lap_db nem lehet 0 (hibátlannak olvasható), hanem None („nem mérhető”), a pár neve
+        # pedig „nem mérhető” jelöléssel a példák közt áll
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        self.assertEqual(tabla_db, 0)
+        self.assertIsNone(lap_db)
+        self.assertTrue(any('G5590|H2416' in p and 'nem mérhető' in p for p in peldak), peldak)
+
+    def test_s_alsor_valodi_elteres_a_hianyzo_par_jelolese_elott(self):
+        # F241-KU6-KIS-s: két hiányzó referenciapár mellett egy valódi lapeltérés (G1311|H2717 rossz glosszával) a
+        # kimeneti 3 példa közé jut (sor_4col: peldak[:3]); a valódi eltérés a „nem mérhető” jelölés előtt áll
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        hamart = os.path.join(HS.LAP_KIMENET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')
+        with open(hamart, encoding='utf-8') as f:
+            t = f.read()
+        v = HS.vart_glossza('H2717', 'H2717A')
+        t = t.replace('| x | y | H2717 | %s |' % v, '| x | y | H2717 | ROSSZ-GLOSSZA |')
+        t = t.replace('**G5356 — φθορά**', '**G9999 — semmi**')  # a G5356|H2256 pár is eltűnik
+        _ir(hamart, t)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        kimenet = HS.sor_4col('x', tabla_db, lap_db, peldak).split('\t')[3]
+        self.assertIn('G1311|H2717', kimenet)
+        self.assertIn('ROSSZ-GLOSSZA', kimenet)
+        elteres = next(i for i, p in enumerate(peldak) if 'ROSSZ-GLOSSZA' in p)
+        hianyzo = [i for i, p in enumerate(peldak) if 'nem mérhető' in p]
+        self.assertTrue(hianyzo, peldak)
+        self.assertLess(elteres, min(hianyzo), peldak)
+
+    def test_uj_meresi_scope_reszleges_lapkeszletnel_csak_a_mert_lapok(self):
+        # F241-KU6-KIS-ÚJ, az Opus-ellenőr lelete a #1340-en: két lap van meg a négyből → a provenienciasor
+        # lapelőnézet-része csak a két mért lapot nevezi meg; a hiányzó lap legfeljebb „hiányzik: …” alakban állhat
+        import contextlib
+        import io
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon in ('HAMART-001', 'TEREMT-001'):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), 'semmi\n')
+        HS.LAP_KIMENET = kimenet
+        with contextlib.redirect_stderr(io.StringIO()):
+            scope = HS.meresi_scope('BARMELY-OK')
+        mert = scope.split('hiányzik')[0]
+        self.assertIn('HAMART-001', mert)
+        self.assertIn('TEREMT-001', mert)
+        self.assertNotIn('ISTENTISZT-001', mert)
+        self.assertNotIn('ANTROP-001', mert)
 
     def test_uj_lap_utak_hianyzo_lap_kimarad_figyelmeztetessel(self):
         # F241-KU6-KIS-ÚJ: két lap van meg a négyből → nincs kivétel, a két meglévő útja jön vissza, és a stderr

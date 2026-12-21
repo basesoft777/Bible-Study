@@ -145,6 +145,45 @@ class D23SzamlalokTeszt(unittest.TestCase):
         tabla = self._tabla_lista()
         self.assertEqual(tabla.count('H0423 1Móz 24:11'), 1)
 
+    _VJ_FEJ = ('strong\tbdb_id\tsorszam\tpoz\tnyers\tkonyv_feloldas\tmt_vers\tkaroli_vers\tvers_feloldas\tszakasz\tresz\t'
+               'utvonal\tokkod\tszurt\tcsoport\tcsoport_jel\tproveniencia\tbizonyossag')
+
+    def _orokolt_sor(self, sorszam, poz, nyers, mt, karoli, feloldas='azonos'):
+        return ('H0423\ta.dm.ab\t%d\t%d\t%s\torokolt\t%s\t%s\t%s\t\t\tfej\t\t0\t\t\t'
+                'scope=H0423 | forras=x | ts=t\tbiztos' % (sorszam, poz, nyers, mt, karoli, feloldas))
+
+    def test_versszam_orokolt_mt_vers_karoli_kulcsu_tahotban_nem_alpozitiv(self):
+        # F241-KU6-KIS-q (a), az Opus-ellenőr lelete a #1340-en: a TAHOT Károli-kulcsú, az örökölt sor mt_vers-e MT.
+        # A valós H5315 „13:4” (MT 5Móz 13:4 = Károli 5Móz 13:3) mintájára: a lexéma a Károli-versben áll → nem hiba.
+        szoveg = 'Gen 24:5 + 24:11 + Deut 12:1, 13:4; ' + 'a' * 20 + ' 1 abc'
+        _ir(os.path.join(self.repo, 'konkordancia', 'BDB_teljes_unabridged.tsv'),
+            ['strong\tb\tszoveg', 'H0423\t-\t' + szoveg])
+        _ir(os.path.join(self.repo, 'konkordancia', 'TAHOT_kivonat.tsv'),
+            ['ref\tstrongok', '1Móz 1:1\tH0423 H0999', '5Móz 13:3\tH0423'])
+        _ir(os.path.join(self.repo, 'adat', 'bdb_vers_jelentes.tsv'),
+            ['# GENERÁLT: teszt', self._VJ_FEJ,
+             self._orokolt_sor(2, szoveg.index('24:11'), '24:11', '1Móz 24:11', '1Móz 24:11'),
+             self._orokolt_sor(4, szoveg.index('13:4'), '13:4', '5Móz 13:4', '5Móz 13:3', 'atkulcsolt')])
+        tabla = self._tabla_lista()
+        self.assertNotIn('H0423 5Móz 13:4', tabla)
+        self.assertNotIn('H0423 5Móz 13:3', tabla)
+        self.assertIn('H0423 1Móz 24:11', tabla)  # a valódi eset (mt = karoli, nincs a TAHOT-ban) marad
+
+    def test_versszam_orokolt_sor_a_szamlalo_fej_hatokoren_kivul_nem_szamit(self):
+        # F241-KU6-KIS-q (b): a 2.29 `utvonal=fej` tágabb a számláló BDB-fejénél (az első „ 1 ” pont előtti rész, ill.
+        # az első 400 karakter). A valós H2416 arámi Dán 7:5 / 7:7 sorai (sorszám 491–508, poz ~10160) mintájára: az
+        # első pont utáni, könyv nélküli örökölt hivatkozás nem a számláló fejrésze → nem számít.
+        szoveg = 'Gen 24:5 + 24:11 + ' + 'a' * 20 + ' 1 abc ' + 'b' * 450 + ' Dan 7:5 + 7:7 + vége'
+        _ir(os.path.join(self.repo, 'konkordancia', 'BDB_teljes_unabridged.tsv'),
+            ['strong\tb\tszoveg', 'H0423\t-\t' + szoveg])
+        _ir(os.path.join(self.repo, 'adat', 'bdb_vers_jelentes.tsv'),
+            ['# GENERÁLT: teszt', self._VJ_FEJ,
+             self._orokolt_sor(2, szoveg.index('24:11'), '24:11', '1Móz 24:11', '1Móz 24:11'),
+             self._orokolt_sor(491, szoveg.index('7:7'), '7:7', 'Dán 7:7', 'Dán 7:7')])
+        tabla = self._tabla_lista()
+        self.assertNotIn('H0423 Dán 7:7', tabla)
+        self.assertIn('H0423 1Móz 24:11', tabla)
+
     def _motivum_hiv_lap_db(self, sorok):
         _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), sorok)
         kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
