@@ -21,9 +21,11 @@ K-INDOK (adat/jeloltek.tsv:660,661,693; adat/elutasitasi_okok.tsv:31,67)
   tobbi csoporttag soraban az „egy versben, de nem egy szerkezetben” allitas lehet igaz. Ezert a minta a sor ELEJERE kotott
   `| <igehely> |` cella + a mondat egyutt.
   Kizart alpozitiv: az 1Kir 13:34 sor (igaz indok); a csoportcimke es az osszegzo tabla sora („A hivas es a nev nem egy
-  szerkezetben | 21 | ...”, 147. es 392. sor): a cimke a tobbi 20 versre igaz marad, a 41:52 kikerulese utan is. A reszletes
-  F212-es ok (elutasitasi_okok.tsv:67, jeloltek 927/929 „a fold gyaszol ... nem nevez meg bunt”) a vizsgalistaban (H6) nincs,
-  es az adatbol nem donthető el, melyik igehelyen hamis -> nincs szamolva (jelentes: nyitott).
+  szerkezetben | 21 | ...”, 147. es 392. sor): a cimke a tobbi 20 versre igaz marad, a 41:52 kikerulese utan is.
+  (3) H6 (javitokor): a HAMART 795. sor (Jóel 1:10) „a fold gyaszol” sora a „...megnevezett bun es a lanc szava nelkul”
+  cimkevel hamis (a TAHOT Jóel 1:10 tartalmazza az אֲדָמָה-t, H0127; elutasitasi_okok.tsv:67, jeloltek.tsv:927); a masik
+  negy ilyen cimkejű vers (Jer 12:11, Jer 14:2, Hós 10:5, Ámós 1:2) igaz -> a minta a `| Jóel 1:10 |` cellahoz kotott.
+  A H6 a vizsgalistan nincs (nem proba-sor).
 
 THAYER-OCR (konkordancia/Thayer_teljes.tsv:2627 -> adat/forditasok.tsv:8053)
   Hiba alakja: a G2671 (κατάρα) Thayer-szocikk OCR-hibas angol szovege („near by God”; „opposed to εὐλογία to being cursed”,
@@ -31,6 +33,9 @@ THAYER-OCR (konkordancia/Thayer_teljes.tsv:2627 -> adat/forditasok.tsv:8053)
   Minta oka: az OCR-hiba a forditasba beolvadt, mondatreszletekke vaslt: a ket hibas magyar fordulat es a nyers OCR-token
   (`Verfiuchung`, fl -> fi) szo szerint rogzitve.
   Kizart alpozitiv: a hibas fordulatok csak a szocikk ezen mondataiban allnak, mashol nem ertelmesek.
+  Biztossag: a `γῆ κατάρας ἐγγύς, Isten közelében` (H11) valodi hiba; a `szemben εὐλογία szóval: átkozottnak lenni`
+  (H12) a szamlalo-ellenor szerint NEM ELDONTHETO (a nyomtatott Thayer-szoveg nincs a repoban; a nyers OCR szo szerinti,
+  ertelmes forditasa) -- a vizsgalista resze, ezert marad.
 
 L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok)
   Hiba alakja: a BDB-forras tobbszavas heber futamainak szosorrendje fordit (a forrasban vizualis sorrend), a
@@ -44,6 +49,11 @@ L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok
   magan- es mellekhangzo-jelek nelkuli „csontvaz”-kulccsal (maqaf/rafe nelkul, a ד/ר osszevonva, mert a res_dalet javitas
   a lapon mar lefutott a tablasor forras_alakjan nem). A kulcs szohatarhoz kotott (elotte/utana nem heber betu); a
   kulcsok tartalmazasa (hosszabb futam resze) nem kulon talalat.
+  Javitokor: (5) az `--epit-l11` kizarja azt a kulcsot is, amelynek szavai a BDB-ben hivatkozott TAHOT-versben a LAP
+  sorrendjeben allnak (a rovidites elotag-egyezessel, a megforditott sorrendben nem): ott a sorrend helyes, csak a
+  rovidites-jel (׳) csuszott el (pl. `בח ׳דבק` 2Kir 3:3, `׳וְשׁ אַרְצָה` 1Moz 38:9); a kizartak: l11_kizart_elore.tsv.
+  (6) A kulcslista fejlecebe rogzitett forras-sha-t a `lista_friss()` veti ossze a forrassal; elavulasnal a CLI
+  figyelmeztet es 3-as kilepesi kodot ad (a `talalatok` tiszta marad).
   Kizart alpozitiv: (1) az `irasjel vagy sziglum a futamban` sorok (felsorolasok, pl. `שְׁמָא שֵׁם,`: a sorrend
   jelentestelen); (2) az egy szavas / egybetus rovidites-sorok (`׳א`, `׳י`); (3) minden kulcs, amely egy `javitva` sor
   javitott alakja vagy egy `valodi_sorrend` sor forras_alakja (ott a „megforditott” alak a helyes sorrend); (4) a
@@ -55,11 +65,14 @@ L12-BETUCSERE (konkordancia/BDB_teljes_unabridged.tsv:6660,6966,7501)
   a vizsgalistan nem szereplő, a lap szovegkornyezeteben (a hivatkozott vers) megerositett tovabbi hat:
   `בְּאָוְבֵי` (ISTENTISZT 753; בְּאָזְנֵי helyett, ז -> ו es נ -> ב), `אֲוַמֵּר` (831; אֲזַמֵּר, 2Sam 22:50), `וֶה` (831; זֶה,
   2Moz 3:15), `הִןכִּיר` (831; הִזְכִּיר, ז -> ן), `עְבָאוֺת` (831; צְבָאוֺת, צ -> ע), `עָשָׂח` (HAMART 1709; עָשָׂה, ה -> ח).
-  Minta oka: a lapon a hiba alakja csak az adat hibas ertekebol ismerheto, ezert a hibas ALAKOK rogzitett listaja (a
-  TAHOT-tanu kereses eredmenye: a BDB-szoveg osszes heber szavara, ahol a szo a TAHOT-ban nincs meg, de egy ו/ז/י/א
-  csere utan megvan, es a 4 lapon manualis atolvasassal valodinak talalt: a tobbi talalat -- נַפְשִׁי, חֲמָסִי, חַיָּתִי,
-  שְׁמוֺתָם ... -- valid szo, kizarva). A teljes TAHOT-szures a BDB egesz szovegen 4396 jeloltet adna (zaj), ezert nem
-  altalanosito szuro, hanem megerositett lista.
+  Minta oka: a lapon a hiba alakja csak az adat hibas ertekebol ismerheto, ezert a hibas ALAKOK rogzitett listaja (11
+  alak; teljes szo). Eredete reszben kezi, reszben gepi: a negy vizsgalista-alak es a `בְּאָוְבֵי` (ז -> ו, נ -> ב), a
+  `מפגי` (HAMART 1757, Hós 10:15: ג a נ helyett; TAHOT מִפְּנֵי) a TAHOT-tanus keresesbol (a lap Hebrew szavai, amelyek
+  a TAHOT-ban nincsenek meg, de egy ו/ז/י/א/ג/נ csere utan megvannak) vagy az ellenor leletebol; az `אֲוַמֵּר` (ז -> ו),
+  `וֶה` (ז -> ו), `הִןכִּיר` (ז -> ן), `עְבָאוֺת` (צ -> ע), `עָשָׂח` (ה -> ח) a hivatkozott vers kezi atolvasasabol (ezek
+  maguk is ervenyes vagy tul rovid szavak, a gepi keresesbol kiesnek). A `בֵּרַח` (ISTENTISZT 831) NEM bizonyitott: nincs
+  a listan. A teljes TAHOT-szures a BDB egesz szovegen 4396 jeloltet adna (zaj), ezert nem altalanosito szuro, hanem
+  megerositett lista.
   Kizart alpozitiv: a TAHOT-ban nem tamasztott, de jo alakok (arami, kesei heber, tulajdonnev); a minta teljes szo
   (elotte/utana nem heber betu es nem pont), igy a javitott alak (`אִישׁ`) nem talalat.
 
@@ -74,8 +87,13 @@ USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_ka
   Hiba alakja: az ISTENTISZT-lap ujszovetsegi sorainak `strong` mezojebol hianyzik a formula ὄνομα-tagja, ezert harom
   gepi mondat hamis allitast ir a שֵׁם-rol: (1) `a szonak a motivumban nincs ujszovetsegi parja, ezert egyezes nem
   varhato` (s4.p6.szo.nincs_par, 884. sor); (2) a Karoli-szavak tablaja `**nev** (16)` (az UJSZ-i versek nelkul; 1041.
-  sor); (3) `nincs a fordulat szavat erinto valtozat` (s9.usz.valt.nincs.szopar) es az ugyanabban a szakaszban allo
-  `csak a fordulat szavait erinto elteresek szerepelnek` (1442., 1444. sor).
+  sor); (3) `nincs a fordulat szavat erinto valtozat` (s9.usz.valt.nincs.szopar, 1442. sor).
+  Javitokor (kapitanyi dontes, D53 harom sablonmondata): az 1444. sor `csak a fordulat szavait erinto elteresek
+  szerepelnek` allando modszertani labjegyzet (lapgen_sablonok.tsv:887), NEM talalat; a `--proba-ki15` az I26 sort akkor
+  tekinti MEGTALALTnak, ha az 1442 talalat (PROBA_KIVETEL; a vizsgalista-fajl valtozatlan). A (1) mondat sablonvaltozatai
+  (`s4.p6.szo.nincs_par(.helyek)`, `.ures(.helyek)`) mind `nincs ujszovetsegi parja` + `,` / `.` veggel: a `.ures` valtozat
+  (`... nincs ujszovetsegi parja. Ezek gorog forditasat ...`) a ", ezert egyezes nem varhato" nelkul ugyanazt a hamis
+  allitast irja -> szinten talalat (a `שֵׁם (sém)` szora kotve).
   Minta: (1) csak a `שֵׁם (sém)` szora kotve (a HAMART-lap 8 hasonlo mondata IGAZ: ott nincs UJSZ-i par); (2) a `**név**`
   sor ott talalat, ahol ugyanabban a Karoli-szavak blokkban mas sor UJSZ-i igehelyet sorol, a `név` sor viszont nem; (3) a
   ket mondat szo szerint.
@@ -167,10 +185,11 @@ _L11_IDX = _l11_betolt()
 # ---------------------------------------------------------------------------------------------------------------------
 # Rogzitett mintak (a lap tag-mentes, NFC szovegere)
 
-_KINDOK_HAMIS_SOROK = ('1Kir 14:15-16', '2Kir 17:22-23')
-_KINDOK_FORDULAT = _nfc('a „föld színéről” fordulat itt a szövetségi rendben áll')
-_KINDOK_I6_SOR = '1Móz 41:52'
-_KINDOK_I6_MONDAT = _nfc('egy versben áll, de nem egy szerkezetben')
+_KINDOK_MINTAK = (
+    (('1Kir 14:15-16', '2Kir 17:22-23'), _nfc('a „föld színéről” fordulat itt a szövetségi rendben áll')),      # H5
+    (('1Móz 41:52',), _nfc('egy versben áll, de nem egy szerkezetben')),                                       # I6
+    (('Jóel 1:10',), _nfc('megnevezett bűn és a lánc szava nélkül')),                                          # H6
+)
 
 _THAYER = tuple(_nfc(x) for x in (
     'γῆ κατάρας ἐγγύς, Isten közelében',
@@ -190,6 +209,7 @@ _L12_ALAKOK = tuple(_nfc(x) for x in (
     'הִןכִּיר',
     'עְבָאוֺת',
     'עָשָׂח',
+    'מפגי',
 ))
 _L12_RE = re.compile('(?<![\u0590-\u05ff])(?:' + '|'.join(re.escape(a) for a in _L12_ALAKOK) + ')(?![\u0590-\u05ff])')
 
@@ -199,8 +219,8 @@ _VERSHIV = (
 )
 
 _USZ_NEV = re.compile(re.escape(_nfc('שֵׁם (sém)')) + r' a motívum [^;]{1,60}?ószövetségi versében áll; '
-                      r'a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható')
-_USZ_MONDATOK = ('nincs a fordulat szavát érintő változat', 'csak a fordulat szavait érintő eltérések szerepelnek')
+                      r'a szónak a motívumban nincs újszövetségi párja[,.]')
+_USZ_MONDATOK = ('nincs a fordulat szavát érintő változat',)
 _USZ_NEV_SOR = re.compile(r'^- \*\*név\*\* \((\d+)\) — ')
 _UJSZ_KONYV = re.compile(r'(?<![\w])(?:Mt|Mk|Luk|Ján|ApCsel|Róm|[12]Kor|Gal|Ef|Fil|Kol|[12]Thessz|[12]Tim|Tit|Filem|Zsid|Jak|'
                          r'[12]Pét|[123]Ján|Júd|Jel) \d+:\d+')
@@ -250,11 +270,11 @@ def talalatok(lap_id, szoveg):
         m = _SOR_CELLA.match(plain)
         if m:
             ref = m.group(1).strip()
-            if ref in _KINDOK_HAMIS_SOROK and _KINDOK_FORDULAT in plain:
-                ki.append(('K-INDOK', n, _kivag(plain, plain.index(_KINDOK_FORDULAT), plain.index(_KINDOK_FORDULAT) + 80)))
-            elif ref == _KINDOK_I6_SOR and _KINDOK_I6_MONDAT in plain:
-                a = plain.index(_KINDOK_I6_MONDAT)
-                ki.append(('K-INDOK', n, _kivag(plain, max(0, a - 60), a + len(_KINDOK_I6_MONDAT))))
+            for refek, mondat in _KINDOK_MINTAK:
+                if ref in refek and mondat in plain:
+                    a = plain.index(mondat)
+                    ki.append(('K-INDOK', n, _kivag(plain, max(0, a - 40), a + len(mondat) + 40)))
+                    break
         # THAYER-OCR
         for t in _THAYER:
             a = plain.find(t)
@@ -298,11 +318,130 @@ def talalatok(lap_id, szoveg):
 # ---------------------------------------------------------------------------------------------------------------------
 # A rogzitett L11 kulcslista epitese (a tablabol; futtatas: --epit-l11)
 
-def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA):
+def forras_sha(forras=FORRAS_JAVITAS):
+    """A forras sha256-ja (az elso 12 hex), a sorvegek (CRLF -> LF) normalizalasa utan: a Windows- es a CI-checkout azonos."""
+    with open(forras, 'rb') as f:
+        adat_b = f.read().replace(b'\r\n', b'\n')
+    return hashlib.sha256(adat_b).hexdigest()[:12]
+
+
+_SHA_FEJ = re.compile(r'bdb_forras_javitas\.tsv@([0-9a-f]{12})')
+
+
+def lista_friss(lista=L11_LISTA, forras=FORRAS_JAVITAS):
+    """(friss, uzenet): a kulcslista fejlecebe rogzitett sha egyezik-e a forrassal. A `talalatok` ettol fuggetlen (tiszta);
+    a CLI kiirja a figyelmeztetest, es nem 0-val lep ki, ha a lista elavult (ujraepites: --epit-l11)."""
+    if not os.path.isfile(lista):
+        return False, 'hianyzik az L11 kulcslista: %s' % lista
+    with open(lista, encoding='utf-8') as f:
+        m = _SHA_FEJ.search(f.readline())
+    if not m:
+        return False, 'az L11 kulcslista fejlecebol hianyzik a forras sha-ja'
+    mostani = forras_sha(forras)
+    if m.group(1) != mostani:
+        return False, ('az L11 kulcslista elavult: a fejlecben %s, a(z) %s mostani sha-ja %s; futtasd: python '
+                       'eszkozok/ki16_szamlalo/adat.py --epit-l11' % (m.group(1), os.path.basename(forras), mostani))
+    return True, 'az L11 kulcslista friss (%s)' % mostani
+
+
+def _futam_vazai(HS, js):
+    ki = []
+    for t in HS.ws(js).replace(HS.MAKKEF, ' ').split(' '):
+        if HS.ELLIPSZIS in t and not HS.vaz(t):
+            continue
+        for d in HS.rafe_bont(t):
+            x = HS.vaz(d)
+            if x:
+                ki.append(x)
+    return ki
+
+
+def _sorban(vers, szavak, rés=60):
+    p = 0
+    for n, x in enumerate(szavak):
+        j = vers.find(x, p)
+        if j < 0 or (n and j - p > rés):
+            return False
+        p = j + len(x)
+    return True
+
+
+def _versek_laza(HS, hv, strong, alak, rés=80):
+    """A futam utan hivatkozott versek (Karoli-kulcsok) lazitott keresese: az `alak` minden szo szerinti elofordulasa a
+    BDB-szocikk szovegeben, az utana (legfeljebb `rés` karakterre, kozben angol glossza is allhat) kovetkezo hivatkozas
+    (adat/bdb_vers_jelentes.tsv). A HivatkozottVers.vers csak egyertelmu, glossza nelkuli esetet fogad el; ez csak a
+    kizaro szuronek keres tobbet (a javitas nem hasznalja)."""
+    st = HS._strong_pad(strong)
+    flat = hv.flat.get(st)
+    if not flat:
+        return []
+    ki = []
+    for forma in {alak, unicodedata.normalize('NFC', alak), unicodedata.normalize('NFD', alak)}:
+        i = flat.find(forma)
+        while i >= 0:
+            e = i + len(forma)
+            for hp, kar, szurt in hv.hiv.get(st, []):
+                if hp >= e:
+                    if kar and szurt != '1' and hp - e <= rés and kar not in ki:
+                        ki.append(kar)
+                    break
+            i = flat.find(forma, i + 1)
+    return ki
+
+
+def hivatkozott_vers_sorrend():
+    """{csontvaz-kulcs: (vers, 'elore')}: azok a `heber_sorrend` futamok, amelyek a BDB-ben hivatkozott TAHOT-versben a
+    LAP sorrendjeben allnak (a szavak a futam sorrendjeben, a rovidites elotag-egyezessel; a megforditott sorrendben
+    nem). Az ilyen futam sorrendje helyes (csak a rovidites-jel (׳) csuszott el: mas hiba), nem L11. A hivatkozott verset a
+    forras_javit.py hivatkozott-vers-proba gepezete adja (HS.HivatkozottVers.vers hivasainak elfogasa), kiegeszitve a
+    lazitott `_versek_laza`-val (angol glossza a futam es a hivatkozas kozott); a kulcs csak akkor esik ki, ha MINDEN
+    elofordulasanak minden vizsgalhato versen a lap sorrendje all, a megforditott nem. Futtatas ~2 perc."""
+    sys.path.insert(0, os.path.join(REPO, 'eszkozok', 'bdb_jelolt'))
+    import forras_javit as FJ
+    import heber_sorrend as HS
+    import collections
+    rec = []
+    eredeti = HS.HivatkozottVers.vers
+
+    def fogo(self, strong, szoveg, poz, alak):
+        v = eredeti(self, strong, szoveg, poz, alak)
+        versek = _versek_laza(HS, self, strong, alak)
+        if v and v not in versek:
+            versek.append(v)
+        if versek:
+            rec.append((alak, versek))
+        return v
+    HS.HivatkozottVers.vers = fogo
+    try:
+        FJ.heber_sorrend_sorok(collections.Counter(), '2026-11-10')
+    finally:
+        HS.HivatkozottVers.vers = eredeti
+    bib = HS.Biblia(FJ.TAHOT_UT)
+    bib.index = {k: i for i, k in enumerate(bib.kulcsok)}
+    itelet = {}
+    for js, versek in rec:
+        szavak = _futam_vazai(HS, js)
+        if len(szavak) < 2:
+            continue
+        k = _csontvaz(_nfc(js))[0].strip()
+        for v in versek:
+            i = bib.index.get(v)
+            if i is None:
+                continue
+            a = bib.kezdet[i]
+            vers = bib.f[a:bib.f.find('|', a)]
+            elore, hatra = _sorban(vers, szavak), _sorban(vers, szavak[::-1])
+            itelet.setdefault(k, []).append((v, elore and not hatra))
+    return {k: (l[0][0], 'elore') for k, l in itelet.items() if l and all(x[1] for x in l)}
+
+
+def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None):
+    """A kulcslista (`ki`) es a kizart-lista (`ki` melle: l11_kizart_elore.tsv) epitese. `elore`: {kulcs: (vers, 'elore')};
+    alapbol a hivatkozott-vers proba (hivatkozott_vers_sorrend, ~2 perc)."""
     sorok = []
     with open(forras, encoding='utf-8') as f:
         for s in f:
-            s = s.rstrip('\n')
+            s = s.rstrip('\n').rstrip('\r')
             if s.startswith('#') or not s:
                 continue
             sorok.append(s.split('\t'))
@@ -316,7 +455,9 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA):
             kizart.add(_csontvaz(_nfc(r[ix['javitott_alak']]))[0].strip())
         elif r[ix['allapot']] == 'valodi_sorrend':
             kizart.add(_csontvaz(_nfc(r[ix['forras_alak']]))[0].strip())
-    kulcsok = {}
+    if elore is None:
+        elore = hivatkozott_vers_sorrend()
+    kulcsok, kiesett = {}, {}
     for r in sorok[1:]:
         if len(r) < len(fej) or r[ix['hiba']] != 'heber_sorrend' or r[ix['allapot']] != 'jelolt_marad':
             continue
@@ -330,19 +471,30 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA):
         k = _csontvaz(_nfc(r[ix['forras_alak']]))[0].strip()
         if len(_szavak(k)) < 2 or k in kizart or re.search('[A-Za-z0-9\u1d00-\u1dbf]', k):
             continue
+        if k in elore:
+            kiesett.setdefault(k, (r[ix['strong']], r[ix['sorszam']], oszt, elore[k][0]))
+            continue
         kulcsok.setdefault(k, (r[ix['strong']], r[ix['sorszam']], oszt))
-    sha = hashlib.sha256(open(forras, 'rb').read()).hexdigest()[:12]
+    sha = forras_sha(forras)
     os.makedirs(os.path.dirname(ki), exist_ok=True)
     with open(ki, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# KI16.2: az L11-SORREND rogzitett kulcslistaja (a generalo: eszkozok/ki16_szamlalo/adat.py --epit-l11). '
-                'Forras: adat/bdb_forras_javitas.tsv@%s, `heber_sorrend` / `jelolt_marad` sorok, a heber Biblia nem dont '
-                '(egyik/mindket alak); >= 2 szo; kizarva: irasjel/sziglum-futamok, egybetus rovidites, a javitva sorok '
-                'javitott es a valodi_sorrend sorok forras alakja. Kulcs = csontvaz (magan- es kozjel, maqaf, rafe nelkul, '
-                'D -> R osszevonva). Kezzel nem szerkesztendo.\n' % sha)
+                'Forras: adat/bdb_forras_javitas.tsv@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
+                '`jelolt_marad` sorok, a heber Biblia nem dont (egyik/mindket alak); >= 2 szo; kizarva: irasjel/sziglum-'
+                'futamok, egybetus rovidites, a javitva sorok javitott es a valodi_sorrend sorok forras alakja, es a '
+                'kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak (l11_kizart_elore.tsv). Kulcs = '
+                'csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). Kezzel nem szerkesztendo.\n' % sha)
         f.write('kulcs\tstrong\tsorszam\toszt\n')
         for k in sorted(kulcsok):
             f.write('\t'.join((k,) + kulcsok[k]) + '\n')
-    return len(kulcsok)
+    kiz = os.path.join(os.path.dirname(ki), 'l11_kizart_elore.tsv')
+    with open(kiz, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# KI16.2: az L11-bol kizart kulcsok: a hivatkozott TAHOT-versben a szavak a lap sorrendjeben allnak (a '
+                'megforditott sorrendben nem); a sorrend helyes, csak a rovidites-jel csuszott el. Forras sha: %s.\n' % sha)
+        f.write('kulcs\tstrong\tsorszam\toszt\tvers\n')
+        for k in sorted(kiesett):
+            f.write('\t'.join((k,) + kiesett[k]) + '\n')
+    return len(kulcsok), len(kiesett)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -373,20 +525,29 @@ def vizsgalista(ut):
     return ki
 
 
+# A vizsgalista olyan helye, amelyet a kapitany kivett a szamlalobol (a vizsgalista-fajl valtozatlan): (ok, lelet, sor) -> megjegyzes.
+PROBA_KIVETEL = {
+    ('USZ-ONOMA', 'I26', 1444): '1444: állandó lábjegyzet (:887), nem a D53 három mondata; a kapitány, 2026-12-21',
+}
+
+
 def proba(lista, tal_laponkent):
-    """Soronkent MEGTALALT / ALNEGATIV a modul okaira; (eredmenysorok, minden_megtalalt)."""
+    """Soronkent MEGTALALT / ALNEGATIV a modul okaira; (eredmenysorok, minden_megtalalt). Egy eredmenysor:
+    (ok, lap, lelet, sorok, allapot, megjegyzes); a PROBA_KIVETEL sorait nem kell megtalalni (megjegyzessel jelolve)."""
     ki, mind = [], True
     for ok, lap, lelet, sorok, idez in lista:
         if ok not in OK_IDK:
             continue
         tal = tal_laponkent.get(lap)
         if tal is None:
-            ki.append((ok, lap, lelet, sorok, 'HIANYZO_LAP'))
+            ki.append((ok, lap, lelet, sorok, 'HIANYZO_LAP', ''))
             mind = False
             continue
-        megvan = all(any(t[0] == ok and t[1] == s for t in tal) for s in sorok)
+        kell = [x for x in sorok if (ok, lelet, x) not in PROBA_KIVETEL]
+        megj = '; '.join(PROBA_KIVETEL[(ok, lelet, x)] for x in sorok if (ok, lelet, x) in PROBA_KIVETEL)
+        megvan = all(any(t[0] == ok and t[1] == x for t in tal) for x in kell)
         mind = mind and megvan
-        ki.append((ok, lap, lelet, sorok, 'MEGTALÁLT' if megvan else 'ÁLNEGATÍV'))
+        ki.append((ok, lap, lelet, sorok, 'MEGTALÁLT' if megvan else 'ÁLNEGATÍV', megj))
     return ki, mind
 
 
@@ -399,7 +560,9 @@ def main(argv=None):
     ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
     a = ap.parse_args(argv)
     if a.epit_l11:
-        print('L11 kulcsok: %d -> %s' % (epit_l11(), os.path.relpath(L11_LISTA, REPO)))
+        n, kiesett = epit_l11()
+        print('L11 kulcsok: %d (kizarva a hivatkozott vers sorrendje miatt: %d) -> %s'
+              % (n, kiesett, os.path.relpath(L11_LISTA, REPO)))
         return 0
     if not a.elonezet:
         ap.error('--elonezet kell')
@@ -426,10 +589,15 @@ def main(argv=None):
     rc = 0
     if a.proba_ki15:
         ered, mind = proba(vizsgalista(a.proba_ki15), tal_lap)
-        for ok, lap, lelet, sorok, all_ in ered:
-            print('%s\t%s\t%s\t%s\t%s' % (ok, lap, lelet, ','.join(map(str, sorok)), all_))
+        for ok, lap, lelet, sorok, all_, megj in ered:
+            print('%s\t%s\t%s\t%s\t%s%s' % (ok, lap, lelet, ','.join(map(str, sorok)), all_,
+                                              ('\t' + megj) if megj else ''))
         print('PROBA\t%d sor\t%s' % (len(ered), 'MIND MEGTALÁLT' if mind else 'VAN ÁLNEGATÍV'))
         rc = 0 if mind else 1
+    friss, uzenet = lista_friss()
+    if not friss:
+        print('FIGYELMEZTETES: %s' % uzenet, file=sys.stderr)
+        rc = rc or 3
     return rc
 
 

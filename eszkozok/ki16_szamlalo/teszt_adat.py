@@ -66,8 +66,20 @@ class PozitivTeszt(unittest.TestCase):
                     tal = okok(sor, ok)
                     self.assertTrue(tal, '%s %s: nem talalat: %s' % (ok, lelet, sor))
 
-    def test_usz_masik_mondat(self):
-        self.assertTrue(okok('A fordulat táblája: csak a fordulat szavait érintő eltérések szerepelnek.', 'USZ-ONOMA'))
+    def test_usz_ures_valtozat(self):
+        # s4.p6.szo.nincs_par.ures: ugyanaz a hamis allitas, a ", ezert egyezes nem varhato" nelkul
+        self.assertTrue(okok('A שֵׁם (sém) a motívum 16 ószövetségi versében áll; a szónak a motívumban nincs újszövetségi '
+                             'párja. Ezek görög fordítását ez a szócikk nem ismerteti.', 'USZ-ONOMA'))
+        self.assertTrue(okok('A שֵׁם (sém) a motívum 15 helyén, 16 ószövetségi versében áll; a szónak a motívumban nincs '
+                             'újszövetségi párja. Ezek görög fordítását ez a szócikk nem ismerteti.', 'USZ-ONOMA'))
+
+    def test_kindok_h6(self):
+        sor = ('| Jóel 1:10 | A motívum szavainak teljes bibliai keresése | A föld gyásza vagy pusztulása megnevezett bűn és a '
+               'lánc szava nélkül: Határeset: a föld (adámá) gyászol. |')
+        self.assertEqual([t[1] for t in okok(sor, 'K-INDOK')], [1])
+
+    def test_l12_mpgi(self):
+        self.assertTrue(okok('  > רָעַתרעתכם מפגי Hós 10:15', 'L12-BETUCSERE'))
 
 
 class NegativTeszt(unittest.TestCase):
@@ -90,7 +102,23 @@ class NegativTeszt(unittest.TestCase):
         self.assertFalse(okok('  > a vers: שמן וקטרת ישמח לב Péld 27:9', 'L11-SORREND'))
 
     def test_l12_jo(self):
-        self.assertFalse(okok('  > — személyekről, רע אִישׁ‎ 1Sám 30:22; וְקָרָאת; אַזְכִּיר; בְּאָזְנֵי; זֶה שְׁמִי', 'L12-BETUCSERE'))
+        self.assertFalse(okok('  > — személyekről, רע אִישׁ‎ 1Sám 30:22; וְקָרָאת; אַזְכִּיר; בְּאָזְנֵי; זֶה שְׁמִי; מִפְּנֵי רָעַת',
+                              'L12-BETUCSERE'))
+        self.assertFalse(okok('  > הִזְכִּיר; צְבָאוֺת; עָשָׂה; אֲזַמֵּר; בֵּרַח', 'L12-BETUCSERE'))
+
+    def test_kindok_h6_jo(self):
+        # a masik negy, azonos cimkejű vers igaz: a minta a Jóel 1:10 cellahoz kotott
+        self.assertFalse(okok('| Jer 14:2 | x | A föld gyásza vagy pusztulása megnevezett bűn és a lánc szava nélkül: Aszály. |',
+                              'K-INDOK'))
+        self.assertFalse(okok('| Jóel 1:10 | x | Egy másik indok, amely a földről szól. |', 'K-INDOK'))
+
+    def test_l11_elore_kizart(self):
+        # a rovidites-jel elcsuszott, de a sorrend a hivatkozott TAHOT-versben ugyanez (2Kir 3:3, 1Moz 38:9): nem L11
+        self.assertFalse(okok('  > בח ׳דבק 2Kir 3:3; ׳וְשׁ אַרְצָה 1Móz 38:9', 'L11-SORREND'))
+
+    def test_usz_labjegyzet_nem_talalat(self):
+        # az 1444. sor allando modszertani labjegyzet (lapgen_sablonok.tsv:887): nem a D53 harom mondata
+        self.assertFalse(okok('A táblázat lábjegyzete: csak a fordulat szavait érintő eltérések szerepelnek.', 'USZ-ONOMA'))
 
     def test_vershiv_jo(self):
         self.assertFalse(okok('<li>5Móz 4:28: <em>És szolgáltok ott emberi kéz által csinált isteneknek</em></li>', 'BDB-VERSHIV'))
@@ -106,6 +134,44 @@ class NegativTeszt(unittest.TestCase):
                               'USZ-ONOMA'))
         self.assertFalse(okok('- **hív** (2) — hívni: 1Móz 4:26, Sof 3:9\n- **név** (2) — nevét: 1Móz 4:26, Sof 3:9\n',
                               'USZ-ONOMA'))
+
+
+class ListaTeszt(unittest.TestCase):
+    def test_a_lista_friss(self):
+        friss, uzenet = adat.lista_friss()
+        self.assertTrue(friss, uzenet)
+
+    def test_elavult_lista(self):
+        with tempfile.TemporaryDirectory() as d:
+            forras = os.path.join(d, 'forras.tsv')
+            with open(forras, 'wb') as f:
+                f.write(b'strong\tsorszam\r\nH0001\t1\r\n')
+            lista = os.path.join(d, 'lista.tsv')
+            with open(lista, 'w', encoding='utf-8') as f:
+                f.write('# x bdb_forras_javitas.tsv@%s (sha)\nkulcs\n' % adat.forras_sha(forras))
+            self.assertTrue(adat.lista_friss(lista, forras)[0])
+            # a forras valtozik -> elavult; a sorvegek (CRLF/LF) nem szamitanak
+            with open(forras, 'wb') as f:
+                f.write(b'strong\tsorszam\nH0001\t1\n')
+            self.assertTrue(adat.lista_friss(lista, forras)[0])
+            with open(forras, 'wb') as f:
+                f.write(b'strong\tsorszam\nH0002\t1\n')
+            friss, uzenet = adat.lista_friss(lista, forras)
+            self.assertFalse(friss)
+            self.assertIn('elavult', uzenet)
+            self.assertFalse(adat.lista_friss(os.path.join(d, 'nincs.tsv'), forras)[0])
+
+
+class ProbaTeszt(unittest.TestCase):
+    def test_i26_1444_kivetel(self):
+        lista = [('USZ-ONOMA', 'ISTENTISZT-001', 'I26', [1442, 1444], 'x')]
+        tal = {'ISTENTISZT-001': [('USZ-ONOMA', 1442, 'nincs a fordulat szavát érintő változat')]}
+        ered, mind = adat.proba(lista, tal)
+        self.assertTrue(mind)
+        self.assertEqual(ered[0][4], 'MEGTALÁLT')
+        self.assertIn('1444: állandó lábjegyzet', ered[0][5])
+        ered, mind = adat.proba(lista, {'ISTENTISZT-001': []})
+        self.assertFalse(mind)
 
 
 class TisztasagTeszt(unittest.TestCase):
