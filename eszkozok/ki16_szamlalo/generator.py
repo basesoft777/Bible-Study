@@ -543,7 +543,11 @@ def main(argv=None):
     ap.add_argument('--lap', nargs='*', help='a vizsgált lapok (alap: a négy lap, amely megvan)')
     ap.add_argument('--tsv', help='a találatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): a modul okainak minden sorára MEGTALÁLT / ÁLNEGATÍV')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg')
     a = ap.parse_args(argv)
+    if a.ok is not None and a.ok not in OK_IDK:
+        print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
+        return 2
     lapok = a.lap or [l for l in LAPOK if _lap_szoveg(a.elonezet, l) is not None]
     if not lapok:
         print('HIBA: nincs lap a mappában: %s' % a.elonezet, file=sys.stderr)
@@ -557,10 +561,13 @@ def main(argv=None):
         mind[lap] = talalatok(lap, szoveg)
         for ok in OK_IDK:
             szamok[(ok, lap)] = sum(1 for t in mind[lap] if t[0] == ok)
-    for ok in OK_IDK:
+    for ok in ((a.ok,) if a.ok else OK_IDK):
         for lap in lapok:
             print('%s\t%s\t%d' % (ok, lap, szamok[(ok, lap)]))
-    print('OSSZES\t-\t%d' % sum(len(v) for v in mind.values()))
+    if a.ok:
+        print('OSSZES\t%s\t%d' % (a.ok, sum(szamok[(a.ok, lap)] for lap in lapok)))
+    else:
+        print('OSSZES\t-\t%d' % sum(len(v) for v in mind.values()))
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8', newline='') as f:
             f.write('lap\tsor\tok_id\tidezet\n')

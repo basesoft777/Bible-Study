@@ -619,6 +619,7 @@ def main(argv=None):
     ap.add_argument('--lap', nargs='*', help='csak ezek a lapok (alap: mind a 4)')
     ap.add_argument('--tsv', help='a talalatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): MEGTALALT / ALNEGATIV')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg')
     ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
     ap.add_argument('--kizar-elore', action='store_true',
                     help='az --epit-l11-hez: a gepi „elore allo” kizaras (alapbol KI; mert hibaarany a modulfejben)')
@@ -630,6 +631,9 @@ def main(argv=None):
         return 0
     if not a.elonezet:
         ap.error('--elonezet kell')
+    if a.ok is not None and a.ok not in OK_IDK:
+        print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
+        return 2
     lapok = a.lap or list(LAPOK)
     szamok, osszes, tal_lap = {}, {}, {}
     for lap in lapok:
@@ -638,12 +642,15 @@ def main(argv=None):
             print('# hianyzik a lap: %s' % lap, file=sys.stderr)
             continue
         tal_lap[lap] = talalatok(lap, sz)
-    for ok in OK_IDK:
+    for ok in ((a.ok,) if a.ok else OK_IDK):
         for lap, tal in tal_lap.items():
             print('%s\t%s\t%d' % (ok, lap, sum(1 for t in tal if t[0] == ok)))
-    for lap, tal in tal_lap.items():
-        print('OSSZES\t%s\t%d' % (lap, len(tal)))
-    print('OSSZES\t*\t%d' % sum(len(t) for t in tal_lap.values()))
+    if a.ok:
+        print('OSSZES\t%s\t%d' % (a.ok, sum(1 for tal in tal_lap.values() for t in tal if t[0] == a.ok)))
+    else:
+        for lap, tal in tal_lap.items():
+            print('OSSZES\t%s\t%d' % (lap, len(tal)))
+        print('OSSZES\t*\t%d' % sum(len(t) for t in tal_lap.values()))
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8', newline='\n') as f:
             f.write('lap\tsor\tok_id\tidezet\n')

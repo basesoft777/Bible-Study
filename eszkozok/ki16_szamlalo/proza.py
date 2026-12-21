@@ -196,7 +196,11 @@ def main(argv=None) -> int:
     ap.add_argument('--tsv')
     ap.add_argument('--proba-ki15')
     ap.add_argument('--adat-ellenorzes', action='store_true')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg')
     a = ap.parse_args(argv)
+    if a.ok is not None and a.ok not in OK_IDK:
+        print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
+        return 2
 
     lapok = a.lap or list(ALAPLAPOK)
     osszes = []  # (lap, sor, ok, idezet)
@@ -214,7 +218,10 @@ def main(argv=None) -> int:
         for lap in szovegek:
             db = sum(1 for t in osszes if t[0] == lap and t[2] == ok)
             print('%s\t%s\t%d' % (ok, lap, db))
-    print('ÖSSZES\t-\t%d' % len(osszes))
+    if a.ok:
+        print('OSSZES\t%s\t%d' % (a.ok, len(osszes)))
+    else:
+        print('ÖSSZES\t-\t%d' % len(osszes))
 
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8', newline='') as f:
