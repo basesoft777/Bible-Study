@@ -1,0 +1,4 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	2107	OSHL-BDB	VALÓDI	generátor	„A BDB szerint a gyöke: אדם”, de ugyanazon szó „gyök (√)” sora (2061) és a BDB-bevezető √ דם; az אדם az OSHL gyök-mezője (szo_eredet.py BDB_GYOK az OSHL-sorból) -> forrásnév-tévesztés; a másik „gyök (√)” sor a négy lapon (ISTENTISZT 973 שֵׁם: ismeretlen) egyezik, nem találat
+HAMART-001	2107	OSHL-BDB	MEGTALÁLT	generátor	ismert hely (KI15 H29): ma is áll; a találatok között; a „gyök (√)” sor a négy lapon csak 2 szónál áll, a másik egyezik
