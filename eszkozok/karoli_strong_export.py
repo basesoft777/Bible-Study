@@ -55,9 +55,14 @@ DOI_MAG = '10.5281/zenodo.24141611'                      # a motívum-adatmag co
 KANONIKUS_HELY = 'https://doi.org/' + DOI
 CIM_HU = 'Károli 1908 – Strong szóillesztés'
 CIM_EN = 'Károli 1908 – Strong word alignment'
+# A Károli-csomagok (ez és a `karoli_modern_export.py`) a lexikon ma commitolt nevét tartják (a kapitány döntése, 2026-12-21,
+# DT-F241kgd): a DOI-val lefoglalt adatkészletek metaadata külső közlés, az átnevezésük külön tétel (a szerkesztőé); a lap és
+# a nyílt mag neve (`NM.LEXIKON_CIM_HU/EN`, F241-KI16.6 NEV-DOMAIN) ide nem hat.
+LEXIKON_CIM_HU_KAROLI = 'Logosz-lexikon'
+LEXIKON_CIM_EN_KAROLI = 'Logosz Lexikon'
 # a motívum-adatmag címe a saját CITATION.cff-je szerint (F208; N-F175c)
-CIM_MAG_HU = NM.LEXIKON_CIM_HU + ' — nyílt adatmag: bibliai motívumok'
-CIM_MAG_EN = NM.LEXIKON_CIM_EN + ' — open data core: biblical motifs'
+CIM_MAG_HU = LEXIKON_CIM_HU_KAROLI + ' — nyílt adatmag: bibliai motívumok'
+CIM_MAG_EN = LEXIKON_CIM_EN_KAROLI + ' — open data core: biblical motifs'
 NOTE_UTAK = CS.note_utak('karoli_strong')
 ENGEDETT = CS.engedett_regex(r'(?:parok|szavak)/\d{2}_[1-3]?[A-Z][A-Za-z]+\.tsv|versek\.tsv|meres\.tsv|kodkonyv\.tsv')
 
@@ -77,9 +82,9 @@ SZO_FEJ = ['osis', 'oldal', 'token', 'alak_1908', 'allapot', 'partner_token', 's
 VERS_FEJ = ['osis', 'szoveg_1908']
 MERES_FEJ = ['szakasz', 'cimke', 'n', 'x', 'p', 'also95', 'felso95', 'modszer']
 FEJLEC_HU = ('# GENERÁLT: a %s – %s nyílt magjának exportja (CC BY 4.0), a projekt adataiból generálva — kézzel '
-             'nem szerkesztendő; a „#” kezdetű sor megjegyzés.' % (NM.LEXIKON_CIM_HU, CIM_HU))
+             'nem szerkesztendő; a „#” kezdetű sor megjegyzés.' % (LEXIKON_CIM_HU_KAROLI, CIM_HU))
 FEJLEC_EN = ('# GENERATED: export of the %s – %s open core (CC BY 4.0), generated from the project data — do not '
-             'edit by hand; a line starting with "#" is a comment.' % (NM.LEXIKON_CIM_EN, CIM_EN))
+             'edit by hand; a line starting with "#" is a comment.' % (LEXIKON_CIM_EN_KAROLI, CIM_EN))
 STEP_ATTRIB = 'Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)'
 MORFEMA_RX = re.compile(r'^H90(0[1-9]|[1-4]\d)$')       # H9001–H9049: a TAHOT előtag-/rag-morfémái
 
@@ -406,8 +411,8 @@ def fmt(N, nyelv):
     F['doi_modern'] = DOI_MODERN
     F['doi_mag'] = DOI_MAG
     F['egyutt'] = EG.szakasz('strong', nyelv)
-    F['lex_hu'] = NM.LEXIKON_CIM_HU
-    F['lex_en'] = NM.LEXIKON_CIM_EN
+    F['lex_hu'] = LEXIKON_CIM_HU_KAROLI
+    F['lex_en'] = LEXIKON_CIM_EN_KAROLI
     F['szerzo'] = NM.SZERZO
     F['orcid'] = NM.ORCID
     F['adatallapot'] = N['adatallapot']
