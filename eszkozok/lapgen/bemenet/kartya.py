@@ -13,13 +13,16 @@ azonos; a változtatás csak a `Jelolt` idézet-darabjait érheti.
 A régi lánc olvasói átírásának tartalmi cseréi (zsargon, fájlnév, belső szavak) az idézeten nem futnak: idézetet nem
 írunk át (DT-F212e); a két mintalapon nem fordulnak elő (a regresszió méri).
 """
+import functools
 import re
 import unicodedata
 
 import bdb_rovidites
 import bdb_vj_szabaly
 
+from lapgen.bemenet import bdb_jelek as bdb_jelek_be
 from lapgen.bemenet import szavak as szavak_be
+from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.ertekek import PontKetesseg
 from lapgen.szoveg import Kulcs
 from lapgen.bemenet.jelolt import Feloldas, FeloldasFajta, JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
@@ -640,6 +643,117 @@ def digitalizalas_jelei(bek):
     """A BDB-átalakítás maradék jelei (a régi `bdb_sor`): a rafe, a dupla vessző, a felső index jele."""
     for rx, uj in _BDB_CSERE:
         bek.sub(rx, uj, vedett=_OU_VEDETT, soronkent=True)
+
+
+# --- a BDB jelmagyarázatának jelei a lapon (F241-KI16, D7) ---------------------------------------------------------
+# Egy jelmagyarázat két fogyasztóval: a jeleket és a feloldásukat a B84 (`bemenet.bdb_jelek`, az olvasó-szerver
+# `konfig/bdb_jelek.tsv`-je) adja, kódbeli másolat nincs. A határ-szabály az olvasóé (`blokkok._HATAR`; a teszt egyezésüket
+# őrzi): a jel előtt és után nem állhat betű, számjegy vagy héber karakter. A forrásjelek (J, E, P, D, H, R, JE) csak
+# zárójelben jelölők: „(J)”, „(mind P)”, „(mindkettő J E)”.
+_BDB_HATAR = r'\w֐-׿יִ-ﭏ'
+_FORRAS_SZOKOTO = r'(?:mind|mindkettő|mindhárom)'
+
+
+def _lapgen_cserelt(jel):
+    """Igaz, ha a `_BDB_CSERE` a jelet önmagában is lecseréli (ᵐ5, ᵑ6, ᵑ7, ᵑ9, ᵑ0, Kt, Qr): a lapon már a csere szövege áll."""
+    return any(rx.sub(uj, jel) != jel for rx, uj in _BDB_CSERE)
+
+
+# A héber írás két blokkja (héber, ill. héber megjelenítési alakok): ezekben álló jel a `rovidites` dolga. A ⅏ (U+214F,
+# szamaritánus Pentateuchus) nem héber karakter, a jelmagyarázat jele, jelölendő.
+_HEBER_BLOKKOK = (('\u0590', '\u05ff'), ('\ufb1d', '\ufb4f'))
+# A BDB „Szerző^Mű” hivatkozásában a `^` után a mű neve áll („Dr^Sm” = Driver: Notes on Samuel, „Bu^RS”, „Lag^Symm”,
+# „Brock^Syr. Gr.”): ez nem a szerző vagy a szövegtanú jele, szerzőcímet nem kaphat. A `^` a `_BDB_CSERE`-ben szóközzé
+# válik, ezért a jelölés a csere előtt fut (`kiejtes_menet`). Mérés: a teljes BDB-táblán 352 ilyen előfordulás.
+_MU_JEL = '^'
+# A „Ki” a magyar kérdőszó is („Ki a dicsőség királya?”, „Ki olyan, mint Isten?”), nem csak D. Kimhi jele: kérdőszó,
+# ha idézőjel után áll, kötőjel követi („Ki-”), a következő szó az/ez/hát/olyan/teszi, vagy ugyanabban a tagmondatban
+# (a következő „;” vagy „)” előtt, legfeljebb 60 karakteren belül) kérdőjel áll.
+_KI_KERDO = re.compile(r"-|\s+(?:az|ez|hát|olyan|teszi)\b|[^;)\]]{0,60}?\?")
+# A „Gr” ponttal („Gr.”) görög vagy grammatika rövidítés („Gr. σεῖστρον”, „Syr. Gr. § 76”), nem H. Graetz („Dy Che Gr”):
+# a ponttal írt alak nem jelölődik (téves szerzőcím rosszabb a hiányzónál). Ugyanígy a „Th.” (folyóirat- és névrész:
+# „ZWiss. Th.”, „Th. Nöldeke”, nem O. Thenius) és a „Syr.” (mű- és nyelvtancím: „Lex. Syr.”, „Brock^Syr. Gr.”,
+# „Syr. Dreschtafel”), kivéve, ha közvetlenül szövegtanú-jel előzi meg („ᵑ7 Syr.”: a szír fordítás). A teljes BDB-táblán
+# a 12 „Syr.”-ből 1, a 7 „Th.”-ból 0 jel (az Opus-újraellenőrzés lelete, F241-KI16-J1).
+_PONTTAL_NEM_JEL = ('Gr', 'Syr', 'Th')
+_SZOVEGTANU_ELOTTE = re.compile(r'(?:[ᵐᵑ]\d|\bAq|\bSymm|\bTheod)\.?[\s,;]*$')
+
+
+def _nem_jel(jel, szoveg, m):
+    """Igaz, ha a szójel-találat a szövegkörnyezete szerint nem a jelmagyarázat jele (l. fent)."""
+    if jel == 'Ki':
+        return szoveg[max(0, m.start() - 1):m.start()] == "'" or _KI_KERDO.match(szoveg, m.end()) is not None
+    if jel in _PONTTAL_NEM_JEL:
+        if szoveg[m.end():m.end() + 1] != '.':
+            return False
+        return not (jel == 'Syr' and _SZOVEGTANU_ELOTTE.search(szoveg[max(0, m.start() - 20):m.start()]))
+    return False
+
+
+@functools.lru_cache(maxsize=4)
+def _bdb_jel_mintak(kulcs):
+    """(szójel-minta, forrásjel zárójeles mintája, forrásjel-betű minta) a jelmagyarázatból; `kulcs`: ((jel, csoport,
+    olvasói alak), …). Csak a minta van gyorsítótárban: a feloldás (a `BdbJel`) hívásonként a mostani jelekből jön (a
+    `Forrasszoveg` egyenlősége a festett burkolót nem különbözteti meg). A lapgen más
+    szabálya által már kezelt jel kimarad: a héber rövidítés (`rovidites`) és az, amit a `_BDB_CSERE` kicserél. Olyan
+    jel, amelynek az olvasói alakja a jeltől eltér, és a `_BDB_CSERE` sem cseréli: BemenetHiba (a lap látható alakja
+    nem dönthető el találgatás nélkül)."""
+    szojel, forras = [], []
+    for jel, csoport, olvasoi in kulcs:
+        if csoport == bdb_jelek_be.FORRASJEL:
+            forras.append(jel)
+            continue
+        if _lapgen_cserelt(jel) or any(a <= c <= z for c in jel for a, z in _HEBER_BLOKKOK):
+            continue
+        if olvasoi and olvasoi != jel:
+            raise BemenetHiba('B84: a(z) %r jel olvasói alakja (%r) eltér a jeltől, és a lapgen `_BDB_CSERE`-je sem '
+                              'cseréli: a lap látható alakja nincs döntve' % (jel, olvasoi))
+        szojel.append(jel)
+    szojel.sort(key=len, reverse=True)
+    forras.sort(key=len, reverse=True)
+
+    def esc(lista):
+        return '|'.join(re.escape(x) for x in lista)
+    szojel_rx = (re.compile(r'(?<![%s%s])(%s)(?![%s])' % (_BDB_HATAR, re.escape(_MU_JEL), esc(szojel), _BDB_HATAR))
+                 if szojel else None)
+    if forras:
+        fj = esc(forras)
+        zarojel_rx = re.compile(r'\(((?:%s\s+)?(?:%s)(?:\s+(?:%s))*)\)' % (_FORRAS_SZOKOTO, fj, fj))
+        betu_rx = re.compile(r'(?<![\w])(%s)(?![\w])' % fj)
+    else:
+        zarojel_rx = betu_rx = None
+    return szojel_rx, zarojel_rx, betu_rx
+
+
+def bdb_jelek(bek, jelek):
+    """A BDB-szöveg jelmagyarázatbeli jelei (tudós, kiadás, szövegtanú; a forrásjelek zárójelben) a feloldásukkal
+    (abbr), az olvasó határ-szabályával. A már jelölt rövidítés (abbr) tartalma és a keret nem jelölődik, így a
+    meglévő jelölés nem duplázódik. A `^` utáni mű-jel és a kérdőszó „Ki”, ponttal a „Gr” nem jel (l. fent). A lánc utolsó
+    lépése a `_BDB_CSERE` (`digitalizalas_jelei`) előtt fut, hogy a „Szerző^Mű” `^` jele még látszódjék; a lapgen cserélte jelek
+    (ᵐ5, Kt …) kimaradnak. `jelek`: a B84 (`bdb_jelek.b84_bdb_jelek`)."""
+    jelek = tuple(jelek)
+    szojel_rx, zarojel_rx, betu_rx = _bdb_jel_mintak(tuple((j.jel, j.csoport, j.olvasoi) for j in jelek))
+    tabla = {j.jel: j for j in jelek}
+    talalatok = []
+    kezd = 0
+    for d in bek.darabok:
+        if isinstance(d, Jelolt):
+            for eltolas, szoveg in d.jeloletlen_idezetek():
+                alap = kezd + eltolas
+                if szojel_rx is not None:
+                    talalatok.extend((alap + m.start(), alap + m.end(), m.group(1)) for m in szojel_rx.finditer(szoveg)
+                                     if not _nem_jel(m.group(1), szoveg, m))
+                if zarojel_rx is not None:
+                    for z in zarojel_rx.finditer(szoveg):
+                        talalatok.extend((alap + z.start(1) + b.start(1), alap + z.start(1) + b.end(1), b.group(1))
+                                         for b in betu_rx.finditer(z.group(1)))
+        kezd += len(bek._t(d))
+    for k, v, jel in sorted(talalatok, reverse=True):
+        try:
+            bek.burkol(k, v, Jeloles(JelFajta.ABBR_NYIT, Feloldas(FeloldasFajta.BDB_JEL, tabla[jel].feloldas),
+                                     '<abbr title="%s">' % jel), ABBR_ZAR)
+        except JeloltHiba:
+            continue
 
 
 def nfc(s):

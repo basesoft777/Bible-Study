@@ -3,6 +3,9 @@
 A HAMART-lapon a héber 4.2 bájtra egyezik a referenciával (a regresszió méri); itt a szabályok állnak: a jelölés
 típusos darab, a forrásjavítás csak az idézet betűit cseréli, és jelölés vagy keret belsejébe egyik művelet sem nyúl.
 """
+import html
+import os
+import re
 import unittest
 
 import kozos  # noqa: F401  (a sys.path beállítása)
@@ -758,6 +761,185 @@ class SajatCimszoAlSzocikknek(unittest.TestCase):
     def test_eltero_massalhangzok_sajat_cimszo(self):
         from lapgen.bemenet import kartya_lap as KL
         self.assertTrue(KL.sajat_cimszo_kell('רָעָה', False, 'רַע'))
+
+
+class BdbJelekFeloldasa(unittest.TestCase):
+    """F241-KI16 (D7): a BDB-szövegben álló tudós-, kiadás- és szövegtanú-jelek feloldása ugyanabból a jelmagyarázatból
+    (`eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv`, B84), mint az olvasó-szerveren: a lap `<abbr class="rovidites"
+    title="feloldás">jel</abbr>` jelölést kap, az olvasó határ-szabályával; a forrásjelek csak zárójelben."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lapgen import bemenet
+        from lapgen.bemenet import bdb_jelek as BJ
+        cls.BJ = BJ
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.ny = bemenet.nyelv(cls.b)
+        cls.jelek = BJ.b84_bdb_jelek(cls.b)
+        cls.tabla = {}
+        ut = os.path.join(kozos.ESZKOZOK, 'olvaso_szerver', 'konfig', 'bdb_jelek.tsv')
+        with open(ut, encoding='utf-8') as f:
+            fej = None
+            for sor in f.read().split('\n'):
+                if not sor or sor.startswith('#'):
+                    continue
+                mezok = sor.split('\t')
+                if fej is None:
+                    fej = mezok
+                    continue
+                cls.tabla[mezok[0]] = dict(zip(fej, mezok))
+
+    def _abbr(self, jel):
+        return '<abbr class="rovidites" title="%s">%s</abbr>' % (html.escape(self.tabla[jel]['feloldas'], quote=True), jel)
+
+    def _lap(self, szoveg, szakszavak=False, ketszer=False):
+        from lapgen.megjelenites.md import kartya as md_kartya
+        from lapgen.megjelenites.md.iro import Lapiro
+        from lapgen.szamitas import kartya as kartya_sz
+        j = _jelolt(szoveg)
+        bek = K.Bekezdes([j])
+        if szakszavak:
+            K.szakszavak(bek)
+        K.bdb_jelek(bek, self.jelek)
+        if ketszer:
+            K.bdb_jelek(bek, self.jelek)
+        iro = Lapiro()
+        iro.sor(*md_kartya.darabok(self.ny, kartya_sz.darabok(self.b, j), lambda: None))
+        return iro.kesz()[0].szoveg
+
+    def test_a_tudos_jel_a_jelmagyarazat_feloldasaval(self):
+        a = self._abbr
+        self.assertEqual(self._lap('We Kl. Proph. 1'), a('We') + ' Kl. Proph. 1')
+        self.assertEqual(self._lap('vö. We; Co.'), 'vö. ' + a('We') + '; ' + a('Co') + '.')
+
+    def test_a_kiadas_jele_a_cimszonal(self):
+        self.assertEqual(self._lap('Jastr a címszónál'), self._abbr('Jastr') + ' a címszónál')
+
+    def test_a_szovegtanu_sor(self):
+        a = self._abbr
+        self.assertEqual(self._lap('< Septuaginta Dy Che Gr'),
+                         '< Septuaginta ' + a('Dy') + ' ' + a('Che') + ' ' + a('Gr'))
+
+    def test_a_hatar_a_magyar_de_es_a_szo_belseje_nem_jeloldik(self):
+        self.assertNotIn('De', self.tabla)
+        for szoveg in ('De a szó; Weiss, Wetstein, Driver, xChe, Dyck, Th2, Hebe, Wé', 'a De-vel, Thesz és Chee'):
+            with self.subTest(szoveg):
+                self.assertEqual(self._lap(szoveg), szoveg)
+        self.assertEqual(self._lap('Thes-szel'), self._abbr('Thes') + '-szel')
+
+    def test_a_forrasjel_csak_zarojelben_jeloldik(self):
+        a = self._abbr
+        self.assertEqual(
+            self._lap('a J és E szerint (J); (mind P); (mindkettő J E); P szerint'),
+            'a J és E szerint (' + a('J') + '); (mind ' + a('P') + '); (mindkettő ' + a('J') + ' ' + a('E') + '); P szerint')
+
+    def test_a_meglevo_jeloles_nem_duplazodik(self):
+        szoveg = 'status absolutus; constructus; (P; We) és (P) a J-ben, absolutus'
+        for ketszer in (False, True):
+            lap = self._lap(szoveg, szakszavak=True, ketszer=ketszer)
+            self.assertEqual(lap.count('<abbr'), lap.count('</abbr>'))
+            self.assertIsNone(re.search(r'<abbr[^>]*>[^<]*<abbr', lap), lap)
+            # a „status absolutus” egyszer, a P a zárójelben egyszer, a We egyszer jelölt
+            self.assertEqual(len(re.findall(r'>status absolutus</abbr>', lap)), 1, lap)
+            self.assertEqual(len(re.findall(r'>We</abbr>', lap)), 1, lap)
+            self.assertEqual(len(re.findall(r'>P</abbr>', lap)), 2, lap)
+
+    def test_amit_a_lapgen_mar_maga_felold_az_marad(self):
+        for szoveg in ('Kt Qr ᵐ5 ᵑ6', 'ketív keré Septuaginta'):
+            self.assertNotIn('<abbr', self._lap(szoveg))
+
+    def test_a_hianyzo_jelet_nem_talal_ki_a_lapgen(self):
+        for jel in ('Hu', 'Lo', 'Gu', 'Ri', 'Sam', 'De'):
+            self.assertNotIn(jel, self.tabla)
+        self.assertNotIn('<abbr', self._lap('Hu Lo Gu Ri Sam De'))
+
+    def test_az_attributum_escape_helyes(self):
+        self.assertEqual(self.BJ.attr_escape('A "B" & <C>'), 'A &quot;B&quot; &amp; &lt;C&gt;')
+        for jel in self.jelek:
+            self.assertEqual(jel.feloldas.ertek, html.escape(self.tabla[jel.jel]['feloldas'], quote=True))
+
+    def test_a_jegyzek_minden_jelet_hoz_az_olvaso_tablajabol(self):
+        self.assertEqual([j.jel for j in self.jelek], list(self.tabla))
+
+    def test_a_hatar_szabalya_azonos_az_olvasoeval(self):
+        with open(os.path.join(kozos.ESZKOZOK, 'olvaso_szerver', 'blokkok.py'), encoding='utf-8') as f:
+            m = re.search(r"^_HATAR = r'([^']*)'", f.read(), re.M)
+        self.assertEqual(K._BDB_HATAR, m.group(1))
+
+    def test_az_olvasoi_alak_a_lapgen_szovegevel_vagy_hiba(self):
+        from lapgen.bemenet.jegyzek import BemenetHiba
+        jel = self.BJ.BdbJel('Zz', self.b.forrasszoveg('B84', 'feloldas', 'valami', 'Zz'), 'szerző', 'ZZ')
+        with self.assertRaises(BemenetHiba):
+            K.bdb_jelek(K.Bekezdes([_jelolt('Zz')]), (jel,))
+        K.bdb_jelek(K.Bekezdes([_jelolt('Zz')]),
+                    (self.BJ.BdbJel('ᵐ5', self.b.forrasszoveg('B84', 'feloldas', 'LXX', 'ᵐ5'), 'szövegtanú', 'LXX'),))
+
+    def test_a_mu_jele_a_ket_utan_nem_szerzo(self):
+        """E3: „Szerző^Mű” — a `^` utáni jel művet jelöl (Dr^Sm = Driver: Notes on Samuel), nem szerzőt."""
+        a = self._abbr
+        self.assertEqual(self._lap('Dr^Sm 12; Bu^RS; Lag^Symm'), a('Dr') + '^Sm 12; ' + a('Bu') + '^RS; ' + a('Lag') + '^Symm')
+        self.assertEqual(self._lap('Hultsch^Gr. és Brock^Syr. Gr. § 76'), 'Hultsch^Gr. és Brock^Syr. Gr. § 76')
+        self.assertEqual(self._lap('Che^Ézs 23:1'), a('Che') + '^Ézs 23:1')
+
+    def test_a_mu_jele_a_csere_elott_latszik(self):
+        from lapgen.bemenet import kartya_lap as KL
+        from lapgen.szoveg import Strong
+        bek = K.Bekezdes([_jelolt('Dr^Sm 12 We')])
+        kartya = KL.Kartya(Strong('H0001'), KL.SZOTAR_BDB, (), (), (), (), (), (KL.AppElem('fej', bek),), ())
+        KL.kiejtes_menet([kartya], set(), None, self.jelek)
+        self.assertEqual(bek.szoveg(), '<abbr title="Dr">Dr</abbr> Sm 12 <abbr title="We">We</abbr>')
+
+    def test_a_ponttal_irt_alakok(self):
+        a = self._abbr
+        self.assertEqual(self._lap('Aq Symm. és Co, vö. Sm.; ᵑ7 Syr.; Hpt., Gr'),
+                         a('Aq') + ' ' + a('Symm') + '. és ' + a('Co') + ', vö. ' + a('Sm') + '.; ᵑ7 ' + a('Syr') + '.; '
+                         + a('Hpt') + '., ' + a('Gr'))
+        self.assertEqual(self._lap('a sistrum (Gr. σεῖστρον)'), 'a sistrum (Gr. σεῖστρον)')
+        # a „Th.” folyóirat- és névrész, a „Syr.” mű- és nyelvtancím, ha nem szövegtanú-jel előzi meg (F241-KI16-J1)
+        for szoveg in ('ZWiss. Th. xxx (1887)', 'für Th. Nöldeke (1906', 'Cast Lex. Syr.), vagy', 'Syr. Gr. § 280 M'):
+            with self.subTest(szoveg=szoveg):
+                self.assertNotIn('title="O. Thenius', self._lap(szoveg))
+                self.assertNotIn('title="szír', self._lap(szoveg))
+
+    def test_a_magyar_ki_kerdoszo_nem_kimhi(self):
+        """E2: a „Ki” kérdőszó a magyar szövegben („Ki a dicsőség királya?”), nem D. Kimhi."""
+        for szoveg in ('Zsolt 24:8 Ki a dicsőség királya ?', '(vagy: Ki Isten?) rajtam', "'Ki (emphaticus) hát a dicsőség",
+                       '(Ki olyan, mint Isten ? vö.', '(Ki az, ami Isten ? asszír', '2 Ki-, görög ἐκ', 'Ki teszi némává'):
+            with self.subTest(szoveg):
+                self.assertEqual(self._lap(szoveg), szoveg)
+        a = self._abbr
+        self.assertEqual(self._lap('AE Ki Thes; Ki szerint; vö. Ki a szónál'),
+                         a('AE') + ' ' + a('Ki') + ' ' + a('Thes') + '; ' + a('Ki') + ' szerint; vö. ' + a('Ki') + ' a szónál')
+
+    def test_a_szamaritanus_jel_nem_heber_karakter(self):
+        """E1: a ⅏ (U+214F) nincs a héber blokkokban: jelölendő."""
+        self.assertIn('⅏', self.tabla)
+        self.assertEqual(self._lap('⅏ 1Móz 4:8'), self._abbr('⅏') + ' 1Móz 4:8')
+
+    def test_a_feloldas_hivasonkent_a_mostani_jelekbol_jon(self):
+        """E4: a gyorsítótár csak a mintát tartja; két egyenlő értékű, de különböző jelsor (pl. festett Bemenet) saját
+        feloldás-objektumát kapja."""
+        from lapgen import bemenet
+        masik = self.BJ.b84_bdb_jelek(bemenet.Bemenet(kozos.GYOKER))
+        self.assertIsNot(masik, self.jelek)
+        self.assertEqual(masik, self.jelek)
+        for jelek in (self.jelek, masik, self.jelek):
+            bek = K.Bekezdes([_jelolt('We')])
+            K.bdb_jelek(bek, jelek)
+            hasznalt = bek.jeloltek()[0].jelolesek()[0].adat.cimszo
+            self.assertIs(hasznalt, next(j.feloldas for j in jelek if j.jel == 'We'))
+
+    def test_a_kiejtes_menet_csak_a_bdb_kartyat_jeloli(self):
+        from lapgen.bemenet import kartya_lap as KL
+        from lapgen.szoveg import Strong
+        sorok = {}
+        for szotar in (KL.SZOTAR_BDB, KL.SZOTAR_THAYER):
+            bek = K.Bekezdes([_jelolt('ᵐ5 We')])
+            sorok[szotar] = bek
+            kartya = KL.Kartya(Strong('H0001'), szotar, (), (), (), (), (), (KL.AppElem('fej', bek),), ())
+            KL.kiejtes_menet([kartya], set(), None, self.jelek)
+        self.assertEqual(sorok[KL.SZOTAR_BDB].szoveg(), 'Septuaginta <abbr title="We">We</abbr>')
+        self.assertEqual(sorok[KL.SZOTAR_THAYER].szoveg(), 'Septuaginta We')
 
 
 if __name__ == '__main__':
