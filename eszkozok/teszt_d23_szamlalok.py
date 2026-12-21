@@ -193,6 +193,32 @@ class D23SzamlalokTeszt(unittest.TestCase):
         sor = [s for s in ki.split('\n') if s.startswith('HELYSZAM-ESETSZAM-EGYEZES')][0]
         self.assertEqual(sor.split('\t')[2], '1')
 
+    def _helyszam_c_lap(self, mondatok):
+        lap = ['# lap', '### Áttekintés: a motívum szavai', '',
+               '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',
+               '| אֲדָמָה (adámá) | föld | — | 15 |', '| אָרַר (árar) | átkoz | — | 7 |', '',
+               '#### 4.5. Tömör jelentés, előfordulás', ''] + mondatok
+        _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), lap)
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
+                              '--ok', 'HELYSZAM-ESETSZAM-EGYEZES', '--reszlet'])
+        self.assertEqual(kod, 0)
+        sor = [s for s in ki.split('\n') if s.startswith('HELYSZAM-ESETSZAM-EGYEZES')][0]
+        return sor.split('\t')[2], ki
+
+    def test_helyszam_c_regi_alak_tovabbra_is_illeszt(self):
+        lap_db, _ = self._helyszam_c_lap(['Az אָרַר (árar) a motívum 6 ószövetségi versében áll; a görög fordításban x.'])
+        self.assertEqual(lap_db, '1')
+
+    def test_helyszam_c_hely_es_vers_alak_szameltero_talalat(self):
+        # F241-KU6-KIS-r: a „N helyén, M ószövetségi versében” alak (a ~/.pardes/motivumhiv_utana2 HAMART-lapjának
+        # 1888. sora szerint) N-je az Áttekintés „Helyek a motívumban” számával vetendő össze
+        lap_db, ki = self._helyszam_c_lap([
+            'Az אֲדָמָה (adámá) a motívum 14 helyén, 17 ószövetségi versében áll; a szónak a motívumban nincs '
+            'újszövetségi párja, ezért egyezés nem várható.',
+            'Az אָרַר (árar) a motívum 7 helyén, 9 ószövetségi versében áll; a görög fordításban x.'])
+        self.assertEqual(lap_db, '1')       # csak az adámá (14 ≠ 15); az árar 7 = 7, a versszám (9) nem helyszám
+        self.assertIn('אֲדָמָה', ki)
+
     def _minositett_lap(self, adama_db):
         lap = ['# lap', '## 4. Szavak', '',
                '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',
