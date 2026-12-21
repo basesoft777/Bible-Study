@@ -5,7 +5,9 @@
 kimenete és a `kesz` parancs. Ideiglenes gyökér és ideiglenes git-repó; hálózat, gh és VPS nem kell.
 
 A tesztfájl a MÉRCE: a megvalósítás nem módosíthatja. Osztályok és tesztek:
-  E45TTeszt        T1 átfedés (a KI10/KI11 valós esete), T2 kör, T3 üres ellenőrző/írható, T3b alapszabályok
+  E45TTeszt        T1 átfedés (a KI10/KI11 valós esete), T2 kör, T3 üres ellenőrző/írható, T3b alapszabályok,
+                   T3c modell_effort/indok/régi fejléc (a mérce bővítése új követelményre: a szerkesztő, 2026-12-21:
+                   „igen / ezzel teljes a terv”, F241 D53)
   KeszTeszt        T4 `kesz` KÉSZ, T5 `kesz` NEM
   SzabadTaskTeszt  T6 `szabad`: párhuzam-halmaz és task-szerződés
   ValtozatlanTeszt T7a task nélküli kimenet változatlan
