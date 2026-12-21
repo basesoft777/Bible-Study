@@ -381,7 +381,36 @@ class ThayerFa(unittest.TestCase):
         ('G1280', 'a görög Bibliában csak Lukácsnál'),
         ('G4771', 'olykor az ellentétes tagot elhagyják, de a szövegösszefüggésből…'),
         ('G4066', 'a lakosaira'),
+        # az 1. MiniMax-futás új nem-jelentései (2026-12-21): ezek sem léphetnek a helyükre
+        ('G1909', 'elsődleges jelentése'),
+        ('G1280', 'alaposan'),
+        ('G4771', 'stb., vos, stb'),
     )
+
+    def test_fej_glossza_valtozas_kapu(self):
+        """Változás-kapu a teljes táblán (a javítókör mércéjének pótlása, 2026-12-21; a kapitány D7-pontosítása: „a többi
+        csonkos glossza a változás-összevetésben 0 marad”): a javítás előtti kimenethez (`naplok/F241_KI16_1317_fej_elotte.tsv`)
+        képest változni csak az ELLENORI_VART / ELLENORI_TILTOTT Strongjain és ott szabad, ahol a régi glossza a független
+        kapun (`_nem_jelentes`) fennakad; minden más fej-sor glosszája bájtra azonos marad."""
+        import os
+        ut = os.path.join(kozos.GYOKER, 'naplok', 'F241_KI16_1317_fej_elotte.tsv')
+        regi = {}
+        with open(ut, encoding='utf-8-sig') as f:
+            for sor in f.read().split('\n'):
+                if sor and not sor.startswith('#'):
+                    c = sor.split('\t')
+                    regi[(c[0], int(c[1]))] = None if c[2] == '-' else c[2]
+        szabad = {s for s, _v in self.ELLENORI_VART} | {s for s, _v in self.ELLENORI_TILTOTT}
+        elter = []
+        for (strong, i), rg in sorted(regi.items()):
+            if strong in szabad or self._nem_jelentes(rg):
+                continue
+            fej = self.g.thayer_fa(strong, self.forditasok)[0][i]['fej']
+            uj = szotari_glossza.thayer_fej_glossza(fej[2])
+            if uj != rg:
+                elter.append('%s: %r -> %r' % (strong, rg, uj))
+        self.assertGreater(len(regi), 5000)
+        self.assertEqual(elter, [], '%d tiltott változás:\n%s' % (len(elter), '\n'.join(elter[:60])))
 
     def test_fej_glossza_ellenori_leletek(self):
         for strong, vart in self.ELLENORI_VART:
