@@ -73,7 +73,7 @@ VIZSGALISTA = 'naplok/KI16_meres/ki15_leletek.tsv'
 DONTESEK = 'DONTESEK.md'
 DONTES_UJ_MAPPA = 'dontesek/uj'
 
-KIJARAT = ('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej négy lapjának mappája> --fej HEAD, '
+KIJARAT = ('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej négy lapjának mappája, benne a `FEJ` fájl: a generálás commitja> --fej HEAD, '
            'majd a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja')
 
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
@@ -212,6 +212,19 @@ def lap_ut(gyoker, lap):
         p = os.path.join(gyoker, *al, '%s_TUDOMANYOS.md' % lap)
         if os.path.isfile(p):
             return p
+    return None
+
+
+def lap_fej_hibaja(gyoker, fej_hash):
+    """None, ha a lapok mappájában a `FEJ` fájl (40 jegyű hash, a generálás commitja) a mért fejet nevezi meg; különben a hiba szövege.
+    Ez nem hamisításbiztos (a `kesz` a kapitány gépén újraszámol sha256-tal), de a régi lap új fejhez rendelését kizárja (külső bírálat, #1354)."""
+    p = os.path.join(gyoker, 'FEJ')
+    if not os.path.isfile(p):
+        return 'a lapok mappájában nincs `FEJ` fájl (a lapok generálásának commitja): a lapok származása nem igazolt (%s)' % gyoker
+    with open(p, encoding='utf-8') as f:
+        v = f.read().strip()
+    if v != fej_hash:
+        return 'a lapok `FEJ` fájlja (%s) nem a mért fej (%s): a lapok más commitból generálódtak' % (v[:12] or '-', fej_hash[:12])
     return None
 
 
@@ -824,6 +837,11 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
 
     # a lapon újraszámolt szám és sha256 (`--elonezet-gyoker`, a `kesz` a kapitány gépén)
     if elonezet:
+        _tfejek = {d['fej'] for (_, d) in sorok.values()}
+        if len(_tfejek) == 1:
+            _h = lap_fej_hibaja(elonezet, next(iter(_tfejek)))
+            if _h:
+                b('F2', TABLA, 0, _h)
         modulok, hianyok = mero_betolt(mero_konyvtar)
         for nev, u in hianyok:
             b('F2', MERO_MAPPA + nev + '.py', 0, 'a számláló %s: a lapon nem számolható újra' % u)
@@ -874,6 +892,9 @@ def meres(root, gyoker, fej='HEAD', mero_konyvtar=None, ts=None):
     modulok, hianyok = mero_betolt(mero_konyvtar)
     if hianyok:
         raise ValueError('a mérő nem teljes: ' + '; '.join('%s: %s' % h for h in hianyok))
+    hiba = lap_fej_hibaja(gyoker, fej_hash)
+    if hiba:
+        raise ValueError(hiba)
     talalat, shak = [], {}
     for lap in LAPOK:
         p = lap_ut(gyoker, lap)

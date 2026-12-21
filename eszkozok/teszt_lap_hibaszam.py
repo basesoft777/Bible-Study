@@ -104,8 +104,14 @@ class Repo:
         for l in LH.LAPOK:
             self.lap(l, hibak.get(l, ()))
 
+    def fej_ir(self, hash_=None):
+        """A lapok mappájába a `FEJ` fájl: a generálás commitja (alap: a repó mai HEAD-je)."""
+        with open(os.path.join(self.lapok, 'FEJ'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write((hash_ or self.git('rev-parse', 'HEAD').strip()) + '\n')
+
     def mer(self, hibak=None, uzenet='mérés'):
         self.lapok_ir(hibak)
+        self.fej_ir()
         LH.meres(self.dir, self.lapok, 'HEAD', mero_konyvtar=self.mero, ts=TS)
         return self.commit(uzenet)
 
@@ -371,12 +377,39 @@ class T7Sema(Alap):
         self.r.commit('hiányzó pár')
         self.assertIn('F7', feltetelek(self.r.kapu()[0]))
 
-    def test_bukik_rossz_sha_es_ismeretlen_ok(self):
+    def test_bukik_ismeretlen_ok(self):
         self.r.mer(ALAP_HIBAK)
         t = self.r.olvas(LH.TABLA).replace('PROZA-TENY\tANTROP-001', 'PROZA-X\tANTROP-001')
         self.r.ir(LH.TABLA, t)
         self.r.commit('ismeretlen ok')
         self.assertIn('F7', feltetelek(self.r.kapu()[0]))
+
+    def test_bukik_rossz_lap_sha(self):
+        """A tábla `lap_sha256` mezőjét rontjuk (nem az ok-azonosítót): a lapon újraszámolva F2."""
+        self.r.mer(ALAP_HIBAK)
+        t = self.r.olvas(LH.TABLA)
+        sha = [l.split('\t')[4] for l in t.split('\n') if l.startswith('KI-ATLAG\tHAMART-001\t')][0]
+        self.assertEqual(len(sha), 64)
+        self.r.ir(LH.TABLA, t.replace(sha, '0' * 64))
+        self.r.commit('rossz sha')
+        self.assertIn('F2', feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]))
+
+    def test_meres_fej_nelkul_es_rossz_fejjel_megall(self):
+        """A régi lap nem rendelhető új fejhez: a `FEJ` fájl hiánya vagy más commitja a `--meres`-t megállítja."""
+        self.r.lapok_ir(ALAP_HIBAK)
+        with self.assertRaises(ValueError):
+            LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+        self.r.fej_ir('a' * 40)
+        with self.assertRaises(ValueError) as c:
+            LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+        self.assertIn('FEJ', str(c.exception))
+        self.r.fej_ir()
+        LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)   # a jó fej átmegy
+
+    def test_kapu_rossz_fej_f2(self):
+        self.r.mer(ALAP_HIBAK)
+        self.r.fej_ir('b' * 40)
+        self.assertIn('F2', feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]))
 
     def test_bukik_kivetel_sema(self):
         self.r.mer(ALAP_HIBAK)
@@ -901,10 +934,31 @@ class SzabalyBekotes(unittest.TestCase):
             valt = ['adat/be.tsv', LH.TABLA]
             t = SZ.e56_lap_hibaszam(valt, alap, r.git('rev-parse', 'HEAD').strip(), 'pull_request', root=r.dir)
             self.assertTrue(any('[F3 ' in x.reszlet for x in t), [x.reszlet for x in t])
-            self.assertFalse(any('[F3 ' in x.reszlet for x in SZ.e56_lap_hibaszam(valt, root=r.dir)))   # az elavult origin/main nem látja
+            # megadott, de fel nem oldható alap: BUKÁS (nincs csendes tartalék az elavult helyi origin/main-re)
+            f = SZ.e56_lap_hibaszam(valt, 'nincs-ilyen-ref', r.git('rev-parse', 'HEAD').strip(), 'pull_request', root=r.dir)
+            self.assertTrue(f and all(x.szint == 'HIBA' and '[F3 ' in x.reszlet for x in f), [x.reszlet for x in f])
             self.assertEqual(SZ.e56_lap_hibaszam(valt, alap, 'HEAD', 'push', root=r.dir), [])
         finally:
             r.torol()
+
+    def test_e56_hiba_a_futtat_kilepesi_kodjaban(self):
+        """A `futtat.py` jelentése: az E56 HIBA-szintű találata `hiba_van` (a `main` ebből ad 1-es kilépést; a CI ezen bukik)."""
+        ell = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ellenorzes')
+        sys.path.insert(0, ell)
+        import futtat as FU
+        import szabalyok as SZ
+        eredeti = SZ.e56_lap_hibaszam
+        SZ.e56_lap_hibaszam = lambda *a, **k: [SZ.Talalat('E56', SZ.SZINT['E56'], LH.TABLA, 0, '[F1 próba] szándékos')]
+        try:
+            eredmeny = FU.fut(['docs.md'], False, None, None, '', '', 'pull_request')
+        finally:
+            SZ.e56_lap_hibaszam = eredeti
+        self.assertEqual([t.szint for t in eredmeny['E56']], ['HIBA'])
+        szoveg, hiba_van = FU.jelentes_szoveg(eredmeny, False)
+        self.assertTrue(hiba_van)
+        self.assertIn('E56 (HIBA: 1)', szoveg)
+        with open(os.path.join(ell, 'futtat.py'), encoding='utf-8') as f:
+            self.assertIn('return 1 if hiba_van else 0', f.read())
 
     def test_e56_bekotve(self):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ellenorzes'))
