@@ -38,3 +38,20 @@ A KI16.1–KI16.5 munkája a main-en van (#1351–#1354, #1359, #1360, #1363). A
 ## Függő
 - Takarítás (worktree-k, sessionök): csak a szerkesztő igenjére.
 - KU-tételek ebben a PR-ban: a `lanc_pont` `forras` értéke; az E56 kijárata hibás alap-táblánál (E7, KU6).
+
+## Független ellenőrzés — 1. ellenőrzés (#1366, fuggetlen-ellenor, sonnet, kockázat: adat-minta)
+
+RENDBEN
+
+PR #1366, base e725f3c92 (merge-base) .. origin/claude/f241-kapitany-kesz-ki16. Szint: könnyített, kockázat: adat-minta. A kódot nem érinti a diff, ezért code-review nem futott. A kért modell sonnet (adat-minta), a session Sonnet 5.5.
+
+1. OK. `git diff --word-diff=porcelain --word-diff-regex='[^\t]+' -U0` szerint a táblában csak az `allapot`, a `hivatkozas` és az `irhato` mező változott. KI16.1–KI16.3: allapot és hivatkozas. KI16.4: allapot, hivatkozas és irhato. KI16.5: csak irhato. KI16.6: csak irhato. Sor nem jött létre és nem szűnt meg (numstat 6/6 a táblában). A diff többi fájlja három napló (`naplok/F241_KI16...`, `F241_kapitany_atado...`, `KULSO_CODEX_KI16-4-kapu...`).
+2. OK. `git log -1 --format='%h %p | %s'` az öt commitra mind "Merge pull request" üzenetet mutat. c476bf4bb a #1351, 792480462 a #1352, 688bd8e9d a #1353, 9dfd38141 a #1354, e725f3c92 a #1359. Az `--alap <merge>^1` egyezik az első szülővel (pl. c476bf4bb^1 = 928af158e).
+3. OK.
+   - KI16.4: a pótolt útvonalak `eszkozok/ellenorzes/futtat.py`, `adat/lap_hibaszam.tsv` és `naplok/F241_KI16_jelentes.md`. Mind létezik a main-en (`git ls-tree`). A `git diff --name-only 9dfd38141^1 9dfd38141` listájában benne van a futtat.py és a lap_hibaszam.tsv. A jelentés az e725f3c92^1..e725f3c92 listában van.
+   - KI16.5: a pótolt útvonalak `eszkozok/ki16_szamlalo/`, `naplok/F241_KI16_jelentes.md`, `naplok/K54_meres/` és `naplok/f241_ki16_mero_atado2_2026-12-21.md`. Mind léteznek a main-en (6, 1, 65 és 1 fájl).
+   - KI16.6: a pótolt `adat/olvasoi_nevtabla.tsv` létezik.
+   - A KI16.5 sor nyitott maradt, ezért a KI16.5 pótlása nem KÉSZ-sorhoz kötött, csak az `irhato`-t bővíti.
+4. OK. Az `eszkozok/ellenorzes/futtat.py --valtozott adat/terv_taskok.tsv` a `D:/Claude/scratch-wt-ellenor1366` munkafában az E45-re 0 találatot adott. Az E46–E56 is 0 találatú. Csak FIGYELMEZTETÉS-ek jelentek meg az `adat/szamlalo_meresek.tsv` soraira (a `terv_taskok.tsv`-nek nem része), hiba nem. A munkafát `git worktree remove --force` eltávolította.
+
+Kötelező lista: kiszűrt vagy törölt sor nincs. Táblasor-Δ: `adat/terv_taskok.tsv` 0 (6 sor mindkét oldalon), más adat- vagy konkordancia-tábla nem változott, a küszöb (10) nem teljesül. A ⛔ pontok nem érintettek.
