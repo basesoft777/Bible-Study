@@ -6,7 +6,9 @@ teszt_kontextus_figyelo.py -- a kontextus-kapu (eszkozok/kontextus_figyelo.py) k
 Minden sessionben, a kapitányban is: 250 ezernél nincs jelzés, 300 ezer az egyetlen küszöb (egy figyelmeztetés; a szerkesztő,
 2026-12-20, D45: „Igen, 300 ezer lépéshatáron”). Egy küszöbnél egyszer szól.
 A küszöb a PARDES_CSERE_KUSZOB környezeti változóval felülírható; hibás vagy nem pozitív értéknél az alap marad.
-A jelzés mindkét szerepnek szól (D42, D45): gazda a tervlépés végén átadót ír, orkesztrátor átadót ír és a szerkesztő szavára cserél. Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
+A jelzés mindkét szerepnek szól (D42, D45, F241-D53): az 1 milliós ablakú gazda a tervlépés végén átadót ír (halasztás 850 ezerig,
+ha nincs készenléti utód és a kapitány sem tud indítani), a 400 ezres ablakú gazda azonnal; a kapitány/orkesztrátor („Kapitány …”
+cím is) átadót ír és a szerkesztő szavára cserél, 850-es jelzést nem kap. Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
 jól működött egy auto compactal nem kellene tudást vesziteni”): 1 milliós és 400 ezres ablakon is 290/310 ezer a
 KONTEXTUS-300 határa (a 400 ezres ablak 80%-a 320 ezer, tömörítés 368 ezernél); 200 ezres ablakon 160 ezer = 80%; ismeretlen modell → a tábla
 alapértéke; 1 milliós ablakon 850 ezernél kemény jelzés (KONTEXTUS-850); azonos hook-bemenetre csak az első hívás ír
@@ -108,7 +110,7 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.ablak_kuszob(400000), (300000, 368000))
             self.assertEqual(kf.ablak_kuszob(200000, 'claude-sonnet-5'), (160000, 184000))  # D45: kis ablaknál a 80% köt
             self.assertEqual(kf.ablak_kuszob(400000, 'claude-opus-5-5'), (300000, 368000))  # F296: a 0,97 csak az 1 milliós ablakra  # ismeretlen modell: 0,92
-            vart = ('KONTEXTUS-300: 310 ezer / 400 ezer. ' + kf.GAZDA_RESZ + ' ' + kf.ORK_RESZ)
+            vart = ('KONTEXTUS-300: 310 ezer / 400 ezer. ' + kf.GAZDA_AZONNAL % 368 + ' ' + kf.ORK_RESZ)
             self._sorozat(d, 'teszt-400-%d' % os.getpid(), 'claude-sonnet-5',
                           ((290000, None), (310000, vart), (360000, None)))
             self.assertNotIn('KONTEXTUS-320', kf.uzenet(310000, 300000, 400000))
@@ -154,6 +156,7 @@ class KuszobTeszt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             for cim, van, nincs in (
                     ('Orkesztrátor · indult 2026-12-13 10:42 · teszt', kf.ORK_RESZ, kf.GAZDA_RESZ),
+                    ('Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)', kf.ORK_RESZ, kf.GAZDA_RESZ),
                     ('F296 · indult 2026-12-13 11:00 · gazda', kf.GAZDA_RESZ, kf.ORK_RESZ),
                     (None, kf.ORK_RESZ, None)):
                 sid = 'teszt-szerep-%d-%s' % (os.getpid(), 'n' if cim is None else cim[:3].encode('utf-8').hex())
@@ -173,6 +176,9 @@ class KuszobTeszt(unittest.TestCase):
                     except OSError:
                         pass
             self.assertEqual(kf.cim_szerep('orkesztrátor: régi alak'), 'orkesztrator')
+            self.assertEqual(kf.cim_szerep('Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'), 'orkesztrator')
+            self.assertEqual(kf.cim_szerep('kapitany · ékezet nélkül'), 'orkesztrator')
+            self.assertEqual(kf.cim_szerep('F241-D53 gazda · a kapitány kérésére'), 'gazda')
             self.assertEqual(kf.cim_szerep('Integrátor · F241-D20 beolvasztások'), 'orkesztrator')  # a session_cim_or előtti cím
             self.assertEqual(kf.cim_szerep('F296 gazda, integrátor-kérdés'), 'gazda')
             self.assertIsNone(kf.cim_szerep(''))
@@ -197,7 +203,6 @@ class KuszobTeszt(unittest.TestCase):
         """F241: 1 milliós ablakon ismeretlen/hiányzó modellnévvel is a mért 0,97 (970 ezer), nem a 0,92 (920 ezer); 400 ezren 0,92."""
         for m in (None, 'opus', 'ismeretlen-modell'):
             self.assertEqual(kf.ablak_kuszob(1000000, m)[1], 970000, m)
-            self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', m))
         self.assertEqual(kf.ablak_kuszob(400000, None)[1], 368000)
 
     def test_1m_arany_minden_modellre(self):
@@ -215,16 +220,52 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.kuszob_szint(850000, 1000000, 'claude-opus-5-5'), 850000)
             self.assertEqual(kf.kuszob_szint(900000, 400000, 'claude-sonnet-5'), 300000)
             elso = kf.uzenet(310000, 300000, 1000000, 'gazda', 'claude-opus-5-5')
-            self.assertIn('ha az utód nem indítható'.capitalize(), elso)
+            self.assertIn('Ha nincs készenléti utód, és a kapitány sem tud indítani', elso)
             self.assertIn('legfeljebb 850 ezerig', elso)
-            self.assertNotIn('850 ezerig', kf.uzenet(310000, 300000, 400000, 'gazda', 'claude-sonnet-5'))
+            self.assertNotIn('nincs jelen', elso)
+            kicsi = kf.uzenet(310000, 300000, 400000, 'gazda', 'claude-sonnet-5')
+            self.assertNotIn('850', kicsi)
+            self.assertIn('azonnal', kicsi)
+            self.assertIn('új lépést nem kezdesz', kicsi)
             kemeny = kf.uzenet(860000, 850000, 1000000, 'gazda', 'claude-opus-5-5')
             self.assertEqual(kemeny, 'KONTEXTUS-850: 860 ezer / 1000 ezer. Gazda: állj meg a lépés végén; a handoff legyen '
-                                     'kész, szólj az orkesztrátornak.')
-            self.assertIn('tömörítés kb. 970 ezernél', kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
+                                     'kész, szólj a kapitánynak.')
+            # a kapitánynak nincs 850-es jelzés, és a 300-as üzenete sem említ 850-et (F241-D53)
+            self.assertIsNone(kf.uzenet(860000, 850000, 1000000, 'orkesztrator', 'claude-opus-5-5'))
+            kap = kf.uzenet(310000, 300000, 1000000, 'orkesztrator', 'claude-opus-5-5')
+            self.assertNotIn('850', kap)
+            self.assertIn('a csere oka a költség', kap)
             self._sorozat(d, 'teszt-850-%d' % os.getpid(), 'claude-opus-5-5',
                           ((310000, 'legfeljebb 850 ezerig'), (700000, None), (849000, None),
                            (851000, 'KONTEXTUS-850: 851 ezer'), (900000, None)))
+
+    def test_kapitany_850_folott_eloszor(self):
+        """F241-D53: ha a kapitány első mért értéke 850 ezer fölött van (hook-kiesés, ugrás), a 300-as átadó-üzenetet kapja,
+        850-es jelzést soha."""
+        os.environ[kf.ABLAK_VALTOZO] = '1M'
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                sid = 'teszt-kap850-%d' % os.getpid()
+                cim = 'Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'
+                try:
+                    for tokenek, vart in ((900000, 'KONTEXTUS-300: 900 ezer'), (950000, None)):
+                        self._esemeny += 1
+                        ki = kf.futtat({'transcript_path': atirat(d, tokenek, 'claude-opus-5-5', cim), 'session_id': sid,
+                                        'cwd': d, 'tool_use_id': 'toolu_%d' % self._esemeny})
+                        if vart is None:
+                            self.assertIsNone(ki, tokenek)
+                        else:
+                            ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
+                            self.assertIn(vart, ctx)
+                            self.assertIn(kf.ORK_RESZ, ctx)
+                            self.assertNotIn('850', ctx)
+                finally:
+                    try:
+                        os.remove(kf.allapot_fajl(sid))
+                    except OSError:
+                        pass
+        finally:
+            os.environ.pop(kf.ABLAK_VALTOZO, None)
 
     def test_kettos_futas_idempotens(self):
         """Ugyanarra a hook-bemenetre (projekt- és felhasználói hook) csak az első hívás ír; más esemény újra jelezhet."""
@@ -289,9 +330,10 @@ class KuszobTeszt(unittest.TestCase):
         """Ablak nélkül 300 ezer az egyetlen küszöb; az üzenet mindkét szerepnek szól (gazda: a tervlépés végén átadó; orkesztrátor: átadó, csere a szerkesztő szavára)."""
         u = kf.uzenet(310000, 300000)
         self.assertEqual(u, 'KONTEXTUS-300: 310 ezer. Gazda: fejezd be a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), '
-                            'utána írd meg az átadót a repóba (`/csere`), és szólj az orkesztrátornak; lépés közepén nem cserélsz. '
-                            'Orkesztrátor: írj átadót a repóba (csak a tervtáblában nem álló élő ügyek); a cserét a szerkesztő '
-                            'szavára hajtod végre.')
+                            'utána írd meg az átadót a repóba (`/csere`), és szólj a kapitánynak; lépés közepén nem cserélsz. '
+                            'Kapitány/orkesztrátor: írj átadót a repóba (csak a tervtáblában nem álló élő ügyek); a cserét a '
+                            'szerkesztő szavára hajtod végre; a csere oka a költség (minden forduló a teljes kontextust olvassa), '
+                            'kemény határ nincs.')
         self.assertTrue(kf.uzenet(310000, 300000, 1000000).startswith('KONTEXTUS-300: 310 ezer / 1000 ezer. Gazda:'))
         self.assertEqual(kf.kuszob_szint(299999), 0)
         self.assertEqual(kf.kuszob_szint(300000), 300000)
@@ -303,7 +345,7 @@ class KuszobTeszt(unittest.TestCase):
             sid = 'teszt-egy-%d' % os.getpid()
             try:
                 for tokenek, vart in ((100000, None), (200000, None), (299000, None),
-                                      (310000, 'Orkesztrátor: írj átadót'), (360000, None),
+                                      (310000, 'Kapitány/orkesztrátor: írj átadót'), (360000, None),
                                       (900000, 'KONTEXTUS-850'), (950000, None)):
                     self._esemeny += 1
                     ki = kf.futtat({'transcript_path': atirat(d, tokenek), 'session_id': sid, 'cwd': d,

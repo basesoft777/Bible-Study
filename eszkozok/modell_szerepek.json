@@ -4,7 +4,7 @@
   "szerepek": [
     {"szerep": "kódoló / mérő / végrehajtó (kész tervből)", "kulcsszavak": ["kódoló", "kodolo", "mérő", "mero", "végrehajtó", "vegrehajto"], "elfogadott": ["sonnet", "opus"], "ajanlott": ["sonnet"], "ablak": "200k", "effort_min": null},
     {"szerep": "független ellenőr / állítás-ellenőr", "kulcsszavak": ["ellenőr", "ellenor", "ellenőrzés", "ellenorzes", "ellenőrző", "ellenorzo"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "200k", "effort_min": null},
-    {"szerep": "orkesztrátor", "kulcsszavak": ["orkesztrátor", "orkesztrator", "integrátor", "integrator"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "1M", "effort_min": "medium"},
+    {"szerep": "orkesztrátor", "kulcsszavak": ["kapitány", "kapitany", "orkesztrátor", "orkesztrator", "integrátor", "integrator"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "1M", "effort_min": "medium"},
     {"szerep": "gazda / generátor-gazda / utód", "kulcsszavak": ["generátor-gazda", "generator-gazda", "gazda", "utód", "utod"], "elfogadott": ["opus"], "ajanlott": ["opus"], "ablak": "1M", "effort_min": null}
   ]
 }
