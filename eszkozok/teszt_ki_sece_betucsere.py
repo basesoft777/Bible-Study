@@ -122,6 +122,36 @@ class SzintetikusTeszt(unittest.TestCase):
                   itelet=[('G0007', 'עָלָה', FS.massalhangzo('אָלָה'), 'nem_hiba')])
         self.assertEqual(self._kodok(), ['NEM_HIBA'])
 
+    # T7: több egybetűs Macula-szomszéd (a #1330 1. ellenőrzésének 1. lelete; a kapitány (i) hatókör-döntése,
+    # 2026-12-20): csak a BETUPAR-ág néz tovább a következő szomszédra (a `sorted` rendjében); az S1, VALTOZAT,
+    # NEM_HIBA, NYITOTT és a hiba (None) döntés az első ilyen szomszédon megáll. Elemenként egy jelölt.
+    def _tobb(self, g, sece, maculak):
+        sorok = ['lemma\tstrong\tgorog_lxx\tgorog_strong'] + ['%s\tH0001\tx\t%s' % (m, g) for m in maculak]
+        _ir(os.path.join(self.gy, 'konkordancia', 'Macula_heber_Proba.tsv'), '\n'.join(sorok) + '\n')
+        _ir(os.path.join(self.gy, 'konkordancia', 'SECE_G_teljes.tsv'),
+            'Strong_padded\tStrong_eredeti\tTeljes_szocikk\n%s\t%s\tx Hebrew: %s Derivation: y\n' % (g, g, sece))
+
+    def test_t7_betupar_utan_engedett_szomszed(self):
+        # עשה (ט/ש: BETUPAR) áll elöl, utána עתה (ט/ת: engedett): a jelölt hiba, a második szomszéddal
+        self._tobb('G0008', 'עָטָה', ['עָשָׂה', 'עָתָה'])
+        self.assertEqual(FS.sece_betucsere_jeloltek(self.gy), [('G0008: עָטָה ~ עתה', None)])
+        self.assertEqual(FS.ok_sece_heber_betucsere(self.gy), ['G0008: עָטָה ~ עתה'])
+
+    def test_t7_minden_szomszed_betupar(self):
+        # דלה és דשה is kizárt pár: egyetlen BETUPAR-jelölt, nem kettő
+        self._tobb('G0009', 'דָּמָה', ['דָּלָה', 'דָּשָׁה'])
+        self.assertEqual(self._kodok(), ['BETUPAR'])
+
+    def test_t7_betupar_utan_s1(self):
+        # סָלַח: צלח (ס/צ) BETUPAR, a következő שלח a SECE-lista eleme: S1 (nem hiba)
+        self._tobb('G0010', 'סָלַח, שָׁלַח', ['צָלַח', 'שָׁלַח'])
+        self.assertEqual(self._kodok(), ['S1'])
+
+    def test_t7_s1_megall(self):
+        # az első szomszéd (נגש) S1: a döntés ott megáll, a későbbi engedett נטש nem hoz hibát
+        self._tobb('G0011', 'נָתַשׁ, נָגַשׁ', ['נָגַשׁ', 'נָטַשׁ'])
+        self.assertEqual(self._kodok(), ['S1'])
+
 
 VART_NYITOTT = [
     'G0101: מוּת ~ מוט',
@@ -177,8 +207,19 @@ class ElloAdatTeszt(unittest.TestCase):
         nyitott = sorted(j for j, ok in self.jeloltek if ok == 'NYITOTT')
         self.assertEqual(nyitott, sorted(VART_NYITOTT))
 
-    def test_t6_hiba_nulla(self):
-        self.assertEqual([j for j, ok in self.jeloltek if ok is None], [])
+    def test_t6_hiba_csak_g3568(self):
+        # az (i) hatókör egyetlen új hibája (a T7 élő párja): a SECE עָטָה, a helyes alak עתה (a 171-es ítélet:
+        # VALÓDI). A G0851 סָלַח és a G0996 אָזַר továbbnézve S1 (a שָׁלַח, ill. עֵזֶר a SECE-lista eleme).
+        # A várt kulcs a függvény nyers alakja (kódpontokkal), nem NFC.
+        self.assertEqual([j for j, ok in self.jeloltek if ok is None],
+                         ['G3568: \u05e2\u05b8\u05d8\u05b8\u05d4 ~ \u05e2\u05ea\u05d4'])
+
+    def test_t6_tovabbnezes_s1(self):
+        kod = {j.rsplit(' ~ ', 1)[0]: (j, ok) for j, ok in self.jeloltek}
+        self.assertEqual(kod['G0851: \u05e1\u05b8\u05dc\u05b7\u05d7'],
+                         ('G0851: \u05e1\u05b8\u05dc\u05b7\u05d7 ~ \u05e9\u05dc\u05d7', 'S1'))
+        self.assertEqual(kod['G0996: \u05d0\u05b8\u05d6\u05b7\u05e8'],
+                         ('G0996: \u05d0\u05b8\u05d6\u05b7\u05e8 ~ \u05e2\u05d6\u05e8', 'S1'))
 
     def test_t6_kizart_betupar(self):
         # a régi 171 nyitottból 133 kizárt pár: legalább ennyi BETUPAR
