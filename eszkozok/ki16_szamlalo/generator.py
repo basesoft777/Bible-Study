@@ -80,12 +80,18 @@ LXX-TOKEN (`lapgen/szamitas/lxx.py:203`)
   Jóel 2:32 `קֹרֵֽא (kóré)` a formula `יִקְרָ֛א (jikrá)` helyett.
   Minta: a tábla sorának héber tokenjét összeveti ugyanannak az igehelynek a 3. szakasz igehely-táblájában
   („| [<vers>](#ige-…) | <szöveg> — <HÉBER (átírás)>; … |”) szereplő héber tokenjeivel (mássalhangzó-váz); találat, ha
-  egyikkel sem egyezik ÉS valamelyikkel ugyanaz a gyök (a törzsalakjuk egyezik: legfeljebb 3 előtagbetű (ו ה ב כ ל מ ש י
-  א ת נ) lehántva, legalább 3 betű marad; a törzsben a ו/י magánhangzó-betű nélküli alak is törzsalak: ארור ~ ארר).
-  Más gyökű szó ugyanabban a versben (HAMART: אֲרוּרָה az igehely-táblában álló הָֽאֲדָמָה mellett; אָדָם ~ הָאֲדָמָה) nem találat.
-  Álnegatív kockázat (gyenge gyökök): ha a két token törzsalakja a lapból nem egyeztethető (III-ה: עָשָׂה ~ וַיַּעַשׂ;
-  I-נ: נָתַן ~ וַיִּתֵּן; üreges: שׂוּם ~ וַיָּשֶׂם), a számláló nem lát találatot; a lap nem ad lemma-oszlopot a tokenhez,
-  a számláló pedig tiszta függvény (nincs adat-/fájlolvasás), ezért a gyök-azonosítás betű-alapú.
+  egyikkel sem egyezik ÉS valamelyikkel ugyanaz a gyök. „Ugyanaz a gyök” (betű-alapú, a lap nem ad a tokenhez lemmát,
+  a számláló tiszta függvény): a nyers vázak (a végleges ם ך ן megtartva) törzsei egyeznek: legfeljebb 3 névelő/elöljáró-
+  előtag (ו ה ב כ ל מ) lehántva, utána legfeljebb egy végződés (ה ת תי תם נו ך ו ים ות ין ם) lehántva, a törzs legalább 3
+  betű; a törzsben a ו/י magánhangzó-betű nélküli alak is törzs (ארור ~ ארורה ~ ארר; קרא ~ קראתי). A tökéletlen ige
+  előtagját (י ת א נ) csak akkor hántja le, ha a hosszabb token így (a névelő/elöljáró lehántása után) 4+ betű és a
+  lehántott törzs egyezik a másik, rövidebb és előtag nélküli token törzsével (קרא ~ יקרא ~ ויקרא).
+  Más gyökű szó ugyanabban a versben nem találat (HAMART: אֲרוּרָה az igehely-táblában álló הָֽאֲדָמָה mellett; אדם ~ האדמה,
+  mert a ם végleges, az אדמ-é nem; השמים ~ מים, mert a ש nem előtag). Kivétel: véletlen egybeesés lehetséges, ha két
+  különböző szó törzse a lehántás után betűre azonos (pl. az ה végződés lehántása); a valódi lapokon ez nem fordult elő.
+  Álnegatív kockázat (gyenge gyökök): III-ה: עָשָׂה ~ וַיַּעַשׂ; I-נ: נָתַן ~ וַיִּתֵּן; üreges: שׂוּם ~ וַיָּשֶׂם (a törzsek
+  nem egyeznek: a lehántás nem állítja vissza a hiányzó gyökbetűt); a ש előtagú (שֶׁ-) alak és a két végződés együtt
+  (pl. ים + személyrag) sem; a végleges betű miatt a ragozott és a ragtalan alak sem egyezik (שלום ~ שלומו).
   Kizárt álpozitív: az az igehely, amely az igehely-táblában nincs meg (nincs mivel összevetni); a nikud, a hangsúly és a
   véglegesek különbsége.
 
@@ -257,19 +263,26 @@ _VERS_ROVID_RX = re.compile(r'^\d+:\d+(?:[-–]\d+)?$')
 
 def _versek_listaja(lista):
     """A mondat versei teljes alakban: a vessző, a pontosvessző és az „és” választ el; a könyvnév nélküli rövid alak
-    („1Móz 4:26, 12:8” -> „12:8”) az előző elem könyvnevét örökli."""
-    ki, konyv = [], None
+    („1Móz 4:26, 12:8” -> „12:8”) az előző elem könyvnevét, a csak versszámos („1Kir 18:24, 26”) a könyvét és fejezetét
+    örökli."""
+    ki, konyv, fejezet = [], None, None
     for elem in re.split(r'\s*(?:,|;|\sés\s)\s*', lista.strip()):
         elem = elem.strip()
         if not elem:
             continue
+        if elem.isdigit():
+            if konyv and fejezet:
+                ki.append('%s %s:%s' % (konyv, fejezet, elem))
+            continue
         if _VERS_ROVID_RX.match(elem):
             if konyv:
                 ki.append('%s %s' % (konyv, elem))
+                fejezet = elem.split(':')[0]
             continue
         m = _VERS_TELJES_RX.match(elem)
         if m:
             konyv = m.group('konyv')
+            fejezet = m.group('hely').split(':')[0]
             ki.append(elem)
     return ki
 
@@ -389,31 +402,58 @@ _IGEHELY_SOR_RX = re.compile(r'^\|\s*\[(?P<v>[^\]]+)\]\(#ige-[^)]*\)\s*\|(?P<c>[
 _TOKEN_ATIRASSAL_RX = re.compile(r'([%s]+)[\s\u200e\u200f]*\(' % _HEBER)
 
 
-_ELOTAG = 'והבכלמשיאתנ'   # a névelő, a kötőszó, az elöljárók és a tökéletlen igeragozás előtagjai
+_ELOTAG = 'והבכלמ'                  # névelő, kötőszó, elöljárók (a ש, a tökéletlen ige előtagjai és mások nem)
+_IMPERFEKT = 'יתאנ'                 # a tökéletlen igeragozás előtagja: csak a rövidebb, előtag nélküli társsal egyezve
+_VEGZODES = ('תי', 'תם', 'נו', 'ים', 'ות', 'ין', 'ה', 'ת', 'ך', 'ו', 'ם')   # a nyers váz végbetűivel (ם, ך, ן végleges)
 
 
-def _alakok(vaz):
-    """A váz lehetséges „törzs” alakjai: legfeljebb 3 előtagbetű lehántva (legalább 3 betű marad), és a törzsben a
-    magánhangzó-betű (ו, י) nélküli változat (ארור ~ ארר)."""
+def _vaz_nyers(s):
+    """A héber szöveg mássalhangzó-váza a végleges betűk megtartásával (az אדם ≠ אדמה megkülönböztetéséhez)."""
+    d = unicodedata.normalize('NFD', s)
+    return ''.join(c for c in d if '\u05d0' <= c <= '\u05ea')
+
+
+def _torzsek(vaz, max_elotag=3):
+    """A nyers váz lehetséges törzsei: legfeljebb `max_elotag` névelő/elöljáró-betű lehántva, utána legfeljebb egy gyakori
+    végződés (ה, ת, תי, תם, נו, ך, ו, ים, ות, ין, ם) lehántva; minden törzs legalább 3 betű. A törzsből a ו/י
+    magánhangzó-betű nélküli alak is törzs (ארור ~ ארר)."""
     ki = set()
-    for k in range(0, 4):
-        if k and any(c not in _ELOTAG for c in vaz[:k]):
+    for k in range(0, max_elotag + 1):
+        if k and vaz[k - 1] not in _ELOTAG:
             break
         t = vaz[k:]
         if len(t) < 3:
             break
-        ki.add(t)
-        kemeny = t[0] + t[1:].replace('ו', '').replace('י', '')
-        if len(kemeny) >= 3:
-            ki.add(kemeny)
+        alakok = {t}
+        for v in _VEGZODES:
+            if t.endswith(v) and len(t) - len(v) >= 3:
+                alakok.add(t[:-len(v)])
+                break
+        for a in alakok:
+            ki.add(a)
+            kemeny = a[0] + a[1:].replace('ו', '').replace('י', '')
+            if len(kemeny) >= 3:
+                ki.add(kemeny)
     return ki
 
 
-def _reszsorozat(a, b):
-    """Ugyanannak a gyöknek két tokenje: a lehántott előtagú törzsalakjaik egyeznek. Más szó ugyanabban a versben
-    (אררה és הָאֲדָמָה; אדם és האדמה) nem az. Gyenge gyököknél (III-ה: עשה ~ ויעש; I-נ: נתן ~ ויתן; üreges: שום ~ וישם) a
-    törzsalak nem egyezik: ott a számláló nem lát (álnegatív, a modulfejben)."""
-    return bool(_alakok(a) & _alakok(b))
+def _azonos_gyok(a, b):
+    """Ugyanannak a gyöknek két tokenje (nyers vázak): a törzseik egyeznek, vagy az egyik (hosszabb) token tökéletlen
+    előtagját (י ת א נ; legalább 4 betű marad az előtag után is: 1+3) lehántva a másik, EGYÉB ELŐTAG NÉLKÜLI rövidebb token
+    törzsével egyezik (קרא ~ יקרא, קרא ~ ויקרא). Más gyökű szó nem egyezik (אדם ~ האדמה: a ם végleges, az אדמ nem az;
+    השמים ~ מים: a ש nem előtag)."""
+    if _torzsek(a) & _torzsek(b):
+        return True
+    for x, y in ((a, b), (b, a)):
+        if len(y) >= len(x):
+            continue
+        for k in range(0, 3):
+            if k and x[k - 1] not in _ELOTAG:
+                break
+            xk = x[k:]
+            if len(xk) >= 4 and xk[0] in _IMPERFEKT and _torzsek(xk[1:], 0) & _torzsek(y, 0):
+                return True
+    return False
 
 
 def _lxx_token(sorok, szoveg):
@@ -423,8 +463,8 @@ def _lxx_token(sorok, szoveg):
         if m:
             v = igehely.setdefault(m.group('v').strip(), set())
             for t in _TOKEN_ATIRASSAL_RX.findall(m.group('c')):
-                if _heber_vaz(t):
-                    v.add(_heber_vaz(t))
+                if _vaz_nyers(t):
+                    v.add(_vaz_nyers(t))
     ki = []
     benn = False
     for i, sor in enumerate(sorok):
@@ -439,14 +479,14 @@ def _lxx_token(sorok, szoveg):
         cellak = [c.strip() for c in sor.strip().strip('|').split('|')]
         if len(cellak) < 5 or set(cellak[0]) <= set('-: '):
             continue
-        tokenek = [_heber_vaz(t) for t in _TOKEN_ATIRASSAL_RX.findall(cellak[2])]
+        tokenek = [_vaz_nyers(t) for t in _TOKEN_ATIRASSAL_RX.findall(cellak[2])]
         tokenek = [t for t in tokenek if t]
         formula = igehely.get(cellak[0])
         if not tokenek or not formula:
             continue
         if any(t in formula for t in tokenek):
             continue
-        if any(_reszsorozat(t, f) for t in tokenek for f in formula):   # ugyanaz a gyök, más token (nem más szó a versben)
+        if any(_azonos_gyok(t, f) for t in tokenek for f in formula):   # ugyanaz a gyök, más token (nem más szó a versben)
             ki.append(('LXX-TOKEN', i + 1, _egysor('%s | Septuaginta-táblázat: %s | az igehely-táblában: %d másik token' % (cellak[0], cellak[2], len(formula)))))
     return ki
 

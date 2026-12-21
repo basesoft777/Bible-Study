@@ -142,6 +142,11 @@ class FTart(unittest.TestCase):
         t = FTART_MONDAT + '- ' + FTART_MEGJ
         self.assertEqual(sorok_ok(t, 'F-TART'), [1, 2])
 
+    def test_pozitiv_csak_versszamos_elem(self):
+        t = ('Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:24, 26.\n'
+             + FTART_MEGJ.replace('Sof 1:3', '1Kir 18:26'))
+        self.assertEqual(sorok_ok(t, 'F-TART'), [1, 2])
+
     def test_negativ_rovid_alak_mas_konyvhoz_nem_parosul(self):
         # a „18:26” 1Kir 18:26, a Megjegyzés viszont Sof 18:26-ról szólna: nem a mondat verse, nincs második találat
         t = ('Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:25, 18:26.\n'
@@ -224,6 +229,26 @@ class LxxToken(unittest.TestCase):
     def test_pozitiv_lrm_jel_a_token_utan(self):
         t = (IGEHELY_SOR + '\n' + LXX_FEJ + '| Jóel 2:32 | Jóel 3:5 | קֹרֵֽא\u200e (kóré) | ἐπικαλέσηται | egyező |\n')
         self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [5])
+
+    @staticmethod
+    def _token_lap(igehely_token, lxx_token):
+        return ('| [1Móz 1:1](#ige-1móz-1-1) | x — ' + igehely_token + ' | y |\n\n' + LXX_FEJ
+                + '| 1Móz 1:1 | 1Móz 1:1 | ' + lxx_token + ' | g | egyező |\n')
+
+    def test_pozitiv_vegzodeses_alakok_ugyanaz_a_gyok(self):
+        for igeh, lxx in (('אָרוּר (árúr)', 'אֲרוּרָה (arúrá)'), ('אֲרוּרָה (arúrá)', 'אָרוּר (árúr)'),
+                          ('קָרָא (kárá)', 'קְרָאתִי (kerátí)'), ('קְרָאתִי (kerátí)', 'קָרָא (kárá)'),
+                          ('אָרוּר (árúr)', 'אָרוּרִים (árúrím)'), ('יִקְרָא (jikrá)', 'קֹרֵא (kóré)'),
+                          ('וַיִּקְרָא (vajjikrá)', 'קֹרֵא (kóré)')):
+            self.assertEqual(sorok_ok(self._token_lap(igeh, lxx), 'LXX-TOKEN'), [5], (igeh, lxx))
+
+    def test_negativ_a_sin_nem_elotag(self):
+        self.assertEqual(sorok_ok(self._token_lap('הַשָּׁמַיִם (hasámájim)', 'מַיִם (májim)'), 'LXX-TOKEN'), [])
+
+    def test_negativ_ugyanaz_a_token_es_mas_gyok(self):
+        for igeh, lxx in (('הָאָרֶץ (háárec)', 'אֲרוּרָה (arúrá)'), ('הָֽאֲדָמָה (háadámá)', 'אָדָם (ádám)'),
+                          ('אָדָם (ádám)', 'הָֽאֲדָמָה (háadámá)'), ('חָמָס (chámász)', 'מַשְׁחִיתָם (maschítám)')):
+            self.assertEqual(sorok_ok(self._token_lap(igeh, lxx), 'LXX-TOKEN'), [], (igeh, lxx))
 
     def test_negativ_adam_nem_adama(self):
         t = ('| [1Móz 3:17](#ige-1móz-3-17) | föld — הָֽאֲדָמָה֙ (háadámá) | A megművelt föld · 1 | kulcsvers | Peshat | H0127 |\n\n'
