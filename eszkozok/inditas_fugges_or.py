@@ -17,6 +17,9 @@ tartalmaz „Várj a kapitány jelére” sort) a függés teljesülését nem v
 `Függés:` sor a fenti szabály szerint marad (a tervlépés nem kötelező).
 Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
 
+Hosszkorlát (F241-NEGY-KAPU, a szerkesztő, 2026-12-20: „ebből legyen szabály”): a `prompt` 1500 karakter fölött elutasítva
+(`proposal_id`-s hívás kivétel): a brief a közös mappába kerül fájlba, a prompt csak az `alap:` sort, a `Függés:` sort és a brief útját hordozza.
+
 Kézi próba:
     python eszkozok/inditas_fugges_or.py --proba "alap: a szerkesztő, 2026-12-19: „…”\nFüggés: main-en kell: semmi; lapot generál: nem; ütközik: nem."
 """
@@ -32,6 +35,9 @@ ESZKOZ = 'mcp__ccd_session__start_session'
 TERVSOR = re.compile(r'(?<![\w])#?(\d{2,4})\s+([A-Z]{1,3}\d+[a-z]?)(?![\w])')   # mint a feladatok.py JAVASLAT_TERVSOR-ja
 TABLA = ('adat', 'terv_lepesek.tsv')
 KESZENLET = 'Várj a kapitány jelére'
+PROMPT_MAX = 1500   # karakter; fölötte a brief fájlba való (a szerkesztő, 2026-12-20)
+HOSSZ_UZENET = ('A `start_session` prompt %d karakter, a határ %d: a briefet a közös mappába írd, és az útját add át. '
+                'A prompt csak az `alap:` sort, a `Függés:` sort és a brief útját hordozza (a szerkesztő, 2026-12-20: „ebből legyen szabály”).')
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MINTA = 'Függés: main-en kell: <ág/PR vagy semmi>; lapot generál: igen/nem; ütközik: <ág vagy nem>.'
 # a `Függés:` jelzőtől a sor végéig tart a tartalom; a sor előtagja (számozás, felsorolásjel, backtick, „<szál> — ”) tetszőleges
@@ -162,10 +168,12 @@ def feldolgoz(nyers):
         eszkoz = bemenet.get('tool_input')
         if not isinstance(eszkoz, dict) or eszkoz.get('proposal_id'):
             return None
+        prompt = eszkoz.get('prompt')
+        if isinstance(prompt, str) and len(prompt) > PROMPT_MAX:
+            return HOSSZ_UZENET % (len(prompt), PROMPT_MAX)   # a csere-utód címe sem kivétel
         cim = eszkoz.get('title')
         if isinstance(cim, str) and CIM_KIVETEL.match(cim):
             return None
-        prompt = eszkoz.get('prompt')
         if not isinstance(prompt, str):
             return None
         return vizsgal(prompt)
