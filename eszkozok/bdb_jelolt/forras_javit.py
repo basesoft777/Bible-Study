@@ -973,6 +973,12 @@ KEZI_BETUCSERE = [
      'ן/ז csere (I18; végső nun a szó belsejében): a הִזְכִּיר az Ézs 49:1-ben (%(T)s:340475)'),
     ('H8034', '9', 'אֲוַמֵּר', 'אֲזַמֵּר',
      'ו/ז csere (I18 mellett): a 2Sám 22:50 אֲזַמֵּר (%(T)s:185916); a pe_mem osztály valodi_mem-nek vette (a mem-es alak létező váz)'),
+    # a KI16.5 mérésének két új helye (ISTENTISZT-001 753, 831); a kapitány döntése, 2026-12-21: a 10 jóváhagyott
+    # kézi sorral azonos mérce, ha a TAHOT-tanú egyértelmű
+    ('H7121', '16', 'בְּאָוְבֵי', 'בְּאָזְנֵי',
+     'ו/ז és ב/נ csere: a „read aloud, often בְּאָזְנֵי” a Jer 36:6 בְּאָזְנֵי (%(T)s:367681 בְּ, :367682 אָזְנֵי; ugyanott :367693)'),
+    ('H8034', '9', 'עְבָאוֺת', 'צְבָאוֺת',
+     'ע/צ csere: az Ámós 4:13 יְהוָה אֱלֹהֵי־צְבָאוֹת שְׁמוֹ (%(T)s:422659 צְבָאוֹת)'),
 ]
 
 
