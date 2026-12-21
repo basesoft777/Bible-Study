@@ -55,6 +55,8 @@ OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
 OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
+OK_BDB_GLOSSZA_ELSO_ALANY = 'BDB-GLOSSZA-ELSO-ALANY'
+OK_BDB_MAQQEF_ALEF = 'BDB-MAQQEF-ALEF'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -1112,6 +1114,54 @@ def szamol_s9_usz_egyelemu(gyoker=None):
     return len(hianyzo), lap_db, hianyzo[:3]
 
 
+def szamol_bdb_glossza_elso_alany():
+    """BDB-GLOSSZA-ELSO-ALANY (F241-D20, DT1211): a lap BDB-összegzésének (`pontcim_mero.lapi_szamol`, a lap saját bemenete
+    és hívása) azon egységei, amelyek glosszája a felsorolás első „-ról/-ről” használati alanyával zárul (a forrásban utána újabb
+    „-ról/-ről” tag áll: `kartya_lap._rol_felsorolas_le` felismerése). A felismerés a szabály maga; a generátor fő ági őre
+    (`_rol_fo_ag_vagas`) a tartalomvesztő vágást nem engedi, ezek a sorok nyitottak maradnak (név szerint)."""
+    sys.path.insert(0, ESZKOZOK)
+    import pontcim_mero
+    from lapgen.bemenet import kartya_lap
+    ki, _hibas = pontcim_mero.lapi_szamol(nezetek=('osszegzes',))
+    hibak = sorted('%s: %s' % (k[0], v[1]) for k, v in ki.items()
+                   if k[1] == 'osszegzes' and v[1] and kartya_lap._rol_felsorolas_le(v[1], v[2]) != v[1])
+    return len(hibak), None, hibak[:3]
+
+
+def szamol_bdb_maqqef_alef(gyoker=None):
+    """BDB-MAQQEF-ALEF (F241-KI16-B0-10): a DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli
+    („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopára a MEGJELENÍTÉSI javítólánc
+    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a pontosan pontozott עַל, אֶל, אֶת, אֵת, מַה,
+    כָל (כׇל) után (a betűk között és után legfeljebb te'am; előtte héber betű is állhat) álló, pont nélküli „א” + héber
+    mássalhangzó előfordulásainak száma. A pontozatlan előtag, a más pontozású szó (כָּלִאתִי, כָּֽלְאוּ, כִּיאוֺר) és a pontozott
+    „א” nem számít. A main kódján 20 (a 17 + 3: „בְּכָלאגּוֺיִם”, „כֶּסֶףאֶ֗֗֗לאתּוֺךְ”, „ויבאואֶ֗֗֗לאתּוֺךְ”), a javítás
+    után 0. A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    gyoker = gyoker or GYOKER
+    ta = '[\u0591-\u05af]*'
+    betu = '[\u05d0-\u05ea\ufb1d-\ufb4f]'
+    szavak = (('ע', '\u05b7', 'ל'), ('א', '\u05b6', 'ל'), ('א', '\u05b6\u05b5', 'ת'), ('מ', '\u05b7', 'ה'),
+              ('כ', '\u05b8\u05c7', 'ל'))
+    minta = re.compile('(?:%s)\u05d0(?=%s)' % (
+        '|'.join(a + ta + '[' + v + ']' + ta + b + ta for a, v, b in szavak), betu))
+    sys.path.insert(0, ESZKOZOK)
+    import bdb_rovidites
+    sorok = tsv_sorok(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'))
+    fej = None
+    db, peldak = 0, []
+    for s in sorok:
+        if fej is None:
+            fej = s
+            i_strong, i_szoveg, i_sor = fej.index('strong'), fej.index('szoveg'), fej.index('sorszam')
+            continue
+        if len(s) <= i_szoveg:
+            continue
+        szoveg = bdb_rovidites.heber_sorrend_javit(s[i_szoveg], s[i_strong])
+        for m in minta.finditer(szoveg):
+            db += 1
+            peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[max(0, m.start() - 3):m.end() + 4]))
+    return db, None, peldak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -1126,6 +1176,8 @@ REGISZTER = {
     OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
     OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
+    OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
+    OK_BDB_MAQQEF_ALEF: szamol_bdb_maqqef_alef,
 }
 
 
