@@ -727,7 +727,7 @@ class HelyeinCimke(unittest.TestCase):
         self.assertIn('verstartomány', sor)
 
     def test_tartomany_a_pontjaval_ki16_6(self):
-        """F241-KI16.6 F-TART (DT-F241ki166a, a szerkesztő: „Igen, mindhárom”): a tartomány (a lap kötőjelével) és a
+        """F241-KI16.6 F-TART (DT-F241kga, a szerkesztő: „Igen, mindhárom”): a tartomány (a lap kötőjelével) és a
         pontja megnevezve, a régi „jelentésponthoz nem köthető” helyett; több szócikknél a szócikk is."""
         v = _igehely('1Móz 2:7')
         sor = self._sor(tartomanyban=(v,), tartomany_helyek=(self._tartomany(v),))

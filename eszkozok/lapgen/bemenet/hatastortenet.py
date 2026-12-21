@@ -398,7 +398,7 @@ def lxx_alapvonal(b, heber, csalad, lanc_versek):
 
 
 def lxx_tocsalad_tagok(b, heber, csalad, lanc_versek):
-    """F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a): az `lxx_alapvonal` számának tőcsaládja a láncon kívüli versekben
+    """F241-KI16.6 LXX-TOCSALAD (DT-F241kga): az `lxx_alapvonal` számának tőcsaládja a láncon kívüli versekben
     ténylegesen álló lemmáival, versszámuk szerint csökkenő, egyenlőnél kódpont szerinti rendben (B35 forrásszövegként).
     Ugyanaz a halmaz és ugyanaz a tő-feltétel, mint az alapvonalé; egy versben egy lemma egyszer számít."""
     versek = szotari_be.b36_lxx_parok(b).versek(heber)

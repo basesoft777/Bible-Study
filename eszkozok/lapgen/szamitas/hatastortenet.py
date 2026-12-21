@@ -113,7 +113,7 @@ class Alapvonal:
     szazalek: int
     nn: int          # a láncon kívüli versek száma
     talalat: int     # ezek közül ennyiben áll a szócsalád
-    # a számolt tőcsalád tagjai a láncon kívüli versekben, versszámuk szerint (F241-KI16.6 LXX-TOCSALAD, DT-F241ki166a)
+    # a számolt tőcsalád tagjai a láncon kívüli versekben, versszámuk szerint (F241-KI16.6 LXX-TOCSALAD, DT-F241kga)
     tagok: Tuple[Lathato, ...] = ()
 
 
@@ -455,7 +455,7 @@ def _osz(f, motivum):
                 alap = ht_be.lxx_alapvonal(f.b, s, fo, versek)
                 tagok = ht_be.lxx_tocsalad_tagok(f.b, s, fo, versek) if alap[0] is not None else ()
                 # ha a láncon kívüli tőcsalád csak a cella saját lemmáiból áll, a szám a szóé: a régi, igaz mondat
-                # marad (a szócsalád-mondat egytagú zárójele félrevezetne; DT-F241ki166a, a gazda kérdésével)
+                # marad (a szócsalád-mondat egytagú zárójele félrevezetne; DT-F241kga, a gazda kérdésével)
                 sajat = {lxx_be.ekezet_nelkul(x) for x in lemmak}
                 if all(lxx_be.ekezet_nelkul(x.ertek) in sajat for x in tagok):
                     tagok = ()

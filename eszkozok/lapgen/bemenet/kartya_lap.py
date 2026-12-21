@@ -317,7 +317,7 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             nevsor.append(dataclasses.replace(nev, bizonytalan=okok))
         helyein.append(HelyCsoport(tuple(k.igehely(v) for v in csop[kulcs]), tuple(nevsor)))
     pont_nelkul = [v for v in dict.fromkeys(pont_nelkul) if v not in pontok]
-    # F241-KI16.6 F-TART (DT-F241ki166a): a tartományban idézett vers a tartomány jelentéspontjával (a kártya saját
+    # F241-KI16.6 F-TART (DT-F241kga): a tartományban idézett vers a tartomány jelentéspontjával (a kártya saját
     # pontneve, ugyanaz, mint a „Helyein” csoportjaié; a két kulcs a záró `/-` nélkül vethető össze (a példahely-tábla
     # `-/4`, a szakasztábla `-/4/-`); híján a pont jele, meghatározás nélkül: erre a megjelenítő nem ír mondatot, megáll)
     vagott = {(kk[0], gerinc_be.utvonal_vag(kk[1])): nev for kk, nev in nevek.items()}

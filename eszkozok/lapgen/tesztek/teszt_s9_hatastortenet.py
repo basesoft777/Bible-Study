@@ -106,7 +106,7 @@ class Szamok(unittest.TestCase):
                                 HS.LxxFajta.ELTERES, (26, 56, HS.Sav.GYAKORI, False)])
 
     def test_hamart_lxx_tocsalad_tagok(self):
-        """F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a, a szerkesztő: „Igen, mindhárom”): a szám a tőcsaládé, a mondat a
+        """F241-KI16.6 LXX-TOCSALAD (DT-F241kga, a szerkesztő: „Igen, mindhárom”): a szám a tőcsaládé, a mondat a
         szócsaládot mondja, a tagokkal versszámuk szerint (chattát: ἁμαρτία 243, ἁμαρτάνω 31, ἁμάρτημα 11; chámász: ἀδικία
         13, ἄδικος 11, ἀδικέω 2, ἀδίκημα 1); ha a láncon kívüli tőcsalád csak a cella saját szava (adámá: γῆ), a régi,
         igaz „ez a szó áll” mondat marad."""

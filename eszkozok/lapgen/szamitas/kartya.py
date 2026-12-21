@@ -166,7 +166,7 @@ class Megjegyzes:
 
 @dataclasses.dataclass(frozen=True)
 class TartomanyHely:
-    """F241-KI16.6 F-TART (DT-F241ki166a): a szótár a verse(ke)t csak egy verstartomány részeként idézi, egy ponton.
+    """F241-KI16.6 F-TART (DT-F241kga): a szótár a verse(ke)t csak egy verstartomány részeként idézi, egy ponton.
     `tartomany`: a tartomány igehelye (a lap kötőjeles alakjában: `Sof 1:2-3`); `pont`: a tartomány pontjának neve."""
     versek: Tuple[Igehely, ...]
     tartomany: Igehely

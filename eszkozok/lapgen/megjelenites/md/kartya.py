@@ -156,7 +156,7 @@ def _helyein(iro, ny, kartya):
     for kulcs, versek in (('nem_idezi', kartya.nem_idezett), ('tartomany', kartya.tartomanyban),
                           ('pont_nelkul', kartya.pont_nelkul)):
         if kulcs == 'tartomany':
-            # F241-KI16.6 F-TART (DT-F241ki166a): a tartomány és a pontja megnevezve, tartományonként és pontonként
+            # F241-KI16.6 F-TART (DT-F241kga): a tartomány és a pontja megnevezve, tartományonként és pontonként
             reszek.extend(ny.s('s4.p2.helyein.tartomany', tartomany=h.tartomany, pont=_tartomany_pont(ny, h.pont),
                                versek=_versek(ny, h.versek)) for h in kartya.tartomany_helyek)
         elif versek:
@@ -169,7 +169,7 @@ def _helyein(iro, ny, kartya):
 
 
 def _tartomany_pont(ny, nev):
-    """A tartomány pontja a „Csak … verstartomány részeként idézi” mondatban (DT-F241ki166a): „a 4. pontnál
+    """A tartomány pontja a „Csak … verstartomány részeként idézi” mondatban (DT-F241kga): „a 4. pontnál
     (glossza)”, több szócikknél „az első szócikk 4. pontjánál (glossza)”. Más pontfajtára (a szócikk egésze, csak
     alakként) és meghatározás nélküli pontra nincs jóváhagyott mondat: nem esik csendben más alakra."""
     if nev.fajta is not PontFajta.SZAKASZ or nev.glossza is None:

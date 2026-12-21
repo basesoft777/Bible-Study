@@ -147,7 +147,7 @@ def _lxx_mondat(ny, m):
         return ny.s('s9.lxx.nem_merheto')
     a = m.alapvonal
     if a.tagok:
-        # F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a): a szám a tőcsaládé, a mondat a szócsaládot mondja, a tagokkal
+        # F241-KI16.6 LXX-TOCSALAD (DT-F241kga): a szám a tőcsaládé, a mondat a szócsaládot mondja, a tagokkal
         if a.sav not in _SAV_TOCSALAD:
             raise SablonHiba('s9.lxx: a %s sáv tőcsalád-mondata nincs jóváhagyva (KU6, D7-minta kell)' % a.sav.value)
         return ny.s(_SAV_TOCSALAD[a.sav], nn=a.nn, x=a.talalat, p=a.szazalek, tagok=a.tagok)
