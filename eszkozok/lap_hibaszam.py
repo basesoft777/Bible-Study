@@ -12,17 +12,23 @@ A kivételek: `adat/lap_hibaszam_kivetelek.tsv` (SEMA 2.106), döntéssel.
 A kapu megbukik (a terv 5. pontja), ha
   F1 elavult a mérés: a mért fej óta lapbemenet (vagy a mérő) változott; vagy nincs mérés, pedig lap változhatott;
   F2 kézi a szám: a tábla száma nem egyezik a gép írta találatlistával (vagy a lapon újraszámolt számmal / sha256-tal);
-  F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon (origin/main);
+  F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon;
   F4 kint maradt egy kész ok: a két kiadandó lapon (HAMART-001, ISTENTISZT-001) a kész ok találata nem 0, és kivétel
      sem takarja (a kivétel nem nulla: a lap állapota KIVÉTEL, nem KÉSZ; 0-s számú pár kivétele felesleges, az is F4);
-  F5 nincs indoka a kivételnek: a kivételsorban nincs DT-szám és a szerkesztő „…” idézett mondata sem;
-  F6 egy PR-ban a mérő és a javítás: ugyanaz a diff írja az `eszkozok/ki16_szamlalo/`-t és a lapbemenetet;
+  F5 nincs indoka a kivételnek: a kivétel DT-száma nincs a döntések közt, és a szerkesztő „…” idézett mondata sem áll;
+  F6 egy PR-ban a mérő és a javítás: ugyanaz a diff írja a mérőt és a lapbemenetet;
   F7 hibás a séma.
 A „nem tudom” állapot sosem zöld: nincs mérés, feloldhatatlan ref, hiányzó lap vagy számláló BUKÁS.
 
-Lapbemenet (F1, F6): `eszkozok/lapgen/` (tesztek és .md nélkül), `eszkozok/lexikon_general.py`, `eszkozok/nevelo.py`,
-`eszkozok/nyilt_mag_*.py` (a `_kapu` nélkül), `eszkozok/sqlite_epit.py`, `motivumok/`, `konkordancia/*.tsv`, és az
-`adat/*.tsv` közül az, amelynek nevét a lapkód (az előbbi .py fájlok) említi, a kapu- és mérési táblák (`NEM_LAPBEMENET`) nélkül.
+Lapbemenet (F1, F6; tág definíció, a szűkítés KU6-jelölt): `eszkozok/lapgen/` (tesztek és .md nélkül), a lapkód
+(`lexikon_general.py`, `nevelo.py`, `nyilt_mag_*.py` a `_kapu` nélkül, `sqlite_epit.py`) és az általuk importált
+`eszkozok/` modulok (az import-gráf lezártja), `motivumok/`, `konkordancia/` minden fájlja, az `adat/lapgen_bemenetek.tsv`
+aktív sorainak útjai (`<ID>` és `*` mintaként), és az az `adat/` alatti fájl, amelynek nevét a lapkód említi (a kapu- és
+mérési táblák nélkül, ha a jegyzék sem sorolja). Mérő (F1, F6): `eszkozok/ki16_szamlalo/` (tesztek nélkül) és a
+`naplok/KI16_meres/` adatfájljai (a `lapmeres/` és a vizsgalista nélkül).
+
+Kijárat: a lapbemenetet érintő PR a saját fejére újramérve zöld (`--meres`, lásd `KIJARAT`); a KI16.5 alapmérése előtt
+minden ilyen PR bukik, és az üzenet ezt kimondja.
 
 Kész ok: a `--zart` lista, az `adat/hibaokok.tsv` `kesz` állapotú KI16-okai, a `--ki18-kapu`-nál mind a 14.
 
@@ -30,12 +36,15 @@ Használat:
     python eszkozok/lap_hibaszam.py --kapu [--alap origin/main] [--elonezet-gyoker <mappa>] [--zart OK,OK,...]
     python eszkozok/lap_hibaszam.py --ki18-kapu [--alap origin/main] [--egyezes <mappa>]
     python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <mappa> [--fej <commit>]
-A `<mappa>`: benne `lexikon/<ID>_TUDOMANYOS.md` (vagy `lap/lexikon/…`). A CI nem generál lapot: ott a `szabalyok.py`
-E56-ja hívja az `ellenoriz`-t (`kotelezo=False`: a nem érintett diff nem mér; az érintett a fenti szabállyal).
+A `<mappa>`: benne `lexikon/<ID>_TUDOMANYOS.md` (vagy `lap/lexikon/…`). A táblákat a kapu a fej commitjából olvassa
+(előbb commitolj). A CI nem generál lapot: ott a `szabalyok.py` E56-ja hívja az `ellenoriz`-t (`kotelezo=False`, a
+`futtat.py` diffjének alapjával és fejével: `DIFF_ALAP`, `DIFF_FEJ`).
 Kilépési kód: 0 zöld, 1 BUKÁS, 2 használati vagy git-hiba.
 """
 import argparse
+import ast
 import datetime
+import fnmatch
 import hashlib
 import importlib.util
 import os
@@ -55,8 +64,16 @@ MERO_KONYVTAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ki16_s
 TABLA = 'adat/lap_hibaszam.tsv'
 KIVETELEK = 'adat/lap_hibaszam_kivetelek.tsv'
 HIBAOKOK = 'adat/hibaokok.tsv'
+JEGYZEK = 'adat/lapgen_bemenetek.tsv'
 LISTA_MAPPA = 'naplok/KI16_meres/lapmeres'
 MERO_MAPPA = 'eszkozok/ki16_szamlalo/'
+MERO_ADAT_MAPPA = 'naplok/KI16_meres/'
+VIZSGALISTA = 'naplok/KI16_meres/ki15_leletek.tsv'
+DONTESEK = 'DONTESEK.md'
+DONTES_UJ_MAPPA = 'dontesek/uj'
+
+KIJARAT = ('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej négy lapjának mappája> --fej HEAD, '
+           'majd a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja')
 
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
 KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'proveniencia')
@@ -75,23 +92,29 @@ OKOK_RETEG = {
 MERO_MODULOK = ('generator', 'adat', 'proza')
 OKOK = tuple(o for m in MERO_MODULOK for o in OKOK_RETEG[m])
 
-# Az `adat/` kapu-, mérési és tervtáblái: a lapkód említheti őket (kapukód, megjegyzés), de a lap szövegét nem adják.
+# Az `adat/` kapu-, mérési és tervtáblái: a lapkód említheti őket (kapukód, megjegyzés), de a név szerinti keresés nem
+# teszi őket lapbemenetté; ha a jegyzék (`adat/lapgen_bemenetek.tsv`) aktív sora sorolja, a jegyzék dönt (tág oldal).
 NEM_LAPBEMENET = frozenset((
-    'lap_hibaszam', 'lap_hibaszam_kivetelek', 'hibaokok', 'hibaok_kivetel', 'szamlalo_meresek', 'kapu_modok',
-    'javitosor_ok', 'terv_lepesek', 'terv_taskok', 'terv_bemenetek', 'auditok', 'szerep_szerzodesek',
+    'lap_hibaszam.tsv', 'lap_hibaszam_kivetelek.tsv', 'hibaokok.tsv', 'hibaok_kivetel.tsv', 'szamlalo_meresek.tsv',
+    'kapu_modok.tsv', 'javitosor_ok.tsv', 'terv_lepesek.tsv', 'terv_taskok.tsv', 'terv_bemenetek.tsv', 'auditok.tsv',
+    'szerep_szerzodesek.tsv',
 ))
 LAPKOD_FAJLOK = ('eszkozok/lexikon_general.py', 'eszkozok/nevelo.py', 'eszkozok/sqlite_epit.py')
 LAPKOD_MAPPA = 'eszkozok/lapgen/'
 TESZT_RX = re.compile(r'(^|/)(teszt|test)_[^/]*$|(^|/)tesztek/')
+BAJTKOD_RX = re.compile(r'(^|/)__pycache__/|\.py[co]$')
 NYILT_MAG_RX = re.compile(r'^eszkozok/nyilt_mag_[^/]*\.py$')
-TSV_NEV_RX = re.compile(r'([A-Za-z0-9_]+)\.tsv')
+FAJLNEV_RX = re.compile(r'([A-Za-z0-9_\-]+\.(?:tsv|txt|json|csv))')
 
 HEX40_RX = re.compile(r'^[0-9a-f]{40}$')
 HEX64_RX = re.compile(r'^[0-9a-f]{64}$')
 PROV_GEP_RX = re.compile(r'^scope=.+ \| forras=.*lap_hibaszam\.py --meres.* \| ts=.+$')
 PROV_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 DT_RX = re.compile(r'(?<![0-9A-Za-z])DT(?:\d+[a-z]?|-F[0-9A-Za-z]+)(?![0-9A-Za-z])')
-IDEZET_RX = re.compile(r'„[^”]*\S[^”]*”')
+DT_SOR_RX = re.compile(r'^\|\s*(DT(?:\d+[a-z]?|-F[0-9A-Za-z]+))\s*\|', re.MULTILINE)
+IDEZET_RX = re.compile(r'„([^”]*)”')
+IDEZET_MIN_KAR = 15     # a szerkesztő idézett mondatának minimuma: legalább ennyi nem szóköz jel ...
+IDEZET_MIN_SZO = 3      # ... és legalább ennyi szó (gépileg csak az alak ellenőrizhető, a szó szerintiség nem)
 LISTA_FEJ_RX = re.compile(r'^# fej=([0-9a-f]{40})\b')
 
 FELTETELEK = {
@@ -120,12 +143,14 @@ def git(root, *args):
 
 def rev(root, ref):
     """A ref teljes hash-e, vagy None."""
+    if not ref:
+        return None
     ki = git(root, 'rev-parse', '--verify', '-q', '%s^{commit}' % ref)
     return ki.strip() if ki and ki.strip() else None
 
 
 def alap_ref(root):
-    """A CI és a push_elott alapja: `origin/main`, ha feloldható; különben None."""
+    """A tartalék alap (ha a hívó nem ad diff-alapot): `origin/main`, ha feloldható; különben None."""
     return 'origin/main' if rev(root, 'origin/main') else None
 
 
@@ -141,12 +166,20 @@ def valtozott_fajlok(root, alap, fej='HEAD'):
 
 
 # ----------------------------------------------------------------------------- fájlok
-def olvas(root, ut):
+def olvas(root, ut, ref=None):
+    """A fájl szövege: `ref` esetén a commitból (`git show`), különben a munkafából; None, ha nincs."""
+    if ref is not None:
+        return git(root, 'show', '%s:%s' % (ref, ut))
     p = os.path.join(root, *ut.split('/'))
     if not os.path.isfile(p):
         return None
     with open(p, 'rb') as f:
         return f.read().decode('utf-8')
+
+
+def ref_fajlok(root, ref, mappa):
+    ki = git(root, 'ls-tree', '-r', '--name-only', ref, '--', mappa)
+    return [x.strip() for x in (ki or '').split('\n') if x.strip()]
 
 
 def tsv(szoveg):
@@ -179,6 +212,7 @@ def lap_szoveg(p):
 
 # ----------------------------------------------------------------------------- lapbemenet
 def lapkod_e(ut):
+    """A lapkód magja (az import-gráf kiindulópontjai)."""
     if TESZT_RX.search(ut) or not ut.endswith('.py'):
         return False
     if ut.startswith(LAPKOD_MAPPA) or ut in LAPKOD_FAJLOK:
@@ -186,46 +220,148 @@ def lapkod_e(ut):
     return bool(NYILT_MAG_RX.match(ut)) and not ut.endswith('_kapu.py')
 
 
-def adat_lapbemenet(root):
-    """Az `adat/*.tsv` lapbemeneti táblái: a nevüket a lapkód említi, és nem kapu-/mérési tábla."""
-    nevek = set()
-    for d, _al, fs in os.walk(os.path.join(root, 'eszkozok')):
+def _relut(root, p):
+    return os.path.relpath(p, root).replace(os.sep, '/')
+
+
+def _importok(szoveg):
+    """[(szint, modul, [nevek])] a forrás import-utasításaiból (ast; szintaxishibánál regex)."""
+    try:
+        fa = ast.parse(szoveg)
+    except (SyntaxError, ValueError):
+        ki = []
+        for m in re.finditer(r'^\s*(?:from\s+(\.*)([\w\.]*)\s+import\s+([\w, ]+)|import\s+([\w\., ]+))', szoveg, re.M):
+            if m.group(4):
+                ki += [(0, x.strip().split(' ')[0], []) for x in m.group(4).split(',') if x.strip()]
+            else:
+                ki.append((len(m.group(1)), m.group(2), [x.strip() for x in m.group(3).split(',') if x.strip()]))
+        return ki
+    ki = []
+    for n in ast.walk(fa):
+        if isinstance(n, ast.Import):
+            ki += [(0, a.name, []) for a in n.names]
+        elif isinstance(n, ast.ImportFrom):
+            ki.append((n.level or 0, n.module or '', [a.name for a in n.names]))
+    return ki
+
+
+def import_lezart(root):
+    """Az `eszkozok/` alatti .py fájlok, amelyeket a lapkód (közvetlenül vagy áttételesen) importál, a lapkóddal együtt."""
+    eszk = os.path.join(root, 'eszkozok')
+    kezdo = []
+    for d, _al, fs in os.walk(eszk):
+        if '__pycache__' in d:
+            continue
         for f in fs:
-            ut = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
-            if not lapkod_e(ut):
-                continue
+            ut = _relut(root, os.path.join(d, f))
+            if lapkod_e(ut):
+                kezdo.append(ut)
+    latott, sor = set(kezdo), list(kezdo)
+    while sor:
+        ut = sor.pop()
+        p = os.path.join(root, *ut.split('/'))
+        try:
+            with open(p, 'rb') as h:
+                szoveg = h.read().decode('utf-8', errors='replace')
+        except OSError:
+            continue
+        sajat = os.path.dirname(p)
+        for szint, modul, nevek in _importok(szoveg):
+            if szint:
+                alapok = [sajat]
+                for _ in range(szint - 1):
+                    alapok = [os.path.dirname(alapok[0])]
+            else:
+                alapok = [eszk, sajat, os.path.join(eszk, 'lapgen')]
+            reszek = [x for x in modul.split('.') if x]
+            for alap in alapok:
+                jeloltek = []
+                if reszek:
+                    jeloltek += [os.path.join(alap, *reszek) + '.py', os.path.join(alap, *reszek, '__init__.py')]
+                for nev in nevek:
+                    if nev != '*':
+                        jeloltek.append(os.path.join(alap, *(reszek + [nev])) + '.py')
+                for j in jeloltek:
+                    j = os.path.normpath(j)
+                    if not os.path.isfile(j) or not j.startswith(os.path.normpath(eszk) + os.sep):
+                        continue
+                    jut = _relut(root, j)
+                    if TESZT_RX.search(jut) or jut.startswith(MERO_MAPPA) or jut in latott:
+                        continue
+                    latott.add(jut)
+                    sor.append(jut)
+    return latott
+
+
+def jegyzek_mintak(root):
+    """Az `adat/lapgen_bemenetek.tsv` aktív sorainak útjai, glob-mintaként (`<ID>` -> `*`), és maga a jegyzék."""
+    ki = [JEGYZEK]
+    t = tsv(olvas(root, JEGYZEK))
+    if not t or 'utvonal' not in t[0][1]:
+        return ki
+    i_ut = t[0][1].index('utvonal')
+    i_all = t[0][1].index('allapot') if 'allapot' in t[0][1] else None
+    for _n, m in t[1:]:
+        if len(m) <= i_ut or (i_all is not None and (len(m) <= i_all or m[i_all].strip() != 'aktiv')):
+            continue
+        for resz in m[i_ut].split(';'):
+            resz = re.sub(r'<[^>]+>', '*', resz.strip())
+            if resz and resz != '-':
+                ki.append(resz)
+    return ki
+
+
+class Lapbemenet(object):
+    """A lapbemenet-definíció adatai egy gyökérre (a munkafából számolva)."""
+
+    def __init__(self, root):
+        self.kod = import_lezart(root)
+        self.mintak = jegyzek_mintak(root)
+        nevek = set()
+        for ut in self.kod:
             try:
-                with open(os.path.join(d, f), 'rb') as h:
-                    nevek.update(TSV_NEV_RX.findall(h.read().decode('utf-8', errors='replace')))
+                with open(os.path.join(root, *ut.split('/')), 'rb') as h:
+                    nevek.update(FAJLNEV_RX.findall(h.read().decode('utf-8', errors='replace')))
             except OSError:
                 continue
-    return {n for n in nevek if n not in NEM_LAPBEMENET and os.path.isfile(os.path.join(root, 'adat', n + '.tsv'))}
+        self.adat_fajlok = set()
+        for d, _al, fs in os.walk(os.path.join(root, 'adat')):
+            for f in fs:
+                if f in nevek and f not in NEM_LAPBEMENET:
+                    self.adat_fajlok.add(_relut(root, os.path.join(d, f)))
 
 
-def lapbemenet_e(ut, adat_tablak):
+def adat_lapbemenet(root):
+    return Lapbemenet(root)
+
+
+def lapbemenet_e(ut, lb):
     ut = ut.replace('\\', '/')
-    if TESZT_RX.search(ut):
+    if BAJTKOD_RX.search(ut) or TESZT_RX.search(ut):
         return False
     if ut.startswith(LAPKOD_MAPPA):
         return not ut.endswith('.md')
-    if lapkod_e(ut):
+    if ut in lb.kod or lapkod_e(ut):
         return True
-    if ut.startswith('motivumok/'):
+    if ut.startswith('motivumok/') or ut.startswith('konkordancia/'):
         return True
-    if ut.startswith('konkordancia/') and ut.endswith('.tsv'):
+    if ut in lb.adat_fajlok:
         return True
-    m = re.match(r'^adat/([A-Za-z0-9_]+)\.tsv$', ut)
-    return bool(m) and m.group(1) in adat_tablak
+    return any(fnmatch.fnmatchcase(ut, m) for m in lb.mintak)
 
 
 def mero_e(ut):
     ut = ut.replace('\\', '/')
-    return ut.startswith(MERO_MAPPA) and not TESZT_RX.search(ut)
+    if BAJTKOD_RX.search(ut) or TESZT_RX.search(ut):
+        return False
+    if ut.startswith(MERO_MAPPA):
+        return True
+    return ut.startswith(MERO_ADAT_MAPPA) and not ut.startswith(LISTA_MAPPA + '/') and ut != VIZSGALISTA
 
 
 def kapufajl_e(ut):
     ut = ut.replace('\\', '/')
-    return ut in (TABLA, KIVETELEK) or ut.startswith(LISTA_MAPPA + '/')
+    return ut in (TABLA, KIVETELEK, HIBAOKOK) or ut.startswith(LISTA_MAPPA + '/')
 
 
 def lista_ut(fej):
@@ -234,29 +370,35 @@ def lista_ut(fej):
 
 # ----------------------------------------------------------------------------- mérő
 def mero_betolt(mero_konyvtar=None):
-    """{modul: (OK_IDK, talalatok)} a meglévő modulokra, és a hiányzók/hibásak listája ([(modul, ok)])."""
+    """{modul: (OK_IDK, talalatok)} a meglévő modulokra, és a hiányzók/hibásak listája ([(modul, ok)]).
+    Bájtkódot nem ír (a mérő mappájában nem keletkezik `__pycache__/`)."""
     konyvtar = mero_konyvtar or MERO_KONYVTAR
     modulok, hianyok = {}, []
     if konyvtar not in sys.path:
         sys.path.insert(0, konyvtar)
-    for nev in MERO_MODULOK:
-        p = os.path.join(konyvtar, nev + '.py')
-        if not os.path.isfile(p):
-            hianyok.append((nev, 'nincs meg: %s' % p))
-            continue
-        try:
-            spec = importlib.util.spec_from_file_location('ki16_szamlalo_%s_%d' % (nev, abs(hash(p))), p)
-            m = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(m)
-            okok, fv = tuple(m.OK_IDK), m.talalatok
-        except Exception as e:   # a hibás mérő nem zöld: hiányként jelentjük
-            hianyok.append((nev, 'nem tölthető be: %s: %s' % (type(e).__name__, e)))
-            continue
-        idegen = [o for o in okok if o not in OKOK]
-        if idegen:
-            hianyok.append((nev, 'ismeretlen ok az OK_IDK-ban: %s' % ', '.join(idegen)))
-            continue
-        modulok[nev] = (okok, fv)
+    regi = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        for nev in MERO_MODULOK:
+            p = os.path.join(konyvtar, nev + '.py')
+            if not os.path.isfile(p):
+                hianyok.append((nev, 'nincs meg: %s' % p))
+                continue
+            try:
+                spec = importlib.util.spec_from_file_location('ki16_szamlalo_%s_%d' % (nev, abs(hash(p))), p)
+                m = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(m)
+                okok, fv = tuple(m.OK_IDK), m.talalatok
+            except Exception as e:   # a hibás mérő nem zöld: hiányként jelentjük
+                hianyok.append((nev, 'nem tölthető be: %s: %s' % (type(e).__name__, e)))
+                continue
+            idegen = [o for o in okok if o not in OKOK]
+            if idegen:
+                hianyok.append((nev, 'ismeretlen ok az OK_IDK-ban: %s' % ', '.join(idegen)))
+                continue
+            modulok[nev] = (okok, fv)
+    finally:
+        sys.dont_write_bytecode = regi
     if not hianyok:
         lefedett = {o for okok, _ in modulok.values() for o in okok}
         if lefedett != set(OKOK):
@@ -265,15 +407,40 @@ def mero_betolt(mero_konyvtar=None):
 
 
 def lapot_mer(modulok, lap, szoveg):
-    """[(ok_id, sor, idezet)] a lap szövegére, minden modullal."""
+    """[(ok_id, sor, idezet)] a lap szövegére, minden modullal; a sorszám 1-től (mint a találatlistában)."""
     ki = []
     for nev in MERO_MODULOK:
         okok, fv = modulok[nev]
         for ok, sor, idezet in fv(lap, szoveg):
             if ok not in okok:
                 raise ValueError('a %s modul idegen okot adott: %s' % (nev, ok))
+            if int(sor) < 1:
+                raise ValueError('a %s modul 1-nél kisebb sorszámot adott (%s, %s, %r)' % (nev, ok, lap, sor))
             ki.append((ok, int(sor), str(idezet)))
     return ki
+
+
+# ----------------------------------------------------------------------------- döntések
+def dontes_szamok(root, ref=None):
+    """A ref-ben (vagy a munkafában) definiált DT-számok: a `DONTESEK.md` és a `dontesek/uj/*.md` táblasorainak első cellája."""
+    ki = set(DT_SOR_RX.findall(olvas(root, DONTESEK, ref) or ''))
+    if ref is not None:
+        utak = [u for u in ref_fajlok(root, ref, DONTES_UJ_MAPPA) if u.endswith('.md')]
+    else:
+        mappa = os.path.join(root, *DONTES_UJ_MAPPA.split('/'))
+        utak = ['%s/%s' % (DONTES_UJ_MAPPA, f) for f in (os.listdir(mappa) if os.path.isdir(mappa) else []) if f.endswith('.md')]
+    for u in utak:
+        ki.update(DT_SOR_RX.findall(olvas(root, u, ref) or ''))
+    return ki
+
+
+def idezet_ervenyes(szoveg):
+    """Igaz, ha a mezőben áll „…” idézet legalább IDEZET_MIN_KAR nem szóköz jellel és IDEZET_MIN_SZO szóval."""
+    for m in IDEZET_RX.finditer(szoveg or ''):
+        belso = m.group(1)
+        if len(re.sub(r'\s', '', belso)) >= IDEZET_MIN_KAR and len(belso.split()) >= IDEZET_MIN_SZO:
+            return True
+    return False
 
 
 # ----------------------------------------------------------------------------- táblák
@@ -325,8 +492,9 @@ def tabla_teljesseg(sorok):
     return hibak
 
 
-def kivetel_ertelmez(szoveg):
-    """(kivételek {(ok, lap): (sorszám, dict)}, hibák [(feltétel, sor, üzenet)])."""
+def kivetel_ertelmez(szoveg, dt_ismert=None):
+    """(kivételek {(ok, lap): (sorszám, dict)}, hibák [(feltétel, sor, üzenet)]). `dt_ismert`: a definiált DT-számok
+    (None: nem vetjük össze)."""
     kiv, hibak = {}, []
     if szoveg is None:
         return kiv, hibak
@@ -358,9 +526,16 @@ def kivetel_ertelmez(szoveg):
         if not PROV_RX.match(d['proveniencia']):
             hibak.append(('F7', n, 'a `proveniencia` nem `manual` és nem `scope=… | forras=… | ts=…`'))
             jo = False
-        if not DT_RX.search(d['dontes']) and not IDEZET_RX.search(d['szerkeszto_idezet']):
-            hibak.append(('F5', n, 'a (%s, %s) kivételnek nincs döntése: sem DT-szám a `dontes`-ben, sem a szerkesztő „…” '
-                                   'idézett mondata a `szerkeszto_idezet`-ben' % (d['ok_id'], d['lap'])))
+        dtk = DT_RX.findall(d['dontes'])
+        ismeretlen = [x for x in dtk if dt_ismert is not None and x not in dt_ismert]
+        if ismeretlen:
+            hibak.append(('F5', n, 'a (%s, %s) kivétel döntése (%s) nincs a `DONTESEK.md`-ben és a `dontesek/uj/*.md`-ben'
+                          % (d['ok_id'], d['lap'], ', '.join(ismeretlen))))
+            jo = False
+        elif not dtk and not idezet_ervenyes(d['szerkeszto_idezet']):
+            hibak.append(('F5', n, 'a (%s, %s) kivételnek nincs döntése: sem létező DT-szám a `dontes`-ben, sem a szerkesztő '
+                                   '„…” idézett mondata (legalább %d jel és %d szó) a `szerkeszto_idezet`-ben'
+                          % (d['ok_id'], d['lap'], IDEZET_MIN_KAR, IDEZET_MIN_SZO)))
             jo = False
         kulcs = (d['ok_id'], d['lap'])
         if kulcs in kiv:
@@ -372,7 +547,7 @@ def kivetel_ertelmez(szoveg):
 
 
 def lista_ertelmez(szoveg, ut):
-    """(számok {(ok, lap): db}, a lista fej-megjegyzése, hibák [(sor, üzenet)]); a hibák F2."""
+    """(számok {(ok, lap): db}, a lista fej-megjegyzése, hibák [(sor, üzenet)]); a hibák F2. A sorszám 1-től."""
     szamok, hibak = {}, []
     fej_megj = None
     for s in (szoveg or '').replace('\r\n', '\n').split('\n'):
@@ -393,11 +568,11 @@ def lista_ertelmez(szoveg, ut):
     return szamok, fej_megj, hibak
 
 
-def kesz_okok(root, zart=None, ki18=False):
+def kesz_okok(root, zart=None, ki18=False, ref=None):
     if ki18:
         return set(OKOK)
     ki = set(zart or ())
-    t = tsv(olvas(root, HIBAOKOK))
+    t = tsv(olvas(root, HIBAOKOK, ref))
     if t and 'ok_id' in t[0][1] and 'allapot' in t[0][1]:
         i_ok, i_all = t[0][1].index('ok_id'), t[0][1].index('allapot')
         for _n, m in t[1:]:
@@ -411,9 +586,9 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
               elonezet=None, egyezes=None, kotelezo=True, mero_konyvtar=None):
     """A kapu. Visszaad: (bukások [(feltétel, fájl, sor, üzenet)], állapot {(ok, lap): 'KÉSZ'|'KIVÉTEL'|'NYITOTT'}).
 
-    `kotelezo=False` (CI, E56): ha a diff (`valtozott`) sem lapbemenetet, sem mérőt, sem kapufájlt nem érint, nincs
-    mérés; üres táblát csak akkor fogad el, ha a diff lapbemenetet nem érint, és az alapon sincs mérés.
-    `kotelezo=True` (CLI): az üres tábla mindig BUKÁS."""
+    A táblákat a `fej` commitjából olvassa. `kotelezo=False` (CI, E56): ha a diff (`valtozott`) sem lapbemenetet, sem
+    mérőt, sem kapufájlt nem érint, nincs mérés; üres táblát csak akkor fogad el, ha a diff lapbemenetet nem érint, az
+    alapon sincs mérés, és kész KI16-ok sincs. `kotelezo=True` (CLI): az üres tábla mindig BUKÁS."""
     root = root or ROOT
     buk = []
 
@@ -429,12 +604,12 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             b('F1', TABLA, 0, 'nincs alap-ref: a diff és a növekedés nem mérhető')
             return buk, {}
         try:
-            valtozott = valtozott_fajlok(root, alap, fej)
+            valtozott = valtozott_fajlok(root, alap, fej_hash)
         except GitHiba as e:
             b('F1', TABLA, 0, str(e))
             return buk, {}
-    adat_tablak = adat_lapbemenet(root)
-    lapbe = sorted(f for f in valtozott if lapbemenet_e(f, adat_tablak))
+    lb = adat_lapbemenet(root)
+    lapbe = sorted(f for f in valtozott if lapbemenet_e(f, lb))
     mero = sorted(f for f in valtozott if mero_e(f))
     if not kotelezo and not lapbe and not mero and not any(kapufajl_e(f) for f in valtozott):
         return [], {}
@@ -445,7 +620,7 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
           % (', '.join(mero[:2]), ', '.join(lapbe[:2])))
 
     # F7/F5: séma
-    szoveg = olvas(root, TABLA)
+    szoveg = olvas(root, TABLA, fej_hash)
     if szoveg is None:
         b('F7', TABLA, 0, 'a tábla hiányzik')
         sorok = {}
@@ -456,9 +631,10 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
         if sorok:
             for n, u in tabla_teljesseg(sorok):
                 b('F7', TABLA, n, u)
-    kiv, khibak = kivetel_ertelmez(olvas(root, KIVETELEK))
-    if olvas(root, KIVETELEK) is None:
+    kszoveg = olvas(root, KIVETELEK, fej_hash)
+    if kszoveg is None:
         b('F7', KIVETELEK, 0, 'a kivételtábla hiányzik (fejléccel, üresen is állnia kell)')
+    kiv, khibak = kivetel_ertelmez(kszoveg, dontes_szamok(root, fej_hash))
     for felt, n, u in khibak:
         b(felt, KIVETELEK, n, u)
 
@@ -469,12 +645,16 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             alap_sorok, _ = tabla_ertelmez(alap_szoveg)
     elif sorok:
         b('F1', TABLA, 0, 'nincs alap-ref: a növekedés (F3) nem mérhető')
+    kesz = kesz_okok(root, zart, ki18, fej_hash)
 
     if not sorok:
-        if kotelezo or lapbe or alap_sorok:
+        if kotelezo or lapbe or alap_sorok or kesz:
             ok = ('a diff lapbemenetet érint (%s)' % ', '.join(lapbe[:3]) if lapbe else
-                  'az alapon van mérés, a fejen nincs' if alap_sorok else 'a kapu mérést követel')
-            b('F1', TABLA, 0, 'nincs mérés, pedig %s: a „nem tudom” nem zöld (`--meres`, KI16.5)' % ok)
+                  'az alapon van mérés, a fejen nincs' if alap_sorok else
+                  'kész KI16-ok áll (%s), a kész állapot mérés nélkül nem igazolható' % ', '.join(sorted(kesz)) if kesz else
+                  'a kapu mérést követel')
+            alapmeres = '' if alap_sorok else 'a KI16.5 alapmérés hiányzik (`%s` üres); ' % TABLA
+            b('F1', TABLA, 0, '%snincs mérés, pedig %s: a „nem tudom” nem zöld. Kijárat: %s' % (alapmeres, ok, KIJARAT))
         return buk, {}
 
     tabla_fej = next(iter(sorok.values()))[1]['fej']
@@ -486,7 +666,7 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
                               'a számot a `--meres` írja' % (o, l))
             break
     lut = lista_ut(tabla_fej)
-    lszoveg = olvas(root, lut)
+    lszoveg = olvas(root, lut, fej_hash)
     if lszoveg is None:
         b('F2', lut, 0, 'a mért fejhez (%s) nincs gép írta találatlista' % tabla_fej[:7])
     else:
@@ -510,10 +690,10 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
         if d is None:
             b('F1', TABLA, 0, 'a mért fej óta a diff nem számolható')
         else:
-            uj = [f for f in d.split('\n') if f.strip() and (lapbemenet_e(f.strip(), adat_tablak) or mero_e(f.strip()))]
+            uj = [f for f in d.split('\n') if f.strip() and (lapbemenet_e(f.strip(), lb) or mero_e(f.strip()))]
             if uj:
-                b('F1', TABLA, 0, 'a mért fej (%s) óta lapbemenet vagy mérő változott (%s%s): újramérés kell'
-                  % (tabla_fej[:7], ', '.join(uj[:3]), ', …' if len(uj) > 3 else ''))
+                b('F1', TABLA, 0, 'a mért fej (%s) óta lapbemenet vagy mérő változott (%s%s): újramérés kell. Kijárat: %s'
+                  % (tabla_fej[:7], ', '.join(uj[:3]), ', …' if len(uj) > 3 else '', KIJARAT))
 
     # F3: nő a szám
     for (o, l), (n, d) in sorted(sorok.items()):
@@ -522,7 +702,6 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             b('F3', TABLA, n, 'a (%s, %s) száma nőtt: %s → %s (alap: %s)' % (o, l, a[1]['szam'], d['szam'], alap))
 
     # F4: kint maradt egy kész ok; az állapot
-    kesz = kesz_okok(root, zart, ki18)
     allapot = {}
     for (o, l), (n, d) in sorted(sorok.items()):
         szam = int(d['szam']) if d['szam'].isdigit() else -1
@@ -556,7 +735,12 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             if hianyok:
                 continue
             szamok = {}
-            for o, _s, _i in lapot_mer(modulok, lap, lap_szoveg(p)):
+            try:
+                talalt = lapot_mer(modulok, lap, lap_szoveg(p))
+            except ValueError as e:
+                b('F2', MERO_MAPPA, 0, str(e))
+                continue
+            for o, _s, _i in talalt:
                 szamok[o] = szamok.get(o, 0) + 1
             for o in OKOK:
                 if (o, lap) in sorok and sorok[(o, lap)][1]['szam'].isdigit() \

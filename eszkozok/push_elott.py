@@ -1327,7 +1327,10 @@ def kapu(args):
     if rc != 0:
         print('HIBA: nem git-munkakönyvtár.', file=sys.stderr)
         return 2
-    git('fetch', '-q', 'origin', 'main')
+    rc_fetch, _, _ = git('fetch', '-q', 'origin', 'main')
+    if rc_fetch != 0:
+        print('FIGYELEM: az origin/main nem frissíthető (git fetch); a helyi origin/main elavult lehet, az E56 (lapszintű '
+              'hibaszám) növekedés-összevetése és a merge-base ehhez a helyi állapothoz mér.')
     alap_ref = args.alap or 'origin/main'
     rc, alap, hiba = git('merge-base', alap_ref, 'HEAD')
     if rc != 0:

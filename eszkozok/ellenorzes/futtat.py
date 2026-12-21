@@ -479,6 +479,8 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E54'] = [] if teljes else SZ.e54_vitatott_lenyomat(diff_alap, diff_fej)
     # E55 (F241-NEGY-KAPU): MiniMax-feladat PR-ban a kód-/adatcommit MiniMax-jelölést hordoz; base..head és PR-jelölés kell, --teljes módban nincs
     nyers['E55'] = [] if teljes else SZ.e55_minimax_commit(diff_alap, diff_fej, pr_jel)
+    # E56 (F241-KI16.4): lapszintű hibaszám kapu; a változott fájlok és a diff alapja/feje kell, push-eseménynél és --teljes módban nincs
+    nyers['E56'] = [] if teljes else SZ.e56_lap_hibaszam(valtozott_fajlok, diff_alap, diff_fej, esemeny)
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja
     nyers['E35'] = SZ.e35_nyilt_mag_naprakesz(valtozott_fajlok, teljes)
     # E16: push-esemenynel nincs PR-cim, ezert nem ertelmezett (a PR-en fut)

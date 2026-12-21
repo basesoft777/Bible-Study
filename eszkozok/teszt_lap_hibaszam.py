@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -57,6 +58,9 @@ class Repo:
         self.ir('adat/terv_taskok.tsv', 'szal\ttask\n')
         self.ir('motivumok/HAMART-001.md', '# HAMART-001\n')
         self.ir('docs.md', 'x\n')
+        self.ir('.gitignore', '__pycache__/\n')
+        self.ir('DONTESEK.md', '| # | Feladat |\n|---|---|\n| DT1240 | próba |\n')
+        self.ir('dontesek/uj/proba.md', '| DT-F241kikapu | próba |\n')
         self.ir(LH.TABLA, '# lap_hibaszam\n' + '\t'.join(LH.TABLA_OSZLOPOK) + '\n')
         self.ir(LH.KIVETELEK, '# kivételek\n' + '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n')
         self.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\n')
@@ -319,7 +323,7 @@ class T5Kivetel(Alap):
 
     def test_zold_szerkesztoi_idezettel(self):
         self.r.mer(ALAP_HIBAK)
-        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='-', idezet='„maradhat így”'))
+        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='-', idezet='„ez a hely maradhat így a lapon”'))
         buk, _ = self.r.kapu(zart=['KI-ATLAG'])
         self.assertEqual(buk, [])
 
@@ -396,7 +400,7 @@ class T8ZoldUt(Alap):
         hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}
         self.r.mer(hibak)
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
-                  + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT-F241kikapu', idezet='„ez marad”') + '\n')
+                  + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT-F241kikapu', idezet='„ez a hely a lapon marad”') + '\n')
         self.r.commit('kivétel')
         buk, allapot = self.r.kapu(elonezet=self.r.lapok, zart=list(LH.OKOK_RETEG['generator']))
         self.assertEqual(buk, [])
@@ -479,13 +483,197 @@ class T9NemNoEsKivetel(Alap):
         self.assertEqual(allapot[('KI-ATLAG', 'HAMART-001')], 'KÉSZ')
 
 
+class M1M5Lapbemenet(Alap):
+    """A független ellenőr mutációi (#1354): a tág lapbemenet minden ága; mindegyik a bukó eset."""
+
+    def test_m1_importalt_segedmodul(self):
+        self.r.ir('eszkozok/kiejtes.py', 'X = 1\n')
+        self.r.ir('eszkozok/heber_kiejtes.py', 'from kiejtes import X\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "import heber_kiejtes\nBE = 'adat/be.tsv'\n")
+        self.r.commit('segédmodul')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('eszkozok/kiejtes.py', 'X = 2\n')   # áttételes import: lapgen -> heber_kiejtes -> kiejtes
+        self.r.commit('segédmodul változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['eszkozok/kiejtes.py'])
+        self.assertIn('F1', feltetelek(buk))
+
+    def test_m1_sqlite_epit_importja(self):
+        self.r.ir('eszkozok/bdb_tagolas.py', 'X = 1\n')
+        self.r.ir('eszkozok/sqlite_epit.py', 'from bdb_tagolas import X\n')
+        self.r.commit('sqlite_epit')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('eszkozok/bdb_tagolas.py', 'X = 2\n')
+        self.r.commit('bdb_tagolas változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_m2_jegyzek_aktiv_sora(self):
+        self.r.ir(LH.JEGYZEK, '# jegyzék\nid\tutvonal\tallapot\nB82\tadat/sece_javitas.tsv\taktiv\n'
+                              'B07\tnaplok/F123_teljesseg_<ID>.tsv ; eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv\taktiv\n'
+                              'B99\tadat/regi.tsv\tnem_vizsgalt\n')
+        for ut in ('adat/sece_javitas.tsv', 'naplok/F123_teljesseg_HAMART-001.tsv', 'eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv',
+                   'adat/regi.tsv'):
+            self.r.ir(ut, 'a\n')
+        self.r.commit('jegyzék')
+        self.r.mer(ALAP_HIBAK)
+        for ut in ('adat/sece_javitas.tsv', 'naplok/F123_teljesseg_HAMART-001.tsv', 'eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv'):
+            buk, _ = self.r.kapu(kotelezo=False, valtozott=[ut, 'eszkozok/ki16_szamlalo/adat.py'])
+            self.assertIn('F6', feltetelek(buk), ut)
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['adat/regi.tsv', 'eszkozok/ki16_szamlalo/adat.py'])
+        self.assertNotIn('F6', feltetelek(buk))   # a nem aktív jegyzéksor nem lapbemenet
+        self.r.ir('adat/sece_javitas.tsv', 'b\n')
+        self.r.commit('sece_javitas változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_m3_adat_alkonyvtar(self):
+        self.r.ir('adat/szoto/karoli_szotari_alak.tsv', 'a\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "S = os.path.join('adat', 'szoto', 'karoli_szotari_alak.tsv')\n")
+        self.r.commit('szoto')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('adat/szoto/karoli_szotari_alak.tsv', 'b\n')
+        self.r.commit('szoto változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_m4_konkordancia_nem_tsv(self):
+        self.r.ir('konkordancia/TBESH.txt', 'a\n')
+        self.r.commit('tbesh')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('konkordancia/TBESH.txt', 'b\n')
+        self.r.commit('tbesh változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_m5_f6_segedmodullal_es_mero_adatfajllal(self):
+        self.r.ir('eszkozok/kiejtes.py', 'X = 1\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "import kiejtes\n")
+        self.r.commit('import')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['eszkozok/ki16_szamlalo/adat.py', 'eszkozok/kiejtes.py'])
+        self.assertIn('F6', feltetelek(buk))
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['naplok/KI16_meres/adat/l11_sorrend_kulcsok.tsv', 'motivumok/HAMART-001.md'])
+        self.assertIn('F6', feltetelek(buk))   # a mérő adatfájlja is mérő
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['naplok/KI16_meres/ki15_leletek.tsv', 'docs.md'])
+        self.assertEqual(buk, [])              # a vizsgalista nem mérő
+
+    def test_bajtkod_nem_mero_es_nem_keletkezik(self):
+        self.r.mer(ALAP_HIBAK)
+        self.assertFalse(os.path.isdir(os.path.join(self.r.mero, '__pycache__')))
+        self.assertFalse(LH.mero_e('eszkozok/ki16_szamlalo/__pycache__/adat.cpython-314.pyc'))
+        self.assertFalse(LH.lapbemenet_e('eszkozok/lapgen/__pycache__/gen.cpython-314.pyc', LH.adat_lapbemenet(self.r.dir)))
+        self.assertNotIn('__pycache__', self.r.git('ls-files'))
+
+
+class KijaratEsKeszJeloles(Alap):
+    def test_uzenet_ki16_5_es_kijarat(self):
+        self.r.ir('adat/be.tsv', 'id\tertek\n1\tz\n')
+        self.r.commit('lapbemenet, alapmérés nélkül')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=['adat/be.tsv'])
+        self.assertEqual(feltetelek(buk), ['F1'])
+        self.assertIn('a KI16.5 alapmérés hiányzik', buk[0][3])
+        self.assertIn('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker', buk[0][3])
+
+    def test_kijarat_ujrameres_zold(self):
+        # a tág definíció kijárata: a lapbemenetet érintő PR a saját fejére újramérve zöld
+        self.alapmeres()
+        self.r.ir('motivumok/XYZ-001.md', '# XYZ\n')
+        self.r.commit('idegen motívum')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F1'])
+        self.assertIn('Kijárat: python eszkozok/lap_hibaszam.py --meres', buk[0][3])
+        self.r.mer(ALAP_HIBAK)
+        self.assertEqual(self.r.kapu()[0], [])
+
+    def test_m9_csak_hibaokok_indit(self):
+        self.r.mer(ALAP_HIBAK)
+        self.r.alapra_olvaszt()
+        self.r.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\nKI-ATLAG\tx\tgenerator\tpython x\t2\t0\tkesz\tmanual\n')
+        self.r.commit('kész-jelölés')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=[LH.HIBAOKOK])
+        self.assertEqual(feltetelek(buk), ['F4'])
+
+    def test_kesz_jeloles_meres_nelkul(self):
+        # a KI16.5 előtt: a hibaokok kész-jelölése mérés nélkül nem igazolható
+        self.r.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\nNEV-DOMAIN\tx\tgenerator\tpython x\t2\t0\tkesz\tmanual\n')
+        self.r.commit('kész-jelölés mérés nélkül')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=[LH.HIBAOKOK])
+        self.assertEqual(feltetelek(buk), ['F1'])
+
+    def test_ki16_5_sorbeiras_utan_f4_el(self):
+        # a KI16.5 a 14 ok sorát nyitottként írja be: zöld; a későbbi kesz-jelölés a kiadandó lapon maradt találattal F4
+        sorok = ''.join('%s\tx\tgenerator\tpython x\t1\t1\tnyitott\tmanual\n' % o for o in LH.OKOK)
+        self.r.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\n' + sorok)
+        self.r.commit('KI16.5: a 14 ok sora')
+        self.r.mer(ALAP_HIBAK)
+        self.assertEqual(self.r.kapu()[0], [])
+        self.r.alapra_olvaszt()
+        self.r.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\n' + sorok.replace('PROZA-TENY\tx\tgenerator\tpython x\t1\t1\tnyitott',
+                                                                 'PROZA-TENY\tx\tgenerator\tpython x\t1\t1\tkesz'))
+        self.r.commit('PROZA-TENY kész')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=[LH.HIBAOKOK])
+        self.assertEqual(feltetelek(buk), ['F4'])
+
+
+class F5DontesEsIdezet(Alap):
+    def kivetel(self, **kw):
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('KI-ATLAG', 'HAMART-001', 2, **kw) + '\n')
+        self.r.commit('kivétel')
+        return self.r.kapu(zart=['KI-ATLAG'])[0]
+
+    def test_m6_nem_letezo_dt(self):
+        self.assertIn('F5', feltetelek(self.kivetel(dontes='DT999999')))
+
+    def test_m6_nem_letezo_dt_ervenyes_idezettel_is(self):
+        self.assertIn('F5', feltetelek(self.kivetel(dontes='DT999999', idezet='„ez a hely maradhat így a lapon”')))
+
+    def test_m6b_rovid_idezet(self):
+        self.assertIn('F5', feltetelek(self.kivetel(dontes='-', idezet='„x”')))
+
+    def test_letezo_helyorzo(self):
+        self.assertEqual(self.kivetel(dontes='DT-F241kikapu'), [])
+
+
+class Sorszam(unittest.TestCase):
+    def test_nulla_sorszam_mindket_helyen_hiba(self):
+        modulok = {n: (LH.OKOK_RETEG[n], (lambda lap, sz: [])) for n in LH.MERO_MODULOK}
+        modulok['proza'] = (('PROZA-TENY',), lambda lap, sz: [('PROZA-TENY', 0, 'x')])
+        with self.assertRaises(ValueError):
+            LH.lapot_mer(modulok, 'HAMART-001', 'x')
+        _, _, hibak = LH.lista_ertelmez('\t'.join(LH.LISTA_OSZLOPOK) + '\nHAMART-001\t0\tPROZA-TENY\tx\n', 'l.tsv')
+        self.assertTrue(hibak)
+
+
 class SzabalyBekotes(unittest.TestCase):
-    """Az E56 a `szabalyok.py`-ban: idegen gyökéren nem mér; a repó gyökerén az érintetlen diff üres."""
+    """Az E56 a `szabalyok.py`-ban, a `futtat.py` hívja: idegen gyökéren és push-eseménynél nem mér; a repó gyökerén az
+    érintetlen diff üres; az alap a `futtat.py` diffjének alapja, ha feloldható."""
+
+    def test_e56_alap_a_futtat_diffje(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ellenorzes'))
+        import szabalyok as SZ
+        r = Repo()
+        try:
+            r.ir('eszkozok/lap_hibaszam.py', '# jelölő\n')
+            r.commit('jelölő')
+            r.mer(ALAP_HIBAK)
+            r.alapra_olvaszt()
+            alap = r.git('rev-parse', 'main').strip()
+            r.git('update-ref', 'refs/remotes/origin/main', 'main~1')   # elavult helyi origin/main: üres tábla
+            hibak = dict(ALAP_HIBAK, **{'TEREMT-001': ('F-TART',) * 3})
+            r.ir('adat/be.tsv', 'id\tertek\n1\tn\n')
+            r.commit('lapbemenet')
+            r.mer(hibak)
+            valt = ['adat/be.tsv', LH.TABLA]
+            t = SZ.e56_lap_hibaszam(valt, alap, r.git('rev-parse', 'HEAD').strip(), 'pull_request', root=r.dir)
+            self.assertTrue(any('[F3 ' in x.reszlet for x in t), [x.reszlet for x in t])
+            self.assertFalse(any('[F3 ' in x.reszlet for x in SZ.e56_lap_hibaszam(valt, root=r.dir)))   # az elavult origin/main nem látja
+            self.assertEqual(SZ.e56_lap_hibaszam(valt, alap, 'HEAD', 'push', root=r.dir), [])
+        finally:
+            r.torol()
 
     def test_e56_bekotve(self):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ellenorzes'))
         import szabalyok as SZ
-        self.assertIn('E56', SZ.SZABALYOK_FUGGVENYEI)
+        self.assertNotIn('E56', SZ.SZABALYOK_FUGGVENYEI)   # a futtat.py hívja, a diff alapjával és az eseménnyel
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ellenorzes', 'futtat.py'), encoding='utf-8') as f:
+            self.assertIn("SZ.e56_lap_hibaszam(valtozott_fajlok, diff_alap, diff_fej, esemeny)", f.read())
         self.assertIn('E56', SZ.FAJLSZINTU_SZABALYOK)
         self.assertEqual(SZ.SZINT['E56'], 'HIBA')
         tmp = tempfile.mkdtemp(prefix='lap_hibaszam_sz_')
