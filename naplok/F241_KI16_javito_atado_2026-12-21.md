@@ -1,6 +1,6 @@
 # F241-KI16.6–KI16.9 — a javító gazda átadója (2026-12-21)
 
-*A javító gazda (claude-opus-5-5, effort high) írta a kontextus-küszöbnél (300 ezer), lépéshatáron (`MUNKAMENET.md` „Lépéshatári átadás”). A három ág előkészítése és előmérése kész; a beolvasztás a KI16.5-re vár. Az utódot a kapitány indítja (local_52894e18-47bd-43ed-9f5a-25ce7c7c445b). Az előd átadója: `naplok/F241_KI16_gazda_atado_2026-12-21.md`. A brief: a kapitány jegyzetmappájában `KI16_javito_gazda_brief.md`.*
+*A javító gazda (claude-opus-5-5, effort high) írta a kontextus-küszöbnél (300 ezer), lépéshatáron (`MUNKAMENET.md` „Lépéshatári átadás”). A három ág előkészítése és előmérése kész; a beolvasztás a KI16.5-re vár. Az utódot a kapitány indítja (local_52894e18-47bd-43ed-9f5a-25ce7c7c445b). Az előd átadója: `naplok/F241_KI16_gazda_atado_2026-12-21.md`. A brief: a kapitány jegyzetmappájában `KI16_javito_gazda_brief.md`.* <!-- atado-tortenet -->
 
 **Közös jegyzetmappa** (a kapitányé): `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_b7ad8861-0a6b-4f4c-8d8e-29517285a46a\`. Az itt hivatkozott tartalmi jegyzetek: `KI16_elomeres.md` (előmérési táblák), `KI16_9_KU6_jeloltek.md` (KU6-lista), `KI16_6_D7_mintak.md`, `KI16_7_dontesi_mintak.md`, `KI16_7_dontes_vegrehajtas.md`, `KI16_7_kindok_fuggesek.md`, `KI16_8_proza_D7_minta.md` (az utóbbi a repóban is: `naplok/F241_KI16_8_proza_D7_minta.md`). A KI16.9 jelentése előtt a KU6-listát és az előmérési táblákat a `naplok/`-ba kell vinni (`jegyzet_leltar.py --kapu`).
 
@@ -8,9 +8,9 @@
 
 | task | PR | ág fej | commitolva | nincs commitolva |
 |---|---|---|---|---|
-| KI16.6 generátor | #1357 | d82c9d5cd | mind a 7 ok; döntés DT-F241kga (három lapmondat), kgb (NEV-DOMAIN, a névtábla írását a kapitány engedte), kgc (egytagú tőcsalád, a ritka sor ki) | – |
-| KI16.7 adat | #1355 | 531aa9033 | mind a 6 ok (8 commit); döntés DT-F241ksa–d; L11-kivétellista `naplok/F241_KI16_7_L11_kivetelek.tsv` (11 sor) | – |
-| KI16.8 próza | #1349 | 798da286e | a két mondat; döntés DT-F241kpa | – |
+| KI16.6 generátor | #1357 | d82c9d5cd | mind a 7 ok; döntésfájl a PR-ban, három sor: a három lapmondat; NEV-DOMAIN (NEV-DOMAIN, a névtábla írását a kapitány engedte); egytagú tőcsalád (egytagú tőcsalád, a ritka sor ki) | – |
+| KI16.7 adat | #1355 | 531aa9033 | mind a 6 ok (8 commit); döntésfájl a PR-ban, négy sor (a–d); L11-kivétellista `naplok/F241_KI16_7_L11_kivetelek.tsv` (11 sor) | – |
+| KI16.8 próza | #1349 | 798da286e | a két mondat; döntésfájl a PR-ban, egy sor | – |
 
 Nyitott alágens-munka: nincs (mindkét `vegrehajto-opus` alágens befejezte).
 
@@ -49,9 +49,9 @@ A gyors próba hibafajta-találatai (HAMART 4, ISTENTISZT 3, TEREMT 2; SZAMKEZDE
 
 ## Ami a KI16.7-ben a két lapon még nem 0 (az utód első munkája)
 
-- **L11, HAMART 7, ISTENTISZT 2:** mind a 9 a kivétellistán áll (`naplok/F241_KI16_7_L11_kivetelek.tsv`: gerésszel rövidített futam vagy nem bibliai idézet). A beolvasztáskor (a KI16.4 után) az `adat/lap_hibaszam_kivetelek.tsv`-be kerülnek, a DT-F241ksa hivatkozásával (a kapitány döntése, 2026-12-21: „Ami nem dönthető el … kivétel lesz indokkal”). Ellenőrizni: a lista 11 sorából 2 (HAMART 1561 „בח ׳דבק”, 1800 „׳וְשׁ אַרְצָה”) a mérő mai számlálóján már nem találat.
+- **L11, HAMART 7, ISTENTISZT 2:** mind a 9 a kivétellistán áll (`naplok/F241_KI16_7_L11_kivetelek.tsv`: gerésszel rövidített futam vagy nem bibliai idézet). A beolvasztáskor (a KI16.4 után) az `adat/lap_hibaszam_kivetelek.tsv`-be kerülnek, a #1355 döntésfájlja L11-sorának hivatkozásával (a kapitány döntése, 2026-12-21: „Ami nem dönthető el … kivétel lesz indokkal”). Ellenőrizni: a lista 11 sorából 2 (HAMART 1561 „בח ׳דבק”, 1800 „׳וְשׁ אַרְצָה”) a mérő mai számlálóján már nem találat.
 - **L12, ISTENTISZT 2, új hely, nem a KI15 leletei:** 753 „בְּאָוְבֵי” (ו/ז?) és 831 „שְׁמוֺ׳(א עְבָאוֺת)” (ע a צ helyén). A kapitány 10 kézi sort hagyott jóvá; a két további sor új döntés: a kapitánynak kérdés, a TAHOT-tanúval.
-- **ÚSZ-ONOMA, ISTENTISZT 1:** a 1041. sor „**név** (16)”. A szerkesztő 1.2 A döntése a hatókörmondatot szűkítette, a sort nem; a mérő számlálója a sort számolja. Kérdés a kapitánynak: a számláló mércéje igazodjon-e a jóváhagyott A változathoz (kivétel a DT-F241ksa-val), vagy a sor is változzon (a B, új D7).
+- **ÚSZ-ONOMA, ISTENTISZT 1:** a 1041. sor „**név** (16)”. A szerkesztő 1.2 A döntése a hatókörmondatot szűkítette, a sort nem; a mérő számlálója a sort számolja. Kérdés a kapitánynak: a számláló mércéje igazodjon-e a jóváhagyott A változathoz (kivétel a #1355 döntésfájljának L11-sorával), vagy a sor is változzon (a B, új D7).
 
 ## Várt bukások
 
@@ -76,6 +76,6 @@ TEREMT/ANTROP L11-sorai (5); K-INDOK I6: a 9 egyszerkezetes vers kiválása; L12
 ## Saját tanulságok
 
 1. A `forras=` mezőben fájlnak kell állnia (a B47-kapu megállította a generálást); a `split('\t')` magában nem bemenet.
-2. A helyőrző betű utáni számot nem kaphat (`szamkiosztas.py`: `DT-F\d+[a-z]*`): `DT-F241ki168` helyett `DT-F241kpa`.
+2. A helyőrző betű utáni számot nem kaphat (`szamkiosztas.py` mintája: a `DT-F` után szám, majd csak betűk); a KI16.8 helyőrzője ezért csupa betűs utótagot kapott. Átadóban más nyitott PR helyőrzőjét név szerint ne idézd (CI-hiba, 2026-12-21).
 3. `git commit -am x -F …` hibát ad, és a hiba után a VPS a régi fejet mérte: commit után mindig `git log -1` a mérés előtt.
 4. A lapmondatot hordozó megjegyzés-oszlopok (az `elutasitasi_okok.tsv` `megjegyzes`-e, a nyílt kódkönyv) a D7-mintából kimaradtak; a mintának a lap minden érintett helyét fel kell sorolnia.
