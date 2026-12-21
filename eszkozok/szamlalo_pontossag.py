@@ -108,7 +108,7 @@ _PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 _ELFOGADVA_RX = re.compile(r'^elfogadott pontosság (\d\.\d\d)\b')
 _DONTES_RX = re.compile(r'\bDT(?:\d+|-F\d+[a-z]*)\b')
 _ELFOGADVA_TELJ_RX = re.compile(r'^elfogadott teljesség (\d\.\d\d)\b')
-_LEJARAT_RX = re.compile(r'\blejárat:\s*(N\d+|\d+/\w+)')
+_LEJARAT_RX = re.compile(r'\blejárat:\s*(N\d+|\d+/[\w-]+)')   # F241-KU6-KIS-ap: a kötőjeles lépés is (241/KU6-b)
 _LEZARVA_SZAKASZ_RX = re.compile(r'^##\s+Lezárva\b')
 _LEZART_JEL_RX = re.compile(r'lezárva|lezárt|elvetve', re.IGNORECASE)
 
