@@ -249,6 +249,24 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual((tabla_db, lap_db), (0, 0))
         self.assertTrue(any('G5590' in p and 'H2416' in p for p in peldak), peldak)
 
+    def test_uj_lap_utak_hianyzo_lap_kimarad_figyelmeztetessel(self):
+        # F241-KU6-KIS-ÚJ: két lap van meg a négyből → nincs kivétel, a két meglévő útja jön vissza, és a stderr
+        # figyelmeztetés a két hiányzót név szerint megnevezi
+        import contextlib
+        import io
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon in ('HAMART-001', 'TEREMT-001'):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), 'semmi\n')
+        HS.LAP_KIMENET = kimenet
+        hiba = io.StringIO()
+        with contextlib.redirect_stderr(hiba):
+            utak = HS.lap_utak()
+        self.assertEqual(sorted(os.path.basename(u) for u in utak),
+                         ['HAMART-001_TUDOMANYOS.md', 'TEREMT-001_TUDOMANYOS.md'])
+        self.assertIn('ISTENTISZT-001', hiba.getvalue())
+        self.assertIn('ANTROP-001', hiba.getvalue())
+        self.assertNotIn('HAMART-001', hiba.getvalue())
+
     def test_d_tobbstrongos_cella_bontasa(self):
         self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(a szólista csak a szóalakot közli)*',
                                              'H2416: élet / H2417: élő', 'H2416'), 'élet')
