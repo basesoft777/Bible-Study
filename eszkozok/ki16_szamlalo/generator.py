@@ -543,8 +543,10 @@ def main(argv=None):
     ap.add_argument('--lap', nargs='*', help='a vizsgált lapok (alap: a négy lap, amely megvan)')
     ap.add_argument('--tsv', help='a találatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): a modul okainak minden sorára MEGTALÁLT / ÁLNEGATÍV')
-    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg; a --proba-ki15-tel együtt tiltott (2)')
     a = ap.parse_args(argv)
+    if a.ok is not None and a.proba_ki15:
+        ap.error('az --ok és a --proba-ki15 együtt tiltott (a próba nem szűr az okra: a visszatérési kód minden okból számolódik)')
     if a.ok is not None and a.ok not in OK_IDK:
         print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
         return 2

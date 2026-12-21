@@ -196,8 +196,10 @@ def main(argv=None) -> int:
     ap.add_argument('--tsv')
     ap.add_argument('--proba-ki15')
     ap.add_argument('--adat-ellenorzes', action='store_true')
-    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg; a --proba-ki15-tel együtt tiltott (2)')
     a = ap.parse_args(argv)
+    if a.ok is not None and a.proba_ki15:
+        ap.error('az --ok és a --proba-ki15 együtt tiltott (a próba nem szűr az okra: a visszatérési kód minden okból számolódik)')
     if a.ok is not None and a.ok not in OK_IDK:
         print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
         return 2
@@ -214,14 +216,14 @@ def main(argv=None) -> int:
         for ok, n, idezet in talalatok(lap, sz):
             osszes.append((lap, n, ok, idezet))
 
-    for ok in OK_IDK:
+    for ok in ((a.ok,) if a.ok else OK_IDK):
         for lap in szovegek:
             db = sum(1 for t in osszes if t[0] == lap and t[2] == ok)
             print('%s\t%s\t%d' % (ok, lap, db))
     if a.ok:
-        print('OSSZES\t%s\t%d' % (a.ok, len(osszes)))
+        print('OSSZES\t%s\t%d' % (a.ok, sum(1 for t in osszes if t[2] == a.ok)))
     else:
-        print('ÖSSZES\t-\t%d' % len(osszes))
+        print('OSSZES\t-\t%d' % len(osszes))
 
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8', newline='') as f:

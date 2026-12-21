@@ -318,6 +318,18 @@ class OkKapcsolo(unittest.TestCase):
         self.assertNotIn('OSSZES', out.replace('ÖSSZES', 'OSSZES'))
         self.assertIn('ismeretlen ok', err)
 
+    def test_ok_es_proba_egyutt_tiltott(self):
+        with self.assertRaises(SystemExit) as c:
+            self._fut(['--elonezet', ELONEZET, '--ok', 'adat.OK_IDK[0]', '--proba-ki15', VIZSGALISTA])
+        self.assertEqual(c.exception.code, 2)
+
+    def test_ismeretlen_ok_az_epit_l11_elott_is_hiba(self):
+        # az --ok ellenőrzése a parse_args után azonnal áll: az --epit-l11 nem fut le, és a kilépés 2
+        rc, out, err = self._fut(['--epit-l11', '--ok', 'NEM-LETEZO-OK'])
+        self.assertEqual(rc, 2)
+        self.assertNotIn('L11 kulcsok', out)
+        self.assertIn('ismeretlen ok', err)
+
     def test_modul_okai_ismertek(self):
         # minden modulbeli ok elfogadott (a lap hianyaban is a kapcsolo-ellenorzes elobb fut, nem 2-es "ismeretlen")
         for ok in adat.OK_IDK:

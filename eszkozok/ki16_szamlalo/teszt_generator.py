@@ -364,6 +364,11 @@ class OkKapcsolo(unittest.TestCase):
         self.assertNotIn('OSSZES', out.replace('ÖSSZES', 'OSSZES'))
         self.assertIn('ismeretlen ok', err)
 
+    def test_ok_es_proba_egyutt_tiltott(self):
+        with self.assertRaises(SystemExit) as c:
+            self._fut(['--elonezet', ELONEZET, '--ok', 'G.OK_IDK[0]', '--proba-ki15', VIZSGALISTA])
+        self.assertEqual(c.exception.code, 2)
+
     def test_modul_okai_ismertek(self):
         # minden modulbeli ok elfogadott (a lap hianyaban is a kapcsolo-ellenorzes elobb fut, nem 2-es "ismeretlen")
         for ok in G.OK_IDK:

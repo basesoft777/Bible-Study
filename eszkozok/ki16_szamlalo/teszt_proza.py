@@ -5,6 +5,7 @@ Futtatás: python eszkozok/ki16_szamlalo/teszt_proza.py
 
 import os
 import sys
+import tempfile
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -174,6 +175,32 @@ class OkKapcsolo(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertNotIn('OSSZES', out.replace('ÖSSZES', 'OSSZES'))
         self.assertIn('ismeretlen ok', err)
+
+    def test_ok_es_proba_egyutt_tiltott(self):
+        with self.assertRaises(SystemExit) as c:
+            self._fut(['--elonezet', KI14_LAP, '--ok', 'proza.OK_IDK[0]', '--proba-ki15', KI15])
+        self.assertEqual(c.exception.code, 2)
+
+    def test_ok_szur_es_az_osszeg_az_oke(self):
+        """Az `--ok` valóban szűr: az OSSZES az ok összege, nem a modulé (egy második ok felvételekor is), a záró sor egységes."""
+        eredeti = proza.OK_IDK, proza.talalatok
+        proza.OK_IDK = ('PROZA-TENY', 'MASIK-OK')
+        proza.talalatok = lambda lap, sz: [('PROZA-TENY', 3, 'a'), ('MASIK-OK', 4, 'b'), ('MASIK-OK', 5, 'c')]
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'lexikon'))
+                for lap in proza.ALAPLAPOK:
+                    with open(os.path.join(d, 'lexikon', '%s_TUDOMANYOS.md' % lap), 'w', encoding='utf-8') as f:
+                        f.write('x\n')
+                rc, o, _e = self._fut(['--elonezet', d, '--ok', 'MASIK-OK'])
+                n = len(proza.ALAPLAPOK)
+                self.assertEqual(rc, 0)
+                self.assertEqual(o.splitlines()[-1], 'OSSZES\tMASIK-OK\t%d' % (2 * n))
+                self.assertTrue(all(s.startswith('MASIK-OK\t') for s in o.splitlines()[:-1]))
+                rc, o, _e = self._fut(['--elonezet', d])
+                self.assertEqual(o.splitlines()[-1], 'OSSZES\t-\t%d' % (3 * n))
+        finally:
+            proza.OK_IDK, proza.talalatok = eredeti
 
     def test_modul_okai_ismertek(self):
         # minden modulbeli ok elfogadott (a lap hianyaban is a kapcsolo-ellenorzes elobb fut, nem 2-es "ismeretlen")
