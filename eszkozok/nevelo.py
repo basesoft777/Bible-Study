@@ -38,7 +38,7 @@ def szo_nevelo(szo):
 
 
 def nevelos(szo, nagy=False):
-    """A szó a névelőjével („a Logosz-lexikon”, „az 598 715”); `nagy`: mondatkezdő nagybetűvel."""
+    """A szó a névelőjével („a Biblia-Lexikon”, „az 598 715”); `nagy`: mondatkezdő nagybetűvel."""
     n = szo_nevelo(szo)
     return '%s %s' % (n.capitalize() if nagy else n, szo)
 

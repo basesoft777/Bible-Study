@@ -41,7 +41,7 @@ class Egyseg(unittest.TestCase):
         self.assertEqual(E.nevelo_javit('A 598 715 párt; a 1 600 közül az 34, a 2. és a 1. kiadás'),
                          'Az 598 715 párt; az 1 600 közül a 34, a 2. és az 1. kiadás')
         self.assertEqual(E.nevelo_javit('a 3:18 és a 2Kir'), 'a 3:18 és a 2Kir')
-        self.assertEqual(E.szo_nevelo('Logosz-lexikon'), 'a')
+        self.assertEqual(E.szo_nevelo('Biblia-Lexikon'), 'a')
         self.assertEqual(E.szo_nevelo('Ószövetség'), 'az')
 
     def test_kapcsolat(self):
@@ -186,7 +186,7 @@ class Csomag(unittest.TestCase):
         self.assertTrue(bukasok(f, 'NYILVANOS'))
 
     def test_nevelo_hiba(self):
-        for rossz in ('A 598 715 pár', 'a 1 600 minta', 'az 34 eltérés', 'a(z) Logosz-lexikon', 'a 1. kiadás'):
+        for rossz in ('A 598 715 pár', 'a 1 600 minta', 'az 34 eltérés', 'a(z) Biblia-Lexikon', 'a 1. kiadás'):
             f = self.uj()
             f['docs/hu/MODSZER.md'] += '\n' + rossz + '\n'
             self.assertTrue(bukasok(f, 'NEVELO'), rossz)

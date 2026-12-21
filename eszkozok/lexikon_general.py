@@ -670,15 +670,16 @@ LEXIKON_CIM_HELYORZO = '[HELYŐRZŐ: A LEXIKON CÍME]'
 NYILT_ADAT_MUTATO = 'A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők'
 SZERZO_HELYORZO = '[HELYŐRZŐ: SZERZŐ NEVE]'
 
-# A felhasználó döntései (2026-11-11, az orkesztrátor továbbításában): a szerző „Demeter Tamás”, a lexikon címe „Logosz-
-# lexikon”, a kanonikus cím egyetlen beállításból („logoszlexikon.hu - a domain”): a szócikk állandó címe `<alap>/<ID>`, a
-# kiadás változatcíme `<alap>/<ID>/<kiadás>`. Üres beállításnál olvasói mondat áll, nyers helyőrző nem (olvasói kapu:
-# HELYORZO). Csak az új szerkezetű lapon; a nyílt mag, a CITATION.cff és a közlemények külön tétel.
+# A felhasználó döntései (2026-11-11, az orkesztrátor továbbításában): a szerző „Demeter Tamás”, a kanonikus cím egyetlen
+# beállításból: a szócikk állandó címe `<alap>/<ID>`, a kiadás változatcíme `<alap>/<ID>/<kiadás>`. Üres beállításnál
+# olvasói mondat áll, nyers helyőrző nem (olvasói kapu: HELYORZO). Csak az új szerkezetű lapon; a nyílt mag, a
+# CITATION.cff és a közlemények külön tétel.
 SZERZO_NEV = 'Demeter Tamás'
-# a lexikon neve (a felhasználó, 2026-11-11: „mehet” a javaslatra): magyar szövegben „Logosz-lexikon” (AkH. 12.:
-# tulajdonnév + köznév, kötőjellel, kisbetűs köznév); angol metaadatban „Logosz Lexikon” — a lapon angol cím nem áll
-LEXIKON_CIM_HU = 'Logosz-lexikon'
-KANONIKUS_ALAP_URL = 'https://logoszlexikon.hu'
+# a lexikon neve és domainje (szerkesztői döntés, F241 D53, 2026-12-21; F241-KI16.6 NEV-DOMAIN): magyar szövegben
+# „Biblia-Lexikon”, angol metaadatban „Bible Lexicon” (`nyilt_mag_export.LEXIKON_CIM_EN`), a domain biblialex.org. Az
+# új lapgen ugyanezt az olvasói névtáblából (`adat/olvasoi_nevtabla.tsv`, `kiadasi_adat`) veszi.
+LEXIKON_CIM_HU = 'Biblia-Lexikon'
+KANONIKUS_ALAP_URL = 'https://biblialex.org'
 # a nyílt adatmag concept DOI-ja (Zenodo); a felhasználó (2026-11-11): Zenodo-feltöltés „még nem volt” — a HAMART kiadása
 # után a felhasználó lépése, a kapott DOI ide kerül
 # a felhasználó (2026-11-11): „nyílt adatmag doi: 10.5281/zenodo.24141612” — egy Zenodo-piszkozat lefoglalt DOI-ja; a

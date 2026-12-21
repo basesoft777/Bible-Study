@@ -41,7 +41,7 @@ def nevelo(szo):
 
 
 def nevelos(szo):
-    """A szó a határozott névelőjével („a Logosz-lexikon”)."""
+    """A szó a határozott névelőjével („a Biblia-Lexikon”)."""
     return '%s %s' % (nevelo(szo), szo)
 
 
