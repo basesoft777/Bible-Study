@@ -645,3 +645,5 @@ jobs:
         run: python eszkozok/teszt_hibaok_szamlalo.py
       - name: F241-D20 folt-szamlalo szukitesek teszt
         run: python eszkozok/teszt_folt_szamlalo.py
+      - name: F241 SECE-betucsere szukites teszt
+        run: python eszkozok/teszt_ki_sece_betucsere.py
