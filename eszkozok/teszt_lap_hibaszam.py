@@ -758,12 +758,12 @@ class CodexBiralat(Alap):
         self.assertIn('F1', feltetelek(self.r.kapu()[0]))
 
     def test_f1_mas_kiterjesztesu_adat(self):
-        self.r.ir('adat/szotar.yaml', 'a: 1\n')
-        self.r.ir('eszkozok/lapgen/gen.py', "S = 'szotar.yaml'\n")
-        self.r.commit('yaml')
+        self.r.ir('adat/szotar.json', '{"a": 1}\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "S = 'szotar.json'\n")
+        self.r.commit('json')
         self.r.mer(ALAP_HIBAK)
-        self.r.ir('adat/szotar.yaml', 'a: 2\n')
-        self.r.commit('yaml változik')
+        self.r.ir('adat/szotar.json', '{"a": 2}\n')
+        self.r.commit('json változik')
         self.assertIn('F1', feltetelek(self.r.kapu()[0]))
 
     def test_f3_hianyos_alaptabla(self):
@@ -839,6 +839,105 @@ class CodexBiralat(Alap):
         self.assertTrue(LH.lapbemenet_e(ut, LH.adat_lapbemenet(self.r.dir)))
         _, hibak = LH.tabla_ertelmez('\ufeff' + '\t'.join(LH.TABLA_OSZLOPOK) + '\n')
         self.assertEqual(hibak, [])
+
+
+class OpusKor1(Alap):
+    """A független ellenőr Opus-körének (KI16.4, 1. ellenőrzés) E1–E6 tételei; E1 az első."""
+
+    def test_e1_sema_md_nem_lapbemenet(self):
+        self.r.ir('eszkozok/lapgen/gen.py', "# az adat/SEMA.md és az adat/karoli_modern/x_hivasok.jsonl leírása\nBE = 'adat/be.tsv'\n")
+        self.r.ir('adat/SEMA.md', '# séma\n')
+        self.r.ir('adat/karoli_modern/x_hivasok.jsonl', '{}\n')
+        self.r.commit('megjegyzés említi a dokumentumot')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('adat/SEMA.md', '# séma, módosítva\n')
+        self.r.ir('adat/karoli_modern/x_hivasok.jsonl', '{"a": 1}\n')
+        self.r.commit('csak a dokumentum változik')
+        self.assertNotIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_e1_megjegyzesben_emlitett_adat_sem_lapbemenet(self):
+        self.r.ir('eszkozok/lapgen/gen.py', "BE = 'adat/be.tsv'  # lásd még: adat/komment.tsv\n# adat/masik.tsv\n")
+        self.r.ir('adat/komment.tsv', 'a\n')
+        self.r.ir('adat/masik.tsv', 'a\n')
+        self.r.commit('megjegyzések')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('adat/komment.tsv', 'b\n')
+        self.r.ir('adat/masik.tsv', 'b\n')
+        self.r.commit('megjegyzésben említett táblák változnak')
+        self.assertNotIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_e1_kodban_emlitett_json_lapbemenet_marad(self):
+        self.r.ir('adat/szotar.json', '{}\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "S = 'szotar.json'\n")
+        self.r.commit('json a kódban')
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir('adat/szotar.json', '{"a": 1}\n')
+        self.r.commit('json változik')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_e2_atnevezett_lapbemenet(self):
+        self.r.mer(ALAP_HIBAK)
+        self.r.git('mv', 'adat/be.tsv', 'adat/regi_be.tsv')
+        self.r.commit('a lapkód említette tábla átnevezve')
+        self.assertIn('F1', feltetelek(self.r.kapu()[0]))
+
+    def test_e3_fej_a_mert_fej_atja_dokumentumvaltozassal(self):
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.fej_ir()
+        self.r.ir('docs.md', 'y\n')
+        self.r.commit('csak dokumentum a generálás után')
+        LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)   # nem dob
+        self.r.commit('mérés')
+        buk, _ = self.r.kapu(elonezet=self.r.lapok)
+        self.assertEqual([b for b in buk if 'FEJ' in b[3]], [])
+
+    def test_e3_fej_ose_de_lapbemenet_valtozott(self):
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.fej_ir()
+        self.r.ir('adat/be.tsv', 'id\tertek\n1\tmas\n')
+        self.r.commit('lapbemenet a generálás után')
+        with self.assertRaises(ValueError) as c:
+            LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+        self.assertIn('FEJ', str(c.exception))
+
+    def test_e3_fej_nem_ose(self):
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.git('checkout', '-q', 'main')
+        self.r.ir('docs.md', 'mellékág\n')
+        mas = self.r.commit('másik ág')
+        self.r.git('checkout', '-q', 'pr')
+        self.r.fej_ir(mas)
+        with self.assertRaises(ValueError):
+            LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+
+    def test_e3_bom_os_fej(self):
+        self.r.lapok_ir(ALAP_HIBAK)
+        with open(os.path.join(self.r.lapok, 'FEJ'), 'w', encoding='utf-8-sig', newline='\n') as f:
+            f.write(self.r.git('rev-parse', 'HEAD').strip() + '\n')
+        LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)   # nem dob
+
+    def test_e4_dt_sor_reszszoveg_nem_egyezes(self):
+        fej = '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
+        dt = {'DT7': '| DT7 | KI-ATLAG2 HAMART-0010 |'}
+        _, hibak = LH.kivetel_ertelmez(fej + kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT7') + '\n', dt)
+        self.assertIn('F5', [h[0] for h in hibak])
+        dt = {'DT7': '| DT7 | KI-ATLAG HAMART-001 |'}
+        _, hibak = LH.kivetel_ertelmez(fej + kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT7') + '\n', dt)
+        self.assertEqual([h for h in hibak if h[0] == 'F5'], [])
+
+    def test_e5_ismetelt_szavas_idezet(self):
+        self.assertFalse(LH.idezet_ervenyes('„xx xx xx xx xx xx xx xx”'))
+        self.assertFalse(LH.idezet_ervenyes('„Ez ez EZ ez ez ez ez ez”'))
+        self.assertTrue(LH.idezet_ervenyes('„ez a hely maradhat így a lapon”'))
+
+    def test_e6_nem_lanc_modul_nem_modulnev(self):
+        self.r.ir('eszkozok/kiejtes.py', 'X = 1\n')
+        self.r.ir('eszkozok/lapgen/gen.py', "import os\nimport json\nimport kiejtes\nBE = 'adat/be.tsv'\n")
+        self.r.commit('importok')
+        lb = LH.adat_lapbemenet(self.r.dir)
+        self.assertNotIn('os', lb.modulok)
+        self.assertNotIn('json', lb.modulok)
+        self.assertIn('kiejtes', lb.modulok)
 
 
 class CodexBootstrapEsBekotes(unittest.TestCase):
