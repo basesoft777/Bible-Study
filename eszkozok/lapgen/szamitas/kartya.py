@@ -286,8 +286,7 @@ def _tartomany_helyek(k):
     """A tartományban idézett versek (tartomány, pont) szerint csoportosítva, az első előfordulás rendjében; minden
     `tartomanyban` vers pontosan egy csoportban (különben a mondat hiányos vagy kettőzött volna)."""
     csop, rend = {}, []
-    for vers, t, nev in k.tartomany_pontok:
-        tart = Igehely('%s-%d' % (t.kezdo_vers.kod, t.veg))
+    for vers, t, nev, tart in k.tartomany_pontok:
         kulcs = (tart.kod, t.kulcs)
         if kulcs not in csop:
             csop[kulcs] = (tart, _pont(nev), [])

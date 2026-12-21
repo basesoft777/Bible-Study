@@ -122,8 +122,9 @@ class Kartya:
     # F241-K55 (D23): a lap többverses helyének az a verse, amelyet a szótár nem idéz, miközben a hely másik versét
     # idézi: (a hely, a vers); nem külön hely, a mondat a tartományt nevezi
     nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
-    # F241-KI16.6 F-TART: a tartományban idézett versek a tartománnyal és a pont nevével: (vers, Tartomany, PontNev)
-    tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev], ...] = ()
+    # F241-KI16.6 F-TART: a tartományban idézett versek a tartománnyal és a pont nevével:
+    # (vers, Tartomany, PontNev, a tartomány igehelye)
+    tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev, Igehely], ...] = ()
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -325,7 +326,10 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
     def _tart_nev(t):
         nev = vagott.get((t.kulcs[0], gerinc_be.utvonal_vag(t.kulcs[1])))
         return nev or PontNev('szakasz', jel=g.jel(szotar, strong.kod, t.kulcs, prozai=True))
-    tart_pontok = tuple((k.igehely(v), t, _tart_nev(t)) for v, lista in p.tartomanyban for t in lista)
+    # a tartomány igehelye (a lap kötőjeles alakja: `Sof 1:2-3`) itt, a bemeneten áll össze (GK-08a: a számításban nincs
+    # szövegátírás)
+    tart_pontok = tuple((k.igehely(v), t, _tart_nev(t), Igehely('%s-%d' % (t.kezdo_vers.kod, t.veg)))
+                        for v, lista in p.tartomanyban for t in lista)
     return (tuple(sorok), tuple(helyein), tuple(k.igehely(v) for v in p.nem_idezett),
             tuple(k.igehely(v) for v, _t in p.tartomanyban), tuple(k.igehely(v) for v in pont_nelkul), tart_pontok)
 

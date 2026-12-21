@@ -8,7 +8,7 @@ from lapgen.ertekek import FeloldasFajta, JelFajta
 from lapgen.megjelenites.md import iro as I
 from lapgen.megjelenites.md import keret as K
 from lapgen.szamitas.kartya import AppFajta, OlvasoiFajta, PontFajta, Tartalom
-from lapgen.szoveg import SablonHiba, kiiras, prov
+from lapgen.szoveg import SablonHiba, prov
 
 _SZOCIKK_KULCS = {1: 's4.p2.szocikk.1', 2: 's4.p2.szocikk.2', 3: 's4.p2.szocikk.3', 4: 's4.p2.szocikk.4',
                   5: 's4.p2.szocikk.5', 6: 's4.p2.szocikk.6'}
@@ -174,7 +174,7 @@ def _tartomany_pont(ny, nev):
     alakként) és meghatározás nélküli pontra nincs jóváhagyott mondat: nem esik csendben más alakra."""
     if nev.fajta is not PontFajta.SZAKASZ or nev.glossza is None:
         raise SablonHiba('s4.p2.helyein.tartomany: a(z) %s pontnak (%s%s) nincs jóváhagyott mondata'
-                         % (kiiras(nev.jel).szoveg if nev.jel is not None else '?', nev.fajta.value,
+                         % (repr(nev.jel) if nev.jel is not None else '?', nev.fajta.value,
                             ', meghatározás nélkül' if nev.glossza is None else ''))
     if nev.szocikk_sorszam:
         return ny.s('s4.p2.helyein.tartomany.pont.szocikkel', jel=nev.jel, glossza=_gl(ny, nev.glossza),
