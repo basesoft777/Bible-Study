@@ -541,11 +541,16 @@ BDB_KONYV = {'Gen': '1Móz', 'Exod': '2Móz', 'Ex': '2Móz', 'Lev': '3Móz', 'Nu
 KONYV_RX = r'\b(' + '|'.join(sorted(BDB_KONYV, key=len, reverse=True)) + r')\s+(\d+):(\d+)'
 
 
+def bdb_fej_resz(szoveg):
+    """A BDB-szocikk fejresze: az elso '1'-es szamozott jelentes elotti resz, legfeljebb az elso 400 karakter."""
+    m = re.search(r'\s1\s+(?=[A-Za-zא-ת])', szoveg[30:])
+    return szoveg[:30 + m.start()] if m else szoveg[:400]
+
+
 def bdb_fej_hivatkozasok(szoveg):
     """A BDB-szocikk fejresze (az 1. szamozott jelentesig): [(konyv_hu, fejezet, vers, nyers)] a konyv nelkuli
     'C:V +' / 'C:V (n t.)' hivatkozasokra, a legutobbi nevesitett konyv szerint feloldva."""
-    m = re.search(r'\s1\s+(?=[A-Za-zא-ת])', szoveg[30:])
-    fej = szoveg[:30 + m.start()] if m else szoveg[:400]
+    fej = bdb_fej_resz(szoveg)
     ki = []
     for mm in re.finditer(r'(?<![\w:])(\d{1,3}):(\d{1,3})(?:-\d+)?(?=\s*(?:\+|\(\d+\s*t))', fej):
         elozo = [x for x in re.finditer(KONYV_RX, fej[:mm.start()])]
@@ -582,17 +587,32 @@ def szamol_versszam(ctx):
     tabla = [f'{a} {b}' for a, b, _ in bajos]
     # F241-KU6-KIS-q: az adat/bdb_vers_jelentes.tsv orokolt fej-sorai (konyv nelkuli hivatkozas, a konyv az elozorol
     # orokolt) a B78-kivetel nelkul: a B78 a lapra jut, a koztes adatban a hibas sor all. Ugyanaz a hely egyszer.
+    # (a) a TAHOT Karoli-kulcsu, ezert az egyezes a sor karoli_vers-en dol el (az mt_vers MT-szam); (b) csak a
+    # szamlalo sajat BDB-fej hatokorebe eso sor szamit (a sor `poz`-ja a fejreszben all): az arami szakasz es az
+    # elso '1'-es pont utani sorok nem (a 2.29 `utvonal=fej` tagabb a szamlalo fejreszenel).
     vj = ctx.get('vers_jelentes')
     if vj and len(vj) > 1:
         fej = {n: i for i, n in enumerate(vj[0])}
-        if all(k in fej for k in ('strong', 'nyers', 'konyv_feloldas', 'mt_vers', 'utvonal')):
+        if all(k in fej for k in ('strong', 'poz', 'nyers', 'konyv_feloldas', 'mt_vers', 'karoli_vers', 'utvonal')):
             for r in vj[1:]:
-                if len(r) <= max(fej['mt_vers'], fej['utvonal'], fej['konyv_feloldas']):
+                if len(r) <= max(fej['mt_vers'], fej['karoli_vers'], fej['utvonal'], fej['konyv_feloldas'], fej['poz']):
                     continue
-                st, ref = r[fej['strong']], r[fej['mt_vers']]
-                if (st in ctx['strongok'] and r[fej['konyv_feloldas']] == 'orokolt'
-                        and r[fej['utvonal']] == 'fej' and ref not in ctx['tahot'].get(st, set())
-                        and f'{st} {ref}' not in tabla):
+                st, ref, karoli, poz = r[fej['strong']], r[fej['mt_vers']], r[fej['karoli_vers']], r[fej['poz']]
+                if (st not in ctx['strongok'] or r[fej['konyv_feloldas']] != 'orokolt'
+                        or r[fej['utvonal']] != 'fej' or not karoli or not poz.isdigit()):
+                    continue
+                sz = ctx['bdb'].get(st)
+                if not sz:
+                    continue
+                fejresz = bdb_fej_resz(sz)
+                # (b) a szamlalo sajat BDB-fej hatokore: a sor pozicioja a fejreszben all-e; ha a poz a szovegben nem
+                # all (a sor nem ehhez a szoveghez tartozik), a nyers hivatkozas fejreszbeli elofordulasa dont
+                if int(poz) < len(sz):
+                    if int(poz) >= len(fejresz):
+                        continue
+                elif r[fej['nyers']] not in fejresz:
+                    continue
+                if karoli not in ctx['tahot'].get(st, set()) and f'{st} {ref}' not in tabla:   # (a) Karoli-kulcs
                     tabla.append(f'{st} {ref}')
     return {'tabla': tabla, 'lap': hely}
 

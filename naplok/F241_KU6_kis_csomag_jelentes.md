@@ -36,6 +36,20 @@ Alap: a szerkesztő, 2026-12-21: „Igen, a csomagot”; a kapitány briefje (`m
   - **Végrehajtva:** új sor az `adat/ismert_helyi_bukasok.tsv`-ben (`teszt_bdb_tagolas.py` `ValodiAdat.test_repo_szintu_regresszioor`, az okkal); a sort a MiniMax írta.
   - **Nyitott:** a fa-javítás a kiadás utáni lista ar) tétele.
 
+## 1. javítókör (az Opus-ellenőr ELTÉRÉS: 5 tétele után, 2026-12-21)
+- **Mérce:**
+  - a gazda Opus-alágense (4ac8ee401): q) MT ≠ Károli fixture és fej-hatókörön kívüli örökölt sor; ÚJ) a scope csak a mért lapokat nevezi; s) a hiányzó pár `lap_db = None` („nem mérhető”), a valódi példa előtte;
+  - a gazda (0ac9dec45): a `test_repo_szintu_regresszioor` név szerinti `@unittest.expectedFailure`, mellé az őr-teszt (`test_repo_szintu_or_946`).
+- **A kapitány döntése, 2026-12-21:** „(A) elfogadva. Név szerinti `@unittest.expectedFailure` … mellé őr-teszt (<= 946); az ismert-bukás sor kikerül, a 440 marad.” Indok: az F245-kapu csak a `teszt_futtat.py` tesztfájljait fogadja el, a `teszt_bdb_tagolas.py` nincs köztük.
+- **Kód és adat:** a MiniMax 1. javítóköre, 8,3 perc.
+  - A VERSSZAM örökölt ága a Károli-versen egyeztet, csak a számláló fej-hatókörén belül.
+  - A `meresi_scope` a ténylegesen mért lapokat nevezi meg.
+  - A `lap_db` `None`, ha a referencia-pár hiányzik.
+  - Az ismert-bukás sor kikerült.
+- **Tesztek:** 20 + 62 OK; a bdb_tagolas 11, OK (1 várt bukás); F245 rendben.
+- **A teljes adaton (a kapitány kérése):** a VERSSZAM örökölt ága javítás előtt 8 találatot adott: a H0423 1Móz 24:11 és hét arámi H8034 (Ezsd 5:10, 5:14, 6:12; Dán 4:5, 4:15, 4:16, 5:12), mind a fejrészen kívül, álpozitív. Javítás után 1 maradt: a H0423 1Móz 24:11. A számláló táblai találatai: H7121 Hós 4:4 (fej-ág) és H0423 1Móz 24:11 (örökölt ág).
+- **A mért szám (`hibaokok.tsv` VERSSZAM `utana`):** a számláló teljes futása előnézetet kíván, helyben nem futtatható (kilépési kód 2, a mainen is). A tábla `utana` értéke ezért ebben a PR-ban nem változik; a q) a teljességet 0/1 → 1/1-re emeli. A frissítés a következő előnézetes mérésnél jön, ezt a kapitány elé visszük.
+
 ## Ellenőrzés
 - **E49:** `folt_kapu.py --futtat` RENDBEN.
 - **A `--minden` HIBA-sorai** (pontcim 681 ≠ 90; a d23-okok kilépési kódja 2) a mainen is azonosak: előnézetet igényelnek, nem e diff okozza.
