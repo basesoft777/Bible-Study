@@ -3538,10 +3538,12 @@ takarja, vagy több, mint a kivétel `db`-je; a 0-s pár kivétele felesleges, a
 nélkül); a lapkód (`eszkozok/lexikon_general.py`, `nevelo.py`, `nyilt_mag_*.py` a `_kapu` nélkül, `sqlite_epit.py`) és az
 általa közvetlenül vagy áttételesen importált `eszkozok/` modulok (az import-gráf lezártja, gépileg; pl. `kiejtes`,
 `bdb_tagolas`, `szotari_glossza`); `motivumok/` és `konkordancia/` minden fájlja; az `adat/lapgen_bemenetek.tsv` (2.66)
-minden `aktiv` sorának útja (a `;`-vel elválasztott utak külön, a `<ID>` és a `*` mintaként; így a `DONTESEK.md`, a
-`dontesek/uj/*.md` (B51), az `adat/hibaokok.tsv` (B83), a `naplok/F123_teljesseg_<ID>.tsv` és az
+minden `aktiv` sorának útja (a `;`-vel elválasztott utak külön, a `<ID>` és a `*` mintaként; így az `adat/hibaokok.tsv` (B83), a `naplok/F123_teljesseg_<ID>.tsv` és az
 `eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv` is), maga a jegyzék; és az `adat/` alatti (alkönyvtáras is) fájl, amelynek
-nevét a lapkód vagy importja említi, a kapu-, mérési és tervtáblák (`NEM_LAPBEMENET`: `lap_hibaszam`,
+nevét a lapkód vagy importja említi; a jegyzékből kimarad a lapgen bemenet-hash őrének kivétele
+(`eszkozok/lapgen/regresszio.py` `HASH_OR_KIVETEL`, N240, DT920; ma a B51: `DONTESEK.md`, `dontesek/uj/*.md`), a kapu ugyanabból a
+konstansból olvassa: a lap a B51-ből csak a hivatkozott döntések dátumát és érvényességét olvassa, ha az változik, a lap
+szövege változik, és a mérés elkapja; a többi, a kapu-, mérési és tervtáblák (`NEM_LAPBEMENET`: `lap_hibaszam`,
 `lap_hibaszam_kivetelek`, `hibaokok`, `hibaok_kivetel`, `szamlalo_meresek`, `kapu_modok`, `javitosor_ok`, `terv_lepesek`,
 `terv_taskok`, `terv_bemenetek`, `auditok`, `szerep_szerzodesek`) nélkül, ha a jegyzék sem sorolja. A bájtkód
 (`__pycache__/`, `.pyc`) sosem lapbemenet és sosem mérő. **Mérő:** `eszkozok/ki16_szamlalo/` (a tesztek nélkül) és a
@@ -3550,12 +3552,14 @@ nevét a lapkód vagy importja említi, a kapu-, mérési és tervtáblák (`NEM
 `--ki18-kapu`-nál mind a 14; a 14 ok sorát a KI16.5 írja be (`nyitott`), onnan a `kesz`-re váltás az F4-et élesíti; a
 csak a `hibaokok.tsv`-t érintő PR is indítja a kaput. **Hatály a CI-ben:** a kapu nem mér, ha a diff sem lapbemenetet, sem
 mérőt, sem a kapu fájljait (a két tábla, a `hibaokok.tsv`, a `lapmeres/` mappa) nem érinti; az üres táblát csak akkor
-fogadja el, ha a diff lapbemenetet nem érint, az alapon sincs mérés, és kész KI16-ok sincs. A CLI (`--kapu`, `--ki18-kapu`)
+fogadja el, ha a diff lapbemenetet nem érint, az alapon sincs mérés, és kész KI16-ok sincs. **Bootstrap-mentesség:** ha a PR alapján
+(merge-base) még nincs `eszkozok/lap_hibaszam.py`, vagyis a PR hozza be a kaput, a CI-ben a „nincs
+mérés” nem bukik (nincs mihez mérni); amint a kapu a main-en áll, a szabály teljes. A CLI (`--kapu`, `--ki18-kapu`)
 az üres táblán mindig bukik. **Kijárat (gépi):** a lapbemenetet vagy mérőt érintő PR akkor zöld, ha a saját fejére
 újramérték: `python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej négy lapjának mappája> --fej HEAD`, majd a
 tábla és a találatlista commitja (a mérés utáni commit lapbemenetet nem érinthet); a bukási üzenet ezt a parancsot
 kiírja. **Következmény, szándékosan:** a KI16.5 alapmérése előtt minden lapbemenetet érintő PR bukik (az üzenet: „a KI16.5
-alapmérés hiányzik”); utána minden ilyen PR újramérést kíván, a lapgenerálás a VPS gépsorán megy (a CI lapot nem
+alapmérés hiányzik”); utána minden ilyen PR újramérést kíván (a csak döntést hozó, `DONTESEK.md`-t vagy `dontesek/uj/*.md`-t író PR nem: a B51 nem lapbemenet), a lapgenerálás a VPS gépsorán megy (a CI lapot nem
 generál). **Állapot** (a kimenet táblája): `KÉSZ` (0), `KIVÉTEL` (a szám legfeljebb a kivétel `db`-je), `NYITOTT`.
 **KI18:** `--ki18-kapu --egyezes <mappa>`: a KI18-ban generált négy lap sha256-ja a táblabeli; eltérésnél BUKÁS és
 megállás. **Teszt:** `eszkozok/teszt_lap_hibaszam.py` (T1–T9 és a független ellenőr M1–M9 mutációi). A tábla

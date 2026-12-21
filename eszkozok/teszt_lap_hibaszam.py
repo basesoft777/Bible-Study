@@ -48,7 +48,7 @@ HIBAOK_FEJ = 'ok_id\tleiras\tlanc_pont\tszamlalo\telotte\tutana\tallapot\tproven
 class Repo:
     """Ideiglenes git-repó a kapu fixtúrájához; a `main` ág az alap (az origin/main helyett)."""
 
-    def __init__(self):
+    def __init__(self, kapu_az_alapon=True):
         self.dir = tempfile.mkdtemp(prefix='lap_hibaszam_')
         self.git('init', '-q', '-b', 'main')
         self.mero = os.path.join(self.dir, 'eszkozok', 'ki16_szamlalo')
@@ -64,6 +64,8 @@ class Repo:
         self.ir(LH.TABLA, '# lap_hibaszam\n' + '\t'.join(LH.TABLA_OSZLOPOK) + '\n')
         self.ir(LH.KIVETELEK, '# kivételek\n' + '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n')
         self.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\n')
+        if kapu_az_alapon:
+            self.ir('eszkozok/lap_hibaszam.py', '# a kapu az alapon\n')
         for nev in LH.MERO_MODULOK:
             self.ir('eszkozok/ki16_szamlalo/%s.py' % nev, CSONK % (LH.OKOK_RETEG[nev],))
         self.commit('alap')
@@ -609,6 +611,80 @@ class KijaratEsKeszJeloles(Alap):
         self.r.commit('PROZA-TENY kész')
         buk, _ = self.r.kapu(kotelezo=False, valtozott=[LH.HIBAOKOK])
         self.assertEqual(feltetelek(buk), ['F4'])
+
+
+class Bootstrap(unittest.TestCase):
+    """A kaput behozó PR: az alapon nincs `eszkozok/lap_hibaszam.py`, a „nincs mérés” a CI-ben nem bukik; alappal bukik."""
+
+    def test_a_alap_nelkuli_kapu_zold(self):
+        r = Repo(kapu_az_alapon=False)
+        try:
+            r.ir('eszkozok/lap_hibaszam.py', '# a kapu ezzel a PR-ral jön\n')
+            r.ir(LH.DONTES_UJ_MAPPA + '/b.md', '| DT-F1b | b |\n')
+            r.ir('motivumok/HAMART-001.md', '# HAMART-001\nÚj.\n')
+            r.commit('a kapu PR-ja')
+            buk, _ = r.kapu(kotelezo=False, valtozott=['eszkozok/lap_hibaszam.py', 'motivumok/HAMART-001.md'])
+            self.assertEqual(buk, [])
+            self.assertIn('F1', feltetelek(r.kapu(kotelezo=True)[0]))   # a CLI szigorú marad
+        finally:
+            r.torol()
+
+    def test_a2_a_kapu_main_re_kerulese_utan_nem_ervenyes(self):
+        r = Repo(kapu_az_alapon=False)
+        try:
+            r.ir('eszkozok/lap_hibaszam.py', '# a kapu ezzel a PR-ral jön\n')
+            r.commit('a kapu PR-ja')
+            r.alapra_olvaszt()
+            r.ir('motivumok/HAMART-001.md', '# HAMART-001\nÚj.\n')
+            r.commit('a következő PR, mérés nélkül')
+            buk, _ = r.kapu(kotelezo=False, valtozott=['motivumok/HAMART-001.md'])
+            self.assertEqual(feltetelek(buk), ['F1'])
+        finally:
+            r.torol()
+
+    def test_b_alappal_meres_nelkul_bukik(self):
+        r = Repo(kapu_az_alapon=True)
+        try:
+            r.ir('motivumok/HAMART-001.md', '# HAMART-001\nÚj.\n')
+            r.commit('lapbemenet mérés nélkül')
+            buk, _ = r.kapu(kotelezo=False, valtozott=['motivumok/HAMART-001.md'])
+            self.assertEqual(feltetelek(buk), ['F1'])
+            self.assertIn('a KI16.5 alapmérés hiányzik', buk[0][3])
+        finally:
+            r.torol()
+
+
+class B51NemLapbemenet(Alap):
+    """A B51 (`DONTESEK.md`, `dontesek/uj/*.md`) a bemenet-hash őr kivétele (`eszkozok/lapgen/regresszio.py`
+    `HASH_OR_KIVETEL`), az E56-nak sem lapbemenet."""
+
+    def setUp(self):
+        super().setUp()
+        self.r.ir('eszkozok/lapgen/regresszio.py', "HASH_OR_KIVETEL = frozenset({'B51'})\n")
+        self.r.ir(LH.JEGYZEK, 'id\tutvonal\tallapot\nB51\tDONTESEK.md ; dontesek/uj/*.md\taktiv\n'
+                              'B03\tadat/elofordulasok.tsv\taktiv\n')
+        self.r.ir('adat/elofordulasok.tsv', 'a\n')
+        self.r.commit('jegyzék és őr')
+        self.r.mer(ALAP_HIBAK)
+        self.r.alapra_olvaszt()
+
+    def test_csak_dontesfajlt_iro_pr_nem_bukik(self):
+        self.r.ir(LH.DONTES_UJ_MAPPA + '/uj.md', '| DT-F9a | új döntés |\n')
+        self.r.ir('DONTESEK.md', '| # | Feladat |\n|---|---|\n| DT1240 | próba |\n| DT1241 | új |\n')
+        self.r.commit('döntés')
+        buk, _ = self.r.kapu(kotelezo=False, valtozott=[LH.DONTES_UJ_MAPPA + '/uj.md', 'DONTESEK.md'])
+        self.assertEqual(buk, [])
+        self.assertEqual(self.r.kapu()[0], [])
+
+    def test_a_tobbi_jegyzeksor_lapbemenet_marad(self):
+        self.r.ir('adat/elofordulasok.tsv', 'b\n')
+        self.r.commit('B03 változik')
+        self.assertEqual(feltetelek(self.r.kapu()[0]), ['F1'])
+
+    def test_a_kivetel_a_konstansbol_jon(self):
+        self.r.ir('eszkozok/lapgen/regresszio.py', "HASH_OR_KIVETEL = frozenset()\n")
+        self.r.commit('őr kivétel nélkül')
+        self.assertTrue(LH.lapbemenet_e('DONTESEK.md', LH.adat_lapbemenet(self.r.dir)))
 
 
 class F5DontesEsIdezet(Alap):

@@ -293,16 +293,46 @@ def import_lezart(root):
     return latott
 
 
+REGRESSZIO = 'eszkozok/lapgen/regresszio.py'
+
+
+def hash_or_kivetel(root):
+    """A lapgen bemenet-hash őrének kivételei (`eszkozok/lapgen/regresszio.py` `HASH_OR_KIVETEL`, N240, DT920: a B51,
+    `DONTESEK.md` és `dontesek/uj/*.md`), a forrásból olvasva, végrehajtás nélkül (ast). A lap a B51-ből csak a hivatkozott
+    döntések dátumát és érvényességét olvassa; ha az változik, a lap szövege változik, és a mérés elkapja. Ha a konstans
+    nem olvasható, nincs kivétel (a tág oldal)."""
+    try:
+        with open(os.path.join(root, *REGRESSZIO.split('/')), 'rb') as f:
+            fa = ast.parse(f.read().decode('utf-8'))
+    except (OSError, SyntaxError, ValueError):
+        return frozenset()
+    for n in fa.body:
+        if isinstance(n, ast.Assign) and any(isinstance(c, ast.Name) and c.id == 'HASH_OR_KIVETEL' for c in n.targets):
+            ertek = n.value
+            if isinstance(ertek, ast.Call) and ertek.args:
+                ertek = ertek.args[0]
+            try:
+                return frozenset(ast.literal_eval(ertek))
+            except ValueError:
+                return frozenset()
+    return frozenset()
+
+
 def jegyzek_mintak(root):
-    """Az `adat/lapgen_bemenetek.tsv` aktív sorainak útjai, glob-mintaként (`<ID>` -> `*`), és maga a jegyzék."""
+    """Az `adat/lapgen_bemenetek.tsv` aktív sorainak útjai, glob-mintaként (`<ID>` -> `*`), és maga a jegyzék; a
+    bemenet-hash őr kivételsorai (`hash_or_kivetel`, ma a B51) nélkül."""
     ki = [JEGYZEK]
     t = tsv(olvas(root, JEGYZEK))
     if not t or 'utvonal' not in t[0][1]:
         return ki
+    kivetel = hash_or_kivetel(root)
+    i_id = t[0][1].index('id') if 'id' in t[0][1] else None
     i_ut = t[0][1].index('utvonal')
     i_all = t[0][1].index('allapot') if 'allapot' in t[0][1] else None
     for _n, m in t[1:]:
         if len(m) <= i_ut or (i_all is not None and (len(m) <= i_all or m[i_all].strip() != 'aktiv')):
+            continue
+        if i_id is not None and len(m) > i_id and m[i_id].strip() in kivetel:
             continue
         for resz in m[i_ut].split(';'):
             resz = re.sub(r'<[^>]+>', '*', resz.strip())
@@ -648,6 +678,11 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
     kesz = kesz_okok(root, zart, ki18, fej_hash)
 
     if not sorok:
+        # Bootstrap-mentesség: ha az alapon még nincs kapu (`eszkozok/lap_hibaszam.py`), ezt a PR-t hozza be a kaput; a
+        # CI-ben nincs mihez mérni, a „nincs mérés” itt nem bukik. Amint a kapu a main-en áll, a szabály teljes.
+        mb = git(root, 'merge-base', alap, fej_hash) if alap is not None else None
+        if not kotelezo and mb and git(root, 'cat-file', '-e', '%s:eszkozok/lap_hibaszam.py' % mb.strip()) is None:
+            return buk, {}   # ez az E56 saját bevezető PR-jára szól: a PR alapján (merge-base) még nincs kapu
         if kotelezo or lapbe or alap_sorok or kesz:
             ok = ('a diff lapbemenetet érint (%s)' % ', '.join(lapbe[:3]) if lapbe else
                   'az alapon van mérés, a fejen nincs' if alap_sorok else
