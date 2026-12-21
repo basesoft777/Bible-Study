@@ -127,6 +127,12 @@ class ValodiAdat(unittest.TestCase):
         ket = sum(len(self.kivul(s, True)) for s in self.hamart)
         print('\n[F33] HAMART-001: a fán kívüli pont 0; azonos címke miatt nem egyértelmű az olvasóban: %d (N-F182c)' % ket)
 
+    # Ismert, név szerinti bukás (a kapitány döntése, 2026-12-21, F241-KU6 m)): a 43290e331 (F197 N212, a 2.29
+    # pont-meghatározás javítása) óta a fán kívüli 2.29-pont 440 → 946; a fa (`bdb_tagolas.py`) és a 2.30 változatlan, a hiány
+    # valós (sorbelső fej nem csomópont, N144; Hithpa'el/Hithpo'el). Feloldás: a kiadás utáni lista ar) fa-javítása; akkor a
+    # teszt „unexpected success”-szel jelez, és ez a jelölés kikerül. A 440-es cél változatlan (F182.10); a további romlást az
+    # őr-teszt (`test_repo_szintu_or_946`) fogja.
+    @unittest.expectedFailure
     def test_repo_szintu_regresszioor(self):
         n = sum(len(self.kivul(s)) for s in self.sz)
         k = sum(len(self.kivul(s, True)) for s in self.sz) - n
@@ -135,6 +141,14 @@ class ValodiAdat(unittest.TestCase):
         if FAN_KIVUL_MERT is not None:
             self.assertLessEqual(n, FAN_KIVUL_MERT)
             self.assertLessEqual(k, KETERTELMU_MERT)
+
+    def test_repo_szintu_or_946(self):
+        """Őr az ismert bukás mellett (a kapitány döntése, 2026-12-21): a fán kívüli 2.29-pont a 2026-12-21-i mért 946 fölé nem
+        mehet, a nem egyértelmű a mért 5368 fölé nem (a 440-es cél a `test_repo_szintu_regresszioor`-ban marad)."""
+        n = sum(len(self.kivul(s)) for s in self.sz)
+        k = sum(len(self.kivul(s, True)) for s in self.sz) - n
+        self.assertLessEqual(n, 946)
+        self.assertLessEqual(k, KETERTELMU_MERT)
 
     def test_kartya_minden_hamart_pont_a_faban(self):
         import lexikon_general as LG

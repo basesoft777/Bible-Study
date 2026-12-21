@@ -78,6 +78,7 @@ class KartyaJel:
     vers: Optional[Igehely] = None           # a kiemelés címe
     feloldas: Optional[FeloldasFajta] = None
     szakszo: Optional[Kulcs] = None          # a szakszó névtábla-kulcsa (FeloldasFajta.SZAKSZO)
+    bdb_jel: Optional[Lathato] = None        # a jelmagyarázat feloldása, idézet (FeloldasFajta.BDB_JEL; F241-KI16)
     cimszo: Optional[Lathato] = None         # az al-szócikk saját címszava a rövidítés feloldásához (D23); None: a kártya szava
     tapadt: bool = False                     # a csonkítás jele szóköz nélkül
 
@@ -214,13 +215,15 @@ def darabok(b, jelolt):
             ki.append(KartyaJel(d.fajta, vers=d.adat))
         elif d.fajta is JelFajta.ABBR_NYIT:
             sajat = None
-            if d.adat.fajta is not FeloldasFajta.SZAKSZO and d.adat.cimszo is not None:
+            if d.adat.fajta not in (FeloldasFajta.SZAKSZO, FeloldasFajta.BDB_JEL) and d.adat.cimszo is not None:
                 reszek = [x for x in darabok(b, d.adat.cimszo) if x.fajta is JelFajta.IDEZET]
                 if len(reszek) != 1:
                     raise ValueError('a rövidítés al-szócikk-címszava nem egy idézet-darab (D23): %r' % (reszek,))
                 sajat = reszek[0].ertek
             ki.append(KartyaJel(d.fajta, feloldas=d.adat.fajta,
-                                szakszo=d.adat.cimszo if d.adat.fajta is FeloldasFajta.SZAKSZO else None, cimszo=sajat))
+                                szakszo=d.adat.cimszo if d.adat.fajta is FeloldasFajta.SZAKSZO else None,
+                                bdb_jel=idezet(d.adat.cimszo) if d.adat.fajta is FeloldasFajta.BDB_JEL else None,
+                                cimszo=sajat))
         elif d.fajta is JelFajta.KAROLI:
             a = d.adat
             ki.append(KartyaJel(d.fajta, karoli=Karoli(idezet(a.konyv) if a.konyv is not None else None, a.fej,

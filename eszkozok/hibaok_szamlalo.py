@@ -55,6 +55,8 @@ OK_SECE_HOMONIM_ALSOR = 'sece_homonim_alsor'
 OK_GK27_HIANY_ELFEDES = 'gk27_hiany_elfedes'
 OK_HU_ILLESZT_SZEMELYJEL = 'hu_illeszt_szemelyjel'
 OK_S9_USZ_EGYELEMU = 's9_usz_egyelemu'
+OK_BDB_GLOSSZA_ELSO_ALANY = 'BDB-GLOSSZA-ELSO-ALANY'
+OK_BDB_MAQQEF_ALEF = 'BDB-MAQQEF-ALEF'
 
 # A B81 (`adat/sece_homonim_alsor.tsv`) mérési referenciája: a forrással igazolt 5 G–H pár és a B15 alsor
 # (entry_id). A forrásuk a `naplok/F241_D20_SECE_*megallapitas*.md` fájlok és a B81 `forras` oszlopa.
@@ -111,15 +113,41 @@ def iras_ts(most=None):
     return most.replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
 
-def lap_utak():
-    """A négy egyeztetett előnézeti lap útja; hiányos készlet nem mérhető nullának."""
+def _lap_keszlet():
+    """(a meglévő egyeztetett előnézeti lapok útjai, a hiányzó lapok nevei) a LAP_KIMENET alatt; LAP_KIMENET
+    nélkül (None, [])."""
     if LAP_KIMENET is None:
-        return None
+        return None, []
     utvonalak = [os.path.join(LAP_KIMENET, 'lexikon', azon + '_TUDOMANYOS.md') for azon in CEL_LAPOK]
-    hianyzo = [ut for ut in utvonalak if not os.path.isfile(ut)]
-    if hianyzo:
+    return ([ut for ut in utvonalak if os.path.isfile(ut)],
+            [azon for azon, ut in zip(CEL_LAPOK, utvonalak) if not os.path.isfile(ut)])
+
+
+def _lap_scope():
+    """A proveniencia-sor lapelőnézet-része: csak a ténylegesen mért lapok neve, a hiányzók utána „hiányzik: …"
+    alakban (F241-KU6-KIS-ÚJ)."""
+    if not LAP_KIMENET:
+        return 'nincs megadva'
+    utak, hianyzo = _lap_keszlet()
+    mert = [os.path.basename(u).split('_TUDOMANYOS.md')[0] for u in utak or []]
+    return ','.join(mert) + (' (hiányzik: %s)' % ','.join(hianyzo) if hianyzo else '')
+
+
+def lap_utak():
+    """A meglévő egyeztetett előnézeti lapok útja; a hiányzó lap név szerint kimarad, figyelmeztetéssel a
+    stderr-re (F241-KU6-KIS-ÚJ). Ha egyik lap sincs meg, az mérési hiba marad."""
+    utak, hianyzo = _lap_keszlet()
+    if utak is None:
+        return None
+    if hianyzo and not utak:
         raise FileNotFoundError('A D20 lap-hatásméréshez hiányzó előnézet: ' + ', '.join(hianyzo))
-    return utvonalak
+    if hianyzo:
+        print('FIGYELMEZTETÉS: a D20 lap-hatásmérésből kimarad (hiányzó előnézet): ' + ', '.join(hianyzo),
+              file=sys.stderr)
+    return utak
+
+
+ABBR_RX = re.compile(r'<abbr\b[^>]*>.*?</abbr>', re.S)
 
 
 def minta_helyek(szoveg, minta):
@@ -138,9 +166,11 @@ def minta_db(szoveg, minta):
     return len(minta_helyek(szoveg, minta))
 
 
-def szamlalo_lapokon(minta):
+def szamlalo_lapokon(minta, abbr_nelkul=False):
     """A minta (sztring vagy tuple) lapelőfordulásai; az ASCII sigla teljes
-    szóként számít. Visszaadja a darabszámot és legfeljebb 3 példát."""
+    szóként számít. Visszaadja a darabszámot és legfeljebb 3 példát. `abbr_nelkul`:
+    a `<abbr …>…</abbr>` jelölt előfordulás (a jelmagyarázattal feloldott jel) nem számít,
+    csak a nyers (F241-KI16)."""
     if isinstance(minta, str):
         mintak = (minta,)
     else:
@@ -153,6 +183,8 @@ def szamlalo_lapokon(minta):
     for ut in utak:
         with open(ut, 'r', encoding='utf-8', newline='\n') as f:
             szoveg = f.read()
+        if abbr_nelkul:
+            szoveg = ABBR_RX.sub('', szoveg)
         for m in mintak:
             # Az ASCII siglák egész szavak: pl. `We` nem talál rá a
             # `Weiss`, `Wetstein`, `Wenham` vagy `Weltschöpfung` szóra.
@@ -194,7 +226,9 @@ def feloldott_jelek(szotar, jelmagyarazat):
 def szamol_szotari_jel():
     """K48 (F241-D20): a SIGLA_MINTAK fel nem oldott, szóhatáros előfordulásai (`minta_db`) a `forditasok.tsv`
     `forditas_hu` oszlopának nem `elavult` BDB- és Thayer-soraiban. A régi definíció (minden részsztring, minden
-    sor, feloldottak is: 7 645) leltár volt, nem hibaszám. A lapmutató a nyers, szóhatáros előfordulás."""
+    sor, feloldottak is: 7 645) leltár volt, nem hibaszám. A lapmutató (F241-KI16, D7) a jelmagyarázatban (`bdb_jelek.tsv`)
+    álló, de `<abbr>` nélküli, nyers, szóhatáros előfordulás: a lapgen a jelmagyarázat jeleit abbr-ral jelöli, a jelölt nem
+    hiba. A tábla-oldal változatlan."""
     jelmagyarazat = bdb_jelmagyarazat()
     feloldott = {sz: feloldott_jelek(sz, jelmagyarazat) for sz in SZOTARAK}
     # A B78 (`adat/szotar_hu_javitas.tsv`) cseréi a lapgen módján (a folt-számláló `javit`-ja): a javítósorral
@@ -236,7 +270,11 @@ def szamol_szotari_jel():
                 peldak.append('%s %s %s %s: …%s…' % (
                     sor[idx_szotar], sor[fej.index('strong')], sor[fej.index('jelentes_szam')], m,
                     forras[max(0, i - 40):i + 40].replace('\t', ' ')))
-    lap_db, lap_peldak = szamlalo_lapokon(SIGLA_MINTAK)
+    # F241-KI16 (D7): a lapgen a jelmagyarázat jeleit <abbr>-ral jelöli (a lap és az olvasó ugyanabból a bdb_jelek.tsv-ből
+    # old fel); a lap-oldal a jelmagyarázatban álló, de <abbr> nélküli (nyers) előfordulást számolja. A jelmagyarázatban
+    # nem álló jeleket (a lapokon pl. Dl, Zim, Lzb, Ba, Gei, Wh, Baen, Gi) a számláló nem méri: a SIGLA_MINTAK minden
+    # jele a jelmagyarázatban áll; a hiányzók pótlása a KU6-tétel (a BDB rövidítésjegyzékéből, forrással).
+    lap_db, lap_peldak = szamlalo_lapokon(tuple(m for m in SIGLA_MINTAK if m in jelmagyarazat), abbr_nelkul=True)
     peldak.extend(lap_peldak[:max(0, 3 - len(peldak))])
     return tabla_db, lap_db, peldak
 
@@ -522,23 +560,33 @@ def szamol_sece_homonim_alsor():
     if lap_utak() is None:
         return tabla_db, None, [kozos]
     lap_db, peldak, nincs_lapon = 0, [], 0
+    hianyzo_referencia = []   # F241-KU6-KIS-s: a referencia párja egyik előnézeten sem áll → nem mérhető, nem hiba
     for g, h, e in b81:
         vart = vart_glossza(h, e)
         if not vart:
             raise RuntimeError('A B81 %s|%s → %s glosszasora hiányzik; a lap-hatás nem mérhető.' % (g, h, e))
         latott = lap_par_latott(g, h)
         if not latott:
-            # A referencia öt párja ismerten a négy lapon áll: hiánya mérési hiba. A többi B81-pár a teljes SECE-adatra
-            # szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető, de nem hiba.
+            # A referencia öt párja ismerten a négy lapon áll; ha egyik előnézeten sem áll, a mérés nem áll meg
+            # (F241-KU6-KIS-s): a pár név szerint a példák közé kerül, a lapszám a mért párokra szól. A többi B81-pár
+            # a teljes SECE-adatra szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető,
+            # de nem hiba.
             if (g, h, e) in SECE_ALSOR_REFERENCIA:
-                raise RuntimeError('A négy előnézet egyikében sem található %s–%s sor; a lap-hatás nem mérhető.' % (g, h))
+                # a lapmérés nem teljes: valódi eltérés nélkül a lap_db None („nem mérhető"), nem 0 (hibátlannak
+                # olvasható lenne); talált eltérés esetén a szám megmarad (lásd a visszatérésnél)
+                hianyzo_referencia.append('%s|%s: a négy előnézet egyikén sem áll (nem mérhető)' % (g, h))
+                continue
             nincs_lapon += 1
             continue
         for azon, szoveg in latott:
             if szoveg != vart:
                 lap_db += 1
                 peldak.append('%s %s|%s: várt=%s; lapon=%s' % (azon, g, h, vart, szoveg))
-    return tabla_db, lap_db, ['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)] + peldak[:2]
+    # a valódi eltérés a „nem mérhető" jelölés előtt áll, hogy a peldak[:3] vágás ne szorítsa ki.
+    # Az újraellenőrzés lelete (2026-12-21): a None csak akkor áll, ha a hiányos mérés valódi eltérést NEM talált;
+    # ha talált, a talált szám nem veszhet el (alsó korlát), a nem teljességet a „nem mérhető" példa jelöli.
+    return tabla_db, (None if (hianyzo_referencia and not lap_db) else lap_db), (
+        ['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)] + peldak[:2] + hianyzo_referencia)
 
 
 _GLOSSZA_SZO_RX = re.compile(r'[a-z]+')
@@ -1112,6 +1160,54 @@ def szamol_s9_usz_egyelemu(gyoker=None):
     return len(hianyzo), lap_db, hianyzo[:3]
 
 
+def szamol_bdb_glossza_elso_alany():
+    """BDB-GLOSSZA-ELSO-ALANY (F241-D20, DT1211): a lap BDB-összegzésének (`pontcim_mero.lapi_szamol`, a lap saját bemenete
+    és hívása) azon egységei, amelyek glosszája a felsorolás első „-ról/-ről” használati alanyával zárul (a forrásban utána újabb
+    „-ról/-ről” tag áll: `kartya_lap._rol_felsorolas_le` felismerése). A felismerés a szabály maga; a generátor fő ági őre
+    (`_rol_fo_ag_vagas`) a tartalomvesztő vágást nem engedi, ezek a sorok nyitottak maradnak (név szerint)."""
+    sys.path.insert(0, ESZKOZOK)
+    import pontcim_mero
+    from lapgen.bemenet import kartya_lap
+    ki, _hibas = pontcim_mero.lapi_szamol(nezetek=('osszegzes',))
+    hibak = sorted('%s: %s' % (k[0], v[1]) for k, v in ki.items()
+                   if k[1] == 'osszegzes' and v[1] and kartya_lap._rol_felsorolas_le(v[1], v[2]) != v[1])
+    return len(hibak), None, hibak[:3]
+
+
+def szamol_bdb_maqqef_alef(gyoker=None):
+    """BDB-MAQQEF-ALEF (F241-KI16-B0-10): a DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli
+    („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopára a MEGJELENÍTÉSI javítólánc
+    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a pontosan pontozott עַל, אֶל, אֶת, אֵת, מַה,
+    כָל (כׇל) után (a betűk között és után legfeljebb te'am; előtte héber betű is állhat) álló, pont nélküli „א” + héber
+    mássalhangzó előfordulásainak száma. A pontozatlan előtag, a más pontozású szó (כָּלִאתִי, כָּֽלְאוּ, כִּיאוֺר) és a pontozott
+    „א” nem számít. A main kódján 20 (a 17 + 3: „בְּכָלאגּוֺיִם”, „כֶּסֶףאֶ֗֗֗לאתּוֺךְ”, „ויבאואֶ֗֗֗לאתּוֺךְ”), a javítás
+    után 0. A `gyoker` a mérendő munkafa gyökere (alap: a repó)."""
+    gyoker = gyoker or GYOKER
+    ta = '[\u0591-\u05af]*'
+    betu = '[\u05d0-\u05ea\ufb1d-\ufb4f]'
+    szavak = (('ע', '\u05b7', 'ל'), ('א', '\u05b6', 'ל'), ('א', '\u05b6\u05b5', 'ת'), ('מ', '\u05b7', 'ה'),
+              ('כ', '\u05b8\u05c7', 'ל'))
+    minta = re.compile('(?:%s)\u05d0(?=%s)' % (
+        '|'.join(a + ta + '[' + v + ']' + ta + b + ta for a, v, b in szavak), betu))
+    sys.path.insert(0, ESZKOZOK)
+    import bdb_rovidites
+    sorok = tsv_sorok(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'))
+    fej = None
+    db, peldak = 0, []
+    for s in sorok:
+        if fej is None:
+            fej = s
+            i_strong, i_szoveg, i_sor = fej.index('strong'), fej.index('szoveg'), fej.index('sorszam')
+            continue
+        if len(s) <= i_szoveg:
+            continue
+        szoveg = bdb_rovidites.heber_sorrend_javit(s[i_szoveg], s[i_strong])
+        for m in minta.finditer(szoveg):
+            db += 1
+            peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[max(0, m.start() - 3):m.end() + 4]))
+    return db, None, peldak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -1126,6 +1222,8 @@ REGISZTER = {
     OK_HU_ILLESZT_SZEMELYJEL: szamol_hu_illeszt_szemelyjel,
     OK_HEBER_SORREND_MAGYAR_ATRENDEZ: szamol_heber_sorrend_magyar_atrendez,
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
+    OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
+    OK_BDB_MAQQEF_ALEF: szamol_bdb_maqqef_alef,
 }
 
 
@@ -1152,7 +1250,7 @@ def prov_sor(scope, forras, ts=None):
 
 def meresi_scope(ok_nev):
     """A számláló valódi területe; a laphatás-jelölt nem teljes adatleltár."""
-    lap = ','.join(CEL_LAPOK) if LAP_KIMENET else 'nincs megadva'
+    lap = _lap_scope()
     if ok_nev == OK_PONTCIM_LAP_JELOLT:
         return 'csak renderelt BDB-apparátuscím-jelölt; lapelőnézet=' + lap
     if ok_nev == OK_GK27_HIANY_ELFEDES:

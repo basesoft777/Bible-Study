@@ -457,6 +457,16 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A D49 kiegészítése** (a szerkesztő: „ez kiüti az egyszere több adatelőkészitést”; „nem mérjük majd én követem”): a MiniMax-futások párhuzamosan mehetnek, mindegyik saját terminálfülön, saját eldobható klónban és saját kimeneti fájllal; két futás nem írja ugyanazt a fájlt. A kvótát a szerkesztő követi, nem mérjük. Élő nézet: `C:\Users\bases\.minimax-code\mcode_monitor.py` (asztali parancsikon: „MCode-monitor”).
 - **Elvetve:** a CodeRabbit két lelete a `eszkozok/push_elott.py`-ban (`:1375`, `:1506-1507`) nem kerül a kiadás utáni listára (a szerkesztő, 2026-12-20: „Nem kell”).
 
+### D51 — kiadás előtti lezárási szabály: csak a két kiadandó lap (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő kérdése: „vége lessz valaha ennek a sok javitásnak?”; a javaslatra: „igen, vezessük be a lezárási szabályt”): a KI21 előtt csak az javítandó, ami a HAMART-001 vagy az ISTENTISZT-001 lapon hamis vagy félrevezető. Minden más lelet mérve, okkal és számmal a kiadás utáni listára (KU6) kerül.
+- **Ok:** a teljes adaton futó mérések minden körben új családot hoznak (2026-12-20: Thayer-fejglossza, a görög címszó miatt átugrott első meghatározás, 1457 Strong; maqqef→א, 16 előfordulás), így a kiadás előtti munka nem véges. A két lap hibahelyeinek száma véges; ezt a KI15 méri.
+- **Alkalmazás:** a KI16 családlistája és a KI15 leletei lap szerint szűrve; a B0-9 a kiadás előtt csak a két lap Strongjaira (a teljes javítás a KU6-ra); a maqqef-adatjavítás teljes marad (egy forrásjavítás, a lapon van); a küszöb alatti lapokkal nem foglalkozunk (a szerkesztő, 2026-12-20: „a küszöbb alatti lapokkal nem foglalkozunk”); az ALVIL-001 és az ANTROP-001 16 Károli-alakos keresése a saját következő kiadásukkor (a szerkesztő, 2026-12-20: „ráér a saját következő kiadásukig”).
+
+### D52 — a KI15 teljes átolvasás (a szerkesztő, 2026-12-20)
+- **Döntés** (a szerkesztő, szó szerint: „És döntöttem átolvasás lesz. Mivel a generátor javitását nem zártuk le és ez egyúttal generátor és adatforrás hibakersés is”): a KI15-ben mindkét kiadandó lap (HAMART-001, ISTENTISZT-001) teljes, olvasói átolvasáson megy át a `/kiadas` 3/b szerint (a renderelt teljes lap), a lektor a próza jelölt helyein marad. Felülírja a D46 1. pontját (csak a változott blokkok olvasása).
+- **Ok:** a generátor javítása nem zárult le (2026-12-20: a Thayer-fejglossza két családja 415 és 1457 Strongon, a #1317 a KU6-ra halasztva; a maqqef→א nyers forráshiba), és az átolvasás egyben generátor- és adatforrás-hibakeresés.
+- **Alkalmazás:** minden lelet okkal és réteggel (generátor / adat / próza / nem hiba), a generátor- és adatleletnél a lánc mentén igazolt okkal; a javítás a D51 szerint: a két lapon hamis vagy félrevezető lelet a KI16-ba, a többi okkal a KU6-ra. A tervtábla KI15-sora ennek megfelelően.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |

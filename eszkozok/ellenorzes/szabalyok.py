@@ -5072,6 +5072,72 @@ SZABALY_LEIRAS['E54'] = ('vitatott-forrás lenyomat-kapu (D44): az `adat/vitatot
                          'hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58)')
 
 
+# ---------------------------------------------------------------------------
+# E55 -- a MiniMax munkája nem vehető vissza: a MiniMax-feladat PR-ban a kód- és adatcommit MiniMax-jelölést hordoz (F241-NEGY-KAPU)
+# ---------------------------------------------------------------------------
+# A PR MiniMax-feladat, ha a címkéi közt `minimax` áll, vagy a leírás első nem üres sora `MiniMax-feladat`-tal kezdődik. Ilyen PR-ban a
+# kódot vagy adatsort érintő commit (`adat/**/*.tsv`, `konkordancia/**/*.tsv`, `eszkozok/**/*.py`, a tesztfájlokon kívül) üzenete
+# `Co-Authored-By: MiniMax-M4` sort hordoz. A Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv` mérő TSV, bármi más,
+# ami nem kód és nem adat) lehet. A merge-commit nem számít. A PR-jelölést a futtat.py a `gh pr view`-ból adja (nincs jelölés: nincs mérés).
+
+E55_TRAILER_RX = re.compile(r'^\s*Co-Authored-By:\s*MiniMax-M4\b', re.IGNORECASE | re.MULTILINE)
+E55_LEIRAS_ELO = 'minimax-feladat'
+E55_CIMKE = 'minimax'
+E55_TESZT_RX = re.compile(r'(^|/)(teszt|test)_[^/]*$|(^|/)tesztek/')
+
+
+def e55_minimax_pr(pr_jel):
+    """Igaz, ha a PR MiniMax-feladat: `minimax` címke vagy a leírás első nem üres sora `MiniMax-feladat`-tal kezdődik. `pr_jel`: {'labels': [...], 'body': str}."""
+    if not isinstance(pr_jel, dict):
+        return False
+    if any(str(c).strip().lower() == E55_CIMKE for c in pr_jel.get('labels') or []):
+        return True
+    for sor in str(pr_jel.get('body') or '').replace('\r\n', '\n').split('\n'):
+        if sor.strip():
+            return sor.strip().lstrip('#*_ `>').lower().startswith(E55_LEIRAS_ELO)
+    return False
+
+
+def e55_kod_vagy_adat(fajl):
+    """Igaz, ha az út adatsor (`adat/`, `konkordancia/` alatti .tsv) vagy nem-teszt `eszkozok/**/*.py`."""
+    f = fajl.replace('\\', '/')
+    if E55_TESZT_RX.search(f):
+        return False
+    if f.endswith('.tsv') and f.startswith(('adat/', 'konkordancia/')):
+        return True
+    return f.endswith('.py') and f.startswith('eszkozok/')
+
+
+def e55_minimax_commit(base_ref, head_ref, pr_jel, root=None):
+    """E55: MiniMax-feladat PR-ban a kódot/adatot érintő commit üzenete hordozza a `Co-Authored-By: MiniMax-M4` sort."""
+    if not base_ref or not head_ref or not e55_minimax_pr(pr_jel):
+        return []
+    root = root or ROOT
+    lista = _e53_git(root, 'log', '--no-merges', '--reverse', '--format=%H', '%s..%s' % (base_ref, head_ref))
+    talalatok = []
+    for h in (lista or '').split():
+        fajlok = [f for f in (_e53_git(root, 'diff-tree', '--no-commit-id', '--name-only', '-r', '--root', h) or '').split('\n') if f.strip()]
+        erintett = [f for f in fajlok if e55_kod_vagy_adat(f)]
+        if not erintett:
+            continue
+        uzenet = _e53_git(root, 'show', '-s', '--format=%B', h) or ''
+        if E55_TRAILER_RX.search(uzenet):
+            continue
+        talalatok.append(Talalat('E55', SZINT['E55'], erintett[0], 0,
+                                 'a %s commit kód- vagy adatfájlt érint (%s%s), de az üzenetében nincs `Co-Authored-By: MiniMax-M4` sor; '
+                                 'a MiniMax-feladat PR-ban a kódot és az adatot a MiniMax írja és jelöli (a munkája nem vehető vissza), '
+                                 'a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv` mérő TSV) lehet'
+                                 % (h[:9], ', '.join(erintett[:3]), ', …' if len(erintett) > 3 else '')))
+    return talalatok
+
+
+SZINT['E55'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E55')
+SZABALY_LEIRAS['E55'] = ('MiniMax-jelölés kapu (F241-NEGY-KAPU): a MiniMax-feladatnak jelölt PR-ban (`minimax` címke vagy a leírás első sora `MiniMax-feladat`) '
+                         'a kódot (`eszkozok/**/*.py`, tesztfájlokon kívül) vagy adatsort (`adat/**/*.tsv`, `konkordancia/**/*.tsv`) érintő commit üzenete '
+                         '`Co-Authored-By: MiniMax-M4` sort hordoz; a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv`) lehet')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

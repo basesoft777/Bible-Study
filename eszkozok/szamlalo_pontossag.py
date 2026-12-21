@@ -17,7 +17,7 @@ szerinti lezárás), mintavételnél a `meres` mező `n=` értéke. Kizárt sor:
 számít (`kizart` darab); a lapjának (az első `[A-Z][A-Z0-9]*-\\d{3}` azonosító) szerepelnie kell az
 `adat/lap_befagyasztas.tsv` `id` oszlopában, különben az állapot-kapu HIBA.
 
-A mérés és az ok kapcsa az `adat/szamlalo_meresek.tsv` (SEMA 2.101): `ok_id meres pontossag teljesseg nyitott elfogadva proveniencia`;
+A mérés és az ok kapcsa az `adat/szamlalo_meresek.tsv` (SEMA 2.101): `ok_id meres pontossag teljesseg nyitott elfogadva elfogadva_teljesseg proveniencia`;
 a `hibaokok.tsv` sémája nem változik. A kapu két részből áll:
   (A) állapot-kapu: a fej-állapot MINDEN `hibaokok.tsv`-sorára: a `utana` egész; nyitott ok nem 0-s számlálóval nem
       lehet 0 (K54 kapu-döntés 2) -- kivéve, ha a számláló név szerint nyitottat ír (`nyitott` > 0: JELZÉS, következetes,
@@ -34,6 +34,19 @@ Elfogadott pontosság (az orkesztrátor döntése, a szerkesztő 2026-12-14-i sz
 elfogadás) vagy nem üres szöveg, amely a döntést nevezi meg; ha nem `-`, a küszöb alatti pontosság (n ≥ `min_n`) nem HIBA,
 hanem JELZÉS. Csak a pontossági küszöbre hat: a nyitott+0, a kész ok ÁLNEGATÍV-ja, az elavult mérés és a teljesség
 szabálya változatlan. Küszöb feletti (vagy nem értelmezhető) pontosságnál az elfogadás felesleges (FIGYELMEZTETÉS).
+Elfogadott teljesség (a kapitány, F241 D41, 2026-12-20; DT-F241kielf): az `elfogadva_teljesseg` mező `-` vagy
+`elfogadott teljesség <X.XX> (…)`, a zárójelben döntéshivatkozással ÉS `lejárat: N<szám>` résszel; mindig lejárattal. HIBA,
+ha az alak rossz, nincs döntéshivatkozás, nincs lejárat, az érték nem egyezik a mérésből újraszámolt teljességgel, vagy a
+lejárat lejárt. A lejárat két alakú (mindkét elfogadás-mezőre közös, `lejarat_lejart`): `lejárat: <szál>/<lépés>` (pl.
+`241/KU6`): lejárt, ha az `adat/terv_lepesek.tsv` (szal, lepes) sorának `allapot`-a `kesz` vagy `elvetve`, vagy a sor nincs;
+`lejárat: N<szám>`: lejárt, ha az `N<szám>` tétel nem nyitott: a `NYITOTT_FELADATOK.md` „## Lezárva” szakasz előtt
+nincs olyan listaelem, amely `**N<szám>` jelöléssel kezdődik (`- **N320** — …`), vagy az (bármelyik) `~~`-jel kezdetű vagy az
+első sorában „lezárva”, „lezárt” vagy „elvetve” áll (a legszigorúbb értelmezés: a hiányzó tétel és a hiányzó fájl is lejárt).
+Ha rendben van, a küszöb alatti teljesség (k ≥ `min_n`, nem `kesz` ok) nem HIBA, hanem JELZÉS; hatástalan (küszöb feletti)
+elfogadásnál FIGYELMEZTETÉS. Csak a teljességi küszöbre hat: a kész ok ÁLNEGATÍV-ja, a pontosság, a nyitott+0 és az elavult
+mérés szabálya változatlan.
+A pontosság elfogadása (`elfogadva`) is kaphat lejáratot (DT-F241kielf): ha van és lejárt, HIBA; ha nincs, az állapot-kapu (A)
+FIGYELMEZTETÉST ad (a régi sorok miatt), a diff-kapu (B) viszont HIBÁT, ha egy új vagy megváltozott `elfogadva` nem nevez lejáratot.
 A mód az `adat/kapu_modok.tsv` `szamlalo_pontossag` sora: `figyelmeztet` esetén minden HIBA FIGYELMEZTETÉSre
 fokozódik le (`[figyelmeztető mód: HIBA lenne]` előtaggal, kilépési kód 0), `bukik` esetén bukik; hiányzó sor: `bukik`.
 
@@ -66,10 +79,14 @@ HIBAOKOK = 'adat/hibaokok.tsv'
 MERESEK = 'adat/szamlalo_meresek.tsv'
 KAPU_MODOK = 'adat/kapu_modok.tsv'
 BEFAGYASZTAS = 'adat/lap_befagyasztas.tsv'
+TERV_LEPESEK = 'adat/terv_lepesek.tsv'
+NYITOTT_FELADATOK = 'NYITOTT_FELADATOK.md'
 BEFAGYASZTOTT_ELOTAG = '[BEFAGYASZTOTT]'
 KAPCSOLO = 'szamlalo_pontossag'
 MERES_OSZLOPOK = ('lap', 'sor', 'csoport', 'itelet', 'reteg', 'bizonyitek')
-MERESEK_OSZLOPOK = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'nyitott', 'elfogadva', 'proveniencia')
+MERESEK_OSZLOPOK = ('ok_id', 'meres', 'pontossag', 'teljesseg', 'nyitott', 'elfogadva', 'elfogadva_teljesseg',
+                    'proveniencia')
+REGI_MERESEK_OSZLOPOK = tuple(o for o in MERESEK_OSZLOPOK if o != 'elfogadva_teljesseg')   # a bevezetés előtti 7 oszlopos séma
 KAPU_MODOK_OSZLOPOK = ('kapcsolo', 'mod', 'meddig', 'szerkeszto_szava', 'datum')
 VALODI, ALPOZITIV, NEM_ELDONTHETO = 'VALÓDI', 'ÁLPOZITÍV', 'NEM ELDÖNTHETŐ'
 MEGTALALT, ALNEGATIV, NEM_IGAZOLT = 'MEGTALÁLT', 'ÁLNEGATÍV', 'NEM IGAZOLT'
@@ -90,6 +107,10 @@ _NYITOTT_SOR_RX = re.compile(r'^\S+ nyitott: (\d+)\s*$')
 _PROVENIENCIA_RX = re.compile(r'^(manual|scope=.+ \| forras=.+ \| ts=.+)$')
 _ELFOGADVA_RX = re.compile(r'^elfogadott pontosság (\d\.\d\d)\b')
 _DONTES_RX = re.compile(r'\bDT(?:\d+|-F\d+[a-z]*)\b')
+_ELFOGADVA_TELJ_RX = re.compile(r'^elfogadott teljesség (\d\.\d\d)\b')
+_LEJARAT_RX = re.compile(r'\blejárat:\s*(N\d+|\d+/[\w-]+)')   # F241-KU6-KIS-ap: a kötőjeles lépés is (241/KU6-b)
+_LEZARVA_SZAKASZ_RX = re.compile(r'^##\s+Lezárva\b')
+_LEZART_JEL_RX = re.compile(r'lezárva|lezárt|elvetve', re.IGNORECASE)
 
 
 class MeresHiba(Exception):
@@ -315,20 +336,64 @@ def elfogadas_rovid(szoveg, hossz=90):
     return szoveg if len(szoveg) <= hossz else szoveg[:hossz - 1].rstrip() + '…'
 
 
-def meresek_tabla(szoveg):
+def n_tetel_nyitott(szoveg, azon):
+    """Nyitott-e az `N<szám>` tétel a `NYITOTT_FELADATOK.md` szövegében (None: a fájl hiányzik: nem nyitott). Nyitott, ha a
+    „## Lezárva” szakasz előtt van `<jel> **<azon>` kezdetű listaelem, és egyik ilyen sem lezárt: nem `~~`-vel kezdődik, és
+    az első sorában nincs „lezárva” / „lezárt” / „elvetve”. A legszigorúbb értelmezés: hiányzó tétel = nem nyitott."""
+    if szoveg is None:
+        return False
+    rx = re.compile(r'^\s*[-*]\s+(~~)?\*\*%s\b' % re.escape(azon))
+    talalt = []
+    for sor in szoveg.replace('\r\n', '\n').split('\n'):
+        if _LEZARVA_SZAKASZ_RX.match(sor):
+            break
+        m = rx.match(sor)
+        if m:
+            talalt.append(not m.group(1) and not _LEZART_JEL_RX.search(sor))
+    return bool(talalt) and all(talalt)
+
+
+def lepes_lejart(terv_szoveg, szal, lepes):
+    """Lejárt-e a `<szál>/<lépés>` lejárat: az `adat/terv_lepesek.tsv` (szal, lepes) sorának `allapot`-a `kesz` vagy `elvetve`,
+    vagy a sor (vagy a tábla) nincs."""
+    if terv_szoveg is None:
+        return True
+    fej, sorok = tabla_sorokkal(terv_szoveg)
+    if not fej or not {'szal', 'lepes', 'allapot'} <= set(fej):
+        return True
+    for _n, mezok in sorok:
+        r = dict(zip(fej, mezok + [''] * (len(fej) - len(mezok))))
+        if r['szal'] == szal and r['lepes'] == lepes:
+            return r['allapot'] in ('kesz', 'elvetve')
+    return True
+
+
+def lejarat_lejart(azon, nyitott_szoveg, terv_szoveg):
+    """A lejárat (`N<szám>` vagy `<szál>/<lépés>`) lejárt-e; a két szöveg a `NYITOTT_FELADATOK.md` és az `adat/terv_lepesek.tsv`."""
+    if '/' in azon:
+        szal, lepes = azon.split('/', 1)
+        return lepes_lejart(terv_szoveg, szal, lepes)
+    return not n_tetel_nyitott(nyitott_szoveg, azon)
+
+
+def meresek_tabla(szoveg, regi_seme=False):
     """(hibák, {ok_id: (sorszám, sor)}) a `szamlalo_meresek.tsv` szövegéből; hibák: [(szint, sor, ok_id, üzenet)].
-    Rossz fejléc esetén a sorokat nem értelmezi (üres szótár, `None` jelzi a fejléchibát a hívónak)."""
+    Rossz fejléc esetén a sorokat nem értelmezi (üres szótár, `None` jelzi a fejléchibát a hívónak). `regi_seme=True` (a
+    diff-kapu base-e): a 7 oszlopos, `elfogadva_teljesseg` nélküli séma is olvasható; a sorokban a kulcs hiányzik."""
     hibak, sorok = [], {}
     fej, rows = tabla_sorokkal(szoveg)
     if fej is None:
         return [(HIBA, 1, '-', 'nincs fejlécsor')], None
-    if fej != MERESEK_OSZLOPOK:
+    oszlopok = MERESEK_OSZLOPOK
+    if regi_seme and fej == REGI_MERESEK_OSZLOPOK:
+        oszlopok = REGI_MERESEK_OSZLOPOK
+    if fej != oszlopok:
         return [(HIBA, 1, '-', 'a fejléc eltér a várttól (%s): %r' % ('\t'.join(MERESEK_OSZLOPOK), fej))], None
     for n, mezok in rows:
-        if len(mezok) != len(MERESEK_OSZLOPOK):
-            hibak.append((HIBA, n, '-', '%d mező a %d helyett' % (len(mezok), len(MERESEK_OSZLOPOK))))
+        if len(mezok) != len(oszlopok):
+            hibak.append((HIBA, n, '-', '%d mező a %d helyett' % (len(mezok), len(oszlopok))))
             continue
-        r = dict(zip(MERESEK_OSZLOPOK, mezok))
+        r = dict(zip(oszlopok, mezok))
         ok = r['ok_id']
         if ok in sorok:
             hibak.append((HIBA, n, ok, '%s: az ok kétszer áll (a %d. sor már mérte)' % (ok, sorok[ok][0])))
@@ -338,6 +403,9 @@ def meresek_tabla(szoveg):
         if not r['elfogadva'].strip():
             hibak.append((HIBA, n, ok, '%s: az `elfogadva` mező üres (`-` a nincs elfogadás, különben a döntést megnevező '
                                        'szöveg)' % ok))
+        if 'elfogadva_teljesseg' in r and not r['elfogadva_teljesseg'].strip():
+            hibak.append((HIBA, n, ok, '%s: az `elfogadva_teljesseg` mező üres (`-` a nincs elfogadás, különben a döntést '
+                                       'és a lejáratot megnevező szöveg)' % ok))
         if not _PROVENIENCIA_RX.match(r['proveniencia']):
             hibak.append((HIBA, n, ok, '%s: a proveniencia üres vagy rossz alakú (`manual` vagy `scope=… | forras=… | '
                                        'ts=…`): %r' % (ok, r['proveniencia'])))
@@ -375,6 +443,12 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
         _bf, brows = tabla_sorokkal(bsz)
         befagyasztott_idk = {m[0] for _n, m in brows if m}
     mero_cache = {}
+    lejarat_szovegek = []
+
+    def lejart(azon):
+        if not lejarat_szovegek:
+            lejarat_szovegek.append((olvas(root, ref, NYITOTT_FELADATOK), olvas(root, ref, TERV_LEPESEK)))
+        return lejarat_lejart(azon, *lejarat_szovegek[0])
 
     def mero(ut):
         if ut not in mero_cache:
@@ -464,6 +538,14 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
                    % (em.group(1), formaz(p)))
             else:
                 elf_jo = True
+                lp = _LEJARAT_RX.search(elf)
+                if lp is None:
+                    uj(FIGYELMEZTETES, MERESEK, m_sor, 'az elfogadott pontosság lejárat nélküli; a lejáratot a KU6 listáján '
+                                                       'kell pótolni')
+                elif lejart(lp.group(1)):
+                    elf_jo = False
+                    uj(HIBA, MERESEK, m_sor, 'az elfogadott pontosság lejárt: a lejárat (%s) nem nyitott (%s / %s)'
+                       % (lp.group(1), NYITOTT_FELADATOK, TERV_LEPESEK))
         if p is not None and p < kuszob:
             if s['n'] >= min_n and elf_jo:
                 resz = elf[em.end():].strip()
@@ -483,6 +565,27 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
         if (p is None or p >= kuszob) and elf_jo:
             uj(FIGYELMEZTETES, MERESEK, m_sor, 'az elfogadás felesleges (a pontosság %s, nincs küszöb alatt)' % formaz(p))
         k, t = s['k'], s['teljesseg']
+        etelj = m['elfogadva_teljesseg'].strip()
+        etelj_jo = False
+        if etelj not in ('', NINCS):
+            tm = _ELFOGADVA_TELJ_RX.match(etelj)
+            lj = _LEJARAT_RX.search(etelj)
+            if not tm:
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva_teljesseg` alakja `elfogadott teljesség <X.XX> (…)`, nem %s'
+                   % elfogadas_rovid(etelj))
+            elif not _DONTES_RX.search(etelj):
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva_teljesseg` nem hivatkozik döntésre (`DT<szám>` vagy '
+                                         '`DT-F<szám><betűk>`)')
+            elif not lj:
+                uj(HIBA, MERESEK, m_sor, 'az `elfogadva_teljesseg` nem nevez lejáratot (`lejárat: N<szám>`): az elfogadás '
+                                         'mindig lejárattal áll')
+            elif tm.group(1) != formaz(t):
+                uj(HIBA, MERESEK, m_sor, 'az elfogadott teljesség %s, a mérésből újraszámolva %s' % (tm.group(1), formaz(t)))
+            elif lejart(lj.group(1)):
+                uj(HIBA, MERESEK, m_sor, 'az elfogadott teljesség lejárt: a lejárat (%s) nem nyitott (%s / %s)'
+                   % (lj.group(1), NYITOTT_FELADATOK, TERV_LEPESEK))
+            else:
+                etelj_jo = True
         if allapot == KESZ:
             if s[ALNEGATIV] > 0:
                 uj(HIBA, MERESEK, m_sor, 'kész ok ismert helye ma is áll (ÁLNEGATÍV %d/%d): a számláló vak, a „kész” hamis'
@@ -490,11 +593,21 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
             elif k == 0:
                 uj(JELZES, MERESEK, m_sor, 'a teljesség nem értelmezett (0/0: nincs élő ismert hely)')
         elif t is not None and t < kuszob:
-            if k >= min_n:
+            if k >= min_n and etelj_jo:
+                resz = etelj[tm.end():].strip()
+                if resz.startswith('(') and resz.endswith(')'):
+                    resz = resz[1:-1].strip()
+                uj(JELZES, MERESEK, m_sor, 'elfogadott teljesség %s (k=%d): %s' % (formaz(t), k, elfogadas_rovid(resz)))
+            elif k >= min_n and etelj not in ('', NINCS):
+                pass        # a rossz `elfogadva_teljesseg`-et fent HIBA jelezte
+            elif k >= min_n:
                 uj(HIBA, MERESEK, m_sor, 'a teljesség %s a küszöb (%s) alatt (k=%d)' % (formaz(t), formaz(kuszob), k))
             else:
                 uj(FIGYELMEZTETES, MERESEK, m_sor, 'kis minta (k=%d < %d): a küszöb nem alkalmazható (teljesség %s)'
                    % (k, min_n, formaz(t)))
+        if etelj_jo and (allapot == KESZ or t is None or t >= kuszob):
+            uj(FIGYELMEZTETES, MERESEK, m_sor, 'az elfogadás felesleges (a teljesség %s, nincs küszöb alatt, vagy kész ok)'
+               % formaz(t))
     return ki
 
 
@@ -512,7 +625,7 @@ def _dontes_nelkul(szoveg):
 
 def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
     """A diff-kapu hatálya alá eső okok: új sor, változott `szamlalo`, `kesz`-re váltó `allapot`, vagy a base-hez képest
-    megváltozott, nem `-` `elfogadva` mező (a két mérés-szótár `{ok_id: (sor, sor-dict)}`; hiányuk esetén az utolsó
+    megváltozott, nem `-` `elfogadva` vagy `elfogadva_teljesseg` mező (a két mérés-szótár `{ok_id: (sor, sor-dict)}`; hiányuk esetén az utolsó
     feltétel nem érvényesül)."""
     ki = []
     regi_meresek, uj_meresek = regi_meresek or {}, uj_meresek or {}
@@ -520,9 +633,15 @@ def hatalyos_sorok(regi, uj, regi_meresek=None, uj_meresek=None):
         elozo = regi.get(ok_id)
         elf = _dontes_nelkul(uj_meresek[ok_id][1]['elfogadva'].strip()) if ok_id in uj_meresek else NINCS
         regi_elf = _dontes_nelkul(regi_meresek[ok_id][1]['elfogadva'].strip()) if ok_id in regi_meresek else None
+        etj = (_dontes_nelkul(uj_meresek[ok_id][1].get('elfogadva_teljesseg', NINCS).strip())
+               if ok_id in uj_meresek else NINCS)
+        # régi sémájú base: az `elfogadva_teljesseg` első bevezetése sémaváltás, nem változás (a kapitány, F241 D41)
+        regi_etj = (_dontes_nelkul(regi_meresek[ok_id][1].get('elfogadva_teljesseg', etj).strip())
+                    if ok_id in regi_meresek else None)
         if (elozo is None or elozo.get('szamlalo') != r.get('szamlalo')
                 or (r.get('allapot') == KESZ and elozo.get('allapot') != KESZ)
-                or (elf not in ('', NINCS) and elf != regi_elf)):
+                or (elf not in ('', NINCS) and elf != regi_elf)
+                or (etj not in ('', NINCS) and etj != regi_etj)):
             ki.append(ok_id)
     return ki
 
@@ -542,7 +661,14 @@ def diff_ellenorzes(alap, fej, root=None, valtozott=None):
         return []
     ki = []
     regi_msz = fajl_refnel(root, alap, MERESEK)
-    regi_meresek = (meresek_tabla(regi_msz)[1] or {}) if regi_msz is not None else {}
+    regi_meresek = (meresek_tabla(regi_msz, regi_seme=True)[1] or {}) if regi_msz is not None else {}
+    for ok_id, (m_sor, m) in meresek.items():      # új vagy megváltozott `elfogadva` lejárat nélkül (DT-F241kielf)
+        elf = m['elfogadva'].strip()
+        if (elf not in ('', NINCS) and not _LEJARAT_RX.search(elf)
+                and (ok_id not in regi_meresek
+                     or _dontes_nelkul(elf) != _dontes_nelkul(regi_meresek[ok_id][1]['elfogadva'].strip()))):
+            ki.append((HIBA, MERESEK, m_sor, ok_id, '%s: az új vagy megváltozott `elfogadva` nem nevez lejáratot '
+                                                    '(`lejárat: N<szám>` vagy `lejárat: <szál>/<lépés>`)' % ok_id))
     for ok_id in hatalyos_sorok(regi, uj, regi_meresek, meresek):
         if ok_id not in meresek:
             continue        # a hiányzó mérés-sort az (A) jelzi

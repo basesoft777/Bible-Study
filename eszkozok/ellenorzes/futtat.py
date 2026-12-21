@@ -29,6 +29,7 @@ diff-refekkel hivja, csak a helyi, kezi futtatashoz marad tartalek.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -401,7 +402,28 @@ def elo_pr_cim(payload_cim, esemeny='', pr_szam='', futtat_gh=None, uzenet=None)
     return payload_cim
 
 
-def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', commit_uzenet='', esemeny=''):
+def elo_pr_jel(esemeny='', pr_szam='', futtat_gh=None, uzenet=None):
+    """E55: a PR címkéi és leírása futáskor a GitHub API-ból (`gh pr view <szám> --json labels,body`, a CI saját GH_TOKEN-jével):
+    {'labels': [...], 'body': str}. Nem PR-esemény, nincs szám vagy az API nem érhető el: None (az E55 ilyenkor nem mér), és ezt kiírja (stderr)."""
+    uzenet = uzenet or (lambda t: print(t, file=sys.stderr))
+    if esemeny != 'pull_request' or not str(pr_szam).strip():
+        return None
+    futtat_gh = futtat_gh or (lambda szam: subprocess.run(
+        ['gh', 'pr', 'view', str(szam), '--json', 'labels,body'],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60))
+    try:
+        p = futtat_gh(str(pr_szam).strip())
+        if p.returncode == 0:
+            adat = json.loads(p.stdout.decode('utf-8', 'replace'))
+            return {'labels': [c.get('name', '') for c in adat.get('labels') or [] if isinstance(c, dict)], 'body': adat.get('body') or ''}
+        ok = 'kilepes=%s %s' % (p.returncode, p.stderr.decode('utf-8', 'replace').strip()[:200])
+    except (OSError, ValueError, subprocess.SubprocessError, AttributeError) as exc:
+        ok = '%s' % exc
+    uzenet('E55: a PR cimkeit/leirasat az API nem adta (%s); az E55 nem merhet' % ok)
+    return None
+
+
+def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', commit_uzenet='', esemeny='', pr_jel=None):
     """Visszaad: {szabaly: [Talalat, ...]} -- a Talalat.szint mar a vegleges
     (D8-cal leminositett) szint."""
     valtozott_fajlok = [f for f in valtozott_fajlok if not kizart_e(f)]  # D14
@@ -455,6 +477,8 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
     nyers['E53'] = [] if teljes else SZ.e53_szabalymaradek(diff_alap, diff_fej)
     # E54 (D44): vitatott-forrás lenyomat-kapu; base..head kell, --teljes módban nincs
     nyers['E54'] = [] if teljes else SZ.e54_vitatott_lenyomat(diff_alap, diff_fej)
+    # E55 (F241-NEGY-KAPU): MiniMax-feladat PR-ban a kód-/adatcommit MiniMax-jelölést hordoz; base..head és PR-jelölés kell, --teljes módban nincs
+    nyers['E55'] = [] if teljes else SZ.e55_minimax_commit(diff_alap, diff_fej, pr_jel)
     # E35 (F169.3): a commitolt nyilt_mag/ naprakesz, ha a PR adat-tablat vagy az exportgeneratort modositja
     nyers['E35'] = SZ.e35_nyilt_mag_naprakesz(valtozott_fajlok, teljes)
     # E16: push-esemenynel nincs PR-cim, ezert nem ertelmezett (a PR-en fut)
@@ -574,6 +598,7 @@ def main():
             diff_alap=args.diff_alap, diff_fej=args.diff_fej,
             pr_cim=elo_pr_cim(args.pr_cim, args.esemeny, os.environ.get('E26_PR_SZAM', '')),
             commit_uzenet=commit_uzenet, esemeny=args.esemeny,
+            pr_jel=elo_pr_jel(args.esemeny, os.environ.get('E26_PR_SZAM', '')),
         )
     szoveg, hiba_van = jelentes_szoveg(eredmeny, args.teljes, args.minta, args.esemeny)
     print(szoveg)

@@ -142,6 +142,41 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertGreater(len(peldak), 0)
         self.assertTrue(any('Kt' in p for p in peldak))
 
+    def test_a_lapon_az_abbr_jelolt_jel_nem_hiba_csak_a_nyers(self):
+        # F241-KI16 (D7): a lapgen a jelmagyarázat jeleit <abbr>-ral jelöli; a lap-oldal a jelmagyarázatban álló, de
+        # <abbr> nélküli (nyers) előfordulást számolja.
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('# Lap\n<abbr class="rovidites" title="Wellhausen">We</abbr> és <abbr class="rovidites" '
+                       'title="x">Jastr</abbr>, de nyersen: We, Kt.')
+        tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
+        self.assertEqual((tabla_db, lap_db), (0, 2))   # a nyers We és Kt; a két jelölt nem
+        self.assertTrue(all('<abbr' not in p for p in peldak), peldak)
+
+    def test_a_lapon_a_csupa_jelolt_lap_nulla(self):
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('<abbr class="rovidites" title="a jel \'We\' jelentése">We</abbr> '
+                       '<abbr class="rovidites" title="x">Dy</abbr>')
+        self.assertEqual(HS.szamol_szotari_jel()[1], 0)
+
+    def test_a_lapon_a_jelmagyarazatban_nem_allo_jel_nem_a_lap_oldali_hiba(self):
+        # a jelmagyarázatban nem álló jel hiányát a tábla-oldal és a névszerinti jelentés mutatja, nem a lapmutató
+        self._ir_jelek(['We'])
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('# Lap\nnyersen: We, Jastr, Kt.')
+        self.assertEqual(HS.szamol_szotari_jel()[1], 1)   # csak a We (a jelmagyarázatban álló); Jastr, Kt nem
+
+    def test_a_jelmagyarazatban_nem_allo_jelet_a_szamlalo_nem_meri_es_ezt_kimondja(self):
+        # E5: a SIGLA_MINTAK minden jele a jelmagyarázatban áll, a hiányzókat (Dl, Zim …) senki nem méri: az állítás
+        # a számláló megjegyzésében és a hibaokok.tsv leírásában kimondott.
+        self.assertTrue(set(HS.SIGLA_MINTAK) <= HS.bdb_jelmagyarazat())
+        forras = inspect.getsource(HS.szamol_szotari_jel)
+        self.assertIn('a számláló nem méri', forras)
+        self.assertNotIn('hiányát a tábla-oldal mutatja', forras)
+        with open(os.path.join(HS.GYOKER if False else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               'adat', 'hibaokok.tsv'), encoding='utf-8') as f:
+            sor = next(s for s in f.read().split('\n') if s.startswith('szotari_jel\t'))
+        self.assertIn('a számláló nem méri', sor.split('\t')[1])
+
     def test_a_nincs_talalat(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg, jelek nélkül\tkezi\t\t\t\t'])
         self._ir_lapok('nincs itt semmi')
@@ -180,6 +215,110 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertTrue(all(r in b81 for r in HS.SECE_ALSOR_REFERENCIA))
         self.assertEqual(peldak[0], 'B81 referencián kívüli sor: %d' % (len(b81) - len(HS.SECE_ALSOR_REFERENCIA)))
         self.assertEqual([x for x in b81 if not HS.vart_glossza(x[1], x[2])], [])
+
+    def _alsor_elonezet(self, antrop_g5590=True):
+        """Szintetikus négylapos előnézet a referencia öt párjával (a várt glosszával); az ANTROP-lapon a G5590|H2416
+        sor elhagyható (a generátor kivette, vagy a lap másképp jeleníti meg)."""
+        v = {(h, e): HS.vart_glossza(h, e) for _, h, e in HS.SECE_ALSOR_REFERENCIA}
+        hamart = '\n'.join([
+            '**G1311 — διαφθείρω**', '| x | y | H2254 | %s |' % v[('H2254', 'H2254B')],
+            '| x | y | H2717 | %s |' % v[('H2717', 'H2717A')],
+            '**G5351 — φθείρω**', '| x | y | H2254 | %s |' % v[('H2254', 'H2254B')],
+            '**G5356 — φθορά**', '| x | y | H2256 | %s |' % v[('H2256', 'H2256D')], ''])
+        antrop = ('**G5590 — ψυχή**\n| x | y | H2416 | %s |\n' % v[('H2416', 'H2416E')]) if antrop_g5590 else 'semmi\n'
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon, t in (('HAMART-001', hamart), ('ISTENTISZT-001', 'semmi\n'), ('TEREMT-001', 'semmi\n'),
+                        ('ANTROP-001', antrop)):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), t)
+        HS.LAP_KIMENET = kimenet
+
+    def test_s_alsor_lap_kimenet_negy_lapon_fut(self):
+        # őr: a nem-referencia B81-párok (a K54-ben a G0172–H0441) hiánya nem RuntimeError (3bf19478a)
+        self._valos_adat()
+        self._alsor_elonezet()
+        tabla_db, lap_db, _ = HS.szamol_sece_homonim_alsor()
+        self.assertEqual((tabla_db, lap_db), (0, 0))
+
+    def test_s_alsor_lap_kimenet_hianyzo_referenciaparral_sem_omlik_ossze(self):
+        # F241-KU6-KIS-s: a referencia egy párja (G5590|H2416) a négy előnézet egyikén sem áll → ma RuntimeError
+        # („A négy előnézet egyikében sem található G5590–H2416 sor”); a várt: a mérés lefut, a pár név szerint
+        # „nem mérhető”-ként a példák közt áll, a lapszám a mért párokra szól
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        # a lap_db elvárása (nem 0, hanem None: nem mérhető) a test_s_alsor_hianyzo_referenciapar_nem_hibatlan_nulla-ban
+        self.assertEqual(tabla_db, 0)
+        self.assertTrue(any('G5590' in p and 'H2416' in p for p in peldak), peldak)
+
+    def test_s_alsor_hianyzo_referenciapar_nem_hibatlan_nulla(self):
+        # F241-KU6-KIS-s, az Opus-ellenőr lelete a #1340-en: ha a referencia egy párja egyik előnézeten sem áll, a
+        # lapmérés nem teljes; a lap_db nem lehet 0 (hibátlannak olvasható), hanem None („nem mérhető”), a pár neve
+        # pedig „nem mérhető” jelöléssel a példák közt áll
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        self.assertEqual(tabla_db, 0)
+        self.assertIsNone(lap_db)
+        self.assertTrue(any('G5590|H2416' in p and 'nem mérhető' in p for p in peldak), peldak)
+
+    def test_s_alsor_valodi_elteres_a_hianyzo_par_jelolese_elott(self):
+        # F241-KU6-KIS-s: két hiányzó referenciapár mellett egy valódi lapeltérés (G1311|H2717 rossz glosszával) a
+        # kimeneti 3 példa közé jut (sor_4col: peldak[:3]); a valódi eltérés a „nem mérhető” jelölés előtt áll
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        hamart = os.path.join(HS.LAP_KIMENET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')
+        with open(hamart, encoding='utf-8') as f:
+            t = f.read()
+        v = HS.vart_glossza('H2717', 'H2717A')
+        t = t.replace('| x | y | H2717 | %s |' % v, '| x | y | H2717 | ROSSZ-GLOSSZA |')
+        t = t.replace('**G5356 — φθορά**', '**G9999 — semmi**')  # a G5356|H2256 pár is eltűnik
+        _ir(hamart, t)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        kimenet = HS.sor_4col('x', tabla_db, lap_db, peldak).split('\t')[3]
+        self.assertIn('G1311|H2717', kimenet)
+        # az újraellenőrzés lelete (2026-12-21): a None csak akkor áll, ha a hiányos mérés valódi eltérést NEM talált; a
+        # talált eltérések száma (itt 1) nem veszhet el (alsó korlát; a nem teljességet a „nem mérhető” példa jelöli)
+        self.assertEqual(lap_db, 1)
+        self.assertIn('ROSSZ-GLOSSZA', kimenet)
+        elteres = next(i for i, p in enumerate(peldak) if 'ROSSZ-GLOSSZA' in p)
+        hianyzo = [i for i, p in enumerate(peldak) if 'nem mérhető' in p]
+        self.assertTrue(hianyzo, peldak)
+        self.assertLess(elteres, min(hianyzo), peldak)
+
+    def test_uj_meresi_scope_reszleges_lapkeszletnel_csak_a_mert_lapok(self):
+        # F241-KU6-KIS-ÚJ, az Opus-ellenőr lelete a #1340-en: két lap van meg a négyből → a provenienciasor
+        # lapelőnézet-része csak a két mért lapot nevezi meg; a hiányzó lap legfeljebb „hiányzik: …” alakban állhat
+        import contextlib
+        import io
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon in ('HAMART-001', 'TEREMT-001'):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), 'semmi\n')
+        HS.LAP_KIMENET = kimenet
+        with contextlib.redirect_stderr(io.StringIO()):
+            scope = HS.meresi_scope('BARMELY-OK')
+        mert = scope.split('hiányzik')[0]
+        self.assertIn('HAMART-001', mert)
+        self.assertIn('TEREMT-001', mert)
+        self.assertNotIn('ISTENTISZT-001', mert)
+        self.assertNotIn('ANTROP-001', mert)
+
+    def test_uj_lap_utak_hianyzo_lap_kimarad_figyelmeztetessel(self):
+        # F241-KU6-KIS-ÚJ: két lap van meg a négyből → nincs kivétel, a két meglévő útja jön vissza, és a stderr
+        # figyelmeztetés a két hiányzót név szerint megnevezi
+        import contextlib
+        import io
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon in ('HAMART-001', 'TEREMT-001'):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), 'semmi\n')
+        HS.LAP_KIMENET = kimenet
+        hiba = io.StringIO()
+        with contextlib.redirect_stderr(hiba):
+            utak = HS.lap_utak()
+        self.assertEqual(sorted(os.path.basename(u) for u in utak),
+                         ['HAMART-001_TUDOMANYOS.md', 'TEREMT-001_TUDOMANYOS.md'])
+        self.assertIn('ISTENTISZT-001', hiba.getvalue())
+        self.assertIn('ANTROP-001', hiba.getvalue())
+        self.assertNotIn('HAMART-001', hiba.getvalue())
 
     def test_d_tobbstrongos_cella_bontasa(self):
         self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(a szólista csak a szóalakot közli)*',
@@ -466,6 +605,23 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(HS.CSOPORT_SOROK[HS.OK_HEBER_SORREND_MAGYAR_ATRENDEZ],
                          ['beagyazott (szándékos, nem hibaszám): 1'])
 
+    def test_bdb_maqqef_alef(self):
+        """F241-KI16-B0-10: a megjelenítési lánc utáni, maqqéf helyén álló „א”: a lánc a mintát feloldja (0); ha a
+        feloldás kiesik, a számláló a két valódi helyet számolja, a valódi szavakat nem."""
+        fej = 'strong\tsorszam\tbdb_id\talszocikk\tszakasz\tresz\tutvonal\tjelolo\tjel\tgyakorisag\tszoveg\tillesztes\tforras\tforras_hash'
+        _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([fej] + [
+            'H9999\t1\tB1\t\t\t\t\t\t\t\tx עַלאשֵׁם y\t\t\t',
+            'H9999\t2\tB2\t\t\t\t\t\t\t\tx בְּכָלאגּוֺיִם y\t\t\t',
+            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת כָּלִאתִי y\t\t\t']) + '\n')
+        db, lap, peldak = HS.szamol_bdb_maqqef_alef()
+        self.assertEqual((db, lap), (0, None))
+        sys.path.insert(0, ESZKOZOK)
+        import bdb_rovidites
+        with unittest.mock.patch.object(bdb_rovidites, 'maqqef_alef_javit', lambda t: t):
+            db, lap, peldak = HS.szamol_bdb_maqqef_alef()
+        self.assertEqual((db, lap), (2, None))
+        self.assertIn('H9999 sz2', peldak[1])
+
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
 import folt_szamlalo as FS  # noqa: E402
@@ -473,7 +629,8 @@ import folt_szamlalo as FS  # noqa: E402
 # Héber alakok kódpontokkal (CLAUDE.md „Shell”): ע/א + qamec, lamed, he.
 H_ALA_HIBAS = 'עָלָה'      # forrásbeli hibás alak (ajin)
 H_ALA_JO = 'אָלָה'         # a Macula lemmája (alef)
-H_KALA = 'כָּלָה'      # kaf + qamec + dages (NFC-sorrend)
+H_KALA = 'וָלָה'       # vav + qamec: a ב/ו pár a szűkítés (F241 számláló-szűkítés, `teszt_ki_sece_betucsere.py`) engedett
+                         # párja; a régi כ/ב fixtúra az új szabállyal BETUPAR-kizárás volna
 H_BALA_NEM_NFC = 'בָּלָה'  # bet + dages + qamec: NEM NFC
 H_BALA_NFC = 'בָּלָה'
 

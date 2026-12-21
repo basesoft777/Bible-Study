@@ -13,6 +13,7 @@ kiadás szerint kimarad; így az M2-ben 40 azonosító állt a pilot 39 mért ad
 import importlib.util
 import os
 import re
+import sys
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
@@ -53,6 +54,19 @@ tanulmany_regiszter = _eszkoz_modul('tanulmany_regiszter')
 bdb_vj_szabaly = _eszkoz_modul('bdb_vj_szabaly')   # a 2.29 sorainak minősítése, közös a lexikon-generátorral (DT-F104d/e)
 szotari_glossza = _eszkoz_modul('szotari_glossza')   # a szótári glossza-szabály, közös a lexikon-generátorral (F187)
 bdb_tagolas = _eszkoz_modul('bdb_tagolas')   # a BDB tagolása a szakasztáblából, közös a lexikon-generátorral (F182, F33)
+
+
+def _lapgen_kartya():
+    """A lapgen bemeneti `kartya` modulja (F241-KI16): a szótári jel-felismerés végleges szabálya (`_nem_jel`, `_MU_JEL`, a héber
+    határ) egy helyen áll, az olvasó ezt használja, másolat nélkül. Az import könnyű (csak stdlib és lapgen-modulok, adatbázis nélkül)."""
+    esz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if esz not in sys.path:
+        sys.path.append(esz)
+    from lapgen.bemenet import kartya
+    return kartya
+
+
+_KARTYA = _lapgen_kartya()
 
 JELLEG = {
     'forras': ('forrásadat', 'jelleg-forras', 'változtatás nélkül egy adatkészletből'),
@@ -1239,8 +1253,10 @@ def _bdb_jelek_betolt():
 BDB_JELEK = _bdb_jelek_betolt()
 _FORRASJEL = sorted((j for j, (_, cs, _o) in BDB_JELEK.items() if cs == 'forrásjel'), key=len, reverse=True)
 _SZOJEL = sorted((j for j, (_, cs, _o) in BDB_JELEK.items() if cs != 'forrásjel'), key=len, reverse=True)
-_HATAR = r'\w֐-׿יִ-ﭏ'
-_SZOJEL_RE = re.compile(r'(?<![%s])(%s)(?![%s])' % (_HATAR, '|'.join(re.escape(j) for j in _SZOJEL), _HATAR))
+# A jel-felismerés szabálya a lapgenben áll (`lapgen.bemenet.kartya`: `_nem_jel`, `_MU_JEL`, `_HEBER_BLOKKOK`); ide csak a határ-minta kerül:
+# a „^” utáni mű-sigla nem jel, és a héber határ csak a két héber blokk (a ⅏ U+214F nem héber karakter).
+_HATAR = r'\w' + ''.join('%s-%s' % ab for ab in _KARTYA._HEBER_BLOKKOK)
+_SZOJEL_RE = re.compile(r'(?<![%s%s])(%s)(?![%s])' % (_HATAR, re.escape(_KARTYA._MU_JEL), '|'.join(re.escape(j) for j in _SZOJEL), _HATAR))
 _FJ = '|'.join(re.escape(j) for j in _FORRASJEL)
 _FORRAS_ZAROJEL_RE = re.compile(r'\(((?:(?:mind|mindkettő|mindhárom)\s+)?(?:%s)(?:\s+(?:%s))*)\)' % (_FJ, _FJ))
 _FORRAS_BETU_RE = re.compile(r'(?<![\w])(%s)(?![\w])' % _FJ)
@@ -1272,6 +1288,8 @@ def _jeles(szoveg, talalt=None):
 def _jeles_szojel(s, talalt):
     ki, poz = Markup(''), 0
     for m in _SZOJEL_RE.finditer(s):
+        if _KARTYA._nem_jel(m.group(1), s, m):
+            continue
         ki += escape(s[poz:m.start()]) + _abbr(m.group(1))
         if talalt is not None:
             talalt.add(m.group(1))
@@ -1921,10 +1939,6 @@ def _szk_glossza(cx, n, tn, jel, al, cimke):
     kezi = cx['cimkek'].get(ut, '') if cimke == vj.fo else ''
     sajat = jel if not al else '%s.%s' % (jel, al)
     gl = szotari_glossza.bdb_olvasoi_glossza(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
-    if not gl and not kezi:
-        # a vonzat-jegyzet szabály (F241-D20) kiürítette: a szerver pótcíme („2 +?”, „b. + más szám …”) rosszabb volna a régi
-        # címnél, ezért itt a régi cím áll (a független ellenőr lelete; a pótcím javítása követő tétel)
-        gl = szotari_glossza._bdb_olvasoi_glossza_alap(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
     if gl == 'szemben':         # „szemben עֶרֶב …” (H1242 1.e): a cím az olvasói alak „ellentétben: X” része, a héber szóval
         m = re.match(r'\s*(%s)' % re.escape(F('szk.ellentetben', szo='')) + r'\s*\S+', szokartya_szoveg.olvasoi(n['szoveg'] or '', elotte=cx.get('sorrend')))
         gl = m.group(0).strip() if m else gl

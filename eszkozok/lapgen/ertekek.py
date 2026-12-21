@@ -110,6 +110,7 @@ class FeloldasFajta(enum.Enum):
     JAHVE_CIMSZO = 'jahve_cimszo'    # a י׳, ha a címszó is י-vel kezdődik: mindkettő
     ALTALANOS = 'altalanos'          # a feloldás a szócikk szövegéből derül ki
     SZAKSZO = 'szakszo'              # latin nyelvtani szó, forrásjel, rövidítés: a névtábla `bdb_szakszo` sora (O78)
+    BDB_JEL = 'bdb_jel'              # a BDB jelmagyarázatának jele (tudós, kiadás, szövegtanú): a B84 sora (F241-KI16)
 
 
 class Dontes(enum.Enum):

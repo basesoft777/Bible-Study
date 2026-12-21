@@ -469,7 +469,50 @@ def _bdb_utoszuro(gl, hu):
         gl = _elotag_utani_glossza(gl)
     if gl and _zarojelnel_csonka(gl, hu):
         gl = None
+    if gl:
+        # F241-D20, DT1211: a felsorolás első „-ról/-ről” alanya a fő ágon is elmarad (ugyanaz a szabály, mint a tartalék-ágakon),
+        # a fő ági őrrel (`_rol_fo_ag_vagas`)
+        gl = _rol_fo_ag_vagas(gl, hu)
     return gl
+
+
+_ROL_FO_META = frozenset(('tárgyatlanul', 'tárgyasan', 'átvitten', 'képesen', 'abszolút használatban', 'egyes számban',
+                          'többes számban', 'szó szerint', 'mikor'))
+
+
+def _rol_fo_ag_vagas(gl, hu):
+    """A `_rol_felsorolas_le` a fő ág (`bdb_olvasoi_glossza`) kimenetén, őrrel: a fő ági glossza nem a tartalék-tisztítón ment át,
+    ezért a vágás csak akkor él, ha a maradék tiszta meghatározás. Nem vág, ha (1) a maradékban is áll „-ról/-ről” szó („világítani,
+    a napról, holdról …”, „testi erőről, a kezekről”: a felsorolás maga a meghatározás része); (2) a maradék utolsó tagja nyelvtani
+    vagy használati jelző („Átvitten, mély álomról”, „tárgyatlanul, a vádiról”); (3) a levágott tag névmás vagy „azaz”/„mint”
+    magyarázat („hallani valamiről, valakiről”, „…, azaz következményeikről”). A független mérés (a gazda mintája) szerint e
+    nélkül a vágás tartalmat vitt el."""
+    uj = _rol_felsorolas_le(gl, hu)
+    if not uj or uj == gl:
+        return gl
+    levagott = gl[len(uj):].strip(' ,').lower()
+    # (4) a levágott tag igei szerkezet („letérni útjáról”, H5493: a jelentés része); (5) a forrásban a következő „-ról” tag csak
+    # zárójelben áll („(mind a קִישֹׁן -ról)”, H5158: nem felsorolástag) — a független ellenőr lelete
+    if re.search(r'\w[^\W\daeiouáéíóöőúüű]ni\b', levagott) or re.match(r'(?:azaz|mint\b|valaki|valami|arról|erről)', levagott):
+        return gl
+    n = (hu or '').find(gl)
+    tovabb = re.split(r'\s[—–]\s', hu[n + len(gl):], maxsplit=1)[0] if n >= 0 else ''
+    # az őr szándékosan szűkebb a felismerőnél (`_rol_felsorolas_le`): a `_ROL_TAG_PELDA` hosszabb tagját NEM fogadja el. A
+    # PELDA-tag a teljes táblán mért 21 esetben megszorító vagy használati tag („; különösen …”, „; többes számban …”, „; vö. …”,
+    # „; átvitt értelemben …”), nem párhuzamos felsorolástag; a vágás a szakasz megkülönböztető jegyét vinné el (H4687 3,
+    # H7430 Qal 2.c; F241-KI16-B0-6 elvetve, Opus-ellenőr, #1320)
+    if not _ROL_TAG.search(re.sub(r'\([^()]*\)', '', tovabb)):
+        return gl
+    reszek = [r.strip() for r in uj.split(',')]
+    # (2) a záró használati/nyelvtani jelző („abszolút használatban”, „egyes számban”) a levágott alannyal együtt elmarad, ha előtte
+    # meghatározás áll („leteríttetni, abszolút használatban, lovakról …” → „leteríttetni”); egyedül („Átvitten, …”) nem
+    while len(reszek) > 1 and reszek[-1].lower() in _ROL_FO_META:
+        reszek.pop()
+    uj = ', '.join(reszek)
+    vege = reszek[-1].lower()
+    if re.search(r'(?:ról|ről)\b', uj) or vege in _ROL_FO_META or re.search(r'(?:értelemben|ként)$', vege):
+        return gl
+    return uj
 
 
 _ELOTAG_HATAROZO = re.compile(r'^többnyire\s+(?:mint\s+)?(?:a személy tárgyesetével\s+)?')
@@ -931,9 +974,10 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
                   tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart)
 
 
-def kiejtes_menet(kartyak, latott, kiejto):
+def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):
     """A kész lap kiejtés-pótlása a nyelvrész kártyáin, a lap rendjében: a vázlatsorok, a fejcímek és a kibontott
-    szakaszok címsora (a régi lánc szerint ezek nem idézet-sorok). Utána a digitalizálás jelei (a régi 12. lépés)."""
+    szakaszok címsora (a régi lánc szerint ezek nem idézet-sorok). Utána a BDB
+    kártyákon a jelmagyarázat jelei, majd a digitalizálás jelei (a régi 12. lépés) (`bdb_jelek`: a B84; a Thayer kártyákon nem fut)."""
     for kartya in kartyak:
         for elem in kartya.apparatus:
             if elem.fajta == 'fejcim':
@@ -945,6 +989,8 @@ def kiejtes_menet(kartyak, latott, kiejto):
                 K.latott_kulcsok(fej.kesz.split('\n')[0], latott)
     for kartya in kartyak:
         for elem in kartya.apparatus:
+            if kartya.szotar == SZOTAR_BDB:   # F241-KI16 (D7): a BDB jelmagyarázata (B84); a „^” törlése előtt (E3)
+                K.bdb_jelek(elem.bek, bdb_jelek)
             K.digitalizalas_jelei(elem.bek)
 
 

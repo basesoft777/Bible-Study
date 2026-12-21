@@ -2439,7 +2439,7 @@ def lap_regresszio(mid, lap):
                 hibak.append('döntés nélkül maradt vers: %d' % _szam(o.group(3)))
     else:
         hibak.append('nincs Döntési út (régi szerkezet)')
-    nave = re.search(r'(?ms)^#### (?:4\.)?12\. Tematikus index.*?(?=^#### |^### |^## )', lap)
+    nave = re.search(r'(?ms)^#### (?:4\.[GHK]?)?\d+\. Tematikus index.*?(?=^#### |^### |^## )', lap)
     if not nave or not re.search(r'(?m)^(?:- \*\*|\| (?!---|Téma))', nave.group(0)):
         hibak.append('a Nave-blokk (tematikus index) üres')
     return uj, hibak
@@ -2572,7 +2572,8 @@ def szabaly42_forditas_a_lapon(adat_dir, lex_dir=None):
 def szotari_hivatkozas_hibak(lap, karoli_versek):
     import lexikon_general as LG
     # F182 (A24): a 4.13–4.14 Károli-listája nem szótári szöveg (a hamis párhuzam igehelyei a Károliból jönnek)
-    m = re.search(r'(?ms)^## 4\. Szótári háttér.*?(?=^#### 4\.13\.|^## 5\.)', lap)
+    # a Károli-lista eleje cím szerint (F241-KI16-SZ1: a régi „4.13.”, a „4.10.” és az új „4.K2.” számozáson is)
+    m = re.search(r'(?ms)^## 4\. Szótári háttér.*?(?=^#### 4\.[GHK]?\d+\. Károli-megfelelők|^## 5\.)', lap)
     if not m:
         return []
     t = re.sub(r'<!--.*?-->', '', m.group(0), flags=re.S)

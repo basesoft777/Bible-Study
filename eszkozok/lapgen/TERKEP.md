@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-163 modul (ebből 64 teszt); 1184 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1152. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+164 modul (ebből 64 teszt); 1185 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1153. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -71,7 +71,7 @@
 - **szokincs** — a szókincs-kapu: a lapra kerülő kézi és sablonszöveg két hibája (F241.5b, D11 (1), D12, D15, D17).
   ny: talalatok(), bevezetett(), tagabb_nev()
 - **szoveg** — a lap szövegének típusai (alapszabály: DT823).
-  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
+  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Pontjel, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
 - **ujraalapoz** — a B19 lapszintű regresszió újraalapozása (F241-K57; D25: a jóváhagyott lap az ismert állapot).
   ny: tiszta_munkafa(), aktualis_commit(), general(), referencia_sorok(), referencia_szoveg(), engedely_szoveg(), ujraalapoz(), main() · imp: regresszio
 
@@ -81,6 +81,8 @@
   imp: bemenet/alap, bemenet/elofordulas, bemenet/jegyzek, bemenet/konyvek, bemenet/nyelv
 - **bemenet/alap** — a lap keretéhez tartozó kis bemenetek: befagyasztás (B59), licenc (B01), döntések (B51).
   ny: b59_befagyasztott(), Licencek, b01_licencek(), Dontesek, b51_dontesek() · imp: bemenet/jegyzek, szoveg
+- **bemenet/bdb_jelek** — a BDB-szöveg jelmagyarázata (B84; F241-KI16, D7).
+  ny: BdbJel, attr_escape(), b84_bdb_jelek() · imp: bemenet/jegyzek, szoveg
 - **bemenet/dontes** — a vizsgálat döntésnaplója és a teljesség-mérés.
   ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, ertekek, szokincs, szoveg
 - **bemenet/elofordulas** — a motívum előfordulás-sorai (B03) és a Károli-szöveg (B07).
@@ -108,7 +110,7 @@
 - **bemenet/karoli_szo** — a Károli-fordítás magyar szavainak bemenetei (a 4.13 és a 4.14 ponthoz).
   ny: SzotariAlakok, b55_szotari_alakok(), b53_karoli_pontok(), Nyelvtani, b69_nyelvtani(), szavak(), szoalak(), kotelezo_karoli_szo()
 - **bemenet/kartya** — a 4.2 kártya szövegeinek feldolgozása (S3b): a szótári szöveg szegmentált idézetként.
-  ny: hivatkozasok(), szotari_hivatkozasok(), elso_tagmondat(), alak_utani_glossza(), gondolatjel_utani_glossza(), alakkal_nyilik(), Bekezdes, mark_nyit(), csonk(), kiejtes_jel(), kiemel(), futam_javit(), forrasjavitas(), izolal(), rovidites(), szakszavak(), karoli_szamozas(), azonosito_kapu(), takaritas(), belso_jelek_torlese(), digitalizalas_jelei(), nfc(), Keret, Pontok, bizonytalan_kodok(), idezo_pontok(), ketes_pont(), bdb_pontok(), utvonal_vag(), hivatkozas_szam(), latott_kulcsok(), kiejtes_potlas(), thayer_pontok() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/szavak, ertekek, szoveg
+  ny: hivatkozasok(), szotari_hivatkozasok(), elso_tagmondat(), alak_utani_glossza(), gondolatjel_utani_glossza(), alakkal_nyilik(), Bekezdes, mark_nyit(), csonk(), kiejtes_jel(), kiemel(), futam_javit(), forrasjavitas(), izolal(), rovidites(), szakszavak(), karoli_szamozas(), azonosito_kapu(), takaritas(), belso_jelek_torlese(), digitalizalas_jelei(), bdb_jelek(), nfc(), Keret, Pontok, bizonytalan_kodok(), idezo_pontok(), ketes_pont(), bdb_pontok(), utvonal_vag(), hivatkozas_szam(), latott_kulcsok(), kiejtes_potlas(), thayer_pontok() · imp: bemenet/bdb_jelek, bemenet/gerinc, bemenet/jegyzek, bemenet/jelolt, bemenet/szavak, ertekek, szoveg
 - **bemenet/kartya_lap** — a 4.2 Mélységi szócikk kártyáinak tartalma (S3b: BDB; S3c: Thayer).
   ny: b58_tiltott_fordulatok(), OlvasoiSor, PontNev, HelyCsoport, Osszecsukott, AppElem, Kartya, Kornyezet, Glossza, reszletek(), szakasz_token_glossza(), sajat_cimszo_kell(), tartomany_bontas(), bdb_kartya(), thayer_kartya(), kiejtes_menet() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/kartya, szoveg
 - **bemenet/kereszthiv** — a két hagyományos kereszthivatkozás-gyűjtemény a 6. szakaszhoz és a Minősítéshez (S5).
@@ -180,7 +182,7 @@
 - **szamitas/szo_eredet** — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak modellje (F263, DT1040).
   ny: Forras, Hallgatas, Viszony, EredetAllitas, EredetSzo, szamit(), kapu() · imp: bemenet/szo_eredet, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/szocikkek** — a „Szótári háttér” szakasz lapmodellje.
-  ny: Nyelv, Fok, fok(), ForditasFajta, ForditasJelzes, ForditasAllapot, AttekintoSor, SzoJelentes, Teologiai, DomenSor, VersenkentiSzo, Versenkenti, HatterFajta, LsjSzulo, GorogHatter, Nyelvresz, Szocikkek, tablaban(), motivum_szavai(), Tarsulas, tarsulas(), forrasok(), elavult_jelez(), szamit(), pont_szamozas(), pont_horgony(), kapu() · imp: bemenet, bemenet/gerinc, bemenet/kartya, bemenet/kartya_lap, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, bemenet/szotari, bemenet/ubs, konfig, szamitas/elofordulas, szamitas/kartya, szamitas/lxx, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szotari_karoli, szamitas/szotari_nave, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
+  ny: Nyelv, Fok, fok(), ForditasFajta, ForditasJelzes, ForditasAllapot, AttekintoSor, SzoJelentes, Teologiai, DomenSor, VersenkentiSzo, Versenkenti, HatterFajta, LsjSzulo, GorogHatter, Nyelvresz, Szocikkek, tablaban(), motivum_szavai(), Tarsulas, tarsulas(), forrasok(), elavult_jelez(), szamit(), pont_szamozas(), pont_horgony(), kapu() · imp: bemenet, bemenet/bdb_jelek, bemenet/gerinc, bemenet/kartya, bemenet/kartya_lap, bemenet/motivum, bemenet/nyelvi_hatter, bemenet/szavak, bemenet/szotari, bemenet/ubs, konfig, szamitas/elofordulas, szamitas/kartya, szamitas/lxx, szamitas/nyelvi_hatter, szamitas/szo_eredet, szamitas/szotari_karoli, szamitas/szotari_nave, szamitas/szotari_sece, szamitas/szotari_tipusok, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_gerinc** — a „Jelentés (a szó)” oszlop: egy szó jelentéscímkéje egy versen.
   ny: SzocikkNev, SzakaszJel, Indok, TokenJelentes, token_jelentes() · imp: bemenet/gerinc, ertekek, szamitas/vizsgalat, szoveg
 - **szamitas/szotari_karoli** — a Károli-fordítás magyar szavai: a 4.13 (Károli-megfelelők) és a 4.14 (rejtett és hamis párhuzam) pont lapmodellje.
@@ -213,7 +215,7 @@
 - **md/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz (S6).
   ny: olvasoi(), megjelenit(), olvasoi_kapcsolodo(), megjelenit_kapcsolodo() · imp: ertekek, konfig, md/elofordulas, md/iro, md/keret, szoveg · kulcs: cim(1), e2(1), ertek(1), jel(1), s4(1), s7(35), s8(24) · →sz 2, 4, 7, 7 Alátámasztás, 8, keret
 - **md/kartya** — a 4.2 Mélységi szócikk kártyái.
-  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(77), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
+  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(78), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
 - **md/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés (S5).
   ny: olvasoi(), min_olvasoi(), miert(), indok_darab(), indok_cella(), megjelenit() · imp: ertekek, konfig, md/iro, md/keret, md/lxx, szoveg · kulcs: cim(1), k3(1), s6(55), s6.min.lelet.*, szam(1) · →sz 3, 6, 6 Minősítés, keret
 - **md/keret** — a szakaszok közös kerete: címsor, a generált blokk nyitó és záró jelölője.
@@ -353,7 +355,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.p12`(6): md/szotari_nave:_nev,tematikus
 - `s4.p13`(15): md/szotari_karoli:megfelelok
 - `s4.p14`(25): hibafajta:(modul),_hamis_masik; md/szotari_karoli:_bevezeto,_hamis_peldak,_hamis_vers,kovetkezo,parhuzam
-- `s4.p2`(104): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_versek,darabok,kartya
+- `s4.p2`(105): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_versek,darabok,kartya
 - `s4.p3`(10): md/szocikkek:_teologiai,_tw_cim
 - `s4.p4`(4): md/szocikkek:_domen
 - `s4.p6`(28): hibafajta:(modul); md/lxx:(modul),_szo_mondat,_tars_elem,hid,rovid_mondat
