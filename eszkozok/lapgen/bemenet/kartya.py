@@ -671,8 +671,10 @@ _MU_JEL = '^'
 # (a következő „;” vagy „)” előtt, legfeljebb 60 karakteren belül) kérdőjel áll.
 _KI_KERDO = re.compile(r"-|\s+(?:az|ez|hát|olyan|teszi)\b|[^;)\]]{0,60}?\?")
 # A „Gr” ponttal („Gr.”) görög vagy grammatika rövidítés („Gr. σεῖστρον”, „Syr. Gr. § 76”), nem H. Graetz („Dy Che Gr”):
-# a ponttal írt alak nem jelölődik (téves szerzőcím rosszabb a hiányzónál).
-_PONTTAL_NEM_JEL = ('Gr',)
+# a ponttal írt alak nem jelölődik (téves szerzőcím rosszabb a hiányzónál). Ugyanígy a „Syr.” (szír nyelv vagy nyelvtan:
+# „Lex. Syr.”, „Syr. Gr. § 280”, nem a szír fordítás) és a „Th.” (folyóirat- és névrész: „ZWiss. Th.”, „Th. Nöldeke”,
+# nem O. Thenius); az Opus-újraellenőrzés lelete, F241-KI16-J1.
+_PONTTAL_NEM_JEL = ('Gr', 'Syr', 'Th')
 
 
 def _nem_jel(jel, szoveg, m):
