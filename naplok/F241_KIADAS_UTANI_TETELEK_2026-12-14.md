@@ -500,6 +500,40 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a kapitány, 2026-12-21: „A `bdb_tagolas.py` fa-javítása külön KU6-tétel, a KI21 után, mert a lapot is érintheti.”
 - **forrás:** PR #1340; felvétel: a MiniMax-gazda, 2026-12-21.
 
+## as) VERSSZAM: a fő BDB-ág MT-kulccsal keres a Károli-kulcsú TAHOT-ban
+- **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (látens; a #1340 újraellenőrzése).
+- **mi a hiba:** a `eszkozok/d23_szamlalok.py` fő `bajos`-ciklusa (kb. 578. sor) a BDB-fej MT-versét a Károli-kulcsú TAHOT-ban keresi. Ahol az MT és a Károli számozás eltér, álpozitívot vagy álnegatívot adhat. Az örökölt ágat a #1340 már Károli-versre tette, a fő ágat nem.
+- **mért kiterjedés:** a három alaplap 13 Strongján ma csak a H7121 Hós 4:4-et adja, és az valódi; a teljes táblán nem mérve.
+- **érinti-e a küszöbös lapokat:** nem (számláló).
+- **gyökérok helye:** `eszkozok/d23_szamlalok.py`, a fő ág; a minta a #1340 örökölt ágának Károli-egyeztetése.
+- **mérce/számláló:** fixture, ahol MT ≠ Károli; `python eszkozok/teszt_d23_szamlalok.py`.
+- **döntés-hivatkozás:** a kapitány, 2026-12-21 (a három látens kockázat a listára).
+- **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
+
+## at) VERSSZAM: az üres `karoli_vers` némán kimarad
+- **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (látens).
+- **mi a hiba:** a 2.29 (`adat/bdb_vers_jelentes.tsv`) 2009 örökölt fej-sorából 14-nek üres a `karoli_vers` mezője.
+  - 12 esetben a `vers_feloldas` is üres; 2 `nem_letezo_vers`: H1969 Ez 29:40, ami valószínű könyvöröklési hiba, és H4679 1Sám 23:29, ami angol számozás.
+  - A számláló ezeket jelzés nélkül átugorja.
+- **mért kiterjedés:** 14 sor; a három lap Strongjai között egyik sincs.
+- **érinti-e a küszöbös lapokat:** nem.
+- **javítási terv:** a kihagyás név szerinti „nem mérhető” sor legyen; tartalékként a `konkordancia/Karoli_versmegfeleltetes.tsv`.
+- **mérce/számláló:** teszt: az üres `karoli_vers` sor a kimenetben „nem mérhető”-ként áll.
+- **döntés-hivatkozás:** a kapitány, 2026-12-21.
+- **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
+
+## au) VERSSZAM: a 2.29 `poz` koordinátája +2-vel eltolódhat (H7225)
+- **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (látens).
+- **mi a hiba:** a fej-hatókör szabálya (`poz < a fejrész hossza`) a 2.29 `poz` mezőjét a nyers BDB-szöveghez méri.
+  - 2003 sorban egyezik, 6 sorban (mind H7225) +2-vel elcsúszik, valószínűleg a `lapit` miatt.
+  - A határ közelében ez téves kiejtést adhat; ma egyik sor sem vált oldalt.
+- **mért kiterjedés:** 6 sor (H7225); 0 téves döntés.
+- **érinti-e a küszöbös lapokat:** nem.
+- **gyökérok helye:** a 2.29 `poz` és a számláló szövegnormalizálása (`lapit`).
+- **mérce/számláló:** teszt a H7225 eltolt soraira, a határ közelében.
+- **döntés-hivatkozás:** a kapitány, 2026-12-21.
+- **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
+
 ## Teljességi összevetés (2026-12-14)
 
 63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni; utána 4 új tétel (ah–ak) került be.
