@@ -60,7 +60,7 @@ class Repo:
         self.ir('docs.md', 'x\n')
         self.ir('.gitignore', '__pycache__/\n')
         self.ir('DONTESEK.md', '| # | Feladat |\n|---|---|\n| DT1240 | próba |\n')
-        self.ir('dontesek/uj/proba.md', '| DT-F241kikapu | próba |\n')
+        self.ir(LH.DONTES_UJ_MAPPA + '/proba.md', '| DT-F241kikapu | próba |\n')
         self.ir(LH.TABLA, '# lap_hibaszam\n' + '\t'.join(LH.TABLA_OSZLOPOK) + '\n')
         self.ir(LH.KIVETELEK, '# kivételek\n' + '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n')
         self.ir(LH.HIBAOKOK, HIBAOK_FEJ + '\n')
