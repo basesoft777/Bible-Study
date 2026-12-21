@@ -16,6 +16,7 @@ from typing import Optional, Tuple
 import bdb_rovidites
 
 from lapgen import bemenet, konfig
+from lapgen.bemenet import bdb_jelek
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import kartya as kartya_be
 from lapgen.bemenet import kartya_lap
@@ -592,7 +593,8 @@ def _kartyak(f, sajat, heber):
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])
     kartya_lap.kiejtes_menet(kartyak, latott, f.kiejtes.szoveg_heber_kiejtes if heber
-                             else f.kiejtes.szoveg_kartya_kiejtes_gorog)
+                             else f.kiejtes.szoveg_kartya_kiejtes_gorog,
+                             bdb_jelek.b84_bdb_jelek(f.b) if heber else ())
     forras = None if heber else kartya_sz.thayer_forras(f.forditasok)
     return tuple(kartya_sz.modell(f.b, kk, None if heber else kartya_sz.ubs_sor(f, kk.strong), forras)
                  for kk in kartyak)

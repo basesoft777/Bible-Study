@@ -559,6 +559,30 @@ class TestLapok(unittest.TestCase):
         self.assertEqual(str(jeles('Jelentés (J-ben) Dresden')), 'Jelentés (J-ben) Dresden')
         self.assertEqual(str(jeles('<b>')), '&lt;b&gt;')
 
+    def test_szotari_jel_nem_jel_esetek(self):
+        """F241-KI16: az olvasó jel-felismerése a lapgen végleges szabályát használja (`lapgen.bemenet.kartya._nem_jel`): a „^” utáni
+        mű-sigla, a magyar „Ki” kérdőszó és a ponttal követett „Gr.”/„Th.”/„Syr.” nem kap szerzőcímet; „ᵑ7 Syr.” és „Dy Che Gr” igen;
+        a ⅏ (U+214F, nem héber karakter) jelölődik."""
+        jeles = lambda s: str(blokkok._jeles(s))
+        # a „^” utáni mű-sigla (Dr^Sm = Driver: Notes on Samuel): csak a szerző jele jelölődik
+        t = jeles('Dr^Sm 12')
+        self.assertIn('>Dr</abbr>^Sm', t)
+        self.assertEqual(t.count('<abbr'), 1)
+        t = jeles('Bu^RS 3')
+        self.assertIn('>Bu</abbr>^RS', t)
+        self.assertEqual(t.count('<abbr'), 1)
+        # magyar kérdőszó
+        self.assertNotIn('<abbr', jeles('Ki a dicsőség királya ?'))
+        self.assertNotIn('<abbr', jeles('Ki olyan, mint Isten?'))
+        # ponttal követett Gr., Th., Syr.
+        self.assertNotIn('<abbr', jeles('ZWiss. Th.'))
+        self.assertNotIn('<abbr', jeles('Lex. Syr.'))
+        # szövegtanú-jel után a Syr. a szír fordítás; pont nélküli Gr szerző marad
+        self.assertIn('>Syr</abbr>', jeles('ᵑ7 Syr. szerint'))
+        self.assertIn('>Gr</abbr>', jeles('Dy Che Gr'))
+        # ⅏ jel, a héber határ csak a két héber blokk
+        self.assertIn('>⅏</abbr>', jeles('⅏ szerint'))
+
     def test_bdb_egybetus_rovidites(self):
         """N-F131x: a BDB egybetűs rövidítései (a forrásban ׳י) a helyes alakban (י׳), <abbr class="rovidites">-ként, mint a lexikonlapon
         (közös jelölő: eszkozok/bdb_rovidites.py); a címszó feloldása a TBESH-lemma a jóváhagyott kiejtéssel. Minden BDB-blokkban."""

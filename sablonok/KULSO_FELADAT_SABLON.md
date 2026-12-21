@@ -28,6 +28,11 @@
     - **a hívás alakja:** közvetlen, eszköz nélküli hívás, streaminggel és azonnali mentéssel; az effort kifejezett paraméterként (MiniMaxnál `output_config.effort`), nem a kliensre bízva; ügynökhurok csak indokkal, lépés- és időkorláttal;
     - **ráfordítás:** a hívások száma és a token nagyságrendje (×1,7, 10. pont), és a megállási szabály.
     - **adatelőkészítésnél** a próbaterv előtt egy Sonnet-alágens lefuttatja a repó determinisztikus lépéseit; próbaterv csak a maradékra készül, Sonnettel (F241 D50).
+13. **Kódoló vagy ítélő külső modellnél a mérce és a szabály előbb a teljes adaton** (a szerkesztő, 2026-12-21: „Miért hibázik ennyit a Minimax? Jól lett neki megfogalmazva a feladat?”, majd: „mehet”). Az eset (#1317): a MiniMax első futása minden tesztet zöldre hozott, közben a teljes táblán 91 jó glosszát rontott el. Egy példákból írt szabály általános formában 45–50 jó értéket rontott volna, öt esetre pedig nem volt szabály. A kiíró ezért a kiírás előtt:
+    - **változás-kaput tesz a mércébe a teljes táblán:** csak név szerint engedett helyen változhat érték, minden más változás bukás;
+    - **a szabályt maga futtatja a teljes adaton**, és a kiírásba írja, hány helyet érint; példákból írt szabály mérés nélkül nem adható ki;
+    - **minden ki nem mondott esetre alapértelmezést ad:** ha nincs szabály, az érték üres, és a modell `RÉSZLEGES: <kérdés>`-sel megáll, nem kódol tételenkénti kivételt;
+    - **a feladat területének `CSAPDAK.md`-szakaszát** (pl. „Adatkorlátok”, verszámozás) és a vonatkozó döntéseket az előszóba másolja, mert a klónban a repó szabálytudása nincs meg (#1340: Károli/MT-verskeverés és arámi álpozitív).
 9. **Egy kiírás, utólagos rész nélkül.** A később hozzáírt „2. rész” kiegészítés nem lesz a modell tervének része: a modell az eredeti, egylépéses feladatra tervez.
 
 A többi kiírás egy „Lépések” felsorolást és egy közös kimenetet adott, ezért a modell egy feladatnak látta. Ez megfigyelés a kiírások különbségéből, a modell belső működését nem mértük.

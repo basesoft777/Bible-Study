@@ -36,6 +36,8 @@ def darabok(ny, jelek, szo_fn):
                 ki.append(ny.s('s4.p2.jel.abbr.jahve_cimszo', szo=szo()))
             elif d.feloldas is FeloldasFajta.SZAKSZO:   # F241.Z16, O78
                 ki.append(ny.s('s4.p2.jel.abbr.szakszo', magyarazat=ny.nev('bdb_szakszo', d.szakszo)))
+            elif d.feloldas is FeloldasFajta.BDB_JEL:   # F241-KI16 (D7): a jelmagyarázat jele (B84)
+                ki.append(ny.s('s4.p2.jel.abbr.bdb_jel', magyarazat=d.bdb_jel))
             else:
                 ki.append(ny.s(_ABBR[d.feloldas]))
         elif d.fajta in _EGYSZERU:

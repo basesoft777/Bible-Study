@@ -242,6 +242,84 @@ _THAYER_JELOLO_SZO = (r'tulajdonképpen|szó szerint|átvitt értelemben|képlet
 THAYER_JELOLO_RX = re.compile(r'(?i)(?:%s)(?:[\s,]+(?:%s))*' % (_THAYER_JELOLO_SZO, _THAYER_JELOLO_SZO))
 
 
+# F241-KI16-B0-3/B0-4: a Thayer-fej glosszájának darabja nyelvtani vagy forrásjelölő is lehet („határozószó”, „deponens közép
+# alak”, „az Újszövetségben”, „Rec”, „latin voco”): ez nem jelentés. Ha a darab csak ilyen, kimarad (a következő érvényes
+# lép a helyére, vagy marad a „csak alak” út); ha ilyen előtaggal („határozószó, tisztán, őszintén”, „közép alak …”) vagy
+# jelölő-előtaggal („tulajdonképpen gyűjtés, …”) kezdődik, az előtag lekerül, a meghatározás marad.
+_THAYER_NYELVTANI_ELOTAG = (
+    r'(?:(?:deponens|depon\.?)[\s,]+)?közép\s+alak|deponens|depon\.'
+    r'|(?:(?:helyre\s+és\s+időre\s+vonatkozó|helyre\s+vonatkozó|időre\s+vonatkozó|helyet\s+jelölő|helyet\s+jelentő|időbeli|'
+    r'vonatkozó|kapcsoló\s+tagadó|tagadó(?:,\s*szétválasztó|\s+mellérendelő)?|vagy)\s+)?'
+    r'(?:határozószó|kötőszó|elöljárószó|indulatszó|helyhatározószó|időhatározószó)'
+    r'|személyes\s+névmás|ragozhatatlan(?:\s+tulajdonnév)?')
+_THAYER_NYELVTANI_UTOTAG = r'(?:(?:deponens|depon\.?)[\s,]+)?közép\s+alak'
+_THAYER_FORRASJELOLO_RX = re.compile(
+    r'(?i)(?:innen\s+)?(?:az\s+újszövetségben|(?:a\s+|mint\s+a\s+)?klasszikus\s+(?:görögben|nyelvben|szerzőknél)|'
+    r'a\s+görög\s+(?:irodalomban|iratokban)|(?:a\s+)?világi\s+szerzőknél(?:\s+(?:nem\s+található|ritka))?|'
+    r'(?:a\s+)?bibliai\s+görögben(?:\s+különösen)?|a\s+bibliában(?:\s+csak\s+egyszer)?|latinet\s+inde|'
+    r'gyakran\s+a\s+(?:septuagintában|jelenések\s+könyvében)|a\s+septuagintában\s+nem\s+található|'
+    r'későbbi\s+(?:görög\s+)?szó|klasszikus\s+kor\s+utáni|rec|winers\s+rwb\b.*|'
+    r'(?:tisztán|kizárólag|teljesen)\s+bibliai(?:\s+és\s+egyházi)?\s+szó|latin(?:ul)?\s+[\w ,.]{1,30}|'
+    r'(?:birtokos|részes|tárgy)\s*esettel(?:\s+áll)?|ragozhatatlan|elöljárószókkal)')
+# F241-KI16 #1317 (E4/E5): a kieső címke helyére lépő nem-jelentések rögzített negatív készlete (a darab tisztított
+# glosszája, kisbetűsen); az ilyen darab kimarad, a következő érvényes darab jön.
+_THAYER_NEM_JELENTES = frozenset((
+    # E5
+    'tagadó, szétválasztó kötőszó', 'helyre és időre vonatkozó határozószó', 'elöljárószókkal',
+    'a bibliában csak egyszer', 'mint a klasszikus szerzőknél', 'gyakran a jelenések könyvében',
+    'a septuagintában nem található', 'latinet inde',
+    # E4
+    'a név előfordul', 'rüetschi in', 'weizsäcker in', 'áll', 'amely jelöli', 'a görög bibliában csak lukácsnál',
+    'a későbbi görögben', 'a septuagintában', 'a szent iratokban igen gyakori', 'plautus praehibeo azaz praebeo',
+    'a lakosaira', 'az egyik a beszédre, a másik a gondolkodásra vonatkozik',
+    # K2 (kapitányi döntés, 2026-12-21): a G2596 teljes darabja és a G5593 „átvitt értelemben, mint a latin …” darabja
+    'mint a klasszikus görögben, birtokos esettel és tárgyesettel áll',
+    'mint a latin frigidus, hideg, azaz lomha, tétlen…'))
+# F241-KI16 #1317 (D7(c)/K1): a csonkuló „tulajdonképpen” darab után csak egyszavas (összefoglaló) darabra lépünk;
+# a hosszabb folytatás nem a csonk helyére való (G2853, G3451), ilyenkor a csonk marad.
+_THAYER_D7C_LEPES_SZO = 1
+
+# F241-KI16 #1317 (D7(a)): a jelölővel nyitó darab (a jelölő után szóköz és szó jön) nem fejglossza; a vesszővel
+# követett „különösen, főként, …” felsorolástag (E2) érvényes, a jelölő marad. A D7(a) szerinti egész-darab-kihagyás
+# a változás-kapuval ütközik (G3061), ezért a jelölő csak a D7(c) tartalék-továbblépés őreként számít (K1 (A)).
+_THAYER_D7A_SZO = r'átvitt értelemben|képletesen|metonímiával|innen'
+_THAYER_D7A_RX = re.compile(r'(?i)(?:különösen\s+[^\W\d_]|(?:%s)\s*,\s*[^\W\d_]|(?:%s)\s+[^\W\d_])'
+                            % (_THAYER_D7A_SZO, _THAYER_D7A_SZO))
+_THAYER_NYELVTANI_ELOTAG_RX = re.compile(r'(?i)(?:%s)(?=[\s,]|$)[\s,]*' % _THAYER_NYELVTANI_ELOTAG)
+_THAYER_TULAJDONKEPPEN_RX = re.compile(r'(?i)tulajdonképpen(?=[\s,]|$)')
+_THAYER_GONDOLATJEL_RX = re.compile(r'\s[—–]\s')
+# F241-KI16 #1317 (E1): a „latin <egy latin szó>” / „latinul <szó>” előtag a darab elején lekerül, a vessző utáni
+# magyar rész marad; ha utána semmi nem marad, a darab kimarad.
+_THAYER_LATIN_ELOTAG_RX = re.compile(r'(?i)^latin(?:ul)?\s+[A-Za-z]+(?![^\W\d_])\s*,\s*(?=[^\W\d_]+[\s,])')
+
+# E2: a vesszővel követett „különösen” felsorolástag, a jelölő nem kerül le
+_THAYER_CIMKE_ELO_RX = re.compile(r'(?i)(?!különösen\s*,)(?:%s|%s)(?=[\s,]|$)[\s,]*'
+                                  % (_THAYER_NYELVTANI_ELOTAG, _THAYER_JELOLO_SZO))
+_THAYER_CIMKE_UTO_RX = re.compile(r'(?i)[\s.,;]*(?:%s)$' % _THAYER_NYELVTANI_UTOTAG)
+# a „:” előtti minősített címke-csonk („elsődleges jelentése”; a puszta „jelentése:” jelölő, a meghatározás utána jön): a darab csak a címkét adja, a meghatározás a kettőspont után áll
+_THAYER_CIMKE_CSONK_RX = re.compile(r'(?i)^\S+\s+jelentése$')
+# a vesszős tagként álló nyelvtani címke (a G-szám nélküli, általános szűrő a „…, elöljárószó, …” alakra)
+_THAYER_NYELVTANI_TAG_RX = re.compile(r'(?i)(?:%s)' % _THAYER_NYELVTANI_ELOTAG)
+
+
+def _thayer_cimke_tisztit(g):
+    """A fej-glossza darabjáról a nyelvtani és jelölő-előtag (és „közép alak” utótag) levétele; None, ha a maradék üres, jelölő
+    vagy csak nyelvtani/forrásjelölő (nem meghatározás)."""
+    s = (g or '').strip(' ,.;')
+    while s:
+        t = _THAYER_CIMKE_ELO_RX.sub('', s, count=1) if _THAYER_CIMKE_ELO_RX.match(s) else s
+        t = _THAYER_CIMKE_UTO_RX.sub('', t).strip(' ,.;')
+        if t == s:
+            break
+        s = t
+    if not s or THAYER_JELOLO_RX.fullmatch(s) or _THAYER_FORRASJELOLO_RX.fullmatch(s):
+        return None
+    return s
+
+
+_THAYER_JELOLO_ELEJE_RX = re.compile(r'(?i)(?:%s)\b' % _THAYER_JELOLO_SZO)
+
+
 def _nyers(hu):
     """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
     (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
@@ -263,15 +341,73 @@ def _thayer_fej_glossza(hu):
     """A Thayer-szócikk fejének magyar meghatározása: a zárójelek nélküli szöveg „:” és „;” határolta első olyan része, amelyben
     nincs görög vagy héber betű, igehely és nyelvtani/forrásmegjegyzés („átkozott, utálatos, … Isten átka alatt álló”). None,
     ha a fej csak alakot és forrást közöl."""
-    for resz in re.split(r'[:;]', _zarojel_nelkul(hu)):
+    tartalek = None
+    szoveg = _zarojel_nelkul(hu)
+    # a lezáratlan zárójel mindent levág a végéig: a „tulajdonképpen X (” alakú utolsó darab ilyenkor csonk (a
+    # meghatározás a zárójelben kezdődik, X csak a nyitó szó)
+    csonk_vege = (hu or '').count('(') > (hu or '').count(')')
+    darabok = re.split(r'([:;])', szoveg)
+    for i in range(0, len(darabok), 2):
+        resz = darabok[i]
+        elvalaszto = darabok[i + 1] if i + 1 < len(darabok) else ''
         r = resz.strip(' ,.—–-')
+        if not r:
+            continue
+        # a „:” előtti címke-csonk („elsődleges jelentése:”) nem meghatározás, és a kettőspont utáni rész a címkéhez
+        # tartozik: nem lép a helyére, a fej csak alakot közöl
+        if elvalaszto == ':' and _THAYER_CIMKE_CSONK_RX.search(r):
+            break
+        # a nyelvtani előtag nélküli darab: a D7(b) jelölője és az E1 latin előtagja az előtag levétele után is nyitó
+        # (G1894 „kötőszó , latin cumjam, mikor már, minthogy már”)
+        e = r
+        while _THAYER_NYELVTANI_ELOTAG_RX.match(e):
+            t = _THAYER_NYELVTANI_ELOTAG_RX.sub('', e, count=1)
+            if t == e:
+                break
+            e = t
+        tulajdonkeppen = bool(_THAYER_TULAJDONKEPPEN_RX.match(e))
+        if tulajdonkeppen and csonk_vege and i + 2 >= len(darabok):
+            continue
+        # D7(b): a „tulajdonképpen” darab gondolatjellel az etimológiai magyarázat: egészében kimarad
+        if tulajdonkeppen and _THAYER_GONDOLATJEL_RX.search(r):
+            continue
+        # E1: a „latin <egy latin szó>” előtag lekerül, a vessző utáni magyar rész marad; ha nem marad, kimarad
+        latin_elotag = bool(_THAYER_LATIN_ELOTAG_RX.match(e))
+        if latin_elotag:
+            r = _THAYER_LATIN_ELOTAG_RX.sub('', e, count=1).strip(' ,.;')
+            if not r:
+                continue
+        if _THAYER_JELOLO_ELEJE_RX.match(r):
+            # B0-4: a jelölővel nyitó darabnál („tulajdonképpen gyűjtés, összegyűjtés — mégpedig …”) a meghatározás a
+            # gondolatjelig/mondatvégig tart; a folytatás magyarázat (a nyelvtani/forrás-szűrők ne ezen buktassák)
+            r = re.split(r'\s[—–]\s|\.\s', r, maxsplit=1)[0].strip(' ,.—–-')
+        # E3: a szűrők a vágás utáni meghatározáson futnak (a magyarázat nem buktatja a darabot)
         if (not r or _GOROG_BETU_RX.search(r) or re.search('[֐-׿]', r) or re.search(r'\d+:\d+|\d', r)
                 or _THAYER_META.search(r) or _KLASSZIKUS.search(r)):
             continue
-        g = olvasoi_glossza('', '', r)
-        if g and not THAYER_JELOLO_RX.fullmatch(g.strip(' ,.')):
-            return g
-    return None
+        og = olvasoi_glossza('', '', r)
+        g = _thayer_cimke_tisztit(og)
+        if not g:
+            continue
+        # E4/E5: a kieső címke helyére nem léphet nem-jelentés (rögzített negatív készlet, „amely …”, „…, uo”)
+        l = re.sub(r'\s+', ' ', g.strip(' ,.;')).lower()
+        if l in _THAYER_NEM_JELENTES or l.startswith('amely ') or l.endswith(', uo'):
+            continue
+        # a latin előtag után maradt, idegen szóval és nyelvtani címkével folytatódó darab („over, elöljárószó, amely …”)
+        # a szó nyelvtani leírása, nem jelentés
+        if latin_elotag and any(_THAYER_NYELVTANI_TAG_RX.fullmatch(t.strip(' .;')) for t in l.split(',')[1:]):
+            continue
+        # D7(c)/E6: a „tulajdonképpen” darab csonkolt („…” végű) glosszája nem lehet fejglossza; tartalékként megőrződik,
+        # és csak érvényes, összefoglaló (legfeljebb egyszavas) következő darabra lépünk tovább (K1 (A))
+        if tulajdonkeppen and og and og.endswith('…'):
+            if tartalek is None:
+                tartalek = g
+            continue
+        if tartalek is not None and (og.endswith('…') or _THAYER_D7A_RX.match(e)
+                                     or len(g.split()) > _THAYER_D7C_LEPES_SZO):
+            continue
+        return g
+    return tartalek
 
 
 def thayer_glossza(jel, cimke, hu):
