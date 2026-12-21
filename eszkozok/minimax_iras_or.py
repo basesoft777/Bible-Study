@@ -31,6 +31,8 @@ TESZT_FAJL = re.compile(r'(^|/)(teszt|test)_[^/]*$|(^|/)tesztek/')
 MERO_TSV = re.compile(r'(^|/)naplok/.+\.tsv$')
 SAJAT_IRAT = re.compile(r'(^|/)naplok/.+\.md$|(^|/)(dontesek|nyitott)/uj/[^/]+\.md$|(^|/)f\d+[^/]*_brief\.md$')   # a vizsgált út kisbetűs
 ENGEDETT_MAPPA = ('/scratchpad/', '/side-session-notes/')
+IRAT_TILTOTT_MAPPA = ('/.claude/', '/eszkozok/', '/adat/', '/konkordancia/', '/motivumok/', '/lexikon/', '/motivumlog/',
+                      '/tematikus_lezart/', '/genezis/', '/ujszovetseg/', '/melyelemzesek/', '/sablonok/', '/.github/')
 UZENET = ('A MiniMax-gazda sessionben a kódot és az adatot a MiniMax írja (a munkája nem vehető vissza), te csak a mércét: tesztfájlt, '
           'mérő TSV-t (`naplok/**/*.tsv`), a saját iratot (`naplok/**/*.md`, `dontesek/uj/*.md`, `nyitott/uj/*.md`, `F<nn>_*_BRIEF.md`), a scratchpad és a side-session-notes mappát. Ez az út nem az: `%s` '
           '(a szerkesztő, 2026-12-20: „ebből legyen szabály”).')
@@ -56,7 +58,10 @@ def engedett(ut, cwd=None):
         return True
     if TESZT_FAJL.search(k) or MERO_TSV.search(k):
         return True
-    # a gazda saját iratai (jelentés, átadó, döntés- és nyitott-tétel helyőrző, a brief fejléce)
+    # a gazda saját iratai (jelentés, átadó, döntés- és nyitott-tétel helyőrző, a brief fejléce);
+    # forrás-, kód- és parancsmappán belül az iratminta sem nyit (pl. `motivumok/naplok/x.md`, `.claude/commands/F1_X_BRIEF.md`)
+    if any(m in '/' + k for m in IRAT_TILTOTT_MAPPA):
+        return False
     return bool(SAJAT_IRAT.search(k))
 
 

@@ -154,6 +154,11 @@ class MinimaxIras(unittest.TestCase):
                    'dontesek/DONTESEK.md', 'CLAUDE.md', 'naplok_x/jelentes.md'):
             self.assertIsNotNone(self.fut(ut), ut)
 
+    def test_iratminta_forrasmappaban_tiltott(self):
+        for ut in ('motivumok/F1_X_BRIEF.md', 'eszkozok/F1_X_BRIEF.md', '.claude/commands/F1_X_BRIEF.md', 'motivumok/naplok/x.md',
+                   'D:\\Claude\\Bible-Study\\f241\\.claude\\agents\\F2_Y_BRIEF.md'):
+            self.assertIsNotNone(self.fut(ut), ut)
+
     def test_alagens_hivasara_is_ervenyes(self):
         self.assertIsNotNone(mi.feldolgoz(be('Write', self.CIM, tool_input={'file_path': 'eszkozok/x.py'}, agent_id='ag1')))
 
