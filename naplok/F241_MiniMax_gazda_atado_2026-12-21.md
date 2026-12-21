@@ -13,8 +13,15 @@ A javítókör: mérce 344f3af49, MiniMax-kód 9f31f9c46 (1 futás, 2,7 perc), m
   - Az 1. futás (14,9 perc) a mérce szerint zöld volt, de a teljes táblán 91 tiltott változást hozott. Ezért pótoltam a változás-kaput.
   - Az 1. javítókör (11,1 perc) RÉSZLEGES-sel zárt, 6 alteszt bukik.
   - A kérdés: `mm_gazda\kerdes_1317_k2.md` (K1: a D7(c) és a kapu ütközése; K2: G1894, G2596, G4771, G1909, G1280), a MiniMax válasza: `mm_gazda\valasz_1317_k2.md`.
+- **A kapitány döntése a K1/K2-ről (2026-12-21, szó szerint):** „Kapitány, döntés a #1317-ről (D7, technikai): K1 → (A). Csak érvényes következő darabnál lépünk tovább. A kapu név szerint engedi a G1577-et, a G0662-t és a G0303-at (legfeljebb 5); mindhárom új értéke a jelentésbe kerül, és mindegyik javulás kell legyen, különben (B). K2 → mindhárom a javaslatod szerint: G1894-nél az E1 az előtag levétele után is fut, G2596-nál a teljes darab a negatív készletbe kerül, G4771/G1909/G1280-nál a mérce lazul, a végleges glossza a B0-9-ben. Írd az átadóba szó szerint, a 2. kört az utódod indítja.”
+  A mérce teendője ebből:
+  - `test_fej_glossza_valtozas_kapu`: a `szabad` halmazba név szerint a G0662 és a G0303 (a G1577 már benne van);
+  - `ELLENORI_VART`: G1894 = „mikor már, minthogy már”;
+  - `FORRAS_EGESZ`: a G2596 teljes darabja („mint a klasszikus görögben, birtokos esettel és tárgyesettel áll”);
+  - `ELLENORI_TILTOTT`: a G4771, a G1909 és a G1280 marad, de csak tiltott értékként (a `_nem_jelentes`-feltétel marad, a None is elfogadott).
+  A G0662 és a G0303 új értékét a jelentés tételenként megnevezi, és mindkettő javulás kell legyen, különben (B): a D7(c) csak a G1577-re szól.
 - **Utána:**
-  - a kapitány döntése szerint a mérce igazítása (a teszt a gazdáé);
+  - a fenti mérce-igazítás (a teszt a gazdáé);
   - a MiniMax 2., utolsó javítóköre (`mcode exec --cwd D:\Claude\Bible-Study\mm-1317 --continue … --file <bukásfájl>`);
   - a `python eszkozok/teszt_futtat.py --gyors` a klónban (a kiindulás zöld volt, 3 ismert helyi bukással; egyszerre csak egy futás lehet a gépen);
   - a diff átvitele a worktree-be `Co-Authored-By: MiniMax-M4`-gyel;
