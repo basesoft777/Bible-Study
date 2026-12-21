@@ -572,7 +572,8 @@ def szamol_sece_homonim_alsor():
             # a teljes SECE-adatra szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető,
             # de nem hiba.
             if (g, h, e) in SECE_ALSOR_REFERENCIA:
-                # a lapmérés nem teljes: a lap_db None („nem mérhető"), nem 0 (hibátlannak olvasható lenne)
+                # a lapmérés nem teljes: valódi eltérés nélkül a lap_db None („nem mérhető"), nem 0 (hibátlannak
+                # olvasható lenne); talált eltérés esetén a szám megmarad (lásd a visszatérésnél)
                 hianyzo_referencia.append('%s|%s: a négy előnézet egyikén sem áll (nem mérhető)' % (g, h))
                 continue
             nincs_lapon += 1
@@ -581,8 +582,10 @@ def szamol_sece_homonim_alsor():
             if szoveg != vart:
                 lap_db += 1
                 peldak.append('%s %s|%s: várt=%s; lapon=%s' % (azon, g, h, vart, szoveg))
-    # a valódi eltérés a „nem mérhető" jelölés előtt áll, hogy a peldak[:3] vágás ne szorítsa ki
-    return tabla_db, (None if hianyzo_referencia else lap_db), (
+    # a valódi eltérés a „nem mérhető" jelölés előtt áll, hogy a peldak[:3] vágás ne szorítsa ki.
+    # Az újraellenőrzés lelete (2026-12-21): a None csak akkor áll, ha a hiányos mérés valódi eltérést NEM talált;
+    # ha talált, a talált szám nem veszhet el (alsó korlát), a nem teljességet a „nem mérhető" példa jelöli.
+    return tabla_db, (None if (hianyzo_referencia and not lap_db) else lap_db), (
         ['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)] + peldak[:2] + hianyzo_referencia)
 
 
