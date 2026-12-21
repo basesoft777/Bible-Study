@@ -49,7 +49,7 @@ PR #1366, base e725f3c92 (merge-base) .. origin/claude/f241-kapitany-kesz-ki16. 
 2. OK. `git log -1 --format='%h %p | %s'` az öt commitra mind "Merge pull request" üzenetet mutat. c476bf4bb a #1351, 792480462 a #1352, 688bd8e9d a #1353, 9dfd38141 a #1354, e725f3c92 a #1359. Az `--alap <merge>^1` egyezik az első szülővel (pl. c476bf4bb^1 = 928af158e).
 3. OK.
    - KI16.4: a pótolt útvonalak `eszkozok/ellenorzes/futtat.py`, `adat/lap_hibaszam.tsv` és `naplok/F241_KI16_jelentes.md`. Mind létezik a main-en (`git ls-tree`). A `git diff --name-only 9dfd38141^1 9dfd38141` listájában benne van a futtat.py és a lap_hibaszam.tsv. A jelentés az e725f3c92^1..e725f3c92 listában van.
-   - KI16.5: a pótolt útvonalak `eszkozok/ki16_szamlalo/`, `naplok/F241_KI16_jelentes.md`, `naplok/K54_meres/` és `naplok/f241_ki16_mero_atado2_2026-12-21.md`. Mind léteznek a main-en (6, 1, 65 és 1 fájl).
+   - KI16.5: a pótolt útvonalak `eszkozok/ki16_szamlalo/`, `naplok/F241_KI16_jelentes.md`, `naplok/K54_meres/` és `naplok/f241_ki16_mero_atado2_2026-12-21.md`. Mind léteznek a main-en (6, 1, 65 és 1 fájl). <!-- atado-tortenet -->
    - KI16.6: a pótolt `adat/olvasoi_nevtabla.tsv` létezik.
    - A KI16.5 sor nyitott maradt, ezért a KI16.5 pótlása nem KÉSZ-sorhoz kötött, csak az `irhato`-t bővíti.
 4. OK. Az `eszkozok/ellenorzes/futtat.py --valtozott adat/terv_taskok.tsv` a `D:/Claude/scratch-wt-ellenor1366` munkafában az E45-re 0 találatot adott. Az E46–E56 is 0 találatú. Csak FIGYELMEZTETÉS-ek jelentek meg az `adat/szamlalo_meresek.tsv` soraira (a `terv_taskok.tsv`-nek nem része), hiba nem. A munkafát `git worktree remove --force` eltávolította.
