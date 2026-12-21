@@ -239,6 +239,34 @@ class KuszobTeszt(unittest.TestCase):
                           ((310000, 'legfeljebb 850 ezerig'), (700000, None), (849000, None),
                            (851000, 'KONTEXTUS-850: 851 ezer'), (900000, None)))
 
+    def test_kapitany_850_folott_eloszor(self):
+        """F241-D53: ha a kapitány első mért értéke 850 ezer fölött van (hook-kiesés, ugrás), a 300-as átadó-üzenetet kapja,
+        850-es jelzést soha."""
+        os.environ[kf.ABLAK_VALTOZO] = '1M'
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                sid = 'teszt-kap850-%d' % os.getpid()
+                cim = 'Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'
+                try:
+                    for tokenek, vart in ((900000, 'KONTEXTUS-300: 900 ezer'), (950000, None)):
+                        self._esemeny += 1
+                        ki = kf.futtat({'transcript_path': atirat(d, tokenek, 'claude-opus-5-5', cim), 'session_id': sid,
+                                        'cwd': d, 'tool_use_id': 'toolu_%d' % self._esemeny})
+                        if vart is None:
+                            self.assertIsNone(ki, tokenek)
+                        else:
+                            ctx = json.loads(ki)['hookSpecificOutput']['additionalContext']
+                            self.assertIn(vart, ctx)
+                            self.assertIn(kf.ORK_RESZ, ctx)
+                            self.assertNotIn('850', ctx)
+                finally:
+                    try:
+                        os.remove(kf.allapot_fajl(sid))
+                    except OSError:
+                        pass
+        finally:
+            os.environ.pop(kf.ABLAK_VALTOZO, None)
+
     def test_kettos_futas_idempotens(self):
         """Ugyanarra a hook-bemenetre (projekt- és felhasználói hook) csak az első hívás ír; más esemény újra jelezhet."""
         with tempfile.TemporaryDirectory() as d:

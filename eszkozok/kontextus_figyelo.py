@@ -461,11 +461,14 @@ def kontextus_jelzes(bemenet):
         return None
     ablak = ablak_meret(modell, bemenet.get('cwd'))[0]
     szint = kuszob_szint(tokenek, ablak, modell)
+    szerep = cim_szerep(session_cim(atirat))
+    if szerep == 'orkesztrator' and szint == KEMENY_KUSZOB:  # a 850 nem a kapitányé: neki csak az első küszöb szól (F241-D53)
+        szint = ablak_kuszob(ablak, modell)[0]
     fajl = allapot_fajl(bemenet.get('session_id') or atirat)
     if szint == 0 or szint <= mar_szolt(fajl):
         return None
     allapot_ir(fajl, szint)
-    return uzenet(tokenek, szint, ablak, cim_szerep(session_cim(atirat)), modell)
+    return uzenet(tokenek, szint, ablak, szerep, modell)
 
 
 def futtat(bemenet):
