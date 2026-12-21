@@ -9,6 +9,17 @@ sor áll: táblázat, lista vagy más tartalom nincs. Ez HIBA. Az a szakasz nem 
 sablonja kifejezetten „nincs adat” mondatot mond ki (kimondott hiány): ezt a kapu külön
 `jelzett_hiany` osztályba sorolja.
 
+Az ADATSOR-ELV (F241-KI16): nem minden sablonmondat bevezető. Az a sablonsor, amelynek a
+helyőrzői tényleges adatot hordoznak, tartalom, nem bevezető: egy szakasz, amelyben ilyen sor
+áll, nem üres. Adatsor az a sablonmondat, amelyben (a) a helyőrzők száma a szó szerinti (nem
+helyőrző) betűk számához mérve legalább 1/16 (ADAT_SURUSEG: sűrűn kitöltött számláló- vagy
+adatmondat, pl. az 1.1 „A keresés tárgya” szószám-bekezdése, a Strong-számos versenkénti
+jelentés-sorok), vagy (b) azonosító-típusú helyőrző áll (a `parameterek` oszlopban strong,
+igehely, versresz vagy ezek listája), és a szó szerinti szöveg legfeljebb ADAT_ROVID (60) betű
+(rövid adatsor, pl. „{elem} *(… {vers})*”). A hosszú magyarázó, a táblázatot bevezető mondat
+(kevés helyőrzővel, sok szó szerinti szöveggel) továbbra is bevezető: ha utána nem áll
+tartalom, a szakasz HIBA. Az elv a sablon alakját vizsgálja, nem szakaszok nevét.
+
 A sablonmondat felismerése a lapgen_sablonok.tsv mondataiból készül, a {…} helyőrzők helyén
 bármilyen szöveggel; a mintaillesztést a teszt (eszkozok/teszt_ures_szakasz.py) ellenőrzi. A
 csupa-helyőrző vagy nagyon rövid mondat (pl. „{n}”, „—”) minden sorra illenék, ezért a kapu csak
@@ -53,6 +64,12 @@ NINCS_SZAVAK = ('nincs', 'nem szerepel', 'nem közöl', 'nem állapítható', 'm
                 'nincs megadva', 'nincs kitöltve', 'nem történt')
 # A sablonmondat szó szerinti (nem helyőrző) betűinek legalacsonyabb száma a mintához.
 MIN_LITERAL = 20
+# Adatsor-elv (F241-KI16): a helyőrzők és a szó szerinti betűk legkisebb aránya (1/16).
+ADAT_SURUSEG = 1.0 / 16
+# Az azonosító-típusú helyőrzős sor szó szerinti betűinek felső határa (rövid adatsor).
+ADAT_ROVID = 60
+# A `parameterek` oszlop azonosító-típusai (Strong-szám, igehely, versrész, és ezek listái).
+AZONOSITO_TIPUS_RX = re.compile(r':(strong|igehely|versresz|lista\((strong|igehely|versresz)\))\s*(,|$)')
 
 
 # ----------------------------------------------------------------------------- TSV (split, nem csv)
@@ -95,6 +112,7 @@ def sablonok(root):
     fej, sorok = tsv_pars(fajl_szoveg(root, SABLONOK))
     i_k = fej.index('kulcs') if 'kulcs' in fej else -1
     i_m = fej.index('mondat') if 'mondat' in fej else -1
+    i_p = fej.index('parameterek') if 'parameterek' in fej else -1
     ki = []
     if i_k < 0 or i_m < 0:
         return ki
@@ -107,16 +125,22 @@ def sablonok(root):
         literal = HELYORZO_RX.sub('', mondat)
         if len(re.sub(r'\s', '', literal)) < MIN_LITERAL:
             continue
+        betu = len(re.sub(r'\s', '', literal))
+        helyorzok = len(HELYORZO_RX.findall(mondat))
+        param = r[i_p].strip() if 0 <= i_p < len(r) else ''
+        adat = (helyorzok > 0 and helyorzok >= betu * ADAT_SURUSEG) or \
+            (bool(AZONOSITO_TIPUS_RX.search(param)) and betu <= ADAT_ROVID)
         szoveg_ures = HELYORZO_RX.sub(' ', mondat).lower()
         nincs_adat = bool(NINCS_KULCS_RX.search(kulcs)) or \
             any(sz in szoveg_ures for sz in NINCS_SZAVAK)
-        ki.append({'kulcs': kulcs, 'regex': sablon_regex(mondat), 'nincs_adat': nincs_adat})
+        ki.append({'kulcs': kulcs, 'regex': sablon_regex(mondat), 'nincs_adat': nincs_adat,
+                   'adat': adat})
     return ki
 
 
 # ----------------------------------------------------------------------------- a lap elemzése
 def _sor_tipusa(sor, sablonok):
-    """A nem üres, nem megjegyzés sor besorolása: 'tartalom', 'cimsor', 'hiany', 'sablon' vagy None."""
+    """A nem üres, nem megjegyzés sor besorolása: 'tartalom', 'cimsor', 'hiany', 'sablon' (bevezető) vagy None."""
     s = sor.strip()
     if not s:
         return None
@@ -136,9 +160,12 @@ def _sor_tipusa(sor, sablonok):
     tiszta = re.sub(r'<!--.*?-->', '', s).strip()
     if not tiszta:
         return None
-    for sb in sablonok:
-        if sb['regex'].match(tiszta):
-            return 'hiany' if sb['nincs_adat'] else 'sablon'
+    egyezok = [sb for sb in sablonok if sb['regex'].match(tiszta)]
+    if egyezok:
+        if egyezok[0]['nincs_adat']:
+            return 'hiany'
+        # adatsor-elv: az adatot hordozó sablonsor tartalom, nem bevezető
+        return 'tartalom' if any(sb['adat'] for sb in egyezok) else 'sablon'
     # A régi lap régi bevezetője: az „olvasói” jelölő a sablontábla verziójától függetlenül
     # bevezető-jel, ezért a jelölt mondat sablon-egyezés nélkül is bevezetőnek számít.
     if OLVASOI_JELOLO_RX.search(s):
