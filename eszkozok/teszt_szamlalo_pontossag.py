@@ -466,6 +466,17 @@ class Allapot(FixtureAlap):
         t = self._lj(etelj('0.30', lejarat='241/KU6'), terv=None)
         self.assertTrue(any('teljesség lejárt' in u for u in self._szint(t, SP.HIBA)))
 
+    def test_lejarat_kotojeles_lepes_nem_csonkol(self):
+        # F241-KU6-KIS-ap: a `241/KU6-b` lejárat a teljes kötőjeles lépésre mutat, nem a `241/KU6`-ra
+        self.assertEqual(SP._LEJARAT_RX.search('x; lejárat: 241/KU6-b)').group(1), '241/KU6-b')
+        # a KU6 nyitott, a KU6-b nincs a tervben → lejárt (a csonkolt KU6-ra nézve ma nem az)
+        t = self._lj(elf_lj('0.50', lejarat='241/KU6-b'), mezo='pont')
+        self.assertTrue(any('pontosság lejárt' in u and '241/KU6-b' in u for u in self._szint(t, SP.HIBA)))
+        # a KU6-b nyitott, a KU6 kész → nem járt le
+        terv = 'szal\tlepes\tleiras\tallapot\n241\tKU6\tlista\tkesz\n241\tKU6-b\tmaradek\tnyitott\n'
+        t = self._lj(elf_lj('0.50', lejarat='241/KU6-b'), terv=terv, mezo='pont')
+        self.assertEqual(self._szint(t, SP.HIBA), [])
+
     def test_pontossag_lejarat_n_alak(self):
         t = self._lj(elf_lj('0.50', lejarat='N320'), mezo='pont')
         self.assertEqual(self._szint(t, SP.HIBA), [])
