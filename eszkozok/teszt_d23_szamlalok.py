@@ -112,6 +112,39 @@ class D23SzamlalokTeszt(unittest.TestCase):
              'BDB\tH0423\t3\tlásd 24:11 + itt\tlásd 24:41 + itt\tT\ti\td\tmanual'])
         self.assertEqual(self._tabla_db(), 2)
 
+    def _tabla_lista(self):
+        js = os.path.join(self.tmp, 'ki.json')
+        kod, _, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART', '--ok', OK, '--json', js])
+        self.assertEqual(kod, 0)
+        import json
+        with open(js, encoding='utf-8') as f:
+            return json.load(f)[OK]['tabla']
+
+    def _vers_jelentes(self):
+        fej = ('strong\tbdb_id\tsorszam\tpoz\tnyers\tkonyv_feloldas\tmt_vers\tkaroli_vers\tvers_feloldas\tszakasz\tresz\t'
+               'utvonal\tokkod\tszurt\tcsoport\tcsoport_jel\tproveniencia\tbizonyossag')
+        sor = 'H0423\ta.dm.ab\t%s\t73\t%s\torokolt\t%s\t%s\tazonos\t\t\tfej\t\t0\t\t\tscope=H0423 | forras=x | ts=t\tbiztos'
+        _ir(os.path.join(self.repo, 'adat', 'bdb_vers_jelentes.tsv'),
+            ['# GENERÁLT: teszt', fej,
+             sor % (2, '24:11', '1Móz 24:11', '1Móz 24:11'),     # örökölt, a TAHOT szerint a lexéma nem áll ott
+             sor % (5, '1:1', '1Móz 1:1', '1Móz 1:1')])          # örökölt, a TAHOT szerint ott áll: nem hiba
+
+    def test_versszam_orokolt_vers_jelentes_sor_a_b78_utan_is_latszik(self):
+        # F241-KU6-KIS-q: a H0423 „24:11 +” örökölt sora az adat/bdb_vers_jelentes.tsv-ben (a valós 7114. sor
+        # mintájára) a B78-javítás ellenére is hiba a köztes adatban; a teljesség 0/1 → 1/1
+        _ir(os.path.join(self.repo, 'adat', 'szotar_hu_javitas.tsv'),
+            ['szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\ttetel\tindok\tdontes_ref\tproveniencia',
+             'BDB\tH0423\t2\t24:11 +\t24:41 +\tT\ti\td\tmanual'])
+        self._vers_jelentes()
+        tabla = self._tabla_lista()
+        self.assertIn('H0423 1Móz 24:11', tabla)
+        self.assertNotIn('H0423 1Móz 1:1', tabla)
+
+    def test_versszam_orokolt_sor_es_bdb_fej_egy_hely_egyszer(self):
+        self._vers_jelentes()
+        tabla = self._tabla_lista()
+        self.assertEqual(tabla.count('H0423 1Móz 24:11'), 1)
+
     def _motivum_hiv_lap_db(self, sorok):
         _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), sorok)
         kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
