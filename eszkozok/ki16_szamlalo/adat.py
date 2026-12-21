@@ -619,10 +619,16 @@ def main(argv=None):
     ap.add_argument('--lap', nargs='*', help='csak ezek a lapok (alap: mind a 4)')
     ap.add_argument('--tsv', help='a talalatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): MEGTALALT / ALNEGATIV')
+    ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg; a --proba-ki15-tel együtt tiltott (2)')
     ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
     ap.add_argument('--kizar-elore', action='store_true',
                     help='az --epit-l11-hez: a gepi „elore allo” kizaras (alapbol KI; mert hibaarany a modulfejben)')
     a = ap.parse_args(argv)
+    if a.ok is not None and a.proba_ki15:
+        ap.error('az --ok és a --proba-ki15 együtt tiltott (a próba nem szűr az okra: a visszatérési kód minden okból számolódik)')
+    if a.ok is not None and a.ok not in OK_IDK:
+        print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
+        return 2
     if a.epit_l11:
         n, kiesett, kezi = epit_l11(kizar_elore=a.kizar_elore)
         print('L11 kulcsok: %d (gepi elore-kizaras: %d%s; kezi kizaras: %d) -> %s'
@@ -638,12 +644,15 @@ def main(argv=None):
             print('# hianyzik a lap: %s' % lap, file=sys.stderr)
             continue
         tal_lap[lap] = talalatok(lap, sz)
-    for ok in OK_IDK:
+    for ok in ((a.ok,) if a.ok else OK_IDK):
         for lap, tal in tal_lap.items():
             print('%s\t%s\t%d' % (ok, lap, sum(1 for t in tal if t[0] == ok)))
-    for lap, tal in tal_lap.items():
-        print('OSSZES\t%s\t%d' % (lap, len(tal)))
-    print('OSSZES\t*\t%d' % sum(len(t) for t in tal_lap.values()))
+    if a.ok:
+        print('OSSZES\t%s\t%d' % (a.ok, sum(1 for tal in tal_lap.values() for t in tal if t[0] == a.ok)))
+    else:
+        for lap, tal in tal_lap.items():
+            print('OSSZES\t%s\t%d' % (lap, len(tal)))
+        print('OSSZES\t*\t%d' % sum(len(t) for t in tal_lap.values()))
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8', newline='\n') as f:
             f.write('lap\tsor\tok_id\tidezet\n')

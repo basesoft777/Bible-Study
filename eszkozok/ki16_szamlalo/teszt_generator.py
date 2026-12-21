@@ -345,5 +345,54 @@ class ValodiLap(unittest.TestCase):
         self.assertEqual(db, 12)
 
 
+class OkKapcsolo(unittest.TestCase):
+    """KI16.5 (a kapitány feltételei): az `--ok <ID>` csak szűr és összegez; az okonkénti összegek összege a modulösszeg;
+    ismeretlen azonosítóra a hívás hibával (2) áll meg, nem 0-t ad."""
+
+    @staticmethod
+    def _fut(argv):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = G.main(argv)
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_ismeretlen_ok_hiba(self):
+        rc, out, err = self._fut(['--elonezet', ELONEZET, '--ok', 'NEM-LETEZO-OK'])
+        self.assertEqual(rc, 2)
+        self.assertNotIn('OSSZES', out.replace('ÖSSZES', 'OSSZES'))
+        self.assertIn('ismeretlen ok', err)
+
+    def test_ok_es_proba_egyutt_tiltott(self):
+        with self.assertRaises(SystemExit) as c:
+            self._fut(['--elonezet', ELONEZET, '--ok', 'G.OK_IDK[0]', '--proba-ki15', VIZSGALISTA])
+        self.assertEqual(c.exception.code, 2)
+
+    def test_modul_okai_ismertek(self):
+        # minden modulbeli ok elfogadott (a lap hianyaban is a kapcsolo-ellenorzes elobb fut, nem 2-es "ismeretlen")
+        for ok in G.OK_IDK:
+            rc, out, err = self._fut(['--elonezet', ELONEZET, '--ok', ok])
+            self.assertNotIn('ismeretlen ok', err, ok)
+
+    @unittest.skipUnless(os.path.isfile(os.path.join(ELONEZET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')), 'a KI14-lap nincs a gépen (%s)' % ELONEZET)
+    def test_okonkenti_osszegek_osszege_a_modulosszeg(self):
+        _rc, ki, _e = self._fut(['--elonezet', ELONEZET])
+        modulosszeg = [int(s.split('\t')[-1]) for s in ki.splitlines() if s.upper().startswith(('OSSZES', 'ÖSSZES'))][-1]
+        egyes = 0
+        for ok in G.OK_IDK:
+            rc, o, _e = self._fut(['--elonezet', ELONEZET, '--ok', ok])
+            self.assertEqual(rc, 0, ok)
+            sorok = [s for s in o.splitlines() if s.strip()]
+            ossz = sorok[-1].split('\t')
+            self.assertEqual(ossz[1], ok)
+            n = int(ossz[2])
+            self.assertEqual(n, sum(int(s.split('\t')[2]) for s in sorok[:-1]), ok)
+            self.assertTrue(all(s.split('\t')[0] == ok for s in sorok[:-1]), ok)
+            egyes += n
+        self.assertEqual(egyes, modulosszeg)
+        self.assertEqual(modulosszeg, 18)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
