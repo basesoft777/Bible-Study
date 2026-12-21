@@ -216,6 +216,39 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(peldak[0], 'B81 referencián kívüli sor: %d' % (len(b81) - len(HS.SECE_ALSOR_REFERENCIA)))
         self.assertEqual([x for x in b81 if not HS.vart_glossza(x[1], x[2])], [])
 
+    def _alsor_elonezet(self, antrop_g5590=True):
+        """Szintetikus négylapos előnézet a referencia öt párjával (a várt glosszával); az ANTROP-lapon a G5590|H2416
+        sor elhagyható (a generátor kivette, vagy a lap másképp jeleníti meg)."""
+        v = {(h, e): HS.vart_glossza(h, e) for _, h, e in HS.SECE_ALSOR_REFERENCIA}
+        hamart = '\n'.join([
+            '**G1311 — διαφθείρω**', '| x | y | H2254 | %s |' % v[('H2254', 'H2254B')],
+            '| x | y | H2717 | %s |' % v[('H2717', 'H2717A')],
+            '**G5351 — φθείρω**', '| x | y | H2254 | %s |' % v[('H2254', 'H2254B')],
+            '**G5356 — φθορά**', '| x | y | H2256 | %s |' % v[('H2256', 'H2256D')], ''])
+        antrop = ('**G5590 — ψυχή**\n| x | y | H2416 | %s |\n' % v[('H2416', 'H2416E')]) if antrop_g5590 else 'semmi\n'
+        kimenet = os.path.join(self.root, 'elonezet')
+        for azon, t in (('HAMART-001', hamart), ('ISTENTISZT-001', 'semmi\n'), ('TEREMT-001', 'semmi\n'),
+                        ('ANTROP-001', antrop)):
+            _ir(os.path.join(kimenet, 'lexikon', azon + '_TUDOMANYOS.md'), t)
+        HS.LAP_KIMENET = kimenet
+
+    def test_s_alsor_lap_kimenet_negy_lapon_fut(self):
+        # őr: a nem-referencia B81-párok (a K54-ben a G0172–H0441) hiánya nem RuntimeError (3bf19478a)
+        self._valos_adat()
+        self._alsor_elonezet()
+        tabla_db, lap_db, _ = HS.szamol_sece_homonim_alsor()
+        self.assertEqual((tabla_db, lap_db), (0, 0))
+
+    def test_s_alsor_lap_kimenet_hianyzo_referenciaparral_sem_omlik_ossze(self):
+        # F241-KU6-KIS-s: a referencia egy párja (G5590|H2416) a négy előnézet egyikén sem áll → ma RuntimeError
+        # („A négy előnézet egyikében sem található G5590–H2416 sor”); a várt: a mérés lefut, a pár név szerint
+        # „nem mérhető”-ként a példák közt áll, a lapszám a mért párokra szól
+        self._valos_adat()
+        self._alsor_elonezet(antrop_g5590=False)
+        tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
+        self.assertEqual((tabla_db, lap_db), (0, 0))
+        self.assertTrue(any('G5590' in p and 'H2416' in p for p in peldak), peldak)
+
     def test_d_tobbstrongos_cella_bontasa(self):
         self.assertEqual(HS.glossza_cellabol('H2416 vagy H2417 *(a szólista csak a szóalakot közli)*',
                                              'H2416: élet / H2417: élő', 'H2416'), 'élet')
