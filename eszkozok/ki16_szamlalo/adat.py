@@ -50,8 +50,13 @@ L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok
   a lapon mar lefutott a tablasor forras_alakjan nem). A kulcs szohatarhoz kotott (elotte/utana nem heber betu); a
   kulcsok tartalmazasa (hosszabb futam resze) nem kulon talalat.
   Javitokor: (5) az `--epit-l11` kizarja azt a kulcsot is, amelynek szavai a BDB-ben hivatkozott TAHOT-versben a LAP
-  sorrendjeben allnak (a rovidites elotag-egyezessel, a megforditott sorrendben nem): ott a sorrend helyes, csak a
-  rovidites-jel (׳) csuszott el (pl. `בח ׳דבק` 2Kir 3:3, `׳וְשׁ אַרְצָה` 1Moz 38:9); a kizartak: l11_kizart_elore.tsv.
+  sorrendjeben allnak, SZUKEN: egesz TAHOT-morfema-hatarra igazitott szavak mindket vegukon, a rovidites csak elotagkent
+  (a morfema elejere igazitva), a megforditott sorrend NEM illeszkedik, a szavak kozt legfeljebb 12 betu res (a
+  `illeszkedik` fuggveny). A korabbi lazitott (reszsztring-, 60 karakteres res) valtozat 13/325 hibas kizarast adott (valodi
+  fordított futamok: `המלך ׃חי ארני חי` 2Sam 15:21, `צר לא` Ezs 63:9 stb.), ezert szukitve. A gepi kizartak:
+  l11_kizart_elore.tsv. (5b) A ket igazolt alpozitiv (`בח ׳דבק` 2Kir 3:3, `׳וְשׁ אַרְצָה` 1Moz 38:9) es a lexikon ket
+  igazolt esete (`׳מש מטה` Peld 15:24, `׳הש רים` Jer 49:9) EXPLICIT, kezzel igazolt listaban all
+  (l11_kizart_kezi.tsv: kulcs, vers, miert), igy a szukitett gepi szabaly mellett sem terhetnek vissza.
   (6) A kulcslista fejlecebe rogzitett forras-sha-t a `lista_friss()` veti ossze a forrassal; elavulasnal a CLI
   figyelmeztet es 3-as kilepesi kodot ad (a `talalatok` tiszta marad).
   Kizart alpozitiv: (1) az `irasjel vagy sziglum a futamban` sorok (felsorolasok, pl. `שְׁמָא שֵׁם,`: a sorrend
@@ -117,6 +122,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 L11_LISTA = os.path.join(REPO, 'naplok', 'KI16_meres', 'adat', 'l11_sorrend_kulcsok.tsv')
+L11_KEZI = os.path.join(os.path.dirname(L11_LISTA), 'l11_kizart_kezi.tsv')
 FORRAS_JAVITAS = os.path.join(REPO, 'adat', 'bdb_forras_javitas.tsv')
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
 
@@ -344,26 +350,50 @@ def lista_friss(lista=L11_LISTA, forras=FORRAS_JAVITAS):
     return True, 'az L11 kulcslista friss (%s)' % mostani
 
 
-def _futam_vazai(HS, js):
-    ki = []
-    for t in HS.ws(js).replace(HS.MAKKEF, ' ').split(' '):
-        if HS.ELLIPSZIS in t and not HS.vaz(t):
-            continue
-        for d in HS.rafe_bont(t):
-            x = HS.vaz(d)
-            if x:
-                ki.append(x)
-    return ki
+def _norm_betuk(t):
+    """Csak heber betuk (NFD-ben, a pontok nelkul); ד -> ר (mint a kulcs). A vegso alakot es a פ/מ-t SZANDEKOSAN nem vonja
+    ossze: a szukitett illesztes ne illeszkedjen veletlenul (pl. a `המ` rovidites a `הם` morfemara)."""
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if _betu(c)).replace('\u05d3', '\u05e8')
 
 
-def _sorban(vers, szavak, rés=60):
-    p = 0
-    for n, x in enumerate(szavak):
-        j = vers.find(x, p)
-        if j < 0 or (n and j - p > rés):
-            return False
-        p = j + len(x)
-    return True
+def _tokenek(kulcs):
+    """[(betuk, reszleges)]: a kulcs szavai; `reszleges` = rovidites (geres / zarojel van benne): csak a szo ELEJE kotott."""
+    return [(_norm_betuk(t), any(c in t for c in "\u05f3'()")) for t in kulcs.split() if _HEB.search(t)]
+
+
+def illeszkedik(tokenek, sorok, fordit=False, res=12):
+    """Szuk, szoigazitott illesztes (L11 elore-kizaras): a TAHOT-vers morfematombjei (`sorok`, a vazuk) folyamaban a
+    kulcs szavai SORRENDBEN (`fordit`: megforditva) allnak, a szavak EGESZ morfema-hatarra igazitva mindket vegukon; a
+    rovidites (reszleges token) csak elotagkent, a morfema elejere igazitva; a szavak kozt legfeljebb `res` betu rés."""
+    cat = ''.join(sorok)
+    kezd, veg, p = set(), set(), 0
+    for r in sorok:
+        kezd.add(p)
+        p += len(r)
+        veg.add(p)
+    seq = tokenek[::-1] if fordit else tokenek
+
+    def jelolt(tok, lo):
+        szo, resz = tok
+        ki = []
+        i = cat.find(szo, lo) if szo else -1
+        while i >= 0:
+            e = i + len(szo)
+            if i in kezd and (resz or e in veg):
+                ki.append((i, e))
+            i = cat.find(szo, i + 1)
+        return ki
+
+    def megy(n, pos):
+        if n == len(seq):
+            return True
+        for i, e in jelolt(seq[n], pos):
+            if n and i - pos > res:
+                continue
+            if megy(n + 1, e):
+                return True
+        return False
+    return len(seq) >= 2 and megy(0, 0)
 
 
 def _versek_laza(HS, hv, strong, alak, rés=80):
@@ -416,26 +446,47 @@ def hivatkozott_vers_sorrend():
         FJ.heber_sorrend_sorok(collections.Counter(), '2026-11-10')
     finally:
         HS.HivatkozottVers.vers = eredeti
-    bib = HS.Biblia(FJ.TAHOT_UT)
-    bib.index = {k: i for i, k in enumerate(bib.kulcsok)}
+    tahot = collections.defaultdict(list)
+    with open(FJ.TAHOT_UT, encoding='utf-8') as f:
+        next(f)
+        for ln in f:
+            m = ln.rstrip('\n').split('\t')
+            if len(m) > 2:
+                x = _norm_betuk(m[2])
+                if x:
+                    tahot[m[0]].append(x)
     itelet = {}
     for js, versek in rec:
-        szavak = _futam_vazai(HS, js)
-        if len(szavak) < 2:
-            continue
         k = _csontvaz(_nfc(js))[0].strip()
+        tok = _tokenek(k)
+        if len(tok) < 2:
+            continue
         for v in versek:
-            i = bib.index.get(v)
-            if i is None:
+            if v not in tahot:
                 continue
-            a = bib.kezdet[i]
-            vers = bib.f[a:bib.f.find('|', a)]
-            elore, hatra = _sorban(vers, szavak), _sorban(vers, szavak[::-1])
+            elore = illeszkedik(tok, tahot[v])
+            hatra = illeszkedik(tok, tahot[v], fordit=True)
             itelet.setdefault(k, []).append((v, elore and not hatra))
     return {k: (l[0][0], 'elore') for k, l in itelet.items() if l and all(x[1] for x in l)}
 
 
-def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None):
+def kezi_kizart(ut=L11_KEZI):
+    """A kezzel igazolt kizarasok kulcsai (l11_kizart_kezi.tsv: kulcs, vers, miert); a fajl kezi karbantartasu."""
+    kulcsok = set()
+    if os.path.isfile(ut):
+        with open(ut, encoding='utf-8') as f:
+            for sor in f:
+                sor = sor.rstrip('\n')
+                if not sor or sor.startswith('#') or sor.startswith('kulcs\t'):
+                    continue
+                p = sor.split('\t')
+                if len(p) < 3 or not all(x.strip() for x in p[:3]):
+                    raise ValueError('hibas sor a(z) %s fajlban: %r' % (os.path.basename(ut), sor))
+                kulcsok.add(p[0])
+    return kulcsok
+
+
+def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None):
     """A kulcslista (`ki`) es a kizart-lista (`ki` melle: l11_kizart_elore.tsv) epitese. `elore`: {kulcs: (vers, 'elore')};
     alapbol a hivatkozott-vers proba (hivatkozott_vers_sorrend, ~2 perc)."""
     sorok = []
@@ -457,6 +508,8 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None):
             kizart.add(_csontvaz(_nfc(r[ix['forras_alak']]))[0].strip())
     if elore is None:
         elore = hivatkozott_vers_sorrend()
+    if kezi is None:
+        kezi = kezi_kizart()
     kulcsok, kiesett = {}, {}
     for r in sorok[1:]:
         if len(r) < len(fej) or r[ix['hiba']] != 'heber_sorrend' or r[ix['allapot']] != 'jelolt_marad':
@@ -471,6 +524,8 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None):
         k = _csontvaz(_nfc(r[ix['forras_alak']]))[0].strip()
         if len(_szavak(k)) < 2 or k in kizart or re.search('[A-Za-z0-9\u1d00-\u1dbf]', k):
             continue
+        if k in kezi:
+            continue    # kezzel igazolt kizaras (l11_kizart_kezi.tsv)
         if k in elore:
             kiesett.setdefault(k, (r[ix['strong']], r[ix['sorszam']], oszt, elore[k][0]))
             continue
@@ -494,7 +549,7 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None):
         f.write('kulcs\tstrong\tsorszam\toszt\tvers\n')
         for k in sorted(kiesett):
             f.write('\t'.join((k,) + kiesett[k]) + '\n')
-    return len(kulcsok), len(kiesett)
+    return len(kulcsok), len(kiesett), len(kezi)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -560,9 +615,9 @@ def main(argv=None):
     ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
     a = ap.parse_args(argv)
     if a.epit_l11:
-        n, kiesett = epit_l11()
-        print('L11 kulcsok: %d (kizarva a hivatkozott vers sorrendje miatt: %d) -> %s'
-              % (n, kiesett, os.path.relpath(L11_LISTA, REPO)))
+        n, kiesett, kezi = epit_l11()
+        print('L11 kulcsok: %d (gepi elore-kizaras: %d; kezi kizaras: %d) -> %s'
+              % (n, kiesett, kezi, os.path.relpath(L11_LISTA, REPO)))
         return 0
     if not a.elonezet:
         ap.error('--elonezet kell')

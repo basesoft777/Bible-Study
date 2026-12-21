@@ -1,0 +1,6 @@
+# KI16.2: az L11-bol KEZZEL igazolt kizarasok (kezi karbantartasu; az --epit-l11 ezeket a kulcsokat kihagyja). Kulcs = csontvaz (a l11_sorrend_kulcsok.tsv alakja). A sorrend a hivatkozott TAHOT-versben a lap sorrendje; csak a rovidites-jel (׳) csuszott el (mas hiba).
+kulcs	vers	miert
+בח ׳רבק	2Kir 3:3	a vers sorrendje a lap sorrendje: בְּחַטֹּאות יָרָבְעָם ... דָּבֵק (a בח a דבק ELOTT all); csak a rovidites-jel (׳) csuszott a kovetkezo szo ele; megforditas nem igazolt (szamlalo-ellenor, 2026-12-21)
+׳וש ארצה	1Móz 38:9	a vers sorrendje a lap sorrendje: וְשִׁחֵת אַרְצָה (a וש a ארצה ELOTT all); csak a rovidites-jel csuszott el (szamlalo-ellenor, 2026-12-21)
+׳מש מטה	Péld 15:24	a vers sorrendje a lap sorrendje: מִשְּׁאוֺל מָטָּה (a מש a מטה ELOTT all); csak a rovidites-jel csuszott el (szamlalo-ellenor, 2026-12-21; a committolt lexikon/ ket igazolt esetenek egyike)
+׳הש רים	Jer 49:9	a vers sorrendje a lap sorrendje: הִשְׁחִיתוּ דַּיָּם (a הש a רים/דים ELOTT all); csak a rovidites-jel csuszott el (szamlalo-ellenor, 2026-12-21; a committolt lexikon/ ket igazolt esetenek egyike)

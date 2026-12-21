@@ -162,6 +162,70 @@ class ListaTeszt(unittest.TestCase):
             self.assertFalse(adat.lista_friss(os.path.join(d, 'nincs.tsv'), forras)[0])
 
 
+class EloreKizarasTeszt(unittest.TestCase):
+    """A szukitett L11 elore-kizaras (`illeszkedik`) es a kezi kizarasi lista."""
+
+    # egy kepzeletbeli vers morfematombjei (vaz): ו | שחת | את | ה | ארץ | ... | דבק
+    VERS = ['ו', 'שחת', 'ארצה', 'ו', 'ל', 'א', 'ירבעם', 'חטאות', 'רבק', 'לא', 'סר']
+
+    def tok(self, kulcs):
+        return adat._tokenek(kulcs)
+
+    def test_elore_pozitiv(self):
+        self.assertTrue(adat.illeszkedik(self.tok('שחת ארצה'), self.VERS))
+        self.assertFalse(adat.illeszkedik(self.tok('שחת ארצה'), self.VERS, fordit=True))
+        # rovidites csak elotagkent: a ׳ jelolt token a morfema elejere igazitva, a vege szabad
+        self.assertTrue(adat.illeszkedik(self.tok('׳חט רבק'), self.VERS))
+        self.assertTrue(adat.illeszkedik(self.tok('׳שח ארצה'), self.VERS))
+
+    def test_negativ(self):
+        # megforditott sorrend a versben: nem illeszkedik elore
+        self.assertFalse(adat.illeszkedik(self.tok('ארצה שחת'), self.VERS))
+        # a nem rovidites token mindket vegen morfema-hatarra igazitott: reszsztring nem elegendo
+        self.assertFalse(adat.illeszkedik(self.tok('שח ארצה'), self.VERS))
+        self.assertFalse(adat.illeszkedik(self.tok('חטא רבק'), self.VERS))
+        # res > 12 betu
+        hosszu = ['אב'] + ['ג' * 13] + ['רר']
+        self.assertFalse(adat.illeszkedik(self.tok('אב דד'), hosszu))
+        self.assertTrue(adat.illeszkedik(self.tok('אב דד'), ['אב', 'ג' * 12, 'רר']))
+        # egyszavas kulcs: nincs sorrend
+        self.assertFalse(adat.illeszkedik(self.tok('שחת'), self.VERS))
+        # mindket sorrend megvan a versben: az epito nem zarja ki (elore es hatra egyszerre igaz)
+        ketto = ['אב', 'גר', 'אב']
+        self.assertTrue(adat.illeszkedik(self.tok('אב גד'), ketto))
+        self.assertTrue(adat.illeszkedik(self.tok('אב גד'), ketto, fordit=True))
+
+    def test_kezi_lista(self):
+        kulcsok = adat.kezi_kizart()
+        self.assertEqual(len(kulcsok), 4)
+        with open(adat.L11_KEZI, encoding='utf-8') as f:
+            sorok = [x.rstrip('\n').split('\t') for x in f if x.strip() and not x.startswith('#')]
+        for r in sorok[1:]:
+            self.assertEqual(len(r), 3)
+            self.assertTrue(all(x.strip() for x in r))
+        # a kezi kulcsok nincsenek a kulcslistaban, es a lapon nem talalatok
+        with open(adat.L11_LISTA, encoding='utf-8') as f:
+            lista = {x.split('\t')[0] for x in f if not x.startswith('#')}
+        self.assertFalse(kulcsok & lista)
+        self.assertFalse(okok('  > בח ׳דבק 2Kir 3:3; ׳וְשׁ אַרְצָה 1Móz 38:9; ׳מש מטה Péld 15:24; ׳הש רים Jer 49:9', 'L11-SORREND'))
+
+    def test_hibas_kezi_sor(self):
+        with tempfile.TemporaryDirectory() as d:
+            ut = os.path.join(d, 'k.tsv')
+            with open(ut, 'w', encoding='utf-8') as f:
+                f.write('kulcs\tvers\tmiert\nאב גד\t1Móz 1:1\t\n')
+            with self.assertRaises(ValueError):
+                adat.kezi_kizart(ut)
+
+    def test_valodi_fordított_futamok_nincsenek_kizarva(self):
+        # a mero 13 erosen hibas kizarasa: a kulcsok a lapon (valodi fordított futamok) talalatok maradnak
+        for sor in ('המלך ׃חי ארני חי', 'צר לא', 'כל תחת השמים', 'ימאסו מים כמו', 'על העביר'):
+            kulcs = adat._csontvaz(nfc(sor))[0].strip()
+            with open(os.path.join(adat.REPO, 'naplok', 'KI16_meres', 'adat', 'l11_kizart_elore.tsv'), encoding='utf-8') as f:
+                kizart = {x.split('\t')[0] for x in f if not x.startswith('#')}
+            self.assertNotIn(kulcs, kizart, sor)
+
+
 class ProbaTeszt(unittest.TestCase):
     def test_i26_1444_kivetel(self):
         lista = [('USZ-ONOMA', 'ISTENTISZT-001', 'I26', [1442, 1444], 'x')]
