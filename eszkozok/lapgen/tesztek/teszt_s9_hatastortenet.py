@@ -25,6 +25,7 @@ from lapgen.bemenet import hatastortenet as HB
 from lapgen.bemenet import lxx as lxx_be
 from lapgen.bemenet import nyelvi_hatter as nyelvi_hatter_be
 from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.szoveg import SablonHiba
 from lapgen.ertekek import ForrasAllapot, TanuForras
 from lapgen.megjelenites.md import hatastortenet as MD
 from lapgen.megjelenites.md.iro import MEGJEGYZES
@@ -482,6 +483,11 @@ class Mondatok(unittest.TestCase):
         self.assertEqual(szoveg(MD._mondat(n, m)), '**Septuaginta: a vizsgált verseken kívüli 10 versből csak 2 '
                                                    'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
                                                    'szóválasztás figyelhető meg.**')
+        # a ritka sáv tőcsalád-mondata nincs jóváhagyva (a kapitány, 2026-12-21): SablonHiba, nem csendes alak
+        m = HS.LxxMondat(HS.LxxFajta.ALAPVONAL, None, 0, 0, 0,
+                         HS.Alapvonal(HS.Sav.RITKA, 20, 10, 2, (('x', 'x'),)), True)
+        with self.assertRaises(SablonHiba):
+            MD._mondat(n, m)
 
 
 class MuCimRomaiSzam(unittest.TestCase):

@@ -833,7 +833,6 @@ s9.lxx.gyakori.szocsalad	Septuaginta: a vizsgált verseken kívüli {nn} versbő
 s9.lxx.ritka	**Septuaginta: a vizsgált verseken kívüli {nn} versből csak {x} versben ({p}%) áll ez a szó; itt tehát a máshol szokásostól eltérő szóválasztás figyelhető meg.**	nn:szam, x:szam, p:szam	9	uj	var
 s9.lxx.szokasos.tocsalad	Septuaginta: a vizsgált verseken kívüli {nn} versből {x} versben ({p}%) áll e szó szócsaládja ({tagok|, }); ez a szokásos fordítás, ezért itt nem jelez különleges szóválasztást.	nn:szam, x:szam, p:szam, tagok:lista(lathato)	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-21: „Igen, mindhárom”; F241-KI16.6 LXX-TOCSALAD A, DT-F241ki166a, a kapitányon át)
 s9.lxx.gyakori.tocsalad	Septuaginta: a vizsgált verseken kívüli {nn} versből {x} versben ({p}%) áll e szó szócsaládja ({tagok|, }); gyakori, de nem kizárólagos fordítás.	nn:szam, x:szam, p:szam, tagok:lista(lathato)	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-21: „Igen, mindhárom”; F241-KI16.6 LXX-TOCSALAD A, DT-F241ki166a, a kapitányon át)
-s9.lxx.ritka.tocsalad	**Septuaginta: a vizsgált verseken kívüli {nn} versből csak {x} versben ({p}%) áll e szó szócsaládja ({tagok|, }); itt tehát a máshol szokásostól eltérő szóválasztás figyelhető meg.**	nn:szam, x:szam, p:szam, tagok:lista(lathato)	9	uj	var; F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a A változatának kulcsa; a szöveg a régi s9.lxx.ritka és az A összetétele, a mintában nem állt)
 s9.utalas	L. {szo} sorát.	szo:lathato	9	blokk_visszhang	-
 s9.egy.szoval	szóval	-	9	_egyesites_mondat	-
 s9.egy.szocsaladdal	szócsaláddal	-	9	_egyesites_mondat	-

@@ -11,6 +11,7 @@ from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.dontesi_ut import ALPONT_FORRASOK
 from lapgen.megjelenites.md.iro import SORTORES
 from lapgen.megjelenites.md.szocikkek import szo_iras
+from lapgen.szoveg import SablonHiba
 from lapgen.szamitas.hatastortenet import (BetoldasFajta, CellaFajta, Egyesites, EgyesitesFajta, Forditas, Hiany,
                                            LxxFajta, LxxMondat, Mondat, Sav, Utalas, UszMit, szam_rag)
 from lapgen.szamitas.szocikkek import pont_horgony
@@ -28,8 +29,9 @@ _KOVET = {Forditas.TARGUM: 's9.nev.targum', Forditas.VULGATA: 's9.nev.vulgata', 
 _SAV = {(Sav.SZOKASOS, False): 's9.lxx.szokasos', (Sav.SZOKASOS, True): 's9.lxx.szokasos.szocsalad',
         (Sav.GYAKORI, False): 's9.lxx.gyakori', (Sav.GYAKORI, True): 's9.lxx.gyakori.szocsalad',
         (Sav.RITKA, False): 's9.lxx.ritka', (Sav.RITKA, True): 's9.lxx.ritka'}
-_SAV_TOCSALAD = {Sav.SZOKASOS: 's9.lxx.szokasos.tocsalad', Sav.GYAKORI: 's9.lxx.gyakori.tocsalad',
-                 Sav.RITKA: 's9.lxx.ritka.tocsalad'}
+# a ritka sáv tőcsalád-mondata nincs jóváhagyva (a kapitány, 2026-12-21; KU6: „LXX-TOCSALAD: a ritka sáv
+# tőcsalád-mondata”): ott SablonHiba, nem csendes más alak
+_SAV_TOCSALAD = {Sav.SZOKASOS: 's9.lxx.szokasos.tocsalad', Sav.GYAKORI: 's9.lxx.gyakori.tocsalad'}
 _EGYESITES = {EgyesitesFajta.NEM_MERHETO: 's9.egy.nem_merheto', EgyesitesFajta.SZOKASOS: 's9.egy.szokasos',
               EgyesitesFajta.RITKA: 's9.egy.ritka', EgyesitesFajta.GYAKORI: 's9.egy.gyakori'}
 _OSZ_FEJLEC = ('s9.osz.fejlec.szo', 's9.osz.fejlec.targum', 's9.osz.fejlec.vulgata', 's9.osz.fejlec.lxx',
@@ -146,6 +148,8 @@ def _lxx_mondat(ny, m):
     a = m.alapvonal
     if a.tagok:
         # F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a): a szám a tőcsaládé, a mondat a szócsaládot mondja, a tagokkal
+        if a.sav not in _SAV_TOCSALAD:
+            raise SablonHiba('s9.lxx: a %s sáv tőcsalád-mondata nincs jóváhagyva (KU6, D7-minta kell)' % a.sav.value)
         return ny.s(_SAV_TOCSALAD[a.sav], nn=a.nn, x=a.talalat, p=a.szazalek, tagok=a.tagok)
     return ny.s(_SAV[(a.sav, m.szocsalad)], nn=a.nn, x=a.talalat, p=a.szazalek)
 
