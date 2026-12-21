@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „Toljunk minimaxnak feledatott, de tervezetten”, majd: „A glosszát és a SECE-t” — a mért eredmény: a SECE-számláló szűkült. A kódot a MiniMax-M4 írta, egy futásból, javítókör nélkül. A pontosság 0,18 (KI13-minta), ill. 0,41 (a 171 teljes ítélete) helyett 0,94 (n=38). Az elfogadott pontosság lejárata lezárva. A glossza-szűkítés nem készült el, mert a formai szabály a holdouton 0,67 (n=3). A kapitány döntése: nem megy MiniMaxra, az elfogadás (0,39, lejárat 241/KU6) marad.
 
-**Mért lelet:** SECE 33 VALÓDI / 2 ÁLPOZITÍV / 3 NEM ELDÖNTHETŐ a szűkített számláló 38 találatán (0,94). A kieső 23 valódi betűcsere név szerint a kiadás utáni lista aq) tételében áll. Teljesség a javítótábla ismert helyein: 83/107. Glossza: holdout 2 VALÓDI / 1 ÁLPOZITÍV (0,67), az 5 holdout-valódiból 3 kiesik.
+**Mért lelet (az 1. javítókör után, 2026-12-21):** hiba 1 + nyitott 38, 34 VALÓDI / 2 ÁLPOZITÍV / 3 NEM ELDÖNTHETŐ (0,94); az aq) 22 tétel. **Az eredeti mért lelet:** SECE 33 VALÓDI / 2 ÁLPOZITÍV / 3 NEM ELDÖNTHETŐ a szűkített számláló 38 találatán (0,94). A kieső 23 valódi betűcsere név szerint a kiadás utáni lista aq) tételében áll. Teljesség a javítótábla ismert helyein: 83/107. Glossza: holdout 2 VALÓDI / 1 ÁLPOZITÍV (0,67), az 5 holdout-valódiból 3 kiesik.
 
 Alap: a szerkesztő, 2026-12-20 (fent); a kapitány gazdaindító briefje (`local_1d45591b-…`), terv: `SZAMLALO_SZUKITES_MiniMax_terv.md` (közös mappa). A két ok kapitányi döntése (2026-12-20) e menet közben született: (1) glossza: megáll; (2) SECE: a javítótábla legalább ötször javított párjai, a הוא kizárásával. Szerepek:
 - gazda: `claude-opus-5-5`;
@@ -100,18 +100,34 @@ Az eltérések súlyosság szerint:
 4. **A 0,94 mintán belüli**, mert a szabályválasztás az ítélet ismeretében történt. Az „ítélet előtt rögzítve” megfogalmazás a jelentés saját leírásával ellentétes.
 
 ### Besorolás az 1. ellenőrzés után (a gazda)
-- **1. (kód, MiniMax-javítókör) — NYITOTT.** A kapitány döntése (2026-12-20): a javítást a MiniMax kapja, javítókörként, cél-prompttal. A gazda csak a leletlistát és a futtatható mércét adja. Ha a kontextus nem engedi, a kör nyitva marad, és átadóba kerül. A gazda 300 ezer token felett jár, ezért a kör nyitva marad: `naplok/F241_szamlalo_gazda_atado_2026-12-20.md`. A gazda mérése (D:\Claude\scratch-szuk\sece\szomszed.py) szerint 11 jelöltnek van az ábécében első szomszédja mögött engedett párú szomszédja: G0654, G0851, G0868, G0996, G1272, G1808, G2270, G2983, G3568, G4531, G5329. Közülük 8-at az első szomszéd S1-re ejt, 3-at BETUPAR-ra (G0851, G0996, G3568). A szűk javítás (a BETUPAR-döntés előtt a többi szomszéd engedett párja) 3 új találatot ad; ezek közül csak a G3568-nak van ítélete (VALÓDI, a helyes alak עתה). A G0851 és a G0996 ítélete hiányzik, a mérés így bővül: a kapitány dönt a hatókörről.
+- **1. (kód, MiniMax-javítókör) — javítva** az 1. javítókörben (2026-12-21, l. lent). Az eredeti besorolás: A kapitány döntése (2026-12-20): a javítást a MiniMax kapja, javítókörként, cél-prompttal. A gazda csak a leletlistát és a futtatható mércét adja. Ha a kontextus nem engedi, a kör nyitva marad, és átadóba kerül. A gazda 300 ezer token felett jár, ezért a kör nyitva marad: `naplok/F241_szamlalo_gazda_atado_2026-12-20.md`. A gazda mérése (D:\Claude\scratch-szuk\sece\szomszed.py) szerint 11 jelöltnek van az ábécében első szomszédja mögött engedett párú szomszédja: G0654, G0851, G0868, G0996, G1272, G1808, G2270, G2983, G3568, G4531, G5329. Közülük 8-at az első szomszéd S1-re ejt, 3-at BETUPAR-ra (G0851, G0996, G3568). A szűk javítás (a BETUPAR-döntés előtt a többi szomszéd engedett párja) 3 új találatot ad; ezek közül csak a G3568-nak van ítélete (VALÓDI, a helyes alak עתה). A G0851 és a G0996 ítélete hiányzik, a mérés így bővül: a kapitány dönt a hatókörről.
 - **2. (E51 B) — javítva** a 844dfb69c-ben: a glossza-döntés az `adat/hibaokok.tsv` proveniencia-mezőjébe került; a kapu 0 HIBA.
 - **3. (az aq) indoklása) — javítva:** a G3568 és a G3182 kivétele megnevezve; a gyökérok-sor a nyitott javítókörre utal.
 - **4. („az ítélet előtt rögzítve”) — javítva:** a jelentés, a mérő TSV és a `szamlalo_meresek.tsv` proveniencia-sora: „mintán belüli érték”.
 - **D51 (NEM ELLENŐRIZHETŐ) — a módszer kiírva** (1. szakasz): a SECE_G héber listája a lapon csak a `· SECE — héber megfelelők` blokkban áll; a lap többi G-találata más blokk.
 
+### 1. javítókör (2026-12-21, az utód MiniMax-gazda, claude-opus-5-5)
+**Mért lelet:** a számláló hiba 0 → 1 (G3568 עָטָה ~ עתה), nyitott 38 (változatlan), pontosság 0,94 (34 VALÓDI / 2 ÁLPOZITÍV / 3 NEM ELDÖNTHETŐ, n=39).
+- **Hatókör:** a kapitány (i) döntése (2026-12-20): csak a BETUPAR-ág lép a következő egybetűs szomszédra; minden más kód az első ilyen szomszédon végleges.
+- **Az átadó becslése nem állt:** az átadó szerint 3 új találat jön (G0851, G0996, G3568). A mérés szerint 1 jön: a G0851 סָלַח ~ שלח és a G0996 אָזַר ~ עזר a továbbnézésnél S1, mert a Macula-alak (שָׁלַח, עֵזֶר) maga is a SECE-lista eleme.
+- **A teljes adaton 30 jelölt változott**, a jelöltek száma 679 marad. Ebből 1 új hiba (G3568), 19 BETUPAR → S1, és 10 BETUPAR → BETUPAR más szomszéddal: G0575, G0757, G0758, G0770, G1081, G1565, G2597, G3778, G4088, G4160. A 344f3af49 commitüzenete csak a 19 S1-váltást nevezi meg; a helyes szám a 30, az újraellenőrző mérése szerint.
+- **Mérce** (344f3af49, a gazda): T7, négy szintetikus többszomszédos eset, és T6 `hiba_csak_g3568` / `tovabbnezes_s1`. Előtte 4 piros a 18-ból.
+- **Kód** (9f31f9c46): a MiniMax-M4 írta (`mcode exec`, 1 futás, 2,7 perc, javítókör nélkül, cél-prompt nem; előszó és kérdésfájl: a kapitány jegyzetmappája, `mm_gazda\`). Utána 18 + 52 + 59 teszt OK.
+- **Mérés** (f0090d884): új mérő TSV, `naplok/K54_meres/SECE-HEBER-BETUCSERE__javitokor_2026-12-21.tsv`. A 38 sor változatlan. A G3568 sora a 171-es Sonnet-ítélet meglévő VALÓDI sorából jön: ott a עשה-kulccsal áll, de az ítélet szövege már az עתה-t nevezi meg. A `hibaokok.tsv` utana 0 → 1; E49 RENDBEN, E51 0 HIBA.
+- **Újraellenőrzés** (Opus 5.5, független ellenőr, c466b46aa..f0090d884): `ELTÉRÉS: 1 tétel`, a 29 helyett 30 változás. Ez csak a gazda közlésében állt, a repóban nem; a fenti szám a javított. A kód, a mérce és a mérés rendben.
+- **Az ellenőr tájékoztató megjegyzései, nem eltérések:**
+  - ha minden szomszéd BETUPAR, a kód az utolsót írja ki: innen jön a 10 alakváltozás, és a számot nem érinti;
+  - a VALTOZAT, a NYITOTT és a None későbbi szomszédon való megállására nincs külön teszt, csak az S1-re;
+  - a CI a draft fejen `skipped`.
+- **aq):** a G3568 kikerült, a lista 22 tétel.
+
 ## 3. Ráfordítás
-- MiniMax: 1 írófutás (SECE), 0 javítókör, kb. 12,5 perc falidő; a glosszára 0 futás. A kvótát a szerkesztő követi.
+- MiniMax: 1 írófutás (SECE), 0 javítókör, kb. 12,5 perc falidő; a glosszára 0 futás. Az 1. javítókör: 1 futás, 2,7 perc. A kvótát a szerkesztő követi.
 - Claude-oldal: kb. 1,1 session-óra (20:20–21:25, a gazda; az 1. ellenőrzés Opus-alágense kb. 240 ezer token). Benne 4 Sonnet-ítélő (kb. 660 ezer token) és 1 Sonnet-szabályíró (kb. 83 ezer token).
 
 ## Zárás
 - Elkészült a SECE-számláló BETUPAR-szűkítése (MiniMax-kód, Claude-tesztek). A `adat/hibaokok.tsv` és a `adat/szamlalo_meresek.tsv` SECE-sora frissült: 0,94, n=38, az elfogadás és a `lejárat: 241/KU6` lezárva. A glossza-sor elfogadása változatlan; a kapitány döntése a `hibaokok.tsv` proveniencia-mezőjében áll.
 - Kiadás utáni lista: ap) kiegészítés, új aq) a 23 kieső valódi betűcserével.
 - Lap: nem változik. A számláló nem generátor, a `kartya_lap.py`-hoz nem nyúltunk.
-- Nyitott: **a #1330 1. ellenőrzésének 1. lelete (a sorrend- és `break`-vakfolt, G3568) MiniMax-javítókörre vár**; a PR addig nem RENDBEN (átadó: `naplok/F241_szamlalo_gazda_atado_2026-12-20.md`); a glossza-ok ítéletes újragondolása (KU6); a 23 betűcsere javítása (aq); a `BDB-HIVATKOZAS-STRONG-NINCS` nem volt a hatókörben.
+- A #1330 1. ellenőrzésének 1. lelete (a sorrend- és `break`-vakfolt) az 1. javítókörben javult (2026-12-21; az újraellenőrzés egyetlen lelete a gazda közlésének számhibája volt, a jelentésben javítva).
+- Nyitott: a glossza-ok ítéletes újragondolása (KU6); a 22 betűcsere javítása (aq; a G3568 az 1. javítókör óta a számlálóban); a `BDB-HIVATKOZAS-STRONG-NINCS` nem volt a hatókörben.
