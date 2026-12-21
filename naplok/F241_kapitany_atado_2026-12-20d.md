@@ -4,7 +4,13 @@
 
 ## Munkamód
 
-Változatlan az előző átadóhoz (`naplok/F241_kapitany_atado_2026-12-20c.md` „Munkamód”). Kiegészítés: **gazdát csak a szerkesztő saját üzenetére indított körben lehet indítani**; gazda- vagy alágens-üzenet körében az app elutasítja → kártya (`own_initiative`), a szerkesztő kattint. **A MiniMax élő nézete a grafikus kliense** (a szerkesztő, 2026-12-20: „nem is kellet volna minimax monitor . minden feladat megjelent a grafikus kliensben is”): az `mcode_monitor.py` (asztali „MCode-monitor”) nem kell; a gazdabriefekbe ne kerüljön, a futásokat a szerkesztő a MiniMax grafikus kliensében látja.
+- Szerep: orkesztrátor, a terv kapitánya (`naplok/F241_IRANYITAS.md` D41). Kért modell `claude-opus-5-5`, effort medium (D42); mérlegelő tervezés Opus xhigh alágensben, de csak valódi tervezési döntésnél (D50).
+- A fő munkafán (`C:\Users\bases\Desktop\Bible-Study`, `main`) nem szerkesztesz; saját PR D: alatti worktree-ben. Merge: `python eszkozok/merge_kesz.py <n>`, utána `git merge --ff-only origin/main` a fő munkafán.
+- A szerkesztő: rövid válaszok, csak a kritikus út; minden szálról gyakori, rövid állapot. Új rendszermunka a kiadás előtt csak az ő szavára.
+- **Kontextus:** mérd magad (a session átiratának utolsó `usage`-a: input + cache-olvasás + cache-írás); 300 ezernél szólj a szerkesztőnek, csere csak a szavára.
+- **Gazda vagy alágens:** többlépéses, órás, saját PR-os, saját döntéseket kívánó munka → gazda (top level session, `gazda-indit` váz); egy menetben kész kis PR → Sonnet-alágens. A gazdaindító kapu (`eszkozok/inditas_fugges_or.py`) a tervtábla `fugg` oszlopát nézi: ha a szerkesztő a függés előtt indíttat, előbb a táblát kell igazítani (minta: #1315, #1316).
+
+Kiegészítés: **gazdát csak a szerkesztő saját üzenetére indított körben lehet indítani**; gazda- vagy alágens-üzenet körében az app elutasítja → kártya (`own_initiative`), a szerkesztő kattint. **A MiniMax élő nézete a grafikus kliense** (a szerkesztő, 2026-12-20: „nem is kellet volna minimax monitor . minden feladat megjelent a grafikus kliensben is”): az `mcode_monitor.py` (asztali „MCode-monitor”) nem kell; a gazdabriefekbe ne kerüljön, a futásokat a szerkesztő a MiniMax grafikus kliensében látja.
 
 ## Első teendő: négy kapu (a szerkesztő, 2026-12-20: „ebből legyen szabály, de gondolom szabály csak nem tartjuk be”; „igen, az új kapitány indítsa”)
 
