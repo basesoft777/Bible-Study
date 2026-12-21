@@ -15,7 +15,7 @@ from lapgen.megjelenites.md import dontesi_ut as DU
 from lapgen.megjelenites.md import szocikkek as SM
 from lapgen.megjelenites.md.iro import MEGJEGYZES, Lapiro
 from lapgen.szamitas.szocikkek import KOZOS, Nyelv, pont_horgony
-from lapgen.szoveg import Kezi, MotivumId, Strong, kiiras, proza
+from lapgen.szoveg import Kezi, MotivumId, Pontjel, Strong, kiiras, proza
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -70,6 +70,12 @@ class Bevezeto(unittest.TestCase):
         self.assertTrue(t.endswith('A szavak szótári jelentéseit a héber rész [4.2. pontja](#szotari-heber-2) és a '
                                    'görög rész [4.2. pontja](#szotari-gorog-2) tárgyalja részletesen, elsősorban '
                                    'héberül a BDB, görögül a Thayer alapján.'), t)
+
+    def test_betujeles_pontszam_a_hivatkozasban(self):
+        """F241-KI16: a lapon álló pontszám nyelvi betűjeles (4.H2., 4.G2.); a horgony a táblabeli sorszámból jön."""
+        k = keret({(H, 2): Pontjel(2, 'H'), (G, 2): Pontjel(2, 'G')})
+        t = self._mondat(modell('H7121', 'G1941'), k)
+        self.assertIn('a héber rész [4.H2. pontja](#szotari-heber-2) és a görög rész [4.G2. pontja](#szotari-gorog-2)', t)
 
     def test_heber_egynyelvu(self):
         t = self._mondat(modell('H7121'), KERET_HEBER)

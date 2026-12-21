@@ -39,7 +39,7 @@ from lapgen.szamitas.szotari_nave import Tematikus
 from lapgen.szamitas.szotari_sece import Sece
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo, Szoveg
 from lapgen.szamitas.vizsgalat import KapuHiba
-from lapgen.szoveg import Igehely, Lathato, Proveniencia, Strong, idezet, osszetett_horgony, proza, prov
+from lapgen.szoveg import Igehely, Lathato, Pontjel, Proveniencia, Strong, idezet, osszetett_horgony, proza, prov
 
 
 class Nyelv(enum.Enum):
@@ -654,16 +654,19 @@ def _lathato_pontok(nyelvek):
 KOZOS = 'kozos'   # a közös pontok kulcsa a számozásban (a nyelvrészeké a nyelv értéke)
 
 
+_BETU = {Nyelv.GOROG.value: 'G', Nyelv.HEBER.value: 'H', KOZOS: 'K'}   # a pontszám nyelvi betűjele (F241-KI16)
+
+
 def pont_szamozas(modell):
-    """A pontok lapon álló száma: nyelvrészenként 1-től folytonos, a közös pontok a leghosszabb nyelvrész után
-    következnek (Z13 O70, D55 10.). Kulcs: (nyelv értéke vagy KOZOS, a pont táblabeli sorszáma)."""
+    """A pontok lapon álló jele: blokkonként 1-től folytonos, a blokk betűjelével (4.G1…, 4.H1…, a közös blokké 4.K1…),
+    így a 4. szakaszban nincs két azonos pontszám (F241-KI16). Kulcs: (nyelv értéke vagy KOZOS, a pont táblabeli
+    sorszáma); érték: `Pontjel` (egész szám, a lapra a betűjellel kerül)."""
     szam = {}
     for r in modell.nyelvek:
         for i, p in enumerate(r.pontok, 1):
-            szam[(r.nyelv.value, p)] = i
-    tovabb = max((len(r.pontok) for r in modell.nyelvek), default=0)
-    for i, p in enumerate(modell.kozos_pontok, tovabb + 1):
-        szam[(KOZOS, p)] = i
+            szam[(r.nyelv.value, p)] = Pontjel(i, _BETU[r.nyelv.value])
+    for i, p in enumerate(modell.kozos_pontok, 1):
+        szam[(KOZOS, p)] = Pontjel(i, _BETU[KOZOS])
     return szam
 
 
