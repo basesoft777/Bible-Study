@@ -534,6 +534,55 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a kapitány, 2026-12-21.
 - **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
 
+## av) A gazdaindító váz tervlépésnél az általános `/elteres` K-sort írja a terv ellenőrzési rendje helyett
+- **ok-azonosító:** nincs (folyamathiba; nem lapszöveg-ok).
+- **mi a hiba:** a `.claude/commands/gazda-indit.md` 7. pontja minden indításra ugyanazt a menetsort adja („újraellenőrzés a különbségre; a körkorlát az /elteres K-szabálya”).
+  - Jóváhagyott terv lépésénél a terv saját ellenőrzési rendje az irányadó. Itt ez a `naplok/F241_KI16_TERV_2026-12-21.md` 6. pontja és a D46 4.: egy kör, újraellenőrzés nélkül, a bizonyíték a teszt és a számláló.
+  - Eset (2026-12-21): a KI16 két gazdabriefje a K=2-t írta. A mérő-gazda ezért újraellenőrzést és második javítókört futtatott (#1351–#1353), a kapitány pedig a #1353-at egy fölösleges újraellenőrzés után olvasztotta be.
+- **mért kiterjedés:** 2 brief, 3 fölösleges újraellenőrzés, 1 túlkör (KI16.1).
+- **érinti-e a küszöbös lapokat:** nem (folyamat).
+- **gyökérok helye:** `.claude/commands/gazda-indit.md` 7. pont. Az `eszkozok/inditas_fugges_or.py` csak a `Függés:` sort nézi, a menetsort nem.
+- **mérce/számláló:** a váz 7. pontja két esetre bomlik.
+  - Tervlépésnél vagy tasknál (`adat/terv_lepesek.tsv`, `adat/terv_taskok.tsv`) a `Menet:` sor a terv ellenőrzési rendjének helyére hivatkozik.
+  - Terv nélküli indításnál marad az általános sor.
+  - Kapu az `inditas_fugges_or.py`-ban: ha a `Függés:` sor tervlépésre hivatkozik, a prompt nem tartalmazhatja az általános `/elteres` K-sort, viszont kell benne egy `Menet:` sor a terv rendjének helyével. A teszt a két esetre.
+- **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utánra. A terven maradunk.”; a felvételre: „Kiadás utáni tételek”.
+- **forrás:** a kapitány (2026-12-21 este), a KI16-gazdák indítása; `naplok/F241_IRANYITAS.md` D46 4.
+
+## aw) A `terv-futtat` skill taskindító módja a task-tábla soraiból
+- **ok-azonosító:** nincs (eszközhiány).
+- **mi a hiba:** a `.claude/commands/terv-futtat.md` és az `eszkozok/terv_futtat.py szabad` lépésszinten adja az indító mezőket. A task-tábla (`adat/terv_taskok.tsv`: `modell_effort`, `ellenorzo`, `irhato`, `fugg`) viszont egy gazda teljes indításához elég adatot hordoz. A 2026-12-21-i KI16-indításnál a kapitány kézzel állította össze a briefet. Négy hiba lett belőle:
+  - az általános menetsor került a briefbe (av);
+  - a `Függés:` sor rossz alakja miatt az első `start_session` elbukott;
+  - a high effortot az app indításkor nem alkalmazta, utólag a `set_session_effort` kellett;
+  - a saját session-azonosítót a címzett-sorhoz a `list_sessions` nem adja, a `CLAUDE_CODE_HOST_SESSION_ID` környezeti változóból kellett kiolvasni.
+- **mért kiterjedés:** 1 indítás, 4 kézi pótlás.
+- **érinti-e a küszöbös lapokat:** nem (folyamat).
+- **gyökérok helye:** `.claude/commands/terv-futtat.md`, `eszkozok/terv_futtat.py` (`szabad`).
+- **mérce/számláló:** a `terv_futtat.py szabad <szál> --taskok` gazdánként előállítja:
+  - a `title`, `model`, `effort` és `prompt` mezőt;
+  - a lépésre hivatkozó `Függés:` sort;
+  - a terv rendjére hivatkozó `Menet:` sort;
+  - a címzettet a saját session-azonosítóval.
+
+  A skill a hívás után kiadja a `set_session_effort` lépést. Az `av` egyszerre zárul vele.
+- **döntés-hivatkozás:** a szerkesztő kérdése, 2026-12-21: „Javaslatod új skillre vagy agenetr?”; a felvételre: „Kiadás utáni tételek”.
+- **forrás:** a kapitány (2026-12-21 este).
+
+## ax) `terv_futtat.py kesz --pr <szám>`: a kész-jelölés alapja és munkafája magától
+- **ok-azonosító:** nincs (eszközhiány).
+- **mi a hiba:** a `kesz` parancs a munkafa és az `--alap` (alapból `origin/main`) különbségét veti össze a task `irhato` mezőjével.
+  - A fő munkafából futtatva a nem követett régi fájlok „írhatón kívül” bukást adnak.
+  - Beolvasztás után az `origin/main` alappal „a saját írható fájl nem változott”.
+  - A helyes futás kézzel ennyi: tiszta, leválasztott worktree, `--alap <merge>^1`.
+  - Eset: a KI16.3 (#1353) kész-jelölése kétszer elakadt, a harmadik futás KÉSZ.
+- **mért kiterjedés:** 1 task, 2 téves NEM.
+- **érinti-e a küszöbös lapokat:** nem (folyamat).
+- **gyökérok helye:** `eszkozok/terv_futtat.py` `kesz_parancs` és a merge-base számítása.
+- **mérce/számláló:** a `--pr <n>` a PR merge-commitjából számolja az alapot (`<merge>^1`), és a HEAD helyett a merge-commitot méri. A nem követett fájlokat figyelmen kívül hagyja. A teszt a beolvadt PR-ra KÉSZ-t, a nem írható fájlt érintő PR-ra NEM-et ad.
+- **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utáni tételek”.
+- **forrás:** a kapitány (2026-12-21 este), a KI16.3 kész-jelölése.
+
 ## Teljességi összevetés (2026-12-14)
 
 63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni; utána 4 új tétel (ah–ak) került be.
