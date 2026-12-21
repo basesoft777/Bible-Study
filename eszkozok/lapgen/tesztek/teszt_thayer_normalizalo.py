@@ -293,7 +293,19 @@ class ThayerFa(unittest.TestCase):
     FORRAS_EGESZ = ('az újszövetségben', 'a klasszikus görögben', 'a klasszikus nyelvben', 'a görög irodalomban',
                     'a görög iratokban', 'világi szerzőknél', 'a világi szerzőknél ritka', 'világi szerzőknél nem található',
                     'későbbi szó', 'későbbi görög szó', 'rec', 'a bibliában', 'a bibliai görögben', 'gyakran a septuagintában',
-                    'klasszikus kor utáni', 'tárgyesettel áll', 'birtokos esettel', 'részes esettel')
+                    'klasszikus kor utáni', 'tárgyesettel áll', 'birtokos esettel', 'részes esettel',
+                    # E5 (a #1317 Opus-ellenőre): a 73 megszűnt rossz címkéből a kapu által nem fogott 16 (a latinok a
+                    # `latin ` kezdettel), rögzített negatív készletként
+                    'tagadó, szétválasztó kötőszó', 'helyre és időre vonatkozó határozószó', 'elöljárószókkal',
+                    'a bibliában csak egyszer', 'mint a klasszikus szerzőknél', 'gyakran a jelenések könyvében',
+                    'a septuagintában nem található', 'latinet inde',
+                    # E4: a kieső címke helyére lépő nem-jelentések (a #1317 fején mért kimenet)
+                    'a név előfordul', 'rüetschi in', 'weizsäcker in', 'áll', 'amely jelöli', 'a görög bibliában csak lukácsnál',
+                    'a későbbi görögben', 'a septuagintában', 'a szent iratokban igen gyakori', 'plautus praehibeo azaz praebeo',
+                    'a lakosaira', 'az egyik a beszédre, a másik a gondolkodásra vonatkozik')
+    # a D7(a) jelölője csak szóközzel és szóval követve jelölő („különösen a későbbi görögben”); a vessző utáni
+    # felsorolástag jelentés (E2, G3122 μάλιστα: „különösen, főként, leginkább, …”)
+    JELOLO_CSAK_SZOKOZZEL = ('különösen',)
 
     @classmethod
     def _nem_jelentes(cls, gl):
@@ -304,7 +316,10 @@ class ThayerFa(unittest.TestCase):
             return False
         if l in cls.FORRAS_EGESZ or l.endswith('közép alak') or l.startswith('winers rwb'):
             return True
-        if any(l == t or l.startswith(t + ' ') or l.startswith(t + ',') for t in cls.NYELVTANI_ELEJE):
+        if l.startswith('latin ') or l.startswith('latinul ') or l.startswith('amely ') or l.endswith(', uo'):
+            return True  # E1/E3/E5: latin előtag, „amely …” vonatkozó mellékmondat, „…, uo” hivatkozás-csonk
+        if any(l == t or l.startswith(t + ' ') or (l.startswith(t + ',') and t not in cls.JELOLO_CSAK_SZOKOZZEL)
+               for t in cls.NYELVTANI_ELEJE):
             return True
         return False
 
@@ -337,12 +352,48 @@ class ThayerFa(unittest.TestCase):
                     self.fail((strong, gl))
         self.assertGreater(osszes, 1000)
         self.assertEqual(rossz, 0)
-        for strong, vart in (('G0264', 'célt téveszteni'), ('G3056', 'gyűjtés, összegyűjtés'),
-                             ('G1577', 'otthonaikból valamely nyilvános helyre kihívott…'), ('G0369', 'ellenmondás nélkül'),
-                             ('G0780', 'örömmel, szívesen')):
+        for strong, vart in (('G0264', 'célt téveszteni'), ('G0369', 'ellenmondás nélkül'), ('G0780', 'örömmel, szívesen')):
             with self.subTest(strong=strong):
                 fej = self.g.thayer_fa(strong, self.forditasok)[0][0]['fej']
                 self.assertEqual(szotari_glossza.thayer_fej_glossza(fej[2]), vart)
+
+    # F241-KI16 #1317 javítókör: az Opus-ellenőr E1–E6 lelete és a kapitány D7-szabálya (2026-12-20):
+    # (a) az „átvitt értelemben”, „képletesen”, „metonímiával”, „különösen”, „innen” + szó darab nem fejglossza: a
+    #     következő érvényes darab jön, különben csak az alak (None);
+    # (b) a „tulajdonképpen” darab marad (az előtag lekerül), kivéve a gondolatjeles etimológiai magyarázatot (G3056);
+    # (c) csonk nem lehet (G3113, G2326, G1577).
+    # E1: a „latin <latin szó>” előtag lekerül, a magyar jelentés marad. E2: a felsorolástag jelölő marad. E3: a szűrők
+    # (szám, görög stb.) a gondolatjel/mondatvég-vágás ELŐTTI darabon futnak. E4: a kieső címke helyére nem léphet
+    # nem-jelentés. A várt kimenet a #1317 fején mért fejszövegből (naplo: a gazda, `D:\Claude\scratch-szuk\t1317`).
+    ELLENORI_VART = (
+        ('G3611', 'valamiben lakni'),                                   # E1
+        ('G3122', 'különösen, főként, leginkább, mindenekfelett'),      # E2
+        ('G2326', None),                                                # E3, D7(a)(c)
+        ('G3113', 'messziről, távol'),                                  # D7(a)(c)
+        ('G1577', 'gyűlés'),                                            # E6, D7(c)
+        ('G3056', None),                                                # D7(b)
+        ('G1942', None), ('G5593', None),                               # D7(a)
+        ('G4614', None), ('G5085', None), ('G4133', None), ('G3754', None),
+        ('G2596', None), ('G0040', None), ('G3930', None),              # E4
+    )
+    ELLENORI_TILTOTT = (                                                # E4: a mai rossz érték nem maradhat
+        ('G1909', 'amely a birtokos esettel, a részes esettel és a…'),
+        ('G1280', 'a görög Bibliában csak Lukácsnál'),
+        ('G4771', 'olykor az ellentétes tagot elhagyják, de a szövegösszefüggésből…'),
+        ('G4066', 'a lakosaira'),
+    )
+
+    def test_fej_glossza_ellenori_leletek(self):
+        for strong, vart in self.ELLENORI_VART:
+            with self.subTest(strong=strong):
+                fej = self.g.thayer_fa(strong, self.forditasok)[0][0]['fej']
+                self.assertEqual(szotari_glossza.thayer_fej_glossza(fej[2]), vart)
+        for strong, rossz in self.ELLENORI_TILTOTT:
+            with self.subTest(strong=strong, tiltott=rossz):
+                fej = self.g.thayer_fa(strong, self.forditasok)[0][0]['fej']
+                gl = szotari_glossza.thayer_fej_glossza(fej[2])
+                self.assertNotEqual(gl, rossz)
+                self.assertFalse(self._nem_jelentes(gl), gl)
 
     def test_fej_glossza_es_csak_alak(self):
         _ut, _jel, hu, _a, _k = self._szakasz('G0282', 'sz7')
