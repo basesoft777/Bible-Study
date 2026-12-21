@@ -76,6 +76,21 @@ class ZarojelSzuro(unittest.TestCase):
         self.assertEqual(self.szuro(z, 'ψυχή', frozenset({'ψυχω'})), ['ψύχω'])
         self.assertIsNone(self.szuro(z, 'ψυχή', frozenset({'πνεω'})))
 
+    def test_and_kotesu_eredet_glosszaval_megerositessel(self):
+        """F241-KI16.6 EREDET-SZURO (H14): a Thayer κατάρα-feje „(κατά and ἄρα, cf. German …)”: az „and” is köt a zárójel
+        elején, ha a Strong-származtatás pontosan ezt a két szót adja; megerősítés nélkül, más szóval, „or”-ral, vagy ha
+        a szó saját alakja is benne van, nem megy át."""
+        z = 'κατά and ἄρα, cf. German Verfiuchung,Verwünschung (cf. κατά, III. 4)'
+        meg = frozenset({be.norm_gorog('κατα'), be.norm_gorog('αρα')})
+        self.assertEqual(self.szuro(z, 'κατάρα', meg), ['κατά', 'ἄρα'])
+        self.assertIsNone(self.szuro(z, 'κατάρα'))
+        self.assertIsNone(self.szuro(z, 'κατάρα', frozenset({be.norm_gorog('κατα')})))
+        self.assertIsNone(self.szuro('κατά or ἄρα, cf. German', 'κατάρα', meg))
+        self.assertIsNone(self.szuro(z, 'κατά', meg))
+        a = _allitasok('G2671')
+        self.assertEqual([unicodedata.normalize('NFC', x) for x in _szoveg(a[Forras.THAYER]).split(', ')],
+                         [unicodedata.normalize('NFC', 'κατά'), unicodedata.normalize('NFC', 'ἄρα')])
+
     def test_az_egesz_strong_gorog_tabla_tisztan_szurve(self):
         """Mérés a teljes görög táblán: minden átengedett alak Strong-címszó, és egyik sem a szó saját alakja."""
         import szo_eredet as k

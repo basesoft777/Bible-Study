@@ -37,8 +37,10 @@ _GOROG = r'[Ͱ-Ͽἀ-῿]{2,}'
 _GOROG_LISTA = re.compile(r'^(?:from\s+)?(%s)((?:(?:\s*,\s*|\s+and\s+|\s+or\s+)%s)*)$' % (_GOROG, _GOROG))
 _GOROG_SZO = re.compile(_GOROG)
 _GOROG_BARMELY = re.compile(r'[Ͱ-Ͽἀ-῿]+')   # a Strong szóval megnevezett eredeténél az egybetűs alak (α, fosztóképző) is szó
-# a zárójel elején álló görög szavak felsorolása, utána angol glossza vagy megjegyzés („ψύχω, to breathe, blow”)
-_GOROG_ELEJE = re.compile(r'^(?:from\s+)?(%s(?:\s*,\s*%s)*)\s*(?:,|;|$)' % (_GOROG, _GOROG))
+# a zárójel elején álló görög szavak felsorolása, utána angol glossza vagy megjegyzés („ψύχω, to breathe, blow”); a
+# tagokat vessző vagy „and” köti („κατά and ἄρα, cf. German …”, F241-KI16.6 EREDET-SZURO); a „vagy” (or) nem: az
+# alternatív eredet, nem összetétel, és az ág a Strong-származtatás pontos megerősítését kéri
+_GOROG_ELEJE = re.compile(r'^(?:from\s+)?(%s(?:(?:\s*,\s*|\s+and\s+)%s)*)\s*(?:,|;|$)' % (_GOROG, _GOROG))
 _MAX_ALAK = 4
 
 
