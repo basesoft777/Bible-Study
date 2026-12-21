@@ -1,4 +1,4 @@
-# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
 lap	sor	csoport	itelet	reteg	bizonyitek
 HAMART-001	1372	F-TART	VALÓDI	sablon	„Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: Sof 1:3.” de az 1418 Megjegyzés ugyanezt a Sof 1:2–3 tartományt a 4. szakaszba teszi (BDB Zeph 1:2-3), tehát a lap saját adata szerint jelentésponthoz kötött; szöveg: adat/lapgen_sablonok.tsv:476 (s4.p2.helyein.tartomany)
 HAMART-001	1418	F-TART	VALÓDI	sablon	tanú-sor: a Megjegyzés maga helyes, a hiba az 1372 mondat; a KI15 H16 lelet pár (1372, 1418), javítás ugyanott; szigorúbb olvasatban önmagában nem hibás (szigorú pontosság: lásd a válasz)

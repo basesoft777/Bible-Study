@@ -1,4 +1,4 @@
-# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
 lap	sor	csoport	itelet	reteg	bizonyitek
 HAMART-001	738	K-INDOK	VALÓDI	adat	Lap: `| 1Kir 14:15-16 |` sor „a „föld színéről” fordulat itt a szövetségi rendben áll”; TAHOT 1Kir 14:15: מֵעַל הָאֲדָמָה הַטּוֹבָה (nincs פְּנֵי), 14:16-ban sincs; a fordulat (מֵעַל פְּנֵי הָאֲדָמָה) csak 1Kir 13:34-ben áll (jeloltek.tsv:659); a mondat átmásolva a :660 indokba (adat).
 HAMART-001	740	K-INDOK	VALÓDI	adat	Lap: `| 2Kir 17:22-23 |` sor, ugyanaz a mondat; TAHOT 2Kir 17:23: מֵעַל פָּנָיו (Isten színe elől) és מֵעַל אַדְמָתוֹ; „föld színéről” nincs; forrás: adat/jeloltek.tsv:661 indok (másolat a :659-ből).

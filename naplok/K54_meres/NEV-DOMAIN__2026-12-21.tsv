@@ -1,4 +1,4 @@
-# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
 lap	sor	csoport	itelet	reteg	bizonyitek
 HAMART-001	3184	NEV-DOMAIN	VALÓDI	generátor	„Hogyan idézd”: *Logosz-lexikon*, https://logoszlexikon.hu/HAMART-001/2; a név Biblialex, a domain biblialex.org (DT899, DT1050); forrás: lexikon_general.py:679-681 (LEXIKON_CIM_HU, KANONIKUS_ALAP_URL)
 ISTENTISZT-001	1540	NEV-DOMAIN	VALÓDI	generátor	Hogyan idézd: *Logosz-lexikon*, https://logoszlexikon.hu/ISTENTISZT-001/1; helyes Biblialex/biblialex.org (DT899, DT1050); lexikon_general.py:679-681

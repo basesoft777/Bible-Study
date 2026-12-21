@@ -1,4 +1,4 @@
-# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
 lap	sor	csoport	itelet	reteg	bizonyitek
 HAMART-001	1709	L12-BETUCSERE	VALÓDI	adat	Lap: `עָשָׂח` (ה helyett ח); TAHOT 1Sám 29:7: תַעֲשֶׂה; a `עשח` alak a TAHOT-ban nincs (0), a `עשה` 636-szor; a nyers BDB betűhibája.
 HAMART-001	1718	L12-BETUCSERE	VALÓDI	adat	Lap: `אושׁ` (אִישׁ helyett י→ו); TAHOT 1Sám 30:22: אִישׁ; `אוש` a TAHOT-ban 0, `איש` 1672 helyen; nyers BDB betűhiba (BDB_teljes_unabridged.tsv:6966).
