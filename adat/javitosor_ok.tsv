@@ -939,3 +939,7 @@ adat/bdb_forras_javitas.tsv	H7121|33|BDB7550||1|18:16	BDB-HIVATKOZAS-STRONG-NINC
 adat/szotar_hu_javitas.tsv	BDB|H7121|33|2Sám 18:16	BDB-HIVATKOZAS-STRONG-NINCS
 adat/szotar_hu_javitas.tsv	Thayer|G2671|sz2|szemben εὐλογία szóval: átkozottnak lenni (l. ott)	THAYER-FORRAS-OCR
 adat/szotar_hu_javitas.tsv	Thayer|G2671|sz2|Isten közelében, azaz a terméketlenségnek átadva	THAYER-FORRAS-OCR
+adat/szotar_hu_javitas.tsv	BDB|H7843|9|5Móz 4:28 (+ a cselekedet igéje)	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H8034|2|1Móz 32:9 és máshol	BDB-HIVATKOZAS-STRONG-NINCS
+adat/bdb_forras_javitas.tsv	H7843|10|BDB8615||1|4:28	BDB-HIVATKOZAS-STRONG-NINCS
+adat/bdb_forras_javitas.tsv	H8034|2|BDB8776||1|32:9	BDB-HIVATKOZAS-STRONG-NINCS

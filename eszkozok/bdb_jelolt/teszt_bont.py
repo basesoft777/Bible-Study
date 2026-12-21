@@ -234,7 +234,10 @@ class Javitas(unittest.TestCase):
                           # F241 (DT1165 (a) kiterjesztése): egykarakteres Macula-változat, a szakasz jegyével igazolva
                           ('H3063', '11', '1', '4:30', '4:20'), ('H4480', '20', '1', '24:28', '14:28'),
                           ('H5186', '13', '1', '9:15', '19:15'), ('H5930', '3', '1', '29:28', '29:18'),
-                          ('H7725', '50', '1', '5:33', '5:23'), ('H8319', '2', '1', '2:15', 'JSir 2:15')])
+                          ('H7725', '50', '1', '5:33', '5:23'), ('H8319', '2', '1', '2:15', 'JSir 2:15'),
+                          # F241-KI16-B0-10: a TAHOT szerint a 2Sám 18:18; F241-KI16.7 BDB-VERSHIV (H27, I17): 5Móz 4:25, MT 1Móz 32:29
+                          ('H7121', '33', '1', '18:16', '18:18'), ('H7843', '10', '1', '4:28', '4:25'),
+                          ('H8034', '2', '1', '32:9', '32:29')])
 
     def test_allapotok(self):
         self.assertEqual(set(s['allapot'] for s in self.sorok),

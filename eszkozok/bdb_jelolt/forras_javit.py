@@ -827,6 +827,10 @@ KEZI_HIVATKOZAS = [
      'a BDB „Aramaic שְׁרֵיק id. ᵑ7 Lev 2:15-16” sora a 3Móz 2:15-16-ot idézi (a targumi tartomány); a H8319 a Maculában a JSir 2:15-ben és 2:16-ban áll (שָׁרְקוּ Vqp3cp mindkét versben), a 3Móz 2:15-ben nem; a javított alak a tartomány első versét hordozza, a „-16” a forrás szövegében marad: könyvnév-hiba a forrásban, Lev → Lam (DT1165 (a) kiterjesztése)'),
     ('H7121', '2Sam 18:16.', '18:16', '18:18',
      'a BDB „with ל of thing + עַלאשֵׁם 2Sam 18:16.” (Qal/6/g) sora a 2Sám 18:16-ot idézi; ott a H7121 nem áll; a TAHOT szerint a קָרָא + עַל + שֵׁם a 2Sám 18:18-ban áll (TAHOT_kivonat.tsv 2Sám 18:18: H7121, H5921, H8034): számjegyhiba a forrásban, 18:16 → 18:18 (F241-KI16-B0-10, a kapitány döntése, 2026-12-20)'),
+    ('H7843', 'Deut 4:28 (+ verb of act)', '4:28', '4:25',
+     'a BDB „declar. = act corruptly, Isa 1:4; Deut 4:28 (+ verb of act)” (Hiph`il/2) sora az 5Móz 4:28-at idézi; ott a H7843 nem áll; a TAHOT szerint a וְהִשְׁחַתֶּם + וַעֲשִׂיתֶם (a cselekedet igéje) az 5Móz 4:25-ben áll (TAHOT_kivonat.tsv 5Móz 4:25: H7843 הִשְׁחַתֶּם): számjegyhiba a forrásban, 4:28 → 4:25 (F241-KI16.7 BDB-VERSHIV, H27; F241 D53)'),
+    ('H8034', 'Gen 32:9 +', '32:9', '32:29',
+     'a BDB „suffix … שִׁמְךָ Gen 32:9 +” (a fej) sora az MT 1Móz 32:9-et idézi; ott a H8034 nem áll; a שִׁמְךָ az MT 1Móz 32:29-ben áll (a Károliban 32:28; TAHOT_kivonat.tsv 1Móz 32:28: H8034 שִׁמְ), a BDB ugyanitt a 32:29-et a névváltásért is idézi: a forrásban egy számjegy elveszett, 32:9 → 32:29 (F241-KI16.7 BDB-VERSHIV, I17; F241 D53)'),
 ]
 
 
