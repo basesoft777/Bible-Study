@@ -109,6 +109,9 @@ class KapitanyOlvasas(unittest.TestCase):
     def test_nem_szoveges_valasz(self):
         self.assertIsNotNone(ko.feldolgoz(be('Bash', 'Kapitány · x', tool_response={'stdout': 'x' * 33000})))
 
+    def test_alagens_nem_jelez(self):
+        self.assertIsNone(ko.feldolgoz(be('Read', 'Orkesztrátor · x', tool_response='x' * 40000, agent_id='ag1')))
+
     def test_ertelmezhetetlen_at(self):
         for nyers in (b'', b'nem json', b'[]', be('Read', 'Orkesztrátor · x')):
             self.assertIsNone(ko.feldolgoz(nyers))
@@ -140,6 +143,19 @@ class MinimaxIras(unittest.TestCase):
                    'C:\\Users\\bases\\AppData\\Local\\Temp\\claude\\s\\1\\scratchpad\\s.py',
                    'C:\\Users\\bases\\AppData\\Local\\Claude-Data\\x\\side-session-notes\\local_1\\jegyzet.md'):
             self.assertIsNone(self.fut(ut), ut)
+
+    def test_sajat_irat_engedett(self):
+        for ut in ('naplok/F241_jelentes.md', 'naplok/K54_meres/atado.md', 'dontesek/uj/claude_f241.md', 'nyitott/uj/claude_f241.md',
+                   'F241_NEGY_KAPU_BRIEF.md', 'D:/Claude/Bible-Study/f241/F300_X_BRIEF.md'):
+            self.assertIsNone(self.fut(ut), ut)
+
+    def test_kod_adat_forras_md_tiltott(self):
+        for ut in ('eszkozok/x.py', 'adat/x.tsv', 'konkordancia/x.tsv', 'motivumok/ISTENTISZT-001.md', 'lexikon/X_TUDOMANYOS.md',
+                   'dontesek/DONTESEK.md', 'CLAUDE.md', 'naplok_x/jelentes.md'):
+            self.assertIsNotNone(self.fut(ut), ut)
+
+    def test_alagens_hivasara_is_ervenyes(self):
+        self.assertIsNotNone(mi.feldolgoz(be('Write', self.CIM, tool_input={'file_path': 'eszkozok/x.py'}, agent_id='ag1')))
 
     def test_kijatszas_pontokkal_nem_engedett(self):
         self.assertIsNotNone(self.fut('naplok/../eszkozok/x.py'))

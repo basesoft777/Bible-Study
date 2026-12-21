@@ -6,8 +6,10 @@ minimax_iras_or.py -- gépi kapu: a MiniMax-gazda session csak a mércéhez írh
 Claude Code PreToolUse-hook az `Edit` és `Write` hívásra. Szabály (a szerkesztő, 2026-12-20: „ebből legyen szabály”; F241-NEGY-KAPU):
 a MiniMax munkája nem vehető vissza, ezért a MiniMax-gazda sessionben (a cím gazda-cím, és a címben „MiniMax” vagy „SZAMLALO” áll; l.
 `session_szerep_kozos.py`) a kódot és az adatot a MiniMax írja, a Claude-gazda csak a mércét: tesztfájlt (`teszt_*.py`, `test_*.py`,
-`tesztek/` mappa), mérő TSV-t (`naplok/**/*.tsv`), a scratchpad és a `side-session-notes` mappát. Minden más út elutasítva
-(JSON `permissionDecision: deny`, 0-s kilépés). Más szerepnél, ismeretlen címnél és értelmezhetetlen bemenetnél átenged.
+`tesztek/` mappa), mérő TSV-t (`naplok/**/*.tsv`), a gazda saját iratait (`naplok/**/*.md` jelentés és átadó, `dontesek/uj/*.md`,
+`nyitott/uj/*.md`, a repó gyökerében az `F<nn>_*_BRIEF.md` brief-fejléc), a scratchpad és a `side-session-notes` mappát. Minden más út elutasítva
+(JSON `permissionDecision: deny`, 0-s kilépés). A kapu az alágensek hívására is érvényes. FIGYELEM: a `Bash`/`PowerShell` útján való írást (átirányítás, sed, python) a hook nem fedi.
+Más szerepnél, ismeretlen címnél és értelmezhetetlen bemenetnél átenged.
 A cím az átiratból jön (`custom-title`); ha a cím még nincs beállítva, a kapu nem tud szerepet, és átenged (ez a megbízható út határa).
 
 Kézi próba:
@@ -27,9 +29,10 @@ import session_szerep_kozos as sz  # noqa: E402
 ESZKOZOK = ('Edit', 'Write')
 TESZT_FAJL = re.compile(r'(^|/)(teszt|test)_[^/]*$|(^|/)tesztek/')
 MERO_TSV = re.compile(r'(^|/)naplok/.+\.tsv$')
+SAJAT_IRAT = re.compile(r'(^|/)naplok/.+\.md$|(^|/)(dontesek|nyitott)/uj/[^/]+\.md$|(^|/)f\d+[^/]*_brief\.md$')   # a vizsgált út kisbetűs
 ENGEDETT_MAPPA = ('/scratchpad/', '/side-session-notes/')
 UZENET = ('A MiniMax-gazda sessionben a kódot és az adatot a MiniMax írja (a munkája nem vehető vissza), te csak a mércét: tesztfájlt, '
-          'mérő TSV-t (`naplok/**/*.tsv`), a scratchpad és a side-session-notes mappát. Ez az út nem az: `%s` '
+          'mérő TSV-t (`naplok/**/*.tsv`), a saját iratot (`naplok/**/*.md`, `dontesek/uj/*.md`, `nyitott/uj/*.md`, `F<nn>_*_BRIEF.md`), a scratchpad és a side-session-notes mappát. Ez az út nem az: `%s` '
           '(a szerkesztő, 2026-12-20: „ebből legyen szabály”).')
 
 
@@ -51,7 +54,10 @@ def engedett(ut, cwd=None):
     k = n.lower()
     if any(m in k for m in ENGEDETT_MAPPA):
         return True
-    return bool(TESZT_FAJL.search(k) or MERO_TSV.search(k))
+    if TESZT_FAJL.search(k) or MERO_TSV.search(k):
+        return True
+    # a gazda saját iratai (jelentés, átadó, döntés- és nyitott-tétel helyőrző, a brief fejléce)
+    return bool(SAJAT_IRAT.search(k))
 
 
 def feldolgoz(nyers):

@@ -6,7 +6,7 @@ kapitany_olvasas_figyelo.py -- figyelmeztetés: a kapitány egy eszközkimenete 
 Claude Code PostToolUse-hook. Szabály (a szerkesztő, 2026-12-20: „ebből legyen szabály”; F241-NEGY-KAPU): a kapitány-sessionben (a
 cím „Orkesztrátor”/„Integrátor”/„Kapitány”-nal kezdődik, l. `session_szerep_kozos.py`) egy eszközkimenet 32 000 karakter (kb. 8000 token) fölött
 `additionalContext`-jelzést kap: a hosszabb olvasást alágens végezze, csak a következtetés jöjjön vissza. NEM tilt, nem állítja meg a munkát.
-Más szerepnél, ismeretlen címnél és hibánál csendben kilép 0-val. A határ karakterben a `PARDES_KAPITANY_OLVASAS` környezeti változóból
+Alágens hívásánál (a hook-bemenetben `agent_id` van) nem jelez: az alágens maga az alágens. Más szerepnél, ismeretlen címnél és hibánál csendben kilép 0-val. A határ karakterben a `PARDES_KAPITANY_OLVASAS` környezeti változóból
 felülírható (pozitív egész). A `kontextus_figyelo.py` 40 000 karakteres, minden sessionre szóló jelzése ettől független.
 
 Kézi próba:
@@ -48,6 +48,8 @@ def feldolgoz(nyers):
     try:
         bemenet = json.loads(nyers or b'{}')
         if not isinstance(bemenet, dict):
+            return None
+        if bemenet.get('agent_id'):
             return None
         n = valasz_hossz(bemenet)
         if n <= kuszob() or not sz.kapitany_e(sz.cim(bemenet)):
