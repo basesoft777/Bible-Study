@@ -25,3 +25,17 @@ Nem ellenőrizhető:
 - CI: a head-re nincs futás (`gh run list --branch claude/f241-kontextus-kuszobok` üres listát ad). Helyben futtattam: `futtat.py --valtozott <7 fájl> --diff-alap 7cbe99c96 --diff-fej HEAD`, a 0-s kóddal tért vissza, HIBA nincs (E51: 4 FIGYELMEZTETÉS a diffen kívüli `adat/szamlalo_meresek.tsv`-ből).
 - A `/code-review` nem futott; a kódot kézzel néztem át, az 1. és a 2. tétel ebből jön.
 - A `teszt_futtat.py --diff` nem futott.
+
+### Javítókör (egy, D46 4.; újraellenőrzés nincs)
+
+1. `CSAPDAK.md` „Csere előtt becslés…”, „Ma nem él” mondat: az új feltétellel („ha nincs készenléti utód, és a kapitány sem tud indítani”) és a 400 ezres ablakú gazda azonnali handoffjával, hivatkozással a `MUNKAMENET.md` „Lépéshatári átadás”-ra. Nem megállási ok: a mondat a régi szabály elavult összefoglalása volt, nem önálló élő szabály; a javítás a tábla szerint igazította.
+2. `eszkozok/kontextus_figyelo.py` `kontextus_jelzes`: orkesztrátor szerepnél a 850-es szint az első küszöbre esik vissza, így a 850 fölötti első mérésnél is a 300-as átadó-üzenet megy, 850-es soha; új teszt: `test_kapitany_850_folott_eloszor`.
+
+Commit: `8a31200bb`.
+
+## Zárás
+
+- Készült: a `kontextus_figyelo.py` szerepkezelése (kapitány = orkesztrátor, 850 csak a gazdáé, új halasztási feltétel, 400k-n azonnali handoff); a `modell_szerepek.json` kapitány-kulcsszavai; a `MUNKAMENET.md` „Lépéshatári átadás” szereptáblája (rövidebb); a régi szabály a `CSAPDAK.md`-ben; döntésfájl `DT-F241kontextus`.
+- Tesztek: 19/19 és 24/24 OK; `push_elott.py --reszleges` 0 HIBA; E50 tiszta; CI zöld.
+- Nyitott pont: nincs. Megjegyzés (az ellenőrtől, nem eltérés): a `modell_szerep_or` a kulcsszót a címfej bármely pontján illeszti, ezért egy „… gazda a kapitány kérésére” fejű cím ott orkesztrátor; ez a már meglévő „integrátor”-minta.
+- PR: basesoft777/Bible-Study#1365.
