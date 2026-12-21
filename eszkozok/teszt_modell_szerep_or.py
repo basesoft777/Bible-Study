@@ -90,6 +90,9 @@ class ModellSzerep(unittest.TestCase):
         self.assertIsNone(sz('F300 gazdaságos tesztfutás'))
         self.assertEqual(sz('F297 mérő programozása (F241 gazda terve)'), 'kódoló')
         self.assertEqual(sz('Orkesztrátor (F241 gazda után) · indult x'), 'orkesztrátor')
+        self.assertEqual(sz('Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'), 'orkesztrátor')  # F241-D53
+        self.assertEqual(sz('kapitany · ékezet nélkül'), 'orkesztrátor')
+        self.assertEqual(sz('F241-D53 gazda · a kapitány kérésére'), 'gazda')
         self.assertIsNone(ms.feldolgoz(be('F300 gazdaságos tesztfutás', 'sonnet'))[0])
         self.assertIsNone(ms.feldolgoz(be('F297 kódoló · E28 ellenőrző kapu', 'sonnet'))[0])
 
@@ -118,6 +121,13 @@ class ModellSzerep(unittest.TestCase):
             self.assertIn('effort: "medium"', u)
             self.assertIn('eszkozok/modell_szerepek.json', u)
             self.assertIn('set_session_effort self medium', u)
+
+    def test_kapitany_effort(self):
+        """F241-D53: a „Kapitány …” cím az orkesztrátor-sor: Opus, effort legalább medium."""
+        kap = 'Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'
+        self.assertIsNotNone(ms.feldolgoz(be(kap, 'sonnet', effort='medium'))[0])
+        self.assertEqual(ms.feldolgoz(be(kap, 'opus', effort='medium')), (None, None))
+        self.assertIn('effort: "medium"', ms.feldolgoz(be(kap, 'opus', effort='low'))[0])
 
     def test_modell_az_effort_elott(self):
         ork = 'Orkesztrátor · indult 2026-12-13 20:00'

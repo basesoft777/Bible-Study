@@ -33,16 +33,19 @@ változó > a settings-fájlok (felhasználói, projekt, helyi) `modelSettings.<
 mezője > a `eszkozok/kontextus_ablak.json` tábla (leghosszabb egyező előtag) > a tábla `alap_ablak`-ja (400 ezer). A hook-bemenet
 modellt és ablakot nem ad (a SessionStart kivételével), ezért ez becslés; a tábla a Claude Code dokumentációján és a 2026-12-13-i
 mérésen áll. A tábla modellenként a tömörítési arányt is adja (Opus, Sonnet, ismeretlen: 400 ezer, 0,92; az Opus 1 milliós ablakát
-a settings `autoCompactWindow` adja, azon a tábla `tomorites_arany_1m` aránya áll: 0,97, mért 2026-12-13). A küszöb min(300 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Az 1 milliós ablakon a gazda, ha az utód nem
-indítható (a szerkesztő nincs jelen), a lépése végéig folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön
-(`KONTEXTUS-850`: állj meg a lépés végén; a szerkesztő, 2026-12-13: „mehet mind a négy”). Ha a
+a settings `autoCompactWindow` adja, azon a tábla `tomorites_arany_1m` aránya áll: 0,97, mért 2026-12-13). A küszöb min(300 ezer, ablak × biztonsági arány 0,80); az automatikus tömörítés az ablak × arány-nál jön. Ha a
 küszöb az ablak miatt 300 ezer alatt van, a jelzés neve a küszöbbel csökken (`KONTEXTUS-160` a 200 ezres ablakon).
-Szerepek (D42, D45): a gazda a küszöb után befejezi a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána átadót ír
-(`/csere` alapmód) és szól az orkesztrátornak, aki az utódot indítja; lépés közepén nem cserél. Az orkesztrátor (kapitány) átadót ír
-a repóba, és a szerkesztő szavára cserél. A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
-`eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Orkesztrátor”-ral (vagy a régi
-„Integrátor”-ral) kezdődő cím →
-orkesztrátor-üzenet; más cím → gazda-üzenet; ha cím nincs vagy nem olvasható → a kétszerepes üzenet.
+Szerepek (`MUNKAMENET.md` „Lépéshatári átadás”; F241-D53, a szerkesztő, 2026-12-21: „Csináld meg a szabályokat. E szerint
+működjön!”): a kapitány/orkesztrátor 300 ezernél átadót ír a repóba, és a szerkesztő szavára cserél; a csere oka a költség (minden
+forduló a teljes kontextust olvassa); kemény határa nincs, a 850 ezres jelzés nem neki szól. Az 1 milliós ablakú gazda 300 ezer után
+befejezi a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána átadót ír (`/csere` alapmód) és szól a kapitánynak, aki
+az utódot indítja; lépés közepén nem cserél; ha nincs készenléti utód, és a kapitány sem tud indítani, a lépése végéig
+folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön (`KONTEXTUS-850`: állj meg a lépés végén). Kisebb (400 ezres,
+Sonnet) ablakon a gazda a küszöbnél azonnal handoffot ír, új lépést nem kezd (a tömörítés kb. 368 ezernél jön); 850-es ág itt nincs.
+A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
+`eszkozok/session_cim_or.py`): az átirat utolsó `custom-title` sorának `customTitle` mezője. „Kapitány”-nyal, „Orkesztrátor”-ral
+(vagy a régi „Integrátor”-ral) kezdődő cím → orkesztrátor-üzenet; más cím → gazda-üzenet; ha cím nincs vagy nem olvasható → a
+kétszerepes üzenet.
 
 PreCompact-ág (`hook_event_name` = `PreCompact`, `trigger` = `auto`): a hook nem blokkol (a blokkolt tömörítés a kontextushibánál
 a kérést is elbuktatná), hanem a stdout-ján a tömörítési összefoglaló utasítását adja: mit őrizzen meg az összefoglaló, és hogy
@@ -145,11 +148,15 @@ def session_cim(atirat):
     return cim
 
 
+ORK_CIM_ELOTAGOK = ('kapitány', 'kapitany', 'orkesztrátor', 'orkesztrator', 'integrátor', 'integrator')
+
+
 def cim_szerep(cim):
-    """'orkesztrator' (a cím „Orkesztrátor”-ral vagy a régi „Integrátor”-ral kezdődik), 'gazda' (más cím) vagy None."""
+    """'orkesztrator' (a cím „Kapitány”-nyal, „Orkesztrátor”-ral vagy a régi „Integrátor”-ral kezdődik, ékezettel vagy anélkül),
+    'gazda' (más cím) vagy None."""
     if not cim:
         return None
-    return 'orkesztrator' if cim.lower().startswith(('orkesztrátor', 'integrátor')) else 'gazda'
+    return 'orkesztrator' if cim.lower().startswith(ORK_CIM_ELOTAGOK) else 'gazda'
 
 
 def token_szam(ertek):
@@ -321,24 +328,37 @@ TOMORITES_UTAN = (
 
 
 GAZDA_RESZ = ('Gazda: fejezd be a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána írd meg az átadót a repóba (`/csere`), '
-             'és szólj az orkesztrátornak; lépés közepén nem cserélsz.')
-GAZDA_HALASZTAS = (' Ha az utód nem indítható (a szerkesztő nincs jelen), a lépés végéig folytathatod, legfeljebb %d ezerig.'
+             'és szólj a kapitánynak; lépés közepén nem cserélsz.')
+GAZDA_HALASZTAS = (' Ha nincs készenléti utód, és a kapitány sem tud indítani, a lépés végéig folytathatod, legfeljebb %d ezerig.'
                    % (KEMENY_KUSZOB // 1000))
-ORK_RESZ = 'Orkesztrátor: írj átadót a repóba (csak a tervtáblában nem álló élő ügyek); a cserét a szerkesztő szavára hajtod végre.'
-GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szólj az orkesztrátornak.'
-ORK_KEMENY = 'Orkesztrátor: csak figyelmeztetés; a tömörítés kb. %d ezernél jön.'
+GAZDA_AZONNAL = ('Gazda (kis ablak, a tömörítés kb. %d ezernél): azonnal írd meg a handoffot a repóba (`/csere`), új lépést nem '
+                 'kezdesz, és szólj a kapitánynak.')
+ORK_RESZ = ('Kapitány/orkesztrátor: írj átadót a repóba (csak a tervtáblában nem álló élő ügyek); a cserét a szerkesztő szavára '
+            'hajtod végre; a csere oka a költség (minden forduló a teljes kontextust olvassa), kemény határ nincs.')
+GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szólj a kapitánynak.'
+
+
+def gazda_teendo(ablak=None, modell=None):
+    """A gazda első (küszöb-)üzenete: 1 milliós ablakon lépéshatár + 850-es halasztás; ismert kisebb ablakon azonnali handoff;
+    ablak nélkül a lépéshatári alapszöveg."""
+    if kemeny_ervenyes(ablak, modell):
+        return GAZDA_RESZ + GAZDA_HALASZTAS
+    if ablak:
+        return GAZDA_AZONNAL % (ablak_kuszob(ablak, modell)[1] // 1000)
+    return GAZDA_RESZ
 
 
 def uzenet(tokenek, szint, ablak=None, szerep=None, modell=None):
-    """A küszöbüzenet a szerep szerint (a szerkesztő, 2026-12-13: „az integrátotnál, a gazdák cserélnek”); szerep nélkül
-    mindkét szerepnek szól."""
+    """A küszöbüzenet a szerep szerint (`MUNKAMENET.md` „Lépéshatári átadás”); szerep nélkül mindkét szerepnek szól. A 850-es
+    kemény jelzés csak a gazdáé: a kapitánynak (szerep: orkesztrátor) None."""
     ablak_resz = ' / %d ezer' % (ablak // 1000) if ablak else ''
     if szint == KEMENY_KUSZOB and kemeny_ervenyes(ablak, modell):
-        gazda, ork = GAZDA_KEMENY, ORK_KEMENY % (ablak_kuszob(ablak, modell)[1] // 1000)
+        if szerep == 'orkesztrator':
+            return None
+        teendo = GAZDA_KEMENY
     else:
-        gazda = GAZDA_RESZ + (GAZDA_HALASZTAS if kemeny_ervenyes(ablak, modell) else '')
-        ork = ORK_RESZ
-    teendo = {'gazda': gazda, 'orkesztrator': ork}.get(szerep, gazda + ' ' + ork)
+        gazda = gazda_teendo(ablak, modell)
+        teendo = {'gazda': gazda, 'orkesztrator': ORK_RESZ}.get(szerep, gazda + ' ' + ORK_RESZ)
     return 'KONTEXTUS-%d: %d ezer%s. %s' % (szint // 1000, tokenek // 1000, ablak_resz, teendo)
 
 
