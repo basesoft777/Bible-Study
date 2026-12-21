@@ -238,13 +238,16 @@ def szamol_helyszam(ctx):
                 if n_extra and hely_szam(refs, terkep) != att[szo]:
                     vt = 'igen' if verstartomany_e(lista, (extra.strip() + ' ' + extra2.strip()).strip()) else 'nem'
                     hely.append((lap, i, f'{szo}: sor {n_lista}+{n_extra} nem idezett hely vs attekinto {att[szo]}', i, vt))
-        # (c) szavankenti szam: attekinto vs 4.x "A W a motivum N osszovetsegi versében"
+        # (c) szavankenti szam: attekinto vs 4.x "A W a motivum N osszovetsegi versében"; F241-KU6-KIS-r: a
+        # "A W a motivum N helyén, M ószövetségi versében" alak is (az N a helyszam, az M a versszam)
         for i, s in enumerate(sorok, 1):
-            m = re.match(r'^Az? (\S+) \([^)]+\) a motívum (\d+) ószövetségi versében áll', s)
+            m = re.match(r'^Az? (\S+) \([^)]+\) a motívum (?:(\d+) helyén, )?(\d+) ószövetségi versében áll', s)
             if m:
                 w = csupasz(m.group(1))
-                if w in att and att[w] != int(m.group(2)):
-                    hely.append((lap, i, f'{m.group(1)}: attekinto {att[w]} != 4.x {m.group(2)} vers', i))
+                szam = int(m.group(2) or m.group(3))
+                if w in att and att[w] != szam:
+                    hely.append((lap, i, f'{m.group(1)}: attekinto {att[w]} != 4.x {szam} '
+                                             + ('hely' if m.group(2) else 'vers'), i))
         # (d) osszes hely: "A motivum N helyen/igehelyen/igehelyén/helye" azonos szam kell
         ertek = []
         for i, s in enumerate(sorok, 1):
@@ -576,7 +579,22 @@ def szamol_versszam(ctx):
             for i, s in enumerate(sorok, 1):
                 if s.startswith('**A szócikk nyelvi bevezetője.**') and (nyers + ' +') in s.replace('‎', ''):
                     hely.append((lap, i, f'{st}: {nyers} - a lexema {ref}-ben a TAHOT szerint nem all', i))
-    return {'tabla': [f'{a} {b}' for a, b, _ in bajos], 'lap': hely}
+    tabla = [f'{a} {b}' for a, b, _ in bajos]
+    # F241-KU6-KIS-q: az adat/bdb_vers_jelentes.tsv orokolt fej-sorai (konyv nelkuli hivatkozas, a konyv az elozorol
+    # orokolt) a B78-kivetel nelkul: a B78 a lapra jut, a koztes adatban a hibas sor all. Ugyanaz a hely egyszer.
+    vj = ctx.get('vers_jelentes')
+    if vj and len(vj) > 1:
+        fej = {n: i for i, n in enumerate(vj[0])}
+        if all(k in fej for k in ('strong', 'nyers', 'konyv_feloldas', 'mt_vers', 'utvonal')):
+            for r in vj[1:]:
+                if len(r) <= max(fej['mt_vers'], fej['utvonal'], fej['konyv_feloldas']):
+                    continue
+                st, ref = r[fej['strong']], r[fej['mt_vers']]
+                if (st in ctx['strongok'] and r[fej['konyv_feloldas']] == 'orokolt'
+                        and r[fej['utvonal']] == 'fej' and ref not in ctx['tahot'].get(st, set())
+                        and f'{st} {ref}' not in tabla):
+                    tabla.append(f'{st} {ref}')
+    return {'tabla': tabla, 'lap': hely}
 
 
 _MEGJEGYZES_RX = re.compile(r'<!--.*?-->')
@@ -614,7 +632,8 @@ SZAMLALOK = [
 
 # ---------------------------------------------------------------- kontextus
 def betolt(repo, elonezet, lapok):
-    ctx = {'lapok': {}, 'elofordulas': [], 'parok': {}, 'tahot': None, 'bdb': None, 'strongok': set(), 'bdb_javitott': {}}
+    ctx = {'lapok': {}, 'elofordulas': [], 'parok': {}, 'tahot': None, 'bdb': None, 'strongok': set(), 'bdb_javitott': {},
+           'vers_jelentes': None}
     for l in lapok:
         s = lap_sorok(elonezet, l)
         if s is not None:
@@ -651,6 +670,10 @@ def betolt(repo, elonezet, lapok):
     bf = os.path.join(repo, 'konkordancia', 'BDB_teljes_unabridged.tsv')
     if os.path.exists(bf):
         ctx['bdb'] = {r[0]: r[2] for r in tsv(bf)[1:] if len(r) > 2}
+    # F241-KU6-KIS-q: a koztes adat orokolt sorai (a fejben alló, konyv nelkuli hivatkozasok tablaja)
+    vf = os.path.join(repo, 'adat', 'bdb_vers_jelentes.tsv')
+    if os.path.exists(vf):
+        ctx['vers_jelentes'] = tsv(vf)
     return ctx
 
 
