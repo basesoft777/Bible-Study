@@ -548,6 +548,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
   - Kapu az `inditas_fugges_or.py`-ban: ha a `Függés:` sor tervlépésre hivatkozik, a prompt nem tartalmazhatja az általános `/elteres` K-sort, viszont kell benne egy `Menet:` sor a terv rendjének helyével. A teszt a két esetre.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utánra. A terven maradunk.”; a felvételre: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este), a KI16-gazdák indítása; `naplok/F241_IRANYITAS.md` D46 4.
+- **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.2.
 
 ## aw) A `terv-futtat` skill taskindító módja a task-tábla soraiból
 - **ok-azonosító:** nincs (eszközhiány).
@@ -568,6 +569,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
   A skill a hívás után kiadja a `set_session_effort` lépést. Az `av` egyszerre zárul vele.
 - **döntés-hivatkozás:** a szerkesztő kérdése, 2026-12-21: „Javaslatod új skillre vagy agenetr?”; a felvételre: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este).
+- **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.3.
 
 ## ax) `terv_futtat.py kesz --pr <szám>`: a kész-jelölés alapja és munkafája magától
 - **ok-azonosító:** nincs (eszközhiány).
@@ -583,6 +585,25 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este), a KI16.3 kész-jelölése.
 - **kiegészítés (2026-12-21, éjjel):** a `kesz` a munkafa-változást is számolja, így a beolvasztás utáni táblapótlás (`irhato`) maga is „írhatón kívül” NEM-et ad; kézi kerülő: `git update-index --skip-worktree adat/terv_taskok.tsv` a leválasztott worktree-ben.
+- **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.1.
+
+## ay) Kontextusbecslés, gépi erőforrás és a taskon belüli szétosztás a task-táblában; token-mérés
+- **ok-azonosító:** nincs (eszközhiány).
+- **mi a hiba:** a task-tábla nem mondja meg, mennyi kontextust visz egy task, és hogy kizárólagos gépi erőforrást (VPS-lapgen, nehéz helyi futás) használ-e.
+  - A gazda csere-pontját és a párhuzamosan indítható taskokat ezért a kapitány fejből becsli.
+  - Az alágensek teljes jelentése a gazda kontextusába kerül.
+  - A taskonkénti token-felhasználást eddig nem mértük, így a ×1,7-es becslésnek és a megtakarításnak nincs mért alapja.
+- **mért kiterjedés:** nem mérve; az alapmérés a KU12.4 (a KI16 és a KU11 sessionjein).
+- **érinti-e a küszöbös lapokat:** nem (folyamat).
+- **gyökérok helye:** `adat/terv_taskok.tsv` (SEMA 2.104), `eszkozok/terv_futtat.py` (`szabad`), `eszkozok/keret_meres.py`, a `kodolo-sonnet`, `szamlalo-ellenor` és `fuggetlen-ellenor` alágens-definíciója.
+- **mérce/számláló:** négy rész, a KU12-terv taskjai szerint.
+  - (1) `kontextus_becsles` oszlop (a mért csúcs ×1,7, legfeljebb 300k), és a futtató kiírja belőle a gazda csere-pontját: KU12.5, KU12.6.
+  - (2) `gep_eroforras` oszlop (`-`, `vps-lapgen`, `c-lemez`); kizárólagos erőforrásból egy task kerül egy halmazba: KU12.5.
+  - (3) Az alágens teljes jelentése fájlba megy, a gazdához legfeljebb 5 sor: KU12.7 (Workflow nélkül); a taskon belüli szétosztás Workflow-val: KU14.1, a KU13 igenje után.
+  - Mérés: `keret_meres.py --taskok` sessionenként és alágensenként, `naplok/KU12_meres/task_kontextus.tsv`; előtte KU12.4, utána KU12.8.
+- **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Most csináljuk meg.”; „minden tételét”; a terv jóváhagyása és a KU13 igenje: „Elfogadom a tervet. Mehet végrehajtásra a kapitánynak. Most a 60% keret felett is , mivel van két ingyen reszet.” (D54).
+- **előrehozva:** egyből a KU12-be és a KU14-be került (`naplok/F241_KU12_TERV_2026-12-21.md`).
+- **forrás:** a tervező (Plan, xhigh) KU12-terve, 2026-12-21; a kapitány.
 
 ## az) A `hibaokok.tsv` `lanc_pont` értékkészletében nincs forrásréteg-érték
 - **ok-azonosító:** PROZA-TENY.
