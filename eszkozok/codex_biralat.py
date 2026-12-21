@@ -29,7 +29,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_FAJL = 10
 MAX_BAJT = 200 * 1024
-ALAP_MODELL = 'gpt-6.3-astra'
+ALAP_MODELL = 'gpt-6.1-sol'
 ALAP_EFFORT = 'high'
 TILTOTT = ('.env*', '*secret*', '*token*', '*.key', 'auth.json', 'linkek_kuldeshez.txt', 'settings.local.json', '.git')  # a `.git` bármely útelemként
 MODELL_MINTA = re.compile(r'^[A-Za-z0-9._-]+$')
@@ -103,6 +103,8 @@ def codex_parancs(tmp, valasz, modell=None, effort=None):
 def ellenoriz_parameterek(modell, effort):
     if modell is not None and not MODELL_MINTA.match(modell):
         raise Megall('Érvénytelen --modell (csak betű, szám, `.`, `_`, `-`): %r' % modell)
+    if modell is not None and 'astra' in modell.lower():
+        raise Megall('Astra-modell nem kérhető (a szerkesztő, 2026-12-16: „Az astra kéréseket mellőzni kell a codex felé. Soha nem fér bele az 5 órás keretbe.”): %r' % modell)
     if effort is not None and effort not in EFFORTOK:
         raise Megall('Érvénytelen --effort (%s): %r' % ('/'.join(EFFORTOK), effort))
 
