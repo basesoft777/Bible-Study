@@ -1,2 +1,2 @@
 # A tervlépések task-táblája (F241-KU11; SEMA 2.104). Egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`. Kézi tábla; a bevezetés a szerkesztőé, a tábla üresen indul.
-szal	task	leiras	termek	allapot	hivatkozas	gazda	ellenorzo	irhato	fugg
+szal	task	leiras	termek	allapot	hivatkozas	gazda	modell_effort	indok	ellenorzo	irhato	fugg

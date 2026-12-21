@@ -4130,7 +4130,9 @@ E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 
 E45T_TABLA = 'adat/terv_taskok.tsv'   # KU11: a tervlépések task-táblája (egy sor egy task egy tervlépésen belül)
-E45T_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
+E45T_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
+                 'ellenorzo', 'irhato', 'fugg')
+E45T_MODELL_EFFORT = re.compile(r'^(opus|sonnet|haiku)/(low|medium|high|xhigh|max)$')   # `<modell>/<effort>`; `-` csak `kulso:` gazdánál
 E45T_TASK = re.compile(r'^[A-Z]{1,3}\d+[a-z]?\.\d{1,2}$')   # `<lépés>.<n>`, pl. `KI10.1`
 E45T_KULSO = re.compile(r'^kulso:\S+$')   # `kulso:<név>` gazda
 
@@ -4295,7 +4297,7 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
 
     Szabályok: eltérő fejléc; hibás `task`-alak; a tervtáblában nem álló lépés; kétszer álló (szal, task); érvénytelen
     állapot; `kesz`/`elvetve` hivatkozás nélkül; `elvetve` döntés nélkül; üres `leiras`/`termek`; érvénytelen `gazda`;
-    hibás `ellenorzo`; hibás `irhato`; önmagára mutató, nem létező vagy körös `fugg`; `kesz` task nem `kesz`
+    hibás `modell_effort`; üres `indok`; hibás `ellenorzo`; hibás `irhato`; önmagára mutató, nem létező vagy körös `fugg`; `kesz` task nem `kesz`
     előfeltétellel; két `nyitott` task átfedő írható útja, ha a függésgráfban egyik sem éri el a másikat.
     """
     def hiba(sor, uzenet):
@@ -4345,6 +4347,12 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
         if not gazda or (szerepek is not None and gazda not in szerepek and not E45T_KULSO.match(gazda)):
             hiba(n, '%s: érvénytelen `gazda` (%r; a `eszkozok/modell_szerepek.json` kulcsszava vagy `kulso:<név>`)'
                     % (cim, gazda))
+        me = d['modell_effort'].strip()
+        if not (E45T_MODELL_EFFORT.match(me) or (me == '-' and E45T_KULSO.match(gazda))):
+            hiba(n, '%s: hibás `modell_effort` (%r; `<opus|sonnet|haiku>/<low|medium|high|xhigh|max>`, `kulso:` gazdánál `-` is)'
+                    % (cim, me))
+        if not d['indok'].strip():
+            hiba(n, '%s: az `indok` üres (egy olvasói mondat: miért ez a modell és effort)' % cim)
         import shlex   # a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`terv_futtat.py`)
         ell_szoveg = d['ellenorzo'].strip()
         try:
@@ -4534,7 +4542,7 @@ SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`ada
                          '`nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; '
                          'az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
                          'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; '
-                         'az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, üres vagy nem `python` ellenőrző, '
+                         'az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, '
                          'hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja '
                          'függésgráfbeli sorrend nélkül: HIBA')
 

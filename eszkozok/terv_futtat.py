@@ -39,7 +39,8 @@ OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg
 
 # a task-tábla (KU11): egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`
 TASK_TABLA = 'adat/terv_taskok.tsv'
-TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
+TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
+                'ellenorzo', 'irhato', 'fugg')
 
 # Szálanként konstans: a szerkesztő jóváhagyása és a terv fájlja (új szál: új sor, a szerkesztő szavával).
 SZALAK = {
@@ -584,6 +585,8 @@ def task_prompt_sorok(halmaz, sorok, szal):
         t = sor_szerint[task]
         ki += ['Task-szerződés (%s)' % task,
                'Termék: %s' % t['termek'],
+               'Modell/effort: %s' % t['modell_effort'],
+               'Indok: %s' % t['indok'],
                'Ellenőrző: %s' % t['ellenorzo'],
                'Írható: %s' % (', '.join(_ut_lista(t['irhato'])) or '—'),
                'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi'),

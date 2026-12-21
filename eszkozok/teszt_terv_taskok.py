@@ -5,7 +5,9 @@
 kimenete és a `kesz` parancs. Ideiglenes gyökér és ideiglenes git-repó; hálózat, gh és VPS nem kell.
 
 A tesztfájl a MÉRCE: a megvalósítás nem módosíthatja. Osztályok és tesztek:
-  E45TTeszt        T1 átfedés (a KI10/KI11 valós esete), T2 kör, T3 üres ellenőrző/írható, T3b alapszabályok
+  E45TTeszt        T1 átfedés (a KI10/KI11 valós esete), T2 kör, T3 üres ellenőrző/írható, T3b alapszabályok,
+                   T3c modell_effort/indok/régi fejléc (a mérce bővítése új követelményre: a szerkesztő, 2026-12-21:
+                   „igen / ezzel teljes a terv”, F241 D53)
   KeszTeszt        T4 `kesz` KÉSZ, T5 `kesz` NEM
   SzabadTaskTeszt  T6 `szabad`: párhuzam-halmaz és task-szerződés
   ValtozatlanTeszt T7a task nélküli kimenet változatlan
@@ -39,7 +41,8 @@ import terv_futtat as T  # noqa: E402
 import szabalyok as SZ  # noqa: E402
 
 TASKTABLA = 'adat/terv_taskok.tsv'
-TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
+TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
+                'ellenorzo', 'irhato', 'fugg')
 TASK_FEJ = '\t'.join(TASK_OSZLOPOK)
 TERV_FEJ = '\t'.join(T.OSZLOPOK)
 MOST = datetime.datetime(2026, 12, 20, 12, 0, tzinfo=datetime.timezone.utc)
@@ -63,8 +66,8 @@ def alap_terv(ki11_fugg='KI3'):
 
 
 def task_sor(task, irhato, fugg='', allapot='nyitott', hiv='', gazda='gazda', ellenorzo='python ell.py',
-             leiras='Egy task.', termek='Van egy termék.', szal='241'):
-    return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, ellenorzo, irhato, fugg])
+             leiras='Egy task.', termek='Van egy termék.', szal='241', modell_effort='sonnet/medium', indok='Mert pontosan körülhatárolt kódírás.'):
+    return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, modell_effort, indok, ellenorzo, irhato, fugg])
 
 
 def tabla_szoveg(sorok, fejlec=TASK_FEJ):
@@ -234,6 +237,25 @@ class E45TTeszt(Gyokeres):
         self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='majd egyszer')])), 1)
         self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='DT1001')]), [])
 
+    def test_t3c_modell_effort_es_indok(self):
+        # jó sor: minden modell és effort, és a `-` a `kulso:` gazdánál
+        for me in ('opus/max', 'sonnet/xhigh', 'haiku/low', 'opus/medium', 'sonnet/high'):
+            self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', modell_effort=me)]), [], me)
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', gazda='kulso:minimax', modell_effort='-')]), [])
+        # hibás vagy üres modell_effort
+        for me in ('', 'opus', 'opus/', 'gpt/high', 'opus/extra', 'Opus/high', 'opus high', '-'):
+            h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', modell_effort=me)])
+            self.assertEqual(len(h), 1, (me, h))
+            self.assertIn('modell_effort', h[0])
+        # üres indok
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', indok='')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('indok', h[0])
+        # a régi, 10 oszlopos fejléc HIBA
+        regi = '\t'.join(c for c in TASK_OSZLOPOK if c not in ('modell_effort', 'indok'))
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py')], fejlec=regi)
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('fejléc', h[0])
 
 # ---------------------------------------------------------------------------
 ELL_PY = """import os, sys, time
@@ -395,7 +417,7 @@ class SzabadTaskTeszt(Gyokeres):
         self.assertIn('Task-szerződés (KI10.2)', prompt)
         self.assertNotIn('Task-szerződés (KI10.3)', prompt)
         blokk = prompt.split('Task-szerződés (KI10.1)', 1)[1].split('Task-szerződés (', 1)[0]
-        for cimke in ('Termék', 'Ellenőrző', 'Írható', 'Függ'):
+        for cimke in ('Termék', 'Modell/effort: sonnet/medium', 'Indok: Mert pontosan', 'Ellenőrző', 'Írható', 'Függ'):
             self.assertIn(cimke, blokk)
         self.assertIn('eszkozok/a.py', blokk)
         self.assertIn('python ell.py', blokk)
