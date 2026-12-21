@@ -593,7 +593,7 @@ def sece_betucsere_jeloltek(gy):
     `naplok/F241_D20_team_jegyzetek/sece_betucsere/minta.tsv`; az integrátor döntése, 2026-12-12):
     S1 — a Macula-alak maga is a SECE-lista eleme: külön listatétel, nem betűcsere (mintán 12/12 nem_hiba);
     VALTOZAT — ו/י vagy ת/ה, a teljes Maculán igazolt helyesírási változat (`sece_valtozat`);
-    BETUPAR — az egyetlen eltérő betűpár nem a legalább ötször javított párok egyike (ע/א, ב/ו, ט/ת, ס/ש), vagy a Macula-alak a הוא névmás: kizárt;
+    BETUPAR — az egyetlen eltérő betűpár nem a legalább ötször javított párok egyike (ע/א, ב/ו, ט/ת, ס/ש), vagy a Macula-alak a הוא névmás: kizárt; BETUPAR-szomszéd után a következő egybetűs szomszéd jön;
     NEM_HIBA, NYITOTT — az ítélettábla (`adat/sece_betucsere_itelet.tsv`, SEMA 2.96; DT-F241tma) `nem_hiba`, ill.
     `nem_eldontheto` sora; kulcs: (görög Strong, a SECE-elem nyers alakja, a Macula-alak mássalhangzói)."""
     javitas = sece_javitas_tabla(gy)
@@ -636,6 +636,7 @@ def sece_betucsere_jeloltek(gy):
             l = massalhangzo(elem)
             if not l or par[(s[0], l)]:
                 continue
+            utolso_betupar = None  # a BETUPAR-ág továbbnéz: az utolsó ilyen szomszéd alakja (kapitány (i), 2026-12-20)
             for masik in sorted(gorog_lemmak[s[0]]):
                 if len(masik) == len(l) and sum(1 for a, b in zip(masik, l) if a != b) == 1:
                     elteres = [frozenset((a, b)) for a, b in zip(l, masik) if a != b]
@@ -649,8 +650,18 @@ def sece_betucsere_jeloltek(gy):
                     else:
                         ok = {'nem_hiba': 'NEM_HIBA', 'nem_eldontheto': 'NYITOTT'}.get(
                             (itelet.get((s[0], nyers, masik)) or ('',))[0])
-                    ki.append(('%s: %s ~ %s' % (s[0], nyers, masik), ok))  # nyers: az ítélettábla kulcsa
+                    jelolt = ('%s: %s ~ %s' % (s[0], nyers, masik), ok)  # nyers: az ítélettábla kulcsa
+                    # Csak a BETUPAR-ág néz tovább (a kapitány (i) hatókör-döntése, 2026-12-20): a ciklus a következő
+                    # egybetűs szomszédra lép. Minden más kód (S1, VALTOZAT, NEM_HIBA, NYITOTT, None) végleges.
+                    if ok == 'BETUPAR':
+                        utolso_betupar = jelolt
+                        continue
+                    ki.append(jelolt)
                     break
+            else:
+                # egy szomszéd sem döntött: ha volt BETUPAR-szomszéd, az utolsó alakjával egy jelölt kerül be
+                if utolso_betupar is not None:
+                    ki.append(utolso_betupar)
     return ki
 
 
