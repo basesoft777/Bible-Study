@@ -32,12 +32,14 @@ Alap: a szerkesztő, 2026-12-21: „Igen, a csomagot”; a kapitány briefje (`m
 - **A MiniMax javaslata:** fa-javítás a `bdb_tagolas.py`-ban (a sorbelső fej csomópont legyen), ismert-bukás sor helyett.
 - **Feltétel:** a fa-változás lapot érinthet, ezért kell a hat küszöbös lap és a B19 referencia-ellenőrzés.
 - **A H1984-típus** adatoldali döntés (2.29/2.30).
-- **A kapitány dönt:** fa-javítás (külön feladat) vagy ismert-bukás sor.
+- **A kapitány döntése (2026-12-21, szó szerint):** „m): most név szerinti ismert-bukás sor, okkal (43290e331, 440 → 946 fán kívüli pont). A `bdb_tagolas.py` fa-javítása külön KU6-tétel, a KI21 után, mert a lapot is érintheti. Ebben a PR-ban nem javul.”
+  - **Végrehajtva:** új sor az `adat/ismert_helyi_bukasok.tsv`-ben (`teszt_bdb_tagolas.py` `ValodiAdat.test_repo_szintu_regresszioor`, az okkal); a sort a MiniMax írta.
+  - **Nyitott:** a fa-javítás a kiadás utáni lista ar) tétele.
 
 ## Ellenőrzés
 - **E49:** `folt_kapu.py --futtat` RENDBEN.
 - **A `--minden` HIBA-sorai** (pontcim 681 ≠ 90; a d23-okok kilépési kódja 2) a mainen is azonosak: előnézetet igényelnek, nem e diff okozza.
-- **Független ellenőr (D48, tisztán kód → MiniMax v2):** l. a PR-ban.
+- **Független ellenőr: Opus**, nem MiniMax v2. A kód szerzője a MiniMax, ugyanaz a modell a saját vakfoltjait nem látja (KU11-minta). A kapitány döntése, 2026-12-21: „Az Opus-ellenőr a #1340-en helyes”. Az eredménye: l. a PR-ban.
 
 ## Ráfordítás
 - **MiniMax:** 1 futás, 15,9 perc; cél-prompt nem (kódfeladat).

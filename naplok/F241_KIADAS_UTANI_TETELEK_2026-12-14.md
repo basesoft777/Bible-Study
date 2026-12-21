@@ -487,6 +487,19 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a kapitány, 2026-12-20 („a kieső valódi hibák nem tűnnek el … a KU6-listára kerüljenek”).
 - **forrás:** `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`; felvétel: a számláló-szűkítés gazdája, 2026-12-20.
 
+## ar) BDB-fa: a sorbelső fej és a ki nem bontott törzs nem csomópont (a fán kívüli 2.29-pont 440 → 946)
+- **ok-azonosító:** nincs (tesztbukás; ismert-bukás sor: `adat/ismert_helyi_bukasok.tsv`, `teszt_bdb_tagolas.py` `ValodiAdat.test_repo_szintu_regresszioor`).
+- **mi a hiba:** a 43290e331 (F197 N212) óta a 2.29 pontjai pontosabbak, és ez megmutatja a fa hiányzó csomópontjait.
+  - Fán kívüli pont: 440 → 946. A `-/1` útvonal 388 sor; az érintett szócikkek száma 35 → 173.
+  - Példák: H0349, sorbelső fej (N144); H1984, Hithpa'el/Hithpo'el.
+- **mért kiterjedés:** 946 fán kívüli pont (`python eszkozok/teszt_bdb_tagolas.py`); a mérés a MiniMax-é (`naplok/F241_KU6_kis_csomag_jelentes.md` m)).
+- **érinti-e a küszöbös lapokat:** a javítás érintheti: a fán kívüli pont az olvasóban és a kártyán „nem azonosítható” jelöléssel jelenik meg. Ezért a KI21 után jön.
+- **gyökérok helye:** `eszkozok/bdb_tagolas.py` (`szeletelo_alak`/`fa()`): a sorbelső fej legyen csomópont. A H1984-típus adatoldali döntés (2.29/2.30).
+- **javítási terv:** fa-javítás a 2.30 és a 440-es küszöb változatlanul hagyásával; utána a hat küszöbös lap és a B19 referencia-ellenőrzés; az ismert-bukás sor ezzel megszűnik.
+- **mérce/számláló:** `python eszkozok/teszt_bdb_tagolas.py` `test_repo_szintu_regresszioor` zöld (≤ 440).
+- **döntés-hivatkozás:** a kapitány, 2026-12-21: „A `bdb_tagolas.py` fa-javítása külön KU6-tétel, a KI21 után, mert a lapot is érintheti.”
+- **forrás:** PR #1340; felvétel: a MiniMax-gazda, 2026-12-21.
+
 ## Teljességi összevetés (2026-12-14)
 
 63 forrástétel, ebből 17 már szerepelt (a–k), 22 pótolva (l–ag), 24 nem kiadás utáni; utána 4 új tétel (ah–ak) került be.
