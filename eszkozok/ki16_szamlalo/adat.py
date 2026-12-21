@@ -49,14 +49,15 @@ L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok
   magan- es mellekhangzo-jelek nelkuli „csontvaz”-kulccsal (maqaf/rafe nelkul, a ד/ר osszevonva, mert a res_dalet javitas
   a lapon mar lefutott a tablasor forras_alakjan nem). A kulcs szohatarhoz kotott (elotte/utana nem heber betu); a
   kulcsok tartalmazasa (hosszabb futam resze) nem kulon talalat.
-  Javitokor: (5) az `--epit-l11` kizarja azt a kulcsot is, amelynek szavai a BDB-ben hivatkozott TAHOT-versben a LAP
-  sorrendjeben allnak, SZUKEN: egesz TAHOT-morfema-hatarra igazitott szavak mindket vegukon, a rovidites csak elotagkent
-  (a morfema elejere igazitva), a megforditott sorrend NEM illeszkedik, a szavak kozt legfeljebb 12 betu res (a
-  `illeszkedik` fuggveny). A korabbi lazitott (reszsztring-, 60 karakteres res) valtozat 13/325 hibas kizarast adott (valodi
-  fordított futamok: `המלך ׃חי ארני חי` 2Sam 15:21, `צר לא` Ezs 63:9 stb.), ezert szukitve. A gepi kizartak:
-  l11_kizart_elore.tsv. (5b) A ket igazolt alpozitiv (`בח ׳דבק` 2Kir 3:3, `׳וְשׁ אַרְצָה` 1Moz 38:9) es a lexikon ket
-  igazolt esete (`׳מש מטה` Peld 15:24, `׳הש רים` Jer 49:9) EXPLICIT, kezzel igazolt listaban all
-  (l11_kizart_kezi.tsv: kulcs, vers, miert), igy a szukitett gepi szabaly mellett sem terhetnek vissza.
+  Javitokor: (5) A gepi „hivatkozott TAHOT-versben a lap sorrendjeben allo” kizaras ALAPBOL KI (technikai dontes, a
+  mero-gazda): a szamlalo-ellenor merese szerint a lazitott valtozat 13/325 erosen hibas kizarast adott (valodi forditott
+  futamok: `המלך ׃חי ארני חי` 2Sam 15:21, `צר לא` Ezs 63:9 stb.), a szukitett (egesz TAHOT-morfema-hatarra igazitott szavak,
+  rovidites csak elotagkent, forditott sorrend nelkul, res <= 12 betu; `illeszkedik`) is szivarog: mintan 5/56 (8,9%) erosen
+  hibas, a 253 gepi kizartban legalabb 11 hibas (>= 4,3%). A kapu fo kockazata az alnegativ, ezert az `--epit-l11` alapbol
+  semmit nem zar ki gepileg; a kod az opcionalis `--epit-l11 --kizar-elore` kapcsolo mogott maradt (kimenet:
+  l11_kizart_elore.tsv; a repoban a gepi kizartak fajlja torolve). (5b) KIZARAS csak az EXPLICIT, kezzel igazolt lista
+  (l11_kizart_kezi.tsv: kulcs, vers, miert): `בח ׳דבק` (2Kir 3:3), `׳וְשׁ אַרְצָה` (1Moz 38:9), `׳מש מטה` (Peld 15:24),
+  `׳הש רים` (Jer 49:9) -- a sorrend a hivatkozott versben a lap sorrendje, csak a rovidites-jel (׳) csuszott el.
   (6) A kulcslista fejlecebe rogzitett forras-sha-t a `lista_friss()` veti ossze a forrassal; elavulasnal a CLI
   figyelmeztet es 3-as kilepesi kodot ad (a `talalatok` tiszta marad).
   Kizart alpozitiv: (1) az `irasjel vagy sziglum a futamban` sorok (felsorolasok, pl. `שְׁמָא שֵׁם,`: a sorrend
@@ -486,9 +487,11 @@ def kezi_kizart(ut=L11_KEZI):
     return kulcsok
 
 
-def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None):
-    """A kulcslista (`ki`) es a kizart-lista (`ki` melle: l11_kizart_elore.tsv) epitese. `elore`: {kulcs: (vers, 'elore')};
-    alapbol a hivatkozott-vers proba (hivatkozott_vers_sorrend, ~2 perc)."""
+def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None, kizar_elore=False):
+    """A kulcslista (`ki`) epitese. ALAPBOL csak a kezi, igazolt kizarasok (l11_kizart_kezi.tsv) szamitanak; a gepi
+    „elore allo” kizaras (`kizar_elore`, CLI: --kizar-elore) opcionalis, a mert hibaarany miatt alapbol KI: `elore`:
+    {kulcs: (vers, 'elore')}, alapbol a hivatkozott-vers proba (hivatkozott_vers_sorrend, ~2 perc); ekkor a kizartak a
+    `ki` melletti l11_kizart_elore.tsv-ba kerulnek."""
     sorok = []
     with open(forras, encoding='utf-8') as f:
         for s in f:
@@ -506,7 +509,9 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None):
             kizart.add(_csontvaz(_nfc(r[ix['javitott_alak']]))[0].strip())
         elif r[ix['allapot']] == 'valodi_sorrend':
             kizart.add(_csontvaz(_nfc(r[ix['forras_alak']]))[0].strip())
-    if elore is None:
+    if not kizar_elore:
+        elore = {}
+    elif elore is None:
         elore = hivatkozott_vers_sorrend()
     if kezi is None:
         kezi = kezi_kizart()
@@ -542,13 +547,15 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None):
         f.write('kulcs\tstrong\tsorszam\toszt\n')
         for k in sorted(kulcsok):
             f.write('\t'.join((k,) + kulcsok[k]) + '\n')
-    kiz = os.path.join(os.path.dirname(ki), 'l11_kizart_elore.tsv')
-    with open(kiz, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# KI16.2: az L11-bol kizart kulcsok: a hivatkozott TAHOT-versben a szavak a lap sorrendjeben allnak (a '
-                'megforditott sorrendben nem); a sorrend helyes, csak a rovidites-jel csuszott el. Forras sha: %s.\n' % sha)
-        f.write('kulcs\tstrong\tsorszam\toszt\tvers\n')
-        for k in sorted(kiesett):
-            f.write('\t'.join((k,) + kiesett[k]) + '\n')
+    if kizar_elore:
+        kiz = os.path.join(os.path.dirname(ki), 'l11_kizart_elore.tsv')
+        with open(kiz, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# KI16.2 (opcionalis, --kizar-elore): az L11-bol gepileg kizart kulcsok: a hivatkozott TAHOT-versben a '
+                    'szavak a lap sorrendjeben allnak. NEM hasznalt alapbol (mert hibaarany: l. a modulfej). Forras sha: %s.\n'
+                    % sha)
+            f.write('kulcs\tstrong\tsorszam\toszt\tvers\n')
+            for k in sorted(kiesett):
+                f.write('\t'.join((k,) + kiesett[k]) + '\n')
     return len(kulcsok), len(kiesett), len(kezi)
 
 
@@ -613,11 +620,13 @@ def main(argv=None):
     ap.add_argument('--tsv', help='a talalatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): MEGTALALT / ALNEGATIV')
     ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
+    ap.add_argument('--kizar-elore', action='store_true',
+                    help='az --epit-l11-hez: a gepi „elore allo” kizaras (alapbol KI; mert hibaarany a modulfejben)')
     a = ap.parse_args(argv)
     if a.epit_l11:
-        n, kiesett, kezi = epit_l11()
-        print('L11 kulcsok: %d (gepi elore-kizaras: %d; kezi kizaras: %d) -> %s'
-              % (n, kiesett, kezi, os.path.relpath(L11_LISTA, REPO)))
+        n, kiesett, kezi = epit_l11(kizar_elore=a.kizar_elore)
+        print('L11 kulcsok: %d (gepi elore-kizaras: %d%s; kezi kizaras: %d) -> %s'
+              % (n, kiesett, '' if a.kizar_elore else ' (alapbol ki)', kezi, os.path.relpath(L11_LISTA, REPO)))
         return 0
     if not a.elonezet:
         ap.error('--elonezet kell')

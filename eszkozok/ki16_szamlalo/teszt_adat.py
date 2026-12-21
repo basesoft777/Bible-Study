@@ -217,13 +217,35 @@ class EloreKizarasTeszt(unittest.TestCase):
             with self.assertRaises(ValueError):
                 adat.kezi_kizart(ut)
 
-    def test_valodi_fordított_futamok_nincsenek_kizarva(self):
-        # a mero 13 erosen hibas kizarasa: a kulcsok a lapon (valodi fordított futamok) talalatok maradnak
+    def test_valodi_forditott_futamok_a_listaban_vannak(self):
+        # a mero 13 erosen hibas kizarasa: alapbol nincs gepi kizaras, ezek a kulcsok a listaban allnak (es a lapon talalatok)
+        with open(adat.L11_LISTA, encoding='utf-8') as f:
+            lista = {x.split('\t')[0] for x in f if not x.startswith('#')}
         for sor in ('המלך ׃חי ארני חי', 'צר לא', 'כל תחת השמים', 'ימאסו מים כמו', 'על העביר'):
             kulcs = adat._csontvaz(nfc(sor))[0].strip()
-            with open(os.path.join(adat.REPO, 'naplok', 'KI16_meres', 'adat', 'l11_kizart_elore.tsv'), encoding='utf-8') as f:
-                kizart = {x.split('\t')[0] for x in f if not x.startswith('#')}
-            self.assertNotIn(kulcs, kizart, sor)
+            self.assertIn(kulcs, lista, sor)
+            self.assertTrue(okok('  > ' + sor + ' 1Móz 1:1', 'L11-SORREND'), sor)
+
+    def test_epito_alapbol_csak_kezi_kizarast_alkalmaz(self):
+        fej = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak',
+               'allapot', 'indok', 'proveniencia', 'tanu']
+
+        def sor(alak):
+            return ['H0001', '1', 'BDB1', 'heber_sorrend', '', '1', alak, '', 'jelolt_marad',
+                    'a héber Biblia nem dönt (egyik alak sem áll, vagy kevés az anyag): x', 'p', '']
+        with tempfile.TemporaryDirectory() as d:
+            forras, ki = os.path.join(d, 'f.tsv'), os.path.join(d, 'l.tsv')
+            with open(forras, 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\t'.join(fej) + '\n')
+                for alak in ('אבג דהו', 'זחט יכל', 'מנס עפצ'):
+                    f.write('\t'.join(sor(alak)) + '\n')
+            kezi = {adat._csontvaz('מנס עפצ')[0].strip()}
+            n, gepi, k = adat.epit_l11(forras, ki, kezi=kezi)      # kizar_elore alapbol False: a ~2 perces gepezet nem fut
+            self.assertEqual((n, gepi, k), (2, 0, 1))
+            with open(ki, encoding='utf-8') as f:
+                kulcsok = {x.split('\t')[0] for x in f if not x.startswith('#') and not x.startswith('kulcs')}
+            self.assertEqual(len(kulcsok), 2)
+            self.assertFalse(os.path.exists(os.path.join(d, 'l11_kizart_elore.tsv')))
 
 
 class ProbaTeszt(unittest.TestCase):

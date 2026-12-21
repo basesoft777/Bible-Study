@@ -1,5 +1,6 @@
 # KI16.2: az L11-SORREND rogzitett kulcslistaja (a generalo: eszkozok/ki16_szamlalo/adat.py --epit-l11). Forras: adat/bdb_forras_javitas.tsv@7946cbacf784 (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / `jelolt_marad` sorok, a heber Biblia nem dont (egyik/mindket alak); >= 2 szo; kizarva: irasjel/sziglum-futamok, egybetus rovidites, a javitva sorok javitott es a valodi_sorrend sorok forras alakja, es a kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak (l11_kizart_elore.tsv). Kulcs = csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). Kezzel nem szerkesztendo.
 kulcs	strong	sorszam	oszt
+( ים המלח	H4417	2	mindket_alak
 (אל על רם נתן	H1818	13	egyik_alak_sem
 (אלג למגים ׳עצי	H6086	6	egyik_alak_sem
 (אשמתך שבעת	H7621	6	egyik_alak_sem
@@ -28,6 +29,7 @@ kulcs	strong	sorszam	oszt
 (ה)צבאות ׳י אלהי	H5002	5	egyik_alak_sem
 (ה)צריק(ים צרקת	H6666	10	egyik_alak_sem
 (ה)רבר טוב	H2896	25	mindket_alak
+(ה)רור ׳(ה)א	H0314	4	mindket_alak
 (ה)רעה באה	H7451	24	egyik_alak_sem
 (ה)ש ׳שמר	H7676	6	egyik_alak_sem
 (ה)שבע שנת	H7651	9	mindket_alak
@@ -139,6 +141,7 @@ kulcs	strong	sorszam	oszt
 אופיר בצ ׳שית נחלים	H6697	3	egyik_alak_sem
 אופן אופן	H0212	2	egyik_alak_sem
 אוצר בית	H0214	5	mindket_alak
+אור הבקר	H1242	5	mindket_alak
 אור יום	H0216	6	mindket_alak
 אור כסה עלככמים	H3709	4	egyik_alak_sem
 אורא מני מלתה	H0230	2	egyik_alak_sem
@@ -198,6 +201,7 @@ kulcs	strong	sorszam	oszt
 אכוב אם ועלפניכם	H6440	71	egyik_alak_sem
 אכזב נחל	H3808	15	egyik_alak_sem
 אכחר לא שרי עם אשר	H5973	22	egyik_alak_sem
+אכל (לחם ׳לש	H7648	3	egyik_alak_sem
 אכל יתן למכביר	H3527	3	egyik_alak_sem
 אכל לאעשה ושרמור	H2132	3	egyik_alak_sem
 אכלה אש	H3857	4	mindket_alak
@@ -389,11 +393,13 @@ kulcs	strong	sorszam	oszt
 אספם אסף	H5486	4	egyik_alak_sem
 אסרות לא יריך	H3808	8	egyik_alak_sem
 אעבר ער אנכי יחר	H5704	23	egyik_alak_sem
+אענרנו לי	H6029	3	egyik_alak_sem
 אעפניו על	H5920	12	egyik_alak_sem
 אערי תרחיר תחתי	H8478	11	egyik_alak_sem
 אעשה כן רברתם כאשר לא אם	H0834	47	egyik_alak_sem
 אעתיר לך למתי	H4970	4	egyik_alak_sem
 אף איש	H2534	9	mindket_alak
+אף בעל	H2534	9	mindket_alak
 אף חרה	H2734	5	mindket_alak
 אף חרן	H5678	7	egyik_alak_sem
 אפוא מהלח	H0645	4	egyik_alak_sem
@@ -414,6 +420,7 @@ kulcs	strong	sorszam	oszt
 אריר מה	H4100	19	mindket_alak
 ארכע אנון רי	H0581	2	egyik_alak_sem
 ארם בני	H0123	3	mindket_alak
+ארם כי	H3588	14	mindket_alak
 ארם לבני זלת כרם	H2149	2	egyik_alak_sem
 ארם מרנת	H1980	14	egyik_alak_sem
 ארם עם ארום	H0758	7	egyik_alak_sem
@@ -454,6 +461,7 @@ kulcs	strong	sorszam	oszt
 אש מפני	H6440	66	mindket_alak
 אש של כרוריות	H3590	2	egyik_alak_sem
 אשה ליקרת	H3346	2	egyik_alak_sem
+אשה עזובה	H5800	18	mindket_alak
 אשה על בא	H5920	45	egyik_alak_sem
 אשוחלך מח	H7737	7	egyik_alak_sem
 אשור עלררך בנמר	H7789	6	egyik_alak_sem
@@ -501,6 +509,7 @@ kulcs	strong	sorszam	oszt
 אתהארמה אשרתזרע זרעך	H2232	8	egyik_alak_sem
 אתהארץ העריח	H6186	15	egyik_alak_sem
 אתהארץ הרגיע למען	H7280	7	egyik_alak_sem
+אתהארץ חקר	H1895	3	egyik_alak_sem
 אתהבריחלברח ויעש	H1272	4	egyik_alak_sem
 אתהג ׳אשר המסילים	H1537	3	egyik_alak_sem
 אתהגיא וחסמו	H2629	3	egyik_alak_sem
@@ -554,10 +563,12 @@ kulcs	strong	sorszam	oszt
 ב משכית אבן	H5414	34	egyik_alak_sem
 ב רבר שים	H1697	11	egyik_alak_sem
 ב שקר ער ענה	H5707	7	egyik_alak_sem
+ב ׳אבלה המעכה	H1038	2	mindket_alak
 ב ׳בני מטה	H1144	3	egyik_alak_sem
 ב ׳יבנה אחיו	H1004	16	egyik_alak_sem
 ב ׳נפשי תתנקם לא	H5358	18	egyik_alak_sem
 ב ׳עשה ל נאמן	H1004	16	egyik_alak_sem
+ב ׳שער העליון	H1144	3	mindket_alak
 ב(ארץ מצרים היית עבר כי וזכרת	H5650	3	egyik_alak_sem
 בא בסור	H5475	5	egyik_alak_sem
 בא היום	H1197	7	mindket_alak
@@ -613,6 +624,7 @@ kulcs	strong	sorszam	oszt
 בג ׳נמילה	H1486	9	egyik_alak_sem
 בגוים כבורו סמר	H3519	13	egyik_alak_sem
 בגוים כבורי נתן	H3519	13	egyik_alak_sem
+בגולה הלך	H1473	4	egyik_alak_sem
 בגורבעל הישבים הערביים	H1485	2	egyik_alak_sem
 בגל ׳טמא	H1544	2	egyik_alak_sem
 בגל ׳תחללו	H1544	2	egyik_alak_sem
@@ -886,6 +898,7 @@ kulcs	strong	sorszam	oszt
 ברית עזב	H1285	26	egyik_alak_sem
 ברית צוה	H1285	24	egyik_alak_sem
 ברית שכח	H1285	26	egyik_alak_sem
+ברית שם	H1285	24	mindket_alak
 ברית שמר	H1285	25	egyik_alak_sem
 ברכים מעם הוציא	H1290	2	egyik_alak_sem
 ברכים על כרע	H1290	2	egyik_alak_sem
@@ -917,6 +930,7 @@ kulcs	strong	sorszam	oszt
 בשמו רבר	H2142	23	egyik_alak_sem
 בשן לבנון	H3760	3	egyik_alak_sem
 בשנים רבות עור אם	H7227	5	egyik_alak_sem
+בשער מוכיח	H3198	10	mindket_alak
 בשקר והלוך נאוף	H1980	19	egyik_alak_sem
 בשר וער מנפש ׃בשר	H5315	4	egyik_alak_sem
 בשר חרבי תאכל	H2719	9	egyik_alak_sem
@@ -951,6 +965,7 @@ kulcs	strong	sorszam	oszt
 גבא רי היך	H1888	5	egyik_alak_sem
 גבורתו רעם	H7482	2	egyik_alak_sem
 גבעה (גבעת)	H1387	2	egyik_alak_sem
+גברי חיל	H1401	2	mindket_alak
 גברים משניו	H7667	3	egyik_alak_sem
 גובי גוב	H0697	2	egyik_alak_sem
 גוזי אמי ממעי	H0517	3	egyik_alak_sem
@@ -1440,6 +1455,7 @@ kulcs	strong	sorszam	oszt
 הקרשים בתוח התיכון הבריח	H8484	2	egyik_alak_sem
 הקרשים ׳ב קרש	H1004	5	egyik_alak_sem
 הר אל	H5927	7	mindket_alak
+הר יערים	H7157	2	mindket_alak
 הר על	H5920	45	mindket_alak
 הראות עיניך	H9009	19	egyik_alak_sem
 הראשין כעת	H9004	6	egyik_alak_sem
@@ -1814,6 +1830,7 @@ kulcs	strong	sorszam	oszt
 וימרראבו וישב	H7725	16	egyik_alak_sem
 וימת תחתיו וימלך	H4191	5	egyik_alak_sem
 ויסב אחר אלמול מאצלו	H4136	9	egyik_alak_sem
+ויסיתם ממנו	H5496	5	egyik_alak_sem
 ויצק (יצק)	H6696	9	egyik_alak_sem
 ויקלל הלוך הלך	H1980	21	egyik_alak_sem
 וירענים אוב ועשח עונן	H5172	4	egyik_alak_sem
@@ -2507,6 +2524,7 @@ kulcs	strong	sorszam	oszt
 ירי על	H5920	12	mindket_alak
 ירי ׳היתה עלי(ו	H3027	8	egyik_alak_sem
 יריה תחת תתעני	H3027	27	egyik_alak_sem
+יריהם ימישון ולא	H4184	4	egyik_alak_sem
 יריהם מצאו לא	H4672	22	egyik_alak_sem
 יריו בהן	H3027	5	egyik_alak_sem
 יריחו מזרה קצה	H4217	8	egyik_alak_sem
@@ -2738,6 +2756,7 @@ kulcs	strong	sorszam	oszt
 כקברים הישבים	H6913	2	egyik_alak_sem
 כר בית	H1033	2	mindket_alak
 כראש משמטומרח	H7219	3	egyik_alak_sem
+כרבר הזה	H1697	35	mindket_alak
 כרברם כבשים ורעז	H1699	2	egyik_alak_sem
 כרגע אתכם ואכלה	H7281	4	egyik_alak_sem
 כרות נתוק מעוך	H3807	4	egyik_alak_sem
@@ -2767,6 +2786,7 @@ kulcs	strong	sorszam	oszt
 ל הזהב שרביט יושיט	H3447	3	egyik_alak_sem
 ל הניא למזרח	H4217	8	egyik_alak_sem
 ל ומזה מוה	H2063	32	egyik_alak_sem
+ל חלקת ׳נכריה	H3956	6	egyik_alak_sem
 ל יוסיף שפתים ׳מתק	H3948	4	egyik_alak_sem
 ל יר שלח	H3027	6	egyik_alak_sem
 ל ירעו ובל יראו ׳בל יבושו	H4616	14	egyik_alak_sem
@@ -3022,6 +3042,7 @@ kulcs	strong	sorszam	oszt
 לכהן יכן בל	H1077	2	egyik_alak_sem
 לכי קירות	H7023	13	egyik_alak_sem
 לכל לכל	H9005	35	egyik_alak_sem
+לכל רבריך	H1697	29	mindket_alak
 לכלה ער	H5704	29	mindket_alak
 לכם ביןובין	H0914	4	egyik_alak_sem
 לכם השטרו	H8104	21	egyik_alak_sem
@@ -3251,6 +3272,7 @@ kulcs	strong	sorszam	oszt
 מ ררך נתן ׳בראשו	H9003	27	egyik_alak_sem
 מ שיר ׳קרח לבני	H4210	2	egyik_alak_sem
 מ שלחן ׳על	H5920	34	egyik_alak_sem
+מ ׳איש ועולה	H4820	2	mindket_alak
 מ ׳ארבע שנה	H3967	6	mindket_alak
 מ ׳אשת וכעם	H4066	3	egyik_alak_sem
 מ ׳בית וגו ׳לארון	H4496	3	egyik_alak_sem
@@ -3321,6 +3343,7 @@ kulcs	strong	sorszam	oszt
 מה אני חלר	H4100	6	egyik_alak_sem
 מה יבכו כי לעם	H4100	8	egyik_alak_sem
 מה כי	H3588	6	mindket_alak
+מה לך	H4100	8	mindket_alak
 מה לך וינתן בקשתך	H4100	15	egyik_alak_sem
 מה לך שלום	H9005	29	egyik_alak_sem
 מה על	H5920	5	mindket_alak
@@ -3365,6 +3388,7 @@ kulcs	strong	sorszam	oszt
 מחלר גמולי	H6267	3	egyik_alak_sem
 מחנים יער	H0669	7	egyik_alak_sem
 מחקים אנשים	H2707	3	egyik_alak_sem
+מחר חרש	H4279	5	mindket_alak
 מחר כעת	H4279	5	mindket_alak
 מחרבזתיהם וררשו	H4480	8	egyik_alak_sem
 מחריר ואין וש ׳ושקט	H7599	2	egyik_alak_sem
@@ -3376,6 +3400,7 @@ kulcs	strong	sorszam	oszt
 מטיב טוב	H3190	16	egyik_alak_sem
 מטר גשם	H7950	2	mindket_alak
 מי אגליטל׃ הוליר	H0001	10	egyik_alak_sem
+מי אחר	H4310	7	mindket_alak
 מי אל	H6310	16	mindket_alak
 מי אם יורע	H4310	8	egyik_alak_sem
 מי וכי	H3588	8	mindket_alak
@@ -3546,6 +3571,7 @@ kulcs	strong	sorszam	oszt
 מנהון מנהון	H4481	16	egyik_alak_sem
 מנוח ימצאו לא כי	H5132	3	egyik_alak_sem
 מנח ארעא	H0772	2	egyik_alak_sem
+מנחת ערב (ה)	H4503	6	egyik_alak_sem
 מני לא	H0854	16	mindket_alak
 מני מאת	H6440	46	mindket_alak
 מני מעל	H5920	66	mindket_alak
@@ -3584,6 +3610,7 @@ kulcs	strong	sorszam	oszt
 מעוני ואשתסר	H8104	26	egyik_alak_sem
 מעוננו למטה חשכת אתה כי	H4295	5	egyik_alak_sem
 מעז טוב	H5794	2	egyik_alak_sem
+מעזים אלוה	H4581	5	egyik_alak_sem
 מעט לא	H3808	10	mindket_alak
 מעיו ומיציאו	H3329	2	egyik_alak_sem
 מעיך צאעאי	H6631	3	egyik_alak_sem
@@ -3631,6 +3658,7 @@ kulcs	strong	sorszam	oszt
 מצרים יפהפיה ענלה	H3304	3	egyik_alak_sem
 מצרים מארץ עלותה יום	H5271	2	egyik_alak_sem
 מצרים מריה	H4064	2	egyik_alak_sem
+מצרים ׳וע אתארץ	H5844	4	egyik_alak_sem
 מצרימ(ה ירר	H4714	6	egyik_alak_sem
 מצרעה איש	H4480	11	egyik_alak_sem
 מצרעים אנשים	H6879	4	egyik_alak_sem
@@ -3715,6 +3743,7 @@ kulcs	strong	sorszam	oszt
 מתבריך יתיר	H3493	2	egyik_alak_sem
 מתה כי נפשה בצאת ויתי	H5315	7	egyik_alak_sem
 מתוכם אתש	H5428	3	egyik_alak_sem
+מתחת שרשיו	H4605	6	mindket_alak
 מתי ער	H0575	2	mindket_alak
 מתך מקבר ממך ׳כ אתקברו	H3607	5	egyik_alak_sem
 מתנבאים המה לבם ותרמית אליל וקסם שקר חזון	H2377	5	egyik_alak_sem
@@ -4010,7 +4039,10 @@ kulcs	strong	sorszam	oszt
 על חסר הטה	H5920	52	egyik_alak_sem
 על חרש	H3871	3	mindket_alak
 על טוב אם	H2895	8	egyik_alak_sem
+על יטו	H5186	17	mindket_alak
 על יקרים	H7159	2	egyik_alak_sem
+על ירו	H1486	11	mindket_alak
+על ירחף	H7363	5	egyik_alak_sem
 על ירר	H2919	2	mindket_alak
 על ישב	H4467	4	mindket_alak
 על כבר	H1204	5	mindket_alak
@@ -4195,6 +4227,7 @@ kulcs	strong	sorszam	oszt
 עצם ארמני	H5973	24	egyik_alak_sem
 עצמתיו וימלטו	H4422	10	mindket_alak
 עצמתיו ושפו	H8192	4	egyik_alak_sem
+עצרני מלרת	H4480	39	egyik_alak_sem
 עקב׃ יגוב והוא	H6119	5	egyik_alak_sem
 ער האזין	H5704	6	egyik_alak_sem
 ער הורי	H5703	3	mindket_alak
@@ -4245,6 +4278,7 @@ kulcs	strong	sorszam	oszt
 עת כמו	H3644	6	mindket_alak
 עתה וער מנערינו	H4480	29	egyik_alak_sem
 עתה כי	H3588	8	mindket_alak
+עתיקי ׳מש	H7699	3	mindket_alak
 עתיקים הרררים	H6267	4	egyik_alak_sem
 פ אשר ׳משעים ב	H6586	5	egyik_alak_sem
 פ אשר ׳עלילות ב	H6586	5	egyik_alak_sem
@@ -4611,6 +4645,7 @@ kulcs	strong	sorszam	oszt
 רעהו בסתר מלושני	H3960	3	egyik_alak_sem
 רעואל (רעואל)	H1838	5	egyik_alak_sem
 רעותה ׳א מאת	H0802	6	egyik_alak_sem
+רעי צאנו	H7462	10	mindket_alak
 רעים ימים	H7451	4	egyik_alak_sem
 רעים שכנים	H7451	14	egyik_alak_sem
 רערו שכת	H7753	3	egyik_alak_sem
@@ -4687,6 +4722,7 @@ kulcs	strong	sorszam	oszt
 ש ׳שפך י ׳לפני	H7879	3	egyik_alak_sem
 ש ׳תבוא ׳אלש	H8052	3	egyik_alak_sem
 שאול אחרי	H6817	10	mindket_alak
+שאון מים	H4325	18	mindket_alak
 שאון קול	H1995	3	mindket_alak
 שאל ברי	H0905	12	mindket_alak
 שאלו ללא	H3808	13	egyik_alak_sem
@@ -4949,20 +4985,25 @@ kulcs	strong	sorszam	oszt
 תת ׳מהרריה נחשת	H2672	4	egyik_alak_sem
 תתענגו עלמי	H6026	6	mindket_alak
 ׳ תכל עפרות	H7218	16	egyik_alak_sem
+׳(ה)ח הגרולה	H2691	4	mindket_alak
+׳(ה)ט עשה	H2896	49	mindket_alak
 ׳(ה)מ (ה)גרול(ים	H4172	6	mindket_alak
 ׳(ה)מ צוה אשר	H4687	5	mindket_alak
 ׳(ה)ע ער	H5769	15	mindket_alak
 ׳(ה)ש ו(ה)ארץ	H8064	5	mindket_alak
 ׳(הל ׳הכ	H3881	8	egyik_alak_sem
 ׳(י יוסיף וכה (לי) לך ) אלהים יעשה כה	H3254	9	egyik_alak_sem
+׳(יום)ש ומשואה	H7722	4	mindket_alak
 ׳א א לכמוש ׳צרנים מואב לעשתרת	H0430	9	egyik_alak_sem
 ׳א א ׳ברית אלהיכם	H0727	12	egyik_alak_sem
 ׳א בלא בית	H0631	6	egyik_alak_sem
+׳א בשר כל	H0430	16	mindket_alak
 ׳א המ ׳על	H0548	4	mindket_alak
 ׳א המלך ארני	H0430	16	egyik_alak_sem
 ׳א המלך בית	H0759	2	mindket_alak
 ׳א הראשונה במחה	H0520	3	egyik_alak_sem
 ׳א וגו ׳ער	H6822	3	egyik_alak_sem
+׳א חסיר מןהארץ	H0006	4	mindket_alak
 ׳א כח וגרול אמים	H0750	2	egyik_alak_sem
 ׳א כלהארץ ארון יחוה	H0727	11	egyik_alak_sem
 ׳א כשלות ברכים	H0541	6	egyik_alak_sem
@@ -4972,10 +5013,15 @@ kulcs	strong	sorszam	oszt
 ׳א שלמה המלח לו עשה	H0668	3	egyik_alak_sem
 ׳אב בןאחמלך	H0054	2	egyik_alak_sem
 ׳אח איתמר מבני	H0288	3	egyik_alak_sem
+׳אח בריו	H2790	16	mindket_alak
 ׳אישממ ביתשאול	H4940	4	egyik_alak_sem
+׳אל התמני	H8489	2	mindket_alak
 ׳אל לבב הכין	H3559	21	egyik_alak_sem
 ׳אלאת הקהל וירץ	H8432	2	egyik_alak_sem
 ׳אלע ביתה האפור	H5676	7	egyik_alak_sem
+׳אלתח אלחץ	H2550	3	mindket_alak
+׳אמ חיי	H3988	7	mindket_alak
+׳אצ ׳ק לרור	H7161	8	mindket_alak
 ׳אשה ׳מס	H5446	3	egyik_alak_sem
 ׳אתהג אתכלהארץ	H1568	18	egyik_alak_sem
 ׳אתהס קרא	H5612	4	egyik_alak_sem
@@ -4995,58 +5041,107 @@ kulcs	strong	sorszam	oszt
 ׳ב מלכא רי גנויא	H1004	28	egyik_alak_sem
 ׳ב שגיא וקצך	H1149	3	egyik_alak_sem
 ׳בא הימיחם	H0320	2	egyik_alak_sem
+׳בא ובתמים	H0571	5	mindket_alak
+׳בא וחיל	H0153	2	mindket_alak
 ׳בא חשח	H0380	2	egyik_alak_sem
 ׳בא יומיא	H0320	2	mindket_alak
+׳בא כמתים	H0820	3	mindket_alak
 ׳בא שנה	H0705	11	mindket_alak
 ׳בב ויקם	H1242	12	mindket_alak
+׳בב ממחרת	H1242	13	mindket_alak
 ׳בב ׳בב	H1242	9	egyik_alak_sem
 ׳בג בארם	H1650	4	mindket_alak
 ׳בג התנחלו	H1486	3	egyik_alak_sem
 ׳בג שער כמו	H5315	31	egyik_alak_sem
 ׳בג ׳וב	H0937	3	egyik_alak_sem
 ׳בה כסילים	H2436	8	egyik_alak_sem
+׳בז יעברו	H2131	5	mindket_alak
+׳בז ירקענו	H2091	24	mindket_alak
+׳בז נטויה	H2220	6	mindket_alak
+׳בח אשתעשע	H2708	9	mindket_alak
 ׳בח הרג	H2719	8	mindket_alak
+׳בח השני	H2320	6	mindket_alak
 ׳בח ובמרך	H2394	3	egyik_alak_sem
 ׳בח ׳הר	H2320	6	egyik_alak_sem
+׳בט בעיני	H2896	10	mindket_alak
+׳בט לו	H2896	10	mindket_alak
 ׳בי אצמה	H6822	3	mindket_alak
 ׳בי רוחז	H6108	3	egyik_alak_sem
+׳בי ׳אע	H5937	3	egyik_alak_sem
 ׳בישר קבר שם מקום	H8033	4	egyik_alak_sem
+׳בכ המקום	H3703	2	mindket_alak
 ׳בכ יהלמון וכילמות	H3781	2	egyik_alak_sem
 ׳בכ רגליו ענו	H3525	2	egyik_alak_sem
 ׳בכלמ פ ׳יר	H4916	5	egyik_alak_sem
+׳בל ההוא	H3915	5	mindket_alak
+׳בל הוא	H3915	5	mindket_alak
+׳בל הזה	H3915	5	mindket_alak
+׳במ אשר	H6965	76	mindket_alak
+׳במ הארץ	H4315	2	mindket_alak
+׳במ ובמצוק	H4692	3	mindket_alak
+׳במ ורסן	H4964	3	mindket_alak
 ׳במ חאורים	H4941	4	egyik_alak_sem
 ׳במ חרונים	H4174	3	egyik_alak_sem
 ׳במ משרפות ׃ אבותיך	H4955	2	egyik_alak_sem
 ׳במצ שבר יש כי	H3426	6	egyik_alak_sem
+׳בנ ערב	H6158	2	mindket_alak
+׳בס ההר	H5643	3	mindket_alak
+׳בס ויחקו	H5612	15	mindket_alak
 ׳בע אינימו אנוש	H5999	3	egyik_alak_sem
 ׳בע אמך	H6256	6	mindket_alak
+׳בע ההוא	H6256	4	mindket_alak
+׳בע ההיא	H6256	4	mindket_alak
+׳בע הזאת	H6256	4	mindket_alak
+׳בע הנהר	H5676	6	mindket_alak
 ׳בע ירים שלח	H5766	4	egyik_alak_sem
+׳בע נלקח	H5771	11	mindket_alak
+׳בע נתנו	H5801	2	mindket_alak
 ׳בע קראם	H6256	7	mindket_alak
+׳בע תמו	H6106	12	mindket_alak
 ׳בע ׳וגו	H6106	12	egyik_alak_sem
 ׳בעליש לו	H7621	4	mindket_alak
 ׳בצ התיחשם	H6635	8	egyik_alak_sem
+׳בצ עתק	H6677	3	mindket_alak
+׳בצ שמיר	H6856	4	mindket_alak
+׳בק אחיו	H7130	9	mindket_alak
 ׳בק איכיך	H7130	9	egyik_alak_sem
+׳בק הגוים	H7130	9	mindket_alak
+׳בק הכנעני	H7130	9	mindket_alak
 ׳בק המחנה׳(מק )	H7130	9	egyik_alak_sem
+׳בק המלחמה	H7130	9	mindket_alak
+׳בק חוצות	H7130	6	mindket_alak
+׳בק חכמים	H7130	9	mindket_alak
+׳בק לבי	H7130	13	mindket_alak
+׳בק צרה	H7130	9	mindket_alak
 ׳בק שנים	H7130	11	mindket_alak
+׳בק תבל	H7097	4	mindket_alak
+׳בק ׳הש	H7097	4	egyik_alak_sem
 ׳בק ׳יש	H7130	9	egyik_alak_sem
+׳בר בעצמותי	H7524	2	mindket_alak
 ׳בר גמלך ישוב	H7218	21	egyik_alak_sem
 ׳בר יהוא	H1697	21	mindket_alak
 ׳בר כצמיחת	H1706	2	egyik_alak_sem
 ׳בר מרשים ארם	H7393	6	egyik_alak_sem
 ׳בר קטן	H7281	3	mindket_alak
+׳בר רשעים	H7235	6	mindket_alak
 ׳בר שמעיה	H1697	21	mindket_alak
 ׳בר ׳ופ	H7393	6	egyik_alak_sem
+׳בש העשרית	H6224	4	mindket_alak
 ׳בש טמאתה	H7757	2	egyik_alak_sem
 ׳בש שלח	H7965	8	mindket_alak
 ׳בש שנך	H7970	5	mindket_alak
 ׳בש ׳ע ל שנח	H8083	10	egyik_alak_sem
 ׳בת אהה	H8432	2	mindket_alak
+׳בת ארצו	H8398	2	mindket_alak
 ׳בת הגן	H8432	2	mindket_alak
 ׳בת הלילה	H8432	2	mindket_alak
 ׳בת העיר	H8432	2	mindket_alak
 ׳בת העם	H8432	2	mindket_alak
 ׳בת השרה	H8432	2	mindket_alak
+׳בת חסני	H8632	2	mindket_alak
+׳בת מעי	H8432	2	mindket_alak
 ׳בת מצרים יוצא אני	H8432	2	egyik_alak_sem
+׳בת שופר	H8629	2	mindket_alak
 ׳ג בית מלכא רי	H1595	7	egyik_alak_sem
 ׳ג ימול בו חפר	H1475	2	egyik_alak_sem
 ׳גםת ׳גםש	H8032	3	egyik_alak_sem
@@ -5056,6 +5151,7 @@ kulcs	strong	sorszam	oszt
 ׳ה שלם ובלבכ באמת לפניך	H1980	55	egyik_alak_sem
 ׳הא בישראל כל	H0249	3	egyik_alak_sem
 ׳הא בני	H0120	4	mindket_alak
+׳הא הבריל	H0068	9	mindket_alak
 ׳הא הגרול	H0120	3	mindket_alak
 ׳הא היום	H0314	4	mindket_alak
 ׳הא הראשנה	H0068	5	egyik_alak_sem
@@ -5064,6 +5160,7 @@ kulcs	strong	sorszam	oszt
 ׳הא ראשי	H8269	18	mindket_alak
 ׳הא רקע	H7554	3	mindket_alak
 ׳הא ׳אלק	H7097	4	egyik_alak_sem
+׳הא ׳י צבאות	H0113	3	mindket_alak
 ׳הא ׳משפ	H0722	2	egyik_alak_sem
 ׳הב מלמר	H1241	6	egyik_alak_sem
 ׳הב משפחת	H1284	2	mindket_alak
@@ -5072,45 +5169,74 @@ kulcs	strong	sorszam	oszt
 ׳הג כלערי	H1568	9	mindket_alak
 ׳הג ערי	H1568	9	mindket_alak
 ׳הג ראישנה	H1486	3	egyik_alak_sem
+׳הה הרמים	H2022	8	mindket_alak
 ׳הו רעה ( הארץ רבת	H3318	43	egyik_alak_sem
 ׳הז אלאמם	H2156	2	mindket_alak
 ׳הז אשר	H2132	3	mindket_alak
 ׳הז שלום	H2233	11	mindket_alak
+׳הח אלי	H2790	16	mindket_alak
 ׳הח בארי	H2850	4	egyik_alak_sem
 ׳הח בןצחר עפרן	H2850	4	egyik_alak_sem
+׳הח החרשה	H2691	7	mindket_alak
 ׳הח המנימית	H2691	4	mindket_alak
+׳הח המשלש	H2339	4	mindket_alak
 ׳הח העליון	H2691	7	egyik_alak_sem
 ׳הח השביעי	H2320	6	mindket_alak
 ׳הח השמיני	H2320	6	mindket_alak
 ׳הח השממות	H2723	4	egyik_alak_sem
 ׳הח והסגנים	H2715	2	egyik_alak_sem
 ׳הח לאכל בו	H2388	41	egyik_alak_sem
+׳הח לצבא	H2502	13	mindket_alak
 ׳הח מקחת	H2814	6	egyik_alak_sem
 ׳הח מתח	H2691	6	mindket_alak
 ׳הי גרול עור	H3117	3	egyik_alak_sem
+׳הי האחרון	H3220	3	mindket_alak
 ׳הי הקרמני	H3220	3	mindket_alak
+׳הי מןהכבר	H3508	2	mindket_alak
 ׳הי צורי	H3277	2	mindket_alak
 ׳היז אחינעם	H3158	4	egyik_alak_sem
 ׳היט רעת	H3190	12	egyik_alak_sem
 ׳היר שפת	H3383	2	mindket_alak
+׳הכ בשמות	H3789	9	mindket_alak
+׳הכ הטוב	H3800	2	mindket_alak
+׳הכ המשיח	H3548	15	mindket_alak
+׳הכ המת	H3611	4	mindket_alak
 ׳הכ והמלתי	H3774	2	mindket_alak
+׳הכ עםהכהנים	H3649	2	mindket_alak
 ׳הכ שתי	H3629	5	mindket_alak
+׳הכ ׳הל	H3881	8	egyik_alak_sem
+׳הכ ׳הר	H7218	12	egyik_alak_sem
 ׳הכ ׳והל	H3881	12	egyik_alak_sem
+׳הל העליונת	H3957	5	mindket_alak
 ׳המ ברר	H4305	4	mindket_alak
+׳המ הגרול	H4428	8	mindket_alak
 ׳המ המלך מית	H8104	6	egyik_alak_sem
 ׳המ הנבהות	H6434	4	egyik_alak_sem
+׳המ כברה	H4421	2	mindket_alak
 ׳המ לעברה	H4399	7	egyik_alak_sem
 ׳המ מאשר	H4366	2	mindket_alak
 ׳המ ממנו חזק	H4421	2	egyik_alak_sem
 ׳המ מן	H4305	4	mindket_alak
 ׳המ רבים	H4209	2	mindket_alak
+׳המ ׳לי	H7725	69	egyik_alak_sem
+׳הנ בערה	H5387	6	mindket_alak
+׳הנ ברם	H7604	5	mindket_alak
+׳הנ בשניהם	H5391	3	mindket_alak
+׳הנ הגרול	H5104	3	mindket_alak
 ׳הנ הזאת רבר	H5039	3	egyik_alak_sem
+׳הנ השוטף	H5158	3	mindket_alak
+׳הנ ׳הג	H5104	3	egyik_alak_sem
+׳הנח מזהב	H2530	7	mindket_alak
+׳הס החתום	H5612	7	mindket_alak
 ׳הס שערי	H5592	3	egyik_alak_sem
 ׳הע אבות ראשי	H5712	5	egyik_alak_sem
 ׳הע ארץ	H6010	2	mindket_alak
+׳הע הגרולה	H5835	3	mindket_alak
 ׳הע הגרלה	H5835	4	mindket_alak
 ׳הע הטהור	H5775	4	egyik_alak_sem
+׳הע היונה	H5892	15	mindket_alak
 ׳הע היעוצה	H6098	2	mindket_alak
+׳הע העליזה	H5892	15	mindket_alak
 ׳הע הקטנה	H5835	3	mindket_alak
 ׳הע לב על גלולים	H5927	43	egyik_alak_sem
 ׳הע ליהוה	H5927	46	mindket_alak
@@ -5118,40 +5244,55 @@ kulcs	strong	sorszam	oszt
 ׳הע מס	H5927	44	mindket_alak
 ׳הע נר	H5927	42	mindket_alak
 ׳הע עבות	H5699	2	mindket_alak
+׳הפ להעזר	H6381	12	mindket_alak
 ׳הפ מכות	H6381	12	mindket_alak
 ׳הפ מפריסי	H6536	6	egyik_alak_sem
 ׳הפ נרר (לנרר)	H6381	11	egyik_alak_sem
+׳הפ עצה	H6381	12	mindket_alak
+׳הק אל	H7138	6	mindket_alak
+׳הק קטרת	H6999	10	mindket_alak
 ׳הק ררך	H6994	26	mindket_alak
 ׳הק שנים לימים צאת כעת	H7093	3	egyik_alak_sem
 ׳הר בסוסים	H7323	9	mindket_alak
 ׳הר הרכש רבי	H7323	9	egyik_alak_sem
 ׳הר שער	H7272	11	mindket_alak
 ׳הר תרועה	H7321	9	mindket_alak
+׳הר ׳י לנו	H7337	9	mindket_alak
 ׳הש אללבב	H7725	64	mindket_alak
 ׳הש אתשמי	H8045	6	egyik_alak_sem
+׳הש הגבעתי	H8094	2	mindket_alak
+׳הש הטהר	H7979	6	mindket_alak
 ׳הש הש ׳מקצה וערקצה	H8064	5	egyik_alak_sem
 ׳הש התחתון	H8481	2	mindket_alak
+׳הש והערב	H7925	2	mindket_alak
+׳הש וחיו	H7725	67	mindket_alak
 ׳הש ונכרעה	H7812	12	egyik_alak_sem
 ׳הש ושלוח	H7925	2	mindket_alak
 ׳הש זרעות	H7858	2	egyik_alak_sem
 ׳הש חלמות	H7723	6	egyik_alak_sem
 ׳הש טמאת	H8034	5	egyik_alak_sem
 ׳הש כל לו מבלי	H7604	8	egyik_alak_sem
+׳הש לתקוע	H7782	3	mindket_alak
 ׳הש מוסר	H7919	7	mindket_alak
 ׳הש מיסך	H7676	4	egyik_alak_sem
 ׳הש מלכת	H8064	10	mindket_alak
 ׳הש מן ששון קול	H7673	11	egyik_alak_sem
+׳הש מןהחרב	H7611	3	mindket_alak
 ׳הש מעל	H7725	67	mindket_alak
 ׳הש קול	H8085	40	mindket_alak
+׳הש שבו	H8213	10	mindket_alak
 ׳הש ׳אחק ׳ישר ממנינו	H7673	15	egyik_alak_sem
 ׳הת אנכי אלהיס	H8478	18	egyik_alak_sem
 ׳הת באשכול ימצא	H8492	2	egyik_alak_sem
 ׳הת מ ׳בספר	H8451	11	egyik_alak_sem
 ׳התח ביהוה	H2388	49	egyik_alak_sem
+׳התי הכהנים	H3187	2	mindket_alak
+׳התפ אלי ׳תפלה	H6419	7	egyik_alak_sem
 ׳וא לילה ׳א יום	H0705	4	egyik_alak_sem
 ׳וא מעזה מלח	H0006	4	egyik_alak_sem
 ׳ואתהב ואתהשומים ואתהחציר האבטתים ואת הקשאים את	H1211	2	egyik_alak_sem
 ׳וב זאת	H5666	9	mindket_alak
+׳ובמ תאנח	H4814	2	mindket_alak
 ׳ובר ערש	H1833	2	mindket_alak
 ׳וג ישב וחרר ירא מי	H4310	9	egyik_alak_sem
 ׳וג לגוים ומשמה מוסר חרמה והיתה	H1422	2	egyik_alak_sem
@@ -5160,13 +5301,22 @@ kulcs	strong	sorszam	oszt
 ׳וגו כז ׳בנותינו	H2106	2	egyik_alak_sem
 ׳וגו מיהוה ייראו	H3372	10	egyik_alak_sem
 ׳וה גוזן ונהר והרא	H2249	2	egyik_alak_sem
+׳והה נמוג	H1964	3	mindket_alak
+׳והט עסיס	H5197	5	mindket_alak
 ׳והל ׳הכ	H3548	10	egyik_alak_sem
 ׳והמ וכלהחרש	H4525	5	egyik_alak_sem
 ׳וחק המלחמה	H7126	14	egyik_alak_sem
+׳וי אנכי	H0595	3	mindket_alak
 ׳וי אתנו	H0854	5	mindket_alak
 ׳ויב להביא	H0926	12	mindket_alak
+׳ויז ויאמר	H2199	16	mindket_alak
 ׳וייש בקולם	H8085	36	egyik_alak_sem
+׳וימ אתחייהם	H4843	8	mindket_alak
+׳וינ מסביב	H5095	6	mindket_alak
+׳ויש וירא	H8259	5	mindket_alak
 ׳ויתמ אל	H4843	13	mindket_alak
+׳וכ בירו	H3617	6	mindket_alak
+׳וכ הכהן	H3722	9	mindket_alak
 ׳ולס הגר	H5046	3	egyik_alak_sem
 ׳ומ ומבוכה מהומה יום	H4001	2	egyik_alak_sem
 ׳ומ חגרה חגר מכל	H4605	11	egyik_alak_sem
@@ -5174,23 +5324,35 @@ kulcs	strong	sorszam	oszt
 ׳ומ ׳ח ומצות	H2706	20	egyik_alak_sem
 ׳ונ זרעתי נחושה קשת	H5181	8	egyik_alak_sem
 ׳ונ מנחה	H5262	3	mindket_alak
+׳ונ מעיני	H5956	4	mindket_alak
 ׳ונ עשו אשר יתועבותם כלמתם	H3639	4	egyik_alak_sem
 ׳ונב אלינו	H1234	11	mindket_alak
+׳ונש לגבול	H8172	2	mindket_alak
+׳וע למלאכתו	H6213	29	mindket_alak
 ׳וע עלבניה	H5906	2	mindket_alak
 ׳וע עני	H5999	3	mindket_alak
 ׳וע שנים מאה	H6235	10	egyik_alak_sem
+׳וע שנתך	H6149	3	mindket_alak
 ׳ועבר חתו	H2865	6	mindket_alak
 ׳וערק ׳הש ׳למק ׳הש	H7097	4	egyik_alak_sem
+׳וצ היררן	H6743	3	mindket_alak
 ׳וצ ל כרכתי	H6680	20	egyik_alak_sem
+׳וק לו	H7167	9	mindket_alak
+׳ור וטרף	H7429	3	mindket_alak
 ׳ור וכסמים וערשים ופול ושערים חטין	H1764	2	egyik_alak_sem
+׳ור ושחק	H7264	4	mindket_alak
 ׳ור רשן הכהנים ופש	H7301	6	egyik_alak_sem
+׳וש ושלוה	H8252	4	mindket_alak
 ׳וש כזב	H7701	3	mindket_alak
 ׳וש ׳ל ורים	H7711	2	mindket_alak
+׳ות בארץ	H6795	3	mindket_alak
 ׳ות יפרצו יקביך	H8492	2	egyik_alak_sem
 ׳ות שבט	H8433	6	mindket_alak
+׳ותק נפשו	H7114	4	mindket_alak
 ׳ז ומרה גרולה	H2201	4	egyik_alak_sem
 ׳ז לזרע נתן	H2233	7	egyik_alak_sem
 ׳ז משלג נזירים	H2141	4	egyik_alak_sem
+׳ז ׳לא בכנור	H2167	6	mindket_alak
 ׳ח השלח ברבת	H2346	3	egyik_alak_sem
 ׳ח ומ ׳מצות וערות	H2708	8	egyik_alak_sem
 ׳ח ומצות ׳מ ותורות	H2706	20	egyik_alak_sem
@@ -5199,9 +5361,12 @@ kulcs	strong	sorszam	oszt
 ׳ח ירך על חרר	H2296	5	egyik_alak_sem
 ׳ח למות נפש	H2778	4	mindket_alak
 ׳ח מעוננו למטח	H2820	5	egyik_alak_sem
+׳ח על בשניו	H2786	3	egyik_alak_sem
 ׳ח על מחשבת	H2803	6	egyik_alak_sem
 ׳ח על נשא	H2781	3	egyik_alak_sem
+׳ח על רע(ה)	H2803	6	mindket_alak
 ׳ח על שניו	H2786	3	egyik_alak_sem
+׳ח ׳כח יאכלו	H2506	5	mindket_alak
 ׳חבולי שמו כבור	H8034	9	egyik_alak_sem
 ׳חליכ (זהב	H3800	2	egyik_alak_sem
 ׳חע מזבח על עלות	H5927	46	egyik_alak_sem
@@ -5212,6 +5377,7 @@ kulcs	strong	sorszam	oszt
 ׳י בענן וירר	H3381	15	egyik_alak_sem
 ׳י האלהים הוא	H0430	13	mindket_alak
 ׳י הזה הרבר יעשה מחר	H4279	6	egyik_alak_sem
+׳י היר תקצר	H3027	8	egyik_alak_sem
 ׳י הכרובים ישב (צבאות)	H3742	5	egyik_alak_sem
 ׳י זאת מעל לא	H3808	5	egyik_alak_sem
 ׳י ישראל אלהי צבאת אלהי	H6635	14	egyik_alak_sem
@@ -5226,28 +5392,47 @@ kulcs	strong	sorszam	oszt
 ׳י שמו׳(א עבאות )	H8034	9	egyik_alak_sem
 ׳י תורה יגריל חפץ	H2654	11	egyik_alak_sem
 ׳י ׳בת ובאמת עברו	H8549	7	egyik_alak_sem
+׳י ׳הא הגרול	H0430	13	mindket_alak
+׳י ׳הא הקרוש	H0430	13	mindket_alak
+׳י ׳למ ישב	H3999	2	mindket_alak
 ׳י ׳נ הזה המשא עליו	H4984	7	egyik_alak_sem
+׳יב בפיהם	H5042	7	mindket_alak
 ׳יב הנחל	H2999	2	mindket_alak
 ׳יב ממקמו	H1104	12	mindket_alak
 ׳יג כמים	H3018	3	mindket_alak
+׳יג כפיך	H3018	4	mindket_alak
+׳יו בשכל	H3289	3	mindket_alak
+׳יוב שי	H7862	2	mindket_alak
 ׳יז רמי	H3157	4	egyik_alak_sem
 ׳יח מניך	H2470	26	mindket_alak
 ׳יחרץכ לשנו לא	H3611	3	egyik_alak_sem
 ׳יכל מחלהו איש רוח	H3557	7	egyik_alak_sem
+׳יל הענק	H3211	2	mindket_alak
+׳יל הרפאים	H3211	2	mindket_alak
+׳יל הרפה	H3211	2	mindket_alak
 ׳יםמ לשון	H4714	5	mindket_alak
 ׳יס בעפר	H3247	3	egyik_alak_sem
 ׳יע בגרו הרעה	H5844	4	egyik_alak_sem
 ׳יפ אלאבל לחם	H6536	4	egyik_alak_sem
+׳יק בעינך	H7185	5	mindket_alak
 ׳יק ׳י לקרתי	H7136	7	egyik_alak_sem
+׳יר אלהינו	H3374	5	mindket_alak
 ׳יר בגבולינו	H1869	5	egyik_alak_sem
+׳יר בןנבט	H3379	3	mindket_alak
 ׳יר הנביא	H3414	3	mindket_alak
 ׳יר הרשע ברם מעמיו	H7364	4	egyik_alak_sem
+׳יר חשך	H7291	14	mindket_alak
+׳יר יהוה	H3372	13	mindket_alak
 ׳יר רצון	H3411	4	egyik_alak_sem
 ׳יר שערי צללו	H6751	3	egyik_alak_sem
+׳יר שרי	H3374	5	mindket_alak
 ׳יר ׳י אלהיך	H3372	13	mindket_alak
 ׳ירוש מסבי	H4524	3	mindket_alak
 ׳יש בית	H3478	9	mindket_alak
+׳יש מקראי	H7121	43	mindket_alak
 ׳ישימומ תחתיך	H4204	2	mindket_alak
+׳ית ׳בש	H8628	8	egyik_alak_sem
+׳יתה במישרים	H1980	54	mindket_alak
 ׳יתה בשמו	H1980	55	egyik_alak_sem
 ׳כ (אל וישלח ספר	H3789	7	egyik_alak_sem
 ׳כ ׃עשה שמעתי ונחרצה	H3617	5	egyik_alak_sem
@@ -5256,36 +5441,68 @@ kulcs	strong	sorszam	oszt
 ׳כ תהומות באוצרות נתן הים מי כנר	H3664	3	egyik_alak_sem
 ׳כא השנים	H0319	4	egyik_alak_sem
 ׳כא רגלי משוה	H0355	2	egyik_alak_sem
+׳כח הים	H2344	5	mindket_alak
 ׳כיל אלהים אתו איננו	H3947	8	egyik_alak_sem
 ׳כלט רחם	H7698	2	egyik_alak_sem
 ׳כלצ טהורה	H6833	4	egyik_alak_sem
+׳כע הכבשן	H6227	7	mindket_alak
+׳כע השמים	H6106	12	mindket_alak
+׳כע מחר	H6256	5	mindket_alak
 ׳כע קץ עון	H6256	11	egyik_alak_sem
+׳כערב במרבר	H6163	2	mindket_alak
 ׳כצ טבחת	H6629	6	egyik_alak_sem
+׳כק מנר	H6975	4	mindket_alak
+׳כק רמיה	H7198	5	mindket_alak
+׳כר מוצק	H7209	2	mindket_alak
+׳כש בקיץ	H7950	2	mindket_alak
+׳כש ילבינו	H7950	2	mindket_alak
+׳כש עלירשא	H8164	2	mindket_alak
+׳כת מלטש	H8593	3	mindket_alak
+׳כת מקשה	H8560	2	mindket_alak
 ׳ל (עם שלם	H3824	15	mindket_alak
 ׳ל המזבח מעל במלקחים	H3947	6	egyik_alak_sem
 ׳ל מעם פנה	H3824	12	egyik_alak_sem
+׳לאמ ונחמרהו	H4758	5	mindket_alak
 ׳לב ׳לב	H1242	9	egyik_alak_sem
+׳להש אזנים	H2045	2	mindket_alak
 ׳להתג עלינו	H1556	7	mindket_alak
+׳לז השרה	H2233	4	mindket_alak
 ׳לח והיתהלמצרים	H2283	2	egyik_alak_sem
+׳לח עולם	H2706	6	mindket_alak
+׳לט תכרעו	H2874	3	mindket_alak
+׳לי אני	H9005	29	mindket_alak
 ׳לי הישועה	H9005	29	mindket_alak
 ׳לי השאלתהו	H7592	14	egyik_alak_sem
 ׳לכ התורה מנאות	H4521	2	egyik_alak_sem
+׳למ ׃למימי קרם	H3117	47	egyik_alak_sem
+׳למ היררן	H4217	8	mindket_alak
 ׳למ המרבר ויאמר	H6423	2	egyik_alak_sem
+׳למ טובים	H4150	5	mindket_alak
+׳למ עיניה	H4758	8	mindket_alak
 ׳למ ראש	H4605	14	mindket_alak
+׳למ רור	H4150	4	mindket_alak
+׳למ תשכבון	H4620	2	mindket_alak
 ׳למ ׳למ	H4605	13	egyik_alak_sem
 ׳למנצחמ שיר לאסף	H4210	2	egyik_alak_sem
 ׳למש היום	H4475	4	mindket_alak
 ׳לנ באחיו העמיר	H5057	3	egyik_alak_sem
+׳לנ ירבר	H5331	5	mindket_alak
 ׳לנ עיני תמונה	H5048	10	egyik_alak_sem
+׳לע אחר	H5676	7	mindket_alak
+׳לע אשכב	H6083	9	mindket_alak
 ׳לע חסרו	H5769	12	mindket_alak
 ׳לע מניך	H6256	6	mindket_alak
+׳לע צאת	H6256	9	mindket_alak
 ׳לפ (ה)בקר	H6437	9	mindket_alak
 ׳לק אםהי	H7122	4	egyik_alak_sem
+׳לק נחשים	H7122	4	mindket_alak
 ׳לק צלמא	H6903	6	mindket_alak
 ׳לק ׳מל מלכא	H6903	6	mindket_alak
+׳לר גבר	H7218	3	mindket_alak
 ׳לר לעמק וארץ שמים	H7312	3	egyik_alak_sem
 ׳לש און	H8088	3	mindket_alak
 ׳לש ימים	H7969	8	mindket_alak
+׳לת השנה	H8622	2	mindket_alak
 ׳מ באפרים הקשת	H4390	14	egyik_alak_sem
 ׳מ הלרות משכן	H4931	6	egyik_alak_sem
 ׳מ וג ׳ביניכם וישם	H3990	2	egyik_alak_sem
@@ -5301,24 +5518,49 @@ kulcs	strong	sorszam	oszt
 ׳מ פ לפני ׳חן	H4672	5	egyik_alak_sem
 ׳מ שבע איש	H3967	6	egyik_alak_sem
 ׳מ תכלנה אלאמה	H4605	17	egyik_alak_sem
+׳מ ׳הק זהב	H7004	4	mindket_alak
+׳מ ׳וח ותורה	H2706	20	mindket_alak
+׳מא אש	H3980	2	mindket_alak
 ׳מג מץ	H1637	2	mindket_alak
+׳מהי ׳הה והלאה	H3117	46	mindket_alak
 ׳מהע מזה	H5676	7	mindket_alak
+׳מוס שם	H5437	32	mindket_alak
+׳מח ערשור	H2341	2	mindket_alak
 ׳מי הימלא רבר	H4480	36	egyik_alak_sem
+׳מכ הברזל	H3564	2	mindket_alak
+׳מל נכרי	H4403	2	mindket_alak
+׳ממ אחר	H6965	79	mindket_alak
 ׳ממ המסח	H4283	2	mindket_alak
 ׳ממ יצא אשר	H4578	7	egyik_alak_sem
 ׳ממ לגבעה	H4628	2	mindket_alak
 ׳ממ מתניו	H4758	5	mindket_alak
 ׳ממ ׳ומא	H0268	3	egyik_alak_sem
+׳ממ ׳ז לבושה	H4865	3	mindket_alak
+׳מנ וערעתה	H5271	2	mindket_alak
 ׳מנ לבושו	H3830	2	mindket_alak
 ׳מנ שרשיה	H5342	2	mindket_alak
+׳מס לכוכבים	H4557	3	mindket_alak
+׳מע הלז	H5676	7	mindket_alak
+׳מע וממשפט	H6115	2	mindket_alak
+׳מע ליררן	H3383	2	mindket_alak
+׳מע לנהריכוש	H5676	3	mindket_alak
+׳מצ מלכותא	H6655	2	mindket_alak
+׳מק (ה)ארץ	H7097	4	mindket_alak
+׳מק אחיו	H7097	6	mindket_alak
 ׳מק גוי	H7130	9	mindket_alak
+׳מק השמים	H7097	4	mindket_alak
 ׳מק וערק ׳(ת)ארץ הארץ	H7097	4	egyik_alak_sem
 ׳מק וערקצהו גבולמצרים	H7097	4	egyik_alak_sem
 ׳מק חוקך	H7130	10	egyik_alak_sem
+׳מק עמיה	H7130	9	mindket_alak
+׳מק תימן	H7097	4	mindket_alak
 ׳מק ׳בק	H7130	8	egyik_alak_sem
 ׳מר אם	H7356	3	mindket_alak
 ׳מר גר	H7337	9	mindket_alak
+׳מר שיחי	H7230	4	mindket_alak
+׳מר ׳הק	H6921	5	egyik_alak_sem
 ׳מש ואשב	H8074	17	mindket_alak
+׳מש לראות	H8213	10	mindket_alak
 ׳מש רצון לבלחי	H7646	23	egyik_alak_sem
 ׳מש תחתיה	H8482	2	mindket_alak
 ׳משפ האררי	H0716	2	mindket_alak
@@ -5329,6 +5571,7 @@ kulcs	strong	sorszam	oszt
 ׳מת פ ׳יר	H8478	29	mindket_alak
 ׳מתח מחנך בקרב	H1980	55	egyik_alak_sem
 ׳נ אל בכירון	H5186	4	egyik_alak_sem
+׳נ אל ירו	H5186	4	mindket_alak
 ׳נ אלה בו	H4984	6	mindket_alak
 ׳נ אמרי למלך בשבית ובנתיו מליטים בניו	H5414	25	egyik_alak_sem
 ׳נ ארם בני	H5061	4	mindket_alak
@@ -5349,10 +5592,16 @@ kulcs	strong	sorszam	oszt
 ׳נ עליפיך בריתי	H4984	7	egyik_alak_sem
 ׳נ פ בראש ׳ררך	H5414	35	egyik_alak_sem
 ׳נ שוא שמע	H4984	7	egyik_alak_sem
+׳נח גרוני	H2787	10	mindket_alak
 ׳נח לצרקה לו	H2803	17	egyik_alak_sem
+׳נח שממות	H2782	7	mindket_alak
+׳נל עלהבמה	H3811	4	mindket_alak
+׳נס אחור	H5253	8	mindket_alak
+׳נש יחר	H8199	16	mindket_alak
 ׳נתתהנ להתנוסס	H5251	3	egyik_alak_sem
 ׳ס וגו למלכי הימים ׳רברי	H5612	12	egyik_alak_sem
 ׳ס עליכם יהי	H5643	7	egyik_alak_sem
+׳ס ׳מ ׳יש ויהורה	H5612	12	mindket_alak
 ׳ע במחליים אתו	H5800	9	egyik_alak_sem
 ׳ע בשפה נמצא לא	H5766	5	egyik_alak_sem
 ׳ע גזל (ו)גזל עשק	H6231	4	egyik_alak_sem
@@ -5371,6 +5620,7 @@ kulcs	strong	sorszam	oszt
 ׳ע ׳מע ׳ליר מערבה	H5676	6	egyik_alak_sem
 ׳עאק ׳הא	H7097	4	egyik_alak_sem
 ׳עלכ ישב המלכים	H3678	7	egyik_alak_sem
+׳עלמ עמרים	H4931	7	mindket_alak
 ׳ערמ גרלה חררה	H3966	6	egyik_alak_sem
 ׳ערע ׳וגו	H6106	12	egyik_alak_sem
 ׳ערע ׳מע	H6153	3	egyik_alak_sem
@@ -5396,6 +5646,7 @@ kulcs	strong	sorszam	oszt
 ׳ר ושני שפתי	H1680	3	egyik_alak_sem
 ׳ר לב אל	H1696	11	mindket_alak
 ׳ר נשתוה׃ מרונים ואשת סגריר ביום טורר	H1812	2	egyik_alak_sem
+׳ר על גר	H1697	21	mindket_alak
 ׳ר ר פרשים ׳צמר ר ׳חמור גמל	H7393	6	egyik_alak_sem
 ׳ר ׳י מנו במרבר	H1870	3	egyik_alak_sem
 ׳ר ׳נ נפש להכות	H1818	8	egyik_alak_sem
@@ -5414,6 +5665,7 @@ kulcs	strong	sorszam	oszt
 ׳ש יעקב אהלי	H7622	8	egyik_alak_sem
 ׳ש ירך תחת יר	H7760	9	egyik_alak_sem
 ׳ש ל יהיה לא	H8300	3	egyik_alak_sem
+׳ש לב על	H7760	7	mindket_alak
 ׳ש מעיר והאביר	H8300	3	egyik_alak_sem
 ׳ש עברי בני	H8010	2	egyik_alak_sem
 ׳ש עלהארץ ארם	H7760	7	egyik_alak_sem
@@ -5433,6 +5685,7 @@ kulcs	strong	sorszam	oszt
 ׳ת נעוריכת כנשר	H2318	8	egyik_alak_sem
 ׳ת על נפלח	H8639	2	egyik_alak_sem
 ׳ת ׳אלת קורא	H8415	5	mindket_alak
+׳תל הרים	H3857	4	mindket_alak
 ׳תע למה	H5956	9	mindket_alak
 ׳תע נרף העלה	H6206	4	egyik_alak_sem
 ׳תש מאה	H7604	10	mindket_alak
