@@ -582,6 +582,27 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **mérce/számláló:** a `--pr <n>` a PR merge-commitjából számolja az alapot (`<merge>^1`), és a HEAD helyett a merge-commitot méri. A nem követett fájlokat figyelmen kívül hagyja. A teszt a beolvadt PR-ra KÉSZ-t, a nem írható fájlt érintő PR-ra NEM-et ad.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este), a KI16.3 kész-jelölése.
+- **kiegészítés (2026-12-21, éjjel):** a `kesz` a munkafa-változást is számolja, így a beolvasztás utáni táblapótlás (`irhato`) maga is „írhatón kívül” NEM-et ad; kézi kerülő: `git update-index --skip-worktree adat/terv_taskok.tsv` a leválasztott worktree-ben.
+
+## az) A `hibaokok.tsv` `lanc_pont` értékkészletében nincs forrásréteg-érték
+- **ok-azonosító:** PROZA-TENY.
+- **mi a hiba:** a SEMA 2.88 értékkészlete (`nyers` · `konverzio` · `tabla` · `generator`) a forrásprózában álló hibát nem tudja jelölni; a PROZA-TENY sora ezért `generator`, a `leiras` végén megjegyzéssel.
+- **mért kiterjedés:** 1 ok-sor.
+- **érinti-e a küszöbös lapokat:** nem (belső tábla).
+- **gyökérok helye:** `adat/SEMA.md` 2.88; az E49 értékkészlet-ellenőrzése.
+- **mérce/számláló:** új `forras` érték; a PROZA-TENY sora átírva; az E49 teszt.
+- **döntés-hivatkozás:** a kapitány, 2026-12-21 (a felhatalmazással): „maradhat generator … a séma bővítése KU-tétel, kiadás utánra”.
+- **forrás:** a KI16.5 mérő-gazda kérdése (#1360).
+
+## ba) Az E56 kapunak nincs kijárata hibás alap-táblánál
+- **ok-azonosító:** nincs (kapu).
+- **mi a hiba:** hibás alap-tábla vagy hibás `kesz` esetén a javító PR is ugyanahhoz az alaphoz mérődik (`eszkozok/lap_hibaszam.py`, a #1359 Opus-körének E7-e).
+- **mért kiterjedés:** ma 0 eset (az alap-tábla hibátlan).
+- **érinti-e a küszöbös lapokat:** nem közvetlenül.
+- **gyökérok helye:** `eszkozok/lap_hibaszam.py`, a `--kapu` alap-ellenőrzése.
+- **mérce/számláló:** ha az alap hibás, a PR táblája legyen hibátlan, F3 csak az új hibára; teszt hibás alappal.
+- **döntés-hivatkozás:** a kapitány, 2026-12-21 (a felhatalmazással): E7 → KU6, kiadás utánra.
+- **forrás:** a #1359 független ellenőrzése (`naplok/F241_KI16_jelentes.md`).
 
 ## Teljességi összevetés (2026-12-14)
 
