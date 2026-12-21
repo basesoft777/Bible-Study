@@ -109,6 +109,11 @@ class KapitanyOlvasas(unittest.TestCase):
     def test_nem_szoveges_valasz(self):
         self.assertIsNotNone(ko.feldolgoz(be('Bash', 'Kapitány · x', tool_response={'stdout': 'x' * 33000})))
 
+    def test_bash_csak_a_latott_kimenet_szamit(self):
+        # egysoros stdout, nagy egyéb mező: nem jelez (2026-12-21, 40052 karakteres téves jelzés)
+        self.assertIsNone(ko.feldolgoz(be('Bash', 'Kapitány · x', tool_response={'stdout': 'c2af8807e Merge', 'stderr': '', 'egyeb': 'y' * 40000})))
+        self.assertIsNotNone(ko.feldolgoz(be('Bash', 'Kapitány · x', tool_response={'stdout': 'x' * 20000, 'stderr': 'z' * 13000})))
+
     def test_alagens_nem_jelez(self):
         self.assertIsNone(ko.feldolgoz(be('Read', 'Orkesztrátor · x', tool_response='x' * 40000, agent_id='ag1')))
 
