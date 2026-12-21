@@ -1,6 +1,18 @@
-# F241 — kapitányi átadó, 2026-12-21 10:15 (élő ügyek)
+# F241 — kapitányi átadó, 2026-12-21 15:30 (élő ügyek)
 
-*A szerkesztő szavára („Mindkettő”, 2026-12-21: a kapitány és a MiniMax-gazda cseréje), kb. 295 ezer tokennél. Az előd: `claude-opus-5-5`, effort medium, `local_c39d3b73-790b-49ca-84e3-dbd1bb2b3e50`. Ami azóta változott, azt az élő állapot dönti el: `python eszkozok/terv_futtat.py allapot 241`, `gh pr list --state open --search f241`.*
+*A szerkesztő szavára („adjuk át a kapitány szerepet”, 2026-12-21 15:26), kb. 380 ezer tokennél. A 10:15-ös csere elmaradt (a szerkesztő: „Akkor viszed tovább”; a MiniMax-gazdára: „Ott sincs csere”).
+
+## Frissítés 15:30 — ez az érvényes állapot, a lenti táblák ehhez képest régebbiek
+
+- **Azóta bent:** #1317 (Thayer-fejglossza: 26 változás engedett helyen, a két lapra 0), #1337 (szótári jelek), #1339 (olvasó: „Ki” ≠ Kimhi; a szerkesztő: „mehet”), #1340 (kis csomag: ap, q, r, s, ao, `lap_utak`; m) `expectedFailure` + őr ≤ 946), #1341 (`sablonok/KULSO_FELADAT_SABLON.md` 13. pont: változás-kapu a teljes táblán, szabály előbb a teljes adaton, alapértelmezés + RÉSZLEGES, `CSAPDAK`-szakasz az előszóba; a szerkesztő: „mehet”), #1342 (napló; KU6 ar, as, at, au). Nyitott F241-PR: csak a #1319 (KU11, a KI21 után).
+- **KI15 — a kritikus út:** a **Codex kész** (09:40): `D:\Claude\Bible-Study\ki15-olvasas\ki15\kimenet\CODEX_HAMART-001_atolvasas.md` (39 lelet), `CODEX_ISTENTISZT-001_atolvasas.md` (28 lelet), a lefedettségben 0 „NEM olvasva”; a modellmező „GPT-6”, pontos azonosító nélkül. A **MiniMax-olvasónak nincs kimenete**: nem tudni, a szerkesztő elindította-e (a kérdés nyitva). Beadandó: `/goal budget=1500K`, majd `/goal Teljesítsd a D:\Claude\Bible-Study\ki15-olvasas\ki15\CEL_MINIMAX.md fájlban leírt célt; a kész-feltétel és a kimenet alakja ott áll.` Ha a MiniMax kimenete megvan: összevetés, besorolás, KI16/KU6 (lent, „A kritikus út most”).
+- **KI16:** a KI14 három tétele és az olvasó párja bent; a KI16-gazda a KI15 két lapra szűrt leleteire vár, a jelentését a KI16 zárásakor írja.
+- **MiniMax-gazda: nem cserélt,** ugyanaz a session (`local_c8e330bb-59af-4136-b40f-add1eb9cba64`), kb. 300 ezer fölött, a kontextus-hook szerint legfeljebb 850 ezerig. Nyitott PR-ja nincs. Két munka kész kiírással, piros mércével, változás-kapuval (13. pont): **SECE 56 javítósor** (klón `mm-sece-jav`, `mm_gazda\goal_sece_javitosorok.md`) és **B0-9 146 tételes minta** (klón `mm-b09`, `mm_gazda\goal_b09.md`; a kapitány határa: a kód a KI18 előtt csak 0 lapi változással vagy név szerint listázott hamis-javítással olvadhat be). **Nyitott szerkesztői kérdés:** `/goal` a TUI-ban (a szerkesztő illeszti be), vagy `mcode exec` a gazdán át (a kapitány javaslata, mert mindkettőnek futtatható mércéje van). A szerkesztő a „miért így?” kérdésre a magyarázatot megkapta, döntés még nincs. A `mm_gazda\` mappa: `C:\Users\bases\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_c39d3b73-790b-49ca-84e3-dbd1bb2b3e50\mm_gazda\`.
+- **A szerkesztő kérdései ma és a válasz lényege:** „Miért hibázik ennyit a Minimax?” — a #1317 hibái főleg a mérce (változás-kapu hiánya) és a példákból írt szabály hibái, kisebb részben a MiniMax tesztre optimalizálása (Strong-szintű kivétel); ebből lett a 13. pont. „Nem gátolja … hogy nincs repo hozzáférése?” — van (teljes klónok), a `CLAUDE.md`/`CSAPDAK.md` szabálytudás hiányzik; ezért a 13. pont negyedik bekezdése.
+- **Talált hiba, KU6-ra:** a kapitányi olvasásjelző hook a böngésző-képernyőképet is szövegként méri (54 ezer karakter), téves jelzés; a #1338 csak a Bash-ágat javította.
+- **Az új kapitány indítása:** Remote Control alatt egy session által indított session nem indíthat sessiont; a szerkesztő a desktop appban indítja, a prompt: `side-session-notes\local_c39d3b73-790b-49ca-84e3-dbd1bb2b3e50\uj_kapitany_inditas_2026-12-21.md`.
+
+*Az eredeti, 10:15-ös szöveg:* Az előd: `claude-opus-5-5`, effort medium, `local_c39d3b73-790b-49ca-84e3-dbd1bb2b3e50`. Ami azóta változott, azt az élő állapot dönti el: `python eszkozok/terv_futtat.py allapot 241`, `gh pr list --state open --search f241`.*
 
 ## Munkamód
 
