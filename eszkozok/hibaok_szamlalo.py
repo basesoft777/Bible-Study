@@ -114,14 +114,18 @@ def iras_ts(most=None):
 
 
 def lap_utak():
-    """A négy egyeztetett előnézeti lap útja; hiányos készlet nem mérhető nullának."""
+    """A meglévő egyeztetett előnézeti lapok útja; a hiányzó lap név szerint kimarad, figyelmeztetéssel a
+    stderr-re (F241-KU6-KIS-ÚJ). Ha egyik lap sincs meg, az mérési hiba marad."""
     if LAP_KIMENET is None:
         return None
     utvonalak = [os.path.join(LAP_KIMENET, 'lexikon', azon + '_TUDOMANYOS.md') for azon in CEL_LAPOK]
-    hianyzo = [ut for ut in utvonalak if not os.path.isfile(ut)]
-    if hianyzo:
+    hianyzo = [azon for azon, ut in zip(CEL_LAPOK, utvonalak) if not os.path.isfile(ut)]
+    if hianyzo and len(hianyzo) == len(CEL_LAPOK):
         raise FileNotFoundError('A D20 lap-hatásméréshez hiányzó előnézet: ' + ', '.join(hianyzo))
-    return utvonalak
+    if hianyzo:
+        print('FIGYELMEZTETÉS: a D20 lap-hatásmérésből kimarad (hiányzó előnézet): ' + ', '.join(hianyzo),
+              file=sys.stderr)
+    return [ut for ut in utvonalak if os.path.isfile(ut)]
 
 
 ABBR_RX = re.compile(r'<abbr\b[^>]*>.*?</abbr>', re.S)
@@ -537,23 +541,28 @@ def szamol_sece_homonim_alsor():
     if lap_utak() is None:
         return tabla_db, None, [kozos]
     lap_db, peldak, nincs_lapon = 0, [], 0
+    hianyzo_referencia = []   # F241-KU6-KIS-s: a referencia párja egyik előnézeten sem áll → nem mérhető, nem hiba
     for g, h, e in b81:
         vart = vart_glossza(h, e)
         if not vart:
             raise RuntimeError('A B81 %s|%s → %s glosszasora hiányzik; a lap-hatás nem mérhető.' % (g, h, e))
         latott = lap_par_latott(g, h)
         if not latott:
-            # A referencia öt párja ismerten a négy lapon áll: hiánya mérési hiba. A többi B81-pár a teljes SECE-adatra
-            # szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető, de nem hiba.
+            # A referencia öt párja ismerten a négy lapon áll; ha egyik előnézeten sem áll, a mérés nem áll meg
+            # (F241-KU6-KIS-s): a pár név szerint a példák közé kerül, a lapszám a mért párokra szól. A többi B81-pár
+            # a teljes SECE-adatra szól, a négy lapon jellemzően nem áll (F241-D20, sece_homonim kör): nem mérhető,
+            # de nem hiba.
             if (g, h, e) in SECE_ALSOR_REFERENCIA:
-                raise RuntimeError('A négy előnézet egyikében sem található %s–%s sor; a lap-hatás nem mérhető.' % (g, h))
+                hianyzo_referencia.append('%s|%s: a négy előnézet egyikén sem áll (nem mérhető)' % (g, h))
+                continue
             nincs_lapon += 1
             continue
         for azon, szoveg in latott:
             if szoveg != vart:
                 lap_db += 1
                 peldak.append('%s %s|%s: várt=%s; lapon=%s' % (azon, g, h, vart, szoveg))
-    return tabla_db, lap_db, ['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)] + peldak[:2]
+    return tabla_db, lap_db, (['%s; a négy lapon nem álló B81-pár: %d' % (kozos, nincs_lapon)]
+                             + hianyzo_referencia + peldak[:2])
 
 
 _GLOSSZA_SZO_RX = re.compile(r'[a-z]+')
