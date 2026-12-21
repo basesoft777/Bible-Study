@@ -1,0 +1,36 @@
+# A KI16 mérőjének vizsgalistája (F241 D53): a KI15 KI16-be sorolt leletei a KI14-lapon (sha256 236aec7b…, 6d96c131…) és a NEV-DOMAIN két helye. Forrás: naplok/F241_KI15_besorolas_2026-12-21.md. A mérő minden sort MEGTALÁL.
+ok_id	lap	lelet	sor_ki14	idezet
+KI-ATLAG	HAMART-001	H4	649	A motívum minden helyére átlagosan 36 vizsgált vers jut.
+K-INDOK	HAMART-001	H5	738, 740	a „föld színéről” fordulat itt a szövetségi rendben áll
+THAYER-OCR	HAMART-001	H11	1095	γῆ κατάρας ἐγγύς, Isten közelében
+THAYER-OCR	HAMART-001	H12	1095	szemben εὐλογία szóval: átkozottnak lenni
+EREDET-SZURO	HAMART-001	H14	1265	Thayer megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan.
+F-TART	HAMART-001	H16	1372, 1418	Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: Sof 1:3.
+L11-SORREND	HAMART-001	H17	1394	מִן־הָא ׳עָפָר
+L11-SORREND	HAMART-001	H18	1398	הָא ׳רֶמֶס
+L11-SORREND	HAMART-001	H20	1709	פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח (pelstím szarné beéné rá ászách)
+L12-BETUCSERE	HAMART-001	H22	1718	רע אושׁ
+L11-SORREND	HAMART-001	H23	1724	הָרָע הַלֵּב
+L11-SORREND	HAMART-001	H24	1757	רָעַתרעתכם מפגי
+BDB-VERSHIV	HAMART-001	H27	1813	5Móz 4:28 (+ a cselekedet igéje)
+OSHL-BDB	HAMART-001	H29	2107	A BDB szerint a gyöke: אדם
+LXX-TOCSALAD	HAMART-001	H34	3050	266 versből 252 versben (95%) is ez a szó áll
+LXX-TOCSALAD	HAMART-001	H35	3052	56 versből 26 versben (46%) is ez a szó áll
+PROZA-TENY	HAMART-001	H37	3145	az az 573, illetve 71 vers
+KI-ATLAG	ISTENTISZT-001	I5	376	A motívum minden helyére átlagosan 29 vizsgált vers jut.
+K-INDOK	ISTENTISZT-001	I6	409	a קָרָא (kárá) és a שֵׁם (sém) egy versben áll, de nem egy szerkezetben
+F-TART	ISTENTISZT-001	I10	702, 784	Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:25.
+L12-BETUCSERE	ISTENTISZT-001	I11	709	arámi קְלרא
+L12-BETUCSERE	ISTENTISZT-001	I12	714	וְקָרָזת (vekárázt)
+L11-SORREND	ISTENTISZT-001	I15	769	אַחֵר שֵׁם (achér sém)
+F-TART	ISTENTISZT-001	I16	808, 848	jelentésponthoz nem köthető: 1Kir 18:25
+BDB-VERSHIV	ISTENTISZT-001	I17	817	שִׁמְךָ‎ 1Móz 32:8 (héber számozás: 32:9)
+L12-BETUCSERE	ISTENTISZT-001	I18	831	אַוְּכִּיר
+L11-SORREND	ISTENTISZT-001	I19	831	שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם
+USZ-ONOMA	ISTENTISZT-001	I20	884	a szónak a motívumban nincs újszövetségi párja, ezért egyezés nem várható
+USZ-ONOMA	ISTENTISZT-001	I21	1041	**név** (16)
+PROZA-TENY	ISTENTISZT-001	I22	1086	az Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez sorolja
+LXX-TOKEN	ISTENTISZT-001	I23	1122	קֹרֵֽא (kóré)
+USZ-ONOMA	ISTENTISZT-001	I26	1442, 1444	nincs a fordulat szavát érintő változat
+NEV-DOMAIN	HAMART-001	K1	3184	Logosz-lexikon … logoszlexikon.hu
+NEV-DOMAIN	ISTENTISZT-001	K2	1540	Logosz-lexikon … logoszlexikon.hu
