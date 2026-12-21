@@ -5146,6 +5146,55 @@ SZABALY_LEIRAS['E55'] = ('MiniMax-jelölés kapu (F241-NEGY-KAPU): a MiniMax-fel
                          '`Co-Authored-By: MiniMax-M4` sort hordoz; a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv`) lehet')
 
 
+# ---------------------------------------------------------------------------
+# E56 -- a lapszintű hibaszám kapuja: a KI16 tizennégy oka a kész lapon, gépi méréssel (F241-KI16.4, D53)
+# ---------------------------------------------------------------------------
+# A terv: `naplok/F241_KI16_TERV_2026-12-21.md` 5. pont. A logika az `eszkozok/lap_hibaszam.py`-ban (`ellenoriz`); itt
+# csak a hívás (a `futtat.py` hívja, mint az E49–E55-öt, a CI-ben és a `push_elott`-ban), a változott fájlokkal és a
+# `futtat.py` diffjének alapjával és fejével (tartalék: `origin/main`, `HEAD`); push-eseménynél nem mér. Nem mér, ha a diff sem lapbemenetet, sem mérőt (`eszkozok/ki16_szamlalo/`),
+# sem a kapu fájljait nem érinti; különben a hét bukási feltétel (F1–F7) HIBA. A CI nem generál lapot: a lapon
+# újraszámolást és a sha256-egyezést a CLI (`--kapu --elonezet-gyoker`, `--ki18-kapu --egyezes`) végzi. Séma: SEMA 2.105–2.106.
+
+def _lap_hibaszam_modul():
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.insert(0, eszkozok)
+    import lap_hibaszam
+    return lap_hibaszam
+
+
+def e56_lap_hibaszam(fajlok=None, diff_alap=None, diff_fej=None, esemeny='', root=None):
+    """E56: a lapszintű hibaszám kapuja a változott fájlokra (F241-KI16.4). Push-eseménynél nem értelmezett (a PR-en fut,
+    mint az E49/E51/E55): a main gépi commitja (pl. a számkiosztás `DONTESEK.md`-je) nem mérhető újra."""
+    root = root or ROOT
+    if esemeny == 'push':
+        return []
+    if not os.path.isfile(os.path.join(root, 'eszkozok', 'lap_hibaszam.py')):
+        return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
+    LH = _lap_hibaszam_modul()
+    valtozott = [f.replace('\\', '/') for f in (fajlok or [])]
+    # Az alap és a fej a `futtat.py` diffjéé (`--diff-alap`, `--diff-fej`); ha nem oldható fel: `origin/main` és `HEAD`.
+    alap = diff_alap if LH.rev(root, diff_alap) else LH.alap_ref(root)
+    fej = diff_fej if LH.rev(root, diff_fej) else 'HEAD'
+    buk, _ = LH.ellenoriz(root, alap=alap, fej=fej, valtozott=valtozott, kotelezo=False)
+    return [Talalat('E56', SZINT['E56'], fajl, sor,
+                    '[%s %s] %s' % (felt, LH.FELTETELEK.get(felt, ''), uzenet)) for felt, fajl, sor, uzenet in buk]
+
+
+SZINT['E56'] = 'HIBA'
+FAJLSZINTU_SZABALYOK.add('E56')
+SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (tág: `eszkozok/lapgen/`, a lapkód és '
+                         'importjai, `motivumok/`, `konkordancia/`, az `adat/lapgen_bemenetek.tsv` aktív útjai, a lapkód említette '
+                         '`adat/` fájl), mérőt (`eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai) vagy a kapu fájljait '
+                         '(a két tábla, `adat/hibaokok.tsv`, `lapmeres/`) érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő '
+                         'változott, vagy nincs mérés, pedig lap változhatott (a KI16.5 előtt: „a KI16.5 alapmérés hiányzik”; '
+                         'kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma '
+                         'nőtt a `futtat.py` diff-alapjához képest; F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
+                         'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
+                         'szerkesztői idézete nincs; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
+                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106)')
+
+
 if __name__ == '__main__':
     import argparse
     _ap = argparse.ArgumentParser(description='A kapuk szabálylistája (adat/SEMA.md 3.11), F184 D3.')

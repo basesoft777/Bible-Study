@@ -654,3 +654,5 @@ jobs:
         run: python eszkozok/teszt_folt_szamlalo.py
       - name: F241 SECE-betucsere szukites teszt
         run: python eszkozok/teszt_ki_sece_betucsere.py
+      - name: F241-KI16.4 lap-hibaszam kapu (E56) teszt
+        run: python eszkozok/teszt_lap_hibaszam.py

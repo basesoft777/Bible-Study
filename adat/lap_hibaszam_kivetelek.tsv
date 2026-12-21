@@ -1,0 +1,2 @@
+# A lapszintű hibaszám kapujának (E56) kivételei: a kiadandó lapon a kész ok találata döntéssel marad. Kézi tábla, csak döntéssel (DT-szám vagy a szerkesztő idézett mondata). Séma: adat/SEMA.md 2.106.
+ok_id	lap	db	dontes	szerkeszto_idezet	indok	proveniencia
