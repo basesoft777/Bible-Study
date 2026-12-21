@@ -20,7 +20,8 @@ igehely, versresz vagy ezek listája), és a szó szerinti szöveg legfeljebb AD
 (kevés helyőrzővel, sok szó szerinti szöveggel) továbbra is bevezető. Kivétel mindkét ágra: a
 kettősponttal záruló (felvezető) sablonmondat bevezető marad akkor is, ha azonosító-helyőrzője van
 (pl. a `s4.p7.tabla_cim.*` táblázatcím: „**G1311 — …** · … megfelelői (7):”), mert utána a táblázatot
-hozza; a sablontáblában egyetlen valódi adatsor-sablon sem zárul kettősponttal (méréssel igazolva).
+hozza; a sablontáblában a kettősponttal záruló, egyébként adatsornak minősülő sablon csak a négy táblázatcím
+(`s4.p7.tabla_cim.*`), más adatsor-sablon nem zárul kettősponttal (méréssel igazolva, F241-KI16-U1).
 A fenti elv szerint tehát: ha utána nem áll
 tartalom, a szakasz HIBA. Az elv a sablon alakját vizsgálja, nem szakaszok nevét.
 
