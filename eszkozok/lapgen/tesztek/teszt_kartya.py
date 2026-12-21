@@ -895,6 +895,11 @@ class BdbJelekFeloldasa(unittest.TestCase):
                          a('Aq') + ' ' + a('Symm') + '. és ' + a('Co') + ', vö. ' + a('Sm') + '.; ᵑ7 ' + a('Syr') + '.; '
                          + a('Hpt') + '., ' + a('Gr'))
         self.assertEqual(self._lap('a sistrum (Gr. σεῖστρον)'), 'a sistrum (Gr. σεῖστρον)')
+        # a „Th.” folyóirat- és névrész, a „Syr.” mű- és nyelvtancím, ha nem szövegtanú-jel előzi meg (F241-KI16-J1)
+        for szoveg in ('ZWiss. Th. xxx (1887)', 'für Th. Nöldeke (1906', 'Cast Lex. Syr.), vagy', 'Syr. Gr. § 280 M'):
+            with self.subTest(szoveg=szoveg):
+                self.assertNotIn('title="O. Thenius', self._lap(szoveg))
+                self.assertNotIn('title="szír', self._lap(szoveg))
 
     def test_a_magyar_ki_kerdoszo_nem_kimhi(self):
         """E2: a „Ki” kérdőszó a magyar szövegben („Ki a dicsőség királya?”), nem D. Kimhi."""
