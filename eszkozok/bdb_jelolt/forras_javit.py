@@ -83,6 +83,12 @@ def norm(szo):
     return s.replace('ֺ', 'ֹ')
 
 
+def csak_pontozas(szo):
+    """A szó mássalhangzó-váza (minden nikkud és kantilláció nélkül, a sín/sín pontja is ki): két alak ezen egyezik, ha
+    csak pontozásban tér el (a KEZI_JELOLT_HEBER_SORREND kézi alakjának ellenőrzése)."""
+    return ''.join(c for c in unicodedata.normalize('NFD', szo) if not ('\u0591' <= c <= '\u05c7'))
+
+
 def mem_dagesh_helyek(nfd):
     """A dagesses mem-ek indexei (a mem betű pozíciója) az NFD alakban."""
     helyek = []
@@ -337,8 +343,8 @@ KEZI_JELOLT_HEBER_SORREND = [
      'kézi döntés: a TAHOT Zsolt 118:12 versében a javított szórend áll (TAHOT_kivonat.tsv אש :301308, קוצים :301309), a BDB.lexicon (BDB7382) is ebben a sorrendben'),
     ('H7451', '5', 'פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח', 'עָשָׂח רָ֔ע בְּעֵינֵי סַרְנֵי פְלשְׁתִּים',
      'kézi döntés: a TAHOT 1Sám 29:7 versében a javított szórend áll (TAHOT_kivonat.tsv תעשה :170316, רע :170317, עיני :170319, סרני :170320, פלשתים :170321), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
-    ('H7451', '14', 'רע אושׁ', 'אושׁ רע',
-     'kézi döntés: a TAHOT 1Sám 30:22 versében a javított szórend áll (TAHOT_kivonat.tsv איש :170993, רע :170994), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '14', 'רע אושׁ', 'אושׁ רָע',
+     'kézi döntés: a TAHOT 1Sám 30:22 versében a javított szórend áll (TAHOT_kivonat.tsv איש :170993, רע :170994), a BDB.lexicon (BDB8032) is ebben a sorrendben; a רָע pontozása a TAHOT :170994 szerint (H22: csak ezen a helyen, a H7451 többi pontozatlan רע-je nem változik)'),
     ('H7451', '15', 'הָרָע הַלֵּב', 'הַלֵּב הָרָע',
      'kézi döntés: a TAHOT Jer 3:17 versében a javított szórend áll (TAHOT_kivonat.tsv לב :348464, רע :348467), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
     ('H7451', '16', 'הרע (כ)דבר עשׂה', 'עשׂה (כ)דבר הרע',
@@ -474,10 +480,22 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
                     continue
                 kj = kezi_jelolt.get((r['strong'], r['sorszam'], unicodedata.normalize('NFC', js)))
                 if kj is not None:
-                    if kj[0] != uj:
+                    # a kézi alak a szabály javaslatától csak pontozásban térhet el (H22, a kapitány döntése, 2026-12-21:
+                    # egyhelyes pontozás a futamon, tokencsere nélkül, TAHOT-tanúval az indokban)
+                    if kj[0] != uj and csak_pontozas(kj[0]) != csak_pontozas(uj):
                         raise SystemExit('HIBA: a kézi jelolt_marad-javítás (%s %s) javaslata már nem ez' % (r['strong'], r['sorszam']))
                     stat['heber_sorrend_kezi_jelolt'] += 1
-                    ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, uj, 'javitva', kj[1],
+                    # szavanként: a javaslat szava, kivéve ahol a kézi alak (csak pontozásban) eltér; így a forrás
+                    # betűalakja (pl. a sín előre komponált jele) megmarad
+                    if unicodedata.normalize('NFC', kj[0]) == unicodedata.normalize('NFC', uj):
+                        jav_kezi = uj
+                    else:
+                        uj_sz, kj_sz = uj.split(' '), kj[0].split(' ')
+                        if len(uj_sz) != len(kj_sz):
+                            raise SystemExit('HIBA: a kézi jelolt_marad-javítás (%s %s) szószáma eltér' % (r['strong'], r['sorszam']))
+                        jav_kezi = ' '.join(a if unicodedata.normalize('NFC', a) == unicodedata.normalize('NFC', b)
+                                            else unicodedata.normalize('NFD', b) for a, b in zip(uj_sz, kj_sz))
+                    ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, jav_kezi, 'javitva', kj[1],
                                'manual'])
                     continue
                 allapot, jav = 'jelolt_marad', ''

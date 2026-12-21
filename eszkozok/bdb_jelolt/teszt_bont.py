@@ -298,7 +298,12 @@ class Javitas(unittest.TestCase):
                 self.assertNotRegex(s['forras_alak'], r'[,;.:0-9A-Za-z]')
                 if s['proveniencia'] != 'manual':
                     self.assertIn('TAHOT', s['indok'])
-                self.assertEqual(sorted(s['forras_alak'].replace(' ', '')), sorted(s['javitott_alak'].replace(' ', '')))
+                if s['proveniencia'] == 'manual':
+                    # a kézi sor a szavak sorrendjén túl csak pontozást pótolhat (F241-KI16.7 H22, DT-F241ksh)
+                    vaz = lambda x: sorted(c for c in x.replace(' ', '') if not ('\u0591' <= c <= '\u05c7'))
+                    self.assertEqual(vaz(s['forras_alak']), vaz(s['javitott_alak']))
+                else:
+                    self.assertEqual(sorted(s['forras_alak'].replace(' ', '')), sorted(s['javitott_alak'].replace(' ', '')))
         self.assertTrue(szoveg)
 
     def test_heber_sorrend_h7121(self):
