@@ -17,7 +17,11 @@ adatmondat, pl. az 1.1 „A keresés tárgya” szószám-bekezdése, a Strong-s
 jelentés-sorok), vagy (b) azonosító-típusú helyőrző áll (a `parameterek` oszlopban strong,
 igehely, versresz vagy ezek listája), és a szó szerinti szöveg legfeljebb ADAT_ROVID (60) betű
 (rövid adatsor, pl. „{elem} *(… {vers})*”). A hosszú magyarázó, a táblázatot bevezető mondat
-(kevés helyőrzővel, sok szó szerinti szöveggel) továbbra is bevezető: ha utána nem áll
+(kevés helyőrzővel, sok szó szerinti szöveggel) továbbra is bevezető. Kivétel mindkét ágra: a
+kettősponttal záruló (felvezető) sablonmondat bevezető marad akkor is, ha azonosító-helyőrzője van
+(pl. a `s4.p7.tabla_cim.*` táblázatcím: „**G1311 — …** · … megfelelői (7):”), mert utána a táblázatot
+hozza; a sablontáblában egyetlen valódi adatsor-sablon sem zárul kettősponttal (méréssel igazolva).
+A fenti elv szerint tehát: ha utána nem áll
 tartalom, a szakasz HIBA. Az elv a sablon alakját vizsgálja, nem szakaszok nevét.
 
 A sablonmondat felismerése a lapgen_sablonok.tsv mondataiból készül, a {…} helyőrzők helyén
@@ -130,6 +134,8 @@ def sablonok(root):
         param = r[i_p].strip() if 0 <= i_p < len(r) else ''
         adat = (helyorzok > 0 and helyorzok >= betu * ADAT_SURUSEG) or \
             (bool(AZONOSITO_TIPUS_RX.search(param)) and betu <= ADAT_ROVID)
+        if re.sub(r'[\s*_]+$', '', mondat).endswith(':'):
+            adat = False   # felvezető mondat: a kettőspont utáni táblázatot vezeti be
         szoveg_ures = HELYORZO_RX.sub(' ', mondat).lower()
         nincs_adat = bool(NINCS_KULCS_RX.search(kulcs)) or \
             any(sz in szoveg_ures for sz in NINCS_SZAVAK)

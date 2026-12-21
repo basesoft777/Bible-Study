@@ -56,6 +56,14 @@ VALOS_SABLONOK = (
     'szo:lathato, strong:strong, n:szam, reszek:lista(lathato)\n'
     's4.p9.sor.nincs.gorog\t**{szo}** · {strong} · a motívumnak nincs újszövetségi helye ezzel a szóval.\t'
     'szo:lathato, strong:strong\n'
+    's4.p7.tabla_cim.gorog\t**{strong} — {szo}** · A Strong-féle bővített szólista héber megfelelői ({n}):\t'
+    'strong:strong, szo:lathato, n:szam\n'
+    's4.p7.tabla_cim.heber\t**{strong} — {szo}** · A Strong-féle bővített szólista görög megfelelői ({n}):\t'
+    'strong:strong, szo:lathato, n:szam\n'
+    's4.p7.tabla_cim.gorog.csak_strong\t**{strong}** · A Strong-féle bővített szólista héber megfelelői ({n}):\t'
+    'strong:strong, n:szam\n'
+    's4.p7.tabla_cim.heber.csak_strong\t**{strong}** · A Strong-féle bővített szólista görög megfelelői ({n}):\t'
+    'strong:strong, n:szam\n'
     'e2.ubs.mt\t{elem} *(a héber szöveg versszámozása szerint: {vers})*\telem:lathato, vers:igehely\n'
 )
 
@@ -211,6 +219,17 @@ class UresSzakaszTeszt(unittest.TestCase):
                'Gen 3:16 *(a héber szöveg versszámozása szerint: Gen 3:17)*\n\n## 3. Következő\n')
         uresek, _jelzett = self.ellenoriz(lap)
         self.assertNotIn('2. Szótári háttér', uresek)
+
+    def test_tabla_cim_felvezeto_tabla_nelkul_hiba_tablaval_rendben(self):
+        # a kettősponttal záruló táblázatcím felvezető (bevezető), nem adatsor, mind a négy sablonra
+        for cim in ('**G1311 — διαφθείρω (diaftheiró)** · A Strong-féle bővített szólista héber megfelelői (7):',
+                    '**H0056 — אָבַל (ával)** · A Strong-féle bővített szólista görög megfelelői (2):',
+                    '**G1311** · A Strong-féle bővített szólista héber megfelelői (7):',
+                    '**H0056** · A Strong-féle bővített szólista görög megfelelői (2):'):
+            ures = '# 📖 TESZT\n\n#### 4.7. Szólista\n\n%s\n\n#### 4.8. Más\n' % cim
+            teli = '# 📖 TESZT\n\n#### 4.7. Szólista\n\n%s\n\n| a | b |\n|---|---|\n| x | y |\n\n#### 4.8. Más\n' % cim
+            self.assertIn('4.7. Szólista', self.ellenoriz(ures)[0], cim)
+            self.assertNotIn('4.7. Szólista', self.ellenoriz(teli)[0], cim)
 
     # --- kontrollok: a valóban üres szakasz és a kimondott hiány változatlan
     def test_kontroll_valoban_ures_4_7_tovabbra_hiba(self):
