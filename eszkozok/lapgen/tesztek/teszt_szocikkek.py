@@ -405,7 +405,7 @@ class NyelviHatterGorog(unittest.TestCase):
             sorok = [sor.szoveg for sor in eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]]
             gorog = next(i for i, s in enumerate(sorok) if s.startswith(('### Görög szavak', '### Görög szó')))
             # a pont száma a lapon álló pontok szerint folytonos (Z13 O70): a címet a neve azonosítja
-            cimek = [i for i, s in enumerate(sorok) if re.match(r'#### 4\.\d+\. Nyelvi háttér$', s)]
+            cimek = [i for i, s in enumerate(sorok) if re.match(r'#### 4\.[GH]\d+\. Nyelvi háttér$', s)]
             self.assertTrue(cimek, azonosito)
             eleje = next(i for i in cimek if i > gorog)
             pont = sorok[eleje:next(i for i in range(eleje + 1, len(sorok)) if sorok[i].startswith('#### '))]
@@ -633,6 +633,64 @@ class AlsorHibak(unittest.TestCase):
         jelentes = f.jelentes_alsor(Strong('H2254'), 'H2254B')
         self.assertEqual(szoveg(jelentes.magyar), 'elpusztítani')
         self.assertEqual(f.allapot.tetelek(), ())
+
+
+class PontSzamozas(unittest.TestCase):
+    """F241-KI16: a 4. szakasz pontjainak száma nyelvi betűjellel (4.G1…, 4.H1…, 4.K1…); a lapon nincs két azonos
+    pontszám (a görög, a héber és a közös blokk számozása nem folytatja egymást)."""
+
+    @staticmethod
+    def _modell(nyelvek, kozos_pontok):
+        import types
+        return types.SimpleNamespace(
+            nyelvek=tuple(types.SimpleNamespace(nyelv=sz.Nyelv(n), pontok=p) for n, p in nyelvek),
+            kozos_pontok=kozos_pontok)
+
+    @staticmethod
+    def _cimek(modell):
+        import types
+        from lapgen.megjelenites.md.iro import MEGJEGYZES, Lapiro
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+        keret = types.SimpleNamespace(ny=ny, pontok=sz.pont_szamozas(modell))
+        iro = Lapiro()
+        for resz in modell.nyelvek:
+            for pont in resz.pontok:
+                md_szocikkek._pont_cim(iro, ny, 4, keret, resz.nyelv.value, pont)
+        for pont in modell.kozos_pontok:
+            md_szocikkek._pont_cim(iro, ny, 4, keret, sz.KOZOS, pont)
+        sorok = [''.join(s.szoveg[k:v] for k, v, f in s.tartomanyok if f != MEGJEGYZES) for s in iro.kesz()]
+        return [s for s in sorok if s.startswith('#### ')]
+
+    def _jelek(self, modell):
+        return [re.match(r'#### (4\.[GHK]\d+)\. ', c).group(1) for c in self._cimek(modell)]
+
+    def test_ket_nyelvi_blokk_es_kozos_blokk(self):
+        modell = self._modell((('gorog', (1, 2, 3, 4, 6, 7, 8)), ('heber', (1, 2, 3, 4, 6, 7, 8, 9))), (12, 13, 14))
+        jelek = self._jelek(modell)
+        self.assertEqual(jelek, ['4.G%d' % i for i in range(1, 8)] + ['4.H%d' % i for i in range(1, 9)]
+                         + ['4.K%d' % i for i in range(1, 4)])
+        self.assertEqual(len(set(jelek)), len(jelek))   # nincs két azonos pontszám
+
+    def test_egynyelvu_lapon_is_betujeles(self):
+        self.assertEqual(self._jelek(self._modell((('heber', (1, 2, 3)),), (13,))), ['4.H1', '4.H2', '4.H3', '4.K1'])
+        self.assertEqual(self._jelek(self._modell((('gorog', (1, 2)),), ())), ['4.G1', '4.G2'])
+
+    def test_a_szam_egesz_is_marad_es_betujeles(self):
+        szamok = sz.pont_szamozas(self._modell((('gorog', (1, 2, 6)), ('heber', (1, 2, 6))), (13,)))
+        self.assertLess(szamok[('heber', 1)], szamok[('heber', 6)])   # rendezhető (min/max a nyelvi tartományhoz)
+        self.assertEqual(int(szamok[('gorog', 6)]), 3)
+        self.assertEqual([szamok[k].jel for k in (('gorog', 6), ('heber', 6), ('kozos', 13))], ['G3', 'H3', 'K1'])
+
+    def test_pontjel_masolhato_es_betut_is_egyeztet(self):
+        import copy
+        import pickle
+        from lapgen.szoveg import Pontjel
+        g1 = Pontjel(1, 'G')
+        for masolat in (copy.copy(g1), copy.deepcopy(g1), pickle.loads(pickle.dumps(g1))):
+            self.assertEqual(masolat, g1)
+            self.assertEqual(masolat.jel, 'G1')
+        self.assertNotEqual(g1, Pontjel(1, 'H'))
+        self.assertEqual(g1, 1)   # sima egésszel az egész-egyenlőség marad
 
 
 if __name__ == '__main__':

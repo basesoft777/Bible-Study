@@ -270,7 +270,8 @@ def szamol_helyszam(ctx):
         in410 = False
         for i, s in enumerate(sorok, 1):
             if s.startswith('#### '):
-                in410 = s.startswith('#### 4.10.')
+                # a „Károli-megfelelők” pont cím szerint (F241-KI16-SZ1: a régi „4.10.” és az új „4.K2.” számozáson is)
+                in410 = bool(re.match(r'#### 4\.[GHK]?\d+\. Károli-megfelelők', s))
             if not in410:
                 continue
             for m in re.finditer(r'(?:^|\s)(?:az?) (\S+ \([^)]+\)(?: \+ \S+(?: \([^)]+\))?)*) (\d+) helyéből', s):

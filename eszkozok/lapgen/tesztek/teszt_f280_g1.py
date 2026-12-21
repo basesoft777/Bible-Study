@@ -219,7 +219,7 @@ class KaroliPontok(unittest.TestCase):
         t = self._bevezeto(self._m14(15, 2))
         self.assertIn('Ilyen kulcsszava a motívum 15 szava közül 2 szónak van: ', t)
         self.assertIn('A többi szónál nincs ilyen szótári alak (vagy a szó kevesebb mint 3 helyen áll), ezért azoknál a '
-                      'rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik a 4.10-ban állnak.', t)
+                      'rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik a 4.10. pontban állnak.', t)
         self.assertNotIn('-nak', t)
 
     def test_egy_szonak_van_a_tobbi_kozul(self):

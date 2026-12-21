@@ -144,7 +144,8 @@ def megjelenit_tartalom(iro, m, keret, forrasok):
 
 def _szotari_pontok(keret):
     """A 4. szakasz pontrendszerének magyarázata számok nélkül: a szavankénti és a motívum egészére vonatkozó pontok
-    neve. A lapon csak a tartalommal bíró pont áll, a számozás ehhez igazodik (Z13 O70, D55 10.)."""
+    neve. A lapon csak a tartalommal bíró pont áll, a számozás ehhez igazodik (Z13 O70, D55 10.). A pontszám betűjelét
+    (G görög, H héber, K közös; F241-KI16-SZ1) a sablon mondata a szakaszszám nélkül magyarázza."""
     ny = keret.ny
     lathato = [n for n in range(konfig.PONT_ALAPJELENTES, konfig.PONT_PARHUZAM + 1) if n not in TARTALOM_NELKULI]
     nev = lambda n: ny.nev('szotari_pont_mondatkozi', str(n))   # noqa: E731
