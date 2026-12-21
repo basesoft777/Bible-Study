@@ -473,6 +473,19 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **érinti-e a küszöbös lapokat:** nem (a kapu viselkedése).
 - **döntés-hivatkozás:** DT1226 (a kapitány, F241 D41, 2026-12-20).
 - **forrás:** KI13 (`claude/f241-ki13`); felvétel: a kiadás-gazda, 2026-12-20.
+- **kiegészítés (2026-12-20, számláló-szűkítés, `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`):** a `SECE-HEBER-BETUCSERE` elfogadása lezárva (szűkítés után 0,94, n=38; a kieső valódiak: aq)). A `BDB-GLOSSZA-ELSO-ALANY` szűkítése nem készült el: a formai szabály a holdouton 0,67 (n=3), a megkülönböztetés ítélet; a kapitány döntése (2026-12-20): az elfogadás (0,39, lejárat `241/KU6`) marad, a KU6-on ítéletes (nem formai) útként újragondolandó. A `BDB-HIVATKOZAS-STRONG-NINCS` és a `pontcim` változatlan.
+
+## aq) SECE: a számláló-szűkítésen kívül eső valódi betűcserék
+- **ok-azonosító:** `SECE-HEBER-BETUCSERE` (adathiba a nyers forrásban, `konkordancia/SECE_G_teljes.tsv` `Hebrew:` mező).
+- **mi a hiba:** a SECE héber megfelelője egy betűben elírt. A számláló a szűkítés óta (BETUPAR, a kapitány döntése, 2026-12-20) csak a javítótáblában legalább ötször javított párokat (ע/א, ב/ו, ט/ת, ס/ש) számolja. Ezeket a számláló ma nem látja: többségük más betűpárral íródott; a G3182 helyes alakja (רוה, ב/ו) engedett pár, de G3182-vel címkézett רוה Macula-token nincs. Nem tűnhetnek el: javításra várnak.
+- **mért kiterjedés:** 22 tétel (eredetileg 23; a G3568 עָטָה ~ עתה a #1330 1. javítóköre, 2026-12-21 óta a számlálóban hibaként áll, ezért innen kikerült) a 171 név szerint nyitott tétel teljes Sonnet-ítéletéből (`naplok/F241_SZAMLALO_SZUKITES_SECE_171_itelet.tsv`, VALÓDI, a párszabályon kívül): G0402 עָלַע ~ עלה; G0444 אֵיד ~ אחד; G1157 רֹאשׁ ~ רוש; G1529 זִיו ~ זיז; G1614 חָיָה ~ היה; G1994 חָשַׁב ~ ישב; G2064 יָאַשׁ ~ יאל; G2064 עָוָה ~ הוה; G2192 עָמַד ~ עמה; G2347 מְגוּרָה ~ מצורה; G2476 גָּבָהּ ~ גבל; G2478 עָצָב ~ עצם; G2597 נָדַד ~ רדד; G2597 רָדַף ~ רדד; G2799 בָרַךְ ~ בוך; G2992 זֵר ~ הר; G3182 רָבָה ~ ראה; G3708 נָלָה ~ אלה; G3936 שָׁקַל ~ שתל; G4088 מָרָא ~ מרה; G4169 מָן ~ מי; G4531 רָחֵק ~ רחף. Az ellenőr szerint több helyen a helyes alak nem a Macula-lemma (G3182: רוה; G2597: רדה; G3708: גלה): a javított alak tételenként eldöntendő.
+- **érinti-e a küszöbös lapokat:** nem. A HAMART-001 és az ISTENTISZT-001 mai lapján (cc5b71779) SECE-blokk csak a G1311, G2671, G5351, G5356, ill. a G1941 szónál áll; az 56 valódi közül egyik sem (D51-ellenőrzés: 0).
+- **gyökérok helye:** adat: a javítás az `adat/sece_javitas.tsv` sora (B82). A számláló sorrendhibája a #1330 1. javítókörében (2026-12-21) javult: a BETUPAR-ág a következő egybetűs szomszédra lép, így a G3568 a számlálóban áll; a többihez a számlálót nem kell bővíteni.
+- **javítási terv:** tételenként a javított alak a bizonyítékkal, kétkezes bevitellel (mint a 2026-12-19-i 50 javításnál); utána a `sece_betucsere_itelet.tsv` érintett `nem_eldontheto` sora kikerül.
+- **mérce/számláló:** a javítás után az `adat/sece_javitas.tsv` sorai; a számláló e párokra nem mér.
+- **külön kérdés (a kapitány, 2026-12-20):** az S1-kizárás a később álló, engedett párú Macula-szomszédot is nézze-e? 8 jelöltet az ábécében első szomszéd S1-re ejt, pedig van engedett párú szomszédja: G0654 נָתַשׁ (נטש), G0868 פָּתַר (פטר), G1272 פָּאַר (פער), G1808 עוּר (עבר), G2270 שֹׁקֶת (שקט), G2983 קָרָא (קרע), G4531 מוּת (מוט), G5329 פֶּרֶס (פרש); mérés: a #1330 1. ellenőrzése, `D:\Claude\scratch-szuk\sece\szomszed.py`.
+- **döntés-hivatkozás:** a kapitány, 2026-12-20 („a kieső valódi hibák nem tűnnek el … a KU6-listára kerüljenek”).
+- **forrás:** `naplok/F241_SZAMLALO_SZUKITES_jelentes.md`; felvétel: a számláló-szűkítés gazdája, 2026-12-20.
 
 ## Teljességi összevetés (2026-12-14)
 

@@ -457,7 +457,13 @@ jobs:
           # F296: a lapgen statikus (AST-) szerkezeti tesztje (GK-01, GK-02, GK-05, GK-08a/c, GK-12, rétegrend): adat nélkül, kb. 9 mp; a push előtti kapu STATIKUS_TESZTEK-sorával egyezik
           python eszkozok/lapgen/tesztek/teszt_szerkezet.py
           K24=$?
-          if [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # F241-NEGY-KAPU: a gazdaindito prompt hosszkorlatja es a tervsor-kapu (inditas_fugges_or.py)
+          python eszkozok/teszt_inditas_fugges_or.py
+          K25=$?
+          # F241-NEGY-KAPU: uzenet_hossz_or, kapitany_olvasas_figyelo, minimax_iras_or, session_szerep_kozos
+          python eszkozok/teszt_negy_kapu.py
+          K26=$?
+          if [ "$K26" != "0" ] || [ "$K25" != "0" ] || [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
@@ -639,3 +645,5 @@ jobs:
         run: python eszkozok/teszt_hibaok_szamlalo.py
       - name: F241-D20 folt-szamlalo szukitesek teszt
         run: python eszkozok/teszt_folt_szamlalo.py
+      - name: F241 SECE-betucsere szukites teszt
+        run: python eszkozok/teszt_ki_sece_betucsere.py

@@ -1712,7 +1712,7 @@ def ell_bdb_olvasoi(sorok):
         if s.fajta == 'cim':
             t = s.szoveg.strip()
             if re.match(r'^#{1,4}\s', t):
-                in42 = bool(re.match(r'^#{4}\s+4\.2\.', t))
+                in42 = bool(re.match(r'^#{4}\s+4\.[GH]?2\.', t))
                 kartya = False
             elif in42 and re.match(r'^#{5}\s', t):
                 # F187: a görög (Thayer) kártya olvasói rétegét ugyanez a kapu védi

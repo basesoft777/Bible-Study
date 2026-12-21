@@ -94,7 +94,7 @@ class ALapon(unittest.TestCase):
         # N196 (b), szerkesztői döntés (2026-11-23): az 1Kir 18:24 a több lemmás társítás részenkénti szűrésével egyező
         self.assertIn('*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.*', sorok)
         # egy hely (Z13 O71): héber LXX-híd mellett a görög 4.6 elmarad; a pont száma a lapon folytonos (O70)
-        self.assertEqual(sum(1 for s in sorok if re.match(r'#### 4\.\d+\. LXX-híd$', s)), 1)
+        self.assertEqual(sum(1 for s in sorok if re.match(r'#### 4\.[GH]\d+\. LXX-híd$', s)), 1)
 
 
 class Gk04(unittest.TestCase):

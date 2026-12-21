@@ -71,7 +71,7 @@
 - **szokincs** — a szókincs-kapu: a lapra kerülő kézi és sablonszöveg két hibája (F241.5b, D11 (1), D12, D15, D17).
   ny: talalatok(), bevezetett(), tagabb_nev()
 - **szoveg** — a lap szövegének típusai (alapszabály: DT823).
-  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
+  ny: SzovegHiba, SablonHiba, MondatHiany, Strong, MotivumId, Horgony, Igehely, Kezi, Forrasszoveg, Belso, Kulcs, Utvonal, Pontjel, Nev, Fajta, Hivas, nyom_gyujtes(), Lathato, proza(), idezet(), nevelo(), SablonSor, sablon(), mondatkezdo(), mondatzaro(), Kiirt, kiiras(), osszetett_horgony(), cim_horgony(), Proveniencia, prov(), prov_fuz(), prov_szoveg()
 - **ujraalapoz** — a B19 lapszintű regresszió újraalapozása (F241-K57; D25: a jóváhagyott lap az ismert állapot).
   ny: tiszta_munkafa(), aktualis_commit(), general(), referencia_sorok(), referencia_szoveg(), engedely_szoveg(), ujraalapoz(), main() · imp: regresszio
 

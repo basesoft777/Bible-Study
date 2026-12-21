@@ -469,6 +469,15 @@ class BdbOlvasoiReteg(unittest.TestCase):
         return '\n'.join(['#### 4.2. Mélységi szócikk', '', '##### H0001 — אָב (áv) · BDB', '', olvasoi] + app +
                          ['', '#### 4.3. Teológiai szócikk', '', 'Semmi.'])
 
+    def test_betujeles_cim_is_a_4_2_pont(self):
+        """F241-KI16-SZ1: az új alakú „#### 4.H2.” (héber) és „#### 4.G2.” (görög) cím is a Mélységi szócikk: a hibás
+        olvasói réteget ugyanúgy jelzi, mint a régi „#### 4.2.”."""
+        regi = self.bdb(lap(tobbi='## 1. Döntési út\n\n' + self.kartya('- 1. apa (J)')))
+        self.assertTrue(regi)
+        for cim in ('4.H2.', '4.G2.'):
+            szoveg = self.kartya('- 1. apa (J)').replace('#### 4.2.', '#### ' + cim, 1).replace('#### 4.3.', '#### ' + cim[:3] + '3.', 1)
+            self.assertEqual(self.bdb(lap(tobbi='## 1. Döntési út\n\n' + szoveg)), regi, cim)
+
     def bdb(self, szoveg):
         return [t for t in meres(szoveg) if t['azonosito'] == 'BDB_OLVASOI']
 

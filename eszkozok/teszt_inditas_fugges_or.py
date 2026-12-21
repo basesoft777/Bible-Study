@@ -97,6 +97,21 @@ class InditasFugges(unittest.TestCase):
         self.assertIsNone(ff.feldolgoz(be(ALAP + jo + 'C — ' + JO)))
         self.assertIsNotNone(ff.feldolgoz(be(ALAP + jo + rossz)))
 
+    def test_hosszkorlat(self):
+        rovid = ALAP + JO + 'Brief: C:/közös/brief.md\n'
+        self.assertIsNone(ff.feldolgoz(be(rovid)))
+        hatar = rovid + 'x' * (ff.PROMPT_MAX - len(rovid))
+        self.assertEqual(len(hatar), ff.PROMPT_MAX)
+        self.assertIsNone(ff.feldolgoz(be(hatar)))
+        u = ff.feldolgoz(be(hatar + 'x'))
+        self.assertIsNotNone(u)
+        self.assertIn('a briefet a közös mappába írd, és az útját add át', u)
+        # a hosszú prompt a Függés-sorral együtt is elutasított; az Orkesztrátor-utód sem kivétel
+        self.assertIsNotNone(ff.feldolgoz(be(rovid + 'x' * 2000, title='Orkesztrátor · indult 2026-12-19 10:00')))
+
+    def test_proposal_id_hosszan_is_at(self):
+        self.assertIsNone(ff.feldolgoz(be(ALAP + 'x' * 3000, proposal_id='task_ab12')))
+
     def test_proposal_id_at(self):
         self.assertIsNone(ff.feldolgoz(be(ALAP, proposal_id='task_ab12')))
 
