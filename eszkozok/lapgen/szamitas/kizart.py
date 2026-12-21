@@ -106,6 +106,7 @@ class KizartSzakasz:
     egyen: int
     csoport: int
     nyitva: int
+    vizsgalt: int                    # az 1.3 „Megvizsgált versek összesen” száma (a vizsgálat modelljéből; KI-ATLAG)
     sorok_szama: int                 # a táblák döntésnapló-sorai összesen
     okok: Tuple[OkSor, ...]
     forrasok: Tuple[Tuple[VizsgaltCsoport, int], ...]
@@ -345,7 +346,8 @@ def szamit(korny):
                 prov('{} = `{}` ({} sor)', jelek[h], h, szamlalo[h]) for h in kozos]))
 
     return KizartSzakasz(
-        helyek=v.helyek, egyen=v.egyen, csoport=v.csoport, nyitva=v.nyitva, sorok_szama=len(sorok_be),
+        helyek=v.helyek, egyen=v.egyen, csoport=v.csoport, nyitva=v.nyitva, vizsgalt=v.osszes,
+        sorok_szama=len(sorok_be),
         okok=okok, forrasok=tuple(forrasok), ajanlas=v.ajanlas > 0, tablak=tuple(tablak),
         kozos_olvasoi=kozos_olvasoi, kozos_eredeti=kozos_eredeti,
         kozos_indok=proza(kozos_indok) if kozos_indok is not None else None)
