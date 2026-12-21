@@ -5,6 +5,7 @@ Futtatás: python eszkozok/ki16_szamlalo/teszt_proza.py
 
 import os
 import sys
+import tempfile
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -154,6 +155,76 @@ class ValodiLap(unittest.TestCase):
             if sz is not None:
                 osszes += len(proza.talalatok(lap, sz))
         self.assertEqual(osszes, 2)
+
+
+class OkKapcsolo(unittest.TestCase):
+    """KI16.5 (a kapitány feltételei): az `--ok <ID>` csak szűr és összegez; az okonkénti összegek összege a modulösszeg;
+    ismeretlen azonosítóra a hívás hibával (2) áll meg, nem 0-t ad."""
+
+    @staticmethod
+    def _fut(argv):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = proza.main(argv)
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_ismeretlen_ok_hiba(self):
+        rc, out, err = self._fut(['--elonezet', KI14_LAP, '--ok', 'NEM-LETEZO-OK'])
+        self.assertEqual(rc, 2)
+        self.assertNotIn('OSSZES', out.replace('ÖSSZES', 'OSSZES'))
+        self.assertIn('ismeretlen ok', err)
+
+    def test_ok_es_proba_egyutt_tiltott(self):
+        with self.assertRaises(SystemExit) as c:
+            self._fut(['--elonezet', KI14_LAP, '--ok', 'proza.OK_IDK[0]', '--proba-ki15', KI15])
+        self.assertEqual(c.exception.code, 2)
+
+    def test_ok_szur_es_az_osszeg_az_oke(self):
+        """Az `--ok` valóban szűr: az OSSZES az ok összege, nem a modulé (egy második ok felvételekor is), a záró sor egységes."""
+        eredeti = proza.OK_IDK, proza.talalatok
+        proza.OK_IDK = ('PROZA-TENY', 'MASIK-OK')
+        proza.talalatok = lambda lap, sz: [('PROZA-TENY', 3, 'a'), ('MASIK-OK', 4, 'b'), ('MASIK-OK', 5, 'c')]
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'lexikon'))
+                for lap in proza.ALAPLAPOK:
+                    with open(os.path.join(d, 'lexikon', '%s_TUDOMANYOS.md' % lap), 'w', encoding='utf-8') as f:
+                        f.write('x\n')
+                rc, o, _e = self._fut(['--elonezet', d, '--ok', 'MASIK-OK'])
+                n = len(proza.ALAPLAPOK)
+                self.assertEqual(rc, 0)
+                self.assertEqual(o.splitlines()[-1], 'OSSZES\tMASIK-OK\t%d' % (2 * n))
+                self.assertTrue(all(s.startswith('MASIK-OK\t') for s in o.splitlines()[:-1]))
+                rc, o, _e = self._fut(['--elonezet', d])
+                self.assertEqual(o.splitlines()[-1], 'OSSZES\t-\t%d' % (3 * n))
+        finally:
+            proza.OK_IDK, proza.talalatok = eredeti
+
+    def test_modul_okai_ismertek(self):
+        # minden modulbeli ok elfogadott (a lap hianyaban is a kapcsolo-ellenorzes elobb fut, nem 2-es "ismeretlen")
+        for ok in proza.OK_IDK:
+            rc, out, err = self._fut(['--elonezet', KI14_LAP, '--ok', ok])
+            self.assertNotIn('ismeretlen ok', err, ok)
+
+    @unittest.skipUnless(os.path.isfile(os.path.join(KI14_LAP, 'lexikon', 'HAMART-001_TUDOMANYOS.md')), 'a KI14-lap nincs a gépen (%s)' % KI14_LAP)
+    def test_okonkenti_osszegek_osszege_a_modulosszeg(self):
+        _rc, ki, _e = self._fut(['--elonezet', KI14_LAP])
+        modulosszeg = [int(s.split('\t')[-1]) for s in ki.splitlines() if s.upper().startswith(('OSSZES', 'ÖSSZES'))][-1]
+        egyes = 0
+        for ok in proza.OK_IDK:
+            rc, o, _e = self._fut(['--elonezet', KI14_LAP, '--ok', ok])
+            self.assertEqual(rc, 0, ok)
+            sorok = [s for s in o.splitlines() if s.strip()]
+            ossz = sorok[-1].split('\t')
+            self.assertEqual(ossz[1], ok)
+            n = int(ossz[2])
+            self.assertEqual(n, sum(int(s.split('\t')[2]) for s in sorok[:-1]), ok)
+            self.assertTrue(all(s.split('\t')[0] == ok for s in sorok[:-1]), ok)
+            egyes += n
+        self.assertEqual(egyes, modulosszeg)
+        self.assertEqual(modulosszeg, 2)
 
 
 if __name__ == '__main__':
