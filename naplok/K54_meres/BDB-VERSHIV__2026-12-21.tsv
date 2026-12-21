@@ -1,0 +1,6 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	1813	BDB-VERSHIV	VALÓDI	adat	Lap: `5Móz 4:28 (+ a cselekedet igéje)` a השחית „romlottan cselekedni” jelentéspontnál; TAHOT 5Móz 4:28: ועבדתם שם אלהים מעשה ידי אדם (nincs השחת), 5Móz 4:25: וְהִשְׁחַתֶּם וַעֲשִׂיתֶם פֶּסֶל = az „igével cselekedet” hely; a BDB-szöveg hibás vershivatkozása (BDB_teljes_unabridged.tsv:7327).
+ISTENTISZT-001	817	BDB-VERSHIV	VALÓDI	adat	Lap: `שִׁמְךָ 1Móz 32:8 (héber számozás: 32:9)`; TAHOT 1Móz 32:8 és 32:9 verseiben nincs שמך, a שמך a 32:27–29 versekben áll (32:29: הַגִּידָה נָּא שְׁמֶךָ); hibás vershivatkozás a BDB-ben (BDB_teljes_unabridged.tsv:7501).
+HAMART-001	1813	BDB-VERSHIV	MEGTALÁLT	adat	H27: `5Móz 4:28 (+ a cselekedet igéje)` ma is hibás (a hely 5Móz 4:25, TAHOT), a hely a találatok között áll.
+ISTENTISZT-001	817	BDB-VERSHIV	MEGTALÁLT	adat	I17: `שִׁמְךָ 1Móz 32:8 (héber számozás: 32:9)` ma is hibás (a שמך a 32:27–29 versekben áll, TAHOT), a hely a találatok között áll.

@@ -1,0 +1,8 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (a mért fej: adat/lap_hibaszam.tsv) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	649	KI-ATLAG	VALÓDI	generátor	a lapon 36; az 1.3 tábla (130-139): Megvizsgált versek összesen 1 840, a motívumhoz tartozik 56 vers / 49 igehely, 1840/49=37,55 -> 38; a mondat 1784/49=36,4 -> 36 (a bent lévő 56 vers nélkül); a mondat az 1.3 pontra utal, ott a vizsgált = 1840; kód: kizart.py:138-145 (vizsgalt = egyen+csoport+nyitva); három szám: lap 36, újraszámolt 38, számláló várt 38
+ISTENTISZT-001	376	KI-ATLAG	VALÓDI	generátor	a lapon 29; 1.3 (136-137): 599 vizsgált vers, 20 igehely (mind egy vers), 599/20=29,95 -> 30; a mondat 579/20=28,95 -> 29; három szám: lap 29, újraszámolt 30, számláló várt 30
+ANTROP-001	283	KI-ATLAG	VALÓDI	generátor	a lapon 157; 1.3 (133-134): 1 740 vizsgált vers, 11 igehely, 1740/11=158,18 -> 158; a mondat 1729/11=157,18 -> 157; három szám: lap 157, újraszámolt 158, számláló várt 158
+HAMART-001	649	KI-ATLAG	MEGTALÁLT	generátor	ismert hely (KI15 H4): ma is áll (36 a 38 helyett); a találatok között; a lapon az „átlagosan” mondat 3 helyen áll (HAMART, ISTENTISZT, ANTROP), mind találat; TEREMT-en nincs (az arány a határ alatt)
+ISTENTISZT-001	376	KI-ATLAG	MEGTALÁLT	generátor	ismert hely (KI15 I5): ma is áll (29 a 30 helyett); a találatok között
+ANTROP-001	283	KI-ATLAG	MEGTALÁLT	generátor	a korábbi mérés új helye: ma is áll (157 a 158 helyett); a találatok között
