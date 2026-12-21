@@ -1,4 +1,4 @@
-# fej=7cbe99c96db0bc499afc10ccdc3cdc9829a6de1c | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-21T19:11:14Z
+# fej=7045c975c3c3278c5e7bd7db494bf1aaa05939aa | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-21T19:18:18Z
 lap	sor	ok_id	idezet
 HAMART-001	649	KI-ATLAG	A motívum minden helyére átlagosan 36 vizsgált vers jut.
 HAMART-001	738	K-INDOK	álása a jó földről Jeroboám bűne miatt: a „föld színéről” fordulat itt a szövetségi rendben áll: egy királyi ház vagy a nép bűne miatti
