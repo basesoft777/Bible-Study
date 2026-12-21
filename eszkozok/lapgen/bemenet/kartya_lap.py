@@ -974,9 +974,10 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
                   tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart)
 
 
-def kiejtes_menet(kartyak, latott, kiejto):
+def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):
     """A kész lap kiejtés-pótlása a nyelvrész kártyáin, a lap rendjében: a vázlatsorok, a fejcímek és a kibontott
-    szakaszok címsora (a régi lánc szerint ezek nem idézet-sorok). Utána a digitalizálás jelei (a régi 12. lépés)."""
+    szakaszok címsora (a régi lánc szerint ezek nem idézet-sorok). Utána a digitalizálás jelei (a régi 12. lépés), a BDB
+    kártyákon végül a jelmagyarázat jelei (`bdb_jelek`: a B84; a Thayer kártyákon nem fut)."""
     for kartya in kartyak:
         for elem in kartya.apparatus:
             if elem.fajta == 'fejcim':
@@ -989,6 +990,8 @@ def kiejtes_menet(kartyak, latott, kiejto):
     for kartya in kartyak:
         for elem in kartya.apparatus:
             K.digitalizalas_jelei(elem.bek)
+            if kartya.szotar == SZOTAR_BDB:   # F241-KI16 (D7): a BDB jelmagyarázata (B84), a lánc utolsó lépése
+                K.bdb_jelek(elem.bek, bdb_jelek)
 
 
 def _sorok_menet(bek, latott, kiejto):

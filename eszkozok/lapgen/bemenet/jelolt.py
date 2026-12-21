@@ -87,6 +87,21 @@ class Jelolt:
     def jelolesek(self):
         return [d[0] for d in self._d if d[0] is not None]
 
+    def jeloletlen_idezetek(self):
+        """[(kezdet, szöveg)]: az idézet-darabok, amelyek nem állnak rövidítés-jelölés (abbr nyitó és záró) között;
+        a kezdet a `szoveg()` pozíciója. A már feloldott rövidítés tartalma nem jelölhető újra (F241-KI16)."""
+        ki, kezd, abbr = [], 0, False
+        for jel, sz in self._d:
+            if jel is None:
+                if not abbr:
+                    ki.append((kezd, sz))
+            elif jel.fajta is JelFajta.ABBR_NYIT:
+                abbr = True
+            elif jel.fajta is JelFajta.ABBR_ZAR:
+                abbr = False
+            kezd += len(sz)
+        return ki
+
     # --- a pozíciók -----------------------------------------------------------------------------------------
     def _hol(self, poz, beszuras=True):
         """(darab indexe, eltolás a darabon belül) a szöveg pozíciójához. Beszúrásnál a darabhatár megengedett

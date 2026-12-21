@@ -142,6 +142,29 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertGreater(len(peldak), 0)
         self.assertTrue(any('Kt' in p for p in peldak))
 
+    def test_a_lapon_az_abbr_jelolt_jel_nem_hiba_csak_a_nyers(self):
+        # F241-KI16 (D7): a lapgen a jelmagyarázat jeleit <abbr>-ral jelöli; a lap-oldal a jelmagyarázatban álló, de
+        # <abbr> nélküli (nyers) előfordulást számolja.
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('# Lap\n<abbr class="rovidites" title="Wellhausen">We</abbr> és <abbr class="rovidites" '
+                       'title="x">Jastr</abbr>, de nyersen: We, Kt.')
+        tabla_db, lap_db, peldak = HS.szamol_szotari_jel()
+        self.assertEqual((tabla_db, lap_db), (0, 2))   # a nyers We és Kt; a két jelölt nem
+        self.assertTrue(all('<abbr' not in p for p in peldak), peldak)
+
+    def test_a_lapon_a_csupa_jelolt_lap_nulla(self):
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('<abbr class="rovidites" title="a jel \'We\' jelentése">We</abbr> '
+                       '<abbr class="rovidites" title="x">Dy</abbr>')
+        self.assertEqual(HS.szamol_szotari_jel()[1], 0)
+
+    def test_a_lapon_a_jelmagyarazatban_nem_allo_jel_nem_a_lap_oldali_hiba(self):
+        # a jelmagyarázatban nem álló jel hiányát a tábla-oldal és a névszerinti jelentés mutatja, nem a lapmutató
+        self._ir_jelek(['We'])
+        self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg\tkezi\t\t\t\t'])
+        self._ir_lapok('# Lap\nnyersen: We, Jastr, Kt.')
+        self.assertEqual(HS.szamol_szotari_jel()[1], 1)   # csak a We (a jelmagyarázatban álló); Jastr, Kt nem
+
     def test_a_nincs_talalat(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg, jelek nélkül\tkezi\t\t\t\t'])
         self._ir_lapok('nincs itt semmi')

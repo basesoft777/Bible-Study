@@ -124,6 +124,9 @@ def lap_utak():
     return utvonalak
 
 
+ABBR_RX = re.compile(r'<abbr\b[^>]*>.*?</abbr>', re.S)
+
+
 def minta_helyek(szoveg, minta):
     """A minta kezdőhelyei: a rövid ASCII sigla teljes szóként, a speciális jelalak szó szerint."""
     helyek = [t.start() for t in re.finditer(re.escape(minta), szoveg)] if minta else []
@@ -140,9 +143,11 @@ def minta_db(szoveg, minta):
     return len(minta_helyek(szoveg, minta))
 
 
-def szamlalo_lapokon(minta):
+def szamlalo_lapokon(minta, abbr_nelkul=False):
     """A minta (sztring vagy tuple) lapelőfordulásai; az ASCII sigla teljes
-    szóként számít. Visszaadja a darabszámot és legfeljebb 3 példát."""
+    szóként számít. Visszaadja a darabszámot és legfeljebb 3 példát. `abbr_nelkul`:
+    a `<abbr …>…</abbr>` jelölt előfordulás (a jelmagyarázattal feloldott jel) nem számít,
+    csak a nyers (F241-KI16)."""
     if isinstance(minta, str):
         mintak = (minta,)
     else:
@@ -155,6 +160,8 @@ def szamlalo_lapokon(minta):
     for ut in utak:
         with open(ut, 'r', encoding='utf-8', newline='\n') as f:
             szoveg = f.read()
+        if abbr_nelkul:
+            szoveg = ABBR_RX.sub('', szoveg)
         for m in mintak:
             # Az ASCII siglák egész szavak: pl. `We` nem talál rá a
             # `Weiss`, `Wetstein`, `Wenham` vagy `Weltschöpfung` szóra.
@@ -196,7 +203,9 @@ def feloldott_jelek(szotar, jelmagyarazat):
 def szamol_szotari_jel():
     """K48 (F241-D20): a SIGLA_MINTAK fel nem oldott, szóhatáros előfordulásai (`minta_db`) a `forditasok.tsv`
     `forditas_hu` oszlopának nem `elavult` BDB- és Thayer-soraiban. A régi definíció (minden részsztring, minden
-    sor, feloldottak is: 7 645) leltár volt, nem hibaszám. A lapmutató a nyers, szóhatáros előfordulás."""
+    sor, feloldottak is: 7 645) leltár volt, nem hibaszám. A lapmutató (F241-KI16, D7) a jelmagyarázatban (`bdb_jelek.tsv`)
+    álló, de `<abbr>` nélküli, nyers, szóhatáros előfordulás: a lapgen a jelmagyarázat jeleit abbr-ral jelöli, a jelölt nem
+    hiba. A tábla-oldal változatlan."""
     jelmagyarazat = bdb_jelmagyarazat()
     feloldott = {sz: feloldott_jelek(sz, jelmagyarazat) for sz in SZOTARAK}
     # A B78 (`adat/szotar_hu_javitas.tsv`) cseréi a lapgen módján (a folt-számláló `javit`-ja): a javítósorral
@@ -238,7 +247,10 @@ def szamol_szotari_jel():
                 peldak.append('%s %s %s %s: …%s…' % (
                     sor[idx_szotar], sor[fej.index('strong')], sor[fej.index('jelentes_szam')], m,
                     forras[max(0, i - 40):i + 40].replace('\t', ' ')))
-    lap_db, lap_peldak = szamlalo_lapokon(SIGLA_MINTAK)
+    # F241-KI16 (D7): a lapgen a jelmagyarázat jeleit <abbr>-ral jelöli (a lap és az olvasó ugyanabból a bdb_jelek.tsv-ből
+    # old fel); a lap-oldal a jelmagyarázatban álló, de <abbr> nélküli (nyers) előfordulást számolja. A jelmagyarázatban
+    # nem álló jel hiányát a tábla-oldal mutatja.
+    lap_db, lap_peldak = szamlalo_lapokon(tuple(m for m in SIGLA_MINTAK if m in jelmagyarazat), abbr_nelkul=True)
     peldak.extend(lap_peldak[:max(0, 3 - len(peldak))])
     return tabla_db, lap_db, peldak
 
