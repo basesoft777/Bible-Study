@@ -615,7 +615,10 @@ def zaradek_vege(zaradek):
 
 NEGALT = re.compile(r'(?:a|az)\s+([%s]+)\s+szav(?:a|ai)\s+nélkül' % BETU, re.I)
 MAS_SZO = re.compile(r'\bmás\s+(?:héber\s+|görög\s+)?(?:kulcs)?szó(?:val|t)?\b', re.I)
-POZITIV = re.compile(r'(?:a|az)\s+([%s]+)\s+szava\b(?!\s+nélkül)' % BETU, re.I)
+POZITIV = re.compile(r'(?<!\bnem\s)(?:a|az)\s+([%s]+)\s+szava\b(?!\s+nélkül)' % BETU, re.I)
+# F241-KU6-KIS-ao: a tagadott szójelenlét nem jelenlét-állítás. A „nem a X szava” alak a POZITIV találat szavára vagy a
+# lánc szavára („a föld szava itt az erec, nem a lánc szava”) szól: az ilyen találat nem ad ELTÉR-t.
+NEGALT_SZOJELENLET = re.compile(r'\bnem\s+(?:a|az)\s+([%s]+)\s+szav(?:a|ai)\b' % BETU, re.I)
 SZAM_RX = re.compile(r'(?<![%s0-9])(\d{1,3}(?:[  ]\d{3})+|\d+|%s)(?:-[aoeö]t)?\s+((?:[%s-]+\s+){0,2}?)'
                      r'(hely\w*|vers\w*|igehely\w*)\b' % (BETU, '|'.join(sorted(SZAMSZAVAK, key=len, reverse=True)),
                                                            BETU), re.I)
@@ -874,6 +877,13 @@ class Ellenor:
                 for m in POZITIV.finditer(zaradek):
                     d = self.szk.lanc_szo(m.group(1))
                     if not d or (neg and neg.group(1) == m.group(1)):
+                        continue
+                    # F241-KU6-KIS-ao: a tagmondatban később álló „nem a X szava” a találat szavára vagy a lánc szavára
+                    # szól: a mondat épp a hiányt mondja ki, ez nem jelenlét-állítás (nem ad ELTÉR-t)
+                    tagmondat = (re.split(r'[;.]', zaradek[:m.start()])[-1]
+                                 + re.split(r'[;.]', zaradek[m.start():])[0])
+                    if any(w.lower() in (m.group(1).lower(), 'lánc')
+                           for w in NEGALT_SZOJELENLET.findall(tagmondat)):
                         continue
                     van = bool(d['strongok'] & strongok)
                     nev = self._megnevezett_szo(szoveg[m.end():m.end() + 40], versek)
