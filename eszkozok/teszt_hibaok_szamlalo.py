@@ -165,6 +165,18 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self._ir_lapok('# Lap\nnyersen: We, Jastr, Kt.')
         self.assertEqual(HS.szamol_szotari_jel()[1], 1)   # csak a We (a jelmagyarázatban álló); Jastr, Kt nem
 
+    def test_a_jelmagyarazatban_nem_allo_jelet_a_szamlalo_nem_meri_es_ezt_kimondja(self):
+        # E5: a SIGLA_MINTAK minden jele a jelmagyarázatban áll, a hiányzókat (Dl, Zim …) senki nem méri: az állítás
+        # a számláló megjegyzésében és a hibaokok.tsv leírásában kimondott.
+        self.assertTrue(set(HS.SIGLA_MINTAK) <= HS.bdb_jelmagyarazat())
+        forras = inspect.getsource(HS.szamol_szotari_jel)
+        self.assertIn('a számláló nem méri', forras)
+        self.assertNotIn('hiányát a tábla-oldal mutatja', forras)
+        with open(os.path.join(HS.GYOKER if False else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               'adat', 'hibaokok.tsv'), encoding='utf-8') as f:
+            sor = next(s for s in f.read().split('\n') if s.startswith('szotari_jel\t'))
+        self.assertIn('a számláló nem méri', sor.split('\t')[1])
+
     def test_a_nincs_talalat(self):
         self._ir_forditasok(['BDB\tH0001\tH0001\t1\tforditas_hu\thash1\ttiszta szöveg, jelek nélkül\tkezi\t\t\t\t'])
         self._ir_lapok('nincs itt semmi')

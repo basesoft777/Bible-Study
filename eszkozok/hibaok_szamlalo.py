@@ -249,7 +249,8 @@ def szamol_szotari_jel():
                     forras[max(0, i - 40):i + 40].replace('\t', ' ')))
     # F241-KI16 (D7): a lapgen a jelmagyarázat jeleit <abbr>-ral jelöli (a lap és az olvasó ugyanabból a bdb_jelek.tsv-ből
     # old fel); a lap-oldal a jelmagyarázatban álló, de <abbr> nélküli (nyers) előfordulást számolja. A jelmagyarázatban
-    # nem álló jel hiányát a tábla-oldal mutatja.
+    # nem álló jeleket (a lapokon pl. Dl, Zim, Lzb, Ba, Gei, Wh, Baen, Gi) a számláló nem méri: a SIGLA_MINTAK minden
+    # jele a jelmagyarázatban áll; a hiányzók pótlása a KU6-tétel (a BDB rövidítésjegyzékéből, forrással).
     lap_db, lap_peldak = szamlalo_lapokon(tuple(m for m in SIGLA_MINTAK if m in jelmagyarazat), abbr_nelkul=True)
     peldak.extend(lap_peldak[:max(0, 3 - len(peldak))])
     return tabla_db, lap_db, peldak

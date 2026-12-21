@@ -659,45 +659,75 @@ def _lapgen_cserelt(jel):
     return any(rx.sub(uj, jel) != jel for rx, uj in _BDB_CSERE)
 
 
+# A héber írás két blokkja (héber, ill. héber megjelenítési alakok): ezekben álló jel a `rovidites` dolga. A ⅏ (U+214F,
+# szamaritánus Pentateuchus) nem héber karakter, a jelmagyarázat jele, jelölendő.
+_HEBER_BLOKKOK = (('\u0590', '\u05ff'), ('\ufb1d', '\ufb4f'))
+# A BDB „Szerző^Mű” hivatkozásában a `^` után a mű neve áll („Dr^Sm” = Driver: Notes on Samuel, „Bu^RS”, „Lag^Symm”,
+# „Brock^Syr. Gr.”): ez nem a szerző vagy a szövegtanú jele, szerzőcímet nem kaphat. A `^` a `_BDB_CSERE`-ben szóközzé
+# válik, ezért a jelölés a csere előtt fut (`kiejtes_menet`). Mérés: a teljes BDB-táblán 352 ilyen előfordulás.
+_MU_JEL = '^'
+# A „Ki” a magyar kérdőszó is („Ki a dicsőség királya?”, „Ki olyan, mint Isten?”), nem csak D. Kimhi jele: kérdőszó,
+# ha idézőjel után áll, kötőjel követi („Ki-”), a következő szó az/ez/hát/olyan/teszi, vagy ugyanabban a tagmondatban
+# (a következő „;” vagy „)” előtt, legfeljebb 60 karakteren belül) kérdőjel áll.
+_KI_KERDO = re.compile(r"-|\s+(?:az|ez|hát|olyan|teszi)\b|[^;)\]]{0,60}?\?")
+# A „Gr” ponttal („Gr.”) görög vagy grammatika rövidítés („Gr. σεῖστρον”, „Syr. Gr. § 76”), nem H. Graetz („Dy Che Gr”):
+# a ponttal írt alak nem jelölődik (téves szerzőcím rosszabb a hiányzónál).
+_PONTTAL_NEM_JEL = ('Gr',)
+
+
+def _nem_jel(jel, szoveg, m):
+    """Igaz, ha a szójel-találat a szövegkörnyezete szerint nem a jelmagyarázat jele (l. fent)."""
+    if jel == 'Ki':
+        return szoveg[max(0, m.start() - 1):m.start()] == "'" or _KI_KERDO.match(szoveg, m.end()) is not None
+    if jel in _PONTTAL_NEM_JEL:
+        return szoveg[m.end():m.end() + 1] == '.'
+    return False
+
+
 @functools.lru_cache(maxsize=4)
-def _bdb_jel_mintak(jelek):
-    """(szójel-minta, forrásjel zárójeles mintája, forrásjel-betű minta, {jel: BdbJel}) a jelmagyarázatból. A lapgen más
+def _bdb_jel_mintak(kulcs):
+    """(szójel-minta, forrásjel zárójeles mintája, forrásjel-betű minta) a jelmagyarázatból; `kulcs`: ((jel, csoport,
+    olvasói alak), …). Csak a minta van gyorsítótárban: a feloldás (a `BdbJel`) hívásonként a mostani jelekből jön (a
+    `Forrasszoveg` egyenlősége a festett burkolót nem különbözteti meg). A lapgen más
     szabálya által már kezelt jel kimarad: a héber rövidítés (`rovidites`) és az, amit a `_BDB_CSERE` kicserél. Olyan
     jel, amelynek az olvasói alakja a jeltől eltér, és a `_BDB_CSERE` sem cseréli: BemenetHiba (a lap látható alakja
     nem dönthető el találgatás nélkül)."""
-    szojel, forras, tabla = [], [], {}
-    for j in jelek:
-        tabla[j.jel] = j
-        if j.csoport == bdb_jelek_be.FORRASJEL:
-            forras.append(j.jel)
+    szojel, forras = [], []
+    for jel, csoport, olvasoi in kulcs:
+        if csoport == bdb_jelek_be.FORRASJEL:
+            forras.append(jel)
             continue
-        if _lapgen_cserelt(j.jel) or any('\u0590' <= c <= '\ufb4f' for c in j.jel):
+        if _lapgen_cserelt(jel) or any(a <= c <= z for c in jel for a, z in _HEBER_BLOKKOK):
             continue
-        if j.olvasoi and j.olvasoi != j.jel:
+        if olvasoi and olvasoi != jel:
             raise BemenetHiba('B84: a(z) %r jel olvasói alakja (%r) eltér a jeltől, és a lapgen `_BDB_CSERE`-je sem '
-                              'cseréli: a lap látható alakja nincs döntve' % (j.jel, j.olvasoi))
-        szojel.append(j.jel)
+                              'cseréli: a lap látható alakja nincs döntve' % (jel, olvasoi))
+        szojel.append(jel)
     szojel.sort(key=len, reverse=True)
     forras.sort(key=len, reverse=True)
 
     def esc(lista):
         return '|'.join(re.escape(x) for x in lista)
-    szojel_rx = re.compile(r'(?<![%s])(%s)(?![%s])' % (_BDB_HATAR, esc(szojel), _BDB_HATAR)) if szojel else None
+    szojel_rx = (re.compile(r'(?<![%s%s])(%s)(?![%s])' % (_BDB_HATAR, re.escape(_MU_JEL), esc(szojel), _BDB_HATAR))
+                 if szojel else None)
     if forras:
         fj = esc(forras)
         zarojel_rx = re.compile(r'\(((?:%s\s+)?(?:%s)(?:\s+(?:%s))*)\)' % (_FORRAS_SZOKOTO, fj, fj))
         betu_rx = re.compile(r'(?<![\w])(%s)(?![\w])' % fj)
     else:
         zarojel_rx = betu_rx = None
-    return szojel_rx, zarojel_rx, betu_rx, tabla
+    return szojel_rx, zarojel_rx, betu_rx
 
 
 def bdb_jelek(bek, jelek):
     """A BDB-szöveg jelmagyarázatbeli jelei (tudós, kiadás, szövegtanú; a forrásjelek zárójelben) a feloldásukkal
     (abbr), az olvasó határ-szabályával. A már jelölt rövidítés (abbr) tartalma és a keret nem jelölődik, így a
-    meglévő jelölés nem duplázódik. A lánc utolsó lépése (a `_BDB_CSERE` után): a lapgen saját cseréi (Septuaginta,
-    ketív) már megtörténtek. `jelek`: a B84 (`bdb_jelek.b84_bdb_jelek`)."""
-    szojel_rx, zarojel_rx, betu_rx, tabla = _bdb_jel_mintak(tuple(jelek))
+    meglévő jelölés nem duplázódik. A `^` utáni mű-jel és a kérdőszó „Ki”, ponttal a „Gr” nem jel (l. fent). A lánc utolsó
+    lépése a `_BDB_CSERE` (`digitalizalas_jelei`) előtt fut, hogy a „Szerző^Mű” `^` jele még látszódjék; a lapgen cserélte jelek
+    (ᵐ5, Kt …) kimaradnak. `jelek`: a B84 (`bdb_jelek.b84_bdb_jelek`)."""
+    jelek = tuple(jelek)
+    szojel_rx, zarojel_rx, betu_rx = _bdb_jel_mintak(tuple((j.jel, j.csoport, j.olvasoi) for j in jelek))
+    tabla = {j.jel: j for j in jelek}
     talalatok = []
     kezd = 0
     for d in bek.darabok:
@@ -705,7 +735,8 @@ def bdb_jelek(bek, jelek):
             for eltolas, szoveg in d.jeloletlen_idezetek():
                 alap = kezd + eltolas
                 if szojel_rx is not None:
-                    talalatok.extend((alap + m.start(), alap + m.end(), m.group(1)) for m in szojel_rx.finditer(szoveg))
+                    talalatok.extend((alap + m.start(), alap + m.end(), m.group(1)) for m in szojel_rx.finditer(szoveg)
+                                     if not _nem_jel(m.group(1), szoveg, m))
                 if zarojel_rx is not None:
                     for z in zarojel_rx.finditer(szoveg):
                         talalatok.extend((alap + z.start(1) + b.start(1), alap + z.start(1) + b.end(1), b.group(1))
