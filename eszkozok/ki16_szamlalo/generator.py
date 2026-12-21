@@ -43,7 +43,9 @@ F-TART (`adat/lapgen_sablonok.tsv:476` <- `lapgen/megjelenites/md/kartya.py:159`
   holott ugyanaz a kártya „ⓘ Megjegyzés: <hely>: a BDB a helyet nem önállóan idézi, hanem a <szakasz> szakaszban az …
   verstartomány belsejében” sorral megnevezi a szakaszt: a hely a tartományon át jelentésponthoz köthető.
   Minta: a mondat (két találat-sor: maga a mondat, és a mondatot a lapon megcáfoló „Megjegyzés” sor, a mondatot követő
-  legközelebbi, ugyanarra a helyre; ha nincs, a lap első ilyen sora). A Megjegyzés-sor önmagában nem találat: csak a
+  legközelebbi, ugyanarra a helyre; ha nincs, a lap első ilyen sora). A mondat versei vesszővel, pontosvesszővel vagy
+  „és”-sel választódnak el, és a könyvnév nélküli rövid alak az előző elem könyvnevét örökli („1Móz 4:26, 12:8” -> 12:8
+  = 1Móz 12:8; „Sof 1:3; Ez 2:1”); a Megjegyzés-sor listajeles („- *ⓘ …”) is lehet. A Megjegyzés-sor önmagában nem találat: csak a
   cáfolt mondat mellett az (a mondat javítása után nem marad hiba).
   Kizárt álpozitív: a „Megjegyzés” sor mondat nélkül; a tartományt a lábjegyzetben/megjegyzésben említő szöveg
   („csak az 1Kir 18:24–25 tartományban idézi”); a KU6-ba sorolt „—” cella.
@@ -55,7 +57,8 @@ OSHL-BDB (`lapgen/bemenet/szo_eredet.py:216-224`)
   4.7 pontja a BDB-szócikkből mást ad: HAMART 2061 „gyök (√): דם”, 2107 „A BDB szerint a gyöke: אדם”.
   Minta: „A BDB szerint a gyöke: <R>” sor és ugyanazon szó (félkövér „szó (átírás)”) „gyök (√): <Y>” sora a lapon; találat,
   ha R mássalhangzó-váza (nikud, kantilláció nélkül, véglegesek egységesítve) nincs a Y héber szavainak vázai között
-  (ha Y-ban nincs héber szó, akkor ha a két szöveg eltér).
+  (ha Y-ban nincs héber szó, akkor ha a két szöveg eltér). Ha a BDB-szócikk héber gyököt ad, az állított gyök pedig
+  nem héber („A BDB szerint a gyöke: ismeretlen”), az is eltérés, tehát találat.
   Kizárt álpozitív: ahol a BDB-gyök és az állított gyök megegyezik (שֵׁם: „ismeretlen” mindkét helyen); ahol a lapon a szóhoz
   nincs „gyök (√)” sor, a mondat nem cáfolható (a forrásnév-tévesztés ott is fennállhat; ez az álnegatív kockázat).
 
@@ -77,7 +80,12 @@ LXX-TOKEN (`lapgen/szamitas/lxx.py:203`)
   Jóel 2:32 `קֹרֵֽא (kóré)` a formula `יִקְרָ֛א (jikrá)` helyett.
   Minta: a tábla sorának héber tokenjét összeveti ugyanannak az igehelynek a 3. szakasz igehely-táblájában
   („| [<vers>](#ige-…) | <szöveg> — <HÉBER (átírás)>; … |”) szereplő héber tokenjeivel (mássalhangzó-váz); találat, ha
-  egyikkel sem egyezik.
+  egyikkel sem egyezik ÉS valamelyikkel ugyanaz a gyök (a törzsalakjuk egyezik: legfeljebb 3 előtagbetű (ו ה ב כ ל מ ש י
+  א ת נ) lehántva, legalább 3 betű marad; a törzsben a ו/י magánhangzó-betű nélküli alak is törzsalak: ארור ~ ארר).
+  Más gyökű szó ugyanabban a versben (HAMART: אֲרוּרָה az igehely-táblában álló הָֽאֲדָמָה mellett; אָדָם ~ הָאֲדָמָה) nem találat.
+  Álnegatív kockázat (gyenge gyökök): ha a két token törzsalakja a lapból nem egyeztethető (III-ה: עָשָׂה ~ וַיַּעַשׂ;
+  I-נ: נָתַן ~ וַיִּתֵּן; üreges: שׂוּם ~ וַיָּשֶׂם), a számláló nem lát találatot; a lap nem ad lemma-oszlopot a tokenhez,
+  a számláló pedig tiszta függvény (nincs adat-/fájlolvasás), ezért a gyök-azonosítás betű-alapú.
   Kizárt álpozitív: az az igehely, amely az igehely-táblában nincs meg (nincs mivel összevetni); a nikud, a hangsúly és a
   véglegesek különbsége.
 
@@ -240,7 +248,30 @@ def _eredet_szuro(sorok, szoveg):
 # --- F-TART --------------------------------------------------------------------------------------------------------
 
 _TART_RX = re.compile(r'Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: (?P<v>[^<\n]*?)\.(?=\s|$|<)')
-_MEGJ_RX = re.compile(r'^\*ⓘ Megjegyzés: (?P<v>[^:\n]+:\d+): a BDB a helyet nem önállóan idézi')
+_MEGJ_RX = re.compile(r'^[\s>\-]*\*ⓘ Megjegyzés: (?P<v>[^:\n]+:\d+): a BDB a helyet nem önállóan idézi')
+
+
+_VERS_TELJES_RX = re.compile(r'^(?P<konyv>.+?)\s+(?P<hely>\d+:\d+(?:[-–]\d+)?)$')
+_VERS_ROVID_RX = re.compile(r'^\d+:\d+(?:[-–]\d+)?$')
+
+
+def _versek_listaja(lista):
+    """A mondat versei teljes alakban: a vessző, a pontosvessző és az „és” választ el; a könyvnév nélküli rövid alak
+    („1Móz 4:26, 12:8” -> „12:8”) az előző elem könyvnevét örökli."""
+    ki, konyv = [], None
+    for elem in re.split(r'\s*(?:,|;|\sés\s)\s*', lista.strip()):
+        elem = elem.strip()
+        if not elem:
+            continue
+        if _VERS_ROVID_RX.match(elem):
+            if konyv:
+                ki.append('%s %s' % (konyv, elem))
+            continue
+        m = _VERS_TELJES_RX.match(elem)
+        if m:
+            konyv = m.group('konyv')
+            ki.append(elem)
+    return ki
 
 
 def _f_tart(sorok, szoveg):
@@ -253,7 +284,7 @@ def _f_tart(sorok, szoveg):
     for i, sor in enumerate(sorok):
         for m in _TART_RX.finditer(sor):
             ki.append(('F-TART', i + 1, _egysor(m.group(0))))
-            for vers in (v.strip() for v in m.group('v').split(',')):
+            for vers in _versek_listaja(m.group('v')):
                 lehet = megj.get(vers, [])
                 if not lehet:
                     continue
@@ -290,7 +321,7 @@ def _oshl_bdb(sorok, szoveg):
         vazak = [v for v in vazak if v]
         if vazak:
             r = _heber_vaz(allitott)
-            tehat_eltero = bool(r) and r not in vazak
+            tehat_eltero = r not in vazak   # az üres váz („ismeretlen” stb.) is eltér a BDB héber gyökétől
         else:
             tehat_eltero = _egysor(allitott) != _egysor(sajat)
         if tehat_eltero:
@@ -355,17 +386,34 @@ def _lxx_tocsalad(sorok, szoveg):
 
 _LXX_FEJ_RX = re.compile(r'^\|\s*Igehely \(Károli\)\s*\|\s*Septuaginta-igehely\s*\|\s*Héber kulcsszó\s*\|')
 _IGEHELY_SOR_RX = re.compile(r'^\|\s*\[(?P<v>[^\]]+)\]\(#ige-[^)]*\)\s*\|(?P<c>[^|]*)\|')
-_TOKEN_ATIRASSAL_RX = re.compile(r'([%s]+)\s*\(' % _HEBER)
+_TOKEN_ATIRASSAL_RX = re.compile(r'([%s]+)[\s\u200e\u200f]*\(' % _HEBER)
+
+
+_ELOTAG = 'והבכלמשיאתנ'   # a névelő, a kötőszó, az elöljárók és a tökéletlen igeragozás előtagjai
+
+
+def _alakok(vaz):
+    """A váz lehetséges „törzs” alakjai: legfeljebb 3 előtagbetű lehántva (legalább 3 betű marad), és a törzsben a
+    magánhangzó-betű (ו, י) nélküli változat (ארור ~ ארר)."""
+    ki = set()
+    for k in range(0, 4):
+        if k and any(c not in _ELOTAG for c in vaz[:k]):
+            break
+        t = vaz[k:]
+        if len(t) < 3:
+            break
+        ki.add(t)
+        kemeny = t[0] + t[1:].replace('ו', '').replace('י', '')
+        if len(kemeny) >= 3:
+            ki.add(kemeny)
+    return ki
 
 
 def _reszsorozat(a, b):
-    """Ugyanannak a gyöknek két tokenje: a rövidebb váz (legalább 3 betű) a hosszabbnak (nem feltétlen összefüggő)
-    részsorozata. Más szó ugyanabban a versben (pl. אררה és אדמה) nem az."""
-    r, h = (a, b) if len(a) <= len(b) else (b, a)
-    if len(r) < 3:
-        return False
-    it = iter(h)
-    return all(c in it for c in r)
+    """Ugyanannak a gyöknek két tokenje: a lehántott előtagú törzsalakjaik egyeznek. Más szó ugyanabban a versben
+    (אררה és הָאֲדָמָה; אדם és האדמה) nem az. Gyenge gyököknél (III-ה: עשה ~ ויעש; I-נ: נתן ~ ויתן; üreges: שום ~ וישם) a
+    törzsalak nem egyezik: ott a számláló nem lát (álnegatív, a modulfejben)."""
+    return bool(_alakok(a) & _alakok(b))
 
 
 def _lxx_token(sorok, szoveg):

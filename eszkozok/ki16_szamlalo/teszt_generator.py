@@ -128,6 +128,26 @@ class FTart(unittest.TestCase):
     def test_negativ_megjegyzes_onmagaban(self):
         self.assertEqual(sorok_ok(FTART_MEGJ, 'F-TART'), [])
 
+    def test_pozitiv_pontosvesszos_lista(self):
+        t = ('Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: Ez 2:1; Sof 1:3.\n'
+             + FTART_MEGJ)
+        self.assertEqual(sorok_ok(t, 'F-TART'), [1, 2])
+
+    def test_pozitiv_rovid_alak_konyvnev_oroklessel(self):
+        t = ('Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:25, 18:26.\n'
+             + FTART_MEGJ.replace('Sof 1:3', '1Kir 18:26'))
+        self.assertEqual(sorok_ok(t, 'F-TART'), [1, 2])
+
+    def test_pozitiv_listajeles_megjegyzes(self):
+        t = FTART_MONDAT + '- ' + FTART_MEGJ
+        self.assertEqual(sorok_ok(t, 'F-TART'), [1, 2])
+
+    def test_negativ_rovid_alak_mas_konyvhoz_nem_parosul(self):
+        # a „18:26” 1Kir 18:26, a Megjegyzés viszont Sof 18:26-ról szólna: nem a mondat verse, nincs második találat
+        t = ('Csak egy verstartomány részeként idézi, jelentésponthoz nem köthető: 1Kir 18:25, 18:26.\n'
+             + FTART_MEGJ.replace('Sof 1:3', 'Sof 18:26'))
+        self.assertEqual(sorok_ok(t, 'F-TART'), [1])
+
     def test_negativ_lablec_es_megjegyzes_nelkuli_szoveg(self):
         t = ('- [8] A BDB a helyet csak az 1Kir 18:24–25 tartományban idézi, ezért nem példahely.<!-- eredeti: a BDB a helyet '
              'nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében -->\n')
@@ -147,6 +167,10 @@ class OshlBdb(unittest.TestCase):
         t = ('**שֵׁם (sém)** · alapjelentés: név · gyök (√): ismeretlen\n'
              '**שֵׁם (sém)** · eredete: Strong szerint: שׂוּם · A BDB szerint a gyöke: ismeretlen\n')
         self.assertEqual(sorok_ok(t, 'OSHL-BDB'), [])
+
+    def test_pozitiv_nem_heber_allitott_gyok_heber_bdb_gyok_mellett(self):
+        t = (BDB_GYOK_SAJAT + BDB_GYOK_MONDAT.replace('אדם', 'ismeretlen'))
+        self.assertEqual(sorok_ok(t, 'OSHL-BDB'), [2])
 
     def test_negativ_nincs_bdb_gyok_sor(self):
         self.assertEqual(sorok_ok(BDB_GYOK_MONDAT, 'OSHL-BDB'), [])
@@ -191,6 +215,27 @@ class LxxToken(unittest.TestCase):
         t = ('| [1Móz 3:17](#ige-1móz-3-17) | föld — הָֽאֲדָמָה֙ (háadámá) | A megművelt föld · 1 | kulcsvers | Peshat | H0127 |\n\n'
              + LXX_FEJ + '| 1Móz 3:17 | 1Móz 3:17 | אֲרוּרָ֤ה (arúrá) | ἐπικατάρατος (epikataratosz) | egyező |\n')
         self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [])
+
+    def test_pozitiv_elotagos_token_is_ugyanaz_a_gyok(self):
+        t = ('| [1Kir 18:24](#ige-1kir-18-24) | x — וַיִּקְרָא (vajjikrá) | y |\n\n' + LXX_FEJ +
+             '| 1Kir 18:24 | 1Kir 18:24 | קֹרֵא (kóré) | ἐπικαλέσομαι | egyező |\n')
+        self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [5])
+
+    def test_pozitiv_lrm_jel_a_token_utan(self):
+        t = (IGEHELY_SOR + '\n' + LXX_FEJ + '| Jóel 2:32 | Jóel 3:5 | קֹרֵֽא\u200e (kóré) | ἐπικαλέσηται | egyező |\n')
+        self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [5])
+
+    def test_negativ_adam_nem_adama(self):
+        t = ('| [1Móz 3:17](#ige-1móz-3-17) | föld — הָֽאֲדָמָה֙ (háadámá) | A megművelt föld · 1 | kulcsvers | Peshat | H0127 |\n\n'
+             + LXX_FEJ + '| 1Móz 3:17 | 1Móz 3:17 | אָדָם (ádám) | ἄνθρωπος | egyező |\n')
+        self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [])
+
+    def test_gyenge_gyokok_dokumentalt_alnegativ(self):
+        # a modulfej „Álnegatív kockázat (gyenge gyökök)” sora: III-ה, I-נ, üreges gyök; ha ez változik, a modulfejet is frissíteni kell
+        for igeh, lxx in (('וַיַּעַשׂ (vajjaas)', 'עָשָׂה (ásá)'), ('וַיִּתֵּן (vajjitten)', 'נָתַן (nátan)'),
+                          ('וַיָּשֶׂם (vajjászem)', 'שׂוּם (szúm)')):
+            t = ('| [1Móz 1:1](#ige-1) | x — ' + igeh + ' | y |\n\n' + LXX_FEJ + '| 1Móz 1:1 | 1Móz 1:1 | ' + lxx + ' | g | egyező |\n')
+            self.assertEqual(sorok_ok(t, 'LXX-TOKEN'), [], igeh)
 
     def test_negativ_nincs_igehely_sor(self):
         t = LXX_FEJ + '| Jóel 2:32 | Jóel 3:5 | קֹרֵֽא (kóré) | ἐπικαλέσηται (epikaleszétai) | egyező |\n'
