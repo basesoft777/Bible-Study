@@ -62,7 +62,7 @@ ELOF = [
     {'id': 'X-001', 'igehely': 'Ez 8:17', 'gerinc_elem': 'málé+chámász', 'strong': 'H2555'},
 ]
 VERSEK_KELL = ['Ézs 24:5-6', 'Hós 4:1-3', '1Móz 4:14', '1Móz 6:11', '1Móz 8:21', 'Ez 7:23', 'Ez 8:17', 'Ez 12:19', '2Kir 17:23', '1Kir 14:15',
-               'Ámós 9:8', '5Móz 27:15', '1Kir 13:34', 'Jer 23:10']
+               'Ámós 9:8', '5Móz 27:15', '1Kir 13:34', 'Jer 23:10', 'Zsolt 74:20']
 
 _KORNYEZET = {}
 
@@ -191,6 +191,24 @@ class GepiProbak(unittest.TestCase):
     def test_erec_jelzes(self):
         sorok = futtat('Az özönvíz előtt a föld romlott meg (1Móz 6:11).')
         self.assertTrue(any(s.jelzes and 'H0776' in s.bizonyitek for s in sorok))
+
+    # F241-KU6-KIS-ao (naplok/F241_KI12_mondatparok.md 1. pont, a K106 jóváhagyott első alakja): a „föld szava itt az
+    # erec, nem a lánc szava” tagadott fordulat épp a lánc szavának (adámá, H0127) hiányát mondja ki; ma a POZITIV
+    # minta jelenlétet olvas ki belőle, és ELTÉR-t ad (álpozitív)
+    K106_ELSO = ('A zsoltáros Istent a szövetségre emlékezteti, „mert telve vannak e földnek rejtekhelyei zsaroló '
+                 'tanyákkal.” A héberben itt is az erőszak (chámász) és a megtelés igéje (málé) áll, de nem a föld telik '
+                 'meg, hanem a föld rejtekhelyei, és a föld szava itt az erec, nem a lánc szava; a zsoltáros a '
+                 'szövetségre hivatkozva kér változást.')
+
+    def test_tagadott_szojelenlet_nem_elter(self):
+        sorok = futtat(self.K106_ELSO, forras='adat:kapcsolodas', alap_ref='Zsolt 74:20')
+        self.assertNotIn(('Zsolt 74:20', 'ELTÉR'), iteletek(sorok, 'szójelenlét'),
+                         [s.bizonyitek for s in sorok if s.itelet == 'ELTÉR'])
+
+    def test_allitott_szojelenlet_tovabbra_is_elter(self):
+        # őr: a tagadás nélküli állítás („a föld szava áll”) a versben nem álló adámára továbbra is ELTÉR
+        sorok = futtat('A héberben itt a föld szava áll.', forras='adat:kapcsolodas', alap_ref='Zsolt 74:20')
+        self.assertIn(('Zsolt 74:20', 'ELTÉR'), iteletek(sorok, 'szójelenlét'))
 
 
 KAPCS_KOZEPES = [{'forras_igehely': '1Móz 6:11', 'cel_igehely': 'Ez 8:17', 'id': 'X-001', 'tipus': 'Párhuzam',
