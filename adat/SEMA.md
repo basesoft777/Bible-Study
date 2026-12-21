@@ -3562,7 +3562,15 @@ kiírja. **Következmény, szándékosan:** a KI16.5 alapmérése előtt minden 
 alapmérés hiányzik”); utána minden ilyen PR újramérést kíván (a csak döntést hozó, `DONTESEK.md`-t vagy `dontesek/uj/*.md`-t író PR nem: a B51 nem lapbemenet), a lapgenerálás a VPS gépsorán megy (a CI lapot nem
 generál). **Állapot** (a kimenet táblája): `KÉSZ` (0), `KIVÉTEL` (a szám legfeljebb a kivétel `db`-je), `NYITOTT`.
 **KI18:** `--ki18-kapu --egyezes <mappa>`: a KI18-ban generált négy lap sha256-ja a táblabeli; eltérésnél BUKÁS és
-megállás. **Teszt:** `eszkozok/teszt_lap_hibaszam.py` (T1–T9 és a független ellenőr M1–M9 mutációi). A tábla
+megállás. **A Codex-bírálat (#1354) után:** a lap sha256-ja a CRLF -> LF normalizált bájtokra készül (platformfüggetlen);
+a Git-utak idézőjel nélkül (`core.quotepath=false`), az idézőjelezett ékezetes út visszafejtve; a TSV-fejléc BOM-ja nem
+hiba; a törölt fájl is lapbemenet, ha a lapkód a nevét említi (`adat/`) vagy a modulját importálja (`eszkozok/*.py`); az
+import-gráf a repó gyökeréről (`eszkozok.x`) is old; a tesztkizárás csak `.py`-ra áll; a név szerinti felismerés bármely
+kiterjesztésre. F3: az alap olvashatatlan, hibás vagy nem teljes táblája BUKÁS (a növekedés nem mérhető). F4: a kész ok
+az alap `hibaokok.tsv`-jéből is kész (a kész állapot a kapun át nem vonható vissza). A kapu a `DONTESEK.md` és a
+`dontesek/uj/*.md` változásakor is fut (a kivétel döntése utólag nem törölhető csendben). A bootstrap-mentesség csak akkor
+él, ha sem a merge-base, sem az `origin/main` nem hordozza a kaput (a régi ősű ág nem kapja meg). A bekötés: ha a
+repóban hiányzik az `eszkozok/lap_hibaszam.py`, HIBA; a változáslista nélküli hívásnál a kapu maga számolja a diffet; a `futtat.py` által megadott, de fel nem oldható diff-alap vagy -fej BUKÁS (F3: a növekedés nem mérhető), a régi helyi `origin/main`-re csak a hívó alap nélküli (CLI) használata esik vissza. **A lapok származása:** a lapok mappájában a `FEJ` fájl (a generálás 40 jegyű commitja) kötelező: a `--meres` megáll, ha hiányzik vagy nem a mért fej; az `--elonezet-gyoker` ellenőrzés F2-vel bukik, ha a `FEJ` nem a táblabeli fej, és nem is annak olyan őse, amelytől a mért fejig nincs lapbemenet- vagy mérőváltozás (BOM-tűrő). A `FEJ` nem hamisításbiztos (a CI nem generál lapot; a hamisítás elleni védelem a `kesz` sha256-os újraszámolása a kapitány gépén és a KI18 független újragenerálása), de a régi lap új fejhez rendelését megnehezíti. **Elfogadott maradék:** a tábla és a találatlista együtt, kézzel is módosítható; ezt a CI nem zárja ki, a `kesz` újraszámolása és a KI18 igen (külső bírálat #1354, 1. lelet). **Teszt:** `eszkozok/teszt_lap_hibaszam.py` (T1–T9 és a független ellenőr M1–M9 mutációi). A tábla
 `split('\t')`-bel olvasandó.
 
 ### 2.106 `lap_hibaszam_kivetelek.tsv` — az E56 kivételei a kiadandó lapon (F241-KI16.4, D53, 2026-12-21)
@@ -3583,10 +3591,13 @@ sorok `#` megjegyzések.
 | `indok` | miért maradhat a hely a lapon (nem üres) |
 | `proveniencia` | `manual` vagy `scope=… \| forras=… \| ts=…` |
 
-**Kulcs:** (`ok_id`, `lap`). **Kapu:** E56, F5 a kivétel, amelynek `dontes`-ében olyan DT-szám áll, amely sem a
+**Kulcs:** (`ok_id`, `lap`). **Kapu:** E56, F5 a kivétel, amelynek DT-száma létezik, de a döntés sorában nem áll az
+ok és a lap azonosítója (tárgyidegen döntés), vagy amelynek `dontes`-ében olyan DT-szám áll, amely sem a
 `DONTESEK.md`, sem a `dontesek/uj/*.md` táblasorának első cellájában nincs (a fej commitjában), vagy amelynek nincs DT-száma,
 és a `szerkeszto_idezet`-e sem érvényes; F7 a hibás fejléc, mezőszám, ok, lap, a nem pozitív `db`, az üres `indok`, a hibás
-proveniencia és a kétszer álló kulcs. A hibás sor semmit nem takar.
+proveniencia, a kétszer álló kulcs, a nem `-` és nem csak DT-számokból álló `dontes` és a nem `-` és nem egyetlen
+„…” idézetből álló `szerkeszto_idezet`. Az idézet gépi minimuma: legalább 15 nem szóköz jel és 3 legalább kétbetűs szó.
+A hibás sor semmit nem takar.
 
 ## 3. Integritási szabályok
 

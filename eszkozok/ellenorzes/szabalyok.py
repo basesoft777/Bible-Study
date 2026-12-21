@@ -5170,12 +5170,21 @@ def e56_lap_hibaszam(fajlok=None, diff_alap=None, diff_fej=None, esemeny='', roo
     if esemeny == 'push':
         return []
     if not os.path.isfile(os.path.join(root, 'eszkozok', 'lap_hibaszam.py')):
+        if os.path.isdir(os.path.join(root, 'eszkozok', 'lapgen')) and os.path.isfile(os.path.join(root, 'adat', 'lapgen_bemenetek.tsv')):
+            return [Talalat('E56', SZINT['E56'], 'eszkozok/lap_hibaszam.py', 0,
+                            'a lapszintű hibaszám kapu fájlja hiányzik a repóból: az E56 nem mérhet (a „nem tudom” nem zöld)')]
         return []   # nem ennek a repónak a szerkezete (pl. a szabály-tesztek ideiglenes gyökere)
     LH = _lap_hibaszam_modul()
-    valtozott = [f.replace('\\', '/') for f in (fajlok or [])]
+    valtozott = None if fajlok is None else [LH.utvonal(f) for f in fajlok]   # None: a kapu maga számolja a diffet
     # Az alap és a fej a `futtat.py` diffjéé (`--diff-alap`, `--diff-fej`); ha nem oldható fel: `origin/main` és `HEAD`.
-    alap = diff_alap if LH.rev(root, diff_alap) else LH.alap_ref(root)
-    fej = diff_fej if LH.rev(root, diff_fej) else 'HEAD'
+    # Megadott, de fel nem oldható alap vagy fej: BUKÁS (a „nem tudom” nem zöld; a régi helyi `origin/main` tartalék elnyelte a
+    # növekedést, külső bírálat #1354). Tartalék csak akkor, ha a hívó nem adott alapot/fejet (a CLI, a helyi használat).
+    for _nev, _ref in (('alap', diff_alap), ('fej', diff_fej)):
+        if _ref and not LH.rev(root, _ref):
+            return [Talalat('E56', SZINT['E56'], 'adat/lap_hibaszam.tsv', 0,
+                            '[F3 a mérés alapja nem oldható fel] a `futtat.py` diff-%s (%s) nem feloldható: a növekedés nem mérhető' % (_nev, _ref))]
+    alap = diff_alap if diff_alap else LH.alap_ref(root)
+    fej = diff_fej if diff_fej else 'HEAD'
     buk, _ = LH.ellenoriz(root, alap=alap, fej=fej, valtozott=valtozott, kotelezo=False)
     return [Talalat('E56', SZINT['E56'], fajl, sor,
                     '[%s %s] %s' % (felt, LH.FELTETELEK.get(felt, ''), uzenet)) for felt, fajl, sor, uzenet in buk]
