@@ -150,7 +150,7 @@ Hat hely a lánc szavai nélkül is ide tartozik, mert a lánc szerkezetét más
 
 **Két szó, amely kikerült.** A gonoszság (ra') és egy másik átok-ige (qalal) korábban a lánc szavai között állt. A szócikk mostani kiadása ezeket nem tekinti a lánc szavainak, mert a motívum határát megadó hat héber szó között nem szerepelnek; az az 571, illetve 71 vers, amelyben csak ezek állnak, csoportosan kizárva szerepel. Az 1Móz 6:5 ezért tematikus helyként áll a listán, az 1Móz 8:21 pedig a föld szaván (adámá) át, amely ugyanabban a versben áll.
 
-*Proveniencia: a két kizárt blokk verseinek száma: scope=adat/jeloltek.tsv (HAMART-001, blokk-sor H7451: 1Kir 1:52; H7043: 1Kir 2:8) | forras=split('\t') | n=571, 71 | ts=2026-12-21*
+*Proveniencia: a két kizárt blokk verseinek száma: scope=adat/jeloltek.tsv (HAMART-001, blokk-sor H7451: 1Kir 1:52; H7043: 1Kir 2:8) | forras=adat/jeloltek.tsv | n=571, 71 | ts=2026-12-21*
 
 **Melyik görög szöveg a mérce.** Az újszövetségi helyeknél a Károli alapszövege, a Textus Receptus a mérce. A motívum öt lexikai újszövetségi helyén a lánc szava a Textus Receptusban és a kritikai kiadásokban ugyanott áll. A hatodik, a Jel 22:3, tematikus hely, a lánc szava nélkül; „elátkozott” szava a kritikai kiadásokban és a STEPBible Textus Receptus-adatában κατάθεμα (katathema), a Thayer-szótár a Textus Receptus egy kiadásának κατανάθεμα (katanathema) alakját veszi címszónak; a jelentés mindkettőben: elátkozott dolog. A vizsgált, de kizárt helyek közül a Ján 7:49-ben a Textus Receptus az átkozott szavát (ἐπικατάρατος) hozza, a kritikai kiadás rokon alakot (ἐπάρατος); a hely a farizeusok átkozódása, ezért nem tartozik ide.
 
