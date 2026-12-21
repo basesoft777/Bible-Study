@@ -40,7 +40,13 @@ def valasz_hossz(bemenet):
     v = bemenet.get('tool_response')
     if v is None:
         return 0
-    return len(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+    if isinstance(v, str):
+        return len(v)
+    # Bash-válasz: csak a látott kimenet (stdout + stderr) számít, a válaszobjektum többi mezője nem
+    # (2026-12-21: egy egysoros kimenetre 40052 karakteres jelzés jött a szerializált objektumból)
+    if isinstance(v, dict) and any(isinstance(v.get(k), str) for k in ('stdout', 'stderr')):
+        return sum(len(v.get(k) or '') for k in ('stdout', 'stderr') if isinstance(v.get(k), str))
+    return len(json.dumps(v, ensure_ascii=False))
 
 
 def feldolgoz(nyers):
