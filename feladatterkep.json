@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-20",
-   "commit": "6d764d324"
+   "datum": "2026-12-21",
+   "commit": "b79809fb4"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7529,6 +7529,16 @@
      "🟢"
     ],
     "sor": 1155
+   },
+   {
+    "id": "DT1228",
+    "feladat": "F241-KI16.4: a lapszintű hibaszám gépi kapuja (E56)",
+    "kerdes": "A terv (`naplok/F241_KI16_TERV_2026-12-21.md` 5. pont) hét bukási feltételét hogyan köti a CI a repó valóságához: mi a lapbemenet, mikor mér a kapu, mi számít „nincs mérés”-nek, mi a kijárat, és mit takar a kivétel?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1156
    }
   ],
   "javasolt": [],
