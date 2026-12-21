@@ -47,7 +47,7 @@ Alap: a szerkesztő, 2026-12-21: „Igen, a csomagot”; a kapitány briefje (`m
   - A `lap_db` `None`, ha a referencia-pár hiányzik.
   - Az ismert-bukás sor kikerült.
 - **Tesztek:** 20 + 62 OK; a bdb_tagolas 11, OK (1 várt bukás); F245 rendben.
-- **A teljes adaton (a kapitány kérése):** a VERSSZAM örökölt ága javítás előtt 8 találatot adott: a H0423 1Móz 24:11 és hét arámi H8034 (Ezsd 5:10, 5:14, 6:12; Dán 4:5, 4:15, 4:16, 5:12), mind a fejrészen kívül, álpozitív. Javítás után 1 maradt: a H0423 1Móz 24:11. A számláló táblai találatai: H7121 Hós 4:4 (fej-ág) és H0423 1Móz 24:11 (örökölt ág).
+- **A valódi adaton (a kapitány kérése; a hatókör a három alaplap — HAMART, ISTENTISZT, TEREMT — 13 Strongja, nem a 2.29 mind a 2009 örökölt fej-sora):** a VERSSZAM örökölt ága javítás előtt 8 találatot adott: a H0423 1Móz 24:11 és hét arámi H8034 (Ezsd 5:10, 5:14, 6:12; Dán 4:5, 4:15, 4:16, 5:12), mind a fejrészen kívül, álpozitív. Javítás után 1 maradt: a H0423 1Móz 24:11. A számláló táblai találatai: H7121 Hós 4:4 (fej-ág) és H0423 1Móz 24:11 (örökölt ág).
 - **A mért szám (`hibaokok.tsv` VERSSZAM `utana`):** a számláló teljes futása előnézetet kíván, helyben nem futtatható (kilépési kód 2, a mainen is). A tábla `utana` értéke ezért ebben a PR-ban nem változik; a q) a teljességet 0/1 → 1/1-re emeli. A frissítés a következő előnézetes mérésnél jön, ezt a kapitány elé visszük.
 
 ## Ellenőrzés

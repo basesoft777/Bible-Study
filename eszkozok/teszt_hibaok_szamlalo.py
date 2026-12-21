@@ -276,6 +276,9 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         tabla_db, lap_db, peldak = HS.szamol_sece_homonim_alsor()
         kimenet = HS.sor_4col('x', tabla_db, lap_db, peldak).split('\t')[3]
         self.assertIn('G1311|H2717', kimenet)
+        # az újraellenőrzés lelete (2026-12-21): a None csak akkor áll, ha a hiányos mérés valódi eltérést NEM talált; a
+        # talált eltérések száma (itt 1) nem veszhet el (alsó korlát; a nem teljességet a „nem mérhető” példa jelöli)
+        self.assertEqual(lap_db, 1)
         self.assertIn('ROSSZ-GLOSSZA', kimenet)
         elteres = next(i for i, p in enumerate(peldak) if 'ROSSZ-GLOSSZA' in p)
         hianyzo = [i for i, p in enumerate(peldak) if 'nem mérhető' in p]
