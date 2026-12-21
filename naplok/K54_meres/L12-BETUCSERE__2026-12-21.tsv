@@ -1,0 +1,24 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	1709	L12-BETUCSERE	VALÓDI	adat	Lap: `עָשָׂח` (ה helyett ח); TAHOT 1Sám 29:7: תַעֲשֶׂה; a `עשח` alak a TAHOT-ban nincs (0), a `עשה` 636-szor; a nyers BDB betűhibája.
+HAMART-001	1718	L12-BETUCSERE	VALÓDI	adat	Lap: `אושׁ` (אִישׁ helyett י→ו); TAHOT 1Sám 30:22: אִישׁ; `אוש` a TAHOT-ban 0, `איש` 1672 helyen; nyers BDB betűhiba (BDB_teljes_unabridged.tsv:6966).
+HAMART-001	1757	L12-BETUCSERE	VALÓDI	adat	Lap: `מפגי` (Hós 10:15, נ helyett ג); TAHOT Hós 10:15: מִפְּנֵי; `מפגי` a TAHOT-ban 0; nyers BDB betűhiba.
+ISTENTISZT-001	709	L12-BETUCSERE	VALÓDI	adat	Lap: `קְלרא` (arámi); a `קלרא` a TAHOT-ban 0, a `קרא` 141 helyen; ugyanabban a szócikkben `óarámi קרא` áll; nyers BDB-hiba (BDB_teljes_unabridged.tsv:6660; extra ל).
+ISTENTISZT-001	714	L12-BETUCSERE	VALÓDI	adat	Lap: `וְקָרָזת` (vekárázt); TAHOT 1Móz 16:11: וְקָרָאתְ (ו+קראת); `וקרזת` 0; nyers BDB betűhiba (א→ז), a magyar átírás is átvette.
+ISTENTISZT-001	753	L12-BETUCSERE	VALÓDI	adat	Lap: `בְּאָוְבֵי` (felolvasni, ... a tekercset); a `באובי` a TAHOT-ban 0; az elvárt בְּאָזְנֵי; nyers BDB betűhiba (ז→ו, נ→ב).
+ISTENTISZT-001	831	L12-BETUCSERE	VALÓDI	adat	Lap: `אַוְּכִּיר` (אַזְכִּיר helyett ז→ו); TAHOT 2Móz 20:24: אַזְכִּיר; `אוכיר` 0, `אזכיר` 4; nyers BDB-hiba (BDB_teljes_unabridged.tsv:7501).
+ISTENTISZT-001	831	L12-BETUCSERE	VALÓDI	adat	Lap: `וֶה` (2Móz 3:15); TAHOT: זֶה שְּׁמִי; `וה` mint önálló szó 0, `זה` 1191; betűcsere ז→ו.
+ISTENTISZT-001	831	L12-BETUCSERE	VALÓDI	adat	Lap: `עְבָאוֺת` (Ámós 4:13); TAHOT Ámós 4:13: צְבָאוֹת; `עבאות` 0, `צבאות` 294; betűcsere צ→ע.
+ISTENTISZT-001	831	L12-BETUCSERE	VALÓDI	adat	Lap: `הִןכִּיר` (a שֵׁם igéi közt); a `הוכיר/הןכיר` alak a TAHOT-ban nincs, a `הזכיר` 9 helyen áll; betűcsere ז→ן.
+ISTENTISZT-001	831	L12-BETUCSERE	VALÓDI	adat	Lap: `אֲוַמֵּר לְשִׁמְך` (2Sám 22:50); TAHOT: אֲזַמֵּר (a TAHOT-ban `אזמר` 5 hely); a lap alakja ז→ו betűcsere.
+HAMART-001	1718	L12-BETUCSERE	MEGTALÁLT	adat	H22: `אושׁ` ma is áll (TAHOT 1Sám 30:22 אִישׁ), a hely a találatok között áll.
+ISTENTISZT-001	709	L12-BETUCSERE	MEGTALÁLT	adat	I11: `קְלרא` ma is áll (a TAHOT-ban 0; a szócikk `óarámi קרא`-t ír), a hely a találatok között áll.
+ISTENTISZT-001	714	L12-BETUCSERE	MEGTALÁLT	adat	I12: `וְקָרָזת` ma is áll (TAHOT 1Móz 16:11 וְקָרָאתְ), a hely a találatok között áll.
+ISTENTISZT-001	831	L12-BETUCSERE	MEGTALÁLT	adat	I18: `אַוְּכִּיר` ma is áll (TAHOT 2Móz 20:24 אַזְכִּיר), a hely a találatok között áll.
+HAMART-001	1757	L12-BETUCSERE	MEGTALÁLT	adat	Előző mérés új helye: `מפגי` (Hós 10:15; TAHOT מִפְּנֵי) ma is áll; a hely a találatok között áll (HAMART-001 1757 L12): a javítókör bővítése működik.
+ISTENTISZT-001	753	L12-BETUCSERE	MEGTALÁLT	adat	Előző mérés további alakja `בְּאָוְבֵי` ma is áll (TAHOT-ban 0); a hely a találatok között áll.
+ISTENTISZT-001	831	L12-BETUCSERE	MEGTALÁLT	adat	További alak `אֲוַמֵּר` (2Sám 22:50, TAHOT אֲזַמֵּר) ma is áll; a hely a találatok között áll.
+ISTENTISZT-001	831	L12-BETUCSERE	MEGTALÁLT	adat	További alak `וֶה` (2Móz 3:15, TAHOT זֶה) ma is áll; a hely a találatok között áll.
+ISTENTISZT-001	831	L12-BETUCSERE	MEGTALÁLT	adat	További alak `הִןכִּיר` (TAHOT הזכיר 9 hely, `הןכיר` 0) ma is áll; a hely a találatok között áll.
+ISTENTISZT-001	831	L12-BETUCSERE	MEGTALÁLT	adat	További alak `עְבָאוֺת` (Ámós 4:13, TAHOT צְבָאוֹת) ma is áll; a hely a találatok között áll.
+HAMART-001	1709	L12-BETUCSERE	MEGTALÁLT	adat	További alak `עָשָׂח` (1Sám 29:7, TAHOT תַעֲשֶׂה) ma is áll; a hely a találatok között áll.

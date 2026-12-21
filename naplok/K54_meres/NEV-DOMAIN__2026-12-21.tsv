@@ -1,0 +1,10 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	3184	NEV-DOMAIN	VALÓDI	generátor	„Hogyan idézd”: *Logosz-lexikon*, https://logoszlexikon.hu/HAMART-001/2; a név Biblialex, a domain biblialex.org (DT899, DT1050); forrás: lexikon_general.py:679-681 (LEXIKON_CIM_HU, KANONIKUS_ALAP_URL)
+ISTENTISZT-001	1540	NEV-DOMAIN	VALÓDI	generátor	Hogyan idézd: *Logosz-lexikon*, https://logoszlexikon.hu/ISTENTISZT-001/1; helyes Biblialex/biblialex.org (DT899, DT1050); lexikon_general.py:679-681
+TEREMT-001	1232	NEV-DOMAIN	VALÓDI	generátor	Hogyan idézd: *Logosz-lexikon*, https://logoszlexikon.hu/TEREMT-001 (kiadás előtti verzió); Biblialex/biblialex.org a helyes (DT899, DT1050); ugyanaz a konstans; a lap „Logos Bible Software” (SBL-jog) más, szándékosan nem találat
+ANTROP-001	1359	NEV-DOMAIN	VALÓDI	generátor	Hogyan idézd: *Logosz-lexikon*, https://logoszlexikon.hu/ANTROP-001; Biblialex/biblialex.org a helyes (DT899, DT1050); lexikon_general.py:679-681
+HAMART-001	3184	NEV-DOMAIN	MEGTALÁLT	generátor	ismert hely (KI15 K1): ma is áll; a találatok között
+ISTENTISZT-001	1540	NEV-DOMAIN	MEGTALÁLT	generátor	ismert hely (KI15 K2): ma is áll; a találatok között
+TEREMT-001	1232	NEV-DOMAIN	MEGTALÁLT	generátor	a korábbi mérés új helye: ma is áll; a találatok között; saját keresés (logosz[ -]?lexikon, logoszlexikon): a négy lapon 4 „Hogyan idézd” sor, mind találat
+ANTROP-001	1359	NEV-DOMAIN	MEGTALÁLT	generátor	a korábbi mérés új helye: ma is áll; a találatok között

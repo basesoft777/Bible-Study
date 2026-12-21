@@ -1,0 +1,6 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	3050	LXX-TOCSALAD	VALÓDI	generátor	mondat: 266 versből 252 versben (95%) „ez a szó áll”, lemma ἁμαρτάνω; a 4.6 pont (1916): ἁμαρτάνω 32 vers (ἁμαρτία 243); három szám: mondat M=252, 4.6 X=32, számláló küszöb M>X; a szám a ἁμαρτ- tőcsaládé (hatastortenet.py:396)
+HAMART-001	3052	LXX-TOCSALAD	VALÓDI	generátor	mondat: 56 versből 26 versben (46%) „ez a szó áll”, lemma ἀδικία; a 4.6 pont (1918): ἀδικία 15 vers; három szám: mondat M=26, 4.6 X=15, számláló küszöb M>X; tőcsaládszám
+HAMART-001	3050	LXX-TOCSALAD	MEGTALÁLT	generátor	ismert hely (KI15 H34): ma is áll; a találatok között
+HAMART-001	3052	LXX-TOCSALAD	MEGTALÁLT	generátor	ismert hely (KI15 H35): ma is áll; a találatok között; az „is ez a szó áll” mondat 4 helyen áll (HAMART 3049: 188<=200 γῆ, TEREMT 1102: 27<=30 ἄβυσσος, mindkettő M<=X, helyes), nincs kimaradt hely

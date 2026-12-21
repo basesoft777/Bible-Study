@@ -1,0 +1,6 @@
+# modell: Sonnet 5.5 (szamlalo-ellenor alágens, a KI16.1–KI16.3 mérő-gazda indította) | alap: main 58e5eb521–dca7bd606–9e2f4e558–d9911f6a8 (a KI14-es lap, D:/Claude/scratch-ki14) | 2026-12-21 | a KI16.5 alapmérése (main 7cbe99c96) a számlálók négy-lapos összegével egyezik
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	1095	THAYER-OCR	VALÓDI	adat	Lap: „γῆ κατάρας ἐγγύς, Isten közelében”; TAGNT Zsid 6:8: κατάρας = „a curse”, ἐγγύς = „near to”, θεοῦ nincs a versben; a nyers konkordancia/Thayer_teljes.tsv:2627 OCR-je „near by God” (valódi: near to a curse), a fordítás ezt viszi (adat/forditasok.tsv:8053).
+HAMART-001	1095	THAYER-OCR	NEM ELDÖNTHETŐ	-	Lap: „szemben εὐλογία szóval: átkozottnak lenni”; a nyers OCR „opposed to εὐλογία to being cursed (which see)”, a magyar ennek szó szerinti, értelmes fordítása; a nyomtatott Thayer szövege nincs a repóban, hogy a nyers OCR hibás-e, nem dönthető el.
+HAMART-001	1095	THAYER-OCR	MEGTALÁLT	adat	H11: a hiba áll (TAGNT Zsid 6:8 κατάρας ἐγγύς = near to a curse; nyers „near by God”), a hely a találatok között áll.
+HAMART-001	1095	THAYER-OCR	NEM IGAZOLT	-	H12 („szemben εὐλογία szóval: átkozottnak lenni”): a hiba nem igazolt: a magyar mondat a nyers OCR („opposed to εὐλογία to being cursed (which see)”) szó szerinti fordítása, a nyomtatott Thayer szövege nincs a repóban; a hely egyébként a találatok között áll (1095).
