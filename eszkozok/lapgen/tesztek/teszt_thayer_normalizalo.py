@@ -378,6 +378,8 @@ class ThayerFa(unittest.TestCase):
         ('G4614', None), ('G5085', None), ('G4133', None), ('G3754', None),
         ('G2596', None), ('G0040', None), ('G3930', None),              # E4
         ('G1894', 'mikor már, minthogy már'),                           # K2: az E1 a nyelvtani előtag után is
+        # az Opus-ellenőr E-3/E-4 lelete (kapitányi döntés, 2026-12-21): a B0-9-ig csak az alak (None)
+        ('G5228', None), ('G1909', None), ('G1280', None),
     )
     ELLENORI_TILTOTT = (                                                # E4: a mai rossz érték nem maradhat
         ('G4066', 'a lakosaira'),
@@ -385,7 +387,7 @@ class ThayerFa(unittest.TestCase):
     # K2 (kapitányi döntés, 2026-12-21): a G4771, G1909, G1280 mércéje lazul — bármi lehet, ami a független kapun
     # átmegy (a None is); a végleges glossza a B0-9-ben. A régi rossz értékük („amely …”, „a görög Bibliában csak
     # Lukácsnál”) a kapun fennakad, így nem maradhat.
-    ELLENORI_LAZA = ('G4771', 'G1909', 'G1280')
+    ELLENORI_LAZA = ('G4771',)  # a G1909 és a G1280 2026-12-21 óta az ELLENORI_VART-ban (None)
     # K1 (A) (kapitányi döntés, 2026-12-21): a csonkuló „tulajdonképpen” darab után csak érvényes következő darabra
     # lépünk; a kapu ezeket név szerint engedi (legfeljebb 5), új értékük a jelentésbe, és javulás kell legyen
     D7C_ENGEDETT = ('G1577', 'G0662', 'G0303')
