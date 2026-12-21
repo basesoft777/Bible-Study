@@ -56,6 +56,16 @@ class Pozitiv(unittest.TestCase):
         szoveg = 'a csoportosan kizárt 573 vers közül az első'
         self.assertEqual(len(proza.talalatok('HAMART-001', szoveg)), 1)
 
+    def test_ket_hibas_elofordulas_egy_sorban(self):
+        # minden előfordulás számít: két hibás hely egy sorban = 2 találat
+        szoveg = ('a csoportosan kizárt 573 vers közül az első; '
+                  'és a másik 573 vers is kizárt')
+        self.assertEqual(len(proza.talalatok('HAMART-001', szoveg)), 2)
+        # a számpár és az elavult szám ugyanazon a helyen: 1 találat, de a
+        # második, külön hely is külön számít
+        szoveg = H37 + ' Máshol: 573 vers.'
+        self.assertEqual(len(proza.talalatok('HAMART-001', szoveg)), 2)
+
     def test_i22(self):
         t = proza.talalatok('ISTENTISZT-001', 'x\n' + I22)
         self.assertEqual([(o, n) for o, n, _ in t], [('PROZA-TENY', 2)])

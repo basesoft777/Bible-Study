@@ -39,21 +39,17 @@ HIBA 1 — HAMART-001, `motivumok/HAMART-001.md:149`, lap-sor 3145 (H37):
   teszt és a `--adat-ellenorzes` a jeloltek.tsv-ből veti össze őket.
 
 HIBA 2 — ISTENTISZT-001, `motivumok/ISTENTISZT-001.md:55`, lap-sor 1086 (I22):
-  „… az Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez sorolja” — a lap az
-  1Kir 18:24-et „az Úr nevét hívó” helyként jellemzi, és ezt állítja szembe a
-  BDB hamis-istenek jelentésével. A KI15 szerint a tévedés: a BDB az 1Kir 18:24-et
-  a בְשֵׁם אֲ׳ (kárá besém … „a ti istenetek nevén”) fordulat miatt idézi a
-  4. jelentésnél, nem az Úr nevének hívásaként; az Úr nevének segítségül hívása
-  a vers másik fele (a 18:24 mindkét nevet tartalmazza).
+  „… az Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez sorolja” — HAMIS
+  állítás (a kapitány döntése, 2026-12-21): a BDB 4. jelentése („hamis
+  istenekről”) az 1Kir 18:24-25, 26-ot egy isten nevén hívásként idézi, abból
+  a mondatból („hívjátok segítségül a ti isteneteknek nevét”), nem az Úr nevét
+  hívó mondatból; a lap tehát tévesen állítja, hogy a BDB az „Úr nevét hívó”
+  1Kir 18:24-et sorolja a hamis istenekhez.
   Igazolás (repó-adat): `adat/bdb_szakasz_hu.tsv:33923` (H8034, BDB8776, 4.
   jelentés: „hamis istenekről … בְשׁ ׳קָרָא ׳א 1Kir 18:24-25, 26”) és
-  `adat/bdb_vers_jelentes.tsv:150058` (H8034, 1Kir 18:24, I … -/4). Ebből az
-  adat azt igazolja, hogy a BDB a 18:24-et a 4. (hamis istenek) jelentés alatt
-  idézi; azt NEM igazolja a repó adata, hogy a mondat ezen belül melyik fele
-  (Úr / más isten) miatt áll ott — ez a KI15 értelmezése (a BDB-sor héber
-  jelölése: א׳ = „más” isten). A számláló ezt nem bírálja el, csak a lapon álló
-  téves megfogalmazást keresi; a javítás tartalmát (a KI16.8) a próza gazdája
-  dönti.
+  `adat/bdb_vers_jelentes.tsv:150058` (H8034, 1Kir 18:24, I … -/4). A
+  számláló a lapon álló téves megfogalmazást keresi; a javítás szövegét
+  (KI16.8) a próza gazdája írja.
   Minta: a „Úr nevét hívó 1Kir 18:24” szerkezet, amelyet ugyanabban a mondatban
   (a következő ponttal vagy pontosvesszővel záródó szakaszban, legfeljebb
   120 karakterre) „hamis isten…” követ. Whitespace-robusztus (szóköz, NBSP,
@@ -123,20 +119,20 @@ _RE_KIR = re.compile(
 
 def _sor_talalatok(lap_id: str, sor: str) -> list:
     """Egy (már tisztított) sor találatai: az idézetek listája."""
-    ki = []
+    talalt = []  # (kezdet, veg, idezet); minden előfordulás számít
     if lap_id == 'HAMART-001':
         for m in _RE_PAR.finditer(sor):
             par = (int(m.group(1)), int(m.group(2)))
             if par != HELYES_BLOKKSZAM:
-                ki.append(m.group(0))
+                talalt.append((m.start(), m.end(), m.group(0)))
         for m in _RE_ELAVULT.finditer(sor):
-            idezet = m.group(0)
-            if not any(idezet in k or k in idezet for k in ki):
-                # a (a) minta már megfogta, ha a számpár részeként áll
-                ki.append(idezet)
+            # csak az egyazon pozíción átfedő (a) mintával közös találat duplikátum
+            if not any(m.start() < v and k < m.end() for k, v, _ in talalt):
+                talalt.append((m.start(), m.end(), m.group(0)))
     for m in _RE_KIR.finditer(sor):
-        ki.append(m.group(0))
-    return ki
+        talalt.append((m.start(), m.end(), m.group(0)))
+    talalt.sort()
+    return [t[2] for t in talalt]
 
 
 def talalatok(lap_id: str, szoveg: str) -> list:
