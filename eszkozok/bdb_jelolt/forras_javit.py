@@ -319,6 +319,53 @@ KEZI_HEBER_SORREND = [
 KULSO_IGAZOLT_HEBER_SORREND = {
 }
 
+# F241-KI16.7 L11-SORREND (DT-F241ki167a, a kapitány, 2026-12-21): a két kiadandó lap (HAMART-001, ISTENTISZT-001) `jelolt_marad`
+# sorai, ahol a bármely-vers- és a hivatkozott-vers-próba nem döntött (egyik vagy mindkét alak áll, betűhiba, rövidítés), de a
+# TAHOT egy versében a javasolt szórend szavai ebben a sorrendben állnak, és a BDB.lexicon (második digitalizálás) is a javasolt
+# sorrendet hordozza. Kézi sor, `manual`: (strong, sorszam, forrás alak, javított alak = a szabály javaslata, indok a tanúval).
+# A generátor ellenőrzi, hogy a javaslat ma is ez; különben megáll. A gerésszel rövidített, nem dönthető futamok
+# `jelolt_marad` maradnak (naplok/F241_KI16_7_L11_kivetelek.tsv).
+KEZI_JELOLT_HEBER_SORREND = [
+    ('H0127', '5', 'מִןהָֿא ׳עָפָד', 'עָפָד מִןהָֿא׳',
+     'kézi döntés (DT-F241ki167a): a TAHOT 1Móz 2:7 versében a javított szórend áll (TAHOT_kivonat.tsv עפר :820, מן :821, אדמה :823), a BDB.lexicon (BDB109) is ebben a sorrendben (mássalhangzóváz szerint); a rövidített הָא׳ = הָאֲדָמָה'),
+    ('H0127', '6', 'הָא ׳רֶמֶס', 'רֶמֶס הָא׳',
+     'kézi döntés (DT-F241ki167a): a TAHOT 1Móz 1:25 versében a javított szórend áll (TAHOT_kivonat.tsv רמש :491, אדמה :493), a BDB.lexicon (BDB109) is ebben a sorrendben (mássalhangzóváz szerint); a rövidített הָא׳ = הָאֲדָמָה'),
+    ('H2555', '2', 'חָמָס וִיפֵהַ שֶׁקֶר עֵדֵי', 'עֵדֵי שֶׁקֶר וִיפֵהַ חָמָס',
+     'kézi döntés (DT-F241ki167a): a TAHOT Zsolt 27:12 versében a javított szórend áll (TAHOT_kivonat.tsv עדי :291636, שקר :291639, יפח :291640, חמס :291642), a BDB.lexicon (BDB2873) is ebben a sorrendben'),
+    ('H6975', '3', 'קוֺצִים בְּאֵשׁ', 'בְּאֵשׁ קוֺצִים',
+     'kézi döntés (DT-F241ki167a): a TAHOT Zsolt 118:12 versében a javított szórend áll (TAHOT_kivonat.tsv אש :301308, קוצים :301309), a BDB.lexicon (BDB7382) is ebben a sorrendben'),
+    ('H7451', '5', 'פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח', 'עָשָׂח רָ֔ע בְּעֵינֵי סַרְנֵי פְלשְׁתִּים',
+     'kézi döntés (DT-F241ki167a): a TAHOT 1Sám 29:7 versében a javított szórend áll (TAHOT_kivonat.tsv תעשה :170316, רע :170317, עיני :170319, סרני :170320, פלשתים :170321), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '14', 'רע אושׁ', 'אושׁ רע',
+     'kézi döntés (DT-F241ki167a): a TAHOT 1Sám 30:22 versében a javított szórend áll (TAHOT_kivonat.tsv איש :170993, רע :170994), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '15', 'הָרָע הַלֵּב', 'הַלֵּב הָרָע',
+     'kézi döntés (DT-F241ki167a): a TAHOT Jer 3:17 versében a javított szórend áll (TAHOT_kivonat.tsv לב :348464, רע :348467), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '16', 'הרע (כ)דבר עשׂה', 'עשׂה (כ)דבר הרע',
+     'kézi döntés (DT-F241ki167a): a TAHOT 5Móz 13:11 versében a javított szórend áll (TAHOT_kivonat.tsv דבר :440786, רע :440788), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '16', 'הרעות עשׂה', 'עשׂה הרעות',
+     'kézi döntés (DT-F241ki167a): a TAHOT Jer 3:5 versében a javított szórend áll (TAHOT_kivonat.tsv תעשי :348152, רעות :348154), a BDB.lexicon (BDB8032) is ebben a sorrendben'),
+    ('H7451', '26', 'רעה אהב', 'אהב רעה',
+     'kézi döntés (DT-F241ki167a): a TAHOT Mik 3:2 versében a javított szórend áll (TAHOT_kivonat.tsv אהבי :426327, רע :426328), a BDB.lexicon (BDB8034) is ebben a sorrendben'),
+    ('H7451', '26', 'מרעה שׁוּב', 'שׁוּב מרעה',
+     'kézi döntés (DT-F241ki167a): a TAHOT Jer 18:8 versében a javított szórend áll (TAHOT_kivonat.tsv שב :356127, רעת :356133), a BDB.lexicon (BDB8034) is ebben a sorrendben'),
+    ('H7451', '26', 'רָעַתרעתכם מפגי', 'מפגי רָעַתרעתכם',
+     'kézi döntés (DT-F241ki167a): a TAHOT Hós 10:15 versében a javított szórend áll (TAHOT_kivonat.tsv פני :420053, רעת :420054, רעתכם :420055), a BDB.lexicon (BDB8034) is ebben a sorrendben'),
+    ('H7121', '32', 'אַחֵר שֵׁם', 'שֵׁם אַחֵר',
+     'kézi döntés (DT-F241ki167a): a TAHOT Ézs 65:15 versében a javított szórend áll (TAHOT_kivonat.tsv שם :346078, אחר :346079), a BDB.lexicon (BDB7550) is ebben a sorrendben; a BDB itt 65:11-et ír; a שֵׁם אַחֵר az Ézs 65:15-ben áll'),
+    ('H8034', '8', 'שָׁם מאתשְֿׁמִי אַוְּכִּיר אֲשֶׁר בְּכָלהַֿמָּקוֺם', 'בְּכָלהַֿמָּקוֺם אֲשֶׁר אַוְּכִּיר מאתשְֿׁמִי שָׁם',
+     'kézi döntés (DT-F241ki167a): a TAHOT 2Móz 20:24 versében a javított szórend áll (TAHOT_kivonat.tsv מקום :42720, אשר :42721, אזכיר :42722, שמ :42724), a BDB.lexicon (BDB8776) is ebben a sorrendben; a záró שָׁם helyét a BDB.lexicon adja'),
+    ('H8034', '8', 'שָׁם אֶתשְֿׁמוֺ', 'אֶתשְֿׁמוֺ שָׁם',
+     'kézi döntés (DT-F241ki167a): a TAHOT 5Móz 12:5 versében a javított szórend áll (TAHOT_kivonat.tsv את :106236, שמ :106237, שם :106239), a BDB.lexicon (BDB8776) is ebben a sorrendben'),
+    ('H8034', '8', 'לוֺ עָשָׁה', 'עָשָׁה לוֺ',
+     'kézi döntés (DT-F241ki167a): a TAHOT Ézs 63:12 versében a javított szórend áll (TAHOT_kivonat.tsv עשות :345619, לו :345620–345621), a BDB.lexicon (BDB8776) is ebben a sorrendben'),
+    ('H8034', '9', 'לְעֹלָם שְּׁמִי וֶה', 'וֶה שְּׁמִי לְעֹלָם',
+     'kézi döntés (DT-F241ki167a): a TAHOT 2Móz 3:15 versében a javított szórend áll (TAHOT_kivonat.tsv זה :32665, שמי :32666, עולם :32669), a BDB.lexicon (BDB8776) is ebben a sorrendben'),
+    ('H8034', '9', 'שְׁמֶ֑ךָ יֹדְעֵי', 'יֹדְעֵי שְׁמֶ֑ךָ',
+     'kézi döntés (DT-F241ki167a): a TAHOT Zsolt 9:11 versében a javított szórend áll (TAHOT_kivonat.tsv יודעי :450987, שמ :450988), a BDB.lexicon (BDB8776) is ebben a sorrendben'),
+    ('H8034', '9', 'אֲוַמֵּר לְשִׁמְךָ', 'לְשִׁמְךָ אֲוַמֵּר',
+     'kézi döntés (DT-F241ki167a): a TAHOT 2Sám 22:50 versében a javított szórend áll (TAHOT_kivonat.tsv לשמך :185912–185915, אזמר :185916), a BDB.lexicon (BDB8776) is ebben a sorrendben'),
+]
+
 
 def heber_jel(c):
     """Héber betű (a prezentációs alak is), pontozás vagy geres / gerszajim: a kifejezés ezzel nem határos."""
@@ -350,6 +397,7 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
     bib = HS.Biblia(TAHOT_UT)
     hv = HS.HivatkozottVers(BDB_EN_UT, VJ_UT, bdb_szelet.lapit)
     kezi = {(s, unicodedata.normalize('NFC', a)): (v, i) for s, a, v, i in KEZI_HEBER_SORREND}
+    kezi_jelolt = {(s, sz, unicodedata.normalize('NFC', a)): (u, i) for s, sz, a, u, i in KEZI_JELOLT_HEBER_SORREND}
     prov_vers = ('scope=%s | forras=bdb_jelolt/forras_javit.py (fejléc): heber_sorrend.py R_hib + hivatkozott-vers-próba '
                  '(TAHOT a bdb_vers_jelentes.tsv Károli-versén; F105) | ts=%s')
     sorok_kulcs = collections.OrderedDict()
@@ -422,6 +470,14 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
                                'külső modell ítélete (jelölt) + gépi igazolás: a javított szórend a TAHOT %s versében áll, a forrás '
                                'alakja nem (R_hib; F0.81 BDB-maradék, naplok/BDB_HEBER_JELOLT_itelet.tsv)' % kv,
                                prov_vers % (r['strong'], ts_vers or ts)])
+                    continue
+                kj = kezi_jelolt.get((r['strong'], r['sorszam'], unicodedata.normalize('NFC', js)))
+                if kj is not None:
+                    if kj[0] != uj:
+                        raise SystemExit('HIBA: a kézi jelolt_marad-javítás (%s %s) javaslata már nem ez' % (r['strong'], r['sorszam']))
+                    stat['heber_sorrend_kezi_jelolt'] += 1
+                    ki.append([r['strong'], r['sorszam'], r['bdb_id'], 'heber_sorrend', '', str(k), js, uj, 'javitva', kj[1],
+                               'manual'])
                     continue
                 allapot, jav = 'jelolt_marad', ''
                 indok = ('a héber Biblia nem dönt (%s): gépi javítás nincs (DT445); a szabály javaslata: %s'
