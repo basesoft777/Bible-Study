@@ -3501,6 +3501,71 @@ egyetlen `KÉSZ`/`NEM` sort ír. **Kapu:** E45 (`e45_taskok`): hibás fejléc, t
 előfeltételű `kesz`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA. **Teszt:** `eszkozok/teszt_terv_taskok.py`.
 A tábla `split('\t')`-bel olvasandó.
 
+### 2.105 `lap_hibaszam.tsv` — a KI16 tizennégy okának száma a kész lapon (F241-KI16.4, D53, 2026-12-21)
+
+**Gépi** tábla: csak a `python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <mappa> [--fej <commit>]` írja, kézzel
+szerkeszteni tilos (a kézi szám az E56 F2-je). Egy sor egy (ok, lap) pár: a terv (`naplok/F241_KI16_TERV_2026-12-21.md`)
+3. pontjának 14 oka × a négy lap (HAMART-001, ISTENTISZT-001: kiadandó; TEREMT-001, ANTROP-001: a szám nem nőhet), mindig
+mind az 56 sor. A számot a kész lap szövegén a mérő három modulja adja (`eszkozok/ki16_szamlalo/{generator,adat,proza}.py`,
+`talalatok(lap_id, szoveg)`); a lapot a mérés nem generálja, a mappában kell állnia (`lexikon/<ID>_TUDOMANYOS.md` vagy
+`lap/lexikon/…`). A mérés mellé a gép a találatlistát is írja: `naplok/KI16_meres/lapmeres/<fej7>.tsv` (első sora
+`# fej=<40 hex> | <proveniencia>`, fejléce `lap sor ok_id idezet`, soronként egy találat). Az alapmérés a KI16.5. Az első
+sorok `#` megjegyzések. A tábla üres (csak fejléc) a KI16.5 előtt.
+
+| Oszlop | Tartalom |
+|---|---|
+| `ok_id` | a 14 ok egyike (`KI-ATLAG`, `EREDET-SZURO`, `F-TART`, `OSHL-BDB`, `LXX-TOCSALAD`, `LXX-TOKEN`, `NEV-DOMAIN`, `K-INDOK`, `THAYER-OCR`, `L11-SORREND`, `L12-BETUCSERE`, `BDB-VERSHIV`, `USZ-ONOMA`, `PROZA-TENY`) |
+| `lap` | a négy lapazonosító egyike |
+| `szam` | a találatok száma a lapon (nemnegatív egész); egyezik a találatlista (ok, lap) sorainak számával |
+| `fej` | a commit teljes (40 jegyű) hash-e, amelyből a mért lapok generálódtak; a táblában egy érték |
+| `lap_sha256` | a mért lap fájljának SHA-256-ja (64 kis hex); laponként egy érték |
+| `proveniencia` | `scope=… \| forras=python eszkozok/lap_hibaszam.py --meres … \| ts=…` (a gépé; `manual` nem állhat) |
+
+**Kulcs:** (`ok_id`, `lap`). **Kapu:** E56 (`eszkozok/ellenorzes/szabalyok.py`, logika: `eszkozok/lap_hibaszam.py`), a CI-ben és a
+`push_elott`-ban a `futtat.py`-on át. A terv 5. pontjának hét bukási feltétele, mind HIBA:
+F1 **elavult a mérés** (a `fej` óta a fejig lapbemenet vagy mérő változott; a `fej` nem oldható fel, vagy nem őse a fejnek;
+nincs mérés, pedig lap változhatott); F2 **kézi a szám** (a szám nem a találatlistáé, a lista hiányzik vagy más fejre szól,
+a proveniencia nem a gépé; `--elonezet-gyoker`-rel: a lapon újraszámolt szám vagy a lap sha256-ja eltér, a mérő modulja
+hiányzik); F3 **nő a szám** (bármely pár száma nagyobb, mint az `origin/main` táblájában; kivétel sem engedi); F4 **kint
+maradt egy kész ok** (a kiadandó lapon a kész ok száma nem 0, és kivétel sem takarja, vagy több, mint a kivétel `db`-je;
+a 0-s pár kivétele felesleges, az is F4); F5 **nincs indoka a kivételnek** (2.106); F6 **egy PR-ban a mérő és a javítás**
+(a diff az `eszkozok/ki16_szamlalo/`-t, a tesztfájlok nélkül, és lapbemenetet is ír); F7 **hibás a séma** (fejléc,
+mezőszám, értékkészlet, kettős kulcs, hiányzó pár, több fej vagy laponként több sha; a kivételtábla hiánya is).
+**Lapbemenet:** `eszkozok/lapgen/` (a tesztek és a `.md` nélkül), `eszkozok/lexikon_general.py`, `eszkozok/nevelo.py`,
+`eszkozok/nyilt_mag_*.py` (a `_kapu` nélkül), `eszkozok/sqlite_epit.py`, `motivumok/`, `konkordancia/*.tsv`, és az az
+`adat/*.tsv`, amelynek nevét a felsorolt lapkód említi, a kapu-, mérési és tervtáblák (`NEM_LAPBEMENET`: `lap_hibaszam`,
+`lap_hibaszam_kivetelek`, `hibaokok`, `hibaok_kivetel`, `szamlalo_meresek`, `kapu_modok`, `javitosor_ok`, `terv_lepesek`,
+`terv_taskok`, `terv_bemenetek`, `auditok`, `szerep_szerzodesek`) nélkül. **Kész ok:** a `--zart` lista, az `adat/hibaokok.tsv`
+`kesz` állapotú KI16-okai, a `--ki18-kapu`-nál mind a 14. **Hatály a CI-ben:** a kapu nem mér, ha a diff sem lapbemenetet,
+sem mérőt, sem a kapu fájljait (a két tábla, a `lapmeres/` mappa) nem érinti; az üres táblát csak akkor fogadja el, ha a
+diff lapbemenetet nem érint, és az alapon sincs mérés (a „nem tudom” akkor nem zöld, ha lap változhatott). A CLI
+(`--kapu`, `--ki18-kapu`) az üres táblán mindig bukik. **Állapot** (a kimenet táblája): `KÉSZ` (0), `KIVÉTEL` (a szám
+legfeljebb a kivétel `db`-je), `NYITOTT`. **KI18:** `--ki18-kapu --egyezes <mappa>`: a KI18-ban generált négy lap
+sha256-ja a táblabeli; eltérésnél BUKÁS és megállás. A CI lapot nem generál. **Teszt:** `eszkozok/teszt_lap_hibaszam.py`
+(T1–T9). A tábla `split('\t')`-bel olvasandó.
+
+### 2.106 `lap_hibaszam_kivetelek.tsv` — az E56 kivételei a kiadandó lapon (F241-KI16.4, D53, 2026-12-21)
+
+**Kézi** tábla, csak döntéssel. Egy sor azt mondja ki, hogy a kiadandó lapon (HAMART-001, ISTENTISZT-001) egy kész ok
+legfeljebb `db` találata a kiadásban maradhat. A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
+`KIVÉTEL`, nem `KÉSZ`; a kész állapot csak kivétel nélkül áll (a 0-s pár kivételsora F4). A TEREMT-001 és az ANTROP-001
+lapra kivétel nem áll: ott a szám nem nőhet (F3), kivétellel sem. A fájl fejléccel, üresen is áll (a hiánya F7). Az első
+sorok `#` megjegyzések.
+
+| Oszlop | Tartalom |
+|---|---|
+| `ok_id` | a 2.105 14 okának egyike |
+| `lap` | `HAMART-001` vagy `ISTENTISZT-001` |
+| `db` | ennyi találatot takar (pozitív egész); ha a szám nagyobb, F4 |
+| `dontes` | a kivételt jóváhagyó döntés: `DT<n>` vagy ágon `DT-F<n><betűk>`; ha nincs, `-` |
+| `szerkeszto_idezet` | a szerkesztő szó szerinti mondata „…” idézőjelben; ha nincs, `-` |
+| `indok` | miért maradhat a hely a lapon (nem üres) |
+| `proveniencia` | `manual` vagy `scope=… \| forras=… \| ts=…` |
+
+**Kulcs:** (`ok_id`, `lap`). **Kapu:** E56, F5 a kivétel, amelynek sem `dontes`-e (DT-szám), sem `szerkeszto_idezet`-e
+(nem üres „…” idézet) nincs; F7 a hibás fejléc, mezőszám, ok, lap, a nem pozitív `db`, az üres `indok`, a hibás
+proveniencia és a kétszer álló kulcs. A hibás sor semmit nem takar.
+
 ## 3. Integritási szabályok
 
 Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
@@ -3860,6 +3925,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E53 | HIBA | szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll (kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral FIGYELMEZTETÉS | `eszkozok/ellenorzes/szabalyok.py` |
 | E54 | HIBA | vitatott-forrás lenyomat-kapu (D44): az `adat/vitatott_forrasok.tsv` az `origin/main`-hez képest új, vagy `osszefoglalo`/`ellenorzes` mezőjében változott sorának, ha az `ellenorzes` nem üres, az `ellenorzes` mezője `[összefoglaló-lenyomat: <8 hex>]` jelölést hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58) | `eszkozok/ellenorzes/szabalyok.py` |
 | E55 | HIBA | MiniMax-jelölés kapu (F241-NEGY-KAPU): a MiniMax-feladatnak jelölt PR-ban (`minimax` címke vagy a leírás első sora `MiniMax-feladat`) a kódot (`eszkozok/**/*.py`, tesztfájlokon kívül) vagy adatsort (`adat/**/*.tsv`, `konkordancia/**/*.tsv`) érintő commit üzenete `Co-Authored-By: MiniMax-M4` sort hordoz; a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv`) lehet | `eszkozok/ellenorzes/szabalyok.py` |
+| E56 | HIBA | lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (`eszkozok/lapgen/`, a lapkód, `motivumok/`, `konkordancia/*.tsv`, a lapkód említette `adat/*.tsv`), mérőt (`eszkozok/ki16_szamlalo/`) vagy a kapu fájljait érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő változott, vagy nincs mérés, pedig lap változhatott; F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma nőtt az `origin/main`-hez képest; F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) találattal, kivétel nélkül; F5 kivétel DT-szám és szerkesztői idézet nélkül; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, `adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106) | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

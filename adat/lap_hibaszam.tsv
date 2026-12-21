@@ -1,0 +1,2 @@
+# A lapszintű hibaszám (F241-KI16.4, E56): (ok, lap) -> a kész lapon mért találatszám. A gép írja: `python eszkozok/lap_hibaszam.py --meres` (az alapmérés a KI16.5). Kézzel szerkeszteni tilos. Séma: adat/SEMA.md 2.105.
+ok_id	lap	szam	fej	lap_sha256	proveniencia
