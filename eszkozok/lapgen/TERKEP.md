@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-164 modul (ebből 64 teszt); 1186 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1154. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+164 modul (ebből 64 teszt); 1188 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1156. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -164,7 +164,7 @@
 - **szamitas/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz lapmodellje (S6).
   ny: KapcsolatSor, GrafEl, AlatSor, Alatamasztas, KapcsolatSzakasz, MotivumKapcsolatSor, KapcsolodoSzakasz, szamit(), kapu(), szamit_kapcsolodo(), kapu_kapcsolodo() · imp: bemenet, bemenet/kapcsolat, ertekek, konfig, szamitas/kereszthiv, szamitas/vizsgalat, szoveg
 - **szamitas/kartya** — a 4.2 Mélységi szócikk lapmodellje (S3b: BDB; S3c: Thayer).
-  ny: OlvasoiFajta, Tartalom, PontFajta, Bizonytalansag, AppFajta, Karoli, KartyaJel, TagoltGlossza, OlvasoiSor, PontNev, HelyCsoport, Vazlat, Futam, AppElem, Megjegyzes, UbsElem, Kartya, darabok(), thayer_forras(), modell(), ubs_sor() · imp: bemenet/jelolt, bemenet/kartya_lap, bemenet/ubs, ertekek, konfig, szamitas/szotari_tipusok, szoveg
+  ny: OlvasoiFajta, Tartalom, PontFajta, Bizonytalansag, AppFajta, Karoli, KartyaJel, TagoltGlossza, OlvasoiSor, PontNev, HelyCsoport, Vazlat, Futam, AppElem, Megjegyzes, TartomanyHely, UbsElem, Kartya, darabok(), thayer_forras(), modell(), ubs_sor() · imp: bemenet/jelolt, bemenet/kartya_lap, bemenet/ubs, ertekek, konfig, szamitas/szotari_tipusok, szoveg
 - **szamitas/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés lapmodellje (S5).
   ny: KhUtalas, KhHely, MinPar, Miert, StrongHiv, IndokResz, MinJelolt, Minosites, KhSzakasz, ajanlas_miert(), motivum_nev(), indok_resz(), osszekotott_parok(), szamit(), kapu() · imp: bemenet, bemenet/dontes, bemenet/kereszthiv, bemenet/motivum, bemenet/nyelv, ertekek, konfig, szamitas/vizsgalat, szoveg
 - **szamitas/kizarasok** — a kizárt és vizsgált versek mellékletének lapmodellje.
@@ -215,7 +215,7 @@
 - **md/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz (S6).
   ny: olvasoi(), megjelenit(), olvasoi_kapcsolodo(), megjelenit_kapcsolodo() · imp: ertekek, konfig, md/elofordulas, md/iro, md/keret, szoveg · kulcs: cim(1), e2(1), ertek(1), jel(1), s4(1), s7(35), s8(24) · →sz 2, 4, 7, 7 Alátámasztás, 8, keret
 - **md/kartya** — a 4.2 Mélységi szócikk kártyái.
-  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(78), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
+  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(81), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
 - **md/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés (S5).
   ny: olvasoi(), min_olvasoi(), miert(), indok_darab(), indok_cella(), megjelenit() · imp: ertekek, konfig, md/iro, md/keret, md/lxx, szoveg · kulcs: cim(1), k3(1), s6(55), s6.min.lelet.*, szam(1) · →sz 3, 6, 6 Minősítés, keret
 - **md/keret** — a szakaszok közös kerete: címsor, a generált blokk nyitó és záró jelölője.
@@ -355,7 +355,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.p12`(6): md/szotari_nave:_nev,tematikus
 - `s4.p13`(15): md/szotari_karoli:megfelelok
 - `s4.p14`(25): hibafajta:(modul),_hamis_masik; md/szotari_karoli:_bevezeto,_hamis_peldak,_hamis_vers,kovetkezo,parhuzam
-- `s4.p2`(105): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_versek,darabok,kartya
+- `s4.p2`(107): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_tartomany_pont,_versek,darabok,kartya
 - `s4.p3`(10): md/szocikkek:_teologiai,_tw_cim
 - `s4.p4`(4): md/szocikkek:_domen
 - `s4.p6`(28): hibafajta:(modul); md/lxx:(modul),_szo_mondat,_tars_elem,hid,rovid_mondat
