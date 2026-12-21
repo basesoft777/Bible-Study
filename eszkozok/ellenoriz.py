@@ -2439,7 +2439,7 @@ def lap_regresszio(mid, lap):
                 hibak.append('döntés nélkül maradt vers: %d' % _szam(o.group(3)))
     else:
         hibak.append('nincs Döntési út (régi szerkezet)')
-    nave = re.search(r'(?ms)^#### (?:4\.)?12\. Tematikus index.*?(?=^#### |^### |^## )', lap)
+    nave = re.search(r'(?ms)^#### (?:4\.[GHK]?)?\d+\. Tematikus index.*?(?=^#### |^### |^## )', lap)
     if not nave or not re.search(r'(?m)^(?:- \*\*|\| (?!---|Téma))', nave.group(0)):
         hibak.append('a Nave-blokk (tematikus index) üres')
     return uj, hibak

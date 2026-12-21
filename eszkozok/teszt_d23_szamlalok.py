@@ -146,6 +146,20 @@ class D23SzamlalokTeszt(unittest.TestCase):
         self.assertEqual(sor.split('\t')[2], '1')  # csak az adámá; az árar egyezik, a "+" kapcsolat kimarad
         self.assertIn('4.10 10 helyéből != attekinto 15', ki)
 
+    def test_helyszam_betujeles_k2_cim_vs_attekintes(self):
+        """F241-KI16-SZ1: az új alakú „#### 4.K2. Károli-megfelelők” cím is a Károli-pont (a régi „4.10.” mellett)."""
+        lap = ['# lap', '## 4. Szavak', '',
+               '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',
+               '| אֲדָמָה (adámá) | föld | — | 15 |', '| אָרַר (árar) | átkoz | — | 4 |', '',
+               '#### 4.K2. Károli-megfelelők', '',
+               'Szavanként: az אֲדָמָה (adámá) 10 helyéből 10 helyen „föld”; az אָרַר (árar) 4 helyéből 3 helyen „átkoz”.']
+        _ir(os.path.join(self.el, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), lap)
+        kod, ki, _ = _futtat(['--repo', self.repo, '--elonezet', self.el, '--lapok', 'HAMART',
+                              '--ok', 'HELYSZAM-ESETSZAM-EGYEZES', '--reszlet'])
+        self.assertEqual(kod, 0)
+        sor = [s for s in ki.split('\n') if s.startswith('HELYSZAM-ESETSZAM-EGYEZES')][0]
+        self.assertEqual(sor.split('\t')[2], '1')
+
     def _minositett_lap(self, adama_db):
         lap = ['# lap', '## 4. Szavak', '',
                '| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek a motívumban |', '|---|---|---|---|',

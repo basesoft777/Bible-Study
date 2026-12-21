@@ -675,9 +675,22 @@ class PontSzamozas(unittest.TestCase):
         self.assertEqual(self._jelek(self._modell((('heber', (1, 2, 3)),), (13,))), ['4.H1', '4.H2', '4.H3', '4.K1'])
         self.assertEqual(self._jelek(self._modell((('gorog', (1, 2)),), ())), ['4.G1', '4.G2'])
 
-    def test_a_szam_egesz_is_marad(self):
-        szamok = sz.pont_szamozas(self._modell((('gorog', (1, 2, 6)), ('heber', (1, 2, 6))), ()))
+    def test_a_szam_egesz_is_marad_es_betujeles(self):
+        szamok = sz.pont_szamozas(self._modell((('gorog', (1, 2, 6)), ('heber', (1, 2, 6))), (13,)))
         self.assertLess(szamok[('heber', 1)], szamok[('heber', 6)])   # rendezhető (min/max a nyelvi tartományhoz)
+        self.assertEqual(int(szamok[('gorog', 6)]), 3)
+        self.assertEqual([szamok[k].jel for k in (('gorog', 6), ('heber', 6), ('kozos', 13))], ['G3', 'H3', 'K1'])
+
+    def test_pontjel_masolhato_es_betut_is_egyeztet(self):
+        import copy
+        import pickle
+        from lapgen.szoveg import Pontjel
+        g1 = Pontjel(1, 'G')
+        for masolat in (copy.copy(g1), copy.deepcopy(g1), pickle.loads(pickle.dumps(g1))):
+            self.assertEqual(masolat, g1)
+            self.assertEqual(masolat.jel, 'G1')
+        self.assertNotEqual(g1, Pontjel(1, 'H'))
+        self.assertEqual(g1, 1)   # sima egésszel az egész-egyenlőség marad
 
 
 if __name__ == '__main__':

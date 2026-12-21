@@ -258,12 +258,28 @@ class Utvonal(_Nyers):
 
 class Pontjel(int):
     """Egy alpont lapon álló száma nyelvi betűjellel (F241-KI16): `Pontjel(3, 'G')` egész szám (3: rendezhető, `szam`
-    paraméterként átadható), és a lapra „G3” alakban kerül."""
+    paraméterként átadható), és a lapra „G3” alakban kerül. Két Pontjel egyenlősége a betűt is nézi (G1 != H1);
+    sima egész számmal az egész-egyenlőség marad."""
+    # __slots__ nem lehet: az int-leszármazott nem támogatja a nemüres __slots__-ot
 
     def __new__(cls, sorszam, betu):
         pont = int.__new__(cls, sorszam)
         pont.betu = betu
         return pont
+
+    def __getnewargs__(self):
+        return int(self), self.betu
+
+    def __eq__(self, masik):
+        if isinstance(masik, Pontjel):
+            return int(self) == int(masik) and self.betu == masik.betu
+        return int.__eq__(self, masik)
+
+    def __ne__(self, masik):
+        egyenlo = self.__eq__(masik)
+        return egyenlo if egyenlo is NotImplemented else not egyenlo
+
+    __hash__ = int.__hash__   # Pontjelek hash-e az egészé: az egyenlő Pontjelek hash-e egyezik, az eltérőké ütközhet
 
     @property
     def jel(self):
