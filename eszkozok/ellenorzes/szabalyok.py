@@ -4129,6 +4129,11 @@ E45B_OSZLOPOK = ('szal', 'lepes', 'bemenet', 'leiras')
 E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 
+E45T_TABLA = 'adat/terv_taskok.tsv'   # KU11: a tervlépések task-táblája (egy sor egy task egy tervlépésen belül)
+E45T_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
+E45T_TASK = re.compile(r'^[A-Z]{1,3}\d+[a-z]?\.\d{1,2}$')   # `<lépés>.<n>`, pl. `KI10.1`
+E45T_KULSO = re.compile(r'^kulso:\S+$')   # `kulso:<név>` gazda
+
 def _e45_sorok(szoveg, oszlopok=None):
     """[(sorszám, {oszlop: érték})] az adatsorokból; split('\\t'), nem csv. Hibás fejléc: None."""
     oszlopok = oszlopok or E45_OSZLOPOK
@@ -4266,6 +4271,156 @@ def e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki):
                         'a bemenet nem törölhető' % (kulcs + (db, ma.get(kulcs, 0))))
 
 
+def _e45t_kozos_utak(utak1, utak2):
+    """Két task írható útjai közül a közösek: azonos út, vagy az egyik a másiknak mappa-előtagja."""
+    ki = []
+    for a in utak1:
+        for b in utak2:
+            if a == b:
+                kozos = a
+            elif a.endswith('/') and b.startswith(a):
+                kozos = a
+            elif b.endswith('/') and a.startswith(b):
+                kozos = b
+            else:
+                continue
+            if kozos not in ki:
+                ki.append(kozos)
+    return ki
+
+
+def e45_taskok(root, terv_sorok, lepes_allapot, ki):
+    """KU11 (E45T): az `adat/terv_taskok.tsv` task-tábla kapuja. `terv_sorok`: a terv_lepesek.tsv sorai
+    ([(sorszám, {oszlop: érték})]), `lepes_allapot`: {(szal, lepes): allapot}. A hiányzó tábla nem hiba.
+
+    Szabályok: eltérő fejléc; hibás `task`-alak; a tervtáblában nem álló lépés; kétszer álló (szal, task); érvénytelen
+    állapot; `kesz`/`elvetve` hivatkozás nélkül; `elvetve` döntés nélkül; üres `leiras`/`termek`; érvénytelen `gazda`;
+    hibás `ellenorzo`; hibás `irhato`; önmagára mutató, nem létező vagy körös `fugg`; `kesz` task nem `kesz`
+    előfeltétellel; két `nyitott` task átfedő írható útja, ha a függésgráfban egyik sem éri el a másikat.
+    """
+    def hiba(sor, uzenet):
+        ki.append(Talalat('E45', SZINT['E45'], E45T_TABLA, sor, uzenet))
+
+    ut = os.path.join(root, *E45T_TABLA.split('/'))
+    if not os.path.isfile(ut):
+        return   # a task-tábla hiánya nem hiba (mint a terv_bemenetek.tsv-nél)
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = _e45_sorok(f.read(), E45T_OSZLOPOK)
+    if sorok is None:
+        hiba(0, 'a fejléc eltér a várttól: %s' % ', '.join(E45T_OSZLOPOK))
+        return
+    kulcsok, ervenyes, lepes_taskok = {}, [], {}
+    for n, d in sorok:
+        szal, task = d['szal'].strip(), d['task'].strip()
+        cim = '%s/%s' % (szal, task)
+        if not E45T_TASK.match(task):
+            hiba(n, '%s: hibás `task`-alak (%r; a task `<lépés>.<n>`, pl. `KI10.1`)' % (cim, task))
+            continue
+        lepes = task.rsplit('.', 1)[0]
+        if (szal, lepes) not in lepes_allapot:
+            hiba(n, '%s: a lépés (%s) nincs az adat/terv_lepesek.tsv-ben' % (cim, lepes))
+            continue
+        kulcs = (szal, task)
+        if kulcs in kulcsok:
+            hiba(n, '%s: a (szal, task) kétszer áll' % cim)
+            continue
+        kulcsok[kulcs] = d
+        ervenyes.append((n, kulcs, lepes, d))
+        lepes_taskok.setdefault((szal, lepes), []).append(kulcs)
+    szerepek = _e45_szerepek(root)
+    for n, kulcs, lepes, d in ervenyes:
+        cim = '%s/%s' % kulcs
+        allapot = d['allapot'].strip()
+        if allapot not in E45_ALLAPOTOK:
+            hiba(n, '%s: érvénytelen állapot (%r; %s)' % (cim, allapot, ', '.join(E45_ALLAPOTOK)))
+        elif allapot in ('kesz', 'elvetve') and not d['hivatkozas'].strip():
+            hiba(n, '%s: `%s` hivatkozás nélkül (PR, commit, napló vagy döntés)' % (cim, allapot))
+        elif allapot == 'elvetve' and not E45_DONTES.search(d['hivatkozas']):
+            hiba(n, '%s: az `elvetve` DT-számot vagy a szerkesztő idézőjeles mondatát kéri a `hivatkozas`-ban' % cim)
+        if not d['leiras'].strip():
+            hiba(n, '%s: a `leiras` üres' % cim)
+        if not d['termek'].strip():
+            hiba(n, '%s: a `termek` üres' % cim)
+        gazda = d['gazda'].strip()
+        if not gazda or (szerepek is not None and gazda not in szerepek and not E45T_KULSO.match(gazda)):
+            hiba(n, '%s: érvénytelen `gazda` (%r; a `eszkozok/modell_szerepek.json` kulcsszava vagy `kulso:<név>`)'
+                    % (cim, gazda))
+        import shlex   # a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`terv_futtat.py`)
+        ell_szoveg = d['ellenorzo'].strip()
+        try:
+            ell = shlex.split(ell_szoveg)
+        except ValueError:   # pl. lezáratlan idézőjel
+            ell = []
+        if '\\' in ell_szoveg or not ell or ell[0] != 'python' or len(ell) < 2:
+            hiba(n, '%s: hibás `ellenőrző` (%r; `python <parancs> [kapcsoló]` kell)' % (cim, d['ellenorzo'].strip()))
+        utak = _e45_fugg_lista(d['irhato'])
+        if not utak:
+            hiba(n, '%s: az `írható` üres' % cim)
+        for u in utak:
+            if u.startswith('/') or re.match(r'^[A-Za-z]:', u) or '..' in u or '\\' in u:
+                hiba(n, '%s: hibás `írható` útvonal (%s): repón belüli, `/`-szeparált, abszolút és `..` nélkül' % (cim, u))
+    # a függésgráf: a taskok `fugg`-je + a lépésszint öröklése (S lépés `fugg`-je F: S minden taskja F minden taskjától függ)
+    terv_fugg = {}
+    for _, d in terv_sorok or []:
+        terv_fugg[(d['szal'].strip(), d['lepes'].strip())] = _e45_fugg_lista(d['fugg'])
+    gr = {}
+    for n, kulcs, lepes, d in ervenyes:
+        szal, cim = kulcs[0], '%s/%s' % kulcs
+        elofeltetelek = []
+        for f in _e45_fugg_lista(d['fugg']):
+            if f == kulcs[1]:
+                hiba(n, '%s: a `fugg` önmagára mutat' % cim)
+            elif (szal, f) not in kulcsok:
+                hiba(n, '%s: a `fugg` (%s) nem létező taskra mutat a(z) %s szálban' % (cim, f, szal))
+            else:
+                elofeltetelek.append((szal, f))
+                f_allapot = kulcsok[(szal, f)]['allapot'].strip()
+                if d['allapot'].strip() == 'kesz' and f_allapot != 'kesz':
+                    hiba(n, '%s: `kesz` task nem `kesz` előfeltételre (%s: %s) mutat' % (cim, f, f_allapot))
+        # a lépésszint öröklése tranzitív: S `fugg`-je F és F `fugg`-je G esetén S minden taskja G minden taskjától is függ,
+        # akkor is, ha F-nek nincs taskja; a bejárás a bejárt lépéseket jegyzi, körös lépésgráfon is megáll
+        latott_lepesek, verem = set(), list(terv_fugg.get((szal, lepes), ()))
+        while verem:
+            f = verem.pop()
+            if f in latott_lepesek:
+                continue
+            latott_lepesek.add(f)
+            verem += terv_fugg.get((szal, f), ())
+        for f in sorted(latott_lepesek):
+            for k2 in lepes_taskok.get((szal, f), ()):
+                if k2 != kulcs and k2 not in elofeltetelek:
+                    elofeltetelek.append(k2)
+        gr[kulcs] = elofeltetelek
+    korben = _e45_korok(gr)   # a körös gráf nem akaszthat: a DFS a bejárt csúcsokat jegyzi
+    if korben:
+        elso = min(n for n, kulcs, lepes, d in ervenyes if kulcs in korben)
+        hiba(elso, 'kör a `fugg`-ben: %s' % ', '.join('%s/%s' % k for k in sorted(korben)))
+
+    def eleri(a, b):
+        latott, verem = set(), [a]
+        while verem:
+            u = verem.pop()
+            if u in latott:
+                continue
+            latott.add(u)
+            for v in gr.get(u, ()):
+                if v == b:
+                    return True
+                if v not in latott:
+                    verem.append(v)
+        return False
+
+    nyitott = [(n, kulcs, d) for n, kulcs, lepes, d in ervenyes if d['allapot'].strip() == 'nyitott']
+    for i in range(len(nyitott)):
+        for j in range(i + 1, len(nyitott)):
+            n1, k1, d1 = nyitott[i]
+            n2, k2, d2 = nyitott[j]
+            kozos = _e45t_kozos_utak(_e45_fugg_lista(d1['irhato']), _e45_fugg_lista(d2['irhato']))
+            if not kozos or eleri(k1, k2) or eleri(k2, k1):
+                continue
+            hiba(min(n1, n2), 'átfedés: %s és %s írható útjai közösek (%s), és a függésgráfban egyik sem éri el a másikat'
+                            % ('%s/%s' % k1, '%s/%s' % k2, ', '.join(kozos)))
+
 def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
     root = root or ROOT
     tabla_ut = os.path.join(root, *E45_TABLA.split('/'))
@@ -4367,6 +4522,7 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
                     if not d[mezo].strip():
                         hiba(n, '%s/%s: az új lépés `%s` mezője üres (kötelező az alaphoz képest új sorban)' % (kulcs + (mezo,)))
     e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki)
+    e45_taskok(root, sorok, lepes_allapot, ki)
     return ki
 
 
@@ -4377,7 +4533,10 @@ SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`ada
                          '`nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, '
                          '`nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; '
                          'az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
-                         'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA')
+                         'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; '
+                         'az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, üres vagy nem `python` ellenőrző, '
+                         'hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja '
+                         'függésgráfbeli sorrend nélkül: HIBA')
 
 
 

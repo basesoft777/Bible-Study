@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_terv_taskok.py -- a KU11 elfogadási tesztjei (naplok/F241_KU11_probaterv_2026-12-20.md 2. pont): az
+`adat/terv_taskok.tsv` task-tábla, az E45T-kapu (a `szabalyok.py` E45-szakasza), a `terv_futtat.py` task-szintű `szabad`
+kimenete és a `kesz` parancs. Ideiglenes gyökér és ideiglenes git-repó; hálózat, gh és VPS nem kell.
+
+A tesztfájl a MÉRCE: a megvalósítás nem módosíthatja. Osztályok és tesztek:
+  E45TTeszt        T1 átfedés (a KI10/KI11 valós esete), T2 kör, T3 üres ellenőrző/írható, T3b alapszabályok
+  KeszTeszt        T4 `kesz` KÉSZ, T5 `kesz` NEM
+  SzabadTaskTeszt  T6 `szabad`: párhuzam-halmaz és task-szerződés
+  ValtozatlanTeszt T7a task nélküli kimenet változatlan
+A T7b (élő kimenet-összevetés) és a T8 (meglévő tesztek) élőben, a kapitánynál fut.
+
+Futtatás: python eszkozok/teszt_terv_taskok.py [Osztály]
+"""
+
+import datetime
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+ITT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ITT)
+sys.path.insert(0, os.path.join(ITT, 'ellenorzes'))
+import terv_futtat as T  # noqa: E402
+import szabalyok as SZ  # noqa: E402
+
+TASKTABLA = 'adat/terv_taskok.tsv'
+TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'ellenorzo', 'irhato', 'fugg')
+TASK_FEJ = '\t'.join(TASK_OSZLOPOK)
+TERV_FEJ = '\t'.join(T.OSZLOPOK)
+MOST = datetime.datetime(2026, 12, 20, 12, 0, tzinfo=datetime.timezone.utc)
+
+# a #1267 és a #1269 valós fájllistája (scope=PR #1267, #1269 | forras=gh pr view --json files | ts=2026-12-20)
+PR1267 = ('eszkozok/lapgen/tesztek/teszt_f270_b.py,eszkozok/olvaso_szerver/blokkok.py,eszkozok/olvaso_szerver/merce/szo_H3615.txt,'
+          'eszkozok/szotari_glossza.py,naplok/F241_pontcim_lapi_valtozasok.tsv,naplok/F241_vonzat_ALLAPOT_2026-12-14.md')
+PR1269 = ('adat/hibaokok.tsv,eszkozok/hibaok_szamlalo.py,eszkozok/lapgen/bemenet/kartya_lap.py,'
+          'eszkozok/lapgen/tesztek/teszt_alaklista_glossza.py,naplok/F241_C5_LISTA_2026-12-14.md,'
+          'naplok/F241_pontcim_lapi_valtozasok.tsv,naplok/F241_rol_fo_ALLAPOT_2026-12-14.md')
+KOZOS_UT = 'naplok/F241_pontcim_lapi_valtozasok.tsv'
+
+
+def terv_sor(lepes, allapot='nyitott', hiv='', fugg='', szerep='gazda', szal='241'):
+    return '\t'.join([szal, lepes, 'Egy lépés. Második mondat.', allapot, hiv, '', fugg, 'mérce', szerep])
+
+
+def alap_terv(ki11_fugg='KI3'):
+    """A közös váz tervtáblája: a KI3 kész, a KI10 és a KI11 nyitott, mindkettő a KI3-tól függ, szerepük `gazda`."""
+    return [terv_sor('KI3', 'kesz', 'PR #1'), terv_sor('KI10', fugg='KI3'), terv_sor('KI11', fugg=ki11_fugg)]
+
+
+def task_sor(task, irhato, fugg='', allapot='nyitott', hiv='', gazda='gazda', ellenorzo='python ell.py',
+             leiras='Egy task.', termek='Van egy termék.', szal='241'):
+    return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, ellenorzo, irhato, fugg])
+
+
+def tabla_szoveg(sorok, fejlec=TASK_FEJ):
+    return '# teszt\n' + fejlec + '\n' + ''.join(s + '\n' for s in sorok)
+
+
+class Gyokeres(unittest.TestCase):
+    """Közös váz: ideiglenes gyökér IRANY.md-vel, F241_TESZT_BRIEF.md-vel (allapot: fut), a valódi modell_szerepek.json és
+    szerep_szerzodesek.tsv másolatával."""
+
+    def gyoker(self, terv=None, tasks=None, fejlec=TASK_FEJ):
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        self.vaz_ir(g, terv, tasks, fejlec)
+        return g
+
+    def vaz_ir(self, g, terv=None, tasks=None, fejlec=TASK_FEJ):
+        os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        os.makedirs(os.path.join(g, 'eszkozok'), exist_ok=True)
+        self.ir(g, 'IRANY.md', 'x\n')
+        self.ir(g, 'F241_TESZT_BRIEF.md', '---\nfeladat: 241\nallapot: fut\n---\n\n# brief\n')
+        shutil.copy(os.path.join(ITT, 'modell_szerepek.json'), os.path.join(g, 'eszkozok', 'modell_szerepek.json'))
+        shutil.copy(os.path.join(ITT, '..', 'adat', 'szerep_szerzodesek.tsv'), os.path.join(g, 'adat', 'szerep_szerzodesek.tsv'))
+        self.ir(g, 'adat/terv_lepesek.tsv', '# teszt\n' + TERV_FEJ + '\n' + ''.join(s + '\n' for s in (terv or alap_terv())))
+        if tasks is not None:
+            self.ir(g, TASKTABLA, tabla_szoveg(tasks, fejlec))
+
+    @staticmethod
+    def ir(g, rel, szoveg):
+        ut = os.path.join(g, *rel.split('/'))
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def taskhibak(self, tasks, terv=None, fejlec=TASK_FEJ):
+        """A task-táblára szóló E45-találatok szövege."""
+        g = self.gyoker(terv, tasks, fejlec)
+        return [x.reszlet for x in SZ.e45_terv_lepesek(root=g) if x.fajl == TASKTABLA]
+
+    def szabad_json(self, g, *extra):
+        ki, hiba = io.StringIO(), io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(hiba):
+            kod = T.main(['szabad', '241', '--offline', '--json', '--cimzett', 'local_q', '--gyoker', g] + list(extra))
+        self.assertEqual(kod, 0, hiba.getvalue())
+        return json.loads(ki.getvalue()), ki.getvalue()
+
+
+# ---------------------------------------------------------------------------
+class E45TTeszt(Gyokeres):
+    def test_t0_ervenyes_tabla_nulla_talalat(self):
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py'), task_sor('KI10.2', 'eszkozok/b.py')]), [])
+
+    def test_t9a_lepesorokles_tranzitiv(self):
+        """Javítókör (Opus-ellenőr 2.): a lépésszint öröklése tranzitív, task nélküli köztes lépésen át is: KI11 → KI10
+        (task nélkül) → KI9; a KI9.1 és a KI11.1 közös írható útja így sorba rendezett, nem átfedés."""
+        terv = [terv_sor('KI3', 'kesz', 'PR #1'), terv_sor('KI9', fugg='KI3'), terv_sor('KI10', fugg='KI9'),
+                terv_sor('KI11', fugg='KI10')]
+        tasks = [task_sor('KI9.1', 'adat/x.tsv'), task_sor('KI11.1', 'adat/x.tsv')]
+        self.assertEqual(self.taskhibak(tasks, terv=terv), [])
+        # ellenpróba: sorrend nélkül átfedés
+        terv2 = terv[:3] + [terv_sor('KI11', fugg='KI3')]
+        h = self.taskhibak(tasks, terv=terv2)
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('átfed', h[0])
+
+    def test_t9c_ellenorzo_bontasa_mint_a_futtatoe(self):
+        """Javítókör (Opus-ellenőr b): a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`shlex`); a `\\`-es út és a
+        lezáratlan idézőjel találat."""
+        for ell in ('python eszkozok\\x.py', 'python "x.py'):
+            h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo=ell)])
+            self.assertEqual(len(h), 1, (ell, h))
+            self.assertIn('ellenőrző', h[0])
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo='python "eszkozok/x.py" --kapu')]), [])
+
+    def test_t1_atfedes_a_ki10_ki11_valos_esete(self):
+        def sorok(ki101=PR1267, ki111=PR1269, **kw):
+            return [task_sor('KI10.1', ki101, **kw.get('a', {})), task_sor('KI11.1', ki111, **kw.get('b', {}))]
+        h = self.taskhibak(sorok())
+        self.assertEqual(len(h), 1, h)
+        for szo in ('átfed', 'KI10.1', 'KI11.1', KOZOS_UT):
+            self.assertIn(szo, h[0])
+        # a lépésszintű sorrend feloldja
+        self.assertEqual(self.taskhibak(sorok(), terv=alap_terv('KI3,KI10')), [])
+        # a task-szintű fugg feloldja
+        self.assertEqual(self.taskhibak(sorok(b={'fugg': 'KI10.1'})), [])
+        # kész task nem ütközik
+        self.assertEqual(self.taskhibak(sorok(a={'allapot': 'kesz', 'hiv': 'PR #1267'})), [])
+        # mappa-előtag: a `naplok/` fedi a másik tasknak a naplok/ alatti fájljait
+        h = self.taskhibak(sorok(ki101='naplok/'))
+        self.assertEqual(len(h), 1, h)
+        for szo in ('átfed', 'KI10.1', 'KI11.1'):
+            self.assertIn(szo, h[0])
+
+    def test_t2_kor(self):
+        # (a) két task kölcsönös fugg-ja
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', fugg='KI10.2'), task_sor('KI10.2', 'eszkozok/b.py', fugg='KI10.1')])
+        self.assertEqual(len(h), 1, h)
+        for szo in ('kör', 'KI10.1', 'KI10.2'):
+            self.assertIn(szo, h[0])
+        # (b) a lépésszinten át: a KI11 a KI10-től függ, a KI10.1 a KI11.1-től
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', fugg='KI11.1'), task_sor('KI11.1', 'eszkozok/b.py')],
+                           terv=alap_terv('KI3,KI10'))
+        self.assertEqual(len(h), 1, h)
+        for szo in ('kör', 'KI10.1', 'KI11.1'):
+            self.assertIn(szo, h[0])
+        # (c) önhivatkozás
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', fugg='KI10.1')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('önmagára', h[0])
+        # (d) nem létező task
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', fugg='KI10.9')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('nem létező', h[0])
+        self.assertIn('KI10.9', h[0])
+
+    def test_t2e_kor_nem_akasztja_a_futtatot(self):
+        g = self.gyoker(tasks=[task_sor('KI10.1', 'eszkozok/a.py', fugg='KI10.2'), task_sor('KI10.2', 'eszkozok/b.py', fugg='KI10.1')])
+        try:
+            p = subprocess.run([sys.executable, os.path.join(ITT, 'terv_futtat.py'), 'szabad', '241', '--offline', '--json',
+                                '--cimzett', 'local_q', '--gyoker', g], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
+        except subprocess.TimeoutExpired:
+            self.fail('a szabad parancs 10 mp-en belül nem tért vissza körös task-táblánál')
+        self.assertEqual(p.returncode, 0, p.stderr.decode('utf-8', 'replace'))
+        adat = json.loads(p.stdout.decode('utf-8'))
+        rec = [x for x in adat['szabad'] if x['lepes'] == 'KI10']
+        self.assertEqual(len(rec), 1)
+        self.assertIn('taskok', rec[0])
+        self.assertEqual(rec[0]['taskok']['szabad'], [])
+
+    def test_t3_ures_ellenorzo_es_irhato(self):
+        for ell in ('', 'true', 'python'):
+            h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo=ell)])
+            self.assertEqual(len(h), 1, (ell, h))
+            self.assertIn('ellenőrző', h[0])
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', ellenorzo='python eszkozok/x.py --kapu')]), [])
+        for irh in ('', 'C:/x.py', '../x', '/x.py', 'naplok\\x.md'):
+            h = self.taskhibak([task_sor('KI10.1', irh)])
+            self.assertEqual(len(h), 1, (irh, h))
+            self.assertIn('írható', h[0])
+
+    def test_t3b_alapszabalyok(self):
+        ok = task_sor('KI10.1', 'eszkozok/a.py')
+        # eltérő fejléc
+        h = self.taskhibak([ok], fejlec=TASK_FEJ.replace('termek', 'termek2'))
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('fejléc', h[0])
+        # a lépés nincs a tervtáblában
+        h = self.taskhibak([task_sor('KX99.1', 'eszkozok/a.py')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('lépés', h[0])
+        # kétszer álló kulcs
+        h = self.taskhibak([ok, task_sor('KI10.1', 'eszkozok/b.py')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('kétszer', h[0])
+        # hibás task-alak
+        self.assertGreaterEqual(len(self.taskhibak([task_sor('ki10-1', 'eszkozok/a.py')])), 1)
+        # gazda: érvénytelen, illetve a `kulso:<név>` alak elfogadott
+        h = self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', gazda='nincs-ilyen')])
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('gazda', h[0])
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', gazda='kulso:minimax')]), [])
+        # az E45 mintájára: érvénytelen állapot, hivatkozás nélküli kesz, üres leiras/termek
+        self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='talan')])), 1)
+        self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='kesz')])), 1)
+        self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', leiras='')])), 1)
+        self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', termek='')])), 1)
+        self.assertEqual(len(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='majd egyszer')])), 1)
+        self.assertEqual(self.taskhibak([task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='DT1001')]), [])
+
+
+# ---------------------------------------------------------------------------
+ELL_PY = """import os, sys, time
+m = ''
+if os.path.exists('ell_mod.txt'):
+    with open('ell_mod.txt', encoding='utf-8') as f:
+        m = f.read().strip()
+if m.startswith('sleep'):
+    time.sleep(float(m.split()[1]))
+if m == 'unoka':
+    # unokafolyamat, amely örökli a stdout-csövet, és 3 mp múlva jelet ír: az időkorlátnak a folyamatfát kell lelőnie
+    import subprocess
+    subprocess.Popen([sys.executable, '-c', "import time; time.sleep(3); open('unoka_el.txt', 'w').write('x')"])
+    time.sleep(10)
+if m.startswith('exit'):
+    sys.exit(int(m.split()[1]))
+sys.exit(0)
+"""
+
+
+class KeszTeszt(Gyokeres):
+    def git(self, repo, *a):
+        subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false',
+                               '-c', 'core.autocrlf=false'] + list(a), cwd=repo, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def repo(self):
+        """Ideiglenes git-repó: a `main`-en a két tábla, az ell.py, a .gitignore (ell_mod.txt), az a.py, b.py, adat/hibaokok.tsv."""
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        tasks = [task_sor('KI10.1', 'eszkozok/a.py,naplok/'), task_sor('KI10.2', 'eszkozok/b.py', fugg='KI10.1')]
+        self.vaz_ir(g, tasks=tasks)
+        self.ir(g, 'ell.py', ELL_PY)
+        self.ir(g, '.gitignore', 'ell_mod.txt\nunoka_el.txt\n')
+        self.ir(g, 'eszkozok/a.py', '# a\n')
+        self.ir(g, 'eszkozok/b.py', '# b\n')
+        self.ir(g, 'adat/hibaokok.tsv', 'x\n')
+        subprocess.check_call(['git', 'init', '-q'], cwd=g)
+        subprocess.check_call(['git', 'symbolic-ref', 'HEAD', 'refs/heads/main'], cwd=g)
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', 'alap')
+        return g
+
+    def kesz(self, repo, task, *extra):
+        ki, hiba = io.StringIO(), io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(hiba):
+            kod = T.main(['kesz', '241', task, '--alap', 'main', '--gyoker', repo] + list(extra))
+        return kod, ki.getvalue(), hiba.getvalue()
+
+    def egy_sor(self, ki):
+        sorok = ki.strip('\n').split('\n')
+        self.assertEqual(len(sorok), 1, ki)
+        return sorok[0]
+
+    def valtoztat(self, g, *relutak):
+        for r in relutak:
+            self.ir(g, r, '# valtozott %s\n' % r)
+
+    def test_t4_kesz(self):
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py', 'naplok/új_jegyzet.md')   # az utóbbi követetlen, ékezetes nevű
+        kod, ki, hiba = self.kesz(g, 'KI10.1')
+        self.assertEqual(kod, 0, (ki, hiba))
+        sor = self.egy_sor(ki)
+        self.assertTrue(sor.startswith('KÉSZ 241 KI10.1 · ellenőrző 0 · 2 változott fájl, mind írható · alap '), sor)
+        self.assertRegex(sor, r'alap [0-9a-f]{7}$')
+        # egy ágon commitolva is KÉSZ
+        self.git(g, 'checkout', '-q', '-b', 'munka')
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', 'munka')
+        kod, ki, hiba = self.kesz(g, 'KI10.1')
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertTrue(self.egy_sor(ki).startswith('KÉSZ 241 KI10.1 · ellenőrző 0 · 2 változott fájl, mind írható · alap '), ki)
+
+    def test_t5a_nem_irhaton_kivul(self):
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py', 'naplok/új_jegyzet.md', 'adat/hibaokok.tsv')
+        kod, ki, hiba = self.kesz(g, 'KI10.1')
+        self.assertEqual(kod, 1, (ki, hiba))
+        sor = self.egy_sor(ki)
+        self.assertIn('NEM 241 KI10.1', sor)
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv', sor)
+
+    def test_t5b_ellenorzo_bukik(self):
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'exit 3')
+        kod, ki, hiba = self.kesz(g, 'KI10.1')
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('ellenőrző 3', self.egy_sor(ki))
+
+    def test_t5c_idotullepes(self):
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'sleep 5')
+        t0 = time.time()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--idokorlat', '1')
+        self.assertLess(time.time() - t0, 4.5)
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('ellenőrző időtúllépés', self.egy_sor(ki))
+
+    def test_t5d_a_sajat_irhato_nem_valtozott(self):
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py')   # a KI10.1 előfeltétel írhatója: engedett, de a KI10.2 sajátja nem változott
+        kod, ki, hiba = self.kesz(g, 'KI10.2')
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('a saját írható fájl nem változott', self.egy_sor(ki))
+        self.valtoztat(g, 'eszkozok/b.py')
+        kod, ki, hiba = self.kesz(g, 'KI10.2')
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertTrue(self.egy_sor(ki).startswith('KÉSZ 241 KI10.2'), ki)
+
+    def test_t9b_idotullepes_a_folyamatfat_loi_le(self):
+        """Javítókör (Opus-ellenőr 1.): az ellenőrző unokafolyamata örökli a csövet; a `kesz` az időkorlát után visszatér, és
+        az unokafolyamat sem fut tovább."""
+        g = self.repo()
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'unoka')
+        t0 = time.time()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--idokorlat', '1')
+        self.assertLess(time.time() - t0, 2.9)
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('ellenőrző időtúllépés', self.egy_sor(ki))
+        time.sleep(3.5)
+        self.assertFalse(os.path.exists(os.path.join(g, 'unoka_el.txt')), 'az unokafolyamat tovább futott')
+
+    def test_t5e_ismeretlen_task(self):
+        g = self.repo()
+        kod, ki, hiba = self.kesz(g, 'KI10.9')
+        self.assertEqual(kod, 2, (ki, hiba))
+        self.assertEqual(ki, '')
+
+
+# ---------------------------------------------------------------------------
+class SzabadTaskTeszt(Gyokeres):
+    def tasks(self, ki102='eszkozok/b.py'):
+        return [task_sor('KI10.1', 'eszkozok/a.py'),
+                task_sor('KI10.2', ki102),
+                task_sor('KI10.3', 'eszkozok/a.py', fugg='KI10.1'),
+                task_sor('KI10.4', 'eszkozok/c.py', allapot='kesz', hiv='PR #2'),
+                task_sor('KI11.1', 'naplok/x.md')]
+
+    def rekord(self, adat, lepes):
+        r = [x for x in adat['szabad'] if x['lepes'] == lepes]
+        self.assertEqual(len(r), 1, [x['lepes'] for x in adat['szabad']])
+        return r[0]
+
+    def test_t6_parhuzam_halmaz_es_szerzodes(self):
+        g = self.gyoker(terv=alap_terv('KI3,KI10'), tasks=self.tasks())
+        adat, nyers = self.szabad_json(g)
+        self.assertNotIn('KI11', [x['lepes'] for x in adat['szabad']])
+        self.assertNotIn('KI11.1', nyers)
+        rec = self.rekord(adat, 'KI10')
+        self.assertEqual(rec['taskok']['szabad'], ['KI10.1', 'KI10.2'])
+        self.assertEqual(rec['taskok']['var'], {'KI10.3': 'KI10.1'})
+        self.assertEqual(rec['taskok']['kesz'], ['KI10.4'])
+        prompt = rec['mezok']['prompt']
+        self.assertIn('párhuzamosan', prompt)
+        self.assertIn('Task-szerződés (KI10.1)', prompt)
+        self.assertIn('Task-szerződés (KI10.2)', prompt)
+        self.assertNotIn('Task-szerződés (KI10.3)', prompt)
+        blokk = prompt.split('Task-szerződés (KI10.1)', 1)[1].split('Task-szerződés (', 1)[0]
+        for cimke in ('Termék', 'Ellenőrző', 'Írható', 'Függ'):
+            self.assertIn(cimke, blokk)
+        self.assertIn('eszkozok/a.py', blokk)
+        self.assertIn('python ell.py', blokk)
+        self.assertIn('Kész: python eszkozok/terv_futtat.py kesz 241 KI10.1', blokk)
+        # a szöveges kimenetben is ott van
+        ki, hiba = io.StringIO(), io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(hiba):
+            kod = T.main(['szabad', '241', '--offline', '--cimzett', 'local_q', '--gyoker', g])
+        self.assertEqual(kod, 0, hiba.getvalue())
+        self.assertIn('Task-szerződés (KI10.1)', ki.getvalue())
+        self.assertNotIn('KI11.1', ki.getvalue())
+
+    def test_t6_vedovaltozat_atfedo_task_var(self):
+        g = self.gyoker(terv=alap_terv('KI3,KI10'), tasks=self.tasks(ki102='eszkozok/a.py'))   # a kapu nem futott
+        adat, _ = self.szabad_json(g)
+        rec = self.rekord(adat, 'KI10')
+        self.assertEqual(rec['taskok']['szabad'], ['KI10.1'])
+        self.assertIn('KI10.2', rec['taskok']['var'])
+        self.assertIn('átfedés: KI10.1', str(rec['taskok']['var']['KI10.2']))
+
+    def test_t9d_csak_elvetve_task_mint_task_nelkul(self):
+        """Javítókör (Opus-ellenőr e): a csak `elvetve` taskú lépés task nélküli lépésként jelenik meg: nincs `taskok` kulcs,
+        nincs Taskok-sor."""
+        tasks = [task_sor('KI10.1', 'eszkozok/a.py', allapot='elvetve', hiv='DT1')]
+        g = self.gyoker(terv=alap_terv('KI3,KI10'), tasks=tasks)
+        adat, nyers = self.szabad_json(g)
+        rec = self.rekord(adat, 'KI10')
+        self.assertNotIn('taskok', rec)
+        self.assertNotIn('Taskok', rec['mezok']['prompt'])
+        self.assertNotIn('KI10.1', nyers)
+
+
+# ---------------------------------------------------------------------------
+class ValtozatlanTeszt(Gyokeres):
+    def kimenetek(self, **kw):
+        g = self.gyoker(terv=alap_terv('KI3,KI10'), **kw)
+        f = T.Futtato(g, '241', offline=True, most=MOST)
+        f.szamol_mind()
+        allapot = T.allapot_kimenet(f, False, MOST, None)
+        szabad, mezok = T.szabad_kimenet(f, 'local_x', MOST, None)
+        return g, allapot, szabad, mezok
+
+    def test_t7a_task_nelkuli_kimenet_valtozatlan(self):
+        g0, a0, s0, m0 = self.kimenetek()   # nincs tábla
+        g1, a1, s1, m1 = self.kimenetek(tasks=[])   # csak fejléc
+        g2, a2, s2, m2 = self.kimenetek(tasks=[task_sor('KI11.1', 'naplok/x.md')])   # más lépés taskjai
+        self.assertEqual((a1, s1, m1), (a0, s0, m0))
+        self.assertEqual((a2, s2, m2), (a0, s0, m0))
+        self.assertNotIn('KI11.1', s2)
+        # a JSON-ban a task nélküli lépésnél nincs `taskok` kulcs (sem az allapot-, sem a szabad-kimenetben)
+        for g in (g0, g1, g2):
+            ki, hiba = io.StringIO(), io.StringIO()
+            with redirect_stdout(ki), redirect_stderr(hiba):
+                self.assertEqual(T.main(['allapot', '241', '--offline', '--json', '--gyoker', g]), 0, hiba.getvalue())
+            self.assertNotIn('taskok', ki.getvalue())
+            adat, nyers = self.szabad_json(g)
+            self.assertNotIn('taskok', nyers)
+            self.assertIn('KI10', [x['lepes'] for x in adat['szabad']])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

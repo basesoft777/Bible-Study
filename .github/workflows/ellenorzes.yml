@@ -621,6 +621,13 @@ jobs:
       # F0.33 (DT952): a tobb lepeses PR / allo draft jelzes (lepes_jelzes.yml) tesztje
       - name: lepes_jelzes.py tesztek
         run: python eszkozok/teszt_lepes_jelzes.py
+
+      # F241-KU11: a tervfuttato es a task-tabla tesztjei (a ket regi eddig nem futott a CI-ben)
+      - name: terv_futtat.py es terv_taskok tesztek
+        run: |
+          python eszkozok/teszt_terv_futtat.py
+          python eszkozok/teszt_inditas_fugges_or.py
+          python eszkozok/teszt_terv_taskok.py
       - name: F280 ismetlo teszt
         run: python eszkozok/teszt_f280_ismetlo.py
       - name: F280 gyoker teszt
