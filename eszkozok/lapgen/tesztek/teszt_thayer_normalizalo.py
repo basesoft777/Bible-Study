@@ -302,7 +302,9 @@ class ThayerFa(unittest.TestCase):
                     # E4: a kieső címke helyére lépő nem-jelentések (a #1317 fején mért kimenet)
                     'a név előfordul', 'rüetschi in', 'weizsäcker in', 'áll', 'amely jelöli', 'a görög bibliában csak lukácsnál',
                     'a későbbi görögben', 'a septuagintában', 'a szent iratokban igen gyakori', 'plautus praehibeo azaz praebeo',
-                    'a lakosaira', 'az egyik a beszédre, a másik a gondolkodásra vonatkozik')
+                    'a lakosaira', 'az egyik a beszédre, a másik a gondolkodásra vonatkozik',
+                    # K2 (kapitányi döntés, 2026-12-21): a G2596 teljes darabja
+                    'mint a klasszikus görögben, birtokos esettel és tárgyesettel áll')
     # a D7(a) jelölője csak szóközzel és szóval követve jelölő („különösen a későbbi görögben”); a vessző utáni
     # felsorolástag jelentés (E2, G3122 μάλιστα: „különösen, főként, leginkább, …”)
     JELOLO_CSAK_SZOKOZZEL = ('különösen',)
@@ -375,17 +377,18 @@ class ThayerFa(unittest.TestCase):
         ('G1942', None), ('G5593', None),                               # D7(a)
         ('G4614', None), ('G5085', None), ('G4133', None), ('G3754', None),
         ('G2596', None), ('G0040', None), ('G3930', None),              # E4
+        ('G1894', 'mikor már, minthogy már'),                           # K2: az E1 a nyelvtani előtag után is
     )
     ELLENORI_TILTOTT = (                                                # E4: a mai rossz érték nem maradhat
-        ('G1909', 'amely a birtokos esettel, a részes esettel és a…'),
-        ('G1280', 'a görög Bibliában csak Lukácsnál'),
-        ('G4771', 'olykor az ellentétes tagot elhagyják, de a szövegösszefüggésből…'),
         ('G4066', 'a lakosaira'),
-        # az 1. MiniMax-futás új nem-jelentései (2026-12-21): ezek sem léphetnek a helyükre
-        ('G1909', 'elsődleges jelentése'),
-        ('G1280', 'alaposan'),
-        ('G4771', 'stb., vos, stb'),
     )
+    # K2 (kapitányi döntés, 2026-12-21): a G4771, G1909, G1280 mércéje lazul — bármi lehet, ami a független kapun
+    # átmegy (a None is); a végleges glossza a B0-9-ben. A régi rossz értékük („amely …”, „a görög Bibliában csak
+    # Lukácsnál”) a kapun fennakad, így nem maradhat.
+    ELLENORI_LAZA = ('G4771', 'G1909', 'G1280')
+    # K1 (A) (kapitányi döntés, 2026-12-21): a csonkuló „tulajdonképpen” darab után csak érvényes következő darabra
+    # lépünk; a kapu ezeket név szerint engedi (legfeljebb 5), új értékük a jelentésbe, és javulás kell legyen
+    D7C_ENGEDETT = ('G1577', 'G0662', 'G0303')
 
     def test_fej_glossza_valtozas_kapu(self):
         """Változás-kapu a teljes táblán (a javítókör mércéjének pótlása, 2026-12-21; a kapitány D7-pontosítása: „a többi
@@ -400,7 +403,8 @@ class ThayerFa(unittest.TestCase):
                 if sor and not sor.startswith('#'):
                     c = sor.split('\t')
                     regi[(c[0], int(c[1]))] = None if c[2] == '-' else c[2]
-        szabad = {s for s, _v in self.ELLENORI_VART} | {s for s, _v in self.ELLENORI_TILTOTT}
+        szabad = ({s for s, _v in self.ELLENORI_VART} | {s for s, _v in self.ELLENORI_TILTOTT}
+                  | set(self.ELLENORI_LAZA) | set(self.D7C_ENGEDETT))
         elter = []
         for (strong, i), rg in sorted(regi.items()):
             if strong in szabad or self._nem_jelentes(rg):
@@ -423,6 +427,10 @@ class ThayerFa(unittest.TestCase):
                 gl = szotari_glossza.thayer_fej_glossza(fej[2])
                 self.assertNotEqual(gl, rossz)
                 self.assertFalse(self._nem_jelentes(gl), gl)
+        for strong in self.ELLENORI_LAZA + self.D7C_ENGEDETT:
+            with self.subTest(strong=strong, laza=True):
+                fej = self.g.thayer_fa(strong, self.forditasok)[0][0]['fej']
+                self.assertFalse(self._nem_jelentes(szotari_glossza.thayer_fej_glossza(fej[2])))
 
     def test_fej_glossza_es_csak_alak(self):
         _ut, _jel, hu, _a, _k = self._szakasz('G0282', 'sz7')
