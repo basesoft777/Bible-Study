@@ -3901,5 +3901,95 @@ class E54Teszt(_GitRepoTeszt):
         self.assertEqual(SZ.e54_vitatott_lenyomat('main', 'ag', root=gy), [])
 
 
+class E55Teszt(_GitRepoTeszt):
+    """E55: MiniMax-feladat PR-ban a kód-/adatcommit `Co-Authored-By: MiniMax-M4` sort hordoz (F241-NEGY-KAPU)."""
+
+    MM = 'Co-Authored-By: MiniMax-M4 <noreply@minimax.io>'
+    CL = 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>'
+    PR = {'labels': ['minimax'], 'body': ''}
+
+    def _commit(self, gy, fajlok, uzenet):
+        self._ir(gy, fajlok)
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', uzenet)
+
+    def _fut(self, commitok, pr_jel=None):
+        """commitok: [(fajlok, üzenet), ...] a `ag` ágon; a visszatérés az E55 találatai."""
+        gy = self._repo({'README.md': 'x\n'})
+        self._git(gy, 'checkout', '-q', '-b', 'ag')
+        for fajlok, uzenet in commitok:
+            self._commit(gy, fajlok, uzenet)
+        return SZ.e55_minimax_commit('main', 'ag', self.PR if pr_jel is None else pr_jel, root=gy)
+
+    def test_kod_claude_jelolessel_hiba(self):
+        ki = self._fut([({'eszkozok/szamlalo.py': 'x = 1\n'}, 'F241: kod\n\n' + self.CL)])
+        self.assertEqual([(t.szabaly, t.szint, t.fajl) for t in ki], [('E55', 'HIBA', 'eszkozok/szamlalo.py')])
+        self.assertIn('Co-Authored-By: MiniMax-M4', ki[0].reszlet)
+
+    def test_adat_jeloles_nelkul_hiba(self):
+        for ut in ('adat/jeloltek.tsv', 'konkordancia/x.tsv'):
+            ki = self._fut([({ut: 'a\tb\n'}, 'F241: adat')])
+            self.assertEqual([t.fajl for t in ki], [ut], ut)
+
+    def test_minimax_jelolessel_rendben(self):
+        self.assertEqual(self._fut([({'eszkozok/szamlalo.py': 'x\n', 'adat/jeloltek.tsv': 'a\n'}, 'F241: kod\n\n' + self.MM)]), [])
+
+    def test_merce_fajlok_claude_commitja_rendben(self):
+        merce = {'eszkozok/teszt_szamlalo.py': 't\n', 'eszkozok/ellenorzes/tesztek/test_x.py': 't\n',
+                 'naplok/K54_meres/X__2026-12-20.tsv': 'a\n', 'naplok/jelentes.md': 'x\n'}
+        self.assertEqual(self._fut([(merce, 'F241: merce\n\n' + self.CL)]), [])
+
+    def test_vegyes_commit_hiba_csak_a_rossz(self):
+        ki = self._fut([({'eszkozok/teszt_a.py': 't\n'}, 'teszt\n\n' + self.CL),
+                        ({'eszkozok/a.py': 'a\n'}, 'kod\n\n' + self.CL),
+                        ({'eszkozok/b.py': 'b\n'}, 'kod\n\n' + self.MM)])
+        self.assertEqual([t.fajl for t in ki], ['eszkozok/a.py'])
+
+    def test_nem_minimax_pr_nincs_meres(self):
+        for pr in ({'labels': ['egyeb'], 'body': 'Mérce · Állapot\nMiniMax-feladat'}, {'labels': [], 'body': ''}, None):
+            self.assertEqual(self._fut([({'eszkozok/a.py': 'a\n'}, 'kod\n\n' + self.CL)], pr_jel=pr if pr is not None else {}), [], pr)
+
+    def test_pr_jeloles(self):
+        self.assertTrue(SZ.e55_minimax_pr({'labels': ['MiniMax'], 'body': ''}))
+        self.assertTrue(SZ.e55_minimax_pr({'labels': [], 'body': '\nMiniMax-feladat · számláló\nmásik sor'}))
+        self.assertTrue(SZ.e55_minimax_pr({'labels': [], 'body': '**MiniMax-feladat**'}))
+        self.assertFalse(SZ.e55_minimax_pr({'labels': [], 'body': 'Mérce\nMiniMax-feladat'}))
+        self.assertFalse(SZ.e55_minimax_pr(None))
+
+    def test_ut_besorolas(self):
+        for f in ('eszkozok/a.py', 'eszkozok/ellenorzes/szabalyok.py', 'adat/x.tsv', 'konkordancia/y.tsv'):
+            self.assertTrue(SZ.e55_kod_vagy_adat(f), f)
+        for f in ('eszkozok/teszt_a.py', 'eszkozok/ellenorzes/tesztek/test_a.py', 'naplok/x.tsv', 'CLAUDE.md', 'adat/SEMA.md', 'eszkozok/x.json'):
+            self.assertFalse(SZ.e55_kod_vagy_adat(f), f)
+
+    def test_nincs_base(self):
+        self.assertEqual(SZ.e55_minimax_commit(None, None, self.PR), [])
+
+    def test_szabaly_nyilvantartva(self):
+        self.assertEqual(SZ.SZINT['E55'], 'HIBA')
+        self.assertIn('E55', SZ.SZABALY_LEIRAS)
+        self.assertIn('E55', SZ.FAJLSZINTU_SZABALYOK)
+
+
+class EloPrJelTeszt(unittest.TestCase):
+    """A futtat.py `elo_pr_jel` segédje: a PR címkéi és leírása a `gh pr view`-ból."""
+
+    class _P:
+        def __init__(self, kod, ki, hiba=b''):
+            self.returncode, self.stdout, self.stderr = kod, ki, hiba
+
+    def test_jo(self):
+        import futtat as F
+        ki = F.elo_pr_jel('pull_request', '12', lambda sz: self._P(0, '{"labels":[{"name":"minimax"}],"body":"MiniMax-feladat"}'.encode()), lambda t: None)
+        self.assertEqual(ki, {'labels': ['minimax'], 'body': 'MiniMax-feladat'})
+
+    def test_nincs_pr_vagy_hiba_none(self):
+        import futtat as F
+        self.assertIsNone(F.elo_pr_jel('push', '12', lambda sz: None, lambda t: None))
+        self.assertIsNone(F.elo_pr_jel('pull_request', '', lambda sz: None, lambda t: None))
+        self.assertIsNone(F.elo_pr_jel('pull_request', '12', lambda sz: self._P(1, b'', b'nincs token'), lambda t: None))
+        self.assertIsNone(F.elo_pr_jel('pull_request', '12', lambda sz: self._P(0, b'nem json'), lambda t: None))
+
+
 if __name__ == '__main__':
     unittest.main()

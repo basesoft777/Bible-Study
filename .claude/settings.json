@@ -42,6 +42,26 @@
         ]
       },
       {
+        "matcher": "SendMessage|mcp__ccd_session_mgmt__send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/uzenet_hossz_or.py\" || true",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/minimax_iras_or.py\" || true",
+            "timeout": 20
+          }
+        ]
+      },
+      {
         "matcher": "mcp__ccd_session__start_session|mcp__ccd_session_mgmt__set_session_title",
         "hooks": [
           {
@@ -74,6 +94,11 @@
           {
             "type": "command",
             "command": "python eszkozok/kontextus_figyelo.py",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kapitany_olvasas_figyelo.py\" || true",
             "timeout": 10
           }
         ]
