@@ -145,7 +145,7 @@ class MinimaxIras(unittest.TestCase):
             self.assertIsNone(self.fut(ut), ut)
 
     def test_sajat_irat_engedett(self):
-        for ut in ('naplok/F241_jelentes.md', 'naplok/K54_meres/atado.md', 'dontesek/uj/claude_f241.md', 'nyitott/uj/claude_f241.md',
+        for ut in ('naplok/F241_jelentes.md', 'naplok/K54_meres/atado.md', 'dontesek/uj/' + 'helyorzo.md', 'nyitott/uj/' + 'helyorzo.md',
                    'F241_NEGY_KAPU_BRIEF.md', 'D:/Claude/Bible-Study/f241/F300_X_BRIEF.md'):
             self.assertIsNone(self.fut(ut), ut)
 
