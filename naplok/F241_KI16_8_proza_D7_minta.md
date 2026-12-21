@@ -1,6 +1,6 @@
 # KI16.8 PRÓZA-TÉNY — D7-minta (a javító gazda, claude-opus-5-5, 2026-12-21)
 
-Ág: `claude/f241-ki16-8-proza`. Állapot: jóváhagyva (a kapitány, 2026-12-21; DT-F241ki168). Mindkét motívumfájlt teljesen elolvastam.
+Ág: `claude/f241-ki16-8-proza`. Állapot: jóváhagyva (a kapitány, 2026-12-21; DT-F241kpa). Mindkét motívumfájlt teljesen elolvastam.
 
 ## H37 — `motivumok/HAMART-001.md` „Két szó, amely kikerült” (régi 149. sor)
 - Régi: „…az az **573**, illetve 71 vers, amelyben csak ezek állnak, csoportosan kizárva szerepel.”
