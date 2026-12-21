@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-164 modul (ebből 64 teszt); 1188 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1156. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+164 modul (ebből 64 teszt); 1191 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1159. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -92,7 +92,7 @@
 - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
   ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_normalizalo
 - **bemenet/hatastortenet** — a „9. Hatástörténet” szakasz bemenetei (S7).
-  ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
+  ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal(), lxx_tocsalad_tagok() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
 - **bemenet/hibaok** — a hibaok-tábla (B83): a generált és adathibák okai (SEMA 2.88).
   ny: b83_hibaok_azonositok()
 - **bemenet/irodalom** — a 12. szakasz (Irodalom és idézés) forráslistájának bemeneti oldala (S8c).
@@ -158,7 +158,7 @@
 - **szamitas/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont lapmodellje.
   ny: Osszegzes, VersSzoveg, IgehelyTetel, SzoAlak, UbsGlossza, UbsOk, UbsToken, UbsCella, SorJegyzet, ElofordulasSor, ElofordulasSzakasz, ubs_cellak(), szamit() · imp: bemenet, bemenet/elofordulas, bemenet/gerinc, bemenet/szavak, bemenet/ubs, ertekek, konfig, szamitas/szotari_gerinc, szoveg
 - **szamitas/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
-  ny: Forditas, Hiany, CellaFajta, OkoriSzo, Elteres, OkoriCella, Sav, Alapvonal, LxxFajta, LxxMondat, EgyesitesFajta, Egyesites, Utalas, Mondat, OszSor, BetoldasFajta, BetoldasCella, BetoldasSor, OszTabla, UszVulgata, UszValtozat, UszMit, UszSor, UszTabla, Tanu, Tanuk, Hatastortenet, szam_rag(), szamit() · imp: bemenet, bemenet/hatastortenet, bemenet/motivum, bemenet/szavak, bemenet/szotari, ertekek, konfig, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/szotari_tipusok, szoveg
+  ny: Forditas, Hiany, CellaFajta, OkoriSzo, Elteres, OkoriCella, Sav, Alapvonal, LxxFajta, LxxMondat, EgyesitesFajta, Egyesites, Utalas, Mondat, OszSor, BetoldasFajta, BetoldasCella, BetoldasSor, OszTabla, UszVulgata, UszValtozat, UszMit, UszSor, UszTabla, Tanu, Tanuk, Hatastortenet, szam_rag(), szamit() · imp: bemenet, bemenet/hatastortenet, bemenet/lxx, bemenet/motivum, bemenet/szavak, bemenet/szotari, ertekek, konfig, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/szotari_tipusok, szoveg
 - **szamitas/idezes** — „12. Irodalom és idézés” (S8c): a szakasz modellje.
   ny: Licenc, SzotarSor, AdatSor, Hivatkozas, Idezes, licenc_lista(), szamit() · imp: bemenet/irodalom, bemenet/kolofon, bemenet/szakirodalom, ertekek, szoveg
 - **szamitas/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz lapmodellje (S6).
@@ -207,7 +207,7 @@
 - **md/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont.
   ny: ures_jel_kulcs(), megjelenit() · imp: ertekek, md/iro, md/keret, szamitas/vizsgalat, szoveg · kulcs: cim(2), e2(101), e2.jelentes.*, e2.ubs.*, e21(5), ertek(1), jel(1), lista(1) · →sz 2, 2.1, keret
 - **md/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
-  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(168) · →sz 2, 4.8, 9, keret
+  ny: megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/szocikkek, szamitas/vizsgalat · kulcs: cim(4), e2(1), ertek(1), jel(1), s4(1), s9(171) · →sz 2, 4.8, 9, keret
 - **md/idezes** — „12. Irodalom és idézés” (S8c).
   ny: licenc_szoveg(), megjelenit() · imp: ertekek, md/keret, szoveg · kulcs: cim(1), irod(7), irod.licenc.* · →sz 12, keret
 - **md/iro** — a Markdown-lap írója.
@@ -403,7 +403,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s9.cimke`(5), `s9.nincs_targum`(1): md/hatastortenet:_cella
 - `s9.egy`(8): md/hatastortenet:(modul),_egyesites
 - `s9.hiany`(3): md/hatastortenet:(modul),_osz
-- `s9.lxx`(14): md/hatastortenet:(modul),_lxx_mondat
+- `s9.lxx`(17): md/hatastortenet:(modul),_lxx_mondat
 - `s9.nev`(8), `s9.peshitta`(1): md/hatastortenet:(modul)
 - `s9.osz`(21): md/hatastortenet:(modul),_egy_meres,_osz,_osz_bevezeto
 - `s9.szam`(1): md/hatastortenet:_szamszo

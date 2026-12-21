@@ -28,6 +28,8 @@ _KOVET = {Forditas.TARGUM: 's9.nev.targum', Forditas.VULGATA: 's9.nev.vulgata', 
 _SAV = {(Sav.SZOKASOS, False): 's9.lxx.szokasos', (Sav.SZOKASOS, True): 's9.lxx.szokasos.szocsalad',
         (Sav.GYAKORI, False): 's9.lxx.gyakori', (Sav.GYAKORI, True): 's9.lxx.gyakori.szocsalad',
         (Sav.RITKA, False): 's9.lxx.ritka', (Sav.RITKA, True): 's9.lxx.ritka'}
+_SAV_TOCSALAD = {Sav.SZOKASOS: 's9.lxx.szokasos.tocsalad', Sav.GYAKORI: 's9.lxx.gyakori.tocsalad',
+                 Sav.RITKA: 's9.lxx.ritka.tocsalad'}
 _EGYESITES = {EgyesitesFajta.NEM_MERHETO: 's9.egy.nem_merheto', EgyesitesFajta.SZOKASOS: 's9.egy.szokasos',
               EgyesitesFajta.RITKA: 's9.egy.ritka', EgyesitesFajta.GYAKORI: 's9.egy.gyakori'}
 _OSZ_FEJLEC = ('s9.osz.fejlec.szo', 's9.osz.fejlec.targum', 's9.osz.fejlec.vulgata', 's9.osz.fejlec.lxx',
@@ -142,6 +144,9 @@ def _lxx_mondat(ny, m):
     if m.fajta is LxxFajta.NEM_MERHETO:
         return ny.s('s9.lxx.nem_merheto')
     a = m.alapvonal
+    if a.tagok:
+        # F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a): a szám a tőcsaládé, a mondat a szócsaládot mondja, a tagokkal
+        return ny.s(_SAV_TOCSALAD[a.sav], nn=a.nn, x=a.talalat, p=a.szazalek, tagok=a.tagok)
     return ny.s(_SAV[(a.sav, m.szocsalad)], nn=a.nn, x=a.talalat, p=a.szazalek)
 
 

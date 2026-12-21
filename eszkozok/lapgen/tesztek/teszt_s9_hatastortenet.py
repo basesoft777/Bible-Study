@@ -104,6 +104,26 @@ class Szamok(unittest.TestCase):
                                 (188, 197, HS.Sav.SZOKASOS, False), (252, 266, HS.Sav.SZOKASOS, False),
                                 HS.LxxFajta.ELTERES, (26, 56, HS.Sav.GYAKORI, False)])
 
+    def test_hamart_lxx_tocsalad_tagok(self):
+        """F241-KI16.6 LXX-TOCSALAD (DT-F241ki166a, a szerkesztő: „Igen, mindhárom”): a szám a tőcsaládé, a mondat a
+        szócsaládot mondja, a tagokkal versszámuk szerint (chattát: ἁμαρτία 243, ἁμαρτάνω 31, ἁμάρτημα 11; chámász: ἀδικία
+        13, ἄδικος 11, ἀδικέω 2, ἀδίκημα 1); ha a láncon kívüli tőcsalád csak a cella saját szava (adámá: γῆ), a régi,
+        igaz „ez a szó áll” mondat marad."""
+        import unicodedata
+        n = ny()
+        lxx = [s.mondatok[-1].lxx for s in modell(HAMART).osz.sorok]
+        mondatok = [szoveg(MD._mondat(n, m)) for m in lxx if m.alapvonal]
+        nfc = [unicodedata.normalize('NFC', x) for x in mondatok]
+        self.assertIn(unicodedata.normalize('NFC', 'Septuaginta: a vizsgált verseken kívüli 266 versből 252 versben (95%) '
+                      'áll e szó szócsaládja (ἁμαρτία, ἁμαρτάνω, ἁμάρτημα); ez a szokásos fordítás, ezért itt nem jelez '
+                      'különleges szóválasztást.'), nfc)
+        self.assertIn(unicodedata.normalize('NFC', 'Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) '
+                      'áll e szó szócsaládja (ἀδικία, ἄδικος, ἀδικέω, ἀδίκημα); gyakori, de nem kizárólagos fordítás.'), nfc)
+        self.assertIn('197 versből 188 versben (95%) is ez a szó áll', ' '.join(nfc))
+        self.assertNotIn('252 versben (95%) is ez a szó áll', ' '.join(nfc))
+        self.assertNotIn('26 versben (46%) is ez a szó áll', ' '.join(nfc))
+
+
     def test_hamart_ujszovetsegi_tabla_es_tanuk(self):
         u = modell(HAMART).usz
         self.assertEqual([r.mit for r in u.sorok], [HS.UszMit.RESZBEN, HS.UszMit.EGYEZO])

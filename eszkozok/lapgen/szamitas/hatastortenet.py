@@ -19,6 +19,7 @@ from typing import Optional, Tuple
 
 from lapgen import bemenet, konfig
 from lapgen.bemenet import hatastortenet as ht_be
+from lapgen.bemenet import lxx as lxx_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.bemenet.motivum import lanc_mag
@@ -112,6 +113,8 @@ class Alapvonal:
     szazalek: int
     nn: int          # a láncon kívüli versek száma
     talalat: int     # ezek közül ennyiben áll a szócsalád
+    # a számolt tőcsalád tagjai a láncon kívüli versekben, versszámuk szerint (F241-KI16.6 LXX-TOCSALAD, DT-F241ki166a)
+    tagok: Tuple[Lathato, ...] = ()
 
 
 class LxxFajta(enum.Enum):
@@ -370,7 +373,7 @@ def _cella(forditas, sorok_f, versek):
         tuple(lemmak), tobbi, len(csaladok)
 
 
-def _alapvonal(arany, nn):
+def _alapvonal(arany, nn, tagok=()):
     szazalek = int(round(arany * 100))
     talalat = int(round(arany * nn))
     if arany >= konfig.ALAPVONAL_SZOKASOS:
@@ -379,7 +382,7 @@ def _alapvonal(arany, nn):
         sav = Sav.GYAKORI
     else:
         sav = Sav.RITKA
-    return Alapvonal(sav, szazalek, nn, talalat)
+    return Alapvonal(sav, szazalek, nn, talalat, tuple(idezet(x) for x in tagok))
 
 
 def _lxx_mondat(e):
@@ -390,7 +393,8 @@ def _lxx_mondat(e):
         return LxxMondat(LxxFajta.ELTERES, None, e['mas'], e['nincs_szo'], e['hianyzo'], None, False)
     if e['alap'][0] is None:
         return LxxMondat(LxxFajta.NEM_MERHETO, None, 0, 0, 0, None, False)
-    return LxxMondat(LxxFajta.ALAPVONAL, None, 0, 0, 0, _alapvonal(*e['alap']), len(e['lemmak']) > 1)
+    return LxxMondat(LxxFajta.ALAPVONAL, None, 0, 0, 0, _alapvonal(*e['alap'], tagok=e.get('tagok', ())),
+                     len(e['lemmak']) > 1)
 
 
 def _egyesites(f, szo1, szo2, e1, e2):
@@ -446,13 +450,19 @@ def _osz(f, motivum):
                 if kivul:
                     cella = OkoriCella(cella.fajta, cella.szavak, cella.n, cella.nn, cella.hiany, cella.versek,
                                        cella.mind_mas_szo, kivul)
-            alap = (None, 0)
+            alap, tagok = (None, 0), ()
             if fd is Forditas.LXX and fo is not None and cella.n == cella.nn:
                 alap = ht_be.lxx_alapvonal(f.b, s, fo, versek)
+                tagok = ht_be.lxx_tocsalad_tagok(f.b, s, fo, versek) if alap[0] is not None else ()
+                # ha a láncon kívüli tőcsalád csak a cella saját lemmáiból áll, a szám a szóé: a régi, igaz mondat
+                # marad (a szócsalád-mondat egytagú zárójele félrevezetne; DT-F241ki166a, a gazda kérdésével)
+                sajat = {lxx_be.ekezet_nelkul(x) for x in lemmak}
+                if all(lxx_be.ekezet_nelkul(x.ertek) in sajat for x in tagok):
+                    tagok = ()
             mas = sum(1 for h in tobbi if any(r.igehely == h and r.ellenorzott and r.van_alak for r in sf))
             nincs_szo = sum(1 for h in tobbi if not any(r.igehely == h and r.ellenorzott and r.van_alak for r in sf)
                             and any(r.igehely == h and r.ellenorzott and not r.van_alak for r in sf))
-            eredmeny[(s, fd)] = {'cella': cella, 'fo': fo, 'lemmak': lemmak, 'alap': alap, 'mas': mas,
+            eredmeny[(s, fd)] = {'cella': cella, 'fo': fo, 'lemmak': lemmak, 'alap': alap, 'tagok': tagok, 'mas': mas,
                                  'nincs_szo': nincs_szo, 'hianyzo': len(tobbi) - mas - nincs_szo}
     egyesites, utal = {}, {}
     for fd in FORDITASOK:
