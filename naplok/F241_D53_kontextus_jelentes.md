@@ -19,7 +19,7 @@ Rendben találtam:
 - Megjegyzés, nem eltérés: a `modell_szerep_or` a kulcsszót a cím fejének bármely pontján illeszti, és az orkesztrátor-sor a gazda előtt áll. Így egy „F241 gazda a kapitány kérésére · …” cím orkesztrátor lesz, a `cim_szerep` szerint viszont gazda. Ez ugyanaz a már meglévő minta, mint az „integrátor” kulcsszónál.
 - Tesztek: `python eszkozok/teszt_kontextus_figyelo.py` 18 OK, `python eszkozok/teszt_modell_szerep_or.py` 24 OK. A brief 3. pontjának mind a négy elvárása le van fedve (a teszt 179., 225–228., 221–224. és 215–218. sora).
 - `MUNKAMENET.md` „Lépéshatári átadás”: a szakasz rövidebb lett, 2448 bájt helyett 2065 + 2 üres sor (`git diff -U0 | grep ^-/^+ | wc -c`). A négy szerep a tábla szerint áll. A szerkesztő két 2026-12-21-i mondata szó szerint ott van. A 2026-12-12-i idézet szó szerint megvan a `CSAPDAK.md:88`-ban. Az E50 (`szerkesztoi_idezet.py --alap origin/main`) a 0-s kóddal tért vissza. A `CLAUDE.md` és az `IRANY.md` érintetlen, és nem ütközik a táblával.
-- Döntésfájl: `DT-F241kontextus` helyőrző, 10 mező, mint a DT12xx soroké. A két „Régi alak” egyike sem áll a CLAUDE/MUNKAMENET/IRANY/commands fájlokban (E53: 0 találat). A második régi alakot a beágyazott idézőjel miatt rövidebben írta: „-ral kezdődő cím: orkesztrátor, más: gazda”. A szerkesztő két mondata szó szerint ott áll.
+- Döntésfájl: `DT1229` helyőrző, 10 mező, mint a DT12xx soroké. A két „Régi alak” egyike sem áll a CLAUDE/MUNKAMENET/IRANY/commands fájlokban (E53: 0 találat). A második régi alakot a beágyazott idézőjel miatt rövidebben írta: „-ral kezdődő cím: orkesztrátor, más: gazda”. A szerkesztő két mondata szó szerint ott áll.
 
 Nem ellenőrizhető:
 - CI: a head-re nincs futás (`gh run list --branch claude/f241-kontextus-kuszobok` üres listát ad). Helyben futtattam: `futtat.py --valtozott <7 fájl> --diff-alap 7cbe99c96 --diff-fej HEAD`, a 0-s kóddal tért vissza, HIBA nincs (E51: 4 FIGYELMEZTETÉS a diffen kívüli `adat/szamlalo_meresek.tsv`-ből).
@@ -35,7 +35,7 @@ Commit: `8a31200bb`.
 
 ## Zárás
 
-- Készült: a `kontextus_figyelo.py` szerepkezelése (kapitány = orkesztrátor, 850 csak a gazdáé, új halasztási feltétel, 400k-n azonnali handoff); a `modell_szerepek.json` kapitány-kulcsszavai; a `MUNKAMENET.md` „Lépéshatári átadás” szereptáblája (rövidebb); a régi szabály a `CSAPDAK.md`-ben; döntésfájl `DT-F241kontextus`.
+- Készült: a `kontextus_figyelo.py` szerepkezelése (kapitány = orkesztrátor, 850 csak a gazdáé, új halasztási feltétel, 400k-n azonnali handoff); a `modell_szerepek.json` kapitány-kulcsszavai; a `MUNKAMENET.md` „Lépéshatári átadás” szereptáblája (rövidebb); a régi szabály a `CSAPDAK.md`-ben; döntésfájl `DT1229`.
 - Tesztek: 19/19 és 24/24 OK; `push_elott.py --reszleges` 0 HIBA; E50 tiszta; CI zöld.
 - Nyitott pont: nincs. Megjegyzés (az ellenőrtől, nem eltérés): a `modell_szerep_or` a kulcsszót a címfej bármely pontján illeszti, ezért egy „… gazda a kapitány kérésére” fejű cím ott orkesztrátor; ez a már meglévő „integrátor”-minta.
 - PR: basesoft777/Bible-Study#1365.
