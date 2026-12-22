@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-22",
-   "commit": "6050369ec"
+   "commit": "a264631ac"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7599,6 +7599,16 @@
      "🟢"
     ],
     "sor": 1162
+   },
+   {
+    "id": "DT1235",
+    "feladat": "F241-KU12.2: tervlépésnél a gazdaindító Menet-sora a terv saját ellenőrzési rendjére hivatkozik (az /elteres K-sora nélkül)",
+    "kerdes": "Mért kár (#1351–#1353): a tervlépés briefjébe az általános `Menet:` sorból az `/elteres` K=2 körkorlátja került, ezért 3 fölösleges újraellenőrzés és 1 túlkör futott, miközben a terv saját rendje (F241 D46 4.) csomagonként egy független ellenőri kört ír elő, újraellenőrzés nélkül.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1163
    }
   ],
   "javasolt": [],
