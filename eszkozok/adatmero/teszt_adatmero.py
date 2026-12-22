@@ -131,6 +131,10 @@ def proba_szabalyok():
     allit(A.l11_jel('תִּפְצָרָה׳צ', jav + 'צ׳תִּפְצָרָה') == 'heber_sorrend', 'L11 geressel egybeírt két szó, '
                                                                         'fordított sorrend')
     allit(A.l11_jel('׳וָאֲאַבּ', jav + 'וָאֲאַבּ׳') == 'geres_helyzet', 'L11 egy rövidítés')
+    allit(A.l11_jel('שֶׁקֶל שָׁקַל,', jav + 'שָׁקַל, שֶׁקֶל') == 'heber_sorrend', 'L11 csak pontozásban eltérő '
+                                                                          'szópár cseréje')
+    allit(A.l11_jel('וֶלֶד וָלָד,', jav + 'וָלָד, וֶלֶד') == 'heber_sorrend', 'L11 pontozott szópár, vesszővel')
+    allit(A.l11_jel('׳א מַיִם', jav + 'א׳ מַיִם') == 'geres_helyzet', 'L11 pontozott sor, csak a geres mozdul')
 
 
 def proba_l11_elo(m):

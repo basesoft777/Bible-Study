@@ -186,12 +186,19 @@ def _heber_szavak(s):
     return [b for b in (''.join(c for c in t if '\u05d0' <= c <= '\u05ea') for t in tokenek) if b]
 
 
+def _heber_jelsor(s):
+    """A héber betűk és a rajtuk álló pontozás/hangsúly egymás után fűzve (geres, írásjel, sziglum, szóköz
+    nélkül): a csak pontozásban eltérő szópár cseréje is látszik."""
+    return ''.join(c for c in unicodedata.normalize('NFD', s)
+                   if '\u05d0' <= c <= '\u05ea' or ('\u0591' <= c <= '\u05c7' and unicodedata.combining(c)))
+
+
 def l11_jel(forras_alak, indok):
     """`geres_helyzet`: kevesebb mint két héber szó, vagy a javaslat héber betűsora a forrásévval azonos (csak a geres
     vagy a szóköz mozdul); minden más `heber_sorrend`."""
     szavak = _heber_szavak(forras_alak)
     _e, van, javaslat = indok.partition(L11_JAVASLAT)
-    if len(szavak) < 2 or (van and ''.join(_heber_szavak(javaslat)) == ''.join(szavak)):
+    if len(szavak) < 2 or (van and _heber_jelsor(javaslat) == _heber_jelsor(forras_alak)):
         return 'geres_helyzet'
     return 'heber_sorrend'
 
