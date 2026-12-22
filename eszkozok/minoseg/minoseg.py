@@ -2,28 +2,36 @@
 """Minőségőr (241 KI22.14): a láncok előtti ismert jó állapot rögzítése és az utána-ellenőrzés.
 
 Hívás:
-    python eszkozok/minoseg/minoseg.py rogzit [--alap REF]
+    python eszkozok/minoseg/minoseg.py rogzit [--alap REF] [--elfogad "indok"]
     python eszkozok/minoseg/minoseg.py minta --lanc NÉV [--naplo DIR]
     python eszkozok/minoseg/minoseg.py ellenoriz [--lanc NÉV] [--alap REF] [--naplo DIR]
 
 Az alap egy git-commit (`naplok/MINOSEG_meres/alap.tsv`); a mai állapot a munkafa (nem commitolt módosítás is).
-Az ellenőrzés halmozott: minden addigi lánc naplója együtt a megengedett változás.
+Az ellenőrzés halmozott: az alap óta írt összes lánc-napló együtt a megengedett változás.
 
 Kilépési kód: 0 = minden mérce teljesül · 1 = legalább egy sérül (vagy a vak minta hiányzik) · 2 = nem futtatható.
 
-Mércék (naplok/F241_EGYADAT_TERV_2026-12-22.md, 5. pont):
-  M1 igazolt hely  — a (Strong, Károli-vers) párok közül, amelyeket ma a TAHOT (BDB), ill. a TAGNT (Thayer) igazol, egy sem
-                     veszhet el naplósor nélkül (`elveszett_vers` + nem üres `indok`).
-  M2 bájtazonosság — az `adat/` és a `konkordancia/` minden megváltozott fájljában a naplózott kulcsú sorokon kívül minden
-                     bájtazonos, a sorrend is. Kivétel: a fájl eleji `#` sorok, a `ts=` dátum és a nyilvántartó táblák.
-  M3 arány         — a BDB héber szavai közül a Maculában ismertek aránya és a Thayer görög szavai közül a TAGNT, LXX, Macula és LSJ-címszó
-                     alakjaiban ismertek aránya nem csökkenhet.
-  M4 vak minta     — a megváltozott sorokból legfeljebb 150, amelyet nem az ítél, aki írta: 0 `hiba`, 0 üres ítélet.
-  M5 szórend       — minden beírt héber szórendcsere minden új szomszéd szópárját a Macula igazolja (nem minta: mind).
+Mért fájlok (`mert_fajl`): a `konkordancia/` és az `adat/` szótári táblái; a `*.md` és a többi `adat/` tábla nem (a futás
+név szerint kiírja őket).
 
-Napló (bemenet; a `naplok/BEOLVASZTAS/**/*.tsv` fájlok), fejléces TSV:
-  kötelező: `fajl` (repó-relatív út), `kulcs` (a tábla kulcsoszlopai `|`-jellel; a kulcs eleje is jó: `H0001` minden
-  `H0001|…` sort fed); nem kötelező: `indok`, `elveszett_vers` (M1), `iro` (M4: az `itelo` nem lehet ugyanaz).
+Mércék (naplok/F241_EGYADAT_TERV_2026-12-22.md, 5. pont):
+  M1 igazolt hely  — azokból a hivatkozásokból (Strong, Károli-vers; darabszámmal), amelyeket ma a TAHOT (BDB), ill. a
+                     TAGNT (Thayer) igazol, egy sem veszhet el saját naplósor nélkül (`elveszett_vers` + nem üres `indok`).
+  M2 bájtazonosság — a mért fájlokban a naplózott kulcsú sorokon kívül minden bájtazonos, a sorrend is. Kivétel: a fájl
+                     eleji `#` sorok és a `ts=` dátum.
+  M3 arány         — a BDB héber szavai közül a Maculában ismertek aránya és a Thayer görög szavai közül a TAGNT, LXX,
+                     Macula és LSJ-címszó alakjaiban ismertek aránya nem csökkenhet.
+  M4 vak minta     — láncanként, a lánc saját naplója szerinti változásokból: legfeljebb 150 sor, ezen felül legfeljebb
+                     150 szórendcsere-sor és minden nem dönthető szórendcsere; nem az ítéli, aki írta; 0 `hiba`.
+  M5 szórend       — minden beírt héber szórendcsere új szomszéd szópárját a Macula igazolja (mind, nem minta); ha a
+                     fordított rendet is igazolja, a sor „nem dönthető”, és kötelezően a vak mintába kerül.
+
+Napló (bemenet; `naplok/BEOLVASZTAS/<lánc>/*.tsv`), fejléces TSV:
+  kötelező: `fajl` (repó-relatív út), `kulcs`, `iro` (M4: az `itelo` nem lehet ugyanaz); szükség szerint `indok`,
+  `elveszett_vers` (M1; soronként egy elveszett hivatkozás).
+  A `kulcs` a tábla kulcsoszlopai (`KULCSOSZLOPOK`; a fel nem soroltnál a sor eleji legrövidebb egyedi oszlopsor) `|`-jellel;
+  a kulcs eleje is jó (`H0001` minden `H0001|…` sort fed; a `szotar`-ral kezdődő tábláknál legalább `szotar|strong`).
+  Fejléc-változás: `kulcs` = `#fejlec` (az összevetés a közös oszlopokon fut). Törölt tábla: `kulcs` = `#torolt`.
 """
 import argparse
 import collections
@@ -51,16 +59,27 @@ MERES_DIR = 'naplok/MINOSEG_meres'
 NAPLO_DIR = 'naplok/BEOLVASZTAS'
 ADAT_DIROK = ('adat', 'konkordancia')
 MINTA_MERET = 150
-# Nyilvántartó táblák: a láncok is írják, de nem szótári adat.
-NYILVANTARTO = {'adat/hibaokok.tsv', 'adat/hibaok_kivetel.tsv', 'adat/javitosor_ok.tsv', 'adat/szamlalo_meresek.tsv',
-                'adat/lap_hibaszam.tsv'}
-# A kulcsoszlopok száma a sor elejéről; a fel nem sorolt táblánál 1.
+# Az `adat/` mért (szótári) táblái; a `konkordancia/` egésze mért.
+MERT_ADAT_RX = re.compile(r'^adat/(kulso/lxx_[^/]*|bdb_[^/]*|thayer_[^/]*|sece_[^/]*|lsj_[^/]*|lxx_strong_javitas|forditasok|'
+                          r'szotar_hu_javitas|szotar_szakasz_cimke|kapcsolatok|licencek)\.tsv$')
 KULCSOSZLOPOK = {
     'adat/bdb_szakaszok.tsv': ('strong', 'sorszam'), 'adat/bdb_szakasz_hu.tsv': ('strong', 'sorszam'),
     'adat/bdb_vers_jelentes.tsv': ('strong', 'sorszam'), 'adat/thayer_szakaszok.tsv': ('strong', 'sorszam'),
     'adat/thayer_vers_jelentes.tsv': ('strong', 'sorszam'),
-    'adat/forditasok.tsv': ('szotar', 'strong', 'jelentes_szam'),
+    'adat/forditasok.tsv': ('szotar', 'strong', 'jelentes_szam', 'entry_id', 'mezo'),
+    'adat/szotar_hu_javitas.tsv': ('szotar', 'strong', 'kulcs', 'hibas_alak'),
+    'adat/szotar_szakasz_cimke.tsv': ('szotar', 'strong', 'bdb_id', 'szakasz'),
+    'adat/bdb_forras_javitas.tsv': ('strong', 'sorszam', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak'),
+    'adat/bdb_igehely_javitas.tsv': ('strong', 'forras_hivatkozas'),
+    'adat/sece_betucsere_itelet.tsv': ('strong', 'sece_alak'), 'adat/sece_javitas.tsv': ('strong', 'forras_alak'),
+    'adat/sece_homonim_alsor.tsv': ('gorog_strong', 'heber_strong'),
+    'adat/kulso/lxx_bridge.tsv': ('hebrew_strong', 'greek_strong'),
+    'adat/kapcsolatok.tsv': ('forras_igehely', 'cel_igehely'),
 }
+# A napló-kulcs legkisebb mélysége (különben egy `BDB` sor az egész tábla felét fedné).
+MIN_MELYSEG = {'adat/forditasok.tsv': 2, 'adat/szotar_hu_javitas.tsv': 2, 'adat/szotar_szakasz_cimke.tsv': 2}
+# Generált index, amelyben a `sorszam` csak sorrend: az átszámozás nem mintaelem.
+ATSZAMOZHATO = ('adat/bdb_vers_jelentes.tsv', 'adat/thayer_vers_jelentes.tsv')
 VT = {'BDB': ('adat/bdb_vers_jelentes.tsv', 'konkordancia/TAHOT_kivonat.tsv'),
       'Thayer': ('adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv')}
 GOROG_RX = re.compile('[\u0370-\u03ff\u1f00-\u1fff]{2,}')
@@ -114,50 +133,81 @@ def tablazat(bajt):
     return [dict(zip(fej, s.split('\t'))) for s in ls[1:] if s]
 
 
-def kulcsolo(ut, ls):
-    """sor (bájt) -> kulcs a fájl fejléce alapján; a fejlécsor kulcsa None."""
-    fej = ls[0].rstrip(b'\r').decode('utf-8', 'replace').lstrip('\ufeff').split('\t') if ls else []
-    nevek = KULCSOSZLOPOK.get(ut)
-    idx = [fej.index(n) for n in nevek if n in fej] if nevek else [0]
-    idx = idx or [0]
+def mezok(sor):
+    return sor.rstrip(b'\r').decode('utf-8', 'replace').lstrip('\ufeff').split('\t')
 
+
+def kulcsoszlopok(ut, regi_ls, uj_ls):
+    """A kulcsoszlopok indexei a (közös) fejléc szerint; fel nem sorolt táblánál a legrövidebb egyedi oszlopsor."""
+    ls = regi_ls or uj_ls
+    fej = mezok(ls[0]) if ls else []
+    nevek = KULCSOSZLOPOK.get(ut)
+    if nevek:
+        return [fej.index(n) for n in nevek if n in fej] or [0]
+    tablak = [[mezok(s) for s in t[1:] if s] for t in (regi_ls, uj_ls) if t]
+    for k in range(1, len(fej) + 1):
+        if all(len({tuple(m[:k]) for m in t}) == len(t) for t in tablak):
+            return list(range(k))
+    return list(range(max(len(fej), 1)))
+
+
+def kulcsolo(idx):
     def kulcs(sor):
-        m = sor.rstrip(b'\r').decode('utf-8', 'replace').split('\t')
+        m = mezok(sor)
         return '|'.join(m[i] if i < len(m) else '' for i in idx)
     return kulcs
 
 
 # --- napló -----------------------------------------------------------------------------------------------------------
 
-def naplo_olvas(gy, dirok):
-    """({fajl: {kulcs, …}}, [naplósor-dict])."""
-    kulcsok, nsorok = collections.defaultdict(set), []
+def naplo_olvas(gy, dirok, ref):
+    """[naplósor-dict, `_lanc` = a naplófájl mappájának neve]. Az alapban már meglévő sor nem számít: amit leír, az az
+    alap része, új változást nem engedhet meg."""
+    nsorok = []
     for d in dirok:
         for gyoker, _al, nevek in sorted(os.walk(os.path.join(gy, d))):
             for nev in sorted(nevek):
                 if not nev.endswith('.tsv'):
                     continue
-                with open(os.path.join(gyoker, nev), 'rb') as f:
+                ut = os.path.join(gyoker, nev)
+                rel = os.path.relpath(ut, gy).replace(os.sep, '/')
+                with open(ut, 'rb') as f:
                     tabla = tablazat(f.read())
                 if not tabla or 'fajl' not in tabla[0] or 'kulcs' not in tabla[0]:
-                    print('  figyelem: nem naplóalak (nincs `fajl`, `kulcs` oszlop), kimarad: %s'
-                          % os.path.relpath(os.path.join(gyoker, nev), gy))
+                    print('  figyelem: nem naplóalak (nincs `fajl`, `kulcs` oszlop), kimarad: %s' % rel)
                     continue
+                regi = collections.Counter(tuple(sorted(r.items())) for r in tablazat(alap_bajt(gy, ref, rel)))
                 for r in tabla:
-                    if r.get('fajl') and r.get('kulcs'):
-                        kulcsok[r['fajl']].add(r['kulcs'])
+                    k = tuple(sorted(r.items()))
+                    if regi[k]:
+                        regi[k] -= 1
+                    elif r.get('fajl') and r.get('kulcs'):
+                        r['_lanc'] = os.path.basename(gyoker)
                         nsorok.append(r)
-    return kulcsok, nsorok
+    return nsorok
 
 
-def fedett(kulcs, naplozott):
+def naplo_kulcsok(nsorok):
+    d = collections.defaultdict(set)
+    for r in nsorok:
+        d[r['fajl']].add(r['kulcs'])
+    return d
+
+
+def fedett(ut, kulcs, naplozott):
     if kulcs in naplozott:
         return True
     reszek = kulcs.split('|')
-    return any('|'.join(reszek[:i]) in naplozott for i in range(1, len(reszek)))
+    return any('|'.join(reszek[:i]) in naplozott for i in range(MIN_MELYSEG.get(ut, 1), len(reszek)))
 
 
 # --- M2: bájtazonosság -----------------------------------------------------------------------------------------------
+
+def mert_fajl(ut):
+    if ut.endswith('.md'):
+        return False
+    return ut.startswith('konkordancia/') or bool(MERT_ADAT_RX.match(ut))
+
 
 def valtozott_fajlok(gy, ref):
     ki = git(gy, 'diff', '--name-only', '--no-renames', '-z', ref, '--', *ADAT_DIROK)
@@ -165,41 +215,70 @@ def valtozott_fajlok(gy, ref):
     return sorted({p.decode('utf-8') for p in (ki + uj).split(b'\0') if p})
 
 
+def vetit(ls, oszlopok):
+    """A sorok a megadott nevű oszlopokra szűkítve (fejléc-változásnál)."""
+    fej = mezok(ls[0])
+    idx = [fej.index(n) for n in oszlopok]
+    ki = []
+    for s in ls:
+        if not s:
+            ki.append(s)
+            continue
+        m = s.rstrip(b'\r').decode('utf-8', 'replace').lstrip('\ufeff').split('\t')
+        vege = '\r' if s.endswith(b'\r') else ''
+        ki.append(('\t'.join(m[i] if i < len(m) else '' for i in idx) + vege).encode('utf-8'))
+    return ki
+
+
 def bajt_ellenoriz(gy, ref, naplozott):
-    """(hibák, {fajl: [(kulcs, régi sorok, új sorok)]}, kihagyott nyilvántartók)."""
-    hibak, valtozasok, kimaradt = [], {}, []
+    """(hibák, {fajl: [(kulcs, régi sorok, új sorok)]}, nem mért változott fájlok)."""
+    hibak, valtozasok, nem_mert = [], {}, []
     for ut in valtozott_fajlok(gy, ref):
-        if ut in NYILVANTARTO:
-            kimaradt.append(ut)
+        if not mert_fajl(ut):
+            nem_mert.append(ut)
             continue
         regi, uj = alap_bajt(gy, ref, ut), mai_bajt(gy, ut)
         if not ut.endswith('.tsv'):
             hibak.append('%s: megváltozott nem-TSV adatfájl (naplóval nem fedhető)' % ut)
             continue
         r_ls, u_ls = sorok(regi), sorok(uj)
-        if r_ls == u_ls:
+        if r_ls == u_ls and uj is not None and regi is not None:
             continue
-        rk, uk = kulcsolo(ut, r_ls or u_ls), kulcsolo(ut, u_ls or r_ls)
         nk = naplozott.get(ut, set())
+        if regi is None and not nk:
+            hibak.append('%s: új tábla napló nélkül' % ut)
+        torolt = uj is None and '#torolt' in nk
+        if uj is None and not torolt:
+            hibak.append('%s: törölt tábla (`#torolt` naplósor nélkül)' % ut)
+        if r_ls and u_ls and mezok(r_ls[0]) != mezok(u_ls[0]) and '#fejlec' in nk:
+            kozos = [n for n in mezok(r_ls[0]) if n in mezok(u_ls[0])]
+            r_ls, u_ls = vetit(r_ls, kozos), vetit(u_ls, kozos)
+        idx = kulcsoszlopok(ut, r_ls, u_ls)
+        k = kulcsolo(idx)
 
-        def csoport(ls, k):
+        def csoport(ls):
             d = collections.OrderedDict()
             for s in ls[1:]:
                 if s:
                     d.setdefault(k(s), []).append(s)
             return d
-        rc, uc = csoport(r_ls, rk), csoport(u_ls, uk)
-        kulcsok = list(rc) + [k for k in uc if k not in rc]
-        valt = [(k, rc.get(k, []), uc.get(k, [])) for k in kulcsok if rc.get(k, []) != uc.get(k, [])]
+        rc, uc = csoport(r_ls), csoport(u_ls)
+        kulcsok = list(rc) + [x for x in uc if x not in rc]
+        valt = [(x, rc.get(x, []), uc.get(x, [])) for x in kulcsok if rc.get(x, []) != uc.get(x, [])]
         valtozasok[ut] = valt
-        kivul = [k for k, _r, _u in valt if not fedett(k, nk)]
+        kivul = [] if torolt else [x for x, _r, _u in valt if not fedett(ut, x, nk)]
         if kivul:
             hibak.append('%s: %d naplón kívüli megváltozott kulcs (pl. %s)' % (ut, len(kivul), ', '.join(kivul[:5])))
-        maradek_r = [s for i, s in enumerate(r_ls) if i == 0 or not s or not fedett(rk(s), nk)]
-        maradek_u = [s for i, s in enumerate(u_ls) if i == 0 or not s or not fedett(uk(s), nk)]
-        if not kivul and maradek_r != maradek_u:
+        tobbes = [x for x, r, u in valt if len(r) > 1 or len(u) > 1]
+        if tobbes and not torolt:
+            hibak.append('%s: %d megváltozott kulcs nem egyedi (pl. %s): a naplózás nem soronkénti'
+                         % (ut, len(tobbes), ', '.join(tobbes[:3])))
+
+        def maradek(ls):
+            return [s for i, s in enumerate(ls) if i == 0 or not s or not fedett(ut, k(s), nk)]
+        if regi is not None and uj is not None and not kivul and maradek(r_ls) != maradek(u_ls):
             hibak.append('%s: a naplón kívüli rész nem bájtazonos (fejléc, sorrend, üres sor vagy sorvég)' % ut)
-    return hibak, valtozasok, kimaradt
+    return hibak, valtozasok, nem_mert
 
 
 # --- M1: igazolt helyek ----------------------------------------------------------------------------------------------
@@ -214,17 +293,18 @@ def biblia_strong(bajt):
 
 
 def igazolt_helyek(vt_bajt, biblia):
-    ki = set()
+    """Counter{(strong, Károli-vers): hivatkozások száma}."""
+    ki = collections.Counter()
     for r in tablazat(vt_bajt):
         v = r.get('karoli_vers', '')
         m = re.match(r'^[HG]0*(\d+)', r.get('strong', ''))
         if v and m and r.get('szurt') != '1' and int(m.group(1)) in biblia.get(v, ()):
-            ki.add((r['strong'], v))
+            ki[(r['strong'], v)] += 1
     return ki
 
 
 def igazolt_meres(gy, ref):
-    """{szótár: (alap-halmaz, mai halmaz)}. A Bibliát mindkét oldalon az alapból olvassuk: a tanú nem mozoghat."""
+    """{szótár: (alap-Counter, mai Counter)}. A Bibliát mindkét oldalon az alapból olvassuk: a tanú nem mozoghat."""
     ki = {}
     for szotar, (vt, bib) in VT.items():
         b = alap_bajt(gy, ref, bib)
@@ -240,12 +320,12 @@ def igazolt_ellenoriz(meres, nsorok):
     hibak = []
     for szotar, (regi, uj) in meres.items():
         vt = VT[szotar][0]
-        okolt = [(r['kulcs'].split('|')[0], r['elveszett_vers']) for r in nsorok
-                 if r.get('fajl') == vt and r.get('elveszett_vers') and r.get('indok', '').strip()]
-        veszett = sorted(regi - uj - set(okolt))
+        okolt = collections.Counter((r['kulcs'].split('|')[0], r['elveszett_vers']) for r in nsorok
+                                    if r['fajl'] == vt and r.get('elveszett_vers') and r.get('indok', '').strip())
+        veszett = (regi - uj) - okolt
         if veszett:
-            hibak.append('%s: %d igazolt hely veszett el naplózott ok nélkül (pl. %s)'
-                         % (szotar, len(veszett), ', '.join('%s %s' % x for x in veszett[:5])))
+            hibak.append('%s: %d igazolt hivatkozás veszett el naplózott ok nélkül (pl. %s)'
+                         % (szotar, sum(veszett.values()), ', '.join('%s %s' % x for x in sorted(veszett)[:5])))
     return hibak
 
 
@@ -317,93 +397,178 @@ def arany_ellenoriz(meres):
 # --- M5: szórend -----------------------------------------------------------------------------------------------------
 
 def egysegek(szoveg):
-    """A héber futamok egységei és a futamon belüli szomszéd párok."""
-    tokenek, parok = [], set()
+    """(a héber szavak a szöveg sorrendjében, Counter a futamon belüli szomszéd szópárokról; a maqaf is szomszédság)."""
+    tokenek, parok = [], collections.Counter()
     for f in folt_szamlalo.heber_futamok(szoveg):
-        for toks, _k, _v in f:
-            tokenek.extend(toks)
-        for (a, _k1, _v1), (b, _k2, _v2) in zip(f, f[1:]):
-            parok.add((a[-1], b[0]))
+        sor = [t for toks, _k, _v in f for t in toks]
+        tokenek.extend(sor)
+        parok.update(zip(sor, sor[1:]))
     return tokenek, parok
 
 
+def cserelt_parok(regi, uj):
+    """Az új szomszéd párok, amelyek sorrendcseréből jönnek (akkor is, ha a sorban más szó is változott)."""
+    rt, rp = egysegek(regi)
+    _ut, up = egysegek(uj)
+    elveszett = rp - up
+    elso, utolso = {}, {}
+    for i, t in enumerate(rt):
+        elso.setdefault(t, i)
+        utolso[t] = i
+
+    def elotte(a, b):
+        return a in elso and b in utolso and elso[a] < utolso[b]
+    return sorted((a, b) for a, b in (up - rp) if a != b and ((b, a) in elveszett or (elotte(b, a) and not elotte(a, b))))
+
+
 def szorend_ellenoriz(valtozasok, macula_parok):
-    """(csere-sorok száma, hibák). Csere: a sor héber szavai ugyanazok, a sorrendjük más."""
-    n, hibak = 0, []
+    """({(fajl, kulcs)} szórendcsere-sorok, {(fajl, kulcs)} nem dönthetők, hibák)."""
+    csere, nem_dontheto, hibak = set(), set(), []
     for ut, valt in valtozasok.items():
         for kulcs, regi, uj in valt:
-            if len(regi) != len(uj):
+            # oszlop- és sorhatáron át nincs szomszédság
+            par = cserelt_parok(*(' . '.join(s.decode('utf-8', 'replace').replace('\t', ' . ') for s in x)
+                                  for x in (regi, uj)))
+            if not par:
                 continue
-            for r, u in zip(regi, uj):
-                rt, rp = egysegek(r.decode('utf-8', 'replace'))
-                ut_, up = egysegek(u.decode('utf-8', 'replace'))
-                if rt == ut_ or collections.Counter(rt) != collections.Counter(ut_):
-                    continue
-                n += 1
-                rossz = sorted(up - rp - macula_parok)
-                if rossz:
-                    hibak.append('%s %s: a Biblia nem igazolja az új szórendet: %s'
-                                 % (ut, kulcs, ', '.join(' '.join(p) for p in rossz[:3])))
-    return n, hibak
+            csere.add((ut, kulcs))
+            rossz = [p for p in par if p not in macula_parok]
+            if rossz:
+                hibak.append('%s %s: a Biblia nem igazolja az új szórendet: %s'
+                             % (ut, kulcs, ', '.join(' '.join(p) for p in rossz[:3])))
+            elif any((b, a) in macula_parok for a, b in par):
+                nem_dontheto.add((ut, kulcs))
+    return csere, nem_dontheto, hibak
 
 
 # --- M4: vak minta ---------------------------------------------------------------------------------------------------
 
-def valtozott_elemek(valtozasok):
+def sorszam_nelkul(ut, fej, sor):
+    m = mezok(sor)
+    return tuple(x for n, x in zip(fej, m) if n not in ('sorszam', 'poz'))
+
+
+def atszamozas(gy, valtozasok):
+    """{(fajl, kulcs)}: az `ATSZAMOZHATO` táblák elemei, amelyek új sora ugyanazon Strong régi sora, csak más sorszámon."""
+    ki = set()
+    for ut in ATSZAMOZHATO:
+        if ut not in valtozasok:
+            continue
+        ls = sorok(mai_bajt(gy, ut))
+        fej = mezok(ls[0]) if ls else []
+        regiek = collections.Counter((k.split('|')[0], sorszam_nelkul(ut, fej, s))
+                                     for k, r, _u in valtozasok[ut] for s in r)
+        for k, _r, u in valtozasok[ut]:
+            jelek = [(k.split('|')[0], sorszam_nelkul(ut, fej, s)) for s in u]
+            if jelek and all(regiek[j] for j in jelek):
+                for j in jelek:
+                    regiek[j] -= 1
+                ki.add((ut, k))
+    return ki
+
+
+def valtozott_elemek(valtozasok, kihagy=()):
     """[(fajl, kulcs, régi szöveg, új szöveg, ujj-lenyomat)]."""
     ki = []
     for ut in sorted(valtozasok):
         for kulcs, regi, uj in valtozasok[ut]:
+            if (ut, kulcs) in kihagy:
+                continue
             sz = [b'\n'.join(x).decode('utf-8', 'replace').replace('\r', '').replace('\n', ' ¶ ').replace('\t', ' ¦ ')
                   for x in (regi, uj)]
-            h = hashlib.sha256(b'\x00'.join([ut.encode(), kulcs.encode(), b'\n'.join(uj)])).hexdigest()[:16]
+            h = hashlib.sha256(b'\x00'.join([ut.encode(), kulcs.encode(), b'\n'.join(regi),
+                                             b'\n'.join(uj)])).hexdigest()[:16]
             ki.append((ut, kulcs, sz[0], sz[1], h))
     return ki
+
+
+def lanc_elemek(elemek, nsorok):
+    """{lánc: a lánc saját naplója által fedett változott elemek}."""
+    lancok = collections.defaultdict(list)
+    for r in nsorok:
+        lancok[r['_lanc']].append(r)
+    ki = {}
+    for lanc, ns in lancok.items():
+        nk = naplo_kulcsok(ns)
+        sajat = [e for e in elemek if fedett(e[0], e[1], nk.get(e[0], set())) or '#torolt' in nk.get(e[0], set())]
+        if sajat:
+            ki[lanc] = sajat
+    return ki
+
+
+def minta_valaszt(lanc, elemek, csere, nem_dontheto):
+    """A sorsolt minta: ≤150 elem, ≤150 szórendcsere-elem és minden nem dönthető; a mag a teljes halmazból."""
+    mag = hashlib.sha256((lanc + ''.join(e[4] for e in elemek)).encode()).hexdigest()
+    rnd = random.Random(mag)
+    szorend = [e for e in elemek if (e[0], e[1]) in csere]
+    ki = set(rnd.sample(elemek, min(MINTA_MERET, len(elemek))))
+    ki |= set(rnd.sample(szorend, min(MINTA_MERET, len(szorend))))
+    ki |= {e for e in elemek if (e[0], e[1]) in nem_dontheto}
+    return sorted(ki)
 
 
 def minta_ut(gy, lanc):
     return os.path.join(gy, MERES_DIR, 'vak_%s.tsv' % lanc)
 
 
-def minta_keszit(gy, lanc, elemek):
-    mag = hashlib.sha256((lanc + ''.join(e[4] for e in elemek)).encode()).hexdigest()
-    valasztott = random.Random(mag).sample(elemek, min(MINTA_MERET, len(elemek)))
+def minta_keszit(gy, lanc, valasztott):
     ki = ['fajl\tkulcs\tregi\tuj\titelet\titelo\tmegjegyzes\tlenyomat']
-    ki += ['\t'.join((e[0], e[1], e[2], e[3], '', '', '', e[4])) for e in sorted(valasztott)]
+    ki += ['\t'.join((e[0], e[1], e[2], e[3], '', '', '', e[4])) for e in valasztott]
     ut = minta_ut(gy, lanc)
     os.makedirs(os.path.dirname(ut), exist_ok=True)
     if os.path.exists(ut):
         raise NemFuttathato('%s már létezik (az ítéletek nem írhatók felül); töröld, ha új minta kell' % ut)
     with io.open(ut, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(ki) + '\n')
-    return ut, len(valasztott)
+    return ut
 
 
-def minta_ellenoriz(gy, lanc, elemek, nsorok):
-    """A `vak_<lánc>.tsv` minden sora ítélt (`jo`|`hiba`), a mai adatra szól, az ítélő nem az író, 0 `hiba`."""
-    if not elemek:
-        return []
-    if not lanc:
-        return ['vak minta: van megváltozott sor, de nincs megadva --lanc']
+def itelet_hibak(gy, lanc, nsorok):
+    """(a minta sorai vagy None, hibák): minden sor `jo` ítéletű, van ítélő, és az nem író."""
     ut = minta_ut(gy, lanc)
     if not os.path.isfile(ut):
-        return ['vak minta: hiányzik %s (készítsd el: minta --lanc %s)' % (os.path.relpath(ut, gy), lanc)]
+        return None, ['vak minta (%s): hiányzik %s (készítsd el: minta --lanc %s)'
+                      % (lanc, os.path.relpath(ut, gy), lanc)]
     with open(ut, 'rb') as f:
         minta = tablazat(f.read())
-    ma = {e[4] for e in elemek}
-    irok = {r['iro'].strip() for r in nsorok if r.get('iro', '').strip()}
+    sajat_naplo = [r for r in nsorok if r['_lanc'] == lanc]
+    irok = {r.get('iro', '').strip().casefold() for r in sajat_naplo} - {''}
     hibak = []
-    elvart = min(MINTA_MERET, len(elemek))
-    if len({r.get('lenyomat') for r in minta}) < elvart:
-        hibak.append('vak minta: %d sor kell, %d van' % (elvart, len({r.get('lenyomat') for r in minta})))
-    elavult = [r for r in minta if r.get('lenyomat') not in ma]
+    iro_nelkul = [r for r in sajat_naplo if not r.get('iro', '').strip()]
+    if iro_nelkul:
+        hibak.append('vak minta (%s): %d naplósorban nincs `iro`, az ítélő függetlensége nem ellenőrizhető'
+                     % (lanc, len(iro_nelkul)))
     ures = [r for r in minta if r.get('itelet') not in ('jo', 'hiba') or not r.get('itelo', '').strip()]
     rossz = [r for r in minta if r.get('itelet') == 'hiba']
-    sajat = [r for r in minta if r.get('itelo', '').strip() in irok]
-    for lista, mi in ((elavult, 'nem a mai adatra szól'), (ures, 'ítélet (jo/hiba) vagy ítélő nélkül'),
-                      (rossz, 'hiba'), (sajat, 'ítélője maga az író')):
+    sajat = [r for r in minta if r.get('itelo', '').strip().casefold() in irok]
+    for lista, mi in ((ures, 'ítélet (jo/hiba) vagy ítélő nélkül'), (rossz, 'hiba'), (sajat, 'ítélője maga az író')):
         if lista:
-            hibak.append('vak minta: %d sor %s (pl. %s %s)' % (len(lista), mi, lista[0].get('fajl'), lista[0].get('kulcs')))
+            hibak.append('vak minta (%s): %d sor %s (pl. %s %s)'
+                         % (lanc, len(lista), mi, lista[0].get('fajl'), lista[0].get('kulcs')))
+    return minta, hibak
+
+
+def minta_ellenoriz(gy, lanc, elemek, nsorok, csere, nem_dontheto):
+    """A futtatott lánc mintája a mai változásaira sorsolt és megítélt; a többi láncé megvan és megítélt (a későbbi lánc
+    miatt elavulhat, ezért azt nem sorsoljuk újra). `lanc=None` (rogzit): minden lánc az utóbbi szabály szerint."""
+    if not elemek:
+        return []
+    lancok = lanc_elemek(elemek, nsorok)
+    hibak = []
+    if lanc == '':
+        hibak.append('vak minta: van megváltozott sor, de nincs megadva --lanc')
+    elif lanc is not None and lanc not in lancok:
+        hibak.append('vak minta: a(z) „%s” láncnak nincs naplózott változása, pedig van megváltozott sor' % lanc)
+    for nev in sorted(lancok):
+        minta, h = itelet_hibak(gy, nev, nsorok)
+        hibak += h
+        if minta is not None and not minta:
+            hibak.append('vak minta (%s): üres mintafájl' % nev)
+        if nev == lanc and minta is not None:
+            kell = {e[4] for e in minta_valaszt(nev, lancok[nev], csere, nem_dontheto)}
+            if kell != {r.get('lenyomat') for r in minta}:
+                hibak.append('vak minta (%s): nem a mai változásokra sorsolt minta (%d sor kell); töröld, sorsold újra'
+                             % (nev, len(kell)))
     return hibak
 
 
@@ -421,16 +586,55 @@ def alap_ref(gy, megadott):
     raise NemFuttathato('%s: nincs `alap_commit` sor' % ALAP_UT)
 
 
+def mind_meres(gy, ref, naplo_dirok, lanc):
+    nsorok = naplo_olvas(gy, naplo_dirok, ref)
+    bajt_hibak, valtozasok, nem_mert = bajt_ellenoriz(gy, ref, naplo_kulcsok(nsorok))
+    elemek = valtozott_elemek(valtozasok, atszamozas(gy, valtozasok))
+    helyek = igazolt_meres(gy, ref)
+    aranyok, (_alakok, parok) = arany_meres(gy, ref)
+    csere, nem_dontheto, szorend_hibak = szorend_ellenoriz(valtozasok, parok)
+    mercek = (('M1 igazolt hely', igazolt_ellenoriz(helyek, nsorok)), ('M2 bájtazonosság', bajt_hibak),
+              ('M3 arány', arany_ellenoriz(aranyok)),
+              ('M4 vak minta', minta_ellenoriz(gy, lanc, elemek, nsorok, csere, nem_dontheto)),
+              ('M5 szórend', szorend_hibak))
+    return mercek, helyek, aranyok, elemek, csere, nem_dontheto, nem_mert
+
+
+def kiir_mercek(mercek):
+    rossz = 0
+    for nev, hibak in mercek:
+        print('%s: %s' % (nev, 'OK' if not hibak else 'HIBA (%d)' % len(hibak)))
+        for h in hibak[:20]:
+            print('  ' + h)
+        if len(hibak) > 20:
+            print('  … és még %d' % (len(hibak) - 20))
+        rossz += bool(hibak)
+    return rossz
+
+
 def rogzit(gy, a):
     ref = git(gy, 'rev-parse', '--verify', (a.alap or 'HEAD') + '^{commit}').decode().strip()
-    if valtozott_fajlok(gy, ref):
+    if [u for u in valtozott_fajlok(gy, ref) if mert_fajl(u)]:
         raise NemFuttathato('az adat eltér az alaptól; a jó állapot csak tiszta adaton rögzíthető')
+    elfogadott = ''
+    if mai_bajt(gy, ALAP_UT) is not None:       # új alap nem nyelheti el csendben a régihez képest mért romlást
+        regi = alap_ref(gy, None)
+        mercek = mind_meres(gy, regi, a.naplo or [NAPLO_DIR], None)[0]
+        if any(h for _n, h in mercek):
+            print('a régi alaphoz (%s) képest sérülő mércék:' % regi[:12])
+            kiir_mercek(mercek)
+            if not (a.elfogad or '').strip():
+                print('az alap nem rögzíthető; ha az eltérés jogos (lánctól független változás): --elfogad "indok"')
+                return 1
+            elfogadott = ' '.join(a.elfogad.split())
     helyek = igazolt_meres(gy, ref)
     aranyok, _ = arany_meres(gy, ref)
     prov = 'scope=%s | forras=eszkozok/minoseg/minoseg.py rogzit | ts=%s' % (ref[:12], datetime.date.today().isoformat())
     ki = ['kulcs\tertek\tproveniencia', 'alap_commit\t%s\t%s' % (ref, prov)]
-    ki += ['igazolt_hely_%s\t%d\t%s' % (s, len(r), prov) for s, (r, _u) in helyek.items()]
+    ki += ['igazolt_hivatkozas_%s\t%d\t%s' % (s, sum(r.values()), prov) for s, (r, _u) in helyek.items()]
     ki += ['ismert_alak_%s\t%d/%d (%.4f%%)\t%s' % (n, r[0], r[1], szazalek(r), prov) for n, (r, _u) in aranyok.items()]
+    if elfogadott:
+        ki.append('elfogadott_elteres\t%s\t%s' % (elfogadott, prov))
     ut = os.path.join(gy, ALAP_UT)
     os.makedirs(os.path.dirname(ut), exist_ok=True)
     with io.open(ut, 'w', encoding='utf-8', newline='\n') as f:
@@ -444,44 +648,36 @@ def minta_parancs(gy, a):
     if not a.lanc:
         raise NemFuttathato('a mintához --lanc kell')
     ref = alap_ref(gy, a.alap)
-    naplozott, _ = naplo_olvas(gy, a.naplo or [NAPLO_DIR])
-    _h, valtozasok, _k = bajt_ellenoriz(gy, ref, naplozott)
-    elemek = valtozott_elemek(valtozasok)
+    nsorok = naplo_olvas(gy, a.naplo or [NAPLO_DIR], ref)
+    _h, valtozasok, _k = bajt_ellenoriz(gy, ref, naplo_kulcsok(nsorok))
+    elemek = valtozott_elemek(valtozasok, atszamozas(gy, valtozasok))
     if not elemek:
         print('nincs megváltozott sor: minta nem kell')
         return 0
-    ut, n = minta_keszit(gy, a.lanc, elemek)
-    print('vak minta: %d sor %d megváltozottból -> %s' % (n, len(elemek), os.path.relpath(ut, gy)))
+    sajat = lanc_elemek(elemek, nsorok).get(a.lanc)
+    if not sajat:
+        raise NemFuttathato('a(z) „%s” láncnak nincs naplózott változása' % a.lanc)
+    csere, nem_dontheto, _sh = szorend_ellenoriz(valtozasok, folt_szamlalo._macula_heber(gy)[1])
+    valasztott = minta_valaszt(a.lanc, sajat, csere, nem_dontheto)
+    ut = minta_keszit(gy, a.lanc, valasztott)
+    print('vak minta: %d sor a lánc %d megváltozott sorából -> %s' % (len(valasztott), len(sajat), os.path.relpath(ut, gy)))
     return 0
 
 
 def ellenoriz(gy, a):
     ref = alap_ref(gy, a.alap)
     print('alap: %s' % ref[:12])
-    naplozott, nsorok = naplo_olvas(gy, a.naplo or [NAPLO_DIR])
-    bajt_hibak, valtozasok, kimaradt = bajt_ellenoriz(gy, ref, naplozott)
-    elemek = valtozott_elemek(valtozasok)
-    helyek = igazolt_meres(gy, ref)
-    aranyok, (_alakok, parok) = arany_meres(gy, ref)
-    n_csere, szorend_hibak = szorend_ellenoriz(valtozasok, parok)
+    mercek, helyek, aranyok, elemek, csere, nem_dontheto, nem_mert = mind_meres(
+        gy, ref, a.naplo or [NAPLO_DIR], a.lanc or '')
     for s, (r, u) in helyek.items():
-        print('igazolt hely %s: %d -> %d' % (s, len(r), len(u)))
+        print('igazolt hivatkozás %s: %d -> %d' % (s, sum(r.values()), sum(u.values())))
     for n, (r, u) in aranyok.items():
         print('ismert alak %s: %.4f%% -> %.4f%%' % (n, szazalek(r), szazalek(u)))
-    print('megváltozott kulcs: %d · szórendcsere-sor: %d' % (len(elemek), n_csere))
-    if kimaradt:
-        print('nyilvántartó táblák (nem mérve): %s' % ', '.join(kimaradt))
-    mercek = (('M1 igazolt hely', igazolt_ellenoriz(helyek, nsorok)), ('M2 bájtazonosság', bajt_hibak),
-              ('M3 arány', arany_ellenoriz(aranyok)), ('M4 vak minta', minta_ellenoriz(gy, a.lanc, elemek, nsorok)),
-              ('M5 szórend', szorend_hibak))
-    rossz = 0
-    for nev, hibak in mercek:
-        print('%s: %s' % (nev, 'OK' if not hibak else 'HIBA (%d)' % len(hibak)))
-        for h in hibak[:20]:
-            print('  ' + h)
-        if len(hibak) > 20:
-            print('  … és még %d' % (len(hibak) - 20))
-        rossz += bool(hibak)
+    print('megváltozott kulcs: %d · szórendcsere-sor: %d · nem dönthető: %d' % (len(elemek), len(csere), len(nem_dontheto)))
+    if nem_mert:
+        print('nem mért változott fájlok (%d): %s%s' % (len(nem_mert), ', '.join(nem_mert[:10]),
+                                                     ' …' if len(nem_mert) > 10 else ''))
+    rossz = kiir_mercek(mercek)
     print('MINŐSÉGŐR: %s' % ('OK' if not rossz else 'SÉRÜL (%d mérce)' % rossz))
     return 1 if rossz else 0
 
@@ -492,6 +688,7 @@ def main(argv=None):
     p.add_argument('--lanc')
     p.add_argument('--alap')
     p.add_argument('--naplo', action='append')
+    p.add_argument('--elfogad')
     p.add_argument('--gyoker', default=REPO)
     a = p.parse_args(argv)
     try:

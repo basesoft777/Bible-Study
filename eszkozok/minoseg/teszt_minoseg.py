@@ -76,12 +76,18 @@ def csere(gy, ut, mit, mire):
     ir(gy, ut, ALAP[ut].replace(mit, mire, 1))
 
 
-def naplo(gy, *sorai):
-    ir(gy, 'naplok/BEOLVASZTAS/proba/n.tsv', 'fajl\tkulcs\tindok\telveszett_vers\tiro\n' + ''.join(s + '\n' for s in sorai))
+def naplo(gy, *sorai, lanc='proba'):
+    """Naplósorok: fajl, kulcs, indok, elveszett_vers, iro (üres `iro` helyett „iro1”, „-” = valóban üres)."""
+    ki = []
+    for s in sorai:
+        m = (s.split('\t') + [''] * 5)[:5]
+        m[4] = '' if m[4] == '-' else (m[4] or 'iro1')
+        ki.append('\t'.join(m))
+    ir(gy, 'naplok/BEOLVASZTAS/%s/n.tsv' % lanc, 'fajl\tkulcs\tindok\telveszett_vers\tiro\n' + ''.join(s + '\n' for s in ki))
 
 
-def itel(gy, itelet='jo', itelo='ellenor'):
-    ut = minoseg.minta_ut(gy, 'proba')
+def itel(gy, itelet='jo', itelo='ellenor', lanc='proba'):
+    ut = minoseg.minta_ut(gy, lanc)
     with io.open(ut, encoding='utf-8') as f:
         ls = f.read().split('\n')
     for i in range(1, len(ls)):
@@ -89,7 +95,152 @@ def itel(gy, itelet='jo', itelo='ellenor'):
             m = ls[i].split('\t')
             m[4], m[5] = itelet, itelo
             ls[i] = '\t'.join(m)
-    ir(gy, 'naplok/MINOSEG_meres/vak_proba.tsv', '\n'.join(ls))
+    ir(gy, 'naplok/MINOSEG_meres/vak_%s.tsv' % lanc, '\n'.join(ls))
+
+
+def sima_lanc(gy, lanc='proba'):
+    """minta + jó ítélet + ellenoriz a láncra."""
+    ut = minoseg.minta_ut(gy, lanc)
+    if os.path.exists(ut):
+        os.remove(ut)
+    fut(gy, 'minta', '--lanc', lanc)
+    if os.path.exists(ut):
+        itel(gy, lanc=lanc)
+    return fut(gy, 'ellenoriz', '--lanc', lanc)
+
+
+def valt(gy, ut, sz):
+    ir(gy, ut, sz)
+
+
+def uj_repo(tmp, nev, extra=None):
+    """Próbarepó rögzített alappal; `extra` = további (vagy felülírt) fájlok az alapban."""
+    gy = repo(tmp, nev)
+    for ut, sz in (extra or {}).items():
+        ir(gy, ut, sz)
+    if extra:
+        git(gy, 'add', '.')
+        git(gy, 'commit', '-qm', 'extra')
+    fut(gy, 'rogzit')
+    return gy
+
+
+def ellenori_leletek(tmp):
+    """A független ellenőri kör 9 lelete (241 KI22.14, D46 4.): mindegyikre a hibás eset."""
+    fej = 'strong\tsorszam\tszoveg\n'
+    macula = 'xml_id\tszo\tlemma\no11\tאבג\tאבג\no21\tדהו\tדהו\no31\tקרש\tקרש\n'
+
+    # 1: szórendcsere akkor is, ha a sorban más héber szó is változik
+    gy = uj_repo(tmp, 'l1', {BDB: fej + 'H0001\t1\tדהו קרש\n', 'konkordancia/Macula_heber_Genezis.tsv': macula})
+    valt(gy, BDB, fej + 'H0001\t1\tקרש דהו . אבג\n')
+    naplo(gy, BDB + '\tH0001')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L1: M5 a kísérő szóváltozás mellett is', 'M5 szórend: HIBA' in ki and 'szórendcsere-sor: 1' in ki, ki)
+
+    # 2: a fordított rendet is igazoló Macula: nem dönthető, kötelezően a mintában
+    ket = 'xml_id\tszo\tlemma\no11\tדהו\tדהו\no21\tקרש\tקרש\no31\tדהו\tדהו\n'
+    sok = ''.join('H%04d\t1\tszöveg\n' % i for i in range(2, 600))
+    gy = uj_repo(tmp, 'l2', {BDB: fej + 'H0001\t1\tדהו קרש\n' + sok, 'konkordancia/Macula_heber_Genezis.tsv': ket})
+    valt(gy, BDB, fej + 'H0001\t1\tקרש דהו\n' + sok.replace('szöveg', 'uj'))
+    naplo(gy, BDB + '\tH0001', *[BDB + '\tH%04d' % i for i in range(2, 600)])
+    kod, ki = sima_lanc(gy)
+    with io.open(minoseg.minta_ut(gy, 'proba'), encoding='utf-8') as f:
+        minta = f.read()
+    var('L2: nem dönthető szórend a mintában', kod == 0 and 'nem dönthető: 1' in ki and '\tH0001|1\t' in minta, ki)
+
+    # 3: M1 hivatkozásszámot mér
+    vt = 'strong\tsorszam\tkaroli_vers\tszurt\nH0001\t1\t1Móz 1:1\t0\nH0001\t2\t1Móz 1:1\t0\n'
+    gy = uj_repo(tmp, 'l3', {BVT: vt})
+    valt(gy, BVT, vt.replace('2\t1Móz 1:1', '2\tMal 4:6'))
+    naplo(gy, BVT + '\tH0001')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L3: a második idézés elvesztése is HIBA', 'M1 igazolt hely: HIBA' in ki and '2 -> 1' in ki, ki)
+
+    # 4: a minta után beírt változás
+    sorai = ''.join('H%04d\t1\tszöveg\n' % i for i in range(1, 201))
+    gy = uj_repo(tmp, 'l4', {BDB: fej + sorai})
+    valt(gy, BDB, fej + sorai.replace('szöveg', 'uj', 100))
+    naplo(gy, *[BDB + '\tH%04d' % i for i in range(1, 201)])
+    kod, ki = sima_lanc(gy)
+    var('L4: ítélt minta rendben', kod == 0, ki)
+    valt(gy, BDB, fej + sorai.replace('szöveg', 'uj', 100).replace('szöveg', 'ELRONTVA'))
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L4: utána beírt változás elavítja a mintát', kod == 1 and 'nem a mai változásokra' in ki, ki)
+
+    # 5: a második lánc mintája csak a saját soraiból; az első lánc írója ítélhet rajta
+    gy = uj_repo(tmp, 'l5', {BDB: fej + sorai})
+    elso = sorai.replace('szöveg', 'egy', 190)
+    valt(gy, BDB, fej + elso)
+    naplo(gy, *[BDB + '\tH%04d' % i for i in range(1, 191)], lanc='egy')
+    kod, ki = sima_lanc(gy, 'egy')
+    valt(gy, BDB, fej + elso.replace('szöveg', 'ketto'))
+    naplo(gy, *['%s\tH%04d\t\t\tiro2' % (BDB, i) for i in range(191, 201)], lanc='ketto')
+    fut(gy, 'minta', '--lanc', 'ketto')
+    itel(gy, itelo='iro1', lanc='ketto')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'ketto')
+    with io.open(minoseg.minta_ut(gy, 'ketto'), encoding='utf-8') as f:
+        n = len([s for s in f.read().split('\n')[1:] if s])
+    var('L5: a 2. lánc mintája a saját 10 sora', kod == 0 and n == 10, '%d %s' % (n, ki))
+    os.remove(minoseg.minta_ut(gy, 'egy'))
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'ketto')
+    var('L5: a korábbi lánc hiányzó mintája HIBA', kod == 1, ki)
+
+    # 6: `iro` nélkül az ítélő függetlensége nem ellenőrizhető
+    gy = uj_repo(tmp, 'l6')
+    csere(gy, BDB, 'szöveg', 'uj')
+    naplo(gy, BDB + '\tH0001\t\t\t-')
+    kod, ki = sima_lanc(gy)
+    var('L6: üres `iro` HIBA', kod == 1 and 'nincs `iro`' in ki, ki)
+
+    # 7: a `szotar`-ral kezdődő tábla: pontos kulcs elfogadva, `BDB` egymagában nem fed
+    hu = 'adat/szotar_hu_javitas.tsv'
+    hsz = 'szotar\tstrong\tkulcs\thibas_alak\tertek\nBDB\tH0001\tk\ta\t1\nBDB\tH0002\tk\ta\t1\n'
+    gy = uj_repo(tmp, 'l7', {hu: hsz})
+    valt(gy, hu, hsz.replace('a\t1', 'a\t2'))
+    naplo(gy, hu + '\tBDB')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L7: `BDB` kulcs nem fed', 'M2 bájtazonosság: HIBA' in ki, ki)
+    naplo(gy, hu + '\tBDB|H0001|k|a', hu + '\tBDB|H0002')
+    kod, ki = sima_lanc(gy)
+    var('L7: pontos és `szotar|strong` kulcs elfogadva', kod == 0, ki)
+    valt(gy, hu, hsz.replace('a\t1', 'a\t2') + 'BDB\tH0001\tk\ta\t3\n')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L7: nem egyedi megváltozott kulcs HIBA', 'nem egyedi' in ki, ki)
+
+    # 8: láncon kívüli adatfájlok nem állítanak meg; a `rogzit` nem nyeli el a romlást
+    gy = uj_repo(tmp, 'l8', {'adat/SEMA.md': 'a\n', 'adat/terv_taskok.tsv': 'a\tb\n1\t2\n'})
+    valt(gy, 'adat/SEMA.md', 'b\n')
+    valt(gy, 'adat/terv_taskok.tsv', 'a\tb\n1\t3\n')
+    kod, ki = fut(gy, 'ellenoriz')
+    var('L8: SEMA.md és tervtábla nem állít meg', kod == 0 and 'nem mért' in ki, ki)
+    csere(gy, BDB, 'szöveg', 'ELRONTVA')
+    git(gy, 'add', '.')
+    git(gy, 'commit', '-qm', 'romlas')
+    kod, ki = fut(gy, 'rogzit')
+    var('L8: a rogzit megtagadja a romlott adatot (1)', kod == 1 and 'naplón kívüli' in ki, ki)
+    kod, ki = fut(gy, 'rogzit', '--elfogad', 'független javítás a mainen')
+    var('L8: indokkal rögzíthető', kod == 0 and 'elfogadott_elteres: független javítás' in ki, ki)
+
+    # 9: fejlécváltozás és táblatörlés naplózható
+    gy = uj_repo(tmp, 'l9', {'adat/bdb_forras_javitas.tsv': 'strong\tsorszam\nH0001\t1\n'})
+    valt(gy, BDB, ALAP[BDB].replace('proveniencia\n', 'proveniencia\tkulcs2\n').replace('01-01\n', '01-01\tx\n'))
+    os.remove(os.path.join(gy, 'adat/bdb_forras_javitas.tsv'))
+    kod, ki = fut(gy, 'ellenoriz')
+    var('L9: naplózatlan új oszlop és törlés HIBA', 'M2 bájtazonosság: HIBA' in ki and 'törölt tábla' in ki, ki)
+    naplo(gy, BDB + '\t#fejlec', 'adat/bdb_forras_javitas.tsv\t#torolt')
+    kod, ki = sima_lanc(gy)
+    var('L9: `#fejlec` és `#torolt` naplóval elfogadva', kod == 0, ki)
+
+    # saját pótlás: a rögzítéskor már meglévő naplósor nem enged meg új változást
+    gy = uj_repo(tmp, 'l10')
+    csere(gy, BDB, 'szöveg', 'uj')
+    naplo(gy, BDB + '\tH0001')
+    git(gy, 'add', '.')
+    git(gy, 'commit', '-qm', 'lanc')
+    fut(gy, 'rogzit', '--elfogad', 'a lánc beolvadt')
+    csere(gy, BDB, 'szöveg', 'megint')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L10: az alap előtti napló nem érvényes', 'M2 bájtazonosság: HIBA' in ki, ki)
 
 
 def main():
@@ -98,14 +249,14 @@ def main():
         kod, ki = fut(gy, 'ellenoriz')
         var('alap nélkül nem futtatható (2)', kod == 2, ki)
         kod, ki = fut(gy, 'rogzit')
-        var('rogzit', kod == 0 and 'igazolt_hely_BDB: 2' in ki, ki)
+        var('rogzit', kod == 0 and 'igazolt_hivatkozas_BDB: 2' in ki, ki)
         kod, ki = fut(gy, 'ellenoriz')
         var('változatlan adat: 0', kod == 0, ki)
 
         csere(gy, BDB, 'ts=2026-01-01', 'ts=2026-02-02')
         csere(gy, 'adat/hibaokok.tsv', 'nyitott', 'kesz')
         kod, ki = fut(gy, 'ellenoriz')
-        var('ts= és nyilvántartó tábla változása nem számít', kod == 0, ki)
+        var('ts= és nem mért tábla változása nem számít, de a neve kiírva', kod == 0 and 'adat/hibaokok.tsv' in ki, ki)
 
         csere(gy, BDB, 'szöveg', 'javított')
         kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
@@ -130,7 +281,7 @@ def main():
         var('a kész mintát nem írja felül (2)', kod == 2, ki)
         csere(gy, BDB, 'szöveg', 'másként')
         kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
-        var('M4: elavult minta bukik', kod == 1 and 'nem a mai adatra' in ki, ki)
+        var('M4: elavult minta bukik', kod == 1 and 'nem a mai változásokra' in ki, ki)
 
         gy = repo(tmp, 'b')
         fut(gy, 'rogzit')
@@ -162,11 +313,13 @@ def main():
 
         gy = repo(tmp, 'e')
         fut(gy, 'rogzit')
-        ir(gy, 'adat/uj.tsv', 'a\tb\n1\t2\n')
+        ir(gy, 'adat/bdb_uj.tsv', 'a\tb\n1\t2\n')
         kod, ki = fut(gy, 'ellenoriz')
         var('M2: új, naplózatlan adatfájl', kod == 1, ki)
         kod, ki = fut(gy, 'rogzit')
         var('rogzit nem rögzít eltérő adaton (2)', kod == 2, ki)
+
+        ellenori_leletek(tmp)
 
     valodi = minoseg.REPO
     kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')
