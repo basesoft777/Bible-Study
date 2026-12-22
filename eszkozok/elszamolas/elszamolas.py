@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -27,6 +28,8 @@ RETEGEK = itelet.RETEGEK
 
 OSZTALYOK = ('bevitt', 'hianyzo', 'kimaradt')
 ALFAJOK = ('nincs_bevive', 'reszben', 'nem_merheto')
+ADATBAN = 'adatban_megjelenites_nem_mert'        # az adatban mérten bent, a cikk / olvasó nincs mérve
+BEVITT_ALFAJOK = ('', ADATBAN)
 OKKODOK = ('nem_hiba', 'eldontetlen', 'nem_igazolt', 'elvetett_javaslat', 'felulirta', 'ellentmondas',
            'befagyasztott', 'mar_kezelt', 'nem_adatjavitas')
 # a profil ítéletérték-térképe ezekre képez le; `hiba` és `nem_igazolt` mérendő, a többi okkód
@@ -196,7 +199,9 @@ class Kornyezet:
         p = 0
         while p < min(len(a), len(b)) and a[p] == b[p]:
             p += 1
-        return ' '.join(a[p:p + 6]).strip(' ,;:.'), ' '.join(b[p:p + 4]).strip(' ,;:.') if uj else ''
+        uj_n = ' '.join(b)
+        ma = next((t for t in (' '.join(a[i:i + 6]).strip(' ,;:.') for i in range(p, len(a))) if t and t not in uj_n), '')
+        return ma, ' '.join(b[p:p + 4]).strip(' ,;:.') if uj else ''
 
 
 def kif(expr, sor, ctx, extra=None):
@@ -254,7 +259,7 @@ def fuggveny(nev, sor, ctx, extra):
 
 class Sor:
     __slots__ = ('tabla', 'n', 'cellak', 'profil', 'lanc', 'rang', 'ertek', 'fajta', 'szotar', 'strong', 'ma', 'helyes',
-                 'kulcs', 'meres', 'retegek', 'osztaly', 'alfaj', 'indok', 'adat', 'elofajta', 'csoport')
+                 'kulcs', 'meres', 'retegek', 'osztaly', 'alfaj', 'indok', 'adat', 'jav', 'elofajta', 'csoport')
 
     def __init__(self, **kw):
         for k in self.__slots__:
@@ -267,11 +272,15 @@ class Sor:
         return 'L%s %s' % (self.n, '|'.join(map(str, self.kulcs)) if self.kulcs else '')
 
 
+def kulcs_norm(v):
+    """Igehely: „könyv f:v”; más szöveg normalizálva."""
+    c = elemzo.cel_hivatkozas(v) if v else None
+    return '%s %d:%d' % c[0] if c else elemzo.normalizal(v)
+
+
 def kulcs_resz(expr, sor, ctx, extra):
     if expr.startswith('ref:'):
-        v = kif(expr[4:], sor, ctx, extra)
-        c = elemzo.cel_hivatkozas(v) if v else None
-        return '%s %d:%d' % c[0] if c else elemzo.normalizal(v)
+        return kulcs_norm(kif(expr[4:], sor, ctx, extra))
     if expr.startswith('st:'):
         return strong_alak(kif(expr[3:], sor, ctx, extra))
     return elemzo.normalizal(kif(expr, sor, ctx, extra))
@@ -466,15 +475,103 @@ ADAT = {'karoli_lemma': adat_karoli_lemma, 'b81': adat_b81, 'glossza': adat_glos
 
 def adat_merj(sorok, ctx):
     for s in sorok:
-        if not s.meres.startswith('adat:') or s.fajta not in ('hiba', 'nem_igazolt'):
+        if not s.meres.startswith('adat:') or s.fajta not in VIZSGALT:
             continue
         s.cellak = dict(s.cellak, _hibas=s.ertek == 'hibas', _heber=strong_alak(s.cellak.get('heber_strong', '')
                         or (re.findall(r'H\d+', s.cellak.get('sor', '')) or [''])[0]))
         v, ok, felulir = ADAT[s.meres[5:]](s, ctx)
         s.adat = v
-        if felulir:
+        if felulir and s.fajta in ('hiba', 'nem_igazolt'):
             s.fajta = felulir
         s.indok = s.indok or ('adat: ' + ok)
+
+
+# --- javítóréteg: benne van-e a javítás a javítótáblában (adat-tény, nem megjelenítő mérés) ---
+VIZSGALT = ('hiba', 'nem_igazolt', 'mar_kezelt', 'ellentmondas', 'eldontetlen')    # ezeknél nézzük az adatot
+MERT_FAJTA = ('hiba', 'nem_igazolt', 'mar_kezelt')                                  # ezeket méri a KI22.2 mérője
+JAVITOTABLAK = {
+    'BDB': (('adat/szotar_hu_javitas.tsv', 'hibas_alak', 'javitott_alak', ('szotar', 'BDB')),
+            ('adat/bdb_forras_javitas.tsv', 'forras_alak', 'javitott_alak', ('allapot', 'javitva')),
+            ('adat/bdb_igehely_javitas.tsv', 'forras_hivatkozas', 'javitott_hivatkozas', ('allapot', 'javitva'))),
+    'Thayer': (('adat/szotar_hu_javitas.tsv', 'hibas_alak', 'javitott_alak', ('szotar', 'Thayer')),
+               ('adat/thayer_forras_javitas.tsv', 'elotte', 'javitott_alak', ('allapot', 'javitva'))),
+    'SECE': (('adat/sece_javitas.tsv', 'forras_alak', 'javitott_alak', None),),
+}
+_HEBER = re.compile('[\u05d0-\u05ea]')
+
+
+def heber_vaz(x):
+    """Mássalhangzó-váz szóközökkel (a maqaf szóköz; pontozás, rafe, rövidítésjel nélkül)."""
+    d = unicodedata.normalize('NFD', x.replace('\u05be', ' '))
+    return ' %s ' % ' '.join(''.join(c for c in d if '\u05d0' <= c <= '\u05ea' or c == ' ').split())
+
+
+def javitas_egyezik(ma, helyes, regi, uj):
+    """A (`regi` -> `uj`) javítósor a `ma` -> `helyes` javítás-e. `helyes` üres: a `ma` eltűnése a javítósorban."""
+    if not regi:
+        return False
+    szavak = elemzo.normalizal(ma).split(' ', 1)          # kettőzött könyvnév-előtag elhagyása („Dan Dan 3:28”)
+    if len(szavak) == 2 and helyes and szavak[1] == elemzo.normalizal(helyes) and regi.split()[0] == szavak[0] \
+            and uj in ('', szavak[1].split(' ')[0]):
+        return True
+    if not uj:
+        return False
+    cel = elemzo.cel_hivatkozas(ma)
+    csupasz = re.match(r'^\s*(\d{1,3}):(\d{1,3})(?:\s|$)', ma)
+    if cel or csupasz:
+        mk, mf, mv = cel[0] if cel else (None, int(csupasz.group(1)), int(csupasz.group(2)))
+        regiek = [(h.konyv or h.jelolt, h.fej, h.vers) for h in elemzo.hivatkozasok(regi)]
+        ujak = [(h.konyv or h.jelolt, h.fej, h.vers) for h in elemzo.hivatkozasok(uj)]
+
+        def van(lista, k, f, v):
+            return any((a, b) == (f, v) and (k is None or x is None or x == k) for x, a, b in lista)
+        if not van(regiek, mk, mf, mv) or van(ujak, mk, mf, mv):
+            return False
+        he = elemzo.cel_hivatkozas(helyes) if helyes else None
+        return not helyes or bool(he) and any(van(ujak, *h) for h in he)
+    if _HEBER.search(ma):
+        a, b = heber_vaz(ma), heber_vaz(regi)
+        c = heber_vaz(uj)
+        if not a.strip() or a not in b or a in c:
+            return False
+        return not helyes or heber_vaz(helyes) in c
+    a, b = elemzo.normalizal(regi), elemzo.normalizal(uj)
+    m, h = elemzo.normalizal(ma), elemzo.normalizal(helyes) if helyes else ''
+    if not m:
+        return False
+    if h and a in m and m.replace(a, b, 1) == h:
+        return True
+    return m in a and m not in b and (not h or h in b)
+
+
+def javitoreteg(s, ctx):
+    """A javítótábla neve, amelyben a sor javítása áll; '' ha egyikben sem."""
+    if not re.fullmatch(r'[HG]\d{4}', s.strong):
+        return ''
+    if s.szotar == 'LSJ':
+        if 'lsj_jav' not in ctx._m:
+            ctx._m['lsj_jav'] = {r['strong'] for r in ctx.tabla('adat/lsj_forras_javitas.tsv')}
+        return 'lsj_forras_javitas' if s.strong in ctx._m['lsj_jav'] else ''
+    if not s.ma:
+        return ''
+    for rel, regi, uj, szuro in JAVITOTABLAK.get(s.szotar, ()):
+        k = ('javidx', rel, s.szotar)
+        if k not in ctx._m:
+            d = {}
+            for r in ctx.tabla(rel):
+                if szuro is None or r.get(szuro[0]) == szuro[1]:
+                    d.setdefault(strong_alak(r.get('strong', '')), []).append((r.get(regi, ''), r.get(uj, '')))
+            ctx._m[k] = d
+        for a, b in ctx._m[k].get(s.strong, ()):
+            if javitas_egyezik(s.ma, s.helyes, a, b):
+                return rel.split('/')[-1][:-4]
+    return ''
+
+
+def javitoreteg_merj(sorok, ctx):
+    for s in sorok:
+        if s.fajta in VIZSGALT and s.meres == 'negyreteg':
+            s.jav = javitoreteg(s, ctx)
 
 
 # --- négyréteg-mérés (a KI22.2 mérője) ---
@@ -487,7 +584,7 @@ def memoizal():
 
 
 def merheto(s):
-    return s.meres == 'negyreteg' and s.fajta in ('hiba', 'nem_igazolt')
+    return s.meres == 'negyreteg' and s.fajta in MERT_FAJTA
 
 
 def hely_vagy_ok(s):
@@ -502,7 +599,7 @@ def hely_vagy_ok(s):
             if not helyes:
                 return None, 'a tábla nem ad egyetlen `helyes` hivatkozást'
             return itelet.Hely(s.szotar, s.strong, s.ma, helyes), None
-        if elemzo.cel_hivatkozas(helyes) and s.szotar == 'BDB' and re.search(r'\d+:\d+', s.ma):
+        if elemzo.cel_hivatkozas(helyes) and s.szotar == 'BDB' and re.match(r'\s*\d+:\d+', s.ma):
             return None, 'a `ma` nem teljes (könyv nélküli) hivatkozás'
         if not helyes and s.szotar != 'LSJ':
             return None, 'a tábla nem ad `helyes` alakot'
@@ -565,6 +662,7 @@ def negyreteg_meres(sorok, allapot_nev='munkafa', adag=400, naplo=None):
 
 # --- osztályozás ---
 def rétegből(v):
+    """A négy réteg ítéletéből (osztály, alfaj). Sorrend: angol, magyar, cikk, olvasó."""
     lat = [x for x in v if x != '-']
     if not lat:
         return 'hianyzo', 'nem_merheto'
@@ -576,46 +674,47 @@ def rétegből(v):
             return 'hianyzo', 'nem_merheto'                             # bent lehet, de nem látható
         return 'hianyzo', 'nincs_bevive'
     if 'H' in lat:
+        adatreteg = [x for x in v[:2] if x != '-']
+        if adatreteg and all(x == 'J' for x in adatreteg):              # az adat mérten jó, a megjelenítés nincs mérve
+            return 'bevitt', ADATBAN
         return 'hianyzo', 'nem_merheto'
     return 'bevitt', ''
 
 
-def osztalyoz(fajta, meres, retegek, adat):
+def osztalyoz(fajta, meres, retegek, adat, jav=''):
     """(osztály, alfaj/okkód). Tiszta függvény: a mérés eredményéből és a sor fajtájából."""
     if fajta == 'maradek':
         return 'maradek', ''
-    if fajta not in ('hiba', 'nem_igazolt'):
+    if fajta not in MERT_FAJTA:
         if fajta not in OKKODOK:
             return 'maradek', ''
         return 'kimaradt', fajta
     if meres == 'negyreteg':
         o = rétegből(retegek)
+        if jav and o[0] == 'hianyzo' and o[1] != 'reszben':      # a javítás a javítórétegben bent, a nyers adat rossz
+            o = 'hianyzo', 'reszben'
     elif meres.startswith('adat:'):
         if adat == 'R':
             o = 'hianyzo', 'nincs_bevive'
-        elif adat == 'J' and meres == 'adat:dok':
-            o = 'bevitt', ''
+        elif adat == 'J':
+            o = 'bevitt', '' if meres == 'adat:dok' else ADATBAN     # a dokumentumot egyik réteg sem jeleníti meg
         else:
             o = 'hianyzo', 'nem_merheto'
     else:
         o = 'hianyzo', 'nem_merheto'
-    if fajta == 'nem_igazolt' and o[0] != 'bevitt':
-        return 'kimaradt', 'nem_igazolt'
+    if fajta != 'hiba' and o[0] != 'bevitt' and o != ('hianyzo', 'reszben'):     # nem igazolt / „már kezelt”, és
+        return 'kimaradt', fajta                                                  # az adatban sincs: nem hiányzó
     return o
 
 
 def reteg_lista(s, mert):
-    """A sor négy rétegértéke: a mérésből, különben a profil alapértékéből (a generátor/próza lapleleteknél az angol
-    és a magyar adatréteg nem jeleníti meg a hibát: `-`)."""
-    if s.fajta not in ('hiba', 'nem_igazolt'):
+    """A sor négy rétegértéke: a mérésből, különben a profil alapértékéből (`-` csak ott, ahol a réteg a kód szerint
+    az adatot nem jeleníti meg)."""
+    if s.fajta not in MERT_FAJTA:
         return ['', '', '', '']
     if s.meres == 'negyreteg':
         return mert[s.azon()][0] if s.azon() in mert else ['H'] * 4
-    v = s.retegek.split(',')
-    r = s.cellak.get('reteg', '') or s.cellak.get('réteg', '') or s.cellak.get('osztaly', '')
-    if re.match(r'(generátor|generator|sablon|próza|kézi próza|proza)', r):
-        v[0] = v[1] = '-'
-    return v
+    return s.retegek.split(',')
 
 
 def rangsorol(sorok, mert):
@@ -625,7 +724,9 @@ def rangsorol(sorok, mert):
             v = ['-'] + list(v[1:])            # magyar nyelvű javítás: az angol nyers réteg nem hordozza
             s.indok = '; '.join(x for x in (s.indok, 'angol „-”: magyar nyelvű javítás') if x)
         s.retegek = v
-        s.osztaly, s.alfaj = osztalyoz(s.fajta, s.meres, v, s.adat)
+        s.osztaly, s.alfaj = osztalyoz(s.fajta, s.meres, v, s.adat, s.jav)
+        if s.jav:
+            s.indok = '; '.join(x for x in ('javítótáblában: ' + s.jav, s.indok) if x)
         if s.azon() in mert and mert[s.azon()][1]:
             s.indok = '; '.join(x for x in (s.indok, mert[s.azon()][1]) if x)
         elif s.osztaly == 'hianyzo' and s.meres == 'nincs' and not s.indok:
@@ -639,6 +740,7 @@ def szamol(gyoker, jegyzek_sorok, prof, mero=None, ctx=None):
     sorok = osszes_sor(gyoker, jegyzek_sorok, prof, ctx)
     felulirasok(sorok)
     adat_merj(sorok, ctx)
+    javitoreteg_merj(sorok, ctx)
     mert = (mero or negyreteg_meres)(sorok)
     rangsorol(sorok, mert)
     return sorok
@@ -699,7 +801,7 @@ def vesd_ossze(sorok, tarolt):
         if s is None:
             continue
         hol = '%s %s' % (r['tabla'], r['sorkulcs'])
-        ervenyes = {'bevitt': ('',), 'hianyzo': ALFAJOK, 'kimaradt': OKKODOK}
+        ervenyes = {'bevitt': BEVITT_ALFAJOK, 'hianyzo': ALFAJOK, 'kimaradt': OKKODOK}
         if r['ok'] not in ervenyes.get(r['osztaly'], ()):
             hibak.append('érvénytelen osztály: %s: %r %r' % (hol, r['osztaly'], r['ok']))
             continue
@@ -711,7 +813,7 @@ def vesd_ossze(sorok, tarolt):
         fajta = s.fajta
         if r['ok'] == 'elvetett_javaslat' and s.meres == 'adat:karoli_lemma':      # az adatállapotból jön
             fajta = 'elvetett_javaslat'
-        vart = osztalyoz(fajta, s.meres, [r[n] for n in RETEGEK], r['adat'])
+        vart = osztalyoz(fajta, s.meres, [r[n] for n in RETEGEK], r['adat'], r['javitoreteg'])
         if vart != (r['osztaly'], r['ok']):
             hibak.append('az osztály nem egyezik a tárolt rétegekkel: %s: %r, várt %r' % (hol, (r['osztaly'], r['ok']), vart))
     return hibak
@@ -719,7 +821,8 @@ def vesd_ossze(sorok, tarolt):
 
 def beolvasas(gyoker, jegyzek_sorok, prof, ctx=None):
     """Az elszámolt táblák sorai felülírással, mérés nélkül (a teszt és a visszaellenőrzés bemenete)."""
-    sorok = osszes_sor(gyoker, jegyzek_sorok, prof, ctx or Kornyezet(gyoker))
+    ctx = ctx or Kornyezet(gyoker)
+    sorok = osszes_sor(gyoker, jegyzek_sorok, prof, ctx)
     felulirasok(sorok)
     return sorok
 
@@ -736,7 +839,12 @@ def kulcs_egyedi(s):
     return (s.tabla, s.n)
 
 
-SULY = {'nincs_bevive': 3, 'reszben': 2, 'nem_merheto': 1, '': 0}
+SULY = {'nincs_bevive': 4, 'reszben': 3, 'nem_merheto': 2, ADATBAN: 1, '': 0}
+
+
+def bent_de_kimaradt(s):
+    """Kimaradt sor, amelynek a javítása mégis bent van (javítótáblában vagy az adatban)."""
+    return s.osztaly == 'kimaradt' and bool(s.jav or s.adat == 'J')
 
 
 def egyedi(sorok):
@@ -752,10 +860,10 @@ def egyedi(sorok):
 
 
 def osszesito_sorok(sorok, jegyzek_sorok):
-    """[[cellák]] táblánként és egy ÖSSZESEN sor."""
-    fej = (['tabla', 'lanc', 'itelet', 'bevitt', 'hianyzo'] + ['hianyzo_' + a for a in ALFAJOK] + ['kimaradt']
-           + ['kimaradt_' + o for o in OKKODOK] + ['maradek']
-           + ['%s_%s' % (r, v) for r in RETEGEK for v in ('J', 'R', 'H', 'nincs')])
+    """[[cellák]] táblánként és egy ÖSSZESEN sor. `bevitelre` = bevitt + hiányzó (amit egyáltalán be kell vinni)."""
+    fej = (['tabla', 'lanc', 'itelet', 'bevitelre', 'bevitt', 'bevitt_teljes', 'bevitt_' + ADATBAN, 'hianyzo']
+           + ['hianyzo_' + a for a in ALFAJOK] + ['kimaradt'] + ['kimaradt_' + o for o in OKKODOK]
+           + ['kimaradt_de_bent', 'maradek'] + ['%s_%s' % (r, v) for r in RETEGEK for v in ('J', 'R', 'H', 'nincs')])
     cs = collections.OrderedDict()
     for j in jegyzek_sorok:
         if j['besorolas'] == 'elszamolt':
@@ -765,11 +873,11 @@ def osszesito_sorok(sorok, jegyzek_sorok):
 
     def sor(nev, lanc, ss):
         o = collections.Counter(s.osztaly for s in ss)
-        a = collections.Counter(s.alfaj for s in ss)
+        a = collections.Counter((s.osztaly, s.alfaj) for s in ss)
         maradek = len(ss) - o['bevitt'] - o['hianyzo'] - o['kimaradt']
-        v = [nev, lanc, len(ss), o['bevitt'], o['hianyzo']] + [sum(1 for s in ss if s.osztaly == 'hianyzo' and s.alfaj == x)
-                                                             for x in ALFAJOK]
-        v += [o['kimaradt']] + [a[x] for x in OKKODOK] + [maradek]
+        v = [nev, lanc, len(ss), o['bevitt'] + o['hianyzo'], o['bevitt'], a[('bevitt', '')], a[('bevitt', ADATBAN)],
+             o['hianyzo']] + [a[('hianyzo', x)] for x in ALFAJOK]
+        v += [o['kimaradt']] + [a[('kimaradt', x)] for x in OKKODOK] + [sum(map(bent_de_kimaradt, ss)), maradek]
         for i in range(4):
             c = collections.Counter(s.retegek[i] for s in ss if s.osztaly in ('bevitt', 'hianyzo'))
             v += [c['J'], c['R'], c['H'], c['-']]
@@ -782,7 +890,7 @@ def osszesito_sorok(sorok, jegyzek_sorok):
 
 
 SOR_FEJ = ['tabla', 'sorkulcs', 'itelet', 'szotar', 'strong', 'ma', 'helyes', 'osztaly', 'ok', 'angol', 'magyar',
-           'cikk', 'olvaso', 'adat', 'indok']
+           'cikk', 'olvaso', 'adat', 'javitoreteg', 'indok']
 
 
 def cella(x, max_=160):
@@ -794,7 +902,7 @@ def sorok_tabla(sorok):
     ki = [SOR_FEJ]
     for s in sorok:
         ki.append([s.tabla, cella(s.sorkulcs()), cella(s.ertek, 80), s.szotar, s.strong, cella(s.ma, 200),
-                   cella(s.helyes, 200), s.osztaly, s.alfaj] + list(s.retegek) + [s.adat, cella(s.indok, 220)])
+                   cella(s.helyes, 200), s.osztaly, s.alfaj] + list(s.retegek) + [s.adat, s.jav, cella(s.indok, 220)])
     return ki
 
 

@@ -6,6 +6,7 @@ rétegértékek összevetése (percek). Helyi fájltól nem függ."""
 import argparse
 import collections
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -112,9 +113,33 @@ def szintetikus():
         # H és „-” soha nem jó
         all_(E.osztalyoz('hiba', 'negyreteg', list('HHHH'), '') == ('hianyzo', 'nem_merheto'), 'H bevittnek számít')
         all_(E.osztalyoz('hiba', 'negyreteg', list('----'), '') == ('hianyzo', 'nem_merheto'), 'csupa - bevittnek számít')
-        all_(E.osztalyoz('hiba', 'negyreteg', list('JJHJ'), '') == ('hianyzo', 'nem_merheto'), 'J+H bevittnek számít')
+        all_(E.osztalyoz('hiba', 'negyreteg', list('JJHJ'), '') == ('bevitt', E.ADATBAN),
+             'az adatban jó, megjelenítés nem mért: nem külön bevitt-alfaj')
+        all_(E.osztalyoz('hiba', 'negyreteg', list('HJJJ'), '') == ('hianyzo', 'nem_merheto'), 'H adatréteg bevittnek számít')
+        all_(E.osztalyoz('hiba', 'negyreteg', list('-HHH'), '') == ('hianyzo', 'nem_merheto'), 'mért adat nélkül bevitt')
         all_(E.osztalyoz('hiba', 'nincs', list('JJJJ'), '') == ('hianyzo', 'nem_merheto'), 'mérő nélkül bevitt')
-        all_(E.osztalyoz('hiba', 'adat:glossza', list('-HHH'), 'J') == ('hianyzo', 'nem_merheto'), 'adat J bevitt')
+        all_(E.osztalyoz('hiba', 'adat:glossza', list('-HHH'), 'J') == ('bevitt', E.ADATBAN), 'adat J nem adatban-bevitt')
+        all_(E.osztalyoz('hiba', 'adat:glossza', list('-HHH'), 'H') == ('hianyzo', 'nem_merheto'), 'adat H bevitt')
+        all_(E.osztalyoz('hiba', 'negyreteg', list('RRHR'), '', 'szotar_hu_javitas') == ('hianyzo', 'reszben'),
+             'javítótáblában bent: nem részben')
+        all_(E.osztalyoz('nem_igazolt', 'negyreteg', list('RRJR'), '') == ('hianyzo', 'reszben'),
+             'nem igazolt, de bent: eltűnt')
+        all_(E.osztalyoz('nem_igazolt', 'negyreteg', list('RRRR'), '') == ('kimaradt', 'nem_igazolt'), 'nem igazolt, nincs bent')
+        all_(E.osztalyoz('mar_kezelt', 'negyreteg', list('HHHH'), '') == ('kimaradt', 'mar_kezelt'), 'mar_kezelt üresen')
+        all_(E.osztalyoz('mar_kezelt', 'negyreteg', list('RRHR'), '', 'bdb_forras_javitas') == ('hianyzo', 'reszben'),
+             'mar_kezelt, de bent: eltűnt')
+        # javítósor-egyezés: igehely, héber szórend, szövegcsere; hamis párok
+        e = E.javitas_egyezik
+        all_(e('Prov 21:18', 'Péld 21:28', '21:18', '21:28'), 'javítósor: könyv nélküli javítósor')
+        all_(e('Lam 9:10', 'Ámós 9:10', 'JSir 9:10', 'Ámós 9:10'), 'javítósor: könyvcsere')
+        all_(not e('Préd 12:14', 'Préd 12:4', '12:14', '24:14'), 'javítósor: más csere is egyezik')
+        all_(not e('Józs 4:18', 'Jóel 4:18', 'Jer 4:18', 'Jóel 4:18'), 'javítósor: más könyv is egyezik')
+        all_(e('אִם־אֵין לוֺ', 'לוֺ אִם־אֵין', 'אִם־אֵין לוֺ', 'לוֺ אִם־אֵין'), 'javítósor: héber szórend')
+        all_(not e('אִם־אֵין לוֺ', 'לוֺ אִם־אֵין', 'לוֺ אִם־אֵין', 'אִם־אֵין לוֺ'), 'javítósor: fordított irány is egyezik')
+        all_(e('Psalm Psa 34:1', 'Psa 34:1', 'Psalm Psa', 'Psa'), 'javítósor: kettőzött könyvnév')
+        all_(e('Dan Dan 3:28', 'Dan 3:28', 'Dan', ''), 'javítósor: kettőzött előtag törlése')
+        all_(e('Ez Ezek 16:47', 'Ezek 16:47', 'Ez 1 Chronicles', 'Ezek'), 'javítósor: összetett kettőzött előtag')
+        all_(not e('Dan 3:28', 'Dan 3:29', 'Dan', ''), 'javítósor: üres új alak más cserénél egyezik')
         all_(E.osztalyoz('valami', 'nincs', list('----'), '')[0] == 'maradek', 'ismeretlen fajta nem maradék')
 
         # vesd_ossze: jó, majd rontva
@@ -154,6 +179,60 @@ def szintetikus():
         shutil.rmtree(d, ignore_errors=True)
 
 
+# (e) független próba: javítások, amelyekről a git-történetből (proba.tsv `bizonyitek`) tudható, hogy az adatban
+# vannak; a számlálónak látnia kell őket. Az adatállapot a rögzített PROBA_ALLAPOT, így a későbbi javítás nem érinti.
+PROBA_ALLAPOT = '035ef16e7'
+RANG = {'bevitt/': 6, 'bevitt/' + E.ADATBAN: 5, 'hianyzo/reszben': 4, 'hianyzo/nincs_bevive': 3, 'hianyzo/nem_merheto': 2}
+
+
+def proba_kulcs_egyezik(s, p):
+    norm = E.kulcs_norm
+    if p['lanc'] != s.lanc:
+        return False
+    if s.lanc == 'karoli_lemma':
+        return (s.ma, s.helyes) == (p['ma'], p['helyes'])
+    if s.lanc == 'homonim':
+        heber = s.cellak.get('heber_strong') or (re.findall(r'H\d+', s.cellak.get('sor', '')) or [''])[0]
+        return (s.strong, heber) == (p['strong'], p['ma'])
+    if s.lanc == 'glossza':
+        return (s.strong, s.cellak.get('entry_id'), s.helyes) == (p['strong'], p['ma'], p['helyes'])
+    if s.lanc == 'lsj':
+        return s.strong == p['strong']
+    return (s.strong, norm(s.ma), norm(s.helyes)) == (p['strong'], norm(p['ma']), norm(p['helyes']))
+
+
+def proba_merj(jegy, prof):
+    """[(próbasor, legjobb osztály/alfaj a kulcs összes ítéletsorán)]."""
+    import allapot
+    probak = E.tsv_dict(os.path.join(ITT, 'proba.tsv'))
+    sorok = E.beolvasas(E.REPO, jegy, prof)
+    talalt = [[s for s in sorok if proba_kulcs_egyezik(s, p)] for p in probak]
+    valasztott = list({s.azon(): s for ss in talalt for s in ss}.values())
+    ctx = E.Kornyezet(allapot.gyoker(PROBA_ALLAPOT))
+    E.adat_merj(valasztott, ctx)
+    E.javitoreteg_merj(valasztott, ctx)
+    E.rangsorol(valasztott, E.negyreteg_meres(valasztott, allapot_nev=PROBA_ALLAPOT))
+    ki = []
+    for p, ss in zip(probak, talalt):
+        osztalyok = ['%s/%s' % (s.osztaly, s.alfaj) for s in ss]
+        legjobb = max(osztalyok, key=lambda o: RANG.get(o, 0)) if osztalyok else 'nincs ítéletsor'
+        ki.append((p, legjobb))
+    return ki
+
+
+def proba_jo(p, kapott):
+    if p['jelleg'] == 'kontroll':                     # független forrás szerint nincs bent: nem lehet se bevitt, se részben
+        return kapott == p['vart']
+    return RANG.get(kapott, 0) >= RANG[p['vart']]
+
+
+def proba(jegy, prof):
+    ered = proba_merj(jegy, prof)
+    all_(len(ered) >= 20 and len({p['lanc'] for p, _k in ered}) >= 5, 'próba: kevesebb mint 20 sor vagy 5 lánc')
+    rossz = [(p['lanc'], p['strong'], p['ma'], p['vart'], k) for p, k in ered if not proba_jo(p, k)]
+    all_(not rossz, 'független próba: %d/%d sor nem látszik, pl. %s' % (len(rossz), len(ered), rossz[:4]))
+
+
 # (d) valódi próbahelyek a rögzített állapoton: a mérés a c666ad894-en, így az adat későbbi javítása nem érinti
 VALODI = {   # (tábla vége, Strong, ma): (osztály, alfaj/okkód)
     ('probahelyek.tsv', 'H0056', '1Sám 3:26'): ('hianyzo', 'nincs_bevive'),
@@ -168,6 +247,8 @@ VALODI = {   # (tábla vége, Strong, ma): (osztály, alfaj/okkód)
 
 def valodi(jegy, prof):
     sorok = E.beolvasas(E.REPO, [j for j in jegy if j['fajl'].endswith('probahelyek.tsv')], prof)
+    import allapot
+    E.javitoreteg_merj(sorok, E.Kornyezet(allapot.gyoker('c666ad894')))
     E.rangsorol(sorok, E.negyreteg_meres(sorok, allapot_nev='c666ad894'))
     kap = {(s.tabla.split('_')[-1], s.strong, s.ma): (s.osztaly, s.alfaj) for s in sorok}
     for k, v in VALODI.items():
@@ -205,6 +286,7 @@ def main():
     szintetikus()
     valodi(jegy, prof)
     valodi_tarolt(sorok, tarolt)
+    proba(jegy, prof)
     if a.teljes:
         teljes(jegy, prof, tarolt)
     for h in HIBAK:

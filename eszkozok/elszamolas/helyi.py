@@ -54,6 +54,7 @@ def futtat(mappa, gyoker, jegy, prof, ctx, ki_mappa):
     mind = E.osszes_sor(gyoker, jegy, prof, ctx) + sorok_h
     E.felulirasok(mind)
     E.adat_merj(sorok_h, ctx)
+    E.javitoreteg_merj(sorok_h, ctx)
     mert = E.negyreteg_meres(sorok_h, naplo=lambda m: print(m, flush=True))
     E.rangsorol(sorok_h, mert)
     E.ir_tsv(os.path.join(ki_mappa, 'helyi.tsv'),
