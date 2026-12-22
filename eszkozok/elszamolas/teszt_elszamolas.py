@@ -189,7 +189,9 @@ def proba(jegy, prof):
 
 # (d) valódi próbahelyek a rögzített állapoton: a mérés a c666ad894-en, így az adat későbbi javítása nem érinti
 VALODI = {   # (tábla vége, Strong, ma): (osztály, alfaj/okkód)
-    ('probahelyek.tsv', 'H0056', '1Sám 3:26'): ('hianyzo', 'nincs_bevive'),
+    # a B78 cseréli (1Sám → Ézs), de a cikk a héber 3:26-ot írja a Károli 3:27 helyett, és a nyers adat rossz
+    ('probahelyek.tsv', 'H0056', '1Sám 3:26'): ('hianyzo', 'reszben'),
+    ('probahelyek.tsv', 'H8034', '1Móz 26:35'): ('hianyzo', 'nincs_bevive'),    # nincs javítótáblás sora
     ('probahelyek.tsv', 'H0423', '1Móz 24:11'): ('hianyzo', 'reszben'),        # a cikk javítótáblából jó
     ('probahelyek.tsv', 'G0890', 'Fil 1:11'): ('hianyzo', 'nincs_bevive'),
     ('probahelyek.tsv', 'G2671', 'עָלָה'): ('hianyzo', 'reszben'),             # adat/sece_javitas.tsv
