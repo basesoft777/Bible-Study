@@ -96,12 +96,13 @@ LXX-TOKEN (`lapgen/szamitas/lxx.py:203`)
   véglegesek különbsége.
 
 NEV-DOMAIN (`lexikon_general.py:680-681`, `nyilt_mag_export.py:47,54`, `nevelo.py`, `nyilt_mag_szovegek.py`)
-  Hiba alakja: a lap a lexikon nevét „Logosz-lexikon” (magyarul) és a domaint logoszlexikon.hu alakban írja a „Biblia-Lexikon”
-  és a https://biblialex.org helyett (a „Hogyan idézd” sor, HAMART 3184, ISTENTISZT 1540).
-  Minta: `logosz[ -]?lexikon` (kis-nagybetű független, kötőjellel, szóközzel vagy anélkül, ragozva is) vagy
-  `logoszlexikon.hu` a lap bármely látható szövegében.
-  Kizárt álpozitív: a „logosz” szó önmagában (teológiai használat), a „Biblia-Lexikon”, a biblialex.org; a HTML-megjegyzés.
-  Álnegatív kockázat: a név más elírása (pl. „Logos Lexikon”): ezt nem keressük.
+  Hiba alakja: a lap a lexikon nevét vagy domainjét nem a „Biblia-Lexikon” (angolul „Bible Lexicon”) és a biblialex.org
+  alakban írja (a „Hogyan idézd” sor; korábban „Logosz-lexikon”, logoszlexikon.hu).
+  Szabály (KI22.17): (a) a „**Hogyan idézd.**” bekezdésben a dőlt kiadványcím csak a fenti két név, a webcímek hosztja csak
+  biblialex.org vagy doi.org lehet; (b) bárhol: „lex”-et tartalmazó hoszt vagy domain, amely nem biblialex.org; (c) a régi
+  „Logosz-lexikon” névalak bárhol. Egy sor egy lelet.
+  Kizárt álpozitív: a „logosz” szó önmagában, a fájlnevek (a domain-vizsgálat ismert végződésekre szűkül), a HTML-megjegyzés.
+  Álnegatív kockázat: séma nélküli domain a felsoroltaktól eltérő végződéssel; nem dőlt, nem a régi alakú téves cím.
 """
 import argparse
 import os
@@ -493,16 +494,35 @@ def _lxx_token(sorok, szoveg):
 
 # --- NEV-DOMAIN ----------------------------------------------------------------------------------------------------
 
-_NEV_RX = re.compile(r'logosz[ \-\u2010\u2011]?lexikon|logoszlexikon\.hu', re.I)
+_NEV_REGI_RX = re.compile(r'logosz[ \-\u2010\u2011]?lexikon', re.I)
+_NEV_CIMEK = ('Biblia-Lexikon', 'Bible Lexicon')
+_NEV_HOSZT = 'biblialex.org'
+_HOGYAN_HOSZTOK = (_NEV_HOSZT, 'doi.org')
+_HOGYAN_ELEJE = '**Hogyan idézd.**'
+_DOLT_RX = re.compile(r'(?<![*\w])\*(?![*\s])([^*]+?)(?<!\s)\*(?![*\w])')
+_URL_RX = re.compile(r'https?://([^\s/\)\]<>"”,;|?#]+)', re.I)
+_DOMAIN_RX = re.compile(r'(?<![\w.\-])((?:[^\W_](?:[\w\-]*[^\W_])?\.)+'
+                        r'(?:hu|com|org|net|eu|info|io|app|dev|de|uk|me|co|bible|online|page|site|xyz))(?![\w\-])', re.I)
+
+
+def _hoszt(h):
+    return h.rsplit('@', 1)[-1].split(':', 1)[0].rstrip('.').lower()
 
 
 def _nev_domain(sorok, szoveg):
     ki = []
     for i, sor in enumerate(sorok):
-        m = _NEV_RX.search(sor)
-        if m:
-            kezd = max(0, m.start() - 60)
-            ki.append(('NEV-DOMAIN', i + 1, _egysor(sor[kezd:m.end() + 60])))
+        helyek = []      # (kezdet, veg)
+        helyek += [m.span() for m in _NEV_REGI_RX.finditer(sor)]
+        for rx in (_URL_RX, _DOMAIN_RX):
+            helyek += [m.span(1) for m in rx.finditer(sor)
+                       if 'lex' in _hoszt(m.group(1)) and _hoszt(m.group(1)) != _NEV_HOSZT]
+        if sor.lstrip().startswith(_HOGYAN_ELEJE):
+            helyek += [m.span(1) for m in _DOLT_RX.finditer(sor) if m.group(1).strip() not in _NEV_CIMEK]
+            helyek += [m.span(1) for m in _URL_RX.finditer(sor) if _hoszt(m.group(1)) not in _HOGYAN_HOSZTOK]
+        if helyek:
+            a, b = min(helyek)
+            ki.append(('NEV-DOMAIN', i + 1, _egysor(sor[max(0, a - 60):b + 60])))
     return ki
 
 

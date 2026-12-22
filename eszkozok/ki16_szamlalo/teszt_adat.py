@@ -83,8 +83,10 @@ def nfc(s):
     return unicodedata.normalize('NFC', s)
 
 
-def okok(szoveg, ok=None):
-    return [t for t in adat.talalatok('X-001', nfc(szoveg)) if ok is None or t[0] == ok]
+def okok(szoveg, ok=None, lap='X-001'):
+    if ok == 'USZ-ONOMA' and lap == 'X-001':      # az USZ-ONOMA a formula-hiányos motívum lapján szól (adatból)
+        lap = 'ISTENTISZT-001'
+    return [t for t in adat.talalatok(lap, nfc(szoveg)) if ok is None or t[0] == ok]
 
 
 # a vizsgalista azon L12 sorai, amelyeket a szamlalo a hivatkozott TAHOT-versen ellenoriz (a lapbol vett kivonat)
@@ -194,6 +196,52 @@ class NegativTeszt(unittest.TestCase):
                               'USZ-ONOMA'))
         self.assertFalse(okok('- **hív** (2) — hívni: 1Móz 4:26, Sof 3:9\n- **név** (2) — nevét: 1Móz 4:26, Sof 3:9\n',
                               'USZ-ONOMA'))
+
+
+MOTIVUMOK_PROBA = 'id\tazonossag_tipusa\nA-1\tformulaikus\nB-1\tlexikai\nC-1\tformulaikus\nD-1\tformulaikus\n'
+ELOF_PROBA = ('id\tigehely\tstrong\n' + ''.join('%s\t1Móz %d:1\tH1+H2\n' % (m, i) for m in ('A-1', 'B-1', 'C-1', 'D-1') for i in (1, 2, 3))
+              + 'A-1\t1Móz 9:1\tH1\nA-1\tRóm 10:13\tG1\nB-1\tRóm 10:13\tG1\nC-1\tRóm 10:13\tG1+G2\n')
+
+
+class UszSzabalyTeszt(unittest.TestCase):
+    """KI22.17: a formula-hiányosság az adatból; bármely formulatag szavára, nem csak a שֵׁם-re."""
+
+    def setUp(self):
+        self.addCleanup(setattr, adat, '_FORMULA', adat._FORMULA)
+        adat._FORMULA = adat.formula_hianyos_szamol(MOTIVUMOK_PROBA, ELOF_PROBA)
+
+    def mondat(self, n, helyek=''):
+        return ('A קָרָא (kárá) a motívum %s%s ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, '
+                'ezért egyezés nem várható.' % (helyek, n))
+
+    def test_levezetes(self):
+        # A-1 formula-hiányos (3 sor); B-1 nem formulaikus; C-1 ÚSZ-ben is kéttagú; D-1-nek nincs ÚSZ-sora
+        self.assertEqual(adat._FORMULA, {'A-1': 3})
+
+    def test_pozitiv(self):
+        for sz in (self.mondat(3), self.mondat(4, '3 helyén, '), 'x nincs a fordulat szavát érintő változat y',
+                   '- **hív** (3) — hívni: 1Móz 1:1, Róm 10:13\n- **szó** (3) — 1Móz 1:1\n'):
+            self.assertEqual(len(okok(sz, 'USZ-ONOMA', 'A-1')), 1, sz)
+
+    def test_negativ(self):
+        blokk = '- **hív** (3) — hívni: 1Móz 1:1, Róm 10:13\n- **ritka** (2) — 1Móz 1:1\n'
+        for sz in (self.mondat(2), self.mondat(2, '3 helyén, '), blokk):
+            self.assertEqual(okok(sz, 'USZ-ONOMA', 'A-1'), [], sz)
+        for lap in ('B-1', 'C-1', 'D-1', 'NINCS-001'):
+            self.assertEqual(okok(self.mondat(30) + '\nnincs a fordulat szavát érintő változat', 'USZ-ONOMA', lap), [], lap)
+
+    def test_hianyzo_adat_hangos_hiba(self):
+        for attr in ('MOTIVUMOK_UT', 'ELOFORDULAS_UT'):
+            self.addCleanup(setattr, adat, attr, getattr(adat, attr))
+        adat.MOTIVUMOK_UT, adat._FORMULA = os.path.join(_TMP.name, 'nincs.tsv'), None
+        with self.assertRaises(ValueError):
+            adat.talalatok('A-1', 'x')
+        with self.assertRaises(ValueError):
+            adat.formula_hianyos_szamol('id\n1\n', ELOF_PROBA)
+
+    def test_eles_adat(self):
+        adat._FORMULA = None
+        self.assertEqual(adat._formula_hianyos(), {'ISTENTISZT-001': 16})
 
 
 class LevalasztasTeszt(unittest.TestCase):
