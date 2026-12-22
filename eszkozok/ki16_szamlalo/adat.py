@@ -67,27 +67,34 @@ L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok
 
 L12-BETUCSERE (konkordancia/BDB_teljes_unabridged.tsv:6660,6966,7501)
   Hiba alakja: betucserés heber alak a BDB-szovegben, a lapra valtozatlanul atkerul: `אושׁ` (אִישׁ helyett, י -> ו),
-  `וְקָרָזת` (וְקָרָאת helyett, א -> ז), `אַוְּכִּיר` (אַזְכִּיר helyett, ז -> ו), `קְלרא` (arami קְרָא, extra ל); es egy negyedik,
-  a vizsgalistan nem szereplő, a lap szovegkornyezeteben (a hivatkozott vers) megerositett tovabbi hat:
-  `בְּאָוְבֵי` (ISTENTISZT 753; בְּאָזְנֵי helyett, ז -> ו es נ -> ב), `אֲוַמֵּר` (831; אֲזַמֵּר, 2Sam 22:50), `וֶה` (831; זֶה,
-  2Moz 3:15), `הִןכִּיר` (831; הִזְכִּיר, ז -> ן), `עְבָאוֺת` (831; צְבָאוֺת, צ -> ע), `עָשָׂח` (HAMART 1709; עָשָׂה, ה -> ח).
-  Minta oka: a lapon a hiba alakja csak az adat hibas ertekebol ismerheto, ezert a hibas ALAKOK rogzitett listaja (11
-  alak; teljes szo). Eredete reszben kezi, reszben gepi: a negy vizsgalista-alak es a `בְּאָוְבֵי` (ז -> ו, נ -> ב), a
-  `מפגי` (HAMART 1757, Hós 10:15: ג a נ helyett; TAHOT מִפְּנֵי) a TAHOT-tanus keresesbol (a lap Hebrew szavai, amelyek
-  a TAHOT-ban nincsenek meg, de egy ו/ז/י/א/ג/נ csere utan megvannak) vagy az ellenor leletebol; az `אֲוַמֵּר` (ז -> ו),
-  `וֶה` (ז -> ו), `הִןכִּיר` (ז -> ן), `עְבָאוֺת` (צ -> ע), `עָשָׂח` (ה -> ח) a hivatkozott vers kezi atolvasasabol (ezek
-  maguk is ervenyes vagy tul rovid szavak, a gepi keresesbol kiesnek). A `בֵּרַח` (ISTENTISZT 831) NEM bizonyitott: nincs
-  a listan. A teljes TAHOT-szures a BDB egesz szovegen 4396 jeloltet adna (zaj), ezert nem altalanosito szuro, hanem
-  megerositett lista.
-  Kizart alpozitiv: a TAHOT-ban nem tamasztott, de jo alakok (arami, kesei heber, tulajdonnev); a minta teljes szo
-  (elotte/utana nem heber betu es nem pont), igy a javitott alak (`אִישׁ`) nem talalat.
+  `וְקָרָזת` (וְקָרָאת helyett, א -> ז), `אַוְּכִּיר` (אַזְכִּיר helyett, ז -> ו), `קְלרא` (arami קְרָא, extra ל), `וִיפֵהַ` (Zsolt
+  27:12, וִיפֵחַ helyett, ה -> ח), `בְּאֵשׁ` (Zsolt 118:12, כְּאֵשׁ helyett, ב -> כ), `מאת־שְׁמִי` (2Moz 20:24, אֶת־שְׁמִי helyett,
+  betoldott מ) es tovabbi alakok (`מפגי`, `אֲוַמֵּר`, `וֶה` stb.).
+  Minta (KI16.7-M: versszintu, nem alaklista): a lapon a heber futam MELLETT allo vershivatkozas TAHOT-versen kell ellenorizni
+  (`_vers_talalatok`): egy szo (a futam szavai: a rovidites-jeles, a szogletes zarojeles es az egyetlen betus token nem szo)
+  talalat, ha (1) a hivatkozott TAHOT-versben nincs meg (morfema-hatarra igazitva, 1-4 egymas utani morfema osszeolvasztva),
+  (2) egyetlen betucserevel (`_L12_CSERE`: ה/ח, ב/כ, ו/ז, י/ו, א/ז, ג/נ, ז/ן, צ/ע, נ/ב) vagy egy betoldott מ elhagyasaval
+  megvan a versben, ES (3) a futam egy MASIK szava (>= 2 betu) a versben pontosan megvan (horgony: igy a hivatkozas a futamra
+  vonatkozik). A lapon kozismert, onmagaban letezo szo (`בְּאֵשׁ`) is talalat, ha a versben nincs meg es a csereje igen.
+  Rogzitett alak csak ott marad, ahol versszintu ellenorzes nem lehetseges (`_L12_VERS_NELKUL`: arami / a lapon hivatkozas
+  nelkuli fejlec-kivonatban allo alak); a lista nem bovul.
+  Kizart alpozitiv: a TAHOT-ban nem tamasztott, de jo alakok (arami, kesei heber, tulajdonnev: nincs hivatkozas vagy nincs horgony);
+  a javitott alak maga; az a szo, amely a versben megvan.
+  Hatokor: `lap` (lapszoveget nez; a teljes forrason nem futtathato kozvetlenul: a lap sorai a forras kivonatai).
 
-BDB-VERSHIV (BDB_teljes_unabridged.tsv:7327 Deut 4:28 -> 4:25; :7501 Gen 32:9 -> 32:29)
-  Hiba alakja: hibas vershivatkozas a BDB-szovegben; a lapon `5Moz 4:28 (+ a cselekedet igeje)` es `שִׁמְךָ 1Moz 32:8
-  (heber szamozas: 32:9)`.
-  Minta oka: az igehely onmagaban nem hiba (a 144. sor 5Moz 4:28-at joggal idezi), csak a BDB-szocikk szovegkozegeben;
-  ezert a hivatkozas a kozeget is tartalmazza (`(+ a cselekedet igeje)`, ill. a megelozo `שִׁמְךָ`).
-  Kizart alpozitiv: 5Moz 4:28 mas kozegben; 1Moz 32:8 / 32:9 mas kozegben (Jakab imaja).
+BDB-VERSHIV (BDB_teljes_unabridged.tsv:7327 Deut 4:28 -> 4:25; :7501 Gen 32:9 -> 32:29; Ezs 65:15, a lapon `vö. 65:11`)
+  Hiba alakja: hibas vershivatkozas a BDB-szovegben; a lapon `5Móz 4:28 (+ a cselekedet igéje)`, `שִׁמְךָ 1Móz 32:8 (héber számozás:
+  32:9)` es `vö. 65:11 (שֵׁם אַחֵר (sém achér))` (az Ezs 65:15 helyett).
+  Minta (KI16.7-M: versszintu): a heber futam (a hivatkozas ELOTT, vagy a hivatkozas UTAN zarojelben) es a mellette allo
+  hivatkozas osszevetese a TAHOT-verssel (`_vers_talalatok`): talalat, ha (1) a futam egyetlen szava sincs meg a hivatkozott versben
+  (sem pontosan, sem azonos 3 betus elotaggal), (2) a futam MINDEN szava megvan EGY MASIK, a hivatkozottol >= 3 versre levo versben
+  ugyanabban a fejezetben (a +1/+2 elteres a szamozasi rend: nem hiba), legfeljebb 3 ilyen vers van, es (3) a futam ritka
+  (az egesz TAHOT-ban legfeljebb `_RITKA_VERS` versben all: a gyakori szo egy versszamnal nem bizonyit).
+  Maradek rogzitett mondat: `5Móz 4:28 (+ a cselekedet igéje)` -- nincs mellette heber futam (a BDB „+ ige” megjegyzese), a TAHOT-tal
+  nem vethető ossze; ugyanaz marad, mint volt.
+  Kizart alpozitiv: 5Moz 4:28 mas kozegben; 1Moz 32:8 / 32:9 mas kozegben (Jakab imaja); olyan hivatkozas, amelynek versszama
+  a TAHOT-ban nincs; szamozasi elteres (+1/+2).
+  Hatokor: `lap` (a teljes forrason nem futtathato: a forras vershivatkozasai nem a lap futam+hivatkozas alakjaban allnak).
 
 USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_karoli.py:138)
   Hiba alakja: az ISTENTISZT-lap ujszovetsegi sorainak `strong` mezojebol hianyzik a formula ὄνομα-tagja, ezert harom
@@ -167,7 +174,9 @@ def _szavak(kulcs):
 
 
 def _l11_betolt():
-    """A rogzitett kulcslista (modulszinten, egyszer): {az elso 3 karakter: [kulcs, ...]}."""
+    """A rogzitett kulcslista (modulszinten, egyszer): {az elso 3 karakter: [(kulcs, oszt, kivetel_versek), ...]}.
+    `oszt`: egyik_alak_sem / mindket_alak (a vers nem dont) / valodi_sorrend (a kulcs egy vershez kotott kivetellel) /
+    irasjel (irasjeles vagy sziglumos futam: csak a hivatkozott versben megforditva allo szavak talalat)."""
     if not os.path.isfile(L11_LISTA):
         return None     # a talalatok() hibaval all meg; a --epit-l11 elotte is futhat
     idx = {}
@@ -180,10 +189,12 @@ def _l11_betolt():
             if fej is None:
                 fej = sor.split('\t')
                 continue
-            kulcs = sor.split('\t')[0]
-            idx.setdefault(kulcs[:3], []).append(kulcs)
+            p = sor.split('\t')
+            oszt = p[3] if len(p) > 3 else ''
+            kiv = frozenset(x for x in (p[4].split(';') if len(p) > 4 else []) if x)
+            idx.setdefault(p[0][:3], []).append((p[0], oszt, kiv))
     for lista in idx.values():
-        lista.sort(key=len, reverse=True)
+        lista.sort(key=lambda x: len(x[0]), reverse=True)
     return idx
 
 
@@ -204,25 +215,21 @@ _THAYER = tuple(_nfc(x) for x in (
     'Verfiuchung',
 ))
 
-# L12: a megerositett hibas alakok (teljes szo)
-_L12_ALAKOK = tuple(_nfc(x) for x in (
-    'אושׁ',
-    'קְלרא',
-    'וְקָרָזת',
-    'אַוְּכִּיר',
-    'בְּאָוְבֵי',
-    'אֲוַמֵּר',
-    'וֶה',
-    'הִןכִּיר',
-    'עְבָאוֺת',
-    'עָשָׂח',
-    'מפגי',
+# L12: versszinten NEM ellenorizheto alakok (KI16.7-M): arami (nincs TAHOT-vers) vagy a lapon hivatkozas nelkuli fejlec-kivonatban
+# allo alak. A lista nem bovul; minden mas L12-hely a `_vers_talalatok` versszintu ellenorzesebol jon.
+_L12_VERS_NELKUL = tuple(_nfc(x) for x in (
+    'קְלרא',        # arami, a TAHOT-ban nincs (ISTENTISZT 709)
+    'וְקָרָזת',       # fejlec-kivonat, a hivatkozas levagva (ISTENTISZT 714)
+    'בְּאָוְבֵי',     # fejlec-kivonat (753)
+    'הִןכִּיר',       # hivatkozas nelkuli felsorolas (831)
+    'עְבָאוֺת',      # a futam egyetlen teljes szava: nincs horgony (831)
+    'עָשָׂח',        # egy szavas futam: nincs horgony (HAMART 1709)
 ))
-_L12_RE = re.compile('(?<![\u0590-\u05ff])(?:' + '|'.join(re.escape(a) for a in _L12_ALAKOK) + ')(?![\u0590-\u05ff])')
+_L12_RE = re.compile('(?<![\u0590-\u05ff])(?:' + '|'.join(re.escape(a) for a in _L12_VERS_NELKUL) + ')(?![\u0590-\u05ff])')
 
+# BDB-VERSHIV: a kotott mondat (nincs mellette heber futam: a TAHOT nem vethető ossze vele)
 _VERSHIV = (
     re.compile(re.escape('5Móz 4:28 (+ a cselekedet igéje)')),
-    re.compile(re.escape(_nfc('שִׁמְךָ')) + '[\u200e\u200f\\s]*' + re.escape('1Móz 32:8 (héber számozás: 32:9)')),
 )
 
 _USZ_NEV = re.compile(re.escape(_nfc('שֵׁם (sém)')) + r' a motívum [^;]{1,60}?ószövetségi versében áll; '
@@ -239,6 +246,26 @@ def _kivag(plain, a, b):
     return s if len(s) <= 160 else s[:157] + '...'
 
 
+_L11_KOZ = re.compile('^[\\s\u200e\u200f,;:.)\\]]*$')
+
+
+def _kovetkezo_ref(plain, poz, tavol=False):
+    """A `poz` utan allo vershivatkozas (igehely) vagy None. Alapbol csak szokoz/LRM/irasjel lehet koztuk (kozvetlenul mellette
+    all); `tavol`: barmilyen nem heber szoveg (pl. magyar forditas) lehet koztuk, de heber betu nem."""
+    for s, e, vers in _refek(plain):
+        if s >= poz:
+            koz = plain[poz:s]
+            if tavol:
+                return vers if not _HEB.search(koz) else None
+            return vers if _L11_KOZ.match(koz) else None
+    return None
+
+
+def _kulcs_szavai(kulcs):
+    """A kulcs teljes szavai (a rovidites-jeles / 1 betus token nem szo), a lap sorrendjeben, a vers-csontvaz alakjaban."""
+    return [w for w in (_heb(t) for t in kulcs.split() if '\u05f3' not in t and "'" not in t) if len(w) >= 2]
+
+
 def _l11_talalatok(plain):
     if _L11_IDX is None:
         raise FileNotFoundError('hianyzik az L11 kulcslista: %s (python eszkozok/ki16_szamlalo/adat.py --epit-l11)'
@@ -251,12 +278,24 @@ def _l11_talalatok(plain):
             continue
         if _betu(s[p]) and p > 0 and _betu(s[p - 1]):
             continue
-        for k in jel:
+        for k, oszt, kiv in jel:
             if not s.startswith(k, p):
                 continue
             e = p + len(k)
             if _betu(k[-1]) and e < len(s) and _betu(s[e]):
                 continue
+            if kiv or oszt == 'irasjel':
+                ref = _kovetkezo_ref(plain, idx[e - 1] + 1)
+                if kiv:
+                    ref = ref or _kovetkezo_ref(plain, idx[e - 1] + 1, tavol=True)
+                    if ref is None or ref in kiv:
+                        continue    # a tanu-versben igazolt sorrend (vershez kotott kizaras); hivatkozas nelkul a regi kizaras marad
+                if oszt == 'irasjel':
+                    szavak = _kulcs_szavai(k)
+                    if ref is None or len(szavak) < 2 or _halmaz(ref) is None:
+                        continue    # versszinten nem eldontheto
+                    if not _lanc(szavak[::-1], ref) or _lanc(szavak, ref):
+                        continue    # csak az a futam hiba, amely a hivatkozott versben megforditva, es nem a lap sorrendjeben all
             tal.append((p, e))
     tal.sort(key=lambda x: (x[0], -(x[1] - x[0])))
     ki, vege = [], -1
@@ -266,6 +305,267 @@ def _l11_talalatok(plain):
         ki.append((p, e))
         vege = max(vege, e)
     return [_kivag(plain, idx[p], idx[e - 1] + 1) for p, e in ki]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Versszintu TAHOT-ellenorzes (KI16.7-M): a lapon a heber futam MELLETT allo vershivatkozast a TAHOT-versen veti ossze.
+# A TAHOT-ot egyszer, lustan tolti be (az elso hasznalatkor; `konkordancia/TAHOT_kivonat.tsv`, a repo gyokerehez viszonyitva).
+
+TAHOT_UT = os.path.join(REPO, 'konkordancia', 'TAHOT_kivonat.tsv')
+KONYV_TABLA = os.path.join(REPO, 'konkordancia', 'Konyv_normalizalo_tabla.tsv')
+_VEGSO = str.maketrans('\u05da\u05dd\u05df\u05e3\u05e5', '\u05db\u05de\u05e0\u05e4\u05e6')
+_L12_CSERE = (('\u05d4', '\u05d7'), ('\u05d1', '\u05db'), ('\u05d5', '\u05d6'), ('\u05d9', '\u05d5'), ('\u05d0', '\u05d6'),
+              ('\u05d2', '\u05e0'), ('\u05d6', '\u05df'), ('\u05e6', '\u05e2'), ('\u05e0', '\u05d1'))    # a betucsere-parok (szimmetrikus)
+_RITKA_VERS = 250       # BDB-VERSHIV: a futam az egesz TAHOT-ban legfeljebb ennyi versben all
+_ELTERES_SZAMOZAS = 2   # BDB-VERSHIV: a +-2 vers elteres a szamozasi rend (zsoltarcimek, Eng./Heb.), nem hiba
+_ELOTAG = 3             # BDB-VERSHIV: a „kozeli” szo kozos elotagja (betu)
+
+_SUB = {}
+for _a, _b in _L12_CSERE:
+    _SUB.setdefault(_a, set()).add(_b)
+    _SUB.setdefault(_b, set()).add(_a)
+
+_TAHOT_VERSEK = None
+_HALMAZ = {}
+_KONYV_RE = None
+
+
+def _heb(t):
+    """Heber szo csontvaza az osszevetesre: csak betuk (pontok nelkul), a vegalak a szokasos alakra, ד -> ר (mint a kulcs)."""
+    return _norm_betuk(t).translate(_VEGSO)
+
+
+def _tahot_versek():
+    """{igehely: [morfema-csontvaz, ...]} a TAHOT-bol (lustan, egyszer)."""
+    global _TAHOT_VERSEK
+    if _TAHOT_VERSEK is None:
+        if not os.path.isfile(TAHOT_UT):
+            raise FileNotFoundError('hianyzik a TAHOT: %s' % TAHOT_UT)
+        d = {}
+        with open(TAHOT_UT, encoding='utf-8') as f:
+            next(f)
+            for sor in f:
+                p = sor.rstrip('\n').split('\t')
+                if len(p) > 2:
+                    x = _heb(p[2])
+                    if x:
+                        d.setdefault(p[0], []).append(x)
+        _TAHOT_VERSEK = d
+    return _TAHOT_VERSEK
+
+
+def _halmaz(vers, n=4):
+    """A vers szavai: 1..n egymas utani morfema osszeolvasztva (a morfema-hatarra igazitott szo); None, ha a vers nincs a TAHOT-ban."""
+    if vers in _HALMAZ:
+        return _HALMAZ[vers]
+    mor = _tahot_versek().get(vers)
+    ki = None
+    if mor:
+        ki = set()
+        for i in range(len(mor)):
+            a = ''
+            for j in range(i, min(i + n, len(mor))):
+                a += mor[j]
+                ki.add(a)
+    _HALMAZ[vers] = ki
+    return ki
+
+
+def _lanc(szavak, vers, n=4):
+    """Megvan-e a vers morfemai kozt a `szavak` SORRENDBEN, atfedes nelkul (mohon: a legkorabban vegzodo elofordulas)?"""
+    mor = _tahot_versek().get(vers)
+    if not mor:
+        return False
+    poz = 0
+    for sz in szavak:
+        talalt = None
+        for i in range(poz, len(mor)):
+            a = ''
+            for j in range(i, min(i + n, len(mor))):
+                a += mor[j]
+                if a == sz and (talalt is None or j + 1 < talalt):
+                    talalt = j + 1
+                    break
+                if len(a) >= len(sz):
+                    break
+            if talalt is not None:
+                break
+        if talalt is None:
+            return False
+        poz = talalt
+    return True
+
+
+def _konyv_re():
+    global _KONYV_RE
+    if _KONYV_RE is None:
+        nevek = []
+        with open(KONYV_TABLA, encoding='utf-8') as f:
+            next(f)
+            for sor in f:
+                p = sor.rstrip('\n').split('\t')
+                if len(p) > 1 and p[1].strip():
+                    nevek.append(_nfc(p[1].strip()))
+        nevek = sorted(set(nevek), key=len, reverse=True)
+        _KONYV_RE = re.compile(r'(?<![\w:])(?:(?P<k>' + '|'.join(re.escape(x) for x in nevek) +
+                               r')\s+)?(?P<c>\d{1,3}):(?P<v>\d{1,3})(?!\d)')
+    return _KONYV_RE
+
+
+def _refek(plain):
+    """A sor vershivatkozasai: [(kezdet, veg, 'Konyv c:v')]; a konyv nelkuli `c:v` az elozo megnevezett konyvet orokli."""
+    ki, kon = [], None
+    for m in _konyv_re().finditer(plain):
+        if m.group('k'):
+            kon = m.group('k')
+        if kon is None:
+            continue
+        ki.append((m.start(), m.end(), '%s %s:%s' % (kon, m.group('c'), m.group('v'))))
+    return ki
+
+
+_FUTAM_KAR = re.compile('[\u0591-\u05f4\\[\\]()\'\u05f3 \u200e\u200f]')
+_FUTAM_UTAN = re.compile('^[ \u200e\u200f]*(?:,\\s*\\d+(?:-\\d+)?)*[ \u200e\u200f]*\\(\\s*((?:[\u0591-\u05f4]+[ \u200e\u200f]*)+)')
+
+
+def _futam_elol(plain, poz):
+    """A `poz` ELOTT kozvetlenul allo heber futam (kezdet, szoveg) vagy None; csak szokoz es LRM/RLM lehet koztuk."""
+    v = poz
+    while v > 0 and plain[v - 1] in ' \u200e\u200f':
+        v -= 1
+    k = v
+    while k > 0 and _FUTAM_KAR.match(plain[k - 1]):
+        k -= 1
+    while k < v and not _HEB.match(plain[k]) and not ('\u0591' <= plain[k] <= '\u05f4'):
+        k += 1
+    if k >= v:
+        return None
+    return k, plain[k:v]
+
+
+def _futam_utan(plain, poz):
+    """A `poz` UTAN zarojelben allo heber futam (kezdet, szoveg) vagy None: `<hivatkozas> (<heber> (<atiras>))`."""
+    m = _FUTAM_UTAN.match(plain[poz:poz + 400])
+    if not m:
+        return None
+    return poz + m.start(1), m.group(1)
+
+
+def _futam_szavai(futam):
+    """A futam szavai (csontvaz): a rovidites-jeles (׳, '), szogletes zarojeles es az 1 betus token nem szo."""
+    ki = []
+    for tok in re.split('[ \u200e\u200f\u05be]+', futam):
+        if '\u05f3' in tok or "'" in tok or '[' in tok or ']' in tok:
+            continue
+        w = _heb(tok.strip('()'))
+        if len(w) >= 2:
+            ki.append(w)
+    return ki
+
+
+def _l12_valtozatok(w):
+    """A szo egybetus cserevaltozatai (`_L12_CSERE`) es a betoldott מ elhagyasa."""
+    ki = set()
+    for i, c in enumerate(w):
+        for d in _SUB.get(c, ()):
+            ki.add(w[:i] + d + w[i + 1:])
+        if c == '\u05de':
+            ki.add(w[:i] + w[i + 1:])
+    ki.discard(w)
+    return ki
+
+
+_RITKA = {}
+
+
+def _ritka(szavak):
+    """Igaz, ha a szavak EGY versben egyutt legfeljebb `_RITKA_VERS` versben allnak az egesz TAHOT-ban (lustan, futamonkent egyszer)."""
+    kulcs = tuple(szavak)
+    if kulcs not in _RITKA:
+        db = 0
+        for v in _tahot_versek():
+            h = _halmaz_atmeneti(v)
+            if h and all(w in h for w in szavak):
+                db += 1
+                if db > _RITKA_VERS:
+                    break
+        _RITKA[kulcs] = db <= _RITKA_VERS
+    return _RITKA[kulcs]
+
+
+def _halmaz_atmeneti(vers, n=4):
+    """Mint `_halmaz`, de nem gyorsitotarazza (az egesz TAHOT-ot vegigjaro szamlalashoz)."""
+    mor = _tahot_versek()[vers]
+    ki, a = set(), ''
+    for i in range(len(mor)):
+        a = ''
+        for j in range(i, min(i + n, len(mor))):
+            a += mor[j]
+            ki.add(a)
+    return ki
+
+
+def _szomszed_versek(vers):
+    """Ugyanannak a fejezetnek a versei: [(versszam, igehely)]."""
+    kon, cv = vers.rsplit(' ', 1)
+    fej = cv.split(':')[0]
+    elo = '%s %s:' % (kon, fej)
+    ki = []
+    for v in _tahot_versek():
+        if v.startswith(elo):
+            try:
+                ki.append((int(v[len(elo):]), v))
+            except ValueError:
+                pass
+    return ki
+
+
+def _vers_talalatok(plain):
+    """A sor L12-BETUCSERE es BDB-VERSHIV talalatai a heber futam melletti vershivatkozas TAHOT-ellenorzesevel:
+    [(ok_id, kezdet, veg)] (a `plain` karakterhelyei)."""
+    ki = []
+    for s, e, vers in _refek(plain):
+        for forma, fut in (('elol', _futam_elol(plain, s)), ('utan', _futam_utan(plain, e))):
+            if not fut:
+                continue
+            k0, szoveg = fut
+            ws = _futam_szavai(szoveg)
+            if not ws:
+                continue
+            S = _halmaz(vers)
+            if S is None:
+                continue
+            kezd, veg = (k0, e) if forma == 'elol' else (s, k0 + len(szoveg))
+            # L12: a szo hianyzik a versbol, egybetus cserevaltozata megvan, es a futam egy masik szava megvan (horgony)
+            for w in ws:
+                if w in S:
+                    continue
+                if not (_l12_valtozatok(w) & S):
+                    continue
+                if any(x in S and len(x) >= 2 for x in ws if x != w):
+                    ki.append(('L12-BETUCSERE', kezd, veg))
+            # BDB-VERSHIV: a futam szavai a hivatkozott versben sehol, egy tavolabbi versben (>= 3) mind megvannak
+            if sum(len(w) for w in ws) < 3:
+                continue
+            if any(w in S or any(x.startswith(w[:_ELOTAG]) for x in S) for w in ws):
+                continue
+            kon, cv = vers.rsplit(' ', 1)
+            vn = int(cv.split(':')[1])
+            kozel, tavol = False, []
+            for n, v in _szomszed_versek(vers):
+                if n == vn:
+                    continue
+                h = _halmaz(v)
+                if not h or not all(w in h for w in ws):
+                    continue
+                if abs(n - vn) <= _ELTERES_SZAMOZAS:
+                    kozel = True
+                else:
+                    tavol.append(v)
+            if kozel or not (0 < len(tavol) <= 3) or not _ritka(ws):
+                continue
+            ki.append(('BDB-VERSHIV', kezd, veg))
+    return ki
 
 
 def talalatok(lap_id, szoveg):
@@ -291,13 +591,15 @@ def talalatok(lap_id, szoveg):
         # L11-SORREND
         for idez in _l11_talalatok(plain):
             ki.append(('L11-SORREND', n, idez))
-        # L12-BETUCSERE
+        # L12-BETUCSERE (a versszinten nem ellenorizheto alakok) es BDB-VERSHIV (a kotott mondat)
         for m in _L12_RE.finditer(plain):
             ki.append(('L12-BETUCSERE', n, _kivag(plain, max(0, m.start() - 20), m.end() + 10)))
-        # BDB-VERSHIV
         for rx in _VERSHIV:
             for m in rx.finditer(plain):
                 ki.append(('BDB-VERSHIV', n, _kivag(plain, m.start(), m.end())))
+        # L12-BETUCSERE es BDB-VERSHIV versszinten: a heber futam melletti hivatkozas a TAHOT-versen
+        for ok, a, b in _vers_talalatok(plain):
+            ki.append((ok, n, _kivag(plain, a, b)))
         # USZ-ONOMA
         for m in _USZ_NEV.finditer(plain):
             ki.append(('USZ-ONOMA', n, _kivag(plain, m.start(), m.end())))
@@ -487,11 +789,42 @@ def kezi_kizart(ut=L11_KEZI):
     return kulcsok
 
 
+_OSZT_SULY = {'egyik_alak_sem': 0, 'mindket_alak': 0, 'valodi_sorrend': 1, 'irasjel': 2}
+_TANU_VERS = re.compile(r'\(TAHOT ([^)]+)\)')
+
+
+def _javitasok(sorok, ix):
+    """A szoszintu `javitva` cserek: {(strong, bdb_id, sorszam): [(forras_csontvaz, javitott_csontvaz), ...]} (pe_mem, res_dalet,
+    atiras ...: minden nem-`heber_sorrend`, `javitva` sor, amelynek mindket alakja heber szo). A lapon a javitott alak all."""
+    ki = {}
+    for r in sorok[1:]:
+        if len(r) < len(ix) or r[ix['hiba']] == 'heber_sorrend' or r[ix['allapot']] != 'javitva':
+            continue
+        fa, ja = _nfc(r[ix['forras_alak']]), _nfc(r[ix['javitott_alak']])
+        if not (_HEB.search(fa) and _HEB.search(ja)) or re.search(r'\d', fa + ja):
+            continue
+        f, j = _csontvaz(fa)[0].strip(), _csontvaz(ja)[0].strip()
+        if f and j and f != j and ' ' not in f and ' ' not in j:
+            ki.setdefault((r[ix['strong']], r[ix['bdb_id']], r[ix['sorszam']]), []).append((f, j))
+    return ki
+
+
+def _kulcs_javitva(k, csere):
+    """A kulcs szavaiban a szoszintu `javitva` cserek alkalmazasa (a lapon mar a javitott alak all)."""
+    toks = k.split(' ')
+    uj = [dict(csere).get(t, t) for t in toks]
+    return ' '.join(uj)
+
+
 def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None, kizar_elore=False):
     """A kulcslista (`ki`) epitese. ALAPBOL csak a kezi, igazolt kizarasok (l11_kizart_kezi.tsv) szamitanak; a gepi
     „elore allo” kizaras (`kizar_elore`, CLI: --kizar-elore) opcionalis, a mert hibaarany miatt alapbol KI: `elore`:
     {kulcs: (vers, 'elore')}, alapbol a hivatkozott-vers proba (hivatkozott_vers_sorrend, ~2 perc); ekkor a kizartak a
-    `ki` melletti l11_kizart_elore.tsv-ba kerulnek."""
+    `ki` melletti l11_kizart_elore.tsv-ba kerulnek.
+    KI16.7-M: (1) a kulcs a szoszintu `javitva` cserek (pe_mem, res_dalet, atiras) UTAN is bekerul (a lapon a javitott alak all;
+    a csere elotti alak is marad); (2) a `valodi_sorrend` sor kulcsa nem kizart, hanem a tanu-verssel (`oszt` = valodi_sorrend,
+    `kivetel_vers`): csak ott nem talalat; (3) az irasjeles / sziglumos futam kulcsa `irasjel` osztalyba kerul: csak a
+    hivatkozott versben megforditva allo szavai talalat (a talalatkeresesnel)."""
     sorok = []
     with open(forras, encoding='utf-8') as f:
         for s in f:
@@ -501,50 +834,72 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None, kizar_e
             sorok.append(s.split('\t'))
     fej = sorok[0]
     ix = {n: i for i, n in enumerate(fej)}
-    kizart = set()
+    kizart, tanu = set(), {}
     for r in sorok[1:]:
         if len(r) < len(fej) or r[ix['hiba']] != 'heber_sorrend':
             continue
         if r[ix['allapot']] == 'javitva':
             kizart.add(_csontvaz(_nfc(r[ix['javitott_alak']]))[0].strip())
         elif r[ix['allapot']] == 'valodi_sorrend':
-            kizart.add(_csontvaz(_nfc(r[ix['forras_alak']]))[0].strip())
+            versek = tanu.setdefault(_csontvaz(_nfc(r[ix['forras_alak']]))[0].strip(), set())
+            versek.update(_nfc(x.strip()) for x in _TANU_VERS.findall(r[ix['indok']]))
     if not kizar_elore:
         elore = {}
     elif elore is None:
         elore = hivatkozott_vers_sorrend()
     if kezi is None:
         kezi = kezi_kizart()
+    javitasok = _javitasok(sorok, ix)
     kulcsok, kiesett = {}, {}
+
+    def felvesz(k, strong, sorszam, oszt):
+        if len(_szavak(k)) < 2 or k in kizart or re.search('[A-Za-z0-9\u1d00-\u1dbf]', k):
+            return
+        if k in kezi:
+            return    # kezzel igazolt kizaras (l11_kizart_kezi.tsv)
+        if k in elore:
+            kiesett.setdefault(k, (strong, sorszam, oszt, elore[k][0]))
+            return
+        # egy kulcs tobb sorban is allhat: a szigorubb (versellenorzes nelkuli) osztaly gyoz: egyik/mindket < valodi < irasjel
+        elozo = kulcsok.get(k)
+        if elozo is None or _OSZT_SULY[oszt] < _OSZT_SULY[elozo[2]]:
+            kulcsok[k] = (strong, sorszam, oszt, ';'.join(sorted(tanu.get(k, ()))))
+
     for r in sorok[1:]:
-        if len(r) < len(fej) or r[ix['hiba']] != 'heber_sorrend' or r[ix['allapot']] != 'jelolt_marad':
+        if len(r) < len(fej) or r[ix['hiba']] != 'heber_sorrend' or r[ix['allapot']] not in ('jelolt_marad', 'valodi_sorrend'):
             continue
         indok = r[ix['indok']]
-        if indok.startswith('a héber Biblia nem dönt (egyik alak'):
+        if r[ix['allapot']] == 'valodi_sorrend':
+            oszt = 'valodi_sorrend'
+        elif indok.startswith('a héber Biblia nem dönt (egyik alak'):
             oszt = 'egyik_alak_sem'
         elif indok.startswith('a héber Biblia nem dönt (mindkét alak'):
             oszt = 'mindket_alak'
+        elif indok.startswith('írásjel vagy sziglum a futamban'):
+            oszt = 'irasjel'
         else:
-            continue    # irasjel / sziglum a futamban: kizart
+            continue
         k = _csontvaz(_nfc(r[ix['forras_alak']]))[0].strip()
-        if len(_szavak(k)) < 2 or k in kizart or re.search('[A-Za-z0-9\u1d00-\u1dbf]', k):
-            continue
-        if k in kezi:
-            continue    # kezzel igazolt kizaras (l11_kizart_kezi.tsv)
-        if k in elore:
-            kiesett.setdefault(k, (r[ix['strong']], r[ix['sorszam']], oszt, elore[k][0]))
-            continue
-        kulcsok.setdefault(k, (r[ix['strong']], r[ix['sorszam']], oszt))
+        if oszt == 'irasjel' and len(_kulcs_szavai(k)) < 2:
+            continue    # versszinten nem ellenorizheto: legalabb ket teljes szo kell
+        strong, sorszam = r[ix['strong']], r[ix['sorszam']]
+        felvesz(k, strong, sorszam, oszt)
+        csere = javitasok.get((strong, r[ix['bdb_id']], sorszam))
+        if csere:
+            kj = _kulcs_javitva(k, csere)
+            if kj != k:
+                felvesz(kj, strong, sorszam, oszt)
     sha = forras_sha(forras)
     os.makedirs(os.path.dirname(ki), exist_ok=True)
     with open(ki, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# KI16.2: az L11-SORREND rogzitett kulcslistaja (a generalo: eszkozok/ki16_szamlalo/adat.py --epit-l11). '
                 'Forras: adat/bdb_forras_javitas.tsv@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
-                '`jelolt_marad` sorok, a heber Biblia nem dont (egyik/mindket alak); >= 2 szo; kizarva: irasjel/sziglum-'
-                'futamok, egybetus rovidites, a javitva sorok javitott es a valodi_sorrend sorok forras alakja, es a '
-                'kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak (l11_kizart_elore.tsv). Kulcs = '
-                'csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). Kezzel nem szerkesztendo.\n' % sha)
-        f.write('kulcs\tstrong\tsorszam\toszt\n')
+                '`jelolt_marad` es `valodi_sorrend` sorok (KI16.7-M: a szoszintu `javitva` cserek utan is; a valodi_sorrend '
+                'tanu-versevel; az irasjeles futamok `irasjel` osztalyban); >= 2 szo; kizarva: egybetus rovidites, a '
+                'javitva sorok javitott alakja, es a kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak '
+                '(l11_kizart_elore.tsv). Kulcs = csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). '
+                'Kezzel nem szerkesztendo.\n' % sha)
+        f.write('kulcs\tstrong\tsorszam\toszt\tkivetel_vers\n')
         for k in sorted(kulcsok):
             f.write('\t'.join((k,) + kulcsok[k]) + '\n')
     if kizar_elore:
