@@ -21,7 +21,9 @@ Kilépési kód: 0 rendben; 1 elutasított sor (`--elutasitott` mellett is, a t�
 
 A tesztfuttató tesztneveket is fogad (ismeretlen név: 2-es kód), így a sor több folyamatban, párhuzamosan futtatható; név nélkül minden teszt fut.
 
-A `hash` a `tabla, kulcs, mezo` oszlopos TSV-hez adja hozzá a `cella_hash` oszlopot (a záró `okkod` elé, különben a végére, a megjegyzéssorokat megtartva) a munkafa vagy a `--ref` cellájából; `--ki` nélkül csak számot ír ki. Ha a sor provenienciájában `cella_sha1=` áll, azt írja be, nem számol frisset, és ha a cellától eltér, a sort elavultként felsorolja (1-es kód). Meglévő `cella_hash` oszlopot nem ír felül, csak az eltérő sorokat sorolja fel (1-es kód).
+A `hash` a `tabla, kulcs, mezo` oszlopos TSV-hez adja hozzá a `cella_hash` oszlopot (a záró `okkod` elé, különben a végére, a megjegyzéssorokat megtartva) a munkafa vagy a `--ref` cellájából; `--ki` nélkül csak számot ír ki. A `--ki` célja még nem létező fájl: meglévőt (táblát, naplót, a bemenetet) nem ír felül (hiba, semmi nem íródik). Ha a sor provenienciájában `cella_sha1=` áll, azt írja be, nem számol frisset, és ha a cellától eltér, a sort elavultként felsorolja (1-es kód). Meglévő `cella_hash` oszlopot nem ír felül, csak az eltérő sorokat sorolja fel, az üres értékűeket külön, `hiányzó hash` néven (1-es kód).
+
+A hash-t a csere-lista készítésekor kell kitölteni: a parancs a mai cellát bélyegzi a sorra, és azt nem nézi, hogy a `regi` áll-e benne, ezért később egy régi listát is frissnek mutatna.
 
 ## Csere-TSV
 
@@ -30,7 +32,7 @@ Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, provenie
 - `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB` vagy `szotar=Thayer`.
 - `elofordulas`: `k/n`; a `regi` a cella akkori szövegében pontosan n-szer áll (átfedőn számolva), a k-adik cserélődik.
 - Üres `regi`, `regi == uj`, tab és sortörés tilos; üres `uj` (törlés) szabad. A cserék sorban, egymásra épülnek.
-- Ami már élő sor bármelyik lánc naplójában (azonos tábla, kulcs, mező, `regi`, `uj`), új beadásban megáll („már be van írva”), írás nélkül. Azonos szöveg több előfordulása egy fájlban adható be, később csak hosszabb környezettel. Visszavonás után a csere újra beadható. Az `--elutasitott` fájlból a javítás után csak egyszer kell beadni.
+- Ami már élő sor bármelyik lánc naplójában (azonos tábla, kulcs, mező, `regi`, `uj`), új beadásban megáll („már be van írva”), írás nélkül (az alaki sor kivétel, lent). Azonos szöveg több előfordulása egy fájlban adható be, később csak hosszabb környezettel. Visszavonás után a csere újra beadható. Az `--elutasitott` fájlból a javítás után csak egyszer kell beadni.
 - `indok` kötelező; `proveniencia`: `manual` vagy `scope=…`.
 
 ### Elavulás-őr
@@ -38,8 +40,10 @@ Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, provenie
 A hash a cella teljes szövegének SHA-1-e (UTF-8, normalizálás nélkül, 40 kisbetűs hexa; üres érték: nincs hash), és a lánc kiinduló állapotára vonatkozik: érvényes, ha a cella a napló `alap` commitjában, vagy a fájl feldolgozása előtt ilyen volt. A fájlon belüli köztes állapot hash-e nem érvényes, ezért egy cella több egymásra épülő cseréje ugyanazt a kiinduló hash-t viseli.
 
 - Elavult a sor, ha a hash egyikre sem illik, ha a kulcs már egy sorra sem illik, vagy ha a cellát idegen lánc az alap után átírta: `elavult` okkóddal, a tanúkapu előtt, az elutasítottak közé kerül, a többi sor megy tovább. Több sorra illő kulcs és hiányzó oszlop továbbra is hiba.
-- Már beírt, élő cserével azonos sor is `elavult`, ha a hash-e nem a mai szövegre szól; a mai szövegre szóló hash-sel és hash nélkül az egész fájl megáll, mint eddig.
-- Ha a hash az idegen lánc utáni mai szövegre szól, a sor nem elavult, de ez a lánc nem írhatja: hiba, új láncnévvel adandó be.
+- Már beírt, élő cserével azonos sor is `elavult`, ha a hash-e nem a mai szövegre szól; a mai szövegre szóló hash-sel és hash nélkül az egész fájl megáll, mint eddig. Ha a szöveg egy másik előfordulásáról van szó, a `regi` és az `uj` hosszabb környezettel adandó meg (ugyanazzal a hash-sel bemegy).
+- Az alaki sor ismételhető, ezért régi hash-sel csak akkor `elavult`, ha azonos élő csere van, és a `regi` darabszáma a cellában sem az `elofordulas` n-je; különben bemegy (második, azonos alaki csere).
+- Ha a hash-es sor táblasora eltűnt (a kulcs 0 sorra illik), a sor akkor is `elavult`, ha a cseréje már naplóban áll; a több sorra illő kulcs hibája megnevezi a csere-fájlt és a sort.
+- Ha a hash az idegen lánc utáni mai szövegre szól, a sor nem elavult, de ez a lánc nem írhatja: hiba, új láncnévvel adandó be (nem commitolt idegen láncnál: előbb azt kell commitolni).
 - Érvényes hash mellett nem illő `regi` listahiba (hiba). Hash nélküli sor úgy viselkedik, mint eddig; a CLI egy sorban kiírja, hány ilyen jött.
 - A `--terv` módban a `cella_hash` elhagyható záró oszlop; ha a fájl bármely sora hordoz hash-t, minden sorban kell (a `nyitott` és `elvetve` sorokban is), a mappa feldolgozása előtti cellához mérve; az elavult ítélet hiba. Hash nélküli fájlra egy figyelmeztető sor jön.
 
@@ -83,11 +87,20 @@ Alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`. Első s
 
 Csak `csere` sor vonható vissza, egyszer. A hely a későbbi naplósorokon át a mai szövegre vetül; ha későbbi élő sor átfedi, a parancs megáll és megnevezi, mit kell előbb visszavonni. Tanú nem kell hozzá.
 
-Visszavonni, hozzáfűzni és mérni akkor is lehet, ha közben más lánc írta ugyanazt a táblát: a munkafa = a napló `alap` commitja + a napló + a többi szabványos helyű napló `alap` utáni sorai. Idegen lánc cellahatása nulla (és nem számít), ha az `alap` utáni cseréi mind vissza vannak vonva és korábbi cserét nem vont vissza (származtatott cellán: a hash visszaállt). Nem nulla hatású cellát ez a lánc nem írhat (a fordítássoros szakasz `jel` és `szoveg` mezője egy egység): megáll, és megnevezi az előbb visszavonandó idegen sorokat; ha az idegen lánc csak korábbi cserét vont vissza, új láncnévvel kell beadni. Az idegen napló `alap` commitban álló sorainak a mai napló elején változatlanul kell állniuk.
+Visszavonni, hozzáfűzni és mérni akkor is lehet, ha közben más lánc írta ugyanazt a táblát: a munkafa = a napló `alap` commitja + a napló + a többi szabványos helyű napló `alap` utáni sorai. Idegen lánc cellahatása nulla (és nem számít), ha az `alap` utáni cseréi mind vissza vannak vonva és korábbi cserét nem vont vissza (származtatott cellán: a hash visszaállt). Nem nulla hatású cellát ez a lánc nem írhat: megáll, és megnevezi az előbb visszavonandó idegen sorokat; ha az idegen lánc csak korábbi cserét vont vissza, új láncnévvel kell beadni. A fordítássoros szakasz `jel` és `szoveg` mezője a közös `forras_hash` miatt egy egység: ha az idegen lánc a másik mezőt írta, az üzenet azt nevezi meg. Az idegen napló `alap` commitban álló sorainak a mai napló elején változatlanul kell állniuk.
+
+A megállás két esetben mást tanácsol:
+
+- Ha a saját napló `alap` commitja a `HEAD`, az idegen sorok nincsenek commitolva: előbb commitolni kell őket (sem visszavonás, sem új láncnév nem kell).
+- Ha a saját lánc egy élő sora ugyanazon a cellán az idegen lánc `alap` commitjának naplójában nincs benne, a két lánc párhuzamosan (külön ágon) írta: egyik sem vonhatja vissza, a javítás új láncnévvel adandó be.
+
+Az idegen napló sorának kulcsa a mérő lánc állapotán oldódik fel; ha ott nem pontosan egy sorra illik (közben egy lánc kulcsoszlopot írt át), az idegen lánc saját visszajátszott állapota adja a sort.
 
 ## Visszajátszás és utómérés
 
 Az összevetett táblák a napló táblái; ha szakasztábla van köztük, a `forditasok.tsv` is, akkor is, ha a napló nem írta. A kimenet felsorolja őket. A napló `alap` commitja a `HEAD` őse kell legyen (beolvasztásnál, hozzáfűzésnél, visszavonásnál, visszajátszásnál és utómérésnél is). Ha minden megadott napló szabványos helyen áll, mindegyik külön mérődik (a többi lánc megadása nélkül is), a sorrend nem számít, a változott cellák száma a naplók celláinak uniója. Ha bármelyik máshol áll, a naplók sorban játszódnak le, és időrendben adandók meg; az első alapjáról indul. Az utómérés a tanúkaput csak az élő cseréken futtatja, a visszavontakat külön számolja.
+
+A figyelembe vett (nem nulla hatású), meg nem adott idegen láncokat a beolvasztás, a visszavonás, a visszajátszás és az utómérés egy `figyelembe vett további láncok: …` sorban felsorolja. Az utómérés ezeket ellenőrzi is: saját visszajátszás az `alap` commitjukról és tanúkapu az élő cseréiken; a hibájuk `idegen lánc:` előtaggal a hibák közé kerül (1-es kód), a számaik nem számítanak a megadott láncokéiba.
 
 ## Gyűjtőág: kész-jelölés
 
@@ -99,6 +112,7 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek. 
 - A `SEFARIA_BDB` egy fájlja hat szótár szócikkeit hordozhatja: csak a `BDB Dictionary` és a `BDB Aramaic Dictionary` szócikk `headword` és `definition` mezője tanúság. A `PARDES_TANU_BDB` környezeti változó átirányítja.
 - A származtatott hash a tábla `(jel, szoveg)` alakjára számol. Ahol a fordítás a javítóréteg szövegére készült (`*_forras_javitas.tsv`; 2026-12-22-én BDB 2309, Thayer 15 szakasz), a javítóréteg sorainak beolvasztása után a hash magától egyezik. A „FIGYELEM” sor azokat számolja, ahol a hash nem a mai szakaszé: vagy elavult a fordítás, vagy a javítóréteg sorai még nem mind olvadtak be.
 - Idegen láncként csak a szabványos helyű (`naplok/BEOLVASZTAS/<lánc>/naplo.tsv`) napló látszik. Naplón kívüli táblamódosítás (újragenerálás, kézi sor) után a lánc sora továbbra sem vonható vissza.
+- Párhuzamos (külön ágon dolgozó) láncok ne írjanak azonos cellát (a szakasz `jel` és `szoveg` mezőjét is egynek véve): az ilyen cellát egyik lánc sem vonhatja vissza, és azonos vagy eltérő hosszú csere után az utómérés is piros lehet. A gyűjtőágra olvasztás után minden láncra utómérést kell futtatni.
 - A `bdb_szakaszok.tsv` és a `thayer_szakaszok.tsv` generált: az újragenerálás a beolvasztott cserét felülírja. `javitassal` Thayer-soron a `sor_poz` előtti módosítás megtöri a javítótábla `elotte` igazolását.
 
 ## A BDB-lánc teendői
