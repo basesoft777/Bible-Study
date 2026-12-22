@@ -358,7 +358,10 @@ def felulirasok(sorok):
             donto = [t for t in magasabb if t.elofajta in DONTO]
             if donto:
                 t = max(donto, key=lambda x: (x.rang, x.tabla, -x.n))
-                s.fajta, s.indok = 'felulirta', 'felülírta: %s (%s)' % (t.azon(), t.elofajta)
+                if s.elofajta == 'hiba' and t.elofajta != 'hiba':       # igazolt hibát cáfol: ütközés, nem felülírás
+                    s.fajta, s.indok = 'ellentmondas', 'ellentmond: %s (%s)' % (t.azon(), t.elofajta)
+                else:
+                    s.fajta, s.indok = 'felulirta', 'felülírta: %s (%s)' % (t.azon(), t.elofajta)
                 continue
             if s.elofajta in ('hiba', 'nem_igazolt'):
                 ell = [t for t in magasabb if t.elofajta == 'ellentmondas']

@@ -55,6 +55,8 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
          % (len(sorok), len(elsz), o['bevitt'], o['hianyzo'], a['nincs_bevive'], a['reszben'], a['nem_merheto'],
             o['kimaradt'], maradek, len(egy), ea['bevitt'], len(egy) - ea['bevitt']), '',
          prov % 'a tablak.tsv minden elszámolt táblája', '',
+         '`bevitt` = minden értelmezhető réteg J, az angol nyers adat is. A nyers adattáblát a javítások nem írják át: ami '
+         'csak javítórétegben (B78, forrásjavítás-tábla, lapgen) van bent, az `részben`, nem `bevitt`.', '',
          'A mért adat: a `%s` commit (az ág alapja; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` '
          'fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a '
          'lapgen függvényeivel, lap nélkül mérve.' % sha, '',
@@ -97,7 +99,14 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
           '`sorok.tsv`, `osztaly=hianyzo` és `tabla` a BDB-láncoké.'
           % (len(bdb), sum(1 for v in ego.values() if v[0] == 'hianyzo'),
              sum(1 for v in ego.values() if v[1] == 'nincs_bevive'), sum(1 for v in ego.values() if v[1] == 'reszben'),
-             sum(1 for v in ego.values() if v[1] == 'nem_merheto'), ang['R'], ang['J'], ang['H']), '',
+             sum(1 for v in ego.values() if v[1] == 'nem_merheto'), ang['R'], ang['J'], ang['H']), '']
+    tanu = [s for s in bdb if '/TANU_meres/' in s.tabla]
+    L += ['Ebből a KI22.9 kéttanús lista (`TANU_meres/`, a D56 szerint beírható sorok) hiányzó sora: %d (igehely %d, '
+          'szórend %d; nincs bevíve %d, részben %d, nem mérhető %d). A többi korábbi ítéletekből jön (két kéz, '
+          'horgony-tanú, közvetett kéttanú); ezek közül a KI23.5 hatóköre a kapitány döntése (9. szakasz).'
+          % (len(tanu), sum(1 for s in tanu if s.lanc == 'bdb_igehely'), sum(1 for s in tanu if s.lanc == 'bdb_szorend'),
+             sum(1 for s in tanu if s.alfaj == 'nincs_bevive'), sum(1 for s in tanu if s.alfaj == 'reszben'),
+             sum(1 for s in tanu if s.alfaj == 'nem_merheto')), '',
           '## 7. Táblánként', '', 'Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.tsv`.', '']
     cs = collections.OrderedDict((j['fajl'], []) for j in elsz)
     for s in sorok:

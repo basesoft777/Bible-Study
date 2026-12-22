@@ -66,10 +66,12 @@ def szintetikus():
            [['strong', 'ma', 'helyes', 'itelet']] +
            [['H1', 'Gen 1:1', 'Gen 1:2', 'jo'], ['H2', 'Gen 2:1', 'Gen 2:2', 'jo'], ['H3', 'Gen 3:1', 'Gen 3:2', 'jo'],
             ['H4', 'Gen 4:1', 'Gen 4:2', 'jo'], ['H5', 'Gen 5:1', 'Gen 5:2', 'rossz'], ['H6', 'Gen 6:1', 'Gen 6:2', 'valoszinu'],
-            ['H7', 'Gen 7:1', 'Gen 7:2', 'valoszinu'], ['H8', 'Gen 8:1', 'Gen 8:2', 'jo'], ['H9', 'Gen 9:1', 'Gen 9:2', 'jo']])
+            ['H7', 'Gen 7:1', 'Gen 7:2', 'valoszinu'], ['H8', 'Gen 8:1', 'Gen 8:2', 'jo'], ['H9', 'Gen 9:1', 'Gen 9:2', 'jo'],
+            ['H10', 'Gen 10:1', 'Gen 10:2', 'jo']])
         ir(os.path.join(d, 'naplok', 'KULSO_b_itelet.tsv'),
            [['strong', 'ma', 'helyes', 'itelet']] +
-           [['H8', 'Gen 8:1', 'Gen 8:3', 'jo'], ['H9', 'Gen 9:1', 'Gen 9:2', 'vitas']])
+           [['H8', 'Gen 8:1', 'Gen 8:3', 'jo'], ['H9', 'Gen 9:1', 'Gen 9:2', 'vitas'],
+            ['H10', 'Gen 10:1', 'Gen 10:2', 'rossz']])
         ir(os.path.join(d, 'naplok', 'x_kerdes.md'), [['# kérdés']])
         ir(os.path.join(d, 'naplok', 'x_dontes.md'), [['| a |'], ['|---|'], ['| b |']])
         prof_ut = os.path.join(d, 'profilok.tsv')
@@ -103,7 +105,8 @@ def szintetikus():
                 ('a', 'H0005'): ('kimaradt', 'nem_hiba'), ('a', 'H0006'): ('bevitt', ''),
                 ('a', 'H0007'): ('kimaradt', 'nem_igazolt'), ('a', 'H0008'): ('kimaradt', 'felulirta'),
                 ('a', 'H0009'): ('kimaradt', 'ellentmondas'), ('b', 'H0008'): ('bevitt', ''),
-                ('b', 'H0009'): ('kimaradt', 'ellentmondas')}
+                ('b', 'H0009'): ('kimaradt', 'ellentmondas'), ('a', 'H0010'): ('kimaradt', 'ellentmondas'),
+                ('b', 'H0010'): ('kimaradt', 'nem_hiba')}
         for k, v in vart.items():
             all_(kap.get(k) == v, 'szintetikus: %s: %s, várt %s' % (k, kap.get(k), v))
         # H és „-” soha nem jó
