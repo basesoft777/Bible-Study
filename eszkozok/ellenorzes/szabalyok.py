@@ -1568,26 +1568,70 @@ def e26_helyorzo_definiciok(ref):
     return ki
 
 
+# A helyorzo-keresesek kozos forrasa: refenkent (feloldott commit) egyetlen `git grep` (2026-12-22).
+_E26_HELYORZO_ALAK = re.compile(r'(?:DT|N|D)-F\d+[a-z]*')
+_E26_SZO = re.compile(r'[A-Za-z0-9-]+')                     # a helyorzo-hatar: ennek teljes (maximalis) futama
+_E26_GREP_REKORD = re.compile(r'([^\0]*)\0(\d+)\0([^\n]*)\n?')  # `git grep -z`: ref:fajl NUL sor NUL szoveg
+_E26_HASZNALAT_GYORSTAR = {}                                 # (ROOT, commit) -> {helyorzo: [(fajl, sorszam)]}
+
+
+def _e26_grep_sorok(ref, kapcsolok):
+    """A ref .md/.tsv fajljain futo `git grep -z` talalatai: [(fajl, sorszam, szoveg)]; ures lista, ha nincs
+    talalat; None, ha a kereses elbukott (ezt a hivo nem tarolja). A `-z` NUL-lal valasztja el a fajlnevet, igy
+    a nevben allo `:<szam>:` nem csuszik a szovegbe."""
+    try:
+        ki = subprocess.check_output(
+            ['git', 'grep', '-z', '-n', '-I'] + kapcsolok + [ref, '--', '*.md', '*.tsv'],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+    except subprocess.CalledProcessError as hiba:
+        return [] if hiba.returncode == 1 else None
+    except OSError:
+        return None
+    return [(m.group(1)[len(ref) + 1:], int(m.group(2)), m.group(3)) for m in _E26_GREP_REKORD.finditer(ki)]
+
+
+def _e26_grep_talalatok(rekord):
+    """Egy `git grep` talalat -> [(fajl, sorszam)] a kizart fajlok, mappak es a kihagy-jeloles nelkul."""
+    fajl, szam, szoveg = rekord
+    szoveg = (szoveg.splitlines() or [''])[0]        # a kihagy-jeloles a sor elso (pl. U+2028 elotti) szakaszaban szamit
+    if (fajl in _E26_KIZART_FAJL or _E26_KIHAGY in szoveg
+            or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
+        return []
+    return [(fajl, szam)]
+
+
+def _e26_hasznalat_index(commit):
+    """{helyorzo: [(fajl, sorszam)]} a commit minden helyorzos sorabol, egy keresessel; None, ha elbukott."""
+    kulcs = (ROOT, commit)
+    if kulcs not in _E26_HASZNALAT_GYORSTAR:
+        sorok = _e26_grep_sorok(commit, ['-F', '-e', 'DT-F', '-e', 'N-F', '-e', 'D-F'])
+        if sorok is None:
+            return None
+        index = {}
+        for rekord in sorok:
+            nevek = {n for n in _E26_SZO.findall(rekord[2]) if _E26_HELYORZO_ALAK.fullmatch(n)}
+            if nevek:
+                talalat = _e26_grep_talalatok(rekord)
+                for nev in nevek:
+                    index.setdefault(nev, []).extend(talalat)
+        _E26_HASZNALAT_GYORSTAR[kulcs] = index
+    return _E26_HASZNALAT_GYORSTAR[kulcs]
+
+
 def e26_helyorzo_hasznalat(ref, helyorzo):
     """A ref fa .md/.tsv fajljaiban hol all a helyorzo (barmilyen alakban; a KIZART fajlok, a kihagy-jeloles
     sorok es a generalt/nyers mappak nelkul): [(fajl, sorszam)]. Ez az, amit a szamkiosztas atirna."""
     try:
-        ki = subprocess.check_output(
-            ['git', 'grep', '-n', '-I', '-E', r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo),
-             ref, '--', '*.md', '*.tsv'], cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+        commit = subprocess.check_output(
+            ['git', 'rev-parse', '--verify', '-q', '%s^{commit}' % ref],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('ascii').strip()
     except (subprocess.CalledProcessError, OSError):
         return []
-    talalat = []
-    for sor in ki.splitlines():
-        m = re.match(r'^[^:]*:(.+?):(\d+):(.*)$', sor)      # ref:fajl:sor:szoveg
-        if not m:
-            continue
-        fajl, szam, szoveg = m.group(1), int(m.group(2)), m.group(3)
-        if (fajl in _E26_KIZART_FAJL or _E26_KIHAGY in szoveg
-                or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
-            continue
-        talalat.append((fajl, szam))
-    return talalat
+    if not _E26_HELYORZO_ALAK.fullmatch(helyorzo):       # mas alaku keresoszo: sajat kereses, tarolas nelkul
+        minta = r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo)
+        return [t for r in _e26_grep_sorok(commit, ['-E', '-e', minta]) or [] for t in _e26_grep_talalatok(r)]
+    index = _e26_hasznalat_index(commit)
+    return list(index.get(helyorzo, ())) if index else []
 
 
 def e26_helyorzo_fajlok(ref):
@@ -4806,6 +4850,8 @@ SZABALY_LEIRAS['E48'] = ('a diffben érintett átadó (`naplok/*atado*`, kis- é
 # és az nincs okhoz kötve (`adat/javitosor_ok.tsv`), vagy az oka (`adat/hibaokok.tsv`) számláló, `utana` vagy
 # proveniencia nélkül áll, vagy `egyedi`, de a számláló több előfordulást mért, mint ahány sor hozzá kötött.
 # Hatály: a kapu merge-e utáni új sorok (a base-ben álló kulcs nem új); a számlálót a kapu nem futtatja.
+# KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”): a számláló hatóköre, a befagyasztott leltár, a kivételtáblák, a meglévő
+# sor módosítása és a jelentés első sora is (`folt_kapu.vizsgalat`); a JELZÉS-eket csak a CLI írja ki.
 
 def _folt_kapu_modul():
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -4821,7 +4867,11 @@ def e49_folt_kapu(base_ref, head_ref, esemeny='', root=None):
     if not base_ref or not head_ref or esemeny == 'push':
         return []
     FK = _folt_kapu_modul()
-    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in FK.ellenoriz(base_ref, head_ref, root)]
+    try:
+        hibak = FK.ellenoriz(base_ref, head_ref, root)
+    except FK.GitHiba as e:
+        return [Talalat('E49', SZINT['E49'], 'eszkozok/folt_kapu.py', 0, 'a kapu nem mérhet: %s' % e)]
+    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in hibak]
 
 
 # ---------------------------------------------------------------------------
@@ -4864,7 +4914,12 @@ FAJLSZINTU_SZABALYOK.add('E49')
 SZABALY_LEIRAS['E49'] = ('folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve '
                          '(`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel '
                          'és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: '
-                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294)')
+                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294). '
+                         'KI16-K: a `kesz`/`egyedi` ok számlálója `teljes` hatókörű; a meglévő sor javító mezőjének módosítása is '
+                         'kötésköteles; a `kesz` ok maradéka 0; a leltár befagyasztva: új `*_javitas*` / `*_kezi*` tábla, új kódbeli '
+                         'javítószótár és a `forras_javit.py` KEZI-listáinak új sora HIBA; a két kivételtábla új sora csak igazolt '
+                         '`forras-egyedi`, `teljes` hatókörű okhoz (a régi besorolatlan sor JELZÉS); a hibajavító diff jelentésének első '
+                         'sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel')
 SZINT['E50'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E50')
 SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, '
@@ -4910,7 +4965,7 @@ SZINT['E51'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E51')
 SZABALY_LEIRAS['E51'] = ('számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés '
                          '(`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a '
-                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert '
+                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok `teljes` hatókörű 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott; `lap` / `lista` hatókörnél JELZÉS), a kész ok >0 vagy ismert '
                          'helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a '
                          'hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54)')
 
@@ -5295,8 +5350,9 @@ SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a dif
                          'újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; '
                          'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
                          'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
-                         'szerkesztői idézete nincs; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
-                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106)')
+                         'szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
+                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 '
+                         'nem `teljes` hatókörű a számláló')
 
 
 if __name__ == '__main__':

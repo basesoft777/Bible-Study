@@ -664,6 +664,12 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 
 **Kívül hagyva (nem F241-tagú, nem 12-13/14-i):** N288–N295 (2026-12-09/10, TEREMT-002 görög rész, N289 kiadott lapok olvasói átolvasása, N290 előrenéző folyamat, N291 Károli-háló blokklista, N292 doku-PR szkript, N293–N295 BDB/Thayer maradékok) és a függő hook-javaslat (`set_session_model`, 2026-12-10). Ha a szerkesztő „semmi nem maradhat ki” alatt ezeket is érti, külön kört kérnek; a besorolásuk nem ennek az összevetésnek a része.
 
+### Régi foltok gyökérjavítása (KU-tétel, F241 KI16-K, 2026-12-22; a szerkesztő: „Igen, add át”)
+A kapu (E49) az új foltot kizárja, a régiek gyökérjavítása kiadás utáni:
+- **BDB-ZAROJEL** (519 besorolatlan kivétel, az ok `nyitott`): második BDB-digitalizálással való összevetés;
+- **versmegfeleltetés** a BDB-KONYVFELOLDAS-hoz (201 találat, 198 kivételsor) és a `KEZI_HIVATKOZAS`-hoz;
+- a maradék **KEZI-sorok**, amelyeket a BDB-beolvasztás nem old meg.
+
 ### Karbantartási megjegyzések (nem tételek)
 - A `NYITOTT_FELADATOK.md` N301 és N297 szövege elavult (C14, C15); az N300 helyi állapota nem mérve (y).
 - A `F241_IRANYITAS.md` „Nyitott kérdések” táblájában a K49, K54, K55, K57 még `var`; a K49 (DT1148), K54 (kész), K55 (DT1184) lezárható, a K57 folyamatban.

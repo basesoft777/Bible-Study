@@ -1,0 +1,456 @@
+# F241 KI22.9 — a terv 202 soros szórend-halmaza és a kéttanús lista összevetése.
+# terv módszere: igazol=202, a mai rendet=34, nem dönt=3206; kéttanús beírható=293; közös=42, kiesett=160, új=251
+halmaz	ok	strong	sorszam	bdb_id	szo_sorszam	elofordulas	mai_alak	proveniencia
+kiesett	a Macula a mai rendet igazolja	H6555	6	BDB6806		1	י ׳בֵּית	scope=H6555 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0001	5	BDB17		1	אָבִי בֵּית	scope=H0001 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0060	2	BDB51		1	טוֺב יוֺם	scope=H0060 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0068	4	BDB58		1	יְקָרוֺת אֲבָנִים	scope=H0068 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0205	4	BDB223		1	אֵל בֵּית	scope=H0205 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0310	6	BDB336		1	אַחַר עַד	scope=H0310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0312	2	BDB335		1	אַחֵר אֵל	scope=H0312 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0369	10	BDB385		1	עוֺד אֵין	scope=H0369 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0398	4	BDB398		1	לֶחֶם אָכַל	scope=H0398 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0410	7	BDB428		1	ברית אל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0559	7	BDB557		1	ל יִקָּרֵא	scope=H0559 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0637	5	BDB650		1	כִּי אַף	scope=H0637 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0637	8	BDB650		1	כִּי אַף	scope=H0637 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0834	51	BDB3871		1	כן על	scope=H0834 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H0885	2	BDB882		1	יעקן בני	scope=H0885 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1144	3	BDB1176		1	יהודה בני	scope=H1144 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1419	9	BDB1498		1	יהוה יום	scope=H1419 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1540	4	BDB1636		1	לְ גָּלוּי	scope=H1540 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1576	4			1	לְ גְּמוּל	scope=H1576 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1697	34	BDB1816		1	דבר כל	scope=H1697 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1745	2	BDB1881		1	דּוּמָה מַשָּׂא	scope=H1745 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1814	4	BDB1958		1	רָ֑ע לֵב	scope=H1814 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1854	6	BDB1993		1	רַבִּים עַמִּים	scope=H1854 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1931	18	BDB2087		1	הוּא בֹרֵחַ כִּי	scope=H1931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1961	5	BDB2145		1	הָיָה כֵּן	scope=H1961 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1968	2	BDB545		1	ידוּתוּן בְּנֵי	scope=H1968 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1969	8	BDB2152		1	ה ׳רְבִיעִת	scope=H1969 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1992	5	BDB2188		1	יֵָֽלְכוּ הֵם	scope=H1992 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H1992	21	BDB2188		1	הֵם מָה	scope=H1992 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2005	9	BDB9477		1	לָ֔א הֵן	scope=H2005 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2008	4	BDB2206		1	הֵנָּה עַד	scope=H2008 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2009	3	BDB2205		1	הוּא הִנֵּה	scope=H2009 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2022	5	BDB2240		1	אָלֿ עָלָה	scope=H2022 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2416	11	BDB2717		1	וּ אַחַי	scope=H2416 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2428	9	BDB2622		1	יָם הֲמוֺן	scope=H2428 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2583	8	BDB2914		1	לְ סביב	scope=H2583 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2803	6	BDB3205		1	יִשָּׂא לֹא	scope=H2803 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H2946	4	BDB3362		1	ארץ יָסְדָה	scope=H2946 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3027	6	BDB3437		1	יַד מִלֵּא	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3045	13	BDB3454		1	ידע לֹא	scope=H3045 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3045	19	BDB3454		1	חָכָם בֵּן	scope=H3045 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3068	20	BDB2100		1	יהוה אָנֹכִי	scope=H3068 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3117	20	BDB3494		1	רַבִּים יָמִים	scope=H3117 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3117	25	BDB3494		1	רַבִּים יָמִים	scope=H3117 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3117	49	BDB3494		1	טוֺב יוֺם	scope=H3117 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3220	15	BDB3567		1	יָם גְּבוּל	scope=H3220 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3286	3	BDB3631		1	כֹּחַ אֵין	scope=H3286 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3332	13	BDB3671		1	תִירָא לֹא	scope=H3332 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3368	4	BDB3699		1	יְקָרוֺת אֲבָנִים	scope=H3368 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3381	12	BDB3717		1	תַּחְתִיּוֺת אֶרֶץ	scope=H3381 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3605	12	BDB4037		1	כֹּל אֵין	scope=H3605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3651	10	BDB4076		1	כֵּן אִם	scope=H3651 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3808	10	BDB4266		1	מְעַט לֹא	scope=H3808 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3810	3	BDB4327		1	דְבָר לֹא	scope=H3810 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3810	7	BDB4350		1	דְבָר לֹא	scope=H3810 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3818	2	BDB4268		1	עַמִּי לֹא	scope=H3818 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3824	6	BDB4294		1	לבב עם	scope=H3824 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H3884	6	BDB4346		1	עַתָּה כִּי	scope=H3884 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H4196	20	BDB2280		1	עַל עָמַד	scope=H4196 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5036	2	BDB4951		1	עָם לֹא	scope=H5036 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5186	10	BDB5153		1	׳ל נֹטֶה	scope=H5186 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5439	10	BDB5477		1	לְ ׳סָבִיב	scope=H5439 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5612	8	BDB5693		1	י ׳סֵפֶר	scope=H5612 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5643	5	BDB5724		1	אָ֑רֶץ תַּחְתִּיּוֺת	scope=H5643 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5750	7	BDB5855		1	מָה עַד	scope=H5750 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5920	17	BDB6085		1	יָגוֺן עֲלֵי	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5920	21	BDB6085		1	עַל חָטָא	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5920	39	BDB6085		1	נקי דם	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5920	45	BDB6085		1	הר על	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5927	8	BDB6068		1	יהוה בית	scope=H5927 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5927	49	BDB6068		1	ספר על	scope=H5927 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5971	4	BDB6144		1	אֶחָד עַם	scope=H5971 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H5971	11	BDB6144		1	עוֺלָם עַם	scope=H5971 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6005	2	BDB6146		1	אֵל עִמָּנוּ	scope=H6005 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6041	6	BDB6213		1	עני עם	scope=H6041 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6186	7	BDB6381		1	מ ׳עֱרוּךְ	scope=H6186 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6588	9	BDB6850		1	על עבר	scope=H6588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6619	2	BDB6884		1	מִסְכְּנוֺת עָרֵי	scope=H6619 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H6817	6	BDB7162		1	דְּבַר עַלֿ	scope=H6817 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7114	4	BDB7544		1	י ׳יַד	scope=H7114 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7227	5	BDB7691		1	רֵבִּים יָמִים	scope=H7227 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7344	2	BDB7851		1	עִיר רְחֹבֹת	scope=H7344 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7538	2	BDB8094		1	יְהוּדָה בֵּית	scope=H7538 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7725	21	BDB8502		1	עָל לֹא	scope=H7725 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7919	8	BDB8239		1	חָכָם לֵב	scope=H7919 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H7931	10	BDB8675		1	פני על	scope=H7931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H8056	3	BDB8258		1	לֵב טוֺב	scope=H8056 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H8056	4	BDB8258		1	ב תֹּקֵעַ	scope=H8056 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a Macula szóhatáros próbája nem dönt	H8179	15	BDB8929		1	אֱלֹהִים בֵּית	scope=H8179 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H1961	30	BDB2145		1	אלהים ׳י,	scope=H1961 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H2191	3	BDB2425		1	קַו צַו,	scope=H2191 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H3015	2	BDB3418		1	רָעָה עֹצֶר,	scope=H3015 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H5092	2	BDB5012		1	תַּמְרוּרִים בְּכִי,	scope=H5092 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H6679	2	BDB6964		1	צִיד צוּד,	scope=H6679 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H7411	3	BDB7943		1	קַשָּׁת רבה,	scope=H7411 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futam egyik rendben sem áll a Sefaria-futamokban (prefixum, rövidítés vagy írásjelhatár)	H7901	7	BDB8655		1	נָפַל כָּרַע,	scope=H7901 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H0376	2	BDB389		1	מִלְחָמָה אִישׁ	scope=H0376 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H0713	4	BDB721		1	שָׁנִי תּוֺלַעַת	scope=H0713 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H0750	2	BDB757		1	חֵמָה אִישׁ	scope=H0750 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H0784	6	BDB793		1	זָרָה אֵשׁ	scope=H0784 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H0910	2	BDB914		1	יֵשֵׁב בָּדָד	scope=H0910 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1121	14	BDB1160		1	יִשְׂרָאֵל בְּנֵי	scope=H1121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1121	19	BDB1160		1	רֶשֶׁף בְּנֵי	scope=H1121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1197	6	BDB1237		1	להבה אשׁ,	scope=H1197 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1197	6	BDB1237		1	אלהים אשׁ	scope=H1197 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1647	3	BDB1770		1	מְנַשֶּׁה בֶּןֿ ᵑ0	scope=H1647 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1669	3	BDB1790		1	עֲיֵפָ֑ה נֶפֶשׁ	scope=H1669 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1818	13	BDB1960		1	לְ יֵחָשֵׁב	scope=H1818 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H1995	3	BDB2190		1	שְׁאוֺן קוֺל	scope=H1995 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H2385	2	BDB2679		1	גֶּשֶׁם מְטַרֿ	scope=H2385 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H2389	8	BDB2681		1	פָנִים קְשֵׁי	scope=H2389 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H2672	7	BDB3027		1	אשׁ להבות	scope=H2672 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H2850	7	BDB3242		1	חָדְשִׁי תחתים ᵑ0	scope=H2850 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H2991	2	BDB3405		1	ᵐ5 רִמּוֺן, גַּתּ ᵑ0	scope=H2991 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3068	6	BDB2100		1	שַׁדַּי אֵל	scope=H3068 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3423	15	BDB3759		1	בְּ ישׁב	scope=H3423 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3426	8	BDB3773		1	לְ אִשׁ	scope=H3426 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3437	6	BDB8508		1	יָשׁוּב שַׁאָר	scope=H3437 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3541	6	BDB3924		1	כֹּה שִׂים	scope=H3541 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3615	7	BDB4019		1	ᵐ5 הִיא, כָּלָה ᵑ0	scope=H3615 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3719	3	BDB4146		1	לְ שִׁלְּחָה (	scope=H3719 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3808	13	BDB4266		1	נִשְׂבָּ֑ע לֹא	scope=H3808 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3820	11	BDB4295		1	לב שׁת	scope=H3820 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H3867	7	BDB4352		1	מַלְוֶה אִישׁ	scope=H3867 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4060	4	BDB4512		1	מִדָּה אִישׁ	scope=H4060 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4758	5	BDB7668		1	מִדָּה אִישׁ	scope=H4758 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4820	2	BDB7946		1	שָׁ֑קֶר לְשׁוֺן	scope=H4820 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4886	5	BDB4861		1	ישׂראל על	scope=H4886 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4941	15	BDB8959		1	כִּי אִישׁ	scope=H4941 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H4941	19	BDB8959		1	משׁפט מה	scope=H4941 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H5140	4	BDB5097		1	מים באר גנים, מעין	scope=H5140 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H5315	21	BDB5310		1	נֶפֶשׁ בַּעַל	scope=H5315 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H5437	7	BDB5475		1	סביב יחד ᵑ0	scope=H5437 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H5650	7	BDB5735		1	יִשְׂרָאֵל ׳׃י	scope=H5650 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6086	13	BDB6281		1	הוּא עִץ הֲבָלִים ᵑ0	scope=H6086 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6177	6	BDB6420		1	עֲרֹעֵר עָרֵי ᵑ0	scope=H6177 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6215	2	BDB6437		1	עֵשָׂו בְּנֵי	scope=H6215 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6485	25	BDB6734		1	שָׁם אֲשֶׁר	scope=H6485 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6817	10	BDB7162		1	שָׁאוּל אַחֲרֵי	scope=H6817 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H6965	47	BDB7361		1	תַּחַת שָׁם,	scope=H6965 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7004	4	BDB7406		1	זרה אשׁ	scope=H7004 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7121	6	BDB7550		1	׳י (אֶלׅ	scope=H7121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7121	43	BDB7550		1	חָדָשׁ שֵׁם	scope=H7121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7126	26	BDB7558		1	זָרָה אֵשׁ	scope=H7126 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7218	13	BDB7678		1	(םׅ אֲבוֺתָ	scope=H7218 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7230	3	BDB7694		1	שָׁנִים רֹב	scope=H7230 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7307	39	BDB7797		1	נִשְׁבָּר לֵב	scope=H7307 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7621	4	BDB8434		1	י ׳שְׁבֻעַת	scope=H7621 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7621	4	BDB8434		1	י ׳שְׁבֻעַת ᵐ5	scope=H7621 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7651	12	BDB8424		1	מֵאוֺת שְׁבַע	scope=H7651 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7656	2	BDB8425		1	שֶׁבַע בְּאֵר	scope=H7656 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7760	12	BDB8185		1	לֵב שִׂים	scope=H7760 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7797	3	BDB8192		1	ᵐ5 וְ שָׂשׂ	scope=H7797 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7847	3	BDB8203		1	אִישׁ תַּחַת	scope=H7847 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7879	3	BDB8218		1	נפשׁ מר	scope=H7879 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H7992	3	BDB8764		1	שְׁלִישִׁי יוֺם	scope=H7992 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	a futamon belül írásjel áll	H8217	6	BDB8968		1	רוּחַ שְׁפַל	scope=H8217 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	az igazoló verset a szócikk nem idézi	H7458	3	BDB7988		1	עַל חזק	scope=H7458 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	kihagyásjeles sor	H1992	18	BDB2188		1	הֵם ֗֗֗ אֵלֶּה	scope=H1992 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kiesett	kihagyásjeles sor	H5920	39	BDB6085		1	֗֗֗ על הוֺי	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H0227	8	BDB254		1	אָז כִּי	scope=H0227 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H0387	2	BDB3848		1	זֶרַח בְּנֵי	scope=H0387 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H1018	2	BDB1050		1	הָאֵ֫צֶל בֵּית	scope=H1018 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H1697	5	BDB1816		1	מָר דָּבָר	scope=H1697 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H1931	14	BDB2087		1	פְרָת הוּא	scope=H1931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2022	20	BDB2240		1	יהודה הָרֵי	scope=H2022 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2114	8	BDB2326		1	זָר אֵל	scope=H2114 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2450	5	BDB2735		1	לב חכמי	scope=H2450 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2470	6	BDB2760		1	חָלוּ֫ לֹא	scope=H2470 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2706	12	BDB3072		1	חק עלי	scope=H2706 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H2891	10	BDB3299		1	חטאת מֵי	scope=H2891 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3063	11	BDB3477		1	יהודה הר	scope=H3063 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3068	6	BDB2100		1	עולם אל	scope=H3068 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3119	4	BDB3495		1	יוֺמָם צָרֵי	scope=H3119 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3521	3	BDB3891		1	כָּבוּל אֶרֶץ	scope=H3521 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3541	4	BDB3924		1	יאֹמַר כֹּה אִם	scope=H3541 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3548	13	BDB3931		1	לֵוִי בְּנֵי	scope=H3548 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3586	2	BDB3994		1	מְרִי עַם	scope=H3586 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3588	7	BDB3995		1	דִּבַּרְתָּ לוּלֵא	scope=H3588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3605	12	BDB4037		1	כֹל עיני	scope=H3605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3644	6	BDB3872		1	עת כמו	scope=H3644 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3824	9	BDB4294		1	לֵבָב חֲכַם	scope=H3824 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H3850	2	BDB4326		1	לֹד בְּנֵי	scope=H3850 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4100	19	BDB4522		1	אדיר מה	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4136	8	BDB4546		1	יָפוֺ מוּל	scope=H4136 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4191	6	BDB4561		1	מֵת כֶּלֶב	scope=H4191 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4310	8	BDB4615		1	יִתֵּן מִי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4392	2	BDB4649		1	מָלֵא מֵי	scope=H4392 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H4805	2	BDB4807		1	מרי עם	scope=H4805 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5146	2	BDB5052		1	נֹחַ מֵי	scope=H5146 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5704	14	BDB5808		1	רָ֑גַע עֲדֵי	scope=H5704 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5920	3	BDB6085		1	עָ֔ל הֻ֣קַּם	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5920	5	BDB6085		1	רבה ארץ על	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5920	6	BDB6085		1	עַל הָיָה	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5920	22	BDB6085		1	עַל מָלֵא	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H5920	25	BDB6085		1	על היה	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H6440	62	BDB6680		1	קֳדָם מִן	scope=H6440 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H6931	3	BDB7312		1	עוֺלָם יְמֵי	scope=H6931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H7093	3	BDB7541		1	קֵץ עֵת	scope=H7093 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H7200	17	BDB7656		1	רֹאִי עֵין	scope=H7200 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H7281	4	BDB7756		1	רָ֑גַע עֲדֵי	scope=H7281 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+kozos	-	H8056	3	BDB8258		1	לֵב טוֺבֵי	scope=H8056 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben csak a mai rendet találta	H1568	9	BDB1670		1	׳הַגּ כָּל־עָרֵי	scope=H1568 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben csak a mai rendet találta	H1870	3	BDB2010		1	אֶת־הַמִּדְבָּר ׳ד	scope=H1870 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben csak a mai rendet találta	H2233	19	BDB2464		1	יעקב ׳ז בית	scope=H2233 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben csak a mai rendet találta	H4174	3	BDB3719		1	בֵּית־חוֺרֹן ׳בְּמ	scope=H4174 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben csak a mai rendet találta	H7218	13	BDB7678		1	הָעַדָה ׳ר אֲבוֺת	scope=H7218 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0254	3	BDB326		1	מְבֹעָ֑רֶת ׳הַא לְפָנָיו	scope=H0254 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0310	6	BDB336		1	הַדְּבָרִים אַחַר הָאֵלֶּה	scope=H0310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0369	15	BDB385		1	לוֺ אִם־אֵין	scope=H0369 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0705	4	BDB7720		1	׳וְא לַיְלָה ׳א יוֺם	scope=H0705 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0802	6	BDB612		1	רְעוּתָהּ ׳א מֵאֵת	scope=H0802 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0806	2	BDB8608		1	תְקוֺעַ ׳א אֲבִי	scope=H0806 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H0953	6	BDB885		1	׳בּ מַיִם אֵין	scope=H0953 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1035	2	BDB1069		1	יְהוּדָה ׳בּ לֶ֫חֶם	scope=H1035 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1568	7	BDB1670		1	׳הַגּ יַבֹּק וְעַד חֲצִי	scope=H1568 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1697	21	BDB1816		1	׳ד על גד	scope=H1697 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1768	5	BDB9440		2	לָא דִּי	scope=H1768 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1768	13	BDB9440		1	לָא דִּי	scope=H1768 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1768	18	BDB9440		1	דִּי עַד	scope=H1768 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1931	14	BDB2087		1	הוּא וְיוֺסֵף הַשַּׁלִּיט	scope=H1931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1932	3	BDB9471		1	הוּא אַנְתָּה	scope=H1932 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1961	5	BDB2145		1	מַגֵּפָה בָּעָם הָֽיְתָה גְדוֺלָה	scope=H1961 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1961	11	BDB2145		1	׳י צְבָאוֺת מֵאֵת גָּדוֺל קֶצֶף וַיְהִי	scope=H1961 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1961	25	BDB2145		1	עָלָיךָ וְהָיָה דָּמִים	scope=H1961 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1979	6	BDB2165		1	׳ה בֵּיתָהּ צוֺפִיָּה	scope=H1979 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	21	BDB2162		1	הָלוֺךְ דָּוִד וַיֵּלֶךְ וְגָדוֺל	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	31	BDB2162		1	הָאָדָם הֹלֵךְ עוֺלָמוֺ אֶל־בֵּית	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	34	BDB2162		1	בַּתֹּם הוֺלֵךְ בֶּטַח יֵלֶךְ	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	36	BDB2162		1	בְּלאֹ וַיֵּלֶךְ חֶמְדָּה	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	53	BDB2162		1	בְּתוֺךְ־אֲרָיוֺת ׳וַיִתְה	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H1980	55	BDB2162		1	צַדִּיק ׳מִתְה בְּתֻמּוֺ	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2194	5	BDB2417		1	רָזוֺן אֵיפַת זְעוּמָה	scope=H2194 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2233	7	BDB2464		1	׳ז לַֹזּרֵעַ נָתַן	scope=H2233 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2470	16	BDB2760		1	הֶחֱלִי ׳וי דַּכְּאוֺ חָפֵץ	scope=H2470 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2554	4	BDB2872		1	בִּסְרוֺ ׳יַח כַּגֶּפֶן	scope=H2554 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2617	20	BDB2965		1	היום ׳ח כּל אל	scope=H2617 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2719	14	BDB3095		1	הַגַּלָּבִים ׳ח תַּעַר חַדָּה	scope=H2719 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2821	5	BDB3218		1	תָּֽאֳרָם ׳ח מִשְּׁחוֺר	scope=H2821 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H2850	4	BDB3242		1	׳הַח בֶּן־צֹחַר עֶפְרֹן	scope=H2850 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3027	8	BDB3437		1	׳י הֲיַד תִּקְצָ֑ר	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3027	8	BDB3437		1	בְּיָָֽדְךָ וּגְבוּרָה כֹּחַ	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3027	9	BDB3437		1	יָדָיִם בָהֶם הָיָה לֹא לָנוּס	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3027	15	BDB3437		1	תִּהְיֶה וְיָד לַמַּחֲנֶה מִחוּץ לְךָ	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3027	33	BDB3437		1	דֶּרֶךְ עַל־יַד הַשַּׁעַר	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3117	3	BDB3494		1	׳הַיּ גָּדוֺל עוֺד	scope=H3117 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3302	6	BDB3647		1	מִבְּנֵי יָפְיָפִיתָ אָדָם	scope=H3302 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3318	44	BDB3658		1	יָקָר תּוֺצִיא אִם מִזּוֺלֵל	scope=H3318 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3381	15	BDB3717		1	׳י בֶּעָנָן וַיֵּרֶד	scope=H3381 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3559	8	BDB3944		1	הָאֱלֹהִים ׳נ מֵעִם הַדָּבָר	scope=H3559 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3559	33	BDB3944		1	כּוֺנָ֑נוּ מִצְעֲדֵי־גֶבֶר ׳מי	scope=H3559 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3563	2	BDB3956		1	הַחֵמָה ׳כ הַיַּיִן	scope=H3563 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3627	10	BDB4028		1	אֱלֹהִים ׳כ בֵית	scope=H3627 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3651	8	BDB4076		1	בא לא אלמגים עצי כן	scope=H3651 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3651	10	BDB4076		1	כן כי החנֻטים ימי ימלאו	scope=H3651 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3721	4	BDB4150		1	לֵאלֹהֵי אִכַּף מָרוֺם	scope=H3721 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3863	11	BDB4345		1	יהי לו כדברך	scope=H3863 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3885	9	BDB4374		1	בָּעֶרֶב בֶּ֑כִי יָלִין	scope=H3885 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3895	3	BDB4385		1	עֹל כִּמְרִימֵי עַלּ־לְחֵיהֶם	scope=H3895 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3898	3	BDB4391		1	אֶת־יְרִיבַי רִיבָה	scope=H3898 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3918	2	BDB4415		1	בַּבְּהֵמָה ׳ל גִּבֹּור	scope=H3918 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3947	6	BDB4450		1	׳ל הַמִּזְבֵּחַ מֵעַל בְּמֶלְקָחַיִם	scope=H3947 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3947	20	BDB4450		1	לְקֻחִים הַצֵּל לַמָּוֶת	scope=H3947 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3966	5	BDB4483		1	בְצָרוֺת עֶזְרָה מְאֹד נִמְצָא	scope=H3966 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3967	4	BDB4484		1	כֶסֶף כְּלֵי לְכִּכָּרִים מֵאָה	scope=H3967 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H3988	10	BDB4496		1	יִמָּֽאֲסוּ מַיִם כְּמוֺ	scope=H3988 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4100	18	BDB4522		1	מַה־יָּבִין וְאָדָם דַּרְכּוֺ	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4100	18	BDB4522		1	תִּצְעַק מַה אֵלַי	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4100	27	BDB4522		1	למה מצרים יאמרו	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4136	9	BDB4546		1	וַיִּסֹב אַחֵר אֶל־מוּל מֵאֶצְלוֺ	scope=H4136 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4136	11	BDB4546		1	להם ובאת בכאים ממול	scope=H4136 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4191	5	BDB4561		1	עִמָּכֶם חָכְמָה תָּמוּת	scope=H4191 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	2	BDB4615		1	יקום מי יעקב	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	8	BDB4615		1	אנכי מי חיי ומי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	8	BDB4615		1	וּכְלָבִיא יְקִימֶנּוּ מִי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	8	BDB4615		1	לפני יעמד מי קֹרָתוֺ	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	9	BDB4615		1	בָחוּר וּמִי אֶפְקֹד אֵלָיהָ	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4310	9	BDB4615		1	זהב למי התפרקו	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4421	2	BDB4394		1	הַמִּלְחָמָה וַתְּהִי אֲרֻכָּה	scope=H4421 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4427	7	BDB4692		1	וַיִּמָּלֵךָ עָלַי לִבִּי	scope=H4427 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4445	3	BDB4688		1	בְּנֵי־עַמּוֺן ׳מ תּוֺעֲבַת	scope=H4445 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4452	3	BDB4701		1	לְחִכִּי מַה־נִּמְלְצוּ אִמְרָתֶ֑ךָ	scope=H4452 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4478	2			1	עֲלֵיהֶם וַיַּמְטֵר לֶאֱכֹל מָן	scope=H4478 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4537	4	BDB4736		1	עִוְעִים רוּחַ ׳מ בְּקִרְבָּהּ	scope=H4537 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4605	17	BDB6080		1	׳מ תְּכַלֶּנָּה אֶל־אַמָּה	scope=H4605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4644	2	BDB4773		1	צָרֵי וְנֹף יוֺמָם	scope=H4644 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4672	28	BDB4775		1	דָּבָר נִמְצָא־בוֺ טוֺב	scope=H4672 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4745	4	BDB7572		1	אֶת־כֻּלָּם יִקְרֶה אֶחָד ׳מ	scope=H4745 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4970	4	BDB4897		1	אַעְתִּיר לְךָ לְמָתַי	scope=H4970 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H4984	6	BDB5385		1	׳נ אָלָה בוֺ	scope=H4984 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5039	3	BDB4953		1	׳הַנּ הַזּאֹת דְּבַר	scope=H5039 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5048	10	BDB4963		1	׳לנ עֵינָ֑י תְּמוּנָה	scope=H5048 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5051	2	BDB4966		1	חֲנִיתֶ֑ךָ ׳נ בְּרַק	scope=H5051 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5061	4	BDB4977		1	׳נ אָדָם בְנֵי	scope=H5061 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5377	5	BDB5404		1	לָעָם הִשֵּׁאתָ הַשֵּׁא הַזֶּה	scope=H5377 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5399	3	BDB5425		1	לְמָחֳרָתָם ׳מֵהַנּ וְעַד־הָעֶרֶב	scope=H5399 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5414	17	BDB5441		1	נָתַנּוּ מִיָָּֽדְךָ לָ֑ךְ	scope=H5414 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5674	37	BDB5765		1	עֹבֵר יַמִּים אָרְחוֺת	scope=H5674 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5782	5	BDB5914		1	אֶת־גְּבוּרָתֶ֑ךָ ׳ע	scope=H5782 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5800	25	BDB5936		1	תַּעֲזֹב עָזֹב עִמּוֺ	scope=H5800 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5844	4	BDB5985		1	מִצְרֵיִם ׳וְע אֶת־אֶרֶץ	scope=H5844 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5920	45	BDB6085		1	על נֵס הרימו העמים	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5920	47	BDB6085		1	עָלֶיךָ כִּי עֵינֵינוּ	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H5920	69	BDB6085		1	׳י עַמּוֺ מֵעַל יַבְדִּילַנִי	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H6311	5	BDB6537		1	פֹה מַה־לְּךָ	scope=H6311 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H6588	9	BDB6850		1	אַל־תִּזְכֹּר ׳וּפ	scope=H6588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H6629	4	BDB6901		1	בְּכוֺרֵי וְצאֹנֵינוּ בְקָרֵינוּ	scope=H6629 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H6643	4	BDB6913		1	צִבְאוֺת צְבִי נַחֲלַת גּוֺיִם	scope=H6643 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H6666	12	BDB6942		1	לָעַד ׳צ עֹמֶדֶת	scope=H6666 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H7185	5	BDB7635		1	עָלֵינוּ ׳ק יָדוֺ	scope=H7185 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H7280	9	BDB7761		1	וַיִמָּאֵס עוֺרִי רָגַע	scope=H7280 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H7392	9	BDB7918		1	ארץ על־במותי	scope=H7392 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H8415	4	BDB9115		1	כְּהַרְרֵי צִדְקָֽתְךָ אֵל	scope=H8415 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H8432	2	BDB9124		1	׳בת מצרים יוצא אני	scope=H8432 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben egyik rendet sem találta	H8454	3	BDB3786		1	הוֺדָ֑עתָּ ׳ות לָרֹב	scope=H8454 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	6	BDB428		1	זר אֵל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	10	BDB428		1	הגדול האל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	10	BDB428		1	רֳאִי אֵל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	10	BDB428		1	הכבוד אל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	10	BDB428		1	עוֺלָם אֵל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0410	10	BDB428		1	מסתתר אל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0430	13	BDB430		1	האלהים הר	scope=H0430 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0854	16	BDB854		1	מִנִּי לֹא	scope=H0854 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0994	2	BDB1034		1	אֲדֹנִי בִּי	scope=H0994 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0994	2	BDB1034		1	אֲדֹנִי בֹּי	scope=H0994 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H0994	2	BDB1034		1	אֲדֹנָי בִּי	scope=H0994 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1004	5	BDB1045		1	זָ֑בַח בֵּית	scope=H1004 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1004	19	BDB1045		1	אָב בֵּית	scope=H1004 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1097	7	BDB1127		1	מָ֑יִם בְּלִי	scope=H1097 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1121	14	BDB1160		1	דָוַיד בְּנֵי	scope=H1121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1121	14	BDB1160		2	לֵוִי בְּנֵי	scope=H1121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1121	22	BDB1160		1	מָוֶת בְּנֵי	scope=H1121 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1145	2	BDB1177		1	יְמִינִי לַבְּנ֯	scope=H1145 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1145	2	BDB1177		1	יְמִינִי לַבֵּן	scope=H1145 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1285	8	BDB1315		1	ברית כרת	scope=H1285 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1285	24	BDB1315		1	ברית כרת	scope=H1285 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1323	18	BDB1179		1	יַעֲנָה בַּת	scope=H1323 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1697	25	BDB1816		1	דברים רב	scope=H1697 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H1992	6	BDB2188		1	הֵם אַף	scope=H1992 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2022	5	BDB2240		3	הָאֱלֹהִים הַר	scope=H2022 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2416	4	BDB2716		1	חַי אָדָם	scope=H2416 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2534	9	BDB3521		1	אָ֑ף בַּעַל	scope=H2534 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2600	5	BDB2939		1	חִנָּם אֶל	scope=H2600 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2734	5	BDB3107		1	אף חרה	scope=H2734 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2896	28	BDB3305		1	לב טוֺבֵי	scope=H2896 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H2919	2	BDB3341		1	על ירד	scope=H2919 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3117	13	BDB3494		1	מוֺתוֺ יוֺם	scope=H3117 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3264	9	BDB3640		1	לְבָנוֺן יַעַר	scope=H3264 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3289	4	BDB3636		1	יַחְדָּו לֵב	scope=H3289 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3588	8	BDB3995		1	מי כי	scope=H3588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3588	8	BDB3995		1	אָז כִּי	scope=H3588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3588	8	BDB3995		2	אָז כִּי	scope=H3588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3605	14	BDB4037		1	הֶבֶל הַכֹּל	scope=H3605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3808	4	BDB4266		1	יִמּוֺט לֹא	scope=H3808 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3808	13	BDB4266		1	לוֺ מִבְּלִי	scope=H3808 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3820	9	BDB4295		1	לב כֹּחַ	scope=H3820 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H3820	9	BDB4295		1	לב רֹחַב	scope=H3820 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4100	19	BDB4522		1	רבו מה	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4191	10	BDB4561		1	יָּמּוּת מוֺת	scope=H4191 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4191	11	BDB4561		1	יָמוּת מוֺת	scope=H4191 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4310	7	BDB4615		1	זה מי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4310	8	BDB4615		1	כָמוֺךָ מִי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H4325	4	BDB4612		1	חַטָּאת מֵי	scope=H4325 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5414	11	BDB5441		1	יִתֵּן מִי	scope=H5414 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5703	3	BDB5806		1	עַד הוֺרַ֔י	scope=H5703 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5704	25	BDB5808		1	לֹא עַד	scope=H5704 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5704	25	BDB5808		1	לָא עַד	scope=H5704 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5704	29	BDB5808		1	לְכַלֵּה עַד	scope=H5704 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5920	12	BDB6085		1	תּוֺדָה עַל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5920	17	BDB6085		1	רִיב עַל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5920	17	BDB6085		1	אָבֵל עַל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5920	30	BDB6085		1	על בא	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5920	32	BDB6085		1	פתח על	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H5975	43	BDB6128		1	עָמְדָם עַלֿ	scope=H5975 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H6258	20	BDB6199		1	עַתָּ כְּמוֺ	scope=H6258 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H6440	74	BDB6680		1	פני מֵעַל	scope=H6440 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H6865	2	BDB7227		1	צֹר מֶלֶךְ	scope=H6865 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H7031	2	BDB7449		1	הוּא קַל	scope=H7031 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H7093	4	BDB7541		1	קִצּה מְלוֺן	scope=H7093 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H7451	21	BDB8033		1	רע מאס	scope=H7451 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H7534	10	BDB8113		1	אִם רִק	scope=H7534 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszere a teljes szócikkben mindkét rendet megtalálta	H8478	18	BDB9138		1	מֶה תַּחַת	scope=H8478 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0410	10	BDB428		1	יהוה האל	scope=H0410 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0457	3	BDB484		1	אֱלִיל קֶסֶם	scope=H0457 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0559	2	BDB557		1	לִֹי אִמְרִי	scope=H0559 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0559	8	BDB557		1	לְעַם לוֺ להיות היום הֶאֱמִירְךָ ׳וי	scope=H0559 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0854	11	BDB854		1	אִתָּנוּ מָה	scope=H0854 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0905	6	BDB913		1	לְבַדְּךָ לְךָ	scope=H0905 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H0957	4	BDB989		1	בז היה	scope=H0957 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1242	13	BDB1293		1	הַהוּא הַיּוֺם	scope=H1242 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1265	3	BDB1359		1	לבנון כבוד	scope=H1265 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1316	2	BDB1376		1	וְאֵילִים כָּרִים	scope=H1316 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1330	2	BDB1384		1	מצרים בת ׳ב	scope=H1330 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1661	2	BDB3423		1	אַמָּה מֶתֶג	scope=H1661 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1697	32	BDB1816		1	הדברים אחרי האלה	scope=H1697 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1870	3	BDB2010		1	הַשַּׁעַר אוּלָם ׳ד	scope=H1870 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1929	2	BDB2084		1	לַיּוֺם הָהּ	scope=H1929 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1931	19	BDB2087		1	הם לי	scope=H1931 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1935	3	BDB2090		1	הֹדֹה וְהוֺי	scope=H1935 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1980	36	BDB2162		1	חַיִּים בְּחֻקּוֺת	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H1980	37	BDB2162		1	קֶ֑רִי עִמִּי וַהֲלְכְתֶּם ׳י	scope=H1980 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H2351	4	BDB2630		1	חוּץ יָצָא	scope=H2351 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H2351	5	BDB2630		1	אָהֳלֹה בְּתוֺךְ	scope=H2351 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H2447	2	BDB2731		1	מִיָּ֑יִן עינים ׳ח	scope=H2447 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H2902	3	BDB3314		1	להם טָחוּ וּנְבִיאֶיהָ תָּפֵל	scope=H2902 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H2940	5	BDB3358		1	וּגְּדֹלָיו מֶלָךְ טַעַם	scope=H2940 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3027	8	BDB3437		1	רָמָה בְּיָד	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3027	34	BDB3437		1	יַד מִתַּחַת	scope=H3027 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3196	6	BDB3534		1	יַיִן גֶּפֶן	scope=H3196 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3220	15	BDB3567		1	הַיָּם דֶּרֶךְ	scope=H3220 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3303	2	BDB3648		1	עִם עֵינַיִם יְפֵה	scope=H3303 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3320	6	BDB3665		1	לָךְ הָכֵן	scope=H3320 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3322	3	BDB3666		1	צאֹן לְֹנכַח	scope=H3322 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3548	7	BDB3931		1	לוי מבני	scope=H3548 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3588	8	BDB3995		1	מִי וְכִי	scope=H3588 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3605	12	BDB4037		1	כֹּל מֵרֹב	scope=H3605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3605	14	BDB4037		1	בַכֹּל יָדוֺ	scope=H3605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3808	5	BDB4266		1	לא ויאמר	scope=H3808 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3820	17	BDB4295		1	ולב בלב	scope=H3820 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H3898	4	BDB4391		2	בּוֺ הִלָּ֫חֶם	scope=H3898 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4100	8	BDB4522		1	מה יבכו כי לעם	scope=H4100 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4217	6	BDB2459		1	וּמִיָּם מִצָּפוֺן וּמִמַּעֲרָב֑ ׳מִמּ	scope=H4217 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4310	2	BDB4615		1	מִי לְךָ הִגִּיד	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4310	4	BDB4615		1	אַתָּה לְמִי	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4310	7	BDB4615		1	מי זה הוא	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4310	8	BDB4615		1	מי אם יודע	scope=H4310 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4411	2	BDB4375		1	קִצֹּה֯ מְלוֺן	scope=H4411 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4421	2	BDB4394		1	׳הַמּ מִמֶּנּוּ חָזַק	scope=H4421 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4521	2	BDB4715		1	׳לַכּ הַתּוֺרָה מְנָאוֺת	scope=H4521 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4605	11	BDB6080		1	׳וָמ חֲגֹרָה חֹגֵר מִכֹּל	scope=H4605 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4758	9	BDB7668		1	וְהַבֹּקֶר הָעֶרֶב ׳מ	scope=H4758 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H4809	4	BDB7905		1	׳ק מְרִיבוֺת מֵי	scope=H4809 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5381	5	BDB5398		1	הֱיוֺת וְאִם	scope=H5381 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5643	7	BDB5725		1	׳ס עֲלֵיכֶם יְהִי	scope=H5643 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5650	3	BDB5735		1	עֲבָדִים עֶבֶד	scope=H5650 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5704	5	BDB5808		1	מֵרָחוק עַד	scope=H5704 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5756	4	BDB5873		1	מִקֶּרֶב הָעִ֫זוּ	scope=H5756 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5771	14	BDB5869		1	העון אני בי	scope=H5771 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5920	5	BDB6085		1	בָּֽתִּים על	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5920	5	BDB6085		1	יְרֵכוֺ עַל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5920	9	BDB6085		1	נְדָרֶיךָ עָלַי	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5920	22	BDB6085		1	נִדָּתָהּ עַל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5920	35	BDB6085		1	לו ממעל	scope=H5920 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5971	4	BDB6144		1	צִיִּים לְעַם	scope=H5971 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H5971	14	BDB6144		1	הָעָם בְּנֵי	scope=H5971 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H6098	2	BDB3637		1	עַבְדּוֺ דְּבַר	scope=H6098 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H6160	4	BDB6361		1	הַמֶּלַח יָם	scope=H6160 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H6206	4	BDB6408		1	׳תַּע נִדָּף הֶעָלֶה	scope=H6206 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H6817	6	BDB7162		1	יִצְעַק צָעֹק	scope=H6817 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H7230	3	BDB7694		1	יָמִים בְּרֹב	scope=H7230 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H7452	2	BDB7824		1	בְּרֵעֹה֯ הָעָם קוֺל	scope=H7452 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H8289	4	BDB3832		1	וְהַשָּׁרוֺן כַּרְמֶל הֲדַר	scope=H8289 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
+uj	a terv módszerében a TAHOT nem döntött	H8415	4	BDB9115		1	הַיָּם מֵי	scope=H8415 | forras=eszkozok/tanu/terv202.py (alap=cd1ebe1f3) | ts=2026-12-22
