@@ -3491,6 +3491,22 @@ A tábla üres, csak fejléccel indul; hogy mely lépések kapnak taskot és mik
 | `ellenorzo` | egy `python …` parancs a gyökérből; a 0-s kilépés az átmenés; shell nélkül, `sys.executable`-lel fut |
 | `irhato` | vesszős, repón belüli útvonalak; a `/`-re végződő elem mappa; glob nincs |
 | `fugg` | vesszős task-azonosítók ugyanabban a szálban; másik lépés taskjára is mutathat |
+| `kontextus_becsles` | (KU12.5) a task becsült hozzájárulása a gazda kontextusához, ezer tokenben; `Nk`, `Nk:TASK` vagy `-` (l. lent) |
+| `gep_eroforras` | (KU12.5) a task kizárólagos gép-erőforrása: `-`, `vps-lapgen` vagy `c-lemez` (nehéz helyi futás, pl. a teljes `test_szabalyok.py`) |
+
+**`kontextus_becsles` (KU12.5).** Az alap a gazda oldali **növekmény**, nem a csúcs: a mérési napló (2.107) `session` sorának
+`csucs − betajolas` értéke ×1,7 (a kapitány technikai döntése, 2026-12-22, DT920: a növekmény az alap, nem a csúcs; ez eltér a
+`naplok/F241_KU12_TERV_2026-12-21.md` 4. pontjától). Alakok: `Nk` (pl. `67k`): a gazda becslése mért hivatkozás nélkül, az indoka
+a PR-ban; `Nk:TASK` (pl. `201k:KU11`): mért hivatkozás, a `TASK` a mérési napló `azonosito` oszlopának lépés- vagy
+task-azonosítója ugyanabban a szálban; `-`: csak `kesz` vagy `elvetett` soron, illetve `kulso:` gazdánál. Az N pozitív egész, a
+`k` kötelező, a plafon 300. A mért növekmény: a (`szal`, `azonosito`=TASK, `tipus`=`session`) sorok legnagyobb
+`csucs − betajolas` értéke, ezerrel osztva, felfelé kerekítve; az alágens-sor és a `-` betájolású sor nem alap. A hivatkozó N a
+mért növekménynél nem lehet kisebb (a ×1,7 ráhagyást a gazda adja, a kapu csak az alsó korlátot nézi).
+
+**`gep_eroforras` (KU12.5).** A futtató párhuzam-halmazába kizárólagos erőforrásból egy task kerül. Nem kerül be az a task,
+amelynek erőforrását a szál egy `fut` / `ismeretlen` állapotú taskja (KU12.3 élő állapota), egy másik futó `lapgen: igen` lépés
+(`vps-lapgen`), vagy ugyanabban a kimenetben egy már kiadott task tartja: `vár: <task> (erőforrás vps-lapgen (<foglaló>))`. Egy
+gazda láncában ugyanaz az erőforrás sorban fut (egy session). Készenlétben a lépés várt függése nem foglaló.
 
 **Kulcs:** (`szal`, `task`). **Függésgráf:** a taskok `fugg`-je, és a lépésszint tranzitív öröklése (ha a tervtáblában S-ből a `fugg`-láncon
 F elérhető, S minden taskja F minden taskjától függ, task nélküli köztes lépésen át is). **Betöltő:** `eszkozok/terv_futtat.py`: a `szabad` a taskkal bíró szabad lépésnél kiírja a párhuzam-halmazt
@@ -3498,8 +3514,10 @@ F elérhető, S minden taskja F minden taskjától függ, task nélküli köztes
 merge-base-től számolt diffet az engedett utakhoz (a task és tranzitív előfeltételei `irhato`-ja) méri, lefuttatja az ellenőrzőt, és
 egyetlen `KÉSZ`/`NEM` sort ír. **Kapu:** E45 (`e45_taskok`): hibás fejléc, task-alak vagy lépés, kettős kulcs, érvénytelen `allapot`/`gazda`,
 üres `leiras`/`termek`, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, nem kész
-előfeltételű `kesz`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA. **Teszt:** `eszkozok/teszt_terv_taskok.py`.
-A tábla `split('\t')`-bel olvasandó.
+előfeltételű `kesz`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA. KU12.5: hibás alakú, 300k
+fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó (mérési napló vagy `session` sor nélküli) `kontextus_becsles`,
+`-` nem kész, nem elvetett, nem `kulso:` soron, és ismeretlen `gep_eroforras`: HIBA; a párhuzam-halmazt a kapu nem nézi.
+**Teszt:** `eszkozok/teszt_terv_taskok.py`, a futtatóra `eszkozok/teszt_terv_futtat.py`. A tábla `split('\t')`-bel olvasandó.
 
 ### 2.105 `lap_hibaszam.tsv` — a KI16 tizennégy okának száma a kész lapon (F241-KI16.4, D53, 2026-12-21)
 
@@ -3598,6 +3616,36 @@ ok és a lap azonosítója (tárgyidegen döntés), vagy amelynek `dontes`-ében
 proveniencia, a kétszer álló kulcs, a nem `-` és nem csak DT-számokból álló `dontes` és a nem `-` és nem egyetlen
 „…” idézetből álló `szerkeszto_idezet`. Az idézet gépi minimuma: legalább 15 nem szóköz jel és 3 legalább kétbetűs szó.
 A hibás sor semmit nem takar.
+
+### 2.107 `naplok/KU12_meres/task_kontextus.tsv` — a task-szintű mérési napló (F241-KU12.4, 2026-12-22)
+
+**Gépi** napló (nem `adat/` tábla): csak a `python eszkozok/keret_meres.py --taskok` írja, kézzel nem szerkeszthető. Sessionenként
+és alágensenként egy sor; az első sor `# GENERÁLT: …` megjegyzés a `het=` (a mért keret-hét kezdete) és `ts=` mezővel, utána a
+fejléc. A `kontextus_becsles` (2.104) mért hivatkozásainak alapja.
+
+| Oszlop | Tartalom |
+|---|---|
+| `szal` | a hozzárendelt szál, vagy `ISMERETLEN` |
+| `azonosito` | a hozzárendelt lépés vagy task (pl. `KU11`, `KI16.5`), vagy `ISMERETLEN` |
+| `session` | az átirat-azonosító; alágensnél `<session>/agent-<id>` |
+| `tipus` | `session` vagy `alagens` |
+| `szerep` | sessionnél a címből (pl. `Gazda`, `Mérő`), alágensnél az `agentType`; `-`, ha nincs |
+| `modell` | a használt modellek, a hívások száma szerint csökkenően, vesszővel |
+| `csucs` | a legnagyobb kontextus egy üzeneten (input + cache-írás + cache-olvasás, token) |
+| `betajolas` | a kontextus az első szerkesztő eszközhívást (Edit, Write, MultiEdit, NotebookEdit) kiadó üzeneten; `-`, ha nincs |
+| `osszes` | az összes tokenfajta összege |
+| `alagens_jelentes` | a gazdába jutó alágens-jelentések tokenje (karakter / 4) |
+| `ar_egyenertek` | a listaár-súlyozott érték (USD a listaáron) |
+| `kezdet`, `veg` | az egység első és utolsó üzenetének ideje (UTC, `…Z`) |
+| `hozzarendeles` | a hozzárendelés forrása: `cim`, `ag`, `prompt`, `orokolt` vagy `ismeretlen` |
+
+**Hozzárendelés** (sorrendben: cím → ág → prompt → örökölt → ismeretlen): session: a cím `SZÁL TASK` mintája, majd az ág neve,
+egyébként `ISMERETLEN`; alágens: a saját első promptjában álló létező, pontosabb task (`prompt`), majd a szülőtől örökölt cím
+vagy ág (`orokolt`), majd a prompt létező lépése (`prompt`), egyébként `ISMERETLEN`. Csak létező kulcsra mutat
+(`terv_taskok.tsv` `szal`+`task`, `terv_lepesek.tsv` `szal`+`lepes`); a hozzá nem rendelhető egység nem vész el. **Kulcs:**
+`session`. **Író:** `eszkozok/keret_meres.py`; a `--osszevet <tsv>` a tárolt mérést ugyanazokra a sessionökre újraszámolja, és
+eltérésnél listáz, 1-gyel lép ki. **Az alágens saját csúcsa nem becslési alap:** a `kontextus_becsles` csak a `session` sor
+növekményéből (`csucs − betajolas`) dolgozik. **Teszt:** `eszkozok/tesztek/test_keret_meres.py`. A fájl `split('\t')`-bel olvasandó.
 
 ## 3. Integritási szabályok
 
@@ -3947,7 +3995,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E42 | HIBA | a generált nézetek jegyzéke (`adat/generalt_nezetek.tsv`): oszlopok és értékek, a G- és B-hivatkozások épsége, az `utana` körmentessége, futtatható parancs; a kivezetett E28-listában nincs adatsor | `eszkozok/ellenorzes/szabalyok.py` |
 | E43 | HIBA | az U3 előfeltétele: a nem kiadott motívum kézi forrásának prózai rését (`RÉS-KEZDET`…`RÉS-VÉGE`) a diff csak akkor érinti, ha a motívumnak mindkét visszhang-táblában van ellenőrzött sora (C-vh; a kiadott motívum kivétel, DT940) | `eszkozok/ellenorzes/szabalyok.py` |
 | E44 | HIBA | a kapuk módjának kapcsolótáblája (`adat/kapu_modok.tsv`) és az `IRANY.md` `kapcsoló: <név> (<mód>)` jelölője egyezik: a jelölt kapcsolónak a táblában kell állnia ugyanazzal a móddal, és minden táblasornak legyen jelölője | `eszkozok/ellenorzes/szabalyok.py` |
-| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
+| E45 | HIBA | a futó szálak terv- és záró-lista-lépései (`adat/terv_lepesek.tsv`) nem tűnhetnek el: a mainhez képest törölt lépés, hivatkozás nélküli `kesz`/`elvetve`, DT-hivatkozás nélküli `elvetve` és lezárt (`allapot: lezarva`) brief szálának `nyitott` lépése HIBA; feladatgráf (D40): a `fugg` nem létező, önmagára mutató vagy körös, `kesz` sor nem `kesz`, `nyitott` sor `elvetve` előfeltétellel; az alaphoz képest új sor üres `kesz_merce`/`szerep` mezővel; érvénytelen `szerep`: HIBA; az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, hibás alakú, 300k fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó `kontextus_becsles`, `-` nyitott, nem `kulso:` soron, ismeretlen `gep_eroforras`, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA | `eszkozok/ellenorzes/szabalyok.py` |
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 | E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |

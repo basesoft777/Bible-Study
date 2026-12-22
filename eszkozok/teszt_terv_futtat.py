@@ -607,10 +607,11 @@ TASK_FEJ = '\t'.join(T.TASK_OSZLOPOK)
 CIMZETT = 'local_047eee65-f6a2-4cb8-9bcb-4957e1d02f42'   # a valódi session-azonosító hossza: a prompt-hossz próbája ezzel megy
 
 
-def task_sor(task, gazda='gazda', fugg='', irhato=None, allapot='nyitott', modell_effort='sonnet/medium', szal='241'):
+def task_sor(task, gazda='gazda', fugg='', irhato=None, allapot='nyitott', modell_effort='sonnet/medium', szal='241',
+             becsles='67k', eroforras='-'):
     irhato = 'eszkozok/%s.py' % task.replace('.', '_') if irhato is None else irhato
     return '\t'.join([szal, task, 'Egy task %s.' % task, 'Van termék.', allapot, '', gazda, modell_effort, 'Mert pontos.',
-                      'python ell.py', irhato, fugg])
+                      'python ell.py', irhato, fugg, becsles, eroforras])
 
 
 class TaskAlap(Alap):
@@ -864,6 +865,102 @@ class EffortTeszt(TaskAlap):
         self.assertIn('Indítás után: mcp__ccd_session_mgmt__set_session_effort, effort: high (az új session id-jére).', ki)
         kod, ki, _ = self.hiv('szabad', '241', '--offline', '--json', '--taskok', '--cimzett', 'local_q', '--gyoker', g)
         self.assertEqual(self.lepes(json.loads(ki)['szabad'])['taskindito'][0]['set_session_effort'], 'high')
+
+
+class EroforrasTeszt(TaskAlap):
+    """KU12.5: kizárólagos gép-erőforrásból (`vps-lapgen`, `c-lemez`) egy task a párhuzam-halmazban."""
+
+    def v(self, task, **kw):
+        kw.setdefault('eroforras', 'vps-lapgen')
+        return task_sor(task, **kw)
+
+    def ag(self, task):
+        return lambda: [{'nev': 'claude/f241-%s' % task.lower().replace('.', '-'), 'utolso': FRISS}]
+
+    def elo_inditas(self, g, **kw):
+        kw.setdefault('taskpr', lambda: [])
+        kw.setdefault('taskag', lambda: [])
+        return self.inditas(g, offline=False, **kw)
+
+    def test_ket_vps_task_nem_kerul_egy_halmazba(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K1.2', gazda='mérő'), task_sor('K1.3')])
+        _, szoveg, mezok = self.inditas(g)
+        rec = self.lepes(mezok)
+        self.assertEqual(rec['taskok']['szabad'], ['K1.1', 'K1.3'])
+        self.assertEqual(rec['taskok']['var'], {'K1.2': 'erőforrás vps-lapgen (K1.1)'})
+        self.assertIn('vár: K1.2 (erőforrás vps-lapgen (K1.1))', szoveg)
+        self.assertEqual([r['taskok'] + r['lanc'] for r in rec['taskindito']], [['K1.1', 'K1.3']])
+
+    def test_azonos_gazda_sorban_viszi_mas_eroforras_parhuzamos(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K1.2'), self.v('K1.3', eroforras='c-lemez')])
+        _, _, mezok = self.inditas(g)
+        rec = self.lepes(mezok)
+        self.assertEqual(rec['taskok']['szabad'], ['K1.1', 'K1.3'])
+        r, = rec['taskindito']
+        self.assertEqual((r['taskok'], r['lanc']), (['K1.1', 'K1.3'], ['K1.2']))   # egy session: sorban, nem egyszerre
+
+    def test_lanc_nem_viszi_mas_gazda_eroforrasat(self):
+        g = self.tgyoker([self.v('K1.1', gazda='mérő'), task_sor('K1.2'), self.v('K1.3', fugg='K1.2')])
+        _, _, mezok = self.inditas(g)
+        rec = self.lepes(mezok)
+        self.assertEqual([(r['gazda'], r['lanc']) for r in rec['taskindito']], [('mérő', []), ('gazda', [])])
+        self.assertEqual(rec['taskok']['var'], {'K1.3': 'erőforrás vps-lapgen (K1.1)'})
+
+    def test_fut_task_foglal(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K1.2')])
+        _, szoveg, mezok = self.elo_inditas(g, taskag=self.ag('K1.1'))
+        rec = self.lepes(mezok)
+        self.assertEqual(rec['taskok']['szabad'], [])
+        self.assertEqual(rec['taskok']['var'], {'K1.2': 'erőforrás vps-lapgen (K1.1)'})
+        self.assertEqual(rec['taskindito'], [])
+        self.assertIn('vár: K1.2 (erőforrás vps-lapgen (K1.1))', szoveg)
+
+    def test_beolvadt_task_nem_foglal(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K1.2')])
+        prok = lambda: [{'number': 7, 'headRefName': 'claude/f241-k1-1', 'state': 'MERGED'}]
+        _, _, mezok = self.elo_inditas(g, taskpr=prok)
+        rec = self.lepes(mezok)
+        self.assertEqual((rec['taskok']['szabad'], rec['taskok']['var']), (['K1.2'], {}))
+
+    def test_masik_lepes_fut_taskja_foglal(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K2.1')], [sor('K1'), sor('K2', szerep='')])
+        _, _, mezok = self.elo_inditas(g, taskag=self.ag('K2.1'))
+        self.assertEqual(self.lepes(mezok)['taskok']['var'], {'K1.1': 'erőforrás vps-lapgen (K2.1)'})
+
+    def test_futo_lapgen_lepes_foglal(self):
+        tasks = [self.v('K1.1'), self.v('K1.2', eroforras='c-lemez')]
+        lepesek = [sor('K1'), sor('K9', hiv='PR #5', merce='lapgen: igen')]
+        g = self.tgyoker(tasks, lepesek)
+        _, _, mezok = self.elo_inditas(g, hamis=Hamis(prok={5: pr_adat('OPEN', FRISS)}))
+        rec = self.lepes(mezok)
+        self.assertEqual(rec['taskok']['szabad'], ['K1.2'])
+        self.assertEqual(rec['taskok']['var'], {'K1.1': 'erőforrás vps-lapgen (K9)'})
+        # nem futó lapgen-lépés nem foglal; a task saját lépése sem
+        for lepesek in ([sor('K1'), sor('K9', merce='lapgen: igen', szerep='')], [sor('K1', merce='lapgen: igen')]):
+            _, _, mezok = self.elo_inditas(self.tgyoker(tasks, lepesek))
+            self.assertEqual(self.lepes(mezok)['taskok']['szabad'], ['K1.1', 'K1.2'])
+
+    def test_ket_lepes_egy_kimenetben(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K2.1')], [sor('K1'), sor('K2')])
+        for taskok in (True, False):
+            f = T.Futtato(g, '241', offline=True, most=MOST)
+            f.szamol_mind()
+            _, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None, taskok=taskok)
+            self.assertEqual(self.lepes(mezok, 'K1')['taskok']['szabad'], ['K1.1'])
+            self.assertEqual(self.lepes(mezok, 'K2')['taskok']['var'], {'K2.1': 'erőforrás vps-lapgen (K1.1)'})
+
+    def test_lepesszintu_prompt_is_kimondja(self):
+        g = self.tgyoker([self.v('K1.1'), self.v('K1.2')])
+        kod, ki, hiba = self.hiv('szabad', '241', '--offline', '--cimzett', 'local_q', '--gyoker', g)
+        self.assertEqual(kod, 0, hiba)
+        self.assertIn('Taskok — párhuzamosan: K1.1; vár: K1.2 (erőforrás vps-lapgen (K1.1))', ki)
+        self.assertNotIn('Task-szerződés (K1.2)', ki)
+
+    def test_keszenlet_a_vart_fuggest_nem_tekinti_foglalonak(self):
+        g = self.tgyoker([self.v('K2.1')], [sor('K1', hiv='PR #1', merce='lapgen: igen'), sor('K2', fugg='K1')])
+        _, _, mezok = self.elo_inditas(g, keszenlet=True, hamis=Hamis(prok={1: {'state': 'OPEN'}}))
+        rec = self.lepes(mezok, 'K2')
+        self.assertEqual(rec['taskok']['szabad'], ['K2.1'])
 
 
 class CimzettTeszt(TaskAlap):
