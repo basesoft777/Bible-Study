@@ -401,6 +401,35 @@ class Javitokor(unittest.TestCase):
         self.assertEqual(parok, {'BDB|H0056|Mal 3:19': [], 'BDB|H0056|Ézs 3:26': ['3:27']})
         self.assertEqual(versek, {'H0056': ['Ézs 3:27']})
 
+    def test_ures_igazolt_fajl(self):
+        """A KI23.13 listája: a benne álló versnél az üres cella azonos szám; fájl nélkül a pár nem ismert."""
+        import meres
+
+        def parok(tartalom):
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'konkordancia'))
+                for nev, sz in (('Karoli_versmegfeleltetes', 'igehely_karoli\tigehely_kjv\tigehely_mt\nMal 1:3\t1:3\t\n'
+                                                             'Mal 1:4\t1:4\t\nMal 4:1\t4:1\t3:19\nSir 1:2\t1:2\t\n'),
+                                ('TAHOT_kivonat', 'Igehely\tStrong-szám\nMal 1:3\tH0001\nSir 1:2\tH0001\n'),
+                                ('BDB_strong_alias', 'masodlagos_strong\ttabla_strong\n')):
+                    with open(os.path.join(d, 'konkordancia', nev + '.tsv'), 'w', encoding='utf-8') as f:
+                        f.write(sz)
+                if tartalom is not None:
+                    ut = os.path.join(d, meres.URES_IGAZOLT)
+                    os.makedirs(os.path.dirname(ut))
+                    with open(ut, 'w', encoding='utf-8') as f:
+                        f.write(tartalom)
+                fa = meres.Fa.__new__(meres.Fa)
+                fa.gy, fa._tablak, fa._cs = d, {}, {}
+                ki = fa.karoli([{'szotar': 'BDB', 'strong': 'H0056', 'hivek': [
+                    ['Mal', 1, 3], ['Mal', 1, 4], ['Mal', 3, 19], ['JSir', 1, 2]]}])[0]
+                return [ki['BDB|H0056|' + v] for v in ('Mal 1:3', 'Mal 1:4', 'Mal 3:19', 'JSir 1:2')]
+        self.assertEqual(parok(None), [[], [], ['4:1'], []])
+        self.assertEqual(parok('igehely_karoli\nMal 1:3\nMal 3:19\nSir 1:2\n'), [['1:3'], [], ['4:1'], ['1:2']])
+        self.assertEqual(parok('Mal 1:3\n'), [['1:3'], [], ['4:1'], []])          # fejléc nélkül is
+        with self.assertRaises(ValueError):
+            parok('igehely_karoli\nMal 1:3\nhibás sor\n')
+
     def test_sece_ketszer_allo_elem(self):
         """G3474: a hibás elem kétszer áll, a lapgenerátor a javítottat ismétlés nélkül egyszer írja ki."""
         h = itelet.Hely('SECE', 'G3474', 'שָׂכַל', 'סָכָל')

@@ -95,6 +95,10 @@ def tsv(ut):
 _MT_KONYV = {'Sir': 'JSir'}
 
 
+# a KI23.13 írja: Károli-versek, amelyeknél az üres `igehely_mt` igazoltan azonos számot jelent (egy oszlop)
+URES_IGAZOLT = 'naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv'
+
+
 class Fa:
     """A `--gyoker` fa: nyers táblák, lapgen-függvények, olvasó-adatbázis; lustán."""
 
@@ -336,6 +340,28 @@ class Fa:
             self._cs['mt'], self._cs['mt_konyvek'] = mt, konyvek
         return self._cs['mt']
 
+    def ures_igazolt(self):
+        """A `URES_IGAZOLT` versei {(könyv, "f:v")}; hiányzó fájlnál üres halmaz. Az első sor lehet fejléc; más, nem
+        versalakú sor hiba, nem kihagyás."""
+        if 'ures' not in self._cs:
+            ki, ut = set(), os.path.join(self.gy, URES_IGAZOLT)
+            if os.path.isfile(ut):
+                with open(ut, encoding='utf-8-sig', newline='') as f:
+                    sorok = [x.rstrip('\r') for x in f.read().split('\n')]
+                sorok = [x for x in sorok if x and not x.startswith('#')]
+                for n, x in enumerate(sorok):
+                    m = re.fullmatch(r'(\S+) (\d+:\d+)', x)
+                    if m:
+                        ki.add((_MT_KONYV.get(m.group(1), m.group(1)), m.group(2)))
+                    elif n:
+                        raise ValueError('%s: nem versalakú sor: %r' % (URES_IGAZOLT, x))
+            self._cs['ures'] = ki
+        return self._cs['ures']
+
+    def karoli_szamai(self, konyv, fv):
+        """A héber szám Károli-számai: a tábla kitöltött cellája, üres cellánál az igazoltan azonos szám; különben üres."""
+        return self.mt_karoli().get((konyv, fv)) or ({fv} if (konyv, fv) in self.ures_igazolt() else set())
+
     def tahot(self):
         """{Károli-vers: a héber szavak Strong-számai} a TAHOT-ból."""
         if 'tahot' not in self._cs:
@@ -366,7 +392,7 @@ class Fa:
                 continue
             versek[h['strong']] = self.szo_versei(h['strong'])
             for k, f, v in h['hivek']:
-                cel = self.mt_karoli().get((k, '%d:%d' % (f, v)), set())
+                cel = self.karoli_szamai(k, '%d:%d' % (f, v))
                 if k in self._cs['mt_konyvek']:
                     ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(cel)
         return ki, versek
@@ -400,7 +426,7 @@ class Fa:
                     cel = mt.get((h.jelolt, hiv))
                     ketes += bool(cel and hiv not in cel)
                     continue
-                cel = mt.get((h.konyv, hiv))
+                cel = self.karoli_szamai(h.konyv, hiv)
                 if not cel and h.konyv in self._cs['mt_konyvek'] and '%s %s' % (h.konyv, hiv) not in szoe:
                     ismeretlen.append([st, h.konyv, h.fej, h.vers])
                 if cel and hiv not in cel:
