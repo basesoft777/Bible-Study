@@ -25,6 +25,15 @@ model: sonnet
    - **NEM ELDÖNTHETŐ**: **mi hiányzik** az ítélethez (mely forrás, melyik hely, tartalmi döntés a szerkesztőé).
    A hiányt nem tölted ki gyenge vagy asszociatív anyaggal (`CLAUDE.md` 3. szabály): ami a repó adatából nem dönthető el, az NEM ELDÖNTHETŐ.
 
+## Adat → tanú szint (F241 KI22.9, D56)
+
+A fenti menet a **lap → adat** szint. Ha a találat adatjavítást javasol (igehely, szórend), a javított alakot a tanúig visszaköveted: **a szócikk helye → az idézett alak → a tanú helye.** A TSV és az ítéletszavak ugyanazok (`lap sor csoport itelet reteg bizonyitek`).
+
+- **Két független tanú kell, egyikük szerkesztett adat** (TAHOT, TAGNT, Macula). A Sefaria-BDB gépi szöveg: csak jelez. Szkennelt szöveg nem tanú. Igehelynél a Sefaria-tanú csak a javítandó ponton áll (a láncszomszéd egyezik); a szócikk más pontján álló idézés nem tanú. Egy tanú vagy ellentmondás: a mai adat marad, NEM ELDÖNTHETŐ, a megnézett tanúk megnevezésével.
+- **Bizonyíték** a `bizonyitek` mezőben: az idézett alak (a vers héber vagy görög szava), a láncszomszéd (a szócikkben előtte vagy utána álló hivatkozás, amely a könyvet rögzíti), vagy az egyetlen token a könyvben. **A puszta Strong-egyezés nem bizonyíték.**
+- **Szórendnél** a javasolt rendnek állnia kell a Bibliában, a mainak nem; szó- és versszinten méred, betűsorban (szóhatáron átnyúló egyezés nem számít). Az egyetlen teljes szó és rövidítés bizonyítéka nem elég.
+- **Kész lista:** `naplok/TANU_meres/` (`python eszkozok/tanu/tanu.py`); ami abban nem `beirhato=igen`, nem javaslat.
+
 ## Kimenet
 
 **1. A TSV** a hívó megadta helyre, fejléccel: `lap	sor	csoport	itelet	reteg	bizonyitek`, soronként egy találat, a `bizonyitek` egy sor (tab és sortörés nélkül), számnál mindhárom szám. NEM ELDÖNTHETŐ és ÁLPOZITÍV soron a `reteg` mező `-`.

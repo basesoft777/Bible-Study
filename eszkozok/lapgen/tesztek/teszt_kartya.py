@@ -3,6 +3,7 @@
 A HAMART-lapon a héber 4.2 bájtra egyezik a referenciával (a regresszió méri); itt a szabályok állnak: a jelölés
 típusos darab, a forrásjavítás csak az idézet betűit cseréli, és jelölés vagy keret belsejébe egyik művelet sem nyúl.
 """
+import ast
 import html
 import os
 import re
@@ -889,8 +890,13 @@ class BdbJelekFeloldasa(unittest.TestCase):
 
     def test_a_hatar_szabalya_azonos_az_olvasoeval(self):
         with open(os.path.join(kozos.ESZKOZOK, 'olvaso_szerver', 'blokkok.py'), encoding='utf-8') as f:
-            m = re.search(r"^_HATAR = r'([^']*)'", f.read(), re.M)
-        self.assertEqual(K._BDB_HATAR, m.group(1))
+            fa = ast.parse(f.read())
+        # Az érték számított, ezért a hozzárendelés kifejezését értékeljük ki.
+        (kif,) = [n.value for n in fa.body if isinstance(n, ast.Assign)
+                  and [getattr(t, 'id', None) for t in n.targets] == ['_HATAR']]
+        ertek = eval(compile(ast.Expression(kif), 'blokkok.py', 'eval'),
+                     {'__builtins__': {}, '_KARTYA': K})
+        self.assertEqual(K._BDB_HATAR, ertek)
 
     def test_az_olvasoi_alak_a_lapgen_szovegevel_vagy_hiba(self):
         from lapgen.bemenet.jegyzek import BemenetHiba

@@ -68,7 +68,7 @@ szal	lepes	leiras	allapot	hivatkozas	sorrend	fugg	kesz_merce	szerep
 241	KU2	A 106 új biztos BDB-jelölt második keze.	nyitott	D39 5.; átadó 3. pont 5.	kiadas_utan	KI21	mérce nincs a tervben · ki dönt: S, ha fizetős API (a mód nyitott, 3.12) · D40 5.: a kiadás után, költségbecsléssel a szerkesztő elé (fizetős API esetén a pénz a szerkesztőé)	szerkesztő
 241	KU3	ALVIL-001: a lánc („D: Zsolt 6–141”) a kritériumba (a gazdáé); a visszhang-kinyerés a 15 versre; a B38/B39 hiány (a kivétellista 2 valódi hiánya).	nyitott	D37, D39 5., összesítő 52. sor	kiadas_utan	KI21	mérce nincs a tervben · ki dönt: G; a mód nyitott (3.12) · D40 5.: az ALVIL-001 visszhangja a kiadás után, költségbecsléssel a szerkesztő elé	szerkesztő
 241	KU4	TEREMT-001: szakaszonkénti összevetés a 12-02-i műtermékkel.	nyitott	D35, D39 5.	kiadas_utan	KI21	mérce nincs a tervben · ki dönt: O	gazda
-241	KU5	ANTROP-001: az írási folyamat áttervezése, utána nulláról (hét lépés … C5).	nyitott	D35, D38	kiadas_utan		mérce nincs a tervben · ki dönt: S (mód és idő) · függés: az áttervezés (nem tervlépés)	szerkesztő
+241	KU5	ANTROP-001: az írási folyamat áttervezése, utána nulláról (hét lépés … C5).	nyitott	D35, D38	kiadas_utan	KU18,KU21	A KU21.1 mérése az írás elején és a kiadás előtt is lefut: minden héber és görög szóra 0 vagy igazolt, jelölt kivétel; a kapu által elvétett, olvasáskor talált adathiba 0, különben a KU21.1 újranyílik. · ki dönt: S (mód és idő)	szerkesztő
 241	KU6	A kiadás utáni lista (a–an, 40 tétel) rendezése: az előrehozott tételek jelölése (a → KI8; d → KI4; e → KI13; an → KI5; q részben → KI7; n részben → KI3; z → KU1; av, aw, ax, ay → KU12, KU14, D54); a k) (a generátor felkommentezése) jóváhagyott munka.	nyitott	D31 „A halasztás elve”, „A generátor felkommentezése”	kiadas_utan	KI21	mérce nincs a tervben · ki dönt: O	orkesztrátor
 241	KU7	BDB-ZAROJEL-MEGJELENITES (l): WIP, a lezárási távolságról S dönt, ha folytatódik.	nyitott	D31, kiadás utáni lista l)	kiadas_utan	KI21	mérce nincs a tervben · ki dönt: S (az l) 1. pontja)	szerkesztő
 241	KU8	A `hash_or` `bukik`-ra vált a 218c lezárásakor (az ANTROP után; nem ennek a kiadásnak a része).	nyitott	`IRANY.md` 1. pont; `adat/kapu_modok.tsv`	kiadas_utan	KU5	mérce nincs a tervben · ki dönt: O	orkesztrátor
@@ -83,9 +83,10 @@ szal	lepes	leiras	allapot	hivatkozas	sorrend	fugg	kesz_merce	szerep
 241	KI24	Tanúval igazolt javaslatok a küszöbös cikkek szavaira, majd az adat egy merge-ben a mainre.	nyitott				a két cikk szavain az L11, L12, BDB-VERSHIV, THAYER-OCR 0 vagy igazolt kivétel	gazda
 241	KI25	A két kiadandó cikken látszó régi generátor-tételek.	nyitott				a KI22.7 listájáról 0 látszik	gazda
 241	KI26	Zárás: kapuk, üres táblák törlése, generátor és próza a mainre, jelentés, végső mérés.	nyitott				javítótábla 0; a próbasértés bukik; a --ki18-kapu 0-val lép ki	gazda
-241	KU15	Versszámozás: 892 eltérés, 547 kézi és 93 azonossági sor.	nyitott		kiadas_utan	KI21	igazolatlan sor 0	gazda
+241	KU21	Minden adathiba-kapu minden cikkre, az újakra is.	nyitott	a szerkesztő, 2026-12-22: „Minden kapu / adathiba kapu érvényes legyen az új cikkere is.”	kiadas_utan	KI21	a kitalált hibás új cikk a kapun és a /kiadas menetben is bukik	gazda
+241	KU15	A versszámozás maradéka a KI23.13 után (D60).	nyitott		kiadas_utan	KI21,KU21	igazolatlan sor 0	gazda
 241	KU16	A Károli-szótövező maradéka.	nyitott		kiadas_utan	KU15	1004 → 0 vagy név szerint nyitott	gazda
 241	KU19	A többi adatlánc: TBESG, TBESH, LXX, kiejtés, TIPNR, Nave, SECE-maradék.	nyitott		kiadas_utan	KU16	láncanként számláló és elszámolt maradék	gazda
 241	KU17	A tanú által el nem döntött jelöltek, zárójelek, kieső elemek.	nyitott		kiadas_utan	KU19	minden jelölt javítva, elvetve vagy nyitott a megnézett tanúkkal	gazda
 241	KU18	Generátor- és lapmondat-hibák, majd mind a hat cikk prózájának egyeztetése.	nyitott		kiadas_utan	KU17	okonként 0 vagy név szerint nyitott; egyeztetetlen állítás 0	gazda
-241	KU20	A négy további küszöbös cikk újrakészítése.	nyitott		kiadas_utan	KU18	mind a négy generálható, kapuzöld	gazda
+241	KU20	A három további küszöbös cikk újrakészítése (az ANTROP a KU5).	nyitott		kiadas_utan	KU18	mind a három generálható, kapuzöld	gazda
