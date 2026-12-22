@@ -32,6 +32,7 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 - **A mai szabály:** kitöltött mező (ha a vers szövege mást mond, H) → a KI23.13 `ures_igazolt.tsv` listája → a héber vers egész szókészlete a TAHOT-ban → különben H. A Macula `karoli` oszlopa nem forrás.
 - **Az olvasó „Versszámozás: … = Károli …” megjegyzése** hamis J-t adhatott volna, ha a hivatkozás a szövegből kiesik. Kizárva, teszttel.
 - **3. kör:** 52 helyen hamis J nincs. Mellékes: téves R a „van d. H.” (van der Hooght kiadása) melletti számoknál (H6778), mert a mérő ezeket is héber számnak vette. Javítva: ez a szám Károli-számként mérendő, a mellette álló fő hivatkozás párja szerint. A szabály a kiadásnév előtti és utáni, a vesszős és pontosvesszős, a több kiadásnevet felsoroló alakra, valamint Baer és Ginsburg saját számaira is áll. A „van d. H.”-t említő szócikkekben 99 ilyen szám van: 90 rendben, 9 nem dönthető el, R nincs; a teljes adaton 120. Az előző fejhez képest az 595-ös mintán csak a H6778, az 500-ason csak a H6205 változott, mindkettő jóra.
+- **Záró futás (`fee226bd7`):** 52 vak helyen hamis J nincs, a két pontosvesszős hely J. A mérő kódja azóta nem változott.
 
 ## Károli-számozás a cikkben (a kapitány kérte)
 
@@ -52,7 +53,8 @@ A második oszlopban a jelöletlen szám a Károliban is létező vers, ezért a
 3. **KI23.4:** a terv 1932 eltérő Thayer-szakaszt vár, a mért érték 2046. A két szám összefér: 1916 helyen más a szöveg; a cikk 130 szakaszt hagy el, ebből 16-nak a szövege is más (1916 + 16 = 1932), 114 azonos szövegű, de a cikkben nem látszik. A főpróba 22 olyan elírást jelzett, amely az angolban is áll (pl. „Verfiuchung”, G2671), ezért a magyar javítása önmagában nem elég.
 4. **KI23.4, lap:** a G4098 kártyáján a javítás és a takarítás után is „Mt 13:5,;” marad.
 5. **KI23.5:** a `szotar_hu_javitas` H1097-sora („4Móz 14:16” → „Ez 14:16”) valószínűleg téves: a BDB mondata „(in Num 14:16 מִבִּלְתִּי)”, tehát egy másik szóalakot idéz. Nem javítottam.
-6. **KI23.6:** a BDB 11 540 eltérésében benne van a lap Károli-számozása is; a 0 eltéréshez ezt a közös modulnak kezelnie kell.
+6. **KI23.5, H7725:** a cikk a Jób 40:4-et jelöletlen héber számmal írja; a vers szövege szerint a Károliban ez a 39:37. A jelzés az utolsó javítással került a listára, okát nem néztem végig.
+7. **KI23.6:** a BDB 11 540 eltérésében benne van a lap Károli-számozása is; a 0 eltéréshez ezt a közös modulnak kezelnie kell.
 
 ## Korlátok
 
